@@ -185,6 +185,23 @@ public static class BuildingFactory
             }
         }
 
+        // Innenwände mit Durchgang (Kapitel 09: Innenräume)
+        if (b.Enterable)
+        {
+            var ir = b.Interior;
+            for (int k = 0; k < b.Cuts.Length; k++)
+            {
+                float cut = b.Cuts[k], dm = b.InnerDoor[k], dw = Building.InnerDoorW, dh = 2.1f, it = Building.InnerWall;
+                float lo = b.CutX ? ir.Position.Y : ir.Position.X, hi = b.CutX ? ir.End.Y : ir.End.X;
+                Vector3 P(float along, float y) => b.CutX ? new Vector3(cut, y, along) : new Vector3(along, y, cut);
+                Vector3 S(float l, float hh) => b.CutX ? new Vector3(it, hh, l) : new Vector3(l, hh, it);
+                float l1 = dm - dw / 2 - lo, l2 = hi - (dm + dw / 2);
+                int pa = st.Box(Mat.Plaster, P(lo + l1 / 2, floor + h / 2), S(l1, h), floor, true, F);
+                int pb = st.Box(Mat.Plaster, P(hi - l2 / 2, floor + h / 2), S(l2, h), floor, true, F);
+                st.Box(Mat.Plaster, P(dm, floor + dh + (h - dh) / 2), S(dw, h - dh), floor, true, new[] { pa, pb });
+            }
+        }
+
         // Decke (begehbare Kante) und Dach; Decke braucht mindestens 35 % der Wandabschnitte
         float roofY = floor + h;
         var wallArr = fullWalls.ToArray();

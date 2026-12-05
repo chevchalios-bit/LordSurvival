@@ -520,6 +520,14 @@ public static class TestRunner
             $"{boards} Aushänge, {total} Aufträge in 5 Welten ({string.Join(", ", types.Select(kv => $"{kv.Key} {kv.Value}"))}; Stufen {string.Join(", ", tiers.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}: {kv.Value}"))}); Eilaufträge {urgent}, Kombi {combo}; Ablauf {(a && b1 && c && d && fl ? "ok" : "FEHLER")}, Speichern {(e ? "ok" : "FEHLER")}" + (sb.Length > 0 ? " · " + sb : ""));
     }
 
+    private static bool InInnerWall(Building b, float x, float z)
+    {
+        float a = b.CutX ? x : z, l = b.CutX ? z : x;
+        for (int k = 0; k < b.Cuts.Length; k++)
+            if (MathF.Abs(a - b.Cuts[k]) < Building.InnerWall / 2 + 0.2f && MathF.Abs(l - b.InnerDoor[k]) > Building.InnerDoorW / 2 - 0.1f) return true;
+        return false;
+    }
+
     // Kapitel 10: Zombies betreten Häuser über Türen und Fenster, schlagen geschlossene Türen ein, verlassen Häuser wieder
     private static void HouseZombies()
     {
@@ -542,6 +550,7 @@ public static class TestRunner
         {
             sim.Update(1f / 120f, sense, rnd);
             if (sim.House[z] < 0 && w.Obstacles.Inside(sim.X[z], sim.Z[z], -0.05f)) bad++;
+            if (sim.House[z] >= 0 && InInnerWall(w.Houses[sim.House[z]], sim.X[z], sim.Z[z])) bad++;
             if (sim.House[z] >= 0 && tWin < 0) tWin = t / 120f;
             if (sim.Attacks.Count > 0) attacked = true;
         }
@@ -582,8 +591,23 @@ public static class TestRunner
         var town = w.Settlements.First(x => x.Type == SettlementType.Town);
         pop.Update(new Vector3(town.Pos.X + 400, 0, town.Pos.Y), 8, rnd);
         int sleepers = Enumerable.Range(0, ZombieSim.Capacity).Count(i => sim.State[i] != ZState.Free && sim.Sleep[i] != 0 && sim.House[i] >= 0 && w.Houses[sim.House[i]].Interior.HasPoint(new Vector2(sim.X[i], sim.Z[i])));
-        bool pass = doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0 && slept && woke && sleepers > 0 && sleepers == pop.Sleepers;
+        // e) Innenräume: Zombie im hintersten Raum, Spieler im vordersten -> durch die Durchgänge, nie durch Wände
+        var h3 = w.Houses.Where(h => h.Cuts.Length >= 1).OrderByDescending(h => h.Cuts.Length).First();
+        int partitions = w.Houses.Sum(h => h.Cuts.Length), multi = w.Houses.Count(h => h.Cuts.Length > 0);
+        sim.Clear(); sim.DoorPassable = _ => true;
+        var rFar = h3.RoomRect(h3.RoomCount - 1).GetCenter(); var rNear = h3.RoomRect(0).GetCenter();
+        int zr = sim.Spawn(rFar.X, rFar.Y, rnd); sim.House[zr] = (short)h3.HouseId;
+        sense.House = h3.HouseId; sense.NoiseRadius = 30; sense.Pos = new Vector3(rNear.X, h3.BaseY + 0.1f, rNear.Y);
+        bool crossed = false; int wallHits = 0;
+        for (int t = 0; t < 120 * 30 && !crossed; t++)
+        {
+            sim.Update(1f / 120f, sense, rnd);
+            if (InInnerWall(h3, sim.X[zr], sim.Z[zr])) wallHits++;
+            crossed = sim.Attacks.Count > 0 && h3.RoomOf(new Vector2(sim.X[zr], sim.Z[zr])) == 0;
+        }
+        bad += wallHits;
+        bool pass = crossed && partitions > 0 && doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0 && slept && woke && sleepers > 0 && sleepers == pop.Sleepers;
         Check("Zombies betreten Häuser: Fenster, Tür einschlagen, wieder hinaus; nie in Wänden; Gebäudeschläfer", pass,
-            $"{w.Houses.Count} Häuser, {openings} Öffnungen, Öffnungen gültig {doorsOk}; Fenster: drinnen nach {tWin:0.0} s, Angriff {attacked}; Tür: {hits} Schläge, gebrochen nach {tBreak:0.0} s, drinnen {inside2}; hinaus und Angriff {left}; Bilder in Wänden {bad}; Schläfer ruhen {slept}, wachen auf {woke}, in Häusern einer Kleinstadt {sleepers}");
+            $"{w.Houses.Count} Häuser, {openings} Öffnungen, Öffnungen gültig {doorsOk}; Fenster: drinnen nach {tWin:0.0} s, Angriff {attacked}; Tür: {hits} Schläge, gebrochen nach {tBreak:0.0} s, drinnen {inside2}; hinaus und Angriff {left}; Bilder in Wänden {bad}; Schläfer ruhen {slept}, wachen auf {woke}, in Häusern einer Kleinstadt {sleepers}; Innenwände {partitions} in {multi} Häusern, Weg durch {h3.RoomCount} Räume {crossed}");
     }
 }

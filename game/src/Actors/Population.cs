@@ -161,7 +161,7 @@ public sealed class Population
                         int h = _w.Obstacles.Inside(x, z, -0.8f) ? HouseAtGround(x, z) : -1;
                         if (h < 0 || r.Next() > SleeperChance) continue;
                         var hb = _w.Houses[h];
-                        var ir = hb.Interior.Grow(-0.5f);
+                        var ir = hb.RoomRect(hb.RoomOf(new Vector2(x, z))).Grow(-0.5f);
                         x = Math.Clamp(x, ir.Position.X, ir.End.X); z = Math.Clamp(z, ir.Position.Y, ir.End.Y);
                         int si = _sim.Spawn(x, z, rnd, ZState.Idle, -1, key);
                         if (si < 0) break;

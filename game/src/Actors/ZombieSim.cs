@@ -248,6 +248,7 @@ public sealed class ZombieSim
             if (want != House[i] && !RouteHouse(i, want, ref gx, ref gz, dt)) speed = 0;
             else if (want == House[i]) _climb[i] = 0;
         }
+        if (speed > 0 && House[i] >= 0) RoomGoal(_w.Houses[House[i]], i, ref gx, ref gz);
         if (speed > 0)
         {
             float dx = gx - X[i], dz = gz - Z[i];
@@ -267,8 +268,7 @@ public sealed class ZombieSim
         if (House[i] >= 0)
         {
             var hb = _w.Houses[House[i]];
-            var ir = hb.Interior.Grow(-0.35f);
-            X[i] = Math.Clamp(X[i], ir.Position.X, ir.End.X); Z[i] = Math.Clamp(Z[i], ir.Position.Y, ir.End.Y);
+            ClampInHouse(hb, ref X[i], ref Z[i]);
             Y[i] = hb.BaseY + 0.1f;
         }
         else
@@ -312,6 +312,43 @@ public sealed class ZombieSim
         _climb[i] += dt;
         if (_climb[i] >= 1.8f) { Pass(i, to, leaving ? -1 : h); Climbs++; return true; }
         return false;
+    }
+
+    /// <summary>Zwischenziel durch die Innenräume: liegt das Ziel in einem anderen Raum, zuerst zum Durchgang, dann hindurch.</summary>
+    private void RoomGoal(Building b, int i, ref float gx, ref float gz)
+    {
+        if (b.Cuts.Length == 0) return;
+        var me = new Vector2(X[i], Z[i]);
+        int mr = b.RoomOf(me), tr = b.RoomOf(new Vector2(gx, gz));
+        if (mr == tr) return;
+        int k = tr > mr ? mr : mr - 1;            // Trennwand zwischen mr und dem nächsten Raum Richtung Ziel
+        float dir = tr > mr ? 1f : -1f;
+        float cut = b.Cuts[k], lat = b.InnerDoor[k];
+        float myA = b.CutX ? me.X : me.Y, myL = b.CutX ? me.Y : me.X;
+        bool aligned = MathF.Abs(myL - lat) < 0.25f;
+        bool near = MathF.Abs(myA - cut) < 1.0f;
+        float a = aligned && near ? cut + dir * 0.8f : cut - dir * 0.7f;
+        if (b.CutX) { gx = a; gz = lat; } else { gx = lat; gz = a; }
+    }
+
+    /// <summary>Hält eine Figur im Haus: im eigenen Raum, im Durchgang auch zwischen zwei Räumen.</summary>
+    public static void ClampInHouse(Building b, ref float x, ref float z, float r = 0.35f)
+    {
+        var ir = b.Interior.Grow(-r);
+        x = Math.Clamp(x, ir.Position.X, ir.End.X); z = Math.Clamp(z, ir.Position.Y, ir.End.Y);
+        if (b.Cuts.Length == 0) return;
+        var p = new Vector2(x, z);
+        float a = b.CutX ? x : z, l = b.CutX ? z : x;
+        for (int k = 0; k < b.Cuts.Length; k++)
+        {
+            float half = Building.InnerWall / 2 + r;
+            if (MathF.Abs(a - b.Cuts[k]) >= half) continue;
+            // in der Wandzone: im Durchgang seitlich begrenzen, sonst auf die eigene Seite schieben
+            float dl = Building.InnerDoorW / 2 - r;
+            if (MathF.Abs(l - b.InnerDoor[k]) <= dl + 0.05f) l = Math.Clamp(l, b.InnerDoor[k] - dl, b.InnerDoor[k] + dl);
+            else a = a < b.Cuts[k] ? b.Cuts[k] - half : b.Cuts[k] + half;
+        }
+        if (b.CutX) { x = a; z = l; } else { x = l; z = a; }
     }
 
     private void Pass(int i, Vector2 to, int house)

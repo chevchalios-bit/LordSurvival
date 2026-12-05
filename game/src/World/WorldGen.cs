@@ -32,6 +32,30 @@ public sealed class Building
     public int HouseId = -1;                  // Index in WorldGen.Houses (nur begehbare)
     public const float Wall = 0.3f;
     public Rect2 Interior => new(Center - Size * 0.5f + new Vector2(Wall, Wall), Size - new Vector2(2 * Wall, 2 * Wall));
+
+    // Innenwände (Kapitel 09: Innenräume): Trennwände quer zur langen Seite, je eine Durchgangsöffnung
+    public bool CutX;                          // true: Trennwände sind Linien x = const
+    public float[] Cuts = Array.Empty<float>();      // Lage der Trennwände (Welt-x bzw. -z)
+    public float[] InnerDoor = Array.Empty<float>(); // Mitte der Durchgänge quer dazu (Welt-z bzw. -x)
+    public const float InnerWall = 0.16f, InnerDoorW = 1.05f;
+    public int RoomCount => Cuts.Length + 1;
+
+    /// <summary>Raum an einer Stelle (0 .. RoomCount-1), entlang der langen Achse gezählt.</summary>
+    public int RoomOf(Vector2 p)
+    {
+        float a = CutX ? p.X : p.Y; int k = 0;
+        while (k < Cuts.Length && a > Cuts[k]) k++;
+        return k;
+    }
+
+    /// <summary>Begehbare Fläche eines Raumes (ohne Wände).</summary>
+    public Rect2 RoomRect(int k)
+    {
+        var ir = Interior;
+        float lo = CutX ? ir.Position.X : ir.Position.Y, hi = CutX ? ir.End.X : ir.End.Y;
+        float a = k == 0 ? lo : Cuts[k - 1] + InnerWall / 2, e = k == Cuts.Length ? hi : Cuts[k] - InnerWall / 2;
+        return CutX ? new Rect2(a, ir.Position.Y, e - a, ir.Size.Y) : new Rect2(ir.Position.X, a, ir.Size.X, e - a);
+    }
 }
 
 /// <summary>Tür oder Fenster in einer Außenwand: Mitte an der Außenkante, Normale nach außen.</summary>
@@ -105,6 +129,48 @@ public sealed class WorldGen
         return y > b.BaseY - 1f && y < b.BaseY + b.Height ? h : -1;
     }
 
+    /// <summary>Trennwände in größeren Häusern (nicht über Bunkerzugängen, nicht vor Fenstern oder Türen).</summary>
+    private void PlanInteriors()
+    {
+        var withBunker = new HashSet<Building>();
+        foreach (var bk in Bunkers)
+            if (bk.Settlement >= 0 && bk.Building >= 0) withBunker.Add(Settlements[bk.Settlement].Buildings[bk.Building]);
+        foreach (var b in Houses)
+        {
+            if (withBunker.Contains(b)) continue;
+            if (b.Kind is not (BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.RestStop)) continue;
+            var r = new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x1A7E));
+            b.CutX = b.Size.X >= b.Size.Y;
+            float len = b.CutX ? b.Size.X : b.Size.Y, wid = b.CutX ? b.Size.Y : b.Size.X;
+            int rooms = len >= 13f ? 3 : len >= 8.5f ? 2 : 1;
+            if (rooms == 1) continue;
+            float c0 = b.CutX ? b.Center.X : b.Center.Y, l0 = b.CutX ? b.Center.Y : b.Center.X;
+            var cuts = new List<float>(); var doors = new List<float>();
+            for (int k = 1; k < rooms; k++)
+            {
+                for (int t = 0; t < 12; t++)
+                {
+                    float f = (float)k / rooms + r.Range(-0.12f, 0.12f) / rooms * 2f;
+                    float cut = c0 - len / 2 + len * f;
+                    if (MathF.Abs(cut - c0) < 1.2f && rooms == 2) continue;          // Notizzettel liegen nahe der Mitte
+                    if (cuts.Count > 0 && cut - cuts[^1] < 2.6f) continue;
+                    bool clash = false;
+                    foreach (var o in b.Openings)
+                    {
+                        float a = b.CutX ? o.Pos.X : o.Pos.Y;
+                        bool onLongSide = b.CutX ? MathF.Abs(o.Out.Y) > 0.5f : MathF.Abs(o.Out.X) > 0.5f;
+                        if (onLongSide && MathF.Abs(a - cut) < (o.Door ? 1.3f : 1.0f)) clash = true;
+                    }
+                    if (clash) continue;
+                    cuts.Add(cut);
+                    doors.Add(l0 + r.Range(-1, 1) * (wid / 2 - Building.Wall - Building.InnerDoorW / 2 - 0.4f));
+                    break;
+                }
+            }
+            b.Cuts = cuts.ToArray(); b.InnerDoor = doors.ToArray();
+        }
+    }
+
     /// <summary>Tür und Fenster eines Hauses festlegen (gleich je Seed, eigener Zufallsstrom).</summary>
     private static void PlanOpenings(Building b, Rng r)
     {
@@ -175,6 +241,7 @@ public sealed class WorldGen
                 _boxHouse[box] = b.HouseId;
             }
         BunkerGen.Generate(this, new Rng(SeedHash ^ 0xB0B0B0));
+        PlanInteriors();
         QuestGen.Generate(this, new Rng(SeedHash ^ 0x0A0F7A));
         WriteSettlementReport();
         WriteBunkerReport();
