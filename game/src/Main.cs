@@ -54,6 +54,7 @@ public partial class Main : Node3D
     private string _measureName = "";
     private int _quality;
     private string _lastSaveInfo = "noch keine";
+    private bool _autoQuit;
 
     public override void _Ready()
     {
@@ -82,6 +83,14 @@ public partial class Main : Node3D
         RefreshMenu();
         GetTree().AutoAcceptQuit = false;
         if (args.Contains("--smoke")) RunSmoke();
+        if (args.Contains("--pflichttest"))
+        {
+            // automatischer Pflichttest mit Grafik: Qualität Hoch, Vollbild-Auflösung des Monitors, 60 s Messung, Ergebnis schreiben, beenden
+            _autoQuit = true;
+            _hud.QualityOpt.Selected = 0;
+            DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
+            StartWorld("LORD-16", null, true);
+        }
     }
 
     /// <summary>Rauchtest ohne Fenster: Welt aufbauen, Pflichttest-Szene simulieren, speichern, neu laden, beenden.</summary>
@@ -731,6 +740,21 @@ public partial class Main : Node3D
         FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText());
         _hud.Message($"Messlauf fertig: p99 {s.P99Ms:0.00} ms, 1-%-Low {s.OnePercentLowFps:0} FPS, Max {s.MaxMs:0.0} ms → {s.Verdict}. Datei: {file}", _now, 15);
         WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nDatei: " + file + "\n\n", true);
+        if (_autoQuit)
+        {
+            // Ergebnis zusätzlich ins Projekt legen, damit es versioniert und übergeben wird
+            try
+            {
+                string res = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results"));
+                Directory.CreateDirectory(res);
+                File.WriteAllText(Path.Combine(res, $"pflichttest_{DateTime.Now:yyyyMMdd_HHmm}.md"),
+                    "# Pflichttest 600 Zombies (Kapitel 10c/10d)\n\n" + head + "\n\n```\n" + s.ToText() + "\n```\n\n" +
+                    $"Zombie-Sim Ø {_simMs:0.000} ms, Spitze {_simMsMax:0.00} ms · Draw Calls {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)} · Chunks {_terrain.LoadedChunks}\n");
+                File.Copy(file, Path.Combine(res, Path.GetFileName(file)), true);
+            }
+            catch (Exception e) { GD.PushError(e.Message); }
+            GetTree().Quit(0);
+        }
     }
 
     private void UpdatePerf()
