@@ -21,3 +21,15 @@ Status: geplant · in Arbeit · in Prüfung · freigegeben · blockiert
 | M1-15 | Gelände-Chunks zusammenfassen, HeightMapShape | P1 | Performance | geplant | Messung M1-11 | – | nach Messung entscheiden |
 | M1-16 | Echte Zombie-Modelle und Animation | P1 | Grafiker | geplant | – | – | Stilproben nach 04c |
 | M1-17 | Klänge (Schritte, Horde, Wetter) | P2 | Sound Artist | geplant | – | – | Klangliste |
+| M2-01 | Häuser als zerstörbare Bauteile mit Statik (Sturz, Decke, Dach, Trümmer) | P1 | Programmierer Welt | in Prüfung | – | Test Statik, Rauchtest: Wand nach 4 Schlägen, Einsturz 61 Teile | am PC: Ruckler beim Einschlagen messen |
+| M2-02 | Türen (öffnen, schließen, einschlagen, Einklemmschutz) | P1 | Programmierer Welt | in Prüfung | – | Rauchtest | Beta am PC |
+| M2-03 | Bunkerstufen 1–3: Grundrisse, Erdüberdeckung, Räume, Einrichtung | P1 | Designer + Programmierer Welt | in Prüfung | – | Test über 5 Seeds (S1 12–23, S2 9–12, S3 4 je Welt) | Begehung am PC |
+| M2-04 | Verborgene Zugänge: Teppichluke, Kellerregal, lose Bretter, Brunnen; Leiter | P1 | Designer | in Prüfung | M2-03 | Rauchtest: Luke öffnen, Leiter 46 → 53 m | Beta: Hinweise verständlich? |
+| M2-05 | Hinweise: Teppich/Schleifspuren, Lüftungsrohr, Notizen im Nachbarort | P1 | Designer + Autor | in Prüfung | M2-03 | Test „jeder Zugang mit Hinweis“ | Lüftungsgeräusch fehlt (M1-17) |
+| M2-06 | Stufe 3: Strom über Sicherung, Licht, Sicherheitstür, Sicherung vor der Sperre | P1 | Designer | in Prüfung | M2-03 | Test + Rauchtest | – |
+| M2-07 | Graben (Schaufel/Spitzhacke), 6-m-Grenze, Durchbruch zur Bunkerdecke | P1 | Programmierer Welt | in Prüfung | – | Test Graben | am PC: Geländeaufbau nach Grabung |
+| M2-08 | Speicherstand: Schäden, Türen, Zugänge, Strom, Grabungen | P0 | Programmierer Speichern | in Prüfung | – | Rauchtest: nach Laden identisch | – |
+| M2-09 | Zombies in Bunkern (Stufe 3 „mittlere Gegnerdichte“) | P1 | Programmierer KI | geplant | Höhenebenen in der Zombie-Simulation | – | – |
+| M2-10 | Stollen am Hang als Zugang, zweiter Ausgang Stufe 2 | P2 | Designer | geplant | – | – | – |
+| M2-11 | Echte Voxel-Bearbeitung statt Bauteil-Modell | P2 | Direktor | geplant | Entscheidung Lord | – | Bauteile reichen für M2; Voxel nur bei Bedarf |
+| M2-12 | Übertragung M2 auf I:\LordSurvival | P0 | Hauptagent | blockiert | Übertragungsweg (Patch ca. 140 KB) | – | – |
