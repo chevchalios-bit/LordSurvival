@@ -1,67 +1,85 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using LordSurvival.Core;
 
 namespace LordSurvival.World;
 
-/// <summary>Baut Siedlungen aus den Grundrissen des Generators: begehbare Häuser mit Tür, Fenstern und Satteldach, massive Stadtblöcke, Behälter.</summary>
+/// <summary>
+/// Baut Siedlungen aus den Grundrissen des Generators als zerstörbare Bauteile (Kapitel 04):
+/// begehbare Häuser mit Tür, Fenstern und Dach, massive Stadtblöcke, Behälter, Bunkerzugänge und Hinweise.
+/// </summary>
 public static class BuildingFactory
 {
     public sealed class ContainerInfo { public int Id; public string Table; public Vector3 Pos; public ulong Seed; }
 
-    private sealed class Batch
+    public static Structure Build(WorldGen w, Settlement s, int structId, List<ContainerInfo> containers, InteractWorld iw)
     {
-        public readonly Dictionary<Material, SurfaceTool> Tools = new();
-        public SurfaceTool Get(Material m)
-        {
-            if (!Tools.TryGetValue(m, out var st)) { st = new SurfaceTool(); st.Begin(Mesh.PrimitiveType.Triangles); Tools[m] = st; }
-            return st;
-        }
-    }
-
-    public static Node3D Build(WorldGen w, Settlement s, List<ContainerInfo> containers)
-    {
-        var root = new Node3D { Name = "Ort_" + s.Id };
-        var body = new StaticBody3D { Name = "Kollision" };
-        root.AddChild(body);
-        var batch = new Batch();
+        var st = new Structure(structId, "Ort_" + s.Id, Rng.Mix(w.SeedHash, (ulong)s.Id + 4242));
         var r = new Rng(Rng.Mix(w.SeedHash, (ulong)s.Id + 991));
-        foreach (var b in s.Buildings)
+        int si = w.Settlements.IndexOf(s);
+        bool notePlaced = false;
+        for (int bi = 0; bi < s.Buildings.Count; bi++)
         {
-            if (b.Kind == BuildingKind.CityBlock) CityBlock(batch, body, b, r);
-            else House(batch, body, b, r, s, containers, w);
+            var b = s.Buildings[bi];
+            if (b.Kind == BuildingKind.CityBlock) { CityBlock(st, b, r); continue; }
+            var bunker = w.Bunkers.FirstOrDefault(x => x.Settlement == si && x.Building == bi && x.Entrance != BunkerEntrance.Well);
+            House(st, b, r, s, containers, w, iw, bunker);
+            // Notizen zu Anlagen in der Umgebung (Hinweis nach 01b)
+            if (!notePlaced && bunker == null && b.Enterable && b.Kind is BuildingKind.House or BuildingKind.Farmhouse)
+            {
+                foreach (var bk in w.Bunkers.Where(x => x.NoteSettlement == si))
+                {
+                    var p = new Vector3(b.Center.X + r.Range(-1, 1), b.BaseY + 0.11f, b.Center.Y + r.Range(-1, 1));
+                    iw.Create(st.Root, IKind.Note, p, r.Range(0, MathF.Tau), Vector3.Zero, new Vector3(0.3f, 0.02f, 0.21f), Art.Plaster, NoteText(w, s, bk));
+                    notePlaced = true;
+                }
+            }
         }
-        foreach (var (mat, st) in batch.Tools)
-        {
-            var mesh = st.Commit();
-            mesh.SurfaceSetMaterial(0, mat);
-            root.AddChild(new MeshInstance3D { Mesh = mesh });
-        }
-        return root;
+        return st;
     }
 
-    private static void Box(Batch batch, StaticBody3D body, Material m, Vector3 c, Vector3 size, bool collide = true)
+    private static string NoteText(WorldGen w, Settlement s, Bunker bk)
     {
-        Art.AddBox(batch.Get(m), c, size, new Color(1, 1, 1));
-        if (collide)
+        var d = bk.Shaft - s.Pos;
+        float dist = MathF.Round(d.Length() / 50f) * 50f;
+        float yaw = MathF.Atan2(d.X, -d.Y);
+        string dir = Actors.Compass.Name(yaw);
+        string where = bk.Entrance switch
         {
-            var cs = new CollisionShape3D { Shape = new BoxShape3D { Size = size } };
-            cs.Position = c;
-            body.AddChild(cs);
-        }
+            BunkerEntrance.Well => "beim alten Brunnen",
+            BunkerEntrance.Boards => "unter den Brettern im Schuppen",
+            BunkerEntrance.Shelf => "hinter dem schweren Kellerregal",
+            _ => "unter dem Teppich",
+        };
+        string place = bk.Settlement >= 0 ? w.Settlements[bk.Settlement].Name : "draußen im Gelände";
+        return dist < 60
+            ? $"Notiz: „Der Schutzraum ist {where}. Nur im Notfall öffnen!“"
+            : $"Notiz: „Sie haben {where} gebaut, {place}, etwa {dist:0} m Richtung {dir}. Vorräte für Monate.“";
     }
 
-    private static Material WallMat(BuildingKind k, Rng r) => k switch
+    public static void AddCrate(Node parent, List<ContainerInfo> containers, WorldGen w, Vector3 pos, string table)
     {
-        BuildingKind.Barn or BuildingKind.Shed or BuildingKind.Hut => Art.Wood,
-        BuildingKind.Church => Art.Plaster,
-        BuildingKind.FireStation => Art.Brick,
-        BuildingKind.Workshop => Art.Concrete,
-        _ => r.Chance(0.25) ? Art.Brick : Art.Plaster,
+        var info = new ContainerInfo { Id = containers.Count, Table = table, Pos = pos, Seed = Rng.Mix(w.SeedHash, (ulong)containers.Count + 5000) };
+        containers.Add(info);
+        var crate = new StaticBody3D { Position = pos, CollisionLayer = 1 | 2 };
+        crate.SetMeta("container", info.Id);
+        crate.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(1.0f, 0.8f, 0.7f) } });
+        crate.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.0f, 0.8f, 0.7f), Material = Art.Crate }, VisibilityRangeEnd = 160f });
+        parent.AddChild(crate);
+    }
+
+    private static Mat WallMat(BuildingKind k, Rng r) => k switch
+    {
+        BuildingKind.Barn or BuildingKind.Shed or BuildingKind.Hut => Mat.Wood,
+        BuildingKind.Church => Mat.Plaster,
+        BuildingKind.FireStation => Mat.Brick,
+        BuildingKind.Workshop => Mat.Concrete,
+        _ => r.Chance(0.25) ? Mat.Brick : Mat.Plaster,
     };
 
-    private static void House(Batch batch, StaticBody3D body, Building b, Rng r, Settlement s, List<ContainerInfo> containers, WorldGen w)
+    private static void House(Structure st, Building b, Rng r, Settlement s, List<ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker)
     {
         const float t = 0.3f;              // Wandstärke
         const float doorW = 1.3f, doorH = 2.25f;
@@ -70,10 +88,14 @@ public static class BuildingFactory
         var mat = WallMat(b.Kind, r);
         float sx = b.Size.X, sz = b.Size.Y;
         var c = new Vector3(b.Center.X, 0, b.Center.Y);
+        float floor = y0 + 0.1f;
 
-        // Fundament und Boden
-        Box(batch, body, Art.Concrete, c + new Vector3(0, y0 - 1.2f, 0), new Vector3(sx + 0.4f, 2.6f, sz + 0.4f));
+        // Fundament und Boden (mit Schachtöffnung, falls ein Bunker darunter liegt)
+        var fRect = new Rect2(b.Center.X - sx / 2 - 0.2f, b.Center.Y - sz / 2 - 0.2f, sx + 0.4f, sz + 0.4f);
+        var fIds = st.SlabWithHole(Mat.Concrete, fRect, y0 - 2.5f, floor, bunker?.ShaftRect, floor, null, 1, true);
+        var F = new[] { fIds[0] };
 
+        var fullWalls = new List<int>();
         // Wände: 0=N(-Z) 1=O(+X) 2=S(+Z) 3=W(-X)
         for (int side = 0; side < 4; side++)
         {
@@ -88,14 +110,24 @@ public static class BuildingFactory
             };
             Vector3 axis = alongX ? Vector3.Right : Vector3.Back;
             Vector3 Size(float l, float hh) => alongX ? new Vector3(l, hh, t) : new Vector3(t, hh, l);
-            float wallBase = y0 + 0.1f;
+            float wallBase = floor;
+            int Wall(Vector3 cc, Vector3 ss, int[] sup, int need = 1) => st.Box(mat, cc, ss, floor, true, sup, need);
             if (side == b.DoorSide)
             {
                 float off = r.Range(-len * 0.2f, len * 0.2f);
                 float leftLen = len / 2 + off - doorW / 2, rightLen = len / 2 - off - doorW / 2;
-                Box(batch, body, mat, wallCenter + axis * (-len / 2 + leftLen / 2) + Vector3.Up * (wallBase + h / 2), Size(leftLen, h));
-                Box(batch, body, mat, wallCenter + axis * (len / 2 - rightLen / 2) + Vector3.Up * (wallBase + h / 2), Size(rightLen, h));
-                Box(batch, body, mat, wallCenter + axis * off + Vector3.Up * (wallBase + doorH + (h - doorH) / 2), Size(doorW, h - doorH));
+                int a = Wall(wallCenter + axis * (-len / 2 + leftLen / 2) + Vector3.Up * (wallBase + h / 2), Size(leftLen, h), F);
+                int bb = Wall(wallCenter + axis * (len / 2 - rightLen / 2) + Vector3.Up * (wallBase + h / 2), Size(rightLen, h), F);
+                fullWalls.Add(a); fullWalls.Add(bb);
+                Wall(wallCenter + axis * off + Vector3.Up * (wallBase + doorH + (h - doorH) / 2), Size(doorW, h - doorH), new[] { a, bb });
+                if (b.Enterable)
+                {
+                    // Türblatt mit Angel an der linken Laibung
+                    var hinge = wallCenter + axis * (off - doorW / 2 + 0.03f) + Vector3.Up * (wallBase + (doorH - 0.05f) / 2);
+                    float yaw = alongX ? 0 : -MathF.PI / 2;
+                    var door = iw.Create(st.Root, IKind.Door, hinge, yaw, new Vector3((doorW - 0.06f) / 2, 0, 0), new Vector3(doorW - 0.08f, doorH - 0.08f, 0.06f), Art.Wood);
+                    door.OpenYaw = side is 0 or 3 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;
+                }
             }
             else
             {
@@ -103,36 +135,39 @@ public static class BuildingFactory
                 int windows = Math.Max(1, (int)(len / 4.2f));
                 float winW = 1.1f, sill = 1.0f, winH = 1.1f;
                 if (b.Kind is BuildingKind.Barn or BuildingKind.Shed or BuildingKind.Hut) windows = r.Chance(0.5) ? 1 : 0;
-                if (windows == 0) { Box(batch, body, mat, wallCenter + Vector3.Up * (wallBase + h / 2), Size(len, h)); continue; }
+                if (windows == 0) { fullWalls.Add(Wall(wallCenter + Vector3.Up * (wallBase + h / 2), Size(len, h), F)); continue; }
                 float pitch = len / windows;
                 for (int k = 0; k < windows; k++)
                 {
                     float segStart = -len / 2 + k * pitch;
                     float wc = segStart + pitch / 2;
                     float l1 = pitch / 2 - winW / 2;
-                    Box(batch, body, mat, wallCenter + axis * (segStart + l1 / 2) + Vector3.Up * (wallBase + h / 2), Size(l1, h));
-                    Box(batch, body, mat, wallCenter + axis * (segStart + pitch - l1 / 2) + Vector3.Up * (wallBase + h / 2), Size(l1, h));
-                    Box(batch, body, mat, wallCenter + axis * wc + Vector3.Up * (wallBase + sill / 2), Size(winW, sill));
+                    int a = Wall(wallCenter + axis * (segStart + l1 / 2) + Vector3.Up * (wallBase + h / 2), Size(l1, h), F);
+                    int bb = Wall(wallCenter + axis * (segStart + pitch - l1 / 2) + Vector3.Up * (wallBase + h / 2), Size(l1, h), F);
+                    fullWalls.Add(a); fullWalls.Add(bb);
+                    int sl = Wall(wallCenter + axis * wc + Vector3.Up * (wallBase + sill / 2), Size(winW, sill), F);
                     float top = sill + winH;
-                    Box(batch, body, mat, wallCenter + axis * wc + Vector3.Up * (wallBase + top + (h - top) / 2), Size(winW, h - top));
+                    Wall(wallCenter + axis * wc + Vector3.Up * (wallBase + top + (h - top) / 2), Size(winW, h - top), new[] { a, bb });
                     // zerbrochene Scheiben nur als Rahmenleiste
-                    Box(batch, body, Art.Wood, wallCenter + axis * wc + Vector3.Up * (wallBase + sill + 0.03f), Size(winW, 0.06f), false);
+                    st.Box(Mat.Wood, wallCenter + axis * wc + Vector3.Up * (wallBase + sill + 0.03f), Size(winW, 0.06f), floor, false, new[] { sl });
                 }
             }
         }
 
-        // Decke/Dachboden (begehbare Kante) und Satteldach
-        float roofY = y0 + 0.1f + h;
-        Box(batch, body, Art.Concrete, c + Vector3.Up * (roofY + 0.1f), new Vector3(sx + 0.2f, 0.2f, sz + 0.2f));
+        // Decke (begehbare Kante) und Dach; Decke braucht mindestens 35 % der Wandabschnitte
+        float roofY = floor + h;
+        var wallArr = fullWalls.ToArray();
+        int ceiling = st.Box(Mat.Concrete, c + Vector3.Up * (roofY + 0.1f), new Vector3(sx + 0.2f, 0.2f, sz + 0.2f), floor, true, wallArr, Math.Max(2, (int)MathF.Ceiling(wallArr.Length * 0.35f)));
+        var C = new[] { ceiling };
         bool flat = b.Kind is BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.Shop or BuildingKind.RestStop || (s.Type == SettlementType.Town && r.Chance(0.5));
-        if (!flat) GableRoof(batch, body, c + Vector3.Up * (roofY + 0.2f), sx + 0.6f, sz + 0.6f, sx >= sz, b.Kind == BuildingKind.Church ? 4.5f : MathF.Min(sx, sz) * 0.42f);
+        if (!flat) st.Gable(c + Vector3.Up * (roofY + 0.2f), sx + 0.6f, sz + 0.6f, sx >= sz, b.Kind == BuildingKind.Church ? 4.5f : MathF.Min(sx, sz) * 0.42f, floor, C);
         else
         {
             // Brüstung auf dem Flachdach
-            Box(batch, body, mat, c + new Vector3(0, roofY + 0.45f, -sz / 2 + 0.12f), new Vector3(sx, 0.5f, 0.25f));
-            Box(batch, body, mat, c + new Vector3(0, roofY + 0.45f, sz / 2 - 0.12f), new Vector3(sx, 0.5f, 0.25f));
-            Box(batch, body, mat, c + new Vector3(-sx / 2 + 0.12f, roofY + 0.45f, 0), new Vector3(0.25f, 0.5f, sz));
-            Box(batch, body, mat, c + new Vector3(sx / 2 - 0.12f, roofY + 0.45f, 0), new Vector3(0.25f, 0.5f, sz));
+            st.Box(mat, c + new Vector3(0, roofY + 0.45f, -sz / 2 + 0.12f), new Vector3(sx, 0.5f, 0.25f), floor, true, C);
+            st.Box(mat, c + new Vector3(0, roofY + 0.45f, sz / 2 - 0.12f), new Vector3(sx, 0.5f, 0.25f), floor, true, C);
+            st.Box(mat, c + new Vector3(-sx / 2 + 0.12f, roofY + 0.45f, 0), new Vector3(0.25f, 0.5f, sz), floor, true, C);
+            st.Box(mat, c + new Vector3(sx / 2 - 0.12f, roofY + 0.45f, 0), new Vector3(0.25f, 0.5f, sz), floor, true, C);
         }
 
         if (b.Kind == BuildingKind.Church)
@@ -140,8 +175,8 @@ public static class BuildingFactory
             // Turm auf der Seite gegenüber der Tür
             int ts = (b.DoorSide + 2) % 4;
             var tower = c + ts switch { 0 => new Vector3(0, 0, -sz / 2 - 2.2f), 2 => new Vector3(0, 0, sz / 2 + 2.2f), 1 => new Vector3(sx / 2 + 2.2f, 0, 0), _ => new Vector3(-sx / 2 - 2.2f, 0, 0) };
-            Box(batch, body, Art.Plaster, tower + Vector3.Up * (y0 + 9f), new Vector3(4.2f, 18f, 4.2f));
-            GableRoof(batch, body, tower + Vector3.Up * (y0 + 18f), 4.6f, 4.6f, true, 4f);
+            int tw = st.Box(Mat.Plaster, tower + Vector3.Up * (y0 + 9f), new Vector3(4.2f, 18f, 4.2f), y0, true, F);
+            st.Gable(tower + Vector3.Up * (y0 + 18f), 4.6f, 4.6f, true, 4f, y0, new[] { tw });
         }
 
         // Kletterhilfen für Parkour (Kapitel 02a): Holzstapel 1,2 m -> Anbau 2,5 m -> Dachkante
@@ -157,9 +192,9 @@ public static class BuildingFactory
             Vector3 Pos(float a, float o) => alongX ? c + new Vector3(a, 0, sgn * o) : c + new Vector3(sgn * o, 0, a);
             Vector3 Sz(float l, float hh, float d) => alongX ? new Vector3(l, hh, d) : new Vector3(d, hh, l);
             var annexC = Pos(along, wallOff);
-            Box(batch, body, Art.Wood, annexC + Vector3.Up * (y0 + annexH / 2), Sz(annexLen, annexH, annexDepth));
+            st.Box(Mat.Wood, annexC + Vector3.Up * (y0 + annexH / 2), Sz(annexLen, annexH, annexDepth), y0, true, F);
             var pileC = Pos(along + annexLen / 2 + 1.1f, (alongX ? sz : sx) / 2 + 0.55f);
-            Box(batch, body, Art.Wood, pileC + Vector3.Up * (y0 + 0.6f - 0.05f), Sz(1.8f, 1.2f, 1.0f));
+            st.Box(Mat.Wood, pileC + Vector3.Up * (y0 + 0.6f - 0.05f), Sz(1.8f, 1.2f, 1.0f), y0, true, F);
             var fp = alongX ? new Vector2(annexLen + 2.4f, annexDepth) : new Vector2(annexDepth, annexLen + 2.4f);
             w.Obstacles.Add(new Rect2(new Vector2(annexC.X, annexC.Z) - fp * 0.5f, fp), y0, y0 + annexH);
         }
@@ -168,87 +203,89 @@ public static class BuildingFactory
         if (b.Enterable && b.Kind != BuildingKind.Church)
         {
             var corner = new Vector3(r.Chance(0.5) ? 1 : -1, 0, r.Chance(0.5) ? 1 : -1);
-            var pos = c + new Vector3(corner.X * (sx / 2 - t - 0.6f), y0 + 0.1f + 0.4f, corner.Z * (sz / 2 - t - 0.6f));
+            var pos = c + new Vector3(corner.X * (sx / 2 - t - 0.6f), floor + 0.4f, corner.Z * (sz / 2 - t - 0.6f));
+            if (bunker != null && bunker.ShaftRect.Grow(1.2f).HasPoint(new Vector2(pos.X, pos.Z)))
+                pos = c + new Vector3(-corner.X * (sx / 2 - t - 0.6f), floor + 0.4f, -corner.Z * (sz / 2 - t - 0.6f));
             string table = b.Kind switch { BuildingKind.Barn or BuildingKind.Shed => "scheune", BuildingKind.Shop or BuildingKind.RestStop => "laden", BuildingKind.Workshop => "werkstatt", _ => "haus" };
-            var info = new ContainerInfo { Id = containers.Count, Table = table, Pos = pos, Seed = Rng.Mix(w.SeedHash, (ulong)containers.Count + 5000) };
-            containers.Add(info);
-            var crate = new StaticBody3D { Position = pos, CollisionLayer = 1 | 2 };
-            crate.SetMeta("container", info.Id);
-            crate.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(1.0f, 0.8f, 0.7f) } });
-            crate.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.0f, 0.8f, 0.7f), Material = Art.Crate } });
-            body.GetParent().AddChild(crate);
+            AddCrate(st.Root, containers, w, pos, table);
         }
+
+        if (bunker != null) Entrance(st, b, bunker, iw, r, floor);
     }
 
-    private static void GableRoof(Batch batch, StaticBody3D body, Vector3 baseC, float sx, float sz, bool ridgeAlongX, float rise)
+    /// <summary>Verborgener Zugang im Haus: Teppich über Luke, Kellerregal oder lose Bretter (Kapitel 01b).</summary>
+    private static void Entrance(Structure st, Building b, Bunker bk, InteractWorld iw, Rng r, float floor)
     {
-        var st = batch.Get(Art.Roof);
-        float hx = sx / 2, hz = sz / 2;
-        Vector3 P(float x, float y, float z) => baseC + new Vector3(x, y, z);
-        Vector3[] pts;
-        if (ridgeAlongX)
+        var sr = bk.ShaftRect;
+        var sc = new Vector3(sr.GetCenter().X, floor, sr.GetCenter().Y);
+        float hs = Bunker.ShaftSize;
+        switch (bk.Entrance)
         {
-            var a = P(-hx, 0, -hz); var b = P(hx, 0, -hz); var c = P(hx, 0, hz); var d = P(-hx, 0, hz);
-            var r0 = P(-hx, rise, 0); var r1 = P(hx, rise, 0);
-            Quad(st, a, r0, r1, b);           // Nordseite
-            Quad(st, d, c, r1, r0);           // Südseite
-            Tri(st, a, d, r0); Tri(st, b, r1, c); // Giebel
-            pts = new[] { a, b, c, d, r0, r1 };
+            case BunkerEntrance.Carpet:
+            {
+                var hatch = iw.Create(st.Root, IKind.Hatch, sc + new Vector3(0, -0.03f, -hs / 2), 0, new Vector3(0, 0, hs / 2), new Vector3(hs + 0.06f, 0.06f, hs + 0.04f), Structure.Steel,
+                    "Eine Stahlluke im Boden.", bk.Id);
+                var carpet = iw.Create(st.Root, IKind.Carpet, sc + new Vector3(r.Range(-0.2f, 0.2f), 0.015f, r.Range(-0.2f, 0.2f)), r.Chance(0.5) ? 0 : MathF.PI / 2, Vector3.Zero,
+                    new Vector3(2.3f, 0.03f, 1.7f), Structure.Carpet, "Der Teppich liegt uneben. Darunter klingt der Boden hohl.", bk.Id);
+                carpet.HideWhenOpen = true;
+                break;
+            }
+            case BunkerEntrance.Shelf:
+            {
+                bool alongX = bk.ShelfSide is 0 or 2;
+                // Regal steht über dem Schacht, Rückseite an der Wand
+                float wallSign = bk.ShelfSide is 0 or 3 ? -1 : 1;
+                var wallFace = alongX ? b.Center.Y + wallSign * (b.Size.Y / 2 - 0.3f) : b.Center.X + wallSign * (b.Size.X / 2 - 0.3f);
+                float depth = 1.3f;
+                var center = alongX ? new Vector3(sc.X, floor + 1.0f, wallFace - wallSign * depth / 2) : new Vector3(wallFace - wallSign * depth / 2, floor + 1.0f, sc.Z);
+                float toCenter = alongX ? MathF.Sign(b.Center.X - sc.X) : MathF.Sign(b.Center.Y - sc.Z);
+                if (toCenter == 0) toCenter = 1;
+                var shelf = iw.Create(st.Root, IKind.Shelf, center, alongX ? 0 : MathF.PI / 2, Vector3.Zero, new Vector3(1.9f, 2.0f, depth), Art.Wood,
+                    "Ein schweres Kellerregal. Davor Schleifspuren im Staub.", bk.Id);
+                shelf.OpenOffset = alongX ? new Vector3(toCenter * 1.8f, 0, 0) : new Vector3(0, 0, toCenter * 1.8f);
+                // Schleifspuren auf dem Boden
+                var scuff = center + shelf.OpenOffset * 0.5f;
+                st.Box(Mat.Roof, new Vector3(scuff.X, floor + 0.005f, scuff.Z), alongX ? new Vector3(1.9f, 0.01f, 0.25f) : new Vector3(0.25f, 0.01f, 1.9f), floor, false, null, 1, true);
+                var hatch = iw.Create(st.Root, IKind.Hatch, sc + new Vector3(0, -0.03f, -hs / 2), 0, new Vector3(0, 0, hs / 2), new Vector3(hs + 0.06f, 0.06f, hs + 0.04f), Structure.Steel,
+                    "Eine Stahlluke im Boden.", bk.Id);
+                break;
+            }
+            default:
+            {
+                var boards = iw.Create(st.Root, IKind.Boards, sc + new Vector3(0, 0.03f, 0), r.Range(-0.1f, 0.1f), Vector3.Zero, new Vector3(1.7f, 0.06f, 1.7f), Art.Wood,
+                    "Lose Bretter im Boden. Darunter zieht kühle Luft herauf.", bk.Id);
+                boards.HideWhenOpen = true;
+                break;
+            }
         }
-        else
-        {
-            var a = P(-hx, 0, -hz); var b = P(hx, 0, -hz); var c = P(hx, 0, hz); var d = P(-hx, 0, hz);
-            var r0 = P(0, rise, -hz); var r1 = P(0, rise, hz);
-            Quad(st, a, d, r1, r0);           // Westseite
-            Quad(st, b, r0, r1, c);           // Ostseite
-            Tri(st, a, r0, b); Tri(st, d, c, r1);
-            pts = new[] { a, b, c, d, r0, r1 };
-        }
-        var shape = new ConvexPolygonShape3D { Points = pts };
-        body.AddChild(new CollisionShape3D { Shape = shape });
     }
 
-    private static void Quad(SurfaceTool st, Vector3 a, Vector3 b, Vector3 c, Vector3 d)
-    {
-        Tri(st, a, b, c); Tri(st, a, c, d);
-    }
-
-    private static void Tri(SurfaceTool st, Vector3 a, Vector3 b, Vector3 c)
-    {
-        var n = (c - a).Cross(b - a).Normalized();
-        st.SetColor(new Color(1, 1, 1)); st.SetNormal(n);
-        st.AddVertex(a); st.AddVertex(b); st.AddVertex(c);
-        // Rückseite ebenfalls (Dachuntersicht im Inneren)
-        st.SetNormal(-n);
-        st.AddVertex(a); st.AddVertex(c); st.AddVertex(b);
-    }
-
-    private static void CityBlock(Batch batch, StaticBody3D body, Building b, Rng r)
+    private static void CityBlock(Structure st, Building b, Rng r)
     {
         var c = new Vector3(b.Center.X, 0, b.Center.Y);
         float y0 = b.BaseY;
         float h = MathF.Max(6f, b.Height);
-        Box(batch, body, Art.Facade, c + Vector3.Up * (y0 - 1.5f + (h + 1.5f) / 2), new Vector3(b.Size.X, h + 1.5f, b.Size.Y));
+        // Stahlbeton: ohne Sprengstoff nicht zu zerstören (M3)
+        int main = st.Box(Mat.Facade, c + Vector3.Up * (y0 - 1.5f + (h + 1.5f) / 2), new Vector3(b.Size.X, h + 1.5f, b.Size.Y), y0, true, null, 1, true);
         if (b.Ruined)
         {
-            // eingestürzte Ecke: niedrigere Restgeschosse und Trümmer
             float rx = b.Size.X * r.Range(0.3f, 0.55f), rz = b.Size.Y * r.Range(0.3f, 0.55f);
             var corner = new Vector3((r.Chance(0.5) ? 1 : -1) * (b.Size.X / 2 - rx / 2), 0, (r.Chance(0.5) ? 1 : -1) * (b.Size.Y / 2 - rz / 2));
             float extra = r.Range(3.1f, 9.3f);
-            Box(batch, body, Art.Facade, c + corner + Vector3.Up * (y0 + h + extra / 2), new Vector3(rx, extra, rz));
+            st.Box(Mat.Facade, c + corner + Vector3.Up * (y0 + h + extra / 2), new Vector3(rx, extra, rz), y0, true, null, 1, true);
             for (int k = 0; k < 6; k++)
             {
                 var off = new Vector3(r.Range(-b.Size.X / 2 - 4, b.Size.X / 2 + 4), 0, r.Range(-b.Size.Y / 2 - 4, b.Size.Y / 2 + 4));
                 if (MathF.Abs(off.X) < b.Size.X / 2 && MathF.Abs(off.Z) < b.Size.Y / 2) continue;
                 var sz = new Vector3(r.Range(0.8f, 2.6f), r.Range(0.4f, 1.3f), r.Range(0.8f, 2.6f));
-                Box(batch, body, Art.Concrete, c + off + Vector3.Up * (y0 + sz.Y / 2 - 0.1f), sz);
+                st.Box(Mat.Concrete, c + off + Vector3.Up * (y0 + sz.Y / 2 - 0.1f), sz, y0, true, null, 1, true);
             }
         }
         else
         {
             // Dachaufbau als Kletterziel
             var sz = new Vector3(r.Range(3, 6), r.Range(2.2f, 3.4f), r.Range(3, 6));
-            Box(batch, body, Art.Concrete, c + Vector3.Up * (y0 + h + sz.Y / 2), sz);
+            st.Box(Mat.Concrete, c + Vector3.Up * (y0 + h + sz.Y / 2), sz, y0 + h, true, new[] { main });
         }
     }
 }

@@ -1,10 +1,10 @@
 # Testbericht M1-0.1.0
 
-Datum: 2026-12-05 20:50 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Threads · Modus: ohne Grafik
+Datum: 2026-12-05 20:57 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Threads · Modus: ohne Grafik
 
 | Ergebnis | Prüfung | Messwert |
 |---|---|---|
-| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash 193831BA02E72B8F, 35 Orte, Erzeugung 377 ms |
+| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash 193831BA02E72B8F, 35 Orte, Erzeugung 397 ms |
 | bestanden | Anderer Seed ergibt andere Welt | 5538233A94EE6CD6 |
 | bestanden | Straßenhöhe stetig über Chunkgrenzen | größter Sprung je 0,5 m: 0.15 m |
 | bestanden | Siedlungsverteilung 01a über 5 Seeds | LORD-16: Stadt 1, Dörfer 4 (19/20/17/14 Gebäude), Weiler 10 (3/5/3/3/2/5/6/6/5/4), Einzellagen 18; A1: Stadt 1, Dörfer 5 (16/19/17/16/24 Gebäude), Weiler 10 (2/2/2/5/6/3/2/4/3/3), Einzellagen 25; B2: Stadt 1, Dörfer 6 (16/19/23/17/17/16 Gebäude), Weiler 7 (6/3/5/2/3/3/6), Einzellagen 21; C3: Stadt 1, Dörfer 5 (23/23/15/15/19 Gebäude), Weiler 10 (5/2/5/2/2/2/3/5/2/2), Einzellagen 21; D4: Stadt 1, Dörfer 5 (13/16/23/22/25 Gebäude), Weiler 9 (3/5/3/3/3/5/3/2/5), Einzellagen 22 |
@@ -18,11 +18,11 @@ Datum: 2026-12-05 20:50 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Th
 | bestanden | Beschädigte Kopie: Rückgriff auf älteren Stand, Kopie bleibt erhalten | geladen Spielminute 110, defekt: auto_000012.json: Prüfsumme stimmt nicht |
 | bestanden | Platzmangel: sichtbare Warnung, letzter gültiger Stand bleibt | Schreiben verweigert, Laden weiter möglich |
 | bestanden | Bildzeit-Auswertung (p99, Max, Ausreißer) | p99 7,00 ms, Max 20,0 ms, 1 Bild über Budget, Ergebnis "p99 erreicht, Ausreißer vorhanden" |
-| bestanden | Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick | Ø 0,154 ms, p99 0,216 ms, Max 1,063 ms; nah 137, mittel 137, fern 1226, jagend 90 |
+| bestanden | Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick | Ø 0,158 ms, p99 0,320 ms, Max 1,201 ms; nah 137, mittel 137, fern 1226, jagend 90 |
 | bestanden | Bunkerstufen 1–3 (01b/01c): Anzahl, Verbindung, Erdüberdeckung, Sperre nach Sicherung, Hinweis | LORD-16: S1 13, S2 12, S3 4; A1: S1 20, S2 12, S3 4; B2: S1 19, S2 9, S3 4; C3: S1 16, S2 11, S3 4; D4: S1 22, S2 12, S3 4 · LORD-16 mit Stromsperre: 4 · gleich bei gleichem Seed: ja |
 | bestanden | Statik: Sturz, Decke und Dach stürzen ohne Träger ein, Fundament hält | Teilschaden ja, Sturz hält/fällt True/True, Decke hält bei 2 Wänden True, Einsturz mit Dach True (3 Teile), Trümmer 5 |
 | bestanden | Graben: Grube bis 6 m, Durchbruch öffnet Bunkerdecke | Durchbruch nach 8 Schlägen (OpenedBunker), freie Fläche 15 Schläge bis TooDeep, geänderte Punkte 2 |
 
-**18 bestanden, 0 fehlgeschlagen** · Laufzeit 7.3 s
+**18 bestanden, 0 fehlgeschlagen** · Laufzeit 7.0 s
 
 Hinweis: Diese Tests laufen ohne Fenster. Sie belegen Generator, Logik, Speicherstände und CPU-Zeit der Zombie-Simulation, nicht die Bildzeiten bei 1440p.

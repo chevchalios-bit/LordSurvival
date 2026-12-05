@@ -23,6 +23,13 @@ public partial class Player : CharacterBody3D
     public Action<string> Message;
     public Action<float, float> OnNoise;  // Radius, Dauer
     public Action OnHit;
+    /// <summary>Schlag: Ursprung, Richtung (für Bauteile, Türen, Graben).</summary>
+    public Action<Vector3, Vector3> OnSwing;
+    /// <summary>Leiterbereich an der Position der Hüfte.</summary>
+    public Func<Vector3, bool> OnLadderAt;
+    /// <summary>Unter der Oberfläche, aber in einem Hohlraum (Bunker): keine Rettung auf die Oberfläche.</summary>
+    public Func<Vector3, bool> InCavity;
+    public bool OnLadder { get; private set; }
 
     private CollisionShape3D _shape;
     private CapsuleShape3D _capsule;
@@ -115,6 +122,26 @@ public partial class Player : CharacterBody3D
         var wish = (basis.X * input.X + basis.Z * input.Y);
         wish.Y = 0;
         if (wish.LengthSquared() > 1) wish = wish.Normalized();
+
+        // Leiter: vor = hoch (beim Blick nach unten: runter), Springen löst
+        OnLadder = OnLadderAt != null && OnLadderAt(GlobalPosition + new Vector3(0, 0.9f, 0));
+        if (OnLadder && !Input.IsActionJustPressed("springen"))
+        {
+            float climb = -input.Y;
+            if (_pitch < -0.7f) climb = -climb;
+            // vor/zurück bewegt nur senkrecht, seitlich leicht versetzen
+            var lv = basis.X * input.X * 0.8f;
+            lv.Y = 0;
+            lv.Y = climb * 2.6f * (1f - 0.4f * Inv.Encumbrance);
+            if (IsOnFloor() && climb < 0) lv.Y = 0;
+            Velocity = lv;
+            MoveAndSlide();
+            _wasOnFloor = true; _prevVy = 0; _sprinting = false;
+            SetCrouch(false);
+            KeepInWorld();
+            if (Input.IsActionJustPressed("angriff") && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
+            return;
+        }
 
         bool crouchKey = Input.IsActionPressed("ducken");
         if (Input.IsActionJustPressed("ducken")) _rollWindow = 0.35f;
@@ -302,7 +329,8 @@ public partial class Player : CharacterBody3D
         Noise(14f, 1f);
         float dmg = Inv.Count("rohr") > 0 ? 34f : 14f;
         var fwd = -Cam.GlobalTransform.Basis.Z;
-        Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.5f);
+        int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.5f) ?? -1;
+        if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
         var cp = Cam.Rotation; Cam.Rotation = new Vector3(cp.X, cp.Y, 0.04f);
         GetTree().CreateTimer(0.12).Timeout += () => { if (IsInstanceValid(Cam)) Cam.Rotation = new Vector3(Cam.Rotation.X, Cam.Rotation.Y, 0); };
     }
@@ -336,7 +364,7 @@ public partial class Player : CharacterBody3D
         if (GroundHeight != null)
         {
             float g = GroundHeight(p.X, p.Z);
-            if (p.Y < g - 6f) { p.Y = g + 1f; Velocity = Vector3.Zero; moved = true; Message?.Invoke("Rettung: Figur auf die Geländeoberfläche zurückgesetzt."); }
+            if (p.Y < g - 6f && !(InCavity?.Invoke(p) ?? false)) { p.Y = g + 1f; Velocity = Vector3.Zero; moved = true; Message?.Invoke("Rettung: Figur auf die Geländeoberfläche zurückgesetzt."); }
         }
         if (moved) GlobalPosition = p;
     }

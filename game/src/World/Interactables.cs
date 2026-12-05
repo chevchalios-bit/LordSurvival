@@ -1,0 +1,95 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+
+namespace LordSurvival.World;
+
+public enum IKind : byte { Door, Carpet, Hatch, Shelf, Boards, Grate, Switch, SecDoor, Hint, Note }
+
+/// <summary>Bewegliches oder lesbares Objekt mit dauerhaftem Zustand (Kapitel 01b: Dauerhaftigkeit).</summary>
+public sealed class Interactable
+{
+    public const int Destroyed = 9;
+    public int Id;
+    public IKind Kind;
+    public int State;
+    public float Hp, MaxHp;
+    public int Bunker = -1;
+    public string Text;
+    public Node3D Pivot;              // dreht/verschiebt sich
+    public StaticBody3D Body;
+    public Vector3 BasePos; public float BaseYaw;
+    public Vector3 OpenOffset; public float OpenYaw;
+    public bool HideWhenOpen;
+}
+
+/// <summary>Verwaltet alle beweglichen Objekte einer Welt, Stromzustand der Anlagen und Leiterbereiche.</summary>
+public sealed class InteractWorld
+{
+    public readonly List<Interactable> All = new();
+    public readonly HashSet<int> Powered = new();
+    public readonly List<Aabb> Ladders = new();
+    public readonly Dictionary<int, List<Light3D>> BunkerLights = new();
+
+    public static float HpFor(IKind k) => k switch
+    {
+        IKind.Door => 150, IKind.Boards => 60, IKind.Hatch => 300, IKind.Grate => 400, IKind.Shelf => 220, IKind.SecDoor => 2500, _ => 0,
+    };
+
+    /// <summary>Kasten mit Kollision; Drehpunkt an <paramref name="pivot"/>, Körper um <paramref name="bodyOffset"/> versetzt.</summary>
+    public Interactable Create(Node parent, IKind kind, Vector3 pivot, float yaw, Vector3 bodyOffset, Vector3 size, Material mat, string text = null, int bunker = -1)
+    {
+        var it = new Interactable { Id = All.Count, Kind = kind, Text = text, Bunker = bunker, BasePos = pivot, BaseYaw = yaw };
+        it.MaxHp = it.Hp = HpFor(kind);
+        it.Pivot = new Node3D { Position = pivot, Rotation = new Vector3(0, yaw, 0) };
+        it.Body = new StaticBody3D { Position = bodyOffset };
+        it.Body.SetMeta("interact", it.Id);
+        it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = size } });
+        it.Body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = size, Material = mat }, VisibilityRangeEnd = 110f, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        it.Pivot.AddChild(it.Body);
+        parent.AddChild(it.Pivot);
+        All.Add(it);
+        return it;
+    }
+
+    public void SetState(Interactable it, int state)
+    {
+        it.State = state;
+        Apply(it);
+    }
+
+    public void Apply(Interactable it)
+    {
+        bool gone = it.State == Interactable.Destroyed || (it.State == 1 && it.HideWhenOpen);
+        it.Pivot.Visible = !gone;
+        foreach (var c in it.Body.GetChildren()) if (c is CollisionShape3D cs) cs.SetDeferred("disabled", gone);
+        bool open = it.State == 1;
+        it.Pivot.Position = it.BasePos + (open ? it.OpenOffset : Vector3.Zero);
+        it.Pivot.Rotation = new Vector3(it.Kind == IKind.Hatch && open ? -1.75f : 0, it.BaseYaw + (open ? it.OpenYaw : 0), 0);
+        if (it.Kind == IKind.Switch && it.State == 1 && it.Bunker >= 0) PowerOn(it.Bunker);
+    }
+
+    public void PowerOn(int bunker)
+    {
+        Powered.Add(bunker);
+        if (BunkerLights.TryGetValue(bunker, out var l)) foreach (var x in l) x.Visible = true;
+    }
+
+    public bool OnLadder(Vector3 p)
+    {
+        foreach (var a in Ladders) if (a.HasPoint(p)) return true;
+        return false;
+    }
+
+    /// <summary>Schaden durch Schläge; bei 0 gilt das Objekt als zerstört (Durchgang frei).</summary>
+    public bool Damage(Interactable it, float dmg, out float fraction)
+    {
+        fraction = 1;
+        if (it.MaxHp <= 0 || it.State == Interactable.Destroyed) return false;
+        if (it.Kind is IKind.Door or IKind.Boards or IKind.Shelf) dmg *= 1.3f;
+        it.Hp -= dmg;
+        fraction = Math.Clamp(it.Hp / it.MaxHp, 0, 1);
+        if (it.Hp <= 0) { SetState(it, Interactable.Destroyed); return true; }
+        return false;
+    }
+}

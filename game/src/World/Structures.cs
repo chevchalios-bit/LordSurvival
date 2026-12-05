@@ -52,7 +52,8 @@ public sealed class Structure
 
     public int Id;
     public string Name;
-    public Node3D Root;
+    public readonly Node3D Root = new();
+    private bool _built;
     public StaticBody3D Body;
     public bool CastShadow = true;
     public float VisibilityEnd;     // 0 = unbegrenzt
@@ -106,7 +107,8 @@ public sealed class Structure
 
     public Node3D Instantiate()
     {
-        Root = new Node3D { Name = Name };
+        Root.Name = Name;
+        _built = true;
         Body = new StaticBody3D { Name = "Kollision" };
         Body.SetMeta("structure", Id);
         Root.AddChild(Body);
@@ -183,14 +185,14 @@ public sealed class Structure
 
     public void RequestRebuild()
     {
-        if (Root == null) return;
+        if (!_built) return;
         if (_rebuild != null) { _rebuildAgain = true; return; }
         var snap = Pieces.ToArray();
         _rebuild = Task.Run(() => BuildArrays(snap));
     }
 
     /// <summary>Sofort neu aufbauen (Laden eines Spielstands).</summary>
-    public void RebuildNow() { _rebuild?.Wait(); _rebuild = null; if (Root != null) Upload(BuildArrays()); }
+    public void RebuildNow() { _rebuild?.Wait(); _rebuild = null; if (_built) Upload(BuildArrays()); }
 
     // ------------------------------------------------------------------ Schaden und Statik
 

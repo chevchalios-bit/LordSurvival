@@ -21,6 +21,11 @@ public sealed class Inventory
         ["schrott"] = new("schrott", "Schrott", 1.5f, "Werkstoff"),
         ["holz"] = new("holz", "Holz", 1.0f, "Werkstoff"),
         ["rohr"] = new("rohr", "Stahlrohr", 1.6f, "Nahkampfwaffe"),
+        ["vorschlaghammer"] = new("vorschlaghammer", "Vorschlaghammer", 4.5f, "Werkzeug: Wände, Türen und Decken einschlagen"),
+        ["spitzhacke"] = new("spitzhacke", "Spitzhacke", 3.2f, "Werkzeug: Graben, Mauerwerk"),
+        ["schaufel"] = new("schaufel", "Schaufel", 2.2f, "Werkzeug: Graben"),
+        ["sicherung"] = new("sicherung", "Sicherung", 0.1f, "Ersatzteil für Stromverteiler"),
+        ["antibiotika"] = new("antibiotika", "Antibiotika", 0.05f, "gegen Infektion"),
     };
 
     public readonly Dictionary<string, int> Items = new();
@@ -54,10 +59,17 @@ public sealed class Inventory
         (string id, float w, int min, int max)[] entries = table switch
         {
             "haus" => new[] { ("konserve", 25f, 1, 2), ("wasser", 22f, 1, 2), ("verband", 10f, 1, 2), ("stoff", 20f, 1, 3), ("schrott", 15f, 1, 2), ("holz", 10f, 1, 3), ("schiene", 3f, 1, 1) },
-            "scheune" => new[] { ("holz", 35f, 2, 5), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 10f, 1, 1), ("wasser", 8f, 1, 1) },
+            "scheune" => new[] { ("holz", 35f, 2, 5), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 10f, 1, 1), ("wasser", 8f, 1, 1), ("schaufel", 5f, 1, 1), ("spitzhacke", 3f, 1, 1) },
             "laden" => new[] { ("konserve", 40f, 1, 4), ("wasser", 35f, 1, 3), ("verband", 10f, 1, 2) },
+            "bunker_vorrat" => new[] { ("konserve", 40f, 2, 5), ("wasser", 40f, 2, 4), ("verband", 10f, 1, 3), ("schaufel", 4f, 1, 1) },
+            "bunker_technik" => new[] { ("schrott", 30f, 1, 4), ("sicherung", 8f, 1, 1), ("vorschlaghammer", 6f, 1, 1), ("spitzhacke", 6f, 1, 1), ("stoff", 10f, 1, 2) },
+            "bunker_kranken" => new[] { ("verband", 35f, 2, 5), ("schiene", 20f, 1, 2), ("antibiotika", 25f, 1, 3), ("wasser", 10f, 1, 2) },
+            "bunker_lager" => new[] { ("konserve", 25f, 1, 3), ("wasser", 20f, 1, 3), ("stoff", 15f, 1, 3), ("schrott", 15f, 1, 3), ("spitzhacke", 4f, 1, 1), ("vorschlaghammer", 4f, 1, 1) },
+            "bunker_sicherung" => new[] { ("schrott", 30f, 1, 2), ("stoff", 20f, 1, 2) },
+            "werkstatt" => new[] { ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1), ("spitzhacke", 5f, 1, 1), ("vorschlaghammer", 5f, 1, 1), ("schaufel", 6f, 1, 1) },
             _ => new[] { ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1) },
         };
+        if (table == "bunker_sicherung") res["sicherung"] = 1;   // Pflichtfund vor der Stromsperre (01b)
         int rolls = r.Int(1, 4);
         float total = entries.Sum(e => e.w) + 20f; // 20 = nichts
         for (int k = 0; k < rolls; k++)

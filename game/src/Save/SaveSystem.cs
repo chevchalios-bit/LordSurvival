@@ -55,6 +55,14 @@ public sealed class SaveData
     public string WarningText;
     public float SpawnX, SpawnZ;
     public string CreatedUtc;
+    // M2: Zerstörung, Graben, Bunkerzustand
+    public List<int[]> PieceHp = new();
+    public Dictionary<int, int> InteractStates = new();
+    public Dictionary<int, float> InteractHp = new();
+    public Dictionary<int, float> TerrainEdits = new();
+    public List<int> DugHoles = new();
+    public List<int> BunkersFound = new();
+    public List<int> Powered = new();
 }
 
 /// <summary>

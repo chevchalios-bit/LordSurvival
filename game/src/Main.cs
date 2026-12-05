@@ -33,6 +33,10 @@ public partial class Main : Node3D
     private readonly WorldClock _clock = new();
     private readonly List<BuildingFactory.ContainerInfo> _containers = new();
     private readonly HashSet<int> _looted = new();
+    private readonly List<Structure> _structs = new();
+    private InteractWorld _iw = new();
+    private readonly HashSet<int> _bunkersFound = new();
+    private Interactable _lookInteract;
     private readonly Random _rnd = new();
     private readonly FrameStats _frames = new(1200);
     private readonly Stopwatch _simWatch = new();
@@ -79,6 +83,7 @@ public partial class Main : Node3D
         }
 
         Art.Init();
+        Structure.InitMaterials();
         _hud = new Hud();
         AddChild(_hud);
         _hud.Show(false);
@@ -118,6 +123,7 @@ public partial class Main : Node3D
             await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         }
         Input.ActionRelease("vor");
+        await SmokeM2();
         GD.Print($"RAUCHTEST: {_sim.Active} Zombies, nah {_sim.CountNear}, Horden {_hordes.Hordes.Count}, Chunks {_terrain.LoadedChunks}, Spieler {_player.GlobalPosition}, Gesundheit {_player.Surv.Health:0}, Sim {_simMs:0.000} ms");
         var file = _saves.Write(Snapshot(), true);
         GD.Print("RAUCHTEST: gespeichert " + file);
@@ -127,8 +133,110 @@ public partial class Main : Node3D
         while (_busy || !_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         for (int f = 0; f < 30; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         GD.Print($"RAUCHTEST: geladen, Zombies vorher {zBefore}, nachher {_sim.Active}, Spieler {_player.GlobalPosition}");
+        GD.Print($"RAUCHTEST M2 nach Laden: Zustände {_iw.All.Count(i => i.State != 0)} (vorher {_smokeStates}), zerstörte Bauteile {_structs.Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}");
         GD.Print("RAUCHTEST: Ende");
         GetTree().Quit(0);
+    }
+
+    private int _smokeStates, _smokeDead, _smokeEdits;
+
+    private async Task Frames(int n) { for (int f = 0; f < n; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
+
+    private async Task Teleport(Vector3 p, float yaw = 0, float pitch = 0)
+    {
+        _terrain.LoadBlocking(p, 120f);
+        _player.GlobalPosition = p; _player.ResetMotion(); _player.SetLook(yaw, pitch);
+        await Frames(2);
+    }
+
+    /// <summary>M2-Rauchtest: Bunkerzugang, Leiter, Zerstörung mit Statik, Graben, Strom, Speicherstand.</summary>
+    private async Task SmokeM2()
+    {
+        // a) Teppichluke öffnen
+        var bk = _w.Bunkers.First(b => b.Entrance == BunkerEntrance.Carpet);
+        var carpet = _iw.All.First(i => i.Bunker == bk.Id && i.Kind == IKind.Carpet);
+        var hatch = _iw.All.First(i => i.Bunker == bk.Id && i.Kind == IKind.Hatch);
+        Interact(carpet); Interact(hatch);
+        GD.Print($"RAUCHTEST M2: Bunker {bk.Id} Stufe {bk.Tier}, Teppich {carpet.State}, Luke {hatch.State}, entdeckt {_bunkersFound.Contains(bk.Id)}");
+        // b) im Raum stehen: Boden trägt, keine Rettung an die Oberfläche
+        var r0 = bk.WorldRect(bk.Rooms[0]);
+        var inRoom = new Vector3(r0.GetCenter().X, bk.FloorY + 0.3f, r0.GetCenter().Y);
+        if (bk.ShaftRect.Grow(0.6f).HasPoint(r0.GetCenter())) inRoom.X = r0.Position.X + 0.9f;
+        await Teleport(inRoom);
+        await Frames(90);
+        float yRoom = _player.GlobalPosition.Y;
+        GD.Print($"RAUCHTEST M2: im Bunker Y {yRoom:0.00} (Boden {bk.FloorY:0.00}), im Bunker erkannt {_w.BunkerAt(_player.GlobalPosition) != null}, geschützt {_player.InCavity(_player.GlobalPosition)}");
+        // c) Leiter hoch
+        await Teleport(new Vector3(bk.Shaft.X, bk.FloorY + 0.1f, bk.Shaft.Y + 0.1f), MathF.PI, 0.2f);
+        Input.ActionPress("vor");
+        float maxY = -1e9f;
+        for (int f = 0; f < 480; f++) { await Frames(1); maxY = MathF.Max(maxY, _player.GlobalPosition.Y); }
+        Input.ActionRelease("vor");
+        await Frames(30);
+        GD.Print($"RAUCHTEST M2: Leiter von {bk.FloorY:0.0} bis {maxY:0.0} (Hausboden {bk.TopY:0.0}), jetzt {_player.GlobalPosition.Y:0.0}, auf Leiter {_player.OnLadder}");
+
+        // d) Wand einschlagen, dann Decke ohne Träger
+        var st = _structs[bk.Settlement];
+        var house = _w.Settlements[bk.Settlement].Buildings[bk.Building];
+        var wall = st.Pieces.First(pc => pc.Alive && pc.Kind == PieceKind.Box && pc.Collide && !pc.Indestructible && pc.S.Y > 2.5f && pc.Mat != Mat.Concrete
+                                          && new Vector2(pc.C.X, pc.C.Z).DistanceTo(house.Center) < house.Size.Length() / 2 + 1);
+        var hc = new Vector3(house.Center.X, 0, house.Center.Y);
+        var nrm = new Vector3(wall.C.X - hc.X, 0, wall.C.Z - hc.Z);
+        nrm = wall.S.X < wall.S.Z ? new Vector3(MathF.Sign(nrm.X), 0, 0) : new Vector3(0, 0, MathF.Sign(nrm.Z));
+        var stand = new Vector3(wall.C.X, 0, wall.C.Z) + nrm * 1.6f;
+        stand.Y = _w.Height(stand.X, stand.Z) + 0.2f;
+        await Teleport(stand);
+        _player.Inv.Add("vorschlaghammer", 1);
+        int hits = 0;
+        while (wall.Alive && hits < 30)
+        {
+            var cam = _player.Cam.GlobalPosition;
+            var target = new Vector3(wall.C.X, MathF.Min(cam.Y, wall.C.Y + wall.S.Y / 2 - 0.2f), wall.C.Z);
+            _player.Surv.Stamina = 100;
+            HandleSwing(cam, (target - cam).Normalized());
+            hits++;
+        }
+        await Frames(10);
+        int deadBefore = st.Pieces.Count(pc => !pc.Alive);
+        int collapsed = 0;
+        foreach (var pc in st.Pieces.ToList())
+            if (pc.Alive && !pc.Indestructible && pc.Kind == PieceKind.Box && pc.Supports.Length == 1 && pc.S.Y > 2.5f && new Vector2(pc.C.X, pc.C.Z).DistanceTo(house.Center) < house.Size.Length() / 2 + 0.5f)
+                collapsed += st.Kill(pc.Id);
+        st.RequestRebuild();
+        await Frames(20);
+        GD.Print($"RAUCHTEST M2: Wand nach {hits} Schlägen {(wall.Alive ? "steht" : "zerstört")}, danach Einsturz {collapsed} Teile, Ort jetzt {st.Pieces.Count(pc => !pc.Alive)} zerstört, Neuaufbau läuft {st.Busy}");
+
+        // e) Graben
+        var dig = new Vector3(_spawn.X + 25, 0, _spawn.Y + 25);
+        dig.Y = _w.Height(dig.X, dig.Z) + 0.2f;
+        await Teleport(dig);
+        _player.Inv.Add("spitzhacke", 1);
+        for (int k = 0; k < 6; k++)
+        {
+            _player.Surv.Stamina = 100;
+            var cam = _player.Cam.GlobalPosition;
+            HandleSwing(cam, (new Vector3(0, -1.2f, -1f)).Normalized());
+            await Frames(3);
+        }
+        await Frames(60);
+        GD.Print($"RAUCHTEST M2: Grabungen {_w.Edits.Count}, Spieler Y {_player.GlobalPosition.Y:0.00}, Boden {_w.Height(_player.GlobalPosition.X, _player.GlobalPosition.Z):0.00}");
+
+        // f) Strom in Stufe 3
+        var b3 = _w.Bunkers.FirstOrDefault(b => b.LockedRoom >= 0);
+        if (b3 != null)
+        {
+            var sw = _iw.All.First(i => i.Bunker == b3.Id && i.Kind == IKind.Switch);
+            var sd = _iw.All.First(i => i.Bunker == b3.Id && i.Kind == IKind.SecDoor);
+            Interact(sd); int sd0 = sd.State;
+            Interact(sw); int sw0 = sw.State;
+            _player.Inv.Add("sicherung", 1);
+            Interact(sw); Interact(sd);
+            GD.Print($"RAUCHTEST M2: Stufe 3 Tür ohne Strom {sd0}, Schalter ohne Sicherung {sw0}, mit Sicherung {sw.State}, Strom {_iw.Powered.Contains(b3.Id)}, Tür {sd.State}, Lichter {(_iw.BunkerLights.TryGetValue(b3.Id, out var l) ? l.Count(x => x.Visible) : 0)}");
+        }
+        _smokeStates = _iw.All.Count(i => i.State != 0);
+        _smokeDead = _structs.Sum(x => x.Pieces.Count(pc => !pc.Alive));
+        _smokeEdits = _w.Edits.Count;
+        await Teleport(new Vector3(_spawn.X, _w.Height(_spawn.X, _spawn.Y) + 0.3f, _spawn.Y));
     }
 
     private static void RegisterInput()
@@ -209,7 +317,11 @@ public partial class Main : Node3D
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
         _containers.Clear(); _looted.Clear(); _discovered.Clear(); _kills = 0;
-        foreach (var s in _w.Settlements) _worldRoot.AddChild(BuildingFactory.Build(_w, s, _containers));
+        _iw = new InteractWorld(); _structs.Clear(); _bunkersFound.Clear();
+        var swB = Stopwatch.StartNew();
+        foreach (var s in _w.Settlements) { var st = BuildingFactory.Build(_w, s, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
+        foreach (var bk in _w.Bunkers) { var st = BunkerFactory.Build(_w, bk, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
+        GD.Print($"Gebäude und Bunker: {_structs.Sum(x => x.Pieces.Count)} Bauteile, {_iw.All.Count} bewegliche Objekte, {_w.Bunkers.Count} Bunker, {swB.ElapsedMilliseconds} ms");
 
         _env = new EnvController();
         _worldRoot.AddChild(_env);
@@ -236,6 +348,9 @@ public partial class Main : Node3D
         _player.Message = m => _hud.Message(m, _now);
         _player.WorldHalf = _w.Half;
         _player.GroundHeight = _w.Height;
+        _player.OnSwing = HandleSwing;
+        _player.OnLadderAt = _iw.OnLadder;
+        _player.InCavity = p => _w.BunkerAt(p) != null;
         _player.OnHit = () => _hud.Hurt(0.35f);
 
         string folder = load?.File != null ? Path.GetFileName(Path.GetDirectoryName(load.File)) : SaveSystem.NewWorldFolder(seed);
@@ -402,7 +517,7 @@ public partial class Main : Node3D
         _sim.Update(dt, new ZombieSim.PlayerSense
         {
             Pos = p, NoiseRadius = _player.NoiseRadius, SightRadius = _player.SightRadius(_env.Daylight), Valid = !_player.Surv.Dead,
-            Sheltered = _w.Obstacles.Inside(p.X, p.Z, -0.2f),
+            Sheltered = _w.Obstacles.Inside(p.X, p.Z, -0.2f) || _w.BunkerAt(p) != null,
         }, _rnd);
         _simWatch.Stop();
         _simMs = _simMs * 0.95 + _simWatch.Elapsed.TotalMilliseconds * 0.05;
@@ -465,6 +580,9 @@ public partial class Main : Node3D
             _tSlow = 1f;
             _prevSlow = true;
             _prevSpawned = _pop.Update(p, _clock.TotalHours, _rnd);
+            var bkHere = _w.BunkerAt(p);
+            if (bkHere != null && _bunkersFound.Add(bkHere.Id))
+                _hud.Message($"Bunker entdeckt: Stufe {bkHere.Tier} · {bkHere.TierName} ({bkHere.Rooms.Count(r => !r.Corridor)} Räume)", _now, 7);
             var h = _hordes.Update(_clock.TotalHours, p, _sim, _rnd);
             if (h != null) GD.Print($"Horde {h.Id}: {h.Size} Mitglieder, Route {h.Length:0} m");
             var wmsg = _env.UpdateWeather(_clock.TotalHours);
@@ -479,6 +597,7 @@ public partial class Main : Node3D
             if (msg != null) _hud.Message(msg, _now, 9);
         }
 
+        foreach (var st in _structs) st.Poll();
         _tLook -= dt;
         if (_tLook <= 0 || _searchId >= 0) { _tLook = 0.1f; _prompt = UpdateSearch(_searchId >= 0 ? dt : 0.1f); }
         string prompt = _prompt;
@@ -536,6 +655,7 @@ public partial class Main : Node3D
         at = (Vector3)r["position"];
         if (col == null) return -1;
         if (col.HasMeta("backpack")) { _lookBackpack = col; return -2; }
+        if (col.HasMeta("interact")) { _lookInteract = _iw.All[col.GetMeta("interact").AsInt32()]; return -3; }
         return col.HasMeta("container") ? col.GetMeta("container").AsInt32() : -1;
     }
 
@@ -543,6 +663,7 @@ public partial class Main : Node3D
     {
         int id = LookContainer(out _);
         if (id == -2) { TakeBackpack(_lookBackpack); return; }
+        if (id == -3) { Interact(_lookInteract); return; }
         if (id < 0) return;
         if (_looted.Contains(id)) { _hud.Message("Schon durchsucht. Leer.", _now, 3); return; }
         _searchId = id; _searchT = 0;
@@ -571,6 +692,7 @@ public partial class Main : Node3D
             return "Durchsuchen …";
         }
         if (look == -2) return "E: Rucksack aufnehmen";
+        if (look == -3) return Prompt(_lookInteract);
         if (look >= 0) return _looted.Contains(look) ? "Kiste (leer)" : "E: Kiste durchsuchen";
         return null;
     }
@@ -679,6 +801,18 @@ public partial class Main : Node3D
             d.Backpacks.Add(new BackpackRec { X = bpos.X, Y = bpos.Y - 0.25f, Z = bpos.Z, Items = new Dictionary<string, int>(bp.Items) });
         }
         d.WeatherTarget = _env.Target.ToString(); d.WarningText = _env.WarningText;
+        foreach (var st in _structs)
+            foreach (var pc in st.Pieces)
+                if (pc.Kind != PieceKind.Rubble && !pc.Indestructible && pc.Hp < pc.MaxHp) d.PieceHp.Add(new[] { st.Id, pc.Id, pc.Alive ? Math.Max(1, (int)(pc.Hp * 10)) : 0 });
+        foreach (var it in _iw.All)
+        {
+            if (it.State != 0) d.InteractStates[it.Id] = it.State;
+            if (it.MaxHp > 0 && it.Hp < it.MaxHp) d.InteractHp[it.Id] = it.Hp;
+        }
+        foreach (var (k, v) in _w.Edits) d.TerrainEdits[k] = v;
+        d.DugHoles = _w.DugHoles.ToList();
+        d.BunkersFound = _bunkersFound.ToList();
+        d.Powered = _iw.Powered.ToList();
         return d;
     }
 
@@ -694,6 +828,7 @@ public partial class Main : Node3D
         _player.Inv.Items.Clear();
         foreach (var (k, v) in d.Inventory) if (Inventory.Defs.ContainsKey(k)) _player.Inv.Add(k, v);
         foreach (var id in d.LootedContainers) _looted.Add(id);
+        ApplyWorldChanges(d);
         _kills = d.Kills;
         if (d.SpawnX != 0 || d.SpawnZ != 0) _spawn = new Vector2(d.SpawnX, d.SpawnZ);
 
@@ -838,5 +973,180 @@ public partial class Main : Node3D
             if (append) File.AppendAllText(f, text); else File.WriteAllText(f, text);
         }
         catch (Exception e) { GD.PushWarning("Log nicht schreibbar: " + e.Message); }
+    }
+
+    // ------------------------------------------------------------------ M2: Zerstörung, Graben, Zugänge
+
+    private void ApplyWorldChanges(SaveData d)
+    {
+        foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, h);
+        foreach (var c in d.DugHoles) _w.SetDugHole(c);
+        var touched = new HashSet<Structure>();
+        foreach (var e in d.PieceHp.OrderBy(e => e[0]).ThenBy(e => e[1]))
+        {
+            if (e.Length < 3 || e[0] < 0 || e[0] >= _structs.Count) continue;
+            var st = _structs[e[0]];
+            if (e[1] < 0 || e[1] >= st.Pieces.Count) continue;
+            if (e[2] == 0) st.Kill(e[1]); else st.Pieces[e[1]].Hp = e[2] / 10f;
+            touched.Add(st);
+        }
+        foreach (var st in touched) st.RebuildNow();
+        foreach (var b in d.Powered) _iw.PowerOn(b);
+        foreach (var (id, hp) in d.InteractHp) if (id >= 0 && id < _iw.All.Count) _iw.All[id].Hp = hp;
+        foreach (var (id, state) in d.InteractStates) if (id >= 0 && id < _iw.All.Count) _iw.SetState(_iw.All[id], state);
+        foreach (var b in d.BunkersFound) _bunkersFound.Add(b);
+    }
+
+    private float StructureDamage()
+    {
+        var inv = _player.Inv;
+        return inv.Count("vorschlaghammer") > 0 ? 70f : inv.Count("spitzhacke") > 0 ? 30f : inv.Count("rohr") > 0 ? 12f : 5f;
+    }
+
+    private static string MatName(Mat m) => m switch
+    {
+        Mat.Wood => "Holz", Mat.Brick => "Mauerwerk", Mat.Plaster => "Putzwand", Mat.Concrete => "Beton", Mat.Roof => "Dach", Mat.Steel => "Stahl", _ => "Bauteil",
+    };
+
+    /// <summary>Schlag ohne Zombietreffer: Bauteil, Tür/Regal/Luke oder Gelände (Graben).</summary>
+    private void HandleSwing(Vector3 from, Vector3 dir)
+    {
+        var q = PhysicsRayQueryParameters3D.Create(from, from + dir * 2.6f);
+        q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
+        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+        if (r.Count == 0) return;
+        var col = r["collider"].AsGodotObject() as Node;
+        var at = (Vector3)r["position"];
+        if (col == null) return;
+        if (col.HasMeta("structure") && col is StaticBody3D body)
+        {
+            int shapeIdx = r["shape"].AsInt32();
+            uint owner = body.ShapeFindOwner(shapeIdx);
+            if (body.ShapeOwnerGetOwner(owner) is not Node sn || !sn.HasMeta("piece")) return;
+            var st = _structs[col.GetMeta("structure").AsInt32()];
+            var pc = st.Pieces[sn.GetMeta("piece").AsInt32()];
+            var res = st.Damage(pc.Id, StructureDamage());
+            if (res.Indestructible) { _hud.Message(pc.Mat == Mat.Facade ? "Stahlbeton. Ohne Sprengstoff kein Durchkommen." : "Zu massiv für Handwerkzeug.", _now, 2); return; }
+            if (res.Destroyed)
+            {
+                _player.Noise(res.Collapsed > 0 ? 45f : 22f, 1.5f);
+                _hud.Message(res.Collapsed > 0 ? $"{MatName(pc.Mat)} eingeschlagen. Ohne Träger stürzen {res.Collapsed} Bauteile ein!" : $"{MatName(pc.Mat)} eingeschlagen.", _now, 4);
+            }
+            else _hud.Message($"{MatName(pc.Mat)}: {res.Fraction * 100:0} %" + (_player.Inv.Count("vorschlaghammer") == 0 ? " · mit Vorschlaghammer geht es schneller" : ""), _now, 1.5f);
+            return;
+        }
+        if (col.HasMeta("interact"))
+        {
+            var it = _iw.All[col.GetMeta("interact").AsInt32()];
+            if (it.MaxHp <= 0) return;
+            if (_iw.Damage(it, StructureDamage(), out float fr)) { _player.Noise(25f, 1f); _hud.Message("Eingeschlagen. Der Weg ist frei.", _now, 3); OnOpened(it); }
+            else _hud.Message($"{KindName(it.Kind)}: {fr * 100:0} %", _now, 1.5f);
+            return;
+        }
+        if (col.HasMeta("terrain"))
+        {
+            var inv = _player.Inv;
+            float amount = inv.Count("spitzhacke") > 0 ? 0.45f : inv.Count("schaufel") > 0 ? 0.35f : 0f;
+            if (amount <= 0) { _hud.Message("Zum Graben brauchst du eine Schaufel oder Spitzhacke.", _now, 2); return; }
+            if (!_player.Surv.UseStamina(4f)) return;
+            var res = _w.Dig(at.X, at.Z, amount, out int vi, out int vj);
+            switch (res)
+            {
+                case WorldGen.DigResult.Building: _hud.Message("Hier steht ein Fundament im Weg.", _now, 2); return;
+                case WorldGen.DigResult.TooDeep: _hud.Message("Tiefer geht es hier nicht: Fels und Grundwasser.", _now, 2); return;
+                case WorldGen.DigResult.OpenedBunker: _hud.Message("Unter der Erde: eine Betondecke! Mit schwerem Werkzeug lässt sie sich durchschlagen.", _now, 6); break;
+            }
+            _terrain.Invalidate(vi, vj);
+            _player.Noise(10f, 0.5f);
+        }
+    }
+
+    private static string KindName(IKind k) => k switch
+    {
+        IKind.Door => "Tür", IKind.Hatch => "Luke", IKind.Shelf => "Regal", IKind.Boards => "Bretter", IKind.Grate => "Gitter", IKind.SecDoor => "Sicherheitstür", _ => "Objekt",
+    };
+
+    private string Prompt(Interactable it)
+    {
+        if (it.State == Interactable.Destroyed) return null;
+        bool power = it.Bunker >= 0 && _iw.Powered.Contains(it.Bunker);
+        return it.Kind switch
+        {
+            IKind.Door => it.State == 0 ? "E: Tür öffnen" : "E: Tür schließen",
+            IKind.Carpet => it.Text + " E: Teppich zurückschlagen",
+            IKind.Hatch => it.State == 0 ? "E: Luke öffnen" : "E: Luke schließen",
+            IKind.Shelf => it.State == 0 ? it.Text + " E: Regal verschieben" : "E: Regal zurückschieben",
+            IKind.Boards => it.Text + " E: Bretter entfernen",
+            IKind.Grate => it.Text + " E: Gitter öffnen",
+            IKind.Switch => it.State == 1 ? "Stromverteiler: Strom ein" : _player.Inv.Count("sicherung") > 0 ? "E: Sicherung einsetzen und Strom einschalten" : "Stromverteiler: Sicherung fehlt",
+            IKind.SecDoor => !power ? "Sicherheitstür. Ohne Strom bewegt sie sich nicht." : it.State == 0 ? "E: Sicherheitstür öffnen" : "E: Sicherheitstür schließen",
+            IKind.Note => "E: Notiz lesen",
+            _ => it.Text,
+        };
+    }
+
+    private void Interact(Interactable it)
+    {
+        if (it == null || it.State == Interactable.Destroyed) return;
+        switch (it.Kind)
+        {
+            case IKind.Door or IKind.Hatch:
+                _iw.SetState(it, it.State == 0 ? 1 : 0);
+                _player.Noise(6f, 0.4f);
+                if (it.State == 1) OnOpened(it);
+                break;
+            case IKind.Carpet:
+                _iw.SetState(it, 1);
+                _hud.Message("Unter dem Teppich: eine Stahlluke im Boden!", _now, 5);
+                break;
+            case IKind.Shelf:
+                if (!_player.Surv.UseStamina(15f)) { _hud.Message("Zu erschöpft, um das Regal zu bewegen.", _now, 3); return; }
+                _iw.SetState(it, it.State == 0 ? 1 : 0);
+                _player.Noise(14f, 1f);
+                if (it.State == 1) _hud.Message("Hinter dem Regal: eine Luke im Boden.", _now, 5);
+                break;
+            case IKind.Boards:
+                _iw.SetState(it, 1);
+                _player.Inv.Add("holz", 2);
+                _player.Noise(10f, 0.8f);
+                _hud.Message("Unter den Brettern führt ein Schacht mit Leiter in die Tiefe. (+2 Holz)", _now, 5);
+                OnOpened(it);
+                break;
+            case IKind.Grate:
+                _iw.SetState(it, 1);
+                _player.Noise(10f, 0.8f);
+                _hud.Message("Im Brunnen führt eine Leiter hinab. Kein Wasser, nur kühle Luft.", _now, 5);
+                OnOpened(it);
+                break;
+            case IKind.Switch:
+                if (it.State == 1) return;
+                if (!_player.Inv.Take("sicherung")) { _hud.Message("Im Verteiler fehlt eine Sicherung. Vielleicht liegt eine in einem der Räume.", _now, 4); return; }
+                _iw.SetState(it, 1);
+                _player.Noise(20f, 2f);
+                _hud.Message("Der Generator springt an. Licht! Die Sicherheitstür hat jetzt Strom.", _now, 6);
+                break;
+            case IKind.SecDoor:
+                if (it.Bunker < 0 || !_iw.Powered.Contains(it.Bunker)) { _hud.Message("Ohne Strom bewegt sich die Sicherheitstür nicht.", _now, 3); return; }
+                _iw.SetState(it, it.State == 0 ? 1 : 0);
+                _player.Noise(12f, 1f);
+                break;
+            case IKind.Note:
+                if (it.State == 0) _iw.SetState(it, 2);
+                _hud.Message(it.Text, _now, 12);
+                break;
+            default:
+                if (it.Text != null) _hud.Message(it.Text, _now, 6);
+                break;
+        }
+    }
+
+    private void OnOpened(Interactable it)
+    {
+        if (it.Bunker < 0 || it.Bunker >= _w.Bunkers.Count) return;
+        if (it.Kind is IKind.Hatch or IKind.Boards or IKind.Grate)
+        {
+            var bk = _w.Bunkers[it.Bunker];
+            if (_bunkersFound.Add(bk.Id)) _hud.Message($"Zugang gefunden: Stufe {bk.Tier} · {bk.TierName}", _now, 6);
+        }
     }
 }

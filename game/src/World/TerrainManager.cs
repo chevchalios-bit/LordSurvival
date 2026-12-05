@@ -30,6 +30,7 @@ public partial class TerrainManager : Node3D
         public int Lod = -1;
         public bool Collision;
         public bool Pending;
+        public bool Dirty;
         public MeshInstance3D Mesh;
         public StaticBody3D Body;
         public MultiMeshInstance3D Pines, Broads;
@@ -153,9 +154,24 @@ public partial class TerrainManager : Node3D
             c.Pending = false;
             if (j.Verts == null) continue;
             Apply(c, j);
+            if (c.Dirty) { c.Dirty = false; c.Lod = -1; _lastScan = 0; }
             uploads++;
         }
         LastUploads = uploads;
+    }
+
+    /// <summary>Gelände um einen geänderten Stützpunkt neu aufbauen (Graben). Der alte Stand bleibt bis zum Austausch sichtbar.</summary>
+    public void Invalidate(int gi, int gk)
+    {
+        int per = (int)(ChunkSize / WorldGen.Cell);
+        for (int dx = -1; dx <= 0; dx++)
+            for (int dz = -1; dz <= 0; dz++)
+            {
+                int cx = (gi + dx) / per, cz = (gk + dz) / per;
+                if (!_chunks.TryGetValue((cx, cz), out var c)) continue;
+                if (c.Pending) c.Dirty = true; else c.Lod = -1;
+            }
+        _lastScan = 0;
     }
 
     private void Unload(Vector3 p)
@@ -197,11 +213,14 @@ public partial class TerrainManager : Node3D
         for (int b = 0; b < n; b++)
             for (int a = 0; a < n; a++)
             {
+                // offene Zellen (Schacht, gegrabener Durchbruch) nur in voller Auflösung auslassen
+                if (step == 1 && _w.IsHole(i0 + a, k0 + b)) continue;
                 int v0 = b * (n + 1) + a, v1 = v0 + 1, v2 = v0 + n + 1, v3 = v2 + 1;
                 // Godot: Vorderseite im Uhrzeigersinn
                 idx.Add(v0); idx.Add(v1); idx.Add(v2);
                 idx.Add(v1); idx.Add(v3); idx.Add(v2);
             }
+        int mainIdx = idx.Count;
         // Schürzen gegen Risse zwischen Detailstufen
         int sv = vcount;
         void Skirt(Func<int, int> edge, bool flip)
@@ -228,9 +247,9 @@ public partial class TerrainManager : Node3D
 
         if (j.Collision)
         {
-            var faces = new Vector3[n * n * 6];
+            var faces = new Vector3[mainIdx];
             int f = 0;
-            for (int q = 0; q < n * n * 6; q++) faces[f++] = verts[j.Indices[q]];
+            for (int q = 0; q < mainIdx; q++) faces[f++] = verts[j.Indices[q]];
             j.Faces = faces;
         }
         if (j.Trees) PlaceTrees(j);
@@ -281,6 +300,7 @@ public partial class TerrainManager : Node3D
         if (j.Collision && j.Faces != null)
         {
             c.Body = new StaticBody3D();
+            c.Body.SetMeta("terrain", true);
             var shape = new ConcavePolygonShape3D();
             shape.SetFaces(j.Faces);
             c.Body.AddChild(new CollisionShape3D { Shape = shape });
