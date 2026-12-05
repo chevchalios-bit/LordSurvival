@@ -38,6 +38,12 @@ public static class BuildingFactory
             }
         }
         foreach (var bd in w.Boards.Where(x => x.Settlement == si)) Board(st, bd, iw, s);
+        // Auftragsgut in Gebäuden (Kapitel 09)
+        foreach (var q in w.Quests.Where(q => q.Type == QuestType.Bergen && q.TargetSettlement == si && q.AtBuilding))
+        {
+            var cg = iw.Create(st.Root, IKind.Cargo, QuestGen.CargoInBuilding(s.Buildings[q.TargetBuilding]), 0.4f, Vector3.Zero, new Vector3(0.55f, 0.32f, 0.38f), Structure.Steel, q.Cargo);
+            cg.Tag = q.Id; cg.HideWhenOpen = true;
+        }
         return st;
     }
 

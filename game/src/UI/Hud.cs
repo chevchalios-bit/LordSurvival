@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Godot;
 using LordSurvival.Actors;
@@ -115,6 +116,7 @@ public partial class Hud : CanvasLayer
     public Control Dialog;
     private Label _dlgTitle, _dlgBody;
     private VBoxContainer _dlgButtons;
+    private ScrollContainer _dlgScroll;
 
     private void BuildDialog()
     {
@@ -129,9 +131,12 @@ public partial class Hud : CanvasLayer
         v.AddThemeConstantOverride("separation", 12);
         panel.AddChild(v);
         _dlgTitle = L(v, 22, Ink);
-        _dlgBody = L(v, 16, Ink);
+        var scroll = new ScrollContainer { CustomMinimumSize = new Vector2(716, 0), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        v.AddChild(scroll);
+        _dlgScroll = scroll;
+        _dlgBody = L(scroll, 16, Ink);
         _dlgBody.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        _dlgBody.CustomMinimumSize = new Vector2(716, 0);
+        _dlgBody.CustomMinimumSize = new Vector2(700, 0);
         _dlgButtons = new VBoxContainer();
         _dlgButtons.AddThemeConstantOverride("separation", 6);
         v.AddChild(_dlgButtons);
@@ -141,6 +146,10 @@ public partial class Hud : CanvasLayer
     public void ShowDialog(string title, string body, IList<(string label, Action act)> buttons)
     {
         _dlgTitle.Text = title; _dlgBody.Text = body;
+        // langer Aushang: Text rollbar, Knöpfe bleiben sichtbar
+        int lines = body.Split('\n').Sum(l => 1 + l.Length / 85);
+        _dlgScroll.CustomMinimumSize = new Vector2(716, Math.Min(lines * 22 + 8, 380));
+        _dlgScroll.ScrollVertical = 0;
         foreach (var c in _dlgButtons.GetChildren()) c.QueueFree();
         foreach (var (label, act) in buttons)
         {

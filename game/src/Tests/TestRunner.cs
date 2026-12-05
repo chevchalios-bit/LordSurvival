@@ -453,6 +453,7 @@ public static class TestRunner
         bool ok = true;
         int total = 0, boards = 0;
         var types = new Dictionary<QuestType, int>();
+        var tiers = new Dictionary<int, int>();
         foreach (var seed in new[] { "LORD-16", "A", "Tal-7", "Nebel", "x99" })
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
@@ -460,18 +461,22 @@ public static class TestRunner
             foreach (var q in w.Quests)
             {
                 types[q.Type] = types.GetValueOrDefault(q.Type) + 1;
-                var b = w.Bunkers[q.Bunker];
-                bool good = q.Text.Length > 40 && !q.Text.Contains('{') && !q.DoneText.Contains('{') && q.Rewards.Length == 3
+                tiers[q.Tier] = tiers.GetValueOrDefault(q.Tier) + 1;
+                var b = q.Bunker >= 0 ? w.Bunkers[q.Bunker] : null;
+                var bd = q.AtBuilding ? w.Settlements[q.TargetSettlement].Buildings[q.TargetBuilding] : null;
+                bool good = q.Text.Length > 40 && !q.Text.Contains('{') && !q.DoneText.Contains('{') && q.Rewards.Length == 3 && q.Tier >= 1 && q.Tier <= 6
                             && q.Rewards.All(r => r.Items.All(x => Inventory.Defs.ContainsKey(x.id)))
                             && w.Boards.Any(x => x.Settlement == q.Settlement)
-                            && (q.Type != QuestType.Strom || b.Tier == 3)
-                            && (q.Type != QuestType.Raeumen || b.Tier >= 2)
-                            && (q.Type != QuestType.Bergen || (q.CargoRoom >= 0 && q.CargoRoom < b.Rooms.Count && !b.Rooms[q.CargoRoom].Corridor && q.Cargo != null));
-                if (!good) { ok = false; sb.Append($"{seed}: Auftrag {q.Id} ungültig; "); }
+                            && (q.Type != QuestType.Strom || b?.Tier == 3)
+                            && (q.Type != QuestType.Raeumen || b?.Tier >= 2 || (bd != null && q.Count == QuestGen.ClearCount[q.Tier]))
+                            && (q.Type != QuestType.Liefern || (q.Item != null && Inventory.Defs.ContainsKey(q.Item) && q.Count > 0))
+                            && (q.Type != QuestType.Bergen || q.Cargo != null && (bd != null ? bd.Enterable && bd.Kind != BuildingKind.CityBlock : q.CargoRoom >= 0 && q.CargoRoom < b.Rooms.Count && !b.Rooms[q.CargoRoom].Corridor))
+                            && (b != null || bd != null || q.Type == QuestType.Liefern);
+                if (!good) { ok = false; sb.Append($"{seed}: Auftrag {q.Id} ({q.Type}) ungültig; "); }
             }
             foreach (var bd in w.Boards)
                 if (w.Obstacles.Inside(bd.Pos.X, bd.Pos.Z, 1f)) { ok = false; sb.Append($"{seed}: Aushang im Gebäude; "); }
-            if (w.Quests.GroupBy(q => q.Bunker).Any(g => g.Count(q => q.Type == QuestType.Bergen) > 1)) { ok = false; sb.Append($"{seed}: doppelte Bergung; "); }
+            if (w.Quests.Where(q => q.Bunker >= 0).GroupBy(q => q.Bunker).Any(g => g.Count(q => q.Type == QuestType.Bergen) > 1)) { ok = false; sb.Append($"{seed}: doppelte Bergung; "); }
             var w2 = new WorldGen(new WorldConfig { Seed = seed });
             if (w2.Quests.Count != w.Quests.Count || w2.Quests.Zip(w.Quests).Any(p => p.First.Text != p.Second.Text)) { ok = false; sb.Append($"{seed}: nicht reproduzierbar; "); }
         }
@@ -491,8 +496,8 @@ public static class TestRunner
         var opts = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
         var back = System.Text.Json.JsonSerializer.Deserialize<SaveData>(System.Text.Json.JsonSerializer.Serialize(data, opts), opts);
         bool e = back.QuestActive == 5 && back.QuestStage == QuestLog.Carried && back.QuestsDone.Contains(3) && back.QuestRewards[3] == "Arznei";
-        ok &= a && b1 && c && d && e && boards > 0 && types.Count == 4;
-        Check("Aufträge: Aushänge, Ziele, Belohnungswahl, Ablauf und Speicherstand", ok,
-            $"{boards} Aushänge, {total} Aufträge in 5 Welten ({string.Join(", ", types.Select(kv => $"{kv.Key} {kv.Value}"))}); Ablauf {(a && b1 && c && d ? "ok" : "FEHLER")}, Speichern {(e ? "ok" : "FEHLER")}" + (sb.Length > 0 ? " · " + sb : ""));
+        ok &= a && b1 && c && d && e && boards > 0 && types.Count == 5 && tiers.Count == 6;
+        Check("Aufträge: Aushänge, Bunker- und Gebäudeziele Stufe 1–6, Belohnungswahl, Ablauf und Speicherstand", ok,
+            $"{boards} Aushänge, {total} Aufträge in 5 Welten ({string.Join(", ", types.Select(kv => $"{kv.Key} {kv.Value}"))}; Stufen {string.Join(", ", tiers.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}: {kv.Value}"))}); Ablauf {(a && b1 && c && d ? "ok" : "FEHLER")}, Speichern {(e ? "ok" : "FEHLER")}" + (sb.Length > 0 ? " · " + sb : ""));
     }
 }

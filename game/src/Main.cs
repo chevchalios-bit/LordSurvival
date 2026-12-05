@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.3.0";
+    public const string Version = "M2-0.4.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -274,6 +274,18 @@ public partial class Main : Node3D
             AcceptQuest(q2);
             UpdateQuest(_player.GlobalPosition);
             GD.Print($"RAUCHTEST M2: Auftrag {qb.Id} ({qb.Type}) Aushang offen {dlg}, Gut {cargo.State}, Stufe nach Aufnahme {stage}, erledigt {_quests.Done.Contains(qb.Id)}, Last {before:0.0} → {after:0.0} kg (Gut ab, Belohnung dazu), Gut abgegeben {_player.Inv.Count("auftragsgut") == 0}, zweiter Auftrag {q2.Id} ({q2.Type}) aktiv {_quests.Active == q2.Id}, Dialog zu {!_hud.Dialog.Visible}");
+            // i) Gebäudeauftrag mit Stufe: Wächter erscheinen beim Annähern, alle besiegen → erfüllt
+            var qg = _w.Quests.Where(q => q.AtBuilding && q.Type == QuestType.Raeumen && _quests.IsOpen(q)).OrderByDescending(q => q.Tier).First();
+            AbandonQuest(q2);
+            AcceptQuest(qg);
+            var near = qg.TargetPos + new Vector2(25, 25);
+            await Teleport(new Vector3(near.X, _w.Height(near.X, near.Y) + 0.5f, near.Y));
+            UpdateQuest(_player.GlobalPosition);
+            int guards = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.QuestMark[i] != 0);
+            float hp = Enumerable.Range(0, ZombieSim.Capacity).Where(i => _sim.State[i] != ZState.Free && _sim.QuestMark[i] != 0).Select(i => _sim.Hp[i]).DefaultIfEmpty(0).Max();
+            for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.QuestMark[i] != 0) _sim.Kill(i);
+            UpdateQuest(_player.GlobalPosition);
+            GD.Print($"RAUCHTEST M2: Gebäudeauftrag {qg.Id} Stufe {qg.Tier} ({qg.Place}), Wächter {guards}/{qg.Count}, Lebenspunkte {hp:0}, nach Besiegen Stufe {_quests.Stage} (2 = erfüllt), zweiter Auftrag gescheitert {_quests.Failed.Contains(q2.Id)}");
             _smokeQuest = (_quests.Active, _quests.Done.Count);
         }
         _smokeStates = _iw.All.Count(i => i.State != 0);
@@ -841,7 +853,7 @@ public partial class Main : Node3D
             d.Zombies.Add(new ZombieRec
             {
                 X = _sim.X[i], Z = _sim.Z[i], H = _sim.Heading[i], Hp = _sim.Hp[i], Sp = _sim.Speed[i], S = _sim.RouteS[i], Lat = _sim.Lat[i],
-                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1,
+                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i],
             });
         }
         foreach (var h in _hordes.Hordes.Values)
@@ -871,7 +883,7 @@ public partial class Main : Node3D
         d.BunkersFound = _bunkersFound.ToList();
         d.Powered = _iw.Powered.ToList();
         d.BunkersPopulated = _bunkersPopulated.ToList();
-        d.QuestActive = _quests.Active; d.QuestStage = _quests.Stage; d.QuestAccepted = _quests.AcceptedHours;
+        d.QuestActive = _quests.Active; d.QuestStage = _quests.Stage; d.QuestAccepted = _quests.AcceptedHours; d.QuestSpawned = _quests.Spawned;
         d.QuestsDone = _quests.Done.ToList(); d.QuestsFailed = _quests.Failed.ToList();
         d.QuestRewards = new Dictionary<int, string>(_quests.Chosen);
         return d;
@@ -914,6 +926,7 @@ public partial class Main : Node3D
             _sim.Heading[i] = z.H; _sim.Hp[i] = z.Hp; _sim.Speed[i] = z.Sp; _sim.RouteS[i] = z.S; _sim.Lat[i] = z.Lat;
             _sim.HomeX[i] = z.HX; _sim.HomeZ[i] = z.HZ; _sim.Scale[i] = z.Sc; _sim.Tint[i] = (byte)z.Tint;
             if (z.B > 0 && z.B - 1 < _w.Bunkers.Count) _sim.PlaceInBunker(i, _w.Bunkers[z.B - 1]);
+            _sim.QuestMark[i] = (byte)z.Q;
             if (z.Hid >= 0 && _hordes.Hordes.TryGetValue(z.Hid, out var h)) h.Alive++;
         }
         _pop.Tiles.Clear();
@@ -1066,6 +1079,7 @@ public partial class Main : Node3D
         _quests.Active = d.QuestActive >= 0 && d.QuestActive < nq ? d.QuestActive : -1;
         _quests.Stage = _quests.Active >= 0 ? d.QuestStage : 0;
         _quests.AcceptedHours = d.QuestAccepted;
+        _quests.Spawned = _quests.Active >= 0 && d.QuestSpawned;
         foreach (var q in d.QuestsDone) if (q >= 0 && q < nq) _quests.Done.Add(q);
         foreach (var q in d.QuestsFailed) if (q >= 0 && q < nq) _quests.Failed.Add(q);
         foreach (var (k, v) in d.QuestRewards) _quests.Chosen[k] = v;
@@ -1277,40 +1291,70 @@ public partial class Main : Node3D
     private QuestFacts FactsFor(QuestDef q)
     {
         int alive = 0;
-        for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.BunkerId[i] == q.Bunker) alive++;
+        if (q.AtBuilding) { for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.QuestMark[i] != 0) alive++; }
+        else if (q.Bunker >= 0) { for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.BunkerId[i] == q.Bunker) alive++; }
         return new QuestFacts
         {
-            Found = _bunkersFound.Contains(q.Bunker), Populated = _bunkersPopulated.Contains(q.Bunker), Powered = _iw.Powered.Contains(q.Bunker),
+            Found = q.Bunker >= 0 && _bunkersFound.Contains(q.Bunker),
+            Populated = q.AtBuilding ? (q.Count == 0 || _quests.Spawned) : q.Bunker >= 0 && _bunkersPopulated.Contains(q.Bunker),
+            Powered = q.Bunker >= 0 && _iw.Powered.Contains(q.Bunker),
             Carrying = _player.Inv.Count("auftragsgut") > 0, Alive = alive,
+            HasItems = q.Item != null && _player.Inv.Count(q.Item) >= q.Count,
         };
     }
+
+    /// <summary>Befallene am Zielgebäude erst beim Annähern erzeugen (Stufe bestimmt Anzahl und Zähigkeit).</summary>
+    private void SpawnQuestGuards(QuestDef q)
+    {
+        var bd = _w.Settlements[q.TargetSettlement].Buildings[q.TargetBuilding];
+        var rnd = new Random((int)(Rng.Mix(_w.SeedHash, (ulong)q.Id + 777) & 0x7FFFFFFF));
+        int made = 0;
+        for (int k = 0; k < q.Count * 4 && made < q.Count; k++)
+        {
+            float a = (float)(rnd.NextDouble() * Math.Tau), r = MathF.Max(bd.Size.X, bd.Size.Y) * 0.5f + 2f + (float)rnd.NextDouble() * 7f;
+            float x = bd.Center.X + MathF.Cos(a) * r, z = bd.Center.Y + MathF.Sin(a) * r;
+            if (_w.Obstacles.Inside(x, z, 0.4f)) continue;
+            int i = _sim.Spawn(x, z, rnd, ZState.Idle);
+            if (i < 0) break;
+            float tough = QuestGen.Toughness[Math.Clamp(q.Tier, 1, QuestGen.MaxTier)];
+            _sim.Hp[i] = 100f * tough; _sim.Scale[i] *= 0.95f + 0.1f * tough;
+            _sim.QuestMark[i] = 1;
+            made++;
+        }
+        _quests.Spawned = true;
+        if (made < q.Count) GD.PushWarning($"Auftrag {q.Id}: nur {made}/{q.Count} Gegner erzeugt");
+        _hud.Message($"Um {QuestGen.KindName(bd.Kind)} treiben sich {made} Befallene herum (Stufe {q.Tier}: {QuestGen.TierNames[q.Tier]}).", _now, 6);
+    }
+
+    private void ClearQuestMarks() { for (int i = 0; i < ZombieSim.Capacity; i++) _sim.QuestMark[i] = 0; }
 
     /// <summary>Stand prüfen und Zielzeile setzen (Teilziele mit Richtung und Entfernung).</summary>
     private void UpdateQuest(Vector3 p)
     {
         if (_quests.Active < 0) { _hud.SetQuest(null); return; }
         var q = _w.Quests[_quests.Active];
+        var me = new Vector2(p.X, p.Z);
+        if (q.AtBuilding && q.Count > 0 && !_quests.Spawned && me.DistanceTo(q.TargetPos) < 140f) SpawnQuestGuards(q);
         var f = FactsFor(q);
         if (_quests.Evaluate(q, f)) _hud.Message($"Auftrag erfüllt: {q.Title}. Zurück zum Aushang in {_w.Settlements[q.Settlement].Name}.", _now, 8);
-        var me = new Vector2(p.X, p.Z);
         var board = _w.Boards.First(b => b.Settlement == q.Settlement);
-        var bk = _w.Bunkers[q.Bunker];
-        string goal; Vector2 target; bool vague = false;
+        string goal; Vector2 target = q.TargetPos; bool vague = false;
         if (_quests.Stage == QuestLog.Ready) { goal = "zurück zum Aushang"; target = new Vector2(board.Pos.X, board.Pos.Z); }
         else
         {
-            target = bk.Shaft;
             switch (q.Type)
             {
                 case QuestType.Suche: goal = "Zugang finden"; vague = true; break;
+                case QuestType.Raeumen when q.AtBuilding: goal = _quests.Spawned ? $"noch {f.Alive} von {q.Count} Befallenen" : $"zu {QuestGen.KindName(_w.Settlements[q.TargetSettlement].Buildings[q.TargetBuilding].Kind)}"; break;
                 case QuestType.Raeumen: goal = f.Populated && _w.BunkerAt(p)?.Id == q.Bunker ? $"noch {f.Alive} Befallene in der Anlage" : "Anlage aufsuchen und räumen"; break;
-                case QuestType.Bergen: goal = _quests.Stage == QuestLog.Carried ? "Auftragsgut zurückholen (Rucksack an der Todesstelle)" : $"{q.Cargo} finden"; break;
+                case QuestType.Bergen: goal = _quests.Stage == QuestLog.Carried ? "Auftragsgut zurückholen (Rucksack an der Todesstelle)" : $"{q.Cargo} finden" + (q.AtBuilding && _quests.Spawned && f.Alive > 0 ? $" · {f.Alive} Wächter" : ""); break;
+                case QuestType.Liefern: goal = $"{Inventory.Defs[q.Item].Name} sammeln ({_player.Inv.Count(q.Item)}/{q.Count})"; target = new Vector2(board.Pos.X, board.Pos.Z); break;
                 default: goal = "Strom wiederherstellen"; break;
             }
         }
         string dir = QuestGen.Direction(me, target, out float dist);
         string where = vague ? (dist < 120 ? "Suchgebiet erreicht" : $"Suchgebiet etwa {MathF.Round(dist / 50) * 50:0} m {dir}") : dist < 15 ? "hier" : $"{dist:0} m {dir}";
-        _hud.SetQuest($"Auftrag: {q.Title} · {goal} · {where}");
+        _hud.SetQuest($"Auftrag (Stufe {q.Tier}): {q.Title} · {goal} · {where}");
     }
 
     private void OpenBoard(int si)
@@ -1344,11 +1388,11 @@ public partial class Main : Node3D
             var open = offers.Where(_quests.IsOpen).ToList();
             var sb = new System.Text.StringBuilder();
             if (open.Count == 0) sb.Append("Am Aushang hängen nur noch abgehakte Zettel.");
-            foreach (var q in open) sb.Append($"{q.Title} (Stufe {q.Tier}) · {q.Giver}:\n{q.Text}\n\n");
+            foreach (var q in open.OrderBy(q => q.Tier)) sb.Append($"Stufe {q.Tier}/6 ({QuestGen.TierNames[q.Tier]}) · {q.Title} · {q.Giver}:\n{q.Text}\n\n");
             if (active != null)
                 sb.Append($"Du hast schon einen Auftrag von {active.Giver} in {_w.Settlements[active.Settlement].Name}. Erst erledigen oder dort aufgeben.");
             else
-                foreach (var q in open) { var qq = q; buttons.Add(($"Annehmen: {q.Title}", () => AcceptQuest(qq))); }
+                foreach (var q in open.OrderBy(q => q.Tier)) { var qq = q; buttons.Add(($"Annehmen: {q.Title} (Stufe {q.Tier})", () => AcceptQuest(qq))); }
             int done = offers.Count(q => _quests.Done.Contains(q.Id));
             if (done > 0) sb.Append($"\nErledigt an diesem Aushang: {done}.");
             body = sb.ToString().TrimEnd();
@@ -1378,6 +1422,7 @@ public partial class Main : Node3D
     private void AbandonQuest(QuestDef q)
     {
         _quests.Abandon(q);
+        ClearQuestMarks();
         if (q.Type == QuestType.Bergen) _player.Inv.Take("auftragsgut");
         _hud.Message($"Auftrag aufgegeben: {q.Title}.", _now, 4);
         _hud.SetQuest(null);
@@ -1386,6 +1431,8 @@ public partial class Main : Node3D
     private void CompleteQuest(QuestDef q, Reward r)
     {
         if (q.Type == QuestType.Bergen && !_player.Inv.Take("auftragsgut")) { CloseDialog(); return; }
+        if (q.Type == QuestType.Liefern && !_player.Inv.Take(q.Item, q.Count)) { CloseDialog(); return; }
+        ClearQuestMarks();
         foreach (var (id, n) in r.Items) _player.Inv.Add(id, n);
         _quests.Complete(q, r);
         CloseDialog();

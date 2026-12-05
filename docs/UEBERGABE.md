@@ -1,6 +1,6 @@
 # UEBERGABE
 
-**Datum:** 05.12.2026 · **Version:** M2-0.3.0 (Bunker, Zerstörung, Aufträge; ohne Fenster getestet) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
+**Datum:** 05.12.2026 · **Version:** M2-0.4.0 (Bunker, Zerstörung, Aufträge Stufe 1–6; ohne Fenster getestet) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
 
 ## Stand
 
@@ -12,7 +12,8 @@
 - Bunkerbewohner: Stufe 1 0–1, Stufe 2 1–3, Stufe 3 6–10 Zombies, erzeugt beim ersten Annähern (90 m), finden über Türen zum Spieler, die Sicherheitstür hält sie auf.
 - Stollenmund am Hang: Betonblock mit Stahltür, dahinter Schacht mit Leiter.
 - Aufträge (Kapitel 09, eigene Inhalte): Aushang (Holztafel mit Zetteln) in Dörfern, Weilern und Kleinstädten, je bis zu 3 Aufträge von Überlebenden aus der Gegend. Arten: Schutzraum aufspüren (Suche), Anlage räumen, Zurückgelassenes bergen (Gut 2,5 kg, geht beim Tod in den Rucksack), Licht in der Tiefe (Strom in Stufe 3). Ein Auftrag gleichzeitig; Ziel oben links mit Richtung und Entfernung; zurück am Aushang Belohnung aus 3 wählen; Aufgeben zählt als gescheitert. Alles gespeichert. Generator jetzt ls-gen-1.2 (ältere M2-Weltänderungen werden verworfen).
-- Alles wird gespeichert. Tests ohne Fenster 20/20, Rauchtest M2 vollständig (inkl. Auftrag und Laden).
+- M2-0.4.0: Aufträge auch an Gebäuden aller Art mit Stufe 1–6 (Weiler eher leicht, Kleinstadt eher schwer, Stadtkern = 6). Räumen: Befallene erscheinen beim Annähern (3 bis 26, ab Stufe 3 zäher). Bergen im Haus (ab Stufe 3 bewacht). Lieferung (z. B. 8 Holz). Belohnungen je Stufe, drei zur Wahl. Aushang rollbar.
+- Alles wird gespeichert. Tests ohne Fenster 20/20, Rauchtest M2 vollständig (inkl. Aufträge und Laden).
 - Offen: Lüftungsgeräusch, Begehung und Messung am PC, Aufträge Teil 2 (Kombination, Grabung, Händler).
 
 **Pflichttest 5.12.2026 21:22** (RTX 4080, i5-13600KF, 2560×1440, Hoch, 1.571 Zombies aktiv, 703 sichtbar): Ø 257 FPS, p99 5,30 ms, p99,9 8,79 ms, 1-%-Low 134 FPS, langsamste Sekunde 193 FPS, Max 56,5 ms, 17 Bilder über 8,33 ms → „p99 erreicht, Ausreißer vorhanden“. **Vorläufig:** 7 Days to Die lief parallel. Vollbildtests erst wieder, wenn Lord Bescheid gibt. Ursachen der Ausreißer: 8 ohne Zuordnung (Rendern), 5 GC Gen2, 2 Gelände-Upload. Gegenmaßnahme danach: Speicherbereinigung im Spiel auf SustainedLowLatency, Messung ohne Allokationen je Bild.

@@ -26,7 +26,8 @@ public sealed class ZombieSim
     public readonly float[] Anim = new float[Capacity], AttackCd = new float[Capacity], Scale = new float[Capacity];
     public readonly float[] Moving = new float[Capacity];
     public readonly int[] HordeId = new int[Capacity];
-    public readonly short[] BunkerId = new short[Capacity];   // -1 = an der Oberfläche
+    public readonly short[] BunkerId = new short[Capacity];
+    public readonly byte[] QuestMark = new byte[Capacity];   // 1 = gehört zum aktiven Auftrag   // -1 = an der Oberfläche
     private readonly short[] _bRoom = new short[Capacity];    // zuletzt sicher erkannter Raum (Türdurchgänge sind mehrdeutig)
     public readonly long[] Tile = new long[Capacity];
     public readonly byte[] Lod = new byte[Capacity], Tint = new byte[Capacity];
@@ -62,7 +63,7 @@ public sealed class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0;
         Active++;
         return i;
     }

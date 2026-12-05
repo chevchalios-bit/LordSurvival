@@ -13,6 +13,7 @@ public sealed class ZombieRec
     public float X, Z, H, Hp, Sp, S, Lat, HX, HZ, Sc;
     public int St, Hid, Tint;
     public int B;          // Bunker + 1 (0 = Oberfläche)
+    public int Q;          // 1 = Auftragsgegner
     public long Tile;
 }
 
@@ -69,6 +70,7 @@ public sealed class SaveData
     public int QuestActive = -1;
     public int QuestStage;
     public double QuestAccepted;
+    public bool QuestSpawned;
     public List<int> QuestsDone = new();
     public List<int> QuestsFailed = new();
     public Dictionary<int, string> QuestRewards = new();
