@@ -336,6 +336,7 @@ public static class TestRunner
                 }
                 foreach (var o in w.Bunkers)
                     if (o.Id > b.Id && b.Rooms.Any(r => o.Rooms.Any(q => b.WorldRect(r).Intersects(o.WorldRect(q))))) { ok = false; problems.Add($"{seed}#{b.Id}/{o.Id} überschneiden sich"); }
+                if (b.Building >= 0 && !w.Settlements[b.Settlement].Buildings[b.Building].Footprint.Grow(-0.3f).Encloses(BunkerGen.CellAt(w, b.Shaft))) { ok = false; problems.Add($"{seed}#{b.Id} Geländeloch ragt aus dem Haus"); }
                 if (b.LockedRoom >= 0 && (b.BehindLock(b.FuseRoom) || b.BehindLock(b.TechRoom))) { ok = false; problems.Add($"{seed}#{b.Id} Sicherung hinter Sperre"); }
                 if (b.Tier >= 2 && b.Vent == null && b.NoteSettlement < 0) { ok = false; problems.Add($"{seed}#{b.Id} ohne Hinweis"); }
                 int hi = (int)MathF.Floor((b.Shaft.X + w.Half) / WorldGen.Cell), hj = (int)MathF.Floor((b.Shaft.Y + w.Half) / WorldGen.Cell);

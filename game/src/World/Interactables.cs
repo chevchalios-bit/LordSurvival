@@ -28,7 +28,7 @@ public sealed class InteractWorld
 {
     public readonly List<Interactable> All = new();
     public readonly HashSet<int> Powered = new();
-    public readonly List<Aabb> Ladders = new();
+    public readonly List<(Aabb box, float top, Interactable gate)> Ladders = new();
     public readonly Dictionary<int, List<Light3D>> BunkerLights = new();
 
     public static float HpFor(IKind k) => k switch
@@ -77,7 +77,9 @@ public sealed class InteractWorld
 
     public bool OnLadder(Vector3 p)
     {
-        foreach (var a in Ladders) if (a.HasPoint(p)) return true;
+        // oben nur, wenn der Zugang offen ist (sonst schwebt man über geschlossener Luke)
+        foreach (var (box, top, gate) in Ladders)
+            if (box.HasPoint(p) && (p.Y < top - 0.6f || gate == null || gate.State != 0)) return true;
         return false;
     }
 

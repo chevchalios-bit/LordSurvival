@@ -51,7 +51,9 @@ public static class BunkerFactory
         }
         else ShaftWalls(st, sr, sy0, sy1, Mat.Concrete, y0);
         Ladder(st, sr, y0, sy1);
-        iw.Ladders.Add(new Aabb(new Vector3(sr.Position.X + 0.05f, y0 - 0.2f, sr.Position.Y + 0.05f), new Vector3(sr.Size.X - 0.1f, sy1 + 1.3f - (y0 - 0.2f), sr.Size.Y - 0.1f)));
+        Interactable gate = null;
+        foreach (var it in iw.All) if (it.Bunker == b.Id && it.Kind is IKind.Hatch or IKind.Boards or IKind.Grate) gate = it;
+        iw.Ladders.Add((new Aabb(new Vector3(sr.Position.X + 0.05f, y0 - 0.2f, sr.Position.Y + 0.05f), new Vector3(sr.Size.X - 0.1f, sy1 + 0.9f - (y0 - 0.2f), sr.Size.Y - 0.1f)), sy1, gate));
 
         // Einrichtung
         var lights = new List<Light3D>();
@@ -185,7 +187,21 @@ public static class BunkerFactory
         var inner = wr.Grow(-T / 2 - 0.1f);
         Vector3 Corner(int cx, int cz, float ox, float oz) =>
             new(cx < 0 ? inner.Position.X + ox : inner.End.X - ox, y0, cz < 0 ? inner.Position.Y + oz : inner.End.Y - oz);
-        bool nearShaft(Vector3 p) => ri == 0 && b.ShaftRect.Grow(1.0f).HasPoint(new Vector2(p.X, p.Z));
+        // Türen dieses Raums freihalten (Durchgang mindestens 1,5 m um die Türmitte)
+        var doorPts = new List<Vector2>();
+        foreach (var d in b.Doors)
+            if (d.Room == ri || b.Rooms[d.Room].Parent == ri) doorPts.Add(DoorCenter(b, d).c);
+        bool Blocked(Vector3 c, Vector3 size)
+        {
+            var rect = new Rect2(c.X - size.X / 2, c.Z - size.Z / 2, size.X, size.Z);
+            foreach (var dp in doorPts)
+            {
+                float cx = Math.Clamp(dp.X, rect.Position.X, rect.End.X), cz = Math.Clamp(dp.Y, rect.Position.Y, rect.End.Y);
+                if (new Vector2(cx - dp.X, cz - dp.Y).Length() < 1.5f) return true;
+            }
+            return ri == 0 && b.ShaftRect.Grow(0.7f).Intersects(rect);
+        }
+        bool nearShaft(Vector3 p) => Blocked(p, new Vector3(1.0f, 0.8f, 0.7f));
 
         // Behälter
         int crates = room.Type is "Vorratslager" or "Lager" ? 2 : 1;
@@ -201,13 +217,16 @@ public static class BunkerFactory
         }
         if (ri == b.FuseRoom)
         {
-            for (; ci < corners.Count; ci++)
+            bool placed = false;
+            for (; ci < corners.Count && !placed; ci++)
             {
                 var p = Corner(corners[ci].Item1, corners[ci].Item2, 0.65f, 0.5f) + new Vector3(0, 0.4f, 0);
                 if (nearShaft(p)) continue;
                 BuildingFactory.AddCrate(st.Root, containers, w, p, "bunker_sicherung");
-                break;
+                placed = true;
             }
+            // Pflichtfund: notfalls in der Raummitte
+            if (!placed) BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(inner.GetCenter().X + 0.8f, y0 + 0.4f, inner.GetCenter().Y), "bunker_sicherung");
         }
 
         switch (room.Type)
@@ -222,8 +241,9 @@ public static class BunkerFactory
                     float a = (k + 0.5f) / beds;
                     var p = alongX ? new Vector3(inner.Position.X + a * inner.Size.X, y0 + 0.25f, inner.Position.Y + 1.05f)
                                    : new Vector3(inner.Position.X + 1.05f, y0 + 0.25f, inner.Position.Y + a * inner.Size.Y);
-                    if (nearShaft(p)) continue;
-                    st.Box(Mat.Wood, p, alongX ? new Vector3(0.95f, 0.5f, 2.0f) : new Vector3(2.0f, 0.5f, 0.95f), y0);
+                    var bs = alongX ? new Vector3(0.95f, 0.5f, 2.0f) : new Vector3(2.0f, 0.5f, 0.95f);
+                    if (Blocked(p, bs)) continue;
+                    st.Box(Mat.Wood, p, bs, y0);
                 }
                 break;
             }
@@ -234,13 +254,14 @@ public static class BunkerFactory
                 float len = (alongX ? inner.Size.X : inner.Size.Y) - 2.4f;
                 if (len < 1.2f) break;
                 var p = alongX ? new Vector3(inner.GetCenter().X, y0 + 0.9f, inner.End.Y - 0.3f) : new Vector3(inner.End.X - 0.3f, y0 + 0.9f, inner.GetCenter().Y);
-                if (!nearShaft(p)) st.Box(Mat.Steel, p, alongX ? new Vector3(len, 1.8f, 0.5f) : new Vector3(0.5f, 1.8f, len), y0);
+                var ss = alongX ? new Vector3(len, 1.8f, 0.5f) : new Vector3(0.5f, 1.8f, len);
+                if (!Blocked(p, ss)) st.Box(Mat.Wood, p, ss, y0);
                 break;
             }
             case "Technik":
             {
                 var gp = new Vector3(inner.GetCenter().X, y0 + 0.6f, inner.GetCenter().Y);
-                st.Box(Mat.Steel, gp, new Vector3(1.6f, 1.2f, 1.0f), y0);
+                if (!Blocked(gp, new Vector3(1.6f, 1.2f, 1.0f))) st.Box(Mat.Steel, gp, new Vector3(1.6f, 1.2f, 1.0f), y0, true, null, 1, true);
                 var sp = new Vector3(inner.Position.X + 0.12f, y0 + 1.4f, inner.GetCenter().Y);
                 iw.Create(st.Root, IKind.Switch, sp, MathF.PI / 2, Vector3.Zero, new Vector3(0.6f, 0.7f, 0.18f), Structure.Steel, "Stromverteiler", b.Id);
                 break;

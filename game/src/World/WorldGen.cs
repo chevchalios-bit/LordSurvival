@@ -106,10 +106,10 @@ public sealed class WorldGen
         BuildRoads(rng);
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
-        BunkerGen.Generate(this, new Rng(SeedHash ^ 0xB0B0B0));
         foreach (var s in Settlements)
             foreach (var b in s.Buildings)
                 Obstacles.Add(b.Footprint, b.BaseY - 2f, b.BaseY + b.Height + 0.4f);
+        BunkerGen.Generate(this, new Rng(SeedHash ^ 0xB0B0B0));
         WriteSettlementReport();
         WriteBunkerReport();
     }
@@ -165,20 +165,32 @@ public sealed class WorldGen
         int k = Math.Clamp(vj, 0, N - 1) * N + Math.Clamp(vi, 0, N - 1);
         float orig = _original.TryGetValue(k, out var o) ? o : _h[k];
         float nh = _h[k] - amount;
-        if (nh < orig - 6f) return DigResult.TooDeep;
         foreach (var b in Bunkers)
         {
             foreach (var r in b.Rooms)
             {
-                if (!b.WorldRect(r).Grow(0.5f).HasPoint(new Vector2(vx, vz))) continue;
+                var wr = b.WorldRect(r);
+                if (!wr.Grow(0.5f).HasPoint(new Vector2(vx, vz))) continue;
                 if (nh < b.CeilTop + 0.3f)
                 {
                     SetHeightAtIndex(vi, vj, b.CeilTop + 0.3f);
-                    for (int dj = -1; dj <= 0; dj++) for (int di = -1; di <= 0; di++) SetDugHole((vj + dj) * N + vi + di);
-                    return DigResult.OpenedBunker;
+                    // nur Zellen öffnen, die ganz über der Decke liegen
+                    var inner = wr.Grow(-0.3f);
+                    int opened = 0;
+                    for (int dj = -1; dj <= 0; dj++)
+                        for (int di = -1; di <= 0; di++)
+                        {
+                            int ci = vi + di, cj = vj + dj;
+                            if (ci < 0 || cj < 0 || ci >= N - 1 || cj >= N - 1) continue;
+                            var cell = new Rect2(-Half + ci * Cell, -Half + cj * Cell, Cell, Cell);
+                            if (!inner.Encloses(cell)) continue;
+                            SetDugHole(cj * N + ci); opened++;
+                        }
+                    return opened > 0 ? DigResult.OpenedBunker : DigResult.TooDeep;
                 }
             }
         }
+        if (nh < orig - 6f) return DigResult.TooDeep;
         SetHeightAtIndex(vi, vj, nh);
         return DigResult.Dug;
     }

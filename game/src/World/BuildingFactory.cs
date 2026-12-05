@@ -236,7 +236,8 @@ public static class BuildingFactory
                 // Regal steht über dem Schacht, Rückseite an der Wand
                 float wallSign = bk.ShelfSide is 0 or 3 ? -1 : 1;
                 var wallFace = alongX ? b.Center.Y + wallSign * (b.Size.Y / 2 - 0.3f) : b.Center.X + wallSign * (b.Size.X / 2 - 0.3f);
-                float depth = 1.3f;
+                float fromWall = alongX ? MathF.Abs(sc.Z - (b.Center.Y + wallSign * b.Size.Y / 2)) : MathF.Abs(sc.X - (b.Center.X + wallSign * b.Size.X / 2));
+                float depth = Math.Clamp(fromWall + Bunker.ShaftSize / 2 - 0.3f + 0.15f, 1.2f, 2.3f);
                 var center = alongX ? new Vector3(sc.X, floor + 1.0f, wallFace - wallSign * depth / 2) : new Vector3(wallFace - wallSign * depth / 2, floor + 1.0f, sc.Z);
                 float toCenter = alongX ? MathF.Sign(b.Center.X - sc.X) : MathF.Sign(b.Center.Y - sc.Z);
                 if (toCenter == 0) toCenter = 1;

@@ -54,7 +54,7 @@ public sealed class Bunker
     public bool Inside(Vector3 p, float margin = 0.2f)
     {
         if (!Bounds.Grow(margin).HasPoint(p)) return false;
-        if (ShaftRect.Grow(margin).HasPoint(new Vector2(p.X, p.Z)) && p.Y > FloorY - 0.5f && p.Y < TopY + 2.5f) return true;
+        if (ShaftRect.Grow(margin).HasPoint(new Vector2(p.X, p.Z)) && p.Y > FloorY - 0.5f && p.Y < TopY - 0.3f) return true;
         if (p.Y < FloorY - 0.5f || p.Y > CeilTop + 0.3f) return false;
         foreach (var r in Rooms) if (WorldRect(r).Grow(margin).HasPoint(new Vector2(p.X, p.Z))) return true;
         return false;
@@ -188,7 +188,7 @@ public static class BunkerGen
         float inset = 1.25f;
         float hx = b.Size.X / 2 - inset, hz = b.Size.Y / 2 - inset;
         if (hx < 0.2f || hz < 0.2f) return null;
-        for (int attempt = 0; attempt < 6; attempt++)
+        for (int attempt = 0; attempt < 10; attempt++)
         {
             Vector2 shaft; int shelfSide = -1;
             if (ent == BunkerEntrance.Shelf)
@@ -207,9 +207,32 @@ public static class BunkerGen
             }
             else
             {
-                // Ecke gegenüber der Tür
-                var away = b.DoorSide switch { 0 => new Vector2(0, 1), 2 => new Vector2(0, -1), 1 => new Vector2(-1, 0), _ => new Vector2(1, 0) };
-                shaft = b.Center + new Vector2(away.X != 0 ? away.X * hx : rng.Range(-hx, hx), away.Y != 0 ? away.Y * hz : rng.Range(-hz, hz)) * rng.Range(0.6f, 1f);
+                // eine Geländezelle, die ganz im Haus liegt, bevorzugt weg von der Tür
+                var inner = b.Footprint.Grow(-0.35f);
+                var cells = new List<Vector2>();
+                for (float x = inner.Position.X; x <= inner.End.X; x += WorldGen.Cell)
+                    for (float z = inner.Position.Y; z <= inner.End.Y; z += WorldGen.Cell)
+                    {
+                        var cc = SnapToCell(w, new Vector2(x + 0.01f, z + 0.01f));
+                        if (inner.Encloses(CellAt(w, cc)) && !cells.Contains(cc)) cells.Add(cc);
+                    }
+                if (cells.Count == 0) return null;
+                var doorDir = b.DoorSide switch { 0 => new Vector2(0, -1), 2 => new Vector2(0, 1), 1 => new Vector2(1, 0), _ => new Vector2(-1, 0) };
+                cells.Sort((p1, p2) => (p1 - b.Center).Dot(doorDir).CompareTo((p2 - b.Center).Dot(doorDir)));
+                shaft = cells[rng.Int(0, Math.Max(1, (cells.Count + 1) / 2))];
+            }
+            // Schacht auf die Mitte einer Geländezelle legen: das Geländeloch bleibt vollständig unter dem Fundament
+            shaft = SnapToCell(w, shaft);
+            var cellR = CellAt(w, shaft);
+            if (!b.Footprint.Grow(-0.35f).Encloses(cellR)) continue;
+            if (shelfSide >= 0)
+            {
+                float fromWall = shelfSide switch
+                {
+                    0 => shaft.Y - (b.Center.Y - b.Size.Y / 2), 2 => b.Center.Y + b.Size.Y / 2 - shaft.Y,
+                    1 => b.Center.X + b.Size.X / 2 - shaft.X, _ => shaft.X - (b.Center.X - b.Size.X / 2),
+                };
+                if (fromWall > 1.9f) continue;   // Regal (max. 2,3 m tief) muss den Schacht ganz verdecken
             }
             float depth = tier == 3 ? 9.6f : 6.6f;
             var bk = new Bunker
@@ -227,7 +250,7 @@ public static class BunkerGen
         for (int attempt = 0; attempt < 8; attempt++)
         {
             float a = rng.Range(0, MathF.Tau), d = rng.Range(rMin, rMax);
-            var p = center + new Vector2(MathF.Cos(a), MathF.Sin(a)) * d;
+            var p = SnapToCell(w, center + new Vector2(MathF.Cos(a), MathF.Sin(a)) * d);
             if (w.Obstacles.Inside(p.X, p.Y, 3f) || w.RoadMask(p.X, p.Y) > 0.02f || w.Slope(p.X, p.Y) > 0.4f) continue;
             float g = w.Height(p.X, p.Y);
             float depth = tier == 3 ? 9.6f : 6.6f;
@@ -236,6 +259,14 @@ public static class BunkerGen
         }
         return null;
     }
+
+    public static Vector2 SnapToCell(WorldGen w, Vector2 p) => new(
+        -w.Half + (MathF.Floor((p.X + w.Half) / WorldGen.Cell) + 0.5f) * WorldGen.Cell,
+        -w.Half + (MathF.Floor((p.Y + w.Half) / WorldGen.Cell) + 0.5f) * WorldGen.Cell);
+
+    public static Rect2 CellAt(WorldGen w, Vector2 p) => new(
+        -w.Half + MathF.Floor((p.X + w.Half) / WorldGen.Cell) * WorldGen.Cell,
+        -w.Half + MathF.Floor((p.Y + w.Half) / WorldGen.Cell) * WorldGen.Cell, WorldGen.Cell, WorldGen.Cell);
 
     // ------------------------------------------------------------------ Grundriss
 
@@ -359,7 +390,7 @@ public static class BunkerGen
         bk.TechRoom = real[r.Int(0, real.Count)];
         bk.Rooms[bk.TechRoom].Type = "Technik";
         var lockable = real.Where(i => i != bk.TechRoom && !IsAncestor(i, bk.TechRoom)).ToList();
-        if (lockable.Count == 0) { bk.TechRoom = -1; bk.Rooms[real[0]].Type = "Lager"; return; }
+        if (lockable.Count == 0) { bk.Rooms[bk.TechRoom].Type = "Lager"; bk.TechRoom = -1; return; }
         bk.LockedRoom = lockable[r.Int(0, lockable.Count)];
         bk.Rooms[bk.LockedRoom].Type = "Krankenstation";
         foreach (var d in bk.Doors) if (d.Room == bk.LockedRoom) d.Locked = true;

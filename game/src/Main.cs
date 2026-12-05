@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M1-0.1.0";
+    public const string Version = "M2-0.2.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -597,7 +597,7 @@ public partial class Main : Node3D
             if (msg != null) _hud.Message(msg, _now, 9);
         }
 
-        foreach (var st in _structs) st.Poll();
+        foreach (var st in _structs) if (st.Poll()) break;   // höchstens ein Netz-Upload je Bild
         _tLook -= dt;
         if (_tLook <= 0 || _searchId >= 0) { _tLook = 0.1f; _prompt = UpdateSearch(_searchId >= 0 ? dt : 0.1f); }
         string prompt = _prompt;
@@ -979,6 +979,8 @@ public partial class Main : Node3D
 
     private void ApplyWorldChanges(SaveData d)
     {
+        // Bauteil- und Objektnummern gelten nur für dieselbe Generatorversion
+        if (d.Generator != WorldConfig.GeneratorVersion) { GD.PushWarning($"Weltänderungen aus {d.Generator} verworfen"); return; }
         foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, h);
         foreach (var c in d.DugHoles) _w.SetDugHole(c);
         var touched = new HashSet<Structure>();
@@ -1091,6 +1093,7 @@ public partial class Main : Node3D
         switch (it.Kind)
         {
             case IKind.Door or IKind.Hatch:
+                if (it.State == 1 && Blocking(it)) { _hud.Message("Du stehst im Weg.", _now, 2); return; }
                 _iw.SetState(it, it.State == 0 ? 1 : 0);
                 _player.Noise(6f, 0.4f);
                 if (it.State == 1) OnOpened(it);
@@ -1127,6 +1130,7 @@ public partial class Main : Node3D
                 break;
             case IKind.SecDoor:
                 if (it.Bunker < 0 || !_iw.Powered.Contains(it.Bunker)) { _hud.Message("Ohne Strom bewegt sich die Sicherheitstür nicht.", _now, 3); return; }
+                if (it.State == 1 && Blocking(it)) { _hud.Message("Du stehst im Weg.", _now, 2); return; }
                 _iw.SetState(it, it.State == 0 ? 1 : 0);
                 _player.Noise(12f, 1f);
                 break;
@@ -1138,6 +1142,15 @@ public partial class Main : Node3D
                 if (it.Text != null) _hud.Message(it.Text, _now, 6);
                 break;
         }
+    }
+
+    /// <summary>Würde das Schließen die Figur einklemmen?</summary>
+    private bool Blocking(Interactable it)
+    {
+        var p = _player.GlobalPosition;
+        var closed = it.BasePos + (it.Kind == IKind.Door ? new Basis(Vector3.Up, it.BaseYaw) * it.Body.Position : Vector3.Zero);
+        var d = new Vector2(p.X - closed.X, p.Z - closed.Z).Length();
+        return d < (it.Kind == IKind.Hatch ? 0.95f : 0.9f) && p.Y < closed.Y + 1.0f && p.Y > closed.Y - 2.4f;
     }
 
     private void OnOpened(Interactable it)

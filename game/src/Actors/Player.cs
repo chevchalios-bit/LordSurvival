@@ -42,6 +42,7 @@ public partial class Player : CharacterBody3D
     private float _noiseBoost, _noiseBoostT;
     private float _bob;
 
+    private float _ladderLock;
     private bool _climbing; private float _climbT, _climbDur; private Vector3 _climbFrom, _climbTo;
 
     public bool Crouching => _crouch;
@@ -124,8 +125,10 @@ public partial class Player : CharacterBody3D
         if (wish.LengthSquared() > 1) wish = wish.Normalized();
 
         // Leiter: vor = hoch (beim Blick nach unten: runter), Springen löst
-        OnLadder = OnLadderAt != null && OnLadderAt(GlobalPosition + new Vector3(0, 0.9f, 0));
-        if (OnLadder && !Input.IsActionJustPressed("springen"))
+        if (_ladderLock > 0) _ladderLock -= dt;
+        OnLadder = _ladderLock <= 0 && OnLadderAt != null && OnLadderAt(GlobalPosition + new Vector3(0, 0.9f, 0));
+        if (OnLadder && Input.IsActionJustPressed("springen")) { _ladderLock = 0.4f; OnLadder = false; }
+        if (OnLadder)
         {
             float climb = -input.Y;
             if (_pitch < -0.7f) climb = -climb;

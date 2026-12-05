@@ -21,6 +21,7 @@ public sealed class Piece
     public float Hp, MaxHp;
     public bool Indestructible;
     public bool Collide = true;
+    public int Group = -1;
     public int[] Supports = Array.Empty<int>();
     public int Need = 1;            // so viele Träger müssen stehen
     public float FloorY;            // hier landen Trümmer
@@ -59,9 +60,6 @@ public sealed class Structure
     public float VisibilityEnd;     // 0 = unbegrenzt
     public readonly List<Piece> Pieces = new();
     private Dictionary<int, List<int>> _dependents;
-    private readonly MeshInstance3D[] _meshes = new MeshInstance3D[8];
-    private Task<MeshBuilder[]> _rebuild;
-    private bool _rebuildAgain;
     private readonly Rng _rubbleRng;
 
     public Structure(int id, string name, ulong seed) { Id = id; Name = name; _rubbleRng = new Rng(seed); }
@@ -69,6 +67,7 @@ public sealed class Structure
     public int Add(Piece p)
     {
         p.Id = Pieces.Count;
+        if (p.Group < 0) p.Group = GroupFor(p.C);
         if (p.MaxHp <= 0) p.MaxHp = HpFor(p.Mat);
         p.Hp = p.MaxHp;
         Pieces.Add(p);
@@ -113,7 +112,7 @@ public sealed class Structure
         Body.SetMeta("structure", Id);
         Root.AddChild(Body);
         foreach (var p in Pieces) if (p.Alive && p.Collide) AttachShape(p);
-        Upload(BuildArrays());
+        Upload(BuildArrays(Pieces, null), null);
         return Root;
     }
 
@@ -127,16 +126,29 @@ public sealed class Structure
         p.Shape = cs;
     }
 
-    private MeshBuilder[] BuildArrays() => BuildArrays(Pieces);
+    // Netze in 96-m-Gruppen: ein Treffer baut nur die betroffene Gruppe neu (QS-Befund: Ruckler beim Schlagen)
+    public const float GroupSize = 96f;
+    private readonly Dictionary<(int, int), int> _groupOf = new();
+    private readonly Dictionary<(int g, int m), MeshInstance3D> _groupMeshes = new();
+    private readonly HashSet<int> _dirty = new();
+    private HashSet<int> _building;
 
-    private static MeshBuilder[] BuildArrays(IReadOnlyList<Piece> pieces)
+    private int GroupFor(Vector3 c)
     {
-        var mb = new MeshBuilder[Mats.Length];
+        var key = ((int)MathF.Floor(c.X / GroupSize), (int)MathF.Floor(c.Z / GroupSize));
+        if (!_groupOf.TryGetValue(key, out int g)) _groupOf[key] = g = _groupOf.Count;
+        return g;
+    }
+
+    private static Dictionary<(int g, int m), MeshBuilder> BuildArrays(IReadOnlyList<Piece> pieces, HashSet<int> groups)
+    {
+        var res = new Dictionary<(int g, int m), MeshBuilder>();
         var white = new Color(1, 1, 1);
         foreach (var p in pieces)
         {
-            if (!p.Alive) continue;
-            var b = mb[(int)p.Mat] ??= new MeshBuilder();
+            if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
+            var key = (p.Group, (int)p.Mat);
+            if (!res.TryGetValue(key, out var b)) res[key] = b = new MeshBuilder();
             if (p.Kind == PieceKind.Gable) GableMesh(b, p, white);
             else
             {
@@ -145,54 +157,70 @@ public sealed class Structure
                 b.Box(p.C, p.S, p.Kind == PieceKind.Rubble ? new Color(0.8f, 0.78f, 0.74f) : new Color(k, k, k));
             }
         }
-        return mb;
+        return res;
     }
 
-    private void Upload(MeshBuilder[] mb)
+    private void Upload(Dictionary<(int g, int m), MeshBuilder> mb, HashSet<int> groups)
     {
-        for (int m = 0; m < mb.Length; m++)
+        // Gruppen ohne neue Daten ausblenden
+        foreach (var (key, mi) in _groupMeshes)
+            if ((groups == null || groups.Contains(key.g)) && !mb.ContainsKey(key)) mi.Visible = false;
+        foreach (var (key, b) in mb)
         {
-            if (mb[m] == null || mb[m].Count == 0)
+            if (b.Count == 0) continue;
+            if (!_groupMeshes.TryGetValue(key, out var mi))
             {
-                if (_meshes[m] != null) _meshes[m].Visible = false;
-                continue;
-            }
-            if (_meshes[m] == null)
-            {
-                _meshes[m] = new MeshInstance3D
+                mi = new MeshInstance3D
                 {
                     CastShadow = CastShadow ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
                     VisibilityRangeEnd = VisibilityEnd,
                 };
-                Root.AddChild(_meshes[m]);
+                Root.AddChild(mi);
+                _groupMeshes[key] = mi;
             }
-            _meshes[m].Mesh = mb[m].Commit(Mats[m]);
-            _meshes[m].Visible = true;
+            mi.Mesh = b.Commit(Mats[key.m]);
+            mi.Visible = true;
         }
     }
 
-    /// <summary>Jedes Bild aufrufen: übernimmt einen fertigen Neuaufbau.</summary>
-    public void Poll()
+    private Task<Dictionary<(int g, int m), MeshBuilder>> _task;
+
+    /// <summary>Jedes Bild aufrufen: übernimmt einen fertigen Neuaufbau. true = es wurde hochgeladen.</summary>
+    public bool Poll()
     {
-        if (_rebuild == null || !_rebuild.IsCompleted) return;
-        var res = _rebuild.Result;
-        _rebuild = null;
-        Upload(res);
-        if (_rebuildAgain) { _rebuildAgain = false; RequestRebuild(); }
+        if (_task == null || !_task.IsCompleted) return false;
+        var res = _task.Result;
+        var groups = _building;
+        _task = null; _building = null;
+        Upload(res, groups);
+        if (_dirty.Count > 0) StartRebuild();
+        return true;
     }
 
-    public bool Busy => _rebuild != null;
+    public bool Busy => _task != null || _dirty.Count > 0;
 
-    public void RequestRebuild()
+    public void RequestRebuild(int group = -1)
     {
         if (!_built) return;
-        if (_rebuild != null) { _rebuildAgain = true; return; }
+        if (group < 0) foreach (var g in _groupOf.Values) _dirty.Add(g); else _dirty.Add(group);
+        if (_task == null) StartRebuild();
+    }
+
+    private void StartRebuild()
+    {
+        _building = new HashSet<int>(_dirty);
+        _dirty.Clear();
         var snap = Pieces.ToArray();
-        _rebuild = Task.Run(() => BuildArrays(snap));
+        var groups = _building;
+        _task = Task.Run(() => BuildArrays(snap, groups));
     }
 
     /// <summary>Sofort neu aufbauen (Laden eines Spielstands).</summary>
-    public void RebuildNow() { _rebuild?.Wait(); _rebuild = null; if (_built) Upload(BuildArrays()); }
+    public void RebuildNow()
+    {
+        _task?.Wait(); _task = null; _building = null; _dirty.Clear();
+        if (_built) Upload(BuildArrays(Pieces, null), null);
+    }
 
     // ------------------------------------------------------------------ Schaden und Statik
 
@@ -210,9 +238,8 @@ public sealed class Structure
         if (p.Indestructible || p.Kind == PieceKind.Rubble) return new DamageResult(true, false, 0, 1, true);
         if (p.Mat == Mat.Wood) dmg *= 1.3f;
         p.Hp -= dmg;
-        if (p.Hp > 0) { RequestRebuild(); return new DamageResult(true, false, 0, p.Hp / p.MaxHp, false); }
+        if (p.Hp > 0) return new DamageResult(true, false, 0, p.Hp / p.MaxHp, false);
         int n = Kill(id);
-        RequestRebuild();
         return new DamageResult(true, true, n - 1, 0, false);
     }
 
@@ -223,6 +250,7 @@ public sealed class Structure
         if (!p.Alive) return 0;
         _dependents ??= BuildDependents();
         int count = 0;
+        var hitGroups = new HashSet<int>();
         var queue = new Queue<int>();
         queue.Enqueue(id);
         while (queue.Count > 0)
@@ -230,6 +258,7 @@ public sealed class Structure
             var q = Pieces[queue.Dequeue()];
             if (!q.Alive) continue;
             q.Alive = false; q.Hp = 0; count++;
+            hitGroups.Add(q.Group);
             if (q.Shape != null) { q.Shape.Disabled = true; q.Shape.QueueFree(); q.Shape = null; }
             AddRubble(q);
             if (!_dependents.TryGetValue(q.Id, out var deps)) continue;
@@ -241,6 +270,11 @@ public sealed class Structure
                 foreach (int s in dp.Supports) if (Pieces[s].Alive) alive++;
                 if (alive < dp.Need) queue.Enqueue(d);
             }
+        }
+        if (_built)
+        {
+            foreach (var g in hitGroups) _dirty.Add(g);
+            if (_task == null) StartRebuild();
         }
         return count;
     }
@@ -266,7 +300,9 @@ public sealed class Structure
         float h = Math.Clamp(vol / MathF.Max(0.5f, fx * fz * 0.4f) * 0.25f, 0.2f, 0.7f);
         var size = new Vector3(MathF.Max(0.5f, fx * _rubbleRng.Range(0.45f, 0.7f)), h, MathF.Max(0.5f, fz * _rubbleRng.Range(0.45f, 0.7f)));
         var c = new Vector3(q.C.X + _rubbleRng.Range(-0.3f, 0.3f), q.FloorY + h / 2, q.C.Z + _rubbleRng.Range(-0.3f, 0.3f));
-        var r = new Piece { Kind = PieceKind.Rubble, Mat = q.Mat == Mat.Roof ? Mat.Roof : Mat.Concrete, C = c, S = size, FloorY = q.FloorY, Indestructible = true, Collide = h > 0.3f };
+        bool wall = q.Kind == PieceKind.Box && q.S.Y > 1.2f && MathF.Min(q.S.X, q.S.Z) < 0.5f;
+        if (wall) { h = MathF.Min(h, 0.25f); size.Y = h; c.Y = q.FloorY + h / 2; }
+        var r = new Piece { Group = q.Group, Kind = PieceKind.Rubble, Mat = q.Mat == Mat.Roof ? Mat.Roof : Mat.Concrete, C = c, S = size, FloorY = q.FloorY, Indestructible = true, Collide = !wall && h > 0.3f };
         Add(r);
         if (Body != null && r.Collide) AttachShape(r);
     }
