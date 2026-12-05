@@ -547,6 +547,13 @@ public partial class Main : Node3D
 
     public override void _UnhandledInput(InputEvent e)
     {
+        if (e is InputEventKey k && k.Pressed && !k.Echo && k.Keycode == Godot.Key.Enter && k.AltPressed)
+        {
+            bool full = DisplayServer.WindowGetMode() is DisplayServer.WindowMode.Fullscreen or DisplayServer.WindowMode.ExclusiveFullscreen;
+            DisplayServer.WindowSetMode(full ? DisplayServer.WindowMode.Windowed : DisplayServer.WindowMode.Fullscreen);
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if (!_playing) return;
         if (_hud.Death.Visible) return;
         if (e.IsActionPressed("menue") && _dialogOpen) { CloseDialog(); GetViewport().SetInputAsHandled(); return; }
