@@ -247,15 +247,13 @@ public static class BuildingFactory
             w.Obstacles.Add(new Rect2(new Vector2(annexC.X, annexC.Z) - fp * 0.5f, fp), y0, y0 + annexH);
         }
 
-        // Behälter im Innenraum (Kapitel 06: Beute)
-        if (b.Enterable && b.Kind != BuildingKind.Church)
+        // Behälter je Raum und Möbel an den Wänden (Kapitel 06 Beute, Kapitel 09 Innenräume; vom Generator geplant)
+        foreach (var (p, table) in b.Crates) AddCrate(st.Root, containers, w, new Vector3(p.X, floor + 0.4f, p.Y), table);
+        foreach (var fu in b.Furniture)
         {
-            var corner = new Vector3(r.Chance(0.5) ? 1 : -1, 0, r.Chance(0.5) ? 1 : -1);
-            var pos = c + new Vector3(corner.X * (sx / 2 - t - 0.6f), floor + 0.4f, corner.Z * (sz / 2 - t - 0.6f));
-            if (bunker != null && bunker.ShaftRect.Grow(1.2f).HasPoint(new Vector2(pos.X, pos.Z)))
-                pos = c + new Vector3(-corner.X * (sx / 2 - t - 0.6f), floor + 0.4f, -corner.Z * (sz / 2 - t - 0.6f));
-            string table = b.Kind switch { BuildingKind.Barn or BuildingKind.Shed => "scheune", BuildingKind.Shop or BuildingKind.RestStop => "laden", BuildingKind.Workshop => "werkstatt", _ => "haus" };
-            AddCrate(st.Root, containers, w, pos, table);
+            var fc = fu.Rect.GetCenter();
+            var fm = fu.Name is "Sofa" or "Bett" ? Mat.Carpet : Mat.Wood;
+            st.Box(fm, new Vector3(fc.X, floor + fu.H / 2, fc.Y), new Vector3(fu.Rect.Size.X, fu.H, fu.Rect.Size.Y), floor, true, F);
         }
 
         if (bunker != null) Entrance(st, b, bunker, iw, r, floor);

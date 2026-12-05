@@ -336,6 +336,20 @@ public sealed class ZombieSim
     {
         var ir = b.Interior.Grow(-r);
         x = Math.Clamp(x, ir.Position.X, ir.End.X); z = Math.Clamp(z, ir.Position.Y, ir.End.Y);
+        // Möbel: aus der Grundfläche schieben (stehen an Wänden, Wege bleiben frei)
+        foreach (var f in b.Furniture)
+        {
+            var q = f.Rect;
+            float px = Math.Clamp(x, q.Position.X, q.End.X), pz = Math.Clamp(z, q.Position.Y, q.End.Y);
+            float dx = x - px, dz = z - pz, d2 = dx * dx + dz * dz;
+            if (d2 >= r * r) continue;
+            if (d2 > 1e-6f) { float d = MathF.Sqrt(d2); x += dx / d * (r - d); z += dz / d * (r - d); }
+            else
+            {
+                float l0 = x - q.Position.X, l1 = q.End.X - x, l2 = z - q.Position.Y, l3 = q.End.Y - z, m = MathF.Min(MathF.Min(l0, l1), MathF.Min(l2, l3));
+                if (m == l0) x = q.Position.X - r; else if (m == l1) x = q.End.X + r; else if (m == l2) z = q.Position.Y - r; else z = q.End.Y + r;
+            }
+        }
         if (b.Cuts.Length == 0) return;
         var p = new Vector2(x, z);
         float a = b.CutX ? x : z, l = b.CutX ? z : x;

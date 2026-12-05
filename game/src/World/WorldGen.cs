@@ -39,6 +39,9 @@ public sealed class Building
     public float[] InnerDoor = Array.Empty<float>(); // Mitte der Durchgänge quer dazu (Welt-z bzw. -x)
     public const float InnerWall = 0.16f, InnerDoorW = 1.05f;
     public int RoomCount => Cuts.Length + 1;
+    public RoomKind[] RoomKinds = Array.Empty<RoomKind>();
+    public readonly List<Furniture> Furniture = new();
+    public readonly List<(Vector2 pos, string table)> Crates = new();
 
     /// <summary>Raum an einer Stelle (0 .. RoomCount-1), entlang der langen Achse gezählt.</summary>
     public int RoomOf(Vector2 p)
@@ -56,6 +59,15 @@ public sealed class Building
         float a = k == 0 ? lo : Cuts[k - 1] + InnerWall / 2, e = k == Cuts.Length ? hi : Cuts[k] - InnerWall / 2;
         return CutX ? new Rect2(a, ir.Position.Y, e - a, ir.Size.Y) : new Rect2(ir.Position.X, a, ir.Size.X, e - a);
     }
+}
+
+public enum RoomKind : byte { Wohnen, Kueche, Schlafen, Lager, Werkstatt, Laden, Halle, Gastraum }
+
+/// <summary>Möbelstück an einer Wand: Grundfläche, Höhe, Art (für Darstellung und Deckung).</summary>
+public readonly struct Furniture
+{
+    public readonly Rect2 Rect; public readonly float H; public readonly string Name;
+    public Furniture(Rect2 r, float h, string name) { Rect = r; H = h; Name = name; }
 }
 
 /// <summary>Tür oder Fenster in einer Außenwand: Mitte an der Außenkante, Normale nach außen.</summary>
@@ -137,13 +149,20 @@ public sealed class WorldGen
             if (bk.Settlement >= 0 && bk.Building >= 0) withBunker.Add(Settlements[bk.Settlement].Buildings[bk.Building]);
         foreach (var b in Houses)
         {
-            if (withBunker.Contains(b)) continue;
-            if (b.Kind is not (BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.RestStop)) continue;
-            var r = new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x1A7E));
+            var bunkerHere = Bunkers.FirstOrDefault(bk => bk.Settlement >= 0 && bk.Building >= 0 && Settlements[bk.Settlement].Buildings[bk.Building] == b);
+            if (!withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.RestStop)
+                PlanPartitions(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x1A7E)));
+            Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)));
+        }
+    }
+
+    private static void PlanPartitions(Building b, Rng r)
+    {
+        {
             b.CutX = b.Size.X >= b.Size.Y;
             float len = b.CutX ? b.Size.X : b.Size.Y, wid = b.CutX ? b.Size.Y : b.Size.X;
             int rooms = len >= 13f ? 3 : len >= 8.5f ? 2 : 1;
-            if (rooms == 1) continue;
+            if (rooms == 1) return;
             float c0 = b.CutX ? b.Center.X : b.Center.Y, l0 = b.CutX ? b.Center.Y : b.Center.X;
             var cuts = new List<float>(); var doors = new List<float>();
             for (int k = 1; k < rooms; k++)
@@ -168,6 +187,89 @@ public sealed class WorldGen
                 }
             }
             b.Cuts = cuts.ToArray(); b.InnerDoor = doors.ToArray();
+        }
+    }
+
+    /// <summary>Zimmerarten, Möbel an den Wänden und Behälter je Raum (frei bleiben Öffnungen, Durchgänge und Bunkerzugang).</summary>
+    private static void Furnish(Building b, Bunker bk, Rng r)
+    {
+        int n = b.RoomCount;
+        b.RoomKinds = new RoomKind[n];
+        for (int k = 0; k < n; k++)
+            b.RoomKinds[k] = b.Kind switch
+            {
+                BuildingKind.House or BuildingKind.Farmhouse => n == 1 ? RoomKind.Wohnen : k == 0 ? (r.Chance(0.5) ? RoomKind.Kueche : RoomKind.Wohnen) : k == n - 1 ? RoomKind.Schlafen : RoomKind.Kueche,
+                BuildingKind.Workshop => k == 0 ? RoomKind.Werkstatt : RoomKind.Lager,
+                BuildingKind.FireStation => k == 0 ? RoomKind.Halle : RoomKind.Lager,
+                BuildingKind.RestStop => k == 0 ? RoomKind.Gastraum : RoomKind.Kueche,
+                BuildingKind.Shop => RoomKind.Laden,
+                _ => RoomKind.Lager,
+            };
+        if (b.Kind == BuildingKind.Church) return;
+        var keep = new List<Rect2>();
+        foreach (var o in b.Openings) keep.Add(new Rect2(o.Inside - new Vector2(1.1f, 1.1f), new Vector2(2.2f, 2.2f)));
+        for (int k = 0; k < b.Cuts.Length; k++)
+        {
+            var d = b.CutX ? new Vector2(b.Cuts[k], b.InnerDoor[k]) : new Vector2(b.InnerDoor[k], b.Cuts[k]);
+            keep.Add(new Rect2(d - new Vector2(1.3f, 1.3f), new Vector2(2.6f, 2.6f)));
+        }
+        if (bk != null) keep.Add(bk.ShaftRect.Grow(1.6f));
+        bool Free(Rect2 q) { foreach (var x in keep) if (x.Intersects(q)) return false; return true; }
+
+        for (int k = 0; k < n; k++)
+        {
+            var room = b.RoomRect(k);
+            // Behälter in einer Ecke des Raumes
+            string table = b.RoomKinds[k] switch
+            {
+                RoomKind.Kueche or RoomKind.Gastraum => "kueche", RoomKind.Schlafen => "schlafzimmer", RoomKind.Werkstatt => "werkstatt",
+                RoomKind.Laden => "laden", RoomKind.Lager => b.Kind is BuildingKind.Barn or BuildingKind.Shed or BuildingKind.Hut ? "scheune" : "lager", _ => "haus",
+            };
+            for (int t = 0; t < 8; t++)
+            {
+                float sx = r.Chance(0.5) ? 1 : -1, sz = r.Chance(0.5) ? 1 : -1;
+                var c = room.GetCenter() + new Vector2(sx * (room.Size.X / 2 - 0.6f), sz * (room.Size.Y / 2 - 0.45f));
+                var q = new Rect2(c - new Vector2(0.55f, 0.4f), new Vector2(1.1f, 0.8f));
+                if (!Free(q)) continue;
+                keep.Add(q.Grow(0.2f)); b.Crates.Add((c, table));
+                break;
+            }
+            // Möbel an den Wänden
+            (string name, float l, float d, float h)[] cat = b.RoomKinds[k] switch
+            {
+                RoomKind.Kueche => new[] { ("Küchenzeile", 2.4f, 0.6f, 0.9f), ("Tisch", 1.4f, 0.8f, 0.75f), ("Schrank", 1.0f, 0.5f, 1.9f) },
+                RoomKind.Wohnen => new[] { ("Sofa", 2.0f, 0.9f, 0.8f), ("Schrank", 1.2f, 0.5f, 1.9f), ("Tisch", 1.2f, 0.7f, 0.75f) },
+                RoomKind.Schlafen => new[] { ("Bett", 2.0f, 1.4f, 0.55f), ("Schrank", 1.4f, 0.6f, 2.0f), ("Kommode", 1.0f, 0.5f, 0.9f) },
+                RoomKind.Werkstatt => new[] { ("Werkbank", 2.0f, 0.8f, 0.9f), ("Regal", 2.0f, 0.5f, 1.8f) },
+                RoomKind.Laden => new[] { ("Regal", 2.4f, 0.5f, 1.8f), ("Regal", 2.4f, 0.5f, 1.8f), ("Theke", 2.0f, 0.7f, 1.0f) },
+                RoomKind.Halle => new[] { ("Spinde", 2.4f, 0.5f, 1.9f), ("Werkbank", 2.0f, 0.8f, 0.9f) },
+                RoomKind.Gastraum => new[] { ("Theke", 2.4f, 0.7f, 1.0f), ("Tisch", 1.2f, 0.8f, 0.75f) },
+                _ => new[] { ("Regal", 2.0f, 0.5f, 1.8f), ("Regal", 1.6f, 0.5f, 1.8f) },
+            };
+            foreach (var (name, l, d, h) in cat)
+            {
+                for (int t = 0; t < 10; t++)
+                {
+                    int side = r.Int(0, 4);
+                    bool alongX = side is 0 or 2;
+                    float wl = alongX ? room.Size.X : room.Size.Y;
+                    if (l > wl - 0.6f) continue;
+                    float pos = r.Range(-(wl - l) / 2 + 0.1f, (wl - l) / 2 - 0.1f);
+                    var cc = room.GetCenter();
+                    Vector2 c = side switch
+                    {
+                        0 => new Vector2(cc.X + pos, room.Position.Y + d / 2 + 0.05f),
+                        2 => new Vector2(cc.X + pos, room.End.Y - d / 2 - 0.05f),
+                        1 => new Vector2(room.End.X - d / 2 - 0.05f, cc.Y + pos),
+                        _ => new Vector2(room.Position.X + d / 2 + 0.05f, cc.Y + pos),
+                    };
+                    var size = alongX ? new Vector2(l, d) : new Vector2(d, l);
+                    var q = new Rect2(c - size / 2, size);
+                    if (!Free(q.Grow(0.25f))) continue;
+                    keep.Add(q.Grow(0.25f)); b.Furniture.Add(new Furniture(q, h, name));
+                    break;
+                }
+            }
         }
     }
 
