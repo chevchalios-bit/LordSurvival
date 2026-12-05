@@ -104,7 +104,7 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-1.3";
+    public const string GeneratorVersion = "ls-gen-1.4";
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
@@ -353,11 +353,12 @@ public sealed class WorldGen
     private void WriteBunkerReport()
     {
         Log.AppendLine("Bunkerbericht (Kapitel 01b/01c):");
-        for (int t = 1; t <= 3; t++)
+        for (int t = 1; t <= 5; t++)
         {
-            var l = Bunkers.FindAll(b => b.Tier == t);
+            var l = Bunkers.FindAll(b => b.Tier == t && b.Level == 0);
             string ents = string.Join(", ", l.GroupBy(b => b.Entrance).Select(g => $"{g.Key} {g.Count()}"));
-            Log.AppendLine($"  Stufe {t}: {l.Count} Anlagen, {l.Sum(b => b.Rooms.Count)} Räume · Zugänge: {ents}");
+            var parts = Bunkers.FindAll(b => b.Tier == t);
+            Log.AppendLine($"  Stufe {t}: {l.Count} Anlagen, {parts.Count} Teile, {parts.Sum(b => b.Rooms.Count)} Räume, Geheimräume {parts.Count(b => b.SecretRoom >= 0)} · Zugänge: {ents}");
         }
     }
 

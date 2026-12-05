@@ -53,6 +53,7 @@ public static class TestRunner
         Run(FrameStatsMath);
         Run(ZombieCpuBenchmark);
         Run(BunkerLayouts);
+        Run(DeepComplexes);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -338,12 +339,12 @@ public static class TestRunner
                     if (w.Height(wr.GetCenter().X, wr.GetCenter().Y) < b.CeilTop + 0.99f) { ok = false; problems.Add($"{seed}#{b.Id} zu wenig Erde"); }
                 }
                 foreach (var o in w.Bunkers)
-                    if (o.Id > b.Id && b.Rooms.Any(r => o.Rooms.Any(q => b.WorldRect(r).Intersects(o.WorldRect(q))))) { ok = false; problems.Add($"{seed}#{b.Id}/{o.Id} überschneiden sich"); }
+                    if (o.Id > b.Id && (b.Complex < 0 || o.Complex != b.Complex || (b.RoomY.lo < o.RoomY.hi && o.RoomY.lo < b.RoomY.hi)) && b.Rooms.Any(r => o.Rooms.Any(q => b.WorldRect(r).Intersects(o.WorldRect(q))))) { ok = false; problems.Add($"{seed}#{b.Id}/{o.Id} überschneiden sich"); }
                 if (b.Building >= 0 && !w.Settlements[b.Settlement].Buildings[b.Building].Footprint.Grow(-0.3f).Encloses(BunkerGen.CellAt(w, b.Shaft))) { ok = false; problems.Add($"{seed}#{b.Id} Geländeloch ragt aus dem Haus"); }
                 if (b.LockedRoom >= 0 && (b.BehindLock(b.FuseRoom) || b.BehindLock(b.TechRoom))) { ok = false; problems.Add($"{seed}#{b.Id} Sicherung hinter Sperre"); }
-                if (b.Tier >= 2 && b.Vent == null && b.NoteSettlement < 0) { ok = false; problems.Add($"{seed}#{b.Id} ohne Hinweis"); }
+                if (b.Level == 0 && b.Tier >= 2 && b.Vent == null && b.NoteSettlement < 0) { ok = false; problems.Add($"{seed}#{b.Id} ohne Hinweis"); }
                 int hi = (int)MathF.Floor((b.Shaft.X + w.Half) / WorldGen.Cell), hj = (int)MathF.Floor((b.Shaft.Y + w.Half) / WorldGen.Cell);
-                if (!w.IsHole(hi, hj)) { ok = false; problems.Add($"{seed}#{b.Id} Gelände über Schacht zu"); }
+                if (b.Entrance != BunkerEntrance.Inner && !w.IsHole(hi, hj)) { ok = false; problems.Add($"{seed}#{b.Id} Gelände über Schacht zu"); }
             }
         }
         var w2 = new WorldGen(new WorldConfig { Seed = "LORD-16" });
@@ -352,6 +353,59 @@ public static class TestRunner
         int locked = w2.Bunkers.Count(b => b.LockedRoom >= 0);
         Check("Bunkerstufen 1–3 (01b/01c): Anzahl, Verbindung, Erdüberdeckung, Sperre nach Sicherung, Hinweis", ok && det,
             string.Join("; ", parts) + $" · LORD-16 mit Stromsperre: {locked} · gleich bei gleichem Seed: {(det ? "ja" : "nein")}" + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(6)) : ""));
+    }
+
+    // Kapitel 01c: Stufe 4 (Forschungsanlage, 2 Ebenen) und Stufe 5 (Tiefenkomplex, Sektoren, Geheimräume)
+    private static void DeepComplexes()
+    {
+        var parts = new List<string>();
+        var problems = new List<string>();
+        int secrets = 0, labs = 0;
+        foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            var tops4 = w.Bunkers.Where(b => b.Tier == 4 && b.Level == 0).ToList();
+            var tops5 = w.Bunkers.Where(b => b.Tier == 5 && b.Level == 0).ToList();
+            parts.Add($"{seed}: S4 {tops4.Count}×{(tops4.Count > 0 ? w.Bunkers.Count(b => b.Complex == tops4[0].Id) : 0)} Teile, S5 {tops5.Count}×{(tops5.Count > 0 ? w.Bunkers.Count(b => b.Complex == tops5[0].Id) : 0)} Teile");
+            if (tops4.Count < 1) problems.Add($"{seed} ohne Stufe 4");
+            if (tops5.Count != 1) problems.Add($"{seed} Stufe 5: {tops5.Count}");
+            foreach (var top in tops4.Concat(tops5))
+            {
+                var mem = w.Bunkers.Where(b => b.Complex == top.Id).ToList();
+                if (top.Complex != top.Id) problems.Add($"{seed}#{top.Id} Kopf");
+                int want = top.Tier == 4 ? 2 : 4;
+                if (mem.Count != want) problems.Add($"{seed}#{top.Id} Teile {mem.Count}/{want}");
+                if (mem.Max(m => m.Level) < 1) problems.Add($"{seed}#{top.Id} nur eine Ebene");
+                foreach (var m in mem)
+                {
+                    secrets += m.SecretRoom >= 0 ? 1 : 0;
+                    labs += m.Rooms.Count(r => r.Type is "Labor" or "Archiv" or "Sperrlabor");
+                    if (m.Level == 0) continue;
+                    var up = w.Bunkers[m.Above];
+                    if (up.Complex != m.Complex || up.Level != m.Level - 1) problems.Add($"{seed}#{m.Id} Ebene falsch verknüpft");
+                    int room = up.RoomAt(m.Shaft.X, m.Shaft.Y, 0.3f);
+                    if (room <= 0 || up.Rooms[room].Corridor || up.BehindLock(room)) problems.Add($"{seed}#{m.Id} Schacht nicht in frei erreichbarem Raum ({room})");
+                    if (MathF.Abs(m.TopY - up.FloorY) > 0.01f || m.CeilTop > up.FloorY - Bunker.Slab - 1.5f) problems.Add($"{seed}#{m.Id} Höhen");
+                    if (!up.Inside(new Vector3(m.Shaft.X, up.FloorY + 1f, m.Shaft.Y)) || !m.Inside(new Vector3(m.Shaft.X, up.FloorY - 1.5f, m.Shaft.Y)) || !m.Inside(new Vector3(m.Shaft.X, m.FloorY + 1f, m.Shaft.Y)))
+                        problems.Add($"{seed}#{m.Id} Übergang nicht durchgehend");
+                    if (up.Doors.Any(d => up.DoorCenter(d).c.DistanceTo(m.Shaft) < 1.9f)) problems.Add($"{seed}#{m.Id} Schacht vor Tür");
+                    foreach (var o in mem)
+                    {
+                        if (o == m || o == up) continue;
+                        float lo = m.CeilTop, hi = m.TopY - 0.4f;
+                        if (lo < o.RoomY.hi && o.RoomY.lo < hi && o.Rooms.Any(r => o.WorldRect(r).Intersects(m.ShaftRect))) problems.Add($"{seed}#{m.Id} Schacht durch #{o.Id}");
+                    }
+                }
+                foreach (var m in mem)
+                    if (m.SecretRoom >= 0 && !m.Doors.Any(d => d.Sealed && d.Room == m.SecretRoom)) problems.Add($"{seed}#{m.Id} Geheimraum ohne Mauer");
+            }
+        }
+        var a = new WorldGen(new WorldConfig { Seed = "C3" });
+        var b2 = new WorldGen(new WorldConfig { Seed = "C3" });
+        bool det = a.Bunkers.Count == b2.Bunkers.Count && a.Bunkers.Zip(b2.Bunkers).All(p => p.First.Shaft == p.Second.Shaft && p.First.Level == p.Second.Level && p.First.SecretRoom == p.Second.SecretRoom);
+        if (secrets == 0) problems.Add("keine Geheimräume");
+        Check("Bunkerstufen 4–5 (01c): Ebenen, Sektoren, Schächte, Geheimräume", problems.Count == 0 && det,
+            string.Join("; ", parts) + $" · Geheimräume {secrets}, Labore/Archive {labs}, gleich bei gleichem Seed: {(det ? "ja" : "nein")}" + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(8)) : ""));
     }
 
     // Kapitel 04: Bauteile, Träger und Einsturz
@@ -417,7 +471,7 @@ public static class TestRunner
         foreach (var b in w.Bunkers.Where(x => x.Rooms.Count >= 3))
         {
             // vom am weitesten entfernten Raum (ohne Sperre) zum Einstiegsraum
-            int far = Enumerable.Range(1, b.Rooms.Count - 1).Where(k => !b.BehindLock(k)).OrderByDescending(k => b.WorldRect(b.Rooms[k]).GetCenter().DistanceTo(b.Shaft)).FirstOrDefault();
+            int far = Enumerable.Range(1, b.Rooms.Count - 1).Where(k => !b.BehindLock(k) && k != b.SecretRoom).OrderByDescending(k => b.WorldRect(b.Rooms[k]).GetCenter().DistanceTo(b.Shaft)).FirstOrDefault();
             if (far <= 0) continue;
             tried++;
             sim.Clear();

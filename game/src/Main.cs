@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.7.1";
+    public const string Version = "M2-0.8.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -254,6 +254,20 @@ public partial class Main : Node3D
             Input.ActionRelease("vor");
             await Frames(30);
             GD.Print($"RAUCHTEST M2: Stollen {bp.Id} Stufe {bp.Tier}, Tür {pd.State}, Spieler Y {_player.GlobalPosition.Y:0.0} (Boden Anlage {bp.FloorY:0.0}, Block {bp.TopY:0.0}), im Bunker {_w.BunkerAt(_player.GlobalPosition) != null}");
+        }
+        // g2) Tiefenkomplex (Stufe 5): über den inneren Leiterschacht eine Ebene tiefer
+        var deep = _w.Bunkers.Where(b => b.Tier == 5 && b.Entrance == BunkerEntrance.Inner).OrderByDescending(b => b.Level).FirstOrDefault();
+        if (deep != null)
+        {
+            var up = _w.Bunkers[deep.Above];
+            await Teleport(new Vector3(deep.Shaft.X, deep.TopY + 0.3f, deep.Shaft.Y + 0.1f), 0, -1.2f);
+            bool ladder = _player.OnLadder;
+            Input.ActionPress("vor");
+            await Frames(420);
+            Input.ActionRelease("vor");
+            await Frames(30);
+            var here = _w.BunkerAt(_player.GlobalPosition);
+            GD.Print($"RAUCHTEST M2: Tiefenkomplex {deep.Complex}, von Ebene {up.Level + 1} ({up.FloorY:0.0}) nach {deep.TierName} ({deep.FloorY:0.0}): Spieler Y {_player.GlobalPosition.Y:0.0}, erkannt {(here == null ? "nein" : here.TierName)}, Leiter oben {ladder}");
         }
         // h) Auftrag: Aushang lesen, Bergung annehmen, Gut holen, abgeben, Belohnung wählen; zweiten Auftrag offen lassen
         var qb = _w.Quests.FirstOrDefault(q => q.Type == QuestType.Bergen);
@@ -1327,8 +1341,8 @@ public partial class Main : Node3D
             if (new Vector2(p.X, p.Z).DistanceTo(b.Shaft) > 90f) continue;
             _bunkersPopulated.Add(b.Id);
             var rnd = new Random((int)(Rng.Mix(_w.SeedHash, (ulong)b.Id + 31337) & 0x7FFFFFFF));
-            int n = b.Tier switch { 1 => rnd.Next(0, 2), 2 => rnd.Next(1, 4), _ => rnd.Next(6, 11) };
-            var rooms = Enumerable.Range(0, b.Rooms.Count).Where(k => !b.Rooms[k].Corridor && (k != 0 || b.Rooms.Count == 1)).ToList();
+            int n = b.Tier switch { 1 => rnd.Next(0, 2), 2 => rnd.Next(1, 4), 3 => rnd.Next(6, 11), 4 => rnd.Next(7, 13), _ => rnd.Next(8, 15) };
+            var rooms = Enumerable.Range(0, b.Rooms.Count).Where(k => !b.Rooms[k].Corridor && k != b.SecretRoom && (k != 0 || b.Rooms.Count == 1)).ToList();
             for (int k = 0; k < n && rooms.Count > 0; k++) _sim.SpawnInBunker(b, rooms[rnd.Next(rooms.Count)], rnd);
         }
     }

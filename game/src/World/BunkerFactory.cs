@@ -19,12 +19,16 @@ public static class BunkerFactory
         float y0 = b.FloorY, yc = b.FloorY + Bunker.RoomH;
         var doors = new HashSet<(bool, int, int)>();
         foreach (var d in b.Doors) doors.Add((d.Horizontal, d.Line, d.Cell));
+        // tiefere Ebenen/Sektoren, deren Schacht in dieser Ebene mündet (Stufe 4/5)
+        var below = w.Bunkers.Where(x => x.Above == b.Id).ToList();
 
         for (int ri = 0; ri < b.Rooms.Count; ri++)
         {
             var room = b.Rooms[ri];
             var wr = b.WorldRect(room);
-            st.SlabWithHole(Mat.Concrete, wr.Grow(T / 2), y0 - Bunker.Slab, y0, null, y0, null, 1, true);
+            Rect2? floorHole = null;
+            foreach (var c in below) if (wr.HasPoint(c.Shaft)) floorHole = c.ShaftRect;
+            st.SlabWithHole(Mat.Concrete, wr.Grow(T / 2), y0 - Bunker.Slab, y0, floorHole, y0, null, 1, true);
             // Decke zerstörbar (Durchbruch von oben), über dem Einstiegsraum mit Schachtöffnung
             st.SlabWithHole(Mat.Concrete, wr.Grow(T / 2), yc, yc + Bunker.Slab, ri == 0 ? b.ShaftRect : null, y0);
             Walls(st, b, room, doors, y0);
@@ -50,6 +54,16 @@ public static class BunkerFactory
                 "Alter Brunnen ohne Wasser. Aus der Tiefe summt leise eine Lüftung.", b.Id);
             grate.HideWhenOpen = true;
         }
+        else if (b.Entrance == BunkerEntrance.Inner)
+        {
+            ShaftWalls(st, sr, sy0, sy1 - Bunker.Slab, Mat.Concrete, y0);
+            // Geländer um die Öffnung in der Ebene darüber, offen zur Leiterseite (Norden)
+            float ry = sy1, rh = 1.0f, rt = 0.06f;
+            float x0 = sr.Position.X - 0.1f, x1 = sr.End.X + 0.1f, z0 = sr.Position.Y, z1 = sr.End.Y + 0.1f;
+            st.Box(Mat.Steel, new Vector3((x0 + x1) / 2, ry + rh / 2, z1), new Vector3(x1 - x0, rh, rt), ry, true, null, 1, true);
+            st.Box(Mat.Steel, new Vector3(x0, ry + rh / 2, (z0 + z1) / 2), new Vector3(rt, rh, z1 - z0), ry, true, null, 1, true);
+            st.Box(Mat.Steel, new Vector3(x1, ry + rh / 2, (z0 + z1) / 2), new Vector3(rt, rh, z1 - z0), ry, true, null, 1, true);
+        }
         else ShaftWalls(st, sr, sy0, sy1, Mat.Concrete, y0);
         if (b.Entrance == BunkerEntrance.Portal) Portal(st, b, iw);
         Ladder(st, sr, y0, sy1);
@@ -64,8 +78,8 @@ public static class BunkerFactory
             var room = b.Rooms[ri];
             var wr = b.WorldRect(room);
             if (room.Corridor) continue;
-            Furnish(w, st, b, ri, room, wr, r, containers, iw);
-            if (b.Tier == 3)
+            Furnish(w, st, b, ri, room, wr, r, containers, iw, below);
+            if (b.Tier >= 3)
             {
                 var light = new OmniLight3D { Position = new Vector3(wr.GetCenter().X, yc - 0.3f, wr.GetCenter().Y), OmniRange = MathF.Max(wr.Size.X, wr.Size.Y) * 0.9f, LightEnergy = 1.1f, LightColor = new Color(1f, 0.92f, 0.78f), ShadowEnabled = false, Visible = false, DistanceFadeEnabled = true, DistanceFadeBegin = 40f, DistanceFadeLength = 20f };
                 st.Root.AddChild(light);
@@ -73,6 +87,22 @@ public static class BunkerFactory
             }
         }
         if (lights.Count > 0) iw.BunkerLights[b.Id] = lights;
+
+        // Zugemauerte Durchgänge (Geheimraum): frische Ziegel, einschlagbar
+        foreach (var d in b.Doors)
+        {
+            if (!d.Sealed) continue;
+            var (c, alongX) = DoorCenter(b, d);
+            var size = alongX ? new Vector3(DoorW, DoorH, 0.24f) : new Vector3(0.24f, DoorH, DoorW);
+            st.Box(Mat.Brick, new Vector3(c.X, y0 + DoorH / 2, c.Y), size, y0);
+            var outward = alongX ? new Vector3(0, 0, 0.2f) : new Vector3(0.2f, 0, 0);
+            // Hinweis auf der Seite des Elternraums
+            var pr = b.WorldRect(b.Rooms[b.Rooms[d.Room].Parent]);
+            var hp = new Vector3(c.X, y0 + 1.2f, c.Y);
+            hp += pr.HasPoint(new Vector2(hp.X + outward.X, hp.Z + outward.Z)) ? outward : -outward;
+            iw.Create(st.Root, IKind.Hint, hp, alongX ? 0 : MathF.PI / 2, Vector3.Zero, new Vector3(0.5f, 0.4f, 0.05f), Structure.Steel,
+                "Frisch vermauerte Ziegel in der Betonwand. Dahinter klingt es hohl.", b.Id);
+        }
 
         // Sicherheitstür vor der Krankenstation
         foreach (var d in b.Doors)
@@ -215,11 +245,15 @@ public static class BunkerFactory
         "Schutzraum" or "Vorratskammer" or "Vorratslager" or "Vorraum" => "bunker_vorrat",
         "Werkstatt" or "Technik" or "Funkraum" => "bunker_technik",
         "Krankenstation" => "bunker_kranken",
+        "Labor" or "Sperrlabor" or "Kühlraum" => "bunker_labor",
+        "Archiv" or "Büro" or "Leitstand" => "bunker_archiv",
+        "Versorgung" => "bunker_vorrat",
+        "Geheimraum" => "bunker_geheim",
         "Lager" or "Schleuse" => "bunker_lager",
         _ => "haus",
     };
 
-    private static void Furnish(WorldGen w, Structure st, Bunker b, int ri, BRoom room, Rect2 wr, Rng r, List<BuildingFactory.ContainerInfo> containers, InteractWorld iw)
+    private static void Furnish(WorldGen w, Structure st, Bunker b, int ri, BRoom room, Rect2 wr, Rng r, List<BuildingFactory.ContainerInfo> containers, InteractWorld iw, List<Bunker> below)
     {
         float y0 = b.FloorY;
         var inner = wr.Grow(-T / 2 - 0.1f);
@@ -237,12 +271,13 @@ public static class BunkerFactory
                 float cx = Math.Clamp(dp.X, rect.Position.X, rect.End.X), cz = Math.Clamp(dp.Y, rect.Position.Y, rect.End.Y);
                 if (new Vector2(cx - dp.X, cz - dp.Y).Length() < 1.5f) return true;
             }
+            foreach (var cb in below) if (cb.ShaftRect.Grow(1.3f).Intersects(rect)) return true;
             return ri == 0 && b.ShaftRect.Grow(0.7f).Intersects(rect);
         }
         bool nearShaft(Vector3 p) => Blocked(p, new Vector3(1.0f, 0.8f, 0.7f));
 
         // Behälter
-        int crates = room.Type is "Vorratslager" or "Lager" ? 2 : 1;
+        int crates = room.Type is "Vorratslager" or "Lager" or "Geheimraum" ? 2 : 1;
         var corners = new List<(int, int)> { (-1, -1), (1, -1), (1, 1), (-1, 1) };
         for (int k = corners.Count - 1; k > 0; k--) { int j = r.Int(0, k + 1); (corners[k], corners[j]) = (corners[j], corners[k]); }
         int ci = 0;
@@ -285,7 +320,32 @@ public static class BunkerFactory
                 }
                 break;
             }
-            case "Vorratslager" or "Lager" or "Vorratskammer" or "Werkstatt":
+            case "Labor" or "Sperrlabor" or "Kühlraum":
+            {
+                // Labortische in der Raummitte
+                bool alongX = wr.Size.X >= wr.Size.Y;
+                float len = (alongX ? inner.Size.X : inner.Size.Y) - 3.0f;
+                if (len < 1.0f) break;
+                var p = new Vector3(inner.GetCenter().X, y0 + 0.45f, inner.GetCenter().Y);
+                var ts = alongX ? new Vector3(len, 0.9f, 0.9f) : new Vector3(0.9f, 0.9f, len);
+                if (!Blocked(p, ts)) st.Box(Mat.Steel, p, ts, y0);
+                break;
+            }
+            case "Archiv" or "Büro" or "Leitstand":
+            {
+                // Aktenschränke an zwei Wänden
+                for (int k = 0; k < 2; k++)
+                {
+                    bool alongX = k == 0;
+                    float len = (alongX ? inner.Size.X : inner.Size.Y) - 2.6f;
+                    if (len < 1.0f) continue;
+                    var p = alongX ? new Vector3(inner.GetCenter().X, y0 + 1.0f, inner.Position.Y + 0.25f) : new Vector3(inner.Position.X + 0.25f, y0 + 1.0f, inner.GetCenter().Y);
+                    var ss = alongX ? new Vector3(len, 2.0f, 0.45f) : new Vector3(0.45f, 2.0f, len);
+                    if (!Blocked(p, ss)) st.Box(Mat.Steel, p, ss, y0);
+                }
+                break;
+            }
+            case "Vorratslager" or "Lager" or "Vorratskammer" or "Werkstatt" or "Versorgung":
             {
                 // Regale an einer Wand
                 bool alongX = r.Chance(0.5);

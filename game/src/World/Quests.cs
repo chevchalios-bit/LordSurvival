@@ -131,7 +131,7 @@ public static class QuestGen
         return Math.Clamp(t, 1, MaxTier);
     }
 
-    public static int BunkerTier(Bunker b) => b.Tier switch { 1 => 2, 2 => 3, _ => 5 };
+    public static int BunkerTier(Bunker b) => b.Tier switch { 1 => 2, 2 => 3, 3 => 5, _ => 6 };
 
     public static string KindName(BuildingKind k) => k switch
     {
@@ -155,8 +155,8 @@ public static class QuestGen
             int start = w.Quests.Count;
 
             // a) Anlagen in der Umgebung (bis zu 2, eine große Anlage auch weiter weg)
-            var near = w.Bunkers.Where(b => b.Shaft.DistanceTo(s.Pos) < 1800f).OrderBy(b => b.Shaft.DistanceTo(s.Pos)).Take(2).ToList();
-            var big = w.Bunkers.Where(b => b.Tier == 3 && b.Shaft.DistanceTo(s.Pos) < 3200f).OrderBy(b => b.Shaft.DistanceTo(s.Pos)).FirstOrDefault();
+            var near = w.Bunkers.Where(b => b.Entrance != BunkerEntrance.Inner && b.Shaft.DistanceTo(s.Pos) < 1800f).OrderBy(b => b.Shaft.DistanceTo(s.Pos)).Take(2).ToList();
+            var big = w.Bunkers.Where(b => b.Tier >= 3 && b.Level == 0 && b.Shaft.DistanceTo(s.Pos) < 3200f).OrderBy(b => b.Shaft.DistanceTo(s.Pos)).FirstOrDefault();
             if (big != null && !near.Contains(big)) { if (near.Count >= 2) near[1] = big; else near.Add(big); }
             var usedHere = new HashSet<QuestType>();
             foreach (var b in near)
@@ -165,7 +165,8 @@ public static class QuestGen
                 {
                     1 => new List<QuestType> { QuestType.Suche, QuestType.Bergen },
                     2 => new List<QuestType> { QuestType.Raeumen, QuestType.Bergen, QuestType.Suche },
-                    _ => new List<QuestType> { QuestType.Strom, QuestType.Raeumen, QuestType.Bergen },
+                    3 => new List<QuestType> { QuestType.Strom, QuestType.Raeumen, QuestType.Bergen },
+                    _ => new List<QuestType> { QuestType.Raeumen, QuestType.Bergen },
                 };
                 if (cargoUsed.Contains(b.Id)) types.Remove(QuestType.Bergen);
                 var fresh = types.Where(x => !usedHere.Contains(x)).ToList();
