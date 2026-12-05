@@ -1,6 +1,6 @@
 # UEBERGABE
 
-**Datum:** 05.12.2026 · **Version:** M2-0.8.1 (Hauskeller, Bunkerstufen 4 und 5, Bunker, Zerstörung, Aufträge Stufe 1–6 in 8 Arten, Zombies in Häusern, Schläfer, Innenräume mit Zimmerarten und Möbeln; ohne Fenster getestet) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
+**Datum:** 05.12.2026 · **Version:** M2-0.9.0 (Straßennetz mit Autobahn, Hauskeller, Bunkerstufen 4 und 5, Bunker, Zerstörung, Aufträge Stufe 1–6 in 8 Arten, Zombies in Häusern, Schläfer, Innenräume mit Zimmerarten und Möbeln; ohne Fenster getestet) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
 
 ## Stand
 
@@ -20,8 +20,9 @@
 - M2-0.7.1: Zimmerarten (Wohnen, Küche, Schlafen, Lager, Werkstatt, Laden, Halle, Gastraum), Möbel an den Wänden, je Raum eine Kiste mit passender Beute (Tabellen kueche, schlafzimmer, lager). Zombies laufen um Möbel herum. Offen: Obergeschoss/Treppe, Keller (M2-20b).
 - M2-0.8.0: Bunkerstufe 4 Forschungsanlage (2 je Welt, 2 Ebenen, Labore, Archive, Sperrlabor hinter Sicherheitstür) und Stufe 5 Tiefenkomplex (1 je Welt, Sektor A, Sektor B tiefer, Sektor A Tiefe; Geheimräume hinter frisch vermauerten Ziegeln mit Hinweis, einschlagbar; Einstieg oft über ein unscheinbares abgelegenes Haus). Ebenen über innere Leiterschächte mit Geländer. Neue Beute: Forschungsunterlagen, Laborbesteck. Aufträge an diesen Anlagen sind Stufe 6. Generator ls-gen-1.4 (alte Spielstände passen nicht mehr).
 - M2-0.8.1: Hauskeller unter vielen Wohn- und Bauernhäusern: Holzluke im Boden, Leiter, ein Raum 6–12 m, Regal und Kiste mit Vorräten, manchmal Zombies. Offen: Obergeschoss mit Treppe.
+- M2-0.9.0: Neues Straßennetz mit Rangordnung: Autobahn mit Anschlussstellen, Bundesstraßen, Umgehungsstraßen, Land- und Kreisstraßen, Feldwege, Pfade; geländeabhängige Wegsuche, Kreuzungen höhengleich, Steigungsgrenzen. Generator ls-gen-1.5. Qualitätsregel QS-01: Prüfung über 5 Seeds bei jeder Version. Als Nächstes: Ortsaufbau mit Bezirken (M2-23).
 - PC-Stand über GitHub (privates Repo chevchalios-bit/lordsurvival): auf dem PC `git pull`, bauen, testen, Exe exportieren (builds\LordSurvival.exe, Start über Spielen.bat / Desktop-Verknüpfung).
-- Alles wird gespeichert. Tests ohne Fenster 22/22, Rauchtest M2 vollständig (inkl. Aufträge und Laden).
+- Alles wird gespeichert. Tests ohne Fenster 23/23, Rauchtest M2 vollständig (inkl. Aufträge und Laden).
 - Offen: Lüftungsgeräusch, Begehung und Messung am PC, Aufträge Teil 2 (Kombination, Grabung, Händler).
 
 **Pflichttest 5.12.2026 21:22** (RTX 4080, i5-13600KF, 2560×1440, Hoch, 1.571 Zombies aktiv, 703 sichtbar): Ø 257 FPS, p99 5,30 ms, p99,9 8,79 ms, 1-%-Low 134 FPS, langsamste Sekunde 193 FPS, Max 56,5 ms, 17 Bilder über 8,33 ms → „p99 erreicht, Ausreißer vorhanden“. **Vorläufig:** 7 Days to Die lief parallel. Vollbildtests erst wieder, wenn Lord Bescheid gibt. Ursachen der Ausreißer: 8 ohne Zuordnung (Rendern), 5 GC Gen2, 2 Gelände-Upload. Gegenmaßnahme danach: Speicherbereinigung im Spiel auf SustainedLowLatency, Messung ohne Allokationen je Bild.

@@ -92,19 +92,25 @@ public sealed class Settlement
     public readonly List<Building> Buildings = new();
 }
 
+/// <summary>Straßenklassen (Kapitel 01a, Straßennetz): von der Autobahn bis zum zugewachsenen Pfad.</summary>
+public enum RoadClass : byte { Autobahn, Rampe, Bundesstrasse, Umgehung, Landstrasse, Kreisstrasse, Feldweg, Pfad }
+
 public sealed class Road
 {
     public readonly List<Vector2> Points = new();
     public readonly List<float> Heights = new();
     public float Width = 7f;
     public bool Overgrown;     // überwucherter Pfad
+    public RoadClass Class = RoadClass.Landstrasse;
+    public string Name = "";
+    public bool Unpaved => Class is RoadClass.Feldweg or RoadClass.Pfad;
 }
 
 public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-1.4";
+    public const string GeneratorVersion = "ls-gen-1.5";
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
@@ -112,7 +118,7 @@ public sealed class WorldConfig
 /// Reproduzierbare Weltgenerierung (Kapitel 01, 01a). Läuft ohne Szene und ist damit headless testbar.
 /// Höhenfeld im 2-m-Raster, abgeflachte Siedlungen, Straßen, Gebäudegrundrisse und Zonen.
 /// </summary>
-public sealed class WorldGen
+public sealed partial class WorldGen
 {
     public const float Cell = 2f;
     public readonly WorldConfig Cfg;
@@ -626,137 +632,6 @@ public sealed class WorldGen
     }
 
     // ---------------------------------------------------------------- Straßen
-
-    private void BuildRoads(Rng r)
-    {
-        // Minimaler Spannbaum über Stadt, Kleinstädte, Dörfer und Weiler; Höfe bekommen Zufahrten.
-        var main = Settlements.FindAll(s => s.Type is SettlementType.City or SettlementType.Town or SettlementType.Village or SettlementType.Hamlet or SettlementType.RestStop);
-        if (main.Count == 0) return;
-        var inTree = new List<Settlement> { main[0] };
-        var rest = new List<Settlement>(main); rest.RemoveAt(0);
-        while (rest.Count > 0)
-        {
-            float best = float.MaxValue; Settlement a = null, b = null;
-            foreach (var x in inTree) foreach (var y in rest)
-            {
-                float d = x.Pos.DistanceTo(y.Pos);
-                if (d < best) { best = d; a = x; b = y; }
-            }
-            AddRoad(a, b, r, 7f, false);
-            inTree.Add(b); rest.Remove(b);
-        }
-        // zusätzliche Verbindung für Schleifen
-        if (main.Count > 4)
-            for (int k = 0; k < main.Count / 4; k++)
-            {
-                var a = main[r.Int(0, main.Count)];
-                Settlement b = null; float bd = float.MaxValue;
-                foreach (var y in main)
-                {
-                    float d = a.Pos.DistanceTo(y.Pos);
-                    if (y != a && d > 400 && d < bd) { bd = d; b = y; }
-                }
-                if (b != null && bd < 1300) AddRoad(a, b, r, 6.5f, false);
-            }
-        foreach (var s in Settlements)
-        {
-            if (s.Type is SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse)
-            {
-                // nächster Straßenpunkt
-                Vector2 bestP = Vector2.Zero; float bd = float.MaxValue;
-                foreach (var road in Roads) foreach (var p in road.Points)
-                {
-                    float d = p.DistanceTo(s.Pos);
-                    if (d < bd) { bd = d; bestP = p; }
-                }
-                if (bd == float.MaxValue || bd > 900) continue;
-                bool overgrown = s.Type != SettlementType.Farm && r.Chance(0.6);
-                var road2 = new Road { Width = overgrown ? 2.2f : 4f, Overgrown = overgrown };
-                AddPolyline(road2, bestP, s.Pos, r);
-                Roads.Add(road2);
-            }
-        }
-        Log.AppendLine($"Straßen: {Roads.Count} Abschnitte, davon {Roads.FindAll(x => x.Overgrown).Count} überwucherte Pfade.");
-    }
-
-    private void AddRoad(Settlement a, Settlement b, Rng r, float width, bool overgrown)
-    {
-        var road = new Road { Width = width, Overgrown = overgrown };
-        AddPolyline(road, a.Pos, b.Pos, r);
-        Roads.Add(road);
-    }
-
-    private void AddPolyline(Road road, Vector2 a, Vector2 b, Rng r)
-    {
-        float len = a.DistanceTo(b);
-        int steps = Math.Max(2, (int)(len / 30f));
-        var dir = (b - a).Normalized();
-        var perp = new Vector2(-dir.Y, dir.X);
-        float phase = r.Range(0, 100);
-        for (int k = 0; k <= steps; k++)
-        {
-            float t = k / (float)steps;
-            float env = MathF.Sin(t * MathF.PI);
-            float off = _n2.Get(phase + t * len * 0.004f, 3.3f) * 90f * env;
-            road.Points.Add(a + (b - a) * t + perp * off);
-        }
-        // Höhenprofil glätten (gleitender Mittelwert über das abgeflachte Gelände)
-        var raw = new float[road.Points.Count];
-        for (int k = 0; k < raw.Length; k++) raw[k] = Height(road.Points[k].X, road.Points[k].Y);
-        for (int k = 0; k < raw.Length; k++)
-        {
-            float sum = 0; int c = 0;
-            for (int m = -3; m <= 3; m++)
-            {
-                int q = k + m;
-                if (q < 0 || q >= raw.Length) continue;
-                sum += raw[q]; c++;
-            }
-            road.Heights.Add(k == 0 || k == raw.Length - 1 ? raw[k] : sum / c);
-        }
-    }
-
-    private void StampRoads()
-    {
-        foreach (var road in Roads)
-        {
-            float hw = road.Width * 0.5f;
-            float blend = road.Overgrown ? 4f : 14f;
-            for (int s = 0; s < road.Points.Count - 1; s++)
-            {
-                var a = road.Points[s]; var b = road.Points[s + 1];
-                float ha = road.Heights[s], hb = road.Heights[s + 1];
-                float outer = hw + blend;
-                float minX = MathF.Min(a.X, b.X) - outer, maxX = MathF.Max(a.X, b.X) + outer;
-                float minZ = MathF.Min(a.Y, b.Y) - outer, maxZ = MathF.Max(a.Y, b.Y) + outer;
-                int i0 = Math.Max(0, (int)((minX + Half) / Cell)), i1 = Math.Min(N - 1, (int)((maxX + Half) / Cell) + 1);
-                int j0 = Math.Max(0, (int)((minZ + Half) / Cell)), j1 = Math.Min(N - 1, (int)((maxZ + Half) / Cell) + 1);
-                var ab = b - a; float l2 = ab.LengthSquared();
-                for (int j = j0; j <= j1; j++)
-                    for (int i = i0; i <= i1; i++)
-                    {
-                        var p = new Vector2(-Half + i * Cell, -Half + j * Cell);
-                        float t = l2 > 0 ? Math.Clamp((p - a).Dot(ab) / l2, 0, 1) : 0;
-                        float d = p.DistanceTo(a + ab * t);
-                        if (d > outer) continue;
-                        float target = ha + (hb - ha) * t;
-                        float w = d < hw + 1 ? 1f : 1f - Smooth((d - hw - 1) / (blend - 1));
-                        int k = j * N + i;
-                        if (!road.Overgrown) _h[k] = _h[k] + (target - 0.05f - _h[k]) * w;
-                        else _h[k] = _h[k] + (target - _h[k]) * w * 0.5f;
-                        if (road.Overgrown)
-                        {
-                            if (d < hw) _dirt[k] = (byte)Math.Max((int)_dirt[k], 120);
-                        }
-                        else
-                        {
-                            if (d < hw) _road[k] = 255;
-                            else if (d < hw + 2.5f) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(200 * (1 - (d - hw) / 2.5f)));
-                        }
-                    }
-            }
-        }
-    }
 
     public float DistanceToRoad(Vector2 p, out Road nearest)
     {

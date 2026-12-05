@@ -54,6 +54,7 @@ public static class TestRunner
         Run(ZombieCpuBenchmark);
         Run(BunkerLayouts);
         Run(DeepComplexes);
+        Run(RoadNetwork);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -202,11 +203,13 @@ public static class TestRunner
         var rnd = new Random(3);
         var city = w.Settlements.First(s => s.Type == SettlementType.City);
         var village = w.Settlements.Where(s => s.Type == SettlementType.Village).OrderByDescending(s => s.Radius).First();
-        var wildP = new Vector2(0, 0);
-        for (int t = 0; t < 200; t++)
+        // Wildnis: der Punkt mit dem größten Abstand zu allen Orten (Stichprobe)
+        var wildP = new Vector2(0, 0); float wildBest = -1;
+        for (int t = 0; t < 600; t++)
         {
-            var q = new Vector2((float)(rnd.NextDouble() * 2 - 1) * 1100, (float)(rnd.NextDouble() * 2 - 1) * 1100);
-            if (w.SettlementAt(q.X, q.Y, 450) == null) { wildP = q; break; }
+            var q = new Vector2((float)(rnd.NextDouble() * 2 - 1) * 1150, (float)(rnd.NextDouble() * 2 - 1) * 1150);
+            float d = w.Settlements.Min(s => q.DistanceTo(s.Pos) - s.Radius);
+            if (d > wildBest) { wildBest = d; wildP = q; }
         }
         foreach (var at in new[] { city.Pos, village.Pos, wildP }) pop.Update(new Vector3(at.X, 0, at.Y), 8, rnd);
         int first = sim.Active;
@@ -428,6 +431,92 @@ public static class TestRunner
         if (secrets == 0) problems.Add("keine Geheimräume");
         Check("Bunkerstufen 4–5 (01c): Ebenen, Sektoren, Schächte, Geheimräume; Hauskeller", problems.Count == 0 && det,
             string.Join("; ", parts) + $" · Geheimräume {secrets}, Labore/Archive {labs}, gleich bei gleichem Seed: {(det ? "ja" : "nein")}" + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(8)) : ""));
+    }
+
+    // Kapitel 01a: Straßennetz mit Rangordnung, alles stimmig verbunden (Prüfregel über mehrere Seeds)
+    private static void RoadNetwork()
+    {
+        var parts = new List<string>();
+        var problems = new List<string>();
+        int bypass = 0, ramps = 0;
+        foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            var roads = w.Roads;
+            float Dist(Vector2 p, Road r)
+            {
+                float best = float.MaxValue;
+                for (int k = 0; k < r.Points.Count - 1; k++)
+                {
+                    var a = r.Points[k]; var ab = r.Points[k + 1] - a; float l2 = MathF.Max(ab.LengthSquared(), 1e-4f);
+                    float t = Math.Clamp((p - a).Dot(ab) / l2, 0, 1);
+                    best = MathF.Min(best, p.DistanceTo(a + ab * t));
+                }
+                return best;
+            }
+            // Zusammenhang: Straßen verbunden, wenn ein Endpunkt auf der anderen liegt
+            int n = roads.Count;
+            var par = Enumerable.Range(0, n).ToArray();
+            int Find(int x) { while (par[x] != x) x = par[x] = par[par[x]]; return x; }
+            for (int i = 0; i < n; i++)
+                for (int j = 0; j < n; j++)
+                {
+                    if (i == j) continue;
+                    var ri = roads[i]; var rj = roads[j];
+                    float tol = rj.Width / 2 + 3f;
+                    if (Dist(ri.Points[0], rj) < tol || Dist(ri.Points[^1], rj) < tol) par[Find(i)] = Find(j);
+                }
+            // Orte über Straßen, die im Ort enden oder hindurchführen
+            var comp = new HashSet<int>();
+            int unconnected = 0;
+            foreach (var st in w.Settlements)
+            {
+                if (st.Type is SettlementType.Hut or SettlementType.ForestHouse) continue;
+                int ri = -1;
+                for (int k = 0; k < n && ri < 0; k++)
+                    if (roads[k].Class is not (RoadClass.Autobahn or RoadClass.Rampe) && roads[k].Points.Any(q => q.DistanceTo(st.Pos) < st.Radius)) ri = k;
+                if (ri < 0) { unconnected++; if (st.Type != SettlementType.Farm) problems.Add($"{seed}: {st.Name} ohne Straße"); continue; }
+                if (st.Type != SettlementType.Farm) comp.Add(Find(ri));
+            }
+            if (comp.Count > 1) problems.Add($"{seed}: Netz zerfällt in {comp.Count} Teile");
+            var ab2 = roads.FirstOrDefault(r => r.Class == RoadClass.Autobahn);
+            if (ab2 == null) problems.Add($"{seed}: keine Autobahn");
+            else
+            {
+                if (!comp.Contains(Find(roads.IndexOf(ab2)))) problems.Add($"{seed}: Autobahn nicht angebunden");
+                foreach (var st in w.Settlements)
+                    if (ab2.Points.Any(q => q.DistanceTo(st.Pos) < st.Radius + 8)) { problems.Add($"{seed}: Autobahn durch {st.Name}"); break; }
+            }
+            // Steigung je Klasse und Gelände ohne Bruch entlang der Fahrbahn
+            float worst = 0; string worstR = ""; int bad = 0, checkedPts = 0;
+            foreach (var r in roads)
+            {
+                for (int k = 1; k < r.Points.Count; k++)
+                {
+                    float g = MathF.Abs(r.Heights[k] - r.Heights[k - 1]) / MathF.Max(0.5f, r.Points[k].DistanceTo(r.Points[k - 1]));
+                    if (g > WorldGen.MaxGrade(r.Class) + 0.01f && g - WorldGen.MaxGrade(r.Class) > worst) { worst = g - WorldGen.MaxGrade(r.Class); worstR = $"{r.Class} {g * 100:0.0} %"; }
+                }
+                if (r.Class == RoadClass.Pfad) continue;
+                foreach (var q in r.Points)
+                {
+                    checkedPts++;
+                    // quer zur Fahrbahn: links/rechts innerhalb der halben Breite höchstens 0,5 m Unterschied
+                    float h0 = w.Height(q.X, q.Y);
+                    float hx = MathF.Max(MathF.Abs(w.Height(q.X + r.Width * 0.35f, q.Y) - h0), MathF.Abs(w.Height(q.X, q.Y + r.Width * 0.35f) - h0));
+                    if (hx > 0.6f + r.Width * 0.06f) bad++;
+                }
+            }
+            if (worst > 0) problems.Add($"{seed}: zu steil {worstR}");
+            if (bad > checkedPts * 0.02f) problems.Add($"{seed}: Querneigung/Bruch an {bad} von {checkedPts} Punkten");
+            bypass += roads.Count(r => r.Class == RoadClass.Umgehung);
+            ramps += roads.Count(r => r.Class == RoadClass.Rampe);
+            var km = roads.GroupBy(r => r.Class).OrderBy(g => g.Key).Select(g => $"{g.Key.ToString()[0]}{g.Sum(WorldGen.Length) / 1000f:0.0}");
+            parts.Add($"{seed}: {string.Join(" ", km)} km, Höfe ohne Weg {unconnected}, Querneigung>Grenze {bad}/{checkedPts}");
+        }
+        if (bypass == 0) problems.Add("keine Umgehungsstraße");
+        if (ramps < 5) problems.Add($"nur {ramps} Rampen");
+        Check("Straßennetz (01a): Rangordnung, alle Orte verbunden, Steigung je Klasse, keine Brüche", problems.Count == 0,
+            string.Join("; ", parts) + $" · Umgehungen {bypass}, Rampen {ramps}" + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(8)) : ""));
     }
 
     // Kapitel 04: Bauteile, Träger und Einsturz
