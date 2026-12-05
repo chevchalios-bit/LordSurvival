@@ -1,4 +1,4 @@
-# Sicherung alle 15 Minuten (Kapitel 13a). Versioniert geänderte Dateien mit git; ohne Änderung wird nur die Prüfung protokolliert.
+﻿# Sicherung alle 15 Minuten (Kapitel 13a). Versioniert geänderte Dateien mit git; ohne Änderung wird nur die Prüfung protokolliert.
 # Zusätzlich: ZIP in backups\ (vom Quellstand ausgeschlossen) und optional Kopie auf zweitem Laufwerk.
 param([string]$Zweitlaufwerk = "", [string]$Name = "")
 $ErrorActionPreference = "Stop"

@@ -1,4 +1,4 @@
-# Richtet die 15-Minuten-Sicherung als geplante Windows-Aufgabe ein (einmalig ausführen).
+﻿# Richtet die 15-Minuten-Sicherung als geplante Windows-Aufgabe ein (einmalig ausführen).
 # Entfernen: Unregister-ScheduledTask -TaskName "LordSurvival Sicherung" -Confirm:$false
 param([string]$Zweitlaufwerk = "")
 $script = Join-Path $PSScriptRoot "sicherung.ps1"

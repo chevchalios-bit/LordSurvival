@@ -1,4 +1,4 @@
-# Führt die fensterlosen Tests aus (Kapitel 13c). Aufruf: powershell -ExecutionPolicy Bypass -File tools\tests.ps1 [-Godot Pfad]
+﻿# Führt die fensterlosen Tests aus (Kapitel 13c). Aufruf: powershell -ExecutionPolicy Bypass -File tools\tests.ps1 [-Godot Pfad]
 param([string]$Godot = "")
 $root = Split-Path -Parent $PSScriptRoot
 if (-not $Godot) {
