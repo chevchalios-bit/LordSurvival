@@ -137,7 +137,7 @@ public static class QuestGen
     {
         BuildingKind.House => "das Wohnhaus", BuildingKind.Farmhouse => "das Bauernhaus", BuildingKind.Barn => "die Scheune", BuildingKind.Shed => "den Schuppen",
         BuildingKind.Church => "die Kirche", BuildingKind.Shop => "den Laden", BuildingKind.Workshop => "die Werkstatt", BuildingKind.FireStation => "die Feuerwache",
-        BuildingKind.CityBlock => "den Häuserblock", BuildingKind.Hut => "die Hütte", BuildingKind.RestStop => "die Raststätte", _ => "das Gebäude",
+        BuildingKind.CityBlock => "den Häuserblock", BuildingKind.Warehouse => "die Lagerhalle", BuildingKind.Hut => "die Hütte", BuildingKind.RestStop => "die Raststätte", _ => "das Gebäude",
     };
 
     private static string Noun(BuildingKind k) { var s = KindName(k); return s[(s.IndexOf(' ') + 1)..]; }

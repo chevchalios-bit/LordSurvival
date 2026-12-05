@@ -25,14 +25,14 @@ public sealed partial class WorldGen
     public static float WidthOf(RoadClass c) => c switch
     {
         RoadClass.Autobahn => 21f, RoadClass.Rampe => 5.5f, RoadClass.Bundesstrasse => 8.5f, RoadClass.Umgehung => 8f,
-        RoadClass.Landstrasse => 6.5f, RoadClass.Kreisstrasse => 5.5f, RoadClass.Feldweg => 3.4f, _ => 2.2f,
+        RoadClass.Landstrasse => 6.5f, RoadClass.Kreisstrasse => 5.5f, RoadClass.Ortsstrasse => 7f, RoadClass.Feldweg => 3.4f, _ => 2.2f,
     };
 
     /// <summary>Höchste zulässige Längsneigung je Klasse (Prüfregel).</summary>
     public static float MaxGrade(RoadClass c) => c switch
     {
         RoadClass.Autobahn => 0.05f, RoadClass.Rampe => 0.07f, RoadClass.Bundesstrasse or RoadClass.Umgehung => 0.08f,
-        RoadClass.Landstrasse => 0.10f, RoadClass.Kreisstrasse => 0.12f, _ => 0.18f,
+        RoadClass.Landstrasse => 0.10f, RoadClass.Kreisstrasse => 0.12f, RoadClass.Ortsstrasse => 0.14f, _ => 0.18f,
     };
 
     private void BuildRoads(Rng r)
@@ -317,7 +317,7 @@ public sealed partial class WorldGen
         if (path == null || path.Count < 2) return null;
         // Endpunkte exakt
         path[0] = from; path[^1] = to;
-        float tol = cls == RoadClass.Autobahn ? 22f : cls <= RoadClass.Umgehung ? 12f : 8f;
+        float tol = cls == RoadClass.Autobahn ? 45f : cls <= RoadClass.Umgehung ? 14f : 8f;
         path = Simplify(path, tol);
         int it = cls == RoadClass.Autobahn ? 4 : cls <= RoadClass.Landstrasse ? 3 : 2;
         for (int k = 0; k < it; k++) path = Chaikin(path);
@@ -346,6 +346,8 @@ public sealed partial class WorldGen
         float hW = cls == RoadClass.Autobahn ? 1f : 0.75f;
         float gradeW = cls switch { RoadClass.Autobahn => 900f, RoadClass.Bundesstrasse or RoadClass.Rampe or RoadClass.Umgehung => 380f, RoadClass.Landstrasse => 220f, RoadClass.Kreisstrasse => 150f, _ => 60f };
         float townPen = cls == RoadClass.Autobahn ? 60f : cls is RoadClass.Feldweg or RoadClass.Pfad ? 3f : 7f;
+        float straight = cls switch { RoadClass.Autobahn => 6f, RoadClass.Bundesstrasse => 1.2f, _ => 0f };
+        var lineD = to - from; float lineL2 = MathF.Max(lineD.LengthSquared(), 1f);
         open.Enqueue(start, 0);
         ReadOnlySpan<int> dx = stackalloc int[] { 1, -1, 0, 0, 1, 1, -1, -1, 2, 2, -2, -2, 1, 1, -1, -1 };
         ReadOnlySpan<int> dz = stackalloc int[] { 0, 0, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 2, -2, 2, -2 };
@@ -369,6 +371,14 @@ public sealed partial class WorldGen
                 float c = (_rcBase[nb] + gradeW * grade * grade) * len;
                 int town = _rcTown[nb];
                 if (town != 0 && town != ia && town != ib) c += townPen * len;
+                if (straight > 0)
+                {
+                    // Trassierung: Autobahn und Bundesstraßen bleiben nahe an der Luftlinie (weite Bögen statt Schlangenlinien)
+                    var np = new Vector2(-Half + nx * RG, -Half + nz * RG);
+                    float t = Math.Clamp((np - from).Dot(lineD) / lineL2, 0, 1);
+                    float lat = np.DistanceTo(from + lineD * t);
+                    c += len * straight * (lat / 300f) * (lat / 300f);
+                }
                 if (cls == RoadClass.Autobahn && _rcNear[nb] < 70f) c += (_rcNear[nb] < 30f ? 400f : 60f) * len;   // Abstand zu allen Orten
                 byte rd = _rcRoad[nb];
                 if (rd == 2 && cls != RoadClass.Autobahn) c *= 8f;                       // Autobahn nur kreuzen, nie mitbenutzen
@@ -531,7 +541,7 @@ public sealed partial class WorldGen
         foreach (var road in Roads.OrderByDescending(x => x.Class))
         {
             float hw = road.Width * 0.5f;
-            float blend = road.Class switch { RoadClass.Autobahn => 28f, RoadClass.Bundesstrasse or RoadClass.Umgehung => 16f, RoadClass.Pfad => 4f, RoadClass.Feldweg => 6f, _ => 13f };
+            float blend = road.Class switch { RoadClass.Autobahn => 28f, RoadClass.Bundesstrasse or RoadClass.Umgehung => 16f, RoadClass.Pfad => 4f, RoadClass.Feldweg => 6f, RoadClass.Ortsstrasse => 5f, _ => 13f };
             for (int s = 0; s < road.Points.Count - 1; s++)
             {
                 var a = road.Points[s]; var b = road.Points[s + 1];

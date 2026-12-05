@@ -55,6 +55,7 @@ public static class TestRunner
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);
+        Run(TownLayouts);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -65,6 +66,7 @@ public static class TestRunner
         Report.AppendLine();
         Report.AppendLine("Hinweis: Diese Tests laufen ohne Fenster. Sie belegen Generator, Logik, Speicherstände und CPU-Zeit der Zombie-Simulation, nicht die Bildzeiten bei 1440p.");
         File.WriteAllText(Path.Combine(outDir, "testbericht_M1.md"), Report.ToString());
+        try { MapImage.Write(new WorldGen(new WorldConfig { Seed = "LORD-16" }), Path.Combine(outDir, "karte_LORD-16.png")); } catch (Exception e) { GD.Print("Karte: " + e.Message); }
         GD.Print($"Tests: {_pass} bestanden, {_fail} fehlgeschlagen. Bericht: {outDir}");
         return _fail == 0;
     }
@@ -454,6 +456,20 @@ public static class TestRunner
                 }
                 return best;
             }
+            static bool Seg(Vector2 a, Vector2 b, Vector2 c, Vector2 d)
+            {
+                float Cr(Vector2 o, Vector2 p, Vector2 q) => (p.X - o.X) * (q.Y - o.Y) - (p.Y - o.Y) * (q.X - o.X);
+                float d1 = Cr(c, d, a), d2 = Cr(c, d, b), d3 = Cr(a, b, c), d4 = Cr(a, b, d);
+                return d1 * d2 < 0 && d3 * d4 < 0;
+            }
+            static bool Crosses(Road x, Road y)
+            {
+                if (x.Class == RoadClass.Autobahn || y.Class == RoadClass.Autobahn) return false;   // Autobahn nur über Anschlussstellen
+                for (int a = 0; a < x.Points.Count - 1; a++)
+                    for (int b = 0; b < y.Points.Count - 1; b++)
+                        if (Seg(x.Points[a], x.Points[a + 1], y.Points[b], y.Points[b + 1])) return true;
+                return false;
+            }
             // Zusammenhang: Straßen verbunden, wenn ein Endpunkt auf der anderen liegt
             int n = roads.Count;
             var par = Enumerable.Range(0, n).ToArray();
@@ -464,7 +480,7 @@ public static class TestRunner
                     if (i == j) continue;
                     var ri = roads[i]; var rj = roads[j];
                     float tol = rj.Width / 2 + 3f;
-                    if (Dist(ri.Points[0], rj) < tol || Dist(ri.Points[^1], rj) < tol) par[Find(i)] = Find(j);
+                    if (Dist(ri.Points[0], rj) < tol || Dist(ri.Points[^1], rj) < tol || Crosses(ri, rj)) par[Find(i)] = Find(j);
                 }
             // Orte über Straßen, die im Ort enden oder hindurchführen
             var comp = new HashSet<int>();
@@ -474,7 +490,7 @@ public static class TestRunner
                 if (st.Type is SettlementType.Hut or SettlementType.ForestHouse) continue;
                 int ri = -1;
                 for (int k = 0; k < n && ri < 0; k++)
-                    if (roads[k].Class is not (RoadClass.Autobahn or RoadClass.Rampe) && roads[k].Points.Any(q => q.DistanceTo(st.Pos) < st.Radius)) ri = k;
+                    if (roads[k].Class is not (RoadClass.Autobahn or RoadClass.Rampe or RoadClass.Ortsstrasse) && roads[k].Points.Any(q => q.DistanceTo(st.Pos) < st.Radius)) ri = k;
                 if (ri < 0) { unconnected++; if (st.Type != SettlementType.Farm) problems.Add($"{seed}: {st.Name} ohne Straße"); continue; }
                 if (st.Type != SettlementType.Farm) comp.Add(Find(ri));
             }
@@ -517,6 +533,66 @@ public static class TestRunner
         if (ramps < 5) problems.Add($"nur {ramps} Rampen");
         Check("Straßennetz (01a): Rangordnung, alle Orte verbunden, Steigung je Klasse, keine Brüche", problems.Count == 0,
             string.Join("; ", parts) + $" · Umgehungen {bypass}, Rampen {ramps}" + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(8)) : ""));
+    }
+
+    // Kapitel 01a: Ortsaufbau mit Bezirken, Gebäude an Straßen statt kreuz und quer
+    private static void TownLayouts()
+    {
+        var parts = new List<string>();
+        var problems = new List<string>();
+        foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            float StreetDist(Vector2 p) => w.DistanceToRoad(p, out _);
+            int overlap = 0, onRoad = 0;
+            foreach (var st in w.Settlements)
+            {
+                var bs = st.Buildings;
+                for (int i = 0; i < bs.Count; i++)
+                {
+                    for (int j = i + 1; j < bs.Count; j++) if (bs[i].Footprint.Grow(-0.2f).Intersects(bs[j].Footprint)) overlap++;
+                    w.DistanceToRoad(bs[i].Center, out var rd);
+                    if (rd != null && !rd.Unpaved)
+                    {
+                        float half = bs[i].Size.Length() * 0.5f;
+                        // Fahrbahn darf den Grundriss nicht schneiden (Mittelpunkt näher als halbe Breite + halbe Kante)
+                        if (StreetDist(bs[i].Center) < rd.Width / 2 + MathF.Min(bs[i].Size.X, bs[i].Size.Y) / 2 - 0.3f) onRoad++;
+                    }
+                }
+            }
+            if (overlap > 0) problems.Add($"{seed}: {overlap} Gebäude überlappen");
+            if (onRoad > 0) problems.Add($"{seed}: {onRoad} Gebäude auf der Fahrbahn");
+            var towns = w.Settlements.Where(x => x.Type is SettlementType.Town or SettlementType.City).ToList();
+            foreach (var t in towns)
+            {
+                int z = t.Buildings.Count(b => b.District == District.Zentrum), wo = t.Buildings.Count(b => b.District == District.Wohnen), ind = t.Buildings.Count(b => b.District == District.Industrie);
+                if (z == 0 || wo == 0 || ind == 0) problems.Add($"{seed}: {t.Name} Bezirke Z{z}/W{wo}/I{ind}");
+                // Industrie liegt geschlossen auf einer Seite: mittlere Richtung der Hallen zeigt deutlich in eine Richtung
+                var dirs = t.Buildings.Where(b => b.District == District.Industrie).Select(b => (b.Center - t.Pos).Normalized()).ToList();
+                if (dirs.Count > 1)
+                {
+                    var m = dirs.Aggregate(Vector2.Zero, (a, d) => a + d) / dirs.Count;
+                    if (m.Length() < 0.6f) problems.Add($"{seed}: {t.Name} Industrie verstreut ({m.Length():0.00})");
+                }
+                // Wohnhäuser mit Tür zur Straße
+                int faced = 0, homes = 0;
+                foreach (var b in t.Buildings.Where(b => b.District == District.Wohnen && b.Enterable))
+                {
+                    homes++;
+                    var door = b.Openings.FirstOrDefault(o => o.Door);
+                    if (door.Door && StreetDist(door.Outside) < 13f) faced++;
+                }
+                if (homes > 0 && faced < homes * 0.85f) problems.Add($"{seed}: {t.Name} Türen zur Straße {faced}/{homes}");
+                parts.Add($"{t.Name}: Z{z} W{wo} I{ind}");
+            }
+            foreach (var v in w.Settlements.Where(x => x.Type == SettlementType.Village))
+            {
+                int near = v.Buildings.Count(b => StreetDist(b.Center) < MathF.Max(b.Size.X, b.Size.Y) / 2 + 12f);
+                if (near < v.Buildings.Count * 0.7f) problems.Add($"{seed}: {v.Name} nur {near}/{v.Buildings.Count} an Straßen");
+            }
+        }
+        Check("Ortsaufbau (01a): Bezirke Zentrum/Wohnen/Industrie, Gebäude an Straßen, Türen zur Straße, keine Überlappung", problems.Count == 0,
+            string.Join("; ", parts.Take(6)) + $" … ({parts.Count} Städte)" + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(8)) : ""));
     }
 
     // Kapitel 04: Bauteile, Träger und Einsturz

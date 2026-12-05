@@ -106,7 +106,7 @@ public static class BuildingFactory
         BuildingKind.Barn or BuildingKind.Shed or BuildingKind.Hut => Mat.Wood,
         BuildingKind.Church => Mat.Plaster,
         BuildingKind.FireStation => Mat.Brick,
-        BuildingKind.Workshop => Mat.Concrete,
+        BuildingKind.Workshop or BuildingKind.Warehouse => Mat.Concrete,
         _ => r.Chance(0.25) ? Mat.Brick : Mat.Plaster,
     };
 
@@ -215,7 +215,7 @@ public static class BuildingFactory
         var wallArr = fullWalls.ToArray();
         int ceiling = st.Box(Mat.Concrete, c + Vector3.Up * (roofY + 0.1f), new Vector3(sx + 0.2f, 0.2f, sz + 0.2f), floor, true, wallArr, Math.Max(2, (int)MathF.Ceiling(wallArr.Length * 0.35f)));
         var C = new[] { ceiling };
-        bool flat = b.Kind is BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.Shop or BuildingKind.RestStop || (s.Type == SettlementType.Town && r.Chance(0.5));
+        bool flat = b.Kind is BuildingKind.Warehouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.Shop or BuildingKind.RestStop || (s.Type == SettlementType.Town && r.Chance(0.5));
         if (!flat) st.Gable(c + Vector3.Up * (roofY + 0.2f), sx + 0.6f, sz + 0.6f, sx >= sz, b.Kind == BuildingKind.Church ? 4.5f : MathF.Min(sx, sz) * 0.42f, floor, C);
         else
         {

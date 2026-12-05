@@ -12,7 +12,7 @@ public enum SettlementType { City, Town, Village, Hamlet, Farm, Hut, ForestHouse
 
 public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
 
-public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop }
+public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse }
 
 public sealed class Building
 {
@@ -24,6 +24,7 @@ public sealed class Building
     public int DoorSide;      // 0=Nord(-Z) 1=Ost(+X) 2=Süd(+Z) 3=West(-X)
     public bool Enterable;    // Häuser mit Innenraum; Stadtblöcke sind massiv
     public bool Ruined;
+    public District District;   // Bezirk im Ort (Ortsaufbau)
     public Rect2 Footprint => new(Center - Size * 0.5f, Size);
     // Öffnungen (Kapitel 10: Zombies betreten Häuser), vom Generator festgelegt
     public float DoorOffset;                  // Versatz der Tür entlang der Wand
@@ -93,7 +94,7 @@ public sealed class Settlement
 }
 
 /// <summary>Straßenklassen (Kapitel 01a, Straßennetz): von der Autobahn bis zum zugewachsenen Pfad.</summary>
-public enum RoadClass : byte { Autobahn, Rampe, Bundesstrasse, Umgehung, Landstrasse, Kreisstrasse, Feldweg, Pfad }
+public enum RoadClass : byte { Autobahn, Rampe, Bundesstrasse, Umgehung, Landstrasse, Kreisstrasse, Ortsstrasse, Feldweg, Pfad }
 
 public sealed class Road
 {
@@ -225,7 +226,6 @@ public sealed partial class WorldGen
                 BuildingKind.Shop => RoomKind.Laden,
                 _ => RoomKind.Lager,
             };
-        if (b.Kind == BuildingKind.Church) return;
         var keep = new List<Rect2>();
         foreach (var o in b.Openings) keep.Add(new Rect2(o.Inside - new Vector2(1.1f, 1.1f), new Vector2(2.2f, 2.2f)));
         for (int k = 0; k < b.Cuts.Length; k++)
@@ -245,15 +245,19 @@ public sealed partial class WorldGen
                 RoomKind.Kueche or RoomKind.Gastraum => "kueche", RoomKind.Schlafen => "schlafzimmer", RoomKind.Werkstatt => "werkstatt",
                 RoomKind.Laden => "laden", RoomKind.Lager => b.Kind is BuildingKind.Barn or BuildingKind.Shed or BuildingKind.Hut ? "scheune" : "lager", _ => "haus",
             };
-            for (int t = 0; t < 8; t++)
+            for (int t = 0; t < 24; t++)
             {
+                // erst Ecken, dann Wandmitten, zuletzt freie Stellen im Raum
                 float sx = r.Chance(0.5) ? 1 : -1, sz = r.Chance(0.5) ? 1 : -1;
-                var c = room.GetCenter() + new Vector2(sx * (room.Size.X / 2 - 0.6f), sz * (room.Size.Y / 2 - 0.45f));
+                float fx = t < 8 ? 1f : t < 16 ? (r.Chance(0.5) ? 1f : 0f) : r.Range(0f, 1f);
+                float fz = t < 8 ? 1f : t < 16 ? (fx == 0f ? 1f : 0f) : r.Range(0f, 1f);
+                var c = room.GetCenter() + new Vector2(sx * fx * MathF.Max(0, room.Size.X / 2 - 0.6f), sz * fz * MathF.Max(0, room.Size.Y / 2 - 0.45f));
                 var q = new Rect2(c - new Vector2(0.55f, 0.4f), new Vector2(1.1f, 0.8f));
-                if (!Free(q)) continue;
+                if (!room.Encloses(q) || !Free(q)) continue;
                 keep.Add(q.Grow(0.2f)); b.Crates.Add((c, table));
                 break;
             }
+            if (b.Kind == BuildingKind.Church) continue;
             // Möbel an den Wänden
             (string name, float l, float d, float h)[] cat = b.RoomKinds[k] switch
             {
@@ -349,6 +353,7 @@ public sealed partial class WorldGen
         PlaceSettlements(rng);
         StampSettlements();
         BuildRoads(rng);
+        PlanStreets(rng);
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
         foreach (var s in Settlements)
@@ -713,21 +718,16 @@ public sealed partial class WorldGen
 
     private void BuildBuildings(Settlement s, Rng r)
     {
-        var houses = new[] { BuildingKind.House, BuildingKind.House, BuildingKind.House, BuildingKind.Farmhouse };
         switch (s.Type)
         {
             case SettlementType.Village:
             {
                 int n = Math.Clamp((int)(s.Radius / 115f * r.Range(16, 30)), 7, 30);
-                int special = 0;
-                if (r.Chance(0.7)) special += ScatterHouses(s, r, 1, 0, s.Radius * 0.3f, new[] { BuildingKind.Church });
-                if (r.Chance(0.6)) special += ScatterHouses(s, r, 1, 0, s.Radius * 0.5f, new[] { BuildingKind.Shop });
-                if (r.Chance(0.5)) special += ScatterHouses(s, r, 1, 0, s.Radius * 0.7f, new[] { BuildingKind.Workshop, BuildingKind.FireStation });
-                ScatterHouses(s, r, n - special, 10, s.Radius * 0.92f, houses);
+                VillageLayout(s, r, n, false);
                 break;
             }
             case SettlementType.Hamlet:
-                ScatterHouses(s, r, r.Int(2, 7), 6, s.Radius * 0.85f, new[] { BuildingKind.House, BuildingKind.Farmhouse, BuildingKind.Barn });
+                VillageLayout(s, r, r.Int(2, 6), true);
                 break;
             case SettlementType.Farm:
                 ScatterHouses(s, r, 1, 0, 6, new[] { BuildingKind.Farmhouse });
@@ -745,43 +745,12 @@ public sealed partial class WorldGen
                 ScatterHouses(s, r, 1, 0, 6, new[] { BuildingKind.RestStop });
                 break;
             case SettlementType.Town:
-                GridBuildings(s, r, 34f, 12f, 4f, 9f, false);
+                TownLayout(s, r, false);
                 break;
             case SettlementType.City:
-                GridBuildings(s, r, 46f, 14f, 8f, 42f, true);
+                TownLayout(s, r, true);
                 break;
         }
-    }
-
-    private void GridBuildings(Settlement s, Rng r, float block, float street, float hMin, float hMax, bool city)
-    {
-        float pitch = block + street;
-        int cells = (int)(s.Radius / pitch);
-        for (int gx = -cells; gx <= cells; gx++)
-            for (int gz = -cells; gz <= cells; gz++)
-            {
-                var bc = s.Pos + new Vector2(gx * pitch, gz * pitch);
-                float d = bc.DistanceTo(s.Pos);
-                if (d > s.Radius - block * 0.6f) continue;
-                if (r.Chance(city ? 0.06 : 0.15)) continue; // Plätze, Parks, Brachen
-                int lots = r.Int(1, 4);
-                float lotW = block / lots;
-                for (int l = 0; l < lots; l++)
-                {
-                    float w = lotW - r.Range(1.5f, 4f), dd = block - r.Range(2f, 10f);
-                    var c = bc + new Vector2(-block * 0.5f + lotW * (l + 0.5f), r.Range(-2f, 2f));
-                    var size = new Vector2(w, dd);
-                    var rect = new Rect2(c - size * 0.5f, size);
-                    if (OnRoad(rect)) continue;
-                    float centerFactor = city ? 1f - Math.Clamp(d / s.Radius, 0, 1) : 0.5f;
-                    float h = hMin + (hMax - hMin) * (0.25f + 0.75f * centerFactor) * r.Range(0.5f, 1.1f);
-                    bool enter = !city && h < 8f;
-                    var b = MakeBuilding(s, city ? BuildingKind.CityBlock : (enter ? BuildingKind.House : BuildingKind.Shop), c, size, MathF.Round(h / 3.1f) * 3.1f, r, enter);
-                    b.Ruined = city && r.Chance(0.55);
-                    if (!enter) b.Height = MathF.Max(b.Height, 6.2f);
-                    s.Buildings.Add(b);
-                }
-            }
     }
 
     // ---------------------------------------------------------------- Zonen
