@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.6.0";
+    public const string Version = "M2-0.6.1";
 
     private Hud _hud;
     private WorldGen _w;
@@ -902,7 +902,7 @@ public partial class Main : Node3D
             d.Zombies.Add(new ZombieRec
             {
                 X = _sim.X[i], Z = _sim.Z[i], H = _sim.Heading[i], Hp = _sim.Hp[i], Sp = _sim.Speed[i], S = _sim.RouteS[i], Lat = _sim.Lat[i],
-                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Ho = _sim.House[i] + 1,
+                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Ho = _sim.House[i] + 1, Sl = _sim.Sleep[i],
             });
         }
         foreach (var h in _hordes.Hordes.Values)
@@ -977,7 +977,7 @@ public partial class Main : Node3D
             _sim.HomeX[i] = z.HX; _sim.HomeZ[i] = z.HZ; _sim.Scale[i] = z.Sc; _sim.Tint[i] = (byte)z.Tint;
             if (z.B > 0 && z.B - 1 < _w.Bunkers.Count) _sim.PlaceInBunker(i, _w.Bunkers[z.B - 1]);
             _sim.QuestMark[i] = (byte)z.Q;
-            if (z.Ho > 0 && z.Ho <= _w.Houses.Count && z.B == 0) { _sim.House[i] = (short)(z.Ho - 1); _sim.Y[i] = _w.Houses[z.Ho - 1].BaseY + 0.1f; }
+            if (z.Ho > 0 && z.Ho <= _w.Houses.Count && z.B == 0) { _sim.House[i] = (short)(z.Ho - 1); _sim.Y[i] = _w.Houses[z.Ho - 1].BaseY + 0.1f; _sim.Sleep[i] = (byte)z.Sl; }
             if (z.Hid >= 0 && _hordes.Hordes.TryGetValue(z.Hid, out var h)) h.Alive++;
         }
         _pop.Tiles.Clear();

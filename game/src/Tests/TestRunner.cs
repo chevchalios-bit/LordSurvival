@@ -567,8 +567,23 @@ public static class TestRunner
         sense.House = -1; sense.Pos = new Vector3(outside.X, w.Height(outside.X, outside.Y), outside.Y);
         bool left = false;
         for (int t = 0; t < 120 * 30 && !left; t++) { sim.Update(1f / 120f, sense, rnd); left = sim.House[zi] < 0 && sim.Attacks.Count > 0; }
-        bool pass = doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0;
-        Check("Zombies betreten Häuser: Fenster, Tür einschlagen, wieder hinaus; nie in Wänden", pass,
-            $"{w.Houses.Count} Häuser, {openings} Öffnungen, Öffnungen gültig {doorsOk}; Fenster: drinnen nach {tWin:0.0} s, Angriff {attacked}; Tür: {hits} Schläge, gebrochen nach {tBreak:0.0} s, drinnen {inside2}; hinaus und Angriff {left}; Bilder in Wänden {bad}");
+        // d) Schläfer: ruhen bei leisem Spieler draußen, wachen bei Nähe auf; Besiedlung legt Schläfer in Häuser
+        sim.Clear();
+        int zs = sim.Spawn(hw.Center.X, hw.Center.Y, rnd); sim.House[zs] = (short)hw.HouseId; sim.Sleep[zs] = 1;
+        var dpos = hw.Openings.First(o => o.Door).Outside + hw.Openings.First(o => o.Door).Out * 8;
+        sense.House = -1; sense.NoiseRadius = 6; sense.Pos = new Vector3(dpos.X, w.Height(dpos.X, dpos.Y), dpos.Y);
+        for (int t = 0; t < 120 * 10; t++) sim.Update(1f / 120f, sense, rnd);
+        bool slept = sim.Sleep[zs] == 1 && new Vector2(sim.X[zs], sim.Z[zs]).DistanceTo(hw.Center) < 0.5f;
+        sense.House = hw.HouseId; var inner = hw.Center + new Vector2(1.5f, 0); sense.Pos = new Vector3(inner.X, hw.BaseY + 0.1f, inner.Y);
+        bool woke = false;
+        for (int t = 0; t < 120 * 5 && !woke; t++) { sim.Update(1f / 120f, sense, rnd); woke = sim.Sleep[zs] == 0 && sim.Attacks.Count > 0; }
+        sim.Clear();
+        var pop = new Population(w, sim);
+        var town = w.Settlements.First(x => x.Type == SettlementType.Town);
+        pop.Update(new Vector3(town.Pos.X + 400, 0, town.Pos.Y), 8, rnd);
+        int sleepers = Enumerable.Range(0, ZombieSim.Capacity).Count(i => sim.State[i] != ZState.Free && sim.Sleep[i] != 0 && sim.House[i] >= 0 && w.Houses[sim.House[i]].Interior.HasPoint(new Vector2(sim.X[i], sim.Z[i])));
+        bool pass = doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0 && slept && woke && sleepers > 0 && sleepers == pop.Sleepers;
+        Check("Zombies betreten Häuser: Fenster, Tür einschlagen, wieder hinaus; nie in Wänden; Gebäudeschläfer", pass,
+            $"{w.Houses.Count} Häuser, {openings} Öffnungen, Öffnungen gültig {doorsOk}; Fenster: drinnen nach {tWin:0.0} s, Angriff {attacked}; Tür: {hits} Schläge, gebrochen nach {tBreak:0.0} s, drinnen {inside2}; hinaus und Angriff {left}; Bilder in Wänden {bad}; Schläfer ruhen {slept}, wachen auf {woke}, in Häusern einer Kleinstadt {sleepers}");
     }
 }

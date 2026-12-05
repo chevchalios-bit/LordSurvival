@@ -15,6 +15,7 @@ public sealed class ZombieRec
     public int B;          // Bunker + 1 (0 = Oberfläche)
     public int Q;          // 1 = Auftragsgegner
     public int Ho;         // Haus + 1 (0 = draußen)
+    public int Sl;         // 1 = schläft
     public long Tile;
 }
 

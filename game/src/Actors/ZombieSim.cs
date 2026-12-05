@@ -29,6 +29,8 @@ public sealed class ZombieSim
     public readonly short[] BunkerId = new short[Capacity];
     public readonly short[] House = new short[Capacity];      // begehbares Haus, in dem die Figur steht (-1 = draußen)
     private readonly float[] _climb = new float[Capacity];    // Sekunden im Fenster / an der Tür
+    public readonly byte[] Sleep = new byte[Capacity];         // 1 = Gebäudeschläfer (Kapitel 09/10a): ruht, hört schlechter, wacht bei Nähe/Lärm/Treffer
+    public int Woken;               // aufgewachte Schläfer seit Start (Messung)
     public readonly byte[] QuestMark = new byte[Capacity];   // 1 = gehört zum aktiven Auftrag   // -1 = an der Oberfläche
     private readonly short[] _bRoom = new short[Capacity];    // zuletzt sicher erkannter Raum (Türdurchgänge sind mehrdeutig)
     public readonly long[] Tile = new long[Capacity];
@@ -65,7 +67,7 @@ public sealed class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; House[i] = -1; _climb[i] = 0;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0;
         Active++;
         return i;
     }
@@ -164,8 +166,14 @@ public sealed class ZombieSim
         // Wahrnehmung: Geräusch, Sicht, letzte bekannte Position (Kapitel 10)
         if (p.Valid && lod < 2 && MathF.Abs(p.Pos.Y - Y[i]) < 12f)
         {
-            bool heard = dist < p.NoiseRadius;
             bool same = p.House == House[i];
+            if (Sleep[i] != 0)
+            {
+                // Schläfer: nur halbe Hörweite, sehen nichts; ganz nah oder laut -> wach
+                if (dist < p.NoiseRadius * 0.5f || (same && dist < 3.5f)) { Sleep[i] = 0; Woken++; Timer[i] = 0; }
+                else { Moving[i] = 0; Anim[i] += dt * 0.15f; return; }
+            }
+            bool heard = dist < p.NoiseRadius;
             bool seen = !p.Sheltered && same && dist < (p.House >= 0 ? 14f : p.SightRadius) && Facing(i, p.Pos, 0.2f);
             if (heard || seen || (same && dist < 2.2f))
             {
@@ -176,6 +184,7 @@ public sealed class ZombieSim
             }
         }
 
+        if (Sleep[i] != 0) { Moving[i] = 0; return; }
         float speed = 0f;
         switch (State[i])
         {
@@ -484,6 +493,7 @@ public sealed class ZombieSim
         if (best >= 0)
         {
             Hp[best] -= damage;
+            if (Sleep[best] != 0) { Sleep[best] = 0; Woken++; }
             X[best] += f.X * knock; Z[best] += f.Y * knock;
             State[best] = ZState.Chase; Timer[best] = 12f; TX[best] = origin.X; TZ[best] = origin.Z;
             AttackCd[best] = MathF.Max(AttackCd[best], 0.6f);
@@ -501,6 +511,7 @@ public sealed class ZombieSim
             if (State[i] is ZState.Free or ZState.Chase || BunkerId[i] >= 0) continue;
             float dx = X[i] - at.X, dz = Z[i] - at.Z;
             if (dx * dx + dz * dz > r2) continue;
+            if (Sleep[i] != 0) { if (dx * dx + dz * dz > r2 * 0.25f) continue; Sleep[i] = 0; Woken++; }
             State[i] = ZState.Investigate; TX[i] = at.X; TZ[i] = at.Z; Timer[i] = 30f;
         }
     }

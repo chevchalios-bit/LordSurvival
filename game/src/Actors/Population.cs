@@ -114,6 +114,18 @@ public sealed class Population
         return _sim.Active - before;
     }
 
+    /// <summary>Anteil der Punkte in Häusern, die als Schläfer besetzt werden (sonst verworfen).</summary>
+    public const float SleeperChance = 0.8f;
+    public int Sleepers;
+
+    private int HouseAtGround(float x, float z)
+    {
+        int box = _w.Obstacles.Find(x, z, -0.8f);
+        if (box < 0) return -1;
+        var b = _w.Obstacles.Boxes[box];
+        return _w.HouseAt(x, b.Y0 + 2.5f, z, -0.8f);
+    }
+
     private int SpawnInTile(int tx, int tz, TileState st, int count, Random rnd, Vector3 player, float keepAway)
     {
         if (count <= 0) return 0;
@@ -140,10 +152,23 @@ public sealed class Population
                 for (int t = 0; t < 8; t++)
                 {
                     float x = cx + r.Range(-9, 9), z = cz + r.Range(-9, 9);
-                    if (_w.Obstacles.Inside(x, z, 0.5f)) continue;
                     float pdx = x - player.X, pdz = z - player.Z;
                     if (pdx * pdx + pdz * pdz < keepAway * keepAway) continue;
                     if (MathF.Abs(x) > _w.Half - 30 || MathF.Abs(z) > _w.Half - 30) continue;
+                    if (_w.Obstacles.Inside(x, z, 0.5f))
+                    {
+                        // Gebäudeschläfer: fällt der Punkt in ein begehbares Haus, ruht die Figur dort drinnen
+                        int h = _w.Obstacles.Inside(x, z, -0.8f) ? HouseAtGround(x, z) : -1;
+                        if (h < 0 || r.Next() > SleeperChance) continue;
+                        var hb = _w.Houses[h];
+                        var ir = hb.Interior.Grow(-0.5f);
+                        x = Math.Clamp(x, ir.Position.X, ir.End.X); z = Math.Clamp(z, ir.Position.Y, ir.End.Y);
+                        int si = _sim.Spawn(x, z, rnd, ZState.Idle, -1, key);
+                        if (si < 0) break;
+                        _sim.House[si] = (short)h; _sim.Sleep[si] = 1; _sim.Y[si] = hb.BaseY + 0.1f;
+                        st.Alive++; made++; Sleepers++;
+                        break;
+                    }
                     int i = _sim.Spawn(x, z, rnd, ZState.Idle, -1, key);
                     if (i >= 0) { st.Alive++; made++; }
                     break;
