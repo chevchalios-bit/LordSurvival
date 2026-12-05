@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.2.0";
+    public const string Version = "M2-0.3.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -37,6 +37,9 @@ public partial class Main : Node3D
     private InteractWorld _iw = new();
     private readonly HashSet<int> _bunkersFound = new();
     private readonly HashSet<int> _bunkersPopulated = new();
+    private QuestLog _quests = new();
+    private (int active, int done) _smokeQuest = (-1, 0);
+    private bool _dialogOpen;
     private Interactable _lookInteract;
     private readonly Random _rnd = new();
     private readonly FrameStats _frames = new(1200);
@@ -135,6 +138,7 @@ public partial class Main : Node3D
         for (int f = 0; f < 30; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         GD.Print($"RAUCHTEST: geladen, Zombies vorher {zBefore}, nachher {_sim.Active}, Spieler {_player.GlobalPosition}");
         GD.Print($"RAUCHTEST M2 nach Laden: Zustände {_iw.All.Count(i => i.State != 0)} (vorher {_smokeStates}), zerstörte Bauteile {_structs.Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
+        GD.Print($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done})");
         GD.Print("RAUCHTEST: Ende");
         GetTree().Quit(0);
     }
@@ -248,6 +252,30 @@ public partial class Main : Node3D
             await Frames(30);
             GD.Print($"RAUCHTEST M2: Stollen {bp.Id} Stufe {bp.Tier}, Tür {pd.State}, Spieler Y {_player.GlobalPosition.Y:0.0} (Boden Anlage {bp.FloorY:0.0}, Block {bp.TopY:0.0}), im Bunker {_w.BunkerAt(_player.GlobalPosition) != null}");
         }
+        // h) Auftrag: Aushang lesen, Bergung annehmen, Gut holen, abgeben, Belohnung wählen; zweiten Auftrag offen lassen
+        var qb = _w.Quests.FirstOrDefault(q => q.Type == QuestType.Bergen);
+        if (qb != null)
+        {
+            var board = _iw.All.First(i => i.Kind == IKind.Board && i.Tag == qb.Settlement);
+            Interact(board);
+            bool dlg = _hud.Dialog.Visible;
+            AcceptQuest(qb);
+            var cargo = _iw.All.First(i => i.Kind == IKind.Cargo && i.Tag == qb.Id);
+            await Teleport(cargo.Pivot.GlobalPosition + new Vector3(0, 0.3f, 1.2f));
+            await Frames(10);
+            Interact(cargo);
+            UpdateQuest(_player.GlobalPosition);
+            int stage = _quests.Stage;
+            float before = _player.Inv.Mass;
+            OpenBoard(qb.Settlement);
+            CompleteQuest(qb, qb.Rewards[2]);
+            float after = _player.Inv.Mass;
+            var q2 = _w.Quests.First(q => q.Settlement != qb.Settlement && _quests.IsOpen(q));
+            AcceptQuest(q2);
+            UpdateQuest(_player.GlobalPosition);
+            GD.Print($"RAUCHTEST M2: Auftrag {qb.Id} ({qb.Type}) Aushang offen {dlg}, Gut {cargo.State}, Stufe nach Aufnahme {stage}, erledigt {_quests.Done.Contains(qb.Id)}, Last {before:0.0} → {after:0.0} kg (Gut ab, Belohnung dazu), Gut abgegeben {_player.Inv.Count("auftragsgut") == 0}, zweiter Auftrag {q2.Id} ({q2.Type}) aktiv {_quests.Active == q2.Id}, Dialog zu {!_hud.Dialog.Visible}");
+            _smokeQuest = (_quests.Active, _quests.Done.Count);
+        }
         _smokeStates = _iw.All.Count(i => i.State != 0);
         _smokeDead = _structs.Sum(x => x.Pieces.Count(pc => !pc.Alive));
         _smokeEdits = _w.Edits.Count;
@@ -334,7 +362,7 @@ public partial class Main : Node3D
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
         _containers.Clear(); _looted.Clear(); _discovered.Clear(); _kills = 0;
-        _iw = new InteractWorld(); _structs.Clear(); _bunkersFound.Clear(); _bunkersPopulated.Clear();
+        _iw = new InteractWorld(); _quests = new QuestLog(); _dialogOpen = false; _hud.HideDialog(); _hud.SetQuest(null); _structs.Clear(); _bunkersFound.Clear(); _bunkersPopulated.Clear();
         var swB = Stopwatch.StartNew();
         foreach (var s in _w.Settlements) { var st = BuildingFactory.Build(_w, s, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         foreach (var bk in _w.Bunkers) { var st = BunkerFactory.Build(_w, bk, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
@@ -368,7 +396,7 @@ public partial class Main : Node3D
         _player.OnSwing = HandleSwing;
         _player.OnLadderAt = _iw.OnLadder;
         _player.InCavity = p => _w.BunkerAt(p) != null;
-        _player.OnHit = () => _hud.Hurt(0.35f);
+        _player.OnHit = () => { _hud.Hurt(0.35f); if (_dialogOpen) CloseDialog(); };
 
         string folder = load?.File != null ? Path.GetFileName(Path.GetDirectoryName(load.File)) : SaveSystem.NewWorldFolder(seed);
         _saves = new SaveSystem(SaveRoot, folder);
@@ -479,8 +507,14 @@ public partial class Main : Node3D
     {
         if (!_playing) return;
         if (_hud.Death.Visible) return;
+        if (e.IsActionPressed("menue") && _dialogOpen) { CloseDialog(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("menue")) { SetPaused(!_paused); GetViewport().SetInputAsHandled(); return; }
         if (_paused) return;
+        if (_dialogOpen)
+        {
+            if (e.IsActionPressed("interagieren") || e.IsActionPressed("menue")) { CloseDialog(); GetViewport().SetInputAsHandled(); }
+            return;
+        }
         if (e is InputEventMouseButton mb && mb.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Captured;
         if (e.IsActionPressed("lampe")) _player.ToggleLamp();
         if (e.IsActionPressed("slot1")) _player.Consume(1);
@@ -547,6 +581,7 @@ public partial class Main : Node3D
             if (_player.Surv.Dead) break;
             _player.Surv.Damage(a.Damage);
             _hud.Hurt(0.25f);
+            if (_dialogOpen) CloseDialog();
             if (_rnd.NextDouble() < 0.25) { _player.Surv.Add(EffectType.Bleeding, -1, "Zombiebiss"); _hud.Message("Blutung! Verband mit Taste 3.", _now, 4); }
         }
         _player.Surv.Tick(dt, _player.Sprinting, dt * _clock.GameMinutesPerRealSecond);
@@ -600,6 +635,7 @@ public partial class Main : Node3D
             _prevSlow = true;
             _prevSpawned = _pop.Update(p, _clock.TotalHours, _rnd);
             PopulateBunkers(p);
+            UpdateQuest(p);
             var bkHere = _w.BunkerAt(p);
             if (bkHere != null && _bunkersFound.Add(bkHere.Id))
                 _hud.Message($"Bunker entdeckt: Stufe {bkHere.Tier} · {bkHere.TierName} ({bkHere.Rooms.Count(r => !r.Corridor)} Räume)", _now, 7);
@@ -725,6 +761,7 @@ public partial class Main : Node3D
     private void Die()
     {
         if (_hud.Death.Visible) return;
+        if (_dialogOpen) CloseDialog();
         _hud.Death.Visible = true;
         _hud.Menu.Visible = false;
         _hud.DeathText.Text = $"Gestorben am {_clock.Format()}.\nDein Rucksack liegt an der Todesstelle.";
@@ -834,6 +871,9 @@ public partial class Main : Node3D
         d.BunkersFound = _bunkersFound.ToList();
         d.Powered = _iw.Powered.ToList();
         d.BunkersPopulated = _bunkersPopulated.ToList();
+        d.QuestActive = _quests.Active; d.QuestStage = _quests.Stage; d.QuestAccepted = _quests.AcceptedHours;
+        d.QuestsDone = _quests.Done.ToList(); d.QuestsFailed = _quests.Failed.ToList();
+        d.QuestRewards = new Dictionary<int, string>(_quests.Chosen);
         return d;
     }
 
@@ -1021,6 +1061,14 @@ public partial class Main : Node3D
         foreach (var b in d.BunkersFound) _bunkersFound.Add(b);
         foreach (var b in d.BunkersPopulated) _bunkersPopulated.Add(b);
         SyncLocks();
+        // Aufträge: Nummern gelten ebenfalls nur für dieselbe Generatorversion
+        int nq = _w.Quests.Count;
+        _quests.Active = d.QuestActive >= 0 && d.QuestActive < nq ? d.QuestActive : -1;
+        _quests.Stage = _quests.Active >= 0 ? d.QuestStage : 0;
+        _quests.AcceptedHours = d.QuestAccepted;
+        foreach (var q in d.QuestsDone) if (q >= 0 && q < nq) _quests.Done.Add(q);
+        foreach (var q in d.QuestsFailed) if (q >= 0 && q < nq) _quests.Failed.Add(q);
+        foreach (var (k, v) in d.QuestRewards) _quests.Chosen[k] = v;
     }
 
     private float StructureDamage()
@@ -1107,6 +1155,8 @@ public partial class Main : Node3D
             IKind.Switch => it.State == 1 ? "Stromverteiler: Strom ein" : _player.Inv.Count("sicherung") > 0 ? "E: Sicherung einsetzen und Strom einschalten" : "Stromverteiler: Sicherung fehlt",
             IKind.SecDoor => !power ? "Sicherheitstür. Ohne Strom bewegt sie sich nicht." : it.State == 0 ? "E: Sicherheitstür öffnen" : "E: Sicherheitstür schließen",
             IKind.Note => "E: Notiz lesen",
+            IKind.Board => $"E: {it.Text} lesen" + (_quests.Active >= 0 && _w.Quests[_quests.Active].Settlement == it.Tag && _quests.Stage == QuestLog.Ready ? " · Auftrag abgeben" : ""),
+            IKind.Cargo => _quests.Active == it.Tag ? $"E: {Cap(it.Text)} an dich nehmen" : "Ein verschnürtes Bündel mit Namensschild. Es gehört jemandem.",
             _ => it.Text,
         };
     }
@@ -1159,6 +1209,17 @@ public partial class Main : Node3D
                 SyncLocks();
                 _player.Noise(12f, 1f);
                 break;
+            case IKind.Board:
+                OpenBoard(it.Tag);
+                break;
+            case IKind.Cargo:
+                if (_quests.Active != it.Tag) { _hud.Message("Auf dem Schild steht ein Name. Am Aushang im Ort sucht vielleicht jemand danach.", _now, 5); return; }
+                _iw.SetState(it, 1);
+                _player.Inv.Add("auftragsgut", 1);
+                _quests.Stage = QuestLog.Carried;
+                UpdateQuest(_player.GlobalPosition);
+                _hud.Message($"{Cap(it.Text)} eingesteckt (2,5 kg). Zurück zum Aushang in {_w.Settlements[_w.Quests[it.Tag].Settlement].Name}.", _now, 7);
+                break;
             case IKind.Note:
                 if (it.State == 0) _iw.SetState(it, 2);
                 _hud.Message(it.Text, _now, 12);
@@ -1207,5 +1268,128 @@ public partial class Main : Node3D
             var bk = _w.Bunkers[it.Bunker];
             if (_bunkersFound.Add(bk.Id)) _hud.Message($"Zugang gefunden: Stufe {bk.Tier} · {bk.TierName}", _now, 6);
         }
+    }
+
+    // ------------------------------------------------------------------ Aufträge (Kapitel 09)
+
+    private static string Cap(string t) => string.IsNullOrEmpty(t) ? t : char.ToUpper(t[0]) + t[1..];
+
+    private QuestFacts FactsFor(QuestDef q)
+    {
+        int alive = 0;
+        for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.BunkerId[i] == q.Bunker) alive++;
+        return new QuestFacts
+        {
+            Found = _bunkersFound.Contains(q.Bunker), Populated = _bunkersPopulated.Contains(q.Bunker), Powered = _iw.Powered.Contains(q.Bunker),
+            Carrying = _player.Inv.Count("auftragsgut") > 0, Alive = alive,
+        };
+    }
+
+    /// <summary>Stand prüfen und Zielzeile setzen (Teilziele mit Richtung und Entfernung).</summary>
+    private void UpdateQuest(Vector3 p)
+    {
+        if (_quests.Active < 0) { _hud.SetQuest(null); return; }
+        var q = _w.Quests[_quests.Active];
+        var f = FactsFor(q);
+        if (_quests.Evaluate(q, f)) _hud.Message($"Auftrag erfüllt: {q.Title}. Zurück zum Aushang in {_w.Settlements[q.Settlement].Name}.", _now, 8);
+        var me = new Vector2(p.X, p.Z);
+        var board = _w.Boards.First(b => b.Settlement == q.Settlement);
+        var bk = _w.Bunkers[q.Bunker];
+        string goal; Vector2 target; bool vague = false;
+        if (_quests.Stage == QuestLog.Ready) { goal = "zurück zum Aushang"; target = new Vector2(board.Pos.X, board.Pos.Z); }
+        else
+        {
+            target = bk.Shaft;
+            switch (q.Type)
+            {
+                case QuestType.Suche: goal = "Zugang finden"; vague = true; break;
+                case QuestType.Raeumen: goal = f.Populated && _w.BunkerAt(p)?.Id == q.Bunker ? $"noch {f.Alive} Befallene in der Anlage" : "Anlage aufsuchen und räumen"; break;
+                case QuestType.Bergen: goal = _quests.Stage == QuestLog.Carried ? "Auftragsgut zurückholen (Rucksack an der Todesstelle)" : $"{q.Cargo} finden"; break;
+                default: goal = "Strom wiederherstellen"; break;
+            }
+        }
+        string dir = QuestGen.Direction(me, target, out float dist);
+        string where = vague ? (dist < 120 ? "Suchgebiet erreicht" : $"Suchgebiet etwa {MathF.Round(dist / 50) * 50:0} m {dir}") : dist < 15 ? "hier" : $"{dist:0} m {dir}";
+        _hud.SetQuest($"Auftrag: {q.Title} · {goal} · {where}");
+    }
+
+    private void OpenBoard(int si)
+    {
+        var s = _w.Settlements[si];
+        var offers = _w.Quests.Where(q => q.Settlement == si).ToList();
+        var buttons = new List<(string, Action)>();
+        string body;
+        var active = _quests.Active >= 0 ? _w.Quests[_quests.Active] : null;
+        if (active != null && active.Settlement == si)
+        {
+            _quests.Evaluate(active, FactsFor(active));
+            if (_quests.Stage == QuestLog.Ready)
+            {
+                body = $"{active.Giver}:\n{active.DoneText}\n\nIn der Ablagekiste unter dem Aushang liegt:";
+                foreach (var r in active.Rewards)
+                {
+                    var rr = r;
+                    buttons.Add(($"{r.Label}: {string.Join(", ", r.Items.Select(x => $"{x.n} × {Inventory.Defs[x.id].Name}"))}", () => CompleteQuest(active, rr)));
+                }
+            }
+            else
+            {
+                body = $"Dein Auftrag von {active.Giver}:\n{active.Text}\n\nNoch nicht erledigt.";
+                buttons.Add(("Auftrag aufgeben (gilt als gescheitert)", () => { AbandonQuest(active); OpenBoard(si); }));
+                buttons.Add(("Schließen", CloseDialog));
+            }
+        }
+        else
+        {
+            var open = offers.Where(_quests.IsOpen).ToList();
+            var sb = new System.Text.StringBuilder();
+            if (open.Count == 0) sb.Append("Am Aushang hängen nur noch abgehakte Zettel.");
+            foreach (var q in open) sb.Append($"{q.Title} (Stufe {q.Tier}) · {q.Giver}:\n{q.Text}\n\n");
+            if (active != null)
+                sb.Append($"Du hast schon einen Auftrag von {active.Giver} in {_w.Settlements[active.Settlement].Name}. Erst erledigen oder dort aufgeben.");
+            else
+                foreach (var q in open) { var qq = q; buttons.Add(($"Annehmen: {q.Title}", () => AcceptQuest(qq))); }
+            int done = offers.Count(q => _quests.Done.Contains(q.Id));
+            if (done > 0) sb.Append($"\nErledigt an diesem Aushang: {done}.");
+            body = sb.ToString().TrimEnd();
+            buttons.Add(("Schließen", CloseDialog));
+        }
+        _hud.ShowDialog($"Aushang · {s.Name}", body, buttons);
+        _dialogOpen = true;
+        _player.Frozen = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
+    private void CloseDialog()
+    {
+        _hud.HideDialog();
+        _dialogOpen = false;
+        if (!_paused) { _player.Frozen = false; Input.MouseMode = Input.MouseModeEnum.Captured; }
+    }
+
+    private void AcceptQuest(QuestDef q)
+    {
+        _quests.Accept(q, _clock.TotalHours);
+        CloseDialog();
+        _hud.Message($"Auftrag angenommen: {q.Title}.", _now, 5);
+        UpdateQuest(_player.GlobalPosition);
+    }
+
+    private void AbandonQuest(QuestDef q)
+    {
+        _quests.Abandon(q);
+        if (q.Type == QuestType.Bergen) _player.Inv.Take("auftragsgut");
+        _hud.Message($"Auftrag aufgegeben: {q.Title}.", _now, 4);
+        _hud.SetQuest(null);
+    }
+
+    private void CompleteQuest(QuestDef q, Reward r)
+    {
+        if (q.Type == QuestType.Bergen && !_player.Inv.Take("auftragsgut")) { CloseDialog(); return; }
+        foreach (var (id, n) in r.Items) _player.Inv.Add(id, n);
+        _quests.Complete(q, r);
+        CloseDialog();
+        _hud.SetQuest(null);
+        _hud.Message($"Belohnung: {r.Label}. Last jetzt {_player.Inv.Mass:0.0} kg.", _now, 6);
     }
 }

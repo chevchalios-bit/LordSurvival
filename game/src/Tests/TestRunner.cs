@@ -56,6 +56,7 @@ public static class TestRunner
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
+        Run(QuestsTest);
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
@@ -443,5 +444,55 @@ public static class TestRunner
         bool pass = tried > 0 && reached == tried && leftArea == 0 && blocked == lockedTried;
         Check("Bunkerzombies: Weg über Türen zum Spieler, keine Wände durchlaufen, Sperre hält", pass,
             $"erreicht {reached}/{tried} Anlagen in ≤ 40 s, Bilder außerhalb {leftArea}, hinter Sperre geblieben {blocked}/{lockedTried}");
+    }
+
+    // Kapitel 09: Aufträge am Aushang, datengetrieben, gleich je Seed, Ablauf und Speichern
+    private static void QuestsTest()
+    {
+        var sb = new StringBuilder();
+        bool ok = true;
+        int total = 0, boards = 0;
+        var types = new Dictionary<QuestType, int>();
+        foreach (var seed in new[] { "LORD-16", "A", "Tal-7", "Nebel", "x99" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            boards += w.Boards.Count; total += w.Quests.Count;
+            foreach (var q in w.Quests)
+            {
+                types[q.Type] = types.GetValueOrDefault(q.Type) + 1;
+                var b = w.Bunkers[q.Bunker];
+                bool good = q.Text.Length > 40 && !q.Text.Contains('{') && !q.DoneText.Contains('{') && q.Rewards.Length == 3
+                            && q.Rewards.All(r => r.Items.All(x => Inventory.Defs.ContainsKey(x.id)))
+                            && w.Boards.Any(x => x.Settlement == q.Settlement)
+                            && (q.Type != QuestType.Strom || b.Tier == 3)
+                            && (q.Type != QuestType.Raeumen || b.Tier >= 2)
+                            && (q.Type != QuestType.Bergen || (q.CargoRoom >= 0 && q.CargoRoom < b.Rooms.Count && !b.Rooms[q.CargoRoom].Corridor && q.Cargo != null));
+                if (!good) { ok = false; sb.Append($"{seed}: Auftrag {q.Id} ungültig; "); }
+            }
+            foreach (var bd in w.Boards)
+                if (w.Obstacles.Inside(bd.Pos.X, bd.Pos.Z, 1f)) { ok = false; sb.Append($"{seed}: Aushang im Gebäude; "); }
+            if (w.Quests.GroupBy(q => q.Bunker).Any(g => g.Count(q => q.Type == QuestType.Bergen) > 1)) { ok = false; sb.Append($"{seed}: doppelte Bergung; "); }
+            var w2 = new WorldGen(new WorldConfig { Seed = seed });
+            if (w2.Quests.Count != w.Quests.Count || w2.Quests.Zip(w.Quests).Any(p => p.First.Text != p.Second.Text)) { ok = false; sb.Append($"{seed}: nicht reproduzierbar; "); }
+        }
+        // Ablauf
+        var log = new QuestLog();
+        var qs = new QuestDef { Id = 3, Type = QuestType.Raeumen };
+        log.Accept(qs, 10);
+        bool a = !log.Evaluate(qs, new QuestFacts { Populated = false, Alive = 0 }) && log.Stage == QuestLog.Running;
+        bool b1 = !log.Evaluate(qs, new QuestFacts { Populated = true, Alive = 2 });
+        bool c = log.Evaluate(qs, new QuestFacts { Populated = true, Alive = 0 }) && log.Stage == QuestLog.Ready;
+        log.Complete(qs, QuestGen.RewardsFor(2)[1]);
+        var qb = new QuestDef { Id = 5, Type = QuestType.Bergen };
+        log.Accept(qb, 11);
+        log.Stage = QuestLog.Carried;
+        bool d = log.Evaluate(qb, new QuestFacts { Carrying = true }) && !log.Evaluate(qb, new QuestFacts { Carrying = false }) && log.Stage == QuestLog.Carried;
+        var data = new SaveData { QuestActive = log.Active, QuestStage = log.Stage, QuestsDone = log.Done.ToList(), QuestRewards = new Dictionary<int, string>(log.Chosen) };
+        var opts = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+        var back = System.Text.Json.JsonSerializer.Deserialize<SaveData>(System.Text.Json.JsonSerializer.Serialize(data, opts), opts);
+        bool e = back.QuestActive == 5 && back.QuestStage == QuestLog.Carried && back.QuestsDone.Contains(3) && back.QuestRewards[3] == "Arznei";
+        ok &= a && b1 && c && d && e && boards > 0 && types.Count == 4;
+        Check("Aufträge: Aushänge, Ziele, Belohnungswahl, Ablauf und Speicherstand", ok,
+            $"{boards} Aushänge, {total} Aufträge in 5 Welten ({string.Join(", ", types.Select(kv => $"{kv.Key} {kv.Value}"))}); Ablauf {(a && b1 && c && d ? "ok" : "FEHLER")}, Speichern {(e ? "ok" : "FEHLER")}" + (sb.Length > 0 ? " · " + sb : ""));
     }
 }

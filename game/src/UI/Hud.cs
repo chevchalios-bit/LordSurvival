@@ -10,7 +10,7 @@ namespace LordSurvival.UI;
 public partial class Hud : CanvasLayer
 {
     public float UiScale = 1f;
-    private Label _clock, _place, _compass, _prompt, _effects, _quick, _perf, _warn;
+    private Label _clock, _place, _compass, _prompt, _effects, _quick, _perf, _warn, _quest;
     private VBoxContainer _msgBox;
     private ProgressBar _hp, _st, _food, _water, _search;
     private ColorRect _hurt;
@@ -38,6 +38,7 @@ public partial class Hud : CanvasLayer
 
         var tl = Box(new Vector2(24, 20));
         _clock = L(tl, 22, Ink); _place = L(tl, 16, Dim); _warn = L(tl, 16, new Color(1f, 0.72f, 0.35f));
+        _quest = L(tl, 16, new Color(0.80f, 0.88f, 0.70f)); _quest.Visible = false;
 
         _compass = new Label { HorizontalAlignment = HorizontalAlignment.Center };
         _compass.AddThemeFontSizeOverride("font_size", 18);
@@ -104,7 +105,55 @@ public partial class Hud : CanvasLayer
 
         BuildMenu();
         BuildDeath();
+        BuildDialog();
     }
+
+    public void SetQuest(string text) { _quest.Text = text ?? ""; _quest.Visible = !string.IsNullOrEmpty(text); }
+
+    // ------------------------------------------------------------------ Aushang-Dialog
+
+    public Control Dialog;
+    private Label _dlgTitle, _dlgBody;
+    private VBoxContainer _dlgButtons;
+
+    private void BuildDialog()
+    {
+        var panel = new PanelContainer { Visible = false };
+        panel.SetAnchorsPreset(Control.LayoutPreset.Center);
+        panel.Position = new Vector2(-380, -300); panel.Size = new Vector2(760, 10);
+        var sb = new StyleBoxFlat { BgColor = new Color(0.12f, 0.11f, 0.09f, 0.94f), BorderColor = new Color(0.45f, 0.40f, 0.30f) };
+        sb.SetBorderWidthAll(2); sb.SetContentMarginAll(22);
+        panel.AddThemeStyleboxOverride("panel", sb);
+        AddChild(panel);
+        var v = new VBoxContainer();
+        v.AddThemeConstantOverride("separation", 12);
+        panel.AddChild(v);
+        _dlgTitle = L(v, 22, Ink);
+        _dlgBody = L(v, 16, Ink);
+        _dlgBody.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        _dlgBody.CustomMinimumSize = new Vector2(716, 0);
+        _dlgButtons = new VBoxContainer();
+        _dlgButtons.AddThemeConstantOverride("separation", 6);
+        v.AddChild(_dlgButtons);
+        Dialog = panel;
+    }
+
+    public void ShowDialog(string title, string body, IList<(string label, Action act)> buttons)
+    {
+        _dlgTitle.Text = title; _dlgBody.Text = body;
+        foreach (var c in _dlgButtons.GetChildren()) c.QueueFree();
+        foreach (var (label, act) in buttons)
+        {
+            var b = new Button { Text = label, Alignment = HorizontalAlignment.Left };
+            b.AddThemeFontSizeOverride("font_size", 16);
+            b.Pressed += act;
+            _dlgButtons.AddChild(b);
+        }
+        Dialog.Size = new Vector2(760, 10);
+        Dialog.Visible = true;
+    }
+
+    public void HideDialog() => Dialog.Visible = false;
 
     private VBoxContainer Box(Vector2 pos)
     {

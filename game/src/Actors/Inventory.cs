@@ -26,6 +26,7 @@ public sealed class Inventory
         ["schaufel"] = new("schaufel", "Schaufel", 2.2f, "Werkzeug: Graben"),
         ["sicherung"] = new("sicherung", "Sicherung", 0.1f, "Ersatzteil für Stromverteiler"),
         ["antibiotika"] = new("antibiotika", "Antibiotika", 0.05f, "gegen Infektion"),
+        ["auftragsgut"] = new("auftragsgut", "Auftragsgut", 2.5f, "gehört jemandem am Aushang"),
     };
 
     public readonly Dictionary<string, int> Items = new();

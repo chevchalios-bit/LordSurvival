@@ -65,6 +65,13 @@ public sealed class SaveData
     public List<int> BunkersFound = new();
     public List<int> Powered = new();
     public List<int> BunkersPopulated = new();
+    // M2: Aufträge (Kapitel 09)
+    public int QuestActive = -1;
+    public int QuestStage;
+    public double QuestAccepted;
+    public List<int> QuestsDone = new();
+    public List<int> QuestsFailed = new();
+    public Dictionary<int, string> QuestRewards = new();
 }
 
 /// <summary>

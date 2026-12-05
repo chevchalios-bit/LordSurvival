@@ -1,16 +1,19 @@
 # UEBERGABE
 
-**Datum:** 05.12.2026 · **Version:** M2-0.2.0 (Bunker & Zerstörung, ohne Fenster getestet) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
+**Datum:** 05.12.2026 · **Version:** M2-0.3.0 (Bunker, Zerstörung, Aufträge; ohne Fenster getestet) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
 
 ## Stand
 
-**M2 Bunker & Zerstörung (M2-0.2.0, nur in der Entwicklungskopie, noch nicht auf I:\):**
+**M2 Bunker & Zerstörung (M2-0.3.0, nur in der Entwicklungskopie, noch nicht auf I:\):**
 - Häuser bestehen aus zerstörbaren Bauteilen (Wandabschnitte, Stürze, Brüstungen, Decke, Dach). Schläge mit Vorschlaghammer (70), Spitzhacke (30), Rohr (12), Faust (5). Ohne Träger stürzen Sturz, Decke und Dach ein, Trümmer bleiben liegen. Stadtblöcke sind Stahlbeton (erst mit Sprengstoff, M3).
 - Türen in allen begehbaren Häusern: E öffnet/schließt, einschlagbar.
 - Bunker Stufe 1–3 je Welt (LORD-16: 12/12/4): Teppichluke, Kellerregal, lose Bretter, Brunnen; Leiter im Schacht (W hoch, beim Blick nach unten runter, Leertaste loslassen). Hinweise: Teppich/Schleifspuren, Lüftungsrohr, Notiz im nächsten Ort. Stufe 3: Sicherung finden → Stromverteiler → Licht → Sicherheitstür zur Krankenstation.
 - Graben mit Schaufel/Spitzhacke (Schlag auf den Boden), bis 6 m; über einer Bunkerdecke öffnet sich das Gelände.
-- Alles wird gespeichert. Tests ohne Fenster 18/18, Rauchtest M2 vollständig.
-- Offen: Zombies in Bunkern, Lüftungsgeräusch, Stollen-Zugang, Begehung und Messung am PC.
+- Bunkerbewohner: Stufe 1 0–1, Stufe 2 1–3, Stufe 3 6–10 Zombies, erzeugt beim ersten Annähern (90 m), finden über Türen zum Spieler, die Sicherheitstür hält sie auf.
+- Stollenmund am Hang: Betonblock mit Stahltür, dahinter Schacht mit Leiter.
+- Aufträge (Kapitel 09, eigene Inhalte): Aushang (Holztafel mit Zetteln) in Dörfern, Weilern und Kleinstädten, je bis zu 3 Aufträge von Überlebenden aus der Gegend. Arten: Schutzraum aufspüren (Suche), Anlage räumen, Zurückgelassenes bergen (Gut 2,5 kg, geht beim Tod in den Rucksack), Licht in der Tiefe (Strom in Stufe 3). Ein Auftrag gleichzeitig; Ziel oben links mit Richtung und Entfernung; zurück am Aushang Belohnung aus 3 wählen; Aufgeben zählt als gescheitert. Alles gespeichert. Generator jetzt ls-gen-1.2 (ältere M2-Weltänderungen werden verworfen).
+- Alles wird gespeichert. Tests ohne Fenster 20/20, Rauchtest M2 vollständig (inkl. Auftrag und Laden).
+- Offen: Lüftungsgeräusch, Begehung und Messung am PC, Aufträge Teil 2 (Kombination, Grabung, Händler).
 
 **Pflichttest 5.12.2026 21:22** (RTX 4080, i5-13600KF, 2560×1440, Hoch, 1.571 Zombies aktiv, 703 sichtbar): Ø 257 FPS, p99 5,30 ms, p99,9 8,79 ms, 1-%-Low 134 FPS, langsamste Sekunde 193 FPS, Max 56,5 ms, 17 Bilder über 8,33 ms → „p99 erreicht, Ausreißer vorhanden“. **Vorläufig:** 7 Days to Die lief parallel. Vollbildtests erst wieder, wenn Lord Bescheid gibt. Ursachen der Ausreißer: 8 ohne Zuordnung (Rendern), 5 GC Gen2, 2 Gelände-Upload. Gegenmaßnahme danach: Speicherbereinigung im Spiel auf SustainedLowLatency, Messung ohne Allokationen je Bild.
 Meilenstein 1 „Verlassenes Tal“ ist programmiert, kompiliert und ohne Fenster getestet. **Nicht** am Bildschirm gespielt oder gemessen (in der Entwicklungsumgebung gibt es keine Grafikkarte). Grafische Abnahme und 120-FPS-Nachweis sind offen.

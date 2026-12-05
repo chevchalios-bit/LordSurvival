@@ -4,7 +4,7 @@ using Godot;
 
 namespace LordSurvival.World;
 
-public enum IKind : byte { Door, Carpet, Hatch, Shelf, Boards, Grate, Switch, SecDoor, Hint, Note }
+public enum IKind : byte { Door, Carpet, Hatch, Shelf, Boards, Grate, Switch, SecDoor, Hint, Note, Board, Cargo }
 
 /// <summary>Bewegliches oder lesbares Objekt mit dauerhaftem Zustand (Kapitel 01b: Dauerhaftigkeit).</summary>
 public sealed class Interactable
@@ -15,6 +15,7 @@ public sealed class Interactable
     public int State;
     public float Hp, MaxHp;
     public int Bunker = -1;
+    public int Tag = -1;              // Aushang: Siedlung · Auftragsgut: Auftrag
     public string Text;
     public Node3D Pivot;              // dreht/verschiebt sich
     public StaticBody3D Body;

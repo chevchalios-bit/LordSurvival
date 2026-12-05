@@ -51,7 +51,7 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-1.1";
+    public const string GeneratorVersion = "ls-gen-1.2";
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
@@ -77,6 +77,8 @@ public sealed class WorldGen
     public readonly StringBuilder Log = new();
     public readonly StaticGrid Obstacles = new(16f);
     public readonly List<Bunker> Bunkers = new();
+    public readonly List<QuestDef> Quests = new();
+    public readonly List<QuestBoard> Boards = new();
     private readonly byte[] _hole;        // 1 = Geländezelle offen (Schacht, gegraben)
     /// <summary>Gegrabene Höhen je Stützpunkt (Index → Höhe), für den Spielstand.</summary>
     public readonly Dictionary<int, float> Edits = new();
@@ -110,8 +112,10 @@ public sealed class WorldGen
             foreach (var b in s.Buildings)
                 Obstacles.Add(b.Footprint, b.BaseY - 2f, b.BaseY + b.Height + 0.4f);
         BunkerGen.Generate(this, new Rng(SeedHash ^ 0xB0B0B0));
+        QuestGen.Generate(this, new Rng(SeedHash ^ 0x0A0F7A));
         WriteSettlementReport();
         WriteBunkerReport();
+        Log.AppendLine($"Aufträge (Kapitel 09): {Boards.Count} Aushänge, {Quests.Count} Aufträge · " + string.Join(", ", Quests.GroupBy(q => q.Type).Select(g => $"{g.Key} {g.Count()}")));
     }
 
     private void WriteBunkerReport()

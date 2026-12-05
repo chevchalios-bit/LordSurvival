@@ -37,7 +37,26 @@ public static class BuildingFactory
                 }
             }
         }
+        foreach (var bd in w.Boards.Where(x => x.Settlement == si)) Board(st, bd, iw, s);
         return st;
+    }
+
+    /// <summary>Aushang: Holztafel auf zwei Pfosten mit kleinem Dach, Zettel vorn (Kapitel 09).</summary>
+    private static void Board(Structure st, QuestBoard bd, InteractWorld iw, Settlement s)
+    {
+        var it = iw.Create(st.Root, IKind.Board, bd.Pos, bd.Yaw, new Vector3(0, 1.45f, 0), new Vector3(1.5f, 1.0f, 0.08f), Art.Wood, "Aushang " + s.Name);
+        it.Tag = bd.Settlement;
+        foreach (float x in new[] { -0.72f, 0.72f })
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.1f, 2.1f, 0.1f), Material = Art.Wood }, Position = new Vector3(x, 0.95f, 0), VisibilityRangeEnd = 140f });
+        it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.8f, 0.06f, 0.4f), Material = Art.Roof }, Position = new Vector3(0, 2.02f, 0), VisibilityRangeEnd = 140f });
+        var r = new Rng((ulong)(bd.Settlement * 7919 + 17));
+        for (int k = 0; k < 5; k++)
+            it.Pivot.AddChild(new MeshInstance3D
+            {
+                Mesh = new BoxMesh { Size = new Vector3(0.21f, 0.28f, 0.01f), Material = Art.Plaster },
+                Position = new Vector3(-0.55f + k * 0.27f + r.Range(-0.03f, 0.03f), 1.45f + r.Range(-0.25f, 0.25f), 0.05f),
+                Rotation = new Vector3(0, 0, r.Range(-0.12f, 0.12f)), VisibilityRangeEnd = 60f,
+            });
     }
 
     private static string NoteText(WorldGen w, Settlement s, Bunker bk)

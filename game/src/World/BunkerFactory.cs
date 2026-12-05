@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using LordSurvival.Core;
 
@@ -89,6 +90,13 @@ public static class BunkerFactory
             float g = w.Height(v.X, v.Y);
             iw.Create(st.Root, IKind.Hint, new Vector3(v.X, g + 0.45f, v.Y), r.Range(0, MathF.Tau), Vector3.Zero, new Vector3(0.22f, 0.9f, 0.22f), Structure.Steel,
                 "Ein Lüftungsrohr ragt aus dem Boden. Darunter summt es leise.", b.Id);
+        }
+        // Auftragsgut für Bergungsaufträge (Kapitel 09)
+        foreach (var q in w.Quests.Where(q => q.Type == QuestType.Bergen && q.Bunker == b.Id && q.CargoRoom >= 0))
+        {
+            var c = b.WorldRect(b.Rooms[q.CargoRoom]).GetCenter();
+            var cg = iw.Create(st.Root, IKind.Cargo, new Vector3(c.X + 0.5f, b.FloorY + 0.16f, c.Y + 0.3f), 0.4f, Vector3.Zero, new Vector3(0.55f, 0.32f, 0.38f), Structure.Steel, q.Cargo, b.Id);
+            cg.Tag = q.Id; cg.HideWhenOpen = true;
         }
         return st;
     }

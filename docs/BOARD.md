@@ -29,7 +29,9 @@ Status: geplant · in Arbeit · in Prüfung · freigegeben · blockiert
 | M2-06 | Stufe 3: Strom über Sicherung, Licht, Sicherheitstür, Sicherung vor der Sperre | P1 | Designer | in Prüfung | M2-03 | Test + Rauchtest | – |
 | M2-07 | Graben (Schaufel/Spitzhacke), 6-m-Grenze, Durchbruch zur Bunkerdecke | P1 | Programmierer Welt | in Prüfung | – | Test Graben | am PC: Geländeaufbau nach Grabung |
 | M2-08 | Speicherstand: Schäden, Türen, Zugänge, Strom, Grabungen | P0 | Programmierer Speichern | in Prüfung | – | Rauchtest: nach Laden identisch | – |
-| M2-09 | Zombies in Bunkern (Stufe 3 „mittlere Gegnerdichte“) | P1 | Programmierer KI | geplant | Höhenebenen in der Zombie-Simulation | – | – |
-| M2-10 | Stollen am Hang als Zugang, zweiter Ausgang Stufe 2 | P2 | Designer | geplant | – | – | – |
+| M2-09 | Zombies in Bunkern (Stufe 3 „mittlere Gegnerdichte“) | P1 | Programmierer KI | in Prüfung | – | Test Bunkerzombies: 15/15 Anlagen erreicht, Sperre hält 4/4 | Beta am PC: Kampf in engen Gängen |
+| M2-10 | Stollen am Hang als Zugang (Betonblock, Stahltür, Schacht) | P2 | Designer | in Prüfung | – | Rauchtest: Tür auf, Leiter runter, im Bunker | zweiter Ausgang Stufe 2 später |
 | M2-11 | Echte Voxel-Bearbeitung statt Bauteil-Modell | P2 | Direktor | geplant | Entscheidung Lord | – | Bauteile reichen für M2; Voxel nur bei Bedarf |
+| M2-13 | Aufträge am Aushang (Kap. 09): Suche, Räumen, Bergen, Strom; eigene Auftraggeber und Texte; Ziel mit Richtung/Entfernung; Rückkehr, Belohnungswahl, Aufgeben = Fehlschlag; gespeichert | P1 | Designer + Autor + Programmierer | in Prüfung | M2-03, M2-09 | Test Aufträge über 5 Seeds (79 Aushänge, 237 Aufträge), Rauchtest Bergung komplett + nach Laden gleich | Beta am PC: Texte verständlich? |
+| M2-14 | Aufträge Teil 2: Kombination, Grabung, Händler als Auftraggeber, Zeitlimits, Gebietsrücksetzung | P2 | Designer | geplant | Händler (M4) | – | – |
 | M2-12 | Übertragung M2 auf I:\LordSurvival | P0 | Hauptagent | blockiert | Übertragungsweg (Patch ca. 140 KB) | – | – |
