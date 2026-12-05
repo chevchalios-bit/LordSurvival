@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Godot;
@@ -50,7 +51,7 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-1.0";
+    public const string GeneratorVersion = "ls-gen-1.1";
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
@@ -75,6 +76,12 @@ public sealed class WorldGen
     public readonly List<Road> Roads = new();
     public readonly StringBuilder Log = new();
     public readonly StaticGrid Obstacles = new(16f);
+    public readonly List<Bunker> Bunkers = new();
+    private readonly byte[] _hole;        // 1 = Geländezelle offen (Schacht, gegraben)
+    /// <summary>Gegrabene Höhen je Stützpunkt (Index → Höhe), für den Spielstand.</summary>
+    public readonly Dictionary<int, float> Edits = new();
+    public readonly HashSet<int> DugHoles = new();
+    private readonly Dictionary<int, float> _original = new();
 
     public WorldGen(WorldConfig cfg)
     {
@@ -89,6 +96,7 @@ public sealed class WorldGen
         _h = new float[N * N];
         _road = new byte[N * N];
         _dirt = new byte[N * N];
+        _hole = new byte[N * N];
 
         Log.AppendLine($"Generator {WorldConfig.GeneratorVersion} · Seed \"{cfg.Seed}\" · Größe {cfg.Size} m · Hash {SeedHash:X16}");
         BuildRawHeights();
@@ -98,10 +106,87 @@ public sealed class WorldGen
         BuildRoads(rng);
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
+        BunkerGen.Generate(this, new Rng(SeedHash ^ 0xB0B0B0));
         foreach (var s in Settlements)
             foreach (var b in s.Buildings)
                 Obstacles.Add(b.Footprint, b.BaseY - 2f, b.BaseY + b.Height + 0.4f);
         WriteSettlementReport();
+        WriteBunkerReport();
+    }
+
+    private void WriteBunkerReport()
+    {
+        Log.AppendLine("Bunkerbericht (Kapitel 01b/01c):");
+        for (int t = 1; t <= 3; t++)
+        {
+            var l = Bunkers.FindAll(b => b.Tier == t);
+            string ents = string.Join(", ", l.GroupBy(b => b.Entrance).Select(g => $"{g.Key} {g.Count()}"));
+            Log.AppendLine($"  Stufe {t}: {l.Count} Anlagen, {l.Sum(b => b.Rooms.Count)} Räume · Zugänge: {ents}");
+        }
+    }
+
+    // ---------------------------------------------------------------- Löcher und Graben
+
+    public bool IsHole(int i, int j) => i >= 0 && j >= 0 && i < N && j < N && _hole[j * N + i] != 0;
+
+    /// <summary>Öffnet alle Geländezellen, die das Rechteck berühren.</summary>
+    public void MarkHoles(Rect2 r)
+    {
+        int i0 = (int)MathF.Floor((r.Position.X + Half) / Cell), i1 = (int)MathF.Floor((r.End.X + Half) / Cell);
+        int j0 = (int)MathF.Floor((r.Position.Y + Half) / Cell), j1 = (int)MathF.Floor((r.End.Y + Half) / Cell);
+        for (int j = j0; j <= j1; j++)
+            for (int i = i0; i <= i1; i++)
+                if (i >= 0 && j >= 0 && i < N && j < N) _hole[j * N + i] = 1;
+    }
+
+    public void SetDugHole(int cell) { if (cell >= 0 && cell < _hole.Length) { _hole[cell] = 1; DugHoles.Add(cell); } }
+
+    public (int i, int j) VertexOf(float x, float z) => ((int)MathF.Round((x + Half) / Cell), (int)MathF.Round((z + Half) / Cell));
+
+    public void SetHeightAtIndex(int i, int j, float h)
+    {
+        if (i < 0 || j < 0 || i >= N || j >= N) return;
+        int k = j * N + i;
+        if (!_original.ContainsKey(k)) _original[k] = _h[k];
+        _h[k] = h; Edits[k] = h;
+    }
+
+    public enum DigResult { Dug, TooDeep, Building, OpenedBunker }
+
+    /// <summary>
+    /// Graben am nächsten Stützpunkt (Kapitel 04: freies Graben). Höchstens 6 m unter Ursprung.
+    /// Trifft die Grube eine Bunkerdecke, öffnet sich das Gelände darüber.
+    /// </summary>
+    public DigResult Dig(float x, float z, float amount, out int vi, out int vj)
+    {
+        (vi, vj) = VertexOf(x, z);
+        float vx = -Half + vi * Cell, vz = -Half + vj * Cell;
+        if (Obstacles.Inside(vx, vz, 1.0f)) return DigResult.Building;
+        int k = Math.Clamp(vj, 0, N - 1) * N + Math.Clamp(vi, 0, N - 1);
+        float orig = _original.TryGetValue(k, out var o) ? o : _h[k];
+        float nh = _h[k] - amount;
+        if (nh < orig - 6f) return DigResult.TooDeep;
+        foreach (var b in Bunkers)
+        {
+            foreach (var r in b.Rooms)
+            {
+                if (!b.WorldRect(r).Grow(0.5f).HasPoint(new Vector2(vx, vz))) continue;
+                if (nh < b.CeilTop + 0.3f)
+                {
+                    SetHeightAtIndex(vi, vj, b.CeilTop + 0.3f);
+                    for (int dj = -1; dj <= 0; dj++) for (int di = -1; di <= 0; di++) SetDugHole((vj + dj) * N + vi + di);
+                    return DigResult.OpenedBunker;
+                }
+            }
+        }
+        SetHeightAtIndex(vi, vj, nh);
+        return DigResult.Dug;
+    }
+
+    public Bunker BunkerAt(Vector3 p)
+    {
+        foreach (var b in Bunkers) if (b.Inside(p)) return b;
+        return null;
     }
 
     // ---------------------------------------------------------------- Höhenfeld

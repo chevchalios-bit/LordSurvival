@@ -52,6 +52,9 @@ public static class TestRunner
         Run(SaveRotationAndRecovery);
         Run(FrameStatsMath);
         Run(ZombieCpuBenchmark);
+        Run(BunkerLayouts);
+        Run(StructuralCollapse);
+        Run(DiggingAndBunkerBreach);
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
@@ -306,5 +309,96 @@ public static class TestRunner
         // Budget-Anteil: höchstens ein Viertel des 8,33-ms-Bildes für die Simulation
         Check("Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick", p99 < 2.1,
             string.Format(De, "Ø {0:0.000} ms, p99 {1:0.000} ms, Max {2:0.000} ms; nah {3}, mittel {4}, fern {5}, jagend {6}", avg, p99, max, sim.CountNear, sim.CountMid, sim.CountFar, sim.CountChasing));
+    }
+
+    // Kapitel 01b/01c: Bunkerstufen 1–3 über mehrere Seeds
+    private static void BunkerLayouts()
+    {
+        var parts = new List<string>();
+        bool ok = true;
+        var problems = new List<string>();
+        foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            int t1 = w.Bunkers.Count(b => b.Tier == 1), t2 = w.Bunkers.Count(b => b.Tier == 2), t3 = w.Bunkers.Count(b => b.Tier == 3);
+            parts.Add($"{seed}: S1 {t1}, S2 {t2}, S3 {t3}");
+            if (t1 < 3 || t2 < 2 || t3 < 2) { ok = false; problems.Add($"{seed} zu wenige"); }
+            foreach (var b in w.Bunkers)
+            {
+                if (!b.Rooms[0].Contains(0, 0)) { ok = false; problems.Add($"{seed}#{b.Id} Schacht außerhalb"); }
+                for (int i = 1; i < b.Rooms.Count; i++)
+                    if (b.Rooms[i].Parent < 0 || b.Rooms[i].Parent >= i) { ok = false; problems.Add($"{seed}#{b.Id} Raum {i} nicht verbunden"); }
+                if (b.Doors.Count != b.Rooms.Count - 1) { ok = false; problems.Add($"{seed}#{b.Id} Türen {b.Doors.Count}/{b.Rooms.Count - 1}"); }
+                foreach (var r in b.Rooms)
+                {
+                    var wr = b.WorldRect(r);
+                    if (w.Height(wr.GetCenter().X, wr.GetCenter().Y) < b.CeilTop + 0.99f) { ok = false; problems.Add($"{seed}#{b.Id} zu wenig Erde"); }
+                }
+                foreach (var o in w.Bunkers)
+                    if (o.Id > b.Id && b.Rooms.Any(r => o.Rooms.Any(q => b.WorldRect(r).Intersects(o.WorldRect(q))))) { ok = false; problems.Add($"{seed}#{b.Id}/{o.Id} überschneiden sich"); }
+                if (b.LockedRoom >= 0 && (b.BehindLock(b.FuseRoom) || b.BehindLock(b.TechRoom))) { ok = false; problems.Add($"{seed}#{b.Id} Sicherung hinter Sperre"); }
+                if (b.Tier >= 2 && b.Vent == null && b.NoteSettlement < 0) { ok = false; problems.Add($"{seed}#{b.Id} ohne Hinweis"); }
+                int hi = (int)MathF.Floor((b.Shaft.X + w.Half) / WorldGen.Cell), hj = (int)MathF.Floor((b.Shaft.Y + w.Half) / WorldGen.Cell);
+                if (!w.IsHole(hi, hj)) { ok = false; problems.Add($"{seed}#{b.Id} Gelände über Schacht zu"); }
+            }
+        }
+        var w2 = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var w3 = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        bool det = w2.Bunkers.Count == w3.Bunkers.Count && w2.Bunkers.Zip(w3.Bunkers).All(p => p.First.Shaft == p.Second.Shaft && p.First.Rooms.Count == p.Second.Rooms.Count);
+        int locked = w2.Bunkers.Count(b => b.LockedRoom >= 0);
+        Check("Bunkerstufen 1–3 (01b/01c): Anzahl, Verbindung, Erdüberdeckung, Sperre nach Sicherung, Hinweis", ok && det,
+            string.Join("; ", parts) + $" · LORD-16 mit Stromsperre: {locked} · gleich bei gleichem Seed: {(det ? "ja" : "nein")}" + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(6)) : ""));
+    }
+
+    // Kapitel 04: Bauteile, Träger und Einsturz
+    private static void StructuralCollapse()
+    {
+        var s = new Structure(0, "Probe", 1);
+        int f = s.Box(Mat.Concrete, new Vector3(0, -1, 0), new Vector3(8, 2, 8), 0, true, null, 1, true);
+        var walls = new List<int>();
+        for (int k = 0; k < 4; k++) walls.Add(s.Box(Mat.Brick, new Vector3(k * 2 - 3, 1.5f, -4), new Vector3(1.5f, 3, 0.3f), 0, true, new[] { f }));
+        int lintel = s.Box(Mat.Brick, new Vector3(-2, 2.6f, -4), new Vector3(0.6f, 0.4f, 0.3f), 0, true, new[] { walls[0], walls[1] }, 1);
+        int ceiling = s.Box(Mat.Concrete, new Vector3(0, 3.1f, 0), new Vector3(8, 0.2f, 8), 0, true, walls.ToArray(), 2);
+        int roof = s.Gable(new Vector3(0, 3.2f, 0), 8.6f, 8.6f, true, 3f, 0, new[] { ceiling });
+        float hp = s.Pieces[walls[0]].Hp;
+        var r1 = s.Damage(walls[0], hp * 0.5f);
+        bool partial = r1.Hit && !r1.Destroyed && s.Pieces[walls[0]].Alive;
+        s.Damage(walls[0], hp);
+        bool lintelStays = s.Pieces[lintel].Alive;          // zweiter Träger steht noch
+        s.Kill(walls[1]);
+        bool lintelFalls = !s.Pieces[lintel].Alive;
+        bool ceilingStays = s.Pieces[ceiling].Alive;         // zwei Wände tragen noch
+        int n = s.Kill(walls[2]);
+        bool ceilingFalls = !s.Pieces[ceiling].Alive && !s.Pieces[roof].Alive;
+        var rf = s.Damage(f, 99999);
+        bool foundationHolds = s.Pieces[f].Alive && rf.Indestructible;
+        int rubble = s.Pieces.Count(p => p.Kind == PieceKind.Rubble);
+        bool ok = partial && lintelStays && lintelFalls && ceilingStays && ceilingFalls && foundationHolds && rubble >= 4;
+        Check("Statik: Sturz, Decke und Dach stürzen ohne Träger ein, Fundament hält", ok,
+            $"Teilschaden {(partial ? "ja" : "nein")}, Sturz hält/fällt {lintelStays}/{lintelFalls}, Decke hält bei 2 Wänden {ceilingStays}, Einsturz mit Dach {ceilingFalls} ({n} Teile), Trümmer {rubble}");
+    }
+
+    // Kapitel 01b/04: freies Graben, Grenze 6 m, Durchbruch zur Bunkerdecke
+    private static void DiggingAndBunkerBreach()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        Bunker b = null; Vector2 c = default;
+        foreach (var x in w.Bunkers)
+            foreach (var rm in x.Rooms)
+            {
+                var cc = x.WorldRect(rm).GetCenter();
+                if (b == null && !w.Obstacles.Inside(cc.X, cc.Y, 1.5f)) { b = x; c = cc; }
+            }
+        int swings = 0; WorldGen.DigResult res = WorldGen.DigResult.Dug;
+        while (swings < 100 && res == WorldGen.DigResult.Dug) { res = w.Dig(c.X, c.Y, 0.4f, out _, out _); swings++; }
+        var (vi, vj) = w.VertexOf(c.X, c.Y);
+        bool opened = res == WorldGen.DigResult.OpenedBunker && w.IsHole(vi - 1, vj - 1) && w.DugHoles.Count > 0;
+        // freie Fläche: nach 6 m ist Schluss
+        float fx = b.Shaft.X + 300, fz = b.Shaft.Y + 300;
+        int n2 = 0; var r2 = WorldGen.DigResult.Dug;
+        while (n2 < 100 && r2 == WorldGen.DigResult.Dug) { r2 = w.Dig(fx, fz, 0.4f, out _, out _); n2++; }
+        bool limit = r2 == WorldGen.DigResult.TooDeep || r2 == WorldGen.DigResult.Building || r2 == WorldGen.DigResult.OpenedBunker;
+        bool ok = opened && limit && w.Edits.Count >= 2;
+        Check("Graben: Grube bis 6 m, Durchbruch öffnet Bunkerdecke", ok, $"Durchbruch nach {swings} Schlägen ({res}), freie Fläche {n2} Schläge bis {r2}, geänderte Punkte {w.Edits.Count}");
     }
 }

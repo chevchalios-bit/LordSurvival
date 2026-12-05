@@ -1,0 +1,383 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using LordSurvival.Core;
+
+namespace LordSurvival.World;
+
+public enum BunkerEntrance { Carpet, Shelf, Boards, Well }
+
+public sealed class BRoom
+{
+    public int X, Z, W, H;           // in Rasterzellen
+    public string Type;
+    public int Parent = -1;
+    public bool Corridor;
+    public bool Contains(int x, int z) => x >= X && x < X + W && z >= Z && z < Z + H;
+}
+
+public sealed class BDoor
+{
+    public bool Horizontal;          // Grenzlinie entlang X (z = Line) oder entlang Z (x = Line)
+    public int Line, Cell;
+    public int Room;                 // Raum hinter der Tür (Kind)
+    public bool Locked;
+}
+
+/// <summary>Unterirdische Anlage (Kapitel 01b/01c) als reine Daten: Räume, Türen, Zugang, Hinweise. Ohne Szene testbar.</summary>
+public sealed class Bunker
+{
+    public const float CellSize = 3f, RoomH = 2.8f, Slab = 0.3f, ShaftSize = 1.1f;
+
+    public int Id, Tier;
+    public BunkerEntrance Entrance;
+    public int Settlement = -1, Building = -1;
+    public Vector2 Shaft;
+    public float TopY, FloorY;
+    public float OriginX, OriginZ;   // Weltkoordinate der Zellecke (0,0)
+    public readonly List<BRoom> Rooms = new();
+    public readonly List<BDoor> Doors = new();
+    public int TechRoom = -1, LockedRoom = -1, FuseRoom = -1;
+    public Vector2? Vent;
+    public int NoteSettlement = -1;
+    public int ShelfSide = -1;       // Kellerregal: Wandseite des Hauses
+    public Aabb Bounds;
+
+    public float CeilTop => FloorY + RoomH + Slab;
+    public Rect2 ShaftRect => new(Shaft - new Vector2(ShaftSize, ShaftSize) * 0.5f, new Vector2(ShaftSize, ShaftSize));
+
+    public string TierName => Tier switch { 1 => "Privater Schutzraum", 2 => "Vorratsbunker", 3 => "Zivilschutzanlage", 4 => "Forschungsanlage", _ => "Tiefenkomplex" };
+
+    public Rect2 WorldRect(BRoom r) => new(OriginX + r.X * CellSize, OriginZ + r.Z * CellSize, r.W * CellSize, r.H * CellSize);
+
+    public bool Inside(Vector3 p, float margin = 0.2f)
+    {
+        if (!Bounds.Grow(margin).HasPoint(p)) return false;
+        if (ShaftRect.Grow(margin).HasPoint(new Vector2(p.X, p.Z)) && p.Y > FloorY - 0.5f && p.Y < TopY + 2.5f) return true;
+        if (p.Y < FloorY - 0.5f || p.Y > CeilTop + 0.3f) return false;
+        foreach (var r in Rooms) if (WorldRect(r).Grow(margin).HasPoint(new Vector2(p.X, p.Z))) return true;
+        return false;
+    }
+
+    /// <summary>Räume hinter der verschlossenen Tür (einschließlich des verschlossenen Raums).</summary>
+    public bool BehindLock(int room)
+    {
+        if (LockedRoom < 0) return false;
+        for (int k = room; k >= 0; k = Rooms[k].Parent) if (k == LockedRoom) return true;
+        return false;
+    }
+}
+
+/// <summary>
+/// Reproduzierbare Verteilung und Grundrisse der Bunkerstufen 1–3. Prüft Erdüberdeckung, Nachbarfundamente,
+/// Überschneidungen und Weltgrenze. Stufen 4–5 folgen mit M4.
+/// </summary>
+public static class BunkerGen
+{
+    public static void Generate(WorldGen w, Rng rng)
+    {
+        var placed = w.Bunkers;
+        for (int si = 0; si < w.Settlements.Count; si++)
+        {
+            var s = w.Settlements[si];
+            if (s.Type == SettlementType.City) continue; // Stadtblöcke ohne Keller (M1-Vereinfachung)
+            bool farmT2 = false;
+            for (int bi = 0; bi < s.Buildings.Count; bi++)
+            {
+                var b = s.Buildings[bi];
+                if (!b.Enterable) continue;
+                int tier = 0; BunkerEntrance ent = BunkerEntrance.Carpet;
+                switch (b.Kind)
+                {
+                    case BuildingKind.House or BuildingKind.Farmhouse:
+                        if (rng.Chance(0.10)) { tier = 1; ent = rng.Chance(0.6) ? BunkerEntrance.Carpet : BunkerEntrance.Shelf; }
+                        break;
+                    case BuildingKind.Barn or BuildingKind.Shed:
+                        if (rng.Chance(0.18)) { tier = 2; ent = BunkerEntrance.Boards; }
+                        break;
+                    case BuildingKind.Workshop:
+                        if (rng.Chance(0.18)) { tier = 2; ent = BunkerEntrance.Shelf; }
+                        break;
+                    case BuildingKind.Hut:
+                        if (rng.Chance(0.12)) { tier = 2; ent = BunkerEntrance.Boards; }
+                        break;
+                }
+                if (tier == 0) continue;
+                var bk = TryInBuilding(w, rng, si, bi, tier, ent);
+                if (bk != null) { Add(w, bk); if (tier == 2) farmT2 = true; }
+            }
+            // Brunnenzugang auf Höfen und Weilern
+            if (!farmT2 && s.Type is SettlementType.Farm or SettlementType.Hamlet && rng.Chance(0.3))
+            {
+                var bk = TryWell(w, rng, s.Pos, s.Radius + 6f, s.Radius + 30f, 2);
+                if (bk != null) { bk.Settlement = si; Add(w, bk); }
+            }
+        }
+
+        // Stufe 3: selten, bevorzugt weit außerhalb (Kapitel 01b), sonst unter abgelegenen Häusern
+        int want3 = Math.Max(2, (int)MathF.Round(w.Cfg.Size * (float)w.Cfg.Size / (1500f * 1500f)));
+        int got3 = 0, tries = 0;
+        while (got3 < want3 && tries++ < 400)
+        {
+            Bunker bk = null;
+            if (rng.Chance(0.6) || tries > 200)
+            {
+                float lim = w.Half - 260f;
+                var p = new Vector2(rng.Range(-lim, lim), rng.Range(-lim, lim));
+                if (w.SettlementAt(p.X, p.Y, 180f) != null || w.RoadMask(p.X, p.Y) > 0.001f || w.Slope(p.X, p.Y) > 0.35f || w.Height(p.X, p.Y) > 150f) continue;
+                bk = TryWell(w, rng, p, 0, 0, 3);
+            }
+            else
+            {
+                var cands = new List<(int si, int bi)>();
+                for (int si = 0; si < w.Settlements.Count; si++)
+                {
+                    var s = w.Settlements[si];
+                    if (s.Type is not (SettlementType.Hut or SettlementType.ForestHouse or SettlementType.Farm)) continue;
+                    for (int bi = 0; bi < s.Buildings.Count; bi++)
+                        if (s.Buildings[bi].Enterable && s.Buildings[bi].Kind != BuildingKind.Church && !placed.Any(x => x.Settlement == si && x.Building == bi)) cands.Add((si, bi));
+                }
+                if (cands.Count == 0) continue;
+                var (csi, cbi) = cands[rng.Int(0, cands.Count)];
+                var kind = w.Settlements[csi].Buildings[cbi].Kind;
+                bk = TryInBuilding(w, rng, csi, cbi, 3, kind is BuildingKind.Shed or BuildingKind.Barn or BuildingKind.Hut ? BunkerEntrance.Boards : BunkerEntrance.Shelf);
+            }
+            if (bk != null) { Add(w, bk); got3++; }
+        }
+
+        // Hinweise: Lüftungsrohr und Notiz im nächsten Ort (mindestens ein wahrnehmbarer Hinweis je Zugang, 01b)
+        foreach (var bk in placed)
+        {
+            if (bk.Tier >= 2) bk.Vent = FindVent(w, bk, rng);
+            if (bk.Tier >= 2)
+            {
+                float best = float.MaxValue;
+                for (int si = 0; si < w.Settlements.Count; si++)
+                {
+                    var s = w.Settlements[si];
+                    if (s.Type == SettlementType.City || !s.Buildings.Any(b => b.Enterable && b.Kind is BuildingKind.House or BuildingKind.Farmhouse)) continue;
+                    float d = s.Pos.DistanceTo(bk.Shaft);
+                    if (d < best) { best = d; bk.NoteSettlement = si; }
+                }
+            }
+        }
+    }
+
+    private static void Add(WorldGen w, Bunker bk)
+    {
+        bk.Id = w.Bunkers.Count;
+        // Bounds
+        float x0 = bk.Shaft.X, z0 = bk.Shaft.Y, x1 = bk.Shaft.X, z1 = bk.Shaft.Y;
+        foreach (var r in bk.Rooms)
+        {
+            var wr = bk.WorldRect(r);
+            x0 = MathF.Min(x0, wr.Position.X); z0 = MathF.Min(z0, wr.Position.Y);
+            x1 = MathF.Max(x1, wr.End.X); z1 = MathF.Max(z1, wr.End.Y);
+        }
+        bk.Bounds = new Aabb(new Vector3(x0, bk.FloorY - 0.5f, z0), new Vector3(x1 - x0, bk.TopY + 2.5f - (bk.FloorY - 0.5f), z1 - z0));
+        w.Bunkers.Add(bk);
+        // Gelände über dem Schacht öffnen
+        var sr = bk.ShaftRect;
+        w.MarkHoles(sr.Grow(-0.05f));
+    }
+
+    private static Bunker TryInBuilding(WorldGen w, Rng rng, int si, int bi, int tier, BunkerEntrance ent)
+    {
+        var b = w.Settlements[si].Buildings[bi];
+        float inset = 1.25f;
+        float hx = b.Size.X / 2 - inset, hz = b.Size.Y / 2 - inset;
+        if (hx < 0.2f || hz < 0.2f) return null;
+        for (int attempt = 0; attempt < 6; attempt++)
+        {
+            Vector2 shaft; int shelfSide = -1;
+            if (ent == BunkerEntrance.Shelf)
+            {
+                // Schacht direkt vor einer Wand, die nicht die Türseite ist
+                shelfSide = (b.DoorSide + 1 + rng.Int(0, 3)) % 4;
+                float along = rng.Range(-0.4f, 0.4f);
+                float wallIn = 0.3f + 0.65f;
+                shaft = shelfSide switch
+                {
+                    0 => b.Center + new Vector2(along * hx, -b.Size.Y / 2 + wallIn),
+                    2 => b.Center + new Vector2(along * hx, b.Size.Y / 2 - wallIn),
+                    1 => b.Center + new Vector2(b.Size.X / 2 - wallIn, along * hz),
+                    _ => b.Center + new Vector2(-b.Size.X / 2 + wallIn, along * hz),
+                };
+            }
+            else
+            {
+                // Ecke gegenüber der Tür
+                var away = b.DoorSide switch { 0 => new Vector2(0, 1), 2 => new Vector2(0, -1), 1 => new Vector2(-1, 0), _ => new Vector2(1, 0) };
+                shaft = b.Center + new Vector2(away.X != 0 ? away.X * hx : rng.Range(-hx, hx), away.Y != 0 ? away.Y * hz : rng.Range(-hz, hz)) * rng.Range(0.6f, 1f);
+            }
+            float depth = tier == 3 ? 9.6f : 6.6f;
+            var bk = new Bunker
+            {
+                Tier = tier, Entrance = ent, Settlement = si, Building = bi, Shaft = shaft, ShelfSide = shelfSide,
+                TopY = b.BaseY + 0.1f, FloorY = b.BaseY - depth,
+            };
+            if (Layout(w, bk, rng)) return bk;
+        }
+        return null;
+    }
+
+    private static Bunker TryWell(WorldGen w, Rng rng, Vector2 center, float rMin, float rMax, int tier)
+    {
+        for (int attempt = 0; attempt < 8; attempt++)
+        {
+            float a = rng.Range(0, MathF.Tau), d = rng.Range(rMin, rMax);
+            var p = center + new Vector2(MathF.Cos(a), MathF.Sin(a)) * d;
+            if (w.Obstacles.Inside(p.X, p.Y, 3f) || w.RoadMask(p.X, p.Y) > 0.02f || w.Slope(p.X, p.Y) > 0.4f) continue;
+            float g = w.Height(p.X, p.Y);
+            float depth = tier == 3 ? 9.6f : 6.6f;
+            var bk = new Bunker { Tier = tier, Entrance = BunkerEntrance.Well, Shaft = p, TopY = g + 0.9f, FloorY = g - depth };
+            if (Layout(w, bk, rng)) return bk;
+        }
+        return null;
+    }
+
+    // ------------------------------------------------------------------ Grundriss
+
+    private static readonly string[] T2Types = { "Vorratslager", "Schlafraum", "Werkstatt", "Vorratslager" };
+    private static readonly string[] T3Types = { "Schlafsaal", "Lager", "Funkraum", "Waschraum", "Schlafsaal", "Lager" };
+
+    private static bool Layout(WorldGen w, Bunker bk, Rng r)
+    {
+        bk.OriginX = bk.Shaft.X - Bunker.CellSize / 2;
+        bk.OriginZ = bk.Shaft.Y - Bunker.CellSize / 2;
+        int target = bk.Tier switch { 1 => r.Chance(0.5) ? 2 : 1, 2 => r.Int(3, 6), _ => r.Int(7, 12) };
+        int maxS = bk.Tier == 3 ? 4 : bk.Tier == 2 ? 3 : 3;
+        var nearB = new List<Building>();
+        foreach (var s in w.Settlements)
+            if (s.Pos.DistanceTo(bk.Shaft) < s.Radius + 120f) nearB.AddRange(s.Buildings);
+
+        bool Free(int x, int z, int wd, int ht)
+        {
+            foreach (var o in bk.Rooms)
+                if (x < o.X + o.W && x + wd > o.X && z < o.Z + o.H && z + ht > o.Z) return false;
+            var rect = new Rect2(bk.OriginX + x * Bunker.CellSize, bk.OriginZ + z * Bunker.CellSize, wd * Bunker.CellSize, ht * Bunker.CellSize);
+            float lim = w.Half - 150f;
+            if (rect.Position.X < -lim || rect.Position.Y < -lim || rect.End.X > lim || rect.End.Y > lim) return false;
+            foreach (var o in w.Bunkers)
+                if (o.Bounds.Size.X > 0 && new Rect2(o.Bounds.Position.X, o.Bounds.Position.Z, o.Bounds.Size.X, o.Bounds.Size.Z).Grow(2f).Intersects(rect)) return false;
+            // Erdüberdeckung mindestens 1 m über der Decke
+            for (float sx = rect.Position.X; sx <= rect.End.X + 0.01f; sx += Bunker.CellSize / 2)
+                for (float sz = rect.Position.Y; sz <= rect.End.Y + 0.01f; sz += Bunker.CellSize / 2)
+                    if (w.Height(sx, sz) < bk.CeilTop + 1.0f) return false;
+            // keine fremden Fundamente in der Decke
+            foreach (var b in nearB)
+                if (b.Footprint.Grow(0.5f).Intersects(rect) && b.BaseY - 2.6f < bk.CeilTop + 0.3f) return false;
+            return true;
+        }
+
+        bk.Rooms.Clear(); bk.Doors.Clear();
+        int w0 = r.Int(2, maxS + 1), h0 = r.Int(2, maxS + 1);
+        if (bk.Tier == 1) { w0 = 2; h0 = r.Int(2, 4); }
+        int x0 = -r.Int(0, w0), z0 = -r.Int(0, h0);
+        if (!Free(x0, z0, w0, h0)) return false;
+        bk.Rooms.Add(new BRoom { X = x0, Z = z0, W = w0, H = h0, Type = bk.Tier == 1 ? "Schutzraum" : bk.Tier == 2 ? "Vorraum" : "Schleuse" });
+
+        int attempts = 0;
+        int realRooms = 1;
+        while (realRooms < target && attempts++ < 300)
+        {
+            int pi = r.Int(0, bk.Rooms.Count);
+            var P = bk.Rooms[pi];
+            int side = r.Int(0, 4);
+            bool corridor = bk.Tier == 3 && !P.Corridor && r.Chance(0.6);
+            int nw = r.Int(2, maxS + 1), nh = r.Int(2, maxS + 1);
+            if (corridor) { int len = r.Int(1, 4); if (side is 0 or 2) { nw = 1; nh = len; } else { nw = len; nh = 1; } }
+            int k = r.Int(0, side is 0 or 2 ? P.W : P.H);
+            int j = corridor ? 0 : r.Int(0, side is 0 or 2 ? nw : nh);
+            var (nx, nz, door) = Attach(P, side, k, nw, nh, j);
+            if (!Free(nx, nz, nw, nh)) continue;
+            string type = corridor ? "Gang" : bk.Tier == 1 ? "Vorratskammer" : bk.Tier == 2 ? T2Types[r.Int(0, T2Types.Length)] : T3Types[r.Int(0, T3Types.Length)];
+            var room = new BRoom { X = nx, Z = nz, W = nw, H = nh, Type = type, Parent = pi, Corridor = corridor };
+            if (corridor)
+            {
+                // Gang vorläufig eintragen, dann Raum am Gangende anlegen
+                bk.Rooms.Add(room);
+                door.Room = bk.Rooms.Count - 1; bk.Doors.Add(door);
+                int rw = r.Int(2, maxS + 1), rh = r.Int(2, maxS + 1);
+                var (rx, rz) = PlaceAtEnd(room, side, rw, rh, r);
+                var door2 = AttachDoorAtEnd(room, side);
+                if (!Free(rx, rz, rw, rh)) { bk.Rooms.RemoveAt(bk.Rooms.Count - 1); bk.Doors.RemoveAt(bk.Doors.Count - 1); continue; }
+                bk.Rooms.Add(new BRoom { X = rx, Z = rz, W = rw, H = rh, Type = T3Types[r.Int(0, T3Types.Length)], Parent = bk.Rooms.Count - 1 });
+                door2.Room = bk.Rooms.Count - 1; bk.Doors.Add(door2);
+                realRooms++;
+            }
+            else
+            {
+                bk.Rooms.Add(room);
+                door.Room = bk.Rooms.Count - 1; bk.Doors.Add(door);
+                realRooms++;
+            }
+        }
+        if (realRooms < Math.Min(target, bk.Tier == 3 ? 5 : bk.Tier == 2 ? 3 : 1)) return false;
+
+        if (bk.Tier == 3) AssignTier3(bk, r);
+        return true;
+    }
+
+    /// <summary>Neues Rechteck an Seite <paramref name="side"/> von P; Tür in P-Zelle k, ausgerichtet auf Zelle j des neuen Rechtecks.</summary>
+    private static (int x, int z, BDoor door) Attach(BRoom P, int side, int k, int w, int h, int j)
+    {
+        switch (side)
+        {
+            case 0: { int cx = P.X + k; return (cx - j, P.Z - h, new BDoor { Horizontal = true, Line = P.Z, Cell = cx }); }
+            case 2: { int cx = P.X + k; return (cx - j, P.Z + P.H, new BDoor { Horizontal = true, Line = P.Z + P.H, Cell = cx }); }
+            case 1: { int cz = P.Z + k; return (P.X + P.W, cz - j, new BDoor { Horizontal = false, Line = P.X + P.W, Cell = cz }); }
+            default: { int cz = P.Z + k; return (P.X - w, cz - j, new BDoor { Horizontal = false, Line = P.X, Cell = cz }); }
+        }
+    }
+
+    private static BDoor AttachDoorAtEnd(BRoom corridor, int side) => side switch
+    {
+        0 => new BDoor { Horizontal = true, Line = corridor.Z, Cell = corridor.X },
+        2 => new BDoor { Horizontal = true, Line = corridor.Z + corridor.H, Cell = corridor.X },
+        1 => new BDoor { Horizontal = false, Line = corridor.X + corridor.W, Cell = corridor.Z },
+        _ => new BDoor { Horizontal = false, Line = corridor.X, Cell = corridor.Z },
+    };
+
+    private static (int x, int z) PlaceAtEnd(BRoom c, int side, int w, int h, Rng r)
+    {
+        switch (side)
+        {
+            case 0: return (c.X - r.Int(0, w), c.Z - h);
+            case 2: return (c.X - r.Int(0, w), c.Z + c.H);
+            case 1: return (c.X + c.W, c.Z - r.Int(0, h));
+            default: return (c.X - w, c.Z - r.Int(0, h));
+        }
+    }
+
+    private static void AssignTier3(Bunker bk, Rng r)
+    {
+        var real = Enumerable.Range(1, bk.Rooms.Count - 1).Where(i => !bk.Rooms[i].Corridor).ToList();
+        if (real.Count < 2) return;
+        bool IsAncestor(int a, int of) { for (int k = of; k >= 0; k = bk.Rooms[k].Parent) if (k == a) return true; return false; }
+        bk.TechRoom = real[r.Int(0, real.Count)];
+        bk.Rooms[bk.TechRoom].Type = "Technik";
+        var lockable = real.Where(i => i != bk.TechRoom && !IsAncestor(i, bk.TechRoom)).ToList();
+        if (lockable.Count == 0) { bk.TechRoom = -1; bk.Rooms[real[0]].Type = "Lager"; return; }
+        bk.LockedRoom = lockable[r.Int(0, lockable.Count)];
+        bk.Rooms[bk.LockedRoom].Type = "Krankenstation";
+        foreach (var d in bk.Doors) if (d.Room == bk.LockedRoom) d.Locked = true;
+        var fuse = Enumerable.Range(0, bk.Rooms.Count).Where(i => !bk.Rooms[i].Corridor && !bk.BehindLock(i) && i != bk.TechRoom).ToList();
+        bk.FuseRoom = fuse.Count > 0 ? fuse[r.Int(0, fuse.Count)] : 0;
+    }
+
+    private static Vector2? FindVent(WorldGen w, Bunker bk, Rng r)
+    {
+        for (int t = 0; t < 12; t++)
+        {
+            var room = bk.Rooms[r.Int(0, bk.Rooms.Count)];
+            var wr = bk.WorldRect(room);
+            var p = new Vector2(r.Range(wr.Position.X + 0.6f, wr.End.X - 0.6f), r.Range(wr.Position.Y + 0.6f, wr.End.Y - 0.6f));
+            if (w.Obstacles.Inside(p.X, p.Y, 1.5f) || w.RoadMask(p.X, p.Y) > 0.05f) continue;
+            if (bk.ShaftRect.Grow(1.5f).HasPoint(p)) continue;
+            return p;
+        }
+        return null;
+    }
+}

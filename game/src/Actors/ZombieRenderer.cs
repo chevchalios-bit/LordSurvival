@@ -27,10 +27,10 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             TransformFormat = MultiMesh.TransformFormatEnum.Transform3D,
             UseColors = true,
             Mesh = mesh,
-            InstanceCount = 512,
+            InstanceCount = 2048,
             VisibleInstanceCount = 0,
         };
-        _buf = new float[512 * 16];
+        _buf = new float[2048 * 16];
         CastShadow = ShadowCastingSetting.On;
         // große Ausdehnung, damit das Bündel nicht als Ganzes weggeschnitten wird
         CustomAabb = new Aabb(new Vector3(-1, -1, -1), new Vector3(2, 2, 2));
@@ -74,11 +74,9 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             n++;
         }
         VisibleCount = n;
-        // Puffergröße in 512er-Stufen: nur so viel übertragen, wie gebraucht wird
-        int cap = Math.Max(512, (n + 511) / 512 * 512);
-        if (cap != Multimesh.InstanceCount && (cap > Multimesh.InstanceCount || cap < Multimesh.InstanceCount - 1024))
-            Multimesh.InstanceCount = cap;
-        cap = Multimesh.InstanceCount;
+        // Puffer wächst nur (nie schrumpfen): ein Umbau des GPU-Puffers kostete im Pflichttest bis zu 40 ms
+        if (n > Multimesh.InstanceCount) Multimesh.InstanceCount = (n + 1023) / 1024 * 1024;
+        int cap = Multimesh.InstanceCount;
         if (_send == null || _send.Length != cap * 16) _send = new float[cap * 16];
         Array.Copy(_buf, _send, Math.Min(n * 16, _send.Length));
         RenderingServer.MultimeshSetBuffer(Multimesh.GetRid(), _send);
