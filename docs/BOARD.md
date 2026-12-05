@@ -11,10 +11,10 @@ Status: geplant · in Arbeit · in Prüfung · freigegeben · blockiert
 | M1-05 | Versorgung, Zustände, Schnellleiste, Rucksack beim Tod | P1 | Designer + Programmierer | in Prüfung | – | Code-Review QS | Beta: Tod, Wiedereinstieg, Laden |
 | M1-06 | Ortszombies nach Dichte (10a) | P1 | Designer + Programmierer KI | in Prüfung | M1-01 | Dichte im Zielbereich | – |
 | M1-07 | Wanderhorden (10b) | P1 | Designer + Programmierer KI | in Prüfung | M1-06 | 10.000 Ereignisse | Horde am PC beobachten (F6) |
-| M1-08 | Zombie-Darstellung gebündelt (10e) | P1 | Performance | in Prüfung | M1-06 | – | Pflichttest 600 am PC |
+| M1-08 | Zombie-Darstellung gebündelt (10e) | P1 | Performance | in Prüfung | M1-06 | Pflichttest 5.12. 21:22: p99 5,30 ms, Ø 257 FPS, 1-%-Low 134, 0 s unter 120 (vorläufig: 7DtD lief parallel) | Wiederholung ohne Fremdlast; 17 Ausreißer (max 56 ms) klären |
 | M1-09 | Tag/Nacht, Wetter, Nebel, Nässe | P1 | Grafiker | in Prüfung | – | – | Vergleichsbilder (04b) |
 | M1-10 | Autosave 5 min, 10 Generationen, Prüfsummen | P0 | Programmierer Speichern | in Prüfung | – | 4 Tests bestanden | Abbruch am PC testen |
-| M1-11 | Leistungsanzeige und Messlauf (10d) | P1 | Performance | in Prüfung | – | Test Auswertung | 6 Szenen am Referenz-PC messen |
+| M1-11 | Leistungsanzeige und Messlauf (10d) | P1 | Performance | in Prüfung | – | Ursachen-Zuordnung, Messstart nach Geländeaufbau, Bildspalten im CSV | 6 Szenen am Referenz-PC messen |
 | M1-12 | Sicherung alle 15 min, UEBERGABE.md | P0 | Hauptagent | blockiert | Lord führt tools\sicherung_einrichten.ps1 aus | Skript vorhanden | einmalig einrichten |
 | M1-13 | Zombies betreten Häuser durch Türen | P2 | Programmierer KI | geplant | M2 Voxel | – | Wandsegmente statt Grundfläche |
 | M1-14 | Ferne Zombies vereinfacht ab 650 m darstellen | P2 | Performance + Grafiker | geplant | – | – | Impostor |

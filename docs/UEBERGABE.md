@@ -3,6 +3,8 @@
 **Datum:** 05.12.2026 · **Version:** M1-0.1.0-cp (technischer Checkpoint) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
 
 ## Stand
+
+**Pflichttest 5.12.2026 21:22** (RTX 4080, i5-13600KF, 2560×1440, Hoch, 1.571 Zombies aktiv, 703 sichtbar): Ø 257 FPS, p99 5,30 ms, p99,9 8,79 ms, 1-%-Low 134 FPS, langsamste Sekunde 193 FPS, Max 56,5 ms, 17 Bilder über 8,33 ms → „p99 erreicht, Ausreißer vorhanden“. **Vorläufig:** 7 Days to Die lief parallel. Vollbildtests erst wieder, wenn Lord Bescheid gibt. Ursachen der Ausreißer: 8 ohne Zuordnung (Rendern), 5 GC Gen2, 2 Gelände-Upload. Gegenmaßnahme danach: Speicherbereinigung im Spiel auf SustainedLowLatency, Messung ohne Allokationen je Bild.
 Meilenstein 1 „Verlassenes Tal“ ist programmiert, kompiliert und ohne Fenster getestet. **Nicht** am Bildschirm gespielt oder gemessen (in der Entwicklungsumgebung gibt es keine Grafikkarte). Grafische Abnahme und 120-FPS-Nachweis sind offen.
 
 Umgesetzt:

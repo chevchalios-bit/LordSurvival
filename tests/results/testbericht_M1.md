@@ -1,10 +1,10 @@
 # Testbericht M1-0.1.0
 
-Datum: 2026-12-05 20:16 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Threads · Modus: ohne Grafik
+Datum: 2026-12-05 20:24 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Threads · Modus: ohne Grafik
 
 | Ergebnis | Prüfung | Messwert |
 |---|---|---|
-| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash FBCAF08C9047939E, 39 Orte, Erzeugung 381 ms |
+| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash FBCAF08C9047939E, 39 Orte, Erzeugung 374 ms |
 | bestanden | Anderer Seed ergibt andere Welt | D612E0E5CD3E5CD0 |
 | bestanden | Straßenhöhe stetig über Chunkgrenzen | größter Sprung je 0,5 m: 0.27 m |
 | bestanden | Siedlungsverteilung 01a über 5 Seeds | LORD-16: Stadt 1, Dörfer 5 (24/23/17/27/22 Gebäude), Weiler 8 (5/3/2/3/5/5/2/5), Einzellagen 23; A1: Stadt 1, Dörfer 6 (15/19/18/13/14/20 Gebäude), Weiler 6 (2/4/5/3/2/6), Einzellagen 22; B2: Stadt 1, Dörfer 7 (15/19/21/17/15/13/18 Gebäude), Weiler 10 (6/4/6/5/5/6/6/4/4/2), Einzellagen 19; C3: Stadt 1, Dörfer 7 (14/20/15/13/22/21/12 Gebäude), Weiler 9 (5/4/2/2/4/3/6/2/2), Einzellagen 20; D4: Stadt 1, Dörfer 6 (16/13/24/24/19/20 Gebäude), Weiler 8 (4/4/3/2/5/6/6/3), Einzellagen 19 |
@@ -18,8 +18,8 @@ Datum: 2026-12-05 20:16 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Th
 | bestanden | Beschädigte Kopie: Rückgriff auf älteren Stand, Kopie bleibt erhalten | geladen Spielminute 110, defekt: auto_000012.json: Prüfsumme stimmt nicht |
 | bestanden | Platzmangel: sichtbare Warnung, letzter gültiger Stand bleibt | Schreiben verweigert, Laden weiter möglich |
 | bestanden | Bildzeit-Auswertung (p99, Max, Ausreißer) | p99 7,00 ms, Max 20,0 ms, 1 Bild über Budget, Ergebnis "p99 erreicht, Ausreißer vorhanden" |
-| bestanden | Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick | Ø 0,183 ms, p99 0,264 ms, Max 1,074 ms; nah 143, mittel 133, fern 1224, jagend 106 |
+| bestanden | Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick | Ø 0,269 ms, p99 0,512 ms, Max 1,962 ms; nah 143, mittel 133, fern 1224, jagend 106 |
 
-**15 bestanden, 0 fehlgeschlagen** · Laufzeit 4.3 s
+**15 bestanden, 0 fehlgeschlagen** · Laufzeit 4.5 s
 
 Hinweis: Diese Tests laufen ohne Fenster. Sie belegen Generator, Logik, Speicherstände und CPU-Zeit der Zombie-Simulation, nicht die Bildzeiten bei 1440p.

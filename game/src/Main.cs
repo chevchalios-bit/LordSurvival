@@ -60,13 +60,15 @@ public partial class Main : Node3D
     private int _gc0, _gc1, _gc2, _prevUploads, _prevSpawned;
     private bool _prevSlow;
     private readonly Dictionary<string, int> _spikeCauses = new();
-    private readonly List<string> _measureExtra = new();
+    private readonly List<(int vis, int near, int chase, int draws, int up, int queue, int gc)> _measureExtra = new(16384);
     private int _gcAtStart;
 
     public override void _Ready()
     {
         RegisterInput();
         var args = OS.GetCmdlineUserArgs();
+        // Kapitel 10d: keine blockierenden Gen2-Sammlungen im laufenden Spiel; volle Bereinigung nur bei Ladepausen
+        if (!args.Contains("--test")) System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
         if (args.Contains("--test"))
         {
             string outDir = ProjectSettings.GlobalizePath("res://").TrimEnd('/', '\\');
@@ -427,21 +429,21 @@ public partial class Main : Node3D
         if (_measuring && delta * 1000.0 > FrameStats.BudgetMs)
         {
             // Ursache des langsamen Bildes zuordnen (Zustand des vorherigen Bildes)
-            var causes = new List<string>();
-            if (g2 != _gc2) causes.Add("GC Gen2"); else if (g1 != _gc1) causes.Add("GC Gen1"); else if (g0 != _gc0) causes.Add("GC Gen0");
-            if (_prevUploads > 0) causes.Add("Gelände-Upload");
-            if (_prevSpawned > 0) causes.Add("Bevölkerung");
-            if (_prevSlow) causes.Add("Sekunden-Takt");
-            if (_saving) causes.Add("Speichern");
-            if (causes.Count == 0) causes.Add("ohne Zuordnung (Rendern?)");
-            foreach (var c in causes) _spikeCauses[c] = _spikeCauses.TryGetValue(c, out var n) ? n + 1 : 1;
+            // ohne neue Objekte, damit die Messung selbst keinen Müll für die Speicherbereinigung erzeugt
+            bool any = false;
+            if (g2 != _gc2) { CountCause("GC Gen2"); any = true; } else if (g1 != _gc1) { CountCause("GC Gen1"); any = true; } else if (g0 != _gc0) { CountCause("GC Gen0"); any = true; }
+            if (_prevUploads > 0) { CountCause("Gelände-Upload"); any = true; }
+            if (_prevSpawned > 0) { CountCause("Bevölkerung"); any = true; }
+            if (_prevSlow) { CountCause("Sekunden-Takt"); any = true; }
+            if (_saving) { CountCause("Speichern"); any = true; }
+            if (!any) CountCause("ohne Zuordnung (Rendern?)");
         }
         _gc0 = g0; _gc1 = g1; _gc2 = g2;
         _prevUploads = _terrain?.LastUploads ?? 0; _prevSpawned = 0; _prevSlow = false;
         if (_measuring)
         {
             _measure.Add(delta * 1000.0);
-            _measureExtra.Add($"{_zr.VisibleCount};{_sim.CountNear};{_sim.CountChasing};{(long)RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)};{_prevUploads};{_terrain.PendingJobs};{g0 - _gcAtStart}");
+            _measureExtra.Add((_zr.VisibleCount, _sim.CountNear, _sim.CountChasing, (int)RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame), _prevUploads, _terrain.PendingJobs, g0 - _gcAtStart));
             _measureLeft -= delta;
             if (_measureLeft <= 0) FinishMeasure();
         }
@@ -764,6 +766,8 @@ public partial class Main : Node3D
 
     // ------------------------------------------------------------------ Leistung
 
+    private void CountCause(string c) => _spikeCauses[c] = _spikeCauses.TryGetValue(c, out var n) ? n + 1 : 1;
+
     private void StartMeasure(string name)
     {
         if (_measuring) return;
@@ -780,7 +784,7 @@ public partial class Main : Node3D
                       $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · Zombies aktiv {_sim.Active}, sichtbar {_zr.VisibleCount} · " +
                       $"GPU {RenderingServer.GetVideoAdapterName()} · CPU {OS.GetProcessorName()}";
         string file = Path.Combine(SaveRoot, "leistung", $"{_measureName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
-        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra, "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0");
+        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select(e => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0");
         _hud.Message($"Messlauf fertig: p99 {s.P99Ms:0.00} ms, 1-%-Low {s.OnePercentLowFps:0} FPS, Max {s.MaxMs:0.0} ms → {s.Verdict}. Datei: {file}", _now, 15);
         WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes + "\nDatei: " + file + "\n\n", true);
         if (_autoQuit)
