@@ -25,6 +25,23 @@ public sealed class Building
     public bool Enterable;    // Häuser mit Innenraum; Stadtblöcke sind massiv
     public bool Ruined;
     public Rect2 Footprint => new(Center - Size * 0.5f, Size);
+    // Öffnungen (Kapitel 10: Zombies betreten Häuser), vom Generator festgelegt
+    public float DoorOffset;                  // Versatz der Tür entlang der Wand
+    public readonly int[] Windows = new int[4];
+    public readonly List<Opening> Openings = new();
+    public int HouseId = -1;                  // Index in WorldGen.Houses (nur begehbare)
+    public const float Wall = 0.3f;
+    public Rect2 Interior => new(Center - Size * 0.5f + new Vector2(Wall, Wall), Size - new Vector2(2 * Wall, 2 * Wall));
+}
+
+/// <summary>Tür oder Fenster in einer Außenwand: Mitte an der Außenkante, Normale nach außen.</summary>
+public readonly struct Opening
+{
+    public readonly Vector2 Pos, Out;
+    public readonly bool Door;
+    public Opening(Vector2 pos, Vector2 o, bool door) { Pos = pos; Out = o; Door = door; }
+    public Vector2 Outside => Pos + Out * 0.9f;
+    public Vector2 Inside => Pos - Out * (Building.Wall + 0.75f);
 }
 
 public sealed class Settlement
@@ -51,7 +68,7 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-1.2";
+    public const string GeneratorVersion = "ls-gen-1.3";
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
@@ -76,6 +93,44 @@ public sealed class WorldGen
     public readonly List<Road> Roads = new();
     public readonly StringBuilder Log = new();
     public readonly StaticGrid Obstacles = new(16f);
+    public readonly List<Building> Houses = new();
+    private readonly Dictionary<int, int> _boxHouse = new();
+
+    /// <summary>Begehbares Haus an dieser Stelle (Innenraum unter dem Dach), sonst -1.</summary>
+    public int HouseAt(float x, float y, float z, float margin = -0.2f)
+    {
+        int box = Obstacles.Find(x, z, margin);
+        if (box < 0 || !_boxHouse.TryGetValue(box, out int h)) return -1;
+        var b = Houses[h];
+        return y > b.BaseY - 1f && y < b.BaseY + b.Height ? h : -1;
+    }
+
+    /// <summary>Tür und Fenster eines Hauses festlegen (gleich je Seed, eigener Zufallsstrom).</summary>
+    private static void PlanOpenings(Building b, Rng r)
+    {
+        b.DoorOffset = r.Range(-0.2f, 0.2f);
+        var c = b.Center; float sx = b.Size.X, sz = b.Size.Y;
+        for (int side = 0; side < 4; side++)
+        {
+            bool alongX = side == 0 || side == 2;
+            float len = alongX ? sx : sz;
+            var o = side switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
+            var axis = alongX ? new Vector2(1, 0) : new Vector2(0, 1);
+            var mid = c + o * ((alongX ? sz : sx) / 2);
+            if (side == b.DoorSide)
+            {
+                b.DoorOffset *= len;
+                if (b.Enterable) b.Openings.Add(new Opening(mid + axis * b.DoorOffset, o, true));
+                continue;
+            }
+            int windows = Math.Max(1, (int)(len / 4.2f));
+            if (b.Kind is BuildingKind.Barn or BuildingKind.Shed or BuildingKind.Hut) windows = r.Chance(0.5) ? 1 : 0;
+            b.Windows[side] = windows;
+            if (!b.Enterable) continue;
+            float pitch = windows > 0 ? len / windows : 0;
+            for (int k = 0; k < windows; k++) b.Openings.Add(new Opening(mid + axis * (-len / 2 + k * pitch + pitch / 2), o, false));
+        }
+    }
     public readonly List<Bunker> Bunkers = new();
     public readonly List<QuestDef> Quests = new();
     public readonly List<QuestBoard> Boards = new();
@@ -109,8 +164,16 @@ public sealed class WorldGen
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
         foreach (var s in Settlements)
-            foreach (var b in s.Buildings)
-                Obstacles.Add(b.Footprint, b.BaseY - 2f, b.BaseY + b.Height + 0.4f);
+            for (int bi = 0; bi < s.Buildings.Count; bi++)
+            {
+                var b = s.Buildings[bi];
+                int box = Obstacles.Add(b.Footprint, b.BaseY - 2f, b.BaseY + b.Height + 0.4f);
+                if (b.Kind == BuildingKind.CityBlock) continue;
+                PlanOpenings(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
+                if (!b.Enterable) continue;
+                b.HouseId = Houses.Count; Houses.Add(b);
+                _boxHouse[box] = b.HouseId;
+            }
         BunkerGen.Generate(this, new Rng(SeedHash ^ 0xB0B0B0));
         QuestGen.Generate(this, new Rng(SeedHash ^ 0x0A0F7A));
         WriteSettlementReport();
@@ -770,6 +833,19 @@ public sealed class StaticGrid
                 }
             }
         return moved;
+    }
+
+    /// <summary>Erste Box an dieser Stelle (Index), sonst -1.</summary>
+    public int Find(float x, float z, float margin = 0)
+    {
+        int cx = (int)MathF.Floor(x / _cell), cz = (int)MathF.Floor(z / _cell);
+        if (!_cells.TryGetValue(Key(cx, cz), out var l)) return -1;
+        foreach (int id in l)
+        {
+            var b = Boxes[id];
+            if (b.On && x > b.X0 - margin && x < b.X1 + margin && z > b.Z0 - margin && z < b.Z1 + margin) return id;
+        }
+        return -1;
     }
 
     public bool Inside(float x, float z, float margin = 0)

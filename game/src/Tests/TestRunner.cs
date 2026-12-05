@@ -57,6 +57,7 @@ public static class TestRunner
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
         Run(QuestsTest);
+        Run(HouseZombies);
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
@@ -422,7 +423,7 @@ public static class TestRunner
             sim.Clear();
             int z = sim.SpawnInBunker(b, far, rnd);
             var c0 = b.WorldRect(b.Rooms[0]).GetCenter();
-            var sense = new ZombieSim.PlayerSense { Pos = new Vector3(c0.X, b.FloorY, c0.Y), NoiseRadius = 60, SightRadius = 20, Valid = true, Sheltered = true, Bunker = b.Id };
+            var sense = new ZombieSim.PlayerSense { Pos = new Vector3(c0.X, b.FloorY, c0.Y), NoiseRadius = 90, House = -1, SightRadius = 20, Valid = true, Sheltered = true, Bunker = b.Id };
             bool ok = false;
             for (int t = 0; t < 120 * 40 && !ok; t++)
             {
@@ -517,5 +518,57 @@ public static class TestRunner
         ok &= a && b1 && c && d && e && fl && boards > 0 && types.Count == 8 && tiers.Count == 6 && urgent > 0 && combo > 0;
         Check("Aufträge: Aushänge, 8 Auftragsarten Stufe 1–6, Eil- und Kombiaufträge, Belohnungswahl, Ablauf und Speicherstand", ok,
             $"{boards} Aushänge, {total} Aufträge in 5 Welten ({string.Join(", ", types.Select(kv => $"{kv.Key} {kv.Value}"))}; Stufen {string.Join(", ", tiers.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}: {kv.Value}"))}); Eilaufträge {urgent}, Kombi {combo}; Ablauf {(a && b1 && c && d && fl ? "ok" : "FEHLER")}, Speichern {(e ? "ok" : "FEHLER")}" + (sb.Length > 0 ? " · " + sb : ""));
+    }
+
+    // Kapitel 10: Zombies betreten Häuser über Türen und Fenster, schlagen geschlossene Türen ein, verlassen Häuser wieder
+    private static void HouseZombies()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var hordes = new HordeDirector(w, w.SeedHash, 8);
+        var sim = new ZombieSim(w, hordes);
+        var rnd = new Random(11);
+        var openings = w.Houses.Sum(h => h.Openings.Count);
+        bool doorsOk = w.Houses.All(h => h.Openings.Count(o => o.Door) == 1 && h.Openings.All(o => !w.Obstacles.Inside(o.Outside.X, o.Outside.Y, 0.3f) && h.Interior.HasPoint(o.Inside)));
+        // a) Fenster: Spieler drinnen, Tür zu -> Zombie steigt durchs Fenster und greift an
+        var hw = w.Houses.Where(h => h.Openings.Count(o => !o.Door) >= 2 && h.Size.X > 6).OrderBy(h => h.Center.Length()).First();
+        bool doorClosed = true;
+        sim.DoorPassable = _ => !doorClosed;
+        var ppos = new Vector3(hw.Center.X, hw.BaseY + 0.1f, hw.Center.Y);
+        var sense = new ZombieSim.PlayerSense { Pos = ppos, NoiseRadius = 40, SightRadius = 40, Valid = true, House = hw.HouseId, Bunker = -1 };
+        var win = hw.Openings.First(o => !o.Door);
+        int z = sim.Spawn(win.Outside.X + win.Out.X * 10, win.Outside.Y + win.Out.Y * 10, rnd);
+        int bad = 0; bool attacked = false; float tWin = -1;
+        for (int t = 0; t < 120 * 40 && !attacked; t++)
+        {
+            sim.Update(1f / 120f, sense, rnd);
+            if (sim.House[z] < 0 && w.Obstacles.Inside(sim.X[z], sim.Z[z], -0.05f)) bad++;
+            if (sim.House[z] >= 0 && tWin < 0) tWin = t / 120f;
+            if (sim.Attacks.Count > 0) attacked = true;
+        }
+        // b) nur Tür (Fenster gesperrt durch Haus ohne Fenster): geschlossene Tür wird eingeschlagen
+        var hd = w.Houses.FirstOrDefault(h => h.Openings.Count == 1) ?? hw;
+        sim.Clear();
+        float doorHp = 150; doorClosed = true; int hits = 0; bool inside2 = false; float tBreak = -1;
+        sense.House = hd.HouseId; sense.Pos = new Vector3(hd.Center.X, hd.BaseY + 0.1f, hd.Center.Y);
+        var door = hd.Openings.First(o => o.Door);
+        for (int k = 0; k < 3; k++) sim.Spawn(door.Outside.X + door.Out.X * (8 + k), door.Outside.Y + door.Out.Y * (8 + k), rnd);
+        for (int t = 0; t < 120 * 60 && !inside2; t++)
+        {
+            sim.Update(1f / 120f, sense, rnd);
+            foreach (var h in sim.DoorHits) { hits++; doorHp -= h.Damage; if (doorHp <= 0 && doorClosed) { doorClosed = false; tBreak = t / 120f; } }
+            for (int i = 0; i < ZombieSim.Capacity; i++) if (sim.State[i] != ZState.Free && sim.House[i] == hd.HouseId) inside2 = true;
+            if (doorClosed && inside2 && hd.Openings.Count == 1) { bad++; }
+        }
+        // c) Verlassen: Zombie drinnen, Spieler draußen vor dem Haus
+        sim.Clear(); doorClosed = false;
+        int zi = sim.Spawn(hw.Center.X, hw.Center.Y, rnd);
+        sim.House[zi] = (short)hw.HouseId;
+        var outside = hw.Openings.First(o => o.Door).Outside + hw.Openings.First(o => o.Door).Out * 6;
+        sense.House = -1; sense.Pos = new Vector3(outside.X, w.Height(outside.X, outside.Y), outside.Y);
+        bool left = false;
+        for (int t = 0; t < 120 * 30 && !left; t++) { sim.Update(1f / 120f, sense, rnd); left = sim.House[zi] < 0 && sim.Attacks.Count > 0; }
+        bool pass = doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0;
+        Check("Zombies betreten Häuser: Fenster, Tür einschlagen, wieder hinaus; nie in Wänden", pass,
+            $"{w.Houses.Count} Häuser, {openings} Öffnungen, Öffnungen gültig {doorsOk}; Fenster: drinnen nach {tWin:0.0} s, Angriff {attacked}; Tür: {hits} Schläge, gebrochen nach {tBreak:0.0} s, drinnen {inside2}; hinaus und Angriff {left}; Bilder in Wänden {bad}");
     }
 }

@@ -27,6 +27,8 @@ public sealed class ZombieSim
     public readonly float[] Moving = new float[Capacity];
     public readonly int[] HordeId = new int[Capacity];
     public readonly short[] BunkerId = new short[Capacity];
+    public readonly short[] House = new short[Capacity];      // begehbares Haus, in dem die Figur steht (-1 = draußen)
+    private readonly float[] _climb = new float[Capacity];    // Sekunden im Fenster / an der Tür
     public readonly byte[] QuestMark = new byte[Capacity];   // 1 = gehört zum aktiven Auftrag   // -1 = an der Oberfläche
     private readonly short[] _bRoom = new short[Capacity];    // zuletzt sicher erkannter Raum (Türdurchgänge sind mehrdeutig)
     public readonly long[] Tile = new long[Capacity];
@@ -63,7 +65,7 @@ public sealed class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; House[i] = -1; _climb[i] = 0;
         Active++;
         return i;
     }
@@ -118,7 +120,15 @@ public sealed class ZombieSim
         public bool Valid;          // tot / im Menü -> false
         public bool Sheltered;      // Spieler in einem Gebäude: hörbar, aber weder sichtbar noch angreifbar (M1-Vereinfachung)
         public int Bunker;          // Bunker des Spielers, -1 = keiner
+        private int _house1;        // intern +1, damit der Standardwert "draußen" bedeutet
+        public int House { readonly get => _house1 - 1; set => _house1 = value + 1; }   // begehbares Haus des Spielers, -1 = draußen
     }
+
+    /// <summary>Ist die Tür dieses Hauses offen oder zerstört? Ohne Angabe gelten Türen als offen.</summary>
+    public Func<int, bool> DoorPassable;
+    public readonly struct DoorHit { public readonly int House, Zombie; public readonly float Damage; public DoorHit(int h, int z, float d) { House = h; Zombie = z; Damage = d; } }
+    public readonly List<DoorHit> DoorHits = new();
+    public int Climbs;              // Fensterdurchstiege seit Start (Messung)
 
     public readonly struct Attack { public readonly int Zombie; public readonly float Damage; public Attack(int z, float d) { Zombie = z; Damage = d; } }
     public readonly List<Attack> Attacks = new();
@@ -127,6 +137,7 @@ public sealed class ZombieSim
     {
         _tick++;
         Attacks.Clear();
+        DoorHits.Clear();
         CountNear = CountMid = CountFar = CountChasing = 0;
         BuildHash(p.Pos);
         for (int i = 0; i < Capacity; i++)
@@ -154,8 +165,9 @@ public sealed class ZombieSim
         if (p.Valid && lod < 2 && MathF.Abs(p.Pos.Y - Y[i]) < 12f)
         {
             bool heard = dist < p.NoiseRadius;
-            bool seen = !p.Sheltered && dist < p.SightRadius && Facing(i, p.Pos, 0.2f);
-            if (heard || seen || dist < 2.2f)
+            bool same = p.House == House[i];
+            bool seen = !p.Sheltered && same && dist < (p.House >= 0 ? 14f : p.SightRadius) && Facing(i, p.Pos, 0.2f);
+            if (heard || seen || (same && dist < 2.2f))
             {
                 if (State[i] != ZState.Chase) Timer[i] = 0;
                 State[i] = ZState.Chase;
@@ -192,7 +204,7 @@ public sealed class ZombieSim
                     if (HordeId[i] >= 0) State[i] = ZState.Horde;
                     else { State[i] = ZState.Idle; HomeX[i] = X[i]; HomeZ[i] = Z[i]; Timer[i] = 5f; }
                 }
-                else if (p.Valid && !p.Sheltered && lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
+                else if (p.Valid && !p.Sheltered && p.House == House[i] && lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
                 {
                     speed = 0;
                     if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; Attacks.Add(new Attack(i, 7f + (float)rnd.NextDouble() * 4f)); }
@@ -219,9 +231,17 @@ public sealed class ZombieSim
             }
         }
 
+        // Häuser: über Tür oder Fenster hinein und hinaus (Kapitel 10)
+        float gx = TX[i], gz = TZ[i];
+        if (speed > 0 && State[i] != ZState.Horde)
+        {
+            int want = State[i] == ZState.Chase && p.Valid && p.Bunker < 0 ? p.House : _w.HouseAt(TX[i], _w.Height(TX[i], TZ[i]) + 0.5f, TZ[i]);
+            if (want != House[i] && !RouteHouse(i, want, ref gx, ref gz, dt)) speed = 0;
+            else if (want == House[i]) _climb[i] = 0;
+        }
         if (speed > 0)
         {
-            float dx = TX[i] - X[i], dz = TZ[i] - Z[i];
+            float dx = gx - X[i], dz = gz - Z[i];
             float d = MathF.Sqrt(dx * dx + dz * dz);
             if (d > 0.05f)
             {
@@ -235,9 +255,60 @@ public sealed class ZombieSim
         else Moving[i] = 0;
 
         if (lod == 0) Separate(i);
-        if (lod < 2) _w.Obstacles.PushOut(ref X[i], ref Z[i], 0.35f);
-        Y[i] = _w.Height(X[i], Z[i]);
+        if (House[i] >= 0)
+        {
+            var hb = _w.Houses[House[i]];
+            var ir = hb.Interior.Grow(-0.35f);
+            X[i] = Math.Clamp(X[i], ir.Position.X, ir.End.X); Z[i] = Math.Clamp(Z[i], ir.Position.Y, ir.End.Y);
+            Y[i] = hb.BaseY + 0.1f;
+        }
+        else
+        {
+            if (lod < 2) _w.Obstacles.PushOut(ref X[i], ref Z[i], 0.35f);
+            Y[i] = _w.Height(X[i], Z[i]);
+        }
         Anim[i] += dt * (0.5f + Moving[i] * 2.4f);
+    }
+
+    /// <summary>
+    /// Weg in ein Haus hinein oder heraus: zur nächsten Öffnung, Tür (offen/zerstört) sofort, geschlossene Tür einschlagen,
+    /// Fenster in 1,8 s durchsteigen. Setzt das Zwischenziel; false = steht (Schlagen oder Klettern).
+    /// </summary>
+    private bool RouteHouse(int i, int want, ref float gx, ref float gz, float dt)
+    {
+        int h = House[i] >= 0 ? House[i] : want;
+        var b = _w.Houses[h];
+        bool leaving = House[i] >= 0;
+        var me = new Vector2(X[i], Z[i]);
+        // nächstgelegene Öffnung; eine offene Tür zählt wie 4 m näher
+        int best = -1; float bd = float.MaxValue;
+        for (int k = 0; k < b.Openings.Count; k++)
+        {
+            var o = b.Openings[k];
+            float d = me.DistanceTo(leaving ? o.Inside : o.Outside) + (o.Door && (DoorPassable?.Invoke(h) ?? true) ? -4f : 0f);
+            if (d < bd) { bd = d; best = k; }
+        }
+        if (best < 0) return true;   // keine Öffnung: draußen bleiben, wie bisher
+        var op = b.Openings[best];
+        var from = leaving ? op.Inside : op.Outside;
+        var to = leaving ? op.Outside : op.Inside;
+        if (me.DistanceTo(from) > 0.45f) { gx = from.X; gz = from.Y; _climb[i] = 0; return true; }
+        if (op.Door)
+        {
+            if (DoorPassable?.Invoke(h) ?? true) { Pass(i, to, leaving ? -1 : h); return true; }
+            if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; DoorHits.Add(new DoorHit(h, i, 8f + Hp[i] * 0.02f)); }
+            Heading[i] = MathF.Atan2(-op.Out.X * (leaving ? -1 : 1), -op.Out.Y * (leaving ? -1 : 1));
+            return false;
+        }
+        _climb[i] += dt;
+        if (_climb[i] >= 1.8f) { Pass(i, to, leaving ? -1 : h); Climbs++; return true; }
+        return false;
+    }
+
+    private void Pass(int i, Vector2 to, int house)
+    {
+        X[i] = to.X; Z[i] = to.Y; House[i] = (short)house; _climb[i] = 0;
+        if (house < 0) Y[i] = _w.Height(to.X, to.Y);
     }
 
     /// <summary>Bewegung innerhalb einer Anlage: Räume und Türen statt Gelände, Wahrnehmung nur in derselben Anlage.</summary>

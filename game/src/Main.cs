@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.5.0";
+    public const string Version = "M2-0.6.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -39,6 +39,8 @@ public partial class Main : Node3D
     private readonly HashSet<int> _bunkersPopulated = new();
     private QuestLog _quests = new();
     private float _questWave;
+    private Interactable[] _houseDoor = Array.Empty<Interactable>();
+    private double _doorMsg;
     private (int active, int done) _smokeQuest = (-1, 0);
     private bool _dialogOpen;
     private Interactable _lookInteract;
@@ -419,6 +421,9 @@ public partial class Main : Node3D
 
         _hordes = new HordeDirector(_w, _w.SeedHash, _clock.TotalHours);
         _sim = new ZombieSim(_w, _hordes);
+        _houseDoor = new Interactable[_w.Houses.Count];
+        foreach (var it in _iw.All) if (it.Kind == IKind.Door && it.Bunker < 0 && it.Tag >= 0 && it.Tag < _houseDoor.Length) _houseDoor[it.Tag] = it;
+        _sim.DoorPassable = h => _houseDoor[h] == null || _houseDoor[h].State != 0;
         _sim.OnDied += _ => _kills++;
         _pop = new Population(_w, _sim) { Density = density };
         _zr = new ZombieRenderer();
@@ -603,16 +608,28 @@ public partial class Main : Node3D
         var p = _player.GlobalPosition;
         _simWatch.Restart();
         var inBunker = _w.BunkerAt(p);
+        int house = inBunker != null ? -1 : _w.HouseAt(p.X, p.Y, p.Z);
         _sim.Update(dt, new ZombieSim.PlayerSense
         {
             Pos = p, NoiseRadius = _player.NoiseRadius, SightRadius = _player.SightRadius(_env.Daylight), Valid = !_player.Surv.Dead,
-            Sheltered = _w.Obstacles.Inside(p.X, p.Z, -0.2f) || inBunker != null,
-            Bunker = inBunker?.Id ?? -1,
+            Sheltered = inBunker != null || (house < 0 && _w.Obstacles.Inside(p.X, p.Z, -0.2f)),
+            Bunker = inBunker?.Id ?? -1, House = house,
         }, _rnd);
         _simWatch.Stop();
         _simMs = _simMs * 0.95 + _simWatch.Elapsed.TotalMilliseconds * 0.05;
         _simMsMax = Math.Max(_simMsMax * 0.999, _simWatch.Elapsed.TotalMilliseconds);
 
+        foreach (var dh in _sim.DoorHits)
+        {
+            var door = _houseDoor[dh.House];
+            if (door == null || door.State != 0) continue;
+            float dd = door.BasePos.DistanceTo(p);
+            if (_iw.Damage(door, dh.Damage, out float fr))
+            {
+                if (dd < 60f) _hud.Message("Krachend gibt eine Tür nach. Sie kommen rein!", _now, 4);
+            }
+            else if (dd < 40f && _now > _doorMsg) { _doorMsg = _now + 6; _hud.Message($"Etwas hämmert gegen die Tür ({fr * 100:0} %).", _now, 3); }
+        }
         foreach (var a in _sim.Attacks)
         {
             if (_player.Surv.Dead) break;
@@ -878,7 +895,7 @@ public partial class Main : Node3D
             d.Zombies.Add(new ZombieRec
             {
                 X = _sim.X[i], Z = _sim.Z[i], H = _sim.Heading[i], Hp = _sim.Hp[i], Sp = _sim.Speed[i], S = _sim.RouteS[i], Lat = _sim.Lat[i],
-                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i],
+                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Ho = _sim.House[i] + 1,
             });
         }
         foreach (var h in _hordes.Hordes.Values)
@@ -953,6 +970,7 @@ public partial class Main : Node3D
             _sim.HomeX[i] = z.HX; _sim.HomeZ[i] = z.HZ; _sim.Scale[i] = z.Sc; _sim.Tint[i] = (byte)z.Tint;
             if (z.B > 0 && z.B - 1 < _w.Bunkers.Count) _sim.PlaceInBunker(i, _w.Bunkers[z.B - 1]);
             _sim.QuestMark[i] = (byte)z.Q;
+            if (z.Ho > 0 && z.Ho <= _w.Houses.Count && z.B == 0) { _sim.House[i] = (short)(z.Ho - 1); _sim.Y[i] = _w.Houses[z.Ho - 1].BaseY + 0.1f; }
             if (z.Hid >= 0 && _hordes.Hordes.TryGetValue(z.Hid, out var h)) h.Alive++;
         }
         _pop.Tiles.Clear();

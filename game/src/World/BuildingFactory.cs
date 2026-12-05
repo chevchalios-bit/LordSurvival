@@ -145,7 +145,7 @@ public static class BuildingFactory
             int Wall(Vector3 cc, Vector3 ss, int[] sup, int need = 1) => st.Box(mat, cc, ss, floor, true, sup, need);
             if (side == b.DoorSide)
             {
-                float off = r.Range(-len * 0.2f, len * 0.2f);
+                float off = b.DoorOffset;
                 float leftLen = len / 2 + off - doorW / 2, rightLen = len / 2 - off - doorW / 2;
                 int a = Wall(wallCenter + axis * (-len / 2 + leftLen / 2) + Vector3.Up * (wallBase + h / 2), Size(leftLen, h), F);
                 int bb = Wall(wallCenter + axis * (len / 2 - rightLen / 2) + Vector3.Up * (wallBase + h / 2), Size(rightLen, h), F);
@@ -157,15 +157,15 @@ public static class BuildingFactory
                     var hinge = wallCenter + axis * (off - doorW / 2 + 0.03f) + Vector3.Up * (wallBase + (doorH - 0.05f) / 2);
                     float yaw = alongX ? 0 : -MathF.PI / 2;
                     var door = iw.Create(st.Root, IKind.Door, hinge, yaw, new Vector3((doorW - 0.06f) / 2, 0, 0), new Vector3(doorW - 0.08f, doorH - 0.08f, 0.06f), Art.Wood);
+                    door.Tag = b.HouseId;
                     door.OpenYaw = side is 0 or 3 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;
                 }
             }
             else
             {
                 // Fensteröffnungen (begehbar für Parkour): Brüstung 1,0 m, Öffnung 1,1 m
-                int windows = Math.Max(1, (int)(len / 4.2f));
+                int windows = b.Windows[side];
                 float winW = 1.1f, sill = 1.0f, winH = 1.1f;
-                if (b.Kind is BuildingKind.Barn or BuildingKind.Shed or BuildingKind.Hut) windows = r.Chance(0.5) ? 1 : 0;
                 if (windows == 0) { fullWalls.Add(Wall(wallCenter + Vector3.Up * (wallBase + h / 2), Size(len, h), F)); continue; }
                 float pitch = len / windows;
                 for (int k = 0; k < windows; k++)
