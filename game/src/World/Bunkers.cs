@@ -6,7 +6,7 @@ using LordSurvival.Core;
 
 namespace LordSurvival.World;
 
-public enum BunkerEntrance { Carpet, Shelf, Boards, Well }
+public enum BunkerEntrance { Carpet, Shelf, Boards, Well, Portal }
 
 public sealed class BRoom
 {
@@ -42,6 +42,9 @@ public sealed class Bunker
     public Vector2? Vent;
     public int NoteSettlement = -1;
     public int ShelfSide = -1;       // Kellerregal: Wandseite des Hauses
+    public Rect2 PortalRect;         // Stollenmund am Hang: Betonblock über 2 × 2 Geländezellen
+    public int PortalDoor = -1;      // Türseite talwärts 0=N 1=O 2=S 3=W
+    public float PortalRoof;
     public Aabb Bounds;
     /// <summary>Laufzeit: Sicherheitstür offen oder zerstört (Zombies dürfen durch).</summary>
     public bool LockOpen;
@@ -168,8 +171,12 @@ public static class BunkerGen
             {
                 float lim = w.Half - 260f;
                 var p = new Vector2(rng.Range(-lim, lim), rng.Range(-lim, lim));
-                if (w.SettlementAt(p.X, p.Y, 180f) != null || w.RoadMask(p.X, p.Y) > 0.001f || w.Slope(p.X, p.Y) > 0.35f || w.Height(p.X, p.Y) > 150f) continue;
-                bk = TryWell(w, rng, p, 0, 0, 3);
+                if (w.SettlementAt(p.X, p.Y, 180f) != null || w.RoadMask(p.X, p.Y) > 0.001f || w.Height(p.X, p.Y) > 150f) continue;
+                float sl = w.Slope(p.X, p.Y);
+                // Hang: Stollenmund; eben: Brunnen
+                if (sl > 0.3f && sl < 0.8f && rng.Chance(0.6)) bk = TryPortal(w, rng, p, 3);
+                else if (sl <= 0.35f) bk = TryWell(w, rng, p, 0, 0, 3);
+                else continue;
             }
             else
             {
@@ -187,6 +194,18 @@ public static class BunkerGen
                 bk = TryInBuilding(w, rng, csi, cbi, 3, kind is BuildingKind.Shed or BuildingKind.Barn or BuildingKind.Hut ? BunkerEntrance.Boards : BunkerEntrance.Shelf);
             }
             if (bk != null) { Add(w, bk); got3++; }
+        }
+
+        // Stufe 2 auch als alter Stollen im Wald (zugewachsener Zugang am Hang)
+        int wantPortal2 = Math.Max(1, w.Cfg.Size / 1500), gotP = 0;
+        for (int t = 0; t < 300 && gotP < wantPortal2; t++)
+        {
+            float lim = w.Half - 260f;
+            var p = new Vector2(rng.Range(-lim, lim), rng.Range(-lim, lim));
+            float sl = w.Slope(p.X, p.Y);
+            if (sl < 0.3f || sl > 0.8f || w.SettlementAt(p.X, p.Y, 120f) != null || w.RoadMask(p.X, p.Y) > 0.001f || w.Height(p.X, p.Y) > 150f) continue;
+            var bk = TryPortal(w, rng, p, 2);
+            if (bk != null) { Add(w, bk); gotP++; }
         }
 
         // Hinweise: Lüftungsrohr und Notiz im nächsten Ort (mindestens ein wahrnehmbarer Hinweis je Zugang, 01b)
@@ -223,6 +242,11 @@ public static class BunkerGen
         // Gelände über dem Schacht öffnen
         var sr = bk.ShaftRect;
         w.MarkHoles(sr.Grow(-0.05f));
+        if (bk.Entrance == BunkerEntrance.Portal)
+        {
+            w.MarkHoles(bk.PortalRect.Grow(-0.05f));
+            w.Obstacles.Add(bk.PortalRect, bk.TopY - 1.5f, bk.PortalRoof + 0.3f);
+        }
     }
 
     private static Bunker TryInBuilding(WorldGen w, Rng rng, int si, int bi, int tier, BunkerEntrance ent)
@@ -301,6 +325,33 @@ public static class BunkerGen
             if (Layout(w, bk, rng)) return bk;
         }
         return null;
+    }
+
+    /// <summary>Stollenmund: Betonblock (2 × 2 Zellen) im Hang, Tür talwärts, innen Schacht mit Leiter.</summary>
+    private static Bunker TryPortal(WorldGen w, Rng rng, Vector2 p, int tier)
+    {
+        // Gefälle: Tür zeigt bergab
+        float gx = w.Height(p.X + 2, p.Y) - w.Height(p.X - 2, p.Y), gz = w.Height(p.X, p.Y + 2) - w.Height(p.X, p.Y - 2);
+        int door = MathF.Abs(gx) > MathF.Abs(gz) ? (gx > 0 ? 3 : 1) : (gz > 0 ? 0 : 2);
+        var cell = CellAt(w, p);
+        var rect = new Rect2(cell.Position, new Vector2(2 * WorldGen.Cell, 2 * WorldGen.Cell));
+        if (w.Obstacles.Inside(rect.GetCenter().X, rect.GetCenter().Y, 6f)) return null;
+        // Schacht in der bergseitigen Zelle (hinten), Tür vorn
+        var back = door switch { 0 => new Vector2(0, 1), 2 => new Vector2(0, 0), 1 => new Vector2(0, 0), _ => new Vector2(1, 0) };
+        var shaftCell = rect.Position + back * WorldGen.Cell + new Vector2(0.5f, 0.5f) * WorldGen.Cell;
+        if (door is 0 or 2) shaftCell.X += rng.Chance(0.5) ? WorldGen.Cell : 0; else shaftCell.Y += rng.Chance(0.5) ? WorldGen.Cell : 0;
+        float lo = float.MaxValue, hi = float.MinValue;
+        for (float x = rect.Position.X; x <= rect.End.X + 0.01f; x += WorldGen.Cell)
+            for (float z = rect.Position.Y; z <= rect.End.Y + 0.01f; z += WorldGen.Cell)
+            { float h = w.Height(x, z); lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); }
+        if (hi - lo > 3.5f) return null;
+        float depth = tier == 3 ? 9.6f : 6.6f;
+        var bk = new Bunker
+        {
+            Tier = tier, Entrance = BunkerEntrance.Portal, Shaft = shaftCell, TopY = lo + 0.1f, FloorY = lo + 0.1f - depth,
+            PortalRect = rect, PortalDoor = door, PortalRoof = MathF.Max(hi + 0.35f, lo + 2.9f),
+        };
+        return Layout(w, bk, rng) ? bk : null;
     }
 
     public static Vector2 SnapToCell(WorldGen w, Vector2 p) => new(

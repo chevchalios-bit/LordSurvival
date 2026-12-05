@@ -234,6 +234,20 @@ public partial class Main : Node3D
             Interact(sw); Interact(sd);
             GD.Print($"RAUCHTEST M2: Stufe 3 Tür ohne Strom {sd0}, Schalter ohne Sicherung {sw0}, mit Sicherung {sw.State}, Strom {_iw.Powered.Contains(b3.Id)}, Tür {sd.State}, Lichter {(_iw.BunkerLights.TryGetValue(b3.Id, out var l) ? l.Count(x => x.Visible) : 0)}");
         }
+        // g) Stollenmund: Tür auf, in den Block, Leiter runter
+        var bp = _w.Bunkers.FirstOrDefault(b => b.Entrance == BunkerEntrance.Portal);
+        if (bp != null)
+        {
+            var pd = _iw.All.First(i => i.Bunker == bp.Id && i.Kind == IKind.Door);
+            Interact(pd);
+            var inside = new Vector3(bp.Shaft.X, bp.TopY + 0.3f, bp.Shaft.Y);
+            await Teleport(inside + new Vector3(0, 0, 0.1f), 0, -1.2f);
+            Input.ActionPress("vor");
+            await Frames(400);
+            Input.ActionRelease("vor");
+            await Frames(30);
+            GD.Print($"RAUCHTEST M2: Stollen {bp.Id} Stufe {bp.Tier}, Tür {pd.State}, Spieler Y {_player.GlobalPosition.Y:0.0} (Boden Anlage {bp.FloorY:0.0}, Block {bp.TopY:0.0}), im Bunker {_w.BunkerAt(_player.GlobalPosition) != null}");
+        }
         _smokeStates = _iw.All.Count(i => i.State != 0);
         _smokeDead = _structs.Sum(x => x.Pieces.Count(pc => !pc.Alive));
         _smokeEdits = _w.Edits.Count;
@@ -1084,7 +1098,7 @@ public partial class Main : Node3D
         bool power = it.Bunker >= 0 && _iw.Powered.Contains(it.Bunker);
         return it.Kind switch
         {
-            IKind.Door => it.State == 0 ? "E: Tür öffnen" : "E: Tür schließen",
+            IKind.Door => it.Bunker >= 0 ? (it.State == 0 ? it.Text + " E: aufziehen" : "E: Stahltür schließen") : it.State == 0 ? "E: Tür öffnen" : "E: Tür schließen",
             IKind.Carpet => it.Text + " E: Teppich zurückschlagen",
             IKind.Hatch => it.State == 0 ? "E: Luke öffnen" : "E: Luke schließen",
             IKind.Shelf => it.State == 0 ? it.Text + " E: Regal verschieben" : "E: Regal zurückschieben",
@@ -1188,7 +1202,7 @@ public partial class Main : Node3D
     private void OnOpened(Interactable it)
     {
         if (it.Bunker < 0 || it.Bunker >= _w.Bunkers.Count) return;
-        if (it.Kind is IKind.Hatch or IKind.Boards or IKind.Grate)
+        if (it.Kind is IKind.Hatch or IKind.Boards or IKind.Grate or IKind.Door)
         {
             var bk = _w.Bunkers[it.Bunker];
             if (_bunkersFound.Add(bk.Id)) _hud.Message($"Zugang gefunden: Stufe {bk.Tier} · {bk.TierName}", _now, 6);

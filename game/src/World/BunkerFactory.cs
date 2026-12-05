@@ -50,6 +50,7 @@ public static class BunkerFactory
             grate.HideWhenOpen = true;
         }
         else ShaftWalls(st, sr, sy0, sy1, Mat.Concrete, y0);
+        if (b.Entrance == BunkerEntrance.Portal) Portal(st, b, iw);
         Ladder(st, sr, y0, sy1);
         Interactable gate = null;
         foreach (var it in iw.All) if (it.Bunker == b.Id && it.Kind is IKind.Hatch or IKind.Boards or IKind.Grate) gate = it;
@@ -90,6 +91,41 @@ public static class BunkerFactory
                 "Ein Lüftungsrohr ragt aus dem Boden. Darunter summt es leise.", b.Id);
         }
         return st;
+    }
+
+    /// <summary>Stollenmund: Betonblock im Hang mit verrosteter Stahltür talwärts.</summary>
+    private static void Portal(Structure st, Bunker b, InteractWorld iw)
+    {
+        var r = b.PortalRect;
+        float fl = b.TopY, roof = b.PortalRoof, wb = fl - 1.5f, t = 0.3f;
+        st.SlabWithHole(Mat.Concrete, r, fl - 0.5f, fl, b.ShaftRect, fl, null, 1, true);
+        st.Box(Mat.Concrete, new Vector3(r.GetCenter().X, roof + 0.15f, r.GetCenter().Y), new Vector3(r.Size.X + 0.4f, 0.3f, r.Size.Y + 0.4f), fl, true, null, 1, true);
+        float hh = roof - wb, ym = (wb + roof) / 2;
+        for (int side = 0; side < 4; side++)
+        {
+            bool alongX = side is 0 or 2;
+            float line = side switch { 0 => r.Position.Y + t / 2, 2 => r.End.Y - t / 2, 1 => r.End.X - t / 2, _ => r.Position.X + t / 2 };
+            float a0 = alongX ? r.Position.X : r.Position.Y, a1 = alongX ? r.End.X : r.End.Y;
+            void Seg(float s0, float s1, float yb, float yt)
+            {
+                if (s1 - s0 < 0.02f || yt - yb < 0.02f) return;
+                var c = alongX ? new Vector3((s0 + s1) / 2, (yb + yt) / 2, line) : new Vector3(line, (yb + yt) / 2, (s0 + s1) / 2);
+                var sz = alongX ? new Vector3(s1 - s0, yt - yb, t) : new Vector3(t, yt - yb, s1 - s0);
+                st.Box(Mat.Concrete, c, sz, fl, true, null, 1, true);
+            }
+            if (side != b.PortalDoor) { Seg(a0, a1, wb, roof); continue; }
+            float m = (a0 + a1) / 2;
+            Seg(a0, m - DoorW / 2, wb, roof);
+            Seg(m + DoorW / 2, a1, wb, roof);
+            Seg(m - DoorW / 2, m + DoorW / 2, fl + 2.2f, roof);
+            Seg(m - DoorW / 2, m + DoorW / 2, wb, fl);
+            // Stahltür, Angel an der linken Laibung
+            var hinge = alongX ? new Vector3(m - DoorW / 2 + 0.03f, fl + 1.08f, line) : new Vector3(line, fl + 1.08f, m - DoorW / 2 + 0.03f);
+            var door = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((DoorW - 0.06f) / 2, 0, 0), new Vector3(DoorW - 0.08f, 2.12f, 0.08f), Structure.Steel,
+                "Verrostete Stahltür im Hang, halb zugewachsen.", b.Id);
+            door.MaxHp = door.Hp = 1200;
+            door.OpenYaw = side is 0 or 3 ? -MathF.PI / 2 * 0.95f : MathF.PI / 2 * 0.95f;
+        }
     }
 
     private static Rect2 CellRect(WorldGen w, Rect2 r)
