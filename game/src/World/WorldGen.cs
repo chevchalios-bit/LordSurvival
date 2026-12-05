@@ -105,6 +105,17 @@ public sealed class Road
     public RoadClass Class = RoadClass.Landstrasse;
     public string Name = "";
     public bool Unpaved => Class is RoadClass.Feldweg or RoadClass.Pfad;
+    /// <summary>Brückenabschnitte als Bogenlänge entlang der Straße (dort wird das Gelände nicht angepasst).</summary>
+    public readonly List<(float s0, float s1)> Spans = new();
+    public readonly HashSet<int> BridgePoints = new();
+}
+
+/// <summary>Überführung einer Straße über die Autobahn (Kapitel 01a, Straßennetz).</summary>
+public sealed class Bridge
+{
+    public Vector2 Center, Dir;
+    public float Length, Width, DeckY, UnderY;
+    public Road Road;
 }
 
 public sealed class WorldConfig
@@ -354,6 +365,7 @@ public sealed partial class WorldGen
         StampSettlements();
         BuildRoads(rng);
         PlanStreets(rng);
+        BuildBridges();
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
         foreach (var s in Settlements)

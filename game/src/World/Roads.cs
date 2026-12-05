@@ -14,6 +14,7 @@ namespace LordSurvival.World;
 /// </summary>
 public sealed partial class WorldGen
 {
+    public readonly List<Bridge> Bridges = new();
     private const float RG = 16f;              // Rastergröße der Wegsuche
     private int _rm;                           // Knoten je Achse
     private float[] _rcBase;                   // Grundkosten je Knoten (Querneigung, Rand)
@@ -533,55 +534,183 @@ public sealed partial class WorldGen
         return found;
     }
 
+    // ---------------------------------------------------------------- Brücken
+
+    private static bool SegX(Vector2 a, Vector2 b, Vector2 c, Vector2 d, out float t, out float u)
+    {
+        var r = b - a; var s = d - c;
+        float den = r.X * s.Y - r.Y * s.X;
+        t = u = 0;
+        if (MathF.Abs(den) < 1e-6f) return false;
+        var q = c - a;
+        t = (q.X * s.Y - q.Y * s.X) / den;
+        u = (q.X * r.Y - q.Y * r.X) / den;
+        return t >= 0 && t <= 1 && u >= 0 && u <= 1;
+    }
+
+    /// <summary>Wo eine befestigte Straße die Autobahn kreuzt, führt sie auf einer Brücke darüber (Lichte Höhe 5,5 m, Rampen nach Klassenmaß).</summary>
+    private void BuildBridges()
+    {
+        var abs = Roads.Where(x => x.Class == RoadClass.Autobahn).ToList();
+        if (abs.Count == 0) return;
+        float halfSpan0 = WidthOf(RoadClass.Autobahn) / 2 + 28f + 3f;
+        foreach (var road in Roads.ToList())
+        {
+            if (road.Class is RoadClass.Autobahn or RoadClass.Rampe || road.Unpaved) continue;
+            var hits = new List<(float s, float hA, Vector2 p, Vector2 dir, float sin)>();
+            float acc = 0;
+            for (int k = 0; k < road.Points.Count - 1; k++)
+            {
+                var a = road.Points[k]; var b = road.Points[k + 1];
+                float len = a.DistanceTo(b);
+                foreach (var ab in abs)
+                    for (int m = 0; m < ab.Points.Count - 1; m++)
+                        if (SegX(a, b, ab.Points[m], ab.Points[m + 1], out float t, out float u))
+                        {
+                            var ad = (ab.Points[m + 1] - ab.Points[m]).Normalized();
+                            float sin = MathF.Abs((b - a).Normalized().Cross(ad));
+                            hits.Add((acc + t * len, ab.Heights[m] + (ab.Heights[m + 1] - ab.Heights[m]) * u, a.Lerp(b, t), (b - a).Normalized(), sin));
+                        }
+                acc += len;
+            }
+            foreach (var (sP, hA, p, dir, sin) in hits)
+            {
+                // schräge Kreuzung: Spannweite so lang, dass die Widerlager außerhalb des Autobahn-Einschnitts liegen
+                // mehrere Straßen im selben Korridor: eine gemeinsame Brücke mit gleicher Fahrbahnhöhe und Spannweite
+                var shared = Bridges.FirstOrDefault(x => x.Center.DistanceTo(p) < 30f);
+                float halfSpan = shared != null ? shared.Length / 2 + shared.Center.DistanceTo(p) : halfSpan0 / MathF.Max(sin, 0.5f);
+                float total = Length(road);
+                if (sP < halfSpan + 4f || sP > total - halfSpan - 4f) continue;   // zu nah am Straßenende: keine Rampe möglich
+                InsertAt(road, sP - halfSpan); InsertAt(road, sP); InsertAt(road, sP + halfSpan);
+
+                float deck = shared?.DeckY ?? hA + 6.8f;
+                float g = MaxGrade(road.Class) * 0.95f;
+                float s = 0;
+                for (int k = 0; k < road.Points.Count; k++)
+                {
+                    if (k > 0) s += road.Points[k - 1].DistanceTo(road.Points[k]);
+                    float d = MathF.Abs(s - sP) - halfSpan;
+                    if (d <= 0.01f) { road.Heights[k] = deck; continue; }
+                    road.Heights[k] = Math.Clamp(road.Heights[k], deck - d * g, deck + d * g);
+                }
+                road.Spans.Add((sP - halfSpan, sP + halfSpan));
+                if (shared == null) Bridges.Add(new Bridge { Center = p, Dir = dir, Length = 2 * halfSpan, Width = road.Width + 1.6f, DeckY = deck, UnderY = hA, Road = road });
+                else shared.Width = MathF.Max(shared.Width, road.Width + 1.6f);
+            }
+            // Punkte auf Brücken merken
+            if (road.Spans.Count > 0)
+            {
+                float s = 0;
+                for (int k = 0; k < road.Points.Count; k++)
+                {
+                    if (k > 0) s += road.Points[k - 1].DistanceTo(road.Points[k]);
+                    foreach (var (s0, s1) in road.Spans) if (s > s0 + 0.5f && s < s1 - 0.5f) road.BridgePoints.Add(k);
+                }
+            }
+        }
+        if (Bridges.Count > 0) Log.AppendLine($"Brücken über die Autobahn: {Bridges.Count}");
+    }
+
+    /// <summary>Stützpunkt an einer Bogenlänge einfügen (Höhe linear), falls dort noch keiner liegt.</summary>
+    private static void InsertAt(Road road, float sAt)
+    {
+        float s = 0;
+        for (int k = 0; k < road.Points.Count - 1; k++)
+        {
+            float len = road.Points[k].DistanceTo(road.Points[k + 1]);
+            if (sAt <= s + len)
+            {
+                float t = (sAt - s) / MathF.Max(len, 1e-4f);
+                if (t < 0.02f || t > 0.98f) return;
+                road.Points.Insert(k + 1, road.Points[k].Lerp(road.Points[k + 1], t));
+                road.Heights.Insert(k + 1, road.Heights[k] + (road.Heights[k + 1] - road.Heights[k]) * t);
+                return;
+            }
+            s += len;
+        }
+    }
+
     // ---------------------------------------------------------------- Einprägen ins Gelände
 
     private void StampRoads()
     {
         // breite Klassen zuletzt: sie bestimmen die Höhe an Kreuzungen
-        foreach (var road in Roads.OrderByDescending(x => x.Class))
+        foreach (var road in Roads.OrderByDescending(x => x.Class)) StampRoad(road, false);
+        // Brückenrampen zum Schluss nochmals: kein anderer Weg (Rampen, Zubringer) darf den Damm vor der Platte absenken
+        _approachSet = new HashSet<int>();
+        foreach (var r in Roads.Where(x => x.Spans.Count > 0)) StampRoad(r, true);
+        _approachSet = null;
+    }
+
+    private HashSet<int> _approachSet;   // im Rampen-Durchgang bereits gesetzte Punkte (höchster Damm gewinnt)
+
+    private void StampRoad(Road road, bool approachesOnly)
+    {
+        float hw = road.Width * 0.5f;
+        float blend = road.Class switch { RoadClass.Autobahn => 28f, RoadClass.Bundesstrasse or RoadClass.Umgehung => 16f, RoadClass.Pfad => 4f, RoadClass.Feldweg => 6f, RoadClass.Ortsstrasse => 5f, _ => 13f };
+        float outer = hw + blend;
+        // je Geländepunkt nur der nächste Abschnitt zählt (sonst heben Nachbarabschnitte in Kurven und Rampen das Gelände falsch an)
+        var near = new Dictionary<int, (float d, float target, float sa)>();
+        float arc = 0;
+        for (int s = 0; s < road.Points.Count - 1; s++)
         {
-            float hw = road.Width * 0.5f;
-            float blend = road.Class switch { RoadClass.Autobahn => 28f, RoadClass.Bundesstrasse or RoadClass.Umgehung => 16f, RoadClass.Pfad => 4f, RoadClass.Feldweg => 6f, RoadClass.Ortsstrasse => 5f, _ => 13f };
-            for (int s = 0; s < road.Points.Count - 1; s++)
+            var a = road.Points[s]; var b = road.Points[s + 1];
+            float segLen = a.DistanceTo(b), arc0 = arc;
+            arc += segLen;
+            float ha = road.Heights[s], hb = road.Heights[s + 1];
+            if (approachesOnly && !road.Spans.Any(sp => arc > sp.s0 - 40f && arc0 < sp.s0 + 4f || arc > sp.s1 - 4f && arc0 < sp.s1 + 40f)) continue;
+            float minX = MathF.Min(a.X, b.X) - outer, maxX = MathF.Max(a.X, b.X) + outer;
+            float minZ = MathF.Min(a.Y, b.Y) - outer, maxZ = MathF.Max(a.Y, b.Y) + outer;
+            int i0 = Math.Max(0, (int)((minX + Half) / Cell)), i1 = Math.Min(N - 1, (int)((maxX + Half) / Cell) + 1);
+            int j0 = Math.Max(0, (int)((minZ + Half) / Cell)), j1 = Math.Min(N - 1, (int)((maxZ + Half) / Cell) + 1);
+            var ab = b - a; float l2 = ab.LengthSquared();
+            for (int j = j0; j <= j1; j++)
+                for (int i = i0; i <= i1; i++)
+                {
+                    var p = new Vector2(-Half + i * Cell, -Half + j * Cell);
+                    float t = l2 > 0 ? Math.Clamp((p - a).Dot(ab) / l2, 0, 1) : 0;
+                    float d = p.DistanceTo(a + ab * t);
+                    if (d > outer) continue;
+                    int k = j * N + i;
+                    if (near.TryGetValue(k, out var e) && e.d <= d) continue;
+                    near[k] = (d, ha + (hb - ha) * t, arc0 + t * segLen);
+                }
+        }
+        foreach (var (k, (d, target, sa)) in near)
+        {
+            if (road.Spans.Count > 0)
             {
-                var a = road.Points[s]; var b = road.Points[s + 1];
-                float ha = road.Heights[s], hb = road.Heights[s + 1];
-                float outer = hw + blend;
-                float minX = MathF.Min(a.X, b.X) - outer, maxX = MathF.Max(a.X, b.X) + outer;
-                float minZ = MathF.Min(a.Y, b.Y) - outer, maxZ = MathF.Max(a.Y, b.Y) + outer;
-                int i0 = Math.Max(0, (int)((minX + Half) / Cell)), i1 = Math.Min(N - 1, (int)((maxX + Half) / Cell) + 1);
-                int j0 = Math.Max(0, (int)((minZ + Half) / Cell)), j1 = Math.Min(N - 1, (int)((maxZ + Half) / Cell) + 1);
-                var ab = b - a; float l2 = ab.LengthSquared();
-                for (int j = j0; j <= j1; j++)
-                    for (int i = i0; i <= i1; i++)
-                    {
-                        var p = new Vector2(-Half + i * Cell, -Half + j * Cell);
-                        float t = l2 > 0 ? Math.Clamp((p - a).Dot(ab) / l2, 0, 1) : 0;
-                        float d = p.DistanceTo(a + ab * t);
-                        if (d > outer) continue;
-                        float target = ha + (hb - ha) * t;
-                        float w = d < hw + 1 ? 1f : 1f - Smooth((d - hw - 1) / (blend - 1));
-                        int k = j * N + i;
-                        if (road.Class == RoadClass.Pfad) _h[k] = _h[k] + (target - _h[k]) * w * 0.5f;
-                        else _h[k] = _h[k] + (target - 0.05f - _h[k]) * w;
-                        if (road.Class == RoadClass.Pfad)
-                        {
-                            if (d < hw) _dirt[k] = (byte)Math.Max((int)_dirt[k], 120);
-                        }
-                        else if (road.Class == RoadClass.Feldweg)
-                        {
-                            if (d < hw) _dirt[k] = (byte)Math.Max((int)_dirt[k], 215);
-                        }
-                        else if (road.Class == RoadClass.Autobahn && d < 1.4f)
-                        {
-                            _dirt[k] = (byte)Math.Max((int)_dirt[k], 160);   // Grünstreifen in der Mitte
-                        }
-                        else
-                        {
-                            if (d < hw) _road[k] = 255;
-                            else if (d < hw + 2.5f) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(200 * (1 - (d - hw) / 2.5f)));
-                        }
-                    }
+                if (approachesOnly && !road.Spans.Any(sp => (sa > sp.s0 - 40f && sa < sp.s0 + 4f) || (sa > sp.s1 - 4f && sa < sp.s1 + 40f))) continue;
+                // Widerlagerbereich (4 m) noch aufschütten, damit die Platte bündig anschließt; darunter bleibt das Gelände
+                bool under = false;
+                foreach (var (s0, s1) in road.Spans) if (sa > s0 + 4f && sa < s1 - 4f) under = true;
+                if (under) continue;
+            }
+            float w = d < hw + 1 ? 1f : 1f - Smooth((d - hw - 1) / (blend - 1));
+            if (road.Class == RoadClass.Pfad) _h[k] = _h[k] + (target - _h[k]) * w * 0.5f;
+            else if (approachesOnly && w >= 1f)
+            {
+                // gemeinsame Trassen: der höchste Damm bestimmt die Höhe, damit keine Stufe vor der Platte entsteht
+                _h[k] = _approachSet.Add(k) ? target - 0.05f : MathF.Max(_h[k], target - 0.05f);
+            }
+            else if (approachesOnly && _approachSet.Contains(k)) { }
+            else _h[k] = _h[k] + (target - 0.05f - _h[k]) * w;
+            if (road.Class == RoadClass.Pfad)
+            {
+                if (d < hw) _dirt[k] = (byte)Math.Max((int)_dirt[k], 120);
+            }
+            else if (road.Class == RoadClass.Feldweg)
+            {
+                if (d < hw) _dirt[k] = (byte)Math.Max((int)_dirt[k], 215);
+            }
+            else if (road.Class == RoadClass.Autobahn && d < 1.4f)
+            {
+                _dirt[k] = (byte)Math.Max((int)_dirt[k], 160);   // Grünstreifen in der Mitte
+            }
+            else
+            {
+                if (d < hw) _road[k] = 255;
+                else if (d < hw + 2.5f) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(200 * (1 - (d - hw) / 2.5f)));
             }
         }
     }

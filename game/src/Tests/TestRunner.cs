@@ -440,7 +440,7 @@ public static class TestRunner
     {
         var parts = new List<string>();
         var problems = new List<string>();
-        int bypass = 0, ramps = 0;
+        int bypass = 0, ramps = 0, bridges = 0;
         foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
@@ -513,8 +513,10 @@ public static class TestRunner
                     if (g > WorldGen.MaxGrade(r.Class) + 0.01f && g - WorldGen.MaxGrade(r.Class) > worst) { worst = g - WorldGen.MaxGrade(r.Class); worstR = $"{r.Class} {g * 100:0.0} %"; }
                 }
                 if (r.Class == RoadClass.Pfad) continue;
-                foreach (var q in r.Points)
+                for (int qi = 0; qi < r.Points.Count; qi++)
                 {
+                    if (r.BridgePoints.Contains(qi)) continue;
+                    var q = r.Points[qi];
                     checkedPts++;
                     // quer zur Fahrbahn: links/rechts innerhalb der halben Breite höchstens 0,5 m Unterschied
                     float h0 = w.Height(q.X, q.Y);
@@ -524,6 +526,35 @@ public static class TestRunner
             }
             if (worst > 0) problems.Add($"{seed}: zu steil {worstR}");
             if (bad > checkedPts * 0.02f) problems.Add($"{seed}: Querneigung/Bruch an {bad} von {checkedPts} Punkten");
+            // Brücken: jede befestigte Straße kreuzt die Autobahn nur auf einer Brücke, lichte Höhe ≥ 5 m
+            int crossings = 0;
+            foreach (var r in roads.Where(r => r.Class is not (RoadClass.Autobahn or RoadClass.Rampe) && !r.Unpaved))
+                foreach (var ab3 in roads.Where(x => x.Class == RoadClass.Autobahn))
+                    for (int a = 0; a < r.Points.Count - 1; a++)
+                        for (int b = 0; b < ab3.Points.Count - 1; b++)
+                            if (Seg(r.Points[a], r.Points[a + 1], ab3.Points[b], ab3.Points[b + 1]))
+                            {
+                                crossings++;
+                                var mid = (r.Points[a] + r.Points[a + 1]) / 2;
+                                var br = w.Bridges.FirstOrDefault(x => x.Center.DistanceTo(mid) < 45f);
+                                if (br == null) problems.Add($"{seed}: {r.Class} kreuzt Autobahn ohne Brücke");
+                                else if (br.DeckY - 0.9f - br.UnderY < 5f) problems.Add($"{seed}: Brücke zu niedrig");
+                            }
+            bridges += w.Bridges.Count;
+            // bündiger Anschluss: Gelände am Plattenende auf Fahrbahnhöhe (keine Stufe)
+            foreach (var r in roads.Where(r => r.Spans.Count > 0))
+                foreach (var (s0, s1) in r.Spans)
+                    foreach (float sAt in new[] { s0 + 1.5f, s1 - 1.5f })
+                    {
+                        float acc = 0; Vector2 q = r.Points[0]; float hq = r.Heights[0];
+                        for (int k = 0; k < r.Points.Count - 1; k++)
+                        {
+                            float l = r.Points[k].DistanceTo(r.Points[k + 1]);
+                            if (acc + l >= sAt) { float t = (sAt - acc) / l; q = r.Points[k].Lerp(r.Points[k + 1], t); hq = r.Heights[k] + (r.Heights[k + 1] - r.Heights[k]) * t; break; }
+                            acc += l;
+                        }
+                        if (MathF.Abs(w.Height(q.X, q.Y) - (hq - 0.05f)) > 0.12f) problems.Add($"{seed}: Stufe am Brückenende {w.Height(q.X, q.Y) - hq:0.00} m");
+                    }
             bypass += roads.Count(r => r.Class == RoadClass.Umgehung);
             ramps += roads.Count(r => r.Class == RoadClass.Rampe);
             var km = roads.GroupBy(r => r.Class).OrderBy(g => g.Key).Select(g => $"{g.Key.ToString()[0]}{g.Sum(WorldGen.Length) / 1000f:0.0}");
@@ -532,7 +563,7 @@ public static class TestRunner
         if (bypass == 0) problems.Add("keine Umgehungsstraße");
         if (ramps < 5) problems.Add($"nur {ramps} Rampen");
         Check("Straßennetz (01a): Rangordnung, alle Orte verbunden, Steigung je Klasse, keine Brüche", problems.Count == 0,
-            string.Join("; ", parts) + $" · Umgehungen {bypass}, Rampen {ramps}" + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(8)) : ""));
+            string.Join("; ", parts) + $" · Umgehungen {bypass}, Rampen {ramps}, Brücken {bridges}" + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(8)) : ""));
     }
 
     // Kapitel 01a: Ortsaufbau mit Bezirken, Gebäude an Straßen statt kreuz und quer

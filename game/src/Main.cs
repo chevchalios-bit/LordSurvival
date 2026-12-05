@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.10.0";
+    public const string Version = "M2-0.11.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -269,6 +269,25 @@ public partial class Main : Node3D
             var here = _w.BunkerAt(_player.GlobalPosition);
             GD.Print($"RAUCHTEST M2: Tiefenkomplex {deep.Complex}, von Ebene {up.Level + 1} ({up.FloorY:0.0}) nach {deep.TierName} ({deep.FloorY:0.0}): Spieler Y {_player.GlobalPosition.Y:0.0}, erkannt {(here == null ? "nein" : here.TierName)}, Leiter oben {ladder}");
         }
+        // g3) Brücke über die Autobahn: von der Rampe über die Fahrbahnplatte gehen
+        if (_w.Bridges.Count > 0)
+        {
+            var br = _w.Bridges[0];
+            var start = br.Center - br.Dir * (br.Length / 2 + 6f);
+            await Teleport(new Vector3(start.X, _w.Height(start.X, start.Y) + 1.2f, start.Y), MathF.Atan2(-br.Dir.X, -br.Dir.Y), 0);
+            Input.ActionPress("vor");
+            float minY = float.MaxValue, maxBY = float.MinValue; bool mid = false;
+            for (int f = 0; f < 3000; f++)
+            {
+                await Frames(1);
+                var pp = _player.GlobalPosition;
+                float along = (new Vector2(pp.X, pp.Z) - br.Center).Dot(br.Dir);
+                if (MathF.Abs(along) < br.Length / 2 - 4f) { minY = MathF.Min(minY, pp.Y); maxBY = MathF.Max(maxBY, pp.Y); if (MathF.Abs(along) < 3f) mid = true; }
+                if (along > br.Length / 2 + 4f) break;
+            }
+            Input.ActionRelease("vor");
+            GD.Print($"RAUCHTEST M2: Brücke 0 von {_w.Bridges.Count}, Fahrbahn {br.DeckY:0.0} über Autobahn {br.UnderY:0.0}, Spieler auf der Platte Y {minY:0.0}–{maxBY:0.0}, Mitte erreicht {mid}");
+        }
         // h) Auftrag: Aushang lesen, Bergung annehmen, Gut holen, abgeben, Belohnung wählen; zweiten Auftrag offen lassen
         var qb = _w.Quests.FirstOrDefault(q => q.Type == QuestType.Bergen);
         if (qb != null)
@@ -419,6 +438,7 @@ public partial class Main : Node3D
         var swB = Stopwatch.StartNew();
         foreach (var s in _w.Settlements) { var st = BuildingFactory.Build(_w, s, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         foreach (var bk in _w.Bunkers) { var st = BunkerFactory.Build(_w, bk, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
+        for (int bi = 0; bi < _w.Bridges.Count; bi++) { var st = BridgeFactory.Build(_w, _w.Bridges[bi], _structs.Count, bi); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         GD.Print($"Gebäude und Bunker: {_structs.Sum(x => x.Pieces.Count)} Bauteile, {_iw.All.Count} bewegliche Objekte, {_w.Bunkers.Count} Bunker, {swB.ElapsedMilliseconds} ms");
 
         _env = new EnvController();

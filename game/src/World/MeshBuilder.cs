@@ -16,17 +16,20 @@ public sealed class MeshBuilder
 
     private static readonly Vector3[] Normals = { Vector3.Right, Vector3.Left, Vector3.Up, Vector3.Down, Vector3.Back, Vector3.Forward };
 
-    public void Box(Vector3 c, Vector3 size, Color col)
+    public void Box(Vector3 c, Vector3 size, Color col, float yaw = 0f)
     {
         var h = size * 0.5f;
-        foreach (var nn in Normals)
+        var basis = yaw == 0f ? Basis.Identity : new Basis(Vector3.Up, yaw);
+        foreach (var n0 in Normals)
         {
-            Vector3 a = MathF.Abs(nn.Y) > 0.5f ? Vector3.Right : Vector3.Up;
-            Vector3 b = nn.Cross(a);
-            a = b.Cross(nn);
-            Vector3 center = c + nn * h;
+            Vector3 a = MathF.Abs(n0.Y) > 0.5f ? Vector3.Right : Vector3.Up;
+            Vector3 b = n0.Cross(a);
+            a = b.Cross(n0);
+            Vector3 center = n0 * h;
             Vector3 ea = a * h, eb = b * h;
             Vector3 p0 = center - ea - eb, p1 = center + ea - eb, p2 = center + ea + eb, p3 = center - ea + eb;
+            var nn = basis * n0;
+            p0 = c + basis * p0; p1 = c + basis * p1; p2 = c + basis * p2; p3 = c + basis * p3;
             Add(p0, nn, col); Add(p2, nn, col); Add(p1, nn, col);
             Add(p0, nn, col); Add(p3, nn, col); Add(p2, nn, col);
         }
