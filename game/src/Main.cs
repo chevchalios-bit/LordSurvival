@@ -41,6 +41,8 @@ public partial class Main : Node3D
     private double _realPlay, _sinceSave, _now;
     private float _tSlow, _tAnnounce, _tHud, _tPerf, _tIndoor;
     private bool _indoors;
+    private float _tLook;
+    private string _prompt;
     private int _kills;
     private Vector2 _spawn;
     private string _place = "";
@@ -55,6 +57,11 @@ public partial class Main : Node3D
     private int _quality;
     private string _lastSaveInfo = "noch keine";
     private bool _autoQuit;
+    private int _gc0, _gc1, _gc2, _prevUploads, _prevSpawned;
+    private bool _prevSlow;
+    private readonly Dictionary<string, int> _spikeCauses = new();
+    private readonly List<string> _measureExtra = new();
+    private int _gcAtStart;
 
     public override void _Ready()
     {
@@ -294,7 +301,23 @@ public partial class Main : Node3D
         }
         _hordes.Spawn(3, 350, _clock.TotalHours, new Vector2(_player.GlobalPosition.X, _player.GlobalPosition.Z), _sim, _rnd, city.Pos);
         _hud.Message($"Pflichttest: {_sim.CountWithin(city.Pos, city.CoreRadius + 400)} Zombies im Stadtbereich, Horde mit 350 unterwegs. Messlauf startet in 5 s.", _now, 10);
-        GetTree().CreateTimer(5).Timeout += () => StartMeasure("pflichttest_600");
+        WaitStreamingThenMeasure("pflichttest_600", 0);
+    }
+
+    /// <summary>Messung erst starten, wenn das Gelände fertig geladen ist (Kaltstart getrennt erfassen, Kapitel 10d), höchstens 45 s warten.</summary>
+    private void WaitStreamingThenMeasure(string name, int waited)
+    {
+        GetTree().CreateTimer(1).Timeout += () =>
+        {
+            if (!_playing) return;
+            bool ready = _terrain.PendingJobs == 0 && waited >= 5;
+            if (ready || waited >= 45)
+            {
+                WriteLog("messlaeufe.txt", $"Kaltstart bis Messbeginn: {waited} s (Gelände-Warteschlange {_terrain.PendingJobs}, Chunks {_terrain.LoadedChunks})\n", true);
+                StartMeasure(name);
+            }
+            else WaitStreamingThenMeasure(name, waited + 1);
+        };
     }
 
     private void ApplyQuality()
@@ -400,9 +423,25 @@ public partial class Main : Node3D
         if (!_playing || _paused) return;
         float dt = (float)delta;
         _frames.Add(delta * 1000.0);
+        int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
+        if (_measuring && delta * 1000.0 > FrameStats.BudgetMs)
+        {
+            // Ursache des langsamen Bildes zuordnen (Zustand des vorherigen Bildes)
+            var causes = new List<string>();
+            if (g2 != _gc2) causes.Add("GC Gen2"); else if (g1 != _gc1) causes.Add("GC Gen1"); else if (g0 != _gc0) causes.Add("GC Gen0");
+            if (_prevUploads > 0) causes.Add("Gelände-Upload");
+            if (_prevSpawned > 0) causes.Add("Bevölkerung");
+            if (_prevSlow) causes.Add("Sekunden-Takt");
+            if (_saving) causes.Add("Speichern");
+            if (causes.Count == 0) causes.Add("ohne Zuordnung (Rendern?)");
+            foreach (var c in causes) _spikeCauses[c] = _spikeCauses.TryGetValue(c, out var n) ? n + 1 : 1;
+        }
+        _gc0 = g0; _gc1 = g1; _gc2 = g2;
+        _prevUploads = _terrain?.LastUploads ?? 0; _prevSpawned = 0; _prevSlow = false;
         if (_measuring)
         {
             _measure.Add(delta * 1000.0);
+            _measureExtra.Add($"{_zr.VisibleCount};{_sim.CountNear};{_sim.CountChasing};{(long)RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)};{_prevUploads};{_terrain.PendingJobs};{g0 - _gcAtStart}");
             _measureLeft -= delta;
             if (_measureLeft <= 0) FinishMeasure();
         }
@@ -422,7 +461,8 @@ public partial class Main : Node3D
         if (_tSlow <= 0)
         {
             _tSlow = 1f;
-            _pop.Update(p, _clock.TotalHours, _rnd);
+            _prevSlow = true;
+            _prevSpawned = _pop.Update(p, _clock.TotalHours, _rnd);
             var h = _hordes.Update(_clock.TotalHours, p, _sim, _rnd);
             if (h != null) GD.Print($"Horde {h.Id}: {h.Size} Mitglieder, Route {h.Length:0} m");
             var wmsg = _env.UpdateWeather(_clock.TotalHours);
@@ -437,7 +477,9 @@ public partial class Main : Node3D
             if (msg != null) _hud.Message(msg, _now, 9);
         }
 
-        string prompt = UpdateSearch(dt);
+        _tLook -= dt;
+        if (_tLook <= 0 || _searchId >= 0) { _tLook = 0.1f; _prompt = UpdateSearch(_searchId >= 0 ? dt : 0.1f); }
+        string prompt = _prompt;
         _tHud -= dt;
         if (_tHud <= 0)
         {
@@ -725,7 +767,7 @@ public partial class Main : Node3D
     private void StartMeasure(string name)
     {
         if (_measuring) return;
-        _measuring = true; _measureLeft = 60; _measure.Clear(); _measureName = name;
+        _measuring = true; _measureLeft = 60; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _gcAtStart = GC.CollectionCount(0);
         _hud.Message("Messlauf läuft 60 s. Bitte normal weiterspielen oder die Szene beobachten.", _now, 5);
     }
 
@@ -733,13 +775,14 @@ public partial class Main : Node3D
     {
         _measuring = false;
         var s = FrameStats.Compute(_measure);
+        string causes = _spikeCauses.Count == 0 ? "keine" : string.Join(", ", _spikeCauses.OrderByDescending(kv => kv.Value).Select(kv => $"{kv.Key} {kv.Value}"));
         string head = $"{_measureName} · {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · Grafik {_hud.QualityOpt.GetItemText(_quality)} · " +
                       $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · Zombies aktiv {_sim.Active}, sichtbar {_zr.VisibleCount} · " +
                       $"GPU {RenderingServer.GetVideoAdapterName()} · CPU {OS.GetProcessorName()}";
         string file = Path.Combine(SaveRoot, "leistung", $"{_measureName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
-        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText());
+        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra, "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0");
         _hud.Message($"Messlauf fertig: p99 {s.P99Ms:0.00} ms, 1-%-Low {s.OnePercentLowFps:0} FPS, Max {s.MaxMs:0.0} ms → {s.Verdict}. Datei: {file}", _now, 15);
-        WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nDatei: " + file + "\n\n", true);
+        WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes + "\nDatei: " + file + "\n\n", true);
         if (_autoQuit)
         {
             // Ergebnis zusätzlich ins Projekt legen, damit es versioniert und übergeben wird
@@ -748,7 +791,7 @@ public partial class Main : Node3D
                 string res = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results"));
                 Directory.CreateDirectory(res);
                 File.WriteAllText(Path.Combine(res, $"pflichttest_{DateTime.Now:yyyyMMdd_HHmm}.md"),
-                    "# Pflichttest 600 Zombies (Kapitel 10c/10d)\n\n" + head + "\n\n```\n" + s.ToText() + "\n```\n\n" +
+                    "# Pflichttest 600 Zombies (Kapitel 10c/10d)\n\n" + head + "\n\n```\n" + s.ToText() + "\n```\n\nUrsachen langsamer Bilder: " + causes + "\n\n" +
                     $"Zombie-Sim Ø {_simMs:0.000} ms, Spitze {_simMsMax:0.00} ms · Draw Calls {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)} · Chunks {_terrain.LoadedChunks}\n");
                 File.Copy(file, Path.Combine(res, Path.GetFileName(file)), true);
             }

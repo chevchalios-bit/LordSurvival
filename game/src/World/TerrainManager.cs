@@ -51,6 +51,7 @@ public partial class TerrainManager : Node3D
     public int PendingJobs => _inFlight;
     public int LoadedChunks => _chunks.Count;
     public int TreeInstances { get; private set; }
+    public int LastUploads { get; private set; }
 
     public void Init(WorldGen w, Material terrainMat, Mesh pine, Mesh broad)
     {
@@ -144,6 +145,7 @@ public partial class TerrainManager : Node3D
         // Zeitbudget statt fester Anzahl: höchstens ~1 ms Uploads je Bild
         ulong start = Time.GetTicksUsec();
         int uploads = 0;
+        LastUploads = 0;
         while (uploads < MaxUploadsPerFrame && Time.GetTicksUsec() - start < 1000 && _done.TryDequeue(out var j))
         {
             _inFlight--;
@@ -153,6 +155,7 @@ public partial class TerrainManager : Node3D
             Apply(c, j);
             uploads++;
         }
+        LastUploads = uploads;
     }
 
     private void Unload(Vector3 p)

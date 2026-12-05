@@ -33,7 +33,7 @@ try {
   $newer = Get-ChildItem -Path "$root\game\src","$root\game\shaders","$root\docs" -Recurse -File | Where-Object { -not $last -or $_.LastWriteTime -gt $last.LastWriteTime }
   if ($Name -or $newer) {
     $zip = Join-Path $zipDir ("LordSurvival_" + (Get-Date -Format "yyyyMMdd_HHmm") + ".zip")
-    $items = @("$root\game\src","$root\game\shaders","$root\game\scenes","$root\game\project.godot","$root\game\LordSurvival.csproj","$root\docs","$root\tools","$root\tests","$root\README.md")
+    $items = @("$root\game\src","$root\game\shaders","$root\game\scenes","$root\game\project.godot","$root\game\LordSurvival.csproj","$root\docs","$root\tools\sicherung.ps1","$root\tools\sicherung_einrichten.ps1","$root\tools\tests.ps1","$root\tests","$root\README.md")
     Compress-Archive -Path $items -DestinationPath $zip -Force
     Log "ZIP: $zip"
     # nur die 96 jüngsten automatischen ZIPs behalten (24 h), benannte Punkte bleiben über Git-Tags erhalten

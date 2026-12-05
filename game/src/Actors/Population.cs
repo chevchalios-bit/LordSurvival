@@ -78,8 +78,10 @@ public sealed class Population
 
     private static float ZoneMean(ZoneType z) { var (a, b) = Targets[z]; return (a + b) * 0.5f; }
 
-    public void Update(Vector3 player, double nowHours, Random rnd)
+    /// <returns>Anzahl neu erzeugter Zombies</returns>
+    public int Update(Vector3 player, double nowHours, Random rnd)
     {
+        int before = _sim.Active;
         var (ptx, ptz) = TileOf(player.X, player.Z);
         int rad = (int)MathF.Ceiling(ActivationRadius / TileSize);
         for (int tx = ptx - rad; tx <= ptx + rad; tx++)
@@ -109,6 +111,7 @@ public sealed class Population
                 }
                 if (dx * dx + dz * dz < 160 * 160) st.LastActivityHours = Math.Max(st.LastActivityHours, nowHours - RepopulateAfterHours + 6);
             }
+        return _sim.Active - before;
     }
 
     private int SpawnInTile(int tx, int tz, TileState st, int count, Random rnd, Vector3 player, float keepAway)

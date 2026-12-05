@@ -102,12 +102,17 @@ public sealed class FrameStats
         return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
     }
 
-    public static void WriteCsv(string path, IReadOnlyList<double> frames, string header)
+    public static void WriteCsv(string path, IReadOnlyList<double> frames, string header, IReadOnlyList<string> extra = null, string extraHeader = null)
     {
         var sb = new StringBuilder();
         sb.AppendLine("# " + header.Replace("\n", " | "));
-        sb.AppendLine("bild;ms");
-        for (int k = 0; k < frames.Count; k++) sb.Append(k).Append(';').AppendLine(frames[k].ToString("0.000", CultureInfo.InvariantCulture));
+        sb.AppendLine("bild;ms" + (extraHeader != null ? ";" + extraHeader : ""));
+        for (int k = 0; k < frames.Count; k++)
+        {
+            sb.Append(k).Append(';').Append(frames[k].ToString("0.000", CultureInfo.InvariantCulture));
+            if (extra != null && k < extra.Count) sb.Append(';').Append(extra[k]);
+            sb.AppendLine();
+        }
         Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         File.WriteAllText(path, sb.ToString());
     }
