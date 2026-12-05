@@ -336,7 +336,7 @@ public static class TestRunner
                 foreach (var r in b.Rooms)
                 {
                     var wr = b.WorldRect(r);
-                    if (w.Height(wr.GetCenter().X, wr.GetCenter().Y) < b.CeilTop + 0.99f) { ok = false; problems.Add($"{seed}#{b.Id} zu wenig Erde"); }
+                    if (b.Tier > 0 && w.Height(wr.GetCenter().X, wr.GetCenter().Y) < b.CeilTop + 0.99f) { ok = false; problems.Add($"{seed}#{b.Id} zu wenig Erde"); }
                 }
                 foreach (var o in w.Bunkers)
                     if (o.Id > b.Id && (b.Complex < 0 || o.Complex != b.Complex || (b.RoomY.lo < o.RoomY.hi && o.RoomY.lo < b.RoomY.hi)) && b.Rooms.Any(r => o.Rooms.Any(q => b.WorldRect(r).Intersects(o.WorldRect(q))))) { ok = false; problems.Add($"{seed}#{b.Id}/{o.Id} überschneiden sich"); }
@@ -400,11 +400,33 @@ public static class TestRunner
                     if (m.SecretRoom >= 0 && !m.Doors.Any(d => d.Sealed && d.Room == m.SecretRoom)) problems.Add($"{seed}#{m.Id} Geheimraum ohne Mauer");
             }
         }
+        // Hauskeller: Raum ganz unter dem Haus, auf Geländezellen ausgerichtet und geöffnet, Luke frei von Trennwänden
+        int cellars = 0;
+        foreach (var seed in new[] { "LORD-16", "B2" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            foreach (var c in w.Bunkers.Where(x => x.Entrance == BunkerEntrance.Cellar))
+            {
+                cellars++;
+                var hb = w.Settlements[c.Settlement].Buildings[c.Building];
+                var wr = c.WorldRect(c.Rooms[0]);
+                if (!hb.Footprint.Grow(-0.3f).Encloses(wr)) problems.Add($"{seed}#{c.Id} Keller ragt heraus");
+                if (c.CeilTop > hb.BaseY - 0.29f) problems.Add($"{seed}#{c.Id} Kellerdecke zu hoch");
+                for (float x = wr.Position.X + 1; x < wr.End.X; x += 2)
+                    for (float z = wr.Position.Y + 1; z < wr.End.Y; z += 2)
+                        if (!w.IsHole((int)MathF.Floor((x + w.Half) / WorldGen.Cell), (int)MathF.Floor((z + w.Half) / WorldGen.Cell))) { problems.Add($"{seed}#{c.Id} Gelände im Keller"); x = z = 1e9f; }
+                var hole = c.ShaftRect.Grow(0.3f);
+                foreach (var cut in hb.Cuts) if (hb.CutX ? cut > hole.Position.X && cut < hole.End.X : cut > hole.Position.Y && cut < hole.End.Y) problems.Add($"{seed}#{c.Id} Luke unter Trennwand");
+                if (hb.Furniture.Any(f => f.Rect.Intersects(c.ShaftRect.Grow(0.4f)))) problems.Add($"{seed}#{c.Id} Möbel auf Luke");
+            }
+        }
+        if (cellars < 20) problems.Add($"nur {cellars} Keller");
+        parts.Add($"Hauskeller {cellars} in 2 Welten");
         var a = new WorldGen(new WorldConfig { Seed = "C3" });
         var b2 = new WorldGen(new WorldConfig { Seed = "C3" });
         bool det = a.Bunkers.Count == b2.Bunkers.Count && a.Bunkers.Zip(b2.Bunkers).All(p => p.First.Shaft == p.Second.Shaft && p.First.Level == p.Second.Level && p.First.SecretRoom == p.Second.SecretRoom);
         if (secrets == 0) problems.Add("keine Geheimräume");
-        Check("Bunkerstufen 4–5 (01c): Ebenen, Sektoren, Schächte, Geheimräume", problems.Count == 0 && det,
+        Check("Bunkerstufen 4–5 (01c): Ebenen, Sektoren, Schächte, Geheimräume; Hauskeller", problems.Count == 0 && det,
             string.Join("; ", parts) + $" · Geheimräume {secrets}, Labore/Archive {labs}, gleich bei gleichem Seed: {(det ? "ja" : "nein")}" + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(8)) : ""));
     }
 

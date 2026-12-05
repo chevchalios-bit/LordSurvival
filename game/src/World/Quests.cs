@@ -155,7 +155,7 @@ public static class QuestGen
             int start = w.Quests.Count;
 
             // a) Anlagen in der Umgebung (bis zu 2, eine große Anlage auch weiter weg)
-            var near = w.Bunkers.Where(b => b.Entrance != BunkerEntrance.Inner && b.Shaft.DistanceTo(s.Pos) < 1800f).OrderBy(b => b.Shaft.DistanceTo(s.Pos)).Take(2).ToList();
+            var near = w.Bunkers.Where(b => b.Tier > 0 && b.Entrance != BunkerEntrance.Inner && b.Shaft.DistanceTo(s.Pos) < 1800f).OrderBy(b => b.Shaft.DistanceTo(s.Pos)).Take(2).ToList();
             var big = w.Bunkers.Where(b => b.Tier >= 3 && b.Level == 0 && b.Shaft.DistanceTo(s.Pos) < 3200f).OrderBy(b => b.Shaft.DistanceTo(s.Pos)).FirstOrDefault();
             if (big != null && !near.Contains(big)) { if (near.Count >= 2) near[1] = big; else near.Add(big); }
             var usedHere = new HashSet<QuestType>();
@@ -189,7 +189,7 @@ public static class QuestGen
                 for (int bi = 0; bi < ts.Buildings.Count; bi++)
                 {
                     if (buildingUsed.Contains((ti, bi))) continue;
-                    if (w.Bunkers.Any(bk => bk.Settlement == ti && bk.Building == bi)) continue;   // Bunkerhäuser bleiben den Anlagen vorbehalten
+                    if (w.Bunkers.Any(bk => bk.Tier > 0 && bk.Settlement == ti && bk.Building == bi)) continue;   // Bunkerhäuser bleiben den Anlagen vorbehalten
                     var bd = ts.Buildings[bi];
                     cands.Add((ti, bi, BuildingTier(w, ts, bd), bd.Center.DistanceTo(s.Pos)));
                 }

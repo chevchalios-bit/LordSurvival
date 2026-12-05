@@ -6,7 +6,7 @@ using LordSurvival.Core;
 
 namespace LordSurvival.World;
 
-public enum BunkerEntrance { Carpet, Shelf, Boards, Well, Portal, Inner }
+public enum BunkerEntrance { Carpet, Shelf, Boards, Well, Portal, Inner, Cellar }
 
 public sealed class BRoom
 {
@@ -97,7 +97,7 @@ public sealed class Bunker
     public float CeilTop => FloorY + RoomH + Slab;
     public Rect2 ShaftRect => new(Shaft - new Vector2(ShaftSize, ShaftSize) * 0.5f, new Vector2(ShaftSize, ShaftSize));
 
-    public string TierName => (Tier switch { 1 => "Privater Schutzraum", 2 => "Vorratsbunker", 3 => "Zivilschutzanlage", 4 => "Forschungsanlage", _ => "Tiefenkomplex" })
+    public string TierName => (Tier switch { 0 => "Hauskeller", 1 => "Privater Schutzraum", 2 => "Vorratsbunker", 3 => "Zivilschutzanlage", 4 => "Forschungsanlage", _ => "Tiefenkomplex" })
         + (Complex >= 0 && Level > 0 ? $", Ebene {Level + 1}{(Sector.Length > 0 ? " · " + Sector : "")}" : "");
     public bool Deep => Tier >= 3;
     /// <summary>Y-Bereich der Räume (Boden bis Decke) für Kollisionsprüfungen innerhalb einer Anlage.</summary>
@@ -218,6 +218,7 @@ public static class BunkerGen
         }
 
         GenerateDeep(w, new Rng(Rng.Mix(w.SeedHash, 0xDEE95EC7UL)));
+        GenerateCellars(w, new Rng(Rng.Mix(w.SeedHash, 0xCE11A5UL)));
 
         // Hinweise: Lüftungsrohr und Notiz im nächsten Ort (mindestens ein wahrnehmbarer Hinweis je Zugang, 01b)
         foreach (var bk in placed)
@@ -253,6 +254,7 @@ public static class BunkerGen
         bk.Bounds = new Aabb(new Vector3(x0, bk.FloorY - 0.5f, z0), new Vector3(x1 - x0, top - (bk.FloorY - 0.5f), z1 - z0));
         w.Bunkers.Add(bk);
         if (bk.Entrance == BunkerEntrance.Inner) return;
+        if (bk.Entrance == BunkerEntrance.Cellar) w.MarkHoles(bk.WorldRect(bk.Rooms[0]).Grow(-0.05f));
         // Gelände über dem Schacht öffnen
         var sr = bk.ShaftRect;
         w.MarkHoles(sr.Grow(-0.05f));
@@ -479,6 +481,68 @@ public static class BunkerGen
                 break;
             }
         return true;
+    }
+
+    // ------------------------------------------------------------------ Hauskeller (Innenräume Teil 2)
+
+    /// <summary>Keller unter Wohn- und Bauernhäusern: ein Raum (6 × 6 bis 12 × 12 m) direkt unter dem Haus, Holzluke mit Leiter.</summary>
+    private static void GenerateCellars(WorldGen w, Rng rng)
+    {
+        for (int si = 0; si < w.Settlements.Count; si++)
+        {
+            var s = w.Settlements[si];
+            if (s.Type == SettlementType.City) continue;
+            for (int bi = 0; bi < s.Buildings.Count; bi++)
+            {
+                var b = s.Buildings[bi];
+                if (!b.Enterable || b.Kind is not (BuildingKind.House or BuildingKind.Farmhouse)) continue;
+                if (!rng.Chance(b.Kind == BuildingKind.Farmhouse ? 0.55 : 0.35)) continue;
+                if (w.Bunkers.Any(x => x.Settlement == si && x.Building == bi)) continue;
+                var bk = TryCellar(w, rng, si, bi);
+                if (bk != null) Add(w, bk);
+            }
+        }
+    }
+
+    private static Bunker TryCellar(WorldGen w, Rng rng, int si, int bi)
+    {
+        var b = w.Settlements[si].Buildings[bi];
+        var inner = b.Footprint.Grow(-0.35f);
+        float G(float v) => MathF.Ceiling((v + w.Half) / WorldGen.Cell) * WorldGen.Cell - w.Half;
+        float Gd(float v) => MathF.Floor((v + w.Half) / WorldGen.Cell) * WorldGen.Cell - w.Half;
+        float gx0 = G(inner.Position.X), gz0 = G(inner.Position.Y), gx1 = Gd(inner.End.X), gz1 = Gd(inner.End.Y);
+        const float cs = Bunker.CellSize;
+        // Raumbreite in Bunkerzellen, gerade Anzahl (6 m oder 12 m), damit sie genau auf Geländezellen liegt
+        int Cells(float len) => len >= 4 * cs ? 4 : len >= 2 * cs ? 2 : 0;
+        int W = Cells(gx1 - gx0), H = Cells(gz1 - gz0);
+        if (W == 0 || H == 0) return null;
+        if (W == 4 && rng.Chance(0.5)) W = 2;
+        if (H == 4 && rng.Chance(0.5)) H = 2;
+        int sx = (int)MathF.Floor((gx1 - gx0 - W * cs) / WorldGen.Cell + 0.001f), sz = (int)MathF.Floor((gz1 - gz0 - H * cs) / WorldGen.Cell + 0.001f);
+        float ox = gx0 + rng.Int(0, sx + 1) * WorldGen.Cell, oz = gz0 + rng.Int(0, sz + 1) * WorldGen.Cell;
+        var rect = new Rect2(ox, oz, W * cs, H * cs);
+        foreach (var o in w.Bunkers)
+            if (new Rect2(o.Bounds.Position.X, o.Bounds.Position.Z, o.Bounds.Size.X, o.Bounds.Size.Z).Grow(1f).Intersects(rect)) return null;
+        // Luke: Zelle weg von Türen und Fenstern
+        var cells = new List<(int i, int j)>();
+        for (int i = 0; i < W; i++)
+            for (int j = 0; j < H; j++)
+            {
+                var c = new Vector2(ox + (i + 0.5f) * cs, oz + (j + 0.5f) * cs);
+                if (b.Openings.Any(op => op.Inside.DistanceTo(c) < 2.2f)) continue;
+                cells.Add((i, j));
+            }
+        if (cells.Count == 0) return null;
+        var (ci, cj) = cells[rng.Int(0, cells.Count)];
+        var shaft = new Vector2(ox + (ci + 0.5f) * cs, oz + (cj + 0.5f) * cs);
+        var bk = new Bunker
+        {
+            Tier = 0, Entrance = BunkerEntrance.Cellar, Settlement = si, Building = bi, Shaft = shaft,
+            TopY = b.BaseY + 0.1f, FloorY = b.BaseY - 0.3f - Bunker.Slab - Bunker.RoomH,
+            OriginX = shaft.X - cs / 2, OriginZ = shaft.Y - cs / 2,
+        };
+        bk.Rooms.Add(new BRoom { X = -ci, Z = -cj, W = W, H = H, Type = "Keller" });
+        return bk;
     }
 
     // ------------------------------------------------------------------ Stufe 4 und 5 (mehrere Ebenen/Sektoren)

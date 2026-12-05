@@ -68,6 +68,7 @@ public sealed class Inventory
             "bunker_technik" => new[] { ("schrott", 30f, 1, 4), ("sicherung", 8f, 1, 1), ("vorschlaghammer", 6f, 1, 1), ("spitzhacke", 6f, 1, 1), ("stoff", 10f, 1, 2) },
             "bunker_kranken" => new[] { ("verband", 35f, 2, 5), ("schiene", 20f, 1, 2), ("antibiotika", 25f, 1, 3), ("wasser", 10f, 1, 2) },
             "bunker_lager" => new[] { ("konserve", 25f, 1, 3), ("wasser", 20f, 1, 3), ("stoff", 15f, 1, 3), ("schrott", 15f, 1, 3), ("spitzhacke", 4f, 1, 1), ("vorschlaghammer", 4f, 1, 1) },
+            "keller" => new[] { ("konserve", 35f, 1, 4), ("brunnenwasser", 20f, 1, 3), ("holz", 20f, 1, 3), ("schrott", 15f, 1, 2), ("schaufel", 5f, 1, 1), ("stoff", 10f, 1, 2) },
             "bunker_labor" => new[] { ("antibiotika", 25f, 1, 3), ("verband", 20f, 1, 4), ("laborbesteck", 20f, 1, 2), ("forschungsakte", 8f, 1, 1), ("schrott", 15f, 1, 2) },
             "bunker_archiv" => new[] { ("forschungsakte", 25f, 1, 2), ("stoff", 20f, 1, 3), ("sicherung", 10f, 1, 1), ("schrott", 10f, 1, 2) },
             "bunker_geheim" => new[] { ("forschungsakte", 45f, 1, 3), ("antibiotika", 30f, 2, 4), ("vorschlaghammer", 10f, 1, 1), ("laborbesteck", 20f, 1, 2), ("konserve", 20f, 2, 5) },

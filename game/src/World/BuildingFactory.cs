@@ -123,7 +123,15 @@ public static class BuildingFactory
 
         // Fundament und Boden (mit Schachtöffnung, falls ein Bunker darunter liegt)
         var fRect = new Rect2(b.Center.X - sx / 2 - 0.2f, b.Center.Y - sz / 2 - 0.2f, sx + 0.4f, sz + 0.4f);
-        var fIds = st.SlabWithHole(Mat.Concrete, fRect, y0 - 2.5f, floor, bunker?.ShaftRect, floor, null, 1, true);
+        List<int> fIds;
+        if (bunker is { Entrance: BunkerEntrance.Cellar })
+        {
+            // Keller direkt unter dem Haus: Fundament als Ring, darüber dünne Bodenplatte mit Lukenöffnung
+            var cr = bunker.WorldRect(bunker.Rooms[0]).Grow(0.15f);
+            fIds = st.SlabWithHole(Mat.Concrete, fRect, y0 - 2.5f, floor, cr, floor, null, 1, true);
+            st.SlabWithHole(Mat.Concrete, cr, y0 - 0.3f, floor, bunker.ShaftRect, floor, null, 1, true);
+        }
+        else fIds = st.SlabWithHole(Mat.Concrete, fRect, y0 - 2.5f, floor, bunker?.ShaftRect, floor, null, 1, true);
         var F = new[] { fIds[0] };
 
         var fullWalls = new List<int>();
@@ -267,6 +275,12 @@ public static class BuildingFactory
         float hs = Bunker.ShaftSize;
         switch (bk.Entrance)
         {
+            case BunkerEntrance.Cellar:
+            {
+                var hatch = iw.Create(st.Root, IKind.Hatch, sc + new Vector3(0, -0.03f, -hs / 2), 0, new Vector3(0, 0, hs / 2), new Vector3(hs + 0.06f, 0.06f, hs + 0.04f), Art.Wood,
+                    "Eine Holzluke im Boden. Darunter liegt der Keller.", bk.Id);
+                break;
+            }
             case BunkerEntrance.Carpet:
             {
                 var hatch = iw.Create(st.Root, IKind.Hatch, sc + new Vector3(0, -0.03f, -hs / 2), 0, new Vector3(0, 0, hs / 2), new Vector3(hs + 0.06f, 0.06f, hs + 0.04f), Structure.Steel,

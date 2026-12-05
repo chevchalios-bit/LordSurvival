@@ -146,12 +146,26 @@ public sealed class WorldGen
     {
         var withBunker = new HashSet<Building>();
         foreach (var bk in Bunkers)
-            if (bk.Settlement >= 0 && bk.Building >= 0) withBunker.Add(Settlements[bk.Settlement].Buildings[bk.Building]);
+            if (bk.Settlement >= 0 && bk.Building >= 0 && bk.Entrance != BunkerEntrance.Cellar) withBunker.Add(Settlements[bk.Settlement].Buildings[bk.Building]);
         foreach (var b in Houses)
         {
             var bunkerHere = Bunkers.FirstOrDefault(bk => bk.Settlement >= 0 && bk.Building >= 0 && Settlements[bk.Settlement].Buildings[bk.Building] == b);
             if (!withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.RestStop)
+            {
                 PlanPartitions(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x1A7E)));
+                // Kellerluke darf nicht unter einer Trennwand oder im Durchgang liegen
+                if (bunkerHere != null && b.Cuts.Length > 0)
+                {
+                    var hole = bunkerHere.ShaftRect.Grow(0.9f);
+                    bool hit = false;
+                    for (int k = 0; k < b.Cuts.Length; k++)
+                    {
+                        float a0 = b.CutX ? hole.Position.X : hole.Position.Y, a1 = b.CutX ? hole.End.X : hole.End.Y;
+                        if (b.Cuts[k] > a0 && b.Cuts[k] < a1) hit = true;
+                    }
+                    if (hit) { b.Cuts = Array.Empty<float>(); b.InnerDoor = Array.Empty<float>(); }
+                }
+            }
             Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)));
         }
     }
@@ -353,7 +367,7 @@ public sealed class WorldGen
     private void WriteBunkerReport()
     {
         Log.AppendLine("Bunkerbericht (Kapitel 01b/01c):");
-        for (int t = 1; t <= 5; t++)
+        for (int t = 0; t <= 5; t++)
         {
             var l = Bunkers.FindAll(b => b.Tier == t && b.Level == 0);
             string ents = string.Join(", ", l.GroupBy(b => b.Entrance).Select(g => $"{g.Key} {g.Count()}"));

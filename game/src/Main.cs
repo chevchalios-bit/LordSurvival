@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.8.0";
+    public const string Version = "M2-0.8.1";
 
     private Hud _hud;
     private WorldGen _w;
@@ -713,7 +713,7 @@ public partial class Main : Node3D
             UpdateQuest(p);
             var bkHere = _w.BunkerAt(p);
             if (bkHere != null && _bunkersFound.Add(bkHere.Id))
-                _hud.Message($"Bunker entdeckt: Stufe {bkHere.Tier} · {bkHere.TierName} ({bkHere.Rooms.Count(r => !r.Corridor)} Räume)", _now, 7);
+                _hud.Message(bkHere.Tier == 0 ? "Keller" : $"Bunker entdeckt: Stufe {bkHere.Tier} · {bkHere.TierName} ({bkHere.Rooms.Count(r => !r.Corridor)} Räume)", _now, bkHere.Tier == 0 ? 3 : 7);
             var h = _hordes.Update(_clock.TotalHours, p, _sim, _rnd);
             if (h != null) GD.Print($"Horde {h.Id}: {h.Size} Mitglieder, Route {h.Length:0} m");
             var wmsg = _env.UpdateWeather(_clock.TotalHours);
@@ -1341,7 +1341,7 @@ public partial class Main : Node3D
             if (new Vector2(p.X, p.Z).DistanceTo(b.Shaft) > 90f) continue;
             _bunkersPopulated.Add(b.Id);
             var rnd = new Random((int)(Rng.Mix(_w.SeedHash, (ulong)b.Id + 31337) & 0x7FFFFFFF));
-            int n = b.Tier switch { 1 => rnd.Next(0, 2), 2 => rnd.Next(1, 4), 3 => rnd.Next(6, 11), 4 => rnd.Next(7, 13), _ => rnd.Next(8, 15) };
+            int n = b.Tier switch { 0 => rnd.Next(0, 3), 1 => rnd.Next(0, 2), 2 => rnd.Next(1, 4), 3 => rnd.Next(6, 11), 4 => rnd.Next(7, 13), _ => rnd.Next(8, 15) };
             var rooms = Enumerable.Range(0, b.Rooms.Count).Where(k => !b.Rooms[k].Corridor && k != b.SecretRoom && (k != 0 || b.Rooms.Count == 1)).ToList();
             for (int k = 0; k < n && rooms.Count > 0; k++) _sim.SpawnInBunker(b, rooms[rnd.Next(rooms.Count)], rnd);
         }
@@ -1359,7 +1359,7 @@ public partial class Main : Node3D
         if (it.Kind is IKind.Hatch or IKind.Boards or IKind.Grate or IKind.Door)
         {
             var bk = _w.Bunkers[it.Bunker];
-            if (_bunkersFound.Add(bk.Id)) _hud.Message($"Zugang gefunden: Stufe {bk.Tier} · {bk.TierName}", _now, 6);
+            if (bk.Tier > 0 && _bunkersFound.Add(bk.Id)) _hud.Message($"Zugang gefunden: Stufe {bk.Tier} · {bk.TierName}", _now, 6);
         }
     }
 

@@ -248,6 +248,7 @@ public static class BunkerFactory
         "Labor" or "Sperrlabor" or "Kühlraum" => "bunker_labor",
         "Archiv" or "Büro" or "Leitstand" => "bunker_archiv",
         "Versorgung" => "bunker_vorrat",
+        "Keller" => "keller",
         "Geheimraum" => "bunker_geheim",
         "Lager" or "Schleuse" => "bunker_lager",
         _ => "haus",
@@ -345,7 +346,7 @@ public static class BunkerFactory
                 }
                 break;
             }
-            case "Vorratslager" or "Lager" or "Vorratskammer" or "Werkstatt" or "Versorgung":
+            case "Vorratslager" or "Lager" or "Vorratskammer" or "Werkstatt" or "Versorgung" or "Keller":
             {
                 // Regale an einer Wand
                 bool alongX = r.Chance(0.5);
