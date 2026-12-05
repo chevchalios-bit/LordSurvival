@@ -451,7 +451,7 @@ public static class TestRunner
     {
         var sb = new StringBuilder();
         bool ok = true;
-        int total = 0, boards = 0;
+        int total = 0, boards = 0, urgent = 0, combo = 0;
         var types = new Dictionary<QuestType, int>();
         var tiers = new Dictionary<int, int>();
         foreach (var seed in new[] { "LORD-16", "A", "Tal-7", "Nebel", "x99" })
@@ -471,7 +471,13 @@ public static class TestRunner
                             && (q.Type != QuestType.Raeumen || b?.Tier >= 2 || (bd != null && q.Count == QuestGen.ClearCount[q.Tier]))
                             && (q.Type != QuestType.Liefern || (q.Item != null && Inventory.Defs.ContainsKey(q.Item) && q.Count > 0))
                             && (q.Type != QuestType.Bergen || q.Cargo != null && (bd != null ? bd.Enterable && bd.Kind != BuildingKind.CityBlock : q.CargoRoom >= 0 && q.CargoRoom < b.Rooms.Count && !b.Rooms[q.CargoRoom].Corridor))
-                            && (b != null || bd != null || q.Type == QuestType.Liefern);
+                            && (q.Type != QuestType.Verteidigen || (bd != null && q.Hold >= 60))
+                            && (q.Type != QuestType.Erkunden || (q.Waypoints?.Length >= 2 && q.Waypoints.Distinct().Count() == q.Waypoints.Length))
+                            && (q.Type != QuestType.Reparieren || (bd != null && q.Device != null && q.Needs?.Length > 0 && q.Needs.All(x => Inventory.Defs.ContainsKey(x.id)) && !w.Obstacles.Inside(q.DevicePos.X, q.DevicePos.Z, 0.2f)))
+                            && (!q.Combo || (b?.Tier == 3 && q.CargoRoom == b.LockedRoom))
+                            && (b != null || bd != null || q.Type is QuestType.Liefern or QuestType.Erkunden);
+                if (q.TimeLimit > 0) urgent++;
+                if (q.Combo) combo++;
                 if (!good) { ok = false; sb.Append($"{seed}: Auftrag {q.Id} ({q.Type}) ungültig; "); }
             }
             foreach (var bd in w.Boards)
@@ -493,11 +499,23 @@ public static class TestRunner
         log.Stage = QuestLog.Carried;
         bool d = log.Evaluate(qb, new QuestFacts { Carrying = true }) && !log.Evaluate(qb, new QuestFacts { Carrying = false }) && log.Stage == QuestLog.Carried;
         var data = new SaveData { QuestActive = log.Active, QuestStage = log.Stage, QuestsDone = log.Done.ToList(), QuestRewards = new Dictionary<int, string>(log.Chosen) };
+        var qd = new QuestDef { Id = 7, Type = QuestType.Verteidigen, Hold = 80 };
+        log.Accept(qd, 12); log.Progress = 79;
+        bool f1 = !log.Evaluate(qd, new QuestFacts()); log.Progress = 80; f1 &= log.Evaluate(qd, new QuestFacts());
+        var qe = new QuestDef { Id = 8, Type = QuestType.Erkunden, Waypoints = new[] { 1, 2, 3 } };
+        log.Accept(qe, 12); log.Visited = 0b011;
+        bool f2 = !log.Evaluate(qe, new QuestFacts()); log.Visited = 0b111; f2 &= log.Evaluate(qe, new QuestFacts());
+        var qr = new QuestDef { Id = 9, Type = QuestType.Reparieren, TimeLimit = 4 };
+        log.Accept(qr, 12);
+        bool f3 = !log.Expired(qr, 15.9) && log.Expired(qr, 16.1) && log.Evaluate(qr, new QuestFacts { Repaired = true });
+        log.Accept(qb, 11); log.Stage = QuestLog.Carried; log.Progress = 33; log.Visited = 5;
+        data.QuestProgress = log.Progress; data.QuestVisited = log.Visited;
         var opts = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
         var back = System.Text.Json.JsonSerializer.Deserialize<SaveData>(System.Text.Json.JsonSerializer.Serialize(data, opts), opts);
-        bool e = back.QuestActive == 5 && back.QuestStage == QuestLog.Carried && back.QuestsDone.Contains(3) && back.QuestRewards[3] == "Arznei";
-        ok &= a && b1 && c && d && e && boards > 0 && types.Count == 5 && tiers.Count == 6;
-        Check("Aufträge: Aushänge, Bunker- und Gebäudeziele Stufe 1–6, Belohnungswahl, Ablauf und Speicherstand", ok,
-            $"{boards} Aushänge, {total} Aufträge in 5 Welten ({string.Join(", ", types.Select(kv => $"{kv.Key} {kv.Value}"))}; Stufen {string.Join(", ", tiers.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}: {kv.Value}"))}); Ablauf {(a && b1 && c && d ? "ok" : "FEHLER")}, Speichern {(e ? "ok" : "FEHLER")}" + (sb.Length > 0 ? " · " + sb : ""));
+        bool e = back.QuestActive == 5 && back.QuestStage == QuestLog.Carried && back.QuestsDone.Contains(3) && back.QuestRewards[3] == "Arznei" && back.QuestProgress == 33 && back.QuestVisited == 5;
+        bool fl = f1 && f2 && f3;
+        ok &= a && b1 && c && d && e && fl && boards > 0 && types.Count == 8 && tiers.Count == 6 && urgent > 0 && combo > 0;
+        Check("Aufträge: Aushänge, 8 Auftragsarten Stufe 1–6, Eil- und Kombiaufträge, Belohnungswahl, Ablauf und Speicherstand", ok,
+            $"{boards} Aushänge, {total} Aufträge in 5 Welten ({string.Join(", ", types.Select(kv => $"{kv.Key} {kv.Value}"))}; Stufen {string.Join(", ", tiers.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key}: {kv.Value}"))}); Eilaufträge {urgent}, Kombi {combo}; Ablauf {(a && b1 && c && d && fl ? "ok" : "FEHLER")}, Speichern {(e ? "ok" : "FEHLER")}" + (sb.Length > 0 ? " · " + sb : ""));
     }
 }

@@ -7,7 +7,7 @@ using LordSurvival.Core;
 namespace LordSurvival.World;
 
 /// <summary>Auftragsarten nach Kapitel 09: Suche, Räumung, Bergung, Versorgung (Strom), Lieferung. Kombination und Grabung folgen.</summary>
-public enum QuestType : byte { Suche, Raeumen, Bergen, Strom, Liefern }
+public enum QuestType : byte { Suche, Raeumen, Bergen, Strom, Liefern, Verteidigen, Erkunden, Reparieren }
 
 public sealed record Reward(string Label, (string id, int n)[] Items);
 
@@ -26,6 +26,14 @@ public sealed class QuestDef
     public string Item;                 // Liefern: Gegenstand
     public string Giver, Title, Text, DoneText, Cargo, Place;
     public Reward[] Rewards;
+    public double TimeLimit;            // Eilauftrag: Spielstunden ab Annahme (0 = ohne)
+    public float Hold;                  // Verteidigen: Sekunden am Ziel
+    public int[] Waypoints;             // Erkunden: Siedlungen
+    public (string id, int n)[] Needs;  // Reparieren: Teile
+    public string Device;               // Reparieren: Gerät
+    public Vector3 DevicePos;
+    public float DeviceYaw;
+    public bool Combo;                  // Kombination: Strom + Bergung hinter der Sicherheitstür
     public bool AtBuilding => TargetBuilding >= 0;
 }
 
@@ -211,8 +219,32 @@ public static class QuestGen
                 w.Quests.Add(MakeBuilding(w, board, pick.si, pick.bi, pick.tier, t, w.Quests.Count, r));
             }
 
-            // c) Lieferung (Stufe 1–2)
-            w.Quests.Add(MakeDelivery(board, Deliveries[r.Int(0, Deliveries.Length)], w.Quests.Count, r));
+            // c) Lieferung (Stufe 1–2), manchmal als Eilauftrag
+            var dq = MakeDelivery(board, Deliveries[r.Int(0, Deliveries.Length)], w.Quests.Count, r);
+            if (r.Chance(0.35)) MakeUrgent(dq, r);
+            w.Quests.Add(dq);
+
+            // d) zwei Sonderaufträge: Verteidigen, Erkunden, Reparieren, Kombination
+            var specials = new List<QuestType> { QuestType.Verteidigen, QuestType.Erkunden, QuestType.Reparieren };
+            var combo = w.Bunkers.Where(b => b.Tier == 3 && b.LockedRoom >= 0 && !cargoUsed.Contains(b.Id) && b.Shaft.DistanceTo(s.Pos) < 3200f).OrderBy(b => b.Shaft.DistanceTo(s.Pos)).FirstOrDefault();
+            if (combo != null) specials.Add(QuestType.Strom);   // steht hier für die Kombination
+            for (int k = 0; k < 2 && specials.Count > 0; k++)
+            {
+                var t = specials[r.Int(0, specials.Count)];
+                specials.Remove(t);
+                QuestDef q = null;
+                if (t == QuestType.Strom) { q = MakeCombo(w, board, combo, w.Quests.Count, r); cargoUsed.Add(combo.Id); }
+                else if (t == QuestType.Erkunden) q = MakeScout(w, board, w.Quests.Count, r);
+                else if (cands.Count > 0)
+                {
+                    var pool = cands.OrderBy(c => c.d).Take(12).ToList();
+                    var pick = pool[r.Int(0, pool.Count)];
+                    cands.RemoveAll(c => c.si == pick.si && c.bi == pick.bi);
+                    buildingUsed.Add((pick.si, pick.bi));
+                    q = t == QuestType.Verteidigen ? MakeDefend(w, board, pick.si, pick.bi, pick.tier, w.Quests.Count, r) : MakeRepair(w, board, pick.si, pick.bi, pick.tier, w.Quests.Count, r);
+                }
+                if (q != null) w.Quests.Add(q);
+            }
             w.Boards.Add(board);
         }
     }
@@ -358,8 +390,106 @@ public static class QuestGen
             q.DoneText = "„Danke. Mehr als das ist uns von früher nicht geblieben. Nimm dir etwas.“";
         }
         q.Rewards = RewardsFor(tier);
+        if (t == QuestType.Bergen && tier < MaxTier && r.Chance(0.3)) MakeUrgent(q, r);
         return q;
     }
+
+    private static void MakeUrgent(QuestDef q, Rng r)
+    {
+        q.TimeLimit = 12 + r.Int(0, 3) * 6;
+        q.Tier = Math.Min(MaxTier, q.Tier + 1);
+        q.Title = "Eilig: " + q.Title;
+        q.Text += $" Es eilt: Du hast {q.TimeLimit:0} Stunden.";
+        q.Rewards = RewardsFor(q.Tier);
+    }
+
+    private static string Dist(QuestBoard board, Vector2 to)
+    {
+        string dir = Direction(new Vector2(board.Pos.X, board.Pos.Z), to, out float dist);
+        return dist < 60 ? "gleich hier um die Ecke" : $"{MathF.Max(50, MathF.Round(dist / 50f) * 50f):0} m Richtung {dir}";
+    }
+
+    private static QuestDef MakeDefend(WorldGen w, QuestBoard board, int si, int bi, int tier, int id, Rng r)
+    {
+        var ts = w.Settlements[si]; var bd = ts.Buildings[bi];
+        string where = si == board.Settlement ? "hier im Ort" : $"in {ts.Name}";
+        var q = new QuestDef
+        {
+            Id = id, Type = QuestType.Verteidigen, Settlement = board.Settlement, TargetSettlement = si, TargetBuilding = bi, TargetPos = bd.Center, Tier = tier,
+            Giver = GiverName(r), Place = $"{Noun(bd.Kind)} {where}", Hold = 60 + 20 * tier,
+        };
+        q.Title = $"{Noun(bd.Kind)} halten";
+        q.Text = $"„Wir verstecken Vorräte in {KindName(bd.Kind)} {where} ({Dist(board, bd.Center)}). Die Befallenen wittern das. Halte die Stellung {q.Hold:0} Sekunden lang, bis wir alles umgeräumt haben. Sie kommen in Wellen.“";
+        q.DoneText = "„Alles drüben, nichts verloren. Ohne dich hätten wir es nicht geschafft. Such dir etwas aus.“";
+        q.Rewards = RewardsFor(tier);
+        return q;
+    }
+
+    private static QuestDef MakeScout(WorldGen w, QuestBoard board, int id, Rng r)
+    {
+        var pts = Enumerable.Range(0, w.Settlements.Count)
+            .Where(i => i != board.Settlement && w.Settlements[i].Type is SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse or SettlementType.RestStop or SettlementType.Hamlet)
+            .Where(i => w.Settlements[i].Pos.DistanceTo(new Vector2(board.Pos.X, board.Pos.Z)) < 2200f)
+            .OrderBy(_ => r.Next()).Take(3).ToArray();
+        if (pts.Length < 2) return null;
+        float far = pts.Max(i => w.Settlements[i].Pos.DistanceTo(new Vector2(board.Pos.X, board.Pos.Z)));
+        var q = new QuestDef
+        {
+            Id = id, Type = QuestType.Erkunden, Settlement = board.Settlement, Waypoints = pts, TargetPos = w.Settlements[pts[0]].Pos,
+            Tier = far > 1400 ? 3 : far > 800 ? 2 : 1, Giver = GiverName(r), Place = "Umgebung",
+        };
+        string names = string.Join(", ", pts.Select(i => w.Settlements[i].Name));
+        q.Title = "Gegend auskundschaften";
+        q.Text = $"„Wir wissen nicht, was da draußen noch steht. Geh nach {names} und sieh nach, ob dort jemand lebt oder etwas zu holen ist. Unterwegs nichts anfassen, was summt.“";
+        q.DoneText = "„Jetzt haben wir endlich eine Karte im Kopf. Danke dir. Nimm etwas aus der Kiste.“";
+        q.Rewards = RewardsFor(q.Tier);
+        return q;
+    }
+
+    private static QuestDef MakeRepair(WorldGen w, QuestBoard board, int si, int bi, int tier, int id, Rng r)
+    {
+        var ts = w.Settlements[si]; var bd = ts.Buildings[bi];
+        string where = si == board.Settlement ? "hier im Ort" : $"in {ts.Name}";
+        (string dev, (string, int)[] needs, string why)[] devs =
+        {
+            ("die Wasserpumpe", new[] { ("schrott", 3), ("holz", 2) }, "Ohne Pumpe holen wir das Wasser aus dem Bach, und das macht krank."),
+            ("das Notstromaggregat", new[] { ("schrott", 4), ("stoff", 2) }, "Mit Strom können wir nachts Licht machen, ohne Feuer."),
+            ("den Funkkasten", new[] { ("sicherung", 1), ("schrott", 2) }, "Vielleicht hört uns jemand. Vielleicht gibt es irgendwo noch Hilfe."),
+        };
+        var d = devs[tier >= 3 ? r.Int(0, 3) : r.Int(0, 2)];
+        // Gerät außen an der Wand gegenüber der Tür
+        var off = bd.DoorSide switch { 0 => new Vector2(0, bd.Size.Y / 2 + 0.7f), 1 => new Vector2(-bd.Size.X / 2 - 0.7f, 0), 2 => new Vector2(0, -bd.Size.Y / 2 - 0.7f), _ => new Vector2(bd.Size.X / 2 + 0.7f, 0) };
+        var p = bd.Center + off;
+        var q = new QuestDef
+        {
+            Id = id, Type = QuestType.Reparieren, Settlement = board.Settlement, TargetSettlement = si, TargetBuilding = bi, TargetPos = p, Tier = tier,
+            Giver = GiverName(r), Place = $"{Noun(bd.Kind)} {where}", Device = d.dev[(d.dev.IndexOf(' ') + 1)..], Needs = d.needs,
+            DevicePos = new Vector3(p.X, w.Height(p.X, p.Y) + 0.5f, p.Y), DeviceYaw = bd.DoorSide % 2 == 0 ? 0 : MathF.PI / 2,
+            Count = tier >= 3 ? ClearCount[tier - 2] : 0,
+        };
+        string parts = string.Join(" und ", d.needs.Select(n => $"{n.Item2} × {Actors.Inventory.Defs[n.Item1].Name}"));
+        q.Title = $"{Cap(q.Device)} reparieren";
+        q.Text = $"„An {KindName(bd.Kind)} {where} ({Dist(board, p)}) steht {d.dev}. {d.why} Du brauchst {parts}.“";
+        q.DoneText = "„Sie läuft wieder! Das ändert hier alles. Nimm dir, was du brauchst.“";
+        q.Rewards = RewardsFor(tier);
+        return q;
+    }
+
+    private static QuestDef MakeCombo(WorldGen w, QuestBoard board, Bunker b, int id, Rng r)
+    {
+        var q = new QuestDef
+        {
+            Id = id, Type = QuestType.Bergen, Combo = true, Settlement = board.Settlement, Bunker = b.Id, TargetPos = b.Shaft, Tier = MaxTier,
+            CargoRoom = b.LockedRoom, Cargo = "die Kühlbox mit dem Impfstoff", Giver = GiverName(r), Place = "Anlage " + Where(w, b, false),
+        };
+        q.Title = "Hinter der Sicherheitstür";
+        q.Text = $"„In der großen Anlage {Where(w, b, false)} ({Dist(board, b.Shaft)}) liegt {q.Cargo} hinter einer Sicherheitstür. Die geht nur mit Strom auf. Also: Sicherung finden, Generator starten, Tür öffnen, Kühlbox holen. Und die Bewohner dort unten sind nicht freundlich.“";
+        q.DoneText = "„Das ist mehr wert als alles andere hier. Nimm, was du willst.“";
+        q.Rewards = RewardsFor(MaxTier);
+        return q;
+    }
+
+    private static string Cap(string t) => string.IsNullOrEmpty(t) ? t : char.ToUpper(t[0]) + t[1..];
 
     private static QuestDef MakeDelivery(QuestBoard board, (string id, int n, string why) dv, int id, Rng r)
     {
@@ -380,7 +510,7 @@ public static class QuestGen
 /// <summary>Was die Welt über den Stand eines Auftrags weiß (für die Auswertung ohne Szene prüfbar).</summary>
 public struct QuestFacts
 {
-    public bool Found, Populated, Powered, Carrying, HasItems;
+    public bool Found, Populated, Powered, Carrying, HasItems, Repaired;
     public int Alive;
 }
 
@@ -392,12 +522,17 @@ public sealed class QuestLog
     public int Stage;
     public double AcceptedHours;
     public bool Spawned;                 // Befallene am Zielgebäude erzeugt
+    public float Progress;               // Verteidigen: Sekunden am Ziel
+    public int Visited;                  // Erkunden: besuchte Wegpunkte (Bitmaske)
     public readonly HashSet<int> Done = new(), Failed = new();
     public readonly Dictionary<int, string> Chosen = new();
 
     public bool IsOpen(QuestDef q) => !Done.Contains(q.Id) && !Failed.Contains(q.Id) && Active != q.Id;
 
-    public void Accept(QuestDef q, double hours) { Active = q.Id; Stage = Running; AcceptedHours = hours; Spawned = false; }
+    public void Accept(QuestDef q, double hours) { Active = q.Id; Stage = Running; AcceptedHours = hours; Spawned = false; Progress = 0; Visited = 0; }
+
+    /// <summary>Eilauftrag abgelaufen (Fehlschlag nach Kapitel 09).</summary>
+    public bool Expired(QuestDef q, double hours) => q != null && Active == q.Id && q.TimeLimit > 0 && Stage != Ready && hours > AcceptedHours + q.TimeLimit;
 
     /// <summary>Bewertet den Stand; true, wenn der Auftrag gerade erfüllt wurde.</summary>
     public bool Evaluate(QuestDef q, QuestFacts f)
@@ -410,6 +545,9 @@ public sealed class QuestLog
             case QuestType.Raeumen: if (f.Populated && f.Alive == 0) Stage = Ready; break;
             case QuestType.Strom: if (f.Powered) Stage = Ready; break;
             case QuestType.Liefern: Stage = f.HasItems ? Ready : Running; break;
+            case QuestType.Verteidigen: if (Progress >= q.Hold) Stage = Ready; break;
+            case QuestType.Erkunden: if (q.Waypoints != null && Visited == (1 << q.Waypoints.Length) - 1) Stage = Ready; break;
+            case QuestType.Reparieren: if (f.Repaired) Stage = Ready; break;
             case QuestType.Bergen: Stage = f.Carrying ? Ready : Stage == Ready ? Carried : Stage; break;   // verloren (Tod): zurück zum Rucksack
         }
         return Stage == Ready && before != Ready && q.Type != QuestType.Liefern;

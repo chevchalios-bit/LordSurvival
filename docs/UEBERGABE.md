@@ -1,6 +1,6 @@
 # UEBERGABE
 
-**Datum:** 05.12.2026 · **Version:** M2-0.4.0 (Bunker, Zerstörung, Aufträge Stufe 1–6; ohne Fenster getestet) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
+**Datum:** 05.12.2026 · **Version:** M2-0.5.0 (Bunker, Zerstörung, Aufträge Stufe 1–6 in 8 Arten; ohne Fenster getestet) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
 
 ## Stand
 
@@ -13,6 +13,7 @@
 - Stollenmund am Hang: Betonblock mit Stahltür, dahinter Schacht mit Leiter.
 - Aufträge (Kapitel 09, eigene Inhalte): Aushang (Holztafel mit Zetteln) in Dörfern, Weilern und Kleinstädten, je bis zu 3 Aufträge von Überlebenden aus der Gegend. Arten: Schutzraum aufspüren (Suche), Anlage räumen, Zurückgelassenes bergen (Gut 2,5 kg, geht beim Tod in den Rucksack), Licht in der Tiefe (Strom in Stufe 3). Ein Auftrag gleichzeitig; Ziel oben links mit Richtung und Entfernung; zurück am Aushang Belohnung aus 3 wählen; Aufgeben zählt als gescheitert. Alles gespeichert. Generator jetzt ls-gen-1.2 (ältere M2-Weltänderungen werden verworfen).
 - M2-0.4.0: Aufträge auch an Gebäuden aller Art mit Stufe 1–6 (Weiler eher leicht, Kleinstadt eher schwer, Stadtkern = 6). Räumen: Befallene erscheinen beim Annähern (3 bis 26, ab Stufe 3 zäher). Bergen im Haus (ab Stufe 3 bewacht). Lieferung (z. B. 8 Holz). Belohnungen je Stufe, drei zur Wahl. Aushang rollbar.
+- M2-0.5.0: Neue Auftragsarten: Stellung halten (Wellen aus allen Richtungen, Zeit nur im Umkreis 25 m), Gegend erkunden (2–3 Orte), Gerät reparieren (Pumpe/Aggregat/Funk, Teile mitbringen), Eilaufträge mit Zeitlimit (Restzeit in der Zielzeile, Fehlschlag bei Ablauf), Kombi "Hinter der Sicherheitstür" (Stufe 6). Fortschritt, Wegpunkte und Wellentakt werden gespeichert. Fahrzeuge M3-01..06 im Board (Klassen, modular, Schaden optisch/technisch, Teilesystem mit Kleinteilen).
 - Alles wird gespeichert. Tests ohne Fenster 20/20, Rauchtest M2 vollständig (inkl. Aufträge und Laden).
 - Offen: Lüftungsgeräusch, Begehung und Messung am PC, Aufträge Teil 2 (Kombination, Grabung, Händler).
 

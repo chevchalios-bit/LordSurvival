@@ -71,6 +71,9 @@ public sealed class SaveData
     public int QuestStage;
     public double QuestAccepted;
     public bool QuestSpawned;
+    public float QuestProgress;
+    public int QuestVisited;
+    public double QuestWave;
     public List<int> QuestsDone = new();
     public List<int> QuestsFailed = new();
     public Dictionary<int, string> QuestRewards = new();

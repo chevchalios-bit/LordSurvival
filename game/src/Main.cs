@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.4.0";
+    public const string Version = "M2-0.5.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -38,6 +38,7 @@ public partial class Main : Node3D
     private readonly HashSet<int> _bunkersFound = new();
     private readonly HashSet<int> _bunkersPopulated = new();
     private QuestLog _quests = new();
+    private float _questWave;
     private (int active, int done) _smokeQuest = (-1, 0);
     private bool _dialogOpen;
     private Interactable _lookInteract;
@@ -138,7 +139,7 @@ public partial class Main : Node3D
         for (int f = 0; f < 30; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         GD.Print($"RAUCHTEST: geladen, Zombies vorher {zBefore}, nachher {_sim.Active}, Spieler {_player.GlobalPosition}");
         GD.Print($"RAUCHTEST M2 nach Laden: Zustände {_iw.All.Count(i => i.State != 0)} (vorher {_smokeStates}), zerstörte Bauteile {_structs.Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
-        GD.Print($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done})");
+        GD.Print($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done}), Fortschritt {_quests.Progress:0} s");
         GD.Print("RAUCHTEST: Ende");
         GetTree().Quit(0);
     }
@@ -286,6 +287,30 @@ public partial class Main : Node3D
             for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.QuestMark[i] != 0) _sim.Kill(i);
             UpdateQuest(_player.GlobalPosition);
             GD.Print($"RAUCHTEST M2: Gebäudeauftrag {qg.Id} Stufe {qg.Tier} ({qg.Place}), Wächter {guards}/{qg.Count}, Lebenspunkte {hp:0}, nach Besiegen Stufe {_quests.Stage} (2 = erfüllt), zweiter Auftrag gescheitert {_quests.Failed.Contains(q2.Id)}");
+            // j) Reparatur: Teile mitbringen, Gerät instand setzen → erfüllt; Verteidigen: Zeit am Ziel, Wellen kommen
+            CompleteQuest(qg, qg.Rewards[0]);
+            var qr = _w.Quests.FirstOrDefault(q => q.Type == QuestType.Reparieren && _quests.IsOpen(q));
+            if (qr != null)
+            {
+                AcceptQuest(qr);
+                foreach (var (id, n) in qr.Needs) _player.Inv.Add(id, n);
+                var dev = _iw.All.First(i => i.Kind == IKind.Device && i.Tag == qr.Id);
+                await Teleport(qr.DevicePos + new Vector3(0, 0.3f, 0) + new Basis(Vector3.Up, qr.DeviceYaw) * new Vector3(0, 0, 1.2f));
+                string pr = Prompt(dev);
+                Interact(dev);
+                UpdateQuest(_player.GlobalPosition);
+                GD.Print($"RAUCHTEST M2: Reparatur {qr.Id} Stufe {qr.Tier} ({qr.Device}), Hinweis „{pr}“, Gerät {dev.State}, Stufe {_quests.Stage} (2 = erfüllt)");
+                CompleteQuest(qr, qr.Rewards[1]);
+            }
+            var qd = _w.Quests.FirstOrDefault(q => q.Type == QuestType.Verteidigen && _quests.IsOpen(q));
+            if (qd != null)
+            {
+                AcceptQuest(qd);
+                await Teleport(new Vector3(qd.TargetPos.X + 4, _w.Height(qd.TargetPos.X + 4, qd.TargetPos.Y + 4) + 0.5f, qd.TargetPos.Y + 4));
+                for (int k = 0; k < 31; k++) UpdateQuest(_player.GlobalPosition);
+                int wave = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.QuestMark[i] != 0);
+                GD.Print($"RAUCHTEST M2: Verteidigen {qd.Id} Stufe {qd.Tier}, Fortschritt {_quests.Progress:0}/{qd.Hold:0} s, Angreifer {wave} (3 Wellen à {1 + qd.Tier} erwartet)");
+            }
             _smokeQuest = (_quests.Active, _quests.Done.Count);
         }
         _smokeStates = _iw.All.Count(i => i.State != 0);
@@ -884,6 +909,7 @@ public partial class Main : Node3D
         d.Powered = _iw.Powered.ToList();
         d.BunkersPopulated = _bunkersPopulated.ToList();
         d.QuestActive = _quests.Active; d.QuestStage = _quests.Stage; d.QuestAccepted = _quests.AcceptedHours; d.QuestSpawned = _quests.Spawned;
+        d.QuestProgress = _quests.Progress; d.QuestVisited = _quests.Visited; d.QuestWave = _questWave;
         d.QuestsDone = _quests.Done.ToList(); d.QuestsFailed = _quests.Failed.ToList();
         d.QuestRewards = new Dictionary<int, string>(_quests.Chosen);
         return d;
@@ -1080,6 +1106,7 @@ public partial class Main : Node3D
         _quests.Stage = _quests.Active >= 0 ? d.QuestStage : 0;
         _quests.AcceptedHours = d.QuestAccepted;
         _quests.Spawned = _quests.Active >= 0 && d.QuestSpawned;
+        _quests.Progress = d.QuestProgress; _quests.Visited = d.QuestVisited; _questWave = (float)d.QuestWave;
         foreach (var q in d.QuestsDone) if (q >= 0 && q < nq) _quests.Done.Add(q);
         foreach (var q in d.QuestsFailed) if (q >= 0 && q < nq) _quests.Failed.Add(q);
         foreach (var (k, v) in d.QuestRewards) _quests.Chosen[k] = v;
@@ -1171,6 +1198,7 @@ public partial class Main : Node3D
             IKind.Note => "E: Notiz lesen",
             IKind.Board => $"E: {it.Text} lesen" + (_quests.Active >= 0 && _w.Quests[_quests.Active].Settlement == it.Tag && _quests.Stage == QuestLog.Ready ? " · Auftrag abgeben" : ""),
             IKind.Cargo => _quests.Active == it.Tag ? $"E: {Cap(it.Text)} an dich nehmen" : "Ein verschnürtes Bündel mit Namensschild. Es gehört jemandem.",
+            IKind.Device => it.State == 1 ? $"{Cap(it.Text)}: läuft wieder" : _quests.Active == it.Tag ? (HasNeeds(_w.Quests[it.Tag]) ? $"E: {Cap(it.Text)} reparieren" : $"{Cap(it.Text)}: es fehlen {NeedsText(_w.Quests[it.Tag])}") : $"{Cap(it.Text)}, defekt",
             _ => it.Text,
         };
     }
@@ -1233,6 +1261,18 @@ public partial class Main : Node3D
                 _quests.Stage = QuestLog.Carried;
                 UpdateQuest(_player.GlobalPosition);
                 _hud.Message($"{Cap(it.Text)} eingesteckt (2,5 kg). Zurück zum Aushang in {_w.Settlements[_w.Quests[it.Tag].Settlement].Name}.", _now, 7);
+                break;
+            case IKind.Device:
+                if (it.State == 1) return;
+                var dq = _w.Quests[it.Tag];
+                if (_quests.Active != it.Tag) { _hud.Message($"{Cap(it.Text)} ist kaputt. Am Aushang im Ort sucht vielleicht jemand Hilfe dafür.", _now, 5); return; }
+                if (!HasNeeds(dq)) { _hud.Message($"Für die Reparatur fehlen {NeedsText(dq)}.", _now, 5); return; }
+                if (!_player.Surv.UseStamina(20f)) { _hud.Message("Zu erschöpft zum Schrauben.", _now, 3); return; }
+                foreach (var (id, n) in dq.Needs) _player.Inv.Take(id, n);
+                _iw.SetState(it, 1);
+                _player.Noise(25f, 2f);
+                _hud.Message($"{Cap(it.Text)} läuft wieder. Das war laut, sieh dich um.", _now, 6);
+                UpdateQuest(_player.GlobalPosition);
                 break;
             case IKind.Note:
                 if (it.State == 0) _iw.SetState(it, 2);
@@ -1300,7 +1340,70 @@ public partial class Main : Node3D
             Powered = q.Bunker >= 0 && _iw.Powered.Contains(q.Bunker),
             Carrying = _player.Inv.Count("auftragsgut") > 0, Alive = alive,
             HasItems = q.Item != null && _player.Inv.Count(q.Item) >= q.Count,
+            Repaired = q.Type == QuestType.Reparieren && _iw.All.Any(i => i.Kind == IKind.Device && i.Tag == q.Id && i.State == 1),
         };
+    }
+
+    private bool HasNeeds(QuestDef q) => q.Needs == null || q.Needs.All(x => _player.Inv.Count(x.id) >= x.n);
+    private string NeedsText(QuestDef q) => q.Needs == null ? "" : string.Join(", ", q.Needs.Where(x => _player.Inv.Count(x.id) < x.n).Select(x => $"{x.n - _player.Inv.Count(x.id)} × {Inventory.Defs[x.id].Name}"));
+
+    /// <summary>Verteidigen: Zeit am Ziel zählen, Wellen aus allen Richtungen schicken.</summary>
+    private void TickDefend(QuestDef q, Vector2 me)
+    {
+        if (_quests.Stage == QuestLog.Ready) return;
+        if (me.DistanceTo(q.TargetPos) > 25f) return;
+        _quests.Progress += 1f;
+        if (_quests.Progress < _questWave) return;
+        _questWave = _quests.Progress + 15f;
+        var rnd = new Random((int)(Rng.Mix(_w.SeedHash, (ulong)(q.Id * 1000 + (int)_quests.Progress)) & 0x7FFFFFFF));
+        int n = 1 + q.Tier, made = 0;
+        float tough = QuestGen.Toughness[Math.Clamp(q.Tier, 1, QuestGen.MaxTier)];
+        for (int k = 0; k < n * 4 && made < n; k++)
+        {
+            float a = (float)(rnd.NextDouble() * Math.Tau), r = 50f + (float)rnd.NextDouble() * 10f;
+            float x = q.TargetPos.X + MathF.Cos(a) * r, z = q.TargetPos.Y + MathF.Sin(a) * r;
+            if (_w.Obstacles.Inside(x, z, 0.4f)) continue;
+            int i = _sim.Spawn(x, z, rnd, ZState.Investigate);
+            if (i < 0) break;
+            _sim.TX[i] = q.TargetPos.X; _sim.TZ[i] = q.TargetPos.Y; _sim.Timer[i] = 60f;
+            _sim.Hp[i] = 100f * tough;
+            _sim.QuestMark[i] = 1;
+            made++;
+        }
+        if (made > 0) _hud.Message($"Eine Welle kommt: {made} Befallene!", _now, 3);
+    }
+
+    /// <summary>Erkunden: Wegpunkte im Umkreis von 35 m abhaken.</summary>
+    private void TickScout(QuestDef q, Vector2 me)
+    {
+        for (int k = 0; k < q.Waypoints.Length; k++)
+        {
+            if ((_quests.Visited & (1 << k)) != 0) continue;
+            var st = _w.Settlements[q.Waypoints[k]];
+            if (me.DistanceTo(st.Pos) > 35f) continue;
+            _quests.Visited |= 1 << k;
+            _hud.Message($"{st.Name} erkundet ({System.Numerics.BitOperations.PopCount((uint)_quests.Visited)}/{q.Waypoints.Length}).", _now, 5);
+        }
+    }
+
+    private int NextWaypoint(QuestDef q, Vector2 me)
+    {
+        int best = -1; float bd = float.MaxValue;
+        for (int k = 0; k < q.Waypoints.Length; k++)
+        {
+            if ((_quests.Visited & (1 << k)) != 0) continue;
+            float d = me.DistanceTo(_w.Settlements[q.Waypoints[k]].Pos);
+            if (d < bd) { bd = d; best = k; }
+        }
+        return best;
+    }
+
+    private string TimeLeft(QuestDef q)
+    {
+        if (q.TimeLimit <= 0) return null;
+        double left = _quests.Active == q.Id ? _quests.AcceptedHours + q.TimeLimit - _clock.TotalHours : q.TimeLimit;
+        int h = (int)Math.Max(0, left), m = (int)Math.Max(0, (left - h) * 60);
+        return $"{h}:{m:00} h";
     }
 
     /// <summary>Befallene am Zielgebäude erst beim Annähern erzeugen (Stufe bestimmt Anzahl und Zähigkeit).</summary>
@@ -1334,6 +1437,17 @@ public partial class Main : Node3D
         if (_quests.Active < 0) { _hud.SetQuest(null); return; }
         var q = _w.Quests[_quests.Active];
         var me = new Vector2(p.X, p.Z);
+        if (_quests.Expired(q, _clock.TotalHours))
+        {
+            _quests.Abandon(q);
+            ClearQuestMarks();
+            if (q.Type == QuestType.Bergen) _player.Inv.Take("auftragsgut");
+            _hud.Message($"Zu spät: {q.Title} ist gescheitert. {q.Giver} hat nicht länger gewartet.", _now, 8);
+            _hud.SetQuest(null);
+            return;
+        }
+        if (q.Type == QuestType.Verteidigen) TickDefend(q, me);
+        if (q.Type == QuestType.Erkunden) TickScout(q, me);
         if (q.AtBuilding && q.Count > 0 && !_quests.Spawned && me.DistanceTo(q.TargetPos) < 140f) SpawnQuestGuards(q);
         var f = FactsFor(q);
         if (_quests.Evaluate(q, f)) _hud.Message($"Auftrag erfüllt: {q.Title}. Zurück zum Aushang in {_w.Settlements[q.Settlement].Name}.", _now, 8);
@@ -1349,9 +1463,27 @@ public partial class Main : Node3D
                 case QuestType.Raeumen: goal = f.Populated && _w.BunkerAt(p)?.Id == q.Bunker ? $"noch {f.Alive} Befallene in der Anlage" : "Anlage aufsuchen und räumen"; break;
                 case QuestType.Bergen: goal = _quests.Stage == QuestLog.Carried ? "Auftragsgut zurückholen (Rucksack an der Todesstelle)" : $"{q.Cargo} finden" + (q.AtBuilding && _quests.Spawned && f.Alive > 0 ? $" · {f.Alive} Wächter" : ""); break;
                 case QuestType.Liefern: goal = $"{Inventory.Defs[q.Item].Name} sammeln ({_player.Inv.Count(q.Item)}/{q.Count})"; target = new Vector2(board.Pos.X, board.Pos.Z); break;
-                default: goal = "Strom wiederherstellen"; break;
+                case QuestType.Verteidigen:
+                    goal = me.DistanceTo(q.TargetPos) <= 25f ? $"Stellung halten {_quests.Progress:0}/{q.Hold:0} s" : $"zu {q.Place} (im Umkreis von 25 m bleiben)"; break;
+                case QuestType.Erkunden:
+                {
+                    int k = NextWaypoint(q, me);
+                    int seen = System.Numerics.BitOperations.PopCount((uint)_quests.Visited);
+                    if (k >= 0) { var st = _w.Settlements[q.Waypoints[k]]; target = st.Pos; goal = $"{st.Name} erkunden ({seen}/{q.Waypoints.Length})"; }
+                    else goal = "alles erkundet";
+                    break;
+                }
+                case QuestType.Reparieren:
+                    goal = HasNeeds(q) ? $"{q.Device} reparieren" : $"Teile besorgen: {NeedsText(q)}";
+                    if (q.Count > 0 && _quests.Spawned && f.Alive > 0) goal += $" · {f.Alive} Befallene";
+                    break;
+                case QuestType.Strom: goal = "Strom wiederherstellen"; break;
+                default: goal = "Auftrag erledigen"; break;
             }
+            if (q.Combo && _quests.Stage == QuestLog.Running) goal = (q.Bunker >= 0 && _iw.Powered.Contains(q.Bunker) ? "Sicherheitstür öffnen, " : "Strom herstellen, dann ") + goal;
         }
+        var tl = TimeLeft(q);
+        if (tl != null && _quests.Stage != QuestLog.Ready) goal += $" · noch {tl}";
         string dir = QuestGen.Direction(me, target, out float dist);
         string where = vague ? (dist < 120 ? "Suchgebiet erreicht" : $"Suchgebiet etwa {MathF.Round(dist / 50) * 50:0} m {dir}") : dist < 15 ? "hier" : $"{dist:0} m {dir}";
         _hud.SetQuest($"Auftrag (Stufe {q.Tier}): {q.Title} · {goal} · {where}");
@@ -1388,7 +1520,7 @@ public partial class Main : Node3D
             var open = offers.Where(_quests.IsOpen).ToList();
             var sb = new System.Text.StringBuilder();
             if (open.Count == 0) sb.Append("Am Aushang hängen nur noch abgehakte Zettel.");
-            foreach (var q in open.OrderBy(q => q.Tier)) sb.Append($"Stufe {q.Tier}/6 ({QuestGen.TierNames[q.Tier]}) · {q.Title} · {q.Giver}:\n{q.Text}\n\n");
+            foreach (var q in open.OrderBy(q => q.Tier)) sb.Append($"Stufe {q.Tier}/6 ({QuestGen.TierNames[q.Tier]}) · {q.Title} · {q.Giver}" + (q.TimeLimit > 0 ? $" · EILIG: {TimeLeft(q)} Zeit" : "") + $":\n{q.Text}\n\n");
             if (active != null)
                 sb.Append($"Du hast schon einen Auftrag von {active.Giver} in {_w.Settlements[active.Settlement].Name}. Erst erledigen oder dort aufgeben.");
             else
@@ -1414,6 +1546,7 @@ public partial class Main : Node3D
     private void AcceptQuest(QuestDef q)
     {
         _quests.Accept(q, _clock.TotalHours);
+        _questWave = 0;
         CloseDialog();
         _hud.Message($"Auftrag angenommen: {q.Title}.", _now, 5);
         UpdateQuest(_player.GlobalPosition);

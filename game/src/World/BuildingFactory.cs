@@ -44,6 +44,12 @@ public static class BuildingFactory
             var cg = iw.Create(st.Root, IKind.Cargo, QuestGen.CargoInBuilding(s.Buildings[q.TargetBuilding]), 0.4f, Vector3.Zero, new Vector3(0.55f, 0.32f, 0.38f), Structure.Steel, q.Cargo);
             cg.Tag = q.Id; cg.HideWhenOpen = true;
         }
+        // Defekte Geräte für Reparaturaufträge (Kapitel 09)
+        foreach (var q in w.Quests.Where(q => q.Type == QuestType.Reparieren && q.TargetSettlement == si))
+        {
+            var dv = iw.Create(st.Root, IKind.Device, q.DevicePos, q.DeviceYaw, Vector3.Zero, new Vector3(0.9f, 1.0f, 0.6f), Structure.Steel, q.Device);
+            dv.Tag = q.Id;
+        }
         return st;
     }
 
