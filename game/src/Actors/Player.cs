@@ -1,0 +1,368 @@
+using System;
+using Godot;
+using LordSurvival.Core;
+
+namespace LordSurvival.Actors;
+
+/// <summary>
+/// Spielfigur in der Egoansicht (Kapitel 02, 02a): Gehen, Sprinten, Ducken, Springen,
+/// Überwinden niedriger Hindernisse, Kantengriff mit Hochziehen, Rutschen, Abrollen, Fallschaden.
+/// Traglast, Ausdauer und Verletzungen begrenzen die Bewegung.
+/// </summary>
+public partial class Player : CharacterBody3D
+{
+    public const float StandHeight = 1.8f, CrouchHeight = 1.15f, Radius = 0.32f;
+    public float MouseSensitivity = 0.0022f;
+    public bool AutoGrab = true;
+
+    public Camera3D Cam;
+    public SpotLight3D Lamp;
+    public readonly Survival Surv = new();
+    public readonly Inventory Inv = new();
+    public ZombieSim Sim;
+    public Action<string> Message;
+    public Action<float, float> OnNoise;  // Radius, Dauer
+    public Action OnHit;
+
+    private CollisionShape3D _shape;
+    private CapsuleShape3D _capsule;
+    private float _pitch;
+    private bool _crouch, _sprinting;
+    private float _slideT; private Vector3 _slideDir;
+    private float _rollWindow;
+    private bool _wasOnFloor = true; private float _prevVy;
+    private float _attackCd;
+    private float _noiseBoost, _noiseBoostT;
+    private float _bob;
+
+    private bool _climbing; private float _climbT, _climbDur; private Vector3 _climbFrom, _climbTo;
+
+    public bool Crouching => _crouch;
+    public bool Sprinting => _sprinting;
+    public bool Climbing => _climbing;
+    public float Yaw => Rotation.Y;
+    public float Pitch => _pitch;
+    public bool Frozen;
+
+    public override void _Ready()
+    {
+        _capsule = new CapsuleShape3D { Radius = Radius, Height = StandHeight };
+        _shape = new CollisionShape3D { Shape = _capsule, Position = new Vector3(0, StandHeight / 2, 0) };
+        AddChild(_shape);
+        Cam = new Camera3D { Position = new Vector3(0, 1.66f, 0), Fov = 80f, Near = 0.05f, Far = 4000f, Current = true };
+        AddChild(Cam);
+        Lamp = new SpotLight3D { LightEnergy = 0f, SpotRange = 40f, SpotAngle = 26f, SpotAttenuation = 1.2f, ShadowEnabled = true, LightColor = new Color(1f, 0.93f, 0.82f) };
+        Lamp.Position = new Vector3(0.18f, -0.15f, 0f);
+        Lamp.Visible = false;
+        Cam.AddChild(Lamp);
+        FloorMaxAngle = Mathf.DegToRad(50);
+        FloorSnapLength = 0.4f;
+        Inv.Add("rohr", 1);
+        Inv.Add("konserve", 2);
+        Inv.Add("wasser", 2);
+        Inv.Add("verband", 1);
+    }
+
+    public void SetLook(float yaw, float pitch)
+    {
+        Rotation = new Vector3(0, yaw, 0);
+        _pitch = Math.Clamp(pitch, -1.5f, 1.5f);
+        Cam.Rotation = new Vector3(_pitch, 0, 0);
+    }
+
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (Frozen) return;
+        if (e is InputEventMouseMotion mm && Input.MouseMode == Input.MouseModeEnum.Captured)
+            SetLook(Rotation.Y - mm.Relative.X * MouseSensitivity, _pitch - mm.Relative.Y * MouseSensitivity);
+    }
+
+    public float NoiseRadius
+    {
+        get
+        {
+            float n = 0;
+            var hv = new Vector2(Velocity.X, Velocity.Z).Length();
+            if (hv > 0.5f) n = _crouch ? 3.5f : _sprinting ? 28f : 11f;
+            if (_noiseBoostT > 0) n = MathF.Max(n, _noiseBoost);
+            return n;
+        }
+    }
+
+    public float SightRadius(float daylight)
+    {
+        float s = 16f + 34f * daylight;
+        if (Lamp.LightEnergy > 0 && daylight < 0.5f) s += 22f;
+        if (_crouch) s *= 0.6f;
+        return s;
+    }
+
+    public void Noise(float radius, float seconds) { _noiseBoost = radius; _noiseBoostT = seconds; OnNoise?.Invoke(radius, seconds); }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        float dt = (float)delta;
+        if (_noiseBoostT > 0) _noiseBoostT -= dt;
+        if (_attackCd > 0) _attackCd -= dt;
+        if (_rollWindow > 0) _rollWindow -= dt;
+        if (Surv.Dead) _climbing = false;
+        if (Frozen || Surv.Dead) { Velocity = new Vector3(0, Velocity.Y - 20f * dt, 0); MoveAndSlide(); KeepInWorld(); return; }
+
+        if (_climbing) { ClimbStep(dt); return; }
+
+        var input = Input.GetVector("links", "rechts", "vor", "zurueck");
+        var basis = GlobalTransform.Basis;
+        var wish = (basis.X * input.X + basis.Z * input.Y);
+        wish.Y = 0;
+        if (wish.LengthSquared() > 1) wish = wish.Normalized();
+
+        bool crouchKey = Input.IsActionPressed("ducken");
+        if (Input.IsActionJustPressed("ducken")) _rollWindow = 0.35f;
+        bool onFloor = IsOnFloor();
+        float enc = Inv.Encumbrance;
+
+        _sprinting = Input.IsActionPressed("sprinten") && input.Y < -0.3f && onFloor && !crouchKey && Surv.Stamina > 1f && enc < 1f;
+        if (!onFloor) _sprinting = _sprinting && Input.IsActionPressed("sprinten");
+
+        // Rutschen aus dem Sprint
+        if (crouchKey && Input.IsActionJustPressed("ducken") && onFloor && new Vector2(Velocity.X, Velocity.Z).Length() > 5.5f && _slideT <= 0)
+        {
+            _slideT = 0.85f; _slideDir = new Vector3(Velocity.X, 0, Velocity.Z).Normalized();
+            Noise(9f, 0.6f);
+        }
+        SetCrouch(crouchKey || _slideT > 0);
+
+        float speed = _crouch ? 2.2f : _sprinting ? 7.2f : 4.4f;
+        speed *= 1f - 0.55f * enc;
+        if (Surv.Has(EffectType.Sprain)) speed *= 0.8f;
+        if (Surv.Has(EffectType.Fracture)) { speed *= 0.55f; _sprinting = false; }
+
+        var vel = Velocity;
+        var hvel = new Vector3(vel.X, 0, vel.Z);
+        if (_slideT > 0)
+        {
+            _slideT -= dt;
+            float s = Mathf.Lerp(3f, 9f, Math.Clamp(_slideT / 0.85f, 0, 1));
+            hvel = _slideDir * s;
+        }
+        else
+        {
+            float accel = onFloor ? 14f : 2.5f;
+            hvel = hvel.Lerp(wish * speed, Math.Clamp(accel * dt, 0, 1));
+        }
+
+        vel.Y -= 20f * dt;
+        if (Input.IsActionJustPressed("springen"))
+        {
+            if (TryLedge(onFloor ? 1.3f : 2.35f)) return;
+            if (onFloor && Surv.UseStamina(6f)) { vel.Y = 5.4f * (1f - 0.25f * enc); Noise(6f, 0.3f); }
+        }
+        else if (!onFloor && AutoGrab && input.Y < -0.3f && vel.Y < 1.5f && (Input.IsActionPressed("springen") || vel.Y > -6f))
+        {
+            if (TryLedge(2.35f)) return;
+        }
+        else if (onFloor && _sprinting && AutoGrab)
+        {
+            if (TryLedge(1.15f, vaultOnly: true)) return;
+        }
+
+        vel.X = hvel.X; vel.Z = hvel.Z;
+        _prevVy = vel.Y;
+        Velocity = vel;
+        MoveAndSlide();
+
+        bool nowFloor = IsOnFloor();
+        if (nowFloor && !_wasOnFloor) Land(-_prevVy);
+        _wasOnFloor = nowFloor;
+
+        // Kopfbewegung dezent
+        float hv = new Vector2(Velocity.X, Velocity.Z).Length();
+        _bob += hv * dt * 1.6f;
+        float camH = _slideT > 0 ? 0.85f : _crouch ? 1.05f : 1.66f;
+        var cp = Cam.Position;
+        cp.Y = Mathf.Lerp(cp.Y, camH + (nowFloor ? MathF.Sin(_bob * 2f) * 0.025f * Math.Min(1f, hv / 4f) : 0), Math.Clamp(dt * 12f, 0, 1));
+        Cam.Position = cp;
+
+        KeepInWorld();
+        if (Input.IsActionJustPressed("angriff") && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
+    }
+
+    private void SetCrouch(bool c)
+    {
+        if (c == _crouch) return;
+        if (!c)
+        {
+            // nur aufstehen, wenn über dem Kopf Platz ist
+            var q = new PhysicsShapeQueryParameters3D
+            {
+                Shape = new CapsuleShape3D { Radius = Radius * 0.9f, Height = StandHeight },
+                Transform = new Transform3D(Basis.Identity, GlobalPosition + new Vector3(0, StandHeight / 2 + 0.05f, 0)),
+                Exclude = new Godot.Collections.Array<Rid> { GetRid() },
+            };
+            if (GetWorld3D().DirectSpaceState.IntersectShape(q, 1).Count > 0) return;
+        }
+        _crouch = c;
+        float h = c ? CrouchHeight : StandHeight;
+        _capsule.Height = h;
+        _shape.Position = new Vector3(0, h / 2, 0);
+    }
+
+    private void Land(float impact)
+    {
+        if (impact < 6f) return;
+        Noise(Math.Clamp(impact * 1.5f, 6f, 22f), 0.5f);
+        if (impact < 9.5f) return;
+        float dmg = (impact - 9.5f) * 9f;
+        bool rolled = _rollWindow > 0 && new Vector2(Velocity.X, Velocity.Z).Length() > 1.5f;
+        if (rolled) { dmg *= 0.35f; Message?.Invoke("Abgerollt. Der Sturz war abgefangen."); _slideT = 0.4f; _slideDir = -GlobalTransform.Basis.Z; }
+        Surv.Damage(dmg);
+        OnHit?.Invoke();
+        if (!rolled && impact > 14f) { Surv.Add(EffectType.Fracture, -1, "Sturz aus großer Höhe", 1); Message?.Invoke("Bruch: Bein gebrochen. Eine Schiene hilft."); }
+        else if (!rolled && impact > 11f) { Surv.Add(EffectType.Sprain, 180, "harte Landung", 1); Message?.Invoke("Verstauchung durch die harte Landung."); }
+    }
+
+    /// <summary>Kantengriff oder Überwinden: prüft Wand, Oberkante, Kopffreiheit und Landefläche am aktuellen Bauzustand.</summary>
+    private bool TryLedge(float maxRel, bool vaultOnly = false)
+    {
+        var space = GetWorld3D().DirectSpaceState;
+        var fwd = -GlobalTransform.Basis.Z; fwd.Y = 0; fwd = fwd.Normalized();
+        var feet = GlobalPosition;
+        var ex = new Godot.Collections.Array<Rid> { GetRid() };
+        Godot.Collections.Dictionary hit = null;
+        foreach (float hgt in new[] { 0.45f, 1.0f, 1.6f })
+        {
+            var q = PhysicsRayQueryParameters3D.Create(feet + Vector3.Up * hgt, feet + Vector3.Up * hgt + fwd * 0.85f);
+            q.Exclude = ex;
+            var r = space.IntersectRay(q);
+            if (r.Count > 0) { hit = r; break; }
+        }
+        if (hit == null) return false;
+        var hp = (Vector3)hit["position"]; var n = (Vector3)hit["normal"];
+        n.Y = 0;
+        if (n.LengthSquared() < 0.3f) return false;
+        n = n.Normalized();
+        if (n.Dot(-fwd) < 0.45f) return false; // nur frontal greifen
+        var probe = hp - n * 0.4f;
+        var down = PhysicsRayQueryParameters3D.Create(new Vector3(probe.X, feet.Y + maxRel + 0.7f, probe.Z), new Vector3(probe.X, feet.Y + 0.3f, probe.Z));
+        down.Exclude = ex;
+        var top = space.IntersectRay(down);
+        if (top.Count == 0) return false;
+        var tp = (Vector3)top["position"];
+        var tn = (Vector3)top["normal"];
+        if (tn.Y < 0.7f) return false; // keine begehbare Oberkante
+        float rel = tp.Y - feet.Y;
+        if (rel < 0.45f || rel > maxRel) return false;
+        if (vaultOnly && rel > 1.15f) return false;
+        // Kopffreiheit an der Zielposition (geduckt genügt)
+        var target = new Vector3(probe.X, tp.Y + 0.05f, probe.Z) - n * 0.15f;
+        var shapeQ = new PhysicsShapeQueryParameters3D
+        {
+            Shape = new CapsuleShape3D { Radius = Radius * 0.9f, Height = CrouchHeight },
+            Transform = new Transform3D(Basis.Identity, target + new Vector3(0, CrouchHeight / 2 + 0.05f, 0)),
+            Exclude = ex,
+        };
+        if (space.IntersectShape(shapeQ, 1).Count > 0) return false;
+        float cost = rel > 1.3f ? 10f : 4f;
+        if (Surv.Has(EffectType.Fracture) && rel > 1.0f) return false;
+        if (!Surv.UseStamina(cost)) { Message?.Invoke("Zu erschöpft zum Hochziehen."); return false; }
+        _climbing = true; _climbT = 0;
+        _climbDur = (rel > 1.3f ? 0.62f : 0.32f) * (1f + 0.6f * Inv.Encumbrance);
+        _climbFrom = feet; _climbTo = target;
+        Velocity = Vector3.Zero;
+        Noise(rel > 1.3f ? 7f : 5f, 0.4f);
+        return true;
+    }
+
+    private void ClimbStep(float dt)
+    {
+        _climbT += dt;
+        float t = Math.Clamp(_climbT / _climbDur, 0, 1);
+        float up = Math.Clamp(t / 0.65f, 0, 1), fwd = Math.Clamp((t - 0.45f) / 0.55f, 0, 1);
+        up = 1 - (1 - up) * (1 - up);
+        var p = _climbFrom;
+        p.Y = Mathf.Lerp(_climbFrom.Y, _climbTo.Y, up);
+        p.X = Mathf.Lerp(_climbFrom.X, _climbTo.X, fwd);
+        p.Z = Mathf.Lerp(_climbFrom.Z, _climbTo.Z, fwd);
+        GlobalPosition = p;
+        var cp = Cam.Position; cp.Y = Mathf.Lerp(cp.Y, 1.2f, dt * 10f); Cam.Position = cp;
+        if (t >= 1f)
+        {
+            _climbing = false;
+            Velocity = -GlobalTransform.Basis.Z * 1.5f;
+            _wasOnFloor = true;
+            SetCrouch(true);
+        }
+    }
+
+    private void Attack()
+    {
+        if (_attackCd > 0) return;
+        if (!Surv.UseStamina(8f)) { Message?.Invoke("Keine Kraft für einen Schlag."); return; }
+        _attackCd = 0.55f;
+        Noise(14f, 1f);
+        float dmg = Inv.Count("rohr") > 0 ? 34f : 14f;
+        var fwd = -Cam.GlobalTransform.Basis.Z;
+        Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.5f);
+        var cp = Cam.Rotation; Cam.Rotation = new Vector3(cp.X, cp.Y, 0.04f);
+        GetTree().CreateTimer(0.12).Timeout += () => { if (IsInstanceValid(Cam)) Cam.Rotation = new Vector3(Cam.Rotation.X, Cam.Rotation.Y, 0); };
+    }
+
+    public void ToggleLamp()
+    {
+        bool on = Lamp.LightEnergy <= 0;
+        Lamp.LightEnergy = on ? 6f : 0f;
+        Lamp.Visible = on; // ausgeschaltet keine Schattenkosten
+    }
+
+    /// <summary>Setzt Klettern, Rutschen und Geschwindigkeit zurück (Teleport, Tod, Wiedereinstieg).</summary>
+    public void ResetMotion()
+    {
+        _climbing = false; _slideT = 0; _rollWindow = 0;
+        Velocity = Vector3.Zero; _prevVy = 0; _wasOnFloor = true;
+        SetCrouch(false);
+    }
+
+    public float WorldHalf = 1536f;
+    public Func<float, float, float> GroundHeight;
+
+    /// <summary>Weltgrenze und Rettung bei Fall durch den Boden.</summary>
+    private void KeepInWorld()
+    {
+        var p = GlobalPosition;
+        float lim = WorldHalf - 40f;
+        bool moved = false;
+        if (MathF.Abs(p.X) > lim) { p.X = Math.Clamp(p.X, -lim, lim); moved = true; }
+        if (MathF.Abs(p.Z) > lim) { p.Z = Math.Clamp(p.Z, -lim, lim); moved = true; }
+        if (GroundHeight != null)
+        {
+            float g = GroundHeight(p.X, p.Z);
+            if (p.Y < g - 6f) { p.Y = g + 1f; Velocity = Vector3.Zero; moved = true; Message?.Invoke("Rettung: Figur auf die Geländeoberfläche zurückgesetzt."); }
+        }
+        if (moved) GlobalPosition = p;
+    }
+
+    public void Consume(int slot)
+    {
+        switch (slot)
+        {
+            case 1:
+                if (Inv.Take("konserve")) { Surv.Food = MathF.Min(100, Surv.Food + 35); Message?.Invoke("Konserve gegessen. Hunger +35."); }
+                else Message?.Invoke("Keine Konserve dabei.");
+                break;
+            case 2:
+                if (Inv.Take("wasser")) { Surv.Water = MathF.Min(100, Surv.Water + 40); Message?.Invoke("Wasser getrunken. Durst +40."); }
+                else Message?.Invoke("Kein Wasser dabei.");
+                break;
+            case 3:
+                if (!Surv.Has(EffectType.Bleeding)) { Message?.Invoke("Keine Blutung zu behandeln."); break; }
+                if (Inv.Take("verband")) { Surv.Remove(EffectType.Bleeding); Surv.Health = MathF.Min(Surv.HealthMax, Surv.Health + 8); Message?.Invoke("Verband angelegt. Blutung gestoppt."); }
+                else Message?.Invoke("Kein Verband dabei. Stoff findet sich in Häusern.");
+                break;
+            case 4:
+                if (!Surv.Has(EffectType.Fracture) && !Surv.Has(EffectType.Sprain)) { Message?.Invoke("Nichts zu schienen."); break; }
+                if (Inv.Take("schiene")) { Surv.Remove(EffectType.Fracture); Surv.Remove(EffectType.Sprain); Message?.Invoke("Schiene angelegt."); }
+                else Message?.Invoke("Keine Schiene dabei.");
+                break;
+        }
+    }
+}

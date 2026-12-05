@@ -1,0 +1,209 @@
+using System;
+using Godot;
+using LordSurvival.Core;
+
+namespace LordSurvival.Env;
+
+public enum WeatherKind { Klar, Bewoelkt, Regen, Nebel, Gewitter }
+
+/// <summary>
+/// Tageslicht, Himmel, Nebel und Wetter aus derselben Weltuhr (Kapitel 01, 03, 04b).
+/// Der Wetterzustand ist spielrelevant und wird gespeichert; Übergänge laufen weich.
+/// </summary>
+public partial class EnvController : Node3D
+{
+    public WorldEnvironment WorldEnv;
+    public Godot.Environment Env;
+    public DirectionalLight3D Sun;
+    public ProceduralSkyMaterial SkyMat;
+    public GpuParticles3D Rain;
+    public ShaderMaterial TerrainMat;
+
+    public WeatherKind Weather = WeatherKind.Klar;
+    public WeatherKind Target = WeatherKind.Klar;
+    public double NextChangeHours;
+    public float Wetness;              // 0..1, gespeichert
+    public float Cloud, RainAmt, FogAmt; // aktuelle, weich überblendete Werte
+    public float Daylight { get; private set; }
+    public string WarningText;         // Sturmwarnung (Kapitel 03)
+    private Rng _rng;
+    private float _flash, _skyT;
+    public float IndoorFactor;         // 0 draußen, 1 drinnen (Belichtungsanpassung)
+    public float QualityShadowDistance = 140f;
+
+    public void Init(ulong seed, double nowHours, ShaderMaterial terrainMat)
+    {
+        _rng = new Rng(seed ^ 0x5EA7);
+        TerrainMat = terrainMat;
+        NextChangeHours = nowHours + _rng.Range(2, 6);
+
+        SkyMat = new ProceduralSkyMaterial
+        {
+            SkyTopColor = new Color(0.22f, 0.38f, 0.62f), SkyHorizonColor = new Color(0.62f, 0.68f, 0.72f),
+            GroundBottomColor = new Color(0.12f, 0.12f, 0.12f), GroundHorizonColor = new Color(0.45f, 0.47f, 0.48f),
+            SunAngleMax = 30f, SunCurve = 0.12f,
+        };
+        Env = new Godot.Environment
+        {
+            BackgroundMode = Godot.Environment.BGMode.Sky,
+            Sky = new Sky { SkyMaterial = SkyMat, ProcessMode = Sky.ProcessModeEnum.Incremental, RadianceSize = Sky.RadianceSizeEnum.Size256 },
+            AmbientLightSource = Godot.Environment.AmbientSource.Sky,
+            ReflectedLightSource = Godot.Environment.ReflectionSource.Sky,
+            TonemapMode = Godot.Environment.ToneMapper.Aces,
+            TonemapExposure = 1.0f,
+            SsaoEnabled = true, SsaoRadius = 1.2f, SsaoIntensity = 1.6f,
+            SsilEnabled = false,
+            GlowEnabled = true, GlowIntensity = 0.35f, GlowBloom = 0.02f,
+            FogEnabled = true, FogDensity = 0.0006f, FogAerialPerspective = 0.6f, FogSkyAffect = 0.35f,
+            VolumetricFogEnabled = true, VolumetricFogDensity = 0.002f, VolumetricFogLength = 120f, VolumetricFogAnisotropy = 0.6f,
+            VolumetricFogTemporalReprojectionEnabled = true,
+            AdjustmentEnabled = true, AdjustmentSaturation = 0.92f, AdjustmentContrast = 1.04f,
+        };
+        WorldEnv = new WorldEnvironment { Environment = Env };
+        AddChild(WorldEnv);
+
+        Sun = new DirectionalLight3D
+        {
+            ShadowEnabled = true,
+            DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel4Splits,
+            DirectionalShadowMaxDistance = QualityShadowDistance,
+            ShadowBlur = 1.2f,
+            LightAngularDistance = 0.5f,
+        };
+        AddChild(Sun);
+
+        Rain = new GpuParticles3D
+        {
+            Amount = 9000, Lifetime = 1.1f, Emitting = false, LocalCoords = false, VisibilityAabb = new Aabb(new Vector3(-30, -20, -30), new Vector3(60, 40, 60)),
+            ProcessMaterial = new ParticleProcessMaterial
+            {
+                EmissionShape = ParticleProcessMaterial.EmissionShapeEnum.Box, EmissionBoxExtents = new Vector3(28, 1, 28),
+                Direction = new Vector3(0.12f, -1, 0.05f), Spread = 3f, InitialVelocityMin = 16f, InitialVelocityMax = 20f, Gravity = new Vector3(0, -9.8f, 0),
+            },
+            DrawPass1 = new QuadMesh { Size = new Vector2(0.015f, 0.55f), Material = new StandardMaterial3D
+            {
+                AlbedoColor = new Color(0.75f, 0.8f, 0.86f, 0.32f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+                ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, BillboardMode = BaseMaterial3D.BillboardModeEnum.FixedY,
+            } },
+        };
+        AddChild(Rain);
+    }
+
+    private static (float cloud, float rain, float fog) Params(WeatherKind k) => k switch
+    {
+        WeatherKind.Klar => (0.1f, 0f, 0f),
+        WeatherKind.Bewoelkt => (0.75f, 0f, 0.1f),
+        WeatherKind.Regen => (0.9f, 0.8f, 0.25f),
+        WeatherKind.Nebel => (0.6f, 0f, 1f),
+        WeatherKind.Gewitter => (1f, 1f, 0.3f),
+        _ => (0, 0, 0),
+    };
+
+    public static string WeatherName(WeatherKind k) => k switch
+    {
+        WeatherKind.Klar => "Klar", WeatherKind.Bewoelkt => "Bewölkt", WeatherKind.Regen => "Regen",
+        WeatherKind.Nebel => "Nebel", WeatherKind.Gewitter => "Gewitter", _ => k.ToString(),
+    };
+
+    /// <summary>Wetterwechsel über die Weltuhr. Gewitter wird eine Spielstunde vorher gewarnt.</summary>
+    public string UpdateWeather(double nowHours)
+    {
+        string msg = null;
+        if (Target == WeatherKind.Gewitter && Weather != WeatherKind.Gewitter && nowHours >= NextChangeHours - 0.0)
+        {
+            Weather = WeatherKind.Gewitter; WarningText = null; msg = "Das Gewitter ist da. Schutz suchen.";
+            NextChangeHours = nowHours + _rng.Range(1, 3);
+        }
+        else if (nowHours >= NextChangeHours)
+        {
+            double x = _rng.Next();
+            var next = x < 0.38 ? WeatherKind.Klar : x < 0.62 ? WeatherKind.Bewoelkt : x < 0.82 ? WeatherKind.Regen : x < 0.94 ? WeatherKind.Nebel : WeatherKind.Gewitter;
+            if (Weather == WeatherKind.Gewitter) msg = "Entwarnung: Das Gewitter zieht ab.";
+            if (next == WeatherKind.Gewitter)
+            {
+                Target = WeatherKind.Gewitter;
+                NextChangeHours = nowHours + 1.0;
+                WarningText = "Sturmwarnung: Gewitter in etwa einer Spielstunde.";
+                return WarningText;
+            }
+            Target = next; Weather = next;
+            NextChangeHours = nowHours + _rng.Range(2, 7);
+            msg ??= next switch { WeatherKind.Regen => "Es beginnt zu regnen.", WeatherKind.Nebel => "Nebel zieht auf.", _ => null };
+        }
+        return msg;
+    }
+
+    public void Tick(float dt, WorldClock clock, Vector3 camPos, bool indoors)
+    {
+        var (tc, tr, tf) = Params(Weather);
+        float k = Math.Clamp(dt * 0.08f, 0, 1);
+        Cloud = Mathf.Lerp(Cloud, tc, k); RainAmt = Mathf.Lerp(RainAmt, tr, k); FogAmt = Mathf.Lerp(FogAmt, tf, k);
+        Daylight = clock.Daylight;
+
+        // Nässe: Regen durchfeuchtet, Sonne und Wind trocknen (Kapitel 11b)
+        if (RainAmt > 0.2f) Wetness = MathF.Min(1, Wetness + dt * 0.004f * RainAmt * (float)clock.GameMinutesPerRealSecond);
+        else Wetness = MathF.Max(0, Wetness - dt * 0.0012f * (0.3f + Daylight) * (float)clock.GameMinutesPerRealSecond);
+        TerrainMat?.SetShaderParameter("wetness", Wetness);
+
+        // Sonne
+        float elev = clock.SunElevation, az = clock.SunAzimuth;
+        bool moon = elev < -0.02f;
+        float le = moon ? MathF.Max(0.25f, -elev) : MathF.Max(0.02f, elev);
+        float laz = moon ? az + MathF.PI : az;
+        var dir = new Vector3(MathF.Cos(laz) * MathF.Sqrt(1 - le * le), le, 0.35f).Normalized(); // Richtung zur Lichtquelle
+        Sun.LookAtFromPosition(Vector3.Zero, -dir, MathF.Abs(dir.Y) > 0.99f ? Vector3.Forward : Vector3.Up);
+        float day = Daylight;
+        float low = 1f - Math.Clamp(elev / 0.35f, 0, 1);
+        var sunCol = new Color(1f, 0.96f - 0.25f * low, 0.9f - 0.45f * low);
+        if (moon)
+        {
+            Sun.LightColor = new Color(0.55f, 0.62f, 0.8f);
+            Sun.LightEnergy = 0.06f * (1 - Cloud * 0.7f);
+        }
+        else
+        {
+            Sun.LightColor = sunCol;
+            Sun.LightEnergy = (0.25f + 1.55f * day) * (1f - 0.68f * Cloud);
+        }
+        Sun.ShadowOpacity = 1f - 0.6f * Cloud;
+
+        // Himmel: Farben nach Tageszeit und Bewölkung (nur alle 0,5 s, die Radiance-Map wird schrittweise erneuert)
+        var top = new Color(0.20f, 0.36f, 0.62f).Lerp(new Color(0.42f, 0.45f, 0.48f), Cloud);
+        var hor = new Color(0.66f, 0.70f, 0.74f).Lerp(new Color(0.85f, 0.55f, 0.35f), low * day * (1 - Cloud)).Lerp(new Color(0.55f, 0.57f, 0.58f), Cloud * 0.8f);
+        var night = new Color(0.010f, 0.014f, 0.025f);
+        _skyT -= dt;
+        if (_skyT <= 0)
+        {
+            _skyT = 0.5f;
+            SkyMat.SkyTopColor = night.Lerp(top, day);
+            SkyMat.SkyHorizonColor = night.Lerp(hor, day);
+            SkyMat.GroundHorizonColor = night.Lerp(hor.Darkened(0.2f), day);
+            SkyMat.SkyEnergyMultiplier = 0.35f + 0.65f * day;
+        }
+
+        // Nebel mit räumlicher Tiefe (volumetrisch) + Fernnebel
+        Env.FogLightColor = night.Lerp(hor.Darkened(0.05f), day);
+        Env.FogDensity = 0.00035f + 0.0045f * FogAmt + 0.0006f * RainAmt;
+        Env.VolumetricFogDensity = 0.004f + 0.045f * FogAmt + 0.012f * RainAmt;
+        Env.VolumetricFogAlbedo = new Color(0.85f, 0.87f, 0.9f).Lerp(new Color(0.3f, 0.33f, 0.38f), 1 - day);
+        Env.AmbientLightEnergy = 0.08f + 0.9f * day * (1 - 0.3f * Cloud);
+
+        // weiche Belichtungsanpassung beim Betreten von Häusern (Kapitel 04b)
+        IndoorFactor = Mathf.Lerp(IndoorFactor, indoors ? 1f : 0f, Math.Clamp(dt * 1.4f, 0, 1));
+        float baseExp = 0.95f + (1 - day) * 0.55f;
+        Env.TonemapExposure = baseExp * (1f + 0.7f * IndoorFactor);
+
+        // Regen folgt der Kamera, im Inneren nicht sichtbar
+        Rain.Emitting = RainAmt > 0.15f;
+        Rain.AmountRatio = Math.Clamp(RainAmt * (1 - IndoorFactor), 0.01f, 1f);
+        Rain.GlobalPosition = camPos + new Vector3(0, 14, 0);
+
+        // Blitze
+        if (Weather == WeatherKind.Gewitter && _rng.Chance(dt * 0.08)) _flash = 1f;
+        if (_flash > 0)
+        {
+            _flash -= dt * 4f;
+            Env.AmbientLightEnergy += MathF.Max(0, _flash) * 3f;
+        }
+    }
+}

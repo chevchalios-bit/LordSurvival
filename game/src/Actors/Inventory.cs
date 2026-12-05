@@ -1,0 +1,74 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using LordSurvival.Core;
+
+namespace LordSurvival.Actors;
+
+public sealed record ItemDef(string Id, string Name, float Mass, string Use);
+
+/// <summary>Inventar mit Masse je Stapel und Tragfähigkeit (Kapitel 06, UL-Profil: Masse statt Plätze).</summary>
+public sealed class Inventory
+{
+    public static readonly Dictionary<string, ItemDef> Defs = new()
+    {
+        ["konserve"] = new("konserve", "Konserve", 0.45f, "Hunger +35"),
+        ["wasser"] = new("wasser", "Wasserflasche", 0.6f, "Durst +40"),
+        ["brunnenwasser"] = new("brunnenwasser", "Brunnenwasser", 0.6f, "Durst +30, Ruhrgefahr"),
+        ["verband"] = new("verband", "Verband", 0.1f, "stoppt Blutung, +8 Gesundheit"),
+        ["schiene"] = new("schiene", "Schiene", 0.4f, "behandelt Bruch und Verstauchung"),
+        ["stoff"] = new("stoff", "Stoff", 0.2f, "Werkstoff"),
+        ["schrott"] = new("schrott", "Schrott", 1.5f, "Werkstoff"),
+        ["holz"] = new("holz", "Holz", 1.0f, "Werkstoff"),
+        ["rohr"] = new("rohr", "Stahlrohr", 1.6f, "Nahkampfwaffe"),
+    };
+
+    public readonly Dictionary<string, int> Items = new();
+    public float Capacity = 32f;
+
+    public float Mass => Items.Sum(kv => Defs[kv.Key].Mass * kv.Value);
+
+    /// <summary>0 bis 1: wie stark die Last die Bewegung bremst.</summary>
+    public float Encumbrance => Math.Clamp((Mass - Capacity) / (Capacity * 0.5f), 0f, 1f);
+
+    public int Count(string id) => Items.TryGetValue(id, out var n) ? n : 0;
+
+    public void Add(string id, int n)
+    {
+        if (n <= 0) return;
+        Items[id] = Count(id) + n;
+    }
+
+    public bool Take(string id, int n = 1)
+    {
+        if (Count(id) < n) return false;
+        Items[id] -= n;
+        if (Items[id] == 0) Items.Remove(id);
+        return true;
+    }
+
+    public static Dictionary<string, int> RollLoot(ulong seed, string table)
+    {
+        var r = new Rng(seed);
+        var res = new Dictionary<string, int>();
+        (string id, float w, int min, int max)[] entries = table switch
+        {
+            "haus" => new[] { ("konserve", 25f, 1, 2), ("wasser", 22f, 1, 2), ("verband", 10f, 1, 2), ("stoff", 20f, 1, 3), ("schrott", 15f, 1, 2), ("holz", 10f, 1, 3), ("schiene", 3f, 1, 1) },
+            "scheune" => new[] { ("holz", 35f, 2, 5), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 10f, 1, 1), ("wasser", 8f, 1, 1) },
+            "laden" => new[] { ("konserve", 40f, 1, 4), ("wasser", 35f, 1, 3), ("verband", 10f, 1, 2) },
+            _ => new[] { ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1) },
+        };
+        int rolls = r.Int(1, 4);
+        float total = entries.Sum(e => e.w) + 20f; // 20 = nichts
+        for (int k = 0; k < rolls; k++)
+        {
+            float x = r.Range(0, total), acc = 0;
+            foreach (var e in entries)
+            {
+                acc += e.w;
+                if (x < acc) { res[e.id] = (res.TryGetValue(e.id, out var c) ? c : 0) + r.Int(e.min, e.max + 1); break; }
+            }
+        }
+        return res;
+    }
+}

@@ -1,0 +1,685 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Threading.Tasks;
+using Godot;
+using LordSurvival.Core;
+
+namespace LordSurvival.World;
+
+public enum SettlementType { City, Town, Village, Hamlet, Farm, Hut, ForestHouse, RestStop }
+
+public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
+
+public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop }
+
+public sealed class Building
+{
+    public BuildingKind Kind;
+    public Vector2 Center;
+    public Vector2 Size;      // X/Z Grundfläche
+    public float Height;
+    public float BaseY;
+    public int DoorSide;      // 0=Nord(-Z) 1=Ost(+X) 2=Süd(+Z) 3=West(-X)
+    public bool Enterable;    // Häuser mit Innenraum; Stadtblöcke sind massiv
+    public bool Ruined;
+    public Rect2 Footprint => new(Center - Size * 0.5f, Size);
+}
+
+public sealed class Settlement
+{
+    public int Id;
+    public SettlementType Type;
+    public string Name;
+    public Vector2 Pos;
+    public float Radius;
+    public float CoreRadius;   // nur Stadt
+    public float BaseHeight;
+    public readonly List<Building> Buildings = new();
+}
+
+public sealed class Road
+{
+    public readonly List<Vector2> Points = new();
+    public readonly List<float> Heights = new();
+    public float Width = 7f;
+    public bool Overgrown;     // überwucherter Pfad
+}
+
+public sealed class WorldConfig
+{
+    public string Seed = "LORD-16";
+    public int Size = 3072;              // Kantenlänge in Metern
+    public const string GeneratorVersion = "ls-gen-1.0";
+    public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
+}
+
+/// <summary>
+/// Reproduzierbare Weltgenerierung (Kapitel 01, 01a). Läuft ohne Szene und ist damit headless testbar.
+/// Höhenfeld im 2-m-Raster, abgeflachte Siedlungen, Straßen, Gebäudegrundrisse und Zonen.
+/// </summary>
+public sealed class WorldGen
+{
+    public const float Cell = 2f;
+    public readonly WorldConfig Cfg;
+    public readonly float Half;
+    public readonly int N;               // Stützpunkte je Kante
+    public readonly ulong SeedHash;
+
+    private readonly float[] _h;          // Höhen
+    private readonly byte[] _road;        // 0..255 Asphaltanteil
+    private readonly byte[] _dirt;        // 0..255 Erd-/Hofanteil
+    private readonly Noise2 _n1, _n2, _n3, _forest;
+
+    public readonly List<Settlement> Settlements = new();
+    public readonly List<Road> Roads = new();
+    public readonly StringBuilder Log = new();
+    public readonly StaticGrid Obstacles = new(16f);
+
+    public WorldGen(WorldConfig cfg)
+    {
+        Cfg = cfg;
+        Half = cfg.Size * 0.5f;
+        N = (int)(cfg.Size / Cell) + 1;
+        SeedHash = Rng.Hash(cfg.Seed + "|" + WorldConfig.GeneratorVersion + "|" + cfg.Size);
+        _n1 = new Noise2(SeedHash ^ 0x11);
+        _n2 = new Noise2(SeedHash ^ 0x22);
+        _n3 = new Noise2(SeedHash ^ 0x33);
+        _forest = new Noise2(SeedHash ^ 0x44);
+        _h = new float[N * N];
+        _road = new byte[N * N];
+        _dirt = new byte[N * N];
+
+        Log.AppendLine($"Generator {WorldConfig.GeneratorVersion} · Seed \"{cfg.Seed}\" · Größe {cfg.Size} m · Hash {SeedHash:X16}");
+        BuildRawHeights();
+        var rng = new Rng(SeedHash ^ 0xABCDEF);
+        PlaceSettlements(rng);
+        StampSettlements();
+        BuildRoads(rng);
+        StampRoads();
+        foreach (var s in Settlements) BuildBuildings(s, rng);
+        foreach (var s in Settlements)
+            foreach (var b in s.Buildings)
+                Obstacles.Add(b.Footprint, b.BaseY - 2f, b.BaseY + b.Height + 0.4f);
+        WriteSettlementReport();
+    }
+
+    // ---------------------------------------------------------------- Höhenfeld
+
+    private float RawHeight(float x, float z)
+    {
+        float h = _n1.Fbm(x * 0.0011f + 13.1f, z * 0.0011f - 7.7f, 5) * 85f;
+        h += _n2.Fbm(x * 0.0045f, z * 0.0045f, 4) * 14f;
+        float ridge = 1f - MathF.Abs(_n3.Get(x * 0.0016f, z * 0.0016f));
+        h += ridge * ridge * 22f;
+        float edge = MathF.Max(MathF.Abs(x), MathF.Abs(z)) / Half;
+        if (edge > 0.86f) h += (edge - 0.86f) * (edge - 0.86f) * 6500f; // Gebirgsrand als Weltgrenze
+        return h + 40f;
+    }
+
+    private void BuildRawHeights()
+    {
+        Parallel.For(0, N, j =>
+        {
+            float z = -Half + j * Cell;
+            for (int i = 0; i < N; i++) _h[j * N + i] = RawHeight(-Half + i * Cell, z);
+        });
+    }
+
+    public float Height(float x, float z)
+    {
+        float fx = Math.Clamp((x + Half) / Cell, 0, N - 1.001f);
+        float fz = Math.Clamp((z + Half) / Cell, 0, N - 1.001f);
+        int i = (int)fx, j = (int)fz;
+        float u = fx - i, v = fz - j;
+        int k = j * N + i;
+        // gleiche Dreiecksteilung wie das Gelände-Mesh
+        if (u + v <= 1f)
+            return _h[k] + (_h[k + 1] - _h[k]) * u + (_h[k + N] - _h[k]) * v;
+        return _h[k + N + 1] + (_h[k + N] - _h[k + N + 1]) * (1 - u) + (_h[k + 1] - _h[k + N + 1]) * (1 - v);
+    }
+
+    public float HeightAtIndex(int i, int j) => _h[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)];
+    public float RoadMaskAtIndex(int i, int j) => _road[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)] / 255f;
+    public float DirtMaskAtIndex(int i, int j) => _dirt[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)] / 255f;
+
+    public float RoadMask(float x, float z)
+    {
+        int i = (int)MathF.Round((x + Half) / Cell), j = (int)MathF.Round((z + Half) / Cell);
+        return RoadMaskAtIndex(i, j);
+    }
+
+    public float DirtMask(float x, float z)
+    {
+        int i = (int)MathF.Round((x + Half) / Cell), j = (int)MathF.Round((z + Half) / Cell);
+        return DirtMaskAtIndex(i, j);
+    }
+
+    public float Slope(float x, float z)
+    {
+        float dx = Height(x + 2, z) - Height(x - 2, z);
+        float dz = Height(x, z + 2) - Height(x, z - 2);
+        return MathF.Sqrt(dx * dx + dz * dz) / 4f;
+    }
+
+    /// <summary>Waldanteil 0..1: zusammenhängende Wälder mit freien Feldern und Tälern dazwischen.</summary>
+    public float Forest(float x, float z)
+    {
+        float f = _forest.Fbm(x * 0.0022f, z * 0.0022f, 4);
+        return Math.Clamp((f + 0.05f) * 2.6f, 0f, 1f);
+    }
+
+    /// <summary>Fingerabdruck des Höhenfelds für den Seed-Vergleich (Kapitel 01, Probe).</summary>
+    public ulong HeightHash()
+    {
+        ulong h = 1469598103934665603UL;
+        for (int k = 0; k < _h.Length; k += 7)
+        {
+            h ^= (ulong)BitConverter.SingleToInt32Bits(_h[k]);
+            h *= 1099511628211UL;
+        }
+        return h;
+    }
+
+    // ---------------------------------------------------------------- Siedlungen
+
+    private static readonly string[] Pre = { "Kalten", "Linden", "Stein", "Hohen", "Birken", "Eichen", "Mühl", "Roden", "Wald", "Tann", "Aschen", "Grün", "Wolfs", "Hirsch", "Brand", "Erlen", "Fichten", "Moos", "Halden", "Rabens", "Krähen", "Sand", "Heide", "Fels" };
+    private static readonly string[] Suf = { "bach", "au", "rode", "feld", "hausen", "dorf", "berg", "tal", "heim", "brunn", "furt", "grund", "winkel", "stedt" };
+    private readonly HashSet<string> _names = new();
+
+    private string MakeName(Rng r)
+    {
+        for (int t = 0; t < 50; t++)
+        {
+            string n = Pre[r.Int(0, Pre.Length)] + Suf[r.Int(0, Suf.Length)];
+            if (_names.Add(n)) return n;
+        }
+        return "Ort " + _names.Count;
+    }
+
+    private bool Free(Vector2 p, float r, float gap)
+    {
+        if (MathF.Abs(p.X) > Half - 220 - r || MathF.Abs(p.Y) > Half - 220 - r) return false;
+        foreach (var s in Settlements)
+            if (s.Pos.DistanceTo(p) < s.Radius + r + gap) return false;
+        return true;
+    }
+
+    private int TryPlace(Rng r, SettlementType type, int count, float rMin, float rMax, float gap, float spread)
+    {
+        int placed = 0, fails = 0;
+        while (placed < count && fails < 600)
+        {
+            float rad = r.Range(rMin, rMax);
+            var p = new Vector2(r.Range(-spread, spread), r.Range(-spread, spread));
+            if (!Free(p, rad, gap)) { fails++; continue; }
+            // steiles Gelände meiden
+            float sl = MathF.Abs(RawHeight(p.X + rad, p.Y) - RawHeight(p.X - rad, p.Y)) + MathF.Abs(RawHeight(p.X, p.Y + rad) - RawHeight(p.X, p.Y - rad));
+            if (sl > rad * 0.9f) { fails++; continue; }
+            var s = new Settlement { Id = Settlements.Count, Type = type, Pos = p, Radius = rad, Name = MakeName(r) };
+            s.BaseHeight = RawHeight(p.X, p.Y);
+            Settlements.Add(s);
+            placed++;
+        }
+        if (placed < count)
+            Log.AppendLine($"Hinweis: {type} nur {placed} von {count} platziert. Grund: nach 600 Versuchen kein freier, ausreichend flacher Platz mit Mindestabstand {gap} m.");
+        return placed;
+    }
+
+    private void PlaceSettlements(Rng r)
+    {
+        float scale = Cfg.Size / 3072f;
+        float area = scale * scale;
+        // Stadt (Ruinenstadt) im inneren Bereich
+        TryPlace(r, SettlementType.City, Cfg.Size >= 2048 ? 1 : 0, 360 * scale, 400 * scale, 300, Half * 0.45f);
+        foreach (var s in Settlements) if (s.Type == SettlementType.City) { s.CoreRadius = s.Radius * 0.36f; s.Name = "Ruinenstadt " + s.Name; }
+        TryPlace(r, SettlementType.Town, (int)MathF.Round(2 * area), 150, 190, 260, Half - 300);
+        TryPlace(r, SettlementType.Village, (int)MathF.Round(r.Range(4, 7) * area), 70, 115, 200, Half - 260);
+        TryPlace(r, SettlementType.Hamlet, (int)MathF.Round(r.Range(6, 10) * area), 35, 50, 160, Half - 240);
+        TryPlace(r, SettlementType.Farm, (int)MathF.Round(r.Range(8, 13) * area), 26, 34, 140, Half - 230);
+        TryPlace(r, SettlementType.Hut, (int)MathF.Round(r.Range(3, 6) * area), 12, 14, 160, Half - 230);
+        TryPlace(r, SettlementType.ForestHouse, (int)MathF.Round(r.Range(3, 6) * area), 14, 16, 160, Half - 230);
+        TryPlace(r, SettlementType.RestStop, (int)MathF.Round(r.Range(1, 3) * area), 22, 26, 200, Half - 260);
+        foreach (var s in Settlements)
+        {
+            string prefix = s.Type switch
+            {
+                SettlementType.Town => "", SettlementType.Village => "", SettlementType.Hamlet => "Weiler ",
+                SettlementType.Farm => "Hof ", SettlementType.Hut => "Jagdhütte ", SettlementType.ForestHouse => "Waldhaus ",
+                SettlementType.RestStop => "Raststätte ", _ => ""
+            };
+            if (s.Type != SettlementType.City) s.Name = prefix + s.Name;
+        }
+    }
+
+    private static float Smooth(float t) { t = Math.Clamp(t, 0, 1); return t * t * (3 - 2 * t); }
+
+    private void StampSettlements()
+    {
+        foreach (var s in Settlements)
+        {
+            float blend = s.Type == SettlementType.City ? 120f : MathF.Max(30f, s.Radius * 0.6f);
+            float outer = s.Radius + blend;
+            int i0 = Math.Max(0, (int)((s.Pos.X - outer + Half) / Cell)), i1 = Math.Min(N - 1, (int)((s.Pos.X + outer + Half) / Cell) + 1);
+            int j0 = Math.Max(0, (int)((s.Pos.Y - outer + Half) / Cell)), j1 = Math.Min(N - 1, (int)((s.Pos.Y + outer + Half) / Cell) + 1);
+            for (int j = j0; j <= j1; j++)
+                for (int i = i0; i <= i1; i++)
+                {
+                    float x = -Half + i * Cell, z = -Half + j * Cell;
+                    float d = new Vector2(x, z).DistanceTo(s.Pos);
+                    if (d > outer) continue;
+                    float t = d < s.Radius ? 1f : 1f - Smooth((d - s.Radius) / blend);
+                    int k = j * N + i;
+                    _h[k] = _h[k] + (s.BaseHeight - _h[k]) * t;
+                    float dm = s.Type == SettlementType.City ? 0.55f : 0.7f;
+                    if (d < s.Radius) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(255 * dm * (1f - d / s.Radius * 0.5f)));
+                }
+        }
+    }
+
+    // ---------------------------------------------------------------- Straßen
+
+    private void BuildRoads(Rng r)
+    {
+        // Minimaler Spannbaum über Stadt, Kleinstädte, Dörfer und Weiler; Höfe bekommen Zufahrten.
+        var main = Settlements.FindAll(s => s.Type is SettlementType.City or SettlementType.Town or SettlementType.Village or SettlementType.Hamlet or SettlementType.RestStop);
+        if (main.Count == 0) return;
+        var inTree = new List<Settlement> { main[0] };
+        var rest = new List<Settlement>(main); rest.RemoveAt(0);
+        while (rest.Count > 0)
+        {
+            float best = float.MaxValue; Settlement a = null, b = null;
+            foreach (var x in inTree) foreach (var y in rest)
+            {
+                float d = x.Pos.DistanceTo(y.Pos);
+                if (d < best) { best = d; a = x; b = y; }
+            }
+            AddRoad(a, b, r, 7f, false);
+            inTree.Add(b); rest.Remove(b);
+        }
+        // zusätzliche Verbindung für Schleifen
+        if (main.Count > 4)
+            for (int k = 0; k < main.Count / 4; k++)
+            {
+                var a = main[r.Int(0, main.Count)];
+                Settlement b = null; float bd = float.MaxValue;
+                foreach (var y in main)
+                {
+                    float d = a.Pos.DistanceTo(y.Pos);
+                    if (y != a && d > 400 && d < bd) { bd = d; b = y; }
+                }
+                if (b != null && bd < 1300) AddRoad(a, b, r, 6.5f, false);
+            }
+        foreach (var s in Settlements)
+        {
+            if (s.Type is SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse)
+            {
+                // nächster Straßenpunkt
+                Vector2 bestP = Vector2.Zero; float bd = float.MaxValue;
+                foreach (var road in Roads) foreach (var p in road.Points)
+                {
+                    float d = p.DistanceTo(s.Pos);
+                    if (d < bd) { bd = d; bestP = p; }
+                }
+                if (bd == float.MaxValue || bd > 900) continue;
+                bool overgrown = s.Type != SettlementType.Farm && r.Chance(0.6);
+                var road2 = new Road { Width = overgrown ? 2.2f : 4f, Overgrown = overgrown };
+                AddPolyline(road2, bestP, s.Pos, r);
+                Roads.Add(road2);
+            }
+        }
+        Log.AppendLine($"Straßen: {Roads.Count} Abschnitte, davon {Roads.FindAll(x => x.Overgrown).Count} überwucherte Pfade.");
+    }
+
+    private void AddRoad(Settlement a, Settlement b, Rng r, float width, bool overgrown)
+    {
+        var road = new Road { Width = width, Overgrown = overgrown };
+        AddPolyline(road, a.Pos, b.Pos, r);
+        Roads.Add(road);
+    }
+
+    private void AddPolyline(Road road, Vector2 a, Vector2 b, Rng r)
+    {
+        float len = a.DistanceTo(b);
+        int steps = Math.Max(2, (int)(len / 30f));
+        var dir = (b - a).Normalized();
+        var perp = new Vector2(-dir.Y, dir.X);
+        float phase = r.Range(0, 100);
+        for (int k = 0; k <= steps; k++)
+        {
+            float t = k / (float)steps;
+            float env = MathF.Sin(t * MathF.PI);
+            float off = _n2.Get(phase + t * len * 0.004f, 3.3f) * 90f * env;
+            road.Points.Add(a + (b - a) * t + perp * off);
+        }
+        // Höhenprofil glätten (gleitender Mittelwert über das abgeflachte Gelände)
+        var raw = new float[road.Points.Count];
+        for (int k = 0; k < raw.Length; k++) raw[k] = Height(road.Points[k].X, road.Points[k].Y);
+        for (int k = 0; k < raw.Length; k++)
+        {
+            float sum = 0; int c = 0;
+            for (int m = -3; m <= 3; m++)
+            {
+                int q = k + m;
+                if (q < 0 || q >= raw.Length) continue;
+                sum += raw[q]; c++;
+            }
+            road.Heights.Add(k == 0 || k == raw.Length - 1 ? raw[k] : sum / c);
+        }
+    }
+
+    private void StampRoads()
+    {
+        foreach (var road in Roads)
+        {
+            float hw = road.Width * 0.5f;
+            float blend = road.Overgrown ? 4f : 14f;
+            for (int s = 0; s < road.Points.Count - 1; s++)
+            {
+                var a = road.Points[s]; var b = road.Points[s + 1];
+                float ha = road.Heights[s], hb = road.Heights[s + 1];
+                float outer = hw + blend;
+                float minX = MathF.Min(a.X, b.X) - outer, maxX = MathF.Max(a.X, b.X) + outer;
+                float minZ = MathF.Min(a.Y, b.Y) - outer, maxZ = MathF.Max(a.Y, b.Y) + outer;
+                int i0 = Math.Max(0, (int)((minX + Half) / Cell)), i1 = Math.Min(N - 1, (int)((maxX + Half) / Cell) + 1);
+                int j0 = Math.Max(0, (int)((minZ + Half) / Cell)), j1 = Math.Min(N - 1, (int)((maxZ + Half) / Cell) + 1);
+                var ab = b - a; float l2 = ab.LengthSquared();
+                for (int j = j0; j <= j1; j++)
+                    for (int i = i0; i <= i1; i++)
+                    {
+                        var p = new Vector2(-Half + i * Cell, -Half + j * Cell);
+                        float t = l2 > 0 ? Math.Clamp((p - a).Dot(ab) / l2, 0, 1) : 0;
+                        float d = p.DistanceTo(a + ab * t);
+                        if (d > outer) continue;
+                        float target = ha + (hb - ha) * t;
+                        float w = d < hw + 1 ? 1f : 1f - Smooth((d - hw - 1) / (blend - 1));
+                        int k = j * N + i;
+                        if (!road.Overgrown) _h[k] = _h[k] + (target - 0.05f - _h[k]) * w;
+                        else _h[k] = _h[k] + (target - _h[k]) * w * 0.5f;
+                        if (road.Overgrown)
+                        {
+                            if (d < hw) _dirt[k] = (byte)Math.Max((int)_dirt[k], 120);
+                        }
+                        else
+                        {
+                            if (d < hw) _road[k] = 255;
+                            else if (d < hw + 2.5f) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(200 * (1 - (d - hw) / 2.5f)));
+                        }
+                    }
+            }
+        }
+    }
+
+    public float DistanceToRoad(Vector2 p, out Road nearest)
+    {
+        nearest = null; float best = float.MaxValue;
+        foreach (var road in Roads)
+            for (int s = 0; s < road.Points.Count - 1; s++)
+            {
+                var a = road.Points[s]; var ab = road.Points[s + 1] - a;
+                float l2 = ab.LengthSquared();
+                float t = l2 > 0 ? Math.Clamp((p - a).Dot(ab) / l2, 0, 1) : 0;
+                float d = p.DistanceTo(a + ab * t);
+                if (d < best) { best = d; nearest = road; }
+            }
+        return best;
+    }
+
+    // ---------------------------------------------------------------- Gebäude
+
+    private bool Overlaps(Settlement s, Rect2 r, float gap)
+    {
+        var g = r.Grow(gap);
+        foreach (var b in s.Buildings) if (b.Footprint.Intersects(g)) return true;
+        return false;
+    }
+
+    private bool OnRoad(Rect2 r)
+    {
+        var c = r.GetCenter();
+        float dist = DistanceToRoad(c, out var road);
+        float halfDiag = r.Size.Length() * 0.5f;
+        return road != null && !road.Overgrown && dist < halfDiag + road.Width * 0.5f + 1.5f;
+    }
+
+    private Building MakeBuilding(Settlement s, BuildingKind kind, Vector2 c, Vector2 size, float height, Rng r, bool enterable = true)
+    {
+        var b = new Building
+        {
+            Kind = kind, Center = c, Size = size, Height = height, Enterable = enterable,
+            DoorSide = r.Int(0, 4),
+        };
+        // Tür zur nächsten Straße bzw. zum Ortsmittelpunkt ausrichten
+        var toward = (s.Pos - c);
+        if (toward.LengthSquared() > 1)
+            b.DoorSide = MathF.Abs(toward.X) > MathF.Abs(toward.Y) ? (toward.X > 0 ? 1 : 3) : (toward.Y > 0 ? 2 : 0);
+        b.BaseY = Height(c.X, c.Y);
+        return b;
+    }
+
+    private int ScatterHouses(Settlement s, Rng r, int count, float ringMin, float ringMax, BuildingKind[] kinds)
+    {
+        int made = 0, fails = 0;
+        while (made < count && fails < count * 40)
+        {
+            float ang = r.Range(0, MathF.Tau), dist = r.Range(ringMin, ringMax);
+            var c = s.Pos + new Vector2(MathF.Cos(ang), MathF.Sin(ang)) * dist;
+            var kind = kinds[r.Int(0, kinds.Length)];
+            Vector2 size = kind switch
+            {
+                BuildingKind.Church => new Vector2(9, 18),
+                BuildingKind.Barn => new Vector2(r.Range(12, 16), r.Range(9, 12)),
+                BuildingKind.Shed => new Vector2(r.Range(4, 6), r.Range(3.5f, 5)),
+                BuildingKind.Workshop or BuildingKind.FireStation => new Vector2(r.Range(11, 15), r.Range(9, 12)),
+                BuildingKind.Hut => new Vector2(5.5f, 4.5f),
+                _ => new Vector2(r.Range(7.5f, 11.5f), r.Range(7.5f, 11f)),
+            };
+            if (r.Chance(0.5)) size = new Vector2(size.Y, size.X);
+            var rect = new Rect2(c - size * 0.5f, size);
+            if (Overlaps(s, rect, 5f) || OnRoad(rect)) { fails++; continue; }
+            float h = kind switch
+            {
+                BuildingKind.Church => 9f, BuildingKind.Barn => 6.5f, BuildingKind.Shed => 2.8f, BuildingKind.Hut => 2.8f,
+                _ => r.Chance(0.4) ? 6.2f : 3.3f,
+            };
+            s.Buildings.Add(MakeBuilding(s, kind, c, size, h, r));
+            made++;
+        }
+        return made;
+    }
+
+    private void BuildBuildings(Settlement s, Rng r)
+    {
+        var houses = new[] { BuildingKind.House, BuildingKind.House, BuildingKind.House, BuildingKind.Farmhouse };
+        switch (s.Type)
+        {
+            case SettlementType.Village:
+            {
+                int n = Math.Clamp((int)(s.Radius / 115f * r.Range(16, 30)), 7, 30);
+                int special = 0;
+                if (r.Chance(0.7)) special += ScatterHouses(s, r, 1, 0, s.Radius * 0.3f, new[] { BuildingKind.Church });
+                if (r.Chance(0.6)) special += ScatterHouses(s, r, 1, 0, s.Radius * 0.5f, new[] { BuildingKind.Shop });
+                if (r.Chance(0.5)) special += ScatterHouses(s, r, 1, 0, s.Radius * 0.7f, new[] { BuildingKind.Workshop, BuildingKind.FireStation });
+                ScatterHouses(s, r, n - special, 10, s.Radius * 0.92f, houses);
+                break;
+            }
+            case SettlementType.Hamlet:
+                ScatterHouses(s, r, r.Int(2, 7), 6, s.Radius * 0.85f, new[] { BuildingKind.House, BuildingKind.Farmhouse, BuildingKind.Barn });
+                break;
+            case SettlementType.Farm:
+                ScatterHouses(s, r, 1, 0, 6, new[] { BuildingKind.Farmhouse });
+                ScatterHouses(s, r, 1, 10, s.Radius * 0.8f, new[] { BuildingKind.Barn });
+                ScatterHouses(s, r, r.Int(1, 3), 8, s.Radius * 0.9f, new[] { BuildingKind.Shed });
+                break;
+            case SettlementType.Hut:
+                ScatterHouses(s, r, 1, 0, 3, new[] { BuildingKind.Hut });
+                break;
+            case SettlementType.ForestHouse:
+                ScatterHouses(s, r, 1, 0, 3, new[] { BuildingKind.House });
+                ScatterHouses(s, r, 1, 6, 11, new[] { BuildingKind.Shed });
+                break;
+            case SettlementType.RestStop:
+                ScatterHouses(s, r, 1, 0, 6, new[] { BuildingKind.RestStop });
+                break;
+            case SettlementType.Town:
+                GridBuildings(s, r, 34f, 12f, 4f, 9f, false);
+                break;
+            case SettlementType.City:
+                GridBuildings(s, r, 46f, 14f, 8f, 42f, true);
+                break;
+        }
+    }
+
+    private void GridBuildings(Settlement s, Rng r, float block, float street, float hMin, float hMax, bool city)
+    {
+        float pitch = block + street;
+        int cells = (int)(s.Radius / pitch);
+        for (int gx = -cells; gx <= cells; gx++)
+            for (int gz = -cells; gz <= cells; gz++)
+            {
+                var bc = s.Pos + new Vector2(gx * pitch, gz * pitch);
+                float d = bc.DistanceTo(s.Pos);
+                if (d > s.Radius - block * 0.6f) continue;
+                if (r.Chance(city ? 0.06 : 0.15)) continue; // Plätze, Parks, Brachen
+                int lots = r.Int(1, 4);
+                float lotW = block / lots;
+                for (int l = 0; l < lots; l++)
+                {
+                    float w = lotW - r.Range(1.5f, 4f), dd = block - r.Range(2f, 10f);
+                    var c = bc + new Vector2(-block * 0.5f + lotW * (l + 0.5f), r.Range(-2f, 2f));
+                    var size = new Vector2(w, dd);
+                    var rect = new Rect2(c - size * 0.5f, size);
+                    if (OnRoad(rect)) continue;
+                    float centerFactor = city ? 1f - Math.Clamp(d / s.Radius, 0, 1) : 0.5f;
+                    float h = hMin + (hMax - hMin) * (0.25f + 0.75f * centerFactor) * r.Range(0.5f, 1.1f);
+                    bool enter = !city && h < 8f;
+                    var b = MakeBuilding(s, city ? BuildingKind.CityBlock : (enter ? BuildingKind.House : BuildingKind.Shop), c, size, MathF.Round(h / 3.1f) * 3.1f, r, enter);
+                    b.Ruined = city && r.Chance(0.55);
+                    if (!enter) b.Height = MathF.Max(b.Height, 6.2f);
+                    s.Buildings.Add(b);
+                }
+            }
+    }
+
+    // ---------------------------------------------------------------- Zonen
+
+    public ZoneType ZoneAt(float x, float z)
+    {
+        var p = new Vector2(x, z);
+        ZoneType best = ZoneType.Wild;
+        foreach (var s in Settlements)
+        {
+            float d = p.DistanceTo(s.Pos);
+            if (d > s.Radius) continue;
+            ZoneType zt = s.Type switch
+            {
+                SettlementType.City => d < s.CoreRadius ? ZoneType.CityCore : ZoneType.CityResidential,
+                SettlementType.Town => ZoneType.Town,
+                SettlementType.Village or SettlementType.Hamlet => ZoneType.Village,
+                _ => ZoneType.Wild,
+            };
+            if (zt > best) best = zt;
+        }
+        return best;
+    }
+
+    public Settlement SettlementAt(float x, float z, float extra = 0)
+    {
+        var p = new Vector2(x, z);
+        Settlement best = null; float bd = float.MaxValue;
+        foreach (var s in Settlements)
+        {
+            float d = p.DistanceTo(s.Pos);
+            if (d < s.Radius + extra && d < bd) { bd = d; best = s; }
+        }
+        return best;
+    }
+
+    private void WriteSettlementReport()
+    {
+        Log.AppendLine("Siedlungsbericht (Kapitel 01a):");
+        foreach (SettlementType t in Enum.GetValues(typeof(SettlementType)))
+        {
+            var list = Settlements.FindAll(s => s.Type == t);
+            if (list.Count == 0) { Log.AppendLine($"  {t}: 0"); continue; }
+            int b = 0; foreach (var s in list) b += s.Buildings.Count;
+            float minGap = float.MaxValue;
+            foreach (var s in list) foreach (var o in Settlements)
+                if (o != s) minGap = MathF.Min(minGap, s.Pos.DistanceTo(o.Pos) - s.Radius - o.Radius);
+            Log.AppendLine($"  {t}: {list.Count} Orte, {b} Gebäude, kleinster Abstand zum nächsten Ort {minGap:0} m");
+        }
+    }
+}
+
+/// <summary>Raster für statische Hindernisse (Gebäudegrundrisse), damit Zombies ohne Physik-Engine ausweichen.</summary>
+public sealed class StaticGrid
+{
+    public struct Box { public float X0, Z0, X1, Z1, Y0, Y1; public bool On; }
+    private readonly float _cell;
+    private readonly Dictionary<long, List<int>> _cells = new();
+    public readonly List<Box> Boxes = new();
+
+    public StaticGrid(float cell) { _cell = cell; }
+
+    private long Key(int x, int z) => ((long)x << 32) ^ (uint)z;
+
+    public int Add(Rect2 r, float y0, float y1)
+    {
+        int id = Boxes.Count;
+        Boxes.Add(new Box { X0 = r.Position.X, Z0 = r.Position.Y, X1 = r.End.X, Z1 = r.End.Y, Y0 = y0, Y1 = y1, On = true });
+        int x0 = (int)MathF.Floor(r.Position.X / _cell), x1 = (int)MathF.Floor(r.End.X / _cell);
+        int z0 = (int)MathF.Floor(r.Position.Y / _cell), z1 = (int)MathF.Floor(r.End.Y / _cell);
+        for (int x = x0; x <= x1; x++)
+            for (int z = z0; z <= z1; z++)
+            {
+                if (!_cells.TryGetValue(Key(x, z), out var l)) _cells[Key(x, z)] = l = new List<int>();
+                l.Add(id);
+            }
+        return id;
+    }
+
+    /// <summary>Schiebt einen Kreis (Radius r) aus allen Boxen heraus. Gibt true zurück, wenn verschoben wurde.</summary>
+    public bool PushOut(ref float x, ref float z, float r)
+    {
+        int cx = (int)MathF.Floor(x / _cell), cz = (int)MathF.Floor(z / _cell);
+        bool moved = false;
+        for (int gx = cx - 1; gx <= cx + 1; gx++)
+            for (int gz = cz - 1; gz <= cz + 1; gz++)
+            {
+                if (!_cells.TryGetValue(Key(gx, gz), out var l)) continue;
+                foreach (int id in l)
+                {
+                    var b = Boxes[id];
+                    if (!b.On) continue;
+                    float px = Math.Clamp(x, b.X0, b.X1), pz = Math.Clamp(z, b.Z0, b.Z1);
+                    float dx = x - px, dz = z - pz, d2 = dx * dx + dz * dz;
+                    if (d2 >= r * r) continue;
+                    if (d2 > 1e-6f)
+                    {
+                        float d = MathF.Sqrt(d2);
+                        x += dx / d * (r - d); z += dz / d * (r - d);
+                    }
+                    else
+                    {
+                        float l0 = x - b.X0, l1 = b.X1 - x, l2 = z - b.Z0, l3 = b.Z1 - z;
+                        float m = MathF.Min(MathF.Min(l0, l1), MathF.Min(l2, l3));
+                        if (m == l0) x = b.X0 - r; else if (m == l1) x = b.X1 + r; else if (m == l2) z = b.Z0 - r; else z = b.Z1 + r;
+                    }
+                    moved = true;
+                }
+            }
+        return moved;
+    }
+
+    public bool Inside(float x, float z, float margin = 0)
+    {
+        int cx = (int)MathF.Floor(x / _cell), cz = (int)MathF.Floor(z / _cell);
+        if (!_cells.TryGetValue(Key(cx, cz), out var l)) return false;
+        foreach (int id in l)
+        {
+            var b = Boxes[id];
+            if (b.On && x > b.X0 - margin && x < b.X1 + margin && z > b.Z0 - margin && z < b.Z1 + margin) return true;
+        }
+        return false;
+    }
+}

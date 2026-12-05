@@ -1,0 +1,114 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Text;
+
+namespace LordSurvival.Core;
+
+/// <summary>
+/// Bildzeit-Auswertung nach Kapitel 10d: Durchschnitt, langsamstes Einsekundenfenster, 1-%-Low,
+/// 99. und 99,9. Perzentil, längstes Einzelbild, Anteil über 8,33 ms.
+/// </summary>
+public sealed class FrameStats
+{
+    public const double BudgetMs = 1000.0 / 120.0;
+
+    public sealed class Summary
+    {
+        public int Frames;
+        public double Seconds, AvgFps, AvgMs, OnePercentLowFps, P99Ms, P999Ms, MaxMs, SlowestSecondFps;
+        public int OverBudget, SecondsBelow120;
+        public bool Reached => Frames > 0 && P99Ms <= BudgetMs && MaxMs <= BudgetMs;
+
+        public string Verdict => Frames == 0 ? "ungetestet" : (P99Ms <= BudgetMs ? (MaxMs <= BudgetMs ? "erreicht (inkl. Maximum)" : "p99 erreicht, Ausreißer vorhanden") : "unterschritten");
+
+        public string ToText()
+        {
+            var c = CultureInfo.GetCultureInfo("de-DE");
+            return string.Format(c,
+                "Bilder {0} in {1:0.0} s\nØ {2:0.0} FPS ({3:0.00} ms)\n1-%-Low {4:0.0} FPS\np99 {5:0.00} ms · p99,9 {6:0.00} ms\nMax {7:0.00} ms\nÜber 8,33 ms: {8} Bilder\nLangsamste Sekunde {9:0.0} FPS\nSekunden unter 120: {10}\nErgebnis: {11}",
+                Frames, Seconds, AvgFps, AvgMs, OnePercentLowFps, P99Ms, P999Ms, MaxMs, OverBudget, SlowestSecondFps, SecondsBelow120, Verdict);
+        }
+    }
+
+    private readonly double[] _ring;
+    private int _count, _head;
+
+    public FrameStats(int capacity = 1200) { _ring = new double[capacity]; }
+
+    public void Add(double ms)
+    {
+        _ring[_head] = ms;
+        _head = (_head + 1) % _ring.Length;
+        if (_count < _ring.Length) _count++;
+    }
+
+    public double[] Snapshot()
+    {
+        var a = new double[_count];
+        for (int k = 0; k < _count; k++) a[k] = _ring[(_head - _count + k + _ring.Length) % _ring.Length];
+        return a;
+    }
+
+    public Summary Compute() => Compute(Snapshot());
+
+    public static Summary Compute(IReadOnlyList<double> frames)
+    {
+        var s = new Summary { Frames = frames.Count };
+        if (frames.Count == 0) return s;
+        double sum = 0, max = 0;
+        var sorted = new double[frames.Count];
+        for (int k = 0; k < frames.Count; k++)
+        {
+            double f = frames[k];
+            sum += f; max = Math.Max(max, f); sorted[k] = f;
+            if (f > BudgetMs) s.OverBudget++;
+        }
+        Array.Sort(sorted);
+        s.Seconds = sum / 1000.0;
+        s.AvgMs = sum / frames.Count;
+        s.AvgFps = 1000.0 / s.AvgMs;
+        s.MaxMs = max;
+        s.P99Ms = Percentile(sorted, 0.99);
+        s.P999Ms = Percentile(sorted, 0.999);
+        int n1 = Math.Max(1, frames.Count / 100);
+        double worst = 0;
+        for (int k = sorted.Length - n1; k < sorted.Length; k++) worst += sorted[k];
+        s.OnePercentLowFps = 1000.0 / (worst / n1);
+
+        // Einsekundenfenster
+        double acc = 0; int cnt = 0; double slowest = double.MaxValue;
+        foreach (var f in frames)
+        {
+            acc += f; cnt++;
+            if (acc >= 1000.0)
+            {
+                double fps = cnt * 1000.0 / acc;
+                slowest = Math.Min(slowest, fps);
+                if (fps < 120.0) s.SecondsBelow120++;
+                acc = 0; cnt = 0;
+            }
+        }
+        s.SlowestSecondFps = slowest == double.MaxValue ? s.AvgFps : slowest;
+        return s;
+    }
+
+    private static double Percentile(double[] sorted, double p)
+    {
+        if (sorted.Length == 0) return 0;
+        double idx = p * (sorted.Length - 1);
+        int lo = (int)Math.Floor(idx), hi = Math.Min(sorted.Length - 1, lo + 1);
+        return sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+    }
+
+    public static void WriteCsv(string path, IReadOnlyList<double> frames, string header)
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("# " + header.Replace("\n", " | "));
+        sb.AppendLine("bild;ms");
+        for (int k = 0; k < frames.Count; k++) sb.Append(k).Append(';').AppendLine(frames[k].ToString("0.000", CultureInfo.InvariantCulture));
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, sb.ToString());
+    }
+}

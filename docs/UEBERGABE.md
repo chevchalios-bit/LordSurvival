@@ -1,0 +1,39 @@
+# UEBERGABE
+
+**Datum:** 05.12.2026 · **Version:** M1-0.1.0-cp (technischer Checkpoint) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
+
+## Stand
+Meilenstein 1 „Verlassenes Tal“ ist programmiert, kompiliert und ohne Fenster getestet. **Nicht** am Bildschirm gespielt oder gemessen (in der Entwicklungsumgebung gibt es keine Grafikkarte). Grafische Abnahme und 120-FPS-Nachweis sind offen.
+
+Umgesetzt:
+- Welt 3 × 3 km aus Seed: Höhenfeld, Gebirgsrand als Grenze, Ruinenstadt mit Kern, 2 Kleinstädte, 4–7 Dörfer (7–30 Gebäude, Kirche/Laden/Werkstatt/Feuerwehr), Weiler (2–6), Höfe, Jagdhütten, Waldhäuser, Raststätten, Straßennetz und überwucherte Pfade, zusammenhängende Wälder. Generatorprotokoll in `logs/generator_<seed>.txt`.
+- Begehbare Häuser mit Tür, Fensteröffnungen, Satteldach/Flachdach mit Brüstung, Kisten mit Beute, Kletterhilfen (Holzstapel → Anbau → Dach).
+- Spielfigur: Gehen, Sprinten, Ducken, Springen, Kantengriff und Hochziehen bis 2,35 m, Überwinden bis 1,15 m im Sprint, Rutschen, Abrollen, Fallschaden mit Verstauchung/Bruch, Traglast nach Masse.
+- Versorgung: Gesundheit, Ausdauer (aktuell/maximal getrennt), Nahrung, Wasser, Blutung, Verstauchung, Bruch, Erschöpfung, Ruhr – jeweils mit Quelle, Restzeit, Behandlung.
+- Zombies: Ortsdichte je 250 × 250 m nach 10a, Wanderhorden nach 10b (6–24 h, 55/30/12/3 %), Ankündigung über Geräusche, Wahrnehmung über Geräusch und Sicht, Nah-/Mittel-/Fernsimulation, ein Draw Call für alle Zombies.
+- Tag/Nacht, Wetter (klar, bewölkt, Regen, Nebel, Gewitter mit Warnung), volumetrischer Nebel, Nässe auf dem Boden.
+- Leistungsanzeige (F3) und 60-s-Messlauf (F4) mit CSV; Pflichttest-Knopf „600 Zombies“.
+- Autosave alle 5 min, 10 Generationen, Prüfsumme, atomares Schreiben, Rückgriff auf älteren Stand, Abschlussstand beim Beenden. Jede neue Welt bekommt einen eigenen Ordner.
+
+## Letzte erfolgreiche Sicherung
+Quellstand als Git-Commit in der Entwicklungsumgebung und als Dateien in `I:\LordSurvival`. Die 15-Minuten-Sicherung auf deinem PC wird mit `tools\sicherung_einrichten.ps1` aktiviert (noch nicht eingerichtet).
+
+## Tests
+`tests/results/testbericht_M1.md`: **15 bestanden, 0 fehlgeschlagen** (Seeds, Siedlungen über 5 Seeds, 10.000 Horden, Horde 350, Dichte je Zone, Kachelrückkehr, 4 Speicherprüfungen, Bildzeit-Auswertung, Zombie-CPU 1.500 aktiv: p99 0,26 ms je Takt). Rauchtest ohne Fenster: Welt, 600 Physikbilder mit Laufen/Sprinten/Springen, Speichern, Laden – ohne Fehler.
+
+## Rollen-Prüfungen
+- Controller/QS: 20 Befunde. Behoben: Rucksackverlust beim Tod (P0), mehrere Rucksäcke, Horden-Stau nach drei Zügen, Rückgriff-Hinweis, Weltordner/Überschreiben, Ruckeln (Physik jetzt 120 Hz), Angriffe durch Wände, Dächer unerreichbar, Weltgrenze/Fallrettung, Wiedereinstieg, Schürzen, Tod/Menü, Generatorversion, gleichzeitiges Speichern, Wetterwarnung im Stand, Kirchturm vor Tür, UI-Skalierung, Log-Dateiname.
+- Performance-Agent: 12 Vorschläge. Umgesetzt: Himmel inkrementell, Schattenfilter gesenkt, Zombie-Puffer nach Bedarf, enge Zombie-Hülle, Innenraum-Prüfung gedrosselt, Chunk-Anforderung gedrosselt, Upload-Zeitbudget 1 ms, Sichtweite 1.100 m, Bäume bis 480 m, Lampe ohne Schattenkosten, Volumetrik 64/48.
+
+## Offene Fehler / Grenzen von M1
+- Zombies betreten keine Häuser; im Haus ist man vor Angriffen sicher (Vereinfachung bis Voxel/Türen in M2).
+- Wahrnehmung ohne Sichtlinie im Gelände (nur Gebäude schirmen ab).
+- Zombies und Bäume sind Platzhalter aus Grundkörpern, keine Animation. Realismus nach 04a–04c offen.
+- Ferne Zombies über 650 m werden nicht gezeichnet.
+- Gelände-Chunks noch nicht zusammengefasst (Draw-Call-Risiko, Board M1-15), Kollision über ConcavePolygonShape.
+- Kein Klang. Keine Bunker, keine Voxel-Zerstörung, keine Fahrzeuge, kein Handwerk, kein Mehrspieler.
+
+## Nächster konkreter Schritt
+1. Lord: Godot 4.7.2 .NET + .NET 8 SDK installieren, Projekt öffnen, bauen, starten (README.md).
+2. Lord: Pflichttest starten und die 6 Messszenen aus `docs/MESSANLEITUNG.md` mit F4 messen; `messlaeufe.txt` zurückgeben.
+3. Direktor: nach den Messwerten M1-15 (Chunk-Zusammenfassung) oder GPU-Maßnahmen priorisieren, dann M2 Bunker & Zerstörung beginnen.

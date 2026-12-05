@@ -1,0 +1,204 @@
+using System;
+using Godot;
+using LordSurvival.Core;
+
+namespace LordSurvival.World;
+
+/// <summary>
+/// Platzhalter-Kunst aus Code (Kapitel 04a): PBR-Materialien mit Rausch-Details und Normalen.
+/// Wird vom Grafiker durch eigene Modelle und Texturen ersetzt; die Namen bleiben als Schnittstelle.
+/// </summary>
+public static class Art
+{
+    public static ShaderMaterial Terrain;
+    public static StandardMaterial3D Plaster, Brick, Wood, Roof, Concrete, Facade, Glass, Crate, Bark, Needles, Leaves, ZombieSkin;
+
+    public static void Init()
+    {
+        var detail = Noise(0.012f, 5, false, 1);
+        var detailN = Noise(0.03f, 4, true, 2);
+        Terrain = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/terrain.gdshader") };
+        Terrain.SetShaderParameter("detail", detail);
+        Terrain.SetShaderParameter("detail_normal", detailN);
+
+        var fine = Noise(0.05f, 4, false, 3);
+        var fineN = Noise(0.06f, 3, true, 4);
+        Plaster = Tri(new Color(0.62f, 0.58f, 0.52f), fine, fineN, 0.92f, 1f / 3f);
+        Brick = Tri(new Color(0.40f, 0.22f, 0.16f), fine, fineN, 0.9f, 1f / 2f);
+        Wood = Tri(new Color(0.33f, 0.24f, 0.16f), Noise(0.02f, 3, false, 5, 0.12f, 1.8f), Noise(0.03f, 3, true, 6, 0.12f, 1.8f), 0.85f, 1f / 3f);
+        Roof = Tri(new Color(0.22f, 0.12f, 0.09f), fine, fineN, 0.8f, 1f / 2f);
+        Concrete = Tri(new Color(0.48f, 0.47f, 0.45f), fine, fineN, 0.95f, 1f / 4f);
+        Facade = Tri(new Color(1, 1, 1), FacadeTexture(), Noise(0.06f, 3, true, 7), 0.9f, 1f / 6f);
+        Glass = new StandardMaterial3D { AlbedoColor = new Color(0.05f, 0.06f, 0.07f), Roughness = 0.08f, Metallic = 0.3f };
+        Crate = Tri(new Color(0.36f, 0.28f, 0.18f), fine, fineN, 0.85f, 1f);
+        Bark = new StandardMaterial3D { AlbedoColor = new Color(0.20f, 0.15f, 0.11f), Roughness = 0.95f, VertexColorUseAsAlbedo = true };
+        Needles = new StandardMaterial3D { AlbedoColor = new Color(0.07f, 0.13f, 0.07f), Roughness = 0.9f, VertexColorUseAsAlbedo = true };
+        Leaves = new StandardMaterial3D { AlbedoColor = new Color(0.12f, 0.17f, 0.07f), Roughness = 0.88f, VertexColorUseAsAlbedo = true };
+        ZombieSkin = new StandardMaterial3D { Roughness = 0.85f, VertexColorUseAsAlbedo = true };
+    }
+
+    private static StandardMaterial3D Tri(Color c, Texture2D albedo, Texture2D normal, float rough, float scale)
+    {
+        return new StandardMaterial3D
+        {
+            AlbedoColor = c, AlbedoTexture = albedo, NormalEnabled = true, NormalTexture = normal, NormalScale = 0.8f,
+            Roughness = rough, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = new Vector3(scale, scale, scale),
+            TextureFilter = BaseMaterial3D.TextureFilterEnum.LinearWithMipmapsAnisotropic,
+        };
+    }
+
+    public static NoiseTexture2D Noise(float freq, int oct, bool normal, int seed, float fx = 1f, float fy = 1f)
+    {
+        var n = new FastNoiseLite { Frequency = freq, FractalOctaves = oct, Seed = seed, NoiseType = FastNoiseLite.NoiseTypeEnum.SimplexSmooth };
+        if (fx != 1f || fy != 1f) n.Frequency = freq; // Holzmaserung: über Größe gestreckt
+        var t = new NoiseTexture2D { Width = 512, Height = 512, Seamless = true, Noise = n, AsNormalMap = normal, BumpStrength = 6f, GenerateMipmaps = true };
+        if (!normal)
+        {
+            // dunkle Flecken bis helle Bereiche, nie ganz schwarz
+            var g = new Gradient();
+            g.SetColor(0, new Color(0.55f, 0.55f, 0.55f));
+            g.SetColor(1, new Color(1.08f, 1.08f, 1.08f));
+            t.ColorRamp = g;
+        }
+        if (fx != 1f || fy != 1f) { t.Width = (int)(512 * fx); t.Height = (int)(512 / fy); }
+        return t;
+    }
+
+    /// <summary>Fassade: Beton mit Fensterraster (2 × 2 Fenster je Kachel = 3 m Achsmaß), teils zerbrochen.</summary>
+    private static ImageTexture FacadeTexture()
+    {
+        const int S = 256;
+        var img = Image.CreateEmpty(S, S, true, Image.Format.Rgb8);
+        var rng = new Rng(77);
+        var nz = new Noise2(5);
+        for (int y = 0; y < S; y++)
+            for (int x = 0; x < S; x++)
+            {
+                float u = x / (float)S, v = y / (float)S;
+                float k = 0.42f + nz.Fbm(u * 8, v * 8, 4) * 0.18f + (float)rng.Next() * 0.05f;
+                float streak = MathF.Max(0, nz.Get(u * 40, v * 2) - 0.3f);
+                k -= streak * 0.12f;
+                float cx = (u * 2) % 1f, cy = (v * 2) % 1f;
+                var c = new Color(k, k * 0.98f, k * 0.95f);
+                if (cx > 0.2f && cx < 0.8f && cy > 0.25f && cy < 0.72f)
+                {
+                    int wx = (int)(u * 2), wy = (int)(v * 2);
+                    bool broken = (wx + wy * 3) % 3 == 0;
+                    float g = broken ? 0.03f : 0.09f + nz.Get(u * 20, v * 20) * 0.03f;
+                    c = new Color(g, g * 1.05f, g * 1.12f);
+                }
+                else if (cx > 0.17f && cx < 0.83f && cy > 0.22f && cy < 0.75f) c = c.Darkened(0.35f);
+                img.SetPixel(x, y, c);
+            }
+        img.GenerateMipmaps();
+        return ImageTexture.CreateFromImage(img);
+    }
+
+    // ------------------------------------------------------------------ Meshes
+
+    public static Mesh PineMesh()
+    {
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        AddCylinder(st, Vector3.Zero, 0.22f, 0.12f, 7f, 7, new Color(1, 1, 1));
+        var trunk = st.Commit();
+        var st2 = new SurfaceTool();
+        st2.Begin(Mesh.PrimitiveType.Triangles);
+        AddCylinder(st2, new Vector3(0, 2.2f, 0), 2.1f, 0.05f, 4.2f, 9, new Color(1, 1, 1));
+        AddCylinder(st2, new Vector3(0, 4.1f, 0), 1.6f, 0.05f, 3.6f, 9, new Color(0.95f, 1, 0.95f));
+        AddCylinder(st2, new Vector3(0, 5.8f, 0), 1.1f, 0.02f, 3.0f, 8, new Color(1, 1.05f, 1));
+        st2.Commit(trunk);
+        trunk.SurfaceSetMaterial(0, Bark);
+        trunk.SurfaceSetMaterial(1, Needles);
+        return trunk;
+    }
+
+    public static Mesh BroadMesh()
+    {
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        AddCylinder(st, Vector3.Zero, 0.26f, 0.16f, 4.2f, 7, new Color(1, 1, 1));
+        var m = st.Commit();
+        var st2 = new SurfaceTool();
+        st2.Begin(Mesh.PrimitiveType.Triangles);
+        AddBlob(st2, new Vector3(0, 5.2f, 0), new Vector3(2.6f, 2.2f, 2.6f));
+        AddBlob(st2, new Vector3(0.9f, 4.4f, 0.4f), new Vector3(1.6f, 1.4f, 1.6f));
+        AddBlob(st2, new Vector3(-0.8f, 4.6f, -0.6f), new Vector3(1.7f, 1.5f, 1.5f));
+        st2.GenerateNormals();
+        st2.Commit(m);
+        m.SurfaceSetMaterial(0, Bark);
+        m.SurfaceSetMaterial(1, Leaves);
+        return m;
+    }
+
+    /// <summary>Platzhalter-Zombie aus Grundkörpern (Beine, Rumpf, vorgestreckte Arme, Kopf), Füße bei y = 0, Blick +Z.</summary>
+    public static Mesh ZombieMesh()
+    {
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        var pants = new Color(0.55f, 0.55f, 0.58f);
+        var shirt = new Color(1f, 1f, 1f);
+        var skin = new Color(0.55f, 0.58f, 0.48f);
+        AddBox(st, new Vector3(-0.11f, 0.43f, 0), new Vector3(0.17f, 0.86f, 0.2f), pants);
+        AddBox(st, new Vector3(0.11f, 0.43f, 0.03f), new Vector3(0.17f, 0.86f, 0.2f), pants);
+        AddBox(st, new Vector3(0, 1.18f, 0), new Vector3(0.46f, 0.66f, 0.26f), shirt);
+        AddBox(st, new Vector3(-0.3f, 1.36f, 0.28f), new Vector3(0.13f, 0.13f, 0.58f), skin);
+        AddBox(st, new Vector3(0.3f, 1.3f, 0.24f), new Vector3(0.13f, 0.13f, 0.54f), skin);
+        AddBox(st, new Vector3(0, 1.68f, 0.03f), new Vector3(0.23f, 0.27f, 0.25f), skin);
+        var m = st.Commit();
+        m.SurfaceSetMaterial(0, ZombieSkin);
+        return m;
+    }
+
+    public static void AddBox(SurfaceTool st, Vector3 c, Vector3 size, Color col)
+    {
+        var h = size * 0.5f;
+        Vector3[] n = { Vector3.Right, Vector3.Left, Vector3.Up, Vector3.Down, Vector3.Back, Vector3.Forward };
+        foreach (var nn in n)
+        {
+            // zwei Achsen orthogonal zur Normalen
+            Vector3 a = MathF.Abs(nn.Y) > 0.5f ? Vector3.Right : Vector3.Up;
+            Vector3 b = nn.Cross(a);
+            a = b.Cross(nn);
+            Vector3 center = c + nn * h;
+            Vector3 ea = a * h, eb = b * h;
+            Vector3 p0 = center - ea - eb, p1 = center + ea - eb, p2 = center + ea + eb, p3 = center - ea + eb;
+            st.SetColor(col); st.SetNormal(nn);
+            // Uhrzeigersinn von außen gesehen
+            st.AddVertex(p0); st.AddVertex(p2); st.AddVertex(p1);
+            st.AddVertex(p0); st.AddVertex(p3); st.AddVertex(p2);
+        }
+    }
+
+    public static void AddCylinder(SurfaceTool st, Vector3 baseC, float rBottom, float rTop, float h, int sides, Color col)
+    {
+        for (int k = 0; k < sides; k++)
+        {
+            float a0 = k / (float)sides * MathF.Tau, a1 = (k + 1) / (float)sides * MathF.Tau;
+            var d0 = new Vector3(MathF.Cos(a0), 0, MathF.Sin(a0)); var d1 = new Vector3(MathF.Cos(a1), 0, MathF.Sin(a1));
+            var b0 = baseC + d0 * rBottom; var b1 = baseC + d1 * rBottom;
+            var t0 = baseC + d0 * rTop + Vector3.Up * h; var t1 = baseC + d1 * rTop + Vector3.Up * h;
+            float slope = (rBottom - rTop) / h;
+            var n0 = (d0 + Vector3.Up * slope).Normalized(); var n1 = (d1 + Vector3.Up * slope).Normalized();
+            st.SetColor(col);
+            st.SetNormal(n0); st.AddVertex(b0); st.SetNormal(n1); st.AddVertex(b1); st.SetNormal(n0); st.AddVertex(t0);
+            st.SetNormal(n1); st.AddVertex(b1); st.SetNormal(n1); st.AddVertex(t1); st.SetNormal(n0); st.AddVertex(t0);
+        }
+    }
+
+    private static void AddBlob(SurfaceTool st, Vector3 c, Vector3 r)
+    {
+        var sm = new SphereMesh { Radius = 1f, Height = 2f, RadialSegments = 10, Rings = 6 };
+        var arr = sm.GetMeshArrays();
+        var v = (Vector3[])arr[(int)Mesh.ArrayType.Vertex];
+        var idx = (int[])arr[(int)Mesh.ArrayType.Index];
+        var noise = new Noise2((ulong)(c.X * 100 + 3));
+        foreach (int i in idx)
+        {
+            var p = v[i];
+            float bump = 1f + noise.Get(p.X * 2 + 5, p.Z * 2 + p.Y * 3) * 0.22f;
+            st.SetColor(new Color(1, 1, 1));
+            st.AddVertex(c + new Vector3(p.X * r.X, p.Y * r.Y, p.Z * r.Z) * bump);
+        }
+    }
+}

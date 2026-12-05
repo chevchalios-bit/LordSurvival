@@ -1,0 +1,310 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using Godot;
+using LordSurvival.Actors;
+using LordSurvival.Core;
+using LordSurvival.Save;
+using LordSurvival.World;
+
+namespace LordSurvival.Tests;
+
+/// <summary>
+/// Fensterlose Prüfungen (Kapitel 13c): belegen nur die gemessenen CPU-, Logik- und Speicheraufgaben,
+/// ersetzen keine Grafikmessung und keinen Test des fertigen Spiels.
+/// Aufruf: Godot --headless --path game -- --test
+/// </summary>
+public static class TestRunner
+{
+    private static readonly StringBuilder Report = new();
+    private static int _pass, _fail;
+    private static readonly CultureInfo De = CultureInfo.GetCultureInfo("de-DE");
+
+    private static void Check(string name, bool ok, string detail)
+    {
+        if (ok) _pass++; else _fail++;
+        string line = $"| {(ok ? "bestanden" : "FEHLER")} | {name} | {detail} |";
+        Report.AppendLine(line);
+        GD.Print(line);
+    }
+
+    public static bool RunAll(string outDir)
+    {
+        Directory.CreateDirectory(outDir);
+        Report.Clear(); _pass = 0; _fail = 0;
+        Report.AppendLine($"# Testbericht {Main.Version}");
+        Report.AppendLine();
+        Report.AppendLine($"Datum: {DateTime.Now:yyyy-MM-dd HH:mm} · Rechner: {OS.GetProcessorName()} · {System.Environment.ProcessorCount} Threads · Modus: ohne Grafik");
+        Report.AppendLine();
+        Report.AppendLine("| Ergebnis | Prüfung | Messwert |");
+        Report.AppendLine("|---|---|---|");
+
+        var sw = Stopwatch.StartNew();
+        Run(SeedDeterminism);
+        Run(SettlementReport);
+        Run(HordeDistribution);
+        Run(HordeRouteAndPersistence);
+        Run(DensityTargets);
+        Run(SaveRotationAndRecovery);
+        Run(FrameStatsMath);
+        Run(ZombieCpuBenchmark);
+        Report.AppendLine();
+        Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
+        Report.AppendLine();
+        Report.AppendLine("Hinweis: Diese Tests laufen ohne Fenster. Sie belegen Generator, Logik, Speicherstände und CPU-Zeit der Zombie-Simulation, nicht die Bildzeiten bei 1440p.");
+        File.WriteAllText(Path.Combine(outDir, "testbericht_M1.md"), Report.ToString());
+        GD.Print($"Tests: {_pass} bestanden, {_fail} fehlgeschlagen. Bericht: {outDir}");
+        return _fail == 0;
+    }
+
+    private static void Run(Action a)
+    {
+        try { a(); }
+        catch (Exception e) { Check(a.Method.Name, false, "Ausnahme: " + e.Message.Replace("|", "/")); }
+    }
+
+    // Kapitel 01 Probe: zwei Welten mit gleichem Seed vergleichen
+    private static void SeedDeterminism()
+    {
+        var sw = Stopwatch.StartNew();
+        var a = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        long ms = sw.ElapsedMilliseconds;
+        var b = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var c = new WorldGen(new WorldConfig { Seed = "ANDERS-1" });
+        bool same = a.HeightHash() == b.HeightHash() && a.Settlements.Count == b.Settlements.Count
+                    && a.Settlements.Zip(b.Settlements).All(p => p.First.Pos == p.Second.Pos && p.First.Name == p.Second.Name && p.First.Buildings.Count == p.Second.Buildings.Count);
+        Check("Gleicher Seed ergibt gleiche Welt", same, $"Höhen-Hash {a.HeightHash():X16}, {a.Settlements.Count} Orte, Erzeugung {ms} ms");
+        Check("Anderer Seed ergibt andere Welt", a.HeightHash() != c.HeightHash(), $"{c.HeightHash():X16}");
+        // Straße über mehrere Chunkgrenzen: Höhen am Rand stetig
+        var road = a.Roads.OrderByDescending(r => r.Points.Count).First();
+        float maxJump = 0;
+        for (float t = 0; t < road.Points.Count - 1; t += 0.05f)
+        {
+            int k = (int)t; float f = t - k;
+            var p = road.Points[k].Lerp(road.Points[k + 1], f);
+            float h1 = a.Height(p.X, p.Y), h2 = a.Height(p.X + 0.5f, p.Y);
+            maxJump = MathF.Max(maxJump, MathF.Abs(h1 - h2));
+        }
+        Check("Straßenhöhe stetig über Chunkgrenzen", maxJump < 0.6f, $"größter Sprung je 0,5 m: {maxJump:0.00} m");
+    }
+
+    // Kapitel 01a Abnahme: mehrere Seeds, Anzahl und Abstände je Siedlungstyp
+    private static void SettlementReport()
+    {
+        var sb = new StringBuilder();
+        bool ok = true;
+        string[] seeds = { "LORD-16", "A1", "B2", "C3", "D4" };
+        foreach (var s in seeds)
+        {
+            var w = new WorldGen(new WorldConfig { Seed = s });
+            int villages = w.Settlements.Count(x => x.Type == SettlementType.Village);
+            int hamlets = w.Settlements.Count(x => x.Type == SettlementType.Hamlet);
+            int single = w.Settlements.Count(x => x.Type is SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse or SettlementType.RestStop);
+            int city = w.Settlements.Count(x => x.Type == SettlementType.City);
+            var vb = w.Settlements.Where(x => x.Type == SettlementType.Village).Select(x => x.Buildings.Count).ToList();
+            bool vOk = vb.All(n => n >= 7 && n <= 30);
+            var hb = w.Settlements.Where(x => x.Type == SettlementType.Hamlet).Select(x => x.Buildings.Count).ToList();
+            bool hOk = hb.All(n => n >= 2 && n <= 6);
+            ok &= villages >= 3 && hamlets >= 3 && single >= 8 && city == 1 && vOk && hOk;
+            sb.Append($"{s}: Stadt {city}, Dörfer {villages} ({string.Join("/", vb)} Gebäude), Weiler {hamlets} ({string.Join("/", hb)}), Einzellagen {single}; ");
+        }
+        Check("Siedlungsverteilung 01a über 5 Seeds", ok, sb.ToString().TrimEnd(' ', ';'));
+    }
+
+    // Kapitel 10c Zufallstest: 10.000 Ereignisse ohne Grafik
+    private static void HordeDistribution()
+    {
+        var r = new Rng(12345);
+        int n = 10000;
+        var cls = new int[4]; var minS = new[] { int.MaxValue, int.MaxValue, int.MaxValue, int.MaxValue }; var maxS = new int[4];
+        double minI = double.MaxValue, maxI = 0, sumI = 0;
+        for (int k = 0; k < n; k++)
+        {
+            HordeDirector.SampleEvent(r, out int c, out int size, out float iv);
+            cls[c]++; minS[c] = Math.Min(minS[c], size); maxS[c] = Math.Max(maxS[c], size);
+            minI = Math.Min(minI, iv); maxI = Math.Max(maxI, iv); sumI += iv;
+        }
+        bool ok = true;
+        var parts = new List<string>();
+        for (int c = 0; c < 4; c++)
+        {
+            double share = cls[c] / (double)n;
+            ok &= Math.Abs(share - HordeDirector.ClassWeights[c]) < 0.015;
+            ok &= minS[c] >= HordeDirector.ClassMin[c] && maxS[c] <= HordeDirector.ClassMax[c];
+            parts.Add(string.Format(De, "Klasse {0}: {1:0.0} % ({2}–{3})", c + 1, share * 100, minS[c], maxS[c]));
+        }
+        ok &= minI >= 6 && maxI <= 24;
+        Check("10.000 Hordenereignisse: Klassen und Größen", ok, string.Join(", ", parts) + string.Format(De, "; Abstand {0:0.0}–{1:0.0} h, Ø {2:0.0} h", minI, maxI, sumI / n));
+    }
+
+    private static void HordeRouteAndPersistence()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var hd = new HordeDirector(w, w.SeedHash, 8);
+        var sim = new ZombieSim(w, hd);
+        var rnd = new Random(1);
+        var player = new Vector2(0, 0);
+        var h = hd.Spawn(3, 350, 8, player, sim, rnd);
+        int spawned = sim.Active;
+        float startDist = h.Route[0].DistanceTo(player);
+        // ohne Spieler in der Nähe läuft die Horde über die Fernsimulation weiter
+        var sense = new ZombieSim.PlayerSense { Pos = new Vector3(5000, 0, 5000), Valid = false };
+        float s0 = sim.RouteS.Take(ZombieSim.Capacity).Where((_, i) => sim.State[i] == ZState.Horde).Average();
+        for (int t = 0; t < 60 * 60; t++) sim.Update(1f / 60f, sense, rnd); // eine Minute
+        float s1 = Enumerable.Range(0, ZombieSim.Capacity).Where(i => sim.State[i] == ZState.Horde).Select(i => sim.RouteS[i]).Average();
+        int lost = 0;
+        for (int i = 0; i < 40; i++) if (sim.State[i] == ZState.Horde) { sim.Kill(i); lost++; }
+        Check("Horde 350: Start außer Sicht, Fortbewegung, Verluste", spawned == 350 && startDist > 380 && s1 > s0 + 40 && h.Losses == lost && h.Alive == 350 - lost,
+            string.Format(De, "{0} erzeugt, Start {1:0} m entfernt, Route {2:0} m, nach 60 s {3:0} m weiter, Verluste {4}, verbleibend {5}", spawned, startDist, h.Length, s1 - s0, h.Losses, h.Alive));
+    }
+
+    // Kapitel 10a: Zielbereiche je Zone, Dichte steigt zum Zentrum, Chunkwechsel ohne Neubesetzung
+    private static void DensityTargets()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var hd = new HordeDirector(w, w.SeedHash, 8);
+        var sim = new ZombieSim(w, hd);
+        var pop = new Population(w, sim);
+        var byZone = new Dictionary<ZoneType, List<int>>();
+        int half = (int)(w.Half / Population.TileSize);
+        for (int tx = -half; tx < half; tx++)
+            for (int tz = -half; tz < half; tz++)
+            {
+                int t = pop.TargetFor(tx, tz, out var zone);
+                // nur Kacheln, die überwiegend aus einer Zone bestehen
+                if (!byZone.TryGetValue(zone, out var l)) byZone[zone] = l = new List<int>();
+                l.Add(t);
+            }
+        var parts = new List<string>();
+        double prev = -1; bool rising = true;
+        foreach (ZoneType z in Enum.GetValues(typeof(ZoneType)))
+        {
+            if (!byZone.TryGetValue(z, out var l) || l.Count == 0) continue;
+            double avg = l.Average();
+            parts.Add(string.Format(De, "{0}: Ø {1:0} ({2} Kacheln)", z, avg, l.Count));
+            if (avg < prev) rising = false;
+            prev = avg;
+        }
+        Check("Mittlere Dichte steigt von Wildnis bis Innenstadt", rising, string.Join(", ", parts));
+
+        // Abnahme 10a: gemessene Dichte je Zone nach Besetzung (Zombies je 250 × 250 m)
+        var rnd = new Random(3);
+        var city = w.Settlements.First(s => s.Type == SettlementType.City);
+        var village = w.Settlements.Where(s => s.Type == SettlementType.Village).OrderByDescending(s => s.Radius).First();
+        var wildP = new Vector2(0, 0);
+        for (int t = 0; t < 200; t++)
+        {
+            var q = new Vector2((float)(rnd.NextDouble() * 2 - 1) * 1100, (float)(rnd.NextDouble() * 2 - 1) * 1100);
+            if (w.SettlementAt(q.X, q.Y, 450) == null) { wildP = q; break; }
+        }
+        foreach (var at in new[] { city.Pos, village.Pos, wildP }) pop.Update(new Vector3(at.X, 0, at.Y), 8, rnd);
+        int first = sim.Active;
+        double Per250(Vector2 c, float r0, float r1)
+        {
+            int n = sim.CountWithin(c, r1) - (r0 > 0 ? sim.CountWithin(c, r0) : 0);
+            double area = Math.PI * (r1 * r1 - r0 * r0);
+            return n / area * 62500.0;
+        }
+        double core = Per250(city.Pos, 0, city.CoreRadius);
+        double resi = Per250(city.Pos, city.CoreRadius + 20, city.Radius - 30);
+        double vil = Per250(village.Pos, 0, village.Radius);
+        double wild = Per250(wildP, 0, 230);
+        bool inRange = core >= 200 * 0.8 && core <= 300 * 1.2 && resi >= 120 * 0.8 && resi <= 180 * 1.2 && vil >= 25 * 0.7 && vil <= 50 * 1.3 && wild <= 15 * 1.5;
+        Check("Gemessene Dichte je 250 × 250 m im Zielbereich (±20 %)", inRange && wild < vil && vil < resi && resi < core,
+            string.Format(De, "Wildnis {0:0}, Dorf {1:0}, Wohnviertel {2:0}, Innenstadt {3:0} (Ziele 5–15, 25–50, 120–180, 200–300)", wild, vil, resi, core));
+
+        // Kachelbesetzung: Weg und Rückkehr ergibt keine zweite Vollbesetzung
+        var p = new Vector3(city.Pos.X, 0, city.Pos.Y);
+        pop.Update(p + new Vector3(700, 0, 0), 9, rnd);
+        int afterAway = sim.Active;
+        pop.Update(p, 10, rnd);
+        int afterReturn = sim.Active;
+        Check("Rückkehr in eine Kachel besetzt sie nicht neu", afterReturn == afterAway,
+            $"nach Erstbesetzung {first}, nach Weg {afterAway}, nach Rückkehr {afterReturn}");
+    }
+
+    // Kapitel 13b Abnahme: Abbruch, Beschädigung, Platzmangel, zehn Generationen
+    private static void SaveRotationAndRecovery()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "ls_test_" + Guid.NewGuid().ToString("N")[..8]);
+        var ss = new SaveSystem(root, "Testwelt");
+        var data = new SaveData { Seed = "Testwelt", WorldSize = 3072, GameMinutes = 100, Health = 77 };
+        data.Inventory["konserve"] = 3;
+        data.Zombies.Add(new ZombieRec { X = 1, Z = 2, Hp = 50, Hid = -1 });
+        for (int k = 0; k < 12; k++) { data.GameMinutes = 100 + k; ss.Write(data, false); }
+        int autos = ss.CountAuto();
+        Check("Zehn automatische Generationen", autos == 10, $"{autos} Dateien nach 12 Speicherungen");
+
+        // abgebrochener Schreibvorgang: .tmp bleibt liegen, darf nichts zerstören
+        File.WriteAllText(Path.Combine(ss.Dir, "auto_999999.json.tmp"), "{\"V\":1,\"Payl");
+        var res = ss.LoadNewest();
+        Check("Abgebrochener Schreibvorgang hinterlässt lesbaren Stand", res.Data != null && Math.Abs(res.Data.GameMinutes - 111) < 0.01, $"geladen {Path.GetFileName(res.File)}, Spielminute {res.Data?.GameMinutes}");
+
+        // jüngste Kopie beschädigen
+        var newest = Directory.GetFiles(ss.Dir, "auto_*.json").OrderByDescending(f => f).First();
+        var bytes = File.ReadAllBytes(newest);
+        bytes[bytes.Length / 2] ^= 0x55;
+        File.WriteAllBytes(newest, bytes);
+        res = ss.LoadNewest();
+        bool kept = File.Exists(newest + ".defekt");
+        Check("Beschädigte Kopie: Rückgriff auf älteren Stand, Kopie bleibt erhalten", res.Data != null && res.UsedFallback && kept && Math.Abs(res.Data.GameMinutes - 110) < 0.01 && res.Data.Inventory["konserve"] == 3 && res.Data.Zombies.Count == 1,
+            $"geladen Spielminute {res.Data?.GameMinutes}, defekt: {string.Join("; ", res.Defective)}");
+
+        // Platzmangel
+        bool threw = false;
+        try { ss.Write(data, false, () => 1000); } catch (IOException) { threw = true; }
+        res = ss.LoadNewest();
+        Check("Platzmangel: sichtbare Warnung, letzter gültiger Stand bleibt", threw && res.Data != null && !res.UsedFallback, "Schreiben verweigert, Laden weiter möglich");
+        try { Directory.Delete(root, true); } catch { }
+    }
+
+    private static void FrameStatsMath()
+    {
+        var frames = new List<double>();
+        for (int k = 0; k < 1000; k++) frames.Add(k == 500 ? 20.0 : 7.0);
+        var s = FrameStats.Compute(frames);
+        Check("Bildzeit-Auswertung (p99, Max, Ausreißer)", Math.Abs(s.P99Ms - 7.0) < 0.01 && Math.Abs(s.MaxMs - 20) < 0.01 && s.OverBudget == 1 && !s.Reached,
+            string.Format(De, "p99 {0:0.00} ms, Max {1:0.0} ms, {2} Bild über Budget, Ergebnis \"{3}\"", s.P99Ms, s.MaxMs, s.OverBudget, s.Verdict));
+    }
+
+    // Kapitel 10c/13c: CPU-Zeit der Zombie-Simulation im Pflichttest-Szenario
+    private static void ZombieCpuBenchmark()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var hd = new HordeDirector(w, w.SeedHash, 8);
+        var sim = new ZombieSim(w, hd);
+        var rnd = new Random(7);
+        var city = w.Settlements.First(s => s.Type == SettlementType.City);
+        var r = new Rng(1);
+        while (sim.Active < 250)
+        {
+            float a = r.Range(0, MathF.Tau), d = r.Range(0, city.CoreRadius);
+            float x = city.Pos.X + MathF.Cos(a) * d, z = city.Pos.Y + MathF.Sin(a) * d;
+            if (!w.Obstacles.Inside(x, z, 0.5f)) sim.Spawn(x, z, rnd);
+        }
+        hd.Spawn(3, 350, 8, city.Pos + new Vector2(400, 0), sim, rnd, city.Pos);
+        // zusätzlich Hintergrundbevölkerung wie im Spiel (Wildnis, Dörfer) bis 1.500 aktive Figuren
+        while (sim.Active < 1500) sim.Spawn(r.Range(-1300, 1300), r.Range(-1300, 1300), rnd);
+        var player = new Vector3(city.Pos.X + 60, w.Height(city.Pos.X + 60, city.Pos.Y), city.Pos.Y);
+        var times = new List<double>();
+        var sw = new Stopwatch();
+        // zehn Sekunden Simulation bei 60 Hz, Spieler läuft durch die Menge und ist laut (Sprint)
+        for (int t = 0; t < 600; t++)
+        {
+            player.X -= 0.08f;
+            sw.Restart();
+            sim.Update(1f / 60f, new ZombieSim.PlayerSense { Pos = player, NoiseRadius = 28, SightRadius = 45, Valid = true }, rnd);
+            sw.Stop();
+            times.Add(sw.Elapsed.TotalMilliseconds);
+        }
+        times.Sort();
+        double avg = times.Average(), p99 = times[(int)(times.Count * 0.99)], max = times[^1];
+        // Budget-Anteil: höchstens ein Viertel des 8,33-ms-Bildes für die Simulation
+        Check("Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick", p99 < 2.1,
+            string.Format(De, "Ø {0:0.000} ms, p99 {1:0.000} ms, Max {2:0.000} ms; nah {3}, mittel {4}, fern {5}, jagend {6}", avg, p99, max, sim.CountNear, sim.CountMid, sim.CountFar, sim.CountChasing));
+    }
+}

@@ -1,0 +1,123 @@
+using System;
+using System.Collections.Generic;
+
+namespace LordSurvival.Actors;
+
+public enum EffectType { Bleeding, Sprain, Fracture, Exhaustion, Dysentery, WellFed }
+
+public sealed class Effect
+{
+    public EffectType Type;
+    public float Remaining;      // Sekunden Echtzeit, <0 = bis Behandlung
+    public int Stacks = 1;
+    public string Source = "";
+}
+
+/// <summary>Versorgung und Zustände der Spielfigur (Kapitel 02). Aktuelle und maximale Werte getrennt.</summary>
+public sealed class Survival
+{
+    public float Health = 100, HealthMax = 100;
+    public float Stamina = 100, StaminaMaxBase = 100;
+    public float Food = 85, Water = 85;           // 0..100
+    public readonly List<Effect> Effects = new();
+    private float _staminaDelay;
+
+    public float StaminaMax
+    {
+        get
+        {
+            float m = StaminaMaxBase;
+            if (Food < 20) m -= 25;
+            if (Water < 20) m -= 25;
+            if (Has(EffectType.Exhaustion)) m -= 15;
+            return MathF.Max(25, m);
+        }
+    }
+
+    public bool Dead => Health <= 0;
+
+    public bool Has(EffectType t) => Effects.Exists(e => e.Type == t);
+
+    public void Add(EffectType t, float seconds, string source, int maxStacks = 3)
+    {
+        var e = Effects.Find(x => x.Type == t);
+        if (e == null) Effects.Add(new Effect { Type = t, Remaining = seconds, Source = source });
+        else
+        {
+            e.Stacks = Math.Min(maxStacks, e.Stacks + 1);
+            e.Remaining = e.Remaining < 0 || seconds < 0 ? -1 : MathF.Max(e.Remaining, seconds);
+            e.Source = source;
+        }
+    }
+
+    public void Remove(EffectType t) => Effects.RemoveAll(e => e.Type == t);
+
+    public bool UseStamina(float amount)
+    {
+        if (Stamina < amount) return false;
+        Stamina -= amount; _staminaDelay = 0.9f;
+        return true;
+    }
+
+    public void Damage(float amount) => Health = MathF.Max(0, Health - amount);
+
+    /// <param name="sprinting">Sprinten verbraucht Ausdauer und Wasser</param>
+    /// <param name="gameMinutes">vergangene Spielminuten in diesem Schritt</param>
+    public void Tick(float dt, bool sprinting, double gameMinutes)
+    {
+        // Hunger und Durst laufen über die Weltuhr: voll -> leer in ca. 2 bzw. 1,5 Spieltagen
+        float foodRate = 100f / (2.0f * 1440f), waterRate = 100f / (1.5f * 1440f);
+        if (Has(EffectType.Dysentery)) waterRate *= 3f;
+        if (sprinting) waterRate *= 1.6f;
+        Food = MathF.Max(0, Food - foodRate * (float)gameMinutes);
+        Water = MathF.Max(0, Water - waterRate * (float)gameMinutes);
+
+        if (sprinting) { Stamina -= 13f * dt; _staminaDelay = 0.8f; }
+        else if (_staminaDelay > 0) _staminaDelay -= dt;
+        else Stamina += (Has(EffectType.Exhaustion) ? 9f : 17f) * dt;
+        Stamina = Math.Clamp(Stamina, 0, StaminaMax);
+        if (Stamina <= 0.5f && sprinting) Add(EffectType.Exhaustion, 45f, "Überanstrengung", 1);
+
+        if (Food <= 0) Damage(0.25f * dt);
+        if (Water <= 0) Damage(0.45f * dt);
+
+        for (int k = Effects.Count - 1; k >= 0; k--)
+        {
+            var e = Effects[k];
+            switch (e.Type)
+            {
+                case EffectType.Bleeding: Damage(0.6f * e.Stacks * dt); break;
+                case EffectType.Dysentery: Damage(0.05f * dt); break;
+            }
+            if (e.Remaining > 0)
+            {
+                e.Remaining -= dt;
+                if (e.Remaining <= 0) Effects.RemoveAt(k);
+            }
+        }
+
+        bool fed = Food > 50 && Water > 50 && !Has(EffectType.Bleeding);
+        if (fed && Health < HealthMax) Health = MathF.Min(HealthMax, Health + 0.18f * dt);
+    }
+
+    public static string Name(EffectType t) => t switch
+    {
+        EffectType.Bleeding => "Blutung",
+        EffectType.Sprain => "Verstauchung",
+        EffectType.Fracture => "Bruch",
+        EffectType.Exhaustion => "Erschöpfung",
+        EffectType.Dysentery => "Ruhr",
+        EffectType.WellFed => "Satt",
+        _ => t.ToString(),
+    };
+
+    public static string Treatment(EffectType t) => t switch
+    {
+        EffectType.Bleeding => "Verband",
+        EffectType.Sprain => "Ruhe oder Schiene",
+        EffectType.Fracture => "Schiene",
+        EffectType.Exhaustion => "Pause, essen, trinken",
+        EffectType.Dysentery => "abgekochtes Wasser, Zeit",
+        _ => "",
+    };
+}

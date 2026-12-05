@@ -1,0 +1,214 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json;
+
+namespace LordSurvival.Save;
+
+public sealed class ZombieRec
+{
+    public float X, Z, H, Hp, Sp, S, Lat, HX, HZ, Sc;
+    public int St, Hid, Tint;
+    public long Tile;
+}
+
+public sealed class HordeRec
+{
+    public int Id, Cls, Size, Alive, Losses;
+    public float Speed, Width;
+    public double Spawned;
+    public float[] RouteX, RouteZ;
+}
+
+public sealed class BackpackRec { public float X, Y, Z; public Dictionary<string, int> Items = new(); }
+
+public sealed class TileRec { public long Key; public int Target, Alive, Killed, Repop; public double Last; }
+
+public sealed class SaveData
+{
+    public int FormatVersion = SaveSystem.FormatVersion;
+    public string Seed;
+    public int WorldSize;
+    public string Generator;
+    public string Profile = "LordSurvival";
+    public double GameMinutes;
+    public double RealPlaySeconds;
+    public string Weather;
+    public float Wetness;
+    public double NextWeatherHours;
+    public float PX, PY, PZ, Yaw, Pitch;
+    public float Health, Stamina, Food, Water;
+    public List<(int type, float rem, int stacks, string src)> Effects = new();
+    public Dictionary<string, int> Inventory = new();
+    public List<int> LootedContainers = new();
+    public List<ZombieRec> Zombies = new();
+    public List<HordeRec> Hordes = new();
+    public int NextHordeId;
+    public double NextHordeHours;
+    public List<TileRec> Tiles = new();
+    public int Kills;
+    public List<BackpackRec> Backpacks = new();
+    public string WeatherTarget;
+    public string WarningText;
+    public float SpawnX, SpawnZ;
+    public string CreatedUtc;
+}
+
+/// <summary>
+/// Automatische Spielstände (Kapitel 13b): atomar schreiben, prüfen, erst dann gültig.
+/// Zehn Generationen je Welt, manuelle Sicherungen getrennt, defekte Kopien bleiben zur Diagnose erhalten.
+/// </summary>
+public sealed class SaveSystem
+{
+    public const int FormatVersion = 1;
+    public int KeepGenerations = 10;
+    public readonly string Dir;
+
+    private static readonly JsonSerializerOptions Opts = new() { IncludeFields = true, WriteIndented = false };
+
+    private static readonly object WriteLock = new();
+
+    /// <param name="worldFolder">eindeutiger Weltordner (siehe <see cref="NewWorldFolder"/>)</param>
+    public SaveSystem(string root, string worldFolder)
+    {
+        Dir = Path.Combine(root, "saves", Sanitize(worldFolder));
+        Directory.CreateDirectory(Dir);
+    }
+
+    /// <summary>Eindeutiger Ordnername je neu angelegter Welt: lesbarer Seed + Hash des exakten Seeds + Erstellzeit.
+    /// So überschreibt eine neue Welt mit gleichem Seed nie einen alten Stand, auch nicht bei Groß/Klein unter Windows.</summary>
+    public static string NewWorldFolder(string seed) => Sanitize(seed) + "_" + (Core.Rng.Hash(seed) & 0xFFFFFF).ToString("X6") + "_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
+
+    public static string Sanitize(string s)
+    {
+        var sb = new StringBuilder();
+        foreach (char c in s) sb.Append(char.IsLetterOrDigit(c) || c == '-' || c == '_' ? c : '_');
+        return sb.Length == 0 ? "welt" : sb.ToString();
+    }
+
+    public static string Hash(string s) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(s)));
+
+    private sealed class Envelope { public int V; public string Created; public string Sha256; public long Seq; public string Payload; }
+
+    /// <summary>Schreibt einen Stand. Gibt den Dateinamen zurück oder wirft bei Fehlern (z. B. Platzmangel).</summary>
+    public string Write(SaveData data, bool manual, Func<long> freeSpace = null)
+    {
+        lock (WriteLock) return WriteLocked(data, manual, freeSpace);
+    }
+
+    private string WriteLocked(SaveData data, bool manual, Func<long> freeSpace)
+    {
+        data.CreatedUtc = DateTime.UtcNow.ToString("o");
+        string payload = JsonSerializer.Serialize(data, Opts);
+        long seq = NextSeq();
+        var env = new Envelope { V = FormatVersion, Created = data.CreatedUtc, Sha256 = Hash(payload), Seq = seq, Payload = payload };
+        string text = JsonSerializer.Serialize(env, Opts);
+
+        long need = Encoding.UTF8.GetByteCount(text) * 2L + 1024 * 1024;
+        long free = freeSpace?.Invoke() ?? FreeBytes();
+        if (free >= 0 && free < need) throw new IOException($"Zu wenig Speicherplatz: {free / 1024} KB frei, {need / 1024} KB nötig. Letzter gültiger Stand bleibt erhalten.");
+
+        string name = (manual ? "manuell_" : "auto_") + seq.ToString("D6") + ".json";
+        string tmp = Path.Combine(Dir, name + ".tmp");
+        string final = Path.Combine(Dir, name);
+        File.WriteAllText(tmp, text);
+        // erst nach erfolgreicher Prüfung gültig machen
+        if (!Verify(tmp, out _, out string err)) { File.Delete(tmp); throw new IOException("Prüfung des neuen Stands fehlgeschlagen: " + err); }
+        // Virenscanner unter Windows können die Datei kurz sperren: wenige Wiederholungen
+        for (int attempt = 0; ; attempt++)
+        {
+            try { File.Move(tmp, final, true); break; }
+            catch (IOException) when (attempt < 5) { System.Threading.Thread.Sleep(50); }
+        }
+        if (!manual) Prune();
+        return final;
+    }
+
+    private long NextSeq()
+    {
+        long max = 0;
+        foreach (var f in Directory.GetFiles(Dir, "*.json"))
+        {
+            var n = Path.GetFileNameWithoutExtension(f);
+            int u = n.LastIndexOf('_');
+            if (u >= 0 && long.TryParse(n[(u + 1)..], out long s)) max = Math.Max(max, s);
+        }
+        return max + 1;
+    }
+
+    private long FreeBytes()
+    {
+        try { return new DriveInfo(Path.GetPathRoot(Path.GetFullPath(Dir))!).AvailableFreeSpace; }
+        catch { return -1; }
+    }
+
+    private void Prune()
+    {
+        var autos = Directory.GetFiles(Dir, "auto_*.json").OrderByDescending(f => f).ToList();
+        int valid = 0;
+        foreach (var f in autos)
+        {
+            if (valid < KeepGenerations) { valid++; continue; }
+            File.Delete(f);
+        }
+        // abgebrochene Schreibvorgänge aufräumen (nie gültig gewesen)
+        foreach (var t in Directory.GetFiles(Dir, "*.tmp"))
+            if (File.GetLastWriteTimeUtc(t) < DateTime.UtcNow.AddMinutes(-2)) File.Delete(t);
+    }
+
+    public bool Verify(string file, out SaveData data, out string error)
+    {
+        data = null; error = null;
+        try
+        {
+            var env = JsonSerializer.Deserialize<Envelope>(File.ReadAllText(file), Opts);
+            if (env == null || env.Payload == null) { error = "leer oder unvollständig"; return false; }
+            if (env.V > FormatVersion) { error = $"Formatversion {env.V} ist neuer als dieses Spiel ({FormatVersion})"; return false; }
+            if (Hash(env.Payload) != env.Sha256) { error = "Prüfsumme stimmt nicht"; return false; }
+            data = JsonSerializer.Deserialize<SaveData>(env.Payload, Opts);
+            if (data == null || string.IsNullOrEmpty(data.Seed)) { error = "Pflichtfelder fehlen"; return false; }
+            return true;
+        }
+        catch (Exception e) { error = e.Message; return false; }
+    }
+
+    public sealed class LoadResult
+    {
+        public SaveData Data;
+        public string File;
+        public bool UsedFallback;
+        public List<string> Defective = new();
+    }
+
+    /// <summary>Lädt den jüngsten gültigen Stand; defekte Kopien werden umbenannt, nicht gelöscht.</summary>
+    public LoadResult LoadNewest()
+    {
+        var files = Directory.GetFiles(Dir, "*.json")
+            .OrderByDescending(f => SeqOf(f)).ToList();
+        var res = new LoadResult();
+        foreach (var f in files)
+        {
+            if (Verify(f, out var d, out var err))
+            {
+                res.Data = d; res.File = f; res.UsedFallback = res.Defective.Count > 0;
+                return res;
+            }
+            string bad = f + ".defekt";
+            try { File.Move(f, bad, true); } catch { }
+            res.Defective.Add($"{Path.GetFileName(f)}: {err}");
+        }
+        return res;
+    }
+
+    private static long SeqOf(string f)
+    {
+        var n = Path.GetFileNameWithoutExtension(f);
+        int u = n.LastIndexOf('_');
+        return u >= 0 && long.TryParse(n[(u + 1)..], out long s) ? s : 0;
+    }
+
+    public int CountAuto() => Directory.GetFiles(Dir, "auto_*.json").Length;
+}

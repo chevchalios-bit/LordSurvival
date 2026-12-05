@@ -1,0 +1,9 @@
+# Godot / .NET
+game/.godot/
+game/.mono/
+game/bin/
+game/obj/
+*.tmp
+# getrennt abgelegt (Kapitel 13a)
+backups/
+builds/

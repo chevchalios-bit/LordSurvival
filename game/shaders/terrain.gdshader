@@ -1,0 +1,50 @@
+// LordSurvival Gelände (Kapitel 04a/04b): Gras, Erde, Asphalt, Fels und Schnee nach Neigung, Höhe und Masken.
+// Nässe senkt Rauheit und dunkelt offenen Boden ab; Asphalt spiegelt nass stärker.
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D detail : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D detail_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float wetness : hint_range(0.0, 1.0) = 0.0;
+uniform float snow_line = 150.0;
+
+varying vec3 wpos;
+varying vec3 wnrm;
+
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+void fragment() {
+	float n_lo = texture(detail, wpos.xz * 0.013).r;
+	float n_mid = texture(detail, wpos.xz * 0.09 + vec2(0.31, 0.77)).r;
+	float n_hi = texture(detail, wpos.xz * 0.55).r;
+	float slope = 1.0 - clamp(wnrm.y, 0.0, 1.0);
+
+	vec3 grass_a = vec3(0.075, 0.105, 0.035);
+	vec3 grass_b = vec3(0.150, 0.150, 0.060);
+	vec3 grass = mix(grass_a, grass_b, smoothstep(0.3, 0.75, n_lo)) * (0.8 + 0.4 * n_hi);
+	vec3 dirt = vec3(0.150, 0.115, 0.075) * (0.75 + 0.5 * n_mid);
+	vec3 asphalt = vec3(0.045, 0.045, 0.047) * (0.8 + 0.4 * n_hi);
+	vec3 rock = vec3(0.17, 0.16, 0.15) * (0.65 + 0.6 * n_mid);
+	vec3 snow = vec3(0.78, 0.80, 0.84);
+
+	float dirt_m = clamp(COLOR.r + smoothstep(0.62, 0.8, n_mid) * 0.35 * (1.0 - COLOR.g), 0.0, 1.0);
+	vec3 c = mix(grass, dirt, dirt_m);
+	c = mix(c, asphalt, COLOR.g);
+	float rock_m = smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15) * (1.0 - COLOR.g);
+	c = mix(c, rock, rock_m);
+	float snow_m = smoothstep(snow_line - 15.0, snow_line + 10.0, wpos.y + n_lo * 20.0) * (1.0 - smoothstep(0.45, 0.65, slope));
+	c = mix(c, snow, snow_m);
+
+	// Nässe: offene, flache Flächen; in Senken stärker
+	float wet = wetness * (1.0 - smoothstep(0.2, 0.5, slope)) * (1.0 - snow_m);
+	float puddle = wet * smoothstep(0.62, 0.72, n_lo) * (COLOR.g * 0.6 + dirt_m * 0.8);
+	ALBEDO = c * (1.0 - 0.38 * wet);
+	ROUGHNESS = mix(mix(0.93, 0.82, COLOR.g), mix(0.42, 0.18, COLOR.g), wet);
+	ROUGHNESS = mix(ROUGHNESS, 0.05, puddle);
+	SPECULAR = 0.35 + 0.25 * wet;
+	NORMAL_MAP = texture(detail_normal, wpos.xz * 0.35).rgb;
+	NORMAL_MAP_DEPTH = mix(0.9, 0.2, puddle) * (1.0 - snow_m * 0.6);
+}

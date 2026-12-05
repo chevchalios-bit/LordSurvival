@@ -1,0 +1,569 @@
+ENTWICKLUNGSSPEZIFIKATION     /     PC · WINDOWS     /     16
+7 Days to Die
+Grundspiel und Undead Legacy
+Entwickle eine persistente dreidimensionale Survival-Welt. Jede Expedition kostet Zeit, Nahrung und Transportkapazität. Ihre Beute verändert, was die Gruppe herstellen, erforschen und bis zur nächsten Horde fertigstellen kann.
+Realistische Grafik ist verbindlich. Materialien, Licht, Schatten und Wetter müssen auch im Leistungstest zusammen überzeugen. Die Abnahmekriterien stehen in Kapitel 04a und 04b.
+Verbindliche Spielprofile
+Vanilla bildet das Grundspiel separat ab. UL übernimmt unveränderte Regeln und ersetzt abweichende Systeme. Beim Anlegen der Welt das Profil speichern. Ein Wechsel benötigt eine geprüfte Migration. Zusätzliche Mods wie QuickStack gesondert behandeln.
+Referenz und Nachweis
+Zielstand 2.6 b14 mit UL 2.7.24 laut früherer HUD-Anzeige. Die lokale ModInfo meldet 2.7.01. Vor Freigabe Laufzeitprotokoll, geladene Module und effektive Konfiguration abgleichen. Dieses Pflichtenheft beschreibt Sollverhalten. Eine vollständige Übereinstimmung ist offen.
+Die Kapitel beginnen mit der Spielregel und enden mit einer Abnahmeprobe. Der Anhang erschließt lokale Datenquellen. Eigene Karten, Texte, Modelle und Audiodateien verwenden.
+01   Welt, Zeit und Erkundung
+Weltwahl
+Vorgefertigte Karten und reproduzierbare Zufallswelten unterstützen. Seed, Größe, Generatorversion, Höhenfeld, Wasser, Straßen, Städte, Bezirke und Händlerstandorte speichern. Geländeübergänge an Grundstücksgrenzen angleichen.
+Regionen
+Wald, verbrannten Wald, Wüste, Schnee und Ödland mit eigenen Ressourcen, Gefahren, Geräuschen und Beuteprofilen ausstatten. Kartennebel, Höhenangabe, Wegpunkte, Gruppenmarker und Kompass synchronisieren.
+Zeit
+Tageslänge, Tageslicht, Nachtverhalten, Händlerzeiten, Luftabwürfe und Ereignisse aus derselben Weltuhr ableiten. Pause, leeren Server und Zeitsprünge ausdrücklich behandeln.
+Probe
+Zwei Welten mit gleichem Seed vergleichen. Eine Straße über mehrere Chunkgrenzen verfolgen, dort graben und nach Neustart Gelände sowie Kartenwissen vergleichen.
+01a   Dörfer und verstreute Wohnplätze
+
+Verteilung
+Jede ausreichend große Welt enthält neben Städten auch kleine Dörfer, lockere Häusergruppen und isolierte Gebäude. Der Generator reserviert dafür eigene Flächen. Zwischen bebauten Gebieten bleiben zusammenhängende Wälder, Felder, Täler und unbebaute Strecken erhalten.
+Einzellagen
+Abgelegene Wohnhäuser, Jagdhütten, Bauernhöfe, Waldhäuser und verlassene Raststätten platzieren. Schuppen, Brunnen, Scheunen und Zufahrten gehören zum Grundstück. Einzelne Gebäude dürfen nur über einen überwucherten Pfad erreichbar sein.
+Häusergruppen
+Zwei bis sechs Hauptgebäude bilden beispielsweise einen Weiler, eine ehemalige Arbeitersiedlung oder mehrere Höfe an einer Landstraße. Abstände, Ausrichtung, Zustand und Nutzung variieren. Gemeinsame Wege verbinden die Grundstücke.
+Kleine Dörfer
+Als einstellbaren Richtwert sieben bis dreißig Hauptgebäude vorsehen. Straßendörfer, verstreute Bergdörfer und kompakte Ortskerne unterscheiden. Kirche, kleiner Laden, Werkstatt oder Feuerwehr können lokale Orientierungspunkte sein. Kein Dorf benötigt sämtliche Einrichtungen oder einen Händler.
+Spielwert
+Ländliche Orte bieten Vorräte, Werkstoffe, Unterschlupf, Aufträge und seltene Entdeckungen. Die reguläre Zombiedichte bleibt geringer als in Städten. Wanderhorden können auch abgelegene Höfe durchqueren. Ein wertvoller Fund muss außerhalb der Großstadt möglich sein.
+Abnahme
+Mehrere Seeds je Kartengröße prüfen. Anzahl und Abstände je Siedlungstyp ausgeben. Zufahrten, Geländeanbindung und Vielfalt vor Ort kontrollieren. Fehlt auf kleinen Karten Platz für einen Typ, den Grund im Generatorprotokoll nennen.
+01b   Unterirdische Bunker und Geheimzugänge
+
+Entdeckung
+Bunker können unter Einzelhäusern, Höfen, Dörfern, Gewerbegebäuden und weit außerhalb jeder Siedlung liegen. Der oberirdische Eindruck verrät die Größe der Anlage nur selten. Auf der normalen Karte bleiben unentdeckte Eingänge verborgen.
+Zugänge
+Beispiele sind eine Luke unter einem Teppich, ein bewegliches Kellerregal, ein verdeckter Schacht im Schuppen, ein alter Brunnen oder ein zugewachsener Stollen am Hang. Hauptzugang und optionale Nebenwege je Anlage variieren.
+Hinweise
+Abnutzung am Boden, ungewöhnliche Bauformen, alte Pläne, Tagebucheinträge oder ein leises Lüftungsgeräusch können zur Entdeckung führen. Für jeden regulären Zugang mindestens einen wahrnehmbaren Hinweis vorsehen. Auch gewöhnliche Häuser ohne Geheimraum bleiben häufig.
+Erkundung
+Schlüssel, Codes, Schalter, Stromversorgung und mehrteilige Hinweise nach Anlage kombinieren. Erforderliche Gegenstände müssen vor der zugehörigen Sperre erreichbar sein. Freies Graben und alternative Wege durch die zerstörbare Welt bleiben möglich.
+Dauerhaftigkeit
+Entdeckte Zugänge, bewegliche Objekte, Stromzustand, geöffnete Bereiche, Beute und bauliche Veränderungen dauerhaft speichern und im Koop synchronisieren. Bereits ausgelöste Ereignisse dürfen beim Laden nicht doppelt starten.
+01c   Fünf Bunkerstufen
+
+Stufe 1 · Privater Schutzraum
+Ein bis zwei Räume unter einem Wohnhaus. Leicht erkennbarer Hinweis, einfacher Zugang, Wasser und Grundvorräte. Gut für frühe Erkundungen.
+Stufe 2 · Vorratsbunker
+Mehrere Räume unter einem Hof oder einer Werkstatt. Versteckte Luke, kurzer Suchweg, Vorratslager und gelegentlich ein zweiter Ausgang.
+Stufe 3 · Zivilschutzanlage
+Verzweigte Gänge, Schlafräume, Technik und Krankenstation. Hinweise über mehrere Räume verteilen. Einzelne Bereiche benötigen wiederhergestellte Stromversorgung. Mittlere Gegnerdichte.
+Stufe 4 · Forschungsanlage
+Mehrere Ebenen mit Laboren, Archiven und Versorgungstrakten. Zusammenhängende Hinweise, alternative Routen, anspruchsvolle Begegnungen und seltene Forschungsunterlagen für das UL-Profil.
+Stufe 5 · Tiefenkomplex
+Sehr seltene, weitläufige Anlage mit mehreren Sektoren, unterschiedlichen Höhen, optionalen Geheimräumen und besonderen Funden. Auch ein unscheinbares abgelegenes Haus kann den Einstieg bilden.
+Balance und Prüfung
+Diese fünf Stufen sind ein eigener Entwurf für LordSurvival. Häufigkeit, Größe, Entdeckungsaufwand, Gegner und Beute getrennt einstellen. Tiefe Anlagen gegen Gelände, Wasser, Nachbargebäude und Weltgrenzen prüfen. Jede Stufe regulär und über einen selbst gegrabenen Zugang testen. Mehrspieler, Neustart und Chunkwechsel einbeziehen. Räume gestaffelt laden und Bildzeiten beim Betreten messen.
+02   Überleben und Spielfigur
+Bewegung
+Gehen, Sprinten, Ducken, Springen, Klettern, Schwimmen und Fahrzeugwechsel verbinden. Kollision, Fallhöhe, Atemluft, Traglast und Ausdauer beeinflussen die jeweils zulässige Bewegung.
+Versorgung
+Aktuelle und maximal verfügbare Gesundheit und Ausdauer getrennt führen. Hunger, Durst, Verbrauch, Regeneration und zeitlich verteilte Nahrungseffekte anzeigen. Unterschiedliche Wasserquellen und Behälter nach Profil behandeln.
+Zustände
+Blutung, Infektion, Bruch, Verstauchung, Erschöpfung, Krankheit und Umweltbelastung als zeitabhängige Effekte führen. Quelle, Restzeit, Stapelregel, Behandlung und Rückfall ausweisen. UL-spezifische Lungeneffekte separat abgleichen.
+Tod
+Bettplatz, alternativen Wiedereinstieg, Verlustregeln, Erfahrungsmalus, Rucksackmarker und Wiederaufnahme berücksichtigen.
+Probe
+Mit Verletzung und laufendem Effekt ausloggen. Restzeit, Maximalwerte und Verlust beim anschließenden Tod mit der Referenz vergleichen.
+02a   Parkour in der zerstörbaren Welt
+
+Spielgefühl
+Dying Light dient als Vorbild für flüssige Bewegung in der Egoansicht. Eigene Animationen und Steuerung entwickeln. Der Spieler soll vom Straßenraum über Mauern, Fahrzeuge und Balkone bis auf Dächer gelangen und ohne erzwungene Pause weiterlaufen können.
+Bewegungen
+Anlauf, Absprung, Überwinden niedriger Hindernisse, Rutschen, Festhalten an Kanten, seitliches Hangeln, Hochziehen, kurze Wandläufe, Wandsprünge, kontrolliertes Fallenlassen und Abrollen verbinden. Leitern, Rohre und geeignete Vorsprünge als alternative Wege nutzen.
+Geometrie
+Griffhöhe, Reichweite, freie Landefläche, Kopffreiheit und Halt am aktuellen Bauzustand prüfen. Selbst gebaute Mauern, beschädigte Dächer und geöffnete Fenster einbeziehen. Entfernt jemand den Halteblock, muss die Figur den Halt verlieren oder einen tatsächlich erreichbaren Ersatzgriff finden.
+Steuerung
+Blickrichtung, Bewegung und Eingabe bestimmen das Ziel. Kurze Eingabepuffer erlauben Anschlussbewegungen. Automatisches Greifen und Kameraeffekte einstellbar machen. Hände und Füße an Kontaktflächen ausrichten. Kein Durchqueren geschlossener Flächen.
+Folgen
+Anlaufgeschwindigkeit, Traglast, Ausdauer und Verletzungen beeinflussen Reichweite und Griffdauer. Eine rechtzeitige Rolle kann Fallschaden mindern. Landungen erzeugen materialabhängige Geräusche. Übung verbessert Kontrolle und Ausdauer.
+Abnahme
+Eine Route vom Fahrzeug über einen selbst gebauten Vorsprung, Fenster und Dach bis zur Landung testen. Mit schwerem Inventar, zerstörter Kante und zweitem Spieler wiederholen. Eingaben bei 30, 60 und 120 FPS vergleichen. Im Koop müssen Griffverlust, Position und Landung übereinstimmen.
+03   Wetter und Biome
+Klima
+Tageszeit, Bewölkung, Wind, Regen, Schnee, Gewitter, Nebel, Nässe und Innenraumschutz koppeln. Übergänge lokal darstellen. Der Server bestimmt spielrelevante Zustände.
+Biomefortschritt
+Biomgefahr, Schutzbedingungen, temporären Schutz, Herausforderungen, Abzeichen und Freischaltungen getrennt modellieren. Aktivierung und Reihenfolge pro Profil und Weltoption prüfen.
+Stürme
+Warnung, Beginn, Belastung, Schutzsuche und Entwarnung über dieselbe Ereigniszeit steuern. Anzeige und tatsächliche Auswirkungen müssen übereinstimmen.
+Probe
+Während einer Warnung eine Biomgrenze überqueren, Schutz aufsuchen und erneut verbinden. Dauer, Symbole und Belastung für beide Spieler protokollieren.
+04   Voxel, Baustatik und Eigentum
+Bearbeiten
+Terrain und geformte Baublöcke unterscheiden. Auswahl, Kopieren von Form und Drehung, Platzierungsvorschau, Varianten, Farbe, Texturseiten, Materialstufen, Beschädigung, Reparatur und Rückbau unterstützen.
+Statik
+Masse, Tragfähigkeit, Bodenanbindung und seitliche Lastübertragung aus Material und Nachbarschaft ableiten. Nach Änderungen betroffene Verbindungen neu bewerten. Einsturz, Trümmer und Folgeschäden dauerhaft übernehmen.
+Basis
+Türen, Luken, Leitern, Fenster, Möbel, Schilder, Behälter, Schlösser, Codes, Bettplätze und Schutzgebiete berücksichtigen. Rechte und Rücknahme beim Server prüfen.
+Probe
+Eine belastete Plattform über einer Chunkgrenze errichten. Eine Stütze entfernen, Einsturz mit der Referenz vergleichen und die Region neu laden.
+04a   Realistische Bildgestaltung
+
+Verbindliche Stilrichtung
+LordSurvival soll wie eine glaubwürdige, verlassene reale Welt wirken. Maßstab, Proportionen, Farben und Oberflächen orientieren sich an fotografischen Vorlagen. Keine Comic-Konturen, überzeichneten Körperformen, Bonbonfarben oder flächigen Cartoon-Schatten. Diese Vorgabe gilt auch für entfernte Objekte und niedrige Grafikstufen.
+Architektur und Gelände
+Das Voxelraster dient der Zerstörbarkeit. Erdreich, Felsen, Böschungen und Straßenränder natürlich modellieren. Gebäude mit plausiblen Wandstärken, Fenstermaßen und Anschlüssen gestalten. Bruchflächen zeigen das Innenmaterial. Vegetation variiert in Größe, Farbe und Ausrichtung.
+Materialien
+Physikalisch basierte Oberflächen mit passender Rauheit, Metallanteil und feinen Normalendetails verwenden. Beton wirkt porös, feuchter Asphalt reflektiert stärker als trockener, Rost verändert die Oberfläche. Schmutz, Risse und Wasserlaufspuren dort platzieren, wo sie entstehen würden. Sichtbare Texturwiederholungen vermeiden.
+Figuren und Bewegung
+Menschen, Tiere und Zombies erhalten glaubwürdige Anatomie, Haut, Kleidung und Bewegungsabläufe. Gangarten, Gewichtsverlagerung und Bodenkontakt müssen auch in großen Gruppen überzeugen. Wiederholungen durch unterschiedliche Silhouetten, Kleidung und versetzte Animationen reduzieren.
+Kamera und Farbe
+Natürliche Kontraste und zurückhaltende Farbabstimmung. Blendung, Bewegungsunschärfe, Filmkorn und Tiefenunschärfe sparsam und abschaltbar einsetzen. Die Spielansicht bleibt bei Bewegung klar.
+04b   Licht, Schatten und Atmosphäre
+
+Tageslicht
+Sonnenstand, Himmelslicht, Wolkendecke und Tageszeit bestimmen Helligkeit, Lichtfarbe und Schattenrichtung gemeinsam. Im Morgenlicht entstehen lange Schatten. Bei bedecktem Himmel wirken Kontraste weicher. Nachts bleiben unbeleuchtete Räume glaubwürdig dunkel.
+Innenräume und Zerstörung
+Licht fällt durch tatsächliche Öffnungen. Wird eine Wand entfernt, müssen direkte Beleuchtung, indirekte Aufhellung und Schatten auf die neue Geometrie reagieren. Geschlossene Decken und Wände verhindern sichtbares Durchleuchten. Die Belichtung passt sich beim Betreten eines Hauses weich an.
+Lichtquellen
+Lampen, Feuer und Fahrzeugscheinwerfer erhalten plausible Reichweiten, Farbtemperaturen und Abschattung. Bewegte Figuren werfen zum Licht passende Schatten. Kontaktbereiche an Füßen, Möbeln und Gebäuden verankern Objekte optisch im Raum. Flimmern und schwebende Schatten vermeiden.
+Wetter
+Nebel bildet unregelmäßige Schwaden mit räumlicher Tiefe. Licht wird in feuchter Luft sichtbar gestreut. Regen verändert Oberflächen und Spiegelungen. Wind bewegt Vegetation und Nebel stimmig. Keine gleichförmige graue Sichtwand.
+Leistungsbudget
+Dynamische Schatten nach Sichtbarkeit und Entfernung priorisieren. Indirektes Licht, Reflexionen und Nebel skalierbar auslegen. Raytracing bleibt optional. Auch ohne diese Option muss die realistische Stilrichtung erhalten bleiben.
+Abnahme
+Vergleichsbilder derselben Straße bei Mittagssonne, Regen, Abendlicht und Nacht aufnehmen. Zusätzlich einen dunklen Raum öffnen und mit bewegter Lichtquelle prüfen. Kamerafahrten auf Schattenflimmern, Lichtlecks und abrupte Detailwechsel untersuchen. Die freigegebene Bildqualität mit 600 Zombies bei 1440p gegen das 120-FPS-Ziel messen. Einstellungen und Abweichungen dokumentieren.
+04c   Bestätigte visuelle Zielrichtung
+
+Freigabe
+Die Konzeptzeichnungen wurden vom Auftraggeber als gestalterische Richtung bestätigt. Verwende realistische Proportionen, natürliche Materialien, verwitterte Oberflächen und zurückhaltende Farben. Licht, Schatten, Nebel, nasser Boden und Vegetation sollen dieselbe glaubwürdige Welt bilden.
+Weltmotiv
+Abgelegener Bauernhof, kleine Dörfer und freie Landschaft gehen in eine Ruinenstadt über. Wanderhorden durchqueren die Landschaft. Das Motiv Verlassenes Tal vor der Ruinenstadt dient als Referenz für Maßstab, Atmosphäre und Siedlungsverteilung.
+Fahrzeugmotiv
+Expeditions-Lkw in drei robusten Ausführungen zeigt dieselbe modulare Plattform als Transporter mit zwei Containern und Pflug, mobile Werkstatt und Expeditionsfahrzeug. Details der Montage müssen in der Umsetzung durch tatsächliche Anschlüsse und Gewichtsgrenzen getragen werden.
+Bunkermotiv
+Verborgener Bunker unter dem Bauernhaus zeigt oberirdische Parkourwege und unterirdische Versorgungsbereiche. Räume, Treppen und geheime Zugänge müssen in der Spielwelt tatsächlich verbunden sein.
+Einordnung
+Die Bilder sind gestalterische Referenzen. Sie belegen weder fertige Spielgrafik noch gemessene Leistung. Der Realismus muss gemeinsam mit der zerstörbaren Welt, vielen Zombies und dem 120-FPS-Ziel praktisch geprüft werden.
+05   Rohstoffe, Nahrung und Wasser
+Gewinnung
+Oberflächenhinweise mit unterirdischen Vorkommen verbinden. Holz, Stein, Lehm, Erze, Brennstoffe und Schrott nach Material, Werkzeugklasse, Fertigkeit und Abbaustufe auszahlen. Bergbau verändert die Statik.
+Anbau
+Pflanzfläche, freier Raum, Licht, Saatgut, Wachstumszeit, Ertrag und Saatgutrückgewinnung abbilden. Wildpflanzen und Nutzpflanzen unterscheiden. Wachstum beim erneuten Laden konsistent fortsetzen.
+Versorgung
+Jagdbeute, Ernte, Sammeln, Kochen, Getränke, Wassergewinnung und Vorratshaltung verbinden. Feuerstelle, Zubehör, Brennzeit und Ausgabefächer prüfen. UL-Extraktion und zusätzliche Verarbeitung als eigene Produktionsketten führen.
+Probe
+Vom ersten Rohstoff bis zur Mahlzeit jede Mengenänderung erfassen. Während des Wachstums die Region verlassen und mit einer geladenen Kontrollfläche vergleichen.
+06   Inventar, Beute und Transportlast
+Gegenstände
+Typ, Instanz, Menge, Qualität, Zustand, Farbe, Einbauten und Besitz erhalten. Teilen, Stapeln, Sortieren, Sperren, Vergleichen, Schnellleiste, Ablegen und Containertransfer mit Tastatur und Controller ermöglichen.
+Vanilla und UL
+Im Grundprofil belegte belastende Plätze auswerten. In UL Masse je Stapel, Ausrüstung, Tragfähigkeit und Lastgrenzen getrennt berechnen. Vor einem Transfer die resultierende Last zeigen. Grenzwerte aus der aktiven Fassung beziehen.
+Beute
+Behälter, verschachtelte Gruppen, Wahrscheinlichkeiten, garantierte Einträge, Qualitätsbereiche, Suchzeit und Wiederauffüllung modellieren. Beutestufe von Gegnerstufe trennen. Gebiet, Gebäude und Spielerboni einzeln protokollieren.
+Probe
+Eine schwere Beute auf zwei Spieler verteilen. Gleichzeitig den letzten Stapel entnehmen. Gesamtmenge, Last, Besitz und Anzeige nach Wiederverbindung prüfen.
+07   Fortschritt und Wissen
+Vanilla
+Erfahrung, Level, Punkte, Attribute, Vorteile, Buchreihen, Serienboni, Fertigkeitsmagazine, Herstellungsstufen und Herausforderungen getrennt speichern. Quellen und Voraussetzungen im Menü anzeigen.
+UL
+Tätigkeitsfortschritt, persönliche Kenntnisse, Forschung und Stationsausbau separat führen. Für jede Freischaltung feststellen, ob Lesen, Übung, Forschung, Bauplan oder eine Kombination erforderlich ist. Ersetzte Vanilla-Sperren deaktivieren.
+Forschung
+Ausgangsobjekt, Forschungsdaten, Verbrauch, Zeit, Stationsstufe, Ergebnis und Lernaktion je Rezept erfassen. Besitz eines Plans und dauerhaft erlerntes Wissen unterscheiden. Doppelte Pläne nach Profil verwerten.
+Probe
+Zwei Figuren nutzen dieselbe Station. Nur eine lernt den Plan. Herstellung vor und nach dem Lernen sowie nach Serverneustart prüfen. Jeden Fortschritt bis zu einer erreichbaren Startquelle zurückverfolgen.
+08   Herstellung und Werkstatt in UL
+Auftrag
+Rezepte nach Name, Kategorie und Verfügbarkeit filtern. Fehlende Zutaten, Wissen, Zubehör, Energie und Stationsstufe einzeln erklären. Mengenwahl, Warteschlange, Abbruch, Rückgabe und volle Ausgabe berücksichtigen.
+Grundspiel
+Handarbeit, Lagerfeuer, Schmiede mit internem Materialbestand, Werkbank, Chemie und Betonverarbeitung mit eigenen Eingaben und Arbeitszeiten abbilden.
+UL-Werkstatt
+Spezialisierte Bearbeitung, Forschung, Wartung, Wiederverwertung, Extraktion und Ausbau als getrennte Vorgänge führen. Je Station Eingänge, Werkzeuge, Stufen, Nebenprodukte und zugängliche Lager bestimmen. Rezepte aus den Custom-Dateien zusammenführen.
+Erhaltung
+Zustand und Qualitätsrang separat speichern. Vor Wartung, Verwertung oder Verbesserung Kosten, Ergebnis und gegebenenfalls Verlust anzeigen. Eingebaute Komponenten nach Profil behandeln.
+Probe
+Auftrag bei voller Ausgabe unterbrechen, Station entladen und Server neu starten. Eingaben, Fortschritt, Rückgabe und Ergebnis dürfen nur einmal verbucht werden.
+09   Gebäude, Händler und Aufträge
+Orte
+Gebäude mit Schwierigkeitsgrad, Zugängen, alternativen Wegen, Auslösern, Schlafgruppen, Endbereich und Beute ausstatten. Freies Durchbrechen der Umgebung erhalten.
+Aufträge
+Dialog, Auswahl, Entfernung, Treffpunkt, Gruppenbeitritt, Aktivierung, Gebietsrücksetzung, Teilziele, Fehlschlag, Rückkehr und Belohnungswahl speichern. Suche, Räumung, Kombination, Grabung, Versorgung und Sonderaufträge datengetrieben zuordnen.
+Handel
+Öffnungszeiten, Schutzgebiet, Währung, Ankaufsgrenzen, Preisfaktoren, Bestandswechsel, Automaten, Stufen und Händlervermittlung berücksichtigen. Herausforderungen und Schatzkarten unabhängig verfolgen.
+Probe
+Zwei Gruppen wählen denselben Ort. Aktivierung und Zurücksetzen koordinieren. Nach Verbindungsabbruch beim Einlösen darf jede berechtigte Figur genau einmal belohnt werden.
+10   Gegner, Tiere und Blutmond
+Population
+Biome, Tageszeit, Gebäudegruppen, wandernde Horden, anlockende Aktivitäten, Wildtiere und besondere Gegner getrennt verwalten. Entstehung, Aktivierung, Rückzug und Entfernung protokollieren.
+Wahrnehmung
+Geräusch, Sicht, Licht, Haltung und letzte bekannte Position koppeln. Wege nach Geländeänderungen neu bewerten. Bewegung, Hindernisinteraktion, Trefferreaktion und Animation zwischen Clients synchronisieren.
+Konflikte
+Im Spiel Nahkampf, Fernkampf, Ausdauer, Trefferzonen, Widerstände, Rüstung, Setboni, Zustände, Begleiter, Effekte und Beute datengetrieben auswerten. PvP und Gruppenschaden über Weltregeln steuern.
+Blutmond
+Intervall, Zufallsfenster, Warnung, Beginn, Ende, Gruppenstufe, Wellenbudget, gleichzeitige Gegner und Ersatzspawns getrennt führen. Tod, spätes Beitreten und Neustart dürfen die Nacht nicht doppelt starten.
+Probe
+Dieselbe Nacht allein und zu zweit durchlaufen. Zeitpunkte, aktive Gegner, Gruppenstufe und Wellenwechsel vergleichen. Zur Halbzeit neu verbinden.
+10a   Bevölkerungsdichte nach Siedlung
+
+Verbindliche Erweiterung für beide Profile
+Große Zombiemengen prägen den Alltag auch außerhalb des Blutmonds. Die folgenden Zahlen sind einstellbare Entwicklungsziele. Sie beschreiben keine bestätigten Originalwerte.
+Vergleichsfläche
+Pro 250 × 250 Meter zugänglicher Außenfläche gelten vor dem Räumen folgende Zielbereiche für gleichzeitig vorhandene Ortszombies. Gebäudeschläfer, Wanderhorden und Ereignisse kommen zusätzlich hinzu.
+Wildnis und kleine Dörfer
+In der Wildnis 5 bis 15, im Dorf 25 bis 50. Auf dem Land bleiben längere ruhige Strecken möglich. Im Dorf konzentrieren sich Gruppen an Kreuzungen, Geschäften und Ortsmitte.
+Kleinstadt und Großstadt
+Kleinstadt 60 bis 100, großstädtische Wohnviertel 120 bis 180, Innenstadt 200 bis 300. Bahnhöfe, Märkte und Gewerbegebiete bilden lokale Schwerpunkte. Nebenstraßen dürfen ruhiger bleiben.
+Besiedlung
+Siedlungsgrenzen und Bezirke aus der Weltkarte lesen. Zwischen Zonen weich überblenden. Gruppen ungleich verteilen. Geräumte Straßen bleiben zunächst leer. Zuwanderung und verzögerte Wiederbesiedlung getrennt zählen.
+Abnahme
+Je zehn vergleichbare Gebiete bei gleicher Tageszeit und Spielstufe messen. Ortszombies separat zählen. Die mittlere Dichte muss von der Wildnis bis zum Zentrum steigen. Das Durchqueren einer Chunkgrenze darf keine neue Vollbesetzung auslösen.
+10b   Zufällige große Wanderhorden
+
+Eigenständiges Weltereignis
+Horden ziehen tagsüber und nachts durch mehrere Regionen. Sie können ein Dorf überrennen, eine Stadt verlassen, eine Basis passieren oder komplett am Spieler vorbeiziehen. Auch bereits geräumte Gebiete bleiben erreichbar.
+Zeit und Größe
+Je zusammenhängender aktiver Region den nächsten Zug nach zufällig 6 bis 24 Spielstunden ansetzen. Standardverteilung je Ereignis 55 % mit 40 bis 79, 30 % mit 80 bis 149, 12 % mit 150 bis 249 und 3 % mit 250 bis 400 Zombies. Größe innerhalb der Klasse zufällig ziehen.
+Weg und Verhalten
+Ausgangspunkt außerhalb direkter Sicht auf begehbarem Gelände wählen. Straßen, Täler, Ortsränder und freie Landschaft gewichten. Richtung, Breite, Tempo und Abstand variieren. Vorhut, Hauptgruppe und Nachzügler bewegen sich versetzt. Hindernisse können den Zug teilen.
+Wahrnehmung
+Mit vielen Schritten, entfernten Stimmen und sichtbarer Bewegung ankündigen. Ohne Wahrnehmung bleibt das Routenziel bestehen. Einzelne Gruppen dürfen Geräuschen folgen und später zum Zug zurückkehren. Keine automatische Kenntnis der Spielerposition.
+Fortbestand
+Kennung, Mitgliederzahl, Verluste, Teilgruppen, Route und nächste Ereigniszeit speichern. Entfernte Züge vereinfacht weiterbewegen. Bei Rückkehr nur verbliebene Mitglieder darstellen. Der Blutmond besitzt einen unabhängigen Zeitplan.
+10c   Gleichzeitige Massen und Leistung
+
+Belastungsziel
+Im Zentrum müssen beispielsweise 250 Ortszombies und eine einwandernde Horde mit 350 Mitgliedern gleichzeitig existieren können. Gebäudeschläfer und Blutmond separat budgetieren. Ein niedriges globales Standardlimit darf die Begegnung nicht auf wenige Gegner reduzieren.
+Simulation
+Nahe Figuren einzeln berechnen. Sichtbare entfernte Gruppen mit vereinfachten Animationen und gestaffelter Wegsuche darstellen. Außer Sicht Gruppen entlang der Route fortschreiben. Übergänge müssen Anzahl, Position und Verletzungen erhalten.
+Mehrspieler
+Der Server verwaltet jede Horde einmal. Überschneiden sich Sichtbereiche, sehen beide Spieler dieselben Individuen. Entfernen sich Spieler voneinander, dürfen Teilgruppen weder verschwinden noch doppelt entstehen.
+Einstellungen
+Ortsdichte je Siedlung, Gruppengrößen, Wahrscheinlichkeiten, Zeitfenster, parallele Züge und Simulationsdistanz getrennt einstellbar machen. Änderungen und wirksame Grenzen im Serverprotokoll ausweisen.
+Pflichttest
+Mit festem Seed 600 Zombies in einer Innenstadt zusammenführen. Zwei Spieler nähern sich aus verschiedenen Richtungen. Über zehn Minuten sichtbare, einzeln simulierte und zusammengefasste Figuren, Bildzeiten, Serverzeit und Speicher erfassen. Nach Neustart Bestand abzüglich Verlusten prüfen.
+Zufallstest
+10.000 Ereignisse ohne Grafik erzeugen. Häufigkeiten, Größen, Tageszeiten und Routen auswerten. Zusätzlich eine Maximalhorde durch ein Dorf und eine laufende Blutmondnacht ziehen lassen. Ergebnisse mit Hardware und Einstellungen dokumentieren.
+10d   Priorität Leistung · 120 FPS
+
+Referenz
+Intel Core i5-13600KF, GeForce RTX 4080, 32 GB RAM, 2560 × 1440, 144-Hz-Monitor. Windows-Version, Treiber, Grafikprofil und Serverbetrieb dokumentieren. Ausgangspunkt ist native Auflösung bei hoher Qualität ohne künstliche Zwischenbilder.
+Ziel
+Im laufenden Spiel möglichst durchgehend mindestens 120 echte Bilder pro Sekunde erreichen. Dafür stehen rund 8,33 ms je Bild zur Verfügung. CPU und GPU können parallel arbeiten. Entscheidend ist die tatsächlich gemessene Bildfolge.
+Bewertung
+Durchschnitt, langsamstes Einsekundenfenster, 1-%-Low, 99. und 99,9. Perzentil der Bildzeiten sowie längstes Einzelbild protokollieren. Ziel für das 99. Perzentil maximal 8,33 ms. Jedes längere Bild und jedes Fenster unter 120 FPS separat ausweisen. Ein guter Mittelwert allein reicht nicht.
+Teststrecke
+Wildnis, Dorf, Innenstadt, schnelle Fahrt über Chunkgrenzen, Regen mit Nebel, Blutmond und Begegnung mit 600 Zombies jeweils dreimal zehn Minuten messen. Gleiche Karte, Kamerawege und Seeds verwenden. Kaltstart und Nachladeruckler getrennt erfassen. Solo, lokaler Host und externer Server getrennt bewerten.
+Freigabe
+Jede Szene einzeln als erreicht, unterschritten oder ungetestet ausweisen. Ein echtes Minimum nur für Messläufe bestätigen, in denen auch die maximale Bildzeit das Budget einhält. Alle Leistungswerte sind bis zum Praxistest Entwicklungsziele.
+10e   Leistung bei voller Zombiedichte
+
+CPU
+Wegsuche räumlich bündeln, gemeinsame Routen wiederverwenden und bei veränderten Blöcken lokal erneuern. Wahrnehmung und Fernsimulation zeitlich verteilen. Räumliche Indizes für Nachbarschaftsabfragen nutzen. Wiederverwendbare Speicherpuffer vermeiden regelmäßige Pausen.
+GPU
+Gleiche Modelle gebündelt zeichnen, Animationsdaten teilen und entfernte Figuren vereinfacht darstellen. Verdeckte Geometrie auslassen. Schatten, Partikel, Reflexionen und volumetrischen Nebel nach gemessener GPU-Zeit skalieren.
+Welt und Netzwerk
+Chunks in Fahrtrichtung vorladen. Generierung, Kompression und Netzaufbereitung in Hintergrundarbeit verlagern. Uploads pro Bild begrenzen. Nur relevante Zustandsänderungen übertragen. Eingabe und Kamera unabhängig vom festen Simulationstakt aktualisieren.
+Automatik
+Bei anhaltender Überlast zuerst den Engpass bestimmen. Grafikdetails schrittweise reduzieren und erst nach stabiler Erholung erhöhen. Dynamische Auflösung und Upscaling optional anbieten und getrennt messen. Keine heimliche Verringerung von Gegnerzahl, Reichweite der Wahrnehmung oder Spieltempo.
+Diagnose
+Einblendung für Bildzeiten, CPU, GPU soweit messbar, Speicher, Warteschlangen, sichtbare Zombies und Serververzug bereitstellen. Bei Ausreißern Szene und laufende Aufgaben festhalten. Nach jeder Optimierung dieselbe Strecke wiederholen und Darstellung sowie Spielverhalten vergleichen.
+11   Elektrik und Fahrzeuge
+Netz
+Erzeuger, Solarversorgung, Batterien, Verbraucher, Leitungen, Schalter, Relais, Zeitsteuerung, Signale, Beleuchtung, Türen und elektrische Basisobjekte als verbundenes Netz speichern. Leistung, Ladezustand und Schaltzustand getrennt anzeigen.
+Mobilität
+Fahrrad, motorisierte Bodenfahrzeuge und Flugverkehr mit Einsteigen, Sitzen, Steuerung, Kamera, Geräusch, Verbrauch, Zustand, Stauraum, Markern und Besitz abbilden. Begleiter und tragbare Fahrzeuge separat persistieren.
+UL
+Zusätzliche Fahrzeugtypen, Weltfunde, Bergung, Wiederherstellung, Flüssigkeitstransfer, Ausbau und Transportgrenzen anhand der jeweiligen Fahrzeugdefinition prüfen. Dekoration und interaktive Funde unterscheidbar machen.
+Probe
+Stromversorgung bei laufender Zeitschaltung unterbrechen. Danach mit beladenem Fahrzeug und Passagier eine Regionsgrenze passieren und den Host neu starten. Sitz, Inventar und Energie vergleichen.
+11a   Realistische Fahrzeugsteuerung
+
+Fahrgefühl
+Jedes Fahrzeug erhält eigene Masse, Schwerpunktlage, Radstand, Antrieb, Lenkeinschlag und Bremsleistung. Fahrrad, Motorrad, Pkw und schwere Transporter müssen sich bereits bei Anfahrt, Kurvenfahrt und Bremsen spürbar unterscheiden.
+Reifen und Untergrund
+Bodenkontakt je Rad berechnen. Asphalt, Schotter, Schlamm, Schnee und Nässe verändern Haftung, Rollwiderstand und Bremsweg. Gleichzeitiges Bremsen und Lenken teilt die verfügbare Haftung. Untersteuern, Übersteuern und kontrollierbares Rutschen aus der Physik ableiten.
+Fahrwerk
+Federweg, Dämpfung, Bodenfreiheit, Lastwechsel, Seitenneigung und Radentlastung berücksichtigen. Schlaglöcher, Bordsteine und selbst gebaute Rampen wirken unmittelbar. In der Luft fehlt Reifenhaftung. Landung, Aufsetzen, Überschlag und Kollisionsschäden hängen von Geschwindigkeit und Aufprall ab.
+Antrieb und Last
+Drehmoment, Übersetzung, Motorbremse, Rückwärtsgang, Handbremse und Steigfähigkeit modellieren. Passagiere und Ladung beeinflussen Gesamtmasse und Schwerpunkt. Zweiräder benötigen Schräglage und Balance. Fluggeräte erhalten eine eigene Flugphysik.
+Bedienung
+Analoge Eingaben für Gas, Bremse und Lenkung unterstützen. Tastatureingaben dosiert aufbauen. Rückstellung, Empfindlichkeit, Totzonen und Fahrhilfen einstellbar machen. Cockpit und Außenansicht mit nachvollziehbaren Motor-, Reifen- und Federungsgeräuschen verbinden.
+Parkour und Koop
+Auf geeignete Fahrzeugflächen steigen und von dort abspringen. Bei bewegten Fahrzeugen die Relativgeschwindigkeit berücksichtigen. Der Server synchronisiert Fahrzeug, Insassen und Spieler auf dem Dach. Ein Ausstieg während der Fahrt übernimmt die Bewegung.
+Abnahme
+Je Fahrzeug Leerfahrt und volle Beladung vergleichen. Beschleunigung, Wendekreis, Bremsweg, Steigung und Slalom auf trockener und nasser Strecke protokollieren. Rampe, zerstörte Brücke, seitlichen Aufprall und Landung im Koop wiederholen. Physik mit festem Zeitschritt bei unterschiedlichen Bildraten prüfen.
+11b   Schlamm, Spurrinnen und Verschmutzung
+
+Spielziel
+SnowRunner dient als Orientierung. Die gewünschten 40 bis 50 Prozent Intensität beschreiben das Spielgefühl. Gewöhnliche Waldwege bleiben bei Regen mit angepasster Geschwindigkeit befahrbar. Festfahren soll vor allem in erkennbar tiefen Senken mit ungeeigneten Reifen oder hoher Last drohen.
+Untergrund
+Trockene Erde, nasse Erde, Schlamm, tiefer Matsch, Sand, Schnee und Asphalt getrennt behandeln. Regen durchfeuchtet offenen Boden. Sonne und Wind trocknen ihn ab. Wasser sammelt sich bevorzugt in Senken. Asphalt wird rutschiger, bildet aber keine Schlammrinnen.
+Verformung
+Radlast, Reifenbreite, Schlupf und Feuchte bestimmen Einsinken und Verdrängung. Wiederholte Überfahrten vertiefen begrenzte dreidimensionale Rinnen und drücken Material seitlich auf. Trockene Spuren bleiben zunächst sichtbar. Fußabdrücke sind flacher.
+Fahrgefühl
+Nasser Boden verändert Traktion, Lenkung, Bremsweg und Rollwiderstand. Geländereifen helfen. Spieler und Zombies bewegen sich im tiefen Matsch langsamer. Rückwärtsfahren und eine bessere Linienwahl sollen meist zur Befreiung reichen.
+Darstellung
+Reifen, Karosserie, Schuhe und Kleidung verschmutzen abhängig von Kontakt und Geschwindigkeit. Regen wäscht einen Teil ab. Staub, Spritzer, Glanz, Geräusche und Fußspuren müssen zum Untergrund passen.
+Technik
+Lokale Höhenfelder mit dem Voxelgelände verbinden. Nur aktive Bereiche detailliert berechnen. Sichtbare Effekte auf der GPU skalieren. Der Server verwaltet spielrelevante Veränderungen. Spuren und Feuchte nach Regionswechsel und Neustart erhalten.
+Abnahme
+Dieselbe Strecke trocken, nach Regen und nach dem Abtrocknen mit Pkw und Geländewagen leer und beladen fahren. Spurprofil, Schlupf und Fahrzeit vergleichen. Fußtempo, Mehrspielerabgleich und Wiederherstellung testen. Bei 600 Figuren und 1440p Bildzeiten gegen 8,33 ms prüfen.
+11c   Modulare Fahrzeuge
+
+Grundidee
+Nach dem Vorbild von Rust entsteht ein Fahrzeug aus einem Fahrgestell und wechselbaren Einzelteilen. Eigene Modelle, Bedienung und Regeln verwenden. Ein Fundfahrzeug darf unvollständig sein. Eine vorhandene Plattform soll sich später für andere Aufgaben umbauen lassen.
+Fahrgestell
+Kurze, mittlere und lange Rahmen mit zunächst zwei, drei und vier Aufbauplätzen vorsehen. Sonderrahmen für weitere Fahrzeugklassen ermöglichen. Radstand, Eigengewicht, zulässige Gesamtmasse, Achslasten und Anschlüsse begrenzen die Kombinationen. Große Module belegen mehrere zusammenhängende Plätze.
+Technik
+Motor, Getriebe, Batterie, Tank, Kühlung, Federung, Bremsen und einzelne Räder als wartbare Komponenten führen. Antrieb, Reifenprofil und Bodenfreiheit an den Einsatzzweck anpassen. Defekte lokal auswerten. Fehlende Teile und ihre Auswirkungen im Fahrzeugmenü erklären.
+Aufbauten
+Fahrerkabine, Doppelkabine, Sitzbank, Pritsche, geschlossener Frachtraum, Flüssigkeitstank, Kühlbox, mobile Werkstatt, Generator, Zusatzbatterie, Scheinwerfer, Abschleppausrüstung, Seilwinde, Sanitätsbereich und Schlafmodul ermöglichen. Jeder Aufbau muss seine Funktion tatsächlich bereitstellen.
+Umbau
+Teile finden, bergen, herstellen, handeln und verbessern. An der Fahrzeughebebühne Module abnehmen, verschieben und einsetzen. Kleine Wartungsarbeiten auch unterwegs erlauben. Eine drehbare Vorschau zeigt freie Anschlüsse, Konflikte, Masse, verbleibende Nutzlast, Strombedarf und Sitzplätze vor der Bestätigung.
+Besitz und Erhaltung
+Jedes Modul behält Identität, Zustand, Qualität und Inhalt. Besetzte Sitze, angeschlossene Leitungen oder fehlender Ablageplatz verhindern einen unsicheren Ausbau. Im Koop Umbauten serverseitig sperren und vollständig übernehmen oder zurückrollen. Keine verlorenen oder verdoppelten Gegenstände.
+Fahrphysik
+Position und Gewicht jedes Bauteils sowie tatsächliche Ladung bestimmen Schwerpunkt und Achslasten. Dachlast erhöht Kippneigung. Ein voller Tank verändert Masse und Reichweite. Reifen, Antrieb und Radlast beeinflussen Schlupf, Einsinken und Spurtiefe. Parkour berücksichtigt die tatsächlichen Aufbauten.
+11d   Einsatzprofile und Abnahme
+
+Erkundung
+Leichter kurzer Rahmen mit Fahrerkabine, kleinem Lager und Geländereifen. Geringe Masse und gute Beweglichkeit bei begrenztem Stauraum.
+Transport und Versorgung
+Langer Rahmen mit Kabine, großem Frachtraum und Zusatzlager. Alternativ den Frachtraum gegen einen Wassertank austauschen und eine Siedlung versorgen.
+Bergung und Reparatur
+Geländegängiger Rahmen mit Winde, Werkzeuglager und Werkstatt. Ein festgefahrenes Gruppenfahrzeug bergen. Zugkraft, Untergrund und verfügbare Energie berücksichtigen.
+Expedition und Rettung
+Doppelkabine, Schlafplatz, Kühlung oder Sanitätsbereich kombinieren. Stromverbrauch im Stand berücksichtigen. Zusätzliche Sitzplätze konkurrieren mit Vorräten und Ausrüstung um Platz.
+Bau und Landwirtschaft
+Pritsche, Wasserbehälter, Generator und Arbeitslicht für abgelegene Baustellen oder Höfe kombinieren. Optionale Anhänger erweitern die Kapazität und verändern Wendekreis und Bremsweg.
+Abnahme
+Dasselbe Fahrgestell nacheinander für Transport, Bergung und Expedition umbauen. Überlappung, Überlast, fehlenden Antrieb und doppelte Modulzuweisung prüfen. Beladene Module nach Neustart vergleichen. Verbindungsabbruch während eines Umbaus und gleichzeitigen Zugriff zweier Spieler testen.
+11e   Spezialaufbauten und Anbaupunkte
+
+Getrennte Montageplätze
+Neben den großen Aufbauplätzen gibt es kompatible Front-, Heck-, Dach-, Seiten- und Unterbodenplätze. Breite, Freiraum, Belastbarkeit und Stromversorgung je Anschluss prüfen. Ein Frontpflug und eine Winde können denselben Platz beanspruchen. Mehrere Frachtcontainer bleiben zulässig, solange der Rahmen sie tragen kann.
+Schutz
+Leichte und schwere Kabinenpanzerung, Seitenschutz, Unterbodenschutz, verstärkte Scheiben und Schutz für den Frachtraum getrennt bewerten. Mehr Schutz kostet Nutzlast und kann Sicht, Bodenfreiheit und Beschleunigung verschlechtern.
+Frontgeräte
+Räum- oder Schneepflug für Schnee und kleine Trümmer, Schiebeschild für Erde, Frontlader und abschleppbare Arbeitsgeräte. Material sichtbar verlagern. Große Hindernisse begrenzen den Einsatz. Arbeitsgeräte anheben oder absenken und ihren Zustand speichern.
+Spielrollen
+Ein optionales Maschinengewehr (MG) als abstraktes Spielmodul mit eigenem Platzbedarf, Masse und Besatzungsrolle vorsehen. Es konkurriert mit Dachgepäck, Arbeitslicht und anderen Dachaufbauten.
+Fracht
+Mehrere kleine oder große Wechselcontainer, abschließbare Werkzeugkisten, Dachträger, Ersatzradhalter, Kühlcontainer, Flüssigkeitstanks und ausziehbare Ladefläche. Jeder Behälter hat eine eigene Kennung, Masse, Kapazität und Zugriffsrechte. Ein beladener Container kann zwischen kompatiblen Fahrzeugen wechseln.
+Weitere Einsätze
+Abschleppwagen mit Hebevorrichtung, mobiler Kran, Kipper, Wasserpumpe, Bewässerungsanhänger, tragbare Stromversorgung, Funkstation, Flutlichtmast, mobile Krankenstation und ausfahrbare Campingausstattung. Eingeklappte und ausgefahrene Geometrie bei Kollision und Parkour berücksichtigen.
+Abnahme
+Zwei volle Container getrennt speichern, einen auf ein anderes Fahrzeug übertragen und beide Bestände vergleichen. Mit und ohne Panzerung dieselbe Schlammstrecke fahren. Frontgeräte auf Platzkonflikte prüfen. Ein angehobener Pflug darf den Boden nicht verändern.
+11f   Funktionierendes Cockpit in der Egoansicht
+
+Verbindliche Vorgabe
+Jede fahrbare Kabine benötigt einen begehbaren Innenraum und eine nutzbare Fahrerperspektive. Sitzposition, Scheiben, Armaturen, Spiegel und Bedienelemente passen zur Fahrzeugklasse. Ein offener Fahrerplatz erhält eigene passende Anzeigen.
+Instrumente
+Geschwindigkeit, Drehzahl, eingelegten Gang, Kraftstoff oder Batterieladung, Temperatur und Warnleuchten aus tatsächlichen Simulationswerten speisen. Eine defekte Versorgung darf keine funktionierenden Anzeigen vortäuschen. Zusatzmodule erhalten passende Zustandsanzeigen.
+Bedienung
+Lenkrad, Pedale, Schalthebel, Handbremse, Beleuchtung, Scheibenwischer und Motorstart nachvollziehbar animieren. Tastatur und Controller unterstützen. Optional direkt bedienbare Schalter anbieten. Hände und Sitzhaltung der Figur anpassen.
+Sicht
+Freies Umsehen und Rücksetzen auf die Fahrtrichtung erlauben. Spiegel oder Rückfahrkamera helfen beim Rangieren. Panzerung, Dachaufbauten, Schmutz, Regen und beschädigte Scheiben verändern Sicht und Durchblick. Scheibenwischer säubern ihren tatsächlichen Wischbereich.
+Fahrgefühl
+Kamerabewegung folgt Federung, Beschleunigung und Bodenunebenheiten dosiert. Intensität und Sichtfeld einstellbar halten. Anzeigen müssen nachts lesbar sein. Instrumentenbeleuchtung und Scheinwerfer getrennt behandeln.
+Abnahme
+Dieselbe Fahrt in Cockpit und Außenansicht vergleichen. Anzeigen gegen Physikprotokoll prüfen. Rückwärtsfahrt, Modulwechsel, Regen, beschädigte Scheiben und Neustart einbeziehen. Spiegel und Instrumente im Leistungstest berücksichtigen.
+11g   Wetter und Verschmutzung am gesamten Fahrzeug
+
+Ablagerung
+Regen, Spritzwasser, Schnee, Schlamm, Staub und Straßenschmutz sammeln sich an Scheiben, Scheinwerfern, Spiegeln, Rädern, Radkästen, Unterboden, Karosserie und Aufbauten. Fahrtwind, Geschwindigkeit, Fahrtrichtung und Verdeckung beeinflussen die Verteilung.
+Frontscheibe
+Tropfen, Wasserfilme, anhaftender Matsch, Schnee und Vereisung verändern die Sicht aus dem Cockpit. Lichtquellen dürfen durch nasse Scheiben gestreut werden. Die Sichtbehinderung muss zur tatsächlich vorhandenen Verschmutzung passen.
+Scheibenwischer
+Intervall, langsame und schnelle Stufe vorsehen. Wischerblätter räumen nur die erreichten Flächen frei und hinterlassen nachvollziehbare Schlieren. Waschwasser hilft gegen Schlamm. Ein leerer Behälter, verschlissene Blätter oder fehlende Energie begrenzen die Wirkung.
+Schnee und Eis
+Schnee kann auf Dach und Haube liegen bleiben, bei Bewegung abrutschen oder durch Wärme schmelzen. Scheibenheizung und Abtauen unterstützen die Freisicht. Den Aufwand auf das zugängliche Survival-Spielgefühl abstimmen.
+Karosserie und Wartung
+Reifen schleudern Matsch bevorzugt an Seiten und Heck. Regen spült losen Staub teilweise ab. Fester Schmutz braucht gezielte Reinigung. Scheinwerfer und Spiegel werden durch Verschmutzung beeinträchtigt. Abnehmbare Module behalten ihren Zustand beim Umbau.
+Technik und Speicherung
+Spielrelevante Sichtbehinderung und Ablagerungsmengen speichern. Oberflächendetails lokal und skalierbar darstellen. Scheiben und Cockpit priorisieren. Im Koop müssen sichtbarer Zustand und Reinigungsaktionen nachvollziehbar übereinstimmen.
+Abnahme
+Durch Regen, Schneefall und eine Schlammpfütze fahren. Ablagerung aus Cockpit und Außenansicht vergleichen. Alle Wischerstufen, Waschwasserverbrauch, Abtauen und Reinigung prüfen. Beladene verschmutzte Module übertragen und nach Neustart vergleichen. Die Effekte in den Leistungstest einbeziehen.
+12   Bedienung, Audio und Spielmodi
+Oberfläche
+Hauptmenü, Weltverwaltung, Serverbrowser, Charakter, Karte, Tagebuch, soziale Kontakte, Fertigkeiten, Ausrüstung und Stationsfenster unterstützen. Symbole erklären, Werte mit Einheiten anzeigen und deutsche Texte skalierbar halten.
+Rückmeldung
+Egoansicht, sichtbare Ausrüstung, Bewegungsübergänge, räumliche Schritte, Materialklänge, Umgebungsmusik, Wetter, Untertitel und visuelle Warnungen abstimmen. Lautstärke, Sichtfeld, Grafikqualität und Tastenbelegung speichern.
+Betrieb
+Einzelspieler, Koop, dedizierten Server, PvP-Regeln, Kreativzugriff, Debugfunktionen, Karten- und Gebäudeeditor sowie optionale Streaming-Ereignisse separat erfassen. Plattformabhängige Dienste als externe Integrationen ausweisen.
+Probe
+Mit Controller und vergrößerter deutscher Oberfläche einen Auftrag teilen, Zutaten prüfen und eine Belohnung wählen. Alle Schritte auch ohne Ton nachvollziehen.
+13   Server, Weltstände und Windows-Technik
+Netzwerk
+Server entscheidet über Weltzeit, Besitz, Treffer, Handel und Aufträge. Gruppen, Freunde, Chat, Kartenfreigaben, Einladungen, Rechte, Sperren und Verwaltung unterstützen. Späte Teilnehmer erhalten Grundzustand und nachfolgende Änderungen in Reihenfolge.
+Speichern
+Seed, Regionen, Spieler, Fahrzeuge, Stationen und Ereignisse versionieren. Atomare Speicherstände, Sicherung, Wiederherstellung und Migration testen. Regeln für Chunk-Reset, Loot-Respawn und geschützte Gebiete getrennt anwenden.
+Windows
+Rendering und Eingabe vom Simulationsschritt trennen. Chunkaufbau und Wegsuche auf Hintergrundprozesse verteilen. Lokale Datenbank mit Export und Speicherplatzwarnung vorsehen. Im Mehrspielerbetrieb bleibt die Welt beim Fensterwechsel servergeführt.
+Probe
+Stadt, Fahrzeugfahrt und Horde mit identischem Weltstand messen. Bildzeiten, Server-Tick, Speicher, Netzlast und Ladepausen dokumentieren. Ein abgebrochener Schreibvorgang muss einen lesbaren Stand hinterlassen.
+13a   Entwicklungsstände und Übergabe
+
+Projektort
+LordSurvival wird als eigenständige Windows-Anwendung entwickelt. Vorgesehener Stammordner ist I:\LordSurvival. Quellcode, eigene Inhalte, Builds, Tests, Dokumentation und Sicherungen getrennt ablegen. Die bestehende Spielinstallation bleibt unverändert.
+Alle 15 Minuten
+Während aktiver Entwicklung geänderte Dateien automatisch versionieren. Bei unverändertem Stand nur den Zeitpunkt der Prüfung protokollieren. Vor größeren Eingriffen zusätzlich einen benannten Wiederherstellungspunkt anlegen. Sicherungsordner von der Quellerfassung ausschließen.
+Stabile Versionen
+Nach jeder funktionierenden Erweiterung Quellstand, Abhängigkeiten, Buildanleitung, ausführbare Version und Testergebnis gemeinsam kennzeichnen. Den letzten geprüften Stand vor automatischer Löschung schützen. Ungeprüfte Zwischenstände deutlich markieren.
+Übergabe und Bericht
+UEBERGABE.md nach jedem Sicherungslauf und vor Sitzungsende aktualisieren. Datum, Versionskennung, letzte erfolgreiche Sicherung, Änderungen, offene Fehler, Testergebnisse und nächsten konkreten Schritt festhalten. Während aktiver Arbeit alle 15 Minuten kurz berichten. Eine Chatpause darf die lokale Sicherung bei laufendem Entwicklungsdienst nicht verhindern.
+Wiederanlauf
+Beim Fortsetzen zuerst die Übergabe lesen und mit den tatsächlich vorhandenen Dateien vergleichen. Wiederherstellungen in einem separaten Verzeichnis prüfen. Bei Platzmangel oder Schreibfehler sichtbar warnen und den letzten gültigen Stand erhalten. Für Schutz vor Laufwerksausfall eine zusätzliche Kopie auf einem zweiten Datenträger vorsehen.
+13b   Automatische Spielstände
+
+Zeitplan
+Während des Spiels alle fünf Minuten realer Laufzeit sichern. Beim regulären Beenden und vor dem Herunterfahren des Servers einen abschließenden Stand schreiben und dessen Abschluss bestätigen. Im Koop verwaltet der Host den gemeinsamen Weltstand.
+Umfang
+Weltzeit, Wetter, veränderte Voxel, Gebäude, Stromnetze, Lager, Arbeitsaufträge, Fahrzeuge, Spieler, Fortschritt, Aufträge und Ereignisse gemeinsam erfassen. Für Zombies und Wanderhorden Position, Zustand, Verluste und Route erhalten.
+Konsistenz
+Alle Daten auf denselben Simulationstakt beziehen. Geänderte Regionen im Hintergrund schreiben. Erst nach erfolgreicher Prüfung den neuen Stand als gültig markieren. Die bisherige Generation bis dahin unverändert behalten.
+Aufbewahrung
+Als konfigurierbaren Startwert zehn gültige automatische Generationen je Welt behalten. Manuelle Sicherungen getrennt führen. Beim Laden Formatversion, Vollständigkeit und Prüfsummen kontrollieren. Defekte Kopien für die Diagnose erhalten. Bei Rückgriff auf einen älteren Stand Zeitpunkt und möglichen Fortschrittsverlust anzeigen.
+Abnahme
+Einen Schreibvorgang in einer Testwelt abbrechen, eine Kopie beschädigen und Platzmangel simulieren. Danach den jüngsten gültigen Stand laden und Inventare, Weltänderungen und Hordenbestand vergleichen. Während des Tests mit 600 Zombies die Bildzeiten vor, während und nach jeder Speicherung messen. Speicherpausen zählen zum 120-FPS-Test.
+13c   Entwicklungsteam und Leistungsprüfung
+
+Aufteilung
+Der Hauptagent integriert Änderungen und sichert geprüfte Stände. Entwicklungsagenten erhalten abgegrenzte Komponenten. Ein Koordinator übernimmt zugleich die Supervisor-Rolle, gleicht Aufgaben mit dieser Arbeitsmappe ab und prüft Freigabekriterien. Ein unabhängiger Beta-Prüfer reproduziert Fehler und kontrolliert den integrierten Stand.
+Performance-Agent
+Ein eigener Agent untersucht CPU-Zeit, GPU-Zeit soweit verfügbar, Speicherbedarf, Ladezeiten, Speichervorgänge und Bildzeiten. Er prüft insbesondere Zombie-Simulation, Wegsuche, Fahrzeugkollision, Voxeländerungen, Wettereffekte und Sicherungen auf Engpässe. Gemessene Befunde von statischen Vermutungen unterscheiden.
+Messverfahren
+Reproduzierbare Szenen, feste Seeds und gleiche Einstellungen nutzen. Aufwärmphase, Messdauer, Hardware, Build und Testumfang dokumentieren. Veränderungen mit derselben Strecke vergleichen. Mittelwerte, Ausreißer und Speicherentwicklung berichten.
+Leistungsziel
+120 echte FPS bei 1440p auf der Referenzhardware bleiben das Entwicklungsziel. Fensterlose Tests belegen ausschließlich die gemessenen CPU- und Speicheraufgaben. Sie ersetzen keine Grafikmessung und keinen Test des fertigen Spiels.
+Arbeitsfluss
+Statusmeldungen benötigen keine Bestätigung. Nach Befunden folgen Umsetzung, Integration und erneute gezielte Prüfung. Quelländerungen auf klar abgegrenzte Zuständigkeiten verteilen. Ausführbare Dateien während laufender Tests nicht überschreiben.
+Laufzeit
+Die Rollen gelten während aktiver Arbeitssitzungen. Ein dauerhaft laufendes Team oder eine ununterbrochene Hintergrundausführung wird dadurch nicht eingerichtet.
+13d   Verbindlicher Studioablauf
+
+Aufgabenboard
+Ein gemeinsames Board führt Aufgabe, Priorität, Verantwortlichen, Status, Abhängigkeit, Nachweis und nächsten Schritt. Status sind geplant, in Arbeit, in Prüfung, freigegeben und blockiert. Neue Wünsche werden dort eingeordnet und in der Arbeitsmappe festgehalten.
+Priorisierung
+P0 umfasst Datenverlust, Abstürze und nicht baubare Stände. P1 umfasst den nächsten spielbaren Meilenstein und nachgewiesene Leistungsprobleme. P2 umfasst Erweiterungen und Feinschliff. Der Supervisor begrenzt parallele Arbeiten an denselben Dateien.
+Verantwortung
+Der Supervisor plant und prüft den Arbeitsfluss. Entwicklungsagenten liefern abgegrenzte Änderungen. Der Hauptagent integriert. Beta und Performance melden unabhängig Ergebnisse und offene Risiken. Der Auftraggeber bestimmt Ziele und Prioritäten.
+Abnahme
+Eine Aufgabe gilt erst als freigegeben, wenn Verhalten und Prüfumfang klar beschrieben, Code integriert, Build erfolgreich und passende Tests bestanden sind. Sichtbare Änderungen benötigen einen Darstellungstest. Ohne diesen bleibt die grafische Abnahme offen.
+Versionen
+Technische Checkpoints und freigegebene spielbare Meilensteine getrennt kennzeichnen. Ein Paket mit bestandenen Simulationstests ist ein technischer Checkpoint, solange Darstellung oder Bedienung ungeprüft sind. Jeder Stand enthält Übergabe und bekannte Fehler.
+Arbeitsrhythmus
+Planen, umsetzen, prüfen, integrieren und dokumentieren bilden einen fortlaufenden Ablauf. Statusberichte sind keine Haltepunkte. Bei einem Blocker unabhängig mögliche Aufgaben weiterbearbeiten. Keine Arbeit oder Testabdeckung behaupten, die nicht ausgeführt wurde.
+14   Freigabe und Vollständigkeit
+Vergleich
+Je Funktion Profil, Build, Quelle, Voraussetzungen, Aktion, beobachtetes Ergebnis, Sollwert, Abweichung und Wiederholung erfassen. Status offen, dokumentiert, implementiert und im Vergleich bestanden getrennt führen.
+Datenabgleich
+Vanilla laden, UL-Patches in tatsächlicher Reihenfolge anwenden und das Ergebnis exportieren. Entfernte, ersetzte und ergänzte Einträge unterscheiden. Referenzen, Übersetzungen, Kreise ohne Einstieg und unerreichbare Belohnungen melden.
+Laufzeit
+DLL-Verhalten, Eingabemenüs, Serveroptionen, Ereignisse und Speicherformate separat untersuchen. XML allein belegt weder die aktive Regel noch deren korrekte Umsetzung. Zufallsregeln über viele Durchläufe vergleichen.
+Abnahme
+Beide Profile von einem frischen Start bis zur späten Progression spielen. Zusätzlich einen alten Spielstand migrieren, eine Horde im Koop abschließen und eine Sicherung zurückspielen. Offene Unterschiede einzeln ausweisen.
+Quellen
+Lokale Data/Config und Mods/UndeadLegacy/Config. Ergänzend 7daystodie.com und ul.subquake.com. Roadmap-Einträge erst nach Versionsnachweis übernehmen.
+Datenregister   /   Vanilla
+Je Datei folgen die häufigsten XML-Elemente mit ihrer Anzahl im Rohbestand. Patchbefehle und verschachtelte Elemente zählen mit. Die Zahlen geben keine spielbaren Objektmengen an.
+archetypes.xml   /   equipment 96, archetype 34, archetypes 1
+biomes.xml   /   decoration 691, layer 166, CloudThickness 59, resource 58, weather 55, Wind 54
+blockplaceholders.xml   /   block 2365, placeholder 436, blockplaceholders 1
+blocks.xml   /   property 47061, block 6289, drop 3570, dropextendsoff 222, blocks 1
+buffs.xml   /   triggered_effect 3133, requirement 1704, effect_group 1148, passive_effect 881, buff 461, stack_type 388
+challenges.xml   /   objective 202, challenge 175, challenge_group 19, challenge_category 4, effect_group 2, passive_effect 2
+dialogs.xml   /   response_entry 77, quest_entry 54, response 51, requirement 41, statement 26, action 11
+dmscontent.xml   /   layer 75, configuration 13, content 7, section 4, contents 1, root 1
+entityclasses.xml   /   property 3748, entity_class 292, passive_effect 271, effect_group 170, drop 111, triggered_effect 108
+entitygroups.xml   /   entitygroup 1873, entitygroups 1
+events.xml   /   event 4, events 1
+gameevents.xml   /   property 3037, variable 2774, action_sequence 889, action 800, requirement 121, loop 14
+gamestages.xml   /   spawn 2450, gamestage 1771, spawner 210, group 206, config 1, gamestages 1
+item_modifiers.xml   /   property 827, passive_effect 168, item_property_overrides 139, effect_group 110, item_modifier 107, triggered_effect 82
+items.xml   /   property 15424, passive_effect 3080, triggered_effect 2279, requirement 1428, item 1380, effect_group 1037
+loadingscreen.xml   /   tip 39, tex 4, tips 1, doc 1, backgrounds 1
+loot.xml   /   item 4590, loot 1541, lootgroup 1005, qualitytemplate 348, lootcontainer 337, requirement 90
+materials.xml   /   property 1259, material 165, materials 1
+misc.xml   /   hold_type 85, trigger_effect 20, animation 1, iteminfo 1, trigger_effects 1
+music.xml   /   placement 162, instrument_ID 54, layer 9, configuration 4, threat_level 3, configurations 2
+nav_objects.xml   /   property 826, nav_object_class 73, onscreen_settings 67, compass_settings 34, map_settings 27, inactive_map_settings 8
+npc.xml   /   relationship 11, npc_info 7, faction 6, npc 1, factions 1
+painting.xml   /   property 469, paint 156, paints 1
+physicsbodies.xml   /   property 2150, collider 215, body 20, bodies 1
+progression.xml   /   requirement 879, passive_effect 626, effect_group 351, effect_description 328, level_requirements 301, triggered_effect 212
+qualityinfo.xml   /   quality 7, qualityinfo 1
+quests.xml   /   property 821, reward 716, variable 298, quest 229, objective 111, action 16
+recipes.xml   /   ingredient 1891, recipe 588, passive_effect 532, effect_group 204, wildcard_forge_category 32, recipes 1
+rwgmixer.xml   /   property 365, prefab_spawn_adjust 114, township 11, district 11, streettile 8, world 4
+shapes.xml   /   property 17800, shape 2245, drop 258, category 14, shapes 1, categories 1
+sounds.xml   /   AudioClip 7605, SoundDataNode 2472, MaxVoices 2472, MaxRepeatRate 2472, AudioSource 2470, LocalCrouchVolumeScale 2456
+spawning.xml   /   property 227, spawn 54, day 27, entityspawner 27, biome 5, spawning 1
+subtitles.xml   /   Subtitle 1336, Color 3, SpeakerColors 1, Subtitles 1
+traders.xml   /   item 921, entry 83, trader_item_group 54, traderstage_template 36, trader_items 14, trader_info 10
+twitch_events.xml   /   gift_sub_event 20, raid_event 11, sub_event 8, events_preset 4, hype_train_event 3, channel_point_event 3
+twitch.xml   /   property 6094, cooldown_addition 381, action 353, vote_entry 339, random_group 23, cooldown_entry 17
+ui_display.xml   /   display_entry 567, item_display_info 187, crafting_category 31, trader_category 10, crafting_category_list 7, trader_category_display 1
+utilityai.xml   /   consideration 39, action 15, task 15, ai_package 4, ai_packages 1, utility_ai 1
+vehicles.xml   /   property 556, vehicle 6, vehicles 1
+videos.xml   /   Videos 1
+weathersurvival.xml   /   TemperatureHeight 1, weathersurvival 1
+worldglobal.xml   /   property 14, environment 1, worldglobal 1
+Datenregister   /   UL
+Je Datei folgen die häufigsten XML-Elemente mit ihrer Anzahl im Rohbestand. Patchbefehle und verschachtelte Elemente zählen mit. Die Zahlen geben keine spielbaren Objektmengen an.
+archetypes.xml   /   configs 1
+biomes.xml   /   decoration 24, blockontop 7, set 7, removeattribute 5, layer 5, resource 4
+blockplaceholders.xml   /   block 897, randomizer 197, Subquake 1, append 1
+blocks.xml   /   property 27394, set 3373, drop 2400, block 841, append 75, dropextendsoff 52
+buffs.xml   /   triggered_effect 506, requirement 325, effect_group 213, passive_effect 146, stack_type 79, duration 66
+challenges.xml   /   objective 59, set 18, remove 10, challenge 10, insertBefore 1, Subquake 1
+dialogs.xml   /   response_entry 62, response 36, quest_entry 35, requirement 34, statement 18, action 7
+entityclasses.xml   /   property 426, passive_effect 55, set 46, entity_class 46, drop 40, triggered_effect 20
+entitygroups.xml   /   entitygroup 24, set 4, Subquake 1, append 1
+gameevents.xml   /   property 28, action 8, set 7, Subquake 1, requirement 1
+gamestages.xml   /   spawn 433, gamestage 339, set 35, spawner 5, group 3, Subquake 1
+item_modifiers.xml   /   property 1269, passive_effect 226, effect_group 201, requirement 172, triggered_effect 172, item_property_overrides 170
+items.xml   /   property 7218, passive_effect 1404, triggered_effect 495, effect_group 441, set 424, item 393
+loot.xml   /   include 5, Subquake 1, set 1
+materials.xml   /   property 874, material 97, set 8, Subquake 1, append 1
+misc.xml   /   Subquake 1
+nav_objects.xml   /   property 83, onscreen_settings 9, nav_object_class 7, map_settings 4, compass_settings 3, set 2
+npc.xml   /   npc_info 8, append 3, relationship 2, Subquake 1, faction 1
+painting.xml   /   set 17, Subquake 1
+physicsbodies.xml   /   property 520, collider 52, body 4, Subquake 1, append 1
+progression.xml   /   effect_group 368, requirement 265, passive_effect 220, book 152, triggered_effect 145, perk 102
+qualityinfo.xml   /   quality 10, Subquake 1, set 1
+quests.xml   /   property 960, reward 769, variable 316, objective 124, set 92, action 27
+recipes.xml   /   ingredient 3810, recipe 893, wildcard_forge_category 44, output 36, effect_group 13, passive_effect 13
+rwgmixer.xml   /   Subquake 1
+shapes.xml   /   category 20, Subquake 1, append 1
+sounds.xml   /   AudioClip 1147, SoundDataNode 235, AudioSource 235, MaxVoices 235, MaxRepeatRate 235, LocalCrouchVolumeScale 234
+spawning.xml   /   spawn 47, set 5, Subquake 1
+traders.xml   /   item 1798, entry 322, trader_item_group 182, traderstage_template 61, trader_info 17, trader_items 15
+ui_display.xml   /   display_entry 567, crafting_category 189, set 100, item_display_info 64, crafting_category_list 40, remove 12
+vehicles.xml   /   property 4342, vehicle 29, set 8, remove 2, append 1, Subquake 1
+worldglobal.xml   /   set 1, Subquake 1
+Datenregister   /   UL · Custom
+Je Datei folgen die häufigsten XML-Elemente mit ihrer Anzahl im Rohbestand. Patchbefehle und verschachtelte Elemente zählen mit. Die Zahlen geben keine spielbaren Objektmengen an.
+blocks_crops.xml   /   property 732, set 85, drop 75, block 3, append 2, dropextendsoff 2
+blocks_doors.xml   /   property 3517, set 428, drop 376, block 126, append 21, dropextendsoff 1
+blocks_fixes.xml   /   property 9, set 3, Subquake 1
+blocks_terrain.xml   /   property 768, drop 180, set 53, block 5, insertAfter 3, Subquake 1
+blocks_trees.xml   /   property 1167, drop 301, set 170, dropextendsoff 2, Subquake 1
+blocks_vehicles.xml   /   property 2995, drop 398, set 359, block 99, dropextendsoff 3, append 2
+buffs_headcandle.xml   /   triggered_effect 53, requirement 30, effect_group 19, buff 8, stack_type 8, duration 8
+buffs_headgear.xml   /   triggered_effect 158, requirement 75, effect_group 60, duration 25, stack_type 25, buff 25
+buffs_lungs.xml   /   triggered_effect 56, requirement 44, effect_group 26, passive_effect 10, duration 6, stack_type 6
+buffs_progression.xml   /   triggered_effect 329, requirement 262, effect_group 105, passive_effect 89, stack_type 36, duration 28
+dialogs_test.xml   /   response_entry 54, quest_entry 35, response 28, requirement 23, statement 15, action 4
+items_armor.xml   /   property 2608, effect_group 421, passive_effect 405, item 209, triggered_effect 192, requirement 81
+items_bundles.xml   /   property 622, set 92, item 2, Subquake 1, append 1
+items_effects.xml   /   passive_effect 579, effect_group 84, requirement 62, triggered_effect 56, insertAfter 47, set 16
+items_vehicles.xml   /   property 715, item 185, passive_effect 64, effect_group 16, set 5, append 1
+loot_containers.xml   /   lootcontainer 321, item 315, Subquake 1, append 1
+loot_groups.xml   /   item 3317, lootgroup 783, requirement 3, Subquake 1, append 1
+loot_quests_and_airdrops.xml   /   item 159, lootgroup 74, Subquake 1, append 1
+loot_templates.xml   /   loot 2144, qualitytemplate 118, lootprobtemplate 31, lootqualitytemplate 19, lootqualitytemplates 2, loot_settings 1
+loot_twitch.xml   /   item 130, lootgroup 66, Subquake 1, append 1
+recipes_armor.xml   /   ingredient 430, recipe 71, Subquake 1, append 1
+recipes_extractors.xml   /   output 65, extractor 15, ingredient 2, Subquake 1, append 1
+recipes_maintenance.xml   /   ingredient 8159, repair 1244, upgrade 810, modify 100, Subquake 1, append 1
+recipes_recycler.xml   /   output 979, recycle 289, Subquake 1, append 1
+recipes_research.xml   /   ingredient 3299, research 588, unlocks 471, Subquake 1, append 1
+recipes_skills.xml   /   skill 622, requirement 306, passive_effect 220, effect_group 156, triggered_effect 144, progression 127
+recipes_upgrades.xml   /   ingredient 147, upgrade 17, Subquake 1, append 1
+recipes_vehicles.xml   /   ingredient 411, vehicle 38, Subquake 1, append 1
+sounds_hugh.xml   /   AudioClip 135, NoiseScale 7, set 7, MaxVoices 7, LocalCrouchVolumeScale 7, CrouchNoiseScale 7

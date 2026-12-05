@@ -1,0 +1,326 @@
+using System;
+using System.Collections.Generic;
+using Godot;
+using LordSurvival.Core;
+using LordSurvival.World;
+
+namespace LordSurvival.Actors;
+
+public enum ZState : byte { Free = 0, Idle, Wander, Chase, Investigate, Horde }
+
+/// <summary>
+/// Datenorientierte Zombie-Simulation (Kapitel 10, 10a, 10c, 10e).
+/// Nahe Figuren werden jedes Tick einzeln berechnet, mittlere gestaffelt, ferne vereinfacht.
+/// Läuft ohne Szene, damit Leistung und Verhalten headless messbar sind.
+/// </summary>
+public sealed class ZombieSim
+{
+    public const int Capacity = 6000;
+    public const float NearDist = 70f, MidDist = 220f;
+
+    public readonly float[] X = new float[Capacity], Z = new float[Capacity], Y = new float[Capacity];
+    public readonly float[] Heading = new float[Capacity], Speed = new float[Capacity], Hp = new float[Capacity];
+    public readonly float[] TX = new float[Capacity], TZ = new float[Capacity], Timer = new float[Capacity];
+    public readonly float[] HomeX = new float[Capacity], HomeZ = new float[Capacity];
+    public readonly float[] RouteS = new float[Capacity], Lat = new float[Capacity];
+    public readonly float[] Anim = new float[Capacity], AttackCd = new float[Capacity], Scale = new float[Capacity];
+    public readonly float[] Moving = new float[Capacity];
+    public readonly int[] HordeId = new int[Capacity];
+    public readonly long[] Tile = new long[Capacity];
+    public readonly byte[] Lod = new byte[Capacity], Tint = new byte[Capacity];
+    public readonly ZState[] State = new ZState[Capacity];
+
+    private readonly Stack<int> _free = new();
+    private readonly WorldGen _w;
+    private readonly HordeDirector _hordes;
+    private int _tick;
+
+    public int Active { get; private set; }
+    public int CountNear, CountMid, CountFar, CountChasing;
+
+    // Spatial Hash für Abstand untereinander (nur nahe Figuren)
+    private readonly Dictionary<long, List<int>> _hash = new();
+    private readonly Stack<List<int>> _listPool = new();
+
+    public event Action<int> OnDied;
+
+    public ZombieSim(WorldGen w, HordeDirector hordes)
+    {
+        _w = w; _hordes = hordes;
+        for (int i = Capacity - 1; i >= 0; i--) _free.Push(i);
+    }
+
+    public int Spawn(float x, float z, Random rnd, ZState st = ZState.Idle, int horde = -1, long tile = long.MinValue)
+    {
+        if (_free.Count == 0) return -1;
+        int i = _free.Pop();
+        X[i] = x; Z[i] = z; Y[i] = _w.Height(x, z);
+        HomeX[i] = x; HomeZ[i] = z; TX[i] = x; TZ[i] = z;
+        Heading[i] = (float)(rnd.NextDouble() * Math.Tau);
+        Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
+        Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
+        AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0;
+        Active++;
+        return i;
+    }
+
+    public void Kill(int i)
+    {
+        if (State[i] == ZState.Free) return;
+        OnDied?.Invoke(i);
+        if (HordeId[i] >= 0) _hordes.ReportLoss(HordeId[i]);
+        Remove(i);
+    }
+
+    /// <summary>Entfernt ohne Tod (z. B. Horde verlässt die Welt).</summary>
+    public void Remove(int i)
+    {
+        if (State[i] == ZState.Free) return;
+        State[i] = ZState.Free; HordeId[i] = -1;
+        _free.Push(i); Active--;
+    }
+
+    public void Clear()
+    {
+        for (int i = 0; i < Capacity; i++) if (State[i] != ZState.Free) { State[i] = ZState.Free; }
+        _free.Clear();
+        for (int i = Capacity - 1; i >= 0; i--) _free.Push(i);
+        Active = 0;
+    }
+
+    public struct PlayerSense
+    {
+        public Vector3 Pos;
+        public float NoiseRadius;   // Geräusch (Sprinten, Schlagen ...)
+        public float SightRadius;   // Sichtweite (Tageszeit, Haltung, Licht)
+        public bool Valid;          // tot / im Menü -> false
+        public bool Sheltered;      // Spieler in einem Gebäude: hörbar, aber weder sichtbar noch angreifbar (M1-Vereinfachung)
+    }
+
+    public readonly struct Attack { public readonly int Zombie; public readonly float Damage; public Attack(int z, float d) { Zombie = z; Damage = d; } }
+    public readonly List<Attack> Attacks = new();
+
+    public void Update(float dt, PlayerSense p, Random rnd)
+    {
+        _tick++;
+        Attacks.Clear();
+        CountNear = CountMid = CountFar = CountChasing = 0;
+        BuildHash(p.Pos);
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] == ZState.Free) continue;
+            float dx = p.Pos.X - X[i], dz = p.Pos.Z - Z[i];
+            float d2 = dx * dx + dz * dz;
+            byte lod = d2 < NearDist * NearDist ? (byte)0 : d2 < MidDist * MidDist ? (byte)1 : (byte)2;
+            Lod[i] = lod;
+            if (lod == 0) CountNear++; else if (lod == 1) CountMid++; else CountFar++;
+            if (State[i] == ZState.Chase) CountChasing++;
+            int every = lod == 0 ? 1 : lod == 1 ? 4 : 16;
+            if ((_tick + i) % every != 0) continue;
+            Step(i, dt * every, lod, p, MathF.Sqrt(d2), rnd);
+        }
+    }
+
+    private void Step(int i, float dt, byte lod, PlayerSense p, float dist, Random rnd)
+    {
+        if (AttackCd[i] > 0) AttackCd[i] -= dt;
+        Timer[i] -= dt;
+
+        // Wahrnehmung: Geräusch, Sicht, letzte bekannte Position (Kapitel 10)
+        if (p.Valid && lod < 2 && MathF.Abs(p.Pos.Y - Y[i]) < 12f)
+        {
+            bool heard = dist < p.NoiseRadius;
+            bool seen = !p.Sheltered && dist < p.SightRadius && Facing(i, p.Pos, 0.2f);
+            if (heard || seen || dist < 2.2f)
+            {
+                if (State[i] != ZState.Chase) Timer[i] = 0;
+                State[i] = ZState.Chase;
+                TX[i] = p.Pos.X; TZ[i] = p.Pos.Z;
+                Timer[i] = MathF.Max(Timer[i], seen ? 14f : 9f);
+            }
+        }
+
+        float speed = 0f;
+        switch (State[i])
+        {
+            case ZState.Idle:
+                if (Timer[i] <= 0)
+                {
+                    State[i] = ZState.Wander;
+                    float a = (float)(rnd.NextDouble() * Math.Tau), r = 4f + (float)rnd.NextDouble() * 22f;
+                    TX[i] = HomeX[i] + MathF.Cos(a) * r; TZ[i] = HomeZ[i] + MathF.Sin(a) * r;
+                    Timer[i] = 25f;
+                }
+                break;
+            case ZState.Wander:
+                speed = Speed[i] * 0.55f;
+                if (Timer[i] <= 0 || Arrived(i, 1.2f)) { State[i] = ZState.Idle; Timer[i] = 4f + (float)rnd.NextDouble() * 14f; }
+                break;
+            case ZState.Investigate:
+                speed = Speed[i] * 1.1f;
+                if (Timer[i] <= 0 || Arrived(i, 1.5f)) { State[i] = HordeId[i] >= 0 ? ZState.Horde : ZState.Idle; Timer[i] = 6f; HomeX[i] = X[i]; HomeZ[i] = Z[i]; }
+                break;
+            case ZState.Chase:
+                speed = Speed[i] * (p.SightRadius < 25f ? 3.6f : 3.0f); // nachts schneller
+                if (Timer[i] <= 0)
+                {
+                    // Spur verloren: Horde-Mitglieder kehren zum Zug zurück
+                    if (HordeId[i] >= 0) State[i] = ZState.Horde;
+                    else { State[i] = ZState.Idle; HomeX[i] = X[i]; HomeZ[i] = Z[i]; Timer[i] = 5f; }
+                }
+                else if (p.Valid && !p.Sheltered && lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
+                {
+                    speed = 0;
+                    if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; Attacks.Add(new Attack(i, 7f + (float)rnd.NextDouble() * 4f)); }
+                }
+                break;
+            case ZState.Horde:
+            {
+                var h = _hordes.Get(HordeId[i]);
+                if (h == null) { HordeId[i] = -1; State[i] = ZState.Idle; break; }
+                RouteS[i] += h.Speed * Speed[i] * dt;
+                if (RouteS[i] > h.Length + 60f) { _hordes.ReportExit(HordeId[i]); Remove(i); return; }
+                var target = h.PointAt(RouteS[i], Lat[i]);
+                TX[i] = target.X; TZ[i] = target.Y;
+                if (lod == 2)
+                {
+                    // Fernsimulation: entlang der Route fortschreiben
+                    X[i] = target.X; Z[i] = target.Y; Y[i] = _w.Height(X[i], Z[i]);
+                    Moving[i] = 1f;
+                    return;
+                }
+                float off = MathF.Sqrt((TX[i] - X[i]) * (TX[i] - X[i]) + (TZ[i] - Z[i]) * (TZ[i] - Z[i]));
+                speed = h.Speed * Speed[i] * (off > 4f ? 1.8f : 1f);
+                break;
+            }
+        }
+
+        if (speed > 0)
+        {
+            float dx = TX[i] - X[i], dz = TZ[i] - Z[i];
+            float d = MathF.Sqrt(dx * dx + dz * dz);
+            if (d > 0.05f)
+            {
+                float step = MathF.Min(d, speed * dt);
+                X[i] += dx / d * step; Z[i] += dz / d * step;
+                float want = MathF.Atan2(dx, dz);
+                Heading[i] = LerpAngle(Heading[i], want, MathF.Min(1f, dt * 6f));
+            }
+            Moving[i] = speed;
+        }
+        else Moving[i] = 0;
+
+        if (lod == 0) Separate(i);
+        if (lod < 2) _w.Obstacles.PushOut(ref X[i], ref Z[i], 0.35f);
+        Y[i] = _w.Height(X[i], Z[i]);
+        Anim[i] += dt * (0.5f + Moving[i] * 2.4f);
+    }
+
+    private bool Arrived(int i, float r) => (TX[i] - X[i]) * (TX[i] - X[i]) + (TZ[i] - Z[i]) * (TZ[i] - Z[i]) < r * r;
+
+    private bool Facing(int i, Vector3 p, float minDot)
+    {
+        float dx = p.X - X[i], dz = p.Z - Z[i];
+        float l = MathF.Sqrt(dx * dx + dz * dz);
+        if (l < 0.01f) return true;
+        return (dx * MathF.Sin(Heading[i]) + dz * MathF.Cos(Heading[i])) / l > minDot;
+    }
+
+    private static float LerpAngle(float a, float b, float t)
+    {
+        float d = (b - a) % MathF.Tau;
+        if (d > MathF.PI) d -= MathF.Tau; else if (d < -MathF.PI) d += MathF.Tau;
+        return a + d * t;
+    }
+
+    private const float HashCell = 2f;
+    private static long HKey(int x, int z) => ((long)x << 32) ^ (uint)z;
+
+    private void BuildHash(Vector3 center)
+    {
+        foreach (var l in _hash.Values) { l.Clear(); _listPool.Push(l); }
+        _hash.Clear();
+        float r2 = (NearDist + 5) * (NearDist + 5);
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] == ZState.Free) continue;
+            float dx = X[i] - center.X, dz = Z[i] - center.Z;
+            if (dx * dx + dz * dz > r2) continue;
+            long k = HKey((int)MathF.Floor(X[i] / HashCell), (int)MathF.Floor(Z[i] / HashCell));
+            if (!_hash.TryGetValue(k, out var l)) { l = _listPool.Count > 0 ? _listPool.Pop() : new List<int>(8); _hash[k] = l; }
+            l.Add(i);
+        }
+    }
+
+    private void Separate(int i)
+    {
+        int cx = (int)MathF.Floor(X[i] / HashCell), cz = (int)MathF.Floor(Z[i] / HashCell);
+        for (int gx = cx - 1; gx <= cx + 1; gx++)
+            for (int gz = cz - 1; gz <= cz + 1; gz++)
+            {
+                if (!_hash.TryGetValue(HKey(gx, gz), out var l)) continue;
+                foreach (int j in l)
+                {
+                    if (j == i) continue;
+                    float dx = X[i] - X[j], dz = Z[i] - Z[j], d2 = dx * dx + dz * dz;
+                    if (d2 < 0.36f && d2 > 1e-6f)
+                    {
+                        float d = MathF.Sqrt(d2), push = (0.6f - d) * 0.5f;
+                        X[i] += dx / d * push; Z[i] += dz / d * push;
+                    }
+                }
+            }
+    }
+
+    /// <summary>Nahkampftreffer im Kegel vor dem Spieler. Gibt die getroffene Figur zurück oder -1.</summary>
+    public int HitCone(Vector3 origin, Vector3 forward, float range, float minDot, float damage, float knock)
+    {
+        int best = -1; float bestD = range;
+        var f = new Vector2(forward.X, forward.Z).Normalized();
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] == ZState.Free || Lod[i] != 0) continue;
+            float dx = X[i] - origin.X, dz = Z[i] - origin.Z;
+            float d = MathF.Sqrt(dx * dx + dz * dz);
+            if (d > bestD || d < 0.01f) continue;
+            if (MathF.Abs(Y[i] + 1f - origin.Y) > 1.8f) continue;
+            if ((dx * f.X + dz * f.Y) / d < minDot) continue;
+            best = i; bestD = d;
+        }
+        if (best >= 0)
+        {
+            Hp[best] -= damage;
+            X[best] += f.X * knock; Z[best] += f.Y * knock;
+            State[best] = ZState.Chase; Timer[best] = 12f; TX[best] = origin.X; TZ[best] = origin.Z;
+            AttackCd[best] = MathF.Max(AttackCd[best], 0.6f);
+            if (Hp[best] <= 0) Kill(best);
+        }
+        return best;
+    }
+
+    /// <summary>Ein Geräusch lockt Zombies im Umkreis an (Kapitel 10, anlockende Aktivitäten).</summary>
+    public void Noise(Vector3 at, float radius)
+    {
+        float r2 = radius * radius;
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] is ZState.Free or ZState.Chase) continue;
+            float dx = X[i] - at.X, dz = Z[i] - at.Z;
+            if (dx * dx + dz * dz > r2) continue;
+            State[i] = ZState.Investigate; TX[i] = at.X; TZ[i] = at.Z; Timer[i] = 30f;
+        }
+    }
+
+    public int CountWithin(Vector2 c, float r)
+    {
+        int n = 0; float r2 = r * r;
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] == ZState.Free) continue;
+            float dx = X[i] - c.X, dz = Z[i] - c.Y;
+            if (dx * dx + dz * dz <= r2) n++;
+        }
+        return n;
+    }
+}
