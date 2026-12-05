@@ -55,6 +55,7 @@ public static class TestRunner
         Run(BunkerLayouts);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
+        Run(BunkerZombies);
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
@@ -401,5 +402,46 @@ public static class TestRunner
         bool limit = r2 == WorldGen.DigResult.TooDeep || r2 == WorldGen.DigResult.Building || r2 == WorldGen.DigResult.OpenedBunker;
         bool ok = opened && limit && w.Edits.Count >= 2;
         Check("Graben: Grube bis 6 m, Durchbruch öffnet Bunkerdecke", ok, $"Durchbruch nach {swings} Schlägen ({res}), freie Fläche {n2} Schläge bis {r2}, geänderte Punkte {w.Edits.Count}");
+    }
+
+    // Kapitel 01c: Gegner in Anlagen finden über Türen zum Spieler, Sperre hält sie zurück
+    private static void BunkerZombies()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var hordes = new HordeDirector(w, w.SeedHash, 8);
+        var sim = new ZombieSim(w, hordes);
+        var rnd = new Random(5);
+        int reached = 0, tried = 0, leftArea = 0, blocked = 0, lockedTried = 0;
+        foreach (var b in w.Bunkers.Where(x => x.Rooms.Count >= 3))
+        {
+            // vom am weitesten entfernten Raum (ohne Sperre) zum Einstiegsraum
+            int far = Enumerable.Range(1, b.Rooms.Count - 1).Where(k => !b.BehindLock(k)).OrderByDescending(k => b.WorldRect(b.Rooms[k]).GetCenter().DistanceTo(b.Shaft)).FirstOrDefault();
+            if (far <= 0) continue;
+            tried++;
+            sim.Clear();
+            int z = sim.SpawnInBunker(b, far, rnd);
+            var c0 = b.WorldRect(b.Rooms[0]).GetCenter();
+            var sense = new ZombieSim.PlayerSense { Pos = new Vector3(c0.X, b.FloorY, c0.Y), NoiseRadius = 60, SightRadius = 20, Valid = true, Sheltered = true, Bunker = b.Id };
+            bool ok = false;
+            for (int t = 0; t < 120 * 40 && !ok; t++)
+            {
+                sim.Update(1f / 120f, sense, rnd);
+                if (!b.Walkable(sim.X[z], sim.Z[z], 0.15f)) leftArea++;
+                if (new Vector2(sim.X[z] - c0.X, sim.Z[z] - c0.Y).Length() < 1.6f) ok = true;
+            }
+            if (ok) reached++;
+            if (b.LockedRoom >= 0)
+            {
+                lockedTried++;
+                sim.Clear();
+                b.LockOpen = false;
+                int zl = sim.SpawnInBunker(b, b.LockedRoom, rnd);
+                for (int t = 0; t < 120 * 20; t++) sim.Update(1f / 120f, sense, rnd);
+                if (b.BehindLock(b.RoomAt(sim.X[zl], sim.Z[zl]))) blocked++;
+            }
+        }
+        bool pass = tried > 0 && reached == tried && leftArea == 0 && blocked == lockedTried;
+        Check("Bunkerzombies: Weg über Türen zum Spieler, keine Wände durchlaufen, Sperre hält", pass,
+            $"erreicht {reached}/{tried} Anlagen in ≤ 40 s, Bilder außerhalb {leftArea}, hinter Sperre geblieben {blocked}/{lockedTried}");
     }
 }

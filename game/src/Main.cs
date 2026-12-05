@@ -36,6 +36,7 @@ public partial class Main : Node3D
     private readonly List<Structure> _structs = new();
     private InteractWorld _iw = new();
     private readonly HashSet<int> _bunkersFound = new();
+    private readonly HashSet<int> _bunkersPopulated = new();
     private Interactable _lookInteract;
     private readonly Random _rnd = new();
     private readonly FrameStats _frames = new(1200);
@@ -133,12 +134,12 @@ public partial class Main : Node3D
         while (_busy || !_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         for (int f = 0; f < 30; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         GD.Print($"RAUCHTEST: geladen, Zombies vorher {zBefore}, nachher {_sim.Active}, Spieler {_player.GlobalPosition}");
-        GD.Print($"RAUCHTEST M2 nach Laden: Zustände {_iw.All.Count(i => i.State != 0)} (vorher {_smokeStates}), zerstörte Bauteile {_structs.Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}");
+        GD.Print($"RAUCHTEST M2 nach Laden: Zustände {_iw.All.Count(i => i.State != 0)} (vorher {_smokeStates}), zerstörte Bauteile {_structs.Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
         GD.Print("RAUCHTEST: Ende");
         GetTree().Quit(0);
     }
 
-    private int _smokeStates, _smokeDead, _smokeEdits;
+    private int _smokeStates, _smokeDead, _smokeEdits, _smokeBz;
 
     private async Task Frames(int n) { for (int f = 0; f < n; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
 
@@ -236,6 +237,8 @@ public partial class Main : Node3D
         _smokeStates = _iw.All.Count(i => i.State != 0);
         _smokeDead = _structs.Sum(x => x.Pieces.Count(pc => !pc.Alive));
         _smokeEdits = _w.Edits.Count;
+        _smokeBz = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0);
+        GD.Print($"RAUCHTEST M2: Bunkerzombies {_smokeBz} in {_bunkersPopulated.Count} Anlagen, Treffer auf Spieler im Bunker möglich: {_player.Surv.Health:0} Gesundheit");
         await Teleport(new Vector3(_spawn.X, _w.Height(_spawn.X, _spawn.Y) + 0.3f, _spawn.Y));
     }
 
@@ -317,7 +320,7 @@ public partial class Main : Node3D
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
         _containers.Clear(); _looted.Clear(); _discovered.Clear(); _kills = 0;
-        _iw = new InteractWorld(); _structs.Clear(); _bunkersFound.Clear();
+        _iw = new InteractWorld(); _structs.Clear(); _bunkersFound.Clear(); _bunkersPopulated.Clear();
         var swB = Stopwatch.StartNew();
         foreach (var s in _w.Settlements) { var st = BuildingFactory.Build(_w, s, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         foreach (var bk in _w.Bunkers) { var st = BunkerFactory.Build(_w, bk, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
@@ -514,10 +517,12 @@ public partial class Main : Node3D
         float dt = (float)delta;
         var p = _player.GlobalPosition;
         _simWatch.Restart();
+        var inBunker = _w.BunkerAt(p);
         _sim.Update(dt, new ZombieSim.PlayerSense
         {
             Pos = p, NoiseRadius = _player.NoiseRadius, SightRadius = _player.SightRadius(_env.Daylight), Valid = !_player.Surv.Dead,
-            Sheltered = _w.Obstacles.Inside(p.X, p.Z, -0.2f) || _w.BunkerAt(p) != null,
+            Sheltered = _w.Obstacles.Inside(p.X, p.Z, -0.2f) || inBunker != null,
+            Bunker = inBunker?.Id ?? -1,
         }, _rnd);
         _simWatch.Stop();
         _simMs = _simMs * 0.95 + _simWatch.Elapsed.TotalMilliseconds * 0.05;
@@ -580,6 +585,7 @@ public partial class Main : Node3D
             _tSlow = 1f;
             _prevSlow = true;
             _prevSpawned = _pop.Update(p, _clock.TotalHours, _rnd);
+            PopulateBunkers(p);
             var bkHere = _w.BunkerAt(p);
             if (bkHere != null && _bunkersFound.Add(bkHere.Id))
                 _hud.Message($"Bunker entdeckt: Stufe {bkHere.Tier} · {bkHere.TierName} ({bkHere.Rooms.Count(r => !r.Corridor)} Räume)", _now, 7);
@@ -784,7 +790,7 @@ public partial class Main : Node3D
             d.Zombies.Add(new ZombieRec
             {
                 X = _sim.X[i], Z = _sim.Z[i], H = _sim.Heading[i], Hp = _sim.Hp[i], Sp = _sim.Speed[i], S = _sim.RouteS[i], Lat = _sim.Lat[i],
-                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i],
+                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1,
             });
         }
         foreach (var h in _hordes.Hordes.Values)
@@ -813,6 +819,7 @@ public partial class Main : Node3D
         d.DugHoles = _w.DugHoles.ToList();
         d.BunkersFound = _bunkersFound.ToList();
         d.Powered = _iw.Powered.ToList();
+        d.BunkersPopulated = _bunkersPopulated.ToList();
         return d;
     }
 
@@ -852,6 +859,7 @@ public partial class Main : Node3D
             if (i < 0) break;
             _sim.Heading[i] = z.H; _sim.Hp[i] = z.Hp; _sim.Speed[i] = z.Sp; _sim.RouteS[i] = z.S; _sim.Lat[i] = z.Lat;
             _sim.HomeX[i] = z.HX; _sim.HomeZ[i] = z.HZ; _sim.Scale[i] = z.Sc; _sim.Tint[i] = (byte)z.Tint;
+            if (z.B > 0 && z.B - 1 < _w.Bunkers.Count) _sim.PlaceInBunker(i, _w.Bunkers[z.B - 1]);
             if (z.Hid >= 0 && _hordes.Hordes.TryGetValue(z.Hid, out var h)) h.Alive++;
         }
         _pop.Tiles.Clear();
@@ -997,6 +1005,8 @@ public partial class Main : Node3D
         foreach (var (id, hp) in d.InteractHp) if (id >= 0 && id < _iw.All.Count) _iw.All[id].Hp = hp;
         foreach (var (id, state) in d.InteractStates) if (id >= 0 && id < _iw.All.Count) _iw.SetState(_iw.All[id], state);
         foreach (var b in d.BunkersFound) _bunkersFound.Add(b);
+        foreach (var b in d.BunkersPopulated) _bunkersPopulated.Add(b);
+        SyncLocks();
     }
 
     private float StructureDamage()
@@ -1041,7 +1051,7 @@ public partial class Main : Node3D
         {
             var it = _iw.All[col.GetMeta("interact").AsInt32()];
             if (it.MaxHp <= 0) return;
-            if (_iw.Damage(it, StructureDamage(), out float fr)) { _player.Noise(25f, 1f); _hud.Message("Eingeschlagen. Der Weg ist frei.", _now, 3); OnOpened(it); }
+            if (_iw.Damage(it, StructureDamage(), out float fr)) { _player.Noise(25f, 1f); _hud.Message("Eingeschlagen. Der Weg ist frei.", _now, 3); OnOpened(it); SyncLocks(); }
             else _hud.Message($"{KindName(it.Kind)}: {fr * 100:0} %", _now, 1.5f);
             return;
         }
@@ -1132,6 +1142,7 @@ public partial class Main : Node3D
                 if (it.Bunker < 0 || !_iw.Powered.Contains(it.Bunker)) { _hud.Message("Ohne Strom bewegt sich die Sicherheitstür nicht.", _now, 3); return; }
                 if (it.State == 1 && Blocking(it)) { _hud.Message("Du stehst im Weg.", _now, 2); return; }
                 _iw.SetState(it, it.State == 0 ? 1 : 0);
+                SyncLocks();
                 _player.Noise(12f, 1f);
                 break;
             case IKind.Note:
@@ -1151,6 +1162,27 @@ public partial class Main : Node3D
         var closed = it.BasePos + (it.Kind == IKind.Door ? new Basis(Vector3.Up, it.BaseYaw) * it.Body.Position : Vector3.Zero);
         var d = new Vector2(p.X - closed.X, p.Z - closed.Z).Length();
         return d < (it.Kind == IKind.Hatch ? 0.95f : 0.9f) && p.Y < closed.Y + 1.0f && p.Y > closed.Y - 2.4f;
+    }
+
+    /// <summary>Bunkerbewohner beim ersten Annähern erzeugen (Stufe 1: selten, 2: wenige, 3: mittlere Dichte). Danach bleiben sie im Spielstand.</summary>
+    private void PopulateBunkers(Vector3 p)
+    {
+        foreach (var b in _w.Bunkers)
+        {
+            if (_bunkersPopulated.Contains(b.Id)) continue;
+            if (new Vector2(p.X, p.Z).DistanceTo(b.Shaft) > 90f) continue;
+            _bunkersPopulated.Add(b.Id);
+            var rnd = new Random((int)(Rng.Mix(_w.SeedHash, (ulong)b.Id + 31337) & 0x7FFFFFFF));
+            int n = b.Tier switch { 1 => rnd.Next(0, 2), 2 => rnd.Next(1, 4), _ => rnd.Next(6, 11) };
+            var rooms = Enumerable.Range(0, b.Rooms.Count).Where(k => !b.Rooms[k].Corridor && (k != 0 || b.Rooms.Count == 1)).ToList();
+            for (int k = 0; k < n && rooms.Count > 0; k++) _sim.SpawnInBunker(b, rooms[rnd.Next(rooms.Count)], rnd);
+        }
+    }
+
+    private void SyncLocks()
+    {
+        foreach (var it in _iw.All)
+            if (it.Kind == IKind.SecDoor && it.Bunker >= 0) _w.Bunkers[it.Bunker].LockOpen = it.State != 0;
     }
 
     private void OnOpened(Interactable it)

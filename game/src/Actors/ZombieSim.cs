@@ -26,6 +26,8 @@ public sealed class ZombieSim
     public readonly float[] Anim = new float[Capacity], AttackCd = new float[Capacity], Scale = new float[Capacity];
     public readonly float[] Moving = new float[Capacity];
     public readonly int[] HordeId = new int[Capacity];
+    public readonly short[] BunkerId = new short[Capacity];   // -1 = an der Oberfläche
+    private readonly short[] _bRoom = new short[Capacity];    // zuletzt sicher erkannter Raum (Türdurchgänge sind mehrdeutig)
     public readonly long[] Tile = new long[Capacity];
     public readonly byte[] Lod = new byte[Capacity], Tint = new byte[Capacity];
     public readonly ZState[] State = new ZState[Capacity];
@@ -60,9 +62,27 @@ public sealed class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1;
         Active++;
         return i;
+    }
+
+    /// <summary>Zombie in einem Bunkerraum (Kapitel 01c: Gegnerdichte je Stufe).</summary>
+    public int SpawnInBunker(Bunker b, int room, Random rnd)
+    {
+        var wr = b.WorldRect(b.Rooms[room]).Grow(-0.8f);
+        float x = wr.Position.X + (float)rnd.NextDouble() * wr.Size.X, z = wr.Position.Y + (float)rnd.NextDouble() * wr.Size.Y;
+        int i = Spawn(x, z, rnd);
+        if (i < 0) return -1;
+        PlaceInBunker(i, b);
+        return i;
+    }
+
+    public void PlaceInBunker(int i, Bunker b)
+    {
+        BunkerId[i] = (short)b.Id; Y[i] = b.FloorY; Tile[i] = long.MinValue;
+        _bRoom[i] = (short)b.RoomAt(X[i], Z[i]);
+        if (State[i] is ZState.Horde or ZState.Investigate) State[i] = ZState.Idle;
     }
 
     public void Kill(int i)
@@ -96,6 +116,7 @@ public sealed class ZombieSim
         public float SightRadius;   // Sichtweite (Tageszeit, Haltung, Licht)
         public bool Valid;          // tot / im Menü -> false
         public bool Sheltered;      // Spieler in einem Gebäude: hörbar, aber weder sichtbar noch angreifbar (M1-Vereinfachung)
+        public int Bunker;          // Bunker des Spielers, -1 = keiner
     }
 
     public readonly struct Attack { public readonly int Zombie; public readonly float Damage; public Attack(int z, float d) { Zombie = z; Damage = d; } }
@@ -126,6 +147,7 @@ public sealed class ZombieSim
     {
         if (AttackCd[i] > 0) AttackCd[i] -= dt;
         Timer[i] -= dt;
+        if (BunkerId[i] >= 0) { BunkerStep(i, dt, lod, p, dist, rnd); return; }
 
         // Wahrnehmung: Geräusch, Sicht, letzte bekannte Position (Kapitel 10)
         if (p.Valid && lod < 2 && MathF.Abs(p.Pos.Y - Y[i]) < 12f)
@@ -217,6 +239,105 @@ public sealed class ZombieSim
         Anim[i] += dt * (0.5f + Moving[i] * 2.4f);
     }
 
+    /// <summary>Bewegung innerhalb einer Anlage: Räume und Türen statt Gelände, Wahrnehmung nur in derselben Anlage.</summary>
+    private void BunkerStep(int i, float dt, byte lod, PlayerSense p, float dist, Random rnd)
+    {
+        var b = _w.Bunkers[BunkerId[i]];
+        Y[i] = b.FloorY;
+        if (lod == 2) { Moving[i] = 0; return; }
+        bool same = p.Valid && p.Bunker == b.Id;
+        int strict = b.RoomAt(X[i], Z[i], 0.3f);
+        if (strict >= 0) _bRoom[i] = (short)strict;
+        int myRoom = _bRoom[i] >= 0 ? _bRoom[i] : b.RoomAt(X[i], Z[i]);
+        if (same)
+        {
+            int pr = b.RoomAt(p.Pos.X, p.Pos.Z, 0.3f);
+            if (pr < 0) pr = b.RoomAt(p.Pos.X, p.Pos.Z);
+            bool heard = dist < p.NoiseRadius * 0.9f + 2f;
+            bool seen = (pr == myRoom || dist < 5f) && dist < 18f && Facing(i, p.Pos, 0.1f);
+            if (heard || seen || dist < 2.2f)
+            {
+                State[i] = ZState.Chase;
+                Timer[i] = MathF.Max(Timer[i], 12f);
+            }
+        }
+        if (State[i] is ZState.Investigate or ZState.Horde) State[i] = ZState.Idle;
+
+        float speed = 0;
+        switch (State[i])
+        {
+            case ZState.Idle:
+                if (Timer[i] <= 0 && myRoom >= 0)
+                {
+                    var wr = b.WorldRect(b.Rooms[myRoom]).Grow(-0.7f);
+                    TX[i] = wr.Position.X + (float)rnd.NextDouble() * wr.Size.X; TZ[i] = wr.Position.Y + (float)rnd.NextDouble() * wr.Size.Y;
+                    State[i] = ZState.Wander; Timer[i] = 15f;
+                }
+                break;
+            case ZState.Wander:
+                speed = Speed[i] * 0.45f;
+                if (Timer[i] <= 0 || Arrived(i, 0.8f)) { State[i] = ZState.Idle; Timer[i] = 5f + (float)rnd.NextDouble() * 12f; }
+                break;
+            case ZState.Chase:
+            {
+                speed = Speed[i] * 2.6f;
+                if (!same) { if (Timer[i] <= 0) { State[i] = ZState.Idle; Timer[i] = 5f; } break; }
+                int pr = b.RoomAt(p.Pos.X, p.Pos.Z);
+                var door = b.NextDoor(myRoom, pr);
+                if (door is var (dv, next))
+                {
+                    // erst vor die Öffnung, dann senkrecht hindurch
+                    var me = new Vector2(X[i], Z[i]);
+                    var nc = b.WorldRect(b.Rooms[next]).GetCenter();
+                    bool wallAlongX = MathF.Abs(MathF.Round((dv.Y - b.OriginZ) / Bunker.CellSize) * Bunker.CellSize - (dv.Y - b.OriginZ)) < 0.01f;
+                    var n = wallAlongX ? new Vector2(0, MathF.Sign(nc.Y - dv.Y)) : new Vector2(MathF.Sign(nc.X - dv.X), 0);
+                    float across = (me - dv).Dot(n);
+                    float along = wallAlongX ? MathF.Abs(me.X - dv.X) : MathF.Abs(me.Y - dv.Y);
+                    var t = along < 0.3f || across > -0.2f ? dv + n * 1.2f : dv - n * 0.9f;
+                    TX[i] = t.X; TZ[i] = t.Y;
+                }
+                else { TX[i] = p.Pos.X; TZ[i] = p.Pos.Z; }
+                if (lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
+                {
+                    speed = 0;
+                    if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; Attacks.Add(new Attack(i, 7f + (float)rnd.NextDouble() * 4f)); }
+                }
+                break;
+            }
+        }
+        if (speed > 0)
+        {
+            float dx = TX[i] - X[i], dz = TZ[i] - Z[i];
+            float d = MathF.Sqrt(dx * dx + dz * dz);
+            if (d > 0.05f)
+            {
+                float step = MathF.Min(d, speed * dt);
+                float nx = X[i] + dx / d * step, nz = Z[i] + dz / d * step;
+                // an Wänden entlanggleiten
+                if (b.Walkable(nx, nz)) { X[i] = nx; Z[i] = nz; }
+                else if (b.Walkable(nx, Z[i])) X[i] = nx;
+                else if (b.Walkable(X[i], nz)) Z[i] = nz;
+                else if (myRoom >= 0)
+                {
+                    // festgefahren (z. B. in einer Türöffnung): einen Schritt zur Raummitte
+                    var rc = b.WorldRect(b.Rooms[myRoom]).GetCenter();
+                    float ux = rc.X - X[i], uz = rc.Y - Z[i], ul = MathF.Sqrt(ux * ux + uz * uz);
+                    if (ul > 0.01f && b.Walkable(X[i] + ux / ul * step, Z[i] + uz / ul * step, 0.15f)) { X[i] += ux / ul * step; Z[i] += uz / ul * step; }
+                }
+                Heading[i] = LerpAngle(Heading[i], MathF.Atan2(dx, dz), MathF.Min(1f, dt * 6f));
+            }
+            Moving[i] = speed;
+        }
+        else Moving[i] = 0;
+        if (lod == 0) Separate(i);
+        if (!b.Walkable(X[i], Z[i], 0.2f) && myRoom >= 0)
+        {
+            var wr = b.WorldRect(b.Rooms[myRoom]).Grow(-0.4f);
+            X[i] = Math.Clamp(X[i], wr.Position.X, wr.End.X); Z[i] = Math.Clamp(Z[i], wr.Position.Y, wr.End.Y);
+        }
+        Anim[i] += dt * (0.5f + Moving[i] * 2.4f);
+    }
+
     private bool Arrived(int i, float r) => (TX[i] - X[i]) * (TX[i] - X[i]) + (TZ[i] - Z[i]) * (TZ[i] - Z[i]) < r * r;
 
     private bool Facing(int i, Vector3 p, float minDot)
@@ -262,7 +383,7 @@ public sealed class ZombieSim
                 if (!_hash.TryGetValue(HKey(gx, gz), out var l)) continue;
                 foreach (int j in l)
                 {
-                    if (j == i) continue;
+                    if (j == i || BunkerId[j] != BunkerId[i]) continue;
                     float dx = X[i] - X[j], dz = Z[i] - Z[j], d2 = dx * dx + dz * dz;
                     if (d2 < 0.36f && d2 > 1e-6f)
                     {
@@ -305,7 +426,7 @@ public sealed class ZombieSim
         float r2 = radius * radius;
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] is ZState.Free or ZState.Chase) continue;
+            if (State[i] is ZState.Free or ZState.Chase || BunkerId[i] >= 0) continue;
             float dx = X[i] - at.X, dz = Z[i] - at.Z;
             if (dx * dx + dz * dz > r2) continue;
             State[i] = ZState.Investigate; TX[i] = at.X; TZ[i] = at.Z; Timer[i] = 30f;

@@ -43,6 +43,49 @@ public sealed class Bunker
     public int NoteSettlement = -1;
     public int ShelfSide = -1;       // Kellerregal: Wandseite des Hauses
     public Aabb Bounds;
+    /// <summary>Laufzeit: Sicherheitstür offen oder zerstört (Zombies dürfen durch).</summary>
+    public bool LockOpen;
+
+    /// <summary>Raum an der Position (ohne Wandabstand), sonst -1.</summary>
+    public int RoomAt(float x, float z, float inset = 0f)
+    {
+        for (int k = 0; k < Rooms.Count; k++) if (WorldRect(Rooms[k]).Grow(-inset).HasPoint(new Vector2(x, z))) return k;
+        return -1;
+    }
+
+    public (Vector2 c, bool alongX) DoorCenter(BDoor d) => d.Horizontal
+        ? (new Vector2(OriginX + (d.Cell + 0.5f) * CellSize, OriginZ + d.Line * CellSize), true)
+        : (new Vector2(OriginX + d.Line * CellSize, OriginZ + (d.Cell + 0.5f) * CellSize), false);
+
+    /// <summary>Begehbar für Zombies: in einem Raum mit Wandabstand oder im Türdurchgang.</summary>
+    public bool Walkable(float x, float z, float r = 0.35f)
+    {
+        var p = new Vector2(x, z);
+        foreach (var room in Rooms) if (WorldRect(room).Grow(-r).HasPoint(p)) return true;
+        foreach (var d in Doors)
+        {
+            if (d.Locked && !LockOpen) continue;
+            var (c, alongX) = DoorCenter(d);
+            float along = alongX ? MathF.Abs(x - c.X) : MathF.Abs(z - c.Y), across = alongX ? MathF.Abs(z - c.Y) : MathF.Abs(x - c.X);
+            if (along < 0.65f - r * 0.5f && across < r + 0.4f) return true;
+        }
+        return false;
+    }
+
+    /// <summary>Nächster Wegpunkt von Raum a nach Raum b entlang des Raumbaums (Türmitte), oder null bei gleicher Lage.</summary>
+    public (Vector2 door, int next)? NextDoor(int a, int b)
+    {
+        if (a < 0 || b < 0 || a == b) return null;
+        // liegt b unter a? dann den Kindraum auf dem Weg suchen
+        for (int k = b; k >= 0; k = Rooms[k].Parent)
+            if (Rooms[k].Parent == a)
+            {
+                foreach (var d in Doors) if (d.Room == k) return (d.Locked && !LockOpen) ? null : (DoorCenter(d).c, k);
+                return null;
+            }
+        foreach (var d in Doors) if (d.Room == a) return (d.Locked && !LockOpen) ? null : (DoorCenter(d).c, Rooms[a].Parent);
+        return null;
+    }
 
     public float CeilTop => FloorY + RoomH + Slab;
     public Rect2 ShaftRect => new(Shaft - new Vector2(ShaftSize, ShaftSize) * 0.5f, new Vector2(ShaftSize, ShaftSize));

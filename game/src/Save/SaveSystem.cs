@@ -12,6 +12,7 @@ public sealed class ZombieRec
 {
     public float X, Z, H, Hp, Sp, S, Lat, HX, HZ, Sc;
     public int St, Hid, Tint;
+    public int B;          // Bunker + 1 (0 = Oberfläche)
     public long Tile;
 }
 
@@ -63,6 +64,7 @@ public sealed class SaveData
     public List<int> DugHoles = new();
     public List<int> BunkersFound = new();
     public List<int> Powered = new();
+    public List<int> BunkersPopulated = new();
 }
 
 /// <summary>

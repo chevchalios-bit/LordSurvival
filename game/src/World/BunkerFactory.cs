@@ -101,13 +101,7 @@ public static class BunkerFactory
         return new Rect2(x0, z0, x1 - x0, z1 - z0);
     }
 
-    public static (Vector2 c, bool alongX) DoorCenter(Bunker b, BDoor d)
-    {
-        float cs = Bunker.CellSize;
-        return d.Horizontal
-            ? (new Vector2(b.OriginX + (d.Cell + 0.5f) * cs, b.OriginZ + d.Line * cs), true)
-            : (new Vector2(b.OriginX + d.Line * cs, b.OriginZ + (d.Cell + 0.5f) * cs), false);
-    }
+    public static (Vector2 c, bool alongX) DoorCenter(Bunker b, BDoor d) => b.DoorCenter(d);
 
     private static void Walls(Structure st, Bunker b, BRoom room, HashSet<(bool, int, int)> doors, float y0)
     {
