@@ -485,6 +485,7 @@ public sealed partial class WorldGen
         PlanInteriors();
         QuestGen.Generate(this, new Rng(SeedHash ^ 0x0A0F7A));
         Trade.Place(this, new Rng(SeedHash ^ 0x7AADE));
+        QuestGen.GenerateTraderQuests(this, new Rng(SeedHash ^ 0x7AAD0A));
         Log.AppendLine("Händler: " + string.Join(", ", Traders.Select(t => $"{t.Name} ({t.Place}, Stufe {t.Tier}, Preis ×{t.PriceFactor:0.00})")));
         PlaceRoadProps(new Rng(SeedHash ^ 0x51611E));
         WriteSettlementReport();

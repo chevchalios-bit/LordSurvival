@@ -34,6 +34,8 @@ public sealed class QuestDef
     public Vector3 DevicePos;
     public float DeviceYaw;
     public bool Combo;                  // Kombination: Strom + Bergung hinter der Sicherheitstür
+    public int Trader = -1;             // Händlervermittlung: Auftrag vom Handelsposten, Abgabe dort
+    public int MinRepLevel;             // nötige Rufstufe beim Händler
     public bool AtBuilding => TargetBuilding >= 0;
 }
 
@@ -144,6 +146,53 @@ public static class QuestGen
     };
 
     private static string Noun(BuildingKind k) { var s = KindName(k); return s[(s.IndexOf(' ') + 1)..]; }
+
+    /// <summary>
+    /// Händlervermittlung (Kapitel 09 Handel): jeder Handelsposten vermittelt drei eigene Aufträge in der Umgebung,
+    /// schwerer als am Aushang (Stufe 1: 2–4, Stufe 2: 4–6). Ab Stufe 5 erst mit Ruf beim Händler.
+    /// Wird nach den Aushängen und Händlern erzeugt und nur angehängt (bestehende Auftragsnummern bleiben).
+    /// </summary>
+    public static void GenerateTraderQuests(WorldGen w, Rng r)
+    {
+        var used = new HashSet<(int, int)>(w.Quests.Where(q => q.AtBuilding).Select(q => (q.TargetSettlement, q.TargetBuilding)));
+        foreach (var t in w.Traders)
+        {
+            var board = new QuestBoard { Settlement = t.Settlement, Pos = t.Pos, Yaw = t.Yaw };
+            var cands = new List<(int si, int bi, int tier, float d)>();
+            for (int ti = 0; ti < w.Settlements.Count; ti++)
+            {
+                var ts = w.Settlements[ti];
+                if (ts.Pos.DistanceTo(t.P2) > 2000f) continue;
+                for (int bi = 0; bi < ts.Buildings.Count; bi++)
+                {
+                    if (used.Contains((ti, bi))) continue;
+                    if (w.Bunkers.Any(bk => bk.Tier > 0 && bk.Settlement == ti && bk.Building == bi)) continue;
+                    var bd = ts.Buildings[bi];
+                    cands.Add((ti, bi, BuildingTier(w, ts, bd), bd.Center.DistanceTo(t.P2)));
+                }
+            }
+            int[] wanted = t.Tier >= 2 ? new[] { 4, 5, 6 } : new[] { 2, 3, 4 };
+            for (int k = 0; k < wanted.Length && cands.Count > 0; k++)
+            {
+                int want = wanted[k];
+                int best = cands.Min(c => Math.Abs(c.tier - want));
+                var pool = cands.Where(c => Math.Abs(c.tier - want) == best).OrderBy(c => c.d).Take(4).ToList();
+                var pick = pool[r.Int(0, pool.Count)];
+                cands.RemoveAll(c => c.si == pick.si && c.bi == pick.bi);
+                used.Add((pick.si, pick.bi));
+                var bd = w.Settlements[pick.si].Buildings[pick.bi];
+                QuestDef q;
+                if (k == 1 && r.Chance(0.5)) q = r.Chance(0.5) ? MakeDefend(w, board, pick.si, pick.bi, pick.tier, w.Quests.Count, r) : MakeRepair(w, board, pick.si, pick.bi, pick.tier, w.Quests.Count, r);
+                else q = MakeBuilding(w, board, pick.si, pick.bi, pick.tier, bd.Enterable && bd.Kind != BuildingKind.CityBlock && r.Chance(0.5) ? QuestType.Bergen : QuestType.Raeumen, w.Quests.Count, r);
+                q.Trader = t.Id;
+                q.Settlement = -1;
+                q.MinRepLevel = q.Tier >= 5 ? 1 : 0;
+                // Händler zahlen besser in Marken
+                q.Rewards = q.Rewards.Select(rw => new Reward(rw.Label, rw.Items.Select(x => x.id == Trade.Currency ? (x.id, x.n * 2) : x).ToArray())).ToArray();
+                w.Quests.Add(q);
+            }
+        }
+    }
 
     public static void Generate(WorldGen w, Rng r)
     {

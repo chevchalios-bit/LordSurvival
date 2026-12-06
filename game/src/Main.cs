@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.21.0";
+    public const string Version = "M2-0.22.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -588,6 +588,26 @@ public partial class Main : Node3D
                 bool closed = !Trade.IsOpen(_clock.GameMinutes);
                 _clock.GameMinutes = keepMin;
                 GD.Print($"RAUCHTEST M5: {tr.Name} in {tr.Place}, Theke {desk != null}, Dialog {tdlg}, Kauf {cheap} {(err ?? "ok")}, Marken {m0 + 200} → {_player.Inv.Count(Trade.Currency)}, nachts geschlossen {closed}");
+                // h3) Händlervermittlung: Auftrag beim Händler annehmen, abgeben, Ruf steigt
+                var tq = _w.Quests.FirstOrDefault(q => q.Trader == tr.Id && q.Type == QuestType.Raeumen && q.MinRepLevel == 0 && _quests.IsOpen(q));
+                if (tq != null)
+                {
+                    int keepActive = _quests.Active, keepStage = _quests.Stage;
+                    _quests.Active = -1;
+                    _clock.GameMinutes = Math.Floor(_clock.GameMinutes / 1440) * 1440 + 10 * 60;
+                    OpenTraderQuests(tr.Id);
+                    bool qdlg = _hud.Dialog.Visible;
+                    AcceptQuest(tq);
+                    bool acc = _quests.Active == tq.Id;
+                    UpdateQuest(_player.GlobalPosition);
+                    _quests.Stage = QuestLog.Ready;
+                    int rep0 = _traders[tr.Id].Rep, mk0 = _player.Inv.Count(Trade.Currency);
+                    OpenTraderQuests(tr.Id);
+                    CompleteQuest(tq, tq.Rewards[0]);
+                    GD.Print($"RAUCHTEST M5: Händlerauftrag {tq.Id} Stufe {tq.Tier} Dialog {qdlg}, angenommen {acc}, erledigt {_quests.Done.Contains(tq.Id)}, Ruf {rep0} → {_traders[tr.Id].Rep}, Marken {mk0} → {_player.Inv.Count(Trade.Currency)}");
+                    _clock.GameMinutes = keepMin;
+                    _quests.Active = keepActive; _quests.Stage = keepStage;
+                }
             }
             // i) Gebäudeauftrag mit Stufe: Wächter erscheinen beim Annähern, alle besiegen → erfüllt
             var qg = _w.Quests.Where(q => q.AtBuilding && q.Type == QuestType.Raeumen && _quests.IsOpen(q)).OrderByDescending(q => q.Tier).First();
@@ -1574,7 +1594,7 @@ public partial class Main : Node3D
             IKind.Switch => it.State == 1 ? "Stromverteiler: Strom ein" : _player.Inv.Count("sicherung") > 0 ? "E: Sicherung einsetzen und Strom einschalten" : "Stromverteiler: Sicherung fehlt",
             IKind.SecDoor => !power ? "Sicherheitstür. Ohne Strom bewegt sie sich nicht." : it.State == 0 ? "E: Sicherheitstür öffnen" : "E: Sicherheitstür schließen",
             IKind.Note => "E: Notiz lesen",
-            IKind.Trader => Trade.IsOpen(_clock.GameMinutes) ? $"E: {it.Text} – handeln" : $"{it.Text} – geschlossen (geöffnet {Trader.OpenHour}–{Trader.CloseHour} Uhr)",
+            IKind.Trader => Trade.IsOpen(_clock.GameMinutes) ? $"E: {it.Text} – handeln" + (_quests.Active >= 0 && _w.Quests[_quests.Active].Trader == it.Tag && _quests.Stage == QuestLog.Ready ? " · Auftrag abgeben" : "") : $"{it.Text} – geschlossen (geöffnet {Trader.OpenHour}–{Trader.CloseHour} Uhr)",
             IKind.Board => $"E: {it.Text} lesen" + (_quests.Active >= 0 && _w.Quests[_quests.Active].Settlement == it.Tag && _quests.Stage == QuestLog.Ready ? " · Auftrag abgeben" : ""),
             IKind.Cargo => _quests.Active == it.Tag ? $"E: {Cap(it.Text)} an dich nehmen" : "Ein verschnürtes Bündel mit Namensschild. Es gehört jemandem.",
             IKind.Device => it.State == 1 ? $"{Cap(it.Text)}: läuft wieder" : _quests.Active == it.Tag ? (HasNeeds(_w.Quests[it.Tag]) ? $"E: {Cap(it.Text)} reparieren" : $"{Cap(it.Text)}: es fehlen {NeedsText(_w.Quests[it.Tag])}") : $"{Cap(it.Text)}, defekt",
@@ -1643,7 +1663,7 @@ public partial class Main : Node3D
                 _player.Inv.Add("auftragsgut", 1);
                 _quests.Stage = QuestLog.Carried;
                 UpdateQuest(_player.GlobalPosition);
-                _hud.Message($"{Cap(it.Text)} eingesteckt (2,5 kg). Zurück zum Aushang in {_w.Settlements[_w.Quests[it.Tag].Settlement].Name}.", _now, 7);
+                _hud.Message($"{Cap(it.Text)} eingesteckt (2,5 kg). {ReturnText(_w.Quests[it.Tag])}.", _now, 7);
                 break;
             case IKind.Device:
                 if (it.State == 1) return;
@@ -1833,10 +1853,10 @@ public partial class Main : Node3D
         if (q.Type == QuestType.Erkunden) TickScout(q, me);
         if (q.AtBuilding && q.Count > 0 && !_quests.Spawned && me.DistanceTo(q.TargetPos) < 140f) SpawnQuestGuards(q);
         var f = FactsFor(q);
-        if (_quests.Evaluate(q, f)) _hud.Message($"Auftrag erfüllt: {q.Title}. Zurück zum Aushang in {_w.Settlements[q.Settlement].Name}.", _now, 8);
-        var board = _w.Boards.First(b => b.Settlement == q.Settlement);
+        if (_quests.Evaluate(q, f)) _hud.Message($"Auftrag erfüllt: {q.Title}. {ReturnText(q)}.", _now, 8);
+        var home = ReturnPos(q);
         string goal; Vector2 target = q.TargetPos; bool vague = false;
-        if (_quests.Stage == QuestLog.Ready) { goal = "zurück zum Aushang"; target = new Vector2(board.Pos.X, board.Pos.Z); }
+        if (_quests.Stage == QuestLog.Ready) { goal = q.Trader >= 0 ? "zurück zum Händler" : "zurück zum Aushang"; target = home; }
         else
         {
             switch (q.Type)
@@ -1845,7 +1865,7 @@ public partial class Main : Node3D
                 case QuestType.Raeumen when q.AtBuilding: goal = _quests.Spawned ? $"noch {f.Alive} von {q.Count} Befallenen" : $"zu {QuestGen.KindName(_w.Settlements[q.TargetSettlement].Buildings[q.TargetBuilding].Kind)}"; break;
                 case QuestType.Raeumen: goal = f.Populated && _w.BunkerAt(p)?.Id == q.Bunker ? $"noch {f.Alive} Befallene in der Anlage" : "Anlage aufsuchen und räumen"; break;
                 case QuestType.Bergen: goal = _quests.Stage == QuestLog.Carried ? "Auftragsgut zurückholen (Rucksack an der Todesstelle)" : $"{q.Cargo} finden" + (q.AtBuilding && _quests.Spawned && f.Alive > 0 ? $" · {f.Alive} Wächter" : ""); break;
-                case QuestType.Liefern: goal = $"{Inventory.Defs[q.Item].Name} sammeln ({_player.Inv.Count(q.Item)}/{q.Count})"; target = new Vector2(board.Pos.X, board.Pos.Z); break;
+                case QuestType.Liefern: goal = $"{Inventory.Defs[q.Item].Name} sammeln ({_player.Inv.Count(q.Item)}/{q.Count})"; target = home; break;
                 case QuestType.Verteidigen:
                     goal = me.DistanceTo(q.TargetPos) <= 25f ? $"Stellung halten {_quests.Progress:0}/{q.Hold:0} s" : $"zu {q.Place} (im Umkreis von 25 m bleiben)"; break;
                 case QuestType.Erkunden:
@@ -1905,7 +1925,7 @@ public partial class Main : Node3D
             if (open.Count == 0) sb.Append("Am Aushang hängen nur noch abgehakte Zettel.");
             foreach (var q in open.OrderBy(q => q.Tier)) sb.Append($"Stufe {q.Tier}/6 ({QuestGen.TierNames[q.Tier]}) · {q.Title} · {q.Giver}" + (q.TimeLimit > 0 ? $" · EILIG: {TimeLeft(q)} Zeit" : "") + $":\n{q.Text}\n\n");
             if (active != null)
-                sb.Append($"Du hast schon einen Auftrag von {active.Giver} in {_w.Settlements[active.Settlement].Name}. Erst erledigen oder dort aufgeben.");
+                sb.Append($"Du hast schon einen Auftrag von {active.Giver} ({ReturnPlace(active)}). Erst erledigen oder dort aufgeben.");
             else
                 foreach (var q in open.OrderBy(q => q.Tier)) { var qq = q; buttons.Add(($"Annehmen: {q.Title} (Stufe {q.Tier})", () => AcceptQuest(qq))); }
             int done = offers.Count(q => _quests.Done.Contains(q.Id));
@@ -1921,6 +1941,67 @@ public partial class Main : Node3D
 
     private List<TraderState> _traders = new();
 
+    /// <summary>Abgabeort eines Auftrags: Aushang der Siedlung oder vermittelnder Händler.</summary>
+    private Vector2 ReturnPos(QuestDef q)
+    {
+        if (q.Trader >= 0) return _w.Traders[q.Trader].P2;
+        var b = _w.Boards.First(x => x.Settlement == q.Settlement);
+        return new Vector2(b.Pos.X, b.Pos.Z);
+    }
+    private string ReturnPlace(QuestDef q) => q.Trader >= 0 ? $"{_w.Traders[q.Trader].Name}, {_w.Traders[q.Trader].Place}" : $"Aushang in {_w.Settlements[q.Settlement].Name}";
+    private string ReturnText(QuestDef q) => q.Trader >= 0 ? $"Zurück zum {_w.Traders[q.Trader].Name} ({_w.Traders[q.Trader].Place})" : $"Zurück zum Aushang in {_w.Settlements[q.Settlement].Name}";
+
+    /// <summary>Händlervermittlung: Aufträge des Handelspostens annehmen und dort abgeben. Ab Stufe 5 erst mit Ruf.</summary>
+    private void OpenTraderQuests(int id)
+    {
+        var t = _w.Traders[id];
+        var st = _traders[id];
+        int lvl = Trade.RepLevel(st.Rep);
+        var offers = _w.Quests.Where(q => q.Trader == id).ToList();
+        var buttons = new List<(string, Action)>();
+        var sb = new System.Text.StringBuilder();
+        var active = _quests.Active >= 0 ? _w.Quests[_quests.Active] : null;
+        if (active != null && active.Trader == id)
+        {
+            _quests.Evaluate(active, FactsFor(active));
+            if (_quests.Stage == QuestLog.Ready)
+            {
+                sb.Append($"{active.Giver}:\n{active.DoneText}\n\nDer Händler legt dir hin:");
+                foreach (var r in active.Rewards)
+                {
+                    var rr = r;
+                    buttons.Add(($"{r.Label}: {string.Join(", ", r.Items.Select(x => $"{x.n} × {Inventory.Defs[x.id].Name}"))}", () => CompleteQuest(active, rr)));
+                }
+            }
+            else
+            {
+                sb.Append($"Dein Auftrag über {t.Name}:\n{active.Text}\n\nNoch nicht erledigt.");
+                buttons.Add(("Auftrag aufgeben (gilt als gescheitert)", () => { AbandonQuest(active); OpenTraderQuests(id); }));
+                buttons.Add(("Zurück zum Handel", () => OpenTrader(id)));
+            }
+        }
+        else
+        {
+            var open = offers.Where(_quests.IsOpen).ToList();
+            if (open.Count == 0) sb.Append("Der Händler hat gerade nichts für dich.");
+            foreach (var q in open.OrderBy(q => q.Tier))
+            {
+                bool locked = lvl < q.MinRepLevel;
+                sb.Append($"Stufe {q.Tier}/6 ({QuestGen.TierNames[q.Tier]}) · {q.Title} · {q.Giver}" + (q.TimeLimit > 0 ? $" · EILIG: {TimeLeft(q)} Zeit" : "") + (locked ? $" · erst ab Ruf „{Trade.RepName(q.MinRepLevel)}“" : "") + $":\n{q.Text}\n\n");
+            }
+            if (active != null) sb.Append($"Du hast schon einen Auftrag von {active.Giver} ({ReturnPlace(active)}). Erst erledigen oder dort aufgeben.");
+            else foreach (var q in open.Where(q => lvl >= q.MinRepLevel).OrderBy(q => q.Tier)) { var qq = q; buttons.Add(($"Annehmen: {q.Title} (Stufe {q.Tier})", () => AcceptQuest(qq))); }
+            int done = offers.Count(q => _quests.Done.Contains(q.Id));
+            if (done > 0) sb.Append($"\nFür diesen Händler erledigt: {done}.");
+            buttons.Add(("Zurück zum Handel", () => OpenTrader(id)));
+        }
+        buttons.Add(("Schließen", CloseDialog));
+        _hud.ShowDialog($"Aufträge · {t.Name}", sb.ToString().TrimEnd(), buttons);
+        _dialogOpen = true;
+        _player.Frozen = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
     /// <summary>Handelsdialog (Kapitel 09 Handel): Kaufen aus dem Bestand, Verkaufen bis zur Ankaufsgrenze.</summary>
     private void OpenTrader(int id, string note = null)
     {
@@ -1935,16 +2016,22 @@ public partial class Main : Node3D
         sb.Append($"{t.Name} · {t.Place} · Stufe {t.Tier}\nDu hast {inv.Count(Trade.Currency)} Tauschmarken. Heute kauft der Händler noch für {left} Marken an. ");
         sb.Append(nextDay <= 1 ? "Morgen kommt neue Ware." : $"Neue Ware in {nextDay} Tagen.");
         sb.Append("\nSchutzgebiet: Im Umkreis des Postens greifen keine Befallenen an.");
+        int lvl = Trade.RepLevel(st.Rep);
+        sb.Append($"\nRuf: {Trade.RepName(lvl)}" + (lvl < Trade.RepSteps.Length - 1 ? $" ({st.Rep}/{Trade.RepSteps[lvl + 1]} bis „{Trade.RepName(lvl + 1)}“)" : "") + (lvl > 0 ? $", Preise {lvl * 4} % günstiger" : ""));
         var buttons = new List<(string, Action)>();
-        foreach (var (iid, n) in st.Stock.Where(kv => kv.Value > 0).OrderBy(kv => Trade.SellPrice(t, kv.Key)))
+        var act = _quests.Active >= 0 ? _w.Quests[_quests.Active] : null;
+        int openQ = _w.Quests.Count(q => q.Trader == id && _quests.IsOpen(q));
+        if (act != null && act.Trader == id && _quests.Stage == QuestLog.Ready) buttons.Add(("Auftrag abgeben", () => OpenTraderQuests(id)));
+        else buttons.Add(($"Aufträge ({openQ} offen)", () => OpenTraderQuests(id)));
+        foreach (var (iid, n) in st.Stock.Where(kv => kv.Value > 0).OrderBy(kv => Trade.SellPrice(t, kv.Key, lvl)))
         {
             string idc = iid;
-            buttons.Add(($"Kaufen: {Inventory.Defs[iid].Name} – {Trade.SellPrice(t, iid)} Marken (noch {n})", () => { var e = Trade.Buy(t, st, inv, idc); OpenTrader(id, e == null ? $"Gekauft: {Inventory.Defs[idc].Name}." : $"Nicht möglich: {e}."); }));
+            buttons.Add(($"Kaufen: {Inventory.Defs[iid].Name} – {Trade.SellPrice(t, iid, lvl)} Marken (noch {n})", () => { var e = Trade.Buy(t, st, inv, idc); OpenTrader(id, e == null ? $"Gekauft: {Inventory.Defs[idc].Name}." : $"Nicht möglich: {e}."); }));
         }
-        foreach (var (iid, n) in inv.Items.Where(kv => Trade.Value.ContainsKey(kv.Key) && kv.Value > 0).OrderByDescending(kv => Trade.BuyPrice(t, kv.Key)).ToList())
+        foreach (var (iid, n) in inv.Items.Where(kv => Trade.Value.ContainsKey(kv.Key) && kv.Value > 0).OrderByDescending(kv => Trade.BuyPrice(t, kv.Key, lvl)).ToList())
         {
             string idc = iid;
-            buttons.Add(($"Verkaufen: {Inventory.Defs[iid].Name} – {Trade.BuyPrice(t, iid)} Marken (du hast {n})", () => { var e = Trade.Sell(t, st, inv, idc); OpenTrader(id, e == null ? $"Verkauft: {Inventory.Defs[idc].Name}." : $"Nicht möglich: {e}."); }));
+            buttons.Add(($"Verkaufen: {Inventory.Defs[iid].Name} – {Trade.BuyPrice(t, iid, lvl)} Marken (du hast {n})", () => { var e = Trade.Sell(t, st, inv, idc); OpenTrader(id, e == null ? $"Verkauft: {Inventory.Defs[idc].Name}." : $"Nicht möglich: {e}."); }));
         }
         buttons.Add(("Schließen", CloseDialog));
         _hud.ShowDialog($"Handel · {t.Name}", sb.ToString(), buttons);
@@ -1985,6 +2072,7 @@ public partial class Main : Node3D
         ClearQuestMarks();
         foreach (var (id, n) in r.Items) _player.Inv.Add(id, n);
         _quests.Complete(q, r);
+        if (q.Trader >= 0) _traders[q.Trader].Rep += 1 + q.Tier / 2;   // Händlerruf
         CloseDialog();
         _hud.SetQuest(null);
         _hud.Message($"Belohnung: {r.Label}. Last jetzt {_player.Inv.Mass:0.0} kg.", _now, 6);

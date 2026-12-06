@@ -62,6 +62,7 @@ public static class TestRunner
         Run(ZombieModelTest);
         Run(TraderTest);
         Run(GrassTest);
+        Run(TraderQuestTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -494,6 +495,50 @@ public static class TestRunner
         if (RoadWear.Import(w4, "kaputt!")) problems.Add("defekte Daten angenommen");
         Check("Straßenverschleiß (M2-25): Zeit, Witterung, Klasse, Nutzung, Speichern", problems.Count == 0,
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
+    }
+
+    private static void TraderQuestTest()
+    {
+        // Händlervermittlung und Händlerruf (Kapitel 09 Handel)
+        var problems = new List<string>(); var parts = new List<string>();
+        foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            int n = 0;
+            foreach (var t in w.Traders)
+            {
+                var qs = w.Quests.Where(q => q.Trader == t.Id).ToList();
+                n += qs.Count;
+                if (qs.Count < 2) problems.Add($"{seed}: {t.Name} vermittelt nur {qs.Count} Aufträge");
+                foreach (var q in qs)
+                {
+                    int lo = t.Tier >= 2 ? 3 : 1, hi = t.Tier >= 2 ? 6 : 5;
+                    if (q.Tier < lo || q.Tier > hi) problems.Add($"{seed}: {t.Name} Auftrag Stufe {q.Tier}");
+                    if (q.Tier >= 5 && q.MinRepLevel < 1) problems.Add($"{seed}: Stufe {q.Tier} ohne Rufsperre");
+                    if (q.TargetPos.DistanceTo(t.P2) > 2600f) problems.Add($"{seed}: Ziel {q.TargetPos.DistanceTo(t.P2):0} m vom Händler");
+                    if (!q.Rewards.All(r => r.Items.Any(x => x.id == Trade.Currency && x.n >= 2 * (10 + 15 * q.Tier)))) problems.Add($"{seed}: Händlerlohn zu klein");
+                }
+                // keine doppelten Zielgebäude mit Aushangaufträgen
+                foreach (var q in qs.Where(q => q.AtBuilding))
+                    if (w.Quests.Any(o => o != q && o.AtBuilding && o.TargetSettlement == q.TargetSettlement && o.TargetBuilding == q.TargetBuilding)) problems.Add($"{seed}: Gebäude doppelt vergeben");
+            }
+            parts.Add($"{seed} {n}");
+        }
+        // Ruf: Stufen, Preise, Umsatz
+        var tr = new Trader { Id = 0, Tier = 1, PriceFactor = 1f };
+        var st = new TraderState();
+        bool levels = Trade.RepLevel(0) == 0 && Trade.RepLevel(3) == 1 && Trade.RepLevel(14) == 2 && Trade.RepLevel(99) == 4;
+        bool cheaper = Trade.SellPrice(tr, "vorschlaghammer", 4) < Trade.SellPrice(tr, "vorschlaghammer", 0) && Trade.BuyPrice(tr, "vorschlaghammer", 4) > Trade.BuyPrice(tr, "vorschlaghammer", 0)
+                       && Trade.BuyPrice(tr, "vorschlaghammer", 4) < Trade.SellPrice(tr, "vorschlaghammer", 4);
+        Trade.AddVolume(st, 320);
+        bool volume = st.Rep == 2 && st.Volume == 20;
+        bool stock = Trade.RollStock(tr, 5, 77, 2).ContainsKey("antibiotika") || Trade.RollStock(tr, 6, 77, 2).ContainsKey("antibiotika");
+        if (!levels) problems.Add("Rufstufen falsch");
+        if (!cheaper) problems.Add("Rufpreise falsch");
+        if (!volume) problems.Add("Umsatz zählt nicht zum Ruf");
+        if (!stock) problems.Add("Ruf erweitert das Angebot nicht");
+        Check("Händlervermittlung: Aufträge je Händler, Stufen, Rufsperre, Lohn; Händlerruf mit Preisen und Angebot", problems.Count == 0,
+            (problems.Count == 0 ? "" : string.Join("; ", problems.Take(4)) + " · ") + "Aufträge je Seed: " + string.Join(", ", parts));
     }
 
     private static void GrassTest()
@@ -1083,7 +1128,7 @@ public static class TestRunner
                 var bd = q.AtBuilding ? w.Settlements[q.TargetSettlement].Buildings[q.TargetBuilding] : null;
                 bool good = q.Text.Length > 40 && !q.Text.Contains('{') && !q.DoneText.Contains('{') && q.Rewards.Length == 3 && q.Tier >= 1 && q.Tier <= 6
                             && q.Rewards.All(r => r.Items.All(x => Inventory.Defs.ContainsKey(x.id)))
-                            && w.Boards.Any(x => x.Settlement == q.Settlement)
+                            && (q.Trader >= 0 ? q.Trader < w.Traders.Count && q.Settlement == -1 : w.Boards.Any(x => x.Settlement == q.Settlement))
                             && (q.Type != QuestType.Strom || b?.Tier == 3)
                             && (q.Type != QuestType.Raeumen || b?.Tier >= 2 || (bd != null && q.Count == QuestGen.ClearCount[q.Tier]))
                             && (q.Type != QuestType.Liefern || (q.Item != null && Inventory.Defs.ContainsKey(q.Item) && q.Count > 0))

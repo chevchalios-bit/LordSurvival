@@ -31,6 +31,8 @@ public sealed class TraderState
     public Dictionary<string, int> Stock = new(); // Restbestand der laufenden Periode
     public int Day = -1;                          // Spieltag der Ankaufszählung
     public int BoughtToday;                       // heute vom Spieler angekauft (in Marken)
+    public int Rep;                               // Ruf beim Händler (Punkte aus Aufträgen und Handel)
+    public int Volume;                            // Handelsumsatz in Marken seit dem letzten Rufpunkt
 }
 
 public static class Trade
@@ -46,23 +48,36 @@ public static class Trade
         ["sicherung"] = 40, ["antibiotika"] = 75, ["forschungsakte"] = 160, ["laborbesteck"] = 70,
     };
 
-    public static int SellPrice(Trader t, string id) => Math.Max(1, (int)MathF.Round(Value[id] * t.PriceFactor));
-    public static int BuyPrice(Trader t, string id) => Math.Max(1, (int)MathF.Round(Value[id] * 0.35f / t.PriceFactor));
+    /// <summary>Händlerruf: Stufen 0–4 ab 0/3/8/15/25 Punkten. Jede Stufe macht 4 % billiger und zahlt 4 % mehr; ab Stufe 2 Ware der nächsten Händlerstufe.</summary>
+    public static readonly int[] RepSteps = { 0, 3, 8, 15, 25 };
+    public static int RepLevel(int rep) { int l = 0; for (int i = 1; i < RepSteps.Length; i++) if (rep >= RepSteps[i]) l = i; return l; }
+    public static string RepName(int lvl) => lvl switch { 0 => "unbekannt", 1 => "bekannt", 2 => "geschätzt", 3 => "vertraut", _ => "Stammkunde" };
+    public const int VolumePerRep = 150;
+    public static int SellPrice(Trader t, string id, int lvl = 0) => Math.Max(1, (int)MathF.Round(Value[id] * t.PriceFactor * (1f - 0.04f * lvl)));
+    public static int BuyPrice(Trader t, string id, int lvl = 0) => Math.Max(1, (int)MathF.Round(Value[id] * 0.35f / t.PriceFactor * (1f + 0.04f * lvl)));
+    /// <summary>Umsatz zählt zum Ruf: je 150 Marken ein Punkt.</summary>
+    public static void AddVolume(TraderState st, int marken)
+    {
+        st.Volume += marken;
+        while (st.Volume >= VolumePerRep) { st.Volume -= VolumePerRep; st.Rep++; }
+    }
     public static int DailyLimit(Trader t) => 120 + 80 * t.Tier;
     public static bool IsOpen(double gameMinutes) { int h = (int)(gameMinutes / 60 % 24); return h >= Trader.OpenHour && h < Trader.CloseHour; }
     public static int DayOf(double gameMinutes) => (int)(gameMinutes / 1440);
 
     /// <summary>Angebot je Stufe: Grundversorgung, ab Stufe 2 Werkzeug und Arznei, ab 3 seltene Ware.</summary>
-    public static Dictionary<string, int> RollStock(Trader t, int period, ulong seed)
+    public static Dictionary<string, int> RollStock(Trader t, int period, ulong seed, int lvl = 0)
     {
+        int tier = t.Tier + (lvl >= 2 ? 1 : 0);
         var r = new Rng(Rng.Mix(seed, (ulong)(t.Id * 1009 + period * 7 + 1)));
         var s = new Dictionary<string, int>();
         void Add(string id, int min, int max, double chance = 1) { if (r.Chance(chance)) s[id] = r.Int(min, max + 1); }
         Add("konserve", 4, 10); Add("wasser", 4, 10); Add("verband", 2, 6); Add("stoff", 3, 8); Add("holz", 5, 12);
         Add("schiene", 1, 3, 0.7); Add("schrott", 3, 8, 0.6); Add("sicherung", 1, 2, 0.4);
-        if (t.Tier >= 2) { Add("antibiotika", 1, 3, 0.8); Add("schaufel", 1, 1, 0.7); Add("spitzhacke", 1, 1, 0.5); Add("rohr", 1, 2, 0.6); }
-        if (t.Tier >= 2) { Add("vorschlaghammer", 1, 1, 0.35); Add("laborbesteck", 1, 2, 0.3); }
-        if (t.Tier == 1) { Add("schaufel", 1, 1, 0.35); Add("antibiotika", 1, 1, 0.3); }
+        if (tier >= 2) { Add("antibiotika", 1, 3, 0.8); Add("schaufel", 1, 1, 0.7); Add("spitzhacke", 1, 1, 0.5); Add("rohr", 1, 2, 0.6); }
+        if (tier >= 2) { Add("vorschlaghammer", 1, 1, 0.35); Add("laborbesteck", 1, 2, 0.3); }
+        if (tier >= 3) { Add("vorschlaghammer", 1, 2, 0.6); Add("forschungsakte", 1, 1, 0.25); Add("antibiotika", 2, 4, 0.9); }
+        if (tier == 1) { Add("schaufel", 1, 1, 0.35); Add("antibiotika", 1, 1, 0.3); }
         return s;
     }
 
@@ -70,7 +85,7 @@ public static class Trade
     public static void Refresh(Trader t, TraderState st, double gameMinutes, ulong seed)
     {
         int day = DayOf(gameMinutes), period = day / PeriodDays;
-        if (st.Period != period) { st.Period = period; st.Stock = RollStock(t, period, seed); }
+        if (st.Period != period) { st.Period = period; st.Stock = RollStock(t, period, seed, RepLevel(st.Rep)); }
         if (st.Day != day) { st.Day = day; st.BoughtToday = 0; }
     }
 
@@ -78,9 +93,10 @@ public static class Trade
     public static string Buy(Trader t, TraderState st, Inventory inv, string id)
     {
         if (!st.Stock.TryGetValue(id, out int left) || left <= 0) return "ausverkauft";
-        int price = SellPrice(t, id);
+        int price = SellPrice(t, id, RepLevel(st.Rep));
         if (inv.Count(Currency) < price) return $"zu wenig Marken ({inv.Count(Currency)} von {price})";
         inv.Take(Currency, price); inv.Add(id, 1);
+        AddVolume(st, price);
         st.Stock[id] = left - 1;
         return null;
     }
@@ -90,9 +106,10 @@ public static class Trade
     {
         if (!Value.ContainsKey(id)) return "nimmt der Händler nicht";
         if (inv.Count(id) <= 0) return "nicht im Gepäck";
-        int price = BuyPrice(t, id);
+        int price = BuyPrice(t, id, RepLevel(st.Rep));
         if (st.BoughtToday + price > DailyLimit(t)) return "für heute kauft der Händler nichts mehr an";
         inv.Take(id, 1); inv.Add(Currency, price);
+        AddVolume(st, price);
         st.BoughtToday += price;
         return null;
     }
