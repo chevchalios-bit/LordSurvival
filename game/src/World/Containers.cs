@@ -335,7 +335,8 @@ public static class CrateModels
     public static (CrateLook look, float yaw) Place(CrateLook want, Vector2 at, Rect2 room, IEnumerable<Rect2> blocked, ulong seed)
     {
         int start = (int)(Rng.Mix(seed, 0x7A3) % 4);
-        if (room.Size == Vector2.Zero) return (want, (start & 1) == 0 ? 0f : MathF.PI);
+        // ohne Raumangabe (Bunker, Sonderfälle) nur geschlossene Kisten: Deckel und Bretter könnten sonst in eine Wand ragen
+        if (room.Size == Vector2.Zero) return (want == CrateLook.Intakt ? CrateLook.Intakt : CrateLook.Abgenutzt, (start & 1) == 0 ? 0f : MathF.PI);
         for (var l = want; ; l = Smaller(l))
         {
             // zerschlagen/Trümmer (LIESMICH fab_kisten v2): Platzbedarf mit Rand 1,5 × 1,5 m, ohne Toleranz an der Wand

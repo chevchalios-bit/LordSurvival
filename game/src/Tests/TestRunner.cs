@@ -1310,6 +1310,8 @@ public static class TestRunner
         var sofa = new[] { new Rect2(1.2f, 0, 2f, 0.9f) };
         var (sl, sy) = CrateModels.Place(CrateLook.Zerstoert, new Vector2(0.6f, 0.45f), room, sofa, 3);
         var sf = CrateModels.Footprint(sl, sy); sf.Position += new Vector2(0.6f, 0.45f);
+        Check("Kistenstellplatz: ohne Raum (Bunker) nur geschlossen", CrateModels.Place(CrateLook.Zerstoert, Vector2.Zero, default, null, 5).look == CrateLook.Abgenutzt
+            && CrateModels.Place(CrateLook.Intakt, Vector2.Zero, default, null, 5).look == CrateLook.Intakt, "");
         Check("Kistenstellplatz: lose Bretter nicht unter Möbeln", !sofa[0].Intersects(sf), $"{sl}, {Mathf.RadToDeg(sy):0}°");
         bool all = CrateModels.AllLooks; CrateModels.AllLooks = false;
         var seen = new HashSet<CrateLook>[3] { new(), new(), new() };

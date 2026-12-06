@@ -791,10 +791,39 @@ public partial class Main : Node3D
     private async Task KistenZustandBilder(Func<string, Task> cap)
     {
         var sp = new Vector3(_spawn.X, 0, _spawn.Y);
+        if (System.Environment.GetEnvironmentVariable("LS_KISTEN_PRUEFUNG") == "1")
+        {
+            // Prüflauf (headless): Ragen Deckel oder lose Bretter offener/zerschlagener Kisten in eine Wand oder ein Möbel?
+            await Frames(5);
+            int n = 0, bad = 0;
+            foreach (var ci in _containers.Where(c => c.Look is CrateLook.Offen or CrateLook.Zerstoert))
+            {
+                var box = CrateModels.BoxOf(ci.Look);
+                var fw = new Vector3(MathF.Sin(ci.Yaw), 0, MathF.Cos(ci.Yaw));
+                var rt = new Vector3(fw.Z, 0, -fw.X);
+                n++;
+                foreach (var (d, need) in new[] { (fw, box.End.Z), (rt, box.End.X), (-fw, -box.Position.Z), (-rt, -box.Position.X) })
+                    foreach (float h in new[] { 0.05f, 0.63f })
+                    {
+                        var o = ci.Pos + new Vector3(0, h - 0.4f, 0);
+                        var q = PhysicsRayQueryParameters3D.Create(o, o + d * 3f);
+                        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+                        while (r.Count > 0 && r["collider"].AsGodotObject() is CollisionObject3D co && co.HasMeta("container") && co.GetMeta("container").AsInt32() == ci.Id)
+                        { q.Exclude = new Godot.Collections.Array<Rid>(q.Exclude) { co.GetRid() }; r = GetWorld3D().DirectSpaceState.IntersectRay(q); }
+                        float dist = r.Count == 0 ? 99f : ((Vector3)r["position"] - o).Length();
+                        if (dist < need - 0.03f) { bad++; GD.Print($"KISTEN-PRUEFUNG: Kiste {ci.Id} {ci.Look} ragt {need - dist:0.00} m in {((Node)r["collider"].AsGodotObject()).Name} bei {ci.Pos}"); goto next; }
+                    }
+                next:;
+            }
+            GD.Print($"KISTEN-PRUEFUNG: {n} offene/zerschlagene Kisten, {bad} ragen in Wand oder Möbel");
+            GetTree().Quit(); return;
+        }
         bool first = true;
         for (int li = 0; li < 4   /* Trümmer sind nie Beutekiste */; li++)
         {
             var look = (CrateLook)li;
+            var only = System.Environment.GetEnvironmentVariable("LS_KISTEN_NUR");   // z. B. "2,3": nur offen und zerstört
+            if (!string.IsNullOrEmpty(only) && !only.Split(',').Contains(li.ToString())) continue;
             bool done = false;
             foreach (var ci in _containers.Where(c => c.Look == look && !c.Table.StartsWith("bunker")).OrderBy(c => new Vector2(c.Pos.X - sp.X, c.Pos.Z - sp.Z).Length()).Take(60))
             {
