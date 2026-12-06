@@ -17,12 +17,13 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.20.0";
+    public const string Version = "M2-0.21.0";
 
     private Hud _hud;
     private WorldGen _w;
     private Node3D _worldRoot;
     private TerrainManager _terrain;
+    private GrassField _grass;
     private EnvController _env;
     private ZombieSim _sim;
     private HordeDirector _hordes;
@@ -165,12 +166,12 @@ public partial class Main : Node3D
             await Shot(name, eye, eyeH, look, pitch, true);
         }
         Action pin = null;   // hält Figuren für ein Bild an Ort und Haltung fest
-        async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false)
+        async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false, double hour = 11.5, WeatherKind? wxo = null, float wetAmt = -1f)
         {
-            _clock.GameMinutes = 11.5 * 60; _clock.Paused = true;
-            var wx = wet ? WeatherKind.Regen : WeatherKind.Klar;
-            _env.Weather = wx; _env.Target = wx; _env.Wetness = wet ? 1f : 0f; _env.NextChangeHours = 1e9;
-            _env.RainAmt = wet ? 1f : 0f; _env.Rain.Emitting = wet;
+            _clock.GameMinutes = hour * 60; _clock.Paused = true;
+            var wx = wxo ?? (wet ? WeatherKind.Regen : WeatherKind.Klar);
+            _env.Weather = wx; _env.Target = wx; _env.Wetness = wetAmt >= 0 ? wetAmt : wet ? 1f : 0f; _env.NextChangeHours = 1e9;
+            (_env.Cloud, _env.RainAmt, _env.FogAmt) = EnvController.Params(wx); _env.Rain.Emitting = _env.RainAmt > 0.15f;
             float gy = _w.Height(eye.X, eye.Y);
             await Teleport(new Vector3(eye.X, gy + 0.3f, eye.Y), YawTo(eye, look), pitch);
             for (int f = 0; f < 90; f++)
@@ -183,6 +184,25 @@ public partial class Main : Node3D
             var img = GetViewport().GetTexture().GetImage();
             img.SavePng(Path.Combine(dir, name + ".png"));
             GD.Print("BILD: " + name);
+        }
+        // Himmel, Nebel, Gras (M6-03/04): offene Wiese am Waldrand
+        Vector2? mead = null;
+        for (int k = 0; k < 4000 && mead == null; k++)
+        {
+            float x = -1200 + (k % 63) * 38f, z = -1200 + (k / 63) * 38f;
+            if (_w.Forest(x, z) < 0.1f && _w.Forest(x + 90, z) > 0.5f && _w.Slope(x, z) < 0.2f && _w.SettlementAt(x, z, 40f) == null && _w.RoadMask(x, z) < 0.01f && GrassField.Density(_w, x, z) > 0.8f) mead = new Vector2(x, z);
+        }
+        if (mead != null && !OS.GetCmdlineUserArgs().Contains("--nur-gebaeude") && !OS.GetCmdlineUserArgs().Contains("--nur-zombies"))
+        {
+            var m0 = mead.Value;
+            Vector2 SunLook(double hour) { _clock.GameMinutes = hour * 60; float az = _clock.SunAzimuth; return m0 + new Vector2(MathF.Cos(az), 0.35f).Normalized() * 100f; }
+            await Shot("wiese", m0, 1.7f, m0 + new Vector2(60, 25), -0.22f, hour: 14);
+            await Shot("wiese_nah", m0 + new Vector2(3, 1), 0.55f, m0 + new Vector2(40, 10), -0.04f, hour: 15.5);
+            await Shot("himmel_wolken", m0, 1.7f, m0 + new Vector2(-50, 40), 0.55f, hour: 13, wxo: WeatherKind.Bewoelkt);
+            await Shot("abend", m0, 1.7f, SunLook(18.9), 0.1f, hour: 18.9);
+            await Shot("nacht", m0, 1.7f, m0 + new Vector2(-40, -60), 0.6f, hour: 23.5);
+            await Shot("morgennebel", m0, 1.7f, m0 + new Vector2(90, 0), 0.0f, hour: 6.8, wetAmt: 0.8f);
+            if (OS.GetCmdlineUserArgs().Contains("--nur-himmel")) { GetTree().Quit(); return; }
         }
         // 0) Zombiemodelle: Gruppe auf einer Landstraße, gehend, jagend, schlafend; dazu eine Nahansicht
         var zr = _w.Roads.Where(r => r.Class == RoadClass.Landstrasse && r.Spans.Count == 0 && r.Points.Count > 30).OrderByDescending(r => r.Points.Count).FirstOrDefault();
@@ -367,6 +387,7 @@ public partial class Main : Node3D
     private async Task Teleport(Vector3 p, float yaw = 0, float pitch = 0)
     {
         _terrain.LoadBlocking(p, 120f);
+        _grass?.UpdateAround(p, true);
         _player.GlobalPosition = p; _player.ResetMotion(); _player.SetLook(yaw, pitch);
         await Frames(2);
     }
@@ -712,6 +733,11 @@ public partial class Main : Node3D
         _worldRoot.AddChild(_terrain);
         _terrain.Init(_w, Art.Terrain, Art.PineMesh(), Art.BroadMesh());
         if (_quality == 2) { _terrain.ViewDistance = 1000; _terrain.TreeDistance = 420; }
+        _grass = new GrassField();
+        _worldRoot.AddChild(_grass);
+        _grass.Init(_w);
+        if (_quality != 0) _grass.SetRadius(_quality == 1 ? 34f : 24f);
+        _env.GrassMat = _grass.Mat;
 
         _hordes = new HordeDirector(_w, _w.SeedHash, _clock.TotalHours);
         _sim = new ZombieSim(_w, _hordes);
@@ -982,6 +1008,7 @@ public partial class Main : Node3D
         bool indoors = _indoors;
         _env.Tick(dt, _clock, cam.GlobalPosition, indoors);
         _terrain.UpdateAround(p, _player.Velocity);
+        _grass.UpdateAround(p);
         _zr.Refresh(cam);
 
         _tSlow -= dt;
@@ -1522,6 +1549,7 @@ public partial class Main : Node3D
                 case WorldGen.DigResult.OpenedBunker: _hud.Message("Unter der Erde: eine Betondecke! Mit schwerem Werkzeug lässt sie sich durchschlagen.", _now, 6); break;
             }
             _terrain.Invalidate(vi, vj);
+            _grass.Invalidate(-_w.Half + vi * WorldGen.Cell, -_w.Half + vj * WorldGen.Cell);
             _player.Noise(10f, 0.5f);
         }
     }

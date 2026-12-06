@@ -15,7 +15,9 @@ public partial class EnvController : Node3D
     public WorldEnvironment WorldEnv;
     public Godot.Environment Env;
     public DirectionalLight3D Sun;
-    public ProceduralSkyMaterial SkyMat;
+    public ShaderMaterial SkyMat;
+    public ShaderMaterial GrassMat;
+    public float Mist { get; private set; }   // Bodennebel 0..1 (Morgennebel in Tälern, Nebelwetter)
     public GpuParticles3D Rain;
     public ShaderMaterial TerrainMat;
 
@@ -37,12 +39,7 @@ public partial class EnvController : Node3D
         TerrainMat = terrainMat;
         NextChangeHours = nowHours + _rng.Range(2, 6);
 
-        SkyMat = new ProceduralSkyMaterial
-        {
-            SkyTopColor = new Color(0.22f, 0.38f, 0.62f), SkyHorizonColor = new Color(0.62f, 0.68f, 0.72f),
-            GroundBottomColor = new Color(0.12f, 0.12f, 0.12f), GroundHorizonColor = new Color(0.45f, 0.47f, 0.48f),
-            SunAngleMax = 30f, SunCurve = 0.12f,
-        };
+        SkyMat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/sky.gdshader") };
         Env = new Godot.Environment
         {
             BackgroundMode = Godot.Environment.BGMode.Sky,
@@ -57,6 +54,7 @@ public partial class EnvController : Node3D
             FogEnabled = true, FogDensity = 0.0006f, FogAerialPerspective = 0.6f, FogSkyAffect = 0.35f,
             VolumetricFogEnabled = true, VolumetricFogDensity = 0.002f, VolumetricFogLength = 120f, VolumetricFogAnisotropy = 0.6f,
             VolumetricFogTemporalReprojectionEnabled = true,
+            FogHeight = 0f, FogHeightDensity = 0f, FogSunScatter = 0.12f,
             AdjustmentEnabled = true, AdjustmentSaturation = 0.92f, AdjustmentContrast = 1.04f,
         };
         WorldEnv = new WorldEnvironment { Environment = Env };
@@ -89,7 +87,7 @@ public partial class EnvController : Node3D
         AddChild(Rain);
     }
 
-    private static (float cloud, float rain, float fog) Params(WeatherKind k) => k switch
+    public static (float cloud, float rain, float fog) Params(WeatherKind k) => k switch
     {
         WeatherKind.Klar => (0.1f, 0f, 0f),
         WeatherKind.Bewoelkt => (0.75f, 0f, 0.1f),
@@ -145,6 +143,8 @@ public partial class EnvController : Node3D
         else Wetness = MathF.Max(0, Wetness - dt * 0.0012f * (0.3f + Daylight) * (float)clock.GameMinutesPerRealSecond);
         TerrainMat?.SetShaderParameter("wetness", Wetness);
         foreach (var m in LordSurvival.World.Art.Weathered) m.SetShaderParameter("wetness", Wetness);
+        GrassMat?.SetShaderParameter("wetness", Wetness);
+        GrassMat?.SetShaderParameter("wind_strength", 0.6f + 1.4f * Cloud + 1.5f * (Weather == WeatherKind.Gewitter ? 1f : 0f));
 
         // Sonne
         float elev = clock.SunElevation, az = clock.SunAzimuth;
@@ -176,16 +176,29 @@ public partial class EnvController : Node3D
         if (_skyT <= 0)
         {
             _skyT = 0.5f;
-            SkyMat.SkyTopColor = night.Lerp(top, day);
-            SkyMat.SkyHorizonColor = night.Lerp(hor, day);
-            SkyMat.GroundHorizonColor = night.Lerp(hor.Darkened(0.2f), day);
-            SkyMat.SkyEnergyMultiplier = 0.35f + 0.65f * day;
+            SkyMat.SetShaderParameter("top_color", night.Lerp(top, day));
+            SkyMat.SetShaderParameter("horizon_color", night.Lerp(hor, day));
+            SkyMat.SetShaderParameter("ground_color", night.Lerp(hor.Darkened(0.55f), day));
+            SkyMat.SetShaderParameter("sun_tint", sunCol);
+            SkyMat.SetShaderParameter("cloud_cover", Cloud);
+            SkyMat.SetShaderParameter("rain", RainAmt);
+            SkyMat.SetShaderParameter("daylight", day);
+            SkyMat.SetShaderParameter("energy", 0.35f + 0.65f * day);
         }
 
         // Nebel mit räumlicher Tiefe (volumetrisch) + Fernnebel
-        Env.FogLightColor = night.Lerp(hor.Darkened(0.05f), day);
-        Env.FogDensity = 0.00035f + 0.0045f * FogAmt + 0.0006f * RainAmt;
-        Env.VolumetricFogDensity = 0.004f + 0.045f * FogAmt + 0.012f * RainAmt;
+        Env.FogLightColor = night.Lerp(hor.Darkened(0.05f), day).Lerp(new Color(0.55f, 0.58f, 0.62f) * (0.2f + 0.8f * day), Mist * 0.7f);
+        // Morgennebel: nach feuchten Nächten zwischen 4:30 und 10 Uhr in Senken, bei Nebelwetter ganztags
+        float hourOfDay = (float)(clock.GameMinutes % 1440.0) / 60f;
+        float morning = Mathf.SmoothStep(4.5f, 6.0f, hourOfDay) * (1f - Mathf.SmoothStep(8.0f, 10.0f, hourOfDay));
+        Mist = Math.Clamp(morning * (0.35f + 0.65f * Math.Clamp(Wetness + FogAmt, 0f, 1f)) + FogAmt * 0.6f, 0f, 1f);
+        // Höhennebel wirkt unterhalb FogHeight unabhängig von der Entfernung: knapp unter Standhöhe ansetzen,
+        // damit Senken und Täler im Dunst liegen und die eigene Wiese klar bleibt
+        Env.FogHeight = camPos.Y - 1.7f - 2.5f + 3.5f * Mist;
+        Env.FogHeightDensity = 0.09f * Mist;
+        Env.FogSunScatter = 0.12f * day;
+        Env.FogDensity = 0.00035f + 0.0045f * FogAmt + 0.0006f * RainAmt + 0.0016f * Mist;
+        Env.VolumetricFogDensity = 0.004f + 0.045f * FogAmt + 0.012f * RainAmt + 0.025f * Mist;
         Env.VolumetricFogAlbedo = new Color(0.85f, 0.87f, 0.9f).Lerp(new Color(0.3f, 0.33f, 0.38f), 1 - day);
         Env.AmbientLightEnergy = 0.08f + 0.9f * day * (1 - 0.3f * Cloud);
 

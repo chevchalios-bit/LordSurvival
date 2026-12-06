@@ -61,6 +61,7 @@ public static class TestRunner
         Run(UpperFloors);
         Run(ZombieModelTest);
         Run(TraderTest);
+        Run(GrassTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -493,6 +494,33 @@ public static class TestRunner
         if (RoadWear.Import(w4, "kaputt!")) problems.Add("defekte Daten angenommen");
         Check("Straßenverschleiß (M2-25): Zeit, Witterung, Klasse, Nutzung, Speichern", problems.Count == 0,
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
+    }
+
+    private static void GrassTest()
+    {
+        // Gras (M6-04): nie auf Straßen und in Gebäuden, auf freien Wiesen dicht, gleich je Seed
+        var problems = new List<string>(); var parts = new List<string>();
+        foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            int road = 0, bld = 0, open = 0, grassy = 0;
+            var r = new Rng(77);
+            for (int k = 0; k < 6000; k++)
+            {
+                float x = r.Range(-w.Half + 10, w.Half - 10), z = r.Range(-w.Half + 10, w.Half - 10);
+                float d = GrassField.Density(w, x, z);
+                if (w.RoadMask(x, z) > 0.3f && d > 0) road++;
+                if (w.Obstacles.Inside(x, z) && d > 0) bld++;
+                if (w.SettlementAt(x, z, 20f) == null && w.RoadMask(x, z) < 0.01f && w.Forest(x, z) < 0.2f && w.Slope(x, z) < 0.25f) { open++; if (d > 0.5f) grassy++; }
+            }
+            if (road > 0) problems.Add($"{seed}: {road} Grasstellen auf Straßen");
+            if (bld > 0) problems.Add($"{seed}: {bld} Grasstellen in Gebäuden");
+            float share = open > 0 ? grassy / (float)open : 0;
+            if (share < 0.6f) problems.Add($"{seed}: freie Wiese nur zu {share:P0} bewachsen");
+            parts.Add($"{seed} Wiese {share:P0}");
+        }
+        Check("Gras: nicht auf Straßen und in Gebäuden, freie Wiesen bewachsen", problems.Count == 0,
+            (problems.Count == 0 ? "" : string.Join("; ", problems.Take(4)) + " · ") + string.Join(", ", parts));
     }
 
     private static void TraderTest()
