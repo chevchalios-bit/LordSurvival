@@ -38,7 +38,8 @@ for act in ego:
         if sl_back and ds < 0.003: ev.append(['verschluss_vor', t]); sl_back = False
     b = bericht['clips'][act.name]
     clips[act.name] = dict(bilder=b['bilder'], sekunden=b['sekunden'], schleife=kurz in ('halten', 'gehen'), ereignisse=ev,
-                           quelle=s.name.split('|')[-1])
+                           quelle=s.name.split('|')[-1],
+                           waffen_versatz_godot_je_bild=[[round(v[0], 4), round(v[2], 4), round(-v[1], 4)] for v in b['waffen_versatz_je_bild']])
     print(act.name, ev)
 
 # Szene aufräumen: nur Spieler + Ego-Clips
@@ -63,7 +64,8 @@ json.dump(dict(
     skelett='LS-Mensch (spieler.glb, UE4/Manny-Knochennamen)', fps=FPS,
     raum='wie spieler.glb: Modell schaut +Z, im Spiel 180° drehen; Arme gelten für Kamera am Marker Augen',
     nur_knochen='upperarm/lowerarm/hand und Finger beider Seiten; Schlüsselbein, Rumpf, Kopf in Ruhe',
-    waffe='Waffenteile (Body, Slide, Mag, Hammer, Trig) bewegen sich in der Quelle ccransh_makarov_pm.glb mit gleicher Zeitbasis; Versatz Quelle->Spieler-Augen in Blender-Achsen (Z oben, Blick +Y): ' + str([round(v, 4) for v in bericht['versatz_kamera']]),
+    waffe='Waffenteile (Body, Slide, Mag, Hammer, Trig) bewegen sich in der Quelle ccransh_makarov_pm.glb mit gleicher Zeitbasis; Versatz Quelle->Spieler-Augen: ' + str([round(v, 4) for v in bericht['versatz_kamera']]),
+    waffen_versatz='Je Bild zusätzlicher Versatz der ganzen Waffe (samt Händen) in Metern im Kameraraum von Godot (x rechts, y oben, -z vorn), damit das rechte Handgelenk gerade bleibt (höchstens 12°). Auf die Waffenlage zum gleichen Bild addieren.',
     hinweis_nachladen='Griff zur Magazintasche: Quelle greift hinter die Kamera, hier umgeleitet zur Gürteltasche vorn links an der Hüfte',
     quelle=quelle['nennung'], lizenz=quelle['lizenz'], clips=clips), open(OUT.replace('.glb', '_clips.json'), 'w'), indent=1, ensure_ascii=False)
 print('OK', OUT)
