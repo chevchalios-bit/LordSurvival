@@ -85,6 +85,9 @@ if 'hand' in nur:
     # Pflichtansichten der TA-Szene (Ober-QS 6.12. 19:50, docs/VORSCHAU.md): gegenlicht (Rueckseite, Sonne dahinter, leicht von unten) und seite.
     # SpielVorschau legt sie selbst an (ohne --nur-eigene), nah/mittel/fern dieses Laufs werden nicht abgelegt.
     # Bild-QS 19:10: bildfuellend -> Abstand aus der Waffenlaenge vorgeben (die Szenen-Huelle zaehlt verborgene Anbauteile mit)
+    # Massstabsbild (Pruefliste M): gleiche Kamera wie „seite“, dazu Stab 1 m/20 cm (Kurzwaffe 20 cm/2 cm); vor dem Pflichtlauf, sonst ueberschreibt er seite.png
+    if lauf('massstab', ['--lage', 'hand', '--massstab', '--nah', f'{max(L * 0.42, 0.15):.3f}'], [('seite', None, None)], eigene=False):
+        os.replace(ABLAGE + 'seite.png', ABLAGE + 'seite_massstab.png')
     lauf('pflicht', ['--lage', 'hand', '--nah', f'{max(L * 0.42, 0.15):.3f}'], [('gegenlicht', None, None), ('seite', None, None)], eigene=False)
 
 oben = np.array([0.22, 1.0, 0.18]); oben /= np.linalg.norm(oben)
