@@ -85,8 +85,8 @@ public partial class SpielVorschau : Node3D
             float breite = F("biom_breite", 12f);
             for (int ix = 0; ix < n; ix++)
             {
-                float wx = -200f + (ix + 0.5f) * 400f / n;
-                float t = Mathf.SmoothStep(-breite, breite, wx);
+                float weltx = -200f + (ix + 0.5f) * 400f / n;
+                float t = Mathf.SmoothStep(-breite, breite, weltx);
                 var a = ca1.Lerp(ca2, t); var b = cb1.Lerp(cb2, t);
                 for (int iz = 0; iz < n; iz++) { ia.SetPixel(ix, iz, a); ib.SetPixel(ix, iz, b); }
             }

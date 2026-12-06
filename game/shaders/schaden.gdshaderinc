@@ -138,8 +138,8 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		met = mix(met, 0.0, rost);
 		rough = mix(rough, 0.9, rost);
 		col = mix(col, max(col * 1.3, schaden_innen), kratz * 0.6);   // blank gekratzt: heller als die Fläche
-		met = mix(met, schaden_metall, kratz);
-		rough = mix(rough, 0.42, kratz);
+		met = mix(met, 0.6, kratz);
+		rough = mix(rough, 0.5, kratz);
 		rough = min(rough + 0.12 * mulde, 1.0);              // gestauchte Mulde matter (P2: Delle überstrahlt)
 		ao *= 1.0 - 0.25 * mulde;
 		// Risse im Blech: dunkler Spalt, daneben heller aufgebogener Rand (nur ab Stufe 2)
@@ -192,7 +192,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		float te = min(min(tx, ty), 1.0);
 		vec2 ph = fp + dv * te;                                    // Trefferpunkt (Flächenkoordinaten)
 		float korn = sch_noise(ph * 140.0 + te * 13.0) * nah + 0.5 * (1.0 - nah);
-		vec3 stein_bruch = schaden_innen * (0.75 + 0.45 * korn);
+		vec3 stein_bruch = mix(schaden_innen, vec3(dot(schaden_innen, vec3(0.3, 0.59, 0.11))), 0.3) * (0.75 + 0.45 * korn);   // Bruch matter, weniger orange
 		if (te >= 1.0) {
 			// Grund: hintere Steinlage um einen halben Stein versetzt, eigene Fugen, Kontaktschatten an den Rändern,
 			// oben vom Sturz verschattet
@@ -211,9 +211,9 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		}
 		// Gebrochener Rand: an der Öffnung bleibt ein unregelmäßiger Rest der Steinfront stehen (frischer Bruch, heller)
 		float dl = min(min(lm.x, sz.x - lm.x), min(lm.y, sz.y - lm.y));
-		float randb = 0.004 + 0.012 * sch_noise(fp * 45.0 + 2.0);
+		float randb = 0.002 + 0.006 * sch_noise(fp * 45.0 + 2.0);
 		float rest = (1.0 - smoothstep(randb - 0.0015, randb, dl)) * nah;
-		innen = mix(innen, stein_bruch * 1.05, rest);
+		innen = mix(innen, mix(col, stein_bruch, 0.6), rest);
 		neig = vec2(0.0);
 	} else {
 		// Ungerichtete Baustoffe (Beton, Putz, Stahlbeton) und Holz: zusammenhängende Ausbrüche mit weichem, aber
@@ -286,12 +286,14 @@ void schaden_bruchflaeche(vec2 fp, float tiefe, inout vec3 col, inout float roug
 	vec2 fz = max(schaden_faser, vec2(0.25 * max(schaden_faser.x, schaden_faser.y)));
 	float faser = sch_noise(fp * fz * 9.0) * 0.6 + sch_noise(fp * fz * 31.0) * 0.4;
 	float je_fleck = sch_noise(fp * fs * 1.3 + 21.0);
-	col = schaden_innen * (0.5 + 0.6 * faser) * (0.8 + 0.35 * je_fleck) * (1.0 - 0.35 * tiefe);
+	col = schaden_innen * (0.6 + 0.45 * faser) * (0.85 + 0.25 * je_fleck) * (1.0 - 0.35 * tiefe);
 	if (schaden_faser.x != schaden_faser.y) {
 		// Holz: Splitter und Spaltrillen längs der Faser (QS Runde 7: vorher glatt und beige)
-		float rille = sch_noise(fp * fz * 23.0 + 7.0);
-		col *= 1.0 - 0.55 * smoothstep(0.62, 0.85, rille);
-		col *= 0.85 + 0.3 * sch_noise(fp * fz * 70.0);
+		// Feine Spaltrillen als lange, dünne Linien (Splitter), keine dunklen Flecken (Bild Runde 26: Holz Stufe 4 fleckig)
+		vec2 fr = fp * vec2(schaden_faser.x >= schaden_faser.y ? 140.0 : 5.0, schaden_faser.x >= schaden_faser.y ? 5.0 : 140.0);
+		float rille = sch_noise(fr + 7.0) * 0.7 + sch_noise(fr * 2.3 + 3.0) * 0.3;
+		col *= 1.0 - 0.35 * smoothstep(0.6, 0.8, rille) * (1.0 - smoothstep(0.002, 0.008, length(fwidth(fp))));
+		col *= 0.9 + 0.2 * sch_noise(fp * fz * 70.0);
 	} else {
 		// Ziegel, Beton, Putz: Bruchkorn (Sand, Zuschlag) und Poren statt glatter Farbfläche
 		float korn = sch_noise(fp * 140.0), grob = sch_noise(fp * 38.0 + 3.0);
