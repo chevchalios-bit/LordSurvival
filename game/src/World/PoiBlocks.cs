@@ -211,10 +211,15 @@ public static class PoiBlocks
             // Giebel an beiden Stirnseiten unter der Schräge
             for (int a = l + 1; a < h; a++)
             {
-                // unterste Giebellage als voller Block: schließt den Streifen zwischen Wand (Zellmitte) und Decke (Zellkante), außen ein Gesims
-                var sh = k == 0 ? BShape.Block : BShape.Wand;
-                P(a, y, b0, sh, m.wall, ridgeZ ? 0 : 1, Part.Giebel);
-                P(a, y, b1, sh, m.wall, ridgeZ ? 0 : 1, Part.Giebel);
+                P(a, y, b0, BShape.Wand, m.wall, ridgeZ ? 0 : 1, Part.Giebel);
+                P(a, y, b1, BShape.Wand, m.wall, ridgeZ ? 0 : 1, Part.Giebel);
+                if (k == 0)
+                    foreach (int bb in new[] { b0, b1 })
+                    {
+                        // Deckenplatte in der Giebelzelle: schließt den Streifen zwischen Wand (Zellmitte) und Decke (Zellkante), außen ein schmales Gesims
+                        var key = ridgeZ ? (a, y, bb) : (bb, y, a);
+                        p.Extra[key] = new Cell(BShape.Platte, m.ceiling, 0, Part.Decke);
+                    }
             }
         }
     }
