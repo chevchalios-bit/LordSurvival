@@ -216,3 +216,11 @@ Bestätigt: **V6** Gore-Stufe im Einstellungsfenster und an `VfxSettings` angebu
 | QS-B16 | P1 | 04d Z. 397–399 Zerstörungsstufen | Vier sichtbare Schadensstufen je Block/Bauteil (ab 75/50/25/10 %), materialgerechte Risse/Ausbrüche, Brocken und Staub beim Stufenwechsel, Reparatur setzt zurück: nicht im Board, im Code nicht vorhanden | Board-Eintrag (Programmierer + Technical Artist + VFX), Zustandsanteil je Block an Shader/Netz geben |
 | QS-B17 | P2 | 10e Z. 727–729 | „Optimierungen ohne Qualitätsverlust“ verlangt Beleg je Optimierung mit Vergleichsbildern und Messstrecke 10d | Als Abnahmeregel ins Board/STUDIO (Performance-Abnahme) |
 | — | Info | 10e Z. 739–741 | Raytracing/Pathtracing nur später als Zusatz, 143 FPS ohne RT Pflicht | Nichts zu tun; QS achtet darauf, dass kein RT-Zwang entsteht |
+
+## Nachtrag v18 Weltplan (main f4c1708, 6.12. 13:45 UTC)
+
+| Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-B18 | P1 | 01e Z. 231 Abnahme; 13e Z. 1343 | Stimmigkeitsprüfung verlangt ≥ 20 Seeds mit Weltbericht je Regel; heute prüfen die Tests 5 Seeds (`TestRunner.cs:138`) bzw. 3 (`:1884`), Gegenprobe 13 Seeds nur von Hand, kein Weltbericht | Automatische Prüfung über 20 Seeds mit Bericht (je Regel: Fluss steigt nie, See mit Abfluss, Schnee nur in der Höhe, Übergänge 150–400 m, keine Orte auf Graten/in Hochwassersenken, Straßen meiden Steilhänge) |
+| QS-B19 | P1 | 01e, 03a; 13f | Umsetzungsstufen W1–W6 (Biome, Erosion, Flüsse, Biomgefahren/Stürme ab W5) fehlen im Board; je Stufe Übersichtskarte über 6 Seeds + Spielbilder, Abnahme Welt-Designer + Controller + Beta | Board-Einträge W1–W6 mit Abnahme nach 13e Z. 1373 |
+| QS-B20 | P1 | 01e Z. 231 letzter Satz | Neue Generatorversion lässt gespeicherte Welten unverändert (heute über `WorldConfig.Generator/AtLeast`) | Für W1–W6 weiterführen; Test „alter Stand bleibt gleich“ je neuer Generatorversion |
