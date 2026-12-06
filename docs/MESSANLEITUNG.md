@@ -47,7 +47,7 @@ Je Szene **dreimal Umschalt+F4 (je 10 Minuten)**. Den ersten Lauf nach dem Spiel
 | – | Schnelle Fahrt über Chunkgrenzen | **ungetestet**: es gibt noch keine Fahrzeuge (M3). Ersatzweise Sprint in Szene 2 |
 
 Bitte für jede Szene das Ergebnis aus der Meldung notieren oder einfach die Datei `messlaeufe.txt` schicken.
-Eine Szene gilt nur dann als **erreicht**, wenn das 99. Perzentil höchstens 8,33 ms beträgt **und** auch das längste Einzelbild das Budget einhält (10d Freigabe). Sonst gilt sie als **unterschritten**.
+Wir weisen zwei Dinge getrennt aus (10d Ziel und Freigabe). Erstens gilt die Szene als **erreicht**, wenn das 99. Perzentil höchstens 8,33 ms beträgt, sonst als **unterschritten**. Zweitens ist ein **echtes Minimum von 120 FPS bestätigt** nur in Läufen, in denen auch das längste Einzelbild höchstens 8,33 ms dauert.
 
 ## Bewertung (wird von uns eingetragen)
 

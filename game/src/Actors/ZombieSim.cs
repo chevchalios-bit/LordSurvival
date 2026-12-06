@@ -305,6 +305,12 @@ public sealed class ZombieSim
             else if (want == House[i]) _climb[i] = 0;
         }
         if (stairMove) { Moving[i] = speed; Anim[i] += dt * (0.5f + speed * 2.4f); return; }
+        // Wasser bremst (Gewässer, Kapitel 10b/11b): ab knietief langsamer, im tiefen Wasser stark
+        if (speed > 0 && lod < 2 && House[i] < 0 && _w.Ponds.Count > 0)
+        {
+            float wd = _w.WaterDepth(X[i], Z[i]);
+            if (wd > 0.3f) speed *= MathF.Max(0.3f, 1f - (wd - 0.3f) * 0.6f);
+        }
         if (speed > 0 && House[i] >= 0) RoomGoal(_w.Houses[House[i]], i, ref gx, ref gz);
         if (speed > 0)
         {

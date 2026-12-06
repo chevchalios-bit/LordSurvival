@@ -157,6 +157,7 @@ public sealed class Population
                     if (pdx * pdx + pdz * pdz < keepAway * keepAway) continue;
                     if (MathF.Abs(x) > _w.Half - 30 || MathF.Abs(z) > _w.Half - 30) continue;
                     if (_sim.InSafeZone(x, z, 15f)) continue;   // Handelsposten: Schutzgebiet bleibt frei
+                    if (_w.Ponds.Count > 0 && _w.PondAt(x, z, 1f) != null) continue;   // nicht im Wasser erscheinen
                     if (_w.Obstacles.Inside(x, z, 0.5f))
                     {
                         // Gebäudeschläfer: fällt der Punkt in ein begehbares Haus, ruht die Figur dort drinnen

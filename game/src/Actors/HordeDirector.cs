@@ -103,6 +103,59 @@ public sealed class HordeDirector
         return Spawn(cls, size, nowHours, new Vector2(player.X, player.Z), sim, rnd);
     }
 
+    /// <summary>Route um Gewässer herumführen (10b): Route alle 8 m abtasten; jeder Abschnitt, der in ein Gewässer (plus Rand) fiele,
+    /// wird durch einen Bogen am Ufer entlang ersetzt (kürzere Seite). Mehrere Durchgänge, falls ein Bogen ein Nachbargewässer streift.</summary>
+    private List<Vector2> AroundWater(List<Vector2> r, float margin)
+    {
+        if (_w.Ponds.Count == 0 || r.Count < 2) return r;
+        var pts = new List<Vector2> { r[0] };
+        for (int k = 1; k < r.Count; k++)
+        {
+            int n = Math.Max(1, (int)MathF.Ceiling(r[k - 1].DistanceTo(r[k]) / 8f));
+            for (int j = 1; j <= n; j++) pts.Add(r[k - 1].Lerp(r[k], j / (float)n));
+        }
+        for (int pass = 0; pass < 4; pass++)
+        {
+            bool changed = false;
+            var o = new List<Vector2>();
+            int i = 0;
+            while (i < pts.Count)
+            {
+                var pd = _w.PondAt(pts[i].X, pts[i].Y, margin);
+                if (pd == null) { o.Add(pts[i]); i++; continue; }
+                int e = i;
+                while (e + 1 < pts.Count && _w.PondAt(pts[e + 1].X, pts[e + 1].Y, margin) == pd) e++;
+                changed = true;
+                var inP = i > 0 ? pts[i - 1] : pts[i];
+                var outP = e + 1 < pts.Count ? pts[e + 1] : pts[e];
+                float a0 = MathF.Atan2(inP.Y - pd.Center.Y, inP.X - pd.Center.X), a1 = MathF.Atan2(outP.Y - pd.Center.Y, outP.X - pd.Center.X);
+                float da = Mathf.Wrap(a1 - a0, -MathF.PI, MathF.PI);
+                if (MathF.Abs(da) < 0.05f) da = 0.05f;
+                float rr = pd.R * MathF.Max(pd.Stretch, 1f) * 1.3f + margin;
+                int steps = Math.Max(2, (int)MathF.Ceiling(MathF.Abs(da) * rr / 6f));
+                for (int k = 0; k <= steps; k++)
+                {
+                    float a = a0 + da * k / steps;
+                    var dir = new Vector2(MathF.Cos(a), MathF.Sin(a));
+                    var q = pd.Center + dir * (_w.PondEdge(pd, pd.Center.X + dir.X * 100f, pd.Center.Y + dir.Y * 100f) + margin + 1f);
+                    o.Add(q);
+                }
+                i = e + 1;
+            }
+            pts = o;
+            if (!changed) break;
+        }
+        // ausdünnen: Punkte alle ~20 m behalten, Bögen dichter
+        var res = new List<Vector2> { pts[0] };
+        for (int k = 1; k < pts.Count - 1; k++)
+        {
+            float turn = (pts[k] - pts[k - 1]).AngleTo(pts[k + 1] - pts[k]);
+            if (res[^1].DistanceTo(pts[k]) >= 20f || (MathF.Abs(turn) > 0.08f && res[^1].DistanceTo(pts[k]) >= 5f)) res.Add(pts[k]);
+        }
+        res.Add(pts[^1]);
+        return res;
+    }
+
     public Horde Spawn(int cls, int size, double nowHours, Vector2 player, ZombieSim sim, Random rnd, Vector2? forcedVia = null)
     {
         float limit = _w.Half - 240f;
@@ -137,7 +190,7 @@ public sealed class HordeDirector
         {
             Id = NextId++, SizeClass = cls, Size = size, Alive = 0, SpawnedAtHours = nowHours,
             Speed = _rng.Range(0.9f, 1.4f), Width = 6f + MathF.Sqrt(size) * 2.2f,
-            Route = route.ToArray(),
+            Route = AroundWater(route, 6f + MathF.Sqrt(size) * 2.2f + 3f).ToArray(),   // Breite der Horde plus Rand
         };
         h.BuildCum();
         Hordes[h.Id] = h;

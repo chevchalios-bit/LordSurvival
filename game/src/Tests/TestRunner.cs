@@ -78,6 +78,8 @@ public static class TestRunner
         Run(BunkerZombies);
         Run(QuestsTest);
         Run(HouseZombies);
+        Run(WaterTest);
+        Run(WaterHordeTest);
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
@@ -669,11 +671,145 @@ public static class TestRunner
             ok ? $"Rohr Q4 hält {uses + 1} Schläge, abgenutzt ×0,75" : $"sync {sync} best {best} broke {broke} ({uses}) worn {worn} take {takeWorst} save {save} Rucksack {corpse}");
     }
 
+    private static void WaterTest()
+    {
+        // Gewässer (ls-gen-2.0, Kapitel 01a/02/10b): gleich je Seed, alte Welten ohne Teiche, fern von Anlagen, Straßen, Orten, Brücken;
+        // Spiegel unter dem Ufer (sammelt sich in Mulden), Schwimmen/Trinken
+        var problems = new List<string>(); var parts = new List<string>();
+        var oldCfg = new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-1.9" };
+        var old = new WorldGen(oldCfg);
+        if (old.Ponds.Count != 0) problems.Add("ls-gen-1.9 erzeugt Teiche");
+        var neu = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        if (neu.Settlements.Count != old.Settlements.Count || neu.Roads.Count != old.Roads.Count || neu.Bunkers.Count != old.Bunkers.Count) problems.Add("ls-gen-2.0 verändert die Grundwelt");
+        foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            var w2 = new WorldGen(new WorldConfig { Seed = seed });
+            bool same = w.Ponds.Count == w2.Ponds.Count && w.Ponds.Zip(w2.Ponds).All(t => t.First.Center == t.Second.Center && t.First.Level == t.Second.Level && t.First.R == t.Second.R) && w.HeightHash() == w2.HeightHash();
+            if (!same) problems.Add($"{seed}: gleicher Seed, andere Gewässer");
+            if (w.Ponds.Count(p => p.Kind != PondKind.Loeschteich) < 4) problems.Add($"{seed}: nur {w.Ponds.Count} Gewässer");
+            foreach (var p in w.Ponds)
+            {
+                string tag = $"{seed} {p.Kind}#{p.Id}";
+                float reach = p.R * MathF.Max(p.Stretch, 1f) * 1.3f + 6f;   // Wasser plus Uferböschung
+                // Anlagen (Bunker, Hauskeller, Stollen, Komplexteile): Grundriss plus 15 m frei, damit Graben am Ufer nicht in eine Anlage führt
+                foreach (var b in w.Bunkers)
+                {
+                    var c = b.Bounds.GetCenter(); var sz = b.Bounds.Size;
+                    float dx = MathF.Max(0, MathF.Abs(p.Center.X - c.X) - sz.X / 2), dz = MathF.Max(0, MathF.Abs(p.Center.Y - c.Z) - sz.Z / 2);
+                    if (MathF.Sqrt(dx * dx + dz * dz) < reach + 8f) { problems.Add($"{tag} nur {MathF.Sqrt(dx * dx + dz * dz) - reach:0} m an Anlage {b.Id} ({b.Entrance})"); break; }
+                }
+                foreach (var br in w.Bridges)
+                    if (br.Center.DistanceTo(p.Center) < reach + 30f) problems.Add($"{tag} an Brücke");
+                int wet = 0, onRoad = 0, inBld = 0, inTown = 0, rimLow = 0;
+                for (int k = 0; k < 64; k++)
+                {
+                    float a = k * MathF.Tau / 64f; var dir = new Vector2(MathF.Cos(a), MathF.Sin(a));
+                    float e = w.PondEdge(p, p.Center.X + dir.X * 100f, p.Center.Y + dir.Y * 100f);
+                    for (float f = 0f; f <= 1.0f; f += 0.25f)
+                    {
+                        var q = p.Center + dir * (e * f);
+                        if (w.WaterDepth(q.X, q.Y) > 0.05f) wet++;
+                        if (w.RoadMask(q.X, q.Y) > 0f) onRoad++;
+                        if (w.Obstacles.Inside(q.X, q.Y, 1f)) inBld++;
+                        if (p.Settlement < 0 && w.SettlementAt(q.X, q.Y, 10f) != null) inTown++;
+                    }
+                    var rim = p.Center + dir * (e + 1.5f);
+                    if (w.Height(rim.X, rim.Y) < p.Level + 0.02f) rimLow++;   // Wasser würde überlaufen
+                }
+                if (onRoad > 0) problems.Add($"{tag}: {onRoad} Punkte auf Straße");
+                if (inBld > 0) problems.Add($"{tag}: {inBld} Punkte in Gebäuden");
+                if (inTown > 0) problems.Add($"{tag}: {inTown} Punkte im Ort");
+                if (rimLow > 0) problems.Add($"{tag}: Ufer an {rimLow} Stellen unter dem Spiegel");
+                if (wet < 64 * 3) problems.Add($"{tag}: nur {wet}/320 Punkte nass");
+                float deep = w.WaterDepth(p.Center.X, p.Center.Y);
+                if (deep < p.Depth * 0.8f) problems.Add($"{tag}: Mitte nur {deep:0.0} m tief");
+                if (p.Kind == PondKind.Loeschteich && (p.Settlement < 0 || w.Settlements[p.Settlement].Type != SettlementType.Village)) problems.Add($"{tag}: Löschteich nicht am Dorf");
+            }
+            // keine nassen Stellen auf Straßen (Stichprobe über die ganze Karte)
+            var rr = new Rng(91); int roadWet = 0;
+            for (int k = 0; k < 20000; k++)
+            {
+                float x = rr.Range(-w.Half, w.Half), z = rr.Range(-w.Half, w.Half);
+                if (w.RoadMask(x, z) > 0.2f && w.WaterDepth(x, z) > 0.05f) roadWet++;
+            }
+            if (roadWet > 0) problems.Add($"{seed}: {roadWet} Straßenpunkte unter Wasser");
+            parts.Add($"{seed} {w.Ponds.Count(p => p.Kind == PondKind.Teich)}T/{w.Ponds.Count(p => p.Kind == PondKind.Weiher)}W/{w.Ponds.Count(p => p.Kind == PondKind.Loeschteich)}L");
+        }
+        // Trinken: Teich riskanter als Brunnen, Flasche bleibt leer zurück, Abkochen am Lagerfeuer mit Kochtopf
+        var pl = new Player();
+        int ruhrT = 0, ruhrB = 0; const int n = 600;
+        pl.Message = _ => { };
+        for (int k = 0; k < n; k++)
+        {
+            pl.Inv.Add("teichwasser", 1); pl.Surv.Water = 10; pl.Surv.Effects.Clear(); pl.DrinkRaw("teichwasser");
+            if (pl.Surv.Effects.Any(e => e.Type == EffectType.Dysentery)) ruhrT++;
+            pl.Inv.Add("brunnenwasser", 1); pl.Surv.Effects.Clear(); pl.DrinkRaw("brunnenwasser");
+            if (pl.Surv.Effects.Any(e => e.Type == EffectType.Dysentery)) ruhrB++;
+        }
+        bool bottles = pl.Inv.Count("leere_flasche") == 2 * n && pl.Inv.Count("teichwasser") == 0;
+        float rT = ruhrT / (float)n, rB = ruhrB / (float)n;
+        if (!(rT > 0.42f && rT < 0.58f && rB > 0.26f && rB < 0.40f)) problems.Add($"Ruhrquote Teich {rT:P0}, Brunnen {rB:P0}");
+        if (!bottles) problems.Add("leere Flaschen fehlen");
+        var boil = Craft.Get("abkochen_teich");
+        if (boil == null || boil.Station != StationKind.Lagerfeuer || boil.Tool != "kochtopf" || boil.Out.id != "wasser") problems.Add("Abkochen von Teichwasser fehlt");
+        if (!Player.Usable.Contains("teichwasser")) problems.Add("Teichwasser nicht trinkbar");
+        // Schwimmen: Gepäck zieht nach unten (Überladung senkt Auftrieb), Atemluft 30 s
+        pl.Inv.Add("stein", 400);
+        bool heavy = pl.Inv.Encumbrance > 0.5f && Player.BreathMax == 30f;
+        if (!heavy) problems.Add($"Gepäck/Atem: Belastung {pl.Inv.Encumbrance:0.00}");
+        pl.Free();
+        Check("Gewässer über 5 Seeds (ls-gen-2.0): gleich je Seed, alte Welten ohne Teiche, fern von Anlagen/Straßen/Orten/Brücken, Spiegel unter dem Ufer, Wasserquellen, Abkochen", problems.Count == 0,
+            problems.Count == 0 ? string.Join(", ", parts) + string.Format(De, "; Ruhr Teich {0:P0}, Brunnen {1:P0}", rT, rB) : string.Join("; ", problems.Take(12)));
+    }
+
+    private static void WaterHordeTest()
+    {
+        // Horde über einen Teich gelenkt: Route umgeht das Wasser, niemand bleibt am Ufer hängen (10b)
+        var problems = new List<string>(); var parts = new List<string>();
+        foreach (var seed in new[] { "LORD-16", "B2" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            var pond = w.Ponds.Where(p => p.Kind == PondKind.Weiher).OrderBy(p => p.Center.Length()).FirstOrDefault() ?? w.Ponds.OrderByDescending(p => p.R).First();
+            var hd = new HordeDirector(w, w.SeedHash, 8);
+            var sim = new ZombieSim(w, hd);
+            var rnd = new Random(3);
+            var h = hd.Spawn(2, 120, 8, new Vector2(w.Half, w.Half), sim, rnd, pond.Center);
+            int wetRoute = 0;
+            for (int k = 0; k + 1 < h.Route.Length; k++)
+                for (int j = 0; j <= 10; j++) { var q = h.Route[k].Lerp(h.Route[k + 1], j / 10f); if (w.PondAt(q.X, q.Y, 1f) != null) wetRoute++; }
+            if (wetRoute > 0) problems.Add($"{seed}: Route {wetRoute}× im Wasser");
+            // Zeit laufen lassen, bis die Horde den Teich passiert hat (Spieler fern)
+            var sense = new ZombieSim.PlayerSense { Pos = new Vector3(5000, 0, 5000), Valid = false };
+            float sPond = 0, best = float.MaxValue;
+            for (float s = 0; s < h.Length; s += 5) { var q = h.PointAt(s, 0); float d = q.DistanceTo(pond.Center); if (d < best) { best = d; sPond = s; } }
+            int deepMax = 0; float t = 0; bool passed = false;
+            var ids = Enumerable.Range(0, ZombieSim.Capacity).Where(i => sim.State[i] == ZState.Horde).ToList();
+            for (int step = 0; step < 60 * 60 * 20 && !passed; step++)
+            {
+                sim.Update(1f / 30f, sense, rnd); t += 1f / 30f;
+                if (step % 30 == 0)
+                {
+                    int deep = ids.Count(i => sim.State[i] == ZState.Horde && w.WaterDepth(sim.X[i], sim.Z[i]) > 0.6f);
+                    deepMax = Math.Max(deepMax, deep);
+                    passed = ids.All(i => sim.State[i] != ZState.Horde || sim.RouteS[i] > sPond + 120f);
+                }
+            }
+            int behind = ids.Count(i => sim.State[i] == ZState.Horde && sim.RouteS[i] <= sPond + 120f);
+            if (!passed) problems.Add($"{seed}: {behind} Zombies hängen am Teich (nach {t / 60f:0} min)");
+            if (deepMax > 6) problems.Add($"{seed}: bis {deepMax} Zombies gleichzeitig im tiefen Wasser");
+            parts.Add(string.Format(De, "{0}: {1} ({2:0} m) passiert nach {3:0.0} min, nächster Routenpunkt {4:0} m vom Ufer, tief im Wasser max. {5}",
+                seed, pond.Kind, pond.R, t / 60f, best - w.PondEdge(pond, h.PointAt(sPond, 0).X, h.PointAt(sPond, 0).Y), deepMax));
+        }
+        Check("Horde am Teich: Route um das Wasser, alle passieren, niemand hängt am Ufer", problems.Count == 0,
+            problems.Count == 0 ? string.Join("; ", parts) : string.Join("; ", problems));
+    }
+
     private static void ProgressionTest()
     {
         // Kapitel 07 Probe / 14: jeden Fortschritt bis zu einer erreichbaren Startquelle zurückverfolgen, keine Kreise ohne Einstieg.
-        // Startquellen: Startgepäck, Beute aller Tabellen, Händlerware (alle Stufen), Graben von Hand (Stein, Lehm), Brunnen (Brunnenwasser)
-        var have = new HashSet<string> { "rohr", "konserve", "wasser", "verband", "stein", "lehm", "brunnenwasser", "marken" };
+        // Startquellen: Startgepäck, Beute aller Tabellen, Händlerware (alle Stufen), Graben von Hand (Stein, Lehm), Brunnen (Brunnenwasser), Teich (Teichwasser, leere Flasche nach dem Trinken)
+        var have = new HashSet<string> { "rohr", "konserve", "wasser", "verband", "stein", "lehm", "brunnenwasser", "marken", "leere_flasche", "teichwasser" };
         foreach (var t in Inventory.LootTables)
             for (ulong k = 0; k < 400; k++) foreach (var id in Inventory.RollLoot(k * 7919 + 13, t).Keys) have.Add(id);
         var startOnly = new HashSet<string>(have);
