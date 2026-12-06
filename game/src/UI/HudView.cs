@@ -164,7 +164,7 @@ public partial class HudView : Control
         _weaponBox = At(_root, Glass(12), 24, 24, LayoutPreset.BottomRight);
         _weaponBox.CustomMinimumSize = new Vector2(270, 64);
         var wr = new HBoxContainer(); wr.AddThemeConstantOverride("separation", 12); _weaponBox.AddChild(wr);
-        _weaponIcon = new TextureRect { CustomMinimumSize = new Vector2(40, 40), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore };
+        _weaponIcon = new TextureRect { CustomMinimumSize = new Vector2(56, 56), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore };
         wr.AddChild(_weaponIcon);
         var wv = new VBoxContainer(); wv.AddThemeConstantOverride("separation", -2); wr.AddChild(wv);
         _weaponName = UiStyle.Text("", 18, UiStyle.Ink, UiStyle.CondBold); wv.AddChild(_weaponName);
@@ -219,6 +219,18 @@ public partial class HudView : Control
         }
     }
 
+    /// <summary>Aktiver Gürtelplatz wie im Vorbild (Rahmen hervorgehoben); -1 = keiner. Wahl per Mausrad/Tasten macht das Spiel.</summary>
+    public void SetActiveSlot(int index)
+    {
+        for (int k = 0; k < _quick.Count; k++)
+        {
+            bool on = k == index;
+            if (_quick[k].Selected == on) continue;
+            _quick[k].Selected = on;
+            _quick[k].QueueRedraw();
+        }
+    }
+
     public void SetTreasure(string text) { _treasure.Text = text ?? ""; _treasure.Visible = !string.IsNullOrEmpty(text); }
 
     public void SetPerf(string text) { _perf.Text = text ?? ""; _perfBox.Visible = PerfVisible && !string.IsNullOrEmpty(text); }
@@ -258,7 +270,7 @@ public partial class HudView : Control
 
         var w = Craft.WeaponOf(inv);
         var best = w == null ? null : inv.Best(w);
-        _weaponIcon.Texture = UiStyle.Icon(w == null ? "person" : UiItems.Icon(w));
+        _weaponIcon.Texture = w == null ? UiStyle.Icon("person") : UiStyle.ItemPic(w) ?? UiStyle.Icon(UiItems.Icon(w));
         _weaponIcon.Modulate = best != null ? UiStyle.QualityFg[Math.Clamp(best.Q, 0, 6)] : UiStyle.Dim;
         _weaponName.Text = w == null ? "Fäuste" : UiItems.Name(w);
         _weaponInfo.Text = best == null ? $"Schaden {Craft.Damage(inv):0}" : $"{Inventory.QualityName(best.Q)} · Zustand {best.Cond * 100:0} % · Schaden {Craft.Damage(inv):0}";

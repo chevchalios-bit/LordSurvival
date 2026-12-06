@@ -15,6 +15,10 @@ public partial class VfxSystem : Node3D
 {
     public static VfxSystem I { get; private set; }
 
+    /// <summary>Renderebenen: Figuren auf Ebene 2, Gras/Laub/Halme auf Ebene 3 bekommen keine Decals.</summary>
+    public const uint LayerFigures = 1u << 1, LayerNoDecal = 1u << 2;
+    public const uint DecalMask = 0xFFFFFu & ~(LayerFigures | LayerNoDecal);
+
     public VfxSettings Cfg { get; private set; }
     public ZombieSim Sim { get; set; }
     public GoreState Gore { get; private set; }
@@ -70,7 +74,7 @@ public partial class VfxSystem : Node3D
         for (int i = 0; i < _pools.Length; i++)
         {
             _pools[i] = MakeDecal();
-            _pools[i].TextureAlbedo = VfxTextures.BloodPool; _pools[i].TextureNormal = VfxTextures.BloodPoolNormal;
+            _pools[i].TextureAlbedo = VfxTextures.BloodPool; _pools[i].TextureNormal = VfxTextures.BloodPoolNormal; _pools[i].TextureOrm = VfxTextures.BloodPoolOrm;
         }
         if (Cfg.ParticleCollision)
         {
@@ -91,8 +95,8 @@ public partial class VfxSystem : Node3D
             NormalFade = 0.35f,
             UpperFade = 0.05f, LowerFade = 0.05f,
             DistanceFadeEnabled = true, DistanceFadeBegin = Cfg.DecalFadeBegin, DistanceFadeLength = 10f,
-            // Ebene 1 = Welt; Zombies sollen später auf Ebene 2 liegen, damit Bodenblut nicht über Figuren läuft
-            CullMask = 1,
+            // nicht auf Figuren (Ebene 2) und Gras/Laub (Ebene 3) projizieren (Befund PC 6.12.: schwarze Halme in der Lache)
+            CullMask = DecalMask,
             TopLevel = true,
         };
         AddChild(d);
@@ -227,7 +231,7 @@ public partial class VfxSystem : Node3D
         int i = _decalRing.Take(_now, Cfg.DecalLife);
         var d = _decals[i];
         int v = _rng.Int(0, VfxTextures.BloodSplat.Length);
-        d.TextureAlbedo = VfxTextures.BloodSplat[v]; d.TextureNormal = VfxTextures.BloodSplatNormal[v];
+        d.TextureAlbedo = VfxTextures.BloodSplat[v]; d.TextureNormal = VfxTextures.BloodSplatNormal[v]; d.TextureOrm = VfxTextures.BloodSplatOrm[v];
         d.Transform = AlignTo(p, n, flight);
         float s = size * (0.8f + (float)_rng.Next() * 0.5f);
         d.Size = new Vector3(s * 1.4f, 0.5f, s);

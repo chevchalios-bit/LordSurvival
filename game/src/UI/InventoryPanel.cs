@@ -49,11 +49,27 @@ public partial class InventoryPanel : PanelContainer
         AddChild(v);
 
         var head = new HBoxContainer();
-        var t = UiStyle.Head("Rucksack", 20); t.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        var t = UiStyle.Head("Inventar", 22); t.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         head.AddChild(t);
+        // Knopfleiste wie im Vorbild: Sortieren, Suchen, Ablegen (orange), A–Z, Sperren
+        head.AddThemeConstantOverride("separation", 4);
         var sort = UiStyle.IconBtn("sort", "Sortieren nach Gruppe und Name", 32);
         sort.Pressed += () => { SortNow(); Refresh(); };
         head.AddChild(sort);
+        var find = UiStyle.IconBtn("such", "Suchen", 32);
+        find.Pressed += () => _searchBox?.GrabFocus();
+        head.AddChild(find);
+        var trash = UiStyle.IconBtn("muell", "Gewählten Stapel ablegen", 32);
+        trash.AddThemeColorOverride("icon_normal_color", UiStyle.Warn);
+        trash.AddThemeColorOverride("icon_hover_color", UiStyle.Warn.Lightened(0.2f));
+        trash.Pressed += () => { if (Current != null) { _host.Drop(Current.Id, Current.Count); Current = null; Refresh(); } };
+        head.AddChild(trash);
+        var az = UiStyle.IconBtn("az", "Nach Name sortieren", 32);
+        az.Pressed += () => { Order.Sort((a, b) => string.Compare(UiItems.Name(a), UiItems.Name(b), StringComparison.CurrentCulture)); Refresh(); };
+        head.AddChild(az);
+        var lockB = UiStyle.IconBtn("schloss", "Plätze sperren (kommt später)", 32);
+        lockB.Disabled = true;
+        head.AddChild(lockB);
         v.AddChild(head);
 
         var bar = new HBoxContainer();

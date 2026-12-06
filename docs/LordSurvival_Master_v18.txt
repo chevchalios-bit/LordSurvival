@@ -32,6 +32,8 @@ Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das 
 
 04a und 04c: Megascans-Oberflächen für Blöcke, Daz 3D für Massen-Zombies verworfen, Assets aus einem Guss, Buchenwald-Referenzbilder verbindlich.
 
+04e: Freigegebene Physik-Erweiterungen für Ragdoll, Stoff und Haare, Bruchstücke, Auftrieb und Fahrzeuge. Blut, Regen, Schnee und Rauch mit gemeinsamem Windwert.
+
 05: Bäume lassen sich fällen, jeder Abbau gibt Material.
 
 08: Handherstellung im Rucksack beziehungsweise Inventar, Bauteile an getrennten Stationen.
@@ -467,6 +469,36 @@ Keine Einzelkörper je Block. Netze und Kollision werden je Abschnitt zusammenge
 Abnahme
 
 Ein Wohnhaus aus Blöcken Stück für Stück abbauen und mit selbst hergestellten Blöcken wieder aufbauen. Auf eine Werkbank eine Lampe stellen. Unter einem Tisch hindurchkriechen und eine Treppe ohne Ruckeln hinaufgehen. In der Innenstadt mit 600 Zombies die Bildzeiten messen.
+
+04e Physik-Erweiterungen · neu in v18
+
+Freigabe
+
+Der Auftraggeber hat am 06.12.2026 die folgenden Erweiterungen für Godot freigegeben. Grundlage ist die Übersicht https://claude.ai/artifact/1sWbVckvfUkVB1rHD2jU4g.
+
+Figuren
+
+Active Ragdoll (MIT) dient als Vorlage für Ragdoll und Trefferreaktion nach 10f. SpringBoneSimulator3D und Bone Cloth (MIT) bewegen Stoff, Kleidung und Haare von Zombies und Spielfigur.
+
+Zerstörung
+
+VoronoiShatter (MIT) erzeugt vorberechnete Bruchstücke für Blöcke und Bauteile nach 04d. ShatterKit ist optional.
+
+Wasser
+
+Bounded Buoyancy (MIT) liefert Auftrieb für Körper, Trümmer, Boote und Fahrzeuge im Wasser. Swell wird für die Wasseroberfläche beobachtet und erst nach Prüfung übernommen.
+
+Fahrzeuge
+
+Shift Advanced Vehicle Physics (MIT) ist die Grundlage der Fahrzeugphysik nach 11a bis 11j und kommt mit dem Meilenstein M3.
+
+Wetter und Effekte
+
+Blut, Regen, Schnee und Rauch laufen über Shader, Decals und Partikel. Ein gemeinsamer Windwert aus dem Wetter nach 03 und 03a bewegt Regen, Schnee, Rauch, Vegetation, Stoff und Haare gleich.
+
+Herkunft und Lizenz
+
+Jede Erweiterung kommt mit Quelle, Version und Lizenz in LIZENZEN.md. Die QS prüft jeden Eintrag vor der Übernahme. Jede Erweiterung muss das Leistungsziel nach 10d einhalten und wird mit derselben Messstrecke belegt.
 
 05 Rohstoffe, Nahrung und Wasser
 

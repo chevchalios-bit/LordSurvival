@@ -39,6 +39,8 @@ public partial class Slot : Control
     public Action<Slot, MouseButton, bool> Clicked;   // Taste, Umschalt gedrückt
     public Action<Slot> Hovered;
     private bool _hover;
+    private static readonly StyleBoxFlat _box = MakeBox();
+    private static StyleBoxFlat MakeBox() { var b = new StyleBoxFlat(); b.SetCornerRadiusAll(4); b.AntiAliasing = true; return b; }
 
     public Slot(float size = 70)
     {
@@ -65,14 +67,20 @@ public partial class Slot : Control
         bool hasQ = Id != null && q > 0;
         // Fach wie im Vorbild: Schieferfläche mit feinen Schrägstreifen; Qualität färbt die ganze Fläche und einen Balken unten.
         var bg = Background ?? (Missing ? UiStyle.BadBg : hasQ ? UiStyle.QualityBg[q] : UiStyle.SlotBg);
-        DrawRect(r, bg);
-        DrawTextureRect(UiStyle.Hatch, r, true);
+        _box.BgColor = bg;
+        _box.SetBorderWidthAll(0);
+        DrawStyleBox(_box, r);
+        DrawTextureRect(UiStyle.Hatch, r.Grow(-2), true);
         bool hot = _hover || HasFocus();
         var border = Selected || hot ? UiStyle.Accent : Locked ? new Color("8a7a4a") : hasQ ? UiStyle.QualityFg[q] * new Color(1, 1, 1, 0.75f) : UiStyle.SlotBorder;
         if (Dashed && !hot)
             for (float x = 0; x < Size.X; x += 8) { DrawLine(new Vector2(x, 0.5f), new Vector2(MathF.Min(x + 4, Size.X), 0.5f), border); DrawLine(new Vector2(x, Size.Y - 0.5f), new Vector2(MathF.Min(x + 4, Size.X), Size.Y - 0.5f), border); }
-        else DrawRect(r.Grow(-0.5f), border, false, Selected || hot ? 2 : 1);
-        if (hasQ) DrawRect(new Rect2(1, Size.Y - 5, Size.X - 2, 4), UiStyle.QualityFg[q]);
+        else
+        {
+            _box.BgColor = Colors.Transparent; _box.BorderColor = border; _box.SetBorderWidthAll(Selected || hot ? 2 : 1);
+            DrawStyleBox(_box, r);
+        }
+        if (hasQ) DrawRect(new Rect2(3, Size.Y - 6, Size.X - 6, 4), UiStyle.QualityFg[q]);
         if (Id != null)
         {
             var pic = UiStyle.ItemPic(Id);
@@ -87,12 +95,12 @@ public partial class Slot : Control
                 DrawTextureRect(tex, new Rect2((Size.X - s) / 2, (Size.Y - s) / 2 - Size.Y * 0.05f, s, s), false, Colors.White);
             }
             // Menge groß und fett unten rechts mit Schatten (wie im Vorbild)
-            int fs = (int)MathF.Max(13, Size.Y * 0.27f);
+            int fs = (int)MathF.Max(14, Size.Y * 0.31f);
             string ct = CountText ?? (Count > 1 ? Count.ToString() : "");
             if (ct.Length > 0)
             {
                 var at = new Vector2(2, Size.Y - (hasQ ? 7 : 4));
-                DrawString(UiStyle.CondBold, at + new Vector2(1.5f, 1.5f), ct, HorizontalAlignment.Right, Size.X - 6, fs, new Color(0, 0, 0, 0.75f));
+                DrawStringOutline(UiStyle.CondBold, at, ct, HorizontalAlignment.Right, Size.X - 6, fs, (int)MathF.Max(3, fs * 0.16f), new Color(0, 0, 0, 0.85f));
                 DrawString(UiStyle.CondBold, at, ct, HorizontalAlignment.Right, Size.X - 6, fs, CountColor ?? UiStyle.Bright);
             }
             if (Condition >= 0)
@@ -110,9 +118,10 @@ public partial class Slot : Control
             DrawString(UiStyle.CondBold, new Vector2(2, Size.Y - 4), CountText, HorizontalAlignment.Right, Size.X - 6, 15, CountColor ?? UiStyle.Ink);
         if (Badge != null && Id != null && UiStyle.Icon(Badge) is { } bt)
         {
-            float b = MathF.Max(15, Size.X * 0.22f);
-            DrawRect(new Rect2(2, 2, b + 4, b + 4), new Color(0.08f, 0.11f, 0.13f, 0.72f));
-            DrawTextureRect(bt, new Rect2(4, 4, b, b), false, new Color("e6ecef"));
+            // wie im Vorbild: helles Zeichen ohne Kasten, mit dunklem Schatten
+            float b = MathF.Max(15, Size.X * 0.24f);
+            DrawTextureRect(bt, new Rect2(5, 5, b, b), false, new Color(0, 0, 0, 0.8f));
+            DrawTextureRect(bt, new Rect2(4, 4, b, b), false, new Color("dfe5e8"));
         }
         if (Caption != null && CaptionTop && Id != null)
         {

@@ -10,7 +10,8 @@ namespace LordSurvival.UI.Icons;
 /// Bildstudio für Gegenstandsbilder (Master v18 12a, UL-Vorbild: gerenderte Gegenstände statt Strichsymbole).
 /// Baut jeden Gegenstand aus eigenen einfachen Modellen mit Fotoscan-Materialien, nimmt ihn in Dreiviertelansicht
 /// auf und speichert ein PNG mit durchsichtigem Hintergrund nach assets/ui/items/&lt;id&gt;.png.
-/// Aufruf: godot --path game scenes/ui_itembilder.tscn -- --tex &lt;materialien_1k&gt; --aus &lt;ordner&gt; [--nur id,id]
+/// Aufruf (Forward+, in der Cloud über lavapipe: VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json … --rendering-driver vulkan):
+/// godot --path game scenes/ui_itembilder.tscn -- --tex &lt;materialien_1k&gt; [--aus &lt;ordner&gt;] [--nur id,id]. Doppelte Auflösung, verkleinert; Blöcke mit Höhenkarte.
 /// </summary>
 public partial class ItemStudio : Node
 {
@@ -34,7 +35,7 @@ public partial class ItemStudio : Node
         if (_out == "") _out = ProjectSettings.GlobalizePath("res://assets/ui/items");
         Directory.CreateDirectory(_out);
 
-        _vp = new SubViewport { Size = new Vector2I(Size, Size), TransparentBg = true, Msaa3D = Viewport.Msaa.Msaa8X, RenderTargetUpdateMode = SubViewport.UpdateMode.Always, OwnWorld3D = true };
+        _vp = new SubViewport { Size = new Vector2I(Size * 2, Size * 2), TransparentBg = true, Msaa3D = Viewport.Msaa.Msaa8X, RenderTargetUpdateMode = SubViewport.UpdateMode.Always, OwnWorld3D = true };
         AddChild(_vp);
         var env = new Godot.Environment
         {
@@ -42,14 +43,15 @@ public partial class ItemStudio : Node
             Sky = new Sky { SkyMaterial = new ProceduralSkyMaterial { SkyTopColor = new Color("6d7f99"), SkyHorizonColor = new Color("b9c2cc"), GroundBottomColor = new Color("2a2825"), GroundHorizonColor = new Color("6b655c") } },
             AmbientLightSource = Godot.Environment.AmbientSource.Sky,
             ReflectedLightSource = Godot.Environment.ReflectionSource.Sky,
-            AmbientLightEnergy = 0.5f,
+            AmbientLightEnergy = 0.45f,
+            SsaoEnabled = true, SsaoRadius = 0.08f, SsaoIntensity = 2.5f,
             TonemapMode = Godot.Environment.ToneMapper.Filmic,
-            TonemapExposure = 0.9f,
+            TonemapExposure = 0.85f,
         };
         _vp.AddChild(new WorldEnvironment { Environment = env });
-        _vp.AddChild(Light(new Vector3(-50, -35, 0), new Color("fff1dc"), 1.25f, true));   // Hauptlicht oben links
-        _vp.AddChild(Light(new Vector3(-15, 140, 0), new Color("9fb4d0"), 0.35f, false));  // Fülllicht rechts
-        _vp.AddChild(Light(new Vector3(20, 200, 0), new Color("dfe8ff"), 0.7f, false));    // Kante hinten
+        _vp.AddChild(Light(new Vector3(-48, -40, 0), new Color("fff3e2"), 2.1f, true));   // Hauptlicht oben links
+        _vp.AddChild(Light(new Vector3(-10, 130, 0), new Color("9fb4d0"), 0.3f, false));  // Fülllicht rechts
+        _vp.AddChild(Light(new Vector3(25, 195, 0), new Color("dfe8ff"), 1.1f, false));    // Kante hinten
         _cam = new Camera3D { Projection = Camera3D.ProjectionType.Orthogonal, Near = 0.01f, Far = 50f };
         _vp.AddChild(_cam);
 
@@ -66,6 +68,7 @@ public partial class ItemStudio : Node
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             var img = _vp.GetTexture().GetImage();
+            img.Resize(Size, Size, Image.Interpolation.Lanczos);   // doppelt aufgenommen, verkleinert: saubere Kanten wie im Vorbild
             img.SavePng(Path.Combine(_out, id + ".png"));
             _root.QueueFree();
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -117,19 +120,22 @@ public partial class ItemStudio : Node
     // ---------- Materialien ----------
 
     /// <summary>Fotoscan-Material aus materialien_1k (albedo/normal_gl/orm), dreiseitig projiziert.</summary>
-    private Material Scan(string name, float scale, Color? tint = null, float metal = 0f, float rough = -1f, bool orm = true)
+    private Material Scan(string name, float scale, Color? tint = null, float metal = 0f, float rough = -1f, bool orm = true, bool tri = true)
     {
-        string key = $"{name}|{scale}|{tint}|{metal}|{rough}|{orm}";
+        string key = $"{name}|{scale}|{tint}|{metal}|{rough}|{orm}|{tri}";
         if (_mats.TryGetValue(key, out var m0)) return m0;
-        var m = new OrmMaterial3D { Uv1Triplanar = true, Uv1Scale = Vector3.One * scale, Uv1TriplanarSharpness = 4f };
+        var m = new OrmMaterial3D { Uv1Triplanar = tri, Uv1Scale = Vector3.One * scale, Uv1TriplanarSharpness = 4f };
         string dir = Path.Combine(_tex, name);
         var al = Tex(Path.Combine(dir, "albedo.jpg"));
         if (al != null) m.AlbedoTexture = al;
         m.AlbedoColor = tint ?? Colors.White;
         var nm = Tex(Path.Combine(dir, "normal_gl.jpg"));
-        if (nm != null) { m.NormalEnabled = true; m.NormalTexture = nm; m.NormalScale = 1.2f; }
+        if (nm != null) { m.NormalEnabled = true; m.NormalTexture = nm; m.NormalScale = 1.8f; }
         var ormTex = orm ? Tex(Path.Combine(dir, "orm.jpg")) : null;
         if (orm && ormTex != null) m.OrmTexture = ormTex;
+        // Blöcke mit eigenen UVs: Höhenkarte als Relief (wie die Blockbilder im Vorbild)
+        var hm = tri ? null : Tex(Path.Combine(dir, "hoehe.jpg"));
+        if (hm != null) { m.HeightmapEnabled = true; m.HeightmapTexture = hm; m.HeightmapScale = 7f; m.HeightmapDeepParallax = true; m.HeightmapMinLayers = 16; m.HeightmapMaxLayers = 48; }
         m.Metallic = metal;
         if (rough >= 0) m.Roughness = rough;
         _mats[key] = m;
@@ -156,9 +162,9 @@ public partial class ItemStudio : Node
     // häufige Materialien
     private Material Wood => Scan("holz_wood_planks_throbglfw", 4f);
     private Material WoodRaw => Scan("holz_dirty_wooden_planks_slxoejhp", 5f, new Color("c9a27a"));
-    private Material Steel => Scan("metall_forged_metal_tgtldcqaw", 5f, new Color(2.1f, 2.15f, 2.25f), 0.15f, 0.3f, false);
+    private Material Steel => Paint("c3c8cd", 0.3f, 1f);
     private Material Rust => Scan("metall_rusty_metal_sheet_tj4neinbw", 3f, null, 0.4f);
-    private Material Forged => Scan("metall_forged_metal_tgtldcqaw", 4f, new Color(1.45f, 1.5f, 1.55f), 0.15f, 0.45f, false);
+    private Material Forged => Scan("metall_forged_metal_tgtldcqaw", 9f, new Color(1.1f, 1.12f, 1.15f), 0.9f, 0.5f, false);
     private Material Card => Scan("sonstiges_raw_cardboard_scskrwf0", 3f);
     private Material Paper => Scan("sonstiges_raw_cardboard_scskrwf0", 2f, new Color("f3e6c6"));
     private Material Rock => Scan("beton_concrete_damaged_ogiqr0", 4f, new Color("a8a49c"));
@@ -287,10 +293,17 @@ public partial class ItemStudio : Node
         var (scan, metal, tint) = BlockMats.GetValueOrDefault(mat, BlockMats["holz"]);
         var mb = new MeshBuilder();
         Blocks.Mesh(mb, sh, new Vector3(-0.5f, -0.5f, -0.5f), 0, Colors.White);
+        // UVs je Fläche nach Hauptachse (1 m = 0,75 Kachel wie im Spiel), damit Normal- und Höhenkarte als Relief wirken
         var st = new SurfaceTool();
-        st.CreateFrom(mb.Commit(null), 0);
-        // Textur auf 1 m Raster wie im Spiel (Fotoscan-Fläche 2 m → Skala 0,5 je Meter, für das Bild etwas feiner)
-        var m = Scan(scan, 0.75f, new Color(tint) * (mat == "stahl" ? 3.4f : 1f), metal, mat == "stahl" ? 0.4f : -1f, mat != "stahl");
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        for (int i = 0; i < mb.V.Count; i++)
+        {
+            var v = mb.V[i]; var n = mb.N[i]; var a = n.Abs();
+            var uv = a.X >= a.Y && a.X >= a.Z ? new Vector2(v.Z * Mathf.Sign(n.X), -v.Y) : a.Y >= a.Z ? new Vector2(v.X, v.Z * Mathf.Sign(n.Y)) : new Vector2(-v.X * Mathf.Sign(n.Z), -v.Y);
+            st.SetNormal(n); st.SetUV(uv * 0.75f); st.AddVertex(v);
+        }
+        st.GenerateTangents();
+        var m = Scan(scan, 1f, new Color(tint) * (mat == "stahl" ? 3.4f : 1f), mat == "stahl" ? 0.8f : metal, mat == "stahl" ? 0.4f : -1f, mat != "stahl", false);
         Add(st.Commit(), m, Vector3.Zero, new Vector3(0, 180, 0));
     }
 
@@ -535,7 +548,7 @@ public partial class ItemStudio : Node
         },
         ["kochtopf"] = s =>
         {
-            var m = s.Scan("metall_forged_metal_tgtldcqaw", 5f, new Color(1.8f, 1.85f, 1.9f), 0.15f, 0.35f, false);
+            var m = Paint("aab0b6", 0.35f, 1f);
             s.Cyl(0.12f, 0.15f, m, new Vector3(0, 0.075f, 0), default, -1, 32);
             s.Cyl(0.125f, 0.012f, m, new Vector3(0, 0.152f, 0), default, -1, 32);
             s.Box(new Vector3(0.06f, 0.012f, 0.03f), Paint("202020", 0.8f), new Vector3(0.15f, 0.13f, 0));

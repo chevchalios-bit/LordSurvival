@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.38.0-cp";
+    public const string Version = "M2-0.39.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -1026,6 +1026,7 @@ public partial class Main : Node3D
         Key("bau_aufwerten", Godot.Key.U);
         Key("tagebuch", Godot.Key.J);
         Key("karte", Godot.Key.M);
+        if (!InputMap.HasAction("guertel_benutzen")) { InputMap.AddAction("guertel_benutzen"); InputMap.ActionAddEvent("guertel_benutzen", new InputEventMouseButton { ButtonIndex = MouseButton.Right }); }
         Key("slot1", Godot.Key.Key1); Key("slot2", Godot.Key.Key2); Key("slot3", Godot.Key.Key3); Key("slot4", Godot.Key.Key4); Key("slot5", Godot.Key.Key5); Key("slot6", Godot.Key.Key6);
         Key("slot7", Godot.Key.Key7); Key("slot8", Godot.Key.Key8); Key("slot9", Godot.Key.Key9); Key("slot10", Godot.Key.Key0);
         Key("menue", Godot.Key.Escape);
@@ -1318,7 +1319,17 @@ public partial class Main : Node3D
         if (e.IsActionPressed("rucksack") && !_dialogOpen) { OpenCraftWindow(-1); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("karte") && !_dialogOpen) { OpenMap(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournal(); GetViewport().SetInputAsHandled(); return; }
-        for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed("slot" + sl)) _player.Consume(sl);
+        for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed("slot" + sl)) { _player.ActiveSlot = sl - 1; _player.Consume(sl); }
+        // Mausrad wählt den aktiven Gürtelplatz, rechte Maustaste benutzt ihn (QS-V5, 12a)
+        if (!_buildMode && e is InputEventMouseButton wb && wb.Pressed && wb.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown)
+        {
+            int dir = wb.ButtonIndex == MouseButton.WheelDown ? 1 : -1;
+            _player.ActiveSlot = (_player.ActiveSlot + dir + Player.QuickSlots) % Player.QuickSlots;
+            string q = _player.Quick[_player.ActiveSlot];
+            _hud.Message($"Gürtel {(_player.ActiveSlot + 1) % 10}: {(q == null ? "leer" : Inventory.Defs[q].Name + $" ({_player.Inv.Count(q)})")}", _now, 1.2f);
+            GetViewport().SetInputAsHandled(); return;
+        }
+        if (e.IsActionPressed("guertel_benutzen")) { _player.Consume(_player.ActiveSlot + 1); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("leistung")) _hud.PerfVisible = !_hud.PerfVisible;
         if (e.IsActionPressed("messlauf")) { if (Input.IsKeyPressed(Godot.Key.Shift)) StartMeasure("teststrecke_10min", 600); else StartMeasure("messlauf"); }
         if (e.IsActionPressed("interagieren")) BeginSearch();
@@ -1516,6 +1527,7 @@ public partial class Main : Node3D
             string weather = EnvController.WeatherName(_env.Weather) + (_env.Wetness > 0.3f ? ", nasser Boden" : "");
             string bmTxt = _bm.ActiveDay >= 0 ? $" · BLUTMOND Welle {_bm.Wave}, {_bm.Killed}/{_bm.Budget}" : BloodMoon.Phase(_bm, _clock.GameMinutes) == BloodMoonPhase.Warning ? " · Blutmond heute Nacht" : "";
             _hud.View?.SetMarkers(CompassMarks());
+            _hud.View?.SetActiveSlot(_player.ActiveSlot);
             _hud.UpdateHud(_now, 0.1f, _player, $"{_clock.Format()} · {weather}{bmTxt}", _place, compass, _env.WarningText, prompt, _searchId >= 0 ? _searchT / SearchTime : 0);
         }
         _tPerf -= dt;

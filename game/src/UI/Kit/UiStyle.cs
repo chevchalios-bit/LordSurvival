@@ -158,7 +158,7 @@ public static class UiStyle
     public static Button IconBtn(string icon, string tip, int size = 44, bool active = false)
     {
         var b = new Button { TooltipText = tip, CustomMinimumSize = new Vector2(size, size), Icon = Icon(icon), ExpandIcon = true, FocusMode = Control.FocusModeEnum.All };
-        b.AddThemeConstantOverride("icon_max_width", (int)(size * 0.6f));
+        b.AddThemeConstantOverride("icon_max_width", (int)(size * 0.64f));
         b.IconAlignment = HorizontalAlignment.Center;
         SetActive(b, active);
         return b;

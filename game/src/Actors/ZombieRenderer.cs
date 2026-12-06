@@ -57,7 +57,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             for (int l = 0; l < 2; l++)
             {
                 var mm = MakeMulti(set.Variants[v].Lods[l].Mesh); mm.InstanceCount = 256;
-                var mi = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = set.Variants[v].Lods[l].Mat, CastShadow = ShadowCastingSetting.On, TopLevel = true, Name = $"Z_{set.Variants[v].Name}_{l}" };
+                var mi = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = set.Variants[v].Lods[l].Mat, CastShadow = ShadowCastingSetting.On, TopLevel = true, Name = $"Z_{set.Variants[v].Name}_{l}", Layers = LordSurvival.Vfx.VfxSystem.LayerFigures, PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off };
                 AddChild(mi);
                 _vmm[v, l] = mi;
                 _vbuf[v * 2 + l] = new float[256 * 16];
@@ -84,7 +84,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         for (int k = 0; k < _vbox.Length; k++) { var b = _vbox[k]; b[0] = b[1] = b[2] = float.MaxValue; b[3] = b[4] = b[5] = float.MinValue; }
         int total = 0, far = 0; CorpsesDrawn = 0;
 
-        void Put(int v, int l, float x, float y, float z, float heading, float scale, int clip, float t, float tint)
+        void Put(int v, int l, float x, float y, float z, float heading, float scale, int clip, float t, float tint, float gore = 0f)
         {
             int slot = v * 2 + l;
             ref float[] tb = ref _vbuf[slot];
@@ -95,7 +95,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             tb[o + 0] = basis.X.X; tb[o + 1] = basis.Y.X; tb[o + 2] = basis.Z.X; tb[o + 3] = x;
             tb[o + 4] = basis.X.Y; tb[o + 5] = basis.Y.Y; tb[o + 6] = basis.Z.Y; tb[o + 7] = y;
             tb[o + 8] = basis.X.Z; tb[o + 9] = basis.Y.Z; tb[o + 10] = basis.Z.Z; tb[o + 11] = z;
-            tb[o + 12] = clip; tb[o + 13] = t; tb[o + 14] = tint; tb[o + 15] = 0;
+            tb[o + 12] = clip; tb[o + 13] = t; tb[o + 14] = tint; tb[o + 15] = gore;   // a = Gore-Zustand (VFX Einhängepunkt 6)
             _vn[slot] = n + 1;
             var b = _vbox[slot];
             b[0] = MathF.Min(b[0], x); b[1] = MathF.Min(b[1], y); b[2] = MathF.Min(b[2], z);
@@ -129,7 +129,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             float d2 = dx * dx + dz * dz;
             if (d2 > d2max) continue;
             if (d2 > 900f && (dx * cf.X + dy * cf.Y + dz * cf.Z) < -0.2f * MathF.Sqrt(d2 + dy * dy)) continue;
-            Put(tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, zx, zy, zz, _sim.Heading[i], _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f);
+            Put(tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, zx, zy, zz, _sim.Heading[i], _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f);
         }
         for (int c = 0; c < _sim.CorpseCount; c++)
         {
@@ -141,7 +141,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             var vd = _vat.Variants[k.Tint % nv];
             bool falling = k.Age < vd.FallTime;
             int ci = _vat.ClipOf(vd, falling ? "umfallen" : "liegen");
-            Put(k.Tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, k.X, k.Y, k.Z, k.Heading, k.Scale * vd.Norm, ci, falling ? k.Age : (k.Age - vd.FallTime) * 0.5f, ((k.Tint * 37) & 255) / 255f);
+            Put(k.Tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, k.X, k.Y, k.Z, k.Heading, k.Scale * vd.Norm, ci, falling ? k.Age : (k.Age - vd.FallTime) * 0.5f, ((k.Tint * 37) & 255) / 255f, k.Gore);
             CorpsesDrawn++;
         }
         VisibleCount = total; FarCount = far;
@@ -162,7 +162,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         Multimesh = MakeMulti(mesh);
         _buf = new float[2048 * 16];
         _fbuf = new float[2048 * 16];
-        _far = new MultiMeshInstance3D { Multimesh = MakeMulti(farMesh ?? mesh), CastShadow = ShadowCastingSetting.On, TopLevel = true };
+        _far = new MultiMeshInstance3D { Multimesh = MakeMulti(farMesh ?? mesh), CastShadow = ShadowCastingSetting.On, TopLevel = true, Layers = LordSurvival.Vfx.VfxSystem.LayerFigures, PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off };
         AddChild(_far);
         CastShadow = ShadowCastingSetting.On;
         // große Ausdehnung, damit das Bündel nicht als Ganzes weggeschnitten wird
