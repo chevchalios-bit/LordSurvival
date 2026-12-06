@@ -1,5 +1,6 @@
 """Automatische Griffprüfung je Bild (QS-Vorgabe 6.12.):
- 1. Zeigefinger-Spitze rechts am Abzug: Abstand zum Abzugspunkt im Waffenrahmen < 0,5 cm.
+ 1. Zeigefinger rechts am Abzug: Haut der Zeigefingerkuppe (index_03_r) höchstens 1,5 mm von der Abzugsfläche
+    (früher: Knochenspitze zu einem Vorlagenpunkt; die Knochenspitze liegt aber ~5 mm in der Fingerkuppe).
  2. Kein Fingerglied in der Waffe: Haut-Vertices der Finger (Gewicht > 0,5) höchstens 2 mm im Waffennetz.
 python griff_test.py -- <arbeit.blend> [bericht.json]"""
 import bpy, sys, json
@@ -29,7 +30,7 @@ ZIEL = Vector(info['zeige_ziel'])
 KEY = {'halten': 'MK_Idle', 'nachladen_schnell': 'MK_ReloadFast', 'nachladen_leer': 'MK_ReloadFull', 'schuss': 'MK_Shot', 'gehen': 'MK_walk'}
 import os
 if os.environ.get('CLIPS'): KEY = {k: v for k, v in KEY.items() if k in os.environ['CLIPS'].split(',')}
-FING = [f'{f}_0{i}_{s}' for f in ('thumb', 'index', 'middle', 'ring', 'pinky') for i in (1, 2, 3) for s in ('l', 'r')]
+FING = [f'{f}_0{i}_{s}' for f in ('thumb', 'index', 'middle', 'ring', 'pinky') for i in (1, 2, 3) for s in ('l', 'r')] + ['hand_l', 'hand_r']
 gi = {g.index: g.name for g in body.vertex_groups if g.name in FING}
 vids = []
 for v in body.data.vertices:
@@ -65,7 +66,14 @@ for clip, k in KEY.items():
         dg = bpy.context.evaluated_depsgraph_get()
         bw = src.matrix_world @ src.pose.bones['Body'].matrix
         tip = tgt.matrix_world @ tgt.pose.bones['index_03_r'].tail
-        d = (bw.inverted() @ tip - ZIEL).length
+        _gi = gun.vertex_groups['Trig'].index
+        _ge = gun.evaluated_get(dg); _gm = _ge.to_mesh()
+        _tv = {v.index for v in gun.data.vertices if any(g.group == _gi and g.weight > 0.5 for g in v.groups)}
+        _tb = BVHTree.FromPolygons([gun.matrix_world @ v.co for v in _gm.vertices], [p.vertices[:] for p in _gm.polygons if all(i in _tv for i in p.vertices)])
+        _ge.to_mesh_clear()
+        _be = body.evaluated_get(dg); _bm = _be.to_mesh()
+        d = min((_tb.find_nearest(body.matrix_world @ _bm.vertices[vi].co, 0.05)[3] or 0.05) for vi, g in vids if g == 'index_03_r')
+        _be.to_mesh_clear()
         for hs in ('r', 'l'):
             la = tgt.pose.bones['lowerarm_' + hs]; ha = tgt.pose.bones['hand_' + hs]
             import math
@@ -83,12 +91,12 @@ for clip, k in KEY.items():
         for vi, g in vids:
             p = body.matrix_world @ bm.vertices[vi].co
             loc, nor, idx, dist = bvh.find_nearest(p, 0.03)
-            if loc is not None and dist > tief_f and dist > 0.002 and innen(bvh, p):
+            if loc is not None and dist > tief_f and dist > 0.0005 and innen(bvh, p):
                 tief_f = dist; wer = g
         be.to_mesh_clear()
-        if tief_f > 0.002: schlimm.append([f - f0, wer, round(tief_f * 1000, 1)])
+        if tief_f > 0.0005: schlimm.append([f - f0, wer, round(tief_f * 1000, 1)])
         max_tief = max(max_tief, tief_f)
-    ok = max_abz < 0.005 and not schlimm
+    ok = max_abz < 0.0015 and not schlimm
     alle_ok &= ok
     erg[clip] = dict(ok=ok, gelenk_ueber20_bilder={k: (len(v), v[0], v[-1]) for k, v in zuviel.items()}, handgelenk_max_grad={k: round(v) for k, v in gelenk.items()}, zeigefinger_abzug_max_mm=round(max_abz * 1000, 1), eindringen_max_mm=round(max_tief * 1000, 1),
                      bilder_mit_eindringen=len(schlimm), beispiele=schlimm[:8], alle=schlimm)

@@ -48,6 +48,14 @@ def trest(n):   # Ruhematrix Zielknochen in Welt
 
 
 # Augen in Ruhe: Marker hängt am Kopf
+import os as _os
+# Quelle auf Echtmaß bringen (ccransh-Makarov ist 1,21x zu groß: Schlitten 189,5 mm statt 156 mm) und optional gieren
+SKAL = float(_os.environ.get('SKAL', '1.0'))
+GIER = math.radians(float(_os.environ.get('GIER', '0')))
+src_root.scale = (SKAL, SKAL, SKAL)
+src_root.rotation_mode = 'XYZ'
+src_root.rotation_euler = (src_root.rotation_euler[0], src_root.rotation_euler[1], src_root.rotation_euler[2] + GIER)
+bpy.context.view_layer.update()
 aug = bpy.data.objects['Augen']
 eye = aug.matrix_world.translation.copy()
 cam_src = (src.matrix_world @ src.data.bones['Head_Cam'].matrix_local).translation.copy()
@@ -219,7 +227,7 @@ def solve_frame():
             wrist = wrist.lerp(tasche, b)
         info['b_' + side] = b
         push = Vector((0, 0, 0)); wrist0 = wrist.copy()
-        for _it in range(4):
+        for _it in range(8):
             wrist = wrist0 + push
             # Zwei-Knochen-IK
             S = trest(f'upperarm_{t}').translation
@@ -296,7 +304,7 @@ def solve_frame():
             if GUN_BVH is None: break
             tiefe, raus = hand_eindringen(W, Hp, hand_R, P, t)
             info['handpush_' + side] = push.length
-            if tiefe <= 0.0015: break
+            if tiefe <= 0.0004: break
             push = push + raus * (tiefe + 0.001)
     return W, info
 
@@ -400,7 +408,7 @@ def hand_eindringen(W, Hp, hand_R, P, t):
     """Handfläche und Knöchelbereich: tiefster Punkt in der Waffe und Richtung hinaus."""
     H = side_heads(W, Hp, hand_R, P, t)
     best = (0.0, Vector((0, 0, 0)))
-    for n in [f'hand_{t}'] + [f'{f}_01_{t}' for f in FINGERS if f != 'thumb']:
+    for n in [f'hand_{t}', f'thumb_01_{t}'] + [f'{f}_01_{t}' for f in FINGERS if f != 'thumb']:
         L = tgt.data.bones[n].length
         for q in proben_welt(n, W, H):
             if n != f'hand_{t}' and (q - H[n]).dot(W[n].col[1]) > 0.35 * L: continue
@@ -421,7 +429,7 @@ def finger_kontakt(W, Hp, hand_R, P, t):
                 worst = None
                 for q in proben_welt(n, W, H):
                     d, o = tiefe_an(q)
-                    if d > 0.0008 and (worst is None or d > worst[0]): worst = (d, q, o)
+                    if d > 0.0004 and (worst is None or d > worst[0]): worst = (d, q, o)
                 if worst:
                     d, q, out = worst
                     j = i
@@ -596,5 +604,5 @@ for a in src_actions:
 
 tgt.animation_data.action = None
 src.animation_data.action = None
-json.dump(dict(fps=FPS, versatz_kamera=list(T + EXTRA), zeige_ziel=list(ZEIGE_ZIEL), clips=report), open(OUT.replace('.blend', '_bericht.json'), 'w'), indent=1, ensure_ascii=False)
+json.dump(dict(fps=FPS, skal=SKAL, gier_grad=math.degrees(GIER), versatz_kamera=list(T + EXTRA), zeige_ziel=list(ZEIGE_ZIEL), clips=report), open(OUT.replace('.blend', '_bericht.json'), 'w'), indent=1, ensure_ascii=False)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)

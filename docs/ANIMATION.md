@@ -25,7 +25,21 @@ python tools/animation/ego_retarget.py -- <quelle.glb> <spieler.glb> arbeit.blen
 python tools/animation/vorschau.py -- arbeit.blend bilder/ "ego_makarov_halten:10;ego_makarov_schuss:3"
 python tools/animation/export_ego.py -- arbeit.blend ego_makarov.glb <quelle>/info.json skelett
 ```
-Danach Feinarbeit am echten Hautnetz und Prüfung:
+Ab A1 Runde 3 (Figur v2, Maßstab nach docs/MASSSTAB.md) gilt diese Reihenfolge:
+```
+SKAL=0.825 GIER=8 python tools/animation/ego_retarget.py -- <quelle.glb> <spieler.glb> m.blend ego_makarov 0.137,0.085,-0.06
+LAGE=0.015,0.046,0.01,0,-30 python tools/animation/stuetzgriff.py -- m.blend m_s.blend    # Daumen-vorn-Griff, Stützhand umgreift
+python tools/animation/handgelenk_l.py -- m_s.blend m_h.blend          # linkes Handgelenk: Seitneigung ≤25° (Nachladen ≤30°), Beugung ≤60°
+python tools/animation/nachkorrektur.py -- m_h.blend m_k.blend
+python tools/animation/griff_test.py -- m_k.blend griff_test.json       # Durchdringung < 0,5 mm, Zeigefinger-Haut ≤ 1,5 mm am Abzug
+python tools/animation/handgelenk_teilung.py -- m_k.blend hg.json       # Streckung/Beugung und Seitneigung je Bild
+```
+- **SKAL 0,825:** Die ccransh-Makarov ist 1,21-fach zu groß (Schlitten 189,5 statt 156 mm); die Quelle wird samt Händen auf Echtmaß gebracht.
+- **Waffen-FOV 55° senkrecht:** Die Spielkamera hat 80° senkrecht (Godot KeepHeight), darin wäre die Waffe winzig. Ego-Arme und Waffe werden mit eigenem Viewmodel-FOV gezeigt (WeaponRig vm_fov = 55). Auge–Griff ≈ 0,41 m.
+- **Kein Schattenwurf** für Ego-Arme und Waffe (`ohne_schatten.gd`), sonst Schattenakne („Strickmuster“) auf der Handfläche.
+- **Spielerfigur v2:** `figur_masse.py` (1,80 m, Sohle auf 0, Oberarm 0,32, Unterarm 0,267, Auge 1,676).
+
+Feinarbeit am echten Hautnetz und Prüfung (ältere Reihenfolge):
 ```
 python tools/animation/nachkorrektur.py -- arbeit.blend arbeit_k.blend     # Finger aus der Waffe, Stützhand umgreift, Ellbogen-Schwenk
 python tools/animation/griff_test.py -- arbeit_k.blend griff_test.json     # je Bild: Zeigefinger–Abzug < 5 mm, Haut höchstens 2 mm in der Waffe, Handgelenk

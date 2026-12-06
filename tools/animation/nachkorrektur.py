@@ -13,7 +13,7 @@ gun = bpy.data.objects['Makarov_base']; body = bpy.data.objects['spieler_Koerper
 KEY = {'halten': 'MK_Idle', 'nachladen_schnell': 'MK_ReloadFast', 'nachladen_leer': 'MK_ReloadFull', 'schuss': 'MK_Shot', 'gehen': 'MK_walk'}
 import os
 if os.environ.get('CLIPS'): KEY = {k: v for k, v in KEY.items() if k in os.environ['CLIPS'].split(',')}
-GRENZE = 0.0006
+GRENZE = 0.0004
 DIRS = [Vector(d).normalized() for d in ((1, 0.013, 0.021), (-0.017, 1, 0.011), (0.012, -0.019, 1), (-1, 0.31, -0.27), (0.29, -1, 0.33), (-0.23, 0.37, -1), (0.57, 0.61, -0.55))]
 TW = tgt.matrix_world; BW = body.matrix_world
 names = {g.index: g.name for g in body.vertex_groups}
@@ -146,6 +146,28 @@ def ellbogen_drehen(M):
     return best[2], ({'upperarm_l', 'lowerarm_l', 'hand_l'} if best[1] else set())
 
 
+def ik_verschieben(M, d):
+    """Linke Hand samt Fingern um d verschieben, Ausrichtung bleibt; Ober-/Unterarm per Zwei-Knochen-IK mit gleicher Ellbogenebene."""
+    S = M['upperarm_l'].translation.copy(); E = M['lowerarm_l'].translation.copy(); W0 = M['hand_l'].translation.copy()
+    L1 = (E - S).length; L2 = (W0 - E).length
+    W1 = W0 + d; D = W1 - S; dist = D.length
+    if dist >= (L1 + L2) * 0.999 or dist < abs(L1 - L2) + 1e-3: return None
+    Dn = D.normalized(); pv = (E - S); pv = (pv - Dn * pv.dot(Dn))
+    if pv.length < 1e-6: return None
+    pv.normalize()
+    a = (L1 * L1 - L2 * L2 + dist * dist) / (2 * dist); h = math.sqrt(max(0.0, L1 * L1 - a * a))
+    E1 = S + Dn * a + pv * h
+    M2 = dict(M)
+    R1 = (E - S).normalized().rotation_difference((E1 - S).normalized()).to_matrix().to_4x4()
+    M2['upperarm_l'] = Matrix.Translation(S) @ R1 @ Matrix.Translation(-S) @ M['upperarm_l']
+    lo = Matrix.Translation(S) @ R1 @ Matrix.Translation(-S) @ M['lowerarm_l']
+    R2 = (lo.to_3x3().col[1]).normalized().rotation_difference((W1 - E1).normalized()).to_matrix().to_4x4()
+    M2['lowerarm_l'] = Matrix.Translation(E1) @ R2 @ Matrix.Translation(-E1) @ lo
+    T = Matrix.Translation(d)
+    for g in UNTER['hand_l']: M2[g] = T @ M[g]
+    return M2
+
+
 def setze_bild(clip, f):
     c = BER['clips'][clip]
     i = max(0, min(len(c['waffen_versatz_je_bild']) - 1, f - c['start_bild']))
@@ -175,24 +197,20 @@ for clip, k in KEY.items():
         # 0) Stützhand an der Waffe: Finger umgreifen lassen
         if (M['hand_l'].translation - M['hand_r'].translation).length < 0.12:
             geaendert |= umgreifen(M, bvh, rechte_hand_bvh(M))
-        # 1) linke Hand als Ganzes: Oberarm minimal drehen (verschiebt die Hand um mm), Hand wenig kippen
+        # 1) linke Hand als Ganzes per IK verschieben (Ausrichtung bleibt), Schritte 1–8 mm
         d0 = tiefe(bvh, M, ('hand', 'l')); schritte = 0
-        while d0 > GRENZE and schritte < 30:
+        RICHT = [Vector(v) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
+        while d0 > GRENZE and schritte < 40:
             best = None
-            # nur der Oberarm (verschiebt die Hand), Handgelenk bleibt unverändert
-            for g, grad, achsen in (('upperarm_l', 0.25, [Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))]),):
-                for ax in achsen:
-                  for fak in (0.5, 1, 3, 6):
-                    for sg in (1, -1):
-                        h = M[g].translation.copy()
-                        T = Matrix.Translation(h) @ Matrix.Rotation(sg * fak * math.radians(grad), 4, ax.normalized()) @ Matrix.Translation(-h)
-                        M2 = dict(M)
-                        for gg in UNTER[g]: M2[gg] = T @ M[gg]
-                        d = tiefe(bvh, M2, ('hand', 'l'))
-                        if best is None or d < best[0]: best = (d, M2, g)
-            if best[0] >= d0 - 1e-5: break
-            d0, M = best[0], best[1]; schritte += 1
-            geaendert.update(UNTER[best[2]])
+            for r in RICHT:
+                for mm in (1, 2, 4, 8):
+                    M2 = ik_verschieben(M, r * (mm / 1000))
+                    if M2 is None: continue
+                    d = tiefe(bvh, M2, ('hand', 'l')) + mm * 0.00001
+                    if best is None or d < best[0]: best = (d, M2)
+            if best is None or best[0] >= d0 - 1e-5: break
+            M = best[1]; d0 = tiefe(bvh, M, ('hand', 'l')); schritte += 1
+            geaendert.update({'upperarm_l', 'lowerarm_l'} | set(UNTER['hand_l']))
         if schritte: n_korr += 1
         for kette in KETTEN:
             fn, sd = kette
@@ -212,6 +230,19 @@ for clip, k in KEY.items():
                         if d < bestg[0]: bestg = (d, M2)
                 if bestg[1] is not M:
                     M = bestg[1]; d0 = tiefe(bvh, M, kette); geaendert.update(glieder)
+            # Neuansatz: ganze Kette gleichmäßig beugen/strecken (-30..+30°), besten Startpunkt wählen
+            bestk = (d0, M)
+            for k_ in range(-30, 31, 3):
+                if k_ == 0: continue
+                M2 = dict(M)
+                for j_, (g_, gr_) in enumerate(zip(glieder, (1.0, 1.2, 0.9))):
+                    ax_ = M2[g_].to_3x3().col[0].normalized(); h_ = M2[g_].translation.copy()
+                    T_ = Matrix.Translation(h_) @ Matrix.Rotation(math.radians(k_ * gr_), 4, ax_) @ Matrix.Translation(-h_)
+                    for gg in glieder[j_:]: M2[gg] = T_ @ M2[gg]
+                d = tiefe(bvh, M2, kette) + abs(k_) * 0.00001
+                if d < bestk[0]: bestk = (d, M2)
+            if bestk[1] is not M:
+                M = bestk[1]; d0 = tiefe(bvh, M, kette); geaendert.update(glieder)
             # Scharnierachse aus Ruhe: X-Achse des Gliedes (Beugeachse der MPFB-Finger), Seitachse Z
             schritte = 0
             while d0 > GRENZE and schritte < 60:
