@@ -1,6 +1,6 @@
 # QS-Prüfbericht: Abgleich mit Masterdokument v17
 
-**Rolle:** Controller/QS (Kapitel 13e, Z. 1061) · **Geprüfter Stand:** main `5b14b49` = M2-0.26.0 · **Datum:** 06.12.2026
+**Rolle:** Controller/QS (Kapitel 13e, Z. 1061) · **Geprüfter Stand:** main `5b14b49` = M2-0.26.0 · **Datum:** 06.12.2026 · **Nachprüfung:** `da6a5e0` = M2-0.27.0
 **Grundlage:** `LordSurvival_Master_v17.txt` (Zeilenangaben beziehen sich auf diese Datei), Code unter `game/src`, `docs/BOARD.md`, `docs/UEBERGABE.md`, `docs/MEILENSTEINE.md`, `docs/STUDIO.md`.
 **Methode:** Code gelesen und gegen den Dokumenttext gehalten. Nicht gespielt, nicht gebaut (keine Grafik in der Prüfumgebung). Jede Aussage nennt die Code-Stelle.
 
@@ -34,6 +34,15 @@ Vorbild-Regel (Z. 47): Mechanik darf sich an 7 Days to Die / Undead Legacy orien
 | QS-B4 | P2 | 13d Versionen, Z. 1039; STUDIO.md | Ungeprüfte Stände sollen als technischer Checkpoint `-cp` gekennzeichnet sein; alle M2-0.x tragen kein `-cp`, obwohl nicht am PC gespielt | Kennung `-cp` verwenden, bis Lord am PC abnimmt |
 | QS-B5 | P2 | 13f, Z. 1111 | Inhalte aus M4/M5/M6 laufen unter M2-Versionsnummern, `MEILENSTEINE.md` zeigt bei M2 noch „M2-0.3.0“ | Meilensteintabelle nachziehen |
 | QS-B6 | P2 | Vorspann, Z. 13; 13 Speichern, Z. 939 | Spielprofil (Grundspiel/UL) wird beim Anlegen der Welt nicht gespeichert; neue Generatorversionen machen alte Spielstände unbrauchbar (UEBERGABE M2-0.14.0), Migration fehlt | Entscheidung Lord: ein Profil (eigenes, UL-nah) festschreiben; Spielstand-Migration vorsehen |
+
+
+## Nachprüfung M2-0.27.0 (`da6a5e0`, 06.12.2026)
+
+Im Code bestätigt erledigt: **A1** (Schmiede mit Bestand, Chemie, Betonmischer), **A2** (Rucksackfenster Tab/I mit Reiter Herstellen seit 0.26.1, freie Schnellleiste, Rezeptfilter), **A3** (Bauteile werden an Werkbank/Schmiede/Betonmischer hergestellt, Aufwerten), **A4** (Halt nach Graben/Zerstörung neu geprüft, Masse und Last), **A5** (Infektion, Antibiotika, Ruhr über Brunnenwasser), **A6** (Brennstoff mit Brennzeit, Kochtopf als Zubehör). Offen: A7–A10, B1–B6.
+
+| Nr | Prio | Kapitel / Zeile | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-A11 | P1 | 07 Probe, Z. 359 („Jeden Fortschritt bis zu einer erreichbaren Startquelle zurückverfolgen“); 14 Datenabgleich, Z. 1125 („Kreise ohne Einstieg“) | Stein gibt es nur beim Graben **mit Spitzhacke** (`Main.cs` Grabertrag), nicht in Beute, Handel oder von Hand. Lagerfeuer braucht 3 Stein, Schmiede 8 Stein. Die Spitzhacke selbst entsteht nur an der Schmiede. Ein neuer Spieler (Start: Rohr, 2 Konserven, 2 Wasser, Verband) kann so weder Lagerfeuer noch Schmiede bauen, bis er zufällig eine Spitzhacke findet (Scheune 3 %, Werkstatt 5 %). Außerdem verbraucht der Werkbank-Bausatz das einzige Startrohr, also die Startwaffe | Steine von Hand sammeln (Oberfläche, Bachbett, Feldrand) oder Stein auch beim Graben mit Schaufel/Hand; Werkbank ohne Rohr oder Rohr auch aus Beute; Test, der jedes Rezept bis zu einer Startquelle zurückverfolgt |
 
 ## C. Noch nicht umgesetzt (laut Reihenfolge 13f später, nur zur Nachverfolgung)
 
