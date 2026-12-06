@@ -156,7 +156,7 @@ public static class Art
 
     private static ShaderMaterial _water;
     /// <summary>
-    /// Gemeinsames Wassermaterial (Optik T7) für Teiche (WaterMesh), Seen und Flüsse (LandWater): Wellennormalen aus
+    /// NOCH NICHT VERDRAHTET (Wasser-PR folgt). Gemeinsames Wassermaterial (Optik T7) für Teiche (WaterMesh), Seen und Flüsse (LandWater): Wellennormalen aus
     /// kachelbarem Rauschen, Wellenfeld der Simulation (Render.WaterSim.Bind), Regen/Wind setzt Main bzw. EnvController.
     /// </summary>
     public static ShaderMaterial Water
