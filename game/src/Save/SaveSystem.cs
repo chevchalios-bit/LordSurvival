@@ -71,6 +71,7 @@ public sealed class SaveData
     public Dictionary<int, float> InteractHp = new();
     public Dictionary<int, float> TerrainEdits = new();
     public List<int> DugHoles = new();
+    public List<long> FelledTrees = new();   // gefällte Bäume (Kapitel 05), Schlüssel aus Harvest.TreeKey
     public List<int> BunkersFound = new();
     public List<int> Powered = new();
     public List<int> BunkersPopulated = new();

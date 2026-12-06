@@ -44,7 +44,7 @@ public static class Trade
     public static readonly Dictionary<string, int> Value = new()
     {
         ["konserve"] = 12, ["wasser"] = 10, ["brunnenwasser"] = 3, ["verband"] = 14, ["schiene"] = 22, ["stoff"] = 4,
-        ["schrott"] = 5, ["holz"] = 3, ["rohr"] = 18, ["vorschlaghammer"] = 140, ["spitzhacke"] = 95, ["schaufel"] = 60,
+        ["schrott"] = 5, ["holz"] = 3, ["rohr"] = 18, ["vorschlaghammer"] = 140, ["spitzhacke"] = 95, ["schaufel"] = 60, ["axt"] = 80,
         ["sicherung"] = 40, ["antibiotika"] = 75, ["forschungsakte"] = 160, ["laborbesteck"] = 70,
         ["stein"] = 2, ["lehm"] = 2, ["naegel"] = 3, ["brett"] = 4, ["holzkohle"] = 4, ["blech"] = 12, ["kochtopf"] = 35, ["zement"] = 10,
     };

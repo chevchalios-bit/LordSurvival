@@ -80,6 +80,7 @@ public static class TestRunner
         Run(QuestsTest);
         Run(HouseZombies);
         Run(WaterTest);
+        Run(HarvestTest);
         Run(WaterHordeTest);
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
@@ -804,6 +805,43 @@ public static class TestRunner
         }
         Check("Horde am Teich: Route um das Wasser, alle passieren, niemand hängt am Ufer", problems.Count == 0,
             problems.Count == 0 ? string.Join("; ", parts) : string.Join("; ", problems));
+    }
+
+    private static void HarvestTest()
+    {
+        // Abbau (Kapitel 05 Z.311, QS-A13): Bäume fällen nach Werkzeug, Holz nach Baumgröße, Stumpf bleibt (gespeichert);
+        // zerschlagene Bauteile/Möbel/Trümmer geben Werkstoff nach Material, Werkzeugklasse und Qualität
+        var problems = new List<string>();
+        float hp = Harvest.TreeHp(1f);
+        int hitsAxe = (int)MathF.Ceiling(hp / Harvest.TreeDamage("axt")), hitsMachete = (int)MathF.Ceiling(hp / Harvest.TreeDamage("machete")), hitsFist = (int)MathF.Ceiling(hp / Harvest.TreeDamage(null));
+        if (!(hitsAxe <= 5 && hitsMachete > hitsAxe * 2 && hitsFist > 40)) problems.Add($"Schläge Axt {hitsAxe}, Machete {hitsMachete}, Faust {hitsFist}");
+        int small = Harvest.TreeWood(0.75f, true), big = Harvest.TreeWood(1.35f, false);
+        if (!(small >= 4 && big > small * 2)) problems.Add($"Holz klein {small}, groß {big}");
+        if (!(Harvest.WoodShare("axt") > Harvest.WoodShare("machete") && Harvest.WoodShare("machete") > Harvest.WoodShare("rohr"))) problems.Add("Holzanteil je Werkzeug");
+        // Schlüssel eindeutig über benachbarte Abschnitte
+        var keys = new HashSet<long>();
+        for (int cx = 0; cx < 48; cx++) for (int cz = 0; cz < 48; cz++) for (int t = 0; t < 70; t += 7) keys.Add(Harvest.TreeKey(cx, cz, t));
+        if (keys.Count != 48 * 48 * 10) problems.Add("Baumschlüssel nicht eindeutig");
+        // gefällt bleibt gefällt (Speichern/Laden über die Liste)
+        var tm = new TerrainManager();
+        tm.SetFelled(new long[] { Harvest.TreeKey(3, 4, 5) });
+        bool kept = tm.IsFelled(Harvest.TreeKey(3, 4, 5)) && !tm.IsFelled(Harvest.TreeKey(3, 4, 6)) && tm.Felled.Count == 1;
+        tm.Free();
+        if (!kept) problems.Add("gefällte Bäume nicht übernommen");
+        // Bauteile: Material bestimmt den Werkstoff, Werkzeugklasse und Qualität die Menge
+        var r = new Rng(5);
+        int Sum(Mat m, string tool, float q, string id) { int n = 0; for (int k = 0; k < 200; k++) foreach (var (i, c) in Harvest.PieceYield(m, 1f, tool, q, r)) if (i == id) n += c; return n; }
+        int woodAxe = Sum(Mat.Wood, "axt", 1f, "holz"), woodFist = Sum(Mat.Wood, "", 1f, "holz");
+        int brickHammer = Sum(Mat.Brick, "vorschlaghammer", 1f, "stein"), brickAxe = Sum(Mat.Brick, "axt", 1f, "stein");
+        int steel = Sum(Mat.Steel, "vorschlaghammer", 1f, "schrott"), plasterClay = Sum(Mat.Plaster, "spitzhacke", 1f, "lehm");
+        int woodGood = Sum(Mat.Wood, "axt", 1.3f, "holz");
+        if (!(woodAxe > woodFist * 2 && brickHammer > brickAxe * 2 && steel > 0 && plasterClay > 0 && woodGood > woodAxe)) problems.Add($"Ausbeute Holz Axt {woodAxe}/Faust {woodFist}, Ziegel Hammer {brickHammer}/Axt {brickAxe}, Stahl {steel}, Lehm {plasterClay}, Qualität {woodGood}");
+        if (Harvest.PieceYield(Mat.Wood, 40f, "axt", 1.5f, r).Any(x => x.n > 12)) problems.Add("Ausbeute ohne Obergrenze");
+        // Axt herstellbar (Schmiede) und in Beute
+        bool axe = Craft.All.Any(x => x.Out.id == "axt" && x.Station == StationKind.Schmiede) && Inventory.LootTables.Any(tb => Enumerable.Range(0, 400).Any(k => Inventory.RollLoot((ulong)k * 31 + 7, tb).ContainsKey("axt")));
+        if (!axe) problems.Add("Axt fehlt (Schmiede/Beute)");
+        Check("Abbau (05, QS-A13): Bäume fällen nach Werkzeug, Holz nach Größe, Stumpf gespeichert; Bauteile geben Werkstoff nach Material, Werkzeugklasse, Qualität", problems.Count == 0,
+            problems.Count == 0 ? $"Baum 1,0: Axt {hitsAxe} Schläge, Machete {hitsMachete}, Faust {hitsFist}; Holz {small}–{big}; je 200 m³ Holz: Axt {woodAxe}, Faust {woodFist}; Ziegel: Hammer {brickHammer}, Axt {brickAxe}" : string.Join("; ", problems));
     }
 
     private static void ProgressionTest()

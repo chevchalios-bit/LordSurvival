@@ -160,8 +160,9 @@ public partial class EnvController : Node3D
         var sunCol = new Color(1f, 0.96f - 0.25f * low, 0.9f - 0.45f * low);
         if (moon)
         {
-            Sun.LightColor = new Color(0.55f, 0.62f, 0.8f);
-            Sun.LightEnergy = 0.06f * (1 - Cloud * 0.7f);
+            // Blutmond (Beta-Hinweis: Bild fast schwarz): roter, deutlich hellerer Mond, damit Gegner sichtbar bleiben
+            Sun.LightColor = new Color(0.55f, 0.62f, 0.8f).Lerp(new Color(0.95f, 0.5f, 0.4f), BloodTint);
+            Sun.LightEnergy = (0.06f + 0.7f * BloodTint) * (1 - Cloud * 0.7f);
         }
         else
         {
@@ -173,7 +174,7 @@ public partial class EnvController : Node3D
         // Himmel: Farben nach Tageszeit und Bewölkung (nur alle 0,5 s, die Radiance-Map wird schrittweise erneuert)
         var top = new Color(0.20f, 0.36f, 0.62f).Lerp(new Color(0.42f, 0.45f, 0.48f), Cloud);
         var hor = new Color(0.66f, 0.70f, 0.74f).Lerp(new Color(0.85f, 0.55f, 0.35f), low * day * (1 - Cloud)).Lerp(new Color(0.55f, 0.57f, 0.58f), Cloud * 0.8f);
-        var night = new Color(0.010f, 0.014f, 0.025f).Lerp(new Color(0.16f, 0.015f, 0.01f), BloodTint);
+        var night = new Color(0.010f, 0.014f, 0.025f).Lerp(new Color(0.33f, 0.07f, 0.05f), BloodTint);   // gedämpftes Dunkelrot (04a: keine Bonbonfarben)
         hor = hor.Lerp(new Color(0.75f, 0.22f, 0.12f), BloodTint * 0.6f);
         _skyT -= dt;
         if (_skyT <= 0)
@@ -186,7 +187,7 @@ public partial class EnvController : Node3D
             SkyMat.SetShaderParameter("cloud_cover", Cloud);
             SkyMat.SetShaderParameter("rain", RainAmt);
             SkyMat.SetShaderParameter("daylight", day);
-            SkyMat.SetShaderParameter("energy", 0.35f + 0.65f * day);
+            SkyMat.SetShaderParameter("energy", 0.35f + 0.65f * day + 0.4f * BloodTint * (1 - day));
         }
 
         // Nebel mit räumlicher Tiefe (volumetrisch) + Fernnebel
@@ -203,7 +204,7 @@ public partial class EnvController : Node3D
         Env.FogDensity = 0.00035f + 0.0045f * FogAmt + 0.0006f * RainAmt + 0.0016f * Mist;
         Env.VolumetricFogDensity = 0.004f + 0.045f * FogAmt + 0.012f * RainAmt + 0.025f * Mist;
         Env.VolumetricFogAlbedo = new Color(0.85f, 0.87f, 0.9f).Lerp(new Color(0.3f, 0.33f, 0.38f), 1 - day);
-        Env.AmbientLightEnergy = 0.08f + 0.9f * day * (1 - 0.3f * Cloud);
+        Env.AmbientLightEnergy = 0.08f + 0.9f * day * (1 - 0.3f * Cloud) + 0.7f * BloodTint * (1 - day);
 
         // weiche Belichtungsanpassung beim Betreten von Häusern (Kapitel 04b)
         IndoorFactor = Mathf.Lerp(IndoorFactor, indoors ? 1f : 0f, Math.Clamp(dt * 1.4f, 0, 1));

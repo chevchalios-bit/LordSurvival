@@ -73,6 +73,7 @@ public static class Craft
         new("machete", "Machete", StationKind.Schmiede, new[] { ("blech", 1), ("holz", 1), ("stoff", 1) }, ("machete", 1), 40, null, "Waffen"),
         new("schaufel", "Schaufel", StationKind.Schmiede, new[] { ("holz", 2), ("schrott", 2), ("holzkohle", 1) }, ("schaufel", 1), 30, null, "Werkzeug"),
         new("spitzhacke", "Spitzhacke", StationKind.Schmiede, new[] { ("holz", 2), ("schrott", 4), ("holzkohle", 1) }, ("spitzhacke", 1), 45, null, "Werkzeug"),
+        new("axt", "Axt", StationKind.Schmiede, new[] { ("holz", 2), ("schrott", 3), ("holzkohle", 1) }, ("axt", 1), 40, null, "Werkzeug"),
         new("vorschlaghammer", "Vorschlaghammer", StationKind.Schmiede, new[] { ("holz", 2), ("schrott", 6), ("holzkohle", 2) }, ("vorschlaghammer", 1), 60, "schmieden", "Werkzeug"),
         new("bau_blech_block", "Blechblock", StationKind.Schmiede, new[] { ("blech", 2), ("brett", 2), ("naegel", 4) }, ("bau_blech_block", 1), 20, null, "Bauteile"),
         new("bau_blech_boden", "Blechboden", StationKind.Schmiede, new[] { ("blech", 1), ("brett", 1), ("naegel", 2) }, ("bau_blech_boden", 1), 14, null, "Bauteile"),
@@ -224,10 +225,10 @@ public static class Craft
     }
 
     /// <summary>Stationsbestand füllen: Schmiede-Material, Lagerfeuer-Brennstoff (alles) oder Werkzeug (eins).</summary>
-    public static int Deposit(StationState st, Inventory inv, string id)
+    public static int Deposit(StationState st, Inventory inv, string id, int max = int.MaxValue)
     {
         if (!Accepts(st.Kind).Contains(id)) return 0;
-        int n = FireTools.Contains(id) ? Math.Min(1, inv.Count(id)) : inv.Count(id);
+        int n = FireTools.Contains(id) ? Math.Min(1, inv.Count(id)) : Math.Min(max, inv.Count(id));
         if (FireTools.Contains(id) && st.Stock.GetValueOrDefault(id) > 0) return 0;
         if (n <= 0) return 0;
         inv.Take(id, n);

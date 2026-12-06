@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.31.0-cp";
+    public const string Version = "M2-0.32.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -327,6 +327,19 @@ public partial class Main : Node3D
             for (int c = 0; c < _sim.CorpseCount; c++) _sim.Corpses[c].Age = 5f;
             await Shot("zombie_gefallen", zp - zd * 6.5f + zs * 1.5f, 1.7f, zp - zd * 2.5f, -0.3f);
             _sim.Clear();
+            // Blutmondnacht (Beta-Hinweis „fast schwarz“): Gegner auf 10–20 m sichtbar
+            var bm = new List<int>();
+            for (int k = 0; k < 6; k++)
+            {
+                var q = zp + zs * (-3f + k * 1.3f) + zd * (k % 2 == 0 ? 0f : 5f);
+                int zi = _sim.Spawn(q.X, q.Y, _rnd, ZState.Chase);
+                if (zi < 0) continue;
+                _sim.Tint[zi] = (byte)(k * 41 + 3); bm.Add(zi);
+            }
+            float faceB = MathF.Atan2(-zd.X, -zd.Y);
+            pin = () => { _env.BloodTint = 1f; for (int k = 0; k < bm.Count; k++) { var q = zp + zs * (-3f + k * 1.3f) + zd * (k % 2 == 0 ? 0f : 5f); int zi = bm[k]; _sim.X[zi] = q.X; _sim.Z[zi] = q.Y; _sim.Y[zi] = _w.Height(q.X, q.Y); _sim.Heading[zi] = faceB; _sim.Moving[zi] = 1.2f; _sim.State[zi] = ZState.Chase; } };
+            await Shot("blutmond", zp - zd * 14f, 1.7f, zp, 0.02f, hour: 23.2);
+            pin = null; _env.BloodTint = 0f; _sim.Clear();
             if (OS.GetCmdlineUserArgs().Contains("--nur-zombies")) { GetTree().Quit(); return; }
         }
         // Gebäude und Materialien (M6): Dorfstraße, Hauswand von nah, Stadtblöcke, dazu dieselbe Straße bei Regen
@@ -1651,6 +1664,7 @@ public partial class Main : Node3D
         }
         foreach (var (k, v) in _w.Edits) d.TerrainEdits[k] = v;
         d.DugHoles = _w.DugHoles.ToList();
+        d.FelledTrees = _terrain.Felled.ToList();
         d.BunkersFound = _bunkersFound.ToList();
         d.Powered = _iw.Powered.ToList();
         d.BunkersPopulated = _bunkersPopulated.ToList();
@@ -1852,6 +1866,7 @@ public partial class Main : Node3D
         if (d.Generator != _w.Cfg.Generator) { GD.PushWarning($"Weltänderungen aus {d.Generator} verworfen"); return; }
         foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, h);
         foreach (var c in d.DugHoles) _w.SetDugHole(c);
+        _terrain.SetFelled(d.FelledTrees ?? new List<long>());
         var touched = new HashSet<Structure>();
         foreach (var e in d.PieceHp.OrderBy(e => e[0]).ThenBy(e => e[1]))
         {
@@ -1882,12 +1897,18 @@ public partial class Main : Node3D
         foreach (var (k, v) in d.QuestRewards) _quests.Chosen[k] = v;
     }
 
-    private string StructureTool() { var inv = _player.Inv; return inv.Count("vorschlaghammer") > 0 ? "vorschlaghammer" : inv.Count("spitzhacke") > 0 ? "spitzhacke" : inv.Count("rohr") > 0 ? "rohr" : null; }
-
-    private float StructureDamage()
+    /// <summary>Werkzeug für ein Bauteil: Holz am besten mit der Axt, Mauerwerk und Beton mit Vorschlaghammer oder Spitzhacke (Werkzeugklasse, Kapitel 05).</summary>
+    private string StructureTool(Mat? m = null)
     {
-        var t = StructureTool();
-        float d = t switch { "vorschlaghammer" => 70f, "spitzhacke" => 30f, "rohr" => 12f, _ => 5f };
+        var inv = _player.Inv;
+        if (m is Mat.Wood or Mat.Roof or Mat.Carpet && inv.Count("axt") > 0) return "axt";
+        return inv.Count("vorschlaghammer") > 0 ? "vorschlaghammer" : inv.Count("spitzhacke") > 0 ? "spitzhacke" : inv.Count("axt") > 0 ? "axt" : inv.Count("rohr") > 0 ? "rohr" : null;
+    }
+
+    private float StructureDamage(Mat? m = null)
+    {
+        var t = StructureTool(m);
+        float d = t switch { "vorschlaghammer" => 70f, "spitzhacke" => 30f, "axt" => m is Mat.Wood or Mat.Roof or Mat.Carpet ? 60f : 15f, "rohr" => 12f, _ => 5f };
         if (t != null) { d *= _player.Inv.Effect(t); WearTool(t); }
         return d;
     }
@@ -1898,6 +1919,57 @@ public partial class Main : Node3D
         var inv = _player.Inv;
         if (inv.Wear(id)) { _hud.Message($"{Inventory.Defs[id].Name} ist zerbrochen.", _now, 4); return; }
         if (inv.Best(id) is { Cond: < 0.25f and > 0.24f }) _hud.Message($"{Inventory.Defs[id].Name} ist stark abgenutzt. An der Werkbank instand setzen.", _now, 4);
+    }
+
+    // ---- Abbau (Kapitel 05, QS-A13)
+    private readonly Dictionary<long, float> _treeHp = new();
+    private readonly Dictionary<long, float> _treeWoodAcc = new();
+    private readonly Rng _harvestRng = new(0xA13);
+
+    private string BestOf(string[] tools) { foreach (var t in tools) if (_player.Inv.Count(t) > 0) return t; return null; }
+
+    /// <summary>Baum fällen: Schaden nach Werkzeug, Holz je Schlag anteilig, beim Fallen bleibt ein Stumpf.</summary>
+    private void ChopTree(Node shape, Vector3 at)
+    {
+        long key = shape.GetMeta("tree").AsInt64();
+        float sc = shape.GetMeta("tree_scale").AsSingle();
+        bool pine = shape.GetMeta("tree_pine").AsBool();
+        string tool = BestOf(Harvest.TreeTools);
+        float hpMax = Harvest.TreeHp(sc);
+        float hp = _treeHp.TryGetValue(key, out var h) ? h : hpMax;
+        float dmg = Harvest.TreeDamage(tool);
+        if (tool != null) { dmg *= _player.Inv.Effect(tool); WearTool(tool); }
+        float done = MathF.Min(hp, dmg);
+        hp -= done;
+        // Holz je Schlag (wie beim Vorbild), Rest beim Fallen
+        float wood = Harvest.TreeWood(sc, pine) * Harvest.WoodShare(tool ?? "") * done / hpMax * (tool != null ? Math.Clamp(_player.Inv.Effect(tool), 0.5f, 1.5f) : 1f);
+        float acc = _treeWoodAcc.GetValueOrDefault(key) + wood;
+        int give = (int)MathF.Floor(acc);
+        if (hp <= 0.01f) give = (int)MathF.Round(acc);
+        _treeWoodAcc[key] = acc - give;
+        if (give > 0) _player.Inv.Add("holz", give);
+        _player.Noise(14f, 0.8f);
+        if (hp <= 0.01f)
+        {
+            _treeHp.Remove(key); _treeWoodAcc.Remove(key);
+            _terrain.Fell(key, at);
+            _player.Noise(35f, 1.5f);
+            _hud.Message($"Baum gefällt.{(give > 0 ? $" +{give} Holz" : "")}" + (tool != "axt" ? " Mit einer Axt bekommst du mehr Holz." : ""), _now, 3);
+            return;
+        }
+        _treeHp[key] = hp;
+        _hud.Message($"Baum: {hp / hpMax * 100:0} %{(give > 0 ? $" · +{give} Holz" : "")}" + (tool == null ? " · mit bloßen Händen kaum möglich" : tool != "axt" ? " · eine Axt wäre besser" : ""), _now, 1.5f);
+    }
+
+    /// <summary>Werkstoff aus einem zerstörten Bauteil, Möbel oder Trümmerteil (Kapitel 05).</summary>
+    private string PieceYield(Piece pc)
+    {
+        string tool = StructureTool(pc.Mat);
+        float q = tool != null ? _player.Inv.Effect(tool) : 1f;
+        float vol = pc.Kind == PieceKind.Gable ? pc.S.X * pc.S.Z * pc.Rise * 0.5f : pc.S.X * pc.S.Y * pc.S.Z;
+        var got = Harvest.PieceYield(pc.Mat, vol, tool ?? "", q, _harvestRng);
+        foreach (var (id, n) in got) _player.Inv.Add(id, n);
+        return got.Count == 0 ? "" : " +" + string.Join(", +", got.Select(g => $"{g.n} {Inventory.Defs[g.id].Name}"));
     }
 
     private static string MatName(Mat m) => m switch
@@ -1922,13 +1994,14 @@ public partial class Main : Node3D
             if (body.ShapeOwnerGetOwner(owner) is not Node sn || !sn.HasMeta("piece")) return;
             var st = _structs[col.GetMeta("structure").AsInt32()];
             var pc = st.Pieces[sn.GetMeta("piece").AsInt32()];
-            var res = st.Damage(pc.Id, StructureDamage());
+            var res = st.Damage(pc.Id, StructureDamage(pc.Mat));
             if (res.Indestructible) { _hud.Message(pc.Mat == Mat.Facade ? "Stahlbeton. Ohne Sprengstoff kein Durchkommen." : "Zu massiv für Handwerkzeug.", _now, 2); return; }
             if (res.Destroyed && st != _build.St) _build.MarkDirty(at);   // Bauten auf dem Gebäude prüfen
             if (res.Destroyed)
             {
                 _player.Noise(res.Collapsed > 0 ? 45f : 22f, 1.5f);
-                _hud.Message(res.Collapsed > 0 ? $"{MatName(pc.Mat)} eingeschlagen. Ohne Träger stürzen {res.Collapsed} Bauteile ein!" : $"{MatName(pc.Mat)} eingeschlagen.", _now, 4);
+                string y = st.PlayerBuilt ? "" : PieceYield(pc);
+                _hud.Message(res.Collapsed > 0 ? $"{MatName(pc.Mat)} eingeschlagen{y}. Ohne Träger stürzen {res.Collapsed} Bauteile ein!" : $"{MatName(pc.Mat)} eingeschlagen.{y}", _now, 4);
             }
             else _hud.Message($"{MatName(pc.Mat)}: {res.Fraction * 100:0} %" + (_player.Inv.Count("vorschlaghammer") == 0 ? " · mit Vorschlaghammer geht es schneller" : ""), _now, 1.5f);
             return;
@@ -1939,6 +2012,11 @@ public partial class Main : Node3D
             if (it.MaxHp <= 0) return;
             if (_iw.Damage(it, StructureDamage(), out float fr)) { _player.Noise(25f, 1f); _hud.Message("Eingeschlagen. Der Weg ist frei.", _now, 3); OnOpened(it); SyncLocks(); }
             else _hud.Message($"{KindName(it.Kind)}: {fr * 100:0} %", _now, 1.5f);
+            return;
+        }
+        if (col.HasMeta("terrain") && col is StaticBody3D tb && tb.ShapeOwnerGetOwner(tb.ShapeFindOwner(r["shape"].AsInt32())) is Node tn && tn.HasMeta("tree"))
+        {
+            ChopTree(tn, at);
             return;
         }
         if (col.HasMeta("terrain"))
@@ -2541,7 +2619,13 @@ public partial class Main : Node3D
                 if (st.Kind == StationKind.Schmiede) sb.Append($"Schmiedebestand: {stock}. Schrott und Holzkohle werden aus dem Bestand genommen.\n");
                 else sb.Append($"Feuerstelle: {stock}. Brennzeit noch {Craft.FuelMinutes(st):0} min" + (st.Burn > 0 ? " (brennt)" : "") + ". Kochen braucht einen Kochtopf.\n");
                 foreach (var fid in acc)
-                    if (inv.Count(fid) > 0) { string fc = fid; buttons.Insert(0, ($"Einlegen: {(Craft.FireTools.Contains(fid) ? "" : "alle ")}{Inventory.Defs[fid].Name} ({inv.Count(fid)})", () => { int n = Craft.Deposit(st, inv, fc); OpenCraft(idx, $"{n} × {Inventory.Defs[fc].Name} eingelegt."); })); }
+                    if (inv.Count(fid) > 0)
+                    {
+                        string fc = fid;
+                        buttons.Insert(0, ($"Einlegen: {(Craft.FireTools.Contains(fid) ? "" : "alle ")}{Inventory.Defs[fid].Name} ({inv.Count(fid)})", () => { int n = Craft.Deposit(st, inv, fc); OpenCraft(idx, $"{n} × {Inventory.Defs[fc].Name} eingelegt."); }));
+                        // Beta-Hinweis: nicht immer alles einlegen müssen (Holz wird auch als Zutat gebraucht)
+                        if (!Craft.FireTools.Contains(fid) && inv.Count(fid) > 5) buttons.Insert(0, ($"Einlegen: 5 {Inventory.Defs[fid].Name}", () => { int n = Craft.Deposit(st, inv, fc, 5); OpenCraft(idx, $"{n} × {Inventory.Defs[fc].Name} eingelegt."); }));
+                    }
                 if (st.Stock.Count > 0) buttons.Add(("Bestand entnehmen", () => { int n = Craft.Withdraw(st, inv); OpenCraft(idx, $"{n} Teile entnommen."); }));
             }
         }
