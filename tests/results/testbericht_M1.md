@@ -1,10 +1,10 @@
 # Testbericht M2-0.41.0-cp
 
-Datum: 2026-12-06 22:07 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Threads · Modus: ohne Grafik
+Datum: 2026-12-06 22:21 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Threads · Modus: ohne Grafik
 
 | Ergebnis | Prüfung | Messwert |
 |---|---|---|
-| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash 02F5917BF13C9C20, 33 Orte, Erzeugung 3525 ms |
+| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash 02F5917BF13C9C20, 33 Orte, Erzeugung 3451 ms |
 | bestanden | Anderer Seed ergibt andere Welt | B963D6E555B8F1E4 |
 | bestanden | Gleicher Seed ergibt gleiches fertiges Gelände (mit Abtrag unter Häusern) | E7D6E47311AAC7C5 |
 | bestanden | Straßenhöhe stetig über Chunkgrenzen | größter Sprung je 0,5 m: 0.04 m |
@@ -19,7 +19,7 @@ Datum: 2026-12-06 22:07 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Th
 | bestanden | Beschädigte Kopie: Rückgriff auf älteren Stand, Kopie bleibt erhalten | geladen Spielminute 110, defekt: auto_000012.json: Prüfsumme stimmt nicht |
 | bestanden | Platzmangel: sichtbare Warnung, letzter gültiger Stand bleibt | Schreiben verweigert, Laden weiter möglich |
 | bestanden | Bildzeit-Auswertung (p99, Max, Ausreißer) | p99 6,00 ms, Max 20,0 ms, 1 Bild über Budget, Ergebnis "p99 erreicht, Ausreißer vorhanden" |
-| bestanden | Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick | Ø 0,325 ms, p99 0,476 ms, Max 2,081 ms; nah 125, mittel 144, fern 1231, jagend 88 |
+| bestanden | Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick | Ø 0,331 ms, p99 0,708 ms, Max 2,878 ms; nah 125, mittel 144, fern 1231, jagend 88 |
 | bestanden | Bunkerstufen 1–3 (01b/01c): Anzahl, Verbindung, Erdüberdeckung, Sperre nach Sicherung, Hinweis | LORD-16: S1 17, S2 15, S3 4; A1: S1 24, S2 21, S3 4; B2: S1 19, S2 14, S3 4; C3: S1 17, S2 15, S3 4; D4: S1 30, S2 12, S3 4 · LORD-16 mit Stromsperre: 12 · gleich bei gleichem Seed: ja |
 | bestanden | Bunkerstufen 4–5 (01c): Ebenen, Sektoren, Schächte, Geheimräume; Hauskeller | LORD-16: S4 2×2 Teile, S5 1×4 Teile; A1: S4 2×2 Teile, S5 1×4 Teile; B2: S4 2×2 Teile, S5 1×4 Teile; C3: S4 2×2 Teile, S5 1×4 Teile; D4: S4 2×2 Teile, S5 1×4 Teile; Hauskeller 117 in 2 Welten · Geheimräume 18, Labore/Archive 100, gleich bei gleichem Seed: ja |
 | bestanden | Straßennetz (01a): Rangordnung, alle Orte verbunden, Steigung je Klasse, keine Brüche | LORD-16: A2.7 R0.4 B4.8 U1.2 L4.3 K3.9 O23.0 F3.3 P0.8 km, Höfe ohne Weg 0, Querneigung>Grenze 11/2169; A1: A3.7 R0.4 B3.2 U1.2 L6.5 K3.3 O21.7 F3.1 P0.6 km, Höfe ohne Weg 0, Querneigung>Grenze 24/2146; B2: A3.5 R0.4 B2.9 L5.5 K2.6 O21.4 F3.8 P1.9 km, Höfe ohne Weg 0, Querneigung>Grenze 5/2012; C3: A2.7 R0.4 B2.5 L6.1 K2.4 O23.6 F3.3 P1.2 km, Höfe ohne Weg 3, Querneigung>Grenze 4/2061; D4: A2.9 R0.5 B4.8 U2.4 L3.3 K3.0 O23.5 F2.5 P1.1 km, Höfe ohne Weg 0, Querneigung>Grenze 20/2118 · Umgehungen 7, Rampen 20, Brücken 15 |
@@ -34,22 +34,22 @@ Datum: 2026-12-06 22:07 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Th
 | bestanden | Händlervermittlung: Aufträge je Händler, Stufen, Rufsperre, Lohn; Händlerruf mit Preisen und Angebot | Aufträge je Seed: LORD-16 12, A1 12, B2 12, C3 12, D4 12 |
 | bestanden | Automaten: an Hauswänden in Städten und Raststätte, Ware, Kauf, Aufbrechen nur mit Werkzeug | Automaten je Seed: LORD-16 10, A1 11, B2 10, C3 10, D4 11 |
 | bestanden | Schatzkarten: Verstecke im offenen Gelände, Hinweis, Beute, ausgrabbar; Herausforderungen | Karten: LORD-16 30/30, A1 30/30, B2 30/30, C3 30/30, D4 30/30 |
-| bestanden | Herstellung: Rezepte, Buchung, Fortschritt, Abbruch, Ausgabe, Schmiedebestand, Lagerfeuer mit Brennstoff und Kochtopf, Wissen, Bauteile an Stationen | 140 Rezepte an 6 Stationen |
+| bestanden | Herstellung: Rezepte, Buchung, Fortschritt, Abbruch, Ausgabe, Schmiedebestand, Lagerfeuer mit Brennstoff und Kochtopf, Wissen, Bauteile an Stationen | 139 Rezepte an 6 Stationen |
 | bestanden | Bauen: Bauteile aus Stationen, Halt und Kragarm (Holz 3, Blech 5), Einsturz, Traglast, Halt nach Graben, Hindernis, Rückbau, Reparatur, Aufwerten, Speichern | Plattform 5 Felder, Einsturz 7 Teile, Überlast 6 Teile, nach Graben 3 |
 | bestanden | Kisten und Lagerkisten (V9) | Beute 3 Teile auf 13 Plätzen, axt Q2 mit 42 % Zustand erhalten, Lagerkiste 30/30 gespeichert und geladen |
 | bestanden | Blockkatalog: 14 Formen × 7 Materialien, 4 Drehungen, Kollision nach Form, Rezepte an Stationen, Setzen, Speichern, Rückbau | 98 Bauteilrezepte, 116 Kollisionsteile geprüft |
-| bestanden | Blockvielfalt: 2322 Formen (Vorbild 2.247), geschlossen, 48 Lagen, Kollision je Teil, keine Dubletten, Formbausätze, Spielstand über Schlüssel | Würfel 384, Platten und Wände 93, Rampen und Keile 399, Rund 222, Säulen und Träger 122, Treppen und Stege 97, Dach 301, Zierleisten 177, Fenster und Türen 154, Zäune und Gitter 83, Bau 207, Ruinen 83; 6133 Teile, Ø 34 Dreiecke je Form, höchstens 444 (Kugel); verworfene Dubletten 1949; Kollision weicht höchstens 0.00 cm vom Sichtnetz ab (alle Formen × 48 Lagen); Kaltstart Katalog 1276 ms (statischer Konstruktor mit Dubletten-Abgleich), Formdaten ≈ 3020 KB |
-| bestanden | Durchsicht und Löcher: 2322 Formen × 3 Lagen, je 3 Achsen × 7×7 Strahlen, Fugen zum Nachbarwürfel | 1072764 Strahlen, Löcher 0, Ein-/Austritte ungleich (offenes Netz) 0, Fugenlöcher 0 |
-| bestanden | Zerstörungsstufen dünner Formen: 1255 Formen ohne Krater brechen stückweise ab (Stufen 1–4, alle 48 Lagen) | 60240 Netze, offen 0, nach innen 0, außerhalb 0, ohne Verlust 0, leer 0, ohne Bruchfläche 0 |
-| bestanden | Gleiche Außenform (Belegung 48³ über 48 Lagen, unabhängig von der Teilung): keine Dubletten | 2322 Formen, 0 Dubletten |
+| bestanden | Blockvielfalt: 2335 Formen (Vorbild 2.247), geschlossen, 48 Lagen, Kollision je Teil, keine Dubletten, Formbausätze, Spielstand über Schlüssel | Würfel 384, Platten und Wände 93, Rampen und Keile 399, Rund 222, Säulen und Träger 122, Treppen und Stege 97, Dach 313, Zierleisten 178, Fenster und Türen 154, Zäune und Gitter 83, Bau 207, Ruinen 83; 6153 Teile, Ø 34 Dreiecke je Form, höchstens 444 (Kugel); verworfene Dubletten 1949; Kollision weicht höchstens 0.00 cm vom Sichtnetz ab (alle Formen × 48 Lagen); Kaltstart Katalog 1263 ms (statischer Konstruktor mit Dubletten-Abgleich), Formdaten ≈ 3029 KB |
+| bestanden | Durchsicht und Löcher: 2335 Formen × 3 Lagen, je 3 Achsen × 7×7 Strahlen, Fugen zum Nachbarwürfel | 1078770 Strahlen, Löcher 0, Ein-/Austritte ungleich (offenes Netz) 0, Fugenlöcher 0 |
+| bestanden | Zerstörungsstufen dünner Formen: 1268 Formen ohne Krater brechen stückweise ab (Stufen 1–4, alle 48 Lagen) | 60864 Netze, offen 0, nach innen 0, außerhalb 0, ohne Verlust 0, leer 0, ohne Bruchfläche 0 |
+| bestanden | Gleiche Außenform (Belegung 48³ über 48 Lagen, unabhängig von der Teilung): keine Dubletten | 2335 Formen, 0 Dubletten |
 | bestanden | Block-Limit oben und unten | Grundgestein -140 m, Gelände 23–513 m, Baugrenze 564 m; darüber: zu hoch zum Bauen (Baugrenze 564 m); darunter: Grundgestein; oberster Block: ok |
-| bestanden | Krater-Netz geschlossen und sauber | 1680 Netze (104 Formen (alle ersten, jede 13. weitere mit Kratern; 1255 dünne oder kleine Formen brechen stückweise ab, BlockBreakTest) + Kasten × 4 Stufen × 4 Baustoffe), offene Kanten 0, mehrfach genutzte Kanten 0, umgeklappt 0, außerhalb der Hülle 0, Bruchdreiecke 544220, Ø 3652 / max 30052 Dreiecke (kaminoeffnung), über 8.000 im Rohkrater: 6 Formen (kaminoeffnung wl__hm fo_4_2_7_d bstl_4_6_d wv_tr_8 wv_mb_8_4) → im Spiel Bruchstücke, Spielweg max 216 Dreiecke, über der Grenze 0, 23.3 ms je Netz |
+| bestanden | Krater-Netz geschlossen und sauber | 1696 Netze (105 Formen (alle ersten, jede 13. weitere mit Kratern; 1268 dünne oder kleine Formen brechen stückweise ab, BlockBreakTest) + Kasten × 4 Stufen × 4 Baustoffe), offene Kanten 0, mehrfach genutzte Kanten 0, umgeklappt 0, außerhalb der Hülle 0, Bruchdreiecke 542706, Ø 3595 / max 30052 Dreiecke (kaminoeffnung), über 8.000 im Rohkrater: 5 Formen (kaminoeffnung wl__hm fo_4_2_7_d wv_tr_8 wv_mb_8_4) → im Spiel Bruchstücke, Spielweg max 216 Dreiecke, über der Grenze 0, 22.8 ms je Netz |
 | bestanden | Kein Gelände im Gebäude | 622 begehbare Gebäude, 264266 Messpunkte, darüber 0 |
 | bestanden | Ausrüsten: Waffe in der Hand, gespeichert, nach Ablegen beste mitgeführte | Hand keule, geladen keule, nach Ablegen rohr, leer True |
 | bestanden | Zerstörungsstufen je Block: 75/50/25/10 %, Farbe und Alpha je Stufe, Wechsel gemeldet | 5 Zustände, 4 Wechsel |
 | bestanden | Infektion: Biss, Fortschritt, Schaden ab 100 %, Antibiotika, Ausheilen | nach 15 min 51 %, Behandlung −60 |
 | bestanden | Spielprofil und Speicher-Migration v1 → v2 | 3 Änderungen, Profil UL, Vanilla gesperrt |
-| bestanden | Fortschritt: jedes Rezept, jede Station und jedes Bauteil bis zu einer Startquelle zurückverfolgbar | 140 Rezepte, 8 Stationen erreichbar; Lagerfeuer und Werkbank ohne Händler; Ziegelkette Lehm → Feuer → Mörtel → Werkbank |
+| bestanden | Fortschritt: jedes Rezept, jede Station und jedes Bauteil bis zu einer Startquelle zurückverfolgbar | 139 Rezepte, 8 Stationen erreichbar; Lagerfeuer und Werkbank ohne Händler |
 | bestanden | Gegenstände: Qualität, Zustand, Verschleiß, Bruch, Wartung, Speichern, Rucksack beim Tod | Rohr Q4 hält 260 Schläge, abgenutzt ×0,75 |
 | bestanden | Blutmond: Zeitplan mit Zufallsfenster, Warnung, Beginn/Ende, Gruppenstufe, Wellen, Höchstzahl, Ersatzspawns, kein Doppelstart, Laden mitten in der Nacht, einstellbare Werte | Abstände 6/7/8 Tage, Gruppenstufe 11, Budget 45, gleichzeitig ≤ 13, 4 Wellen |
 | bestanden | Belagerung: Zombies schlagen eigene Bauten im Weg ein (Blutmond) | 24 Schläge, 240 Schaden, Ring 16 → 15, durchgebrochen True |
@@ -61,7 +61,7 @@ Datum: 2026-12-06 22:07 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Th
 | bestanden | Zombies über Brücken: von unten über die Auffahrt hinauf und von der Platte hinunter (1 Brücken) | hinauf 1/1, hinunter 1/1 |
 | bestanden | Aufträge: Aushänge, 8 Auftragsarten Stufe 1–6, Eil- und Kombiaufträge, Belohnungswahl, Ablauf und Speicherstand | 76 Aushänge, 665 Aufträge in 5 Welten (Suche 38, Raeumen 205, Bergen 183, Liefern 76, Erkunden 44, Verteidigen 44, Strom 20, Reparieren 55; Stufen 1: 123, 2: 212, 3: 100, 4: 102, 5: 56, 6: 72); Eilaufträge 64, Kombi 16; Ablauf ok, Speichern ok |
 | bestanden | Zombies betreten Häuser: Fenster, Tür einschlagen, wieder hinaus; nie in Wänden; Gebäudeschläfer | 622 Häuser, 3935 Öffnungen, Öffnungen gültig True; Fenster: drinnen nach 5.4 s, Angriff True; Tür: 15 Schläge, gebrochen nach 8.4 s, drinnen True; hinaus und Angriff True; Bilder in Wänden 0; Schläfer ruhen True, wachen auf True, in Häusern einer Kleinstadt 7, davon oben 1 (gültig True); Innenwände 197 in 180 Häusern, Weg durch 3 Räume True; Möbel 1289 (gültig True), Behälter 810 |
-| bestanden | Gewässer über 5 Seeds (ls-gen-2.0): gleich je Seed, alte Welten ohne Teiche, fern von Anlagen/Straßen/Orten/Brücken, Spiegel unter dem Ufer, Wasserquellen, Abkochen | LORD-16 9T/3W/4L, A1 6T/6W/1L, B2 6T/2W/6L, C3 7T/1W/1L, D4 8T/4W/3L; Ruhr Teich 49 %, Brunnen 32 % |
+| bestanden | Gewässer über 5 Seeds (ls-gen-2.0): gleich je Seed, alte Welten ohne Teiche, fern von Anlagen/Straßen/Orten/Brücken, Spiegel unter dem Ufer, Wasserquellen, Abkochen | LORD-16 9T/3W/4L, A1 6T/6W/1L, B2 6T/2W/6L, C3 7T/1W/1L, D4 8T/4W/3L; Ruhr Teich 48 %, Brunnen 31 % |
 | bestanden | Abbau (05, QS-A13): Bäume fällen nach Werkzeug, Holz nach Größe, Stumpf gespeichert; Bauteile geben Werkstoff nach Material, Werkzeugklasse, Qualität | Baum 1,0: Axt 4 Schläge, Machete 10, Faust 75; Holz 5–20; je 200 m³ Holz: Axt 800, Faust 331; Ziegel: Hammer 509, Axt 178 |
 | bestanden | Horde am Teich: Route um das Wasser, alle passieren, niemand hängt am Ufer | LORD-16: Weiher (23 m) passiert nach 19,0 min, nächster Routenpunkt 34 m vom Ufer, tief im Wasser max. 0; B2: Weiher (35 m) passiert nach 16,1 min, nächster Routenpunkt 34 m vom Ufer, tief im Wasser max. 0 |
 | bestanden | Landschaft (01e): Flüsse fließen nie bergauf, 20 Seeds | 288 Läufe, steigend 0 |
@@ -84,6 +84,6 @@ Datum: 2026-12-06 22:07 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Th
 | bestanden | VFX Pools unter Dauerfeuer | 5.000 Treffer: Knoten 1026 → 1026 (gleich), aktiv 96/96 Ausstöße, 256/256 Decals, 64/64 Lachen, 19.0 µs je Treffer ohne Grafik, 0 B je Treffer |
 | bestanden | VFX Einstellungen vfx.json | Werte werden begrenzt (MaxBursts 256, Gore 2), Kommentare erlaubt, kaputte Datei → Startwerte |
 
-**79 bestanden, 0 fehlgeschlagen** · Laufzeit 544.4 s
+**79 bestanden, 0 fehlgeschlagen** · Laufzeit 503.7 s
 
 Hinweis: Diese Tests laufen ohne Fenster. Sie belegen Generator, Logik, Speicherstände und CPU-Zeit der Zombie-Simulation, nicht die Bildzeiten bei 1440p.
