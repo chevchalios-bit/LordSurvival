@@ -26,7 +26,7 @@ Nur mit `--rendering-driver opengl3` gerendert sieht es NICHT wie im Spiel aus (
 Dauer in der Cloud (lavapipe): etwa 1 Minute für drei Bilder.
 
 Ergebnis in `tests/results/bilder/vorschau/<name>/`:
-`<name>_nah.png`, `<name>_mittel.png`, `<name>_fern.png`, `<name>_tafel.png` (alle drei nebeneinander) und `<name>_info.txt` (Einstellungen, Abstände).
+`<name>_nah.png`, `<name>_mittel.png`, `<name>_fern.png`, `<name>_gegenlicht.png`, `<name>_seite.png`, `<name>_tafel.png` (alle nebeneinander) und `<name>_info.txt` (Einstellungen, Abstände).
 Ablage für die QS wie gewohnt in den Projektdateien unter `lordsurvival/bilder/<Rolle oder Version>/`.
 
 ## Schalter (nach `--`)
@@ -46,6 +46,9 @@ Ablage für die QS wie gewohnt in den Projektdateien unter `lordsurvival/bilder/
 | `--blick 0` | Blickrichtung in Grad (0 = Kamera auf −z) | Sonnenseite +35° |
 | `--kamera name:px,py,pz:zx,zy,zz` | eigene Kamera (Position, Ziel), mehrfach, z. B. Ich-Sicht | – |
 | `--nur-eigene` | nur die eigenen Kameras | – |
+| `--ohne-gegenlicht` | ohne Pflichtansichten Gegenlicht/Seite | – |
+| `--raum beton` | Innenraum aus Spielblöcken, gilt als drinnen | – |
+| `--biom buchenwald` | Boden nach Biom (wie WorldGen.BiomeMaps) | wiese |
 | `--fov 80` | Sichtfeld | 80 |
 | `--aufloesung 2560x1440` | Bildgröße (Ziel 1440p, dauert länger) | 1600x900 |
 | `--aus <ordner>` | Ausgabeordner | tests/results/bilder/vorschau/<name> |
@@ -55,6 +58,10 @@ Ablage für die QS wie gewohnt in den Projektdateien unter `lordsurvival/bilder/
 - **nah:** Das Objekt füllt etwa drei Viertel der Bildhöhe, leicht von oben.
 - **mittel:** Augenhöhe, 2,5-facher Nahabstand, mindestens 6 m.
 - **fern:** Augenhöhe, 6-facher Nahabstand, mindestens 25 m (zeigt LOD und Fernwirkung).
+- **gegenlicht:** Rückseite mit der Sonne hinter dem Objekt, leicht von unten (QS-Pflicht „Durchsicht und Löcher“: kein Himmel durch Körper, Stoff oder Wand).
+- **seite:** 90° zur Nahansicht.
+
+Gegenlicht und Seite kommen immer mit (abschalten nur mit `--ohne-gegenlicht`, z. B. für reine Bodenbilder).
 
 Alle Kameras stehen auf der Sonnenseite. Für Schattenseiten oder Ich-Sicht `--blick` bzw. `--kamera` nutzen.
 Waffen in der Ich-Sicht: Waffe als `--inhalt` am Ursprung, eigene Kamera, z. B. `--kamera ich_ruhe:0,0.05,-0.45:0,0,0.5 --fov 80`.

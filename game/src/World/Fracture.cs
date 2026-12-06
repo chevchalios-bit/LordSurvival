@@ -218,18 +218,25 @@ public static class Fracture
                 case Break.Metall:
                 {
                     // glatte Delle nach innen, ab Stufe 3 Loch mit Rand
-                    float r = MathF.Min(maxDim * (0.18f + 0.1f * stage * Rs() + 0.05f * stage), 0.6f);
-                    f.Dents.Add((pc + n * r * 0.15f, r, MathF.Min(0.03f + 0.025f * stage * (0.5f + Rs()), inner * 0.9f)));
+                    // Bau-QS 0.41: Beulen deutlich sichtbar (tiefer als eine Gitterzelle), je Stufe mehrere, dazu Knickfalten
+                    float r = MathF.Min(maxDim * (0.12f + 0.04f * stage + 0.06f * Rs()), 0.45f);
+                    float depthD = MathF.Min(0.07f + 0.035f * stage * (0.6f + 0.6f * Rs()), inner * 0.9f);
+                    f.Dents.Add((pc + n * r * 0.1f, r, depthD));
+                    for (int j = 0; j < stage; j++)
+                    {
+                        var off = (u * (Rs() - 0.5f) + Vector3.Up * (MathF.Abs(n.Y) > 0.5f ? 0 : Rs() - 0.5f) + (MathF.Abs(n.Y) > 0.5f ? n.Cross(u) * (Rs() - 0.5f) : Vector3.Zero)) * r * 1.6f;
+                        f.Dents.Add((pc + off + n * r * 0.1f, r * (0.35f + 0.3f * Rs()), depthD * (0.4f + 0.4f * Rs())));
+                    }
                     if (stage >= 3 && Rs() < 0.6f)
                     {
                         float hr = 0.04f + 0.05f * Rs() * (stage - 2);
                         var pl = new List<(Vector3, float)>();
-                        for (int i = 0; i < 6; i++)
+                        for (int i = 0; i < 9; i++)
                         {
-                            float ang = i / 6f * MathF.Tau + Rs() * 0.5f;
+                            float ang = i / 9f * MathF.Tau + Rs() * 0.3f;
                             var v = MathF.Cos(ang) * u + MathF.Sin(ang) * Vector3.Up * (MathF.Abs(n.Y) > 0.5f ? 0 : 1) + (MathF.Abs(n.Y) > 0.5f ? MathF.Sin(ang) * n.Cross(u) : Vector3.Zero);
                             v = v.Normalized();
-                            pl.Add((v, v.Dot(pc) + hr * (0.7f + 0.6f * Rs())));
+                            pl.Add((v, v.Dot(pc) + hr * ((i & 1) == 0 ? 0.6f + 0.3f * Rs() : 1.0f + 0.5f * Rs())));   // gerissen: Zacken abwechselnd
                         }
                         pl.Add((n, pc.Dot(n) + 0.05f)); pl.Add((-n, -(pc.Dot(n) - big)));
                         f.Craters.Add(Poly(pl));
@@ -332,6 +339,35 @@ public static class Fracture
                     bool keep = lab[i] == best || lab[i - 1] == best || lab[i + 1] == best || lab[i - nx] == best || lab[i + nx] == best || lab[i - nx * ny] == best || lab[i + nx * ny] == best;
                     if (!keep) s[i] = h * 0.5f;
                 }
+            }
+        }
+        // Halt von unten (TA/Bau-QS 0.41: keine auskragenden oder schräg in die Luft ragenden Brocken bei Stufe 4):
+        // von unten nach oben bleibt ein Punkt nur, wenn unter ihm Material ist oder ein Nachbar auf gleicher Höhe getragen wird
+        // (höchstens 2 Zellen Auskragung). Punkte, die in der heilen Form ganz außen liegen, tragen die Nachbarblöcke mit.
+        if (f.Craters.Count > 0)
+        {
+            var sup = new byte[s.Length];   // 0 = nicht getragen, 1..3 = Abstand zur Stütze + 1
+            int fy = -1;
+            for (int y = 0; y < ny && fy < 0; y++) for (int z = 0; z < nz && fy < 0; z++) for (int x = 0; x < nx; x++) if (f.ShapeSdf(P(x, y, z)) < 0) { fy = y; break; }
+            for (int y = 1; y < ny - 1; y++)
+            {
+                for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++)
+                {
+                    int i = I(x, y, z);
+                    if (s[i] >= 0) continue;
+                    bool wall = f.ShapeSdf(P(x, y, z)) > -h * 1.2f && (f.ShapeSdf(P(x - 1, y, z)) >= 0 || f.ShapeSdf(P(x + 1, y, z)) >= 0 || f.ShapeSdf(P(x, y, z - 1)) >= 0 || f.ShapeSdf(P(x, y, z + 1)) >= 0);
+                    if (y <= fy + 1 || sup[i - nx] > 0 || wall) sup[i] = 1;
+                }
+                for (int pass = 0; pass < 2; pass++)
+                    for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++)
+                    {
+                        int i = I(x, y, z);
+                        if (s[i] >= 0 || sup[i] > 0) continue;
+                        int best = 9;
+                        foreach (int j in new[] { i - 1, i + 1, i - nx * ny, i + nx * ny }) if (sup[j] > 0) best = Math.Min(best, sup[j]);
+                        if (best < 3) sup[i] = (byte)(best + 1);
+                    }
+                for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++) { int i = I(x, y, z); if (s[i] < 0 && sup[i] == 0) s[i] = h * 0.5f; }
             }
         }
         // Werte sehr nahe 0 (Gitterpunkt liegt fast auf einer Formfläche) nach außen schieben: sonst entstehen entartete, umgeklappte Splitterdreiecke

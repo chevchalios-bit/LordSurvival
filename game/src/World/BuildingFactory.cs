@@ -13,11 +13,14 @@ namespace LordSurvival.World;
 /// </summary>
 public static class BuildingFactory
 {
+    /// <summary>Sichtweite der Ortsgebäude: knapp unter der Geländesichtweite (Chunkmitte ≤ ViewDistance, mind. 1000 m).</summary>
+    public const float TownVisibility = 940f;
     public sealed class ContainerInfo { public int Id; public string Table; public Vector3 Pos; public ulong Seed; }
 
     public static Structure Build(WorldGen w, Settlement s, int structId, List<ContainerInfo> containers, InteractWorld iw)
     {
-        var st = new Structure(structId, "Ort_" + s.Id, Rng.Mix(w.SeedHash, (ulong)s.Id + 4242));
+        // Beta P1-6 0.40: Häuser nicht weiter zeigen als das Gelände (TerrainManager.ViewDistance ≥ 1000 m), sonst schweben ferne Orte
+        var st = new Structure(structId, "Ort_" + s.Id, Rng.Mix(w.SeedHash, (ulong)s.Id + 4242)) { VisibilityEnd = TownVisibility };
         var r = new Rng(Rng.Mix(w.SeedHash, (ulong)s.Id + 991));
         int si = w.Settlements.IndexOf(s);
         bool notePlaced = false;
@@ -161,7 +164,7 @@ public static class BuildingFactory
         var crate = new StaticBody3D { Position = pos, CollisionLayer = 1 | 2 };
         crate.SetMeta("container", info.Id);
         crate.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(1.0f, 0.8f, 0.7f) } });
-        crate.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.0f, 0.8f, 0.7f), Material = Art.Crate }, VisibilityRangeEnd = 160f });
+        crate.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.0f, 0.8f, 0.7f), Material = Containers.CrateWood }, VisibilityRangeEnd = 160f });
         parent.AddChild(crate);
     }
 
