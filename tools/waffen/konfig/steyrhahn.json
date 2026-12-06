@@ -106,5 +106,6 @@
   "sounds": "aus dem Fallout-4-Mod Combined Arms: ROT (nicht uebernommen)"
  },
  "materialwerte": {},
- "waffen_tag": "modsSteyrHahn"
+ "waffen_tag": "modsSteyrHahn",
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec."
 }

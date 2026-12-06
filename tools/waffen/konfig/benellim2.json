@@ -622,5 +622,11 @@
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)",
   "sounds": "m2_fire* aus demselben Fallout-4-Mod: ROT (nicht uebernommen)"
  },
- "waffen_tag": "modsM2"
+ "waffen_tag": "modsM2",
+ "oberflaeche": {
+  "M2_Stock": "kunststoff",
+  "M2_AFG": "kunststoff",
+  "M2_KAG": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material gesetzt, wo das Material eindeutig ist; Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec."
 }

@@ -223,5 +223,10 @@
    "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
   }
  },
- "waffen_tag": "modsG17Gen5"
+ "waffen_tag": "modsG17Gen5",
+ "oberflaeche": {
+  "G7_Frame": "kunststoff",
+  "G7_Mag": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material gesetzt, wo das Material eindeutig ist; Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec."
 }
