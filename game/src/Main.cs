@@ -170,6 +170,7 @@ public partial class Main : Node3D
             await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         }
         Input.ActionRelease("vor");
+        await SmokeVault();
         await SmokeM2();
         // Blutmond: zur nächsten Nacht springen, Wellen erscheinen, Speichern mitten in der Nacht
         {
@@ -772,6 +773,38 @@ public partial class Main : Node3D
     }
 
     /// <summary>M2-Rauchtest: Bunkerzugang, Leiter, Zerstörung mit Statik, Graben, Strom, Speicherstand.</summary>
+    /// <summary>Beta P1-1 (0.40): Sprint gegen 1-m-Block → oben (Master v18 02 Bewegung/Parkour). Zwei Fälle: ebener Block, halb eingesunkener Block.</summary>
+    private async Task SmokeVault()
+    {
+        _player.Inv.Add("bau_holz_block", 4);
+        foreach (float want in new[] { 1.0f, 0.35f })
+        {
+            // ebene Stelle nahe dem Start, an der die Blockoberkante want über dem Boden liegt
+            Vector3 feet = default; (int x, int y, int z) cell = default; bool found = false;
+            for (int k = 0; k < 400 && !found; k++)
+            {
+                float x = _spawn.X + 20 + (k % 20) * 3, z = _spawn.Y + 20 + (k / 20) * 3;
+                float g0 = _w.Height(x, z), g1 = _w.Height(x, z - 6f);
+                if (MathF.Abs(g0 - g1) > 0.15f || _w.WaterDepth(x, z) > 0 || _w.WaterDepth(x, z - 6f) > 0) continue;
+                int top = (int)MathF.Floor(g0 + want + 0.0001f);
+                float rel = top - g0;
+                if (MathF.Abs(rel - want) > 0.12f) continue;
+                cell = BaseBuilder.CellOf(new Vector3(x, top - 0.5f, z));
+                if (_build.TryPlace(cell, BShape.Block, BMat.Holz, 0, true, _player.Inv) != null) continue;
+                feet = new Vector3(cell.x + 0.5f, 0, cell.z + 0.5f + 6f); feet.Y = _w.Height(feet.X, feet.Z) + 0.1f;
+                found = true;
+            }
+            if (!found) { GD.Print($"RAUCHTEST Bewegung: kein Platz für Block {want:0.00} m"); continue; }
+            await Teleport(feet, 0, 0);
+            float y0 = _player.GlobalPosition.Y, yMax = y0; bool climbed = false;
+            Input.ActionPress("vor"); Input.ActionPress("sprinten");
+            for (int i = 0; i < 240; i++) { await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); yMax = MathF.Max(yMax, _player.GlobalPosition.Y); climbed |= _player.Climbing; }
+            Input.ActionRelease("vor"); Input.ActionRelease("sprinten");
+            bool ok = climbed || yMax - y0 > want * 0.7f;
+            GD.Print($"RAUCHTEST Bewegung: Sprint gegen Block {want:0.00} m hoch → überwunden {ok} (Kletterbewegung {climbed}, Höhe +{yMax - y0:0.00} m){(ok ? "" : " FEHLER")}");
+        }
+    }
+
     private async Task SmokeM2()
     {
         // a) Teppichluke öffnen

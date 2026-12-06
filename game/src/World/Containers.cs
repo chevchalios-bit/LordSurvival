@@ -179,6 +179,8 @@ public sealed class Containers
         };
     }
 
+    /// <summary>Holzscan der Lagerkiste; auch für Beutekisten (Bild-QS 0.41: kein strukturloser Platzhalter).</summary>
+    public static BaseMaterial3D CrateWood => WoodMat();
     private static BaseMaterial3D WoodMat() => _wood ??= ScanMat("holz", new Color(0.45f, 0.32f, 0.2f), 1f, Colors.White);
     private static BaseMaterial3D IronMat() => _band ??= ScanMat("eisen", new Color(0.3f, 0.2f, 0.14f), 6f, new Color(0.62f, 0.56f, 0.53f), 1f);   // Rost 3–10 mm, Metallglanz aus der ORM-Karte
 

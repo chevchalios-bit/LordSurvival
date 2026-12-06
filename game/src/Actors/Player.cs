@@ -370,7 +370,7 @@ public partial class Player : CharacterBody3D
         var tn = (Vector3)top["normal"];
         if (tn.Y < 0.7f) return false; // keine begehbare Oberkante
         float rel = tp.Y - feet.Y;
-        if (rel < 0.45f || rel > maxRel) return false;
+        if (rel < (vaultOnly ? 0.2f : 0.45f) || rel > maxRel) return false;   // Beta P1-1 0.40: auch halb eingesunkene Blöcke (0,2–0,45 m) im Sprint überwinden
         if (vaultOnly && rel > 1.15f) return false;
         // Kopffreiheit an der Zielposition (geduckt genügt)
         var target = new Vector3(probe.X, tp.Y + 0.05f, probe.Z) - n * 0.15f;
