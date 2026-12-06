@@ -34,7 +34,7 @@ Stand 06.12.2026. Diese Fassung übernimmt die Vorgaben des Auftraggebers vom 06
 
 10f: Prozedurale Trefferreaktion mit Ragdoll. Zombies wanken, stolpern oder fallen je nach Treffer. Dazu prozedurales Gore und Blut: Zombies verlieren je nach Treffer Körperteile, Bauch und Brust lassen sich aufreißen oder aufschießen.
 
-10e, später: Grafikoptionen Hochskalierung (FSR 2, DLSS), Kantenglättung, Render-Skalierung und Bildratenbegrenzung, Frame Generation nur als Extra.
+10e, später: Grafikoptionen Hochskalierung (FSR 2, DLSS inklusive DLSS 5), Kantenglättung, Render-Skalierung und Bildratenbegrenzung, Frame Generation nur als Extra.
 
 12 und 12a: Die Oberfläche orientiert sich sehr stark an Undead Legacy, mit eigenen Grafiken.
 
@@ -690,7 +690,7 @@ Einblendung für Bildzeiten, CPU, GPU soweit messbar, Speicher, Warteschlangen, 
 
 Grafikoptionen · neu in v18 · später
 
-Erst später umsetzen, nach Absprache mit dem Auftraggeber. Das Einstellungsmenü erhält dann: Hochskalierung mit FSR 2, das Godot mitbringt, und DLSS über eine Streamline-Erweiterung, deren Aufwand vorher geprüft wird. Dazu Kantenglättung, Render-Skalierung und eine Bildratenbegrenzung.
+Erst später umsetzen, nach Absprache mit dem Auftraggeber. Das Einstellungsmenü erhält dann: Hochskalierung mit FSR 2, das Godot mitbringt, und DLSS über eine Streamline-Erweiterung, deren Aufwand vorher geprüft wird. Die DLSS-Erweiterung soll auch DLSS 5 unterstützen. Verfügbarkeit, SDK, Anbindung an Godot und Lizenz werden beim Umsetzen geprüft. Dazu Kantenglättung, Render-Skalierung und eine Bildratenbegrenzung.
 
 Frame Generation · neu in v18 · später
 
