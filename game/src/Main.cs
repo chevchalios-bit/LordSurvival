@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.34.0-cp";
+    public const string Version = "M2-0.35.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -569,6 +569,22 @@ public partial class Main : Node3D
         Input.ActionRelease("vor");
         await Frames(30);
         GD.Print($"RAUCHTEST M2: Leiter von {bk.FloorY:0.0} bis {maxY:0.0} (Hausboden {bk.TopY:0.0}), jetzt {_player.GlobalPosition.Y:0.0}, auf Leiter {_player.OnLadder}");
+        // c2) Leiter runter (Blick nach unten + vor) und unten weglaufen (Lord 6.12.: schwer runter, unten schwer los)
+        {
+            await Teleport(new Vector3(bk.Shaft.X, bk.TopY + 0.3f, bk.Shaft.Y + 0.1f), MathF.PI, -0.6f);
+            Input.ActionPress("vor");
+            int fDown = -1;
+            for (int f = 0; f < 600 && fDown < 0; f++) { await Frames(1); if (_player.GlobalPosition.Y < bk.FloorY + 0.45f) fDown = f; }
+            Input.ActionRelease("vor");
+            await Frames(10);
+            var at0 = _player.GlobalPosition;
+            Input.ActionPress("zurueck");
+            await Frames(90);
+            Input.ActionRelease("zurueck");
+            await Frames(10);
+            float away = new Vector2(_player.GlobalPosition.X - at0.X, _player.GlobalPosition.Z - at0.Z).Length();
+            GD.Print($"RAUCHTEST M2: Leiter runter in {(fDown < 0 ? "nicht unten" : $"{fDown / 60f:0.0} s")} ({bk.TopY - bk.FloorY:0.0} m), unten weggelaufen {away:0.0} m, auf Leiter {_player.OnLadder}");
+        }
 
         // d) Wand einschlagen, dann Decke ohne Träger
         var st = _structs[bk.Settlement];
@@ -1133,7 +1149,7 @@ public partial class Main : Node3D
             }
         }
         _terrain.LoadBlocking(start, 200f);
-        _player.GlobalPosition = start;
+        _player.GlobalPosition = start; if (_player.IsInsideTree()) _player.ResetPhysicsInterpolation();
         _player.SetLook(yaw, pitch);
         _pop.Update(start, _clock.TotalHours, _rnd);
         if (stress) SetupStressTest();
@@ -1660,7 +1676,7 @@ public partial class Main : Node3D
         }
         _terrain.LoadBlocking(target, 80f);
         _player.ResetMotion();
-        _player.GlobalPosition = target;
+        _player.GlobalPosition = target; _player.ResetPhysicsInterpolation();
         _player.Frozen = false;
         _paused = false; _clock.Paused = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -1921,7 +1937,7 @@ public partial class Main : Node3D
         _hud.SetPerf(
             $"Ø {s.AvgFps:0} FPS · 1-%-Low {s.OnePercentLowFps:0}\n" +
             $"p99 {s.P99Ms:0.00} ms · p99,9 {s.P999Ms:0.00} · max {s.MaxMs:0.0}\n" +
-            $"Ziel 8,33 ms: {budget} ({s.OverBudget} Bilder darüber)\n" +
+            $"Ziel {FrameStats.BudgetText}: {budget} ({s.OverBudget} Bilder darüber)\n" +
             $"Logik {cpu:0.00} ms · Physik {phys:0.00} ms\n" +
             $"Zombie-Sim {_simMs:0.00} ms (Spitze {_simMsMax:0.0})\n" +
             $"Zombies {_sim.Active} · nah {_sim.CountNear} · mittel {_sim.CountMid} · fern {_sim.CountFar}\n" +

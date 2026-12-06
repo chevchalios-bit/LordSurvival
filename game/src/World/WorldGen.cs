@@ -140,6 +140,8 @@ public sealed class Bridge
     public Road Under;                   // unterquerende Straße (erste)
     public Vector2 UnderDir;
     public float UnderHalfWidth, Sin = 1f;
+    /// <summary>Fahrbahnachse der Platte (für die Zombie-Simulation, Laufzeit).</summary>
+    public Vector2[] DeckPts;
     /// <summary>Alle unterquerenden Straßen (gemeinsame Brücke bei nahen Kreuzungen): Kreuzungspunkt, Richtung, halbe Breite, Sinus.</summary>
     public readonly List<(Road road, Vector2 p, Vector2 dir, float hw, float sin)> Unders = new();
 }

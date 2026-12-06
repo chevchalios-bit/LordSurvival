@@ -15,6 +15,60 @@ namespace LordSurvival.World;
 public sealed partial class WorldGen
 {
     public readonly List<Bridge> Bridges = new();
+
+    /// <summary>Brückenplatte an der Stelle (Lord 6.12.: Zombies müssen über Brücken laufen), sonst null. Folgt der Fahrbahnachse (auch in Kurven).</summary>
+    public Bridge DeckAt(float x, float z, float margin = 0f)
+    {
+        var q = new Vector2(x, z);
+        foreach (var br in Bridges)
+        {
+            float reach = br.Length / 2 + margin + br.Width;
+            if (q.DistanceSquaredTo(br.Center) > reach * reach) continue;
+            br.DeckPts ??= DeckPolyline(br);
+            float hw = br.Width / 2;
+            for (int k = 0; k + 1 < br.DeckPts.Length; k++)
+            {
+                var a = br.DeckPts[k]; var b = br.DeckPts[k + 1];
+                var ab = b - a; float len2 = ab.LengthSquared();
+                float t = len2 < 1e-6f ? 0 : Math.Clamp((q - a).Dot(ab) / len2, 0f, 1f);
+                bool endSeg = k == 0 || k + 2 == br.DeckPts.Length;
+                if (q.DistanceTo(a + ab * t) <= hw + margin && (!endSeg || margin > 0 || (t > 0f && t < 1f) || len2 < 1e-6f)) return br;
+            }
+        }
+        return null;
+    }
+
+    private static Vector2[] DeckPolyline(Bridge br)
+    {
+        var pts = new List<Vector2>();
+        int n = Math.Max(2, (int)MathF.Ceiling(br.Length / 4f) + 1);
+        for (int k = 0; k < n; k++) pts.Add(PointAlong(br.Road, br.S0 + (br.S1 - br.S0) * k / (n - 1)));
+        return pts.ToArray();
+    }
+
+    /// <summary>Auffahrt einer Brücke: Punkt auf der Autobahn hinter dem näheren Plattenende (auf dem Damm).</summary>
+    public static Vector2 BridgeEnd(Bridge br, Vector2 from, float beyond = 4f)
+    {
+        var e0 = PointAlong(br.Road, br.S0 - beyond);
+        var e1 = PointAlong(br.Road, br.S1 + beyond);
+        return from.DistanceSquaredTo(e0) < from.DistanceSquaredTo(e1) ? e0 : e1;
+    }
+
+    /// <summary>Nahe einem Plattenende (Auffahrt vom Damm), nicht seitlich an der Platte.</summary>
+    public static bool NearBridgeEnd(Bridge br, Vector2 q)
+    {
+        br.DeckPts ??= DeckPolyline(br);
+        float r = br.Width / 2 + 3f;
+        return q.DistanceTo(br.DeckPts[0]) < r || q.DistanceTo(br.DeckPts[^1]) < r;
+    }
+
+    /// <summary>Richtung der Fahrbahn am Ende (für das seitliche Verlassen des Damms).</summary>
+    public static Vector2 BridgeEndDir(Bridge br, Vector2 end)
+    {
+        var a = PointAlong(br.Road, br.S0); var b = PointAlong(br.Road, br.S1);
+        return end.DistanceSquaredTo(a) < end.DistanceSquaredTo(b) ? (PointAlong(br.Road, br.S0 + 2f) - a).Normalized() : (b - PointAlong(br.Road, br.S1 - 2f)).Normalized();
+    }
+
     private const float RG = 16f;              // Rastergröße der Wegsuche
     private int _rm;                           // Knoten je Achse
     private float[] _rcBase;                   // Grundkosten je Knoten (Querneigung, Rand)

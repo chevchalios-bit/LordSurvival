@@ -90,7 +90,8 @@ public partial class Hud : CanvasLayer
         _quick.AddThemeColorOverride("font_outline_color", Colors.Black);
         _quick.AddThemeConstantOverride("outline_size", 4);
         _quick.SetAnchorsPreset(Control.LayoutPreset.BottomRight);
-        _quick.Position = new Vector2(-520, -120); _quick.Size = new Vector2(496, 100);
+        _quick.GrowHorizontal = Control.GrowDirection.Begin; _quick.GrowVertical = Control.GrowDirection.Begin;   // wächst nach links/oben, nie über den Rand (Beta B-4)
+        _quick.OffsetLeft = -760; _quick.OffsetRight = -24; _quick.OffsetTop = -130; _quick.OffsetBottom = -16;
         _root.AddChild(_quick);
 
         var perfPanel = new PanelContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
@@ -249,7 +250,7 @@ public partial class Hud : CanvasLayer
         var inv = p.Inv;
         _quick.Text = $"1 Konserve ×{inv.Count("konserve")}   2 Wasser ×{inv.Count("wasser")}   3 Verband ×{inv.Count("verband")}   4 Schiene ×{inv.Count("schiene")}\n" +
                       $"Last {inv.Mass:0.0} / {inv.Capacity:0} kg" + (inv.Encumbrance > 0 ? " · überladen" : "") +
-                      $"   Holz {inv.Count("holz")} · Schrott {inv.Count("schrott")} · Stoff {inv.Count("stoff")}\nF Lampe · Tab Rucksack / Herstellen · B Bauen · J Tagebuch · E Durchsuchen · C Ducken/Rutschen · F3 Leistung · F4 Messlauf · Esc Menü";
+                      $"   Holz {inv.Count("holz")} · Schrott {inv.Count("schrott")} · Stoff {inv.Count("stoff")}\nF Lampe · Tab Rucksack / Herstellen · B Bauen · J Tagebuch · E Durchsuchen · C Ducken/Rutschen\nF3 Leistung · F4 Messlauf · Esc Menü";
     }
 
     public void SetPerf(string text) { _perf.Text = text; _perf.GetParent<Control>().Visible = PerfVisible; }

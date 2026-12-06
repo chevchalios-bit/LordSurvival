@@ -57,7 +57,8 @@ public partial class Player : CharacterBody3D
         _capsule = new CapsuleShape3D { Radius = Radius, Height = StandHeight };
         _shape = new CollisionShape3D { Shape = _capsule, Position = new Vector3(0, StandHeight / 2, 0) };
         AddChild(_shape);
-        Cam = new Camera3D { Position = new Vector3(0, 1.66f, 0), Fov = 80f, Near = 0.05f, Far = 4000f, Current = true };
+        // Kamera im Bildtakt (QS-A19, v18 10e): eigene Lage, Position aus der interpolierten Spielfigur, Blick direkt aus der Maus
+        Cam = new Camera3D { Position = new Vector3(0, 1.66f, 0), Fov = 80f, Near = 0.05f, Far = 4000f, Current = true, TopLevel = true, PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off };
         AddChild(Cam);
         Lamp = new SpotLight3D { LightEnergy = 0f, SpotRange = 40f, SpotAngle = 26f, SpotAttenuation = 1.2f, ShadowEnabled = true, LightColor = new Color(1f, 0.93f, 0.82f) };
         Lamp.Position = new Vector3(0.18f, -0.15f, 0f);
@@ -75,8 +76,20 @@ public partial class Player : CharacterBody3D
     {
         Rotation = new Vector3(0, yaw, 0);
         _pitch = Math.Clamp(pitch, -1.5f, 1.5f);
-        Cam.Rotation = new Vector3(_pitch, 0, 0);
+        UpdateCam();
     }
+
+    private float _eyeY = 1.66f, _camRoll;
+
+    /// <summary>Kamera an die (interpolierte) Spielfigur setzen: jedes Bild, unabhängig vom Physiktakt.</summary>
+    public void UpdateCam()
+    {
+        if (Cam == null || !IsInsideTree()) return;
+        var o = IsPhysicsInterpolatedAndEnabled() ? GetGlobalTransformInterpolated().Origin : GlobalPosition;
+        Cam.GlobalTransform = new Transform3D(new Basis(Vector3.Up, Rotation.Y) * new Basis(Vector3.Right, _pitch) * new Basis(Vector3.Back, _camRoll), o + new Vector3(0, _eyeY, 0));
+    }
+
+    public override void _Process(double delta) => UpdateCam();
 
     public override void _UnhandledInput(InputEvent e)
     {
@@ -139,20 +152,40 @@ public partial class Player : CharacterBody3D
         if (OnLadder && Input.IsActionJustPressed("springen")) { _ladderLock = 0.4f; OnLadder = false; }
         if (OnLadder)
         {
-            float climb = -input.Y;
-            if (_pitch < -0.7f) climb = -climb;
-            // vor/zurück bewegt nur senkrecht, seitlich leicht versetzen
-            var lv = basis.X * input.X * 0.8f;
-            lv.Y = 0;
-            lv.Y = climb * 2.6f * (1f - 0.4f * Inv.Encumbrance);
-            if (IsOnFloor() && climb < 0) lv.Y = 0;
-            Velocity = lv;
-            MoveAndSlide();
-            _wasOnFloor = true; _prevVy = 0; _sprinting = false;
-            SetCrouch(false);
-            KeepInWorld();
-            if (Input.IsActionJustPressed("angriff") && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
-            return;
+            // Wie im Vorbild: Vorwärts folgt dem Blick (nach oben schauen = hoch, nach unten = runter), Rückwärts umgekehrt,
+            // Ducken rutscht schnell hinab. Oben steigt man mit Vorwärts auf den Boden, unten läuft man einfach weg.
+            float fwd = -input.Y;
+            float climb = _pitch < -0.3f ? -fwd : fwd;
+            bool slide = Input.IsActionPressed("ducken");
+            if (slide) climb = -1.6f;
+            var flat = new Vector3(basis.Z.X, 0, basis.Z.Z).Normalized();
+            bool ladFloor = IsOnFloor() || TestMove(GlobalTransform, Vector3.Down * 0.3f);   // hängt man knapp über dem Boden, zählt das als unten
+            // unten angekommen: Weglaufen löst die Leiter (kein Festkleben)
+            // am Boden klettert Vorwärts nur, wenn man auf die Leiterwand zuläuft oder nach oben schaut
+            if (ladFloor && climb > 0.05f && (fwd <= 0.05f || (_pitch < 0.15f && !TestMove(GlobalTransform, -flat * 0.35f)))) climb = 0f;
+            if (ladFloor && climb <= 0.05f && (MathF.Abs(input.X) > 0.1f || MathF.Abs(input.Y) > 0.1f) && !slide)
+            {
+                _ladderLock = 0.35f; OnLadder = false;
+            }
+            else
+            {
+                var lv = basis.X * input.X * 0.9f;
+                lv.Y = 0;
+                lv.Y = climb * (climb < 0 ? 3.4f : 2.8f) * (1f - 0.4f * Inv.Encumbrance);
+                if (IsOnFloor() && climb < 0) lv.Y = 0;
+                // oben: über die Kante auf den Boden steigen
+                bool nearTop = climb > 0 && !(OnLadderAt(GlobalPosition + new Vector3(0, 1.5f, 0)));
+                if (nearTop) { lv += -flat * MathF.Max(0f, fwd) * 2.2f; lv.Y = MathF.Max(lv.Y, 2.4f); }
+                // beim Einstieg von oben leicht zur Leiter ziehen lassen: Blick nach unten + vor bewegt auch waagerecht
+                if (!nearTop && _pitch < -0.3f && fwd > 0.1f && !ladFloor) lv += -flat * 0.4f;
+                Velocity = lv;
+                MoveAndSlide();
+                _wasOnFloor = true; _prevVy = 0; _sprinting = false;
+                SetCrouch(false);
+                KeepInWorld();
+                if (Input.IsActionJustPressed("angriff") && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
+                return;
+            }
         }
 
         // Wasser: Waten bremst, ab Brusttiefe schwimmen (Kapitel 02: Schwimmen, Atemluft, Traglast, Ausdauer)
@@ -234,9 +267,7 @@ public partial class Player : CharacterBody3D
         float hv = new Vector2(Velocity.X, Velocity.Z).Length();
         _bob += hv * dt * 1.6f;
         float camH = _slideT > 0 ? 0.85f : _crouch ? 1.05f : 1.66f;
-        var cp = Cam.Position;
-        cp.Y = Mathf.Lerp(cp.Y, camH + (nowFloor ? MathF.Sin(_bob * 2f) * 0.025f * Math.Min(1f, hv / 4f) : 0), Math.Clamp(dt * 12f, 0, 1));
-        Cam.Position = cp;
+        _eyeY = Mathf.Lerp(_eyeY, camH + (nowFloor ? MathF.Sin(_bob * 2f) * 0.025f * Math.Min(1f, hv / 4f) : 0), Math.Clamp(dt * 12f, 0, 1));
 
         KeepInWorld();
         if (Input.IsActionJustPressed("angriff") && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
@@ -266,7 +297,7 @@ public partial class Player : CharacterBody3D
         Velocity = vel;
         MoveAndSlide();
         _wasOnFloor = true; _prevVy = 0;   // im Wasser kein Fallschaden
-        var cp = Cam.Position; cp.Y = Mathf.Lerp(cp.Y, 1.66f, Math.Clamp(dt * 8f, 0, 1)); Cam.Position = cp;
+        _eyeY = Mathf.Lerp(_eyeY, 1.66f, Math.Clamp(dt * 8f, 0, 1));
         if (moving && _swimNoise <= 0) { _swimNoise = 0.8f; Noise(fast ? 12f : 7f, 0.5f); }
         if (_swimNoise > 0) _swimNoise -= dt;
         KeepInWorld();
@@ -370,7 +401,7 @@ public partial class Player : CharacterBody3D
         p.X = Mathf.Lerp(_climbFrom.X, _climbTo.X, fwd);
         p.Z = Mathf.Lerp(_climbFrom.Z, _climbTo.Z, fwd);
         GlobalPosition = p;
-        var cp = Cam.Position; cp.Y = Mathf.Lerp(cp.Y, 1.2f, dt * 10f); Cam.Position = cp;
+        _eyeY = Mathf.Lerp(_eyeY, 1.2f, dt * 10f);
         if (t >= 1f)
         {
             _climbing = false;
@@ -393,8 +424,8 @@ public partial class Player : CharacterBody3D
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.5f) ?? -1;
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
         else if (Craft.WeaponOf(Inv) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");
-        var cp = Cam.Rotation; Cam.Rotation = new Vector3(cp.X, cp.Y, 0.04f);
-        GetTree().CreateTimer(0.12).Timeout += () => { if (IsInstanceValid(Cam)) Cam.Rotation = new Vector3(Cam.Rotation.X, Cam.Rotation.Y, 0); };
+        _camRoll = 0.04f;
+        GetTree().CreateTimer(0.12).Timeout += () => _camRoll = 0f;
     }
 
     public void ToggleLamp()
@@ -409,6 +440,7 @@ public partial class Player : CharacterBody3D
     {
         _climbing = false; _slideT = 0; _rollWindow = 0;
         Velocity = Vector3.Zero; _prevVy = 0; _wasOnFloor = true;
+        if (IsInsideTree()) ResetPhysicsInterpolation();   // Versetzen ohne Gleiten der Kamera
         SetCrouch(false);
     }
 
