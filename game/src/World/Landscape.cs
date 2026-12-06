@@ -777,7 +777,7 @@ public sealed class Landscape
             // breite Grate (~200 m) mit Scharten, dazu kleine Zacken; keine Felsnadeln
             float g4 = 1f - MathF.Abs(_ridge2.Get(wx * 0.005f + 41f, wz * 0.005f - 9f));
             float g5 = 1f - MathF.Abs(_detail.Get(wx * 0.018f - 7f, wz * 0.018f + 23f));
-            d += s * (g4 * g4 * 24f - 10f) + s * (g5 * g5 * 7f - 3f);
+            d += s * (g4 * g4 * 15f - 6f) + s * (g5 * g5 * 7f - 3f);   // flach: Grate und Scharten, keine Felsnadeln
         }
         // Felsstufen: in hohen Lagen terrassenartige Abbrüche (gequantelte Höhe weich gemischt)
         float hh = h + d, step = 9f, q = MathF.Floor(hh / step) * step, f = (hh - q) / step;
