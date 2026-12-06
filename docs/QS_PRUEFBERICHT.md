@@ -462,3 +462,7 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 ### 20:55 Ober-QS
 - [H Audio] UI-Klänge v2 (assets/sounds/oberflaeche, 984 OGG): TECHNIK FREI. Nachgemessen: TP max −1,4 dBTP (alle 984), 48 kHz mono Vorbis, 0 doppelte Dateien, Hörproben ≤60 s. Bedingung: Kenney CC0 + Sonniss GDC 2026 in LIZENZEN.md im Einbau-PR. Höreindruck: Hörprobe an Lord.
 - [G Code] 0.41 a717b55: Code-QS GESPERRT (TryLedge unverändert → 1-m-Hindernis offen, P1 GC je Physiktakt in TryLedge 52,9 ms, Durchsicht 56/96). EquipTest + Kapitel ok.
+
+### 21:05 Ober-QS
+- [H Audio] PR #16 d00431a (UI-Klänge v2 eingebaut): ENDFREIGABE bleibt. 984 OGG byte-gleich mit geprüfter Abgabe (md5), LIZENZEN.md Kenney CC0 + Sonniss Teil 1 vollständig, AudioHub.UiKlang/--ohne-ui-klang trivial. Lord-Höreindruck vorläufig ok (21:00), endgültig im Spiel.
+- Kamin R5 PR #12 + Kaminfeuer VFX 669bf94: GESPERRT (Bild-QS: Holzkohle-Waben, Billboard-Kante, Kaminfront 2/0/0).
