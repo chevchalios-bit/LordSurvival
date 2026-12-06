@@ -1,0 +1,65 @@
+using System.Collections.Generic;
+using System.Linq;
+using LordSurvival.Actors;
+
+namespace LordSurvival.UI.Kit;
+
+/// <summary>Darstellungsdaten je Gegenstand: Symbol, Gruppe, Stapelgröße. Reine Oberfläche, die Spielregeln stehen in Inventory/Craft.</summary>
+public static class UiItems
+{
+    private static readonly Dictionary<string, string> IconOf = new()
+    {
+        ["konserve"] = "dose", ["wasser"] = "flasche", ["brunnenwasser"] = "flasche", ["teichwasser"] = "flasche", ["leere_flasche"] = "flasche_leer",
+        ["verband"] = "verband", ["schiene"] = "schiene", ["stoff"] = "stoff", ["schrott"] = "schrott", ["holz"] = "holz", ["rohr"] = "nagel",
+        ["vorschlaghammer"] = "hammer", ["spitzhacke"] = "spitzhacke", ["axt"] = "axt", ["schaufel"] = "schaufel", ["sicherung"] = "sicherung",
+        ["schatzkarte"] = "karte", ["antibiotika"] = "pille", ["forschungsakte"] = "akte", ["laborbesteck"] = "kolben", ["auftragsgut"] = "paket",
+        ["marken"] = "muenze", ["keule"] = "keule", ["machete"] = "messer", ["naegel"] = "nagel", ["brett"] = "brett", ["blech"] = "blech",
+        ["holzkohle"] = "kohle", ["eintopf"] = "eintopf", ["lagerfeuer"] = "feuer", ["werkbank"] = "werkbank", ["schmiede"] = "amboss",
+        ["chemiestation"] = "kolben", ["betonmischer"] = "mischer", ["schlafsack"] = "schlafsack", ["kochtopf"] = "topf", ["stein"] = "stein",
+        ["lehm"] = "stein", ["zement"] = "sack", ["betonmischung"] = "sack", ["ziegel"] = "ziegel",
+    };
+
+    public static string Icon(string id) => id == null ? null : id.StartsWith("bau_") ? "block" : IconOf.GetValueOrDefault(id, "paket");
+
+    /// <summary>Gruppe für Filter und Infotafel („Arznei“, „Werkzeug“ …).</summary>
+    public static string Group(string id)
+    {
+        if (id == null) return "";
+        if (id.StartsWith("bau_")) return "Bauteil";
+        if (Craft.Kits.ContainsKey(id)) return "Station";
+        if (Inventory.IsDurable(id)) return id is "keule" or "machete" or "rohr" ? "Waffe" : "Werkzeug";
+        return id switch
+        {
+            "verband" or "schiene" or "antibiotika" => "Arznei",
+            "konserve" or "eintopf" or "wasser" or "brunnenwasser" or "teichwasser" => "Nahrung",
+            "holz" or "stoff" or "schrott" or "stein" or "lehm" or "brett" or "blech" or "naegel" or "zement" or "betonmischung" or "ziegel" or "holzkohle" or "laborbesteck" => "Rohstoff",
+            "kochtopf" => "Zubehör",
+            _ => "Sonstiges",
+        };
+    }
+
+    /// <summary>Filter im Inventar (UL: Waffen, Werkzeug, Arznei, Nahrung, Rohstoffe, Bauteile).</summary>
+    public static readonly string[] Filters = { "Alle", "Waffe", "Werkzeug", "Arznei", "Nahrung", "Rohstoff", "Bauteil" };
+
+    /// <summary>Stapelgröße für die Fächeransicht. Haltbare Stücke liegen einzeln.</summary>
+    public static int Stack(string id)
+    {
+        if (Inventory.IsDurable(id)) return 1;
+        if (id is "naegel" or "marken") return 500;
+        if (id.StartsWith("bau_")) return 25;
+        var m = Inventory.Defs.TryGetValue(id, out var d) ? d.Mass : 1f;
+        return m >= 4f ? 5 : m >= 1f ? 50 : 100;
+    }
+
+    /// <summary>Symbol je Rezeptkategorie.</summary>
+    public static string CategoryIcon(string cat) => cat switch
+    {
+        "Arznei" => "verband", "Waffen" => "axt", "Werkzeug" => "hammer", "Stationen" => "feuer", "Bauteile" => "block", "Werkstoffe" => "brett",
+        "Versorgung" => "topf", "Brennstoffe" => "kohle", "Wiederverwertung" => "schrott", "Zubehör" => "topf", "Elektrik" => "sicherung", _ => "alle",
+    };
+
+    public static string Name(string id) => Inventory.Defs.TryGetValue(id, out var d) ? d.Name : id;
+
+    /// <summary>Rezept, das diesen Gegenstand herstellt (für „Hergestellt an“).</summary>
+    public static Recipe MadeBy(string id) => Craft.All.FirstOrDefault(r => r.Out.id == id);
+}
