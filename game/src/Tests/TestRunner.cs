@@ -87,6 +87,7 @@ public static class TestRunner
         Run(HarvestTest);
         Run(WaterHordeTest);
         if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("LS_TEST"))) foreach (var (n, ok, d) in LordSurvival.Vfx.VfxTest.Run()) Check(n, ok, d);
+        if (System.Environment.GetEnvironmentVariable("LS_TEST") is not { Length: > 0 } lt || lt.Contains("Waffen")) foreach (var (n, ok, d) in LordSurvival.Weapons.WaffenTest.Run()) Check(n, ok, d);   // Waffen-Rolle W1
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();

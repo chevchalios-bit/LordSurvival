@@ -65,6 +65,10 @@ public partial class Player : CharacterBody3D
         Lamp.Position = new Vector3(0.18f, -0.15f, 0f);
         Lamp.Visible = false;
         Cam.AddChild(Lamp);
+        // Waffe und Arme in der Hand (Waffen-Rolle W1): Waffe kommt aus dem aktiven Gürtelplatz
+        Inv.HeldItem = () => HeldWeapon;
+        Rig = new Weapons.WeaponRig { Motion = new Weapons.PlayerWeaponMotion(this), ItemProvider = () => HeldWeapon };
+        Cam.AddChild(Rig);
         FloorMaxAngle = Mathf.DegToRad(50);
         FloorSnapLength = 0.4f;
         Inv.Add("rohr", 1);
@@ -134,6 +138,7 @@ public partial class Player : CharacterBody3D
     {
         float dt = (float)delta;
         if (_noiseBoostT > 0) _noiseBoostT -= dt;
+        if (!_beltChecked) CheckBelt();
         if (_attackCd > 0) _attackCd -= dt;
         if (_rollWindow > 0) _rollWindow -= dt;
         if (Surv.Dead) _climbing = false;
@@ -414,20 +419,56 @@ public partial class Player : CharacterBody3D
 
     public bool BuildMode;   // Baumodus: Linksklick setzt Bauteile statt zu schlagen
 
+    // ---- Waffen-Rolle (W1): Waffe in der Hand, Schlag mit Werten aus data/waffen.json ----
+    public Weapons.WeaponRig Rig;
+
+    /// <summary>Waffe oder Werkzeug im aktiven Gürtelplatz, sofern im Rucksack vorhanden; sonst null (Fäuste).</summary>
+    public string HeldWeapon
+    {
+        get
+        {
+            var id = ActiveSlot >= 0 && ActiveSlot < Quick.Length ? Quick[ActiveSlot] : null;
+            return id != null && Weapons.WeaponDefs.Has(id) && Inv.Count(id) > 0 ? id : null;
+        }
+    }
+
+    private bool _beltChecked;
+    /// <summary>Einmal nach Spielstart/Laden: Liegt keine Waffe im Gürtel, aber eine im Rucksack, kommt die stärkste auf den ersten freien Platz
+    /// und wird gewählt (früher zählte automatisch die beste Waffe im Rucksack).</summary>
+    private void CheckBelt()
+    {
+        _beltChecked = true;
+        foreach (var q in Quick) if (q != null && Weapons.WeaponDefs.Has(q)) return;
+        string best = null; float dmg = 0;
+        foreach (var d in Weapons.WeaponDefs.All.Values)
+            if (d.Id != "faust" && Inv.Count(d.Id) > 0 && d.Schaden > dmg) { best = d.Id; dmg = d.Schaden; }
+        if (best == null) return;
+        for (int k = 0; k < Quick.Length; k++) if (Quick[k] == null) { Quick[k] = best; ActiveSlot = k; return; }
+    }
+
     private void Attack()
     {
         if (_attackCd > 0 || BuildMode) return;
-        if (!Surv.UseStamina(8f)) { Message?.Invoke("Keine Kraft für einen Schlag."); return; }
-        _attackCd = 0.55f;
+        var def = Weapons.WeaponDefs.Get(HeldWeapon ?? "faust");
+        if (!Surv.UseStamina(def.Ausdauer)) { Message?.Invoke("Keine Kraft für einen Schlag."); return; }
+        _attackCd = def.Dauer;
+        Rig?.Swing();
+        // Treffer im Moment, in dem der Schwung sichtbar trifft (Schwungablauf ca. 42 %)
+        GetTree().CreateTimer(def.Dauer * 0.42f).Timeout += () => SwingHit(def);
+    }
+
+    private void SwingHit(Weapons.WeaponDef def)
+    {
+        if (!IsInsideTree() || Surv.Dead) return;
         Noise(14f, 1f);
         float dmg = Craft.Damage(Inv);
         var fwd = -Cam.GlobalTransform.Basis.Z;
-        int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.5f) ?? -1;
+        int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, def.Reichweite, 0.55f, dmg, def.Wucht) ?? -1;
         if (hit >= 0) Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg);   // Blut und Spritzer (Plan VFX V1)
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
         else if (Craft.WeaponOf(Inv) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");
-        _camRoll = 0.04f;
-        GetTree().CreateTimer(0.12).Timeout += () => _camRoll = 0f;
+        _camRoll = 0.03f * MathF.Min(1.5f, 0.6f + def.Wucht);
+        GetTree().CreateTimer(0.1).Timeout += () => _camRoll = 0f;
     }
 
     public void ToggleLamp()
@@ -492,6 +533,7 @@ public partial class Player : CharacterBody3D
     {
         if (slot < 1 || slot > Quick.Length || Quick[slot - 1] == null) { Message?.Invoke($"Platz {slot} ist leer. Im Rucksack belegen."); return; }
         string id = Quick[slot - 1];
+        if (Weapons.WeaponDefs.Has(id)) return;   // Waffen-Rolle: Waffen/Werkzeuge werden nur in die Hand genommen
         if (id == "konserve" && Inv.Count("konserve") == 0 && Inv.Count("eintopf") > 0) id = "eintopf";
         Use(id);
     }

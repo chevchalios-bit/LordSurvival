@@ -17,6 +17,9 @@ public sealed class Durable
 /// <summary>Inventar mit Masse je Stapel und Tragfähigkeit (Kapitel 06, UL-Profil: Masse statt Plätze).</summary>
 public sealed class Inventory
 {
+    /// <summary>Waffen-Rolle W1: liefert die Waffe in der Hand (aktiver Gürtelplatz). Null = alte Regel "beste im Rucksack".</summary>
+    public Func<string> HeldItem;
+
     public static readonly Dictionary<string, ItemDef> Defs = new()
     {
         ["konserve"] = new("konserve", "Konserve", 0.45f, "Hunger +35"),

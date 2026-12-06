@@ -1,0 +1,102 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using Godot;
+
+namespace LordSurvival.Weapons;
+
+/// <summary>
+/// Prüfungen der Waffen-Stufe W1 ohne Grafik. Einbindung im TestRunner:
+/// foreach (var (n, ok, d) in Weapons.WaffenTest.Run()) Check(n, ok, d);
+/// </summary>
+public static class WaffenTest
+{
+    public static List<(string name, bool ok, string detail)> Run()
+    {
+        var res = new List<(string, bool, string)>();
+        void Try(string name, Func<(bool, string)> f)
+        {
+            try { var (ok, d) = f(); res.Add((name, ok, d)); }
+            catch (Exception e) { res.Add((name, false, "Ausnahme: " + e.Message.Replace("|", "/"))); }
+        }
+        Try("Waffen: Werte aus waffen.json", DefsTest);
+        Try("Waffen: Modelle mit Griffmarkern", ModelTest);
+        Try("Waffen: Hand-IK erreicht den Griff", IkTest);
+        Try("Waffen: Waffe aus dem aktiven Gürtelplatz", BeltTest);
+        return res;
+    }
+
+    private static (bool, string) DefsTest()
+    {
+        WeaponDefs.Load();
+        var all = WeaponDefs.All;
+        bool ok = all.ContainsKey("faust");
+        foreach (var d in all.Values)
+            ok &= d.Schaden > 0 && d.Dauer > 0.2f && d.Ausdauer > 0 && d.Reichweite > 1f && (d.Id == "faust" || Actors.Inventory.Defs.ContainsKey(d.Id));
+        return (ok && all.Count >= 8, $"{all.Count} Einträge, Rohr {WeaponDefs.Get("rohr").Schaden} Schaden, Vorschlaghammer {WeaponDefs.Get("vorschlaghammer").Dauer} s");
+    }
+
+    private static Node3D Find(Node n, string name)
+    {
+        if (n is Node3D a && a.Name == name) return a;
+        foreach (var c in n.GetChildren()) { var r = Find(c, name); if (r != null) return r; }
+        return null;
+    }
+
+    private static (bool, string) ModelTest()
+    {
+        bool ok = true; var miss = new List<string>();
+        foreach (var d in WeaponDefs.All.Values)
+        {
+            if (string.IsNullOrEmpty(d.Modell)) continue;
+            var ps = GD.Load<PackedScene>(d.Modell);
+            if (ps == null) { ok = false; miss.Add(d.Id + " fehlt"); continue; }
+            var n = ps.Instantiate<Node3D>();
+            bool r = Find(n, "Hand_R") != null, l = d.Haende < 2 || Find(n, "Hand_L") != null;
+            bool blade = Find(n, "Klinge_A") != null && Find(n, "Klinge_B") != null;
+            if (!r || !l || !blade) { ok = false; miss.Add(d.Id); }
+            n.Free();
+        }
+        return (ok, miss.Count == 0 ? "alle Modelle mit Hand_R, Hand_L (beidhändig), Klinge_A/B" : "fehlt: " + string.Join(", ", miss));
+    }
+
+    private static (bool, string) IkTest()
+    {
+        var ps = GD.Load<PackedScene>(WeaponRig.ArmsScene);
+        if (ps == null) return (false, "Arme fehlen");
+        var root = ps.Instantiate<Node3D>();
+        Skeleton3D sk = null;
+        void F(Node n) { if (n is Skeleton3D s) sk = s; foreach (var c in n.GetChildren()) F(c); }
+        F(root);
+        if (sk == null) { root.Free(); return (false, "kein Skelett"); }
+        var ik = new ArmRig(sk);
+        // Griff 45 cm vor und 25 cm unter der rechten Schulter, Stiel senkrecht
+        var sh = ik.R.GUp.Origin;
+        var grip = new Transform3D(new Basis(Vector3.Up, Mathf.Pi * 0.5f), sh + new Vector3(-0.05f, -0.25f, 0.45f));
+        var sw = Stopwatch.StartNew();
+        for (int i = 0; i < 1000; i++) ik.Solve(ik.R, grip, 62f);
+        double us = sw.Elapsed.TotalMilliseconds;   // 1000 Lösungen in ms = µs je Lösung
+        // Lage der Hand aus den gesetzten Posen von Hand zurückrechnen
+        Transform3D G(int b) { var t = sk.GetBonePose(b); int p = sk.GetBoneParent(b); return p < 0 ? t : G(p) * t; }
+        var hand = G(ik.R.Hand);
+        var m = hand.Basis.Orthonormalized() * ik.R.GHand.Basis.Orthonormalized().Inverse();
+        var palm = hand.Origin + m * (ik.R.Palm - ik.R.GHand.Origin);
+        float err = (palm - grip.Origin).Length();
+        float ang = (m * ik.R.GripRest.Y).AngleTo(grip.Basis.Y);
+        root.Free();
+        return (err < 0.01f && ang < 0.05f && us < 50, $"Abstand Griff {err * 1000:0.0} mm, Winkel {Mathf.RadToDeg(ang):0.0}°, {us:0.0} µs je Arm");
+    }
+
+    private static (bool, string) BeltTest()
+    {
+        var inv = new Actors.Inventory();
+        inv.Add("rohr", 1); inv.Add("axt", 1);
+        string legacy = Actors.Craft.WeaponOf(inv);
+        string held = "axt";
+        inv.HeldItem = () => held;
+        bool axe = Actors.Craft.WeaponOf(inv) == "axt" && Math.Abs(Actors.Craft.BaseDamage("axt") - WeaponDefs.Get("axt").Schaden) < 0.01f;
+        held = null;
+        bool fist = Actors.Craft.WeaponOf(inv) == null && Math.Abs(Actors.Craft.Damage(inv) - WeaponDefs.Get("faust").Schaden) < 0.01f;
+        return (legacy == "rohr" && axe && fist, $"ohne Spielfigur {legacy}, Gürtel Axt {Actors.Craft.BaseDamage("axt")}, leer = Fäuste {Actors.Craft.Damage(inv)}");
+    }
+}

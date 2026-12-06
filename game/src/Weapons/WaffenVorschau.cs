@@ -1,0 +1,140 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using Godot;
+
+namespace LordSurvival.Weapons;
+
+/// <summary>
+/// Vorschau der Waffen-Rolle (scenes/waffen_vorschau.tscn), unabhängig von Main:
+/// Standbilder je Waffe (Haltung, Ausholen, Treffpunkt) und eine Bildfolge für einen Clip (Stehen, Gehen, Sprinten,
+/// Umschauen, Sprung mit Landung, Schläge, Waffenwechsel). Bilder nach tests/results/bilder/waffen/.
+/// Start (Cloud): VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json xvfb-run -a -s "-screen 0 1600x900x24"
+///   godot --rendering-driver vulkan --fixed-fps 30 --path game res://scenes/waffen_vorschau.tscn [-- --nur-bilder]
+/// </summary>
+public partial class WaffenVorschau : Node3D
+{
+    private sealed class Fake : IWeaponMotion
+    {
+        public Vector3 Velocity { get; set; }
+        public bool OnFloor { get; set; } = true;
+        public bool Sprinting { get; set; }
+        public bool Crouching { get; set; }
+        public bool HandsBusy { get; set; }
+    }
+
+    private Camera3D _cam; private WeaponRig _rig; private readonly Fake _m = new();
+    private string _out, _item = "rohr";
+    private float _yaw, _pitch = -0.08f, _y = 1.66f, _vy;
+    private Vector3 _pos = new(0, 0, 6);
+    private int _frame;
+    private readonly List<(int at, Action a)> _steps = new();
+    private int _step;
+    private bool _clip, _nurBilder;
+
+    public override void _Ready()
+    {
+        var args = OS.GetCmdlineUserArgs();
+        _nurBilder = Array.IndexOf(args, "--nur-bilder") >= 0;
+        _out = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "bilder", "waffen"));
+        Directory.CreateDirectory(_out); Directory.CreateDirectory(Path.Combine(_out, "clip"));
+        GetWindow().Size = new Vector2I(1600, 900);
+
+        var sky = new Sky { SkyMaterial = new ProceduralSkyMaterial { SkyTopColor = new Color(0.32f, 0.46f, 0.68f), SkyHorizonColor = new Color(0.68f, 0.72f, 0.76f), GroundHorizonColor = new Color(0.45f, 0.43f, 0.40f), GroundBottomColor = new Color(0.2f, 0.19f, 0.17f) } };
+        AddChild(new WorldEnvironment { Environment = new Godot.Environment
+        {
+            BackgroundMode = Godot.Environment.BGMode.Sky, Sky = sky, AmbientLightSource = Godot.Environment.AmbientSource.Sky,
+            ReflectedLightSource = Godot.Environment.ReflectionSource.Sky, TonemapMode = Godot.Environment.ToneMapper.Agx, SsaoEnabled = true,
+        } });
+        var sun = new DirectionalLight3D { ShadowEnabled = true, LightEnergy = 1.5f, LightColor = new Color(1f, 0.95f, 0.88f) };
+        sun.RotationDegrees = new Vector3(-40f, 140f, 0f); AddChild(sun);
+        var ground = new MeshInstance3D { Mesh = new PlaneMesh { Size = new Vector2(80, 80) }, MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.34f, 0.36f, 0.26f), Roughness = 0.95f } };
+        AddChild(ground);
+        var wallMat = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.52f, 0.48f), Roughness = 0.9f };
+        foreach (var (p, s) in new[] { (new Vector3(0, 1.5f, -6), new Vector3(10, 3, 0.4f)), (new Vector3(-5, 1.5f, -2), new Vector3(0.4f, 3, 8)), (new Vector3(3, 0.5f, -2), new Vector3(1, 1, 1)), (new Vector3(-2, 0.6f, 2), new Vector3(1.2f, 1.2f, 1.2f)) })
+            AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = s }, Position = p, MaterialOverride = wallMat });
+
+        _cam = new Camera3D { Fov = 80f, Near = 0.05f, Current = true };
+        AddChild(_cam);
+        _rig = new WeaponRig { Motion = _m, ItemProvider = () => _item };
+        _cam.AddChild(_rig);
+        Plan();
+    }
+
+    private int T(float s) => (int)MathF.Round(s * 30f);
+    private void At(float s, Action a) => _steps.Add((T(s), a));
+    private void Shot(string name) => GetViewport().GetTexture().GetImage().SavePng(Path.Combine(_out, name + ".png"));
+
+    private void Plan()
+    {
+        if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--nah") >= 0)
+        {
+            // Nahaufnahmen der rechten Hand aus vier Richtungen (Griffprüfung)
+            float n = 0.3f;
+            foreach (var id in new[] { "faust", "rohr" })
+            {
+                var w = id;
+                At(n, () => { _item = w; _rig.DebugHalt = new Vector3(0f, -0.02f, -0.42f); });
+                for (int k = 0; k < 4; k++) { int kk = k; At(n + 1f + k * 0.2f, () => { _rig.DebugRot = new Vector3(0, kk * 90, 0); }); At(n + 1.15f + k * 0.2f, () => Shot($"nah_{w}_{kk * 90}")); }
+                n += 2.2f;
+            }
+            At(n, () => GetTree().Quit());
+            return;
+        }
+        // Standbilder je Waffe
+        float t = 0.5f;
+        foreach (var id in new[] { "faust", "keule", "rohr", "machete", "axt", "vorschlaghammer", "spitzhacke", "schaufel" })
+        {
+            var w = id; var def = WeaponDefs.Get(w);
+            At(t, () => _item = w);
+            At(t + 1.0f, () => Shot($"halt_{w}"));
+            At(t + 1.05f, () => _rig.Swing());
+            float d = def.Dauer;
+            At(t + 1.05f + d * 0.30f, () => Shot($"schwung_{w}_1_ausholen"));
+            At(t + 1.05f + d * 0.46f, () => Shot($"schwung_{w}_2_treffen"));
+            At(t + 1.05f + d * 0.62f, () => Shot($"schwung_{w}_3_durchziehen"));
+            t += 2.0f + d;
+        }
+        if (_nurBilder) { At(t, () => GetTree().Quit()); return; }
+        // Clip mit Stahlrohr und Axt
+        float c = t;
+        At(c, () => { _item = "rohr"; _clip = true; _pos = new Vector3(0, 0, 6); _yaw = 0; });
+        At(c + 1.5f, () => _m.Velocity = new Vector3(0, 0, -4.4f));
+        At(c + 3.5f, () => { _m.Velocity = new Vector3(0, 0, -7.2f); _m.Sprinting = true; });
+        At(c + 5.5f, () => { _m.Velocity = Vector3.Zero; _m.Sprinting = false; _pos = new Vector3(0, 0, 6); });
+        At(c + 6.0f, () => _look = 1);
+        At(c + 7.6f, () => _look = 0);
+        At(c + 8.0f, () => { _vy = 5.4f; _m.OnFloor = false; });
+        At(c + 9.6f, () => _rig.Swing());
+        At(c + 10.4f, () => _rig.Swing());
+        At(c + 11.4f, () => _item = "axt");
+        At(c + 12.4f, () => _rig.Swing());
+        At(c + 13.4f, () => _m.Velocity = new Vector3(-2.5f, 0, -3f));
+        At(c + 15.0f, () => { _m.Velocity = Vector3.Zero; _item = "faust"; });
+        At(c + 16.0f, () => _rig.Swing());
+        At(c + 16.6f, () => _rig.Swing());
+        At(c + 17.6f, () => GetTree().Quit());
+    }
+
+    private int _look;
+
+    public override void _Process(double delta)
+    {
+        float dt = (float)delta;
+        while (_step < _steps.Count && _steps[_step].at <= _frame) { _steps[_step].a(); _step++; }
+        if (_look == 1) { _yaw = MathF.Sin((_frame % 48) / 48f * Mathf.Tau) * 0.6f; _pitch = -0.08f + MathF.Sin((_frame % 32) / 32f * Mathf.Tau) * 0.15f; }
+        if (!_m.OnFloor)
+        {
+            _vy -= 20f * dt; _y += _vy * dt;
+            if (_y <= 1.66f) { _y = 1.66f; _m.OnFloor = true; _vy = 0; }
+            _m.Velocity = new Vector3(_m.Velocity.X, _vy, _m.Velocity.Z);
+        }
+        else if (_m.Velocity.Y != 0) _m.Velocity = new Vector3(_m.Velocity.X, 0, _m.Velocity.Z);
+        _pos += new Vector3(_m.Velocity.X, 0, _m.Velocity.Z).Rotated(Vector3.Up, _yaw) * dt;
+        float hv = new Vector2(_m.Velocity.X, _m.Velocity.Z).Length();
+        float bob = _m.OnFloor ? MathF.Sin(_frame * dt * hv * 1.6f * 2f) * 0.025f * Math.Min(1f, hv / 4f) : 0;
+        _cam.GlobalTransform = new Transform3D(new Basis(Vector3.Up, _yaw) * new Basis(Vector3.Right, _pitch), _pos + new Vector3(0, _y + bob, 0));
+        if (_clip) GetViewport().GetTexture().GetImage().SavePng(Path.Combine(_out, "clip", $"{_frame:00000}.png"));
+        _frame++;
+    }
+}

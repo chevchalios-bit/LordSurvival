@@ -274,9 +274,12 @@ public static class Craft
     /// <summary>Qualität hergestellter Werkzeuge und Waffen je Station: Hand notdürftig, Werkbank einfach, Schmiede ordentlich.</summary>
     public static int QualityOf(StationKind k) => k switch { StationKind.Hand => 1, StationKind.Schmiede => 3, _ => 2 };
 
-    /// <summary>Beste mitgeführte Nahkampfwaffe oder null (Faust).</summary>
-    public static string WeaponOf(Inventory inv) => inv.Count("machete") > 0 ? "machete" : inv.Count("rohr") > 0 ? "rohr" : inv.Count("keule") > 0 ? "keule" : null;
-    public static float BaseDamage(string w) => w switch { "machete" => 42f, "rohr" => 34f, "keule" => 22f, _ => 14f };
+    /// <summary>Waffe in der Hand (Waffen-Rolle W1): mit Spielfigur die Waffe im aktiven Gürtelplatz, sonst wie bisher
+    /// die beste mitgeführte Nahkampfwaffe; null = Fäuste.</summary>
+    public static string WeaponOf(Inventory inv) => inv.HeldItem != null ? inv.HeldItem()
+        : inv.Count("machete") > 0 ? "machete" : inv.Count("rohr") > 0 ? "rohr" : inv.Count("keule") > 0 ? "keule" : null;
+    /// <summary>Grundschaden aus data/waffen.json (Waffen-Rolle W1).</summary>
+    public static float BaseDamage(string w) => Weapons.WeaponDefs.Get(w ?? "faust").Schaden;
     public static float Damage(Inventory inv) { var w = WeaponOf(inv); return BaseDamage(w) * (w == null ? 1f : inv.Effect(w)); }
 
     /// <summary>Wartung an der Werkbank (UL-Werkstatt): Zustand wieder voll. Kosten: Holz für die Keule, sonst Schrott.</summary>

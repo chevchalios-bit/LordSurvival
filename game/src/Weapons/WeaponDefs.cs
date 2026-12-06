@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using Godot;
+
+namespace LordSurvival.Weapons;
+
+/// <summary>Eine Waffe aus data/waffen.json (Waffen-Plan W1). Werte sind Startwerte für die Balance.</summary>
+public sealed class WeaponDef
+{
+    public string Id = "", Name = "", Klasse = "faust", Wunde = "Blunt", Modell = "", Schwung = "quer";
+    public int Haende;
+    public float Schaden = 14, Ausdauer = 6, Dauer = 0.5f, Reichweite = 2f, Wucht = 0.3f;
+    /// <summary>Haltelage im Kamera-Raum (Griffpunkt rechte Hand).</summary>
+    public Vector3 HaltPos = new(0.2f, -0.25f, -0.36f), HaltRot;
+}
+
+/// <summary>Lädt und hält alle Waffenwerte. Der Code liest nur Werte, keine Waffe ist fest verdrahtet (Kap. 10).</summary>
+public static class WeaponDefs
+{
+    public const string Path = "res://data/waffen.json";
+    private static Dictionary<string, WeaponDef> _all;
+
+    public static IReadOnlyDictionary<string, WeaponDef> All { get { if (_all == null) Load(); return _all; } }
+
+    public static WeaponDef Get(string id) => id != null && All.TryGetValue(id, out var d) ? d : All["faust"];
+    public static bool Has(string id) => id != null && All.ContainsKey(id);
+
+    public static void Load(string json = null)
+    {
+        json ??= FileAccess.GetFileAsString(Path);
+        var res = new Dictionary<string, WeaponDef>();
+        using var doc = JsonDocument.Parse(json);
+        foreach (var p in doc.RootElement.GetProperty("waffen").EnumerateObject())
+        {
+            var e = p.Value; var d = new WeaponDef { Id = p.Name };
+            d.Name = Str(e, "name", p.Name); d.Klasse = Str(e, "klasse", d.Klasse); d.Wunde = Str(e, "wunde", d.Wunde);
+            d.Modell = Str(e, "modell", ""); d.Schwung = Str(e, "schwung", d.Schwung);
+            d.Haende = (int)Num(e, "haende", 1); d.Schaden = Num(e, "schaden", d.Schaden); d.Ausdauer = Num(e, "ausdauer", d.Ausdauer);
+            d.Dauer = Num(e, "dauer", d.Dauer); d.Reichweite = Num(e, "reichweite", d.Reichweite); d.Wucht = Num(e, "wucht", d.Wucht);
+            if (e.TryGetProperty("halt", out var h))
+            {
+                d.HaltPos = Vec(h, "pos", d.HaltPos);
+                d.HaltRot = Vec(h, "rot", Vector3.Zero);
+            }
+            res[p.Name] = d;
+        }
+        if (!res.ContainsKey("faust")) res["faust"] = new WeaponDef { Id = "faust", Name = "Fäuste" };
+        _all = res;
+    }
+
+    private static string Str(JsonElement e, string k, string def) => e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : def;
+    private static float Num(JsonElement e, string k, float def) => e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Number ? v.GetSingle() : def;
+    private static Vector3 Vec(JsonElement e, string k, Vector3 def)
+    {
+        if (!e.TryGetProperty(k, out var v) || v.ValueKind != JsonValueKind.Array || v.GetArrayLength() < 3) return def;
+        return new Vector3(v[0].GetSingle(), v[1].GetSingle(), v[2].GetSingle());
+    }
+}
