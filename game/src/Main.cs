@@ -2189,7 +2189,7 @@ public partial class Main : Node3D
     {
         // Bauteil- und Objektnummern gelten nur für dieselbe Generatorversion
         if (d.Generator != _w.Cfg.Generator) { GD.PushWarning($"Weltänderungen aus {d.Generator} verworfen"); return; }
-        foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, h);
+        foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, _w.PadAt(k) is float pad ? MathF.Min(h, pad) : h);   // alte Stände: nie über den Abtrag unter Häusern
         foreach (var c in d.DugHoles) _w.SetDugHole(c);
         _terrain.SetFelled(d.FelledTrees ?? new List<long>());
         var touched = new HashSet<Structure>();

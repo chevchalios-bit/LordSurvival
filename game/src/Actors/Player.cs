@@ -487,6 +487,19 @@ public partial class Player : CharacterBody3D
     public int ActiveSlot;
     /// <summary>Ausgerüstete Waffe (Rucksack „Ausrüsten“); gilt, solange der aktive Gürtelplatz keine Waffe ist.</summary>
     public string Equipped;
+    /// <summary>Rechtsklick „Ausrüsten“ (Master v18 12a): Waffe in die Hand (in den Gürtel, Platz aktiv); null = Hand leeren.</summary>
+    public void Equip(string id)
+    {
+        var q = Quick;
+        int NonWeapon() => Array.FindIndex(q, x => !Craft.IsWeapon(x));
+        bool ActiveIsWeapon() => ActiveSlot >= 0 && ActiveSlot < q.Length && Craft.IsWeapon(q[ActiveSlot]);
+        if (id == null) { Equipped = null; if (ActiveIsWeapon()) { int f = NonWeapon(); if (f >= 0) ActiveSlot = f; } return; }
+        Equipped = id;
+        int k = Array.IndexOf(q, id);
+        if (k < 0) { k = Array.IndexOf(q, null); if (k >= 0) q[k] = id; }
+        if (k >= 0) ActiveSlot = k;
+        else if (ActiveIsWeapon()) { int f = NonWeapon(); if (f >= 0) ActiveSlot = f; }
+    }
     /// <summary>Waffe in der Hand: Waffe auf dem aktiven Gürtelplatz, sonst die ausgerüstete.</summary>
     public string Held { get { var q = ActiveSlot >= 0 && ActiveSlot < Quick.Length ? Quick[ActiveSlot] : null; return Craft.IsWeapon(q) && Inv.Count(q) > 0 ? q : Equipped; } }
     private readonly HashSet<string> _hadWeapon = new();

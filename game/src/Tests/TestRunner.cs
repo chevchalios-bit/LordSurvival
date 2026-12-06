@@ -73,6 +73,7 @@ public static class TestRunner
         Run(BlockLimitTest);
         Run(FractureMeshTest);
         Run(TerrainInHousesTest);
+        Run(EquipTest);
         Run(DamageStageTest);
         Run(InfectionTest);
         Run(MigrationTest);
@@ -126,6 +127,7 @@ public static class TestRunner
                     && a.Settlements.Zip(b.Settlements).All(p => p.First.Pos == p.Second.Pos && p.First.Name == p.Second.Name && p.First.Buildings.Count == p.Second.Buildings.Count);
         Check("Gleicher Seed ergibt gleiche Welt", same, $"Höhen-Hash {a.HeightHash():X16}, {a.Settlements.Count} Orte, Erzeugung {ms} ms");
         Check("Anderer Seed ergibt andere Welt", a.HeightHash() != c.HeightHash(), $"{c.HeightHash():X16}");
+        Check("Gleicher Seed ergibt gleiches fertiges Gelände (mit Abtrag unter Häusern)", a.FinalHeightHash() == b.FinalHeightHash() && a.FinalHeightHash() != c.FinalHeightHash(), $"{a.FinalHeightHash():X16}");
         // Straße über mehrere Chunkgrenzen: Höhen am Rand stetig
         var road = a.Roads.Where(r => r.Spans.Count == 0).OrderByDescending(r => r.Points.Count).First();   // ohne Brücken (darunter ist kein Gelände)
         float maxJump = 0;
@@ -1090,6 +1092,29 @@ public static class TestRunner
         for (int k = 0; k < 9; k++) { var r = st.Damage(id, 10f); if (r.NewStage > 0) stages++; }
         if (stages != 4) problems.Add($"Stufenwechsel gemeldet {stages} statt 4");
         Check("Zerstörungsstufen je Block: 75/50/25/10 %, Farbe und Alpha je Stufe, Wechsel gemeldet", problems.Count == 0, problems.Count == 0 ? "5 Zustände, 4 Wechsel" : string.Join("; ", problems));
+    }
+
+    private static void EquipTest()
+    {
+        // Code-QS 0.41: Ausrüsten → speichern → laden ergibt dieselbe Waffe; abgelegt → beste mitgeführte Waffe
+        var pl = new Player(); pl.Message = _ => { };
+        pl.Inv.Add("keule", 1); pl.Inv.Add("rohr", 1); pl.Inv.Add("verband", 2);
+        pl.Quick[0] = "verband";
+        pl.Equip("keule");
+        bool inHand = pl.Held == "keule" && Array.IndexOf(pl.Quick, "keule") >= 0;
+        var d = new LordSurvival.Save.SaveData { Quick = pl.Quick.ToArray(), Equipped = pl.Equipped };
+        var opts = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+        var d2 = System.Text.Json.JsonSerializer.Deserialize<LordSurvival.Save.SaveData>(System.Text.Json.JsonSerializer.Serialize(d, opts), opts);
+        var pl2 = new Player(); pl2.Message = _ => { };
+        pl2.Inv.Add("keule", 1); pl2.Inv.Add("rohr", 1);
+        pl2.Quick = d2.Quick; pl2.Equipped = d2.Equipped; pl2.ActiveSlot = pl.ActiveSlot;
+        bool loaded = pl2.Held == "keule" && Craft.WeaponOf(pl2.Inv, pl2.Held) == "keule";
+        pl2.Inv.Take("keule", 1);
+        string fallback = Craft.WeaponOf(pl2.Inv, pl2.Held);
+        pl2.Equip(null);
+        bool emptied = pl2.Equipped == null && !Craft.IsWeapon(pl2.Quick[pl2.ActiveSlot]);
+        Check("Ausrüsten: Waffe in der Hand, gespeichert, nach Ablegen beste mitgeführte", inHand && loaded && fallback == Craft.WeaponOf(pl2.Inv) && fallback != "keule" && emptied,
+            $"Hand {pl.Held}, geladen {pl2.Held}, nach Ablegen {fallback}, leer {emptied}");
     }
 
     private static void TerrainInHousesTest()
