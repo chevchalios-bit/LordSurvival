@@ -44,7 +44,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 
 ## A. Jede Vorschau (Lord 17:57)
 
-- [ ] **DURCHSICHT/LÖCHER (Lord 6.12. 19:33, Pflicht bei JEDEM Modell und Bild):** Bild gezielt absuchen, ob dort Himmel, Boden oder Hintergrund durchscheint, wo Körper, Kleidung, Wand oder Teil sein müsste. Besonders prüfen: Ärmel- und Hosenöffnungen, Stümpfe, Schnittkanten, Kragen, Fugen, Blockränder, Fenster und Türen. Pflichtbilder: Gegenlicht, Rückseite und schräg von unten in die Öffnungen. Jede Durchsicht ist P1.
+- [ ] **DURCHSICHT/LÖCHER (Lord 6.12. 19:33, Pflicht bei JEDEM Modell und Bild):** Bild gezielt absuchen, ob dort Himmel, Boden oder Hintergrund durchscheint, wo Körper, Kleidung, Wand oder Teil sein müsste. Besonders prüfen: Ärmel- und Hosenöffnungen, Stümpfe, Schnittkanten, Kragen, Fugen, Blockränder, Fenster und Türen. Pflichtbilder: Gegenlicht, Rückseite und schräg von unten in die Öffnungen. Die TA-Vorschau-Szene (6479f17, docs/VORSCHAU.md) rendert dafür „gegenlicht“ und „seite“ automatisch. Fehlen diese Bilder, ist das P1, jede Durchsicht ebenfalls P1.
 - [ ] **Kein Bild an Lord vor der Endfreigabe der Ober-QS.** Auch keine „Zwischenstände“ und keine „zur Info“-Bilder. Lord bekommt Bilder nur über die Ober-QS.
 - [ ] Entstanden im **Spiel** (Godot) mit Spiel-Shadern, Spiel-Licht und Spielkamera bzw. der Vorschau-Szene des TA. Kein Blender-, Studio- oder Fremd-Render, keine reine Farbtextur.
 - [ ] 1600×900 oder größer.
