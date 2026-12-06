@@ -41,7 +41,7 @@ public partial class UiPreview
     /// <summary>Formenmenü: je Material „Alle“ und je Kategorie ein Bild (Bau-QS 6.12.).</summary>
     private IEnumerable<(string name, Func<Control> make)> FormShots()
     {
-        GD.Print($"Formenmenü: {Blocks.Count} Formen, nicht eindeutige Feldbeschriftungen je Kategorie: {ShapeMenu.AmbiguousLabels()}");
+        GD.Print($"Formenmenü: {Blocks.Count} Formen, nicht eindeutige Feldbeschriftungen je Kategorie: {ShapeMenu.AmbiguousLabels()}, Notnummern V1..: {ShapeMenu.FallbackLabels()}");
         foreach (var m in Enum.GetValues<BMat>())
         {
             var mm = m;

@@ -364,17 +364,32 @@ public partial class ShapeMenu : UiWindow
                 var parts = SizeText.Split('\t');
                 if (parts.Length > 1)   // Unterscheidung gleich großer Formen unten im Fach (Bau-QS 6.12.)
                 {
-                    var bt = new Vector2(5, Size.Y - 7);
-                    DrawStringOutline(f, bt, parts[1], HorizontalAlignment.Left, Size.X - 10, 11, 3, new Color(0, 0, 0, 0.85f));
-                    DrawString(f, bt, parts[1], HorizontalAlignment.Left, Size.X - 10, 11, UiStyle.Accent);
+                    // ganz ausgeschrieben, Schrift wird bei langen Texten kleiner statt abgeschnitten (Bild-QS 6.12.)
+                    var rows = parts[1].Split(", ");
+                    if (rows.Length > 3) rows = new[] { rows[0], rows[1], string.Join(", ", rows.Skip(2)) };
+                    if (rows.Length < 3)   // zu lange Zeile an der mittleren Lücke umbrechen statt winzig schreiben
+                        rows = rows.SelectMany(r =>
+                        {
+                            if (f.GetStringSize(r, HorizontalAlignment.Left, -1, 11).X <= Size.X - 8 || !r.Contains(' ')) return new[] { r };
+                            int mid = r.Length / 2, sp = Enumerable.Range(0, r.Length).Where(k => r[k] == ' ').OrderBy(k => Math.Abs(k - mid)).First();
+                            return new[] { r[..sp], r[(sp + 1)..] };
+                        }).Take(3).ToArray();
+                    for (int r = 0; r < rows.Length; r++)
+                    {
+                        int fs = 12;
+                        while (fs > 9 && f.GetStringSize(rows[r], HorizontalAlignment.Left, -1, fs).X > Size.X - 8) fs--;
+                        var bt = new Vector2(4, Size.Y - 6 - (rows.Length - 1 - r) * 11);
+                        DrawStringOutline(f, bt, rows[r], HorizontalAlignment.Left, Size.X - 8, fs, 3, new Color(0, 0, 0, 0.85f));
+                        DrawString(f, bt, rows[r], HorizontalAlignment.Left, Size.X - 8, fs, new Color("d8d2c4"));
+                    }
                 }
                 var lines = parts[0].Split('\n');
                 for (int i = 0; i < lines.Length; i++)
                 {
-                    var at = new Vector2(5, 14 + i * 13);
+                    var at = new Vector2(5, 15 + i * 14);
                     var col = i == 0 && lines.Length > 1 ? UiStyle.Gold : UiStyle.Bright;
-                    DrawStringOutline(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 13 : 12, 3, new Color(0, 0, 0, 0.85f));
-                    DrawString(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 13 : 12, col);
+                    DrawStringOutline(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 14 : 13, 3, new Color(0, 0, 0, 0.85f));
+                    DrawString(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 14 : 13, col);
                 }
             }
         }
@@ -394,21 +409,26 @@ public partial class ShapeMenu : UiWindow
     {
         var l = new string[Blocks.Count];
         for (int i = 0; i < l.Length; i++) l[i] = BaseLabel((BShape)i);
-        static string[] Words(string n) => n.Split(new[] { ' ', ',', '(', ')', '/' }, StringSplitOptions.RemoveEmptyEntries);
+        static string[] Words(string n) => n.Split(new[] { ' ', ',', '(', ')' }, StringSplitOptions.RemoveEmptyEntries);
         foreach (var g in Enumerable.Range(0, l.Length).GroupBy(i => Blocks.All[i].Cat + "|" + l[i]).Where(g => g.Count() > 1))
         {
             var ids = g.ToList();
-            var common = ids.Select(i => (IEnumerable<string>)Words(Blocks.Names[i])).Aggregate((a, b) => a.Intersect(b)).ToHashSet();
+            // Block-Designer d942753: eindeutige Namen, Unterscheidung steht hinter „ · “
+            static string Head(string n) { int k = n.IndexOf(" · "); return k < 0 ? n : n[..k]; }
+            static string Tail(string n) { int k = n.IndexOf(" · "); return k < 0 ? "" : n[(k + 3)..]; }
+            var common = ids.Select(i => (IEnumerable<string>)Words(Head(Blocks.Names[i]))).Aggregate((a, b) => a.Intersect(b)).ToHashSet();
             var extra = ids.ToDictionary(i => i, i =>
             {
-                var w = string.Join(" ", Words(Blocks.Names[i]).Where(x => !common.Contains(x)));
-                return w.Length > 14 ? w[..13] + "." : w;
+                var w = string.Join(" ", Words(Head(Blocks.Names[i])).Where(x => !common.Contains(x)));
+                var t = Tail(Blocks.Names[i]);
+                return t == "" ? w : w == "" ? t : w + ", " + t;
             });
             int n = 0;
             foreach (var i in ids)
             {
                 var e = extra[i];
-                if (e == "" || ids.Count(j => extra[j] == e) > 1) e = (e == "" ? "" : e + " ") + "V" + (++n);
+                if (ids.Count(j => extra[j] == e) > 1) e = (e == "" ? "" : e + " ") + "V" + (++n);
+                if (e == "") continue;
                 l[i] += "\t" + e;
             }
         }
@@ -416,6 +436,7 @@ public partial class ShapeMenu : UiWindow
     }
 
     /// <summary>Anzahl Felder einer Kategorie, deren Beschriftung nicht eindeutig ist (Prüfwert für die Vorschau).</summary>
+    public static int FallbackLabels() { if (_labels == null) BuildLabels(); return _labels.Count(x => System.Text.RegularExpressions.Regex.IsMatch(x, @"\tV\d+$| V\d+$")); }
     public static int AmbiguousLabels() { if (_labels == null) BuildLabels(); return Enumerable.Range(0, Blocks.Count).GroupBy(i => Blocks.All[i].Cat + "|" + _labels[i]).Count(g => g.Count() > 1); }
 
     private static string BaseLabel(BShape s)
