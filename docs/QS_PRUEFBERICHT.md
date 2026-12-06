@@ -59,3 +59,11 @@ Biome mit eigenen Ressourcen und Gefahren (01, Z. 61), Karte mit Kartennebel, Ko
 ## Nachprüfung M2-0.27.1-cp (`4c762de`, 06.12.2026)
 
 Im Code bestätigt erledigt: **A11** (Stein/Lehm von Hand und mit Schaufel, Werkbank-Bausatz ohne Rohr, Test „Fortschritt“), **B1** (v17 in `docs/`), **B2** (Übergabe aktuell), **B3** (Board-Spalte „Abnahme durch“), **B4** (Kennung `-cp`), **B5** (Meilensteine), **B6** (Profil UL gespeichert, Speicherformat 2 mit Migration). Offen: **A7** (Zustand/Qualität/Verschleiß), **A8–A10**. Vor dem Blutmond Kap. 10, Z. 471 beachten.
+
+## Nachprüfung M2-0.28.0-cp (`905e84f`, 06.12.2026)
+
+Im Code bestätigt erledigt: **A7** (Einzelstücke mit Qualität 1–6, Zustand, Verschleiß, Wartung), **A8** (Stufe nur nach 09a), **A9** (Wächter ab Stufe 1), **A10** (Schlafsack als Wiedereinstieg). Damit sind A1–A11 und B1–B6 umgesetzt.
+
+| Nr | Prio | Kapitel / Zeile | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-A12 | P1 | 06 Gegenstände, Z. 329 („Typ, Instanz, … Qualität, Zustand … erhalten“); 02 Tod, Z. 161 | Vom Bau-Thread selbst gemeldet: Der Rucksack an der Todesstelle speichert nur Mengen, Werkzeuge kommen mit Standardqualität „einfach“ zurück. Qualität und Zustand gehen beim Tod verloren | Einzelstücke (Qualität, Zustand) im Rucksack mitspeichern; Test Tod → Aufnehmen → gleiche Stücke |
