@@ -48,7 +48,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Spieler Kapsel stehend | 1,80 m, Radius 0,32 | 1,80 / 0,32 (Player.cs:14) | ok |
 | Augenhöhe stehend | 1,62 bis 1,68 m | 1,66 (Player.cs:62) | ok |
 | Spieler geduckt | **≤ 0,95 m**, passt durch 1-Block-Spalt | 1,15 m (Player.cs:14) | **P1 M-01** |
-| Spielermodell | 1,75 bis 1,82 m | 1,77 (assets/spieler/spieler.glb) | ok |
+| Spielermodell | 1,75 bis 1,82 m (Kapsel 1,80 enthält Kopffreiheit) | 1,765 bis 1,77 (assets/spieler/spieler.glb) | ok, Armproportion siehe 3.5 |
 | Händler | 1,65 bis 1,85 m | 1,72 bis 1,73 | ok |
 | Zombie aufrecht | 0,90 bis 1,20 × Spieler = **1,62 bis 2,16 m**, Standard 1,70 bis 1,90 | Männer 1,69 bis 1,82, Frauen **1,45 bis 1,59** (assets/zombies) | **P2 M-02** Frauen zu klein |
 | Zombie gebeugte Ruhehaltung | ≥ 0,80 × aufrecht | 1,38 bis 1,67, Mindestwert 1,40 (ZombieVat.cs:21) | ok |
@@ -113,7 +113,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 |---|---|---|---|
 | Waffen-Grundmodell | 1 : 1 zur echten Waffe, ±5 % | 30 Waffen gemessen (Branch 9bleiu, ohne Anbauteile): Glock 21 0,21, Glock 17 0,20, M1911 0,22, MP9 0,40, MP5 0,62, P90 0,50, MG42 1,22, SVD 1,23, Kar98k 1,11, Mosin 1,31 m | ok |
 | Anbauteile | 1 : 1, sitzen am Waffenpunkt | nur einzeln prüfbar | Bild je Teil (Bild-QS) |
-| Ego-Arme | gleiche Länge wie Spielermodell (Schulter–Handgelenk 0,55 bis 0,62 m, Hand 0,18 bis 0,20 m) | – | bei Abgabe messen |
+| Arme Spielerfigur (Ich- und Außenansicht gleich) | Gelenkmitte Schulter–Handgelenk 0,54 bis 0,60 m (Oberarm 0,29 bis 0,33, Unterarm 0,24 bis 0,27), Hand 0,18 bis 0,20 m; Ego-Arme nie allein strecken | Oberarm **0,252**, Unterarm 0,262, gesamt 0,514 (spieler.glb, Knochen upperarm–lowerarm–hand) | **P1 M-13** |
 | Abstand Auge–Griff | Pistole 0,40 bis 0,55 m, Gewehr im Anschlag 0,25 bis 0,35 m bis Wange | – | bei Abgabe messen |
 | Sichtfeld | 80° Standard (70 bis 100° wählbar); Waffen-Sichtfeld darf getrennt sein, Waffe darf nicht verkleinert werden | 80° (Player.cs:62) | ok |
 
@@ -140,6 +140,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-10 | P1 | Fab-Schwerlaster 3,64 m breit, Lkw höchstens 2,55 m plus Spiegel. | Asset-Verteiler |
 | M-11 | P2 | Fab-Bushaltestelle 5 mit 6,67 × 4,33 × 4,62 m prüfen. | Asset-Verteiler, Welt |
 | M-12 | P2 | Zombies TF7, TF8, TF10: Hüllquader im GLB nicht messbar (Skin). Größe im Spiel nachweisen. | Asset-Verteiler |
+| M-13 | P1 | Spielerfigur: Oberarm 0,252 m statt 0,29 bis 0,33 (Gelenkmitten), Arm gesamt 0,514 statt ≥ 0,54. Korrektur am Skelett der Spielerfigur für Ich- und Außenansicht gleich (Entscheidung Ober-QS 6.12.), nicht nur Ego-Arme strecken. | Animations-Regie, Asset |
 
 ## 6. Werkzeug
 
