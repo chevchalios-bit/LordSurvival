@@ -69,7 +69,7 @@ public sealed partial class WorldGen
             if (Settlements[si].Type == SettlementType.Village && r.Chance(0.6)) want.Add((PondKind.Loeschteich, 6f, 8.5f, si));
         foreach (var (kind, rMin, rMax, si) in want)
         {
-            for (int tries = 0; tries < 220; tries++)
+            for (int tries = 0; tries < (kind == PondKind.Weiher ? 900 : 300); tries++)
             {
                 Vector2 c;
                 if (si >= 0)
@@ -80,7 +80,7 @@ public sealed partial class WorldGen
                 }
                 else c = new Vector2(r.Range(-Half + 120, Half - 120), r.Range(-Half + 120, Half - 120));
                 float R = r.Range(rMin, rMax), st = r.Range(1.0f, kind == PondKind.Weiher ? 1.7f : 1.35f);
-                float reach = R * st + (si >= 0 ? 6f : 25f);
+                float reach = R * st + (si >= 0 ? 15f : 25f);   // Wasser plus flache Böschung (14 m)
                 if (!SiteFree(c, reach, si >= 0)) continue;
                 if (Slope(c.X, c.Y) > (si >= 0 ? 0.12f : 0.1f)) continue;
                 if (Height(c.X, c.Y) > 130f) continue;
@@ -91,15 +91,18 @@ public sealed partial class WorldGen
                     Depth = kind == PondKind.Loeschteich ? 1.1f : kind == PondKind.Weiher ? r.Range(1.2f, 1.6f) : r.Range(0.8f, 1.2f),
                 };
                 // Wasserspiegel: niedrigster Uferpunkt minus 0,3 m
-                float rim = float.MaxValue;
+                float rim = float.MaxValue, rimMax = float.MinValue;
                 for (int k = 0; k < 48; k++)
                 {
                     float a = k * MathF.Tau / 48f;
                     var dir = new Vector2(MathF.Cos(a), MathF.Sin(a));
                     float e = PondEdge(pond, c.X + dir.X * 100f, c.Y + dir.Y * 100f);
                     var q = c + dir * (e + 1.5f);
-                    rim = MathF.Min(rim, Height(q.X, q.Y));
+                    float hq = Height(q.X, q.Y);
+                    rim = MathF.Min(rim, hq); rimMax = MathF.Max(rimMax, hq);
                 }
+                // Wasser sammelt sich in Mulden: nur fast ebene Ufer (sonst entstünde am Hang eine Abbruchkante)
+                if (rimMax - rim > (si >= 0 ? 1.2f : 2.2f)) continue;
                 pond.Level = rim - 0.3f;
                 Carve(pond);
                 Ponds.Add(pond);
@@ -129,7 +132,7 @@ public sealed partial class WorldGen
 
     private void Carve(Pond p)
     {
-        float maxR = p.R * MathF.Max(p.Stretch, 1f) * 1.25f + 7f;
+        float maxR = p.R * MathF.Max(p.Stretch, 1f) * 1.25f + 15f;
         int i0 = (int)((p.Center.X - maxR + Half) / Cell), i1 = (int)((p.Center.X + maxR + Half) / Cell) + 1;
         int j0 = (int)((p.Center.Y - maxR + Half) / Cell), j1 = (int)((p.Center.Y + maxR + Half) / Cell) + 1;
         for (int j = Math.Max(0, j0); j <= Math.Min(N - 1, j1); j++)
@@ -146,13 +149,17 @@ public sealed partial class WorldGen
                     _h[k] = MathF.Min(_h[k], bottom);
                     _dirt[k] = 255;
                 }
-                else if (d < e + 6f)
+                else if (d < e + 14f)
                 {
-                    // Uferböschung sanft zum Wasser, schlammiger Saum
-                    float u = (d - e) / 6f;
-                    float bank = p.Level + 0.05f + u * u * 1.2f;
-                    if (_h[k] > bank && u < 0.5f) _h[k] = Mathf.Lerp(bank, _h[k], u * 2f);
-                    _dirt[k] = (byte)Math.Max(_dirt[k], (int)(255 * (1f - u) * 0.75f));
+                    // Uferböschung flach (höchstens etwa 1:4) zum Wasser, schlammiger Saum in den ersten 6 m
+                    float w0 = d - e;
+                    float bank = p.Level + 0.05f + w0 * 0.25f;
+                    if (_h[k] > bank)
+                    {
+                        float blend = Math.Clamp((w0 - 8f) / 6f, 0f, 1f);   // ab 8 m sanft ins ursprüngliche Gelände
+                        _h[k] = Mathf.Lerp(bank, _h[k], blend * blend);
+                    }
+                    if (w0 < 6f) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(255 * (1f - w0 / 6f) * 0.75f));
                 }
             }
     }

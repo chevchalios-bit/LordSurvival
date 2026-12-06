@@ -243,6 +243,8 @@ public partial class Hud : CanvasLayer
             if (tr.Length > 0) sb.Append(" · ").Append(tr);
             sb.Append(" (").Append(e.Source).Append(")\n");
         }
+        if (p.Swimming) sb.Append("Schwimmen · Ducken taucht, Springen steigt auf\n");
+        if (p.Breath < Player.BreathMax - 0.05f) sb.Append($"Atemluft {p.Breath:0} s" + (p.Breath <= 0 ? " – ERSTICKEN" : "") + "\n");
         _effects.Text = sb.ToString();
         var inv = p.Inv;
         _quick.Text = $"1 Konserve ×{inv.Count("konserve")}   2 Wasser ×{inv.Count("wasser")}   3 Verband ×{inv.Count("verband")}   4 Schiene ×{inv.Count("schiene")}\n" +

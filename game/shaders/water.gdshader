@@ -1,9 +1,9 @@
 shader_type spatial;
 // Stehendes Wasser (M6-05): Wellen aus überlagerten Sinuszügen, Regenringe, Farbe nach Tiefe (UV.x = Abstand zum Ufer 0..1).
-render_mode blend_mix, cull_back, depth_draw_opaque, specular_schlick_ggx;
+render_mode blend_mix, cull_disabled, depth_draw_opaque, specular_schlick_ggx;
 uniform vec3 shallow_color = vec3(0.16, 0.15, 0.10);
 uniform vec3 deep_color = vec3(0.025, 0.05, 0.05);
-uniform float depth = 1.2;
+instance uniform float depth = 1.2;
 uniform float rain : hint_range(0.0, 1.0) = 0.0;
 uniform float wind = 1.0;
 varying vec3 wp;
@@ -18,10 +18,10 @@ void fragment() {
 	vec2 g = vec2(0.0);
 	// Wind: vier Wellenzüge
 	vec2 d1 = normalize(vec2(0.8, 0.6)), d2 = normalize(vec2(-0.3, 0.95)), d3 = normalize(vec2(0.95, -0.25)), d4 = normalize(vec2(-0.7, -0.7));
-	g += d1 * cos(dot(d1, p) * 1.9 + t * 1.3) * 0.05;
-	g += d2 * cos(dot(d2, p) * 3.1 + t * 1.9) * 0.03;
-	g += d3 * cos(dot(d3, p) * 5.3 + t * 2.6) * 0.02;
-	g += d4 * cos(dot(d4, p) * 8.7 + t * 3.4) * 0.012;
+	g += d1 * cos(dot(d1, p) * 1.9 + t * 1.3) * 0.018;
+	g += d2 * cos(dot(d2, p) * 3.7 + t * 1.9) * 0.022;
+	g += d3 * cos(dot(d3, p) * 6.3 + t * 2.6) * 0.018;
+	g += d4 * cos(dot(d4, p) * 11.3 + t * 3.4) * 0.014;
 	g *= wind;
 	// Regenringe in Zellen von 0,6 m
 	if (rain > 0.01) {

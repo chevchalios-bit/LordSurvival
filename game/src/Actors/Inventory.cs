@@ -22,6 +22,8 @@ public sealed class Inventory
         ["konserve"] = new("konserve", "Konserve", 0.45f, "Hunger +35"),
         ["wasser"] = new("wasser", "Wasserflasche", 0.6f, "Durst +40"),
         ["brunnenwasser"] = new("brunnenwasser", "Brunnenwasser", 0.6f, "Durst +30, Ruhrgefahr"),
+        ["teichwasser"] = new("teichwasser", "Teichwasser", 0.6f, "Durst +25, hohe Ruhrgefahr, abkochen"),
+        ["leere_flasche"] = new("leere_flasche", "Leere Flasche", 0.15f, "an Teich oder Weiher füllen"),
         ["verband"] = new("verband", "Verband", 0.1f, "stoppt Blutung, +8 Gesundheit"),
         ["schiene"] = new("schiene", "Schiene", 0.4f, "behandelt Bruch und Verstauchung"),
         ["stoff"] = new("stoff", "Stoff", 0.2f, "Werkstoff"),
@@ -171,7 +173,7 @@ public sealed class Inventory
         var res = new Dictionary<string, int>();
         (string id, float w, int min, int max)[] entries = table switch
         {
-            "haus" => new[] { ("schatzkarte", 2f, 1, 1), ("marken", 8f, 2, 8), ("konserve", 25f, 1, 2), ("wasser", 22f, 1, 2), ("verband", 10f, 1, 2), ("stoff", 20f, 1, 3), ("schrott", 15f, 1, 2), ("holz", 10f, 1, 3), ("schiene", 3f, 1, 1) },
+            "haus" => new[] { ("leere_flasche", 10f, 1, 2), ("schatzkarte", 2f, 1, 1), ("marken", 8f, 2, 8), ("konserve", 25f, 1, 2), ("wasser", 22f, 1, 2), ("verband", 10f, 1, 2), ("stoff", 20f, 1, 3), ("schrott", 15f, 1, 2), ("holz", 10f, 1, 3), ("schiene", 3f, 1, 1) },
             "scheune" => new[] { ("holz", 35f, 2, 5), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 10f, 1, 1), ("wasser", 8f, 1, 1), ("schaufel", 5f, 1, 1), ("spitzhacke", 3f, 1, 1), ("stein", 12f, 1, 4) },
             "laden" => new[] { ("marken", 15f, 4, 15), ("konserve", 40f, 1, 4), ("wasser", 35f, 1, 3), ("verband", 10f, 1, 2) },
             "bunker_vorrat" => new[] { ("konserve", 40f, 2, 5), ("wasser", 40f, 2, 4), ("verband", 10f, 1, 3), ("schaufel", 4f, 1, 1) },
@@ -183,7 +185,7 @@ public sealed class Inventory
             "bunker_archiv" => new[] { ("forschungsakte", 25f, 1, 2), ("stoff", 20f, 1, 3), ("sicherung", 10f, 1, 1), ("schrott", 10f, 1, 2) },
             "bunker_geheim" => new[] { ("schatzkarte", 12f, 1, 1), ("marken", 20f, 20, 60), ("forschungsakte", 45f, 1, 3), ("antibiotika", 30f, 2, 4), ("vorschlaghammer", 10f, 1, 1), ("laborbesteck", 20f, 1, 2), ("konserve", 20f, 2, 5) },
             "bunker_sicherung" => new[] { ("schrott", 30f, 1, 2), ("stoff", 20f, 1, 2) },
-            "kueche" => new[] { ("kochtopf", 6f, 1, 1), ("konserve", 40f, 1, 3), ("wasser", 30f, 1, 3), ("stoff", 10f, 1, 1), ("schrott", 8f, 1, 1) },
+            "kueche" => new[] { ("leere_flasche", 15f, 1, 3), ("kochtopf", 6f, 1, 1), ("konserve", 40f, 1, 3), ("wasser", 30f, 1, 3), ("stoff", 10f, 1, 1), ("schrott", 8f, 1, 1) },
             "schlafzimmer" => new[] { ("schatzkarte", 3f, 1, 1), ("marken", 10f, 2, 10), ("stoff", 35f, 1, 3), ("verband", 20f, 1, 2), ("schiene", 6f, 1, 1), ("antibiotika", 4f, 1, 1), ("wasser", 10f, 1, 1) },
             "lager" => new[] { ("stein", 10f, 1, 3), ("holz", 25f, 1, 4), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 12f, 1, 2), ("wasser", 10f, 1, 2), ("schaufel", 3f, 1, 1) },
             "werkstatt" => new[] { ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1), ("spitzhacke", 5f, 1, 1), ("vorschlaghammer", 5f, 1, 1), ("schaufel", 6f, 1, 1) },
