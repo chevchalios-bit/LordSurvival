@@ -61,6 +61,16 @@ public partial class EnvController : Node3D
             FogHeight = 0f, FogHeightDensity = 0f, FogSunScatter = 0.12f,
             AdjustmentEnabled = true, AdjustmentSaturation = 0.92f, AdjustmentContrast = 1.04f,
         };
+        // Fahrplan Licht/GI: Schalter für die PC-Messung (Lord 6.12. 18:52: PC-Tests frei). Standard aus, bis Kosten auf der
+        // RTX 4080 belegt sind (Budget GI/AO/SSR 0,7 ms, docs/OPTIK_BUDGET.md). LS_SDFGI=1 echtes Mehrfachlicht (Hänge, Innenräume),
+        // LS_AGX=1 AgX statt ACES (natürlichere Sättigung in Lichtern, Post-Stufe).
+        if (OS.GetEnvironment("LS_SDFGI") == "1")
+        {
+            Env.SdfgiEnabled = true;
+            Env.SdfgiCascades = 4; Env.SdfgiMinCellSize = 0.2f; Env.SdfgiUseOcclusion = true; Env.SdfgiReadSkyLight = true;
+            Env.SdfgiEnergy = 1f; Env.SdfgiBounceFeedback = 0.5f;
+        }
+        if (OS.GetEnvironment("LS_AGX") == "1") Env.TonemapMode = Godot.Environment.ToneMapper.Agx;
         WorldEnv = new WorldEnvironment { Environment = Env };
         AddChild(WorldEnv);
 
