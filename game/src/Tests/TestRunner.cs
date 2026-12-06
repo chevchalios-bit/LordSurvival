@@ -2524,7 +2524,18 @@ public static class TestRunner
         if (!snapped) problems.Add($"Einrasten ({st.X:0.00}, {st.Z:0.00}, {note})");
         if (!farFree) problems.Add("Einrasten ohne Öffnung");
         if (plan.Count != 4 || plan[0].shape != BShape.Kaminoeffnung || plan.Skip(1).Any(p => p.shape != BShape.Schornstein)) problems.Add("Bauplan");
-        Check("Kamine (M2-29): Station wie Lagerfeuer, Kaminöffnung und Schornstein als Formblöcke, Einrasten, Rauchabzug, Wärme", problems.Count == 0,
+        // Kollision nach Form (Bau-QS): fertiger Kamin = je tragendes Sichtteil genau eine gleich große Form, Feuerraum frei; Einsatz = Hülle des Rosts
+        var croot = new Node3D(); var ciw = new InteractWorld();
+        var cit = Fireplace.Build(croot, ciw, new StationState { Kind = StationKind.Kamin }, null);
+        var cboxes = cit.Body.GetChildren().OfType<CollisionShape3D>().Select(c => (c: c.Position + cit.Body.Position, s: ((BoxShape3D)c.Shape).Size)).ToList();
+        var solid = Fireplace.PrefabParts.Where(pt => pt.Collide).ToList();
+        static float Dev(Vector3 v) { var q = v.Abs(); return MathF.Max(q.X, MathF.Max(q.Y, q.Z)); }
+        int matched = solid.Count(pt => cboxes.Any(b => Dev(b.c - pt.Center) <= 0.02f && Dev(b.s - pt.Size) <= 0.02f));
+        bool fireboxFree = !cboxes.Any(b => { var lo = b.c - b.s / 2; var hi = b.c + b.s / 2; var q = new Vector3(0, 0.6f, 0.1f); return q.X > lo.X && q.X < hi.X && q.Y > lo.Y && q.Y < hi.Y && q.Z > lo.Z && q.Z < hi.Z; });
+        bool noHull = !cboxes.Any(b => b.s.X >= 1.49f && b.s.Y >= 1.0f && b.s.Z >= 0.69f);
+        if (matched != solid.Count || cboxes.Count != solid.Count + 1 || !fireboxFree || !noHull) problems.Add($"Kollision fertiger Kamin: {matched}/{solid.Count} Teile, {cboxes.Count} Formen, Feuerraum frei {fireboxFree}");
+        croot.Free();
+        Check("Kamine (M2-29): Station wie Lagerfeuer, Kaminöffnung und Schornstein als Formblöcke, Einrasten, Rauchabzug, Wärme, Kollision nach Form", problems.Count == 0,
             problems.Count == 0 ? $"Kochen und Brennstoff wie Lagerfeuer; Schornstein {d1.height} m zieht, mit Deckel nicht; Bausatz rastet ein ({note})" : string.Join("; ", problems.Take(6)));
     }
 }

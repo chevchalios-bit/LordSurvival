@@ -106,7 +106,36 @@ public static class Fireplace
 
     // ------------------------------------------------------------------ Modell
 
-    private static StandardMaterial3D _soot, _iron, _ember;
+    /// <summary>Ein Teil des fertigen Kamins (lokal, vorne = +z). Mat: z Ziegel, h Holz, r Ruß, a Asche. Collide = trägt Kollision (genau das Sichtteil).</summary>
+    public readonly record struct Part(Vector3 Center, Vector3 Size, char Mat, bool Collide, string Name);
+
+    /// <summary>Fertiger Kamin: jedes tragende Sichtteil hat genau eine gleich große Kollisionsform (keine Würfelhülle, Feuerraum offen).</summary>
+    /// <summary>Hülle von Feuerrost und Scheiten (Rost auf Höhe 0): Kollision des Einsatzes.</summary>
+    public static readonly Vector3 GrateCenter = new(0, 0.14f, -0.05f), GrateSize = new(0.5f, 0.28f, 0.37f);
+
+    public static readonly Part[] PrefabParts =
+    {
+        new(new Vector3(0, 0.04f, 0.12f), new Vector3(1.7f, 0.08f, 0.55f), 'z', true, "Herdplatte"),
+        new(new Vector3(-0.6f, 0.55f, -0.05f), new Vector3(0.3f, 1.0f, 0.7f), 'z', true, "Wange links"),
+        new(new Vector3(0.6f, 0.55f, -0.05f), new Vector3(0.3f, 1.0f, 0.7f), 'z', true, "Wange rechts"),
+        new(new Vector3(0, 0.55f, -0.33f), new Vector3(0.9f, 1.0f, 0.14f), 'z', true, "Rückwand"),
+        new(new Vector3(0, 0.95f, -0.05f), new Vector3(0.9f, 0.2f, 0.7f), 'z', true, "Sturz"),
+        new(new Vector3(0, 1.885f, -0.1f), new Vector3(1.5f, 1.45f, 0.5f), 'z', true, "Schornsteinzug"),
+        new(new Vector3(0, 1.13f, 0.0f), new Vector3(1.74f, 0.07f, 0.86f), 'h', true, "Simsbrett"),
+        new(new Vector3(0, 1.075f, 0.0f), new Vector3(1.62f, 0.04f, 0.8f), 'h', true, "Simsleiste"),
+        new(new Vector3(-0.66f, 0.98f, 0.31f), new Vector3(0.12f, 0.16f, 0.12f), 'h', true, "Konsole links"),
+        new(new Vector3(0.66f, 0.98f, 0.31f), new Vector3(0.12f, 0.16f, 0.12f), 'h', true, "Konsole rechts"),
+        // Oberflächen im Feuerraum (1 cm, nur Optik)
+        new(new Vector3(0, 0.55f, -0.255f), new Vector3(0.88f, 0.98f, 0.02f), 'r', false, "Ruß Rückwand"),
+        new(new Vector3(-0.449f, 0.55f, -0.05f), new Vector3(0.01f, 0.98f, 0.66f), 'r', false, "Ruß Wange links"),
+        new(new Vector3(0.449f, 0.55f, -0.05f), new Vector3(0.01f, 0.98f, 0.66f), 'r', false, "Ruß Wange rechts"),
+        new(new Vector3(0, 0.849f, -0.05f), new Vector3(0.88f, 0.01f, 0.66f), 'r', false, "Ruß Sturz"),
+        new(new Vector3(0, 0.1f, -0.05f), new Vector3(0.88f, 0.02f, 0.6f), 'a', false, "Aschebett"),
+    };
+
+
+    private static StandardMaterial3D _iron, _ember, _charred, _glow;
+    private static Material _soot, _sootFloor;
 
     /// <summary>
     /// Modell und Interaktion (Einhängepunkt Main.BuildStation). Vorne = +z lokal (wie die anderen Stationen).
@@ -115,40 +144,77 @@ public static class Fireplace
     /// </summary>
     public static Interactable Build(Node root, InteractWorld iw, StationState st, BaseBuilder b)
     {
-        _soot ??= new StandardMaterial3D { AlbedoColor = new Color(0.07f, 0.065f, 0.06f), Roughness = 1f };
+        _soot ??= Sooted(Art.BlockMaterial(BMat.Ziegel), new Color(0.2f, 0.17f, 0.15f));   // verrußtes Ziegelmauerwerk (Feuerraum)
+        _sootFloor ??= Sooted(Art.BlockMaterial(BMat.Beton), new Color(0.32f, 0.3f, 0.28f)); // Aschebett/Herdboden
         _iron ??= new StandardMaterial3D { AlbedoColor = new Color(0.16f, 0.16f, 0.17f), Metallic = 0.8f, Roughness = 0.6f };
-        _ember ??= new StandardMaterial3D { AlbedoColor = new Color(0.22f, 0.12f, 0.08f), Roughness = 0.9f };
+        _ember ??= new StandardMaterial3D { AlbedoColor = new Color(0.32f, 0.3f, 0.28f), AlbedoTexture = Art.Noise(0.04f, 4, false, 31), Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(2, 2, 2) };   // graue Asche
+        // angekohlte Scheite: Rinde mit Längsrissen, schwarzbraun (Rauschtextur, längs gestreckt)
+        _charred ??= new StandardMaterial3D { AlbedoColor = new Color(0.27f, 0.23f, 0.2f), AlbedoTexture = Art.Noise(0.03f, 5, false, 33), NormalEnabled = true, NormalTexture = Art.Noise(0.03f, 4, true, 34), Roughness = 0.95f, Uv1Triplanar = true, Uv1Scale = new Vector3(3, 3, 3) };
+        // Glutrisse und glühende Kohle: nur bei Feuer sichtbar (Kinder von GlutLicht)
+        if (_glow == null)
+        {
+            // Risse: Rauschen, nur die hellsten Adern deckend (Alpha-Schnitt), damit die Kohle dazwischen schwarz bleibt
+            var cracks = Art.Noise(0.035f, 3, false, 35);
+            cracks.ColorRamp = new Gradient { Offsets = new[] { 0f, 0.58f, 0.64f, 1f }, Colors = new[] { new Color(1, 1, 1, 0), new Color(1, 1, 1, 0), new Color(1, 0.8f, 0.6f, 1), new Color(1, 1, 1, 1) } };
+            _glow = new StandardMaterial3D { AlbedoColor = new Color(0.1f, 0.04f, 0.02f), AlbedoTexture = cracks, Transparency = BaseMaterial3D.TransparencyEnum.AlphaScissor, AlphaScissorThreshold = 0.5f,
+                EmissionEnabled = true, Emission = new Color(1f, 0.3f, 0.05f), EmissionEnergyMultiplier = 0.9f, Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(5, 5, 5) };
+        }
         var pos = new Vector3(st.X, st.Y, st.Z);
         bool insert = b != null && OpeningAt(b.Recs, st) != null;
         Interactable it;
         if (insert)
         {
             // Feuerrost in der selbst gebauten Öffnung (Kollision nur der Rost, die Mauer liefert der Block)
-            it = iw.Create(root, IKind.Station, pos, st.Yaw, new Vector3(0, 0.08f, 0), new Vector3(0.56f, 0.16f, 0.4f), _iron, "Kamin");
+            it = iw.Create(root, IKind.Station, pos, st.Yaw, GrateCenter, GrateSize, _iron, "Kamin");   // Kollision = Hülle von Rost und Scheiten
+            foreach (var mi in it.Body.GetChildren()) if (mi is MeshInstance3D m) m.Visible = false;   // nur Kollision, sichtbar ist der Rost
             AddGrate(it.Pivot, 0f);
+            // Feuerraum innen verrußt (Rückwand, Wangen, Unterseite Sturz): echte Kamine sind innen schwarz
+            var pv = it.Pivot;
+            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.63f, 0.64f, 0.01f), Material = _soot }, Position = new Vector3(0, 0.32f, -0.375f) });
+            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = _soot }, Position = new Vector3(-0.315f, 0.32f, 0.02f) });
+            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = _soot }, Position = new Vector3(0.315f, 0.32f, 0.02f) });
+            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.63f, 0.01f, 0.25f), Material = _soot }, Position = new Vector3(0, 0.64f, 0.29f) });
         }
         else
         {
             var brick = Art.BlockMaterial(BMat.Ziegel);
-            // Grundkörper = Kollision (Feuerraum + Wangen), sichtbar sind die Einzelteile darunter
-            it = iw.Create(root, IKind.Station, pos, st.Yaw, new Vector3(0, 0.55f, -0.05f), new Vector3(1.5f, 1.1f, 0.7f), brick, "Kamin");
-            foreach (var mi in it.Body.GetChildren()) if (mi is MeshInstance3D m) m.Visible = false;
-            it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.95f, 1.5f, 0.5f) }, Position = new Vector3(0, 1.3f, -0.1f) });   // Schornsteinzug
+            // nur Kollision (Teile unten), der Körper selbst bleibt unsichtbar und ohne eigene Hülle
+            it = iw.Create(root, IKind.Station, pos, st.Yaw, Vector3.Zero, new Vector3(0.1f, 0.1f, 0.1f), brick, "Kamin");
+            foreach (var c in it.Body.GetChildren()) { it.Body.RemoveChild(c); c.QueueFree(); }
             var p = it.Pivot;
-            void Box(Vector3 c, Vector3 s, Material m) => p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = s, Material = m }, Position = c });
-            Box(new Vector3(0, 0.04f, 0.12f), new Vector3(1.7f, 0.08f, 0.55f), brick);            // Herdplatte vor dem Kamin
-            Box(new Vector3(-0.6f, 0.55f, -0.05f), new Vector3(0.3f, 1.0f, 0.7f), brick);          // Wange links
-            Box(new Vector3(0.6f, 0.55f, -0.05f), new Vector3(0.3f, 1.0f, 0.7f), brick);           // Wange rechts
-            Box(new Vector3(0, 0.55f, -0.33f), new Vector3(0.9f, 1.0f, 0.14f), brick);             // Rückwand
-            Box(new Vector3(0, 0.55f, -0.24f), new Vector3(0.88f, 0.98f, 0.02f), _soot);           // verrußte Innenseite
-            Box(new Vector3(0, 0.12f, -0.05f), new Vector3(0.9f, 0.04f, 0.56f), _soot);            // Aschebett
-            Box(new Vector3(0, 0.95f, -0.05f), new Vector3(0.9f, 0.2f, 0.7f), brick);              // Sturz
-            Box(new Vector3(0, 1.1f, 0.0f), new Vector3(1.7f, 0.08f, 0.85f), Art.Wood);            // Sims
-            Box(new Vector3(0, 1.85f, -0.1f), new Vector3(0.95f, 1.45f, 0.5f), brick);             // Schornsteinzug bis unter die Decke
+            var oak = Art.Wood;   // Eiche dunkel (Gebäudeholz), nicht das gestrichene Bretter-Blockmaterial
+            foreach (var part in PrefabParts)
+            {
+                var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => _soot, _ => _sootFloor };
+                p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = part.Size, Material = m }, Position = part.Center });
+                if (part.Collide) it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = part.Size }, Position = part.Center });   // Kollision nach Form, je Teil
+            }
             AddGrate(p, 0.14f);
+            it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = GrateSize }, Position = GrateCenter + new Vector3(0, 0.14f, 0) });
         }
-        it.Pivot.AddChild(new OmniLight3D { Name = "Glut", Position = new Vector3(0, insert ? 0.45f : 0.55f, 0.15f), LightColor = new Color(1f, 0.55f, 0.25f), LightEnergy = 0f, OmniRange = insert ? 6.5f : 7.5f, ShadowEnabled = false });
+        // Glut am Rost: tief, knapp vor dem Rost, kurze Reichweite und steiler Abfall, damit nur der untere Feuerraum und der Boden davor angestrahlt werden.
+        // Aus, solange nichts brennt (Main.UpdateStationLight). Flammen und Funken liefert VFX.
+        float gy = insert ? 0f : 0.14f;
+        var glut = new GlutLicht { Name = "Glut", Position = new Vector3(0, gy + 0.22f, -0.02f), LightColor = new Color(0.5f, 0.22f, 0.08f), LightEnergy = 0f, OmniRange = 2.2f, OmniAttenuation = 2.6f, ShadowEnabled = false };
+        it.Pivot.AddChild(glut);
+        // glühende Kohle im Rost und Glutrisse unter den Scheiten (relativ zum Licht)
+        glut.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.3f, 0.045f, 0.22f), Material = _glow }, Position = new Vector3(0, -0.13f, -0.03f), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        for (int k = 0; k < 3; k++)
+            glut.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.047f, BottomRadius = 0.052f, Height = 0.3f, RadialSegments = 8, Material = _glow }, Position = new Vector3(-0.1f + k * 0.1f, -0.065f + (k == 1 ? 0.07f : 0f), -0.03f), Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2), Scale = new Vector3(1, 1, 0.55f), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
         return it;
+    }
+
+    /// <summary>Verrußte Fassung eines Blockmaterials (gleiche Textur, dunkler getönt, mehr Schmutz).</summary>
+    private static Material Sooted(Material m, Color tint)
+    {
+        if (m is ShaderMaterial sm)
+        {
+            var d = (ShaderMaterial)sm.Duplicate();
+            d.SetShaderParameter("farbe", new Vector3(tint.R, tint.G, tint.B));
+            d.SetShaderParameter("schmutz", 0.9f);
+            return d;
+        }
+        return new StandardMaterial3D { AlbedoColor = tint * 0.3f, Roughness = 1f };
     }
 
     private static void AddGrate(Node3D p, float y)
@@ -158,6 +224,6 @@ public static class Fireplace
         p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.5f, 0.03f, 0.03f), Material = _iron }, Position = new Vector3(0, y + 0.1f, 0.12f) });
         p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.36f, 0.04f, 0.26f), Material = _ember }, Position = new Vector3(0, y + 0.05f, -0.05f) });
         for (int k = 0; k < 3; k++)
-            p.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.045f, BottomRadius = 0.05f, Height = 0.42f, RadialSegments = 8, Material = Art.Wood }, Position = new Vector3(-0.1f + k * 0.1f, y + 0.16f + (k == 1 ? 0.07f : 0f), -0.05f), Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2) });
+            p.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.045f, BottomRadius = 0.05f, Height = 0.42f, RadialSegments = 8, Material = _charred }, Position = new Vector3(-0.1f + k * 0.1f, y + 0.16f + (k == 1 ? 0.07f : 0f), -0.05f), Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2) });
     }
 }
