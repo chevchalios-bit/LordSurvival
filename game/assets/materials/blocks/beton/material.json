@@ -1,0 +1,24 @@
+{
+ "name": "beton_raw_concrete_rlmuvjp0",
+ "quelle": "Quixel Megascans (Fab)",
+ "megascans_id": "rlmuvjp0",
+ "titel": "Raw Concrete",
+ "lizenz": "Fab Standard License (Megascans), Nutzung in Spielen erlaubt, Weitergabe der Rohdateien nicht",
+ "flaeche_m": [
+  0.42,
+  0.42
+ ],
+ "uv_skala_je_meter": [
+  2.381,
+  2.381
+ ],
+ "hoehe_m": "0.018 m",
+ "aufloesung": [
+  2048,
+  2048
+ ],
+ "metall_karte": false,
+ "ao_karte": true,
+ "hoehe_aus": "Displacement.jpg",
+ "normal": "OpenGL (Y+), passt direkt zu Godot"
+}

@@ -46,12 +46,77 @@ public static class Art
     /// Einhängepunkt für Blockbaukasten-Materialien (Master v18 04d). Gehört dem Technical Artist:
     /// hier je Baustoff das nahtlose Weltraum-Material liefern. Bis dahin die bisherigen Gebäudematerialien.
     /// </summary>
-    public static Material BlockMaterial(BMat m) => m switch
+    /// <summary>
+    /// Blockmaterial aus Megascans-Fotoscans (shaders/block.gdshader, Plan T2). Ordner assets/materials/blocks/&lt;name&gt;/
+    /// mit albedo.jpg, normal_gl.jpg (OpenGL), orm.jpg (AO, Rauheit, Metall) und material.json (Quelle, Scanfläche).
+    /// Fehlen die Texturen, gilt das alte Platzhaltermaterial.
+    /// </summary>
+    public static Material BlockMaterial(BMat m)
     {
-        BMat.Holz => Wood, BMat.Ziegel => Brick, BMat.Putz => Plaster,
-        BMat.Blech or BMat.Stahl => Structure.Steel,
-        _ => Concrete,
+        int i = (int)m;
+        if (i >= 0 && i < _blockMats.Length && _blockMats[i] != null) return _blockMats[i];
+        var def = BlockDefs.Length > i && i >= 0 ? BlockDefs[i] : null;
+        Material mat = def != null ? ScanMaterial(def) : null;
+        mat ??= m switch
+        {
+            BMat.Holz => Wood, BMat.Ziegel => Brick, BMat.Putz => Plaster,
+            BMat.Blech or BMat.Stahl => Structure.Steel,
+            _ => Concrete,
+        };
+        if (i >= 0 && i < _blockMats.Length) _blockMats[i] = mat;
+        return mat;
+    }
+
+    /// <summary>Scan je Blockmaterial: Ordner, Scanfläche in m (aus material.json), Muster (0 gewachsen, 1 gebaut), Farbe.</summary>
+    public sealed record ScanDef(string Dir, float SizeM, int Pattern, bool MirrorU = true, bool MirrorV = false, int Shift = 0,
+        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f);
+
+    /// <summary>
+    /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton.
+    /// Holz und Stahlbeton sind auf das 1-m-Blockraster gebaut (Asset-Thread): Kachel = Block, Fugen auf den Blockkanten.
+    /// </summary>
+    public static readonly ScanDef[] BlockDefs =
+    {
+        new("holz", 1.0f, 1, MirrorV: true, Dirt: 0.25f),
+        new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.15f, 1.15f, 1.15f), Metal: 0.25f),
+        new("beton", 0.42f, 0, Cell: 1.6f),
+        new("ziegel", 2.0f, 1, Tone: 0.05f, Top: "putz", TopSizeM: 2f),
+        new("putz", 2.0f, 0, Cell: 0.8f),
+        new("stahl", 1.0f, 1, MirrorU: false, Shift: 2, Dirt: 0.2f, Tone: 0.04f, Tint: new Color(2.4f, 2.4f, 2.4f), Metal: 0.5f),
+        new("stahlbeton", 1.0f, 1, MirrorV: true, Dirt: 0.4f, Tone: 0.04f),
     };
+    private static readonly Material[] _blockMats = new Material[Enum.GetValues<BMat>().Length];
+
+    private static ShaderMaterial ScanMaterial(ScanDef d)
+    {
+        string p = "res://assets/materials/blocks/" + d.Dir + "/";
+        if (!ResourceLoader.Exists(p + "albedo.jpg")) return null;
+        var m = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/block.gdshader") };
+        m.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(p + "albedo.jpg"));
+        m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(p + "normal_gl.jpg"));
+        m.SetShaderParameter("orm_tex", GD.Load<Texture2D>(p + "orm.jpg"));
+        m.SetShaderParameter("uv_je_meter", new Vector2(1f / d.SizeM, 1f / d.SizeM));
+        m.SetShaderParameter("muster", d.Pattern);
+        m.SetShaderParameter("spiegeln_u", d.MirrorU);
+        m.SetShaderParameter("spiegeln_v", d.MirrorV);
+        m.SetShaderParameter("zellgroesse", d.Cell);
+        m.SetShaderParameter("ton_streuung", d.Tone);
+        m.SetShaderParameter("schmutz", d.Dirt);
+        m.SetShaderParameter("farbe", d.Tint ?? new Color(1, 1, 1));
+        m.SetShaderParameter("metall", d.Metal);
+        m.SetShaderParameter("versatz_achse", d.Shift);
+        if (d.Top != null)
+        {
+            string t = "res://assets/materials/blocks/" + d.Top + "/";
+            m.SetShaderParameter("eigene_oberseite", true);
+            m.SetShaderParameter("albedo_oben", GD.Load<Texture2D>(t + "albedo.jpg"));
+            m.SetShaderParameter("normal_oben", GD.Load<Texture2D>(t + "normal_gl.jpg"));
+            m.SetShaderParameter("orm_oben", GD.Load<Texture2D>(t + "orm.jpg"));
+            m.SetShaderParameter("uv_oben_je_meter", new Vector2(1f / d.TopSizeM, 1f / d.TopSizeM));
+        }
+        Weathered.Add(m);
+        return m;
+    }
 
     private static ShaderMaterial Bld(int kind, Color c, Texture2D detail, Texture2D normal, float rough, float scale, float depth = 0.3f)
     {
