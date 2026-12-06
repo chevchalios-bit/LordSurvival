@@ -201,7 +201,7 @@ public static class VfxTextures
                 float fr = (Fbm(x / 6f, y / 6f, 33) - 0.5f) * 0.2f;
                 a[y * n + x] = Math.Clamp((1 - d + fr) * 4f, 0, 1) * Math.Clamp((0.98f - u) * 12f, 0, 1);
             }
-        return ToBlood(a, n, 0.95f, 0.05f, 0.45f);
+        return ToBlood(a, n, 0.97f, 0.06f, 0.22f);
     }
 
     /// <summary>Blutlache: unregelmäßig runde Fläche mit Ausbuchtungen.</summary>
@@ -220,7 +220,7 @@ public static class VfxTextures
                 float fr = (Fbm(x / 6f, y / 6f, 21) - 0.5f) * 0.18f;
                 a[y * n + x] = Math.Clamp((1 - d + fr) * 4.5f, 0, 1);
             }
-        return ToBlood(a, n, 0.95f, 0.05f, 0.45f);
+        return ToBlood(a, n, 0.97f, 0.06f, 0.22f);
     }
 
     private static Image ToBlood(float[] a, int n, float alpha, float lo, float width)
@@ -253,7 +253,7 @@ public static class VfxTextures
             for (int x = 0; x < n; x++)
             {
                 float a = src.GetPixel(x, y).A;
-                float rough = 0.6f - 0.48f * a * a;
+                float rough = 0.6f - 0.36f * a * a;   // min. 0,24: sonst spiegelt der Himmel und dunkles Rot wirkt rosa
                 img.SetPixel(x, y, new Color(1f, rough, 0f, 1f));
             }
         img.GenerateMipmaps();

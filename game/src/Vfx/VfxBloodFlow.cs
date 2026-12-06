@@ -58,7 +58,9 @@ public partial class VfxSystem
     private static void ApplySurfaceLook(Decal d, Surface s)
     {
         float a = Absorb(s);
-        d.Modulate = new Color(1f - a * 0.35f, 1f - a * 0.4f, 1f - a * 0.4f, 1f);
+        // glatte Flächen: Glanzlicht macht dunkles Rot sonst rosa → Grundton etwas tiefer
+        float g = a < 0.3f ? 0.8f : 1f;
+        d.Modulate = new Color(g * (1f - a * 0.35f), g * 0.92f * (1f - a * 0.4f), g * 0.92f * (1f - a * 0.4f), 1f);
         if (a > 0.5f) d.TextureOrm = null;
     }
 
