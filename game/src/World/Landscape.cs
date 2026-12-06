@@ -764,8 +764,9 @@ public sealed class Landscape
         float d = 0f;
         // Rippen und Rinnen (~220 m und ~90 m, verzerrt): Hangrinnen mit Graten dazwischen
         float wx = x + 90f * _warpA.Get(x * 0.003f + 3.1f, z * 0.003f), wz = z + 90f * _warpB.Get(x * 0.003f, z * 0.003f - 7.7f);
-        float g1 = 1f - MathF.Abs(_ridge.Get(wx * 0.0045f - 21f, wz * 0.0045f + 5f));
-        float g2 = 1f - MathF.Abs(_ridge2.Get(wx * 0.011f + 13f, wz * 0.011f - 2f));
+        // Grate mit gerundetem Kamm (weiches |n|): wo sich zwei Grate kreuzen, entsteht eine Kuppe, keine Nadel (QS Runde 22)
+        float g1 = 1f - SoftAbs(_ridge.Get(wx * 0.0045f - 21f, wz * 0.0045f + 5f), 0.22f);
+        float g2 = 1f - SoftAbs(_ridge2.Get(wx * 0.011f + 13f, wz * 0.011f - 2f), 0.18f);
         float g3 = 1f - MathF.Abs(_detail.Get(x * 0.03f + 17.3f, z * 0.03f - 4.1f));
         float a = Smooth(0.12f, 0.5f, m);   // schon an den unteren Flanken kräftig, nicht erst am Grat
         d += a * (g1 * g1 * 52f - 20f) + a * (g2 * g2 * 24f - 9f) + a * (g3 * g3 * 5f - 2f);   // Rinnen ~90 m kräftiger (QS Runde 5: Flanke glatt)
@@ -775,15 +776,31 @@ public sealed class Landscape
         if (s > 0f)
         {
             // breite Grate (~200 m) mit Scharten, dazu kleine Zacken; keine Felsnadeln
-            float g4 = 1f - MathF.Abs(_ridge2.Get(wx * 0.005f + 41f, wz * 0.005f - 9f));
-            float g5 = 1f - MathF.Abs(_detail.Get(wx * 0.018f - 7f, wz * 0.018f + 23f));
-            d += s * (g4 * g4 * 15f - 6f) + s * (g5 * g5 * 7f - 3f);   // flach: Grate und Scharten, keine Felsnadeln
+            float g4 = 1f - SoftAbs(_ridge2.Get(wx * 0.005f + 41f, wz * 0.005f - 9f), 0.12f);
+            float g5 = 1f - SoftAbs(_detail.Get(wx * 0.018f - 7f, wz * 0.018f + 23f), 0.10f);
+            d += s * (g4 * g4 * 34f - 14f) + s * (g5 * g5 * 9f - 4f);   // Grate mit runden Kämmen, keine Felsnadeln
+            // Kuppel brechen (QS Runde 22): eine Seite der Gipfelzone tiefer (schief), dazu eine Scharte quer über den Gipfel
+            float tilt = _warpA.Get(x * 0.0016f - 31f, z * 0.0016f + 12f);
+            float notch = 1f - SoftAbs(_warpB.Get(wx * 0.0028f + 9f, wz * 0.0028f - 17f), 0.08f);
+            d += s * (tilt * 26f - MathF.Pow(notch, 6f) * 30f);
+        }
+        // spitze Kegel der Grundform abrunden: wo die Großform rundum steil über ihre Umgebung (24 m) ragt, Spitze kappen
+        if (m > 0.3f)
+        {
+            float h0 = HeightAt(x, z);
+            float r24 = (HeightAt(x + 24f, z) + HeightAt(x - 24f, z) + HeightAt(x, z + 24f) + HeightAt(x, z - 24f)) * 0.25f;
+            float r48 = (HeightAt(x + 34f, z + 34f) + HeightAt(x - 34f, z + 34f) + HeightAt(x + 34f, z - 34f) + HeightAt(x - 34f, z - 34f)) * 0.25f;
+            float over = MathF.Max(h0 - r24 - 6f, (h0 - r48 - 12f) * 0.9f);
+            if (over > 0f) d -= over * 0.85f * Smooth(0.3f, 0.6f, m);
         }
         // Felsstufen: in hohen Lagen terrassenartige Abbrüche (gequantelte Höhe weich gemischt)
-        float hh = h + d, step = 9f, q = MathF.Floor(hh / step) * step, f = (hh - q) / step;
+        // Stufenhöhe schwankt in der Fläche (±14 m, Schritt 7–12 m), damit die flacheren Bänder nicht als Höhenlinie um den Berg laufen (QS Runde 22)
+        float sh = 14f * _warpB.Get(x * 0.0035f + 51f, z * 0.0035f - 33f), step = 9.5f + 2.5f * _warpA.Get(x * 0.002f - 8f, z * 0.002f + 44f);
+        float hh = h + d + sh, q = MathF.Floor(hh / step) * step, f = (hh - q) / step;
         d += (q + step * f * f * (3f - 2f * f) * 0.5f + step * f * 0.5f - hh) * 0.35f * a * m;   // weiche Stufen (keine senkrechten Sägezähne)
         return d;
     }
+    static float SoftAbs(float v, float e) => MathF.Sqrt(v * v + e * e) - e;
     public float WaterAt(float x, float z) => Sample(Fill, x, z);
     public float MountainAt(float x, float z) => Sample(Mountain, x, z);
 
@@ -892,6 +909,27 @@ public sealed class Landscape
         slopes.Sort(); float rmax = slopes.Count > 0 ? slopes[(int)(slopes.Count * 0.98f)] : 0;
         rm /= MathF.Max(rn, 1); float rstd = MathF.Sqrt(MathF.Max(0, rsq / MathF.Max(rn, 1) - rm * rm));
         res.Add(("Randkamm unregelmäßig (Höhenstreuung ≥ 12 m), keine Wand (98 % der Steigungen ≤ 1,2)", $"Streuung {rstd:0} m, Steigung 98 % {rmax:0.00}", rstd >= 12f && rmax <= 1.2f));
+        // 5) Keine Felsnadeln in der Gipfelzone (QS Runde 22): Spitze, die rundum steil abfällt (24 m: ≥ 18 m, 48 m: ≥ 36 m)
+        float gTop = 0; foreach (var v in G) gTop = MathF.Max(gTop, v);
+        int needles = 0;
+        for (int j = 8; j < M - 8; j++)
+            for (int i = 8; i < M - 8; i++)
+            {
+                int c = j * M + i;
+                if (Mountain[c] < 0.3f || G[c] < gTop * 0.55f) continue;
+                bool max = true;
+                for (int dj = -3; dj <= 3 && max; dj++) for (int di = -3; di <= 3; di++) if ((di | dj) != 0 && G[c + dj * M + di] > G[c]) { max = false; break; }
+                if (!max) continue;
+                float r3 = 0, r6 = 0;
+                for (int k = 0; k < 16; k++)
+                {
+                    float an = k * MathF.Tau / 16;
+                    r3 += G[(j + (int)MathF.Round(3 * MathF.Sin(an))) * M + i + (int)MathF.Round(3 * MathF.Cos(an))];
+                    r6 += G[(j + (int)MathF.Round(6 * MathF.Sin(an))) * M + i + (int)MathF.Round(6 * MathF.Cos(an))];
+                }
+                if (G[c] - r3 / 16 >= 18f && G[c] - r6 / 16 >= 36f) needles++;
+            }
+        res.Add(("Keine Felsnadeln in der Gipfelzone (höchstens 1 Grathöcker je Welt)", $"{needles}", needles <= 1));
         return res;
     }
 

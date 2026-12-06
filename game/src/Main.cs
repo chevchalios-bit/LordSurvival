@@ -245,25 +245,43 @@ public partial class Main : Node3D
             var L = _w.Land; string tag = welt;
             // Gebirge: höchster Punkt, Blick aus dem Flachland
             int top = L.M / 2 * L.M + L.M / 2;
+            // höchster Punkt wie im Spiel (Großform + Feinrelief), nicht nur Großform
+            float GT(int k) { float x = -L.Half + (k % L.M) * Landscape.C, z = -L.Half + (k / L.M) * Landscape.C; return L.H[k] + L.RockDetail(x, z, L.H[k]); }
             for (int k = 0; k < L.H.Length; k++)
             {
                 float fx = (k % L.M) / (float)(L.M - 1) * 2 - 1, fz = (k / L.M) / (float)(L.M - 1) * 2 - 1;
-                if (MathF.Max(MathF.Abs(fx), MathF.Abs(fz)) < 0.78f && L.Mountain[k] > 0.3f && L.H[k] > L.H[top]) top = k;
+                if (MathF.Max(MathF.Abs(fx), MathF.Abs(fz)) < 0.78f && L.Mountain[k] > 0.3f && GT(k) > GT(top)) top = k;
             }
             var peak = new Vector2(-L.Half + (top % L.M) * Landscape.C, -L.Half + (top / L.M) * Landscape.C);
             var away = (-peak).Normalized(); if (away.LengthSquared() < 0.1f) away = new Vector2(1, 0);
             // Standpunkt mit freier Sicht auf den Gipfel und ohne Bauwerke davor (QS Runde 5: Bunkerwände statt Gebirge)
-            var eyeM = peak + away * 650f;
-            for (int ai = 0; ai < 24; ai++)
+            Vector2 FreeView(Vector2 dir, Vector2 avoid = default)
             {
-                var e = peak + away.Rotated((ai % 2 == 0 ? 1 : -1) * (ai / 2) * MathF.Tau / 24f) * 650f;
-                if (MathF.Abs(e.X) > _w.Half - 150 || MathF.Abs(e.Y) > _w.Half - 150 || _w.WaterDepth(e.X, e.Y) > 0) continue;
-                if (_w.SettlementAt(e.X, e.Y, 120f) != null || _w.Obstacles.Inside(e.X, e.Y, 40f)) continue;
-                float he = _w.Height(e.X, e.Y) + 1.7f, hp = _w.Height(peak.X, peak.Y) - 60f; bool clear = true;
-                for (float t = 0.03f; t < 0.9f && clear; t += 0.01f) { var q = e.Lerp(peak, t); if (_w.Height(q.X, q.Y) > he + (hp - he) * t) clear = false; }
-                if (clear) { eyeM = e; break; }
+                var res = peak + dir * 650f;
+                for (int ri = 0; ri < 72; ri++)
+                {
+                    int ai = ri % 24; float dist = 650f + 250f * (ri / 24);   // 650, 900, 1150 m
+                    var e = peak + dir.Rotated((ai % 2 == 0 ? 1 : -1) * (ai / 2) * MathF.Tau / 24f) * dist;
+                    if (MathF.Abs(e.X) > _w.Half - 150 || MathF.Abs(e.Y) > _w.Half - 150 || _w.WaterDepth(e.X, e.Y) > 0) continue;
+                    if (avoid != default && (e - peak).Normalized().Dot(avoid) > 0.5f) continue;   // zweite Ansicht mindestens 60° von der ersten
+                    if (_w.SettlementAt(e.X, e.Y, 120f) != null || _w.Obstacles.Inside(e.X, e.Y, 40f)) continue;
+                    // nicht auf der Straße, keine Bäume im Vordergrund (erste 120 m der Sichtlinie)
+                    if (_w.RoadMask(e.X, e.Y) > 0.05f) continue;
+                    bool wood = false;
+                    for (float m = 0f; m <= 120f && !wood; m += 10f) { var q = e + (peak - e).Normalized() * m; wood = _w.Forest(q.X, q.Y) > 0.2f || _w.RoadMask(q.X, q.Y) > 0.05f && m < 30f; }
+                    if (wood) continue;
+                    float he = _w.Height(e.X, e.Y) + 1.7f, hp = _w.Height(peak.X, peak.Y) - 60f; bool clear = true;
+                    for (float t = 0.03f; t < 0.9f && clear; t += 0.01f) { var q = e.Lerp(peak, t); if (_w.Height(q.X, q.Y) > he + (hp - he) * t) clear = false; }
+                    if (clear) return e;
+                }
+                GD.Print("Gebirge: keine freie Sicht gefunden");
+                return res;
             }
+            var eyeM = FreeView(away);
             await Shot($"land_{tag}_gebirge", eyeM, 1.7f, peak, 0.10f, hour: 11);
+            // zweite Blickrichtung (QS Runde 22: Gipfelform aus 2 Richtungen), etwa rechtwinklig zur ersten
+            var dir1 = (eyeM - peak).Normalized();
+            await Shot($"land_{tag}_gebirge_seite", FreeView(dir1.Rotated(MathF.Tau / 4f), dir1), 1.7f, peak, 0.10f, hour: 15);
             // Bergfuß (Blick hinauf) und halbe Höhe (Blick über Flanke und Tal), QS-E Nahbilder
             // Licht von der Seite bzw. von hinten: je nach Blickrichtung Vormittag oder Nachmittag (nie Gegenlicht)
             int sideHour = away.X < 0 ? 16 : 9;

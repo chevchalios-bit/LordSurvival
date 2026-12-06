@@ -943,7 +943,7 @@ public static class TestRunner
         var n = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         GD.Print($"Hash ls-gen-2.0 LORD-16: {a.HeightHash():X16} · 1.9: {b.HeightHash():X16} · 2.5: {c.HeightHash():X16} · neu: {n.HeightHash():X16}");
         bool ok = a.Land == null && b.Land == null && c.Land != null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19
-                  && c.HeightHash() == OldHash25 && n.Cfg.Generator == "ls-gen-2.6";
+                  && c.HeightHash() == OldHash25 && n.Cfg.AtLeast("ls-gen-2.6");
         Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0/2.5 bit-gleich, neue Formen ab 2.6)", ok,
             $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, 2.5: {c.HeightHash():X16} (Soll {OldHash25:X16}), neu {n.Cfg.Generator}");
     }
