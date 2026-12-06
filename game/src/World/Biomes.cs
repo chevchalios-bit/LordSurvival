@@ -166,7 +166,7 @@ public sealed class BiomeMap
         float e1 = _edge.Fbm(x * 0.0035f, z * 0.0035f, 4), e2 = _edge2.Fbm(x * 0.009f, z * 0.009f, 3);
         float jag = e1 * 0.8f + e2 * 0.35f;
         // Hochgebirge: über der Schneegrenze, Rand mit Schneezungen
-        float snow = Smooth(SnowLine - 60f, SnowLine + 30f, h + jag * 45f);
+        float snow = Smooth(SnowLine - 60f, SnowLine + 30f, h + jag * 20f);   // Rand wie im Gelände-Shader (±20 m), damit Karte und Bild übereinstimmen
         // Bergwald: Gebirge und Höhen unter der Schneegrenze
         float mountainForest = MathF.Max(Smooth(0.08f, 0.45f, m + jag * 0.12f), Smooth(190f, 260f, h + jag * 40f)) * (1f - snow);
         // Aue und Moor: nah am Wasser und kaum darüber, oder feuchte flache Senken
@@ -189,7 +189,14 @@ public sealed class BiomeMap
             float lobe = 0.38f * _edge.Fbm(MathF.Cos(a) * 1.2f + pi * 7.3f, MathF.Sin(a) * 1.2f - pi * 3.1f, 2)
                        + 0.18f * _edge2.Fbm(MathF.Cos(a) * 3.1f + pi * 5.9f, MathF.Sin(a) * 3.1f, 2);
             float d = rr / (p.r * (1f + lobe)) + jag * 0.45f;
-            float v = Smooth(1.15f, 0.55f, d);
+            // am Gelände ausgerichtet (QS P2): Rand folgt Höhenlinien, bergauf endet der Fleck früher; feine Zacken statt weichem Rand
+            int pc = Math.Clamp((int)((p.z + _L.Half) / Landscape.C), 0, M - 1) * M + Math.Clamp((int)((p.x + _L.Half) / Landscape.C), 0, M - 1);
+            float dh = h - _L.H[pc];
+            d += (p.kind == Biome.Brandgebiet ? 0.004f : 0.011f) * MathF.Max(dh, -dh * 0.4f);
+            d += 0.22f * _edge2.Fbm(x * 0.03f + pi * 3.7f, z * 0.03f, 2);
+            float v = Smooth(1.08f, 0.8f, d);
+            // Übergangssaum: um Tagebau trockenes, kahles Land (Ödland) statt direkt Buchenwald
+            if (p.kind == Biome.Tagebau) waste = MathF.Max(waste, 0.75f * Smooth(1.5f, 1.05f, d) * (1f - v));
             if (p.kind == Biome.Brandgebiet) burnt = MathF.Max(burnt, v);
             else if (p.kind == Biome.Tagebau) mine = MathF.Max(mine, v);
             else waste = MathF.Max(waste, v);

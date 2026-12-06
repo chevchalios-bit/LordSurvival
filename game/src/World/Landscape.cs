@@ -64,7 +64,7 @@ public sealed class Landscape
     readonly List<RangeDef> _ranges = new();
     float _tilt, _tiltX, _tiltZ, _tiltDx, _tiltDz;
 
-    sealed class RangeDef { public float Cx, Cz, Dx, Dz, Len, Width, Height; }
+    sealed class RangeDef { public int Kind, Spurs; public float Cx, Cz, Dx, Dz, Len, Width, Height, Bend, Phase; }
 
     public Landscape(ulong seedHash, float size)
     {
@@ -104,27 +104,84 @@ public sealed class Landscape
 
     // ───────── Großform ─────────
 
+    // Gebirgsformen (QS W-3): je Seed verschieden, immer ganz in der Karte, laufen über Vorberge aus
+    const int Chain = 0, Massif = 1, Peak = 2;
+
     void PlanRanges(Rng r)
     {
-        // Hauptzug abseits der Kartenmitte (dort liegt das Startgebiet im Buchenwald)
-        int count = r.Chance(0.55) ? 2 : 1;
+        double pick = r.Next();
         float a0 = r.Range(0, MathF.PI * 2);
-        for (int k = 0; k < count; k++)
+        if (pick < 0.4)
         {
-            float side = a0 + (k == 0 ? 0 : r.Range(MathF.PI * 0.6f, MathF.PI * 1.4f));
-            float off = Size * (k == 0 ? r.Range(0.24f, 0.33f) : r.Range(0.26f, 0.36f));
-            float cx = MathF.Cos(side) * off, cz = MathF.Sin(side) * off;
-            // Zug läuft ungefähr quer zur Richtung zur Mitte
-            float dirA = side + MathF.PI / 2 + r.Range(-0.45f, 0.45f);
-            _ranges.Add(new RangeDef
+            // Kette mit gekrümmter Achse, dazu oft ein Einzelberg oder eine kleine Nebenkette
+            AddRange(r, Chain, a0, r.Range(0.5f, 0.68f), r.Range(0.09f, 0.125f), r.Range(310f, 390f));
+            if (r.Chance(0.55)) AddRange(r, r.Chance(0.5) ? Peak : Chain, a0 + r.Range(MathF.PI * 0.6f, MathF.PI * 1.4f), r.Range(0.22f, 0.32f), r.Range(0.06f, 0.085f), r.Range(200f, 280f));
+        }
+        else if (pick < 0.7)
+        {
+            // breites Massiv mit mehreren Gipfeln
+            AddRange(r, Massif, a0, r.Range(0.38f, 0.5f), r.Range(0.15f, 0.2f), r.Range(320f, 400f));
+            if (r.Chance(0.45)) AddRange(r, Peak, a0 + r.Range(MathF.PI * 0.6f, MathF.PI * 1.4f), 0, r.Range(0.07f, 0.095f), r.Range(200f, 290f));
+        }
+        else
+        {
+            // einzelne Berge, ein hoher und ein bis zwei niedrigere
+            AddRange(r, Peak, a0, 0, r.Range(0.12f, 0.15f), r.Range(340f, 420f));
+            int more = r.Chance(0.5) ? 2 : 1;
+            for (int k = 0; k < more; k++)
+                AddRange(r, Peak, a0 + (k == 0 ? 1 : -1) * r.Range(MathF.PI * 0.45f, MathF.PI * 0.9f), 0, r.Range(0.065f, 0.09f), r.Range(190f, 300f));
+        }
+    }
+
+    /// <summary>Gebirge anlegen und so weit zur Mitte rücken (notfalls verkürzen), bis der Kern samt Ausfransung in der Karte bleibt.</summary>
+    void AddRange(Rng r, int kind, float side, float lenF, float widF, float height)
+    {
+        float len = Size * lenF, wid = Size * widF;
+        float dirA = side + MathF.PI / 2 + r.Range(-0.5f, 0.5f);
+        float bend = kind == Chain ? r.Range(0.12f, 0.32f) * (r.Chance(0.5) ? 1 : -1) : 0;
+        int spurs = r.Int(4, 7);
+        float phase = r.Range(0, MathF.PI * 2);
+        float limit = Half * 0.85f - 130f;      // Kern + Verzerrung bleibt vor dem Randwall
+        float off = Half * r.Range(0.5f, 0.66f);
+        for (int tries = 0; tries < 60; tries++)
+        {
+            var g = new RangeDef
             {
-                Cx = cx, Cz = cz, Dx = MathF.Cos(dirA), Dz = MathF.Sin(dirA),
-                Len = Size * (k == 0 ? r.Range(0.55f, 0.8f) : r.Range(0.35f, 0.55f)),
-                Width = Size * (k == 0 ? r.Range(0.13f, 0.18f) : r.Range(0.09f, 0.13f)),
-                Height = k == 0 ? r.Range(300f, 380f) : r.Range(180f, 260f),
-            });
-            for (float t = -0.5f; t <= 0.5f; t += 0.25f)
-                RangeAxis.Add((cx + MathF.Cos(dirA) * t * _ranges[^1].Len, cz + MathF.Sin(dirA) * t * _ranges[^1].Len));
+                Kind = kind, Cx = MathF.Cos(side) * off, Cz = MathF.Sin(side) * off, Dx = MathF.Cos(dirA), Dz = MathF.Sin(dirA),
+                Len = len, Width = wid, Height = height, Bend = bend, Spurs = spurs, Phase = phase,
+            };
+            float ext = 0;
+            for (int q = 0; q < 64; q++)
+            {
+                float t = q / 63f * 2f - 1f;
+                foreach (float s in new[] { -1f, 1f })
+                {
+                    float al, ac;
+                    if (kind == Peak) { float th = t * MathF.PI; al = MathF.Cos(th) * wid * 1.3f; ac = MathF.Sin(th) * wid * 1.3f * s; }
+                    else { al = t * len * 0.5f; ac = bend * al * al / (len * 0.5f) + s * wid * 1.4f * (kind == Massif ? MathF.Sqrt(MathF.Max(0, 1 - t * t)) : 1f); }
+                    float x = g.Cx + al * g.Dx - ac * g.Dz, z = g.Cz + al * g.Dz + ac * g.Dx;
+                    ext = MathF.Max(ext, MathF.Max(MathF.Abs(x), MathF.Abs(z)));
+                }
+            }
+            bool clash = false;
+            foreach (var o in _ranges)
+            {
+                float dx = o.Cx - g.Cx, dz = o.Cz - g.Cz;
+                if (MathF.Sqrt(dx * dx + dz * dz) < (o.Kind == Peak ? o.Width : o.Len * 0.5f) * 0.6f + (kind == Peak ? wid : len * 0.5f) * 0.6f) clash = true;
+            }
+            if (ext <= limit && (!clash || tries > 50))
+            {
+                _ranges.Add(g);
+                if (kind == Peak) RangeAxis.Add((g.Cx, g.Cz));
+                else for (float t = -0.5f; t <= 0.5f; t += 0.25f)
+                    {
+                        float al = t * len, ac = bend * al * al / (len * 0.5f);
+                        RangeAxis.Add((g.Cx + al * g.Dx - ac * g.Dz, g.Cz + al * g.Dz + ac * g.Dx));
+                    }
+                return;
+            }
+            if (ext > limit) { if (off > Half * 0.2f) off -= Half * 0.03f; else { len *= 0.93f; wid *= 0.96f; } }
+            else { side += 0.35f; }
         }
     }
 
@@ -195,20 +252,44 @@ public sealed class Landscape
             var g = _ranges[k];
             float px = wx - g.Cx, pz = wz - g.Cz;
             float along = px * g.Dx + pz * g.Dz, across = -px * g.Dz + pz * g.Dx;
-            float wid = g.Width * (0.8f + 0.4f * (0.5f + 0.5f * _hillMask.Get(along * 0.0015f + k * 7, 3.3f)));
+            // d: 0 in der Mitte, 1 am Rand des Kerns; Vorberge reichen bis d ≈ 2
+            float d, prof;
+            if (g.Kind == Peak)
             {
-                // ausgefranster Umriss mit Seitenrücken statt gleichmäßiger Kapsel (QS W-3)
-                float lobe = _hill.Fbm(along * 0.0042f + k * 13.1f, across * 0.0021f - k * 5.7f, 3);
-                wid *= 0.7f + 0.8f * Math.Clamp(0.5f + 0.7f * lobe, 0f, 1f);
+                // Einzelberg: Grate strahlen vom Gipfel aus (Spornrücken), dazwischen Kare/Täler
+                float th = MathF.Atan2(across, along), rr = MathF.Sqrt(along * along + across * across);
+                // Umriss aus Rauschen über den Umfang (kein Stern): einige längere Rücken, dazwischen Buchten
+                float cx = MathF.Cos(th), cz = MathF.Sin(th);
+                float spur = _hill.Fbm(cx * 1.4f + k * 4.1f + g.Phase, cz * 1.4f - k * 2.3f, 3);
+                float rad = g.Width * (0.8f + 0.55f * Math.Clamp(0.5f + 0.8f * spur, 0f, 1f));
+                // innen: Grate laufen nicht bis zum Fuß gleich, das Rauschen auf dem Abstand zerfranst die Flanke
+                rr *= 1f + 0.12f * _ridge2.Get(along * 0.004f + k, across * 0.004f);
+                d = rr / rad;
+                prof = 1.7f;
             }
-            float endN = 0.18f * _hillMask.Get(across * 0.004f + k * 3.1f, 9.4f);
-            float m = Smooth(1f, 0.15f, MathF.Abs(across) / wid) * Smooth(0.5f + endN, 0.32f + endN * 0.5f, MathF.Abs(along) / g.Len);
-            // Vorberge: breiter Gürtel aus Hügeln um den Zug, läuft weich ins Flachland aus
-            float foot = Smooth(2.6f, 0.7f, MathF.Abs(across) / wid) * Smooth(0.85f, 0.4f, MathF.Abs(along) / g.Len);
+            else
+            {
+                float half = g.Len * 0.5f;
+                float ac = across - g.Bend * along * along / half;
+                float wid = g.Width * (0.8f + 0.4f * (0.5f + 0.5f * _hillMask.Get(along * 0.0015f + k * 7, 3.3f)));
+                // ausgefranster Umriss mit Seitenrücken statt gleichmäßiger Kapsel
+                float lobe = _hill.Fbm(along * 0.0042f + k * 13.1f, ac * 0.0021f - k * 5.7f, 3);
+                wid *= 0.75f + 0.5f * Math.Clamp(0.5f + 0.7f * lobe, 0f, 1f);
+                float ua = MathF.Abs(along) / (half * (1f + 0.15f * _hillMask.Get(ac * 0.004f + k * 3.1f, 9.4f))), ub = MathF.Abs(ac) / wid;
+                // Kette: lange Grate, Enden laufen über ein Drittel der Länge aus; Massiv: rundlicher Block
+                float p = g.Kind == Chain ? 3.2f : 2.2f;
+                d = MathF.Pow(MathF.Pow(ua, p) + MathF.Pow(ub, p), 1f / p);
+                prof = g.Kind == Chain ? 1.4f : 1.3f;
+            }
+            float m = Smooth(1f, 0.12f, d);
+            // Vorberge: Hügelgürtel um das Gebirge, läuft weich ins Flachland aus
+            float foot = Smooth(2.1f, 0.8f, d);
             h += foot * 50f * (0.35f + 0.65f * (0.5f + 0.5f * _hill.Fbm(wx * 0.003f + 17f, wz * 0.003f, 4)));
             if (m <= 0) continue;
             float rid = Ridged(k == 0 ? _ridge : _ridge2, wx * 0.0016f, wz * 0.0016f, 5);
-            float hh = MathF.Pow(m, 1.4f) * (g.Height * (0.35f + 0.85f * rid));
+            float hh = g.Kind == Peak
+                ? MathF.Pow(m, prof) * g.Height * (0.6f + 0.55f * rid)
+                : MathF.Pow(m, prof) * g.Height * (0.35f + 0.85f * rid);
             h += hh;
             mtn = MathF.Max(mtn, m);
         }
@@ -221,6 +302,7 @@ public sealed class Landscape
         float gate = GateFactor(x, z);
         float rim = e > 0.86f ? (e - 0.86f) * (e - 0.86f) * 6500f * (1f - 0.6f * gate) : 0f;
         h -= gate * 18f * Smooth(0.55f, 1f, e);
+
         return (h + rim, mtn, rim);
     }
 
