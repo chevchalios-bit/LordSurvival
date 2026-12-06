@@ -123,6 +123,7 @@ Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemb
 | Seit | Gesucht | Für | Kandidaten | offen |
 |---|---|---|---|---|
 | 6.12. 21:13 | (Kandidat) Beutekiste aus Abandoned Props, 5 Zustände, ×0,90 → 1,12 × 0,74 × 0,76 m, Abgabe nach Bildern | TA, KISTE, POI | AS in Arbeit |
+| 6.12. 21:53 | Polstersofa 0,80–1,00 m tief (Gratis, sauberes Einzelmodell) | SITZ, POI | keins in fab_gratis; neue Quelle nötig (UE/AS) |
 | 6.12. 19:04 | Holztruhe mit Eisenbeschlag, ca. 1,0 × 0,62 × 0,6 m, Deckelfuge, Scharniere, Eckwinkel, Seitengriffe (ersetzt Code-Platzhalter Lagerkiste) | KISTE (QS-Wunsch) | U-Bahn `wood_box` (8 Varianten, prüfen); sonst offen | offen |
 | 6.12. 19:28 | **Vorrang (sperrt PR #12):** je 1 Sofa, Sessel/Stuhl, Bank + `Fireplace` (nicht Low_poly); info.json mit Sitzhöhe und Mitte der Sitzfläche; Kamin wird Modellvariante in `Fireplace.Build` | SITZ | Rural `Sofa_Wood`, Mansion `Sofa_Mixed_Old_02`, Rural `Chair_Wood_Worn_01` / Mansion `Chair_Mixed_Old_13`, Rural `Bench_Wood_S`, `Fireplace` | offen |
 | 6.12. 17:30 | Boxer-/Nahkampf-Idle | WD | MCO `MOB1_Stand_Relaxed_Fgt_v1/v4`, Sketchfab-Nahkampf (AR) | offen |
