@@ -5,8 +5,8 @@ from PIL import Image, ImageDraw, ImageFont
 B, GT, PH, OUT = sys.argv[1:5]
 os.makedirs(OUT, exist_ok=True)
 gt = json.load(open(GT))['clips']
-ANS = [('ich', ''), ('rechts', '_kopf'), ('links', '_kopf'), ('unten', '_kopf'), ('oben', '_kopf'), ('seite', '_kopf')]
-NAMEN = {'ich': 'Ich-Sicht (80°)', 'rechts': 'rechte Hand außen', 'links': 'linke Hand', 'unten': 'von unten', 'oben': 'von oben', 'seite': 'Seite'}
+ANS = [('ich', ''), ('rechts', '_kopf'), ('links', '_kopf'), ('unten', '_kopf'), ('oben', '_kopf'), ('profil_rechts', '_kopf'), ('gegenlicht', '_kopf'), ('seite', '_kopf')]
+NAMEN = {'ich': 'Ich-Sicht (80°)', 'rechts': 'rechte Hand außen', 'links': 'linke Hand', 'unten': 'von unten', 'oben': 'von oben', 'profil_rechts': 'Profil mit Kopf', 'gegenlicht': 'Gegenlicht (Durchsicht)', 'seite': 'Seite (TA-Pflicht)'}
 try:
     F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 22); FK = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 18)
 except OSError:

@@ -150,7 +150,7 @@ for part in SPEC.split(';'):
         ANS[name + '_kopf'] = dict(kameras=[
             ('rechts', a3(H_r, [0.22, 0.03, -0.03]), a3(H_r, [0, 0.02, -0.06])), ('links', a3(H_l, [-0.22, 0.02, -0.04]), a3(H_l, [0, 0.02, -0.06])),
             ('unten', a3(Mi, [0.03, -0.22, -0.07]), a3(Mi, [0, 0, -0.05])), ('oben', a3(H_r, [0.02, 0.22, 0.06]), a3(H_r, [0, 0, -0.05])),
-            ('seite', [au[0] + 1.1, au[1] - 0.15, au[2] - 0.25], [au[0], au[1] - 0.25, au[2] - 0.25]),
-                                            ('seite_links', [au[0] - 1.1, au[1] - 0.15, au[2] - 0.25], [au[0], au[1] - 0.25, au[2] - 0.25])])
+            ('profil_rechts', [au[0] + 1.1, au[1] - 0.15, au[2] - 0.25], [au[0], au[1] - 0.25, au[2] - 0.25]),
+                                            ('profil_links', [au[0] - 1.1, au[1] - 0.15, au[2] - 0.25], [au[0], au[1] - 0.25, au[2] - 0.25])])
         print('GLB', name)
 json.dump(ANS, open(os.path.join(OUTD, 'ansichten.json'), 'w'), indent=1)

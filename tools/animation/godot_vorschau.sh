@@ -22,7 +22,8 @@ k=[('ich',au,add(au,[0,-0.05,-1])),('rechts',add(hr,[0.22,0.03,-0.03]),add(hr,[0
 print(' '.join(f'--kamera {n}:{f(p)}:{f(z)}' for n,p,z in k))
 PY
 )
+  EXTRA=""; case "$N" in *_kopf) ;; *) EXTRA="--nur-eigene --ohne-gegenlicht";; esac   # Ich-Sicht-Modell ohne Kopf: nur Spielkamera
   VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json timeout 600 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver vulkan --path "$GAME" res://assets/materials/spiel_vorschau.tscn -- \
-    --inhalt "res://assets/animation/_vorschau/$N.glb" --name "$N" --nur-eigene --fov 80 --boden gelaende --gras_frei 2 $KAMS --aus "$AUS/$N" > "$AUS/$N.log" 2>&1
+    --inhalt "res://assets/animation/_vorschau/$N.glb" --name "$N" --fov 80 --boden gelaende --gras_frei 2 $KAMS $EXTRA --aus "$AUS/$N" > "$AUS/$N.log" 2>&1
   echo "BILD $N $(ls "$AUS/$N" | wc -l)"
 done
