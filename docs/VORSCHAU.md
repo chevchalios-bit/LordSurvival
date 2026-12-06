@@ -37,6 +37,7 @@ Ablage für die QS wie gewohnt in den Projektdateien unter `lordsurvival/bilder/
 | `--klasse Namensraum.Typ` | C#-Knoten, der seinen Inhalt selbst baut (z. B. VFX-Demo), mehrfach möglich | – |
 | `--bloecke ziegel` | Wand aus echten Spielblöcken (holz, blech, beton, ziegel, putz, stahl, stahlbeton) | – |
 | `--wand 4x3`, `--stufe 0..4` | Wandgröße in Blöcken, Schadensstufe | 4x3, 0 |
+| `--stufen` | Wand 5×2, Spalte 0–4 = Schadensstufe 0–4 (alle Stufen in einem Bild) | – |
 | `--name` | Dateiname und Ordner | vorschau |
 | `--zeit 10.5` | Uhrzeit (Spielstunden) | 10.5 |
 | `--wetter` | klar, bewoelkt, regen, nebel, gewitter | klar |

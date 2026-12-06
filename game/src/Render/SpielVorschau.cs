@@ -111,14 +111,15 @@ public partial class SpielVorschau : Node3D
             foreach (var mname in bl)
             {
                 if (!Enum.TryParse<BMat>(mname, true, out var bm)) { GD.PrintErr($"VORSCHAU: Baustoff {mname} unbekannt"); continue; }
-                var wm = A("wand", "4x3").Split('x');
+                var wm = A("wand", _a.ContainsKey("stufen") ? "5x2" : "4x3").Split('x');
                 int bw = int.Parse(wm[0]), bh = int.Parse(wm[1]);
                 float hp = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[Math.Clamp((int)F("stufe", 0), 0, 4)];
                 var st = new Structure(9, "Vorschau", 11);
                 for (int x = 0; x < bw; x++) for (int y = 0; y < bh; y++)
                 {
                     int id = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)bm, C = new Vector3(x - bw / 2f + 0.5f, y + 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
-                    st.Pieces[id].Hp = 1000f * hp;
+                    // --stufen: jede Spalte eine Schadensstufe 0..4 (Wand 5 breit), für QS-Bilder aller Stufen in einem Bild
+                    st.Pieces[id].Hp = 1000f * (_a.ContainsKey("stufen") ? new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[Math.Min(x, 4)] : hp);
                 }
                 _inhalt.AddChild(st.Instantiate());
             }
