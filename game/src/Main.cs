@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.30.0-cp";
+    public const string Version = "M2-0.31.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -292,6 +292,14 @@ public partial class Main : Node3D
             if (zn >= 0) { _sim.Tint[zn] = 77; pin = () => { _sim.X[zn] = zp.X; _sim.Z[zn] = zp.Y; _sim.Y[zn] = _w.Height(zp.X, zp.Y); _sim.Heading[zn] = faceN; _sim.State[zn] = ZState.Wander; _sim.Moving[zn] = 0.6f; }; }
             await Shot("zombie_nah", eyeN, 1.6f, zp + Vector2.Zero, -0.08f);
             await Shot("zombie_seite", zp + zs * 3.2f, 1.2f, zp, -0.02f);
+            if (zn >= 0 && _zr.UsesModels)
+            {
+                // Angriff (Mitte des Schlags) und Rennen in der Jagd
+                pin = () => { _sim.X[zn] = zp.X; _sim.Z[zn] = zp.Y; _sim.Y[zn] = _w.Height(zp.X, zp.Y); _sim.Heading[zn] = faceN; _sim.State[zn] = ZState.Chase; _sim.Moving[zn] = 0f; _sim.AttackCd[zn] = 0.75f; };
+                await Shot("zombie_angriff", eyeN, 1.6f, zp, -0.08f);
+                pin = () => { _sim.X[zn] = zp.X; _sim.Z[zn] = zp.Y; _sim.Y[zn] = _w.Height(zp.X, zp.Y); _sim.Heading[zn] = faceN; _sim.State[zn] = ZState.Chase; _sim.Moving[zn] = 3.4f; _sim.AttackCd[zn] = 0f; };
+                await Shot("zombie_rennen", zp + zs * 3.6f + zd * 0.5f, 1.3f, zp, -0.02f);
+            }
             pin = null;
             // Kleidung und Gefallene: Reihe von Figuren verschiedener Varianten, dazu drei Getötete
             _sim.Clear();
@@ -305,7 +313,7 @@ public partial class Main : Node3D
             }
             var eyeR = zp - zd * 7.5f;
             float faceR = MathF.Atan2(eyeR.X - zp.X, eyeR.Y - zp.Y);
-            pin = () => { for (int k = 0; k < row.Count; k++) { var q = zp + zs * (-4.2f + k * 1.2f); int zi = row[k]; _sim.X[zi] = q.X; _sim.Z[zi] = q.Y; _sim.Y[zi] = _w.Height(q.X, q.Y); _sim.Heading[zi] = faceR; _sim.State[zi] = ZState.Idle; } };
+            pin = () => { for (int k = 0; k < row.Count; k++) { var q = zp + zs * (-4.2f + k * 1.2f); int zi = row[k]; _sim.X[zi] = q.X; _sim.Z[zi] = q.Y; _sim.Y[zi] = _w.Height(q.X, q.Y); _sim.Heading[zi] = faceR; _sim.State[zi] = ZState.Idle; _sim.Moving[zi] = 0f; } };
             await Shot("zombie_kleidung", eyeR, 1.7f, zp, -0.05f);
             pin = null; _sim.Clear();
             for (int k = 0; k < 3; k++)
@@ -978,7 +986,9 @@ public partial class Main : Node3D
         _sim.IsBuildBox = box => _build != null && _build.RecOfBox(box) >= 0;
         _pop = new Population(_w, _sim) { Density = density };
         _zr = new ZombieRenderer();
-        _zr.Init(_sim, ZombieModel.Build(), ZombieModel.Build(true));
+        // Zombiemodelle mit Animation (assets/zombies), sonst die eigene Gliederfigur als Ersatz
+        var vat = OS.GetCmdlineUserArgs().Contains("--alte-zombies") ? null : ZombieVatSet.Load();
+        if (vat != null) _zr.InitModels(_sim, vat); else _zr.Init(_sim, ZombieModel.Build(), ZombieModel.Build(true));
         _worldRoot.AddChild(_zr);
 
         _player = new Player { Sim = _sim };

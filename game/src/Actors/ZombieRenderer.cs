@@ -35,6 +35,125 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         VisibleInstanceCount = 0,
     };
 
+    // ---- Modelle mit Vertex-Animation (ZombieVat.cs): ein MultiMesh je Variante und Stufe
+    private ZombieVatSet _vat;
+    private MultiMeshInstance3D[,] _vmm;
+    private float[][] _vbuf, _vsend;
+    private int[] _vn;
+    private float[][] _vbox;
+    private sbyte[] _clip;
+    private float[] _ct;
+    private ulong _lastUs;
+    public bool UsesModels => _vat != null;
+    public int Variants => _vat?.Variants.Count ?? 0;
+
+    public void InitModels(ZombieSim sim, ZombieVatSet set)
+    {
+        _sim = sim; _vat = set;
+        int nv = set.Variants.Count;
+        _vmm = new MultiMeshInstance3D[nv, 2];
+        _vbuf = new float[nv * 2][]; _vsend = new float[nv * 2][]; _vn = new int[nv * 2]; _vbox = new float[nv * 2][];
+        for (int v = 0; v < nv; v++)
+            for (int l = 0; l < 2; l++)
+            {
+                var mm = MakeMulti(set.Variants[v].Lods[l].Mesh); mm.InstanceCount = 256;
+                var mi = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = set.Variants[v].Lods[l].Mat, CastShadow = ShadowCastingSetting.On, TopLevel = true, Name = $"Z_{set.Variants[v].Name}_{l}" };
+                AddChild(mi);
+                _vmm[v, l] = mi;
+                _vbuf[v * 2 + l] = new float[256 * 16];
+                _vbox[v * 2 + l] = new float[6];
+            }
+        _clip = new sbyte[ZombieSim.Capacity]; _ct = new float[ZombieSim.Capacity];
+        Array.Fill(_clip, (sbyte)-1);
+        CastShadow = ShadowCastingSetting.Off;
+    }
+
+    private static readonly string[] ClipNames = { "idle", "gehen", "schlurfen", "rennen", "angriff", "treffer", "umfallen", "liegen", "kriechen" };
+
+    private void RefreshModels(Camera3D cam)
+    {
+        ulong now = Time.GetTicksUsec();
+        float dt = _lastUs == 0 ? 0f : Math.Clamp((now - _lastUs) / 1e6f, 0f, 0.1f);
+        _lastUs = now;
+        var cp = cam.GlobalPosition;
+        var cf = -cam.GlobalTransform.Basis.Z;
+        float d2max = DrawDistance * DrawDistance;
+        int nv = _vat.Variants.Count;
+        Array.Clear(_vn);
+        for (int k = 0; k < _vbox.Length; k++) { var b = _vbox[k]; b[0] = b[1] = b[2] = float.MaxValue; b[3] = b[4] = b[5] = float.MinValue; }
+        int total = 0, far = 0; CorpsesDrawn = 0;
+
+        void Put(int v, int l, float x, float y, float z, float heading, float scale, int clip, float t, float tint)
+        {
+            int slot = v * 2 + l;
+            ref float[] tb = ref _vbuf[slot];
+            int n = _vn[slot];
+            if ((n + 1) * 16 > tb.Length) Array.Resize(ref tb, tb.Length * 2);
+            var basis = new Basis(Vector3.Up, heading).Scaled(new Vector3(scale, scale, scale));
+            int o = n * 16;
+            tb[o + 0] = basis.X.X; tb[o + 1] = basis.Y.X; tb[o + 2] = basis.Z.X; tb[o + 3] = x;
+            tb[o + 4] = basis.X.Y; tb[o + 5] = basis.Y.Y; tb[o + 6] = basis.Z.Y; tb[o + 7] = y;
+            tb[o + 8] = basis.X.Z; tb[o + 9] = basis.Y.Z; tb[o + 10] = basis.Z.Z; tb[o + 11] = z;
+            tb[o + 12] = clip; tb[o + 13] = t; tb[o + 14] = tint; tb[o + 15] = 0;
+            _vn[slot] = n + 1;
+            var b = _vbox[slot];
+            b[0] = MathF.Min(b[0], x); b[1] = MathF.Min(b[1], y); b[2] = MathF.Min(b[2], z);
+            b[3] = MathF.Max(b[3], x); b[4] = MathF.Max(b[4], y); b[5] = MathF.Max(b[5], z);
+            total++; if (l == 1) far++;
+        }
+
+        for (int i = 0; i < ZombieSim.Capacity; i++)
+        {
+            if (_sim.State[i] == ZState.Free) { _clip[i] = -1; continue; }
+            int tint = _sim.Tint[i];
+            var vd = _vat.Variants[tint % nv];
+            bool shuffler = (tint * 7 + 3) % 10 < 3;
+            float speed = _sim.Moving[i];
+            string name = ZombieAnim.Pick(_sim.State[i] == ZState.Chase, _sim.Sleep[i] != 0, speed, _sim.AttackCd[i], shuffler);
+            int ci = _vat.ClipOf(vd, name);
+            if (name == "angriff") _ct[i] = 1.25f - _sim.AttackCd[i];
+            else
+            {
+                if (_clip[i] != ci)
+                {
+                    bool loco = _clip[i] >= 1 && _clip[i] <= 3 && ci >= 1 && ci <= 3;
+                    if (!loco) _ct[i] = _clip[i] < 0 ? (float)((i * 0.618) % 1.0) * 2f : 0f;   // versetzte Phasen
+                }
+                _ct[i] += dt * ZombieAnim.Rate(vd, name, speed, _sim.Scale[i] * vd.Norm);
+                if (_ct[i] > 600f) _ct[i] -= 600f;
+            }
+            _clip[i] = (sbyte)ci;
+            float dx = _sim.X[i] - cp.X, dz = _sim.Z[i] - cp.Z, dy = _sim.Y[i] - cp.Y;
+            float d2 = dx * dx + dz * dz;
+            if (d2 > d2max) continue;
+            if (d2 > 900f && (dx * cf.X + dy * cf.Y + dz * cf.Z) < -0.2f * MathF.Sqrt(d2 + dy * dy)) continue;
+            Put(tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, _sim.X[i], _sim.Y[i], _sim.Z[i], _sim.Heading[i], _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f);
+        }
+        for (int c = 0; c < _sim.CorpseCount; c++)
+        {
+            ref var k = ref _sim.Corpses[c];
+            if (k.Age > ZombieSim.CorpseLife) continue;
+            float dx = k.X - cp.X, dz = k.Z - cp.Z;
+            float d2 = dx * dx + dz * dz;
+            if (d2 > 200f * 200f) continue;
+            var vd = _vat.Variants[k.Tint % nv];
+            bool falling = k.Age < vd.FallTime;
+            int ci = _vat.ClipOf(vd, falling ? "umfallen" : "liegen");
+            Put(k.Tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, k.X, k.Y, k.Z, k.Heading, k.Scale * vd.Norm, ci, falling ? k.Age : (k.Age - vd.FallTime) * 0.5f, ((k.Tint * 37) & 255) / 255f);
+            CorpsesDrawn++;
+        }
+        VisibleCount = total; FarCount = far;
+        for (int v = 0; v < nv; v++)
+            for (int l = 0; l < 2; l++)
+            {
+                int slot = v * 2 + l;
+                var mm = _vmm[v, l];
+                Upload(mm.Multimesh, _vbuf[slot], ref _vsend[slot], _vn[slot]);
+                var b = _vbox[slot];
+                if (_vn[slot] > 0) mm.CustomAabb = new Aabb(new Vector3(b[0] - 2.5f, b[1] - 1, b[2] - 2.5f), new Vector3(b[3] - b[0] + 5, b[4] - b[1] + 4, b[5] - b[2] + 5));
+            }
+    }
+
     public void Init(ZombieSim sim, Mesh mesh, Mesh farMesh = null)
     {
         _sim = sim;
@@ -51,6 +170,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
     public void Refresh(Camera3D cam)
     {
         if (_sim == null) return;
+        if (_vat != null) { RefreshModels(cam); return; }
         var cp = cam.GlobalPosition;
         var cf = -cam.GlobalTransform.Basis.Z;
         float d2max = DrawDistance * DrawDistance;

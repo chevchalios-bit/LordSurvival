@@ -1,0 +1,107 @@
+using System;
+using System.Collections.Generic;
+using System.Text.Json;
+using Godot;
+
+namespace LordSurvival.Actors;
+
+/// <summary>
+/// Zombiemodelle mit Vertex-Animations-Textur (Test-Zombies aus MakeHuman/MPFB, CC0; Lizenzliste docs/LIZENZEN.md).
+/// Je Variante zwei Detailstufen (nah ≈14.200, fern ≈3.800 Dreiecke), 9 Clips. Gebündelt: ein MultiMesh je Variante und Stufe (Kapitel 10e).
+/// Daten in res://assets/zombies (erzeugt mit tools/zombies/import_zombies.gd).
+/// </summary>
+public sealed class ZombieVatSet
+{
+    public const string Dir = "res://assets/zombies";
+    public sealed class Clip { public string Name; public int Row, Frames; public bool Loop; public float Speed; }
+    public sealed class Lod { public Mesh Mesh; public ShaderMaterial Mat; public int Vertices, Rows, Tris; public Clip[] Clips; }
+    public sealed class Variant { public string Name; public Lod[] Lods = new Lod[2]; public Dictionary<string, int> ClipIndex = new(); public float WalkSpeed, ShuffleSpeed, RunSpeed; public float FallTime; public float Height = 1.75f, Norm = 1f; }
+    public readonly List<Variant> Variants = new();
+    public float Fps;
+    public const float MinHeight = 1.40f;   // gebeugte Ruhehaltung (aufrecht etwa 1,58 m)
+
+    public static bool Available => ResourceLoader.Exists(Dir + "/zombies.json") || FileAccess.FileExists(Dir + "/zombies.json");
+
+    /// <summary>Lädt alle Varianten. withGpu=false: nur Daten (Tests ohne Fenster).</summary>
+    public static ZombieVatSet Load(bool withGpu = true)
+    {
+        if (!FileAccess.FileExists(Dir + "/zombies.json")) return null;
+        using var doc = JsonDocument.Parse(FileAccess.GetFileAsString(Dir + "/zombies.json"));
+        var set = new ZombieVatSet { Fps = doc.RootElement.GetProperty("fps").GetSingle() };
+        var shader = withGpu ? GD.Load<Shader>("res://shaders/zombie_vat.gdshader") : null;
+        foreach (var ve in doc.RootElement.GetProperty("variants").EnumerateArray())
+        {
+            var v = new Variant { Name = ve.GetProperty("name").GetString() };
+            // Erwachsenengröße sicherstellen: zu kleine Modelle (gebeugt unter 1,40 m) hochskalieren
+            if (ve.TryGetProperty("height", out var he)) { v.Height = he.GetSingle(); v.Norm = MathF.Max(1f, MinHeight / MathF.Max(0.5f, v.Height)); }
+            Texture2D alb = null, nor = null, rou = null;
+            if (withGpu)
+            {
+                alb = ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_albedo.res"));
+                nor = ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_normal.res"));
+                rou = ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_rough.res"));
+            }
+            for (int l = 0; l < 2; l++)
+            {
+                var le = ve.GetProperty("lod" + l);
+                var lod = new Lod
+                {
+                    Vertices = le.GetProperty("vertices").GetInt32(), Rows = le.GetProperty("rows").GetInt32(), Tris = le.GetProperty("tris").GetInt32(),
+                    Mesh = GD.Load<Mesh>($"{Dir}/{v.Name}_lod{l}.res"),
+                };
+                var clips = new List<Clip>();
+                foreach (var ce in le.GetProperty("clips").EnumerateArray())
+                    clips.Add(new Clip { Name = ce.GetProperty("name").GetString(), Row = ce.GetProperty("row").GetInt32(), Frames = ce.GetProperty("frames").GetInt32(), Loop = ce.GetProperty("loop").GetBoolean(), Speed = ce.GetProperty("speed").GetSingle() });
+                lod.Clips = clips.ToArray();
+                if (withGpu)
+                {
+                    var m = new ShaderMaterial { Shader = shader };
+                    m.SetShaderParameter("vat_pos", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_lod{l}_vpos.res")));
+                    m.SetShaderParameter("vat_nrm", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_lod{l}_vnrm.res")));
+                    m.SetShaderParameter("vat_vertices", lod.Vertices);
+                    m.SetShaderParameter("vat_fps", set.Fps);
+                    var arr = new Godot.Collections.Array();
+                    for (int k = 0; k < 12; k++) arr.Add(k < lod.Clips.Length ? new Vector4(lod.Clips[k].Row, lod.Clips[k].Frames, lod.Clips[k].Loop ? 1 : 0, 0) : Vector4.Zero);
+                    m.SetShaderParameter("clips", arr);
+                    m.SetShaderParameter("albedo_tex", alb);
+                    m.SetShaderParameter("normal_tex", nor);
+                    m.SetShaderParameter("rough_tex", rou);
+                    lod.Mat = m;
+                }
+                v.Lods[l] = lod;
+            }
+            for (int k = 0; k < v.Lods[1].Clips.Length; k++) v.ClipIndex[v.Lods[1].Clips[k].Name] = k;
+            float Sp(string n, float dflt) => v.ClipIndex.TryGetValue(n, out int k) && v.Lods[1].Clips[k].Speed > 0.2f ? v.Lods[1].Clips[k].Speed : dflt;
+            v.WalkSpeed = Sp("gehen", 1.2f); v.ShuffleSpeed = Sp("schlurfen", 0.9f); v.RunSpeed = Sp("rennen", 3.5f);
+            v.FallTime = v.ClipIndex.TryGetValue("umfallen", out int fi) ? v.Lods[1].Clips[fi].Frames / set.Fps : 1.3f;
+            set.Variants.Add(v);
+        }
+        return set.Variants.Count > 0 ? set : null;
+    }
+
+    public int ClipOf(Variant v, string name) => v.ClipIndex.TryGetValue(name, out int k) ? k : 0;
+}
+
+/// <summary>Wahl von Clip und Clip-Zeit je Figur aus dem Simulationszustand (Gehen, Schlurfen, Rennen, Angriff, Schlaf, Umfallen/Liegen).</summary>
+public static class ZombieAnim
+{
+    public const float AttackLen = 1.0f;
+
+    /// <summary>Clipname für einen lebenden Zombie. speed in m/s (Simulation), shuffler: Figur hinkt.</summary>
+    public static string Pick(bool chase, bool sleep, float speed, float attackCd, bool shuffler)
+    {
+        if (sleep) return "liegen";
+        if (attackCd > 1.25f - AttackLen && attackCd > 0.05f) return "angriff";
+        if (speed < 0.12f) return "idle";
+        if (chase && speed > 1.9f) return "rennen";
+        return shuffler ? "schlurfen" : "gehen";
+    }
+
+    /// <summary>Wiedergabetempo: Fortbewegungs-Clips laufen mit der echten Geschwindigkeit (kein Rutschen der Füße), Rest mit 1.</summary>
+    public static float Rate(ZombieVatSet.Variant v, string clip, float speed, float scale)
+    {
+        float natural = clip switch { "gehen" => v.WalkSpeed, "schlurfen" => v.ShuffleSpeed, "rennen" => v.RunSpeed, _ => 0f };
+        if (natural <= 0f) return 1f;
+        return Math.Clamp(speed / (natural * MathF.Max(0.5f, scale)), 0.3f, 2.5f);
+    }
+}
