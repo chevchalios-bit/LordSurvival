@@ -158,7 +158,7 @@ public sealed class Containers
 
     // ------------------------------------------------------------------ Modell der Lagerkiste
 
-    private static StandardMaterial3D _band, _wood;
+    private static StandardMaterial3D _band, _wood, _seam;
 
     /// <summary>
     /// Bretterholz der Lagerkiste: eigene Bretterstruktur (6 Bretter je Meter, dunkle Fugen, Maserung längs), Dreiplanar im
@@ -179,7 +179,7 @@ public sealed class Containers
             float seam = inPlank < 0.035f || inPlank > 0.965f ? 0.45f : 1f;
             for (int y = 0; y < H; y++)
             {
-                float grain = 0.92f + 0.08f * MathF.Sin((y * 0.11f + plank * 7f) + 2.5f * MathF.Sin(x * 0.09f + plank));
+                float grain = 0.92f + 0.08f * MathF.Sin(y * MathF.Tau * 5f / H + plank * 7f + 2.5f * MathF.Sin(x * 0.09f + plank));   // kachelt in y ohne Naht
                 float v = tone[plank] * grain * seam;
                 img.SetPixel(x, y, new Color(0.47f * v, 0.33f * v, 0.21f * v));
             }
@@ -188,32 +188,81 @@ public sealed class Containers
         _wood = new StandardMaterial3D
         {
             AlbedoTexture = ImageTexture.CreateFromImage(img), Roughness = 0.82f,
-            Uv1Triplanar = true, Uv1WorldTriplanar = false, Uv1Scale = new Vector3(1, 1, 1),
+            Uv1Triplanar = true, Uv1WorldTriplanar = false, Uv1TriplanarSharpness = 40f, Uv1Scale = new Vector3(1, 1, 1),
             TextureFilter = BaseMaterial3D.TextureFilterEnum.LinearWithMipmapsAnisotropic,
         };
         return _wood;
     }
 
     /// <summary>
-    /// Holztruhe aus Brettern mit Deckel und zwei Eisenbändern (eigenes Holzmaterial, kein Gebäudeshader). Kollision = Kastenform der Truhe (sie ist ein Kasten),
-    /// Deckelleiste und Bänder liegen innerhalb von 2 cm und brauchen keine eigene.
+    /// Holztruhe mit Eisenbeschlag (Bild-QS 17:51): Kasten und abgesetzter Deckel mit dunkler Fuge, zwei Bänder über Kasten
+    /// und Deckel, Eckwinkel an allen acht Ecken, zwei Scharniere hinten, Überfalle vorne, U-Griffe an den Seiten.
+    /// Kollision = Außenkasten der Truhe (sie ist ein Kasten, die Beschläge stehen höchstens 3 cm vor).
+    /// Alle Beschläge in einem Netz, der Deckel in einem zweiten: drei Zeichenaufrufe je Truhe.
     /// </summary>
     public static Interactable BuildStorage(InteractWorld iw, Node parent, Vector3 pos, float yaw, string name = "Lagerkiste")
     {
         _band ??= new StandardMaterial3D { AlbedoColor = new Color(0.24f, 0.24f, 0.25f), Metallic = 0.35f, Roughness = 0.55f };
-        var size = new Vector3(1.0f, 0.62f, 0.6f);
+        _seam ??= new StandardMaterial3D { AlbedoColor = new Color(0.08f, 0.06f, 0.045f), Roughness = 1f };
+        const float W = 1.0f, D = 0.6f, H = 0.62f, BodyH = 0.47f, LidH = 0.13f, Gap = 0.02f;
         var wood = WoodMat();
-        var it = iw.Create(parent, IKind.Station, pos, yaw, new Vector3(0, size.Y / 2, 0), size, wood, name);
+        var it = iw.Create(parent, IKind.Station, pos, yaw, new Vector3(0, H / 2, 0), new Vector3(W, H, D), wood, name);
+        // Kastenmesh von Interactable.Create auf den Unterteil kürzen (Kollision bleibt der ganze Kasten)
+        foreach (var c in it.Body.GetChildren())
+            if (c is MeshInstance3D mi) { mi.Mesh = new BoxMesh { Size = new Vector3(W, BodyH, D), Material = wood }; mi.Position = new Vector3(0, BodyH / 2 - H / 2, 0); }
         var p = it.Pivot;
-        // Deckel etwas breiter (ohne frei laufende Querleiste, QS P2)
-        p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.03f, 0.06f, 0.63f), Material = wood }, Position = new Vector3(0, size.Y + 0.01f, 0) });
+        float lidY = BodyH + Gap + LidH / 2;
+
+        var lid = new SurfaceTool(); lid.Begin(Mesh.PrimitiveType.Triangles);
+        Box(lid, new Vector3(W + 0.02f, LidH, D + 0.02f), new Vector3(0, lidY, 0));
+        var seam = new SurfaceTool(); seam.Begin(Mesh.PrimitiveType.Triangles);
+        Box(seam, new Vector3(W - 0.03f, Gap + 0.004f, D - 0.03f), new Vector3(0, BodyH + Gap / 2, 0));
+
+        var m = new SurfaceTool(); m.Begin(Mesh.PrimitiveType.Triangles);
+        float t = 0.006f;   // Blechstärke
+        // Bänder: Kasten und Deckel getrennt, damit die Fuge sichtbar bleibt
         foreach (float x in new[] { -0.32f, 0.32f })
-            p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.05f, size.Y + 0.045f, 0.636f), Material = _band }, Position = new Vector3(x, (size.Y + 0.045f) / 2, 0) });   // vom Boden bis knapp über den Deckel (QS P2)
-        // Griffe an den Seiten, Überfalle vorne
-        foreach (float x in new[] { -0.515f, 0.515f })
-            p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.03f, 0.04f, 0.18f), Material = _band }, Position = new Vector3(x, size.Y * 0.7f, 0) });
-        p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.08f, 0.12f, 0.02f), Material = _band }, Position = new Vector3(0, size.Y - 0.05f, size.Z / 2 + 0.012f) });
+        {
+            Box(m, new Vector3(0.05f, BodyH, D + 2 * t), new Vector3(x, BodyH / 2, 0));
+            Box(m, new Vector3(0.05f, LidH + t, D + 0.02f + 2 * t), new Vector3(x, lidY + t / 2, 0));
+        }
+        // Eckwinkel: je Ecke zwei Bleche (Vorder-/Rückseite und Seite), unten am Kasten und oben am Deckel
+        foreach (float sx in new[] { -1f, 1f })
+            foreach (float sz in new[] { -1f, 1f })
+                foreach (var (y, w, d, h) in new[] { (0.06f, W, D, 0.12f), (lidY + 0.005f, W + 0.02f, D + 0.02f, LidH - 0.01f) })
+                {
+                    Box(m, new Vector3(0.11f, h, t), new Vector3(sx * (w / 2 - 0.055f + t), y, sz * (d / 2 + t / 2)));
+                    Box(m, new Vector3(t, h, 0.11f), new Vector3(sx * (w / 2 + t / 2), y, sz * (d / 2 - 0.055f + t)));
+                }
+        // Scharniere hinten: Blatt am Deckel, Blatt am Kasten, Rolle in der Fuge
+        foreach (float x in new[] { -0.17f, 0.17f })
+        {
+            Box(m, new Vector3(0.08f, 0.09f, t), new Vector3(x, BodyH + Gap + 0.045f, -(D / 2 + 0.01f + t / 2)));
+            Box(m, new Vector3(0.08f, 0.09f, t), new Vector3(x, BodyH - 0.045f, -(D / 2 + t / 2)));
+            Box(m, new Vector3(0.09f, 0.022f, 0.022f), new Vector3(x, BodyH + Gap / 2, -(D / 2 + 0.008f)));
+        }
+        // Überfalle vorne: Lasche am Deckel über die Fuge, Krampe am Kasten
+        Box(m, new Vector3(0.06f, 0.13f, t), new Vector3(0, BodyH + Gap + 0.02f - 0.025f, D / 2 + 0.01f + t / 2));
+        Box(m, new Vector3(0.025f, 0.035f, 0.02f), new Vector3(0, BodyH - 0.06f, D / 2 + 0.01f));
+        // U-Griffe an den Seiten: Grundplatte, zwei Stützen, Griffstange
+        foreach (float sx in new[] { -1f, 1f })
+        {
+            Box(m, new Vector3(t, 0.06f, 0.24f), new Vector3(sx * (W / 2 + t / 2), 0.34f, 0));
+            foreach (float z in new[] { -0.09f, 0.09f }) Box(m, new Vector3(0.03f, 0.022f, 0.022f), new Vector3(sx * (W / 2 + 0.018f), 0.34f, z));
+            Box(m, new Vector3(0.022f, 0.022f, 0.2f), new Vector3(sx * (W / 2 + 0.03f), 0.34f, 0));
+        }
+        foreach (var (st, mat) in new[] { (lid, (Material)wood), (seam, _seam), (m, _band) })
+        {
+            st.GenerateTangents();
+            p.AddChild(new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = mat, VisibilityRangeEnd = 110f });
+        }
         return it;
+    }
+
+    private static void Box(SurfaceTool st, Vector3 size, Vector3 at)
+    {
+        var b = new BoxMesh { Size = size };
+        st.AppendFrom(b, 0, new Transform3D(Basis.Identity, at));
     }
 }
 
