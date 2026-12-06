@@ -1,6 +1,6 @@
 # Asset-Katalog LordSurvival
 
-Stand: 6.12.2026, 16:30 Uhr · geführt vom Asset-Verteiler (Thread „Neue Assets verteilen und katalogisieren“)
+Stand: 6.12.2026, 17:40 Uhr · geführt vom Asset-Verteiler (Thread „Neue Assets verteilen und katalogisieren“)
 Kopie in den Projektdateien: `lordsurvival/assets/KATALOG.md` (beide Fassungen sind gleich, das Repo ist maßgeblich).
 Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md` die Pflichtliste; dieser Katalog führt alles, auch was noch nicht eingebaut ist.
 
@@ -63,28 +63,34 @@ Alle roten Dateien einzeln: `docs/LIZENZ_ROT.txt` (Prüfung `tools/waffen/rot_pr
 
 Nicht übernommen (🔴, nur Info): iiMothMan, Pants (7DtD-Mods), Misriah (hkx), Revolvers of the Wasteland (FO4); P90 = NC.
 
-## 3. Erwartete Zugänge (Fab-Gratisliste, Freigabe Lord 6.12. 16:22)
+## 3. Fab-Gratislieferung (Freigabe Lord 6.12. 16:22, abgelegt 6.12. 17:33)
 
-Ablage jeweils `I:\LordSurvival\_quellen\texturen\fab_gratis\<paket>\`. Status bei allen: `angefragt` (UE holt), sofern nicht anders vermerkt.
+Alles liegt roh unter `I:\LordSurvival\_quellen\texturen\fab_gratis\<Ordner>\` (zusammen 7,2 GB; FBX/OBJ/GLB mit PNG/JPG, teils TGA; Audio WAV/MP3/OGG). Ordner, die aus Unreal exportiert wurden, haben ein `manifest.json` (Assets, Skelett, Materialslots). Lizenz bei allen 🟡 Fab-Standard (gratis, jede Engine, Rohdateien nicht weitergeben). Status bei allen `roh`, Umwandlung durch **AS**.
+**Lords Regeln:** nur saubere Einzelmodelle, keine Scans oder Dioramen, keine Dubletten.
 
-| Block | Paket | Ampel | Umwandlung | Einbau / Hinweis an |
-|---|---|---|---|---|
-| 0 | MoCap Online „Free Animation Pack“, MoCap Central „MC Sample Animation Pack“ | 🟡 Fab | AS | AR (Retarget auf LS-Mensch), SPIEL |
-| 0 | Tony Flanagan „Zombie Number 7/8/10 – Animated“, „Zombie Crawl – Animated“ | 🟡 Fab | AS (glb + VAT) | AR (Abnahme), SPIEL, VFX |
-| 0 | wellweldedgames „Zombie Lite + Dismemberment System“ | 🟡 Fab | AS | VFX (Zerteilen), SPIEL, AR |
-| 0 | Abandoned World „Modular Subway Tunnels“ (nur bis 15.12. gratis, erst Bibliothek) | 🟡 Fab | AS (später) | WELT, TA |
-| A | Megascans „Residential European Rural Furniture …“, „Historic Mansion Furniture …“ | 🟡 Fab | AS | SPIEL (Deko frei setzbar), TA |
-| A | Megascans „Broadleaf Lady Palm“, „Boxwood“, „Lady Fern“, „Flower Pot“ | 🟡 Fab | AS | SPIEL (Deko), WELT (Farn), TA |
-| B | Megascans Lampen: Fluorescent Ceiling, Metal Pendant, Wooden Floor, Rusty Bulkhead, Hazard, Office Lamp | 🟡 Fab | AS | SPIEL (Lichter), TA (Lichtquellen) |
-| B | Megascans „Industrial Abandoned Factory Debris …“, „Industrial Interior Construction …“ | 🟡 Fab | AS | WELT (POI), SPIEL |
-| C | Megascans „Old Stove“ (beide), „Blacksmith Anvil“ (alle), „Worn Metal Workbench“ | 🟡 Fab | AS | SPIEL (Stationen) |
-| C | Old Gas Stove and Oven, Big Old Rusted Oven, Rusty stove, Retro Kitchen Appliance Pack, Free Restaurant Kitchen Sample, Infinity Refrigerator, Vending Fridge Pack | 🟡 Fab | AS | SPIEL (Küche, Behälter) |
-| C | Old diesel generator (SKRUNDA), Electric Generator (EdwinCGStudio), Blacksmith's Forge (3DForge), Construction Site VOL. 2 (Dekogon) | 🟡 Fab | AS | SPIEL (Strom, Schmiede), WELT (Baustelle) |
-| D | Post Apocalypse Survivor Kitbash, Scrapyard Pack, Urban City Props Mini Set, Abandoned Props Free Sample, Old Abandoned Rusty Cars, Megascans „Unfinished Building“ | 🟡 Fab | AS | WELT (Wracks, POI), SPIEL |
-| – | Sketchfab CC BY Nahkampf: bumstrum Brecheisen/Messer, 1Matzh Fäuste, relloksator Rohr; Mixamo-Clips (Wunsch WD: Boxer-/Nahkampf-Idle auf Manny für Faust- und Messerpose) | 🟡 CC BY / Mixamo | AS | AR, WD · wartet auf Lords Login |
-| D (M3) | Doomsday Pickup Truck, Post Apocalyptic Motorcycle | 🟡 Fab | später | zurückgestellt bis M3 |
-| E | Free Thunder Sounds, Horror Ambient Pack_01, Hove Audio Vocalizations LITE + Health & Damage, Footsteps Vol. 02, Interface & Item Sounds | 🟡 Fab | AS (OGG wie Sonniss) | SPIEL (Klänge), UI (UI-Klänge) |
-| E | Musik: LAMENT Free Starter Pack, Dark Ambient „Into Insanity Vol. 2“ | 🟡 Fab | AS | SPIEL (Musik) |
+| Gruppe | Ordner (in `fab_gratis\`) | Inhalt / Technik | Einbau / Hinweis an |
+|---|---|---|---|
+| Animation | `MCO_Mocap_Basics` | UE4-Mannequin + 39 Clips: Gehen (Power, Cheerful, Look Around, Scared), MOB1 Gehen/Joggen/Rennen/Ducken/Idle, **Kampfhaltung `MOB1_Stand_Relaxed_Fgt_v1/v4`**, Tod, Gespräch; je mit/ohne Wurzelbewegung (`_IP`/`_IPC`) | AR (Retarget LS-Mensch), WD (Kampfhaltung für Faust/Messer), SPIEL |
+| Animation | `MC_Sample` | MCUE5v2 (eigenes UE5-Skelett) m/w, 127 Clips: **`UndeadFours` (Zombie auf allen vieren)**, `ProneCrawl` (Kriechen), `InjuredBelly` (verletzt gehen, zu Boden), `Drunk_Loco_Walk` (taumeln), `Ready_Fight_…_Knockdown`, `StandDrillLow`; dazu Verkaufsautomat (8 Static Meshes), Buch | AR (Zombie- und Verletzt-Clips), SPIEL, VFX (Knockdown/Ragdoll-Übergang) |
+| Zombies | `Zombie_Number_7_Animated`, `_8_`, `_10_` | Tony Flanagan, je `source/zom_*.glb` mit Animationen + 2K-Texturen (Körper, Hose) | AS (glb + VAT nach LS-Mensch), AR (Abnahme), SPIEL, VFX |
+| Stationen | `Blacksmith_Anvil` (×4), `Blacksmith_s_Forge`, `Worn_Metal_Workbench`, `Rusty_Metal_Workbench`, `Electric_Generator`, `Old_diesel_generator` | Amboss, Schmiede, Werkbänke, 2 Generatoren | SPIEL (Stationen, Strom) |
+| Küche | `Old_Stove`, `Old_Gas_Stove_and_Oven`, `Big_Old_Rusted_Oven`, `Retro_Kitchen_Appliance_Pack`, `Free_Restaurant_Kitchen_Sample`, `Vending_Fridge_Pack_LOWPOLY`, `InfinityAssets` (Kühlschränke) | Öfen, Retro-Küche, Restaurantküche, Kühlschränke | SPIEL (Küche, Behälter) |
+| Möbel | 20× `Residential_European_Rural_Furniture_*` (Bett, Bank, Stühle, Kommoden, Nachttisch, Tellerregal, Regale, Sofa, Hocker, Tische, Waschtisch), 7× `Historic_Mansion_Furniture_*` (Stühle, 2 Schreibtische, Kommode, Sofa, Schrank) | Megascans | SPIEL (Deko frei setzbar, Kollision nach Form), TA |
+| Kamine | `Fireplace`, `Fireplace_Low_poly`, `Candlestick___Chandelier___Candle_Holder` | 2 Kamine (+ Kerzenleuchter) | SPIEL, VFX (Feuer) |
+| Pflanzen | `Boxwood`, `Broadleaf_Lady_Palm`, `Lady_Fern`, `Flower_Pot` | Megascans | SPIEL (Deko), WELT (Farn), TA |
+| Lampen | `Fluorescent_Ceiling_Lamp`, `Rusty_Bulkhead_Light`, `Hazard_Light`, `Wooden_Floor_Lamp`, `Urban_Office_Equipment_Lamp_Metal_Old`, `Industrial_Interior_Construction_Equipment_Lamp_S`, `Industrial_Wall_Light`, `Historic_Medieval_Library_Chandelier_Metal_Rusty_01`, `Game_Ready___Free_Table_Lamp`, `Vintage_desk_lamp`, `Old_Lantern`, `Woodsman_Collection_Railroad_Lantern`, `Lighting_Fixtures_Set_1_Free`, `Flood_light_02` | Innen- und Arbeitslampen | SPIEL (Lichter als Deko), TA (Lichtquellen, Schatten) |
+| Straße | `Street_Lamp`, `Free_Street_Lights_Pack_01`, `Bus_Stop_Shelters_Signs_Pack_Australian` (5 Haltestellen) | Laternen, Bushaltestellen | WELT (Straßen, Orte), TA |
+| Trümmer | `Industrial_Abandoned_Factory_Debris_*` (4), `Industrial_Abandoned_Factory_Rubble_Pile_Brick_L` | Megascans Fabrikschutt | WELT (POI-Zustände zerstört), VFX |
+| Baustelle | `Construction_VOL2` | Dekogon, aus Unreal mit manifest | WELT (POI), SPIEL |
+| Endzeit | `FREE_Post_Apocalypse_Survivor_Environment_Kitbash_set`, `Post_Apocalyptic_Survival_Urban_City_Props_Mini_Set_6_Free_G`, `Abandoned_Props_Free_Sample_10_props_Clean___Worn___Abandone` | Kitbash, Stadt-Requisiten, verlassene Requisiten | WELT (POI), SPIEL |
+| Fahrzeuge | `4x4_Overland_SUV_…`, `ZIS_42_Soviet_Military_Truck`, `Semi_Truck`, `Semi_Truck_Gameready`, `Fire_Truck`, `PAZ_652` (Bus), `Doomsday_Pickup_Truck_…`, `Post_Apocalyptic_Motorcycle_…` | 8 Fahrzeuge | WELT (Wracks als Deko jetzt), Fahrbares erst M3 · zurückgestellt |
+| Klang | `Essential_Ambience_SFX`, `Free_City_Nature_Sounds`, `Male_Character_Vocalizations_Sound_Effects_Pack_LITE_Edition`, `Health_Damage_System_Sound_Effects_Pack` | Umgebung, Stimmen, Schaden | AS (OGG wie Sonniss), SPIEL, UI |
+| Musik | `LAMENT___Post_Apocalyptic_Horror_Music___Free_Starter_Pack` | Musik, niedrige Priorität | SPIEL |
+| U-Bahn | `ModularSubwayTunnels` | wird noch exportiert | WELT (W7), TA · angefragt |
+| Nahkampf | Sketchfab CC BY: bumstrum Brecheisen/Messer, 1Matzh Fäuste, relloksator Rohr; Mixamo | 🟡 CC BY / Mixamo | AS → AR, WD · wartet auf Lords Login |
+
+**Ausgeschlossen (nicht verwenden, Lord-Regeln):** rotes Wrack, Crushed Classic, Traktor-Scan, Bus House, Bus Depot, `Rusty_stove_photogrammetry`, Old Abandoned Rusty Cars.
+Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemberment, Megascans „Unfinished Building“, Old Stove 2. Variante prüfen, Free Thunder Sounds, Horror Ambient Pack_01, Footsteps Vol. 02, Interface & Item Sounds, Dark Ambient „Into Insanity“.
 
 ## 4. Doppelarbeit: Absprachen und Auffälligkeiten
 
@@ -105,3 +111,4 @@ Ablage jeweils `I:\LordSurvival\_quellen\texturen\fab_gratis\<paket>\`. Status b
 | 6.12. 16:52 | WZ: MP9 fertig (rot, PR #6), Malorian als rot bestätigt, Liste docs/LIZENZ_ROT.txt | WD, QS |
 | 6.12. 16:53 | QS: Lizenzen der vier Waffen ok, „QS ok“ gesperrt bis Budget (TA), Nahaufnahmen MP9, Nennung Makarov | TA, SPIEL |
 | 6.12. 16:55 | TA: Waffenbudget LOD0 bis 60k, Welt-LODs Pflicht; MP9/Malorian/Rainier frei | QS, WZ, WD |
+| 6.12. 17:33 | UE: Fab-Gratislieferung (rund 90 Ordner, 7,2 GB) in `_quellen\texturen\fab_gratis\` | AS, AR, WD, SPIEL, WELT, TA, VFX, UI, QS |
