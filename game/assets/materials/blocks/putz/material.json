@@ -1,0 +1,24 @@
+{
+ "name": "putz_cracked_wall_plaster_ti2ifacfw",
+ "quelle": "Quixel Megascans (Fab)",
+ "megascans_id": "ti2ifacfw",
+ "titel": "Cracked Wall Plaster",
+ "lizenz": "Fab Standard License (Megascans), Nutzung in Spielen erlaubt, Weitergabe der Rohdateien nicht",
+ "flaeche_m": [
+  2.0,
+  2.0
+ ],
+ "uv_skala_je_meter": [
+  0.5,
+  0.5
+ ],
+ "hoehe_m": "0.007 m",
+ "aufloesung": [
+  2048,
+  2048
+ ],
+ "metall_karte": false,
+ "ao_karte": true,
+ "hoehe_aus": "Displacement.jpg",
+ "normal": "OpenGL (Y+), passt direkt zu Godot"
+}

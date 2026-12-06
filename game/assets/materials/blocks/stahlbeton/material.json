@@ -1,0 +1,26 @@
+{
+ "name": "beton_precast_concrete_wall_vdqhbg0",
+ "quelle": "Quixel Megascans (Fab)",
+ "megascans_id": "vdqhbg0",
+ "titel": "Precast Concrete Wall",
+ "lizenz": "Fab Standard License (Megascans), Nutzung in Spielen erlaubt, Weitergabe der Rohdateien nicht",
+ "flaeche_m": [
+  1.0,
+  1.0
+ ],
+ "uv_skala_je_meter": [
+  1.0,
+  1.0
+ ],
+ "hoehe_m": "0.019 m",
+ "aufloesung": [
+  1024,
+  1024
+ ],
+ "metall_karte": true,
+ "ao_karte": true,
+ "hoehe_aus": "Displacement.jpg",
+ "normal": "OpenGL (Y+), passt direkt zu Godot",
+ "raster": "1 Block = 1 Kachel, Fugen auf den Blockkanten (Weltkoordinaten ganzzahlig ausrichten)",
+ "angepasst": "Neu auf 1-m-Raster aufgebaut: zwei Platten je Block (0,5 m), Fugen bei 0 und 0,5 m, dunkles Band entfernt, nahtlos ohne Streckung"
+}

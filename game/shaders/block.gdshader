@@ -1,0 +1,144 @@
+// Blockmaterialien (Master 04a/04d, Plan T2): Megascans-Fotoscans auf Blöcken, ohne Naht und ohne Kachelmuster.
+// - Projektion aus Weltkoordinaten (triplanar): die Textur läuft über Blockkanten hinweg, echte Größe aus material.json.
+//   Blockflächen sind meist achsparallel, dann wird nur eine Projektion gelesen (schnell); Schrägen mischen zwei oder drei.
+// - muster = 0 (gewachsen: Beton, Putz, Erde): stochastisches Kacheln auf Dreiecksgitter, Zufallsversatz je Zelle,
+//   weiche Übergänge, Kontrast danach wieder hergestellt (sonst wirkt die Mischung flau).
+// - muster = 1 (gebaut: Ziegel, Bretter, Blech): harte Wechsel genau an den Kachelkanten (dort ist der Scan nahtlos),
+//   je Kachel gespiegelt (an der Kante sind beide Seiten gleich, also keine Naht), Ton weich über mehrere Kacheln verschoben. Kein Überblenden, also keine Geisterbilder in Fugen.
+// - Muster mit Fugen im 1-m-Raster (Kachel = Block, Fugen auf den Blockkanten): Weltkoordinaten ganzzahlig,
+//   so passen Fugen an allen Seiten und zum Nachbarblock; Spiegeln je Block ändert nur das Innere.
+// - Großräumige Farbvariation, Schmutz am Fuß von Wänden, Nässe aus dem Wetter, Schaden über die Eckfarbe.
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D orm_tex : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec2 uv_je_meter = vec2(0.5, 0.5);
+uniform int muster = 0;
+uniform bool spiegeln_u = true;            // Blech/Stahl: aus, sonst kippt das Wellenprofil sichtbar
+uniform bool spiegeln_v = false;
+uniform int versatz_achse = 0;             // muster 1: 1 = jede Kachelreihe zufällig entlang u verschieben (waagerechte Rippen), 2 = jede Spalte entlang v (senkrechte Rippen)
+// Eigene Oberseite (z. B. Mauerkrone auf Ziegeln): Deckflächen nutzen einen zweiten Scan
+uniform bool eigene_oberseite = false;
+uniform sampler2D albedo_oben : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D normal_oben : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D orm_oben : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform vec2 uv_oben_je_meter = vec2(0.5);           // Ziegel/Bretter: nur waagerecht spiegeln, sonst steht der Schmutz oben
+uniform float zellgroesse = 0.9;           // Zellen des Zufallsgitters in Kacheln (muster 0)
+uniform vec3 farbe = vec3(1.0);            // linearer Faktor (keine Farbumrechnung)
+uniform float ton_streuung = 0.07;         // weicher Helligkeitsverlauf über mehrere Kacheln (muster 1), ohne Stufen an Kachelkanten
+uniform float makro_staerke = 0.10;
+uniform float schmutz = 0.35;              // Schmutz und Regenläufer an Wänden
+uniform float normal_staerke = 1.0;
+uniform float metall = 0.0;                // Scans ohne Metallkarte: Metallanteil von Hand (Stahl, Blech)
+uniform float wetness : hint_range(0.0, 1.0) = 0.0;
+
+varying vec3 wpos;
+varying vec3 wnrm;
+
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+
+vec2 hash2(vec2 p) {
+	p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+	return fract(sin(p) * 43758.5453);
+}
+float vnoise(vec2 p) {
+	vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash2(i).x, hash2(i + vec2(1, 0)).x, f.x), mix(hash2(i + vec2(0, 1)).x, hash2(i + vec2(1, 1)).x, f.x), f.y);
+}
+
+vec3 unpack_n(vec4 t) {
+	vec2 xy = t.xy * 2.0 - 1.0;
+	return vec3(xy * normal_staerke, sqrt(max(1.0 - dot(xy, xy), 0.0)));
+}
+
+// Ein Satz aus Albedo, ORM und Tangentennormale an uv (Kacheleinheiten).
+void probe(vec2 uv, out vec3 alb, out vec3 orm, out vec3 tn) {
+	vec2 dx = dFdx(uv), dy = dFdy(uv);
+	if (muster == 1) {
+		if (versatz_achse == 1) uv.x += hash2(vec2(floor(uv.y), 41.0)).x * 7.0;
+		else if (versatz_achse == 2) uv.y += hash2(vec2(floor(uv.x), 43.0)).x * 7.0;
+		vec2 cell = floor(uv);
+		vec2 h = hash2(cell + 17.0);
+		vec2 f = fract(uv);
+		vec2 m = vec2((spiegeln_u && h.x > 0.5) ? -1.0 : 1.0, (spiegeln_v && h.y > 0.5) ? -1.0 : 1.0);
+		vec2 u = vec2(m.x < 0.0 ? 1.0 - f.x : f.x, m.y < 0.0 ? 1.0 - f.y : f.y);
+		alb = textureGrad(albedo_tex, u, dx * m, dy * m).rgb * (1.0 + (vnoise(uv * 0.6 + 3.0) - 0.5) * 2.0 * ton_streuung);
+		orm = textureGrad(orm_tex, u, dx * m, dy * m).rgb;
+		tn = unpack_n(textureGrad(normal_tex, u, dx * m, dy * m));
+		tn.xy *= m;
+		return;
+	}
+	// Dreiecksgitter (stochastisches Kacheln)
+	vec2 s = mat2(vec2(1.0, 0.0), vec2(-0.57735027, 1.15470054)) * (uv * 3.4641016 / zellgroesse);
+	vec2 base = floor(s);
+	vec3 t = vec3(fract(s), 0.0); t.z = 1.0 - t.x - t.y;
+	vec2 c1, c2, c3; vec3 w;
+	if (t.z > 0.0) { w = vec3(t.z, t.y, t.x); c1 = base; c2 = base + vec2(0, 1); c3 = base + vec2(1, 0); }
+	else { w = vec3(-t.z, 1.0 - t.y, 1.0 - t.x); c1 = base + vec2(1, 1); c2 = base + vec2(1, 0); c3 = base + vec2(0, 1); }
+	w = w * w * w; w /= (w.x + w.y + w.z);
+	vec2 u1 = uv + hash2(c1) * 5.3, u2 = uv + hash2(c2) * 5.3, u3 = uv + hash2(c3) * 5.3;
+	vec3 a = w.x * textureGrad(albedo_tex, u1, dx, dy).rgb + w.y * textureGrad(albedo_tex, u2, dx, dy).rgb + w.z * textureGrad(albedo_tex, u3, dx, dy).rgb;
+	// Kontrast wiederherstellen: Mittelwert aus der kleinsten Mip-Stufe
+	vec3 mean = textureLod(albedo_tex, vec2(0.5), 11.0).rgb;
+	alb = clamp(mean + (a - mean) * inversesqrt(dot(w, w)), 0.0, 1.0);
+	orm = w.x * textureGrad(orm_tex, u1, dx, dy).rgb + w.y * textureGrad(orm_tex, u2, dx, dy).rgb + w.z * textureGrad(orm_tex, u3, dx, dy).rgb;
+	tn = w.x * unpack_n(textureGrad(normal_tex, u1, dx, dy)) + w.y * unpack_n(textureGrad(normal_tex, u2, dx, dy)) + w.z * unpack_n(textureGrad(normal_tex, u3, dx, dy));
+}
+
+void fragment() {
+	vec3 n = normalize(wnrm);
+	vec3 bw = pow(abs(n), vec3(8.0)); bw /= (bw.x + bw.y + bw.z);
+	vec3 alb = vec3(0.0), orm = vec3(0.0), nw = vec3(0.0);
+	vec3 a, o, t;
+	// Bildrichtung „oben“ der Scans zeigt an Wänden nach oben (v = -y).
+	if (bw.x > 0.02) {
+		probe(vec2(wpos.z, -wpos.y) * uv_je_meter, a, o, t);
+		alb += a * bw.x; orm += o * bw.x;
+		nw += vec3(abs(t.z) * n.x, t.y + n.y, t.x + n.z) * bw.x;
+	}
+	if (bw.y > 0.02) {
+		if (eigene_oberseite && n.y > 0.0) {
+			vec2 uo = wpos.xz * uv_oben_je_meter;
+			a = texture(albedo_oben, uo).rgb; o = texture(orm_oben, uo).rgb; t = unpack_n(texture(normal_oben, uo));
+		} else probe(wpos.xz * uv_je_meter, a, o, t);
+		alb += a * bw.y; orm += o * bw.y;
+		nw += vec3(t.x + n.x, abs(t.z) * n.y, -t.y + n.z) * bw.y;
+	}
+	if (bw.z > 0.02) {
+		probe(vec2(wpos.x, -wpos.y) * uv_je_meter, a, o, t);
+		alb += a * bw.z; orm += o * bw.z;
+		nw += vec3(t.x + n.x, t.y + n.y, abs(t.z) * n.z) * bw.z;
+	}
+	float ws = bw.x * step(0.02, bw.x) + bw.y * step(0.02, bw.y) + bw.z * step(0.02, bw.z);
+	alb /= ws; orm /= ws;
+	nw = normalize(nw);
+
+	// Großräumige Variation (je Gebäude und Wandabschnitt) und Verwitterung an Wänden
+	float mk = vnoise(wpos.xz * 0.06 + wpos.y * 0.02) - 0.5;
+	vec3 col = alb * farbe * (1.0 + mk * 2.0 * makro_staerke);
+	bool wall = abs(n.y) < 0.6;
+	if (wall && schmutz > 0.0) {
+		float along = abs(n.x) > abs(n.z) ? wpos.z : wpos.x;
+		float streak = smoothstep(0.55, 0.9, vnoise(vec2(along * 2.5, wpos.y * 0.2))) * (0.5 + 0.5 * vnoise(vec2(along * 8.0, wpos.y * 0.7)));
+		float foot = 1.0 - smoothstep(0.0, 0.6, fract(wpos.y / 3.0) * 3.0); // Sockel je Geschoss (3 m)
+		col *= 1.0 - schmutz * (0.45 * streak + 0.25 * foot * vnoise(vec2(along * 1.7, 3.0)));
+	}
+	col *= COLOR.rgb;
+	float rough = orm.g;
+	float wet = wetness * (wall ? 0.7 : 1.0);
+	float met = max(orm.b, metall);
+	col *= 1.0 - wet * 0.3 * (1.0 - met);
+	rough = mix(rough, rough * 0.35, wet);
+
+	ALBEDO = col;
+	AO = orm.r;
+	AO_LIGHT_AFFECT = 0.25;
+	ROUGHNESS = clamp(rough, 0.04, 1.0);
+	METALLIC = met;
+	NORMAL = normalize((VIEW_MATRIX * vec4(nw, 0.0)).xyz);
+}
