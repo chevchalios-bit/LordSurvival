@@ -181,6 +181,7 @@ def bau(name):
     ex={'rolle':rolle}
     an=K.get('anbau',{}).get(name)
     if an: ex.update({'steckplatz':an['platz'],'standard':an.get('standard',False)})
+    if an and an.get('gesperrt'): ex.update(gesperrt=an['gesperrt'],qs_gesperrt=True)   # QS: Teil bleibt (Lord: alle Anbauteile), aber Ersatz noetig
     idx[name]=g.knoten(name,t=np.array(dreh[name])-ep,mesh=mesh,eltern=ei,extras=ex); return idx[name]
 for n in namen: bau(n)
 
@@ -312,6 +313,7 @@ def anbau_werte():
         for im in ap.findall('item_modifier'):
             n=im.get('name'); c=cfg.get(n,{})
             if K.get('mods_nur_konfig') and n not in cfg: continue   # fremde Waffen in derselben XML (z. B. M9A1 bei M1911)
+            if K.get('waffen_tag') and n not in cfg and K['waffen_tag'] not in (im.get('installable_tags') or '').split(','): continue   # Sammel-XML: nur Teile fuer diese Waffe
             pr={p.get('name'):p.get('value') for p in im.findall('property') if p.get('name')}
             eff=[]
             for eg in im.findall('effect_group'):

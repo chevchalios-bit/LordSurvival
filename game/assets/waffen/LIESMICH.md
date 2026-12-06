@@ -85,3 +85,13 @@ Die früher aus den Kits gebauten Waffen wurden Teil für Teil gegen die Bundles
 ## Vorschaubilder
 
 Nur noch aus der Spiel-Vorschau-Szene des TA (`assets/materials/spiel_vorschau.tscn`, siehe docs/VORSCHAU.md) mit `src/Render/WaffenVorschau.cs`. Aufruf: `python3 tools/waffen/godot_vorschau.py <key>`; danach `tools/waffen/qs_check.py <key>` für QS_CHECK.md (Sichtpunkte in `konfig/qs_sicht.json`). Ablage: Projektdateien `lordsurvival/assets/waffen/<key>/vorschau/`.
+
+## MP9-N (B&T), Stand 6.12.2026 (aus Lords fertiger Mod)
+- Quelle: `zz_UL_LordWaffen/Resources/SMGs/mp9.unity3d`, Prefab MP9N; Texturen verlustfrei aus MP9_Kit/Data/tex. Item `gunHandgunT3BTMP9N`, Anbauteile mit `installable_tags` modsMP9N.
+- Fester Vordergriff im Gehäuse (Marker `Hand_L` aus Lords Handbeschreibung). Die 9 Zusatz-Vordergriffe und die Farbe Tan gibt es in Lords Mod nur für die MP9, deshalb hier nicht.
+- 23 Anbauteile: Magazin 20, Schaft eingeklappt/ohne, Schalldämpfer, M600V, X400 (nur mit Schalldämpfer), PEQ-15, DBAL, 15 Visiere.
+- Dreiecke Standardausstattung 141.387 (Lords Original-Gehäuse), über dem TA-Rahmen von 100k; nicht reduziert (Lord: nur als letztes Mittel), an den TA gemeldet. Boden-LODs 70.693 / 21.208.
+
+## Gesperrte Anbauteile
+- `qs_gesperrt: true` im GLB-Extra und in der Konfig: Teil bleibt mit Steckplatz und Werten im Modell (Lords Regel „alle Anbauteile“), ist aber von der QS gesperrt und muss ersetzt werden.
+- mg42 `Schalldaempfer`: Grundspiel-Teil mit 4×4-Farbfläche, formlos, fast schwarz.

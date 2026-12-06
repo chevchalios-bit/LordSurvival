@@ -13,84 +13,353 @@
  "item": "gunMGT3MG42",
  "waffen_tag": "modsMG42",
  "mods_nur_konfig": true,
- "eigene_props_praefix": ["Aussen", "MG42"],
+ "eigene_props_praefix": [
+  "Aussen",
+  "MG42"
+ ],
  "max_textur": 8192,
  "bildformat": "png",
  "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (mg42.unity3d, gebaut aus MG42_2022 'AK MOD' = Fallout-4-Mod-Modell, NifSkope-Export); Schalldaempfer = 7DtD-Grundspiel-M60",
- "materialwerte": {"MG42_Silencer": {"kind": "metal", "metal": 0.55, "gloss": 0.35}},
+ "materialwerte": {
+  "MG42_Silencer": {
+   "kind": "metal",
+   "metal": 0.55,
+   "gloss": 0.35
+  }
+ },
  "knoten": {
-  "MG42_Body": ["Gehaeuse", null, "rahmen"],
-  "MG42_Cover": ["Deckel", "Gehaeuse", "teil"],
-  "g_handle": ["Spannhebel", "Gehaeuse", "verschluss"],
-  "g_handle_loose": ["Spannhebel", "Gehaeuse", "verschluss"],
-  "MG42_Drum": ["Gurtkasten", "Gehaeuse", "magazin"],
-  "MG42_Reciever:109": ["Gurt", "Gurtkasten", "teil"],
-  "MG42_Reciever:106": ["Gurt", "Gurtkasten", "teil"],
-  "MG42_Reciever:103": ["Gurt", "Gurtkasten", "teil"],
-  "MG42_Reciever:100": ["Gurt", "Gurtkasten", "teil"],
-  "MG42_Reciever:97": ["Gurt", "Gurtkasten", "teil"],
-  "MG42_Reciever:94": ["Gurt", "Gurtkasten", "teil"],
-  "g_bullet_1": ["Gurt", "Gurtkasten", "teil"],
-  "MG42_BarrelMesh": ["Lauf_MG42", "Gehaeuse", "anbau"],
-  "MG34_BarrelMesh": ["Lauf_MG34", "Gehaeuse", "anbau"],
-  "MG42_BipodMesh": ["Zweibein", "Lauf_MG42", "anbau"],
-  "silencer_mesh": ["Schalldaempfer", "Gehaeuse", "anbau"]
+  "MG42_Body": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "MG42_Cover": [
+   "Deckel",
+   "Gehaeuse",
+   "teil"
+  ],
+  "g_handle": [
+   "Spannhebel",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "g_handle_loose": [
+   "Spannhebel",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "MG42_Drum": [
+   "Gurtkasten",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "MG42_Reciever:109": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "MG42_Reciever:106": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "MG42_Reciever:103": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "MG42_Reciever:100": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "MG42_Reciever:97": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "MG42_Reciever:94": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "g_bullet_1": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "MG42_BarrelMesh": [
+   "Lauf_MG42",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "MG34_BarrelMesh": [
+   "Lauf_MG34",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "MG42_BipodMesh": [
+   "Zweibein",
+   "Lauf_MG42",
+   "anbau"
+  ],
+  "silencer_mesh": [
+   "Schalldaempfer",
+   "Gehaeuse",
+   "anbau"
+  ]
  },
  "drehpunkt": {
-  "Deckel": [0.0, 0.087446, 0.045534],
-  "Spannhebel": [0.044474, 0.035587, -0.096418],
-  "Gurtkasten": [-0.115616, 0.030427, -0.002038],
-  "Gurt": [-0.115616, 0.030427, -0.002038]
+  "Deckel": [
+   0.0,
+   0.087446,
+   0.045534
+  ],
+  "Spannhebel": [
+   0.044474,
+   0.035587,
+   -0.096418
+  ],
+  "Gurtkasten": [
+   -0.115616,
+   0.030427,
+   -0.002038
+  ],
+  "Gurt": [
+   -0.115616,
+   0.030427,
+   -0.002038
+  ]
  },
  "anbau": {
-  "Lauf_MG42": {"platz": "lauf", "standard": true, "hinweis": "MG42-Lauf mit Laufmantel (Standard)"},
-  "Lauf_MG34": {"platz": "lauf", "hinweis": "MG34-Lauf (Mod modGunMG42BarrelMG34, nur Optik); Muendung Marker Muendung_MG34"},
-  "Zweibein": {"platz": "unten", "hinweis": "Eigenes MG42-Zweibein (modGunMG42Bipod), eingeklappt"},
-  "Schalldaempfer": {"platz": "muendung", "hinweis": "Grundspiel-Schalldaempfer (modGunSoundSuppressorSilencer), Ton m60_s_fire"}
+  "Lauf_MG42": {
+   "platz": "lauf",
+   "standard": true,
+   "hinweis": "MG42-Lauf mit Laufmantel (Standard)"
+  },
+  "Lauf_MG34": {
+   "platz": "lauf",
+   "hinweis": "MG34-Lauf (Mod modGunMG42BarrelMG34, nur Optik); Muendung Marker Muendung_MG34"
+  },
+  "Zweibein": {
+   "platz": "unten",
+   "hinweis": "Eigenes MG42-Zweibein (modGunMG42Bipod), eingeklappt"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung",
+   "hinweis": "Grundspiel-Schalldaempfer (modGunSoundSuppressorSilencer), Ton m60_s_fire",
+   "gesperrt": "QS 6.12.: Grundspiel-Schalldaempfer mit 4x4-Farbflaeche, formlos und fast schwarz - gesperrt, Ersatz noetig (bleibt wegen Lords Regel 'alle Anbauteile' im Modell)",
+   "qs_gesperrt": true
+  }
  },
  "mods": {
-  "modGunMG42BarrelMG34": {"art": "lauf", "platz": "lauf", "knoten": ["Lauf_MG34"], "wirkung": "Nur Optik: MG34-Lauf ersetzt MG42-Lauf (Lords Code MG42Barrel); Muendung wandert auf Marker Muendung_MG34"},
-  "modGunMG42Bipod": {"art": "zweibein", "platz": "unten", "knoten": ["Zweibein"], "wirkung": "Eigenes Zweibein: Streuung im Anschlag -8 %, gehend/aus der Hüfte +5 %, Handhabung -5 %, beim Luftanhalten +35 %"},
-  "modGunSoundSuppressorSilencer": {"art": "schalldaempfer", "platz": "muendung", "knoten": ["Schalldaempfer"], "wirkung": "Grundspiel-Schalldaempfer, an der MG42 als eingebautes Modell (Knoten Schalldaempfer) mit M60-Schalldaempferton"},
-  "modGunLaserSight": {"art": "laser", "platz": "seite", "knoten": [], "wirkung": "Grundspiel-Laser links am Laufmantel (Marker Seitenmontage), liegend (SideRotation 0,0,-90)"},
-  "modGunFlashlight": {"art": "lampe", "platz": "seite", "knoten": [], "wirkung": "Grundspiel-Lampe links am Laufmantel (Marker Seitenmontage), Lichtquelle Marker Lichtpunkt_Lampe"},
-  "modGunBipod": {"art": "zweibein", "platz": "unten", "knoten": ["Zweibein"], "wirkung": "Grundspiel-Zweibein: an der MG42 gesperrt (noVanBipod), stattdessen modGunMG42Bipod"}
+  "modGunMG42BarrelMG34": {
+   "art": "lauf",
+   "platz": "lauf",
+   "knoten": [
+    "Lauf_MG34"
+   ],
+   "wirkung": "Nur Optik: MG34-Lauf ersetzt MG42-Lauf (Lords Code MG42Barrel); Muendung wandert auf Marker Muendung_MG34"
+  },
+  "modGunMG42Bipod": {
+   "art": "zweibein",
+   "platz": "unten",
+   "knoten": [
+    "Zweibein"
+   ],
+   "wirkung": "Eigenes Zweibein: Streuung im Anschlag -8 %, gehend/aus der Hüfte +5 %, Handhabung -5 %, beim Luftanhalten +35 %"
+  },
+  "modGunSoundSuppressorSilencer": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Grundspiel-Schalldaempfer, an der MG42 als eingebautes Modell (Knoten Schalldaempfer) mit M60-Schalldaempferton"
+  },
+  "modGunLaserSight": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Grundspiel-Laser links am Laufmantel (Marker Seitenmontage), liegend (SideRotation 0,0,-90)"
+  },
+  "modGunFlashlight": {
+   "art": "lampe",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Grundspiel-Lampe links am Laufmantel (Marker Seitenmontage), Lichtquelle Marker Lichtpunkt_Lampe"
+  },
+  "modGunBipod": {
+   "art": "zweibein",
+   "platz": "unten",
+   "knoten": [
+    "Zweibein"
+   ],
+   "wirkung": "Grundspiel-Zweibein: an der MG42 gesperrt (noVanBipod), stattdessen modGunMG42Bipod"
+  }
  },
  "marker_unity": {
-  "Muendung": [-0.000354, 0.048596, 0.705092],
-  "Muendung_MG34": [-0.003861, 0.047157, 0.661656],
-  "Muendung_Schalldaempfer": [-0.00072, 0.04812, 0.86863],
-  "Visier_Kimme": [-0.0072, 0.1247, 0.1148],
-  "Visier_Korn": [-0.0013, 0.1247, 0.5727],
-  "Visier_Kimme_MG34": [-0.0158, 0.14, 0.0985],
-  "Visier_Korn_MG34": [0.0001, 0.1257, 0.5858],
-  "Visierpunkt_Reflex": [0.0, 0.127999, -0.168127],
-  "Visierpunkt_Zielfernrohr": [0.0, 0.134442, -0.295754],
-  "Seitenmontage": [-0.05, 0.048, 0.375],
-  "Lichtpunkt_Lampe": [-0.0499, 0.047, 0.4886],
-  "Spannhebel_Griff": [0.0657, 0.0236, -0.0779],
-  "Hand_L": [0.0, -0.004, 0.19],
-  "Hand_L_Magazin": [-0.10157, -0.03078, 0.00711],
-  "Abzug": [0.0, -0.02, -0.125],
-  "Auswurf": [0.0, -0.01, -0.06]
+  "Muendung": [
+   -0.000354,
+   0.048596,
+   0.705092
+  ],
+  "Muendung_MG34": [
+   -0.003861,
+   0.047157,
+   0.661656
+  ],
+  "Muendung_Schalldaempfer": [
+   -0.00072,
+   0.04812,
+   0.86863
+  ],
+  "Visier_Kimme": [
+   -0.0008,
+   0.1247,
+   0.1148
+  ],
+  "Visier_Korn": [
+   -0.0006,
+   0.1247,
+   0.5759
+  ],
+  "Visier_Kimme_MG34": [
+   -0.0158,
+   0.14,
+   0.0985
+  ],
+  "Visier_Korn_MG34": [
+   0.0001,
+   0.1257,
+   0.5858
+  ],
+  "Visierpunkt_Reflex": [
+   0.0,
+   0.127999,
+   -0.168127
+  ],
+  "Visierpunkt_Zielfernrohr": [
+   0.0,
+   0.134442,
+   -0.295754
+  ],
+  "Seitenmontage": [
+   -0.05,
+   0.048,
+   0.375
+  ],
+  "Lichtpunkt_Lampe": [
+   -0.0499,
+   0.047,
+   0.4886
+  ],
+  "Spannhebel_Griff": [
+   0.0657,
+   0.0236,
+   -0.0779
+  ],
+  "Hand_L": [
+   0.0,
+   -0.004,
+   0.19
+  ],
+  "Hand_L_Magazin": [
+   -0.10157,
+   -0.03078,
+   0.00711
+  ],
+  "Abzug": [
+   0.0,
+   -0.02,
+   -0.125
+  ],
+  "Auswurf": [
+   0.0,
+   -0.01,
+   -0.06
+  ]
  },
- "geschaetzt": ["Abzug", "Auswurf", "Spannhebel_Griff"],
+ "geschaetzt": [
+  "Abzug",
+  "Auswurf",
+  "Spannhebel_Griff"
+ ],
  "clips": {
   "datei": "clips/m60_clips.json",
   "quelle": "7DtD-Grundspiel-M60-Nachladen (TFP) aus Lords MG42_Kit: ROT, nur Timing-Vorlage. Lords fertige Mod nutzt Izayo-MG34R-Clips (ROT, in clips/ des Bundle-Auszugs, nicht uebernommen)",
   "skala": 1.0,
-  "knoten": {"Handle/Ammo": "Gurtkasten", "Handle/Lock": "Spannhebel", "Handle/Cover": "Deckel"},
-  "abbild": {"RS2M60Reload": "nachladen"}
+  "knoten": {
+   "Handle/Ammo": "Gurtkasten",
+   "Handle/Lock": "Spannhebel",
+   "Handle/Cover": "Deckel"
+  },
+  "abbild": {
+   "RS2M60Reload": "nachladen"
+  }
  },
  "ablaeufe": {
-  "nachladen": {"dauer": 5.0, "ereignisse": [[0.45, "deckel_auf"], [1.03, "gurtkasten_raus"], [2.006, "gurtkasten_rein"], [2.45, "gurt_einlegen"], [2.937, "deckel_zu"], [4.042, "spannhebel_zurueck"], [4.501, "spannhebel_vor"]], "hinweis": "Lords RELOAD_EVENTS (MG42Builder.cs), Reload_time 5,0 s laut items.xml"},
-  "schuss": {"dauer": null, "ereignisse": []},
-  "ziehen": {"dauer": null, "ereignisse": []},
-  "wegstecken": {"dauer": null, "ereignisse": []},
-  "inspizieren": {"dauer": null, "ereignisse": [], "hinweis": "LordInspect.cs - neu bauen"}
+  "nachladen": {
+   "dauer": 5.0,
+   "ereignisse": [
+    [
+     0.45,
+     "deckel_auf"
+    ],
+    [
+     1.03,
+     "gurtkasten_raus"
+    ],
+    [
+     2.006,
+     "gurtkasten_rein"
+    ],
+    [
+     2.45,
+     "gurt_einlegen"
+    ],
+    [
+     2.937,
+     "deckel_zu"
+    ],
+    [
+     4.042,
+     "spannhebel_zurueck"
+    ],
+    [
+     4.501,
+     "spannhebel_vor"
+    ]
+   ],
+   "hinweis": "Lords RELOAD_EVENTS (MG42Builder.cs), Reload_time 5,0 s laut items.xml"
+  },
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
  },
  "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Visier-Mods sind an der MG42 gesperrt (wie M60). Laser/Lampe sitzen als Grundspiel-Teile an Marker Seitenmontage.",
  "hinweis_marker": "Muendungen, Visiere, Drehpunkte, Seitenmontage, Lichtpunkt aus Lords fertiger Mod (Prefab-Knoten, MG42Builder-Protokoll, item_modifiers.xml). Abzug, Auswurf, Spannhebelgriff geschaetzt.",
  "fremdmarken": "Keine Herstellerschriftzuege; Aufkleber (Sticker:4) hat Lord schon entfernt.",
- "lizenz": {"modell": "Fallout-4-Mod-Modell (MG42_2022 'AK MOD', NifSkope-Export, Urheber unbekannt): ROT, nur privat", "texturen": "aus demselben Mod: ROT", "schalldaempfer": "7DtD-Grundspiel M60 (TFP): ROT", "animationen": "7DtD-Grundspiel M60 (TFP): ROT, nur Timing", "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"}
+ "lizenz": {
+  "modell": "Fallout-4-Mod-Modell (MG42_2022 'AK MOD', NifSkope-Export, Urheber unbekannt): ROT, nur privat",
+  "texturen": "aus demselben Mod: ROT",
+  "schalldaempfer": "7DtD-Grundspiel M60 (TFP): ROT",
+  "animationen": "7DtD-Grundspiel M60 (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "hinweis_visier": "QS 6.12. 17:49: Kimme/Korn auf die Mitte von Visierblatt und Korn gesetzt (aus der Geometrie gemessen, x -0,0008/-0,0006), vorher Kimme 6 mm seitlich. MG34-Lauf: Kimme_MG34 weiter aus Lords Mod-Position, nicht im Ego-Bild."
 }

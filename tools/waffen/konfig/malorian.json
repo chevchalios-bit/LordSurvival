@@ -523,5 +523,13 @@
   }
  },
  "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck im Spiel erfuellen (Schalldaempfer leiser, grosses Magazin mehr Patronen, Lampe, Laser, Visiere usw.). Werte = Lords Original aus der 7DtD-Mod.",
- "fremdmarken": "Spielwaffe aus Cyberpunk 2077 (CD Projekt): Name/Schriftzug MALORIAN, Arasaka (Visier, Anbauteilnamen), MAGRAIL-Schriftzug auf Holovisier und Lampe. Privat ok, vor jeder Weitergabe ersetzen (ROT)."
+ "fremdmarken": "Spielwaffe aus Cyberpunk 2077 (CD Projekt): Name/Schriftzug MALORIAN, Arasaka (Visier, Anbauteilnamen), MAGRAIL-Schriftzug auf Holovisier und Lampe. Privat ok, vor jeder Weitergabe ersetzen (ROT).",
+ "vorschau_zusatz_eltern": {
+  "Muendungsbremse_LangerLauf": [
+   "Lauf_Verlaengert"
+  ],
+  "Schalldaempfer_LangerLauf": [
+   "Lauf_Verlaengert"
+  ]
+ }
 }
