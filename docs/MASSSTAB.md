@@ -136,15 +136,16 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-06 | P2 | POI-Fenster mit Brüstung 0,5 m wirken neben dem Spieler niedrig. Wohnhaus üblich 0,9 bis 1,0 m. | POI-Designer |
 | M-07 | P2 | Fab-Werkbank abgenutzt 0,77 m Arbeitshöhe, Soll 0,85 bis 0,95. | Asset-Verteiler |
 | M-08 | P2 | Fab-Sofa 0,55 m tief, Fab-Bank 0,29 m tief: zu flach zum Sitzen. | Asset-Verteiler, Sitzmöbel |
-| M-09 | P2 | Fab-Kamin 2 mit 2,65 m Tiefe prüfen. | Asset-Verteiler, Sitzmöbel/Kamine |
+| M-09 | erledigt (Einschränkung) | Fab-Kamin 2: 1,78 × 3,86 × 2,65, höher als ein 3-m-Geschoss → nur Deko im Freien oder in Hallen, im Katalog vermerkt (Ober-QS 6.12. 22:59). | Asset-Verteiler |
 | M-10 | P1 | Fab-Schwerlaster 3,64 m breit, Lkw höchstens 2,55 m plus Spiegel. | Asset-Verteiler |
 | M-11 | P2 | Fab-Bushaltestelle 5 mit 6,67 × 4,33 × 4,62 m prüfen. | Asset-Verteiler, Welt |
 | M-12 | P2 | Zombies TF7, TF8, TF10: Hüllquader im GLB nicht messbar (Skin). Größe im Spiel nachweisen. | Asset-Verteiler |
 | M-13 | P1 | Spielerfigur: Oberarm 0,252 m statt 0,29 bis 0,33 (Gelenkmitten), Arm gesamt 0,514 statt ≥ 0,54. Korrektur am Skelett der Spielerfigur für Ich- und Außenansicht gleich (Entscheidung Ober-QS 6.12.), nicht nur Ego-Arme strecken. | Animations-Regie, Asset |
 | M-14 | P1 | Spielerfigur 1,765 m statt 1,80 ±0,01 (Master 04f). | Animations-Regie |
 | M-15 | P2 | Händler v3: Oberarm 0,272 m, Soll bei 1,76 m etwa 0,28 bis 0,32. | Animations-Regie, Asset |
-| M-16 | P2 | Fab-Kiste geschlossen 1,12 × 0,74 × 0,76 passt nicht in 1 Feld: ×0,80 oder als 2×1-Behälter führen. | Asset-Verteiler |
+| M-16 | erledigt / P2 | Fab-Kiste jetzt 1,00 × 0,66 × 0,67 (1 Feld). P2: Maßstabsbilder fehlen in assets/fab_kisten. | Kisten-Thread |
 | M-17 | erledigt / P2 | SCAR-H (7,62, 20er-Magazin): Lauf 0,41 bei Faktor 1,0 (Soll 0,406), Gehäuse+Lauf frei. Gesamt 0,822 nur durch Schaft → Teil „kurzer Schaft (Mod)“. P2 offen: Standardschaft in Echtlänge (eingeschoben ≈0,89 gesamt) nachliefern. Entscheidung Ober-QS 6.12. 22:56 | Waffen-Umwandlung |
+| M-18 | P1 | Händler v3: yMin −0,03, Füße 3 cm im Boden → Fußsohle auf 0 (Liste D). | Asset |
 
 ## 6. Werkzeug
 
