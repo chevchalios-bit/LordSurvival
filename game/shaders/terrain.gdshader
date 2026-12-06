@@ -28,6 +28,8 @@ uniform float scan_fern = 160.0;
 varying vec3 wpos;
 varying vec3 wnrm;
 
+float flecken_oed(float n) { return smoothstep(0.45, 0.7, n); }
+
 // Eine Lage mit Kachelbruch: zweite Abtastung gedreht und versetzt, Überblendung per Rauschen mit Kontrasterhalt.
 // Ergebnis: Farbe (rgb) + Rauheit (a), Normal xy + Höhe + AO.
 void lage(int i, vec2 p, float t, out vec4 alb, out vec4 nrm) {
@@ -108,13 +110,13 @@ void fragment() {
 		float w[8];
 		float trocken = smoothstep(0.55, 0.9, g_lo) * 0.5;
 		w[0] = wiese * (1.0 - trocken) + ba.g * 0.35;
-		w[4] = wiese * trocken + bb.g * 0.6 + bb.b * 0.7;
+		w[4] = wiese * trocken + bb.g * 0.35 + bb.b * 0.45 * (1.0 - flecken_oed(g_mid));
 		float flecken = smoothstep(0.55, 0.8, g_mid);
 		w[1] = ba.r * (1.0 - 0.45 * flecken);
 		w[2] = ba.r * 0.45 * flecken + ba.b;
 		w[3] = ba.g * 0.65;
-		w[5] = bb.r + bb.g * 0.4;
-		w[6] = bb.b * 0.3;
+		w[5] = bb.r + bb.g * 0.65;                       // Hochgebirge: Schotter und Kies statt Wiese (QS: sah aus wie Ödland)
+		w[6] = bb.b * (0.3 + 0.45 * flecken_oed(g_mid));  // Ödland: offene, trockene Erde in Flecken
 		w[7] = ba.a;
 		// Feldwege und offene Erde: Erde
 		for (int i = 0; i < 8; i++) w[i] *= 1.0 - dirt_m;
@@ -137,6 +139,9 @@ void fragment() {
 		}
 		// großflächige Helligkeitswolken gegen Gleichförmigkeit
 		a.rgb *= 0.82 + 0.36 * g_lo;
+		// Ödland trocken und ausgeblichen, Hochgebirge grau-kühl (Biome unterscheidbar, QS Bau/Welt)
+		a.rgb *= mix(vec3(1.0), vec3(1.10, 0.98, 0.76), bb.b);
+		a.rgb = mix(a.rgb, vec3(dot(a.rgb, vec3(0.3, 0.59, 0.11))) * vec3(0.97, 1.0, 1.04), bb.g * 0.55);
 		c = mix(c, a.rgb, scan_m);
 		s_rough = mix(s_rough, a.a, scan_m);
 		s_n = vec3(n.rg * scan_m, 1.0);
