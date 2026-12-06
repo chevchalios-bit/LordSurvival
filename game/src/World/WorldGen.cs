@@ -501,37 +501,9 @@ public sealed partial class WorldGen
         World.Vending.Place(this, new Rng(SeedHash ^ 0x7E4D));
         Log.AppendLine("Händler: " + string.Join(", ", Traders.Select(t => $"{t.Name} ({t.Place}, Stufe {t.Tier}, Preis ×{t.PriceFactor:0.00})")));
         PlaceRoadProps(new Rng(SeedHash ^ 0x51611E));
-        SetBlockLimits();
         WriteSettlementReport();
         WriteBunkerReport();
         Log.AppendLine($"Aufträge (Kapitel 09): {Boards.Count} Aushänge, {Quests.Count} Aufträge · " + string.Join(", ", Quests.GroupBy(q => q.Type).Select(g => $"{g.Key} {g.Count()}")));
-    }
-
-    /// <summary>Grundgestein: darunter kein Graben (unzerstörbar). Lord 6.12.: Block-Limit oben und unten wie im Vorbild.</summary>
-    public float BedrockY { get; private set; }
-    /// <summary>Bauhöhe: darüber kein Bauen.</summary>
-    public float BuildMaxY { get; private set; }
-
-    /// <summary>
-    /// Block-Limits je Welt (nach 7DtD-Vorbild: 256 Blöcke Spanne, Grundgestein unten). Unsere Täler und Gipfel liegen
-    /// bis ~550 m auseinander, daher: Grundgestein 160 m unter dem tiefsten Tal (Platz für Keller, Bunker, U-Bahn, tiefe Minen und Höhlen; W7),
-    /// mindestens 16 m unter dem tiefsten Bunkerboden; Bauhöhe mindestens Grundgestein + 256, sonst höchster Gipfel + 48 m.
-    /// Rein aus dem fertigen Gelände berechnet, ändert keine Welt (gilt für alle Generatorversionen).
-    /// </summary>
-    private void SetBlockLimits()
-    {
-        float lo = float.MaxValue, hi = float.MinValue, lim = Land != null ? Half * Landscape.RimStart : Half;
-        for (int k = 0; k < _h.Length; k++)
-        {
-            float x = -Half + (k % N) * Cell, z = -Half + (k / N) * Cell;
-            if (MathF.Abs(x) > lim || MathF.Abs(z) > lim) continue;
-            lo = MathF.Min(lo, _h[k]); hi = MathF.Max(hi, _h[k]);
-        }
-        float bed = lo - 160f;   // Lord 6.12. 16:53: "kann gerne auch tiefer gehen"
-        foreach (var b in Bunkers) bed = MathF.Min(bed, b.FloorY - 16f);
-        BedrockY = MathF.Floor(bed);
-        BuildMaxY = MathF.Ceiling(MathF.Max(BedrockY + 256f, hi + 48f));
-        Log.AppendLine($"Block-Limits: Grundgestein {BedrockY:0} m, Bauhöhe bis {BuildMaxY:0} m (Gelände {lo:0}–{hi:0} m)");
     }
 
     private void WriteBunkerReport()
