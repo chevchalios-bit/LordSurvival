@@ -183,6 +183,14 @@ public partial class SpielVorschau : Node3D
         _shots.Add(("nah", c + dir * nah + new Vector3(0, MathF.Min(r * 0.35f, 0.6f), 0), c));
         _shots.Add(("mittel", new Vector3(c.X, auge, c.Z) + dir * mittel, c));
         _shots.Add(("fern", new Vector3(c.X, auge, c.Z) + dir * fern, c));
+        // Pflicht „Durchsicht und Löcher“ (QS-Prüfliste A/B): Rückseite im Gegenlicht (Sonne hinter dem Objekt) und Seite,
+        // jeweils leicht von unten, damit Himmel durch Löcher oder fehlende Rückflächen sofort auffällt. Abschalten: --ohne-gegenlicht
+        if (!_a.ContainsKey("ohne-gegenlicht"))
+        {
+            var seite = new Vector3(dir.Z, 0, -dir.X);
+            _shots.Add(("gegenlicht", c - dir * nah + new Vector3(0, -MathF.Min(r * 0.2f, 0.3f), 0), c + new Vector3(0, r * 0.15f, 0)));
+            _shots.Add(("seite", c + seite * nah, c));
+        }
         // eigene Kameras: --kamera name:px,py,pz:zx,zy,zz (mehrfach), z. B. Ich-Sicht. --nur-eigene lässt nah/mittel/fern weg
         if (_a.ContainsKey("nur-eigene")) _shots.Clear();
         if (_a.TryGetValue("kamera", out var kams))

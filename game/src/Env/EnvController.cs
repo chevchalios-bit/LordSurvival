@@ -34,6 +34,7 @@ public partial class EnvController : Node3D
     private float _flash, _skyT;
     public float IndoorFactor;         // 0 draußen, 1 drinnen (Belichtungsanpassung)
     public float QualityShadowDistance = 140f;
+    public float AmbientFill = 3.4f;   // Füllicht-Stärke am Tag (abgeglichen auf Schattenseite ≥ 35 %)
 
     public void Init(ulong seed, double nowHours, ShaderMaterial terrainMat)
     {
@@ -50,8 +51,9 @@ public partial class EnvController : Node3D
             ReflectedLightSource = Godot.Environment.ReflectionSource.Sky,
             TonemapMode = Godot.Environment.ToneMapper.Aces,
             TonemapExposure = 1.0f,
-            SsaoEnabled = true, SsaoRadius = 1.2f, SsaoIntensity = 1.6f,
-            SsilEnabled = false,
+            SsaoEnabled = true, SsaoRadius = 1.2f, SsaoIntensity = 1.1f,   // 1.6 verschattete Gras im Schatten fast schwarz (QS: Bodenschatten ≥ 35 %)
+            // SSIL: Licht, das von besonnten Flächen (Boden, Nachbarwände) auf Schattenseiten zurückfällt (QS Prüfliste A: Schattenseite ≥ 35 %)
+            SsilEnabled = true, SsilRadius = 4f, SsilIntensity = 1.2f, SsilSharpness = 0.98f, SsilNormalRejection = 1f,
             GlowEnabled = true, GlowIntensity = 0.35f, GlowBloom = 0.02f,
             FogEnabled = true, FogDensity = 0.0006f, FogAerialPerspective = 0.6f, FogSkyAffect = 0.35f,
             VolumetricFogEnabled = true, VolumetricFogDensity = 0.002f, VolumetricFogLength = 120f, VolumetricFogAnisotropy = 0.6f,
@@ -69,6 +71,8 @@ public partial class EnvController : Node3D
             DirectionalShadowMaxDistance = QualityShadowDistance,
             ShadowBlur = 1.2f,
             LightAngularDistance = 0.5f,
+            // Übergänge der Schattenstufen weich überblenden und Normalenversatz etwas höher (TA Licht v2, QS 6.12.)
+            DirectionalShadowBlendSplits = true, ShadowNormalBias = 1.6f,
         };
         AddChild(Sun);
 
@@ -167,7 +171,7 @@ public partial class EnvController : Node3D
         else
         {
             Sun.LightColor = sunCol;
-            Sun.LightEnergy = (0.25f + 1.55f * day) * (1f - 0.68f * Cloud);
+            Sun.LightEnergy = (0.25f + 1.3f * day) * (1f - 0.68f * Cloud);
         }
         Sun.ShadowOpacity = 1f - 0.6f * Cloud;
 
@@ -182,7 +186,7 @@ public partial class EnvController : Node3D
             _skyT = 0.5f;
             SkyMat.SetShaderParameter("top_color", night.Lerp(top, day));
             SkyMat.SetShaderParameter("horizon_color", night.Lerp(hor, day));
-            SkyMat.SetShaderParameter("ground_color", night.Lerp(hor.Darkened(0.55f), day));
+            SkyMat.SetShaderParameter("ground_color", night.Lerp(hor.Darkened(0.2f), day));   // Bodenreflexion als Umgebungslicht von unten (TA Licht v2)
             SkyMat.SetShaderParameter("sun_tint", sunCol);
             SkyMat.SetShaderParameter("cloud_cover", Cloud);
             SkyMat.SetShaderParameter("rain", RainAmt);
@@ -204,12 +208,24 @@ public partial class EnvController : Node3D
         Env.FogDensity = 0.00035f + 0.0045f * FogAmt + 0.0006f * RainAmt + 0.0016f * Mist;
         Env.VolumetricFogDensity = 0.004f + 0.045f * FogAmt + 0.012f * RainAmt + 0.025f * Mist;
         Env.VolumetricFogAlbedo = new Color(0.85f, 0.87f, 0.9f).Lerp(new Color(0.3f, 0.33f, 0.38f), 1 - day);
-        Env.AmbientLightEnergy = 0.08f + 0.9f * day * (1 - 0.3f * Cloud) + 0.7f * BloodTint * (1 - day);
 
         // weiche Belichtungsanpassung beim Betreten von Häusern (Kapitel 04b)
         IndoorFactor = Mathf.Lerp(IndoorFactor, indoors ? 1f : 0f, Math.Clamp(dt * 1.4f, 0, 1));
         float baseExp = 0.95f + (1 - day) * 0.55f;
         Env.TonemapExposure = baseExp * (1f + 0.7f * IndoorFactor);
+        // Drinnen fällt kein blaues Himmelslicht von allen Seiten ein (Lords PC-Fund 0.40: Innenräume blaugrau):
+        // Himmelsanteil des Umgebungslichts senken, Rest neutral warm (Licht, das über Wände und Boden hereinkommt),
+        // Himmelsspiegelung auf Böden und Wänden aus.
+        // Godot nutzt ambient_light_energy NUR für den Farbanteil (sky_contribution < 1). Deshalb: draußen halb Himmel
+        // (Richtung, Farbe), halb Füllicht aus Himmel + vom besonnten Boden zurückgeworfenem Licht (QS-Prüfmaß: Schattenseiten
+        // von Objekten und Bodenschatten ≥ 35 % der Sonnenseite). Drinnen fast nur neutrales Restlicht (kein Blaustich).
+        var bounce = new Color(0.50f, 0.50f, 0.42f) * sunCol;                       // Wiese/Erde besonnt, leicht warm-grün
+        var fill = night.Lerp(top.Lerp(hor, 0.5f), day).Lerp(bounce, 0.5f * day);
+        fill = fill.Lerp(new Color(0.48f, 0.47f, 0.45f) * (0.25f + 0.75f * day), IndoorFactor);
+        Env.AmbientLightSkyContribution = Mathf.Lerp(0.5f, 0.15f, IndoorFactor);
+        Env.AmbientLightColor = fill;
+        Env.AmbientLightEnergy = 0.15f + AmbientFill * Mathf.Lerp(1f, 0.55f, IndoorFactor) * day * (1 - 0.3f * Cloud) + 0.7f * BloodTint * (1 - day);
+        Env.ReflectedLightSource = IndoorFactor > 0.5f ? Godot.Environment.ReflectionSource.Disabled : Godot.Environment.ReflectionSource.Sky;
 
         // Regen folgt der Kamera, im Inneren nicht sichtbar
         Rain.Emitting = RainAmt > 0.15f;
