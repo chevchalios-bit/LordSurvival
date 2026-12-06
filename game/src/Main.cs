@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.15.1";
+    public const string Version = "M2-0.16.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -160,6 +160,7 @@ public partial class Main : Node3D
         string dir = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "bilder"));
         Directory.CreateDirectory(dir);
         float YawTo(Vector2 from, Vector2 to) { var d = (to - from).Normalized(); return MathF.Atan2(-d.X, -d.Y); }
+        Action pin = null;   // hält Figuren für ein Bild an Ort und Haltung fest
         async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch)
         {
             _clock.GameMinutes = 11.5 * 60; _clock.Paused = true;
@@ -170,12 +171,40 @@ public partial class Main : Node3D
             for (int f = 0; f < 90; f++)
             {
                 _player.GlobalPosition = new Vector3(eye.X, gy + eyeH - 1.66f, eye.Y); _player.ResetMotion();
+                pin?.Invoke();
                 await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             }
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             var img = GetViewport().GetTexture().GetImage();
             img.SavePng(Path.Combine(dir, name + ".png"));
             GD.Print("BILD: " + name);
+        }
+        // 0) Zombiemodelle: Gruppe auf einer Landstraße, gehend, jagend, schlafend; dazu eine Nahansicht
+        var zr = _w.Roads.Where(r => r.Class == RoadClass.Landstrasse && r.Spans.Count == 0 && r.Points.Count > 30).OrderByDescending(r => r.Points.Count).FirstOrDefault();
+        if (zr != null)
+        {
+            int mid = zr.Points.Count / 2;
+            var zp = zr.Points[mid]; var zd = (zr.Points[mid + 2] - zr.Points[mid - 2]).Normalized(); var zs = new Vector2(-zd.Y, zd.X);
+            var eye0 = zp - zd * 24f;
+            float[] offs = { -2.2f, -0.6f, 1.1f, 2.6f, -1.5f, 0.4f, 2.0f };
+            for (int k = 0; k < offs.Length; k++)
+            {
+                var q = zp + zs * offs[k] + zd * (k < 4 ? 0f : 3.5f);
+                int zi = _sim.Spawn(q.X, q.Y, _rnd, k % 3 == 0 ? ZState.Chase : ZState.Wander);
+                if (zi < 0) continue;
+                _sim.Y[zi] = _w.Height(q.X, q.Y); _sim.Tint[zi] = (byte)(k * 37 + 11); _sim.Heading[zi] = MathF.Atan2(-zd.X, -zd.Y);
+            }
+            _clock.GameMinutes = 11.5 * 60;
+            await Shot("zombies", eye0, 1.7f, zp, 0.05f);
+            _sim.Clear();
+            int zn = _sim.Spawn(zp.X, zp.Y, _rnd, ZState.Idle);
+            var eyeN = zp - zd * 2.8f + zs * 0.7f;
+            float faceN = MathF.Atan2(eyeN.X - zp.X, eyeN.Y - zp.Y);
+            if (zn >= 0) { _sim.Tint[zn] = 77; pin = () => { _sim.X[zn] = zp.X; _sim.Z[zn] = zp.Y; _sim.Y[zn] = _w.Height(zp.X, zp.Y); _sim.Heading[zn] = faceN; _sim.State[zn] = ZState.Wander; _sim.Moving[zn] = 0.6f; }; }
+            await Shot("zombie_nah", eyeN, 1.6f, zp + Vector2.Zero, -0.08f);
+            await Shot("zombie_seite", zp + zs * 3.2f, 1.2f, zp, -0.02f);
+            pin = null;
+            _sim.Clear();
         }
         // 1) Autobahnbrücke von der unterquerenden Straße aus, dazu von der Seite
         if (_w.Bridges.Count > 0)
@@ -577,7 +606,7 @@ public partial class Main : Node3D
         _sim.OnDied += _ => _kills++;
         _pop = new Population(_w, _sim) { Density = density };
         _zr = new ZombieRenderer();
-        _zr.Init(_sim, Art.ZombieMesh());
+        _zr.Init(_sim, ZombieModel.Build(), ZombieModel.Build(true));
         _worldRoot.AddChild(_zr);
 
         _player = new Player { Sim = _sim };

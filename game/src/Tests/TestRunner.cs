@@ -59,6 +59,7 @@ public static class TestRunner
         Run(RoadFurniture);
         Run(RoadWearTest);
         Run(UpperFloors);
+        Run(ZombieModelTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -491,6 +492,27 @@ public static class TestRunner
         if (RoadWear.Import(w4, "kaputt!")) problems.Add("defekte Daten angenommen");
         Check("Straßenverschleiß (M2-25): Zeit, Witterung, Klasse, Nutzung, Speichern", problems.Count == 0,
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
+    }
+
+    private static void ZombieModelTest()
+    {
+        // eigenes Modell: Größe, Füße am Boden, alle Glieder und Bereiche vorhanden, Dreiecksbudget für 600+ Figuren
+        var mesh = ZombieModel.Build();
+        var arr = mesh.SurfaceGetArrays(0);
+        var v = (Vector3[])arr[(int)Mesh.ArrayType.Vertex];
+        var uv = (Vector2[])arr[(int)Mesh.ArrayType.TexUV];
+        var idx = (int[])arr[(int)Mesh.ArrayType.Index];
+        int tris = idx.Length / 3;
+        float minY = v.Min(p => p.Y), maxY = v.Max(p => p.Y), maxX = v.Max(p => MathF.Abs(p.X));
+        var parts = uv.Select(t => (int)t.Y).Distinct().Count();
+        var regions = uv.Select(t => (int)t.X).Distinct().Count();
+        bool mat = mesh.SurfaceGetMaterial(0) is ShaderMaterial sm && sm.Shader != null;
+        var low = ZombieModel.Build(true);
+        int lowTris = ((int[])low.SurfaceGetArrays(0)[(int)Mesh.ArrayType.Index]).Length / 3;
+        var lowUv = (Vector2[])low.SurfaceGetArrays(0)[(int)Mesh.ArrayType.TexUV];
+        bool pass = tris <= 2000 && minY > -0.02f && minY < 0.03f && maxY > 1.72f && maxY < 1.85f && maxX < 0.35f && parts == 11 && regions == 6 && mat && lowTris * 2 < tris + 40 && lowUv.Select(t => (int)t.Y).Distinct().Count() == 11;
+        Check("Zombiemodell: eigene Figur aus 11 Gliedern, Kleidung, Gang im Shader, Dreiecksbudget", pass,
+            $"{tris} Dreiecke, {v.Length} Ecken, Höhe {minY:0.00}–{maxY:0.00} m, Breite ±{maxX:0.00} m, Glieder {parts}, Bereiche {regions}, Shader {mat}; ferne Stufe ab 45 m {lowTris} Dreiecke; bei 700 sichtbaren Figuren (100 nah, 600 fern) {(tris * 100 + lowTris * 600) / 1000} Tsd. Dreiecke");
     }
 
     private static void UpperFloors()
