@@ -73,6 +73,16 @@ public partial class SpielVorschau : Node3D
         RenderingServer.DirectionalShadowAtlasSetSize(4096, true);
 
         // Boden: Spielgelände (Wiese) mit Gras aus dem Spiel, oder Betonplatte / keiner
+        // Biom des Bodens (--biom buchenwald|aue|bergwald|brand|tagebau|hochgebirge|oedland|wiese), wie WorldGen.BiomeMaps es liefert
+        if (_a.ContainsKey("biom"))
+        {
+            int bi = Array.IndexOf(new[] { "buchenwald", "aue", "bergwald", "brand", "tagebau", "hochgebirge", "oedland" }, A("biom", "wiese"));
+            var ia = Image.CreateEmpty(4, 4, false, Image.Format.Rgba8); var ib = Image.CreateEmpty(4, 4, false, Image.Format.Rgba8);
+            var ca = new Color(0, 0, 0, 0); var cb = new Color(0, 0, 0, 0);
+            if (bi >= 0 && bi < 4) ca[bi] = 1f; else if (bi >= 4) cb[bi - 4] = 1f;
+            ia.Fill(ca); ib.Fill(cb);
+            Art.SetBiomes(ia, ib, new Vector2(-200, -200), 400f);
+        }
         string boden = A("boden", "gelaende");
         if (boden == "gelaende") { Boden(); Gras(); }
         else if (boden == "beton") AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(60, 1, 60) }, MaterialOverride = Art.BlockMaterial(BMat.Beton), Position = new Vector3(0, -0.5f, 0) });
@@ -172,10 +182,10 @@ public partial class SpielVorschau : Node3D
         for (float z = -42; z < 42; z += 0.42f)
             for (float x = -42; x < 42; x += 0.42f)
             {
-                float px = x + (float)rng.Next() * 0.42f, pz = z + (float)rng.Next() * 0.42f;
+                float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;   // wie GrassField: kein Raster
                 if (px * px + pz * pz < r * r) continue;
                 float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
-                if ((float)rng.Next() > 0.55f + 0.45f * patch) continue;
+                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz)) continue;
                 float sc = 0.7f + (float)rng.Next() * 0.6f;
                 xf.Add(new Transform3D(new Basis(Vector3.Up, (float)rng.Next() * MathF.Tau).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc)), new Vector3(px, -0.03f, pz)));
                 cd.Add(new Color((float)rng.Next(), Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1), 0, 0));

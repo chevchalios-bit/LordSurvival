@@ -48,6 +48,20 @@ public static class Art
         ZombieSkin = new StandardMaterial3D { Roughness = 0.85f, VertexColorUseAsAlbedo = true };
     }
 
+    /// <summary>
+    /// Biomkarten an das Geländematerial geben (Welt-Designer: WorldGen.BiomeMaps → a, b, Ursprung, Kantenlänge in m).
+    /// Aufruf einmal nach dem Weltaufbau, z. B. in Main neben snow_line. Ohne Aufruf bleibt der Boden offene Wiese.
+    /// </summary>
+    public static void SetBiomes(Image a, Image b, Vector2 origin, float size)
+    {
+        if (Terrain == null || a == null || b == null) return;
+        Terrain.SetShaderParameter("biome_a", ImageTexture.CreateFromImage(a));
+        Terrain.SetShaderParameter("biome_b", ImageTexture.CreateFromImage(b));
+        Terrain.SetShaderParameter("biome_ursprung", origin);
+        Terrain.SetShaderParameter("biome_groesse", size);
+        Terrain.SetShaderParameter("biome_aktiv", true);
+    }
+
     /// <summary>Gebäudematerial (shaders/building.gdshader): Muster aus Weltkoordinaten, Verwitterung, Nässe.</summary>
     /// <summary>
     /// Einhängepunkt für Blockbaukasten-Materialien (Master v18 04d). Gehört dem Technical Artist:
