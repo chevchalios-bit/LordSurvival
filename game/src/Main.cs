@@ -254,7 +254,17 @@ public partial class Main : Node3D
             }
             var peak = new Vector2(-L.Half + (top % L.M) * Landscape.C, -L.Half + (top / L.M) * Landscape.C);
             var away = (-peak).Normalized(); if (away.LengthSquared() < 0.1f) away = new Vector2(1, 0);
+            // Standpunkt mit freier Sicht auf den Gipfel und ohne Bauwerke davor (QS Runde 5: Bunkerwände statt Gebirge)
             var eyeM = peak + away * 650f;
+            for (int ai = 0; ai < 24; ai++)
+            {
+                var e = peak + away.Rotated((ai % 2 == 0 ? 1 : -1) * (ai / 2) * MathF.Tau / 24f) * 650f;
+                if (MathF.Abs(e.X) > _w.Half - 150 || MathF.Abs(e.Y) > _w.Half - 150 || _w.WaterDepth(e.X, e.Y) > 0) continue;
+                if (_w.SettlementAt(e.X, e.Y, 120f) != null || _w.Obstacles.Inside(e.X, e.Y, 40f)) continue;
+                float he = _w.Height(e.X, e.Y) + 1.7f, hp = _w.Height(peak.X, peak.Y) - 60f; bool clear = true;
+                for (float t = 0.03f; t < 0.9f && clear; t += 0.01f) { var q = e.Lerp(peak, t); if (_w.Height(q.X, q.Y) > he + (hp - he) * t) clear = false; }
+                if (clear) { eyeM = e; break; }
+            }
             await Shot($"land_{tag}_gebirge", eyeM, 1.7f, peak, 0.10f, hour: 11);
             // Bergfuß (Blick hinauf) und halbe Höhe (Blick über Flanke und Tal), QS-E Nahbilder
             // Licht von der Seite bzw. von hinten: je nach Blickrichtung Vormittag oder Nachmittag (nie Gegenlicht)

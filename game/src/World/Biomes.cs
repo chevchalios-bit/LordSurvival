@@ -114,9 +114,9 @@ public sealed class BiomeMap
                     int i = (int)((x + _L.Half) / Landscape.C), j = (int)((z + _L.Half) / Landscape.C);
                     if (!fits(j * M + i)) continue;
                     float rad = r.Range(rMin, rMax);
-                    // die ganze Fläche muss passen, nicht nur die Mitte (sonst zerfällt der Fleck in Splitter)
-                    int good = 0;
-                    for (int q = 0; q < 16; q++)
+                    // die ganze Fläche muss passen, nicht nur die Mitte (sonst zerfällt der Fleck in Splitter) – ab ls-gen-2.6
+                    int good = _L.Legacy25 ? 16 : 0;
+                    for (int q = 0; q < 16 && !_L.Legacy25; q++)
                     {
                         float qa = q * MathF.Tau / 16f, qr = rad * (q % 2 == 0 ? 0.7f : 0.4f);
                         int qi = Math.Clamp((int)((x + MathF.Cos(qa) * qr + _L.Half) / Landscape.C), 0, M - 1), qj = Math.Clamp((int)((z + MathF.Sin(qa) * qr + _L.Half) / Landscape.C), 0, M - 1);
@@ -134,7 +134,7 @@ public sealed class BiomeMap
         // Ödland: flach bis hügelig, weit unter der Schneegrenze; auf 3 km meist einmal, manchmal gar nicht
         Place(Biome.Oedland, (int)MathF.Round(Roll(0.25, 1) * MathF.Max(1, area * 0.8f)), 380f, 620f, c => _L.Mountain[c] < 0.2f && _L.H[c] < SnowLine - 150f);
         // Tagebau und Dünen: trockene Ebene fern vom Wasser
-        Place(Biome.Tagebau, (int)MathF.Round(Roll(0.3, 1) * MathF.Max(1, area * 0.8f)), 300f, 520f, c => _L.Mountain[c] < 0.1f && waterDist[c] > 250f && SlopeWide(c) < 0.07f);
+        Place(Biome.Tagebau, (int)MathF.Round(Roll(0.3, 1) * MathF.Max(1, area * 0.8f)), 300f, 520f, c => _L.Mountain[c] < 0.1f && waterDist[c] > 250f && (_L.Legacy25 ? Slope(c) < 0.08f : SlopeWide(c) < 0.07f));
         // Brandgebiet: Waldland (Buchen- oder Bergwald), ein bis zwei Flecken
         Place(Biome.Brandgebiet, (int)MathF.Round(Roll(0.2, 2) * MathF.Max(1, area)), 240f, 460f, c => _L.H[c] < SnowLine - 60f && waterDist[c] > 80f);
     }
@@ -166,7 +166,7 @@ public sealed class BiomeMap
         float e1 = _edge.Fbm(x * 0.0035f, z * 0.0035f, 4), e2 = _edge2.Fbm(x * 0.009f, z * 0.009f, 3);
         float jag = e1 * 0.8f + e2 * 0.35f;
         // Hochgebirge: über der Schneegrenze, Rand mit Schneezungen
-        float snow = Smooth(SnowLine - 60f, SnowLine + 30f, h + jag * 20f);   // Rand wie im Gelände-Shader (±20 m), damit Karte und Bild übereinstimmen
+        float snow = Smooth(SnowLine - 60f, SnowLine + 30f, h + jag * (_L.Legacy25 ? 45f : 20f));   // Rand wie im Gelände-Shader (±20 m), damit Karte und Bild übereinstimmen
         // Bergwald: Gebirge und Höhen unter der Schneegrenze
         float mountainForest = MathF.Max(Smooth(0.08f, 0.45f, m + jag * 0.12f), Smooth(190f, 260f, h + jag * 40f)) * (1f - snow);
         // Aue und Moor: nah am Wasser und kaum darüber, oder feuchte flache Senken
@@ -181,6 +181,16 @@ public sealed class BiomeMap
         for (int pi = 0; pi < Patches.Count; pi++)
         {
             var p = Patches[pi];
+            if (_L.Legacy25)
+            {
+                // ls-gen-2.5 (eingefroren): runde Flecken
+                float d0 = MathF.Sqrt((x - p.x) * (x - p.x) + (z - p.z) * (z - p.z)) / p.r + jag * 0.35f;
+                float v0 = Smooth(1.15f, 0.55f, d0);
+                if (p.kind == Biome.Brandgebiet) burnt = MathF.Max(burnt, v0);
+                else if (p.kind == Biome.Tagebau) mine = MathF.Max(mine, v0);
+                else waste = MathF.Max(waste, v0);
+                continue;
+            }
             // unregelmäßiger Umriss (QS W-3): gestreckt in zufälliger Richtung, Lappen und Buchten über den Winkel, Ränder verzerrt
             float dx = x - p.x, dz = z - p.z;
             float rot = pi * 2.399f + p.r * 0.013f, cr = MathF.Cos(rot), sr = MathF.Sin(rot);
@@ -202,7 +212,7 @@ public sealed class BiomeMap
             else waste = MathF.Max(waste, v);
         }
         // Naturregeln: Tagebau nur flach und trocken, Brand nicht über Wasser oder Schnee, Ödland und Brand nie am Schnee
-        mine *= Smooth(0.14f, 0.06f, SlopeWide(c)) * Smooth(0.2f, 0.13f, Slope(c)) * Smooth(40f, 140f, waterDist) * (1f - Smooth(0.1f, 0.3f, m));
+        mine *= (_L.Legacy25 ? Smooth(0.14f, 0.06f, Slope(c)) : Smooth(0.14f, 0.06f, SlopeWide(c)) * Smooth(0.2f, 0.13f, Slope(c))) * Smooth(40f, 140f, waterDist) * (1f - Smooth(0.1f, 0.3f, m));
         burnt *= Smooth(20f, 70f, waterDist) * Smooth(SnowLine - 90f, SnowLine - 190f, h);
         waste *= Smooth(SnowLine - 110f, SnowLine - 210f, h);
         w[(int)Biome.Buchenwald] = beech;

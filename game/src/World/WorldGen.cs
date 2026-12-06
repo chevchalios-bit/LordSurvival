@@ -150,10 +150,10 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-2.5";
+    public const string GeneratorVersion = "ls-gen-2.6";
     /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
     public string Generator = GeneratorVersion;
-    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5" };
+    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-2.6" };
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
@@ -740,7 +740,7 @@ public sealed partial class WorldGen
     private int TryPlace(Rng r, SettlementType type, int count, float rMin, float rMax, float gap, float spread)
     {
         int placed = 0, fails = 0;
-        if (Land != null && type == SettlementType.City && count > 0)
+        if (L26 && type == SettlementType.City && count > 0)
         {
             // ls-gen-2.5: die Stadt braucht viel ebenen Platz; besten Bauplatz aus vielen Kandidaten wählen statt den ersten
             Vector2 best = default; float bestRel = float.MaxValue, bestRad = 0; int cMtn = 0, cLake = 0, cWet = 0;

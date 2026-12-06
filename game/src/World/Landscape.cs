@@ -66,7 +66,10 @@ public sealed class Landscape
 
     sealed class RangeDef { public int Kind, Spurs; public float Cx, Cz, Dx, Dz, Len, Width, Height, Bend, Phase; }
 
-    public Landscape(ulong seedHash, float size)
+    /// <summary>true: Welt mit Generator ls-gen-2.5, Gelände aus der eingefrorenen Fassung <see cref="Landscape25"/>.</summary>
+    public readonly bool Legacy25;
+
+    public Landscape(ulong seedHash, float size, bool legacy25 = false)
     {
         Seed = Rng.Mix(seedHash, 0x1A4D5CA9E);
         Size = size; Half = size * 0.5f;
@@ -76,6 +79,16 @@ public sealed class Landscape
         _ridge = new Noise2(Seed ^ 0x06); _ridge2 = new Noise2(Seed ^ 0x07); _detail = new Noise2(Seed ^ 0x08);
         H = new float[M * M]; Fill = new float[M * M]; Down = new int[M * M]; Acc = new float[M * M];
         LakeOf = new short[M * M]; Mountain = new float[M * M];
+        if (legacy25)
+        {
+            // ls-gen-2.5 bleibt bit-gleich (Spielstände von 0.40): Gelände, Seen und Flüsse aus der eingefrorenen Fassung
+            var o = new Landscape25(seedHash, size);
+            Array.Copy(o.H, H, H.Length); Array.Copy(o.Fill, Fill, Fill.Length); Array.Copy(o.Down, Down, Down.Length);
+            Array.Copy(o.Acc, Acc, Acc.Length); Array.Copy(o.LakeOf, LakeOf, LakeOf.Length); Array.Copy(o.Mountain, Mountain, Mountain.Length);
+            Rivers.AddRange(o.Rivers); Lakes.AddRange(o.Lakes); RangeAxis.AddRange(o.RangeAxis); Gates.AddRange(o.Gates);
+            Legacy25 = true;
+            return;
+        }
 
         var rng = new Rng(Seed ^ 0xC0FFEE);
         _rough = new float[M * M]; _rimAdd = new float[M * M];
@@ -745,6 +758,7 @@ public sealed class Landscape
     float _hTop = -1f;
     public float RockDetail(float x, float z, float h)
     {
+        if (Legacy25) return 0f;
         float m = MountainAt(x, z);
         if (m <= 0.05f) return 0f;
         float d = 0f;
@@ -754,7 +768,7 @@ public sealed class Landscape
         float g2 = 1f - MathF.Abs(_ridge2.Get(wx * 0.011f + 13f, wz * 0.011f - 2f));
         float g3 = 1f - MathF.Abs(_detail.Get(x * 0.03f + 17.3f, z * 0.03f - 4.1f));
         float a = Smooth(0.12f, 0.5f, m);   // schon an den unteren Flanken kräftig, nicht erst am Grat
-        d += a * (g1 * g1 * 52f - 20f) + a * (g2 * g2 * 16f - 6f) + a * (g3 * g3 * 5f - 2f);
+        d += a * (g1 * g1 * 52f - 20f) + a * (g2 * g2 * 24f - 9f) + a * (g3 * g3 * 5f - 2f);   // Rinnen ~90 m kräftiger (QS Runde 5: Flanke glatt)
         // Gipfelzone: scharfe Grate, Zacken und Scharten statt glatter Kuppe (QS Runde 4)
         if (_hTop < 0) { float t = 0; foreach (var v in H) t = MathF.Max(t, v); _hTop = t; }
         float s = Smooth(0.45f, 0.85f, m) * Smooth(_hTop * 0.55f, _hTop * 0.85f, h);   // obere Gipfelzone, je Welt nach ihrer Gipfelhöhe

@@ -104,7 +104,8 @@ public sealed partial class WorldGen
         if (Land != null && autobahn != null)
         {
             // ls-gen-2.5: Im engeren Gelände kann die Trasse eine Einzellage treffen; die entfällt (Weiler, Hof, Hütte, Waldhaus, Raststätte)
-            int gone = Settlements.RemoveAll(st => st.Type is SettlementType.Hamlet or SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse or SettlementType.RestStop
+            bool l26 = L26;
+            int gone = Settlements.RemoveAll(st => (st.Type is SettlementType.Hamlet or SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse || (l26 && st.Type == SettlementType.RestStop))
                                                    && autobahn.Points.Any(q => q.DistanceTo(st.Pos) < st.Radius + 20f));
             if (gone > 0)
             {
@@ -260,7 +261,7 @@ public sealed partial class WorldGen
 
     private bool ExitWet(Vector2 p)
     {
-        if (Land == null) return false;
+        if (!L26) return false;
         for (int dj = -3; dj <= 3; dj++)
             for (int di = -3; di <= 3; di++)
             {
@@ -504,14 +505,14 @@ public sealed partial class WorldGen
                     c += len * straight * (lat / 300f) * (lat / 300f);
                 }
                 if (cls == RoadClass.Autobahn && _rcNear[nb] < 70f) c += (_rcNear[nb] < 30f ? (Land != null ? 4000f : 400f) : 60f) * len;   // Abstand zu allen Orten
-                if (Land != null && cls != RoadClass.Autobahn)
+                if (L26 && cls != RoadClass.Autobahn)
                 {
-                    // ls-gen-2.5: die Talausgänge am Randwall gehören der Autobahn; andere Straßen kreuzen sie nicht in der Engstelle
+                    // ls-gen-2.6: die Talausgänge am Randwall gehören der Autobahn; andere Straßen kreuzen sie nicht in der Engstelle
                     float ex = MathF.Max(MathF.Abs(-Half + nx * RG), MathF.Abs(-Half + nz * RG)) / Half;
                     if (ex > 0.86f) c += (ex - 0.86f) * 6000f * len;
                 }
                 byte rd = _rcRoad[nb];
-                if (Land != null && rd == 0 && cls != RoadClass.Autobahn && _rcBeside[nb] != 0) c *= 2.5f;   // auf die Straße oder Abstand halten
+                if (L26 && rd == 0 && cls != RoadClass.Autobahn && _rcBeside[nb] != 0) c *= 2.5f;   // auf die Straße oder Abstand halten
                 if (rd == 2 && cls != RoadClass.Autobahn) c *= 8f;                       // Autobahn nur kreuzen, nie mitbenutzen
                 else if (rd == 3 && cls != RoadClass.Autobahn) c *= 5f;                  // Umfeld: auf kurzem Weg (rechtwinklig) queren
                 else if (rd == 1 && cls != RoadClass.Autobahn) c *= cls <= RoadClass.Bundesstrasse ? 0.55f : 0.4f;
@@ -543,7 +544,7 @@ public sealed partial class WorldGen
                 if (i < 0 || j < 0 || i >= _rm || j >= _rm) continue;
                 int idx = j * _rm + i;
                 _rcRoad[idx] = v == 2 ? (byte)2 : _rcRoad[idx] == 3 ? (byte)3 : Math.Max(_rcRoad[idx], v);
-                if (v == 1 && Land != null && _rcBeside != null)
+                if (v == 1 && L26 && _rcBeside != null)
                     for (int dj = -2; dj <= 2; dj++)
                         for (int di = -2; di <= 2; di++)
                         {
@@ -643,7 +644,7 @@ public sealed partial class WorldGen
     /// </summary>
     private bool CutsRidge(Vector2 a, Vector2 b)
     {
-        if (Land == null) return false;
+        if (!L26) return false;
         float ha = Height(a.X, a.Y), hb = Height(b.X, b.Y);
         int steps = Math.Max(2, (int)(a.DistanceTo(b) / 8f));
         for (int t = 1; t < steps; t++)
@@ -667,12 +668,12 @@ public sealed partial class WorldGen
                 if (turn <= lim) continue;
                 var np = p[k] + ((p[k - 1] + p[k + 1]) / 2 - p[k]) * 0.4f;
                 var blk = SettlementAt(np.X, np.Y, placeMargin);
-                if (Land == null) { if (blk != null) continue; }   // alte Welten bit-gleich
+                if (!L26) { if (blk != null) continue; }   // alte Welten (bis 2.5) bit-gleich
                 // ls-gen-2.5: nur in einen Ort hineinrücken ist verboten; vom Ort weg darf der Bogen aufgehen. Einzellagen
                 // auf der Trasse entfallen danach ohnehin (Weiler, Hof, Hütte, Waldhaus, Raststätte)
                 else if (blk != null && blk.Type is not (SettlementType.Hamlet or SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse or SettlementType.RestStop)
                          && np.DistanceTo(blk.Pos) < p[k].DistanceTo(blk.Pos)) continue;
-                if (Land != null && (CutsRidge(p[k - 1], np) || CutsRidge(np, p[k + 1]))) continue;
+                if (L26 && (CutsRidge(p[k - 1], np) || CutsRidge(np, p[k + 1]))) continue;
                 p[k] = np; any = true;
             }
             if (!any) break;
@@ -717,9 +718,9 @@ public sealed partial class WorldGen
     /// <summary>Höhenprofil: Gelände glätten (Fenster je Klasse) und die Längsneigung auf das Klassenmaß begrenzen.</summary>
     private void FinishProfile(Road road)
     {
-        FinishProfile(road, Land != null);
+        FinishProfile(road, L26);
         // gemeinsame Abschnitte nicht übernehmbar (zu steil dazwischen): ohne sie neu
-        if (Land != null && road.Class != RoadClass.Autobahn && TooSteep(road)) FinishProfile(road, false);
+        if (L26 && road.Class != RoadClass.Autobahn && TooSteep(road)) FinishProfile(road, false);
     }
 
     private void FinishProfile(Road road, bool shared)
@@ -875,7 +876,7 @@ public sealed partial class WorldGen
                 else spans.Add((h.sA - half, h.sA + half, deck, h.hU, h.p, h.dirA, h.under, h.dirU, sin, new List<(Road, Vector2, Vector2, float, float)> { (h.under, h.p, h.dirU, h.under.Width / 2, sin) }));
             }
             float total = Length(ab);
-            float endGap = Land != null ? 6f : 30f;   // ls-gen-2.5: am Weltrand darf der Damm bis ans Ende reichen (Talausgang)
+            float endGap = L26 ? 6f : 30f;   // ls-gen-2.5: am Weltrand darf der Damm bis ans Ende reichen (Talausgang)
             spans.RemoveAll(x => x.s0 < endGap || x.s1 > total - endGap);   // zu nah am Autobahnende
             foreach (var sp in spans) { InsertAt(ab, sp.s0); InsertAt(ab, sp.s1); }
             // 3) Höhenprofil: Damm mit Steigungsgrenze, nur anheben; auf der Platte eben (höchster Punkt im Bereich)
@@ -1053,10 +1054,12 @@ public sealed partial class WorldGen
 
     private void StampRoads()
     {
-        if (Land != null) FixGrades();
+        if (L26) FixGrades();
         BuildRoadSections();
         // breite Klassen zuletzt: sie bestimmen die Höhe an Kreuzungen
+        if (L26) _bankCells = new HashSet<int>();
         foreach (var road in Roads.OrderByDescending(x => x.Class)) StampRoad(road, false);
+        if (_bankCells != null) { RoundBanks(); _bankCells = null; }
         // Brückenrampen zum Schluss nochmals: kein anderer Weg (Rampen, Zubringer) darf den Damm vor der Platte absenken
         _approachSet = new HashSet<int>();
         foreach (var r in Roads.Where(x => x.Spans.Count > 0)) StampRoad(r, true);
@@ -1175,11 +1178,51 @@ public sealed partial class WorldGen
         foreach (var (key, (_, h)) in best) _h[key] = h;
     }
 
+    private HashSet<int> _bankCells;
+
+    /// <summary>
+    /// ls-gen-2.5: Böschungen ausrunden (Kopf und Fuß weich statt Knickkante, QS Runde 5). Zwei Durchgänge 3×3-Mittel
+    /// nur über Böschungszellen; Fahrbahn und Bankett bleiben unberührt.
+    /// </summary>
+    private void RoundBanks()
+    {
+        var cells = _bankCells.Where(k => _road[k] == 0).ToArray();
+        var tmp = new float[cells.Length];
+        for (int pass = 0; pass < 3; pass++)
+        {
+            for (int c = 0; c < cells.Length; c++)
+            {
+                int k = cells[c], i = k % N, j = k / N; float sum = 0; int n = 0;
+                for (int dj = -1; dj <= 1; dj++)
+                    for (int di = -1; di <= 1; di++)
+                    {
+                        int ii = i + di, jj = j + dj;
+                        if (ii < 0 || jj < 0 || ii >= N || jj >= N) continue;
+                        sum += _h[jj * N + ii]; n++;
+                    }
+                tmp[c] = sum / n;
+            }
+            for (int c = 0; c < cells.Length; c++) _h[cells[c]] = tmp[c];
+        }
+    }
+
+    /// <summary>Weiches Wertrauschen 0..1 (Raster 48 m) für die Breite der Böschungen.</summary>
+    private float BankNoise(float x, float z)
+    {
+        float fx = x / 48f, fz = z / 48f; int i = (int)MathF.Floor(fx), j = (int)MathF.Floor(fz);
+        float u = fx - i, v = fz - j; u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
+        float H(int a, int b) { uint h = (uint)(a * 73856093 ^ b * 19349663 ^ (int)(SeedHash & 0x7fffffff) * 83492791); h ^= h >> 13; h *= 0x5bd1e995; h ^= h >> 15; return (h & 0xffff) / 65535f; }
+        return (H(i, j) * (1 - u) + H(i + 1, j) * u) * (1 - v) + (H(i, j + 1) * (1 - u) + H(i + 1, j + 1) * u) * v;
+    }
+
     private void StampRoad(Road road, bool approachesOnly)
     {
         float hw = road.Width * 0.5f;
         float blend = road.Class switch { RoadClass.Autobahn => 28f, RoadClass.Bundesstrasse or RoadClass.Umgehung => 16f, RoadClass.Pfad => 4f, RoadClass.Feldweg => 6f, RoadClass.Ortsstrasse => 5f, _ => 13f };
         float outer = hw + blend;
+        // ls-gen-2.5: Böschung je nach Höhenunterschied breiter (höchstens etwa 1:1,5) und mit schwankender Breite,
+        // damit am Hang keine schnurgerade Geländestufe neben der Trasse entsteht (QS Runde 5)
+        if (L26 && road.Class is not (RoadClass.Pfad or RoadClass.Feldweg or RoadClass.Ortsstrasse)) outer = hw + blend * 1.3f + 36f;
         // je Geländepunkt nur der nächste Abschnitt zählt (sonst heben Nachbarabschnitte in Kurven und Rampen das Gelände falsch an)
         var near = new Dictionary<int, (float d, float target, float sa)>();
         float arc = 0;
@@ -1217,7 +1260,15 @@ public sealed partial class WorldGen
                 foreach (var (s0, s1) in road.Spans) if (sa > s0 + 4f && sa < s1 - 4f) under = true;
                 if (under) continue;
             }
-            float w = d < hw + 1 ? 1f : 1f - Smooth((d - hw - 1) / (blend - 1));
+            float bl = blend;
+            if (L26 && outer > hw + blend)
+            {
+                int ci = k % N, cj = k / N;
+                float px = -Half + ci * Cell, pz = -Half + cj * Cell;
+                float nv = Math.Clamp(BankNoise(px, pz) * 0.65f + BankNoise(px * 2.7f + 911f, pz * 2.7f - 377f) * 0.35f, 0f, 1f);   // zwei Größen: 48 m und ~18 m
+                bl = MathF.Min(outer - hw - 1f, MathF.Max(blend * (0.45f + 1.0f * nv), MathF.Abs(_h[k] - target) * 3.0f * (0.7f + 0.6f * nv)));
+            }
+            float w = d < hw + 1 ? 1f : 1f - Smooth((d - hw - 1) / (bl - 1));
             if (road.Class == RoadClass.Pfad) _h[k] = _h[k] + (target - _h[k]) * w * 0.5f;
             else if (approachesOnly && w >= 1f)
             {
@@ -1225,7 +1276,11 @@ public sealed partial class WorldGen
                 _h[k] = _approachSet.Add(k) ? target - 0.05f : MathF.Max(_h[k], target - 0.05f);
             }
             else if (approachesOnly && _approachSet.Contains(k)) { }
-            else _h[k] = _h[k] + (target - 0.05f - _h[k]) * w;
+            else
+            {
+                _h[k] = _h[k] + (target - 0.05f - _h[k]) * w;
+                if (_bankCells != null && !approachesOnly && d > hw + 2.5f && w < 1f && road.Class is not (RoadClass.Pfad or RoadClass.Feldweg)) _bankCells.Add(k);
+            }
             if (!approachesOnly && d < hw + 1.5f) _roadSec[k] = (ushort)(road.SecBase + Math.Min((int)(sa / RoadSection.Length), road.SecCount - 1) + 1);
             if (road.Class == RoadClass.Pfad)
             {
@@ -1235,9 +1290,10 @@ public sealed partial class WorldGen
             {
                 if (d < hw) _dirt[k] = (byte)Math.Max((int)_dirt[k], 215);
             }
-            else if (road.Class == RoadClass.Autobahn && d < 1.4f)
+            else if (road.Class == RoadClass.Autobahn && d < 1.4f && !L26)
             {
-                _dirt[k] = (byte)Math.Max((int)_dirt[k], 160);   // Grünstreifen in der Mitte
+                _dirt[k] = (byte)Math.Max((int)_dirt[k], 160);   // Grünstreifen in der Mitte (alte Welten; ab 2.5 Asphalt bis zur Mittelwand:
+                // der 2,8 m schmale Streifen zerfiel im 2-m-Raster zu Sand-Dreiecken neben der Wand, QS Runde 5 „Sägezahn“)
             }
             else
             {

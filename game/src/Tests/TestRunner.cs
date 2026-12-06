@@ -45,6 +45,7 @@ public static class TestRunner
 
         var sw = Stopwatch.StartNew();
         Run(RoadCutTest);
+        Run(StraightStepTest);
         Run(FarTownsOnHullTest);
         Run(SeedDeterminism);
         Run(SettlementReport);
@@ -162,6 +163,50 @@ public static class TestRunner
         }
         Check("Ferne Orte schweben nicht (Gelände unter Gebäuden höchstens 0,5 m über Fernhülle und groben Detailstufen 8/16 m, 20 Seeds)", bad.Count == 0,
             $"{nb} Gebäude, größter Abstand nach oben {worstAll:0.00} m ({where}); je Seed 99 % / tiefstes Einsinken: " + string.Join(", ", lines) + (bad.Count > 0 ? "; zu groß: " + string.Join(", ", bad) : ""));
+    }
+    // QS Runde 5 (Liste E, P1-Muster): keine schnurgeraden Geländestufen neben Straßen. Gesucht wird je Straßenpunkt und Seite
+    // die stärkste Knickkante im Querprofil (Neigungswechsel ≥ 0,3 auf 4 m); bleibt sie über ≥ 50 m im gleichen Abstand
+    // (± 1 m), ist das eine gerade Stufe.
+    private static void StraightStepTest()
+    {
+        var lines = new List<string>(); int total = 0;
+        foreach (var seed in new[] { "C3", "LORD-16", "B2", "E5", "F6", "K9" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            int found = 0; float longest = 0; Vector2 at = default;
+            foreach (var r in w.Roads.Where(r => r.Class <= RoadClass.Kreisstrasse && r.Class != RoadClass.Rampe && r.Spans.Count == 0))
+                foreach (float sg in new[] { -1f, 1f })
+                {
+                    float runLen = 0, lastOff = float.NaN; Vector2 runStart = default;
+                    for (int i = 1; i < r.Points.Count - 1; i++)
+                    {
+                        var dir = (r.Points[i + 1] - r.Points[i - 1]).Normalized(); var side = new Vector2(-dir.Y, dir.X) * sg;
+                        float best = 0, off = float.NaN;
+                        for (float o = r.Width / 2 + 3.5f; o < r.Width / 2 + 60f; o += 1f)   // Bankett (Fahrbahnrand bis 3 m) ist eine gewollte Kante
+                        {
+                            var q = r.Points[i] + side * o;
+                            // Kanten an einer Nachbarstraße (parallele Trasse) sind deren Bankett, nicht die Böschung dieser Straße
+                            if (w.RoadMask(q.X, q.Y) > 0.02f || w.RoadMask(q.X + side.X * 4, q.Y + side.Y * 4) > 0.02f || w.RoadMask(q.X - side.X * 4, q.Y - side.Y * 4) > 0.02f) continue;
+                            float s0 = (w.Height(q.X + side.X * 2, q.Y + side.Y * 2) - w.Height(q.X, q.Y)) / 2f;
+                            float s1 = (w.Height(q.X, q.Y) - w.Height(q.X - side.X * 2, q.Y - side.Y * 2)) / 2f;
+                            float k = MathF.Abs(s0 - s1);
+                            if (k > best) { best = k; off = o; }
+                        }
+                        float seg = r.Points[i].DistanceTo(r.Points[i - 1]);
+                        if (best >= 0.3f && !float.IsNaN(lastOff) && MathF.Abs(off - lastOff) <= 1f) { if (runLen == 0) runStart = r.Points[i - 1]; runLen += seg; }
+                        else
+                        {
+                            if (runLen >= 50f) { found++; if (runLen > longest) { longest = runLen; at = runStart; } }
+                            runLen = 0;
+                        }
+                        lastOff = best >= 0.3f ? off : float.NaN;
+                    }
+                    if (runLen >= 50f) { found++; if (runLen > longest) { longest = runLen; at = runStart; } }
+                }
+            total += found;
+            lines.Add($"{seed} {found}" + (found > 0 ? $" (längste {longest:0} m bei {at.X:0},{at.Y:0})" : ""));
+        }
+        Check("Keine geraden Geländestufen ≥ 50 m neben Straßen (6 Seeds)", total == 0, string.Join(", ", lines));
     }
     private static void Run(Action a)
     {
@@ -894,12 +939,16 @@ public static class TestRunner
     {
         var a = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.0" });
         var b = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-1.9" });
+        var c = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.5" });
         var n = new WorldGen(new WorldConfig { Seed = "LORD-16" });
-        GD.Print($"Hash ls-gen-2.0 LORD-16: {a.HeightHash():X16} · 1.9: {b.HeightHash():X16}");
-        bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
-        Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
+        GD.Print($"Hash ls-gen-2.0 LORD-16: {a.HeightHash():X16} · 1.9: {b.HeightHash():X16} · 2.5: {c.HeightHash():X16} · neu: {n.HeightHash():X16}");
+        bool ok = a.Land == null && b.Land == null && c.Land != null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19
+                  && c.HeightHash() == OldHash25 && n.Cfg.Generator == "ls-gen-2.6";
+        Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0/2.5 bit-gleich, neue Formen ab 2.6)", ok,
+            $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, 2.5: {c.HeightHash():X16} (Soll {OldHash25:X16}), neu {n.Cfg.Generator}");
     }
     const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
+    const ulong OldHash25 = 0x02F5917BF13C9C20UL;   // ls-gen-2.5 Stand main 0.40 (99ee9df), Code-QS 6.12.
 
     private static void WaterTest()
     {

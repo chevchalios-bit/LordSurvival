@@ -14,6 +14,8 @@ public sealed partial class WorldGen
 {
     /// <summary>Großlandschaft (nur ab ls-gen-2.5).</summary>
     public Landscape Land { get; private set; }
+    /// <summary>Großlandschaft in der Fassung ab ls-gen-2.6 (neue Gebirgsformen, Böschungen, Trassen). 2.5 bleibt bit-gleich.</summary>
+    private bool L26 => Land != null && !Land.Legacy25;
     /// <summary>Biomkarte (ls-gen-2.5, Stufe W2): 7 Biome mit weichen Übergängen, null in älteren Welten.</summary>
     public BiomeMap Biomes { get; private set; }
     /// <summary>Gibt es in dieser Welt Wasser (Teiche, Seen oder Flüsse)?</summary>
@@ -25,7 +27,7 @@ public sealed partial class WorldGen
     private void InitLandscape()
     {
         if (!Cfg.AtLeast("ls-gen-2.5")) return;
-        Land = new Landscape(SeedHash, Cfg.Size);
+        Land = new Landscape(SeedHash, Cfg.Size, legacy25: !Cfg.AtLeast("ls-gen-2.6"));
         Log.AppendLine(Land.Report());
         var bad = Land.Check();
         Log.AppendLine(bad.Count == 0 ? "Stimmigkeitsprüfung Landschaft: stimmig" : "Stimmigkeitsprüfung Landschaft: " + string.Join("; ", bad));
@@ -67,6 +69,7 @@ public sealed partial class WorldGen
                                    && MathF.Max(MathF.Abs(s.Pos.X), MathF.Abs(s.Pos.Y)) < Half * 0.6f;
         var pick = Settlements.Where(s => s.Type == SettlementType.Farm && Fits(s)).OrderBy(s => s.Id).ToList();
         if (pick.Count == 0) pick = Settlements.Where(s => s.Type is SettlementType.Hamlet or SettlementType.Village && Fits(s)).OrderBy(s => s.Id).ToList();
+        if (pick.Count == 0 && !L26) return Old();
         if (pick.Count == 0)
             return Settlements.Where(s => s.Type is SettlementType.Farm or SettlementType.Hamlet && MathF.Max(MathF.Abs(s.Pos.X), MathF.Abs(s.Pos.Y)) < Half * 0.8f)
                        .OrderByDescending(s => Biomes.Weight(s.Pos.X, s.Pos.Y, Biome.Buchenwald)).FirstOrDefault() ?? Old();
@@ -114,7 +117,12 @@ public sealed partial class WorldGen
         float h = Land.HeightAt(x, z);
         float m = Land.MountainAt(x, z);
         h += 1.2f * _n2.Fbm(x * 0.02f, z * 0.02f, 3);
-        h += Land.RockDetail(x, z, h);   // Grate, Rinnen, Felsstufen (gleich wie in der Karte)
+        if (L26) h += Land.RockDetail(x, z, h);   // Grate, Rinnen, Felsstufen (gleich wie in der Karte)
+        else if (m > 0.05f)
+        {
+            float rid = 1f - MathF.Abs(_n3.Get(x * 0.011f, z * 0.011f));   // ls-gen-2.5 (eingefroren)
+            h += m * m * (rid * rid * 7f - 2.5f);
+        }
         return h;
     }
 
@@ -166,7 +174,7 @@ public sealed partial class WorldGen
             else
             {
                 float w0 = d - half;
-                float bank = lvl + 0.15f + w0 * 0.7f;             // Böschung etwa 1:1,4
+                float bank = lvl + 0.15f + w0 * (L26 ? 0.7f : 0.45f);   // Böschung etwa 1:1,4 (2.5: 1:2)
                 if (_h[k] > bank) _h[k] = Mathf.Lerp(bank, _h[k], Math.Clamp((w0 - 3f) / 4f, 0, 1));
                 else if (_h[k] < lvl + 0.15f && lvl + 0.15f - _h[k] < 1.6f) _h[k] = lvl + 0.15f;   // Wasser bleibt im Bett
                 if (w0 < 2.5f) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(255 * (1f - w0 / 2.5f) * 0.7f));
@@ -190,7 +198,7 @@ public sealed partial class WorldGen
     {
         if (Land.MountainAt(p.X, p.Y) > 0.55f) return false;
         // Ort samt Angleichungssaum (StampSettlements) und Ortsstraßen bleibt trocken
-        float outer = city ? rad + 130f : rad * 1.6f + 24f;   // Stadt: Saum 120 m (StampSettlements)
+        float outer = city && L26 ? rad + 130f : rad * 1.6f + 24f;   // Stadt: Saum 120 m (StampSettlements)
         for (int ring = 0; ring <= 4; ring++)
             for (int k = 0; k < (ring == 0 ? 1 : 16); k++)
             {
@@ -199,6 +207,7 @@ public sealed partial class WorldGen
                 if (LakeIndex(x, z) >= 0) return false;
                 if (!float.IsNaN(RiverLevelAt(x, z, out float w))) return false;
             }
+        if (!L26) return true;   // ls-gen-2.5 (eingefroren): nur trocken
         // nicht in steilen Hang gegraben: Höhenunterschied im Ortsbereich begrenzt (sonst tiefe Einschnitte, See darüber)
         var (lo, hi) = LandRelief(p, rad);
         if (checkRelief && hi - lo > 14f + rad * 0.12f) return false;   // Ortsplatz nicht tief in den Hang (Stufen am Ortsrand)
@@ -254,6 +263,17 @@ public sealed partial class WorldGen
     /// <summary>Zusatzkosten der Straßensuche: Seen fast gesperrt, Flussquerung kostet nach Breite (führt zu kurzen, rechtwinkligen Querungen).</summary>
     private float LandWaterCost(float x, float z)
     {
+        if (!L26)
+        {
+            // ls-gen-2.5 (eingefroren)
+            for (int k = 0; k < 49; k++)
+            {
+                float ox = (k % 7 - 3) * 8f, oz = (k / 7 - 3) * 8f;
+                if (LakeIndex(x + ox, z + oz) >= 0) return MathF.Abs(ox) <= 8f && MathF.Abs(oz) <= 8f ? 400f : 40f;
+            }
+            float lv0 = RiverLevelAt(x, z, out float w0);
+            return float.IsNaN(lv0) ? 0f : 6f + w0 * 3f;
+        }
         // Seen praktisch gesperrt: Straßen führen außen herum (eine Seequerung ist Sache der Brücken in W3)
         if (LakeIndex(x, z) >= 0) return 20000f;
         float c = 0;
@@ -275,8 +295,19 @@ public sealed partial class WorldGen
         {
             float best = float.MinValue;
             // Punkt und die halben Wege zu den Nachbarpunkten (Stützpunkte liegen bis ~20 m auseinander)
-            for (int o = 0; o < 75; o++)
+            for (int o = 0; o < (L26 ? 75 : 9); o++)
             {
+                if (!L26)
+                {
+                    // ls-gen-2.5 (eingefroren): nur der Punkt selbst
+                    var p0 = road.Points[k];
+                    float x0 = p0.X + (o % 3 - 1) * road.Width * 0.5f, z0 = p0.Y + (o / 3 - 1) * road.Width * 0.5f;
+                    int li0 = LakeIndex(x0, z0);
+                    if (li0 >= 0) best = MathF.Max(best, Land.Lakes[li0].Level + 1.2f);
+                    float rl0 = RiverLevelAt(x0, z0, out _);
+                    if (!float.IsNaN(rl0)) best = MathF.Max(best, rl0 + 0.8f);
+                    continue;
+                }
                 int part = o / 25, oo = o % 25;
                 var p = part == 0 ? road.Points[k] : part == 1 ? (k > 0 ? (road.Points[k] + road.Points[k - 1]) * 0.5f : road.Points[k])
                                                                : (k < f.Length - 1 ? (road.Points[k] + road.Points[k + 1]) * 0.5f : road.Points[k]);
@@ -358,7 +389,7 @@ public sealed partial class WorldGen
         float h = Height(x, z);
         int li = LakeIndex(x, z);
         // Uferzelle unter einer Straße (Damm knapp am Spiegel): trocken, die Fahrbahn liegt höchstens eine Handbreit tiefer
-        if (li >= 0 && Land.Lakes[li].Level > h && !(Land.Lakes[li].Level - h < 0.4f && RoadMask(x, z) >= 0.12f)) return Land.Lakes[li].Level;
+        if (li >= 0 && Land.Lakes[li].Level > h && !(L26 && Land.Lakes[li].Level - h < 0.4f && RoadMask(x, z) >= 0.12f)) return Land.Lakes[li].Level;
         float rl = RiverLevelAt(x, z, out _);
         if (!float.IsNaN(rl) && rl > h && RoadMask(x, z) < 0.12f) return rl;
         return float.NaN;
