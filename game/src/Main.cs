@@ -221,6 +221,8 @@ public partial class Main : Node3D
         Action pin = null;   // hält Figuren für ein Bild an Ort und Haltung fest
         async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false, double hour = 11.5, WeatherKind? wxo = null, float wetAmt = -1f)
         {
+            var nurBild = System.Environment.GetEnvironmentVariable("LS_BILD_NUR");   // Fehlersuche: nur Bilder mit diesem Namensteil
+            if (!string.IsNullOrEmpty(nurBild) && !name.Contains(nurBild)) return;
             if (System.Environment.GetEnvironmentVariable("LS_BILD") is { Length: > 0 } only && !name.Contains(only)) return;   // nur bestimmte Bilder
             _clock.GameMinutes = hour * 60; _clock.Paused = true;
             var wx = wxo ?? (wet ? WeatherKind.Regen : WeatherKind.Klar);
@@ -271,8 +273,8 @@ public partial class Main : Node3D
                 return null;
             }
             var fwdL = (peak - away * 200f - (peak + away * 1300f + new Vector2(away.Y, -away.X) * 300f)).Normalized();
-            var stripe = Hit(1400, 760); var kerb = Hit(585, 400);
-            GD.Print($"QS4: Streifen {stripe}  Kerbtal {kerb}");
+            var stripe = Hit(1400, 760);
+            GD.Print($"QS4: Streifen {stripe}");
             if (stripe is Vector2 sp)
             {
                 // Augenhöhe 1,66 m, Licht von der Seite, Blick in Richtung des Luftbilds über die Streifen
@@ -283,12 +285,26 @@ public partial class Main : Node3D
                 await Shot($"land_{tag}_streifen_gegenlicht", sp - toSun * 30f, 1.66f, sp + toSun * 80f, -0.04f, hour: 17);
                 await Shot($"land_{tag}_streifen_oben", sp - fwdL * 60f, 40f, sp, -0.55f, hour: 14);
             }
-            if (kerb is Vector2 kp)
+            // ferner Ort (QS P1 „ferne Orte schweben“): größter Ort aus 950 m, Augenhöhe, Licht von der Seite
+            var city = _w.Settlements.OrderByDescending(st => st.Buildings.Count).FirstOrDefault();
+            if (city != null)
             {
-                // Kerbtal-Flanke aus der Nähe: 120 m seitlich, Augenhöhe
-                var side2 = new Vector2(fwdL.Y, -fwdL.X);
-                await Shot($"land_{tag}_kerbtal", kp - fwdL * 140f + side2 * 60f, 1.7f, kp, 0.10f, hour: sideHour);
-                await Shot($"land_{tag}_kerbtal_hoch", kp - fwdL * 220f, 60f, kp, -0.12f, hour: sideHour);
+                var dir2 = (city.Pos.Length() > 1 ? -city.Pos.Normalized() : new Vector2(1, 0));
+                // Standpunkt mit freier Sicht: Sichtlinie aus 1,66 m Augenhöhe auf 10 m über dem Ort darf das Gelände nicht schneiden
+                bool Clear(Vector2 e)
+                {
+                    float he = _w.Height(e.X, e.Y) + 1.66f, hc = _w.Height(city.Pos.X, city.Pos.Y) + 10f;
+                    for (float t = 0.02f; t < 0.95f; t += 0.01f) { var q = e.Lerp(city.Pos, t); if (_w.Height(q.X, q.Y) > he + (hc - he) * t - 0.5f) return false; }
+                    return true;
+                }
+                for (int ai = 0; ai < 36; ai++)
+                {
+                    var dd = dir2.Rotated(ai * MathF.Tau / 36f); var e = city.Pos + dd * 950f;
+                    if (MathF.Abs(e.X) > _w.Half - 200 || MathF.Abs(e.Y) > _w.Half - 200 || _w.WaterDepth(e.X, e.Y) > 0 || !Clear(e)) continue;
+                    await Shot($"land_{tag}_ort_fern", e, 1.66f, city.Pos, -0.01f, hour: dd.X < 0 ? 16 : 9);
+                    await Shot($"land_{tag}_ort_fern_hoch", e, 60f, city.Pos, -0.06f, hour: dd.X < 0 ? 16 : 9);
+                    break;
+                }
             }
             // Mittelwand der Autobahn aus der Nähe (QS Runde 4: Sägezahn im Schatten an der Leitwand)
             var abn = _w.Roads.FirstOrDefault(r => r.Class == RoadClass.Autobahn && r.Spans.Count == 0) ?? _w.Roads.FirstOrDefault(r => r.Class == RoadClass.Autobahn);
