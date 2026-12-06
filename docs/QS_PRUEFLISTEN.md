@@ -134,6 +134,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, Figur, Waffe oder Ego-Animation.
 - [ ] QS_CHECK nennt „Maßstab: gemessen nach docs/MASSSTAB.md“ mit B×H×T in m (Soll/Ist, Abweichung in %).
 - [ ] Vorschaubild zeigt eine Maßstabsfigur: 1,80-m-Spieler oder 1-m-Block daneben.
+  - Maßstabsbild mit FOV ≤50°, Figur oder Latte in der Objektebene, nicht am Bildrand. Waffen in reiner Seitenansicht, Kamera senkrecht zur Laufachse (Ober-QS 22:48).
 - [ ] Modelle 1 : 1 in Metern, nicht ungleichmäßig gestreckt; Waffen ±5 % zur echten Waffe, nicht für das Sichtfeld verkleinert.
   - Ober-QS 22:26: Der Echtmaß-Faktor wird aus mindestens drei Maßen bestimmt (Gesamtlänge, Höhe mit Magazin, Lauflänge), und die Modellvariante wird genannt. Weicht ein Maß um mehr als 5 % ab, wird die Variante geklärt statt skaliert. Eine Waffe außerhalb von ±5 % ist P1, weil sie im Spiel in der Hand sichtbar ist.
 - [ ] Türen lichte Breite ≥0,80 m und lichte Höhe ≥1,875 m, Fensterbrüstung 0,9–1,0 m, Arbeitshöhe 0,85–0,95 m, Sitzhöhe 0,42–0,48 m, Geschoss 3 Blöcke.
