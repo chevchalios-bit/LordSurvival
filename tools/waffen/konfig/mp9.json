@@ -873,10 +873,10 @@
   "baugruppen": [
    {
     "name": "Lauf",
-    "mass": "Mündung bis Patronenlager (Näherung: Mündung bis Vorderkante Magazin)",
+    "mass": "Mündung bis Patronenlager: ≈0,13–0,15 (Näherung, außen nicht messbar)",
     "soll": 0.13,
-    "ist": 0.14,
-    "hinweis": "B&T-Angabe 130 mm. Lauf kein eigenes Teil; Schätzung Maßstab-Wächter ≈0,14 (Gehäuse 0,282 bestätigt, keine +23 %)"
+    "ist": null,
+    "hinweis": "B&T-Angabe 130 mm. Lauf kein eigenes Teil; maßgeblich ist das Gehäuse 0,282 (1:1)"
    },
    {
     "name": "Gehäuse mit Magazin",
