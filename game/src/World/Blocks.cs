@@ -14,8 +14,9 @@ public static class Blocks
     public readonly struct Part
     {
         public readonly bool Wedge;          // Keil: Grundfläche min..max, steigt nach +z bis max.y
+        public readonly bool Back;           // Keil steigt nach -z (für First)
         public readonly Vector3 Min, Max;
-        public Part(Vector3 min, Vector3 max, bool wedge = false) { Min = min; Max = max; Wedge = wedge; }
+        public Part(Vector3 min, Vector3 max, bool wedge = false, bool back = false) { Min = min; Max = max; Wedge = wedge; Back = back; }
     }
 
     private static Part B(float x0, float y0, float z0, float x1, float y1, float z1) => new(new Vector3(x0, y0, z0), new Vector3(x1, y1, z1));
@@ -33,12 +34,14 @@ public static class Blocks
         new[] { B(0, 0.75f, 0.375f, 1, 1, 0.625f) },                                     // Balken (oben, längs x)
         new[] { B(0.35f, 0, 0.35f, 0.65f, 1, 0.65f) },                                   // Säule
         new[] { B(0, 0.85f, 0.45f, 1, 0.95f, 0.55f), B(0.45f, 0, 0.45f, 0.55f, 0.85f, 0.55f) },   // Geländer
+        new[] { B(0, 0, 0.4f, 0.12f, 1, 0.6f), B(0.88f, 0, 0.4f, 1, 1, 0.6f), B(0.12f, 0.88f, 0.4f, 0.88f, 1, 0.6f) },   // Türrahmen (Durchgang 0,76 × 0,88 je Feld; zwei Felder hoch stapeln)
+        new[] { new Part(new Vector3(0, 0, 0), new Vector3(1, 0.5f, 0.5f), true), new Part(new Vector3(0, 0, 0.5f), new Vector3(1, 0.5f, 1), true, true) },   // Dachfirst
     };
 
     /// <summary>Anteil des Materials gegenüber einem vollen Block (Kosten, Masse, Ausbeute).</summary>
-    public static readonly float[] Share = { 1f, 0.5f, 0.5f, 0.5f, 0.75f, 0.5f, 0.6f, 0.25f, 0.25f, 0.25f };
-    public static readonly string[] Keys = { "block", "boden", "wand", "halb", "treppe", "schraege", "fenster", "balken", "saeule", "gelaender" };
-    public static readonly string[] Names = { "Block", "Boden/Decke", "Wand", "Halbblock", "Treppe", "Schräge", "Fensterrahmen", "Balken", "Säule", "Geländer" };
+    public static readonly float[] Share = { 1f, 0.5f, 0.5f, 0.5f, 0.75f, 0.5f, 0.6f, 0.25f, 0.25f, 0.25f, 0.45f, 0.5f };
+    public static readonly string[] Keys = { "block", "boden", "wand", "halb", "treppe", "schraege", "fenster", "balken", "saeule", "gelaender", "tuer", "first" };
+    public static readonly string[] Names = { "Block", "Boden/Decke", "Wand", "Halbblock", "Treppe", "Schräge", "Fensterrahmen", "Balken", "Säule", "Geländer", "Türrahmen", "Dachfirst" };
 
     /// <summary>Punkt der lokalen Zelle drehen (rot × 90° um die Hochachse, um die Zellmitte).</summary>
     public static Vector3 Rotate(Vector3 p, int rot)
@@ -64,6 +67,7 @@ public static class Blocks
             new Vector3(mn.X, mn.Y, mn.Z), new Vector3(mx.X, mn.Y, mn.Z), new Vector3(mn.X, mn.Y, mx.Z), new Vector3(mx.X, mn.Y, mx.Z),
             new Vector3(mn.X, mx.Y, mx.Z), new Vector3(mx.X, mx.Y, mx.Z),
         };
+        if (p.Back) for (int k = 0; k < pts.Length; k++) pts[k].Z = mn.Z + mx.Z - pts[k].Z;
         for (int k = 0; k < pts.Length; k++) pts[k] = origin + Rotate(pts[k], rot);
         return pts;
     }

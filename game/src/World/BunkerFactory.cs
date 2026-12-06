@@ -187,7 +187,7 @@ public static class BunkerFactory
             int start = horiz ? room.X : room.Z, count = horiz ? room.W : room.H;
             float lineW = horiz ? b.OriginZ + line * cs : b.OriginX + line * cs;
             float baseW = horiz ? b.OriginX : b.OriginZ;
-            int run0 = -1;
+            int run0 = int.MinValue;   // Zellen können negativ sein (Raster um den Schacht): -1 ist kein Leerwert
             void Seg(float a0, float a1, float yb, float yt)
             {
                 if (a1 - a0 < 0.02f) return;
@@ -200,12 +200,12 @@ public static class BunkerFactory
                 int cell = start + k;
                 bool door = k < count && doors.Contains((horiz, line, cell));
                 bool end = k == count;
-                if (!door && !end) { if (run0 < 0) run0 = cell; continue; }
-                if (run0 >= 0)
+                if (!door && !end) { if (run0 == int.MinValue) run0 = cell; continue; }
+                if (run0 != int.MinValue)
                 {
                     float a0 = baseW + run0 * cs - T / 2, a1 = baseW + cell * cs + (end ? T / 2 : 0);
                     Seg(a0, a1, y0, y0 + h);
-                    run0 = -1;
+                    run0 = int.MinValue;
                 }
                 if (door)
                 {

@@ -50,11 +50,14 @@ public static class Craft
             ("blech", "Blech", StationKind.Schmiede, new[] { ("blech", 2), ("brett", 2), ("naegel", 4) }, 20),
             ("beton", "Beton", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("naegel", 4) }, 40),
             ("ziegel", "Ziegel", StationKind.Betonmischer, new[] { ("ziegel", 6), ("betonmischung", 1) }, 30),
+            ("putz", "Putzmauerwerk", StationKind.Betonmischer, new[] { ("ziegel", 6), ("lehm", 2), ("stein", 1) }, 35),
+            ("stahl", "Stahl", StationKind.Schmiede, new[] { ("schrott", 6), ("blech", 2), ("holzkohle", 2) }, 45),
+            ("stahlbeton", "Stahlbeton", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("schrott", 3), ("naegel", 2) }, 55),
         };
         foreach (var m in mats)
             for (int sh = 0; sh < LordSurvival.World.Blocks.Keys.Length; sh++)
             {
-                if (m.key != "ziegel" && sh <= 2) continue;   // Block, Boden, Wand aus Holz/Blech/Beton stehen oben
+                if (m.key is "holz" or "blech" or "beton" && sh <= 2) continue;   // Block, Boden, Wand aus Holz/Blech/Beton stehen oben
                 float share = LordSurvival.World.Blocks.Share[sh];
                 var input = m.block.Select(x => (x.id, Math.Max(1, (int)MathF.Ceiling(x.n * share)))).ToArray();
                 string id = $"bau_{m.key}_{LordSurvival.World.Blocks.Keys[sh]}";

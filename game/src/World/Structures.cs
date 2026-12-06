@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Godot;
@@ -124,7 +125,9 @@ public sealed class Structure
         Body = new StaticBody3D { Name = "Kollision" };
         Body.SetMeta("structure", Id);
         Root.AddChild(Body);
+        _batch = true;
         foreach (var p in Pieces) if (p.Alive && p.Collide) AttachShape(p);
+        _batch = false; FlushChunks();
         Upload(BuildArrays(Pieces, null), null);
         return Root;
     }
@@ -134,16 +137,12 @@ public sealed class Structure
         CollisionShape3D cs;
         if (p.Kind == PieceKind.Shaped)
         {
-            // Kollision nach Form: je Teil der Form eine eigene Kollisionsform (Kasten oder Keil)
-            p.Extra = new List<CollisionShape3D>();
-            foreach (var (shape, xf) in Blocks.Collision(p.ShapeId, p.CellOrigin, p.Rot4))
-            {
-                var c2 = new CollisionShape3D { Shape = shape, Transform = xf };
-                c2.SetMeta("piece", p.Id);
-                Body.AddChild(c2);
-                p.Extra.Add(c2);
-            }
-            p.Shape = p.Extra[0];
+            // Kollision nach Form, je 16-m-Abschnitt zu einem Dreiecksnetz zusammengefasst (Leistung bei vielen Blöcken)
+            var key = ChunkKey(p);
+            if (!_chunks.TryGetValue(key, out var ch)) _chunks[key] = ch = new ShapeChunk();
+            ch.Pieces.Add(p.Id);
+            _chunkDirty.Add(key);
+            if (!_batch) FlushChunks();
             return;
         }
         if (p.Kind == PieceKind.Gable) cs = new CollisionShape3D { Shape = new ConvexPolygonShape3D { Points = GablePoints(p) } };
@@ -151,6 +150,69 @@ public sealed class Structure
         cs.SetMeta("piece", p.Id);
         Body.AddChild(cs);
         p.Shape = cs;
+    }
+
+    // ------------------------------------------------------------------ Kollision geformter Blöcke je Abschnitt
+
+    public const float ChunkSize = 16f;
+    private sealed class ShapeChunk { public CollisionShape3D Cs; public readonly HashSet<int> Pieces = new(); public int[] FacePiece = System.Array.Empty<int>(); }
+    private readonly Dictionary<(int, int, int), ShapeChunk> _chunks = new();
+    private readonly HashSet<(int, int, int)> _chunkDirty = new();
+    private bool _batch;
+    public int ChunkCount => _chunks.Count(c => c.Value.Cs != null);
+    public int ChunkRebuilds { get; private set; }
+
+    private static (int, int, int) ChunkKey(Piece p) =>
+        ((int)MathF.Floor(p.C.X / ChunkSize), (int)MathF.Floor(p.C.Y / ChunkSize), (int)MathF.Floor(p.C.Z / ChunkSize));
+
+    private void FlushChunks()
+    {
+        if (Body == null || _chunkDirty.Count == 0) return;
+        foreach (var key in _chunkDirty)
+        {
+            var ch = _chunks[key];
+            var mb = new MeshBuilder();
+            var faces = new List<int>();
+            foreach (int id in ch.Pieces.OrderBy(i => i))
+            {
+                var p = Pieces[id];
+                if (!p.Alive) continue;
+                int before = mb.Count;
+                Blocks.Mesh(mb, p.ShapeId, p.CellOrigin, p.Rot4, Colors.White);
+                for (int f = before / 3; f < mb.Count / 3; f++) faces.Add(id);
+            }
+            ch.FacePiece = faces.ToArray();
+            if (faces.Count == 0)
+            {
+                if (ch.Cs != null) { ch.Cs.Disabled = true; ch.Cs.QueueFree(); ch.Cs = null; }
+                continue;
+            }
+            var shape = new ConcavePolygonShape3D { BackfaceCollision = true };
+            shape.SetFaces(mb.V.ToArray());
+            if (ch.Cs == null)
+            {
+                ch.Cs = new CollisionShape3D { Shape = shape };
+                ch.Cs.SetMeta("chunk", true);
+                Body.AddChild(ch.Cs);
+            }
+            else ch.Cs.Shape = shape;
+            ChunkRebuilds++;
+        }
+        _chunkDirty.Clear();
+    }
+
+    /// <summary>Getroffenes Teil aus einem Strahltreffer (Kollisionsform mit Teil-Kennung oder Dreieck eines Abschnitts), sonst -1.</summary>
+    public int PieceFromHit(Godot.Collections.Dictionary r)
+    {
+        if (Body == null || r.Count == 0) return -1;
+        uint owner = Body.ShapeFindOwner(r["shape"].AsInt32());
+        if (Body.ShapeOwnerGetOwner(owner) is not Node sn) return -1;
+        if (sn.HasMeta("piece")) return sn.GetMeta("piece").AsInt32();
+        if (!sn.HasMeta("chunk") || !r.ContainsKey("face_index")) return -1;
+        int fi = r["face_index"].AsInt32();
+        foreach (var ch in _chunks.Values)
+            if (ch.Cs == sn) return fi >= 0 && fi < ch.FacePiece.Length ? ch.FacePiece[fi] : -1;
+        return -1;
     }
 
     // Netze in 96-m-Gruppen: ein Treffer baut nur die betroffene Gruppe neu (QS-Befund: Ruckler beim Schlagen)
@@ -309,7 +371,7 @@ public sealed class Structure
             if (!q.Alive) continue;
             q.Alive = false; q.Hp = 0; count++;
             hitGroups.Add(q.Group);
-            if (q.Extra != null) { foreach (var e in q.Extra) { e.Disabled = true; e.QueueFree(); } q.Extra = null; q.Shape = null; }
+            if (q.Kind == PieceKind.Shaped && _built && _chunks.TryGetValue(ChunkKey(q), out var qc) && qc.Pieces.Remove(q.Id)) _chunkDirty.Add(ChunkKey(q));
             if (q.Shape != null) { q.Shape.Disabled = true; q.Shape.QueueFree(); q.Shape = null; }
             if (rubble) AddRubble(q);
             OnKilled?.Invoke(q.Id);
@@ -325,6 +387,7 @@ public sealed class Structure
         }
         if (_built)
         {
+            FlushChunks();
             foreach (var g in hitGroups) _dirty.Add(g);
             if (_task == null) StartRebuild();
         }
