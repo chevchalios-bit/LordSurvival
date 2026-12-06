@@ -54,6 +54,8 @@ public static class PoiBlocks
     /// <summary>Giebelwand 45° in Wandstärke (steigt bei Drehung 0 nach +x, dünn in z) und Giebelspitze unter dem First (Formenkatalog M2-27b).</summary>
     /// <summary>Wandecke mittig (Katalog wv_em_4, Schenkel nach +x und +z, Drehung wie Blocks.Rotate).</summary>
     public static BShape WallCorner => (BShape)Blocks.Find("wv_em_4");
+    /// <summary>Dachplatte 45°, 0,25 m (Katalog dp_0_8_2), liegt wie die Schräge.</summary>
+    public static BShape RoofPlate => (BShape)Blocks.Find("dp_0_8_2");
     public static BShape GableWall => (BShape)Blocks.Find("gw_0_8_w");
     public static BShape GableTop => (BShape)Blocks.Find("gwf_4_w");
 
@@ -205,8 +207,10 @@ public static class PoiBlocks
             for (int bb = b0; bb <= b1; bb++)
             {
                 if (l == h) { P(l, y, bb, BShape.Dachfirst, m.roof, rotFirst, Part.Dach); continue; }
-                P(l, y, bb, BShape.Schraege, m.roof, rotLow, Part.Dach);
-                P(h, y, bb, BShape.Schraege, m.roof, rotHigh, Part.Dach);
+                // Über den Stirnwänden dünne Dachplatte statt Schräge: Ortgang 0,25 m, darunter sieht man die Giebelwand (keine Sägezähne)
+                var slope = bb == b0 || bb == b1 ? RoofPlate : BShape.Schraege;
+                P(l, y, bb, slope, m.roof, rotLow, Part.Dach);
+                P(h, y, bb, slope, m.roof, rotHigh, Part.Dach);
             }
             // Giebeldreiecke in den Schrägen über den Stirnwänden (schließen die Treppenstufen des Giebels)
             foreach (int bb in new[] { b0, b1 })
