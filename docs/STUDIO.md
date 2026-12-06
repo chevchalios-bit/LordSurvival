@@ -11,12 +11,13 @@ Stand: 06.12.2026 · nach Masterdokument v18, Kapitel 13c–13e · gilt für akt
 | Controller / Supervisor (QS) | Claude-Prüfer (eigener Durchgang) | gleicht Aufgaben mit dem Masterdokument ab, prüft Freigabekriterien, begrenzt parallele Arbeit an denselben Dateien | priorisierte Befundliste P0–P2 | Board-Status „freigegeben“ |
 | Game Designer | Claude-Rolle | Regeln, Balance, Zahlen aus dem Masterdokument in Daten umsetzen | Designnotizen in docs/design/ | Regelverhalten |
 | Programmierer (Entwicklungsagenten) | Claude-Rollen je Komponente | abgegrenzte Änderungen an genau einer Komponente | Code + passende Tests | – |
-| Grafiker / Technical Artist | Claude-Rolle, später echte Assets | Materialien, Licht, Modelle, Stil nach 04a–04c (Oberfläche: UI-Designer) | Material- und Modellliste, Vergleichsbilder | Darstellungstest |
+| Grafiker | Claude-Rolle, später echte Assets | Modelle und Konzeptgrafiken nach 04a–04c (Oberfläche: UI-Designer, Optik: Technical Artist) | Modellliste, Vergleichsbilder | neue Modelle (Darstellungstest) |
+| Technical Artist | Claude-Rolle | Optik und Bildqualität: Licht, Schatten, Shader, Materialien, Post, Himmel, Wetter (04a–04d, 10e); Asset-Pipeline (_quellen, 2K, Unreal-Export per Remote Control) | Shader, Materialien, Vergleichsbilder | jede optische Änderung (mit Performance) |
 | UI-Designer | Claude-Rolle | Oberfläche und HUD nach 12/12a, sehr stark nach Vorbild Undead Legacy mit eigenen Grafiken; Vergleichstafel je Fenster | Vergleichstafeln, Fensterentwürfe | jede Änderung an der Oberfläche |
 | VFX Artist | Claude-Rolle | Blut, Gore, Partikel, Decals, Staub, Splitter, Feuer, Rauch, Wasser nach 10f mit festen Obergrenzen; Plan: https://claude.ai/artifact/1ctxiSB7dwKK8CsGJYRPYZ | Effekte, vfx.json, Vorschaubilder | Effekte (zusammen mit Performance) |
 | Sound Artist | Claude-Rolle, später echte Aufnahmen | Schritte, Materialklänge, Horden, Wetter, Untertitel | Klangliste, Audiodateien | Hörprobe |
 | Performance-Agent | Claude-Prüfer (eigener Durchgang) | CPU, GPU, Speicher, Ladezeiten, Bildzeiten; trennt Messung von Vermutung | Leistungsbefunde, Messanleitung | Leistungsziel 10d |
-| Beta-Tester | Claude-Prüfer, spielt in der Cloud (PC nur für Leistungsmessung) | reproduziert Fehler, spielt den integrierten Stand | Fehlerberichte mit Schritten | – |
+| Beta-Tester | Claude-Prüfer, spielt in der Cloud (PC nur für Leistungsmessung) | reproduziert Fehler, spielt den integrierten Stand, prüft Optik per Screenshots (Löcher, T-Pose, HUD am Rand, Brücken, Leiter) | Fehlerberichte mit Schritten und Bildern | – |
 
 Regeln:
 - Statusmeldungen brauchen keine Bestätigung. Bei einem Blocker wird an unabhängigen Aufgaben weitergearbeitet.
@@ -33,6 +34,7 @@ Regeln:
 - Speicherstand: Controller, Beta
 - Änderung an der Oberfläche: UI-Designer, Beta
 - Neue Effekte, Blut und Gore: VFX Artist, Performance, Beta
+- Optik, Licht, Shader, Materialien: Technical Artist, Performance, Beta
 - Meilenstein: alle Rollen, zuletzt der Auftraggeber
 
 ## Ablauf je Aufgabe
