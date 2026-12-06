@@ -1,0 +1,72 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 2526,
+  "Schlitten": 1964,
+  "Abzugteil": 156,
+  "Hahn": 176
+ },
+ "dreiecke_standard": 4822,
+ "dreiecke_alle": 4822,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schlitten": [
+   0.00034,
+   0.04956,
+   -0.01726
+  ],
+  "Abzugteil": [
+   0.0,
+   0.02401,
+   0.0132
+  ],
+  "Hahn": [
+   0.0,
+   0.02988,
+   0.09588
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0006,
+   0.0536,
+   -0.1316
+  ],
+  "Hand_R": [
+   -0.00071,
+   -0.02704,
+   0.06733
+  ],
+  "Hand_L": [
+   -0.02871,
+   -0.03504,
+   0.05533
+  ],
+  "Auswurf": [
+   0.0138,
+   0.04495,
+   -0.06545
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.06901,
+   0.06803
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.06641,
+   -0.1096
+  ]
+ },
+ "texturen": [
+  "steyrhahn_SH_Pistol_albedo.png",
+  "steyrhahn_SH_Pistol_orm.png",
+  "steyrhahn_SH_Pistol_normal_gl.png"
+ ],
+ "animationen": {
+  "schuss": 0.12
+ }
+}

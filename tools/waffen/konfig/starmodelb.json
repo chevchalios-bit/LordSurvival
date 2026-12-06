@@ -1,0 +1,149 @@
+{
+ "key": "starmodelb",
+ "name": "Star Model B",
+ "kategorie": "Pistole",
+ "name_knoten": "StarModelB",
+ "kit": "starmodelb",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunHandgunT2StarModelB",
+ "eigene_props_praefix": [
+  "Sm"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Pistolen/starmodelb.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus StarModelB_Kit/Data/tex (Rest 4x4 RGBA32 verlustfrei aus dem Bundle); Werte aus zz_UL_LordWaffen/Config",
+ "knoten": {
+  "SB_sb_sbframe_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "SB_sb_sbslide_Mesh": [
+   "Schlitten",
+   "Gehaeuse",
+   "schlitten"
+  ],
+  "SB_sb_Trigger_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "SB_sb_Hammer_Mesh": [
+   "Hahn",
+   "Gehaeuse",
+   "hahn"
+  ],
+  "SB_sb_sbmag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ]
+ },
+ "anbau": {},
+ "mods": {},
+ "marker_unity": {
+  "Muendung": [
+   0.0003,
+   0.0362,
+   0.1286
+  ]
+ },
+ "geschaetzt": [
+  "Hand_R",
+  "Hand_L",
+  "Auswurf",
+  "Visier_Kimme",
+  "Visier_Korn",
+  "Hand_L_Magazin",
+  "Abzug"
+ ],
+ "clips": {
+  "datei": "clips/kick.json",
+  "quelle": "Schlitten-Rueckstoss aus Lords SmKickTime 0,12 s erzeugt, Weg geschaetzt 0,03 m (Lords SlideBack 0,09 gilt im Izayo-Rig-Raum); Izayo-Clips (ROT) nicht uebernommen",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Slide": "Schlitten"
+  },
+  "abbild": {
+   "Kick": "schuss"
+  },
+  "ohne_drehung": [
+   "Schlitten"
+  ]
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Schlitten zurueck und vor in 0,12 s; nach dem letzten Schuss bleibt der Schlitten hinten (Fanghebel, wie Lords Mod)"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Magazinwechsel (Marker Hand_L_Magazin); Vorlage in Lords Mod = Izayo-Clips (ROT), neu animieren"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lords Mod hat fuer diese Waffe keine Anbauteile.",
+ "hinweis_marker": "Muendungen aus Lords items.xml/item_modifiers.xml (<Praefix>Muzzle), Lampe aus dem Lampen-Mod. Hand_R, Hand_L, Auswurf, Visier_Kimme, Visier_Korn, Hand_L_Magazin, Abzug aus der Geometrie geschaetzt.",
+ "fremdmarken": "Star Bonifacio Echeverria (historischer Herstellername). Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Modell 'StarModelB pistol' laut Lords items.xml; Urheber und Lizenz nicht in der Mod vermerkt -> vorsorglich ROT bis geklaert",
+  "texturen": "aus demselben Modell: vorsorglich ROT",
+  "animationen": "Izayo-Clips der Mod (ROT) nicht uebernommen; Schlitten-Rueckstoss aus Lords Werten erzeugt",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)",
+  "sounds": "aus dem Fallout-4-Mod Combined Arms: ROT (nicht uebernommen)"
+ },
+ "materialwerte": {
+  "SB_Brass": {
+   "kind": "metal",
+   "color": [
+    0.8,
+    0.6196,
+    0.3412,
+    1.0
+   ],
+   "metal": 1.0,
+   "gloss": 0.7200000286102295,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "SB_Copper": {
+   "kind": "metal",
+   "color": [
+    0.7804,
+    0.4706,
+    0.3294,
+    1.0
+   ],
+   "metal": 1.0,
+   "gloss": 0.699999988079071,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  }
+ }
+}

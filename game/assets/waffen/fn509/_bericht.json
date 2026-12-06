@@ -1,0 +1,119 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 6792,
+  "Schlitten": 6156,
+  "Abzugteil": 1983,
+  "Magazin": 664,
+  "Schalldaempfer": 1204,
+  "Lampe": 8125,
+  "Optik_Rotpunkt": 1756
+ },
+ "dreiecke_standard": 15595,
+ "dreiecke_alle": 26680,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schlitten": [
+   0.00059,
+   0.05669,
+   0.00485
+  ],
+  "Abzugteil": [
+   0.0,
+   0.03062,
+   0.01953
+  ],
+  "Magazin": [
+   0.00024,
+   0.03059,
+   0.06454
+  ],
+  "Schalldaempfer": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Lampe": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Rotpunkt": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0003,
+   0.0626,
+   -0.0978
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0003,
+   0.0626,
+   -0.2731
+  ],
+  "Lampe_Licht": [
+   0.0009,
+   0.0134,
+   -0.1208
+  ],
+  "Visierpunkt_Rotpunkt": [
+   0.00014,
+   0.07903,
+   0.0519
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.0742,
+   0.087
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0822,
+   -0.073
+  ],
+  "Hand_R": [
+   0.00031,
+   -0.00867,
+   0.0613
+  ],
+  "Hand_L": [
+   -0.02769,
+   -0.01667,
+   0.0493
+  ],
+  "Hand_L_Magazin": [
+   0.00015,
+   -0.07966,
+   0.06465
+  ],
+  "Auswurf": [
+   0.01576,
+   0.05744,
+   0.01325
+  ]
+ },
+ "texturen": [
+  "fn509_FN_Pistol_albedo.png",
+  "fn509_FN_Pistol_orm.png",
+  "fn509_FN_Pistol_normal_gl.png",
+  "fn509_FN_Osprey_albedo.png",
+  "fn509_FN_Osprey_orm.png",
+  "fn509_FN_Osprey_normal_gl.png",
+  "fn509_FN_Light_albedo.png",
+  "fn509_FN_Light_orm.png",
+  "fn509_FN_Light_normal_gl.png",
+  "fn509_FN_Scope_albedo.png",
+  "fn509_FN_Scope_orm.png",
+  "fn509_FN_Scope_normal_gl.png"
+ ],
+ "animationen": {
+  "schuss": 0.12
+ }
+}

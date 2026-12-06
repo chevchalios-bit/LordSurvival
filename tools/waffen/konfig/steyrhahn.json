@@ -1,0 +1,109 @@
+{
+ "key": "steyrhahn",
+ "name": "Steyr Hahn M1912",
+ "kategorie": "Pistole",
+ "name_knoten": "SteyrHahnM1912",
+ "kit": "steyrhahn",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunHandgunT2SteyrHahn",
+ "eigene_props_praefix": [
+  "Sy"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Pistolen/steyrhahn.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus SteyrHahn_Kit/Data/tex (Rest 4x4 RGBA32 verlustfrei aus dem Bundle); Werte aus zz_UL_LordWaffen/Config",
+ "knoten": {
+  "SH_sh_shframe_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "SH_sh_shslide_Mesh": [
+   "Schlitten",
+   "Gehaeuse",
+   "schlitten"
+  ],
+  "SH_sh_Trigger_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "SH_sh_Hammer_Mesh": [
+   "Hahn",
+   "Gehaeuse",
+   "hahn"
+  ]
+ },
+ "anbau": {},
+ "mods": {},
+ "marker_unity": {
+  "Muendung": [
+   0.0006,
+   0.0536,
+   0.1316
+  ]
+ },
+ "geschaetzt": [
+  "Hand_R",
+  "Hand_L",
+  "Auswurf",
+  "Visier_Kimme",
+  "Visier_Korn",
+  "Hand_L_Magazin",
+  "Abzug"
+ ],
+ "clips": {
+  "datei": "clips/kick.json",
+  "quelle": "Schlitten-Rueckstoss aus Lords SyKickTime 0,12 s erzeugt, Weg geschaetzt 0,03 m (Lords SlideBack 0,09 gilt im Izayo-Rig-Raum); Izayo-Clips (ROT) nicht uebernommen",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Slide": "Schlitten"
+  },
+  "abbild": {
+   "Kick": "schuss"
+  },
+  "ohne_drehung": [
+   "Schlitten"
+  ]
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Schlitten zurueck und vor in 0,12 s; nach dem letzten Schuss bleibt der Schlitten hinten (Fanghebel, wie Lords Mod)"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "festes Magazin, Laden mit Ladestreifen von oben bei offenem Schlitten; neu animieren"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lords Mod hat fuer diese Waffe keine Anbauteile.",
+ "hinweis_marker": "Muendungen aus Lords items.xml/item_modifiers.xml (<Praefix>Muzzle), Lampe aus dem Lampen-Mod. Hand_R, Hand_L, Auswurf, Visier_Kimme, Visier_Korn, Hand_L_Magazin, Abzug aus der Geometrie geschaetzt.",
+ "fremdmarken": "Steyr (historischer Herstellername). Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Modell 'SteyrHahn pistol' laut Lords items.xml; Urheber und Lizenz nicht in der Mod vermerkt -> vorsorglich ROT bis geklaert",
+  "texturen": "aus demselben Modell: vorsorglich ROT",
+  "animationen": "Izayo-Clips der Mod (ROT) nicht uebernommen; Schlitten-Rueckstoss aus Lords Werten erzeugt",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)",
+  "sounds": "aus dem Fallout-4-Mod Combined Arms: ROT (nicht uebernommen)"
+ },
+ "materialwerte": {}
+}

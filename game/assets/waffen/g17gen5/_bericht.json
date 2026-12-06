@@ -1,0 +1,116 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 6688,
+  "Schlitten": 13906,
+  "Abzugteil": 350,
+  "Magazin": 3210,
+  "Schalldaempfer": 1204,
+  "Lampe": 5366
+ },
+ "dreiecke_standard": 24154,
+ "dreiecke_alle": 30724,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schlitten": [
+   3e-05,
+   0.04401,
+   -0.00049
+  ],
+  "Abzugteil": [
+   0.0,
+   0.02768,
+   0.0132
+  ],
+  "Magazin": [
+   3e-05,
+   0.04169,
+   0.06806
+  ],
+  "Schalldaempfer": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Lampe": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0003,
+   0.0322,
+   -0.1049
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0003,
+   0.0322,
+   -0.2802
+  ],
+  "Visier_Kimme": [
+   0.0003,
+   0.0649,
+   0.08999
+  ],
+  "Visier_Korn": [
+   0.0003,
+   0.06493,
+   -0.09353
+  ],
+  "Abzug": [
+   3e-05,
+   0.0101,
+   0.0132
+  ],
+  "Hand_L_Magazin": [
+   -0.01086,
+   -0.0897,
+   0.10872
+  ],
+  "Lampe_Licht": [
+   0.0,
+   0.003,
+   -0.1169
+  ],
+  "Hand_R": [
+   -0.00051,
+   -0.02413,
+   0.06489
+  ],
+  "Hand_L": [
+   -0.02851,
+   -0.03213,
+   0.05289
+  ],
+  "Auswurf": [
+   0.01818,
+   0.03766,
+   -0.02525
+  ]
+ },
+ "texturen": [
+  "g17gen5_G7_Frame_albedo.png",
+  "g17gen5_G7_Frame_orm.png",
+  "g17gen5_G7_Frame_normal_gl.png",
+  "g17gen5_G7_Slide_albedo.png",
+  "g17gen5_G7_Slide_orm.png",
+  "g17gen5_G7_Slide_normal_gl.png",
+  "g17gen5_G7_Mag_albedo.png",
+  "g17gen5_G7_Mag_orm.png",
+  "g17gen5_G7_Mag_normal_gl.png",
+  "g17gen5_G7_Osprey_albedo.png",
+  "g17gen5_G7_Osprey_orm.png",
+  "g17gen5_G7_Osprey_normal_gl.png",
+  "g17gen5_G7_Light_albedo.png",
+  "g17gen5_G7_Light_orm.png",
+  "g17gen5_G7_Light_normal_gl.png"
+ ],
+ "animationen": {
+  "schuss": 0.12
+ }
+}

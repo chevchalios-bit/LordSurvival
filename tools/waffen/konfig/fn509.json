@@ -1,0 +1,290 @@
+{
+ "key": "fn509",
+ "name": "FN 509",
+ "kategorie": "Pistole",
+ "name_knoten": "FN509",
+ "kit": "fn509",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunHandgunT2FN509",
+ "eigene_props_praefix": [
+  "Fn"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Pistolen/fn509.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus FN509_Kit/Data/tex (Rest 4x4 RGBA32 verlustfrei aus dem Bundle); Werte aus zz_UL_LordWaffen/Config",
+ "knoten": {
+  "FN_fn_fnframe_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "FN_fn_fnslide_Mesh": [
+   "Schlitten",
+   "Gehaeuse",
+   "schlitten"
+  ],
+  "FN_fn_fnslideparts_Mesh": [
+   "Schlitten",
+   "Gehaeuse",
+   "schlitten"
+  ],
+  "FN_fn_Trigger_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "FN_fn_fnmag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "FN_fn_fnsupp_Mesh": [
+   "Schalldaempfer",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "FN_fn_fnlight_Mesh": [
+   "Lampe",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "FN_fn_fndot_Mesh": [
+   "Optik_Rotpunkt",
+   "Schlitten",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Lampe": {
+   "platz": "lampe"
+  },
+  "Optik_Rotpunkt": {
+   "platz": "visier"
+  }
+ },
+ "mods": {
+  "modFN509Suppressor": {
+   "wirkung": "Osprey-Schalldaempfer: leiser Schuss (eigener gedaempfter Klang), Schaden -10 % (ohne Perk Urban Combat), Reichweite und Abfall-Reichweite -20 % (Marker Muendung_Schalldaempfer)",
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ]
+  },
+  "modFN509Light": {
+   "art": "lampe",
+   "platz": "lampe",
+   "knoten": [
+    "Lampe"
+   ],
+   "wirkung": "Waffenlampe unter dem Rahmen, 500 Ladungen, Lichtwert 0,5; Lichtaustritt Marker Lampe_Licht (Linsenradius 0,0107 m)"
+  },
+  "modFN509RedDot": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Optik_Rotpunkt"
+   ],
+   "wirkung": "Rotpunkt auf dem Schlitten (faehrt mit), Streuung beim Zielen -8 %; Zielpunkt Marker Visierpunkt_Rotpunkt"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0003,
+   0.0626,
+   0.0978
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0003,
+   0.0626,
+   0.2731
+  ],
+  "Lampe_Licht": [
+   0.0009,
+   0.0134,
+   0.1208
+  ],
+  "Visierpunkt_Rotpunkt": [
+   0.00014,
+   0.07903,
+   -0.0519
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.0742,
+   -0.087
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0822,
+   0.073
+  ]
+ },
+ "geschaetzt": [
+  "Hand_R",
+  "Hand_L",
+  "Auswurf",
+  "Hand_L_Magazin",
+  "Abzug"
+ ],
+ "clips": {
+  "datei": "clips/kick.json",
+  "quelle": "Schlitten-Rueckstoss aus Lords FnKickTime 0,12 s erzeugt, Weg geschaetzt 0,03 m (Lords SlideBack 0,09 gilt im Izayo-Rig-Raum); Izayo-Clips (ROT) nicht uebernommen",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Slide": "Schlitten"
+  },
+  "abbild": {
+   "Kick": "schuss"
+  },
+  "ohne_drehung": [
+   "Schlitten"
+  ]
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Schlitten zurueck und vor in 0,12 s; nach dem letzten Schuss bleibt der Schlitten hinten (Fanghebel, wie Lords Mod)"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Magazinwechsel (Marker Hand_L_Magazin); Vorlage in Lords Mod = Izayo-Clips (ROT), neu animieren"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Steckplaetze und Werte wie Lords Mod (je Platz ein Teil). Grundspiel-Anbauteile sind laut Lords Tags gesperrt (noVanLight, noSilencer, noReflex, noScopes, noVanMuzzleBrake, noVanBarrelExt, noVanMag).",
+ "hinweis_marker": "Muendungen aus Lords items.xml/item_modifiers.xml (<Praefix>Muzzle), Lampe aus dem Lampen-Mod, Rotpunkt = Mitte des Leuchtpunkt-Netzes. Hand_R, Hand_L, Auswurf, Visier_Kimme, Visier_Korn, Hand_L_Magazin, Abzug aus der Geometrie geschaetzt. Kimme/Korn aus dem Hoehenprofil des Schlittens (Korn hoeher als Kimme, passt zu Lords SightsCameraRotation -3,99 Grad).",
+ "fremdmarken": "FN Herstal (Name/Logo am Schlitten moeglich). Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Modell 'FN509 pistol' laut Lords items.xml; Urheber und Lizenz nicht in der Mod vermerkt -> vorsorglich ROT bis geklaert",
+  "texturen": "aus demselben Modell: vorsorglich ROT",
+  "animationen": "Izayo-Clips der Mod (ROT) nicht uebernommen; Schlitten-Rueckstoss aus Lords Werten erzeugt",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)",
+  "sounds": "aus dem Fallout-4-Mod Combined Arms: ROT (nicht uebernommen)"
+ },
+ "materialwerte": {
+  "FN_Glass": {
+   "kind": "glass",
+   "color": [
+    0.349,
+    0.502,
+    0.549,
+    0.1608
+   ],
+   "metal": 0.0,
+   "gloss": 0.949999988079071,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "FN_Dot": {
+   "kind": "dot",
+   "color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "gloss": 0.20000000298023224,
+   "emit": [
+    2.6,
+    0.25,
+    0.15
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "FN_Mag": {
+   "kind": "metal",
+   "color": [
+    0.1137,
+    0.1137,
+    0.1137,
+    1.0
+   ],
+   "metal": 0.30000001192092896,
+   "gloss": 0.550000011920929,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "FN_Brass": {
+   "kind": "metal",
+   "color": [
+    0.8,
+    0.6196,
+    0.3412,
+    1.0
+   ],
+   "metal": 1.0,
+   "gloss": 0.7200000286102295,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "FN_Copper": {
+   "kind": "metal",
+   "color": [
+    0.7804,
+    0.4706,
+    0.3294,
+    1.0
+   ],
+   "metal": 1.0,
+   "gloss": 0.699999988079071,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "FN_LightLens": {
+   "kind": "dot",
+   "color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "gloss": 0.20000000298023224,
+   "emit": [
+    1.6,
+    1.55,
+    1.3
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  }
+ }
+}

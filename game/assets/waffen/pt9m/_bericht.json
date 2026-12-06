@@ -1,0 +1,111 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 6252,
+  "Schlitten": 10923,
+  "Abzugteil": 630,
+  "Magazin": 272,
+  "Gehaeuse_Skin2": 6230,
+  "Schlitten_Skin2": 10739,
+  "Abzug_Skin2": 630,
+  "Magazin_Skin2": 272
+ },
+ "dreiecke_standard": 18077,
+ "dreiecke_alle": 35948,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schlitten": [
+   0.0,
+   0.05708,
+   -0.03524
+  ],
+  "Abzugteil": [
+   0.0,
+   0.02914,
+   0.0132
+  ],
+  "Magazin": [
+   -0.00013,
+   0.03616,
+   0.05166
+  ],
+  "Gehaeuse_Skin2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schlitten_Skin2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Abzug_Skin2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Magazin_Skin2": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0,
+   0.0468,
+   -0.17
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.069,
+   0.06
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0737,
+   -0.114
+  ],
+  "Visierpunkt_Rotpunkt": [
+   0.0,
+   0.0766,
+   0.0442
+  ],
+  "Hand_R": [
+   -6e-05,
+   -0.02285,
+   0.05541
+  ],
+  "Hand_L": [
+   -0.02806,
+   -0.03085,
+   0.04341
+  ],
+  "Hand_L_Magazin": [
+   -0.00013,
+   -0.08448,
+   0.04608
+  ],
+  "Auswurf": [
+   0.01518,
+   0.05356,
+   -0.04933
+  ]
+ },
+ "texturen": [
+  "pt9m_PT9M_Body_albedo.png",
+  "pt9m_PT9M_Body_orm.png",
+  "pt9m_PT9M_Body_normal_gl.png",
+  "pt9m_PT9M_Decal_albedo.png",
+  "pt9m_PT9M_Decal_orm.png",
+  "pt9m_PT9M_Body2_albedo.png",
+  "pt9m_PT9M_Body2_orm.png",
+  "pt9m_PT9M_Body2_normal_gl.png"
+ ],
+ "animationen": {
+  "schuss": 0.12
+ }
+}
