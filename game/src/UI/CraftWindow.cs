@@ -137,8 +137,10 @@ public partial class CraftWindow : Control
             };
             foreach (var t in tabs)
             {
-                var b = UiStyle.IconBtn(t.icon, t.on ? t.name : t.name + " (kommt später)", 40, t.name == "Herstellen");
-                b.Disabled = !t.on;
+                bool on = t.on || _host.HasTab(t.name);
+                var b = UiStyle.IconBtn(t.icon, on ? t.name : t.name + " (kommt später)", 40, t.name == "Herstellen");
+                b.Disabled = !on;
+                if (!t.on && on) { string name = t.name; b.Pressed += () => _host.OpenTab(name); }
                 row.AddChild(b);
             }
             row.AddChild(UiStyle.Gap(10, 0));

@@ -32,4 +32,9 @@ public interface IUiHost
     void Message(string text);
     /// <summary>Fenster schließen, Maus wieder fangen, Spieler freigeben.</summary>
     void Close();
+    /// <summary>Reiter im Rucksackkopf: anderes Fenster öffnen („Charakter“, „Fertigkeiten“, „Bücher“, „Forschung“,
+    /// „Karte“, „Aufträge“, „Herausforderungen“, „Tagebuch“, „Gruppe“). Das Spiel schließt den Rucksack und öffnet das Fenster.</summary>
+    void OpenTab(string tab) { }
+    /// <summary>Gibt es dieses Fenster schon im Spiel? Sonst bleibt der Reiter gesperrt („kommt später“).</summary>
+    bool HasTab(string tab) => false;
 }

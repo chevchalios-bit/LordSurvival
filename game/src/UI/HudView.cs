@@ -384,13 +384,41 @@ public partial class CompassTape : Control
                 DrawString(UiStyle.CondBold, new Vector2(x - 30, 27), t, HorizontalAlignment.Center, 60, d % 90 == 0 ? 17 : 14, d == 0 ? UiStyle.Accent : UiStyle.Dim);
             }
         }
-        foreach (var m in Marks)
+        // Markierungen: außerhalb des Sichtfelds als Pfeil am Rand; Beschriftungen bleiben im Band und überlappen nicht
+        // (wer keinen Platz hat, zeigt nur die Raute, die nächste Markierung hat Vorrang).
+        var placed = new List<(float a, float b)> { (cx - 26, cx + 26) };   // Gradzahl unten in der Mitte
+        int leftN = 0, rightN = 0;
+        var inView = new List<(CompassMark m, float x)>();
+        foreach (var m in Marks.OrderBy(m => m.Meters))
         {
-            float rel = Math.Clamp(Rel(m.BearingDeg), -86, 86);
+            float rel = Rel(m.BearingDeg);
+            if (MathF.Abs(rel) > 86)
+            {
+                int n = rel < 0 ? leftN++ : rightN++;
+                float ex = rel < 0 ? 8 + n * 10 : Size.X - 8 - n * 10;
+                float d = rel < 0 ? -1 : 1;
+                DrawColoredPolygon(new[] { new Vector2(ex + 4 * d, 38), new Vector2(ex - 3 * d, 33), new Vector2(ex - 3 * d, 43) }, m.Color);
+                placed.Add((ex - 6, ex + 6));
+                continue;
+            }
             float x = cx + rel * pxPerDeg;
             DrawColoredPolygon(new[] { new Vector2(x, 33), new Vector2(x + 5, 38), new Vector2(x, 43), new Vector2(x - 5, 38) }, m.Color);
+            placed.Add((x - 5, x + 5));
+            inView.Add((m, x));
+        }
+        foreach (var (m, x) in inView)
+        {
             string t = m.Meters >= 1000 ? $"{UiStyle.Num(m.Meters / 1000f, "0.0")} km" : $"{m.Meters:0} m";
-            DrawString(UiStyle.Body, new Vector2(x + 8, 43), $"{m.Label} {t}", HorizontalAlignment.Left, -1, 11, m.Color);
+            string label = $"{m.Label} {t}";
+            float w = UiStyle.Body.GetStringSize(label, HorizontalAlignment.Left, -1, 11).X;
+            foreach (float lx in new[] { x + 8, x - 8 - w })
+            {
+                float a0 = lx - 1, b0 = lx + w + 1;
+                if (lx < 4 || lx + w > Size.X - 4 || placed.Any(p => a0 < p.b && b0 > p.a)) continue;
+                placed.Add((a0, b0));
+                DrawString(UiStyle.Body, new Vector2(lx, 43), label, HorizontalAlignment.Left, -1, 11, m.Color);
+                break;
+            }
         }
         DrawColoredPolygon(new[] { new Vector2(cx - 6, Size.Y), new Vector2(cx + 6, Size.Y), new Vector2(cx, Size.Y - 8) }, UiStyle.Ink);
         DrawString(UiStyle.BodyBold, new Vector2(cx - 30, Size.Y - 10), $"{Heading:000}°", HorizontalAlignment.Center, 60, 11, UiStyle.Faint);

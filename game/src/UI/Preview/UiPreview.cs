@@ -113,6 +113,14 @@ public partial class UiPreview : Node
     {
         CloseWindow();
         if (_hud != null) _hud.Visible = false;
+        await EnsureMapData();
+        var mw = new LordSurvival.UI.Map.MapWindow(_map, _aerial, _schematicImg);
+        _layer.AddChild(mw);
+        _mapWin = mw;
+    }
+
+    private async System.Threading.Tasks.Task EnsureMapData()
+    {
         if (_map == null)
         {
             var sw = System.Diagnostics.Stopwatch.StartNew();
@@ -132,9 +140,6 @@ public partial class UiPreview : Node
             _map.Points = pts;
             _map.Waypoints.Add(new() { Name = "Kiste am Bach", Pos = town.Pos + new Vector2(320, -150), Color = new Color("8fbf8a"), Own = true });
         }
-        var mw = new LordSurvival.UI.Map.MapWindow(_map, _aerial, _schematicImg);
-        _layer.AddChild(mw);
-        _mapWin = mw;
     }
 
     private sealed class FakeMenu : LordSurvival.UI.Menu.IMenuHost
@@ -196,7 +201,7 @@ public partial class UiPreview : Node
             _layer.AddChild(_hud);
             _hud.SetQuest("Auftrag (Stufe 2): Funkgerät aus der Apotheke · Funkgerät finden · Apotheke in Brandau, NO 340 m");
             _hud.SetPerf("124 FPS · 8,1 ms · 99 %: 8,3 ms · Zombies 312");
-            _hud.SetMarkers(new[] { new CompassMark("Basis", 300, 1200, new Color("9cc2a0")), new CompassMark("Auftrag", 40, 340, new Color("e3c56a")), new CompassMark("Horde", 2, 600, new Color("e08a5c")) });
+            _hud.SetMarkers(new[] { new CompassMark("Basis", 300, 1200, new Color("9cc2a0")), new CompassMark("Auftrag", 40, 340, new Color("e3c56a")), new CompassMark("Horde", 2, 600, new Color("e08a5c")), new CompassMark("Händler", 8, 1500, new Color("6fa3b8")), new CompassMark("Händler", 200, 1000, new Color("6fa3b8")), new CompassMark("Schlafplatz", 160, 300, new Color("9cc2a0")) });
             _hud.Message("Viele Schritte aus Nordost", 0, 999);
         }
         _hud.Visible = true;
@@ -205,6 +210,13 @@ public partial class UiPreview : Node
 
     public override void _UnhandledInput(InputEvent e)
     {
+        if (e is InputEventKey sx && sx.Pressed && sx.ShiftPressed && sx.Keycode is >= Key.F1 and <= Key.F12)
+        {
+            var list = Extra();
+            _extraAt = (int)(sx.Keycode - Key.F1) % list.Count;
+            ShowExtra(list[_extraAt].make);
+            return;
+        }
         if (e is InputEventKey mn && mn.Pressed && mn.Keycode is >= Key.F9 and <= Key.F12) ShowMenu((int)(mn.Keycode - Key.F9));
         else if (e is InputEventKey mk && mk.Pressed && mk.Keycode == Key.F8) _ = ShowMap();
         else if (e is InputEventKey h && h.Pressed && h.Keycode == Key.F7) ShowHud();
@@ -232,8 +244,12 @@ public partial class UiPreview : Node
             ("einstellungen", -13, null),
             ("einstellungen_steuerung", -14, null),
         };
+        var ua = OS.GetCmdlineUserArgs();
+        int ni = System.Array.IndexOf(ua, "--nur");
+        string only = ni >= 0 && ni + 1 < ua.Length ? ua[ni + 1] : null;
         foreach (var (name, idx, prep) in plan)
         {
+            if (only != null) break;
             if (idx <= -10) ShowMenu(-10 - idx);
             else if (idx == -3) await ShowMap(); else if (idx == -2) ShowHud(); else Open(idx);
             for (int f = 0; f < 4; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -244,6 +260,27 @@ public partial class UiPreview : Node
             img.SavePng($"{dir}/{name}.png");
             GD.Print($"UI-Vorschau: {dir}/{name}.png");
         }
+        if (only == null || "aushang".StartsWith(only) || only.StartsWith("aushang")) await EnsureMapData();
+        foreach (var (name, make) in Extra())
+        {
+            if (only != null && !name.StartsWith(only)) continue;
+            ShowExtra(make);
+            for (int f = 0; f < 10; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            GetViewport().GetTexture().GetImage().SavePng($"{dir}/{name}.png");
+            GD.Print($"UI-Vorschau: {dir}/{name}.png");
+        }
         GetTree().Quit();
+    }
+
+    /// <summary>Weitere Fenster (Tafeln 6/7): in der Vorschau mit Umschalt+F1 … durchschalten.</summary>
+    private int _extraAt = -1;
+    public void ShowExtra(System.Func<Control> make)
+    {
+        CloseWindow();
+        if (_hud != null) _hud.Visible = false;
+        var c = make();
+        _layer.AddChild(c);
+        _mapWin = c;
     }
 }
