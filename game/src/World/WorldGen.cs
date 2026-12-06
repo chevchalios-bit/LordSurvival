@@ -225,7 +225,7 @@ public sealed partial class WorldGen
                 }
             }
             if (bunkerHere == null && !withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse && b.Height >= 6f && !(BlockHouses && PoiBlocks.Handles(b.Kind))) PlanStair(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x57A1)));
-            Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)));
+            Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)), BlockHouses && PoiBlocks.Handles(b.Kind));
         }
     }
 
@@ -309,7 +309,7 @@ public sealed partial class WorldGen
     }
 
     /// <summary>Zimmerarten, Möbel an den Wänden und Behälter je Raum (frei bleiben Öffnungen, Durchgänge und Bunkerzugang).</summary>
-    private static void Furnish(Building b, Bunker bk, Rng r)
+    private static void Furnish(Building b, Bunker bk, Rng r, bool grid = false)
     {
         int n = b.RoomCount;
         b.RoomKinds = new RoomKind[n];
@@ -324,7 +324,9 @@ public sealed partial class WorldGen
                 _ => RoomKind.Lager,
             };
         var keep = new List<Rect2>();
-        foreach (var o in b.Openings) keep.Add(new Rect2(o.Inside - new Vector2(1.1f, 1.1f), new Vector2(2.2f, 2.2f)));
+        // Blockhäuser (ls-gen-3.0): Fenster mit 1,0-m-Brüstung halten nur ihre Laibung frei, Türen wie bisher 2,2 m
+        foreach (var o in b.Openings)
+            keep.Add(grid && !o.Door ? new Rect2(o.Inside - new Vector2(0.6f, 0.6f), new Vector2(1.2f, 1.2f)) : new Rect2(o.Inside - new Vector2(1.1f, 1.1f), new Vector2(2.2f, 2.2f)));
         for (int k = 0; k < b.Cuts.Length; k++)
         {
             var d = b.CutX ? new Vector2(b.Cuts[k], b.InnerDoor[k]) : new Vector2(b.InnerDoor[k], b.Cuts[k]);
@@ -398,7 +400,7 @@ public sealed partial class WorldGen
             };
             foreach (var (name, l, d, h) in cat)
             {
-                for (int t = 0; t < 10; t++)
+                for (int t = 0; t < (grid ? 30 : 10); t++)
                 {
                     int side = r.Int(0, 4);
                     bool alongX = side is 0 or 2;
