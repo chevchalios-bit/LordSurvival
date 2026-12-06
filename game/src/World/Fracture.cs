@@ -218,18 +218,25 @@ public static class Fracture
                 case Break.Metall:
                 {
                     // glatte Delle nach innen, ab Stufe 3 Loch mit Rand
-                    float r = MathF.Min(maxDim * (0.18f + 0.1f * stage * Rs() + 0.05f * stage), 0.6f);
-                    f.Dents.Add((pc + n * r * 0.15f, r, MathF.Min(0.03f + 0.025f * stage * (0.5f + Rs()), inner * 0.9f)));
+                    // Bau-QS 0.41: Beulen deutlich sichtbar (tiefer als eine Gitterzelle), je Stufe mehrere, dazu Knickfalten
+                    float r = MathF.Min(maxDim * (0.12f + 0.04f * stage + 0.06f * Rs()), 0.45f);
+                    float depthD = MathF.Min(0.07f + 0.035f * stage * (0.6f + 0.6f * Rs()), inner * 0.9f);
+                    f.Dents.Add((pc + n * r * 0.1f, r, depthD));
+                    for (int j = 0; j < stage; j++)
+                    {
+                        var off = (u * (Rs() - 0.5f) + Vector3.Up * (MathF.Abs(n.Y) > 0.5f ? 0 : Rs() - 0.5f) + (MathF.Abs(n.Y) > 0.5f ? n.Cross(u) * (Rs() - 0.5f) : Vector3.Zero)) * r * 1.6f;
+                        f.Dents.Add((pc + off + n * r * 0.1f, r * (0.35f + 0.3f * Rs()), depthD * (0.4f + 0.4f * Rs())));
+                    }
                     if (stage >= 3 && Rs() < 0.6f)
                     {
                         float hr = 0.04f + 0.05f * Rs() * (stage - 2);
                         var pl = new List<(Vector3, float)>();
-                        for (int i = 0; i < 6; i++)
+                        for (int i = 0; i < 9; i++)
                         {
-                            float ang = i / 6f * MathF.Tau + Rs() * 0.5f;
+                            float ang = i / 9f * MathF.Tau + Rs() * 0.3f;
                             var v = MathF.Cos(ang) * u + MathF.Sin(ang) * Vector3.Up * (MathF.Abs(n.Y) > 0.5f ? 0 : 1) + (MathF.Abs(n.Y) > 0.5f ? MathF.Sin(ang) * n.Cross(u) : Vector3.Zero);
                             v = v.Normalized();
-                            pl.Add((v, v.Dot(pc) + hr * (0.7f + 0.6f * Rs())));
+                            pl.Add((v, v.Dot(pc) + hr * ((i & 1) == 0 ? 0.6f + 0.3f * Rs() : 1.0f + 0.5f * Rs())));   // gerissen: Zacken abwechselnd
                         }
                         pl.Add((n, pc.Dot(n) + 0.05f)); pl.Add((-n, -(pc.Dot(n) - big)));
                         f.Craters.Add(Poly(pl));

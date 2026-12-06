@@ -170,6 +170,7 @@ public partial class Main : Node3D
             await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         }
         Input.ActionRelease("vor");
+        await SmokeVault();
         await SmokeM2();
         // Blutmond: zur nächsten Nacht springen, Wellen erscheinen, Speichern mitten in der Nacht
         {
@@ -299,6 +300,7 @@ public partial class Main : Node3D
             _hud.Message("Vorschau der neuen Spielanzeige.", _now, 30);
             await Cap("ui_hud_meldung");
             OpenCraftWindow(-1); await Cap("ui_rucksack"); CloseDialog();
+            OpenCraftWindow(-1); (_window as UI.CraftWindow)?.OpenItemMenu("keule"); await Cap("ui_rucksack_ausruesten"); CloseDialog();   // 0.41 Rechtsklick „Ausrüsten“ (Bild-QS)
             inv.Add("werkbank", 1); PlaceStation("werkbank");
             Craft.Enqueue(_stations[^1], Craft.Get("brett"), inv, _known);
             OpenCraftWindow(_stations.Count - 1); await Cap("ui_werkbank"); CloseDialog();
@@ -313,19 +315,60 @@ public partial class Main : Node3D
         }
         // Blockkatalog (Board M2-27, Kapitel 04/04a): alle Formen × Materialien und ein kleines Blockhaus
         // 0.41 (QS 18:01, Lords PC-Funde 0.40): Innenraum im Bunker am Hof aus Lords Blickwinkel, Tageslicht; Vergleich Blaustich/gestreckte Texturen
+        // Bau-QS 0.41 (Lord-Fund Erde im Raum): je Hausart ein Innenbild auf Bodenhöhe, Ecke zur Tür mit Schwelle
+        if (OS.GetCmdlineUserArgs().Contains("--nur-hausinnen"))
+        {
+            var sp = new Vector2(_player.GlobalPosition.X, _player.GlobalPosition.Z);
+            foreach (var g in _w.Houses.Where(h => !h.Ruined).GroupBy(h => h.Kind))
+            {
+                var h = g.OrderBy(x => x.Center.DistanceTo(sp)).First();
+                var inr = h.Interior.Grow(-0.45f);
+                var door = h.DoorSide switch { 0 => new Vector2(h.Center.X + h.DoorOffset, inr.Position.Y), 1 => new Vector2(inr.End.X, h.Center.Y + h.DoorOffset), 2 => new Vector2(h.Center.X + h.DoorOffset, inr.End.Y), _ => new Vector2(inr.Position.X, h.Center.Y + h.DoorOffset) };
+                // Auge in der von der Tür abgewandten Ecke, tief (0,9 m), Blick zur Türschwelle
+                var eye = new Vector2(door.X < h.Center.X ? inr.End.X : inr.Position.X, door.Y < h.Center.Y ? inr.End.Y : inr.Position.Y);
+                await Shot($"haus_innen_{h.Kind.ToString().ToLowerInvariant()}", eye, 0.9f, door, -0.18f, hour: 11, floorY: h.GroundY);
+            }
+            GetTree().Quit(); return;
+        }
         if (OS.GetCmdlineUserArgs().Contains("--nur-bunker"))
         {
             var sp = new Vector2(_player.GlobalPosition.X, _player.GlobalPosition.Z);
-            var bk = _w.Bunkers.Where(b => b.Level == 0).OrderBy(b => b.Shaft.DistanceTo(sp)).First();
+            var near = _w.Bunkers.Where(b => b.Level == 0).OrderBy(b => b.Shaft.DistanceTo(sp)).ToList();
+            var shelfTypes = new[] { "Vorratslager", "Lager", "Vorratskammer", "Werkstatt", "Versorgung", "Keller" };
+            var bkL = near.FirstOrDefault(b => b.Rooms.Any(r => shelfTypes.Contains(r.Type)));   // Holzregale wie in Lords Bunker
+            var list = new List<(Bunker, string)> { (near[0], "start"), (bkL, "regal") };
+            // Ober-QS 0.41: die Beta-Anlagen mit Durchsicht nachprüfen (LS_BUNKER=45,40 → alle Räume, 6 Richtungen)
+            if (System.Environment.GetEnvironmentVariable("LS_BUNKER") is { Length: > 0 } ids)
+            {
+                list.Clear();
+                foreach (var idS in ids.Split(','))
+                {
+                    if (!int.TryParse(idS.Trim(), out int id) || id < 0 || id >= _w.Bunkers.Count) continue;
+                    var bb = _w.Bunkers[id];
+                    for (int ri = 0; ri < bb.Rooms.Count && ri < 4; ri++)
+                    {
+                        var wr = bb.WorldRect(bb.Rooms[ri]);
+                        var eye = wr.GetCenter();
+                        if (bb.ShaftRect.Grow(0.5f).HasPoint(eye)) eye.X = wr.Position.X + 0.6f;
+                        foreach (var (dn, dv, pitch) in new[] { ("N", new Vector2(0, -1), 0.15f), ("O", new Vector2(1, 0), 0.15f), ("S", new Vector2(0, 1), 0.15f), ("W", new Vector2(-1, 0), 0.15f), ("oben", new Vector2(0, -1), 1.35f), ("unten", new Vector2(0, -1), -1.35f) })
+                            await Shot($"bunker{id}_raum{ri}_{dn}", eye, 1.6f, eye + dv * 4, pitch, floorY: bb.FloorY);
+                    }
+                }
+            }
+            foreach (var (bk, tag) in list)
+            {
+            if (bk == null) continue;
             var rooms = bk.Rooms.Select(r => bk.WorldRect(r)).OrderByDescending(r => r.Area).ToList();
-            for (int k = 0; k < Math.Min(2, rooms.Count); k++)
+            if (tag == "regal") rooms = bk.Rooms.Where(r => shelfTypes.Contains(r.Type)).Select(r => bk.WorldRect(r)).ToList();
+            for (int k = 0; k < Math.Min(3, rooms.Count); k++)
             {
                 var r = rooms[k].Grow(-0.5f);
                 var a = r.Position; var c = r.End;
-                await Shot($"bunker_innen_{k}_ecke", a, 1.66f, c, -0.08f, floorY: bk.FloorY);
+                await Shot($"bunker_{tag}_{k}_ecke", a, 1.66f, c, -0.08f, floorY: bk.FloorY);
                 var m = new Vector2(r.Position.X, r.GetCenter().Y); var m2 = new Vector2(r.End.X, r.GetCenter().Y);
                 if (r.Size.Y > r.Size.X) { m = new Vector2(r.GetCenter().X, r.Position.Y); m2 = new Vector2(r.GetCenter().X, r.End.Y); }
-                await Shot($"bunker_innen_{k}_laengs", m, 1.66f, m2, -0.05f, floorY: bk.FloorY);
+                await Shot($"bunker_{tag}_{k}_laengs", m, 1.66f, m2, -0.05f, floorY: bk.FloorY);
+            }
             }
             GetTree().Quit(); return;
         }
@@ -362,7 +405,7 @@ public partial class Main : Node3D
                 {
                     bool rim = a == 0 || a == 4 || b == 0 || b == 4;
                     if (!rim) continue;
-                    if (b == 0 && a == 2 && y <= 2) { _build.Add(new BuildRec { X = hx + a, Y = y0 + y, Z = hz + b, Shape = BShape.Tuerrahmen, Mat = BMat.Holz, Hp = 1e9f, Grounded = true }); continue; }   // Tür
+                    if (b == 0 && a == 2 && y <= 1) continue;   // Tür: 1 × 2 Blöcke frei (Maßstab M-04, lichte Höhe 2 m statt gestapelter Türrahmen mit Sturz)
                     bool win = y == 2 && ((b == 0 && (a == 1 || a == 3)) || ((a == 0 || a == 4) && b == 2));
                     int rot = (a == 0 || a == 4) && b != 0 && b != 4 ? 1 : 0;
                     _build.Add(new BuildRec { X = hx + a, Y = y0 + y, Z = hz + b, Shape = win ? BShape.Fenster : BShape.Block, Mat = win ? BMat.Holz : BMat.Putz, Rot = rot, Hp = 1e9f, Grounded = true });
@@ -376,7 +419,7 @@ public partial class Main : Node3D
                 R(0, 2, BShape.Block, 0); R(1, 2, BShape.Block, 0); R(2, 2, BShape.Dachfirst, 0);
             }
             // Zerstörungsstufen: je Material eine Reihe heil, 75, 50, 25, 10 %
-            var dmgMats = new[] { BMat.Holz, BMat.Ziegel, BMat.Beton, BMat.Blech };
+            var dmgMats = new[] { BMat.Holz, BMat.Ziegel, BMat.Beton, BMat.Blech, BMat.Stahlbeton, BMat.Putz, BMat.Stahl };
             int dz = bz - 5;
             for (int a = -1; a <= 10; a++) for (int b = -1; b <= dmgMats.Length * 4 - 1; b++)
                 _build.Add(new BuildRec { X = bx + a, Y = y0, Z = dz - b, Shape = BShape.Block, Mat = BMat.Beton, Hp = 1e9f, Grounded = true });
@@ -404,7 +447,20 @@ public partial class Main : Node3D
             for (int m = 0; m < dmgMats.Length; m++)
             {
                 var em = new Vector2(bx + 4.5f, dz - m * 4 + 3.6f);
-                await Shot("bloecke_schaden_" + BaseBuilder.MatName(dmgMats[m]).ToLowerInvariant(), em, EyeH(em, 1.3f), new Vector2(bx + 4.5f, dz - m * 4 + 0.5f), -0.3f, hour: 14);
+                string mn = BaseBuilder.MatName(dmgMats[m]).ToLowerInvariant();
+                await Shot("bloecke_schaden_" + mn, em, EyeH(em, 1.3f), new Vector2(bx + 4.5f, dz - m * 4 + 0.5f), -0.3f, hour: 14);
+                // Bau-QS 0.41: Nahaufnahme je Stufe 1–4 von vorn, Stufe 3–4 zusätzlich von hinten im Gegenlicht (Abend)
+                for (int k = 1; k < dmgFrac.Length; k++)
+                {
+                    var bc = new Vector2(bx + k * 2 + 0.5f, dz - m * 4 + 0.5f);
+                    var ef = bc + new Vector2(0.5f, 1.9f);
+                    await Shot($"bloecke_schaden_{mn}_s{k}", ef, EyeH(ef, 1.0f), bc, -0.3f, hour: 14);
+                    if (k >= 3)
+                    {
+                        var eb = bc + new Vector2(-0.4f, -1.9f);
+                        await Shot($"bloecke_schaden_{mn}_s{k}_gegenlicht", eb, EyeH(eb, 0.9f), bc, -0.25f, hour: 18.2);
+                    }
+                }
             }
             GetTree().Quit(); return;
         }
@@ -736,6 +792,38 @@ public partial class Main : Node3D
     }
 
     /// <summary>M2-Rauchtest: Bunkerzugang, Leiter, Zerstörung mit Statik, Graben, Strom, Speicherstand.</summary>
+    /// <summary>Beta P1-1 (0.40): Sprint gegen 1-m-Block → oben (Master v18 02 Bewegung/Parkour). Zwei Fälle: ebener Block, halb eingesunkener Block.</summary>
+    private async Task SmokeVault()
+    {
+        _player.Inv.Add("bau_holz_block", 4);
+        foreach (var (want, sprint) in new[] { (1.0f, true), (0.35f, true), (0.35f, false) })
+        {
+            // ebene Stelle nahe dem Start, an der die Blockoberkante want über dem Boden liegt
+            Vector3 feet = default; (int x, int y, int z) cell = default; bool found = false;
+            for (int k = 0; k < 400 && !found; k++)
+            {
+                float x = _spawn.X + 20 + (k % 20) * 3, z = _spawn.Y + 20 + (k / 20) * 3;
+                float g0 = _w.Height(x, z), g1 = _w.Height(x, z - 6f);
+                if (MathF.Abs(g0 - g1) > 0.15f || _w.WaterDepth(x, z) > 0 || _w.WaterDepth(x, z - 6f) > 0) continue;
+                int top = (int)MathF.Floor(g0 + want + 0.0001f);
+                float rel = top - g0;
+                if (MathF.Abs(rel - want) > 0.12f) continue;
+                cell = BaseBuilder.CellOf(new Vector3(x, top - 0.5f, z));
+                if (_build.TryPlace(cell, BShape.Block, BMat.Holz, 0, true, _player.Inv) != null) continue;
+                feet = new Vector3(cell.x + 0.5f, 0, cell.z + 0.5f + 6f); feet.Y = _w.Height(feet.X, feet.Z) + 0.1f;
+                found = true;
+            }
+            if (!found) { GD.Print($"RAUCHTEST Bewegung: kein Platz für Block {want:0.00} m"); continue; }
+            await Teleport(feet, 0, 0);
+            float y0 = _player.GlobalPosition.Y, yMax = y0; bool climbed = false;
+            Input.ActionPress("vor"); if (sprint) Input.ActionPress("sprinten");
+            for (int i = 0; i < 240; i++) { await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); yMax = MathF.Max(yMax, _player.GlobalPosition.Y); climbed |= _player.Climbing; }
+            Input.ActionRelease("vor"); Input.ActionRelease("sprinten");
+            bool ok = climbed || yMax - y0 > want * 0.7f;
+            GD.Print($"RAUCHTEST Bewegung: {(sprint ? "Sprint" : "Gehen")} gegen Block {want:0.00} m hoch → überwunden {ok} (Kletterbewegung {climbed}, Höhe +{yMax - y0:0.00} m){(ok ? "" : " FEHLER")}");
+        }
+    }
+
     private async Task SmokeM2()
     {
         // a) Teppichluke öffnen
@@ -2193,7 +2281,7 @@ public partial class Main : Node3D
     {
         // Bauteil- und Objektnummern gelten nur für dieselbe Generatorversion
         if (d.Generator != _w.Cfg.Generator) { GD.PushWarning($"Weltänderungen aus {d.Generator} verworfen"); return; }
-        foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, h);
+        foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, _w.PadAt(k) is float pad ? MathF.Min(h, pad) : h);   // alte Stände: nie über den Abtrag unter Häusern
         foreach (var c in d.DugHoles) _w.SetDugHole(c);
         _terrain.SetFelled(d.FelledTrees ?? new List<long>());
         var touched = new HashSet<Structure>();

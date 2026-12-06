@@ -1,0 +1,146 @@
+# Maßstab von Spieler und Welt (verbindlich)
+
+Lord, 06.12.2026: Die Größe von Spieler und Zombies orientiert sich an 7 Days to Die. Welt, Gebäude, Werkbänke, Türen, Schränke, Sitze, Autos, Lampen und alles andere skaliert stimmig zur Spielergröße. Masterdokument v18, Kapitel 04f.
+
+Zuständig: Rolle **Maßstab-Wächter** (prüft jede neue Abgabe auf ihren Maßstab, meldet an die Ober-QS). Diese Tabelle ist die Messlatte. Abweichungen sind Befunde P0 bis P2 nach 13d.
+
+## 1. Grundsätze
+
+1. **Ein Block ist 1 m.** Alles Gebaute (Spielerbauten, POIs, Bunker, Ruinen) liegt im 1-m-Raster wie im Vorbild. Feinere Formen teilen den Block in Achtel (12,5 cm).
+2. **Die Spielfigur ist der Bezug.** Kapsel 1,80 m hoch, Augenhöhe 1,66 m. Alles, was der Spieler benutzt, hat die Maße, die ein 1,80 m großer Mensch erwartet.
+3. **Modelle sind 1 : 1 in Metern.** Kein Modell wird im Spiel ungleichmäßig gestreckt. Passt ein Modell nicht, wird ein anderes gewählt oder sauber nachgebaut. Gleichmäßiges Skalieren ist nur bis ±10 % erlaubt und wird in der Abgabe genannt.
+4. **Mechanik wie im Vorbild:** Tür 1 × 2 Blöcke, Werkbank 2 × 1 Felder Grundfläche, geduckt durch einen 1-Block-Spalt, Zombies 0,9- bis 1,2-mal so groß wie der Spieler. Formen, Modelle und Namen bleiben eigen.
+5. **Toleranz:** Richtwerte gelten ±5 %, Spannen sind Grenzen. Außerhalb davon: P1, wenn man es beim Spielen merkt (Durchgang, Sitzen, Greifen, Proportion neben dem Spieler), sonst P2.
+
+## 2. Vorbild-Werte (nur gelesen)
+
+Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config` (blocks.xml, entityclasses.xml), nur lesend, keine Dateien übernommen. Aus der XML stammen Blockmaße (`MultiBlockDim` = Breite, Höhe, Tiefe in Blöcken) und Zombie-Größenfaktoren (`SizeScale`). Absolute Körpergrößen stehen dort nicht. Die Werte mit „Spielverhalten“ sind beobachtetes Verhalten im Vorbild und werden am PC gegengeprüft, sobald Lord 7 Days startet.
+
+| Gegenstand | Vorbild | Quelle |
+|---|---|---|
+| Block | 1 m | Spielverhalten, Raster |
+| Spieler | etwa 1,8 m, passt aufrecht durch 2 Blöcke, geduckt durch 1 Block | Spielverhalten |
+| Zombies | Größenfaktor 0,90 (Arlene) bis 1,20 (Chuck), meist 0,95 bis 1,08 | entityclasses.xml `SizeScale` |
+| Einzeltür (Haus, Innen, Metall, Tresor) | 1 × 2 × 1 Blöcke | blocks.xml |
+| Doppeltür, Schiebetür | 2 × 2 × 1 | blocks.xml |
+| Garagentor | 3 × 3, 4 × 3, 5 × 3; Rolltor bis 7 × 4 | blocks.xml |
+| Werkbank, Schmiede | 2 × 2 × 1 | blocks.xml |
+| Chemiestation | 3 × 2 × 1 | blocks.xml |
+| Lagerfeuer, Kiste, Holzkiste | 1 × 1 × 1 | blocks.xml |
+| Kühlschrank, Spind, Waffenschrank, Aktenschrank hoch | 1 × 2 × 1 | blocks.xml |
+| Sofa klein / groß | 2 × 1 × 1 / 3 × 1 × 1 | blocks.xml |
+| Parkbank | 2 × 1 × 1 | blocks.xml |
+| Bett, Etagenbett | 1 × 1 × 2, Doppelbett 2 × 1 × 2 | blocks.xml |
+| Schreibtisch, Esstisch | 2 × 1 × 1 | blocks.xml |
+| Polizeiauto | 2 × 2 × 5 | blocks.xml |
+| Schrottauto gepresst | 5 × 1 × 2 | blocks.xml |
+| Straßenlaterne klassisch | 1 × 5 × 1 | blocks.xml |
+| Neonröhre / Deckenlampe | 1 × 1 × 2 / 2 × 1 × 2 | blocks.xml |
+| Bäume | Eiche 7 bis 20, Kiefer 12 bis über 20 Blöcke | blocks.xml |
+| Bus | 3 × 3 × 9 | blocks.xml |
+
+## 3. Verbindliche Maßtabelle LordSurvival
+
+### 3.1 Figuren
+
+| Maß | Soll | Ist (Stand 06.12., Quelle) | Urteil |
+|---|---|---|---|
+| Spieler Kapsel stehend | 1,80 m, Radius 0,32 | 1,80 / 0,32 (Player.cs:14) | ok |
+| Augenhöhe stehend | 1,62 bis 1,68 m | 1,66 (Player.cs:62) | ok |
+| Spieler geduckt | **≤ 0,95 m**, passt durch 1-Block-Spalt | 1,15 m (Player.cs:14) | **P1 M-01** |
+| Spielermodell | 1,75 bis 1,82 m | 1,77 (assets/spieler/spieler.glb) | ok |
+| Händler | 1,65 bis 1,85 m | 1,72 bis 1,73 | ok |
+| Zombie aufrecht | 0,90 bis 1,20 × Spieler = **1,62 bis 2,16 m**, Standard 1,70 bis 1,90 | Männer 1,69 bis 1,82, Frauen **1,45 bis 1,59** (assets/zombies) | **P2 M-02** Frauen zu klein |
+| Zombie gebeugte Ruhehaltung | ≥ 0,80 × aufrecht | 1,38 bis 1,67, Mindestwert 1,40 (ZombieVat.cs:21) | ok |
+| Kriecher, Kinder | eigene Klasse, nur bewusst | keine | – |
+
+### 3.2 Raster, Geschoss, Türen, Fenster
+
+| Maß | Soll | Ist | Urteil |
+|---|---|---|---|
+| Block | 1,00 m | 1,00 (Blocks.cs) | ok |
+| Geschoss Wohnhaus | **3 Blöcke** (3,00 m), lichte Höhe ≥ 2,60 m | POI v1: 3 Zellen (PoiBlocks.cs) ok; alter Hausgenerator 3,10 m, nicht im Raster (WorldGen.cs:37) | alt: **P1 M-03**, entfällt mit POIs |
+| Geschoss Gewerbe, Halle | 4 bis 6 Blöcke | – | – |
+| Einzeltür | Öffnung 1 × 2 Blöcke, **lichte Breite ≥ 0,80 m, lichte Höhe ≥ 1,875 m** (Spieler 1,80 + Luft) | POI v1: 1 × 2 Zellen ok; Türrahmen-Form „tuer“ hat in jedem Feld einen Sturz bei 0,88 m (Blocks.cs, Formliste Nr. 10); Starthaus stapelt 3 davon (Main.cs:389) | **P1 M-04** |
+| Türöffnung ½ Block | 0,50 m lichte Breite < Spielerdurchmesser 0,64 m | Formen to_4_* (PR #15) | **P2 M-05** als „nicht begehbar“ kennzeichnen |
+| Doppeltür, Tor | 2 × 2, Garagentor 3 × 3 bis 5 × 3 | – | – |
+| Fenster Wohnhaus | Brüstung 0,9 bis 1,0 m, Sturz 2,0 bis 2,1 m | POI v1: Brüstung 0,5 m, Öffnung 0,5 bis 2,0 m; alter Generator 1,0 / 2,1 ok | **P2 M-06** (Brüstung niedrig, Parkour-Absicht mit Lord klären) |
+| Innenwand | 0,1 bis 0,2 m | Wand-Form 0,2 m | ok |
+| Treppe | 1 Block hoch auf 1 Block Länge wie Vorbild, 3 bis 6 Stufen je Block | 3 Stufen je Block | ok |
+| Geländer, Brüstung | 0,90 bis 1,10 m | Geländer 0,95 | ok |
+| Deckenplatte | 0,125 bis 0,25 m | 0,20 | ok |
+
+### 3.3 Stationen, Möbel, Behälter
+
+| Maß | Soll | Ist | Urteil |
+|---|---|---|---|
+| Arbeitshöhe Werkbank, Theke, Küchenzeile | **0,85 bis 0,95 m** | Code-Werkbank 0,90 ok; Fab werkbank_metall_abgenutzt **0,77**, werkbank_metall_rostig 0,83 | **P2 M-07** |
+| Werkbank Grundfläche | passt in 2 × 1 Felder | 1,8 × 0,8 (Main.cs Werkbank) ok; Fab 1,52 × 0,89 ok | ok |
+| Schmiede | passt in 2 × 1 bis 2 × 2 | 1,4 × 1,0 × 1,0 | ok |
+| Chemiestation | passt in 2 × 1 bis 3 × 1 | 1,4 × 0,9 × 0,7 | ok |
+| Lagerfeuer | passt in 1 × 1 | 0,9 × 0,9 | ok |
+| Kisten, Lagerkiste | passt in 1 × 1 × 1 | Lagerkiste 1 Feld (PR #13) | ok |
+| Schrank, Spind, Kühlschrank | 1 bis 2 Felder breit, **1,8 bis 2,0 m hoch**, 0,5 bis 0,7 tief | 1,0–1,4 × 0,5–0,6 × 1,9–2,0 (WorldGen.cs Möbel) | ok |
+| Tisch | 0,72 bis 0,78 m hoch | 0,75 | ok |
+| Sitzhöhe Stuhl, Bank | 0,42 bis 0,48 m | Stuhl 0,46, Bank 0,45 (Seating.cs) | ok |
+| Sitzhöhe Sessel, Sofa | 0,38 bis 0,45 m | 0,42 | ok |
+| Sitztiefe | Stuhl ≥ 0,38, Bank ≥ 0,35, **Sofa 0,80 bis 1,00 m Gesamttiefe** | Fab sofa_holz **0,55** tief, bank_holz **0,29** tief | **P2 M-08** |
+| Augenhöhe sitzend | 1,15 bis 1,25 m | Sitz + 0,74 = 1,16 bis 1,20 | ok |
+| Sofa Breite | 2 bis 3 Felder | 2,0 (Generator), Fab 1,78 | ok |
+| Bett | 2,0 × 0,9 bis 2,0 × 1,8, Liegefläche 0,45 bis 0,60 hoch | 2,0 × 1,4 × 0,55 | ok |
+| Kamin (Station) | Feuerraum-Unterkante 0,0 bis 0,5 m, Breite 1 bis 2 Felder, Tiefe ≤ 1 Feld | Fab kamin_1 1,38 × 1,15 × 0,82 ok; kamin_2 1,78 × 3,86 × **2,65 tief** | **P2 M-09** prüfen, ob Sockel/Schornstein mitgemessen |
+| Herd, Ofen | 0,85 bis 0,95 m hoch | Fab Gasherd 0,90, Öfen 0,83 | ok |
+| Amboss | Arbeitsfläche mit Block 0,7 bis 0,9 m | Fab amboss_1 0,70; amboss_2 0,26 (Tischamboss); amboss_4 0,13 breit | Hinweis: amboss_2 nur mit Klotz |
+
+### 3.4 Straße, Fahrzeuge, Licht, Natur
+
+| Maß | Soll | Ist | Urteil |
+|---|---|---|---|
+| Pkw / Limousine | 4,2 bis 5,0 lang, 1,7 bis 1,9 breit, 1,4 bis 1,5 hoch | Wrack 4,4 lang (RoadProps.cs) | ok |
+| Geländewagen | 4,5 bis 5,2 × 1,8 bis 2,0 × 1,8 bis 2,0 | Fab 5,00 × 1,93 × 1,93 | ok |
+| Lkw | ≤ 2,55 m breit ohne Spiegel, ≤ 3,0 mit Spiegel, ≤ 4,0 hoch | Fab ZIS 2,29 ok; **Schwerlaster 3,64 breit** | **P1 M-10** |
+| Motorrad | 2,0 bis 2,3 lang, 0,7 bis 0,9 breit (Lenker) | Fab 2,20 × 1,00 | ok (Spiegel) |
+| Bushaltestelle | Dach 2,4 bis 2,8 m, mit Schild bis 3,5 | Fab 3,27 bis 3,49; Nr. 5: 6,67 × 4,33 × 4,62 | **P2 M-11** Nr. 5 prüfen |
+| Straßenlaterne | 4 bis 10 m | Fab 4,4 bis 8,0 | ok |
+| Wandlampe | Montagehöhe 1,8 bis 2,2 m | – | – |
+| Tischlampe | 0,3 bis 0,6 m | – | – |
+| Bäume | Laubbaum 8 bis 25 m, Fichte 12 bis 35 m, Stammfuß 0,3 bis 0,8 m | Fichte 12,6 m × Maßstab, Stamm 0,48 (TreeModels.cs) | ok, Spanne im Generator nachweisen |
+| Felsen | frei | – | – |
+
+### 3.5 Ich-Perspektive, Waffen, Hände
+
+| Maß | Soll | Ist | Urteil |
+|---|---|---|---|
+| Waffen-Grundmodell | 1 : 1 zur echten Waffe, ±5 % | 30 Waffen gemessen (Branch 9bleiu, ohne Anbauteile): Glock 21 0,21, Glock 17 0,20, M1911 0,22, MP9 0,40, MP5 0,62, P90 0,50, MG42 1,22, SVD 1,23, Kar98k 1,11, Mosin 1,31 m | ok |
+| Anbauteile | 1 : 1, sitzen am Waffenpunkt | nur einzeln prüfbar | Bild je Teil (Bild-QS) |
+| Ego-Arme | gleiche Länge wie Spielermodell (Schulter–Handgelenk 0,55 bis 0,62 m, Hand 0,18 bis 0,20 m) | – | bei Abgabe messen |
+| Abstand Auge–Griff | Pistole 0,40 bis 0,55 m, Gewehr im Anschlag 0,25 bis 0,35 m bis Wange | – | bei Abgabe messen |
+| Sichtfeld | 80° Standard (70 bis 100° wählbar); Waffen-Sichtfeld darf getrennt sein, Waffe darf nicht verkleinert werden | 80° (Player.cs:62) | ok |
+
+## 4. Prüfablauf
+
+1. Jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, Figur, Waffe oder Ego-Animation bekommt im QS_CHECK.md die Zeile **„Maßstab: gemessen nach docs/MASSSTAB.md“** mit den Maßen B × H × T in Metern.
+2. Vorschaubild mit **Maßstabsfigur**: die 1,80-m-Spielerfigur oder ein 1-m-Block steht daneben (Vorschau-Szene des TA).
+3. Der Maßstab-Wächter misst nach (Hüllquader aus dem GLB, Werte im Code), vergleicht mit dieser Tabelle und meldet FREI oder GESPERRT an die Ober-QS.
+4. Befunde gehen an den liefernden Thread, die Kennung lautet M-nn.
+
+## 5. Befundliste
+
+| Nr. | P | Befund | An |
+|---|---|---|---|
+| M-01 | P1 | Geduckt 1,15 m: Spieler passt nicht durch einen 1-Block-Spalt, im Vorbild schon. Soll ≤ 0,95 m, Augenhöhe geduckt etwa 0,80 m. | Spiel-Thread |
+| M-02 | P2 | Frauen-Zombies aufrecht 1,45 bis 1,59 m, also 0,81 bis 0,88 × Spieler. Vorbild-Untergrenze 0,90. Soll ≥ 1,62 m. | Spiel-Thread (zombies.json), Animation |
+| M-03 | P1 | Alter Hausgenerator: Geschoss 3,10 m, Tür 1,30 × 2,25, Wand 0,30, nicht im 1-m-Raster. Entfällt, sobald POIs aus Blöcken (PR #18) die alten Häuser ersetzen. | POI-Designer, Spiel-Thread |
+| M-04 | P1 | Form „tuer“ (Türrahmen) hat in jedem Feld einen Sturz bei 0,88 m. Gestapelt (Starthaus, Main.cs:389) bleibt nur 0,88 m Durchgang. Soll: Türrahmen unten ohne Sturz, oben mit Sturz, lichte Höhe ≥ 1,875 m. | Block-Designer, Spiel-Thread |
+| M-05 | P2 | Türöffnungen ½ Block (to_4_*) sind 0,50 m breit und damit nicht begehbar. Im Formenmenü so kennzeichnen. | Block-Designer |
+| M-06 | P2 | POI-Fenster mit Brüstung 0,5 m wirken neben dem Spieler niedrig. Wohnhaus üblich 0,9 bis 1,0 m. | POI-Designer |
+| M-07 | P2 | Fab-Werkbank abgenutzt 0,77 m Arbeitshöhe, Soll 0,85 bis 0,95. | Asset-Verteiler |
+| M-08 | P2 | Fab-Sofa 0,55 m tief, Fab-Bank 0,29 m tief: zu flach zum Sitzen. | Asset-Verteiler, Sitzmöbel |
+| M-09 | P2 | Fab-Kamin 2 mit 2,65 m Tiefe prüfen. | Asset-Verteiler, Sitzmöbel/Kamine |
+| M-10 | P1 | Fab-Schwerlaster 3,64 m breit, Lkw höchstens 2,55 m plus Spiegel. | Asset-Verteiler |
+| M-11 | P2 | Fab-Bushaltestelle 5 mit 6,67 × 4,33 × 4,62 m prüfen. | Asset-Verteiler, Welt |
+| M-12 | P2 | Zombies TF7, TF8, TF10: Hüllquader im GLB nicht messbar (Skin). Größe im Spiel nachweisen. | Asset-Verteiler |
+
+## 6. Werkzeug
+
+`tools/masstab/glbbox.py <datei.glb ...>`: Hüllquader eines GLB in Metern (B, H, T), mit Knotentransformation. Anbauteile von Waffen lassen sich mit `--grund` ausblenden.

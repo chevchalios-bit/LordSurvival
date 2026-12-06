@@ -12,7 +12,7 @@ namespace LordSurvival.Actors;
 /// </summary>
 public partial class Player : CharacterBody3D
 {
-    public const float StandHeight = 1.8f, CrouchHeight = 1.15f, Radius = 0.32f;
+    public const float StandHeight = 1.8f, CrouchHeight = 0.95f, Radius = 0.32f;   // Maßstab M-01 (docs/MASSSTAB.md): geduckt durch 1-Block-Spalt
     public float MouseSensitivity = 0.0022f;
     public bool InvertY;
     public bool AutoGrab = true;
@@ -255,6 +255,11 @@ public partial class Player : CharacterBody3D
         {
             if (TryLedge(1.15f, vaultOnly: true)) return;
         }
+        else if (onFloor && AutoGrab && input.Y < -0.3f && new Vector2(Velocity.X, Velocity.Z).Length() < 0.6f)
+        {
+            // Code-QS 0.41: Stufe 0,2–0,45 m im Gehen begehbar (angelaufen und hängen geblieben → hinaufsteigen)
+            if (TryLedge(0.45f, vaultOnly: true)) return;
+        }
 
         vel.X = hvel.X; vel.Z = hvel.Z;
         _prevVy = vel.Y;
@@ -268,7 +273,7 @@ public partial class Player : CharacterBody3D
         // Kopfbewegung dezent
         float hv = new Vector2(Velocity.X, Velocity.Z).Length();
         _bob += hv * dt * 1.6f;
-        float camH = _slideT > 0 ? 0.85f : _crouch ? 1.05f : 1.66f;
+        float camH = _slideT > 0 ? 0.72f : _crouch ? 0.80f : 1.66f;   // Maßstab M-01: Auge geduckt ~0,80 m
         _eyeY = Mathf.Lerp(_eyeY, camH + (nowFloor ? MathF.Sin(_bob * 2f) * 0.025f * Math.Min(1f, hv / 4f) : 0), Math.Clamp(dt * 12f, 0, 1));
 
         KeepInWorld();
@@ -341,19 +346,26 @@ public partial class Player : CharacterBody3D
     }
 
     /// <summary>Kantengriff oder Überwinden: prüft Wand, Oberkante, Kopffreiheit und Landefläche am aktuellen Bauzustand.</summary>
+    // Code-QS 0.41 (GC im Takt): Abfragen einmal anlegen und wiederverwenden
+    private static readonly float[] LedgeHeights = { 0.2f, 0.45f, 1.0f, 1.6f };   // 0,2 m: niedrige Stufen (Code-QS 0.41)
+    private PhysicsRayQueryParameters3D _ledgeRay, _ledgeDown;
+    private PhysicsShapeQueryParameters3D _ledgeShape;
+    private Godot.Collections.Array<Rid> _ledgeEx;
+
     private bool TryLedge(float maxRel, bool vaultOnly = false)
     {
         var space = GetWorld3D().DirectSpaceState;
         var fwd = -GlobalTransform.Basis.Z; fwd.Y = 0; fwd = fwd.Normalized();
         var feet = GlobalPosition;
-        var ex = new Godot.Collections.Array<Rid> { GetRid() };
+        _ledgeEx ??= new Godot.Collections.Array<Rid> { GetRid() };
+        _ledgeRay ??= new PhysicsRayQueryParameters3D { Exclude = _ledgeEx };
+        _ledgeDown ??= new PhysicsRayQueryParameters3D { Exclude = _ledgeEx };
         Godot.Collections.Dictionary hit = null;
-        foreach (float hgt in new[] { 0.45f, 1.0f, 1.6f })
+        foreach (float hgt in LedgeHeights)
         {
-            var q = PhysicsRayQueryParameters3D.Create(feet + Vector3.Up * hgt, feet + Vector3.Up * hgt + fwd * 0.85f);
-            q.Exclude = ex;
-            var r = space.IntersectRay(q);
-            if (r.Count > 0) { hit = r; break; }
+            _ledgeRay.From = feet + Vector3.Up * hgt; _ledgeRay.To = feet + Vector3.Up * hgt + fwd * 0.85f;
+            var r = space.IntersectRay(_ledgeRay);
+            if (r.Count > 0) { var rn = (Vector3)r["normal"]; if (rn.Y > 0.6f) continue; hit = r; break; }   // Hang/Boden: nächste Höhe prüfen
         }
         if (hit == null) return false;
         var hp = (Vector3)hit["position"]; var n = (Vector3)hit["normal"];
@@ -362,25 +374,20 @@ public partial class Player : CharacterBody3D
         n = n.Normalized();
         if (n.Dot(-fwd) < 0.45f) return false; // nur frontal greifen
         var probe = hp - n * 0.4f;
-        var down = PhysicsRayQueryParameters3D.Create(new Vector3(probe.X, feet.Y + maxRel + 0.7f, probe.Z), new Vector3(probe.X, feet.Y + 0.3f, probe.Z));
-        down.Exclude = ex;
-        var top = space.IntersectRay(down);
+        _ledgeDown.From = new Vector3(probe.X, feet.Y + maxRel + 0.7f, probe.Z); _ledgeDown.To = new Vector3(probe.X, feet.Y + 0.3f, probe.Z);
+        var top = space.IntersectRay(_ledgeDown);
         if (top.Count == 0) return false;
         var tp = (Vector3)top["position"];
         var tn = (Vector3)top["normal"];
         if (tn.Y < 0.7f) return false; // keine begehbare Oberkante
         float rel = tp.Y - feet.Y;
-        if (rel < 0.45f || rel > maxRel) return false;
+        if (rel < (vaultOnly ? 0.2f : 0.45f) || rel > maxRel) return false;   // Beta P1-1 0.40: auch halb eingesunkene Blöcke (0,2–0,45 m) überwinden
         if (vaultOnly && rel > 1.15f) return false;
         // Kopffreiheit an der Zielposition (geduckt genügt)
         var target = new Vector3(probe.X, tp.Y + 0.05f, probe.Z) - n * 0.15f;
-        var shapeQ = new PhysicsShapeQueryParameters3D
-        {
-            Shape = new CapsuleShape3D { Radius = Radius * 0.9f, Height = CrouchHeight },
-            Transform = new Transform3D(Basis.Identity, target + new Vector3(0, CrouchHeight / 2 + 0.05f, 0)),
-            Exclude = ex,
-        };
-        if (space.IntersectShape(shapeQ, 1).Count > 0) return false;
+        _ledgeShape ??= new PhysicsShapeQueryParameters3D { Shape = new CapsuleShape3D { Radius = Radius * 0.9f, Height = CrouchHeight }, Exclude = _ledgeEx };
+        _ledgeShape.Transform = new Transform3D(Basis.Identity, target + new Vector3(0, CrouchHeight / 2 + 0.05f, 0));
+        if (space.IntersectShape(_ledgeShape, 1).Count > 0) return false;
         float cost = rel > 1.3f ? 10f : 4f;
         if (Surv.Has(EffectType.Fracture) && rel > 1.0f) return false;
         if (!Surv.UseStamina(cost)) { Message?.Invoke("Zu erschöpft zum Hochziehen."); return false; }
@@ -487,6 +494,19 @@ public partial class Player : CharacterBody3D
     public int ActiveSlot;
     /// <summary>Ausgerüstete Waffe (Rucksack „Ausrüsten“); gilt, solange der aktive Gürtelplatz keine Waffe ist.</summary>
     public string Equipped;
+    /// <summary>Rechtsklick „Ausrüsten“ (Master v18 12a): Waffe in die Hand (in den Gürtel, Platz aktiv); null = Hand leeren.</summary>
+    public void Equip(string id)
+    {
+        var q = Quick;
+        int NonWeapon() => Array.FindIndex(q, x => !Craft.IsWeapon(x));
+        bool ActiveIsWeapon() => ActiveSlot >= 0 && ActiveSlot < q.Length && Craft.IsWeapon(q[ActiveSlot]);
+        if (id == null) { Equipped = null; if (ActiveIsWeapon()) { int f = NonWeapon(); if (f >= 0) ActiveSlot = f; } return; }
+        Equipped = id;
+        int k = Array.IndexOf(q, id);
+        if (k < 0) { k = Array.IndexOf(q, null); if (k >= 0) q[k] = id; }
+        if (k >= 0) ActiveSlot = k;
+        else if (ActiveIsWeapon()) { int f = NonWeapon(); if (f >= 0) ActiveSlot = f; }
+    }
     /// <summary>Waffe in der Hand: Waffe auf dem aktiven Gürtelplatz, sonst die ausgerüstete.</summary>
     public string Held { get { var q = ActiveSlot >= 0 && ActiveSlot < Quick.Length ? Quick[ActiveSlot] : null; return Craft.IsWeapon(q) && Inv.Count(q) > 0 ? q : Equipped; } }
     private readonly HashSet<string> _hadWeapon = new();

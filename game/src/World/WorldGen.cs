@@ -731,6 +731,17 @@ public sealed partial class WorldGen
         }
     }
 
+    /// <summary>Hash über das fertige Gelände (nach dem Abtrag unter Häusern; Code-QS 0.41).</summary>
+    public ulong FinalHeightHash()
+    {
+        ulong h = 1469598103934665603UL;
+        for (int k = 0; k < _h.Length; k += 7) { h ^= (ulong)BitConverter.SingleToInt32Bits(_h[k]); h *= 1099511628211UL; }
+        foreach (var k in _padOrig.Keys.OrderBy(x => x)) { h ^= (ulong)BitConverter.SingleToInt32Bits(_h[k]); h *= 1099511628211UL; }
+        return h;
+    }
+    /// <summary>Abgetragene Höhe unter einem Haus an dieser Zelle, sonst null (Laden alter Stände: Code-QS 0.41).</summary>
+    public float? PadAt(int k) => _padOrig.ContainsKey(k) ? _h[k] : null;
+
     public ulong HeightHash()
     {
         ulong h = 1469598103934665603UL;
