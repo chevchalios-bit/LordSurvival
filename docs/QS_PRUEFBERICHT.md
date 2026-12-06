@@ -350,3 +350,37 @@ Ergebnis:
 T9: Optik-Beleg ok (Pixelvergleich: nur Wolken und Gras weichen ab), Freigabe nur mit Standard AUS.
 
 Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
+
+### 16:40–16:58 Nachträge
+
+**Waffenvorschau PR #6 (3bdac6a)**
+- Frei, nur die Grundwaffe: Makarov (mit P2 Langmagazin 8 Schuss), Malorian, MP9, Rainier.
+- Gesperrt:
+  - M1911: Marker Schiene_Unten schwebt, grüne Hilfsflächen.
+  - Glock: P2 offen; das Budget ist mit dem neuen TA-Rahmen von 100k ok.
+  - Revolver: Teilebild unleserlich.
+  - Alle Anbauteile, bis es je Teil ein Einzelbild gibt.
+
+**Lizenzen**
+- animation_quellen ok.
+- Katana verworfen (Herkunft).
+- xidepunk: Manny-Netz darf nie ins Spiel.
+- Fab-Gratis gesperrt bis Vorschau.
+- UE4-Mannequin dauerhaft gesperrt.
+
+**Zombies und Händler**
+- Zombies TF7/8/10 gesperrt (Farben, Glühen, Clip-Bilder). TA-Palette in docs/OPTIK_BUDGET.md.
+- Händler v3 gesperrt: Hände wie Plastik, Haut sticht durch die Hose.
+
+**VFX PR #4**
+- Körperblut, Wandblut und Antrocknen ok.
+- Platzhalterteile aus.
+- Stumpf wirkt weiter flach wie ein Aufkleber, gesperrt bis Kappennetz mit Ringen.
+
+**TA PR #11**
+- Culling AUS ok, Moiré behoben.
+- Neu P1:
+  - Fassade wirkt in der Ferne wie Holzbretter.
+  - Ziegelwand spiegelsymmetrisch.
+  - Holzwand mit Blocknaht.
+- Stufe 4 offen bis 0.41.
