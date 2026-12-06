@@ -524,3 +524,10 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 ### 23:01 Ober-QS
 - ENDFREIGABE PR #15 c68da8b (Merge mit/nach 0.41), PR #16 497b8e1 (vor 0.41 möglich). SCAR-H Bilder Endfreigabe (Faktor 1,0, kurzer Mod-Schaft P2).
 - Händler v3 P1 M-18 Füße −3 cm. fab_kisten Maßstab frei (Bild/Bau weiter gesperrt). Schaubild Haus vorab gesperrt.
+
+### 23:15 Ober-QS
+- main 2e3f64e = Merge PR #16 497b8e1 (Endfreigabe), geprüft: nur PR #16-Inhalt.
+- ENDFREIGABE PR #3 4b598be (enthält 0.41 + #15 → Merge mit/nach 0.41). PR #14 Code frei, Bild auf Spielerfigur v2 neu nötig. PR #18 Code gesperrt (Konflikte).
+- VFX-Kappen R7 gesperrt; QS_CHECK-Häkchen widerlegt → nächste Abgabe nur mit belegten Häkchen.
+- Schaubild Haus F2 gesperrt (Ortgang-Treppe, Giebelfuge, Sockelecke, Tür schwarz). Überstand 0,5 m entschieden.
+- Waffen: SCAR-H Bilder Endfreigabe; M4 Kornstift selbst (a911bee); AR181 neu → Bild/Maßstab.
