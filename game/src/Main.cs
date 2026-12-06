@@ -827,11 +827,12 @@ public partial class Main : Node3D
             }
             if (!found) { GD.Print($"RAUCHTEST Bewegung: kein Platz für Block {want:0.00} m"); continue; }
             await Teleport(feet, 0, 0);
+            for (int i = 0; i < 60 && !_player.IsOnFloor(); i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);   // Code-QS: erst landen, dann Ausgangshöhe messen
             float y0 = _player.GlobalPosition.Y, yMax = y0; bool climbed = false;
             Input.ActionPress("vor"); if (sprint) Input.ActionPress("sprinten");
             for (int i = 0; i < (sprint ? 240 : 360); i++) { await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); yMax = MathF.Max(yMax, _player.GlobalPosition.Y); climbed |= _player.Climbing; }
             Input.ActionRelease("vor"); Input.ActionRelease("sprinten");
-            bool ok = climbed || yMax - y0 > want * 0.7f;
+            bool ok = climbed && yMax - y0 >= want * 0.7f;   // Code-QS 0.41: Kletterbewegung UND tatsächlich oben
             GD.Print($"RAUCHTEST Bewegung: {(sprint ? "Sprint" : "Gehen")} gegen Block {want:0.00} m hoch → überwunden {ok} (Kletterbewegung {climbed}, Höhe +{yMax - y0:0.00} m){(ok ? "" : " FEHLER")}");
         }
         // Code-QS 0.41 / Maßstab M-01: geduckt unter einem 1-m-Spalt durch, Aufstehen unter der Decke verweigert
