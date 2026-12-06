@@ -5,7 +5,7 @@ using Godot;
 
 namespace LordSurvival.Actors;
 
-public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer }
+public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz }
 
 /// <summary>Rezept (Kapitel 08): Zutaten, Station, Arbeitszeit in Spielminuten, Ergebnis, nötiges Wissen.</summary>
 public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein", string Tool = null);
@@ -44,6 +44,7 @@ public static class Craft
         new("verband", "Verband", StationKind.Hand, new[] { ("stoff", 2) }, ("verband", 1), 6, null, "Arznei"),
         new("schiene", "Schiene", StationKind.Hand, new[] { ("holz", 1), ("stoff", 1) }, ("schiene", 1), 10, null, "Arznei"),
         new("keule", "Holzkeule", StationKind.Hand, new[] { ("holz", 2) }, ("keule", 1), 15, null, "Waffen"),
+        new("schlafsack", "Schlafsack", StationKind.Hand, new[] { ("stoff", 6) }, ("schlafsack", 1), 15, null, "Stationen"),
         new("lagerfeuer", "Lagerfeuer (Bausatz)", StationKind.Hand, new[] { ("holz", 4), ("stein", 3) }, ("lagerfeuer", 1), 20, null, "Stationen"),
         new("werkbank", "Werkbank (Bausatz)", StationKind.Hand, new[] { ("holz", 10), ("schrott", 6) }, ("werkbank", 1), 60, null, "Stationen"),
         // Lagerfeuer (Holz ist zugleich Brennstoff)
@@ -90,7 +91,7 @@ public static class Craft
     public static readonly Dictionary<string, StationKind> Kits = new()
     {
         ["lagerfeuer"] = StationKind.Lagerfeuer, ["werkbank"] = StationKind.Werkbank, ["schmiede"] = StationKind.Schmiede,
-        ["chemiestation"] = StationKind.Chemie, ["betonmischer"] = StationKind.Betonmischer,
+        ["chemiestation"] = StationKind.Chemie, ["betonmischer"] = StationKind.Betonmischer, ["schlafsack"] = StationKind.Schlafplatz,
     };
     public static string KitOf(StationKind k) => Kits.First(x => x.Value == k).Key;
 
@@ -115,7 +116,7 @@ public static class Craft
     };
 
     public static Recipe Get(string id) => All.First(r => r.Id == id);
-    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", _ => "Betonmischer" };
+    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", _ => "Betonmischer" };
 
     /// <summary>Fehlende Voraussetzungen als Text, null wenn herstellbar.</summary>
     public static string Missing(Recipe r, Inventory inv, HashSet<string> known, int count = 1, StationState st = null)
@@ -191,7 +192,7 @@ public static class Craft
             minutes -= need;
             if (st.Kind == StationKind.Lagerfeuer) st.Burn -= need;
             job.Done = 0; job.Count--;
-            if (st.Kind == StationKind.Hand && handInv != null) handInv.Add(r.Out.id, r.Out.n);
+            if (st.Kind == StationKind.Hand && handInv != null) handInv.Add(r.Out.id, r.Out.n, QualityOf(st.Kind));
             else st.Output[r.Out.id] = st.Output.GetValueOrDefault(r.Out.id) + r.Out.n;
             done.Add(r.Out);
             if (job.Count <= 0) st.Queue.RemoveAt(0);
@@ -216,7 +217,7 @@ public static class Craft
     public static int Collect(StationState st, Inventory inv)
     {
         int n = 0;
-        foreach (var (id, k) in st.Output) { inv.Add(id, k); n += k; }
+        foreach (var (id, k) in st.Output) { inv.Add(id, k, QualityOf(st.Kind)); n += k; }
         st.Output.Clear();
         return n;
     }
@@ -241,5 +242,14 @@ public static class Craft
         return n;
     }
 
-    public static float Damage(Inventory inv) => inv.Count("machete") > 0 ? 42f : inv.Count("rohr") > 0 ? 34f : inv.Count("keule") > 0 ? 22f : 14f;
+    /// <summary>Qualität hergestellter Werkzeuge und Waffen je Station: Hand notdürftig, Werkbank einfach, Schmiede ordentlich.</summary>
+    public static int QualityOf(StationKind k) => k switch { StationKind.Hand => 1, StationKind.Schmiede => 3, _ => 2 };
+
+    /// <summary>Beste mitgeführte Nahkampfwaffe oder null (Faust).</summary>
+    public static string WeaponOf(Inventory inv) => inv.Count("machete") > 0 ? "machete" : inv.Count("rohr") > 0 ? "rohr" : inv.Count("keule") > 0 ? "keule" : null;
+    public static float BaseDamage(string w) => w switch { "machete" => 42f, "rohr" => 34f, "keule" => 22f, _ => 14f };
+    public static float Damage(Inventory inv) { var w = WeaponOf(inv); return BaseDamage(w) * (w == null ? 1f : inv.Effect(w)); }
+
+    /// <summary>Wartung an der Werkbank (UL-Werkstatt): Zustand wieder voll. Kosten: Holz für die Keule, sonst Schrott.</summary>
+    public static (string id, int n) MaintainCost(string id) => id == "keule" ? ("holz", 1) : ("schrott", id == "vorschlaghammer" ? 3 : 2);
 }

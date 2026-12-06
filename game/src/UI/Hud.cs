@@ -21,7 +21,7 @@ public partial class Hud : CanvasLayer
     public Label MenuTitle, MenuInfo, DeathText;
     public LineEdit SeedEdit;
     public OptionButton DensityOpt, QualityOpt;
-    public Button BtnNew, BtnContinue, BtnStress, BtnResume, BtnSave, BtnQuit, BtnRespawn;
+    public Button BtnNew, BtnContinue, BtnStress, BtnResume, BtnSave, BtnQuit, BtnRespawn, BtnRespawnBed;
     public bool PerfVisible = true;
 
     private static readonly Color Ink = new(0.92f, 0.90f, 0.85f);
@@ -314,6 +314,7 @@ public partial class Hud : CanvasLayer
         var v = new VBoxContainer();
         center.AddChild(v);
         DeathText = L(v, 30, Ink);
+        BtnRespawnBed = Btn(v, "Wiedereinstieg am Schlafplatz");
         BtnRespawn = Btn(v, "Wiedereinstieg am Hof");
     }
 }

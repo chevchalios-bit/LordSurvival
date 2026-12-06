@@ -50,6 +50,7 @@ public sealed class SaveData
     public float Health, Stamina, Food, Water;
     public List<(int type, float rem, int stacks, string src)> Effects = new();
     public Dictionary<string, int> Inventory = new();
+    public Dictionary<string, List<float[]>> Durables;   // Werkzeuge/Waffen: je Stück [Qualität, Zustand]
     public List<int> LootedContainers = new();
     public List<ZombieRec> Zombies = new();
     public List<HordeRec> Hordes = new();
@@ -83,6 +84,7 @@ public sealed class SaveData
     public List<string> Known = new();
     public int CraftedTools;
     public string[] Quick;
+    public int Bed = -1;   // Station (Schlafplatz) für den Wiedereinstieg, -1 = am Hof
     public int MapSerial;
     public List<string> ChallengesDone = new();
     public List<int> Discovered = new();
