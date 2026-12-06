@@ -40,7 +40,7 @@ public partial class ItemStudio : Node
         var env = new Godot.Environment
         {
             BackgroundMode = Godot.Environment.BGMode.ClearColor,
-            Sky = new Sky { SkyMaterial = new ProceduralSkyMaterial { SkyTopColor = new Color("6d7f99"), SkyHorizonColor = new Color("b9c2cc"), GroundBottomColor = new Color("2a2825"), GroundHorizonColor = new Color("6b655c") } },
+            Sky = new Sky { SkyMaterial = new ProceduralSkyMaterial { SkyTopColor = new Color("6d7f99"), SkyHorizonColor = new Color("b9c2cc"), GroundBottomColor = new Color("57534d"), GroundHorizonColor = new Color("9a948a") } },
             AmbientLightSource = Godot.Environment.AmbientSource.Sky,
             ReflectedLightSource = Godot.Environment.ReflectionSource.Sky,
             AmbientLightEnergy = 0.45f,
@@ -55,6 +55,7 @@ public partial class ItemStudio : Node
         _cam = new Camera3D { Projection = Camera3D.ProjectionType.Orthogonal, Near = 0.01f, Far = 50f };
         _vp.AddChild(_cam);
 
+        ApplyDetail();
         var ids = new List<string>(Models.Keys);
         foreach (var m in Blocks.Keys) foreach (var mat in BlockMats.Keys) ids.Add($"bau_{mat}_{m}");
         int n = 0;
@@ -120,9 +121,9 @@ public partial class ItemStudio : Node
     // ---------- Materialien ----------
 
     /// <summary>Fotoscan-Material aus materialien_1k (albedo/normal_gl/orm), dreiseitig projiziert.</summary>
-    private Material Scan(string name, float scale, Color? tint = null, float metal = 0f, float rough = -1f, bool orm = true, bool tri = true)
+    private Material Scan(string name, float scale, Color? tint = null, float metal = 0f, float rough = -1f, bool orm = true, bool tri = true, bool relief = false)
     {
-        string key = $"{name}|{scale}|{tint}|{metal}|{rough}|{orm}|{tri}";
+        string key = $"{name}|{scale}|{tint}|{metal}|{rough}|{orm}|{tri}|{relief}";
         if (_mats.TryGetValue(key, out var m0)) return m0;
         var m = new OrmMaterial3D { Uv1Triplanar = tri, Uv1Scale = Vector3.One * scale, Uv1TriplanarSharpness = 4f };
         string dir = Path.Combine(_tex, name);
@@ -132,9 +133,16 @@ public partial class ItemStudio : Node
         var nm = Tex(Path.Combine(dir, "normal_gl.jpg"));
         if (nm != null) { m.NormalEnabled = true; m.NormalTexture = nm; m.NormalScale = 1.8f; }
         var ormTex = orm ? Tex(Path.Combine(dir, "orm.jpg")) : null;
+        // manche Scans haben eine sehr dunkle AO-Karte: dann ohne ORM (sonst wird die Fläche in Forward+ schwarz)
+        if (ormTex != null && ormTex.GetImage() is { } oi)
+        {
+            float ao = 0; int n = 0;
+            for (int y = 0; y < oi.GetHeight(); y += oi.GetHeight() / 16) for (int x = 0; x < oi.GetWidth(); x += oi.GetWidth() / 16) { ao += oi.GetPixel(x, y).R; n++; }
+            if (ao / n < 0.35f) ormTex = null;
+        }
         if (orm && ormTex != null) m.OrmTexture = ormTex;
         // Blöcke mit eigenen UVs: Höhenkarte als Relief (wie die Blockbilder im Vorbild)
-        var hm = tri ? null : Tex(Path.Combine(dir, "hoehe.jpg"));
+        var hm = relief ? Tex(Path.Combine(dir, "hoehe.jpg")) : null;
         if (hm != null) { m.HeightmapEnabled = true; m.HeightmapTexture = hm; m.HeightmapScale = 7f; m.HeightmapDeepParallax = true; m.HeightmapMinLayers = 16; m.HeightmapMaxLayers = 48; }
         m.Metallic = metal;
         if (rough >= 0) m.Roughness = rough;
@@ -303,7 +311,7 @@ public partial class ItemStudio : Node
             st.SetNormal(n); st.SetUV(uv * 0.75f); st.AddVertex(v);
         }
         st.GenerateTangents();
-        var m = Scan(scan, 1f, new Color(tint) * (mat == "stahl" ? 3.4f : 1f), mat == "stahl" ? 0.8f : metal, mat == "stahl" ? 0.4f : -1f, mat != "stahl", false);
+        var m = Scan(scan, 1f, new Color(tint) * (mat == "stahl" ? 3.4f : 1f), mat == "stahl" ? 0.8f : metal, mat == "stahl" ? 0.4f : -1f, mat != "stahl", false, true);
         Add(st.Commit(), m, Vector3.Zero, new Vector3(0, 180, 0));
     }
 
@@ -353,7 +361,7 @@ public partial class ItemStudio : Node
         ["holz"] = s =>
         {
             var bark = s.Scan("holz_dirty_wooden_planks_slxoejhp", 6f, new Color("6b5440"));
-            var cut = s.Scan("holz_wooden_planks_uexjfagn", 6f, new Color("e0b98a"));
+            var cut = s.Scan("holz_wood_planks_throbglfw", 6f, new Color("e0b98a"));
             (float x, float y)[] at = { (-0.055f, 0.05f), (0.055f, 0.05f), (0, 0.135f) };
             foreach (var (x, y) in at)
             {
@@ -473,8 +481,8 @@ public partial class ItemStudio : Node
         },
         ["brett"] = s =>
         {
-            s.Box(new Vector3(0.6f, 0.024f, 0.12f), s.Scan("holz_wooden_planks_uexjfagn", 2.5f), new Vector3(0, 0.012f, 0), new Vector3(0, 30, 0));
-            s.Box(new Vector3(0.6f, 0.024f, 0.12f), s.Scan("holz_wooden_planks_uexjfagn", 2.5f), new Vector3(0.02f, 0.036f, 0.03f), new Vector3(0, 26, 0));
+            s.Box(new Vector3(0.6f, 0.024f, 0.12f), s.Scan("holz_wood_planks_throbglfw", 2.5f, new Color("e6c8a0")), new Vector3(0, 0.012f, 0), new Vector3(0, 30, 0));
+            s.Box(new Vector3(0.6f, 0.024f, 0.12f), s.Scan("holz_wood_planks_throbglfw", 2.5f, new Color("e6c8a0")), new Vector3(0.02f, 0.036f, 0.03f), new Vector3(0, 26, 0));
         },
         ["blech"] = s => s.Box(new Vector3(0.45f, 0.012f, 0.3f), s.Scan("metall_dirty_corrugated_metal_sheet_vcenefcew", 2.5f, new Color("a9aba8"), 0.2f), new Vector3(0, 0.006f, 0), new Vector3(0, 20, 0)),
         ["holzkohle"] = s =>
