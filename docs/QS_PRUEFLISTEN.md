@@ -84,3 +84,12 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Board-Eintrag mit Status.
 - [ ] Keine gesperrten Teile in main (QS-Status im Katalog bzw. Bericht prüfen).
 - [ ] M3 erst nach PC-Abnahme. PC-Läufe nur mit Lords Freigabe.
+
+## H. Audio (Klang, Musik)
+- [ ] Lizenz: Paket, Verkäufer, Fab-Link und Lizenz in LIZENZEN.md. Keine KI-Stimmen ohne Rechte, keine Markennamen in Sprachaufnahmen.
+- [ ] Technische Tabelle je Datei (ffprobe plus ffmpeg ebur128): Abtastrate, Kanäle, Länge, integrierte Lautheit (LUFS), True Peak. Peak höchstens −1 dBTP, kein Clipping.
+- [ ] Lautheit je Gruppe einheitlich, höchstens ±2 LU Abweichung innerhalb der Gruppe. Richtwerte: Oberfläche −20 LUFS, Effekte −18 LUFS, Atmo und Musik −23 LUFS.
+- [ ] Schleifen sind nahtlos, ohne Knacken am Schnittpunkt. Belegt mit einem Bild der Wellenform an Anfang und Ende.
+- [ ] Kein Rauschen, Brummen oder Hall, der nicht zum Ort passt. Bei Schritten ist jede Untergrundart einzeln benannt.
+- [ ] Höreindruck kurz beschrieben (Zweck im Spiel, passt zum Endzeit-Stil, kein Comic- oder Sci-Fi-Klang).
+- [ ] Hörprobe als Zusammenschnitt (≤60 s je Gruppe) neben QS_CHECK.md.
