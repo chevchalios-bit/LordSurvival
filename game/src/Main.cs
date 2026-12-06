@@ -245,7 +245,11 @@ public partial class Main : Node3D
             var eyeM = peak + away * 650f;
             await Shot($"land_{tag}_gebirge", eyeM, 1.7f, peak, 0.10f, hour: 11);
             // Bergfuß (Blick hinauf) und halbe Höhe (Blick über Flanke und Tal), QS-E Nahbilder
-            await Shot($"land_{tag}_bergfuss", peak + away * 380f, 1.7f, peak, 0.16f, hour: 11);
+            // Licht von der Seite bzw. von hinten: je nach Blickrichtung Vormittag oder Nachmittag (nie Gegenlicht)
+            int sideHour = away.X < 0 ? 16 : 9;
+            await Shot($"land_{tag}_bergfuss", peak + away * 380f, 1.7f, peak, 0.16f, hour: sideHour);
+            // Flanke aus etwa 200 m: Rinnen, Rippen und Felsstufen
+            await Shot($"land_{tag}_flanke", peak + away * 430f + new Vector2(away.Y, -away.X) * 120f, 14f, peak + away * 200f, 0.12f, hour: sideHour);
             await Shot($"land_{tag}_halbehoehe", peak + away * 170f + new Vector2(away.Y, -away.X) * 60f, 1.7f, peak + away * 900f + new Vector2(away.Y, -away.X) * 300f, -0.12f, hour: 15);
             // Luftbild über dem Gebirge und den Tälern
             await Shot($"land_{tag}_luftbild", peak + away * 1300f + new Vector2(away.Y, -away.X) * 300f, 320f, peak - away * 200f, -0.30f, hour: 14);
@@ -258,6 +262,8 @@ public partial class Main : Node3D
                 var rdir = (b - a).Normalized(); var side = new Vector2(-rdir.Y, rdir.X);
                 var eye = a + side * (riv.Width[k] * 0.5f + 7f) - rdir * 15f;
                 await Shot($"land_{tag}_fluss", eye, 1.8f, b, -0.08f, hour: 10);
+                // quer zum Fluss auf Augenhöhe: Böschung und Wasserspiegel unter der Aue
+                await Shot($"land_{tag}_fluss_quer", a + side * (riv.Width[k] * 0.5f + 9f), 1.7f, a - side * 30f, -0.06f, hour: 10);
             }
             // See: größter See, Blick vom Ufer über das Wasser
             var lake = L.Lakes.OrderByDescending(l => l.AreaM2).FirstOrDefault();
