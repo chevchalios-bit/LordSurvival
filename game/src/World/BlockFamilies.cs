@@ -815,6 +815,15 @@ public static class BlockFamilies
             Add($"tfr_{K(t)}", $"Traufe mit Rinne {Fr(t)}", Bx(0, 1 - t, 0.15f, 1, 1, 1), Bx(0, 1 - t - 0.12f, 0, 1, 1 - t - 0.1f, 0.15f), Bx(0, 1 - t - 0.12f, 0, 1, 1 - t + 0.02f, 0.02f), Bx(0, 1 - t - 0.12f, 0.13f, 1, 1 - t, 0.15f));
             Add($"og_{K(t)}", $"Ortgangbrett {Fr(t)}", Ramp(0, 1)?.Clip(new Vector3(0, -1, 1), t * 1.4142f)?.Clip(1, 0, 0, 0.05f));
         }
+        // Glatte Untersicht am 45°-Dach (Bau/Welt + Bild-QS, Schaubild Haus): Die Dachplatte dp_0_8_t endet an den Zellecken, darunter bliebe
+        // eine Stufe. Der Zwickel füllt in der Zelle neben der Platte genau das fehlende Dreieck, der Überstand ist eine halbe Zelle tief mit Stirnbrett.
+        foreach (var t in new[] { 0.125f, 0.25f })
+        {
+            float d = t * 1.4142f;   // senkrechte Tiefe der 45°-Platte
+            AddWidths($"dpz_{K(t)}", $"Dachplatten-Zwickel 45° {Fr(t)}", 3, BlockPoly.Cell().Clip(new Vector3(0, -1, 1), -(1 - d)));
+            AddWidths($"dpu_{K(t)}", $"Dachüberstand 45° {Fr(t)}, halbe Tiefe, mit Stirnbrett", 3,
+                Ramp(0, 1)?.Clip(new Vector3(0, -1, 1), d)?.Clip(0, 0, -1, -0.5f), Bx(0, 0.5f - d - 0.06f, 0.47f, 1, 0.5f, 0.5f));
+        }
         Add("rinne", "Dachrinne", Bx(0, 0.88f, 0, 1, 0.9f, 0.15f), Bx(0, 0.88f, 0, 1, 1, 0.02f), Bx(0, 0.88f, 0.13f, 1, 1, 0.15f));
         Add("fallrohr", "Fallrohr", Cyl(0.5f, 0.06f, 0.05f, 0, 1));
         Cat("Dach", "Gauben");
@@ -900,6 +909,7 @@ public static class BlockFamilies
         Add("ks_1", "Kantenschutz", Bx(0, 0, 0, 0.04f, 1, 0.12f), Bx(0.04f, 0, 0, 0.12f, 1, 0.04f));
         Add("lisene", "Lisene", Bx(0.35f, 0, 0.85f, 0.65f, 1, 1));
         Add("sockel_a", "Außensockel", Bx(0, 0, 0.8f, 1, 0.35f, 1), BlockPoly.Cell().Clip(0, -1, 0, -0.35f).Clip(0, 1, 0, 0.45f).Clip(0, 0, -1, -0.8f).Clip(new Vector3(0, 1, -1), 0.35f - 0.8f));
+        Add("sockel_e", "Außensockel, Außenecke", Bx(0.8f, 0, 0.8f, 1, 0.35f, 1), BlockPoly.Cell().Clip(0, -1, 0, -0.35f).Clip(0, 1, 0, 0.45f).Clip(0, 0, -1, -0.8f).Clip(-1, 0, 0, -0.8f).Clip(new Vector3(0, 1, -1), 0.35f - 0.8f).Clip(new Vector3(-1, 1, 0), 0.35f - 0.8f));
     }
 
     // ---- Fenster- und Türrahmen in Wänden, Rahmenteile für große Öffnungen, Luken
