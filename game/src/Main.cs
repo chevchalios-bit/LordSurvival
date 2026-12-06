@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.28.0-cp";
+    public const string Version = "M2-0.29.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -56,6 +56,8 @@ public partial class Main : Node3D
     private float _tLook;
     private string _prompt;
     private int _kills;
+    private BloodMoonState _bm = new();   // Blutmond (Kapitel 10)
+    private float _tBlood; private double _bloodMsg;
     private Vector2 _spawn;
     private string _place = "";
     private readonly HashSet<int> _discovered = new();
@@ -155,6 +157,16 @@ public partial class Main : Node3D
         }
         Input.ActionRelease("vor");
         await SmokeM2();
+        // Blutmond: zur nächsten Nacht springen, Wellen erscheinen, Speichern mitten in der Nacht
+        {
+            UpdateBloodMoon(_player.GlobalPosition);
+            double target = BloodMoon.NightOf(_bm.NextDay).start + 2;
+            if (target > _clock.GameMinutes) _clock.Skip(target - _clock.GameMinutes);
+            for (int f = 0; f < 150; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+            int bz = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0);
+            _smokeBlood = (_bm.ActiveDay, bz);
+            GD.Print($"RAUCHTEST M5 Blutmond: Tag {_bm.ActiveDay + 1} {_clock.Format()}, Gruppenstufe {_bm.GroupLevel}, Budget {_bm.Budget}, Welle {_bm.Wave}, erzeugt {_bm.Spawned}, aktiv {bz} (höchstens {BloodMoon.MaxAlive(_bm.GroupLevel)}), Himmel rot {_env.BloodTint:0.00}");
+        }
         GD.Print($"RAUCHTEST: {_sim.Active} Zombies, nah {_sim.CountNear}, Horden {_hordes.Hordes.Count}, Chunks {_terrain.LoadedChunks}, Spieler {_player.GlobalPosition}, Gesundheit {_player.Surv.Health:0}, Sim {_simMs:0.000} ms");
         var file = _saves.Write(Snapshot(), true);
         GD.Print("RAUCHTEST: gespeichert " + file);
@@ -167,6 +179,7 @@ public partial class Main : Node3D
         GD.Print($"RAUCHTEST M4 nach Laden: Stationen {_stations.Count(x => !x.Removed)} (vorher {_smokeStations}), Objekte {_stationIt.Count}, Bauteile {_build.Alive} (vorher {_smokeBuilds})");
         GD.Print($"RAUCHTEST M2 nach Laden: Zustände {_iw.All.Count(i => i.State != 0)} (vorher {_smokeStates}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
         GD.Print($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done}), Fortschritt {_quests.Progress:0} s");
+        GD.Print($"RAUCHTEST M5 Blutmond nach Laden: Nacht {_bm.ActiveDay} (vorher {_smokeBlood.day}), Blutmondgegner {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0)} (vorher {_smokeBlood.n}), kein Neustart {_bm.Wave >= 1 && _bm.ActiveDay == _smokeBlood.day}");
         GD.Print("RAUCHTEST: Ende");
         GetTree().Quit(0);
     }
@@ -174,6 +187,7 @@ public partial class Main : Node3D
     private int _smokeStates, _smokeDead, _smokeEdits, _smokeBz;
     private int _smokeStations;
     private int _smokeBuilds;
+    private (int day, int n) _smokeBlood;
 
     /// <summary>Ansichtsbilder für Lord (Kapitel 13a, Bericht): feste Blickpunkte rendern und als PNG ablegen, dann beenden.</summary>
     private async void RunBilder()
@@ -874,7 +888,7 @@ public partial class Main : Node3D
         _w = w;
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
-        _containers.Clear(); _looted.Clear(); _discovered.Clear(); _kills = 0;
+        _containers.Clear(); _looted.Clear(); _discovered.Clear(); _kills = 0; _bm = new BloodMoonState();
         _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _hand = new StationState { Kind = StationKind.Hand }; _stations = new(); _stationIt.Clear(); _known = new(); _craftedTools = 0; _bed = -1;
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
@@ -912,7 +926,8 @@ public partial class Main : Node3D
         _houseDoor = new Interactable[_w.Houses.Count];
         foreach (var it in _iw.All) if (it.Kind == IKind.Door && it.Bunker < 0 && it.Tag >= 0 && it.Tag < _houseDoor.Length) _houseDoor[it.Tag] = it;
         _sim.DoorPassable = h => _houseDoor[h] == null || _houseDoor[h].State != 0;
-        _sim.OnDied += _ => _kills++;
+        _sim.OnDied += i => { _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; };
+        _sim.IsBuildBox = box => _build != null && _build.RecOfBox(box) >= 0;
         _pop = new Population(_w, _sim) { Density = density };
         _zr = new ZombieRenderer();
         _zr.Init(_sim, ZombieModel.Build(), ZombieModel.Build(true));
@@ -1140,6 +1155,17 @@ public partial class Main : Node3D
             }
             else if (dd < 40f && _now > _doorMsg) { _doorMsg = _now + 6; _hud.Message($"Etwas hämmert gegen die Tür ({fr * 100:0} %).", _now, 3); }
         }
+        // Zombies schlagen auf eigene Bauten ein (Kapitel 04/10)
+        foreach (var (box, zi, dmg) in _sim.BuildHits)
+        {
+            int rec = _build.RecOfBox(box);
+            if (rec < 0) continue;
+            var res = _build.St.Damage(_build.PieceOfRec(rec), dmg);
+            if (_now > _bloodMsg && new Vector2(_sim.X[zi] - p.X, _sim.Z[zi] - p.Z).Length() < 50f)
+            { _bloodMsg = _now + 8; _hud.Message(res.Destroyed ? "Ein Bauteil bricht unter den Schlägen!" : "Sie schlagen auf deine Bauten ein.", _now, 3); }
+        }
+        _tBlood -= dt;
+        if (_tBlood <= 0) { _tBlood = 0.5f; UpdateBloodMoon(p); }
         foreach (var a in _sim.Attacks)
         {
             if (_player.Surv.Dead) break;
@@ -1238,7 +1264,8 @@ public partial class Main : Node3D
             float deg = (yaw * 180f / MathF.PI % 360 + 360) % 360;
             string compass = $"{Compass.Abbr(yaw)}  {deg:000}°";
             string weather = EnvController.WeatherName(_env.Weather) + (_env.Wetness > 0.3f ? ", nasser Boden" : "");
-            _hud.UpdateHud(_now, 0.1f, _player, $"{_clock.Format()} · {weather}", _place, compass, _env.WarningText, prompt, _searchId >= 0 ? _searchT / SearchTime : 0);
+            string bmTxt = _bm.ActiveDay >= 0 ? $" · BLUTMOND Welle {_bm.Wave}, {_bm.Killed}/{_bm.Budget}" : BloodMoon.Phase(_bm, _clock.GameMinutes) == BloodMoonPhase.Warning ? " · Blutmond heute Nacht" : "";
+            _hud.UpdateHud(_now, 0.1f, _player, $"{_clock.Format()} · {weather}{bmTxt}", _place, compass, _env.WarningText, prompt, _searchId >= 0 ? _searchT / SearchTime : 0);
         }
         _tPerf -= dt;
         if (_tPerf <= 0) { _tPerf = 0.25f; UpdatePerf(); }
@@ -1334,7 +1361,7 @@ public partial class Main : Node3D
 
     // ------------------------------------------------------------------ Tod
 
-    private sealed class Backpack { public StaticBody3D Body; public Dictionary<string, int> Items; }
+    private sealed class Backpack { public StaticBody3D Body; public Dictionary<string, int> Items; public Dictionary<string, List<float[]>> Durables; }
     private readonly List<Backpack> _backpacks = new();
 
     private void Die()
@@ -1351,29 +1378,76 @@ public partial class Main : Node3D
         // Rucksack mit Inventar an der Todesstelle (Kapitel 02 "Tod"); frühere Rucksäcke bleiben bestehen
         if (_player.Inv.Items.Count > 0)
         {
-            PlaceBackpack(_player.GlobalPosition, new Dictionary<string, int>(_player.Inv.Items));
+            PlaceBackpack(_player.GlobalPosition, new Dictionary<string, int>(_player.Inv.Items), _player.Inv.ExportDurables());
             _player.Inv.Items.Clear(); _player.Inv.Inst.Clear();
         }
     }
 
-    private void PlaceBackpack(Vector3 pos, Dictionary<string, int> items)
+    private void PlaceBackpack(Vector3 pos, Dictionary<string, int> items, Dictionary<string, List<float[]>> dur = null)
     {
         var body = new StaticBody3D { Position = pos + new Vector3(0, 0.25f, 0) };
         body.SetMeta("backpack", _backpacks.Count);
         body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.6f, 0.5f, 0.4f) } });
         body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.6f, 0.5f, 0.4f), Material = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.18f, 0.08f), EmissionEnabled = true, Emission = new Color(0.25f, 0.05f, 0f) } } });
         _worldRoot.AddChild(body);
-        _backpacks.Add(new Backpack { Body = body, Items = items });
+        _backpacks.Add(new Backpack { Body = body, Items = items, Durables = dur });
     }
 
     private void TakeBackpack(Node body)
     {
         var bp = _backpacks.Find(b => b.Body == body);
         if (bp == null) return;
-        foreach (var (k, v) in bp.Items) _player.Inv.Add(k, v);
+        _player.Inv.AddAll(bp.Items.Where(kv => Inventory.Defs.ContainsKey(kv.Key)).ToDictionary(kv => kv.Key, kv => kv.Value), bp.Durables);
         _hud.Message($"Rucksack aufgenommen. Last jetzt {_player.Inv.Mass:0.0} kg.", _now, 4);
         _backpacks.Remove(bp);
         bp.Body.QueueFree();
+    }
+
+    /// <summary>Blutmond (Kapitel 10): eigener Zeitplan, Warnung, Wellen um den Spieler, Ersatzspawns, Ende im Morgengrauen.</summary>
+    private void UpdateBloodMoon(Vector3 p)
+    {
+        int alive = 0;
+        for (int i = 0; i < ZombieSim.Capacity; i++)
+        {
+            if (_sim.State[i] == ZState.Free || _sim.BloodMark[i] == 0) continue;
+            if (_bm.ActiveDay >= 0 && new Vector2(_sim.X[i] - p.X, _sim.Z[i] - p.Z).Length() > BloodMoon.ReplaceDistance) { _sim.Remove(i); BloodMoon.Replace(_bm); continue; }
+            alive++;
+        }
+        int day = BloodMoon.DayOf(_clock.GameMinutes);
+        var ev = BloodMoon.Tick(_bm, _w.SeedHash, _clock.GameMinutes, alive, day, _kills, _quests.Done.Count, out int spawn);
+        switch (ev)
+        {
+            case BloodMoon.Event.Warn: _hud.Message("Der Mond geht heute blutrot auf. Ab 22 Uhr kommen sie von allen Seiten. Verschanze dich!", _now, 10); break;
+            case BloodMoon.Event.Start: _hud.Message($"Blutmond! Welle 1 · Gruppenstufe {_bm.GroupLevel}. Halte bis 4 Uhr durch.", _now, 8); _player.Noise(200f, 3f); break;
+            case BloodMoon.Event.End:
+                for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0) { _sim.BloodMark[i] = 0; _sim.State[i] = ZState.Idle; _sim.HomeX[i] = _sim.X[i]; _sim.HomeZ[i] = _sim.Z[i]; }
+                _hud.Message($"Der Morgen graut. Der Blutmond ist vorbei: {_bm.Killed} erledigt. Nächster in etwa {BloodMoon.Interval} Tagen.", _now, 8);
+                break;
+        }
+        int wave = _bm.Wave;
+        if (spawn > 0) SpawnBlood(p, spawn);
+        if (_bm.ActiveDay >= 0 && _bm.Wave != wave) _hud.Message($"Blutmond: Welle {_bm.Wave}.", _now, 4);
+        _env.BloodTint = Mathf.MoveToward(_env.BloodTint, BloodMoon.Phase(_bm, _clock.GameMinutes) switch { BloodMoonPhase.Night => 1f, BloodMoonPhase.Warning => 0.35f, _ => 0f }, 0.02f);
+    }
+
+    private void SpawnBlood(Vector3 p, int n)
+    {
+        float tough = BloodMoon.Toughness(_bm.GroupLevel);
+        for (int k = 0; k < n; k++)
+        {
+            float x = p.X, z = p.Z;
+            for (int t = 0; t < 12; t++)
+            {
+                float a = (float)(_rnd.NextDouble() * Math.Tau), r = 38f + (float)_rnd.NextDouble() * 22f;
+                x = p.X + MathF.Cos(a) * r; z = p.Z + MathF.Sin(a) * r;
+                if (MathF.Abs(x) < _w.Half - 20 && MathF.Abs(z) < _w.Half - 20 && !_w.Obstacles.Inside(x, z, 0.5f)) break;
+            }
+            int i = _sim.Spawn(x, z, _rnd, ZState.Chase);
+            if (i < 0) return;
+            _sim.BloodMark[i] = 1;
+            _sim.Hp[i] *= tough;
+            _sim.TX[i] = p.X; _sim.TZ[i] = p.Z; _sim.Timer[i] = 10f;
+        }
     }
 
     private void Respawn(bool atBed)
@@ -1441,7 +1515,7 @@ public partial class Main : Node3D
             Inventory = new Dictionary<string, int>(_player.Inv.Items), Durables = _player.Inv.ExportDurables(),
             LootedContainers = _looted.ToList(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
-            Kills = _kills, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
+            Kills = _kills, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
             Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(),
             RoadWear = RoadWear.Export(_w),
         };
@@ -1453,7 +1527,7 @@ public partial class Main : Node3D
             d.Zombies.Add(new ZombieRec
             {
                 X = _sim.X[i], Z = _sim.Z[i], H = _sim.Heading[i], Hp = _sim.Hp[i], Sp = _sim.Speed[i], S = _sim.RouteS[i], Lat = _sim.Lat[i],
-                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Ho = _sim.House[i] + 1, Fl = _sim.Storey[i], Sl = _sim.Sleep[i],
+                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Bm = _sim.BloodMark[i], Ho = _sim.House[i] + 1, Fl = _sim.Storey[i], Sl = _sim.Sleep[i],
             });
         }
         foreach (var h in _hordes.Hordes.Values)
@@ -1467,7 +1541,7 @@ public partial class Main : Node3D
         foreach (var bp in _backpacks)
         {
             var bpos = bp.Body.GlobalPosition;
-            d.Backpacks.Add(new BackpackRec { X = bpos.X, Y = bpos.Y - 0.25f, Z = bpos.Z, Items = new Dictionary<string, int>(bp.Items) });
+            d.Backpacks.Add(new BackpackRec { X = bpos.X, Y = bpos.Y - 0.25f, Z = bpos.Z, Items = new Dictionary<string, int>(bp.Items), Durables = bp.Durables });
         }
         d.WeatherTarget = _env.Target.ToString(); d.WarningText = _env.WarningText;
         foreach (var st in _structs)
@@ -1508,6 +1582,7 @@ public partial class Main : Node3D
         ApplyWorldChanges(d);
         RoadWear.Import(_w, d.RoadWear);
         _kills = d.Kills;
+        _bm = d.BloodMoon ?? new BloodMoonState();
         _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial;
         _challengesDone = new HashSet<string>(d.ChallengesDone ?? new());
         if (d.Discovered != null) foreach (int x in d.Discovered) _discovered.Add(x);
@@ -1547,13 +1622,14 @@ public partial class Main : Node3D
             _sim.HomeX[i] = z.HX; _sim.HomeZ[i] = z.HZ; _sim.Scale[i] = z.Sc; _sim.Tint[i] = (byte)z.Tint;
             if (z.B > 0 && z.B - 1 < _w.Bunkers.Count) _sim.PlaceInBunker(i, _w.Bunkers[z.B - 1]);
             _sim.QuestMark[i] = (byte)z.Q;
+            _sim.BloodMark[i] = (byte)z.Bm;
             if (z.Ho > 0 && z.Ho <= _w.Houses.Count && z.B == 0) { _sim.House[i] = (short)(z.Ho - 1); var hz = _w.Houses[z.Ho - 1]; _sim.Storey[i] = (byte)(hz.Stair != null && z.Fl == 1 ? 1 : 0); _sim.Y[i] = hz.GroundY + _sim.Storey[i] * Building.StoreyH; _sim.Sleep[i] = (byte)z.Sl; }
             if (z.Hid >= 0 && _hordes.Hordes.TryGetValue(z.Hid, out var h)) h.Alive++;
         }
         _pop.Tiles.Clear();
         foreach (var t in d.Tiles)
             _pop.Tiles[t.Key] = new Population.TileState { Spawned = true, Target = t.Target, Alive = t.Alive, Killed = t.Killed, Repopulated = t.Repop, LastActivityHours = t.Last };
-        foreach (var bp in d.Backpacks) PlaceBackpack(new Vector3(bp.X, bp.Y, bp.Z), new Dictionary<string, int>(bp.Items));
+        foreach (var bp in d.Backpacks) PlaceBackpack(new Vector3(bp.X, bp.Y, bp.Z), new Dictionary<string, int>(bp.Items), bp.Durables);
         if (Enum.TryParse<WeatherKind>(d.WeatherTarget, out var wt)) _env.Target = wt;
         _env.WarningText = d.WarningText;
         if (d.Generator != WorldConfig.GeneratorVersion)

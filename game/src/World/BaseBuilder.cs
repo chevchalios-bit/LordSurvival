@@ -74,6 +74,8 @@ public sealed class BaseBuilder
     public bool Occupied((int, int, int) c) => _cell.ContainsKey(c);
     public int RecOfPiece(int pieceId) => _rec.TryGetValue(pieceId, out int r) ? r : -1;
     public int PieceOfRec(int rec) => _piece.TryGetValue(rec, out int p) ? p : -1;
+    private readonly Dictionary<int, int> _boxRec = new();    // Hindernis → Rec
+    public int RecOfBox(int box) => _boxRec.TryGetValue(box, out int r) && Recs[r].Alive ? r : -1;
     public int Alive => Recs.Count(r => r.Alive);
 
     /// <summary>Spannweite je lebendem Teil (0 = steht auf dem Boden), int.MaxValue = ohne Halt.</summary>
@@ -180,7 +182,10 @@ public sealed class BaseBuilder
         _piece[idx] = pid; _rec[pid] = idx;
         _cell[(r.X, r.Y, r.Z)] = idx;
         if (r.Shape != BShape.Platte || true)
+        {
             _box[idx] = _w.Obstacles.Add(new Rect2(new Vector2(c.X - s.X / 2, c.Z - s.Z / 2), new Vector2(s.X, s.Z)), c.Y - s.Y / 2, c.Y + s.Y / 2);
+            _boxRec[_box[idx]] = idx;
+        }
         return idx;
     }
 

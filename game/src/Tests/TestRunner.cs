@@ -71,6 +71,8 @@ public static class TestRunner
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
+        Run(BloodMoonTest);
+        Run(SiegeTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -505,6 +507,130 @@ public static class TestRunner
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
     }
 
+    private static void BloodMoonTest()
+    {
+        // Kapitel 10 Blutmond, Probe: Intervall und Zufallsfenster, Warnung, Beginn/Ende, Gruppenstufe, Wellenbudget,
+        // gleichzeitige Gegner, Ersatzspawns, kein Doppelstart nach Tod/Laden/Neustart, Speichern mitten in der Nacht
+        var problems = new List<string>();
+        ulong seed = 0xC0FFEE;
+        // Zeitplan über 10.000 Nächte
+        var gaps = new Dictionary<int, int>();
+        int d = BloodMoon.First(seed);
+        bool firstOk = d >= BloodMoon.Interval - 1 - BloodMoon.Window && d <= BloodMoon.Interval - 1 + BloodMoon.Window;
+        for (int k = 0; k < 10000; k++) { int n = BloodMoon.ScheduleAfter(seed, d); gaps[n - d] = gaps.GetValueOrDefault(n - d) + 1; d = n; }
+        bool sched = firstOk && gaps.Keys.All(g => g >= BloodMoon.Interval - BloodMoon.Window && g <= BloodMoon.Interval + BloodMoon.Window) && gaps.Count == 2 * BloodMoon.Window + 1
+                     && BloodMoon.ScheduleAfter(seed, 40) == BloodMoon.ScheduleAfter(seed, 40);
+        if (!sched) problems.Add($"Zeitplan ({string.Join(",", gaps.Select(x => $"{x.Key}:{x.Value}"))}, erste {BloodMoon.First(seed)})");
+        // eine Nacht durchlaufen
+        var s = new BloodMoonState();
+        BloodMoon.Tick(s, seed, 0, 0, 0, 0, 0, out _);
+        int night = s.NextDay;
+        double t = night * 1440.0 + 17 * 60;
+        var ev = BloodMoon.Tick(s, seed, t, 0, night, 120, 4, out int sp);
+        bool before = ev == BloodMoon.Event.None && sp == 0;
+        t = night * 1440.0 + 18 * 60 + 1;
+        bool warn = BloodMoon.Tick(s, seed, t, 0, night, 120, 4, out _) == BloodMoon.Event.Warn && BloodMoon.Tick(s, seed, t + 1, 0, night, 120, 4, out _) == BloodMoon.Event.None;
+        t = night * 1440.0 + 22 * 60 + 1;
+        ev = BloodMoon.Tick(s, seed, t, 0, night, 120, 4, out sp);
+        int gl = s.GroupLevel, ws = BloodMoon.WaveSize(gl), max = BloodMoon.MaxAlive(gl);
+        bool start = ev == BloodMoon.Event.Start && gl == BloodMoon.GroupLevel(night, 120, 4) && sp == Math.Min(ws, s.Budget) && s.ActiveDay == night;
+        int alive = sp, maxAlive = alive, total = sp, waves = 1, replaced = 0;
+        string saved = null; bool reloadOk = true, deathOk = true;
+        var rnd = new Random(5);
+        for (int step = 0; step < 2000 && s.ActiveDay >= 0; step++)
+        {
+            t += 0.2;                                     // 12 Spielsekunden je Schritt
+            int killed = Math.Min(alive, rnd.Next(0, 3));
+            alive -= killed;
+            if (step == 40 && alive > 0) { alive--; BloodMoon.Replace(s); replaced++; }   // ein abgehängter Gegner
+            if (step == 60)
+            {
+                // Speichern und Laden mitten in der Nacht: gleicher Zustand, kein neuer Beginn
+                saved = System.Text.Json.JsonSerializer.Serialize(s, new System.Text.Json.JsonSerializerOptions { IncludeFields = true });
+                s = System.Text.Json.JsonSerializer.Deserialize<BloodMoonState>(saved, new System.Text.Json.JsonSerializerOptions { IncludeFields = true });
+                reloadOk = s.ActiveDay == night && s.GroupLevel == gl;
+            }
+            // Tod: die Nacht läuft weiter, ein erneuter Takt startet nichts neu
+            ev = BloodMoon.Tick(s, seed, t, alive, night, 120, 4, out sp);
+            if (ev == BloodMoon.Event.Start) deathOk = false;
+            if (ev == BloodMoon.Event.End) break;
+            alive += sp; total += sp;
+            maxAlive = Math.Max(maxAlive, alive);
+            waves = s.Wave;
+        }
+        bool budget = s.Spawned <= s.Budget && maxAlive <= max && waves >= 2 && s.Replaced == replaced;
+        if (!before || !warn) problems.Add($"Warnung (vorher {before}, Warnung {warn})");
+        if (!start) problems.Add("Beginn");
+        if (!budget) problems.Add($"Budget/Wellen (erzeugt {s.Spawned}/{s.Budget}, gleichzeitig {maxAlive}/{max}, Wellen {waves})");
+        if (!reloadOk || !deathOk) problems.Add("Laden/Tod startet neu");
+        // Ende im Morgengrauen, danach kein Doppelstart in derselben Nacht (Neustart mit alter Uhrzeit)
+        double end = BloodMoon.NightOf(night).end;
+        var e2 = BloodMoon.Tick(s, seed, end + 1, alive, night + 1, 120, 4, out _);
+        bool ended = (s.ActiveDay < 0) && s.DoneDay == night && s.NextDay > night;
+        var e3 = BloodMoon.Tick(s, seed, night * 1440.0 + 23 * 60, 0, night, 120, 4, out int sp3);
+        bool noDouble = e3 != BloodMoon.Event.Start && sp3 == 0 && s.ActiveDay < 0;
+        if (!ended) problems.Add($"Ende ({e2})");
+        if (!noDouble) problems.Add("Doppelstart");
+        // verpasste Nacht (Zeitsprung): wird gebucht, nicht nachgeholt
+        var s2 = new BloodMoonState(); BloodMoon.Tick(s2, seed, 0, 0, 0, 0, 0, out _);
+        int n2 = s2.NextDay;
+        bool skip = BloodMoon.Tick(s2, seed, BloodMoon.NightOf(n2).end + 30, 0, n2 + 1, 0, 0, out int sp4) != BloodMoon.Event.Start && sp4 == 0 && s2.DoneDay == n2;
+        if (!skip) problems.Add("verpasste Nacht");
+        Check("Blutmond: Zeitplan mit Zufallsfenster, Warnung, Beginn/Ende, Gruppenstufe, Wellen, Höchstzahl, Ersatzspawns, kein Doppelstart, Laden mitten in der Nacht", problems.Count == 0,
+            problems.Count == 0 ? $"Abstände {string.Join("/", gaps.Keys.OrderBy(x => x))} Tage, Gruppenstufe {gl}, Budget {s.Budget}, gleichzeitig ≤ {max}, {waves} Wellen" : string.Join("; ", problems));
+    }
+
+    private static void SiegeTest()
+    {
+        // Kapitel 04/10: Zombies schlagen eigene Bauten ein, die zwischen ihnen und dem Spieler stehen
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var hd = new HordeDirector(w, w.SeedHash, 8);
+        var sim = new ZombieSim(w, hd);
+        var bb = new BaseBuilder(w, 996);
+        sim.IsBuildBox = b => bb.RecOfBox(b) >= 0;
+        // freier, ebener Platz
+        Vector2 at = default; bool found = false;
+        for (int k = 0; k < 4000 && !found; k++)
+        {
+            float x = -1200 + (k % 60) * 40f, z = -1200 + (k / 60) * 40f;
+            if (w.Obstacles.Find(x, z, 14f) >= 0 || w.SettlementAt(x, z, 30f) != null || w.Slope(x, z) > 0.08f || w.RoadMask(x, z) > 0.01f) continue;
+            at = new Vector2(x, z); found = true;
+        }
+        var inv = new Inventory(); inv.Add("bau_holz_block", 64);
+        int px = (int)MathF.Floor(at.X), pz = (int)MathF.Floor(at.Y);
+        for (int dx = -2; dx <= 2; dx++)
+            for (int dz = -2; dz <= 2; dz++)
+            {
+                if (Math.Abs(dx) != 2 && Math.Abs(dz) != 2) continue;
+                float cx = px + dx + 0.5f, cz = pz + dz + 0.5f;
+                var c = BaseBuilder.CellOf(new Vector3(cx, w.Height(cx, cz) + 0.3f, cz));
+                bb.TryPlace(c, BShape.Block, BMat.Holz, 0, true, inv);
+            }
+        int ring = bb.Alive;
+        var p = new Vector3(px + 0.5f, w.Height(px + 0.5f, pz + 0.5f), pz + 0.5f);
+        var rnd = new Random(3);
+        int zi = sim.Spawn(p.X + 12f, p.Z + 0.3f, rnd, ZState.Chase);
+        sim.BloodMark[zi] = 1;
+        var sense = new ZombieSim.PlayerSense { Pos = p, Valid = true, NoiseRadius = 40f, SightRadius = 40f, Bunker = -1, House = -1 };
+        int hits = 0; float dealt = 0; bool inside = false;
+        for (int step = 0; step < 1200; step++)
+        {
+            sim.Update(0.05f, sense, rnd);
+            foreach (var (box, z, dmg) in sim.BuildHits)
+            {
+                int rec = bb.RecOfBox(box);
+                if (rec < 0) continue;
+                hits++; dealt += dmg;
+                bb.St.Damage(bb.PieceOfRec(rec), dmg);
+            }
+            bb.Settle();
+            if (new Vector2(sim.X[zi] - p.X, sim.Z[zi] - p.Z).Length() < 1.6f) inside = true;
+        }
+        bool ok = found && ring == 16 && hits > 5 && bb.Alive < ring;
+        Check("Belagerung: Zombies schlagen eigene Bauten im Weg ein (Blutmond)", ok,
+            ok ? $"{hits} Schläge, {dealt:0} Schaden, Ring {ring} → {bb.Alive}, durchgebrochen {inside}" : $"Platz {found}, Ring {ring}, Schläge {hits}, Ring jetzt {bb.Alive}");
+    }
+
     private static void DurabilityTest()
     {
         // Gegenstände (Kapitel 06/08): Qualität, Zustand, Verschleiß, Bruch, Wartung, Speichern
@@ -526,9 +652,15 @@ public static class TestRunner
         bool quality = Craft.QualityOf(StationKind.Schmiede) > Craft.QualityOf(StationKind.Hand);
         var (mid, mn) = Craft.MaintainCost("spitzhacke");
         bool maint = mid == "schrott" && mn > 0;
-        bool ok = sync && best && broke && worn && takeWorst && save && quality && maint;
-        Check("Gegenstände: Qualität, Zustand, Verschleiß, Bruch, Wartung, Speichern", ok,
-            ok ? $"Rohr Q4 hält {uses + 1} Schläge, abgenutzt ×0,75" : $"sync {sync} best {best} broke {broke} ({uses}) worn {worn} take {takeWorst} save {save}");
+        // Tod → Rucksack → Aufnehmen: dieselben Stücke (QS-A12)
+        var dead = new Inventory(); dead.Add("machete", 1, 5); dead.Add("schaufel", 2, 1); dead.Best("schaufel").Cond = 0.4f; dead.Add("holz", 3);
+        var bag = new Dictionary<string, int>(dead.Items); var bagDur = dead.ExportDurables();
+        var alive = new Inventory(); alive.Add("schaufel", 1, 4);
+        alive.AddAll(bag, bagDur);
+        bool corpse = alive.Count("schaufel") == 3 && alive.Inst["schaufel"].Count == 3 && alive.Best("machete").Q == 5 && alive.Inst["schaufel"].Any(x => x.Q == 1 && MathF.Abs(x.Cond - 0.4f) < 1e-4f) && alive.Count("holz") == 3;
+        bool ok = sync && best && broke && worn && takeWorst && save && quality && maint && corpse;
+        Check("Gegenstände: Qualität, Zustand, Verschleiß, Bruch, Wartung, Speichern, Rucksack beim Tod", ok,
+            ok ? $"Rohr Q4 hält {uses + 1} Schläge, abgenutzt ×0,75" : $"sync {sync} best {best} broke {broke} ({uses}) worn {worn} take {takeWorst} save {save} Rucksack {corpse}");
     }
 
     private static void ProgressionTest()

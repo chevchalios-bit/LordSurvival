@@ -960,8 +960,12 @@ public sealed class StaticGrid
     }
 
     /// <summary>Schiebt einen Kreis (Radius r) aus allen Boxen heraus. Gibt true zurück, wenn verschoben wurde.</summary>
-    public bool PushOut(ref float x, ref float z, float r)
+    public bool PushOut(ref float x, ref float z, float r) => PushOut(ref x, ref z, r, float.NaN, out _);
+
+    /// <summary>Wie PushOut, aber nur Boxen in Körperhöhe (y = Füße; NaN = alle) und mit der zuletzt berührten Box.</summary>
+    public bool PushOut(ref float x, ref float z, float r, float y, out int hit)
     {
+        hit = -1;
         int cx = (int)MathF.Floor(x / _cell), cz = (int)MathF.Floor(z / _cell);
         bool moved = false;
         for (int gx = cx - 1; gx <= cx + 1; gx++)
@@ -972,6 +976,7 @@ public sealed class StaticGrid
                 {
                     var b = Boxes[id];
                     if (!b.On) continue;
+                    if (!float.IsNaN(y) && (y + 1.6f < b.Y0 || y > b.Y1 - 0.3f)) continue;   // darüber oder darunter
                     float px = Math.Clamp(x, b.X0, b.X1), pz = Math.Clamp(z, b.Z0, b.Z1);
                     float dx = x - px, dz = z - pz, d2 = dx * dx + dz * dz;
                     if (d2 >= r * r) continue;
@@ -986,7 +991,7 @@ public sealed class StaticGrid
                         float m = MathF.Min(MathF.Min(l0, l1), MathF.Min(l2, l3));
                         if (m == l0) x = b.X0 - r; else if (m == l1) x = b.X1 + r; else if (m == l2) z = b.Z0 - r; else z = b.Z1 + r;
                     }
-                    moved = true;
+                    moved = true; hit = id;
                 }
             }
         return moved;

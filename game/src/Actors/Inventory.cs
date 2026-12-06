@@ -145,6 +145,21 @@ public sealed class Inventory
             if (Inst.TryGetValue(id, out var l) && l.Count == list.Count)
                 for (int k = 0; k < l.Count; k++) { l[k].Q = (int)list[k][0]; l[k].Cond = list[k][1]; }
     }
+    /// <summary>Ganzen Bestand übernehmen und Einzelstücke (Qualität, Zustand) erhalten, z. B. beim Aufnehmen des Rucksacks.</summary>
+    public void AddAll(Dictionary<string, int> items, Dictionary<string, List<float[]>> dur)
+    {
+        foreach (var (id, n) in items)
+        {
+            if (dur != null && dur.TryGetValue(id, out var list) && list.Count == n && IsDurable(id))
+            {
+                Items[id] = Count(id) + n;
+                if (!Inst.TryGetValue(id, out var l)) Inst[id] = l = new();
+                foreach (var x in list) l.Add(new Durable { Q = (int)x[0], Cond = x[1] });
+            }
+            else Add(id, n);
+        }
+    }
+
     public Dictionary<string, List<float[]>> ExportDurables() => Inst.ToDictionary(kv => kv.Key, kv => kv.Value.Select(x => new[] { (float)x.Q, x.Cond }).ToList());
 
     public static readonly string[] LootTables = { "haus", "scheune", "laden", "bunker_vorrat", "bunker_technik", "bunker_kranken", "bunker_lager", "keller",
