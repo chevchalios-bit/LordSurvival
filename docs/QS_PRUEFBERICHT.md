@@ -425,3 +425,12 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - 20-min-Prüfung 19:58: main unverändert b8d8b73.
 - PR #16 Klang (d07e2a2/a79c0cc): Audiodateien und Lizenzen FREI (Ober-QS), der Code liegt bei der Code-QS.
 - Verteilt: poi-v1 an Bau/Welt und Bild, PR #10 cad0373 an Bild, PR #15 G-Teil an Code.
+
+## 19:58–20:20 Ober-QS
+- Blockformen: Der SameOutlineTest der Bau/Welt-QS hat 44 Außenform-Dubletten gefunden und entfernt. Neue Zahl 2.320 gegen 2.247 im Vorbild.
+- Formenmenü F5 (ae35f8e, Katalog d942753): Bild- und Bau/Welt-QS geben es FREI. Endfreigabe gibt es nur zusammen mit PR #15, der noch ungeprüft ist.
+- PR #12 R3: Bau-Teil FREI, Sitzen ist hinter dem Schalter aus. Optik GESPERRT, weil der Feuerraum 0/0/0 ohne Schamottfugen zeigt.
+- MG42 81ab7c9 GESPERRT: Himmelsspiegel B/G 1,36, Stahl fast schwarz, Gegenlichtbild zu klein.
+- VFX-Kappen R3 754f145 GESPERRT: keine Durchsicht mehr, aber flache Scheiben ohne Relief.
+- Code-QS: 0.41 (0ff31c3) gesperrt, weil das Kapitel fehlt und kein Test für „Ausrüsten“ existiert. Code von #12 und #13 frei.
+- 20-min-Prüfung 20:19: main unverändert b8d8b73. 0.41-Bilder an Bau/Welt und Bild verteilt.
