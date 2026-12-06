@@ -202,7 +202,15 @@ void fragment() {
 		vec2 bp = vec2(dot(wpos, T), dot(wpos, B));
 		schaden_bruchflaeche(bp, clamp(bruch.y, 0.0, 1.0), col, rough, ao, met);
 		bool faser = schaden_faser.x != schaden_faser.y;
-		if (faser) col *= mix(1.0, 0.78, smoothstep(0.6, 0.9, hirn));   // Hirnholz dunkler
+		if (faser) {
+			col *= mix(1.0, 0.78, smoothstep(0.6, 0.9, hirn));   // Hirnholz dunkler
+			// Brettfugen auch im Bruch: der Bruch soll als gebrochene Bretter lesbar sein, nicht als glatte Holzfläche
+			float bb = abs(schaden_brett) > 0.0 ? abs(schaden_brett) : 0.1667;
+			float q = fract(dot(wpos, T) / bb);
+			float fuge = 1.0 - smoothstep(0.0, 0.035, min(q, 1.0 - q));
+			col *= 1.0 - 0.7 * fuge * (1.0 - hirn);
+			ao *= 1.0 - 0.5 * fuge;
+		}
 		const float e = 0.004;
 		float h0 = schaden_bruch_hoehe(bp);
 		vec2 gr = vec2(schaden_bruch_hoehe(bp + vec2(e, 0)) - h0, schaden_bruch_hoehe(bp + vec2(0, e)) - h0) / e;
