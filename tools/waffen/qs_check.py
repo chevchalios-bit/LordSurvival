@@ -56,6 +56,17 @@ def masse(j):
             lo = np.minimum(lo, np.array(a['min']) + w); hi = np.maximum(hi, np.array(a['max']) + w)
     return hi - lo
 
+def _dreimass():
+    """Drei-Maß-Tabelle je Baugruppe (docs/MASSSTAB.md 3.5), aus Konfig "drei_mass": {variante, baugruppen: [{name, mass, soll, ist, hinweis}]}"""
+    d = K.get('drei_mass')
+    if not d: return 'Drei-Maß-Tabelle: fehlt noch'
+    z = [f"Variante: {d.get('variante', '–')}", '', '| Baugruppe | Maß | Soll (m) | Ist (m) | Abw. | Hinweis |', '|---|---|---|---|---|---|']
+    for b in d.get('baugruppen', []):
+        so, ist = b.get('soll'), b.get('ist')
+        ab = f"{(ist / so - 1) * 100:+.1f} %" if so and ist else '–'
+        z.append(f"| {b['name']} | {b.get('mass', '')} | {so if so else '–'} | {ist if ist else '–'} | {ab} | {b.get('hinweis', '')} |")
+    return '\n'.join(z)
+
 _m = masse(j)
 def zeile(ok, text, grund=''):
     return f"- [{'x' if ok else '–'}] {text}" + (f" — {grund}" if grund else '')
@@ -110,6 +121,7 @@ Abgleich mit Lords fertiger Mod (zz_UL_LordWaffen): {REF.get('abgleich', abgleic
 {chr(10).join(S)}
 
 Maßstab (Maßstab-Wächter, docs/MASSSTAB.md): L×H×B = {_m[2]:.3f} × {_m[1]:.3f} × {_m[0]:.3f} m (Standardausstattung, 1:1; Echtmaß-Faktor {K.get('skala', 1.0)})
+{_dreimass()}
 
 Anbauteile im Modell ({len(anbau_glb)}): {', '.join(anbau_glb) if anbau_glb else 'keine'}
 """

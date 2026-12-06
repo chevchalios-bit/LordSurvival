@@ -346,5 +346,131 @@
    true,
    "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
   ]
+ },
+ "ar181": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahlregel TA 6.12.; Seite B/G ≈1,06, Anschlag ≈1,09. Kein Chrom."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Schalldämpfer einzeln montiert; feste Kimme ist Teil des Gehäuses."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Kimme um 5 mm angehoben (0,1291, Kimmenschultern statt Kerbengrund): die Kornstiftspitze steht bündig mit den Kimmenschultern, der Ringschutz liegt darüber."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
+ },
+ "m4blockii": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahlregel TA 6.12. Gemessen: Seite 50/52/56 B/G 1,07; Anschlag 54/56/59 B/G 1,07. Kein Chrom; Schaft, Griff, Magazin Kunststoff (sandfarben)."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Anbauteile einzeln montiert (Klappkimme, EOTech, Schalldämpfer, Vordergriff, Lampe)."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Kornstift nach A2-Maß selbst ergänzt (Mod-Korn war eine Fläche ohne Dicke). Im Anschlag sitzt die Kornspitze mittig im Diopterloch; Nahbilder kornstift_seite_nah/_schraeg_nah/_gegenlicht_nah zeigen den Stift zwischen den Ohren."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
+ },
+ "mp9": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahlregel TA 6.12.; Gehäuse überwiegend schwarzer Kunststoff, daher dunkler (Seite 30/31/34, B/G 1,09). Kein Chrom."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "32 Anbauteile einzeln montiert."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Korn bündig mittig im Kimmenausschnitt."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
  }
 }

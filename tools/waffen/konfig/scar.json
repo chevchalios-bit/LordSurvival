@@ -345,5 +345,31 @@
  },
  "fremdmarken": "FN SCAR, EOTech (Namen)",
  "skala": 1.0,
- "hinweis_skala": "Variante FN SCAR-H (Mk17) 16 Zoll, Faktor 1,0 (Ober-QS und Maßstab-Wächter 6.12. 21:57). Maße je Baugruppe: Lauf (Mündung bis Patronenlager) ca. 0,41 m, Soll 0,406 m (+1 %); Gehäuse mit 20er-Magazin passt; Schaft = „kurzer Schaft (Mod)“, dadurch Gesamtlänge eingeschoben 0,822 m statt ca. 0,89 m. P2: Standardschaft in Echtlänge nachliefern."
+ "hinweis_skala": "Variante FN SCAR-H (Mk17) 16 Zoll, Faktor 1,0 (Ober-QS und Maßstab-Wächter 6.12. 21:57). Maße je Baugruppe: Lauf (Mündung bis Patronenlager) ca. 0,41 m, Soll 0,406 m (+1 %); Gehäuse mit 20er-Magazin passt; Schaft = „kurzer Schaft (Mod)“, dadurch Gesamtlänge eingeschoben 0,822 m statt ca. 0,89 m. P2: Standardschaft in Echtlänge nachliefern.",
+ "drei_mass": {
+  "variante": "FN SCAR-H (Mk17) 16″, Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Patronenlager",
+    "soll": 0.406,
+    "ist": 0.41,
+    "hinweis": "16″"
+   },
+   {
+    "name": "Gehäuse mit Magazin",
+    "mass": "Höhe mit 20er-Magazin",
+    "soll": null,
+    "ist": 0.274,
+    "hinweis": "kein gesichertes Sollmaß verfügbar"
+   },
+   {
+    "name": "Schaft",
+    "mass": "Gesamtlänge eingeschoben",
+    "soll": 0.89,
+    "ist": 0.822,
+    "hinweis": "„kurzer Schaft (Mod)“, P2 Standardschaft in Echtlänge"
+   }
+  ]
+ }
 }

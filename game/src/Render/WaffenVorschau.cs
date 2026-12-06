@@ -68,11 +68,11 @@ public partial class WaffenVorschau : Node3D
         GD.Print($"WAFFENVORSCHAU: {pfad} anbau={gewaehlt} huelle={b.Position} .. {b.End}");
 
         // Maßstabsbild (QS-Prüfliste M, Maßstab-Wächter 6.12.): --massstab legt einen Stab unter die Waffe, ab dem Schaftende nach vorn.
-        // Langwaffen: 1 m mit 20-cm-Teilung; Kurzwaffen (Länge < 0,4 m): 20 cm mit 2-cm-Teilung. Der Stab hängt nicht im Inhalt,
+        // Langwaffen: 1 m mit 20-cm-Teilung; Kurzwaffen (Länge < 0,33 m): 20 cm mit 2-cm-Teilung. Der Stab hängt nicht im Inhalt,
         // damit die Kameras (Hülle des Inhalts) genau wie bei „seite“ stehen.
         if (a.ContainsKey("massstab"))
         {
-            bool kurz = b.Size.Z < 0.4f;
+            bool kurz = b.Size.Z < 0.33f;
             float laenge = kurz ? 0.2f : 1f, teil = kurz ? 0.02f : 0.2f, dick = kurz ? 0.004f : 0.012f;
             var stab = new Node3D { Name = "Massstab" };
             var hell = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.85f, 0.82f), Roughness = 0.9f };

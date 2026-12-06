@@ -178,5 +178,31 @@
  },
  "fremdmarken": "Armalite AR-18/AR-180 (Name)",
  "skala": 1.0,
- "hinweis_skala": "Kurzlauf, Vorbild AR-18S (Kurzversion, ca. 260 mm); Modell ca. 232 mm -> 1,0, vom Waffen-Designer 6.12. bestaetigt"
+ "hinweis_skala": "Kurzlauf, Vorbild AR-18S (Kurzversion, ca. 260 mm); Modell ca. 232 mm -> 1,0, vom Waffen-Designer 6.12. bestaetigt",
+ "drei_mass": {
+  "variante": "ArmaLite AR-18S (Kurzlauf 10,25″), Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Patronenlager",
+    "soll": 0.26,
+    "ist": 0.25,
+    "hinweis": "10,25″"
+   },
+   {
+    "name": "Gehäuse mit Magazin",
+    "mass": "Höhe mit Magazin",
+    "soll": null,
+    "ist": 0.295,
+    "hinweis": "Sci-Fi-Gehäuse des Mod-Modells, kein Vorbildmaß"
+   },
+   {
+    "name": "Schaft",
+    "mass": "Gesamtlänge",
+    "soll": null,
+    "ist": 0.67,
+    "hinweis": "„Designschaft (Mod)“, fester Schaft statt AR-18-Klappschaft, nicht skaliert"
+   }
+  ]
+ }
 }

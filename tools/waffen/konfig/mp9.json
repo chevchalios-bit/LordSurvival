@@ -867,5 +867,17 @@
  },
  "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
  "skala": 1.0,
- "hinweis_skala": "Bezug Lauf 130 mm: Muendung bis Magazinschacht im Modell ca. 130-135 mm, passt -> nicht skaliert"
+ "hinweis_skala": "Bezug Lauf 130 mm: Muendung bis Magazinschacht im Modell ca. 130-135 mm, passt -> nicht skaliert",
+ "drei_mass": {
+  "variante": "B&T MP9, Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Gesamt",
+    "mass": "Länge Schaft wie im Mod",
+    "soll": null,
+    "ist": 0.401,
+    "hinweis": "Original eingeklappt ca. 0,30 m, ausgezogen ca. 0,52 m"
+   }
+  ]
+ }
 }

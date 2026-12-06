@@ -72,7 +72,7 @@ H = np.array([0, 1.5, 0])
 if 'hand' in nur:
     K, C = mk.get('Visier_Kimme', np.array([0, hi[1], hi[2] * 0.5])), mk.get('Visier_Korn', np.array([0, hi[1], lo[2]]))
     # Bild-QS 6.12. 19:36: Auge genau auf der Linie Kimme-Korn (kein Versatz nach oben), Pistole mit gestrecktem Arm weiter weg
-    pistole = L < 0.4
+    pistole = L < 0.33   # Kurzwaffen ohne Schaft (Revolver 0,27, Malorian 0,30); MP9/MP9N (0,40) haben einen Schaft
     d = (C - K) / np.linalg.norm(C - K); auge = K - d * (0.30 if pistole else 0.10)
     # Ruhelage wie Ich-Sicht: Waffe unten rechts, Muendung nach vorn (Kamera links oberhalb und hinter der Waffe, Blick geradeaus leicht abwaerts)
     ruhe = K + (np.array([-0.11, 0.13, 0.42]) if pistole else np.array([-0.13, 0.12, 0.22 + 0.2 * min(L, 1.2)]))
@@ -91,7 +91,7 @@ if 'hand' in nur:
     if lauf('massstab', ['--lage', 'hand', '--massstab'], [('seite', _m + np.array([_ab, 0, 0]), _m)]):
         os.replace(ABLAGE + 'seite.png', ABLAGE + 'seite_massstab.png')
     # Gegenlicht weiter weg (Helfer 22:04: Lauf ragte bei Langwaffen oben aus dem Bild), Seite bildfuellend; zwei Laeufe, je eine Ansicht uebernommen
-    lauf('pflicht_gl', ['--lage', 'hand', '--nah', f'{max(L * 0.9, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False)
+    lauf('pflicht_gl', ['--lage', 'hand', '--nah', f'{max(L * 0.6, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False)
     lauf('pflicht', ['--lage', 'hand', '--nah', f'{max(L * 0.42, 0.26):.3f}'], [('seite', None, None)], eigene=False)
 
 if nur == ['massstab']:   # nur das Massstabsbild neu (Aufruf: godot_vorschau.py <key> --nur massstab)

@@ -21,9 +21,11 @@ nv, nn = len(V), sum(1 for z in txt.splitlines() if z.startswith('vn '))
 seiten = [((0, 1, 3, 2), (-1, 0, 0)), ((4, 6, 7, 5), (1, 0, 0)), ((0, 4, 5, 1), (0, -1, 0)), ((2, 3, 7, 6), (0, 1, 0)), ((0, 2, 6, 4), (0, 0, -1)), ((1, 5, 7, 3), (0, 0, 1))]
 out = ['', '# Kornstift LordSurvival (eigenes Werk, A2-Mass)'] + [f'v {x:.6f} {y:.6f} {z:.6f}' for x, y, z in ecken]
 for i, (_, n) in enumerate(seiten): out.append(f'vn {n[0]} {n[1]} {n[2]}')
+E = np.array(ecken)
 for i, (q, n) in enumerate(seiten):
-    a, b, c, d = (nv + k + 1 for k in q); ni = nn + i + 1
-    # Unity-OBJ ist gespiegelt (Windung unklar): beide Windungen, damit der Stift von allen Seiten geschlossen ist
-    out += [f'f {a}/{uv}/{ni} {b}/{uv}/{ni} {c}/{uv}/{ni}', f'f {a}/{uv}/{ni} {c}/{uv}/{ni} {d}/{uv}/{ni}',
-            f'f {a}/{uv}/{ni} {c}/{uv}/{ni} {b}/{uv}/{ni}', f'f {a}/{uv}/{ni} {d}/{uv}/{ni} {c}/{uv}/{ni}']
+    ni = nn + i + 1
+    for tri in ((q[0], q[1], q[2]), (q[0], q[2], q[3])):
+        # eine Windung je Dreieck, so gedreht wie die Mod-Flaechen: Kreuzprodukt zeigt mit der Aussennormalen
+        if np.dot(np.cross(E[tri[1]] - E[tri[0]], E[tri[2]] - E[tri[0]]), n) < 0: tri = (tri[0], tri[2], tri[1])
+        out.append('f ' + ' '.join(f'{nv + k + 1}/{uv}/{ni}' for k in tri))
 open(f, 'a').write('\n'.join(out) + '\n'); print('Kornstift angehaengt, uv', uv)
