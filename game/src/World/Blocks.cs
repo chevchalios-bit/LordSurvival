@@ -62,8 +62,12 @@ public static class Blocks
         return back ? p.Clip(new Vector3(0, d, h), mn.Y * d + h * mx.Z) : p.Clip(new Vector3(0, d, -h), mn.Y * d - h * mn.Z);
     }
 
+    /// <summary>Kaltstart des Katalogs (statischer Konstruktor inkl. Dubletten-Abgleich) in ms.</summary>
+    public static readonly long BuildMs;
+
     static Blocks()
     {
+        var swBuild = System.Diagnostics.Stopwatch.StartNew();
         All = new List<Def>();
         void L(string key, string name, string cat, float share, params BlockPoly[] parts) => All.Add(new Def { Key = key, Name = name, Cat = cat, Group = name, Parts = parts, Legacy = true, Volume = share });
         L("block", "Block", "Würfel", 1f, B(0, 0, 0, 1, 1, 1));
@@ -124,6 +128,7 @@ public static class Blocks
         Share = All.Select(d => d.Legacy ? d.Volume : MathF.Max(0.05f, d.Volume)).ToArray();
         Keys = All.Select(d => d.Key).ToArray();
         Names = All.Select(d => d.Name).ToArray();
+        BuildMs = swBuild.ElapsedMilliseconds;
     }
     private static HashSet<string> _byKeyTmp = new();
 
@@ -169,6 +174,8 @@ public static class Blocks
     }
 
     public static int Count => All.Count;
+    /// <summary>Ungefährer Speicher der Formdaten (Punkte, Flächen, Objektköpfe) in Bytes.</summary>
+    public static long MemoryBytes() => All.Sum(d => 96L + d.Parts.Sum(p => 64L + p.P.Length * 12L + p.F.Sum(f => 32L + f.Length * 4L)));
     /// <summary>Krater nach Zerstörungsstufe möglich (keine Drähte, Stäbe, dünnen Leisten, keine Kleinteile unter 0,12 m³: Krater sind für Blockgröße bemessen).</summary>
     public static bool CraterOk(int shape) => shape >= 0 && shape < All.Count && All[shape].MinThick >= 0.1f && All[shape].Volume >= 0.12f;
     private static float Thickness(BlockPoly p)

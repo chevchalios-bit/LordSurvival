@@ -108,6 +108,25 @@ public static class BlockBreak
         return true;
     }
 
+    /// <summary>Obergrenze an Dreiecken je beschädigtem Block (Code-QS 6.12., Stand 0.41 max 7.856).</summary>
+    public const int MaxTris = 8000;
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<int, bool> _dense = new();
+
+    /// <summary>Beschädigte Form ab start: Krater, wo die Form dick genug ist; sonst – oder wenn der Krater mehr als MaxTris Dreiecke
+    /// bräuchte (die Form wird dann gemerkt) – Bruchstücke. Gibt die Zahl der Dreiecke zurück.</summary>
+    public static int Damaged(MeshBuilder b, int start, int shape, Vector3 origin, int rot, Vector3 center, int stage, int seed, Color col, Fracture.Break kind)
+    {
+        if (Blocks.CraterOk(shape) && !_dense.ContainsKey(shape))
+        {
+            Fracture.Replace(b, start, Fracture.ForShape(shape, origin, rot), center, stage, seed, col, kind);
+            int n = (b.Count - start) / 3;
+            if (n <= MaxTris) return n;
+            _dense[shape] = true;
+        }
+        Replace(b, start, shape, origin, rot, stage, seed, col);
+        return (b.Count - start) / 3;
+    }
+
     /// <summary>Ersetzt das ab start geschriebene Netz durch die beschädigte Fassung.</summary>
     public static void Replace(MeshBuilder b, int start, int shape, Vector3 origin, int rot, int stage, int seed, Color col)
     {

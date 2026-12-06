@@ -25,8 +25,9 @@ void vertex() {
 	VERTEX += (inverse(mat3(MODEL_MATRIX)) * off);
 	NORMAL = normalize(mix(NORMAL, vec3(0.0, 1.0, 0.0), 0.85));
 	vnorm = normalize((MODELVIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
-	vec3 green = mix(vec3(0.085, 0.12, 0.040), vec3(0.15, 0.16, 0.06), INSTANCE_CUSTOM.r);
-	vec3 dry = vec3(0.26, 0.22, 0.11);
+	// Halme grüner als vorher (sie lasen sich im Spiel-Licht als Stroh, Boden grün darunter): Ton aus Wiesenfotos, linear
+	vec3 green = mix(vec3(0.050, 0.100, 0.024), vec3(0.090, 0.120, 0.034), INSTANCE_CUSTOM.r);
+	vec3 dry = vec3(0.19, 0.165, 0.085);
 	tint = mix(green, dry, INSTANCE_CUSTOM.g);
 }
 

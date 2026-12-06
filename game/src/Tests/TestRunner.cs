@@ -68,6 +68,7 @@ public static class TestRunner
         Run(TreasureTest);
         Run(CraftTest);
         Run(BuildTest);
+        Run(ContainerTest);
         Run(BlockCatalogTest);
         Run(BlockFormsTest);
         Run(SeeThroughTest);
@@ -75,6 +76,7 @@ public static class TestRunner
         Run(SameOutlineTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
+        Run(TerrainInHousesTest);
         Run(DamageStageTest);
         Run(InfectionTest);
         Run(MigrationTest);
@@ -665,7 +667,7 @@ public static class TestRunner
         var inv = new Inventory();
         inv.Add("rohr", 1, 1); inv.Add("rohr", 1, 4); inv.Add("holz", 5);
         bool sync = inv.Inst["rohr"].Count == 2 && !inv.Inst.ContainsKey("holz");
-        bool best = inv.Best("rohr").Q == 4 && Craft.Damage(inv) > Craft.BaseDamage("rohr");
+        bool best = inv.Best("rohr").Q == 4 && Craft.Damage(inv, "rohr") > Craft.BaseDamage("rohr");
         int uses = 0;
         while (!inv.Wear("rohr") && uses < 10000) uses++;
         bool broke = inv.Count("rohr") == 1 && inv.Best("rohr").Q == 1 && uses > 200 * (0.7f + 0.15f * 4) - 3 && uses < 200 * (0.7f + 0.15f * 4) + 3;
@@ -1094,6 +1096,26 @@ public static class TestRunner
         Check("Zerstörungsstufen je Block: 75/50/25/10 %, Farbe und Alpha je Stufe, Wechsel gemeldet", problems.Count == 0, problems.Count == 0 ? "5 Zustände, 4 Wechsel" : string.Join("; ", problems));
     }
 
+    private static void TerrainInHousesTest()
+    {
+        // Lord-Fund 6.12. 18:08: kein Gelände über dem Fußboden in begehbaren Gebäuden; Grundwelt-Hash bleibt
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        int pts = 0, above = 0; string worst = "";
+        float maxOver = 0;
+        foreach (var b in w.Houses)
+        {
+            var fp = b.Footprint.Grow(-0.3f);
+            for (float x = fp.Position.X; x <= fp.End.X; x += 0.5f)
+                for (float z = fp.Position.Y; z <= fp.End.Y; z += 0.5f)
+                {
+                    pts++;
+                    float over = w.Height(x, z) - b.BaseY;
+                    if (over > 0.02f) { above++; if (over > maxOver) { maxOver = over; worst = $"{b.Kind} bei {b.Center.X:0}/{b.Center.Y:0}"; } }
+                }
+        }
+        Check("Kein Gelände im Gebäude", above == 0, $"{w.Houses.Count} begehbare Gebäude, {pts} Messpunkte, darüber {above}" + (above > 0 ? $", max {maxOver:0.00} m ({worst})" : ""));
+    }
+
     private static void FractureMeshTest()
     {
         // Krater (Master v18 04d, QS-Sperre 6.12. 16:56): Netz geschlossen, einheitlich nach außen, ohne Überstand über die Hülle
@@ -1104,16 +1126,17 @@ public static class TestRunner
         int kstep = int.TryParse(System.Environment.GetEnvironmentVariable("LS_KRATER_SCHRITT"), out var ks) ? Math.Max(1, ks) : 13;
         for (int sh = 0; sh < Blocks.Shapes.Length; sh += sh < Blocks.LegacyCount ? 1 : kstep) { if (!Blocks.CraterOk(sh)) continue; int s2 = sh; probes.Add((Blocks.Keys[sh], () => Fracture.ForShape(s2, new Vector3(3, 1, -2), s2 % 4), new Vector3(3.5f, 1.5f, -1.5f))); }
         probes.Add(("kasten", () => Fracture.ForBox(new Vector3(0, 1, 0), new Vector3(2.4f, 0.3f, 1.2f), new Basis(Vector3.Up, 0.4f)), new Vector3(0, 1, 0)));
-        var worst = "";
+        var worst = ""; string maxName = ""; var overCap = new HashSet<string>();
         foreach (var (name, mk, c) in probes)
             for (int stage = 1; stage <= 4; stage++)
-                for (int seed = 1; seed <= 3; seed++)
+                for (int seed = 1; seed <= 4; seed++)
                 {
                     var f = mk();
                     var b = new MeshBuilder();
-                    Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, new Color(1, 1, 1, 1));
+                    var kind = (Fracture.Break)((seed - 1) % 4);   // je Saat ein Baustoff: Holz, Ziegel, Beton, Metall
+                    Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, new Color(1, 1, 1, 1), kind);
                     meshes++;
-                    int nt = b.V.Count / 3; totalTris += nt; maxTris = Math.Max(maxTris, nt);
+                    int nt = b.V.Count / 3; totalTris += nt; if (nt > maxTris) maxName = name; maxTris = Math.Max(maxTris, nt); if (nt > 8000) overCap.Add(name);
                     var edges = new Dictionary<(int, int), int>();
                     var tv = Fracture.DebugVerts; var tt = Fracture.DebugTris;
                     double vol = 0;
@@ -1136,8 +1159,20 @@ public static class TestRunner
                     if (bad && worst == "") worst = $"{name} Stufe {stage} Saat {seed}";
                 }
         Fracture.Debug = false;
-        bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0;
-        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({probes.Count - 1} Formen (alle ersten, jede {kstep}. weitere mit Kratern; {Blocks.All.Count(d => !Blocks.CraterOk(d.Id))} dünne oder kleine Formen brechen stückweise ab, BlockBreakTest) + Kasten × 4 Stufen × 3), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
+        // Spielweg (BlockBreak.Damaged): Formen über der Obergrenze fallen auf Bruchstücke zurück, nie mehr als 8.000 Dreiecke
+        int capped = 0, gameMax = 0;
+        foreach (var key in overCap)
+        {
+            int sh = Blocks.Find(key); if (sh < 0) continue;
+            for (int stage = 1; stage <= 4; stage++)
+            {
+                var gb = new MeshBuilder(); Blocks.Mesh(gb, sh, new Vector3(3, 1, -2), sh % 4, Colors.White);
+                int nt = BlockBreak.Damaged(gb, 0, sh, new Vector3(3, 1, -2), sh % 4, new Vector3(3.5f, 1.5f, -1.5f), stage, 31 + stage, Colors.White, Fracture.Break.Ziegel);
+                gameMax = Math.Max(gameMax, nt); if (nt > BlockBreak.MaxTris) capped++;
+            }
+        }
+        bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0 && capped == 0;   // Obergrenze je beschädigtem Block (Code-QS, Stand 0.41: max 7.856)
+        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({probes.Count - 1} Formen (alle ersten, jede {kstep}. weitere mit Kratern; {Blocks.All.Count(d => !Blocks.CraterOk(d.Id))} dünne oder kleine Formen brechen stückweise ab, BlockBreakTest) + Kasten × 4 Stufen × 4 Baustoffe), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke ({maxName}), über 8.000 im Rohkrater: {overCap.Count} Formen ({string.Join(" ", overCap.Take(8))}) → im Spiel Bruchstücke, Spielweg max {gameMax} Dreiecke, über der Grenze {capped}, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
     }
 
     private static void BlockLimitTest()
@@ -1262,7 +1297,7 @@ public static class TestRunner
         string cats = string.Join(", ", Blocks.Categories.Select(c => $"{c} {perCat.GetValueOrDefault(c)}"));
         Check($"Blockvielfalt: {n} Formen (Vorbild 2.247), geschlossen, 48 Lagen, Kollision je Teil, keine Dubletten, Formbausätze, Spielstand über Schlüssel",
             problems.Count == 0 && n >= 2247,
-            (problems.Count == 0 ? "" : string.Join("; ", problems.Take(12)) + " · ") + $"{cats}; {parts} Teile, Ø {tris / (float)n:0} Dreiecke je Form, höchstens {maxTris} ({maxName}); verworfene Dubletten {Blocks.Duplicates}; Aufbau {buildMs} ms");
+            (problems.Count == 0 ? "" : string.Join("; ", problems.Take(12)) + " · ") + $"{cats}; {parts} Teile, Ø {tris / (float)n:0} Dreiecke je Form, höchstens {maxTris} ({maxName}); verworfene Dubletten {Blocks.Duplicates}; Kaltstart Katalog {Blocks.BuildMs} ms (statischer Konstruktor mit Dubletten-Abgleich), Formdaten ≈ {Blocks.MemoryBytes() / 1024} KB");
     }
 
     private static void BlockBreakTest()
@@ -1518,6 +1553,79 @@ public static class TestRunner
         }
         Check($"Blockkatalog: {nShapes} Formen × {nMats} Materialien, 4 Drehungen, Kollision nach Form, Rezepte an Stationen, Setzen, Speichern, Rückbau",
             problems.Count == 0, problems.Count == 0 ? $"{recipes} Bauteilrezepte, {colliders} Kollisionsteile geprüft" : string.Join("; ", problems.Take(6)));
+    }
+
+    // Board V9 (Master v18 Kap. 06 Beute, 08 Lagerkisten, 12a Tafel 6c): Kisten behalten ihren Inhalt, Verschieben ohne Verlust, Spielstand
+    private static void ContainerTest()
+    {
+        var p = new List<string>();
+        // Beutekiste mit Werkzeug suchen (Qualität muss erhalten bleiben)
+        BuildingFactory.ContainerInfo info = null;
+        for (int k = 0; k < 4000 && info == null; k++)
+        {
+            var c = new BuildingFactory.ContainerInfo { Id = k, Table = "werkstatt", Seed = Rng.Mix(0xC0FFEEUL, (ulong)k + 5000) };
+            if (Inventory.RollLoot(c.Seed, c.Table).Keys.Any(Inventory.IsDurable)) info = c;
+        }
+        if (info == null) { Check("Kisten: Beutekiste mit Werkzeug", false, "keine gefunden"); return; }
+        var boxes = new Containers();
+        var box = boxes.Loot(info);
+        var rolled = Inventory.RollLoot(info.Seed, info.Table);
+        if (!rolled.All(kv => box.Count(kv.Key) == kv.Value) || box.Items.Count != rolled.Count) p.Add("Inhalt ≠ Beutetabelle");
+        string tool = rolled.Keys.First(Inventory.IsDurable);
+        int q = Containers.LootQuality(info);
+        if (box.Inst[tool].Any(d => d.Q != q)) p.Add($"Fundqualität {box.Inst[tool][0].Q} statt {q}");
+        if (!ReferenceEquals(boxes.Loot(info), box)) p.Add("zweites Öffnen würfelt neu");
+        int slots = Containers.LootSlots(info);
+        if (slots < 12 || slots > 18) p.Add($"Plätze {slots}");
+
+        // Verschieben: Werkzeug mit Zustand in den Rucksack und zurück, Gesamtmenge bleibt
+        var inv = new Inventory();
+        inv.Add("holz", 20);
+        box.Inst[tool][0].Cond = 0.42f;
+        var dur = box.Inst[tool][0];
+        int total0 = box.Items.Values.Sum() + inv.Items.Values.Sum();
+        int m1 = UI.Kit.UiMove.Transfer(box, inv, tool, 1, dur);
+        if (m1 != 1 || !inv.Inst[tool].Contains(dur)) p.Add("Werkzeug kam nicht als dasselbe Stück an");
+        int m2 = UI.Kit.UiMove.Transfer(inv, box, "holz", 20, null, slots);
+        int total1 = box.Items.Values.Sum() + inv.Items.Values.Sum();
+        if (m2 <= 0 || total1 != total0) p.Add($"Menge {total0} → {total1}");
+        int taken = UI.Kit.UiMove.TransferAll(box, inv);
+        if (box.Items.Count != 0 || taken <= 0) p.Add("Alles nehmen ließ Reste");
+        UI.Kit.UiMove.Transfer(inv, box, tool, 1, dur, slots);
+
+        // volle Lagerkiste nimmt nichts mehr an
+        var st = boxes.Storage(3);
+        foreach (var id in Inventory.Defs.Keys.Where(x => !Inventory.IsDurable(x)).Take(Containers.StorageSlots)) st.Add(id, 1);
+        string extra = Inventory.Defs.Keys.First(x => !Inventory.IsDurable(x) && !st.Items.ContainsKey(x));
+        var inv2 = new Inventory(); inv2.Add(extra, 1);
+        if (st.Items.Count != Containers.StorageSlots || UI.Kit.UiMove.Transfer(inv2, st, extra, 1, null, Containers.StorageSlots) != 0 || inv2.Count(extra) != 1) p.Add("volle Lagerkiste nahm an");
+
+        // Spielstand: Export → JSON → Import, Name der Lagerkiste, Zustand des Werkzeugs, alte Stände (nur „durchsucht“) bleiben leer
+        var data = boxes.StorageData(3, new StationState { Kind = StationKind.Lagerkiste }, null, null, null);
+        data.Rename("Vorräte Keller");
+        string root = Path.Combine(Path.GetTempPath(), "ls_test_" + Guid.NewGuid().ToString("N")[..8]);
+        var ss = new SaveSystem(root, "Kisten");
+        ss.Write(new SaveData { Seed = "Kisten", Containers = boxes.Export(), LootedContainers = new() { info.Id, 77 } }, false);
+        var res = ss.LoadNewest();
+        var back = new Containers();
+        back.Import(res.Data?.Containers, res.Data?.LootedContainers);
+        var b2 = back.Loot(info);
+        bool same = b2.Items.Count == box.Items.Count && box.Items.All(kv => b2.Count(kv.Key) == kv.Value);
+        if (!same) p.Add("Beutekiste nach dem Laden anders");
+        if (!b2.Inst.TryGetValue(tool, out var tl) || !tl.Any(d => d.Q == dur.Q && MathF.Abs(d.Cond - 0.42f) < 0.001f)) p.Add("Werkzeugzustand nach dem Laden verloren");
+        if (back.StorageName(3) != "Vorräte Keller" || back.Storage(3).Items.Count != st.Items.Count) p.Add("Lagerkiste nach dem Laden anders");
+        var old = new BuildingFactory.ContainerInfo { Id = 77, Table = "laden", Seed = 12345 };
+        if (back.Loot(old).Items.Count != 0) p.Add("alte durchsuchte Kiste füllt sich neu");
+        back.RemoveStorage(3);
+        if (back.Storage(3).Items.Count != 0 || back.StorageName(3) != "Lagerkiste") p.Add("abgebaute Lagerkiste hat noch Inhalt");
+        try { Directory.Delete(root, true); } catch { }
+
+        // Bausatz: Rezept, Station, Gegenstand
+        bool kit = Craft.Kits.TryGetValue(Containers.StorageKit, out var kk) && kk == StationKind.Lagerkiste && Inventory.Defs.ContainsKey(Containers.StorageKit)
+            && Craft.All.Any(r => r.Out.id == Containers.StorageKit && r.Station == StationKind.Hand) && Craft.StationName(StationKind.Lagerkiste) == "Lagerkiste";
+        if (!kit) p.Add("Bausatz Lagerkiste fehlt");
+        Check("Kisten und Lagerkisten (V9)", p.Count == 0,
+            p.Count == 0 ? $"Beute {rolled.Values.Sum()} Teile auf {slots} Plätzen, {tool} Q{dur.Q} mit 42 % Zustand erhalten, Lagerkiste {st.Items.Count}/{Containers.StorageSlots} gespeichert und geladen" : string.Join("; ", p));
     }
 
     private static void BuildTest()

@@ -60,6 +60,7 @@ public partial class CharacterWindow : UiWindow
         {
             Selected = _ => { },
             Quick = e => { TryEquip(e, -1); return true; },
+            MenuActions = e => ItemMenu.For(host, e, n => Do(n), null, new List<InfoAction> { new("Anziehen", "Umschalt", () => TryEquip(e, -1), true), null }),
             ExternalDrop = d => { if (d.From?.Tag == "equip") Do(_ch.Unequip(d.From.Index)); },
         };
         Body.AddChild(_inv);

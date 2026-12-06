@@ -118,6 +118,7 @@ public partial class CraftWindow : Control
         {
             Selected = e => { _item = e; _sel = null; _repair = null; ShowItem(); RefreshSlots(); },
             Quick = QuickMove,
+            MenuActions = e => ItemActions(e, true),
             ExternalDrop = d => { TakeFromStation(d.From); },
         };
         body.AddChild(_inv);
@@ -562,23 +563,7 @@ public partial class CraftWindow : Control
         int q = e.Dur?.Q ?? 0;
         _info.Clear();
         _info.Head(q, def.Name, UiItems.Group(e.Id) + (q > 0 ? " · " + Inventory.QualityName(q) : ""), e.Id);
-        var acts = new List<InfoAction>();
-        if (Player.Usable.Contains(e.Id)) acts.Add(new("Benutzen", "E", () => { _host.Use(e.Id); Changed(null); ShowItem(); }, true));
-        if (Craft.Kits.ContainsKey(e.Id)) acts.Add(new("Aufstellen", "E", () => _host.Place(e.Id), true));
-        if (e.Id == "forschungsakte") acts.Add(new("Lesen", "E", () => { _host.Read(e.Id); Changed(null); ShowItem(); }, true));
-        if (Craft.Accepts(_st.Kind).Contains(e.Id) && !Hand) acts.Add(new($"In die Station legen ({e.Count})", "Rechtsklick", () => Deposit(e.Id, e.Count)));
-        if (Player.Usable.Contains(e.Id)) acts.Add(new("Auf die Schnellleiste", "", () =>
-        {
-            int k = Array.IndexOf(_host.Quick, null);
-            if (k < 0) { Note("Schnellleiste ist voll. Ein Fach mit Rechtsklick leeren."); return; }
-            _host.Quick[k] = e.Id; Changed($"{def.Name} auf Platz {k + 1}.");
-        }));
-        acts.Add(new($"Ablegen ({e.Count})", "Entf", () =>
-        {
-            var why = _host.Drop(e.Id, e.Count);
-            Changed(why ?? $"{e.Count} × {def.Name} abgelegt.");
-            ShowItem();
-        }));
+        var acts = ItemActions(e, false).Where(a => a != null).ToList();
         _info.Actions(acts);
         var stats = new List<InfoStat>
         {
@@ -663,6 +648,19 @@ public partial class CraftWindow : Control
     }
 
     /// <summary>Rechtsklick im Rucksack: in die offene Station legen, wenn sie es annimmt.</summary>
+    /// <summary>Befehle für einen Rucksack-Gegenstand: Infotafel und Rechtsklick-Menü (Lord 6.12.).</summary>
+    private List<InfoAction> ItemActions(InvEntry e, bool menu)
+    {
+        var extra = new List<InfoAction>();
+        if (!Hand && Craft.Accepts(_st.Kind).Contains(e.Id))
+        {
+            extra.Add(new($"In die Station legen ({e.Count})", "Umschalt", () => Deposit(e.Id, e.Count), true));
+            if (e.Count > 1) extra.Add(new("1 in die Station legen", "", () => Deposit(e.Id, 1)));
+            extra.Add(null);
+        }
+        return ItemMenu.For(_host, e, n => { Changed(n); if (n != null) Note(n); ShowItem(); }, menu ? () => { _item = e; _sel = null; _repair = null; ShowItem(); RefreshSlots(); } : null, extra);
+    }
+
     private bool QuickMove(InvEntry e)
     {
         if (Hand || !Craft.Accepts(_st.Kind).Contains(e.Id)) return false;
@@ -696,6 +694,9 @@ public partial class CraftWindow : Control
         _inv.Current = _item; _sel = null; _repair = null;
         ShowSelection();
     }
+
+    /// <summary>Für die Vorschau: Rechtsklick-Menü an einem Gegenstand.</summary>
+    public void OpenItemMenu(string id) => _inv.OpenMenu(id);
 
     /// <summary>Für die Vorschau: Reiter Reparieren (Werkbank).</summary>
     public void ShowRepairTab()

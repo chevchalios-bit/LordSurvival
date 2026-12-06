@@ -56,6 +56,7 @@ public sealed class SaveData
     public Dictionary<string, int> Inventory = new();
     public Dictionary<string, List<float[]>> Durables;   // Werkzeuge/Waffen: je Stück [Qualität, Zustand]
     public List<int> LootedContainers = new();
+    public List<ContainerRec> Containers;   // Inhalt geöffneter Kisten und Lagerkisten (Board V9)
     public List<ZombieRec> Zombies = new();
     public List<HordeRec> Hordes = new();
     public int NextHordeId;
@@ -90,6 +91,7 @@ public sealed class SaveData
     public List<string> Known = new();
     public int CraftedTools;
     public string[] Quick;
+    public string Equipped;   // 0.41: Waffe/Werkzeug in der Hand (Rechtsklick „Ausrüsten“)
     public int Bed = -1;   // Station (Schlafplatz) für den Wiedereinstieg, -1 = am Hof
     public int MapSerial;
     public List<string> ChallengesDone = new();
