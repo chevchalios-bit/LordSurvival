@@ -336,7 +336,26 @@ public partial class Main : Node3D
             var near = _w.Bunkers.Where(b => b.Level == 0).OrderBy(b => b.Shaft.DistanceTo(sp)).ToList();
             var shelfTypes = new[] { "Vorratslager", "Lager", "Vorratskammer", "Werkstatt", "Versorgung", "Keller" };
             var bkL = near.FirstOrDefault(b => b.Rooms.Any(r => shelfTypes.Contains(r.Type)));   // Holzregale wie in Lords Bunker
-            foreach (var (bk, tag) in new[] { (near[0], "start"), (bkL, "regal") })
+            var list = new List<(Bunker, string)> { (near[0], "start"), (bkL, "regal") };
+            // Ober-QS 0.41: die Beta-Anlagen mit Durchsicht nachprüfen (LS_BUNKER=45,40 → alle Räume, 6 Richtungen)
+            if (System.Environment.GetEnvironmentVariable("LS_BUNKER") is { Length: > 0 } ids)
+            {
+                list.Clear();
+                foreach (var idS in ids.Split(','))
+                {
+                    if (!int.TryParse(idS.Trim(), out int id) || id < 0 || id >= _w.Bunkers.Count) continue;
+                    var bb = _w.Bunkers[id];
+                    for (int ri = 0; ri < bb.Rooms.Count && ri < 4; ri++)
+                    {
+                        var wr = bb.WorldRect(bb.Rooms[ri]);
+                        var eye = wr.GetCenter();
+                        if (bb.ShaftRect.Grow(0.5f).HasPoint(eye)) eye.X = wr.Position.X + 0.6f;
+                        foreach (var (dn, dv, pitch) in new[] { ("N", new Vector2(0, -1), 0.15f), ("O", new Vector2(1, 0), 0.15f), ("S", new Vector2(0, 1), 0.15f), ("W", new Vector2(-1, 0), 0.15f), ("oben", new Vector2(0, -1), 1.35f), ("unten", new Vector2(0, -1), -1.35f) })
+                            await Shot($"bunker{id}_raum{ri}_{dn}", eye, 1.6f, eye + dv * 4, pitch, floorY: bb.FloorY);
+                    }
+                }
+            }
+            foreach (var (bk, tag) in list)
             {
             if (bk == null) continue;
             var rooms = bk.Rooms.Select(r => bk.WorldRect(r)).OrderByDescending(r => r.Area).ToList();
@@ -777,7 +796,7 @@ public partial class Main : Node3D
     private async Task SmokeVault()
     {
         _player.Inv.Add("bau_holz_block", 4);
-        foreach (float want in new[] { 1.0f, 0.35f })
+        foreach (var (want, sprint) in new[] { (1.0f, true), (0.35f, true), (0.35f, false) })
         {
             // ebene Stelle nahe dem Start, an der die Blockoberkante want über dem Boden liegt
             Vector3 feet = default; (int x, int y, int z) cell = default; bool found = false;
@@ -797,11 +816,11 @@ public partial class Main : Node3D
             if (!found) { GD.Print($"RAUCHTEST Bewegung: kein Platz für Block {want:0.00} m"); continue; }
             await Teleport(feet, 0, 0);
             float y0 = _player.GlobalPosition.Y, yMax = y0; bool climbed = false;
-            Input.ActionPress("vor"); Input.ActionPress("sprinten");
+            Input.ActionPress("vor"); if (sprint) Input.ActionPress("sprinten");
             for (int i = 0; i < 240; i++) { await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); yMax = MathF.Max(yMax, _player.GlobalPosition.Y); climbed |= _player.Climbing; }
             Input.ActionRelease("vor"); Input.ActionRelease("sprinten");
             bool ok = climbed || yMax - y0 > want * 0.7f;
-            GD.Print($"RAUCHTEST Bewegung: Sprint gegen Block {want:0.00} m hoch → überwunden {ok} (Kletterbewegung {climbed}, Höhe +{yMax - y0:0.00} m){(ok ? "" : " FEHLER")}");
+            GD.Print($"RAUCHTEST Bewegung: {(sprint ? "Sprint" : "Gehen")} gegen Block {want:0.00} m hoch → überwunden {ok} (Kletterbewegung {climbed}, Höhe +{yMax - y0:0.00} m){(ok ? "" : " FEHLER")}");
         }
     }
 

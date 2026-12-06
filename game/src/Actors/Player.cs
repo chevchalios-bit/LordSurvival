@@ -255,6 +255,11 @@ public partial class Player : CharacterBody3D
         {
             if (TryLedge(1.15f, vaultOnly: true)) return;
         }
+        else if (onFloor && AutoGrab && input.Y < -0.3f && new Vector2(Velocity.X, Velocity.Z).Length() < 0.6f)
+        {
+            // Code-QS 0.41: Stufe 0,2–0,45 m im Gehen begehbar (angelaufen und hängen geblieben → hinaufsteigen)
+            if (TryLedge(0.45f, vaultOnly: true)) return;
+        }
 
         vel.X = hvel.X; vel.Z = hvel.Z;
         _prevVy = vel.Y;
@@ -341,18 +346,25 @@ public partial class Player : CharacterBody3D
     }
 
     /// <summary>Kantengriff oder Überwinden: prüft Wand, Oberkante, Kopffreiheit und Landefläche am aktuellen Bauzustand.</summary>
+    // Code-QS 0.41 (GC im Takt): Abfragen einmal anlegen und wiederverwenden
+    private static readonly float[] LedgeHeights = { 0.45f, 1.0f, 1.6f };
+    private PhysicsRayQueryParameters3D _ledgeRay, _ledgeDown;
+    private PhysicsShapeQueryParameters3D _ledgeShape;
+    private Godot.Collections.Array<Rid> _ledgeEx;
+
     private bool TryLedge(float maxRel, bool vaultOnly = false)
     {
         var space = GetWorld3D().DirectSpaceState;
         var fwd = -GlobalTransform.Basis.Z; fwd.Y = 0; fwd = fwd.Normalized();
         var feet = GlobalPosition;
-        var ex = new Godot.Collections.Array<Rid> { GetRid() };
+        _ledgeEx ??= new Godot.Collections.Array<Rid> { GetRid() };
+        _ledgeRay ??= new PhysicsRayQueryParameters3D { Exclude = _ledgeEx };
+        _ledgeDown ??= new PhysicsRayQueryParameters3D { Exclude = _ledgeEx };
         Godot.Collections.Dictionary hit = null;
-        foreach (float hgt in new[] { 0.45f, 1.0f, 1.6f })
+        foreach (float hgt in LedgeHeights)
         {
-            var q = PhysicsRayQueryParameters3D.Create(feet + Vector3.Up * hgt, feet + Vector3.Up * hgt + fwd * 0.85f);
-            q.Exclude = ex;
-            var r = space.IntersectRay(q);
+            _ledgeRay.From = feet + Vector3.Up * hgt; _ledgeRay.To = feet + Vector3.Up * hgt + fwd * 0.85f;
+            var r = space.IntersectRay(_ledgeRay);
             if (r.Count > 0) { hit = r; break; }
         }
         if (hit == null) return false;
@@ -362,25 +374,20 @@ public partial class Player : CharacterBody3D
         n = n.Normalized();
         if (n.Dot(-fwd) < 0.45f) return false; // nur frontal greifen
         var probe = hp - n * 0.4f;
-        var down = PhysicsRayQueryParameters3D.Create(new Vector3(probe.X, feet.Y + maxRel + 0.7f, probe.Z), new Vector3(probe.X, feet.Y + 0.3f, probe.Z));
-        down.Exclude = ex;
-        var top = space.IntersectRay(down);
+        _ledgeDown.From = new Vector3(probe.X, feet.Y + maxRel + 0.7f, probe.Z); _ledgeDown.To = new Vector3(probe.X, feet.Y + 0.3f, probe.Z);
+        var top = space.IntersectRay(_ledgeDown);
         if (top.Count == 0) return false;
         var tp = (Vector3)top["position"];
         var tn = (Vector3)top["normal"];
         if (tn.Y < 0.7f) return false; // keine begehbare Oberkante
         float rel = tp.Y - feet.Y;
-        if (rel < (vaultOnly ? 0.2f : 0.45f) || rel > maxRel) return false;   // Beta P1-1 0.40: auch halb eingesunkene Blöcke (0,2–0,45 m) im Sprint überwinden
+        if (rel < (vaultOnly ? 0.2f : 0.45f) || rel > maxRel) return false;   // Beta P1-1 0.40: auch halb eingesunkene Blöcke (0,2–0,45 m) überwinden
         if (vaultOnly && rel > 1.15f) return false;
         // Kopffreiheit an der Zielposition (geduckt genügt)
         var target = new Vector3(probe.X, tp.Y + 0.05f, probe.Z) - n * 0.15f;
-        var shapeQ = new PhysicsShapeQueryParameters3D
-        {
-            Shape = new CapsuleShape3D { Radius = Radius * 0.9f, Height = CrouchHeight },
-            Transform = new Transform3D(Basis.Identity, target + new Vector3(0, CrouchHeight / 2 + 0.05f, 0)),
-            Exclude = ex,
-        };
-        if (space.IntersectShape(shapeQ, 1).Count > 0) return false;
+        _ledgeShape ??= new PhysicsShapeQueryParameters3D { Shape = new CapsuleShape3D { Radius = Radius * 0.9f, Height = CrouchHeight }, Exclude = _ledgeEx };
+        _ledgeShape.Transform = new Transform3D(Basis.Identity, target + new Vector3(0, CrouchHeight / 2 + 0.05f, 0));
+        if (space.IntersectShape(_ledgeShape, 1).Count > 0) return false;
         float cost = rel > 1.3f ? 10f : 4f;
         if (Surv.Has(EffectType.Fracture) && rel > 1.0f) return false;
         if (!Surv.UseStamina(cost)) { Message?.Invoke("Zu erschöpft zum Hochziehen."); return false; }

@@ -85,6 +85,7 @@ public static class TestRunner
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
         Run(BunkerSealed);
+        Run(BunkerRays);
         Run(BridgeZombies);
         Run(QuestsTest);
         Run(HouseZombies);
@@ -1108,13 +1109,14 @@ public static class TestRunner
         var pl2 = new Player(); pl2.Message = _ => { };
         pl2.Inv.Add("keule", 1); pl2.Inv.Add("rohr", 1);
         pl2.Quick = d2.Quick; pl2.Equipped = d2.Equipped; pl2.ActiveSlot = pl.ActiveSlot;
-        bool loaded = pl2.Held == "keule" && Craft.WeaponOf(pl2.Inv, pl2.Held) == "keule";
+        string heldLoaded = pl2.Held;
+        bool loaded = heldLoaded == "keule" && Craft.WeaponOf(pl2.Inv, pl2.Held) == "keule";
         pl2.Inv.Take("keule", 1);
         string fallback = Craft.WeaponOf(pl2.Inv, pl2.Held);
         pl2.Equip(null);
         bool emptied = pl2.Equipped == null && !Craft.IsWeapon(pl2.Quick[pl2.ActiveSlot]);
         Check("Ausrüsten: Waffe in der Hand, gespeichert, nach Ablegen beste mitgeführte", inHand && loaded && fallback == Craft.WeaponOf(pl2.Inv) && fallback != "keule" && emptied,
-            $"Hand {pl.Held}, geladen {pl2.Held}, nach Ablegen {fallback}, leer {emptied}");
+            $"Hand {pl.Held}, geladen {heldLoaded}, nach Ablegen {fallback}, leer {emptied}");
     }
 
     private static void TerrainInHousesTest()
@@ -2216,6 +2218,74 @@ public static class TestRunner
         bool limit = r2 == WorldGen.DigResult.TooDeep || r2 == WorldGen.DigResult.Building || r2 == WorldGen.DigResult.OpenedBunker;
         bool ok = opened && limit && w.Edits.Count >= 2;
         Check("Graben: Grube bis 6 m, Durchbruch öffnet Bunkerdecke", ok, $"Durchbruch nach {swings} Schlägen ({res}), freie Fläche {n2} Schläge bis {r2}, geänderte Punkte {w.Edits.Count}");
+    }
+
+    // Ober-QS 0.41 (Beta P1-4): aus jedem Raum Sichtstrahlen in 6 Richtungen (je Fächer 9×9, ±40°); kein Strahl darf ins Freie,
+    // ausgenommen durch die Schachtöffnung. Gilt für alle Anlagen inkl. Hauskeller (Decke kommt dort aus dem Haus).
+    private static void BunkerRays()
+    {
+        var problems = new List<string>();
+        int rays = 0, leaks = 0, rooms = 0;
+        foreach (var seed in new[] { "LORD-16", "E5" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            var iw = new InteractWorld();
+            var houseBoxes = new Dictionary<int, List<(Vector3 a, Vector3 c, Basis rot, Vector3 ctr, Vector3 half)>>();
+            List<(Vector3 a, Vector3 c, Basis rot, Vector3 ctr, Vector3 half)> Boxes(Structure st) => st.Pieces.Where(p => p.Alive && (p.Kind == PieceKind.Box || p.Kind == PieceKind.Shaped || p.Kind == PieceKind.Gable))
+                .Select(p => { var half = p.S / 2; var rot = p.Rot; var ext = new Vector3(MathF.Abs(rot.X.X) * half.X + MathF.Abs(rot.Y.X) * half.Y + MathF.Abs(rot.Z.X) * half.Z, MathF.Abs(rot.X.Y) * half.X + MathF.Abs(rot.Y.Y) * half.Y + MathF.Abs(rot.Z.Y) * half.Z, MathF.Abs(rot.X.Z) * half.X + MathF.Abs(rot.Y.Z) * half.Y + MathF.Abs(rot.Z.Z) * half.Z); return (p.C - ext, p.C + ext, rot, p.C, half); }).ToList();
+            var settleStructs = new Dictionary<int, Structure>();
+            foreach (var b in w.Bunkers)
+            {
+                var st = BunkerFactory.Build(w, b, 0, new List<BuildingFactory.ContainerInfo>(), iw);
+                var boxes = Boxes(st);
+                if (b.Settlement >= 0)
+                {
+                    if (!settleStructs.TryGetValue(b.Settlement, out var ss)) settleStructs[b.Settlement] = ss = BuildingFactory.Build(w, w.Settlements[b.Settlement], 1, new List<BuildingFactory.ContainerInfo>(), iw);
+                    var near = b.Bounds.Grow(4f);
+                    boxes.AddRange(Boxes(ss).Where(x => x.c.X >= near.Position.X && x.a.X <= near.End.X && x.c.Z >= near.Position.Z && x.a.Z <= near.End.Z));
+                }
+                foreach (var c in w.Bunkers.Where(x => x.Above == b.Id || x.Id == b.Above)) boxes.AddRange(Boxes(BunkerFactory.Build(w, c, 0, new List<BuildingFactory.ContainerInfo>(), iw)));
+                bool Solid(Vector3 q)
+                {
+                    foreach (var (a, c, rot, ctr, half) in boxes)
+                    {
+                        if (q.X < a.X || q.X > c.X || q.Y < a.Y || q.Y > c.Y || q.Z < a.Z || q.Z > c.Z) continue;
+                        if (rot == Basis.Identity) return true;
+                        var l = rot.Transposed() * (q - ctr);
+                        if (MathF.Abs(l.X) <= half.X + 0.01f && MathF.Abs(l.Y) <= half.Y + 0.01f && MathF.Abs(l.Z) <= half.Z + 0.01f) return true;
+                    }
+                    return q.Y < w.Height(q.X, q.Z) - 0.05f && !b.Bounds.Grow(0.3f).HasPoint(q);   // Erdreich außerhalb der Anlage
+                }
+                var shaft = b.ShaftRect.Grow(0.02f);
+                for (int ri = 0; ri < b.Rooms.Count; ri++)
+                {
+                    rooms++;
+                    var wr = b.WorldRect(b.Rooms[ri]);
+                    var eye = new Vector3(wr.GetCenter().X, b.FloorY + 1.6f, wr.GetCenter().Y);
+                    if (b.ShaftRect.Grow(0.5f).HasPoint(new Vector2(eye.X, eye.Z))) eye.X = wr.Position.X + 0.6f;
+                    foreach (var dir in new[] { Vector3.Forward, Vector3.Back, Vector3.Left, Vector3.Right, Vector3.Up, Vector3.Down })
+                    {
+                        var u = MathF.Abs(dir.Y) > 0.5f ? Vector3.Right : Vector3.Up; var v = dir.Cross(u);
+                        int leak = 0; string leakAt = null;
+                        for (int i = -4; i <= 4; i++) for (int j = -4; j <= 4; j++)
+                        {
+                            rays++;
+                            var d = (dir + u * MathF.Tan(i / 4f * 0.7f) + v * MathF.Tan(j / 4f * 0.7f)).Normalized();
+                            bool hit = false, viaShaft = false;
+                            for (float s = 0.05f; s < 90f; s += 0.03f)
+                            {
+                                var q = eye + d * s;
+                                if (q.Y > b.FloorY + Bunker.RoomH - 0.05f && shaft.HasPoint(new Vector2(q.X, q.Z))) { viaShaft = true; break; }
+                                if (b.Rooms.Count > 0 && Solid(q)) { hit = true; break; }
+                            }
+                            if (!hit && !viaShaft) { leak++; leakAt ??= $"Auge {eye.X:0.0}/{eye.Y:0.0}/{eye.Z:0.0} Strahl {d.X:0.00}/{d.Y:0.00}/{d.Z:0.00}"; }
+                        }
+                        if (leak > 0) { leaks++; if (problems.Count < 8) problems.Add($"{seed} {b.TierName} {b.Id} ({b.Entrance}) Raum {ri} Richtung {dir}: {leak}/81 [{leakAt}]"); }
+                    }
+                }
+            }
+        }
+        Check("Bunker und Keller: kein Sichtstrahl ins Freie (6 Richtungen je Raum)", leaks == 0, $"{rooms} Räume, {rays} Strahlen, {leaks} Richtungen mit Durchblick" + (problems.Count > 0 ? ": " + string.Join("; ", problems) : ""));
     }
 
     // Kapitel 01c: Gegner in Anlagen finden über Türen zum Spieler, Sperre hält sie zurück
