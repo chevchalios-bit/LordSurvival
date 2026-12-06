@@ -221,8 +221,6 @@ public partial class Main : Node3D
         Action pin = null;   // hält Figuren für ein Bild an Ort und Haltung fest
         async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false, double hour = 11.5, WeatherKind? wxo = null, float wetAmt = -1f)
         {
-            var nurBild = System.Environment.GetEnvironmentVariable("LS_BILD_NUR");   // Fehlersuche: nur Bilder mit diesem Namensteil
-            if (!string.IsNullOrEmpty(nurBild) && !name.Contains(nurBild)) return;
             if (System.Environment.GetEnvironmentVariable("LS_BILD") is { Length: > 0 } only && !name.Contains(only)) return;   // nur bestimmte Bilder
             _clock.GameMinutes = hour * 60; _clock.Paused = true;
             var wx = wxo ?? (wet ? WeatherKind.Regen : WeatherKind.Klar);
