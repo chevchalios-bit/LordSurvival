@@ -52,7 +52,7 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 | 65 Klänge (Sonniss GDC 2026, Auswahl) | Sonniss | 🟡 Sonniss-EULA | `_quellen\sounds\` (Teile 1–5) → `sounds/` | OGG 48 kHz, mono/Loop | umgewandelt | SPIEL, UI |
 | Ego-Arme ccransh: Makarov, Remington 870, SMG/Pistole | Sketchfab (über I:\ANIMATION) | 🟡 CC BY 4.0 | `I:\ANIMATION\…` → `animation_quellen/ccransh_*/` | 60 fps, Blender-IK-Rig, benannte Clips | umgewandelt (unverändert) | AR, WD |
 | Ego-Arme bumstrum: AK, LMG, Pistole, Pumpgun, Revolver | Sketchfab (über I:\ANIMATION) | 🟡 CC BY 4.0 | `I:\ANIMATION\…` → `animation_quellen/bumstrum_*/` | 30 fps, eine Zeitleiste (Schnitt nötig) | umgewandelt (unverändert) | AR, WD |
-| First Person Rifle Animation (20 Clips, Hände m/w, Handschuhe, Gewehr, Voxel-Fassung) | Fab, xidePunk Studio | 🟡 Fab-Standard | `_quellen\animationen\fab_gratis\FirstPersonRifleAnimations\` → `animation_quellen/xidepunk_rifle/` | UE5 Manny | roh abgelegt; Umrechnung und Griffposen macht WD | WD, AR |
+| First Person Rifle Animation (20 Clips, Hände m/w, Handschuhe, Gewehr, Voxel-Fassung) | Fab, xidePunk Studio | 🟡 Fab-Standard | `_quellen\animationen\fab_gratis\FirstPersonRifleAnimations\` → `animation_quellen/xidepunk_rifle/` | UE5 Manny | roh abgelegt; Griffposen daraus eingebaut (`game/data/griffe.json`, `tools/waffen/griffe.py`) | WD, AR |
 | M4 FPS Weapon Animations Pack | Fab, BarcodeGames | 🟡 Fab-Standard | `_quellen\animationen\fab_gratis\m4_fps_barcodegames\` → `animation_quellen/barcodegames_m4/` | eigenes Arm-Skelett, 85 Knochen | roh abgelegt; Umrechnung macht WD | WD, AR |
 | Makarov PM, Malorian, Rainier AK | Lords 7DtD-Kits; Modell Makarov: Martin Trafas (Sketchfab) | 🟡 CC BY (Makarov) / 🔴 Malorian (Cyberpunk-Fan), Izayo-Animationen nur Timing | `I:\7 Days Mods\…` → `waffen/<key>/` + `game/assets/waffen/` (PR #6) | LOD0 ≤15k/30k, 2K | in PR #6 | WZ → WD, QS |
 
@@ -76,7 +76,7 @@ Ablage jeweils `I:\LordSurvival\_quellen\texturen\fab_gratis\<paket>\`. Status b
 | C | Old Gas Stove and Oven, Big Old Rusted Oven, Rusty stove, Retro Kitchen Appliance Pack, Free Restaurant Kitchen Sample, Infinity Refrigerator, Vending Fridge Pack | 🟡 Fab | AS | SPIEL (Küche, Behälter) |
 | C | Old diesel generator (SKRUNDA), Electric Generator (EdwinCGStudio), Blacksmith's Forge (3DForge), Construction Site VOL. 2 (Dekogon) | 🟡 Fab | AS | SPIEL (Strom, Schmiede), WELT (Baustelle) |
 | D | Post Apocalypse Survivor Kitbash, Scrapyard Pack, Urban City Props Mini Set, Abandoned Props Free Sample, Old Abandoned Rusty Cars, Megascans „Unfinished Building“ | 🟡 Fab | AS | WELT (Wracks, POI), SPIEL |
-| – | Sketchfab CC BY Nahkampf: bumstrum Brecheisen/Messer, 1Matzh Fäuste, relloksator Rohr; Mixamo-Clips | 🟡 CC BY / Mixamo | AS | AR, WD · wartet auf Lords Login |
+| – | Sketchfab CC BY Nahkampf: bumstrum Brecheisen/Messer, 1Matzh Fäuste, relloksator Rohr; Mixamo-Clips (Wunsch WD: Boxer-/Nahkampf-Idle auf Manny für Faust- und Messerpose) | 🟡 CC BY / Mixamo | AS | AR, WD · wartet auf Lords Login |
 | D (M3) | Doomsday Pickup Truck, Post Apocalyptic Motorcycle | 🟡 Fab | später | zurückgestellt bis M3 |
 | E | Free Thunder Sounds, Horror Ambient Pack_01, Hove Audio Vocalizations LITE + Health & Damage, Footsteps Vol. 02, Interface & Item Sounds | 🟡 Fab | AS (OGG wie Sonniss) | SPIEL (Klänge), UI (UI-Klänge) |
 | E | Musik: LAMENT Free Starter Pack, Dark Ambient „Into Insanity Vol. 2“ | 🟡 Fab | AS | SPIEL (Musik) |
@@ -96,3 +96,4 @@ Ablage jeweils `I:\LordSurvival\_quellen\texturen\fab_gratis\<paket>\`. Status b
 |---|---|---|
 | 6.12. 16:28 | Katalog angelegt; Bestand und erwartete Fab-Liste erfasst | AS, UE, AR, WD, WZ, TA, VFX, WELT, SPIEL, UI, QS |
 | 6.12. 16:29 | Stand Asset-Thread: Händler v3, Zombie-Clips umfallen/liegen 1–4, AAB mit VAT/Gore, Rotbuche nicht begonnen | – (nur Katalog) |
+| 6.12. 16:30 | Waffen-Rolle: Griffposen aus xidePunk `AS_Rifle_Idle_Pose` eingebaut; Wunsch Boxer-/Nahkampf-Idle (Mixamo) | – (nur Katalog) |
