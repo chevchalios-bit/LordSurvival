@@ -479,7 +479,9 @@ public partial class Player : CharacterBody3D
     }
 
     /// <summary>Schnellleiste (Kapitel 06): 6 Plätze, frei belegbar im Rucksack.</summary>
-    public string[] Quick = { "konserve", "wasser", "verband", "schiene", null, null };
+    /// <summary>Gürtel mit 10 Plätzen, Tasten 1–9 und 0 (Lord 6.12.).</summary>
+    public const int QuickSlots = 10;
+    public string[] Quick = { "konserve", "wasser", "verband", "schiene", null, null, null, null, null, null };
     public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika" };
 
     /// <summary>Taste 1–6: belegten Gegenstand benutzen (Essen ersetzt Konserve durch Eintopf, wenn vorhanden).</summary>

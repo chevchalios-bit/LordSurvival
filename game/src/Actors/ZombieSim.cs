@@ -19,6 +19,16 @@ public sealed class ZombieSim
     public const float NearDist = 70f, MidDist = 220f;
 
     public readonly float[] X = new float[Capacity], Z = new float[Capacity], Y = new float[Capacity];
+    /// <summary>Lage vor dem letzten Takt (Zwischenbild im Renderer, QS-A25).</summary>
+    public readonly float[] PX = new float[Capacity], PZ = new float[Capacity], PY = new float[Capacity];
+
+    /// <summary>Zwischenlage für das Bild: zwischen letztem und aktuellem Takt gemischt, große Sprünge ohne Mischung.</summary>
+    public void Lerped(int i, float f, out float x, out float y, out float z)
+    {
+        float dx = X[i] - PX[i], dz = Z[i] - PZ[i];
+        if (f >= 1f || dx * dx + dz * dz > 4f) { x = X[i]; y = Y[i]; z = Z[i]; return; }
+        x = PX[i] + dx * f; y = PY[i] + (Y[i] - PY[i]) * f; z = PZ[i] + dz * f;
+    }
     public readonly float[] Heading = new float[Capacity], Speed = new float[Capacity], Hp = new float[Capacity];
     public readonly float[] TX = new float[Capacity], TZ = new float[Capacity], Timer = new float[Capacity];
     public readonly float[] HomeX = new float[Capacity], HomeZ = new float[Capacity];
@@ -56,6 +66,8 @@ public sealed class ZombieSim
     private readonly Stack<List<int>> _listPool = new();
 
     public event Action<int> OnDied;
+    /// <summary>Platz neu belegt (Effekte zurücksetzen, VFX V1).</summary>
+    public event Action<int> OnSpawned;
     /// <summary>Schutzgebiete der Handelsposten (Kapitel 09 Handel): Befallene betreten sie nicht und greifen dort nicht an.</summary>
     public readonly List<(Vector2 c, float r)> SafeZones = new();
     public bool InSafeZone(float x, float z, float margin = 0f)
@@ -81,7 +93,9 @@ public sealed class ZombieSim
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
         HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
+        PX[i] = X[i]; PY[i] = Y[i]; PZ[i] = Z[i];
         Active++;
+        OnSpawned?.Invoke(i);
         return i;
     }
 
@@ -167,6 +181,7 @@ public sealed class ZombieSim
     {
         for (int c = 0; c < CorpseCount; c++) Corpses[c].Age += dt;
         _tick++;
+        Array.Copy(X, PX, Capacity); Array.Copy(Y, PY, Capacity); Array.Copy(Z, PZ, Capacity);
         Attacks.Clear();
         DoorHits.Clear();
         BuildHits.Clear();

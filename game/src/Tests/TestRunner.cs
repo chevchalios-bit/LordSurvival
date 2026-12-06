@@ -85,6 +85,7 @@ public static class TestRunner
         Run(WaterTest);
         Run(HarvestTest);
         Run(WaterHordeTest);
+        if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("LS_TEST"))) foreach (var (n, ok, d) in LordSurvival.Vfx.VfxTest.Run()) Check(n, ok, d);
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();

@@ -72,6 +72,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
 
     private void RefreshModels(Camera3D cam)
     {
+        float frac = (float)Engine.GetPhysicsInterpolationFraction();
         ulong now = Time.GetTicksUsec();
         float dt = _lastUs == 0 ? 0f : Math.Clamp((now - _lastUs) / 1e6f, 0f, 0.1f);
         _lastUs = now;
@@ -105,6 +106,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         for (int i = 0; i < ZombieSim.Capacity; i++)
         {
             if (_sim.State[i] == ZState.Free) { _clip[i] = -1; continue; }
+            _sim.Lerped(i, frac, out float zx, out float zy, out float zz);
             int tint = _sim.Tint[i];
             var vd = _vat.Variants[tint % nv];
             bool shuffler = (tint * 7 + 3) % 10 < 3;
@@ -123,11 +125,11 @@ public partial class ZombieRenderer : MultiMeshInstance3D
                 if (_ct[i] > 600f) _ct[i] -= 600f;
             }
             _clip[i] = (sbyte)ci;
-            float dx = _sim.X[i] - cp.X, dz = _sim.Z[i] - cp.Z, dy = _sim.Y[i] - cp.Y;
+            float dx = zx - cp.X, dz = zz - cp.Z, dy = zy - cp.Y;
             float d2 = dx * dx + dz * dz;
             if (d2 > d2max) continue;
             if (d2 > 900f && (dx * cf.X + dy * cf.Y + dz * cf.Z) < -0.2f * MathF.Sqrt(d2 + dy * dy)) continue;
-            Put(tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, _sim.X[i], _sim.Y[i], _sim.Z[i], _sim.Heading[i], _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f);
+            Put(tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, zx, zy, zz, _sim.Heading[i], _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f);
         }
         for (int c = 0; c < _sim.CorpseCount; c++)
         {
@@ -171,6 +173,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
     {
         if (_sim == null) return;
         if (_vat != null) { RefreshModels(cam); return; }
+        float frac = (float)Engine.GetPhysicsInterpolationFraction();
         var cp = cam.GlobalPosition;
         var cf = -cam.GlobalTransform.Basis.Z;
         float d2max = DrawDistance * DrawDistance;
@@ -180,7 +183,8 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         for (int i = 0; i < ZombieSim.Capacity; i++)
         {
             if (_sim.State[i] == ZState.Free) continue;
-            float dx = _sim.X[i] - cp.X, dz = _sim.Z[i] - cp.Z, dy = _sim.Y[i] - cp.Y;
+            _sim.Lerped(i, frac, out float zx, out float zy, out float zz);
+            float dx = zx - cp.X, dz = zz - cp.Z, dy = zy - cp.Y;
             float d2 = dx * dx + dz * dz;
             if (d2 > d2max) continue;
             // grobe Sichtkegel-Prüfung mit Rand (Schatten hinter dem Spieler bleiben in der Nähe erhalten)
@@ -193,15 +197,15 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             ref float[] tb = ref far ? ref _fbuf : ref _buf;
             int slot = far ? nf : n;
             if (slot * 16 >= tb.Length) Array.Resize(ref tb, tb.Length * 2);
-            if (far) { fminX = MathF.Min(fminX, _sim.X[i]); fmaxX = MathF.Max(fmaxX, _sim.X[i]); fminZ = MathF.Min(fminZ, _sim.Z[i]); fmaxZ = MathF.Max(fmaxZ, _sim.Z[i]); fminY = MathF.Min(fminY, _sim.Y[i]); fmaxY = MathF.Max(fmaxY, _sim.Y[i]); }
+            if (far) { fminX = MathF.Min(fminX, zx); fmaxX = MathF.Max(fmaxX, zx); fminZ = MathF.Min(fminZ, zz); fmaxZ = MathF.Max(fmaxZ, zz); fminY = MathF.Min(fminY, zy); fmaxY = MathF.Max(fmaxY, zy); }
             else {
-            minX = MathF.Min(minX, _sim.X[i]); maxX = MathF.Max(maxX, _sim.X[i]); minZ = MathF.Min(minZ, _sim.Z[i]); maxZ = MathF.Max(maxZ, _sim.Z[i]);
-            minY = MathF.Min(minY, _sim.Y[i]); maxY = MathF.Max(maxY, _sim.Y[i]);
+            minX = MathF.Min(minX, zx); maxX = MathF.Max(maxX, zx); minZ = MathF.Min(minZ, zz); maxZ = MathF.Max(maxZ, zz);
+            minY = MathF.Min(minY, zy); maxY = MathF.Max(maxY, zy);
             }
             int o = slot * 16;
-            tb[o + 0] = basis.X.X; tb[o + 1] = basis.Y.X; tb[o + 2] = basis.Z.X; tb[o + 3] = _sim.X[i];
-            tb[o + 4] = basis.X.Y; tb[o + 5] = basis.Y.Y; tb[o + 6] = basis.Z.Y; tb[o + 7] = _sim.Y[i];
-            tb[o + 8] = basis.X.Z; tb[o + 9] = basis.Y.Z; tb[o + 10] = basis.Z.Z; tb[o + 11] = _sim.Z[i];
+            tb[o + 0] = basis.X.X; tb[o + 1] = basis.Y.X; tb[o + 2] = basis.Z.X; tb[o + 3] = zx;
+            tb[o + 4] = basis.X.Y; tb[o + 5] = basis.Y.Y; tb[o + 6] = basis.Z.Y; tb[o + 7] = zy;
+            tb[o + 8] = basis.X.Z; tb[o + 9] = basis.Y.Z; tb[o + 10] = basis.Z.Z; tb[o + 11] = zz;
             int flags = (_sim.State[i] == ZState.Chase ? 1 : 0) + (_sim.Sleep[i] != 0 ? 2 : 0);
             float atk = Math.Clamp(_sim.AttackCd[i] / 1.25f, 0f, 0.99f);
             tb[o + 12] = _sim.Anim[i] % AnimWrap; tb[o + 13] = MathF.Min(1f, _sim.Moving[i]);

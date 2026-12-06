@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.35.0-cp";
+    public const string Version = "M2-0.36.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -976,6 +976,7 @@ public partial class Main : Node3D
         Key("bau_aufwerten", Godot.Key.U);
         Key("tagebuch", Godot.Key.J);
         Key("slot1", Godot.Key.Key1); Key("slot2", Godot.Key.Key2); Key("slot3", Godot.Key.Key3); Key("slot4", Godot.Key.Key4); Key("slot5", Godot.Key.Key5); Key("slot6", Godot.Key.Key6);
+        Key("slot7", Godot.Key.Key7); Key("slot8", Godot.Key.Key8); Key("slot9", Godot.Key.Key9); Key("slot10", Godot.Key.Key0);
         Key("menue", Godot.Key.Escape);
         Key("leistung", Godot.Key.F3);
         Key("messlauf", Godot.Key.F4);
@@ -1108,6 +1109,12 @@ public partial class Main : Node3D
 
         _player = new Player { Sim = _sim };
         _worldRoot.AddChild(_player);
+        // Effekte (VFX V1, docs/VFX.md): Blut, Splitter, Staub; gepoolt mit festen Budgets
+        if (LordSurvival.Vfx.VfxSystem.I == null || !IsInstanceValid(LordSurvival.Vfx.VfxSystem.I))
+        {
+            _worldRoot.AddChild(new LordSurvival.Vfx.VfxSystem(_sim, LordSurvival.Vfx.VfxSettings.LoadOrCreate(Path.Combine(SaveRoot, "balance"))));
+            _sim.OnSpawned += zi => LordSurvival.Vfx.VfxSystem.I?.ZombieSpawned(zi);
+        }
         _player.Message = m => _hud.Message(m, _now);
         _player.WorldHalf = _w.Half;
         _player.GroundHeight = _w.Height;
@@ -1256,12 +1263,7 @@ public partial class Main : Node3D
         }
         if (e.IsActionPressed("rucksack") && !_dialogOpen) { OpenInventory(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournal(); GetViewport().SetInputAsHandled(); return; }
-        if (e.IsActionPressed("slot1")) _player.Consume(1);
-        if (e.IsActionPressed("slot2")) _player.Consume(2);
-        if (e.IsActionPressed("slot3")) _player.Consume(3);
-        if (e.IsActionPressed("slot4")) _player.Consume(4);
-        if (e.IsActionPressed("slot5")) _player.Consume(5);
-        if (e.IsActionPressed("slot6")) _player.Consume(6);
+        for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed("slot" + sl)) _player.Consume(sl);
         if (e.IsActionPressed("leistung")) _hud.PerfVisible = !_hud.PerfVisible;
         if (e.IsActionPressed("messlauf")) { if (Input.IsKeyPressed(Godot.Key.Shift)) StartMeasure("teststrecke_10min", 600); else StartMeasure("messlauf"); }
         if (e.IsActionPressed("interagieren")) BeginSearch();
@@ -1351,6 +1353,8 @@ public partial class Main : Node3D
             int rec = _build.RecOfBox(box);
             if (rec < 0) continue;
             var res = _build.St.Damage(_build.PieceOfRec(rec), dmg);
+            var zp = new Vector3(_sim.X[zi], _sim.Y[zi] + 1.2f, _sim.Z[zi]);
+            if (zp.DistanceTo(p) < 30f) { var bp = _build.St.Pieces[_build.PieceOfRec(rec)].C; var bd = (bp - zp).Normalized(); LordSurvival.Vfx.VfxSystem.I?.Impact(zp + bd * 0.5f, -bd, bd, LordSurvival.Vfx.VfxCatalog.FromMat(_build.St.Pieces[_build.PieceOfRec(rec)].Mat), 0.5f); }
             if (_now > _bloodMsg && new Vector2(_sim.X[zi] - p.X, _sim.Z[zi] - p.Z).Length() < 50f)
             { _bloodMsg = _now + 8; _hud.Message(res.Destroyed ? "Ein Bauteil bricht unter den Schlägen!" : "Sie schlagen auf deine Bauten ein.", _now, 3); }
         }
@@ -1805,7 +1809,7 @@ public partial class Main : Node3D
         _hand = d.Hand ?? new StationState { Kind = StationKind.Hand };
         if (d.Builds != null && _build.Alive == 0) foreach (var br in d.Builds) _build.Add(br);
         _known = new HashSet<string>(d.Known ?? new()); _craftedTools = d.CraftedTools;
-        if (d.Quick is { Length: 6 }) _player.Quick = d.Quick.Select(x => x != null && Inventory.Defs.ContainsKey(x) ? x : null).ToArray();
+        if (d.Quick is { Length: > 0 }) _player.Quick = Enumerable.Range(0, Player.QuickSlots).Select(k => k < d.Quick.Length && d.Quick[k] != null && Inventory.Defs.ContainsKey(d.Quick[k]) ? d.Quick[k] : null).ToArray();   // alte Stände mit 6 Plätzen auffüllen
         foreach (var it in _stationIt.Values) if (GodotObject.IsInstanceValid(it.Pivot)) it.Pivot.QueueFree();
         _stationIt.Clear();
         _stations = d.Stations?.ToList() ?? new();
@@ -2043,6 +2047,7 @@ public partial class Main : Node3D
         if (tool != null) { dmg *= _player.Inv.Effect(tool); WearTool(tool); }
         float done = MathF.Min(hp, dmg);
         hp -= done;
+        { var cd = _player.Cam.GlobalTransform.Basis.Z; LordSurvival.Vfx.VfxSystem.I?.Harvest(at, cd, -cd, LordSurvival.Vfx.Surface.Bark, 0.8f); }
         // Holz je Schlag (wie beim Vorbild), Rest beim Fallen
         float wood = Harvest.TreeWood(sc, pine) * Harvest.WoodShare(tool ?? "") * done / hpMax * (tool != null ? Math.Clamp(_player.Inv.Effect(tool), 0.5f, 1.5f) : 1f);
         float acc = _treeWoodAcc.GetValueOrDefault(key) + wood;
@@ -2055,6 +2060,7 @@ public partial class Main : Node3D
         {
             _treeHp.Remove(key); _treeWoodAcc.Remove(key);
             _terrain.Fell(key, at);
+            LordSurvival.Vfx.VfxSystem.I?.Break(at, LordSurvival.Vfx.Surface.Bark, 1.5f);
             _player.Noise(35f, 1.5f);
             _hud.Message($"Baum gefällt.{(give > 0 ? $" +{give} Holz" : "")}" + (tool != "axt" ? " Mit einer Axt bekommst du mehr Holz." : ""), _now, 3);
             return;
@@ -2096,6 +2102,9 @@ public partial class Main : Node3D
             if (pid < 0) return;
             var pc = st.Pieces[pid];
             var res = st.Damage(pc.Id, StructureDamage(pc.Mat));
+            var vs = LordSurvival.Vfx.VfxCatalog.FromMat(pc.Mat);
+            LordSurvival.Vfx.VfxSystem.I?.Harvest(at, (Vector3)r["normal"], dir, vs, 0.7f);
+            if (res.Destroyed) LordSurvival.Vfx.VfxSystem.I?.Break(at, vs);
             if (res.Indestructible) { _hud.Message(pc.Mat == Mat.Facade ? "Stahlbeton. Ohne Sprengstoff kein Durchkommen." : "Zu massiv für Handwerkzeug.", _now, 2); return; }
             if (res.Destroyed && st != _build.St) _build.MarkDirty(at);   // Bauten auf dem Gebäude prüfen
             if (res.Destroyed)
@@ -2111,6 +2120,7 @@ public partial class Main : Node3D
         {
             var it = _iw.All[col.GetMeta("interact").AsInt32()];
             if (it.MaxHp <= 0) return;
+            LordSurvival.Vfx.VfxSystem.I?.Harvest(at, (Vector3)r["normal"], dir, LordSurvival.Vfx.Surface.Wood, 0.6f);
             if (_iw.Damage(it, StructureDamage(), out float fr)) { _player.Noise(25f, 1f); _hud.Message("Eingeschlagen. Der Weg ist frei.", _now, 3); OnOpened(it); SyncLocks(); }
             else _hud.Message($"{KindName(it.Kind)}: {fr * 100:0} %", _now, 1.5f);
             return;
@@ -2128,6 +2138,7 @@ public partial class Main : Node3D
             float amount = digTool == "spitzhacke" ? 0.45f : digTool == "schaufel" ? 0.35f : 0.12f;
             if (digTool != null) amount *= inv.Effect(digTool);
             if (!_player.Surv.UseStamina(amount < 0.2f ? 7f : 4f)) return;
+            LordSurvival.Vfx.VfxSystem.I?.Harvest(at, (Vector3)r["normal"], dir, LordSurvival.Vfx.Surface.Earth, 0.6f);
             var res = _w.Dig(at.X, at.Z, amount, out int vi, out int vj);
             switch (res)
             {
@@ -2832,7 +2843,7 @@ public partial class Main : Node3D
         }
         buttons.Add(("Zurück zum Rucksack", () => OpenInventory()));
         buttons.Add(("Schließen", CloseDialog));
-        _hud.ShowDialog("Schnellleiste", "Tasten 1–6 benutzen den belegten Gegenstand. Essen nimmt Eintopf, wenn keine Konserve da ist.", buttons);
+        _hud.ShowDialog("Schnellleiste", "Tasten 1–9 und 0 benutzen den belegten Gegenstand. Essen nimmt Eintopf, wenn keine Konserve da ist.", buttons);
         _dialogOpen = true; _player.Frozen = true; Input.MouseMode = Input.MouseModeEnum.Visible;
     }
 

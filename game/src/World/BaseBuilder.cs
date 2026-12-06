@@ -188,8 +188,8 @@ public sealed class BaseBuilder
         if (!r.Alive) return idx;
         var (c, s) = Geometry(r);
         var piece = IsShaped(r.Shape)
-            ? new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)r.Shape, Rot4 = (byte)(r.Rot & 3), Mat = PieceMat(r.Mat), C = new Vector3((r.X + 0.5f) * Cell, (r.Y + 0.5f) * Cell, (r.Z + 0.5f) * Cell), S = Vector3.One, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) }
-            : new Piece { Kind = PieceKind.Box, Mat = PieceMat(r.Mat), C = c, S = s, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) };
+            ? new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)r.Shape, Rot4 = (byte)(r.Rot & 3), Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = new Vector3((r.X + 0.5f) * Cell, (r.Y + 0.5f) * Cell, (r.Z + 0.5f) * Cell), S = Vector3.One, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) }
+            : new Piece { Kind = PieceKind.Box, Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = c, S = s, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) };
         int pid = St.AddLive(piece);
         St.Pieces[pid].Hp = Math.Clamp(r.Hp, 1, MaxHp(r.Shape, r.Mat));
         _piece[idx] = pid; _rec[pid] = idx;

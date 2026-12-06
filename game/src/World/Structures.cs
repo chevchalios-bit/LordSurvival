@@ -33,6 +33,8 @@ public sealed class Piece
     public CollisionShape3D Shape;
     /// <summary>Geformter Block (Blocks.Shapes): Form und Drehung; C = Zellmitte, S = (1,1,1).</summary>
     public byte ShapeId, Rot4;
+    /// <summary>Baustoff aus dem Blockbaukasten (BMat) oder -1. Bestimmt das Material über Art.BlockMaterial.</summary>
+    public sbyte Block = -1;
     public List<CollisionShape3D> Extra;
     public Vector3 CellOrigin => C - new Vector3(0.5f, 0.5f, 0.5f);
 }
@@ -53,6 +55,10 @@ public sealed class Structure
         Carpet = new StandardMaterial3D { AlbedoColor = new Color(0.36f, 0.14f, 0.11f), Roughness = 1f };
         Mats = new Material[] { Art.Plaster, Art.Brick, Art.Wood, Art.Roof, Art.Concrete, Art.Facade, Steel, Carpet };
     }
+
+    /// <summary>Netz-Schlüssel: grobes Material (0..) oder Baukasten-Baustoff (100 + BMat).</summary>
+    public static int MatKey(Piece p) => p.Block >= 0 ? 100 + p.Block : (int)p.Mat;
+    public static Material MatFor(int key) => key >= 100 ? Art.BlockMaterial((BMat)(key - 100)) : Mats[key];
 
     public static float HpFor(Mat m) => m switch
     {
@@ -236,7 +242,7 @@ public sealed class Structure
         foreach (var p in pieces)
         {
             if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
-            var key = (p.Group, (int)p.Mat);
+            var key = (p.Group, MatKey(p));
             if (!res.TryGetValue(key, out var b)) res[key] = b = new MeshBuilder();
             if (p.Kind == PieceKind.Gable) GableMesh(b, p, white);
             else if (p.Kind == PieceKind.Shaped)
@@ -272,7 +278,7 @@ public sealed class Structure
                 Root.AddChild(mi);
                 _groupMeshes[key] = mi;
             }
-            mi.Mesh = b.Commit(Mats[key.m]);
+            mi.Mesh = b.Commit(MatFor(key.m));
             mi.Visible = true;
         }
     }

@@ -294,7 +294,7 @@ public partial class Hud : CanvasLayer
         BtnQuit = Btn(v, "Beenden");
         var help = L(v, 14, Dim);
         help.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        help.Text = "WASD gehen · Maus umsehen · Umschalt sprinten · Leertaste springen und an Kanten hochziehen · C ducken, im Sprint rutschen, vor der Landung abrollen · Linksklick Schlag · E durchsuchen · F Lampe · Tab Rucksack / Herstellen · B Bauen (Q Form, T Material, R drehen, X Rückbau, G reparieren, U aufwerten) · J Tagebuch · 1–6 Schnellleiste · F3 Leistungsanzeige · F4 Messlauf 60 s (Umschalt+F4: 10 min) · F6 Horde · F7 +1 Stunde · F8 Blutmond · F9 Regen mit Nebel (Debug)";
+        help.Text = "WASD gehen · Maus umsehen · Umschalt sprinten · Leertaste springen und an Kanten hochziehen · C ducken, im Sprint rutschen, vor der Landung abrollen · Linksklick Schlag · E durchsuchen · F Lampe · Tab Rucksack / Herstellen · B Bauen (Q Form, T Material, R drehen, X Rückbau, G reparieren, U aufwerten) · J Tagebuch · 1–9, 0 Gürtel · F3 Leistungsanzeige · F4 Messlauf 60 s (Umschalt+F4: 10 min) · F6 Horde · F7 +1 Stunde · F8 Blutmond · F9 Regen mit Nebel (Debug)";
     }
 
     private static Button Btn(Control parent, string text)

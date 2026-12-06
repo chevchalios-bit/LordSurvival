@@ -42,6 +42,17 @@ public static class Art
     }
 
     /// <summary>Gebäudematerial (shaders/building.gdshader): Muster aus Weltkoordinaten, Verwitterung, Nässe.</summary>
+    /// <summary>
+    /// Einhängepunkt für Blockbaukasten-Materialien (Master v18 04d). Gehört dem Technical Artist:
+    /// hier je Baustoff das nahtlose Weltraum-Material liefern. Bis dahin die bisherigen Gebäudematerialien.
+    /// </summary>
+    public static Material BlockMaterial(BMat m) => m switch
+    {
+        BMat.Holz => Wood, BMat.Ziegel => Brick, BMat.Putz => Plaster,
+        BMat.Blech or BMat.Stahl => Structure.Steel,
+        _ => Concrete,
+    };
+
     private static ShaderMaterial Bld(int kind, Color c, Texture2D detail, Texture2D normal, float rough, float scale, float depth = 0.3f)
     {
         var m = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/building.gdshader") };
