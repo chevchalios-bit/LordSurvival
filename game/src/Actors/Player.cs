@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Godot;
 using LordSurvival.Core;
 
@@ -423,12 +424,12 @@ public partial class Player : CharacterBody3D
         if (!Surv.UseStamina(8f)) { Message?.Invoke("Keine Kraft für einen Schlag."); return; }
         _attackCd = 0.55f;
         Noise(14f, 1f);
-        float dmg = Craft.Damage(Inv);
+        float dmg = Craft.Damage(Inv, Held);
         var fwd = -Cam.GlobalTransform.Basis.Z;
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.5f) ?? -1;
         if (hit >= 0) Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg);   // Blut und Spritzer (Plan VFX V1)
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
-        else if (Craft.WeaponOf(Inv) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");
+        else if (Craft.WeaponOf(Inv, Held) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");
         _camRoll = 0.04f;
         GetTree().CreateTimer(0.12).Timeout += () => _camRoll = 0f;
     }
@@ -487,6 +488,32 @@ public partial class Player : CharacterBody3D
     public const int QuickSlots = 10;
     /// <summary>Aktiver Gürtelplatz 0..9 (Mausrad, Tasten 1–0; Master v18 12a).</summary>
     public int ActiveSlot;
+    /// <summary>Ausgerüstete Waffe (Rucksack „Ausrüsten“); gilt, solange der aktive Gürtelplatz keine Waffe ist.</summary>
+    public string Equipped;
+    /// <summary>Waffe in der Hand: Waffe auf dem aktiven Gürtelplatz, sonst die ausgerüstete.</summary>
+    public string Held { get { var q = ActiveSlot >= 0 && ActiveSlot < Quick.Length ? Quick[ActiveSlot] : null; return Craft.IsWeapon(q) && Inv.Count(q) > 0 ? q : Equipped; } }
+    private readonly HashSet<string> _hadWeapon = new();
+
+    /// <summary>Neu erhaltene Waffen landen wie im Vorbild auf dem ersten freien Gürtelplatz (einmal je Erhalt).</summary>
+    public void AutoBelt(bool init = false)
+    {
+        foreach (var w in Craft.Weapons)
+        {
+            bool have = Inv.Count(w) > 0;
+            if (!have) { _hadWeapon.Remove(w); continue; }
+            if (!_hadWeapon.Add(w) && !init) continue;
+            if (Array.IndexOf(Quick, w) >= 0) continue;
+            int k = Array.IndexOf(Quick, null);
+            if (k >= 0) { Quick[k] = w; if (!init) Message?.Invoke($"{Inventory.Defs[w].Name} auf Gürtelplatz {(k + 1) % 10}."); }
+        }
+        // Start und Laden: steht nichts Kampftaugliches in der Hand, die beste Waffe im Gürtel nehmen
+        if (init && !Craft.IsWeapon(Held))
+            for (int i = Craft.Weapons.Length - 1; i >= 0; i--)
+            {
+                int k = Array.IndexOf(Quick, Craft.Weapons[i]);
+                if (k >= 0 && Inv.Count(Craft.Weapons[i]) > 0) { ActiveSlot = k; break; }
+            }
+    }
     public string[] Quick = { "konserve", "wasser", "verband", "schiene", null, null, null, null, null, null };
     public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika" };
 
@@ -495,6 +522,7 @@ public partial class Player : CharacterBody3D
     {
         if (slot < 1 || slot > Quick.Length || Quick[slot - 1] == null) { Message?.Invoke($"Platz {slot} ist leer. Im Rucksack belegen."); return; }
         string id = Quick[slot - 1];
+        if (Craft.IsWeapon(id)) { ActiveSlot = slot - 1; Message?.Invoke($"{Inventory.Defs[id].Name} in der Hand."); return; }
         if (id == "konserve" && Inv.Count("konserve") == 0 && Inv.Count("eintopf") > 0) id = "eintopf";
         Use(id);
     }

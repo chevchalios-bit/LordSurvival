@@ -503,6 +503,7 @@ public sealed partial class WorldGen
         PlaceRoadProps(new Rng(SeedHash ^ 0x51611E));
         WriteSettlementReport();
         WriteBunkerReport();
+        PadBuildings();
         Log.AppendLine($"Aufträge (Kapitel 09): {Boards.Count} Aushänge, {Quests.Count} Aufträge · " + string.Join(", ", Quests.GroupBy(q => q.Type).Select(g => $"{g.Key} {g.Count()}")));
     }
 
@@ -702,12 +703,40 @@ public sealed partial class WorldGen
     }
 
     /// <summary>Fingerabdruck des Höhenfelds für den Seed-Vergleich (Kapitel 01, Probe).</summary>
+    /// <summary>Gelände unter begehbaren Gebäuden auf Bodenhöhe abtragen, am Hang mit Böschung (Lord-Fund 6.12. 18:08: Erde im Raum).
+    /// Die Grundwelt bleibt gleich: HeightHash rechnet mit dem Stand vor dem Abtrag.</summary>
+    private readonly Dictionary<int, float> _padOrig = new();
+    private void PadBuildings()
+    {
+        const float slope = 4f, below = 0.08f;
+        foreach (var b in Houses)
+        {
+            var fp = b.Footprint;
+            float floor = b.BaseY - below;
+            int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - slope + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + slope + Half) / Cell));
+            int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - slope + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + slope + Half) / Cell));
+            for (int j = j0; j <= j1; j++)
+                for (int i = i0; i <= i1; i++)
+                {
+                    float x = -Half + i * Cell, z = -Half + j * Cell;
+                    float dx = MathF.Max(0, MathF.Max(fp.Position.X - x, x - fp.End.X)), dz = MathF.Max(0, MathF.Max(fp.Position.Y - z, z - fp.End.Y));
+                    float d = MathF.Sqrt(dx * dx + dz * dz);
+                    // Innen und bis eine Zelle außerhalb ganz auf Bodenhöhe, danach Böschung bis zum alten Gelände
+                    float lim = d <= Cell ? floor : floor + (d - Cell) / slope * 3f;
+                    int k = j * N + i;
+                    if (_h[k] <= lim) continue;
+                    if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
+                    _h[k] = lim;
+                }
+        }
+    }
+
     public ulong HeightHash()
     {
         ulong h = 1469598103934665603UL;
         for (int k = 0; k < _h.Length; k += 7)
         {
-            h ^= (ulong)BitConverter.SingleToInt32Bits(_h[k]);
+            h ^= (ulong)BitConverter.SingleToInt32Bits(_padOrig.TryGetValue(k, out var po) ? po : _h[k]);
             h *= 1099511628211UL;
         }
         return h;

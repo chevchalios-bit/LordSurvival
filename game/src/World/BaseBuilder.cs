@@ -6,7 +6,8 @@ using LordSurvival.Actors;
 
 namespace LordSurvival.World;
 
-public enum BShape : byte { Block, Platte, Wand, Halbblock, Treppe, Schraege, Fenster, Balken, Saeule, Gelaender, Tuerrahmen, Dachfirst, Kaminoeffnung, Schornstein }
+/// <summary>Blockform: 0–13 feste Namen, alle weiteren Werte sind Kennungen aus dem Blockkatalog (World.Blocks, BlockFamilies).</summary>
+public enum BShape : ushort { Block, Platte, Wand, Halbblock, Treppe, Schraege, Fenster, Balken, Saeule, Gelaender, Tuerrahmen, Dachfirst, Kaminoeffnung, Schornstein }
 public enum BMat : byte { Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton }
 
 /// <summary>Eigenes Bauteil (gespeichert): Rasterzelle 1 m, Form, Material, Drehung, Zustand.</summary>
@@ -15,7 +16,11 @@ public sealed class BuildRec
     public int X, Y, Z;
     public BShape Shape;
     public BMat Mat;
-    public int Rot;              // Wand: 0 quer zu Z (verläuft in X), 1 quer zu X
+    public int Rot;              // Lage (Blocks.Rotate): Bit 0–1 Drehung, 2–4 Oberseite, 5 gespiegelt. Wand: 0 quer zu Z, 1 quer zu X
+    /// <summary>Formschlüssel im Spielstand (Blocks.Keys): findet Katalogformen auch, wenn sich Kennungen verschieben.</summary>
+    public string Key;
+    /// <summary>Mit Formbausätzen gesetzt (Rückbau gibt Sätze zurück).</summary>
+    public bool Kit;
     public float Hp;
     public bool Grounded;        // steht auf Gelände oder einem Gebäude der Welt
     public bool Alive = true;
@@ -57,15 +62,23 @@ public sealed class BaseBuilder
     public static string StationName(BMat m) => m switch { BMat.Holz => "Werkbank", BMat.Blech or BMat.Stahl => "Schmiede", _ => "Betonmischer" };
 
     /// <summary>Bauteile werden vorher an Stationen hergestellt (Kapitel 08): Holz an der Werkbank, Blech an der Schmiede, Beton am Betonmischer.</summary>
-    public static string ItemOf(BShape s, BMat m) => $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}";
-    public static (string id, int n)[] Cost(BShape s, BMat m) => new[] { (ItemOf(s, m), 1) };
+    public static string ItemOf(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}" : KitOf(m);
+    /// <summary>Formbausatz je Material (M2-27b, wie im Vorbild): ein Satz = ¼ Würfel; die Form wird erst beim Setzen gewählt.</summary>
+    public static string KitOf(BMat m) => $"bau_{m.ToString().ToLowerInvariant()}_satz";
+    public static int KitUnits(BShape s) => Blocks.All[(int)s].Units;
+    public static (string id, int n)[] Cost(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? new[] { (ItemOf(s, m), 1) } : new[] { (KitOf(m), KitUnits(s)) };
+    /// <summary>Kosten mit Bestand: alte Formen nehmen ihr eigenes Bauteil, sonst Formbausätze.</summary>
+    public static (string id, int n)[] Cost(BShape s, BMat m, Inventory inv) => (int)s < Blocks.LegacyCount && inv.Count(ItemOf(s, m)) > 0 ? new[] { (ItemOf(s, m), 1) } : new[] { (KitOf(m), KitUnits(s)) };
     public static string RepairItem(BMat m) => m switch { BMat.Holz => "brett", BMat.Blech or BMat.Stahl => "blech", BMat.Ziegel => "ziegel", BMat.Putz => "lehm", _ => "betonmischung" };
     /// <summary>Geformte Blöcke (ab Halbblock) nutzen den Blockkatalog mit Kollision nach Form; Block, Boden, Wand bleiben Kästen.</summary>
     public static bool IsShaped(BShape s) => (int)s >= (int)BShape.Halbblock;
+    /// <summary>Gekippte oder gespiegelte Platten und Wände laufen ebenfalls über den Katalog.</summary>
+    public static bool IsShaped(BShape s, int rot) => IsShaped(s) || (rot & ~3) != 0;
 
     public static (Vector3 c, Vector3 s) Geometry(BuildRec r)
     {
         var c = new Vector3((r.X + 0.5f) * Cell, r.Y * Cell, (r.Z + 0.5f) * Cell);
+        if ((r.Rot & ~3) != 0) return GeoShaped(r);
         return r.Shape switch
         {
             BShape.Block => (c + new Vector3(0, 0.5f, 0), new Vector3(1, 1, 1)),
@@ -92,6 +105,9 @@ public sealed class BaseBuilder
     /// <summary>Spannweite je lebendem Teil (0 = steht auf dem Boden), int.MaxValue = ohne Halt.</summary>
     public Dictionary<int, int> Spans() => Solve(out _, out _);
 
+    /// <summary>Trägt wie ein Sparren (schräg ohne Spannweitenverlust): alle Formen der Kategorie Dach.</summary>
+    public static bool IsRafter(BuildRec r) => r.Shape is BShape.Schraege or BShape.Dachfirst || ((int)r.Shape < Blocks.Count && Blocks.All[(int)r.Shape].Cat == "Dach");
+
     /// <summary>Halt suchen (kürzester Weg zur Stütze); liefert auch den tragenden Nachbarn und die Reihenfolge (Stütze zuerst).</summary>
     private Dictionary<int, int> Solve(out Dictionary<int, int> parent, out List<int> order)
     {
@@ -114,6 +130,9 @@ public sealed class BaseBuilder
                 dist[j] = nd; par[j] = i; pq.Enqueue(j, (nd, Recs[j].Y));
             }
             Relax((r.X, r.Y + 1, r.Z), d);          // nach oben ohne Verlust
+            // Sparren-Regel: Dachformen (Schrägen, First, Dachplatten, Giebelwände) tragen schräg von der Zelle darunter ohne Verlust
+            foreach (var c in new[] { (r.X + 1, r.Y + 1, r.Z), (r.X - 1, r.Y + 1, r.Z), (r.X, r.Y + 1, r.Z + 1), (r.X, r.Y + 1, r.Z - 1) })
+                if (_cell.TryGetValue(c, out int rj) && IsRafter(Recs[rj])) Relax(c, d);
             Relax((r.X + 1, r.Y, r.Z), d + 1);
             Relax((r.X - 1, r.Y, r.Z), d + 1);
             Relax((r.X, r.Y, r.Z + 1), d + 1);
@@ -149,7 +168,7 @@ public sealed class BaseBuilder
     public Func<(int x, int y, int z), bool> GroundProbe;
 
     /// <summary>Würde ein neues Teil an dieser Zelle halten? Gibt die Spannweite oder -1 zurück.</summary>
-    public int SpanIfPlaced((int x, int y, int z) c, BMat m, bool grounded)
+    public int SpanIfPlaced((int x, int y, int z) c, BMat m, bool grounded, BShape s = BShape.Block)
     {
         if (grounded) return 0;
         var sp = Spans();
@@ -157,14 +176,19 @@ public sealed class BaseBuilder
         void N((int, int, int) n, int add) { if (_cell.TryGetValue(n, out int j) && sp.TryGetValue(j, out int d)) best = Math.Min(best, d + add); }
         N((c.x, c.y - 1, c.z), 0);
         N((c.x + 1, c.y, c.z), 1); N((c.x - 1, c.y, c.z), 1); N((c.x, c.y, c.z + 1), 1); N((c.x, c.y, c.z - 1), 1);
+        if (IsRafter(new BuildRec { Shape = s }))
+        { N((c.x + 1, c.y - 1, c.z), 0); N((c.x - 1, c.y - 1, c.z), 0); N((c.x, c.y - 1, c.z + 1), 0); N((c.x, c.y - 1, c.z - 1), 0); }
         return best <= Span(m) ? best : -1;
     }
 
     public string Missing(BShape s, BMat m, Inventory inv)
     {
         string id = ItemOf(s, m);
-        if (inv.Count(id) > 0) return null;
-        return $"kein {Inventory.Defs[id].Name} im Rucksack (herstellen an der {StationName(m)})";
+        if ((int)s < Blocks.LegacyCount && inv.Count(id) > 0) return null;
+        string kit = KitOf(m); int need = KitUnits(s);
+        if (inv.Count(kit) >= need) return null;
+        if ((int)s < Blocks.LegacyCount) return $"kein {Inventory.Defs[id].Name} und keine {need} × {Inventory.Defs[kit].Name} im Rucksack (herstellen an der {StationName(m)})";
+        return $"{need} × {Inventory.Defs[kit].Name} nötig, {inv.Count(kit)} dabei (herstellen an der {StationName(m)})";
     }
 
     /// <summary>Setzen. Prüft Platz, Material und Halt; bucht das Material.</summary>
@@ -175,9 +199,10 @@ public sealed class BaseBuilder
         if (c.y * Cell < _w.BedrockY) return "Grundgestein";
         var miss = Missing(s, m, inv);
         if (miss != null) return miss;
-        if (SpanIfPlaced(c, m, grounded) < 0) return $"kein Halt (höchstens {Span(m)} Felder frei auskragend, {MatName(m)})";
-        foreach (var (id, n) in Cost(s, m)) inv.Take(id, n);
-        Add(new BuildRec { X = c.x, Y = c.y, Z = c.z, Shape = s, Mat = m, Rot = rot, Grounded = grounded, Hp = MaxHp(s, m) });
+        if (SpanIfPlaced(c, m, grounded, s) < 0) return $"kein Halt (höchstens {Span(m)} Felder frei auskragend, {MatName(m)})";
+        var paid = Cost(s, m, inv);
+        foreach (var (id, n) in paid) inv.Take(id, n);
+        Add(new BuildRec { X = c.x, Y = c.y, Z = c.z, Shape = s, Mat = m, Rot = rot, Grounded = grounded, Hp = MaxHp(s, m), Key = Blocks.Keys[(int)s], Kit = paid[0].id == KitOf(m) });
         _dirty = true;   // Traglast neu rechnen
         return null;
     }
@@ -186,11 +211,20 @@ public sealed class BaseBuilder
     public int Add(BuildRec r)
     {
         int idx = Recs.Count;
+        // Spielstand: Katalogformen über den Schlüssel finden (Kennungen können sich mit neuen Familien verschieben)
+        if (r.Key != null)
+        {
+            int k = Blocks.Find(r.Key);
+            if (k >= 0) r.Shape = (BShape)k;
+            else { GD.PushWarning($"Bauen: unbekannter Formschlüssel „{r.Key}“ bei {r.X},{r.Y},{r.Z} – als Block geladen (Beta P2-9)"); r.Shape = BShape.Block; r.Key = Blocks.Keys[0]; }
+        }
+        if ((int)r.Shape >= Blocks.Count) r.Shape = BShape.Block;
+        r.Key ??= Blocks.Keys[(int)r.Shape];
         Recs.Add(r);
         if (!r.Alive) return idx;
         var (c, s) = Geometry(r);
-        var piece = IsShaped(r.Shape)
-            ? new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)r.Shape, Rot4 = (byte)(r.Rot & 3), Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = new Vector3((r.X + 0.5f) * Cell, (r.Y + 0.5f) * Cell, (r.Z + 0.5f) * Cell), S = Vector3.One, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) }
+        var piece = IsShaped(r.Shape, r.Rot)
+            ? new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)r.Shape, Rot4 = (byte)(r.Rot & 63), Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = new Vector3((r.X + 0.5f) * Cell, (r.Y + 0.5f) * Cell, (r.Z + 0.5f) * Cell), S = Vector3.One, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) }
             : new Piece { Kind = PieceKind.Box, Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = c, S = s, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) };
         int pid = St.AddLive(piece);
         St.Pieces[pid].Hp = Math.Clamp(r.Hp, 1, MaxHp(r.Shape, r.Mat));
@@ -257,7 +291,9 @@ public sealed class BaseBuilder
         if (!r.Alive) return false;
         var pc = St.Pieces[_piece[idx]];
         bool whole = pc.Hp >= pc.MaxHp * 0.5f;
-        if (whole) inv.Add(ItemOf(r.Shape, r.Mat), 1); else inv.Add(RepairItem(r.Mat), 1);
+        if (whole && r.Kit) inv.Add(KitOf(r.Mat), KitUnits(r.Shape));
+        else if (whole) inv.Add(ItemOf(r.Shape, r.Mat), (int)r.Shape < Blocks.LegacyCount ? 1 : KitUnits(r.Shape));
+        else inv.Add(RepairItem(r.Mat), 1);
         St.Kill(_piece[idx], false);
         return whole;
     }
@@ -276,7 +312,7 @@ public sealed class BaseBuilder
         float frac = pc.Hp / pc.MaxHp;
         var nm = (BMat)((int)r.Mat + 1);
         St.Kill(_piece[idx], false);
-        Add(new BuildRec { X = r.X, Y = r.Y, Z = r.Z, Shape = r.Shape, Mat = nm, Rot = r.Rot, Grounded = r.Grounded, Hp = MaxHp(r.Shape, nm) * MathF.Max(frac, 0.5f) });
+        Add(new BuildRec { X = r.X, Y = r.Y, Z = r.Z, Shape = r.Shape, Key = r.Key, Kit = r.Kit, Mat = nm, Rot = r.Rot, Grounded = r.Grounded, Hp = MaxHp(r.Shape, nm) * MathF.Max(frac, 0.5f) });
         _dirty = true;
         return null;
     }

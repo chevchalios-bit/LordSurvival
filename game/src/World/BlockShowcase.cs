@@ -1,0 +1,126 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+
+namespace LordSurvival.World;
+
+/// <summary>
+/// Formen-Schau für die Spiel-Vorschau-Szene des Technical Artist (docs/VORSCHAU.md, --klasse LordSurvival.World.BlockShowcase).
+/// Baut Formen aus dem Blockkatalog mit demselben Weg wie im Spiel (Structure, Abschnittsnetz, Art.BlockMaterial).
+/// Steuerung über Umgebungsvariablen, weil die Szene der Klasse keine Schalter weiterreicht:
+///   LS_FORMEN   Kategorie (z. B. „Rampen und Keile“), Gruppe oder Schlüsselliste mit Komma; Standard: Querschnitt aller Kategorien
+///   LS_MAT      Baustoff (holz, ziegel, beton …), Standard ziegel
+///   LS_STUFE    Zerstörungsstufe 0–4
+///   LS_KOLLISION=1  Kollisionsteile als helle Kanten einblenden (Nachweis „Kollision nach Form“)
+///   LS_ANZAHL   höchstens so viele Formen (Standard 24), LS_LAGE Lage (rot) für alle Formen
+///   LS_WAND     „4x3“: Wand aus diesen Formen nebeneinander und übereinander (Fugen über Formgrenzen)
+/// </summary>
+public partial class BlockShowcase : Node3D
+{
+    public override void _Ready()
+    {
+        string sel = System.Environment.GetEnvironmentVariable("LS_FORMEN") ?? "";
+        var mat = Enum.TryParse<BMat>(System.Environment.GetEnvironmentVariable("LS_MAT") ?? "ziegel", true, out var bm) ? bm : BMat.Ziegel;
+        int stage = int.TryParse(System.Environment.GetEnvironmentVariable("LS_STUFE"), out var s) ? Math.Clamp(s, 0, 4) : 0;
+        bool allStages = System.Environment.GetEnvironmentVariable("LS_STUFE") == "alle";   // Stufen 0–4 nebeneinander, je 7 m versetzt
+        int max = int.TryParse(System.Environment.GetEnvironmentVariable("LS_ANZAHL"), out var a) ? a : 24;
+        int rot = int.TryParse(System.Environment.GetEnvironmentVariable("LS_LAGE"), out var r) ? r : 0;
+        bool col = System.Environment.GetEnvironmentVariable("LS_KOLLISION") == "1";
+        string wall = System.Environment.GetEnvironmentVariable("LS_WAND");
+
+        var ids = Select(sel).Take(max).ToList();
+        GD.Print($"FORMENSCHAU: {ids.Count} Formen ({sel}), {mat}, Stufe {stage}");
+        var st = new Structure(9, "Formenschau", 12);
+        float hp = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[stage];
+        var placed = new List<(int id, Vector3 origin, int rot)>();
+        if (!string.IsNullOrEmpty(wall))
+        {
+            var wm = wall.Split('x'); int bw = int.Parse(wm[0]), bh = int.Parse(wm[1]);
+            // LS_MISCH=1: zwischen je zwei Formen ein Vollwürfel (Fugen zwischen ungleichen Formen: Schräge an Würfel, Rund an Platte …)
+            bool mix = System.Environment.GetEnvironmentVariable("LS_MISCH") == "1";
+            int step = mix ? 2 : 1;
+            for (int y = 0; y < bh; y++) for (int x = 0; x < bw; x++)
+            {
+                int id = ids.Count == 0 ? 0 : ids[(y * bw + x) % ids.Count];
+                placed.Add((id, new Vector3(x * step - bw * step / 2f, y, 0), rot));
+                if (mix && x < bw - 1) placed.Add((0, new Vector3(x * step + 1 - bw * step / 2f, y, 0), 0));
+            }
+        }
+        else
+        {
+            int cols = (int)MathF.Ceiling(MathF.Sqrt(ids.Count * 1.6f));
+            for (int i = 0; i < ids.Count; i++)
+            {
+                int cx = i % cols, cz = i / cols;
+                placed.Add((ids[i], new Vector3((cx - cols / 2f) * 1.6f, 0, -cz * 1.6f), rot));
+            }
+        }
+        var hps = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f };
+        for (int sg = allStages ? 0 : stage; sg <= (allStages ? 4 : stage); sg++)
+            foreach (var (id, o, ro) in placed)
+            {
+                var oo = allStages ? o + new Vector3(sg * 7f, 0, 0) : o;
+                int pid = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)id, Rot4 = (byte)ro, Mat = Mat.Brick, Block = (sbyte)mat, C = oo + new Vector3(0.5f, 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
+                st.Pieces[pid].Hp = 1000f * hps[sg];
+            }
+        AddChild(st.Instantiate());
+        // Maßstabsfigur (docs/MASSSTAB.md): Spielerkapsel 1,80 m hoch, Ø 0,64 m, neutralgrau, links neben den Formen
+        if (System.Environment.GetEnvironmentVariable("LS_FIGUR") != "0")
+        {
+            float minX = placed.Count > 0 ? placed.Min(q => q.origin.X) : 0, maxZ = placed.Count > 0 ? placed.Max(q => q.origin.Z) : 0;
+            for (int sg = 0; sg <= (allStages ? 4 : 0); sg++)
+            {
+                var fig = new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.32f, Height = 1.8f }, Name = "Massstabsfigur_1_80m" };
+                fig.MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.55f, 0.55f), Roughness = 0.8f };
+                fig.Position = new Vector3(minX - 0.6f + sg * 7f, 0.9f, maxZ + 0.5f);   // in der Ebene der Formen, sonst täuscht die Perspektive
+                AddChild(fig);
+                GD.Print($"FORMENSCHAU Maßstabsfigur 1,80 m bei {fig.Position.X:0.0} {fig.Position.Z:0.0}");
+            }
+        }
+        if (col) AddChild(CollisionOverlay(placed));
+        // Liste für den Bericht
+        foreach (var (id, o, _) in placed.Take(64)) GD.Print($"FORMENSCHAU {id} {Blocks.Keys[id]} | {Blocks.Names[id]} | {Blocks.All[id].Cat} | {Blocks.Triangles(id)} Dreiecke | Kollision {Blocks.Shapes[id].Length} Teile | bei {o.X:0.0} {o.Z:0.0}");
+    }
+
+    private static IEnumerable<int> Select(string sel)
+    {
+        if (string.IsNullOrWhiteSpace(sel))
+        {
+            // Querschnitt: aus jeder Kategorie die ersten Gruppen
+            foreach (var c in Blocks.Categories)
+                foreach (var g in Blocks.All.Where(d => d.Cat == c).GroupBy(d => d.Group).Take(2))
+                    yield return g.First().Id;
+            yield break;
+        }
+        if (sel.Contains(',') || Blocks.Find(sel) >= 0)
+        {
+            foreach (var k in sel.Split(',')) { int i = Blocks.Find(k.Trim()); if (i >= 0) yield return i; }
+            yield break;
+        }
+        foreach (var d in Blocks.All.Where(d => d.Cat == sel || d.Group == sel)) yield return d.Id;
+    }
+
+    /// <summary>Kanten aller Kollisionsteile (dieselben konvexen Teile wie die Kollision), unbeleuchtet und immer sichtbar.</summary>
+    private static MeshInstance3D CollisionOverlay(List<(int id, Vector3 origin, int rot)> placed)
+    {
+        var im = new ImmediateMesh();
+        im.SurfaceBegin(Mesh.PrimitiveType.Lines);
+        foreach (var (id, o, ro) in placed)
+            foreach (var p in Blocks.Shapes[id])
+            {
+                var w = Blocks.WorldPoints(p, o, ro);
+                var done = new HashSet<(int, int)>();
+                foreach (var f in p.F)
+                    for (int k = 0; k < f.Length; k++)
+                    {
+                        int u = f[k], v = f[(k + 1) % f.Length];
+                        if (!done.Add((Math.Min(u, v), Math.Max(u, v)))) continue;
+                        im.SurfaceAddVertex(w[u]); im.SurfaceAddVertex(w[v]);
+                    }
+            }
+        im.SurfaceEnd();
+        var m = new StandardMaterial3D { ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, AlbedoColor = new Color(0.2f, 1f, 0.9f), NoDepthTest = true };
+        return new MeshInstance3D { Mesh = im, MaterialOverride = m, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+    }
+}

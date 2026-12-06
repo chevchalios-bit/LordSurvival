@@ -68,11 +68,17 @@ public static class TestRunner
         Run(TreasureTest);
         Run(CraftTest);
         Run(BuildTest);
+        Run(ContainerTest);
         Run(BlockCatalogTest);
+        Run(BlockFormsTest);
+        Run(SeeThroughTest);
+        Run(BlockBreakTest);
+        Run(SameOutlineTest);
         Run(SeatingTest);
         Run(FireplaceTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
+        Run(TerrainInHousesTest);
         Run(DamageStageTest);
         Run(InfectionTest);
         Run(MigrationTest);
@@ -111,7 +117,7 @@ public static class TestRunner
         var only = System.Environment.GetEnvironmentVariable("LS_TEST");
         if (!string.IsNullOrEmpty(only) && !only.Split(',').Contains(a.Method.Name)) return;
         try { a(); }
-        catch (Exception e) { Check(a.Method.Name, false, "Ausnahme: " + e.Message.Replace("|", "/")); }
+        catch (Exception e) { Check(a.Method.Name, false, "Ausnahme: " + (e.InnerException?.Message ?? e.Message).Replace("|", "/")); }
     }
 
     // Kapitel 01 Probe: zwei Welten mit gleichem Seed vergleichen
@@ -663,7 +669,7 @@ public static class TestRunner
         var inv = new Inventory();
         inv.Add("rohr", 1, 1); inv.Add("rohr", 1, 4); inv.Add("holz", 5);
         bool sync = inv.Inst["rohr"].Count == 2 && !inv.Inst.ContainsKey("holz");
-        bool best = inv.Best("rohr").Q == 4 && Craft.Damage(inv) > Craft.BaseDamage("rohr");
+        bool best = inv.Best("rohr").Q == 4 && Craft.Damage(inv, "rohr") > Craft.BaseDamage("rohr");
         int uses = 0;
         while (!inv.Wear("rohr") && uses < 10000) uses++;
         bool broke = inv.Count("rohr") == 1 && inv.Best("rohr").Q == 1 && uses > 200 * (0.7f + 0.15f * 4) - 3 && uses < 200 * (0.7f + 0.15f * 4) + 3;
@@ -1092,6 +1098,26 @@ public static class TestRunner
         Check("Zerstörungsstufen je Block: 75/50/25/10 %, Farbe und Alpha je Stufe, Wechsel gemeldet", problems.Count == 0, problems.Count == 0 ? "5 Zustände, 4 Wechsel" : string.Join("; ", problems));
     }
 
+    private static void TerrainInHousesTest()
+    {
+        // Lord-Fund 6.12. 18:08: kein Gelände über dem Fußboden in begehbaren Gebäuden; Grundwelt-Hash bleibt
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        int pts = 0, above = 0; string worst = "";
+        float maxOver = 0;
+        foreach (var b in w.Houses)
+        {
+            var fp = b.Footprint.Grow(-0.3f);
+            for (float x = fp.Position.X; x <= fp.End.X; x += 0.5f)
+                for (float z = fp.Position.Y; z <= fp.End.Y; z += 0.5f)
+                {
+                    pts++;
+                    float over = w.Height(x, z) - b.BaseY;
+                    if (over > 0.02f) { above++; if (over > maxOver) { maxOver = over; worst = $"{b.Kind} bei {b.Center.X:0}/{b.Center.Y:0}"; } }
+                }
+        }
+        Check("Kein Gelände im Gebäude", above == 0, $"{w.Houses.Count} begehbare Gebäude, {pts} Messpunkte, darüber {above}" + (above > 0 ? $", max {maxOver:0.00} m ({worst})" : ""));
+    }
+
     private static void FractureMeshTest()
     {
         // Krater (Master v18 04d, QS-Sperre 6.12. 16:56): Netz geschlossen, einheitlich nach außen, ohne Überstand über die Hülle
@@ -1099,18 +1125,20 @@ public static class TestRunner
         Fracture.Debug = true;
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var probes = new List<(string name, Func<Fracture.Field> mk, Vector3 c)>();
-        for (int sh = 0; sh < Blocks.Shapes.Length; sh++) { int s2 = sh; probes.Add((Blocks.Keys[sh], () => Fracture.ForShape(s2, new Vector3(3, 1, -2), s2 % 4), new Vector3(3.5f, 1.5f, -1.5f))); }
+        int kstep = int.TryParse(System.Environment.GetEnvironmentVariable("LS_KRATER_SCHRITT"), out var ks) ? Math.Max(1, ks) : 13;
+        for (int sh = 0; sh < Blocks.Shapes.Length; sh += sh < Blocks.LegacyCount ? 1 : kstep) { if (!Blocks.CraterOk(sh)) continue; int s2 = sh; probes.Add((Blocks.Keys[sh], () => Fracture.ForShape(s2, new Vector3(3, 1, -2), s2 % 4), new Vector3(3.5f, 1.5f, -1.5f))); }
         probes.Add(("kasten", () => Fracture.ForBox(new Vector3(0, 1, 0), new Vector3(2.4f, 0.3f, 1.2f), new Basis(Vector3.Up, 0.4f)), new Vector3(0, 1, 0)));
-        var worst = "";
+        var worst = ""; string maxName = ""; var overCap = new HashSet<string>();
         foreach (var (name, mk, c) in probes)
             for (int stage = 1; stage <= 4; stage++)
-                for (int seed = 1; seed <= 3; seed++)
+                for (int seed = 1; seed <= 4; seed++)
                 {
                     var f = mk();
                     var b = new MeshBuilder();
-                    Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, new Color(1, 1, 1, 1));
+                    var kind = (Fracture.Break)((seed - 1) % 4);   // je Saat ein Baustoff: Holz, Ziegel, Beton, Metall
+                    Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, new Color(1, 1, 1, 1), kind);
                     meshes++;
-                    int nt = b.V.Count / 3; totalTris += nt; maxTris = Math.Max(maxTris, nt);
+                    int nt = b.V.Count / 3; totalTris += nt; if (nt > maxTris) maxName = name; maxTris = Math.Max(maxTris, nt); if (nt > 8000) overCap.Add(name);
                     var edges = new Dictionary<(int, int), int>();
                     var tv = Fracture.DebugVerts; var tt = Fracture.DebugTris;
                     double vol = 0;
@@ -1133,8 +1161,20 @@ public static class TestRunner
                     if (bad && worst == "") worst = $"{name} Stufe {stage} Saat {seed}";
                 }
         Fracture.Debug = false;
-        bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0;
-        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({Blocks.Shapes.Length} Formen + Kasten × 4 Stufen × 3), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
+        // Spielweg (BlockBreak.Damaged): Formen über der Obergrenze fallen auf Bruchstücke zurück, nie mehr als 8.000 Dreiecke
+        int capped = 0, gameMax = 0;
+        foreach (var key in overCap)
+        {
+            int sh = Blocks.Find(key); if (sh < 0) continue;
+            for (int stage = 1; stage <= 4; stage++)
+            {
+                var gb = new MeshBuilder(); Blocks.Mesh(gb, sh, new Vector3(3, 1, -2), sh % 4, Colors.White);
+                int nt = BlockBreak.Damaged(gb, 0, sh, new Vector3(3, 1, -2), sh % 4, new Vector3(3.5f, 1.5f, -1.5f), stage, 31 + stage, Colors.White, Fracture.Break.Ziegel);
+                gameMax = Math.Max(gameMax, nt); if (nt > BlockBreak.MaxTris) capped++;
+            }
+        }
+        bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0 && capped == 0;   // Obergrenze je beschädigtem Block (Code-QS, Stand 0.41: max 7.856)
+        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({probes.Count - 1} Formen (alle ersten, jede {kstep}. weitere mit Kratern; {Blocks.All.Count(d => !Blocks.CraterOk(d.Id))} dünne oder kleine Formen brechen stückweise ab, BlockBreakTest) + Kasten × 4 Stufen × 4 Baustoffe), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke ({maxName}), über 8.000 im Rohkrater: {overCap.Count} Formen ({string.Join(" ", overCap.Take(8))}) → im Spiel Bruchstücke, Spielweg max {gameMax} Dreiecke, über der Grenze {capped}, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
     }
 
     private static void BlockLimitTest()
@@ -1154,13 +1194,344 @@ public static class TestRunner
         Check("Block-Limit oben und unten", good, $"Grundgestein {w.BedrockY:0} m, Gelände {lo:0}–{hi:0} m, Baugrenze {w.BuildMaxY:0} m; darüber: {over}; darunter: {under}; oberster Block: {ok ?? "ok"}");
     }
 
+    private static void BlockFormsTest()
+    {
+        // Blockvielfalt (Board M2-27b, Master v18 04d): mindestens so viele Formen wie das Vorbild (2.247 Formen gezählt in shapes.xml),
+        // jede Form geschlossen und nach außen gerichtet, in allen 48 Lagen innerhalb der Zelle, Kollision je Teil, keine Dubletten,
+        // feste Schlüssel, Setzen mit Formbausätzen, Spielstand über Schlüssel
+        var problems = new List<string>();
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        int n = Blocks.Count;
+        long buildMs = sw.ElapsedMilliseconds;
+        int tris = 0, maxTris = 0, parts = 0; string maxName = "";
+        var keys = new HashSet<string>();
+        var perCat = new Dictionary<string, int>();
+        foreach (var d in Blocks.All)
+        {
+            if (!keys.Add(d.Key)) problems.Add("Schlüssel doppelt: " + d.Key);
+            if (!Blocks.Categories.Contains(d.Cat)) problems.Add($"{d.Key}: Kategorie {d.Cat}");
+            perCat[d.Cat] = perCat.GetValueOrDefault(d.Cat) + 1;
+            if (d.Volume < 0.0005f || d.Volume > 1.001f) problems.Add($"{d.Name}: Volumen {d.Volume:0.0000}");
+            int t = Blocks.Triangles(d.Id); tris += t; if (t > maxTris) { maxTris = t; maxName = d.Name; }
+            foreach (var p in d.Parts)
+            {
+                parts++;
+                // geschlossen: jede Kante genau zweimal, gegenläufig
+                var edges = new Dictionary<(int, int), int>();
+                foreach (var f in p.F) for (int k = 0; k < f.Length; k++) { var e = (f[k], f[(k + 1) % f.Length]); edges[e] = edges.GetValueOrDefault(e) + 1; }
+                bool closed = edges.All(e => e.Value == 1 && edges.ContainsKey((e.Key.Item2, e.Key.Item1)));
+                if (!closed) { problems.Add($"{d.Name} ({d.Key}): Teil nicht geschlossen"); break; }
+                // nach außen: Flächennormale zeigt vom Schwerpunkt weg
+                var c = Vector3.Zero; foreach (var q in p.P) c += q; c /= p.P.Length;
+                for (int i = 0; i < p.F.Length; i++)
+                    if (p.Normal(i).Dot(p.P[p.F[i][0]] - c) < -1e-4f) { problems.Add($"{d.Name} ({d.Key}): Fläche nach innen"); break; }
+                foreach (var q in p.P)
+                    if (q.X < -1e-3f || q.Y < -1e-3f || q.Z < -1e-3f || q.X > 1.001f || q.Y > 1.001f || q.Z > 1.001f) { problems.Add($"{d.Name} ({d.Key}): ragt aus der Zelle"); break; }
+            }
+            if (problems.Count > 30) break;
+        }
+        float colDev = 0;
+        // Lagen: alle 48 bleiben in der Zelle (alle Formen), Spiegeln kehrt die Flächen richtig
+        foreach (var d in Blocks.All)
+            foreach (int rot in Blocks.Orientations())
+            {
+                var (mn, mx) = Blocks.Bounds(d.Id, Vector3.Zero, rot);
+                if (mn.X < -1e-3f || mn.Y < -1e-3f || mn.Z < -1e-3f || mx.X > 1.001f || mx.Y > 1.001f || mx.Z > 1.001f) { problems.Add($"{d.Name} Lage {rot} ragt heraus"); break; }
+                var mb = new MeshBuilder();
+                Blocks.Mesh(mb, d.Id, Vector3.Zero, rot, Colors.White);
+                // Netz nach außen: Summe der signierten Volumen positiv (Godot: Dreieck a,b,c mit Normale (c−a)×(b−a))
+                float vol = 0;
+                for (int i = 0; i + 2 < mb.V.Count; i += 3) vol += mb.V[i].Dot(mb.V[i + 2].Cross(mb.V[i + 1]));
+                if (vol / 6f < 0) { problems.Add($"{d.Name} Lage {rot}: Netz nach innen"); break; }
+                var col = Blocks.Collision(d.Id, Vector3.Zero, rot);
+                if (col.Count != d.Parts.Length) { problems.Add($"{d.Name}: Kollision nicht je Teil"); break; }
+                // Abweichung Kollision ↔ Sichtnetz (Bau-QS: ≤ 2 cm): Ecken der Kollisionsformen gegen die Netzpunkte, beidseitig
+                var cp = new List<Vector3>();
+                foreach (var (sh, xf) in col)
+                {
+                    if (sh is BoxShape3D bx) { var hs = bx.Size / 2; for (int c = 0; c < 8; c++) cp.Add(xf * new Vector3((c & 1) == 0 ? -hs.X : hs.X, (c & 2) == 0 ? -hs.Y : hs.Y, (c & 4) == 0 ? -hs.Z : hs.Z)); }
+                    else if (sh is ConvexPolygonShape3D cv) foreach (var q in cv.Points) cp.Add(xf * q);
+                }
+                var mv = mb.V.Distinct().ToList();
+                float dev = 0;
+                foreach (var q in cp) dev = MathF.Max(dev, mv.Min(v => v.DistanceTo(q)));
+                foreach (var v in mv) dev = MathF.Max(dev, cp.Min(q => q.DistanceTo(v)));
+                colDev = MathF.Max(colDev, dev);
+                if (dev > 0.02f) { problems.Add($"{d.Name} Lage {rot}: Kollision weicht {dev * 100:0.0} cm ab"); break; }
+            }
+        // Maßstab M-04 (docs/MASSSTAB.md): Tür aus 2 Zellen (tuer + tuer_sturz) hat lichte Breite ≥ 0,80 m und lichte Höhe ≥ 1,875 m
+        {
+            int tu = Blocks.Find("tuer"), ts = Blocks.Find("tuer_sturz");
+            if (tu < 0 || ts < 0) problems.Add("Tür aus zwei Zellen fehlt");
+            else
+            {
+                float gap = 1, lintel = 2;
+                foreach (var (id, y0) in new[] { (tu, 0f), (ts, 1f) })
+                    foreach (var p in Blocks.Shapes[id])
+                    {
+                        if (p.Max.X - p.Min.X > 0.5f) lintel = MathF.Min(lintel, y0 + p.Min.Y);          // Querteil = Sturz
+                        else gap = MathF.Min(gap, p.Min.X > 0.5f ? p.Min.X - 0.1f : 0.9f - p.Max.X);   // Pfosten innen
+                    }
+                float clearW = 1 - 2 * (1 - gap - 0.8f + 0.1f);
+                bool okW = Blocks.Shapes[tu].All(p => p.Max.X <= 0.1f + 1e-3f || p.Min.X >= 0.9f - 1e-3f) && Blocks.Shapes[ts].Where(p => p.Max.X - p.Min.X < 0.5f).All(p => p.Max.X <= 0.1f + 1e-3f || p.Min.X >= 0.9f - 1e-3f);
+                if (!okW || lintel < 1.875f - 1e-3f) problems.Add($"Tür: lichte Breite/Höhe zu klein (Sturz bei {lintel:0.000} m)");
+            }
+        }
+        // Namen eindeutig (Formenmenü beschriftet Felder mit dem Namen)
+        foreach (var g in Blocks.All.GroupBy(d => d.Name).Where(g => g.Count() > 1).Take(5)) problems.Add($"Name doppelt: {g.Key} ({g.Count()}×)");
+        // Dubletten: kein Paar gleicher Signatur (gedreht/gekippt/gespiegelt)
+        var sigs = new HashSet<string>();
+        foreach (var d in Blocks.All) if (!sigs.Add(Blocks.Signature(d.Parts))) problems.Add("Dublette: " + d.Name);
+        // Setzen mit Formbausatz, Rückbau gibt Sätze zurück, Spielstand über Schlüssel
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var bb = new BaseBuilder(w, 990);
+        var inv = new Inventory();
+        int ramp = Blocks.Find("r_0_4"), arch = Blocks.Find("bg_2_0_0"), stair = Blocks.Find("tww_8_1");
+        if (ramp < 0 || arch < 0 || stair < 0) problems.Add($"Formen fehlen: Rampe {ramp}, Bogen {arch}, Wendeltreppe {stair}");
+        else
+        {
+            int big = Blocks.All.First(x => !x.Legacy && x.Units == 4).Id;
+            inv.Add("bau_holz_satz", 3);
+            string miss = bb.TryPlace((69, 100, 69), (BShape)big, BMat.Holz, 0, true, inv);
+            if (miss == null) problems.Add("Setzen ohne genug Formbausätze möglich");
+            inv.Add("bau_holz_satz", 10);
+            int before = inv.Count("bau_holz_satz");
+            var e1 = bb.TryPlace((70, 100, 70), (BShape)ramp, BMat.Holz, 4 | 32, true, inv);
+            var e2 = bb.TryPlace((71, 100, 70), (BShape)stair, BMat.Holz, 1, true, inv);
+            if (e1 != null || e2 != null) problems.Add($"Setzen: {e1}/{e2}");
+            int used = before - inv.Count("bau_holz_satz");
+            if (used != Blocks.All[ramp].Units + Blocks.All[stair].Units) problems.Add($"Verbrauch {used} Sätze");
+            var ex = bb.Export();
+            if (ex.Count != 2 || ex[0].Key != "r_0_4" || ex[0].Rot != 36) problems.Add("Schlüssel/Lage nicht im Spielstand");
+            var bb2 = new BaseBuilder(w, 989);
+            foreach (var r in ex) { var c = new BuildRec { X = r.X, Y = r.Y, Z = r.Z, Shape = (BShape)7, Key = r.Key, Mat = r.Mat, Rot = r.Rot, Hp = r.Hp, Grounded = r.Grounded, Kit = r.Kit }; bb2.Add(c); }
+            if (bb2.Recs[0].Shape != (BShape)ramp || bb2.St.Pieces[bb2.PieceOfRec(0)].ShapeId != ramp || bb2.St.Pieces[bb2.PieceOfRec(0)].Rot4 != 36) problems.Add("Laden über Schlüssel falsch");
+            int b2 = inv.Count("bau_holz_satz");
+            bb.Dismantle(1, inv);
+            if (inv.Count("bau_holz_satz") - b2 != Blocks.All[stair].Units) problems.Add("Rückbau gibt keine Sätze zurück");
+            // Sparren-Regel: Dachschräge steigt 6 Felder schräg vom Holzwürfel auf (Holz trägt seitlich nur 3)
+            inv.Add("bau_holz", 2); inv.Add("bau_holz_satz", 40);
+            int dp = Blocks.Find("dp_0_8_2"); if (dp < 0) dp = Blocks.All.First(x => x.Key.StartsWith("dp_")).Id;
+            string eb = bb.TryPlace((80, 100, 80), BShape.Block, BMat.Holz, 0, true, inv);
+            for (int k = 1; k <= 6 && eb == null; k++) eb = bb.TryPlace((80 + k, 100 + k, 80), (BShape)dp, BMat.Holz, 0, false, inv);
+            int gwm = Blocks.Find("gw_0_8_w");
+            if (eb == null && gwm >= 0) eb = bb.TryPlace((79, 101, 80), (BShape)gwm, BMat.Holz, 0, false, inv) is string g ? "Giebelwand: " + g : null;
+            if (eb != null) problems.Add("Sparren-Regel: " + eb);
+            if (gwm < 0 || Blocks.Find("gwf_8_w") < 0) problems.Add("Giebelwand/-spitze in Wandstärke fehlt");
+            // jede Form mit jedem Material herstellbar: Formbausatz-Rezept je Material, jede Katalogform braucht 1–4 Sätze
+            foreach (BMat m in Enum.GetValues<BMat>())
+                if (!Craft.All.Any(r => r.Out.id == BaseBuilder.KitOf(m) && r.Out.n == 4)) problems.Add($"kein Formbausatz-Rezept für {m}");
+            foreach (var d in Blocks.All) if (!d.Legacy && (d.Units < 1 || d.Units > 4)) problems.Add($"{d.Key}: {d.Units} Sätze");
+            if (!Craft.All.Any(r => r.Out.id == "bau_holz_satz" && r.Out.n == 4 && r.Station == StationKind.Werkbank)) problems.Add("Formbausatz Holz nicht an der Werkbank");
+        }
+        // Formliste für Doku, POI- und UI-Thread (LS_FORMLISTE=Pfad)
+        var listPath = System.Environment.GetEnvironmentVariable("LS_FORMLISTE");
+        if (!string.IsNullOrEmpty(listPath))
+            System.IO.File.WriteAllLines(listPath, Blocks.All.Select(d => { var (mn, mx) = Blocks.Bounds(d.Id, Vector3.Zero, 0); var sz = mx - mn; return $"{d.Id};{d.Key};{d.Name};{d.Cat};{d.Group};{d.Units};{Blocks.Triangles(d.Id)};{d.Parts.Length};{(Blocks.CraterOk(d.Id) ? "Krater" : "Bruchstücke")};{sz.X:0.000};{sz.Y:0.000};{sz.Z:0.000}"; }).Prepend("Kennung;Schlüssel;Name;Kategorie;Gruppe;Formbausätze;Dreiecke;Kollisionsteile;Schaden;B m;H m;T m"));
+        string cats = string.Join(", ", Blocks.Categories.Select(c => $"{c} {perCat.GetValueOrDefault(c)}"));
+        Check($"Blockvielfalt: {n} Formen (Vorbild 2.247), geschlossen, 48 Lagen, Kollision je Teil, keine Dubletten, Formbausätze, Spielstand über Schlüssel",
+            problems.Count == 0 && n >= 2247,
+            (problems.Count == 0 ? "" : string.Join("; ", problems.Take(12)) + " · ") + $"{cats}; {parts} Teile, Ø {tris / (float)n:0} Dreiecke je Form, höchstens {maxTris} ({maxName}); verworfene Dubletten {Blocks.Duplicates}; Kollision weicht höchstens {colDev * 100:0.00} cm vom Sichtnetz ab (alle Formen × 48 Lagen); Kaltstart Katalog {Blocks.BuildMs} ms (statischer Konstruktor mit Dubletten-Abgleich), Formdaten ≈ {Blocks.MemoryBytes() / 1024} KB");
+    }
+
+    private static void BlockBreakTest()
+    {
+        // Zerstörungsstufen 1–4 für Formen ohne Krater (Bau-QS Runde 3): echte Stücke fehlen, Teile geschlossen, in der Hülle, Bruchflächen markiert,
+        // alle Formen ohne Krater × 48 Lagen (Stufe je Lage wechselnd) und Stufen 1–4 in Grundlage; keine Durchsicht durch Restteile
+        int forms = 0, meshes = 0, open = 0, inverted = 0, outside = 0, noLoss = 0, noBreak = 0, empty = 0; var worst = new List<string>();
+        foreach (var d in Blocks.All)
+        {
+            if (Blocks.CraterOk(d.Id)) continue;
+            forms++;
+            float full = d.Volume;
+            for (int stage = 1; stage <= 4; stage++)
+            {
+                var parts = BlockBreak.Parts(d.Id, stage, d.Id * 3 + stage);
+                float vol = 0; bool brk = false;
+                if (parts.Count == 0) { empty++; continue; }
+                foreach (var (p, cuts) in parts)
+                {
+                    vol += p.Volume();
+                    var edges = new Dictionary<(int, int), int>();
+                    foreach (var f in p.F) for (int k = 0; k < f.Length; k++) { var e = (f[k], f[(k + 1) % f.Length]); edges[e] = edges.GetValueOrDefault(e) + 1; }
+                    if (!edges.All(e => e.Value == 1 && edges.ContainsKey((e.Key.Item2, e.Key.Item1)))) { open++; if (worst.Count < 5) worst.Add($"{d.Key} S{stage} offen"); }
+                    var c = Vector3.Zero; foreach (var q in p.P) c += q; c /= p.P.Length;
+                    for (int i = 0; i < p.F.Length; i++) if (p.Normal(i).Dot(p.P[p.F[i][0]] - c) < -1e-4f) { inverted++; break; }
+                    // innerhalb des unbeschädigten Körpers: jeder Punkt liegt in einem Originalteil
+                    foreach (var q in p.P)
+                    {
+                        bool inside = false;
+                        foreach (var op in Blocks.Shapes[d.Id])
+                        {
+                            bool ok = true;
+                            for (int i = 0; i < op.F.Length; i++) if (op.Normal(i).Dot(q - op.P[op.F[i][0]]) > 2e-3f) { ok = false; break; }
+                            if (ok) { inside = true; break; }
+                        }
+                        if (!inside) { outside++; if (worst.Count < 5) worst.Add($"{d.Key} S{stage} ragt heraus"); break; }
+                    }
+                    foreach (var (cn, cd) in cuts) for (int i = 0; i < p.F.Length; i++) if (p.Normal(i).Dot(cn) > 0.999f) brk = true;
+                }
+                if (vol > full * 0.97f) { noLoss++; if (worst.Count < 5) worst.Add($"{d.Key} S{stage} verliert nichts"); }
+                if (!brk) noBreak++;
+                // Netz in allen Lagen: nach außen, U2 vollständig
+                for (int rot = stage - 1; rot < 48; rot += 4)
+                {
+                    var mb = new MeshBuilder();
+                    BlockBreak.Replace(mb, 0, d.Id, Vector3.Zero, rot, stage, d.Id * 3 + stage, Colors.White);
+                    meshes++;
+                    float sv = 0;
+                    for (int i = 0; i + 2 < mb.V.Count; i += 3) sv += mb.V[i].Dot(mb.V[i + 2].Cross(mb.V[i + 1]));
+                    if (sv <= 0 || mb.U2.Count != mb.V.Count) { inverted++; if (worst.Count < 5) worst.Add($"{d.Key} S{stage} L{rot} Netz"); }
+                }
+            }
+        }
+        Check($"Zerstörungsstufen dünner Formen: {forms} Formen ohne Krater brechen stückweise ab (Stufen 1–4, alle 48 Lagen)",
+            open == 0 && inverted == 0 && outside == 0 && noLoss == 0 && empty == 0,
+            $"{meshes} Netze, offen {open}, nach innen {inverted}, außerhalb {outside}, ohne Verlust {noLoss}, leer {empty}, ohne Bruchfläche {noBreak}" + (worst.Count > 0 ? ", z. B. " + string.Join(", ", worst) : ""));
+    }
+
+    /// <summary>Belegung einer Form im n³-Raster (Punkt in einem Teil, Grenzflächen zählen als belegt).</summary>
+    public static System.Collections.BitArray Occupancy(int shape, int n)
+    {
+        var bits = new System.Collections.BitArray(n * n * n);
+        foreach (var p in Blocks.Shapes[shape])
+        {
+            var pl = new (Vector3 nrm, float d)[p.F.Length];
+            for (int i = 0; i < p.F.Length; i++) { var nn = p.Normal(i); pl[i] = (nn, nn.Dot(p.P[p.F[i][0]])); }
+            int x0 = Math.Max(0, (int)(p.Min.X * n) - 1), x1 = Math.Min(n - 1, (int)(p.Max.X * n) + 1);
+            int y0 = Math.Max(0, (int)(p.Min.Y * n) - 1), y1 = Math.Min(n - 1, (int)(p.Max.Y * n) + 1);
+            int z0 = Math.Max(0, (int)(p.Min.Z * n) - 1), z1 = Math.Min(n - 1, (int)(p.Max.Z * n) + 1);
+            for (int x = x0; x <= x1; x++) for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++)
+            {
+                var q = new Vector3((x + 0.5f) / n, (y + 0.5f) / n, (z + 0.5f) / n);
+                bool inside = true;
+                foreach (var (nrm, d) in pl) if (nrm.Dot(q) - d > 1e-4f) { inside = false; break; }
+                if (inside) bits[(x * n + y) * n + z] = true;
+            }
+        }
+        return bits;
+    }
+
+    private static void SameOutlineTest()
+    {
+        // Gleiche Außenform bei anderer Zerlegung in Teile (Bau-QS 6.12. 20:00): Belegung im 48er-Raster, verglichen über alle 48 Lagen
+        const int N = 48;
+        var perms = new List<int[]>();
+        foreach (int rot in Blocks.Orientations())
+        {
+            var pm = new int[N * N * N];
+            for (int x = 0; x < N; x++) for (int y = 0; y < N; y++) for (int z = 0; z < N; z++)
+            {
+                var r = Blocks.Rotate(new Vector3((x + 0.5f) / N, (y + 0.5f) / N, (z + 0.5f) / N), rot);
+                int rx = Math.Clamp((int)MathF.Floor(r.X * N), 0, N - 1), ry = Math.Clamp((int)MathF.Floor(r.Y * N), 0, N - 1), rz = Math.Clamp((int)MathF.Floor(r.Z * N), 0, N - 1);
+                pm[(x * N + y) * N + z] = (rx * N + ry) * N + rz;
+            }
+            perms.Add(pm);
+        }
+        var occ = new System.Collections.BitArray[Blocks.Count];
+        var seen = new Dictionary<string, int>();
+        var dups = new List<string>();
+        for (int i = 0; i < Blocks.Count; i++)
+        {
+            var b = Occupancy(i, N); occ[i] = b;
+            var keys = new List<string>();
+            foreach (var pm in perms)
+            {
+                var r = new byte[(N * N * N + 7) / 8];
+                for (int k = 0; k < pm.Length; k++) if (b[k]) { int t = pm[k]; r[t >> 3] |= (byte)(1 << (t & 7)); }
+                keys.Add(Convert.ToBase64String(System.Security.Cryptography.SHA1.HashData(r)));
+            }
+            string key = keys.Min(StringComparer.Ordinal);
+            if (seen.TryGetValue(key, out int j)) dups.Add($"{Blocks.Keys[i]}={Blocks.Keys[j]}");
+            else seen[key] = i;
+        }
+        var path = System.Environment.GetEnvironmentVariable("LS_DUBLETTEN");
+        if (!string.IsNullOrEmpty(path)) System.IO.File.WriteAllLines(path, dups);
+        Check($"Gleiche Außenform (Belegung {N}³ über 48 Lagen, unabhängig von der Teilung): keine Dubletten",
+            dups.Count == 0, $"{Blocks.Count} Formen, {dups.Count} Dubletten" + (dups.Count > 0 ? ": " + string.Join(", ", dups.Take(12)) : ""));
+    }
+
+    private static void SeeThroughTest()
+    {
+        // Durchsicht und Löcher (Lord 6.12. 19:33): Strahlen durch jede Form in 3 Lagen; wo die Teile Masse haben, muss das Netz getroffen werden.
+        // Zusätzlich Fugen: Strahlen entlang der Grenzfläche zu einem Nachbarwürfel und zwischen zwei gleichen Formen.
+        int rays = 0, holes = 0, odd = 0, seamHoles = 0; var worst = new List<string>();
+        const int G = 7;
+        float Off(int i) => (i + 0.5f) / G + 0.0137f * ((i * 7 + 3) % 5 - 2) / G;
+        float Off2(int j) => (j + 0.5f) / G + 0.0291f * ((j * 3 + 1) % 7 - 3) / G + 0.0071f;
+        bool Hit(List<Vector3> v, Vector3 o, Vector3 d, out int count)
+        {
+            count = 0; var ts = new List<float>(); var tn = new List<float>();
+            for (int t = 0; t + 2 < v.Count; t += 3)
+            {
+                Vector3 a = v[t], e1 = v[t + 1] - a, e2 = v[t + 2] - a, h = d.Cross(e2);
+                float det = e1.Dot(h); if (MathF.Abs(det) < 1e-9f) continue;
+                float f = 1 / det; var sv = o - a; float u = f * sv.Dot(h); if (u < 0 || u > 1) continue;
+                var q = sv.Cross(e1); float w = f * d.Dot(q); if (w < 0 || u + w > 1) continue;
+                float tt = f * e2.Dot(q);
+                var lst = det > 0 ? ts : tn;   // Eintritt/Austritt getrennt, Treffer auf Dreieckskanten nur einmal zählen
+                if (tt > 0 && !lst.Exists(z => MathF.Abs(z - tt) < 1e-4f)) lst.Add(tt);
+            }
+            count = ts.Count - tn.Count;   // geschlossene Körper: gleich viele Ein- wie Austritte
+            return ts.Count + tn.Count > 0;
+        }
+        bool Solid(int sh, int rot, Vector3 o, Vector3 d)
+        {
+            foreach (var p in Blocks.Shapes[sh])
+            {
+                var pl = Blocks.Planes(p, Vector3.Zero, rot);
+                for (int k = 1; k < 80; k++)
+                {
+                    var x = o + d * (k / 80f * 1.4f);
+                    bool inside = true;
+                    foreach (var (n, dd) in pl) if (n.Dot(x) - dd > -2e-3f) { inside = false; break; }
+                    if (inside) return true;
+                }
+            }
+            return false;
+        }
+        var axes = new[] { (Vector3.Right, 0), (Vector3.Up, 1), (Vector3.Back, 2) };
+        bool allRots = System.Environment.GetEnvironmentVariable("LS_LAGEN_ALLE") == "1";   // langer Lauf: alle 48 Lagen
+        foreach (var def in Blocks.All)
+            foreach (int rot in allRots ? Blocks.Orientations().ToArray() : new[] { 0, def.Id % 48, (def.Id * 7 + 13) % 48 })
+            {
+                var mb = new MeshBuilder();
+                Blocks.Mesh(mb, def.Id, Vector3.Zero, rot, new Color(1, 1, 1));
+                var partV = new List<List<Vector3>>();
+                foreach (var part in Blocks.Shapes[def.Id])
+                {
+                    var one = new List<Vector3>(); var w = Blocks.WorldPoints(part, Vector3.Zero, rot); bool mir = Blocks.Mirrored(rot);
+                    foreach (var f in part.F) for (int k = 1; k + 1 < f.Length; k++) { one.Add(w[f[0]]); one.Add(mir ? w[f[k]] : w[f[k + 1]]); one.Add(mir ? w[f[k + 1]] : w[f[k]]); }
+                    partV.Add(one);
+                }
+                foreach (var (d, ax) in axes)
+                    for (int i = 0; i < G; i++) for (int j = 0; j < G; j++)
+                    {
+                        var o = ax == 0 ? new Vector3(-0.2f, Off(i), Off2(j)) : ax == 1 ? new Vector3(Off(i), -0.2f, Off2(j)) : new Vector3(Off(i), Off2(j), -0.2f);
+                        rays++;
+                        bool hit = Hit(mb.V, o, d, out _);
+                        int c = 0;   // je Teil: gleich viele Ein- wie Austritte (Teile dürfen sich berühren)
+                        foreach (var pv in partV) { Hit(pv, o, d, out int cp); if (cp != 0) c = cp; }
+                        if (c != 0) { odd++; if (worst.Count < 8) worst.Add($"offen {def.Key} L{rot} A{ax} {o} c{c}"); }
+                        if (!hit && Solid(def.Id, rot, o, d)) { holes++; if (worst.Count < 5) worst.Add($"{def.Key} Lage {rot}"); }
+                    }
+                // Fuge zum Nachbarwürfel (+x): Strahl knapp neben der Grenzfläche x = 1 muss den Würfel treffen
+                var cube = new MeshBuilder(); Blocks.Mesh(cube, 0, new Vector3(1, 0, 0), 0, new Color(1, 1, 1));
+                var both = new List<Vector3>(mb.V); both.AddRange(cube.V);
+                for (int i = 0; i < G; i++) { rays++; if (!Hit(both, new Vector3(1.0005f, Off(i), -0.2f), Vector3.Back, out _)) seamHoles++; }
+            }
+        Check($"Durchsicht und Löcher: {Blocks.Count} Formen × {(allRots ? 48 : 3)} Lagen, je 3 Achsen × {G}×{G} Strahlen, Fugen zum Nachbarwürfel",
+            holes == 0 && odd == 0 && seamHoles == 0,
+            $"{rays} Strahlen, Löcher {holes}, Ein-/Austritte ungleich (offenes Netz) {odd}, Fugenlöcher {seamHoles}" + (worst.Count > 0 ? ", z. B. " + string.Join(", ", worst) : ""));
+    }
+
     private static void BlockCatalogTest()
     {
         // Blockkatalog (Kapitel 04/04a, Board M2-27): Formen im 1-m-Raster, Drehung, Kollision nach Form, Rezepte an Stationen,
         // Gegenstände für alle Formen × Materialien, Setzen/Speichern geformter Blöcke
         var problems = new List<string>();
-        int nShapes = System.Enum.GetValues<BShape>().Length, nMats = System.Enum.GetValues<BMat>().Length;
-        if (LordSurvival.World.Blocks.Shapes.Length != nShapes || LordSurvival.World.Blocks.Keys.Length != nShapes) problems.Add("Formliste unvollständig");
+        int nShapes = LordSurvival.World.Blocks.LegacyCount, nMats = System.Enum.GetValues<BMat>().Length;
+        if (LordSurvival.World.Blocks.Shapes.Length < nShapes || LordSurvival.World.Blocks.Keys.Length != LordSurvival.World.Blocks.Shapes.Length) problems.Add("Formliste unvollständig");
         int colliders = 0;
         for (int sh = 0; sh < nShapes; sh++)
         {
@@ -1206,16 +1577,89 @@ public static class TestRunner
         else
         {
             var p1 = bb.St.Pieces[bb.PieceOfRec(0)];
-            if (p1.Kind != PieceKind.Shaped || p1.ShapeId != (byte)BShape.Treppe || p1.Rot4 != 1) problems.Add("Treppe nicht als Formteil");
+            if (p1.Kind != PieceKind.Shaped || p1.ShapeId != (ushort)BShape.Treppe || p1.Rot4 != 1) problems.Add("Treppe nicht als Formteil");
             if (bb.St.Pieces[bb.PieceOfRec(3)].Mat != Mat.Brick) problems.Add("Ziegelblock nicht aus Ziegel");
             var bb2 = new BaseBuilder(w, 995);
             foreach (var r in bb.Export()) bb2.Add(r);
             var q = bb2.St.Pieces[bb2.PieceOfRec(1)];
-            if (bb2.Alive != 4 || q.ShapeId != (byte)BShape.Schraege || q.Rot4 != 3) problems.Add("Speichern geformter Blöcke falsch");
+            if (bb2.Alive != 4 || q.ShapeId != (ushort)BShape.Schraege || q.Rot4 != 3) problems.Add("Speichern geformter Blöcke falsch");
             if (!bb.Dismantle(2, inv) || inv.Count("bau_beton_fenster") != 1) problems.Add("Rückbau Fensterrahmen falsch");
         }
         Check($"Blockkatalog: {nShapes} Formen × {nMats} Materialien, 4 Drehungen, Kollision nach Form, Rezepte an Stationen, Setzen, Speichern, Rückbau",
             problems.Count == 0, problems.Count == 0 ? $"{recipes} Bauteilrezepte, {colliders} Kollisionsteile geprüft" : string.Join("; ", problems.Take(6)));
+    }
+
+    // Board V9 (Master v18 Kap. 06 Beute, 08 Lagerkisten, 12a Tafel 6c): Kisten behalten ihren Inhalt, Verschieben ohne Verlust, Spielstand
+    private static void ContainerTest()
+    {
+        var p = new List<string>();
+        // Beutekiste mit Werkzeug suchen (Qualität muss erhalten bleiben)
+        BuildingFactory.ContainerInfo info = null;
+        for (int k = 0; k < 4000 && info == null; k++)
+        {
+            var c = new BuildingFactory.ContainerInfo { Id = k, Table = "werkstatt", Seed = Rng.Mix(0xC0FFEEUL, (ulong)k + 5000) };
+            if (Inventory.RollLoot(c.Seed, c.Table).Keys.Any(Inventory.IsDurable)) info = c;
+        }
+        if (info == null) { Check("Kisten: Beutekiste mit Werkzeug", false, "keine gefunden"); return; }
+        var boxes = new Containers();
+        var box = boxes.Loot(info);
+        var rolled = Inventory.RollLoot(info.Seed, info.Table);
+        if (!rolled.All(kv => box.Count(kv.Key) == kv.Value) || box.Items.Count != rolled.Count) p.Add("Inhalt ≠ Beutetabelle");
+        string tool = rolled.Keys.First(Inventory.IsDurable);
+        int q = Containers.LootQuality(info);
+        if (box.Inst[tool].Any(d => d.Q != q)) p.Add($"Fundqualität {box.Inst[tool][0].Q} statt {q}");
+        if (!ReferenceEquals(boxes.Loot(info), box)) p.Add("zweites Öffnen würfelt neu");
+        int slots = Containers.LootSlots(info);
+        if (slots < 12 || slots > 18) p.Add($"Plätze {slots}");
+
+        // Verschieben: Werkzeug mit Zustand in den Rucksack und zurück, Gesamtmenge bleibt
+        var inv = new Inventory();
+        inv.Add("holz", 20);
+        box.Inst[tool][0].Cond = 0.42f;
+        var dur = box.Inst[tool][0];
+        int total0 = box.Items.Values.Sum() + inv.Items.Values.Sum();
+        int m1 = UI.Kit.UiMove.Transfer(box, inv, tool, 1, dur);
+        if (m1 != 1 || !inv.Inst[tool].Contains(dur)) p.Add("Werkzeug kam nicht als dasselbe Stück an");
+        int m2 = UI.Kit.UiMove.Transfer(inv, box, "holz", 20, null, slots);
+        int total1 = box.Items.Values.Sum() + inv.Items.Values.Sum();
+        if (m2 <= 0 || total1 != total0) p.Add($"Menge {total0} → {total1}");
+        int taken = UI.Kit.UiMove.TransferAll(box, inv);
+        if (box.Items.Count != 0 || taken <= 0) p.Add("Alles nehmen ließ Reste");
+        UI.Kit.UiMove.Transfer(inv, box, tool, 1, dur, slots);
+
+        // volle Lagerkiste nimmt nichts mehr an
+        var st = boxes.Storage(3);
+        foreach (var id in Inventory.Defs.Keys.Where(x => !Inventory.IsDurable(x)).Take(Containers.StorageSlots)) st.Add(id, 1);
+        string extra = Inventory.Defs.Keys.First(x => !Inventory.IsDurable(x) && !st.Items.ContainsKey(x));
+        var inv2 = new Inventory(); inv2.Add(extra, 1);
+        if (st.Items.Count != Containers.StorageSlots || UI.Kit.UiMove.Transfer(inv2, st, extra, 1, null, Containers.StorageSlots) != 0 || inv2.Count(extra) != 1) p.Add("volle Lagerkiste nahm an");
+
+        // Spielstand: Export → JSON → Import, Name der Lagerkiste, Zustand des Werkzeugs, alte Stände (nur „durchsucht“) bleiben leer
+        var data = boxes.StorageData(3, new StationState { Kind = StationKind.Lagerkiste }, null, null, null);
+        data.Rename("Vorräte Keller");
+        string root = Path.Combine(Path.GetTempPath(), "ls_test_" + Guid.NewGuid().ToString("N")[..8]);
+        var ss = new SaveSystem(root, "Kisten");
+        ss.Write(new SaveData { Seed = "Kisten", Containers = boxes.Export(), LootedContainers = new() { info.Id, 77 } }, false);
+        var res = ss.LoadNewest();
+        var back = new Containers();
+        back.Import(res.Data?.Containers, res.Data?.LootedContainers);
+        var b2 = back.Loot(info);
+        bool same = b2.Items.Count == box.Items.Count && box.Items.All(kv => b2.Count(kv.Key) == kv.Value);
+        if (!same) p.Add("Beutekiste nach dem Laden anders");
+        if (!b2.Inst.TryGetValue(tool, out var tl) || !tl.Any(d => d.Q == dur.Q && MathF.Abs(d.Cond - 0.42f) < 0.001f)) p.Add("Werkzeugzustand nach dem Laden verloren");
+        if (back.StorageName(3) != "Vorräte Keller" || back.Storage(3).Items.Count != st.Items.Count) p.Add("Lagerkiste nach dem Laden anders");
+        var old = new BuildingFactory.ContainerInfo { Id = 77, Table = "laden", Seed = 12345 };
+        if (back.Loot(old).Items.Count != 0) p.Add("alte durchsuchte Kiste füllt sich neu");
+        back.RemoveStorage(3);
+        if (back.Storage(3).Items.Count != 0 || back.StorageName(3) != "Lagerkiste") p.Add("abgebaute Lagerkiste hat noch Inhalt");
+        try { Directory.Delete(root, true); } catch { }
+
+        // Bausatz: Rezept, Station, Gegenstand
+        bool kit = Craft.Kits.TryGetValue(Containers.StorageKit, out var kk) && kk == StationKind.Lagerkiste && Inventory.Defs.ContainsKey(Containers.StorageKit)
+            && Craft.All.Any(r => r.Out.id == Containers.StorageKit && r.Station == StationKind.Hand) && Craft.StationName(StationKind.Lagerkiste) == "Lagerkiste";
+        if (!kit) p.Add("Bausatz Lagerkiste fehlt");
+        Check("Kisten und Lagerkisten (V9)", p.Count == 0,
+            p.Count == 0 ? $"Beute {rolled.Values.Sum()} Teile auf {slots} Plätzen, {tool} Q{dur.Q} mit 42 % Zustand erhalten, Lagerkiste {st.Items.Count}/{Containers.StorageSlots} gespeichert und geladen" : string.Join("; ", p));
     }
 
     private static void BuildTest()
