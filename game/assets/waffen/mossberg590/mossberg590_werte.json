@@ -915,30 +915,6 @@
   "Visier_NcStar": {
    "platz": "visier",
    "hinweis": "braucht Schiene_Oben"
-  },
-  "Visier_Aimpoint": {
-   "platz": "visier",
-   "hinweis": "liegt in Lords Kit, ist in seiner Mod aber nicht eingebaut (keine Werte); braucht Schiene_Oben; Lage ungeprueft"
-  },
-  "Visier_EOTech": {
-   "platz": "visier",
-   "hinweis": "liegt in Lords Kit, ist in seiner Mod aber nicht eingebaut (keine Werte); braucht Schiene_Oben; Lage ungeprueft"
-  },
-  "Visier_Holosun": {
-   "platz": "visier",
-   "hinweis": "liegt in Lords Kit, ist in seiner Mod aber nicht eingebaut (keine Werte); braucht Schiene_Oben; Lage ungeprueft"
-  },
-  "Visier_MRO": {
-   "platz": "visier",
-   "hinweis": "liegt in Lords Kit, ist in seiner Mod aber nicht eingebaut (keine Werte); braucht Schiene_Oben; Lage ungeprueft"
-  },
-  "Visier_Romeo": {
-   "platz": "visier",
-   "hinweis": "liegt in Lords Kit, ist in seiner Mod aber nicht eingebaut (keine Werte); braucht Schiene_Oben; Lage ungeprueft"
-  },
-  "Visier_UH1": {
-   "platz": "visier",
-   "hinweis": "liegt in Lords Kit, ist in seiner Mod aber nicht eingebaut (keine Werte); braucht Schiene_Oben; Lage ungeprueft"
   }
  },
  "anbauteile": {

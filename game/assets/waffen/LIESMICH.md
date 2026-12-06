@@ -73,3 +73,15 @@ Lord 6.12.: Jedes Anbauteil soll im Spiel seinen Zweck erfüllen. Schalldämpfer
 - Knoten: `Gehaeuse`, `Deckel` (Drehpunkt am Scharnier), `Spannhebel`, `Gurtkasten` mit `Gurt` (7 Patronen), `Lauf_MG42` (Standard) mit `Zweibein`, `Lauf_MG34`, `Schalldaempfer`.
 - Marker: `Muendung`/`Muendung_MG34`/`Muendung_Schalldaempfer`, Kimme und Korn je Lauf, `Seitenmontage` und `Lichtpunkt_Lampe` (Grundspiel-Laser/-Lampe), `Visierpunkt_Reflex`/`_Zielfernrohr` (Visiere an der MG42 gesperrt). Abzug, Auswurf, Spannhebelgriff geschätzt.
 - 6 Anbauteile: MG34-Lauf, eigenes Zweibein, Schalldämpfer, Laser, Lampe, Grundspiel-Zweibein (gesperrt).
+
+## Abgleich mit Lords fertiger Mod (zz_UL_LordWaffen), 6.12.
+
+Quelle ist ab jetzt Lords fertige Mod (`Mods/zz_UL_LordWaffen`, Bundles + Config-XML), gelesen mit `tools/waffen/bundle_zu_kit.py`. Texturen kommen verlustfrei aus den gleichnamigen Kit-PNGs (die Bundle-Texturen sind DXT/BC7-komprimiert).
+Die früher aus den Kits gebauten Waffen wurden Teil für Teil gegen die Bundles verglichen:
+- gleich: makarov_pm, malorian, mp9, glock21, m1911, revolver357, mp5a5, fal, m4modular, svd
+- angepasst: rainier_ak (lose Abzugszunge weg, Anhänger unter Glücksbringer), p90 (50 Patronen im Magazin ergänzt), mossberg590 (6 Visiere, die nur im Kit lagen, entfernt)
+- direkt aus dem Bundle: mg42
+
+## Vorschaubilder
+
+Nur noch aus der Spiel-Vorschau-Szene des TA (`assets/materials/spiel_vorschau.tscn`, siehe docs/VORSCHAU.md) mit `src/Render/WaffenVorschau.cs`. Aufruf: `python3 tools/waffen/godot_vorschau.py <key>`; danach `tools/waffen/qs_check.py <key>` für QS_CHECK.md (Sichtpunkte in `konfig/qs_sicht.json`). Ablage: Projektdateien `lordsurvival/assets/waffen/<key>/vorschau/`.

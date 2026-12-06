@@ -1,0 +1,100 @@
+"""Vorschaubilder einer Waffe aus der Spiel-Vorschau-Szene des TA (docs/VORSCHAU.md, Lords Regel 6.12. 17:57).
+Aufruf: python3 -I godot_vorschau.py <key> [--nur hand,boden,lod1,lod2]
+Bilder (1600x900, Spiel-Licht/-Himmel/-Post, Forward+ ueber lavapipe):
+  ich_ruhe, ich_anschlag (Waffe in Augenhoehe, Standardausstattung)
+  boden_lod0_nah/_mittel/_fern, boden_lod1_*, boden_lod2_* (Waffe liegt auf der linken Seite im Gras)
+  anbau_NN_<Teil>_gesamt und _nah (jedes Anbauteil einzeln montiert, Standardteil desselben Steckplatzes ausgebaut)
+Ablage: Projektdateien lordsurvival/assets/waffen/<key>/vorschau/ (PNG). Werkzeug: game/src/Render/WaffenVorschau.cs."""
+import sys, os, json, struct, subprocess, shutil, numpy as np
+
+REPO = '/home/user/lordsurvival'; GAME = REPO + '/game'
+key = sys.argv[1]; nur = sys.argv[sys.argv.index('--nur') + 1].split(',') if '--nur' in sys.argv else ['hand', 'boden', 'lod1', 'lod2']
+WDIR = f'{GAME}/assets/waffen/{key}'; ABLAGE = f'/mnt/project-files/lordsurvival/assets/waffen/{key}/vorschau/'
+_kf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'konfig', key + '.json')
+ZUSATZ = json.load(open(_kf)).get('vorschau_zusatz_eltern', {}) if os.path.exists(_kf) else {}
+
+def glb_json(p):
+    b = open(p, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; return json.loads(b[20:20 + n])
+j = glb_json(f'{WDIR}/{key}.glb'); N = j['nodes']
+eltern = {c: i for i, nd in enumerate(N) for c in nd.get('children', [])}
+def welt(i):
+    t = np.zeros(3)
+    while i is not None:
+        t += np.array(N[i].get('translation', [0, 0, 0])); i = eltern.get(i)
+    return t
+def ex(i): return N[i].get('extras', {})
+def box(i):
+    acc = j['accessors']; lo, hi = [], []
+    for pr in j['meshes'][N[i]['mesh']]['primitives']:
+        a = acc[pr['attributes']['POSITION']]; lo.append(a['min']); hi.append(a['max'])
+    w = welt(i); return np.min(lo, 0) + w, np.max(hi, 0) + w
+def sichtbar_std(i):
+    k = i
+    while k is not None:
+        if 'steckplatz' in ex(k) and not ex(k).get('standard'): return False
+        k = eltern.get(k)
+    return True
+mesh_knoten = [i for i, nd in enumerate(N) if 'mesh' in nd]
+std = [i for i in mesh_knoten if sichtbar_std(i)]
+lo = np.min([box(i)[0] for i in std], 0); hi = np.max([box(i)[1] for i in std], 0)
+mk = {nd['name']: welt(i) for i, nd in enumerate(N) if nd.get('extras', {}).get('marker')}
+anbau = [N[i]['name'] for i in mesh_knoten if 'steckplatz' in ex(i) and not ex(i).get('standard')]
+L = float((hi - lo).max())
+
+def F(v): return ','.join(f'{x:.4f}' for x in v)
+def boden(p): p = np.asarray(p, float); return np.array([-p[1], p[0], p[2]]) + np.array([0, -lo[0] + 0.004, 0])
+def lauf(name, extra, kams, schuesse=None, inhalt=None):
+    out = f'/tmp/gv_{key}/{name}'; shutil.rmtree(out, ignore_errors=True)
+    cmd = ['xvfb-run', '-a', '-s', '-screen 0 1600x900x24', 'godot', '--rendering-driver', 'vulkan', '--path', GAME,
+           'res://assets/materials/spiel_vorschau.tscn', '--', '--klasse', 'LordSurvival.Render.WaffenVorschau',
+           '--waffe', inhalt or f'res://assets/waffen/{key}/{key}.glb', '--nur-eigene', '--name', name, '--aus', out] + extra
+    for n, pos, ziel in kams: cmd += ['--kamera', f'{n}:{F(pos)}:{F(ziel)}']
+    if schuesse:
+        sf = f'/tmp/gv_{key}_{name}_schuesse.json'; json.dump({F(p): a for p, a in schuesse}, open(sf, 'w')); cmd += ['--schuesse', sf]
+    env = dict(os.environ, VK_ICD_FILENAMES='/opt/lavapipe/lvp_icd.json')
+    r = subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=3000)
+    open(f'/tmp/gv_{key}_{name}.log', 'w').write(r.stdout + r.stderr)
+    os.makedirs(ABLAGE, exist_ok=True); n_ok = 0
+    for n, _, _ in kams:
+        f = f'{out}/{name}_{n}.png'
+        if os.path.exists(f): shutil.copy(f, ABLAGE + f'{n}.png'); n_ok += 1
+    print(f'{key} {name}: {n_ok}/{len(kams)} Bilder', flush=True)
+    return n_ok
+
+# alte Studio-Bilder (Blender) entfernen: die QS nimmt nur Spielbilder
+if os.path.isdir(ABLAGE):
+    for f in os.listdir(ABLAGE):
+        if f.endswith('.jpg') or (f.endswith('.png') and 'hand' in nur and 'boden' in nur and 'lod1' in nur): os.remove(ABLAGE + f)
+
+H = np.array([0, 1.5, 0])
+if 'hand' in nur:
+    K, C = mk.get('Visier_Kimme', np.array([0, hi[1], hi[2] * 0.5])), mk.get('Visier_Korn', np.array([0, hi[1], lo[2]]))
+    d = (C - K) / np.linalg.norm(C - K); auge = K + np.array([0, 0.006, 0]) - d * 0.10
+    ruhe = K + np.array([-0.16, 0.10, 0.34 + 0.15 * min(L, 1.2)])
+    lauf('hand', ['--lage', 'hand'], [('ich_ruhe', ruhe + H, ruhe + H + np.array([0.04, -0.13, -1.0])),
+                                     ('ich_anschlag', auge + H, auge + H + d * 20)])
+
+oben = np.array([0.22, 1.0, 0.18]); oben /= np.linalg.norm(oben)
+seite = np.array([1.0, 0.0, 0.35]); seite /= np.linalg.norm(seite)
+bl, bh = boden(lo), boden(hi); mitte = (np.minimum(bl, bh) + np.maximum(bl, bh)) / 2
+frei = ['--lage', 'boden', '--gras_frei', f'{L * 0.6 + 0.4:.2f}']
+def drei(prefix, inhalt=None):
+    return [(f'{prefix}_nah', mitte + oben * max(L * 0.62, 0.3), mitte),
+            (f'{prefix}_mittel', mitte + seite * 3.5 + np.array([0, 1.66, 0]), mitte),
+            (f'{prefix}_fern', mitte + seite * 12 + np.array([0, 1.66, 0]), mitte)]
+if 'boden' in nur:
+    kams = drei('boden_lod0'); schuesse = [(k[1], '') for k in kams]
+    for n_, a in enumerate(anbau, 1):
+        teile = [a] + ZUSATZ.get(a, [])
+        i = next(k for k in mesh_knoten if N[k]['name'] == a)
+        pl, ph = box(i); pb = (np.minimum(boden(pl), boden(ph)) + np.maximum(boden(pl), boden(ph))) / 2
+        s = float((ph - pl).max())
+        g = mitte + oben * max(L * 0.62, 0.3) + np.array([0.006 * n_, 0, 0])   # kleiner Versatz: je Schuss eindeutige Kamera
+        nah = pb + oben * max(s * 1.5, 0.22)
+        kams += [(f'anbau_{n_:02d}_{a}_gesamt', g, mitte), (f'anbau_{n_:02d}_{a}_nah', nah, pb)]
+        schuesse += [(g, '+'.join(teile)), (nah, '+'.join(teile))]
+    lauf('boden', frei, kams, schuesse)
+    open(ABLAGE + 'anbau_liste.txt', 'w').write('\n'.join(f'{n_:02d} {a} (Steckplatz {ex(next(k for k in mesh_knoten if N[k]["name"] == a))["steckplatz"]})' + (f' mit {", ".join(ZUSATZ[a])}' if a in ZUSATZ else '') for n_, a in enumerate(anbau, 1)) + '\n')
+for st, datei in (('lod1', f'{key}_boden.glb'), ('lod2', f'{key}_boden_lod2.glb')):
+    if st in nur and os.path.exists(f'{WDIR}/{datei}'):
+        lauf(st, frei, drei(f'boden_{st}'), inhalt=f'res://assets/waffen/{key}/{datei}')

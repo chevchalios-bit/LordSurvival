@@ -70,12 +70,12 @@
   ],
   "charm_rear": [
    "Anhaenger_Hinten",
-   "Rahmen",
+   "Gluecksbringer",
    "anhaenger"
   ],
   "charm_front": [
    "Anhaenger_Vorn",
-   "Rahmen",
+   "Gluecksbringer",
    "anhaenger"
   ],
   "rak_supp": [
@@ -123,17 +123,8 @@
    "platz": "bildschirm"
   },
   "Gluecksbringer": {
-   "platz": "gluecksbringer"
-  },
-  "Anhaenger_Hinten": {
    "platz": "gluecksbringer",
-   "standard": true,
-   "hinweis": "Rosenkranz+Federn am Schaft, im Original immer sichtbar, schwingt (RakSwing)"
-  },
-  "Anhaenger_Vorn": {
-   "platz": "gluecksbringer",
-   "standard": true,
-   "hinweis": "Rosenkranz vorn, im Original immer sichtbar, schwingt (RakSwing)"
+   "hinweis": "Rosenkranz mit Anhaengern hinten (Federn) und vorn; in Lords fertiger Mod nur mit modRainierAKCharm sichtbar, Anhaenger schwingen (RakSwing)"
   }
  },
  "marker_unity": {
@@ -263,7 +254,9 @@
    "art": "gluecksbringer",
    "platz": "gluecksbringer",
    "knoten": [
-    "Gluecksbringer"
+    "Gluecksbringer",
+    "Anhaenger_Hinten",
+    "Anhaenger_Vorn"
    ],
    "wirkung": "Rosenkranz und Federn, nur Optik, Anhaenger schwingen (RakSwing)"
   }
@@ -274,5 +267,9 @@
   "texturen": "aus derselben Mod: ROT",
   "animationen": "7DtD-Grundspiel (TFP): ROT, nur Timing-Vorlage",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
- }
+ },
+ "weglassen": [
+  "Trigger.obj"
+ ],
+ "hinweis_abgleich": "6.12. Abgleich mit Lords fertiger Mod (rainierak.unity3d): Gluecksbringer samt Anhaengern ist dort ein Anbauteil (aus), der lose Abzug ist dort ausgeblendet, weil er im Gehaeusenetz schon enthalten ist -> hier ebenso (kein eigener Abzugknoten)."
 }

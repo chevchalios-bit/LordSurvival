@@ -1,0 +1,817 @@
+{
+ "key": "mossberg590",
+ "name": "Mossberg 590",
+ "kategorie": "Schrotflinte",
+ "name_knoten": "Mossberg590",
+ "kit": "Mossberg_Kit",
+ "parts_json": "Data/parts.json",
+ "parts_dir": "Data/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_Mossberg590/Config",
+ "item": "gunShotgunT3Mossberg590",
+ "eigene_props_praefix": [
+  "M590",
+  "Moss",
+  "Aussen"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords Mossberg_Kit (7DtD-Mod); Modell, Texturen aus dem Fallout-4-Mod 'M590' von CADAVVER (laut Lords items.xml, nur privat)",
+ "materialart": {
+  "MOS_Lens": "glass",
+  "MOS_SightGlass": "glass",
+  "MOS_RetDot": "cutout",
+  "MOS_RetCircleDot": "cutout",
+  "MOS_RetSepCircleDot": "cutout",
+  "MOS_RetUH1": "cutout",
+  "MOS_Glow": "dot"
+ },
+ "materialwerte": {
+  "MOS_Glow": {
+   "name": "MOS_Glow",
+   "kind": "dot",
+   "color": [
+    0,
+    0,
+    0,
+    1
+   ],
+   "emit": [
+    0.35,
+    1.0,
+    0.45
+   ]
+  },
+  "MOS_Lens": {
+   "name": "MOS_Lens",
+   "kind": "glass",
+   "color": [
+    0.8,
+    0.85,
+    0.9,
+    0.25
+   ],
+   "emit": [
+    0,
+    0,
+    0
+   ]
+  },
+  "MOS_SightGlass": {
+   "name": "MOS_SightGlass",
+   "kind": "glass",
+   "color": [
+    0.35,
+    0.5,
+    0.55,
+    0.16
+   ],
+   "emit": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "knoten": {
+  "Handle": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "Trigger": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "Pump": [
+   "Pumpe",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "Bullet": [
+   "Patrone",
+   "Gehaeuse",
+   "teil"
+  ],
+  "m590_irons": [
+   "Kimme_Standard",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_railtop": [
+   "Schiene_Oben",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_rail": [
+   "Laufklemme",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_shroud": [
+   "Hitzeschild",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_fg_std": [
+   "Vorderschaft_Standard",
+   "Pumpe",
+   "anbau"
+  ],
+  "m590_fg_strap": [
+   "Vorderschaft_Riemen",
+   "Pumpe",
+   "anbau"
+  ],
+  "m590_fg_polymer": [
+   "Vorderschaft_Polymer",
+   "Pumpe",
+   "anbau"
+  ],
+  "m590_fg_tactical": [
+   "Vorderschaft_Taktisch",
+   "Pumpe",
+   "anbau"
+  ],
+  "m590_fg_police": [
+   "Vorderschaft_Polizei",
+   "Pumpe",
+   "anbau"
+  ],
+  "m590_st_std": [
+   "Schaft_Standard",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_st_stdshort": [
+   "Schaft_Standard_Kurz",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_st_polymer": [
+   "Schaft_Polymer",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_st_polyshort": [
+   "Schaft_Polymer_Kurz",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_st_pistol": [
+   "Schaft_Pistolengriff",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_st_tactical": [
+   "Schaft_Taktisch",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_mz_hera": [
+   "Muendungsbremse_Hera",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_mz_vg6": [
+   "Muendungsbremse_VG6",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_mz_cordura": [
+   "Schalldaempfer_Cordura",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_mz_monster": [
+   "Schalldaempfer_Monster",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_l_armytek": [
+   "Lampe_ArmyTek",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_l_inforce": [
+   "Lampe_Inforce",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_l_inforcefde": [
+   "Lampe_InforceFDE",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_l_m300c": [
+   "Lampe_M300C",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_z_otal": [
+   "Laser_OTAL",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_z_otalfde": [
+   "Laser_OTALFDE",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_z_peq15": [
+   "Laser_PEQ15",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_z_dbal": [
+   "Laser_DBAL",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_z_dbalfde": [
+   "Laser_DBALFDE",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_z_raid": [
+   "Laser_RAID",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_z_raidfde": [
+   "Laser_RAIDFDE",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_z_mawl": [
+   "Laser_MAWL",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_sight_mepro": [
+   "Visier_Mepro",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m590_sight_ncstar": [
+   "Visier_NcStar",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Kimme_Standard": {
+   "platz": "visier",
+   "standard": true,
+   "hinweis": "offene Kimme mit Leuchtpunkten; wird von Visieren auf Schiene_Oben ersetzt"
+  },
+  "Schiene_Oben": {
+   "platz": "montage",
+   "hinweis": "Picatinny oben, mit jedem Leuchtpunktvisier"
+  },
+  "Laufklemme": {
+   "platz": "montage",
+   "hinweis": "Klemmschiene am Lauf, mit jeder Lampe/jedem Laser"
+  },
+  "Hitzeschild": {
+   "platz": "hitzeschild"
+  },
+  "Vorderschaft_Standard": {
+   "platz": "vorderschaft",
+   "standard": true
+  },
+  "Schaft_Standard": {
+   "platz": "schaft",
+   "standard": true
+  },
+  "Vorderschaft_Riemen": {
+   "platz": "vorderschaft"
+  },
+  "Vorderschaft_Polymer": {
+   "platz": "vorderschaft"
+  },
+  "Vorderschaft_Taktisch": {
+   "platz": "vorderschaft"
+  },
+  "Vorderschaft_Polizei": {
+   "platz": "vorderschaft",
+   "hinweis": "mit eingebauter Lampe (Marker Lichtpunkt_Vorderschaft_Polizei)"
+  },
+  "Schaft_Standard_Kurz": {
+   "platz": "schaft"
+  },
+  "Schaft_Polymer": {
+   "platz": "schaft"
+  },
+  "Schaft_Polymer_Kurz": {
+   "platz": "schaft"
+  },
+  "Schaft_Pistolengriff": {
+   "platz": "schaft"
+  },
+  "Schaft_Taktisch": {
+   "platz": "schaft"
+  },
+  "Muendungsbremse_Hera": {
+   "platz": "muendung"
+  },
+  "Muendungsbremse_VG6": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_Cordura": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_Monster": {
+   "platz": "muendung"
+  },
+  "Lampe_ArmyTek": {
+   "platz": "lampe",
+   "hinweis": "links, braucht Laufklemme"
+  },
+  "Lampe_Inforce": {
+   "platz": "lampe",
+   "hinweis": "links, braucht Laufklemme"
+  },
+  "Lampe_InforceFDE": {
+   "platz": "lampe",
+   "hinweis": "links, braucht Laufklemme"
+  },
+  "Lampe_M300C": {
+   "platz": "lampe",
+   "hinweis": "links, braucht Laufklemme"
+  },
+  "Laser_OTAL": {
+   "platz": "laser",
+   "hinweis": "rechts, braucht Laufklemme"
+  },
+  "Laser_OTALFDE": {
+   "platz": "laser",
+   "hinweis": "rechts, braucht Laufklemme"
+  },
+  "Laser_PEQ15": {
+   "platz": "laser",
+   "hinweis": "rechts, braucht Laufklemme"
+  },
+  "Laser_DBAL": {
+   "platz": "laser",
+   "hinweis": "rechts, braucht Laufklemme"
+  },
+  "Laser_DBALFDE": {
+   "platz": "laser",
+   "hinweis": "rechts, braucht Laufklemme"
+  },
+  "Laser_RAID": {
+   "platz": "laser",
+   "hinweis": "rechts, braucht Laufklemme"
+  },
+  "Laser_RAIDFDE": {
+   "platz": "laser",
+   "hinweis": "rechts, braucht Laufklemme"
+  },
+  "Laser_MAWL": {
+   "platz": "laser",
+   "hinweis": "rechts, braucht Laufklemme"
+  },
+  "Visier_Mepro": {
+   "platz": "visier",
+   "hinweis": "braucht Schiene_Oben"
+  },
+  "Visier_NcStar": {
+   "platz": "visier",
+   "hinweis": "braucht Schiene_Oben"
+  }
+ },
+ "mods": {
+  "modM590ForegripStrap": {
+   "art": "vorderschaft",
+   "platz": "vorderschaft",
+   "knoten": [
+    "Vorderschaft_Riemen"
+   ],
+   "wirkung": "Vorderschaft mit Handriemen: Handhabung +5 %, Streuung aus der Huefte -4 %"
+  },
+  "modM590ForegripPolymer": {
+   "art": "vorderschaft",
+   "platz": "vorderschaft",
+   "knoten": [
+    "Vorderschaft_Polymer"
+   ],
+   "wirkung": "Polymer-Vorderschaft: Handhabung +6 %, Streuung im Gehen -5 %"
+  },
+  "modM590ForegripTactical": {
+   "art": "vorderschaft",
+   "platz": "vorderschaft",
+   "knoten": [
+    "Vorderschaft_Taktisch"
+   ],
+   "wirkung": "Taktischer Vorderschaft: Handhabung +8 %, Streuung Huefte -10 %, im Gehen -8 %"
+  },
+  "modM590ForegripPolice": {
+   "art": "vorderschaft_lampe",
+   "platz": "vorderschaft",
+   "knoten": [
+    "Vorderschaft_Polizei"
+   ],
+   "wirkung": "Polizei-Vorderschaft mit eingebauter Lampe (Batterie 500), Handhabung +5 %"
+  },
+  "modM590StockStandardShort": {
+   "art": "schaft",
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Standard_Kurz"
+   ],
+   "wirkung": "Kurzschaft: Handhabung +12 %, Rueckstoss +12 %"
+  },
+  "modM590StockPolymer": {
+   "art": "schaft",
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Polymer"
+   ],
+   "wirkung": "Polymerschaft: Rueckstoss -5 %, Handhabung +3 %"
+  },
+  "modM590StockPolymerShort": {
+   "art": "schaft",
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Polymer_Kurz"
+   ],
+   "wirkung": "Polymer-Kurzschaft: Handhabung +12 %, Rueckstoss +12 %"
+  },
+  "modM590StockPistolGrip": {
+   "art": "schaft",
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Pistolengriff"
+   ],
+   "wirkung": "Nur Pistolengriff: Handhabung +20 %, Rueckstoss +30 %, Streuung im Anschlag +10 %"
+  },
+  "modM590StockTactical": {
+   "art": "schaft",
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Taktisch"
+   ],
+   "wirkung": "Taktischer Schaft: Rueckstoss -10 %, Streuung im Anschlag -5 %"
+  },
+  "modM590Shroud": {
+   "art": "hitzeschild",
+   "platz": "hitzeschild",
+   "knoten": [
+    "Hitzeschild"
+   ],
+   "wirkung": "Hitzeschild: Haltbarkeit +5 %, Handhabung -2 %"
+  },
+  "modM590MuzzleHera": {
+   "art": "muendungsbremse",
+   "platz": "muendung",
+   "knoten": [
+    "Muendungsbremse_Hera"
+   ],
+   "wirkung": "Muendungsbremse Hera: Rueckstoss -15 %; Marker Muendung_Muendungsbremse_Hera"
+  },
+  "modM590MuzzleVG6": {
+   "art": "muendungsbremse",
+   "platz": "muendung",
+   "knoten": [
+    "Muendungsbremse_VG6"
+   ],
+   "wirkung": "Muendungsbremse VG6: Rueckstoss -8 %, Streukegel -15 %; Marker Muendung_Muendungsbremse_VG6"
+  },
+  "modM590SuppressorCordura": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_Cordura"
+   ],
+   "wirkung": "Schalldaempfer mit Stoffhuelle: leiser (m590_fire_s), Schaden -15 %, Reichweite -25 %"
+  },
+  "modM590SuppressorMonster": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_Monster"
+   ],
+   "wirkung": "Schalldaempfer Monster: leiser, Schaden -10 %, Reichweite -20 %"
+  },
+  "modM590LightArmyTek": {
+   "art": "lampe",
+   "platz": "lampe",
+   "knoten": [
+    "Laufklemme",
+    "Lampe_ArmyTek"
+   ],
+   "wirkung": "Waffenlampe (Batterie 500); Marker Lichtpunkt_ArmyTek"
+  },
+  "modM590LightInforce": {
+   "art": "lampe",
+   "platz": "lampe",
+   "knoten": [
+    "Laufklemme",
+    "Lampe_Inforce"
+   ],
+   "wirkung": "Waffenlampe (Batterie 500); Marker Lichtpunkt_Inforce"
+  },
+  "modM590LightInforceFDE": {
+   "art": "lampe",
+   "platz": "lampe",
+   "knoten": [
+    "Laufklemme",
+    "Lampe_InforceFDE"
+   ],
+   "wirkung": "Waffenlampe (Batterie 500); Marker Lichtpunkt_InforceFDE"
+  },
+  "modM590LightM300C": {
+   "art": "lampe",
+   "platz": "lampe",
+   "knoten": [
+    "Laufklemme",
+    "Lampe_M300C"
+   ],
+   "wirkung": "Waffenlampe (Batterie 500); Marker Lichtpunkt_M300C"
+  },
+  "modM590LaserOtal": {
+   "art": "laser",
+   "platz": "laser",
+   "knoten": [
+    "Laufklemme",
+    "Laser_OTAL"
+   ],
+   "wirkung": "Laser: Streuung aus der Huefte -20 %, Handhabung +20 %; Marker Laserpunkt_OTAL"
+  },
+  "modM590LaserOtalFDE": {
+   "art": "laser",
+   "platz": "laser",
+   "knoten": [
+    "Laufklemme",
+    "Laser_OTALFDE"
+   ],
+   "wirkung": "Laser: Streuung aus der Huefte -20 %, Handhabung +20 %; Marker Laserpunkt_OTALFDE"
+  },
+  "modM590LaserPeq15": {
+   "art": "laser",
+   "platz": "laser",
+   "knoten": [
+    "Laufklemme",
+    "Laser_PEQ15"
+   ],
+   "wirkung": "Laser: Streuung aus der Huefte -20 %, Handhabung +20 %; Marker Laserpunkt_PEQ15"
+  },
+  "modM590LaserDbal": {
+   "art": "laser",
+   "platz": "laser",
+   "knoten": [
+    "Laufklemme",
+    "Laser_DBAL"
+   ],
+   "wirkung": "Laser: Streuung aus der Huefte -20 %, Handhabung +20 %; Marker Laserpunkt_DBAL"
+  },
+  "modM590LaserDbalFDE": {
+   "art": "laser",
+   "platz": "laser",
+   "knoten": [
+    "Laufklemme",
+    "Laser_DBALFDE"
+   ],
+   "wirkung": "Laser: Streuung aus der Huefte -20 %, Handhabung +20 %; Marker Laserpunkt_DBALFDE"
+  },
+  "modM590LaserRaid": {
+   "art": "laser",
+   "platz": "laser",
+   "knoten": [
+    "Laufklemme",
+    "Laser_RAID"
+   ],
+   "wirkung": "Laser: Streuung aus der Huefte -20 %, Handhabung +20 %; Marker Laserpunkt_RAID"
+  },
+  "modM590LaserRaidFDE": {
+   "art": "laser",
+   "platz": "laser",
+   "knoten": [
+    "Laufklemme",
+    "Laser_RAIDFDE"
+   ],
+   "wirkung": "Laser: Streuung aus der Huefte -20 %, Handhabung +20 %; Marker Laserpunkt_RAIDFDE"
+  },
+  "modM590LaserMawl": {
+   "art": "laser",
+   "platz": "laser",
+   "knoten": [
+    "Laufklemme",
+    "Laser_MAWL"
+   ],
+   "wirkung": "Laser: Streuung aus der Huefte -20 %, Handhabung +20 %; Marker Laserpunkt_MAWL"
+  },
+  "modM590SightMepro": {
+   "art": "visier_reflex",
+   "platz": "visier",
+   "knoten": [
+    "Schiene_Oben",
+    "Visier_Mepro"
+   ],
+   "wirkung": "Reflexvisier Mepro: Streuung im Anschlag -5 %; Marker Visier_Mepro_Punkt"
+  },
+  "modM590SightNcstar": {
+   "art": "visier_reflex",
+   "platz": "visier",
+   "knoten": [
+    "Schiene_Oben",
+    "Visier_NcStar"
+   ],
+   "wirkung": "Reflexvisier NcStar: Streuung im Anschlag -5 %; Marker Visier_NcStar_Punkt"
+  }
+ },
+ "marker_unity": {
+  "Laserpunkt_OTAL": [
+   0.05034,
+   0.01897,
+   0.44702
+  ],
+  "Laserpunkt_OTALFDE": [
+   0.05034,
+   0.01897,
+   0.44702
+  ],
+  "Laserpunkt_PEQ15": [
+   0.04282,
+   0.0612,
+   0.438
+  ],
+  "Laserpunkt_DBAL": [
+   0.05124,
+   0.04244,
+   0.40575
+  ],
+  "Laserpunkt_DBALFDE": [
+   0.05124,
+   0.04244,
+   0.40575
+  ],
+  "Laserpunkt_RAID": [
+   0.04858,
+   0.01786,
+   0.41814
+  ],
+  "Laserpunkt_RAIDFDE": [
+   0.04858,
+   0.01786,
+   0.41814
+  ],
+  "Laserpunkt_MAWL": [
+   0.06009,
+   0.02985,
+   0.45709
+  ],
+  "Lichtpunkt_ArmyTek": [
+   -0.04733,
+   0.04485,
+   0.47345
+  ],
+  "Lichtpunkt_Inforce": [
+   -0.0491,
+   0.02316,
+   0.47984
+  ],
+  "Lichtpunkt_InforceFDE": [
+   -0.0491,
+   0.02316,
+   0.47984
+  ],
+  "Lichtpunkt_M300C": [
+   -0.05029,
+   0.02346,
+   0.46864
+  ],
+  "Lichtpunkt_Vorderschaft_Polizei": [
+   -2e-05,
+   -0.04158,
+   0.31071
+  ],
+  "Muendung": [
+   0.0,
+   0.0478,
+   0.5536
+  ],
+  "Muendung_Muendungsbremse_Hera": [
+   0.0,
+   0.0471,
+   0.6292
+  ],
+  "Muendung_Muendungsbremse_VG6": [
+   0.0,
+   0.0471,
+   0.6026
+  ],
+  "Muendung_Schalldaempfer_Cordura": [
+   0.0,
+   0.0471,
+   0.7202
+  ],
+  "Muendung_Schalldaempfer_Monster": [
+   0.0,
+   0.0464,
+   0.7062
+  ],
+  "Visier_Mepro_Punkt": [
+   -0.00025,
+   0.11676,
+   -0.07758
+  ],
+  "Visier_NcStar_Punkt": [
+   -0.00021,
+   0.10588,
+   -0.03077
+  ],
+  "Auswurf": [
+   0.0105,
+   0.0457,
+   -0.054
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.0768,
+   -0.132
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0768,
+   0.5215
+  ],
+  "Abzug": [
+   0.0,
+   -0.013,
+   -0.163
+  ],
+  "Hand_R": [
+   0.0,
+   -0.05,
+   -0.235
+  ],
+  "Hand_L": [
+   0.0,
+   -0.005,
+   0.15
+  ],
+  "Ladeoeffnung": [
+   0.0,
+   -0.03,
+   -0.03
+  ]
+ },
+ "geschaetzt": [
+  "Visier_Kimme",
+  "Visier_Korn",
+  "Abzug",
+  "Hand_R",
+  "Hand_L",
+  "Ladeoeffnung"
+ ],
+ "clips": {
+  "datei": "Data/vanilla_pump_clips.json",
+  "quelle": "7DtD-Grundspiel Pump-Schrotflinte (TFP) aus Lords Kit: ROT, nur Timing-Vorlage (Lords Mod nutzt Izayo-Clips, ROT, nicht uebernommen)",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Pump": "Pumpe",
+   "Handle/Bullet": "Patrone"
+  },
+  "abbild": {
+   "MossPumpFire": "schuss",
+   "MossPumpReload": "nachladen"
+  }
+ },
+ "ablaeufe": {
+  "durchladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Pumpe zurueck und vor (Teil des Schussablaufs MossPumpFire)"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  },
+  "nachladen": {
+   "hinweis": "Einzelladen ueber die Ladeoeffnung unten (Marker Ladeoeffnung), Patrone fuer Patrone; Vorlage MossPumpReload"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Lampen (links) und Laser (rechts) sitzen auf der Laufklemme, die mit ihnen eingeblendet wird; Mepro/NcStar auf Schiene_Oben, die dann die Kimme ersetzt. Vorderschaefte haengen an der Pumpe und bewegen sich mit. Sechs weitere Visiere (Aimpoint, EOTech, Holosun, MRO, Romeo, UH-1) liegen in Lords Kit, sind in seiner Mod aber nicht eingebaut: uebernommen ohne Werte, Lage ungeprueft. Lords Tags erlauben ausserdem die UL-Roehrenmagazin-Verlaengerung.",
+ "hinweis_marker": "Laser-/Lichtpunkte, Muendungen, Visierpunkte Mepro/NcStar, Auswurf aus Lords refs.json; Kimme/Korn aus den Leuchtpunkten, Abzug, Haende, Ladeoeffnung geschaetzt.",
+ "fremdmarken": "Mossberg (Waffenname), Teilenamen ArmyTek, Inforce, Surefire M300C, OTAL, PEQ-15, DBAL, RAID, MAWL, Mepro, NcStar, Aimpoint, EOTech, Holosun, Trijicon MRO, SIG Romeo, Vortex UH-1, Hera, VG6 sind Herstellermarken; Schriftzuege in Texturen moeglich. Privat ok, vor Weitergabe ersetzen.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'M590' (CADAVVER): ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "7DtD-Grundspiel (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "hinweis_abgleich": "6.12. Abgleich mit Lords fertiger Mod (mossberg590.unity3d): die 6 Zusatzvisiere aus dem Kit (Aimpoint, EOTech, Holosun, MRO, Romeo, UH-1) sind in der fertigen Mod nicht enthalten und ohne Werte -> entfernt. Sonst identisch."
+}

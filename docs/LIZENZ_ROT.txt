@@ -623,6 +623,8 @@ game/assets/waffen/p90/p90_P9_Body_Cartouche_albedo.png
 game/assets/waffen/p90/p90_P9_Body_Cartouche_orm.png
 game/assets/waffen/p90/p90_P9_Body_EventHorizon_albedo.png
 game/assets/waffen/p90/p90_P9_Body_EventHorizon_orm.png
+game/assets/waffen/p90/p90_P9_Rnd_albedo.png
+game/assets/waffen/p90/p90_P9_Rnd_orm.png
 game/assets/waffen/p90/p90_P9_Body_Hallowed_albedo.png
 game/assets/waffen/p90/p90_P9_Body_Hallowed_orm.png
 game/assets/waffen/p90/p90_P9_Body_Olive_albedo.png
