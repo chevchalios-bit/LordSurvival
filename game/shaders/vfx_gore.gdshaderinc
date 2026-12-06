@@ -61,8 +61,8 @@ void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp,
 	float n = g_fbm(gp * 38.0);
 	float fib = g_noise(vec3(gp.x * 90.0, gp.y * 12.0, gp.z * 90.0));
 	vec3 muscle = mix(vec3(0.022, 0.0045, 0.0035), vec3(0.048, 0.009, 0.007), n * 0.6 + fib * 0.4);
-	vec3 fat = mix(vec3(0.24, 0.16, 0.06), vec3(0.32, 0.22, 0.09), n);
-	vec3 skin = mix(vec3(0.30, 0.17, 0.10), vec3(0.12, 0.03, 0.02), smoothstep(0.95, 0.86, r));   // Hautrand, innen blutig (Kappen-UV zeigt nicht auf Haut)
+	vec3 fat = mix(vec3(0.20, 0.14, 0.07), vec3(0.26, 0.19, 0.10), n);   // blass gelblich, nicht leuchtend
+	vec3 skin = mix(vec3(0.33, 0.22, 0.17), vec3(0.12, 0.03, 0.02), smoothstep(0.95, 0.86, r));   // Hautrand, innen blutig (Kappen-UV zeigt nicht auf Haut)
 	vec3 bone = mix(vec3(0.20, 0.16, 0.11), vec3(0.27, 0.22, 0.15), n);   // blutverschmiert, kein Weiß   // blutverschmiert, nicht weiß
 	vec3 marrow = vec3(0.06, 0.012, 0.008);
 	// Tiefe ohne Geometrie: Hautrand liegt höher (Schatten innen davor), Muskel quillt leicht, Knochen steht vor
