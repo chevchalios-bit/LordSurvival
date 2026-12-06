@@ -57,9 +57,12 @@ public partial class VfxVorschau : Node3D
 
         _steps = new Action[]
         {
-            () => { Look(new Vector3(2.2f, 1.6f, 0.4f), new Vector3(-0.3f, 1.2f, -2f)); Hit(new Vector3(0, 1.35f, -1.6f), 0.7f); _wait = 7; Shot("01_treffer_blut_flug"); },
+            () => { Look(new Vector3(2.2f, 1.6f, 0.4f), new Vector3(-0.3f, 1.2f, -2f)); Hit(new Vector3(0, 1.35f, -1.6f), 0.8f); _wait = 9; Shot("01_treffer_blut_flug"); },
+            () => { _wait = 30; Shot("01b_nachtropfen"); },
             () => { Hit(new Vector3(0.1f, 1.5f, -1.6f), 1f); Hit(new Vector3(-0.1f, 1.1f, -1.6f), 0.8f); _wait = 90; Shot("02_spritzer_wand_boden"); },
-            () => { if (_zombie != null) _zombie.Visible = false; Halme(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(-1.4f, 0, -0.9f), 0.8f); Look(new Vector3(0.2f, 2.6f, 1.6f), new Vector3(0, 0, -1.2f)); _wait = 60 * 14; Shot("03_blutlache"); },
+            () => { if (_zombie != null) _zombie.Visible = false; Halme(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(-1.4f, 0, -0.9f), 0.8f); Look(new Vector3(0.2f, 2.6f, 1.6f), new Vector3(0, 0, -1.2f)); _wait = 60 * 3; Shot("03a_lache_3s"); },
+            () => { _wait = 60 * 9; Shot("03b_lache_12s"); },
+            () => { _wait = 60 * 28; Shot("03_blutlache"); },
             () => { Look(new Vector3(-0.5f, 1.4f, 3.6f), new Vector3(-0.5f, 0.6f, 1.2f)); Abbau(); _wait = 6; Shot("04_abbau_splitter_staub"); },
             () => { Abbau(); _wait = 25; Shot("05_abbau_nach_0_4s"); },
             () => { Look(new Vector3(-1.6f, 1.6f, 4f), new Vector3(-1.4f, 0.6f, 1.2f)); _vfx.Break(new Vector3(-1.4f, 0.6f, 1.3f), Surface.Concrete, 1.4f); _vfx.Break(new Vector3(-3.2f, 0.6f, 1.3f), Surface.Wood, 1.2f); _wait = 10; Shot("06_bauteil_bricht"); },
@@ -75,10 +78,13 @@ public partial class VfxVorschau : Node3D
         var from = _cam.GlobalPosition;
         var dir = (at - from).Normalized();
         _vfx.Impact(at, -dir, dir, Surface.Flesh, s);
-        for (int k = 0; k < 4; k++)
+        var r = new Core.Rng((ulong)(at.Y * 1000));
+        for (int k = 0; k < 6; k++)
         {
-            var d = k == 0 ? dir : (dir * 0.5f + Vector3.Down * 0.8f + new Vector3(k * 0.2f - 0.3f, 0, 0)).Normalized();
-            QueueSplat(at, d, 0.4f + s * 0.6f);
+            var jitter = new Vector3(r.Range(-0.5f, 0.5f), r.Range(-0.7f, 0.3f), r.Range(-0.5f, 0.5f)) * 0.7f;
+            if (k == 0) QueueSplat(at, dir, 0.4f + s * 0.7f);
+            else if (k == 1) QueueSplat(at, (dir * 0.5f + Vector3.Down * 0.8f + jitter).Normalized(), 0.3f + s * 0.45f);
+            else QueueSplat(at, (dir * 0.35f + Vector3.Down + jitter * 1.4f).Normalized(), r.Range(0.1f, 0.28f));
         }
     }
 

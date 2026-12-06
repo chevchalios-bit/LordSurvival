@@ -29,7 +29,10 @@ public partial class VfxSystem : Node3D
     private Burst[] _bursts;
     private SlotRing _burstRing, _decalRing, _poolRing;
     private Decal[] _decals, _pools;
-    private float[] _poolGrow, _poolTarget;
+    // Eine Lache = 3 Decals: Hauptlache + 2 Ausläufer, die verzögert und langsam ausfließen (dickes Blut)
+    private const int PoolParts = 3;
+    private float[] _poolAge, _poolTarget, _poolDelay, _poolTau;
+    private Vector3[] _poolDir;
     private double _now;
     private readonly Rng _rng = new(0xB100D);
     private GpuParticlesCollisionHeightField3D _hf;
@@ -69,12 +72,16 @@ public partial class VfxSystem : Node3D
         _decals = new Decal[Cfg.MaxDecals];
         for (int i = 0; i < _decals.Length; i++) _decals[i] = MakeDecal();
         _poolRing = new SlotRing(Math.Max(1, Cfg.MaxPools));
-        _pools = new Decal[Math.Max(1, Cfg.MaxPools)];
-        _poolGrow = new float[_pools.Length]; _poolTarget = new float[_pools.Length];
-        for (int i = 0; i < _pools.Length; i++)
+        int np = Math.Max(1, Cfg.MaxPools) * PoolParts;
+        _pools = new Decal[np];
+        _poolAge = new float[np]; _poolTarget = new float[np]; _poolDelay = new float[np]; _poolTau = new float[np]; _poolDir = new Vector3[np];
+        for (int i = 0; i < np; i++)
         {
             _pools[i] = MakeDecal();
-            _pools[i].TextureAlbedo = VfxTextures.BloodPool; _pools[i].TextureNormal = VfxTextures.BloodPoolNormal; _pools[i].TextureOrm = VfxTextures.BloodPoolOrm;
+            bool main = i % PoolParts == 0;
+            _pools[i].TextureAlbedo = main ? VfxTextures.BloodPool : VfxTextures.BloodTongue;
+            _pools[i].TextureNormal = main ? VfxTextures.BloodPoolNormal : VfxTextures.BloodTongueNormal;
+            _pools[i].TextureOrm = main ? VfxTextures.BloodPoolOrm : VfxTextures.BloodTongueOrm;
         }
         if (Cfg.ParticleCollision)
         {
@@ -151,12 +158,14 @@ public partial class VfxSystem : Node3D
             var spec = VfxCatalog.Flesh(strength * (zone == HitZone.Head ? 1.2f : 1f), Cfg.BloodScale);
             Fire(at, (dir * 0.8f + Vector3.Up * 0.25f).Normalized(), spec);
             // Spritzer dahinter und darunter suchen
-            int rays = Math.Min(Cfg.RaysPerHit, 1 + (int)(strength * Cfg.RaysPerHit));
+            // dickes Blut: ein Hauptspritzer in Flugrichtung, dazu Tropfen am Boden rund um die Figur
+            int rays = Math.Max(1, (int)MathF.Round(Cfg.RaysPerHit * (0.4f + 0.6f * strength)));
             for (int k = 0; k < rays; k++)
             {
-                var jitter = new Vector3((float)_rng.Next() - 0.5f, (float)_rng.Next() - 0.7f, (float)_rng.Next() - 0.5f) * 0.6f;
-                var d = k == 0 ? dir : (dir * 0.5f + Vector3.Down * 0.8f + jitter).Normalized();
-                QueueRay(at, d, 0.35f + strength * 0.6f, 0);
+                var jitter = new Vector3((float)_rng.Next() - 0.5f, (float)_rng.Next() - 0.7f, (float)_rng.Next() - 0.5f) * 0.7f;
+                if (k == 0) QueueRay(at, dir, 0.4f + strength * 0.7f, 0);
+                else if (k == 1) QueueRay(at, (dir * 0.5f + Vector3.Down * 0.8f + jitter).Normalized(), 0.3f + strength * 0.45f, 0);
+                else QueueRay(at, (dir * 0.35f + Vector3.Down + jitter * 1.4f).Normalized(), 0.1f + (float)_rng.Next() * 0.18f, 0);
             }
         }
         return zone;
@@ -230,26 +239,55 @@ public partial class VfxSystem : Node3D
     {
         int i = _decalRing.Take(_now, Cfg.DecalLife);
         var d = _decals[i];
-        int v = _rng.Int(0, VfxTextures.BloodSplat.Length);
-        d.TextureAlbedo = VfxTextures.BloodSplat[v]; d.TextureNormal = VfxTextures.BloodSplatNormal[v]; d.TextureOrm = VfxTextures.BloodSplatOrm[v];
-        d.Transform = AlignTo(p, n, flight);
-        float s = size * (0.8f + (float)_rng.Next() * 0.5f);
-        d.Size = new Vector3(s * 1.4f, 0.5f, s);
+        // an steilen Flächen rinnt dickes Blut kurz nach unten (Lauf-Textur, X zeigt hangabwärts)
+        bool wall = MathF.Abs(n.Y) < 0.6f && size > 0.3f;
+        if (wall)
+        {
+            int v = _rng.Int(0, VfxTextures.BloodDrip.Length);
+            d.TextureAlbedo = VfxTextures.BloodDrip[v]; d.TextureNormal = VfxTextures.BloodDripNormal[v]; d.TextureOrm = VfxTextures.BloodDripOrm[v];
+            d.Transform = AlignTo(p + Vector3.Down * size * 0.35f, n, Vector3.Down);
+            float s = size * (0.9f + (float)_rng.Next() * 0.4f);
+            d.Size = new Vector3(s * 1.5f, 0.5f, s);
+        }
+        else
+        {
+            int v = _rng.Int(0, VfxTextures.BloodSplat.Length);
+            d.TextureAlbedo = VfxTextures.BloodSplat[v]; d.TextureNormal = VfxTextures.BloodSplatNormal[v]; d.TextureOrm = VfxTextures.BloodSplatOrm[v];
+            d.Transform = AlignTo(p, n, flight);
+            float s = size * (0.8f + (float)_rng.Next() * 0.5f);
+            d.Size = new Vector3(s * 1.4f, 0.5f, s);
+        }
         d.Modulate = Colors.White;
         d.Visible = true;
         DecalsPlaced++;
     }
 
+    /// <summary>Lache unter einem Toten: Hauptlache fließt langsam aus (Zeitkonstante 14 s), zwei Ausläufer folgen verzögert.</summary>
     public void PlacePool(Vector3 p, Vector3 n, float size)
     {
         if (n.Y < 0.5f) return;   // Lachen nur auf annähernd ebenem Boden
-        int i = _poolRing.Take(_now, 300);
-        var d = _pools[i];
-        d.Transform = AlignTo(p, n, new Vector3((float)_rng.Next() - 0.5f, 0, (float)_rng.Next() - 0.5f));
-        _poolGrow[i] = 0.15f; _poolTarget[i] = size;
-        d.Size = new Vector3(0.15f, 0.4f, 0.15f);
-        d.Modulate = Colors.White;
-        d.Visible = true;
+        int slot = _poolRing.Take(_now, 420);
+        // Gefälle: Ausläufer fließen bevorzugt bergab, sonst in zufällige Richtungen
+        var down = new Vector3(n.X, 0, n.Z);
+        for (int k = 0; k < PoolParts; k++)
+        {
+            int i = slot * PoolParts + k;
+            var d = _pools[i];
+            float ang = (float)_rng.Next() * MathF.Tau;
+            var dir = new Vector3(MathF.Cos(ang), 0, MathF.Sin(ang));
+            if (down.LengthSquared() > 0.01f) dir = (dir * 0.4f + down.Normalized() * 0.6f).Normalized();
+            _poolDir[i] = dir;
+            if (k == 0) { _poolDelay[i] = 0f; _poolTau[i] = 14f; _poolTarget[i] = size; d.Transform = AlignTo(p, n, dir); }
+            else
+            {
+                _poolDelay[i] = 2.5f + (float)_rng.Next() * 6f; _poolTau[i] = 22f; _poolTarget[i] = size * (0.5f + (float)_rng.Next() * 0.35f);
+                d.Transform = AlignTo(p + dir * size * 0.22f, n, dir);
+            }
+            _poolAge[i] = 0f;
+            d.Size = new Vector3(0.05f, 0.4f, 0.05f);
+            d.Modulate = Colors.White;
+            d.Visible = false;
+        }
         DecalsPlaced++;
     }
 
@@ -267,13 +305,28 @@ public partial class VfxSystem : Node3D
     {
         _now += delta;
         float dt = (float)delta;
-        // Lachen wachsen langsam und trocknen nach 4 min ein
+        // Lachen fließen langsam aus (dickflüssig: schnell am Anfang, dann immer langsamer) und verschwinden nach 7 min
         for (int i = 0; i < _pools.Length; i++)
         {
             var d = _pools[i];
-            if (!d.Visible) continue;
-            if (!_poolRing.Busy(i, _now)) { d.Visible = false; continue; }
-            if (_poolGrow[i] < _poolTarget[i]) { _poolGrow[i] = MathF.Min(_poolTarget[i], _poolGrow[i] + dt * 0.08f); d.Size = new Vector3(_poolGrow[i], 0.4f, _poolGrow[i]); }
+            if (_poolTarget[i] <= 0f) continue;
+            if (!_poolRing.Busy(i / PoolParts, _now)) { d.Visible = false; _poolTarget[i] = 0f; continue; }
+            _poolAge[i] += dt;
+            float t = _poolAge[i] - _poolDelay[i];
+            if (t <= 0f) continue;
+            float g = 1f - MathF.Exp(-t / _poolTau[i]);
+            float sz = MathF.Max(0.05f, _poolTarget[i] * g);
+            bool main = i % PoolParts == 0;
+            d.Size = main ? new Vector3(sz, 0.4f, sz) : new Vector3(sz, 0.4f, sz * 0.5f);
+            if (!main)
+            {
+                // Zunge wächst vom Rand der Lache nach außen: Mitte wandert mit der halben Länge mit
+                var basis = d.Transform.Basis; var origin = d.Transform.Origin;
+                int m = i - i % PoolParts;
+                var c = _pools[m].Transform.Origin;
+                d.Transform = new Transform3D(basis, c + _poolDir[i] * (_poolTarget[m] * 0.3f + sz * 0.45f) + (origin - c).Dot(basis.Y) * basis.Y);
+            }
+            d.Visible = true;
         }
         // Spritzer nach Ablauf ausblenden
         if (Cfg.DecalLife > 0)
@@ -287,6 +340,7 @@ public partial class VfxSystem : Node3D
     public int ActiveBursts => _burstRing?.ActiveCount(_now) ?? 0;
     public int ActiveDecals => _decalRing?.ActiveCount(_now) ?? 0;
     public int ActivePools => _poolRing?.ActiveCount(_now) ?? 0;
+    public int PoolDecals => _pools?.Length ?? 0;
     public int NodeCount => GetChildCount();
     public long Evicted => (_burstRing?.Evicted ?? 0) + (_decalRing?.Evicted ?? 0) + (_poolRing?.Evicted ?? 0);
     public int PendingRays => _jobCount;
