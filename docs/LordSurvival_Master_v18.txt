@@ -24,6 +24,8 @@ Stand 06.12.2026. Diese Fassung übernimmt die Vorgaben des Auftraggebers vom 06
 
 Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das Bildbudget sinkt von 8,33 ms auf rund 6,99 ms. Alle Einträge sind angepasst.
 
+Vorspann: Ausnahme für die eigenen Mod-Waffen des Auftraggebers im Privatprojekt. Teile mit roter Lizenz sind gekennzeichnet und werden vor jeder Weitergabe ersetzt.
+
 01, 01e, 03 und 03a: Weltplan vom 06.12.2026: sieben Biome mit Gefahrenstufe nach außen und mit der Höhe, Landschaft aus Großform, Erosion, Flüssen, Seen und Wäldern, automatische Stimmigkeitsprüfung über 20 Seeds, Großwetterlage mit Ausprägung je Biom, Biomgefahren und Stürme ab Umsetzungsstufe W5. Neue Rolle Welt-Designer.
 
 01d und 04d: Alle Gebäude der Welt bestehen aus denselben herstellbaren Blöcken wie Spielerbauten. Es gibt keine fertigen Hausmodelle. Jede Gebäude- und POI-Art gibt es in drei Zuständen.
@@ -76,13 +78,13 @@ Vorspann und 13f: Neue Reihenfolge. Zuerst Welt, Gebäude und Zombies, Fahrzeuge
 
 Neu 13f: Entwicklungsstand der Meilensteine M1 und M2 und die weitere Meilensteinfolge.
 
-Technische Grundlage · neu in v17
+Technische Grundlage · neu in v17 · geändert in v18
 
-LordSurvival entsteht mit der Engine Godot 4 und C# (.NET) als eigenständiges Windows-Projekt im Stammordner I:\LordSurvival. Das Projekt wird von Grund auf neu aufgebaut. Dateien der vorhandenen 7-Days-to-Die-Installation und ihrer Mods werden weder übernommen noch verändert. Ein Wechsel der Godot-Version innerhalb von Godot 4 setzt einen bestandenen Build, die Tests und eine Vergleichsmessung nach 10d voraus.
+LordSurvival entsteht mit der Engine Godot 4 und C# (.NET) als eigenständiges Windows-Projekt im Stammordner I:\LordSurvival. Das Projekt wird von Grund auf neu aufgebaut. Dateien der vorhandenen 7-Days-to-Die-Installation und ihrer Mods werden weder übernommen noch verändert. Ein Wechsel der Godot-Version innerhalb von Godot 4 setzt einen bestandenen Build, die Tests und eine Vergleichsmessung nach 10d voraus. Ausnahme seit 06.12.2026: LordSurvival ist ein reines Privatprojekt. Der Auftraggeber hat die Übernahme seiner eigenen 7-Days-to-Die-Mod-Waffen beauftragt, etwa Makarov, Malorian und Rainier AK. Teile mit roter Lizenz sind privat erlaubt, müssen aber in LIZENZEN.md gekennzeichnet sein und vor jeder Weitergabe ersetzt werden, auch vor einer Weitergabe an den Koop-Partner.
 
-Vorbilder und eigene Inhalte · neu in v17
+Vorbilder und eigene Inhalte · neu in v17 · geändert in v18
 
-Spielmechaniken dürfen sich an 7 Days to Die und Undead Legacy, Project Zomboid, Rust und SnowRunner orientieren. Karten, Orte, Namen, Auftraggeber, Texte, Modelle, Materialien, Klänge und Oberflächen sind eigene Entwürfe. Daten, Texte oder Dateien dieser Spiele werden nicht übernommen.
+Spielmechaniken dürfen sich an 7 Days to Die und Undead Legacy, Project Zomboid, Rust und SnowRunner orientieren. Karten, Orte, Namen, Auftraggeber, Texte, Modelle, Materialien, Klänge und Oberflächen sind eigene Entwürfe. Daten, Texte oder Dateien dieser Spiele werden nicht übernommen. Ausnahme für die Mod-Waffen des Auftraggebers siehe Technische Grundlage und LIZENZEN.md.
 
 Priorität · neu in v17
 
