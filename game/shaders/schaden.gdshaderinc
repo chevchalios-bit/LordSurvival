@@ -121,7 +121,13 @@ float schaden_anwenden_v(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		// Grund: Mörtelreste mit Abdrücken, an den Rändern Kontaktschatten
 		float rd = min(min(lg.x, 1.0 - lg.x) * schaden_stein.x, min(lg.y, 1.0 - lg.y) * schaden_stein.y);
 		// Grund = hintere Steinlage (rot) mit Mörtelresten; liegt 6 cm tief und bekommt weniger Licht (QS-Bild: graue Flecken)
-		vec3 boden = mix(stein_bruch * 0.75, moertel * 0.7, smoothstep(0.6, 0.85, sch_noise(pg * 18.0))) * 0.6 * (0.45 + 0.55 * smoothstep(0.0, 0.03, rd));
+		// Hintere Steinlage im Läuferverband um einen halben Stein versetzt: Steinfläche mit ihren eigenen Fugen statt Flecken
+		vec2 spb = vec2(pg.x / schaden_stein.x + 0.5 * mod(reihe_g + 1.0, 2.0) + 0.25, pg.y / schaden_stein.y);
+		vec2 lb = fract(spb);
+		float fb = min(min(lb.x, 1.0 - lb.x) * schaden_stein.x, min(lb.y, 1.0 - lb.y) * schaden_stein.y);
+		float fuge_h = 1.0 - smoothstep(0.004, 0.007, fb);
+		vec3 hinten = schaden_innen * (0.85 + 0.3 * sch_hash(floor(spb) + 17.0).x) * (0.8 + 0.3 * korn);
+		vec3 boden = mix(hinten, moertel * 0.8, fuge_h) * 0.6 * (0.45 + 0.55 * smoothstep(0.0, 0.03, rd));
 		// Laibung: Bruchfläche des Nachbarsteins bzw. Mörtelfuge, je nach Seite hell (unten, zur Sonne) oder dunkel (oben)
 		float oben = step(0.0, -vt.y);   // Blick von unten → man sieht die obere Laibung (im Schatten)
 		vec3 laib = stein_bruch * mix(0.75, 0.38, oben);
