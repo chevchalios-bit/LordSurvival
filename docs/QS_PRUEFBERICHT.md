@@ -398,3 +398,18 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - PR #13 b217fee: Freigabe zurückgenommen (Bild-QS: Material Holz/Eisen P1). Schattenseite 35 % gilt jetzt als Licht-Aufgabe des TA.
 - Klang 2: Gewitter, Oberfläche und Schritte technisch frei, Höreindruck offen. Horror-Atmo gesperrt (Schleifen nicht nahtlos).
 - 20-min-Prüfung 19:10: main unverändert b8d8b73. Neue Waffenbilder (fn509, glock21, hkp30l, mp9, pt9m, starmodelb, benellim2) und TF-Zombie-Neubau noch ohne QS_CHECK, also ungeprüft.
+
+## 19:15–19:35 Ober-QS
+- Lord 19:13: Es gibt jetzt eine Ober-QS mit Fach-QS (Bild, Bau/Welt, Code). Abschnitt 0 der Prüflisten regelt Rollen, Befundform und gemeinsame Maßstäbe.
+- Lord 19:33: Neuer Pflichtpunkt „Durchsicht und Löcher“, und kein Bild geht mehr direkt an Lord. Beides wurde an alle Lieferanten geschickt.
+- ENDFREIGABE PR #13 f1c87e9 (Kisten V9).
+- Gesperrt:
+  - PR #12 (Kamin-Optik; Teilung erlaubt)
+  - PR #14 (Faust)
+  - MG42 e27ee8a (Visierhöhe, Chrom, Gehäuse blaustichig)
+  - VFX-Kappen (Durchsicht)
+  - Händler v3b
+  - Buchenwald-Boden und übrige Böden
+  - Bodenschatten (TA)
+- Frei: Wetterklänge (technisch).
+- 20-min-Prüfung 19:35: main unverändert b8d8b73. Sechs neue Waffen: Lizenzeinträge fehlen auf GitHub (P1), die Bilder prüft die Bild-QS.
