@@ -7,7 +7,7 @@ using LordSurvival.Actors;
 namespace LordSurvival.World;
 
 public enum BShape : byte { Block, Platte, Wand }
-public enum BMat : byte { Holz, Blech }
+public enum BMat : byte { Holz, Blech, Beton }
 
 /// <summary>Eigenes Bauteil (gespeichert): Rasterzelle 1 m, Form, Material, Drehung, Zustand.</summary>
 public sealed class BuildRec
@@ -22,10 +22,11 @@ public sealed class BuildRec
 }
 
 /// <summary>
-/// Bauen (Kapitel 04): Blöcke, Böden und Wände im 1-m-Raster aus Holz oder Blech. Statik: Teile auf dem Boden tragen,
-/// Last geht senkrecht nach oben ohne Verlust weiter, seitlich kostet jede Zelle eine Spannweite (Holz 3, Blech 5).
+/// Bauen (Kapitel 04): Blöcke, Böden und Wände im 1-m-Raster aus Holz, Blech oder Beton. Statik: Teile auf dem Boden tragen,
+/// Last geht senkrecht nach oben ohne Verlust weiter, seitlich kostet jede Zelle eine Spannweite (Holz 3, Blech 5, Beton 4).
 /// Nach jeder Änderung wird neu bewertet; was zu weit von einer Stütze entfernt ist, stürzt ein (Trümmer bleiben).
-/// Rückbau gibt die Hälfte zurück, Reparatur kostet ein Brett oder ein Blech.
+/// Bauteile werden vorher an Stationen hergestellt (Kapitel 08). Rückbau gibt das Bauteil zurück (ab halbem Zustand),
+/// Reparatur kostet ein Brett, ein Blech oder eine Betonmischung.
 /// </summary>
 public sealed class BaseBuilder
 {
@@ -39,6 +40,7 @@ public sealed class BaseBuilder
     private readonly Dictionary<int, int> _box = new();       // Rec → Hindernis
     private bool _dirty;
     public int LastCollapse;
+    public int LastOverload = -1;
 
     public BaseBuilder(WorldGen w, int structId)
     {
@@ -48,17 +50,14 @@ public sealed class BaseBuilder
     }
 
     public static string ShapeName(BShape s) => s switch { BShape.Block => "Block", BShape.Platte => "Boden/Decke", _ => "Wand" };
-    public static string MatName(BMat m) => m == BMat.Holz ? "Holz" : "Blech";
-    public static int Span(BMat m) => m == BMat.Holz ? 3 : 5;
-    public static float MaxHp(BShape s, BMat m) => (m == BMat.Holz ? 1f : 3f) * (s == BShape.Block ? 300f : 200f);
+    public static string MatName(BMat m) => m switch { BMat.Holz => "Holz", BMat.Blech => "Blech", _ => "Beton" };
+    public static int Span(BMat m) => m switch { BMat.Holz => 3, BMat.Blech => 5, _ => 4 };
+    public static float MaxHp(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 3f, _ => 5f }) * (s == BShape.Block ? 300f : 200f);
 
-    public static (string id, int n)[] Cost(BShape s, BMat m) => (s, m) switch
-    {
-        (BShape.Block, BMat.Holz) => new[] { ("brett", 4), ("naegel", 4) },
-        (_, BMat.Holz) => new[] { ("brett", 2), ("naegel", 2) },
-        (BShape.Block, BMat.Blech) => new[] { ("blech", 2), ("brett", 2), ("naegel", 4) },
-        _ => new[] { ("blech", 1), ("brett", 1), ("naegel", 2) },
-    };
+    /// <summary>Bauteile werden vorher an Stationen hergestellt (Kapitel 08): Holz an der Werkbank, Blech an der Schmiede, Beton am Betonmischer.</summary>
+    public static string ItemOf(BShape s, BMat m) => $"bau_{m.ToString().ToLowerInvariant()}_{(s == BShape.Block ? "block" : s == BShape.Platte ? "boden" : "wand")}";
+    public static (string id, int n)[] Cost(BShape s, BMat m) => new[] { (ItemOf(s, m), 1) };
+    public static string RepairItem(BMat m) => m switch { BMat.Holz => "brett", BMat.Blech => "blech", _ => "betonmischung" };
 
     public static (Vector3 c, Vector3 s) Geometry(BuildRec r)
     {
@@ -78,21 +77,28 @@ public sealed class BaseBuilder
     public int Alive => Recs.Count(r => r.Alive);
 
     /// <summary>Spannweite je lebendem Teil (0 = steht auf dem Boden), int.MaxValue = ohne Halt.</summary>
-    public Dictionary<int, int> Spans()
+    public Dictionary<int, int> Spans() => Solve(out _, out _);
+
+    /// <summary>Halt suchen (kürzester Weg zur Stütze); liefert auch den tragenden Nachbarn und die Reihenfolge (Stütze zuerst).</summary>
+    private Dictionary<int, int> Solve(out Dictionary<int, int> parent, out List<int> order)
     {
         var dist = new Dictionary<int, int>();
-        var pq = new PriorityQueue<int, int>();
-        for (int i = 0; i < Recs.Count; i++) if (Recs[i].Alive && Recs[i].Grounded) { dist[i] = 0; pq.Enqueue(i, 0); }
-        while (pq.TryDequeue(out int i, out int d))
+        var par = new Dictionary<int, int>();
+        var ord = new List<int>();
+        var pq = new PriorityQueue<int, (int, int)>();
+        for (int i = 0; i < Recs.Count; i++) if (Recs[i].Alive && Recs[i].Grounded) { dist[i] = 0; pq.Enqueue(i, (0, Recs[i].Y)); }
+        while (pq.TryDequeue(out int i, out var pr))
         {
-            if (dist[i] != d) continue;
+            if (dist[i] != pr.Item1 || ord.Contains(i)) continue;
+            ord.Add(i);
+            int d = pr.Item1;
             var r = Recs[i];
             void Relax((int, int, int) c, int nd)
             {
                 if (!_cell.TryGetValue(c, out int j) || !Recs[j].Alive) return;
                 if (nd > Span(Recs[j].Mat)) return;
                 if (dist.TryGetValue(j, out int old) && old <= nd) return;
-                dist[j] = nd; pq.Enqueue(j, nd);
+                dist[j] = nd; par[j] = i; pq.Enqueue(j, (nd, Recs[j].Y));
             }
             Relax((r.X, r.Y + 1, r.Z), d);          // nach oben ohne Verlust
             Relax((r.X + 1, r.Y, r.Z), d + 1);
@@ -100,8 +106,34 @@ public sealed class BaseBuilder
             Relax((r.X, r.Y, r.Z + 1), d + 1);
             Relax((r.X, r.Y, r.Z - 1), d + 1);
         }
+        parent = par; order = ord;
         return dist;
     }
+
+    /// <summary>Gewicht eines Teils in Lasteinheiten (Kapitel 04: Masse und Last).</summary>
+    public static float Mass(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 1.5f, _ => 3f }) * (s == BShape.Block ? 1f : 0.4f);
+    /// <summary>Was ein Teil zusätzlich zu sich selbst tragen kann, bevor es bricht.</summary>
+    public static float Capacity(BMat m) => m switch { BMat.Holz => 12f, BMat.Blech => 24f, _ => 60f };
+
+    /// <summary>Last je Teil: alles, was über den Tragweg auf ihm ruht (ohne Eigengewicht).</summary>
+    public Dictionary<int, float> Loads()
+    {
+        Solve(out var par, out var ord);
+        var load = new Dictionary<int, float>();
+        foreach (int i in ord) load[i] = 0f;
+        for (int k = ord.Count - 1; k >= 0; k--)
+        {
+            int i = ord[k];
+            if (par.TryGetValue(i, out int p)) load[p] += load[i] + Mass(Recs[i].Shape, Recs[i].Mat);
+        }
+        return load;
+    }
+
+    /// <summary>Halt nach Graben oder Zerstörung der Umgebung neu prüfen lassen.</summary>
+    public void MarkDirty(Vector3 near) { _dirty = true; _probe.Add(near); }
+    private readonly List<Vector3> _probe = new();
+    /// <summary>Prüft, ob eine Zelle auf Gelände oder einem Gebäude der Welt steht (von Main gesetzt).</summary>
+    public Func<(int x, int y, int z), bool> GroundProbe;
 
     /// <summary>Würde ein neues Teil an dieser Zelle halten? Gibt die Spannweite oder -1 zurück.</summary>
     public int SpanIfPlaced((int x, int y, int z) c, BMat m, bool grounded)
@@ -117,8 +149,10 @@ public sealed class BaseBuilder
 
     public string Missing(BShape s, BMat m, Inventory inv)
     {
-        var miss = Cost(s, m).Where(x => inv.Count(x.id) < x.n).Select(x => $"{x.n - inv.Count(x.id)} × {Inventory.Defs[x.id].Name}").ToList();
-        return miss.Count == 0 ? null : "fehlt: " + string.Join(", ", miss);
+        string id = ItemOf(s, m);
+        if (inv.Count(id) > 0) return null;
+        string where = m switch { BMat.Holz => "Werkbank", BMat.Blech => "Schmiede", _ => "Betonmischer" };
+        return $"kein {Inventory.Defs[id].Name} im Rucksack (herstellen an der {where})";
     }
 
     /// <summary>Setzen. Prüft Platz, Material und Halt; bucht das Material.</summary>
@@ -130,6 +164,7 @@ public sealed class BaseBuilder
         if (SpanIfPlaced(c, m, grounded) < 0) return $"kein Halt (höchstens {Span(m)} Felder frei auskragend, {MatName(m)})";
         foreach (var (id, n) in Cost(s, m)) inv.Take(id, n);
         Add(new BuildRec { X = c.x, Y = c.y, Z = c.z, Shape = s, Mat = m, Rot = rot, Grounded = grounded, Hp = MaxHp(s, m) });
+        _dirty = true;   // Traglast neu rechnen
         return null;
     }
 
@@ -140,7 +175,7 @@ public sealed class BaseBuilder
         Recs.Add(r);
         if (!r.Alive) return idx;
         var (c, s) = Geometry(r);
-        int pid = St.AddLive(new Piece { Kind = PieceKind.Box, Mat = r.Mat == BMat.Holz ? Mat.Wood : Mat.Steel, C = c, S = s, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) });
+        int pid = St.AddLive(new Piece { Kind = PieceKind.Box, Mat = r.Mat switch { BMat.Holz => Mat.Wood, BMat.Blech => Mat.Steel, _ => Mat.Concrete }, C = c, S = s, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) });
         St.Pieces[pid].Hp = Math.Clamp(r.Hp, 1, MaxHp(r.Shape, r.Mat));
         _piece[idx] = pid; _rec[pid] = idx;
         _cell[(r.X, r.Y, r.Z)] = idx;
@@ -160,36 +195,80 @@ public sealed class BaseBuilder
         _dirty = true;
     }
 
-    /// <summary>Statik neu bewerten: alles ohne ausreichenden Halt stürzt ein. Gibt die Zahl eingestürzter Teile zurück.</summary>
+    /// <summary>Statik neu bewerten: Bodenkontakt neu prüfen, alles ohne Halt stürzt ein, überlastete Stützen brechen.
+    /// Gibt die Zahl eingestürzter Teile zurück.</summary>
     public int Settle()
     {
         if (!_dirty) return 0;
         _dirty = false;
+        // nur in der Nähe der Änderung neu prüfen (dort sind die Kollisionen der Welt geladen)
+        if (GroundProbe != null)
+            foreach (var r in Recs)
+                if (r.Alive && _probe.Any(p => MathF.Abs(p.X - r.X * Cell) < 24f && MathF.Abs(p.Z - r.Z * Cell) < 24f))
+                    r.Grounded = GroundProbe((r.X, r.Y, r.Z));
+        _probe.Clear();
         int n = 0;
-        var sp = Spans();
-        for (int i = 0; i < Recs.Count; i++)
-            if (Recs[i].Alive && !sp.ContainsKey(i)) { St.Kill(_piece[i], true); n++; }
+        for (int round = 0; round < 64; round++)
+        {
+            var sp = Spans();
+            int lost = 0;
+            for (int i = 0; i < Recs.Count; i++)
+                if (Recs[i].Alive && !sp.ContainsKey(i)) { St.Kill(_piece[i], true); lost++; }
+            n += lost;
+            if (lost > 0) continue;
+            // Traglast: das tiefste überlastete Teil bricht zuerst, danach neu rechnen
+            var load = Loads();
+            int worst = -1;
+            foreach (var (i, l) in load)
+                if (l > Capacity(Recs[i].Mat) && (worst < 0 || Recs[i].Y < Recs[worst].Y)) worst = i;
+            if (worst < 0) break;
+            LastOverload = worst;
+            St.Kill(_piece[worst], true); n++;
+        }
+        _dirty = false;
         LastCollapse = n;
         return n;
     }
 
-    /// <summary>Rückbau: Teil entfernen ohne Trümmer, Hälfte des Materials zurück (aufgerundet).</summary>
-    public void Dismantle(int idx, Inventory inv)
+    /// <summary>Rückbau: Teil entfernen ohne Trümmer. Ab halbem Zustand kommt das Bauteil zurück, sonst nur Bruch (1 Reparaturstoff).</summary>
+    public bool Dismantle(int idx, Inventory inv)
     {
         var r = Recs[idx];
-        if (!r.Alive) return;
-        foreach (var (id, n) in Cost(r.Shape, r.Mat)) inv.Add(id, (n + 1) / 2);
+        if (!r.Alive) return false;
+        var pc = St.Pieces[_piece[idx]];
+        bool whole = pc.Hp >= pc.MaxHp * 0.5f;
+        if (whole) inv.Add(ItemOf(r.Shape, r.Mat), 1); else inv.Add(RepairItem(r.Mat), 1);
         St.Kill(_piece[idx], false);
+        return whole;
     }
 
-    /// <summary>Reparieren: +50 % Zustand für ein Brett (Holz) bzw. ein Blech.</summary>
+    /// <summary>Aufwerten (Materialstufe): Holz → Blech (2 Blech), Blech → Beton (2 Betonmischung). Ort, Form und Zustandsanteil bleiben.</summary>
+    public static (string id, int n)? UpgradeCost(BMat m) => m switch { BMat.Holz => ("blech", 2), BMat.Blech => ("betonmischung", 2), _ => null };
+
+    public string Upgrade(int idx, Inventory inv)
+    {
+        var r = Recs[idx];
+        if (!r.Alive) return "nicht mehr da";
+        if (UpgradeCost(r.Mat) is not { } cost) return "Beton ist die höchste Stufe";
+        if (inv.Count(cost.id) < cost.n) return $"fehlt: {cost.n} × {Inventory.Defs[cost.id].Name} ({inv.Count(cost.id)} dabei)";
+        inv.Take(cost.id, cost.n);
+        var pc = St.Pieces[_piece[idx]];
+        float frac = pc.Hp / pc.MaxHp;
+        var nm = (BMat)((int)r.Mat + 1);
+        St.Kill(_piece[idx], false);
+        Add(new BuildRec { X = r.X, Y = r.Y, Z = r.Z, Shape = r.Shape, Mat = nm, Rot = r.Rot, Grounded = r.Grounded, Hp = MaxHp(r.Shape, nm) * MathF.Max(frac, 0.5f) });
+        _dirty = true;
+        return null;
+    }
+
+    /// <summary>Reparieren: +50 % Zustand für ein Brett (Holz), ein Blech oder eine Betonmischung.</summary>
     public string Repair(int idx, Inventory inv)
     {
         var r = Recs[idx];
         var pc = St.Pieces[_piece[idx]];
         if (!r.Alive) return "nicht mehr da";
         if (pc.Hp >= pc.MaxHp) return "unbeschädigt";
-        string mat = r.Mat == BMat.Holz ? "brett" : "blech";
+        string mat = RepairItem(r.Mat);
         if (!inv.Take(mat, 1)) return $"fehlt: 1 × {Inventory.Defs[mat].Name}";
         pc.Hp = MathF.Min(pc.MaxHp, pc.Hp + pc.MaxHp * 0.5f);
         St.Touch(pc.Id);
