@@ -90,7 +90,9 @@ if 'hand' in nur:
     _ab = max(L * 0.5, 0.15); _m = mitte_h + H + np.array([0, -0.06 * L, 0])
     if lauf('massstab', ['--lage', 'hand', '--massstab'], [('seite', _m + np.array([_ab, 0, 0]), _m)]):
         os.replace(ABLAGE + 'seite.png', ABLAGE + 'seite_massstab.png')
-    lauf('pflicht', ['--lage', 'hand', '--nah', f'{max(L * 0.42, 0.26):.3f}'], [('gegenlicht', None, None), ('seite', None, None)], eigene=False)
+    # Gegenlicht weiter weg (Helfer 22:04: Lauf ragte bei Langwaffen oben aus dem Bild), Seite bildfuellend; zwei Laeufe, je eine Ansicht uebernommen
+    lauf('pflicht_gl', ['--lage', 'hand', '--nah', f'{max(L * 0.9, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False)
+    lauf('pflicht', ['--lage', 'hand', '--nah', f'{max(L * 0.42, 0.26):.3f}'], [('seite', None, None)], eigene=False)
 
 if nur == ['massstab']:   # nur das Massstabsbild neu (Aufruf: godot_vorschau.py <key> --nur massstab)
     mitte_h = (lo + hi) / 2; _ab = max(L * 0.5, 0.15); _m = mitte_h + H + np.array([0, -0.06 * L, 0])
