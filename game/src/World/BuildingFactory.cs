@@ -377,7 +377,8 @@ public static class BuildingFactory
         {
             var fc = fu.Rect.GetCenter();
             var fm = fu.Name is "Sofa" or "Bett" ? Mat.Carpet : Mat.Wood;
-            st.Box(fm, new Vector3(fc.X, floor + fu.H / 2, fc.Y), new Vector3(fu.Rect.Size.X, fu.H, fu.Rect.Size.Y), floor, true, F);
+            int fid = st.Box(fm, new Vector3(fc.X, floor + fu.H / 2, fc.Y), new Vector3(fu.Rect.Size.X, fu.H, fu.Rect.Size.Y), floor, true, F);
+            st.Pieces[fid].Detail = true;   // eigenes Netz mit kurzer Sichtweite (Optik T9)
         }
 
         if (bunker != null) Entrance(st, b, bunker, iw, r, floor);

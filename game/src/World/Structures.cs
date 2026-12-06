@@ -35,6 +35,8 @@ public sealed class Piece
     public byte ShapeId, Rot4;
     /// <summary>Baustoff aus dem Blockbaukasten (BMat) oder -1. Bestimmt das Material über Art.BlockMaterial.</summary>
     public sbyte Block = -1;
+    /// <summary>Innenausstattung (Möbel): eigenes Netz je Gruppe mit kurzer Sichtweite (Optik T9), sonst wie ein Bauteil.</summary>
+    public bool Detail;
     public List<CollisionShape3D> Extra;
     public Vector3 CellOrigin => C - new Vector3(0.5f, 0.5f, 0.5f);
 }
@@ -242,7 +244,7 @@ public sealed class Structure
         foreach (var p in pieces)
         {
             if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
-            var key = (p.Group, MatKey(p));
+            var key = (p.Group, MatKey(p) + (p.Detail ? DetailKey : 0));
             if (!res.TryGetValue(key, out var b)) res[key] = b = new MeshBuilder();
             if (p.Kind == PieceKind.Gable) GableMesh(b, p, white);
             else if (p.Kind == PieceKind.Shaped)
@@ -261,9 +263,52 @@ public sealed class Structure
                 b.Box(p.C, p.S, col, p.Rot);
                 float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
                 if (stg > 0 && maxDim <= 3.2f) Batter(b, before, p.C, stg, p.Id, minDim, maxDim);
+                if (p.Kind == PieceKind.Box && !p.Detail && stg < 3 && IsOccluder(p.S))
+                {
+                    if (!res.TryGetValue((p.Group, OccluderKey), out var ob)) res[(p.Group, OccluderKey)] = ob = new MeshBuilder();
+                    ob.Box(p.C, OccluderSize(p.S), col, p.Rot);
+                }
             }
         }
         return res;
+    }
+
+    // ------------------------------------------------------------------ Verdeckungs-Culling (Optik T9)
+    // Große feste Kästen (Wände, Decken, Böden, Bunkerwände) werden je Gruppe zu einem ArrayOccluder3D zusammengefasst.
+    // Godot rastert sie auf der CPU und blendet alles aus, was dahinter liegt (Möbel, Zombies, Gras, Bäume, andere Häuser).
+    // Leicht eingezogen, damit ein Teil sich nicht selbst verdeckt; Fensteröffnungen bleiben offen, weil sie eigene Teile sind.
+    // Stark beschädigte Teile (Stufe 3–4, Abplatzer und Durchblicke) und Trümmer verdecken nicht.
+    private const int OccluderKey = -1;
+    // Möbel und andere Innenausstattung: eigenes Netz (Schlüssel + 1000) mit Sichtweite DetailEnd; von außen ab da nicht mehr erkennbar.
+    private const int DetailKey = 1000;
+    public const float DetailEnd = 90f;
+    private static bool IsOccluder(Vector3 s)
+    {
+        float a = s.X, b = s.Y, c = s.Z;
+        if (a < b) (a, b) = (b, a);
+        if (b < c) (b, c) = (c, b);
+        if (a < b) (a, b) = (b, a);
+        return a >= 1.6f && b >= 0.8f;   // größte Seite ≥ 1,6 m, zweitgrößte ≥ 0,8 m (Pfeiler zwischen Fenstern)
+    }
+    private static Vector3 OccluderSize(Vector3 s)
+    {
+        static float In(float d) => MathF.Max(d - MathF.Min(0.12f, d * 0.3f), 0.02f);
+        return new Vector3(In(s.X), In(s.Y), In(s.Z));
+    }
+    private readonly Dictionary<int, OccluderInstance3D> _groupOccluders = new();
+
+    private void UploadOccluder(int g, MeshBuilder b)
+    {
+        if (!_groupOccluders.TryGetValue(g, out var oi))
+        {
+            oi = new OccluderInstance3D { Occluder = new ArrayOccluder3D() };
+            Root.AddChild(oi);
+            _groupOccluders[g] = oi;
+        }
+        var idx = new int[b.Count];
+        for (int i = 0; i < idx.Length; i++) idx[i] = i;
+        ((ArrayOccluder3D)oi.Occluder).SetArrays(b.V.ToArray(), idx);
+        oi.Visible = true;
     }
 
     private void Upload(Dictionary<(int g, int m), MeshBuilder> mb, HashSet<int> groups)
@@ -271,20 +316,24 @@ public sealed class Structure
         // Gruppen ohne neue Daten ausblenden
         foreach (var (key, mi) in _groupMeshes)
             if ((groups == null || groups.Contains(key.g)) && !mb.ContainsKey(key)) mi.Visible = false;
+        foreach (var (g, oi) in _groupOccluders)
+            if ((groups == null || groups.Contains(g)) && !mb.ContainsKey((g, OccluderKey))) oi.Visible = false;
         foreach (var (key, b) in mb)
         {
             if (b.Count == 0) continue;
+            if (key.m == OccluderKey) { UploadOccluder(key.g, b); continue; }
             if (!_groupMeshes.TryGetValue(key, out var mi))
             {
                 mi = new MeshInstance3D
                 {
                     CastShadow = CastShadow ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
-                    VisibilityRangeEnd = VisibilityEnd,
+                    VisibilityRangeEnd = key.m >= DetailKey ? (VisibilityEnd > 0 ? MathF.Min(VisibilityEnd, DetailEnd) : DetailEnd) : VisibilityEnd,
+                    VisibilityRangeEndMargin = key.m >= DetailKey ? 6f : 0f,
                 };
                 Root.AddChild(mi);
                 _groupMeshes[key] = mi;
             }
-            mi.Mesh = b.Commit(MatFor(key.m));
+            mi.Mesh = b.Commit(MatFor(key.m % DetailKey));
             mi.Visible = true;
         }
     }
