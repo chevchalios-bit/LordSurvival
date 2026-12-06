@@ -85,3 +85,12 @@ Bestätigt: **B7** umgesetzt (Lord 06.12.: erst am PC spielen und messen, M3 gep
 | Nr | Prio | Zeile | Befund | Korrektur |
 |---|---|---|---|---|
 | QS-B8 | P2 | 10d Freigabe, Z. 571 | Anleitung wertet eine Szene nur als „erreicht“, wenn auch das längste Einzelbild ≤ 8,33 ms ist. v17 trennt: „erreicht“ nach Ziel p99 ≤ 8,33 ms; das längste Bild entscheidet nur, ob ein **echtes Minimum** bestätigt wird | Beide Angaben getrennt ausweisen: erreicht/unterschritten (p99) und echtes Minimum ja/nein (Max) |
+
+## Nachprüfung M2-0.30.0-cp Gewässer (`a63199a`, 06.12.2026)
+
+Bestätigt gegen die vorab gemeldeten Vorgaben: Wasser im Generator mit Versionsstand und Migration (Z. 57), Abstand zu Bunkern/Kellern/Stollen mit Test über 5 Seeds (Z. 143), Schwimmen mit Atemluft, Gepäck und Ausdauer (`Player.cs` SwimStep, Z. 149), Wasserquellen mit Ruhrgefahr (Z. 153), Abkochen (Z. 319), Wasser nur in Mulden und nicht auf Straßen (Z. 657), Horde umgeht Teiche (10b), Bilder vorhanden, grafische Abnahme offen bis PC (Z. 1035). Keine Fahrzeugarbeit auf main (Lords Entscheidung vom 06.12.).
+
+| Nr | Prio | Zeile | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-B9 | P2 | — | Board M2-26 und Commit nennen „Kapitel 16“, das es in v17 nicht gibt (gemeint: 11b, Z. 657) | Kapitelangabe berichtigen |
+| QS-B10 | P2 | Vorbilder, Z. 47 | Für den Testbetrieb kommen fremde Grundmodelle (MakeHuman CC0, Mixamo) und später gekaufte Modelle (Lords Entscheidung vom 06.12.). v17 verlangt eigene Modelle; fremde Spieldateien sind nicht betroffen | Lords Entscheidung in die nächste Fassung des Masterdokuments aufnehmen und eine Lizenzliste in `docs/` führen |
