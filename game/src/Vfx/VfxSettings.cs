@@ -17,9 +17,9 @@ public sealed class VfxSettings
     /// <summary>Blutlachen unter Toten.</summary>
     public int MaxPools = 64;
     /// <summary>Strahlen je Treffer, um Wand und Boden für Blutspritzer zu finden.</summary>
-    public int RaysPerHit = 3;
+    public int RaysPerHit = 6;
     /// <summary>Strahlen insgesamt je Physikschritt (schützt die CPU bei Massenkämpfen).</summary>
-    public int RaysPerStep = 24;
+    public int RaysPerStep = 32;
     /// <summary>Partikel weiter weg als diese Entfernung (m) werden nicht gezündet.</summary>
     public float BurstDistance = 70f;
     /// <summary>Decals verblassen ab dieser Entfernung (m).</summary>

@@ -24,6 +24,8 @@ Stand 06.12.2026. Diese Fassung übernimmt die Vorgaben des Auftraggebers vom 06
 
 Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das Bildbudget sinkt von 8,33 ms auf rund 6,99 ms. Alle Einträge sind angepasst.
 
+Vorspann: Ausnahme für die eigenen Mod-Waffen des Auftraggebers im Privatprojekt. Teile mit roter Lizenz sind gekennzeichnet und werden vor jeder Weitergabe ersetzt.
+
 01, 01e, 03 und 03a: Weltplan vom 06.12.2026: sieben Biome mit Gefahrenstufe nach außen und mit der Höhe, Landschaft aus Großform, Erosion, Flüssen, Seen und Wäldern, automatische Stimmigkeitsprüfung über 20 Seeds, Großwetterlage mit Ausprägung je Biom, Biomgefahren und Stürme ab Umsetzungsstufe W5. Neue Rolle Welt-Designer.
 
 01d und 04d: Alle Gebäude der Welt bestehen aus denselben herstellbaren Blöcken wie Spielerbauten. Es gibt keine fertigen Hausmodelle. Jede Gebäude- und POI-Art gibt es in drei Zuständen.
@@ -31,6 +33,10 @@ Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das 
 04d: Mindestens so viele Blockvarianten wie im Vorbild, formgenaue Kollision für Blöcke, Möbel und Stationen, frei platzierbare Deko.
 
 04a und 04c: Megascans-Oberflächen für Blöcke, Daz 3D für Massen-Zombies verworfen, Assets aus einem Guss, Buchenwald-Referenzbilder verbindlich.
+
+04e: Freigegebene Physik-Erweiterungen für Ragdoll, Stoff und Haare, Bruchstücke, Auftrieb und Fahrzeuge. Blut, Regen, Schnee und Rauch mit gemeinsamem Windwert.
+
+04, 04d und 08: Block-Limit mit Grundgestein und Baugrenze, nutzbare Sitzmöbel, Deko auf sinnvollen Abstellflächen, Kamine als Station und in Häusern, echte Krater bei Zerstörungsstufen.
 
 05: Bäume lassen sich fällen, jeder Abbau gibt Material.
 
@@ -54,6 +60,18 @@ Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das 
 
 13e und 13f: Neue Rollen UI-Designer, VFX Artist, Welt-Designer und Technical Artist für Optik und Bildqualität. Der Beta-Test läuft in der Cloud und prüft auch die Optik anhand von Screenshots, der PC dient der Leistungsmessung. Entwicklungsstand und Reihenfolge aktualisiert.
 
+02, 04d und neu 04f: Maßstab nach dem Vorbild 7 Days to Die. Spieler und Zombies sind so groß wie im Vorbild. Welt, Gebäude, Türen, Fenster, Stationen, Möbel, Sitze, Fahrzeuge, Lampen, Bäume, Waffen und Hände skalieren stimmig zur Spielergröße. Verbindliche Maßtabelle in docs/MASSSTAB.md, neue Rolle Maßstab-Wächter.
+
+04c: Vorschaubilder zeigen immer, wie es im Spiel aussieht. Regeln für Gratis-Inhalte von Fab: keine Dubletten, viele Lampen, mehr Fahrzeuge, Wracks und Anhänger, keine Scans mit eingebackenem Boden. Die Waffen kommen aus den fertigen Mods des Auftraggebers. Polygone nur als letztes Mittel und ohne Qualitätsverlust reduzieren.
+
+01d und 04d: POIs bestehen nur aus Blöcken, jede Art in drei Zuständen. Mindestens so viele Blockformen wie das Vorbild, lieber mehr. Copycat-Blöcke wie in Minecraft sind für später vorgemerkt.
+
+04d, 06 und 12a: Sitzmöbel sind benutzbar, Kamine gibt es fertig und aus Blöcken, Deko steht auf sinnvollen Flächen, Kisten haben ein eigenes Fenster und Gegenstände ein Rechtsklick-Menü wie im Vorbild.
+
+12: Klang einheitlich und realistisch, mit Pegelplan nach der Wirklichkeit, Raum und Verdeckung.
+
+13c, 13d und 13e: QS mit Ober-QS und Fach-QS, Endfreigabe vor main, keine Bilder oder Klänge an den Auftraggeber ohne Freigabe, Pflichtprüfung auf Durchsicht und Löcher. Der PC des Auftraggebers ist für Tests freigegeben. Rollenliste ergänzt.
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -74,13 +92,13 @@ Vorspann und 13f: Neue Reihenfolge. Zuerst Welt, Gebäude und Zombies, Fahrzeuge
 
 Neu 13f: Entwicklungsstand der Meilensteine M1 und M2 und die weitere Meilensteinfolge.
 
-Technische Grundlage · neu in v17
+Technische Grundlage · neu in v17 · geändert in v18
 
-LordSurvival entsteht mit der Engine Godot 4 und C# (.NET) als eigenständiges Windows-Projekt im Stammordner I:\LordSurvival. Das Projekt wird von Grund auf neu aufgebaut. Dateien der vorhandenen 7-Days-to-Die-Installation und ihrer Mods werden weder übernommen noch verändert. Ein Wechsel der Godot-Version innerhalb von Godot 4 setzt einen bestandenen Build, die Tests und eine Vergleichsmessung nach 10d voraus.
+LordSurvival entsteht mit der Engine Godot 4 und C# (.NET) als eigenständiges Windows-Projekt im Stammordner I:\LordSurvival. Das Projekt wird von Grund auf neu aufgebaut. Dateien der vorhandenen 7-Days-to-Die-Installation und ihrer Mods werden weder übernommen noch verändert. Ein Wechsel der Godot-Version innerhalb von Godot 4 setzt einen bestandenen Build, die Tests und eine Vergleichsmessung nach 10d voraus. Ausnahme seit 06.12.2026: LordSurvival ist ein reines Privatprojekt. Der Auftraggeber hat die Übernahme seiner eigenen 7-Days-to-Die-Mod-Waffen beauftragt, etwa Makarov, Malorian und Rainier AK. Teile mit roter Lizenz sind privat erlaubt, müssen aber in LIZENZEN.md gekennzeichnet sein und vor jeder Weitergabe ersetzt werden, auch vor einer Weitergabe an den Koop-Partner.
 
-Vorbilder und eigene Inhalte · neu in v17
+Vorbilder und eigene Inhalte · neu in v17 · geändert in v18
 
-Spielmechaniken dürfen sich an 7 Days to Die und Undead Legacy, Project Zomboid, Rust und SnowRunner orientieren. Karten, Orte, Namen, Auftraggeber, Texte, Modelle, Materialien, Klänge und Oberflächen sind eigene Entwürfe. Daten, Texte oder Dateien dieser Spiele werden nicht übernommen.
+Spielmechaniken dürfen sich an 7 Days to Die und Undead Legacy, Project Zomboid, Rust und SnowRunner orientieren. Karten, Orte, Namen, Auftraggeber, Texte, Modelle, Materialien, Klänge und Oberflächen sind eigene Entwürfe. Daten, Texte oder Dateien dieser Spiele werden nicht übernommen. Ausnahme für die Mod-Waffen des Auftraggebers siehe Technische Grundlage und LIZENZEN.md.
 
 Priorität · neu in v17
 
@@ -224,7 +242,7 @@ Die Stadt liegt an einem Fluss in einer Ebene, Kleinstädte an Brücken und Kreu
 
 Stimmigkeitsregeln
 
-Kein Flussabschnitt steigt. Jeder See hat einen Abfluss oder liegt als abflussloses Becken in trockener Lage. Schnee nur in der Höhe, Wüste nur in trockenen Ebenen und Becken, Moor nur in feuchten Senken. Biomübergänge sind 150 bis 400 m breite Mischzonen ohne harte Kante, Brandgebiet und Ödland grenzen nicht an Schnee. Orte liegen nie auf Graten oder in Hochwassersenken. Straßen meiden steile Hänge, queren Flüsse über Brücken und führen über Pässe. Für 3 km und später 8 bis 10 km gelten dieselben Regeln.
+Kein Flussabschnitt steigt. Jeder See hat einen Abfluss oder liegt als abflussloses Becken in trockener Lage. Schnee nur in der Höhe, Wüste nur in trockenen Ebenen und Becken, Moor nur in feuchten Senken. Biomübergänge sind 150 bis 400 m breite Mischzonen ohne harte Kante, Brandgebiet und Ödland grenzen nicht an Schnee. Orte liegen nie auf Graten oder in Hochwassersenken. Straßen meiden steile Hänge, queren Flüsse über Brücken und führen über Pässe. Für 3 km und später 8 bis 10 km gelten dieselben Regeln. Grundgestein und Baugrenze folgen dem Block-Limit nach Kapitel 04.
 
 Abnahme
 
@@ -328,6 +346,10 @@ Bearbeiten · geändert in v18
 
 Terrain und geformte Baublöcke unterscheiden. Auswahl, Kopieren von Form und Drehung, Platzierungsvorschau, Varianten, Farbe, Texturseiten, Materialstufen, Beschädigung, Reparatur und Rückbau unterstützen. Gebäude der Welt und Spielerbauten verwenden denselben Blockbaukasten nach 04d.
 
+Block-Limit · neu in v18
+
+Das Grundgestein liegt am tiefsten Geländepunkt minus 160 m und höchstens 16 m unter dem tiefsten Bunkerboden. Die Baugrenze ist der größere Wert aus Grundgestein plus 256 m und höchstem Gipfel plus 48 m. Unterhalb des Grundgesteins wird nicht gegraben, oberhalb der Baugrenze nicht gebaut. Die Regel ist mit dem Welt-Designer abgestimmt und gilt auch für 01e.
+
 Statik
 
 Masse, Tragfähigkeit, Bodenanbindung und seitliche Lastübertragung aus Material und Nachbarschaft ableiten. Nach Änderungen betroffene Verbindungen neu bewerten. Einsturz, Trümmer und Folgeschäden dauerhaft übernehmen.
@@ -430,6 +452,22 @@ Asset-Pipeline · neu in v18
 
 Quelldateien aus Megascans und Poly Haven liegen unverändert in einem Ordner _quellen, getrennt von den aufbereiteten Spieldateien. Texturen kommen in 2K ins Spiel. Unreal Engine 5.8 wird nur für Pakete genutzt, die es ausschließlich als Unreal-Projekt gibt. Der Export daraus läuft per Remote Control auf dem PC des Auftraggebers. Jede Quelle steht mit Lizenz in LIZENZEN.md.
 
+Vorschaubilder · neu in v18
+
+Vorschaubilder zeigen immer, wie es wirklich im Spiel aussieht: Godot mit Spiel-Shadern, allen Texturkarten, Spiel-Licht und Spielkamera, in der einheitlichen Vorschau-Szene des Technical Artist. Jede Vorschau zeigt auch Gegenlicht und Seitenansicht, damit Durchsicht und Löcher auffallen, und eine Maßstabsfigur nach 04f. Bilder aus Blender, aus einem Studio, aus fremden Renderern oder nur von Texturen gelten nicht als Nachweis.
+
+Gratis-Inhalte von Fab · neu in v18
+
+Alle passenden Gratis-Inhalte von Fab werden eingesammelt und im Assetkatalog geführt. Keine Dubletten, also nicht viele Ausführungen desselben Stuhls. Ausnahme sind Lampen: davon viele Varianten, auch Straßenlaternen für den Weltgenerator. Mehr Fahrzeuge, Wracks und Anhänger, zuerst ganze Sets. Nie Fotoscan-Szenen mit eingebackenem Boden, nur saubere 3D-Modelle. Figuren von Epic wie Mannequin und Manny kommen nie ins Spiel, nur ihre Animationen. Fertige Tunnelstücke, etwa für die U-Bahn, werden nicht als Ganzes gesetzt, sondern als Material, Deko oder Blockform genutzt.
+
+Waffen · neu in v18
+
+Die Waffen stammen aus den fertigen 7-Days-Mods des Auftraggebers. Modelle, Anbauteile, Griffpunkte und Werte sind die Grundlage, Animationen dienen als Vorlage. Die Arme kommen vom eigenen Spielermodell. Teile mit roter Lizenz sind nach dem Vorspann gekennzeichnet. Grundmodelle sind maßstabsgetreu nach 04f.
+
+Polygone · neu in v18
+
+Für alle Inhalte gelten LOD, Culling und Draw-Call-Reduktion. Polygone werden nur als letztes Mittel und nur ohne sichtbaren Qualitätsverlust reduziert.
+
 04d Blockbaukasten und Gebäude aus Blöcken · neu in v18
 
 Grundsatz
@@ -440,13 +478,23 @@ Vielfalt
 
 Es gibt mindestens so viele Blockvarianten wie im Vorbild, lieber mehr. Als Vergleichsmaßstab dient der Rohbestand im Datenregister, etwa shapes.xml und blocks.xml. Varianten entstehen aus Form, Material und Oberfläche: Würfel, Platte, Wand, Halbblock, Treppe, Schrägen, Dachfirst, Fenster- und Türrahmen, Balken, Säule, Geländer und weitere Formen, jeweils drehbar und spiegelbar. Materialstufen reichen von Holz über Ziegel, Putzmauerwerk und Beton bis Stahlbeton, Stahl und Blech. Tapete, Fliese oder Putzfarbe sind Oberflächenvarianten eines Blocks.
 
+Stand 06.12.2026: Das Vorbild hat 2.247 Formen. Vorgabe des Auftraggebers: mindestens so viele, lieber mehr. Der Block-Designer plant als Richtwert über 2.400 eigene Formen. Formen, die nur gedreht oder gespiegelt einer anderen gleichen, zählen nicht. Für später vorgemerkt sind Copycat-Blöcke wie im Minecraft-Mod Create: Ein Formblock übernimmt Material und Textur eines anderen Blocks. Die Mechanik folgt dem Vorbild, die Umsetzung ist eigen.
+
 Formgenaue Kollision
 
 Blöcke, Möbel und Stationen haben eine Kollision nach ihrer tatsächlichen Form, keine Würfel-Kollision. Treppen haben ein Stufenprofil, Schrägen einen Keil, Platten und Wände flache Körper. Möbel und Stationen erhalten eine passende Hülle aus ihrem Modell. Man kann unter einem Tisch hindurchkriechen und neben einem Ofen stehen, wo Platz ist.
 
 Zerstörungsstufen
 
-Jeder Block und jedes Bauteil zeigt Schaden in vier sichtbaren Stufen, ab 75, 50, 25 und 10 Prozent Zustand. Kanten brechen aus, Risse und Abplatzer passen zum Material. Beim Wechsel der Stufe fallen Brocken und Staub. Reparieren setzt die Stufe zurück.
+Jeder Block und jedes Bauteil zeigt Schaden in vier sichtbaren Stufen, ab 75, 50, 25 und 10 Prozent Zustand. Kanten brechen aus, Risse und Abplatzer passen zum Material. Beim Wechsel der Stufe fallen Brocken und Staub. Beschädigte Blöcke verlieren dabei echte Stücke, zufällig je Block, mit 1, 2, 3 oder 5 Kratern je Stufe. Die Bruchflächen zeigen das Innenmaterial. Die Krater entstehen als geschlossenes Netz aus einem Distanzfeld. Ein Test prüft Wasserdichtheit, Ausrichtung und Hülle. Reparieren setzt die Stufe zurück.
+
+Sitzmöbel
+
+Auf Stühle, Sessel, Sofas, Bänke und ähnliche Möbel kann man sich setzen. Taste E, jedes Möbel hat feste Sitzpunkte, Aufstehen durch Bewegung. Das gilt für Möbel der Welt und für hergestellte Möbel. Die Sitzanimation liefert die Animations-Rolle.
+
+Kamine
+
+Fertige Kamine sind herstellbare Stationen nach Kapitel 08, mit Wärme, Kochen und Brennstoff wie beim Lagerfeuer. In den Häusern der Welt gibt es außerdem Kamine samt Schornstein aus Spielblöcken.
 
 Nahtlose Texturen
 
@@ -455,6 +503,10 @@ Blocktexturen sind nahtlos. Auch über viele Blöcke hinweg darf kein sichtbares
 Deko
 
 Deko aller Art, etwa Bilder, Lampen, Pflanzen, Flaschen und Kleinteile, liegt nicht im Raster. Sie lässt sich frei an Flächen platzieren, auch auf Feldern mit Werkbank, Ofen, Regal oder Tisch. Deko hat keine oder nur eine einfache Kollision.
+
+Deko auf Oberflächen
+
+Lampen, Pflanzen, Bilder und Kleinkram lassen sich dort abstellen, wo es Sinn ergibt: auf Tischen, Fensterbänken, Regalen und Schränken, am Boden und an der Wand. Das gilt beim Bauen durch den Spieler und bei der Einrichtung der POIs. Jedes Möbel und jede Fensterbank meldet ihre Abstellflächen. Die Belegungsregeln je Zimmer, POI, Zustand und Biom legt der Welt-Designer fest.
 
 Statik
 
@@ -467,6 +519,70 @@ Keine Einzelkörper je Block. Netze und Kollision werden je Abschnitt zusammenge
 Abnahme
 
 Ein Wohnhaus aus Blöcken Stück für Stück abbauen und mit selbst hergestellten Blöcken wieder aufbauen. Auf eine Werkbank eine Lampe stellen. Unter einem Tisch hindurchkriechen und eine Treppe ohne Ruckeln hinaufgehen. In der Innenstadt mit 600 Zombies die Bildzeiten messen.
+
+04e Physik-Erweiterungen · neu in v18
+
+Freigabe
+
+Der Auftraggeber hat am 06.12.2026 die folgenden Erweiterungen für Godot freigegeben. Grundlage ist die Übersicht https://claude.ai/artifact/1sWbVckvfUkVB1rHD2jU4g.
+
+Figuren
+
+Active Ragdoll (MIT) dient als Vorlage für Ragdoll und Trefferreaktion nach 10f. SpringBoneSimulator3D und Bone Cloth (MIT) bewegen Stoff, Kleidung und Haare von Zombies und Spielfigur.
+
+Zerstörung
+
+VoronoiShatter (MIT) erzeugt vorberechnete Bruchstücke für Blöcke und Bauteile nach 04d. ShatterKit ist optional.
+
+Wasser
+
+Bounded Buoyancy (MIT) liefert Auftrieb für Körper, Trümmer, Boote und Fahrzeuge im Wasser. Swell wird für die Wasseroberfläche beobachtet und erst nach Prüfung übernommen.
+
+Fahrzeuge
+
+Shift Advanced Vehicle Physics (MIT) ist die Grundlage der Fahrzeugphysik nach 11a bis 11j und kommt mit dem Meilenstein M3.
+
+Wetter und Effekte
+
+Blut, Regen, Schnee und Rauch laufen über Shader, Decals und Partikel. Ein gemeinsamer Windwert aus dem Wetter nach 03 und 03a bewegt Regen, Schnee, Rauch, Vegetation, Stoff und Haare gleich.
+
+Herkunft und Lizenz
+
+Jede Erweiterung kommt mit Quelle, Version und Lizenz in LIZENZEN.md. Die QS prüft jeden Eintrag vor der Übernahme. Jede Erweiterung muss das Leistungsziel nach 10d einhalten und wird mit derselben Messstrecke belegt.
+
+04f Maßstab von Spieler und Welt · neu in v18
+
+Grundsatz
+
+Spieler und Zombies sind so groß wie im Vorbild 7 Days to Die. Alles andere skaliert stimmig zur Spielergröße: Welt, Gebäude, Türen, Fenster, Werkbänke und Stationen, Schränke, Kisten, Sitze, Fahrzeuge und Wracks, Lampen und Laternen, Möbel, Deko, Bäume, Ego-Waffen und Hände. Modelle sind 1 : 1 in Metern und werden nicht ungleichmäßig gestreckt.
+
+Raster
+
+Ein Block ist 1 m. Gebäude liegen im 1-m-Raster. Ein Wohngeschoss ist 3 Blöcke hoch, Gewerbe und Hallen 4 bis 6 Blöcke.
+
+Spieler und Zombies
+
+Die Spielfigur ist 1,80 m groß, die Augenhöhe liegt bei 1,66 m. Geduckt ist sie höchstens 0,95 m hoch und passt wie im Vorbild durch einen Spalt von einem Block. Zombies sind 0,9- bis 1,2-mal so groß wie der Spieler.
+
+Türen, Fenster und Möbel
+
+Eine Tür ist 1 × 2 Blöcke groß, mit mindestens 0,80 m lichter Breite und 1,875 m lichter Höhe. Doppeltüren sind 2 × 2, Garagentore 3 × 3 bis 5 × 3 Blöcke. Die Fensterbrüstung liegt bei 0,9 bis 1,0 m. Werkbank, Theke und Herd haben eine Arbeitshöhe von 0,85 bis 0,95 m, Sitze eine Sitzhöhe von 0,42 bis 0,48 m, Schränke sind 1,8 bis 2,0 m hoch. Die Grundflächen der Stationen folgen dem Vorbild: Werkbank und Schmiede zwei Felder breit, Kisten und Lagerfeuer ein Feld.
+
+Fahrzeuge, Licht und Natur
+
+Fahrzeuge haben echte Maße, ein Pkw etwa 4,5 × 1,8 m, ein Lkw höchstens 2,55 m Breite ohne Spiegel. Straßenlaternen sind 4 bis 10 m hoch, Bäume 8 bis 35 m.
+
+Waffen und Hände
+
+Waffen sind 1 : 1 zur echten Waffe. Die Ego-Arme haben die Länge des Spielermodells. Ein eigenes Waffen-Sichtfeld ist erlaubt, die Waffe wird dafür nicht verkleinert.
+
+Maßtabelle
+
+Alle Soll-Werte, die Vorbildwerte aus den Daten des Vorbilds, die gemessenen Ist-Werte und die Befunde stehen verbindlich in docs/MASSSTAB.md. Die Daten des Vorbilds werden nur gelesen, es werden keine Dateien übernommen.
+
+Abnahme
+
+Jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, Figur, Waffe oder Ego-Animation nennt ihre Maße und zeigt im Vorschaubild eine Maßstabsfigur. Der Maßstab-Wächter misst nach und meldet an die Ober-QS. Probe: In einem POI aufrecht durch jede Tür gehen, geduckt durch einen Spalt von einem Block kriechen, an einer Werkbank arbeiten, sich auf ein Sofa setzen und neben einem Zombie, einem Auto und einer Laterne stehen. Nichts darf zu groß oder zu klein wirken.
 
 05 Rohstoffe, Nahrung und Wasser
 
@@ -491,6 +607,10 @@ Vom ersten Rohstoff bis zur Mahlzeit jede Mengenänderung erfassen. Während des
 Gegenstände
 
 Typ, Instanz, Menge, Qualität, Zustand, Farbe, Einbauten und Besitz erhalten. Teilen, Stapeln, Sortieren, Sperren, Vergleichen, Schnellleiste, Ablegen und Containertransfer mit Tastatur und Controller ermöglichen.
+
+Kisten und Rechtsklick-Menü · neu in v18
+
+Kisten, Lagerkisten und alle anderen Behälter öffnen ein eigenes Fenster wie im Vorbild, mit dem Inventar daneben, Alles nehmen, Sortieren und Schnellverschieben. Ein Rechtsklick auf einen Gegenstand öffnet ein Menü wie in 7 Days to Die, etwa mit Benutzen, Ausrüsten, Zerlegen, Teilen und Ablegen, je nach Gegenstand.
 
 Vanilla und UL
 
@@ -538,7 +658,7 @@ Die Handherstellung läuft im Rucksack beziehungsweise Inventar. Das Inventarfen
 
 Stationen für Bauteile · neu in v18
 
-Bauteile und Blöcke entstehen an getrennten Stationen: Werkbank, Schmiede, Chemiestation, Betonmischer, Lagerfeuer und weitere Stationen nach Kapitel 08. Jede Station hat eigene Rezepte, Eingänge, Brennstoff oder Energie und Arbeitszeiten. Was eine Station braucht, kann nicht von Hand hergestellt werden.
+Bauteile und Blöcke entstehen an getrennten Stationen: Werkbank, Schmiede, Chemiestation, Betonmischer, Lagerfeuer und weitere Stationen nach Kapitel 08. Jede Station hat eigene Rezepte, Eingänge, Brennstoff oder Energie und Arbeitszeiten. Was eine Station braucht, kann nicht von Hand hergestellt werden. Der Kamin ist eine herstellbare Station mit Wärme, Kochen und Brennstoff wie das Lagerfeuer (04d).
 
 UL-Werkstatt
 
@@ -1158,6 +1278,10 @@ Rückmeldung
 
 Egoansicht, sichtbare Ausrüstung, Bewegungsübergänge, räumliche Schritte, Materialklänge, Umgebungsmusik, Wetter, Untertitel und visuelle Warnungen abstimmen. Lautstärke, Sichtfeld, Grafikqualität und Tastenbelegung speichern.
 
+Klang · neu in v18
+
+Alle Klänge sind einheitlich und realistisch: trocken aufgenommen, mit Lautheit nach der Wirklichkeit statt gleich normiert, Hall je Ort, dumpf durch Entfernung und Verdeckung, mindestens acht Varianten je häufigem Klang und nahtlose Schleifen. Gruppen-Busse und Pegelplan stehen in KLANGREGELN.md. Ambiente hat Vorrang vor Musik. Verantwortlich ist der Sound-Designer, die Technik prüft die Ober-QS, den Höreindruck beurteilt der Auftraggeber.
+
 Betrieb
 
 Einzelspieler, Koop, dedizierten Server, PvP-Regeln, Kreativzugriff, Debugfunktionen, Karten- und Gebäudeeditor sowie optionale Streaming-Ereignisse separat erfassen. Plattformabhängige Dienste als externe Integrationen ausweisen.
@@ -1302,6 +1426,14 @@ Abnahme
 
 Eine Aufgabe gilt erst als freigegeben, wenn Verhalten und Prüfumfang klar beschrieben, Code integriert, Build erfolgreich und passende Tests bestanden sind. Sichtbare Änderungen benötigen einen Darstellungstest. Ohne diesen bleibt die grafische Abnahme offen.
 
+QS-Struktur · neu in v18
+
+Die QS ist gestuft. Die Ober-QS überwacht die Einhaltung dieser Arbeitsmappe, sorgt für einheitliche Maßstäbe, entscheidet Widersprüche und erteilt die Endfreigabe. Darunter prüfen Fach-QS: Bilder und Animationen, Bauen und Welt, Code und Spielablauf, dazu der Maßstab-Wächter. Es gilt jeweils die strengere Sicht. Ein Frei der Fach-QS ist noch keine Endfreigabe. Auf main kommt nur, was die Ober-QS endgültig freigegeben hat.
+
+Abgaben · neu in v18
+
+Jede Abgabe liegt mit abgehaktem QS_CHECK.md nach QS_PRUEFLISTEN.md neben ihren Bildern, sonst geht sie ungeprüft zurück. Pflicht ist die Prüfung auf Durchsicht und Löcher: im Gegenlicht, von hinten und mit Blick in Öffnungen. Jede Durchsicht ist P1. Bilder, Animationen und Klänge gehen nie direkt an den Auftraggeber, sondern nur über die Ober-QS nach Endfreigabe.
+
 Versionen
 
 Technische Checkpoints und freigegebene spielbare Meilensteine getrennt kennzeichnen. Ein Paket mit bestandenen Simulationstests ist ein technischer Checkpoint, solange Darstellung oder Bedienung ungeprüft sind. Jeder Stand enthält Übergabe und bekannte Fehler.
@@ -1352,6 +1484,34 @@ VFX Artist · neu in v18
 
 Verantwortet Effekte nach 10f und 04b: Blut, Gore, Partikel, Decals, Staub, Splitter, Feuer, Rauch und Wasserspritzer, mit festen Obergrenzen und Vorschaubildern. Nimmt jede Änderung an Effekten zusammen mit Performance ab.
 
+Sound-Designer · neu in v18
+
+Übernimmt die Rolle Sound Artist: Auswahl, Umwandlung, Mischung und Prüfliste aller Klänge nach 12. Nimmt mit Messung und Hörprobe ab, den Höreindruck beurteilt der Auftraggeber.
+
+Animations-Regie · neu in v18
+
+Sorgt für einheitliche Animationen: gemeinsames Skelett, Retargeting, Stil und Abnahme jedes Clips. Gratis-Animationen, etwa von Mixamo und Sketchfab, dürfen genutzt werden.
+
+Waffen-Designer · neu in v18
+
+Verantwortet Waffengefühl, Rückmeldung, Ballistik und Ego-Animationen. Zulieferer wandeln die Waffen aus den Mods des Auftraggebers um.
+
+Block-Designer und POI-Designer · neu in v18
+
+Der Block-Designer verantwortet Blockformen und Varianten nach 04d und zählt gegen das Vorbild. Der POI-Designer baut Häuser und POIs aus Blöcken in drei Zuständen nach 01d und 04d.
+
+Asset-Verteiler und Unreal-Export · neu in v18
+
+Der Asset-Verteiler führt den Assetkatalog und meldet neue Modelle, Texturen, Animationen und Klänge an die zuständigen Rollen. Er baut selbst nichts ein. Der Unreal-Export holt Unreal- und Fab-Pakete per Remote Control am PC des Auftraggebers.
+
+Ober-QS und Fach-QS · neu in v18
+
+Aufbau nach 13d. Ober-QS: Endfreigabe, Einheitlichkeit, Arbeitsmappe, Lizenzen und Klangtechnik. Bild-QS: Vorschaubilder, Modelle, Animationen, Effekte und Waffen. Bau- und Welt-QS: Blöcke, Zerstörung, Welt, POIs, Möbel und Stationen. Code-QS: Code, Pull Requests, Tests, Spielstand und Leistung.
+
+Maßstab-Wächter · neu in v18
+
+Prüft jede neue Abgabe auf ihren Maßstab nach 04f und docs/MASSSTAB.md, misst Ist-Werte in Code und Assets, meldet Befunde an die liefernde Rolle und Freigaben oder Sperren an die Ober-QS. Ändert keinen Spielcode.
+
 Sound Artist
 
 Verantwortet Schritte, Materialklänge, Horden, Wetter, Fahrzeuge und Untertitel. Nimmt mit einer Hörprobe ab.
@@ -1362,7 +1522,7 @@ Misst CPU, GPU, Speicher, Ladezeiten und Bildzeiten und trennt Messung von Vermu
 
 Beta-Tester · geändert in v18
 
-Spielt den integrierten Stand in der Cloud, reproduziert Fehler mit Schritten und prüft die Verständlichkeit. Prüft auch die Optik anhand von Screenshots, etwa Löcher in Gelände und Gebäuden, Figuren in T-Pose, HUD am Bildrand, Brücken und Leitern. Der PC des Auftraggebers dient nur der Leistungsmessung.
+Spielt den integrierten Stand in der Cloud, reproduziert Fehler mit Schritten und prüft die Verständlichkeit. Prüft auch die Optik anhand von Screenshots, etwa Löcher in Gelände und Gebäuden, Figuren in T-Pose, HUD am Bildrand, Brücken und Leitern. Seit dem 06.12.2026 abends darf der PC des Auftraggebers für Tests genutzt werden, wenn es etwas bringt, etwa für eine echte Grafikvorschau, die Leistungsmessung nach 10d und Fehler, die nur am PC auftreten. Die Freigabe gilt pauschal und ohne Rückfrage.
 
 Programmierer
 
@@ -1370,7 +1530,7 @@ Liefern abgegrenzte Änderungen an einer Komponente mit passenden Tests. Sie neh
 
 Abnahme nach Aufgabenart · geändert in v18
 
-Neue Gebäudeart: Designer, Grafiker, Performance und Beta. Neue Auftragsart: Designer, Beta und Controller. Leistungsänderung: Performance und Beta. Neue Klänge: Sound Artist und Beta. Speicherstand: Controller und Beta. Meilenstein: alle Rollen und zuletzt der Auftraggeber. Änderung an der Oberfläche: UI-Designer und Beta. Neue Effekte, Blut und Gore: VFX Artist, Performance und Beta. Optik, Licht, Shader und Materialien: Technical Artist, Performance und Beta. Weltgenerator, Landschaft und Biome: Welt-Designer, Controller und Beta.
+Neue Gebäudeart: Designer, Grafiker, Performance und Beta. Neue Auftragsart: Designer, Beta und Controller. Leistungsänderung: Performance und Beta. Neue Klänge: Sound Artist und Beta. Speicherstand: Controller und Beta. Meilenstein: alle Rollen und zuletzt der Auftraggeber. Änderung an der Oberfläche: UI-Designer und Beta. Neue Effekte, Blut und Gore: VFX Artist, Performance und Beta. Optik, Licht, Shader und Materialien: Technical Artist, Performance und Beta. Weltgenerator, Landschaft und Biome: Welt-Designer, Controller und Beta. Neues Modell, Möbel, Station, Fahrzeug, POI, neue Blockform oder Ego-Animation: zusätzlich Maßstab-Wächter. Bei allen Aufgaben erteilt zuletzt die Ober-QS die Endfreigabe.
 
 Dokumente
 

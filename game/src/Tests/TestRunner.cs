@@ -68,7 +68,12 @@ public static class TestRunner
         Run(TreasureTest);
         Run(CraftTest);
         Run(BuildTest);
+        Run(ContainerTest);
         Run(BlockCatalogTest);
+        Run(BlockLimitTest);
+        Run(FractureMeshTest);
+        Run(TerrainInHousesTest);
+        Run(EquipTest);
         Run(DamageStageTest);
         Run(InfectionTest);
         Run(MigrationTest);
@@ -80,12 +85,17 @@ public static class TestRunner
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
         Run(BunkerSealed);
+        Run(BunkerRays);
         Run(BridgeZombies);
         Run(QuestsTest);
         Run(HouseZombies);
         Run(WaterTest);
         Run(HarvestTest);
         Run(WaterHordeTest);
+        Run(LandscapeTest);
+        Run(LandscapeOldWorldTest);
+        Run(BiomeTest);
+        Run(BiomeWorldTest);
         if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("LS_TEST"))) foreach (var (n, ok, d) in LordSurvival.Vfx.VfxTest.Run()) Check(n, ok, d);
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
@@ -118,6 +128,7 @@ public static class TestRunner
                     && a.Settlements.Zip(b.Settlements).All(p => p.First.Pos == p.Second.Pos && p.First.Name == p.Second.Name && p.First.Buildings.Count == p.Second.Buildings.Count);
         Check("Gleicher Seed ergibt gleiche Welt", same, $"Höhen-Hash {a.HeightHash():X16}, {a.Settlements.Count} Orte, Erzeugung {ms} ms");
         Check("Anderer Seed ergibt andere Welt", a.HeightHash() != c.HeightHash(), $"{c.HeightHash():X16}");
+        Check("Gleicher Seed ergibt gleiches fertiges Gelände (mit Abtrag unter Häusern)", a.FinalHeightHash() == b.FinalHeightHash() && a.FinalHeightHash() != c.FinalHeightHash(), $"{a.FinalHeightHash():X16}");
         // Straße über mehrere Chunkgrenzen: Höhen am Rand stetig
         var road = a.Roads.Where(r => r.Spans.Count == 0).OrderByDescending(r => r.Points.Count).First();   // ohne Brücken (darunter ist kein Gelände)
         float maxJump = 0;
@@ -655,7 +666,7 @@ public static class TestRunner
         var inv = new Inventory();
         inv.Add("rohr", 1, 1); inv.Add("rohr", 1, 4); inv.Add("holz", 5);
         bool sync = inv.Inst["rohr"].Count == 2 && !inv.Inst.ContainsKey("holz");
-        bool best = inv.Best("rohr").Q == 4 && Craft.Damage(inv) > Craft.BaseDamage("rohr");
+        bool best = inv.Best("rohr").Q == 4 && Craft.Damage(inv, "rohr") > Craft.BaseDamage("rohr");
         int uses = 0;
         while (!inv.Wear("rohr") && uses < 10000) uses++;
         bool broke = inv.Count("rohr") == 1 && inv.Best("rohr").Q == 1 && uses > 200 * (0.7f + 0.15f * 4) - 3 && uses < 200 * (0.7f + 0.15f * 4) + 3;
@@ -681,6 +692,141 @@ public static class TestRunner
             ok ? $"Rohr Q4 hält {uses + 1} Schläge, abgenutzt ×0,75" : $"sync {sync} best {best} broke {broke} ({uses}) worn {worn} take {takeWorst} save {save} Rucksack {corpse}");
     }
 
+    // Weltplan W1 (Master 01e): Stimmigkeit der Großlandschaft über 20 Seeds, je Regel ein Messwert (QS B18)
+    private static void BiomeTest()
+    {
+        // Weltplan W2 (01e/03a), QS B18: 20 Seeds, Messwert je Regel; Biome zufällig, nie an denselben Stellen
+        string[] seeds = { "LORD-16", "A1", "B2", "C3", "D4", "E5", "F6", "G7", "H8", "K9", "M10", "N11", "P12", "Q13", "R14", "S15", "T16", "U17", "V18", "W19" };
+        var fails = new Dictionary<string, List<string>>(); var values = new Dictionary<string, List<string>>();
+        var special = new List<HashSet<int>>(); var kinds = new HashSet<string>(); float snowLo = 9999, snowHi = 0;
+        foreach (var seed in seeds)
+        {
+            var L = new Landscape(Rng.Hash(seed + "|ls-gen-1.9|3072"), 3072);
+            var B = new BiomeMap(L);
+            foreach (var (rule, val, ok) in B.Check())
+            {
+                if (!values.TryGetValue(rule, out var vl)) { values[rule] = vl = new List<string>(); fails[rule] = new List<string>(); }
+                vl.Add(val); if (!ok) fails[rule].Add($"{seed}: {val}");
+            }
+            var set = new HashSet<int>();
+            for (int c = 0; c < B.Main.Length; c++) if ((Biome)B.Main[c] is Biome.Oedland or Biome.Tagebau or Biome.Brandgebiet) set.Add(c * 8 + B.Main[c]);
+            special.Add(set);
+            foreach (var pt in B.Patches) kinds.Add(pt.kind.ToString());
+            snowLo = MathF.Min(snowLo, B.SnowLine); snowHi = MathF.Max(snowHi, B.SnowLine);
+        }
+        foreach (var rule in values.Keys.Where(r => r != "Anteile"))
+        {
+            var v = values[rule];
+            Check($"Biome (W2): {rule}, 20 Seeds", fails[rule].Count == 0,
+                fails[rule].Count == 0 ? $"alle stimmig, z. B. {v[0]}" : $"{fails[rule].Count} Seeds: " + string.Join("; ", fails[rule].Take(3)));
+        }
+        // nie an denselben Stellen: Überdeckung der Sonderbiome zweier Seeds (Jaccard), Mittel über alle Paare
+        float jac = 0; int pairs = 0;
+        for (int a = 0; a < special.Count; a++)
+            for (int b = a + 1; b < special.Count; b++)
+            {
+                int inter = special[a].Count(special[b].Contains), uni = special[a].Count + special[b].Count - inter;
+                if (uni > 0) { jac += inter / (float)uni; pairs++; }
+            }
+        jac = pairs > 0 ? jac / pairs : 1;
+        Check("Biome (W2): zufällig, je Seed an anderen Stellen", jac < 0.15f && kinds.Count >= 3 && snowHi - snowLo > 20f,
+            $"mittlere Überdeckung Sonderbiome {jac * 100:0.0} %, Arten {string.Join("/", kinds)}, Schneegrenze {snowLo:0}–{snowHi:0} m");
+    }
+
+    private static void BiomeWorldTest()
+    {
+        // Start im Buchenwald (Weltplan), Bewuchs je Biom, alte Welten ohne Biome
+        var notes = new List<string>(); bool ok = true;
+        foreach (var seed in new[] { "LORD-16", "E5", "K9" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            var st = w.StartSettlement();
+            float beech = w.Biomes.Weight(st.Pos.X, st.Pos.Y, Biome.Buchenwald);
+            // Wald im Tagebau/Hochgebirge praktisch null, im Bergwald dichter als im Mittel
+            float mine = 0, high = 0, mountain = 0, all = 0; int nm = 0, nh = 0, nb = 0, na = 0;
+            for (float x = -w.Half * 0.85f; x < w.Half * 0.85f; x += 24f)
+                for (float z = -w.Half * 0.85f; z < w.Half * 0.85f; z += 24f)
+                {
+                    float f = w.Forest(x, z); all += f; na++;
+                    var b = w.Biomes.At(x, z);
+                    if (b == Biome.Tagebau && w.Biomes.Weight(x, z, b) > 0.9f) { mine += f; nm++; }
+                    if (b == Biome.Hochgebirge && w.Biomes.Weight(x, z, b) > 0.9f) { high += f; nh++; }
+                    if (b == Biome.Bergwald && w.Biomes.Weight(x, z, b) > 0.9f) { mountain += f; nb++; }
+                }
+            float avg = all / na, fm = nm > 0 ? mine / nm : 0, fh = nh > 0 ? high / nh : 0, fb = nb > 0 ? mountain / nb : avg + 0.01f;
+            bool good = beech >= 0.7f && fm < 0.05f && fh < 0.05f && fb > avg;
+            ok &= good;
+            notes.Add($"{seed}: Start {st.Name} Buchenwald {beech * 100:0} %, Wald Tagebau {fm:0.00} Hochgebirge {fh:0.00} Bergwald {fb:0.00} Mittel {avg:0.00}");
+        }
+        var old = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.0" });
+        ok &= old.Biomes == null;
+        Check("Biome (W2): Start im Buchenwald, Bewuchs je Biom, ls-gen-2.0 ohne Biome", ok, string.Join("; ", notes) + $" · ls-gen-2.0 Biome {(old.Biomes == null ? "keine" : "vorhanden")}");
+    }
+
+    private static void LandscapeTest()
+    {
+        string[] seeds = { "LORD-16", "A1", "B2", "C3", "D4", "E5", "F6", "G7", "H8", "K9", "M10", "N11", "P12", "Q13", "R14", "S15", "T16", "U17", "V18", "W19" };
+        int rise = 0, noEnd = 0, lakeNoOut = 0, bankBad = 0, bankAll = 0, rivers = 0, lakes = 0, noRiver = 0;
+        float minRelief = float.MaxValue;
+        foreach (var seed in seeds)
+        {
+            var L = new Landscape(Rng.Hash(seed + "|ls-gen-1.9|3072"), 3072);
+            rivers += L.Rivers.Count; lakes += L.Lakes.Count;
+            if (L.Rivers.Count == 0) noRiver++;
+            foreach (var rp in L.Rivers)
+            {
+                for (int k = 1; k < rp.Count; k++) if (rp.Level[k] > rp.Level[k - 1] + 1e-3f) { rise++; break; }
+                if (rp.JoinsRiver < 0 && rp.EndsInLake < 0 && !rp.ReachesEdge) noEnd++;
+                for (int k = 1; k < rp.Count - 1; k += 3)
+                {
+                    float dx = rp.X[k + 1] - rp.X[k - 1], dz = rp.Z[k + 1] - rp.Z[k - 1], len = MathF.Sqrt(dx * dx + dz * dz);
+                    if (len < 1e-3f) continue;
+                    float off = MathF.Max(12f, rp.Width[k] * 2.5f);
+                    foreach (int sg in new[] { -1, 1 })
+                    {
+                        float x = rp.X[k] - dz / len * off * sg, z = rp.Z[k] + dx / len * off * sg;
+                        if (MathF.Abs(x) > L.Half * Landscape.RimStart || MathF.Abs(z) > L.Half * Landscape.RimStart) continue;
+                        bankAll++; if (L.WaterAt(x, z) < rp.Level[k] - 1f) bankBad++;
+                    }
+                }
+            }
+            foreach (var lk in L.Lakes) if (lk.OutletCell < 0) lakeNoOut++;
+            float lo = float.MaxValue, hi = float.MinValue;
+            foreach (float h in L.H) { lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); }
+            minRelief = MathF.Min(minRelief, hi - lo);
+        }
+        Check("Landschaft (01e): Flüsse fließen nie bergauf, 20 Seeds", rise == 0, $"{rivers} Läufe, steigend {rise}");
+        Check("Landschaft (01e): jeder Fluss mündet (Fluss, See oder Weltrand)", noEnd == 0, $"ohne Mündung {noEnd}");
+        Check("Landschaft (01e): jeder See hat einen Abfluss", lakeNoOut == 0, $"{lakes} Seen, ohne Abfluss {lakeNoOut}");
+        Check("Landschaft (01e): Wasser bleibt im Bett (Ufer nicht >1 m unter dem Spiegel)", bankBad <= bankAll * 0.03f, $"{bankBad} von {bankAll} Uferpunkten ({100f * bankBad / Math.Max(1, bankAll):0.0} %)");
+        Check("Landschaft (01e): Abwechslung, jede Welt mit Flüssen und Relief", noRiver == 0 && minRelief > 250f, $"Welten ohne Fluss {noRiver}, kleinstes Relief {minRelief:0} m");
+        // Orte trocken: kein Ortsmittelpunkt in See oder Fluss, keiner im Gebirgskern
+        int wet = 0, ridge = 0, total = 0;
+        foreach (var seed in new[] { "LORD-16", "E5", "K9" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            foreach (var st in w.Settlements)
+            {
+                total++;
+                if (w.WaterDepth(st.Pos.X, st.Pos.Y) > 0) wet++;
+                if (w.Land.MountainAt(st.Pos.X, st.Pos.Y) > 0.55f) ridge++;
+            }
+        }
+        Check("Landschaft (01e): Orte nicht im Wasser und nicht auf Graten", wet == 0 && ridge == 0, $"{total} Orte in 3 Welten, im Wasser {wet}, im Gebirgskern {ridge}");
+    }
+
+    // QS B20: eine neue Generatorversion verändert gespeicherte Welten nicht
+    private static void LandscapeOldWorldTest()
+    {
+        var a = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.0" });
+        var b = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-1.9" });
+        var n = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        GD.Print($"Hash ls-gen-2.0 LORD-16: {a.HeightHash():X16} · 1.9: {b.HeightHash():X16}");
+        bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
+        Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
+    }
+    const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
+
     private static void WaterTest()
     {
         // Gewässer (ls-gen-2.0, Kapitel 01a/02/10b): gleich je Seed, alte Welten ohne Teiche, fern von Anlagen, Straßen, Orten, Brücken;
@@ -689,7 +835,7 @@ public static class TestRunner
         var oldCfg = new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-1.9" };
         var old = new WorldGen(oldCfg);
         if (old.Ponds.Count != 0) problems.Add("ls-gen-1.9 erzeugt Teiche");
-        var neu = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var neu = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.0" });
         if (neu.Settlements.Count != old.Settlements.Count || neu.Roads.Count != old.Roads.Count || neu.Bunkers.Count != old.Bunkers.Count) problems.Add("ls-gen-2.0 verändert die Grundwelt");
         foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
         {
@@ -737,13 +883,13 @@ public static class TestRunner
                 if (p.Kind == PondKind.Loeschteich && (p.Settlement < 0 || w.Settlements[p.Settlement].Type != SettlementType.Village)) problems.Add($"{tag}: Löschteich nicht am Dorf");
             }
             // keine nassen Stellen auf Straßen (Stichprobe über die ganze Karte)
-            var rr = new Rng(91); int roadWet = 0;
+            var rr = new Rng(91); int roadWet = 0; string where = "";
             for (int k = 0; k < 20000; k++)
             {
                 float x = rr.Range(-w.Half, w.Half), z = rr.Range(-w.Half, w.Half);
-                if (w.RoadMask(x, z) > 0.2f && w.WaterDepth(x, z) > 0.05f) roadWet++;
+                if (w.RoadMask(x, z) > 0.2f && w.WaterDepth(x, z) > 0.05f) { roadWet++; where = $" (z. B. {x:0}/{z:0}, Maske {w.RoadMask(x, z):0.00}, Tiefe {w.WaterDepth(x, z):0.00}, Teich {w.PondAt(x, z, 1.5f) != null})"; }
             }
-            if (roadWet > 0) problems.Add($"{seed}: {roadWet} Straßenpunkte unter Wasser");
+            if (roadWet > 0) problems.Add($"{seed}: {roadWet} Straßenpunkte unter Wasser{where}");
             parts.Add($"{seed} {w.Ponds.Count(p => p.Kind == PondKind.Teich)}T/{w.Ponds.Count(p => p.Kind == PondKind.Weiher)}W/{w.Ponds.Count(p => p.Kind == PondKind.Loeschteich)}L");
         }
         // Trinken: Teich riskanter als Brunnen, Flasche bleibt leer zurück, Abkochen am Lagerfeuer mit Kochtopf
@@ -800,7 +946,7 @@ public static class TestRunner
                 sim.Update(1f / 30f, sense, rnd); t += 1f / 30f;
                 if (step % 30 == 0)
                 {
-                    int deep = ids.Count(i => sim.State[i] == ZState.Horde && w.WaterDepth(sim.X[i], sim.Z[i]) > 0.6f);
+                    int deep = ids.Count(i => sim.State[i] == ZState.Horde && w.PondAt(sim.X[i], sim.Z[i], 1.5f) != null && w.WaterDepth(sim.X[i], sim.Z[i]) > 0.6f);   // nur der Teich (Flussfurten: Weltplan W3)
                     deepMax = Math.Max(deepMax, deep);
                     passed = ids.All(i => sim.State[i] != ZState.Horde || sim.RouteS[i] > sPond + 120f);
                 }
@@ -949,6 +1095,113 @@ public static class TestRunner
         Check("Zerstörungsstufen je Block: 75/50/25/10 %, Farbe und Alpha je Stufe, Wechsel gemeldet", problems.Count == 0, problems.Count == 0 ? "5 Zustände, 4 Wechsel" : string.Join("; ", problems));
     }
 
+    private static void EquipTest()
+    {
+        // Code-QS 0.41: Ausrüsten → speichern → laden ergibt dieselbe Waffe; abgelegt → beste mitgeführte Waffe
+        var pl = new Player(); pl.Message = _ => { };
+        pl.Inv.Add("keule", 1); pl.Inv.Add("rohr", 1); pl.Inv.Add("verband", 2);
+        pl.Quick[0] = "verband";
+        pl.Equip("keule");
+        bool inHand = pl.Held == "keule" && Array.IndexOf(pl.Quick, "keule") >= 0;
+        var d = new LordSurvival.Save.SaveData { Quick = pl.Quick.ToArray(), Equipped = pl.Equipped };
+        var opts = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+        var d2 = System.Text.Json.JsonSerializer.Deserialize<LordSurvival.Save.SaveData>(System.Text.Json.JsonSerializer.Serialize(d, opts), opts);
+        var pl2 = new Player(); pl2.Message = _ => { };
+        pl2.Inv.Add("keule", 1); pl2.Inv.Add("rohr", 1);
+        pl2.Quick = d2.Quick; pl2.Equipped = d2.Equipped; pl2.ActiveSlot = pl.ActiveSlot;
+        string heldLoaded = pl2.Held;
+        bool loaded = heldLoaded == "keule" && Craft.WeaponOf(pl2.Inv, pl2.Held) == "keule";
+        pl2.Inv.Take("keule", 1);
+        string fallback = Craft.WeaponOf(pl2.Inv, pl2.Held);
+        pl2.Equip(null);
+        bool emptied = pl2.Equipped == null && !Craft.IsWeapon(pl2.Quick[pl2.ActiveSlot]);
+        Check("Ausrüsten: Waffe in der Hand, gespeichert, nach Ablegen beste mitgeführte", inHand && loaded && fallback == Craft.WeaponOf(pl2.Inv) && fallback != "keule" && emptied,
+            $"Hand {pl.Held}, geladen {heldLoaded}, nach Ablegen {fallback}, leer {emptied}");
+    }
+
+    private static void TerrainInHousesTest()
+    {
+        // Lord-Fund 6.12. 18:08: kein Gelände über dem Fußboden in begehbaren Gebäuden; Grundwelt-Hash bleibt
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        int pts = 0, above = 0; string worst = "";
+        float maxOver = 0;
+        foreach (var b in w.Houses)
+        {
+            var fp = b.Footprint.Grow(-0.3f);
+            for (float x = fp.Position.X; x <= fp.End.X; x += 0.5f)
+                for (float z = fp.Position.Y; z <= fp.End.Y; z += 0.5f)
+                {
+                    pts++;
+                    float over = w.Height(x, z) - b.BaseY;
+                    if (over > 0.02f) { above++; if (over > maxOver) { maxOver = over; worst = $"{b.Kind} bei {b.Center.X:0}/{b.Center.Y:0}"; } }
+                }
+        }
+        Check("Kein Gelände im Gebäude", above == 0, $"{w.Houses.Count} begehbare Gebäude, {pts} Messpunkte, darüber {above}" + (above > 0 ? $", max {maxOver:0.00} m ({worst})" : ""));
+    }
+
+    private static void FractureMeshTest()
+    {
+        // Krater (Master v18 04d, QS-Sperre 6.12. 16:56): Netz geschlossen, einheitlich nach außen, ohne Überstand über die Hülle
+        int meshes = 0, open = 0, nonManifold = 0, inverted = 0, outside = 0, totalTris = 0, maxTris = 0, breakTris = 0;
+        Fracture.Debug = true;
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var probes = new List<(string name, Func<Fracture.Field> mk, Vector3 c)>();
+        for (int sh = 0; sh < Blocks.Shapes.Length; sh++) { int s2 = sh; probes.Add((Blocks.Keys[sh], () => Fracture.ForShape(s2, new Vector3(3, 1, -2), s2 % 4), new Vector3(3.5f, 1.5f, -1.5f))); }
+        probes.Add(("kasten", () => Fracture.ForBox(new Vector3(0, 1, 0), new Vector3(2.4f, 0.3f, 1.2f), new Basis(Vector3.Up, 0.4f)), new Vector3(0, 1, 0)));
+        var worst = "";
+        foreach (var (name, mk, c) in probes)
+            for (int stage = 1; stage <= 4; stage++)
+                for (int seed = 1; seed <= 4; seed++)
+                {
+                    var f = mk();
+                    var b = new MeshBuilder();
+                    var kind = (Fracture.Break)((seed - 1) % 4);   // je Saat ein Baustoff: Holz, Ziegel, Beton, Metall
+                    Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, new Color(1, 1, 1, 1), kind);
+                    meshes++;
+                    int nt = b.V.Count / 3; totalTris += nt; maxTris = Math.Max(maxTris, nt);
+                    var edges = new Dictionary<(int, int), int>();
+                    var tv = Fracture.DebugVerts; var tt = Fracture.DebugTris;
+                    double vol = 0;
+                    foreach (var (ia, ib, ic) in tt)
+                    {
+                        foreach (var (u, w) in new[] { (ia, ib), (ib, ic), (ic, ia) }) edges[(u, w)] = edges.GetValueOrDefault((u, w)) + 1;
+                        Vector3 a = tv[ia], bb = tv[ib], cc = tv[ic];
+                        vol += a.Dot(cc.Cross(bb)) / 6.0;   // Uhrzeigersinn = außen
+                        foreach (var q in new[] { a, bb, cc }) if (q.X < f.Min.X - 0.02f || q.Y < f.Min.Y - 0.02f || q.Z < f.Min.Z - 0.02f || q.X > f.Max.X + 0.02f || q.Y > f.Max.Y + 0.02f || q.Z > f.Max.Z + 0.02f) { outside++; break; }
+                    }
+                    for (int i = 0; i < b.U2.Count; i += 3) if (b.U2[i].X > 0.5f) breakTris++;
+                    bool bad = false;
+                    foreach (var ((u, w), n) in edges)
+                    {
+                        int back = edges.GetValueOrDefault((w, u));
+                        if (n > 1) { nonManifold++; bad = true; }
+                        else if (back != 1) { open++; bad = true; }
+                    }
+                    if (vol <= 0) { inverted++; bad = true; }
+                    if (bad && worst == "") worst = $"{name} Stufe {stage} Saat {seed}";
+                }
+        Fracture.Debug = false;
+        bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0;
+        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({Blocks.Shapes.Length} Formen + Kasten × 4 Stufen × 4 Baustoffe), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
+    }
+
+    private static void BlockLimitTest()
+    {
+        // Block-Limit nach oben und unten (Lord 6.12. 16:31, Vorbild 256 Blöcke): Grundgestein unter dem tiefsten Gelände, Baugrenze darüber
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        float lo = float.MaxValue, hi = float.MinValue;
+        for (float x = -w.Half; x < w.Half; x += 16) for (float z = -w.Half; z < w.Half; z += 16) { float h = w.Height(x, z); lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); }
+        var inv = new Inventory(); inv.Add("bau_holz_block", 4);
+        var bb = new BaseBuilder(w, 990);
+        int top = (int)MathF.Floor(w.BuildMaxY) - 1;
+        string over = bb.TryPlace((0, top + 1, 0), BShape.Block, BMat.Holz, 0, true, inv);
+        string under = bb.TryPlace((0, (int)MathF.Floor(w.BedrockY) - 1, 0), BShape.Block, BMat.Holz, 0, true, inv);
+        string ok = bb.TryPlace((0, top, 0), BShape.Block, BMat.Holz, 0, true, inv);
+        bool good = w.BedrockY < lo - 100 && w.BuildMaxY - w.BedrockY >= 256 && w.BuildMaxY > hi + 40
+            && over != null && over.Contains("zu hoch") && under == "Grundgestein" && ok == null;
+        Check("Block-Limit oben und unten", good, $"Grundgestein {w.BedrockY:0} m, Gelände {lo:0}–{hi:0} m, Baugrenze {w.BuildMaxY:0} m; darüber: {over}; darunter: {under}; oberster Block: {ok ?? "ok"}");
+    }
+
     private static void BlockCatalogTest()
     {
         // Blockkatalog (Kapitel 04/04a, Board M2-27): Formen im 1-m-Raster, Drehung, Kollision nach Form, Rezepte an Stationen,
@@ -1011,6 +1264,79 @@ public static class TestRunner
         }
         Check($"Blockkatalog: {nShapes} Formen × {nMats} Materialien, 4 Drehungen, Kollision nach Form, Rezepte an Stationen, Setzen, Speichern, Rückbau",
             problems.Count == 0, problems.Count == 0 ? $"{recipes} Bauteilrezepte, {colliders} Kollisionsteile geprüft" : string.Join("; ", problems.Take(6)));
+    }
+
+    // Board V9 (Master v18 Kap. 06 Beute, 08 Lagerkisten, 12a Tafel 6c): Kisten behalten ihren Inhalt, Verschieben ohne Verlust, Spielstand
+    private static void ContainerTest()
+    {
+        var p = new List<string>();
+        // Beutekiste mit Werkzeug suchen (Qualität muss erhalten bleiben)
+        BuildingFactory.ContainerInfo info = null;
+        for (int k = 0; k < 4000 && info == null; k++)
+        {
+            var c = new BuildingFactory.ContainerInfo { Id = k, Table = "werkstatt", Seed = Rng.Mix(0xC0FFEEUL, (ulong)k + 5000) };
+            if (Inventory.RollLoot(c.Seed, c.Table).Keys.Any(Inventory.IsDurable)) info = c;
+        }
+        if (info == null) { Check("Kisten: Beutekiste mit Werkzeug", false, "keine gefunden"); return; }
+        var boxes = new Containers();
+        var box = boxes.Loot(info);
+        var rolled = Inventory.RollLoot(info.Seed, info.Table);
+        if (!rolled.All(kv => box.Count(kv.Key) == kv.Value) || box.Items.Count != rolled.Count) p.Add("Inhalt ≠ Beutetabelle");
+        string tool = rolled.Keys.First(Inventory.IsDurable);
+        int q = Containers.LootQuality(info);
+        if (box.Inst[tool].Any(d => d.Q != q)) p.Add($"Fundqualität {box.Inst[tool][0].Q} statt {q}");
+        if (!ReferenceEquals(boxes.Loot(info), box)) p.Add("zweites Öffnen würfelt neu");
+        int slots = Containers.LootSlots(info);
+        if (slots < 12 || slots > 18) p.Add($"Plätze {slots}");
+
+        // Verschieben: Werkzeug mit Zustand in den Rucksack und zurück, Gesamtmenge bleibt
+        var inv = new Inventory();
+        inv.Add("holz", 20);
+        box.Inst[tool][0].Cond = 0.42f;
+        var dur = box.Inst[tool][0];
+        int total0 = box.Items.Values.Sum() + inv.Items.Values.Sum();
+        int m1 = UI.Kit.UiMove.Transfer(box, inv, tool, 1, dur);
+        if (m1 != 1 || !inv.Inst[tool].Contains(dur)) p.Add("Werkzeug kam nicht als dasselbe Stück an");
+        int m2 = UI.Kit.UiMove.Transfer(inv, box, "holz", 20, null, slots);
+        int total1 = box.Items.Values.Sum() + inv.Items.Values.Sum();
+        if (m2 <= 0 || total1 != total0) p.Add($"Menge {total0} → {total1}");
+        int taken = UI.Kit.UiMove.TransferAll(box, inv);
+        if (box.Items.Count != 0 || taken <= 0) p.Add("Alles nehmen ließ Reste");
+        UI.Kit.UiMove.Transfer(inv, box, tool, 1, dur, slots);
+
+        // volle Lagerkiste nimmt nichts mehr an
+        var st = boxes.Storage(3);
+        foreach (var id in Inventory.Defs.Keys.Where(x => !Inventory.IsDurable(x)).Take(Containers.StorageSlots)) st.Add(id, 1);
+        string extra = Inventory.Defs.Keys.First(x => !Inventory.IsDurable(x) && !st.Items.ContainsKey(x));
+        var inv2 = new Inventory(); inv2.Add(extra, 1);
+        if (st.Items.Count != Containers.StorageSlots || UI.Kit.UiMove.Transfer(inv2, st, extra, 1, null, Containers.StorageSlots) != 0 || inv2.Count(extra) != 1) p.Add("volle Lagerkiste nahm an");
+
+        // Spielstand: Export → JSON → Import, Name der Lagerkiste, Zustand des Werkzeugs, alte Stände (nur „durchsucht“) bleiben leer
+        var data = boxes.StorageData(3, new StationState { Kind = StationKind.Lagerkiste }, null, null, null);
+        data.Rename("Vorräte Keller");
+        string root = Path.Combine(Path.GetTempPath(), "ls_test_" + Guid.NewGuid().ToString("N")[..8]);
+        var ss = new SaveSystem(root, "Kisten");
+        ss.Write(new SaveData { Seed = "Kisten", Containers = boxes.Export(), LootedContainers = new() { info.Id, 77 } }, false);
+        var res = ss.LoadNewest();
+        var back = new Containers();
+        back.Import(res.Data?.Containers, res.Data?.LootedContainers);
+        var b2 = back.Loot(info);
+        bool same = b2.Items.Count == box.Items.Count && box.Items.All(kv => b2.Count(kv.Key) == kv.Value);
+        if (!same) p.Add("Beutekiste nach dem Laden anders");
+        if (!b2.Inst.TryGetValue(tool, out var tl) || !tl.Any(d => d.Q == dur.Q && MathF.Abs(d.Cond - 0.42f) < 0.001f)) p.Add("Werkzeugzustand nach dem Laden verloren");
+        if (back.StorageName(3) != "Vorräte Keller" || back.Storage(3).Items.Count != st.Items.Count) p.Add("Lagerkiste nach dem Laden anders");
+        var old = new BuildingFactory.ContainerInfo { Id = 77, Table = "laden", Seed = 12345 };
+        if (back.Loot(old).Items.Count != 0) p.Add("alte durchsuchte Kiste füllt sich neu");
+        back.RemoveStorage(3);
+        if (back.Storage(3).Items.Count != 0 || back.StorageName(3) != "Lagerkiste") p.Add("abgebaute Lagerkiste hat noch Inhalt");
+        try { Directory.Delete(root, true); } catch { }
+
+        // Bausatz: Rezept, Station, Gegenstand
+        bool kit = Craft.Kits.TryGetValue(Containers.StorageKit, out var kk) && kk == StationKind.Lagerkiste && Inventory.Defs.ContainsKey(Containers.StorageKit)
+            && Craft.All.Any(r => r.Out.id == Containers.StorageKit && r.Station == StationKind.Hand) && Craft.StationName(StationKind.Lagerkiste) == "Lagerkiste";
+        if (!kit) p.Add("Bausatz Lagerkiste fehlt");
+        Check("Kisten und Lagerkisten (V9)", p.Count == 0,
+            p.Count == 0 ? $"Beute {rolled.Values.Sum()} Teile auf {slots} Plätzen, {tool} Q{dur.Q} mit 42 % Zustand erhalten, Lagerkiste {st.Items.Count}/{Containers.StorageSlots} gespeichert und geladen" : string.Join("; ", p));
     }
 
     private static void BuildTest()
@@ -1894,6 +2220,74 @@ public static class TestRunner
         Check("Graben: Grube bis 6 m, Durchbruch öffnet Bunkerdecke", ok, $"Durchbruch nach {swings} Schlägen ({res}), freie Fläche {n2} Schläge bis {r2}, geänderte Punkte {w.Edits.Count}");
     }
 
+    // Ober-QS 0.41 (Beta P1-4): aus jedem Raum Sichtstrahlen in 6 Richtungen (je Fächer 9×9, ±40°); kein Strahl darf ins Freie,
+    // ausgenommen durch die Schachtöffnung. Gilt für alle Anlagen inkl. Hauskeller (Decke kommt dort aus dem Haus).
+    private static void BunkerRays()
+    {
+        var problems = new List<string>();
+        int rays = 0, leaks = 0, rooms = 0;
+        foreach (var seed in new[] { "LORD-16", "E5" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            var iw = new InteractWorld();
+            var houseBoxes = new Dictionary<int, List<(Vector3 a, Vector3 c, Basis rot, Vector3 ctr, Vector3 half)>>();
+            List<(Vector3 a, Vector3 c, Basis rot, Vector3 ctr, Vector3 half)> Boxes(Structure st) => st.Pieces.Where(p => p.Alive && (p.Kind == PieceKind.Box || p.Kind == PieceKind.Shaped || p.Kind == PieceKind.Gable))
+                .Select(p => { var half = p.S / 2; var rot = p.Rot; var ext = new Vector3(MathF.Abs(rot.X.X) * half.X + MathF.Abs(rot.Y.X) * half.Y + MathF.Abs(rot.Z.X) * half.Z, MathF.Abs(rot.X.Y) * half.X + MathF.Abs(rot.Y.Y) * half.Y + MathF.Abs(rot.Z.Y) * half.Z, MathF.Abs(rot.X.Z) * half.X + MathF.Abs(rot.Y.Z) * half.Y + MathF.Abs(rot.Z.Z) * half.Z); return (p.C - ext, p.C + ext, rot, p.C, half); }).ToList();
+            var settleStructs = new Dictionary<int, Structure>();
+            foreach (var b in w.Bunkers)
+            {
+                var st = BunkerFactory.Build(w, b, 0, new List<BuildingFactory.ContainerInfo>(), iw);
+                var boxes = Boxes(st);
+                if (b.Settlement >= 0)
+                {
+                    if (!settleStructs.TryGetValue(b.Settlement, out var ss)) settleStructs[b.Settlement] = ss = BuildingFactory.Build(w, w.Settlements[b.Settlement], 1, new List<BuildingFactory.ContainerInfo>(), iw);
+                    var near = b.Bounds.Grow(4f);
+                    boxes.AddRange(Boxes(ss).Where(x => x.c.X >= near.Position.X && x.a.X <= near.End.X && x.c.Z >= near.Position.Z && x.a.Z <= near.End.Z));
+                }
+                foreach (var c in w.Bunkers.Where(x => x.Above == b.Id || x.Id == b.Above)) boxes.AddRange(Boxes(BunkerFactory.Build(w, c, 0, new List<BuildingFactory.ContainerInfo>(), iw)));
+                bool Solid(Vector3 q)
+                {
+                    foreach (var (a, c, rot, ctr, half) in boxes)
+                    {
+                        if (q.X < a.X || q.X > c.X || q.Y < a.Y || q.Y > c.Y || q.Z < a.Z || q.Z > c.Z) continue;
+                        if (rot == Basis.Identity) return true;
+                        var l = rot.Transposed() * (q - ctr);
+                        if (MathF.Abs(l.X) <= half.X + 0.01f && MathF.Abs(l.Y) <= half.Y + 0.01f && MathF.Abs(l.Z) <= half.Z + 0.01f) return true;
+                    }
+                    return q.Y < w.Height(q.X, q.Z) - 0.05f && !b.Bounds.Grow(0.3f).HasPoint(q);   // Erdreich außerhalb der Anlage
+                }
+                var shaft = b.ShaftRect.Grow(0.02f);
+                for (int ri = 0; ri < b.Rooms.Count; ri++)
+                {
+                    rooms++;
+                    var wr = b.WorldRect(b.Rooms[ri]);
+                    var eye = new Vector3(wr.GetCenter().X, b.FloorY + 1.6f, wr.GetCenter().Y);
+                    if (b.ShaftRect.Grow(0.5f).HasPoint(new Vector2(eye.X, eye.Z))) eye.X = wr.Position.X + 0.6f;
+                    foreach (var dir in new[] { Vector3.Forward, Vector3.Back, Vector3.Left, Vector3.Right, Vector3.Up, Vector3.Down })
+                    {
+                        var u = MathF.Abs(dir.Y) > 0.5f ? Vector3.Right : Vector3.Up; var v = dir.Cross(u);
+                        int leak = 0; string leakAt = null;
+                        for (int i = -4; i <= 4; i++) for (int j = -4; j <= 4; j++)
+                        {
+                            rays++;
+                            var d = (dir + u * MathF.Tan(i / 4f * 0.7f) + v * MathF.Tan(j / 4f * 0.7f)).Normalized();
+                            bool hit = false, viaShaft = false;
+                            for (float s = 0.05f; s < 90f; s += 0.03f)
+                            {
+                                var q = eye + d * s;
+                                if (q.Y > b.FloorY + Bunker.RoomH - 0.05f && shaft.HasPoint(new Vector2(q.X, q.Z))) { viaShaft = true; break; }
+                                if (b.Rooms.Count > 0 && Solid(q)) { hit = true; break; }
+                            }
+                            if (!hit && !viaShaft) { leak++; leakAt ??= $"Auge {eye.X:0.0}/{eye.Y:0.0}/{eye.Z:0.0} Strahl {d.X:0.00}/{d.Y:0.00}/{d.Z:0.00}"; }
+                        }
+                        if (leak > 0) { leaks++; if (problems.Count < 8) problems.Add($"{seed} {b.TierName} {b.Id} ({b.Entrance}) Raum {ri} Richtung {dir}: {leak}/81 [{leakAt}]"); }
+                    }
+                }
+            }
+        }
+        Check("Bunker und Keller: kein Sichtstrahl ins Freie (6 Richtungen je Raum)", leaks == 0, $"{rooms} Räume, {rays} Strahlen, {leaks} Richtungen mit Durchblick" + (problems.Count > 0 ? ": " + string.Join("; ", problems) : ""));
+    }
+
     // Kapitel 01c: Gegner in Anlagen finden über Türen zum Spieler, Sperre hält sie zurück
     private static void BunkerSealed()
     {
@@ -1960,7 +2354,8 @@ public static class TestRunner
     {
         // Lord 6.12. (PC-Bild): Zombies stauen sich unter der Brücke. Unten → über die Auffahrt auf die Platte, oben → hinunter.
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
-        var bridges = w.Bridges.Where(b => b.DeckY - b.UnderY > 3f && b.Unders.Count > 0).Take(4).ToList();
+        // Zombies nehmen den Spieler nur bis 12 m Höhenunterschied wahr; Talbrücken (ls-gen-2.5) darüber prüft dieser Test nicht
+        var bridges = w.Bridges.Where(b => b.DeckY - b.UnderY > 3f && b.DeckY - b.UnderY < 11f && b.Unders.Count > 0).Take(4).ToList();
         if (bridges.Count == 0) { Check("Zombies über Brücken", false, "keine Brücke gefunden"); return; }
         int upOk = 0, downOk = 0; var notes = new List<string>();
         foreach (var br in bridges)

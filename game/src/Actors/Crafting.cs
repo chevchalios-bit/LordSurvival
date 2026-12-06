@@ -5,7 +5,7 @@ using Godot;
 
 namespace LordSurvival.Actors;
 
-public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz }
+public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste }
 
 /// <summary>Rezept (Kapitel 08): Zutaten, Station, Arbeitszeit in Spielminuten, Ergebnis, nötiges Wissen.</summary>
 public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein", string Tool = null);
@@ -73,6 +73,7 @@ public static class Craft
         new("keule", "Holzkeule", StationKind.Hand, new[] { ("holz", 2) }, ("keule", 1), 15, null, "Waffen"),
         new("schlafsack", "Schlafsack", StationKind.Hand, new[] { ("stoff", 6) }, ("schlafsack", 1), 15, null, "Stationen"),
         new("lagerfeuer", "Lagerfeuer (Bausatz)", StationKind.Hand, new[] { ("holz", 4), ("stein", 3) }, ("lagerfeuer", 1), 20, null, "Stationen"),
+        new("lagerkiste", "Lagerkiste (Bausatz)", StationKind.Hand, new[] { ("holz", 8) }, ("lagerkiste", 1), 30, null, "Stationen"),   // Board V9
         new("werkbank", "Werkbank (Bausatz)", StationKind.Hand, new[] { ("holz", 10), ("schrott", 6) }, ("werkbank", 1), 60, null, "Stationen"),
         // Lagerfeuer (Holz ist zugleich Brennstoff)
         new("abkochen_teich", "Teichwasser abkochen", StationKind.Lagerfeuer, new[] { ("teichwasser", 1) }, ("wasser", 1), 25, null, "Versorgung", "kochtopf"),
@@ -121,6 +122,7 @@ public static class Craft
     {
         ["lagerfeuer"] = StationKind.Lagerfeuer, ["werkbank"] = StationKind.Werkbank, ["schmiede"] = StationKind.Schmiede,
         ["chemiestation"] = StationKind.Chemie, ["betonmischer"] = StationKind.Betonmischer, ["schlafsack"] = StationKind.Schlafplatz,
+        ["lagerkiste"] = StationKind.Lagerkiste,
     };
     public static string KitOf(StationKind k) => Kits.First(x => x.Value == k).Key;
 
@@ -145,7 +147,7 @@ public static class Craft
     };
 
     public static Recipe Get(string id) => All.First(r => r.Id == id);
-    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", _ => "Betonmischer" };
+    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", _ => "Betonmischer" };
 
     /// <summary>Fehlende Voraussetzungen als Text, null wenn herstellbar.</summary>
     public static string Missing(Recipe r, Inventory inv, HashSet<string> known, int count = 1, StationState st = null)
@@ -276,8 +278,14 @@ public static class Craft
 
     /// <summary>Beste mitgeführte Nahkampfwaffe oder null (Faust).</summary>
     public static string WeaponOf(Inventory inv) => inv.Count("machete") > 0 ? "machete" : inv.Count("rohr") > 0 ? "rohr" : inv.Count("keule") > 0 ? "keule" : null;
+    /// <summary>Nahkampfwaffen, die man in die Hand nimmt (Gürtel, Master v18 12a; Lord-Fund 6.12. 18:07).</summary>
+    public static readonly string[] Weapons = { "keule", "rohr", "machete" };
+    public static bool IsWeapon(string id) => id != null && Array.IndexOf(Weapons, id) >= 0;
+    /// <summary>Waffe in der Hand: gewählte Waffe (aktiver Gürtelplatz oder „Ausrüsten“), sonst wie bisher die beste mitgeführte.</summary>
+    public static string WeaponOf(Inventory inv, string held) => IsWeapon(held) && inv.Count(held) > 0 ? held : WeaponOf(inv);
     public static float BaseDamage(string w) => w switch { "machete" => 42f, "rohr" => 34f, "keule" => 22f, _ => 14f };
     public static float Damage(Inventory inv) { var w = WeaponOf(inv); return BaseDamage(w) * (w == null ? 1f : inv.Effect(w)); }
+    public static float Damage(Inventory inv, string held) { var w = WeaponOf(inv, held); return BaseDamage(w) * (w == null ? 1f : inv.Effect(w)); }
 
     /// <summary>Wartung an der Werkbank (UL-Werkstatt): Zustand wieder voll. Kosten: Holz für die Keule, sonst Schrott.</summary>
     public static (string id, int n) MaintainCost(string id) => id == "keule" ? ("holz", 1) : ("schrott", id == "vorschlaghammer" ? 3 : 2);

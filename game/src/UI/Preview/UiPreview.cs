@@ -30,6 +30,11 @@ public partial class UiPreview : Node
         public void StationChanged(int idx) { }
         public void Message(string text) => GD.Print("Meldung: " + text);
         public void Close() => Owner.CloseWindow();
+        public string Equipped { get; private set; } = "machete";
+        public bool CanEquip(string id) => id is "axt" or "keule" or "machete" or "spitzhacke" or "vorschlaghammer" or "rohr" or "schaufel";
+        public void Equip(string id) => Equipped = id;
+        public bool CanScrap(string id) => id is "axt" or "keule" or "machete" or "spitzhacke" or "vorschlaghammer" or "stoff" or "brett";   // volle Konserve nicht (QS: erst leer)
+        public string Scrap(string id, int n) { Inv.Take(id, n); return $"{n} × {Inventory.Defs[id].Name} zerlegt."; }
     }
 
     private FakeHost _host;
@@ -231,6 +236,8 @@ public partial class UiPreview : Node
         {
             ("rucksack_herstellen", -1, null),
             ("rucksack_gegenstand", -1, w => w.SelectItem("axt")),
+            ("rucksack_menue", -1, w => w.OpenItemMenu("axt")),
+            ("rucksack_menue_essen", -1, w => w.OpenItemMenu("konserve")),
             ("lagerfeuer", 0, null),
             ("werkbank", 1, null),
             ("werkbank_reparieren", 1, w => w.ShowRepairTab()),

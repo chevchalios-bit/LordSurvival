@@ -56,6 +56,12 @@ public partial class TradeWindow : UiWindow
         {
             Selected = e => { _item = e; _sel = null; _amount = 1; ShowSelection(); RefreshGrid(); },
             Quick = e => { Sell(e.Id, 1); return true; },
+            MenuActions = e => new List<InfoAction>
+            {
+                new("1 verkaufen", "Umschalt", () => Sell(e.Id, 1), true),
+                e.Count > 1 ? new($"Alle verkaufen ({e.Count})", "", () => Sell(e.Id, e.Count)) : null,
+                new("Untersuchen", "", () => { _item = e; _sel = null; _amount = 1; ShowSelection(); RefreshGrid(); }),
+            }.Where(a => a != null).ToList(),
             ExternalDrop = d => { if (d.From?.Tag == "ware") Buy(d.Id, 1); },
         };
         Body.AddChild(_inv);
