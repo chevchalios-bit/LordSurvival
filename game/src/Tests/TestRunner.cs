@@ -68,6 +68,8 @@ public static class TestRunner
         Run(CraftTest);
         Run(BuildTest);
         Run(InfectionTest);
+        Run(MigrationTest);
+        Run(ProgressionTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -500,6 +502,67 @@ public static class TestRunner
         if (RoadWear.Import(w4, "kaputt!")) problems.Add("defekte Daten angenommen");
         Check("Straßenverschleiß (M2-25): Zeit, Witterung, Klasse, Nutzung, Speichern", problems.Count == 0,
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
+    }
+
+    private static void ProgressionTest()
+    {
+        // Kapitel 07 Probe / 14: jeden Fortschritt bis zu einer erreichbaren Startquelle zurückverfolgen, keine Kreise ohne Einstieg.
+        // Startquellen: Startgepäck, Beute aller Tabellen, Händlerware (alle Stufen), Graben von Hand (Stein, Lehm), Brunnen (Brunnenwasser)
+        var have = new HashSet<string> { "rohr", "konserve", "wasser", "verband", "stein", "lehm", "brunnenwasser", "marken" };
+        foreach (var t in Inventory.LootTables)
+            for (ulong k = 0; k < 400; k++) foreach (var id in Inventory.RollLoot(k * 7919 + 13, t).Keys) have.Add(id);
+        var startOnly = new HashSet<string>(have);
+        for (int tier = 1; tier <= 3; tier++)
+            for (int per = 0; per < 40; per++) foreach (var id in Trade.RollStock(new Trader { Id = tier, Tier = tier, PriceFactor = 1f }, per, 77, 4).Keys) have.Add(id);
+        var stations = new HashSet<StationKind> { StationKind.Hand };
+        var known = new HashSet<string>();
+        if (have.Contains("forschungsakte")) { known.Add("arznei"); known.Add("elektrik"); }
+        bool changed = true;
+        while (changed)
+        {
+            changed = false;
+            foreach (var r in Craft.All)
+            {
+                if (!stations.Contains(r.Station) || r.In.Any(x => !have.Contains(x.id)) || (r.Tool != null && !have.Contains(r.Tool))) continue;
+                if (r.Knowledge != null && !known.Contains(r.Knowledge)) continue;
+                if (have.Add(r.Out.id)) changed = true;
+                if (Craft.Kits.TryGetValue(r.Out.id, out var sk) && stations.Add(sk)) changed = true;
+            }
+            if (stations.Contains(StationKind.Schmiede) && known.Add("schmieden")) changed = true;   // Übung an der Schmiede
+        }
+        var missingRecipes = Craft.All.Where(r => !have.Contains(r.Out.id)).Select(r => r.Id).ToList();
+        var missingStations = Enum.GetValues<StationKind>().Where(k => !stations.Contains(k)).ToList();
+        var parts = new[] { BMat.Holz, BMat.Blech, BMat.Beton }.SelectMany(m => new[] { BShape.Block, BShape.Platte, BShape.Wand }.Select(sh => BaseBuilder.ItemOf(sh, m))).Where(id => !have.Contains(id)).ToList();
+        // ohne Händler: Lagerfeuer und Werkbank müssen allein aus Startquellen und Beute erreichbar sein, ohne das Startrohr zu opfern
+        bool earlyFire = Craft.Get("lagerfeuer").In.All(x => startOnly.Contains(x.id));
+        bool earlyBench = Craft.Get("werkbank").In.All(x => startOnly.Contains(x.id) && x.id != "rohr");
+        bool ok = missingRecipes.Count == 0 && missingStations.Count == 0 && parts.Count == 0 && earlyFire && earlyBench;
+        Check("Fortschritt: jedes Rezept, jede Station und jedes Bauteil bis zu einer Startquelle zurückverfolgbar", ok,
+            ok ? $"{Craft.All.Length} Rezepte, {stations.Count} Stationen erreichbar; Lagerfeuer und Werkbank ohne Händler"
+               : $"fehlt: {string.Join(", ", missingRecipes.Concat(missingStations.Select(x => x.ToString())).Concat(parts).Take(8))}; früh Feuer {earlyFire}, Werkbank {earlyBench}");
+    }
+
+    private static void MigrationTest()
+    {
+        // Spielprofil und Migration (Vorspann, Kapitel 13b): v1-Stand wird geprüft auf v2 gehoben, fremde Profile abgelehnt
+        var d = new SaveData { FormatVersion = 1, Profile = "LordSurvival", Seed = "LORD-16" };
+        var wb = new StationState { Kind = StationKind.Werkbank };
+        wb.Queue.Add(new CraftJob { Recipe = "rohr", Count = 2 });           // war in v1 an der Werkbank, jetzt Schmiede
+        wb.Queue.Add(new CraftJob { Recipe = "brett", Count = 1 });
+        d.Stations.Add(wb);
+        d.Inventory["gibtsnicht"] = 3; d.Inventory["holz"] = 2;
+        var notes = SaveSystem.Migrate(d, out string err);
+        bool up = notes != null && err == null && d.FormatVersion == SaveSystem.FormatVersion && d.Profile == "UL";
+        bool queue = wb.Queue.Count == 1 && wb.Queue[0].Recipe == "brett" && wb.Output.GetValueOrDefault("schrott") == 6 && wb.Output.GetValueOrDefault("holzkohle") == 2;
+        bool items = !d.Inventory.ContainsKey("gibtsnicht") && d.Inventory["holz"] == 2;
+        bool again = SaveSystem.Migrate(d, out _) is { Count: 0 };
+        var v = new SaveData { Profile = "Vanilla", Seed = "X" };
+        bool vanilla = SaveSystem.Migrate(v, out string ev) == null && ev != null;
+        var u = new SaveData { Profile = "Fremd", Seed = "X" };
+        bool unknown = SaveSystem.Migrate(u, out _) == null;
+        bool fresh = new SaveData().Profile == "UL";
+        bool ok = up && queue && items && again && vanilla && unknown && fresh;
+        Check("Spielprofil und Speicher-Migration v1 → v2", ok, ok ? $"{notes.Count} Änderungen, Profil UL, Vanilla gesperrt" : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh}");
     }
 
     private static void InfectionTest()

@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.27.0";
+    public const string Version = "M2-0.27.1-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -680,7 +680,7 @@ public partial class Main : Node3D
                 // h6) Herstellung: Handarbeit, Werkbank aufstellen, Bretter herstellen, Ausgabe nehmen
                 {
                     var inv = _player.Inv;
-                    inv.Add("stoff", 2); inv.Add("holz", 12); inv.Add("schrott", 4); inv.Add("rohr", 1);
+                    inv.Add("stoff", 2); inv.Add("holz", 12); inv.Add("schrott", 6);
                     int vb0 = inv.Count("verband");
                     OpenInventory(); bool hdlg = _hud.Dialog.Visible; OpenCraft(-1); hdlg &= _hud.Dialog.Visible;
                     Craft.Enqueue(_hand, Craft.Get("verband"), inv, _known);
@@ -1741,9 +1741,9 @@ public partial class Main : Node3D
         if (col.HasMeta("terrain"))
         {
             var inv = _player.Inv;
-            float amount = inv.Count("spitzhacke") > 0 ? 0.45f : inv.Count("schaufel") > 0 ? 0.35f : 0f;
-            if (amount <= 0) { _hud.Message("Zum Graben brauchst du eine Schaufel oder Spitzhacke.", _now, 2); return; }
-            if (!_player.Surv.UseStamina(4f)) return;
+            // mit bloßen Händen geht es langsam und kostet mehr Kraft (Startquelle für Stein und Lehm, Kapitel 07)
+            float amount = inv.Count("spitzhacke") > 0 ? 0.45f : inv.Count("schaufel") > 0 ? 0.35f : 0.12f;
+            if (!_player.Surv.UseStamina(amount < 0.2f ? 7f : 4f)) return;
             var res = _w.Dig(at.X, at.Z, amount, out int vi, out int vj);
             switch (res)
             {
@@ -1756,8 +1756,11 @@ public partial class Main : Node3D
             _grass.Invalidate(-_w.Half + vi * WorldGen.Cell, -_w.Half + vj * WorldGen.Cell);
             _player.Noise(10f, 0.5f);
             // Ertrag (Kap. 08: Rohstoffe aus dem Boden): Spitzhacke bricht Stein, Schaufel fördert Lehm
-            bool pick = inv.Count("spitzhacke") > 0;
-            if (GD.Randf() < (pick ? 0.55f : 0.45f)) { string got = pick ? "stein" : "lehm"; inv.Add(got, 1); _hud.Message($"+1 {Inventory.Defs[got].Name}", _now, 1.2f); }
+            // Ertrag: Spitzhacke bricht Stein, Schaufel fördert Lehm und lose Steine, von Hand nur lose Steine und etwas Lehm
+            bool pick = inv.Count("spitzhacke") > 0, shovel = inv.Count("schaufel") > 0;
+            float roll = GD.Randf();
+            string got = pick ? (roll < 0.55f ? "stein" : null) : shovel ? (roll < 0.45f ? "lehm" : roll < 0.7f ? "stein" : null) : (roll < 0.35f ? "stein" : roll < 0.5f ? "lehm" : null);
+            if (got != null) { inv.Add(got, 1); _hud.Message($"+1 {Inventory.Defs[got].Name}", _now, 1.2f); }
             DigForTreasure(new Vector2(at.X, at.Z), vi, vj);
         }
     }
