@@ -1143,7 +1143,7 @@ public static class TestRunner
         // gültige Statik (gut erhalten ohne entfallene Zellen), Tür und Fenster offen, Boden geschlossen, alter Generator unverändert
         var problems = new List<string>();
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
-        if ((int)PoiBlocks.GableWall < 0 || (int)PoiBlocks.GableTop < 0) problems.Add("Giebelformen gw_0_8_w/gwf_4_w fehlen im Katalog");
+        if ((int)PoiBlocks.GableWall < 0 || (int)PoiBlocks.GableTop < 0 || (int)PoiBlocks.WallCorner < 0) problems.Add("Katalogformen gw_0_8_w/gwf_4_w/wv_em_4 fehlen");
         int houses = 0, cells = 0, maxCells = 0;
         foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
         {

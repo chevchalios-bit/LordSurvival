@@ -13,6 +13,16 @@ namespace LordSurvival.World;
 /// </summary>
 public partial class PoiVorschau : Node3D
 {
+    /// <summary>Boden über der Vorschau-Ebene: Fundament steht wie im Spiel als Sockel aus dem Gelände (Gras wächst nicht durch den Boden).</summary>
+    public const float Sockel = 0.45f;
+
+    /// <summary>Maßstabsfigur 1,80 m (Maßstab-Wächter, docs/MASSSTAB.md), Füße auf y (Weltraster des Gebäudes).</summary>
+    private static MeshInstance3D Figur(Vector2 at, float y)
+    {
+        var mat = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.45f, 0.15f), Roughness = 0.8f };
+        return new MeshInstance3D { Mesh = new CapsuleMesh { Height = 1.8f, Radius = 0.23f, Material = mat }, Position = new Vector3(at.X, y + 0.9f, at.Y), Name = "Massstab_180" };
+    }
+
     public override void _Ready()
     {
         var spec = (System.Environment.GetEnvironmentVariable("LS_POI") ?? "House:Intakt").Split(':');
@@ -40,22 +50,24 @@ public partial class PoiVorschau : Node3D
         if (System.Environment.GetEnvironmentVariable("LS_POI_INNEN") == "1" && door.Door)
         {
             // Innenansicht: Punkt hinter der Haustür auf den Ursprung, Blick vom Ursprung nach −z geht in den Raum (Tür liegt bei +z)
-            root.Position = new Vector3(-door.Inside.X, -p.Yg + 0.04f, -door.Inside.Y);
+            root.Position = new Vector3(-door.Inside.X, -p.Yg + Sockel, -door.Inside.Y);
             var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
             RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
+            root.AddChild(Figur(door.Inside - door.Out * 2.2f + new Vector2(-door.Out.Y, door.Out.X) * 1.0f, p.Yg));
             GD.Print($"PoiVorschau innen: Tür {door.Pos} nach außen {door.Out}, Innenpunkt {door.Inside}");
         }
         else if (System.Environment.GetEnvironmentVariable("LS_POI_MITTE") == "1" && door.Door)
         {
             // Fassadenbilder: Grundrissmitte auf den Ursprung, Haustür zeigt nach +z
             var c = pick.b.Footprint.GetCenter();
-            root.Position = new Vector3(-c.X, -p.Yg + 0.04f, -c.Y);
+            root.Position = new Vector3(-c.X, -p.Yg + Sockel, -c.Y);
             var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
             RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
+            root.AddChild(Figur(door.Pos + door.Out * 1.0f + new Vector2(-door.Out.Y, door.Out.X) * 1.2f, p.Yg - Sockel));
             var sz = pick.b.Footprint.Size; bool quer = MathF.Abs(door.Out.X) > 0.5f;
             GD.Print($"PoiVorschau Maße: breit {(quer ? sz.Y : sz.X)} tief {(quer ? sz.X : sz.Y)}");
         }
-        else root.Position = new Vector3(-lot.GetCenter().X, -p.Yg + 0.04f, -lot.GetCenter().Y);   // Boden knapp über der Vorschau-Ebene
+        else root.Position = new Vector3(-lot.GetCenter().X, -p.Yg + Sockel, -lot.GetCenter().Y);   // Boden knapp über der Vorschau-Ebene
         if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CallDeferred("quit");
         GD.Print($"PoiVorschau: {kind} {state} in {pick.s.Name} ({seed}), {p.Cells.Count} Blöcke, {p.Removed} durch Zustand entfernt, {p.Dropped} ohne Halt");
     }

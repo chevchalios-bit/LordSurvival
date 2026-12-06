@@ -52,6 +52,8 @@ public static class PoiBlocks
 
     private static bool IsRafter(BShape s) => BaseBuilder.IsRafter(new BuildRec { Shape = s });
     /// <summary>Giebelwand 45° in Wandstärke (steigt bei Drehung 0 nach +x, dünn in z) und Giebelspitze unter dem First (Formenkatalog M2-27b).</summary>
+    /// <summary>Wandecke mittig (Katalog wv_em_4, Schenkel nach +x und +z, Drehung wie Blocks.Rotate).</summary>
+    public static BShape WallCorner => (BShape)Blocks.Find("wv_em_4");
     public static BShape GableWall => (BShape)Blocks.Find("gw_0_8_w");
     public static BShape GableTop => (BShape)Blocks.Find("gwf_4_w");
 
@@ -138,7 +140,7 @@ public static class PoiBlocks
         return false;
     }
 
-    /// <summary>Außenwände: Ecken als volle Blöcke, dazwischen Wandblöcke auf der Zellmitte; Tür 1 × 2 Zellen, Fenster mit Fensterbank (Halbblock) und Sturz.</summary>
+    /// <summary>Außenwände: Ecken als Wandecke (wv_em_4), dazwischen Wandblöcke auf der Zellmitte; Tür 1 × 2 Zellen, Fenster 1 × 1 Zelle über 1,0 m Brüstung mit Sturz.</summary>
     private static void Walls(Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat sill) m)
     {
         for (int y = p.Yg; y < p.Yg + StoreyCells; y++)
@@ -149,13 +151,18 @@ public static class PoiBlocks
                 {
                     bool ex = x == p.X0 || x == p.X1, ez = z == p.Z0 || z == p.Z1;
                     if (!ex && !ez) continue;
-                    if (ex && ez) { Put(p, x, y, z, BShape.Block, m.corner, 0, Part.Ecke); continue; }
+                    if (ex && ez)
+                    {
+                        // Wandecke mittig aus dem Katalog: Schenkel liegen auf der Zellmitte wie die Wände, Fassade bleibt bündig
+                        int cr = x == p.X0 ? (z == p.Z0 ? 0 : 3) : (z == p.Z0 ? 1 : 2);
+                        Put(p, x, y, z, WallCorner, m.wall, cr, Part.Ecke); continue;
+                    }
                     int rot = ez ? 0 : 1;   // Nord/Süd verläuft in x, Ost/West in z
                     if (b.Enterable && IsOpening(b, x, z, true) && dy < 2) continue;                 // Tür
                     if (b.Enterable && IsOpening(b, x, z, false))
                     {
-                        if (dy == 0) Put(p, x, y, z, BShape.Halbblock, m.sill, 0, Part.Fensterbank);  // Fensterbank, innen und außen 0,4 m tief
-                        if (dy == 1) continue;                                                        // Öffnung 1,0 × 1,5 m (begehbar wie bisher)
+                        if (dy == 0) Put(p, x, y, z, BShape.Wand, m.wall, rot, Part.Fensterbank);      // Brüstung 1,0 m (Maßstab M-06: 0,9–1,0 m)
+                        if (dy == 1) continue;                                                        // Öffnung 1,0 × 1,0 m, Sturz bei 2,0 m
                         if (dy == 2) Put(p, x, y, z, BShape.Wand, m.wall, rot, Part.Wand);            // Sturz
                         continue;
                     }
