@@ -48,6 +48,9 @@ static void Render(Landscape L, BiomeMap B, string path)
                 r += cr * wt; g += cg * wt; b += cb * wt;
             }
             if (L.LakeOf[c] >= 0) { r = 70; g = 120; b = 170; shade = 1; }
+            // Randwall = Weltgrenze außerhalb der Spielfläche: neutral grau, nicht als Gelände gezeichnet (QS W-4)
+            float e = MathF.Max(MathF.Abs(i - (n - 1) * 0.5f), MathF.Abs(j - (n - 1) * 0.5f)) / ((n - 1) * 0.5f);
+            if (e >= 0.9f) { float t = Math.Clamp((e - 0.9f) / 0.02f, 0f, 1f); r += (45 - r) * t; g += (45 - g) * t; b += (48 - b) * t; shade += (1 - shade) * t; }
             px[c * 3] = (byte)Math.Clamp(r * shade, 0, 255);
             px[c * 3 + 1] = (byte)Math.Clamp(g * shade, 0, 255);
             px[c * 3 + 2] = (byte)Math.Clamp(b * shade, 0, 255);

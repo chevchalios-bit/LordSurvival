@@ -76,6 +76,7 @@ public sealed partial class WorldGen
     private byte[] _rcRoad;                    // 0 frei, 1 Straße, 2 Autobahn, 3 Umfeld der Autobahn
     private float[] _rcH;                      // Geländehöhe am Knoten
     private float[] _rcNear;                   // Abstand zum nächsten Ortsrand (negativ = im Ort)
+    private byte[] _rcBeside;                  // ls-gen-2.5: neben einer Straße (nicht darauf): teuer, damit keine Parallelstraßen im Hang entstehen
 
     public static float WidthOf(RoadClass c) => c switch
     {
@@ -153,7 +154,7 @@ public sealed partial class WorldGen
 
         var km = Roads.GroupBy(x => x.Class).Select(g => $"{g.Key} {g.Count()} ({g.Sum(Length) / 1000f:0.0} km)");
         Log.AppendLine($"Straßennetz: {Roads.Count} Abschnitte · {string.Join(", ", km)}");
-        _rcBase = null; _rcTown = null; _rcRoad = null; _rcH = null; _rcNear = null;
+        _rcBase = null; _rcTown = null; _rcRoad = null; _rcH = null; _rcNear = null; _rcBeside = null;
     }
 
     public static float Length(Road road)
@@ -378,7 +379,7 @@ public sealed partial class WorldGen
     {
         _rm = (int)(Cfg.Size / RG) + 1;
         int n = _rm * _rm;
-        _rcBase = new float[n]; _rcTown = new short[n]; _rcRoad = new byte[n]; _rcH = new float[n]; _rcNear = new float[n];
+        _rcBase = new float[n]; _rcTown = new short[n]; _rcRoad = new byte[n]; _rcH = new float[n]; _rcNear = new float[n]; _rcBeside = new byte[n];
         Array.Fill(_rcNear, 1e6f);
         float edge = Half - 190f;
         for (int j = 0; j < _rm; j++)
@@ -486,7 +487,14 @@ public sealed partial class WorldGen
                     c += len * straight * (lat / 300f) * (lat / 300f);
                 }
                 if (cls == RoadClass.Autobahn && _rcNear[nb] < 70f) c += (_rcNear[nb] < 30f ? (Land != null ? 4000f : 400f) : 60f) * len;   // Abstand zu allen Orten
+                if (Land != null && cls != RoadClass.Autobahn)
+                {
+                    // ls-gen-2.5: die Talausgänge am Randwall gehören der Autobahn; andere Straßen kreuzen sie nicht in der Engstelle
+                    float ex = MathF.Max(MathF.Abs(-Half + nx * RG), MathF.Abs(-Half + nz * RG)) / Half;
+                    if (ex > 0.86f) c += (ex - 0.86f) * 6000f * len;
+                }
                 byte rd = _rcRoad[nb];
+                if (Land != null && rd == 0 && cls != RoadClass.Autobahn && _rcBeside[nb] != 0) c *= 2.5f;   // auf die Straße oder Abstand halten
                 if (rd == 2 && cls != RoadClass.Autobahn) c *= 8f;                       // Autobahn nur kreuzen, nie mitbenutzen
                 else if (rd == 3 && cls != RoadClass.Autobahn) c *= 5f;                  // Umfeld: auf kurzem Weg (rechtwinklig) queren
                 else if (rd == 1 && cls != RoadClass.Autobahn) c *= cls <= RoadClass.Bundesstrasse ? 0.55f : 0.4f;
@@ -518,6 +526,13 @@ public sealed partial class WorldGen
                 if (i < 0 || j < 0 || i >= _rm || j >= _rm) continue;
                 int idx = j * _rm + i;
                 _rcRoad[idx] = v == 2 ? (byte)2 : _rcRoad[idx] == 3 ? (byte)3 : Math.Max(_rcRoad[idx], v);
+                if (v == 1 && Land != null && _rcBeside != null)
+                    for (int dj = -2; dj <= 2; dj++)
+                        for (int di = -2; di <= 2; di++)
+                        {
+                            int ii = i + di, jj = j + dj;
+                            if (ii >= 0 && jj >= 0 && ii < _rm && jj < _rm) _rcBeside[jj * _rm + ii] = 1;
+                        }
                 if (v != 2) continue;
                 // Umfeld der Autobahn (3): teuer zu durchqueren, so wird sie möglichst rechtwinklig gekreuzt und nicht begleitet
                 for (int dj = -3; dj <= 3; dj++)
@@ -661,6 +676,13 @@ public sealed partial class WorldGen
     /// <summary>Höhenprofil: Gelände glätten (Fenster je Klasse) und die Längsneigung auf das Klassenmaß begrenzen.</summary>
     private void FinishProfile(Road road)
     {
+        FinishProfile(road, Land != null);
+        // gemeinsame Abschnitte nicht übernehmbar (zu steil dazwischen): ohne sie neu
+        if (Land != null && road.Class != RoadClass.Autobahn && TooSteep(road)) FinishProfile(road, false);
+    }
+
+    private void FinishProfile(Road road, bool shared)
+    {
         int n = road.Points.Count;
         var raw = new float[n];
         for (int k = 0; k < n; k++) raw[k] = Height(road.Points[k].X, road.Points[k].Y);
@@ -683,6 +705,12 @@ public sealed partial class WorldGen
         bool fix0 = false, fix1 = false;
         if (RoadHeightAt(road.Points[0], out float e0)) { h[0] = e0; fix0 = true; }
         if (RoadHeightAt(road.Points[^1], out float e1)) { h[n - 1] = e1; fix1 = true; }
+        // ls-gen-2.5: wo die Trasse auf einer vorhandenen Straße liegt (gemeinsamer Abschnitt, Kreuzung), gilt deren Höhe:
+        // im Hanggelände liegen sonst zwei Fahrbahnen nebeneinander in verschiedener Höhe (Stufen, Böschung auf der Fahrbahn)
+        var fixAt = new bool[n];
+        if (shared && road.Class != RoadClass.Autobahn)
+            for (int k = 1; k < n - 1; k++)
+                if (RoadHeightAt(road.Points[k], out float ek, noAutobahn: true, extra: 6f)) { h[k] = ek; fixAt[k] = true; }
         // Steigungsgrenze vorwärts und rückwärts
         float g = MaxGrade(road.Class) * 0.97f;
         // ab ls-gen-2.5 mehr Durchgänge: im steileren Gelände müssen beide festen Enden zusammenfinden
@@ -690,13 +718,13 @@ public sealed partial class WorldGen
         {
             for (int k = 1; k < n; k++)
             {
-                if (k == n - 1 && fix1) continue;
+                if ((k == n - 1 && fix1) || fixAt[k]) continue;
                 float d = road.Points[k - 1].DistanceTo(road.Points[k]) * g;
                 h[k] = Math.Clamp(h[k], h[k - 1] - d, h[k - 1] + d);
             }
             for (int k = n - 2; k >= 0; k--)
             {
-                if (k == 0 && fix0) continue;
+                if ((k == 0 && fix0) || fixAt[k]) continue;
                 float d = road.Points[k + 1].DistanceTo(road.Points[k]) * g;
                 h[k] = Math.Clamp(h[k], h[k + 1] - d, h[k + 1] + d);
             }
@@ -712,7 +740,7 @@ public sealed partial class WorldGen
             var ramp = (float[])floor.Clone();
             for (int k = 1; k < n; k++) ramp[k] = MathF.Max(ramp[k], ramp[k - 1] - road.Points[k - 1].DistanceTo(road.Points[k]) * g);
             for (int k = n - 2; k >= 0; k--) ramp[k] = MathF.Max(ramp[k], ramp[k + 1] - road.Points[k + 1].DistanceTo(road.Points[k]) * g);
-            for (int k = 0; k < n; k++) if (!(k == 0 && fix0) && !(k == n - 1 && fix1)) h[k] = MathF.Max(h[k], ramp[k]);
+            for (int k = 0; k < n; k++) if (!(k == 0 && fix0) && !(k == n - 1 && fix1) && !fixAt[k]) h[k] = MathF.Max(h[k], ramp[k]);
         }
         road.Heights.Clear();
         road.Heights.AddRange(h);
@@ -726,17 +754,20 @@ public sealed partial class WorldGen
     }
 
     /// <summary>Fahrbahnhöhe einer vorhandenen Straße an einer Stelle (auf der Fahrbahn), sonst false.</summary>
-    private bool RoadHeightAt(Vector2 p, out float h)
+    private bool RoadHeightAt(Vector2 p, out float h, bool noAutobahn = false, float extra = 2f)
     {
         h = 0; float bd = float.MaxValue; bool found = false;
         foreach (var r in Roads)
+        {
+            if (noAutobahn && r.Class is RoadClass.Autobahn or RoadClass.Rampe) continue;
             for (int k = 0; k < r.Points.Count - 1; k++)
             {
                 var a = r.Points[k]; var ab = r.Points[k + 1] - a; float l2 = MathF.Max(ab.LengthSquared(), 1e-4f);
                 float t = Math.Clamp((p - a).Dot(ab) / l2, 0, 1);
                 float d = p.DistanceTo(a + ab * t);
-                if (d < r.Width / 2 + 2f && d < bd) { bd = d; h = r.Heights[k] + (r.Heights[k + 1] - r.Heights[k]) * t; found = true; }
+                if (d < r.Width / 2 + extra && d < bd) { bd = d; h = r.Heights[k] + (r.Heights[k + 1] - r.Heights[k]) * t; found = true; }
             }
+        }
         return found;
     }
 
@@ -803,7 +834,8 @@ public sealed partial class WorldGen
                 else spans.Add((h.sA - half, h.sA + half, deck, h.hU, h.p, h.dirA, h.under, h.dirU, sin, new List<(Road, Vector2, Vector2, float, float)> { (h.under, h.p, h.dirU, h.under.Width / 2, sin) }));
             }
             float total = Length(ab);
-            spans.RemoveAll(x => x.s0 < 30f || x.s1 > total - 30f);   // zu nah am Autobahnende
+            float endGap = Land != null ? 6f : 30f;   // ls-gen-2.5: am Weltrand darf der Damm bis ans Ende reichen (Talausgang)
+            spans.RemoveAll(x => x.s0 < endGap || x.s1 > total - endGap);   // zu nah am Autobahnende
             foreach (var sp in spans) { InsertAt(ab, sp.s0); InsertAt(ab, sp.s1); }
             // 3) Höhenprofil: Damm mit Steigungsgrenze, nur anheben; auf der Platte eben (höchster Punkt im Bereich)
             float g = MaxGrade(RoadClass.Autobahn) * 0.95f;

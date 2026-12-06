@@ -196,7 +196,13 @@ public sealed class Landscape
             float px = wx - g.Cx, pz = wz - g.Cz;
             float along = px * g.Dx + pz * g.Dz, across = -px * g.Dz + pz * g.Dx;
             float wid = g.Width * (0.8f + 0.4f * (0.5f + 0.5f * _hillMask.Get(along * 0.0015f + k * 7, 3.3f)));
-            float m = Smooth(1f, 0.15f, MathF.Abs(across) / wid) * Smooth(0.5f, 0.32f, MathF.Abs(along) / g.Len);
+            {
+                // ausgefranster Umriss mit Seitenrücken statt gleichmäßiger Kapsel (QS W-3)
+                float lobe = _hill.Fbm(along * 0.0042f + k * 13.1f, across * 0.0021f - k * 5.7f, 3);
+                wid *= 0.7f + 0.8f * Math.Clamp(0.5f + 0.7f * lobe, 0f, 1f);
+            }
+            float endN = 0.18f * _hillMask.Get(across * 0.004f + k * 3.1f, 9.4f);
+            float m = Smooth(1f, 0.15f, MathF.Abs(across) / wid) * Smooth(0.5f + endN, 0.32f + endN * 0.5f, MathF.Abs(along) / g.Len);
             // Vorberge: breiter Gürtel aus Hügeln um den Zug, läuft weich ins Flachland aus
             float foot = Smooth(2.6f, 0.7f, MathF.Abs(across) / wid) * Smooth(0.85f, 0.4f, MathF.Abs(along) / g.Len);
             h += foot * 50f * (0.35f + 0.65f * (0.5f + 0.5f * _hill.Fbm(wx * 0.003f + 17f, wz * 0.003f, 4)));
@@ -285,7 +291,8 @@ public sealed class Landscape
             }
         });
         // Einzugsgebiete: von hoch nach tief
-        for (int k = 0; k < n; k++) Acc[k] = C * C;
+        // Niederschlag: im Gebirge Steigungsregen (bis 4-fach), auf dem Randwall (Kulisse) kaum → Quellen liegen im Gebirge
+        for (int k = 0; k < n; k++) Acc[k] = IsRim(k % M, k / M) ? C * C * 0.1f : C * C * (1f + 3f * Mountain[k]);
         for (int k = n - 1; k >= 0; k--)
         {
             int c = _order[k];
@@ -495,6 +502,21 @@ public sealed class Landscape
     /// <summary>Treppen des Rasters glätten (Chaikin). Wasserspiegel und Breite werden mitgeteilt und bleiben fallend.</summary>
     static void Smooth(RiverPath rp)
     {
+        // Wasserspiegel durchgehend fallend statt flacher Stufen mit Absätzen (QS W-2): zwischen den Anfängen der
+        // flachen Abschnitte linear verteilen. Jeder Wert bleibt ≤ dem bisherigen, also nie über dem Gelände.
+        {
+            int n = rp.Count;
+            var knots = new List<int> { 0 };
+            for (int k = 1; k < n; k++) if (rp.Level[k] < rp.Level[k - 1] - 1e-4f) knots.Add(k);
+            var dist = new float[n];
+            for (int k = 1; k < n; k++) dist[k] = dist[k - 1] + MathF.Sqrt((rp.X[k] - rp.X[k - 1]) * (rp.X[k] - rp.X[k - 1]) + (rp.Z[k] - rp.Z[k - 1]) * (rp.Z[k] - rp.Z[k - 1]));
+            for (int q = 0; q + 1 < knots.Count; q++)
+            {
+                int a = knots[q], b = knots[q + 1];
+                float la = rp.Level[a], lb = rp.Level[b], span = MathF.Max(dist[b] - dist[a], 1e-3f);
+                for (int k = a + 1; k < b; k++) rp.Level[k] = MathF.Min(rp.Level[k], la + (lb - la) * (dist[k] - dist[a]) / span);
+            }
+        }
         for (int it = 0; it < 2; it++)
         {
             int n = rp.Count;
