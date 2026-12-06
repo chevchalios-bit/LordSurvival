@@ -141,7 +141,7 @@ void fragment() {
 		a.rgb *= 0.82 + 0.36 * g_lo;
 		// Ödland trocken und ausgeblichen, Hochgebirge grau-kühl (Biome unterscheidbar, QS Bau/Welt)
 		a.rgb *= mix(vec3(1.0), vec3(1.10, 0.98, 0.76), bb.b);
-		a.rgb = mix(a.rgb, vec3(dot(a.rgb, vec3(0.3, 0.59, 0.11))) * vec3(0.97, 1.0, 1.04), bb.g * 0.55);
+		a.rgb = mix(a.rgb, vec3(dot(a.rgb, vec3(0.3, 0.59, 0.11))) * vec3(0.97, 1.0, 1.04) * 0.7, bb.g * 0.55);   // Schotter grau, nicht weiß
 		c = mix(c, a.rgb, scan_m);
 		s_rough = mix(s_rough, a.a, scan_m);
 		s_n = vec3(n.rg * scan_m, 1.0);
