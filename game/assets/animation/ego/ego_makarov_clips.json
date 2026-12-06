@@ -1,0 +1,89 @@
+{
+ "skelett": "LS-Mensch (spieler.glb, UE4/Manny-Knochennamen)",
+ "fps": 60,
+ "raum": "wie spieler.glb: Modell schaut +Z, im Spiel 180° drehen; Arme gelten für Kamera am Marker Augen",
+ "nur_knochen": "upperarm/lowerarm/hand und Finger beider Seiten; Schlüsselbein, Rumpf, Kopf in Ruhe",
+ "waffe": "Waffenteile (Body, Slide, Mag, Hammer, Trig) bewegen sich in der Quelle ccransh_makarov_pm.glb mit gleicher Zeitbasis; Versatz Quelle->Spieler-Augen in Blender-Achsen (Z oben, Blick +Y): [-0.0, 0.1373, 1.4025]",
+ "hinweis_nachladen": "Griff zur Magazintasche: Quelle greift hinter die Kamera, hier umgeleitet zur Gürteltasche vorn links an der Hüfte",
+ "quelle": "„makarov-pm-fps-animations“ by ccransh (Sketchfab), CC BY 4.0",
+ "lizenz": "CC BY 4.0 (Sketchfab-Download, laut Lizenzprüfung vom 6.12.)",
+ "clips": {
+  "ego_makarov_gehen": {
+   "bilder": 59,
+   "sekunden": 0.967,
+   "schleife": true,
+   "ereignisse": [],
+   "quelle": "MK_walk"
+  },
+  "ego_makarov_grundpose": {
+   "bilder": 1,
+   "sekunden": 0.0,
+   "schleife": false,
+   "ereignisse": [],
+   "quelle": "DefaultPose"
+  },
+  "ego_makarov_halten": {
+   "bilder": 119,
+   "sekunden": 1.967,
+   "schleife": true,
+   "ereignisse": [],
+   "quelle": "MK_Idle"
+  },
+  "ego_makarov_nachladen_leer": {
+   "bilder": 179,
+   "sekunden": 2.967,
+   "schleife": false,
+   "ereignisse": [
+    [
+     "magazin_raus",
+     0.667
+    ],
+    [
+     "magazin_rein",
+     1.717
+    ],
+    [
+     "verschluss_zurueck",
+     2.233
+    ],
+    [
+     "verschluss_vor",
+     2.433
+    ]
+   ],
+   "quelle": "MK_ReloadFull"
+  },
+  "ego_makarov_nachladen_schnell": {
+   "bilder": 134,
+   "sekunden": 2.217,
+   "schleife": false,
+   "ereignisse": [
+    [
+     "magazin_raus",
+     0.667
+    ],
+    [
+     "magazin_rein",
+     1.717
+    ]
+   ],
+   "quelle": "MK_ReloadFast"
+  },
+  "ego_makarov_schuss": {
+   "bilder": 19,
+   "sekunden": 0.3,
+   "schleife": false,
+   "ereignisse": [
+    [
+     "schuss",
+     0.017
+    ],
+    [
+     "verschluss_vor",
+     0.067
+    ]
+   ],
+   "quelle": "MK_Shot"
+  }
+ }
+}
