@@ -59,7 +59,7 @@ public partial class VfxVorschau : Node3D
         {
             () => { Look(new Vector3(2.2f, 1.6f, 0.4f), new Vector3(-0.3f, 1.2f, -2f)); Hit(new Vector3(0, 1.35f, -1.6f), 0.7f); _wait = 7; Shot("01_treffer_blut_flug"); },
             () => { Hit(new Vector3(0.1f, 1.5f, -1.6f), 1f); Hit(new Vector3(-0.1f, 1.1f, -1.6f), 0.8f); _wait = 90; Shot("02_spritzer_wand_boden"); },
-            () => { if (_zombie != null) _zombie.Visible = false; _vfx.ZombieDeath(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(-1.4f, 0, -0.9f), 0.8f); Look(new Vector3(0.2f, 2.6f, 1.6f), new Vector3(0, 0, -1.2f)); _wait = 60 * 14; Shot("03_blutlache"); },
+            () => { if (_zombie != null) _zombie.Visible = false; Halme(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(-1.4f, 0, -0.9f), 0.8f); Look(new Vector3(0.2f, 2.6f, 1.6f), new Vector3(0, 0, -1.2f)); _wait = 60 * 14; Shot("03_blutlache"); },
             () => { Look(new Vector3(-0.5f, 1.4f, 3.6f), new Vector3(-0.5f, 0.6f, 1.2f)); Abbau(); _wait = 6; Shot("04_abbau_splitter_staub"); },
             () => { Abbau(); _wait = 25; Shot("05_abbau_nach_0_4s"); },
             () => { Look(new Vector3(-1.6f, 1.6f, 4f), new Vector3(-1.4f, 0.6f, 1.2f)); _vfx.Break(new Vector3(-1.4f, 0.6f, 1.3f), Surface.Concrete, 1.4f); _vfx.Break(new Vector3(-3.2f, 0.6f, 1.3f), Surface.Wood, 1.2f); _wait = 10; Shot("06_bauteil_bricht"); },
@@ -97,6 +97,18 @@ public partial class VfxVorschau : Node3D
         _vfx.Harvest(new Vector3(0.4f, 0.7f, 1.36f), Vector3.Back, d, Surface.Brick, 0.9f);
         _vfx.Harvest(new Vector3(2.2f, 0.7f, 1.23f), Vector3.Back, d, Surface.Metal, 0.9f);
         _vfx.Harvest(new Vector3(4.0f, 0.02f, 1.4f), Vector3.Up, Vector3.Down, Surface.Earth, 0.9f);
+    }
+
+    /// <summary>Grashalme auf der Ebene ohne Decals (wie GrassField): dürfen nicht dunkel eingefärbt werden.</summary>
+    private void Halme(Vector3 c)
+    {
+        var r = new Core.Rng(3);
+        var mat = new StandardMaterial3D { AlbedoColor = new Color(0.35f, 0.5f, 0.2f), CullMode = BaseMaterial3D.CullModeEnum.Disabled };
+        for (int k = 0; k < 60; k++)
+        {
+            var p = c + new Vector3(r.Range(-0.7f, 0.7f), 0.12f, r.Range(-0.7f, 0.7f));
+            AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.012f, 0.25f, 0.004f), Material = mat }, Position = p, RotationDegrees = new Vector3(r.Range(-15, 15), r.Range(0, 180), 0), Layers = VfxSystem.LayerNoDecal });
+        }
     }
 
     private void Look(Vector3 from, Vector3 to) { _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); }
