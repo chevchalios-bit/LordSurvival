@@ -213,6 +213,12 @@ public partial class EnvController : Node3D
         IndoorFactor = Mathf.Lerp(IndoorFactor, indoors ? 1f : 0f, Math.Clamp(dt * 1.4f, 0, 1));
         float baseExp = 0.95f + (1 - day) * 0.55f;
         Env.TonemapExposure = baseExp * (1f + 0.7f * IndoorFactor);
+        // Drinnen fällt kein blaues Himmelslicht von allen Seiten ein (Lords PC-Fund 0.40: Innenräume blaugrau):
+        // Himmelsanteil des Umgebungslichts senken, Rest neutral warm (Licht, das über Wände und Boden hereinkommt),
+        // Himmelsspiegelung auf Böden und Wänden aus.
+        Env.AmbientLightSkyContribution = 1f - 0.85f * IndoorFactor;
+        Env.AmbientLightColor = new Color(0.48f, 0.47f, 0.45f) * (0.25f + 0.75f * day);
+        Env.ReflectedLightSource = IndoorFactor > 0.5f ? Godot.Environment.ReflectionSource.Disabled : Godot.Environment.ReflectionSource.Sky;
 
         // Regen folgt der Kamera, im Inneren nicht sichtbar
         Rain.Emitting = RainAmt > 0.15f;

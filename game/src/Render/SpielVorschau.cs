@@ -113,6 +113,33 @@ public partial class SpielVorschau : Node3D
                 _inhalt.AddChild(st.Instantiate());
             }
 
+        // Innenraum aus Spielblöcken (--raum beton): 6 × 5 m, 3 m hoch, Tür und Fenster in der Südwand (+z), Kamera innen.
+        // Gilt als „drinnen“ wie im Spiel (Belichtung, Umgebungslicht).
+        if (_a.TryGetValue("raum", out var rl) && Enum.TryParse<BMat>(rl[^1], true, out var rm))
+        {
+            var st = new Structure(9, "Raum", 11);
+            void B(int x, int y, int z) => st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)rm, C = new Vector3(x + 0.5f, y + 0.6f, z + 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });   // 10 cm über dem Gelände
+            for (int x = -4; x <= 3; x++) for (int z = -3; z <= 3; z++)
+            {
+                B(x, -1, z); B(x, 3, z);                                   // Boden und Decke
+                bool rand = x == -4 || x == 3 || z == -3 || z == 3;
+                if (!rand) continue;
+                for (int y = 0; y < 3; y++)
+                {
+                    if (z == 3 && x == 0 && y < 2) continue;             // Tür
+                    if (z == 3 && (x == -2 || x == 2) && y == 1) continue; // Fenster
+                    if (x == 3 && z == 0 && y == 1) continue;            // Fenster Ostwand
+                    B(x, y, z);
+                }
+            }
+            _inhalt.AddChild(st.Instantiate());
+            if (!_a.ContainsKey("kamera"))
+            {
+                _a["kamera"] = new List<string> { "raum_tuer:-0.5,1.66,2.2:-0.5,1.2,-3", "raum_ecke:2.2,1.66,2.2:-3,1.0,-2", "raum_wand:-3,1.66,1.5:3,1.3,-2.5" };
+                _a["nur-eigene"] = new List<string> { "1" };
+            }
+        }
+
         _cam = new Camera3D { Fov = F("fov", 80f), Near = 0.05f, Far = 4000f, Current = true };
         AddChild(_cam);
     }
@@ -141,7 +168,7 @@ public partial class SpielVorschau : Node3D
         _env.GrassMat = mat;
         var rng = new Rng(0x6A55);
         var xf = new List<Transform3D>(); var cd = new List<Color>();
-        float r = F("gras_frei", 0f);   // Radius um den Ursprung ohne Gras (z. B. für Bodenobjekte)
+        float r = F("gras_frei", _a.ContainsKey("raum") ? 8f : 0f);   // Radius um den Ursprung ohne Gras (z. B. für Bodenobjekte)
         for (float z = -42; z < 42; z += 0.42f)
             for (float x = -42; x < 42; x += 0.42f)
             {
@@ -211,7 +238,7 @@ public partial class SpielVorschau : Node3D
     public override void _Process(double delta)
     {
         var camPos = _cam.GlobalPosition;
-        _env.Tick(0.5f, _clock, camPos, false);   // feste Zeit, Wetter sofort eingeschwungen
+        _env.Tick(0.5f, _clock, camPos, _a.ContainsKey("drinnen") || _a.ContainsKey("raum"));   // feste Zeit, Wetter sofort eingeschwungen
         if (--_wait > 0) return;
         if (_shot >= 0)
         {

@@ -21,6 +21,7 @@ uniform bool spiegeln_v = false;
 uniform float raster_schritt_v = 0.0;      // > 0: je Block um ganze Schritte (z. B. 0,25 = ein Brett) verschieben
 uniform int versatz_achse = 0;
 uniform float stoss_fuge = 0.0;           // > 0: Stoßfuge (dunkle Linie) an Kachelkanten entlang u, wo der Inhalt wechselt (Bretter), Breite in Kacheln
+uniform float spalten_je_kachel = 0.0;     // > 0: senkrechte Bretter, je Brettspalte eigener Versatz längs und anderes Brett (Fugen bleiben auf dem Raster)
 uniform float platten_je_kachel = 0.0;     // > 0: je Platte eigener Ton (Fertigteile), Platten je Kachel
 uniform float platten_ton = 0.0;             // muster 1: 1 = jede Kachelreihe zufällig entlang u verschieben (waagerechte Rippen), 2 = jede Spalte entlang v (senkrechte Rippen)
 // Eigene Oberseite (z. B. Mauerkrone auf Ziegeln): Deckflächen nutzen einen zweiten Scan
@@ -77,6 +78,13 @@ void probe(vec2 uv, out vec3 alb, out vec3 orm, out vec3 tn) {
 		// Versatz je Block in ganzen Brettbreiten (Bretter im 1-m-Raster): Fugen bleiben auf den Kanten, Inhalt wechselt
 		// Bretter: je Brettreihe (über die ganze Wand, nicht je Block) ein anderes Brett aus dem Scan und ein eigener Versatz
 		// entlang der Reihe. Fugen laufen über Blockkanten durch, das 1-m-Muster stapelt sich nicht mehr zum Raster (QS Z.397).
+		if (spalten_je_kachel > 0.0) {
+			float sc = floor(uv.x * spalten_je_kachel);
+			vec2 hs = hash2(vec2(sc, 59.0));
+			uv.y += hs.y * 7.0;
+			uv.x += floor(hs.x * spalten_je_kachel) / spalten_je_kachel;
+			cell = floor(uv);
+		}
 		if (raster_schritt_v > 0.0) {
 			float rr = floor(uv.y / raster_schritt_v);
 			vec2 hr = hash2(vec2(rr, 53.0));
@@ -173,8 +181,10 @@ void fragment() {
 		float yg = fract(wpos.y / 3.0);                                          // 0 Geschossfuß, 1 Geschosskante
 		lauf *= smoothstep(1.0 - laenge, 1.0, yg) * (1.0 - smoothstep(0.985, 1.0, yg) * 0.5);
 		float streak = mix(lauf, 0.06, smoothstep(0.08, 0.25, fwidth(a * 7.0)));
+		// Vorerst AUS (Faktor 0): Der Shader weiß nicht, ob eine Wand außen liegt; innen lasen sich die Läufer als Vorhang
+		// (Lords PC-Fund 0.40). Wieder an, sobald Außenflächen markiert sind (z. B. UV2.y < 0 an Außenseiten).
 		float foot = 1.0 - smoothstep(0.0, 0.6, fract(wpos.y / 3.0) * 3.0); // Sockel je Geschoss (3 m)
-		col *= 1.0 - schmutz * (0.45 * streak + 0.25 * foot * vnoise(vec2(along * 1.7, 3.0)));
+		col *= 1.0 - schmutz * (0.0 * streak + 0.25 * foot * vnoise(vec2(along * 1.7, 3.0)));
 	}
 	col *= COLOR.rgb;
 	float rough = orm.g;

@@ -6,7 +6,7 @@
 
 uniform vec3 schaden_innen : source_color = vec3(0.42, 0.40, 0.37); // freigelegtes Innenmaterial (Ziegel unter Putz, Beton, Splitterholz, Rost)
 uniform float schaden_riss_dichte = 2.2;                             // Zellen je Meter
-uniform float schaden_brett = 0.0;                                   // Brettbreite in m quer zur Faser (Holz 0,25): Risse enden an der Fuge
+uniform float schaden_brett = 0.0;                                   // Brettbreite in m quer zur Faser: > 0 waagerechte Bretter, < 0 senkrechte Bretter (Holz −1/6): Risse enden an der Fuge
 uniform vec2 schaden_faser = vec2(1.0, 1.0);
 uniform vec2 schaden_stein = vec2(0.0);                              // Ziegel: Steinmaß (Länge, Reihenhöhe) in m; Ausbrüche ganzer Steine statt Flecken
 uniform float schaden_metall = 0.0;                                  // Metallanteil des freigelegten Innenmaterials (Blech/Stahl: blankes Metall)
@@ -58,9 +58,9 @@ float schaden_anwenden_m(float stufe, vec2 fp, inout vec3 col, inout float rough
 	float b1 = (0.002 + 0.009 * stufe) * verlauf1, b2 = (0.0015 + 0.004 * stufe) * verlauf2;
 	float riss = max((1.0 - smoothstep(b1 * 0.35, b1 + 1e-4, k1)) * maske1 * step(0.0005, b1),
 	                 (1.0 - smoothstep(b2 * 0.35, b2 + 1e-4, k2)) * maske2 * step(0.0005, b2) * 0.8);
-	if (schaden_brett > 0.0) {
+	if (schaden_brett != 0.0) {
 		// Holz: Risse liegen im Brett und laufen zur Fuge hin aus, keine Risse quer über Fugen
-		float yb = fract(fp.y / schaden_brett);
+		float yb = schaden_brett > 0.0 ? fract(fp.y / schaden_brett) : fract(fp.x / -schaden_brett);
 		riss *= smoothstep(0.06, 0.2, yb) * smoothstep(0.06, 0.2, 1.0 - yb);
 	}
 	// Abplatzer: im gestreckten Raum (Holz: lange Splitter längs der Faser), ausgefranste Ränder durch feines,
