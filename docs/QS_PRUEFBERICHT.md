@@ -158,3 +158,14 @@ Lord hat das Ziel auf 143 echte FPS bei 1440p angehoben (Bildbudget ≈ 6,99 ms,
 |---|---|---|---|---|
 | QS-A19 | P1 | 10e Welt und Netzwerk, Z. 683 („Eingabe und Kamera unabhängig vom festen Simulationstakt aktualisieren“); 13 Windows, Z. 1103 | Physik läuft mit 120 Takten/s (`project.godot`), die Spielfigur samt Kamera bewegt sich nur in `_PhysicsProcess` (`Player.cs:119`), ohne Interpolation. Bei 143 Bildern/s zeigen manche Bilder keine Bewegung, das Bild ruckelt trotz hoher FPS | Physik-Interpolation einschalten (`physics/common/physics_interpolation`) oder die Kamera im Bildtakt nachführen; alternativ Takt ≥ 144. Probe nach 11a Z. 789: gleiche Bewegung bei 60, 120 und 143 FPS vergleichen |
 | QS-A20 | P1 | 10d, Z. 25 | Code und Tests rechnen noch mit 8,33 ms: `Main.cs:1896` („Ziel 8,33 ms“), `FrameStats.cs:11/30`, `TestRunner.cs:340` (Simulationsanteil). Laut Bau-Thread offen | Budget zentral als 6,99 ms führen, Anzeige, Messlauf, Pflichttest und Test-Grenzen anpassen |
+
+## Beta-Test M2-0.33.0-cp (Hinweise, Zuordnung zu v18)
+
+Vom Beta-Thread an den Bau-Thread gemeldet, hier dem Dokument zugeordnet (Protokolle: `lordsurvival/betatest/M2-0.33.0-cp/`):
+
+| Nr | Prio | Kapitel / Zeile (v18) | Befund |
+|---|---|---|---|
+| QS-A21 | P1 | 04b, Z. 305 („Geschlossene Decken und Wände verhindern sichtbares Durchleuchten“); 04c Bunkermotiv, Z. 339 | Löcher in 92 von 94 Bunkern mit Blick ins Freie, schon seit 0.32.0. Die Tests über 5 Seeds (QS-01) haben das nicht erkannt: Bunker-Test um eine Dichtheitsprüfung (Strahlen aus jedem Raum) erweitern |
+| QS-A22 | P1 | 02a Bewegungen/Steuerung, Z. 229 | Leiter: oben kommt man nicht hinunter, unten führt W wieder hinauf statt von der Leiter. Rauchtest nutzt offenbar eine andere Eingabe als der Spieler: Leiter-Probe mit normaler Eingabe in den Rauchtest |
+| QS-A23 | P2 | 12, Z. 1059 („deutsche Texte skalierbar“) | Hilfezeile unten rechts ragt über den Bildrand |
+| Hinweis | P1 | 04a Figuren | T-Pose der Zombies auf Lords PC, in der Cloud nicht nachstellbar. Da der PC laut v18 der Messung dient, muss das vor der Messung geklärt sein (Import der Animationstexturen am PC prüfen, z. B. Format/Kompression der VAT) |
