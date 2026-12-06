@@ -49,35 +49,57 @@ vec4 gore_vertex(float packed, inout vec3 vtx, vec4 col) {
 	return res;
 }
 
-// Wundfläche einer Stumpfkappe: rohes Muskelfleisch mit Fett- und Sehnenadern, Knochenkern, dunkles geronnenes Blut, nass glänzend.
-void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, float rimv) {
+// Wundfläche einer Stumpfkappe (QS P1): Schichten von außen nach innen – ausgefranster Hautrand, gelbliches Fett,
+// dunkles Muskelfleisch mit Fasern, mittig heller Knochen mit dunklem Mark; Rand radial abgedunkelt.
+// Alle Kappen des AAB-Modells liegen in UV auf derselben Scheibe (Mitte 0,421/0,098, Radius ≈ 0,09).
+const vec2 GORE_CAP_C = vec2(0.421, 0.098);
+const float GORE_CAP_R = 0.088;
+void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, vec2 uv) {
+	vec2 d = (uv - GORE_CAP_C) / GORE_CAP_R;
+	float ang = atan(d.y, d.x);
+	float fray = g_noise(vec3(ang * 3.0, gp.y * 9.0, 1.7)) * 0.14 + g_noise(gp * 60.0) * 0.06;   // ausgefranst
+	float r = length(d) + fray - 0.08;
 	float n = g_fbm(gp * 38.0);
-	float fib = g_noise(vec3(gp.x * 90.0, gp.y * 12.0, gp.z * 90.0));      // Muskelfasern
-	float fat = smoothstep(0.62, 0.75, g_fbm(gp * 17.0 + 3.1));             // gelbliche Fettinseln
-	float clot = smoothstep(0.55, 0.7, g_fbm(gp * 9.0 + 7.7));              // geronnene Stellen
-	float bone = smoothstep(0.80, 0.86, g_fbm(gp * 6.0 + 11.0));            // Knochenquerschnitt (selten, hell)
-	vec3 meat = mix(vec3(0.028, 0.006, 0.005), vec3(0.065, 0.014, 0.011), n * 0.7 + fib * 0.3);   // dunkel, wenig gesättigt (QS 09)
-	meat = mix(meat, vec3(0.30, 0.20, 0.10), fat * 0.6);
-	meat = mix(meat, vec3(0.035, 0.002, 0.002), clot);
-	meat = mix(meat, vec3(0.42, 0.36, 0.28), bone);
-	albedo = meat * mix(1.0, 0.35, rimv);   // fleckig dunkler (geronnenes Blut); Kappen haben keine Randinfo
-	rough = mix(0.55, 0.75, clot * 0.6 + bone * 0.4);   // nass, aber Kappe ist grob vernetzt: kein Spiegelfächer
-	spec = 0.22;
+	float fib = g_noise(vec3(gp.x * 90.0, gp.y * 12.0, gp.z * 90.0));
+	vec3 muscle = mix(vec3(0.032, 0.004, 0.003), vec3(0.075, 0.010, 0.008), n * 0.6 + fib * 0.4);
+	vec3 fat = mix(vec3(0.15, 0.09, 0.035), vec3(0.22, 0.14, 0.06), n);
+	vec3 skin = albedo * 0.55;                 // Haut der Figur, angeschmutzt
+	vec3 bone = mix(vec3(0.15, 0.12, 0.08), vec3(0.22, 0.18, 0.12), n);   // blutverschmiert, nicht weiß
+	vec3 marrow = vec3(0.06, 0.012, 0.008);
+	vec3 c = muscle;
+	c = mix(c, fat, smoothstep(0.70, 0.76, r) * (1.0 - smoothstep(0.84, 0.88, r)));
+	c = mix(c, skin, smoothstep(0.86, 0.92, r));
+	float br = 0.22 + g_noise(gp * 25.0) * 0.04;   // Knochen leicht unrund
+	c = mix(c, bone, 1.0 - smoothstep(br - 0.03, br, r));
+	c = mix(c, marrow, 1.0 - smoothstep(0.08, 0.11, r));
+	// geronnene Flecken auf dem Fleisch und radial dunkler zum Rand (Blut sammelt sich, Schatten der Wundränder)
+	float clot = smoothstep(0.58, 0.72, g_fbm(gp * 11.0 + 7.7)) * step(br, r) * (1.0 - step(0.86, r));
+	c = mix(c, vec3(0.022, 0.002, 0.002), clot * 0.8);
+	c *= mix(1.0, 0.55, smoothstep(0.45, 0.86, r) * (1.0 - smoothstep(0.86, 0.95, r)));
+	albedo = c;
+	float isBone = 1.0 - smoothstep(br - 0.03, br, r);
+	rough = mix(mix(0.5, 0.7, clot), 0.55, isBone);
+	spec = mix(0.28, 0.4, isBone);
 }
 
-void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, float gb, float cap) {
-	if (cap > 0.5) { gore_wound(albedo, rough, spec, gp, smoothstep(0.35, 0.7, g_fbm(gp * 14.0 + 5.0)) * 0.7); return; }
+void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, float gb, float cap, vec2 uv) {
+	if (cap > 0.5) { gore_wound(albedo, rough, spec, gp, uv); return; }
 	if (gb <= 0.005) return;
-	// Blut läuft von oben nach unten: Brust und Arme zuerst, Beine später; Rauschen für Flecken und Läufe
-	// Höhe: Brust/Schultern am meisten, Kopf nur am Haaransatz und in Strähnen (QS 07)
-	float h = smoothstep(0.2, 1.25, gp.y);
-	float n = g_fbm(gp * vec3(7.0, 3.0, 7.0)) * 0.75 + g_fbm(gp * 22.0) * 0.25;
+	// QS P2: Blut sitzt örtlich um Wunden (Hals/Brust vorn, wohin Schläge meist gehen) und läuft nach unten;
+	// die Kleidung bleibt sonst in ihrer Farbe. Mehr Blut = größerer Bereich und längere Läufe, nie flächig.
+	vec3 wc = vec3(0.0, 1.36, 0.10);
+	float dxz = length((gp.xz - wc.xz) * vec2(1.0, 1.6));
+	float below = max(0.0, wc.y - gp.y), above = max(0.0, gp.y - wc.y);
+	float reach = 0.25 + gb * 0.9;                                    // wie weit es herabläuft (m)
 	float run = g_noise(vec3(gp.x * 30.0, gp.y * 2.0, gp.z * 30.0));   // senkrechte Läufe
-	float head = smoothstep(1.3, 1.45, gp.y);   // Figuren 1,53–1,85 m: ab Kinn/Haaransatz
-	float strand = g_noise(vec3(gp.x * 55.0, gp.y * 4.0, gp.z * 55.0));   // Strähnen, senkrecht
-	float cover = mix(n + h * 0.35 + run * 0.12, n * 0.55 + strand * 0.55 + (1.0 - smoothstep(1.4, 1.6, gp.y)) * 0.2, head);
+	float wide = exp(-dxz * dxz / (0.02 + gb * 0.05)) * exp(-above * above / 0.006) * exp(-below / reach);
+	float runs = smoothstep(0.55, 0.8, run) * exp(-dxz * dxz / 0.09) * exp(-below / (reach * 1.6)) * step(gp.y, wc.y + 0.02);
+	float n = g_fbm(gp * vec3(7.0, 3.0, 7.0)) * 0.75 + g_fbm(gp * 22.0) * 0.25;
+	float head = smoothstep(1.3, 1.45, gp.y);
+	float strand = g_noise(vec3(gp.x * 55.0, gp.y * 4.0, gp.z * 55.0));
+	float cover = mix(n * 0.45 + wide * 0.75 + runs * 0.55, n * 0.45 + strand * 0.5 + wide * 0.4, head) + gb * 0.15;
 	// QS A32: abgestuft statt flächig – erst eingezogene Flecken im Stoff, nur bei viel Blut geschlossene nasse Stellen
-	float thr = 1.34 - gb * 0.62;
+	float thr = 0.95 - gb * 0.12;
 	float stain = smoothstep(thr - 0.22, thr, cover);           // ins Gewebe gezogen, nur abgedunkelt
 	float b = smoothstep(thr, thr + 0.1, cover);                // deckendes Blut
 	float wet = smoothstep(thr + 0.16, thr + 0.3, cover) * smoothstep(0.35, 0.8, gb);   // frisch nur bei viel Blut
@@ -89,4 +111,4 @@ void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 
 }
 
 #define GORE_VERTEX { vec4 _gv = gore_vertex(INSTANCE_CUSTOM.a, VERTEX, COLOR); g_obj = _gv.xyz; g_blood = _gv.w; g_cap = gore_is_cap(COLOR); }
-#define GORE_FRAGMENT gore_fragment(ALBEDO, ROUGHNESS, SPECULAR, g_obj, g_blood, g_cap);
+#define GORE_FRAGMENT gore_fragment(ALBEDO, ROUGHNESS, SPECULAR, g_obj, g_blood, g_cap, UV);

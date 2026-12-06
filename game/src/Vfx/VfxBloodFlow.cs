@@ -55,13 +55,52 @@ public partial class VfxSystem
     }
 
     /// <summary>Saugender Untergrund: Blut wirkt dunkler und matt (ohne Glanzkarte); glatter Untergrund glänzt nass.</summary>
-    private static void ApplySurfaceLook(Decal d, Surface s)
+    private void ApplySurfaceLook(Decal d, Surface s)
     {
+        if (_dryIndex != null && _dryIndex.TryGetValue(d, out int di)) { _dryBorn[di] = _now; _dryDone[di] = false; _dryBase[di] = Colors.White; }
         float a = Absorb(s);
         // glatte Flächen: Glanzlicht macht dunkles Rot sonst rosa → Grundton etwas tiefer
         float g = a < 0.3f ? 0.8f : 1f;
         d.Modulate = new Color(g * (1f - a * 0.35f), g * 0.92f * (1f - a * 0.4f), g * 0.92f * (1f - a * 0.4f), 1f);
         if (a > 0.5f) d.TextureOrm = null;
+        if (_dryIndex != null && _dryIndex.TryGetValue(d, out int dj)) _dryBase[dj] = d.Modulate;
+    }
+
+    // ------------------------------------------------------------ Antrocknen (QS P2)
+    // Blut wird mit der Zeit dunkler, bräunlicher und matt; dünne Ränder trocknen über die Glanzkarte zuerst.
+    private const float DryTau = 75f;   // s bis ~63 % angetrocknet
+    private System.Collections.Generic.Dictionary<Decal, int> _dryIndex;
+    private Decal[] _dryAll;
+    private double[] _dryBorn;
+    private Color[] _dryBase;
+    private bool[] _dryDone;
+    private int _dryNext;
+
+    private void BuildDrying()
+    {
+        int n = _decals.Length + _pools.Length;
+        _dryAll = new Decal[n]; _dryBorn = new double[n]; _dryBase = new Color[n]; _dryDone = new bool[n];
+        _dryIndex = new System.Collections.Generic.Dictionary<Decal, int>(n);
+        for (int i = 0; i < _decals.Length; i++) { _dryAll[i] = _decals[i]; _dryIndex[_decals[i]] = i; }
+        for (int i = 0; i < _pools.Length; i++) { _dryAll[_decals.Length + i] = _pools[i]; _dryIndex[_pools[i]] = _decals.Length + i; }
+        for (int i = 0; i < n; i++) _dryBase[i] = Colors.White;
+    }
+
+    /// <summary>Je Bild nur ein Teil der Decals (Ring), damit die CPU-Last fest bleibt.</summary>
+    private void DryStep(int count)
+    {
+        if (_dryAll == null) return;
+        for (int k = 0; k < count; k++)
+        {
+            int i = _dryNext; _dryNext = (_dryNext + 1) % _dryAll.Length;
+            var d = _dryAll[i];
+            if (!d.Visible || _dryDone[i]) continue;
+            float dry = 1f - MathF.Exp(-(float)(_now - _dryBorn[i]) / DryTau);
+            var b = _dryBase[i];
+            d.Modulate = new Color(b.R * (1f - 0.4f * dry), b.G * (1f - 0.3f * dry), b.B * (1f - 0.4f * dry), b.A);   // dunkler, leicht ins Braune
+            if (dry > 0.45f && d.TextureOrm != null && VfxTextures.DryOrm.TryGetValue(d.TextureOrm, out var dt)) d.TextureOrm = dt;
+            if (dry > 0.98f) _dryDone[i] = true;
+        }
     }
 
     public long RivuletsStarted, RivuletSteps;
@@ -92,7 +131,7 @@ public partial class VfxSystem
             float ang = k * MathF.PI * 0.5f + (float)_rng.Next() * 0.6f;
             var dir = new Vector3(MathF.Cos(ang), 0, MathF.Sin(ang));
             var probe = p + dir * r + n * 0.1f;
-            var q = PhysicsRayQueryParameters3D.Create(probe, probe - n * 0.25f);
+            var q = PhysicsRayQueryParameters3D.Create(probe, probe - n * 0.25f); q.CollisionMask = RayMask;
             RaysCast++;
             if (space.IntersectRay(q).Count > 0) continue;
             // Kante: Blut erreicht sie nach einigen Sekunden und tropft dort ab
@@ -118,7 +157,7 @@ public partial class VfxSystem
             {
                 // Abtropfen an der Kante: Tropfen fallen, unten wächst eine neue Lache, solange Blut nachkommt
                 budget--; RaysCast++;
-                var q = PhysicsRayQueryParameters3D.Create(r.Pos + Vector3.Down * 0.02f, r.Pos + Vector3.Down * 6f);
+                var q = PhysicsRayQueryParameters3D.Create(r.Pos + Vector3.Down * 0.02f, r.Pos + Vector3.Down * 6f); q.CollisionMask = RayMask;
                 var hit = space.IntersectRay(q);
                 FireDrip(r.Pos, r.Volume);
                 if (hit.Count > 0)
@@ -151,7 +190,7 @@ public partial class VfxSystem
             float speed = 0.05f + 0.22f * slope * Slide(r.Surf) * MathF.Min(1f, r.Volume * 2.5f);   // m/s, dickflüssig
             var next = r.Pos + dir * speed * tick;
             budget--; RaysCast++;
-            var probe = PhysicsRayQueryParameters3D.Create(next + r.Normal * 0.05f, next - r.Normal * 0.12f);
+            var probe = PhysicsRayQueryParameters3D.Create(next + r.Normal * 0.05f, next - r.Normal * 0.12f); probe.CollisionMask = RayMask;
             var h = space.IntersectRay(probe);
             if (h.Count == 0)
             {

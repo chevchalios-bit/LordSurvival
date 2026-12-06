@@ -83,6 +83,8 @@ public partial class VfxSystem : Node3D
             _pools[i].TextureNormal = main ? VfxTextures.BloodPoolNormal : VfxTextures.BloodTongueNormal;
             _pools[i].TextureOrm = main ? VfxTextures.BloodPoolOrm : VfxTextures.BloodTongueOrm;
         }
+        BuildParts();
+        BuildDrying();
         if (Cfg.ParticleCollision)
         {
             // eine Höhenfeld-Kollision, die der Kamera folgt: Splitter und Tropfen bleiben auf dem Boden liegen
@@ -167,6 +169,7 @@ public partial class VfxSystem : Node3D
                 else if (k == 1) QueueRay(at, (dir * 0.5f + Vector3.Down * 0.8f + jitter).Normalized(), 0.3f + strength * 0.45f, 0);
                 else QueueRay(at, (dir * 0.35f + Vector3.Down + jitter * 1.4f).Normalized(), 0.1f + (float)_rng.Next() * 0.18f, 0);
             }
+            TrySever(zi, zone, w, damage, height, at, dir, strength);   // V3: Glied ab oder Rumpf aufgerissen
         }
         return zone;
     }
@@ -223,12 +226,14 @@ public partial class VfxSystem : Node3D
         if (space == null) return;
         int budget = Cfg.RaysPerStep;
         FlowStep(space, (float)delta, ref budget);
+        PartStep((float)delta);
         while (_jobCount > 0 && budget-- > 0)
         {
             var j = _jobs[_jobHead]; _jobHead = (_jobHead + 1) % _jobs.Length; _jobCount--;
             float len = j.Kind == 1 ? 3f : 3.2f;
             var q = PhysicsRayQueryParameters3D.Create(j.From, j.From + j.Dir * len);
             q.CollideWithAreas = false;
+            q.CollisionMask = RayMask;
             var r = space.IntersectRay(q);
             RaysCast++;
             if (r.Count == 0) continue;
@@ -339,6 +344,7 @@ public partial class VfxSystem : Node3D
             }
             d.Visible = true;
         }
+        DryStep(48);
         // Spritzer nach Ablauf ausblenden
         if (Cfg.DecalLife > 0)
             for (int i = 0; i < _decals.Length; i++)

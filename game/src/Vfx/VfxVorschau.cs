@@ -77,6 +77,8 @@ public partial class VfxVorschau : Node3D
             () => { BloodRow(); Look(new Vector3(0.75f, 1.3f, 5.2f), new Vector3(0.75f, 0.95f, 2.6f)); _wait = 4; Shot("07_blut_am_koerper"); },
             () => { if (!GoreRow()) { _step++; return; } Look(new Vector3(0.3f, 1.4f, -3.6f), new Vector3(0.0f, 1.0f, -6.2f)); _wait = 4; Shot("08_gore_bereiche"); },
             () => { Look(new Vector3(0.75f, 1.55f, -4.9f), new Vector3(0.0f, 1.35f, -6.2f)); _wait = 4; Shot("09_gore_stumpf_nah"); },
+            () => { Look(new Vector3(-2.4f, 1.9f, 6.4f), new Vector3(-5.0f, 0.3f, 2.8f)); GoreFlug(); _wait = 12; Shot("11a_gore_teile_flug"); },
+            () => { _wait = 60 * 5; Shot("11b_gore_teile_liegen"); GD.Print($"Teile {_vfx.PartsSpawned} aktiv {_vfx.ActiveParts} Lachen {_vfx.PartPools}"); },
             () => GetTree().Quit(),
         };
     }
@@ -199,6 +201,17 @@ public partial class VfxVorschau : Node3D
             }
         }
         return true;
+    }
+
+    /// <summary>V3: Kopf, Arm und Bein fliegen nach Treffern von rechts davon, dazu Brocken aus dem Bauch.</summary>
+    private void GoreFlug()
+    {
+        var feet = new Vector3(-3.4f, 0, 3.4f);
+        var dir = new Vector3(-1, 0.1f, -0.3f).Normalized();
+        _vfx.SpawnPart(VfxGore.Head, feet, 0.4f, 1f, dir, 0.9f);
+        _vfx.SpawnPart(VfxGore.UpperArmR, feet, 0.4f, 1f, dir, 0.7f);
+        _vfx.SpawnPart(VfxGore.ShinL, feet + new Vector3(0.6f, 0, 0), 0.4f, 1f, dir, 0.6f);
+        _vfx.SpawnGibs(feet + new Vector3(0, 1.0f, 0), dir, 6, 0.8f);
     }
 
     private static AnimationPlayer FindPlayer(Node n)
