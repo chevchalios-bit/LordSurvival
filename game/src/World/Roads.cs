@@ -15,6 +15,60 @@ namespace LordSurvival.World;
 public sealed partial class WorldGen
 {
     public readonly List<Bridge> Bridges = new();
+
+    /// <summary>Brückenplatte an der Stelle (Lord 6.12.: Zombies müssen über Brücken laufen), sonst null. Folgt der Fahrbahnachse (auch in Kurven).</summary>
+    public Bridge DeckAt(float x, float z, float margin = 0f)
+    {
+        var q = new Vector2(x, z);
+        foreach (var br in Bridges)
+        {
+            float reach = br.Length / 2 + margin + br.Width;
+            if (q.DistanceSquaredTo(br.Center) > reach * reach) continue;
+            br.DeckPts ??= DeckPolyline(br);
+            float hw = br.Width / 2;
+            for (int k = 0; k + 1 < br.DeckPts.Length; k++)
+            {
+                var a = br.DeckPts[k]; var b = br.DeckPts[k + 1];
+                var ab = b - a; float len2 = ab.LengthSquared();
+                float t = len2 < 1e-6f ? 0 : Math.Clamp((q - a).Dot(ab) / len2, 0f, 1f);
+                bool endSeg = k == 0 || k + 2 == br.DeckPts.Length;
+                if (q.DistanceTo(a + ab * t) <= hw + margin && (!endSeg || margin > 0 || (t > 0f && t < 1f) || len2 < 1e-6f)) return br;
+            }
+        }
+        return null;
+    }
+
+    private static Vector2[] DeckPolyline(Bridge br)
+    {
+        var pts = new List<Vector2>();
+        int n = Math.Max(2, (int)MathF.Ceiling(br.Length / 4f) + 1);
+        for (int k = 0; k < n; k++) pts.Add(PointAlong(br.Road, br.S0 + (br.S1 - br.S0) * k / (n - 1)));
+        return pts.ToArray();
+    }
+
+    /// <summary>Auffahrt einer Brücke: Punkt auf der Autobahn hinter dem näheren Plattenende (auf dem Damm).</summary>
+    public static Vector2 BridgeEnd(Bridge br, Vector2 from, float beyond = 4f)
+    {
+        var e0 = PointAlong(br.Road, br.S0 - beyond);
+        var e1 = PointAlong(br.Road, br.S1 + beyond);
+        return from.DistanceSquaredTo(e0) < from.DistanceSquaredTo(e1) ? e0 : e1;
+    }
+
+    /// <summary>Nahe einem Plattenende (Auffahrt vom Damm), nicht seitlich an der Platte.</summary>
+    public static bool NearBridgeEnd(Bridge br, Vector2 q)
+    {
+        br.DeckPts ??= DeckPolyline(br);
+        float r = br.Width / 2 + 3f;
+        return q.DistanceTo(br.DeckPts[0]) < r || q.DistanceTo(br.DeckPts[^1]) < r;
+    }
+
+    /// <summary>Richtung der Fahrbahn am Ende (für das seitliche Verlassen des Damms).</summary>
+    public static Vector2 BridgeEndDir(Bridge br, Vector2 end)
+    {
+        var a = PointAlong(br.Road, br.S0); var b = PointAlong(br.Road, br.S1);
+        return end.DistanceSquaredTo(a) < end.DistanceSquaredTo(b) ? (PointAlong(br.Road, br.S0 + 2f) - a).Normalized() : (b - PointAlong(br.Road, br.S1 - 2f)).Normalized();
+    }
+
     private const float RG = 16f;              // Rastergröße der Wegsuche
     private int _rm;                           // Knoten je Achse
     private float[] _rcBase;                   // Grundkosten je Knoten (Querneigung, Rand)
@@ -46,6 +100,19 @@ public sealed partial class WorldGen
         // 1) Autobahn quer durch das Tal, an Stadt und Orten vorbei
         Road autobahn = null;
         if (Cfg.Size >= 2500) autobahn = BuildAutobahn(r, city);
+        if (Land != null && autobahn != null)
+        {
+            // ls-gen-2.5: Im engeren Gelände kann die Trasse eine Einzellage treffen; die entfällt (Weiler, Hof, Hütte, Waldhaus)
+            int gone = Settlements.RemoveAll(st => st.Type is SettlementType.Hamlet or SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse
+                                                   && autobahn.Points.Any(q => q.DistanceTo(st.Pos) < st.Radius + 20f));
+            if (gone > 0)
+            {
+                for (int k = 0; k < Settlements.Count; k++) Settlements[k].Id = k;
+                PrepareRouter();
+                MarkRoad(autobahn, 2);
+                Log.AppendLine($"Autobahn: {gone} Einzellagen auf der Trasse entfallen");
+            }
+        }
 
         // 2) Bundesstraßen: Spannbaum über Stadt und Kleinstädte
         var hubs = new List<Settlement>();
@@ -282,6 +349,7 @@ public sealed partial class WorldGen
             if (MathF.Abs(t.Cross(adir)) < 0.7f) return;
         }
         FinishProfile(road2);
+        if (Land != null && TooSteep(road2)) return;   // ls-gen-2.5: Umgehung am Steilhang entfällt
         Roads.Add(road2);
         MarkRoad(road2, 1);
     }
@@ -323,6 +391,7 @@ public sealed partial class WorldGen
                 float c = 1f + sl * sl * 6f;
                 float out_ = MathF.Max(MathF.Abs(x), MathF.Abs(z)) - edge;
                 if (out_ > 0) c += out_ * 0.6f;
+                if (Land != null) c += LandWaterCost(x, z);   // Seen umgehen, Flüsse auf kurzem Weg queren (ls-gen-2.5)
                 _rcBase[k] = c;
             }
         for (int si = 0; si < Settlements.Count; si++)
@@ -381,6 +450,7 @@ public sealed partial class WorldGen
         int gx = goal % _rm, gz = goal / _rm;
         float hW = cls == RoadClass.Autobahn ? 1f : 0.75f;
         float gradeW = cls switch { RoadClass.Autobahn => 900f, RoadClass.Bundesstrasse or RoadClass.Rampe or RoadClass.Umgehung => 380f, RoadClass.Landstrasse => 220f, RoadClass.Kreisstrasse => 150f, _ => 60f };
+        if (Land != null) gradeW *= 2.2f;   // ls-gen-2.5: im höheren Relief Täler und flache Pässe bevorzugen
         float townPen = cls == RoadClass.Autobahn ? 60f : cls is RoadClass.Feldweg or RoadClass.Pfad ? 3f : 7f;
         float straight = cls switch { RoadClass.Autobahn => 6f, RoadClass.Bundesstrasse => 1.2f, _ => 0f };
         var lineD = to - from; float lineL2 = MathF.Max(lineD.LengthSquared(), 1f);
@@ -415,7 +485,7 @@ public sealed partial class WorldGen
                     float lat = np.DistanceTo(from + lineD * t);
                     c += len * straight * (lat / 300f) * (lat / 300f);
                 }
-                if (cls == RoadClass.Autobahn && _rcNear[nb] < 70f) c += (_rcNear[nb] < 30f ? 400f : 60f) * len;   // Abstand zu allen Orten
+                if (cls == RoadClass.Autobahn && _rcNear[nb] < 70f) c += (_rcNear[nb] < 30f ? (Land != null ? 4000f : 400f) : 60f) * len;   // Abstand zu allen Orten
                 byte rd = _rcRoad[nb];
                 if (rd == 2 && cls != RoadClass.Autobahn) c *= 8f;                       // Autobahn nur kreuzen, nie mitbenutzen
                 else if (rd == 3 && cls != RoadClass.Autobahn) c *= 5f;                  // Umfeld: auf kurzem Weg (rechtwinklig) queren
@@ -607,13 +677,16 @@ public sealed partial class WorldGen
             }
             h[k] = k == 0 || k == n - 1 ? raw[k] : sum / c;
         }
+        // Über Wasser liegt die Fahrbahn auf einem Damm mit Durchlass (ls-gen-2.5; Brücken folgen mit Weltplan W3)
+        float[] floor = Land != null ? WaterFloor(road) : null;
         // Einmündungen: Ende auf einer vorhandenen Straße übernimmt deren Höhe (keine Stufe an Kreuzungen)
         bool fix0 = false, fix1 = false;
         if (RoadHeightAt(road.Points[0], out float e0)) { h[0] = e0; fix0 = true; }
         if (RoadHeightAt(road.Points[^1], out float e1)) { h[n - 1] = e1; fix1 = true; }
         // Steigungsgrenze vorwärts und rückwärts
         float g = MaxGrade(road.Class) * 0.97f;
-        for (int pass = 0; pass < 3; pass++)
+        // ab ls-gen-2.5 mehr Durchgänge: im steileren Gelände müssen beide festen Enden zusammenfinden
+        for (int pass = 0; pass < (Land != null ? 12 : 3); pass++)
         {
             for (int k = 1; k < n; k++)
             {
@@ -628,8 +701,28 @@ public sealed partial class WorldGen
                 h[k] = Math.Clamp(h[k], h[k + 1] - d, h[k + 1] + d);
             }
         }
+        if (floor != null)
+        {
+            // Damm: Wasserpunkte anheben, Rampen davor und danach mit der zulässigen Steigung (nur anheben).
+            // An festen Einmündungen begrenzt die Steigung den Damm.
+            float acc0 = 0, acc1 = 0;
+            for (int k = 0; k < n; k++) { if (k > 0) acc0 += road.Points[k - 1].DistanceTo(road.Points[k]); if (fix0) floor[k] = MathF.Min(floor[k], h[0] + acc0 * g); }
+            for (int k = n - 1; k >= 0; k--) { if (k < n - 1) acc1 += road.Points[k + 1].DistanceTo(road.Points[k]); if (fix1) floor[k] = MathF.Min(floor[k], h[n - 1] + acc1 * g); }
+            // Rampenfeld nur aus den Wasserpunkten: r[k] = max über j (floor[j] − Weg(j,k)·g)
+            var ramp = (float[])floor.Clone();
+            for (int k = 1; k < n; k++) ramp[k] = MathF.Max(ramp[k], ramp[k - 1] - road.Points[k - 1].DistanceTo(road.Points[k]) * g);
+            for (int k = n - 2; k >= 0; k--) ramp[k] = MathF.Max(ramp[k], ramp[k + 1] - road.Points[k + 1].DistanceTo(road.Points[k]) * g);
+            for (int k = 0; k < n; k++) if (!(k == 0 && fix0) && !(k == n - 1 && fix1)) h[k] = MathF.Max(h[k], ramp[k]);
+        }
         road.Heights.Clear();
         road.Heights.AddRange(h);
+    }
+
+    private static bool TooSteep(Road road)
+    {
+        for (int k = 1; k < road.Points.Count; k++)
+            if (MathF.Abs(road.Heights[k] - road.Heights[k - 1]) / MathF.Max(0.5f, road.Points[k].DistanceTo(road.Points[k - 1])) > MaxGrade(road.Class) + 0.01f) return true;
+        return false;
     }
 
     /// <summary>Fahrbahnhöhe einer vorhandenen Straße an einer Stelle (auf der Fahrbahn), sonst false.</summary>

@@ -8,17 +8,20 @@ namespace LordSurvival.Core;
 
 /// <summary>
 /// Bildzeit-Auswertung nach Kapitel 10d: Durchschnitt, langsamstes Einsekundenfenster, 1-%-Low,
-/// 99. und 99,9. Perzentil, längstes Einzelbild, Anteil über 8,33 ms.
+/// 99. und 99,9. Perzentil, längstes Einzelbild, Anteil über dem Bildbudget (BudgetMs).
 /// </summary>
 public sealed class FrameStats
 {
-    public const double BudgetMs = 1000.0 / 120.0;
+    /// <summary>Leistungsziel (Master v18 10d): 143 echte FPS, Bildbudget 6,99 ms. Einzige Stelle für das Ziel.</summary>
+    public const double TargetFps = 143.0;
+    public const double BudgetMs = 1000.0 / TargetFps;
+    public static string BudgetText => BudgetMs.ToString("0.00", System.Globalization.CultureInfo.GetCultureInfo("de-DE")) + " ms";
 
     public sealed class Summary
     {
         public int Frames;
         public double Seconds, AvgFps, AvgMs, OnePercentLowFps, P99Ms, P999Ms, MaxMs, SlowestSecondFps;
-        public int OverBudget, SecondsBelow120;
+        public int OverBudget, SecondsBelowTarget;
         public bool Reached => Frames > 0 && P99Ms <= BudgetMs && MaxMs <= BudgetMs;
 
         public string Verdict => Frames == 0 ? "ungetestet" : (P99Ms <= BudgetMs ? (MaxMs <= BudgetMs ? "erreicht (inkl. Maximum)" : "p99 erreicht, Ausreißer vorhanden") : "unterschritten");
@@ -27,8 +30,8 @@ public sealed class FrameStats
         {
             var c = CultureInfo.GetCultureInfo("de-DE");
             return string.Format(c,
-                "Bilder {0} in {1:0.0} s\nØ {2:0.0} FPS ({3:0.00} ms)\n1-%-Low {4:0.0} FPS\np99 {5:0.00} ms · p99,9 {6:0.00} ms\nMax {7:0.00} ms\nÜber 8,33 ms: {8} Bilder\nLangsamste Sekunde {9:0.0} FPS\nSekunden unter 120: {10}\nErgebnis: {11}",
-                Frames, Seconds, AvgFps, AvgMs, OnePercentLowFps, P99Ms, P999Ms, MaxMs, OverBudget, SlowestSecondFps, SecondsBelow120, Verdict);
+                "Bilder {0} in {1:0.0} s\nØ {2:0.0} FPS ({3:0.00} ms)\n1-%-Low {4:0.0} FPS\np99 {5:0.00} ms · p99,9 {6:0.00} ms\nMax {7:0.00} ms\nÜber {12}: {8} Bilder\nLangsamste Sekunde {9:0.0} FPS\nSekunden unter {13}: {10}\nErgebnis: {11}",
+                Frames, Seconds, AvgFps, AvgMs, OnePercentLowFps, P99Ms, P999Ms, MaxMs, OverBudget, SlowestSecondFps, SecondsBelowTarget, Verdict, BudgetText, TargetFps);
         }
     }
 
@@ -86,7 +89,7 @@ public sealed class FrameStats
             {
                 double fps = cnt * 1000.0 / acc;
                 slowest = Math.Min(slowest, fps);
-                if (fps < 120.0) s.SecondsBelow120++;
+                if (fps < TargetFps) s.SecondsBelowTarget++;
                 acc = 0; cnt = 0;
             }
         }

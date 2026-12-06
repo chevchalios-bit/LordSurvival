@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.34.0-cp";
+    public const string Version = "M2-0.40.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -102,6 +102,15 @@ public partial class Main : Node3D
     public override void _Ready()
     {
         RegisterInput();
+        // VFX-Einhängepunkt 8: Blut passt sich dem getroffenen Bauteil-Material an (docs/VFX.md)
+        LordSurvival.Vfx.VfxSystem.SurfaceResolver = r =>
+        {
+            if (r["collider"].AsGodotObject() is not Node c || !c.HasMeta("structure")) return null;
+            int sid = c.GetMeta("structure").AsInt32();
+            var st = _build != null && sid == _build.St.Id ? _build.St : sid >= 0 && sid < _structs.Count ? _structs[sid] : null;
+            int pid = st?.PieceFromHit(r) ?? -1;
+            return pid >= 0 ? LordSurvival.Vfx.VfxCatalog.FromMat(st.Pieces[pid].Mat) : null;
+        };
         var args = OS.GetCmdlineUserArgs();
         // Kapitel 10d: keine blockierenden Gen2-Sammlungen im laufenden Spiel; volle Bereinigung nur bei Ladepausen
         if (!args.Contains("--test")) System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
@@ -120,6 +129,7 @@ public partial class Main : Node3D
         _hud = new Hud();
         AddChild(_hud);
         _hud.Show(false);
+        InitUi();
         _hud.BtnNew.Pressed += () => StartWorld(_hud.SeedEdit.Text.Trim(), null, false);
         _hud.BtnStress.Pressed += () => StartWorld(_hud.SeedEdit.Text.Trim(), null, true);
         _hud.BtnContinue.Pressed += ContinueLast;
@@ -129,6 +139,7 @@ public partial class Main : Node3D
         _hud.BtnRespawn.Pressed += () => Respawn(false);
         _hud.BtnRespawnBed.Pressed += () => Respawn(true);
         RefreshMenu();
+        ShowMenu(true);
         GetTree().AutoAcceptQuit = false;
         if (args.Contains("--smoke")) RunSmoke();
         if (args.Contains("--bilder")) RunBilder();
@@ -194,7 +205,8 @@ public partial class Main : Node3D
     /// <summary>Ansichtsbilder für Lord (Kapitel 13a, Bericht): feste Blickpunkte rendern und als PNG ablegen, dann beenden.</summary>
     private async void RunBilder()
     {
-        StartWorld("LORD-16", null, true);
+        string welt = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--welt="))?.Substring(7) ?? "LORD-16";
+        StartWorld(welt, null, true);
         while (!_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         _hud.Visible = false;
         _sim.Clear();
@@ -209,6 +221,7 @@ public partial class Main : Node3D
         Action pin = null;   // hält Figuren für ein Bild an Ort und Haltung fest
         async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false, double hour = 11.5, WeatherKind? wxo = null, float wetAmt = -1f)
         {
+            if (System.Environment.GetEnvironmentVariable("LS_BILD") is { Length: > 0 } only && !name.Contains(only)) return;   // nur bestimmte Bilder
             _clock.GameMinutes = hour * 60; _clock.Paused = true;
             var wx = wxo ?? (wet ? WeatherKind.Regen : WeatherKind.Klar);
             _env.Weather = wx; _env.Target = wx; _env.Wetness = wetAmt >= 0 ? wetAmt : wet ? 1f : 0f; _env.NextChangeHours = 1e9;
@@ -225,6 +238,76 @@ public partial class Main : Node3D
             var img = GetViewport().GetTexture().GetImage();
             img.SavePng(Path.Combine(dir, name + ".png"));
             GD.Print("BILD: " + name);
+        }
+        // Großlandschaft (Weltplan W1): Seeufer, Flusstal, Gebirge, Luftbild; Seed über --welt=SEED
+        if (OS.GetCmdlineUserArgs().Contains("--nur-landschaft") && _w.Land != null)
+        {
+            var L = _w.Land; string tag = welt;
+            // Gebirge: höchster Punkt, Blick aus dem Flachland
+            int top = L.M / 2 * L.M + L.M / 2;
+            for (int k = 0; k < L.H.Length; k++)
+            {
+                float fx = (k % L.M) / (float)(L.M - 1) * 2 - 1, fz = (k / L.M) / (float)(L.M - 1) * 2 - 1;
+                if (MathF.Max(MathF.Abs(fx), MathF.Abs(fz)) < 0.78f && L.Mountain[k] > 0.3f && L.H[k] > L.H[top]) top = k;
+            }
+            var peak = new Vector2(-L.Half + (top % L.M) * Landscape.C, -L.Half + (top / L.M) * Landscape.C);
+            var away = (-peak).Normalized(); if (away.LengthSquared() < 0.1f) away = new Vector2(1, 0);
+            var eyeM = peak + away * 650f;
+            await Shot($"land_{tag}_gebirge", eyeM, 1.7f, peak, 0.10f, hour: 11);
+            // Luftbild über dem Gebirge und den Tälern
+            await Shot($"land_{tag}_luftbild", peak + away * 650f + new Vector2(away.Y, -away.X) * 250f, 180f, peak - away * 200f, -0.42f, hour: 14);
+            // Fluss: breitester Lauf, Blick vom Ufer flussabwärts
+            var riv = L.Rivers.OrderByDescending(r => r.Width.Max()).FirstOrDefault();
+            if (riv != null && riv.Count > 12)
+            {
+                int k = riv.Count / 2;
+                var a = new Vector2(riv.X[k], riv.Z[k]); var b = new Vector2(riv.X[Math.Min(riv.Count - 1, k + 10)], riv.Z[Math.Min(riv.Count - 1, k + 10)]);
+                var rdir = (b - a).Normalized(); var side = new Vector2(-rdir.Y, rdir.X);
+                var eye = a + side * (riv.Width[k] * 0.5f + 7f) - rdir * 15f;
+                await Shot($"land_{tag}_fluss", eye, 1.8f, b, -0.08f, hour: 10);
+            }
+            // See: größter See, Blick vom Ufer über das Wasser
+            var lake = L.Lakes.OrderByDescending(l => l.AreaM2).FirstOrDefault();
+            if (lake != null)
+            {
+                var c = new Vector2(lake.Cx, lake.Cz);
+                var rdir = new Vector2(0.6f, 0.8f); Vector2 shore = c;
+                for (float d = 0; d < 1500; d += 4) { var q = c + rdir * d; if (_w.WaterDepth(q.X, q.Y) <= 0) { shore = q + rdir * 10f; break; } }
+                await Shot($"land_{tag}_see", shore, 1.8f, c, -0.04f, hour: 17.5);
+            }
+            GetTree().Quit(); return;
+        }
+        // Neue Oberfläche im Spiel (UI-PR #3, Master v18 12a): Spielanzeige, Rucksack, Werkbank, Karte, Pausenmenü
+        if (OS.GetCmdlineUserArgs().Contains("--nur-ui"))
+        {
+            _hud.Visible = true;
+            async Task Cap(string name)
+            {
+                for (int f = 0; f < 30; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                GetViewport().GetTexture().GetImage().SavePng(Path.Combine(dir, name + ".png"));
+                GD.Print("BILD: " + name);
+            }
+            var inv = _player.Inv;
+            foreach (var (id, n) in new (string, int)[] { ("holz", 14), ("stoff", 6), ("schrott", 5), ("naegel", 40), ("konserve", 3), ("wasser", 2), ("verband", 4), ("forschungsakte", 1) }) inv.Add(id, n);
+            inv.Add("axt", 1, 3); inv.Add("keule", 1, 1);
+            _player.Quick[0] = "verband"; _player.Quick[1] = "konserve"; _player.Quick[2] = "wasser";
+            var e0 = _spawn + new Vector2(4, 4);
+            await Shot("ui_hud", e0, 1.66f, e0 + new Vector2(12, -4), -0.04f, hour: 10);
+            _hud.Message("Vorschau der neuen Spielanzeige.", _now, 30);
+            await Cap("ui_hud_meldung");
+            OpenCraftWindow(-1); await Cap("ui_rucksack"); CloseDialog();
+            inv.Add("werkbank", 1); PlaceStation("werkbank");
+            Craft.Enqueue(_stations[^1], Craft.Get("brett"), inv, _known);
+            OpenCraftWindow(_stations.Count - 1); await Cap("ui_werkbank"); CloseDialog();
+            try { _aerialTask?.Wait(120000); } catch (Exception ex) { GD.PushWarning("Luftbild: " + ex.Message); }
+            _waypoints.Add(new UI.Map.MapPoint { Name = "Vorschau-Wegpunkt", Pos = _spawn + new Vector2(300, -200), Own = true });
+            OpenMap(); await Cap("ui_karte"); CloseDialog();
+            if (_w.Traders.Count > 0) { _clock.GameMinutes = 10 * 60; OpenTradeWindow(0); await Cap("ui_haendler"); CloseDialog(); }
+            { var bq = _w.Quests.First(q => q.Trader < 0); OpenBoard(bq.Settlement); await Cap("ui_aushang"); CloseDialog(); }
+            _player.Surv.Health = 0; Die(); await Cap("ui_tod"); Respawn(false);
+            SetPaused(true); await Cap("ui_pause"); SetPaused(false);
+            GetTree().Quit(); return;
         }
         // Blockkatalog (Board M2-27, Kapitel 04/04a): alle Formen × Materialien und ein kleines Blockhaus
         if (OS.GetCmdlineUserArgs().Contains("--nur-bloecke"))
@@ -273,6 +356,19 @@ public partial class Main : Node3D
                 R(0, 1, BShape.Block, 0); R(0, 3, BShape.Block, 0); R(1, 1, BShape.Schraege, 0); R(1, 3, BShape.Schraege, 2);
                 R(0, 2, BShape.Block, 0); R(1, 2, BShape.Block, 0); R(2, 2, BShape.Dachfirst, 0);
             }
+            // Zerstörungsstufen: je Material eine Reihe heil, 75, 50, 25, 10 %
+            var dmgMats = new[] { BMat.Holz, BMat.Ziegel, BMat.Beton, BMat.Blech };
+            int dz = bz - 5;
+            for (int a = -1; a <= 10; a++) for (int b = -1; b <= dmgMats.Length * 2 - 1; b++)
+                _build.Add(new BuildRec { X = bx + a, Y = y0, Z = dz - b, Shape = BShape.Block, Mat = BMat.Beton, Hp = 1e9f, Grounded = true });
+            var dmgFrac = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f };
+            for (int m = 0; m < dmgMats.Length; m++)
+                for (int k = 0; k < dmgFrac.Length; k++)
+                {
+                    _build.Add(new BuildRec { X = bx + k * 2, Y = y0 + 1, Z = dz - m * 2, Shape = BShape.Block, Mat = dmgMats[m], Hp = 1e9f, Grounded = true });
+                    var pc = _build.St.Pieces[_build.PieceOfRec(_build.Recs.Count - 1)];
+                    pc.Hp = pc.MaxHp * dmgFrac[k]; _build.St.Touch(pc.Id);
+                }
             _build.Settle();
             float EyeH(Vector2 e, float up) => y0 + 1f + up - _w.Height(e.X, e.Y);
             var cat = new Vector2(bx + ns, bz + mats.Length);
@@ -282,6 +378,15 @@ public partial class Main : Node3D
             var hc = new Vector2(hx + 2.5f, hz + 2.5f);
             var e4 = hc + new Vector2(-7, -10); await Shot("blockhaus", e4, EyeH(e4, 2.2f), hc, -0.08f, hour: 11);
             var e5 = hc + new Vector2(-1.2f, -1.2f); await Shot("blockhaus_innen", e5, EyeH(e5, 1.7f), hc + new Vector2(1.2f, 2f), 0.05f, hour: 11);
+            var dc = new Vector2(bx + 4.5f, dz - 3.5f);
+            var e6 = new Vector2(bx + 4.5f, dz + 4.5f); await Shot("bloecke_schaden", e6, EyeH(e6, 1.6f), dc, -0.25f, hour: 10.5);
+            var e7 = new Vector2(bx + 8.5f, dz + 2.2f); await Shot("bloecke_schaden_nah", e7, EyeH(e7, 1.4f), new Vector2(bx + 8.5f, dz - 1), -0.35f, hour: 15);
+            // Nahaufnahmen je Material, Stufe 0–4 von links nach rechts (QS 6.12. 16:56)
+            for (int m = 0; m < dmgMats.Length; m++)
+            {
+                var em = new Vector2(bx + 4.5f, dz - m * 2 + 3.4f);
+                await Shot("bloecke_schaden_" + BaseBuilder.MatName(dmgMats[m]).ToLowerInvariant(), em, EyeH(em, 1.3f), new Vector2(bx + 4.5f, dz - m * 2 + 0.5f), -0.3f, hour: 14);
+            }
             GetTree().Quit(); return;
         }
         // Gewässer (ls-gen-2.0): Weiher vom Ufer, Abendlicht, Regen, aus dem Wasser, Löschteich am Dorf
@@ -569,6 +674,22 @@ public partial class Main : Node3D
         Input.ActionRelease("vor");
         await Frames(30);
         GD.Print($"RAUCHTEST M2: Leiter von {bk.FloorY:0.0} bis {maxY:0.0} (Hausboden {bk.TopY:0.0}), jetzt {_player.GlobalPosition.Y:0.0}, auf Leiter {_player.OnLadder}");
+        // c2) Leiter runter (Blick nach unten + vor) und unten weglaufen (Lord 6.12.: schwer runter, unten schwer los)
+        {
+            await Teleport(new Vector3(bk.Shaft.X, bk.TopY + 0.3f, bk.Shaft.Y + 0.1f), MathF.PI, -0.6f);
+            Input.ActionPress("vor");
+            int fDown = -1;
+            for (int f = 0; f < 600 && fDown < 0; f++) { await Frames(1); if (_player.GlobalPosition.Y < bk.FloorY + 0.45f) fDown = f; }
+            Input.ActionRelease("vor");
+            await Frames(10);
+            var at0 = _player.GlobalPosition;
+            Input.ActionPress("zurueck");
+            await Frames(90);
+            Input.ActionRelease("zurueck");
+            await Frames(10);
+            float away = new Vector2(_player.GlobalPosition.X - at0.X, _player.GlobalPosition.Z - at0.Z).Length();
+            GD.Print($"RAUCHTEST M2: Leiter runter in {(fDown < 0 ? "nicht unten" : $"{fDown / 60f:0.0} s")} ({bk.TopY - bk.FloorY:0.0} m), unten weggelaufen {away:0.0} m, auf Leiter {_player.OnLadder}");
+        }
 
         // d) Wand einschlagen, dann Decke ohne Träger
         var st = _structs[bk.Settlement];
@@ -705,7 +826,9 @@ public partial class Main : Node3D
         {
             var board = _iw.All.First(i => i.Kind == IKind.Board && i.Tag == qb.Settlement);
             Interact(board);
-            bool dlg = _hud.Dialog.Visible;
+            bool dlg = _window is UI.Quests.QuestWindow;
+            var qv = ViewOf(qb, 0);
+            GD.Print($"RAUCHTEST UI: Auftragsfenster {dlg}, Angebot {qv.Title} Stufe {qv.Tier} {qv.Kind}, Ziele {qv.Goals.Count}, Belohnungen {qv.Rewards.Count}, {qv.Meters:0} m {qv.Dir}");
             AcceptQuest(qb);
             var cargo = _iw.All.First(i => i.Kind == IKind.Cargo && i.Tag == qb.Id);
             await Teleport(cargo.Pivot.GlobalPosition + new Vector3(0, 0.3f, 1.2f));
@@ -720,7 +843,7 @@ public partial class Main : Node3D
             var q2 = _w.Quests.First(q => q.Settlement != qb.Settlement && _quests.IsOpen(q));
             AcceptQuest(q2);
             UpdateQuest(_player.GlobalPosition);
-            GD.Print($"RAUCHTEST M2: Auftrag {qb.Id} ({qb.Type}) Aushang offen {dlg}, Gut {cargo.State}, Stufe nach Aufnahme {stage}, erledigt {_quests.Done.Contains(qb.Id)}, Last {before:0.0} → {after:0.0} kg (Gut ab, Belohnung dazu), Gut abgegeben {_player.Inv.Count("auftragsgut") == 0}, zweiter Auftrag {q2.Id} ({q2.Type}) aktiv {_quests.Active == q2.Id}, Dialog zu {!_hud.Dialog.Visible}");
+            GD.Print($"RAUCHTEST M2: Auftrag {qb.Id} ({qb.Type}) Aushang offen {dlg}, Gut {cargo.State}, Stufe nach Aufnahme {stage}, erledigt {_quests.Done.Contains(qb.Id)}, Last {before:0.0} → {after:0.0} kg (Gut ab, Belohnung dazu), Gut abgegeben {_player.Inv.Count("auftragsgut") == 0}, zweiter Auftrag {q2.Id} ({q2.Type}) aktiv {_quests.Active == q2.Id}, Dialog zu {!_hud.Dialog.Visible && _window == null}");
             // h2) Handelsposten: Theke vorhanden, Dialog öffnet tagsüber, Kauf mit Marken, nachts geschlossen
             if (_w.Traders.Count > 0)
             {
@@ -748,7 +871,7 @@ public partial class Main : Node3D
                     _quests.Active = -1;
                     _clock.GameMinutes = Math.Floor(_clock.GameMinutes / 1440) * 1440 + 10 * 60;
                     OpenTraderQuests(tr.Id);
-                    bool qdlg = _hud.Dialog.Visible;
+                    bool qdlg = _window is UI.Quests.QuestWindow;
                     AcceptQuest(tq);
                     bool acc = _quests.Active == tq.Id;
                     UpdateQuest(_player.GlobalPosition);
@@ -812,7 +935,7 @@ public partial class Main : Node3D
                     int wi = _stations.Count - 1;
                     bool placed = wi >= 0 && _stationIt.ContainsKey(wi) && inv.Count("werkbank") == 0;
                     Interact(_stationIt[wi]);
-                    bool wdlg = _hud.Dialog.Visible;
+                    bool wdlg = _hud.Dialog.Visible || _window is CraftWindow;
                     CloseDialog();
                     inv.Add("holz", 2);
                     string ce = Craft.Enqueue(_stations[wi], Craft.Get("brett"), inv, _known);
@@ -833,6 +956,12 @@ public partial class Main : Node3D
                     OpenCraft(si); bool sdlg = _hud.Dialog.Visible && _hud.Dialog.Visible; CloseDialog();
                     inv.Add("schlafsack", 1); PlaceStation("schlafsack");
                     GD.Print($"RAUCHTEST M4: Schlafplatz {(_bed == _stations.Count - 1 ? "als Wiedereinstieg gesetzt" : "FEHLT")}, Knopf am Todesbild {(_bed >= 0)}");
+                    OpenCraftWindow(-1); bool uiw = _window is CraftWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog();
+                    OpenCraftWindow(si); bool uis = _window is CraftWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog();
+                    bool uit = false;
+                    if (_w.Traders.Count > 0) { OpenTradeWindow(0); uit = _window is UI.Trade.TradeWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog(); }
+                    GD.Print($"RAUCHTEST UI: Händlerfenster {uit}");
+                    GD.Print($"RAUCHTEST UI: Rucksackfenster {uiw}, Stationsfenster {uis}, geschlossen {_window == null && !_dialogOpen}, Kompassmarken {CompassMarks().Count}, Kartenpunkte {MapPoints().Count}");
                     GD.Print($"RAUCHTEST M4: Holzblock an Werkbank {(cb ?? "ok")} → {blk}, Schmiede {_stations[si].Kind} Bestand {dep}, Dialog {sdlg}");
                     GD.Print($"RAUCHTEST M4: Rucksack + Reiter Herstellen {hdlg}, Verband {vb0} → {inv.Count("verband")}, Bausatz {kit}, Werkbank aufgestellt {placed}, Dialog {wdlg}, Bretter {(ce ?? "ok")} Ausgabe {out0}, Gepäck {br0} → {inv.Count("brett")}");
                     _smokeStations = _stations.Count(x => !x.Removed);
@@ -959,7 +1088,12 @@ public partial class Main : Node3D
         Key("bau_reparieren", Godot.Key.G);
         Key("bau_aufwerten", Godot.Key.U);
         Key("tagebuch", Godot.Key.J);
+        Key("karte", Godot.Key.M);
+        Key("bau_formen", Godot.Key.V);
+        if (!InputMap.ActionGetEvents("bau_formen").Any(x => x is InputEventMouseButton)) InputMap.ActionAddEvent("bau_formen", new InputEventMouseButton { ButtonIndex = MouseButton.Middle });
+        if (!InputMap.HasAction("guertel_benutzen")) { InputMap.AddAction("guertel_benutzen"); InputMap.ActionAddEvent("guertel_benutzen", new InputEventMouseButton { ButtonIndex = MouseButton.Right }); }
         Key("slot1", Godot.Key.Key1); Key("slot2", Godot.Key.Key2); Key("slot3", Godot.Key.Key3); Key("slot4", Godot.Key.Key4); Key("slot5", Godot.Key.Key5); Key("slot6", Godot.Key.Key6);
+        Key("slot7", Godot.Key.Key7); Key("slot8", Godot.Key.Key8); Key("slot9", Godot.Key.Key9); Key("slot10", Godot.Key.Key0);
         Key("menue", Godot.Key.Escape);
         Key("leistung", Godot.Key.F3);
         Key("messlauf", Godot.Key.F4);
@@ -1006,10 +1140,10 @@ public partial class Main : Node3D
             string folder = File.ReadAllText(LastWorldFile).Trim();
             var ss = new SaveSystem(SaveRoot, folder);
             var res = ss.LoadNewest();
-            if (res.Data == null) { _hud.MenuInfo.Text = "Kein gültiger Stand gefunden. " + string.Join("; ", res.Defective); return; }
+            if (res.Data == null) { _hud.MenuInfo.Text = "Kein gültiger Stand gefunden. " + string.Join("; ", res.Defective); ShowMenu(true); SetStatus(_hud.MenuInfo.Text); return; }
             StartWorld(res.Data.Seed, res, false);
         }
-        catch (Exception e) { _hud.MenuInfo.Text = "Laden fehlgeschlagen: " + e.Message; }
+        catch (Exception e) { _hud.MenuInfo.Text = "Laden fehlgeschlagen: " + e.Message; ShowMenu(true); SetStatus(_hud.MenuInfo.Text); }
     }
 
     private async void StartWorld(string seed, SaveSystem.LoadResult load, bool stress)
@@ -1018,6 +1152,7 @@ public partial class Main : Node3D
         _busy = true;
         if (string.IsNullOrEmpty(seed)) seed = "LORD-16";
         _hud.MenuInfo.Text = $"Welt \"{seed}\" wird erzeugt …";
+        ShowMenu(false); SetStatus(_hud.MenuInfo.Text);
         _quality = _hud.QualityOpt.Selected;
         float density = _hud.DensityOpt.Selected switch { 1 => 0.5f, 2 => 0.25f, _ => 1f };
         var cfg = new WorldConfig { Seed = seed, ZombieDensity = density };
@@ -1043,7 +1178,7 @@ public partial class Main : Node3D
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
         _containers.Clear(); _looted.Clear(); _discovered.Clear(); _kills = 0; _bm = new BloodMoonState();
-        _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
+        _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _hand = new StationState { Kind = StationKind.Hand }; _stations = new(); _stationIt.Clear(); _known = new(); _craftedTools = 0; _bed = -1;
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
         _vend = _w.Vending.Select(Vending.NewState).ToList();
@@ -1074,6 +1209,10 @@ public partial class Main : Node3D
         if (_quality != 0) _grass.SetRadius(_quality == 1 ? 34f : 24f);
         _env.GrassMat = _grass.Mat;
         if (_w.Ponds.Count > 0) _worldRoot.AddChild(WaterMesh.Build(_w));   // Gewässer (ls-gen-2.0)
+        if (_w.Land != null) _worldRoot.AddChild(LandWaterMesh.Build(_w));   // Seen und Flüsse (ls-gen-2.5)
+        // Schneegrenze: alte Welten 150 m, Großlandschaft (ls-gen-2.5) erst im Hochgebirge; mit Weltplan W2 übernimmt das Biom
+        Wind.Init(_w, _w.SeedHash);   // gemeinsamer Wind (Weltplan W4): Rauch, Stoff, Regen, Schnee
+        Art.Terrain?.SetShaderParameter("snow_line", _w.Biomes != null ? _w.Biomes.SnowLine : 150f);
 
         _hordes = new HordeDirector(_w, _w.SeedHash, _clock.TotalHours);
         _sim = new ZombieSim(_w, _hordes);
@@ -1092,10 +1231,16 @@ public partial class Main : Node3D
 
         _player = new Player { Sim = _sim };
         _worldRoot.AddChild(_player);
+        // Effekte (VFX V1, docs/VFX.md): Blut, Splitter, Staub; gepoolt mit festen Budgets
+        if (LordSurvival.Vfx.VfxSystem.I == null || !IsInstanceValid(LordSurvival.Vfx.VfxSystem.I))
+        {
+            _worldRoot.AddChild(new LordSurvival.Vfx.VfxSystem(_sim, LordSurvival.Vfx.VfxSettings.LoadOrCreate(Path.Combine(SaveRoot, "balance"))));
+            _sim.OnSpawned += zi => LordSurvival.Vfx.VfxSystem.I?.ZombieSpawned(zi);
+        }
         _player.Message = m => _hud.Message(m, _now);
         _player.WorldHalf = _w.Half;
         _player.GroundHeight = _w.Height;
-        _player.WaterLevel = (x, z) => _w.PondAt(x, z) is { } pd ? pd.Level : float.NaN;
+        _player.WaterLevel = (x, z) => _w.WaterLevelAt(x, z);
         _player.OnSwing = HandleSwing;
         _player.OnLadderAt = _iw.OnLadder;
         _player.InCavity = p => _w.BunkerAt(p) != null;
@@ -1105,9 +1250,8 @@ public partial class Main : Node3D
         _saves = new SaveSystem(SaveRoot, folder);
         File.WriteAllText(LastWorldFile, folder);
 
-        // Startpunkt: Hof nahe der Kartenmitte (Kapitel 01c: frühe Erkundung)
-        var farm = _w.Settlements.Where(s => s.Type == SettlementType.Farm).OrderBy(s => s.Pos.Length()).FirstOrDefault()
-                   ?? _w.Settlements.OrderBy(s => s.Pos.Length()).First();
+        // Startpunkt: Hof nahe der Kartenmitte (Kapitel 01c: frühe Erkundung); ab ls-gen-2.5 ein Hof im Buchenwald (Weltplan)
+        var farm = _w.StartSettlement();
         _spawn = farm.Pos + new Vector2(farm.Radius * 0.5f, 6);
         Vector3 start = new(_spawn.X, _w.Height(_spawn.X, _spawn.Y) + 0.3f, _spawn.Y);
         float yaw = 0, pitch = 0;
@@ -1133,7 +1277,7 @@ public partial class Main : Node3D
             }
         }
         _terrain.LoadBlocking(start, 200f);
-        _player.GlobalPosition = start;
+        _player.GlobalPosition = start; if (_player.IsInsideTree()) _player.ResetPhysicsInterpolation();
         _player.SetLook(yaw, pitch);
         _pop.Update(start, _clock.TotalHours, _rnd);
         if (stress) SetupStressTest();
@@ -1141,6 +1285,8 @@ public partial class Main : Node3D
         _realPlay = load?.Data?.RealPlaySeconds ?? 0;
         _sinceSave = 0;
         _playing = true; _busy = false;
+        SetStatus(null);
+        PrepareMap();
         _hud.Show(true);
         SetPaused(false);
         _hud.Message($"{farm.Name}. {_clock.Format()}. Seed \"{seed}\".", _now, 8);
@@ -1216,13 +1362,13 @@ public partial class Main : Node3D
             return;
         }
         if (!_playing) return;
-        if (_hud.Death.Visible) return;
+        if (DeathOpen) return;
         if (e.IsActionPressed("menue") && _dialogOpen) { CloseDialog(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("menue")) { SetPaused(!_paused); GetViewport().SetInputAsHandled(); return; }
         if (_paused) return;
         if (_dialogOpen)
         {
-            if (e.IsActionPressed("interagieren") || e.IsActionPressed("menue") || e.IsActionPressed("rucksack")) { CloseDialog(); GetViewport().SetInputAsHandled(); }
+            if (e.IsActionPressed("interagieren") || e.IsActionPressed("menue") || e.IsActionPressed("rucksack") || (e.IsActionPressed("karte") && _window is UI.Map.MapWindow)) { CloseDialog(); GetViewport().SetInputAsHandled(); }
             return;
         }
         if (e is InputEventMouseButton mb && mb.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -1231,6 +1377,7 @@ public partial class Main : Node3D
         if (_buildMode && !_dialogOpen)
         {
             if (e.IsActionPressed("angriff")) { PlaceBuild(); GetViewport().SetInputAsHandled(); return; }
+            if (e.IsActionPressed("bau_formen")) { OpenShapeMenu(); GetViewport().SetInputAsHandled(); return; }
             if (e.IsActionPressed("bau_form")) { _bShape = (BShape)(((int)_bShape + 1) % Blocks.Keys.Length); return; }
             if (e.IsActionPressed("bau_material")) { _bMat = (BMat)(((int)_bMat + 1) % System.Enum.GetValues<BMat>().Length); return; }
             if (e.IsActionPressed("bau_drehen")) { _bRot = (_bRot + 1) & 3; return; }
@@ -1238,14 +1385,20 @@ public partial class Main : Node3D
             if (e.IsActionPressed("bau_reparieren")) { BuildAction(false); return; }
             if (e.IsActionPressed("bau_aufwerten")) { UpgradeBuild(); return; }
         }
-        if (e.IsActionPressed("rucksack") && !_dialogOpen) { OpenInventory(); GetViewport().SetInputAsHandled(); return; }
-        if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournal(); GetViewport().SetInputAsHandled(); return; }
-        if (e.IsActionPressed("slot1")) _player.Consume(1);
-        if (e.IsActionPressed("slot2")) _player.Consume(2);
-        if (e.IsActionPressed("slot3")) _player.Consume(3);
-        if (e.IsActionPressed("slot4")) _player.Consume(4);
-        if (e.IsActionPressed("slot5")) _player.Consume(5);
-        if (e.IsActionPressed("slot6")) _player.Consume(6);
+        if (e.IsActionPressed("rucksack") && !_dialogOpen) { OpenCraftWindow(-1); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed("karte") && !_dialogOpen) { OpenMap(); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournalWindow(); GetViewport().SetInputAsHandled(); return; }
+        for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed("slot" + sl)) { _player.ActiveSlot = sl - 1; string qs = _player.Quick[sl - 1]; _hud.Message($"Gürtel {sl % 10}: {(qs == null ? "leer" : Inventory.Defs[qs].Name + " · rechte Maustaste benutzt")}", _now, 1.2f); }   // QS-A34: Tasten wählen nur
+        // Mausrad wählt den aktiven Gürtelplatz, rechte Maustaste benutzt ihn (QS-V5, 12a)
+        if (!_buildMode && e is InputEventMouseButton wb && wb.Pressed && wb.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown)
+        {
+            int dir = wb.ButtonIndex == MouseButton.WheelDown ? 1 : -1;
+            _player.ActiveSlot = (_player.ActiveSlot + dir + Player.QuickSlots) % Player.QuickSlots;
+            string q = _player.Quick[_player.ActiveSlot];
+            _hud.Message($"Gürtel {(_player.ActiveSlot + 1) % 10}: {(q == null ? "leer" : Inventory.Defs[q].Name + $" ({_player.Inv.Count(q)})")}", _now, 1.2f);
+            GetViewport().SetInputAsHandled(); return;
+        }
+        if (e.IsActionPressed("guertel_benutzen")) { _player.Consume(_player.ActiveSlot + 1); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("leistung")) _hud.PerfVisible = !_hud.PerfVisible;
         if (e.IsActionPressed("messlauf")) { if (Input.IsKeyPressed(Godot.Key.Shift)) StartMeasure("teststrecke_10min", 600); else StartMeasure("messlauf"); }
         if (e.IsActionPressed("interagieren")) BeginSearch();
@@ -1279,7 +1432,7 @@ public partial class Main : Node3D
         _paused = p;
         _clock.Paused = p;
         _player.Frozen = p;
-        _hud.Menu.Visible = p || !_playing;
+        ShowMenu(p || !_playing);
         Input.MouseMode = p ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
         RefreshMenu();
     }
@@ -1304,6 +1457,7 @@ public partial class Main : Node3D
     {
         if (!_playing || _paused) return;
         float dt = (float)delta;
+        Wind.Tick(dt, _env.Weather);
         var p = _player.GlobalPosition;
         _simWatch.Restart();
         var inBunker = _w.BunkerAt(p);
@@ -1335,6 +1489,8 @@ public partial class Main : Node3D
             int rec = _build.RecOfBox(box);
             if (rec < 0) continue;
             var res = _build.St.Damage(_build.PieceOfRec(rec), dmg);
+            var zp = new Vector3(_sim.X[zi], _sim.Y[zi] + 1.2f, _sim.Z[zi]);
+            if (zp.DistanceTo(p) < 30f) { var bp = _build.St.Pieces[_build.PieceOfRec(rec)].C; var bd = (bp - zp).Normalized(); LordSurvival.Vfx.VfxSystem.I?.Impact(zp + bd * 0.5f, -bd, bd, LordSurvival.Vfx.VfxCatalog.FromMat(_build.St.Pieces[_build.PieceOfRec(rec)].Mat), 0.5f); }
             if (_now > _bloodMsg && new Vector2(_sim.X[zi] - p.X, _sim.Z[zi] - p.Z).Length() < 50f)
             { _bloodMsg = _now + 8; _hud.Message(res.Destroyed ? "Ein Bauteil bricht unter den Schlägen!" : "Sie schlagen auf deine Bauten ein.", _now, 3); }
         }
@@ -1440,6 +1596,8 @@ public partial class Main : Node3D
             string compass = $"{Compass.Abbr(yaw)}  {deg:000}°";
             string weather = EnvController.WeatherName(_env.Weather) + (_env.Wetness > 0.3f ? ", nasser Boden" : "");
             string bmTxt = _bm.ActiveDay >= 0 ? $" · BLUTMOND Welle {_bm.Wave}, {_bm.Killed}/{_bm.Budget}" : BloodMoon.Phase(_bm, _clock.GameMinutes) == BloodMoonPhase.Warning ? " · Blutmond heute Nacht" : "";
+            _hud.View?.SetMarkers(CompassMarks());
+            _hud.View?.SetActiveSlot(_player.ActiveSlot);
             _hud.UpdateHud(_now, 0.1f, _player, $"{_clock.Format()} · {weather}{bmTxt}", _place, compass, _env.WarningText, prompt, _searchId >= 0 ? _searchT / SearchTime : 0);
         }
         _tPerf -= dt;
@@ -1538,7 +1696,7 @@ public partial class Main : Node3D
     /// <summary>Wasser in Reichweite: unter den Füßen oder 1,5 m voraus (Kapitel 02: Wasserquellen).</summary>
     private bool WaterInReach()
     {
-        if (_w.Ponds.Count == 0) return false;
+        if (!_w.HasWater) return false;
         var p = _player.GlobalPosition; var f = -_player.Cam.GlobalTransform.Basis.Z; f.Y = 0;
         var a = p + f.Normalized() * 1.5f;
         return _w.WaterDepth(p.X, p.Z) > 0.15f || _w.WaterDepth(a.X, a.Z) > 0.15f;
@@ -1562,12 +1720,10 @@ public partial class Main : Node3D
 
     private void Die()
     {
-        if (_hud.Death.Visible) return;
+        if (DeathOpen) return;
         if (_dialogOpen) CloseDialog();
-        _hud.Death.Visible = true;
-        _hud.Menu.Visible = false;
-        _hud.DeathText.Text = $"Gestorben am {_clock.Format()}.\nDein Rucksack liegt an der Todesstelle.";
-        _hud.BtnRespawnBed.Visible = _bed >= 0;
+        ShowMenu(false);
+        ShowDeathScreen();
         Input.MouseMode = Input.MouseModeEnum.Visible;
         _player.Frozen = true;
         _player.ResetMotion();
@@ -1649,6 +1805,7 @@ public partial class Main : Node3D
     private void Respawn(bool atBed)
     {
         _hud.Death.Visible = false;
+        _deathScreen?.QueueFree(); _deathScreen = null;
         var s = _player.Surv;
         s.Health = 60; s.Stamina = 60; s.Food = MathF.Max(s.Food, 40); s.Water = MathF.Max(s.Water, 40);
         s.Effects.Clear();
@@ -1660,7 +1817,7 @@ public partial class Main : Node3D
         }
         _terrain.LoadBlocking(target, 80f);
         _player.ResetMotion();
-        _player.GlobalPosition = target;
+        _player.GlobalPosition = target; _player.ResetPhysicsInterpolation();
         _player.Frozen = false;
         _paused = false; _clock.Paused = false;
         Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -1712,7 +1869,7 @@ public partial class Main : Node3D
             LootedContainers = _looted.ToList(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
-            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(),
+            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source));
@@ -1783,13 +1940,15 @@ public partial class Main : Node3D
         _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial;
         _challengesDone = new HashSet<string>(d.ChallengesDone ?? new());
         if (d.Discovered != null) foreach (int x in d.Discovered) _discovered.Add(x);
+        _waypoints.Clear();
+        if (d.Waypoints != null) foreach (var wp in d.Waypoints) _waypoints.Add(new UI.Map.MapPoint { Name = wp.Name, Pos = new Vector2(wp.X, wp.Z), Own = true });
         foreach (var mk in _mapMarks.Values) mk.QueueFree();
         _mapMarks.Clear();
         foreach (var m in _maps.Where(m => !m.Found)) AddMapMark(m);
         _hand = d.Hand ?? new StationState { Kind = StationKind.Hand };
         if (d.Builds != null && _build.Alive == 0) foreach (var br in d.Builds) _build.Add(br);
         _known = new HashSet<string>(d.Known ?? new()); _craftedTools = d.CraftedTools;
-        if (d.Quick is { Length: 6 }) _player.Quick = d.Quick.Select(x => x != null && Inventory.Defs.ContainsKey(x) ? x : null).ToArray();
+        if (d.Quick is { Length: > 0 }) _player.Quick = Enumerable.Range(0, Player.QuickSlots).Select(k => k < d.Quick.Length && d.Quick[k] != null && Inventory.Defs.ContainsKey(d.Quick[k]) ? d.Quick[k] : null).ToArray();   // alte Stände mit 6 Plätzen auffüllen
         foreach (var it in _stationIt.Values) if (GodotObject.IsInstanceValid(it.Pivot)) it.Pivot.QueueFree();
         _stationIt.Clear();
         _stations = d.Stations?.ToList() ?? new();
@@ -1838,7 +1997,7 @@ public partial class Main : Node3D
 
     private void SaveNow(bool manual)
     {
-        if (_saving || !_playing || _player.Surv.Dead || _hud.Death.Visible) return;
+        if (_saving || !_playing || _player.Surv.Dead || DeathOpen) return;
         _sinceSave = 0;
         var sw = Stopwatch.StartNew();
         SaveData snap;
@@ -1921,7 +2080,7 @@ public partial class Main : Node3D
         _hud.SetPerf(
             $"Ø {s.AvgFps:0} FPS · 1-%-Low {s.OnePercentLowFps:0}\n" +
             $"p99 {s.P99Ms:0.00} ms · p99,9 {s.P999Ms:0.00} · max {s.MaxMs:0.0}\n" +
-            $"Ziel 8,33 ms: {budget} ({s.OverBudget} Bilder darüber)\n" +
+            $"Ziel {FrameStats.BudgetText}: {budget} ({s.OverBudget} Bilder darüber)\n" +
             $"Logik {cpu:0.00} ms · Physik {phys:0.00} ms\n" +
             $"Zombie-Sim {_simMs:0.00} ms (Spitze {_simMsMax:0.0})\n" +
             $"Zombies {_sim.Active} · nah {_sim.CountNear} · mittel {_sim.CountMid} · fern {_sim.CountFar}\n" +
@@ -2027,6 +2186,7 @@ public partial class Main : Node3D
         if (tool != null) { dmg *= _player.Inv.Effect(tool); WearTool(tool); }
         float done = MathF.Min(hp, dmg);
         hp -= done;
+        { var cd = _player.Cam.GlobalTransform.Basis.Z; LordSurvival.Vfx.VfxSystem.I?.Harvest(at, cd, -cd, LordSurvival.Vfx.Surface.Bark, 0.8f); }
         // Holz je Schlag (wie beim Vorbild), Rest beim Fallen
         float wood = Harvest.TreeWood(sc, pine) * Harvest.WoodShare(tool ?? "") * done / hpMax * (tool != null ? Math.Clamp(_player.Inv.Effect(tool), 0.5f, 1.5f) : 1f);
         float acc = _treeWoodAcc.GetValueOrDefault(key) + wood;
@@ -2039,6 +2199,7 @@ public partial class Main : Node3D
         {
             _treeHp.Remove(key); _treeWoodAcc.Remove(key);
             _terrain.Fell(key, at);
+            LordSurvival.Vfx.VfxSystem.I?.Break(at, LordSurvival.Vfx.Surface.Bark, 1.5f);
             _player.Noise(35f, 1.5f);
             _hud.Message($"Baum gefällt.{(give > 0 ? $" +{give} Holz" : "")}" + (tool != "axt" ? " Mit einer Axt bekommst du mehr Holz." : ""), _now, 3);
             return;
@@ -2080,6 +2241,10 @@ public partial class Main : Node3D
             if (pid < 0) return;
             var pc = st.Pieces[pid];
             var res = st.Damage(pc.Id, StructureDamage(pc.Mat));
+            var vs = LordSurvival.Vfx.VfxCatalog.FromMat(pc.Mat);
+            LordSurvival.Vfx.VfxSystem.I?.Harvest(at, (Vector3)r["normal"], dir, vs, 0.7f);
+            if (res.Destroyed) LordSurvival.Vfx.VfxSystem.I?.Break(at, vs);
+            else if (res.NewStage > 0) LordSurvival.Vfx.VfxSystem.I?.Break(at, vs, 0.25f + 0.1f * res.NewStage);   // Zerstörungsstufe: Brocken und Staub
             if (res.Indestructible) { _hud.Message(pc.Mat == Mat.Facade ? "Stahlbeton. Ohne Sprengstoff kein Durchkommen." : "Zu massiv für Handwerkzeug.", _now, 2); return; }
             if (res.Destroyed && st != _build.St) _build.MarkDirty(at);   // Bauten auf dem Gebäude prüfen
             if (res.Destroyed)
@@ -2088,13 +2253,14 @@ public partial class Main : Node3D
                 string y = st.PlayerBuilt ? "" : PieceYield(pc);
                 _hud.Message(res.Collapsed > 0 ? $"{MatName(pc.Mat)} eingeschlagen{y}. Ohne Träger stürzen {res.Collapsed} Bauteile ein!" : $"{MatName(pc.Mat)} eingeschlagen.{y}", _now, 4);
             }
-            else _hud.Message($"{MatName(pc.Mat)}: {res.Fraction * 100:0} %" + (_player.Inv.Count("vorschlaghammer") == 0 ? " · mit Vorschlaghammer geht es schneller" : ""), _now, 1.5f);
+            else _hud.Message($"{MatName(pc.Mat)}: {res.Fraction * 100:0} %" + (res.NewStage > 0 ? $" · Schadensstufe {res.NewStage}/{Structure.Stages}" : "") + (_player.Inv.Count("vorschlaghammer") == 0 ? " · mit Vorschlaghammer geht es schneller" : ""), _now, 1.5f);
             return;
         }
         if (col.HasMeta("interact"))
         {
             var it = _iw.All[col.GetMeta("interact").AsInt32()];
             if (it.MaxHp <= 0) return;
+            LordSurvival.Vfx.VfxSystem.I?.Harvest(at, (Vector3)r["normal"], dir, LordSurvival.Vfx.Surface.Wood, 0.6f);
             if (_iw.Damage(it, StructureDamage(), out float fr)) { _player.Noise(25f, 1f); _hud.Message("Eingeschlagen. Der Weg ist frei.", _now, 3); OnOpened(it); SyncLocks(); }
             else _hud.Message($"{KindName(it.Kind)}: {fr * 100:0} %", _now, 1.5f);
             return;
@@ -2112,6 +2278,7 @@ public partial class Main : Node3D
             float amount = digTool == "spitzhacke" ? 0.45f : digTool == "schaufel" ? 0.35f : 0.12f;
             if (digTool != null) amount *= inv.Effect(digTool);
             if (!_player.Surv.UseStamina(amount < 0.2f ? 7f : 4f)) return;
+            LordSurvival.Vfx.VfxSystem.I?.Harvest(at, (Vector3)r["normal"], dir, LordSurvival.Vfx.Surface.Earth, 0.6f);
             var res = _w.Dig(at.X, at.Z, amount, out int vi, out int vj);
             switch (res)
             {
@@ -2216,14 +2383,14 @@ public partial class Main : Node3D
                 OpenBoard(it.Tag);
                 break;
             case IKind.Station:
-                OpenCraft(it.Tag);
+                OpenCraftWindow(it.Tag);
                 break;
             case IKind.Vending:
                 OpenVending(it.Tag);
                 break;
             case IKind.Trader:
                 if (!Trade.IsOpen(_clock.GameMinutes)) { _hud.Message($"Geschlossen. Der Handelsposten öffnet um {Trader.OpenHour} Uhr.", _now, 4); return; }
-                OpenTrader(it.Tag);
+                OpenTradeWindow(it.Tag);
                 break;
             case IKind.Cargo:
                 if (_quests.Active != it.Tag) { _hud.Message("Auf dem Schild steht ein Name. Am Aushang im Ort sucht vielleicht jemand danach.", _now, 5); return; }
@@ -2460,52 +2627,7 @@ public partial class Main : Node3D
         _hud.SetQuest($"Auftrag (Stufe {q.Tier}): {q.Title} · {goal} · {where}");
     }
 
-    private void OpenBoard(int si)
-    {
-        var s = _w.Settlements[si];
-        var offers = _w.Quests.Where(q => q.Settlement == si).ToList();
-        var buttons = new List<(string, Action)>();
-        string body;
-        var active = _quests.Active >= 0 ? _w.Quests[_quests.Active] : null;
-        if (active != null && active.Settlement == si)
-        {
-            _quests.Evaluate(active, FactsFor(active));
-            if (_quests.Stage == QuestLog.Ready)
-            {
-                body = $"{active.Giver}:\n{active.DoneText}\n\nIn der Ablagekiste unter dem Aushang liegt:";
-                foreach (var r in active.Rewards)
-                {
-                    var rr = r;
-                    buttons.Add(($"{r.Label}: {string.Join(", ", r.Items.Select(x => $"{x.n} × {Inventory.Defs[x.id].Name}"))}", () => CompleteQuest(active, rr)));
-                }
-            }
-            else
-            {
-                body = $"Dein Auftrag von {active.Giver}:\n{active.Text}\n\nNoch nicht erledigt.";
-                buttons.Add(("Auftrag aufgeben (gilt als gescheitert)", () => { AbandonQuest(active); OpenBoard(si); }));
-                buttons.Add(("Schließen", CloseDialog));
-            }
-        }
-        else
-        {
-            var open = offers.Where(_quests.IsOpen).ToList();
-            var sb = new System.Text.StringBuilder();
-            if (open.Count == 0) sb.Append("Am Aushang hängen nur noch abgehakte Zettel.");
-            foreach (var q in open.OrderBy(q => q.Tier)) sb.Append($"Stufe {q.Tier}/6 ({QuestGen.TierNames[q.Tier]}) · {q.Title} · {q.Giver}" + (q.TimeLimit > 0 ? $" · EILIG: {TimeLeft(q)} Zeit" : "") + $":\n{q.Text}\n\n");
-            if (active != null)
-                sb.Append($"Du hast schon einen Auftrag von {active.Giver} ({ReturnPlace(active)}). Erst erledigen oder dort aufgeben.");
-            else
-                foreach (var q in open.OrderBy(q => q.Tier)) { var qq = q; buttons.Add(($"Annehmen: {q.Title} (Stufe {q.Tier})", () => AcceptQuest(qq))); }
-            int done = offers.Count(q => _quests.Done.Contains(q.Id));
-            if (done > 0) sb.Append($"\nErledigt an diesem Aushang: {done}.");
-            body = sb.ToString().TrimEnd();
-            buttons.Add(("Schließen", CloseDialog));
-        }
-        _hud.ShowDialog($"Aushang · {s.Name}", body, buttons);
-        _dialogOpen = true;
-        _player.Frozen = true;
-        Input.MouseMode = Input.MouseModeEnum.Visible;
-    }
+    private void OpenBoard(int si) => OpenQuestWindow(si, -1);
 
     private List<TraderState> _traders = new();
     private List<VendState> _vend = new();
@@ -2816,7 +2938,7 @@ public partial class Main : Node3D
         }
         buttons.Add(("Zurück zum Rucksack", () => OpenInventory()));
         buttons.Add(("Schließen", CloseDialog));
-        _hud.ShowDialog("Schnellleiste", "Tasten 1–6 benutzen den belegten Gegenstand. Essen nimmt Eintopf, wenn keine Konserve da ist.", buttons);
+        _hud.ShowDialog("Schnellleiste", "Tasten 1–9 und 0 benutzen den belegten Gegenstand. Essen nimmt Eintopf, wenn keine Konserve da ist.", buttons);
         _dialogOpen = true; _player.Frozen = true; Input.MouseMode = Input.MouseModeEnum.Visible;
     }
 
@@ -3054,55 +3176,7 @@ public partial class Main : Node3D
     private string ReturnText(QuestDef q) => q.Trader >= 0 ? $"Zurück zum {_w.Traders[q.Trader].Name} ({_w.Traders[q.Trader].Place})" : $"Zurück zum Aushang in {_w.Settlements[q.Settlement].Name}";
 
     /// <summary>Händlervermittlung: Aufträge des Handelspostens annehmen und dort abgeben. Ab Stufe 5 erst mit Ruf.</summary>
-    private void OpenTraderQuests(int id)
-    {
-        var t = _w.Traders[id];
-        var st = _traders[id];
-        int lvl = Trade.RepLevel(st.Rep);
-        var offers = _w.Quests.Where(q => q.Trader == id).ToList();
-        var buttons = new List<(string, Action)>();
-        var sb = new System.Text.StringBuilder();
-        var active = _quests.Active >= 0 ? _w.Quests[_quests.Active] : null;
-        if (active != null && active.Trader == id)
-        {
-            _quests.Evaluate(active, FactsFor(active));
-            if (_quests.Stage == QuestLog.Ready)
-            {
-                sb.Append($"{active.Giver}:\n{active.DoneText}\n\nDer Händler legt dir hin:");
-                foreach (var r in active.Rewards)
-                {
-                    var rr = r;
-                    buttons.Add(($"{r.Label}: {string.Join(", ", r.Items.Select(x => $"{x.n} × {Inventory.Defs[x.id].Name}"))}", () => CompleteQuest(active, rr)));
-                }
-            }
-            else
-            {
-                sb.Append($"Dein Auftrag über {t.Name}:\n{active.Text}\n\nNoch nicht erledigt.");
-                buttons.Add(("Auftrag aufgeben (gilt als gescheitert)", () => { AbandonQuest(active); OpenTraderQuests(id); }));
-                buttons.Add(("Zurück zum Handel", () => OpenTrader(id)));
-            }
-        }
-        else
-        {
-            var open = offers.Where(_quests.IsOpen).ToList();
-            if (open.Count == 0) sb.Append("Der Händler hat gerade nichts für dich.");
-            foreach (var q in open.OrderBy(q => q.Tier))
-            {
-                bool locked = lvl < q.MinRepLevel;
-                sb.Append($"Stufe {q.Tier}/6 ({QuestGen.TierNames[q.Tier]}) · {q.Title} · {q.Giver}" + (q.TimeLimit > 0 ? $" · EILIG: {TimeLeft(q)} Zeit" : "") + (locked ? $" · erst ab Ruf „{Trade.RepName(q.MinRepLevel)}“" : "") + $":\n{q.Text}\n\n");
-            }
-            if (active != null) sb.Append($"Du hast schon einen Auftrag von {active.Giver} ({ReturnPlace(active)}). Erst erledigen oder dort aufgeben.");
-            else foreach (var q in open.Where(q => lvl >= q.MinRepLevel).OrderBy(q => q.Tier)) { var qq = q; buttons.Add(($"Annehmen: {q.Title} (Stufe {q.Tier})", () => AcceptQuest(qq))); }
-            int done = offers.Count(q => _quests.Done.Contains(q.Id));
-            if (done > 0) sb.Append($"\nFür diesen Händler erledigt: {done}.");
-            buttons.Add(("Zurück zum Handel", () => OpenTrader(id)));
-        }
-        buttons.Add(("Schließen", CloseDialog));
-        _hud.ShowDialog($"Aufträge · {t.Name}", sb.ToString().TrimEnd(), buttons);
-        _dialogOpen = true;
-        _player.Frozen = true;
-        Input.MouseMode = Input.MouseModeEnum.Visible;
-    }
+    private void OpenTraderQuests(int id) => OpenQuestWindow(-1, id);
 
     /// <summary>Handelsdialog (Kapitel 09 Handel): Kaufen aus dem Bestand, Verkaufen bis zur Ankaufsgrenze.</summary>
     private void OpenTrader(int id, string note = null)
@@ -3144,16 +3218,17 @@ public partial class Main : Node3D
 
     private void CloseDialog()
     {
+        CloseWindow();
         _hud.HideDialog();
         _dialogOpen = false;
         if (!_paused) { _player.Frozen = false; Input.MouseMode = Input.MouseModeEnum.Captured; }
     }
 
-    private void AcceptQuest(QuestDef q)
+    private void AcceptQuest(QuestDef q, bool close = true)
     {
         _quests.Accept(q, _clock.TotalHours);
         _questWave = 0;
-        CloseDialog();
+        if (close) CloseDialog();
         _hud.Message($"Auftrag angenommen: {q.Title}.", _now, 5);
         UpdateQuest(_player.GlobalPosition);
     }
@@ -3167,16 +3242,17 @@ public partial class Main : Node3D
         _hud.SetQuest(null);
     }
 
-    private void CompleteQuest(QuestDef q, Reward r)
+    private string CompleteQuest(QuestDef q, Reward r, bool close = true)
     {
-        if (q.Type == QuestType.Bergen && !_player.Inv.Take("auftragsgut")) { CloseDialog(); return; }
-        if (q.Type == QuestType.Liefern && !_player.Inv.Take(q.Item, q.Count)) { CloseDialog(); return; }
+        if (q.Type == QuestType.Bergen && !_player.Inv.Take("auftragsgut")) { if (close) CloseDialog(); return "Das Auftragsgut fehlt im Rucksack."; }
+        if (q.Type == QuestType.Liefern && !_player.Inv.Take(q.Item, q.Count)) { if (close) CloseDialog(); return $"Es fehlen {Inventory.Defs[q.Item].Name}."; }
         ClearQuestMarks();
         foreach (var (id, n) in r.Items) _player.Inv.Add(id, n);
         _quests.Complete(q, r);
         if (q.Trader >= 0) _traders[q.Trader].Rep += 1 + q.Tier / 2;   // Händlerruf
-        CloseDialog();
+        if (close) CloseDialog();
         _hud.SetQuest(null);
         _hud.Message($"Belohnung: {r.Label}. Last jetzt {_player.Inv.Mass:0.0} kg.", _now, 6);
+        return null;
     }
 }

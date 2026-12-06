@@ -19,6 +19,16 @@ public sealed class ZombieSim
     public const float NearDist = 70f, MidDist = 220f;
 
     public readonly float[] X = new float[Capacity], Z = new float[Capacity], Y = new float[Capacity];
+    /// <summary>Lage vor dem letzten Takt (Zwischenbild im Renderer, QS-A25).</summary>
+    public readonly float[] PX = new float[Capacity], PZ = new float[Capacity], PY = new float[Capacity];
+
+    /// <summary>Zwischenlage für das Bild: zwischen letztem und aktuellem Takt gemischt, große Sprünge ohne Mischung.</summary>
+    public void Lerped(int i, float f, out float x, out float y, out float z)
+    {
+        float dx = X[i] - PX[i], dz = Z[i] - PZ[i];
+        if (f >= 1f || dx * dx + dz * dz > 4f) { x = X[i]; y = Y[i]; z = Z[i]; return; }
+        x = PX[i] + dx * f; y = PY[i] + (Y[i] - PY[i]) * f; z = PZ[i] + dz * f;
+    }
     public readonly float[] Heading = new float[Capacity], Speed = new float[Capacity], Hp = new float[Capacity];
     public readonly float[] TX = new float[Capacity], TZ = new float[Capacity], Timer = new float[Capacity];
     public readonly float[] HomeX = new float[Capacity], HomeZ = new float[Capacity];
@@ -27,6 +37,8 @@ public sealed class ZombieSim
     public readonly float[] Moving = new float[Capacity];
     public readonly int[] HordeId = new int[Capacity];
     public readonly short[] BunkerId = new short[Capacity];
+    public readonly byte[] OnDeck = new byte[Capacity];
+    private readonly byte[] _deckLeg = new byte[Capacity];  // Böschung neben der Brücke schon erreicht      // auf einer Brückenplatte (sonst Gelände darunter)
     public readonly byte[] Storey = new byte[Capacity];       // Geschoss im Haus (0 Erdgeschoss, 1 Obergeschoss)
     private readonly float[] _stairT = new float[Capacity];   // Lage auf der Treppe 0..1, -1 = nicht auf der Treppe
     public float StairT(int i) => _stairT[i];
@@ -54,6 +66,8 @@ public sealed class ZombieSim
     private readonly Stack<List<int>> _listPool = new();
 
     public event Action<int> OnDied;
+    /// <summary>Platz neu belegt (Effekte zurücksetzen, VFX V1).</summary>
+    public event Action<int> OnSpawned;
     /// <summary>Schutzgebiete der Handelsposten (Kapitel 09 Handel): Befallene betreten sie nicht und greifen dort nicht an.</summary>
     public readonly List<(Vector2 c, float r)> SafeZones = new();
     public bool InSafeZone(float x, float z, float margin = 0f)
@@ -78,8 +92,10 @@ public sealed class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; _stairT[i] = -1;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
+        PX[i] = X[i]; PY[i] = Y[i]; PZ[i] = Z[i];
         Active++;
+        OnSpawned?.Invoke(i);
         return i;
     }
 
@@ -102,7 +118,7 @@ public sealed class ZombieSim
     }
 
     /// <summary>Gefallene Figur: liegt nach dem Tod noch eine Weile (Darstellung), Umfallen in den ersten 0,9 s.</summary>
-    public struct Corpse { public float X, Y, Z, Heading, Scale, Age; public byte Tint; }
+    public struct Corpse { public float X, Y, Z, Heading, Scale, Age, Gore; public byte Tint; }
     public const int CorpseCap = 256;
     public const float CorpseLife = 150f;
     public readonly Corpse[] Corpses = new Corpse[CorpseCap];
@@ -112,7 +128,7 @@ public sealed class ZombieSim
     public void Kill(int i)
     {
         if (State[i] == ZState.Free) return;
-        Corpses[_corpseNext] = new Corpse { X = X[i], Y = Y[i], Z = Z[i], Heading = Heading[i], Scale = Scale[i], Tint = Tint[i], Age = 0 };
+        Corpses[_corpseNext] = new Corpse { X = X[i], Y = Y[i], Z = Z[i], Heading = Heading[i], Scale = Scale[i], Tint = Tint[i], Age = 0, Gore = LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f };   // Leiche behält Blut und Wunden
         _corpseNext = (_corpseNext + 1) % CorpseCap; CorpseCount = Math.Min(CorpseCount + 1, CorpseCap);
         OnDied?.Invoke(i);
         if (HordeId[i] >= 0) _hordes.ReportLoss(HordeId[i]);
@@ -165,6 +181,7 @@ public sealed class ZombieSim
     {
         for (int c = 0; c < CorpseCount; c++) Corpses[c].Age += dt;
         _tick++;
+        Array.Copy(X, PX, Capacity); Array.Copy(Y, PY, Capacity); Array.Copy(Z, PZ, Capacity);
         Attacks.Clear();
         DoorHits.Clear();
         BuildHits.Clear();
@@ -274,7 +291,7 @@ public sealed class ZombieSim
                 if (lod == 2)
                 {
                     // Fernsimulation: entlang der Route fortschreiben
-                    X[i] = target.X; Z[i] = target.Y; Y[i] = _w.Height(X[i], Z[i]);
+                    X[i] = target.X; Z[i] = target.Y; Y[i] = GroundY(i, Y[i]);
                     Moving[i] = 1f;
                     return;
                 }
@@ -305,8 +322,37 @@ public sealed class ZombieSim
             else if (want == House[i]) _climb[i] = 0;
         }
         if (stairMove) { Moving[i] = speed; Anim[i] += dt * (0.5f + speed * 2.4f); return; }
+        // Brücken: wer unten steht, läuft über die Auffahrt hinauf, wer oben steht, über die Auffahrt hinunter
+        if (speed > 0 && House[i] < 0 && State[i] == ZState.Chase && p.Valid && p.Bunker < 0 && _w.Bridges.Count > 0)
+        {
+            var pb = _w.DeckAt(p.Pos.X, p.Pos.Z);
+            bool playerUp = pb != null && p.Pos.Y > pb.DeckY - 1.2f;
+            var me = new Vector2(X[i], Z[i]);
+            if (playerUp) _deckLeg[i] = 0;
+            if (playerUp && OnDeck[i] == 0)
+            {
+                var e = WorldGen.BridgeEnd(pb, me);
+                if (MathF.Abs(_w.Height(X[i], Z[i]) - pb.DeckY) > 1.5f || me.DistanceTo(e) > 6f) { gx = e.X; gz = e.Y; }
+            }
+            else if (!playerUp && OnDeck[i] == 1)
+            {
+                var ob = _w.DeckAt(X[i], Z[i], 0.5f);
+                if (ob != null && MathF.Abs(p.Pos.Y - ob.DeckY) > 1.5f) { var e = WorldGen.BridgeEnd(ob, me, 9f); gx = e.X; gz = e.Y; }
+            }
+            else if (!playerUp && _deckLeg[i] == 0 && Y[i] > p.Pos.Y + 1.5f && _w.DeckAt(X[i], Z[i], 16f) is { } nb)
+            {
+                // auf dem Damm neben der Platte: seitlich die Böschung hinab, nicht wieder auf die Brücke
+                var end = WorldGen.BridgeEnd(nb, me, 9f);
+                var ed = WorldGen.BridgeEndDir(nb, end);
+                var perp = new Vector2(-ed.Y, ed.X);
+                float side = MathF.Sign((p.Pos.X - end.X) * perp.X + (p.Pos.Z - end.Y) * perp.Y);
+                if (side == 0) side = 1;
+                var e = end + perp * side * (nb.Width / 2 + 10f);
+                if (me.DistanceTo(e) > 2f) { gx = e.X; gz = e.Y; } else _deckLeg[i] = 1;
+            }
+        }
         // Wasser bremst (Gewässer, Kapitel 10b/11b): ab knietief langsamer, im tiefen Wasser stark
-        if (speed > 0 && lod < 2 && House[i] < 0 && _w.Ponds.Count > 0)
+        if (speed > 0 && lod < 2 && House[i] < 0 && _w.HasWater)
         {
             float wd = _w.WaterDepth(X[i], Z[i]);
             if (wd > 0.3f) speed *= MathF.Max(0.3f, 1f - (wd - 0.3f) * 0.6f);
@@ -344,7 +390,7 @@ public sealed class ZombieSim
                 AttackCd[i] = 1.25f;
                 BuildHits.Add((box, i, 8f + Hp[i] * 0.02f));
             }
-            Y[i] = _w.Height(X[i], Z[i]);
+            Y[i] = GroundY(i, Y[i]);
         }
         Anim[i] += dt * (0.5f + Moving[i] * 2.4f);
     }
@@ -487,6 +533,17 @@ public sealed class ZombieSim
     }
 
     /// <summary>Bewegung innerhalb einer Anlage: Räume und Türen statt Gelände, Wahrnehmung nur in derselben Anlage.</summary>
+    /// <summary>Standhöhe draußen: Brückenplatte, wenn man von der Auffahrt kommt (vorher schon oben), sonst Gelände.</summary>
+    private float GroundY(int i, float prevY)
+    {
+        float h = _w.Height(X[i], Z[i]);
+        if (_w.Bridges.Count == 0) { OnDeck[i] = 0; return h; }
+        var br = _w.DeckAt(X[i], Z[i]);
+        if (br != null && (OnDeck[i] == 1 || (_deckLeg[i] == 0 && prevY > br.DeckY - 1.2f && WorldGen.NearBridgeEnd(br, new Vector2(X[i], Z[i]))))) { OnDeck[i] = 1; _deckLeg[i] = 0; return br.DeckY; }
+        OnDeck[i] = 0;
+        return h;
+    }
+
     private void BunkerStep(int i, float dt, byte lod, PlayerSense p, float dist, Random rnd)
     {
         var b = _w.Bunkers[BunkerId[i]];

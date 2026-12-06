@@ -52,7 +52,9 @@ public sealed partial class WorldGen
     public float WaterDepth(float x, float z)
     {
         var p = PondAt(x, z, 1.5f);
-        return p == null ? 0f : MathF.Max(0, p.Level - Height(x, z));
+        if (p != null || Land == null) return p == null ? 0f : MathF.Max(0, p.Level - Height(x, z));
+        float lv = WaterLevelAt(x, z);
+        return float.IsNaN(lv) ? 0f : MathF.Max(0, lv - Height(x, z));
     }
 
     /// <summary>
@@ -123,6 +125,7 @@ public sealed partial class WorldGen
                 if (MathF.Abs(x) > Half - 40 || MathF.Abs(z) > Half - 40) return false;
                 if (Obstacles.Inside(x, z, village ? 4f : 12f)) return false;
                 if (RoadMask(x, z) > 0.0f) return false;
+                if (Land != null && (LakeIndex(x, z) >= 0 || RiverBankDistance(x, z) < 8f)) return false;
                 if (!village && SettlementAt(x, z, 25f) != null) return false;
                 if (Bunkers.Any(b => b.Bounds.Grow(15f).HasPoint(new Vector3(x, b.Bounds.GetCenter().Y, z)))) return false;
             }

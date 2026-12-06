@@ -24,11 +24,19 @@ Stand 06.12.2026. Diese Fassung übernimmt die Vorgaben des Auftraggebers vom 06
 
 Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das Bildbudget sinkt von 8,33 ms auf rund 6,99 ms. Alle Einträge sind angepasst.
 
+Vorspann: Ausnahme für die eigenen Mod-Waffen des Auftraggebers im Privatprojekt. Teile mit roter Lizenz sind gekennzeichnet und werden vor jeder Weitergabe ersetzt.
+
+01, 01e, 03 und 03a: Weltplan vom 06.12.2026: sieben Biome mit Gefahrenstufe nach außen und mit der Höhe, Landschaft aus Großform, Erosion, Flüssen, Seen und Wäldern, automatische Stimmigkeitsprüfung über 20 Seeds, Großwetterlage mit Ausprägung je Biom, Biomgefahren und Stürme ab Umsetzungsstufe W5. Neue Rolle Welt-Designer.
+
 01d und 04d: Alle Gebäude der Welt bestehen aus denselben herstellbaren Blöcken wie Spielerbauten. Es gibt keine fertigen Hausmodelle. Jede Gebäude- und POI-Art gibt es in drei Zuständen.
 
 04d: Mindestens so viele Blockvarianten wie im Vorbild, formgenaue Kollision für Blöcke, Möbel und Stationen, frei platzierbare Deko.
 
 04a und 04c: Megascans-Oberflächen für Blöcke, Daz 3D für Massen-Zombies verworfen, Assets aus einem Guss, Buchenwald-Referenzbilder verbindlich.
+
+04e: Freigegebene Physik-Erweiterungen für Ragdoll, Stoff und Haare, Bruchstücke, Auftrieb und Fahrzeuge. Blut, Regen, Schnee und Rauch mit gemeinsamem Windwert.
+
+04, 04d und 08: Block-Limit mit Grundgestein und Baugrenze, nutzbare Sitzmöbel, Deko auf sinnvollen Abstellflächen, Kamine als Station und in Häusern, echte Krater bei Zerstörungsstufen.
 
 05: Bäume lassen sich fällen, jeder Abbau gibt Material.
 
@@ -40,7 +48,17 @@ Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das 
 
 12 und 12a: Die Oberfläche orientiert sich sehr stark an Undead Legacy, mit eigenen Grafiken.
 
-13e und 13f: Neue Rollen UI-Designer und VFX Artist. Der Beta-Test läuft in der Cloud, der PC dient der Leistungsmessung. Entwicklungsstand und Reihenfolge aktualisiert.
+02: Spielermodell mit Animationen in der Ich-Perspektive (bei Gelegenheit), Leiter flüssig benutzbar.
+
+04c und 04d: Asset-Pipeline mit Megascans, Poly Haven, Unreal 5.8 nur für Unreal-Pakete, Texturen in 2K. Blocktexturen nahtlos ohne Kachelmuster.
+
+10: Zombies laufen über Brücken und Auffahrten.
+
+04d und 10e: Vier sichtbare Zerstörungsstufen je Block, Optimierungen ohne Qualitätsverlust, Raytracing und Pathtracing als spätere Zusatzoption.
+
+12a: Schnellleiste mit 10 Plätzen, Hauptmenü mit Hintergrundbild, Karte als Luftbild im Kartenfenster nach Vorbild. Die UI-Tafeln sind abgenommen.
+
+13e und 13f: Neue Rollen UI-Designer, VFX Artist, Welt-Designer und Technical Artist für Optik und Bildqualität. Der Beta-Test läuft in der Cloud und prüft auch die Optik anhand von Screenshots, der PC dient der Leistungsmessung. Entwicklungsstand und Reihenfolge aktualisiert.
 
 Änderungen in Version 17
 
@@ -62,13 +80,13 @@ Vorspann und 13f: Neue Reihenfolge. Zuerst Welt, Gebäude und Zombies, Fahrzeuge
 
 Neu 13f: Entwicklungsstand der Meilensteine M1 und M2 und die weitere Meilensteinfolge.
 
-Technische Grundlage · neu in v17
+Technische Grundlage · neu in v17 · geändert in v18
 
-LordSurvival entsteht mit der Engine Godot 4 und C# (.NET) als eigenständiges Windows-Projekt im Stammordner I:\LordSurvival. Das Projekt wird von Grund auf neu aufgebaut. Dateien der vorhandenen 7-Days-to-Die-Installation und ihrer Mods werden weder übernommen noch verändert. Ein Wechsel der Godot-Version innerhalb von Godot 4 setzt einen bestandenen Build, die Tests und eine Vergleichsmessung nach 10d voraus.
+LordSurvival entsteht mit der Engine Godot 4 und C# (.NET) als eigenständiges Windows-Projekt im Stammordner I:\LordSurvival. Das Projekt wird von Grund auf neu aufgebaut. Dateien der vorhandenen 7-Days-to-Die-Installation und ihrer Mods werden weder übernommen noch verändert. Ein Wechsel der Godot-Version innerhalb von Godot 4 setzt einen bestandenen Build, die Tests und eine Vergleichsmessung nach 10d voraus. Ausnahme seit 06.12.2026: LordSurvival ist ein reines Privatprojekt. Der Auftraggeber hat die Übernahme seiner eigenen 7-Days-to-Die-Mod-Waffen beauftragt, etwa Makarov, Malorian und Rainier AK. Teile mit roter Lizenz sind privat erlaubt, müssen aber in LIZENZEN.md gekennzeichnet sein und vor jeder Weitergabe ersetzt werden, auch vor einer Weitergabe an den Koop-Partner.
 
-Vorbilder und eigene Inhalte · neu in v17
+Vorbilder und eigene Inhalte · neu in v17 · geändert in v18
 
-Spielmechaniken dürfen sich an 7 Days to Die und Undead Legacy, Project Zomboid, Rust und SnowRunner orientieren. Karten, Orte, Namen, Auftraggeber, Texte, Modelle, Materialien, Klänge und Oberflächen sind eigene Entwürfe. Daten, Texte oder Dateien dieser Spiele werden nicht übernommen.
+Spielmechaniken dürfen sich an 7 Days to Die und Undead Legacy, Project Zomboid, Rust und SnowRunner orientieren. Karten, Orte, Namen, Auftraggeber, Texte, Modelle, Materialien, Klänge und Oberflächen sind eigene Entwürfe. Daten, Texte oder Dateien dieser Spiele werden nicht übernommen. Ausnahme für die Mod-Waffen des Auftraggebers siehe Technische Grundlage und LIZENZEN.md.
 
 Priorität · neu in v17
 
@@ -80,9 +98,9 @@ Weltwahl
 
 Vorgefertigte Karten und reproduzierbare Zufallswelten unterstützen. Seed, Größe, Generatorversion, Höhenfeld, Wasser, Straßen, Städte, Bezirke und Händlerstandorte speichern. Geländeübergänge an Grundstücksgrenzen angleichen.
 
-Regionen
+Regionen · geändert in v18
 
-Wald, verbrannten Wald, Wüste, Schnee und Ödland mit eigenen Ressourcen, Gefahren, Geräuschen und Beuteprofilen ausstatten. Kartennebel, Höhenangabe, Wegpunkte, Gruppenmarker und Kompass synchronisieren.
+Wald, verbrannten Wald, Wüste, Schnee und Ödland mit eigenen Ressourcen, Gefahren, Geräuschen und Beuteprofilen ausstatten. Kartennebel, Höhenangabe, Wegpunkte, Gruppenmarker und Kompass synchronisieren. Ausgestaltet als sieben Biome nach 01e.
 
 Zeit
 
@@ -188,11 +206,49 @@ Abnahme
 
 Über mehrere Seeds kommt jede POI-Art in allen drei Zuständen vor. Jeder Zustand ist begehbar, Aufträge darin sind erfüllbar, und nach Speichern und Laden ist der Zustand gleich.
 
+01e Landschaft, Biome und Stimmigkeit · neu in v18
+
+Grundsatz
+
+Die Welt setzt sich immer stimmig und realistisch zusammen. Flüsse fließen bergab, Orte liegen an sinnvollen Stellen, und Übergänge sind weich. Die Mechanik folgt dem Vorbild mit Biomen, deren Gefahr vom Start nach außen steigt. Inhalte und Namen sind eigen und passen zu einer mitteleuropäischen Welt. Grundlage ist der vom Auftraggeber am 06.12.2026 abgenommene Weltplan: https://claude.ai/artifact/8jz6ReahdYKxh2W7fWdpEi.
+
+Reihenfolge der Entstehung
+
+Erst die Großform mit ein bis zwei Gebirgszügen, Graten, Pässen, Mittelgebirge, Hochebenen, Becken und Ebenen. Dann Erosion, die Täler und Rinnen gräbt und Schwemmfächer ablegt. Dann das Wasser: Quellen im Gebirge, Bäche vereinigen sich zu Flüssen, die immer dem Gefälle folgen, in der Ebene mäandern und im Gebirge Schluchten schneiden. Seen liegen in echten Senken mit Abfluss, Moore in nassen Mulden, Stauseen hinter Dämmen in engen Tälern. Danach Biome und Wälder nach Höhe und Hangneigung, zuletzt Orte, Gebäude und Straßen.
+
+Sieben Biome
+
+Buchenwald als Start in der Kartenmitte, Gefahrenstufe 1. Flussaue und Moor, Stufe 2. Bergwald mit Fichte und Tanne, Stufe 2. Waldbrandgebiet, Stufe 3. Tagebau und Dünen als Wüste, Stufe 3. Hochgebirge mit Schnee, Stufe 4. Ödland und Sperrzone, Stufe 5. Die Gefahrenstufe steigt mit dem Abstand vom Start und mit der Höhe. Jedes Biom hat eigene Geländeform, Ressourcen, Beutetabellen mit Aufschlag je Stufe, Zombievarianten und Klänge.
+
+Biomgefahren
+
+Hitze im Tagebau, Kälte im Hochgebirge, Gift und Strahlung im Ödland, Rauch und Glut im Brandgebiet, Nässe und Unterkühlung im Moor. Sie wirken über die Zustände nach Kapitel 02 und lassen sich mit passender Kleidung und Ausrüstung abwehren. Biomgefahren und Stürme kommen mit der Umsetzungsstufe W5.
+
+Orte je Biom
+
+Die Stadt liegt an einem Fluss in einer Ebene, Kleinstädte an Brücken und Kreuzungen, Dörfer in Tälern und an Bächen, Höfe am Waldrand, Hütten im Wald und im Gebirge. Jedes Biom bringt eigene POI-Arten mit, etwa Mühle und Staudamm in der Aue, Sägewerk und Steinbruch im Bergwald, Berghotel und Wetterstation im Hochgebirge, Chemiewerk und Sperrgrenze im Ödland. Das Biom verschiebt die Anteile der Zustände nach 01d. Gebaut wird aus Blöcken nach 04d.
+
+Stimmigkeitsregeln
+
+Kein Flussabschnitt steigt. Jeder See hat einen Abfluss oder liegt als abflussloses Becken in trockener Lage. Schnee nur in der Höhe, Wüste nur in trockenen Ebenen und Becken, Moor nur in feuchten Senken. Biomübergänge sind 150 bis 400 m breite Mischzonen ohne harte Kante, Brandgebiet und Ödland grenzen nicht an Schnee. Orte liegen nie auf Graten oder in Hochwassersenken. Straßen meiden steile Hänge, queren Flüsse über Brücken und führen über Pässe. Für 3 km und später 8 bis 10 km gelten dieselben Regeln. Grundgestein und Baugrenze folgen dem Block-Limit nach Kapitel 04.
+
+Abnahme
+
+Eine automatische Prüfung läuft über mindestens 20 Seeds und schreibt jede Regel in einen Weltbericht. Je Umsetzungsstufe W1 bis W6 gibt es eine Übersichtskarte über sechs Seeds und Vorschaubilder aus dem Spiel. Danach prüft die QS, zuletzt nimmt der Auftraggeber ab. Eine neue Generatorversion lässt gespeicherte Welten unverändert.
+
 02 Überleben und Spielfigur
 
 Bewegung
 
 Gehen, Sprinten, Ducken, Springen, Klettern, Schwimmen und Fahrzeugwechsel verbinden. Kollision, Fallhöhe, Atemluft, Traglast und Ausdauer beeinflussen die jeweils zulässige Bewegung.
+
+Spielermodell · neu in v18 · bei Gelegenheit
+
+Die Spielfigur erhält ein eigenes Modell mit Animationen. In der Ich-Perspektive stehen Arme und Hände im Fokus: Greifen, Schlagen, Bauen, Klettern und Benutzen sind sichtbar animiert. Beim Blick nach unten ist der eigene Körper zu sehen. Umsetzung bei Gelegenheit, nach den Spielinhalten.
+
+Leiter · neu in v18
+
+Leitern lassen sich flüssig benutzen: hinauf, hinunter, mittendrin anhalten, oben und unten ohne Hängenbleiben ein- und aussteigen und von der Leiter abspringen.
 
 Versorgung
 
@@ -238,9 +294,9 @@ Eine Route vom Fahrzeug über einen selbst gebauten Vorsprung, Fenster und Dach 
 
 03 Wetter und Biome
 
-Klima
+Klima · geändert in v18
 
-Tageszeit, Bewölkung, Wind, Regen, Schnee, Gewitter, Nebel, Nässe und Innenraumschutz koppeln. Übergänge lokal darstellen. Der Server bestimmt spielrelevante Zustände.
+Tageszeit, Bewölkung, Wind, Regen, Schnee, Gewitter, Nebel, Nässe und Innenraumschutz koppeln. Übergänge lokal darstellen. Der Server bestimmt spielrelevante Zustände. Ausprägung je Biom nach 03a.
 
 Biomefortschritt
 
@@ -254,11 +310,33 @@ Probe
 
 Während einer Warnung eine Biomgrenze überqueren, Schutz aufsuchen und erneut verbinden. Dauer, Symbole und Belastung für beide Spieler protokollieren.
 
+03a Großwetterlage je Biom und Stürme · neu in v18
+
+Großwetterlage
+
+Die Welt hat eine Großwetterlage aus der Weltuhr. Jedes Biom setzt sie eigen um: Regen wird im Hochgebirge zu Schnee, im Tagebau zu Staubwind, im Brandgebiet zu Ascheregen, im Ödland zu saurem Regen. Nebel liegt dicht in der Aue, in Tälern des Bergwalds und als Giftnebel im Ödland. Der Wetterzustand ist spielrelevant, wird gespeichert und im Koop vom Server bestimmt.
+
+Temperatur
+
+Die Temperatur ergibt sich aus Biom, Höhe mit rund 0,65 Grad weniger je 100 m, Tageszeit, Wetter und Innenraum. Kleidung, Feuer und Getränke gleichen aus.
+
+Stürme
+
+Unwetter im Buchenwald und in der Aue, Sturmwurf im Bergwald, Glutsturm im Brandgebiet, Sandsturm im Tagebau, Schneesturm im Hochgebirge und Giftwolke im Ödland. Ablauf nach Kapitel 03: Warnung etwa zehn Spielminuten vorher mit Symbol und Klang, Beginn, Belastung nur im Freien, Schutzsuche in Gebäuden oder Fahrzeugen, Entwarnung. Stürme nur in Biomen ab Gefahrenstufe 2, umgesetzt mit Stufe W5.
+
+Übergänge
+
+Beim Aufstieg geht Regen in Schneeregen und dann Schnee über. Am Rand des Tagebaus wird Regen zu Staubwind. Schnee bleibt in der Höhe liegen und taut tiefer unten. Nässe macht Erde zu Schlamm nach Kapitel 11b.
+
 04 Voxel, Baustatik und Eigentum
 
 Bearbeiten · geändert in v18
 
 Terrain und geformte Baublöcke unterscheiden. Auswahl, Kopieren von Form und Drehung, Platzierungsvorschau, Varianten, Farbe, Texturseiten, Materialstufen, Beschädigung, Reparatur und Rückbau unterstützen. Gebäude der Welt und Spielerbauten verwenden denselben Blockbaukasten nach 04d.
+
+Block-Limit · neu in v18
+
+Das Grundgestein liegt am tiefsten Geländepunkt minus 160 m und höchstens 16 m unter dem tiefsten Bunkerboden. Die Baugrenze ist der größere Wert aus Grundgestein plus 256 m und höchstem Gipfel plus 48 m. Unterhalb des Grundgesteins wird nicht gegraben, oberhalb der Baugrenze nicht gebaut. Die Regel ist mit dem Welt-Designer abgestimmt und gilt auch für 01e.
 
 Statik
 
@@ -358,6 +436,10 @@ Asset-Quellen · neu in v18
 
 Blockoberflächen stammen aus Megascans. Die Lizenz für die Verwendung in Godot wird vor jedem Kauf geprüft und in LIZENZEN.md festgehalten. Daz 3D ist für Massen-Zombies verworfen. Zum Testen dienen Zombies aus MakeHuman/MPFB (CC0) mit Mixamo-Animationen, professionelle Modelle folgen für die Endfassung. Alle gekauften oder gewählten Assets müssen optisch aus einem Guss sein und dürfen nicht zusammengewürfelt wirken. Von neuen sichtbaren Inhalten werden immer Vorschaubilder erstellt.
 
+Asset-Pipeline · neu in v18
+
+Quelldateien aus Megascans und Poly Haven liegen unverändert in einem Ordner _quellen, getrennt von den aufbereiteten Spieldateien. Texturen kommen in 2K ins Spiel. Unreal Engine 5.8 wird nur für Pakete genutzt, die es ausschließlich als Unreal-Projekt gibt. Der Export daraus läuft per Remote Control auf dem PC des Auftraggebers. Jede Quelle steht mit Lizenz in LIZENZEN.md.
+
 04d Blockbaukasten und Gebäude aus Blöcken · neu in v18
 
 Grundsatz
@@ -372,9 +454,29 @@ Formgenaue Kollision
 
 Blöcke, Möbel und Stationen haben eine Kollision nach ihrer tatsächlichen Form, keine Würfel-Kollision. Treppen haben ein Stufenprofil, Schrägen einen Keil, Platten und Wände flache Körper. Möbel und Stationen erhalten eine passende Hülle aus ihrem Modell. Man kann unter einem Tisch hindurchkriechen und neben einem Ofen stehen, wo Platz ist.
 
+Zerstörungsstufen
+
+Jeder Block und jedes Bauteil zeigt Schaden in vier sichtbaren Stufen, ab 75, 50, 25 und 10 Prozent Zustand. Kanten brechen aus, Risse und Abplatzer passen zum Material. Beim Wechsel der Stufe fallen Brocken und Staub. Beschädigte Blöcke verlieren dabei echte Stücke, zufällig je Block, mit 1, 2, 3 oder 5 Kratern je Stufe. Die Bruchflächen zeigen das Innenmaterial. Die Krater entstehen als geschlossenes Netz aus einem Distanzfeld. Ein Test prüft Wasserdichtheit, Ausrichtung und Hülle. Reparieren setzt die Stufe zurück.
+
+Sitzmöbel
+
+Auf Stühle, Sessel, Sofas, Bänke und ähnliche Möbel kann man sich setzen. Taste E, jedes Möbel hat feste Sitzpunkte, Aufstehen durch Bewegung. Das gilt für Möbel der Welt und für hergestellte Möbel. Die Sitzanimation liefert die Animations-Rolle.
+
+Kamine
+
+Fertige Kamine sind herstellbare Stationen nach Kapitel 08, mit Wärme, Kochen und Brennstoff wie beim Lagerfeuer. In den Häusern der Welt gibt es außerdem Kamine samt Schornstein aus Spielblöcken.
+
+Nahtlose Texturen
+
+Blocktexturen sind nahtlos. Auch über viele Blöcke hinweg darf kein sichtbares Kachelmuster entstehen. Dafür werden die Oberflächen über Weltkoordinaten oder triplanar projiziert und mit Verfahren gegen Kachelwiederholung kombiniert, etwa zufälliger Versatz, Drehung und Mischung mehrerer Varianten. Eine Wand aus zwanzig Blöcken wirkt wie eine durchgehende Fläche.
+
 Deko
 
 Deko aller Art, etwa Bilder, Lampen, Pflanzen, Flaschen und Kleinteile, liegt nicht im Raster. Sie lässt sich frei an Flächen platzieren, auch auf Feldern mit Werkbank, Ofen, Regal oder Tisch. Deko hat keine oder nur eine einfache Kollision.
+
+Deko auf Oberflächen
+
+Lampen, Pflanzen, Bilder und Kleinkram lassen sich dort abstellen, wo es Sinn ergibt: auf Tischen, Fensterbänken, Regalen und Schränken, am Boden und an der Wand. Das gilt beim Bauen durch den Spieler und bei der Einrichtung der POIs. Jedes Möbel und jede Fensterbank meldet ihre Abstellflächen. Die Belegungsregeln je Zimmer, POI, Zustand und Biom legt der Welt-Designer fest.
 
 Statik
 
@@ -387,6 +489,36 @@ Keine Einzelkörper je Block. Netze und Kollision werden je Abschnitt zusammenge
 Abnahme
 
 Ein Wohnhaus aus Blöcken Stück für Stück abbauen und mit selbst hergestellten Blöcken wieder aufbauen. Auf eine Werkbank eine Lampe stellen. Unter einem Tisch hindurchkriechen und eine Treppe ohne Ruckeln hinaufgehen. In der Innenstadt mit 600 Zombies die Bildzeiten messen.
+
+04e Physik-Erweiterungen · neu in v18
+
+Freigabe
+
+Der Auftraggeber hat am 06.12.2026 die folgenden Erweiterungen für Godot freigegeben. Grundlage ist die Übersicht https://claude.ai/artifact/1sWbVckvfUkVB1rHD2jU4g.
+
+Figuren
+
+Active Ragdoll (MIT) dient als Vorlage für Ragdoll und Trefferreaktion nach 10f. SpringBoneSimulator3D und Bone Cloth (MIT) bewegen Stoff, Kleidung und Haare von Zombies und Spielfigur.
+
+Zerstörung
+
+VoronoiShatter (MIT) erzeugt vorberechnete Bruchstücke für Blöcke und Bauteile nach 04d. ShatterKit ist optional.
+
+Wasser
+
+Bounded Buoyancy (MIT) liefert Auftrieb für Körper, Trümmer, Boote und Fahrzeuge im Wasser. Swell wird für die Wasseroberfläche beobachtet und erst nach Prüfung übernommen.
+
+Fahrzeuge
+
+Shift Advanced Vehicle Physics (MIT) ist die Grundlage der Fahrzeugphysik nach 11a bis 11j und kommt mit dem Meilenstein M3.
+
+Wetter und Effekte
+
+Blut, Regen, Schnee und Rauch laufen über Shader, Decals und Partikel. Ein gemeinsamer Windwert aus dem Wetter nach 03 und 03a bewegt Regen, Schnee, Rauch, Vegetation, Stoff und Haare gleich.
+
+Herkunft und Lizenz
+
+Jede Erweiterung kommt mit Quelle, Version und Lizenz in LIZENZEN.md. Die QS prüft jeden Eintrag vor der Übernahme. Jede Erweiterung muss das Leistungsziel nach 10d einhalten und wird mit derselben Messstrecke belegt.
 
 05 Rohstoffe, Nahrung und Wasser
 
@@ -458,7 +590,7 @@ Die Handherstellung läuft im Rucksack beziehungsweise Inventar. Das Inventarfen
 
 Stationen für Bauteile · neu in v18
 
-Bauteile und Blöcke entstehen an getrennten Stationen: Werkbank, Schmiede, Chemiestation, Betonmischer, Lagerfeuer und weitere Stationen nach Kapitel 08. Jede Station hat eigene Rezepte, Eingänge, Brennstoff oder Energie und Arbeitszeiten. Was eine Station braucht, kann nicht von Hand hergestellt werden.
+Bauteile und Blöcke entstehen an getrennten Stationen: Werkbank, Schmiede, Chemiestation, Betonmischer, Lagerfeuer und weitere Stationen nach Kapitel 08. Jede Station hat eigene Rezepte, Eingänge, Brennstoff oder Energie und Arbeitszeiten. Was eine Station braucht, kann nicht von Hand hergestellt werden. Der Kamin ist eine herstellbare Station mit Wärme, Kochen und Brennstoff wie das Lagerfeuer (04d).
 
 UL-Werkstatt
 
@@ -553,6 +685,10 @@ Biome, Tageszeit, Gebäudegruppen, wandernde Horden, anlockende Aktivitäten, Wi
 Wahrnehmung
 
 Geräusch, Sicht, Licht, Haltung und letzte bekannte Position koppeln. Wege nach Geländeänderungen neu bewerten. Bewegung, Hindernisinteraktion, Trefferreaktion und Animation zwischen Clients synchronisieren.
+
+Wege über Bauwerke · neu in v18
+
+Zombies laufen über Brücken, Auffahrten, Rampen und Treppen und finden so auch Wege auf Autobahn und Brücken. Sie fallen nicht durch, bleiben nicht an Kanten hängen und laufen nicht in die Luft.
 
 Konflikte
 
@@ -690,6 +826,10 @@ Diagnose
 
 Einblendung für Bildzeiten, CPU, GPU soweit messbar, Speicher, Warteschlangen, sichtbare Zombies und Serververzug bereitstellen. Bei Ausreißern Szene und laufende Aufgaben festhalten. Nach jeder Optimierung dieselbe Strecke wiederholen und Darstellung sowie Spielverhalten vergleichen.
 
+Optimierungen ohne Qualitätsverlust · neu in v18
+
+Alle Optimierungen, die Bildrate bringen, ohne sichtbar Qualität zu kosten, werden genutzt: Detailstufen (LOD), Verdeckungs-Culling, Bündeln von Zeichenaufrufen, Impostors für ferne Objekte sowie Multithreading von Simulation und Aufbau. Jede Optimierung wird mit Vergleichsbildern und derselben Messstrecke nach 10d belegt.
+
 Grafikoptionen · neu in v18 · später
 
 Erst später umsetzen, nach Absprache mit dem Auftraggeber. Das Einstellungsmenü erhält dann: Hochskalierung mit FSR 2, das Godot mitbringt, und DLSS über eine Streamline-Erweiterung, deren Aufwand vorher geprüft wird. Die DLSS-Erweiterung soll auch DLSS 5 unterstützen. Verfügbarkeit, SDK, Anbindung an Godot und Lizenz werden beim Umsetzen geprüft. Dazu Kantenglättung, Render-Skalierung und eine Bildratenbegrenzung.
@@ -697,6 +837,10 @@ Erst später umsetzen, nach Absprache mit dem Auftraggeber. Das Einstellungsmen�
 Anzeige und Synchronisation · neu in v18 · später
 
 Unterstützung für G-Sync und andere variable Bildwiederholraten (VRR, FreeSync). Anzeigemodus exklusives Vollbild, randloses Fenster oder Fenster. VSync aus, an, adaptiv oder Mailbox. Eine Bildratenbegrenzung knapp unter der Monitorfrequenz, damit G-Sync wirksam bleibt. Wahl von Monitor und Bildwiederholrate bei mehreren Monitoren. NVIDIA Reflex beziehungsweise ein Modus für niedrige Latenz, angebunden wie DLSS über Streamline. HDR-Ausgabe mit Helligkeitsabgleich. Machbarkeit in Godot und Treiberverhalten werden beim Umsetzen geprüft.
+
+Raytracing · neu in v18 · später
+
+Option in zwei Stufen. Stufe 1: einzelne Raytracing-Effekte wie Schatten, indirektes Licht und Spiegelungen, sobald Godot sie mitbringt. Stufe 2: Pathtracing als Ultra- oder Fotomodus. Beide nur als Zusatz: Die Pflicht von 143 echten FPS gilt ohne Raytracing, und die Optik ohne Raytracing muss allein überzeugen (04b). Die zerstörbare Welt mit Neuaufbau der Beschleunigungsstruktur nach Blockänderungen und die im Shader animierten Zombies werden beim Umsetzen gesondert geprüft. Die NVIDIA-RTX-Fassung von Godot wird beobachtet. Ein Wechsel der Engine-Fassung erfolgt nur nach 13a mit Build, Tests und Vergleichsmessung.
 
 Frame Generation · neu in v18 · später
 
@@ -1086,7 +1230,19 @@ Rucksack mit Herstellung nach 08, Ausrüstung und Charakter, Stationsfenster, H�
 
 Vorgehen
 
-Der UI-Designer legt je Fenster eine Vergleichstafel an: Vorbild als interne Referenz neben dem eigenen Entwurf. Erst nach Abnahme der Tafel wird das Fenster umgesetzt.
+Der UI-Designer legt je Fenster eine Vergleichstafel an: Vorbild als interne Referenz neben dem eigenen Entwurf. Erst nach Abnahme der Tafel wird das Fenster umgesetzt. Die ersten UI-Tafeln hat der Auftraggeber am 06.12.2026 abgenommen.
+
+Schnellleiste
+
+Der Gürtel beziehungsweise die Schnellleiste hat 10 Plätze. Sie werden mit den Tasten 1 bis 9 und 0 gewählt, außerdem mit dem Mausrad.
+
+Hauptmenü
+
+Ein richtiges Hauptmenü mit Hintergrundbild aus der eigenen Welt und Menüpunkten wie im Vorbild: neues Spiel, fortsetzen, laden, Koop, Optionen, Mitwirkende und Beenden. Die Optionen umfassen Grafik nach 10e, Anzeige, Ton, Steuerung und Spiel.
+
+Karte
+
+Das Kartenfenster entspricht in Aufbau und Bedienung dem Kartenfenster des Vorbilds. Es zeigt aber keine Pixelkarte, sondern ein detailliertes Luftbild der tatsächlichen Welt mit Gelände, Wald, Straßen, Gewässern und Gebäuden, aufgedeckt nach Kartenwissen. Wegpunkte, Marker, Aufträge und Händler liegen darüber.
 
 Abnahme
 
@@ -1230,11 +1386,19 @@ Legt Regeln, Balance, Zahlen, Auftragsinhalte und Texte fest. Nimmt Regelverhalt
 
 Grafiker · geändert in v18
 
-Verantwortet Modelle, Materialien, Licht und Konzeptgrafiken nach 04a bis 04c. Nimmt sichtbare Änderungen mit Darstellungstest und Vergleichsbildern ab.
+Verantwortet Modelle und Konzeptgrafiken nach 04a bis 04c. Nimmt neue Modelle mit Darstellungstest und Vergleichsbildern ab.
 
 UI-Designer · neu in v18
 
 Verantwortet Oberfläche und HUD nach 12 und 12a: Fensteraufbau, Bedienung, Symbole, Schrift und Vergleichstafeln zum Vorbild Undead Legacy. Nimmt jede Änderung an der Oberfläche ab.
+
+Welt-Designer · neu in v18
+
+Verantwortet die ganze Landschaft nach 01, 01a, 01d, 01e, 03 und 03a: Berge, Täler, Wälder, Seen, Flüsse, Dörfer, Städte, Gebäude und alles, was dazugehört. Sorgt dafür, dass sich die Welt immer stimmig und realistisch zusammensetzt. Nimmt den Weltgenerator mit Übersichtskarten und Stimmigkeitsbericht über 20 Seeds ab.
+
+Technical Artist · neu in v18
+
+Verantwortet Optik und Bildqualität: Licht, Schatten, Shader, Materialien, Nachbearbeitung, Himmel und Wetter, also alles Optische nach 04a bis 04d und 10e. Betreut die Asset-Pipeline einschließlich Unreal-Export per Remote Control. Nimmt jede optische Änderung mit Darstellungstest, Vergleichsbildern und Leistungsmessung ab.
 
 VFX Artist · neu in v18
 
@@ -1250,7 +1414,7 @@ Misst CPU, GPU, Speicher, Ladezeiten und Bildzeiten und trennt Messung von Vermu
 
 Beta-Tester · geändert in v18
 
-Spielt den integrierten Stand in der Cloud, reproduziert Fehler mit Schritten und prüft die Verständlichkeit. Der PC des Auftraggebers dient nur der Leistungsmessung.
+Spielt den integrierten Stand in der Cloud, reproduziert Fehler mit Schritten und prüft die Verständlichkeit. Prüft auch die Optik anhand von Screenshots, etwa Löcher in Gelände und Gebäuden, Figuren in T-Pose, HUD am Bildrand, Brücken und Leitern. Der PC des Auftraggebers dient nur der Leistungsmessung.
 
 Programmierer
 
@@ -1258,7 +1422,7 @@ Liefern abgegrenzte Änderungen an einer Komponente mit passenden Tests. Sie neh
 
 Abnahme nach Aufgabenart · geändert in v18
 
-Neue Gebäudeart: Designer, Grafiker, Performance und Beta. Neue Auftragsart: Designer, Beta und Controller. Leistungsänderung: Performance und Beta. Neue Klänge: Sound Artist und Beta. Speicherstand: Controller und Beta. Meilenstein: alle Rollen und zuletzt der Auftraggeber. Änderung an der Oberfläche: UI-Designer und Beta. Neue Effekte, Blut und Gore: VFX Artist, Performance und Beta.
+Neue Gebäudeart: Designer, Grafiker, Performance und Beta. Neue Auftragsart: Designer, Beta und Controller. Leistungsänderung: Performance und Beta. Neue Klänge: Sound Artist und Beta. Speicherstand: Controller und Beta. Meilenstein: alle Rollen und zuletzt der Auftraggeber. Änderung an der Oberfläche: UI-Designer und Beta. Neue Effekte, Blut und Gore: VFX Artist, Performance und Beta. Optik, Licht, Shader und Materialien: Technical Artist, Performance und Beta. Weltgenerator, Landschaft und Biome: Welt-Designer, Controller und Beta.
 
 Dokumente
 

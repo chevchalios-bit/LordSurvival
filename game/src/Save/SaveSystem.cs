@@ -33,6 +33,9 @@ public sealed class HordeRec
 
 public sealed class BackpackRec { public float X, Y, Z; public Dictionary<string, int> Items = new(); public Dictionary<string, List<float[]>> Durables; }
 
+/// <summary>Eigener Kartenwegpunkt (Master v18 12a Karte).</summary>
+public sealed class WaypointRec { public string Name; public float X, Z; }
+
 public sealed class TileRec { public long Key; public int Target, Alive, Killed, Repop; public double Last; }
 
 public sealed class SaveData
@@ -91,6 +94,7 @@ public sealed class SaveData
     public int MapSerial;
     public List<string> ChallengesDone = new();
     public List<int> Discovered = new();
+    public List<WaypointRec> Waypoints = new();
     // M2-25: Straßenzustand je Abschnitt (Base64, 0..255)
     public string RoadWear;
     public int QuestStage;

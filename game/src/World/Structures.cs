@@ -33,6 +33,10 @@ public sealed class Piece
     public CollisionShape3D Shape;
     /// <summary>Geformter Block (Blocks.Shapes): Form und Drehung; C = Zellmitte, S = (1,1,1).</summary>
     public byte ShapeId, Rot4;
+    /// <summary>Baustoff aus dem Blockbaukasten (BMat) oder -1. Bestimmt das Material über Art.BlockMaterial.</summary>
+    public sbyte Block = -1;
+    /// <summary>Innenausstattung (Möbel): eigenes Netz je Gruppe mit kurzer Sichtweite (Optik T9), sonst wie ein Bauteil.</summary>
+    public bool Detail;
     public List<CollisionShape3D> Extra;
     public Vector3 CellOrigin => C - new Vector3(0.5f, 0.5f, 0.5f);
 }
@@ -53,6 +57,10 @@ public sealed class Structure
         Carpet = new StandardMaterial3D { AlbedoColor = new Color(0.36f, 0.14f, 0.11f), Roughness = 1f };
         Mats = new Material[] { Art.Plaster, Art.Brick, Art.Wood, Art.Roof, Art.Concrete, Art.Facade, Steel, Carpet };
     }
+
+    /// <summary>Netz-Schlüssel: grobes Material (0..) oder Baukasten-Baustoff (100 + BMat).</summary>
+    public static int MatKey(Piece p) => p.Block >= 0 ? 100 + p.Block : (int)p.Mat;
+    public static Material MatFor(int key) => key >= 100 ? Art.BlockMaterial((BMat)(key - 100)) : Mats[key];
 
     public static float HpFor(Mat m) => m switch
     {
@@ -236,22 +244,71 @@ public sealed class Structure
         foreach (var p in pieces)
         {
             if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
-            var key = (p.Group, (int)p.Mat);
+            var key = (p.Group, MatKey(p) + (p.Detail ? DetailKey : 0));
             if (!res.TryGetValue(key, out var b)) res[key] = b = new MeshBuilder();
             if (p.Kind == PieceKind.Gable) GableMesh(b, p, white);
             else if (p.Kind == PieceKind.Shaped)
             {
-                float k = p.MaxHp <= 0 ? 1f : 0.55f + 0.45f * Math.Clamp(p.Hp / p.MaxHp, 0, 1);
-                Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, new Color(k, k, k));
+                int stg = DamageStage(p);
+                int before = b.Count;
+                Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
+                if (stg > 0) Fracture.Replace(b, before, Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4), p.C, stg, p.Id, StageColor(stg));
             }
             else
             {
-                // angeschlagene Teile dunkler
-                float k = p.Indestructible || p.MaxHp <= 0 ? 1f : 0.55f + 0.45f * Math.Clamp(p.Hp / p.MaxHp, 0, 1);
-                b.Box(p.C, p.S, p.Kind == PieceKind.Rubble ? new Color(0.8f, 0.78f, 0.74f) : new Color(k, k, k), p.Rot);
+                // angeschlagene Teile stufenweise dunkler, Stufe in COLOR.a für den Schadens-Shader
+                int stg = p.Kind == PieceKind.Rubble || p.Indestructible ? 0 : DamageStage(p);
+                var col = p.Kind == PieceKind.Rubble ? new Color(0.8f, 0.78f, 0.74f) : StageColor(stg);
+                int before = b.Count;
+                b.Box(p.C, p.S, col, p.Rot);
+                float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
+                if (stg > 0 && maxDim <= 3.2f) Fracture.Replace(b, before, Fracture.ForBox(p.C, p.S, p.Rot), p.C, stg, p.Id, col);
+                if (p.Kind == PieceKind.Box && !p.Detail && stg < 3 && IsOccluder(p.S))
+                {
+                    if (!res.TryGetValue((p.Group, OccluderKey), out var ob)) res[(p.Group, OccluderKey)] = ob = new MeshBuilder();
+                    ob.Box(p.C, OccluderSize(p.S), col, p.Rot);
+                }
             }
         }
         return res;
+    }
+
+    // ------------------------------------------------------------------ Verdeckungs-Culling (Optik T9)
+    // Große feste Kästen (Wände, Decken, Böden, Bunkerwände) werden je Gruppe zu einem ArrayOccluder3D zusammengefasst.
+    // Godot rastert sie auf der CPU und blendet alles aus, was dahinter liegt (Möbel, Zombies, Gras, Bäume, andere Häuser).
+    // Leicht eingezogen, damit ein Teil sich nicht selbst verdeckt; Fensteröffnungen bleiben offen, weil sie eigene Teile sind.
+    // Stark beschädigte Teile (Stufe 3–4, Abplatzer und Durchblicke) und Trümmer verdecken nicht.
+    private const int OccluderKey = -1;
+    // Möbel und andere Innenausstattung: eigenes Netz (Schlüssel + 1000) mit Sichtweite DetailEnd; von außen ab da nicht mehr erkennbar.
+    private const int DetailKey = 1000;
+    public const float DetailEnd = 90f;
+    private static bool IsOccluder(Vector3 s)
+    {
+        float a = s.X, b = s.Y, c = s.Z;
+        if (a < b) (a, b) = (b, a);
+        if (b < c) (b, c) = (c, b);
+        if (a < b) (a, b) = (b, a);
+        return a >= 1.6f && b >= 0.8f;   // größte Seite ≥ 1,6 m, zweitgrößte ≥ 0,8 m (Pfeiler zwischen Fenstern)
+    }
+    private static Vector3 OccluderSize(Vector3 s)
+    {
+        static float In(float d) => MathF.Max(d - MathF.Min(0.12f, d * 0.3f), 0.02f);
+        return new Vector3(In(s.X), In(s.Y), In(s.Z));
+    }
+    private readonly Dictionary<int, OccluderInstance3D> _groupOccluders = new();
+
+    private void UploadOccluder(int g, MeshBuilder b)
+    {
+        if (!_groupOccluders.TryGetValue(g, out var oi))
+        {
+            oi = new OccluderInstance3D { Occluder = new ArrayOccluder3D() };
+            Root.AddChild(oi);
+            _groupOccluders[g] = oi;
+        }
+        var idx = new int[b.Count];
+        for (int i = 0; i < idx.Length; i++) idx[i] = i;
+        ((ArrayOccluder3D)oi.Occluder).SetArrays(b.V.ToArray(), idx);
+        oi.Visible = true;
     }
 
     private void Upload(Dictionary<(int g, int m), MeshBuilder> mb, HashSet<int> groups)
@@ -259,20 +316,24 @@ public sealed class Structure
         // Gruppen ohne neue Daten ausblenden
         foreach (var (key, mi) in _groupMeshes)
             if ((groups == null || groups.Contains(key.g)) && !mb.ContainsKey(key)) mi.Visible = false;
+        foreach (var (g, oi) in _groupOccluders)
+            if ((groups == null || groups.Contains(g)) && !mb.ContainsKey((g, OccluderKey))) oi.Visible = false;
         foreach (var (key, b) in mb)
         {
             if (b.Count == 0) continue;
+            if (key.m == OccluderKey) { UploadOccluder(key.g, b); continue; }
             if (!_groupMeshes.TryGetValue(key, out var mi))
             {
                 mi = new MeshInstance3D
                 {
                     CastShadow = CastShadow ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
-                    VisibilityRangeEnd = VisibilityEnd,
+                    VisibilityRangeEnd = key.m >= DetailKey ? (VisibilityEnd > 0 ? MathF.Min(VisibilityEnd, DetailEnd) : DetailEnd) : VisibilityEnd,
+                    VisibilityRangeEndMargin = key.m >= DetailKey ? 6f : 0f,
                 };
                 Root.AddChild(mi);
                 _groupMeshes[key] = mi;
             }
-            mi.Mesh = b.Commit(Mats[key.m]);
+            mi.Mesh = b.Commit(MatFor(key.m % DetailKey));
             mi.Visible = true;
         }
     }
@@ -320,10 +381,31 @@ public sealed class Structure
 
     public readonly struct DamageResult
     {
-        public readonly bool Hit, Destroyed; public readonly int Collapsed; public readonly float Fraction; public readonly bool Indestructible;
-        public DamageResult(bool hit, bool destroyed, int collapsed, float fraction, bool ind) { Hit = hit; Destroyed = destroyed; Collapsed = collapsed; Fraction = fraction; Indestructible = ind; }
+        public readonly bool Hit, Destroyed; public readonly int Collapsed; public readonly int NewStage; public readonly float Fraction; public readonly bool Indestructible;
+        public DamageResult(bool hit, bool destroyed, int collapsed, float fraction, bool ind, int newStage = 0) { Hit = hit; Destroyed = destroyed; Collapsed = collapsed; Fraction = fraction; Indestructible = ind; NewStage = newStage; }
     }
 
+    // ------------------------------------------------------------------ Zerstörungsstufen (Lord 6.12. 13:30)
+
+    /// <summary>Sichtbare Schadensstufen: 0 heil, 1 ab 75 %, 2 ab 50 %, 3 ab 25 %, 4 ab 10 % Zustand.</summary>
+    public const int Stages = 4;
+    public static readonly float[] StageAt = { 0.75f, 0.5f, 0.25f, 0.1f };
+    public static int DamageStage(Piece p)
+    {
+        if (p.MaxHp <= 0 || p.Indestructible) return 0;
+        float f = Math.Clamp(p.Hp / p.MaxHp, 0, 1);
+        int s = 0;
+        foreach (float t in StageAt) if (f <= t) s++;
+        return s;
+    }
+    private static readonly float[] StageShade = { 1f, 0.92f, 0.82f, 0.7f, 0.58f };
+    /// <summary>Helligkeit je Stufe in RGB, 1 - Stufe/4 in Alpha (1 = heil; Einhängepunkt für Risse und Abplatzer im Material, Technical Artist).</summary>
+    public static Color StageColor(int stage) { float k = StageShade[Math.Clamp(stage, 0, Stages)]; return new Color(k, k, k, 1f - stage / (float)Stages); }
+
+    /// <summary>
+    /// Formblock sichtbar ramponieren: Dreiecke zweimal unterteilen, Eckpunkte nach Lage verrauschen und zur Mitte drücken,
+    /// Flächennormalen neu. Gleiche Lage ergibt gleiche Verschiebung, das Netz bleibt geschlossen. Kollision bleibt die Form.
+    /// </summary>
     public DamageResult Damage(int id, float dmg)
     {
         if (id < 0 || id >= Pieces.Count) return default;
@@ -331,8 +413,14 @@ public sealed class Structure
         if (!p.Alive) return default;
         if (p.Indestructible || p.Kind == PieceKind.Rubble) return new DamageResult(true, false, 0, 1, true);
         if (p.Mat == Mat.Wood) dmg *= 1.3f;
+        int st0 = DamageStage(p);
         p.Hp -= dmg;
-        if (p.Hp > 0) return new DamageResult(true, false, 0, p.Hp / p.MaxHp, false);
+        if (p.Hp > 0)
+        {
+            int st1 = DamageStage(p);
+            if (st1 != st0) Touch(id);   // nur beim Stufenwechsel neu aufbauen
+            return new DamageResult(true, false, 0, p.Hp / p.MaxHp, false, st1 > st0 ? st1 : 0);
+        }
         int n = Kill(id);
         return new DamageResult(true, true, n - 1, 0, false);
     }

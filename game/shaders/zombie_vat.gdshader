@@ -1,5 +1,5 @@
 // Zombies aus Modellen mit Vertex-Animations-Textur (VAT), gebündelt je Variante und Detailstufe (Kapitel 10e).
-// INSTANCE_CUSTOM: r = Clip-Index, g = Zeit im Clip (s), b = Farbabweichung 0..1, a = frei.
+// INSTANCE_CUSTOM: r = Clip-Index, g = Zeit im Clip (s), b = Farbabweichung 0..1, a = Gore-Zustand (VfxSystem.PackedFor, vfx_gore.gdshaderinc).
 // vat_pos: RGBH absolute Objektraum-Positionen (Y oben), vat_nrm: RG8 oktaedrische Normale; Spalte = UV2.x * Ecken, Zeile = Clip-Start + Bild.
 shader_type spatial;
 render_mode cull_disabled, depth_draw_opaque, diffuse_burley, specular_schlick_ggx;
@@ -8,13 +8,14 @@ uniform sampler2D vat_pos : filter_nearest, repeat_disable;
 uniform sampler2D vat_nrm : filter_nearest, repeat_disable;
 uniform int vat_vertices = 1;
 uniform float vat_fps = 15.0;
-uniform vec4 clips[12];   // x Startzeile, y Bildzahl, z Schleife
+uniform vec4 clips[20];   // x Startzeile, y Bildzahl, z Schleife
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap;
 uniform sampler2D rough_tex : hint_roughness_r, filter_linear_mipmap;
 uniform float alpha_cut = 0.5;
 varying float vtint;
+#include "res://shaders/vfx_gore.gdshaderinc"
 
 vec3 oct_dec(vec2 e) {
 	e = e * 2.0 - 1.0;
@@ -24,7 +25,7 @@ vec3 oct_dec(vec2 e) {
 }
 
 void vertex() {
-	int ci = clamp(int(INSTANCE_CUSTOM.r + 0.5), 0, 11);
+	int ci = clamp(int(INSTANCE_CUSTOM.r + 0.5), 0, 19);
 	vec4 c = clips[ci];
 	float frames = max(c.y, 1.0);
 	float f = max(INSTANCE_CUSTOM.g, 0.0) * vat_fps;
@@ -42,6 +43,7 @@ void vertex() {
 	BINORMAL = cross(n, TANGENT);
 	NORMAL = n;
 	vtint = INSTANCE_CUSTOM.b;
+	GORE_VERTEX
 }
 
 void fragment() {
@@ -53,4 +55,5 @@ void fragment() {
 	NORMAL_MAP = texture(normal_tex, UV).rgb;
 	ROUGHNESS = texture(rough_tex, UV).r;
 	SPECULAR = 0.35;
+	GORE_FRAGMENT
 }
