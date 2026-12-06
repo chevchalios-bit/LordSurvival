@@ -44,6 +44,8 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 
 ## A. Jede Vorschau (Lord 17:57)
 
+- [ ] **DURCHSICHT/LÖCHER (Lord 6.12. 19:33, Pflicht bei JEDEM Modell und Bild):** Bild gezielt absuchen, ob dort Himmel, Boden oder Hintergrund durchscheint, wo Körper, Kleidung, Wand oder Teil sein müsste. Besonders prüfen: Ärmel- und Hosenöffnungen, Stümpfe, Schnittkanten, Kragen, Fugen, Blockränder, Fenster und Türen. Pflichtbilder: Gegenlicht, Rückseite und schräg von unten in die Öffnungen. Jede Durchsicht ist P1.
+- [ ] **Kein Bild an Lord vor der Endfreigabe der Ober-QS.** Auch keine „Zwischenstände“ und keine „zur Info“-Bilder. Lord bekommt Bilder nur über die Ober-QS.
 - [ ] Entstanden im **Spiel** (Godot) mit Spiel-Shadern, Spiel-Licht und Spielkamera bzw. der Vorschau-Szene des TA. Kein Blender-, Studio- oder Fremd-Render, keine reine Farbtextur.
 - [ ] 1600×900 oder größer.
 - [ ] Gesamtbild **und** Nahaufnahmen der kritischen Stellen.
@@ -59,6 +61,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 
 ## B. Modelle und Assets
 
+- [ ] Netz geschlossen: keine fehlenden Innenflächen unter abgerissener Kleidung oder an Stümpfen, keine einseitigen Flächen, durch die man von hinten hindurchsieht (Backface-Test: Bild mit Rückseiten-Culling an).
 - [ ] Herkunft, Urheber und Lizenz stehen in LIZENZEN.md bzw. info.json. Rote Teile stehen in LIZENZ_ROT.txt.
 - [ ] Dreiecke je LOD in dreiecke.txt. Budget nach OPTIK_BUDGET.md: Ego-Waffen höchstens 100k für montierte Teile, Zombie LOD0 höchstens 15k, LOD1 höchstens 4k. Reduzieren nur ohne Qualitätsverlust (Lord).
 - [ ] Keine Restdreiecke, keine Löcher, keine durchstechende Haut oder Kleidung, keine Hilfsflächen.
@@ -125,7 +128,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 ## H. Audio (Klang, Musik)
 - [ ] Lizenz: Paket, Verkäufer, Fab-Link und Lizenz in LIZENZEN.md. Keine KI-Stimmen ohne Rechte, keine Markennamen in Sprachaufnahmen.
 - [ ] Technische Tabelle je Datei (ffprobe plus ffmpeg ebur128): Abtastrate, Kanäle, Länge, integrierte Lautheit (LUFS), True Peak. Peak höchstens −1 dBTP, kein Clipping.
-- [ ] Lautheit je Gruppe einheitlich, höchstens ±2 LU Abweichung innerhalb der Gruppe. Richtwerte: Oberfläche −20 LUFS, Effekte −18 LUFS, Atmo und Musik −23 LUFS.
+- [ ] Lautheit nach Pegelplan in KLANGREGELN.md (Abschnitt 3, je Familie und Untergruppe), innerhalb einer Untergruppe höchstens ±2 LU. Impulse (Knall, Schuss, naher Donner) werden nach Spitze geregelt, höchstens 3 dB Begrenzung.
 - [ ] Schleifen sind nahtlos, ohne Knacken am Schnittpunkt. Belegt mit einem Bild der Wellenform an Anfang und Ende.
 - [ ] Kein Rauschen, Brummen oder Hall, der nicht zum Ort passt. Bei Schritten ist jede Untergrundart einzeln benannt.
 - [ ] Höreindruck kurz beschrieben (Zweck im Spiel, passt zum Endzeit-Stil, kein Comic- oder Sci-Fi-Klang).
