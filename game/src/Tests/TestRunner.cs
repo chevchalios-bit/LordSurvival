@@ -1234,6 +1234,15 @@ public static class TestRunner
             int b2 = inv.Count("bau_holz_satz");
             bb.Dismantle(1, inv);
             if (inv.Count("bau_holz_satz") - b2 != Blocks.All[stair].Units) problems.Add("Rückbau gibt keine Sätze zurück");
+            // Sparren-Regel: Dachschräge steigt 6 Felder schräg vom Holzwürfel auf (Holz trägt seitlich nur 3)
+            inv.Add("bau_holz", 2); inv.Add("bau_holz_satz", 40);
+            int dp = Blocks.Find("dp_0_8_2"); if (dp < 0) dp = Blocks.All.First(x => x.Key.StartsWith("dp_")).Id;
+            string eb = bb.TryPlace((80, 100, 80), BShape.Block, BMat.Holz, 0, true, inv);
+            for (int k = 1; k <= 6 && eb == null; k++) eb = bb.TryPlace((80 + k, 100 + k, 80), (BShape)dp, BMat.Holz, 0, false, inv);
+            int gwm = Blocks.Find("gw_0_8_w");
+            if (eb == null && gwm >= 0) eb = bb.TryPlace((79, 101, 80), (BShape)gwm, BMat.Holz, 0, false, inv) is string g ? "Giebelwand: " + g : null;
+            if (eb != null) problems.Add("Sparren-Regel: " + eb);
+            if (gwm < 0 || Blocks.Find("gwf_8_w") < 0) problems.Add("Giebelwand/-spitze in Wandstärke fehlt");
             if (!Craft.All.Any(r => r.Out.id == "bau_holz_satz" && r.Out.n == 4 && r.Station == StationKind.Werkbank)) problems.Add("Formbausatz Holz nicht an der Werkbank");
         }
         // Formliste für Doku, POI- und UI-Thread (LS_FORMLISTE=Pfad)

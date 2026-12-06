@@ -2699,7 +2699,7 @@ public partial class Main : Node3D
         var feet = BaseBuilder.CellOf(pp + new Vector3(0, 0.2f, 0)); var head = BaseBuilder.CellOf(pp + new Vector3(0, 1.5f, 0));
         if (_bCell == feet || _bCell == head) _bWhy = "du stehst im Weg";
         else if (_build.Occupied(_bCell)) _bWhy = "hier steht schon etwas";
-        else if (_build.SpanIfPlaced(_bCell, _bMat, _bGrounded) < 0) _bWhy = $"kein Halt (höchstens {BaseBuilder.Span(_bMat)} Felder auskragend)";
+        else if (_build.SpanIfPlaced(_bCell, _bMat, _bGrounded, _bShape) < 0) _bWhy = $"kein Halt (höchstens {BaseBuilder.Span(_bMat)} Felder auskragend)";
         else _bWhy = _build.Missing(_bShape, _bMat, _player.Inv);
         _bValid = _bWhy == null;
         var rec = new BuildRec { X = _bCell.x, Y = _bCell.y, Z = _bCell.z, Shape = _bShape, Rot = _bRot };

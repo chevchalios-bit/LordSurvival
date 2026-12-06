@@ -4,7 +4,7 @@ Lord 6.12.2026: Baublöcke in allen möglichen Formen, mindestens so viele wie d
 
 ## Stand 6.12.2026
 
-**2.326 Formen** in 12 Kategorien (Vorbild: 2.247 Formen). Formen, die nur gedreht, gekippt oder gespiegelt einer anderen gleichen, zählen nicht: Der Katalog verwirft sie beim Aufbau (1.905 verworfen), der Test prüft alle Paare.
+**2.364 Formen** in 12 Kategorien (Vorbild: 2.247 Formen). Formen, die nur gedreht, gekippt oder gespiegelt einer anderen gleichen, zählen nicht: Der Katalog verwirft sie beim Aufbau (1.905 verworfen), der Test prüft alle Paare.
 
 ### Zähltabelle
 
@@ -13,7 +13,7 @@ Lord 6.12.2026: Baublöcke in allen möglichen Formen, mindestens so viele wie d
 | Würfel | 389 | Square 197, Basic 42 | 400 | Teilblöcke und Klötze im Achtelraster, Achtelkombinationen, Fasen |
 | Platten und Wände | 100 | (in Square) | 150 | Wandecken, T-Stöße, Kreuzungen, Wand mit Boden/Decke, Diagonalwände, Teilplatten |
 | Rampen und Keile | 399 | Wedge 465 | 480 | Rampen in Achtelneigungen, Steilrampen, Absatzrampen, Grat- und Kehlecken, Spitzen, Keile |
-| Dach | 267 | (in Wedge) | 300 | Dachplatten in Achtelneigungen, Firste, Giebelwände, Traufen, Gauben, Dachfenster |
+| Dach | 305 | (in Wedge) | 300 | Dachplatten in Achtelneigungen, Firste, Giebelwände, Traufen, Gauben, Dachfenster |
 | Rund | 222 | Round 253 | 300 | Rund- und Halbsäulen, Viertelrund, Kehlen, Bögen (Rund-, Segment-, Spitzbogen), Kuppeln, Rohre |
 | Säulen und Träger | 122 | Poles 90 | 130 | Stahlprofile, Knoten, Streben, Säulen mit Fuß/Kopf, Vieleck-Säulen, Pilaster |
 | Treppen und Stege | 98 | Stairs 75, Catwalks 87 | 170 | gerade, flach, hohl, Wangen-, Eck-, Wendeltreppen, Leitern, Laufstege, Podeste |
@@ -23,7 +23,7 @@ Lord 6.12.2026: Baublöcke in allen möglichen Formen, mindestens so viele wie d
 | Bau | 208 | Construction 59, Letters 44, Design 10 | 220 | Gerüst, Balkenlagen, Ständerwände, Dachstuhl, Bewehrung, Schrift (51 Zeichen), Straße, Schutz, Lager |
 | Ruinen | 83 | Destruction 101 | 110 | Mauerreste, abgebrochene Platten, Blöcke, Treppen, Dächer, Säulenreste, Schutt |
 | Deko | – | Deco 236 | – | bei uns eigene Möbel und freie Deko (04d), keine Blockformen |
-| **Summe** | **2.326** | **2.247** | **2.900** | |
+| **Summe** | **2.364** | **2.247** | **2.900** | |
 
 Das Vorbild zählt manche Formen in zwei Kategorien, deshalb ergeben dessen Spalten zusammen mehr als 2.247.
 Noch unter dem Vorbild je Kategorie: Rund, Treppen und Stege, Zierleisten, Fenster, Ruinen. Das sind die nächsten Familien.
