@@ -173,7 +173,7 @@ public sealed partial class WorldGen
             else
             {
                 float w0 = d - half;
-                float bank = lvl + 0.15f + w0 * 0.45f;            // Böschung etwa 1:2
+                float bank = lvl + 0.15f + w0 * 0.7f;             // Böschung etwa 1:1,4
                 if (_h[k] > bank) _h[k] = Mathf.Lerp(bank, _h[k], Math.Clamp((w0 - 3f) / 4f, 0, 1));
                 else if (_h[k] < lvl + 0.15f && lvl + 0.15f - _h[k] < 1.6f) _h[k] = lvl + 0.15f;   // Wasser bleibt im Bett
                 if (w0 < 2.5f) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(255 * (1f - w0 / 2.5f) * 0.7f));

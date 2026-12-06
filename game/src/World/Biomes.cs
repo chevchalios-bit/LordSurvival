@@ -194,7 +194,7 @@ public sealed class BiomeMap
             float dh = h - _L.H[pc];
             d += (p.kind == Biome.Brandgebiet ? 0.004f : 0.011f) * MathF.Max(dh, -dh * 0.4f);
             d += 0.22f * _edge2.Fbm(x * 0.03f + pi * 3.7f, z * 0.03f, 2);
-            float v = Smooth(1.08f, 0.8f, d);
+            float v = Smooth(1.14f, 0.72f, d);
             // Übergangssaum: um Tagebau trockenes, kahles Land (Ödland) statt direkt Buchenwald
             if (p.kind == Biome.Tagebau) waste = MathF.Max(waste, 0.75f * Smooth(1.5f, 1.05f, d) * (1f - v));
             if (p.kind == Biome.Brandgebiet) burnt = MathF.Max(burnt, v);
