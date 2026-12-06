@@ -1,0 +1,76 @@
+# QS-Prüflisten (Selbstprüfung vor Abgabe)
+
+Stand: 6.12.2026, 18:05 Uhr. Gilt für alle Rollen.
+
+**Regel:**
+- Jede Abgabe enthält diese Liste, abgehakt als `[x]` oder mit Begründung als `[–]`.
+- Die Liste liegt als `QS_CHECK.md` neben den Bildern.
+- Fehlt die Liste oder ist sie unvollständig, geht die Abgabe ohne Prüfung zurück.
+- P1 heißt: gesperrt. P2 heißt: nachliefern.
+
+Alle Zeilenangaben beziehen sich auf Master v18.
+
+## A. Jede Vorschau (Lord 17:57)
+
+- [ ] Entstanden im **Spiel** (Godot) mit Spiel-Shadern, Spiel-Licht und Spielkamera bzw. der Vorschau-Szene des TA. Kein Blender-, Studio- oder Fremd-Render, keine reine Farbtextur.
+- [ ] 1600×900 oder größer.
+- [ ] Gesamtbild **und** Nahaufnahmen der kritischen Stellen.
+- [ ] Bildfüllend, nichts angeschnitten, hell genug.
+- [ ] Es gibt ein Referenzfoto, verlinkt (echte Vorlage), und wir haben es daneben verglichen.
+- [ ] Nichts ist zu dunkel: Schattenseiten nicht schwarz, Himmelslicht vorhanden.
+- [ ] Keine Fremdlogos und keine Herstellernamen, oder sie sind in LIZENZ_ROT.txt eingetragen.
+- [ ] Keine englischen Texte im Bild (Schilder werden deutsch und eigen).
+- [ ] Optik aus einem Guss: Farben nach docs/OPTIK_BUDGET.md, kein Neon, Türkis oder Glühen ohne Grund.
+
+## B. Modelle und Assets
+
+- [ ] Herkunft, Urheber und Lizenz stehen in LIZENZEN.md bzw. info.json. Rote Teile stehen in LIZENZ_ROT.txt.
+- [ ] Dreiecke je LOD in dreiecke.txt. Budget nach OPTIK_BUDGET.md: Ego-Waffen höchstens 100k für montierte Teile, Zombie LOD0 höchstens 15k, LOD1 höchstens 4k. Reduzieren nur ohne Qualitätsverlust (Lord).
+- [ ] Keine Restdreiecke, keine Löcher, keine durchstechende Haut oder Kleidung, keine Hilfsflächen.
+- [ ] Keine Platzhalternetze (UE-Mannequin, Manny, PSX).
+- [ ] Teile sitzen richtig: nichts schwebt, nichts steckt ineinander. Anbauteile einzeln montiert zeigen.
+- [ ] Marker (Hand, Abzug, Mündung …) sitzen am richtigen Bauteil, keine Reste wie Ref_*.
+- [ ] Ruhelage stimmt: Waffe nicht in einem Animationsbild, Magazin eingesetzt, Hahn sichtbar.
+
+## C. Texturen, Blöcke und Zerstörung (04d, Z.395–397, Z.459)
+
+- [ ] Nahtlos über mehrere Blöcke: Fugen und Bretter laufen an den Kanten durch. Wand 4×3 nah, fern und schräg zeigen.
+- [ ] Kein Kachel- oder Spiegelmuster und keine wiederholten Flecken je Block.
+- [ ] Kein Moiré in der Ferne, und das Material bleibt in der Ferne erkennbar (Ziegel bleibt Ziegel).
+- [ ] Zerstörungsstufen 0–4 je Material: Bruch passend zum Material. Holz splittert entlang der Bretter, Ziegel brechen je Stein, Blech beult und reißt, Beton bricht eben aus, Stahlbeton zeigt Bewehrung.
+- [ ] Bruchkanten nicht weich wie Wachs, keine hängenden Laschen, keine schwebenden Brocken, Netz geschlossen (Test).
+
+## D. Animationen und Figuren (Lord 15:25, 15:33)
+
+- [ ] Je Clip Bilder aus mehreren Phasen (Anfang, Mitte, Ende) plus Seitenansicht.
+- [ ] Finger umschließen den Griff dicht, Spitzen hinter der Stielachse, kein Schweben, nichts durchdringt.
+- [ ] Daumen über Zeige- und Mittelfinger, Handgelenk in Linie mit dem Unterarm, keine Knicke über 30°.
+- [ ] **Schusswaffen:** Zeigefinger immer am Abzug, beim Sichern gestreckt am Rahmen.
+- [ ] Gelenke natürlich, keine T- oder A-Pose, Füße flach am Boden (auch beim Kriechen: Hände und Knie am Boden).
+- [ ] Größe im Verhältnis zur Ich-Kamera stimmt (echte Spielkamera).
+- [ ] Haut nach Palette, Hände mit Detail, kein Plastikglanz.
+
+## E. Welt (01e, Z.203–231)
+
+- [ ] Prüfung über 20 Seeds plus Weltbericht, alle stimmig.
+- [ ] Gebirge mit Graten, Karen und verzweigten Tälern. Keine Kegel oder Pyramiden und keine radialen Rippen.
+- [ ] Quellen im Gelände, keine Bäche vom Kartenrand. Flüsse ohne Stufen, mit Böschung.
+- [ ] Biomkarte stimmt mit dem Spielbild überein (Farbe, Dichte). Buchenwald dicht und grün mit Laubboden.
+- [ ] Luftbild mit voller Sichtweite: nichts steht auf grauem Nichts.
+- [ ] Gras und Pflanzen ohne sichtbares Raster.
+
+## F. VFX, Blut und Gore
+
+- [ ] Blut sitzt örtlich, läuft nach unten, trocknet an (dunkler, matt), ist nicht rosa und nicht lackartig.
+- [ ] Stumpf mit konzentrischen Schichten (Haut, Fett, Muskel, Knochen), mit Tiefe, Rand ohne Zacken.
+- [ ] Spritzer gerichtet mit Satellitentropfen, keine Stempel und keine Umrisslinien.
+- [ ] Platzhalter sind standardmäßig aus.
+
+## G. Code und Version (Bau, TA, UI)
+
+- [ ] Kapitel und Zeile aus Master v18 im Commit genannt.
+- [ ] Tests grün, neuer Test für die neue Funktion.
+- [ ] Optimierung nur mit Beleg (10e, Z.727). Unbelegte Optimierungen standardmäßig aus.
+- [ ] Board-Eintrag mit Status.
+- [ ] Keine gesperrten Teile in main (QS-Status im Katalog bzw. Bericht prüfen).
+- [ ] M3 erst nach PC-Abnahme. PC-Läufe nur mit Lords Freigabe.
