@@ -36,7 +36,7 @@ public static class Art
         // freigelegtes Innenmaterial bei Zerstörung (shaders/schaden.gdshaderinc)
         Plaster.SetShaderParameter("schaden_innen", new Color(0.47f, 0.24f, 0.16f));
         Brick.SetShaderParameter("schaden_innen", new Color(0.36f, 0.17f, 0.11f));
-        Wood.SetShaderParameter("schaden_innen", new Color(0.56f, 0.43f, 0.29f));
+        Wood.SetShaderParameter("schaden_innen", new Color(0.68f, 0.55f, 0.38f));
         Roof.SetShaderParameter("schaden_innen", new Color(0.30f, 0.22f, 0.15f));
         Concrete.SetShaderParameter("schaden_innen", new Color(0.47f, 0.45f, 0.41f));
         Facade.SetShaderParameter("schaden_innen", new Color(0.45f, 0.43f, 0.40f));
@@ -76,7 +76,7 @@ public static class Art
 
     /// <summary>Scan je Blockmaterial: Ordner, Scanfläche in m (aus material.json), Muster (0 gewachsen, 1 gebaut), Farbe.</summary>
     public sealed record ScanDef(string Dir, float SizeM, int Pattern, bool MirrorU = true, bool MirrorV = false, int Shift = 0, float StepV = 0f,
-        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null);
+        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null, Vector2? Fiber = null);
 
     /// <summary>
     /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton.
@@ -84,7 +84,7 @@ public static class Art
     /// </summary>
     public static readonly ScanDef[] BlockDefs =
     {
-        new("holz", 1.0f, 1, MirrorV: true, StepV: 0.25f, Dirt: 0.25f, Inner: new Color(0.56f, 0.43f, 0.29f)),
+        new("holz", 1.0f, 1, MirrorV: true, StepV: 0.25f, Dirt: 0.25f, Inner: new Color(0.68f, 0.55f, 0.38f), Fiber: new Vector2(0.12f, 1.6f)),
         new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.15f, 1.15f, 1.15f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f, Inner: new Color(0.33f, 0.17f, 0.08f)),
         new("beton", 0.42f, 0, Cell: 1.6f, Inner: new Color(0.47f, 0.45f, 0.41f)),
         new("ziegel", 2.0f, 1, Tone: 0.05f, Top: "putz", TopSizeM: 2f, Inner: new Color(0.36f, 0.17f, 0.11f)),
@@ -116,6 +116,7 @@ public static class Art
         m.SetShaderParameter("flecken", d.Stains);
         m.SetShaderParameter("scan_flecken_weg", d.RemoveScanStains);
         if (d.Inner is Color inn) m.SetShaderParameter("schaden_innen", inn);
+        if (d.Fiber is Vector2 fb) m.SetShaderParameter("schaden_faser", fb);
         if (d.Top != null)
         {
             string t = "res://assets/materials/blocks/" + d.Top + "/";
@@ -151,6 +152,29 @@ public static class Art
             Roughness = rough, Uv1Triplanar = true, Uv1WorldTriplanar = true, Uv1Scale = new Vector3(scale, scale, scale),
             TextureFilter = BaseMaterial3D.TextureFilterEnum.LinearWithMipmapsAnisotropic,
         };
+    }
+
+    private static ShaderMaterial _water;
+    /// <summary>
+    /// Gemeinsames Wassermaterial (Optik T7) für Teiche (WaterMesh), Seen und Flüsse (LandWater): Wellennormalen aus
+    /// kachelbarem Rauschen, Wellenfeld der Simulation (Render.WaterSim.Bind), Regen/Wind setzt Main bzw. EnvController.
+    /// </summary>
+    public static ShaderMaterial Water
+    {
+        get
+        {
+            if (_water != null) return _water;
+            _water = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/water.gdshader") };
+            NoiseTexture2D N(float f, int seed)
+            {
+                var n = new FastNoiseLite { Frequency = f, FractalOctaves = 4, FractalGain = 0.45f, Seed = seed, NoiseType = FastNoiseLite.NoiseTypeEnum.SimplexSmooth };
+                return new NoiseTexture2D { Width = 512, Height = 512, Seamless = true, Noise = n, AsNormalMap = true, BumpStrength = 3f, GenerateMipmaps = true };
+            }
+            _water.SetShaderParameter("normal_a", N(0.012f, 71));
+            _water.SetShaderParameter("normal_b", N(0.03f, 113));
+            Render.WaterSim.Instance?.Bind(_water);
+            return _water;
+        }
     }
 
     public static NoiseTexture2D Noise(float freq, int oct, bool normal, int seed, float fx = 1f, float fy = 1f)
