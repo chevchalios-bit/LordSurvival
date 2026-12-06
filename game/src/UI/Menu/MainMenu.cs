@@ -30,7 +30,7 @@ public partial class MainMenu : DesignScreen
         }
         else
         {
-            var dim = new ColorRect { Color = new Color(0.03f, 0.03f, 0.025f, 0.82f), MouseFilter = MouseFilterEnum.Ignore };
+            var dim = new ColorRect { Color = new Color(0.025f, 0.035f, 0.042f, 0.82f), MouseFilter = MouseFilterEnum.Ignore };
             AddChild(dim); MoveChild(dim, 0); dim.SetAnchorsPreset(LayoutPreset.FullRect);
         }
         Build();
@@ -47,9 +47,9 @@ public partial class MainMenu : DesignScreen
     private static Texture2D Gradient()
     {
         var g = new Gradient();
-        g.SetColor(0, new Color(0.03f, 0.03f, 0.025f, 0.92f));
-        g.SetColor(1, new Color(0.03f, 0.03f, 0.025f, 0.15f));
-        g.AddPoint(0.45f, new Color(0.03f, 0.03f, 0.025f, 0.55f));
+        g.SetColor(0, new Color(0.025f, 0.035f, 0.042f, 0.92f));
+        g.SetColor(1, new Color(0.025f, 0.035f, 0.042f, 0.15f));
+        g.AddPoint(0.45f, new Color(0.025f, 0.035f, 0.042f, 0.55f));
         return new GradientTexture2D { Gradient = g, Width = 256, Height = 4, FillFrom = Vector2.Zero, FillTo = new Vector2(1, 0) };
     }
 
@@ -58,7 +58,7 @@ public partial class MainMenu : DesignScreen
         bool game = Host.InGame;
         var left = Place(Root, new VBoxContainer(), 80, game ? 150 : 70, 520, 780);
         left.AddThemeConstantOverride("separation", 6);
-        var title = UiStyle.Text("LORD SURVIVAL", game ? 56 : 84, new Color("f2ead8"), UiStyle.CondBold);
+        var title = UiStyle.Text("LORD SURVIVAL", game ? 56 : 84, UiStyle.Bright, UiStyle.CondBold);
         title.AddThemeConstantOverride("line_spacing", -10);
         left.AddChild(title);
         left.AddChild(UiStyle.Text(game ? "Pause" : "Das verlassene Tal", 20, UiStyle.Accent, UiStyle.Cond));
@@ -127,17 +127,17 @@ public partial class MainMenu : DesignScreen
     private Button Card(string title, string sub, bool primary)
     {
         var b = new Button { CustomMinimumSize = new Vector2(460, 78), FocusMode = FocusModeEnum.All };
-        var bg = primary ? UiStyle.AccentButton : new Color(0.08f, 0.075f, 0.06f, 0.75f);
+        var bg = primary ? UiStyle.AccentButton : new Color(0.10f, 0.135f, 0.155f, 0.78f);
         b.AddThemeStyleboxOverride("normal", UiStyle.Box(bg, primary ? UiStyle.Accent : UiStyle.PanelBorder, 1, 3, 0));
         b.AddThemeStyleboxOverride("hover", UiStyle.Box(bg.Lightened(0.1f), UiStyle.Accent, 1, 3, 0));
         b.AddThemeStyleboxOverride("pressed", UiStyle.Box(bg.Darkened(0.15f), UiStyle.Accent, 1, 3, 0));
-        b.AddThemeStyleboxOverride("focus", UiStyle.Box(new Color(0, 0, 0, 0), new Color("fff6ea"), 2, 3, 0));
-        b.AddThemeStyleboxOverride("disabled", UiStyle.Box(new Color(0.1f, 0.09f, 0.08f, 0.6f), UiStyle.PanelBorder, 1, 3, 0));
+        b.AddThemeStyleboxOverride("focus", UiStyle.Box(new Color(0, 0, 0, 0), UiStyle.Bright, 2, 3, 0));
+        b.AddThemeStyleboxOverride("disabled", UiStyle.Box(new Color(0.10f, 0.12f, 0.14f, 0.6f), UiStyle.PanelBorder, 1, 3, 0));
         var m = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
         m.AddThemeConstantOverride("margin_left", 18); m.AddThemeConstantOverride("margin_top", 10);
         m.SetAnchorsPreset(LayoutPreset.FullRect);
         var v = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore }; v.AddThemeConstantOverride("separation", -2);
-        v.AddChild(UiStyle.Text(title.ToUpperInvariant(), 28, new Color("fff6ea"), UiStyle.CondBold));
+        v.AddChild(UiStyle.Text(title.ToUpperInvariant(), 28, UiStyle.Bright, UiStyle.CondBold));
         v.AddChild(UiStyle.Text(sub, 14, primary ? new Color("f6dcc8") : UiStyle.Dim));
         m.AddChild(v); b.AddChild(m);
         _first ??= b;

@@ -59,10 +59,13 @@ public partial class VfxVorschau : Node3D
         {
             () => { Look(new Vector3(2.2f, 1.6f, 0.4f), new Vector3(-0.3f, 1.2f, -2f)); Hit(new Vector3(0, 1.35f, -1.6f), 0.7f); _wait = 7; Shot("01_treffer_blut_flug"); },
             () => { Hit(new Vector3(0.1f, 1.5f, -1.6f), 1f); Hit(new Vector3(-0.1f, 1.1f, -1.6f), 0.8f); _wait = 90; Shot("02_spritzer_wand_boden"); },
-            () => { if (_zombie != null) _zombie.Visible = false; _vfx.ZombieDeath(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(-1.4f, 0, -0.9f), 0.8f); Look(new Vector3(0.2f, 2.6f, 1.6f), new Vector3(0, 0, -1.2f)); _wait = 60 * 14; Shot("03_blutlache"); },
+            () => { if (_zombie != null) _zombie.Visible = false; Halme(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(-1.4f, 0, -0.9f), 0.8f); Look(new Vector3(0.2f, 2.6f, 1.6f), new Vector3(0, 0, -1.2f)); _wait = 60 * 14; Shot("03_blutlache"); },
             () => { Look(new Vector3(-0.5f, 1.4f, 3.6f), new Vector3(-0.5f, 0.6f, 1.2f)); Abbau(); _wait = 6; Shot("04_abbau_splitter_staub"); },
             () => { Abbau(); _wait = 25; Shot("05_abbau_nach_0_4s"); },
             () => { Look(new Vector3(-1.6f, 1.6f, 4f), new Vector3(-1.4f, 0.6f, 1.2f)); _vfx.Break(new Vector3(-1.4f, 0.6f, 1.3f), Surface.Concrete, 1.4f); _vfx.Break(new Vector3(-3.2f, 0.6f, 1.3f), Surface.Wood, 1.2f); _wait = 10; Shot("06_bauteil_bricht"); },
+            () => { BloodRow(); Look(new Vector3(0.75f, 1.3f, 5.2f), new Vector3(0.75f, 0.95f, 2.6f)); _wait = 4; Shot("07_blut_am_koerper"); },
+            () => { if (!GoreRow()) { _step++; return; } Look(new Vector3(0.3f, 1.4f, -3.6f), new Vector3(0.0f, 1.0f, -6.2f)); _wait = 4; Shot("08_gore_bereiche"); },
+            () => { Look(new Vector3(0.75f, 1.55f, -4.9f), new Vector3(0.0f, 1.35f, -6.2f)); _wait = 4; Shot("09_gore_stumpf_nah"); },
             () => GetTree().Quit(),
         };
     }
@@ -96,6 +99,18 @@ public partial class VfxVorschau : Node3D
         _vfx.Harvest(new Vector3(4.0f, 0.02f, 1.4f), Vector3.Up, Vector3.Down, Surface.Earth, 0.9f);
     }
 
+    /// <summary>Grashalme auf der Ebene ohne Decals (wie GrassField): dürfen nicht dunkel eingefärbt werden.</summary>
+    private void Halme(Vector3 c)
+    {
+        var r = new Core.Rng(3);
+        var mat = new StandardMaterial3D { AlbedoColor = new Color(0.35f, 0.5f, 0.2f), CullMode = BaseMaterial3D.CullModeEnum.Disabled };
+        for (int k = 0; k < 60; k++)
+        {
+            var p = c + new Vector3(r.Range(-0.7f, 0.7f), 0.12f, r.Range(-0.7f, 0.7f));
+            AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.012f, 0.25f, 0.004f), Material = mat }, Position = p, RotationDegrees = new Vector3(r.Range(-15, 15), r.Range(0, 180), 0), Layers = VfxSystem.LayerNoDecal });
+        }
+    }
+
     private void Look(Vector3 from, Vector3 to) { _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); }
 
     private string _pending;
@@ -126,16 +141,64 @@ public partial class VfxVorschau : Node3D
         AddChild(body);
     }
 
-    private MultiMeshInstance3D MakeZombie(Vector3 at)
+    /// <summary>
+    /// Gore-Probe mit dem AAB-Körper (Bereiche je Dreieck in COLOR.r, Stumpfkappen im Mesh), nur wenn die Testdatei
+    /// lokal unter assets/vfx/_test liegt (92 MB, nicht im Repo). Drei Figuren: unversehrt mit Blut, Kopf+Unterarm L ab, Oberschenkel R + Oberarm R ab.
+    /// </summary>
+    private bool GoreRow()
+    {
+        const string f = "res://assets/vfx/_test/gore_koerper_bereiche.glb";
+        if (!ResourceLoader.Exists(f)) return false;
+        var scene = GD.Load<PackedScene>(f);
+        var shader = GD.Load<Shader>("res://assets/vfx/_test/gore_test.gdshader");
+        int[] masks =
+        {
+            0,
+            VfxGore.WithChildren(VfxGore.Head) | (1 << VfxGore.LowerArmL),
+            VfxGore.WithChildren(VfxGore.ThighR) | VfxGore.WithChildren(VfxGore.UpperArmR),
+        };
+        float[] blood = { 0.5f, 0.7f, 0.85f };
+        for (int k = 0; k < 3; k++)
+        {
+            var n = scene.Instantiate<Node3D>();
+            AddChild(n);
+            n.Position = new Vector3(-1.1f + k * 1.1f, 0, -6.2f);
+            ApplyGore(n, shader, VfxGore.Pack(masks[k], blood[k]));
+        }
+        return true;
+    }
+
+    private static void ApplyGore(Node n, Shader shader, float packed)
+    {
+        if (n is MeshInstance3D mi && mi.Mesh != null)
+            for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
+            {
+                var src = mi.GetActiveMaterial(s) as BaseMaterial3D;
+                var m = new ShaderMaterial { Shader = shader };
+                m.SetShaderParameter("tex", src?.AlbedoTexture);
+                m.SetShaderParameter("packed", packed);
+                mi.SetSurfaceOverrideMaterial(s, m);
+            }
+        foreach (var c in n.GetChildren()) ApplyGore(c, shader, packed);
+    }
+
+    /// <summary>Vier Zombies mit wachsender Blutmenge (0, 0,3, 0,6, 0,95) über INSTANCE_CUSTOM.a.</summary>
+    private void BloodRow()
+    {
+        float[] b = { 0f, 0.3f, 0.6f, 0.95f };
+        for (int k = 0; k < 4; k++) MakeZombie(new Vector3(-0.9f + k * 1.1f, 0, 2.6f), VfxGore.Pack(0, b[k]), k % 2);
+    }
+
+    private MultiMeshInstance3D MakeZombie(Vector3 at, float gore = 0f, int variant = 0)
     {
         try
         {
             var set = ZombieVatSet.Load();
             if (set == null) return null;
-            var v = set.Variants[0];
+            var v = set.Variants[Math.Min(variant, set.Variants.Count - 1)];
             var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = v.Lods[0].Mesh, InstanceCount = 1 };
             mm.SetInstanceTransform(0, new Transform3D(Basis.Identity.Scaled(Vector3.One * v.Norm), at));
-            mm.SetInstanceCustomData(0, new Color(set.ClipOf(v, "idle"), 0.4f, 0.3f, 0));
+            mm.SetInstanceCustomData(0, new Color(set.ClipOf(v, "idle"), 0.4f, 0.3f, gore));
             var mi = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = v.Lods[0].Mat };
             AddChild(mi);
             // Kollision für Strahlen: grobe Kapsel (Zombies liegen später auf eigener Ebene)

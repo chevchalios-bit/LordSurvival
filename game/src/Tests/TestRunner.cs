@@ -69,6 +69,7 @@ public static class TestRunner
         Run(CraftTest);
         Run(BuildTest);
         Run(BlockCatalogTest);
+        Run(DamageStageTest);
         Run(InfectionTest);
         Run(MigrationTest);
         Run(ProgressionTest);
@@ -1067,6 +1068,24 @@ public static class TestRunner
         bool healed = !s.Has(EffectType.Infection) && !s.TreatInfection();
         bool ok = l0 > 0 && l1 > 45f && l1 < 55f && harm && treated && healed;
         Check("Infektion: Biss, Fortschritt, Schaden ab 100 %, Antibiotika, Ausheilen", ok, $"nach 15 min {l1:0} %, Behandlung −60");
+    }
+
+    private static void DamageStageTest()
+    {
+        // Zerstörungsstufen je Block (Lord 6.12. 13:30): 4 sichtbare Stufen, Netz nur beim Stufenwechsel neu, Reparatur setzt zurück
+        var problems = new List<string>();
+        var p = new Piece { Kind = PieceKind.Shaped, MaxHp = 100, Hp = 100 };
+        int[] want = { 0, 1, 2, 3, 4 };
+        float[] hp = { 80, 75, 50, 25, 10 };
+        for (int k = 0; k < hp.Length; k++) { p.Hp = hp[k]; if (Structure.DamageStage(p) != want[k]) problems.Add($"{hp[k]} % → Stufe {Structure.DamageStage(p)} statt {want[k]}"); }
+        p.Hp = 100; if (Structure.DamageStage(p) != 0) problems.Add("Reparatur setzt nicht zurück");
+        var c = Structure.StageColor(4); if (c.A > 0.01f || c.R >= 0.99f || Structure.StageColor(0).A < 0.99f) problems.Add("Stufe 4 nicht in Farbe/Alpha");
+        var st = new Structure(0, "Stufentest", 1);
+        int id = st.Add(new Piece { Kind = PieceKind.Shaped, Mat = Mat.Brick, MaxHp = 100, Hp = 100, C = new Vector3(0.5f, 0.5f, 0.5f), S = Vector3.One });
+        int stages = 0;
+        for (int k = 0; k < 9; k++) { var r = st.Damage(id, 10f); if (r.NewStage > 0) stages++; }
+        if (stages != 4) problems.Add($"Stufenwechsel gemeldet {stages} statt 4");
+        Check("Zerstörungsstufen je Block: 75/50/25/10 %, Farbe und Alpha je Stufe, Wechsel gemeldet", problems.Count == 0, problems.Count == 0 ? "5 Zustände, 4 Wechsel" : string.Join("; ", problems));
     }
 
     private static void BlockCatalogTest()

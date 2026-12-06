@@ -160,7 +160,7 @@ public partial class GrassField : Node3D
             }
         var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = _mesh, InstanceCount = xf.Count };
         for (int q = 0; q < xf.Count; q++) { mm.SetInstanceTransform(q, xf[q]); mm.SetInstanceCustomData(q, cd[q]); }
-        var node = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = Mat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+        var node = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = Mat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Layers = LordSurvival.Vfx.VfxSystem.LayerNoDecal };   // keine Blutlachen auf Halmen
         AddChild(node);
         _cells[k] = (node, lod);
         Instances += xf.Count;

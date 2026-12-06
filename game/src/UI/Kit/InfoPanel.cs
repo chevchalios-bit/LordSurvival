@@ -78,12 +78,12 @@ public partial class InfoPanel : PanelContainer
         tv.AddChild(UiStyle.Text(sub, 13, q > 0 ? UiStyle.QualityFg[q] : UiStyle.Dim));
         row.AddChild(tv);
 
-        var pic = new CenterContainer { CustomMinimumSize = new Vector2(0, 150) };
+        var pic = new CenterContainer { CustomMinimumSize = new Vector2(0, 186) };
         _v.AddChild(pic);
-        var frame = new PanelContainer { CustomMinimumSize = new Vector2(132, 132) };
-        frame.AddThemeStyleboxOverride("panel", UiStyle.Box(UiStyle.SlotBg, UiStyle.PanelBorder, 1, 3, 14));
+        var frame = new PanelContainer { CustomMinimumSize = new Vector2(176, 176) };
+        frame.AddThemeStyleboxOverride("panel", UiStyle.Box(q > 0 ? UiStyle.QualityBg[q] : UiStyle.SlotBg, q > 0 ? UiStyle.QualityFg[q] : UiStyle.PanelBorder, 1, 3, 6));
         pic.AddChild(frame);
-        var tex = UiStyle.Icon(UiItems.Icon(itemId));
+        var tex = UiStyle.ItemPic(itemId) ?? UiStyle.Icon(UiItems.Icon(itemId));
         if (tex != null) frame.AddChild(new TextureRect { Texture = tex, ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, MouseFilter = MouseFilterEnum.Ignore });
     }
 
@@ -102,7 +102,7 @@ public partial class InfoPanel : PanelContainer
             b.CustomMinimumSize = new Vector2(0, 34);
             if (!string.IsNullOrEmpty(a.Key))
             {
-                var k = UiStyle.Text(a.Key, 12, a.Primary ? new Color("fff6ea") : UiStyle.Faint, UiStyle.CondBold);
+                var k = UiStyle.Text(a.Key, 12, a.Primary ? UiStyle.Bright : UiStyle.Faint, UiStyle.CondBold);
                 k.SetAnchorsAndOffsetsPreset(LayoutPreset.RightWide);
                 k.OffsetLeft = -90; k.OffsetRight = -10;
                 k.HorizontalAlignment = HorizontalAlignment.Right; k.VerticalAlignment = VerticalAlignment.Center;
