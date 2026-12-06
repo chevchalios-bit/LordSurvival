@@ -242,6 +242,7 @@ public partial class Player : CharacterBody3D
         }
 
         vel.Y -= 20f * dt;
+        if (DebugStep && input.Y < -0.3f && !_sprinting) GD.Print($"STEP floor {onFloor} wall {IsOnWall()} rv {GetRealVelocity()} y {GlobalPosition.Y:0.00} stam {Surv.Stamina:0}");
         if (Input.IsActionJustPressed("springen"))
         {
             if (TryLedge(onFloor ? 1.3f : 2.35f)) return;
@@ -352,6 +353,7 @@ public partial class Player : CharacterBody3D
     private PhysicsShapeQueryParameters3D _ledgeShape;
     private Godot.Collections.Array<Rid> _ledgeEx;
 
+    public static bool DebugStep = System.Environment.GetEnvironmentVariable("LS_STEPDBG") != null;
     private bool TryLedge(float maxRel, bool vaultOnly = false)
     {
         var space = GetWorld3D().DirectSpaceState;
@@ -367,27 +369,29 @@ public partial class Player : CharacterBody3D
             var r = space.IntersectRay(_ledgeRay);
             if (r.Count > 0) { var rn = (Vector3)r["normal"]; if (rn.Y > 0.6f) continue; hit = r; break; }   // Hang/Boden: nächste Höhe prüfen
         }
-        if (hit == null) return false;
+        if (hit == null) { if (DebugStep) GD.Print($"LEDGE kein Treffer feet {feet}"); return false; }
         var hp = (Vector3)hit["position"]; var n = (Vector3)hit["normal"];
         n.Y = 0;
         if (n.LengthSquared() < 0.3f) return false;
         n = n.Normalized();
         if (n.Dot(-fwd) < 0.45f) return false; // nur frontal greifen
+        if (DebugStep) GD.Print($"LEDGE hit {hp} n {n}");
         var probe = hp - n * 0.4f;
-        _ledgeDown.From = new Vector3(probe.X, feet.Y + maxRel + 0.7f, probe.Z); _ledgeDown.To = new Vector3(probe.X, feet.Y + 0.3f, probe.Z);
+        _ledgeDown.From = new Vector3(probe.X, feet.Y + maxRel + 0.7f, probe.Z); _ledgeDown.To = new Vector3(probe.X, feet.Y + (vaultOnly ? 0.1f : 0.3f), probe.Z);   // Code-QS 0.41: 0,35-m-Stufe liegt oft knapp unter feet+0,3
         var top = space.IntersectRay(_ledgeDown);
-        if (top.Count == 0) return false;
+        if (top.Count == 0) { if (DebugStep) GD.Print("LEDGE keine Oberkante"); return false; }
         var tp = (Vector3)top["position"];
         var tn = (Vector3)top["normal"];
         if (tn.Y < 0.7f) return false; // keine begehbare Oberkante
         float rel = tp.Y - feet.Y;
+        if (DebugStep) GD.Print($"LEDGE top {tp} tn {tn} rel {rel:0.00} max {maxRel}");
         if (rel < (vaultOnly ? 0.2f : 0.45f) || rel > maxRel) return false;   // Beta P1-1 0.40: auch halb eingesunkene Blöcke (0,2–0,45 m) überwinden
         if (vaultOnly && rel > 1.15f) return false;
         // Kopffreiheit an der Zielposition (geduckt genügt)
         var target = new Vector3(probe.X, tp.Y + 0.05f, probe.Z) - n * 0.15f;
         _ledgeShape ??= new PhysicsShapeQueryParameters3D { Shape = new CapsuleShape3D { Radius = Radius * 0.9f, Height = CrouchHeight }, Exclude = _ledgeEx };
         _ledgeShape.Transform = new Transform3D(Basis.Identity, target + new Vector3(0, CrouchHeight / 2 + 0.05f, 0));
-        if (space.IntersectShape(_ledgeShape, 1).Count > 0) return false;
+        if (space.IntersectShape(_ledgeShape, 1).Count > 0) { if (DebugStep) GD.Print("LEDGE Kopf blockiert"); return false; }
         float cost = rel > 1.3f ? 10f : 4f;
         if (Surv.Has(EffectType.Fracture) && rel > 1.0f) return false;
         if (!Surv.UseStamina(cost)) { Message?.Invoke("Zu erschöpft zum Hochziehen."); return false; }
