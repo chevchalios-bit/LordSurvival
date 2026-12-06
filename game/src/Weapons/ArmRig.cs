@@ -74,22 +74,37 @@ public sealed class ArmRig
                 int ci = j < 3 ? Sk.FindBone($"{n}_0{j + 1}_{s}") : -1;
                 var tip = ci >= 0 ? Sk.GetBoneGlobalRest(ci).Origin : jg + fingerDir * 0.02f;
                 var v = tip - jg;
-                float sign = (v.Rotated(handle, 0.3f) - v).Dot(palm) > 0 ? 1f : -1f;
-                list.Add(bi); axes.Add((pg.Inverse() * handle * sign).Normalized());
+                // eigene Beugeachse je Glied: senkrecht zu Gliedrichtung und Handflächennormale (kein seitliches Wegknicken)
+                var flex = v.Cross(palm).Normalized();
+                if (flex.Dot(handle) < 0) flex = -flex;
+                float sign = (v.Rotated(flex, 0.3f) - v).Dot(palm) > 0 ? 1f : -1f;
+                list.Add(bi); axes.Add((pg.Inverse() * flex * sign).Normalized());
                 rest.Add(Sk.GetBoneRest(bi).Basis.GetRotationQuaternion()); scale.Add(j == 1 ? 1.1f : j == 2 ? 1.4f : 1.0f);
             }
-        // Daumen: Grundglied dreht vor die Handfläche (Achse = Fingerrichtung), Endglieder legen sich um den Stiel
+        // Daumen: Grundglied so drehen, dass die Daumenspitze auf dem Mittelglied des gebeugten Zeigefingers liegt
+        // (Griff um den Stiel bzw. Faust), die Endglieder beugen sich leicht in ihrer eigenen Ebene.
+        const float nominal = 65f;
         {
-            int bi = Sk.FindBone($"thumb_01_{s}");
-            if (bi >= 0)
+            int t1 = Sk.FindBone($"thumb_01_{s}"), t3 = Sk.FindBone($"thumb_03_{s}"), t2 = Sk.FindBone($"thumb_02_{s}");
+            int i1 = Sk.FindBone($"index_01_{s}"), i2 = Sk.FindBone($"index_02_{s}");
+            if (t1 >= 0 && t3 >= 0 && i1 >= 0 && i2 >= 0 && list.Count > 0)
             {
-                var pg = Sk.GetBoneGlobalRest(Sk.GetBoneParent(bi)).Basis.Orthonormalized();
-                var jg = Sk.GetBoneGlobalRest(bi).Origin; var tip = Sk.GetBoneGlobalRest(Sk.FindBone($"thumb_02_{s}")).Origin;
-                var v = tip - jg;
-                // quer über den Stiel schwenken: um die Handflächennormale Richtung Finger
-                float sign = (v.Rotated(palm, 0.3f) - v).Dot(fingerDir) > 0 ? 1f : -1f;
-                list.Add(bi); axes.Add((pg.Inverse() * palm * sign).Normalized());
-                rest.Add(Sk.GetBoneRest(bi).Basis.GetRotationQuaternion()); scale.Add(0.8f);
+                var pgT = Sk.GetBoneGlobalRest(Sk.GetBoneParent(t1)).Basis.Orthonormalized();
+                var pgI = Sk.GetBoneGlobalRest(Sk.GetBoneParent(i1)).Basis.Orthonormalized();
+                var j1 = Sk.GetBoneGlobalRest(i1).Origin; var j2 = Sk.GetBoneGlobalRest(i2).Origin;
+                var axI = (pgI * axes[0]).Normalized();
+                var i2Curled = j1 + (j2 - j1).Rotated(axI, Mathf.DegToRad(nominal) * scale[0]);
+                var tb = Sk.GetBoneGlobalRest(t1).Origin;
+                var tTip = Sk.GetBoneGlobalRest(t3).Origin; tTip += (tTip - Sk.GetBoneGlobalRest(t2).Origin) * 0.9f;
+                var target = i2Curled - palm * 0.01f;
+                var v0 = (tTip - tb).Normalized(); var v1 = (target - tb).Normalized();
+                var ax = v0.Cross(v1); float ang = MathF.Asin(Math.Clamp(ax.Length(), 0f, 1f));
+                if (v0.Dot(v1) < 0) ang = Mathf.Pi - ang;
+                if (ax.LengthSquared() > 1e-8f)
+                {
+                    list.Add(t1); axes.Add((pgT.Inverse() * ax.Normalized()).Normalized());
+                    rest.Add(Sk.GetBoneRest(t1).Basis.GetRotationQuaternion()); scale.Add(ang / Mathf.DegToRad(nominal));
+                }
             }
         }
         for (int j = 2; j <= 3; j++)
@@ -101,10 +116,10 @@ public sealed class ArmRig
             int ci = j < 3 ? Sk.FindBone($"thumb_0{j + 1}_{s}") : -1;
             var tip = ci >= 0 ? Sk.GetBoneGlobalRest(ci).Origin : jg + (jg - Sk.GetBoneGlobalRest(pi).Origin);
             var v = tip - jg;
-            var ax = handle;
+            var ax = v.Cross(palm).Normalized();
             float sign = (v.Rotated(ax, 0.3f) - v).Dot(palm) > 0 ? 1f : -1f;
             list.Add(bi); axes.Add((pg.Inverse() * ax * sign).Normalized());
-            rest.Add(Sk.GetBoneRest(bi).Basis.GetRotationQuaternion()); scale.Add(0.6f);
+            rest.Add(Sk.GetBoneRest(bi).Basis.GetRotationQuaternion()); scale.Add(0.35f);
         }
         d.Fingers = list.ToArray(); d.FingerAxis = axes.ToArray(); d.FingerRest = rest.ToArray(); d.FingerScale = scale.ToArray();
         return d;

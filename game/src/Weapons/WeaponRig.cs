@@ -148,8 +148,9 @@ public partial class WeaponRig : Node3D
     /// <summary>Faust: Zeigefinger vorn oben, Handfläche zur Mitte (side -1 rechts, +1 links).</summary>
     private static Basis FistBasis(float side)
     {
-        var y = new Vector3(0.15f * side, 0.55f, -0.82f).Normalized();
-        var z = new Vector3(side, -0.35f, 0f); z = (z - y * z.Dot(y)).Normalized();
+        // Knöchellinie fast senkrecht (Zeigefinger oben, leicht zur Mitte), Handfläche zur Mitte: Finger zeigen nach vorn
+        var y = new Vector3(0.3f * side, 0.95f, 0.1f).Normalized();
+        var z = new Vector3(side, 0f, 0f); z = (z - y * z.Dot(y)).Normalized();
         return new Basis(y.Cross(z), y, z);
     }
 
