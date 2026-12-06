@@ -1,4 +1,50 @@
-# QS_CHECK – M2-28 Sitzmöbel, M2-29 Kamine · Runde 2 (Master v18 04d Z.461–467, 08 Z.593)
+# QS_CHECK – M2-28 Sitzmöbel, M2-29 Kamine · Runde 3 (Master v18 04d Z.461–467, 08 Z.593)
+
+PR #12, Stand c5f9a1c. Bilder aus der Spiel-Vorschau-Szene des TA (spiel_vorschau.tscn b681043, Vulkan/lavapipe). Runde 1 und 2 liegen unter alt_runde1/ und alt_runde2/.
+
+## Änderungen zu Runde 2
+| Befund | Änderung | Bild |
+|---|---|---|
+| Bau-QS: Sitzen auf Generator-Kästen gesperrt | `Seating.HouseFurniture = false` (Standard aus). Sitzen geht nur auf registrierten Sitzen. Schalter wird erst mit den Fab-Sitzmöbeln eingeschaltet. Test prüft „Standard aus“ | – |
+| Bild-QS P1 Ruß rot | Ruß jetzt auf **Beton**-Basis, dunkelgrau getönt (0,10 / Oberkante 0,045). Ohne Feuer: Wange innen 6/7/10, Rückwand 0/0/0 (schwarzgrau, nicht rot) | kamin_fertig_tag_kalt_feuerraum |
+| Bild-QS P1 Scheite kantig | Runde Zylinder, 16 Segmente, r 5 cm, verkohlte Rinde + Glutrisse | *_feuerraum, *_rost_boden |
+| Bild-QS P1 Scheite schweben | Scheite liegen auf dem Rost (Unterkante = Rostoberkante), Rost auf 4 Füßen auf dem Herd, Aschebett darunter | kamin_fertig_tag_brennt_rost_boden |
+| Glanzpunkt auf Scheiten | Glutlicht 0,5 m über dem Rost und 6 cm weiter hinten, keine Überstrahlung mehr | kamin_fertig_tag_brennt_feuerraum |
+| Rauchspur | Rußfahne an der Sturzvorderkante + dunkles Rußband oben im Feuerraum | *_nah |
+| Flammen/Rauch fehlen | **Nicht dieser PR.** Board M2-29: „Feuer, Rauch und Licht von VFX/Optik“. Beim VFX-Thread angefragt; Einhängepunkt = Knoten „Glut“ (GlutLicht) im Kamin | – |
+
+## Messwerte (Mittel-RGB, kamin_fertig_*_feuerraum)
+- Brennt (Tag): Wange innen 65/34/22, Rückwand 130/69/35 (vom Glutlicht angestrahlt), Außenziegel 93/57/45.
+- Kalt (Tag): Wange innen 6/7/10, Rückwand 0/0/0. Der Farbton im brennenden Bild kommt nur vom Licht (0,5/0,3/0,16), nicht vom Material.
+- Schattenseite: 55 % (unverändert, Ziel ≥ 35 %).
+
+## Durchsicht und Löcher (Pflichtpunkt seit 19:33)
+- [x] Gegenlicht von hinten (kamin_bloecke_tag_brennt_gegenlicht): kein Licht/Himmel durch Fugen oder Ecken, Wand geschlossen.
+- [x] Blick in den Schornstein von unten (kamin_bloecke_tag_brennt_schornstein_blick): Zug durchgehend, Himmel nur oben am Austritt, keine Lücke zwischen Öffnung und Schornsteinblöcken.
+- [x] Fertiger Kamin: Rückwand, Wangen, Sturz und Schornsteinzug schließen ohne Spalt (kamin_fertig_tag_brennt_seite).
+- [–] P2: Glutlicht wirft keinen Schatten (Leistung), dadurch schmaler oranger Saum an den Wangenkanten außen und unter dem Sims (Abendbild). Kein Durchblick, nur Licht.
+
+## A. Vorschau
+- [x] Im Spiel gerendert (SpielVorschau), 1600×900; Tag brennt/kalt, Abend, Kollision, Schornsteinblick, Gegenlicht.
+- [x] Gleiches Material in allen Ansichten; keine Logos, keine Texte. Emission nur bei Feuer.
+
+## B. Modelle
+- [x] Eigene Geometrie, keine Fremd-Assets, ≈ 500 Dreiecke.
+- [x] Nichts schwebt (Rostfüße, Scheite aufliegend); Kollision nach Form (FireplaceTest, ≤ 2 cm).
+- [–] P2 Sims: Holz ohne sichtbare Maserung auf Distanz.
+
+## C. Blöcke
+- [x] Kaminöffnung/Schornstein im nahtlosen Ziegelmaterial.
+
+## D. Animation
+- [–] Sitzanimation: Animations-Regie A3 (Seating.Sat/Stood, AnimClip). Sitzen in Häusern bis Fab-Möbel aus.
+
+## G. Code
+- [x] SeatingTest, FireplaceTest grün; Build grün. Kein PC-Lauf.
+
+---
+
+# (Runde 2) QS_CHECK – M2-28 Sitzmöbel, M2-29 Kamine · Runde 2 (Master v18 04d Z.461–467, 08 Z.593)
 
 PR #12, Stand 10d2885. Bilder aus der Spiel-Vorschau-Szene des TA (spiel_vorschau.tscn b681043, Vulkan/lavapipe, Spielmaterialien Art.BlockMaterial).
 Runde 1 liegt unter alt_runde1/.
