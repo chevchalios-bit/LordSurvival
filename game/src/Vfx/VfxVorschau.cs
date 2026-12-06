@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.IO;
 using Godot;
@@ -80,9 +81,12 @@ public partial class VfxVorschau : Node3D
             () => { if (!GoreRow()) { _step++; return; } Look(new Vector3(0.3f, 1.4f, -3.6f), new Vector3(0.0f, 1.0f, -6.2f)); _wait = 4; Shot("08_gore_bereiche"); },
             () => { Look(new Vector3(0.75f, 1.55f, -4.9f), new Vector3(0.0f, 1.35f, -6.2f)); _wait = 4; Shot("09_gore_stumpf_nah"); },
             // QS: Nahaufnahmen 1600×900 – Halsstumpf, Armstumpf, Schrägansicht (Bildpunkte aus 09 auf die Figur zurückgerechnet)
-            () => { _hals = Pick(new Vector2(720, 395)); _arm = Pick(new Vector2(895, 555)); Zoom(_cam.GlobalPosition, _hals, 9f); _wait = 4; Shot("09c_stumpf_hals_nah"); },
-            () => { Look(new Vector3(0.75f, 1.55f, -4.9f), _arm); Zoom(_cam.GlobalPosition, _arm, 9f); _wait = 4; Shot("09d_stumpf_arm_nah"); },
-            () => { Zoom(_hals + new Vector3(-0.35f, 0.45f, 0.5f), _hals, 16f); _wait = 4; Shot("09e_stumpf_schraeg"); _cam.Fov = 60; },
+            // QS F2: Nahaufnahmen 1600×900 direkt auf die Gelenke der Figuren (Skelett), Blick entlang der Schnittrichtung
+            () => { StumpCam(1, "neck_01", "head", 0.42f, 0.0f, 1.3f); _wait = 4; Shot("09c_stumpf_hals_nah"); },
+            () => { AlongCam(2, "upperarm_r", "lowerarm_r", 0.42f, 0.5f); _wait = 4; Shot("09d_stumpf_arm_nah"); },
+            () => { StumpCam(1, "neck_01", "head", 0.5f, 0.0f, 0.6f); _wait = 4; Shot("09e_stumpf_schraeg"); },
+            () => { AlongCam(2, "thigh_r", "calf_r", 0.5f, 0.6f); _wait = 4; Shot("09f_stumpf_bein_nah"); },
+            () => { AlongCam(1, "lowerarm_l", "hand_l", 0.35f, 0.5f); _wait = 4; Shot("09g_stumpf_unterarm_nah"); _cam.Fov = 60; },
             () => { Look(new Vector3(-2.4f, 1.9f, 6.4f), new Vector3(-5.0f, 0.3f, 2.8f)); GoreFlug(); _wait = 12; Shot("11a_gore_teile_flug"); },
             () => { _wait = 60 * 5; Shot("11b_gore_teile_liegen"); GD.Print($"Teile {_vfx.PartsSpawned} aktiv {_vfx.ActiveParts} Lachen {_vfx.PartPools}"); },
             () => GetTree().Quit(),
@@ -141,9 +145,37 @@ public partial class VfxVorschau : Node3D
 
     private void Look(Vector3 from, Vector3 to) { _cam.Fov = 60; _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); }
 
-    private Vector3 _hals, _arm;
-    /// <summary>Weltpunkt unter einem Bildpunkt (Strahl gegen die Figur-Ebene in 1,45 m Abstand).</summary>
-    private Vector3 Pick(Vector2 px) { var v = GetViewport().GetVisibleRect().Size; px *= new Vector2(v.X / 1600f, v.Y / 900f); return _cam.ProjectRayOrigin(px) + _cam.ProjectRayNormal(px) * 1.45f; }
+    private readonly List<Node3D> _goreFigs = new();
+    /// <summary>Kamera vor einen Stumpf: Gelenk (Knochenkopf) als Ziel, Blick aus Richtung des abgetrennten Teils, leicht seitlich.</summary>
+    private void StumpCam(int fig, string bone, string next, float dist, float side, float up = 0.15f)
+    {
+        // Figuren stehen bei z = -6,2 und schauen zur Kamera (+z); "side" = nach außen (von der Körpermitte weg), "up" = Höhe
+        if (fig >= _goreFigs.Count || FindSkel(_goreFigs[fig]) is not { } sk) return;
+        int b = sk.FindBone(bone);
+        if (b < 0) return;
+        var h = sk.GlobalTransform * sk.GetBoneGlobalPose(b).Origin;
+        float sx = Mathf.Abs(h.X - _goreFigs[fig].GlobalPosition.X) < 0.03f ? 0f : Mathf.Sign(h.X - _goreFigs[fig].GlobalPosition.X);
+        var off = new Vector3(sx * side, up, 1f - Mathf.Abs(side) * 0.5f).Normalized() * dist;
+        Zoom(h + off, h, 30f);
+    }
+    /// <summary>Kamera entlang der Gliedrichtung (vom abgetrennten Teil her) auf den Stumpf, leicht von vorn.</summary>
+    private void AlongCam(int fig, string bone, string next, float dist, float front)
+    {
+        if (fig >= _goreFigs.Count || FindSkel(_goreFigs[fig]) is not { } sk) return;
+        int b = sk.FindBone(bone), nb = sk.FindBone(next);
+        if (b < 0 || nb < 0) return;
+        var h = sk.GlobalTransform * sk.GetBoneGlobalPose(b).Origin;
+        var t = sk.GlobalTransform * sk.GetBoneGlobalPose(nb).Origin;
+        var d = (t - h).Normalized();
+        Zoom(h + (d + new Vector3(0, 0, front)).Normalized() * dist, h, 32f);
+    }
+
+    private static Skeleton3D FindSkel(Node n)
+    {
+        if (n is Skeleton3D s) return s;
+        foreach (var c in n.GetChildren()) if (FindSkel(c) is { } r) return r;
+        return null;
+    }
     private void Zoom(Vector3 from, Vector3 to, float fov) { _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); _cam.Fov = fov; }
 
     private string _pending;
@@ -202,6 +234,7 @@ public partial class VfxVorschau : Node3D
             var n = scene.Instantiate<Node3D>();
             AddChild(n);
             n.Position = new Vector3(-1.1f + k * 1.1f, 0, -6.2f);
+            _goreFigs.Add(n);
             ApplyGore(n, shader, VfxGore.Pack(masks[k], blood[k]));
             HideLod1(n);
             if (FindPlayer(n) is { } ap && ap.HasAnimation(clips[k]))

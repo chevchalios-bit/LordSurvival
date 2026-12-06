@@ -57,22 +57,21 @@ const float GORE_CAP_R = 0.088;
 void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, vec2 uv) {
 	vec2 d = (uv - GORE_CAP_C) / GORE_CAP_R;
 	// konzentrisch (QS): nur der Abstand zur Mitte zählt, Rand nur leicht unruhig, nichts ragt über den Rand
-	float r = min(length(d) * 1.08 + (g_noise(gp * 70.0) - 0.5) * 0.05, 1.0);
+	float r = min(length(d) + (g_noise(gp * 70.0) - 0.5) * 0.03, 1.0);   // neue Kappen: Rand = 1, Ringe 0,95/0,78/0,58/0,38, Knochen 0,22
 	float n = g_fbm(gp * 38.0);
 	float fib = g_noise(vec3(gp.x * 90.0, gp.y * 12.0, gp.z * 90.0));
 	vec3 muscle = mix(vec3(0.022, 0.0045, 0.0035), vec3(0.048, 0.009, 0.007), n * 0.6 + fib * 0.4);
-	vec3 fat = mix(vec3(0.20, 0.14, 0.07), vec3(0.26, 0.19, 0.10), n);   // blass gelblich, nicht leuchtend
-	vec3 skin = mix(vec3(0.33, 0.22, 0.17), vec3(0.12, 0.03, 0.02), smoothstep(0.95, 0.86, r));   // Hautrand, innen blutig (Kappen-UV zeigt nicht auf Haut)
+	vec3 fat = mix(vec3(0.11, 0.06, 0.035), vec3(0.17, 0.11, 0.06), n);   // dünn, blutig überzogen, kein gelber Ring
+	vec3 skin = mix(vec3(0.075, 0.016, 0.012), vec3(0.17, 0.11, 0.07), smoothstep(0.965, 0.998, r + (n - 0.5) * 0.04));   // nur ein schmaler, unruhiger Hautsaum, davor blutgetränkt
 	vec3 bone = mix(vec3(0.20, 0.16, 0.11), vec3(0.27, 0.22, 0.15), n);   // blutverschmiert, kein Weiß   // blutverschmiert, nicht weiß
 	vec3 marrow = vec3(0.06, 0.012, 0.008);
 	// Tiefe ohne Geometrie: Hautrand liegt höher (Schatten innen davor), Muskel quillt leicht, Knochen steht vor
 	// (helle Oberkante, dunkle Fuge rundherum). Licht grob von oben (UV-y klein = oben).
-	float br = 0.17 + g_noise(gp * 25.0) * 0.025;
+	float br = 0.215 + g_noise(gp * 25.0) * 0.02;   // vorstehender Knochen (Kappe neu, VFX 6.12.) reicht bis r≈0.24
 	vec3 c = muscle * (0.85 + 0.35 * (1.0 - smoothstep(0.3, 0.75, r)));                  // Mitte gewölbt, heller
-	c = mix(c, fat, smoothstep(0.70, 0.74, r) * (1.0 - smoothstep(0.82, 0.86, r)));
-	c = mix(c, skin, smoothstep(0.84, 0.88, r));
-	c *= mix(1.0, 0.45, smoothstep(0.6, 0.72, r) * (1.0 - smoothstep(0.72, 0.76, r)));    // Schattenfuge unter dem Fett
-	c *= mix(1.0, 0.35, smoothstep(br, br + 0.04, r) * (1.0 - smoothstep(br + 0.04, br + 0.12, r)));   // Fuge um den Knochen
+	c = mix(c, fat, smoothstep(0.84, 0.88, r) * (1.0 - smoothstep(0.92, 0.95, r)) * smoothstep(0.35, 0.65, g_fbm(gp * 60.0)) * 0.7);
+	c = mix(c, skin, smoothstep(0.93, 0.96, r));
+		c *= mix(1.0, 0.35, smoothstep(br, br + 0.04, r) * (1.0 - smoothstep(br + 0.04, br + 0.12, r)));   // Fuge um den Knochen
 	float lit = clamp(0.75 - d.y * 0.6, 0.4, 1.2);                                         // Knochen: Oberkante heller
 	c = mix(c, bone * lit, 1.0 - smoothstep(br - 0.03, br, r));
 	c = mix(c, marrow, (1.0 - smoothstep(0.045, 0.07, r)) * 0.8);
