@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using LordSurvival.Actors;
 using LordSurvival.World;
 
 namespace LordSurvival.Save;
@@ -76,6 +77,10 @@ public sealed class SaveData
     public List<TraderState> Traders = new();
     public List<VendState> Vending = new();
     public List<TreasureMap> Maps = new();
+    public StationState Hand;
+    public List<StationState> Stations = new();
+    public List<string> Known = new();
+    public int CraftedTools;
     public int MapSerial;
     public List<string> ChallengesDone = new();
     public List<int> Discovered = new();

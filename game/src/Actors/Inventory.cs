@@ -31,6 +31,15 @@ public sealed class Inventory
         ["laborbesteck"] = new("laborbesteck", "Laborbesteck", 0.6f, "Werkstoff, Arznei herstellen (später)"),
         ["auftragsgut"] = new("auftragsgut", "Auftragsgut", 2.5f, "gehört jemandem am Aushang"),
         ["marken"] = new("marken", "Tauschmarken", 0.004f, "Währung der Handelsposten"),
+        ["keule"] = new("keule", "Holzkeule", 1.4f, "Nahkampfwaffe, schwach"),
+        ["machete"] = new("machete", "Machete", 0.9f, "Nahkampfwaffe, stark"),
+        ["naegel"] = new("naegel", "Nägel", 0.01f, "Baustoff"),
+        ["brett"] = new("brett", "Brett", 0.6f, "Baustoff"),
+        ["blech"] = new("blech", "Blechplatte", 2.0f, "Baustoff, Werkstoff"),
+        ["holzkohle"] = new("holzkohle", "Holzkohle", 0.3f, "Brennstoff für Schmiedearbeiten"),
+        ["eintopf"] = new("eintopf", "Eintopf", 0.8f, "Hunger +60, Durst +15"),
+        ["lagerfeuer"] = new("lagerfeuer", "Lagerfeuer (Bausatz)", 4.0f, "aufstellen mit H"),
+        ["werkbank"] = new("werkbank", "Werkbank (Bausatz)", 14.0f, "aufstellen mit H"),
     };
 
     public readonly Dictionary<string, int> Items = new();

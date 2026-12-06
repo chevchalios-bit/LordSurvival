@@ -330,7 +330,7 @@ public partial class Player : CharacterBody3D
         if (!Surv.UseStamina(8f)) { Message?.Invoke("Keine Kraft für einen Schlag."); return; }
         _attackCd = 0.55f;
         Noise(14f, 1f);
-        float dmg = Inv.Count("rohr") > 0 ? 34f : 14f;
+        float dmg = Craft.Damage(Inv);
         var fwd = -Cam.GlobalTransform.Basis.Z;
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.5f) ?? -1;
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
@@ -377,7 +377,8 @@ public partial class Player : CharacterBody3D
         switch (slot)
         {
             case 1:
-                if (Inv.Take("konserve")) { Surv.Food = MathF.Min(100, Surv.Food + 35); Message?.Invoke("Konserve gegessen. Hunger +35."); }
+                if (Inv.Take("eintopf")) { Surv.Food = MathF.Min(100, Surv.Food + 60); Surv.Water = MathF.Min(100, Surv.Water + 15); Message?.Invoke("Eintopf gegessen. Hunger +60, Durst +15."); }
+                else if (Inv.Take("konserve")) { Surv.Food = MathF.Min(100, Surv.Food + 35); Message?.Invoke("Konserve gegessen. Hunger +35."); }
                 else Message?.Invoke("Keine Konserve dabei.");
                 break;
             case 2:

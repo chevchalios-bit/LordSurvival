@@ -65,6 +65,7 @@ public static class TestRunner
         Run(TraderQuestTest);
         Run(VendingTest);
         Run(TreasureTest);
+        Run(CraftTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -497,6 +498,61 @@ public static class TestRunner
         if (RoadWear.Import(w4, "kaputt!")) problems.Add("defekte Daten angenommen");
         Check("Straßenverschleiß (M2-25): Zeit, Witterung, Klasse, Nutzung, Speichern", problems.Count == 0,
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
+    }
+
+    private static void CraftTest()
+    {
+        // Herstellung (Kapitel 08 Probe): jede Mengenänderung genau einmal, volle Ausgabe hält an, Wissen sperrt
+        var problems = new List<string>();
+        foreach (var r in Craft.All)
+        {
+            if (!Inventory.Defs.ContainsKey(r.Out.id) || r.In.Any(x => !Inventory.Defs.ContainsKey(x.id))) problems.Add($"{r.Id}: unbekannter Gegenstand");
+            if (r.Minutes <= 0 || r.Out.n <= 0 || r.In.Length == 0) problems.Add($"{r.Id}: Werte");
+            if (r.Knowledge != null && !Craft.Knowledge.ContainsKey(r.Knowledge)) problems.Add($"{r.Id}: Wissen fehlt");
+        }
+        if (Craft.All.Select(r => r.Id + r.Station).Distinct().Count() != Craft.All.Length) problems.Add("doppelte Rezepte");
+        var known = new HashSet<string>();
+        var inv = new Inventory();
+        inv.Add("holz", 10); inv.Add("schrott", 10);
+        var wb = new StationState { Kind = StationKind.Werkbank };
+        string e1 = Craft.Enqueue(wb, Craft.Get("brett"), inv, known, 3);       // 6 Holz
+        bool booked = e1 == null && inv.Count("holz") == 4;
+        Craft.Tick(wb, 15f);                                                   // 1,5 Stück
+        bool part = wb.Output.GetValueOrDefault("brett") == 4 && wb.Queue[0].Count == 2 && MathF.Abs(wb.Queue[0].Done - 5f) < 0.01f;
+        Craft.Cancel(wb, 0, inv);                                              // 2 Stück zurück = 4 Holz
+        bool refund = inv.Count("holz") == 8 && wb.Queue.Count == 0;
+        Craft.Cancel(wb, 0, inv);                                              // zweites Abbrechen bucht nichts
+        refund &= inv.Count("holz") == 8;
+        int got = Craft.Collect(wb, inv);
+        bool collect = got == 4 && inv.Count("brett") == 4 && wb.Output.Count == 0 && Craft.Collect(wb, inv) == 0;
+        // volle Ausgabe: 6 verschiedene Ausgaben belegt → neues Rezept wartet ohne Verlust
+        for (int k = 0; k < StationState.OutputSlots; k++) wb.Output["x" + k] = 1;
+        Craft.Enqueue(wb, Craft.Get("rohr"), inv, known);
+        Craft.Tick(wb, 100f);
+        bool full = wb.Queue.Count == 1 && !wb.Output.ContainsKey("rohr");
+        wb.Output.Clear();
+        Craft.Tick(wb, 100f);
+        full &= wb.Output.GetValueOrDefault("rohr") == 1 && wb.Queue.Count == 0;
+        // Wissen
+        inv.Add("holzkohle", 5);
+        bool locked = Craft.Enqueue(wb, Craft.Get("vorschlaghammer"), inv, known) != null;
+        known.Add("schmieden");
+        locked &= Craft.Enqueue(wb, Craft.Get("vorschlaghammer"), inv, known) == null;
+        // Hand: Ergebnis direkt ins Gepäck, falsche Station abgelehnt
+        var hand = new StationState { Kind = StationKind.Hand };
+        inv.Add("stoff", 2);
+        Craft.Enqueue(hand, Craft.Get("verband"), inv, known);
+        Craft.Tick(hand, 10f, inv);
+        bool handOk = inv.Count("verband") == 1 && Craft.Enqueue(hand, Craft.Get("brett"), inv, known) != null;
+        if (!booked) problems.Add("Zutaten nicht gebucht");
+        if (!part) problems.Add("Fortschritt falsch");
+        if (!refund) problems.Add("Rückgabe falsch");
+        if (!collect) problems.Add("Ausgabe falsch");
+        if (!full) problems.Add("volle Ausgabe falsch");
+        if (!locked) problems.Add("Wissenssperre falsch");
+        if (!handOk) problems.Add("Handarbeit falsch");
+        Check("Herstellung: Rezepte, Buchung, Fortschritt, Abbruch mit Rückgabe, Ausgabe, volle Ausgabe, Wissen", problems.Count == 0,
+            problems.Count == 0 ? $"{Craft.All.Length} Rezepte an 3 Stationen" : string.Join("; ", problems.Take(5)));
     }
 
     private static void TreasureTest()
