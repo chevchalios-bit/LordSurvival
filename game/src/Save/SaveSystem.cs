@@ -91,6 +91,7 @@ public sealed class SaveData
     public List<string> Known = new();
     public int CraftedTools;
     public string[] Quick;
+    public string Equipped;   // 0.41: Waffe/Werkzeug in der Hand (Rechtsklick „Ausrüsten“)
     public int Bed = -1;   // Station (Schlafplatz) für den Wiedereinstieg, -1 = am Hof
     public int MapSerial;
     public List<string> ChallengesDone = new();

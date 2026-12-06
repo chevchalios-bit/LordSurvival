@@ -125,7 +125,7 @@ public static class Fracture
     public static Break BreakOf(Mat m) => m switch { Mat.Wood => Break.Holz, Mat.Brick => Break.Ziegel, Mat.Steel or Mat.Roof => Break.Metall, _ => Break.Beton };
 
     // Raster wie im Blockshader (schaden_stein): Ziegelreihe 0,105 m, Stein 0,25 m, Läuferverband; Bretter 0,25 m
-    public const float BrickRow = 0.105f, BrickLen = 0.25f, Board = 0.25f;
+    public const float BrickRow = 0.105f, BrickLen = 0.25f, Board = 1f / 6f;
 
     private static Vector3 Axis(Vector3 n)
     {
@@ -166,25 +166,29 @@ public static class Fracture
             {
                 case Break.Holz:
                 {
-                    // Brettstück: ganze Brett-Höhe, durch die ganze Tiefe, Enden schräg abgesplittert
-                    float y = pc.Y - n.Y * 0.01f;
-                    int bi = (int)MathF.Floor(y / Board);
+                    // Brettstück (TA 0.41: SENKRECHTE Bretter, 1/6 m breit, Fugen bei Wandkoordinate mod 1/6): ganze Brettbreite,
+                    // ein Stück der Länge herausgebrochen, Enden schräg abgesplittert. Auf Deckflächen läuft die Faser entlang u.
+                    bool top = MathF.Abs(n.Y) > 0.5f;
+                    var along = top ? (MathF.Abs(u.X) > 0.5f ? Vector3.Back : Vector3.Right) : u;   // quer zur Faser
+                    var fiber = top ? u : Vector3.Up;                                                 // Faserrichtung
+                    float a0 = pc.Dot(along) - n.Dot(along) * 0.01f;
+                    int bi = (int)MathF.Floor(a0 / Board);
                     int boards = stage >= 4 && Rs() < 0.5f ? 2 : 1;
                     float len = MathF.Min(maxDim, (0.35f + 0.65f * Rs()) * (0.6f + 0.15f * stage));
-                    float u0 = pc.Dot(u) - len * Rs(), u1 = u0 + len;
+                    float f0 = pc.Dot(fiber) - len * Rs(), f1 = f0 + len;
                     var pl = new List<(Vector3, float)>
                     {
-                        (Vector3.Down, -(bi * Board - 0.002f)), (Vector3.Up, (bi + boards) * Board + 0.002f),
+                        (-along, -(bi * Board - 0.002f)), (along, (bi + boards) * Board + 0.002f),
                     };
                     // Tiefe: Stufe 1–2 halbe Dicke, ab 3 durch (Durchblick)
                     float depth = stage >= 3 ? big : MathF.Max(0.06f, inner * (0.6f + 0.5f * Rs()));
                     float face = pc.Dot(n);
                     pl.Add((n, face + 0.05f)); pl.Add((-n, -(face - depth)));
-                    // Splitterenden: Ebenen leicht in Tiefe und Höhe gekippt
-                    var e0 = (-u + n * (Rs() - 0.5f) * 1.2f + Vector3.Up * (Rs() - 0.5f) * 0.6f).Normalized();
-                    var e1 = (u + n * (Rs() - 0.5f) * 1.2f + Vector3.Up * (Rs() - 0.5f) * 0.6f).Normalized();
-                    pl.Add((e0, e0.Dot(pc + u * (u0 - pc.Dot(u)))));
-                    pl.Add((e1, e1.Dot(pc + u * (u1 - pc.Dot(u)))));
+                    // Splitterenden: Ebenen leicht in Tiefe und quer gekippt
+                    var e0 = (-fiber + n * (Rs() - 0.5f) * 1.2f + along * (Rs() - 0.5f) * 0.6f).Normalized();
+                    var e1 = (fiber + n * (Rs() - 0.5f) * 1.2f + along * (Rs() - 0.5f) * 0.6f).Normalized();
+                    pl.Add((e0, e0.Dot(pc + fiber * (f0 - pc.Dot(fiber)))));
+                    pl.Add((e1, e1.Dot(pc + fiber * (f1 - pc.Dot(fiber)))));
                     f.Craters.Add(Poly(pl));
                     break;
                 }
