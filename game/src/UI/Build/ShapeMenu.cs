@@ -370,7 +370,7 @@ public partial class ShapeMenu : UiWindow
         }
     }
 
-    private static readonly System.Text.RegularExpressions.Regex Deg = new(@"(\d+(?:,\d+)?)\s*°");
+    private static readonly System.Text.RegularExpressions.Regex Deg = new(@"(\d+(?:,\d+)?)\s*°(?:\s*([⅛¼⅜½⅝¾⅞]|\d+[⅛¼⅜½⅝¾⅞]?)(?=[\s,]|$))?");
     /// <summary>Feldbeschriftung: Neigung aus dem Namen (Dachplatten, Rampen), sonst Maß in Blöcken B×H×T.</summary>
     public static string SizeLabel(BShape s)
     {
@@ -379,7 +379,10 @@ public partial class ShapeMenu : UiWindow
         var (a, b) = Blocks.Bounds((int)s, Vector3.Zero, 0);
         var z = b - a;
         string size = $"{Frac(z.X)}×{Frac(z.Y)}×{Frac(z.Z)}";
-        return m.Success ? m.Groups[1].Value + "°\n" + size : size;   // Dachplatten/Rampen: Winkel und Maß (QS 6.12.)
+        if (!m.Success) return size;
+        // Winkel, Plattendicke und Lage aus dem Namen (Block-Designer 6.12.: Varianten unterscheiden sich darin)
+        string head = m.Groups[1].Value + "°" + (m.Groups[2].Success ? " " + m.Groups[2].Value : "") + (d.Name.Contains("mittig") ? " M" : "");
+        return head + "\n" + size;   // Dachplatten/Rampen: Winkel und Maß (QS 6.12.)
     }
 
     private static string Frac(float v)
