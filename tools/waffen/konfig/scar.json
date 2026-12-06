@@ -344,6 +344,6 @@
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
  "fremdmarken": "FN SCAR, EOTech (Namen)",
- "skala": 1.0,
- "hinweis_skala": "Nicht skaliert: Modell 822 mm, Schaftlage unklar (SCAR-H 750 eingeklappt / 997 mm ausgezogen). Entscheidung beim Waffen-Designer."
+ "skala": 0.929,
+ "hinweis_skala": "Waffen-Designer 6.12.: Bezug Lauflaenge 16 Zoll = 406 mm; im Modell Muendung bis Magazin-Oberkante vorn ca. 437 mm (Naeherung fuer das Patronenlager, +-6 %) -> Faktor 0,929. GLB und pos_godot skaliert."
 }

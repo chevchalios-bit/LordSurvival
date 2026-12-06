@@ -44,12 +44,13 @@ L = float((hi - lo).max())
 
 def F(v): return ','.join(f'{x:.4f}' for x in v)
 def boden(p): p = np.asarray(p, float); return np.array([-p[1], p[0], p[2]]) + np.array([0, -lo[0] + 0.004, 0])
-def lauf(name, extra, kams, schuesse=None, inhalt=None):
+def lauf(name, extra, kams, schuesse=None, inhalt=None, eigene=True):
     out = f'/tmp/gv_{key}/{name}'; shutil.rmtree(out, ignore_errors=True)
     cmd = ['xvfb-run', '-a', '-s', '-screen 0 1600x900x24', 'godot', '--rendering-driver', 'vulkan', '--path', GAME,
            'res://assets/materials/spiel_vorschau.tscn', '--', '--klasse', 'LordSurvival.Render.WaffenVorschau',
-           '--waffe', inhalt or f'res://assets/waffen/{key}/{key}.glb', '--nur-eigene', '--name', name, '--aus', out] + extra
-    for n, pos, ziel in kams: cmd += ['--kamera', f'{n}:{F(pos)}:{F(ziel)}']
+           '--waffe', inhalt or f'res://assets/waffen/{key}/{key}.glb'] + (['--nur-eigene'] if eigene else []) + ['--name', name, '--aus', out] + extra
+    for n, pos, ziel in kams:
+        if pos is not None: cmd += ['--kamera', f'{n}:{F(pos)}:{F(ziel)}']
     if schuesse:
         sf = f'/tmp/gv_{key}_{name}_schuesse.json'; json.dump({F(p): a for p, a in schuesse}, open(sf, 'w')); cmd += ['--schuesse', sf]
     env = dict(os.environ, VK_ICD_FILENAMES='/opt/lavapipe/lvp_icd.json')
@@ -81,6 +82,9 @@ if 'hand' in nur:
             ('durchsicht_links', mitte_h + H + np.array([-r_, 0.02, 0.0]), mitte_h + H), ('durchsicht_rechts', mitte_h + H + np.array([r_, 0.02, 0.0]), mitte_h + H),
             ('durchsicht_unten', mitte_h + H + np.array([0.12 * r_, -r_, 0.2 * r_]), mitte_h + H)]
     lauf('hand', ['--lage', 'hand'], kams)
+    # Pflichtansichten der TA-Szene (Ober-QS 6.12. 19:50, docs/VORSCHAU.md): gegenlicht (Rueckseite, Sonne dahinter, leicht von unten) und seite.
+    # SpielVorschau legt sie selbst an (ohne --nur-eigene), nah/mittel/fern dieses Laufs werden nicht abgelegt.
+    lauf('pflicht', ['--lage', 'hand'], [('gegenlicht', None, None), ('seite', None, None)], eigene=False)
 
 oben = np.array([0.22, 1.0, 0.18]); oben /= np.linalg.norm(oben)
 seite = np.array([1.0, 0.0, 0.35]); seite /= np.linalg.norm(seite)

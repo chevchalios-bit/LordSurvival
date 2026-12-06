@@ -128,10 +128,10 @@
  "zielen": {
   "zoom_fov": "50"
  },
- "skaliert": 1.0,
+ "skaliert": 0.929,
  "echtlaenge_m": null,
  "laenge_mod_m": null,
- "hinweis_skala": "Nicht skaliert: Modell 822 mm, Schaftlage unklar (SCAR-H 750 eingeklappt / 997 mm ausgezogen). Entscheidung beim Waffen-Designer.",
+ "hinweis_skala": "Waffen-Designer 6.12.: Bezug Lauflaenge 16 Zoll = 406 mm; im Modell Muendung bis Magazin-Oberkante vorn ca. 437 mm (Naeherung fuer das Patronenlager, +-6 %) -> Faktor 0,929. GLB und pos_godot skaliert.",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,
