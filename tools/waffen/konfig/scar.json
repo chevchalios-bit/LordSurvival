@@ -251,12 +251,12 @@
   ],
   "Visier_Kimme": [
    -0.0075,
-   0.1265,
+   0.1278,
    -0.2
   ],
   "Visier_Korn": [
    -0.0072,
-   0.134,
+   0.127,
    0.168
   ],
   "Visierpunkt_Reflex": [
@@ -336,7 +336,7 @@
   }
  },
  "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile mit Steckplatz und Werten. Grundspiel-Visiere/Schalldaempfer/Muendung/Magazine/Schaft gesperrt (noScopes, noSilencer, noVan*), eigene Teile per ScrShow/ScrHide (SCARExtras.dll).",
- "hinweis_marker": "Muendungen (ScrMuzzle je Mod), Magazinboden (ScrMagRef), Hand_L (ScrGripPoint, Lords Schaetzwert), Montage/Magazinloesehebel aus dem Prefab; Kimme = Mitte Diopterloch, Korn = Kornspitze, EOTech-Mitte aus der Geometrie. Auswurf geschaetzt.",
+ "hinweis_marker": "Muendungen (ScrMuzzle je Mod), Magazinboden (ScrMagRef), Hand_L (ScrGripPoint, Lords Schaetzwert), Montage/Magazinloesehebel aus dem Prefab; Kimme = Mitte Diopterloch, Korn = Kornspitze, EOTech-Mitte aus der Geometrie. Auswurf geschaetzt. Bild-QS 21:25: Kimme = Mitte Diopterloch 0,1278, Korn = Spitze des Kornstifts im Ringschutz 0,127 (0,134 war die Oberkante des Ringschutzes).",
  "lizenz": {
   "modell": "Sketchfab 'fn-scar' (Urheber/Lizenz nicht geprueft, Lord: nur privat): GELB",
   "texturen": "aus demselben Modell: GELB",
@@ -344,6 +344,6 @@
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
  "fremdmarken": "FN SCAR, EOTech (Namen)",
- "skala": 0.929,
- "hinweis_skala": "Waffen-Designer 6.12.: Bezug Lauflaenge 16 Zoll = 406 mm; im Modell Muendung bis Magazin-Oberkante vorn ca. 437 mm (Naeherung fuer das Patronenlager, +-6 %) -> Faktor 0,929. GLB und pos_godot skaliert."
+ "skala": 1.0,
+ "hinweis_skala": "Variante FN SCAR-H (Mk17) 16 Zoll, Faktor 1,0 (Ober-QS und Maßstab-Wächter 6.12. 21:57). Maße je Baugruppe: Lauf (Mündung bis Patronenlager) ca. 0,41 m, Soll 0,406 m (+1 %); Gehäuse mit 20er-Magazin passt; Schaft = „kurzer Schaft (Mod)“, dadurch Gesamtlänge eingeschoben 0,822 m statt ca. 0,89 m. P2: Standardschaft in Echtlänge nachliefern."
 }
