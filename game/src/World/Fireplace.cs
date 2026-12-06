@@ -134,7 +134,7 @@ public static class Fireplace
     };
 
 
-    private static StandardMaterial3D _iron, _ember, _charred, _glow, _glowEnd;
+    private static StandardMaterial3D _iron, _ember, _charred, _glow;
     private static ImageTexture _firebrick;
     /// <summary>Restlicht im Feuerraum (Ersatz für Streulicht ohne GI) je Einheit Umgebungslicht; Tag ≈ 1, Nacht ≈ 0,08.</summary>
     public const float RestlichtJeUmgebung = 0.03f;
@@ -146,7 +146,7 @@ public static class Fireplace
         Restlicht = e;
         foreach (var lm in _liners.Values) lm.SetShaderParameter("rest", e);
         if (_charred != null) _charred.EmissionEnergyMultiplier = e;
-        if (_endgrain != null) _endgrain.EmissionEnergyMultiplier = e;
+        _endgrain?.SetShaderParameter("rest", e);
     }
     private static Material _sootFloor;
 
@@ -167,7 +167,7 @@ public static class Fireplace
         if (_charred == null)
         {
             var cc = Charcoal();
-            _charred = new StandardMaterial3D { AlbedoTexture = cc, Roughness = 0.95f,
+            _charred = new StandardMaterial3D { AlbedoTexture = cc, Roughness = 0.95f, NormalEnabled = true, NormalTexture = _charcoalNormal, NormalScale = 1.2f,
                 EmissionEnabled = true, EmissionTexture = cc, Emission = new Color(0.9f, 0.9f, 0.9f), EmissionEnergyMultiplier = Restlicht };
         }
         // Glutrisse und glühende Kohle: nur bei Feuer sichtbar (Kinder von GlutLicht)
@@ -190,7 +190,7 @@ public static class Fireplace
             AddGrate(it.Pivot, 0f);
             // Feuerraum innen verrußt (Rückwand, Wangen, Unterseite Sturz): echte Kamine sind innen schwarz
             var pv = it.Pivot;
-            var wall = Liner(0.32f, 0.12f, 0.635f, 0.3f);
+            var wall = Liner(0.32f, 0.1f, 0.635f, 0.16f);
             pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.63f, 0.64f, 0.01f), Material = wall }, Position = new Vector3(0, 0.32f, -0.375f) });
             pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = wall }, Position = new Vector3(-0.315f, 0.32f, 0.02f) });
             pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = wall }, Position = new Vector3(0.315f, 0.32f, 0.02f) });
@@ -207,7 +207,7 @@ public static class Fireplace
             var oak = Oak();   // Eichenbalken mit durchlaufender Maserung (Gebäudeholz zeigte Kachelfugen)
             foreach (var part in PrefabParts)
             {
-                var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => part.Center.Y > 0.8f ? Liner(part.Center.Y, -9f, -8f, 0.6f) : Liner(part.Center.Y, 0.25f, 0.843f, 0.3f), _ => _sootFloor };
+                var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => part.Center.Y > 0.8f ? Liner(part.Center.Y, -9f, -8f, 0.6f) : Liner(part.Center.Y, 0.2f, 0.843f, 0.16f), _ => _sootFloor };
                 p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = part.Size, Material = m }, Position = part.Center });
                 if (part.Collide) it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = part.Size }, Position = part.Center });   // Kollision nach Form, je Teil
             }
@@ -234,9 +234,9 @@ public static class Fireplace
             // Schnittenden: glühender Kern, Rand bleibt Holzkohle
             var log = new Node3D { Position = LogPos(k, gy) - gp, Rotation = new Vector3(0, 0.3f * (k - 1), 0) };   // Achse = lokales x
             glut.AddChild(log);
-            _glowEnd ??= new StandardMaterial3D { AlbedoColor = new Color(0.05f, 0.02f, 0.01f), EmissionEnabled = true, Emission = new Color(1f, 0.3f, 0.05f), EmissionEnergyMultiplier = 0.45f, Roughness = 1f };
-            foreach (float e in new[] { -0.2125f, 0.2125f })
-                log.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = LogR * 0.45f, BottomRadius = LogR * 0.45f, Height = 0.002f, RadialSegments = 12, Rings = 1, Material = _glowEnd }, Position = new Vector3(e, -LogR * 0.2f, 0), Rotation = new Vector3(0, 0, MathF.PI / 2), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+            _endglow ??= EndGrain(true);
+            foreach (float e in new[] { -0.2125f, 0.2125f })   // Glut in den Schwundrissen der Stirnseite
+                log.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = LogR * 0.93f, BottomRadius = LogR * 0.93f, Height = 0.002f, RadialSegments = 16, Rings = 1, Material = _endglow }, Position = new Vector3(e, 0, 0), Rotation = new Vector3(0, 0, MathF.PI / 2), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
         }
         // Einhängepunkt Flammen/Funken/Schornsteinrauch (VFX): Feuer über dem mittleren Scheit, Rauch am Schornsteinaustritt (Pivot-Raum)
         if (FireHook != null)
@@ -357,70 +357,110 @@ void fragment() {
         img.GenerateMipmaps();
         return _oak = new StandardMaterial3D { AlbedoTexture = ImageTexture.CreateFromImage(img), Roughness = 0.75f, Uv1Triplanar = true, Uv1Scale = new Vector3(1, 4, 4) };
     }
-    private static StandardMaterial3D _oak, _endgrain;
+    private static StandardMaterial3D _oak;
+    private static ShaderMaterial _endgrain, _endglow;
 
     /// <summary>
     /// Holzkohle-Rinde (alligator char) für die Scheite, Zylinder-UV: u rundum (0,31 m), v längs (0,42 m).
-    /// Längsrisse folgen der Faser (unterschiedliche Abstände, leicht gewellt), dazwischen versetzte Querrisse:
-    /// unregelmäßig rechteckige Schollen verschiedener Größe, Risse schwarz, Schollenkanten mit hellerem Aschesaum.
+    /// Voronoi-Schollen mit zufälliger Dichte, entlang der Faser gestreckt (Abstand längs 1:2,5 gewichtet), dadurch unregelmäßige,
+    /// verschieden große, längliche Schollen; Risse mit weicher Kante (kein Treppeneffekt), Aschesaum, Normal-Map aus der Höhe.
+    /// Liefert zusätzlich die Rissmaske (Risstiefe 0..1, für die Glut).
     /// </summary>
     private static ImageTexture Charcoal()
     {
-        const int N = 256;
-        var img = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
-        var mask = Image.CreateEmpty(N, N, false, Image.Format.L8);   // Rissmaske für die Glut (gleiche UV)
+        const int N = 512;
+        const float SU = 0.314f, SV = 0.42f;   // Meter je Kachel
         static float Hs(int a, int b, int c) { uint h = (uint)(a * 374761393 + b * 668265263 + c * 1440662683); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffff) / 65535f; }
-        // Längsrisse: Spaltengrenzen rundum (kachelbar), Breite 1,2–3,8 cm
-        var cols = new List<int> { 0 };
-        int seed = 0;
-        while (cols[^1] < N - 14) cols.Add(cols[^1] + 10 + (int)(Hs(seed++, 7, 1) * 22));
-        cols[^1] = N;   // letzte Spalte bis zum Rand, Naht = Riss bei 0
-        // Querrisse je Spalte: Abstand 1,5–5 cm, versetzt
-        var cross = new List<int>[cols.Count];
-        for (int c = 0; c < cols.Count - 1; c++)
-        {
-            cross[c] = new List<int>();
-            int v = (int)(Hs(c, 3, 2) * 30);
-            while (v < N) { cross[c].Add(v); v += 8 + (int)(Hs(c, v, 3) * 16); }
-        }
-        float[] cw = new float[cols.Count];
-        for (int c = 0; c < cols.Count; c++) cw[c] = 1.2f + Hs(c, 1, 4) * 2.2f;   // Rissbreite in Pixeln
+        // Punkte: Gitter 2,2 cm × 4 cm, je Zelle 0–2 Punkte (zufällige Schollengröße), u kachelbar
+        int GU = (int)(SU / 0.022f), GV = (int)(SV / 0.04f);
+        var pts = new List<Vector2>();
+        for (int gv = 0; gv < GV; gv++)
+            for (int gu = 0; gu < GU; gu++)
+            {
+                int n = Hs(gu, gv, 9) < 0.25f ? 0 : (Hs(gu, gv, 10) < 0.3f ? 2 : 1);
+                for (int q = 0; q < n; q++)
+                    pts.Add(new Vector2((gu + Hs(gu, gv, 11 + q)) * SU / GU, (gv + Hs(gu, gv, 13 + q)) * SV / GV));
+            }
+        var img = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
+        var mask = Image.CreateEmpty(N, N, false, Image.Format.L8);
+        var hgt = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
         for (int y = 0; y < N; y++)
             for (int x = 0; x < N; x++)
             {
-                // Spalte finden; Längsriss leicht gewellt
-                float wob = MathF.Sin(y * 0.035f + x * 0.4f) * 0.8f;
-                float xx = x + wob;
-                int c = 0;
-                while (c < cols.Count - 2 && xx >= cols[c + 1]) c++;
-                float dL = MathF.Min(MathF.Abs(xx - cols[c]), MathF.Abs(cols[c + 1] - xx));
-                float dQ = 99;
-                foreach (int q in cross[c])
+                float u = x * SU / N, v = y * SV / N;
+                float f1 = 9, f2 = 9; int best = 0;
+                for (int k = 0; k < pts.Count; k++)
                 {
-                    float qq = q + MathF.Sin(x * 0.15f + c) * 0.9f;   // Querriss nicht ganz gerade
-                    float yy = y; if (yy - qq > N / 2) yy -= N; else if (qq - yy > N / 2) yy += N;
-                    dQ = MathF.Min(dQ, MathF.Abs(yy - qq));
+                    float du = MathF.Abs(u - pts[k].X); if (du > SU / 2) du = SU - du;   // rundum
+                    float dv = MathF.Abs(v - pts[k].Y); if (dv > SV / 2) dv = SV - dv;
+                    if (du > 0.05f || dv > 0.1f) continue;
+                    float d = MathF.Sqrt(du * du + (dv / 2.5f) * (dv / 2.5f));   // längs gestreckt
+                    if (d < f1) { f2 = f1; f1 = d; best = k; } else if (d < f2) f2 = d;
                 }
-                float w = cw[c];
-                int cell = c * 977 + (int)(dQ < 99 ? y / 8 : 0);
-                float g;
-                float dc = MathF.Min(dL - w, dQ - w * 1.1f - 0.8f);
-                mask.SetPixel(x, y, new Color(1, 1, 1) * Mathf.Clamp(-dc / 1.5f + 0.5f, 0f, 1f));   // nur das Rissinnere
-                if (dL < w || dQ < w * 1.1f + 0.8f) g = 0.015f;   // Riss
-                else
-                {
-                    g = 0.1f + Hs(c, y / 24, 5) * 0.07f + (Hs(x, y, 6) - 0.5f) * 0.05f;   // Scholle, je Abschnitt anders
-                    float rim = MathF.Min(dL - w, dQ - w * 1.1f - 0.8f);
-                    if (rim < 2.5f) g += 0.1f * (1 - rim / 2.5f);   // Aschesaum an der Kante
-                    g += MathF.Sin(y * 0.9f + x * 0.05f) * 0.012f;   // feine Faser
-                }
+                float edge = (f2 - f1) * 1000f;   // grob in mm quer zum Riss
+                float wob = (Hs(x / 6, y / 6, 21) - 0.5f) * 0.5f;
+                float crack = 1f - Mathf.SmoothStep(0.5f, 1.6f + wob, edge);        // 1 = Rissmitte, weich auslaufend
+                float rim = 1f - Mathf.SmoothStep(1.6f, 3.2f, edge);                // Aschesaum
+                float g = 0.1f + Hs(best, 0, 3) * 0.07f + (Hs(x, y, 6) - 0.5f) * 0.035f + MathF.Sin(v * 900f + u * 40f) * 0.01f;
+                g += rim * 0.08f;
+                g = Mathf.Lerp(g, 0.015f, crack);
                 img.SetPixel(x, y, new Color(g * 1.05f, g, g * 0.95f));
+                mask.SetPixel(x, y, new Color(crack, crack, crack));
+                float h = 1f - crack * 0.9f - rim * 0.1f;
+                hgt.SetPixel(x, y, new Color(h, h, h));
             }
         img.GenerateMipmaps();
         mask.GenerateMipmaps();
         _crackMask = ImageTexture.CreateFromImage(mask);
+        hgt.BumpMapToNormalMap(6f);
+        hgt.GenerateMipmaps();
+        _charcoalNormal = ImageTexture.CreateFromImage(hgt);
         return ImageTexture.CreateFromImage(img);
     }
+    private static ImageTexture _charcoalNormal;
+
+    /// <summary>
+    /// Stirnseite (Hirnholz) eines verkohlten Scheits: Jahresringe, radiale Schwundrisse unterschiedlicher Länge, ein Ringriss,
+    /// heller Aschesaum am Rand. glow = nur die Risse, glühend zur Mitte hin (Kind der Glut, nur bei Feuer).
+    /// </summary>
+    private static ShaderMaterial EndGrain(bool glow)
+    {
+        _endShader ??= new Shader { Code = @"shader_type spatial;
+render_mode cull_back;
+uniform float glow; uniform float rest; uniform float energy = 0.9;
+varying vec3 lp;
+void vertex() { lp = VERTEX; }
+float h1(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
+void fragment() {
+    float r = length(lp.xz) / 0.0465;
+    float a = atan(lp.z, lp.x);
+    float rings = 0.5 + 0.5 * sin(r * 60.0 + sin(a * 3.0 + r * 4.0) * 0.8);
+    float sec = (a / 6.2832 + 0.5) * 11.0 + 0.25 * sin(r * 7.0);
+    float id = floor(sec);
+    float dsec = abs(fract(sec) - 0.5) * 2.0;                          // 1 an der Sektorgrenze
+    float len = 0.25 + 0.7 * h1(id + 3.0);                           // Riss reicht vom Rand bis len nach innen
+    float rad = smoothstep(0.93, 0.985, dsec) * step(1.0 - len, r) * step(0.12, r) * step(0.4, h1(id));
+    float ring = (1.0 - smoothstep(0.012, 0.03, abs(r - 0.7 - 0.04 * sin(a * 5.0)))) * step(0.5, h1(floor(a * 2.0) + 7.0));
+    float crack = max(rad, ring);
+    if (glow > 0.5) {
+        float g = crack * (1.0 - smoothstep(0.3, 0.95, r));
+        if (g < 0.05) discard;
+        ALBEDO = vec3(0.02, 0.01, 0.01); ROUGHNESS = 1.0;
+        EMISSION = mix(vec3(0.55, 0.06, 0.01), vec3(1.0, 0.25, 0.04), g) * energy * g;
+    } else {
+        float c = 0.07 + 0.035 * rings + 0.08 * smoothstep(0.86, 0.98, r);
+        c = mix(c, 0.012, crack);
+        vec3 alb = pow(vec3(c * 1.05, c, c * 0.95), vec3(2.2));   // Werte wie in den Texturen (sRGB) -> linear
+        ALBEDO = alb; ROUGHNESS = 1.0;
+        EMISSION = alb * rest * 30.0;
+    }
+}" };
+        var m = new ShaderMaterial { Shader = _endShader };
+        m.SetShaderParameter("glow", glow ? 1f : 0f);
+        m.SetShaderParameter("rest", Restlicht);
+        return m;
+    }
+    private static Shader _endShader;
     private static ImageTexture _crackMask;
 
     /// <summary>
@@ -441,11 +481,13 @@ void vertex() { down = -(MODEL_MATRIX * vec4(NORMAL, 0.0)).y; }
 void fragment() {
     float m = texture(mask, UV).r;
     float p = texture(patch, UV * vec2(1.0, 1.4)).r;   // nur ein Teil der Risse glüht, unregelmäßig
-    float w = smoothstep(-0.2, 0.6, down) * smoothstep(0.42, 0.62, p);
-    if (m < 0.8 || w < 0.3) discard;
-    ALBEDO = vec3(0.05, 0.02, 0.01);
+    float w = smoothstep(-0.35, 0.7, down) * smoothstep(0.35, 0.7, p);
+    float g = m * m * w;                                 // Glut sitzt tief im Riss, zur Kante und nach oben auslaufend
+    if (m < 0.35 || g < 0.04) discard;
+    vec3 c = mix(vec3(0.55, 0.06, 0.01), glut, smoothstep(0.2, 0.9, g));   // dunkelrot am Rand, orange in der Tiefe
+    ALBEDO = vec3(0.02, 0.012, 0.01);
     ROUGHNESS = 1.0;
-    EMISSION = glut * energy * (0.35 + 0.65 * w);
+    EMISSION = c * energy * g;
 }" };
         _glowCracks = new ShaderMaterial { Shader = sh };
         _glowCracks.SetShaderParameter("mask", _crackMask);
@@ -509,8 +551,7 @@ void fragment() {
         {
             var log = new MeshInstance3D { Mesh = LogMesh(k), Position = LogPos(k, y), Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2) };
             p.AddChild(log);
-            _endgrain ??= new StandardMaterial3D { AlbedoColor = new Color(0.16f, 0.15f, 0.14f), AlbedoTexture = Art.Noise(0.08f, 4, false, 39), Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(8, 8, 8),
-                EmissionEnabled = true, EmissionTexture = Art.Noise(0.08f, 4, false, 39), Emission = new Color(0.12f, 0.11f, 0.1f), EmissionEnergyMultiplier = Restlicht };   // Hirnholz verkohlt, dunkel
+            _endgrain ??= EndGrain(false);
             foreach (float e in new[] { -0.2104f, 0.2104f })
                 log.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = LogR * 0.93f, BottomRadius = LogR * 0.93f, Height = 0.0016f, RadialSegments = 16, Rings = 1, Material = _endgrain }, Position = new Vector3(0, e, 0) });
             if (k != 1)

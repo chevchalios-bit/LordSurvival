@@ -1,3 +1,26 @@
+# QS_CHECK – M2-29 Kamine · Runde 7 (Bild-QS R6: nur Scheite)
+
+PR #12. Runde 6 liegt unter alt_runde6/. Maßstab-Wächter: frei (R6).
+
+| Befund | Änderung | Bild |
+|---|---|---|
+| P1 Holzkohle wie Reifenprofil/Mauerwerk, treppig | Neues Rissmuster aus Voronoi-Schollen mit zufälliger Dichte (0–2 Punkte je Zelle), längs der Faser gestreckt (1:2,5). Ergibt unregelmäßige, verschieden große Schollen. Risse mit weicher Kante (smoothstep, keine Pixeltreppen), Aschesaum. Neu ist eine Normal-Map aus der Risshöhe. 512 px mit linearer Filterung und Mipmaps | kamin_fertig_tag_kalt_scheite, _rost_boden |
+| P1 Glut als gleichförmige Zickzackstreifen | Die Glut sitzt jetzt in denselben Rissen: Tiefe aus der Rissmaske, zur Kante und nach oben auslaufend, dunkelrot bis orange. Nur ein Teil der Risse glüht (Rauschmaske), unten am stärksten | kamin_fertig_tag_brennt_scheite, kamin_fertig_abend_scheite |
+| P1 Stirnseiten knallrote Scheiben | Die Stirnseite ist jetzt Hirnholz: Jahresringe, radiale Schwundrisse unterschiedlicher Länge, ein Ringriss, Aschesaum am Rand. Bei Feuer glühen nur diese Risse, zur Mitte hin stärker | *_scheite |
+| P2 Ruß an der Rückwand oben | Rußverlauf dunkler (oben 16 % statt 30 %), setzt tiefer an | kalt Rückwand oben 4/3/3, unten 26/23/21 |
+
+## Messwerte (Mittel-RGB [Streuung], kamin_fertig_*_feuerraum)
+| | Scheite | Rauchschlund | Rückwand oben | Rückwand unten | Wange |
+|---|---|---|---|---|---|
+| kalt | 32/32/34 [6,6] | 13/11/10 [8,4] | 4/3/3 | 26/23/21 [8,6] | 33/31/31 [23] |
+| brennt | 91/61/48 | 107/61/36 | 69/35/19 | 101/59/39 | 74/49/39 |
+| Abend, brennt | 90/49/25 | 126/69/34 | 82/37/14 | 109/54/25 | 67/30/13 |
+
+- Rückwand oben ist kalt bewusst fast schwarz (Ruß). Das Steinmuster bleibt im Bild erkennbar.
+- SeatingTest und FireplaceTest grün. Kein PC-Lauf.
+
+---
+
 # QS_CHECK – M2-29 Kamine · Runde 6 (Bild-QS R5 + Befunde aus der VFX-Kaminfeuer-Prüfung)
 
 PR #12. Runde 5 liegt unter alt_runde5/.
