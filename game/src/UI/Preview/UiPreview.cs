@@ -201,7 +201,7 @@ public partial class UiPreview : Node
             _layer.AddChild(_hud);
             _hud.SetQuest("Auftrag (Stufe 2): Funkgerät aus der Apotheke · Funkgerät finden · Apotheke in Brandau, NO 340 m");
             _hud.SetPerf("124 FPS · 8,1 ms · 99 %: 8,3 ms · Zombies 312");
-            _hud.SetMarkers(new[] { new CompassMark("Basis", 300, 1200, new Color("9cc2a0")), new CompassMark("Auftrag", 40, 340, new Color("e3c56a")), new CompassMark("Horde", 2, 600, new Color("e08a5c")) });
+            _hud.SetMarkers(new[] { new CompassMark("Basis", 300, 1200, new Color("9cc2a0")), new CompassMark("Auftrag", 40, 340, new Color("e3c56a")), new CompassMark("Horde", 2, 600, new Color("e08a5c")), new CompassMark("Händler", 8, 1500, new Color("6fa3b8")), new CompassMark("Händler", 200, 1000, new Color("6fa3b8")), new CompassMark("Schlafplatz", 160, 300, new Color("9cc2a0")) });
             _hud.Message("Viele Schritte aus Nordost", 0, 999);
         }
         _hud.Visible = true;
