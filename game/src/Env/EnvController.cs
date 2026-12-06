@@ -68,6 +68,9 @@ public partial class EnvController : Node3D
             DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel4Splits,
             DirectionalShadowMaxDistance = QualityShadowDistance,
             ShadowBlur = 1.2f,
+            // Übergänge der Schattenstufen weich überblenden und Normalenversatz etwas höher: sonst liegt auf hellen Wänden
+            // eine senkrechte Helligkeitsstufe an der Stufengrenze (Selbstverschattung der gröberen Stufe, QS 6.12.)
+            DirectionalShadowBlendSplits = true, ShadowNormalBias = 1.6f,
             LightAngularDistance = 0.5f,
         };
         AddChild(Sun);

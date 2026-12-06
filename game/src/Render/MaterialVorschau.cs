@@ -87,7 +87,8 @@ public partial class MaterialVorschau : Node3D
         AddMesh(BMat.Beton, b => { for (int x = 18; x < 40; x++) for (int z = -4; z < 66; z++) b.Box(new Vector3(x + 0.5f, -0.5f, z + 0.5f), Vector3.One, Colors.White); });
         // Ziegelfassade mit dem Gebäudeshader (QS: Moiré), 30 × 9 m bei x = −60, nah und fern von derselben Stelle aus gesehen
         Art.Init();
-        var fass = new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.4f, 9f, 30f) }, MaterialOverride = Art.Brick, Position = new Vector3(-60f, 4.5f, 20f) };
+        Structure.InitMaterials();
+        var fass = new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.4f, 9f, 30f) }, MaterialOverride = Structure.Mats[1], Position = new Vector3(-60f, 4.5f, 20f) };
         AddChild(fass);
         nah.Add(("fassade_nah", new Vector3(-56.5f, 1.7f, 18f), new Vector3(-60f, 2.5f, 21f)));
         nah.Add(("fassade_fern", new Vector3(-10f, 2.0f, -8f), new Vector3(-60f, 4f, 20f)));

@@ -55,14 +55,17 @@ void fragment() {
 		vec2 cell = floor(b), f = fract(b);
 		// Gefiltert gegen Moiré (QS): Fugen weich nach Pixelgröße, in der Ferne Übergang zum Mittelwert (Fugenanteil 15,5 %)
 		vec2 fw = fwidth(b);
-		float jx = 1.0 - smoothstep(0.04 - fw.x, 0.04 + fw.x, f.x);
-		float jy = 1.0 - smoothstep(0.12 - fw.y, 0.12 + fw.y, f.y);
-		float fern = smoothstep(0.2, 0.5, max(fw.x, fw.y));
-		float joint = mix(max(jx, jy), 0.155, fern);
+		// je Achse getrennt ausblenden: die waagerechten Lagen bleiben weiter sichtbar als die Stoßfugen (QS)
+		float fernx = smoothstep(0.22, 0.5, fw.x), ferny = smoothstep(0.2, 0.45, fw.y);
+		float jx = mix(1.0 - smoothstep(0.04 - fw.x, 0.04 + fw.x, f.x), 0.04, fernx);
+		float jy = mix(1.0 - smoothstep(0.12 - fw.y, 0.12 + fw.y, f.y), 0.12, ferny);
+		float fern = max(fernx, ferny);
+		float joint = 1.0 - (1.0 - jx) * (1.0 - jy);
 		mortar = wall ? clamp(joint, 0.0, 1.0) : 0.0;
 		float tone = mix(hash2(cell + 11.0), 0.5, fern);
 		col *= mix(0.78, 1.18, tone) * mix(vec3(1.0), vec3(1.1, 0.92, 0.85), mix(hash2(cell + 5.0), 0.5, fern) * 0.6);
-		col = mix(col, vec3(0.55, 0.53, 0.49), mortar);
+		// vertiefte Fugen liegen im Schatten: in der Ferne dunkler mischen, sonst kippt das Ziegelrot ins Rosa
+		col = mix(col, mix(vec3(0.55, 0.53, 0.49), vec3(0.26, 0.24, 0.22), fern), mortar);
 	} else if (kind == 2) {
 		// Bretter, 14 cm, senkrecht an Wänden, mit Maserung und dunklen Fugen
 		float pl = uv.x / 0.14;
@@ -98,9 +101,12 @@ void fragment() {
 
 	// Verwitterung an Wänden: Regenläufer (senkrecht gestreckt), Schmutz am Sockel, Moos/Algen unten auf Nordseiten
 	if (wall) {
-		float streak = vnoise(vec2(uv.x * 3.0, uv.y * 0.25 + bh * 9.0));
-		streak = smoothstep(0.55, 0.9, streak) * (0.6 + 0.4 * vnoise(vec2(uv.x * 9.0, uv.y * 0.6)));
-		col *= 1.0 - streak * (kind == 2 ? 0.18 : 0.32);
+		// Regenläufer gefiltert: feine Anteile laufen mit der Pixelgröße in ihren Mittelwert aus (keine Schlieren in der Ferne)
+		float fs1 = smoothstep(0.15, 0.45, fwidth(uv.x * 3.0));
+		float fs2 = smoothstep(0.15, 0.45, fwidth(uv.x * 9.0));
+		float streak = smoothstep(0.55, 0.9, vnoise(vec2(uv.x * 3.0, uv.y * 0.25 + bh * 9.0)));
+		streak = mix(streak, 0.12, fs1) * mix(0.6 + 0.4 * vnoise(vec2(uv.x * 9.0, uv.y * 0.6)), 0.8, fs2);
+		col *= 1.0 - streak * (kind == 2 ? 0.18 : 0.26);
 		float green = smoothstep(0.6, 0.85, vnoise(uv * 1.3 + 4.0)) * step(0.3, -n.z);
 		col = mix(col, col * vec3(0.75, 0.85, 0.65), green * 0.6);
 	}
