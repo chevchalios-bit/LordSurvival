@@ -32,6 +32,7 @@ public sealed class Inventory
         ["rohr"] = new("rohr", "Stahlrohr", 1.6f, "Nahkampfwaffe"),
         ["vorschlaghammer"] = new("vorschlaghammer", "Vorschlaghammer", 4.5f, "Werkzeug: Wände, Türen und Decken einschlagen"),
         ["spitzhacke"] = new("spitzhacke", "Spitzhacke", 3.2f, "Werkzeug: Graben, Mauerwerk"),
+        ["axt"] = new("axt", "Axt", 2.2f, "Werkzeug: Bäume fällen, Holz abbauen"),
         ["schaufel"] = new("schaufel", "Schaufel", 2.2f, "Werkzeug: Graben"),
         ["sicherung"] = new("sicherung", "Sicherung", 0.1f, "Ersatzteil für Stromverteiler"),
         ["schatzkarte"] = new("schatzkarte", "Schatzkarte", 0.01f, "zeigt ein Versteck"),
@@ -82,7 +83,7 @@ public sealed class Inventory
     /// <summary>Haltbarkeit in Einsätzen bei Qualität 2 (Schläge, Grabungen).</summary>
     public static readonly Dictionary<string, int> Durability = new()
     {
-        ["keule"] = 120, ["rohr"] = 200, ["machete"] = 300, ["schaufel"] = 250, ["spitzhacke"] = 250, ["vorschlaghammer"] = 300,
+        ["keule"] = 120, ["rohr"] = 200, ["machete"] = 300, ["schaufel"] = 250, ["spitzhacke"] = 250, ["vorschlaghammer"] = 300, ["axt"] = 260,
     };
     public static bool IsDurable(string id) => Durability.ContainsKey(id);
     public static string QualityName(int q) => q switch { 1 => "notdürftig", 2 => "einfach", 3 => "ordentlich", 4 => "gut", 5 => "hervorragend", _ => "meisterhaft" };
@@ -174,7 +175,7 @@ public sealed class Inventory
         (string id, float w, int min, int max)[] entries = table switch
         {
             "haus" => new[] { ("leere_flasche", 10f, 1, 2), ("schatzkarte", 2f, 1, 1), ("marken", 8f, 2, 8), ("konserve", 25f, 1, 2), ("wasser", 22f, 1, 2), ("verband", 10f, 1, 2), ("stoff", 20f, 1, 3), ("schrott", 15f, 1, 2), ("holz", 10f, 1, 3), ("schiene", 3f, 1, 1) },
-            "scheune" => new[] { ("holz", 35f, 2, 5), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 10f, 1, 1), ("wasser", 8f, 1, 1), ("schaufel", 5f, 1, 1), ("spitzhacke", 3f, 1, 1), ("stein", 12f, 1, 4) },
+            "scheune" => new[] { ("axt", 6f, 1, 1), ("holz", 35f, 2, 5), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 10f, 1, 1), ("wasser", 8f, 1, 1), ("schaufel", 5f, 1, 1), ("spitzhacke", 3f, 1, 1), ("stein", 12f, 1, 4) },
             "laden" => new[] { ("marken", 15f, 4, 15), ("konserve", 40f, 1, 4), ("wasser", 35f, 1, 3), ("verband", 10f, 1, 2) },
             "bunker_vorrat" => new[] { ("konserve", 40f, 2, 5), ("wasser", 40f, 2, 4), ("verband", 10f, 1, 3), ("schaufel", 4f, 1, 1) },
             "bunker_technik" => new[] { ("schrott", 30f, 1, 4), ("sicherung", 8f, 1, 1), ("vorschlaghammer", 6f, 1, 1), ("spitzhacke", 6f, 1, 1), ("stoff", 10f, 1, 2) },
@@ -188,7 +189,7 @@ public sealed class Inventory
             "kueche" => new[] { ("leere_flasche", 15f, 1, 3), ("kochtopf", 6f, 1, 1), ("konserve", 40f, 1, 3), ("wasser", 30f, 1, 3), ("stoff", 10f, 1, 1), ("schrott", 8f, 1, 1) },
             "schlafzimmer" => new[] { ("schatzkarte", 3f, 1, 1), ("marken", 10f, 2, 10), ("stoff", 35f, 1, 3), ("verband", 20f, 1, 2), ("schiene", 6f, 1, 1), ("antibiotika", 4f, 1, 1), ("wasser", 10f, 1, 1) },
             "lager" => new[] { ("stein", 10f, 1, 3), ("holz", 25f, 1, 4), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 12f, 1, 2), ("wasser", 10f, 1, 2), ("schaufel", 3f, 1, 1) },
-            "werkstatt" => new[] { ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1), ("spitzhacke", 5f, 1, 1), ("vorschlaghammer", 5f, 1, 1), ("schaufel", 6f, 1, 1) },
+            "werkstatt" => new[] { ("axt", 5f, 1, 1), ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1), ("spitzhacke", 5f, 1, 1), ("vorschlaghammer", 5f, 1, 1), ("schaufel", 6f, 1, 1) },
             _ => new[] { ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1) },
         };
         if (table == "bunker_sicherung") res["sicherung"] = 1;   // Pflichtfund vor der Stromsperre (01b)

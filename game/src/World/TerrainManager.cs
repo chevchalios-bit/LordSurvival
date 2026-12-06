@@ -34,7 +34,7 @@ public partial class TerrainManager : Node3D
         public bool Dirty;
         public MeshInstance3D Mesh;
         public StaticBody3D Body;
-        public Node3D Pines, Broads;   // Behälter: ferne Stufe ein Bündel, nahe Stufe je Baumform ein Bündel
+        public Node3D Pines, Broads, Stumps;   // Behälter: ferne Stufe ein Bündel, nahe Stufe je Baumform ein Bündel
         public int TreeCount;
     }
 
@@ -45,7 +45,25 @@ public partial class TerrainManager : Node3D
         public Vector3[] Verts, Normals, Faces;
         public Color[] Colors;
         public int[] Indices;
-        public List<Transform3D> Pines, Broads;
+        public List<Transform3D> Pines, Broads, Stumps;
+        public List<long> PineKeys, BroadKeys;
+    }
+
+    // ---- Bäume fällen (Kapitel 05, QS-A13): gefällte Bäume bleiben als Stumpf, Zustand gespeichert
+    private readonly HashSet<long> _felled = new();
+    private readonly object _felledLock = new();
+    private Mesh _stumpMesh;
+    public IReadOnlyCollection<long> Felled { get { lock (_felledLock) return new List<long>(_felled); } }
+    public void SetFelled(IEnumerable<long> keys) { lock (_felledLock) { _felled.Clear(); foreach (var k in keys) _felled.Add(k); } }
+    public bool IsFelled(long key) { lock (_felledLock) return _felled.Contains(key); }
+
+    /// <summary>Baum fällen: Abschnitt neu aufbauen (Stumpf statt Baum).</summary>
+    public void Fell(long key, Vector3 at)
+    {
+        lock (_felledLock) _felled.Add(key);
+        int cx = (int)((at.X + _w.Half) / ChunkSize), cz = (int)((at.Z + _w.Half) / ChunkSize);
+        if (_chunks.TryGetValue((cx, cz), out var c)) { if (c.Pending) c.Dirty = true; else c.Lod = -1; }
+        _lastScan = 0;
     }
 
     private readonly Dictionary<(int, int), Chunk> _chunks = new();
@@ -71,8 +89,8 @@ public partial class TerrainManager : Node3D
 
     private static void Free(Chunk c)
     {
-        c.Mesh?.QueueFree(); c.Body?.QueueFree(); c.Pines?.QueueFree(); c.Broads?.QueueFree();
-        c.Mesh = null; c.Body = null; c.Pines = null; c.Broads = null;
+        c.Mesh?.QueueFree(); c.Body?.QueueFree(); c.Pines?.QueueFree(); c.Broads?.QueueFree(); c.Stumps?.QueueFree();
+        c.Mesh = null; c.Body = null; c.Pines = null; c.Broads = null; c.Stumps = null;
     }
 
     /// <summary>Lädt synchron alle Chunks im Umkreis (Start, Teleport), damit der Spieler nicht durch den Boden fällt.</summary>
@@ -262,7 +280,8 @@ public partial class TerrainManager : Node3D
     private void PlaceTrees(Job j)
     {
         var r = new Rng(Rng.Mix(_w.SeedHash ^ 0x7EE, (ulong)(j.Cx * 100003L + j.Cz)));
-        j.Pines = new List<Transform3D>(); j.Broads = new List<Transform3D>();
+        j.Pines = new List<Transform3D>(); j.Broads = new List<Transform3D>(); j.Stumps = new List<Transform3D>();
+        j.PineKeys = new List<long>(); j.BroadKeys = new List<long>();
         float x0 = -_w.Half + j.Cx * ChunkSize, z0 = -_w.Half + j.Cz * ChunkSize;
         for (int t = 0; t < 70; t++)
         {
@@ -279,7 +298,10 @@ public partial class TerrainManager : Node3D
             var basis = new Basis(Vector3.Up, r.Range(0, MathF.Tau)).Scaled(new Vector3(s, s * r.Range(0.9f, 1.15f), s));
             var tr = new Transform3D(basis, new Vector3(x, y - 0.15f, z));
             bool pine = y > 95f ? r.Chance(0.85) : r.Chance(0.45);
+            long key = Harvest.TreeKey(j.Cx, j.Cz, t);
+            if (IsFelled(key)) { j.Stumps.Add(tr); continue; }
             (pine ? j.Pines : j.Broads).Add(tr);
+            (pine ? j.PineKeys : j.BroadKeys).Add(key);
         }
     }
 
@@ -309,28 +331,69 @@ public partial class TerrainManager : Node3D
             shape.SetFaces(j.Faces);
             c.Body.AddChild(new CollisionShape3D { Shape = shape });
             if (j.Pines != null)
-                foreach (var t in j.Pines) AddTrunk(c.Body, t);
+                for (int k = 0; k < j.Pines.Count; k++) AddTrunk(c.Body, j.Pines[k], j.PineKeys[k], true);
             if (j.Broads != null)
-                foreach (var t in j.Broads) AddTrunk(c.Body, t);
+                for (int k = 0; k < j.Broads.Count; k++) AddTrunk(c.Body, j.Broads[k], j.BroadKeys[k], false);
+            if (j.Stumps != null)
+                foreach (var t in j.Stumps)
+                {
+                    var cs = new CollisionShape3D { Shape = new CylinderShape3D { Radius = 0.3f * t.Basis.Scale.X, Height = 0.9f } };
+                    cs.Position = t.Origin + new Vector3(0, 0.45f, 0);
+                    c.Body.AddChild(cs);
+                }
             AddChild(c.Body);
         }
 
         TreeInstances -= c.TreeCount; c.TreeCount = 0;
-        c.Pines?.QueueFree(); c.Broads?.QueueFree(); c.Pines = null; c.Broads = null;
+        c.Pines?.QueueFree(); c.Broads?.QueueFree(); c.Stumps?.QueueFree(); c.Pines = null; c.Broads = null; c.Stumps = null;
         if (j.Pines != null)
         {
             c.Pines = MakeTrees(_pineMesh, _pineNear, j.Pines, j.Lod);
             c.Broads = MakeTrees(_broadMesh, _broadNear, j.Broads, j.Lod);
             c.TreeCount = j.Pines.Count + j.Broads.Count;
+            if (j.Stumps != null && j.Stumps.Count > 0 && j.Lod == 0)
+            {
+                _stumpMesh ??= StumpMesh();
+                var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = _stumpMesh, InstanceCount = j.Stumps.Count };
+                for (int k = 0; k < j.Stumps.Count; k++) mm.SetInstanceTransform(k, new Transform3D(new Basis(Vector3.Up, k * 1.3f).Scaled(new Vector3(j.Stumps[k].Basis.Scale.X, 1f, j.Stumps[k].Basis.Scale.X)), j.Stumps[k].Origin));
+                c.Stumps = new MultiMeshInstance3D { Multimesh = mm };
+                AddChild(c.Stumps);
+            }
             TreeInstances += c.TreeCount;
         }
     }
 
-    private static void AddTrunk(StaticBody3D body, Transform3D t)
+    private static void AddTrunk(StaticBody3D body, Transform3D t, long key, bool pine)
     {
         var cs = new CollisionShape3D { Shape = new CylinderShape3D { Radius = 0.25f * t.Basis.Scale.X, Height = 6f } };
         cs.Position = t.Origin + new Vector3(0, 3f, 0);
+        cs.SetMeta("tree", key);
+        cs.SetMeta("tree_scale", t.Basis.Scale.X);
+        cs.SetMeta("tree_pine", pine);
         body.AddChild(cs);
+    }
+
+    /// <summary>Baumstumpf: kurzer Stamm mit heller Schnittfläche.</summary>
+    private static Mesh StumpMesh()
+    {
+        var st = new SurfaceTool(); st.Begin(Mesh.PrimitiveType.Triangles);
+        const int n = 10; const float rr = 0.28f, h = 0.55f;
+        var bark = new Color(0.30f, 0.23f, 0.17f); var cut = new Color(0.72f, 0.58f, 0.40f);
+        for (int k = 0; k < n; k++)
+        {
+            float a0 = k * MathF.Tau / n, a1 = (k + 1) * MathF.Tau / n;
+            var p0 = new Vector3(MathF.Cos(a0) * rr, 0, MathF.Sin(a0) * rr); var p1 = new Vector3(MathF.Cos(a1) * rr, 0, MathF.Sin(a1) * rr);
+            var b0 = p0 * 1.25f + new Vector3(0, -0.1f, 0); var b1 = p1 * 1.25f + new Vector3(0, -0.1f, 0);
+            var t0 = p0 + new Vector3(0, h + 0.05f * MathF.Sin(a0 * 3), 0); var t1 = p1 + new Vector3(0, h + 0.05f * MathF.Sin(a1 * 3), 0);
+            st.SetColor(bark);
+            st.SetNormal(new Vector3(MathF.Cos(a0), 0, MathF.Sin(a0))); st.AddVertex(b0); st.AddVertex(t1); st.AddVertex(t0);
+            st.AddVertex(b0); st.AddVertex(b1); st.AddVertex(t1);
+            st.SetColor(cut); st.SetNormal(Vector3.Up);
+            st.AddVertex(new Vector3(0, h, 0)); st.AddVertex(t0); st.AddVertex(t1);
+        }
+        var m = st.Commit();
+        m.SurfaceSetMaterial(0, new StandardMaterial3D { VertexColorUseAsAlbedo = true, Roughness = 0.9f, CullMode = BaseMaterial3D.CullModeEnum.Disabled });
+        return m;
     }
 
     /// <summary>Nahe Abschnitte: eigene Baummodelle (drei Formen, Maßstab 0,7 passend zur fernen Stufe); ferne: Grundkörper.</summary>
