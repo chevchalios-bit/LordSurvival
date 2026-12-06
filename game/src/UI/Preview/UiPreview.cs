@@ -33,7 +33,7 @@ public partial class UiPreview : Node
         public string Equipped { get; private set; } = "machete";
         public bool CanEquip(string id) => id is "axt" or "keule" or "machete" or "spitzhacke" or "vorschlaghammer" or "rohr" or "schaufel";
         public void Equip(string id) => Equipped = id;
-        public bool CanScrap(string id) => id is "axt" or "keule" or "machete" or "spitzhacke" or "vorschlaghammer" or "konserve" or "stoff" or "brett";
+        public bool CanScrap(string id) => id is "axt" or "keule" or "machete" or "spitzhacke" or "vorschlaghammer" or "stoff" or "brett";   // volle Konserve nicht (QS: erst leer)
         public string Scrap(string id, int n) { Inv.Take(id, n); return $"{n} × {Inventory.Defs[id].Name} zerlegt."; }
     }
 

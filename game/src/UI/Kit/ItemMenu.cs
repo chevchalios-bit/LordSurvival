@@ -41,7 +41,7 @@ public static class ItemMenu
         if (Craft.Kits.ContainsKey(id)) acts.Add(new("Aufstellen", "E", () => host.Place(id), true));
         if (id == "forschungsakte") acts.Add(new("Lesen", "E", () => { host.Read(id); changed(null); }, true));
         int slot = Array.IndexOf(host.Quick, id);
-        if (slot >= 0) acts.Add(new("Aus dem Gürtel nehmen", UiItems.BeltKey(slot), () => { host.Quick[slot] = null; changed($"{def.Name} aus dem Gürtel genommen."); }));
+        if (slot >= 0) acts.Add(new("Aus dem Gürtel nehmen", "Platz " + UiItems.BeltKey(slot), () => { host.Quick[slot] = null; changed($"{def.Name} aus dem Gürtel genommen."); }));
         else acts.Add(new("In den Gürtel", "", () =>
         {
             int k = Array.IndexOf(host.Quick, null);
