@@ -41,9 +41,12 @@ public partial class VfxVorschau : Node3D
         AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-48, -35, 0), LightEnergy = 1.6f, ShadowEnabled = true, LightColor = new Color(1f, 0.95f, 0.86f) });
 
         // Boden (Erde) und Wand (Putz), Holzbalken, Betonblock, Blechplatte
-        Box(new Vector3(0, -0.5f, 0), new Vector3(30, 1, 30), new Color(0.36f, 0.31f, 0.24f), 0.95f);
-        Box(new Vector3(0, 1.5f, -3f), new Vector3(8, 3, 0.25f), new Color(0.82f, 0.80f, 0.75f), 0.9f);
-        Box(new Vector3(-3.2f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.58f, 0.44f, 0.28f), 0.8f);
+        Box(new Vector3(0, -0.5f, 0), new Vector3(30, 1, 30), new Color(0.36f, 0.31f, 0.24f), 0.95f, 0, Surface.Earth);
+        // Blut-Physik: Betonplatte als Boden vor der Wand, Metallkiste mit Kante, schräges Blech
+        Box(new Vector3(4.5f, 0.02f, -2f), new Vector3(3f, 0.04f, 2.2f), new Color(0.55f, 0.55f, 0.53f), 0.8f, 0, Surface.Concrete);
+        Box(new Vector3(4.0f, 0.45f, -1.5f), new Vector3(0.9f, 0.9f, 0.7f), new Color(0.35f, 0.38f, 0.4f), 0.45f, 0.7f, Surface.Metal);
+        Box(new Vector3(1.5f, 1.5f, -3f), new Vector3(11, 3, 0.25f), new Color(0.82f, 0.80f, 0.75f), 0.9f, 0, Surface.Plaster);
+        Box(new Vector3(-3.2f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.58f, 0.44f, 0.28f), 0.8f, 0, Surface.Wood);
         Box(new Vector3(-1.4f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.6f, 0.6f, 0.58f), 0.95f);
         Box(new Vector3(0.4f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.55f, 0.28f, 0.2f), 0.9f);
         Box(new Vector3(2.2f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.05f), new Color(0.45f, 0.47f, 0.5f), 0.4f, 0.8f);
@@ -57,6 +60,7 @@ public partial class VfxVorschau : Node3D
 
         _steps = new Action[]
         {
+            () => { if (OS.GetEnvironment("NUR_PHYSIK") != "") _step = 9; },
             () => { Look(new Vector3(2.2f, 1.6f, 0.4f), new Vector3(-0.3f, 1.2f, -2f)); Hit(new Vector3(0, 1.35f, -1.6f), 0.8f); _wait = 9; Shot("01_treffer_blut_flug"); },
             () => { _wait = 30; Shot("01b_nachtropfen"); },
             () => { Hit(new Vector3(0.1f, 1.5f, -1.6f), 1f); Hit(new Vector3(-0.1f, 1.1f, -1.6f), 0.8f); _wait = 90; Shot("02_spritzer_wand_boden"); },
@@ -66,6 +70,10 @@ public partial class VfxVorschau : Node3D
             () => { Look(new Vector3(-0.5f, 1.4f, 3.6f), new Vector3(-0.5f, 0.6f, 1.2f)); Abbau(); _wait = 6; Shot("04_abbau_splitter_staub"); },
             () => { Abbau(); _wait = 25; Shot("05_abbau_nach_0_4s"); },
             () => { Look(new Vector3(-1.6f, 1.6f, 4f), new Vector3(-1.4f, 0.6f, 1.2f)); _vfx.Break(new Vector3(-1.4f, 0.6f, 1.3f), Surface.Concrete, 1.4f); _vfx.Break(new Vector3(-3.2f, 0.6f, 1.3f), Surface.Wood, 1.2f); _wait = 10; Shot("06_bauteil_bricht"); },
+            () => { Look(new Vector3(3.2f, 1.7f, 1.4f), new Vector3(4.3f, 0.7f, -2.4f)); PhysikTreffer(); _wait = 60 * 4; Shot("10a_blut_physik_4s"); },
+            () => { _wait = 60 * 16; Shot("10b_blut_physik_20s"); },
+            () => { _wait = 60 * 25; Shot("10c_blut_physik_45s"); },
+            () => { _vfx.DebugDump(new Vector3(4.0f, 0.45f, -1.15f), 0.8f); GD.Print("WAND"); _vfx.DebugDump(new Vector3(4.5f, 1.0f, -2.87f), 1.2f); GD.Print($"started {_vfx.RivuletsStarted} steps {_vfx.RivuletSteps} riv {_vfx.ActiveRivulets} drips {_vfx.Drips} dripPools {_vfx.DripPools} rays {_vfx.RaysCast}"); if (OS.GetEnvironment("NUR_PHYSIK") != "") GetTree().Quit(); },
             () => { BloodRow(); Look(new Vector3(0.75f, 1.3f, 5.2f), new Vector3(0.75f, 0.95f, 2.6f)); _wait = 4; Shot("07_blut_am_koerper"); },
             () => { if (!GoreRow()) { _step++; return; } Look(new Vector3(0.3f, 1.4f, -3.6f), new Vector3(0.0f, 1.0f, -6.2f)); _wait = 4; Shot("08_gore_bereiche"); },
             () => { Look(new Vector3(0.75f, 1.55f, -4.9f), new Vector3(0.0f, 1.35f, -6.2f)); _wait = 4; Shot("09_gore_stumpf_nah"); },
@@ -88,11 +96,17 @@ public partial class VfxVorschau : Node3D
         }
     }
 
-    private void QueueSplat(Vector3 from, Vector3 dir, float size)
+    private void QueueSplat(Vector3 from, Vector3 dir, float size) => _vfx.Splash(from, dir, size);
+
+    /// <summary>Treffer an der Wand und auf der Metallkiste: Läufe an der Wand, Lache am Wandfuß, Abtropfen an der Kistenkante.</summary>
+    private void PhysikTreffer()
     {
-        var q = PhysicsRayQueryParameters3D.Create(from, from + dir * 3.2f);
-        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
-        if (r.Count > 0) _vfx.PlaceSplat((Vector3)r["position"], (Vector3)r["normal"], dir, size);
+        var src = new Vector3(4.6f, 1.4f, -1.9f);
+        for (int k = 0; k < 5; k++) _vfx.Splash(src, (new Vector3(-0.1f + k * 0.08f, 0.05f, -1f)).Normalized(), 0.55f + k * 0.05f);
+        // dicke Lache oben auf der Kiste nahe der Kante (Kante zur Kamera hin)
+        _vfx.Splash(new Vector3(4.15f, 1.6f, -1.3f), Vector3.Down, 0.5f);
+        _vfx.ZombieDeath(new Vector3(4.15f, 0.9f, -1.3f), 0.45f);
+        Hit(src + new Vector3(0, 0, -0.4f), 1f);
     }
 
     private void Abbau()
@@ -139,12 +153,14 @@ public partial class VfxVorschau : Node3D
         if (_step < _steps.Length) _steps[_step]();
     }
 
-    private void Box(Vector3 c, Vector3 s, Color col, float rough, float metal = 0)
+    private StaticBody3D Box(Vector3 c, Vector3 s, Color col, float rough, float metal = 0, Surface surf = Surface.Concrete)
     {
         var body = new StaticBody3D { Position = c };
+        body.SetMeta("vfx_surface", (int)surf);
         body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = s } });
         body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = s, Material = new StandardMaterial3D { AlbedoColor = col, Roughness = rough, Metallic = metal } } });
         AddChild(body);
+        return body;
     }
 
     /// <summary>

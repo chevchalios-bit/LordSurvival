@@ -99,7 +99,7 @@ public partial class VfxSystem : Node3D
             Size = new Vector3(0.6f, 0.4f, 0.6f),
             TextureAlbedo = VfxTextures.BloodSplat[0],
             TextureNormal = VfxTextures.BloodSplatNormal[0],
-            NormalFade = 0.35f,
+            NormalFade = 0.6f,
             UpperFade = 0.05f, LowerFade = 0.05f,
             DistanceFadeEnabled = true, DistanceFadeBegin = Cfg.DecalFadeBegin, DistanceFadeLength = 10f,
             // nicht auf Figuren (Ebene 2) und Gras/Laub (Ebene 3) projizieren (Befund PC 6.12.: schwarze Halme in der Lache)
@@ -214,12 +214,15 @@ public partial class VfxSystem : Node3D
         _jobCount++;
     }
 
+    /// <summary>Blutstrahl von außen anstoßen (z. B. Vorschau, später Fernkampf): Spritzer an der ersten getroffenen Fläche.</summary>
+    public void Splash(Vector3 from, Vector3 dir, float size) => QueueRay(from, dir, size, 0);
+
     public override void _PhysicsProcess(double delta)
     {
-        if (_jobCount == 0) return;
         var space = GetWorld3D()?.DirectSpaceState;
         if (space == null) return;
         int budget = Cfg.RaysPerStep;
+        FlowStep(space, (float)delta, ref budget);
         while (_jobCount > 0 && budget-- > 0)
         {
             var j = _jobs[_jobHead]; _jobHead = (_jobHead + 1) % _jobs.Length; _jobCount--;
@@ -230,12 +233,13 @@ public partial class VfxSystem : Node3D
             RaysCast++;
             if (r.Count == 0) continue;
             var p = (Vector3)r["position"]; var n = (Vector3)r["normal"];
-            if (j.Kind == 1) PlacePool(p, n, j.Size); else PlaceSplat(p, n, j.Dir, j.Size);
+            var surf = SurfaceOf(r);
+            if (j.Kind == 1) PlacePool(p, n, j.Size, surf); else PlaceSplat(p, n, j.Dir, j.Size, surf);
         }
     }
 
     /// <summary>Blutspritzer als Decal: Lage nach Flächennormale, Ausläufer in Flugrichtung.</summary>
-    public void PlaceSplat(Vector3 p, Vector3 n, Vector3 flight, float size)
+    public void PlaceSplat(Vector3 p, Vector3 n, Vector3 flight, float size, Surface surf = Surface.Concrete)
     {
         int i = _decalRing.Take(_now, Cfg.DecalLife);
         var d = _decals[i];
@@ -247,7 +251,7 @@ public partial class VfxSystem : Node3D
             d.TextureAlbedo = VfxTextures.BloodDrip[v]; d.TextureNormal = VfxTextures.BloodDripNormal[v]; d.TextureOrm = VfxTextures.BloodDripOrm[v];
             d.Transform = AlignTo(p + Vector3.Down * size * 0.35f, n, Vector3.Down);
             float s = size * (0.9f + (float)_rng.Next() * 0.4f);
-            d.Size = new Vector3(s * 1.5f, 0.5f, s);
+            d.Size = new Vector3(s * 1.5f, 0.25f, s);
         }
         else
         {
@@ -255,15 +259,18 @@ public partial class VfxSystem : Node3D
             d.TextureAlbedo = VfxTextures.BloodSplat[v]; d.TextureNormal = VfxTextures.BloodSplatNormal[v]; d.TextureOrm = VfxTextures.BloodSplatOrm[v];
             d.Transform = AlignTo(p, n, flight);
             float s = size * (0.8f + (float)_rng.Next() * 0.5f);
-            d.Size = new Vector3(s * 1.4f, 0.5f, s);
+            d.Size = new Vector3(s * 1.4f, 0.25f, s);
         }
         d.Modulate = Colors.White;
         d.Visible = true;
+        ApplySurfaceLook(d, surf);
+        // dickes Blut auf steilen Flächen beginnt zu laufen (Blut-Physik, VfxBloodFlow)
+        if (size > 0.22f && n.Y < 0.75f) StartRivulet(p, n, size * 0.6f, surf);
         DecalsPlaced++;
     }
 
     /// <summary>Lache unter einem Toten: Hauptlache fließt langsam aus (Zeitkonstante 14 s), zwei Ausläufer folgen verzögert.</summary>
-    public void PlacePool(Vector3 p, Vector3 n, float size)
+    public void PlacePool(Vector3 p, Vector3 n, float size, Surface surf = Surface.Concrete, bool tongues = true)
     {
         if (n.Y < 0.5f) return;   // Lachen nur auf annähernd ebenem Boden
         int slot = _poolRing.Take(_now, 420);
@@ -277,18 +284,22 @@ public partial class VfxSystem : Node3D
             var dir = new Vector3(MathF.Cos(ang), 0, MathF.Sin(ang));
             if (down.LengthSquared() > 0.01f) dir = (dir * 0.4f + down.Normalized() * 0.6f).Normalized();
             _poolDir[i] = dir;
-            if (k == 0) { _poolDelay[i] = 0f; _poolTau[i] = 14f; _poolTarget[i] = size; d.Transform = AlignTo(p, n, dir); }
+            float soak = Absorb(surf);
+            ApplySurfaceLook(d, surf);
+            if (k == 0) { _poolDelay[i] = 0f; _poolTau[i] = 14f; _poolTarget[i] = size * (1f - 0.45f * soak); d.Transform = AlignTo(p, n, dir); }
+            else if (!tongues || soak > 0.6f) { _poolTarget[i] = 0f; d.Visible = false; continue; }   // saugender Boden: keine Ausläufer
             else
             {
                 _poolDelay[i] = 2.5f + (float)_rng.Next() * 6f; _poolTau[i] = 22f; _poolTarget[i] = size * (0.5f + (float)_rng.Next() * 0.35f);
                 d.Transform = AlignTo(p + dir * size * 0.22f, n, dir);
             }
             _poolAge[i] = 0f;
-            d.Size = new Vector3(0.05f, 0.4f, 0.05f);
+            d.Size = new Vector3(0.05f, 0.12f, 0.05f);
             d.Modulate = Colors.White;
             d.Visible = false;
         }
         DecalsPlaced++;
+        if (tongues) CheckPoolEdge(p, n, size, surf, slot);
     }
 
     private static Transform3D AlignTo(Vector3 p, Vector3 n, Vector3 along)
@@ -317,7 +328,7 @@ public partial class VfxSystem : Node3D
             float g = 1f - MathF.Exp(-t / _poolTau[i]);
             float sz = MathF.Max(0.05f, _poolTarget[i] * g);
             bool main = i % PoolParts == 0;
-            d.Size = main ? new Vector3(sz, 0.4f, sz) : new Vector3(sz, 0.4f, sz * 0.5f);
+            d.Size = main ? new Vector3(sz, 0.12f, sz) : new Vector3(sz, 0.12f, sz * 0.5f);
             if (!main)
             {
                 // Zunge wächst vom Rand der Lache nach außen: Mitte wandert mit der halben Länge mit
@@ -341,6 +352,10 @@ public partial class VfxSystem : Node3D
     public int ActiveDecals => _decalRing?.ActiveCount(_now) ?? 0;
     public int ActivePools => _poolRing?.ActiveCount(_now) ?? 0;
     public int PoolDecals => _pools?.Length ?? 0;
+    public void DebugDump(Vector3 near, float r)
+    {
+        foreach (var d in _decals) if (d.Visible && d.Transform.Origin.DistanceTo(near) < r) GD.Print($"DECAL {d.Transform.Origin} size {d.Size} tex {(d.TextureAlbedo as ImageTexture)?.GetWidth()} run {Array.IndexOf(VfxTextures.BloodRun, d.TextureAlbedo)} drip {Array.IndexOf(VfxTextures.BloodDrip, d.TextureAlbedo)} splat {Array.IndexOf(VfxTextures.BloodSplat, d.TextureAlbedo)} mod {d.Modulate} basisY {d.Transform.Basis.Y}");
+    }
     public int NodeCount => GetChildCount();
     public long Evicted => (_burstRing?.Evicted ?? 0) + (_decalRing?.Evicted ?? 0) + (_poolRing?.Evicted ?? 0);
     public int PendingRays => _jobCount;

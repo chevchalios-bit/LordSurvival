@@ -12,7 +12,7 @@ public static class VfxTextures
     public static Texture2D SoftPuff, Spark, Drop;
     public static Texture2D[] BloodSplat, BloodSplatNormal, BloodSplatOrm;
     public static Texture2D BloodPool, BloodPoolNormal, BloodPoolOrm, BloodTongue, BloodTongueNormal, BloodTongueOrm;
-    public static Texture2D[] BloodDrip, BloodDripNormal, BloodDripOrm;
+    public static Texture2D[] BloodDrip, BloodDripNormal, BloodDripOrm, BloodRun, BloodRunNormal, BloodRunOrm;
     private static bool _done;
 
     public static void Init()
@@ -39,6 +39,15 @@ public static class VfxTextures
             BloodDrip[v] = ImageTexture.CreateFromImage(img);
             BloodDripNormal[v] = ImageTexture.CreateFromImage(NormalFrom(img));
             BloodDripOrm[v] = ImageTexture.CreateFromImage(OrmFrom(img));
+        }
+        // Spur eines Rinnsals: schmal, nach +X, dicker Tropfen am Kopf
+        BloodRun = new Texture2D[3]; BloodRunNormal = new Texture2D[3]; BloodRunOrm = new Texture2D[3];
+        for (int v = 0; v < 3; v++)
+        {
+            var img = Run(256, new Rng(500 + (ulong)v));
+            BloodRun[v] = ImageTexture.CreateFromImage(img);
+            BloodRunNormal[v] = ImageTexture.CreateFromImage(NormalFrom(img));
+            BloodRunOrm[v] = ImageTexture.CreateFromImage(OrmFrom(img));
         }
         var pool = Pool(256, new Rng(77));
         BloodPool = ImageTexture.CreateFromImage(pool);
@@ -165,6 +174,17 @@ public static class VfxTextures
             BlobInto(a, n, cx + len, y0 + MathF.Sin(5f + ph) * wig, w * 1.9f);   // Tropfen am Ende des Laufs
         }
         for (int i = 0; i < 10; i++) BlobInto(a, n, cx + r.Range(-0.1f, 0.15f) * n, cy + r.Range(-0.25f, 0.25f) * n, n * r.Range(0.006f, 0.014f));
+        return ToBlood(a, n, 0.96f, 0.12f, 0.3f);
+    }
+
+    /// <summary>Rinnsal-Spur: dünn am Anfang (links), leicht gewellt, am Kopf (rechts) ein runder, dicker Tropfen.</summary>
+    private static Image Run(int n, Rng r)
+    {
+        var a = new float[n * n];
+        float ph = r.Range(0, 6.28f), wig = r.Range(0.01f, 0.03f) * n;
+        for (float t = 0.02f; t < 0.88f; t += 0.004f)
+            BlobInto(a, n, t * n, n * 0.5f + MathF.Sin(t * 7f + ph) * wig * t, n * (0.07f + 0.12f * t));
+        BlobInto(a, n, 0.88f * n, n * 0.5f + MathF.Sin(0.88f * 7f + ph) * wig * 0.88f, n * 0.11f);
         return ToBlood(a, n, 0.96f, 0.12f, 0.3f);
     }
 
