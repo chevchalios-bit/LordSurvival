@@ -156,7 +156,7 @@ public partial class DeathScreen : Control
         for (int i = 0; i < _btns.Count; i++)
         {
             bool s = i == _sel, en = _opts[i].Enabled;
-            var bg = s ? UiStyle.AccentDark : new Color(0.086f, 0.082f, 0.067f, en ? 0.9f : 0.5f);
+            var bg = s ? UiStyle.AccentDark : new Color(0.125f, 0.165f, 0.192f, en ? 0.9f : 0.5f);
             _btns[i].AddThemeStyleboxOverride("normal", UiStyle.Box(bg, s ? UiStyle.Accent : UiStyle.PanelBorder, 1, 2, 0));
             _btns[i].AddThemeStyleboxOverride("hover", UiStyle.Box(bg.Lightened(0.06f), UiStyle.Accent, 1, 2, 0));
             _btns[i].AddThemeStyleboxOverride("pressed", UiStyle.Box(UiStyle.AccentDark, UiStyle.Accent, 1, 2, 0));

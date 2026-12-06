@@ -97,7 +97,7 @@ public abstract partial class UiWindow : Control
         var h = new HBoxContainer();
         h.AddThemeConstantOverride("separation", 0);
         var a = new PanelContainer(); a.AddThemeStyleboxOverride("panel", UiStyle.Box(UiStyle.Button, UiStyle.Button, 0, 0, 10));
-        var b = new PanelContainer(); b.AddThemeStyleboxOverride("panel", UiStyle.Box(new Color("2d2a22"), new Color("2d2a22"), 0, 0, 10));
+        var b = new PanelContainer(); b.AddThemeStyleboxOverride("panel", UiStyle.Box(UiStyle.Well, UiStyle.Well, 0, 0, 10));
         var la = UiStyle.Head(label, 15); la.VerticalAlignment = VerticalAlignment.Center;
         var lb = UiStyle.Text(value, 16, color ?? UiStyle.Gold, UiStyle.BodyBold); lb.VerticalAlignment = VerticalAlignment.Center;
         a.AddChild(la); b.AddChild(lb);
@@ -125,7 +125,7 @@ public abstract partial class UiWindow : Control
     public static Control Bar(float frac, Color color, float h = 6)
     {
         var bg = new Panel { CustomMinimumSize = new Vector2(0, h), MouseFilter = MouseFilterEnum.Ignore };
-        bg.AddThemeStyleboxOverride("panel", UiStyle.Box(new Color("2d2a22"), new Color("2d2a22"), 0, 0));
+        bg.AddThemeStyleboxOverride("panel", UiStyle.Box(UiStyle.Well, UiStyle.Well, 0, 0));
         var fg = new ColorRect { Color = color, MouseFilter = MouseFilterEnum.Ignore, AnchorBottom = 1, AnchorRight = Math.Clamp(frac, 0, 1) };
         bg.AddChild(fg);
         return bg;
@@ -154,7 +154,7 @@ public abstract partial class UiWindow : Control
         if (!string.IsNullOrEmpty(key))
         {
             b.Text = text + "     ";
-            var k = UiStyle.Text(key, 12, primary ? new Color("fff6ea") : UiStyle.Faint, UiStyle.CondBold);
+            var k = UiStyle.Text(key, 12, primary ? UiStyle.Bright : UiStyle.Faint, UiStyle.CondBold);
             k.SetAnchorsAndOffsetsPreset(LayoutPreset.RightWide);
             k.OffsetLeft = -60; k.OffsetRight = -8;
             k.HorizontalAlignment = HorizontalAlignment.Right; k.VerticalAlignment = VerticalAlignment.Center;

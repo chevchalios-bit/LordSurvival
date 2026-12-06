@@ -249,7 +249,7 @@ public partial class UiPreview : Node
         string only = ni >= 0 && ni + 1 < ua.Length ? ua[ni + 1] : null;
         foreach (var (name, idx, prep) in plan)
         {
-            if (only != null) break;
+            if (only != null && !name.StartsWith(only)) continue;
             if (idx <= -10) ShowMenu(-10 - idx);
             else if (idx == -3) await ShowMap(); else if (idx == -2) ShowHud(); else Open(idx);
             for (int f = 0; f < 4; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);

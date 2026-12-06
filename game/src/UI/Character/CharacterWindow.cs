@@ -138,10 +138,10 @@ public partial class CharacterWindow : UiWindow
     private Control Figure()
     {
         var f = new PanelContainer { CustomMinimumSize = new Vector2(200, 448) };
-        f.AddThemeStyleboxOverride("panel", UiStyle.Box(new Color("201e19"), new Color("201e19"), 0, 3, 10));
+        f.AddThemeStyleboxOverride("panel", UiStyle.Box(UiStyle.Well, UiStyle.Well, 0, 3, 10));
         var v = new VBoxContainer();
         f.AddChild(v);
-        var tr = new TextureRect { Texture = UiStyle.Icon("person"), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, Modulate = new Color("6a6252"), MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ExpandFill };
+        var tr = new TextureRect { Texture = UiStyle.Icon("person"), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, Modulate = new Color("566872"), MouseFilter = MouseFilterEnum.Ignore, SizeFlagsVertical = SizeFlags.ExpandFill };
         v.AddChild(tr);
         var l = UiStyle.Text("Spielermodell folgt (Master v18)", 12, UiStyle.Faint);
         l.HorizontalAlignment = HorizontalAlignment.Center;
@@ -166,7 +166,7 @@ public partial class CharacterWindow : UiWindow
             s.Dropped = d => TryEquip(_inv.Current?.Id == d.Id ? _inv.Current : new InvEntry(d.Id, 1, null), kk);
             s.Clicked = (_, mb, shift) => { if ((mb == MouseButton.Right || shift) && e.ItemId != null) Do(_ch.Unequip(kk)); };
             cell.AddChild(s);
-            var n = UiStyle.Text(e.Name, 11, e.ItemId == null ? new Color("6a6252") : UiStyle.Faint);
+            var n = UiStyle.Text(e.Name, 11, e.ItemId == null ? new Color("566872") : UiStyle.Faint);
             n.HorizontalAlignment = HorizontalAlignment.Center;
             cell.AddChild(n);
             v.AddChild(cell);

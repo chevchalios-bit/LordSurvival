@@ -150,7 +150,7 @@ public partial class MapWindow : Control
     private static void Restyle(Button on, Button off)
     {
         on.AddThemeStyleboxOverride("normal", UiStyle.Box(UiStyle.AccentButton, UiStyle.Accent, 1, 2, 6));
-        on.AddThemeColorOverride("font_color", new Color("fff6ea"));
+        on.AddThemeColorOverride("font_color", UiStyle.Bright);
         off.AddThemeStyleboxOverride("normal", UiStyle.Box(UiStyle.Button, UiStyle.ButtonBorder, 1, 2, 6));
         off.AddThemeColorOverride("font_color", UiStyle.Ink);
     }
@@ -370,7 +370,7 @@ public partial class MapView : Control
                 int fs = big ? 20 : s.Type == SettlementType.Village ? 16 : 13;
                 var font = big ? UiStyle.CondBold : UiStyle.BodyBold;
                 DrawString(font, p + new Vector2(-150 + 1, 1), name, HorizontalAlignment.Center, 300, fs, new Color(0, 0, 0, 0.85f));
-                DrawString(font, p + new Vector2(-150, 0), name, HorizontalAlignment.Center, 300, fs, big ? new Color("f2ead8") : UiStyle.Ink);
+                DrawString(font, p + new Vector2(-150, 0), name, HorizontalAlignment.Center, 300, fs, big ? UiStyle.Bright : UiStyle.Ink);
             }
 
         if (ShowPoints)
@@ -394,8 +394,8 @@ public partial class MapView : Control
         Vector2 Rot(Vector2 v) => new(v.X * MathF.Cos(ang) - v.Y * MathF.Sin(ang), v.X * MathF.Sin(ang) + v.Y * MathF.Cos(ang));
         var arrow = new[] { pp + Rot(new Vector2(0, -12)), pp + Rot(new Vector2(8, 9)), pp + Rot(new Vector2(0, 4)), pp + Rot(new Vector2(-8, 9)) };
         DrawColoredPolygon(arrow, UiStyle.Accent);
-        DrawPolyline(arrow.Append(arrow[0]).ToArray(), new Color("fff6ea"), 1.5f);
-        DrawString(UiStyle.CondBold, pp + new Vector2(12, -8), "Du", HorizontalAlignment.Left, -1, 14, new Color("fff6ea"));
+        DrawPolyline(arrow.Append(arrow[0]).ToArray(), UiStyle.Bright, 1.5f);
+        DrawString(UiStyle.CondBold, pp + new Vector2(12, -8), "Du", HorizontalAlignment.Left, -1, 14, UiStyle.Bright);
 
         // Maßstab
         float m100 = 100f;

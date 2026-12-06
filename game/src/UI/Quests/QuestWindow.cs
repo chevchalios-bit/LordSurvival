@@ -220,7 +220,7 @@ public partial class QuestWindow : UiWindow
         title.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         left.AddChild(title);
         left.AddChild(UiStyle.Text($"Auftraggeber: {q.Giver}", 14, UiStyle.Faint));
-        var text = UiStyle.Text(q.Text, 16, new Color("d8d1c0"));
+        var text = UiStyle.Text(q.Text, 16, UiStyle.Dim);
         text.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         text.CustomMinimumSize = new Vector2(560, 0);
         left.AddChild(UiStyle.Gap(0, 4));
@@ -259,7 +259,7 @@ public partial class QuestWindow : UiWindow
 
     private Control GoalRow(QuestGoal g)
     {
-        var c = g.State == 1 ? UiStyle.Good : g.State == 2 ? new Color("6a6252") : new Color("e07a6a");
+        var c = g.State == 1 ? UiStyle.Good : g.State == 2 ? new Color("566872") : new Color("e07a6a");
         var v = new VBoxContainer();
         v.AddThemeConstantOverride("separation", 0);
         var row = new HBoxContainer { CustomMinimumSize = new Vector2(0, 33) };

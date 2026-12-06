@@ -115,7 +115,7 @@ public partial class JournalWindow : UiWindow
         row.AddThemeConstantOverride("separation", 8);
         b.AddChild(row);
         if (e.Unread) row.AddChild(new ColorRect { Color = UiStyle.Accent, CustomMinimumSize = new Vector2(7, 7), SizeFlagsVertical = SizeFlags.ShrinkCenter, MouseFilter = MouseFilterEnum.Ignore });
-        if (e.Need > 0) row.AddChild(new ColorRect { Color = e.Done ? UiStyle.Good : new Color("6a6252"), CustomMinimumSize = new Vector2(7, 7), SizeFlagsVertical = SizeFlags.ShrinkCenter, MouseFilter = MouseFilterEnum.Ignore });
+        if (e.Need > 0) row.AddChild(new ColorRect { Color = e.Done ? UiStyle.Good : new Color("566872"), CustomMinimumSize = new Vector2(7, 7), SizeFlagsVertical = SizeFlags.ShrinkCenter, MouseFilter = MouseFilterEnum.Ignore });
         var t = UiStyle.Text(e.Title, 15, e.Done ? UiStyle.Faint : UiStyle.Ink, e.Unread ? UiStyle.BodyBold : UiStyle.Body);
         t.SizeFlagsHorizontal = SizeFlags.ExpandFill; t.VerticalAlignment = VerticalAlignment.Center;
         t.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; t.ClipText = true;
@@ -144,7 +144,7 @@ public partial class JournalWindow : UiWindow
         cols.AddChild(left);
         foreach (var para in e.Text.Split("\n\n"))
         {
-            var l = UiStyle.Text(para, 16, new Color("d8d1c0"));
+            var l = UiStyle.Text(para, 16, UiStyle.Dim);
             l.AutowrapMode = TextServer.AutowrapMode.WordSmart;
             l.CustomMinimumSize = new Vector2(480, 0);
             left.AddChild(l);
@@ -172,7 +172,7 @@ public partial class JournalWindow : UiWindow
                 var h = new HBoxContainer();
                 h.AddThemeConstantOverride("separation", 6);
                 var k = new PanelContainer();
-                k.AddThemeStyleboxOverride("panel", UiStyle.Box(new Color(0, 0, 0, 0.3f), new Color("6a6252"), 1, 2, 3));
+                k.AddThemeStyleboxOverride("panel", UiStyle.Box(new Color(0, 0, 0, 0.3f), new Color("566872"), 1, 2, 3));
                 k.AddChild(UiStyle.Text(key, 13, UiStyle.Ink, UiStyle.CondBold));
                 h.AddChild(k);
                 h.AddChild(UiStyle.Text(what, 13));
