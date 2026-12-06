@@ -158,21 +158,55 @@ public sealed class Containers
 
     // ------------------------------------------------------------------ Modell der Lagerkiste
 
-    private static StandardMaterial3D _band;
+    private static StandardMaterial3D _band, _wood;
 
     /// <summary>
-    /// Holztruhe aus Brettern mit Deckel und zwei Eisenbändern. Kollision = Kastenform der Truhe (sie ist ein Kasten),
+    /// Bretterholz der Lagerkiste: eigene Bretterstruktur (6 Bretter je Meter, dunkle Fugen, Maserung längs), Dreiplanar im
+    /// Objektraum, damit Bretter über Deckel und Seiten durchlaufen. Standard-PBR, nimmt Himmelslicht auf (QS P1 Schattenseite).
+    /// </summary>
+    private static StandardMaterial3D WoodMat()
+    {
+        if (_wood != null) return _wood;
+        const int W = 256, H = 256;
+        var img = Image.CreateEmpty(W, H, false, Image.Format.Rgb8);
+        var rng = new Core.Rng(0x4C4B);
+        var tone = new float[6];
+        for (int k = 0; k < 6; k++) tone[k] = 0.85f + rng.Range(0, 0.3f);
+        for (int x = 0; x < W; x++)
+        {
+            int plank = x * 6 / W;
+            float inPlank = x * 6f / W - plank;
+            float seam = inPlank < 0.035f || inPlank > 0.965f ? 0.45f : 1f;
+            for (int y = 0; y < H; y++)
+            {
+                float grain = 0.92f + 0.08f * MathF.Sin((y * 0.11f + plank * 7f) + 2.5f * MathF.Sin(x * 0.09f + plank));
+                float v = tone[plank] * grain * seam;
+                img.SetPixel(x, y, new Color(0.47f * v, 0.33f * v, 0.21f * v));
+            }
+        }
+        img.GenerateMipmaps();
+        _wood = new StandardMaterial3D
+        {
+            AlbedoTexture = ImageTexture.CreateFromImage(img), Roughness = 0.82f,
+            Uv1Triplanar = true, Uv1WorldTriplanar = false, Uv1Scale = new Vector3(1, 1, 1),
+            TextureFilter = BaseMaterial3D.TextureFilterEnum.LinearWithMipmapsAnisotropic,
+        };
+        return _wood;
+    }
+
+    /// <summary>
+    /// Holztruhe aus Brettern mit Deckel und zwei Eisenbändern (eigenes Holzmaterial, kein Gebäudeshader). Kollision = Kastenform der Truhe (sie ist ein Kasten),
     /// Deckelleiste und Bänder liegen innerhalb von 2 cm und brauchen keine eigene.
     /// </summary>
     public static Interactable BuildStorage(InteractWorld iw, Node parent, Vector3 pos, float yaw, string name = "Lagerkiste")
     {
-        _band ??= new StandardMaterial3D { AlbedoColor = new Color(0.22f, 0.22f, 0.23f), Metallic = 0.75f, Roughness = 0.5f };
+        _band ??= new StandardMaterial3D { AlbedoColor = new Color(0.24f, 0.24f, 0.25f), Metallic = 0.35f, Roughness = 0.55f };
         var size = new Vector3(1.0f, 0.62f, 0.6f);
-        var it = iw.Create(parent, IKind.Station, pos, yaw, new Vector3(0, size.Y / 2, 0), size, Art.Wood, name);
+        var wood = WoodMat();
+        var it = iw.Create(parent, IKind.Station, pos, yaw, new Vector3(0, size.Y / 2, 0), size, wood, name);
         var p = it.Pivot;
-        // Deckel etwas breiter, Fuge darunter
-        p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.03f, 0.06f, 0.63f), Material = Art.Wood }, Position = new Vector3(0, size.Y + 0.01f, 0) });
-        p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.012f, 0.012f, 0.612f), Material = _band }, Position = new Vector3(0, size.Y - 0.08f, 0) });
+        // Deckel etwas breiter (ohne frei laufende Querleiste, QS P2)
+        p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.03f, 0.06f, 0.63f), Material = wood }, Position = new Vector3(0, size.Y + 0.01f, 0) });
         foreach (float x in new[] { -0.32f, 0.32f })
             p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.05f, size.Y + 0.045f, 0.636f), Material = _band }, Position = new Vector3(x, (size.Y + 0.045f) / 2, 0) });   // vom Boden bis knapp über den Deckel (QS P2)
         // Griffe an den Seiten, Überfalle vorne
