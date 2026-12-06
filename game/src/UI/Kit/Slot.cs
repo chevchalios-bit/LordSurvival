@@ -148,7 +148,8 @@ public partial class Slot : Control
         {
             GrabFocus();
             bool shift = mb.ShiftPressed || mb.CtrlPressed && mb.ButtonIndex == MouseButton.Right;
-            if (mb.ButtonIndex == MouseButton.Left && Clicked != null) UiSound.Generic(shift && Id != null ? "gegenstand_verschieben" : "klick", shift ? UiSound.Art(Id) : null);
+            // belegte, ziehbare Fächer: kein klick, der Klang kommt mit „nehmen“ (Sound-Designer 6.12.)
+            if (mb.ButtonIndex == MouseButton.Left && Clicked != null && (shift || !(CanDrag && Id != null))) UiSound.Generic(shift && Id != null ? "gegenstand_verschieben" : "klick", shift ? UiSound.Art(Id) : null);
             Clicked?.Invoke(this, mb.ButtonIndex, shift);
             if (mb.ButtonIndex == MouseButton.Right) AcceptEvent();
         }
