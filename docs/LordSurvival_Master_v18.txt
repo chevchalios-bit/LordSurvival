@@ -22,6 +22,8 @@ Die Kapitel beginnen mit der Spielregel und enden mit einer Abnahmeprobe. Der An
 
 Stand 06.12.2026. Diese Fassung übernimmt die Vorgaben des Auftraggebers vom 06.12.2026. Neue Kapitel und geänderte Abschnitte tragen den Zusatz „neu in v18“ oder „geändert in v18“. Die Kennzeichnungen aus Version 17 bleiben erhalten.
 
+Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das Bildbudget sinkt von 8,33 ms auf rund 6,99 ms. Alle Einträge sind angepasst.
+
 01d und 04d: Alle Gebäude der Welt bestehen aus denselben herstellbaren Blöcken wie Spielerbauten. Es gibt keine fertigen Hausmodelle. Jede Gebäude- und POI-Art gibt es in drei Zuständen.
 
 04d: Mindestens so viele Blockvarianten wie im Vorbild, formgenaue Kollision für Blöcke, Möbel und Stationen, frei platzierbare Deko.
@@ -33,6 +35,8 @@ Stand 06.12.2026. Diese Fassung übernimmt die Vorgaben des Auftraggebers vom 06
 08: Handherstellung im Rucksack beziehungsweise Inventar, Bauteile an getrennten Stationen.
 
 10f: Prozedurale Trefferreaktion mit Ragdoll. Zombies wanken, stolpern oder fallen je nach Treffer. Dazu prozedurales Gore und Blut: Zombies verlieren je nach Treffer Körperteile, Bauch und Brust lassen sich aufreißen oder aufschießen.
+
+10e, später: Grafikoptionen Hochskalierung (FSR 2, DLSS inklusive DLSS 5), Kantenglättung, Render-Skalierung und Bildratenbegrenzung, Frame Generation nur als Extra.
 
 12 und 12a: Die Oberfläche orientiert sich sehr stark an Undead Legacy, mit eigenen Grafiken.
 
@@ -230,7 +234,7 @@ Anlaufgeschwindigkeit, Traglast, Ausdauer und Verletzungen beeinflussen Reichwei
 
 Abnahme
 
-Eine Route vom Fahrzeug über einen selbst gebauten Vorsprung, Fenster und Dach bis zur Landung testen. Mit schwerem Inventar, zerstörter Kante und zweitem Spieler wiederholen. Eingaben bei 30, 60 und 120 FPS vergleichen. Im Koop müssen Griffverlust, Position und Landung übereinstimmen.
+Eine Route vom Fahrzeug über einen selbst gebauten Vorsprung, Fenster und Dach bis zur Landung testen. Mit schwerem Inventar, zerstörter Kante und zweitem Spieler wiederholen. Eingaben bei 30, 60 und 143 FPS vergleichen. Im Koop müssen Griffverlust, Position und Landung übereinstimmen.
 
 03 Wetter und Biome
 
@@ -314,7 +318,7 @@ Dynamische Schatten nach Sichtbarkeit und Entfernung priorisieren. Indirektes Li
 
 Abnahme
 
-Vergleichsbilder derselben Straße bei Mittagssonne, Regen, Abendlicht und Nacht aufnehmen. Zusätzlich einen dunklen Raum öffnen und mit bewegter Lichtquelle prüfen. Kamerafahrten auf Schattenflimmern, Lichtlecks und abrupte Detailwechsel untersuchen. Die freigegebene Bildqualität mit 600 Zombies bei 1440p gegen das 120-FPS-Ziel messen. Einstellungen und Abweichungen dokumentieren.
+Vergleichsbilder derselben Straße bei Mittagssonne, Regen, Abendlicht und Nacht aufnehmen. Zusätzlich einen dunklen Raum öffnen und mit bewegter Lichtquelle prüfen. Kamerafahrten auf Schattenflimmern, Lichtlecks und abrupte Detailwechsel untersuchen. Die freigegebene Bildqualität mit 600 Zombies bei 1440p gegen das 143-FPS-Ziel messen. Einstellungen und Abweichungen dokumentieren.
 
 04c Bestätigte visuelle Zielrichtung
 
@@ -336,7 +340,7 @@ Verborgener Bunker unter dem Bauernhaus zeigt oberirdische Parkourwege und unter
 
 Einordnung
 
-Die Bilder sind gestalterische Referenzen. Sie belegen weder fertige Spielgrafik noch gemessene Leistung. Der Realismus muss gemeinsam mit der zerstörbaren Welt, vielen Zombies und dem 120-FPS-Ziel praktisch geprüft werden.
+Die Bilder sind gestalterische Referenzen. Sie belegen weder fertige Spielgrafik noch gemessene Leistung. Der Realismus muss gemeinsam mit der zerstörbaren Welt, vielen Zombies und dem 143-FPS-Ziel praktisch geprüft werden.
 
 Konzeptgalerie · neu in v17
 
@@ -378,7 +382,7 @@ Weltgebäude und Spielerbauten nutzen dieselbe Statik nach Kapitel 04. Einsturz 
 
 Leistung
 
-Keine Einzelkörper je Block. Netze und Kollision werden je Abschnitt zusammengefasst und nach Änderungen im Hintergrund neu gebaut. Zombie-Wege werden nach Blockänderungen lokal neu bewertet. Das 120-FPS-Ziel nach 10d gilt auch in der dicht bebauten Stadt.
+Keine Einzelkörper je Block. Netze und Kollision werden je Abschnitt zusammengefasst und nach Änderungen im Hintergrund neu gebaut. Zombie-Wege werden nach Blockänderungen lokal neu bewertet. Das 143-FPS-Ziel nach 10d gilt auch in der dicht bebauten Stadt.
 
 Abnahme
 
@@ -636,7 +640,7 @@ Zufallstest
 
 10.000 Ereignisse ohne Grafik erzeugen. Häufigkeiten, Größen, Tageszeiten und Routen auswerten. Zusätzlich eine Maximalhorde durch ein Dorf und eine laufende Blutmondnacht ziehen lassen. Ergebnisse mit Hardware und Einstellungen dokumentieren.
 
-10d Priorität Leistung · 120 FPS
+10d Priorität Leistung · 143 FPS · geändert in v18
 
 Referenz
 
@@ -644,11 +648,11 @@ Intel Core i5-13600KF, GeForce RTX 4080, 32 GB RAM, 2560 × 1440, 144-Hz-Monitor
 
 Ziel
 
-Im laufenden Spiel möglichst durchgehend mindestens 120 echte Bilder pro Sekunde erreichen. Dafür stehen rund 8,33 ms je Bild zur Verfügung. CPU und GPU können parallel arbeiten. Entscheidend ist die tatsächlich gemessene Bildfolge.
+Im laufenden Spiel möglichst durchgehend mindestens 143 echte Bilder pro Sekunde erreichen. Dafür stehen rund 6,99 ms je Bild zur Verfügung. CPU und GPU können parallel arbeiten. Entscheidend ist die tatsächlich gemessene Bildfolge.
 
 Bewertung
 
-Durchschnitt, langsamstes Einsekundenfenster, 1-%-Low, 99. und 99,9. Perzentil der Bildzeiten sowie längstes Einzelbild protokollieren. Ziel für das 99. Perzentil maximal 8,33 ms. Jedes längere Bild und jedes Fenster unter 120 FPS separat ausweisen. Ein guter Mittelwert allein reicht nicht.
+Durchschnitt, langsamstes Einsekundenfenster, 1-%-Low, 99. und 99,9. Perzentil der Bildzeiten sowie längstes Einzelbild protokollieren. Ziel für das 99. Perzentil maximal 6,99 ms. Jedes längere Bild und jedes Fenster unter 143 FPS separat ausweisen. Ein guter Mittelwert allein reicht nicht.
 
 Teststrecke
 
@@ -660,7 +664,7 @@ Jede Szene einzeln als erreicht, unterschritten oder ungetestet ausweisen. Ein e
 
 Erste Messung · neu in v17
 
-Am 05.12.2026 lief der Pflichttest mit dem technischen Checkpoint M1-0.1.0 auf dem Referenz-PC bei 2560 × 1440 mit über 600 Zombies. Ergebnis: Durchschnitt 257 FPS, 99. Perzentil 5,30 ms, 1-%-Low 134 FPS, keine Sekunde unter 120 FPS. Dabei traten 17 Ausreißer mit bis zu 56 ms auf.
+Am 05.12.2026 lief der Pflichttest mit dem technischen Checkpoint M1-0.1.0 auf dem Referenz-PC bei 2560 × 1440 mit über 600 Zombies. Ergebnis: Durchschnitt 257 FPS, 99. Perzentil 5,30 ms, 1-%-Low 134 FPS, keine Sekunde unter 120 FPS. Dabei traten 17 Ausreißer mit bis zu 56 ms auf. Gemessen wurde noch gegen das alte Ziel von 120 FPS. Auch gegen das neue Ziel von 143 FPS liegt das 99. Perzentil unter 6,99 ms, die langsamste Sekunde lag bei 193 FPS.
 
 Das Ergebnis ist vorläufig, weil 7 Days to Die parallel lief. Offen sind eine Wiederholung ohne Fremdlast, die Klärung der Ausreißer und die übrigen Szenen der Teststrecke. Die Grafik war Platzhalter. Jede Stufe realistischer Grafik wird erneut gemessen. Messläufe im Vollbild am Referenz-PC beginnen nur nach Freigabe durch den Auftraggeber.
 
@@ -685,6 +689,14 @@ Bei anhaltender Überlast zuerst den Engpass bestimmen. Grafikdetails schrittwei
 Diagnose
 
 Einblendung für Bildzeiten, CPU, GPU soweit messbar, Speicher, Warteschlangen, sichtbare Zombies und Serververzug bereitstellen. Bei Ausreißern Szene und laufende Aufgaben festhalten. Nach jeder Optimierung dieselbe Strecke wiederholen und Darstellung sowie Spielverhalten vergleichen.
+
+Grafikoptionen · neu in v18 · später
+
+Erst später umsetzen, nach Absprache mit dem Auftraggeber. Das Einstellungsmenü erhält dann: Hochskalierung mit FSR 2, das Godot mitbringt, und DLSS über eine Streamline-Erweiterung, deren Aufwand vorher geprüft wird. Die DLSS-Erweiterung soll auch DLSS 5 unterstützen. Verfügbarkeit, SDK, Anbindung an Godot und Lizenz werden beim Umsetzen geprüft. Dazu Kantenglättung, Render-Skalierung und eine Bildratenbegrenzung.
+
+Frame Generation · neu in v18 · später
+
+Frame Generation gibt es nur als zusätzliche Option. Die Pflicht von 143 echten Bildern pro Sekunde nach 10d gilt immer ohne Zwischenbilder und ohne Hochskalierung. Jede Option wird getrennt gemessen und in der Leistungsanzeige ausgewiesen.
 
 10f Trefferreaktionen, Ragdoll, Gore und Blut · neu in v18
 
@@ -722,7 +734,7 @@ Gore voll, reduziert oder aus sowie Effektqualität von niedrig bis ultra sind i
 
 Leistung
 
-Volle Ragdoll-Physik nur für nahe Zombies, Startwert 32 gleichzeitig. Weiter entfernte Figuren erhalten eine vereinfachte Reaktion. Startwerte für Gore und Blut: höchstens 48 abgetrennte Teile als Physikkörper, genaue Wundstellen für die 64 nächsten Zombies, 256 Decals in der Welt und 64 Blutlachen. Alle Effekte zusammen kosten höchstens 0,8 ms GPU- und 0,3 ms CPU-Zeit je Bild. Wird es knapp, sinken zuerst ferne Effekte, nie die Treffer direkt vor dem Spieler. Alles zählt zum 120-FPS-Budget nach 10d. Den Plan führt die VFX-Rolle: https://claude.ai/artifact/1ctxiSB7dwKK8CsGJYRPYZ.
+Volle Ragdoll-Physik nur für nahe Zombies, Startwert 32 gleichzeitig. Weiter entfernte Figuren erhalten eine vereinfachte Reaktion. Startwerte für Gore und Blut: höchstens 48 abgetrennte Teile als Physikkörper, genaue Wundstellen für die 64 nächsten Zombies, 256 Decals in der Welt und 64 Blutlachen. Alle Effekte zusammen kosten höchstens 0,8 ms GPU- und 0,3 ms CPU-Zeit je Bild. Wird es knapp, sinken zuerst ferne Effekte, nie die Treffer direkt vor dem Spieler. Alles zählt zum 143-FPS-Budget nach 10d. Den Plan führt die VFX-Rolle: https://claude.ai/artifact/1ctxiSB7dwKK8CsGJYRPYZ.
 
 Abnahme
 
@@ -804,7 +816,7 @@ Lokale Höhenfelder mit dem Voxelgelände verbinden. Nur aktive Bereiche detaill
 
 Abnahme
 
-Dieselbe Strecke trocken, nach Regen und nach dem Abtrocknen mit Pkw und Geländewagen leer und beladen fahren. Spurprofil, Schlupf und Fahrzeit vergleichen. Fußtempo, Mehrspielerabgleich und Wiederherstellung testen. Bei 600 Figuren und 1440p Bildzeiten gegen 8,33 ms prüfen.
+Dieselbe Strecke trocken, nach Regen und nach dem Abtrocknen mit Pkw und Geländewagen leer und beladen fahren. Spurprofil, Schlupf und Fahrzeit vergleichen. Fußtempo, Mehrspielerabgleich und Wiederherstellung testen. Bei 600 Figuren und 1440p Bildzeiten gegen 6,99 ms prüfen.
 
 11c Modulare Fahrzeuge
 
@@ -1034,7 +1046,7 @@ Teile tauschen oder mit Material reparieren. Karosserie ausbeulen, Scheiben erse
 
 Technik
 
-Verformungen über vorbereitete Schadensstufen und begrenzte Netzverformung darstellen. Lose Teile als einfache Physikkörper führen. Abgefallene Teile bleiben als Fundstück liegen. Der Zustand wird vollständig gespeichert und im Koop vom Server verwaltet. Schadenseffekte zählen zum 120-FPS-Budget nach 10d.
+Verformungen über vorbereitete Schadensstufen und begrenzte Netzverformung darstellen. Lose Teile als einfache Physikkörper führen. Abgefallene Teile bleiben als Fundstück liegen. Der Zustand wird vollständig gespeichert und im Koop vom Server verwaltet. Schadenseffekte zählen zum 143-FPS-Budget nach 10d.
 
 Abnahme
 
@@ -1136,7 +1148,7 @@ Als konfigurierbaren Startwert zehn gültige automatische Generationen je Welt b
 
 Abnahme
 
-Einen Schreibvorgang in einer Testwelt abbrechen, eine Kopie beschädigen und Platzmangel simulieren. Danach den jüngsten gültigen Stand laden und Inventare, Weltänderungen und Hordenbestand vergleichen. Während des Tests mit 600 Zombies die Bildzeiten vor, während und nach jeder Speicherung messen. Speicherpausen zählen zum 120-FPS-Test.
+Einen Schreibvorgang in einer Testwelt abbrechen, eine Kopie beschädigen und Platzmangel simulieren. Danach den jüngsten gültigen Stand laden und Inventare, Weltänderungen und Hordenbestand vergleichen. Während des Tests mit 600 Zombies die Bildzeiten vor, während und nach jeder Speicherung messen. Speicherpausen zählen zum 143-FPS-Test.
 
 13c Entwicklungsteam und Leistungsprüfung
 
@@ -1154,7 +1166,7 @@ Reproduzierbare Szenen, feste Seeds und gleiche Einstellungen nutzen. Aufwärmph
 
 Leistungsziel
 
-120 echte FPS bei 1440p auf der Referenzhardware bleiben das Entwicklungsziel. Fensterlose Tests belegen ausschließlich die gemessenen CPU- und Speicheraufgaben. Sie ersetzen keine Grafikmessung und keinen Test des fertigen Spiels.
+143 echte FPS bei 1440p auf der Referenzhardware bleiben das Entwicklungsziel. Fensterlose Tests belegen ausschließlich die gemessenen CPU- und Speicheraufgaben. Sie ersetzen keine Grafikmessung und keinen Test des fertigen Spiels.
 
 Arbeitsfluss
 
