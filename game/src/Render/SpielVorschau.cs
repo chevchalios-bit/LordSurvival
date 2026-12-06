@@ -73,6 +73,16 @@ public partial class SpielVorschau : Node3D
         RenderingServer.DirectionalShadowAtlasSetSize(4096, true);
 
         // Boden: Spielgelände (Wiese) mit Gras aus dem Spiel, oder Betonplatte / keiner
+        // Biom des Bodens (--biom buchenwald|aue|bergwald|brand|tagebau|hochgebirge|oedland|wiese), wie WorldGen.BiomeMaps es liefert
+        if (_a.ContainsKey("biom"))
+        {
+            int bi = Array.IndexOf(new[] { "buchenwald", "aue", "bergwald", "brand", "tagebau", "hochgebirge", "oedland" }, A("biom", "wiese"));
+            var ia = Image.CreateEmpty(4, 4, false, Image.Format.Rgba8); var ib = Image.CreateEmpty(4, 4, false, Image.Format.Rgba8);
+            var ca = new Color(0, 0, 0, 0); var cb = new Color(0, 0, 0, 0);
+            if (bi >= 0 && bi < 4) ca[bi] = 1f; else if (bi >= 4) cb[bi - 4] = 1f;
+            ia.Fill(ca); ib.Fill(cb);
+            Art.SetBiomes(ia, ib, new Vector2(-200, -200), 400f);
+        }
         string boden = A("boden", "gelaende");
         if (boden == "gelaende") { Boden(); Gras(); }
         else if (boden == "beton") AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(60, 1, 60) }, MaterialOverride = Art.BlockMaterial(BMat.Beton), Position = new Vector3(0, -0.5f, 0) });
@@ -113,6 +123,33 @@ public partial class SpielVorschau : Node3D
                 _inhalt.AddChild(st.Instantiate());
             }
 
+        // Innenraum aus Spielblöcken (--raum beton): 6 × 5 m, 3 m hoch, Tür und Fenster in der Südwand (+z), Kamera innen.
+        // Gilt als „drinnen“ wie im Spiel (Belichtung, Umgebungslicht).
+        if (_a.TryGetValue("raum", out var rl) && Enum.TryParse<BMat>(rl[^1], true, out var rm))
+        {
+            var st = new Structure(9, "Raum", 11);
+            void B(int x, int y, int z) => st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)rm, C = new Vector3(x + 0.5f, y + 0.6f, z + 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });   // 10 cm über dem Gelände
+            for (int x = -4; x <= 3; x++) for (int z = -3; z <= 3; z++)
+            {
+                B(x, -1, z); B(x, 3, z);                                   // Boden und Decke
+                bool rand = x == -4 || x == 3 || z == -3 || z == 3;
+                if (!rand) continue;
+                for (int y = 0; y < 3; y++)
+                {
+                    if (z == 3 && x == 0 && y < 2) continue;             // Tür
+                    if (z == 3 && (x == -2 || x == 2) && y == 1) continue; // Fenster
+                    if (x == 3 && z == 0 && y == 1) continue;            // Fenster Ostwand
+                    B(x, y, z);
+                }
+            }
+            _inhalt.AddChild(st.Instantiate());
+            if (!_a.ContainsKey("kamera"))
+            {
+                _a["kamera"] = new List<string> { "raum_tuer:-0.5,1.66,2.2:-0.5,1.2,-3", "raum_ecke:2.2,1.66,2.2:-3,1.0,-2", "raum_wand:-3,1.66,1.5:3,1.3,-2.5" };
+                _a["nur-eigene"] = new List<string> { "1" };
+            }
+        }
+
         _cam = new Camera3D { Fov = F("fov", 80f), Near = 0.05f, Far = 4000f, Current = true };
         AddChild(_cam);
     }
@@ -141,14 +178,14 @@ public partial class SpielVorschau : Node3D
         _env.GrassMat = mat;
         var rng = new Rng(0x6A55);
         var xf = new List<Transform3D>(); var cd = new List<Color>();
-        float r = F("gras_frei", 0f);   // Radius um den Ursprung ohne Gras (z. B. für Bodenobjekte)
+        float r = F("gras_frei", _a.ContainsKey("raum") ? 8f : 0f);   // Radius um den Ursprung ohne Gras (z. B. für Bodenobjekte)
         for (float z = -42; z < 42; z += 0.42f)
             for (float x = -42; x < 42; x += 0.42f)
             {
-                float px = x + (float)rng.Next() * 0.42f, pz = z + (float)rng.Next() * 0.42f;
+                float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;   // wie GrassField: kein Raster
                 if (px * px + pz * pz < r * r) continue;
                 float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
-                if ((float)rng.Next() > 0.55f + 0.45f * patch) continue;
+                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz)) continue;
                 float sc = 0.7f + (float)rng.Next() * 0.6f;
                 xf.Add(new Transform3D(new Basis(Vector3.Up, (float)rng.Next() * MathF.Tau).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc)), new Vector3(px, -0.03f, pz)));
                 cd.Add(new Color((float)rng.Next(), Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1), 0, 0));
@@ -219,7 +256,7 @@ public partial class SpielVorschau : Node3D
     public override void _Process(double delta)
     {
         var camPos = _cam.GlobalPosition;
-        _env.Tick(0.5f, _clock, camPos, false);   // feste Zeit, Wetter sofort eingeschwungen
+        _env.Tick(0.5f, _clock, camPos, _a.ContainsKey("drinnen") || _a.ContainsKey("raum"));   // feste Zeit, Wetter sofort eingeschwungen
         if (--_wait > 0) return;
         if (_shot >= 0)
         {

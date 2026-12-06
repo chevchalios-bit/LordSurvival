@@ -28,6 +28,11 @@ Vorschau in der Cloud: `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json xvfb-run -a 
 6. `ZombieRenderer`: `INSTANCE_CUSTOM.a = Vfx.VfxSystem.I?.PackedFor(i) ?? 0` (wirkt ab V2 im Shader).
 7. `TestRunner.RunAll`: `foreach (var (n, ok, d) in Vfx.VfxTest.Run()) Check(n, ok, d);`
 8. Zombie-Modelle später auf Renderebene 2 legen, Decals haben `CullMask = 1` (kein Bodenblut auf Figuren).
+9. `Main._Ready` (Untergrund für Blut): `Vfx.VfxSystem.SurfaceResolver = r => { if (r["collider"].AsGodotObject() is Node c && c.HasMeta("structure")) { var st = _structs[c.GetMeta("structure").AsInt32()]; int pid = st.PieceFromHit(r); if (pid >= 0) return Vfx.VfxCatalog.FromMat(st.Pieces[pid].Mat); } return null; };` Andere Körper (Bäume, Möbel) setzen stattdessen Meta `vfx_surface` (int, `Surface`). Ohne Angabe: flach = Erde, steil = Beton.
+
+## Blut-Physik (VfxBloodFlow)
+
+Große Spritzer an steilen Flächen starten Rinnsale (höchstens 64). Sie laufen der Schwerkraft entlang über die Fläche, ziehen eine Laufspur (Decal) und werden langsamer, je mehr der Untergrund saugt (Erde, Holz, Putz). An Kanten fallen sie als Tropfen, unten wächst eine neue Lache (nahe Lachen werden zusammengelegt). Lachen auf erhöhten Flächen prüfen ihren Rand und laufen über die Kante ab. Saugende Flächen machen das Blut dunkel und matt, glatte (Metall, Glas, Beton) lassen es glänzen.
 
 Bereits in `Player.Attack` eingebaut: `ZombieHit` bei Nahkampftreffern. `ZombieSim.OnDied` abonniert `VfxSystem` selbst (Blutlache, Gore zurücksetzen).
 

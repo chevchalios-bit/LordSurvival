@@ -110,7 +110,7 @@
  "skaliert": 1.0,
  "echtlaenge_m": null,
  "laenge_mod_m": null,
- "hinweis_skala": "Nicht skaliert: Standardausstattung ohne Schaft (Modell 565 mm), Vergleich mit 757/838 mm nicht moeglich. Entscheidung beim Waffen-Designer.",
+ "hinweis_skala": "Kurzlauf, Vorbild Mk18 10,3 Zoll (262 mm); Modell ca. 244 mm -> 1,0, vom Waffen-Designer 6.12. bestaetigt",
  "rezepte": {
   "gunMGT2M4Modular": {
    "zeit_s": 100.0,

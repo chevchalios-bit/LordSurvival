@@ -67,6 +67,28 @@ public partial class WaffenVorschau : Node3D
         var b = Huelle(w);
         GD.Print($"WAFFENVORSCHAU: {pfad} anbau={gewaehlt} huelle={b.Position} .. {b.End}");
 
+        // Maßstabsbild (QS-Prüfliste M, Maßstab-Wächter 6.12.): --massstab legt einen Stab unter die Waffe, ab dem Schaftende nach vorn.
+        // Langwaffen: 1 m mit 20-cm-Teilung; Kurzwaffen (Länge < 0,4 m): 20 cm mit 2-cm-Teilung. Der Stab hängt nicht im Inhalt,
+        // damit die Kameras (Hülle des Inhalts) genau wie bei „seite“ stehen.
+        if (a.ContainsKey("massstab"))
+        {
+            bool kurz = b.Size.Z < 0.4f;
+            float laenge = kurz ? 0.2f : 1f, teil = kurz ? 0.02f : 0.2f, dick = kurz ? 0.004f : 0.012f;
+            var stab = new Node3D { Name = "Massstab" };
+            var hell = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.85f, 0.82f), Roughness = 0.9f };
+            var dunkel = new StandardMaterial3D { AlbedoColor = new Color(0.04f, 0.04f, 0.04f), Roughness = 0.9f };
+            int n = Mathf.RoundToInt(laenge / teil);
+            for (int i = 0; i < n; i++)
+                stab.AddChild(new MeshInstance3D
+                {
+                    Mesh = new BoxMesh { Size = new Vector3(dick, dick, teil) },
+                    MaterialOverride = i % 2 == 0 ? dunkel : hell,
+                    Position = new Vector3(w.Position.X, b.Position.Y - dick * 3f, b.End.Z - teil * (i + 0.5f)),
+                });
+            (GetParent()?.GetParent() ?? this).CallDeferred(Node.MethodName.AddChild, stab);
+            GD.Print($"WAFFENVORSCHAU: Massstab {laenge} m, Teilung {teil} m");
+        }
+
         // Je Kamera ein anderes Anbauteil (spart je Teil einen Programmstart): --schuesse <json> {"px,py,pz": "Anbauteil" | ""}
         if (a.TryGetValue("schuesse", out var sf))
         {

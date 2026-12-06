@@ -58,6 +58,8 @@ public partial class ContainerWindow : UiWindow
         {
             Selected = e => { _sel = null; ShowInvItem(e); RefreshBox(); },
             Quick = e => { Store(e, e.Count); return true; },
+            MenuActions = e => ItemMenu.For(host, e, n => { if (n != null) host.Message(n); RefreshAll(); }, () => { _sel = null; ShowInvItem(e); RefreshBox(); },
+                new List<InfoAction> { new($"In die Kiste ({e.Count})", "Umschalt", () => Store(e, e.Count), true), e.Count > 1 ? new("1 in die Kiste", "", () => Store(e, 1)) : null, null }.Where(a => a != null).Append(null)),
             ExternalDrop = d => { if (d.From?.Tag == "box") Take(EntryOf(d.From), d.Count); },
         };
         Body.AddChild(_inv);

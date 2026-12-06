@@ -128,7 +128,7 @@
  "skaliert": 1.0,
  "echtlaenge_m": null,
  "laenge_mod_m": null,
- "hinweis_skala": "Nicht skaliert: Modell 651 mm, Schaftlage unklar (M4 757/838 mm). Entscheidung beim Waffen-Designer.",
+ "hinweis_skala": "Kurzlauf, Vorbild M4 Block II 11,5 Zoll (292 mm); Modell ca. 295 mm -> 1,0, vom Waffen-Designer 6.12. bestaetigt",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,

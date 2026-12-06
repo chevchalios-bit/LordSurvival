@@ -37,4 +37,14 @@ public interface IUiHost
     void OpenTab(string tab) { }
     /// <summary>Gibt es dieses Fenster schon im Spiel? Sonst bleibt der Reiter gesperrt („kommt später“).</summary>
     bool HasTab(string tab) => false;
+    /// <summary>Gegenstand in der Hand (Waffe/Werkzeug), null = Fäuste. Rechtsklick-Menü „Ausrüsten“ (Lord 6.12.).</summary>
+    string Equipped => null;
+    /// <summary>Lässt sich der Gegenstand in die Hand nehmen? Standard: nein (Menüpunkt fehlt dann).</summary>
+    bool CanEquip(string id) => false;
+    /// <summary>In die Hand nehmen; null = Hand leeren.</summary>
+    void Equip(string id) { }
+    /// <summary>Lässt sich der Gegenstand zerlegen (Rohstoffe zurück)? Standard: nein.</summary>
+    bool CanScrap(string id) => false;
+    /// <summary>n Stück zerlegen; Rückgabe ist die Meldung für den Spieler.</summary>
+    string Scrap(string id, int n) => null;
 }

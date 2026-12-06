@@ -35,6 +35,28 @@ liz = open(f'{REPO}/docs/LIZENZEN.md').read(); rot = open(f'{REPO}/docs/LIZENZ_R
 rot_fehlt = [l for l in subprocess.run(['sh', f'{REPO}/tools/waffen/rot_pruefen.sh'], capture_output=True, text=True).stdout.splitlines()
              if f'/waffen/{key}/' in l and not l.startswith('ROT')]
 
+def masse(j):
+    """Ausmasse der Standardausstattung (ohne abnehmbare Anbauteile) in m: Laenge (z), Hoehe (y), Breite (x)."""
+    import numpy as np
+    nodes = j['nodes']; par = {c: i for i, nd in enumerate(nodes) for c in nd.get('children', [])}
+    def welt(i):
+        t = np.zeros(3)
+        while i is not None: t += np.array(nodes[i].get('translation', [0, 0, 0])); i = par.get(i)
+        return t
+    def std(i):
+        while i is not None:
+            if nodes[i].get('extras', {}).get('standard') is False: return False
+            i = par.get(i)
+        return True
+    lo = np.full(3, 9.); hi = np.full(3, -9.)
+    for i, nd in enumerate(nodes):
+        if 'mesh' not in nd or not std(i): continue
+        for pr in j['meshes'][nd['mesh']]['primitives']:
+            a = j['accessors'][pr['attributes']['POSITION']]; w = welt(i)
+            lo = np.minimum(lo, np.array(a['min']) + w); hi = np.maximum(hi, np.array(a['max']) + w)
+    return hi - lo
+
+_m = masse(j)
 def zeile(ok, text, grund=''):
     return f"- [{'x' if ok else '–'}] {text}" + (f" — {grund}" if grund else '')
 def sicht(p, text):
@@ -86,6 +108,8 @@ Abgleich mit Lords fertiger Mod (zz_UL_LordWaffen): {REF.get('abgleich', abgleic
 ## Anschlagbild (Bild-QS)
 
 {chr(10).join(S)}
+
+Maßstab (Maßstab-Wächter, docs/MASSSTAB.md): L×H×B = {_m[2]:.3f} × {_m[1]:.3f} × {_m[0]:.3f} m (Standardausstattung, 1:1; Echtmaß-Faktor {K.get('skala', 1.0)})
 
 Anbauteile im Modell ({len(anbau_glb)}): {', '.join(anbau_glb) if anbau_glb else 'keine'}
 """

@@ -70,9 +70,10 @@ public partial class EnvController : Node3D
             DirectionalShadowMode = DirectionalLight3D.ShadowMode.Parallel4Splits,
             DirectionalShadowMaxDistance = QualityShadowDistance,
             ShadowBlur = 1.2f,
-            LightAngularDistance = 0.5f,
-            // Übergänge der Schattenstufen weich überblenden und Normalenversatz etwas höher (TA Licht v2, QS 6.12.)
+            // Übergänge der Schattenstufen weich überblenden und Normalenversatz etwas höher: sonst liegt auf hellen Wänden
+            // eine senkrechte Helligkeitsstufe an der Stufengrenze (Selbstverschattung der gröberen Stufe, QS 6.12.)
             DirectionalShadowBlendSplits = true, ShadowNormalBias = 1.6f,
+            LightAngularDistance = 0.5f,
         };
         AddChild(Sun);
 
@@ -186,7 +187,7 @@ public partial class EnvController : Node3D
             _skyT = 0.5f;
             SkyMat.SetShaderParameter("top_color", night.Lerp(top, day));
             SkyMat.SetShaderParameter("horizon_color", night.Lerp(hor, day));
-            SkyMat.SetShaderParameter("ground_color", night.Lerp(hor.Darkened(0.2f), day));   // Bodenreflexion als Umgebungslicht von unten (TA Licht v2)
+            SkyMat.SetShaderParameter("ground_color", night.Lerp(hor.Darkened(0.2f), day));   // Bodenreflexion als Umgebungslicht von unten (vorher 0.55: Schattenseiten zu dunkel)
             SkyMat.SetShaderParameter("sun_tint", sunCol);
             SkyMat.SetShaderParameter("cloud_cover", Cloud);
             SkyMat.SetShaderParameter("rain", RainAmt);

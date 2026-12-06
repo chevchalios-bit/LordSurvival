@@ -508,5 +508,5 @@
  },
  "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
  "skala": 1.0,
- "hinweis_skala": "Bezug Lauf 368 mm passt nicht: im Modell nur ca. 244 mm Lauf, das Modell zeigt offenbar eine Kurzlauf-Ausfuehrung (MK18 10,3 Zoll = 262 mm); Hochskalieren waere falsch -> nicht skaliert, Rueckfrage beim Waffen-Designer"
+ "hinweis_skala": "Kurzlauf, Vorbild Mk18 10,3 Zoll (262 mm); Modell ca. 244 mm -> 1,0, vom Waffen-Designer 6.12. bestaetigt"
 }

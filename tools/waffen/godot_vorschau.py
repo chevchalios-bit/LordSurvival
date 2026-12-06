@@ -80,11 +80,15 @@ if 'hand' in nur:
     kams = [('ich_ruhe', ruhe + H, ruhe + H + np.array([0.0, -0.10, -1.0])), ('ich_anschlag', auge + H, auge + H + d * 20),
             # Pflichtpunkt Durchsicht (Ober-QS 19:33): Gegenlicht/Seiten, Untensicht (Abzugsbuegel, Magazinschacht, Auswurf)
             ('durchsicht_links', mitte_h + H + np.array([-r_, 0.02, 0.0]), mitte_h + H), ('durchsicht_rechts', mitte_h + H + np.array([r_, 0.02, 0.0]), mitte_h + H),
-            ('durchsicht_unten', mitte_h + H + np.array([0.12 * r_, -r_, 0.2 * r_]), mitte_h + H)]
+            ('durchsicht_unten', mitte_h + H + np.array([0.08 * r_, -0.62 * r_, 0.12 * r_]), mitte_h + H)]
     lauf('hand', ['--lage', 'hand'], kams)
     # Pflichtansichten der TA-Szene (Ober-QS 6.12. 19:50, docs/VORSCHAU.md): gegenlicht (Rueckseite, Sonne dahinter, leicht von unten) und seite.
     # SpielVorschau legt sie selbst an (ohne --nur-eigene), nah/mittel/fern dieses Laufs werden nicht abgelegt.
-    lauf('pflicht', ['--lage', 'hand'], [('gegenlicht', None, None), ('seite', None, None)], eigene=False)
+    # Bild-QS 19:10: bildfuellend -> Abstand aus der Waffenlaenge vorgeben (die Szenen-Huelle zaehlt verborgene Anbauteile mit)
+    # Massstabsbild (Pruefliste M): gleiche Kamera wie „seite“, dazu Stab 1 m/20 cm (Kurzwaffe 20 cm/2 cm); vor dem Pflichtlauf, sonst ueberschreibt er seite.png
+    if lauf('massstab', ['--lage', 'hand', '--massstab', '--nah', f'{max(L * 0.42, 0.15):.3f}'], [('seite', None, None)], eigene=False):
+        os.replace(ABLAGE + 'seite.png', ABLAGE + 'seite_massstab.png')
+    lauf('pflicht', ['--lage', 'hand', '--nah', f'{max(L * 0.42, 0.15):.3f}'], [('gegenlicht', None, None), ('seite', None, None)], eigene=False)
 
 oben = np.array([0.22, 1.0, 0.18]); oben /= np.linalg.norm(oben)
 seite = np.array([1.0, 0.0, 0.35]); seite /= np.linalg.norm(seite)

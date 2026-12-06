@@ -15,7 +15,7 @@ public sealed class ZombieVatSet
     public const string Dir = "res://assets/zombies";
     public sealed class Clip { public string Name; public int Row, Frames; public bool Loop; public float Speed; }
     public sealed class Lod { public Mesh Mesh; public ShaderMaterial Mat; public int Vertices, Rows, Tris; public Clip[] Clips; }
-    public sealed class Variant { public string Name; public Lod[] Lods = new Lod[2]; public Dictionary<string, int> ClipIndex = new(); public float WalkSpeed, ShuffleSpeed, RunSpeed; public float FallTime; public float Height = 1.75f, Norm = 1f; }
+    public sealed class Variant { public string Name; public Lod[] Lods = new Lod[2]; public Dictionary<string, int> ClipIndex = new(); public float WalkSpeed, ShuffleSpeed, RunSpeed; public float FallTime; public float Height = 1.75f, Norm = 1f; public readonly List<(int pose, float fall)> Poses = new(); }
     public readonly List<Variant> Variants = new();
     public float Fps;
     public const float MinHeight = 1.40f;   // gebeugte Ruhehaltung (aufrecht etwa 1,58 m)
@@ -61,7 +61,7 @@ public sealed class ZombieVatSet
                     m.SetShaderParameter("vat_vertices", lod.Vertices);
                     m.SetShaderParameter("vat_fps", set.Fps);
                     var arr = new Godot.Collections.Array();
-                    for (int k = 0; k < 12; k++) arr.Add(k < lod.Clips.Length ? new Vector4(lod.Clips[k].Row, lod.Clips[k].Frames, lod.Clips[k].Loop ? 1 : 0, 0) : Vector4.Zero);
+                    for (int k = 0; k < 20; k++) arr.Add(k < lod.Clips.Length ? new Vector4(lod.Clips[k].Row, lod.Clips[k].Frames, lod.Clips[k].Loop ? 1 : 0, 0) : Vector4.Zero);
                     m.SetShaderParameter("clips", arr);
                     m.SetShaderParameter("albedo_tex", alb);
                     m.SetShaderParameter("normal_tex", nor);
@@ -74,6 +74,10 @@ public sealed class ZombieVatSet
             float Sp(string n, float dflt) => v.ClipIndex.TryGetValue(n, out int k) && v.Lods[1].Clips[k].Speed > 0.2f ? v.Lods[1].Clips[k].Speed : dflt;
             v.WalkSpeed = Sp("gehen", 1.2f); v.ShuffleSpeed = Sp("schlurfen", 0.9f); v.RunSpeed = Sp("rennen", 3.5f);
             v.FallTime = v.ClipIndex.TryGetValue("umfallen", out int fi) ? v.Lods[1].Clips[fi].Frames / set.Fps : 1.3f;
+            // Liegeposen 1–4 (Rücken, Bauch, Seite, gekrümmt): je Leiche zufällig, sonst die alte Endpose
+            for (int p = 1; p <= 4; p++)
+                if (v.ClipIndex.TryGetValue($"umfallen_{p}", out int uf) && v.ClipIndex.ContainsKey($"liegen_{p}"))
+                    v.Poses.Add((p, v.Lods[1].Clips[uf].Frames / set.Fps));
             set.Variants.Add(v);
         }
         return set.Variants.Count > 0 ? set : null;

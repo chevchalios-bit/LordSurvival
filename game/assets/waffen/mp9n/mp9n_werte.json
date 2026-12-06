@@ -112,7 +112,7 @@
  "skaliert": 1.0,
  "echtlaenge_m": null,
  "laenge_mod_m": null,
- "hinweis_skala": "Nicht skaliert: wie MP9 (Modell 399 mm). Entscheidung beim Waffen-Designer.",
+ "hinweis_skala": "wie MP9, nicht skaliert",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,

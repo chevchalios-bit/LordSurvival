@@ -10,6 +10,7 @@ Gekaufte Profi-Modelle (spätere Endfassung, Lords Entscheidung) kommen mit Rech
 | dieselben VAT | angriff, kriechen, Zombie-Haltung, Zucken | eigenes Werk (Asset-Thread, Skripte in Projektdateien `lordsurvival/assets/zombies/werkzeug/`) | eigenes Werk | – | Testbetrieb |
 | Skelett und Gewichte (nur in der Quelle, nicht im Spiel) | game_engine-Rig | MPFB 2.0.18 (Programm GPL-3, wird nicht mitgeliefert; Ergebnis CC0) | CC0 1.0 | nein | – |
 | `game/assets/materials/blocks/*` (albedo, normal_gl, orm, material.json) | Oberflächen der Blockmaterialien Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton | Quixel Megascans über Fab (IDs in je `material.json`), Lords Fab-Konto | Fab Standard License: Nutzung im Spiel erlaubt, auch außerhalb von Unreal; Rohdateien nicht einzeln weitergeben | nein | 6.12.2026 |
+| `game/assets/materials/kiste/*` (albedo, normal_gl, orm, material.json, 1K) | Lagerkiste: Holz „Wooden Planks“ tiynbcjbw, Eisen „Rusty Metal Sheet“ tkdicbgew | Quixel Megascans über Fab, Lords Fab-Konto (aus `lordsurvival/assets/texturen/materialien_1k`) | Fab Standard License: Nutzung im Spiel erlaubt; Rohdateien nicht einzeln weitergeben | nein | 6.12.2026 |
 | `game/assets/ui/fonts/Barlow*.ttf`, `OFL.txt` | Schriften Barlow und Barlow Condensed der Oberfläche | Jeremy Tribby, Barlow (github.com/jpt/barlow, Google Fonts) | SIL Open Font License 1.1: Einbetten und Weitergabe im Spiel erlaubt, Lizenztext liegt bei, Schrift nicht einzeln verkaufen | Lizenztext mitliefern (liegt bei) | 6.12.2026 |
 | `game/assets/ui/icons/*.png` | Symbole der Oberfläche (Reiter, Kategorien, Knöpfe, Zeichen) | eigenes Werk: SVG-Pfade vom UI-Designer, gerendert mit Chromium (Generator in Projektdateien `lordsurvival/ui/`) | eigenes Werk | – | 6.12.2026 |
 | `game/assets/ui/menu/hintergrund.jpg` | Hintergrundbild Hauptmenü | eigenes Rendering „z2_dorf“ (Blender Cycles, eigene Szene, Projektdateien `lordsurvival/konzeptgrafiken/blender/`) | eigenes Werk | – | 6.12.2026 |
@@ -79,3 +80,17 @@ Umwandlung ins Spiel: `tools/zombies/import_zombies.gd` (15 Bilder/s, Texturen G
 ## Fremdmarken in Waffen-Anbauteilnamen (QS 6.12.2026)
 Die Knotennamen der Anbauteile (z. B. `Visier_DeltaPoint`, `Visier_Kobra`, `Visier_MicroT1`, `Visier_Vortex`, die MP9-Visiere und -Vordergriffe) übernehmen die Herstellernamen aus Lords Mods. Sie gelten als ROT wie die Modelle: privat in Ordnung, vor jeder Weitergabe durch neutrale Spielnamen ersetzen (Anzeige­namen legt der Waffen-Designer fest). Schriftzüge in Texturen: Colt (M1911-Schlitten), Smith & Wesson (Revolver Lauf/Rahmen), B&T (MP9-Gehäuse, Glock-Schalldämpfer), Glock, Malorian/Arasaka/MAGRAIL, Ölfilter-Aufschrift (M1911).
 Neu 6.12.2026 (Benelli M2, Pistolen): Knotennamen `Optik_Barska`, `Optik_CompM4s`, `Optik_Eotech`, `Optik_Holosun`, `Optik_Lco`, `Optik_Mro`, `Optik_Pk06`, `Optik_RMR`, `Optik_Romeo`, `Optik_Sro`, `Optik_Srs`, `Optik_T1`, `Optik_T2`, `Optik_UH1`, `Muendungsbremse_CMB`, `Schalldaempfer_Osprey`, `Griff_AFG`, `Griff_KAG` sowie Waffennamen Benelli, Glock (G17), FN, HK, Steyr, Star gelten ebenso als ROT.
+
+## Geplante Physik-Erweiterungen (Lord 6.12. 15:43, noch nicht im Repo)
+
+Prüfung: Doc „Physik-Erweiterungen für Godot“ (Projekt), freigegeben in Master v18 04e. QS prüft jede Zeile vor der Übernahme. Jede Zeile bekommt beim Einbau Version/Commit, Herkunft und Lizenztext.
+
+| Erweiterung | Quelle | Lizenz | Verwendung | Stand |
+|---|---|---|---|---|
+| Active Ragdoll | github.com/DanilKhmyrov (Godot Asset Library) | MIT | Vorlage, Kern nach C# übertragen (PHYS-01) | geplant |
+| Drop-In Ragdoll | Godot Asset Library | unklar | erst nach Lizenzprüfung | gesperrt bis Prüfung |
+| VoronoiShatter | Godot Asset Library | MIT | Bruchstücke vorberechnen (PHYS-02) | geplant |
+| ShatterKit | Kaufpaket 19,99 $ | kommerziell | optional, nur mit Lords Kaufzusage | nicht gekauft |
+| Shift Advanced Vehicle Physics | Godot Asset Library | MIT | Fahrzeuge M3 (PHYS-03) | später |
+| Bounded Buoyancy | Godot Asset Library | MIT | Auftrieb (Welt) | geplant, Welt-Thread |
+| Bone Cloth + SpringBoneSimulator3D | Asset Library / Godot eingebaut | MIT | Stoff/Kleidung (Technical Artist) | geplant |

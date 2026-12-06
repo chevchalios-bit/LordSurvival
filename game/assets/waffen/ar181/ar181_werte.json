@@ -111,7 +111,7 @@
  "skaliert": 1.0,
  "echtlaenge_m": null,
  "laenge_mod_m": null,
- "hinweis_skala": "Nicht skaliert: Modell 670 mm, Schaftlage unklar (AR-180 965 mm ausgezogen). Entscheidung beim Waffen-Designer.",
+ "hinweis_skala": "Kurzlauf, Vorbild AR-18S (Kurzversion, ca. 260 mm); Modell ca. 232 mm -> 1,0, vom Waffen-Designer 6.12. bestaetigt",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,
