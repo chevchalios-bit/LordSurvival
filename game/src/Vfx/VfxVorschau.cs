@@ -60,7 +60,7 @@ public partial class VfxVorschau : Node3D
 
         _steps = new Action[]
         {
-            () => { if (OS.GetEnvironment("NUR_PHYSIK") != "") _step = 9; },
+            () => { if (OS.GetEnvironment("NUR_PHYSIK") != "") _step = 9; if (OS.GetEnvironment("NUR_GORE") != "") _step = 13; },
             () => { Look(new Vector3(2.2f, 1.6f, 0.4f), new Vector3(-0.3f, 1.2f, -2f)); Hit(new Vector3(0, 1.35f, -1.6f), 0.8f); _wait = 9; Shot("01_treffer_blut_flug"); },
             () => { _wait = 30; Shot("01b_nachtropfen"); },
             () => { Hit(new Vector3(0.1f, 1.5f, -1.6f), 1f); Hit(new Vector3(-0.1f, 1.1f, -1.6f), 0.8f); _wait = 90; Shot("02_spritzer_wand_boden"); },
@@ -169,8 +169,12 @@ public partial class VfxVorschau : Node3D
     /// </summary>
     private bool GoreRow()
     {
-        const string f = "res://assets/vfx/_test/gore_koerper_bereiche.glb";
+        // QS A33: lieber die animierte Fassung (Skelett + Clips) in Lauf-/Angriffshaltung statt A-Pose
+        const string fa = "res://assets/vfx/_test/gore_vat_test.glb";
+        string f = ResourceLoader.Exists(fa) ? fa : "res://assets/vfx/_test/gore_koerper_bereiche.glb";
         if (!ResourceLoader.Exists(f)) return false;
+        string[] clips = { "gehen", "angriff", "schlurfen" };
+        float[] at = { 0.45f, 0.5f, 0.8f };
         var scene = GD.Load<PackedScene>(f);
         var shader = GD.Load<Shader>("res://assets/vfx/_test/gore_test.gdshader");
         int[] masks =
@@ -186,8 +190,28 @@ public partial class VfxVorschau : Node3D
             AddChild(n);
             n.Position = new Vector3(-1.1f + k * 1.1f, 0, -6.2f);
             ApplyGore(n, shader, VfxGore.Pack(masks[k], blood[k]));
+            HideLod1(n);
+            if (FindPlayer(n) is { } ap && ap.HasAnimation(clips[k]))
+            {
+                ap.Play(clips[k]);
+                ap.Seek(ap.GetAnimation(clips[k]).Length * at[k], true);
+                ap.Pause();
+            }
         }
         return true;
+    }
+
+    private static AnimationPlayer FindPlayer(Node n)
+    {
+        if (n is AnimationPlayer ap) return ap;
+        foreach (var c in n.GetChildren()) if (FindPlayer(c) is { } r) return r;
+        return null;
+    }
+
+    private static void HideLod1(Node n)
+    {
+        if (n is MeshInstance3D mi && (mi.Name.ToString().Contains("LOD1") || (mi.Mesh?.ResourceName ?? "").Contains("LOD1") || mi.Name.ToString().EndsWith("001"))) mi.Visible = false;
+        foreach (var c in n.GetChildren()) HideLod1(c);
     }
 
     private static void ApplyGore(Node n, Shader shader, float packed)
