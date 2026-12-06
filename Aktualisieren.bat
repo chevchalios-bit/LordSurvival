@@ -3,7 +3,14 @@ rem LordSurvival aktualisieren: neuesten Stand holen, Modelle importieren, Spiel
 cd /d "%~dp0"
 echo [1/3] Neuesten Stand von GitHub holen ...
 git pull
-if errorlevel 1 (
+if not "%ERRORLEVEL%"=="0" (
+  rem Meist blockieren von Godot erzeugte .import/.uid-Dateien unter game den Pull.
+  rem Sie werden nur im Ordner game gesichert und beiseitegelegt (git stash, nichts wird geloescht), dann neuer Versuch.
+  echo Lokale Godot-Dateien blockieren das Aktualisieren. Sichere sie im Stash "auto vor Aktualisierung" ...
+  git stash push --include-untracked -m "auto vor Aktualisierung %DATE% %TIME%" -- game
+  git pull
+)
+if not "%ERRORLEVEL%"=="0" (
   echo git pull ist fehlgeschlagen. Bitte die Meldung oben an Claude schicken.
   pause
   exit /b 1

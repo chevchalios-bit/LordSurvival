@@ -9,3 +9,5 @@ backups/
 builds/
 tools/godot/
 tests/results/bilder/
+# Rohquellen auf dem PC (Unreal-/Fab-Exporte), nie versionieren und nie beiseitelegen
+_quellen/
