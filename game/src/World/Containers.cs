@@ -158,41 +158,29 @@ public sealed class Containers
 
     // ------------------------------------------------------------------ Modell der Lagerkiste
 
-    private static StandardMaterial3D _band, _wood, _seam;
+    private static BaseMaterial3D _band, _wood, _seam;
 
     /// <summary>
-    /// Bretterholz der Lagerkiste: eigene Bretterstruktur (6 Bretter je Meter, dunkle Fugen, Maserung längs), Dreiplanar im
-    /// Objektraum, damit Bretter über Deckel und Seiten durchlaufen. Standard-PBR, nimmt Himmelslicht auf (QS P1 Schattenseite).
+    /// Holz und Eisen der Lagerkiste aus Megascans-Fotoscans (assets/materials/kiste/holz = Wooden Planks tiynbcjbw,
+    /// eisen = Rusty Metal Sheet tj4neinbw, je 1K, LIZENZEN.md): echte Brettmaserung, Rost und Abrieb an den Beschlägen. Dreiplanar im Objektraum, damit Bretter über alle Seiten laufen.
+    /// Fehlt ein Scan, gilt ein schlichtes Ersatzmaterial.
     /// </summary>
-    private static StandardMaterial3D WoodMat()
+    private static BaseMaterial3D ScanMat(string name, Color fallback, float scale, Color tint)
     {
-        if (_wood != null) return _wood;
-        const int W = 256, H = 256;
-        var img = Image.CreateEmpty(W, H, false, Image.Format.Rgb8);
-        var rng = new Core.Rng(0x4C4B);
-        var tone = new float[6];
-        for (int k = 0; k < 6; k++) tone[k] = 0.85f + rng.Range(0, 0.3f);
-        for (int x = 0; x < W; x++)
+        string dir = $"res://assets/materials/kiste/{name}/";
+        if (!ResourceLoader.Exists(dir + "albedo.jpg")) return new StandardMaterial3D { AlbedoColor = fallback, Roughness = 0.85f };
+        return new OrmMaterial3D
         {
-            int plank = x * 6 / W;
-            float inPlank = x * 6f / W - plank;
-            float seam = inPlank < 0.035f || inPlank > 0.965f ? 0.45f : 1f;
-            for (int y = 0; y < H; y++)
-            {
-                float grain = 0.92f + 0.08f * MathF.Sin(y * MathF.Tau * 5f / H + plank * 7f + 2.5f * MathF.Sin(x * 0.09f + plank));   // kachelt in y ohne Naht
-                float v = tone[plank] * grain * seam;
-                img.SetPixel(x, y, new Color(0.47f * v, 0.33f * v, 0.21f * v));
-            }
-        }
-        img.GenerateMipmaps();
-        _wood = new StandardMaterial3D
-        {
-            AlbedoTexture = ImageTexture.CreateFromImage(img), Roughness = 0.82f,
-            Uv1Triplanar = true, Uv1WorldTriplanar = false, Uv1TriplanarSharpness = 40f, Uv1Scale = new Vector3(1, 1, 1),
+            AlbedoTexture = GD.Load<Texture2D>(dir + "albedo.jpg"), AlbedoColor = tint,
+            NormalEnabled = true, NormalTexture = GD.Load<Texture2D>(dir + "normal_gl.jpg"), NormalScale = 1f,
+            OrmTexture = GD.Load<Texture2D>(dir + "orm.jpg"), AOLightAffect = 0.0f,
+            Uv1Triplanar = true, Uv1WorldTriplanar = false, Uv1TriplanarSharpness = 40f, Uv1Scale = new Vector3(scale, scale, scale),
             TextureFilter = BaseMaterial3D.TextureFilterEnum.LinearWithMipmapsAnisotropic,
         };
-        return _wood;
     }
+
+    private static BaseMaterial3D WoodMat() => _wood ??= ScanMat("holz", new Color(0.45f, 0.32f, 0.2f), 1f, Colors.White);
+    private static BaseMaterial3D IronMat() => _band ??= ScanMat("eisen", new Color(0.3f, 0.27f, 0.24f), 2f, new Color(0.34f, 0.32f, 0.31f));
 
     /// <summary>
     /// Holztruhe mit Eisenbeschlag (Bild-QS 17:51): Kasten und abgesetzter Deckel mit dunkler Fuge, zwei Bänder über Kasten
@@ -202,7 +190,7 @@ public sealed class Containers
     /// </summary>
     public static Interactable BuildStorage(InteractWorld iw, Node parent, Vector3 pos, float yaw, string name = "Lagerkiste")
     {
-        _band ??= new StandardMaterial3D { AlbedoColor = new Color(0.24f, 0.24f, 0.25f), Metallic = 0.35f, Roughness = 0.55f };
+        var iron = IronMat();
         _seam ??= new StandardMaterial3D { AlbedoColor = new Color(0.08f, 0.06f, 0.045f), Roughness = 1f };
         const float W = 1.0f, D = 0.6f, H = 0.62f, BodyH = 0.47f, LidH = 0.13f, Gap = 0.02f;
         var wood = WoodMat();
@@ -234,6 +222,20 @@ public sealed class Containers
                     Box(m, new Vector3(0.11f, h, t), new Vector3(sx * (w / 2 - 0.055f + t), y, sz * (d / 2 + t / 2)));
                     Box(m, new Vector3(t, h, 0.11f), new Vector3(sx * (w / 2 + t / 2), y, sz * (d / 2 - 0.055f + t)));
                 }
+        // Nietköpfe: je Band vorne und hinten oben/unten, je Eckwinkelblech einer
+        var rivet = new Vector3(0.018f, 0.018f, 0.018f);
+        foreach (float x in new[] { -0.32f, 0.32f })
+            foreach (float sz in new[] { -1f, 1f })
+                foreach (float y in new[] { 0.05f, BodyH - 0.06f, lidY })
+                    Box(m, rivet, new Vector3(x, y, sz * (D / 2 + (y > BodyH ? 0.01f : 0f) + t + 0.006f)));
+        foreach (float sx in new[] { -1f, 1f })
+            foreach (float sz in new[] { -1f, 1f })
+                foreach (float y in new[] { 0.06f, lidY + 0.005f })
+                {
+                    float w = y > BodyH ? W + 0.02f : W, d = y > BodyH ? D + 0.02f : D;
+                    Box(m, rivet, new Vector3(sx * (w / 2 - 0.05f), y, sz * (d / 2 + t + 0.006f)));
+                    Box(m, rivet, new Vector3(sx * (w / 2 + t + 0.006f), y, sz * (d / 2 - 0.05f)));
+                }
         // Scharniere hinten: Blatt am Deckel, Blatt am Kasten, Rolle in der Fuge
         foreach (float x in new[] { -0.17f, 0.17f })
         {
@@ -251,7 +253,7 @@ public sealed class Containers
             foreach (float z in new[] { -0.09f, 0.09f }) Box(m, new Vector3(0.03f, 0.022f, 0.022f), new Vector3(sx * (W / 2 + 0.018f), 0.34f, z));
             Box(m, new Vector3(0.022f, 0.022f, 0.2f), new Vector3(sx * (W / 2 + 0.03f), 0.34f, 0));
         }
-        foreach (var (st, mat) in new[] { (lid, (Material)wood), (seam, _seam), (m, _band) })
+        foreach (var (st, mat) in new[] { (lid, (Material)wood), (seam, _seam), (m, (Material)iron) })
         {
             st.GenerateTangents();
             p.AddChild(new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = mat, VisibilityRangeEnd = 110f });

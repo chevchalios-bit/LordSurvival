@@ -1,0 +1,24 @@
+{
+ "name": "metall_rusty_metal_sheet_tj4neinbw",
+ "quelle": "Quixel Megascans (Fab)",
+ "megascans_id": "tj4neinbw",
+ "titel": "Rusty Metal Sheet",
+ "lizenz": "Fab Standard License (Megascans), Nutzung in Spielen erlaubt, Weitergabe der Rohdateien nicht",
+ "flaeche_m": [
+  1.0,
+  1.0
+ ],
+ "uv_skala_je_meter": [
+  1.0,
+  1.0
+ ],
+ "hoehe_m": "0.012 m",
+ "aufloesung": [
+  2048,
+  2048
+ ],
+ "metall_karte": false,
+ "ao_karte": true,
+ "hoehe_aus": "Displacement.jpg",
+ "normal": "OpenGL (Y+), passt direkt zu Godot"
+}
