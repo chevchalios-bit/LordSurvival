@@ -112,6 +112,14 @@ public sealed partial class WorldGen
                 if (b.Kind == BuildingKind.Hut) k = Math.Clamp(len / 2, 1, len - 1);
                 b.DoorOffset = k - len / 2f;
                 if (b.Enterable) b.Openings.Add(new Opening(At(k), o, true));
+                if (b.Enterable && b.Kind != BuildingKind.Hut)
+                {
+                    // Fenster auch neben der Haustür (Wohnhaus alle 3 Zellen, Tankstelle als Schaufenster alle 2 Zellen), nie direkt neben der Tür
+                    int step = b.Kind == BuildingKind.GasStation ? 2 : 3, n = 0;
+                    for (int kk = 1; kk <= len - 1; kk++)
+                        if (Math.Abs(kk - k) >= 2 && (kk - k) % step == 0) { b.Openings.Add(new Opening(At(kk), o, false)); n++; }
+                    b.Windows[side] = n;
+                }
                 continue;
             }
             int windows = Math.Max(1, (int)(len / 4.2f));
