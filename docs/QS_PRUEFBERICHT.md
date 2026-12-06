@@ -208,3 +208,11 @@ Bestätigt: **V6** Gore-Stufe im Einstellungsfenster und an `VfxSettings` angebu
 | QS-A28 | P2 | 12a | Rucksackfenster: Meldungen der Spielanzeige scheinen durch das mittlere Feld durch (`ui_rucksack.png`, Bereich „Ergibt“) | Fensterhintergrund deckend oder Meldungen bei offenem Fenster ausblenden |
 | QS-A29 | P2 | 12a, 08 | Über 40 Rezepte zeigen dasselbe Würfelsymbol (Bauteile an Werkbank/Schmiede/Mischer) und sind im Raster nicht zu unterscheiden | Eigene Symbole je Form/Material oder Material-Kennfarbe |
 | QS-A30 | P2 | 06 (Traglast) | Neues Spiel startet bereits überladen (33,8 / 32 kg) | Startausrüstung oder Traglast anpassen |
+
+## Nachtrag v18 (main 4e847d1, 6.12. 13:25 UTC)
+
+| Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-B16 | P1 | 04d Z. 397–399 Zerstörungsstufen | Vier sichtbare Schadensstufen je Block/Bauteil (ab 75/50/25/10 %), materialgerechte Risse/Ausbrüche, Brocken und Staub beim Stufenwechsel, Reparatur setzt zurück: nicht im Board, im Code nicht vorhanden | Board-Eintrag (Programmierer + Technical Artist + VFX), Zustandsanteil je Block an Shader/Netz geben |
+| QS-B17 | P2 | 10e Z. 727–729 | „Optimierungen ohne Qualitätsverlust“ verlangt Beleg je Optimierung mit Vergleichsbildern und Messstrecke 10d | Als Abnahmeregel ins Board/STUDIO (Performance-Abnahme) |
+| — | Info | 10e Z. 739–741 | Raytracing/Pathtracing nur später als Zusatz, 143 FPS ohne RT Pflicht | Nichts zu tun; QS achtet darauf, dass kein RT-Zwang entsteht |
