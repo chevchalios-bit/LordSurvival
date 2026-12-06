@@ -17,7 +17,7 @@ GRENZE = 0.0004
 DIRS = [Vector(d).normalized() for d in ((1, 0.013, 0.021), (-0.017, 1, 0.011), (0.012, -0.019, 1), (-1, 0.31, -0.27), (0.29, -1, 0.33), (-0.23, 0.37, -1), (0.57, 0.61, -0.55))]
 TW = tgt.matrix_world; BW = body.matrix_world
 names = {g.index: g.name for g in body.vertex_groups}
-KETTEN = [(f, s) for s in ('r', 'l') for f in ('thumb', 'middle', 'ring', 'pinky', 'index') if not (f == 'index' and s == 'r')]
+KETTEN = [(f, s) for s in ('r', 'l') for f in ('thumb', 'middle', 'ring', 'pinky', 'index')]   # index_r nur feine Schritte (bleibt am Abzug)
 PROBEN = {}
 for v in body.data.vertices:
     gs = [(names[g.group], g.weight) for g in v.groups if g.weight > 0.01]
@@ -31,6 +31,11 @@ for v in body.data.vertices:
     tot = sum(w for _, w in gs)
     if any(n.endswith('_l') and n.split('_')[0] in ('hand', 'thumb', 'index', 'middle', 'ring', 'pinky') and w > 0.3 for n, w in gs):
         HANDPROBEN.setdefault(('hand', 'l'), []).append((BW @ v.co, [(n, w / tot) for n, w in gs]))
+for v in body.data.vertices:   # rechte Handfläche + Daumenballen (Hand als Ganzes per IK schieben)
+    gs = [(names[g.group], g.weight) for g in v.groups if g.weight > 0.01]
+    tot = sum(w for _, w in gs)
+    if any(n in ('hand_r', 'thumb_01_r') and w > 0.3 for n, w in gs):
+        HANDPROBEN.setdefault(('hand', 'r'), []).append((BW @ v.co, [(n, w / tot) for n, w in gs]))
 PROBEN.update(HANDPROBEN)
 UNTER = {}
 for b in tgt.data.bones:
@@ -146,9 +151,9 @@ def ellbogen_drehen(M):
     return best[2], ({'upperarm_l', 'lowerarm_l', 'hand_l'} if best[1] else set())
 
 
-def ik_verschieben(M, d):
-    """Linke Hand samt Fingern um d verschieben, Ausrichtung bleibt; Ober-/Unterarm per Zwei-Knochen-IK mit gleicher Ellbogenebene."""
-    S = M['upperarm_l'].translation.copy(); E = M['lowerarm_l'].translation.copy(); W0 = M['hand_l'].translation.copy()
+def ik_verschieben(M, d, sd='l'):
+    """Hand samt Fingern um d verschieben, Ausrichtung bleibt; Ober-/Unterarm per Zwei-Knochen-IK mit gleicher Ellbogenebene."""
+    S = M['upperarm_'+sd].translation.copy(); E = M['lowerarm_'+sd].translation.copy(); W0 = M['hand_'+sd].translation.copy()
     L1 = (E - S).length; L2 = (W0 - E).length
     W1 = W0 + d; D = W1 - S; dist = D.length
     if dist >= (L1 + L2) * 0.999 or dist < abs(L1 - L2) + 1e-3: return None
@@ -159,12 +164,12 @@ def ik_verschieben(M, d):
     E1 = S + Dn * a + pv * h
     M2 = dict(M)
     R1 = (E - S).normalized().rotation_difference((E1 - S).normalized()).to_matrix().to_4x4()
-    M2['upperarm_l'] = Matrix.Translation(S) @ R1 @ Matrix.Translation(-S) @ M['upperarm_l']
-    lo = Matrix.Translation(S) @ R1 @ Matrix.Translation(-S) @ M['lowerarm_l']
+    M2['upperarm_'+sd] = Matrix.Translation(S) @ R1 @ Matrix.Translation(-S) @ M['upperarm_'+sd]
+    lo = Matrix.Translation(S) @ R1 @ Matrix.Translation(-S) @ M['lowerarm_'+sd]
     R2 = (lo.to_3x3().col[1]).normalized().rotation_difference((W1 - E1).normalized()).to_matrix().to_4x4()
-    M2['lowerarm_l'] = Matrix.Translation(E1) @ R2 @ Matrix.Translation(-E1) @ lo
+    M2['lowerarm_'+sd] = Matrix.Translation(E1) @ R2 @ Matrix.Translation(-E1) @ lo
     T = Matrix.Translation(d)
-    for g in UNTER['hand_l']: M2[g] = T @ M[g]
+    for g in UNTER['hand_'+sd]: M2[g] = T @ M[g]
     return M2
 
 
@@ -193,30 +198,34 @@ for clip, k in KEY.items():
         M = {pb.name: TW @ pb.matrix for pb in tgt.pose.bones}
         geaendert = set()
         # 00) linkes Handgelenk: Ellbogen schwenken
-        M, ge = ellbogen_drehen(M); geaendert |= ge
+        if os.environ.get('ELLBOGEN'):   # seit handgelenk_l.py aus (Schwenk verschlechterte die Seitneigung)
+            M, ge = ellbogen_drehen(M); geaendert |= ge
         # 0) Stützhand an der Waffe: Finger umgreifen lassen
         if (M['hand_l'].translation - M['hand_r'].translation).length < 0.12:
             geaendert |= umgreifen(M, bvh, rechte_hand_bvh(M))
-        # 1) linke Hand als Ganzes per IK verschieben (Ausrichtung bleibt), Schritte 1–8 mm
-        d0 = tiefe(bvh, M, ('hand', 'l')); schritte = 0
+        # 1) Hände als Ganzes per IK verschieben (Ausrichtung bleibt), Schritte 0,5–8 mm; rechts zuerst (Stützhand liegt an ihr)
         RICHT = [Vector(v) for v in ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))]
-        while d0 > GRENZE and schritte < 40:
-            best = None
-            for r in RICHT:
-                for mm in (1, 2, 4, 8):
-                    M2 = ik_verschieben(M, r * (mm / 1000))
-                    if M2 is None: continue
-                    d = tiefe(bvh, M2, ('hand', 'l')) + mm * 0.00001
-                    if best is None or d < best[0]: best = (d, M2)
-            if best is None or best[0] >= d0 - 1e-5: break
-            M = best[1]; d0 = tiefe(bvh, M, ('hand', 'l')); schritte += 1
-            geaendert.update({'upperarm_l', 'lowerarm_l'} | set(UNTER['hand_l']))
-        if schritte: n_korr += 1
+        for sd in ('r', 'l'):
+            d0 = tiefe(bvh, M, ('hand', sd)); schritte = 0
+            while d0 > GRENZE and schritte < 40:
+                best = None
+                for r in RICHT:
+                    for mm in (0.5, 1, 2, 4, 8):
+                        M2 = ik_verschieben(M, r * (mm / 1000), sd)
+                        if M2 is None: continue
+                        d = tiefe(bvh, M2, ('hand', sd)) + mm * 0.00001
+                        if best is None or d < best[0]: best = (d, M2)
+                if best is None or best[0] >= d0 - 1e-5: break
+                M = best[1]; d0 = tiefe(bvh, M, ('hand', sd)); schritte += 1
+                geaendert.update({'upperarm_' + sd, 'lowerarm_' + sd} | set(UNTER['hand_' + sd]))
+            if schritte: n_korr += 1
+            if sd == 'r': rest_max = max(rest_max, d0)
         for kette in KETTEN:
             fn, sd = kette
             d0 = tiefe(bvh, M, kette)
             if d0 <= GRENZE: continue
             glieder = [f'{fn}_0{i}_{sd}' for i in (1, 2, 3)]
+            fein = (fn == 'index' and sd == 'r')   # Abzugfinger: nur kleinste Änderung
             if fn == 'thumb':
                 # Daumen: Raster über Grundgelenk (beugen x abspreizen), danach wie die übrigen Finger
                 g0 = glieder[0]; R0 = M[g0].to_3x3(); h0 = M[g0].translation.copy(); bestg = (d0, M)
@@ -232,7 +241,7 @@ for clip, k in KEY.items():
                     M = bestg[1]; d0 = tiefe(bvh, M, kette); geaendert.update(glieder)
             # Neuansatz: ganze Kette gleichmäßig beugen/strecken (-30..+30°), besten Startpunkt wählen
             bestk = (d0, M)
-            for k_ in range(-30, 31, 3):
+            for k_ in (() if fein else range(-30, 31, 3)):
                 if k_ == 0: continue
                 M2 = dict(M)
                 for j_, (g_, gr_) in enumerate(zip(glieder, (1.0, 1.2, 0.9))):
@@ -250,7 +259,7 @@ for clip, k in KEY.items():
                 for j, g in enumerate(glieder):
                     achsen = [M[g].to_3x3().col[0]] + ([M[g].to_3x3().col[2]] if (j == 0 or fn == 'thumb') else []) + ([M[g].to_3x3().col[1]] if fn == 'thumb' else [])
                     for ax in achsen:
-                      for grad in (2, 5, 10):
+                      for grad in ((0.5, 1, 2) if fein else (2, 5, 10)):
                         for sg in (1, -1):
                             R = Matrix.Rotation(sg * math.radians(grad), 4, ax.normalized())
                             h = M[g].translation.copy()

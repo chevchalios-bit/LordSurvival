@@ -182,19 +182,20 @@ def k_daumen(MM):
 
 
 PALM_S = 1 if palm_n0(M).dot(mitte - M['hand_l'].translation) > 0 else -1   # Vorlage: Stützhandfläche zeigt zur Waffe
-M0 = M; best_t = None
-for a_ in (0.3, 0.6, 1.0):
-    for b_ in (0.3, 0.7, 1.1):
-        for c_ in (0.0, 0.4, 0.8):
-            MM = richte(M0, TR, [FW * a_ + LI * b_ + UP * c_, FW + LI * 0.15, FW - LI * 0.05])
-            c = k_daumen(MM)
-            if best_t is None or c < best_t[0]: best_t = (c, MM)
-M = best_t[1]
+if _os.environ.get('RDAUMEN', '1') != '0':   # 0: rechter Daumen bleibt wie vorher gesetzt (hand_r_frei.py)
+    M0 = M; best_t = None
+    for a_ in (0.3, 0.6, 1.0):
+        for b_ in (0.3, 0.7, 1.1):
+            for c_ in (0.0, 0.4, 0.8):
+                MM = richte(M0, TR, [FW * a_ + LI * b_ + UP * c_, FW + LI * 0.15, FW - LI * 0.05])
+                c = k_daumen(MM)
+                if best_t is None or c < best_t[0]: best_t = (c, MM)
+    M = best_t[1]
 
 
-M, c = abstieg(M, TR, k_daumen, lambda MM, j: [MM[TR[j]].to_3x3().col[0]] + ([MM[TR[j]].to_3x3().col[2]] if j == 0 else []))
-print('Daumen rechts: Tiefe mm', round(tiefe(bvh, M, PR[('thumb', 'r')]) * 1000, 2), 'Spitze-Abstand mm', round(abstand(bvh, M, SPITZE[('thumb', 'r')]) * 1000, 1),
-      'Ziel-Abstand mm', round((spitze(M, 'thumb_03_r') - T_R).length * 1000, 1))
+    M, c = abstieg(M, TR, k_daumen, lambda MM, j: [MM[TR[j]].to_3x3().col[0]] + ([MM[TR[j]].to_3x3().col[2]] if j == 0 else []))
+    print('Daumen rechts: Tiefe mm', round(tiefe(bvh, M, PR[('thumb', 'r')]) * 1000, 2), 'Spitze-Abstand mm', round(abstand(bvh, M, SPITZE[('thumb', 'r')]) * 1000, 1),
+          'Ziel-Abstand mm', round((spitze(M, 'thumb_03_r') - T_R).length * 1000, 1))
 
 # -- linke Hand: Rahmen aus Knöcheln
 bl = tgt.data.bones
