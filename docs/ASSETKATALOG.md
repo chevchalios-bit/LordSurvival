@@ -43,6 +43,10 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 | SPIEL | Spiel-Thread (main) | Blöcke, Deko, Stationen, Klänge, Zombies einbauen |
 | UI | UI-Designer | Oberfläche, Symbole, UI-Klänge |
 | QS | Qualitätssicherung | prüft Vorschaubilder und Lizenzen |
+| KISTE | Kisten und Behälter | Lagerkiste, Behälter |
+| SITZ | Sitzmöbel und Kamine | Möbel benutzbar, Kamine |
+| POI | Häuser und POIs aus Baublöcken | Gebäude, Zustände, Deko-Bestückung |
+| BLOCK | Baublöcke in allen Formen | Blockformen |
 
 **Meldeweg bei Neuzugang:** UE legt ab → Verteiler trägt ein (Status `roh`) und benachrichtigt AS (Umwandlung) und die Fachrollen (Hinweis, nicht bauen) → AS meldet `umgewandelt` → Verteiler benachrichtigt Fachrolle (Einbau) und QS (Prüfung). Wer etwas anfängt, sagt dem Verteiler Bescheid, damit es niemand doppelt macht.
 
@@ -103,6 +107,13 @@ Alles liegt roh unter `I:\LordSurvival\_quellen\texturen\fab_gratis\<Ordner>\` (
 **Ausgeschlossen (nicht verwenden, Lord-Regeln):** rotes Wrack, Crushed Classic, Traktor-Scan, Bus House, Bus Depot, `Rusty_stove_photogrammetry`, Old Abandoned Rusty Cars.
 Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemberment, Megascans „Unfinished Building“, Dark Ambient „Into Insanity“.
 
+## 3b. Gesucht (Bedarf der Rollen)
+
+| Seit | Gesucht | Für | Kandidaten |
+|---|---|---|---|
+| 6.12. 19:04 | Holztruhe mit Eisenbeschlag, ca. 1,0 × 0,62 × 0,6 m, Deckelfuge, Scharniere, Eckwinkel, Seitengriffe (ersetzt Code-Platzhalter Lagerkiste) | KISTE (QS-Wunsch) | U-Bahn `wood_box` (8 Varianten, prüfen); sonst offen |
+| 6.12. 17:30 | Boxer-/Nahkampf-Idle | WD | MCO `MOB1_Stand_Relaxed_Fgt_v1/v4`, Sketchfab-Nahkampf (AR) |
+
 ## 4. Doppelarbeit: Absprachen und Auffälligkeiten
 
 - **Gleiche Dateien doppelt auf dem PC:** `_quellen\animationen\fab_gratis\` und `_quellen\texturen\animationen_fab\` enthalten dieselben zwei Pakete (xidePunk Rifle, BarcodeGames M4). Maßgeblich ist `_quellen\animationen\fab_gratis\`; beide sind schon umgewandelt, nicht nochmal anfassen.
@@ -145,3 +156,4 @@ Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemb
 | 6.12. 19:00 | AS: Gruppe 2 Stationen/Küche (14 Modelle, mit QS_CHECK); glb-JPEG-Fehler behoben (TF, Felsen, Händler v1, W3); AAB-VAT neu mit Kappen | QS, SPIEL, TA, WELT, VFX |
 | 6.12. 19:01 | QS: Gruppe 2 teils ok (Rückseiten fehlen), 6 Modelle gesperrt; JPEG-Fix-Modelle neu vorlegen | AS, SPIEL, TA |
 | 6.12. 19:01 | AS: Schmiede, Dieselgenerator, InfinityAssets, Vending Fridge aussortiert (Gründe im Abschnitt 3); Restaurantküche mit Gruppe 3 | – |
+| 6.12. 19:04 | KISTE sucht Holztruhe mit Eisenbeschlag (Abschnitt 3b) | AS |
