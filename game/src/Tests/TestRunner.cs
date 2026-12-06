@@ -79,6 +79,7 @@ public static class TestRunner
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
         Run(BunkerSealed);
+        Run(BridgeZombies);
         Run(QuestsTest);
         Run(HouseZombies);
         Run(WaterTest);
@@ -96,6 +97,9 @@ public static class TestRunner
 
     private static void Run(Action a)
     {
+        // Einzelne Tests: Umgebungsvariable LS_TEST=Name1,Name2 (nur zur Fehlersuche)
+        var only = System.Environment.GetEnvironmentVariable("LS_TEST");
+        if (!string.IsNullOrEmpty(only) && !only.Split(',').Contains(a.Method.Name)) return;
         try { a(); }
         catch (Exception e) { Check(a.Method.Name, false, "Ausnahme: " + e.Message.Replace("|", "/")); }
     }
@@ -300,9 +304,9 @@ public static class TestRunner
     private static void FrameStatsMath()
     {
         var frames = new List<double>();
-        for (int k = 0; k < 1000; k++) frames.Add(k == 500 ? 20.0 : 7.0);
+        for (int k = 0; k < 1000; k++) frames.Add(k == 500 ? 20.0 : 6.0);
         var s = FrameStats.Compute(frames);
-        Check("Bildzeit-Auswertung (p99, Max, Ausreißer)", Math.Abs(s.P99Ms - 7.0) < 0.01 && Math.Abs(s.MaxMs - 20) < 0.01 && s.OverBudget == 1 && !s.Reached,
+        Check("Bildzeit-Auswertung (p99, Max, Ausreißer)", Math.Abs(s.P99Ms - 6.0) < 0.01 && Math.Abs(s.MaxMs - 20) < 0.01 && s.OverBudget == 1 && !s.Reached,
             string.Format(De, "p99 {0:0.00} ms, Max {1:0.0} ms, {2} Bild über Budget, Ergebnis \"{3}\"", s.P99Ms, s.MaxMs, s.OverBudget, s.Verdict));
     }
 
@@ -338,8 +342,8 @@ public static class TestRunner
         }
         times.Sort();
         double avg = times.Average(), p99 = times[(int)(times.Count * 0.99)], max = times[^1];
-        // Budget-Anteil: höchstens ein Viertel des 8,33-ms-Bildes für die Simulation
-        Check("Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick", p99 < 2.1,
+        // Budget-Anteil: höchstens ein Viertel des Bildbudgets (v18 10d: 6,99 ms) für die Simulation
+        Check("Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick", p99 < FrameStats.BudgetMs / 4,
             string.Format(De, "Ø {0:0.000} ms, p99 {1:0.000} ms, Max {2:0.000} ms; nah {3}, mittel {4}, fern {5}, jagend {6}", avg, p99, max, sim.CountNear, sim.CountMid, sim.CountFar, sim.CountChasing));
     }
 
@@ -1930,6 +1934,51 @@ public static class TestRunner
         }
         Check("Bunker geschlossen: Wände, Decken und Böden ohne Löcher (außer Türen und Schacht), 3 Seeds", problems.Count == 0,
             problems.Count == 0 ? $"{checkedPts} Prüfpunkte" : $"{problems.Count} Anlagen: " + string.Join("; ", problems.Take(5)));
+    }
+
+    private static void BridgeZombies()
+    {
+        // Lord 6.12. (PC-Bild): Zombies stauen sich unter der Brücke. Unten → über die Auffahrt auf die Platte, oben → hinunter.
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var bridges = w.Bridges.Where(b => b.DeckY - b.UnderY > 3f && b.Unders.Count > 0).Take(4).ToList();
+        if (bridges.Count == 0) { Check("Zombies über Brücken", false, "keine Brücke gefunden"); return; }
+        int upOk = 0, downOk = 0; var notes = new List<string>();
+        foreach (var br in bridges)
+        {
+            var under = br.Unders[0];
+            var below = under.p + under.dir * 18f;
+            if (w.DeckAt(below.X, below.Y, 2f) != null) below = under.p - under.dir * 18f;
+            for (int dirCase = 0; dirCase < 2; dirCase++)
+            {
+                var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8));
+                var rnd = new Random(7);
+                bool up = dirCase == 0;
+                int z;
+                ZombieSim.PlayerSense sense;
+                if (up)
+                {
+                    z = sim.Spawn(below.X, below.Y, rnd);
+                    sense = new ZombieSim.PlayerSense { Pos = new Vector3(br.Center.X, br.DeckY, br.Center.Y), NoiseRadius = 120, SightRadius = 120, Valid = true, House = -1, Bunker = -1 };
+                }
+                else
+                {
+                    z = sim.Spawn(br.Center.X, br.Center.Y, rnd);
+                    sim.Y[z] = br.DeckY; sim.OnDeck[z] = 1;
+                    sense = new ZombieSim.PlayerSense { Pos = new Vector3(below.X, w.Height(below.X, below.Y), below.Y), NoiseRadius = 120, SightRadius = 120, Valid = true, House = -1, Bunker = -1 };
+                }
+                bool hit = false; float t = 0;
+                for (int k = 0; k < 120 * 90 && !hit; k++, t += 1f / 120f)
+                {
+                    sim.Update(1f / 120f, sense, rnd);
+                    if (sim.Attacks.Count > 0) hit = true;
+                }
+                bool levelOk = up ? sim.OnDeck[z] == 1 && MathF.Abs(sim.Y[z] - br.DeckY) < 0.2f : sim.OnDeck[z] == 0;
+                if (hit && levelOk) { if (up) upOk++; else downOk++; }
+                else notes.Add($"{(up ? "hinauf" : "hinunter")} Brücke bei {br.Center.X:0}/{br.Center.Y:0}: Angriff {hit}, Ebene {(sim.OnDeck[z] == 1 ? "oben" : "unten")}, Abstand {new Vector2(sim.X[z] - sense.Pos.X, sim.Z[z] - sense.Pos.Z).Length():0.0} m");
+            }
+        }
+        Check($"Zombies über Brücken: von unten über die Auffahrt hinauf und von der Platte hinunter ({bridges.Count} Brücken)", upOk == bridges.Count && downOk == bridges.Count,
+            notes.Count == 0 ? $"hinauf {upOk}/{bridges.Count}, hinunter {downOk}/{bridges.Count}" : string.Join("; ", notes.Take(4)));
     }
 
     private static void BunkerZombies()
