@@ -374,6 +374,7 @@ public partial class ShapeMenu : UiWindow
                             int mid = r.Length / 2, sp = Enumerable.Range(0, r.Length).Where(k => r[k] == ' ').OrderBy(k => Math.Abs(k - mid)).First();
                             return new[] { r[..sp], r[(sp + 1)..] };
                         }).Take(3).ToArray();
+                    DrawRect(new Rect2(2, Size.Y - 4 - rows.Length * 11 - 4, Size.X - 4, rows.Length * 11 + 6), new Color(0, 0, 0, 0.45f));   // dunkles Band für Lesbarkeit (Bild-QS 6.12.)
                     for (int r = 0; r < rows.Length; r++)
                     {
                         int fs = 12;
@@ -384,11 +385,12 @@ public partial class ShapeMenu : UiWindow
                     }
                 }
                 var lines = parts[0].Split('\n');
+                DrawRect(new Rect2(2, 2, Size.X - 4, lines.Length * 14 + 4), new Color(0, 0, 0, 0.45f));
                 for (int i = 0; i < lines.Length; i++)
                 {
                     var at = new Vector2(5, 15 + i * 14);
                     var col = i == 0 && lines.Length > 1 ? UiStyle.Gold : UiStyle.Bright;
-                    DrawStringOutline(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 14 : 13, 3, new Color(0, 0, 0, 0.85f));
+                    DrawStringOutline(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 14 : 13, 4, new Color(0, 0, 0, 0.85f));
                     DrawString(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 14 : 13, col);
                 }
             }
