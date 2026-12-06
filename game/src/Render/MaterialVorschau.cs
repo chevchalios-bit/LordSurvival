@@ -43,25 +43,29 @@ public partial class MaterialVorschau : Node3D
         AddMesh(BMat.Beton, b => { for (int x = -8; x < 8; x++) for (int z = -4; z < 56; z++) b.Box(new Vector3(x + 0.5f, -0.5f, z + 0.5f), Vector3.One, Colors.White); });
 
         var mats = Enum.GetValues<BMat>();
-        _shots = new (string, Vector3, Vector3)[mats.Length + 1];
+        _shots = new (string, Vector3, Vector3)[mats.Length * 2 + 1];
         for (int i = 0; i < mats.Length; i++)
         {
             float z = 4 + i * 9f;
             AddMesh(mats[i], b =>
             {
-                for (int x = -4; x < 4; x++) for (int y = 0; y < 3; y++) b.Box(new Vector3(x + 0.5f, y + 0.5f, z + 0.5f), Vector3.One, Colors.White);
+                // Zerstörungsstufen von links nach rechts: 0 0 1 1 2 2 3 4 (COLOR.a = 1 - Stufe / 4)
+                for (int x = -4; x < 4; x++) for (int y = 0; y < 3; y++) b.Box(new Vector3(x + 0.5f, y + 0.5f, z + 0.5f), Vector3.One, new Color(1, 1, 1, 1f - Stufe(x) / 4f));
                 // Treppe (3 Stufen) und Schräge rechts neben der Wand
                 for (int s = 0; s < 3; s++) for (int t = 0; t <= s; t++) b.Box(new Vector3(5.5f, t + 0.5f, z - 1.5f + s), Vector3.One, Colors.White);
                 // Bodenplatten 4 × 3 vor der Wand (Deckflächen), 20 cm stark
                 for (int x = -4; x < 0; x++) for (int q = 1; q <= 3; q++) b.Box(new Vector3(x + 0.5f, 0.1f, z - q + 0.5f), new Vector3(1f, 0.2f, 1f), Colors.White);
                 b.Quad(new Vector3(-6f, 0, z - 2f), new Vector3(-6f, 0, z + 1f), new Vector3(-5f, 2f, z + 1f), new Vector3(-5f, 2f, z - 2f), Colors.White, true);
             });
+            _shots[mats.Length + i] = ("schaden_" + mats[i].ToString().ToLowerInvariant(), new Vector3(0f, 1.6f, z - 6.6f), new Vector3(0f, 1.5f, z));
             _shots[i] = ("wand_" + mats[i].ToString().ToLowerInvariant(), new Vector3(-5.6f, 3.6f, z - 4.6f), new Vector3(-1.2f, 0.9f, z + 0.3f));
         }
         _shots[^1] = ("uebersicht", new Vector3(10f, 6f, -6f), new Vector3(0f, 1f, 14f));
         _cam = new Camera3D { Fov = 70f, Current = true };
         AddChild(_cam);
     }
+
+    private static float Stufe(int x) => x < 3 ? (x + 4) / 2 : 4;
 
     private void AddMesh(BMat m, Action<MeshBuilder> build)
     {

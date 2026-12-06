@@ -33,6 +33,13 @@ public static class Art
         Concrete = Bld(4, new Color(0.50f, 0.49f, 0.46f), fine, fineN, 0.95f, 1f / 4f, 0.15f);
         Facade = Bld(5, new Color(1, 1, 1), fine, Noise(0.06f, 3, true, 7), 0.9f, 1f / 6f, 0.1f);
         Facade.SetShaderParameter("facade", FacadeTexture());
+        // freigelegtes Innenmaterial bei Zerstörung (shaders/schaden.gdshaderinc)
+        Plaster.SetShaderParameter("schaden_innen", new Color(0.47f, 0.24f, 0.16f));
+        Brick.SetShaderParameter("schaden_innen", new Color(0.36f, 0.17f, 0.11f));
+        Wood.SetShaderParameter("schaden_innen", new Color(0.56f, 0.43f, 0.29f));
+        Roof.SetShaderParameter("schaden_innen", new Color(0.30f, 0.22f, 0.15f));
+        Concrete.SetShaderParameter("schaden_innen", new Color(0.47f, 0.45f, 0.41f));
+        Facade.SetShaderParameter("schaden_innen", new Color(0.45f, 0.43f, 0.40f));
         Glass = new StandardMaterial3D { AlbedoColor = new Color(0.05f, 0.06f, 0.07f), Roughness = 0.08f, Metallic = 0.3f };
         Crate = Tri(new Color(0.36f, 0.28f, 0.18f), fine, fineN, 0.85f, 1f);
         Bark = new StandardMaterial3D { AlbedoColor = new Color(0.20f, 0.15f, 0.11f), Roughness = 0.95f, VertexColorUseAsAlbedo = true };
@@ -69,7 +76,7 @@ public static class Art
 
     /// <summary>Scan je Blockmaterial: Ordner, Scanfläche in m (aus material.json), Muster (0 gewachsen, 1 gebaut), Farbe.</summary>
     public sealed record ScanDef(string Dir, float SizeM, int Pattern, bool MirrorU = true, bool MirrorV = false, int Shift = 0, float StepV = 0f,
-        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f);
+        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null);
 
     /// <summary>
     /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton.
@@ -77,13 +84,13 @@ public static class Art
     /// </summary>
     public static readonly ScanDef[] BlockDefs =
     {
-        new("holz", 1.0f, 1, MirrorV: true, StepV: 0.25f, Dirt: 0.25f),
-        new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.15f, 1.15f, 1.15f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f),
-        new("beton", 0.42f, 0, Cell: 1.6f),
-        new("ziegel", 2.0f, 1, Tone: 0.05f, Top: "putz", TopSizeM: 2f),
-        new("putz", 2.0f, 0, Cell: 0.8f),
-        new("stahl", 1.0f, 1, MirrorU: false, Shift: 2, Dirt: 0.2f, Tone: 0.04f, Tint: new Color(2.4f, 2.4f, 2.4f), Metal: 0.5f),
-        new("stahlbeton", 1.0f, 1, MirrorV: true, Dirt: 0.4f, Tone: 0.04f),
+        new("holz", 1.0f, 1, MirrorV: true, StepV: 0.25f, Dirt: 0.25f, Inner: new Color(0.56f, 0.43f, 0.29f)),
+        new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.15f, 1.15f, 1.15f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f, Inner: new Color(0.33f, 0.17f, 0.08f)),
+        new("beton", 0.42f, 0, Cell: 1.6f, Inner: new Color(0.47f, 0.45f, 0.41f)),
+        new("ziegel", 2.0f, 1, Tone: 0.05f, Top: "putz", TopSizeM: 2f, Inner: new Color(0.36f, 0.17f, 0.11f)),
+        new("putz", 2.0f, 0, Cell: 0.8f, Inner: new Color(0.47f, 0.24f, 0.16f)),
+        new("stahl", 1.0f, 1, MirrorU: false, Shift: 2, Dirt: 0.2f, Tone: 0.04f, Tint: new Color(2.4f, 2.4f, 2.4f), Metal: 0.5f, Inner: new Color(0.30f, 0.16f, 0.08f)),
+        new("stahlbeton", 1.0f, 1, MirrorV: true, Dirt: 0.4f, Tone: 0.04f, Inner: new Color(0.40f, 0.38f, 0.35f)),
     };
     private static readonly Material[] _blockMats = new Material[Enum.GetValues<BMat>().Length];
 
@@ -108,6 +115,7 @@ public static class Art
         m.SetShaderParameter("raster_schritt_v", d.StepV);
         m.SetShaderParameter("flecken", d.Stains);
         m.SetShaderParameter("scan_flecken_weg", d.RemoveScanStains);
+        if (d.Inner is Color inn) m.SetShaderParameter("schaden_innen", inn);
         if (d.Top != null)
         {
             string t = "res://assets/materials/blocks/" + d.Top + "/";

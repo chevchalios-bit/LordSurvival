@@ -37,6 +37,8 @@ uniform float normal_staerke = 1.0;
 uniform float metall = 0.0;                // Scans ohne Metallkarte: Metallanteil von Hand (Stahl, Blech)
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
 
+#include "res://shaders/schaden.gdshaderinc"
+
 varying vec3 wpos;
 varying vec3 wnrm;
 
@@ -147,13 +149,15 @@ void fragment() {
 	}
 	col *= COLOR.rgb;
 	float rough = orm.g;
+	float ao = orm.r;
+	schaden_anwenden(1.0 - COLOR.a, fp, col, rough, ao);
 	float wet = wetness * (wall ? 0.7 : 1.0);
 	float met = max(orm.b, metall);
 	col *= 1.0 - wet * 0.3 * (1.0 - met);
 	rough = mix(rough, rough * 0.35, wet);
 
 	ALBEDO = col;
-	AO = orm.r;
+	AO = ao;
 	AO_LIGHT_AFFECT = 0.25;
 	ROUGHNESS = clamp(rough, 0.04, 1.0);
 	METALLIC = met;

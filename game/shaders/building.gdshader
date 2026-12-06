@@ -13,6 +13,8 @@ uniform float roughness = 0.9;
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
 uniform float normal_depth = 0.35;
 
+#include "res://shaders/schaden.gdshaderinc"
+
 varying vec3 wpos;
 varying vec3 wnrm;
 
@@ -97,6 +99,8 @@ void fragment() {
 	}
 	// Schaden (Eckfarbe dunkler), Nässe: dunkler und glatter, Wasser steht auf flachen Flächen
 	col *= COLOR.rgb;
+	float dmg_ao = 1.0;
+	schaden_anwenden(1.0 - COLOR.a, wall ? uv : wpos.xz, col, rough, dmg_ao);
 	float wet = wetness * (wall ? 0.75 : 1.0);
 	col *= 1.0 - wet * 0.35;
 	rough = mix(rough, 0.25 + mortar * 0.4, wet * (wall ? 0.6 : 0.9));
@@ -106,6 +110,6 @@ void fragment() {
 	vec3 dn = tri(detail_normal, wpos, w).xyz;
 	NORMAL_MAP = dn;
 	NORMAL_MAP_DEPTH = normal_depth * (1.0 - mortar * 0.5);
-	AO = 1.0 - mortar * 0.5;
+	AO = (1.0 - mortar * 0.5) * dmg_ao;
 	AO_LIGHT_AFFECT = 0.3;
 }
