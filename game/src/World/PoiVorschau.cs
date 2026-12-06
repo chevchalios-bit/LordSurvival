@@ -68,6 +68,13 @@ public partial class PoiVorschau : Node3D
             GD.Print($"PoiVorschau Maße: breit {(quer ? sz.Y : sz.X)} tief {(quer ? sz.X : sz.Y)}");
         }
         else root.Position = new Vector3(-lot.GetCenter().X, -p.Yg + Sockel, -lot.GetCenter().Y);   // Boden knapp über der Vorschau-Ebene
+        if (p.Cells.Count > 0)
+        {
+            // Maße für QS_CHECK (Maßstab-Liste M): Außenmaß Rohbau ohne Sockel, Höhe Boden bis First
+            var keys = p.Cells.Where(kv => kv.Value.Part != PoiBlocks.Part.Fundament).Select(kv => kv.Key).ToList();
+            if (keys.Count > 0)
+                GD.Print($"PoiVorschau Rohbau: Zellen x {keys.Max(k => k.x) - keys.Min(k => k.x) + 1} × z {keys.Max(k => k.z) - keys.Min(k => k.z) + 1}, Höhe {keys.Max(k => k.y) - p.Yg + 1} Zellen über Boden");
+        }
         if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CallDeferred("quit");
         GD.Print($"PoiVorschau: {kind} {state} in {pick.s.Name} ({seed}), {p.Cells.Count} Blöcke, {p.Removed} durch Zustand entfernt, {p.Dropped} ohne Halt");
     }
