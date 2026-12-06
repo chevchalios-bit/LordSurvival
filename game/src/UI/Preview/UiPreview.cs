@@ -1,0 +1,249 @@
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using LordSurvival.Actors;
+
+namespace LordSurvival.UI.Preview;
+
+/// <summary>
+/// Vorschau der Fenster ohne Spielwelt (scenes/ui_vorschau.tscn). Test-Host mit gefülltem Rucksack und Stationen.
+/// Aufruf: godot --path game scenes/ui_vorschau.tscn [-- --bilder &lt;Ordner&gt;]. Mit --bilder werden Bildschirmfotos gespeichert und beendet.
+/// Tasten in der Vorschau: F1 Rucksack, F2 Lagerfeuer, F3 Werkbank, F4 Schmiede, F5 Chemie, F6 Betonmischer, F7 HUD, F8 Karte (Welt LORD-16), F9 Hauptmenü, F10 Pause, F11 Neues Spiel, F12 Einstellungen. -- --hintergrund &lt;png&gt; legt ein Spielbild dahinter.
+/// </summary>
+public partial class UiPreview : Node
+{
+    private sealed class FakeHost : IUiHost
+    {
+        public UiPreview Owner;
+        public Inventory Inv { get; } = new();
+        public HashSet<string> Known { get; } = new() { "schmieden" };
+        public string[] Quick { get; } = { "verband", "konserve", null, "wasser", null, null, null, null, "antibiotika", null };
+        public readonly StationState Hand = new() { Kind = StationKind.Hand };
+        public readonly List<StationState> Stations = new();
+        public StationState StationOf(int idx) => idx < 0 ? Hand : Stations[idx];
+        public int NearbyStorage(int idx) => idx == 0 ? 2 : 0;
+        public void Use(string id) { if (Inv.Take(id, 1)) Message($"{Inventory.Defs[id].Name} benutzt."); }
+        public void Place(string kit) => Message($"Aufstellen: {kit}");
+        public void Read(string id) { Inv.Take(id, 1); Known.Add("arznei"); }
+        public string Drop(string id, int n) { Inv.Take(id, n); return null; }
+        public void RemoveStation(int idx) { Stations[idx].Removed = true; }
+        public void StationChanged(int idx) { }
+        public void Message(string text) => GD.Print("Meldung: " + text);
+        public void Close() => Owner.CloseWindow();
+    }
+
+    private FakeHost _host;
+    private CanvasLayer _layer;
+    private CraftWindow _win;
+
+    public override void _Ready()
+    {
+        _host = new FakeHost { Owner = this };
+        var inv = _host.Inv;
+        inv.Capacity = 32f;
+        foreach (var (id, n) in new (string, int)[]
+        {
+            ("holz", 4), ("stoff", 9), ("schrott", 2), ("naegel", 140), ("brett", 4), ("konserve", 3), ("wasser", 2), ("teichwasser", 2),
+            ("verband", 5), ("holzkohle", 3), ("marken", 245), ("forschungsakte", 1), ("antibiotika", 1),
+            ("lagerfeuer", 1), 
+        }) inv.Add(id, n);
+        inv.Add("axt", 1, 3); inv.Add("keule", 1, 1); inv.Add("machete", 1, 5); inv.Add("spitzhacke", 1, 2);
+        inv.Inst["keule"][0].Cond = 0.18f; inv.Inst["axt"][0].Cond = 0.62f; inv.Inst["spitzhacke"][0].Cond = 0.9f;
+        _host.Hand.Queue.Add(new CraftJob { Recipe = "verband", Count = 2, Done = 2 });
+
+        var fire = new StationState { Kind = StationKind.Lagerfeuer, Burn = 12 };
+        fire.Stock["holz"] = 4; fire.Stock["kochtopf"] = 1;
+        fire.Queue.Add(new CraftJob { Recipe = Craft.All.First(r => r.Station == StationKind.Lagerfeuer && r.Tool != null).Id, Count = 3, Done = 4 });
+        fire.Output["holzkohle"] = 5;
+        var bench = new StationState { Kind = StationKind.Werkbank };
+        bench.Queue.Add(new CraftJob { Recipe = "bau_holz_block", Count = 2, Done = 5 });
+        bench.Output["brett"] = 4;
+        var forge = new StationState { Kind = StationKind.Schmiede };
+        forge.Stock["schrott"] = 12; forge.Stock["holzkohle"] = 3;
+        _host.Stations.AddRange(new[] { fire, bench, forge, new StationState { Kind = StationKind.Chemie }, new StationState { Kind = StationKind.Betonmischer } });
+
+        var args0 = OS.GetCmdlineUserArgs();
+        int hi = System.Array.IndexOf(args0, "--hintergrund");
+        Control bg = new ColorRect { Color = new Color("39443a") }; // Ersatz für die Spielwelt hinter dem Fenster
+        if (hi >= 0 && hi + 1 < args0.Length && Image.LoadFromFile(args0[hi + 1]) is { } bimg && !bimg.IsEmpty())
+            bg = new TextureRect { Texture = ImageTexture.CreateFromImage(bimg), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered };
+        _layer = new CanvasLayer();
+        AddChild(_layer);
+        bg.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        bg.MouseFilter = Control.MouseFilterEnum.Ignore;
+        _layer.AddChild(bg);
+
+        var args = OS.GetCmdlineUserArgs();
+        int bi = System.Array.IndexOf(args, "--bilder");
+        if (bi >= 0) _ = Shots(bi + 1 < args.Length ? args[bi + 1] : "user://ui_bilder");
+        else Open(-1);
+    }
+
+    public void Open(int idx)
+    {
+        CloseWindow();
+        if (_hud != null) _hud.Visible = false;
+        _win = new CraftWindow(_host, idx);
+        _layer.AddChild(_win);
+    }
+
+    public void CloseWindow() { _win?.QueueFree(); _win = null; _mapWin?.QueueFree(); _mapWin = null; }
+
+    private sealed class FakeMap : LordSurvival.UI.Map.IMapHost
+    {
+        public UiPreview Owner;
+        public LordSurvival.World.WorldGen World { get; set; }
+        public Vector2 PlayerPos { get; set; }
+        public float PlayerHeading => 35;
+        public Vector2? Bed { get; set; }
+        public IReadOnlyList<LordSurvival.UI.Map.MapPoint> Points { get; set; } = new List<LordSurvival.UI.Map.MapPoint>();
+        public List<LordSurvival.UI.Map.MapPoint> Waypoints { get; } = new();
+        public string Time => "Tag 7 · 10:35";
+        public string Weather => "Bewölkt · 12 °C";
+        public bool Explored(Vector2 p) => (p - PlayerPos).Length() < 1100 || p.X < -600;
+        public void Close() => Owner.CloseWindow();
+    }
+
+    private FakeMap _map;
+    private Image _aerial, _schematicImg;
+    private Control _mapWin;
+
+    /// <summary>Karte mit echter Welt LORD-16 (Taste F8). Erstes Öffnen erzeugt Welt und Luftbild.</summary>
+    public async System.Threading.Tasks.Task ShowMap()
+    {
+        CloseWindow();
+        if (_hud != null) _hud.Visible = false;
+        if (_map == null)
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var w = await System.Threading.Tasks.Task.Run(() => new LordSurvival.World.WorldGen(new LordSurvival.World.WorldConfig { Seed = "LORD-16" }));
+            GD.Print($"Karte: Welt {sw.ElapsedMilliseconds} ms");
+            sw.Restart();
+            _aerial = await System.Threading.Tasks.Task.Run(() => LordSurvival.UI.Map.AerialMap.Render(w, 2048));
+            _schematicImg = await System.Threading.Tasks.Task.Run(() => LordSurvival.UI.Map.AerialMap.Render(w, 1024, true));
+            GD.Print($"Karte: Luftbild {sw.ElapsedMilliseconds} ms");
+            _aerial.SavePng("/tmp/luftbild_LORD-16.png");
+            var town = w.Settlements.OrderByDescending(s => s.Type == LordSurvival.World.SettlementType.Town ? 2 : s.Type == LordSurvival.World.SettlementType.Village ? 1 : 0).First();
+            _map = new FakeMap { Owner = this, World = w, PlayerPos = town.Pos + new Vector2(60, 140), Bed = town.Pos + new Vector2(-180, 220) };
+            var pts = new List<LordSurvival.UI.Map.MapPoint>();
+            foreach (var t in w.Traders.Take(2)) pts.Add(new() { Name = t.Name, Pos = new Vector2(t.Pos.X, t.Pos.Z), Color = new Color("6fa3b8") });
+            var b = town.Buildings.Skip(5).FirstOrDefault();
+            if (b != null) pts.Add(new() { Name = "Apotheke (Auftrag)", Pos = b.Center, Color = new Color("e08a5c") });
+            _map.Points = pts;
+            _map.Waypoints.Add(new() { Name = "Kiste am Bach", Pos = town.Pos + new Vector2(320, -150), Color = new Color("8fbf8a"), Own = true });
+        }
+        var mw = new LordSurvival.UI.Map.MapWindow(_map, _aerial, _schematicImg);
+        _layer.AddChild(mw);
+        _mapWin = mw;
+    }
+
+    private sealed class FakeMenu : LordSurvival.UI.Menu.IMenuHost
+    {
+        public UiPreview Owner;
+        public bool InGame { get; set; }
+        public string Version => "M2-0.35.0-cp";
+        public LordSurvival.UI.Menu.SaveInfo LastSave => new("Hof Mühlfeld", "Tag 14, 10:35", "vor 4 Minuten");
+        public IReadOnlyList<LordSurvival.UI.Menu.SaveInfo> RecentSaves => new LordSurvival.UI.Menu.SaveInfo[] { new("Hof Mühlfeld", "Tag 14", "heute 10:31"), new("Testwelt LORD-16", "Tag 3", "gestern"), new("Pflichttest 600 Zombies", "", "5.12.") };
+        public IReadOnlyList<string> Changes => new[] { "Neue Oberfläche: Rucksack, Stationen, HUD und Karte mit Luftbild", "Gürtel mit zehn Plätzen", "Ziegel und 14 Bauteilformen", "Bäume fällen, Werkstoff aus Bauteilen", "Zombies mit echten Modellen" };
+        public void Continue() => GD.Print("Menü: Weiterspielen");
+        public void Resume() => Owner.CloseWindow();
+        public void SaveNow() => GD.Print("Menü: speichern");
+        public void NewWorld(LordSurvival.UI.Menu.NewGameOptions o) => GD.Print($"Menü: neue Welt {o.Seed} {o.ZombieDensity}");
+        public void ApplySettings(LordSurvival.UI.Menu.GameSettings s) => GD.Print("Menü: Einstellungen übernommen");
+        public void Quit() => Owner.GetTree().Quit();
+    }
+
+    /// <summary>Menüs: 0 Hauptmenü, 1 Pause, 2 Neues Spiel, 3 Einstellungen, 4 Einstellungen Steuerung.</summary>
+    public void ShowMenu(int which)
+    {
+        CloseWindow();
+        if (_hud != null) _hud.Visible = which == 1;
+        if (which == 1) ShowHud();
+        var host = new FakeMenu { Owner = this, InGame = which == 1 };
+        Control c = which switch
+        {
+            2 => new LordSurvival.UI.Menu.NewGameWindow(host),
+            3 or 4 => new LordSurvival.UI.Menu.SettingsWindow(host),
+            _ => new LordSurvival.UI.Menu.MainMenu(host),
+        };
+        if (c is LordSurvival.UI.Menu.DesignScreen ds) ds.Back = CloseWindow;
+        _layer.AddChild(c);
+        _mapWin = c;
+        if (which == 4 && c is LordSurvival.UI.Menu.SettingsWindow sw) sw.ShowTab(2);
+    }
+
+    private HudView _hud;
+    private Player _fake;
+
+    /// <summary>HUD mit Beispielwerten (Taste F7).</summary>
+    public void ShowHud()
+    {
+        CloseWindow();
+        if (_hud == null)
+        {
+            _fake = new Player();
+            foreach (var (id, n) in _host.Inv.Items) _fake.Inv.Add(id, n);
+            _fake.Quick = (string[])_host.Quick.Clone();
+            _fake.Inv.Inst["machete"][0].Q = 4;
+            _fake.Inv.Inst["machete"][0].Cond = 0.81f;
+            var s = _fake.Surv;
+            s.Health = 58; s.HealthMax = 85; s.Stamina = 72; s.Food = 46; s.Water = 18;
+            s.Effects.Add(new Effect { Type = EffectType.Bleeding, Remaining = -1, Source = "Biss" });
+            s.Effects.Add(new Effect { Type = EffectType.Sprain, Remaining = 194, Source = "Sturz" });
+            s.Effects.Add(new Effect { Type = EffectType.Infection, Remaining = -1, Level = 23, Source = "Biss" });
+            _fake.Rotation = new Vector3(0, -0.6f, 0);
+            _hud = new HudView();
+            _layer.AddChild(_hud);
+            _hud.SetQuest("Auftrag (Stufe 2): Funkgerät aus der Apotheke · Funkgerät finden · Apotheke in Brandau, NO 340 m");
+            _hud.SetPerf("124 FPS · 8,1 ms · 99 %: 8,3 ms · Zombies 312");
+            _hud.SetMarkers(new[] { new CompassMark("Basis", 300, 1200, new Color("9cc2a0")), new CompassMark("Auftrag", 40, 340, new Color("e3c56a")), new CompassMark("Horde", 2, 600, new Color("e08a5c")) });
+            _hud.Message("Viele Schritte aus Nordost", 0, 999);
+        }
+        _hud.Visible = true;
+        _hud.UpdateHud(1, 0.1f, _fake, "Tag 7 · 21:40 · Regen", "Brandau · Wohngebiet", "", "Blutmond in 3 Tagen", "E  Küchenschrank durchsuchen", 0.4f);
+    }
+
+    public override void _UnhandledInput(InputEvent e)
+    {
+        if (e is InputEventKey mn && mn.Pressed && mn.Keycode is >= Key.F9 and <= Key.F12) ShowMenu((int)(mn.Keycode - Key.F9));
+        else if (e is InputEventKey mk && mk.Pressed && mk.Keycode == Key.F8) _ = ShowMap();
+        else if (e is InputEventKey h && h.Pressed && h.Keycode == Key.F7) ShowHud();
+        else if (e is InputEventKey k && k.Pressed && k.Keycode >= Key.F1 && k.Keycode <= Key.F6) Open((int)(k.Keycode - Key.F1) - 1);
+        else if (e is InputEventKey t && t.Pressed && t.Keycode is Key.Tab && _win == null) Open(-1);
+    }
+
+    private async System.Threading.Tasks.Task Shots(string dir)
+    {
+        DirAccess.MakeDirRecursiveAbsolute(dir);
+        var plan = new (string name, int idx, System.Action<CraftWindow> prep)[]
+        {
+            ("rucksack_herstellen", -1, null),
+            ("rucksack_gegenstand", -1, w => w.SelectItem("axt")),
+            ("lagerfeuer", 0, null),
+            ("werkbank", 1, null),
+            ("werkbank_reparieren", 1, w => w.ShowRepairTab()),
+            ("schmiede", 2, null),
+            ("chemie_gesperrt", 3, null),
+            ("hud", -2, null),
+            ("karte", -3, null),
+            ("hauptmenue", -10, null),
+            ("pause", -11, null),
+            ("neues_spiel", -12, null),
+            ("einstellungen", -13, null),
+            ("einstellungen_steuerung", -14, null),
+        };
+        foreach (var (name, idx, prep) in plan)
+        {
+            if (idx <= -10) ShowMenu(-10 - idx);
+            else if (idx == -3) await ShowMap(); else if (idx == -2) ShowHud(); else Open(idx);
+            for (int f = 0; f < 4; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            prep?.Invoke(_win);
+            for (int f = 0; f < 6; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            var img = GetViewport().GetTexture().GetImage();
+            img.SavePng($"{dir}/{name}.png");
+            GD.Print($"UI-Vorschau: {dir}/{name}.png");
+        }
+        GetTree().Quit();
+    }
+}

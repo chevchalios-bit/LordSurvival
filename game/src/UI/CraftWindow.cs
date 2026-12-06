@@ -1,0 +1,706 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using LordSurvival.Actors;
+using LordSurvival.UI.Kit;
+
+namespace LordSurvival.UI;
+
+/// <summary>
+/// Rucksack mit Reiter Herstellen (idx = -1) und Stationsfenster (idx ≥ 0) nach den abgenommenen Tafeln (Lord 6.12. 11:41).
+/// Aufbau wie Undead Legacy (Master v18, 12a): drei Spalten Arbeitsfläche · Infotafel · Rucksack, Kopf mit Reitern bzw.
+/// Stationsname und „Lager in der Nähe“, Warteschlange und Ausgabe unten. Regeln aus Kapitel 08 über Craft.*.
+/// Bedienung: Maus (Klick, Ziehen, Rechtsklick), Tastatur/Controller (Fokus, Enter, Esc/Tab).
+/// </summary>
+public partial class CraftWindow : Control
+{
+    public const float W = 1560, H = 820, Cell = 64;
+    private enum Side { Herstellen, Reparieren }
+
+    private readonly IUiHost _host;
+    private readonly int _idx;
+    private readonly StationState _st;
+    private Side _side = Side.Herstellen;
+    private static string _cat = "Alle";
+    private string _find = "";
+    private Recipe _sel;
+    private InvEntry _item;
+    private Durable _repair;
+    private string _repairId;
+    private int _amount = 1;
+    private string _note;
+    private float _tick;
+
+    private Control _win;
+    private InfoPanel _info;
+    private InventoryPanel _inv;
+    private VBoxContainer _cats;
+    private GridContainer _grid;
+    private Label _listHead, _noteLabel, _burn, _queueHead;
+    private readonly List<Slot> _recipeSlots = new(), _queue = new(), _out = new(), _stock = new();
+    private readonly List<Recipe> _shown = new();
+    private readonly List<(string id, Durable d)> _repairs = new();
+    private Button _takeAll, _remove, _withdraw;
+    private readonly Dictionary<Side, Button> _sideBtns = new();
+
+    public CraftWindow(IUiHost host, int idx)
+    {
+        _host = host; _idx = idx; _st = host.StationOf(idx);
+        SetAnchorsPreset(LayoutPreset.FullRect);
+        MouseFilter = MouseFilterEnum.Stop;
+        AddChild(new ColorRect { Color = new Color(0, 0, 0, 0.55f), MouseFilter = MouseFilterEnum.Ignore, AnchorRight = 1, AnchorBottom = 1 });
+        _win = new Control { Size = new Vector2(W, H), MouseFilter = MouseFilterEnum.Ignore };
+        AddChild(_win);
+        Build();
+        Resized += Fit;
+    }
+
+    private bool Hand => _idx < 0;
+    private Inventory Inv => _host.Inv;
+
+    public override void _Ready()
+    {
+        Fit();
+        RefreshAll();
+        ShowFirst();
+        _inv.FirstSlot?.CallDeferred(Control.MethodName.GrabFocus);
+    }
+
+    /// <summary>Entwurfsgröße 1600 × 900, gleichmäßig skaliert und mittig.</summary>
+    private void Fit()
+    {
+        var vp = Size.X > 0 ? Size : GetViewportRect().Size;
+        float s = Math.Min(vp.X / 1600f, vp.Y / 900f);
+        _win.Scale = new Vector2(s, s);
+        _win.Position = (vp - new Vector2(W, H) * s) / 2;
+    }
+
+    // ───────────────────────── Aufbau ─────────────────────────
+
+    private void Build()
+    {
+        var root = new VBoxContainer { Size = new Vector2(W, H) };
+        root.AddThemeConstantOverride("separation", 8);
+        _win.AddChild(root);
+        root.AddChild(BuildHeader());
+
+        var body = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
+        body.AddThemeConstantOverride("separation", 8);
+        root.AddChild(body);
+
+        if (_st.Kind == StationKind.Werkbank)
+        {
+            var side = new VBoxContainer();
+            side.AddThemeConstantOverride("separation", 6);
+            foreach (var (sd, icon, tip) in new[] { (Side.Herstellen, "werk", "Herstellen"), (Side.Reparieren, "hammer", "Reparieren (Wartung)") })
+            {
+                var b = UiStyle.IconBtn(icon, tip, 52, sd == _side);
+                var sdd = sd;
+                b.Pressed += () => { _side = sdd; _sel = null; _repair = null; RefreshAll(); ShowFirst(); };
+                _sideBtns[sd] = b;
+                side.AddChild(b);
+            }
+            var up = UiStyle.IconBtn("auf", "Aufwerten: kommt mit den Werkzeugstufen", 52);
+            up.Disabled = true;
+            side.AddChild(up);
+            body.AddChild(side);
+        }
+
+        body.AddChild(BuildWork());
+        _info = new InfoPanel { CustomMinimumSize = new Vector2(344, 0) };
+        body.AddChild(_info);
+        _inv = new InventoryPanel(_host)
+        {
+            Selected = e => { _item = e; _sel = null; _repair = null; ShowItem(); RefreshSlots(); },
+            Quick = QuickMove,
+            ExternalDrop = d => { TakeFromStation(d.From); },
+        };
+        body.AddChild(_inv);
+    }
+
+    private Control BuildHeader()
+    {
+        var head = new PanelContainer { CustomMinimumSize = new Vector2(0, 56) };
+        head.AddThemeStyleboxOverride("panel", UiStyle.Box(UiStyle.Panel, UiStyle.PanelBorder, 1, 3, 8));
+        var row = new HBoxContainer();
+        row.AddThemeConstantOverride("separation", 6);
+        head.AddChild(row);
+        if (Hand)
+        {
+            // Reiter wie im Vorbild; was es im Spiel noch nicht gibt, ist sichtbar, aber gesperrt.
+            var tabs = new (string name, string icon, bool on)[]
+            {
+                ("Herstellen", "werk", true), ("Charakter", "person", false), ("Fertigkeiten", "hut", false), ("Stufen", "rang", false),
+                ("Bücher", "buch", false), ("Forschung", "kolben", false), ("Karte", "karte", false), ("Aufträge", "ausruf", false),
+                ("Herausforderungen", "pokal", false), ("Tagebuch", "tagebuch", false), ("Gruppe", "gruppe", false),
+            };
+            foreach (var t in tabs)
+            {
+                var b = UiStyle.IconBtn(t.icon, t.on ? t.name : t.name + " (kommt später)", 40, t.name == "Herstellen");
+                b.Disabled = !t.on;
+                row.AddChild(b);
+            }
+            row.AddChild(UiStyle.Gap(10, 0));
+            var title = UiStyle.Head("Rucksack · Herstellen", 22);
+            title.VerticalAlignment = VerticalAlignment.Center;
+            row.AddChild(title);
+        }
+        else
+        {
+            row.AddChild(new TextureRect { Texture = UiStyle.Icon(UiItems.Icon(Craft.KitOf(_st.Kind))), CustomMinimumSize = new Vector2(38, 38), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered, Modulate = UiStyle.Accent });
+            var title = UiStyle.Head(Craft.StationName(_st.Kind), 26);
+            title.VerticalAlignment = VerticalAlignment.Center;
+            row.AddChild(title);
+            row.AddChild(UiStyle.Gap(16, 0));
+            int near = _host.NearbyStorage(_idx);
+            var l = UiStyle.Text(near > 0 ? $"Lager in der Nähe: {near}" : "Kein Lager in der Nähe", 14, near > 0 ? UiStyle.Good : UiStyle.Faint);
+            l.VerticalAlignment = VerticalAlignment.Center;
+            l.TooltipText = "Zutaten aus Kisten in der Nähe nutzen (wie im Vorbild). Kommt mit den Lagerkisten.";
+            l.MouseFilter = MouseFilterEnum.Pass;
+            row.AddChild(l);
+        }
+        row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        var hint = UiStyle.Text("Esc / Tab schließen", 13, UiStyle.Faint);
+        hint.VerticalAlignment = VerticalAlignment.Center;
+        row.AddChild(hint);
+        var close = UiStyle.Btn("✕", false, 16);
+        close.CustomMinimumSize = new Vector2(38, 38);
+        close.Pressed += () => _host.Close();
+        row.AddChild(close);
+        return head;
+    }
+
+    private Control BuildWork()
+    {
+        var p = UiStyle.PanelBox(12);
+        p.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        var v = new VBoxContainer();
+        v.AddThemeConstantOverride("separation", 8);
+        p.AddChild(v);
+
+        var top = new HBoxContainer();
+        top.AddThemeConstantOverride("separation", 8);
+        _listHead = UiStyle.Head("Herstellen", 20);
+        _listHead.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        top.AddChild(_listHead);
+        var find = new LineEdit { PlaceholderText = "Rezept suchen", CustomMinimumSize = new Vector2(190, 0), ClearButtonEnabled = true };
+        find.AddThemeFontOverride("font", UiStyle.Body);
+        find.AddThemeFontSizeOverride("font_size", 14);
+        find.AddThemeStyleboxOverride("normal", UiStyle.Box(UiStyle.SlotBg, UiStyle.PanelBorder, 1, 2, 6));
+        find.AddThemeStyleboxOverride("focus", UiStyle.Box(UiStyle.SlotBg, UiStyle.Accent, 1, 2, 6));
+        find.TextChanged += s => { _find = s; RefreshSlots(); };
+        top.AddChild(find);
+        v.AddChild(top);
+
+        // Stationsbestand: Brennstoff und Zubehör am Lagerfeuer, Materialbestand der Schmiede (Kapitel 08).
+        var acc = Craft.Accepts(_st.Kind);
+        if (acc.Length > 0)
+        {
+            var row = new HBoxContainer();
+            row.AddThemeConstantOverride("separation", 4);
+            var lv = new VBoxContainer { CustomMinimumSize = new Vector2(150, 0) };
+            lv.AddChild(UiStyle.Head(_st.Kind == StationKind.Lagerfeuer ? "Brennstoff" : "Schmiedebestand", 15, UiStyle.Dim));
+            _burn = UiStyle.Text("", 14, UiStyle.Ink);
+            _burn.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+            _burn.CustomMinimumSize = new Vector2(150, 0);
+            lv.AddChild(_burn);
+            row.AddChild(lv);
+            foreach (var id in acc)
+            {
+                string sid = id;
+                bool tool = Craft.FireTools.Contains(id);
+                if (tool) row.AddChild(UiStyle.Gap(12, 0));
+                var s = new Slot(Cell) { Tag = "stock", Caption = tool ? "Zubehör" : null, CaptionColor = UiStyle.Faint, Dashed = true };
+                s.Set(id, 0);
+                s.Accepts = d => d.Id == sid && d.From?.Tag == "inv";
+                s.Dropped = d => Deposit(sid, d.Count);
+                s.Clicked = (sl, mb, _) => TakeFromStation(sl);
+                _stock.Add(s);
+                row.AddChild(s);
+            }
+            row.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+            _withdraw = UiStyle.Btn("Alles entnehmen", false, 14);
+            _withdraw.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+            _withdraw.Pressed += () => { int n = Craft.Withdraw(_st, Inv); Changed($"{n} Teile entnommen."); };
+            row.AddChild(_withdraw);
+            v.AddChild(row);
+        }
+
+        var mid = new HBoxContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
+        mid.AddThemeConstantOverride("separation", 8);
+        _cats = new VBoxContainer();
+        _cats.AddThemeConstantOverride("separation", 4);
+        mid.AddChild(_cats);
+        var scroll = new ScrollContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        _grid = new GridContainer { Columns = 8 };
+        _grid.AddThemeConstantOverride("h_separation", 4); _grid.AddThemeConstantOverride("v_separation", 4);
+        scroll.AddChild(_grid);
+        mid.AddChild(scroll);
+        v.AddChild(mid);
+
+        _queueHead = UiStyle.Head(Hand ? "Herstellungsliste · läuft auch unterwegs" : _st.Kind == StationKind.Lagerfeuer ? "Warteschlange · läuft, solange das Feuer brennt" : "Warteschlange", 14, UiStyle.Dim);
+        v.AddChild(_queueHead);
+        var q = new HBoxContainer();
+        q.AddThemeConstantOverride("separation", 4);
+        for (int k = 0; k < 5; k++)
+        {
+            int kk = k;
+            var s = new Slot(Cell) { Tag = "queue", Index = k, CanDrag = false, Dashed = true };
+            s.Clicked = (sl, mb, _) => { if (mb == MouseButton.Right && kk < _st.Queue.Count) { var n = Craft.Get(_st.Queue[kk].Recipe).Name; Craft.Cancel(_st, kk, Inv); Changed($"{n} abgebrochen, Zutaten zurück im Rucksack."); } };
+            _queue.Add(s);
+            q.AddChild(s);
+        }
+        q.AddChild(UiStyle.Gap(8, 0));
+        var qh = UiStyle.Text("Rechtsklick bricht ab, Zutaten kommen zurück.", 13, UiStyle.Faint);
+        qh.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        qh.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        qh.VerticalAlignment = VerticalAlignment.Center;
+        q.AddChild(qh);
+        v.AddChild(q);
+
+        if (!Hand)
+        {
+            v.AddChild(UiStyle.Head("Ausgabe", 14, UiStyle.Dim));
+            var o = new HBoxContainer();
+            o.AddThemeConstantOverride("separation", 4);
+            for (int k = 0; k < StationState.OutputSlots; k++)
+            {
+                var s = new Slot(Cell) { Tag = "out", Index = k, Dashed = true };
+                s.Clicked = (sl, mb, _) => TakeFromStation(sl);
+                _out.Add(s);
+                o.AddChild(s);
+            }
+            o.AddChild(UiStyle.Gap(8, 0));
+            _takeAll = UiStyle.Btn("Alles nehmen", true, 15);
+            _takeAll.CustomMinimumSize = new Vector2(130, 40);
+            _takeAll.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+            _takeAll.Pressed += () => { int n = Craft.Collect(_st, Inv); Changed($"{n} Teile eingesteckt."); };
+            o.AddChild(_takeAll);
+            o.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+            _remove = UiStyle.Btn("Abbauen", false, 14);
+            _remove.TooltipText = "Station abbauen, der Bausatz kommt zurück in den Rucksack. Nur wenn sie leer ist.";
+            _remove.SizeFlagsVertical = SizeFlags.ShrinkCenter;
+            _remove.Pressed += () => _host.RemoveStation(_idx);
+            o.AddChild(_remove);
+            v.AddChild(o);
+        }
+
+        _noteLabel = UiStyle.Text("", 14, UiStyle.Gold);
+        _noteLabel.CustomMinimumSize = new Vector2(0, 20);
+        v.AddChild(_noteLabel);
+        return p;
+    }
+
+    // ───────────────────────── Daten ─────────────────────────
+
+    private bool Known(Recipe r) => r.Knowledge == null || _host.Known.Contains(r.Knowledge);
+
+    /// <summary>Rezepte der Liste: an Stationen die eigenen, im Rucksack alle (fremde mit Stationshinweis, wie im Vorbild).</summary>
+    private IEnumerable<Recipe> Recipes() => Craft.All
+        .Where(r => Hand ? r.Station != StationKind.Schlafplatz : r.Station == _st.Kind)
+        .OrderBy(r => r.Station == _st.Kind ? 0 : 1).ThenBy(r => Known(r) ? 0 : 1);
+
+    private List<string> Categories() => new[] { "Alle" }.Concat(Recipes().Select(r => r.Category).Distinct()).ToList();
+
+    private int Have(string id) => _st.Kind == StationKind.Schmiede && Craft.ForgeStock.Contains(id) ? _st.Stock.GetValueOrDefault(id) : Inv.Count(id);
+
+    private int MaxCraft(Recipe r)
+    {
+        if (r.Station != _st.Kind || !Known(r)) return 1;
+        int max = 0;
+        while (max < 99 && Craft.Missing(r, Inv, _host.Known, max + 1, _st) == null) max++;
+        return max;
+    }
+
+    // ───────────────────────── Auffrischen ─────────────────────────
+
+    private void RefreshAll()
+    {
+        foreach (var (s, b) in _sideBtns) UiStyle.SetActive(b, s == _side);
+        foreach (var c in _cats.GetChildren()) { _cats.RemoveChild(c); c.QueueFree(); }
+        if (_side == Side.Herstellen)
+        {
+            var cats = Categories();
+            if (!cats.Contains(_cat)) _cat = "Alle";
+            foreach (var c in cats)
+            {
+                string cc = c;
+                var b = UiStyle.IconBtn(c == "Alle" ? "alle" : UiItems.CategoryIcon(c), c, 46, c == _cat);
+                b.Pressed += () => { _cat = cc; RefreshAll(); };
+                _cats.AddChild(b);
+            }
+        }
+        RefreshSlots();
+    }
+
+    private void RefreshSlots()
+    {
+        if (_st.Removed) { _host.Close(); return; }
+        var inv = Inv;
+        _shown.Clear(); _repairs.Clear();
+        if (_side == Side.Herstellen)
+        {
+            _shown.AddRange(Recipes().Where(r => (_cat == "Alle" || r.Category == _cat)
+                && (_find.Length == 0 || r.Name.Contains(_find, StringComparison.CurrentCultureIgnoreCase))));
+            _listHead.Text = $"HERSTELLEN · {Craft.StationName(_st.Kind).ToUpperInvariant()} · {_shown.Count} REZEPTE";
+        }
+        else
+        {
+            foreach (var (id, list) in inv.Inst) foreach (var d in list.OrderBy(x => x.Cond)) _repairs.Add((id, d));
+            _listHead.Text = $"REPARIEREN · {_repairs.Count} STÜCKE";
+        }
+        int n = _side == Side.Herstellen ? _shown.Count : _repairs.Count;
+        int need = Math.Max(8 * 5, (n + 7) / 8 * 8);
+        while (_recipeSlots.Count < need)
+        {
+            var s = new Slot(Cell) { Tag = "recipe", Index = _recipeSlots.Count, CanDrag = false };
+            s.Clicked = OnRecipeClick;
+            _grid.AddChild(s);
+            _recipeSlots.Add(s);
+        }
+        while (_recipeSlots.Count > need) { var s = _recipeSlots[^1]; _recipeSlots.RemoveAt(_recipeSlots.Count - 1); s.QueueFree(); }
+        for (int k = 0; k < _recipeSlots.Count; k++)
+        {
+            var s = _recipeSlots[k];
+            s.Locked = s.Dim = s.Selected = false; s.Caption = null; s.CountText = null; s.Background = null; s.CaptionTop = true; s.CaptionColor = UiStyle.Gold;
+            if (_side == Side.Herstellen)
+            {
+                var r = k < _shown.Count ? _shown[k] : null;
+                if (r == null) { s.Set(null, 0); continue; }
+                bool known = Known(r), here = r.Station == _st.Kind;
+                bool can = here && known && Craft.Missing(r, inv, _host.Known, 1, _st) == null;
+                s.Set(r.Out.id, r.Out.n, Inventory.IsDurable(r.Out.id) ? Craft.QualityOf(r.Station) : 0);
+                s.Locked = !known;
+                s.Dim = !can;
+                if (!here) s.Caption = ShortStation(r.Station);
+                else if (r.Tool != null) s.Caption = "Topf";
+                s.Selected = r == _sel;
+                s.TooltipText = r.Name + (!known ? " (Wissen fehlt)" : !here ? $" ({Craft.StationName(r.Station)})" : can ? "" : " (Zutaten fehlen)");
+            }
+            else
+            {
+                if (k >= _repairs.Count) { s.Set(null, 0); continue; }
+                var (id, d) = _repairs[k];
+                s.Set(id, 1, d.Q, d.Cond);
+                s.CountText = $"{d.Cond * 100:0}%";
+                s.CountColor = d.Cond < 0.25f ? UiStyle.Bad : UiStyle.Dim;
+                s.Dim = d.Cond >= 0.99f;
+                s.Selected = d == _repair;
+            }
+        }
+
+        for (int k = 0; k < _queue.Count; k++)
+        {
+            var s = _queue[k];
+            if (k >= _st.Queue.Count) { s.Set(null, 0); s.Caption = null; s.Progress = -1; s.TooltipText = ""; continue; }
+            var j = _st.Queue[k];
+            var r = Craft.Get(j.Recipe);
+            s.Set(r.Out.id, j.Count * r.Out.n);
+            float left = r.Minutes - j.Done + r.Minutes * (j.Count - 1);
+            bool waits = k > 0 || WaitReason() != null;
+            s.Caption = k == 0 && !waits ? UiStyle.Min(left) : "wartet";
+            s.CaptionColor = k == 0 && !waits ? UiStyle.Gold : UiStyle.Faint;
+            s.Progress = k == 0 ? j.Done / r.Minutes : -1;
+            s.TooltipText = $"{r.Name} × {j.Count}" + (k == 0 && WaitReason() is { } why ? $" · wartet: {why}" : "") + "\nRechtsklick: abbrechen";
+        }
+
+        if (_out.Count > 0)
+        {
+            var outs = _st.Output.ToList();
+            for (int k = 0; k < _out.Count; k++)
+            {
+                if (k < outs.Count) { var (id, c) = outs[k]; _out[k].Set(id, c, Inventory.IsDurable(id) ? Craft.QualityOf(_st.Kind) : 0); _out[k].Tag = "out"; _out[k].TooltipText = UiItems.Name(id) + $" × {c} · Klick oder Ziehen: einstecken"; }
+                else _out[k].Set(null, 0);
+            }
+            _takeAll.Disabled = _st.Output.Count == 0;
+            _remove.Disabled = _st.Queue.Count > 0 || _st.Output.Count > 0 || _st.Stock.Count > 0;
+        }
+
+        foreach (var s in _stock)
+        {
+            int c = _st.Stock.GetValueOrDefault(s.Id);
+            s.Count = c;
+            s.CountText = c.ToString();
+            s.CountColor = c > 0 ? UiStyle.Ink : UiStyle.Faint;
+            s.Dim = c == 0;
+            s.Dashed = c == 0;
+            s.TooltipText = $"{UiItems.Name(s.Id)}: {c} in der Station" + (Craft.Fuel.TryGetValue(s.Id, out var m) ? $" · je {m:0} min Brennzeit" : "") + "\nAus dem Rucksack hierher ziehen oder dort Rechtsklick. Klick: entnehmen.";
+            s.QueueRedraw();
+        }
+        if (_burn != null)
+        {
+            if (_st.Kind == StationKind.Lagerfeuer)
+            {
+                float m = Craft.FuelMinutes(_st);
+                _burn.Text = m > 0 ? $"Brennzeit {UiStyle.Min(m)}" + (_st.Burn > 0 ? " · brennt" : "") : "Kein Brennstoff";
+                _burn.AddThemeColorOverride("font_color", m > 0 ? (_st.Burn > 0 ? UiStyle.Gold : UiStyle.Ink) : UiStyle.Bad);
+            }
+            else _burn.Text = "Schrott und Holzkohle werden aus dem Bestand genommen.";
+            _withdraw.Disabled = _st.Stock.Count == 0;
+        }
+        _noteLabel.Text = _note ?? WaitReason() ?? "";
+        _inv.Refresh();
+    }
+
+    private string WaitReason()
+    {
+        if (_st.Queue.Count == 0) return null;
+        var r = Craft.Get(_st.Queue[0].Recipe);
+        if (!Hand && !_st.Output.ContainsKey(r.Out.id) && _st.Output.Count >= StationState.OutputSlots) return "Ausgabe ist voll.";
+        if (r.Tool != null && _st.Stock.GetValueOrDefault(r.Tool) <= 0) return $"{UiItems.Name(r.Tool)} fehlt in der Station.";
+        if (_st.Kind == StationKind.Lagerfeuer && Craft.FuelMinutes(_st) <= 0) return "Kein Brennstoff im Feuer.";
+        return null;
+    }
+
+    private static string ShortStation(StationKind k) => k switch { StationKind.Lagerfeuer => "Feuer", StationKind.Chemie => "Chemie", StationKind.Betonmischer => "Mischer", _ => Craft.StationName(k) };
+
+    // ───────────────────────── Infotafel ─────────────────────────
+
+    private void ShowFirst()
+    {
+        if (_side == Side.Herstellen && _sel == null) _sel = _shown.FirstOrDefault(r => r.Station == _st.Kind && Known(r)) ?? _shown.FirstOrDefault();
+        if (_side == Side.Reparieren && _repair == null && _repairs.Count > 0) (_repairId, _repair) = _repairs[0];
+        ShowSelection();
+    }
+
+    private void ShowSelection()
+    {
+        if (_side == Side.Reparieren) { if (_repair != null) ShowRepair(); else _info.Empty("Nichts zu reparieren. Werkzeuge und Waffen nutzen sich ab und werden hier mit Schrott oder Holz instand gesetzt."); }
+        else if (_sel != null) ShowRecipe();
+        else if (_item != null) ShowItem();
+        else _info.Empty("Rezept oder Gegenstand wählen.");
+        RefreshSlots();
+    }
+
+    private void ShowRecipe()
+    {
+        var r = _sel;
+        var inv = Inv;
+        bool known = Known(r), here = r.Station == _st.Kind;
+        int max = MaxCraft(r);
+        _amount = Math.Clamp(_amount, 1, Math.Max(1, max));
+        string miss = here ? Craft.Missing(r, inv, _host.Known, _amount, _st) : null;
+        bool durable = Inventory.IsDurable(r.Out.id);
+        _info.Clear();
+        _info.Head(durable ? Craft.QualityOf(r.Station) : 0, r.Name, $"{UiItems.Group(r.Out.id)} · {Craft.StationName(r.Station)}", r.Out.id);
+        bool full = _st.Queue.Count >= 5;
+        _info.Actions(new[]
+        {
+            new InfoAction("Herstellen", "Enter", () => Enqueue(_amount), true, here && miss == null && !full, full ? "Warteschlange voll (5)" : miss),
+            new InfoAction($"Alle herstellen ({max})", "Umschalt+Enter", () => Enqueue(max), false, here && max > 0 && known && !full),
+        });
+        if (here && known) _info.Stepper(_amount, max, a => { _amount = a; ShowRecipe(); });
+        var costs = r.In.Select(x => new InfoCost(x.id, Have(x.id), x.n * _amount, _st.Kind == StationKind.Schmiede && Craft.ForgeStock.Contains(x.id) ? "Bestand" : null)).ToList();
+        if (r.Tool != null) costs.Add(new InfoCost(r.Tool, here ? _st.Stock.GetValueOrDefault(r.Tool) : 0, 1, "Zubehör"));
+        _info.Costs("Zutaten", costs);
+        var stats = new List<InfoStat>
+        {
+            new("uhr", "Herstellzeit", UiStyle.Min(r.Minutes * _amount)),
+            new("paket", "Ergibt", $"{r.Out.n * _amount} × {UiItems.Name(r.Out.id)}"),
+        };
+        if (r.Station == StationKind.Lagerfeuer) stats.Add(new("feuer", "Brennstoff", UiStyle.Min(r.Minutes * _amount)));
+        if (durable) stats.Add(new("schild", "Qualität", Inventory.QualityName(Craft.QualityOf(r.Station)), UiStyle.QualityFg[Craft.QualityOf(r.Station)]));
+        if (r.Knowledge != null) stats.Add(new("buch", "Wissen", Craft.Knowledge[r.Knowledge].name + (known ? " ✓" : ""), known ? UiStyle.Good : UiStyle.Bad));
+        if (!here) stats.Add(new("werk", "Benötigt", Craft.StationName(r.Station), UiStyle.Bad));
+        _info.Stats(stats);
+        _info.Desc(Inventory.Defs.TryGetValue(r.Out.id, out var d) ? d.Use : null);
+        if (!known) _info.Desc($"Gesperrt. Lernen: {Craft.Knowledge[r.Knowledge].source}.", UiStyle.Bad);
+        else if (!here) _info.Desc($"Wird an der Station {Craft.StationName(r.Station)} hergestellt.", UiStyle.Bad);
+        else if (miss != null) _info.Desc(char.ToUpper(miss[0]) + miss[1..] + ".", UiStyle.Bad);
+        float mass = Inventory.Defs.TryGetValue(r.Out.id, out var od) ? od.Mass * r.Out.n * _amount : 0;
+        _info.Footer(r.Category, UiStyle.Kg(mass));
+    }
+
+    private void ShowItem()
+    {
+        var e = _item;
+        var inv = Inv;
+        if (e == null || inv.Count(e.Id) <= 0) { _item = null; _info.Empty("Rezept oder Gegenstand wählen."); return; }
+        var def = Inventory.Defs[e.Id];
+        int q = e.Dur?.Q ?? 0;
+        _info.Clear();
+        _info.Head(q, def.Name, UiItems.Group(e.Id) + (q > 0 ? " · " + Inventory.QualityName(q) : ""), e.Id);
+        var acts = new List<InfoAction>();
+        if (Player.Usable.Contains(e.Id)) acts.Add(new("Benutzen", "E", () => { _host.Use(e.Id); Changed(null); ShowItem(); }, true));
+        if (Craft.Kits.ContainsKey(e.Id)) acts.Add(new("Aufstellen", "E", () => _host.Place(e.Id), true));
+        if (e.Id == "forschungsakte") acts.Add(new("Lesen", "E", () => { _host.Read(e.Id); Changed(null); ShowItem(); }, true));
+        if (Craft.Accepts(_st.Kind).Contains(e.Id) && !Hand) acts.Add(new($"In die Station legen ({e.Count})", "Rechtsklick", () => Deposit(e.Id, e.Count)));
+        if (Player.Usable.Contains(e.Id)) acts.Add(new("Auf die Schnellleiste", "", () =>
+        {
+            int k = Array.IndexOf(_host.Quick, null);
+            if (k < 0) { Note("Schnellleiste ist voll. Ein Fach mit Rechtsklick leeren."); return; }
+            _host.Quick[k] = e.Id; Changed($"{def.Name} auf Platz {k + 1}.");
+        }));
+        acts.Add(new($"Ablegen ({e.Count})", "Entf", () =>
+        {
+            var why = _host.Drop(e.Id, e.Count);
+            Changed(why ?? $"{e.Count} × {def.Name} abgelegt.");
+            ShowItem();
+        }));
+        _info.Actions(acts);
+        var stats = new List<InfoStat>
+        {
+            new("stapel", "Im Rucksack", inv.Count(e.Id).ToString()),
+            new("gewicht", "Masse", $"{UiStyle.Kg(def.Mass)} je Stück"),
+        };
+        if (e.Dur != null)
+        {
+            stats.Add(new("schild", "Qualität", Inventory.QualityName(e.Dur.Q), UiStyle.QualityFg[Math.Clamp(e.Dur.Q, 0, 6)]));
+            stats.Add(new("herz", "Zustand", $"{e.Dur.Cond * 100:0} %", e.Dur.Cond < 0.25f ? UiStyle.Bad : UiStyle.Good));
+            stats.Add(new("axt", "Wirkung", "× " + UiStyle.Num(Inventory.QualityFactor(e.Dur.Q) * (e.Dur.Cond < 0.25f ? 0.75f : 1f))));
+            if (Craft.BaseDamage(e.Id) > 14f && e.Id is "keule" or "rohr" or "machete") stats.Add(new("messer", "Schaden", $"{Craft.BaseDamage(e.Id) * Inventory.QualityFactor(e.Dur.Q):0}"));
+        }
+        if (Craft.Fuel.TryGetValue(e.Id, out var fm)) stats.Add(new("feuer", "Brennzeit", UiStyle.Min(fm)));
+        if (UiItems.MadeBy(e.Id) is { } mr) stats.Add(new("werk", "Herstellung", Craft.StationName(mr.Station)));
+        _info.Stats(stats);
+        _info.Desc(def.Use);
+        _info.Footer(e.Count > 1 ? $"Stapel {e.Count}" : "", UiStyle.Kg(def.Mass * e.Count));
+    }
+
+    private void ShowRepair()
+    {
+        var d = _repair; var id = _repairId;
+        var inv = Inv;
+        if (d == null || !inv.Inst.TryGetValue(id, out var l) || !l.Contains(d)) { _repair = null; _info.Empty("Stück wählen."); return; }
+        var (cid, cn) = Craft.MaintainCost(id);
+        bool need = d.Cond < 0.99f, can = inv.Count(cid) >= cn;
+        _info.Clear();
+        _info.Head(d.Q, UiItems.Name(id), $"{UiItems.Group(id)} · {Inventory.QualityName(d.Q)}", id);
+        _info.Actions(new[]
+        {
+            new InfoAction("Instand setzen", "Enter", () =>
+            {
+                if (!inv.Take(cid, cn)) { Note($"Fehlt: {cn} × {UiItems.Name(cid)}."); return; }
+                d.Cond = 1f; Changed($"{UiItems.Name(id)} instand gesetzt."); ShowRepair();
+            }, true, need && can, !need ? "Zustand ist voll." : can ? null : $"Fehlt: {cn} × {UiItems.Name(cid)}"),
+        });
+        _info.Costs("Kosten", new[] { new InfoCost(cid, inv.Count(cid), cn) });
+        _info.Stats(new[]
+        {
+            new InfoStat("herz", "Zustand", $"{d.Cond * 100:0} % → 100 %", d.Cond < 0.25f ? UiStyle.Bad : UiStyle.Ink),
+            new InfoStat("schild", "Qualität", Inventory.QualityName(d.Q), UiStyle.QualityFg[Math.Clamp(d.Q, 0, 6)]),
+        });
+        _info.Desc("Wartung an der Werkbank setzt den Zustand wieder auf voll. Unter 25 % wirkt ein Stück nur noch zu drei Vierteln.");
+        _info.Footer("", UiStyle.Kg(Inventory.Defs[id].Mass));
+    }
+
+    // ───────────────────────── Handlungen ─────────────────────────
+
+    private void OnRecipeClick(Slot s, MouseButton mb, bool shift)
+    {
+        if (_side == Side.Reparieren)
+        {
+            if (s.Index >= _repairs.Count) return;
+            (_repairId, _repair) = _repairs[s.Index];
+            _item = null; _inv.Current = null;
+            ShowSelection();
+            return;
+        }
+        if (s.Index >= _shown.Count) return;
+        var r = _shown[s.Index];
+        if (_sel != r) _amount = 1;
+        _sel = r; _item = null; _inv.Current = null;
+        if (shift && r.Station == _st.Kind) { Enqueue(1); return; }
+        ShowSelection();
+    }
+
+    private void Enqueue(int n)
+    {
+        if (_sel == null || n <= 0) return;
+        var e = Craft.Enqueue(_st, _sel, Inv, _host.Known, n);
+        Changed(e == null ? $"Eingereiht: {n} × {_sel.Name}." : $"Nicht möglich: {e}.");
+        _amount = 1;
+        ShowRecipe();
+    }
+
+    private void Deposit(string id, int n)
+    {
+        int k = Craft.Deposit(_st, Inv, id, n);
+        Changed(k > 0 ? $"{k} × {UiItems.Name(id)} eingelegt." : Craft.FireTools.Contains(id) ? $"{UiItems.Name(id)} ist schon eingesetzt." : "Nichts eingelegt.");
+        if (_item != null) ShowItem();
+    }
+
+    /// <summary>Rechtsklick im Rucksack: in die offene Station legen, wenn sie es annimmt.</summary>
+    private bool QuickMove(InvEntry e)
+    {
+        if (Hand || !Craft.Accepts(_st.Kind).Contains(e.Id)) return false;
+        Deposit(e.Id, e.Count);
+        return true;
+    }
+
+    /// <summary>Ein Fach der Station leeren: Ausgabe (mit Stationsqualität) oder Bestand.</summary>
+    private void TakeFromStation(Slot s)
+    {
+        if (s?.Id == null) return;
+        string id = s.Id;
+        if (s.Tag == "out" && _st.Output.TryGetValue(id, out int c))
+        {
+            Inv.Add(id, c, Craft.QualityOf(_st.Kind));
+            _st.Output.Remove(id);
+            Changed($"{c} × {UiItems.Name(id)} eingesteckt.");
+        }
+        else if (s.Tag == "stock" && _st.Stock.TryGetValue(id, out int k) && k > 0)
+        {
+            Inv.Add(id, k);
+            _st.Stock.Remove(id);
+            Changed($"{k} × {UiItems.Name(id)} entnommen.");
+        }
+    }
+
+    /// <summary>Für die Vorschau: Gegenstand im Rucksack wählen.</summary>
+    public void SelectItem(string id)
+    {
+        _item = InventoryPanel.Entries(Inv).FirstOrDefault(e => e.Id == id);
+        _inv.Current = _item; _sel = null; _repair = null;
+        ShowSelection();
+    }
+
+    /// <summary>Für die Vorschau: Reiter Reparieren (Werkbank).</summary>
+    public void ShowRepairTab()
+    {
+        if (_st.Kind != StationKind.Werkbank) return;
+        _side = Side.Reparieren; _sel = null; _repair = null;
+        RefreshAll(); ShowFirst();
+    }
+
+    private void Note(string text) { _note = text; _noteLabel.Text = text ?? ""; }
+
+    private void Changed(string note)
+    {
+        if (note != null) _note = note;
+        _host.StationChanged(_idx);
+        RefreshSlots();
+    }
+
+    public override void _Process(double delta)
+    {
+        _tick += (float)delta;
+        if (_tick < 0.25f) return;
+        _tick = 0;
+        RefreshSlots();
+    }
+
+    private static void Press(Button b) { if (b != null && !b.Disabled) b.EmitSignal(BaseButton.SignalName.Pressed); }
+
+    public override void _Input(InputEvent e)
+    {
+        if (e is InputEventKey k && k.Pressed && !k.Echo)
+        {
+            bool typing = GetViewport().GuiGetFocusOwner() is LineEdit;
+            if (k.Keycode == Key.Escape || !typing && k.Keycode is Key.Tab or Key.I) { _host.Close(); GetViewport().SetInputAsHandled(); return; }
+            if (typing) return;
+            if (k.Keycode is Key.Enter or Key.KpEnter && GetViewport().GuiGetFocusOwner() is not Button)
+            {
+                if (_side == Side.Reparieren) Press(_info.Buttons.FirstOrDefault());
+                else if (_sel != null) Enqueue(k.ShiftPressed ? MaxCraft(_sel) : _amount);
+                GetViewport().SetInputAsHandled();
+            }
+            else if (k.Keycode == Key.E && _item != null && _info.Buttons.Count > 0 && (Player.Usable.Contains(_item.Id) || Craft.Kits.ContainsKey(_item.Id) || _item.Id == "forschungsakte"))
+            { Press(_info.Buttons[0]); GetViewport().SetInputAsHandled(); }
+            else if (k.Keycode == Key.Delete && _item != null)
+            { Press(_info.Buttons.LastOrDefault()); GetViewport().SetInputAsHandled(); }
+        }
+        else if (e.IsActionPressed("ui_cancel")) { _host.Close(); GetViewport().SetInputAsHandled(); }
+    }
+}
