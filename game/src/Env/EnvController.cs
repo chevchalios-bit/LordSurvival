@@ -34,7 +34,7 @@ public partial class EnvController : Node3D
     private float _flash, _skyT;
     public float IndoorFactor;         // 0 draußen, 1 drinnen (Belichtungsanpassung)
     public float QualityShadowDistance = 140f;
-    public float AmbientFill = 3.4f;   // Füllicht-Stärke am Tag (abgeglichen auf Schattenseite ≥ 35 %)
+    public float AmbientFill = 4.3f;   // 3,4 → 4,3: Bodenschatten auf dunklem Laub 30 % → ≥ 35 % (QS-P2 Licht v2: auf dunklem Boden nachmessen)   // Füllicht-Stärke am Tag (abgeglichen auf Schattenseite ≥ 35 %)
 
     public void Init(ulong seed, double nowHours, ShaderMaterial terrainMat)
     {
