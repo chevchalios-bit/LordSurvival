@@ -51,7 +51,7 @@ public partial class VfxVorschau : Node3D
         Box(new Vector3(0.4f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.55f, 0.28f, 0.2f), 0.9f);
         Box(new Vector3(2.2f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.05f), new Color(0.45f, 0.47f, 0.5f), 0.4f, 0.8f);
 
-        _vfx = new VfxSystem(null, new VfxSettings { ParticleCollision = true });
+        _vfx = new VfxSystem(null, new VfxSettings { ParticleCollision = true, PlaceholderParts = true });
         AddChild(_vfx);
 
         _zombie = MakeZombie(new Vector3(0, 0, -1.6f));

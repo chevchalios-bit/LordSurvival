@@ -19,6 +19,8 @@ public partial class VfxSystem
 
     /// <summary>Eigene Modelle je Bereich (z. B. AAB-Teile aus assets/zombies_aab/gore/teile). Null = Platzhalter.</summary>
     public readonly Mesh[] PartMesh = new Mesh[VfxGore.RegionCount];
+    /// <summary>Eigenes Modell für Rumpfbrocken/Innereien. Null = Platzhalter (nur mit PlaceholderParts).</summary>
+    public Mesh GibMesh;
 
     // Länge (m, entlang des Glieds inkl. Kindteile), Radius, Masse (kg); Werte aus teile.json (AAB, ca. 1,8 m)
     private static readonly float[] PartLen = { 0.26f, 0.10f, 0.70f, 0.43f, 0.70f, 0.43f, 0.95f, 0.56f, 0.95f, 0.56f, 0.12f, 0.12f };
@@ -116,6 +118,7 @@ public partial class VfxSystem
     public void SpawnPart(int region, Vector3 feet, float heading, float scale, Vector3 dir, float strength)
     {
         if (_parts == null || _parts.Length == 0 || region < 0 || region >= VfxGore.RegionCount) return;
+        if (PartMesh[region] == null && !Cfg.PlaceholderParts) return;
         int i = _partRing.Take(_now, Cfg.GorePartLife);
         var b = _parts[i];
         float len = PartLen[region] * scale, rad = PartRad[region] * scale;
@@ -149,13 +152,13 @@ public partial class VfxSystem
     /// <summary>Bauch/Brust aufgerissen: Fleisch- und Innereienbrocken, die mit dem Blutschwall herausfallen.</summary>
     public void SpawnGibs(Vector3 at, Vector3 dir, int count, float strength)
     {
-        if (_parts == null) return;
+        if (_parts == null || (GibMesh == null && !Cfg.PlaceholderParts)) return;
         for (int k = 0; k < count; k++)
         {
             int i = _partRing.Take(_now, Cfg.GorePartLife * 0.5f);
             var b = _parts[i];
             float s = 0.7f + (float)_rng.Next() * 0.9f;
-            _partMi[i].Mesh = _gibMesh;
+            _partMi[i].Mesh = GibMesh ?? _gibMesh;
             _partMi[i].Scale = new Vector3(s, s * (0.6f + (float)_rng.Next() * 0.8f), s * (0.8f + (float)_rng.Next() * 1.2f));
             ((CapsuleShape3D)_partCol[i].Shape).Radius = 0.035f * s;
             ((CapsuleShape3D)_partCol[i].Shape).Height = 0.09f * s;

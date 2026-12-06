@@ -36,6 +36,8 @@ public sealed class VfxSettings
     public int MaxGoreParts = 48;
     /// <summary>Sekunden, die ein Teil liegen bleibt.</summary>
     public float GorePartLife = 90f;
+    /// <summary>Platzhalterformen für Teile ohne eigenes Modell zeigen (QS: aus, bis die AAB-Teile über PartMesh da sind).</summary>
+    public bool PlaceholderParts = false;
 
     public float AmountScale => Quality switch { 0 => 0.35f, 1 => 0.6f, 3 => 1f, _ => 0.85f };
     public float BloodScale => Gore switch { 0 => 0f, 1 => 0.4f, _ => 1f };

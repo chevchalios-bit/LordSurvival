@@ -56,18 +56,17 @@ const vec2 GORE_CAP_C = vec2(0.421, 0.098);
 const float GORE_CAP_R = 0.088;
 void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, vec2 uv) {
 	vec2 d = (uv - GORE_CAP_C) / GORE_CAP_R;
-	float ang = atan(d.y, d.x);
-	float fray = g_noise(vec3(ang * 3.0, gp.y * 9.0, 1.7)) * 0.14 + g_noise(gp * 60.0) * 0.06;   // ausgefranst
-	float r = length(d) + fray - 0.08;
+	// konzentrisch (QS): nur der Abstand zur Mitte zählt, Rand nur leicht unruhig, nichts ragt über den Rand
+	float r = min(length(d) * 1.08 + (g_noise(gp * 70.0) - 0.5) * 0.05, 1.0);
 	float n = g_fbm(gp * 38.0);
 	float fib = g_noise(vec3(gp.x * 90.0, gp.y * 12.0, gp.z * 90.0));
-	vec3 muscle = mix(vec3(0.032, 0.004, 0.003), vec3(0.075, 0.010, 0.008), n * 0.6 + fib * 0.4);
+	vec3 muscle = mix(vec3(0.022, 0.0045, 0.0035), vec3(0.048, 0.009, 0.007), n * 0.6 + fib * 0.4);
 	vec3 fat = mix(vec3(0.15, 0.09, 0.035), vec3(0.22, 0.14, 0.06), n);
 	vec3 skin = albedo * 0.55;                 // Haut der Figur, angeschmutzt
 	vec3 bone = mix(vec3(0.15, 0.12, 0.08), vec3(0.22, 0.18, 0.12), n);   // blutverschmiert, nicht weiß
 	vec3 marrow = vec3(0.06, 0.012, 0.008);
 	vec3 c = muscle;
-	c = mix(c, fat, smoothstep(0.70, 0.76, r) * (1.0 - smoothstep(0.84, 0.88, r)));
+	c = mix(c, fat, smoothstep(0.76, 0.80, r) * (1.0 - smoothstep(0.85, 0.88, r)));   // dünne Fettschicht
 	c = mix(c, skin, smoothstep(0.86, 0.92, r));
 	float br = 0.22 + g_noise(gp * 25.0) * 0.04;   // Knochen leicht unrund
 	c = mix(c, bone, 1.0 - smoothstep(br - 0.03, br, r));
@@ -111,4 +110,5 @@ void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 
 }
 
 #define GORE_VERTEX { vec4 _gv = gore_vertex(INSTANCE_CUSTOM.a, VERTEX, COLOR); g_obj = _gv.xyz; g_blood = _gv.w; g_cap = gore_is_cap(COLOR); }
-#define GORE_FRAGMENT gore_fragment(ALBEDO, ROUGHNESS, SPECULAR, g_obj, g_blood, g_cap, UV);
+// Kappen: Fächernetz würde in Tortenstücken schattieren → Normale fast zur Kamera, Normalkarte neutral (QS 09)
+#define GORE_FRAGMENT gore_fragment(ALBEDO, ROUGHNESS, SPECULAR, g_obj, g_blood, g_cap, UV); if (g_cap > 0.5) { NORMAL = normalize(mix(NORMAL, vec3(0.0, 0.0, 1.0), 0.85)); NORMAL_MAP = vec3(0.5, 0.5, 1.0); }
