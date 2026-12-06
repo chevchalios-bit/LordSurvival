@@ -323,3 +323,30 @@ main unverändert seit 9264685, keine neuen PR-Commits. Neue Bilder geprüft (vo
   - P1 Wundkappen sind ein flacher Dreiecksfächer ohne Gewebeschichten.
   - P2 Wandblut als Stempel-Wolken mit Umrisslinie.
   - P2 Anzug ganz rot eingefärbt.
+
+### 16:38 – M2-0.40.0-cp (main d17904a)
+
+Auf Lords Wunsch ohne QS-Freigabe veröffentlicht. Darin sind nicht freigegebene Teile:
+
+- PR #7 Welt (QS-W3, Bachquellen)
+- A31-Shader
+- VFX-Blut
+- Culling standardmäßig AN, entgegen der T9-Bedingung „AUS bis 10d-Messung am PC“
+
+Ergebnis:
+
+- B24 ok.
+- Block-Limit ok.
+- B25 Netz geschlossen ok (FractureMeshTest).
+- Kraterbild GESPERRT, P1:
+  - wirkt wie Wachs, ohne Bruchkanten
+  - Holzbrücke mit hängender Zunge
+  - gestreckte Textur und falsches Innenmaterial
+  - Tarnflecken auf heilen Flächen
+  - Bogenrisse
+  - Schattenseiten schwarz
+- Board-Text „QS-Sperre behoben“ ist falsch.
+
+T9: Optik-Beleg ok (Pixelvergleich: nur Wolken und Gras weichen ab), Freigabe nur mit Standard AUS.
+
+Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
