@@ -8,7 +8,7 @@ namespace LordSurvival.UI.Preview;
 /// <summary>
 /// Vorschau der Fenster ohne Spielwelt (scenes/ui_vorschau.tscn). Test-Host mit gefülltem Rucksack und Stationen.
 /// Aufruf: godot --path game scenes/ui_vorschau.tscn [-- --bilder &lt;Ordner&gt;]. Mit --bilder werden Bildschirmfotos gespeichert und beendet.
-/// Tasten in der Vorschau: F1 Rucksack, F2 Lagerfeuer, F3 Werkbank, F4 Schmiede, F5 Chemie, F6 Betonmischer, F7 HUD. -- --hintergrund &lt;png&gt; legt ein Spielbild dahinter.
+/// Tasten in der Vorschau: F1 Rucksack, F2 Lagerfeuer, F3 Werkbank, F4 Schmiede, F5 Chemie, F6 Betonmischer, F7 HUD, F8 Karte (Welt LORD-16). -- --hintergrund &lt;png&gt; legt ein Spielbild dahinter.
 /// </summary>
 public partial class UiPreview : Node
 {
@@ -87,7 +87,55 @@ public partial class UiPreview : Node
         _layer.AddChild(_win);
     }
 
-    public void CloseWindow() { _win?.QueueFree(); _win = null; }
+    public void CloseWindow() { _win?.QueueFree(); _win = null; _mapWin?.QueueFree(); _mapWin = null; }
+
+    private sealed class FakeMap : LordSurvival.UI.Map.IMapHost
+    {
+        public UiPreview Owner;
+        public LordSurvival.World.WorldGen World { get; set; }
+        public Vector2 PlayerPos { get; set; }
+        public float PlayerHeading => 35;
+        public Vector2? Bed { get; set; }
+        public IReadOnlyList<LordSurvival.UI.Map.MapPoint> Points { get; set; } = new List<LordSurvival.UI.Map.MapPoint>();
+        public List<LordSurvival.UI.Map.MapPoint> Waypoints { get; } = new();
+        public string Time => "Tag 7 · 10:35";
+        public string Weather => "Bewölkt · 12 °C";
+        public bool Explored(Vector2 p) => (p - PlayerPos).Length() < 1100 || p.X < -600;
+        public void Close() => Owner.CloseWindow();
+    }
+
+    private FakeMap _map;
+    private Image _aerial, _schematicImg;
+    private Control _mapWin;
+
+    /// <summary>Karte mit echter Welt LORD-16 (Taste F8). Erstes Öffnen erzeugt Welt und Luftbild.</summary>
+    public async System.Threading.Tasks.Task ShowMap()
+    {
+        CloseWindow();
+        if (_hud != null) _hud.Visible = false;
+        if (_map == null)
+        {
+            var sw = System.Diagnostics.Stopwatch.StartNew();
+            var w = await System.Threading.Tasks.Task.Run(() => new LordSurvival.World.WorldGen(new LordSurvival.World.WorldConfig { Seed = "LORD-16" }));
+            GD.Print($"Karte: Welt {sw.ElapsedMilliseconds} ms");
+            sw.Restart();
+            _aerial = await System.Threading.Tasks.Task.Run(() => LordSurvival.UI.Map.AerialMap.Render(w, 2048));
+            _schematicImg = await System.Threading.Tasks.Task.Run(() => LordSurvival.UI.Map.AerialMap.Render(w, 1024, true));
+            GD.Print($"Karte: Luftbild {sw.ElapsedMilliseconds} ms");
+            _aerial.SavePng("/tmp/luftbild_LORD-16.png");
+            var town = w.Settlements.OrderByDescending(s => s.Type == LordSurvival.World.SettlementType.Town ? 2 : s.Type == LordSurvival.World.SettlementType.Village ? 1 : 0).First();
+            _map = new FakeMap { Owner = this, World = w, PlayerPos = town.Pos + new Vector2(60, 140), Bed = town.Pos + new Vector2(-180, 220) };
+            var pts = new List<LordSurvival.UI.Map.MapPoint>();
+            foreach (var t in w.Traders.Take(2)) pts.Add(new() { Name = t.Name, Pos = new Vector2(t.Pos.X, t.Pos.Z), Color = new Color("6fa3b8") });
+            var b = town.Buildings.Skip(5).FirstOrDefault();
+            if (b != null) pts.Add(new() { Name = "Apotheke (Auftrag)", Pos = b.Center, Color = new Color("e08a5c") });
+            _map.Points = pts;
+            _map.Waypoints.Add(new() { Name = "Kiste am Bach", Pos = town.Pos + new Vector2(320, -150), Color = new Color("8fbf8a"), Own = true });
+        }
+        var mw = new LordSurvival.UI.Map.MapWindow(_map, _aerial, _schematicImg);
+        _layer.AddChild(mw);
+        _mapWin = mw;
+    }
 
     private HudView _hud;
     private Player _fake;
@@ -122,7 +170,8 @@ public partial class UiPreview : Node
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (e is InputEventKey h && h.Pressed && h.Keycode == Key.F7) ShowHud();
+        if (e is InputEventKey mk && mk.Pressed && mk.Keycode == Key.F8) _ = ShowMap();
+        else if (e is InputEventKey h && h.Pressed && h.Keycode == Key.F7) ShowHud();
         else if (e is InputEventKey k && k.Pressed && k.Keycode >= Key.F1 && k.Keycode <= Key.F6) Open((int)(k.Keycode - Key.F1) - 1);
         else if (e is InputEventKey t && t.Pressed && t.Keycode is Key.Tab && _win == null) Open(-1);
     }
@@ -140,10 +189,11 @@ public partial class UiPreview : Node
             ("schmiede", 2, null),
             ("chemie_gesperrt", 3, null),
             ("hud", -2, null),
+            ("karte", -3, null),
         };
         foreach (var (name, idx, prep) in plan)
         {
-            if (idx == -2) ShowHud(); else Open(idx);
+            if (idx == -3) await ShowMap(); else if (idx == -2) ShowHud(); else Open(idx);
             for (int f = 0; f < 4; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             prep?.Invoke(_win);
             for (int f = 0; f < 6; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
