@@ -121,3 +121,11 @@ Bestätigt: **B9** (Kapitelangabe 11b), **B10** (`docs/LIZENZEN.md`), Test-Zombi
 ## Nachprüfung M2-0.32.0-cp (`aab9f82`, 06.12.2026)
 
 Bestätigt: **A13** (`World/Harvest.cs`: Bäume fällen mit Werkzeugklasse, Axt neu, Holz nach Baumgröße, Stumpf gespeichert; Bauteile, Möbel, Trümmer geben Werkstoff nach Material, Werkzeugklasse und Qualität), **B11** (M2-27 P1), **B12** (Abnahme Designer, Grafiker, Performance, Beta), **B13** (M2-11 überholt). Entwurf `docs/BLOCKWELT.md` übernimmt die Vorgaben. Offen nach Liste C: Fertigkeit beim Ertrag (07), Erze und Bergbau, Wracks (mit M3).
+
+## Nachprüfung M2-0.33.0-cp (`b0cc3c3`, 06.12.2026)
+
+Bestätigt: Blockkatalog mit 10 Formen und 4 Materialien, herstellbar an den passenden Stationen (08), Kollision nach Form, Drehung, Vorschau, Statik mit Spannweite und Masse je Material, Aufwerten (04 Z. 215–219). Bilder in `lordsurvival/bilder/M2-0.33.0/`.
+
+| Nr | Prio | Zeile | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-A14 | P2 | 04 Bearbeiten, Z. 215 | Es fehlen noch: **Form und Drehung eines Blocks übernehmen** (Pipette), **Farbe** und **Texturseiten** (je Seite eigene Oberfläche). Varianten und Materialstufen sind vorhanden | mit M2-27b nachziehen |
