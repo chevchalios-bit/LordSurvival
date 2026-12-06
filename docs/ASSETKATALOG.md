@@ -88,7 +88,7 @@ Alles liegt roh unter `I:\LordSurvival\_quellen\texturen\fab_gratis\<Ordner>\` (
 | Klang | `Essential_Ambience_SFX`, `Free_City_Nature_Sounds`, `Male_Character_Vocalizations_Sound_Effects_Pack_LITE_Edition`, `Health_Damage_System_Sound_Effects_Pack` | Umgebung, Stimmen, Schaden | AS (OGG wie Sonniss), SPIEL, UI |
 | Musik | `LAMENT___Post_Apocalyptic_Horror_Music___Free_Starter_Pack` | Musik, niedrige Priorität | SPIEL |
 | U-Bahn | `ModularSubwayTunnels` | wird noch exportiert | WELT (W7), TA · angefragt |
-| Nahkampf (Ego) | Projektdateien `animation_quellen/`: `bumstrum_brecheisen` (1 Clip), `bumstrum_messer` (1), `1matzh_faeuste` (16), `relloksator_rohr` (5), `cloack3r_katana` (5, Objekt-Animation ohne Skelett; **QS: gesperrt (Herkunft: Titel nennt Spiel „Combat Reloaded“), Reload nur 1 Bild**), `javelinyu_nahkampf` (1), `drillimpact_psx_arme` (18; nur Bewegungsvorlage, Netz 1256 Dreiecke PSX-Stil darf nicht ins Spiel) · je `info.json` mit Nennung | 🟡 CC BY 4.0 (PSX-Arme: Sketchfab Free Standard) · roh, von AR geholt 6.12. | AR (Umwandlung auf LS-Mensch), WD (Einbau Nahkampf) · QS: Lizenz ok als Vorlage (Nennung in LIZENZEN.md beim Einbau); gesperrt (Vorschau fehlt) |
+| Nahkampf (Ego) | Projektdateien `animation_quellen/`: `bumstrum_brecheisen` (1 Clip), `bumstrum_messer` (1), `1matzh_faeuste` (16), `relloksator_rohr` (5), `cloack3r_katana` (5, Objekt-Animation ohne Skelett; **verworfen: Cloack3R ist nicht Urheber (stammt aus fremdem FPS-Asset), Ordner mit GESPERRT.txt markiert**), `javelinyu_nahkampf` (1), `drillimpact_psx_arme` (18; nur Bewegungsvorlage, Netz 1256 Dreiecke PSX-Stil darf nicht ins Spiel) · je `info.json` mit Nennung | 🟡 CC BY 4.0 (PSX-Arme: Sketchfab Free Standard) · roh, von AR geholt 6.12. | AR (Umwandlung auf LS-Mensch), WD (Einbau Nahkampf) · QS: Lizenz ok als Vorlage (Nennung in LIZENZEN.md beim Einbau); gesperrt (Vorschau fehlt) |
 | Mixamo | noch nicht geholt | Adobe-Mixamo-Bedingungen | AR · wartet auf Lords Login |
 
 **Ausgeschlossen (nicht verwenden, Lord-Regeln):** rotes Wrack, Crushed Classic, Traktor-Scan, Bus House, Bus Depot, `Rusty_stove_photogrammetry`, Old Abandoned Rusty Cars.
@@ -120,3 +120,4 @@ Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemb
 | 6.12. 17:39 | QS: Nahkampf-Pakete Lizenz ok (Vorlage), Katana gesperrt (Herkunft), M4/xidePunk gesperrt bis info.json | AS, AR |
 | 6.12. 17:39 | QS: M4/xidePunk Lizenz frei; Manny-Arme aus xidePunk nicht ins Spiel | AS, AR, WD |
 | 6.12. 17:40 | WZ: Glock 21, M1911, Revolver .357, MP5A5, P90, FAL (rot) + Welt-LODs 50/15 % für alle | WD, TA (Glock 78,8k), QS |
+| 6.12. 17:40 | AR: Katana verworfen (Fremdherkunft bestätigt), Epic-/PSX-Netze werden nicht verwendet | QS |
