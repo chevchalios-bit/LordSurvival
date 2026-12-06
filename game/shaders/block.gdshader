@@ -213,10 +213,28 @@ void fragment() {
 			col = mix(col, col * 1.12, konus * filt);
 			orm.r *= 1.0 - 0.5 * anker * filt;
 		} else if (n.y > 0.0) {
-			// Estrich: geglättet, etwas dunkler und glatter, Kellenbögen
+			// Estrich (Bau-QS P2: kaum vom Wandbeton zu unterscheiden): eigener, feinerer Zementton statt Scanstruktur,
+			// dunkler und wärmer, deutlich glatter, Kellenbögen, Schwindfugen im 3-m-Raster
 			float kelle = vnoise(fp * vec2(3.0, 9.0) + vnoise(fp * 1.3) * 2.0);
-			col *= 0.88 + 0.1 * kelle - 0.25 * lunk2 * filt;
-			orm.g = clamp(orm.g - 0.18 + 0.08 * kelle, 0.35, 1.0);
+			vec3 estrich = vec3(0.30, 0.29, 0.27) * (0.92 + 0.12 * vnoise(fp * 0.8)) * (0.94 + 0.08 * kelle);
+			col = mix(col, estrich, 0.65) * (1.0 - 0.25 * lunk2 * filt);
+			vec2 sf = fract(fp / 3.0);
+			float schwind = 1.0 - smoothstep(0.0, 0.0025, min(min(sf.x, 1.0 - sf.x), min(sf.y, 1.0 - sf.y)) * 3.0);
+			col *= 1.0 - 0.45 * schwind * filt;
+			orm.g = clamp(orm.g - 0.3 + 0.08 * kelle, 0.3, 1.0);
+			nw = normalize(mix(nw, n, 0.6));   // geglättet: Scan-Relief stark gemindert
+		} else {
+			// Decke (Bau-QS P2: ohne Schalung): Brettschalung 0,15 m breit, Stöße versetzt, Holzmaserung abgeformt
+			float bb = 0.15;
+			float reihe = floor(fp.y / bb);
+			float lauf = fp.x + hash2(vec2(reihe, 3.0)).x * 4.0;
+			float stoss = fract(lauf / 4.0);
+			float fuge = 1.0 - smoothstep(0.0, 0.006, min(fract(fp.y / bb), 1.0 - fract(fp.y / bb)) * bb);
+			float sfuge = 1.0 - smoothstep(0.0, 0.004, min(stoss, 1.0 - stoss) * 4.0);
+			float maser = vnoise(vec2(lauf * 1.5, fp.y * 60.0)) * 0.6 + vnoise(vec2(lauf * 0.4, fp.y * 25.0)) * 0.4;
+			col *= (0.93 + 0.1 * hash2(vec2(reihe, floor(lauf / 4.0))).x) * (0.94 + 0.1 * maser * filt);
+			col *= 1.0 - 0.35 * max(fuge, sfuge) * filt;
+			col *= 1.0 - (0.4 * lunk + 0.3 * lunk2) * filt;
 		}
 	}
 	col *= COLOR.rgb;
