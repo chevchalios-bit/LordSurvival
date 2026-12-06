@@ -40,7 +40,7 @@ public sealed class SaveData
     public string Seed;
     public int WorldSize;
     public string Generator;
-    public string Profile = "LordSurvival";
+    public string Profile = SaveSystem.DefaultProfile;   // Spielprofil, beim Anlegen der Welt festgelegt (Vorspann: verbindliche Spielprofile)
     public double GameMinutes;
     public double RealPlaySeconds;
     public string Weather;
@@ -105,7 +105,44 @@ public sealed class SaveData
 /// </summary>
 public sealed class SaveSystem
 {
-    public const int FormatVersion = 1;
+    /// <summary>2 = M2-0.27: Profil „UL“, Stationen mit Bestand, Bauteile aus Stationen, Schnellleiste.</summary>
+    public const int FormatVersion = 2;
+    /// <summary>Spielprofile: UL (Regeln nach Undead-Legacy-Vorbild, Standard) und Vanilla (Grundspiel, noch nicht spielbar).</summary>
+    public const string DefaultProfile = "UL";
+    public static readonly string[] Profiles = { "UL", "Vanilla" };
+    public static readonly string[] PlayableProfiles = { "UL" };
+
+    /// <summary>Geprüfte Migration älterer Stände auf das aktuelle Format. Gibt eine Liste der Änderungen zurück, null bei Fehler.</summary>
+    public static List<string> Migrate(SaveData d, out string error)
+    {
+        error = null;
+        var notes = new List<string>();
+        if (d.FormatVersion < 2)
+        {
+            // v1 → v2: Profil benennen, Bestände anlegen, nicht mehr gültige Aufträge an Stationen erstatten, unbekannte Gegenstände entfernen
+            if (d.Profile == null || d.Profile == "LordSurvival") { d.Profile = "UL"; notes.Add("Profil auf UL gesetzt"); }
+            foreach (var st in d.Stations.Append(d.Hand).Where(x => x != null))
+            {
+                st.Stock ??= new(); st.Output ??= new(); st.Queue ??= new();
+                for (int k = st.Queue.Count - 1; k >= 0; k--)
+                {
+                    var job = st.Queue[k];
+                    var r = Craft.All.FirstOrDefault(x => x.Id == job.Recipe && x.Station == st.Kind);
+                    if (r != null) continue;
+                    var old = Craft.All.FirstOrDefault(x => x.Id == job.Recipe);
+                    if (old != null)
+                        foreach (var (id, n) in old.In) st.Output[id] = st.Output.GetValueOrDefault(id) + n * job.Count;
+                    st.Queue.RemoveAt(k);
+                    notes.Add($"Auftrag {job.Recipe} an {st.Kind} erstattet (Rezept jetzt an anderer Station)");
+                }
+            }
+            foreach (var id in d.Inventory.Keys.Where(k => !Inventory.Defs.ContainsKey(k)).ToList()) { d.Inventory.Remove(id); notes.Add($"unbekannter Gegenstand {id} entfernt"); }
+            d.FormatVersion = 2;
+        }
+        if (!Profiles.Contains(d.Profile)) { error = $"unbekanntes Spielprofil {d.Profile}"; return null; }
+        if (!PlayableProfiles.Contains(d.Profile)) { error = $"Spielprofil {d.Profile} ist in dieser Version noch nicht spielbar"; return null; }
+        return notes;
+    }
     public int KeepGenerations = 10;
     public readonly string Dir;
 
@@ -212,6 +249,7 @@ public sealed class SaveSystem
             if (Hash(env.Payload) != env.Sha256) { error = "Prüfsumme stimmt nicht"; return false; }
             data = JsonSerializer.Deserialize<SaveData>(env.Payload, Opts);
             if (data == null || string.IsNullOrEmpty(data.Seed)) { error = "Pflichtfelder fehlen"; return false; }
+            if (Migrate(data, out error) == null) { data = null; return false; }
             return true;
         }
         catch (Exception e) { error = e.Message; return false; }
@@ -238,9 +276,10 @@ public sealed class SaveSystem
                 res.Data = d; res.File = f; res.UsedFallback = res.Defective.Count > 0;
                 return res;
             }
-            string bad = f + ".defekt";
-            try { File.Move(f, bad, true); } catch { }
-            res.Defective.Add($"{Path.GetFileName(f)}: {err}");
+            // nicht kaputt, nur unpassend (neueres Format, anderes Profil): Datei unverändert lassen
+            bool incompatible = err != null && (err.StartsWith("Formatversion") || err.Contains("Spielprofil"));
+            if (!incompatible) { try { File.Move(f, f + ".defekt", true); } catch { } }
+            res.Defective.Add($"{Path.GetFileName(f)}: {err}" + (incompatible ? " (unverändert gelassen)" : ""));
         }
         return res;
     }

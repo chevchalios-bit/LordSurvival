@@ -46,6 +46,7 @@ public static class Trade
         ["konserve"] = 12, ["wasser"] = 10, ["brunnenwasser"] = 3, ["verband"] = 14, ["schiene"] = 22, ["stoff"] = 4,
         ["schrott"] = 5, ["holz"] = 3, ["rohr"] = 18, ["vorschlaghammer"] = 140, ["spitzhacke"] = 95, ["schaufel"] = 60,
         ["sicherung"] = 40, ["antibiotika"] = 75, ["forschungsakte"] = 160, ["laborbesteck"] = 70,
+        ["stein"] = 2, ["lehm"] = 2, ["naegel"] = 3, ["brett"] = 4, ["holzkohle"] = 4, ["blech"] = 12, ["kochtopf"] = 35, ["zement"] = 10,
     };
 
     /// <summary>Händlerruf: Stufen 0–4 ab 0/3/8/15/25 Punkten. Jede Stufe macht 4 % billiger und zahlt 4 % mehr; ab Stufe 2 Ware der nächsten Händlerstufe.</summary>
@@ -74,6 +75,7 @@ public static class Trade
         void Add(string id, int min, int max, double chance = 1) { if (r.Chance(chance)) s[id] = r.Int(min, max + 1); }
         Add("konserve", 4, 10); Add("wasser", 4, 10); Add("verband", 2, 6); Add("stoff", 3, 8); Add("holz", 5, 12);
         Add("schiene", 1, 3, 0.7); Add("schrott", 3, 8, 0.6); Add("sicherung", 1, 2, 0.4);
+        Add("stein", 4, 12, 0.8); Add("naegel", 6, 20, 0.6); Add("kochtopf", 1, 1, 0.4); Add("brett", 4, 12, 0.5);
         if (tier >= 2) { Add("antibiotika", 1, 3, 0.8); Add("schaufel", 1, 1, 0.7); Add("spitzhacke", 1, 1, 0.5); Add("rohr", 1, 2, 0.6); }
         if (tier >= 2) { Add("vorschlaghammer", 1, 1, 0.35); Add("laborbesteck", 1, 2, 0.3); }
         if (tier >= 3) { Add("vorschlaghammer", 1, 2, 0.6); Add("forschungsakte", 1, 1, 0.25); Add("antibiotika", 2, 4, 0.9); }
