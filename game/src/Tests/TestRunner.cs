@@ -78,6 +78,7 @@ public static class TestRunner
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
+        Run(BunkerSealed);
         Run(QuestsTest);
         Run(HouseZombies);
         Run(WaterTest);
@@ -1870,6 +1871,67 @@ public static class TestRunner
     }
 
     // Kapitel 01c: Gegner in Anlagen finden über Türen zum Spieler, Sperre hält sie zurück
+    private static void BunkerSealed()
+    {
+        // Lord 6.12. (PC-Bild): Löcher im Bunker, Blick ins Freie. Jede Raumwand und Decke muss geschlossen sein, ausgenommen Türen und Schacht.
+        var problems = new List<string>();
+        int checkedPts = 0;
+        foreach (var seed in new[] { "LORD-16", "E5", "K9" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            var iw = new InteractWorld();
+            foreach (var b in w.Bunkers)
+            {
+                var st = BunkerFactory.Build(w, b, 0, new List<BuildingFactory.ContainerInfo>(), iw);
+                var boxes = st.Pieces.Where(p => p.Alive && p.Kind == PieceKind.Box).Select(p => (p.C - p.S / 2 - Vector3.One * 0.02f, p.C + p.S / 2 + Vector3.One * 0.02f)).ToList();
+                bool Solid(Vector3 q) { foreach (var (a, c) in boxes) if (q.X >= a.X && q.X <= c.X && q.Y >= a.Y && q.Y <= c.Y && q.Z >= a.Z && q.Z <= c.Z) return true; return false; }
+                var below = w.Bunkers.Where(x => x.Above == b.Id).ToList();
+                int holes = 0; string first = null;
+                for (int ri = 0; ri < b.Rooms.Count; ri++)
+                {
+                    var wr = b.WorldRect(b.Rooms[ri]);
+                    // Wände: Punkte auf der Raumgrenze in 1,9 m Höhe (über Türsturz), dazu 0,5 m außerhalb der Tür nur, wenn dort kein Raum liegt
+                    foreach (float yy in new[] { b.FloorY + 2.4f, b.FloorY + 1.0f })
+                        for (float t = 0.25f; t < wr.Size.X + wr.Size.Y; t += 0.5f)
+                            foreach (int side in new[] { 0, 1, 2, 3 })
+                            {
+                                Vector3 q;
+                                if (side < 2) { if (t >= wr.Size.X) continue; q = new Vector3(wr.Position.X + t, yy, side == 0 ? wr.Position.Y : wr.End.Y); }
+                                else { if (t >= wr.Size.Y) continue; q = new Vector3(side == 2 ? wr.Position.X : wr.End.X, yy, wr.Position.Y + t); }
+                                checkedPts++;
+                                if (Solid(q)) continue;
+                                // Türöffnung: Nachbarpunkte beiderseits gehören zu Räumen dieser Anlage
+                                var n = side < 2 ? new Vector3(0, 0, 0.4f) : new Vector3(0.4f, 0, 0);
+                                bool inA = b.RoomAt(q.X + n.X, q.Z + n.Z) >= 0, inB = b.RoomAt(q.X - n.X, q.Z - n.Z) >= 0;
+                                if (inA && inB) continue;
+                                holes++; first ??= $"{b.TierName} {b.Id} Raum {ri} Wand bei {q.X:0.0}/{q.Y:0.0}/{q.Z:0.0}";
+                            }
+                    // Decke
+                    for (float x = wr.Position.X + 0.25f; x < wr.End.X; x += 0.5f)
+                        for (float z = wr.Position.Y + 0.25f; z < wr.End.Y; z += 0.5f)
+                        {
+                            checkedPts++;
+                            var q = new Vector3(x, b.FloorY + Bunker.RoomH + Bunker.Slab / 2, z);
+                            if (Solid(q) || b.ShaftRect.Grow(0.05f).HasPoint(new Vector2(x, z))) continue;
+                            holes++; first ??= $"{b.TierName} {b.Id} Raum {ri} Decke bei {x:0.0}/{z:0.0}";
+                        }
+                    // Boden (außer Schacht einer tieferen Ebene)
+                    for (float x = wr.Position.X + 0.25f; x < wr.End.X; x += 0.5f)
+                        for (float z = wr.Position.Y + 0.25f; z < wr.End.Y; z += 0.5f)
+                        {
+                            checkedPts++;
+                            var q = new Vector3(x, b.FloorY - Bunker.Slab / 2, z);
+                            if (Solid(q) || below.Any(c => c.ShaftRect.Grow(0.05f).HasPoint(new Vector2(x, z)))) continue;
+                            holes++; first ??= $"{b.TierName} {b.Id} Raum {ri} Boden bei {x:0.0}/{z:0.0}";
+                        }
+                }
+                if (holes > 0) problems.Add($"{seed}: {first} (+{holes - 1})");
+            }
+        }
+        Check("Bunker geschlossen: Wände, Decken und Böden ohne Löcher (außer Türen und Schacht), 3 Seeds", problems.Count == 0,
+            problems.Count == 0 ? $"{checkedPts} Prüfpunkte" : $"{problems.Count} Anlagen: " + string.Join("; ", problems.Take(5)));
+    }
+
     private static void BunkerZombies()
     {
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });

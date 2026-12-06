@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.33.0-cp";
+    public const string Version = "M2-0.34.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -244,7 +244,7 @@ public partial class Main : Node3D
             float hmax = -1e9f;
             for (int a = -1; a <= 24; a++) for (int b = -1; b <= 14; b++) hmax = MathF.Max(hmax, _w.Height(bx + a, bz + b));
             int y0 = (int)MathF.Floor(hmax);
-            var mats = new[] { BMat.Holz, BMat.Ziegel, BMat.Beton, BMat.Blech };
+            var mats = new[] { BMat.Holz, BMat.Ziegel, BMat.Putz, BMat.Beton, BMat.Stahlbeton, BMat.Blech, BMat.Stahl };
             int ns = System.Enum.GetValues<BShape>().Length;
             for (int a = -1; a <= ns * 2; a++) for (int b = -1; b <= mats.Length * 2 - 1; b++)
                 _build.Add(new BuildRec { X = bx + a, Y = y0, Z = bz + b, Shape = BShape.Block, Mat = BMat.Beton, Hp = 1e9f, Grounded = true });
@@ -260,17 +260,18 @@ public partial class Main : Node3D
                 {
                     bool rim = a == 0 || a == 4 || b == 0 || b == 4;
                     if (!rim) continue;
-                    if (b == 0 && a == 2 && y <= 2) continue;   // Tür
+                    if (b == 0 && a == 2 && y <= 2) { _build.Add(new BuildRec { X = hx + a, Y = y0 + y, Z = hz + b, Shape = BShape.Tuerrahmen, Mat = BMat.Holz, Hp = 1e9f, Grounded = true }); continue; }   // Tür
                     bool win = y == 2 && ((b == 0 && (a == 1 || a == 3)) || ((a == 0 || a == 4) && b == 2));
                     int rot = (a == 0 || a == 4) && b != 0 && b != 4 ? 1 : 0;
-                    _build.Add(new BuildRec { X = hx + a, Y = y0 + y, Z = hz + b, Shape = win ? BShape.Fenster : BShape.Block, Mat = win ? BMat.Holz : BMat.Ziegel, Rot = rot, Hp = 1e9f, Grounded = true });
+                    _build.Add(new BuildRec { X = hx + a, Y = y0 + y, Z = hz + b, Shape = win ? BShape.Fenster : BShape.Block, Mat = win ? BMat.Holz : BMat.Putz, Rot = rot, Hp = 1e9f, Grounded = true });
                 }
             for (int st = 0; st < 3; st++) _build.Add(new BuildRec { X = hx + 3, Y = y0 + 1 + st, Z = hz + 1 + st, Shape = BShape.Treppe, Mat = BMat.Holz, Rot = 0, Hp = 1e9f, Grounded = true });
             for (int a = 0; a < 5; a++)
             {
-                _build.Add(new BuildRec { X = hx + a, Y = y0 + 4, Z = hz + 0, Shape = BShape.Schraege, Mat = BMat.Holz, Rot = 0, Hp = 1e9f, Grounded = true });
-                _build.Add(new BuildRec { X = hx + a, Y = y0 + 4, Z = hz + 4, Shape = BShape.Schraege, Mat = BMat.Holz, Rot = 2, Hp = 1e9f, Grounded = true });
-                for (int b = 1; b <= 3; b++) _build.Add(new BuildRec { X = hx + a, Y = y0 + 4, Z = hz + b, Shape = b == 2 ? BShape.Halbblock : BShape.Platte, Mat = BMat.Holz, Rot = 0, Hp = 1e9f, Grounded = true });
+                void R(int dy, int b, BShape sh, int rot) => _build.Add(new BuildRec { X = hx + a, Y = y0 + 4 + dy, Z = hz + b, Shape = sh, Mat = BMat.Holz, Rot = rot, Hp = 1e9f, Grounded = true });
+                R(0, 0, BShape.Schraege, 0); R(0, 4, BShape.Schraege, 2);
+                R(0, 1, BShape.Block, 0); R(0, 3, BShape.Block, 0); R(1, 1, BShape.Schraege, 0); R(1, 3, BShape.Schraege, 2);
+                R(0, 2, BShape.Block, 0); R(1, 2, BShape.Block, 0); R(2, 2, BShape.Dachfirst, 0);
             }
             _build.Settle();
             float EyeH(Vector2 e, float up) => y0 + 1f + up - _w.Height(e.X, e.Y);
@@ -859,6 +860,33 @@ public partial class Main : Node3D
                     GD.Print($"RAUCHTEST M4: Bauen Prompt „{bpr[..Math.Min(40, bpr.Length)]}…“, Setzen {(e0 ?? "ok")}/{(e1 ?? "ok")}/{(e2 ?? "ok")}, Teile {built}, Stütze zerstört {res.Destroyed}, eingestürzt {fell}, neu {(e3 ?? "ok")}, jetzt {_build.Alive}");
                     _smokeBuilds = _build.Alive;
                 }
+                // h8) Blockkatalog: geformte Blöcke, Kollision je 16-m-Abschnitt, Treffer findet das Teil, nach Zerstören frei
+                {
+                    var pp = _player.GlobalPosition;
+                    int gx = (int)MathF.Floor(pp.X) - 6, gz = (int)MathF.Floor(pp.Z) - 6;
+                    int gy = (int)MathF.Floor(_w.Height(gx, gz)) + 3;
+                    var swc = System.Diagnostics.Stopwatch.StartNew();
+                    int first = _build.Recs.Count;
+                    for (int a = 0; a < 8; a++) for (int b = 0; b < 8; b++)
+                        _build.Add(new BuildRec { X = gx - a, Y = gy, Z = gz - b, Shape = (BShape)(3 + (a + b) % 7), Mat = BMat.Ziegel, Rot = a & 3, Hp = 500, Grounded = true });
+                    double addMs = swc.Elapsed.TotalMilliseconds;
+                    await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                    await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                    // Halbblock (Form 3) bei a=0,b=0: von oben treffen
+                    int rec0 = first, pid0 = _build.PieceOfRec(rec0);
+                    Godot.Collections.Dictionary Down() { var q = PhysicsRayQueryParameters3D.Create(new Vector3(gx + 0.5f, gy + 0.9f, gz + 0.5f), new Vector3(gx + 0.5f, gy - 0.2f, gz + 0.5f)); q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() }; return GetWorld3D().DirectSpaceState.IntersectRay(q); }
+                    var h1 = Down();
+                    int hitPid = h1.Count > 0 && h1["collider"].AsGodotObject() == _build.St.Body ? _build.St.PieceFromHit(h1) : -1;
+                    float hitY = h1.Count > 0 ? ((Vector3)h1["position"]).Y - gy : -1;
+                    _build.St.Kill(pid0);
+                    await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                    await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                    var h2 = Down();
+                    bool freed = h2.Count == 0 || h2["collider"].AsGodotObject() != _build.St.Body || _build.St.PieceFromHit(h2) != pid0;
+                    GD.Print($"RAUCHTEST Blockwelt: 64 Formblöcke in {addMs:0} ms, Abschnitte {_build.St.ChunkCount}, Treffer Teil {hitPid == pid0} (Höhe {hitY:0.00}), nach Zerstören frei {freed}");
+                    for (int k = first + 1; k < _build.Recs.Count; k++) if (_build.Recs[k].Alive) _build.St.Kill(_build.PieceOfRec(k), false);
+                    _build.Settle();
+                }
             }
             // i) Gebäudeauftrag mit Stufe: Wächter erscheinen beim Annähern, alle besiegen → erfüllt
             var qg = _w.Quests.Where(q => q.AtBuilding && q.Type == QuestType.Raeumen && _quests.IsOpen(q)).OrderByDescending(q => q.Tier).First();
@@ -1204,7 +1232,7 @@ public partial class Main : Node3D
         {
             if (e.IsActionPressed("angriff")) { PlaceBuild(); GetViewport().SetInputAsHandled(); return; }
             if (e.IsActionPressed("bau_form")) { _bShape = (BShape)(((int)_bShape + 1) % Blocks.Keys.Length); return; }
-            if (e.IsActionPressed("bau_material")) { _bMat = (BMat)(((int)_bMat + 1) % 4); return; }
+            if (e.IsActionPressed("bau_material")) { _bMat = (BMat)(((int)_bMat + 1) % System.Enum.GetValues<BMat>().Length); return; }
             if (e.IsActionPressed("bau_drehen")) { _bRot = (_bRot + 1) & 3; return; }
             if (e.IsActionPressed("bau_rueckbau")) { BuildAction(true); return; }
             if (e.IsActionPressed("bau_reparieren")) { BuildAction(false); return; }
@@ -2047,11 +2075,10 @@ public partial class Main : Node3D
         if (col == null) return;
         if (col.HasMeta("structure") && col is StaticBody3D body)
         {
-            int shapeIdx = r["shape"].AsInt32();
-            uint owner = body.ShapeFindOwner(shapeIdx);
-            if (body.ShapeOwnerGetOwner(owner) is not Node sn || !sn.HasMeta("piece")) return;
             var st = _structs[col.GetMeta("structure").AsInt32()];
-            var pc = st.Pieces[sn.GetMeta("piece").AsInt32()];
+            int pid = st.PieceFromHit(r);
+            if (pid < 0) return;
+            var pc = st.Pieces[pid];
             var res = st.Damage(pc.Id, StructureDamage(pc.Mat));
             if (res.Indestructible) { _hud.Message(pc.Mat == Mat.Facade ? "Stahlbeton. Ohne Sprengstoff kein Durchkommen." : "Zu massiv für Handwerkzeug.", _now, 2); return; }
             if (res.Destroyed && st != _build.St) _build.MarkDirty(at);   // Bauten auf dem Gebäude prüfen
@@ -2517,9 +2544,8 @@ public partial class Main : Node3D
         var r = RayFromCam(5f);
         if (r.Count == 0 || r["collider"].AsGodotObject() is not StaticBody3D body || !body.HasMeta("structure")) return -1;
         if (body.GetMeta("structure").AsInt32() != _build.St.Id) return -1;
-        uint owner = body.ShapeFindOwner(r["shape"].AsInt32());
-        if (body.ShapeOwnerGetOwner(owner) is not Node sn || !sn.HasMeta("piece")) return -1;
-        return _build.RecOfPiece(sn.GetMeta("piece").AsInt32());
+        int pid = _build.St.PieceFromHit(r);
+        return pid < 0 ? -1 : _build.RecOfPiece(pid);
     }
 
     private bool GroundedAt((int x, int y, int z) c)

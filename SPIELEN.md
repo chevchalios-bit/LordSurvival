@@ -1,5 +1,7 @@
 # LordSurvival – Testversion spielen
 
+**Aktualisieren:** Doppelklick auf `Aktualisieren.bat` im Ordner `I:\LordSurvival`. Holt den neuesten Stand (git pull), importiert neue Modelle, baut den Code und exportiert `builds\LordSurvival.exe` neu. Ohne diesen Schritt startet `Spielen.bat` die alte .exe.
+
 **Starten:** Doppelklick auf `Spielen.bat` im Ordner `I:\LordSurvival`.
 Die Datei startet `builds\LordSurvival.exe`. Fehlt die .exe, startet sie das Spiel ersatzweise mit dem mitgelieferten Godot.
 Das Spiel öffnet im Fenster (1600 × 900). Mit Alt+Enter wechselst du in den Vollbildmodus und wieder zurück.
@@ -19,7 +21,7 @@ Spielstände liegen unter `%APPDATA%\Godot\app_userdata\LordSurvival\saves`. Das
 | E | benutzen: Türen, Luken, Regale, Kisten, Aushang, Aufträge, Geräte |
 | F | Lampe an/aus |
 | Tab oder I | Rucksack: Inhalt, Benutzen, Bausätze aufstellen, Forschungsunterlagen lesen; Reiter Herstellen (Handarbeit) |
-| B | Baumodus an/aus: Linksklick setzen, Q Form (Block/Boden/Wand), T Material (Holz/Blech), R drehen, X Rückbau, G reparieren |
+| B | Baumodus an/aus: Linksklick setzen, Q Form (12 Formen), T Material (7 Materialien), R drehen, X Rückbau, G reparieren |
 | J | Tagebuch: Herausforderungen und Schatzkarten |
 | 1 | Konserve essen |
 | 2 | Wasser trinken |
