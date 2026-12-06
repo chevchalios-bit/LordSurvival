@@ -40,7 +40,15 @@ Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das 
 
 12 und 12a: Die Oberfläche orientiert sich sehr stark an Undead Legacy, mit eigenen Grafiken.
 
-13e und 13f: Neue Rollen UI-Designer und VFX Artist. Der Beta-Test läuft in der Cloud, der PC dient der Leistungsmessung. Entwicklungsstand und Reihenfolge aktualisiert.
+02: Spielermodell mit Animationen in der Ich-Perspektive (bei Gelegenheit), Leiter flüssig benutzbar.
+
+04c und 04d: Asset-Pipeline mit Megascans, Poly Haven, Unreal 5.8 nur für Unreal-Pakete, Texturen in 2K. Blocktexturen nahtlos ohne Kachelmuster.
+
+10: Zombies laufen über Brücken und Auffahrten.
+
+12a: Schnellleiste mit 10 Plätzen, Hauptmenü mit Hintergrundbild, Karte als Luftbild im Kartenfenster nach Vorbild. Die UI-Tafeln sind abgenommen.
+
+13e und 13f: Neue Rollen UI-Designer, VFX Artist und Technical Artist für Optik und Bildqualität. Der Beta-Test läuft in der Cloud und prüft auch die Optik anhand von Screenshots, der PC dient der Leistungsmessung. Entwicklungsstand und Reihenfolge aktualisiert.
 
 Änderungen in Version 17
 
@@ -193,6 +201,14 @@ Abnahme
 Bewegung
 
 Gehen, Sprinten, Ducken, Springen, Klettern, Schwimmen und Fahrzeugwechsel verbinden. Kollision, Fallhöhe, Atemluft, Traglast und Ausdauer beeinflussen die jeweils zulässige Bewegung.
+
+Spielermodell · neu in v18 · bei Gelegenheit
+
+Die Spielfigur erhält ein eigenes Modell mit Animationen. In der Ich-Perspektive stehen Arme und Hände im Fokus: Greifen, Schlagen, Bauen, Klettern und Benutzen sind sichtbar animiert. Beim Blick nach unten ist der eigene Körper zu sehen. Umsetzung bei Gelegenheit, nach den Spielinhalten.
+
+Leiter · neu in v18
+
+Leitern lassen sich flüssig benutzen: hinauf, hinunter, mittendrin anhalten, oben und unten ohne Hängenbleiben ein- und aussteigen und von der Leiter abspringen.
 
 Versorgung
 
@@ -358,6 +374,10 @@ Asset-Quellen · neu in v18
 
 Blockoberflächen stammen aus Megascans. Die Lizenz für die Verwendung in Godot wird vor jedem Kauf geprüft und in LIZENZEN.md festgehalten. Daz 3D ist für Massen-Zombies verworfen. Zum Testen dienen Zombies aus MakeHuman/MPFB (CC0) mit Mixamo-Animationen, professionelle Modelle folgen für die Endfassung. Alle gekauften oder gewählten Assets müssen optisch aus einem Guss sein und dürfen nicht zusammengewürfelt wirken. Von neuen sichtbaren Inhalten werden immer Vorschaubilder erstellt.
 
+Asset-Pipeline · neu in v18
+
+Quelldateien aus Megascans und Poly Haven liegen unverändert in einem Ordner _quellen, getrennt von den aufbereiteten Spieldateien. Texturen kommen in 2K ins Spiel. Unreal Engine 5.8 wird nur für Pakete genutzt, die es ausschließlich als Unreal-Projekt gibt. Der Export daraus läuft per Remote Control auf dem PC des Auftraggebers. Jede Quelle steht mit Lizenz in LIZENZEN.md.
+
 04d Blockbaukasten und Gebäude aus Blöcken · neu in v18
 
 Grundsatz
@@ -371,6 +391,10 @@ Es gibt mindestens so viele Blockvarianten wie im Vorbild, lieber mehr. Als Verg
 Formgenaue Kollision
 
 Blöcke, Möbel und Stationen haben eine Kollision nach ihrer tatsächlichen Form, keine Würfel-Kollision. Treppen haben ein Stufenprofil, Schrägen einen Keil, Platten und Wände flache Körper. Möbel und Stationen erhalten eine passende Hülle aus ihrem Modell. Man kann unter einem Tisch hindurchkriechen und neben einem Ofen stehen, wo Platz ist.
+
+Nahtlose Texturen
+
+Blocktexturen sind nahtlos. Auch über viele Blöcke hinweg darf kein sichtbares Kachelmuster entstehen. Dafür werden die Oberflächen über Weltkoordinaten oder triplanar projiziert und mit Verfahren gegen Kachelwiederholung kombiniert, etwa zufälliger Versatz, Drehung und Mischung mehrerer Varianten. Eine Wand aus zwanzig Blöcken wirkt wie eine durchgehende Fläche.
 
 Deko
 
@@ -553,6 +577,10 @@ Biome, Tageszeit, Gebäudegruppen, wandernde Horden, anlockende Aktivitäten, Wi
 Wahrnehmung
 
 Geräusch, Sicht, Licht, Haltung und letzte bekannte Position koppeln. Wege nach Geländeänderungen neu bewerten. Bewegung, Hindernisinteraktion, Trefferreaktion und Animation zwischen Clients synchronisieren.
+
+Wege über Bauwerke · neu in v18
+
+Zombies laufen über Brücken, Auffahrten, Rampen und Treppen und finden so auch Wege auf Autobahn und Brücken. Sie fallen nicht durch, bleiben nicht an Kanten hängen und laufen nicht in die Luft.
 
 Konflikte
 
@@ -1086,7 +1114,19 @@ Rucksack mit Herstellung nach 08, Ausrüstung und Charakter, Stationsfenster, H�
 
 Vorgehen
 
-Der UI-Designer legt je Fenster eine Vergleichstafel an: Vorbild als interne Referenz neben dem eigenen Entwurf. Erst nach Abnahme der Tafel wird das Fenster umgesetzt.
+Der UI-Designer legt je Fenster eine Vergleichstafel an: Vorbild als interne Referenz neben dem eigenen Entwurf. Erst nach Abnahme der Tafel wird das Fenster umgesetzt. Die ersten UI-Tafeln hat der Auftraggeber am 06.12.2026 abgenommen.
+
+Schnellleiste
+
+Der Gürtel beziehungsweise die Schnellleiste hat 10 Plätze. Sie werden mit den Tasten 1 bis 9 und 0 gewählt, außerdem mit dem Mausrad.
+
+Hauptmenü
+
+Ein richtiges Hauptmenü mit Hintergrundbild aus der eigenen Welt und Menüpunkten wie im Vorbild: neues Spiel, fortsetzen, laden, Koop, Optionen, Mitwirkende und Beenden. Die Optionen umfassen Grafik nach 10e, Anzeige, Ton, Steuerung und Spiel.
+
+Karte
+
+Das Kartenfenster entspricht in Aufbau und Bedienung dem Kartenfenster des Vorbilds. Es zeigt aber keine Pixelkarte, sondern ein detailliertes Luftbild der tatsächlichen Welt mit Gelände, Wald, Straßen, Gewässern und Gebäuden, aufgedeckt nach Kartenwissen. Wegpunkte, Marker, Aufträge und Händler liegen darüber.
 
 Abnahme
 
@@ -1230,11 +1270,15 @@ Legt Regeln, Balance, Zahlen, Auftragsinhalte und Texte fest. Nimmt Regelverhalt
 
 Grafiker · geändert in v18
 
-Verantwortet Modelle, Materialien, Licht und Konzeptgrafiken nach 04a bis 04c. Nimmt sichtbare Änderungen mit Darstellungstest und Vergleichsbildern ab.
+Verantwortet Modelle und Konzeptgrafiken nach 04a bis 04c. Nimmt neue Modelle mit Darstellungstest und Vergleichsbildern ab.
 
 UI-Designer · neu in v18
 
 Verantwortet Oberfläche und HUD nach 12 und 12a: Fensteraufbau, Bedienung, Symbole, Schrift und Vergleichstafeln zum Vorbild Undead Legacy. Nimmt jede Änderung an der Oberfläche ab.
+
+Technical Artist · neu in v18
+
+Verantwortet Optik und Bildqualität: Licht, Schatten, Shader, Materialien, Nachbearbeitung, Himmel und Wetter, also alles Optische nach 04a bis 04d und 10e. Betreut die Asset-Pipeline einschließlich Unreal-Export per Remote Control. Nimmt jede optische Änderung mit Darstellungstest, Vergleichsbildern und Leistungsmessung ab.
 
 VFX Artist · neu in v18
 
@@ -1250,7 +1294,7 @@ Misst CPU, GPU, Speicher, Ladezeiten und Bildzeiten und trennt Messung von Vermu
 
 Beta-Tester · geändert in v18
 
-Spielt den integrierten Stand in der Cloud, reproduziert Fehler mit Schritten und prüft die Verständlichkeit. Der PC des Auftraggebers dient nur der Leistungsmessung.
+Spielt den integrierten Stand in der Cloud, reproduziert Fehler mit Schritten und prüft die Verständlichkeit. Prüft auch die Optik anhand von Screenshots, etwa Löcher in Gelände und Gebäuden, Figuren in T-Pose, HUD am Bildrand, Brücken und Leitern. Der PC des Auftraggebers dient nur der Leistungsmessung.
 
 Programmierer
 
@@ -1258,7 +1302,7 @@ Liefern abgegrenzte Änderungen an einer Komponente mit passenden Tests. Sie neh
 
 Abnahme nach Aufgabenart · geändert in v18
 
-Neue Gebäudeart: Designer, Grafiker, Performance und Beta. Neue Auftragsart: Designer, Beta und Controller. Leistungsänderung: Performance und Beta. Neue Klänge: Sound Artist und Beta. Speicherstand: Controller und Beta. Meilenstein: alle Rollen und zuletzt der Auftraggeber. Änderung an der Oberfläche: UI-Designer und Beta. Neue Effekte, Blut und Gore: VFX Artist, Performance und Beta.
+Neue Gebäudeart: Designer, Grafiker, Performance und Beta. Neue Auftragsart: Designer, Beta und Controller. Leistungsänderung: Performance und Beta. Neue Klänge: Sound Artist und Beta. Speicherstand: Controller und Beta. Meilenstein: alle Rollen und zuletzt der Auftraggeber. Änderung an der Oberfläche: UI-Designer und Beta. Neue Effekte, Blut und Gore: VFX Artist, Performance und Beta. Optik, Licht, Shader und Materialien: Technical Artist, Performance und Beta.
 
 Dokumente
 
