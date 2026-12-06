@@ -520,3 +520,7 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - TA Ziegel NF 12/m + Schaden-Shader in Arbeit (TA-zerstoerung-041).
 - Liste M: Maßstabsbild FOV ≤50°.
 - In Arbeit/neu ohne Meldung: W1 3e73396, A1 R3 0ecca15, Kisten e218a06 (bank_holz nur Deko).
+
+### 23:01 Ober-QS
+- ENDFREIGABE PR #15 c68da8b (Merge mit/nach 0.41), PR #16 497b8e1 (vor 0.41 möglich). SCAR-H Bilder Endfreigabe (Faktor 1,0, kurzer Mod-Schaft P2).
+- Händler v3 P1 M-18 Füße −3 cm. fab_kisten Maßstab frei (Bild/Bau weiter gesperrt). Schaubild Haus vorab gesperrt.
