@@ -86,7 +86,8 @@ P=teil['bullet'][0]; mp=np.array(dreh['Magazin'])
 pp,nn,uu,ii=entdoppeln(P-mp,teil['bullet'][1],teil['bullet'][2]); uu=uu.copy(); uu[:,1]=1-uu[:,1]; dreiecke['Patrone']=len(P)//3
 k['Patrone']=g.knoten('Patrone',mesh=g.netz('Patrone',pp,nn,uu,ii,mat),eltern=k['Magazin'])
 for n,p in marker.items(): g.knoten(n,t=p,eltern=wurzel,extras={'marker':True})
-for n,p in marker_ref.items(): g.knoten(n,t=p,eltern=wurzel,extras={'marker':True,'nur_bezug':True})
+# QS 6.12.: Bezugsmarker nicht mehr ins GLB (nur im Bericht)
+#for n,p in marker_ref.items(): g.knoten(n,t=p,eltern=wurzel,extras={'marker':True,'nur_bezug':True})
 
 # ---------- Animationen der Waffenteile aus den Izayo-Clips (Armkurven werden NICHT uebernommen)
 nodes={n['path'].split('PH_RightHand/')[-1]:n for n in rig['nodes'] if 'GUNRIGHT' in n['path']}

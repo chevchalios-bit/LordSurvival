@@ -100,6 +100,7 @@
   "RepairTools": "ulmResourceSuperiorRepairKit",
   "HoldType": "75"
  },
+ "eigene_eigenschaften": {},
  "zielen": {
   "zoom_fov": null
  },
@@ -2506,6 +2507,8 @@
   }
  },
  "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck im Spiel erfuellen (Schalldaempfer leiser, grosses Magazin mehr Patronen, Lampe, Laser, Visiere usw.). Werte = Lords Original aus der 7DtD-Mod.",
+ "hinweis_marker": null,
+ "fremdmarken": "Spielwaffe aus Cyberpunk 2077 (CD Projekt): Name/Schriftzug MALORIAN, Arasaka (Visier, Anbauteilnamen), MAGRAIL-Schriftzug auf Holovisier und Lampe. Privat ok, vor jeder Weitergabe ersetzen (ROT).",
  "lizenz": {
   "modell": "Fallout-4-Mod 'Cyberpunk 2077 - Malorian Arms 3516' (Nexus), Nachbau einer CD-Projekt-Waffe: ROT, nur privat, vor jeder Weitergabe ersetzen",
   "texturen": "aus derselben Mod: ROT",

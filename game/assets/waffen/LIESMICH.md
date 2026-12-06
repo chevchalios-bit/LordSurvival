@@ -46,3 +46,17 @@ Lord 6.12.: Jedes Anbauteil soll im Spiel seinen Zweck erfüllen. Schalldämpfer
 - Patronenzustand wie in Lords Mod: geladen = `Huelse_k` + `Geschoss_k` sichtbar, abgeschossen = nur `Huelse_k`, leer = beides aus. Nachladen einzeln, je Patrone 0,85 s, Feuertaste bricht ab.
 - 2 Anbauteile: Rotpunkt (`Visier_Rotpunkt` + `Schiene_Oben`, Marker `Visier_Rotpunkt_Punkt`) und Lampe (`Lampe`, Marker `Lichtpunkt_Lampe`). Grundwaffe ohne beides.
 - Keine Bewegungsdaten in Lords Mod (nutzte Grundspiel-Arme); `revolver357_anim_vorlage.json` beschreibt nur die Abläufe.
+
+## HK MP5A5, Stand 6.12.2026
+- Knoten: `Rahmen` (mit Vordergriff), `Spannschieber` (Spannhebel vorn links, Marker `Spannhebel`), `Magazinschacht` mit `Magazin`.
+- Keine eigenen Anbauteile in Lords Mod. Erlaubt sind nur Grundspiel-Seitenteile (Lampe/Laser, Marker `Seite_Anbau`); Visiere, Schalldämpfer, fremde Magazine und Schaft sind gesperrt.
+- `Hand_L` liegt mittig am Vordergriff (Lords Mod: linke Faust am Vordergriff). Kimme/Korn sind aus der Geometrie geschätzt; Lords Zielwerte stehen in `hinweis_marker`.
+
+## FN P90, Stand 6.12.2026
+- Knoten: `Rahmen` (Metallteile), `Gehaeuse_Standard` und 9 Lackierungen `Gehaeuse_<Name>` (je ein ganzes Gehäuse, ersetzt das Standardgehäuse), `Abzugteil`, `Spannschieber`, `Magazin` (liegt oben) mit `Zubringer`.
+- 16 Anbauteile: 3 Visiere (`Visier_UH1/PK06/OKP7`, je `Visier_*_Punkt`; das Notvisier `Visier_Kimme_Korn` wird dabei ausgeblendet), 4 Mündungsteile (`Muendung_*` je Teil), 9 Lackierungen. Dazu Grundspiel-Laser und -Lampe links am Visiergehäuse (`Seite_Anbau`, `Lichtpunkt_Seite`).
+
+## FN FAL, Stand 6.12.2026
+- Knoten: `Rahmen` (Gehäuse, Griff, Schaft), `Spannhebel_Teil`, `Magazinschacht` mit `Magazin_20` (Standard), `Magazin_30`, `Magazin_60`, `Magazin_Regenbogen`; `Handschutz_Standard` bzw. `Handschutz_Einhorn` mit `Einhorn_Horn`; `Muendungsbremse` (Standard) oder `Schalldaempfer`; `Zweibein`, `Lampe`, `Laser`, `Visier_Reflex/Holo/Punkt`.
+- 10 Anbauteile mit Lords Werten. Marker: `Visier_*_Punkt` je Visier, `Lichtpunkt_Lampe`, `Laserpunkt`, `Muendung_Schalldaempfer`. Hände und Abzug sind geschätzt.
+- Lords Mod hatte in der Ich-Sicht Izayo-Arme; diese sind nicht übernommen (ROT, Arme kommen von der neuen Spielfigur).

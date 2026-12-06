@@ -338,7 +338,7 @@
  "varianten": {},
  "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Werte = Lords Original. Grundwaffe ohne Rotpunkt, Schiene und Lampe. Keine Grundspiel-Anbauteile (Lords Mod sperrt sie).",
  "hinweis_marker": "Kimme/Korn aus Lords Modellmessung (LIESMICH: Kimmenboden/Korn oben); Visierlinie ca. 1,8 Grad zur Laufachse. Trommelkammer k: Huelse_k/Geschoss_k, Winkel 90+45*k Grad um die Trommelachse.",
- "fremdmarken": null,
+ "fremdmarken": "S&W-Logo und Schriftzug am Lauf/Rahmen, Beschriftung 'MADE IN USA' (Herstellermarke Smith & Wesson). Privat ok, vor Weitergabe ersetzen.",
  "lizenz": {
   "modell": "Sketchfab 'low-poly-revolver-357-magnum-game-ready-2' (Ordnername); Urheber/Lizenz nicht im Kit vermerkt -> vorsorglich ROT bis geklaert",
   "texturen": "aus demselben Modell: vorsorglich ROT",

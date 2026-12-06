@@ -175,7 +175,7 @@ if 'Hand_L' not in mk:
         mk['Hand_L']=[0.0,round(float(sel[:,1].min()),5),round(float(sel[:,2].mean()),5)]
 magn=[n for n,(e,r) in namen.items() if r=='magazin']
 if 'Hand_L_Magazin' not in mk and magn:
-    v=geo([gr for gr,(n,_,_) in kn.items() if n==magn[0]]); mk['Hand_L_Magazin']=[round(float(v[:,0].mean()),5),round(float(v[:,1].min()),5),round(float(v[:,2].mean()),5)]
+    v=geo([gr for gr,(n,e,_) in kn.items() if n==magn[0] or e==magn[0]]); mk['Hand_L_Magazin']=[round(float(v[:,0].mean()),5),round(float(v[:,1].min()),5),round(float(v[:,2].mean()),5)]
 if 'Auswurf' not in mk:
     vn=[n for n,(e,r) in namen.items() if r in ('schlitten','verschluss')]
     v=geo([gr for gr,(n,_,_) in kn.items() if n==vn[0]]) if vn else rahmen

@@ -184,8 +184,8 @@
   ]
  },
  "handschutz_z": [
-  0.25,
-  0.4
+  -0.48,
+  -0.28
  ],
  "clips": {
   "datei": "Data/clips/tar_clips.json",

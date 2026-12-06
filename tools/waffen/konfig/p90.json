@@ -1,0 +1,500 @@
+{
+ "key": "p90",
+ "name": "FN P90",
+ "kategorie": "Maschinenpistole",
+ "name_knoten": "P90",
+ "kit": "P90_Kit",
+ "parts_json": "Data/p90/parts.json",
+ "parts_dir": "Data/p90/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_FNP90/Config",
+ "pack_json": "Data/pack.json",
+ "item": "gunHandgunT3FNP90",
+ "eigene_props_praefix": [
+  "P90"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords P90_Kit (7DtD-Mod); Modell, Texturen, Klaenge aus der Fallout-4-Mod 'Combined Arms Expansion Pack' (P90nv), laut Lords items.xml nur privat",
+ "knoten": {
+  "Handle": [
+   "Rahmen",
+   null,
+   "rahmen"
+  ],
+  "p90_body": [
+   "Gehaeuse_Standard",
+   "Rahmen",
+   "rahmen"
+  ],
+  "Trigger": [
+   "Abzugteil",
+   "Rahmen",
+   "abzug"
+  ],
+  "ChargeHandle": [
+   "Spannschieber",
+   "Rahmen",
+   "verschluss"
+  ],
+  "p90_mag": [
+   "Magazin",
+   "Rahmen",
+   "magazin"
+  ],
+  "p90_mag>P9Follow": [
+   "Zubringer",
+   "Magazin",
+   "teil"
+  ],
+  "p90_fh": [
+   "Muendungsfeuerdaempfer",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_irons": [
+   "Visier_Kimme_Korn",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_uh1": [
+   "Visier_UH1",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_pk06": [
+   "Visier_PK06",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_okp7": [
+   "Visier_OKP7",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_supp": [
+   "Schalldaempfer",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_supph": [
+   "Schalldaempfer_Schwer",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_hera": [
+   "Muendungsbremse_Hera",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_pws": [
+   "Muendungsbremse_PWS",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_cartouche": [
+   "Gehaeuse_Cartouche",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_olive": [
+   "Gehaeuse_Oliv",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_spray": [
+   "Gehaeuse_Spray",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_sweden": [
+   "Gehaeuse_Schweden",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_woodland": [
+   "Gehaeuse_Woodland",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_eventhorizon": [
+   "Gehaeuse_EventHorizon",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_hallowed": [
+   "Gehaeuse_Hallowed",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_snakehead": [
+   "Gehaeuse_SnakeHead",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_uni": [
+   "Gehaeuse_Uni",
+   "Rahmen",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Magazin": [
+   7e-05,
+   0.0496,
+   -0.31118
+  ],
+  "Spannschieber": [
+   0.0,
+   0.016,
+   -0.11
+  ]
+ },
+ "anbau": {
+  "Gehaeuse_Standard": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Muendungsfeuerdaempfer": {
+   "platz": "muendung",
+   "standard": true,
+   "hinweis": "wird von jedem Muendungsteil ersetzt"
+  },
+  "Visier_Kimme_Korn": {
+   "platz": "visier",
+   "standard": true,
+   "hinweis": "Notvisier im Visiergehaeuse; wird ausgeblendet, wenn ein Visier eingebaut ist"
+  },
+  "Visier_UH1": {
+   "platz": "visier"
+  },
+  "Visier_PK06": {
+   "platz": "visier"
+  },
+  "Visier_OKP7": {
+   "platz": "visier"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_Schwer": {
+   "platz": "muendung"
+  },
+  "Muendungsbremse_Hera": {
+   "platz": "muendung"
+  },
+  "Muendungsbremse_PWS": {
+   "platz": "muendung"
+  },
+  "Gehaeuse_Cartouche": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Oliv": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Spray": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Schweden": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Woodland": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_EventHorizon": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Hallowed": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_SnakeHead": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Uni": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.02019,
+   0.02034
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0,
+   0.02019,
+   0.23541
+  ],
+  "Muendung_Schalldaempfer_Schwer": [
+   0.0,
+   0.02019,
+   0.32707
+  ],
+  "Muendung_Hera": [
+   0.0,
+   0.02019,
+   0.08712
+  ],
+  "Muendung_PWS": [
+   0.0,
+   0.02019,
+   0.07554
+  ],
+  "Visier_UH1_Punkt": [
+   3e-05,
+   0.14257,
+   -0.08352
+  ],
+  "Visier_PK06_Punkt": [
+   -8e-05,
+   0.12528,
+   -0.1359
+  ],
+  "Visier_OKP7_Punkt": [
+   -0.0019,
+   0.12197,
+   -0.08286
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.13504,
+   -0.06134
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.128,
+   -0.183
+  ],
+  "Abzug": [
+   -0.00012,
+   -0.00944,
+   -0.14528
+  ],
+  "Hand_L_Magazin": [
+   7e-05,
+   0.0593,
+   -0.20857
+  ],
+  "Seite_Anbau": [
+   -0.045,
+   0.0705,
+   -0.125
+  ],
+  "Lichtpunkt_Seite": [
+   -0.0449,
+   0.0695,
+   -0.0114
+  ]
+ },
+ "geschaetzt": [
+  "Visier_Kimme"
+ ],
+ "handschutz_z": [
+  -0.17,
+  -0.06
+ ],
+ "clips": {
+  "datei": "Data/clips/smg_clips.json",
+  "quelle": "7DtD-Grundspiel SMG-Nachladen (TFP), aus Lords Kit: ROT, nur Timing-Vorlage",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Bolt": "Spannschieber",
+   "Handle/Clip": "Magazin"
+  },
+  "abbild": {
+   "Reload": "nachladen"
+  },
+  "ohne_drehung": [
+   "Spannschieber",
+   "Magazin"
+  ]
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "hinweis": "Vorlage Vanilla-SMG (TFP). Echte P90: Magazin liegt oben, wird hinten angehoben und nach hinten oben entnommen; Lords Mod hat dafuer eigene Arme/IK (P90Arms.cs, P90ReloadData.cs, nicht uebernommen)"
+  },
+  "durchladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Spannschieber unten seitlich (beidseitig) nach hinten"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. 16 eigene Anbauteile (3 Visiere, 4 Muendungsteile, 9 Lackierungen) mit Lords Werten. Dazu Grundspiel-Laser und -Lampe links am Visiergehaeuse (Marker Seite_Anbau, Licht ab Lichtpunkt_Seite, liegend -90 Grad). Grundspiel-Muendungsbremse, Laufverlaengerung, Magazin und Schaft sind gesperrt.",
+ "hinweis_marker": "Muendung_* je Muendungsteil (Lords P90Muzzle). Visier_*_Punkt = Leuchtpunkt. Kimme geschaetzt (Ring hinten im Visiergehaeuse).",
+ "fremdmarken": "FN-Herstellermarke moeglich; Modell aus Fallout-4-Mod. Privat ok, vor Weitergabe ersetzen.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'Combined Arms Expansion Pack' (P90nv): ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "7DtD-Grundspiel SMG (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "mods": {
+  "modP90SightUH1": {
+   "art": "visier_holo",
+   "platz": "visier",
+   "knoten": [
+    "Visier_UH1"
+   ],
+   "wirkung": "Holosun-UH1-Holovisier, Notvisier aus, genauer beim Zielen (Marker Visier_UH1_Punkt)"
+  },
+  "modP90SightPK06": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_PK06"
+   ],
+   "wirkung": "PK-06-Rotpunkt, Notvisier aus (Marker Visier_PK06_Punkt)"
+  },
+  "modP90SightOKP7": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_OKP7"
+   ],
+   "wirkung": "OKP-7-Rotpunkt, Notvisier aus (Marker Visier_OKP7_Punkt)"
+  },
+  "modP90Suppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Schalldaempfer: leiser (eigene gedaempfte Schussklaenge p90_fire_s_*), weniger Schaden ohne Perk, kuerzere Reichweite (Marker Muendung_Schalldaempfer)"
+  },
+  "modP90SuppressorHeavy": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_Schwer"
+   ],
+   "wirkung": "Schwerer Schalldaempfer mit DTK-2: leiser, weniger Rueckstoss, etwas traeger (Marker Muendung_Schalldaempfer_Schwer)"
+  },
+  "modP90BrakeHera": {
+   "art": "muendungsbremse",
+   "platz": "muendung",
+   "knoten": [
+    "Muendungsbremse_Hera"
+   ],
+   "wirkung": "Muendungsbremse: weniger senkrechter Rueckstoss (Marker Muendung_Hera)"
+  },
+  "modP90BrakePWS": {
+   "art": "muendungsbremse",
+   "platz": "muendung",
+   "knoten": [
+    "Muendungsbremse_PWS"
+   ],
+   "wirkung": "Muendungsbremse: weniger Rueckstoss senkrecht und seitlich (Marker Muendung_PWS)"
+  },
+  "modP90SkinCartouche": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Cartouche"
+   ],
+   "wirkung": "Lackierung Cartouche, nur Optik"
+  },
+  "modP90SkinOlive": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Oliv"
+   ],
+   "wirkung": "Lackierung Oliv, nur Optik"
+  },
+  "modP90SkinSpray": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Spray"
+   ],
+   "wirkung": "Lackierung Spray, nur Optik"
+  },
+  "modP90SkinSweden": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Schweden"
+   ],
+   "wirkung": "Lackierung Schweden, nur Optik"
+  },
+  "modP90SkinWoodland": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Woodland"
+   ],
+   "wirkung": "Lackierung Woodland, nur Optik"
+  },
+  "modP90SkinEventHorizon": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_EventHorizon"
+   ],
+   "wirkung": "Lackierung EventHorizon, nur Optik"
+  },
+  "modP90SkinHallowed": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Hallowed"
+   ],
+   "wirkung": "Lackierung Hallowed, nur Optik"
+  },
+  "modP90SkinSnakeHead": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_SnakeHead"
+   ],
+   "wirkung": "Lackierung SnakeHead, nur Optik"
+  },
+  "modP90SkinUni": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Uni"
+   ],
+   "wirkung": "Lackierung Uni, nur Optik"
+  },
+  "modGunLaserSight": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Grundspiel-Laser links am Visiergehaeuse (Marker Seite_Anbau, liegend)"
+  },
+  "modGunFlashlight": {
+   "art": "lampe",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Grundspiel-Lampe links am Visiergehaeuse, Licht ab Marker Lichtpunkt_Seite"
+  }
+ }
+}

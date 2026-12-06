@@ -543,6 +543,8 @@
  "grundspiel_anpassungen": {},
  "varianten": {},
  "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck im Spiel erfuellen. Werte = Lords Original aus der 7DtD-Mod.",
+ "hinweis_marker": null,
+ "fremdmarken": null,
  "lizenz": {
   "modell": "Fallout-4-Mod 'Rainier AK' (Nexus): ROT, nur privat, vor jeder Weitergabe ersetzen",
   "texturen": "aus derselben Mod: ROT",
