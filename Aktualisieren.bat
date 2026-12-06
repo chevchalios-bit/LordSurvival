@@ -1,6 +1,13 @@
 @echo off
 rem LordSurvival aktualisieren: neuesten Stand holen, Modelle importieren, Spiel neu bauen
-cd /d "%~dp0"
+rem git pull kann diese Datei waehrend des Laufs ersetzen; deshalb laeuft sie aus einer Kopie im Temp-Ordner.
+if /i not "%~1"=="--kopie" (
+  copy /y "%~f0" "%TEMP%\LordSurvival_Aktualisieren.bat" >nul
+  call "%TEMP%\LordSurvival_Aktualisieren.bat" --kopie "%~dp0"
+  exit /b
+)
+set "ROOT=%~2"
+cd /d "%ROOT%"
 echo [1/3] Neuesten Stand von GitHub holen ...
 git pull
 if not "%ERRORLEVEL%"=="0" (
@@ -34,7 +41,7 @@ set TRY=0
 set /a TRY+=1
 "%GODOT%" --headless --verbose --path game --import >"%TEMP%\ls_import.log" 2>&1
 if not "%ERRORLEVEL%"=="0" (
-  echo Import abgebrochen (Code %ERRORLEVEL%), Versuch %TRY% von 3.
+  echo Import abgebrochen mit Fehlercode %ERRORLEVEL%, Versuch %TRY% von 3.
   if %TRY% LSS 3 goto import
   echo Import ist dreimal abgestuerzt. Protokoll: %TEMP%\ls_import.log
   pause
@@ -47,9 +54,9 @@ if exist builds\LordSurvival.exe move /y builds\LordSurvival.exe builds\LordSurv
 set TRY=0
 :export
 set /a TRY+=1
-"%GODOT%" --headless --verbose --path game --export-release "Windows Desktop" "%~dp0builds\LordSurvival.exe" >"%TEMP%\ls_export.log" 2>&1
+"%GODOT%" --headless --verbose --path game --export-release "Windows Desktop" "%ROOT%builds\LordSurvival.exe" >"%TEMP%\ls_export.log" 2>&1
 if not "%ERRORLEVEL%"=="0" (
-  echo Export abgebrochen (Code %ERRORLEVEL%), Versuch %TRY% von 3.
+  echo Export abgebrochen mit Fehlercode %ERRORLEVEL%, Versuch %TRY% von 3.
   if %TRY% LSS 3 goto export
 )
 if not exist builds\LordSurvival.exe (
