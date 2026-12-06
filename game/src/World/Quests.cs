@@ -381,7 +381,6 @@ public static class QuestGen
                 q.Title = "Schutzraum aufspüren";
                 q.Text = $"„Vor dem Ausbruch haben sie heimlich einen Schutzraum gebaut, {where}, ungefähr {d50:0} m Richtung {dir}. Finde den Zugang. Dann wissen wir, wohin wir fliehen können.“";
                 q.DoneText = "„Es gibt ihn wirklich! Das spricht sich schnell herum. Nimm dir etwas aus der Ablagekiste.“";
-                q.Tier = Math.Max(1, q.Tier - 1);
                 break;
             case QuestType.Raeumen:
                 q.Title = "Anlage räumen";
@@ -437,23 +436,21 @@ public static class QuestGen
         else
         {
             q.Cargo = Cargos[r.Int(0, Cargos.Length)];
-            q.Count = tier >= 3 ? ClearCount[tier - 2] : 0;     // ab Stufe 3 bewacht
+            q.Count = ClearCount[tier];                          // Wächter je Stufe nach 09a (3, 5, 8, 12, 18, 26)
             q.Title = "Aus dem Haus holen";
             q.Text = $"„In {what} {where} ({loc}) liegt noch {q.Cargo}, in der hinteren Ecke auf dem Boden. Bring es mir. {danger}“";
             q.DoneText = "„Danke. Mehr als das ist uns von früher nicht geblieben. Nimm dir etwas.“";
         }
         q.Rewards = RewardsFor(tier);
-        if (t == QuestType.Bergen && tier < MaxTier && r.Chance(0.3)) MakeUrgent(q, r);
+        if (t == QuestType.Bergen && r.Chance(0.3)) MakeUrgent(q, r);
         return q;
     }
 
     private static void MakeUrgent(QuestDef q, Rng r)
     {
-        q.TimeLimit = 12 + r.Int(0, 3) * 6;
-        q.Tier = Math.Min(MaxTier, q.Tier + 1);
+        q.TimeLimit = 12 + r.Int(0, 3) * 6;                 // Eile ist ein Zeitlimit, die Stufe bleibt nach 09a
         q.Title = "Eilig: " + q.Title;
         q.Text += $" Es eilt: Du hast {q.TimeLimit:0} Stunden.";
-        q.Rewards = RewardsFor(q.Tier);
     }
 
     private static string Dist(QuestBoard board, Vector2 to)

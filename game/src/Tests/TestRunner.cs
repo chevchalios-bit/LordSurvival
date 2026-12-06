@@ -70,6 +70,7 @@ public static class TestRunner
         Run(InfectionTest);
         Run(MigrationTest);
         Run(ProgressionTest);
+        Run(DurabilityTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -502,6 +503,32 @@ public static class TestRunner
         if (RoadWear.Import(w4, "kaputt!")) problems.Add("defekte Daten angenommen");
         Check("Straßenverschleiß (M2-25): Zeit, Witterung, Klasse, Nutzung, Speichern", problems.Count == 0,
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
+    }
+
+    private static void DurabilityTest()
+    {
+        // Gegenstände (Kapitel 06/08): Qualität, Zustand, Verschleiß, Bruch, Wartung, Speichern
+        var inv = new Inventory();
+        inv.Add("rohr", 1, 1); inv.Add("rohr", 1, 4); inv.Add("holz", 5);
+        bool sync = inv.Inst["rohr"].Count == 2 && !inv.Inst.ContainsKey("holz");
+        bool best = inv.Best("rohr").Q == 4 && Craft.Damage(inv) > Craft.BaseDamage("rohr");
+        int uses = 0;
+        while (!inv.Wear("rohr") && uses < 10000) uses++;
+        bool broke = inv.Count("rohr") == 1 && inv.Best("rohr").Q == 1 && uses > 200 * (0.7f + 0.15f * 4) - 3 && uses < 200 * (0.7f + 0.15f * 4) + 3;
+        var b = inv.Best("rohr"); b.Cond = 0.2f;
+        bool worn = MathF.Abs(inv.Effect("rohr") - Inventory.QualityFactor(1) * 0.75f) < 0.001f;
+        inv.Add("rohr", 1, 3);
+        inv.Take("rohr", 1);                                   // das abgenutzteste geht zuerst
+        bool takeWorst = inv.Count("rohr") == 1 && inv.Best("rohr").Q == 3;
+        var exp = inv.ExportDurables();
+        var inv2 = new Inventory(); inv2.Add("rohr", 1); inv2.LoadDurables(exp);
+        bool save = inv2.Best("rohr").Q == 3;
+        bool quality = Craft.QualityOf(StationKind.Schmiede) > Craft.QualityOf(StationKind.Hand);
+        var (mid, mn) = Craft.MaintainCost("spitzhacke");
+        bool maint = mid == "schrott" && mn > 0;
+        bool ok = sync && best && broke && worn && takeWorst && save && quality && maint;
+        Check("Gegenstände: Qualität, Zustand, Verschleiß, Bruch, Wartung, Speichern", ok,
+            ok ? $"Rohr Q4 hält {uses + 1} Schläge, abgenutzt ×0,75" : $"sync {sync} best {best} broke {broke} ({uses}) worn {worn} take {takeWorst} save {save}");
     }
 
     private static void ProgressionTest()

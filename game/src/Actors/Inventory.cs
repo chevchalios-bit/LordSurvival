@@ -7,6 +7,13 @@ namespace LordSurvival.Actors;
 
 public sealed record ItemDef(string Id, string Name, float Mass, string Use);
 
+/// <summary>Einzelstück eines haltbaren Gegenstands (Werkzeug, Waffe): Qualität 1–6 und Zustand 0–1 (Kapitel 06/08).</summary>
+public sealed class Durable
+{
+    public int Q = 2;
+    public float Cond = 1f;
+}
+
 /// <summary>Inventar mit Masse je Stapel und Tragfähigkeit (Kapitel 06, UL-Profil: Masse statt Plätze).</summary>
 public sealed class Inventory
 {
@@ -43,6 +50,7 @@ public sealed class Inventory
         ["schmiede"] = new("schmiede", "Schmiede (Bausatz)", 22.0f, "im Rucksack aufstellen"),
         ["chemiestation"] = new("chemiestation", "Chemiestation (Bausatz)", 12.0f, "im Rucksack aufstellen"),
         ["betonmischer"] = new("betonmischer", "Betonmischer (Bausatz)", 20.0f, "im Rucksack aufstellen"),
+        ["schlafsack"] = new("schlafsack", "Schlafsack", 1.8f, "auslegen: Bettplatz für den Wiedereinstieg"),
         ["kochtopf"] = new("kochtopf", "Kochtopf", 1.2f, "Zubehör für das Lagerfeuer"),
         ["stein"] = new("stein", "Stein", 1.2f, "Rohstoff aus dem Boden (Spitzhacke)"),
         ["lehm"] = new("lehm", "Lehm", 1.0f, "Rohstoff aus dem Boden (Schaufel)"),
@@ -69,19 +77,75 @@ public sealed class Inventory
 
     public int Count(string id) => Items.TryGetValue(id, out var n) ? n : 0;
 
-    public void Add(string id, int n)
+    /// <summary>Haltbarkeit in Einsätzen bei Qualität 2 (Schläge, Grabungen).</summary>
+    public static readonly Dictionary<string, int> Durability = new()
+    {
+        ["keule"] = 120, ["rohr"] = 200, ["machete"] = 300, ["schaufel"] = 250, ["spitzhacke"] = 250, ["vorschlaghammer"] = 300,
+    };
+    public static bool IsDurable(string id) => Durability.ContainsKey(id);
+    public static string QualityName(int q) => q switch { 1 => "notdürftig", 2 => "einfach", 3 => "ordentlich", 4 => "gut", 5 => "hervorragend", _ => "meisterhaft" };
+    /// <summary>Wirkung nach Qualität: Q1 0,93 … Q6 1,30.</summary>
+    public static float QualityFactor(int q) => 0.85f + 0.075f * q;
+
+    /// <summary>Einzelstücke je haltbarem Gegenstand; Anzahl stimmt immer mit Items überein.</summary>
+    public readonly Dictionary<string, List<Durable>> Inst = new();
+
+    /// <param name="q">Qualität neuer Werkzeuge/Waffen (0 = einfach)</param>
+    public void Add(string id, int n, int q = 0)
     {
         if (n <= 0) return;
         Items[id] = Count(id) + n;
+        if (IsDurable(id))
+        {
+            if (!Inst.TryGetValue(id, out var l)) Inst[id] = l = new();
+            for (int k = 0; k < n; k++) l.Add(new Durable { Q = q > 0 ? Math.Clamp(q, 1, 6) : 2 });
+        }
     }
 
+    /// <summary>Nimmt Stücke weg; bei Werkzeugen zuerst die abgenutztesten.</summary>
     public bool Take(string id, int n = 1)
     {
         if (Count(id) < n) return false;
         Items[id] -= n;
         if (Items[id] == 0) Items.Remove(id);
+        if (Inst.TryGetValue(id, out var l))
+        {
+            l.Sort((a, b) => a.Cond.CompareTo(b.Cond));
+            l.RemoveRange(0, Math.Min(n, l.Count));
+            if (l.Count == 0) Inst.Remove(id);
+        }
         return true;
     }
+
+    /// <summary>Das Stück, das benutzt wird: beste Qualität, dann bester Zustand.</summary>
+    public Durable Best(string id) => Inst.TryGetValue(id, out var l) && l.Count > 0 ? l.OrderByDescending(x => x.Q).ThenByDescending(x => x.Cond).First() : null;
+
+    /// <summary>Wirkfaktor des benutzten Stücks: Qualität, stark abgenutzt (unter 25 %) nur noch drei Viertel.</summary>
+    public float Effect(string id) => Best(id) is { } b ? QualityFactor(b.Q) * (b.Cond < 0.25f ? 0.75f : 1f) : 1f;
+
+    /// <summary>Verschleiß eines Einsatzes. Gibt true zurück, wenn das Stück dabei zerbricht (es verschwindet).</summary>
+    public bool Wear(string id, float uses = 1f)
+    {
+        var b = Best(id);
+        if (b == null) return false;
+        b.Cond -= uses / (Durability[id] * (0.7f + 0.15f * b.Q));
+        if (b.Cond > 0f) return false;
+        Inst[id].Remove(b);
+        if (Inst[id].Count == 0) Inst.Remove(id);
+        Items[id] -= 1;
+        if (Items[id] == 0) Items.Remove(id);
+        return true;
+    }
+
+    /// <summary>Gespeicherte Einzelstücke übernehmen (nur wenn die Anzahl passt).</summary>
+    public void LoadDurables(Dictionary<string, List<float[]>> d)
+    {
+        if (d == null) return;
+        foreach (var (id, list) in d)
+            if (Inst.TryGetValue(id, out var l) && l.Count == list.Count)
+                for (int k = 0; k < l.Count; k++) { l[k].Q = (int)list[k][0]; l[k].Cond = list[k][1]; }
+    }
+    public Dictionary<string, List<float[]>> ExportDurables() => Inst.ToDictionary(kv => kv.Key, kv => kv.Value.Select(x => new[] { (float)x.Q, x.Cond }).ToList());
 
     public static readonly string[] LootTables = { "haus", "scheune", "laden", "bunker_vorrat", "bunker_technik", "bunker_kranken", "bunker_lager", "keller",
         "bunker_labor", "bunker_archiv", "bunker_geheim", "bunker_sicherung", "kueche", "schlafzimmer", "lager", "werkstatt" };

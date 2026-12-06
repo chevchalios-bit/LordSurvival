@@ -1,10 +1,10 @@
-# Testbericht M2-0.27.0
+# Testbericht M2-0.27.1-cp
 
-Datum: 2026-12-06 06:18 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Threads · Modus: ohne Grafik
+Datum: 2026-12-06 06:25 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Threads · Modus: ohne Grafik
 
 | Ergebnis | Prüfung | Messwert |
 |---|---|---|
-| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash 7C970C7CD697C253, 36 Orte, Erzeugung 1087 ms |
+| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash 7C970C7CD697C253, 36 Orte, Erzeugung 1060 ms |
 | bestanden | Anderer Seed ergibt andere Welt | 0E46CE7D8E47C322 |
 | bestanden | Straßenhöhe stetig über Chunkgrenzen | größter Sprung je 0,5 m: 0.51 m |
 | bestanden | Siedlungsverteilung 01a über 5 Seeds | LORD-16: Stadt 1, Dörfer 4 (15/13/18/16 Gebäude), Weiler 8 (5/5/2/4/2/2/3/2), Einzellagen 21; A1: Stadt 1, Dörfer 5 (17/23/17/14/19 Gebäude), Weiler 9 (4/2/4/4/3/3/3/4/2), Einzellagen 22; B2: Stadt 1, Dörfer 5 (20/25/18/15/21 Gebäude), Weiler 9 (4/2/3/5/5/2/3/4/2), Einzellagen 21; C3: Stadt 1, Dörfer 7 (23/12/13/16/24/19/20 Gebäude), Weiler 9 (5/5/3/4/5/3/2/4/2), Einzellagen 22; D4: Stadt 1, Dörfer 6 (27/14/11/17/18/13 Gebäude), Weiler 6 (3/5/3/4/2/2), Einzellagen 22 |
@@ -18,7 +18,7 @@ Datum: 2026-12-06 06:18 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Th
 | bestanden | Beschädigte Kopie: Rückgriff auf älteren Stand, Kopie bleibt erhalten | geladen Spielminute 110, defekt: auto_000012.json: Prüfsumme stimmt nicht |
 | bestanden | Platzmangel: sichtbare Warnung, letzter gültiger Stand bleibt | Schreiben verweigert, Laden weiter möglich |
 | bestanden | Bildzeit-Auswertung (p99, Max, Ausreißer) | p99 7,00 ms, Max 20,0 ms, 1 Bild über Budget, Ergebnis "p99 erreicht, Ausreißer vorhanden" |
-| bestanden | Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick | Ø 0,322 ms, p99 0,570 ms, Max 2,179 ms; nah 132, mittel 145, fern 1223, jagend 94 |
+| bestanden | Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick | Ø 0,324 ms, p99 0,623 ms, Max 2,041 ms; nah 132, mittel 145, fern 1223, jagend 94 |
 | bestanden | Bunkerstufen 1–3 (01b/01c): Anzahl, Verbindung, Erdüberdeckung, Sperre nach Sicherung, Hinweis | LORD-16: S1 18, S2 11, S3 4; A1: S1 24, S2 13, S3 4; B2: S1 20, S2 17, S3 4; C3: S1 14, S2 10, S3 4; D4: S1 14, S2 13, S3 4 · LORD-16 mit Stromsperre: 12 · gleich bei gleichem Seed: ja |
 | bestanden | Bunkerstufen 4–5 (01c): Ebenen, Sektoren, Schächte, Geheimräume; Hauskeller | LORD-16: S4 2×2 Teile, S5 1×4 Teile; A1: S4 2×2 Teile, S5 1×4 Teile; B2: S4 2×2 Teile, S5 1×4 Teile; C3: S4 2×2 Teile, S5 1×4 Teile; D4: S4 2×2 Teile, S5 1×4 Teile; Hauskeller 115 in 2 Welten · Geheimräume 20, Labore/Archive 96, gleich bei gleichem Seed: ja |
 | bestanden | Straßennetz (01a): Rangordnung, alle Orte verbunden, Steigung je Klasse, keine Brüche | LORD-16: A2.7 R0.4 B2.5 U0.6 L4.2 K4.5 O24.4 F4.4 P0.7 km, Höfe ohne Weg 0, Querneigung>Grenze 4/2187; A1: A2.6 R0.4 B3.5 U1.9 L3.1 K5.6 O22.5 F3.5 P1.3 km, Höfe ohne Weg 0, Querneigung>Grenze 4/2149; B2: A2.7 R0.4 B4.2 U2.3 L3.1 K5.0 O21.4 F4.0 P1.9 km, Höfe ohne Weg 0, Querneigung>Grenze 3/2144; C3: A2.9 R0.7 B3.0 U0.6 L7.4 K6.3 O24.1 F4.0 P0.3 km, Höfe ohne Weg 0, Querneigung>Grenze 5/2445; D4: A2.8 R0.4 B3.3 U0.5 L5.5 K3.7 O22.4 F6.1 P1.1 km, Höfe ohne Weg 0, Querneigung>Grenze 3/2222 · Umgehungen 8, Rampen 22, Brücken 10 |
@@ -32,17 +32,18 @@ Datum: 2026-12-06 06:18 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Th
 | bestanden | Händlervermittlung: Aufträge je Händler, Stufen, Rufsperre, Lohn; Händlerruf mit Preisen und Angebot | Aufträge je Seed: LORD-16 12, A1 12, B2 12, C3 12, D4 12 |
 | bestanden | Automaten: an Hauswänden in Städten und Raststätte, Ware, Kauf, Aufbrechen nur mit Werkzeug | Automaten je Seed: LORD-16 10, A1 10, B2 10, C3 9, D4 12 |
 | bestanden | Schatzkarten: Verstecke im offenen Gelände, Hinweis, Beute, ausgrabbar; Herausforderungen | Karten: LORD-16 30/30, A1 30/30, B2 30/30, C3 30/30, D4 30/30 |
-| bestanden | Herstellung: Rezepte, Buchung, Fortschritt, Abbruch, Ausgabe, Schmiedebestand, Lagerfeuer mit Brennstoff und Kochtopf, Wissen, Bauteile an Stationen | 38 Rezepte an 6 Stationen |
+| bestanden | Herstellung: Rezepte, Buchung, Fortschritt, Abbruch, Ausgabe, Schmiedebestand, Lagerfeuer mit Brennstoff und Kochtopf, Wissen, Bauteile an Stationen | 39 Rezepte an 6 Stationen |
 | bestanden | Bauen: Bauteile aus Stationen, Halt und Kragarm (Holz 3, Blech 5), Einsturz, Traglast, Halt nach Graben, Hindernis, Rückbau, Reparatur, Aufwerten, Speichern | Plattform 5 Felder, Einsturz 7 Teile, Überlast 6 Teile, nach Graben 3 |
 | bestanden | Infektion: Biss, Fortschritt, Schaden ab 100 %, Antibiotika, Ausheilen | nach 15 min 51 %, Behandlung −60 |
 | bestanden | Spielprofil und Speicher-Migration v1 → v2 | 3 Änderungen, Profil UL, Vanilla gesperrt |
-| bestanden | Fortschritt: jedes Rezept, jede Station und jedes Bauteil bis zu einer Startquelle zurückverfolgbar | 38 Rezepte, 6 Stationen erreichbar; Lagerfeuer und Werkbank ohne Händler |
+| bestanden | Fortschritt: jedes Rezept, jede Station und jedes Bauteil bis zu einer Startquelle zurückverfolgbar | 39 Rezepte, 7 Stationen erreichbar; Lagerfeuer und Werkbank ohne Händler |
+| bestanden | Gegenstände: Qualität, Zustand, Verschleiß, Bruch, Wartung, Speichern | Rohr Q4 hält 260 Schläge, abgenutzt ×0,75 |
 | bestanden | Statik: Sturz, Decke und Dach stürzen ohne Träger ein, Fundament hält | Teilschaden ja, Sturz hält/fällt True/True, Decke hält bei 2 Wänden True, Einsturz mit Dach True (3 Teile), Trümmer 5 |
 | bestanden | Graben: Grube bis 6 m, Durchbruch öffnet Bunkerdecke | Durchbruch nach 8 Schlägen (OpenedBunker), freie Fläche 15 Schläge bis TooDeep, geänderte Punkte 2 |
 | bestanden | Bunkerzombies: Weg über Türen zum Spieler, keine Wände durchlaufen, Sperre hält | erreicht 23/23 Anlagen in ≤ 40 s, Bilder außerhalb 0, hinter Sperre geblieben 12/12 |
-| bestanden | Aufträge: Aushänge, 8 Auftragsarten Stufe 1–6, Eil- und Kombiaufträge, Belohnungswahl, Ablauf und Speicherstand | 75 Aushänge, 660 Aufträge in 5 Welten (Bergen 160, Strom 21, Raeumen 226, Liefern 75, Reparieren 58, Erkunden 36, Verteidigen 48, Suche 36; Stufen 1: 123, 2: 181, 3: 119, 4: 90, 5: 83, 6: 64); Eilaufträge 58, Kombi 17; Ablauf ok, Speichern ok |
+| bestanden | Aufträge: Aushänge, 8 Auftragsarten Stufe 1–6, Eil- und Kombiaufträge, Belohnungswahl, Ablauf und Speicherstand | 75 Aushänge, 660 Aufträge in 5 Welten (Bergen 161, Strom 22, Raeumen 228, Liefern 75, Reparieren 56, Erkunden 39, Verteidigen 47, Suche 32; Stufen 1: 127, 2: 193, 3: 109, 4: 95, 5: 75, 6: 61); Eilaufträge 59, Kombi 17; Ablauf ok, Speichern ok |
 | bestanden | Zombies betreten Häuser: Fenster, Tür einschlagen, wieder hinaus; nie in Wänden; Gebäudeschläfer | 654 Häuser, 4187 Öffnungen, Öffnungen gültig True; Fenster: drinnen nach 5.4 s, Angriff True; Tür: 15 Schläge, gebrochen nach 18.7 s, drinnen True; hinaus und Angriff True; Bilder in Wänden 0; Schläfer ruhen True, wachen auf True, in Häusern einer Kleinstadt 18, davon oben 2 (gültig True); Innenwände 175 in 160 Häusern, Weg durch 3 Räume True; Möbel 1321 (gültig True), Behälter 822 |
 
-**38 bestanden, 0 fehlgeschlagen** · Laufzeit 62.6 s
+**39 bestanden, 0 fehlgeschlagen** · Laufzeit 65.1 s
 
 Hinweis: Diese Tests laufen ohne Fenster. Sie belegen Generator, Logik, Speicherstände und CPU-Zeit der Zombie-Simulation, nicht die Bildzeiten bei 1440p.
