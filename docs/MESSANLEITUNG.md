@@ -47,8 +47,10 @@ Je Szene **dreimal Umschalt+F4 (je 10 Minuten)**. Den ersten Lauf nach dem Spiel
 | – | Schnelle Fahrt über Chunkgrenzen | **ungetestet**: es gibt noch keine Fahrzeuge (M3). Ersatzweise Sprint in Szene 2 |
 
 Bitte für jede Szene das Ergebnis aus der Meldung notieren oder einfach die Datei `messlaeufe.txt` schicken.
-Wir weisen zwei Dinge getrennt aus (10d Ziel und Freigabe). Erstens gilt die Szene als **erreicht**, wenn das 99. Perzentil höchstens 8,33 ms beträgt, sonst als **unterschritten**. Zweitens ist ein **echtes Minimum von 120 FPS bestätigt** nur in Läufen, in denen auch das längste Einzelbild höchstens 8,33 ms dauert.
+Wir weisen zwei Dinge getrennt aus (10d Ziel und Freigabe). Erstens gilt die Szene als **erreicht**, wenn das 99. Perzentil höchstens 6,99 ms beträgt, sonst als **unterschritten**. Zweitens ist ein **echtes Minimum von 143 FPS bestätigt** nur in Läufen, in denen auch das längste Einzelbild höchstens 6,99 ms dauert.
 
 ## Bewertung (wird von uns eingetragen)
 
-Für jede Szene: Durchschnitt, langsamstes Einsekundenfenster, 1-%-Low, 99. und 99,9. Perzentil, längstes Einzelbild, Bilder über 8,33 ms, Sekunden unter 120 FPS, Ursachen langsamer Bilder (aus der CSV). Getrennt nach Kaltstart und Nachladerucklern. Nur Solo, denn Host und Server folgen mit M7.
+Für jede Szene: Durchschnitt, langsamstes Einsekundenfenster, 1-%-Low, 99. und 99,9. Perzentil, längstes Einzelbild, Bilder über 6,99 ms, Sekunden unter 143 FPS, Ursachen langsamer Bilder (aus der CSV). Getrennt nach Kaltstart und Nachladerucklern. Nur Solo, denn Host und Server folgen mit M7.
+
+Ziel seit Master v18 (06.12.2026, Lord): 143 echte FPS bei 1440p, Bildbudget rund 6,99 ms (vorher 120 FPS / 8,33 ms).
