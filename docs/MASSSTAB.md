@@ -146,7 +146,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-15 | P2 | Händler v3: Oberarm 0,272 m, Soll bei 1,76 m etwa 0,28 bis 0,32. | Animations-Regie, Asset |
 | M-16 | erledigt | Fab-Kiste jetzt 1,00 × 0,66 × 0,67 (1 Feld), Maßstabsbilder nachgeliefert. | Kisten-Thread |
 | M-17 | erledigt / P2 | SCAR-H (7,62, 20er-Magazin): Lauf 0,41 bei Faktor 1,0 (Soll 0,406), Gehäuse+Lauf frei. Gesamt 0,822 nur durch Schaft → Teil „kurzer Schaft (Mod)“. P2 offen: Standardschaft in Echtlänge (eingeschoben ≈0,89 gesamt) nachliefern. Entscheidung Ober-QS 6.12. 22:56 | Waffen-Umwandlung |
-| M-18 | P1 | Händler v3: yMin −0,03, Füße 3 cm im Boden → Fußsohle auf 0 (Liste D). | Asset |
+| M-18 | erledigt (23:02, yMin 0,000) | Händler v3: yMin −0,03, Füße 3 cm im Boden → Fußsohle auf 0 (Liste D). | Asset |
 | M-19 | erledigt | AR181: Drei-Maß-Tabelle nachgetragen (Lauf 0,25 vs 0,26), Schaft „Designschaft (Mod)“. | Waffen-Umwandlung |
 | M-20 | erledigt (F3 86b98cc: Traufe 3,09) | Schaubild-Haus: Traufkante vor der Tür war ≈2,0 m (Überstand 1,0 m bei 1:1). Soll ≥2,2 m: Überstand kürzen oder Traufe höher. | Block-Designer, POI-Designer |
 | M-21 | P2 | Winchester 1867/1873: 1038 mm, Variante offen (Karabiner 20″ ≈990, Büchse 24″ ≈1090; 1250 = Musket 30″). Lauf ersatzweise Mündungsmarker bis Gehäusefront messen, Variante danach festlegen. | Waffen-Umwandlung |
