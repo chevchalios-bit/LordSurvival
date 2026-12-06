@@ -413,3 +413,15 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
   - Bodenschatten (TA)
 - Frei: Wetterklänge (technisch).
 - 20-min-Prüfung 19:35: main unverändert b8d8b73. Sechs neue Waffen: Lizenzeinträge fehlen auf GitHub (P1), die Bilder prüft die Bild-QS.
+
+## 19:35–19:58 Ober-QS
+- Lizenz für die 6 Pistolen und den Benelli ok (9bleiu 9db253a).
+- TA-Licht v2 6479f17 FREI: Wand 52 %, Kiste 40 %, Bodenschatten 36 %. Die 35-%-Regel gilt wieder ohne Ausnahme. Gegenlicht- und Seitenbild sind jetzt Pflicht (Durchsicht).
+- Gesperrt:
+  - Formenmenü PR #3 e38bd59 (Symbole, Zählung)
+  - PR #7 W2e (Messerwand, dunkles Rechteck)
+  - Spielbild von PR #14 (Handgelenk 88–93°). Die Griffe selbst sind frei.
+- 0.41: Plan beim Spiel-Thread. #13 frei, #12 raus, #3 und #11 bedingt. Endfreigabe nach Code-, Bau/Welt- und Bild-QS.
+- 20-min-Prüfung 19:58: main unverändert b8d8b73.
+- PR #16 Klang (d07e2a2/a79c0cc): Audiodateien und Lizenzen FREI (Ober-QS), der Code liegt bei der Code-QS.
+- Verteilt: poi-v1 an Bau/Welt und Bild, PR #10 cad0373 an Bild, PR #15 G-Teil an Code.
