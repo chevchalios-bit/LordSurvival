@@ -25,7 +25,7 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 
 **Vorschau-Regel (Lord 6.12. 17:57):** Vorschaubilder nur so, wie es im Spiel aussieht: in der Vorschau-Szene des TA mit Spiel-Shadern und Spiel-Licht. Blender-, Studio- oder Fremdbilder gelten nicht. „QS ok“ erst nach einem Spielbild. Einträge mit solchen Bildern sind mit **Vorschau nicht aus Spiel** markiert. Werkzeug (TA, Branch claude/project-thread-grj5i0, b681043): `game/assets/materials/spiel_vorschau.tscn` + `game/src/Render/SpielVorschau.cs`, Anleitung `docs/VORSCHAU.md`; Aufruf `… godot --rendering-driver vulkan --path game res://assets/materials/spiel_vorschau.tscn -- --inhalt res://pfad/modell.glb --name x` (Blöcke: `--bloecke ziegel --wand 4x3`).
 
-**Selbstprüfung (QS, 6.12. 18:03):** Jede Lieferung braucht `QS_CHECK.md` neben den Bildern (Liste aus Projektdateien `lordsurvival/qs/QS_PRUEFLISTEN.md`, mindestens Abschnitte A und B abgehakt). Ohne die Datei schickt der Verteiler die Lieferung sofort an den Absender zurück, sie geht nicht zur QS. Spalte „Selbstprüfung“ in Abschnitt 2 und 3. Seit 6.12. 19:34 gehört zu A und B der Pflichtpunkt **„Durchsicht und Löcher“** (Gegenlicht, Rückseite, Blick in Öffnungen; jede Durchsicht = P1): „ja“ gilt nur mit diesem Punkt, ältere Abgaben stehen als „ja (ohne Durchsicht)“.
+**Selbstprüfung (QS, 6.12. 18:03):** Jede Lieferung braucht `QS_CHECK.md` neben den Bildern (Liste aus Projektdateien `lordsurvival/qs/QS_PRUEFLISTEN.md`, mindestens Abschnitte A und B abgehakt). Ohne die Datei schickt der Verteiler die Lieferung sofort an den Absender zurück, sie geht nicht zur QS. Spalte „Selbstprüfung“ in Abschnitt 2 und 3. Seit 6.12. 19:34 gehört zu A und B der Pflichtpunkt **„Durchsicht und Löcher“** (Gegenlicht, Rückseite, Blick in Öffnungen; jede Durchsicht = P1): „ja“ gilt nur mit diesem Punkt, ältere Abgaben stehen als „ja (ohne Durchsicht)“. Nachweis: Die Vorschau-Szene rendert seit 19:50 zusätzlich „gegenlicht“ (Rückseite, Sonne dahinter, leicht von unten) und „seite“; dafür `SpielVorschau.cs` + `EnvController.cs` vom TA-Branch (6479f17) holen. Ohne beide Ansichten = P1.
 
 **Bilder an Lord (Lord 6.12. 19:33):** Kein Bild geht direkt an Lord, nur über die Ober-QS nach der Endfreigabe.
 
@@ -175,3 +175,4 @@ Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemb
 | 6.12. 19:33 | UE: Fab-Links Free City & Nature Sounds, Essential Ambience SFX | SOUND |
 | 6.12. 19:34 | Ober-QS: Bilder nur über Ober-QS an Lord; neuer Pflichtpunkt Durchsicht und Löcher | AS, WZ, AR, SOUND |
 | 6.12. 19:38 | Bau-/Welt-QS: Gruppe 2 Bau-Teil gesperrt (Kollision Werkbänke, Durchsicht) | AS |
+| 6.12. 19:50 | Ober-QS: Ansichten gegenlicht + seite Pflicht (TA 6479f17) | AS, WZ, Waffen-Helfer, AR, VFX |
