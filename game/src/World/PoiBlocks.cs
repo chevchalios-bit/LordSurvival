@@ -50,6 +50,11 @@ public static class PoiBlocks
         public PoiState State;
     }
 
+    private static bool IsRafter(BShape s) => BaseBuilder.IsRafter(new BuildRec { Shape = s });
+    /// <summary>Giebelwand 45° in Wandstärke (steigt bei Drehung 0 nach +x, dünn in z) und Giebelspitze unter dem First (Formenkatalog M2-27b).</summary>
+    public static BShape GableWall => (BShape)Blocks.Find("gw_0_8_w");
+    public static BShape GableTop => (BShape)Blocks.Find("gwf_4_w");
+
     public static Vector3 CellCenter((int x, int y, int z) c) => new(c.x + 0.5f, c.y + 0.5f, c.z + 0.5f);
 
     // ------------------------------------------------------------------ Entwurf
@@ -200,8 +205,8 @@ public static class PoiBlocks
             foreach (int bb in new[] { b0, b1 })
             {
                 void X(int a, BShape sh, int rot) { var key = ridgeZ ? (a, y, bb) : (bb, y, a); p.Extra[key] = new Cell(sh, m.wall, rot, Part.Giebel); }
-                if (l == h) X(l, BShape.Giebelspitze, ridgeZ ? 1 : 0);
-                else { X(l, BShape.Giebel, ridgeZ ? 3 : 0); X(h, BShape.Giebel, ridgeZ ? 1 : 2); }
+                if (l == h) X(l, GableTop, ridgeZ ? 0 : 1);
+                else { X(l, GableWall, ridgeZ ? 0 : 1); X(h, GableWall, ridgeZ ? 2 : 3); }
             }
             // Giebel an beiden Stirnseiten unter der Schräge
             for (int a = l + 1; a < h; a++)
@@ -399,7 +404,7 @@ public static class PoiBlocks
             Relax((c.Item1, c.Item2 + 1, c.Item3), d);
             // Sparren: Schräge und First liegen schräg darüber auf (wie BaseBuilder.Solve)
             foreach (var n in new[] { (c.Item1 + 1, c.Item2 + 1, c.Item3), (c.Item1 - 1, c.Item2 + 1, c.Item3), (c.Item1, c.Item2 + 1, c.Item3 + 1), (c.Item1, c.Item2 + 1, c.Item3 - 1) })
-                if (p.Cells.TryGetValue(n, out var nc) && BaseBuilder.IsRafter(nc.Shape)) Relax(n, d);
+                if (p.Cells.TryGetValue(n, out var nc) && IsRafter(nc.Shape)) Relax(n, d);
             Relax((c.Item1 + 1, c.Item2, c.Item3), d + 1);
             Relax((c.Item1 - 1, c.Item2, c.Item3), d + 1);
             Relax((c.Item1, c.Item2, c.Item3 + 1), d + 1);
@@ -418,7 +423,7 @@ public static class PoiBlocks
         if (p.Dist.TryGetValue(below, out int db) && db <= d) res.Add(below);
         foreach (var n in new[] { (c.x + 1, c.y, c.z), (c.x - 1, c.y, c.z), (c.x, c.y, c.z + 1), (c.x, c.y, c.z - 1) })
             if (p.Dist.TryGetValue(n, out int dn) && dn < d) res.Add(n);
-        if (BaseBuilder.IsRafter(p.Cells[c].Shape))
+        if (IsRafter(p.Cells[c].Shape))
             foreach (var n in new[] { (c.x + 1, c.y - 1, c.z), (c.x - 1, c.y - 1, c.z), (c.x, c.y - 1, c.z + 1), (c.x, c.y - 1, c.z - 1) })
                 if (p.Dist.TryGetValue(n, out int dn) && dn <= d) res.Add(n);
         return res;
@@ -438,7 +443,7 @@ public static class PoiBlocks
             var sup = SupportsOf(p, c).Select(k => ids[k]).ToArray();
             ids[c] = st.Add(new Piece
             {
-                Kind = PieceKind.Shaped, ShapeId = (byte)cell.Shape, Rot4 = cell.Rot, Mat = BaseBuilder.PieceMat(cell.Mat), Block = (sbyte)cell.Mat,
+                Kind = PieceKind.Shaped, ShapeId = (ushort)cell.Shape, Rot4 = cell.Rot, Mat = BaseBuilder.PieceMat(cell.Mat), Block = (sbyte)cell.Mat,
                 C = CellCenter(c), S = Vector3.One, FloorY = MathF.Min(c.y, p.Yg), MaxHp = BaseBuilder.MaxHp(cell.Shape, cell.Mat),
                 Supports = sup, Need = 1,
             });
@@ -448,7 +453,7 @@ public static class PoiBlocks
             if (!ids.TryGetValue(c, out int host)) continue;   // Dachteil fehlt (Zustand, Statik)
             st.Add(new Piece
             {
-                Kind = PieceKind.Shaped, ShapeId = (byte)cell.Shape, Rot4 = cell.Rot, Mat = BaseBuilder.PieceMat(cell.Mat), Block = (sbyte)cell.Mat,
+                Kind = PieceKind.Shaped, ShapeId = (ushort)cell.Shape, Rot4 = cell.Rot, Mat = BaseBuilder.PieceMat(cell.Mat), Block = (sbyte)cell.Mat,
                 C = CellCenter(c), S = Vector3.One, FloorY = p.Yg, MaxHp = BaseBuilder.MaxHp(cell.Shape, cell.Mat), Supports = new[] { host }, Need = 1,
             });
         }

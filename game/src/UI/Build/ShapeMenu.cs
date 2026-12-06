@@ -30,23 +30,26 @@ public interface IShapeHost
 public partial class ShapeMenu : UiWindow
 {
     private const float Cell = 72;
-    private static readonly (string name, string icon, BShape[] shapes)[] Cats =
+    /// <summary>Kategorien aus dem Blockkatalog (Blocks.Categories, M2-27b) plus „Alle“ (erste Formen) und „Gemerkt“.</summary>
+    private static readonly (string name, string icon, string cat)[] Cats =
+        new[] { ("Alle", "alle", (string)null) }
+        .Concat(Blocks.Categories.Select(c => (c, CatIcon(c), c)))
+        .Append(("Gemerkt", "stern", null)).ToArray();
+    private static string CatIcon(string c) => c switch
     {
-        ("Alle", "alle", null),
-        ("Würfel", "form_block", new[] { BShape.Block, BShape.Halbblock }),
-        ("Platten und Wände", "form_boden", new[] { BShape.Platte, BShape.Wand }),
-        ("Rampen und Treppen", "form_treppe", new[] { BShape.Schraege, BShape.Treppe }),
-        ("Säulen und Balken", "form_saeule", new[] { BShape.Saeule, BShape.Balken }),
-        ("Rahmen und Geländer", "form_fenster", new[] { BShape.Fenster, BShape.Tuerrahmen, BShape.Gelaender }),
-        ("Dach", "form_first", new[] { BShape.Dachfirst }),
-        ("Gemerkt", "stern", null),
+        "Würfel" => "form_block", "Platten und Wände" => "form_boden", "Rampen und Keile" => "form_schraege", "Rund" => "form_saeule",
+        "Säulen und Träger" => "form_balken", "Treppen und Stege" => "form_treppe", "Dach" => "form_first", "Zierleisten" => "form_wand",
+        "Fenster und Türen" => "form_fenster", "Zäune und Gitter" => "form_gelaender", "Ruinen" => "form_halb", _ => "form_balken",
     };
     public static string IconOf(BShape s) => s switch
     {
         BShape.Block => "form_block", BShape.Platte => "form_boden", BShape.Wand => "form_wand", BShape.Halbblock => "form_halb", BShape.Treppe => "form_treppe",
         BShape.Schraege => "form_schraege", BShape.Fenster => "form_fenster", BShape.Balken => "form_balken", BShape.Saeule => "form_saeule",
-        BShape.Gelaender => "form_gelaender", BShape.Tuerrahmen => "form_tuer", _ => "form_first",
+        BShape.Gelaender => "form_gelaender", BShape.Tuerrahmen => "form_tuer", BShape.Dachfirst => "form_first",
+        _ => CatIcon(Blocks.All[(int)s].Cat),
     };
+    /// <summary>Ab so vielen Formen zeigt das Raster nur das gewählte Material (sonst zu viele Felder).</summary>
+    private const int WideLimit = 16;
     public static readonly Color[] MatColors = { new("9a6b45"), new("8a8f94"), new("9a9a92"), new("a85a40"), new("c8c0a8"), new("5a6a7a"), new("6a7078") };
 
     private readonly IShapeHost _h;
@@ -158,10 +161,12 @@ public partial class ShapeMenu : UiWindow
 
     private IEnumerable<BShape> ShownShapes()
     {
-        var all = Enum.GetValues<BShape>();
         var c = Cats[_cat];
-        return all.Where(s => (c.name == "Gemerkt" ? _h.Favorites.Contains((int)s) : c.shapes == null || c.shapes.Contains(s))
-            && (_find.Length == 0 || BaseBuilder.ShapeName(s).Contains(_find, StringComparison.CurrentCultureIgnoreCase)));
+        IEnumerable<int> ids = c.name == "Gemerkt" ? Enumerable.Range(0, Blocks.Count).Where(i => _h.Favorites.Contains(i))
+            : c.cat == null ? Enumerable.Range(0, Blocks.LegacyCount)
+            : Enumerable.Range(0, Blocks.Count).Where(i => Blocks.All[i].Cat == c.cat);
+        if (_find.Length > 0) ids = Enumerable.Range(0, Blocks.Count).Where(i => Blocks.Names[i].Contains(_find, StringComparison.CurrentCultureIgnoreCase) || Blocks.All[i].Group.Contains(_find, StringComparison.CurrentCultureIgnoreCase));
+        return ids.Select(i => (BShape)i);
     }
 
     private void Refresh()
@@ -173,9 +178,10 @@ public partial class ShapeMenu : UiWindow
         var shapes = ShownShapes().ToList();
         ClearChildren(_grid);
         _cells.Clear();
-        _grid.Columns = shapes.Count + 1;
-        _grid.AddChild(UiStyle.Gap(96, 0));
-        foreach (var s in shapes)
+        bool wide = shapes.Count > WideLimit;
+        _grid.Columns = wide ? 10 : shapes.Count + 1;
+        if (!wide) _grid.AddChild(UiStyle.Gap(96, 0));
+        if (!wide) foreach (var s in shapes)
         {
             var l = UiStyle.Text(BaseBuilder.ShapeName(s), 11, UiStyle.Faint);
             l.CustomMinimumSize = new Vector2(Cell, 0); l.HorizontalAlignment = HorizontalAlignment.Center;
@@ -185,13 +191,17 @@ public partial class ShapeMenu : UiWindow
         int known = 0;
         foreach (var m in Enum.GetValues<BMat>())
         {
-            var ml = new HBoxContainer { CustomMinimumSize = new Vector2(96, Cell) };
-            ml.AddThemeConstantOverride("separation", 6);
-            ml.AddChild(new ColorRect { Color = MatColors[(int)m], CustomMinimumSize = new Vector2(10, 10), SizeFlagsVertical = SizeFlags.ShrinkCenter });
-            var mt = UiStyle.Text(BaseBuilder.MatName(m), 13, m == _mat ? UiStyle.Ink : UiStyle.Dim, m == _mat ? UiStyle.BodyBold : UiStyle.Body);
-            mt.VerticalAlignment = VerticalAlignment.Center; mt.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; mt.ClipText = true; mt.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-            ml.AddChild(mt);
-            _grid.AddChild(ml);
+            if (wide && m != _mat) continue;
+            if (!wide)
+            {
+                var ml = new HBoxContainer { CustomMinimumSize = new Vector2(96, Cell) };
+                ml.AddThemeConstantOverride("separation", 6);
+                ml.AddChild(new ColorRect { Color = MatColors[(int)m], CustomMinimumSize = new Vector2(10, 10), SizeFlagsVertical = SizeFlags.ShrinkCenter });
+                var mt = UiStyle.Text(BaseBuilder.MatName(m), 13, m == _mat ? UiStyle.Ink : UiStyle.Dim, m == _mat ? UiStyle.BodyBold : UiStyle.Body);
+                mt.VerticalAlignment = VerticalAlignment.Center; mt.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; mt.ClipText = true; mt.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+                ml.AddChild(mt);
+                _grid.AddChild(ml);
+            }
             foreach (var s in shapes)
             {
                 bool kn = _h.Known(s, m);
@@ -202,7 +212,7 @@ public partial class ShapeMenu : UiWindow
                 slot.Background = s == _shape && m == _mat ? UiStyle.AccentDark : null;
                 slot.CountText = n > 0 ? n.ToString() : null;
                 if (_h.Favorites.Contains((int)s)) { slot.Caption = "★"; slot.CaptionTop = true; }
-                slot.TooltipText = $"{BaseBuilder.ShapeName(s)} · {BaseBuilder.MatName(m)}" + (kn ? $"\nIm Rucksack: {n}" : "\nNoch nicht herstellbar") + "\nRechtsklick: merken";
+                slot.TooltipText = $"{BaseBuilder.ShapeName(s)} · {BaseBuilder.MatName(m)}" + ((int)s >= Blocks.LegacyCount ? $"\n{Blocks.All[(int)s].Units} × Formbausatz" : "") + (kn ? $"\nIm Rucksack: {n}" : "\nNoch nicht herstellbar") + "\nRechtsklick: merken";
                 var ss = s; var mm = m;
                 slot.Clicked = (sl, mb, _) =>
                 {
@@ -267,7 +277,7 @@ public partial class ShapeMenu : UiWindow
     }
 
     /// <summary>Bildname des Blocks im Bildstudio: bau_&lt;material&gt;_&lt;form&gt; (wie die Bauteil-Gegenstände).</summary>
-    private static string PicOf(BShape s, BMat m) => (int)s < Blocks.Keys.Length ? $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}" : null;
+    private static string PicOf(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}" : null;
 
     private static readonly Dictionary<BMat, ImageTexture> _sw = new();
     private static Texture2D MatSwatch(BMat m)
