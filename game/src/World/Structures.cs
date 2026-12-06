@@ -247,14 +247,20 @@ public sealed class Structure
             if (p.Kind == PieceKind.Gable) GableMesh(b, p, white);
             else if (p.Kind == PieceKind.Shaped)
             {
-                float k = p.MaxHp <= 0 ? 1f : 0.55f + 0.45f * Math.Clamp(p.Hp / p.MaxHp, 0, 1);
-                Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, new Color(k, k, k));
+                int stg = DamageStage(p);
+                int before = b.Count;
+                Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
+                if (stg > 0) Batter(b, before, p.C, stg, p.Id, 1f, 1f);
             }
             else
             {
-                // angeschlagene Teile dunkler
-                float k = p.Indestructible || p.MaxHp <= 0 ? 1f : 0.55f + 0.45f * Math.Clamp(p.Hp / p.MaxHp, 0, 1);
-                b.Box(p.C, p.S, p.Kind == PieceKind.Rubble ? new Color(0.8f, 0.78f, 0.74f) : new Color(k, k, k), p.Rot);
+                // angeschlagene Teile stufenweise dunkler, Stufe in COLOR.a für den Schadens-Shader
+                int stg = p.Kind == PieceKind.Rubble || p.Indestructible ? 0 : DamageStage(p);
+                var col = p.Kind == PieceKind.Rubble ? new Color(0.8f, 0.78f, 0.74f) : StageColor(stg);
+                int before = b.Count;
+                b.Box(p.C, p.S, col, p.Rot);
+                float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
+                if (stg > 0 && maxDim <= 3.2f) Batter(b, before, p.C, stg, p.Id, minDim, maxDim);
             }
         }
         return res;
@@ -326,8 +332,68 @@ public sealed class Structure
 
     public readonly struct DamageResult
     {
-        public readonly bool Hit, Destroyed; public readonly int Collapsed; public readonly float Fraction; public readonly bool Indestructible;
-        public DamageResult(bool hit, bool destroyed, int collapsed, float fraction, bool ind) { Hit = hit; Destroyed = destroyed; Collapsed = collapsed; Fraction = fraction; Indestructible = ind; }
+        public readonly bool Hit, Destroyed; public readonly int Collapsed; public readonly int NewStage; public readonly float Fraction; public readonly bool Indestructible;
+        public DamageResult(bool hit, bool destroyed, int collapsed, float fraction, bool ind, int newStage = 0) { Hit = hit; Destroyed = destroyed; Collapsed = collapsed; Fraction = fraction; Indestructible = ind; NewStage = newStage; }
+    }
+
+    // ------------------------------------------------------------------ Zerstörungsstufen (Lord 6.12. 13:30)
+
+    /// <summary>Sichtbare Schadensstufen: 0 heil, 1 ab 75 %, 2 ab 50 %, 3 ab 25 %, 4 ab 10 % Zustand.</summary>
+    public const int Stages = 4;
+    public static readonly float[] StageAt = { 0.75f, 0.5f, 0.25f, 0.1f };
+    public static int DamageStage(Piece p)
+    {
+        if (p.MaxHp <= 0 || p.Indestructible) return 0;
+        float f = Math.Clamp(p.Hp / p.MaxHp, 0, 1);
+        int s = 0;
+        foreach (float t in StageAt) if (f <= t) s++;
+        return s;
+    }
+    private static readonly float[] StageShade = { 1f, 0.92f, 0.82f, 0.7f, 0.58f };
+    /// <summary>Helligkeit je Stufe in RGB, 1 - Stufe/4 in Alpha (1 = heil; Einhängepunkt für Risse und Abplatzer im Material, Technical Artist).</summary>
+    public static Color StageColor(int stage) { float k = StageShade[Math.Clamp(stage, 0, Stages)]; return new Color(k, k, k, 1f - stage / (float)Stages); }
+
+    /// <summary>
+    /// Formblock sichtbar ramponieren: Dreiecke zweimal unterteilen, Eckpunkte nach Lage verrauschen und zur Mitte drücken,
+    /// Flächennormalen neu. Gleiche Lage ergibt gleiche Verschiebung, das Netz bleibt geschlossen. Kollision bleibt die Form.
+    /// </summary>
+    private static void Batter(MeshBuilder b, int start, Vector3 center, int stage, int seed, float minDim, float maxDim)
+    {
+        float amp = MathF.Min(stage switch { 1 => 0.03f, 2 => 0.05f, 3 => 0.075f, _ => 0.1f }, minDim * 0.22f);
+        float half = maxDim * 0.5f;
+        var v = b.V.GetRange(start, b.Count - start);
+        var c = b.C.GetRange(start, b.Count - start);
+        b.V.RemoveRange(start, b.Count - start); b.N.RemoveRange(start, b.N.Count - start); b.C.RemoveRange(start, b.C.Count - start);
+        Vector3 J(Vector3 q)
+        {
+            int hx = (int)MathF.Round(q.X * 64), hy = (int)MathF.Round(q.Y * 64), hz = (int)MathF.Round(q.Z * 64);
+            uint h = (uint)(hx * 73856093 ^ hy * 19349663 ^ hz * 83492791 ^ seed * 2654435761u);
+            float R() { h ^= h << 13; h ^= h >> 17; h ^= h << 5; return (h & 0xFFFF) / 32767.5f - 1f; }
+            var rnd = new Vector3(R(), R(), R());
+            var inward = (center - q);
+            float d = inward.Length();
+            // Kanten und Ecken (weit von der Mitte) platzen stärker ab
+            float edge = Math.Clamp((d - 1.0f * half) / (0.6f * half), 0, 1);
+            // Flächen bleiben fast eben, Kanten und Ecken brechen aus
+            return q + rnd * amp * (0.15f + 0.45f * edge) + (d > 1e-4f ? inward / d : Vector3.Zero) * amp * (0.05f + 1.4f * edge) * (0.4f + 0.6f * MathF.Abs(R()));
+        }
+        void Emit(Vector3 x, Vector3 y, Vector3 z, Color col)
+        {
+            x = J(x); y = J(y); z = J(z);
+            var n = (z - x).Cross(y - x);
+            n = n.LengthSquared() > 1e-10f ? n.Normalized() : Vector3.Up;
+            b.V.Add(x); b.V.Add(y); b.V.Add(z);
+            b.N.Add(n); b.N.Add(n); b.N.Add(n);
+            b.C.Add(col); b.C.Add(col); b.C.Add(col);
+        }
+        void Sub(Vector3 x, Vector3 y, Vector3 z, Color col, int lvl)
+        {
+            if (lvl == 0) { Emit(x, y, z, col); return; }
+            Vector3 xy = (x + y) / 2, yz = (y + z) / 2, zx = (z + x) / 2;
+            Sub(x, xy, zx, col, lvl - 1); Sub(xy, y, yz, col, lvl - 1); Sub(zx, yz, z, col, lvl - 1); Sub(xy, yz, zx, col, lvl - 1);
+        }
+        int lvl = (stage >= 3 ? 2 : 1) + (maxDim > 1.6f ? 1 : 0);
+        for (int i = 0; i + 2 < v.Count; i += 3) Sub(v[i], v[i + 1], v[i + 2], c[i], lvl);
     }
 
     public DamageResult Damage(int id, float dmg)
@@ -337,8 +403,14 @@ public sealed class Structure
         if (!p.Alive) return default;
         if (p.Indestructible || p.Kind == PieceKind.Rubble) return new DamageResult(true, false, 0, 1, true);
         if (p.Mat == Mat.Wood) dmg *= 1.3f;
+        int st0 = DamageStage(p);
         p.Hp -= dmg;
-        if (p.Hp > 0) return new DamageResult(true, false, 0, p.Hp / p.MaxHp, false);
+        if (p.Hp > 0)
+        {
+            int st1 = DamageStage(p);
+            if (st1 != st0) Touch(id);   // nur beim Stufenwechsel neu aufbauen
+            return new DamageResult(true, false, 0, p.Hp / p.MaxHp, false, st1 > st0 ? st1 : 0);
+        }
         int n = Kill(id);
         return new DamageResult(true, true, n - 1, 0, false);
     }

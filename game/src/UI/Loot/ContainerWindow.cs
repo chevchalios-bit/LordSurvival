@@ -1,0 +1,298 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using LordSurvival.Actors;
+using LordSurvival.UI.Kit;
+
+namespace LordSurvival.UI.Loot;
+
+/// <summary>Daten einer Kiste für das Fenster. Der Bestand ist ein eigenes Inventar; das Spiel legt Beute hinein und speichert ihn.</summary>
+public sealed class ContainerData
+{
+    public Inventory Box = new();
+    public string Title = "Kiste";
+    public string Place = "";
+    public int Slots = 18;
+    /// <summary>Eigene Lagerkiste des Spielers (Umbenennen, Aufheben) statt gefundener Beutekiste.</summary>
+    public bool Own;
+    /// <summary>Zusatzzeilen unter dem Raster (Ort, Durchsucht, Neu gefüllt …), Farbe optional.</summary>
+    public List<(string name, string value, Color? color)> Facts = new();
+    /// <summary>Nach jeder Änderung (Kiste als durchsucht markieren, speichern).</summary>
+    public Action Changed;
+    /// <summary>Lagerkiste aufheben (Bausatz zurück); null = nicht angeboten.</summary>
+    public Action PickUp;
+    /// <summary>Lagerkiste umbenennen; null = nicht angeboten.</summary>
+    public Action<string> Rename;
+}
+
+/// <summary>
+/// Kiste und Lagerkiste nach Tafel 6c (Lord 6.12. 11:50): links der Kisteninhalt in 6 Spalten mit „Alles nehmen“ (R),
+/// „Stapel auffüllen“ (F) und Sortieren, Mitte die Infotafel, rechts der Rucksack. Ziehen in beide Richtungen,
+/// Rechtsklick oder Umschalt-Klick verschiebt sofort (wie im Vorbild).
+/// </summary>
+public partial class ContainerWindow : UiWindow
+{
+    private const float Cell = 80;
+    private readonly IUiHost _host;
+    private readonly ContainerData _c;
+    private readonly GridContainer _grid = new() { Columns = 6 };
+    private readonly List<Slot> _slots = new();
+    private List<InvEntry> _entries = new();
+    private InfoPanel _info;
+    private InventoryPanel _inv;
+    private Label _count;
+    private InvEntry _sel;      // gewähltes Fach der Kiste
+    private VBoxContainer _facts;
+
+    public ContainerWindow(IUiHost host, ContainerData c) : base(host.Close)
+    {
+        _host = host; _c = c;
+        CloseKeys = new[] { Key.Tab, Key.I };
+        BuildFrame("kiste", c.Title, "Esc / Tab schließen");
+        SetChips(("Plätze", "", null));
+        Body.AddChild(BuildBox());
+        _info = new InfoPanel { CustomMinimumSize = new Vector2(380, 0) };
+        Body.AddChild(_info);
+        _inv = new InventoryPanel(host)
+        {
+            Selected = e => { _sel = null; ShowInvItem(e); RefreshBox(); },
+            Quick = e => { Store(e, e.Count); return true; },
+            ExternalDrop = d => { if (d.From?.Tag == "box") Take(EntryOf(d.From), d.Count); },
+        };
+        Body.AddChild(_inv);
+    }
+
+    public override void _Ready()
+    {
+        base._Ready();
+        RefreshAll();
+        _sel = _entries.FirstOrDefault();
+        ShowSelection();
+        (_slots.FirstOrDefault() as Control)?.CallDeferred(Control.MethodName.GrabFocus);
+    }
+
+    private Control BuildBox()
+    {
+        var c = _c;
+        return BuildBoxInner(c);
+    }
+
+    private Control BuildBoxInner(ContainerData c)
+    {
+        var p = UiStyle.PanelBox(12);
+        p.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        var v = new VBoxContainer();
+        v.AddThemeConstantOverride("separation", 8);
+        p.AddChild(v);
+
+        var top = new HBoxContainer();
+        var t = UiStyle.Head(_c.Own ? "Lagerkiste" : "Inhalt", 20); t.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        top.AddChild(t);
+        _count = UiStyle.Text("", 14, UiStyle.Faint); _count.VerticalAlignment = VerticalAlignment.Center;
+        top.AddChild(_count);
+        v.AddChild(top);
+
+        var bar = new HBoxContainer();
+        bar.AddThemeConstantOverride("separation", 5);
+        var all = KeyBtn("Alles nehmen", "R", true, 160, 36);
+        all.Pressed += TakeAll;
+        var fill = KeyBtn("Stapel auffüllen", "F", false, 170, 36);
+        fill.TooltipText = "Legt alles in die Kiste, wovon dort schon ein Stapel liegt";
+        fill.Pressed += FillStacks;
+        var sort = UiStyle.IconBtn("sort", "Kiste sortieren", 36);
+        sort.Pressed += () => { InventoryPanel.SortNow(); RefreshAll(); };
+        bar.AddChild(all); bar.AddChild(fill); bar.AddChild(sort);
+        v.AddChild(bar);
+
+        _grid.AddThemeConstantOverride("h_separation", 4); _grid.AddThemeConstantOverride("v_separation", 4);
+        int rows = Math.Clamp((c.Slots + 5) / 6, 2, 6);
+        var sc = new ScrollContainer { CustomMinimumSize = new Vector2(6 * Cell + 5 * 4 + 12, rows * Cell + (rows - 1) * 4), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        sc.AddChild(_grid);
+        v.AddChild(sc);
+
+        v.AddChild(UiStyle.Head(_c.Own ? "Lagerkiste" : "Kiste", 14, UiStyle.Dim));
+        _facts = new VBoxContainer();
+        _facts.AddThemeConstantOverride("separation", 0);
+        v.AddChild(_facts);
+
+        v.AddChild(new Control { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
+        var foot = new HBoxContainer();
+        foot.AddThemeConstantOverride("separation", 5);
+        var ren = KeyBtn("Umbenennen", "N", false, 150, 36);
+        ren.Disabled = _c.Rename == null;
+        ren.TooltipText = _c.Rename == null ? "Nur eigene Lagerkisten" : "Namen ändern";
+        ren.Pressed += AskRename;
+        var lockb = KeyBtn("Abschließen", "L", false, 150, 36);
+        lockb.Disabled = true;
+        lockb.TooltipText = "Schlösser kommen mit dem Koop-Spiel (Kapitel 09)";
+        var up = KeyBtn("Aufheben", "Z", false, 130, 36);
+        up.Disabled = _c.PickUp == null;
+        up.TooltipText = _c.PickUp == null ? "Nur leere eigene Lagerkisten" : "Lagerkiste als Bausatz einstecken";
+        up.Pressed += () => { if (_c.Box.Items.Count > 0) { _host.Message("Erst leeren."); return; } _c.PickUp?.Invoke(); Close(); };
+        foot.AddChild(ren); foot.AddChild(lockb); foot.AddChild(up);
+        v.AddChild(foot);
+        return p;
+    }
+
+    private void RefreshAll() { RefreshBox(); _inv.Refresh(); }
+
+    private void RefreshBox()
+    {
+        _entries = InventoryPanel.Entries(_c.Box);
+        int need = Math.Max(_c.Slots, _entries.Count);
+        while (_slots.Count < need)
+        {
+            var s = new Slot(Cell) { Tag = "box", Index = _slots.Count };
+            s.Clicked = OnClick;
+            s.Accepts = d => d.From?.Tag == "inv";
+            s.Dropped = d => { if (d.From?.Tag == "inv") Store(_inv.Current?.Id == d.Id ? _inv.Current : new InvEntry(d.Id, d.Count, null), d.Count); };
+            _grid.AddChild(s);
+            _slots.Add(s);
+        }
+        while (_slots.Count > need) { var s = _slots[^1]; _slots.RemoveAt(_slots.Count - 1); s.QueueFree(); }
+        for (int k = 0; k < _slots.Count; k++)
+        {
+            var e = k < _entries.Count ? _entries[k] : null;
+            var s = _slots[k];
+            if (e == null) s.Set(null, 0); else s.Set(e.Id, e.Count, e.Dur?.Q ?? 0, e.Dur?.Cond ?? -1);
+            s.Selected = e != null && _sel != null && e.Id == _sel.Id && (_sel.Dur == null || e.Dur == _sel.Dur);
+            s.TooltipText = e == null ? "" : UiItems.Name(e.Id) + (e.Dur != null ? $" · {Inventory.QualityName(e.Dur.Q)} · Zustand {e.Dur.Cond * 100:0} %" : "") + "\nRechtsklick: in den Rucksack";
+            s.QueueRedraw();
+        }
+        _count.Text = $"{_entries.Count} / {_c.Slots} Plätze";
+        SetChips(("Plätze", $"{_entries.Count} / {_c.Slots}", _entries.Count >= _c.Slots ? UiStyle.Bad : null), ("Last", $"{UiStyle.Kg(_host.Inv.Mass)} / {_host.Inv.Capacity:0} kg", _host.Inv.Mass > _host.Inv.Capacity ? UiStyle.Bad : UiStyle.Ink));
+        ClearChildren(_facts);
+        foreach (var (n, val, col) in _c.Facts) _facts.AddChild(Row(n, val, col));
+    }
+
+    private InvEntry EntryOf(Slot s) => s != null && s.Index < _entries.Count ? _entries[s.Index] : null;
+
+    private void OnClick(Slot s, MouseButton mb, bool shift)
+    {
+        var e = EntryOf(s);
+        if (e == null) return;
+        if (mb == MouseButton.Right || shift) { Take(e, e.Count); return; }
+        _sel = e; _inv.Current = null;
+        ShowSelection();
+        RefreshAll();
+    }
+
+    private void Take(InvEntry e, int n)
+    {
+        if (e == null) return;
+        int m = UiMove.Transfer(_c.Box, _host.Inv, e.Id, n, e.Dur);
+        if (m > 0) _c.Changed?.Invoke();
+        if (_c.Box.Count(e.Id) <= 0 && _sel?.Id == e.Id) _sel = InventoryPanel.Entries(_c.Box).FirstOrDefault();
+        RefreshAll();
+        ShowSelection();
+    }
+
+    private void Store(InvEntry e, int n)
+    {
+        if (e == null) return;
+        int m = UiMove.Transfer(_host.Inv, _c.Box, e.Id, n, e.Dur, _c.Slots);
+        if (m == 0) _host.Message("Die Kiste ist voll.");
+        else _c.Changed?.Invoke();
+        if (_host.Inv.Count(e.Id) <= 0) _inv.Current = null;
+        RefreshAll();
+        if (_inv.Current != null) ShowInvItem(_inv.Current); else ShowSelection();
+    }
+
+    private void TakeAll()
+    {
+        int m = UiMove.TransferAll(_c.Box, _host.Inv);
+        if (m > 0) { _c.Changed?.Invoke(); _host.Message($"{m} Teile eingesteckt."); }
+        _sel = null;
+        RefreshAll();
+        ShowSelection();
+    }
+
+    private void FillStacks()
+    {
+        int m = 0;
+        foreach (var id in _c.Box.Items.Keys.ToList())
+            if (!Inventory.IsDurable(id)) m += UiMove.Transfer(_host.Inv, _c.Box, id, _host.Inv.Count(id), null, _c.Slots);
+        if (m > 0) { _c.Changed?.Invoke(); _host.Message($"{m} Teile eingelagert."); }
+        RefreshAll();
+    }
+
+    private void AskRename()
+    {
+        if (_c.Rename == null) return;
+        var dlg = new LineEdit { Text = _c.Title, CustomMinimumSize = new Vector2(320, 40), SelectAllOnFocus = true };
+        dlg.AddThemeFontOverride("font", UiStyle.Body);
+        dlg.AddThemeFontSizeOverride("font_size", 18);
+        dlg.AddThemeStyleboxOverride("normal", UiStyle.Box(UiStyle.SlotBg, UiStyle.Accent, 2, 2, 8));
+        dlg.Position = new Vector2(W / 2 - 160, 80);
+        Win.AddChild(dlg);
+        dlg.GrabFocus();
+        dlg.TextSubmitted += s => { s = s.Trim(); if (s.Length > 0) { _c.Title = s; _c.Rename(s); SetTitle(s); } dlg.QueueFree(); };
+        dlg.FocusExited += () => dlg.QueueFree();
+    }
+
+    private void ShowSelection()
+    {
+        if (_sel != null && _c.Box.Count(_sel.Id) > 0) ShowBoxItem(_sel);
+        else _info.Empty(_entries.Count == 0
+            ? "Die Kiste ist leer.\n\nZiehe Gegenstände aus dem Rucksack hierher oder klicke sie mit Rechtsklick an."
+            : "Klick: Gegenstand ansehen\nRechtsklick oder Umschalt-Klick: sofort verschieben\nR: alles nehmen · F: Stapel auffüllen\nEsc / Tab: schließen");
+    }
+
+    private void Head(InvEntry e)
+    {
+        int q = e.Dur?.Q ?? 0;
+        _info.Clear();
+        _info.Head(q, UiItems.Name(e.Id), UiItems.Group(e.Id) + (q > 0 ? " · " + Inventory.QualityName(q) : ""), e.Id);
+    }
+
+    private void Stats(InvEntry e)
+    {
+        var st = new List<InfoStat>();
+        if (e.Dur != null) st.Add(new("schild", "Zustand", $"{e.Dur.Cond * 100:0} %", e.Dur.Cond < 0.25f ? UiStyle.Bad : e.Dur.Cond < 0.5f ? UiStyle.Gold : UiStyle.Good));
+        st.Add(new("stapel", "In der Kiste", _c.Box.Count(e.Id).ToString()));
+        st.Add(new("rucksack", "Im Rucksack", _host.Inv.Count(e.Id).ToString()));
+        st.Add(new("gewicht", "Gewicht", UiStyle.Kg(Inventory.Defs[e.Id].Mass * e.Count)));
+        _info.Stats(st);
+        _info.Desc(Inventory.Defs[e.Id].Use);
+        _info.Footer(LordSurvival.World.Trade.Value.TryGetValue(e.Id, out int val) ? $"Wert {val}" : "", UiStyle.Kg(Inventory.Defs[e.Id].Mass));
+    }
+
+    private void ShowBoxItem(InvEntry e)
+    {
+        Head(e);
+        int n = _c.Box.Count(e.Id);
+        var acts = new List<InfoAction> { new("Nehmen", "↵", () => Take(e, e.Count), true) };
+        if (n > e.Count) acts.Add(new($"Alle {n} nehmen", "⇧ ↵", () => Take(e, n)));
+        if (Player.Usable.Contains(e.Id)) acts.Add(new("Gleich benutzen", "E", () => { if (UiMove.Transfer(_c.Box, _host.Inv, e.Id, 1) > 0) { _host.Use(e.Id); _c.Changed?.Invoke(); } RefreshAll(); ShowSelection(); }));
+        _info.Actions(acts);
+        Stats(e);
+    }
+
+    private void ShowInvItem(InvEntry e)
+    {
+        if (e == null || _host.Inv.Count(e.Id) <= 0) { ShowSelection(); return; }
+        Head(e);
+        int n = _host.Inv.Count(e.Id);
+        var acts = new List<InfoAction> { new("Einlagern", "↵", () => Store(e, e.Count), true) };
+        if (n > e.Count) acts.Add(new($"Alle {n} einlagern", "⇧ ↵", () => Store(e, n)));
+        if (Player.Usable.Contains(e.Id)) acts.Add(new("Benutzen", "E", () => { _host.Use(e.Id); RefreshAll(); ShowInvItem(e); }));
+        _info.Actions(acts);
+        Stats(e);
+    }
+
+    protected override bool OnKey(InputEventKey k)
+    {
+        switch (k.Keycode)
+        {
+            case Key.R: TakeAll(); return true;
+            case Key.F: FillStacks(); return true;
+            case Key.N: AskRename(); return true;
+            case Key.Enter or Key.KpEnter when GetViewport().GuiGetFocusOwner() is not Button:
+                if (_inv.Current != null) Store(_inv.Current, k.ShiftPressed ? _host.Inv.Count(_inv.Current.Id) : _inv.Current.Count);
+                else if (_sel != null) Take(_sel, k.ShiftPressed ? _c.Box.Count(_sel.Id) : _sel.Count);
+                return true;
+        }
+        return false;
+    }
+}

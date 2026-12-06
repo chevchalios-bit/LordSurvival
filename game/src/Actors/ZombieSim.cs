@@ -118,7 +118,7 @@ public sealed class ZombieSim
     }
 
     /// <summary>Gefallene Figur: liegt nach dem Tod noch eine Weile (Darstellung), Umfallen in den ersten 0,9 s.</summary>
-    public struct Corpse { public float X, Y, Z, Heading, Scale, Age; public byte Tint; }
+    public struct Corpse { public float X, Y, Z, Heading, Scale, Age, Gore; public byte Tint; }
     public const int CorpseCap = 256;
     public const float CorpseLife = 150f;
     public readonly Corpse[] Corpses = new Corpse[CorpseCap];
@@ -128,7 +128,7 @@ public sealed class ZombieSim
     public void Kill(int i)
     {
         if (State[i] == ZState.Free) return;
-        Corpses[_corpseNext] = new Corpse { X = X[i], Y = Y[i], Z = Z[i], Heading = Heading[i], Scale = Scale[i], Tint = Tint[i], Age = 0 };
+        Corpses[_corpseNext] = new Corpse { X = X[i], Y = Y[i], Z = Z[i], Heading = Heading[i], Scale = Scale[i], Tint = Tint[i], Age = 0, Gore = LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f };   // Leiche behält Blut und Wunden
         _corpseNext = (_corpseNext + 1) % CorpseCap; CorpseCount = Math.Min(CorpseCount + 1, CorpseCap);
         OnDied?.Invoke(i);
         if (HordeId[i] >= 0) _hordes.ReportLoss(HordeId[i]);

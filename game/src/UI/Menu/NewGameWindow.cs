@@ -27,7 +27,7 @@ public partial class NewGameWindow : DesignScreen
         ("Pflichttest", "600 Zombies in der Innenstadt, fester Seed"), ("Eigene", "Alles selbst einstellen"),
     };
 
-    public NewGameWindow(IMenuHost host) : base(host, new Color(0.03f, 0.03f, 0.025f, 0.93f))
+    public NewGameWindow(IMenuHost host) : base(host, new Color(0.025f, 0.035f, 0.042f, 0.93f))
     {
         var head = Place(Root, new HBoxContainer(), 40, 24, 1520, 50);
         var t = UiStyle.Head("Neues Spiel", 34); t.SizeFlagsHorizontal = SizeFlags.ExpandFill; head.AddChild(t);
@@ -157,7 +157,7 @@ public partial class NewGameWindow : DesignScreen
                 bool on = i++ == k;
                 b.AddThemeStyleboxOverride("normal", UiStyle.Box(on ? UiStyle.AccentDark : UiStyle.SlotBg, on ? UiStyle.Accent : UiStyle.PanelBorder, 1, 3, 0));
                 b.AddThemeStyleboxOverride("hover", UiStyle.Box((on ? UiStyle.AccentDark : UiStyle.SlotBg).Lightened(0.08f), UiStyle.Accent, 1, 3, 0));
-                b.AddThemeStyleboxOverride("focus", UiStyle.Box(new Color(0, 0, 0, 0), new Color("fff6ea"), 2, 3, 0));
+                b.AddThemeStyleboxOverride("focus", UiStyle.Box(new Color(0, 0, 0, 0), UiStyle.Bright, 2, 3, 0));
             }
     }
 

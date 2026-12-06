@@ -71,6 +71,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost
         if (_dialogOpen) CloseDialog();
         _window = c;
         _uiLayer.AddChild(c);
+        if (_hud.View != null) _hud.View.Visible = false;   // QS-A28: keine Meldungen durch das Fenster
         _dialogOpen = true;
         _player.Frozen = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
@@ -80,6 +81,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost
     {
         _window?.QueueFree();
         _window = null;
+        if (_hud.View != null) _hud.View.Visible = true;
     }
 
     /// <summary>Rucksack mit Reiter Herstellen (idx -1) oder Station (Kapitel 08) im Fenster nach Tafel 1/2.</summary>
