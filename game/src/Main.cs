@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.29.0-cp";
+    public const string Version = "M2-0.29.1-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -104,6 +104,7 @@ public partial class Main : Node3D
         var args = OS.GetCmdlineUserArgs();
         // Kapitel 10d: keine blockierenden Gen2-Sammlungen im laufenden Spiel; volle Bereinigung nur bei Ladepausen
         if (!args.Contains("--test")) System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
+        LoadBalance(args.Contains("--test"));
         if (args.Contains("--test"))
         {
             string outDir = ProjectSettings.GlobalizePath("res://").TrimEnd('/', '\\');
@@ -833,11 +834,28 @@ public partial class Main : Node3D
         Key("messlauf", Godot.Key.F4);
         Key("debug_horde", Godot.Key.F6);
         Key("debug_zeit", Godot.Key.F7);
+        Key("debug_blutmond", Godot.Key.F8);
+        Key("debug_wetter", Godot.Key.F9);
         if (!InputMap.HasAction("angriff")) InputMap.AddAction("angriff");
         InputMap.ActionAddEvent("angriff", new InputEventMouseButton { ButtonIndex = MouseButton.Left });
     }
 
     private string SaveRoot => ProjectSettings.GlobalizePath("user://");
+
+    /// <summary>Einstellbare Balancewerte (10c): user://balance/blutmond.json; beim ersten Start mit den Startwerten angelegt.</summary>
+    private void LoadBalance(bool test)
+    {
+        if (test) return;   // Tests laufen immer mit den Startwerten
+        try
+        {
+            string dir = Path.Combine(SaveRoot, "balance"); Directory.CreateDirectory(dir);
+            string f = Path.Combine(dir, "blutmond.json");
+            if (!File.Exists(f))
+                File.WriteAllText(f, System.Text.Json.JsonSerializer.Serialize(new BloodMoonSettings(), new System.Text.Json.JsonSerializerOptions { IncludeFields = true, WriteIndented = true }));
+            else if (BloodMoon.Load(File.ReadAllText(f)) is { } err) GD.PushWarning($"blutmond.json nicht übernommen ({err}), Startwerte gelten.");
+        }
+        catch (Exception e) { GD.PushWarning("Balancewerte: " + e.Message); }
+    }
     private string LastWorldFile => Path.Combine(SaveRoot, "letzte_welt.txt");
 
     private void RefreshMenu()
@@ -1089,7 +1107,7 @@ public partial class Main : Node3D
         if (e.IsActionPressed("slot5")) _player.Consume(5);
         if (e.IsActionPressed("slot6")) _player.Consume(6);
         if (e.IsActionPressed("leistung")) _hud.PerfVisible = !_hud.PerfVisible;
-        if (e.IsActionPressed("messlauf")) StartMeasure("messlauf");
+        if (e.IsActionPressed("messlauf")) { if (Input.IsKeyPressed(Godot.Key.Shift)) StartMeasure("teststrecke_10min", 600); else StartMeasure("messlauf"); }
         if (e.IsActionPressed("interagieren")) BeginSearch();
         if (e.IsActionPressed("debug_horde"))
         {
@@ -1098,6 +1116,22 @@ public partial class Main : Node3D
             _hud.Message($"Debug: Horde {h.Id} mit {h.Size} Mitgliedern gestartet (Klasse {cls + 1}).", _now);
         }
         if (e.IsActionPressed("debug_zeit")) { _clock.Skip(60); _hud.Message("Debug: +1 Spielstunde.", _now, 3); }
+        if (e.IsActionPressed("debug_blutmond") && _bm.ActiveDay < 0)
+        {
+            // Messszene „Blutmond“ (10d): zur nächsten Blutmondnacht springen
+            if (_bm.NextDay < 0) BloodMoon.Tick(_bm, _w.SeedHash, _clock.GameMinutes, 0, 0, _kills, _quests.Done.Count, out _);
+            double t = BloodMoon.NightOf(_bm.NextDay).start + 1;
+            if (t > _clock.GameMinutes) _clock.Skip(t - _clock.GameMinutes);
+            _hud.Message("Debug: Sprung zur Blutmondnacht.", _now, 3);
+        }
+        if (e.IsActionPressed("debug_wetter"))
+        {
+            // Messszene „Regen mit Nebel“ (10d): Regen mit dichtem Nebel für eine Spielstunde halten
+            _env.Weather = WeatherKind.Regen; _env.Target = WeatherKind.Regen; _env.NextChangeHours = _clock.TotalHours + 1;
+            (_env.Cloud, _env.RainAmt, _env.FogAmt) = EnvController.Params(WeatherKind.Regen);
+            _env.FogAmt = MathF.Max(_env.FogAmt, EnvController.Params(WeatherKind.Nebel).Item3); _env.Rain.Emitting = true;
+            _hud.Message("Debug: Regen mit Nebel.", _now, 3);
+        }
     }
 
     private void SetPaused(bool p)
@@ -1438,7 +1472,7 @@ public partial class Main : Node3D
             float x = p.X, z = p.Z;
             for (int t = 0; t < 12; t++)
             {
-                float a = (float)(_rnd.NextDouble() * Math.Tau), r = 38f + (float)_rnd.NextDouble() * 22f;
+                float a = (float)(_rnd.NextDouble() * Math.Tau), r = BloodMoon.S.SpawnMinDistance + (float)_rnd.NextDouble() * (BloodMoon.S.SpawnMaxDistance - BloodMoon.S.SpawnMinDistance);
                 x = p.X + MathF.Cos(a) * r; z = p.Z + MathF.Sin(a) * r;
                 if (MathF.Abs(x) < _w.Half - 20 && MathF.Abs(z) < _w.Half - 20 && !_w.Obstacles.Inside(x, z, 0.5f)) break;
             }
@@ -1675,11 +1709,11 @@ public partial class Main : Node3D
 
     private void CountCause(string c) => _spikeCauses[c] = _spikeCauses.TryGetValue(c, out var n) ? n + 1 : 1;
 
-    private void StartMeasure(string name)
+    private void StartMeasure(string name, double seconds = 60)
     {
         if (_measuring) return;
-        _measuring = true; _measureLeft = 60; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _gcAtStart = GC.CollectionCount(0);
-        _hud.Message("Messlauf läuft 60 s. Bitte normal weiterspielen oder die Szene beobachten.", _now, 5);
+        _measuring = true; _measureLeft = seconds; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _gcAtStart = GC.CollectionCount(0);
+        _hud.Message($"Messlauf läuft {seconds / 60:0.#} min. Bitte normal weiterspielen oder die Szene beobachten.", _now, 5);
     }
 
     private void FinishMeasure()

@@ -576,7 +576,13 @@ public static class TestRunner
         int n2 = s2.NextDay;
         bool skip = BloodMoon.Tick(s2, seed, BloodMoon.NightOf(n2).end + 30, 0, n2 + 1, 0, 0, out int sp4) != BloodMoon.Event.Start && sp4 == 0 && s2.DoneDay == n2;
         if (!skip) problems.Add("verpasste Nacht");
-        Check("Blutmond: Zeitplan mit Zufallsfenster, Warnung, Beginn/Ende, Gruppenstufe, Wellen, Höchstzahl, Ersatzspawns, kein Doppelstart, Laden mitten in der Nacht", problems.Count == 0,
+        // einstellbare Werte (10c): JSON überschreibt Startwerte, ungültige Werte werden abgelehnt
+        var keep = BloodMoon.S;
+        bool cfg = BloodMoon.Load("{ \"Interval\": 5, \"AliveMax\": 20 }") == null && BloodMoon.Interval == 5 && BloodMoon.MaxAlive(100) == 20 && BloodMoon.Budget(1) == 15;
+        cfg &= BloodMoon.Load("{ \"Interval\": 2, \"Window\": 3 }") != null && BloodMoon.Interval == 5;
+        BloodMoon.S = keep;
+        if (!cfg) problems.Add("Einstellungen");
+        Check("Blutmond: Zeitplan mit Zufallsfenster, Warnung, Beginn/Ende, Gruppenstufe, Wellen, Höchstzahl, Ersatzspawns, kein Doppelstart, Laden mitten in der Nacht, einstellbare Werte", problems.Count == 0,
             problems.Count == 0 ? $"Abstände {string.Join("/", gaps.Keys.OrderBy(x => x))} Tage, Gruppenstufe {gl}, Budget {s.Budget}, gleichzeitig ≤ {max}, {waves} Wellen" : string.Join("; ", problems));
     }
 
