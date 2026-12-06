@@ -6,15 +6,15 @@
   ],
   "A6": [
    true,
-   "Schattenseiten grau-blau, nicht schwarz; Brünierung und Holz lesbar."
+   "Schattenseiten dunkelgrau, nicht schwarz; Holz und Brünierung bleiben im Seitenbild lesbar."
   ],
   "A8": [
    true,
    "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
   ],
   "A9": [
-   true,
-   "TA-Materialregel: Stahl grau-matt (Metall 0,75–0,9, Rauheit ≥0,42), Holz braun und nichtmetallisch, kein Chrom, kein Rosa, kein Glühen."
+   false,
+   "OFFEN P1: Mit TA-Licht v2 wirkt die Oberseite des Stahls im Anschlagbild blau, weil sich der Himmel spiegelt: B/G 1,36 oben und 1,28 rechts, erlaubt sind ±8 %. In der Seitenansicht liegt B/G bei 1,10. Die Albedo ist neutral grau, die Rauheit ≥0,45. Rauheit und Spiegelanteil bzw. Umgebungslicht sind beim TA angefragt."
   ],
   "B3": [
    true,
@@ -30,11 +30,15 @@
   ],
   "S1": [
    true,
-   "Korn mittig über der Kimme, beide auf der Laufachse (Kimme x -0,8 mm, Korn x -0,6 mm aus der Geometrie); Auge 6 mm über der Visierlinie, deshalb steht das Korn knapp über den Kimmenschultern."
+   "Das Auge liegt jetzt genau auf der Visierlinie. Das Korn steht mittig in der Kimme, beide auf der Laufachse (Kimme x -0,8 mm, Korn x -0,6 mm)."
   ],
   "S3": [
    true,
-   "Gehäuse links 108 / rechts 105 (Mittelwert 0–255) im Anschlagbild, Schattenseite also weit über 35 %."
+   "Die Schattenseite des Gehäuses ist im Anschlagbild dunkelgrau (Mittel ~27–31), nicht schwarz. Die Lichtseite ist durch Sonne und Himmel kaum heller, das Verhältnis liegt weit über 35 %."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht (Mündung zur Sonne), Seite, Durchsicht links/rechts/unten angesehen: kein Himmel scheint durch Gehäuse, Laufmantel, Gurtkasten oder Deckel. Die Kühlschlitze des Laufmantels sind nur Textur (P2, im Katalog vermerkt), deshalb gibt es dort keine Durchsicht."
   ]
  },
  "g17gen5": {
