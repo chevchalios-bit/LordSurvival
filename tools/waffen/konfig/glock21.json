@@ -342,5 +342,31 @@
  "skala": 0.8927,
  "echtlaenge_m": 0.208,
  "laenge_mod_m": 0.233,
- "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8927), Bezug Glock 21: 208 mm Gesamtlaenge; Lords Mod-Modell 233 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8927), Bezug Glock 21: 208 mm Gesamtlaenge; Lords Mod-Modell 233 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
+ "drei_mass": {
+  "variante": "Glock 21 (.45 ACP), Faktor 0,8927",
+  "baugruppen": [
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Patronenlager (Näherung)",
+    "soll": 0.117,
+    "ist": 0.12,
+    "hinweis": "Glock-Herstellerangabe 117 mm"
+   },
+   {
+    "name": "Gesamt",
+    "mass": "Länge",
+    "soll": 0.205,
+    "ist": 0.208,
+    "hinweis": "Ist aus dem Modell (Standardausstattung)"
+   },
+   {
+    "name": "Griffstück mit Magazin",
+    "mass": "Höhe",
+    "soll": 0.139,
+    "ist": 0.142,
+    "hinweis": "Ist aus dem Modell (Standardausstattung)"
+   }
+  ]
+ }
 }

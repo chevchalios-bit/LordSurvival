@@ -295,7 +295,7 @@
   "Kornstift nach A2-Maß (1,85 × 1,9 mm, Spitze auf der alten Kornspitze), weil das Mod-Korn nur eine Fläche ohne Dicke ist (Ober-QS 6.12. 22:01). Erzeugt mit tools/waffen/kornstift_m4.py vor kit_zu_glb; Teil des Gehäuse-Oberteils, Material M4_Upper (Stahlregel)."
  ],
  "drei_mass": {
-  "variante": "M4A1 Block II 11,5″ (Kurzlauf), Faktor 1,0",
+  "variante": "M4A1 Block II 11,5″ (Kurzlauf), Railsystem ohne festen Kornsockel, Magazin 30 Schuss (Kunststoff, sandfarben), Faktor 1,0",
   "baugruppen": [
    {
     "name": "Lauf",
@@ -308,15 +308,15 @@
     "name": "Gehäuse mit Magazin",
     "mass": "Höhe mit 30er-Magazin",
     "soll": null,
-    "ist": null,
-    "hinweis": "siehe L×H×B"
+    "ist": 0.216,
+    "hinweis": "Block II hat statt A2-Kornsockel ein Railsystem mit Klappkorn (abgeklappt flach), daher gilt das Höhenmaß 0,23–0,24 m mit Kornsockel nicht; ein gesichertes Sollmaß für Block II liegt mir nicht vor"
    },
    {
     "name": "Schaft",
-    "mass": "Gesamtlänge",
-    "soll": null,
-    "ist": null,
-    "hinweis": "Schaftstellung im Mod fest"
+    "mass": "Gesamtlänge eingeschoben",
+    "soll": 0.68,
+    "ist": 0.651,
+    "hinweis": "Soll laut Maßstab-Wächter; −4 %, innerhalb ±5 %"
    }
   ]
  }

@@ -650,5 +650,31 @@
  },
  "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
  "skala": 1.0,
- "hinweis_skala": "wie MP9, nicht skaliert"
+ "hinweis_skala": "wie MP9, nicht skaliert",
+ "drei_mass": {
+  "variante": "B&T MP9-N (9×19), Faktor 1,0; Mod-Schaft",
+  "baugruppen": [
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Patronenlager (Näherung: Mündung bis Vorderkante Magazin)",
+    "soll": 0.13,
+    "ist": 0.16,
+    "hinweis": "B&T-Angabe 130 mm. Lauf ist kein eigenes Teil; Näherung misst bis Magazin-Vorderkante und schließt Zuführrampe/Gewindeansatz ein, echte Abweichung daher unsicher (geschätzt 0,15). Nicht skaliert, weil Gehäuse 0,282 gegen 0,303 eher zu kurz ist: Variante klären"
+   },
+   {
+    "name": "Gehäuse mit Magazin",
+    "mass": "Höhe mit 30-Schuss-Magazin (Standard)",
+    "soll": 0.227,
+    "ist": 0.229,
+    "hinweis": "Abgeleitet: B&T-Höhe 152 mm gilt mit 15-Schuss-Magazin, + ca. 75 mm längeres 30er-Magazin. Kein Herstellerwert für 30er"
+   },
+   {
+    "name": "Schaft",
+    "mass": "Gesamtlänge, Schaft ausgeklappt (Mod-Schaft, nur eine Stellung)",
+    "soll": 0.523,
+    "ist": 0.401,
+    "hinweis": "Mod-Schaft ist kürzer als der B&T-Klappschaft; im Standard nur 'Schaft' sichtbar, 'Schaft_Eingeklappt' standard=false (geprüft im GLB). Eingeklappt Original 0,303"
+   }
+  ]
+ }
 }
