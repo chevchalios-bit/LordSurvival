@@ -295,6 +295,7 @@ public partial class Main : Node3D
             inv.Add("axt", 1, 3); inv.Add("keule", 1, 1);
             _player.Quick[0] = "verband"; _player.Quick[1] = "konserve"; _player.Quick[2] = "wasser";
             if (OS.GetCmdlineUserArgs().Contains("--nur-kisten")) { await KistenBilder(Cap); GetTree().Quit(); return; }   // Board V9
+            if (OS.GetCmdlineUserArgs().Contains("--nur-kistenzustand")) { await KistenZustandBilder(Cap); GetTree().Quit(); return; }   // Board V9b
             var e0 = _spawn + new Vector2(4, 4);
             await Shot("ui_hud", e0, 1.66f, e0 + new Vector2(12, -4), -0.04f, hour: 10);
             _hud.Message("Vorschau der neuen Spielanzeige.", _now, 30);
@@ -781,6 +782,78 @@ public partial class Main : Node3D
             await cap(name);
         }
         OpenContainerWindow(-1, si); await cap("ui_lagerkiste"); CloseDialog();
+    }
+
+    /// <summary>
+    /// Board V9b: je Kistenzustand die nächste Beutekiste in einem echten Haus (Ort im Spiel), Blick aus Augenhöhe von 1,7 m und 3 m,
+    /// Figur im selben Raum. Bilder kiste_&lt;zustand&gt;_nah / _raum.
+    /// </summary>
+    private async Task KistenZustandBilder(Func<string, Task> cap)
+    {
+        var sp = new Vector3(_spawn.X, 0, _spawn.Y);
+        bool first = true;
+        for (int li = 0; li < 4   /* Trümmer sind nie Beutekiste */; li++)
+        {
+            var look = (CrateLook)li;
+            bool done = false;
+            foreach (var ci in _containers.Where(c => c.Look == look && !c.Table.StartsWith("bunker")).OrderBy(c => new Vector2(c.Pos.X - sp.X, c.Pos.Z - sp.Z).Length()).Take(60))
+            {
+                await Teleport(ci.Pos + new Vector3(0, 1.5f, 0));
+                foreach (float dist in new[] { 3.0f, 1.7f })
+                {
+                    // zuerst schräg von vorn (Vorderseite +Z der Kiste, dort liegen Deckel und Bretter), dann die übrigen Richtungen
+                    foreach (int k in Enumerable.Range(0, 16).OrderBy(k => Math.Min((k + 15) % 16, 16 - (k + 15) % 16)))
+                    {
+                        float a = ci.Yaw + k * MathF.Tau / 16;
+                        var dir = new Vector3(MathF.Sin(a), 0, MathF.Cos(a));
+                        var eye = ci.Pos + dir * dist + new Vector3(0, 1.26f, 0);
+                        var q = PhysicsRayQueryParameters3D.Create(eye, ci.Pos + new Vector3(0, 0.1f, 0));
+                        q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
+                        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+                        if (r.Count == 0 || r["collider"].AsGodotObject() is not Node n || !n.HasMeta("container") || n.GetMeta("container").AsInt32() != ci.Id) continue;
+                        var down = PhysicsRayQueryParameters3D.Create(eye, eye - new Vector3(0, 2.2f, 0));
+                        down.Exclude = q.Exclude;
+                        var fl = GetWorld3D().DirectSpaceState.IntersectRay(down);
+                        if (fl.Count == 0 || MathF.Abs(((Vector3)fl["position"]).Y - (ci.Pos.Y - 0.4f)) > 0.3f) continue;
+                        var feet = new Vector3(eye.X, ci.Pos.Y - 0.4f, eye.Z);
+                        await Teleport(feet);
+                        double until = _now + 6.5;   // Entdeckt-/Bunker-Meldungen (5–6 s) ablaufen lassen
+                        if (first)
+                        {
+                            // Begrüßung und Messlauf-Meldung der Bilderwelt ablaufen lassen (Bild-QS: keine Meldung über der Kiste)
+                            double wEnd = _now + 15;
+                            while (!_measuring && _now < wEnd) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                            until = _now + 8;
+                        }
+                        first = false;
+                        while (_now < until)
+                        {
+                            _player.ResetMotion();
+                            var to = ci.Pos - (_player.GlobalPosition + new Vector3(0, 1.66f, 0));
+                            _player.SetLook(MathF.Atan2(-to.X, -to.Z), MathF.Atan2(to.Y, new Vector2(to.X, to.Z).Length()));
+                            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                        }
+                        // Figur kann aus einer Wand oder von Möbeln geschoben worden sein: nur aufnehmen, wenn die Kamera die Kiste frei sieht
+                        var cam = _player.GlobalPosition + new Vector3(0, 1.66f, 0);
+                        var chk = PhysicsRayQueryParameters3D.Create(cam, ci.Pos);
+                        chk.Exclude = q.Exclude;
+                        var hit = GetWorld3D().DirectSpaceState.IntersectRay(chk);
+                        var back = PhysicsRayQueryParameters3D.Create(ci.Pos + new Vector3(0, 0.45f, 0), cam);
+                        back.Exclude = q.Exclude;
+                        var bh = GetWorld3D().DirectSpaceState.IntersectRay(back);
+                        bool clear = hit.Count > 0 && hit["collider"].AsGodotObject() is Node hn && hn.HasMeta("container") && hn.GetMeta("container").AsInt32() == ci.Id
+                            && (bh.Count == 0 || bh["collider"].AsGodotObject() is Node bn && bn.HasMeta("container"))
+                            && new Vector2(_player.GlobalPosition.X - feet.X, _player.GlobalPosition.Z - feet.Z).Length() < 0.3f;
+                        if (!clear) continue;
+                        await cap($"kiste_{CrateModels.FileOf(look)[11..]}_{(dist > 2 ? "raum" : "nah")}");
+                        done = true;
+                        break;
+                    }
+                }
+                if (done) break;
+            }
+            if (!done) GD.Print($"BILD: keine freie Kiste im Zustand {look}");
+        }
     }
 
     private async Task Teleport(Vector3 p, float yaw = 0, float pitch = 0)
