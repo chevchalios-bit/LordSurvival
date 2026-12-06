@@ -921,9 +921,12 @@ public static class BlockFamilies
                 foreach (var t in new[] { 0.875f, 1f })
                 {
                     float a = (1 - w) / 2, b = 1 - a;
-                    Add($"to_{K(w)}_{K(t)}_{wk}", $"Türöffnung {Fr(w)} breit" + (t < 1 ? $", Sturz ab {Fr(t)}" : ", oben offen") + wn, Bx(0, t, z0, 1, 1, z1), Bx(0, 0, z0, a, t, z1), Bx(b, 0, z0, 1, t, z1));
+                    Add($"to_{K(w)}_{K(t)}_{wk}", $"Türöffnung {Fr(w)} breit" + (t < 1 ? $", Sturz ab {Fr(t)} (Oberteil)" : ", oben offen (Unterteil)") + (w < 0.8f ? ", Durchreiche, nicht begehbar" : "") + wn, Bx(0, t, z0, 1, 1, z1), Bx(0, 0, z0, a, t, z1), Bx(b, 0, z0, 1, t, z1));
                 }
         }
+        // Tür aus zwei Zellen zum Grund-Türrahmen (Maßstab M-04): Oberteil mit Sturz ab ⅞, lichte Höhe 1,875 m, lichte Breite 0,80 m
+        Cat("Fenster und Türen", "Türrahmen");
+        Add("tuer_sturz", "Türrahmen (oben, Sturz ab ⅞)", Bx(0, 0, 0.4f, 0.1f, 0.875f, 0.6f), Bx(0.9f, 0, 0.4f, 1, 0.875f, 0.6f), Bx(0, 0.875f, 0.4f, 1, 1, 0.6f));
         Cat("Fenster und Türen", "Rahmenteile");
         // Rahmen an beliebigen Zellkanten für große Öffnungen über mehrere Felder (links, rechts, oben, unten)
         foreach (var (z0, z1, wk, wn) in walls)

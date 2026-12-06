@@ -272,12 +272,12 @@ public partial class HudView : Control
             _quick[k].Dim = id != null && inv.Count(id) == 0;
         }
 
-        var w = Craft.WeaponOf(inv);
+        var w = Craft.WeaponOf(inv, p.Held);
         var best = w == null ? null : inv.Best(w);
         _weaponIcon.Texture = w == null ? UiStyle.Icon("person") : UiStyle.ItemPic(w) ?? UiStyle.Icon(UiItems.Icon(w));
         _weaponIcon.Modulate = best != null ? UiStyle.QualityFg[Math.Clamp(best.Q, 0, 6)] : UiStyle.Dim;
         _weaponName.Text = w == null ? "Fäuste" : UiItems.Name(w);
-        _weaponInfo.Text = best == null ? $"Schaden {Craft.Damage(inv):0}" : $"{Inventory.QualityName(best.Q)} · Zustand {best.Cond * 100:0} % · Schaden {Craft.Damage(inv):0}";
+        _weaponInfo.Text = best == null ? $"Schaden {Craft.Damage(inv, p.Held):0}" : $"{Inventory.QualityName(best.Q)} · Zustand {best.Cond * 100:0} % · Schaden {Craft.Damage(inv, p.Held):0}";
         _weaponInfo.AddThemeColorOverride("font_color", best != null && best.Cond < 0.25f ? UiStyle.Bad : UiStyle.Dim);
     }
 

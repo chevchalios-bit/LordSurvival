@@ -5,6 +5,7 @@ using Godot;
 namespace LordSurvival.Render;
 
 /// <summary>
+/// NOCH NICHT VERDRAHTET (kommt mit dem Wasser-PR, Optik T7): Main legt den Knoten später an und ruft Follow/Koerper.
 /// Dynamische Wasseroberfläche um den Spieler (Optik T7, Lord 6.12.: „dynamisch mit echter Physik“).
 /// Lineare Wellengleichung auf einem Höhenfeld (256² Zellen über 48 m, 0,19 m je Zelle) auf der Grafikkarte:
 /// h' = 2h − h_alt + (c·dt/dx)² · Laplace(h), gedämpft. Zwei SubViewports rechnen abwechselnd (Ping-Pong, RGBA16F).

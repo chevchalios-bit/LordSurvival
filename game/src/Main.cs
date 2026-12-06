@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.40.0-cp";
+    public const string Version = "M2-0.41.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -34,6 +34,7 @@ public partial class Main : Node3D
     private readonly WorldClock _clock = new();
     private readonly List<BuildingFactory.ContainerInfo> _containers = new();
     private readonly HashSet<int> _looted = new();
+    private readonly Containers _boxes = new();   // Kisteninhalte (Board V9, World/Containers.cs)
     private readonly List<Structure> _structs = new();
     private InteractWorld _iw = new();
     private readonly HashSet<int> _bunkersFound = new();
@@ -169,6 +170,7 @@ public partial class Main : Node3D
             await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         }
         Input.ActionRelease("vor");
+        await SmokeVault();
         await SmokeM2();
         // Blutmond: zur nächsten Nacht springen, Wellen erscheinen, Speichern mitten in der Nacht
         {
@@ -219,14 +221,14 @@ public partial class Main : Node3D
             await Shot(name, eye, eyeH, look, pitch, true);
         }
         Action pin = null;   // hält Figuren für ein Bild an Ort und Haltung fest
-        async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false, double hour = 11.5, WeatherKind? wxo = null, float wetAmt = -1f)
+        async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false, double hour = 11.5, WeatherKind? wxo = null, float wetAmt = -1f, float? floorY = null)
         {
-            if (System.Environment.GetEnvironmentVariable("LS_BILD") is { Length: > 0 } only && !name.Contains(only)) return;   // nur bestimmte Bilder
+            if (System.Environment.GetEnvironmentVariable("LS_BILD") is { Length: > 0 } only && !only.Split(',').Any(o => name.Contains(o.Trim()))) return;   // nur bestimmte Bilder (Komma-Liste)
             _clock.GameMinutes = hour * 60; _clock.Paused = true;
             var wx = wxo ?? (wet ? WeatherKind.Regen : WeatherKind.Klar);
             _env.Weather = wx; _env.Target = wx; _env.Wetness = wetAmt >= 0 ? wetAmt : wet ? 1f : 0f; _env.NextChangeHours = 1e9;
             (_env.Cloud, _env.RainAmt, _env.FogAmt) = EnvController.Params(wx); _env.Rain.Emitting = _env.RainAmt > 0.15f;
-            float gy = _w.Height(eye.X, eye.Y);
+            float gy = floorY ?? _w.Height(eye.X, eye.Y);
             await Teleport(new Vector3(eye.X, gy + 0.3f, eye.Y), YawTo(eye, look), pitch);
             for (int f = 0; f < 90; f++)
             {
@@ -292,11 +294,13 @@ public partial class Main : Node3D
             foreach (var (id, n) in new (string, int)[] { ("holz", 14), ("stoff", 6), ("schrott", 5), ("naegel", 40), ("konserve", 3), ("wasser", 2), ("verband", 4), ("forschungsakte", 1) }) inv.Add(id, n);
             inv.Add("axt", 1, 3); inv.Add("keule", 1, 1);
             _player.Quick[0] = "verband"; _player.Quick[1] = "konserve"; _player.Quick[2] = "wasser";
+            if (OS.GetCmdlineUserArgs().Contains("--nur-kisten")) { await KistenBilder(Cap); GetTree().Quit(); return; }   // Board V9
             var e0 = _spawn + new Vector2(4, 4);
             await Shot("ui_hud", e0, 1.66f, e0 + new Vector2(12, -4), -0.04f, hour: 10);
             _hud.Message("Vorschau der neuen Spielanzeige.", _now, 30);
             await Cap("ui_hud_meldung");
             OpenCraftWindow(-1); await Cap("ui_rucksack"); CloseDialog();
+            OpenCraftWindow(-1); (_window as UI.CraftWindow)?.OpenItemMenu("keule"); await Cap("ui_rucksack_ausruesten"); CloseDialog();   // 0.41 Rechtsklick „Ausrüsten“ (Bild-QS)
             inv.Add("werkbank", 1); PlaceStation("werkbank");
             Craft.Enqueue(_stations[^1], Craft.Get("brett"), inv, _known);
             OpenCraftWindow(_stations.Count - 1); await Cap("ui_werkbank"); CloseDialog();
@@ -310,6 +314,64 @@ public partial class Main : Node3D
             GetTree().Quit(); return;
         }
         // Blockkatalog (Board M2-27, Kapitel 04/04a): alle Formen × Materialien und ein kleines Blockhaus
+        // 0.41 (QS 18:01, Lords PC-Funde 0.40): Innenraum im Bunker am Hof aus Lords Blickwinkel, Tageslicht; Vergleich Blaustich/gestreckte Texturen
+        // Bau-QS 0.41 (Lord-Fund Erde im Raum): je Hausart ein Innenbild auf Bodenhöhe, Ecke zur Tür mit Schwelle
+        if (OS.GetCmdlineUserArgs().Contains("--nur-hausinnen"))
+        {
+            var sp = new Vector2(_player.GlobalPosition.X, _player.GlobalPosition.Z);
+            foreach (var g in _w.Houses.Where(h => !h.Ruined).GroupBy(h => h.Kind))
+            {
+                var h = g.OrderBy(x => x.Center.DistanceTo(sp)).First();
+                var inr = h.Interior.Grow(-0.45f);
+                var door = h.DoorSide switch { 0 => new Vector2(h.Center.X + h.DoorOffset, inr.Position.Y), 1 => new Vector2(inr.End.X, h.Center.Y + h.DoorOffset), 2 => new Vector2(h.Center.X + h.DoorOffset, inr.End.Y), _ => new Vector2(inr.Position.X, h.Center.Y + h.DoorOffset) };
+                // Auge in der von der Tür abgewandten Ecke, tief (0,9 m), Blick zur Türschwelle
+                var eye = new Vector2(door.X < h.Center.X ? inr.End.X : inr.Position.X, door.Y < h.Center.Y ? inr.End.Y : inr.Position.Y);
+                await Shot($"haus_innen_{h.Kind.ToString().ToLowerInvariant()}", eye, 0.9f, door, -0.18f, hour: 11, floorY: h.GroundY);
+            }
+            GetTree().Quit(); return;
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--nur-bunker"))
+        {
+            var sp = new Vector2(_player.GlobalPosition.X, _player.GlobalPosition.Z);
+            var near = _w.Bunkers.Where(b => b.Level == 0).OrderBy(b => b.Shaft.DistanceTo(sp)).ToList();
+            var shelfTypes = new[] { "Vorratslager", "Lager", "Vorratskammer", "Werkstatt", "Versorgung", "Keller" };
+            var bkL = near.FirstOrDefault(b => b.Rooms.Any(r => shelfTypes.Contains(r.Type)));   // Holzregale wie in Lords Bunker
+            var list = new List<(Bunker, string)> { (near[0], "start"), (bkL, "regal") };
+            // Ober-QS 0.41: die Beta-Anlagen mit Durchsicht nachprüfen (LS_BUNKER=45,40 → alle Räume, 6 Richtungen)
+            if (System.Environment.GetEnvironmentVariable("LS_BUNKER") is { Length: > 0 } ids)
+            {
+                list.Clear();
+                foreach (var idS in ids.Split(','))
+                {
+                    if (!int.TryParse(idS.Trim(), out int id) || id < 0 || id >= _w.Bunkers.Count) continue;
+                    var bb = _w.Bunkers[id];
+                    for (int ri = 0; ri < bb.Rooms.Count && ri < 4; ri++)
+                    {
+                        var wr = bb.WorldRect(bb.Rooms[ri]);
+                        var eye = wr.GetCenter();
+                        if (bb.ShaftRect.Grow(0.5f).HasPoint(eye)) eye.X = wr.Position.X + 0.6f;
+                        foreach (var (dn, dv, pitch) in new[] { ("N", new Vector2(0, -1), 0.15f), ("O", new Vector2(1, 0), 0.15f), ("S", new Vector2(0, 1), 0.15f), ("W", new Vector2(-1, 0), 0.15f), ("oben", new Vector2(0, -1), 1.35f), ("unten", new Vector2(0, -1), -1.35f) })
+                            await Shot($"bunker{id}_raum{ri}_{dn}", eye, 1.6f, eye + dv * 4, pitch, floorY: bb.FloorY);
+                    }
+                }
+            }
+            foreach (var (bk, tag) in list)
+            {
+            if (bk == null) continue;
+            var rooms = bk.Rooms.Select(r => bk.WorldRect(r)).OrderByDescending(r => r.Area).ToList();
+            if (tag == "regal") rooms = bk.Rooms.Where(r => shelfTypes.Contains(r.Type)).Select(r => bk.WorldRect(r)).ToList();
+            for (int k = 0; k < Math.Min(3, rooms.Count); k++)
+            {
+                var r = rooms[k].Grow(-0.5f);
+                var a = r.Position; var c = r.End;
+                await Shot($"bunker_{tag}_{k}_ecke", a, 1.66f, c, -0.08f, floorY: bk.FloorY);
+                var m = new Vector2(r.Position.X, r.GetCenter().Y); var m2 = new Vector2(r.End.X, r.GetCenter().Y);
+                if (r.Size.Y > r.Size.X) { m = new Vector2(r.GetCenter().X, r.Position.Y); m2 = new Vector2(r.GetCenter().X, r.End.Y); }
+                await Shot($"bunker_{tag}_{k}_laengs", m, 1.66f, m2, -0.05f, floorY: bk.FloorY);
+            }
+            }
+            GetTree().Quit(); return;
+        }
         if (OS.GetCmdlineUserArgs().Contains("--nur-bloecke"))
         {
             Vector2? spot = null;
@@ -343,7 +405,7 @@ public partial class Main : Node3D
                 {
                     bool rim = a == 0 || a == 4 || b == 0 || b == 4;
                     if (!rim) continue;
-                    if (b == 0 && a == 2 && y <= 2) { _build.Add(new BuildRec { X = hx + a, Y = y0 + y, Z = hz + b, Shape = BShape.Tuerrahmen, Mat = BMat.Holz, Hp = 1e9f, Grounded = true }); continue; }   // Tür
+                    if (b == 0 && a == 2 && y <= 1) continue;   // Tür: 1 × 2 Blöcke frei (Maßstab M-04, lichte Höhe 2 m statt gestapelter Türrahmen mit Sturz)
                     bool win = y == 2 && ((b == 0 && (a == 1 || a == 3)) || ((a == 0 || a == 4) && b == 2));
                     int rot = (a == 0 || a == 4) && b != 0 && b != 4 ? 1 : 0;
                     _build.Add(new BuildRec { X = hx + a, Y = y0 + y, Z = hz + b, Shape = win ? BShape.Fenster : BShape.Block, Mat = win ? BMat.Holz : BMat.Putz, Rot = rot, Hp = 1e9f, Grounded = true });
@@ -357,15 +419,15 @@ public partial class Main : Node3D
                 R(0, 2, BShape.Block, 0); R(1, 2, BShape.Block, 0); R(2, 2, BShape.Dachfirst, 0);
             }
             // Zerstörungsstufen: je Material eine Reihe heil, 75, 50, 25, 10 %
-            var dmgMats = new[] { BMat.Holz, BMat.Ziegel, BMat.Beton, BMat.Blech };
+            var dmgMats = new[] { BMat.Holz, BMat.Ziegel, BMat.Beton, BMat.Blech, BMat.Stahlbeton, BMat.Putz, BMat.Stahl };
             int dz = bz - 5;
-            for (int a = -1; a <= 10; a++) for (int b = -1; b <= dmgMats.Length * 2 - 1; b++)
+            for (int a = -1; a <= 10; a++) for (int b = -1; b <= dmgMats.Length * 4 - 1; b++)
                 _build.Add(new BuildRec { X = bx + a, Y = y0, Z = dz - b, Shape = BShape.Block, Mat = BMat.Beton, Hp = 1e9f, Grounded = true });
             var dmgFrac = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f };
             for (int m = 0; m < dmgMats.Length; m++)
                 for (int k = 0; k < dmgFrac.Length; k++)
                 {
-                    _build.Add(new BuildRec { X = bx + k * 2, Y = y0 + 1, Z = dz - m * 2, Shape = BShape.Block, Mat = dmgMats[m], Hp = 1e9f, Grounded = true });
+                    _build.Add(new BuildRec { X = bx + k * 2, Y = y0 + 1, Z = dz - m * 4, Shape = BShape.Block, Mat = dmgMats[m], Hp = 1e9f, Grounded = true });
                     var pc = _build.St.Pieces[_build.PieceOfRec(_build.Recs.Count - 1)];
                     pc.Hp = pc.MaxHp * dmgFrac[k]; _build.St.Touch(pc.Id);
                 }
@@ -384,8 +446,21 @@ public partial class Main : Node3D
             // Nahaufnahmen je Material, Stufe 0–4 von links nach rechts (QS 6.12. 16:56)
             for (int m = 0; m < dmgMats.Length; m++)
             {
-                var em = new Vector2(bx + 4.5f, dz - m * 2 + 3.4f);
-                await Shot("bloecke_schaden_" + BaseBuilder.MatName(dmgMats[m]).ToLowerInvariant(), em, EyeH(em, 1.3f), new Vector2(bx + 4.5f, dz - m * 2 + 0.5f), -0.3f, hour: 14);
+                var em = new Vector2(bx + 4.5f, dz - m * 4 + 3.6f);
+                string mn = BaseBuilder.MatName(dmgMats[m]).ToLowerInvariant();
+                await Shot("bloecke_schaden_" + mn, em, EyeH(em, 1.3f), new Vector2(bx + 4.5f, dz - m * 4 + 0.5f), -0.3f, hour: 14);
+                // Bau-QS 0.41: Nahaufnahme je Stufe 1–4 von vorn, Stufe 3–4 zusätzlich von hinten im Gegenlicht (Abend)
+                for (int k = 1; k < dmgFrac.Length; k++)
+                {
+                    var bc = new Vector2(bx + k * 2 + 0.5f, dz - m * 4 + 0.5f);
+                    var ef = bc + new Vector2(0.5f, 1.9f);
+                    await Shot($"bloecke_schaden_{mn}_s{k}", ef, EyeH(ef, 1.0f), bc, -0.3f, hour: 14);
+                    if (k >= 3)
+                    {
+                        var eb = bc + new Vector2(-0.4f, -1.9f);
+                        await Shot($"bloecke_schaden_{mn}_s{k}_gegenlicht", eb, EyeH(eb, 0.9f), bc, -0.25f, hour: 18.2);
+                    }
+                }
             }
             GetTree().Quit(); return;
         }
@@ -641,6 +716,73 @@ public partial class Main : Node3D
 
     private async Task Frames(int n) { for (int f = 0; f < n; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
 
+    /// <summary>Bilder für Board V9: Beutekiste im Haus (Hinweis, Fenster) und eigene Lagerkiste (Modell nah, Fenster).</summary>
+    private async Task KistenBilder(Func<string, Task> cap)
+    {
+        var sp = new Vector3(_spawn.X, 0, _spawn.Y);
+        foreach (var ci in _containers.Where(c => !c.Table.StartsWith("bunker")).OrderBy(c => new Vector2(c.Pos.X - sp.X, c.Pos.Z - sp.Z).Length()).Take(40))
+        {
+            await Teleport(ci.Pos + new Vector3(0, 1.5f, 0));
+            for (int k = 0; k < 8; k++)
+            {
+                float a = k * MathF.Tau / 8;
+                var dir = new Vector3(MathF.Sin(a), 0, MathF.Cos(a));
+                var eye = ci.Pos + dir * 1.7f + new Vector3(0, 1.26f, 0);
+                var q = PhysicsRayQueryParameters3D.Create(eye, ci.Pos + new Vector3(0, 0.2f, 0));
+                q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
+                var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+                if (r.Count == 0 || r["collider"].AsGodotObject() is not Node n || !n.HasMeta("container") || n.GetMeta("container").AsInt32() != ci.Id) continue;
+                var down = PhysicsRayQueryParameters3D.Create(eye, eye - new Vector3(0, 2.2f, 0));
+                down.Exclude = q.Exclude;
+                var fl = GetWorld3D().DirectSpaceState.IntersectRay(down);
+                if (fl.Count == 0 || MathF.Abs(((Vector3)fl["position"]).Y - (ci.Pos.Y - 0.4f)) > 0.3f) continue;   // Boden im selben Raum
+                var feet = new Vector3(eye.X, ci.Pos.Y - 0.4f, eye.Z);
+                var to = ci.Pos - (feet + new Vector3(0, 1.66f, 0));
+                float yaw = MathF.Atan2(-to.X, -to.Z), pitch = MathF.Atan2(to.Y, new Vector2(to.X, to.Z).Length());
+                await Teleport(feet, yaw, pitch);
+                double until = _now + 11;   // Begrüßungs- und Pflichttest-Meldung (nur Stresswelt der Bilder) ablaufen lassen
+                while (_now < until)
+                {
+                    // Figur kann von der Wand weggeschoben werden: Blick jedes Bild von der echten Kamera aus auf die Kiste richten
+                    _player.ResetMotion();
+                    to = ci.Pos + new Vector3(0, 0.25f, 0) - (_player.GlobalPosition + new Vector3(0, 1.66f, 0));
+                    _player.SetLook(MathF.Atan2(-to.X, -to.Z), MathF.Atan2(to.Y, new Vector2(to.X, to.Z).Length()));
+                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                }
+                await cap("kiste_welt_hinweis");
+                _looted.Add(ci.Id); OpenContainerWindow(ci.Id); await cap("ui_kiste_fenster"); CloseDialog();
+                goto lager;
+            }
+        }
+        GD.Print("BILD: keine freie Kiste gefunden");
+        lager:
+        // eigene Lagerkiste im Freien am Start, 1,8 m vor der Figur
+        var e0 = _spawn + new Vector2(4, 4);
+        await Teleport(new Vector3(e0.X, _w.Height(e0.X, e0.Y) + 0.2f, e0.Y), 0.7f, -0.45f);
+        for (int f = 0; f < 30; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        _player.Inv.Add("lagerkiste", 1);
+        PlaceStation("lagerkiste");
+        int si = _stations.Count - 1;
+        // Messlauf der Stresswelt und Aufstell-Meldung ablaufen lassen (Bild-QS P2: kein Balken über der Kiste)
+        double wEnd = _now + 15;
+        while (!_measuring && _now < wEnd) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        wEnd = _now + 6;
+        while (_now < wEnd) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        var box = _boxes.Storage(si);
+        foreach (var (id, n) in new (string, int)[] { ("holz", 40), ("brett", 24), ("naegel", 150), ("schrott", 18), ("konserve", 6), ("stein", 30), ("lehm", 12) }) box.Add(id, n);
+        box.Add("spitzhacke", 1, 4);
+        var c = new Vector3(_stations[si].X, _stations[si].Y, _stations[si].Z);
+        foreach (var (dist, h, name) in new[] { (2.1f, 1.66f, "lagerkiste_welt"), (1.25f, 1.3f, "lagerkiste_nah") })
+        {
+            var off = new Vector3(1.1f, 0, 1.6f).Normalized() * dist;
+            var feet = c + off; feet.Y = _w.Height(feet.X, feet.Z);
+            var to = c + new Vector3(0, 0.35f, 0) - (feet + new Vector3(0, h, 0));
+            for (int f = 0; f < 25; f++) { _player.GlobalPosition = feet; _player.ResetMotion(); _player.SetLook(MathF.Atan2(-to.X, -to.Z), MathF.Atan2(to.Y, new Vector2(to.X, to.Z).Length())); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); }
+            await cap(name);
+        }
+        OpenContainerWindow(-1, si); await cap("ui_lagerkiste"); CloseDialog();
+    }
+
     private async Task Teleport(Vector3 p, float yaw = 0, float pitch = 0)
     {
         _terrain.LoadBlocking(p, 120f);
@@ -650,6 +792,38 @@ public partial class Main : Node3D
     }
 
     /// <summary>M2-Rauchtest: Bunkerzugang, Leiter, Zerstörung mit Statik, Graben, Strom, Speicherstand.</summary>
+    /// <summary>Beta P1-1 (0.40): Sprint gegen 1-m-Block → oben (Master v18 02 Bewegung/Parkour). Zwei Fälle: ebener Block, halb eingesunkener Block.</summary>
+    private async Task SmokeVault()
+    {
+        _player.Inv.Add("bau_holz_block", 4);
+        foreach (var (want, sprint) in new[] { (1.0f, true), (0.35f, true), (0.35f, false) })
+        {
+            // ebene Stelle nahe dem Start, an der die Blockoberkante want über dem Boden liegt
+            Vector3 feet = default; (int x, int y, int z) cell = default; bool found = false;
+            for (int k = 0; k < 400 && !found; k++)
+            {
+                float x = _spawn.X + 20 + (k % 20) * 3, z = _spawn.Y + 20 + (k / 20) * 3;
+                float g0 = _w.Height(x, z), g1 = _w.Height(x, z - 6f);
+                if (MathF.Abs(g0 - g1) > 0.15f || _w.WaterDepth(x, z) > 0 || _w.WaterDepth(x, z - 6f) > 0) continue;
+                int top = (int)MathF.Floor(g0 + want + 0.0001f);
+                float rel = top - g0;
+                if (MathF.Abs(rel - want) > 0.12f) continue;
+                cell = BaseBuilder.CellOf(new Vector3(x, top - 0.5f, z));
+                if (_build.TryPlace(cell, BShape.Block, BMat.Holz, 0, true, _player.Inv) != null) continue;
+                feet = new Vector3(cell.x + 0.5f, 0, cell.z + 0.5f + 6f); feet.Y = _w.Height(feet.X, feet.Z) + 0.1f;
+                found = true;
+            }
+            if (!found) { GD.Print($"RAUCHTEST Bewegung: kein Platz für Block {want:0.00} m"); continue; }
+            await Teleport(feet, 0, 0);
+            float y0 = _player.GlobalPosition.Y, yMax = y0; bool climbed = false;
+            Input.ActionPress("vor"); if (sprint) Input.ActionPress("sprinten");
+            for (int i = 0; i < 240; i++) { await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); yMax = MathF.Max(yMax, _player.GlobalPosition.Y); climbed |= _player.Climbing; }
+            Input.ActionRelease("vor"); Input.ActionRelease("sprinten");
+            bool ok = climbed || yMax - y0 > want * 0.7f;
+            GD.Print($"RAUCHTEST Bewegung: {(sprint ? "Sprint" : "Gehen")} gegen Block {want:0.00} m hoch → überwunden {ok} (Kletterbewegung {climbed}, Höhe +{yMax - y0:0.00} m){(ok ? "" : " FEHLER")}");
+        }
+    }
+
     private async Task SmokeM2()
     {
         // a) Teppichluke öffnen
@@ -1179,7 +1353,7 @@ public partial class Main : Node3D
         _w = w;
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
-        _containers.Clear(); _looted.Clear(); _discovered.Clear(); _kills = 0; _bm = new BloodMoonState();
+        _containers.Clear(); _looted.Clear(); _boxes.Clear(); _discovered.Clear(); _kills = 0; _bm = new BloodMoonState();
         _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _hand = new StationState { Kind = StationKind.Hand }; _stations = new(); _stationIt.Clear(); _known = new(); _craftedTools = 0; _bed = -1;
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
@@ -1266,6 +1440,7 @@ public partial class Main : Node3D
             if (load.UsedFallback) _hud.Message($"Ein neuerer Stand war beschädigt ({string.Join("; ", load.Defective)}). Geladen wurde der Stand vom {DateTime.Parse(load.Data.CreatedUtc).ToLocalTime():dd.MM. HH:mm:ss}. Fortschritt seitdem kann fehlen.", _now, 15);
             if (_player.Surv.Dead) { _player.Surv.Health = 1; CallDeferred(nameof(Respawn)); }
         }
+        _player.AutoBelt(true);   // Waffe in den Gürtel und in die Hand (Lord-Fund 18:07)
         if (stress)
         {
             var city = _w.Settlements.FirstOrDefault(s => s.Type == SettlementType.City);
@@ -1602,6 +1777,7 @@ public partial class Main : Node3D
             string bmTxt = _bm.ActiveDay >= 0 ? $" · BLUTMOND Welle {_bm.Wave}, {_bm.Killed}/{_bm.Budget}" : BloodMoon.Phase(_bm, _clock.GameMinutes) == BloodMoonPhase.Warning ? " · Blutmond heute Nacht" : "";
             _hud.View?.SetMarkers(CompassMarks());
             _hud.View?.SetActiveSlot(_player.ActiveSlot);
+            _player.AutoBelt();
             _hud.UpdateHud(_now, 0.1f, _player, $"{_clock.Format()} · {weather}{bmTxt}", _place, compass, _env.WarningText, prompt, _searchId >= 0 ? _searchT / SearchTime : 0);
         }
         _tPerf -= dt;
@@ -1658,7 +1834,7 @@ public partial class Main : Node3D
         if (id == -2) { TakeBackpack(_lookBackpack); return; }
         if (id == -3) { Interact(_lookInteract); return; }
         if (id < 0) { if (WaterInReach()) FillBottle(); return; }
-        if (_looted.Contains(id)) { _hud.Message("Schon durchsucht. Leer.", _now, 3); return; }
+        if (_looted.Contains(id)) { OpenContainerWindow(id); return; }
         _searchId = id; _searchT = 0;
     }
 
@@ -1671,28 +1847,18 @@ public partial class Main : Node3D
             _searchT += dt;
             if (_searchT >= SearchTime)
             {
-                var info = _containers[_searchId];
-                var loot = Inventory.RollLoot(info.Seed, info.Table);
-                _looted.Add(_searchId);
+                // Board V9: Beute liegt jetzt in der Kiste und wird im Behälterfenster genommen
+                int sid = _searchId;
                 _searchId = -1;
-                if (loot.Count == 0) { _hud.Message("Nichts Brauchbares.", _now, 3); return null; }
-                float before = _player.Inv.Mass;
-                var parts = new List<string>();
-                foreach (var (k, v) in loot)
-                {
-                    // Fundqualität: meist einfach, in Bunkern besser (Kapitel 06)
-                    int q = 1 + (int)(info.Seed % 3) + (info.Table.StartsWith("bunker") ? 1 + (int)(info.Seed / 7 % 2) : 0);
-                    _player.Inv.Add(k, v, q);
-                    parts.Add(Inventory.IsDurable(k) ? $"{v}× {Inventory.Defs[k].Name} ({Inventory.QualityName(q)})" : $"{v}× {Inventory.Defs[k].Name}");
-                }
-                _hud.Message($"Gefunden: {string.Join(", ", parts)}. Last {before:0.0} → {_player.Inv.Mass:0.0} kg (Tragfähigkeit {_player.Inv.Capacity:0} kg).", _now, 6);
+                _looted.Add(sid);
+                OpenContainerWindow(sid);
                 _player.Noise(5f, 0.5f);
             }
             return "Durchsuchen …";
         }
         if (look == -2) return "E: Rucksack aufnehmen";
         if (look == -3) return Prompt(_lookInteract);
-        if (look >= 0) return _looted.Contains(look) ? "Kiste (leer)" : "E: Kiste durchsuchen";
+        if (look >= 0) return _boxes.Prompt(look, _looted.Contains(look));
         if (WaterInReach()) return _player.Inv.Count("leere_flasche") > 0 ? $"E: Flasche füllen (Teichwasser, {_player.Inv.Count("leere_flasche")} leer)" : "Teich · zum Schöpfen fehlt eine leere Flasche";
         return null;
     }
@@ -1870,10 +2036,10 @@ public partial class Main : Node3D
             PX = _player.GlobalPosition.X, PY = _player.GlobalPosition.Y, PZ = _player.GlobalPosition.Z, Yaw = _player.Yaw, Pitch = _player.Pitch,
             Health = _player.Surv.Health, Stamina = _player.Surv.Stamina, Food = _player.Surv.Food, Water = _player.Surv.Water,
             Inventory = new Dictionary<string, int>(_player.Inv.Items), Durables = _player.Inv.ExportDurables(),
-            LootedContainers = _looted.ToList(),
+            LootedContainers = _looted.ToList(), Containers = _boxes.Export(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
-            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
+            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source));
@@ -1937,6 +2103,7 @@ public partial class Main : Node3D
         foreach (var (k, v) in d.Inventory) if (Inventory.Defs.ContainsKey(k)) _player.Inv.Add(k, v);
         _player.Inv.LoadDurables(d.Durables);
         foreach (var id in d.LootedContainers) _looted.Add(id);
+        _boxes.Import(d.Containers, _looted);
         ApplyWorldChanges(d);
         RoadWear.Import(_w, d.RoadWear);
         _kills = d.Kills;
@@ -1952,6 +2119,7 @@ public partial class Main : Node3D
         _hand = d.Hand ?? new StationState { Kind = StationKind.Hand };
         if (d.Builds != null && _build.Alive == 0) foreach (var br in d.Builds) _build.Add(br);
         _known = new HashSet<string>(d.Known ?? new()); _craftedTools = d.CraftedTools;
+        _player.Equipped = d.Equipped != null && Inventory.Defs.ContainsKey(d.Equipped) ? d.Equipped : null;
         if (d.Quick is { Length: > 0 }) _player.Quick = Enumerable.Range(0, Player.QuickSlots).Select(k => k < d.Quick.Length && d.Quick[k] != null && Inventory.Defs.ContainsKey(d.Quick[k]) ? d.Quick[k] : null).ToArray();   // alte Stände mit 6 Plätzen auffüllen
         foreach (var it in _stationIt.Values) if (GodotObject.IsInstanceValid(it.Pivot)) it.Pivot.QueueFree();
         _stationIt.Clear();
@@ -2113,7 +2281,7 @@ public partial class Main : Node3D
     {
         // Bauteil- und Objektnummern gelten nur für dieselbe Generatorversion
         if (d.Generator != _w.Cfg.Generator) { GD.PushWarning($"Weltänderungen aus {d.Generator} verworfen"); return; }
-        foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, h);
+        foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, _w.PadAt(k) is float pad ? MathF.Min(h, pad) : h);   // alte Stände: nie über den Abtrag unter Häusern
         foreach (var c in d.DugHoles) _w.SetDugHole(c);
         _terrain.SetFelled(d.FelledTrees ?? new List<long>());
         var touched = new HashSet<Structure>();
@@ -2325,6 +2493,7 @@ public partial class Main : Node3D
             IKind.Switch => it.State == 1 ? "Stromverteiler: Strom ein" : _player.Inv.Count("sicherung") > 0 ? "E: Sicherung einsetzen und Strom einschalten" : "Stromverteiler: Sicherung fehlt",
             IKind.SecDoor => !power ? "Sicherheitstür. Ohne Strom bewegt sie sich nicht." : it.State == 0 ? "E: Sicherheitstür öffnen" : "E: Sicherheitstür schließen",
             IKind.Note => "E: Notiz lesen",
+            IKind.Station when _stations[it.Tag].Kind == StationKind.Lagerkiste => $"E: {_boxes.StorageName(it.Tag)} öffnen",
             IKind.Station => $"E: {it.Text} benutzen" + (_stations[it.Tag].Output.Count > 0 ? " · Ausgabe abholen" : _stations[it.Tag].Queue.Count > 0 ? " · arbeitet" : ""),
             IKind.Vending => _vend[it.Tag].Broken ? $"{it.Text} – aufgebrochen, leer" : $"E: {it.Text} – kaufen",
             IKind.Trader => Trade.IsOpen(_clock.GameMinutes) ? $"E: {it.Text} – handeln" + (_quests.Active >= 0 && _w.Quests[_quests.Active].Trader == it.Tag && _quests.Stage == QuestLog.Ready ? " · Auftrag abgeben" : "") : $"{it.Text} – geschlossen (geöffnet {Trader.OpenHour}–{Trader.CloseHour} Uhr)",
@@ -2387,7 +2556,7 @@ public partial class Main : Node3D
                 OpenBoard(it.Tag);
                 break;
             case IKind.Station:
-                OpenCraftWindow(it.Tag);
+                if (_stations[it.Tag].Kind == StationKind.Lagerkiste) OpenContainerWindow(-1, it.Tag); else OpenCraftWindow(it.Tag);
                 break;
             case IKind.Vending:
                 OpenVending(it.Tag);
@@ -2971,6 +3140,7 @@ public partial class Main : Node3D
         if (_bed == idx) _bed = -1;
         _player.Inv.Add(Craft.KitOf(st.Kind), 1);
         Craft.Withdraw(st, _player.Inv);
+        _boxes.RemoveStorage(idx);
         if (_stationIt.Remove(idx, out var it)) it.Pivot.QueueFree();
         CloseDialog();
         _hud.Message($"{Craft.StationName(st.Kind)} abgebaut.", _now, 3);
@@ -3021,6 +3191,7 @@ public partial class Main : Node3D
             it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.06f, 0), new Vector3(0.8f, 0.12f, 2.0f), new StandardMaterial3D { AlbedoColor = new Color(0.25f, 0.3f, 0.22f), Roughness = 1f }, "Schlafplatz");
             it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.16f, BottomRadius = 0.16f, Height = 0.75f, Material = Art.Wood }, Position = new Vector3(0, 0.16f, -0.8f), Rotation = new Vector3(0, 0, MathF.PI / 2) });
         }
+        else if (st.Kind == StationKind.Lagerkiste) it = Containers.BuildStorage(_iw, _worldRoot, pos, st.Yaw);
         else if (st.Kind == StationKind.Betonmischer)
         {
             it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.3f, 0), new Vector3(1.2f, 0.6f, 0.9f), _metalMat, "Betonmischer");

@@ -65,6 +65,19 @@ public partial class BlockShowcase : Node3D
                 st.Pieces[pid].Hp = 1000f * hps[sg];
             }
         AddChild(st.Instantiate());
+        // Maßstabsfigur (docs/MASSSTAB.md): Spielerkapsel 1,80 m hoch, Ø 0,64 m, neutralgrau, links neben den Formen
+        if (System.Environment.GetEnvironmentVariable("LS_FIGUR") != "0")
+        {
+            float minX = placed.Count > 0 ? placed.Min(q => q.origin.X) : 0, maxZ = placed.Count > 0 ? placed.Max(q => q.origin.Z) : 0;
+            for (int sg = 0; sg <= (allStages ? 4 : 0); sg++)
+            {
+                var fig = new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.32f, Height = 1.8f }, Name = "Massstabsfigur_1_80m" };
+                fig.MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.55f, 0.55f), Roughness = 0.8f };
+                fig.Position = new Vector3(minX - 0.6f + sg * 7f, 0.9f, maxZ + 0.5f);   // in der Ebene der Formen, sonst täuscht die Perspektive
+                AddChild(fig);
+                GD.Print($"FORMENSCHAU Maßstabsfigur 1,80 m bei {fig.Position.X:0.0} {fig.Position.Z:0.0}");
+            }
+        }
         if (col) AddChild(CollisionOverlay(placed));
         // Liste für den Bericht
         foreach (var (id, o, _) in placed.Take(64)) GD.Print($"FORMENSCHAU {id} {Blocks.Keys[id]} | {Blocks.Names[id]} | {Blocks.All[id].Cat} | {Blocks.Triangles(id)} Dreiecke | Kollision {Blocks.Shapes[id].Length} Teile | bei {o.X:0.0} {o.Z:0.0}");

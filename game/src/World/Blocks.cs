@@ -62,8 +62,12 @@ public static class Blocks
         return back ? p.Clip(new Vector3(0, d, h), mn.Y * d + h * mx.Z) : p.Clip(new Vector3(0, d, -h), mn.Y * d - h * mn.Z);
     }
 
+    /// <summary>Kaltstart des Katalogs (statischer Konstruktor inkl. Dubletten-Abgleich) in ms.</summary>
+    public static readonly long BuildMs;
+
     static Blocks()
     {
+        var swBuild = System.Diagnostics.Stopwatch.StartNew();
         All = new List<Def>();
         void L(string key, string name, string cat, float share, params BlockPoly[] parts) => All.Add(new Def { Key = key, Name = name, Cat = cat, Group = name, Parts = parts, Legacy = true, Volume = share });
         L("block", "Block", "Würfel", 1f, B(0, 0, 0, 1, 1, 1));
@@ -76,7 +80,9 @@ public static class Blocks
         L("balken", "Balken", "Säulen und Träger", 0.25f, B(0, 0.75f, 0.375f, 1, 1, 0.625f));
         L("saeule", "Säule", "Säulen und Träger", 0.25f, B(0.35f, 0, 0.35f, 0.65f, 1, 0.65f));
         L("gelaender", "Geländer", "Zäune und Gitter", 0.25f, B(0, 0.85f, 0.45f, 1, 0.95f, 0.55f), B(0.45f, 0, 0.45f, 0.55f, 0.85f, 0.55f));
-        L("tuer", "Türrahmen", "Fenster und Türen", 0.45f, B(0, 0, 0.4f, 0.12f, 1, 0.6f), B(0.88f, 0, 0.4f, 1, 1, 0.6f), B(0.12f, 0.88f, 0.4f, 0.88f, 1, 0.6f));
+        // Türrahmen (Maßstab-Wächter M-04, docs/MASSSTAB.md): stapelbares Rahmenteil ohne Sturz, lichte Breite 0,80 m.
+        // Tür = 2 Zellen: unten „tuer“, oben „tuer_sturz“ (Sturz ab ⅞) → lichte Höhe 1,875 m.
+        L("tuer", "Türrahmen (unten, ohne Sturz)", "Fenster und Türen", 0.45f, B(0, 0, 0.4f, 0.1f, 1, 0.6f), B(0.9f, 0, 0.4f, 1, 1, 0.6f));
         L("first", "Dachfirst", "Dach", 0.5f, W(new Vector3(0, 0, 0), new Vector3(1, 0.5f, 0.5f)), W(new Vector3(0, 0, 0.5f), new Vector3(1, 0.5f, 1), true));
         // Kamin (Board M2-29, World/Fireplace.cs): gleiche Teile wie im Kamin-Zweig, damit beide zusammenpassen
         L("kaminoeffnung", "Kaminöffnung", "Bau", 0.6f, B(0, 0, 0, 1, 0.1f, 1), B(0, 0.1f, 0.8f, 1, 1, 1), B(0, 0.1f, 0, 0.18f, 1, 0.8f), B(0.82f, 0.1f, 0, 1, 1, 0.8f), B(0.18f, 0.75f, 0, 0.82f, 1, 0.25f));
@@ -124,6 +130,7 @@ public static class Blocks
         Share = All.Select(d => d.Legacy ? d.Volume : MathF.Max(0.05f, d.Volume)).ToArray();
         Keys = All.Select(d => d.Key).ToArray();
         Names = All.Select(d => d.Name).ToArray();
+        BuildMs = swBuild.ElapsedMilliseconds;
     }
     private static HashSet<string> _byKeyTmp = new();
 
@@ -169,6 +176,8 @@ public static class Blocks
     }
 
     public static int Count => All.Count;
+    /// <summary>Ungefährer Speicher der Formdaten (Punkte, Flächen, Objektköpfe) in Bytes.</summary>
+    public static long MemoryBytes() => All.Sum(d => 96L + d.Parts.Sum(p => 64L + p.P.Length * 12L + p.F.Sum(f => 32L + f.Length * 4L)));
     /// <summary>Krater nach Zerstörungsstufe möglich (keine Drähte, Stäbe, dünnen Leisten, keine Kleinteile unter 0,12 m³: Krater sind für Blockgröße bemessen).</summary>
     public static bool CraterOk(int shape) => shape >= 0 && shape < All.Count && All[shape].MinThick >= 0.1f && All[shape].Volume >= 0.12f;
     private static float Thickness(BlockPoly p)

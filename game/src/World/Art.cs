@@ -48,6 +48,20 @@ public static class Art
         ZombieSkin = new StandardMaterial3D { Roughness = 0.85f, VertexColorUseAsAlbedo = true };
     }
 
+    /// <summary>
+    /// Biomkarten an das Geländematerial geben (Welt-Designer: WorldGen.BiomeMaps → a, b, Ursprung, Kantenlänge in m).
+    /// Aufruf einmal nach dem Weltaufbau, z. B. in Main neben snow_line. Ohne Aufruf bleibt der Boden offene Wiese.
+    /// </summary>
+    public static void SetBiomes(Image a, Image b, Vector2 origin, float size)
+    {
+        if (Terrain == null || a == null || b == null) return;
+        Terrain.SetShaderParameter("biome_a", ImageTexture.CreateFromImage(a));
+        Terrain.SetShaderParameter("biome_b", ImageTexture.CreateFromImage(b));
+        Terrain.SetShaderParameter("biome_ursprung", origin);
+        Terrain.SetShaderParameter("biome_groesse", size);
+        Terrain.SetShaderParameter("biome_aktiv", true);
+    }
+
     /// <summary>Gebäudematerial (shaders/building.gdshader): Muster aus Weltkoordinaten, Verwitterung, Nässe.</summary>
     /// <summary>
     /// Einhängepunkt für Blockbaukasten-Materialien (Master v18 04d). Gehört dem Technical Artist:
@@ -76,7 +90,7 @@ public static class Art
 
     /// <summary>Scan je Blockmaterial: Ordner, Scanfläche in m (aus material.json), Muster (0 gewachsen, 1 gebaut), Farbe.</summary>
     public sealed record ScanDef(string Dir, float SizeM, int Pattern, bool MirrorU = true, bool MirrorV = false, int Shift = 0, float StepV = 0f,
-        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null, Vector2? Fiber = null);
+        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null, Vector2? Fiber = null, float Board = 0f, float InnerMetal = 0f, Vector2? Brick = null, float Rebar = 0f, float Joint = 0f, float Panels = 0f, float PanelTone = 0f, float Columns = 0f);
 
     /// <summary>
     /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton.
@@ -84,13 +98,14 @@ public static class Art
     /// </summary>
     public static readonly ScanDef[] BlockDefs =
     {
-        new("holz", 1.0f, 1, MirrorV: true, StepV: 0.25f, Dirt: 0.25f, Inner: new Color(0.68f, 0.55f, 0.38f), Fiber: new Vector2(0.12f, 1.6f)),
-        new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.15f, 1.15f, 1.15f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f, Inner: new Color(0.33f, 0.17f, 0.08f)),
-        new("beton", 0.42f, 0, Cell: 1.6f, Inner: new Color(0.47f, 0.45f, 0.41f)),
-        new("ziegel", 2.0f, 1, Tone: 0.05f, Top: "putz", TopSizeM: 2f, Inner: new Color(0.36f, 0.17f, 0.11f)),
-        new("putz", 2.0f, 0, Cell: 0.8f, Inner: new Color(0.47f, 0.24f, 0.16f)),
-        new("stahl", 1.0f, 1, MirrorU: false, Shift: 2, Dirt: 0.2f, Tone: 0.04f, Tint: new Color(2.4f, 2.4f, 2.4f), Metal: 0.5f, Inner: new Color(0.30f, 0.16f, 0.08f)),
-        new("stahlbeton", 1.0f, 1, MirrorV: true, Dirt: 0.4f, Tone: 0.04f, Inner: new Color(0.40f, 0.38f, 0.35f)),
+        new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0.25f, Tone: 0.06f, Inner: new Color(0.68f, 0.55f, 0.38f), Fiber: new Vector2(1.6f, 0.12f), Board: -1f / 6f),   // senkrechte Bretterschalung, verwittert (QS: lange Bretter, Naturholz); rot gestrichen: Ordner holz
+        new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.15f, 1.15f, 1.15f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f, Inner: new Color(0.58f, 0.59f, 0.60f), InnerMetal: 0.9f),
+        // Beton-Scan ist gelbbraun (Mittel R/G/B 103/92/74): Farbfaktor zieht ihn auf neutrales Betongrau (QS: R≈G≈B ±8 %)
+        new("beton", 0.42f, 0, Cell: 1.6f, Tint: new Color(1.38f, 1.5f, 1.78f), Inner: new Color(0.47f, 0.45f, 0.41f)),
+        new("ziegel", 2.0f, 1, MirrorU: false, Tone: 0.05f, Top: "putz", TopSizeM: 2f, Inner: new Color(0.36f, 0.17f, 0.11f), Brick: new Vector2(0.25f, 2f / 19f)),
+        new("putz", 2.0f, 0, Cell: 0.8f, Inner: new Color(0.42f, 0.29f, 0.22f)),
+        new("stahl", 1.0f, 1, MirrorU: false, Shift: 2, Dirt: 0.2f, Tone: 0.04f, Tint: new Color(2.4f, 2.4f, 2.4f), Metal: 0.5f, Inner: new Color(0.60f, 0.61f, 0.62f), InnerMetal: 0.95f),
+        new("stahlbeton", 2.0f, 1, MirrorU: false, Dirt: 0.4f, Tone: 0.04f, Panels: 2f, PanelTone: 0.07f, Inner: new Color(0.40f, 0.38f, 0.35f), Rebar: 0.2f),
     };
     private static readonly Material[] _blockMats = new Material[Enum.GetValues<BMat>().Length];
 
@@ -117,6 +132,14 @@ public static class Art
         m.SetShaderParameter("scan_flecken_weg", d.RemoveScanStains);
         if (d.Inner is Color inn) m.SetShaderParameter("schaden_innen", inn);
         if (d.Fiber is Vector2 fb) m.SetShaderParameter("schaden_faser", fb);
+        if (d.Board != 0f) m.SetShaderParameter("schaden_brett", d.Board);
+        m.SetShaderParameter("spalten_je_kachel", d.Columns);
+        if (d.InnerMetal > 0f) m.SetShaderParameter("schaden_metall", d.InnerMetal);
+        if (d.Brick is Vector2 br) m.SetShaderParameter("schaden_stein", br);
+        if (d.Rebar > 0f) m.SetShaderParameter("schaden_bewehrung", d.Rebar);
+        m.SetShaderParameter("stoss_fuge", d.Joint);
+        m.SetShaderParameter("platten_je_kachel", d.Panels);
+        m.SetShaderParameter("platten_ton", d.PanelTone);
         if (d.Top != null)
         {
             string t = "res://assets/materials/blocks/" + d.Top + "/";
@@ -156,7 +179,7 @@ public static class Art
 
     private static ShaderMaterial _water;
     /// <summary>
-    /// Gemeinsames Wassermaterial (Optik T7) für Teiche (WaterMesh), Seen und Flüsse (LandWater): Wellennormalen aus
+    /// NOCH NICHT VERDRAHTET (Wasser-PR folgt). Gemeinsames Wassermaterial (Optik T7) für Teiche (WaterMesh), Seen und Flüsse (LandWater): Wellennormalen aus
     /// kachelbarem Rauschen, Wellenfeld der Simulation (Render.WaterSim.Bind), Regen/Wind setzt Main bzw. EnvController.
     /// </summary>
     public static ShaderMaterial Water
@@ -164,7 +187,7 @@ public static class Art
         get
         {
             if (_water != null) return _water;
-            _water = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/water.gdshader") };
+            _water = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/water_t7.gdshader") };
             NoiseTexture2D N(float f, int seed)
             {
                 var n = new FastNoiseLite { Frequency = f, FractalOctaves = 4, FractalGain = 0.45f, Seed = seed, NoiseType = FastNoiseLite.NoiseTypeEnum.SimplexSmooth };
