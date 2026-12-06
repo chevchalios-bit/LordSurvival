@@ -183,3 +183,15 @@ Bestätigt: **A19** (Physik-Interpolation an, Kamera im Bildtakt aus der interpo
 | Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
 |---|---|---|---|---|
 | QS-A25 | P1 | 10e, Z. 683; 04a Figuren (Bewegung „auch in großen Gruppen überzeugen“) | Die Zombie-Simulation rechnet im Physiktakt (120/s, `Main.cs:1327`), der Renderer übernimmt in `_Process` die Lage ohne Zwischenwert (`ZombieRenderer.Refresh`, `_sim.X/Z`). Die Kamera ist jetzt interpoliert, die Zombies nicht: bei 143 Bildern/s springen nahe, laufende Zombies sichtbar (jedes 6. Bild ohne Fortschritt) | Vorherige Lage je Zombie speichern und im Renderer mit `Engine.GetPhysicsInterpolationFraction()` mischen (nahe Stufe genügt); dasselbe für Händler und andere selbst bewegte Figuren prüfen |
+
+## Nachprüfung 63a5c90 (M2-0.36.0-cp, 6.12. 12:15 UTC)
+
+Bestätigt: **A25** (Zombies im Bildtakt: `ZombieRenderer` mischt mit `Engine.GetPhysicsInterpolationFraction()` über `ZombieSim.Lerped`), **V5** teilweise (Schnellleiste 10 Plätze, `Player.QuickSlots = 10`; Mausrad-Wechsel kommt mit UI-PR #3). VFX V1 passt zu 10f Startwerten (Decals 256, Pools 64, Gore-Stufe 0–2 in `VfxSettings`).
+
+| Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-V10 | P1 (offen) | 10f, Z. 733–773 | Gore-Daten (Trefferzone, Wundart) vorhanden, aber sichtbarer Gliedmaßenverlust und Folgen (einhändig, kriechen), Wunden im Zombieshader (Einhängepunkt 6) und Ragdoll fehlen noch | Mit Board M1-16c umsetzen |
+| QS-V6 | P1 (offen) | 12a Z. 1123; 10f | Gore-Stufe ist nur im Code einstellbar, nicht im Optionsmenü | Mit Hauptmenü/Optionen (UI-PR #3) anbinden |
+| QS-P3a | P2 | 04c Z. 379 | UI-PR #3 bringt Schrift Barlow (SIL OFL) und 67 Symbole; in `docs/LIZENZEN.md` noch nicht eingetragen | Beim Einbau eintragen |
+| QS-P3b | P1 | 06 (Gürtel/Rucksack); 12a Z. 1119 | UI-PR #3 speichert die Reihenfolge der Plätze noch nicht | Platzbelegung im Spielstand sichern |
+| QS-P3c | P1 | 12a Z. 1131 (V8) | UI-PR #3 nur Maus/Tastatur; Gamepad-Bedienung fehlt | Fokusführung für Gamepad vorsehen |
