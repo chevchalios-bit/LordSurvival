@@ -90,11 +90,12 @@ for k in kugeln: bpy.data.objects.remove(k)
 # ---------- Anbauteile einzeln im Raster
 if extra:
     zeigen(std,False)
-    sp=max(3,math.ceil(math.sqrt(len(extra)))); fel=0.2*s
+    sp=max(3,math.ceil(math.sqrt(len(extra)*1.6))); fel=0.2*s; zeilen=math.ceil(len(extra)/sp)
+    for b in [o for o in bpy.context.scene.objects if o.name.startswith('Plane')]: b.hide_render=True
     for i,o in enumerate(extra):
         o.hide_render=False
         pts=[o.matrix_world@mathutils.Vector(c) for c in o.bound_box]; mm=sum(pts,mathutils.Vector())/8
         r,c=divmod(i,sp); zielp=MITTE+mathutils.Vector(((c-(sp-1)/2)*0,(c-(sp-1)/2)*fel,-(r-0.5*(math.ceil(len(extra)/sp)-1))*fel*0.6))
         o.matrix_world=mathutils.Matrix.Translation(zielp-mm)@o.matrix_world
-    breite=sp*fel; blick((max(0.85,breite/s*2.6),0,0)); bild('7_anbauteile.png')
+    breite=max(sp*fel,zeilen*fel*0.6*1.6); blick((max(0.85,breite/s*2.6),0,0)); bild('7_anbauteile.png')
 print('FERTIG', len(std), 'Standardteile,', len(extra), 'Anbauteile')

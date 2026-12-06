@@ -1,0 +1,2271 @@
+{
+ "waffe": "mp9",
+ "name": "B&T MP9",
+ "kategorie": "Maschinenpistole",
+ "quelle_item": "gunHandgunT3BTMP9 (MP9_Kit, items.xml)",
+ "munition": "ammo9mmBulletBall,ammo9mmBulletHP,ammo9mmBulletAP",
+ "originalwerte": {
+  "EntityDamage": {
+   "wert": 25.0,
+   "einheit": "Trefferpunkte je Treffer"
+  },
+  "RoundsPerMinute": {
+   "wert": 900.0,
+   "einheit": "Schuss/min"
+  },
+  "MagazineSize": {
+   "wert": 30.0,
+   "einheit": "Patronen"
+  },
+  "DegradationMax": {
+   "wert": 700.0,
+   "einheit": "Haltbarkeit (Punkte)"
+  },
+  "BlockDamage": {
+   "wert": 1.0,
+   "einheit": "Blockschaden je Treffer"
+  },
+  "MaxRange": {
+   "wert": 65.0,
+   "einheit": "Meter"
+  },
+  "DamageFalloffRange": {
+   "wert": 30.0,
+   "einheit": "Meter"
+  },
+  "BurstRoundCount": {
+   "wert": 1000.0,
+   "einheit": "Schuss je Abzug"
+  },
+  "ReloadSpeedMultiplier": {
+   "wert": 1.0,
+   "einheit": "Faktor"
+  },
+  "WeaponHandling": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "SpreadDegreesVertical": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadDegreesHorizontal": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadMultiplierAiming": {
+   "wert": 0.35,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierCrouching": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierWalking": {
+   "wert": 1.5,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierRunning": {
+   "wert": 2.2,
+   "einheit": "Faktor"
+  },
+  "IncrementalSpreadMultiplier": {
+   "wert": 3.0,
+   "einheit": "Faktor je Schuss"
+  },
+  "KickDegreesVerticalMin": {
+   "wert": 0.4,
+   "einheit": "Grad"
+  },
+  "KickDegreesVerticalMax": {
+   "wert": 0.8,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMin": {
+   "wert": -0.4,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMax": {
+   "wert": 0.4,
+   "einheit": "Grad"
+  },
+  "DegradationPerUse": {
+   "wert": 1.0,
+   "einheit": "Punkte je Schuss"
+  }
+ },
+ "sonstiges": {
+  "EconomicValue": "1800",
+  "CarryWeight": "2.2",
+  "RepairTools": "resourceRepairKit",
+  "HoldType": "60"
+ },
+ "eigene_eigenschaften": {
+  "Mp9Muzzle": "0.0000,0.0190,-0.0380",
+  "Mp9Follow": "ChargeHandle,Bolt,0.8",
+  "Mp9ChargeHand": "0.0000,0.0470,-0.2900"
+ },
+ "zielen": {
+  "zoom_fov": "55"
+ },
+ "rezepte": {
+  "gunHandgunT3BTMP9": {
+   "zeit_s": 90.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunHandgunT1PistolParts",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 14
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 20
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "gunHandgunT3BTMP9N": {
+   "zeit_s": 90.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunHandgunT1PistolParts",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 14
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 20
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modMP9ColorTan": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMP9StockFolded": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9StockNone": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9Mag20": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMP9Suppressor": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 20
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9FgDD": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    }
+   ]
+  },
+  "modMP9FgERGO": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    }
+   ]
+  },
+  "modMP9FgKAC": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    }
+   ]
+  },
+  "modMP9FgMolotgun": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    }
+   ]
+  },
+  "modMP9FgREGFAB": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    }
+   ]
+  },
+  "modMP9FgRVG": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    }
+   ]
+  },
+  "modMP9FgTango": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    }
+   ]
+  },
+  "modMP9FgUVG": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    }
+   ]
+  },
+  "modMP9FgMP9Grip": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    }
+   ]
+  },
+  "modMP9LightM600V": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 12
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9LightX400": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 12
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9LaserANPEQ15": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 12
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9LaserDBAL": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 12
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightAcroP2MRDS": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightAimpointMicroT2LEAP": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightCompM4S": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightCompM5B": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightEOTech553": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightEXPS3": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightHolosunAEMS": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightLCO": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightMROLEAP": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightMRS": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightRomeo5X": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightRomeo8T": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightRomeo9T": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightSightmarkASpec": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modMP9SightUH1": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 4
+    }
+   ]
+  }
+ },
+ "forschung": {
+  "station": "ulmStationResearch_3",
+  "voraussetzung": "researchSubMachineGuns",
+  "zutaten": [
+   {
+    "name": "ulmResourceResearchGuns",
+    "anzahl": 450
+   },
+   {
+    "name": "gunHandgunT1PistolParts",
+    "anzahl": 6
+   },
+   {
+    "name": "resourceForgedSteel",
+    "anzahl": 14
+   }
+  ],
+  "schaltet_frei": [
+   "gunHandgunT3BTMP9",
+   "modMP9ColorTan",
+   "modMP9StockFolded",
+   "modMP9StockNone",
+   "modMP9Mag20",
+   "modMP9Suppressor",
+   "modMP9FgDD",
+   "modMP9FgERGO",
+   "modMP9FgKAC",
+   "modMP9FgMolotgun",
+   "modMP9FgREGFAB",
+   "modMP9FgRVG",
+   "modMP9FgTango",
+   "modMP9FgUVG",
+   "modMP9FgMP9Grip",
+   "modMP9LightM600V",
+   "modMP9LightX400",
+   "modMP9LaserANPEQ15",
+   "modMP9LaserDBAL",
+   "modMP9SightAcroP2MRDS",
+   "modMP9SightAimpointMicroT2LEAP",
+   "modMP9SightCompM4S",
+   "modMP9SightCompM5B",
+   "modMP9SightEOTech553",
+   "modMP9SightEXPS3",
+   "modMP9SightHolosunAEMS",
+   "modMP9SightLCO",
+   "modMP9SightMROLEAP",
+   "modMP9SightMRS",
+   "modMP9SightRomeo5X",
+   "modMP9SightRomeo8T",
+   "modMP9SightRomeo9T",
+   "modMP9SightSightmarkASpec",
+   "modMP9SightUH1"
+  ]
+ },
+ "steckplaetze_modell": {
+  "Gehaeuse_Schwarz": {
+   "platz": "farbe",
+   "standard": true,
+   "hinweis": "Ober-/Unterteil schwarz"
+  },
+  "Gehaeuse_Tan": {
+   "platz": "farbe",
+   "hinweis": "Ober-/Unterteil sandfarben (FDE), ersetzt Gehaeuse_Schwarz"
+  },
+  "Magazin_30": {
+   "platz": "magazin",
+   "standard": true
+  },
+  "Magazin_20": {
+   "platz": "magazin"
+  },
+  "Schaft": {
+   "platz": "schaft",
+   "standard": true,
+   "hinweis": "ausgeklappt"
+  },
+  "Schaft_Eingeklappt": {
+   "platz": "schaft",
+   "hinweis": "ersetzt Schaft"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Lampe_M600V": {
+   "platz": "licht_laser"
+  },
+  "Lampe_X400": {
+   "platz": "unterschiene",
+   "hinweis": "sitzt an der Schalldaempfer-Schiene (nur mit Schalldaempfer), belegt auch licht_laser"
+  },
+  "Laser_ANPEQ15": {
+   "platz": "licht_laser"
+  },
+  "Laser_DBAL": {
+   "platz": "licht_laser"
+  },
+  "Visier_AcroP2MRDS": {
+   "platz": "visier"
+  },
+  "Visier_AimpointMicroT2LEAP": {
+   "platz": "visier"
+  },
+  "Visier_CompM4S": {
+   "platz": "visier"
+  },
+  "Visier_CompM5B": {
+   "platz": "visier"
+  },
+  "Visier_EOTech553": {
+   "platz": "visier"
+  },
+  "Visier_EXPS3": {
+   "platz": "visier"
+  },
+  "Visier_HolosunAEMS": {
+   "platz": "visier"
+  },
+  "Visier_LCO": {
+   "platz": "visier"
+  },
+  "Visier_MROLEAP": {
+   "platz": "visier"
+  },
+  "Visier_MRS": {
+   "platz": "visier"
+  },
+  "Visier_Romeo5X": {
+   "platz": "visier"
+  },
+  "Visier_Romeo8T": {
+   "platz": "visier"
+  },
+  "Visier_Romeo9T": {
+   "platz": "visier"
+  },
+  "Visier_SightmarkASpec": {
+   "platz": "visier"
+  },
+  "Visier_UH1": {
+   "platz": "visier"
+  },
+  "Vordergriff_DD": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_ERGO": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_KAC": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_Molotgun": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_REGFAB": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_RVG": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_Tango": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_UVG": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_MP9Grip": {
+   "platz": "unterschiene"
+  }
+ },
+ "anbauteile": {
+  "modMP9StockFolded": {
+   "art": "schaft_eingeklappt",
+   "steckplatz": "schaft",
+   "xml_steckplatz": "stock",
+   "modell_knoten": [
+    "Schaft_Eingeklappt"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Schaft eingeklappt: schneller in der Hand, aber mehr Rueckstoss nach oben",
+   "gewicht_kg": 0.05,
+   "handelswert": 150.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_stockF,mp9n_stockF",
+    "Mp9Hide": "mp9_stock,mp9n_stock"
+   },
+   "effekte": [
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": 0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9ColorTan": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "mp9Color",
+   "modell_knoten": [
+    "Gehaeuse_Tan"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Gehaeuse sandfarben (FDE) statt schwarz, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 120.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_tan",
+    "Mp9Hide": "mp9_blk"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9StockNone": {
+   "art": "ohne_schaft",
+   "steckplatz": "schaft",
+   "xml_steckplatz": "stock",
+   "modell_knoten": [],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Schaft ganz entfernt (Schaft und Schaft_Eingeklappt aus): noch handlicher, deutlich mehr Rueckstoss",
+   "gewicht_kg": 0.0,
+   "handelswert": 100.0,
+   "eigenschaften": {
+    "Mp9Hide": "mp9_stock,mp9n_stock,mp9_stockF,mp9n_stockF"
+   },
+   "effekte": [
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.12,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": 0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": 0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9Mag20": {
+   "art": "magazin_klein",
+   "steckplatz": "magazin",
+   "xml_steckplatz": "magazine",
+   "modell_knoten": [
+    "Magazin_20"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Kurzes 20er-Magazin statt 30: weniger Patronen, schneller nachgeladen",
+   "gewicht_kg": 0.1,
+   "handelswert": 200.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_mag20,mp9n_mag20",
+    "Mp9Hide": "mp9_mag30,mp9n_mag30"
+   },
+   "effekte": [
+    {
+     "name": "MagazineSize",
+     "operation": "base_set",
+     "wert": 20.0,
+     "einheit": "Patronen"
+    },
+    {
+     "name": "ReloadSpeedMultiplier",
+     "operation": "perc_add",
+     "wert": 0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9Suppressor": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment,mp9Suppressor",
+   "modell_knoten": [
+    "Schalldaempfer"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Langer Schalldaempfer: leiser, etwas weniger Schaden und Reichweite, Muendung wandert nach vorn (Marker Muendung_Schalldaempfer); traegt die Schiene fuer die X400",
+   "gewicht_kg": 0.5,
+   "handelswert": 600.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_supp,mp9n_supp",
+    "Mp9Muzzle": "0.0000,0.0155,0.1520"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "smg_s_fire",
+    "Sound_loop": "smg_s_fire",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modMP9FgDD": {
+   "art": "vordergriff",
+   "steckplatz": "unterschiene",
+   "xml_steckplatz": "lordForegrip,lordUnderRail",
+   "modell_knoten": [
+    "Vordergriff_DD"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Daniel Defense Vertikalgriff: weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_DD (vorlaeufig: Mitte der Griffbox)",
+   "gewicht_kg": 0.15,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_fg_DD,mp9n_fg_DD",
+    "Mp9HandGrip": "0.0002,-0.0852,-0.0947"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9FgERGO": {
+   "art": "vordergriff",
+   "steckplatz": "unterschiene",
+   "xml_steckplatz": "lordForegrip,lordUnderRail",
+   "modell_knoten": [
+    "Vordergriff_ERGO"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "ERGO Vertikalgriff: weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_ERGO (vorlaeufig: Mitte der Griffbox)",
+   "gewicht_kg": 0.15,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_fg_ERGO,mp9n_fg_ERGO",
+    "Mp9HandGrip": "0.0001,-0.0732,-0.0943"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9FgKAC": {
+   "art": "vordergriff",
+   "steckplatz": "unterschiene",
+   "xml_steckplatz": "lordForegrip,lordUnderRail",
+   "modell_knoten": [
+    "Vordergriff_KAC"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Knight’s Armament Vertikalgriff: weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_KAC (vorlaeufig: Mitte der Griffbox)",
+   "gewicht_kg": 0.15,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_fg_KAC,mp9n_fg_KAC",
+    "Mp9HandGrip": "0.0002,-0.0863,-0.0942"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9FgMolotgun": {
+   "art": "vordergriff",
+   "steckplatz": "unterschiene",
+   "xml_steckplatz": "lordForegrip,lordUnderRail",
+   "modell_knoten": [
+    "Vordergriff_Molotgun"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Molot Vertikalgriff (kurz): weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_Molotgun (vorlaeufig: Mitte der Griffbox)",
+   "gewicht_kg": 0.15,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_fg_Molotgun,mp9n_fg_Molotgun",
+    "Mp9HandGrip": "0.0004,-0.0655,-0.0944"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9FgREGFAB": {
+   "art": "vordergriff",
+   "steckplatz": "unterschiene",
+   "xml_steckplatz": "lordForegrip,lordUnderRail",
+   "modell_knoten": [
+    "Vordergriff_REGFAB"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "FAB Defense REG Vertikalgriff (verstellbar): weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_REGFAB (vorlaeufig: Mitte der Griffbox)",
+   "gewicht_kg": 0.15,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_fg_REGFAB,mp9n_fg_REGFAB",
+    "Mp9HandGrip": "0.0003,-0.0767,-0.0965"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9FgRVG": {
+   "art": "vordergriff",
+   "steckplatz": "unterschiene",
+   "xml_steckplatz": "lordForegrip,lordUnderRail",
+   "modell_knoten": [
+    "Vordergriff_RVG"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Magpul RVG: weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_RVG (vorlaeufig: Mitte der Griffbox)",
+   "gewicht_kg": 0.15,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_fg_RVG,mp9n_fg_RVG",
+    "Mp9HandGrip": "0.0002,-0.0705,-0.0943"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9FgTango": {
+   "art": "vordergriff",
+   "steckplatz": "unterschiene",
+   "xml_steckplatz": "lordForegrip,lordUnderRail",
+   "modell_knoten": [
+    "Vordergriff_Tango"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Tango Down Vertikalgriff (kurz): weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_Tango (vorlaeufig: Mitte der Griffbox)",
+   "gewicht_kg": 0.15,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_fg_Tango,mp9n_fg_Tango",
+    "Mp9HandGrip": "0.0003,-0.0645,-0.0943"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9FgUVG": {
+   "art": "vordergriff",
+   "steckplatz": "unterschiene",
+   "xml_steckplatz": "lordForegrip,lordUnderRail",
+   "modell_knoten": [
+    "Vordergriff_UVG"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "UVG Vertikalgriff: weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_UVG (vorlaeufig: Mitte der Griffbox)",
+   "gewicht_kg": 0.15,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_fg_UVG,mp9n_fg_UVG",
+    "Mp9HandGrip": "0.0000,-0.0635,-0.0944"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9FgMP9Grip": {
+   "art": "vordergriff",
+   "steckplatz": "unterschiene",
+   "xml_steckplatz": "lordForegrip,lordUnderRail",
+   "modell_knoten": [
+    "Vordergriff_MP9Grip"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "B&T Original-Vordergriff (FDE): weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_MP9Grip (vorlaeufig: Mitte der Griffbox)",
+   "gewicht_kg": 0.15,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_fg_MP9Grip,mp9n_fg_MP9Grip",
+    "Mp9HandGrip": "0.0001,-0.0611,-0.0868"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMP9LightM600V": {
+   "art": "lampe",
+   "steckplatz": "licht_laser",
+   "xml_steckplatz": "lordLight",
+   "modell_knoten": [
+    "Lampe_M600V"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "SureFire M600V Waffenlampe rechts (Marker Lichtpunkt_M600V), Akku 500 Ladungen, an/aus",
+   "gewicht_kg": 0.2,
+   "handelswert": 350.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_l_M600V,mp9n_l_M600V",
+    "Tags": "hasCharges",
+    "LightValue": ".5"
+   },
+   "effekte": [
+    {
+     "name": "ChargesMax",
+     "operation": "base_set",
+     "wert": 500.0,
+     "einheit": ""
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "0.0374,0.0333,-0.0247",
+     "pos_godot": [
+      0.0374,
+      0.0333,
+      0.0247
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "0.0374,0.0333,-0.0247",
+     "beam_radius_tip": "0.012",
+     "pos_godot": [
+      0.0374,
+      0.0333,
+      0.0247
+     ]
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "AddBuff",
+     "buff": "ulmBuffGunLightActivate"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "RemoveBuff",
+     "buff": "ulmBuffGunLightActive"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "RemoveBuff",
+     "buff": "ulmBuffGunLightActive"
+    }
+   ]
+  },
+  "modMP9LightX400": {
+   "art": "lampe_laser",
+   "steckplatz": "unterschiene",
+   "xml_steckplatz": "lordLight,lordUnderRail",
+   "modell_knoten": [
+    "Lampe_X400"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "SureFire X400V unter dem Schalldaempfer (Marker Lichtpunkt_X400), nur mit Schalldaempfer montierbar, Akku 500 Ladungen; blockiert Vordergriffe",
+   "gewicht_kg": 0.2,
+   "handelswert": 350.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_l_X400,mp9n_l_X400",
+    "Mp9NeedsMod": "modMP9Suppressor",
+    "Tags": "hasCharges",
+    "LightValue": ".5"
+   },
+   "effekte": [
+    {
+     "name": "ChargesMax",
+     "operation": "base_set",
+     "wert": 500.0,
+     "einheit": ""
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "-0.0001,-0.0262,0.0436",
+     "pos_godot": [
+      -0.0001,
+      -0.0262,
+      -0.0436
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "-0.0001,-0.0262,0.0436",
+     "beam_radius_tip": "0.012",
+     "pos_godot": [
+      -0.0001,
+      -0.0262,
+      -0.0436
+     ]
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "AddBuff",
+     "buff": "ulmBuffGunLightActivate"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "RemoveBuff",
+     "buff": "ulmBuffGunLightActive"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "RemoveBuff",
+     "buff": "ulmBuffGunLightActive"
+    }
+   ]
+  },
+  "modMP9LaserANPEQ15": {
+   "art": "laser",
+   "steckplatz": "licht_laser",
+   "xml_steckplatz": "lordLight",
+   "modell_knoten": [
+    "Laser_ANPEQ15"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "AN/PEQ-15 Laser: genauer aus der Hüfte, handlicher (Marker Laserpunkt_ANPEQ15, Strahlpunkt geschaetzt); in Lords Mod nur Modell ohne eigenen Strahl",
+   "gewicht_kg": 0.2,
+   "handelswert": 350.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_l_ANPEQ15,mp9n_l_ANPEQ15"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "SideOffset": "0.0143,0.0332,-0.0588",
+    "SideScale": "1,1,1",
+    "CrosshairOnAim": "true"
+   },
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "AttachPrefabToHeldItem",
+     "prefab": "@:Other/Items/Mods/Sides/side_attachment_laserPrefab.prefab"
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "PlaySound"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "PlaySound"
+    }
+   ]
+  },
+  "modMP9LaserDBAL": {
+   "art": "laser",
+   "steckplatz": "licht_laser",
+   "xml_steckplatz": "lordLight",
+   "modell_knoten": [
+    "Laser_DBAL"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "DBAL-A3 Laser: genauer aus der Hüfte, handlicher (Marker Laserpunkt_DBAL, Strahlpunkt geschaetzt); in Lords Mod nur Modell ohne eigenen Strahl",
+   "gewicht_kg": 0.2,
+   "handelswert": 350.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_l_DBAL,mp9n_l_DBAL"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "SideOffset": "0.0174,0.0360,-0.0681",
+    "SideScale": "1,1,1",
+    "CrosshairOnAim": "true"
+   },
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "AttachPrefabToHeldItem",
+     "prefab": "@:Other/Items/Mods/Sides/side_attachment_laserPrefab.prefab"
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "PlaySound"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "PlaySound"
+    }
+   ]
+  },
+  "modMP9SightAcroP2MRDS": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_AcroP2MRDS"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Aimpoint Acro P2 (Rotpunkt, geschlossen) mit MRDS-Montage: leuchtendes Absehen (Marker Visier_AcroP2MRDS_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_Acro_P2_MRDS,mp9n_s_Acro_P2_MRDS"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0528,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightAimpointMicroT2LEAP": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_AimpointMicroT2LEAP"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Aimpoint Micro T2 (Rotpunkt-Röhre) auf LEAP-Montage: leuchtendes Absehen (Marker Visier_AimpointMicroT2LEAP_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_Aimpoint_Micro_T2_LEAP,mp9n_s_Aimpoint_Micro_T2_LEAP"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0341,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightCompM4S": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_CompM4S"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Aimpoint CompM4s (Rotpunkt-Röhre, groß): leuchtendes Absehen (Marker Visier_CompM4S_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_CompM4S,mp9n_s_CompM4S"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0360,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightCompM5B": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_CompM5B"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Aimpoint CompM5b (Rotpunkt-Röhre): leuchtendes Absehen (Marker Visier_CompM5B_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_CompM5B,mp9n_s_CompM5B"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0262,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightEOTech553": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_EOTech553"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "EOTech 553 (Holografisch, Ring mit Punkt): leuchtendes Absehen (Marker Visier_EOTech553_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_EOTech_553,mp9n_s_EOTech_553"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0405,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightEXPS3": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_EXPS3"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "EOTech EXPS3 (Holografisch, Ring mit 2 Punkten): leuchtendes Absehen (Marker Visier_EXPS3_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_EXPS3,mp9n_s_EXPS3"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0359,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightHolosunAEMS": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_HolosunAEMS"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Holosun AEMS (Reflex, Fenster): leuchtendes Absehen (Marker Visier_HolosunAEMS_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_Holosun_AEMS,mp9n_s_Holosun_AEMS"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0331,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightLCO": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_LCO"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Leupold Carbine Optic (Rotpunkt-Röhre): leuchtendes Absehen (Marker Visier_LCO_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_LCO,mp9n_s_LCO"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0323,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightMROLEAP": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_MROLEAP"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Trijicon MRO (Rotpunkt) auf LEAP-Montage: leuchtendes Absehen (Marker Visier_MROLEAP_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_MRO_LEAP,mp9n_s_MRO_LEAP"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0328,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightMRS": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_MRS"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Rotpunkt MRS (Fenster): leuchtendes Absehen (Marker Visier_MRS_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_MRS,mp9n_s_MRS"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0278,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightRomeo5X": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_Romeo5X"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Sig Romeo 5X (Rotpunkt-Röhre): leuchtendes Absehen (Marker Visier_Romeo5X_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_Romeo_5X,mp9n_s_Romeo_5X"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0285,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightRomeo8T": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_Romeo8T"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Sig Romeo 8T (Rotpunkt, groß): leuchtendes Absehen (Marker Visier_Romeo8T_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_Romeo_8T,mp9n_s_Romeo_8T"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0301,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightRomeo9T": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_Romeo9T"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Sig Romeo 9T (Rotpunkt-Röhre): leuchtendes Absehen (Marker Visier_Romeo9T_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_Romeo_9T,mp9n_s_Romeo_9T"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0374,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightSightmarkASpec": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_SightmarkASpec"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Sightmark A-Spec (Reflex): leuchtendes Absehen (Marker Visier_SightmarkASpec_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_Sightmark_ASpec,mp9n_s_Sightmark_ASpec"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0323,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  },
+  "modMP9SightUH1": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_UH1"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Vortex Razor UH-1 (Holografisch, Fenster): leuchtendes Absehen (Marker Visier_UH1_Punkt = Absehen-Mitte), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "Mp9Show": "mp9_s_UH1,mp9n_s_UH1"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0348,0.1226",
+    "ScopeCameraRotation": "0,0,0",
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50"
+   },
+   "ausloeser": []
+  }
+ },
+ "grundspiel_anpassungen": {},
+ "varianten": {},
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck im Spiel erfuellen. Werte = Lords Original aus der 7DtD-Mod. Je Steckplatz nur ein Teil (blocked_tags). unterschiene: Vordergriffe ODER X400. X400 nur mit Schalldaempfer. Die Izayo-Variante MP9N ist nicht enthalten.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'MP9 Pack' (Nexus 110809, FafnyB): ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "7DtD-Grundspiel (TFP): ROT, nur Timing-Vorlage",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ }
+}

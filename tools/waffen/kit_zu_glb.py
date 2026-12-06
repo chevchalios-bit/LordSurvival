@@ -32,12 +32,14 @@ def srgb(c): c=np.clip(c,0,1); return np.where(c<=0.0031308,c*12.92,1.055*c**(1/
 def hell(c): return np.sqrt(0.299*c[...,0]**2+0.587*c[...,1]**2+0.114*c[...,2]**2)
 packmat={m['name']:m for m in (json.load(open(P(K['pack_json'])))['materials'] if K.get('pack_json') else [])}
 MAXT=K.get('max_textur',2048)
-def lade(name,mode,groesse=None):
+BILDFORMAT=K.get('bildformat','png')   # webp = VERLUSTFREI (Lord 6.12.: keine Qualitaetsverluste), Godot liest EXT_texture_webp
+WEBP_ARGS={'lossless':True,'quality':100,'method':4,'exact':True}
+def lade(name,mode,groesse=None,grenze=None):
     f=os.path.join(TEX,name)
     if not os.path.exists(f): return None
     im=Image.open(f).convert(mode)
-    s=groesse or im.size
-    if max(s)>MAXT: s=(MAXT,MAXT)
+    s=groesse or im.size; gz=grenze or MAXT
+    if max(s)>gz: s=(gz,gz)
     return im.resize(s,Image.LANCZOS) if im.size!=s else im
 def konvertiere(D,SG,N,E,basis_name,unter,pm={}):
     """Spec/Gloss (Lord) -> Metall/Rau (KHR). Schreibt <basis>_albedo/orm/normal_gl/emission.png nach ZIEL/unter."""
@@ -53,8 +55,11 @@ def konvertiere(D,SG,N,E,basis_name,unter,pm={}):
         basis=d[...,:3]; met=np.full(alpha.shape,pm.get('metal',0.0)); rau=np.full(alpha.shape,1-pm.get('gloss',0.5))
     out={}
     def speichern(arr,suffix):
-        fn=os.path.join(unter,f'{basis_name}_{suffix}.png') if unter else f'{basis_name}_{suffix}.png'
-        Image.fromarray((np.clip(arr,0,1)*255+0.5).astype(np.uint8)).save(os.path.join(ZIEL,fn)); out[suffix]=fn
+        fn=os.path.join(unter,f'{basis_name}_{suffix}.{BILDFORMAT}') if unter else f'{basis_name}_{suffix}.{BILDFORMAT}'
+        im=Image.fromarray((np.clip(arr,0,1)*255+0.5).astype(np.uint8))
+        if BILDFORMAT=='webp': im.save(os.path.join(ZIEL,fn),**WEBP_ARGS)
+        else: im.save(os.path.join(ZIEL,fn))
+        out[suffix]=fn
     mit_alpha=bool(alpha.min()<0.98)
     speichern(np.dstack([basis,alpha]) if mit_alpha else basis,'albedo')
     speichern(np.stack([np.ones_like(rau),rau,met],-1),'orm')
@@ -65,7 +70,7 @@ g=GLB(); matidx={}; texliste=[]
 def material(name):
     if name in matidx: return matidx[name]
     pm=packmat.get(name,{}); art=K.get('materialart',{}).get(name,pm.get('kind','metal'))
-    D=lade(name+'_D.png','RGBA')
+    D=lade(name+'_D.png','RGBA',grenze=MAXT if name in KOERPER_MATS else K.get('max_textur_anbau',MAXT))
     if art=='glass' or D is None and art in ('glass','dot'):
         c=pm.get('color',[0.35,0.45,0.45,0.16]); e=pm.get('emit',[0,0,0])
         m={"name":name,"pbrMetallicRoughness":{"baseColorFactor":c if art=='glass' else [0,0,0,1],"metallicFactor":0.0,"roughnessFactor":0.05}}
@@ -89,6 +94,8 @@ def material(name):
 def geo(gruppen):
     v=[t['pos'] for t in teile if t['gruppe'] in gruppen]; return np.vstack(v) if v else None
 dreh={}
+_nichtstd={n for n,a in K.get('anbau',{}).items() if not a.get('standard')}
+KOERPER_MATS={t['mat'] for t in teile if kn.get(t['gruppe'],[None])[0] not in _nichtstd}
 for gname,(name,eltern,rolle) in kn.items():
     if 'drehpunkt' in K and name in K['drehpunkt']: dreh[name]=U(K['drehpunkt'][name]); continue
     v=geo([gr for gr,(n2,_,_) in kn.items() if n2==name])
@@ -153,6 +160,7 @@ if 'Visier_Kimme' not in mk:
     ki=top[top[:,2]>top[:,2].max()-0.012]; ko=top[top[:,2]<top[:,2].min()+0.012]
     mk['Visier_Kimme']=[0.0,round(float(ki[:,1].max()),5),round(float(ki[:,2].mean()),5)]
     mk['Visier_Korn']=[0.0,round(float(ko[:,1].max()),5),round(float(ko[:,2].mean()),5)]
+doppelt=set(mk)&set(namen); assert not doppelt, f'Markername = Knotenname: {doppelt}'
 for n,p in mk.items(): g.knoten(n,t=p,eltern=wurzel,extras={'marker':True,'geschaetzt':n in K.get('geschaetzt',[]) or n not in K.get('marker_unity',{}) and n not in K.get('marker_waffenraum',{})})
 
 # ---------- Animationen aus lokalen Clips (Pfade Handle/<Knoten>), nur Waffenteile, Bewegung relativ zur Ruhelage
@@ -179,7 +187,7 @@ if K.get('clips'):
                     d[:,ach]=np.abs(s)/np.abs(s).max()*weg[1]*(1 if weg[0]=='+' else -1)
                 if np.abs(d).max()>1e-5:
                     spuren.append((idx[name],'translation',t,basis+d)); tab[name+'_pos']=(basis+d).round(5).tolist()
-            if all(v is not None for v in rot):
+            if all(v is not None for v in rot) and name not in K['clips'].get('ohne_drehung',[]):
                 Q=np.stack(rot,1); q0=Q[0]
                 if np.abs(Q-q0).max()>1e-4:
                     out=[]
@@ -306,14 +314,14 @@ if K.get('varianten'):
         t=konvertiere(D,ld(v.get('sg'),'RGBA',D.size),None,ld(v.get('e'),'RGB',D.size),f'{key}_{gruppe}_{vn}_{mat}',os.path.join('varianten',f'{gruppe}_{vn}'),packmat.get(mat,{}))
         # Normalen: gleiche Quelldatei nur einmal umwandeln (Grundmaterial oder gemeinsamer Ordner)
         nq=v.get('n')
-        if nq and nq==mat+'_N.png' and os.path.exists(os.path.join(ZIEL,f'{key}_{mat}_normal_gl.png')): t['dateien']['normal_gl']=f'{key}_{mat}_normal_gl.png'
+        if nq and nq==mat+'_N.png' and os.path.exists(os.path.join(ZIEL,f'{key}_{mat}_normal_gl.{BILDFORMAT}')): t['dateien']['normal_gl']=f'{key}_{mat}_normal_gl.{BILDFORMAT}'
         elif nq:
             import hashlib
             hq=hashlib.sha1(open(os.path.join(TEX,nq),'rb').read()).hexdigest()[:10]
-            ziel_n=os.path.join('varianten','_normalen',f'{key}_{mat}_{hq}_normal_gl.png')
+            ziel_n=os.path.join('varianten','_normalen',f'{key}_{mat}_{hq}_normal_gl.{BILDFORMAT}')
             if not os.path.exists(os.path.join(ZIEL,ziel_n)):
                 os.makedirs(os.path.join(ZIEL,'varianten','_normalen'),exist_ok=True)
-                N=ld(nq,'RGB',D.size); N.save(os.path.join(ZIEL,ziel_n))
+                N=ld(nq,'RGB',D.size); N.save(os.path.join(ZIEL,ziel_n),**(WEBP_ARGS if BILDFORMAT=='webp' else {}))
             t['dateien']['normal_gl']=ziel_n
         e=var_out.setdefault(f'{gruppe}_{vn}',{'gruppe':gruppe,'mod':K['varianten'].get('mods',{}).get(f'{gruppe}_{vn}'),'materialien':{}})
         e['materialien'][mat]=t['dateien']

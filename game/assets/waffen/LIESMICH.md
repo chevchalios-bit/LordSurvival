@@ -24,3 +24,9 @@ Lord 6.12.: Jedes Anbauteil soll im Spiel seinen Zweck erfüllen. Schalldämpfer
 - Lampe und Laser ohne eigenes Modell haben Marker (`Lampe`, `Laser`). Weitere Marker: `Muendung_*` je Laufart und Mündungsaufsatz, `Visier_Holo_Punkt`, `Spannhebel`.
 - Griffe und Lackierungen sind Material-Varianten unter `varianten/<gruppe>_<name>/`. In `_werte.json` steht unter `varianten` je Variante, welches Material welche Texturen bekommt. Gleiche Normalen liegen nur einmal in `varianten/_normalen/`.
 - `eigene_eigenschaften` enthält Lords Sonderwerte aus der Mod, z. B. `RakTracker` (Bewegungsmelder: Reichweite m, halber Winkel, Pulse) und `RakSwing` (schwingende Anhänger).
+
+## MP9 (B&T), Stand 6.12.2026
+- 32 Anbauteile je mit Steckplatz (`farbe`, `magazin`, `schaft`, `muendung`, `visier`, `licht_laser`, `unterschiene`), Werte in `mp9_werte.json` → `anbauteile`.
+- Regeln aus Lords Mod: je Steckplatz ein Teil; `unterschiene` = Vordergriff ODER X400; X400 nur mit Schalldämpfer (hängt unter `Schalldaempfer`); `modMP9StockNone` blendet beide Schaftteile aus.
+- Marker: `Visier_<Name>_Punkt` je Visier (Mitte Absehen), `Lichtpunkt_*`, `Laserpunkt_*` (geschätzt), `Hand_L_Vordergriff_*` (vorläufig: Mitte der Griffbox), `Spannhebel`.
+- Texturen in Originalauflösung, verlustfrei (Lord 6.12.: Reduzierung nur ohne Qualitätsverlust und nur als letztes Mittel).

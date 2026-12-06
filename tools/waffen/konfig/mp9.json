@@ -1,0 +1,858 @@
+{
+ "key": "mp9",
+ "name": "B&T MP9",
+ "kategorie": "Maschinenpistole",
+ "name_knoten": "MP9",
+ "kit": "MP9_Kit",
+ "parts_json": "Data/mp9/parts.json",
+ "parts_dir": "Data/mp9/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_MP9/Config",
+ "pack_json": "Data/pack.json",
+ "item": "gunHandgunT3BTMP9",
+ "eigene_props_praefix": [
+  "Mp9"
+ ],
+ "max_textur": 4096,
+ "quelle": "Lords MP9_Kit (7DtD-Mod); Modell und Texturen aus der Fallout-4-Mod 'MP9 Pack' (Nexus 110809, FafnyB)",
+ "materialart": {},
+ "knoten": {
+  "mp9_rec": [
+   "Rahmen",
+   null,
+   "rahmen"
+  ],
+  "mp9_blk": [
+   "Gehaeuse_Schwarz",
+   "Rahmen",
+   "rahmen"
+  ],
+  "mp9_tan": [
+   "Gehaeuse_Tan",
+   "Rahmen",
+   "anbau"
+  ],
+  "Trigger": [
+   "Abzugteil",
+   "Rahmen",
+   "abzug"
+  ],
+  "ChargeHandle": [
+   "Spannschieber",
+   "Rahmen",
+   "verschluss"
+  ],
+  "Clip": [
+   "Magazinschacht",
+   "Rahmen",
+   "magazin"
+  ],
+  "mp9_mag30": [
+   "Magazin_30",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "mp9_mag20": [
+   "Magazin_20",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "mp9_stock": [
+   "Schaft",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_stockF": [
+   "Schaft_Eingeklappt",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_supp": [
+   "Schalldaempfer",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_l_M600V": [
+   "Lampe_M600V",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_l_X400": [
+   "Lampe_X400",
+   "Schalldaempfer",
+   "anbau"
+  ],
+  "mp9_l_ANPEQ15": [
+   "Laser_ANPEQ15",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_l_DBAL": [
+   "Laser_DBAL",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_Acro_P2_MRDS": [
+   "Visier_AcroP2MRDS",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_Aimpoint_Micro_T2_LEAP": [
+   "Visier_AimpointMicroT2LEAP",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_CompM4S": [
+   "Visier_CompM4S",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_CompM5B": [
+   "Visier_CompM5B",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_EOTech_553": [
+   "Visier_EOTech553",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_EXPS3": [
+   "Visier_EXPS3",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_Holosun_AEMS": [
+   "Visier_HolosunAEMS",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_LCO": [
+   "Visier_LCO",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_MRO_LEAP": [
+   "Visier_MROLEAP",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_MRS": [
+   "Visier_MRS",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_Romeo_5X": [
+   "Visier_Romeo5X",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_Romeo_8T": [
+   "Visier_Romeo8T",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_Romeo_9T": [
+   "Visier_Romeo9T",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_Sightmark_ASpec": [
+   "Visier_SightmarkASpec",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_s_UH1": [
+   "Visier_UH1",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_fg_DD": [
+   "Vordergriff_DD",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_fg_ERGO": [
+   "Vordergriff_ERGO",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_fg_KAC": [
+   "Vordergriff_KAC",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_fg_Molotgun": [
+   "Vordergriff_Molotgun",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_fg_REGFAB": [
+   "Vordergriff_REGFAB",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_fg_RVG": [
+   "Vordergriff_RVG",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_fg_Tango": [
+   "Vordergriff_Tango",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_fg_UVG": [
+   "Vordergriff_UVG",
+   "Rahmen",
+   "anbau"
+  ],
+  "mp9_fg_MP9Grip": [
+   "Vordergriff_MP9Grip",
+   "Rahmen",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Magazinschacht": [
+   0.0,
+   0.0109,
+   -0.2149
+  ]
+ },
+ "anbau": {
+  "Gehaeuse_Schwarz": {
+   "platz": "farbe",
+   "standard": true,
+   "hinweis": "Ober-/Unterteil schwarz"
+  },
+  "Gehaeuse_Tan": {
+   "platz": "farbe",
+   "hinweis": "Ober-/Unterteil sandfarben (FDE), ersetzt Gehaeuse_Schwarz"
+  },
+  "Magazin_30": {
+   "platz": "magazin",
+   "standard": true
+  },
+  "Magazin_20": {
+   "platz": "magazin"
+  },
+  "Schaft": {
+   "platz": "schaft",
+   "standard": true,
+   "hinweis": "ausgeklappt"
+  },
+  "Schaft_Eingeklappt": {
+   "platz": "schaft",
+   "hinweis": "ersetzt Schaft"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Lampe_M600V": {
+   "platz": "licht_laser"
+  },
+  "Lampe_X400": {
+   "platz": "unterschiene",
+   "hinweis": "sitzt an der Schalldaempfer-Schiene (nur mit Schalldaempfer), belegt auch licht_laser"
+  },
+  "Laser_ANPEQ15": {
+   "platz": "licht_laser"
+  },
+  "Laser_DBAL": {
+   "platz": "licht_laser"
+  },
+  "Visier_AcroP2MRDS": {
+   "platz": "visier"
+  },
+  "Visier_AimpointMicroT2LEAP": {
+   "platz": "visier"
+  },
+  "Visier_CompM4S": {
+   "platz": "visier"
+  },
+  "Visier_CompM5B": {
+   "platz": "visier"
+  },
+  "Visier_EOTech553": {
+   "platz": "visier"
+  },
+  "Visier_EXPS3": {
+   "platz": "visier"
+  },
+  "Visier_HolosunAEMS": {
+   "platz": "visier"
+  },
+  "Visier_LCO": {
+   "platz": "visier"
+  },
+  "Visier_MROLEAP": {
+   "platz": "visier"
+  },
+  "Visier_MRS": {
+   "platz": "visier"
+  },
+  "Visier_Romeo5X": {
+   "platz": "visier"
+  },
+  "Visier_Romeo8T": {
+   "platz": "visier"
+  },
+  "Visier_Romeo9T": {
+   "platz": "visier"
+  },
+  "Visier_SightmarkASpec": {
+   "platz": "visier"
+  },
+  "Visier_UH1": {
+   "platz": "visier"
+  },
+  "Vordergriff_DD": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_ERGO": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_KAC": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_Molotgun": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_REGFAB": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_RVG": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_Tango": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_UVG": {
+   "platz": "unterschiene"
+  },
+  "Vordergriff_MP9Grip": {
+   "platz": "unterschiene"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0,
+   0.019,
+   -0.038
+  ],
+  "Muendung_Schalldaempfer": [
+   0,
+   0.0155,
+   0.152
+  ],
+  "Abzug": [
+   0,
+   -0.0166,
+   -0.1607
+  ],
+  "Spannhebel": [
+   0,
+   0.047,
+   -0.29
+  ],
+  "Hand_L_Magazin": [
+   0.0,
+   -0.1,
+   -0.2149
+  ],
+  "Visier_AcroP2MRDS_Punkt": [
+   -0.001,
+   0.1048,
+   -0.1848
+  ],
+  "Visier_AimpointMicroT2LEAP_Punkt": [
+   0.0001,
+   0.0861,
+   -0.1838
+  ],
+  "Visier_CompM4S_Punkt": [
+   0.0001,
+   0.088,
+   -0.1665
+  ],
+  "Visier_CompM5B_Punkt": [
+   0.0004,
+   0.0782,
+   -0.1614
+  ],
+  "Visier_EOTech553_Punkt": [
+   0.0001,
+   0.0925,
+   -0.1978
+  ],
+  "Visier_EXPS3_Punkt": [
+   0.0005,
+   0.0879,
+   -0.1986
+  ],
+  "Visier_HolosunAEMS_Punkt": [
+   0.0008,
+   0.0851,
+   -0.1857
+  ],
+  "Visier_LCO_Punkt": [
+   -0.0006,
+   0.0843,
+   -0.1703
+  ],
+  "Visier_MROLEAP_Punkt": [
+   -0.0004,
+   0.0848,
+   -0.1911
+  ],
+  "Visier_MRS_Punkt": [
+   0.0002,
+   0.0798,
+   -0.1744
+  ],
+  "Visier_Romeo5X_Punkt": [
+   -0.0,
+   0.0805,
+   -0.1838
+  ],
+  "Visier_Romeo8T_Punkt": [
+   0.0,
+   0.0821,
+   -0.1835
+  ],
+  "Visier_Romeo9T_Punkt": [
+   0.0,
+   0.0894,
+   -0.2054
+  ],
+  "Visier_SightmarkASpec_Punkt": [
+   0.0,
+   0.0843,
+   -0.1762
+  ],
+  "Visier_UH1_Punkt": [
+   0.0001,
+   0.0868,
+   -0.1682
+  ],
+  "Hand_L_Vordergriff_DD": [
+   0.0002,
+   -0.0573,
+   -0.0947
+  ],
+  "Hand_L_Vordergriff_ERGO": [
+   0.0,
+   -0.0508,
+   -0.0943
+  ],
+  "Hand_L_Vordergriff_KAC": [
+   0.0002,
+   -0.0589,
+   -0.0942
+  ],
+  "Hand_L_Vordergriff_Molotgun": [
+   0.0012,
+   -0.0464,
+   -0.0944
+  ],
+  "Hand_L_Vordergriff_REGFAB": [
+   -0.0023,
+   -0.0532,
+   -0.0929
+  ],
+  "Hand_L_Vordergriff_RVG": [
+   0.0006,
+   -0.0495,
+   -0.0943
+  ],
+  "Hand_L_Vordergriff_Tango": [
+   0.0003,
+   -0.045,
+   -0.0943
+  ],
+  "Hand_L_Vordergriff_UVG": [
+   -0.0006,
+   -0.0453,
+   -0.0944
+  ],
+  "Hand_L_Vordergriff_MP9Grip": [
+   0.0001,
+   -0.0437,
+   -0.0894
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.0566,
+   -0.29
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0566,
+   -0.075
+  ],
+  "Lichtpunkt_M600V": [
+   0.0374,
+   0.0333,
+   -0.0247
+  ],
+  "Lichtpunkt_X400": [
+   -0.0001,
+   -0.0262,
+   0.0436
+  ],
+  "Laserpunkt_ANPEQ15": [
+   0.036,
+   0.0332,
+   -0.0528
+  ],
+  "Laserpunkt_DBAL": [
+   0.0392,
+   0.036,
+   -0.0634
+  ]
+ },
+ "geschaetzt": [
+  "Hand_L_Magazin",
+  "Laserpunkt_ANPEQ15",
+  "Laserpunkt_DBAL",
+  "Hand_L_Vordergriff_DD",
+  "Hand_L_Vordergriff_ERGO",
+  "Hand_L_Vordergriff_KAC",
+  "Hand_L_Vordergriff_Molotgun",
+  "Hand_L_Vordergriff_REGFAB",
+  "Hand_L_Vordergriff_RVG",
+  "Hand_L_Vordergriff_Tango",
+  "Hand_L_Vordergriff_UVG",
+  "Hand_L_Vordergriff_MP9Grip",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "handschutz_z": [
+  -0.1,
+  -0.03
+ ],
+ "clips": {
+  "datei": "Data/clips/smg_clips.json",
+  "quelle": "7DtD-Grundspiel SMG-Nachladen (TFP): ROT, nur Timing-Vorlage",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Bolt": "Spannschieber",
+   "Handle/Clip": "Magazinschacht"
+  },
+  "abbild": {
+   "Reload": "nachladen"
+  },
+  "weg": {
+   "Spannschieber": [
+    "+",
+    0.059
+   ]
+  },
+  "ohne_drehung": [
+   "Spannschieber"
+  ]
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "keine Schuss-Kurve im Kit; offener Verschluss nicht sichtbar, Spannschieber bleibt beim Schiessen stehen (echte MP9)"
+  },
+  "nachladen": {
+   "hinweis": "Vorlage Vanilla-SMG (TFP), 4,0 s; Spannschieber-Weg auf 5,9 cm normiert (Lords Mp9Follow 0,8 x Vanilla-Bolt)"
+  },
+  "durchladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Ladegriff hinten oben (Marker Spannhebel), ziehen = Spannschieber faehrt zurueck"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "nicht in der Vorlage"
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "nicht in der Vorlage"
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs (Lords Code) - Ablauf neu bauen"
+  }
+ },
+ "mods": {
+  "modMP9ColorTan": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Tan"
+   ],
+   "wirkung": "Gehaeuse sandfarben (FDE) statt schwarz, nur Optik"
+  },
+  "modMP9StockFolded": {
+   "art": "schaft_eingeklappt",
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Eingeklappt"
+   ],
+   "wirkung": "Schaft eingeklappt: schneller in der Hand, aber mehr Rueckstoss nach oben"
+  },
+  "modMP9StockNone": {
+   "art": "ohne_schaft",
+   "platz": "schaft",
+   "knoten": [],
+   "wirkung": "Schaft ganz entfernt (Schaft und Schaft_Eingeklappt aus): noch handlicher, deutlich mehr Rueckstoss"
+  },
+  "modMP9Mag20": {
+   "art": "magazin_klein",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_20"
+   ],
+   "wirkung": "Kurzes 20er-Magazin statt 30: weniger Patronen, schneller nachgeladen"
+  },
+  "modMP9Suppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Langer Schalldaempfer: leiser, etwas weniger Schaden und Reichweite, Muendung wandert nach vorn (Marker Muendung_Schalldaempfer); traegt die Schiene fuer die X400"
+  },
+  "modMP9LightM600V": {
+   "art": "lampe",
+   "platz": "licht_laser",
+   "knoten": [
+    "Lampe_M600V"
+   ],
+   "wirkung": "SureFire M600V Waffenlampe rechts (Marker Lichtpunkt_M600V), Akku 500 Ladungen, an/aus"
+  },
+  "modMP9LightX400": {
+   "art": "lampe_laser",
+   "platz": "unterschiene",
+   "knoten": [
+    "Lampe_X400"
+   ],
+   "wirkung": "SureFire X400V unter dem Schalldaempfer (Marker Lichtpunkt_X400), nur mit Schalldaempfer montierbar, Akku 500 Ladungen; blockiert Vordergriffe"
+  },
+  "modMP9LaserANPEQ15": {
+   "art": "laser",
+   "platz": "licht_laser",
+   "knoten": [
+    "Laser_ANPEQ15"
+   ],
+   "wirkung": "AN/PEQ-15 Laser: genauer aus der Hüfte, handlicher (Marker Laserpunkt_ANPEQ15, Strahlpunkt geschaetzt); in Lords Mod nur Modell ohne eigenen Strahl"
+  },
+  "modMP9LaserDBAL": {
+   "art": "laser",
+   "platz": "licht_laser",
+   "knoten": [
+    "Laser_DBAL"
+   ],
+   "wirkung": "DBAL-A3 Laser: genauer aus der Hüfte, handlicher (Marker Laserpunkt_DBAL, Strahlpunkt geschaetzt); in Lords Mod nur Modell ohne eigenen Strahl"
+  },
+  "modMP9SightAcroP2MRDS": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_AcroP2MRDS"
+   ],
+   "wirkung": "Aimpoint Acro P2 (Rotpunkt, geschlossen) mit MRDS-Montage: leuchtendes Absehen (Marker Visier_AcroP2MRDS_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightAimpointMicroT2LEAP": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_AimpointMicroT2LEAP"
+   ],
+   "wirkung": "Aimpoint Micro T2 (Rotpunkt-Röhre) auf LEAP-Montage: leuchtendes Absehen (Marker Visier_AimpointMicroT2LEAP_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightCompM4S": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_CompM4S"
+   ],
+   "wirkung": "Aimpoint CompM4s (Rotpunkt-Röhre, groß): leuchtendes Absehen (Marker Visier_CompM4S_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightCompM5B": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_CompM5B"
+   ],
+   "wirkung": "Aimpoint CompM5b (Rotpunkt-Röhre): leuchtendes Absehen (Marker Visier_CompM5B_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightEOTech553": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_EOTech553"
+   ],
+   "wirkung": "EOTech 553 (Holografisch, Ring mit Punkt): leuchtendes Absehen (Marker Visier_EOTech553_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightEXPS3": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_EXPS3"
+   ],
+   "wirkung": "EOTech EXPS3 (Holografisch, Ring mit 2 Punkten): leuchtendes Absehen (Marker Visier_EXPS3_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightHolosunAEMS": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_HolosunAEMS"
+   ],
+   "wirkung": "Holosun AEMS (Reflex, Fenster): leuchtendes Absehen (Marker Visier_HolosunAEMS_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightLCO": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_LCO"
+   ],
+   "wirkung": "Leupold Carbine Optic (Rotpunkt-Röhre): leuchtendes Absehen (Marker Visier_LCO_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightMROLEAP": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_MROLEAP"
+   ],
+   "wirkung": "Trijicon MRO (Rotpunkt) auf LEAP-Montage: leuchtendes Absehen (Marker Visier_MROLEAP_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightMRS": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_MRS"
+   ],
+   "wirkung": "Rotpunkt MRS (Fenster): leuchtendes Absehen (Marker Visier_MRS_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightRomeo5X": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Romeo5X"
+   ],
+   "wirkung": "Sig Romeo 5X (Rotpunkt-Röhre): leuchtendes Absehen (Marker Visier_Romeo5X_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightRomeo8T": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Romeo8T"
+   ],
+   "wirkung": "Sig Romeo 8T (Rotpunkt, groß): leuchtendes Absehen (Marker Visier_Romeo8T_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightRomeo9T": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Romeo9T"
+   ],
+   "wirkung": "Sig Romeo 9T (Rotpunkt-Röhre): leuchtendes Absehen (Marker Visier_Romeo9T_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightSightmarkASpec": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_SightmarkASpec"
+   ],
+   "wirkung": "Sightmark A-Spec (Reflex): leuchtendes Absehen (Marker Visier_SightmarkASpec_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9SightUH1": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_UH1"
+   ],
+   "wirkung": "Vortex Razor UH-1 (Holografisch, Fenster): leuchtendes Absehen (Marker Visier_UH1_Punkt = Absehen-Mitte), genauer beim Zielen"
+  },
+  "modMP9FgDD": {
+   "art": "vordergriff",
+   "platz": "unterschiene",
+   "knoten": [
+    "Vordergriff_DD"
+   ],
+   "wirkung": "Daniel Defense Vertikalgriff: weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_DD (vorlaeufig: Mitte der Griffbox)"
+  },
+  "modMP9FgERGO": {
+   "art": "vordergriff",
+   "platz": "unterschiene",
+   "knoten": [
+    "Vordergriff_ERGO"
+   ],
+   "wirkung": "ERGO Vertikalgriff: weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_ERGO (vorlaeufig: Mitte der Griffbox)"
+  },
+  "modMP9FgKAC": {
+   "art": "vordergriff",
+   "platz": "unterschiene",
+   "knoten": [
+    "Vordergriff_KAC"
+   ],
+   "wirkung": "Knight’s Armament Vertikalgriff: weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_KAC (vorlaeufig: Mitte der Griffbox)"
+  },
+  "modMP9FgMolotgun": {
+   "art": "vordergriff",
+   "platz": "unterschiene",
+   "knoten": [
+    "Vordergriff_Molotgun"
+   ],
+   "wirkung": "Molot Vertikalgriff (kurz): weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_Molotgun (vorlaeufig: Mitte der Griffbox)"
+  },
+  "modMP9FgREGFAB": {
+   "art": "vordergriff",
+   "platz": "unterschiene",
+   "knoten": [
+    "Vordergriff_REGFAB"
+   ],
+   "wirkung": "FAB Defense REG Vertikalgriff (verstellbar): weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_REGFAB (vorlaeufig: Mitte der Griffbox)"
+  },
+  "modMP9FgRVG": {
+   "art": "vordergriff",
+   "platz": "unterschiene",
+   "knoten": [
+    "Vordergriff_RVG"
+   ],
+   "wirkung": "Magpul RVG: weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_RVG (vorlaeufig: Mitte der Griffbox)"
+  },
+  "modMP9FgTango": {
+   "art": "vordergriff",
+   "platz": "unterschiene",
+   "knoten": [
+    "Vordergriff_Tango"
+   ],
+   "wirkung": "Tango Down Vertikalgriff (kurz): weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_Tango (vorlaeufig: Mitte der Griffbox)"
+  },
+  "modMP9FgUVG": {
+   "art": "vordergriff",
+   "platz": "unterschiene",
+   "knoten": [
+    "Vordergriff_UVG"
+   ],
+   "wirkung": "UVG Vertikalgriff: weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_UVG (vorlaeufig: Mitte der Griffbox)"
+  },
+  "modMP9FgMP9Grip": {
+   "art": "vordergriff",
+   "platz": "unterschiene",
+   "knoten": [
+    "Vordergriff_MP9Grip"
+   ],
+   "wirkung": "B&T Original-Vordergriff (FDE): weniger Rueckstoss, genauer beim Zielen, minimal traeger; linke Hand an Marker Hand_L_Vordergriff_MP9Grip (vorlaeufig: Mitte der Griffbox)"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck im Spiel erfuellen. Werte = Lords Original aus der 7DtD-Mod. Je Steckplatz nur ein Teil (blocked_tags). unterschiene: Vordergriffe ODER X400. X400 nur mit Schalldaempfer. Die Izayo-Variante MP9N ist nicht enthalten.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'MP9 Pack' (Nexus 110809, FafnyB): ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "7DtD-Grundspiel (TFP): ROT, nur Timing-Vorlage",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "bildformat": "png"
+}

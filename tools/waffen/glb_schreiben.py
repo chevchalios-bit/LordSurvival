@@ -20,8 +20,15 @@ class GLB:
         s.j["images"].append({"bufferView":s._view(png_bytes),"mimeType":"image/png"})
         s.j["textures"].append({"source":len(s.j["images"])-1,"sampler":0}); return len(s.j["textures"])-1
     def bild_extern(s,uri):
-        s.j["images"].append({"uri":uri})
-        s.j["textures"].append({"source":len(s.j["images"])-1,"sampler":0}); return len(s.j["textures"])-1
+        s.j["images"].append({"uri":uri}); i=len(s.j["images"])-1
+        if uri.endswith('.webp'):
+            s.j["images"][-1]["mimeType"]="image/webp"
+            s.j["textures"].append({"sampler":0,"extensions":{"EXT_texture_webp":{"source":i}}})
+            for k in ("extensionsUsed","extensionsRequired"):
+                s.j.setdefault(k,[]); 
+                if "EXT_texture_webp" not in s.j[k]: s.j[k].append("EXT_texture_webp")
+        else: s.j["textures"].append({"source":i,"sampler":0})
+        return len(s.j["textures"])-1
     def material(s,name,albedo=None,normal=None,orm=None,farbe=(1,1,1,1),metall=1.0,rau=1.0):
         pbr={"baseColorFactor":list(farbe),"metallicFactor":metall,"roughnessFactor":rau}
         m={"name":name,"pbrMetallicRoughness":pbr}
@@ -91,7 +98,7 @@ def texturen_extern(pfad,uris,matname):
 def materialien_uebernehmen(pfad, quelle):
     """Uebernimmt Materialien/Bilder (externe uris) aus dem Quell-GLB, Zuordnung ueber Materialnamen."""
     j,bn=lesen(pfad); q,_=lesen(quelle)
-    for k in ("images","samplers","textures"):
+    for k in ("images","samplers","textures","extensionsUsed","extensionsRequired"):
         if k in q: j[k]=q[k]
         else: j.pop(k,None)
     qn={m["name"]:i for i,m in enumerate(q.get("materials",[]))}
