@@ -231,8 +231,13 @@ public partial class ItemStudio
         {
             var g = s.Tool();
             s.Handle(0.018f, 0.78f, new Vector3(0, -0.04f, 0), g, 0.021f);
-            s.Box(new Vector3(0.21f, 0.08f, 0.08f), s.Blade, new Vector3(0, 0.37f, 0), default, g);
-            foreach (var x in new[] { -0.11f, 0.11f }) s.Tube(0.042f, 0.012f, s.Blade, new Vector3(x, 0.37f, 0), new Vector3(0, 0, 90), 8, 1, 1, false, 0.036f, g);
+            // ein Block, Kanten leicht gefast (Achteck), Schlagflächen etwas kleiner (QS 6.12.: keine versetzten Kästen)
+            var kopf = new Node3D { Position = new Vector3(0, 0.37f, 0), RotationDegrees = new Vector3(0, 0, 90) };
+            g.AddChild(kopf);
+            float r = 0.04f / Mathf.Cos(Mathf.Pi / 8);
+            s.Tube(r, 0.22f, s.Blade, Vector3.Zero, new Vector3(0, 22.5f, 0), 8, 1, 1, false, -1, kopf);
+            foreach (var y in new[] { -0.11f, 0.11f })
+                s.Disc(r, s.Blade, new Vector3(0, y, 0), new Vector3(y > 0 ? 0 : 180, 22.5f, 0), 8, kopf);
             s.Tube(0.022f, 0.06f, Paint("1d1d1d", 0.6f), new Vector3(0, 0.31f, 0), default, 16, 1, 1, false, -1, g);
             s.Tube(0.021f, 0.18f, s.Rubber, new Vector3(0, -0.36f, 0), default, 20, 1, 3, false, -1, g);
         },
