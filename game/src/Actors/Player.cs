@@ -255,7 +255,7 @@ public partial class Player : CharacterBody3D
         {
             if (TryLedge(1.15f, vaultOnly: true)) return;
         }
-        else if (onFloor && AutoGrab && input.Y < -0.3f && new Vector2(Velocity.X, Velocity.Z).Length() < 0.6f)
+        else if (onFloor && AutoGrab && input.Y < -0.3f && (IsOnWall() || new Vector2(GetRealVelocity().X, GetRealVelocity().Z).Length() < 0.6f))
         {
             // Code-QS 0.41: Stufe 0,2–0,45 m im Gehen begehbar (angelaufen und hängen geblieben → hinaufsteigen)
             if (TryLedge(0.45f, vaultOnly: true)) return;

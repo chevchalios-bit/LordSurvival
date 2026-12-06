@@ -822,6 +822,42 @@ public partial class Main : Node3D
             bool ok = climbed || yMax - y0 > want * 0.7f;
             GD.Print($"RAUCHTEST Bewegung: {(sprint ? "Sprint" : "Gehen")} gegen Block {want:0.00} m hoch → überwunden {ok} (Kletterbewegung {climbed}, Höhe +{yMax - y0:0.00} m){(ok ? "" : " FEHLER")}");
         }
+        // Code-QS 0.41 / Maßstab M-01: geduckt unter einem 1-m-Spalt durch, Aufstehen unter der Decke verweigert
+        {
+            _player.Inv.Add("bau_holz_block", 6);
+            bool done = false;
+            for (int k = 0; k < 400 && !done; k++)
+            {
+                float x = _spawn.X - 20 - (k % 20) * 4, z = _spawn.Y + 20 + (k / 20) * 4;
+                float g0 = _w.Height(x, z);
+                if (MathF.Abs(g0 - _w.Height(x, z - 4f)) > 0.1f || MathF.Abs(g0 - _w.Height(x + 1, z)) > 0.1f || MathF.Abs(g0 - _w.Height(x - 1, z)) > 0.1f || _w.WaterDepth(x, z) > 0) continue;
+                int gy = (int)MathF.Ceiling(g0);
+                if (gy - g0 > 0.08f) continue;   // Boden muss fast genau auf der Rasterkante liegen (Spalt 1,0 m)
+                var c0 = BaseBuilder.CellOf(new Vector3(x, gy + 0.5f, z));
+                var cells = new[] { (c0.x - 1, c0.y, c0.z), (c0.x - 1, c0.y + 1, c0.z), (c0.x + 1, c0.y, c0.z), (c0.x + 1, c0.y + 1, c0.z), (c0.x, c0.y + 1, c0.z) };
+                bool okPlace = true;
+                foreach (var c in cells) okPlace &= _build.TryPlace(c, BShape.Block, BMat.Holz, 0, true, _player.Inv) == null;
+                if (!okPlace) continue;
+                done = true;
+                float gapTop = c0.y + 1f - g0;
+                // a) unter der Decke stehen bleiben wollen: Aufstehen muss verweigert werden
+                Input.ActionPress("ducken");
+                for (int i = 0; i < 10; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                await Teleport(new Vector3(c0.x + 0.5f, g0 + 0.05f, c0.z + 0.5f), 0, 0);
+                for (int i = 0; i < 20; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                Input.ActionRelease("ducken");
+                for (int i = 0; i < 30; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                bool stillCrouch = _player.Crouching;
+                // b) geduckt hindurchgehen (von +Z nach -Z)
+                await Teleport(new Vector3(c0.x + 0.5f, g0 + 0.05f, c0.z + 3.5f), 0, 0);
+                Input.ActionPress("ducken"); Input.ActionPress("vor");
+                for (int i = 0; i < 360; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                Input.ActionRelease("vor"); Input.ActionRelease("ducken");
+                bool through = _player.GlobalPosition.Z < c0.z - 0.4f;
+                GD.Print($"RAUCHTEST Bewegung: geduckt unter Spalt {gapTop:0.00} m → durch {through}, Aufstehen unter Decke verweigert {stillCrouch}{(through && stillCrouch ? "" : " FEHLER")}");
+            }
+            if (!done) GD.Print("RAUCHTEST Bewegung: kein ebener Platz für den Spalt-Test");
+        }
     }
 
     private async Task SmokeM2()
