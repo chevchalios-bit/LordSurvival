@@ -32,6 +32,8 @@ public static class PoiBlocks
     {
         public int X0, Z0, X1, Z1, Yg;
         public readonly Dictionary<(int x, int y, int z), Cell> Cells = new();
+        /// <summary>Zusatzteil in derselben Zelle wie ein Dachteil (Giebeldreieck unter der Schräge), getragen von diesem.</summary>
+        public readonly Dictionary<(int x, int y, int z), Cell> Extra = new();
         public readonly HashSet<(int x, int y, int z)> Ground = new();
         /// <summary>Spannweite je Zelle nach der Statik (0 = steht auf dem Boden).</summary>
         public readonly Dictionary<(int x, int y, int z), int> Dist = new();
@@ -193,6 +195,13 @@ public static class PoiBlocks
                 if (l == h) { P(l, y, bb, BShape.Dachfirst, m.roof, rotFirst, Part.Dach); continue; }
                 P(l, y, bb, BShape.Schraege, m.roof, rotLow, Part.Dach);
                 P(h, y, bb, BShape.Schraege, m.roof, rotHigh, Part.Dach);
+            }
+            // Giebeldreiecke in den Schrägen über den Stirnwänden (schließen die Treppenstufen des Giebels)
+            foreach (int bb in new[] { b0, b1 })
+            {
+                void X(int a, BShape sh, int rot) { var key = ridgeZ ? (a, y, bb) : (bb, y, a); p.Extra[key] = new Cell(sh, m.wall, rot, Part.Giebel); }
+                if (l == h) X(l, BShape.Giebelspitze, ridgeZ ? 1 : 0);
+                else { X(l, BShape.Giebel, ridgeZ ? 3 : 0); X(h, BShape.Giebel, ridgeZ ? 1 : 2); }
             }
             // Giebel an beiden Stirnseiten unter der Schräge
             for (int a = l + 1; a < h; a++)
@@ -432,6 +441,15 @@ public static class PoiBlocks
                 Kind = PieceKind.Shaped, ShapeId = (byte)cell.Shape, Rot4 = cell.Rot, Mat = BaseBuilder.PieceMat(cell.Mat), Block = (sbyte)cell.Mat,
                 C = CellCenter(c), S = Vector3.One, FloorY = MathF.Min(c.y, p.Yg), MaxHp = BaseBuilder.MaxHp(cell.Shape, cell.Mat),
                 Supports = sup, Need = 1,
+            });
+        }
+        foreach (var (c, cell) in p.Extra.OrderBy(k => k.Key))
+        {
+            if (!ids.TryGetValue(c, out int host)) continue;   // Dachteil fehlt (Zustand, Statik)
+            st.Add(new Piece
+            {
+                Kind = PieceKind.Shaped, ShapeId = (byte)cell.Shape, Rot4 = cell.Rot, Mat = BaseBuilder.PieceMat(cell.Mat), Block = (sbyte)cell.Mat,
+                C = CellCenter(c), S = Vector3.One, FloorY = p.Yg, MaxHp = BaseBuilder.MaxHp(cell.Shape, cell.Mat), Supports = new[] { host }, Need = 1,
             });
         }
         float floor = p.Yg;

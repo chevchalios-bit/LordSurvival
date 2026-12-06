@@ -6,7 +6,7 @@ using LordSurvival.Actors;
 
 namespace LordSurvival.World;
 
-public enum BShape : byte { Block, Platte, Wand, Halbblock, Treppe, Schraege, Fenster, Balken, Saeule, Gelaender, Tuerrahmen, Dachfirst }
+public enum BShape : byte { Block, Platte, Wand, Halbblock, Treppe, Schraege, Fenster, Balken, Saeule, Gelaender, Tuerrahmen, Dachfirst, Giebel, Giebelspitze }
 public enum BMat : byte { Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton }
 
 /// <summary>Eigenes Bauteil (gespeichert): Rasterzelle 1 m, Form, Material, Drehung, Zustand.</summary>
@@ -62,7 +62,7 @@ public sealed class BaseBuilder
     public static string RepairItem(BMat m) => m switch { BMat.Holz => "brett", BMat.Blech or BMat.Stahl => "blech", BMat.Ziegel => "ziegel", BMat.Putz => "lehm", _ => "betonmischung" };
     /// <summary>Geformte Blöcke (ab Halbblock) nutzen den Blockkatalog mit Kollision nach Form; Block, Boden, Wand bleiben Kästen.</summary>
     /// <summary>Dachformen, die schräg auf der Zelle darunter aufliegen (Sparren).</summary>
-    public static bool IsRafter(BShape s) => s is BShape.Schraege or BShape.Dachfirst;
+    public static bool IsRafter(BShape s) => s is BShape.Schraege or BShape.Dachfirst or BShape.Giebel or BShape.Giebelspitze;
     public static bool IsShaped(BShape s) => (int)s >= (int)BShape.Halbblock;
 
     public static (Vector3 c, Vector3 s) Geometry(BuildRec r)

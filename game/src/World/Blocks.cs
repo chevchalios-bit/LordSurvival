@@ -36,12 +36,14 @@ public static class Blocks
         new[] { B(0, 0.85f, 0.45f, 1, 0.95f, 0.55f), B(0.45f, 0, 0.45f, 0.55f, 0.85f, 0.55f) },   // Geländer
         new[] { B(0, 0, 0.4f, 0.12f, 1, 0.6f), B(0.88f, 0, 0.4f, 1, 1, 0.6f), B(0.12f, 0.88f, 0.4f, 0.88f, 1, 0.6f) },   // Türrahmen (Durchgang 0,76 × 0,88 je Feld; zwei Felder hoch stapeln)
         new[] { new Part(new Vector3(0, 0, 0), new Vector3(1, 0.5f, 0.5f), true), new Part(new Vector3(0, 0, 0.5f), new Vector3(1, 0.5f, 1), true, true) },   // Dachfirst
+        new[] { new Part(new Vector3(0.4f, 0, 0), new Vector3(0.6f, 1, 1), true) },     // Giebeldreieck (Wandstärke, steigt nach +z; schließt den Giebel unter der Schräge)
+        new[] { new Part(new Vector3(0.4f, 0, 0), new Vector3(0.6f, 0.5f, 0.5f), true), new Part(new Vector3(0.4f, 0, 0.5f), new Vector3(0.6f, 0.5f, 1), true, true) },   // Giebelspitze unter dem First
     };
 
     /// <summary>Anteil des Materials gegenüber einem vollen Block (Kosten, Masse, Ausbeute).</summary>
-    public static readonly float[] Share = { 1f, 0.5f, 0.5f, 0.5f, 0.75f, 0.5f, 0.6f, 0.25f, 0.25f, 0.25f, 0.45f, 0.5f };
-    public static readonly string[] Keys = { "block", "boden", "wand", "halb", "treppe", "schraege", "fenster", "balken", "saeule", "gelaender", "tuer", "first" };
-    public static readonly string[] Names = { "Block", "Boden/Decke", "Wand", "Halbblock", "Treppe", "Schräge", "Fensterrahmen", "Balken", "Säule", "Geländer", "Türrahmen", "Dachfirst" };
+    public static readonly float[] Share = { 1f, 0.5f, 0.5f, 0.5f, 0.75f, 0.5f, 0.6f, 0.25f, 0.25f, 0.25f, 0.45f, 0.5f, 0.25f, 0.25f };
+    public static readonly string[] Keys = { "block", "boden", "wand", "halb", "treppe", "schraege", "fenster", "balken", "saeule", "gelaender", "tuer", "first", "giebel", "giebelspitze" };
+    public static readonly string[] Names = { "Block", "Boden/Decke", "Wand", "Halbblock", "Treppe", "Schräge", "Fensterrahmen", "Balken", "Säule", "Geländer", "Türrahmen", "Dachfirst", "Giebeldreieck", "Giebelspitze" };
 
     /// <summary>Punkt der lokalen Zelle drehen (rot × 90° um die Hochachse, um die Zellmitte).</summary>
     public static Vector3 Rotate(Vector3 p, int rot)

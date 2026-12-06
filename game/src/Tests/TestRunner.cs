@@ -1188,6 +1188,9 @@ public static class TestRunner
                         if (gaps > 0) problems.Add($"{id}: {gaps} Lücken in der Außenwand");
                         if (b.Kind != BuildingKind.GasStation && !p.Cells.Values.Any(c => c.Shape == BShape.Dachfirst || c.Shape == BShape.Schraege)) problems.Add($"{id}: kein Dach");
                     }
+                    // nur herstellbare Blöcke (QS Bau/Welt): jede Form × Material hat ein Rezept an einer Station
+                    foreach (var cell in p.Cells.Values.Concat(p.Extra.Values))
+                        if (!Craft.All.Any(rc => rc.Id == BaseBuilder.ItemOf(cell.Shape, cell.Mat))) { problems.Add($"{id}: {BaseBuilder.ItemOf(cell.Shape, cell.Mat)} ohne Rezept"); break; }
                     // Träger kreisfrei und vorhanden
                     foreach (var c in p.Cells.Keys)
                         if (!p.Ground.Contains(c) && PoiBlocks.SupportsOf(p, c).Count == 0) { problems.Add($"{id}: Zelle {c} ohne Träger"); break; }
@@ -1197,6 +1200,21 @@ public static class TestRunner
         foreach (var k in new[] { BuildingKind.Hut, BuildingKind.House, BuildingKind.GasStation })
             foreach (var st in Enum.GetValues<PoiState>())
                 if (!seen.ContainsKey((k, st))) problems.Add($"{k} {st} kommt in 6 Seeds nicht vor");
+        // Speichern/Laden: zerstörte Teile werden je (Ort, Teilnummer) gespeichert, also muss der Aufbau bei gleichem Seed gleich sein
+        {
+            var wa = new WorldGen(new WorldConfig { Seed = "LORD-16" }); var wb = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+            int si = wa.Settlements.FindIndex(s => s.Buildings.Any(b => b.Kind == BuildingKind.GasStation));
+            var sa = BuildingFactory.Build(wa, wa.Settlements[si], 0, new List<BuildingFactory.ContainerInfo>(), new InteractWorld());
+            var sb = BuildingFactory.Build(wb, wb.Settlements[si], 0, new List<BuildingFactory.ContainerInfo>(), new InteractWorld());
+            bool same = sa.Pieces.Count == sb.Pieces.Count && sa.Pieces.Zip(sb.Pieces).All(t => t.First.C == t.Second.C && t.First.ShapeId == t.Second.ShapeId && t.First.Block == t.Second.Block && t.First.Supports.SequenceEqual(t.Second.Supports));
+            int blocks = sa.Pieces.Count(x => x.Kind == PieceKind.Shaped && x.Block >= 0);
+            if (!same || blocks == 0) problems.Add($"Ortsaufbau nicht gleich bei gleichem Seed ({sa.Pieces.Count}/{sb.Pieces.Count} Teile)");
+            // Einsturz: unterste Wandzelle eines Hauses zerstören, darüber nichts schwebend
+            sa.Kill(sa.Pieces.First(x => x.Kind == PieceKind.Shaped && x.Block >= 0 && x.Supports.Length == 0).Id);
+            int floating = sa.Pieces.Count(x => x.Alive && !x.Indestructible && x.Supports.Length > 0 && x.Supports.Count(k => sa.Pieces[k].Alive) < x.Need);
+            if (floating > 0) problems.Add($"{floating} Teile schweben nach Einsturz");
+            sa.Root.Free(); sb.Root.Free();
+        }
         // alter Generator: keine Tankstellen, keine Zustände, Häuser nicht im Raster
         var old = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.5" });
         if (old.BlockHouses || old.Settlements.Any(s => s.Buildings.Any(b => b.Kind == BuildingKind.GasStation || b.State != PoiState.Intakt))) problems.Add("ls-gen-2.5 verändert");
@@ -1754,7 +1772,7 @@ public static class TestRunner
     private static void UpperFloors()
     {
         var problems = new List<string>();
-        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.5" });   // Obergeschosse aus Bauteilen; Blockhäuser (ls-gen-3.0) bekommen sie mit POI-Stufe P2
         var two = w.Houses.Where(h => h.Stair != null).ToList();
         int tall = w.Houses.Count(h => h.Kind is BuildingKind.House or BuildingKind.Farmhouse && h.Height >= 6f);
         foreach (var h in two)
@@ -2480,7 +2498,7 @@ public static class TestRunner
             crossed = sim.Attacks.Count > 0 && h3.RoomOf(new Vector2(sim.X[zr], sim.Z[zr])) == 0;
         }
         bad += wallHits;
-        bool pass = furnOk && furniture > 0 && crates >= w.Houses.Count && crossed && partitions > 0 && doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0 && slept && woke && sleepers > 0 && sleepers == pop.Sleepers && upper > 0 && upper == pop.UpperSleepers && upperOk;
+        bool pass = furnOk && furniture > 0 && crates >= w.Houses.Count && crossed && partitions > 0 && doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0 && slept && woke && sleepers > 0 && sleepers == pop.Sleepers && (upper > 0 || w.BlockHouses) && upper == pop.UpperSleepers && upperOk;   // ls-gen-3.0: Blockhäuser vorerst eingeschossig (POI-Stufe P2)
         Check("Zombies betreten Häuser: Fenster, Tür einschlagen, wieder hinaus; nie in Wänden; Gebäudeschläfer", pass,
             $"{w.Houses.Count} Häuser, {openings} Öffnungen, Öffnungen gültig {doorsOk}; Fenster: drinnen nach {tWin:0.0} s, Angriff {attacked}; Tür: {hits} Schläge, gebrochen nach {tBreak:0.0} s, drinnen {inside2}; hinaus und Angriff {left}; Bilder in Wänden {bad}; Schläfer ruhen {slept}, wachen auf {woke}, in Häusern einer Kleinstadt {sleepers}, davon oben {upper} (gültig {upperOk}); Innenwände {partitions} in {multi} Häusern, Weg durch {h3.RoomCount} Räume {crossed}; Möbel {furniture} (gültig {furnOk}), Behälter {crates}");
     }
