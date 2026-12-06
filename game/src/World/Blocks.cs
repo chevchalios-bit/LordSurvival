@@ -49,6 +49,9 @@ public static class Blocks
     private static readonly Dictionary<string, int> _byKey = new();
     /// <summary>Beim Aufbau wegen gleicher Form verworfene Schlüssel (nur Statistik/Test).</summary>
     public static int Duplicates;
+    /// <summary>Gleiche Außenform wie eine frühere Form, nur anders in Teile zerlegt (SameOutlineTest, Belegung 48³ über 48 Lagen, Bau-QS 6.12.).
+    /// Schlüssel bleiben reserviert, damit Spielstände nicht auf andere Formen zeigen.</summary>
+    private static readonly HashSet<string> SameOutline = new() { "o_53", "o_87", "o_118", "o_215", "o_246", "ls_g", "fi_4", "dp_7_8_1", "dp_7_8_1_h", "dp_7_8_1_hm", "fb_m", "fo_6_2_6_m", "fo_6_2_6_r", "fo_6_2_6_d", "rt_13_1_m", "rt_13_2_m", "rt_13_1_r", "rt_13_2_r", "rt_13_1_d", "rt_13_2_d", "bstl_2_6_m", "bstl_2_6_r", "bstl_2_6_d", "bw_s", "bw_h", "wv_wbd_8_2", "wv_wb_4_8", "wv_wbd_4_2", "wv_wb_2_8", "wv_wb_2_4", "wv_wbd_2_2", "wv_k_2", "fs_4_2_6_m", "fs_4_1_7_m", "fs_6_1_7_m", "fs_6_4_8_m", "fs_4_2_6_r", "fs_4_1_7_r", "fs_6_1_7_r", "fs_6_4_8_r", "fs_4_2_6_d", "fs_4_1_7_d", "fs_6_1_7_d", "fs_6_4_8_d" };
 
     private static BlockPoly B(float x0, float y0, float z0, float x1, float y1, float z1) => BlockPoly.Box(x0, y0, z0, x1, y1, z1);
     /// <summary>Alter Keil: Grundfläche min..max, steigt nach +z bis max.y (back: nach −z).</summary>
@@ -101,7 +104,7 @@ public static class Blocks
             if (d.Parts == null || d.Parts.Length == 0 || d.Parts.Any(p => p == null)) continue;
             if (_byKeyTmp.Contains(d.Key)) throw new InvalidOperationException("Formschlüssel doppelt: " + d.Key);
             _byKeyTmp.Add(d.Key);
-            if (Seen(d.Parts)) { Duplicates++; continue; }
+            if (Seen(d.Parts) || SameOutline.Contains(d.Key)) { Duplicates++; continue; }
             d.Volume = d.Parts.Sum(p => p.Volume());
             All.Add(d);
         }
