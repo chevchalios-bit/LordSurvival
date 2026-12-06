@@ -49,6 +49,9 @@ public static class Blocks
     private static readonly Dictionary<string, int> _byKey = new();
     /// <summary>Beim Aufbau wegen gleicher Form verworfene Schlüssel (nur Statistik/Test).</summary>
     public static int Duplicates;
+    /// <summary>Gleiche Außenform wie eine frühere Form, nur anders in Teile zerlegt (SameOutlineTest, Belegung 48³ über 48 Lagen, Bau-QS 6.12.).
+    /// Schlüssel bleiben reserviert, damit Spielstände nicht auf andere Formen zeigen.</summary>
+    private static readonly HashSet<string> SameOutline = new() { "o_53", "o_87", "o_118", "o_215", "o_246", "ls_g", "fi_4", "dp_7_8_1", "dp_7_8_1_h", "dp_7_8_1_hm", "fb_m", "fo_6_2_6_m", "fo_6_2_6_r", "fo_6_2_6_d", "rt_13_1_m", "rt_13_2_m", "rt_13_1_r", "rt_13_2_r", "rt_13_1_d", "rt_13_2_d", "bstl_2_6_m", "bstl_2_6_r", "bstl_2_6_d", "bw_s", "bw_h", "wv_wbd_8_2", "wv_wb_4_8", "wv_wbd_4_2", "wv_wb_2_8", "wv_wb_2_4", "wv_wbd_2_2", "wv_k_2", "fs_4_2_6_m", "fs_4_1_7_m", "fs_6_1_7_m", "fs_6_4_8_m", "fs_4_2_6_r", "fs_4_1_7_r", "fs_6_1_7_r", "fs_6_4_8_r", "fs_4_2_6_d", "fs_4_1_7_d", "fs_6_1_7_d", "fs_6_4_8_d" };
 
     private static BlockPoly B(float x0, float y0, float z0, float x1, float y1, float z1) => BlockPoly.Box(x0, y0, z0, x1, y1, z1);
     /// <summary>Alter Keil: Grundfläche min..max, steigt nach +z bis max.y (back: nach −z).</summary>
@@ -59,8 +62,12 @@ public static class Blocks
         return back ? p.Clip(new Vector3(0, d, h), mn.Y * d + h * mx.Z) : p.Clip(new Vector3(0, d, -h), mn.Y * d - h * mn.Z);
     }
 
+    /// <summary>Kaltstart des Katalogs (statischer Konstruktor inkl. Dubletten-Abgleich) in ms.</summary>
+    public static readonly long BuildMs;
+
     static Blocks()
     {
+        var swBuild = System.Diagnostics.Stopwatch.StartNew();
         All = new List<Def>();
         void L(string key, string name, string cat, float share, params BlockPoly[] parts) => All.Add(new Def { Key = key, Name = name, Cat = cat, Group = name, Parts = parts, Legacy = true, Volume = share });
         L("block", "Block", "Würfel", 1f, B(0, 0, 0, 1, 1, 1));
@@ -73,7 +80,9 @@ public static class Blocks
         L("balken", "Balken", "Säulen und Träger", 0.25f, B(0, 0.75f, 0.375f, 1, 1, 0.625f));
         L("saeule", "Säule", "Säulen und Träger", 0.25f, B(0.35f, 0, 0.35f, 0.65f, 1, 0.65f));
         L("gelaender", "Geländer", "Zäune und Gitter", 0.25f, B(0, 0.85f, 0.45f, 1, 0.95f, 0.55f), B(0.45f, 0, 0.45f, 0.55f, 0.85f, 0.55f));
-        L("tuer", "Türrahmen", "Fenster und Türen", 0.45f, B(0, 0, 0.4f, 0.12f, 1, 0.6f), B(0.88f, 0, 0.4f, 1, 1, 0.6f), B(0.12f, 0.88f, 0.4f, 0.88f, 1, 0.6f));
+        // Türrahmen (Maßstab-Wächter M-04, docs/MASSSTAB.md): stapelbares Rahmenteil ohne Sturz, lichte Breite 0,80 m.
+        // Tür = 2 Zellen: unten „tuer“, oben „tuer_sturz“ (Sturz ab ⅞) → lichte Höhe 1,875 m.
+        L("tuer", "Türrahmen (unten, ohne Sturz)", "Fenster und Türen", 0.45f, B(0, 0, 0.4f, 0.1f, 1, 0.6f), B(0.9f, 0, 0.4f, 1, 1, 0.6f));
         L("first", "Dachfirst", "Dach", 0.5f, W(new Vector3(0, 0, 0), new Vector3(1, 0.5f, 0.5f)), W(new Vector3(0, 0, 0.5f), new Vector3(1, 0.5f, 1), true));
         // Kamin (Board M2-29, World/Fireplace.cs): gleiche Teile wie im Kamin-Zweig, damit beide zusammenpassen
         L("kaminoeffnung", "Kaminöffnung", "Bau", 0.6f, B(0, 0, 0, 1, 0.1f, 1), B(0, 0.1f, 0.8f, 1, 1, 1), B(0, 0.1f, 0, 0.18f, 1, 0.8f), B(0.82f, 0.1f, 0, 1, 1, 0.8f), B(0.18f, 0.75f, 0, 0.82f, 1, 0.25f));
@@ -101,7 +110,7 @@ public static class Blocks
             if (d.Parts == null || d.Parts.Length == 0 || d.Parts.Any(p => p == null)) continue;
             if (_byKeyTmp.Contains(d.Key)) throw new InvalidOperationException("Formschlüssel doppelt: " + d.Key);
             _byKeyTmp.Add(d.Key);
-            if (Seen(d.Parts)) { Duplicates++; continue; }
+            if (Seen(d.Parts) || SameOutline.Contains(d.Key)) { Duplicates++; continue; }
             d.Volume = d.Parts.Sum(p => p.Volume());
             All.Add(d);
         }
@@ -116,14 +125,59 @@ public static class Blocks
             d.MinThick = d.Parts.Min(Thickness);
             _byKey[d.Key] = i;
         }
+        UniqueNames();
         Shapes = All.Select(d => d.Parts).ToArray();
         Share = All.Select(d => d.Legacy ? d.Volume : MathF.Max(0.05f, d.Volume)).ToArray();
         Keys = All.Select(d => d.Key).ToArray();
         Names = All.Select(d => d.Name).ToArray();
+        BuildMs = swBuild.ElapsedMilliseconds;
     }
     private static HashSet<string> _byKeyTmp = new();
 
+    /// <summary>Gleichnamige Formen (z. B. gleiche Maße, andere Lage in der Zelle) bekommen die Lage als Zusatz, damit jedes Feld im Formenmenü eindeutig heißt.
+    /// Nur Achsen, in denen sich die Gruppe unterscheidet; bleibt dann noch Gleichheit, zählt „Variante n“.</summary>
+    private static void UniqueNames()
+    {
+        static string Fr8(float v) { int e = (int)MathF.Round(v * 8); return e switch { 0 => "0", 8 => "1", 4 => "½", 2 => "¼", 6 => "¾", _ => $"{e}/8" }; }
+        static string Pos(float lo, float hi, string a, string b)
+        {
+            if (lo < 0.01f && hi > 0.99f) return "";
+            if (lo < 0.01f) return a;
+            if (hi > 0.99f) return b;
+            if (MathF.Abs(lo + hi - 1) < 0.01f) return "mittig";
+            return "ab " + Fr8(lo);
+        }
+        foreach (var g in All.Where(d => !d.Legacy).GroupBy(d => d.Name).Where(g => g.Count() > 1).ToList())
+        {
+            var list = g.ToList();
+            var desc = new List<string[]>();
+            foreach (var d in list)
+            {
+                var mn = new Vector3(9, 9, 9); var mx = -mn;
+                foreach (var p in d.Parts) { mn = mn.Min(p.Min); mx = mx.Max(p.Max); }
+                desc.Add(new[] { Pos(mn.X, mx.X, "links", "rechts"), Pos(mn.Y, mx.Y, "unten", "oben"), Pos(mn.Z, mx.Z, "hinten", "vorn"),
+                    d.Parts.Length > 1 ? $"{d.Parts.Length} Teile" : "" });
+            }
+            var axisName = new[] { "quer ", "Höhe ", "Tiefe ", "" };
+            for (int i = 0; i < list.Count; i++)
+            {
+                var parts = new List<string>();
+                for (int a = 0; a < 4; a++)
+                    if (desc.Select(x => x[a]).Distinct().Count() > 1 && desc[i][a] != "") parts.Add(axisName[a] + desc[i][a]);
+                if (parts.Count > 0) list[i].Name += " · " + string.Join(", ", parts);
+            }
+            var seen = new Dictionary<string, int>();
+            foreach (var d in list)
+            {
+                int n = seen.GetValueOrDefault(d.Name) + 1; seen[d.Name] = n;
+                if (n > 1 || list.Count(x => x.Name == d.Name) > 1) d.Name += $" · Variante {n}";
+            }
+        }
+    }
+
     public static int Count => All.Count;
+    /// <summary>Ungefährer Speicher der Formdaten (Punkte, Flächen, Objektköpfe) in Bytes.</summary>
+    public static long MemoryBytes() => All.Sum(d => 96L + d.Parts.Sum(p => 64L + p.P.Length * 12L + p.F.Sum(f => 32L + f.Length * 4L)));
     /// <summary>Krater nach Zerstörungsstufe möglich (keine Drähte, Stäbe, dünnen Leisten, keine Kleinteile unter 0,12 m³: Krater sind für Blockgröße bemessen).</summary>
     public static bool CraterOk(int shape) => shape >= 0 && shape < All.Count && All[shape].MinThick >= 0.1f && All[shape].Volume >= 0.12f;
     private static float Thickness(BlockPoly p)

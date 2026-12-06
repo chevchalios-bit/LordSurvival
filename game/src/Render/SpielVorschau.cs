@@ -1,0 +1,290 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Godot;
+using LordSurvival.Core;
+using LordSurvival.Env;
+using LordSurvival.World;
+
+namespace LordSurvival.Render;
+
+/// <summary>
+/// Einheitliche Vorschau für alle Rollen (Lord 6.12.: „Vorschaubilder immer so, wie es wirklich ingame aussehen würde“).
+/// Nutzt dieselben Bausteine wie das Spiel: EnvController (Himmel-Shader, Sonne mit 4 Schattenstufen, Nebel, SSAO, Glow,
+/// Tonemapping, Farbanpassung), Geländematerial und Gras aus dem Spiel, Bildqualität wie Stufe „Hoch“ (Main.ApplyQuality 0),
+/// Spielerkamera (80° Sichtfeld, Augenhöhe 1,66 m), Forward+.
+/// Feste Kameras: nah, mittel, fern (+ Tafel mit allen drei). Beschreibung: docs/VORSCHAU.md.
+///
+/// Start (Cloud, Forward+ über lavapipe):
+///   VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver vulkan \
+///     --path game res://assets/materials/spiel_vorschau.tscn -- --inhalt res://pfad/zum/modell.glb --name modell
+/// </summary>
+public partial class SpielVorschau : Node3D
+{
+    private readonly Dictionary<string, List<string>> _a = new();
+    private EnvController _env;
+    private WorldClock _clock;
+    private Camera3D _cam;
+    private Node3D _inhalt;
+    private readonly List<(string name, Vector3 pos, Vector3 ziel)> _shots = new();
+    private int _shot = -1, _wait = 40;
+    private string _out, _name;
+    private readonly List<Image> _bilder = new();
+
+    private string A(string k, string d) => _a.TryGetValue(k, out var v) && v.Count > 0 ? v[^1] : d;
+    private float F(string k, float d) => float.TryParse(A(k, ""), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f) ? f : d;
+
+    public override void _Ready()
+    {
+        // Argumente nach "--": --schluessel wert (mehrfach erlaubt bei --inhalt)
+        var args = OS.GetCmdlineUserArgs();
+        for (int i = 0; i < args.Length; i++)
+            if (args[i].StartsWith("--"))
+            {
+                var k = args[i][2..];
+                if (!_a.ContainsKey(k)) _a[k] = new List<string>();
+                if (i + 1 < args.Length && !args[i + 1].StartsWith("--")) _a[k].Add(args[++i]); else _a[k].Add("1");
+            }
+
+        var res = A("aufloesung", "1600x900").Split('x');
+        GetWindow().Size = new Vector2I(int.Parse(res[0]), int.Parse(res[1]));
+        _name = A("name", "vorschau");
+        _out = A("aus", Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "bilder", "vorschau", _name)));
+        Directory.CreateDirectory(_out);
+
+        Art.Init();
+        Structure.InitMaterials();
+
+        // Licht, Himmel, Nebel und Nachbearbeitung genau wie im Spiel
+        _clock = new WorldClock { GameMinutes = F("zeit", 10.5f) * 60.0, Paused = true };
+        _env = new EnvController();
+        AddChild(_env);
+        _env.Init(0x10D5, _clock.TotalHours, Art.Terrain);
+        var wx = A("wetter", "klar") switch
+        {
+            "bewoelkt" => WeatherKind.Bewoelkt, "regen" => WeatherKind.Regen, "nebel" => WeatherKind.Nebel, "gewitter" => WeatherKind.Gewitter, _ => WeatherKind.Klar,
+        };
+        _env.Weather = wx; _env.Target = wx; _env.NextChangeHours = 1e9;
+        (_env.Cloud, _env.RainAmt, _env.FogAmt) = EnvController.Params(wx);
+        _env.Wetness = wx == WeatherKind.Regen || wx == WeatherKind.Gewitter ? 1f : 0f;
+        var vp = GetViewport();
+        vp.Scaling3DScale = 1f; vp.Msaa3D = Viewport.Msaa.Disabled; vp.ScreenSpaceAA = Viewport.ScreenSpaceAAEnum.Fxaa;
+        RenderingServer.DirectionalShadowAtlasSetSize(4096, true);
+
+        // Boden: Spielgelände (Wiese) mit Gras aus dem Spiel, oder Betonplatte / keiner
+        // Biom des Bodens (--biom buchenwald|aue|bergwald|brand|tagebau|hochgebirge|oedland|wiese), wie WorldGen.BiomeMaps es liefert
+        if (_a.ContainsKey("biom"))
+        {
+            int bi = Array.IndexOf(new[] { "buchenwald", "aue", "bergwald", "brand", "tagebau", "hochgebirge", "oedland" }, A("biom", "wiese"));
+            var ia = Image.CreateEmpty(4, 4, false, Image.Format.Rgba8); var ib = Image.CreateEmpty(4, 4, false, Image.Format.Rgba8);
+            var ca = new Color(0, 0, 0, 0); var cb = new Color(0, 0, 0, 0);
+            if (bi >= 0 && bi < 4) ca[bi] = 1f; else if (bi >= 4) cb[bi - 4] = 1f;
+            ia.Fill(ca); ib.Fill(cb);
+            Art.SetBiomes(ia, ib, new Vector2(-200, -200), 400f);
+        }
+        string boden = A("boden", "gelaende");
+        if (boden == "gelaende") { Boden(); Gras(); }
+        else if (boden == "beton") AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(60, 1, 60) }, MaterialOverride = Art.BlockMaterial(BMat.Beton), Position = new Vector3(0, -0.5f, 0) });
+
+        // Inhalt: Szenen/Modelle (--inhalt res://… mehrfach) oder eine Klasse, die ihren Inhalt selbst baut (--klasse Namensraum.Typ)
+        _inhalt = new Node3D { Name = "Inhalt" };
+        AddChild(_inhalt);
+        if (_a.TryGetValue("inhalt", out var pfade))
+            foreach (var p in pfade)
+            {
+                var ps = GD.Load<PackedScene>(p);
+                if (ps == null) { GD.PrintErr($"VORSCHAU: {p} nicht ladbar"); continue; }
+                var n = ps.Instantiate();
+                _inhalt.AddChild(n);
+            }
+        if (_a.TryGetValue("klasse", out var klassen))
+            foreach (var k in klassen)
+            {
+                var t = typeof(SpielVorschau).Assembly.GetType(k);
+                if (t == null || !typeof(Node).IsAssignableFrom(t)) { GD.PrintErr($"VORSCHAU: Klasse {k} fehlt"); continue; }
+                _inhalt.AddChild((Node)Activator.CreateInstance(t));
+            }
+
+        // Blockwand aus echten Spielblöcken (--bloecke ziegel [--wand 4x3] [--stufe 0..4]): gleiches Netz, gleicher Shader wie im Spiel
+        if (_a.TryGetValue("bloecke", out var bl))
+            foreach (var mname in bl)
+            {
+                if (!Enum.TryParse<BMat>(mname, true, out var bm)) { GD.PrintErr($"VORSCHAU: Baustoff {mname} unbekannt"); continue; }
+                var wm = A("wand", "4x3").Split('x');
+                int bw = int.Parse(wm[0]), bh = int.Parse(wm[1]);
+                float hp = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[Math.Clamp((int)F("stufe", 0), 0, 4)];
+                var st = new Structure(9, "Vorschau", 11);
+                for (int x = 0; x < bw; x++) for (int y = 0; y < bh; y++)
+                {
+                    int id = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)bm, C = new Vector3(x - bw / 2f + 0.5f, y + 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
+                    st.Pieces[id].Hp = 1000f * hp;
+                }
+                _inhalt.AddChild(st.Instantiate());
+            }
+
+        // Innenraum aus Spielblöcken (--raum beton): 6 × 5 m, 3 m hoch, Tür und Fenster in der Südwand (+z), Kamera innen.
+        // Gilt als „drinnen“ wie im Spiel (Belichtung, Umgebungslicht).
+        if (_a.TryGetValue("raum", out var rl) && Enum.TryParse<BMat>(rl[^1], true, out var rm))
+        {
+            var st = new Structure(9, "Raum", 11);
+            void B(int x, int y, int z) => st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)rm, C = new Vector3(x + 0.5f, y + 0.6f, z + 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });   // 10 cm über dem Gelände
+            for (int x = -4; x <= 3; x++) for (int z = -3; z <= 3; z++)
+            {
+                B(x, -1, z); B(x, 3, z);                                   // Boden und Decke
+                bool rand = x == -4 || x == 3 || z == -3 || z == 3;
+                if (!rand) continue;
+                for (int y = 0; y < 3; y++)
+                {
+                    if (z == 3 && x == 0 && y < 2) continue;             // Tür
+                    if (z == 3 && (x == -2 || x == 2) && y == 1) continue; // Fenster
+                    if (x == 3 && z == 0 && y == 1) continue;            // Fenster Ostwand
+                    B(x, y, z);
+                }
+            }
+            _inhalt.AddChild(st.Instantiate());
+            if (!_a.ContainsKey("kamera"))
+            {
+                _a["kamera"] = new List<string> { "raum_tuer:-0.5,1.66,2.2:-0.5,1.2,-3", "raum_ecke:2.2,1.66,2.2:-3,1.0,-2", "raum_wand:-3,1.66,1.5:3,1.3,-2.5" };
+                _a["nur-eigene"] = new List<string> { "1" };
+            }
+        }
+
+        _cam = new Camera3D { Fov = F("fov", 80f), Near = 0.05f, Far = 4000f, Current = true };
+        AddChild(_cam);
+    }
+
+    private void Boden()
+    {
+        // flaches Gelände: Vertexfarbe 0 = Wiese/Erde (COLOR.g = Straße, COLOR.r = Erdweg, COLOR.b = Verschleiß)
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        const int N = 64; const float S = 4f, H = N * S / 2f;
+        for (int z = 0; z < N; z++)
+            for (int x = 0; x < N; x++)
+            {
+                Vector3 P(int i, int j) => new(i * S - H, 0, j * S - H);
+                foreach (var (i, j) in new[] { (x, z), (x + 1, z), (x, z + 1), (x + 1, z), (x + 1, z + 1), (x, z + 1) })
+                { st.SetColor(new Color(0, 0, 0, 1)); st.SetNormal(Vector3.Up); st.AddVertex(P(i, j)); }
+            }
+        st.Index();
+        AddChild(new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = Art.Terrain });
+    }
+
+    private void Gras()
+    {
+        var mat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/grass.gdshader") };
+        mat.SetShaderParameter("fade_start", 30f); mat.SetShaderParameter("fade_end", 42f);
+        _env.GrassMat = mat;
+        var rng = new Rng(0x6A55);
+        var xf = new List<Transform3D>(); var cd = new List<Color>();
+        float r = F("gras_frei", _a.ContainsKey("raum") ? 8f : 0f);   // Radius um den Ursprung ohne Gras (z. B. für Bodenobjekte)
+        for (float z = -42; z < 42; z += 0.42f)
+            for (float x = -42; x < 42; x += 0.42f)
+            {
+                float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;   // wie GrassField: kein Raster
+                if (px * px + pz * pz < r * r) continue;
+                float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
+                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz)) continue;
+                float sc = 0.7f + (float)rng.Next() * 0.6f;
+                xf.Add(new Transform3D(new Basis(Vector3.Up, (float)rng.Next() * MathF.Tau).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc)), new Vector3(px, -0.03f, pz)));
+                cd.Add(new Color((float)rng.Next(), Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1), 0, 0));
+            }
+        var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = GrassField.BuildClump(), InstanceCount = xf.Count };
+        for (int q = 0; q < xf.Count; q++) { mm.SetInstanceTransform(q, xf[q]); mm.SetInstanceCustomData(q, cd[q]); }
+        AddChild(new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = mat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+    }
+
+    /// <summary>Feste Kameras aus der Hülle des Inhalts: nah (Objekt füllt das Bild), mittel und fern in Augenhöhe.</summary>
+    private void Kameras()
+    {
+        Aabb? box = null;
+        foreach (var vi in Alle<VisualInstance3D>(_inhalt))
+        {
+            var b = vi.GlobalTransform * vi.GetAabb();
+            box = box is Aabb bb ? bb.Merge(b) : b;
+        }
+        var bx = box ?? new Aabb(new Vector3(-0.5f, 0, -0.5f), Vector3.One);
+        var c = bx.GetCenter();
+        float r = MathF.Max(bx.Size.Length() * 0.5f, 0.15f);
+        // Standard: Kamera auf der Sonnenseite, 35° neben der Lichtrichtung (Streiflicht zeigt Relief). --blick <Grad> setzt die Richtung fest
+        // (0 = Kamera auf −z, blickt nach +z; 90 = Kamera auf +x).
+        var sd = _env.Sun.GlobalBasis.Z; sd.Y = 0;   // Richtung zur Sonne
+        float yaw = _a.ContainsKey("blick") ? Mathf.DegToRad(F("blick", 0f)) : MathF.Atan2(sd.X, -sd.Z) + Mathf.DegToRad(35f);
+        var dir = new Vector3(MathF.Sin(yaw), 0, -MathF.Cos(yaw));
+        float halb = Mathf.DegToRad(_cam.Fov * 0.5f) * 0.75f;
+        float nah = F("nah", MathF.Max(r / MathF.Tan(halb) * 1.15f, 0.6f));
+        float mittel = F("mittel", MathF.Max(nah * 2.5f, 6f));
+        float fern = F("fern", MathF.Max(nah * 6f, 25f));
+        float auge = 1.66f;
+        _shots.Add(("nah", c + dir * nah + new Vector3(0, MathF.Min(r * 0.35f, 0.6f), 0), c));
+        _shots.Add(("mittel", new Vector3(c.X, auge, c.Z) + dir * mittel, c));
+        _shots.Add(("fern", new Vector3(c.X, auge, c.Z) + dir * fern, c));
+        // Pflicht „Durchsicht und Löcher“ (QS-Prüfliste A/B): Rückseite im Gegenlicht (Sonne hinter dem Objekt) und Seite,
+        // jeweils leicht von unten, damit Himmel durch Löcher oder fehlende Rückflächen sofort auffällt. Abschalten: --ohne-gegenlicht
+        if (!_a.ContainsKey("ohne-gegenlicht"))
+        {
+            var seite = new Vector3(dir.Z, 0, -dir.X);
+            _shots.Add(("gegenlicht", c - dir * nah + new Vector3(0, -MathF.Min(r * 0.2f, 0.3f), 0), c + new Vector3(0, r * 0.15f, 0)));
+            _shots.Add(("seite", c + seite * nah, c));
+        }
+        // eigene Kameras: --kamera name:px,py,pz:zx,zy,zz (mehrfach), z. B. Ich-Sicht. --nur-eigene lässt nah/mittel/fern weg
+        if (_a.ContainsKey("nur-eigene")) _shots.Clear();
+        if (_a.TryGetValue("kamera", out var kams))
+            foreach (var k in kams)
+            {
+                var t = k.Split(':');
+                Vector3 V(string q) { var f = q.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); return new Vector3(f[0], f[1], f[2]); }
+                if (t.Length == 3) _shots.Add((t[0], V(t[1]), V(t[2])));
+            }
+        File.WriteAllText(Path.Combine(_out, _name + "_info.txt"),
+            $"Vorschau {_name} (SpielVorschau, Spiel-Licht/Himmel/Post wie Main, Qualität Hoch, Forward+)\n" +
+            $"Zeit {_clock.HourOfDay:0.0} Uhr, Wetter {A("wetter", "klar")}, Boden {A("boden", "gelaende")}, FOV {_cam.Fov}\n" +
+            $"Hülle Mitte {c}, Größe {bx.Size}; Abstände nah {nah:0.0} m, mittel {mittel:0.0} m, fern {fern:0.0} m\n" +
+            $"Inhalt: {string.Join(", ", _a.GetValueOrDefault("inhalt", new()).Concat(_a.GetValueOrDefault("klasse", new())))}\n");
+    }
+
+    private static IEnumerable<T> Alle<T>(Node n) where T : Node
+    {
+        foreach (var k in n.GetChildren())
+        {
+            if (k is T t) yield return t;
+            foreach (var x in Alle<T>(k)) yield return x;
+        }
+    }
+
+    public override void _Process(double delta)
+    {
+        var camPos = _cam.GlobalPosition;
+        _env.Tick(0.5f, _clock, camPos, _a.ContainsKey("drinnen") || _a.ContainsKey("raum"));   // feste Zeit, Wetter sofort eingeschwungen
+        if (--_wait > 0) return;
+        if (_shot >= 0)
+        {
+            var img = GetViewport().GetTexture().GetImage();
+            img.SavePng(Path.Combine(_out, $"{_name}_{_shots[_shot].name}.png"));
+            _bilder.Add(img);
+        }
+        else Kameras();
+        _shot++;
+        if (_shot >= _shots.Count) { Tafel(); GD.Print($"VORSCHAU fertig: {_out}"); GetTree().Quit(); return; }
+        var s = _shots[_shot];
+        _cam.LookAtFromPosition(s.pos, s.ziel, Vector3.Up);
+        _wait = 12;   // Schatten, Himmelsreflexion und Volumennebel einschwingen lassen
+    }
+
+    private void Tafel()
+    {
+        if (_bilder.Count == 0) return;
+        int w = _bilder[0].GetWidth() / 2, h = _bilder[0].GetHeight() / 2;
+        var t = Image.CreateEmpty(w * _bilder.Count + 8 * (_bilder.Count - 1), h, false, Image.Format.Rgb8);
+        t.Fill(Colors.Black);
+        for (int i = 0; i < _bilder.Count; i++)
+        {
+            var b = (Image)_bilder[i].Duplicate();
+            b.Convert(Image.Format.Rgb8);
+            b.Resize(w, h, Image.Interpolation.Lanczos);
+            t.BlitRect(b, new Rect2I(0, 0, w, h), new Vector2I(i * (w + 8), 0));
+        }
+        t.SavePng(Path.Combine(_out, $"{_name}_tafel.png"));
+    }
+}

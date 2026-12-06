@@ -19,7 +19,11 @@ uniform int muster = 0;
 uniform bool spiegeln_u = true;            // Blech/Stahl: aus, sonst kippt das Wellenprofil sichtbar
 uniform bool spiegeln_v = false;
 uniform float raster_schritt_v = 0.0;      // > 0: je Block um ganze Schritte (z. B. 0,25 = ein Brett) verschieben
-uniform int versatz_achse = 0;             // muster 1: 1 = jede Kachelreihe zufällig entlang u verschieben (waagerechte Rippen), 2 = jede Spalte entlang v (senkrechte Rippen)
+uniform int versatz_achse = 0;
+uniform float stoss_fuge = 0.0;           // > 0: Stoßfuge (dunkle Linie) an Kachelkanten entlang u, wo der Inhalt wechselt (Bretter), Breite in Kacheln
+uniform float spalten_je_kachel = 0.0;     // > 0: senkrechte Bretter, je Brettspalte eigener Versatz längs und anderes Brett (Fugen bleiben auf dem Raster)
+uniform float platten_je_kachel = 0.0;     // > 0: je Platte eigener Ton (Fertigteile), Platten je Kachel
+uniform float platten_ton = 0.0;             // muster 1: 1 = jede Kachelreihe zufällig entlang u verschieben (waagerechte Rippen), 2 = jede Spalte entlang v (senkrechte Rippen)
 // Eigene Oberseite (z. B. Mauerkrone auf Ziegeln): Deckflächen nutzen einen zweiten Scan
 uniform bool eigene_oberseite = false;
 uniform sampler2D albedo_oben : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -41,10 +45,12 @@ uniform float wetness : hint_range(0.0, 1.0) = 0.0;
 
 varying vec3 wpos;
 varying vec3 wnrm;
+varying vec2 bruch;   // UV2 vom Netz: x = 1 frische Bruchfläche (Fracture.cs), y = Tiefe im Krater
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	bruch = UV2;
 }
 
 vec2 hash2(vec2 p) {
@@ -70,12 +76,34 @@ void probe(vec2 uv, out vec3 alb, out vec3 orm, out vec3 tn) {
 		if (versatz_achse == 1) uv.x += hash2(cell + 41.0).x * 7.0;
 		else if (versatz_achse == 2) uv.y += hash2(cell + 43.0).x * 7.0;
 		// Versatz je Block in ganzen Brettbreiten (Bretter im 1-m-Raster): Fugen bleiben auf den Kanten, Inhalt wechselt
-		if (raster_schritt_v > 0.0) uv.y += floor(hash2(cell + 47.0).y / raster_schritt_v) * raster_schritt_v;
+		// Bretter: je Brettreihe (über die ganze Wand, nicht je Block) ein anderes Brett aus dem Scan und ein eigener Versatz
+		// entlang der Reihe. Fugen laufen über Blockkanten durch, das 1-m-Muster stapelt sich nicht mehr zum Raster (QS Z.397).
+		if (spalten_je_kachel > 0.0) {
+			float sc = floor(uv.x * spalten_je_kachel);
+			vec2 hs = hash2(vec2(sc, 59.0));
+			uv.y += hs.y * 7.0;
+			uv.x += floor(hs.x * spalten_je_kachel) / spalten_je_kachel;
+			cell = floor(uv);
+		}
+		if (raster_schritt_v > 0.0) {
+			float rr = floor(uv.y / raster_schritt_v);
+			vec2 hr = hash2(vec2(rr, 53.0));
+			uv.y += floor(hr.y / raster_schritt_v) * raster_schritt_v;
+			uv.x += hr.x * 5.0;
+			cell = floor(uv);
+		}
 		vec2 h = hash2(cell + 17.0);
 		vec2 f = fract(uv);
 		vec2 m = vec2((spiegeln_u && h.x > 0.5) ? -1.0 : 1.0, (spiegeln_v && h.y > 0.5) ? -1.0 : 1.0);
 		vec2 u = vec2(m.x < 0.0 ? 1.0 - f.x : f.x, m.y < 0.0 ? 1.0 - f.y : f.y);
 		alb = textureGrad(albedo_tex, u, dx * m, dy * m).rgb * (1.0 + (vnoise(uv * 0.6 + 3.0) - 0.5) * 2.0 * ton_streuung);
+		if (platten_je_kachel > 0.0) alb *= 1.0 + (hash2(floor(uv * platten_je_kachel) + 71.0).x - 0.5) * 2.0 * platten_ton;
+		if (stoss_fuge > 0.0) {
+			// Stoßfuge an der Kachelkante (gefiltert): Bretter enden dort, der Nachbar zeigt ein anderes Brett
+			float ex = min(f.x, 1.0 - f.x), wx = max(fwidth(uv.x), 1e-5);
+			float j = (1.0 - smoothstep(stoss_fuge - wx, stoss_fuge + wx, ex)) * (1.0 - smoothstep(0.004, 0.02, wx));
+			alb *= 1.0 - 0.55 * j;
+		}
 		if (scan_flecken_weg > 0.0) {
 			// großflächige Flecken des Scans (wiederholen sich je Kachel) herausrechnen, Feinstruktur bleibt
 			vec3 low = textureLod(albedo_tex, u, 5.0).rgb;
@@ -145,16 +173,35 @@ void fragment() {
 	bool wall = abs(n.y) < 0.6;
 	if (wall && schmutz > 0.0) {
 		float along = abs(n.x) > abs(n.z) ? wpos.z : wpos.x;
-		float streak = smoothstep(0.55, 0.9, vnoise(vec2(along * 2.5, wpos.y * 0.2))) * (0.5 + 0.5 * vnoise(vec2(along * 8.0, wpos.y * 0.7)));
+		// Regenläufer wie in echt: schmale, leicht wandernde Spuren, die unter der Geschosskante (alle 3 m) beginnen und nach unten
+		// unterschiedlich weit auslaufen. Keine breiten senkrechten Bänder (die lasen sich wie Nähte, QS 6.12.). In der Ferne Mittelwert.
+		float a = along + (vnoise(vec2(along * 0.9, wpos.y * 0.6)) - 0.5) * 0.12;
+		float lauf = smoothstep(0.6, 0.82, vnoise(vec2(a * 7.0, 1.3))) * (0.6 + 0.4 * vnoise(vec2(a * 23.0, wpos.y * 1.5)));
+		float laenge = 0.25 + 0.75 * vnoise(vec2(a * 7.0, 9.1));                 // wie weit die Spur nach unten reicht (Anteil Geschoss)
+		float yg = fract(wpos.y / 3.0);                                          // 0 Geschossfuß, 1 Geschosskante
+		lauf *= smoothstep(1.0 - laenge, 1.0, yg) * (1.0 - smoothstep(0.985, 1.0, yg) * 0.5);
+		float streak = mix(lauf, 0.06, smoothstep(0.08, 0.25, fwidth(a * 7.0)));
+		// Vorerst AUS (Faktor 0): Der Shader weiß nicht, ob eine Wand außen liegt; innen lasen sich die Läufer als Vorhang
+		// (Lords PC-Fund 0.40). Wieder an, sobald Außenflächen markiert sind (z. B. UV2.y < 0 an Außenseiten).
 		float foot = 1.0 - smoothstep(0.0, 0.6, fract(wpos.y / 3.0) * 3.0); // Sockel je Geschoss (3 m)
-		col *= 1.0 - schmutz * (0.45 * streak + 0.25 * foot * vnoise(vec2(along * 1.7, 3.0)));
+		col *= 1.0 - schmutz * (0.0 * streak + 0.25 * foot * vnoise(vec2(along * 1.7, 3.0)));
 	}
 	col *= COLOR.rgb;
 	float rough = orm.g;
 	float ao = orm.r;
-	schaden_anwenden(1.0 - COLOR.a, fp, col, rough, ao);
-	float wet = wetness * (wall ? 0.7 : 1.0);
 	float met = max(orm.b, metall);
+	if (bruch.x > 0.5) {
+		// Bruchfläche: Innenmaterial und eigene Bump-Normale (Faser/Körnung) statt Oberflächenscan
+		schaden_bruchflaeche(fp, clamp(bruch.y, 0.0, 1.0), col, rough, ao, met);
+		vec3 t1 = bw.y > 0.5 ? vec3(1, 0, 0) : (bw.x > 0.5 ? vec3(0, 0, 1) : vec3(1, 0, 0));
+		vec3 t2 = bw.y > 0.5 ? vec3(0, 0, 1) : vec3(0, 1, 0);
+		const float e = 0.004;
+		float h0 = schaden_bruch_hoehe(fp);
+		vec2 gr = vec2(schaden_bruch_hoehe(fp + vec2(e, 0)) - h0, schaden_bruch_hoehe(fp + vec2(0, e)) - h0) / e;
+		nw = normalize(n - (gr.x * t1 + gr.y * t2) * 0.012);
+	} else
+		schaden_anwenden_m(1.0 - COLOR.a, fp, col, rough, ao, met);
+	float wet = wetness * (wall ? 0.7 : 1.0);
 	col *= 1.0 - wet * 0.3 * (1.0 - met);
 	rough = mix(rough, rough * 0.35, wet);
 

@@ -212,7 +212,12 @@ public sealed class BaseBuilder
     {
         int idx = Recs.Count;
         // Spielstand: Katalogformen über den Schlüssel finden (Kennungen können sich mit neuen Familien verschieben)
-        if (r.Key != null) { int k = Blocks.Find(r.Key); if (k >= 0) r.Shape = (BShape)k; }
+        if (r.Key != null)
+        {
+            int k = Blocks.Find(r.Key);
+            if (k >= 0) r.Shape = (BShape)k;
+            else { GD.PushWarning($"Bauen: unbekannter Formschlüssel „{r.Key}“ bei {r.X},{r.Y},{r.Z} – als Block geladen (Beta P2-9)"); r.Shape = BShape.Block; r.Key = Blocks.Keys[0]; }
+        }
         if ((int)r.Shape >= Blocks.Count) r.Shape = BShape.Block;
         r.Key ??= Blocks.Keys[(int)r.Shape];
         Recs.Add(r);

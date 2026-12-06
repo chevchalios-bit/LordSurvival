@@ -921,9 +921,27 @@ public static class BlockFamilies
                 foreach (var t in new[] { 0.875f, 1f })
                 {
                     float a = (1 - w) / 2, b = 1 - a;
-                    Add($"to_{K(w)}_{K(t)}_{wk}", $"Türöffnung {Fr(w)} breit" + (t < 1 ? $", Sturz ab {Fr(t)}" : ", oben offen") + wn, Bx(0, t, z0, 1, 1, z1), Bx(0, 0, z0, a, t, z1), Bx(b, 0, z0, 1, t, z1));
+                    Add($"to_{K(w)}_{K(t)}_{wk}", $"Türöffnung {Fr(w)} breit" + (t < 1 ? $", Sturz ab {Fr(t)} (Oberteil)" : ", oben offen (Unterteil)") + (w < 0.8f ? ", Durchreiche, nicht begehbar" : "") + wn, Bx(0, t, z0, 1, 1, z1), Bx(0, 0, z0, a, t, z1), Bx(b, 0, z0, 1, t, z1));
                 }
         }
+        // Tür aus zwei Zellen zum Grund-Türrahmen (Maßstab M-04): Oberteil mit Sturz ab ⅞, lichte Höhe 1,875 m, lichte Breite 0,80 m
+        // Kaminöffnung mit Segmentbogen (Ober-QS P2, Kamin-Thread): Herd, Rückwand und Wangen wie „kaminoeffnung“ (Feuerraum 0,18–0,82, bis 0,75 frei),
+        // der Bogen steigt von 0,75 an den Wangen auf 0,86 im Scheitel und greift nicht in den Feuerraum
+        Cat("Bau", "Kamine");
+        {
+            var ko = new List<BlockPoly> { Bx(0, 0, 0, 1, 0.1f, 1), Bx(0, 0.1f, 0.8f, 1, 1, 1), Bx(0, 0.1f, 0, 0.18f, 1, 0.8f), Bx(0.82f, 0.1f, 0, 1, 1, 0.8f) };
+            const int n = 8; float xs = 0.18f, xe = 0.82f;
+            float Y(float x) { float t = (x - xs) / (xe - xs) * 2 - 1; return 0.75f + 0.11f * (1 - t * t); }
+            for (int i = 0; i < n; i++)
+            {
+                float xa = xs + (xe - xs) * i / n, xb = xs + (xe - xs) * (i + 1) / n, ya = Y(xa), yb = Y(xb), k = (yb - ya) / (xb - xa);
+                var p = Bx(xa, 0.1f, 0, xb, 1, 0.25f)?.Clip(new Vector3(k, -1, 0), -(ya - k * xa));
+                if (p != null) ko.Add(p);
+            }
+            Add("kaminoeffnung_bogen", "Kaminöffnung mit Bogen", ko.ToArray());
+        }
+        Cat("Fenster und Türen", "Türrahmen");
+        Add("tuer_sturz", "Türrahmen (oben, Sturz ab ⅞)", Bx(0, 0, 0.4f, 0.1f, 0.875f, 0.6f), Bx(0.9f, 0, 0.4f, 1, 0.875f, 0.6f), Bx(0, 0.875f, 0.4f, 1, 1, 0.6f));
         Cat("Fenster und Türen", "Rahmenteile");
         // Rahmen an beliebigen Zellkanten für große Öffnungen über mehrere Felder (links, rechts, oben, unten)
         foreach (var (z0, z1, wk, wn) in walls)

@@ -398,8 +398,11 @@ public sealed partial class WorldGen
                 RoomKind.Gastraum => new[] { ("Theke", 2.4f, 0.7f, 1.0f), ("Tisch", 1.2f, 0.8f, 0.75f) },
                 _ => new[] { ("Regal", 2.0f, 0.5f, 1.8f), ("Regal", 1.6f, 0.5f, 1.8f) },
             };
+            // Blockhäuser: Ladentheke zuerst (sonst belegen die Regale den Platz)
+            if (grid && b.RoomKinds[k] == RoomKind.Laden) cat = cat.OrderBy(x => x.name == "Theke" ? 0 : 1).ToArray();
             foreach (var (name, l, d, h) in cat)
             {
+                bool placed = false;
                 for (int t = 0; t < (grid ? 30 : 10); t++)
                 {
                     int side = r.Int(0, 4);
@@ -418,7 +421,21 @@ public sealed partial class WorldGen
                     var size = alongX ? new Vector2(l, d) : new Vector2(d, l);
                     var q = new Rect2(c - size / 2, size);
                     if (!Free(q.Grow(0.25f))) continue;
-                    keep.Add(q.Grow(0.25f)); b.Furniture.Add(new Furniture(q, h, name));
+                    keep.Add(q.Grow(0.25f)); b.Furniture.Add(new Furniture(q, h, name)); placed = true;
+                    break;
+                }
+                // Blockhäuser: was an keiner Wand Platz findet und frei stehen kann (Tisch, Theke, Sofa, Werkbank, Ladenregal), steht im Raum; Gang 0,7 m zur Wand, 0,6 m zwischen Möbeln
+                if (placed || !grid || !(name is "Tisch" or "Theke" or "Sofa" or "Werkbank" || name == "Regal" && b.RoomKinds[k] == RoomKind.Laden)) continue;
+                for (int t = 0; t < 30; t++)
+                {
+                    bool alongX = r.Chance(0.5);
+                    var size = alongX ? new Vector2(l, d) : new Vector2(d, l);
+                    float mx = room.Size.X / 2 - size.X / 2 - 0.7f, mz = room.Size.Y / 2 - size.Y / 2 - 0.7f;
+                    if (mx < 0 || mz < 0) continue;
+                    var c = room.GetCenter() + new Vector2(r.Range(-mx, mx), r.Range(-mz, mz));
+                    var q = new Rect2(c - size / 2, size);
+                    if (!Free(q.Grow(0.3f))) continue;
+                    keep.Add(q.Grow(0.3f)); b.Furniture.Add(new Furniture(q, h, name));
                     break;
                 }
             }
@@ -512,6 +529,7 @@ public sealed partial class WorldGen
         PlaceRoadProps(new Rng(SeedHash ^ 0x51611E));
         WriteSettlementReport();
         WriteBunkerReport();
+        PadBuildings();
         Log.AppendLine($"Aufträge (Kapitel 09): {Boards.Count} Aushänge, {Quests.Count} Aufträge · " + string.Join(", ", Quests.GroupBy(q => q.Type).Select(g => $"{g.Key} {g.Count()}")));
     }
 
@@ -711,12 +729,51 @@ public sealed partial class WorldGen
     }
 
     /// <summary>Fingerabdruck des Höhenfelds für den Seed-Vergleich (Kapitel 01, Probe).</summary>
+    /// <summary>Gelände unter begehbaren Gebäuden auf Bodenhöhe abtragen, am Hang mit Böschung (Lord-Fund 6.12. 18:08: Erde im Raum).
+    /// Die Grundwelt bleibt gleich: HeightHash rechnet mit dem Stand vor dem Abtrag.</summary>
+    private readonly Dictionary<int, float> _padOrig = new();
+    private void PadBuildings()
+    {
+        const float slope = 4f, below = 0.08f;
+        foreach (var b in Houses)
+        {
+            var fp = b.Footprint;
+            float floor = b.BaseY - below;
+            int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - slope + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + slope + Half) / Cell));
+            int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - slope + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + slope + Half) / Cell));
+            for (int j = j0; j <= j1; j++)
+                for (int i = i0; i <= i1; i++)
+                {
+                    float x = -Half + i * Cell, z = -Half + j * Cell;
+                    float dx = MathF.Max(0, MathF.Max(fp.Position.X - x, x - fp.End.X)), dz = MathF.Max(0, MathF.Max(fp.Position.Y - z, z - fp.End.Y));
+                    float d = MathF.Sqrt(dx * dx + dz * dz);
+                    // Innen und bis eine Zelle außerhalb ganz auf Bodenhöhe, danach Böschung bis zum alten Gelände
+                    float lim = d <= Cell ? floor : floor + (d - Cell) / slope * 3f;
+                    int k = j * N + i;
+                    if (_h[k] <= lim) continue;
+                    if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
+                    _h[k] = lim;
+                }
+        }
+    }
+
+    /// <summary>Hash über das fertige Gelände (nach dem Abtrag unter Häusern; Code-QS 0.41).</summary>
+    public ulong FinalHeightHash()
+    {
+        ulong h = 1469598103934665603UL;
+        for (int k = 0; k < _h.Length; k += 7) { h ^= (ulong)BitConverter.SingleToInt32Bits(_h[k]); h *= 1099511628211UL; }
+        foreach (var k in _padOrig.Keys.OrderBy(x => x)) { h ^= (ulong)BitConverter.SingleToInt32Bits(_h[k]); h *= 1099511628211UL; }
+        return h;
+    }
+    /// <summary>Abgetragene Höhe unter einem Haus an dieser Zelle, sonst null (Laden alter Stände: Code-QS 0.41).</summary>
+    public float? PadAt(int k) => _padOrig.ContainsKey(k) ? _h[k] : null;
+
     public ulong HeightHash()
     {
         ulong h = 1469598103934665603UL;
         for (int k = 0; k < _h.Length; k += 7)
         {
-            h ^= (ulong)BitConverter.SingleToInt32Bits(_h[k]);
+            h ^= (ulong)BitConverter.SingleToInt32Bits(_padOrig.TryGetValue(k, out var po) ? po : _h[k]);
             h *= 1099511628211UL;
         }
         return h;
