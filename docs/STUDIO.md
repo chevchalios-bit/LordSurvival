@@ -1,6 +1,6 @@
 # LordSurvival Studio – Rollen und Ablauf
 
-Stand: 05.12.2026 · gilt für aktive Arbeitssitzungen (Kapitel 13c/13d). Ein dauerhaft laufendes Team wird dadurch nicht eingerichtet.
+Stand: 06.12.2026 · nach Masterdokument v18, Kapitel 13c–13e · gilt für aktive Arbeitssitzungen. Ein dauerhaft laufendes Team wird dadurch nicht eingerichtet.
 
 ## Rollen
 
@@ -11,16 +11,29 @@ Stand: 05.12.2026 · gilt für aktive Arbeitssitzungen (Kapitel 13c/13d). Ein da
 | Controller / Supervisor (QS) | Claude-Prüfer (eigener Durchgang) | gleicht Aufgaben mit dem Masterdokument ab, prüft Freigabekriterien, begrenzt parallele Arbeit an denselben Dateien | priorisierte Befundliste P0–P2 | Board-Status „freigegeben“ |
 | Game Designer | Claude-Rolle | Regeln, Balance, Zahlen aus dem Masterdokument in Daten umsetzen | Designnotizen in docs/design/ | Regelverhalten |
 | Programmierer (Entwicklungsagenten) | Claude-Rollen je Komponente | abgegrenzte Änderungen an genau einer Komponente | Code + passende Tests | – |
-| Grafiker / Technical Artist | Claude-Rolle, später echte Assets | Materialien, Licht, Modelle, Stil nach 04a–04c | Material- und Modellliste, Vergleichsbilder | Darstellungstest |
+| Grafiker / Technical Artist | Claude-Rolle, später echte Assets | Materialien, Licht, Modelle, Stil nach 04a–04c (Oberfläche: UI-Designer) | Material- und Modellliste, Vergleichsbilder | Darstellungstest |
+| UI-Designer | Claude-Rolle | Oberfläche und HUD nach 12/12a, sehr stark nach Vorbild Undead Legacy mit eigenen Grafiken; Vergleichstafel je Fenster | Vergleichstafeln, Fensterentwürfe | jede Änderung an der Oberfläche |
+| VFX Artist | Claude-Rolle | Blut, Gore, Partikel, Decals, Staub, Splitter, Feuer, Rauch, Wasser nach 10f mit festen Obergrenzen; Plan: https://claude.ai/artifact/1ctxiSB7dwKK8CsGJYRPYZ | Effekte, vfx.json, Vorschaubilder | Effekte (zusammen mit Performance) |
 | Sound Artist | Claude-Rolle, später echte Aufnahmen | Schritte, Materialklänge, Horden, Wetter, Untertitel | Klangliste, Audiodateien | Hörprobe |
 | Performance-Agent | Claude-Prüfer (eigener Durchgang) | CPU, GPU, Speicher, Ladezeiten, Bildzeiten; trennt Messung von Vermutung | Leistungsbefunde, Messanleitung | Leistungsziel 10d |
-| Beta-Tester | Claude-Prüfer + Lord am PC | reproduziert Fehler, spielt den integrierten Stand | Fehlerberichte mit Schritten | – |
+| Beta-Tester | Claude-Prüfer, spielt in der Cloud (PC nur für Leistungsmessung) | reproduziert Fehler, spielt den integrierten Stand | Fehlerberichte mit Schritten | – |
 
 Regeln:
 - Statusmeldungen brauchen keine Bestätigung. Bei einem Blocker wird an unabhängigen Aufgaben weitergearbeitet.
 - Keine Arbeit oder Testabdeckung behaupten, die nicht ausgeführt wurde. Fensterlose Tests belegen nur CPU-, Logik- und Speicheraufgaben.
 - Ausführbare Dateien werden während laufender Tests nicht überschrieben.
 - Sichtbare Änderungen brauchen einen Darstellungstest am echten Bildschirm. Bis dahin bleibt die grafische Abnahme offen.
+
+## Abnahme nach Aufgabenart (Master v18, 13e)
+
+- Neue Gebäudeart: Designer, Grafiker, Performance, Beta
+- Neue Auftragsart: Designer, Beta, Controller
+- Leistungsänderung: Performance, Beta
+- Neue Klänge: Sound Artist, Beta
+- Speicherstand: Controller, Beta
+- Änderung an der Oberfläche: UI-Designer, Beta
+- Neue Effekte, Blut und Gore: VFX Artist, Performance, Beta
+- Meilenstein: alle Rollen, zuletzt der Auftraggeber
 
 ## Ablauf je Aufgabe
 
