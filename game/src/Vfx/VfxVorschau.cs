@@ -25,6 +25,7 @@ public partial class VfxVorschau : Node3D
     {
         _out = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "bilder", "vfx"));
         Directory.CreateDirectory(_out);
+        if (OS.GetEnvironment("VFX_TEST") != "") { foreach (var (n, ok, d) in VfxTest.Run()) GD.Print($"TEST {(ok ? "OK  " : "FEHL")} {n}: {d}"); GetTree().Quit(); return; }
         GetWindow().Size = new Vector2I(1600, 900);
 
         var env = new WorldEnvironment
