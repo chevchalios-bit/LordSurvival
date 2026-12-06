@@ -1228,6 +1228,7 @@ public static class TestRunner
             }
             if (problems.Count > 30) break;
         }
+        float colDev = 0;
         // Lagen: alle 48 bleiben in der Zelle (alle Formen), Spiegeln kehrt die Flächen richtig
         foreach (var d in Blocks.All)
             foreach (int rot in Blocks.Orientations())
@@ -1242,6 +1243,19 @@ public static class TestRunner
                 if (vol / 6f < 0) { problems.Add($"{d.Name} Lage {rot}: Netz nach innen"); break; }
                 var col = Blocks.Collision(d.Id, Vector3.Zero, rot);
                 if (col.Count != d.Parts.Length) { problems.Add($"{d.Name}: Kollision nicht je Teil"); break; }
+                // Abweichung Kollision ↔ Sichtnetz (Bau-QS: ≤ 2 cm): Ecken der Kollisionsformen gegen die Netzpunkte, beidseitig
+                var cp = new List<Vector3>();
+                foreach (var (sh, xf) in col)
+                {
+                    if (sh is BoxShape3D bx) { var hs = bx.Size / 2; for (int c = 0; c < 8; c++) cp.Add(xf * new Vector3((c & 1) == 0 ? -hs.X : hs.X, (c & 2) == 0 ? -hs.Y : hs.Y, (c & 4) == 0 ? -hs.Z : hs.Z)); }
+                    else if (sh is ConvexPolygonShape3D cv) foreach (var q in cv.Points) cp.Add(xf * q);
+                }
+                var mv = mb.V.Distinct().ToList();
+                float dev = 0;
+                foreach (var q in cp) dev = MathF.Max(dev, mv.Min(v => v.DistanceTo(q)));
+                foreach (var v in mv) dev = MathF.Max(dev, cp.Min(q => q.DistanceTo(v)));
+                colDev = MathF.Max(colDev, dev);
+                if (dev > 0.02f) { problems.Add($"{d.Name} Lage {rot}: Kollision weicht {dev * 100:0.0} cm ab"); break; }
             }
         // Namen eindeutig (Formenmenü beschriftet Felder mit dem Namen)
         foreach (var g in Blocks.All.GroupBy(d => d.Name).Where(g => g.Count() > 1).Take(5)) problems.Add($"Name doppelt: {g.Key} ({g.Count()}×)");
@@ -1297,7 +1311,7 @@ public static class TestRunner
         string cats = string.Join(", ", Blocks.Categories.Select(c => $"{c} {perCat.GetValueOrDefault(c)}"));
         Check($"Blockvielfalt: {n} Formen (Vorbild 2.247), geschlossen, 48 Lagen, Kollision je Teil, keine Dubletten, Formbausätze, Spielstand über Schlüssel",
             problems.Count == 0 && n >= 2247,
-            (problems.Count == 0 ? "" : string.Join("; ", problems.Take(12)) + " · ") + $"{cats}; {parts} Teile, Ø {tris / (float)n:0} Dreiecke je Form, höchstens {maxTris} ({maxName}); verworfene Dubletten {Blocks.Duplicates}; Kaltstart Katalog {Blocks.BuildMs} ms (statischer Konstruktor mit Dubletten-Abgleich), Formdaten ≈ {Blocks.MemoryBytes() / 1024} KB");
+            (problems.Count == 0 ? "" : string.Join("; ", problems.Take(12)) + " · ") + $"{cats}; {parts} Teile, Ø {tris / (float)n:0} Dreiecke je Form, höchstens {maxTris} ({maxName}); verworfene Dubletten {Blocks.Duplicates}; Kollision weicht höchstens {colDev * 100:0.00} cm vom Sichtnetz ab (alle Formen × 48 Lagen); Kaltstart Katalog {Blocks.BuildMs} ms (statischer Konstruktor mit Dubletten-Abgleich), Formdaten ≈ {Blocks.MemoryBytes() / 1024} KB");
     }
 
     private static void BlockBreakTest()
