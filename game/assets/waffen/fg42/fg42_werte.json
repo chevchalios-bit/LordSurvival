@@ -19455,7 +19455,7 @@
  },
  "varianten": {},
  "hinweis_anbauteile": "Steckplaetze wie Lords Mod: visier (13 Rotpunkt/Holo, je mit Oberteil_Schiene statt Deckel+Kimme), muendung (Muendungsbremse), bajonett (statt Putzstock), korn (geklappt). Magazin seitlich links.",
- "hinweis_marker": "Kimme/Korn aus dem Hoehenprofil (Diopter z 0,225, Korn im Tunnel), Hand_R am Pistolengriff, Hand_L_Magazin am Magazinende links (Lords FgMagRef ist der Vanilla-Bezugspunkt, nicht nutzbar)",
+ "hinweis_marker": "Kimme = Mitte des Diopterrings (Oberkante 0,1322, Lochmitte ~0,1285 aus Anschlagbild und Profil), Korn = Kornspitze 0,1212; Hand_R am Pistolengriff, Hand_L_Magazin am Magazinende links (Lords FgMagRef ist der Vanilla-Bezugspunkt)",
  "fremdmarken": "Visiernamen Aimpoint (T1, T2, CompM4s, LCO), Barska, PK-06, EOTech, Holosun, Sig Romeo, Trijicon (MRO, SRO, SRS), Vortex UH-1. Vor Weitergabe pruefen.",
  "lizenz": {
   "modell": "Fallout-4-Mod 'FG 42 Ausf. E' von GoldenDarknezz (Nexus), ueber Lords Mod: ROT, nur privat",

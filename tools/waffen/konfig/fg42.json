@@ -460,12 +460,12 @@
   ],
   "Visier_Kimme": [
    0.0,
-   0.116,
+   0.1285,
    -0.225
   ],
   "Visier_Korn": [
    0.0,
-   0.1126,
+   0.1212,
    0.338
   ],
   "Hand_R": [
@@ -528,6 +528,6 @@
  "oberflaeche": {
   "FG_HandguardWood": "holz"
  },
- "hinweis_marker": "Kimme/Korn aus dem Hoehenprofil (Diopter z 0,225, Korn im Tunnel), Hand_R am Pistolengriff, Hand_L_Magazin am Magazinende links (Lords FgMagRef ist der Vanilla-Bezugspunkt, nicht nutzbar)",
+ "hinweis_marker": "Kimme = Mitte des Diopterrings (Oberkante 0,1322, Lochmitte ~0,1285 aus Anschlagbild und Profil), Korn = Kornspitze 0,1212; Hand_R am Pistolengriff, Hand_L_Magazin am Magazinende links (Lords FgMagRef ist der Vanilla-Bezugspunkt)",
  "hinweis_skala": "Modell 967 mm, FG 42 Original 975 mm, nicht skaliert"
 }

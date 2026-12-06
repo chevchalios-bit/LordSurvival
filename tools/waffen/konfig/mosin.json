@@ -209,5 +209,13 @@
    "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
   }
  },
- "hinweis_skala": "Modell 1306 mm = Mosin M1891 Infanteriegewehr 1306 mm, nicht skaliert"
+ "hinweis_skala": "Modell 1306 mm = Mosin M1891 Infanteriegewehr 1306 mm, nicht skaliert",
+ "verschieben": {
+  "Ladestreifen": [
+   0.0,
+   0.115,
+   0.053
+  ]
+ },
+ "hinweis_verschieben": "Ladestreifen haengt im Prefab an der Nachladehand und ragte in Ruhe unten aus dem Kasten; hier in die Ladestreifenfuehrung an der hinteren Huelsenbruecke gelegt (Lage beim Laden)."
 }

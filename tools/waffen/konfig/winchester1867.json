@@ -99,13 +99,13 @@
   ],
   "Visier_Kimme": [
    0,
-   0.081,
-   0.15
+   0.0853,
+   0.12
   ],
   "Visier_Korn": [
    0,
-   0.0843,
-   0.585
+   0.0944,
+   0.518
   ]
  },
  "hinweis_anbauteile": "Lords Mod hat keine Anbauteile. Patrone = Requisit fuer das Nachladen.",
@@ -113,6 +113,6 @@
  "oberflaeche": {
   "W73_Leather": "stoff"
  },
- "hinweis_marker": "Kimme/Korn aus dem Hoehenprofil gemessen (Korn-Schneide, Kimmenkerbe), geschaetzt",
+ "hinweis_marker": "Aus Querprofilen gemessen: Kimme = Kerbengrund des Buckhorn-Visiers (0,0849 bei z -0,12) + 0,4 mm, Korn = Kornblatt-Oberkante (0,0946 bei z -0,518); Visierlinie steigt 1,3 Grad wie im Modell",
  "hinweis_skala": "Bezug unklar (Buechse ~1080 mm oder Karabiner ~990 mm), Modell 1038 mm, nicht skaliert"
 }

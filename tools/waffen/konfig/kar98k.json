@@ -188,5 +188,38 @@
  "skala": 0.9143,
  "echtlaenge_m": 1.11,
  "laenge_mod_m": 1.214,
- "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9143), Bezug Karabiner 98k: 1110 mm; Lords Mod-Modell 1214 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9143), Bezug Karabiner 98k: 1110 mm; Lords Mod-Modell 1214 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
+ "verschieben": {
+  "Ladestreifen": [
+   0.0,
+   0.07,
+   -0.293
+  ],
+  "Patrone_1": [
+   0.0,
+   0.07,
+   -0.293
+  ],
+  "Patrone_2": [
+   0.0,
+   0.07,
+   -0.293
+  ],
+  "Patrone_3": [
+   0.0,
+   0.07,
+   -0.293
+  ],
+  "Patrone_4": [
+   0.0,
+   0.07,
+   -0.293
+  ],
+  "Patrone_5": [
+   0.0,
+   0.07,
+   -0.293
+  ]
+ },
+ "hinweis_verschieben": "Ladestreifen und 5 Patronen haengen im Prefab an der Nachladehand und liegen in Ruhe im Schaft verborgen; hier in die Ladestreifenfuehrung an der hinteren Huelsenbruecke gelegt (Lage beim Laden). Animation des Waffen-Designers setzt die Bewegung."
 }

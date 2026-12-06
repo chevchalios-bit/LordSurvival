@@ -119,8 +119,8 @@
   ],
   "Visier_Kimme": [
    0,
-   0.092,
-   0.16
+   0.0862,
+   0.151
   ],
   "Visier_Korn": [
    0,
@@ -133,6 +133,6 @@
  "oberflaeche": {
   "W73_Leather": "stoff"
  },
- "hinweis_marker": "Kimme/Korn aus dem Hoehenprofil gemessen (Korn-Schneide, Kimmenkerbe), geschaetzt",
+ "hinweis_marker": "Kimme = Kerbengrund des Buckhorn-Visiers (0,0857 bei z -0,151) + 0,5 mm, Korn = Kornperle, aus dem Querprofil gemessen",
  "hinweis_skala": "Bezug unklar (Buechse ~1250 mm oder Karabiner ~990 mm), Modell 1038 mm, nicht skaliert"
 }

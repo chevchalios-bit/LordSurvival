@@ -18779,7 +18779,7 @@
  },
  "varianten": {},
  "hinweis_anbauteile": "Leder-Schaftmanschette als einziges Anbauteil. Patrone = Requisit fuer das Nachladen.",
- "hinweis_marker": "Kimme/Korn aus dem Hoehenprofil gemessen (Korn-Schneide, Kimmenkerbe), geschaetzt",
+ "hinweis_marker": "Kimme = Kerbengrund des Buckhorn-Visiers (0,0857 bei z -0,151) + 0,5 mm, Korn = Kornperle, aus dem Querprofil gemessen",
  "fremdmarken": "Winchester (Herstellername). Vor Weitergabe pruefen.",
  "lizenz": {
   "modell": "Modell aus Lords Mod (Herkunft in items.xml nicht vermerkt): ROT vorsorglich, nur privat",
