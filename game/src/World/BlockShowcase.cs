@@ -145,7 +145,7 @@ public partial class BlockShowcase : Node3D
         // matte Scheibe (Art.Glass spiegelt im Schaubild die Laibung und liest sich wie ein Loch)
         var glass = new StandardMaterial3D { AlbedoColor = new Color(0.13f, 0.15f, 0.17f), Roughness = 0.3f, Metallic = 0f };
         // Scheiben in den Sprossenfenstern (Rahmen außen bündig, Rand-Variante)
-        foreach (float x in new[] { -1.5f, 1.5f }) Box(new Vector3(x, 1.5f, -1.875f), new Vector3(0.76f, 0.76f, 0.01f), glass);
+        foreach (float x in new[] { -1f, 1f }) Box(new Vector3(x, 1.5f, -1.875f), new Vector3(0.76f, 0.76f, 0.01f), glass);
         Box(new Vector3(-2.375f, 1.5f, 0.5f), new Vector3(0.01f, 0.76f, 0.76f), glass);
     }
 
