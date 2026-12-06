@@ -307,3 +307,19 @@ main unverändert seit 9264685, keine neuen PR-Commits. Neue Bilder geprüft (vo
   - W1 Schnee verbessert.
   - Offen: P1 W3 Gebirge als Stempel, P1 Bäche vom Kartenrand, P1 W2 Nahaufnahme fehlt.
   - P2: Ödland-Kleckse, Seen auf Grat, W4 Randstreifen.
+
+### Nachträge 16:22
+
+- **TA A31 Runde 2 – GESPERRT**
+  - Holz-Shader ok.
+  - P1 Stufe 3/4 wirken als Klumpen mit Facetten, ohne Ausbrüche.
+  - P1 Blech/Stahl bröselt wie Fels.
+  - P1 Schattenseiten fast schwarz (Bild-QS: P1).
+  - P1 Ziegel ohne ausgebrochene Steine.
+  - P1 Stahlbeton-Mittelfuge wiederholt sich je Block (Z.397).
+  - P2 Rost durch Schaden, keine Bewehrung.
+- **VFX PR #4 – noch nicht frei**
+  - Rosa Lache und Blut am Kopf ok.
+  - P1 Wundkappen sind ein flacher Dreiecksfächer ohne Gewebeschichten.
+  - P2 Wandblut als Stempel-Wolken mit Umrisslinie.
+  - P2 Anzug ganz rot eingefärbt.
