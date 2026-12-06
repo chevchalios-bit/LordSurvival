@@ -224,3 +224,14 @@ Bestätigt: **V6** Gore-Stufe im Einstellungsfenster und an `VfxSettings` angebu
 | QS-B18 | P1 | 01e Z. 231 Abnahme; 13e Z. 1343 | Stimmigkeitsprüfung verlangt ≥ 20 Seeds mit Weltbericht je Regel; heute prüfen die Tests 5 Seeds (`TestRunner.cs:138`) bzw. 3 (`:1884`), Gegenprobe 13 Seeds nur von Hand, kein Weltbericht | Automatische Prüfung über 20 Seeds mit Bericht (je Regel: Fluss steigt nie, See mit Abfluss, Schnee nur in der Höhe, Übergänge 150–400 m, keine Orte auf Graten/in Hochwassersenken, Straßen meiden Steilhänge) |
 | QS-B19 | P1 | 01e, 03a; 13f | Umsetzungsstufen W1–W6 (Biome, Erosion, Flüsse, Biomgefahren/Stürme ab W5) fehlen im Board; je Stufe Übersichtskarte über 6 Seeds + Spielbilder, Abnahme Welt-Designer + Controller + Beta | Board-Einträge W1–W6 mit Abnahme nach 13e Z. 1373 |
 | QS-B20 | P1 | 01e Z. 231 letzter Satz | Neue Generatorversion lässt gespeicherte Welten unverändert (heute über `WorldConfig.Generator/AtLeast`) | Für W1–W6 weiterführen; Test „alter Stand bleibt gleich“ je neuer Generatorversion |
+
+## Nachprüfung 0f9139d (M2-0.38.0-cp, 6.12. 14:20 UTC) mit Bildprüfung
+
+Bestätigt: **B16** Zerstörungsstufen (Board M2-27d, `Structure.DamageStage`, Brocken/Staub über `VfxSystem.Break`, Test DamageStageTest), **A26** Barlow in LIZENZEN.md (Gegenstandsbilder jetzt eigenes Werk aus dem Bildstudio), Megascans-Blockmaterialien in LIZENZEN.md, **A27** Kompass, **A28** HUD unter Fenstern aus, PR #5 (T2-1 bis T2-4) gemergt.
+
+| Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-V5 | P1 (offen) | 12a Z. 1119 | Mausrad/aktiver Gürtelplatz weiter nicht vorhanden | wie gemeldet |
+| QS-A31 | P1 | 04d Z. 397–401 (Zerstörungsstufen, nahtlose Texturen) | `bilder/M2-0.38.0-cp/bloecke_schaden_nah.png`: Auf beschädigten Blöcken (ausgebrochene Kanten) ist die Textur stark verzerrt, die Bretter sind dort viel breiter als an heilen Blöcken, und es erscheinen große lila/rosa Flecken. Wirkt nicht wie Risse/Abplatzer passend zum Material | Projektion auf verformten Netzen in Weltkoordinaten wie bei heilen Blöcken; Fleckenfarbe der Schadensmaske je Material prüfen (Holz: helles Holz/Splitter, keine Lilatöne) |
+| QS-A32 | P1 | 10f (Blut glaubwürdig), 04b | `bilder/VFX-V3/09_gore_stumpf_nah.png`: Rechter Zombie mit Blut wirkt wie roter Lack (ganzer Kopf glänzend dunkelrot), an der Schnittstelle einfarbig rote, flache Flächen ohne Schattierung | Blut matter (Rauheit), Deckung abgestuft statt ganzflächig, Wundkappe mit Textur/Schattierung |
+| QS-A33 | P2 | 13e Abnahme mit Bildern | Gore-Vorschau zeigt Zombies in Grundpose (A-Pose) | Vorschau in Lauf-/Angriffshaltung rendern |
