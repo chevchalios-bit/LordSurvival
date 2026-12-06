@@ -1,10 +1,10 @@
-# Testbericht M2-0.25.0
+# Testbericht M2-0.26.0
 
-Datum: 2026-12-06 05:54 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Threads · Modus: ohne Grafik
+Datum: 2026-12-06 06:00 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Threads · Modus: ohne Grafik
 
 | Ergebnis | Prüfung | Messwert |
 |---|---|---|
-| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash 7C970C7CD697C253, 36 Orte, Erzeugung 1033 ms |
+| bestanden | Gleicher Seed ergibt gleiche Welt | Höhen-Hash 7C970C7CD697C253, 36 Orte, Erzeugung 1027 ms |
 | bestanden | Anderer Seed ergibt andere Welt | 0E46CE7D8E47C322 |
 | bestanden | Straßenhöhe stetig über Chunkgrenzen | größter Sprung je 0,5 m: 0.51 m |
 | bestanden | Siedlungsverteilung 01a über 5 Seeds | LORD-16: Stadt 1, Dörfer 4 (15/13/18/16 Gebäude), Weiler 8 (5/5/2/4/2/2/3/2), Einzellagen 21; A1: Stadt 1, Dörfer 5 (17/23/17/14/19 Gebäude), Weiler 9 (4/2/4/4/3/3/3/4/2), Einzellagen 22; B2: Stadt 1, Dörfer 5 (20/25/18/15/21 Gebäude), Weiler 9 (4/2/3/5/5/2/3/4/2), Einzellagen 21; C3: Stadt 1, Dörfer 7 (23/12/13/16/24/19/20 Gebäude), Weiler 9 (5/5/3/4/5/3/2/4/2), Einzellagen 22; D4: Stadt 1, Dörfer 6 (27/14/11/17/18/13 Gebäude), Weiler 6 (3/5/3/4/2/2), Einzellagen 22 |
@@ -18,7 +18,7 @@ Datum: 2026-12-06 05:54 · Rechner: Intel(R) Xeon(R) Processor @ 2.30GHz · 4 Th
 | bestanden | Beschädigte Kopie: Rückgriff auf älteren Stand, Kopie bleibt erhalten | geladen Spielminute 110, defekt: auto_000012.json: Prüfsumme stimmt nicht |
 | bestanden | Platzmangel: sichtbare Warnung, letzter gültiger Stand bleibt | Schreiben verweigert, Laden weiter möglich |
 | bestanden | Bildzeit-Auswertung (p99, Max, Ausreißer) | p99 7,00 ms, Max 20,0 ms, 1 Bild über Budget, Ergebnis "p99 erreicht, Ausreißer vorhanden" |
-| bestanden | Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick | Ø 0,307 ms, p99 0,423 ms, Max 2,108 ms; nah 132, mittel 145, fern 1223, jagend 94 |
+| bestanden | Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick | Ø 0,304 ms, p99 0,928 ms, Max 2,035 ms; nah 132, mittel 145, fern 1223, jagend 94 |
 | bestanden | Bunkerstufen 1–3 (01b/01c): Anzahl, Verbindung, Erdüberdeckung, Sperre nach Sicherung, Hinweis | LORD-16: S1 18, S2 11, S3 4; A1: S1 24, S2 13, S3 4; B2: S1 20, S2 17, S3 4; C3: S1 14, S2 10, S3 4; D4: S1 14, S2 13, S3 4 · LORD-16 mit Stromsperre: 12 · gleich bei gleichem Seed: ja |
 | bestanden | Bunkerstufen 4–5 (01c): Ebenen, Sektoren, Schächte, Geheimräume; Hauskeller | LORD-16: S4 2×2 Teile, S5 1×4 Teile; A1: S4 2×2 Teile, S5 1×4 Teile; B2: S4 2×2 Teile, S5 1×4 Teile; C3: S4 2×2 Teile, S5 1×4 Teile; D4: S4 2×2 Teile, S5 1×4 Teile; Hauskeller 115 in 2 Welten · Geheimräume 20, Labore/Archive 96, gleich bei gleichem Seed: ja |
 | bestanden | Straßennetz (01a): Rangordnung, alle Orte verbunden, Steigung je Klasse, keine Brüche | LORD-16: A2.7 R0.4 B2.5 U0.6 L4.2 K4.5 O24.4 F4.4 P0.7 km, Höfe ohne Weg 0, Querneigung>Grenze 4/2187; A1: A2.6 R0.4 B3.5 U1.9 L3.1 K5.6 O22.5 F3.5 P1.3 km, Höfe ohne Weg 0, Querneigung>Grenze 4/2149; B2: A2.7 R0.4 B4.2 U2.3 L3.1 K5.0 O21.4 F4.0 P1.9 km, Höfe ohne Weg 0, Querneigung>Grenze 3/2144; C3: A2.9 R0.7 B3.0 U0.6 L7.4 K6.3 O24.1 F4.0 P0.3 km, Höfe ohne Weg 0, Querneigung>Grenze 5/2445; D4: A2.8 R0.4 B3.3 U0.5 L5.5 K3.7 O22.4 F6.1 P1.1 km, Höfe ohne Weg 0, Querneigung>Grenze 3/2222 · Umgehungen 8, Rampen 22, Brücken 10 |

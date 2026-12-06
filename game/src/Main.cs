@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.26.0";
+    public const string Version = "M2-0.26.1";
 
     private Hud _hud;
     private WorldGen _w;
@@ -682,7 +682,7 @@ public partial class Main : Node3D
                     var inv = _player.Inv;
                     inv.Add("stoff", 2); inv.Add("holz", 12); inv.Add("schrott", 4); inv.Add("rohr", 1);
                     int vb0 = inv.Count("verband");
-                    OpenCraft(-1); bool hdlg = _hud.Dialog.Visible;
+                    OpenInventory(); bool hdlg = _hud.Dialog.Visible; OpenCraft(-1); hdlg &= _hud.Dialog.Visible;
                     Craft.Enqueue(_hand, Craft.Get("verband"), inv, _known);
                     Craft.Enqueue(_hand, Craft.Get("werkbank"), inv, _known);
                     TickCrafting(70f);
@@ -699,7 +699,7 @@ public partial class Main : Node3D
                     int out0 = _stations[wi].Output.GetValueOrDefault("brett");
                     int br0 = inv.Count("brett");
                     Craft.Collect(_stations[wi], inv);
-                    GD.Print($"RAUCHTEST M4: Hand-Dialog {hdlg}, Verband {vb0} → {inv.Count("verband")}, Bausatz {kit}, Werkbank aufgestellt {placed}, Dialog {wdlg}, Bretter {(ce ?? "ok")} Ausgabe {out0}, Gepäck {br0} → {inv.Count("brett")}");
+                    GD.Print($"RAUCHTEST M4: Rucksack + Reiter Herstellen {hdlg}, Verband {vb0} → {inv.Count("verband")}, Bausatz {kit}, Werkbank aufgestellt {placed}, Dialog {wdlg}, Bretter {(ce ?? "ok")} Ausgabe {out0}, Gepäck {br0} → {inv.Count("brett")}");
                     _smokeStations = _stations.Count(x => !x.Removed);
                 }
                 // h7) Bauen: Baumodus, Blockturm mit Kragarm, Stütze einschlagen, Einsturz, wieder aufbauen
@@ -785,7 +785,7 @@ public partial class Main : Node3D
         Key("ducken", Godot.Key.C, Godot.Key.Ctrl);
         Key("interagieren", Godot.Key.E);
         Key("lampe", Godot.Key.F);
-        Key("herstellen", Godot.Key.H);
+        Key("rucksack", Godot.Key.Tab, Godot.Key.I);
         Key("bauen", Godot.Key.B);
         Key("bau_form", Godot.Key.Q);
         Key("bau_material", Godot.Key.T);
@@ -1029,7 +1029,7 @@ public partial class Main : Node3D
         if (_paused) return;
         if (_dialogOpen)
         {
-            if (e.IsActionPressed("interagieren") || e.IsActionPressed("menue")) { CloseDialog(); GetViewport().SetInputAsHandled(); }
+            if (e.IsActionPressed("interagieren") || e.IsActionPressed("menue") || e.IsActionPressed("rucksack")) { CloseDialog(); GetViewport().SetInputAsHandled(); }
             return;
         }
         if (e is InputEventMouseButton mb && mb.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -1044,7 +1044,7 @@ public partial class Main : Node3D
             if (e.IsActionPressed("bau_rueckbau")) { BuildAction(true); return; }
             if (e.IsActionPressed("bau_reparieren")) { BuildAction(false); return; }
         }
-        if (e.IsActionPressed("herstellen") && !_dialogOpen) { OpenCraft(-1); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed("rucksack") && !_dialogOpen) { OpenInventory(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournal(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("slot1")) _player.Consume(1);
         if (e.IsActionPressed("slot2")) _player.Consume(2);
@@ -2251,6 +2251,7 @@ public partial class Main : Node3D
         var sb = new System.Text.StringBuilder();
         if (note != null) sb.Append(note).Append("\n\n");
         var buttons = new List<(string, Action)>();
+        if (idx < 0) { buttons.Add(("Reiter: Rucksack", () => OpenInventory())); buttons.Add(("▸ Reiter: Herstellen", () => OpenCraft(-1))); }
         if (st.Queue.Count > 0)
         {
             sb.Append("In Arbeit:\n");
@@ -2273,16 +2274,7 @@ public partial class Main : Node3D
         }
         else
         {
-            sb.Append("Handarbeit läuft nebenbei weiter, auch unterwegs.\n");
-            foreach (var kit in new[] { "lagerfeuer", "werkbank" })
-                if (inv.Count(kit) > 0) { string kc = kit; buttons.Add(($"Aufstellen: {Inventory.Defs[kit].Name}", () => PlaceStation(kc))); }
-            if (inv.Count("forschungsakte") > 0 && Craft.Knowledge.Keys.Any(k => k != "schmieden" && !_known.Contains(k)))
-                buttons.Add(("Forschungsunterlagen lesen (Wissen)", () =>
-                {
-                    var k = Craft.Knowledge.Keys.First(x => x != "schmieden" && !_known.Contains(x));
-                    inv.Take("forschungsakte", 1); _known.Add(k);
-                    OpenCraft(idx, $"Gelernt: {Craft.Knowledge[k].name}.");
-                }));
+            sb.Append("Herstellen aus dem Rucksack. Läuft nebenbei weiter, auch unterwegs.\n");
         }
         sb.Append($"\nGepäck {inv.Mass:0.0}/{inv.Capacity:0} kg");
         foreach (var r in Craft.All.Where(r => r.Station == st.Kind))
@@ -2302,7 +2294,41 @@ public partial class Main : Node3D
         if (idx >= 0 && st.Queue.Count == 0 && st.Output.Count == 0)
             buttons.Add(("Abbauen (Bausatz zurück ins Gepäck)", () => RemoveStation(idx)));
         buttons.Add(("Schließen", CloseDialog));
-        _hud.ShowDialog(idx < 0 ? "Herstellen · Handarbeit" : Craft.StationName(st.Kind), sb.ToString().TrimEnd(), buttons);
+        _hud.ShowDialog(idx < 0 ? "Rucksack · Herstellen" : Craft.StationName(st.Kind), sb.ToString().TrimEnd(), buttons);
+        _dialogOpen = true;
+        _player.Frozen = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
+    /// <summary>Rucksack (Taste Tab/I): Inhalt mit Masse, Benutzen, Aufstellen, Lesen; Reiter Herstellen.</summary>
+    private void OpenInventory(string note = null)
+    {
+        var inv = _player.Inv;
+        var sb = new System.Text.StringBuilder();
+        if (note != null) sb.Append(note).Append("\n\n");
+        sb.Append($"Last {inv.Mass:0.0} / {inv.Capacity:0} kg" + (inv.Encumbrance > 0 ? " · überladen, du bist langsamer" : "") + "\n\n");
+        foreach (var (id, n) in inv.Items.Where(kv => kv.Value > 0).OrderByDescending(kv => Inventory.Defs[kv.Key].Mass * kv.Value))
+        {
+            var d = Inventory.Defs[id];
+            sb.Append($"{n} × {d.Name} · {d.Mass * n:0.0} kg · {d.Use}\n");
+        }
+        if (inv.Items.Count == 0) sb.Append("Der Rucksack ist leer.\n");
+        if (_hand.Queue.Count > 0) sb.Append($"\nIn Arbeit: {string.Join(", ", _hand.Queue.Select(j => $"{Craft.Get(j.Recipe).Name} × {j.Count}"))}");
+        var buttons = new List<(string, Action)> { ("▸ Reiter: Rucksack", () => OpenInventory()), ("Reiter: Herstellen", () => OpenCraft(-1)) };
+        void Use(string id, int slot) { if (inv.Count(id) > 0) buttons.Add(($"Benutzen: {Inventory.Defs[id].Name}", () => { _player.Consume(slot); OpenInventory(); })); }
+        Use(inv.Count("eintopf") > 0 ? "eintopf" : "konserve", 1); Use("wasser", 2); Use("verband", 3); Use("schiene", 4);
+        if (inv.Count("brunnenwasser") > 0) buttons.Add(("Trinken: Brunnenwasser (Ruhrgefahr)", () => { _player.DrinkRaw(); OpenInventory(); }));
+        foreach (var kit in new[] { "lagerfeuer", "werkbank" })
+            if (inv.Count(kit) > 0) { string kc = kit; buttons.Add(($"Aufstellen: {Inventory.Defs[kit].Name}", () => PlaceStation(kc))); }
+        if (inv.Count("forschungsakte") > 0 && Craft.Knowledge.Keys.Any(k => k != "schmieden" && !_known.Contains(k)))
+            buttons.Add(("Lesen: Forschungsunterlagen (Wissen)", () =>
+            {
+                var k = Craft.Knowledge.Keys.First(x => x != "schmieden" && !_known.Contains(x));
+                inv.Take("forschungsakte", 1); _known.Add(k);
+                OpenInventory($"Gelernt: {Craft.Knowledge[k].name}.");
+            }));
+        buttons.Add(("Schließen", CloseDialog));
+        _hud.ShowDialog("Rucksack", sb.ToString().TrimEnd(), buttons);
         _dialogOpen = true;
         _player.Frozen = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
@@ -2313,7 +2339,7 @@ public partial class Main : Node3D
         var cam = _player.Cam;
         var f = -cam.GlobalTransform.Basis.Z; f.Y = 0; f = f.Normalized();
         var p = _player.GlobalPosition + f * 1.8f;
-        if (_w.Obstacles.Inside(p.X, p.Z, 0.6f) && !_indoors) { OpenCraft(-1, "Hier ist kein Platz zum Aufstellen."); return; }
+        if (_w.Obstacles.Inside(p.X, p.Z, 0.6f) && !_indoors) { OpenInventory("Hier ist kein Platz zum Aufstellen."); return; }
         if (!_player.Inv.Take(kit, 1)) return;
         float y = _indoors ? _player.GlobalPosition.Y : _w.Height(p.X, p.Z);
         var st = new StationState { Kind = kit == "lagerfeuer" ? StationKind.Lagerfeuer : StationKind.Werkbank, X = p.X, Y = y, Z = p.Z, Yaw = MathF.Atan2(-f.X, -f.Z) };

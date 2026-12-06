@@ -374,6 +374,15 @@ public partial class Player : CharacterBody3D
         if (moved) GlobalPosition = p;
     }
 
+    /// <summary>Ungefiltertes Wasser trinken: Durst +30, jedes dritte Mal etwa Ruhr.</summary>
+    public void DrinkRaw()
+    {
+        if (!Inv.Take("brunnenwasser")) return;
+        Surv.Water = MathF.Min(100, Surv.Water + 30);
+        if (GD.Randf() < 0.33f) { Surv.Add(EffectType.Dysentery, 240f, "ungefiltertes Wasser", 1); Message?.Invoke("Brunnenwasser getrunken. Der Magen rebelliert: Ruhr."); }
+        else Message?.Invoke("Brunnenwasser getrunken. Durst +30. Abkochen am Lagerfeuer wäre sicherer.");
+    }
+
     public void Consume(int slot)
     {
         switch (slot)
