@@ -79,6 +79,11 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Zerstörungsstufen 0–4 je Material: Bruch passend zum Material. Holz splittert entlang der Bretter, Ziegel brechen je Stein, Blech beult und reißt, Beton bricht eben aus, Stahlbeton zeigt Bewehrung.
 - [ ] Bruchkanten nicht weich wie Wachs, keine hängenden Laschen, keine schwebenden Brocken, Netz geschlossen (Test).
 
+- [ ] (Bau/Welt, 19:20) Blockformen mit Zähltabelle gegen das Vorbild: Formen × Materialien, Stand gegen Ziel „mindestens 7DtD“.
+- [ ] (Bau/Welt) Offene Kanten = 0 über alle Formen, alle 48 Lagen und die Zerstörungsstufen 0–4 (Test plus Bild).
+- [ ] (Bau/Welt) Kollision nach Form mit Test: Abweichung ≤ 2 cm, dazu ein Debug-Bild mit eingeblendeter Kollision. Konvexe Hülle bei Tischen und Möbeln mit Hohlraum = P1.
+- [ ] (Bau/Welt) POIs: 3 Zustände (intakt-verlassen, zerstört, völlig zerstört) je innen und außen, Statik hält, nur herstellbare Blöcke.
+
 ## D. Animationen und Figuren (Lord 15:25, 15:33)
 
 - [ ] Je Clip Bilder aus mehreren Phasen (Anfang, Mitte, Ende) plus Seitenansicht.
