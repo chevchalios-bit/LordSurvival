@@ -11,7 +11,10 @@ namespace LordSurvival.World;
 public static class Art
 {
     public static ShaderMaterial Terrain;
-    public static StandardMaterial3D Plaster, Brick, Wood, Roof, Concrete, Facade, Glass, Crate, Bark, Needles, Leaves, ZombieSkin;
+    public static ShaderMaterial Plaster, Brick, Wood, Roof, Concrete, Facade;
+    public static StandardMaterial3D Glass, Crate, Bark, Needles, Leaves, ZombieSkin;
+    /// <summary>Alle Gebäudematerialien (für Nässe aus dem Wetter).</summary>
+    public static readonly System.Collections.Generic.List<ShaderMaterial> Weathered = new();
 
     public static void Init()
     {
@@ -23,18 +26,34 @@ public static class Art
 
         var fine = Noise(0.05f, 4, false, 3);
         var fineN = Noise(0.06f, 3, true, 4);
-        Plaster = Tri(new Color(0.62f, 0.58f, 0.52f), fine, fineN, 0.92f, 1f / 3f);
-        Brick = Tri(new Color(0.40f, 0.22f, 0.16f), fine, fineN, 0.9f, 1f / 2f);
-        Wood = Tri(new Color(0.33f, 0.24f, 0.16f), Noise(0.02f, 3, false, 5, 0.12f, 1.8f), Noise(0.03f, 3, true, 6, 0.12f, 1.8f), 0.85f, 1f / 3f);
-        Roof = Tri(new Color(0.22f, 0.12f, 0.09f), fine, fineN, 0.8f, 1f / 2f);
-        Concrete = Tri(new Color(0.48f, 0.47f, 0.45f), fine, fineN, 0.95f, 1f / 4f);
-        Facade = Tri(new Color(1, 1, 1), FacadeTexture(), Noise(0.06f, 3, true, 7), 0.9f, 1f / 6f);
+        Plaster = Bld(0, new Color(0.56f, 0.53f, 0.47f), fine, fineN, 0.92f, 1f / 3f, 0.12f);
+        Brick = Bld(1, new Color(0.46f, 0.25f, 0.18f), fine, fineN, 0.9f, 1f / 2f);
+        Wood = Bld(2, new Color(0.33f, 0.24f, 0.16f), fine, fineN, 0.85f, 1f / 3f, 0.15f);
+        Roof = Bld(3, new Color(0.34f, 0.16f, 0.11f), fine, fineN, 0.8f, 1f / 2f, 0.2f);
+        Concrete = Bld(4, new Color(0.50f, 0.49f, 0.46f), fine, fineN, 0.95f, 1f / 4f, 0.15f);
+        Facade = Bld(5, new Color(1, 1, 1), fine, Noise(0.06f, 3, true, 7), 0.9f, 1f / 6f, 0.1f);
+        Facade.SetShaderParameter("facade", FacadeTexture());
         Glass = new StandardMaterial3D { AlbedoColor = new Color(0.05f, 0.06f, 0.07f), Roughness = 0.08f, Metallic = 0.3f };
         Crate = Tri(new Color(0.36f, 0.28f, 0.18f), fine, fineN, 0.85f, 1f);
         Bark = new StandardMaterial3D { AlbedoColor = new Color(0.20f, 0.15f, 0.11f), Roughness = 0.95f, VertexColorUseAsAlbedo = true };
         Needles = new StandardMaterial3D { AlbedoColor = new Color(0.07f, 0.13f, 0.07f), Roughness = 0.9f, VertexColorUseAsAlbedo = true };
         Leaves = new StandardMaterial3D { AlbedoColor = new Color(0.12f, 0.17f, 0.07f), Roughness = 0.88f, VertexColorUseAsAlbedo = true };
         ZombieSkin = new StandardMaterial3D { Roughness = 0.85f, VertexColorUseAsAlbedo = true };
+    }
+
+    /// <summary>Gebäudematerial (shaders/building.gdshader): Muster aus Weltkoordinaten, Verwitterung, Nässe.</summary>
+    private static ShaderMaterial Bld(int kind, Color c, Texture2D detail, Texture2D normal, float rough, float scale, float depth = 0.3f)
+    {
+        var m = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/building.gdshader") };
+        m.SetShaderParameter("kind", kind);
+        m.SetShaderParameter("base_color", c);
+        m.SetShaderParameter("detail", detail);
+        m.SetShaderParameter("detail_normal", normal);
+        m.SetShaderParameter("tex_scale", scale);
+        m.SetShaderParameter("roughness", rough);
+        m.SetShaderParameter("normal_depth", depth);
+        Weathered.Add(m);
+        return m;
     }
 
     private static StandardMaterial3D Tri(Color c, Texture2D albedo, Texture2D normal, float rough, float scale)

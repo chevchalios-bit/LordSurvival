@@ -144,6 +144,7 @@ public partial class EnvController : Node3D
         if (RainAmt > 0.2f) Wetness = MathF.Min(1, Wetness + dt * 0.004f * RainAmt * (float)clock.GameMinutesPerRealSecond);
         else Wetness = MathF.Max(0, Wetness - dt * 0.0012f * (0.3f + Daylight) * (float)clock.GameMinutesPerRealSecond);
         TerrainMat?.SetShaderParameter("wetness", Wetness);
+        foreach (var m in LordSurvival.World.Art.Weathered) m.SetShaderParameter("wetness", Wetness);
 
         // Sonne
         float elev = clock.SunElevation, az = clock.SunAzimuth;

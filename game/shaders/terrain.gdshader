@@ -61,11 +61,13 @@ void fragment() {
 
 	// Nässe: offene, flache Flächen; in Senken stärker
 	float wet = wetness * (1.0 - smoothstep(0.2, 0.5, slope)) * (1.0 - snow_m);
-	float puddle = wet * max(smoothstep(0.62, 0.72, n_lo) * (COLOR.g * 0.6 + dirt_m * 0.8), pothole * COLOR.g);
+	// Rauschtextur liegt bei 0,55–1,08: Pfützen nur in den obersten Werten (Senken), nicht flächig
+	float puddle = wet * max(smoothstep(1.0, 1.05, n_lo) * (COLOR.g * 0.6 + dirt_m * 0.5), pothole * COLOR.g);
 	ALBEDO = c * (1.0 - 0.38 * wet);
-	ROUGHNESS = mix(mix(0.93, 0.82 + 0.08 * wear, road_m), mix(0.42, 0.18, road_m), wet);
-	ROUGHNESS = mix(ROUGHNESS, 0.05, puddle);
-	SPECULAR = 0.35 + 0.25 * wet;
+	// nasses Gras bleibt matt (Halme streuen), nasser Asphalt glänzt
+	ROUGHNESS = mix(mix(0.93, 0.82 + 0.08 * wear, road_m), mix(0.78, 0.42, road_m), wet);
+	ROUGHNESS = mix(ROUGHNESS, 0.12, puddle);
+	SPECULAR = 0.35 + 0.15 * wet * (0.3 + 0.7 * max(road_m, puddle));
 	NORMAL_MAP = texture(detail_normal, wpos.xz * 0.35).rgb;
 	NORMAL_MAP_DEPTH = mix(0.9, 0.2, puddle) * (1.0 - snow_m * 0.6);
 }

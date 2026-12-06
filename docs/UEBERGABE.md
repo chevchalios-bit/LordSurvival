@@ -1,6 +1,6 @@
 # UEBERGABE
 
-**Datum:** 06.12.2026 · **Version:** M2-0.17.0 (Umfallen beim Tod, Mäntel und Arbeitsanzüge, eigenes Zombiemodell mit Gang im Shader, Schläfer im Obergeschoss, Wegweiser an Kreuzungen, Autobahn auf Brücken über die anderen Straßen, Obergeschosse mit Treppe, Straßenverschleiß, Straßenausstattung, Brücken über die Autobahn, Ortsaufbau mit Bezirken, Straßennetz mit Autobahn, Hauskeller, Bunkerstufen 4 und 5, Bunker, Zerstörung, Aufträge Stufe 1–6 in 8 Arten, Zombies in Häusern, Schläfer, Innenräume mit Zimmerarten und Möbeln; ohne Fenster getestet) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
+**Datum:** 06.12.2026 · **Version:** M2-0.18.0 (Gebäudematerialien mit Verwitterung und Nässe, Umfallen beim Tod, Mäntel und Arbeitsanzüge, eigenes Zombiemodell mit Gang im Shader, Schläfer im Obergeschoss, Wegweiser an Kreuzungen, Autobahn auf Brücken über die anderen Straßen, Obergeschosse mit Treppe, Straßenverschleiß, Straßenausstattung, Brücken über die Autobahn, Ortsaufbau mit Bezirken, Straßennetz mit Autobahn, Hauskeller, Bunkerstufen 4 und 5, Bunker, Zerstörung, Aufträge Stufe 1–6 in 8 Arten, Zombies in Häusern, Schläfer, Innenräume mit Zimmerarten und Möbeln; ohne Fenster getestet) · **Engine:** Godot 4.7.2 .NET, C# / .NET 8
 
 ## Stand
 
@@ -21,6 +21,7 @@
 - M2-0.8.0: Bunkerstufe 4 Forschungsanlage (2 je Welt, 2 Ebenen, Labore, Archive, Sperrlabor hinter Sicherheitstür) und Stufe 5 Tiefenkomplex (1 je Welt, Sektor A, Sektor B tiefer, Sektor A Tiefe; Geheimräume hinter frisch vermauerten Ziegeln mit Hinweis, einschlagbar; Einstieg oft über ein unscheinbares abgelegenes Haus). Ebenen über innere Leiterschächte mit Geländer. Neue Beute: Forschungsunterlagen, Laborbesteck. Aufträge an diesen Anlagen sind Stufe 6. Generator ls-gen-1.4 (alte Spielstände passen nicht mehr).
 - M2-0.8.1: Hauskeller unter vielen Wohn- und Bauernhäusern: Holzluke im Boden, Leiter, ein Raum 6–12 m, Regal und Kiste mit Vorräten, manchmal Zombies. Offen: Obergeschoss mit Treppe.
 - M2-0.9.0: Neues Straßennetz mit Rangordnung: Autobahn mit Anschlussstellen, Bundesstraßen, Umgehungsstraßen, Land- und Kreisstraßen, Feldwege, Pfade; geländeabhängige Wegsuche, Kreuzungen höhengleich, Steigungsgrenzen. Generator ls-gen-1.5. Qualitätsregel QS-01: Prüfung über 5 Seeds bei jeder Version. 
+- M2-0.18.0: Gebäude bekommen eigene Materialien: Ziegel, Bretter, Dachziegel mit Moos, Beton, Regenspuren, Algen, je Haus etwas andere Farbe; bei Regen werden Wände und Dächer dunkler und glänzen. Fehler behoben: bei Regen stand fast der ganze Boden unter Wasser. Bilder dorf/hauswand/dorf_regen/stadt.
 - M2-0.17.0: Getötete Zombies fallen um und bleiben 2,5 Minuten liegen. Neue Kleidung: Jacke, Mantel, Kittel, Arbeitsanzug. Bilder zombie_kleidung/zombie_gefallen.
 - M2-0.16.0: Zombies sind jetzt eigene Menschenfiguren statt Klötzen: Glieder, Gesicht, Kleidung in Varianten, Hinken, schlaffe Arme; Gehen, Jagen, Ausholen und Zusammensacken entstehen im Shader. Ferne Detailstufe ab 45 m. Bilder zombies/zombie_nah/zombie_seite (`-- --bilder --nur-zombies` nur diese). Am PC noch zu messen.
 - M2-0.15.1: Schläfer liegen auch im Obergeschoss.

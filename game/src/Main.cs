@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.17.0";
+    public const string Version = "M2-0.18.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -160,12 +160,17 @@ public partial class Main : Node3D
         string dir = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "bilder"));
         Directory.CreateDirectory(dir);
         float YawTo(Vector2 from, Vector2 to) { var d = (to - from).Normalized(); return MathF.Atan2(-d.X, -d.Y); }
+        async Task ShotWet(string name, Vector2 eye, float eyeH, Vector2 look, float pitch)
+        {
+            await Shot(name, eye, eyeH, look, pitch, true);
+        }
         Action pin = null;   // hält Figuren für ein Bild an Ort und Haltung fest
-        async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch)
+        async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false)
         {
             _clock.GameMinutes = 11.5 * 60; _clock.Paused = true;
-            _env.Weather = WeatherKind.Klar; _env.Target = WeatherKind.Klar; _env.Wetness = 0; _env.NextChangeHours = 1e9;
-            _env.RainAmt = 0; _env.Rain.Emitting = false;
+            var wx = wet ? WeatherKind.Regen : WeatherKind.Klar;
+            _env.Weather = wx; _env.Target = wx; _env.Wetness = wet ? 1f : 0f; _env.NextChangeHours = 1e9;
+            _env.RainAmt = wet ? 1f : 0f; _env.Rain.Emitting = wet;
             float gy = _w.Height(eye.X, eye.Y);
             await Teleport(new Vector3(eye.X, gy + 0.3f, eye.Y), YawTo(eye, look), pitch);
             for (int f = 0; f < 90; f++)
@@ -181,7 +186,7 @@ public partial class Main : Node3D
         }
         // 0) Zombiemodelle: Gruppe auf einer Landstraße, gehend, jagend, schlafend; dazu eine Nahansicht
         var zr = _w.Roads.Where(r => r.Class == RoadClass.Landstrasse && r.Spans.Count == 0 && r.Points.Count > 30).OrderByDescending(r => r.Points.Count).FirstOrDefault();
-        if (zr != null)
+        if (zr != null && !OS.GetCmdlineUserArgs().Contains("--nur-gebaeude"))
         {
             int mid = zr.Points.Count / 2;
             var zp = zr.Points[mid]; var zd = (zr.Points[mid + 2] - zr.Points[mid - 2]).Normalized(); var zs = new Vector2(-zd.Y, zd.X);
@@ -232,6 +237,40 @@ public partial class Main : Node3D
             _sim.Clear();
             if (OS.GetCmdlineUserArgs().Contains("--nur-zombies")) { GetTree().Quit(); return; }
         }
+        // Gebäude und Materialien (M6): Dorfstraße, Hauswand von nah, Stadtblöcke, dazu dieselbe Straße bei Regen
+        var vil = _w.Settlements.Where(x => x.Type == SettlementType.Village).OrderByDescending(x => x.Buildings.Count).FirstOrDefault();
+        if (vil != null)
+        {
+            var hb = vil.Buildings.Where(b => b.Kind is BuildingKind.House or BuildingKind.Farmhouse && !b.Ruined).OrderBy(b => b.Center.DistanceTo(vil.Pos)).FirstOrDefault();
+            if (hb != null)
+            {
+                var doorDir = hb.DoorSide switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
+                var front = hb.Center + doorDir * (hb.Size.Dot(new Vector2(MathF.Abs(doorDir.X), MathF.Abs(doorDir.Y))) / 2);
+                var side = new Vector2(-doorDir.Y, doorDir.X);
+                await Shot("dorf", front + doorDir * 16f + side * 7f, 1.7f, hb.Center, 0.05f);
+                await Shot("hauswand", front + doorDir * 3.2f + side * 1.5f, 1.6f, front + side * 0.5f + Vector2.Zero, 0.1f);
+                _env.Weather = WeatherKind.Regen;
+                await ShotWet("dorf_regen", front + doorDir * 16f + side * 7f, 1.7f, hb.Center, 0.05f);
+            }
+        }
+        var cityS = _w.Settlements.FirstOrDefault(x => x.Type == SettlementType.City);
+        if (cityS != null)
+        {
+            var blk = cityS.Buildings.Where(b => b.Kind == BuildingKind.CityBlock).OrderBy(b => b.Center.DistanceTo(cityS.Pos + new Vector2(60, 60))).FirstOrDefault();
+            if (blk != null)
+            {
+                // freien Standpunkt auf der Straße vor dem Block suchen
+                Vector2? eyeC = null;
+                foreach (var sdir in new[] { new Vector2(1, 0), new Vector2(-1, 0), new Vector2(0, 1), new Vector2(0, -1) })
+                    foreach (float off in new[] { 6f, 9f, 12f })
+                    {
+                        var e = blk.Center + sdir * (MathF.Abs(sdir.X) * blk.Size.X / 2 + MathF.Abs(sdir.Y) * blk.Size.Y / 2 + off) + new Vector2(sdir.Y, -sdir.X) * (blk.Size.Length() * 0.45f);
+                        if (eyeC == null && _w.Obstacles.Find(e.X, e.Y, 2.5f) < 0) eyeC = e;
+                    }
+                if (eyeC != null) await Shot("stadt", eyeC.Value, 1.7f, blk.Center, 0.3f);
+            }
+        }
+        if (OS.GetCmdlineUserArgs().Contains("--nur-gebaeude")) { GetTree().Quit(); return; }
         // 1) Autobahnbrücke von der unterquerenden Straße aus, dazu von der Seite
         if (_w.Bridges.Count > 0)
         {
