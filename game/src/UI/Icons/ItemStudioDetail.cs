@@ -230,13 +230,14 @@ public partial class ItemStudio
         ["vorschlaghammer"] = s =>
         {
             var g = s.Tool();
+            g.RotationDegrees = new Vector3(0, 40, -45);   // leicht gedreht, damit Tiefe und Schlagfläche sichtbar sind (QS 6.12.)
             s.Handle(0.018f, 0.78f, new Vector3(0, -0.04f, 0), g, 0.021f);
             // ein Block, Kanten leicht gefast (Achteck), Schlagflächen etwas kleiner (QS 6.12.: keine versetzten Kästen)
             var kopf = new Node3D { Position = new Vector3(0, 0.37f, 0), RotationDegrees = new Vector3(0, 0, 90) };
             g.AddChild(kopf);
-            float r = 0.04f / Mathf.Cos(Mathf.Pi / 8);
-            s.Tube(r, 0.22f, s.Blade, Vector3.Zero, new Vector3(0, 22.5f, 0), 8, 1, 1, false, -1, kopf);
-            foreach (var y in new[] { -0.11f, 0.11f })
+            float r = 0.04f / Mathf.Cos(Mathf.Pi / 8);   // 8 × 8 × 20 cm im Bildmaßstab (echt etwa 6 × 6 × 17)
+            s.Tube(r, 0.2f, s.Blade, Vector3.Zero, new Vector3(0, 22.5f, 0), 8, 1, 1, false, -1, kopf);
+            foreach (var y in new[] { -0.1f, 0.1f })
                 s.Disc(r, s.Blade, new Vector3(0, y, 0), new Vector3(y > 0 ? 0 : 180, 22.5f, 0), 8, kopf);
             s.Tube(0.022f, 0.06f, Paint("1d1d1d", 0.6f), new Vector3(0, 0.31f, 0), default, 16, 1, 1, false, -1, g);
             s.Tube(0.021f, 0.18f, s.Rubber, new Vector3(0, -0.36f, 0), default, 20, 1, 3, false, -1, g);
