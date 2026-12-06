@@ -111,7 +111,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 
 | Maß | Soll | Ist | Urteil |
 |---|---|---|---|
-| Waffen-Grundmodell | 1 : 1 zur echten Waffe, ±5 % | 30 Waffen gemessen (Branch 9bleiu, ohne Anbauteile): Glock 21 0,21, Glock 17 0,20, M1911 0,22, MP9 0,40, MP5 0,62, P90 0,50, MG42 1,22, SVD 1,23, Kar98k 1,11, Mosin 1,31 m | ok |
+| Waffen-Grundmodell | 1 : 1 zur echten Waffe, ±5 % (außerhalb P1); Echtmaß-Faktor aus mindestens drei Maßen (Gesamtlänge, Gehäusehöhe mit Magazin, Lauf), Variante benennen | 30 Waffen gemessen (Branch 9bleiu, ohne Anbauteile): Glock 21 0,21, Glock 17 0,20, M1911 0,22, MP9 0,40, MP5 0,62, P90 0,50, MG42 1,22, SVD 1,23, Kar98k 1,11, Mosin 1,31 m | ok |
 | Anbauteile | 1 : 1, sitzen am Waffenpunkt | nur einzeln prüfbar | Bild je Teil (Bild-QS) |
 | Arme Spielerfigur (Ich- und Außenansicht gleich) | Gelenkmitte Schulter–Handgelenk 0,54 bis 0,60 m (Oberarm 0,29 bis 0,33, Unterarm 0,24 bis 0,27), Hand 0,18 bis 0,20 m; Ego-Arme nie allein strecken | Oberarm **0,252**, Unterarm 0,262, gesamt 0,514 (spieler.glb, Knochen upperarm–lowerarm–hand) | **P1 M-13** |
 | Abstand Auge–Griff | Pistole 0,40 bis 0,55 m, Gewehr im Anschlag 0,25 bis 0,35 m bis Wange | – | bei Abgabe messen |
@@ -142,6 +142,9 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-12 | P2 | Zombies TF7, TF8, TF10: Hüllquader im GLB nicht messbar (Skin). Größe im Spiel nachweisen. | Asset-Verteiler |
 | M-13 | P1 | Spielerfigur: Oberarm 0,252 m statt 0,29 bis 0,33 (Gelenkmitten), Arm gesamt 0,514 statt ≥ 0,54. Korrektur am Skelett der Spielerfigur für Ich- und Außenansicht gleich (Entscheidung Ober-QS 6.12.), nicht nur Ego-Arme strecken. | Animations-Regie, Asset |
 | M-14 | P1 | Spielerfigur 1,765 m statt 1,80 ±0,01 (Master 04f). | Animations-Regie |
+| M-15 | P2 | Händler v3: Oberarm 0,272 m, Soll bei 1,76 m etwa 0,28 bis 0,32. | Animations-Regie, Asset |
+| M-16 | P2 | Fab-Kiste geschlossen 1,12 × 0,74 × 0,76 passt nicht in 1 Feld: ×0,80 oder als 2×1-Behälter führen. | Asset-Verteiler |
+| M-17 | P1 | SCAR 0,764 m mit eingeschobenem Schaft bei 16-Zoll-Lauf, echt etwa 0,89 (Mk17) bzw. 0,79 bis 0,84 (Mk16). Faktor nur am Lauf bestimmt. | Waffen-Umwandlung |
 
 ## 6. Werkzeug
 
