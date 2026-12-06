@@ -162,10 +162,10 @@ public sealed class Containers
 
     /// <summary>
     /// Holz und Eisen der Lagerkiste aus Megascans-Fotoscans (assets/materials/kiste/holz = Wooden Planks tiynbcjbw,
-    /// eisen = Rusty Metal Sheet tj4neinbw, je 1K, LIZENZEN.md): echte Brettmaserung, Rost und Abrieb an den Beschlägen. Dreiplanar im Objektraum, damit Bretter über alle Seiten laufen.
+    /// eisen = Rusty Metal Sheet tkdicbgew, je 1K, LIZENZEN.md): echte Brettmaserung, Rost und Abrieb an den Beschlägen. Dreiplanar im Objektraum, damit Bretter über alle Seiten laufen.
     /// Fehlt ein Scan, gilt ein schlichtes Ersatzmaterial.
     /// </summary>
-    private static BaseMaterial3D ScanMat(string name, Color fallback, float scale, Color tint)
+    private static BaseMaterial3D ScanMat(string name, Color fallback, float scale, Color tint, float metallic = 0f)
     {
         string dir = $"res://assets/materials/kiste/{name}/";
         if (!ResourceLoader.Exists(dir + "albedo.jpg")) return new StandardMaterial3D { AlbedoColor = fallback, Roughness = 0.85f };
@@ -173,14 +173,14 @@ public sealed class Containers
         {
             AlbedoTexture = GD.Load<Texture2D>(dir + "albedo.jpg"), AlbedoColor = tint,
             NormalEnabled = true, NormalTexture = GD.Load<Texture2D>(dir + "normal_gl.jpg"), NormalScale = 1f,
-            OrmTexture = GD.Load<Texture2D>(dir + "orm.jpg"), AOLightAffect = 0.0f,
+            OrmTexture = GD.Load<Texture2D>(dir + "orm.jpg"), AOLightAffect = 0.0f, Metallic = metallic, Roughness = 1f,
             Uv1Triplanar = true, Uv1WorldTriplanar = false, Uv1TriplanarSharpness = 40f, Uv1Scale = new Vector3(scale, scale, scale),
             TextureFilter = BaseMaterial3D.TextureFilterEnum.LinearWithMipmapsAnisotropic,
         };
     }
 
     private static BaseMaterial3D WoodMat() => _wood ??= ScanMat("holz", new Color(0.45f, 0.32f, 0.2f), 1f, Colors.White);
-    private static BaseMaterial3D IronMat() => _band ??= ScanMat("eisen", new Color(0.3f, 0.27f, 0.24f), 2f, new Color(0.34f, 0.32f, 0.31f));
+    private static BaseMaterial3D IronMat() => _band ??= ScanMat("eisen", new Color(0.3f, 0.2f, 0.14f), 6f, new Color(0.62f, 0.56f, 0.53f), 1f);   // Rost 3–10 mm, Metallglanz aus der ORM-Karte
 
     /// <summary>
     /// Holztruhe mit Eisenbeschlag (Bild-QS 17:51): Kasten und abgesetzter Deckel mit dunkler Fuge, zwei Bänder über Kasten
@@ -223,7 +223,7 @@ public sealed class Containers
                     Box(m, new Vector3(t, h, 0.11f), new Vector3(sx * (w / 2 + t / 2), y, sz * (d / 2 - 0.055f + t)));
                 }
         // Nietköpfe: je Band vorne und hinten oben/unten, je Eckwinkelblech einer
-        var rivet = new Vector3(0.018f, 0.018f, 0.018f);
+        var rivet = new Vector3(0.024f, 0.024f, 0.024f);
         foreach (float x in new[] { -0.32f, 0.32f })
             foreach (float sz in new[] { -1f, 1f })
                 foreach (float y in new[] { 0.05f, BodyH - 0.06f, lidY })

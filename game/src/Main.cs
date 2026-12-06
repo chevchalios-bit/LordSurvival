@@ -690,6 +690,11 @@ public partial class Main : Node3D
         _player.Inv.Add("lagerkiste", 1);
         PlaceStation("lagerkiste");
         int si = _stations.Count - 1;
+        // Messlauf der Stresswelt und Aufstell-Meldung ablaufen lassen (Bild-QS P2: kein Balken über der Kiste)
+        double wEnd = _now + 15;
+        while (!_measuring && _now < wEnd) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        wEnd = _now + 6;
+        while (_now < wEnd) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         var box = _boxes.Storage(si);
         foreach (var (id, n) in new (string, int)[] { ("holz", 40), ("brett", 24), ("naegel", 150), ("schrott", 18), ("konserve", 6), ("stein", 30), ("lehm", 12) }) box.Add(id, n);
         box.Add("spitzhacke", 1, 4);
