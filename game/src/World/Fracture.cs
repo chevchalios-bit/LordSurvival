@@ -341,6 +341,35 @@ public static class Fracture
                 }
             }
         }
+        // Halt von unten (TA/Bau-QS 0.41: keine auskragenden oder schräg in die Luft ragenden Brocken bei Stufe 4):
+        // von unten nach oben bleibt ein Punkt nur, wenn unter ihm Material ist oder ein Nachbar auf gleicher Höhe getragen wird
+        // (höchstens 2 Zellen Auskragung). Punkte, die in der heilen Form ganz außen liegen, tragen die Nachbarblöcke mit.
+        if (f.Craters.Count > 0)
+        {
+            var sup = new byte[s.Length];   // 0 = nicht getragen, 1..3 = Abstand zur Stütze + 1
+            int fy = -1;
+            for (int y = 0; y < ny && fy < 0; y++) for (int z = 0; z < nz && fy < 0; z++) for (int x = 0; x < nx; x++) if (f.ShapeSdf(P(x, y, z)) < 0) { fy = y; break; }
+            for (int y = 1; y < ny - 1; y++)
+            {
+                for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++)
+                {
+                    int i = I(x, y, z);
+                    if (s[i] >= 0) continue;
+                    bool wall = f.ShapeSdf(P(x, y, z)) > -h * 1.2f && (f.ShapeSdf(P(x - 1, y, z)) >= 0 || f.ShapeSdf(P(x + 1, y, z)) >= 0 || f.ShapeSdf(P(x, y, z - 1)) >= 0 || f.ShapeSdf(P(x, y, z + 1)) >= 0);
+                    if (y <= fy + 1 || sup[i - nx] > 0 || wall) sup[i] = 1;
+                }
+                for (int pass = 0; pass < 2; pass++)
+                    for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++)
+                    {
+                        int i = I(x, y, z);
+                        if (s[i] >= 0 || sup[i] > 0) continue;
+                        int best = 9;
+                        foreach (int j in new[] { i - 1, i + 1, i - nx * ny, i + nx * ny }) if (sup[j] > 0) best = Math.Min(best, sup[j]);
+                        if (best < 3) sup[i] = (byte)(best + 1);
+                    }
+                for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++) { int i = I(x, y, z); if (s[i] < 0 && sup[i] == 0) s[i] = h * 0.5f; }
+            }
+        }
         // Werte sehr nahe 0 (Gitterpunkt liegt fast auf einer Formfläche) nach außen schieben: sonst entstehen entartete, umgeklappte Splitterdreiecke
         for (int k = 0; k < s.Length; k++) if (MathF.Abs(s[k]) < 1e-5f) s[k] = 1e-5f;
         // Marching Tetrahedra (Kuhn-Zerlegung, an Nachbarwürfeln deckungsgleich): eindeutig, daher immer geschlossen und mannigfaltig.
