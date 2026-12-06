@@ -72,7 +72,7 @@ Alles liegt roh unter `I:\LordSurvival\_quellen\texturen\fab_gratis\<Ordner>\` (
 |---|---|---|---|
 | Animation | `MCO_Mocap_Basics` | UE4-Mannequin + 39 Clips: Gehen (Power, Cheerful, Look Around, Scared), MOB1 Gehen/Joggen/Rennen/Ducken/Idle, **Kampfhaltung `MOB1_Stand_Relaxed_Fgt_v1/v4`**, Tod, Gespräch; je mit/ohne Wurzelbewegung (`_IP`/`_IPC`) | AR (Retarget LS-Mensch), WD (Kampfhaltung für Faust/Messer), SPIEL |
 | Animation | `MC_Sample` | MCUE5v2 (eigenes UE5-Skelett) m/w, 127 Clips: **`UndeadFours` (Zombie auf allen vieren)**, `ProneCrawl` (Kriechen), `InjuredBelly` (verletzt gehen, zu Boden), `Drunk_Loco_Walk` (taumeln), `Ready_Fight_…_Knockdown`, `StandDrillLow`; dazu Verkaufsautomat (8 Static Meshes), Buch | AR (Zombie- und Verletzt-Clips), SPIEL, VFX (Knockdown/Ragdoll-Übergang) |
-| Zombies | `Zombie_Number_7_Animated`, `_8_`, `_10_` | Tony Flanagan, je `source/zom_*.glb` mit Animationen + 2K-Texturen (Körper, Hose) | AS (glb + VAT nach LS-Mensch), AR (Abnahme), SPIEL, VFX |
+| Zombies | `Zombie_Number_7_Animated`, `_8_`, `_10_` | Tony Flanagan, je `source/zom_*.glb` mit Animationen + 2K-Texturen (Körper, Hose) | **in Umwandlung** (AS, seit 17:34) → `assets/zombies_tf/` (glb + VAT); AR (Abnahme), SPIEL, VFX |
 | Stationen | `Blacksmith_Anvil` (×4), `Blacksmith_s_Forge`, `Worn_Metal_Workbench`, `Rusty_Metal_Workbench`, `Electric_Generator`, `Old_diesel_generator` | Amboss, Schmiede, Werkbänke, 2 Generatoren | SPIEL (Stationen, Strom) |
 | Küche | `Old_Stove`, `Old_Gas_Stove_and_Oven`, `Big_Old_Rusted_Oven`, `Retro_Kitchen_Appliance_Pack`, `Free_Restaurant_Kitchen_Sample`, `Vending_Fridge_Pack_LOWPOLY`, `InfinityAssets` (Kühlschränke) | Öfen, Retro-Küche, Restaurantküche, Kühlschränke | SPIEL (Küche, Behälter) |
 | Möbel | 20× `Residential_European_Rural_Furniture_*` (Bett, Bank, Stühle, Kommoden, Nachttisch, Tellerregal, Regale, Sofa, Hocker, Tische, Waschtisch), 7× `Historic_Mansion_Furniture_*` (Stühle, 2 Schreibtische, Kommode, Sofa, Schrank) | Megascans | SPIEL (Deko frei setzbar, Kollision nach Form), TA |
@@ -112,3 +112,4 @@ Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemb
 | 6.12. 16:53 | QS: Lizenzen der vier Waffen ok, „QS ok“ gesperrt bis Budget (TA), Nahaufnahmen MP9, Nennung Makarov | TA, SPIEL |
 | 6.12. 16:55 | TA: Waffenbudget LOD0 bis 60k, Welt-LODs Pflicht; MP9/Malorian/Rainier frei | QS, WZ, WD |
 | 6.12. 17:33 | UE: Fab-Gratislieferung (rund 90 Ordner, 7,2 GB) in `_quellen\texturen\fab_gratis\` | AS, AR, WD, SPIEL, WELT, TA, VFX, UI, QS |
+| 6.12. 17:34 | AS beginnt Zombies 7/8/10 → `assets/zombies_tf/`; danach Stationen/Küche, Möbel/Lampen/Pflanzen, Klänge | – |
