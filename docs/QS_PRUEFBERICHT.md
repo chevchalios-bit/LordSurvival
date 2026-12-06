@@ -470,3 +470,9 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 ### 21:10 Ober-QS
 - Prüfliste M Maßstab neu (Maßstab-Wächter, Lord 20:56), Rolle in Abschnitt 0.
 - PR #19 428a801 (MASSSTAB.md, Master v18 Nachtrag 04c/04d/04f/06/12/13c–e): ENDFREIGABE Ober-QS. Inhalt deckt Lords Vorgaben des Tages, nichts gegen v18. P2: „Ziel über 2.400 Formen“ ist eine Zahl ohne Lord-Entscheidung (Lord: mindestens Vorbild 2.247, lieber mehr) → als Richtwert kennzeichnen.
+
+### 21:27 Ober-QS
+- main unverändert b8d8b73. 0.41 5f5f263 (Ducken 0,95 m, Überwinden, Merge PR #19) → Code-QS + Maßstab. PR #15 9ca0e69/0396203 (Tür ohne Sturz, Maßstabsfigur) → Maßstab; Bild-QS be86d27 GESPERRT (Ziegelschaden Farbflecken, Krater Wachs).
+- [H Audio] Horror-Atmo v2: Technik frei, P2 Naht corridor/hum, LIZENZ gesperrt (Verkäufer/Link fehlt). atmo/ Altbestand frei.
+- Kaminfeuer VFX R2 ee3fad9 Bild frei, Kamin PR #12 gesperrt → keine Endfreigabe.
+- PR #3 605e45f (UI-Klänge eingebaut) → Code-QS.
