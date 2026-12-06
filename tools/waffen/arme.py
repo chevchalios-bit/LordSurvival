@@ -39,8 +39,31 @@ if img is not None:
         u = sum(l[uvl].uv.x for l in f.loops) / len(f.loops); v = sum(l[uvl].uv.y for l in f.loops) / len(f.loops)
         r, g, b = col(u, v)
         return b > r * 0.95 or (r < 0.25 and g < 0.25)
-    kill2 = [f for f in bm.faces if stoff(f)]
-    print('AERMEL_FLAECHEN', len(kill2))
+    low_g = {g.index for g in body.vertex_groups if g.name.startswith(('lowerarm', 'hand', 'index', 'middle', 'ring', 'pinky', 'thumb'))}
+    def loww(v):
+        d = v[dl]; tot = sum(d.values()) or 1.0
+        return sum(w for k, w in d.items() if k in low_g) / tot
+    st = [f for f in bm.faces if stoff(f)]
+    # am Unterarm/Handgelenk (Bänder, Uhr): Fläche behalten, nur mit Haut-UV der Nachbarn belegen, damit keine flache Kappe entsteht
+    keep2 = {f for f in st if sum(loww(v) for v in f.verts) / len(f.verts) > 0.5}
+    kill2 = [f for f in st if f not in keep2]
+    todo = set(keep2)
+    for _ in range(40):
+        if not todo: break
+        done = set()
+        for f in todo:
+            src = None
+            for l in f.loops:
+                for ol in l.vert.link_loops:
+                    if ol.face not in todo and ol.face not in kill2: src = ol[uvl].uv.copy(); break
+                if src is not None: break
+            if src is None: continue
+            for l in f.loops:
+                o = [ol for ol in l.vert.link_loops if ol.face not in todo and ol.face not in kill2]
+                l[uvl].uv = o[0][uvl].uv if o else src
+            done.add(f)
+        todo -= done
+    print('AERMEL_FLAECHEN', len(kill2), 'UMGEFAERBT', len(keep2))
     bmesh.ops.delete(bm, geom=kill2, context='FACES')
 # lose Splitter entfernen und offene Schnittkanten schließen
 bm.verts.ensure_lookup_table()
@@ -51,6 +74,41 @@ for f in res['faces']:
         other = [ol for ol in l.vert.link_loops if ol.face is not f]
         if other: l[uvl].uv = other[0][uvl].uv
 print('KAPPEN', len(res['faces']))
+# Hautton angleichen: Unterarm-Inseln im Albedo auf Farbe/Kontrast der Handinseln ziehen (sonst Farbsprung am Handgelenk)
+if img is not None:
+    import numpy as np
+    W, H = img.size
+    a = np.empty(W * H * 4, dtype=np.float32); img.pixels.foreach_get(a); a = a.reshape(H, W, 4)
+    hand_g = {g.index for g in body.vertex_groups if g.name.startswith(('hand', 'index', 'middle', 'ring', 'pinky', 'thumb'))}
+    def handw(v):
+        d = v[dl]; tot = sum(d.values()) or 1.0
+        return sum(w for k, w in d.items() if k in hand_g) / tot
+    mask_h = np.zeros((H, W), bool); mask_a = np.zeros((H, W), bool)
+    def fill(mask, uvs):
+        p = np.array([(u * W, v * H) for u, v in uvs])
+        x0, y0 = np.floor(p.min(0)).astype(int); x1, y1 = np.ceil(p.max(0)).astype(int)
+        x0, y0 = max(x0, 0), max(y0, 0); x1, y1 = min(x1, W - 1), min(y1, H - 1)
+        if x1 < x0 or y1 < y0: return
+        ys, xs = np.mgrid[y0:y1 + 1, x0:x1 + 1]; q = np.stack([xs + 0.5, ys + 0.5], -1)
+        for i in range(1, len(p) - 1):
+            A, B, C = p[0], p[i], p[i + 1]
+            def side(P, Q): return (Q[0] - P[0]) * (q[..., 1] - P[1]) - (Q[1] - P[1]) * (q[..., 0] - P[0])
+            s1, s2, s3 = side(A, B), side(B, C), side(C, A)
+            ins = ((s1 >= 0) & (s2 >= 0) & (s3 >= 0)) | ((s1 <= 0) & (s2 <= 0) & (s3 <= 0))
+            mask[y0:y1 + 1, x0:x1 + 1] |= ins
+    for f in bm.faces:
+        if f in res['faces']: continue
+        hw = sum(handw(v) for v in f.verts) / len(f.verts)
+        fill(mask_h if hw > 0.7 else mask_a, [tuple(l[uvl].uv) for l in f.loops])
+    rgb = a[..., :3]
+    skin = (rgb[..., 0] > rgb[..., 2] * 1.05) & (rgb[..., 0] > 0.25)
+    mh, sh = rgb[mask_h & skin].mean(0), rgb[mask_h & skin].std(0)
+    ma, sa = rgb[mask_a & skin].mean(0), rgb[mask_a & skin].std(0)
+    k = np.clip(sh / np.maximum(sa, 1e-3), 1.0, 1.15)
+    m = mask_a & ~mask_h
+    rgb[m] = np.clip((rgb[m] - ma) * k + mh, 0, 1)
+    a[..., :3] = rgb; img.pixels.foreach_set(a.ravel()); img.update()
+    print('HAUTTON hand', mh.round(3), 'arm vorher', ma.round(3), 'kontrast', k.round(2), 'pixel', int(m.sum()))
 bmesh.update_edit_mesh(body.data); bpy.ops.object.mode_set(mode='OBJECT')
 body.name = 'arme'
 print('ARME_TRIS', sum(len(p.vertices) - 2 for p in body.data.polygons))

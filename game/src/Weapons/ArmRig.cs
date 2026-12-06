@@ -361,6 +361,7 @@ public sealed class ArmRig
 
     /// <summary>Legt eine Hand auf den Griff (Skelettraum). curl in Grad je Fingerglied.</summary>
     /// <summary>Größte Abwinkelung des Handgelenks (Beugen/Seitneigen) in Grad; Rest übernimmt die Waffe.</summary>
+    public float PoleFollow = 0.85f;   // 0 = feste Ellenbogenrichtung, 1 = ganz nach Handlage
     public float WristLimitDeg = 25f;
     /// <summary>Größte Unterarmdrehung (Pronation/Supination) gegenüber der Ruhelage in Grad.</summary>
     public float TwistLimitDeg = 95f;
@@ -386,7 +387,14 @@ public sealed class ArmRig
         dist = Math.Clamp(dist, MathF.Abs(d.A - d.B) + 1e-3f, d.A + d.B - 1e-4f);
         var dir = toT.Normalized();
         float cosA = Math.Clamp((d.A * d.A + dist * dist - d.B * d.B) / (2 * d.A * dist), -1f, 1f);
-        var pole = d.PoleDir - dir * d.PoleDir.Dot(dir);
+        // Ellenbogen dorthin, wo der Unterarm zur gewünschten Handlage passt (Schwung dreht über den Arm, nicht übers Handgelenk)
+        var fRest = (d.GHand.Basis.Orthonormalized().Inverse() * (d.GHand.Origin - d.GLow.Origin)).Normalized();
+        var fDes = (handB.Orthonormalized() * fRest).Normalized();
+        var eIdeal = (wrist - fDes * d.B - S).Normalized();
+        var pDes = eIdeal - dir * eIdeal.Dot(dir);
+        var pDef = d.PoleDir - dir * d.PoleDir.Dot(dir);
+        var pole = pDes.LengthSquared() > 1e-4f && PoleFollow > 0f
+            ? pDef.Normalized() * (1f - PoleFollow) + pDes.Normalized() * PoleFollow : pDef;
         if (pole.LengthSquared() < 1e-6f) pole = Vector3.Down - dir * Vector3.Down.Dot(dir);
         pole = pole.Normalized();
         var E = S + dir * d.A * cosA + pole * d.A * MathF.Sqrt(1 - cosA * cosA);

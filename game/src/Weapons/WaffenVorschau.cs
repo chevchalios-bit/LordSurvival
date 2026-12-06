@@ -46,7 +46,7 @@ public partial class WaffenVorschau : Node3D
             BackgroundMode = Godot.Environment.BGMode.Sky, Sky = sky, AmbientLightSource = Godot.Environment.AmbientSource.Sky,
             ReflectedLightSource = Godot.Environment.ReflectionSource.Sky, TonemapMode = Godot.Environment.ToneMapper.Agx, SsaoEnabled = true,
         } });
-        var sun = new DirectionalLight3D { ShadowEnabled = true, LightEnergy = 1.5f, LightColor = new Color(1f, 0.95f, 0.88f) };
+        var sun = _sun = new DirectionalLight3D { ShadowEnabled = true, LightEnergy = 1.5f, LightColor = new Color(1f, 0.95f, 0.88f) };
         sun.RotationDegrees = new Vector3(-40f, 140f, 0f); AddChild(sun);
         var ground = new MeshInstance3D { Mesh = new PlaneMesh { Size = new Vector2(80, 80) }, MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.34f, 0.36f, 0.26f), Roughness = 0.95f } };
         AddChild(ground);
@@ -61,6 +61,7 @@ public partial class WaffenVorschau : Node3D
         Plan();
     }
 
+    private DirectionalLight3D _sun;
     private int T(float s) => (int)MathF.Round(s * 30f);
     private void At(float s, Action a) => _steps.Add((T(s), a));
     private void Shot(string name) => GetViewport().GetTexture().GetImage().SavePng(Path.Combine(_out, name + ".png"));
@@ -138,15 +139,17 @@ public partial class WaffenVorschau : Node3D
                 var w = id;
                 At(n, () => { _item = w; _rig.DebugHalt = null; _rig.DebugRot = null; _cam.Current = true; });
                 At(n + 1.0f, () => ArmRig.DebugOut = true); At(n + 1.04f, () => ArmRig.DebugOut = false);
-                At(n + 1.1f, () => { GD.Print($"HANDGELENK {w} R {_rig.WristR:0} L {_rig.WristL:0}"); Shot($"nah_{w}_ego"); });
+                At(n + 1.1f, () => { GD.Print($"HANDGELENK {w} ruhe R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"nah_{w}_ego"); });
                 At(n + 1.2f, () => View(w, "seite", new Vector3(1f, 0.2f, -0.9f), Vector3.Up));
                 At(n + 1.3f, () => Shot($"nah_{w}_seite"));
                 At(n + 1.4f, () => View(w, "innen", new Vector3(-1f, 0.25f, -0.2f), Vector3.Up));
                 At(n + 1.5f, () => Shot($"nah_{w}_innen"));
                 At(n + 1.6f, () => View(w, "unten", new Vector3(0.1f, -1f, -0.15f), Vector3.Forward));
                 At(n + 1.7f, () => Shot($"nah_{w}_unten"));
-                At(n + 1.8f, () => _cam.Current = true);
-                n += 2.0f;
+                At(n + 1.8f, () => { _cam.Current = true; _sun.RotationDegrees = new Vector3(-20f, 180f, 0f); });   // Gegenlicht: Sonne von vorn
+                At(n + 1.9f, () => Shot($"nah_{w}_gegenlicht"));
+                At(n + 1.95f, () => _sun.RotationDegrees = new Vector3(-40f, 140f, 0f));
+                n += 2.1f;
             }
             At(n, () => GetTree().Quit());
             return;
@@ -160,9 +163,10 @@ public partial class WaffenVorschau : Node3D
             At(t + 1.0f, () => Shot($"halt_{w}"));
             At(t + 1.05f, () => _rig.Swing());
             float d = def.Dauer;
-            At(t + 1.05f + d * 0.30f, () => Shot($"schwung_{w}_1_ausholen"));
-            At(t + 1.05f + d * 0.46f, () => Shot($"schwung_{w}_2_treffen"));
-            At(t + 1.05f + d * 0.62f, () => Shot($"schwung_{w}_3_durchziehen"));
+            var keys = WeaponRig.Swings[def.Schwung];
+            At(t + 1.05f + d * keys[1].t, () => { GD.Print($"HANDGELENK {w} ausholen R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"schwung_{w}_1_ausholen"); });
+            At(t + 1.05f + d * keys[2].t, () => { GD.Print($"HANDGELENK {w} treffen R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"schwung_{w}_2_treffen"); });
+            At(t + 1.05f + d * keys[3].t, () => Shot($"schwung_{w}_3_durchziehen"));
             t += 2.0f + d;
         }
         if (_nurBilder) { At(t, () => GetTree().Quit()); return; }
