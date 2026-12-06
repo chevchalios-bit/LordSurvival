@@ -109,6 +109,8 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Luftbild mit voller Sichtweite: nichts steht auf grauem Nichts.
 - [ ] Gras und Pflanzen ohne sichtbares Raster.
 
+- [ ] (Bau/Welt, 19:55) Gipfel nicht als glatte Kuppe: Ringstreuung der Höhe um den Gipfel ≥ 30 m (P2-Richtwert). Keine senkrechten Messerwände und keine Sägezahnstufen in Tälern. Rasterrinnen höchstens 2 %.
+
 ## F. VFX, Blut und Gore
 
 - [ ] Blut sitzt örtlich, läuft nach unten, trocknet an (dunkler, matt), ist nicht rosa und nicht lackartig.
