@@ -77,3 +77,11 @@ Im Code bestätigt: **A12** (Rucksack speichert Einzelstücke), **Blutmond** nac
 | QS-B7 | P1 | Priorität, Z. 51; 13f, Z. 1111 und 1115 | Als Nächstes sind Fahrzeuge (M3) geplant. Laut v17 beginnt M3 erst, wenn Welt, Gebäude und Zombies **spielbar abgenommen** sind, also am Referenz-PC gespielt und nach 10d gemessen. Seit M2-0.3.0 ist kein Stand auf dem PC gespielt oder gemessen worden | Entscheidung des Auftraggebers: erst Begehung/Messung am PC oder Fahrzeuge jetzt; im zweiten Fall Abweichung in der nächsten Fassung des Masterdokuments festhalten |
 | QS-C1 | P2 | 10c Einstellungen, Z. 541 | Blutmond-Intervall, Fenster, Budget und Höchstzahl sind feste Konstanten | in Welteinstellungen einstellbar machen |
 | QS-C2 | P2 | 10 Blutmond, Z. 471 | Blutmondgegner folgen nicht in Bunker (vom Bau-Thread selbst gemeldet); Koop-Gruppenstufe erst mit M7 | auf dem Board führen |
+
+## Nachprüfung M2-0.29.1-cp (`22537f3`, 06.12.2026)
+
+Bestätigt: **B7** umgesetzt (Lord 06.12.: erst am PC spielen und messen, M3 geparkt auf `wip-fahrzeuge`), **C1** (Blutmondwerte einstellbar). `MESSANLEITUNG.md` deckt die Teststrecke nach 10d ab (Szenen, 3 × 10 min, Kaltstart getrennt, Fahrt als ungetestet).
+
+| Nr | Prio | Zeile | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-B8 | P2 | 10d Freigabe, Z. 571 | Anleitung wertet eine Szene nur als „erreicht“, wenn auch das längste Einzelbild ≤ 8,33 ms ist. v17 trennt: „erreicht“ nach Ziel p99 ≤ 8,33 ms; das längste Bild entscheidet nur, ob ein **echtes Minimum** bestätigt wird | Beide Angaben getrennt ausweisen: erreicht/unterschritten (p99) und echtes Minimum ja/nein (Max) |
