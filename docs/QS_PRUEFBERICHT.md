@@ -531,3 +531,8 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - VFX-Kappen R7 gesperrt; QS_CHECK-Häkchen widerlegt → nächste Abgabe nur mit belegten Häkchen.
 - Schaubild Haus F2 gesperrt (Ortgang-Treppe, Giebelfuge, Sockelecke, Tür schwarz). Überstand 0,5 m entschieden.
 - Waffen: SCAR-H Bilder Endfreigabe; M4 Kornstift selbst (a911bee); AR181 neu → Bild/Maßstab.
+
+## 6.12. 23:25 – Endfreigabe Fab-Gruppe 3a, Traufe
+- ENDFREIGABE Ober-QS fab_moebel (Fab-Standardlizenz, Megascans): sofa_holz (als Truhenbank/Kanapee), stuhl_holz_alt, stuhl_holz_weiss, bank_holz (Wandbank, nur Deko), kamin_1, kamin_2 (nur Deko im Freien/in Hallen, 3,86 m). Bild-QS 22:15/22:19 frei, Maßstab frei. P2: kamin_1 Sägezahn-Kerben Rückwandkante, kamin_2 Feuerraum. sofa_polster bleibt zurückgestellt.
+- Schaubild Haus F2 (662111d): Maßstab frei, Bild weiter gesperrt (F3 abwarten). P2 M-20 angenommen: Traufkante über Wegen und Türen ≥2,2 m als Richtwert in MASSSTAB.md (passt zur Entscheidung 0,5 m Überstand mit Stirnbrett).
+- SCAR M-17 bis auf P2 Standardschaft erledigt. AR181 P2 M-19 offen.
