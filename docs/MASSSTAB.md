@@ -146,6 +146,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-16 | erledigt / P2 | Fab-Kiste jetzt 1,00 × 0,66 × 0,67 (1 Feld). P2: Maßstabsbilder fehlen in assets/fab_kisten. | Kisten-Thread |
 | M-17 | erledigt / P2 | SCAR-H (7,62, 20er-Magazin): Lauf 0,41 bei Faktor 1,0 (Soll 0,406), Gehäuse+Lauf frei. Gesamt 0,822 nur durch Schaft → Teil „kurzer Schaft (Mod)“. P2 offen: Standardschaft in Echtlänge (eingeschoben ≈0,89 gesamt) nachliefern. Entscheidung Ober-QS 6.12. 22:56 | Waffen-Umwandlung |
 | M-18 | P1 | Händler v3: yMin −0,03, Füße 3 cm im Boden → Fußsohle auf 0 (Liste D). | Asset |
+| M-19 | P2 | AR181 frei bei Faktor 1,0 (Lauf ≈0,25 vs AR-18S 0,26; gesamt 0,67, Höhe mit Magazin 0,295): Drei-Maß-Tabelle je Baugruppe im QS_CHECK fehlt; fester Schaft als „Designschaft (Mod)“ führen. | Waffen-Umwandlung |
 
 ## 6. Werkzeug
 
