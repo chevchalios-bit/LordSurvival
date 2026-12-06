@@ -102,10 +102,13 @@ public partial class AudioHub : Node
         p.GlobalPosition = pos; p.MaxDistance = maxDist; p.Stream = s; p.PitchScale = Bank.RandPitch(); p.VolumeDb = volumeDb + Bank.RandDb(); p.Play();
     }
 
+    /// <summary>Oberflächenklänge an/aus (zum Vergleich im Spiel). Startschalter: -- --ohne-ui-klang. Einstellung kann die UI später setzen.</summary>
+    public static bool UiKlang = !System.Array.Exists(OS.GetCmdlineUserArgs(), a => a == "--ohne-ui-klang");
+
     /// <summary>Oberflächenklang (Schlüssel aus ui/klang/UI_KLANGEREIGNISSE.md); art optional (waffe, stoff …).</summary>
     public static void Ui(string key, string art = null)
     {
-        var h = Instance; if (h == null) return;
+        var h = Instance; if (h == null || !UiKlang) return;
         var s = (art != null && h.Bank.Has($"{key}_{art}") ? h.Bank.Pick($"{key}_{art}") : null) ?? h.Bank.Pick(key);
         if (s == null) return;
         var p = h._ui[h._uiNext++ % h._ui.Length];
