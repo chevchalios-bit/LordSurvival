@@ -55,7 +55,9 @@ public sealed class Structure
     {
         Steel = new StandardMaterial3D { AlbedoColor = new Color(0.27f, 0.29f, 0.30f), Metallic = 0.6f, Roughness = 0.55f };
         Carpet = new StandardMaterial3D { AlbedoColor = new Color(0.36f, 0.14f, 0.11f), Roughness = 1f };
-        Mats = new Material[] { Art.Plaster, Art.Brick, Art.Wood, Art.Roof, Art.Concrete, Art.Facade, Steel, Carpet };
+        // Gebäude nutzen dieselben Fotoscan-Materialien wie die Baublöcke (Lord: Gebäude aus denselben Blöcken, Optik aus einem Guss;
+        // QS/Lord 6.12.: Rechenmuster der Fassade zu künstlich). Dach und Hochhausfassade bleiben vorerst beim Gebäudeshader.
+        Mats = new Material[] { Art.BlockMaterial(BMat.Putz), Art.BlockMaterial(BMat.Ziegel), Art.BlockMaterial(BMat.Holz), Art.Roof, Art.BlockMaterial(BMat.Beton), Art.Facade, Steel, Carpet };
     }
 
     /// <summary>Netz-Schlüssel: grobes Material (0..) oder Baukasten-Baustoff (100 + BMat).</summary>
@@ -398,7 +400,7 @@ public sealed class Structure
         foreach (float t in StageAt) if (f <= t) s++;
         return s;
     }
-    private static readonly float[] StageShade = { 1f, 0.92f, 0.82f, 0.7f, 0.58f };
+    private static readonly float[] StageShade = { 1f, 0.96f, 0.92f, 0.87f, 0.82f };   // Optik: Schaden zeigt der Shader, hier nur leichte Verschmutzung (QS A31: Stufe 4 war fast schwarz)
     /// <summary>Helligkeit je Stufe in RGB, 1 - Stufe/4 in Alpha (1 = heil; Einhängepunkt für Risse und Abplatzer im Material, Technical Artist).</summary>
     public static Color StageColor(int stage) { float k = StageShade[Math.Clamp(stage, 0, Stages)]; return new Color(k, k, k, 1f - stage / (float)Stages); }
 
