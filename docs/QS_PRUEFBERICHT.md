@@ -117,3 +117,7 @@ Bestätigt: **B9** (Kapitelangabe 11b), **B10** (`docs/LIZENZEN.md`), Test-Zombi
 | Vorgabe | – | 09, Z. 387 | POI mit Schwierigkeit, Zugängen, alternativen Wegen, Auslösern, Schlafgruppen, Endbereich und Beute; alle bestehenden Aufträge, Bunker, Keller, Treppen müssen in der Blockwelt erhalten bleiben |
 | Vorgabe | – | 10, Z. 463; 10e, Z. 583 | Wege nach Blockänderungen lokal neu bewerten; Zombies schlagen Blöcke ein; Leistung bei 600 Zombies trotz Blockänderungen (Messung) |
 | Vorgabe | – | 01 Probe, Z. 69; 13, Z. 939 | Gleicher Seed = gleiche Welt; neue Generatorversion mit Migration oder sauberer Ablehnung alter Stände; Blockänderungen gespeichert und nach Neustart gleich |
+
+## Nachprüfung M2-0.32.0-cp (`aab9f82`, 06.12.2026)
+
+Bestätigt: **A13** (`World/Harvest.cs`: Bäume fällen mit Werkzeugklasse, Axt neu, Holz nach Baumgröße, Stumpf gespeichert; Bauteile, Möbel, Trümmer geben Werkstoff nach Material, Werkzeugklasse und Qualität), **B11** (M2-27 P1), **B12** (Abnahme Designer, Grafiker, Performance, Beta), **B13** (M2-11 überholt). Entwurf `docs/BLOCKWELT.md` übernimmt die Vorgaben. Offen nach Liste C: Fertigkeit beim Ertrag (07), Erze und Bergbau, Wracks (mit M3).
