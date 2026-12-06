@@ -68,6 +68,7 @@ public static class TestRunner
         Run(TreasureTest);
         Run(CraftTest);
         Run(BuildTest);
+        Run(ContainerTest);
         Run(BlockCatalogTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
@@ -1236,6 +1237,79 @@ public static class TestRunner
         }
         Check($"Blockkatalog: {nShapes} Formen × {nMats} Materialien, 4 Drehungen, Kollision nach Form, Rezepte an Stationen, Setzen, Speichern, Rückbau",
             problems.Count == 0, problems.Count == 0 ? $"{recipes} Bauteilrezepte, {colliders} Kollisionsteile geprüft" : string.Join("; ", problems.Take(6)));
+    }
+
+    // Board V9 (Master v18 Kap. 06 Beute, 08 Lagerkisten, 12a Tafel 6c): Kisten behalten ihren Inhalt, Verschieben ohne Verlust, Spielstand
+    private static void ContainerTest()
+    {
+        var p = new List<string>();
+        // Beutekiste mit Werkzeug suchen (Qualität muss erhalten bleiben)
+        BuildingFactory.ContainerInfo info = null;
+        for (int k = 0; k < 4000 && info == null; k++)
+        {
+            var c = new BuildingFactory.ContainerInfo { Id = k, Table = "werkstatt", Seed = Rng.Mix(0xC0FFEEUL, (ulong)k + 5000) };
+            if (Inventory.RollLoot(c.Seed, c.Table).Keys.Any(Inventory.IsDurable)) info = c;
+        }
+        if (info == null) { Check("Kisten: Beutekiste mit Werkzeug", false, "keine gefunden"); return; }
+        var boxes = new Containers();
+        var box = boxes.Loot(info);
+        var rolled = Inventory.RollLoot(info.Seed, info.Table);
+        if (!rolled.All(kv => box.Count(kv.Key) == kv.Value) || box.Items.Count != rolled.Count) p.Add("Inhalt ≠ Beutetabelle");
+        string tool = rolled.Keys.First(Inventory.IsDurable);
+        int q = Containers.LootQuality(info);
+        if (box.Inst[tool].Any(d => d.Q != q)) p.Add($"Fundqualität {box.Inst[tool][0].Q} statt {q}");
+        if (!ReferenceEquals(boxes.Loot(info), box)) p.Add("zweites Öffnen würfelt neu");
+        int slots = Containers.LootSlots(info);
+        if (slots < 12 || slots > 18) p.Add($"Plätze {slots}");
+
+        // Verschieben: Werkzeug mit Zustand in den Rucksack und zurück, Gesamtmenge bleibt
+        var inv = new Inventory();
+        inv.Add("holz", 20);
+        box.Inst[tool][0].Cond = 0.42f;
+        var dur = box.Inst[tool][0];
+        int total0 = box.Items.Values.Sum() + inv.Items.Values.Sum();
+        int m1 = UI.Kit.UiMove.Transfer(box, inv, tool, 1, dur);
+        if (m1 != 1 || !inv.Inst[tool].Contains(dur)) p.Add("Werkzeug kam nicht als dasselbe Stück an");
+        int m2 = UI.Kit.UiMove.Transfer(inv, box, "holz", 20, null, slots);
+        int total1 = box.Items.Values.Sum() + inv.Items.Values.Sum();
+        if (m2 <= 0 || total1 != total0) p.Add($"Menge {total0} → {total1}");
+        int taken = UI.Kit.UiMove.TransferAll(box, inv);
+        if (box.Items.Count != 0 || taken <= 0) p.Add("Alles nehmen ließ Reste");
+        UI.Kit.UiMove.Transfer(inv, box, tool, 1, dur, slots);
+
+        // volle Lagerkiste nimmt nichts mehr an
+        var st = boxes.Storage(3);
+        foreach (var id in Inventory.Defs.Keys.Where(x => !Inventory.IsDurable(x)).Take(Containers.StorageSlots)) st.Add(id, 1);
+        string extra = Inventory.Defs.Keys.First(x => !Inventory.IsDurable(x) && !st.Items.ContainsKey(x));
+        var inv2 = new Inventory(); inv2.Add(extra, 1);
+        if (st.Items.Count != Containers.StorageSlots || UI.Kit.UiMove.Transfer(inv2, st, extra, 1, null, Containers.StorageSlots) != 0 || inv2.Count(extra) != 1) p.Add("volle Lagerkiste nahm an");
+
+        // Spielstand: Export → JSON → Import, Name der Lagerkiste, Zustand des Werkzeugs, alte Stände (nur „durchsucht“) bleiben leer
+        var data = boxes.StorageData(3, new StationState { Kind = StationKind.Lagerkiste }, null, null, null);
+        data.Rename("Vorräte Keller");
+        string root = Path.Combine(Path.GetTempPath(), "ls_test_" + Guid.NewGuid().ToString("N")[..8]);
+        var ss = new SaveSystem(root, "Kisten");
+        ss.Write(new SaveData { Seed = "Kisten", Containers = boxes.Export(), LootedContainers = new() { info.Id, 77 } }, false);
+        var res = ss.LoadNewest();
+        var back = new Containers();
+        back.Import(res.Data?.Containers, res.Data?.LootedContainers);
+        var b2 = back.Loot(info);
+        bool same = b2.Items.Count == box.Items.Count && box.Items.All(kv => b2.Count(kv.Key) == kv.Value);
+        if (!same) p.Add("Beutekiste nach dem Laden anders");
+        if (!b2.Inst.TryGetValue(tool, out var tl) || !tl.Any(d => d.Q == dur.Q && MathF.Abs(d.Cond - 0.42f) < 0.001f)) p.Add("Werkzeugzustand nach dem Laden verloren");
+        if (back.StorageName(3) != "Vorräte Keller" || back.Storage(3).Items.Count != st.Items.Count) p.Add("Lagerkiste nach dem Laden anders");
+        var old = new BuildingFactory.ContainerInfo { Id = 77, Table = "laden", Seed = 12345 };
+        if (back.Loot(old).Items.Count != 0) p.Add("alte durchsuchte Kiste füllt sich neu");
+        back.RemoveStorage(3);
+        if (back.Storage(3).Items.Count != 0 || back.StorageName(3) != "Lagerkiste") p.Add("abgebaute Lagerkiste hat noch Inhalt");
+        try { Directory.Delete(root, true); } catch { }
+
+        // Bausatz: Rezept, Station, Gegenstand
+        bool kit = Craft.Kits.TryGetValue(Containers.StorageKit, out var kk) && kk == StationKind.Lagerkiste && Inventory.Defs.ContainsKey(Containers.StorageKit)
+            && Craft.All.Any(r => r.Out.id == Containers.StorageKit && r.Station == StationKind.Hand) && Craft.StationName(StationKind.Lagerkiste) == "Lagerkiste";
+        if (!kit) p.Add("Bausatz Lagerkiste fehlt");
+        Check("Kisten und Lagerkisten (V9)", p.Count == 0,
+            p.Count == 0 ? $"Beute {rolled.Values.Sum()} Teile auf {slots} Plätzen, {tool} Q{dur.Q} mit 42 % Zustand erhalten, Lagerkiste {st.Items.Count}/{Containers.StorageSlots} gespeichert und geladen" : string.Join("; ", p));
     }
 
     private static void BuildTest()
