@@ -149,3 +149,12 @@ Ab hier beziehen sich Zeilenangaben auf `LordSurvival_Master_v18.txt`. Abgleich 
 Bestätigt nach v18: Handherstellung nur im Rucksack ohne eigene Taste (08, Z. 453), Bauteile an getrennten Stationen, Bäume fällen und Abbau gibt Material (Grundfunktion), Kompass im HUD, Reihenfolge laut 13f (Blockwelt als Nächstes, M3 erst nach PC-Abnahme).
 
 **Nachtrag v18 (neu erzeugt, main `7a5fdda`):** 10f umfasst jetzt Gore und Blut (Z. 689–725), 13e die Rolle VFX Artist (Z. 1223) und die Abnahme „Effekte: VFX, Performance, Beta“. Zeilenangaben oben auf die neue Datei berichtigt. **B14 erledigt** (v18 in `docs/`). **B15 teilweise**: STUDIO.md ergänzt, auf dem Board fehlen UI-Designer und VFX Artist noch in „Abnahme durch“ (z. B. M1-16c Trefferreaktion → VFX, Performance, Beta).
+
+## Leistungsziel 143 FPS (v18, main `01a1124`)
+
+Lord hat das Ziel auf 143 echte FPS bei 1440p angehoben (Bildbudget ≈ 6,99 ms, v18 Z. 25). Prüfung des Codes:
+
+| Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-A19 | P1 | 10e Welt und Netzwerk, Z. 683 („Eingabe und Kamera unabhängig vom festen Simulationstakt aktualisieren“); 13 Windows, Z. 1103 | Physik läuft mit 120 Takten/s (`project.godot`), die Spielfigur samt Kamera bewegt sich nur in `_PhysicsProcess` (`Player.cs:119`), ohne Interpolation. Bei 143 Bildern/s zeigen manche Bilder keine Bewegung, das Bild ruckelt trotz hoher FPS | Physik-Interpolation einschalten (`physics/common/physics_interpolation`) oder die Kamera im Bildtakt nachführen; alternativ Takt ≥ 144. Probe nach 11a Z. 789: gleiche Bewegung bei 60, 120 und 143 FPS vergleichen |
+| QS-A20 | P1 | 10d, Z. 25 | Code und Tests rechnen noch mit 8,33 ms: `Main.cs:1896` („Ziel 8,33 ms“), `FrameStats.cs:11/30`, `TestRunner.cs:340` (Simulationsanteil). Laut Bau-Thread offen | Budget zentral als 6,99 ms führen, Anzeige, Messlauf, Pflichttest und Test-Grenzen anpassen |
