@@ -294,3 +294,16 @@ Ab jetzt Prüfung alle 20 min; kein Bild/Asset/Animation/PR an Lord oder main oh
 | PR #11 T9 Culling | GESPERRT | P1 kein Beleg nach 10e/10d (nur Zeichenaufrufe), stadt 791→857; P2 unverdrahtetes Wasser |
 | PR #11 A31 | GESPERRT | Risse/Splitter/Facetten (s. 15:53) |
 | PR #6 Waffen | Lizenz ok, Budget frei (TA: Ego ≤60k) | offen: MP9-Anbauteil-Nahaufnahmen, B&T-Logo rot markieren, Makarov-Nennung im Spiel |
+
+## 20-min-Prüfung 16:20
+
+main unverändert seit 9264685, keine neuen PR-Commits. Neue Bilder geprüft (voll + Nahaufnahme):
+
+- **Waffen-Vorschau (PR #6, 16:16) – GESPERRT**
+  - Makarov: P1 Magazin steht ca. 4 cm aus dem Griff, P1 Hahn fehlt / Marker „Hahn" falsch, P2 Lichtkeil.
+  - Rainier AK: P1 Hand_L am Kolben, P1 unbenannter Marker vor der Mündung, P1 Bilder zu klein/zu dunkel, Teile unsichtbar.
+  - Malorian: optisch ok; Rot-Liste um „Arasaka" und MAGRAIL ergänzen.
+- **Welt W2b – PR #7 weiter GESPERRT**
+  - W1 Schnee verbessert.
+  - Offen: P1 W3 Gebirge als Stempel, P1 Bäche vom Kartenrand, P1 W2 Nahaufnahme fehlt.
+  - P2: Ödland-Kleckse, Seen auf Grat, W4 Randstreifen.
