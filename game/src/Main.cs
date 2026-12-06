@@ -196,7 +196,8 @@ public partial class Main : Node3D
     /// <summary>Ansichtsbilder für Lord (Kapitel 13a, Bericht): feste Blickpunkte rendern und als PNG ablegen, dann beenden.</summary>
     private async void RunBilder()
     {
-        StartWorld("LORD-16", null, true);
+        string welt = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith("--welt="))?.Substring(7) ?? "LORD-16";
+        StartWorld(welt, null, true);
         while (!_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         _hud.Visible = false;
         _sim.Clear();
@@ -227,6 +228,44 @@ public partial class Main : Node3D
             var img = GetViewport().GetTexture().GetImage();
             img.SavePng(Path.Combine(dir, name + ".png"));
             GD.Print("BILD: " + name);
+        }
+        // Großlandschaft (Weltplan W1): Seeufer, Flusstal, Gebirge, Luftbild; Seed über --welt=SEED
+        if (OS.GetCmdlineUserArgs().Contains("--nur-landschaft") && _w.Land != null)
+        {
+            var L = _w.Land; string tag = welt;
+            // Gebirge: höchster Punkt, Blick aus dem Flachland
+            int top = L.M / 2 * L.M + L.M / 2;
+            for (int k = 0; k < L.H.Length; k++)
+            {
+                float fx = (k % L.M) / (float)(L.M - 1) * 2 - 1, fz = (k / L.M) / (float)(L.M - 1) * 2 - 1;
+                if (MathF.Max(MathF.Abs(fx), MathF.Abs(fz)) < 0.78f && L.Mountain[k] > 0.3f && L.H[k] > L.H[top]) top = k;
+            }
+            var peak = new Vector2(-L.Half + (top % L.M) * Landscape.C, -L.Half + (top / L.M) * Landscape.C);
+            var away = (-peak).Normalized(); if (away.LengthSquared() < 0.1f) away = new Vector2(1, 0);
+            var eyeM = peak + away * 650f;
+            await Shot($"land_{tag}_gebirge", eyeM, 1.7f, peak, 0.10f, hour: 11);
+            // Luftbild über dem Gebirge und den Tälern
+            await Shot($"land_{tag}_luftbild", peak + away * 650f + new Vector2(away.Y, -away.X) * 250f, 180f, peak - away * 200f, -0.42f, hour: 14);
+            // Fluss: breitester Lauf, Blick vom Ufer flussabwärts
+            var riv = L.Rivers.OrderByDescending(r => r.Width.Max()).FirstOrDefault();
+            if (riv != null && riv.Count > 12)
+            {
+                int k = riv.Count / 2;
+                var a = new Vector2(riv.X[k], riv.Z[k]); var b = new Vector2(riv.X[Math.Min(riv.Count - 1, k + 10)], riv.Z[Math.Min(riv.Count - 1, k + 10)]);
+                var rdir = (b - a).Normalized(); var side = new Vector2(-rdir.Y, rdir.X);
+                var eye = a + side * (riv.Width[k] * 0.5f + 7f) - rdir * 15f;
+                await Shot($"land_{tag}_fluss", eye, 1.8f, b, -0.08f, hour: 10);
+            }
+            // See: größter See, Blick vom Ufer über das Wasser
+            var lake = L.Lakes.OrderByDescending(l => l.AreaM2).FirstOrDefault();
+            if (lake != null)
+            {
+                var c = new Vector2(lake.Cx, lake.Cz);
+                var rdir = new Vector2(0.6f, 0.8f); Vector2 shore = c;
+                for (float d = 0; d < 1500; d += 4) { var q = c + rdir * d; if (_w.WaterDepth(q.X, q.Y) <= 0) { shore = q + rdir * 10f; break; } }
+                await Shot($"land_{tag}_see", shore, 1.8f, c, -0.04f, hour: 17.5);
+            }
+            GetTree().Quit(); return;
         }
         // Neue Oberfläche im Spiel (UI-PR #3, Master v18 12a): Spielanzeige, Rucksack, Werkbank, Karte, Pausenmenü
         if (OS.GetCmdlineUserArgs().Contains("--nur-ui"))
@@ -1127,6 +1166,10 @@ public partial class Main : Node3D
         if (_quality != 0) _grass.SetRadius(_quality == 1 ? 34f : 24f);
         _env.GrassMat = _grass.Mat;
         if (_w.Ponds.Count > 0) _worldRoot.AddChild(WaterMesh.Build(_w));   // Gewässer (ls-gen-2.0)
+        if (_w.Land != null) _worldRoot.AddChild(LandWaterMesh.Build(_w));   // Seen und Flüsse (ls-gen-2.5)
+        // Schneegrenze: alte Welten 150 m, Großlandschaft (ls-gen-2.5) erst im Hochgebirge; mit Weltplan W2 übernimmt das Biom
+        Wind.Init(_w, _w.SeedHash);   // gemeinsamer Wind (Weltplan W4): Rauch, Stoff, Regen, Schnee
+        Art.Terrain?.SetShaderParameter("snow_line", _w.Biomes != null ? _w.Biomes.SnowLine : 150f);
 
         _hordes = new HordeDirector(_w, _w.SeedHash, _clock.TotalHours);
         _sim = new ZombieSim(_w, _hordes);
@@ -1154,7 +1197,7 @@ public partial class Main : Node3D
         _player.Message = m => _hud.Message(m, _now);
         _player.WorldHalf = _w.Half;
         _player.GroundHeight = _w.Height;
-        _player.WaterLevel = (x, z) => _w.PondAt(x, z) is { } pd ? pd.Level : float.NaN;
+        _player.WaterLevel = (x, z) => _w.WaterLevelAt(x, z);
         _player.OnSwing = HandleSwing;
         _player.OnLadderAt = _iw.OnLadder;
         _player.InCavity = p => _w.BunkerAt(p) != null;
@@ -1164,9 +1207,8 @@ public partial class Main : Node3D
         _saves = new SaveSystem(SaveRoot, folder);
         File.WriteAllText(LastWorldFile, folder);
 
-        // Startpunkt: Hof nahe der Kartenmitte (Kapitel 01c: frühe Erkundung)
-        var farm = _w.Settlements.Where(s => s.Type == SettlementType.Farm).OrderBy(s => s.Pos.Length()).FirstOrDefault()
-                   ?? _w.Settlements.OrderBy(s => s.Pos.Length()).First();
+        // Startpunkt: Hof nahe der Kartenmitte (Kapitel 01c: frühe Erkundung); ab ls-gen-2.5 ein Hof im Buchenwald (Weltplan)
+        var farm = _w.StartSettlement();
         _spawn = farm.Pos + new Vector2(farm.Radius * 0.5f, 6);
         Vector3 start = new(_spawn.X, _w.Height(_spawn.X, _spawn.Y) + 0.3f, _spawn.Y);
         float yaw = 0, pitch = 0;
@@ -1361,6 +1403,7 @@ public partial class Main : Node3D
     {
         if (!_playing || _paused) return;
         float dt = (float)delta;
+        Wind.Tick(dt, _env.Weather);
         var p = _player.GlobalPosition;
         _simWatch.Restart();
         var inBunker = _w.BunkerAt(p);
@@ -1598,7 +1641,7 @@ public partial class Main : Node3D
     /// <summary>Wasser in Reichweite: unter den Füßen oder 1,5 m voraus (Kapitel 02: Wasserquellen).</summary>
     private bool WaterInReach()
     {
-        if (_w.Ponds.Count == 0) return false;
+        if (!_w.HasWater) return false;
         var p = _player.GlobalPosition; var f = -_player.Cam.GlobalTransform.Basis.Z; f.Y = 0;
         var a = p + f.Normalized() * 1.5f;
         return _w.WaterDepth(p.X, p.Z) > 0.15f || _w.WaterDepth(a.X, a.Z) > 0.15f;
