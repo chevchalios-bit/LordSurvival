@@ -5,10 +5,10 @@ using Godot;
 
 namespace LordSurvival.Actors;
 
-public enum StationKind { Hand, Lagerfeuer, Werkbank }
+public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer }
 
 /// <summary>Rezept (Kapitel 08): Zutaten, Station, Arbeitszeit in Spielminuten, Ergebnis, nötiges Wissen.</summary>
-public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein");
+public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein", string Tool = null);
 
 /// <summary>Auftrag in der Warteschlange einer Station.</summary>
 public sealed class CraftJob
@@ -25,6 +25,8 @@ public sealed class StationState
     public float X, Y, Z, Yaw;
     public List<CraftJob> Queue = new();
     public Dictionary<string, int> Output = new();
+    public Dictionary<string, int> Stock = new();   // Schmiede: Materialbestand (Schrott, Holzkohle); Lagerfeuer: Brennstoff und Zubehör
+    public float Burn;                              // Lagerfeuer: Restbrennzeit des eingelegten Stücks (Spielminuten)
     public bool Removed;
     public const int OutputSlots = 6;
 }
@@ -38,28 +40,71 @@ public static class Craft
 {
     public static readonly Recipe[] All =
     {
-        // Handarbeit
+        // Handarbeit (im Rucksack)
         new("verband", "Verband", StationKind.Hand, new[] { ("stoff", 2) }, ("verband", 1), 6, null, "Arznei"),
         new("schiene", "Schiene", StationKind.Hand, new[] { ("holz", 1), ("stoff", 1) }, ("schiene", 1), 10, null, "Arznei"),
         new("keule", "Holzkeule", StationKind.Hand, new[] { ("holz", 2) }, ("keule", 1), 15, null, "Waffen"),
-        new("lagerfeuer", "Lagerfeuer (aufstellbar)", StationKind.Hand, new[] { ("holz", 4), ("schrott", 1) }, ("lagerfeuer", 1), 20, null, "Stationen"),
-        new("werkbank", "Werkbank (aufstellbar)", StationKind.Hand, new[] { ("holz", 8), ("schrott", 4), ("rohr", 1) }, ("werkbank", 1), 60, null, "Stationen"),
-        new("naegel", "Nägel (10)", StationKind.Hand, new[] { ("schrott", 1) }, ("naegel", 10), 8, null, "Baustoffe"),
+        new("lagerfeuer", "Lagerfeuer (Bausatz)", StationKind.Hand, new[] { ("holz", 4), ("stein", 3) }, ("lagerfeuer", 1), 20, null, "Stationen"),
+        new("werkbank", "Werkbank (Bausatz)", StationKind.Hand, new[] { ("holz", 8), ("schrott", 4), ("rohr", 1) }, ("werkbank", 1), 60, null, "Stationen"),
         // Lagerfeuer (Holz ist zugleich Brennstoff)
-        new("abkochen", "Wasser abkochen", StationKind.Lagerfeuer, new[] { ("brunnenwasser", 1), ("holz", 1) }, ("wasser", 1), 20, null, "Versorgung"),
-        new("eintopf", "Eintopf", StationKind.Lagerfeuer, new[] { ("konserve", 2), ("wasser", 1), ("holz", 1) }, ("eintopf", 1), 30, null, "Versorgung"),
-        new("holzkohle", "Holzkohle", StationKind.Lagerfeuer, new[] { ("holz", 3) }, ("holzkohle", 2), 45, null, "Baustoffe"),
-        // Werkbank
-        new("brett", "Bretter (4)", StationKind.Werkbank, new[] { ("holz", 2) }, ("brett", 4), 10, null, "Baustoffe"),
-        new("blech", "Blechplatte", StationKind.Werkbank, new[] { ("schrott", 3), ("holzkohle", 1) }, ("blech", 1), 25, null, "Baustoffe"),
-        new("rohr", "Stahlrohr", StationKind.Werkbank, new[] { ("schrott", 3) }, ("rohr", 1), 20, null, "Waffen"),
-        new("machete", "Machete", StationKind.Werkbank, new[] { ("blech", 1), ("holz", 1), ("stoff", 1) }, ("machete", 1), 40, null, "Waffen"),
-        new("schaufel", "Schaufel", StationKind.Werkbank, new[] { ("holz", 2), ("schrott", 2) }, ("schaufel", 1), 30, null, "Werkzeug"),
-        new("spitzhacke", "Spitzhacke", StationKind.Werkbank, new[] { ("holz", 2), ("schrott", 4), ("holzkohle", 1) }, ("spitzhacke", 1), 45, null, "Werkzeug"),
-        new("vorschlaghammer", "Vorschlaghammer", StationKind.Werkbank, new[] { ("holz", 2), ("schrott", 6), ("holzkohle", 2) }, ("vorschlaghammer", 1), 60, "schmieden", "Werkzeug"),
-        new("antibiotika", "Antibiotika", StationKind.Werkbank, new[] { ("laborbesteck", 1), ("wasser", 1), ("stoff", 1) }, ("antibiotika", 1), 90, "arznei", "Arznei"),
-        new("sicherung", "Sicherung", StationKind.Werkbank, new[] { ("schrott", 1), ("blech", 1) }, ("sicherung", 1), 30, "elektrik", "Werkzeug"),
+        new("abkochen", "Wasser abkochen", StationKind.Lagerfeuer, new[] { ("brunnenwasser", 1) }, ("wasser", 1), 20, null, "Versorgung", "kochtopf"),
+        new("eintopf", "Eintopf", StationKind.Lagerfeuer, new[] { ("konserve", 2), ("wasser", 1) }, ("eintopf", 1), 30, null, "Versorgung", "kochtopf"),
+        new("holzkohle", "Holzkohle", StationKind.Lagerfeuer, new[] { ("holz", 3) }, ("holzkohle", 2), 45, null, "Brennstoffe"),
+        new("braten", "Konserve erhitzen", StationKind.Lagerfeuer, new[] { ("konserve", 1) }, ("eintopf", 1), 25, null, "Versorgung", "kochtopf"),
+        // Werkbank: Holzbearbeitung, Holzbauteile, Stationen, Wiederverwertung
+        new("brett", "Bretter (4)", StationKind.Werkbank, new[] { ("holz", 2) }, ("brett", 4), 10, null, "Werkstoffe"),
+        new("bau_holz_block", "Holzblock", StationKind.Werkbank, new[] { ("brett", 4), ("naegel", 4) }, ("bau_holz_block", 1), 12, null, "Bauteile"),
+        new("bau_holz_boden", "Holzboden", StationKind.Werkbank, new[] { ("brett", 2), ("naegel", 2) }, ("bau_holz_boden", 1), 8, null, "Bauteile"),
+        new("bau_holz_wand", "Holzwand", StationKind.Werkbank, new[] { ("brett", 2), ("naegel", 2) }, ("bau_holz_wand", 1), 8, null, "Bauteile"),
+        new("schmiede", "Schmiede (Bausatz)", StationKind.Werkbank, new[] { ("stein", 8), ("schrott", 4), ("brett", 2) }, ("schmiede", 1), 60, null, "Stationen"),
+        new("chemiestation", "Chemiestation (Bausatz)", StationKind.Werkbank, new[] { ("brett", 4), ("blech", 2), ("laborbesteck", 1) }, ("chemiestation", 1), 60, null, "Stationen"),
+        new("betonmischer", "Betonmischer (Bausatz)", StationKind.Werkbank, new[] { ("blech", 4), ("rohr", 2), ("brett", 2) }, ("betonmischer", 1), 90, null, "Stationen"),
+        new("zerlegen_rohr", "Zerlegen: Stahlrohr", StationKind.Werkbank, new[] { ("rohr", 1) }, ("schrott", 2), 6, null, "Wiederverwertung"),
+        new("zerlegen_machete", "Zerlegen: Machete", StationKind.Werkbank, new[] { ("machete", 1) }, ("blech", 1), 6, null, "Wiederverwertung"),
+        new("zerlegen_hammer", "Zerlegen: Vorschlaghammer", StationKind.Werkbank, new[] { ("vorschlaghammer", 1) }, ("schrott", 4), 10, null, "Wiederverwertung"),
+        new("zerlegen_keule", "Zerlegen: Holzkeule", StationKind.Werkbank, new[] { ("keule", 1) }, ("holz", 1), 3, null, "Wiederverwertung"),
+        // Schmiede: Schrott und Holzkohle aus dem internen Bestand, alles andere aus dem Rucksack
+        new("kochtopf", "Kochtopf", StationKind.Schmiede, new[] { ("blech", 1), ("schrott", 1) }, ("kochtopf", 1), 20, null, "Zubehör"),
+        new("naegel", "Nägel (10)", StationKind.Schmiede, new[] { ("schrott", 1) }, ("naegel", 10), 8, null, "Werkstoffe"),
+        new("blech", "Blechplatte", StationKind.Schmiede, new[] { ("schrott", 3), ("holzkohle", 1) }, ("blech", 1), 25, null, "Werkstoffe"),
+        new("rohr", "Stahlrohr", StationKind.Schmiede, new[] { ("schrott", 3), ("holzkohle", 1) }, ("rohr", 1), 20, null, "Werkstoffe"),
+        new("machete", "Machete", StationKind.Schmiede, new[] { ("blech", 1), ("holz", 1), ("stoff", 1) }, ("machete", 1), 40, null, "Waffen"),
+        new("schaufel", "Schaufel", StationKind.Schmiede, new[] { ("holz", 2), ("schrott", 2), ("holzkohle", 1) }, ("schaufel", 1), 30, null, "Werkzeug"),
+        new("spitzhacke", "Spitzhacke", StationKind.Schmiede, new[] { ("holz", 2), ("schrott", 4), ("holzkohle", 1) }, ("spitzhacke", 1), 45, null, "Werkzeug"),
+        new("vorschlaghammer", "Vorschlaghammer", StationKind.Schmiede, new[] { ("holz", 2), ("schrott", 6), ("holzkohle", 2) }, ("vorschlaghammer", 1), 60, "schmieden", "Werkzeug"),
+        new("bau_blech_block", "Blechblock", StationKind.Schmiede, new[] { ("blech", 2), ("brett", 2), ("naegel", 4) }, ("bau_blech_block", 1), 20, null, "Bauteile"),
+        new("bau_blech_boden", "Blechboden", StationKind.Schmiede, new[] { ("blech", 1), ("brett", 1), ("naegel", 2) }, ("bau_blech_boden", 1), 14, null, "Bauteile"),
+        new("bau_blech_wand", "Blechwand", StationKind.Schmiede, new[] { ("blech", 1), ("brett", 1), ("naegel", 2) }, ("bau_blech_wand", 1), 14, null, "Bauteile"),
+        // Chemiestation
+        new("zement", "Zement", StationKind.Chemie, new[] { ("stein", 2), ("lehm", 1), ("holzkohle", 1) }, ("zement", 1), 40, null, "Werkstoffe"),
+        new("antibiotika", "Antibiotika", StationKind.Chemie, new[] { ("laborbesteck", 1), ("wasser", 1), ("stoff", 1) }, ("antibiotika", 1), 90, "arznei", "Arznei"),
+        new("sicherung", "Sicherung", StationKind.Chemie, new[] { ("schrott", 1), ("blech", 1) }, ("sicherung", 1), 30, "elektrik", "Elektrik"),
+        // Betonmischer
+        new("betonmischung", "Betonmischung (2)", StationKind.Betonmischer, new[] { ("zement", 1), ("stein", 2), ("wasser", 1) }, ("betonmischung", 2), 30, null, "Werkstoffe"),
+        new("bau_beton_block", "Betonblock", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("rohr", 1) }, ("bau_beton_block", 1), 40, null, "Bauteile"),
+        new("bau_beton_boden", "Betonboden", StationKind.Betonmischer, new[] { ("betonmischung", 1), ("naegel", 4) }, ("bau_beton_boden", 1), 30, null, "Bauteile"),
+        new("bau_beton_wand", "Betonwand", StationKind.Betonmischer, new[] { ("betonmischung", 1), ("naegel", 4) }, ("bau_beton_wand", 1), 30, null, "Bauteile"),
     };
+
+    /// <summary>Bausätze für Stationen.</summary>
+    public static readonly Dictionary<string, StationKind> Kits = new()
+    {
+        ["lagerfeuer"] = StationKind.Lagerfeuer, ["werkbank"] = StationKind.Werkbank, ["schmiede"] = StationKind.Schmiede,
+        ["chemiestation"] = StationKind.Chemie, ["betonmischer"] = StationKind.Betonmischer,
+    };
+    public static string KitOf(StationKind k) => Kits.First(x => x.Value == k).Key;
+
+    /// <summary>Was die Schmiede in ihren Bestand aufnimmt (Kapitel 08: Schmiede mit internem Materialbestand).</summary>
+    public static readonly string[] ForgeStock = { "schrott", "holzkohle" };
+    /// <summary>Lagerfeuer: Brennstoffe mit Brennzeit (Spielminuten) und Zubehör (Kapitel 05 Versorgung).</summary>
+    public static readonly Dictionary<string, float> Fuel = new() { ["holz"] = 30f, ["holzkohle"] = 75f };
+    public static readonly string[] FireTools = { "kochtopf" };
+    public static string[] Accepts(StationKind k) => k switch
+    {
+        StationKind.Schmiede => ForgeStock, StationKind.Lagerfeuer => Fuel.Keys.Concat(FireTools).ToArray(), _ => Array.Empty<string>(),
+    };
+    private static bool FromStock(StationState st, string id) => st.Kind == StationKind.Schmiede && ForgeStock.Contains(id);
+    public static float FuelMinutes(StationState st) => st.Burn + Fuel.Sum(f => st.Stock.GetValueOrDefault(f.Key) * f.Value);
 
     /// <summary>Wissen (Kapitel 07): Name und Quelle. Gelernt durch Lesen von Forschungsunterlagen (verbraucht) oder Übung.</summary>
     public static readonly Dictionary<string, (string name, string source)> Knowledge = new()
@@ -70,17 +115,19 @@ public static class Craft
     };
 
     public static Recipe Get(string id) => All.First(r => r.Id == id);
-    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", _ => "Werkbank" };
+    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", _ => "Betonmischer" };
 
     /// <summary>Fehlende Voraussetzungen als Text, null wenn herstellbar.</summary>
-    public static string Missing(Recipe r, Inventory inv, HashSet<string> known, int count = 1)
+    public static string Missing(Recipe r, Inventory inv, HashSet<string> known, int count = 1, StationState st = null)
     {
         var parts = new List<string>();
+        if (r.Tool != null && (st == null || st.Stock.GetValueOrDefault(r.Tool) <= 0)) parts.Add($"Zubehör {Inventory.Defs[r.Tool].Name} in der Station");
         if (r.Knowledge != null && !known.Contains(r.Knowledge)) parts.Add($"Wissen „{Knowledge[r.Knowledge].name}“ ({Knowledge[r.Knowledge].source})");
         foreach (var (id, n) in r.In)
         {
-            int have = inv.Count(id);
-            if (have < n * count) parts.Add($"{n * count - have} × {Inventory.Defs[id].Name}");
+            bool stock = st != null && FromStock(st, id);
+            int have = stock ? st.Stock.GetValueOrDefault(id) : inv.Count(id);
+            if (have < n * count) parts.Add($"{n * count - have} × {Inventory.Defs[id].Name}" + (stock ? " im Schmiedebestand" : ""));
         }
         return parts.Count == 0 ? null : "fehlt: " + string.Join(", ", parts);
     }
@@ -89,10 +136,14 @@ public static class Craft
     public static string Enqueue(StationState st, Recipe r, Inventory inv, HashSet<string> known, int count = 1)
     {
         if (r.Station != st.Kind) return "falsche Station";
-        var miss = Missing(r, inv, known, count);
+        var miss = Missing(r, inv, known, count, st);
         if (miss != null) return miss;
         if (st.Queue.Count >= 5) return "Warteschlange voll (5)";
-        foreach (var (id, n) in r.In) inv.Take(id, n * count);
+        foreach (var (id, n) in r.In)
+        {
+            if (FromStock(st, id)) { st.Stock[id] -= n * count; if (st.Stock[id] <= 0) st.Stock.Remove(id); }
+            else inv.Take(id, n * count);
+        }
         var last = st.Queue.LastOrDefault();
         if (last != null && last.Recipe == r.Id) last.Count += count;
         else st.Queue.Add(new CraftJob { Recipe = r.Id, Count = count });
@@ -105,7 +156,11 @@ public static class Craft
         if (index < 0 || index >= st.Queue.Count) return;
         var job = st.Queue[index];
         var r = Get(job.Recipe);
-        foreach (var (id, n) in r.In) inv.Add(id, n * job.Count);
+        foreach (var (id, n) in r.In)
+        {
+            if (FromStock(st, id)) st.Stock[id] = st.Stock.GetValueOrDefault(id) + n * job.Count;
+            else inv.Add(id, n * job.Count);
+        }
         st.Queue.RemoveAt(index);
     }
 
@@ -119,9 +174,22 @@ public static class Craft
             var job = st.Queue[0];
             var r = Get(job.Recipe);
             if (st.Kind != StationKind.Hand && !st.Output.ContainsKey(r.Out.id) && st.Output.Count >= StationState.OutputSlots) break;   // Ausgabe voll
+            if (r.Tool != null && st.Stock.GetValueOrDefault(r.Tool) <= 0) break;                                                      // Zubehör entnommen
+            float avail = minutes;
+            if (st.Kind == StationKind.Lagerfeuer)
+            {
+                if (st.Burn <= 0 && !Refuel(st)) break;                                                                                  // kein Brennstoff
+                avail = MathF.Min(minutes, st.Burn);
+            }
             float need = r.Minutes - job.Done;
-            if (minutes < need) { job.Done += minutes; break; }
+            if (avail < need)
+            {
+                job.Done += avail; minutes -= avail;
+                if (st.Kind == StationKind.Lagerfeuer) st.Burn -= avail;
+                continue;
+            }
             minutes -= need;
+            if (st.Kind == StationKind.Lagerfeuer) st.Burn -= need;
             job.Done = 0; job.Count--;
             if (st.Kind == StationKind.Hand && handInv != null) handInv.Add(r.Out.id, r.Out.n);
             else st.Output[r.Out.id] = st.Output.GetValueOrDefault(r.Out.id) + r.Out.n;
@@ -131,12 +199,45 @@ public static class Craft
         return done;
     }
 
+    /// <summary>Nächstes Stück Brennstoff anzünden (Holz zuerst, dann Holzkohle).</summary>
+    private static bool Refuel(StationState st)
+    {
+        foreach (var (id, mins) in Fuel)
+            if (st.Stock.GetValueOrDefault(id) > 0)
+            {
+                st.Stock[id]--; if (st.Stock[id] <= 0) st.Stock.Remove(id);
+                st.Burn += mins;
+                return true;
+            }
+        return false;
+    }
+
     /// <summary>Ausgabe ins Gepäck nehmen.</summary>
     public static int Collect(StationState st, Inventory inv)
     {
         int n = 0;
         foreach (var (id, k) in st.Output) { inv.Add(id, k); n += k; }
         st.Output.Clear();
+        return n;
+    }
+
+    /// <summary>Stationsbestand füllen: Schmiede-Material, Lagerfeuer-Brennstoff (alles) oder Werkzeug (eins).</summary>
+    public static int Deposit(StationState st, Inventory inv, string id)
+    {
+        if (!Accepts(st.Kind).Contains(id)) return 0;
+        int n = FireTools.Contains(id) ? Math.Min(1, inv.Count(id)) : inv.Count(id);
+        if (FireTools.Contains(id) && st.Stock.GetValueOrDefault(id) > 0) return 0;
+        if (n <= 0) return 0;
+        inv.Take(id, n);
+        st.Stock[id] = st.Stock.GetValueOrDefault(id) + n;
+        return n;
+    }
+
+    public static int Withdraw(StationState st, Inventory inv)
+    {
+        int n = 0;
+        foreach (var (id, k) in st.Stock) { inv.Add(id, k); n += k; }
+        st.Stock.Clear();
         return n;
     }
 

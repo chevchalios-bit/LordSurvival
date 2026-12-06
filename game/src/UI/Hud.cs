@@ -237,6 +237,7 @@ public partial class Hud : CanvasLayer
         {
             sb.Append(Survival.Name(e.Type));
             if (e.Stacks > 1) sb.Append(" ×").Append(e.Stacks);
+            if (e.Type == EffectType.Infection) sb.Append($" {e.Level:0} %" + (e.Level >= 100 ? " – zehrt an der Gesundheit" : e.Level > 50 ? " – Ausdauer sinkt" : ""));
             sb.Append(e.Remaining > 0 ? $" · {e.Remaining:0} s" : " · bis Behandlung");
             string tr = Survival.Treatment(e.Type);
             if (tr.Length > 0) sb.Append(" · ").Append(tr);
@@ -290,7 +291,7 @@ public partial class Hud : CanvasLayer
         BtnQuit = Btn(v, "Beenden");
         var help = L(v, 14, Dim);
         help.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        help.Text = "WASD gehen · Maus umsehen · Umschalt sprinten · Leertaste springen und an Kanten hochziehen · C ducken, im Sprint rutschen, vor der Landung abrollen · Linksklick Schlag · E durchsuchen · F Lampe · Tab Rucksack / Herstellen · B Bauen (Q Form, T Material, R drehen, X Rückbau, G reparieren) · J Tagebuch · 1–4 Schnellleiste · F3 Leistungsanzeige · F4 Messlauf 60 s · F6 Horde (Debug) · F7 +1 Stunde (Debug)";
+        help.Text = "WASD gehen · Maus umsehen · Umschalt sprinten · Leertaste springen und an Kanten hochziehen · C ducken, im Sprint rutschen, vor der Landung abrollen · Linksklick Schlag · E durchsuchen · F Lampe · Tab Rucksack / Herstellen · B Bauen (Q Form, T Material, R drehen, X Rückbau, G reparieren, U aufwerten) · J Tagebuch · 1–6 Schnellleiste · F3 Leistungsanzeige · F4 Messlauf 60 s · F6 Horde (Debug) · F7 +1 Stunde (Debug)";
     }
 
     private static Button Btn(Control parent, string text)

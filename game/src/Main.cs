@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.26.1";
+    public const string Version = "M2-0.27.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -699,13 +699,25 @@ public partial class Main : Node3D
                     int out0 = _stations[wi].Output.GetValueOrDefault("brett");
                     int br0 = inv.Count("brett");
                     Craft.Collect(_stations[wi], inv);
+                    // Bauteil an der Werkbank herstellen (Kapitel 08), Schmiede aufstellen und Bestand einlegen
+                    inv.Add("naegel", 4);
+                    string cb = Craft.Enqueue(_stations[wi], Craft.Get("bau_holz_block"), inv, _known);
+                    TickCrafting(15f);
+                    Craft.Collect(_stations[wi], inv);
+                    int blk = inv.Count("bau_holz_block");
+                    inv.Add("schmiede", 1); inv.Add("schrott", 6); inv.Add("holzkohle", 2);
+                    PlaceStation("schmiede");
+                    int si = _stations.Count - 1;
+                    int dep = Craft.Deposit(_stations[si], inv, "schrott") + Craft.Deposit(_stations[si], inv, "holzkohle");
+                    OpenCraft(si); bool sdlg = _hud.Dialog.Visible && _hud.Dialog.Visible; CloseDialog();
+                    GD.Print($"RAUCHTEST M4: Holzblock an Werkbank {(cb ?? "ok")} → {blk}, Schmiede {_stations[si].Kind} Bestand {dep}, Dialog {sdlg}");
                     GD.Print($"RAUCHTEST M4: Rucksack + Reiter Herstellen {hdlg}, Verband {vb0} → {inv.Count("verband")}, Bausatz {kit}, Werkbank aufgestellt {placed}, Dialog {wdlg}, Bretter {(ce ?? "ok")} Ausgabe {out0}, Gepäck {br0} → {inv.Count("brett")}");
                     _smokeStations = _stations.Count(x => !x.Removed);
                 }
                 // h7) Bauen: Baumodus, Blockturm mit Kragarm, Stütze einschlagen, Einsturz, wieder aufbauen
                 {
                     var inv = _player.Inv;
-                    inv.Add("brett", 60); inv.Add("naegel", 60);
+                    inv.Add("bau_holz_block", 6); inv.Add("bau_holz_boden", 4); inv.Add("blech", 2);
                     SetBuildMode(true);
                     UpdateBuildTarget();
                     string bpr = BuildPrompt();
@@ -718,6 +730,9 @@ public partial class Main : Node3D
                     var res = _build.St.Damage(_build.PieceOfRec(_build.Recs.Count - 3), 1000f);
                     int fell = _build.Settle();
                     string e3 = _build.TryPlace(c0, BShape.Block, BMat.Holz, 0, GroundedAt(c0), inv);
+                    string up = _build.Upgrade(_build.Recs.Count - 1, inv);
+                    _build.Settle();
+                    GD.Print($"RAUCHTEST M4: Aufwerten {(up ?? "ok")} → {BaseBuilder.MatName(_build.Recs[^1].Mat)}, Halt nach Graben-Markierung {_build.Recs[^1].Grounded}");
                     SetBuildMode(false);
                     GD.Print($"RAUCHTEST M4: Bauen Prompt „{bpr[..Math.Min(40, bpr.Length)]}…“, Setzen {(e0 ?? "ok")}/{(e1 ?? "ok")}/{(e2 ?? "ok")}, Teile {built}, Stütze zerstört {res.Destroyed}, eingestürzt {fell}, neu {(e3 ?? "ok")}, jetzt {_build.Alive}");
                     _smokeBuilds = _build.Alive;
@@ -792,8 +807,9 @@ public partial class Main : Node3D
         Key("bau_drehen", Godot.Key.R);
         Key("bau_rueckbau", Godot.Key.X);
         Key("bau_reparieren", Godot.Key.G);
+        Key("bau_aufwerten", Godot.Key.U);
         Key("tagebuch", Godot.Key.J);
-        Key("slot1", Godot.Key.Key1); Key("slot2", Godot.Key.Key2); Key("slot3", Godot.Key.Key3); Key("slot4", Godot.Key.Key4);
+        Key("slot1", Godot.Key.Key1); Key("slot2", Godot.Key.Key2); Key("slot3", Godot.Key.Key3); Key("slot4", Godot.Key.Key4); Key("slot5", Godot.Key.Key5); Key("slot6", Godot.Key.Key6);
         Key("menue", Godot.Key.Escape);
         Key("leistung", Godot.Key.F3);
         Key("messlauf", Godot.Key.F4);
@@ -865,7 +881,7 @@ public partial class Main : Node3D
         foreach (var bk in _w.Bunkers) { var st = BunkerFactory.Build(_w, bk, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         for (int bi = 0; bi < _w.Bridges.Count; bi++) { var st = BridgeFactory.Build(_w, _w.Bridges[bi], _structs.Count, bi); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         { var st = RoadPropFactory.Build(_w, _structs.Count); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); RoadPropFactory.AddSignFaces(_w, _worldRoot); }
-        _build = new BaseBuilder(_w, _structs.Count); _structs.Add(_build.St); _worldRoot.AddChild(_build.St.Instantiate());
+        _build = new BaseBuilder(_w, _structs.Count) { GroundProbe = GroundedAt }; _structs.Add(_build.St); _worldRoot.AddChild(_build.St.Instantiate());
         _buildMode = false; _ghost = null;
         GD.Print($"Gebäude und Bunker: {_structs.Sum(x => x.Pieces.Count)} Bauteile, {_iw.All.Count} bewegliche Objekte, {_w.Bunkers.Count} Bunker, {swB.ElapsedMilliseconds} ms");
 
@@ -1039,10 +1055,11 @@ public partial class Main : Node3D
         {
             if (e.IsActionPressed("angriff")) { PlaceBuild(); GetViewport().SetInputAsHandled(); return; }
             if (e.IsActionPressed("bau_form")) { _bShape = (BShape)(((int)_bShape + 1) % 3); return; }
-            if (e.IsActionPressed("bau_material")) { _bMat = _bMat == BMat.Holz ? BMat.Blech : BMat.Holz; return; }
+            if (e.IsActionPressed("bau_material")) { _bMat = (BMat)(((int)_bMat + 1) % 3); return; }
             if (e.IsActionPressed("bau_drehen")) { _bRot ^= 1; return; }
             if (e.IsActionPressed("bau_rueckbau")) { BuildAction(true); return; }
             if (e.IsActionPressed("bau_reparieren")) { BuildAction(false); return; }
+            if (e.IsActionPressed("bau_aufwerten")) { UpgradeBuild(); return; }
         }
         if (e.IsActionPressed("rucksack") && !_dialogOpen) { OpenInventory(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournal(); GetViewport().SetInputAsHandled(); return; }
@@ -1050,6 +1067,8 @@ public partial class Main : Node3D
         if (e.IsActionPressed("slot2")) _player.Consume(2);
         if (e.IsActionPressed("slot3")) _player.Consume(3);
         if (e.IsActionPressed("slot4")) _player.Consume(4);
+        if (e.IsActionPressed("slot5")) _player.Consume(5);
+        if (e.IsActionPressed("slot6")) _player.Consume(6);
         if (e.IsActionPressed("leistung")) _hud.PerfVisible = !_hud.PerfVisible;
         if (e.IsActionPressed("messlauf")) StartMeasure("messlauf");
         if (e.IsActionPressed("interagieren")) BeginSearch();
@@ -1123,7 +1142,8 @@ public partial class Main : Node3D
             _player.Surv.Damage(a.Damage);
             _hud.Hurt(0.25f);
             if (_dialogOpen) CloseDialog();
-            if (_rnd.NextDouble() < 0.25) { _player.Surv.Add(EffectType.Bleeding, -1, "Zombiebiss"); _hud.Message("Blutung! Verband mit Taste 3.", _now, 4); }
+            if (_rnd.NextDouble() < 0.25) { _player.Surv.Add(EffectType.Bleeding, -1, "Zombiebiss"); _hud.Message("Blutung! Verband anlegen.", _now, 4); }
+            if (_rnd.NextDouble() < 0.15) { bool fresh = !_player.Surv.Has(EffectType.Infection); _player.Surv.Infect("Zombiebiss"); if (fresh) _hud.Message("Die Wunde entzündet sich: Infektion. Antibiotika helfen.", _now, 5); }
         }
         _player.Surv.Tick(dt, _player.Sprinting, dt * _clock.GameMinutesPerRealSecond);
         if (_player.Surv.Dead) Die();
@@ -1205,7 +1225,7 @@ public partial class Main : Node3D
         if (_tLook <= 0 || _searchId >= 0) { _tLook = 0.1f; _prompt = UpdateSearch(_searchId >= 0 ? dt : 0.1f); }
         string prompt = _prompt;
         if (_buildMode) { UpdateBuildTarget(); prompt = BuildPrompt(); }
-        { int fell = _build.Settle(); if (fell > 0) { _player.Noise(40f, 1.5f); _hud.Message($"Ohne Halt stürzen {fell} Bauteile ein!", _now, 4); } }
+        { int fell = _build.Settle(); if (fell > 0) { _player.Noise(40f, 1.5f); _hud.Message(_build.LastOverload >= 0 ? $"Überlastet! {fell} Bauteile brechen ein." : $"Ohne Halt stürzen {fell} Bauteile ein!", _now, 4); _build.LastOverload = -1; } }
         _tHud -= dt;
         if (_tHud <= 0)
         {
@@ -1406,7 +1426,7 @@ public partial class Main : Node3D
             LootedContainers = _looted.ToList(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
-            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(),
+            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(),
             RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source));
@@ -1480,6 +1500,7 @@ public partial class Main : Node3D
         _hand = d.Hand ?? new StationState { Kind = StationKind.Hand };
         if (d.Builds != null && _build.Alive == 0) foreach (var br in d.Builds) _build.Add(br);
         _known = new HashSet<string>(d.Known ?? new()); _craftedTools = d.CraftedTools;
+        if (d.Quick is { Length: 6 }) _player.Quick = d.Quick.Select(x => x != null && Inventory.Defs.ContainsKey(x) ? x : null).ToArray();
         foreach (var it in _stationIt.Values) if (GodotObject.IsInstanceValid(it.Pivot)) it.Pivot.QueueFree();
         _stationIt.Clear();
         _stations = d.Stations?.ToList() ?? new();
@@ -1700,6 +1721,7 @@ public partial class Main : Node3D
             var pc = st.Pieces[sn.GetMeta("piece").AsInt32()];
             var res = st.Damage(pc.Id, StructureDamage());
             if (res.Indestructible) { _hud.Message(pc.Mat == Mat.Facade ? "Stahlbeton. Ohne Sprengstoff kein Durchkommen." : "Zu massiv für Handwerkzeug.", _now, 2); return; }
+            if (res.Destroyed && st != _build.St) _build.MarkDirty(at);   // Bauten auf dem Gebäude prüfen
             if (res.Destroyed)
             {
                 _player.Noise(res.Collapsed > 0 ? 45f : 22f, 1.5f);
@@ -1730,8 +1752,12 @@ public partial class Main : Node3D
                 case WorldGen.DigResult.OpenedBunker: _hud.Message("Unter der Erde: eine Betondecke! Mit schwerem Werkzeug lässt sie sich durchschlagen.", _now, 6); break;
             }
             _terrain.Invalidate(vi, vj);
+            _build.MarkDirty(at);   // Bauten am Grabloch verlieren vielleicht den Boden
             _grass.Invalidate(-_w.Half + vi * WorldGen.Cell, -_w.Half + vj * WorldGen.Cell);
             _player.Noise(10f, 0.5f);
+            // Ertrag (Kap. 08: Rohstoffe aus dem Boden): Spitzhacke bricht Stein, Schaufel fördert Lehm
+            bool pick = inv.Count("spitzhacke") > 0;
+            if (GD.Randf() < (pick ? 0.55f : 0.45f)) { string got = pick ? "stein" : "lehm"; inv.Add(got, 1); _hud.Message($"+1 {Inventory.Defs[got].Name}", _now, 1.2f); }
             DigForTreasure(new Vector2(at.X, at.Z), vi, vj);
         }
     }
@@ -2194,7 +2220,10 @@ public partial class Main : Node3D
         if (li >= 0)
         {
             var pc = _build.St.Pieces[_build.PieceOfRec(li)];
-            look = $" · anvisiert: {BaseBuilder.ShapeName(_build.Recs[li].Shape)} {pc.Hp / pc.MaxHp * 100:0} % (X Rückbau, G reparieren)";
+            var lr = _build.Recs[li];
+            float load = _build.Loads().GetValueOrDefault(li);
+            var up = BaseBuilder.UpgradeCost(lr.Mat);
+            look = $" · anvisiert: {BaseBuilder.ShapeName(lr.Shape)} {BaseBuilder.MatName(lr.Mat)} {pc.Hp / pc.MaxHp * 100:0} %, Last {load:0.#}/{BaseBuilder.Capacity(lr.Mat):0} (X Rückbau, G reparieren" + (up is { } u ? $", U aufwerten: {u.n} {Inventory.Defs[u.id].Name}" : "") + ")";
         }
         return $"Bauen: {BaseBuilder.ShapeName(_bShape)} aus {BaseBuilder.MatName(_bMat)}{(_bShape == BShape.Wand ? (_bRot == 0 ? " ═" : " ║") : "")} · {cost}" + (_bValid ? " · Linksklick setzen" : $" · {_bWhy}") + look;
     }
@@ -2212,8 +2241,17 @@ public partial class Main : Node3D
     {
         int li = LookBuildRec();
         if (li < 0) { _hud.Message("Kein eigenes Bauteil anvisiert.", _now, 2); return; }
-        if (dismantle) { _build.Dismantle(li, _player.Inv); _hud.Message("Zurückgebaut, die Hälfte des Materials ist im Gepäck.", _now, 3); _player.Noise(10f, 0.5f); }
+        if (dismantle) { bool whole = _build.Dismantle(li, _player.Inv); _hud.Message(whole ? "Zurückgebaut, das Bauteil ist wieder im Rucksack." : "Zu beschädigt: nur Bruchmaterial zurück.", _now, 3); _player.Noise(10f, 0.5f); }
         else { var e = _build.Repair(li, _player.Inv); _hud.Message(e == null ? "Repariert (+50 %)." : $"Nicht möglich: {e}.", _now, 2); }
+    }
+
+    private void UpgradeBuild()
+    {
+        int li = LookBuildRec();
+        if (li < 0) { _hud.Message("Kein eigenes Bauteil anvisiert.", _now, 2); return; }
+        var e = _build.Upgrade(li, _player.Inv);
+        _hud.Message(e == null ? $"Aufgewertet: jetzt {BaseBuilder.MatName(_build.Recs[^1].Mat)}." : $"Nicht möglich: {e}.", _now, 2);
+        if (e == null) _player.Noise(14f, 0.6f);
     }
 
     private StationState StationOf(int idx) => idx < 0 ? _hand : _stations[idx];
@@ -2229,7 +2267,7 @@ public partial class Main : Node3D
             foreach (var o in Craft.Tick(st, minutes))
             {
                 var r = Craft.All.First(x => x.Out.id == o.id && x.Station == st.Kind);
-                if (st.Kind == StationKind.Werkbank && r.Category is "Werkzeug" or "Waffen") LearnByPractice();
+                if (st.Kind == StationKind.Schmiede && r.Category is "Werkzeug" or "Waffen") LearnByPractice();
             }
             UpdateStationLight(i);
         }
@@ -2244,6 +2282,7 @@ public partial class Main : Node3D
     private string RecipeLine(Recipe r) => $"{string.Join(" + ", r.In.Select(x => $"{x.n} {Inventory.Defs[x.id].Name}"))} → {r.Out.n} {Inventory.Defs[r.Out.id].Name} · {r.Minutes:0} min";
 
     /// <summary>Herstellungsdialog: Hand (idx -1) oder aufgestellte Station.</summary>
+    private string _craftFilter;
     private void OpenCraft(int idx, string note = null)
     {
         var st = StationOf(idx);
@@ -2270,16 +2309,32 @@ public partial class Main : Node3D
                 sb.Append("Ausgabe: " + string.Join(", ", st.Output.Select(x => $"{x.Value} × {Inventory.Defs[x.Key].Name}")) + (st.Output.Count >= StationState.OutputSlots ? " (voll, Station wartet)" : "") + "\n");
                 buttons.Insert(0, ("Ausgabe nehmen", () => { int n = Craft.Collect(st, inv); OpenCraft(idx, $"{n} Teile eingesteckt. Last {inv.Mass:0.0} kg."); }));
             }
-            if (st.Kind == StationKind.Lagerfeuer) sb.Append("Holz in den Rezepten ist Brennstoff.\n");
+            var acc = Craft.Accepts(st.Kind);
+            if (acc.Length > 0)
+            {
+                string stock = st.Stock.Count == 0 ? "leer" : string.Join(", ", st.Stock.Select(x => $"{x.Value} × {Inventory.Defs[x.Key].Name}"));
+                if (st.Kind == StationKind.Schmiede) sb.Append($"Schmiedebestand: {stock}. Schrott und Holzkohle werden aus dem Bestand genommen.\n");
+                else sb.Append($"Feuerstelle: {stock}. Brennzeit noch {Craft.FuelMinutes(st):0} min" + (st.Burn > 0 ? " (brennt)" : "") + ". Kochen braucht einen Kochtopf.\n");
+                foreach (var fid in acc)
+                    if (inv.Count(fid) > 0) { string fc = fid; buttons.Insert(0, ($"Einlegen: {(Craft.FireTools.Contains(fid) ? "" : "alle ")}{Inventory.Defs[fid].Name} ({inv.Count(fid)})", () => { int n = Craft.Deposit(st, inv, fc); OpenCraft(idx, $"{n} × {Inventory.Defs[fc].Name} eingelegt."); })); }
+                if (st.Stock.Count > 0) buttons.Add(("Bestand entnehmen", () => { int n = Craft.Withdraw(st, inv); OpenCraft(idx, $"{n} Teile entnommen."); }));
+            }
         }
         else
         {
             sb.Append("Herstellen aus dem Rucksack. Läuft nebenbei weiter, auch unterwegs.\n");
         }
         sb.Append($"\nGepäck {inv.Mass:0.0}/{inv.Capacity:0} kg");
-        foreach (var r in Craft.All.Where(r => r.Station == st.Kind))
+        var cats = Craft.All.Where(r => r.Station == st.Kind && (r.Knowledge == null || _known.Contains(r.Knowledge))).Select(r => r.Category).Distinct().ToList();
+        if (_craftFilter != null && !cats.Contains(_craftFilter)) _craftFilter = null;
+        if (cats.Count > 1)
         {
-            var miss = Craft.Missing(r, inv, _known);
+            buttons.Add(((_craftFilter == null ? "▸ " : "") + "Filter: alle", () => { _craftFilter = null; OpenCraft(idx); }));
+            foreach (var c in cats) { string cc = c; buttons.Add(((_craftFilter == c ? "▸ " : "") + $"Filter: {c}", () => { _craftFilter = cc; OpenCraft(idx); })); }
+        }
+        foreach (var r in Craft.All.Where(r => r.Station == st.Kind && (_craftFilter == null || r.Category == _craftFilter)))
+        {
+            var miss = Craft.Missing(r, inv, _known, 1, st);
             var rr = r;
             if (miss != null)
             {
@@ -2288,10 +2343,10 @@ public partial class Main : Node3D
                 continue;
             }
             buttons.Add(($"[{r.Category}] {r.Name}: {RecipeLine(r)}", () => { var e = Craft.Enqueue(st, rr, inv, _known); OpenCraft(idx, e == null ? $"Eingereiht: {rr.Name}." : $"Nicht möglich: {e}."); }));
-            if (Craft.Missing(r, inv, _known, 5) == null)
+            if (Craft.Missing(r, inv, _known, 5, st) == null)
                 buttons.Add(($"   … × 5", () => { var e = Craft.Enqueue(st, rr, inv, _known, 5); OpenCraft(idx, e == null ? $"Eingereiht: 5 × {rr.Name}." : $"Nicht möglich: {e}."); }));
         }
-        if (idx >= 0 && st.Queue.Count == 0 && st.Output.Count == 0)
+        if (idx >= 0 && st.Queue.Count == 0 && st.Output.Count == 0 && st.Stock.Count == 0)
             buttons.Add(("Abbauen (Bausatz zurück ins Gepäck)", () => RemoveStation(idx)));
         buttons.Add(("Schließen", CloseDialog));
         _hud.ShowDialog(idx < 0 ? "Rucksack · Herstellen" : Craft.StationName(st.Kind), sb.ToString().TrimEnd(), buttons);
@@ -2315,10 +2370,11 @@ public partial class Main : Node3D
         if (inv.Items.Count == 0) sb.Append("Der Rucksack ist leer.\n");
         if (_hand.Queue.Count > 0) sb.Append($"\nIn Arbeit: {string.Join(", ", _hand.Queue.Select(j => $"{Craft.Get(j.Recipe).Name} × {j.Count}"))}");
         var buttons = new List<(string, Action)> { ("▸ Reiter: Rucksack", () => OpenInventory()), ("Reiter: Herstellen", () => OpenCraft(-1)) };
-        void Use(string id, int slot) { if (inv.Count(id) > 0) buttons.Add(($"Benutzen: {Inventory.Defs[id].Name}", () => { _player.Consume(slot); OpenInventory(); })); }
-        Use(inv.Count("eintopf") > 0 ? "eintopf" : "konserve", 1); Use("wasser", 2); Use("verband", 3); Use("schiene", 4);
-        if (inv.Count("brunnenwasser") > 0) buttons.Add(("Trinken: Brunnenwasser (Ruhrgefahr)", () => { _player.DrinkRaw(); OpenInventory(); }));
-        foreach (var kit in new[] { "lagerfeuer", "werkbank" })
+        sb.Append("\nSchnellleiste: " + string.Join(" · ", _player.Quick.Select((q, k) => $"{k + 1} {(q == null ? "leer" : Inventory.Defs[q].Name)}")));
+        foreach (var uid in Player.Usable)
+            if (inv.Count(uid) > 0) { string uc = uid; buttons.Add(($"Benutzen: {Inventory.Defs[uid].Name}" + (uid == "brunnenwasser" ? " (Ruhrgefahr)" : ""), () => { _player.Use(uc); OpenInventory(); })); }
+        buttons.Add(("Schnellleiste belegen …", () => OpenQuickbar()));
+        foreach (var kit in Craft.Kits.Keys)
             if (inv.Count(kit) > 0) { string kc = kit; buttons.Add(($"Aufstellen: {Inventory.Defs[kit].Name}", () => PlaceStation(kc))); }
         if (inv.Count("forschungsakte") > 0 && Craft.Knowledge.Keys.Any(k => k != "schmieden" && !_known.Contains(k)))
             buttons.Add(("Lesen: Forschungsunterlagen (Wissen)", () =>
@@ -2334,6 +2390,24 @@ public partial class Main : Node3D
         Input.MouseMode = Input.MouseModeEnum.Visible;
     }
 
+    /// <summary>Schnellleiste belegen: jeder Klick legt den nächsten benutzbaren Gegenstand auf den Platz.</summary>
+    private void OpenQuickbar()
+    {
+        var q = _player.Quick;
+        var opts = new List<string> { null }; opts.AddRange(Player.Usable);
+        var buttons = new List<(string, Action)>();
+        for (int k = 0; k < q.Length; k++)
+        {
+            int kk = k;
+            string cur = q[k] == null ? "leer" : $"{Inventory.Defs[q[k]].Name} ({_player.Inv.Count(q[k])})";
+            buttons.Add(($"Platz {k + 1}: {cur} – wechseln", () => { int i = opts.IndexOf(q[kk]); q[kk] = opts[(i + 1) % opts.Count]; OpenQuickbar(); }));
+        }
+        buttons.Add(("Zurück zum Rucksack", () => OpenInventory()));
+        buttons.Add(("Schließen", CloseDialog));
+        _hud.ShowDialog("Schnellleiste", "Tasten 1–6 benutzen den belegten Gegenstand. Essen nimmt Eintopf, wenn keine Konserve da ist.", buttons);
+        _dialogOpen = true; _player.Frozen = true; Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
     private void PlaceStation(string kit)
     {
         var cam = _player.Cam;
@@ -2342,7 +2416,7 @@ public partial class Main : Node3D
         if (_w.Obstacles.Inside(p.X, p.Z, 0.6f) && !_indoors) { OpenInventory("Hier ist kein Platz zum Aufstellen."); return; }
         if (!_player.Inv.Take(kit, 1)) return;
         float y = _indoors ? _player.GlobalPosition.Y : _w.Height(p.X, p.Z);
-        var st = new StationState { Kind = kit == "lagerfeuer" ? StationKind.Lagerfeuer : StationKind.Werkbank, X = p.X, Y = y, Z = p.Z, Yaw = MathF.Atan2(-f.X, -f.Z) };
+        var st = new StationState { Kind = Craft.Kits[kit], X = p.X, Y = y, Z = p.Z, Yaw = MathF.Atan2(-f.X, -f.Z) };
         _stations.Add(st);
         BuildStation(_stations.Count - 1);
         CloseDialog();
@@ -2353,7 +2427,8 @@ public partial class Main : Node3D
     {
         var st = _stations[idx];
         st.Removed = true;
-        _player.Inv.Add(st.Kind == StationKind.Lagerfeuer ? "lagerfeuer" : "werkbank", 1);
+        _player.Inv.Add(Craft.KitOf(st.Kind), 1);
+        Craft.Withdraw(st, _player.Inv);
         if (_stationIt.Remove(idx, out var it)) it.Pivot.QueueFree();
         CloseDialog();
         _hud.Message($"{Craft.StationName(st.Kind)} abgebaut.", _now, 3);
@@ -2381,6 +2456,29 @@ public partial class Main : Node3D
             var light = new OmniLight3D { Name = "Glut", Position = new Vector3(0, 0.5f, 0), LightColor = new Color(1f, 0.55f, 0.25f), LightEnergy = 0f, OmniRange = 7f, ShadowEnabled = false };
             it.Pivot.AddChild(light);
         }
+        else if (st.Kind == StationKind.Schmiede)
+        {
+            // gemauerte Esse mit Rauchabzug, Amboss davor
+            it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.5f, -0.2f), new Vector3(1.4f, 1.0f, 1.0f), _stoneMat, "Schmiede");
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.7f, 0.12f, 0.5f), Material = _ashMat }, Position = new Vector3(0, 1.04f, -0.2f) });
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.18f, BottomRadius = 0.3f, Height = 1.6f, Material = _metalMat }, Position = new Vector3(0, 1.8f, -0.4f) });
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.55f, 0.22f, 0.25f), Material = _metalMat }, Position = new Vector3(0.95f, 0.72f, 0.4f) });
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.25f, 0.6f, 0.25f), Material = Art.Wood }, Position = new Vector3(0.95f, 0.3f, 0.4f) });
+            it.Pivot.AddChild(new OmniLight3D { Name = "Glut", Position = new Vector3(0, 1.3f, 0.1f), LightColor = new Color(1f, 0.5f, 0.2f), LightEnergy = 0f, OmniRange = 6f, ShadowEnabled = false });
+        }
+        else if (st.Kind == StationKind.Chemie)
+        {
+            it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.45f, 0), new Vector3(1.4f, 0.9f, 0.7f), _metalMat, "Chemiestation");
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.45f, 0.04f, 0.75f), Material = _ashMat }, Position = new Vector3(0, 0.92f, 0) });
+            for (int k = 0; k < 3; k++)
+                it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.06f, BottomRadius = 0.09f, Height = 0.28f, Material = new StandardMaterial3D { AlbedoColor = new Color(0.6f, 0.75f, 0.7f, 0.5f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha } }, Position = new Vector3(-0.45f + k * 0.3f, 1.08f, 0.1f) });
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.4f, 0.35f, 0.3f), Material = _metalMat }, Position = new Vector3(0.45f, 1.12f, -0.1f) });
+        }
+        else if (st.Kind == StationKind.Betonmischer)
+        {
+            it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.3f, 0), new Vector3(1.2f, 0.6f, 0.9f), _metalMat, "Betonmischer");
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.32f, BottomRadius = 0.5f, Height = 0.8f, Material = new StandardMaterial3D { AlbedoColor = new Color(0.62f, 0.4f, 0.12f), Metallic = 0.4f, Roughness = 0.6f } }, Position = new Vector3(0, 1.0f, 0), Rotation = new Vector3(0.6f, 0, 0) });
+        }
         else
         {
             it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.45f, 0), new Vector3(1.8f, 0.9f, 0.8f), Art.Wood, "Werkbank");
@@ -2395,7 +2493,7 @@ public partial class Main : Node3D
 
     private void UpdateStationLight(int idx)
     {
-        if (!_stationIt.TryGetValue(idx, out var it) || _stations[idx].Kind != StationKind.Lagerfeuer) return;
+        if (!_stationIt.TryGetValue(idx, out var it) || _stations[idx].Kind is not (StationKind.Lagerfeuer or StationKind.Schmiede)) return;
         var l = it.Pivot.GetNodeOrNull<OmniLight3D>("Glut");
         if (l != null) l.LightEnergy = _stations[idx].Queue.Count > 0 ? 1.6f : 0f;
     }

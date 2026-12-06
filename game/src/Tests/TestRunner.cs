@@ -67,6 +67,7 @@ public static class TestRunner
         Run(TreasureTest);
         Run(CraftTest);
         Run(BuildTest);
+        Run(InfectionTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -501,18 +502,38 @@ public static class TestRunner
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
     }
 
+    private static void InfectionTest()
+    {
+        // Zustände (Kapitel 02): Infektion durch Biss, schreitet fort, ab 100 % Schaden, Antibiotika senken sie, ausheilen
+        var s = new Survival();
+        s.Infect("Biss");
+        float l0 = s.InfectionLevel;
+        s.Tick(900f, false, 0);
+        float l1 = s.InfectionLevel;
+        float hpBefore = s.Health;
+        s.Tick(1200f, false, 0);
+        bool harm = s.InfectionLevel >= 100f && s.Health < hpBefore;
+        bool treated = s.TreatInfection() && s.InfectionLevel > 30f && s.InfectionLevel < 50f;
+        s.TreatInfection();
+        bool healed = !s.Has(EffectType.Infection) && !s.TreatInfection();
+        bool ok = l0 > 0 && l1 > 45f && l1 < 55f && harm && treated && healed;
+        Check("Infektion: Biss, Fortschritt, Schaden ab 100 %, Antibiotika, Ausheilen", ok, $"nach 15 min {l1:0} %, Behandlung −60");
+    }
+
     private static void BuildTest()
     {
-        // Bauen (Kapitel 04 Probe): Plattform auskragen, Stütze entfernen, Einsturz; Material, Rückbau, Reparatur
+        // Bauen (Kapitel 04 Probe): Plattform auskragen, Stütze entfernen, Einsturz; Bauteile aus Stationen, Rückbau, Reparatur,
+        // Aufwerten, Traglast, Halt nach Graben neu prüfen
         var problems = new List<string>();
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         var bb = new BaseBuilder(w, 999);
         var inv = new Inventory();
-        inv.Add("brett", 200); inv.Add("naegel", 200); inv.Add("blech", 20);
-        int b0 = inv.Count("brett");
+        bool rawRefused = new BaseBuilder(w, 997).TryPlace((0, 100, 0), BShape.Block, BMat.Holz, 0, true, new Inventory { }) != null;
+        inv.Add("bau_holz_block", 10); inv.Add("bau_holz_boden", 10); inv.Add("bau_holz_wand", 2); inv.Add("bau_blech_boden", 4);
+        inv.Add("bau_beton_block", 8); inv.Add("brett", 2); inv.Add("blech", 2); inv.Add("betonmischung", 2);
         // Stütze: 3 Blöcke übereinander auf dem Boden
         for (int y = 0; y < 3; y++) { var e = bb.TryPlace((0, 100 + y, 0), BShape.Block, BMat.Holz, 0, y == 0, inv); if (e != null) problems.Add("Stütze: " + e); }
-        bool booked = inv.Count("brett") == b0 - 12;
+        bool booked = inv.Count("bau_holz_block") == 7;
         // Holzplattform auf Höhe 102 auskragend: 3 Felder gehen, das 4. nicht
         for (int x = 1; x <= 3; x++) { var e = bb.TryPlace((x, 102, 0), BShape.Platte, BMat.Holz, 0, false, inv); if (e != null) problems.Add($"Kragarm {x}: " + e); }
         bool limit = bb.TryPlace((4, 102, 0), BShape.Platte, BMat.Holz, 0, false, inv) != null;
@@ -520,29 +541,55 @@ public static class TestRunner
         bool steel = bb.TryPlace((4, 102, 0), BShape.Platte, BMat.Blech, 0, false, inv) == null && bb.TryPlace((5, 102, 0), BShape.Platte, BMat.Blech, 0, false, inv) == null;
         // freischwebend unmöglich
         bool floating = bb.TryPlace((20, 110, 20), BShape.Block, BMat.Holz, 0, false, inv) != null;
+        int stillStanding = bb.Settle();   // Last der Plattform liegt unter der Tragfähigkeit
         int before = bb.Alive;
-        // Hindernis für Zombies vorhanden
         bool obst = w.Obstacles.Inside(0.5f, 0.5f);
         // Stütze am Boden einschlagen → alles darüber stürzt ein
         bb.St.Kill(bb.PieceOfRec(0));
         int fell = bb.Settle();
-        bool collapse = before == 8 && bb.Alive == 0 && fell == 7;
+        bool collapse = stillStanding == 0 && before == 8 && bb.Alive == 0 && fell == 7;
         bool obstGone = !w.Obstacles.Inside(0.5f, 0.5f);
         // Rückbau und Reparatur
         var e2 = bb.TryPlace((10, 100, 10), BShape.Wand, BMat.Holz, 1, true, inv);
         int idx = bb.Recs.Count - 1;
-        int br = inv.Count("brett");
         var pc = bb.St.Pieces[bb.PieceOfRec(idx)];
         pc.Hp = 50;
-        bool repair = bb.Repair(idx, inv) == null && pc.Hp == 150 && inv.Count("brett") == br - 1;
-        bb.Dismantle(idx, inv);
-        bool dismantle = e2 == null && inv.Count("brett") == br - 1 + 1 && !bb.Occupied((10, 100, 10)) && bb.Settle() == 0;
+        bool repair = bb.Repair(idx, inv) == null && pc.Hp == 150 && inv.Count("brett") == 1;
+        int walls = inv.Count("bau_holz_wand");
+        bool whole = bb.Dismantle(idx, inv);
+        bool dismantle = e2 == null && whole && inv.Count("bau_holz_wand") == walls + 1 && !bb.Occupied((10, 100, 10)) && bb.Settle() == 0;
+        // Aufwerten: Holz → Blech → Beton, dann Schluss
+        bb.TryPlace((40, 100, 40), BShape.Block, BMat.Holz, 0, true, inv);
+        int ui = bb.Recs.Count - 1;
+        string u1 = bb.Upgrade(ui, inv); int ui2 = bb.Recs.Count - 1;
+        bool needMix = inv.Count("betonmischung") == 2;
+        string u2 = bb.Upgrade(ui2, inv); int ui3 = bb.Recs.Count - 1;
+        string u3 = bb.Upgrade(ui3, inv);
+        bb.Settle();
+        bool upgrade = u1 == null && u2 == null && u3 != null && needMix && inv.Count("blech") == 0 && inv.Count("betonmischung") == 0
+                       && bb.Recs[ui3].Mat == BMat.Beton && bb.Recs[ui3].Alive && bb.Occupied((40, 100, 40)) && bb.Alive == 1;
+        // Traglast: Holzsockel unter 5 Betonblöcken bricht, alles darüber stürzt
+        bb.TryPlace((50, 100, 50), BShape.Block, BMat.Holz, 0, true, inv);
+        for (int y = 1; y <= 5; y++) bb.TryPlace((50, 100 + y, 50), BShape.Block, BMat.Beton, 0, false, inv);
+        float loadWood = bb.Loads().GetValueOrDefault(bb.Recs.Count - 6);
+        int over = bb.Settle();
+        bool load = loadWood > BaseBuilder.Capacity(BMat.Holz) && over == 6 && !bb.Occupied((50, 103, 50));
+        // Betonsäule trägt dieselbe Last
+        bb.TryPlace((52, 100, 52), BShape.Block, BMat.Beton, 0, true, inv);
+        for (int y = 1; y <= 2; y++) bb.TryPlace((52, 100 + y, 52), BShape.Block, BMat.Beton, 0, false, inv);
+        load &= bb.Settle() == 0 && bb.Occupied((52, 102, 52));
+        // Graben unter dem Fuß: Halt neu prüfen
+        bb.GroundProbe = c => !(c.x == 52 && c.z == 52);
+        bb.MarkDirty(new Godot.Vector3(52, 100, 52));
+        int dug = bb.Settle();
+        bool reground = dug == 3 && !bb.Occupied((52, 101, 52)) && bb.Occupied((40, 100, 40));
+        bb.GroundProbe = null;
         // Speichern/Laden
         var bb2 = new BaseBuilder(w, 998);
-        bb.TryPlace((30, 100, 30), BShape.Block, BMat.Blech, 0, true, inv);
         foreach (var r in bb.Export()) bb2.Add(r);
-        bool save = bb2.Alive == 1 && bb2.Occupied((30, 100, 30));
-        if (!booked) problems.Add("Material nicht gebucht");
+        bool save = bb2.Alive == bb.Alive && bb2.Occupied((40, 100, 40)) && bb2.Recs.Last(r => r.Alive).Mat == BMat.Beton;
+        if (!rawRefused) problems.Add("Bauen ohne hergestelltes Bauteil möglich");
+        if (!booked) problems.Add("Bauteil nicht gebucht");
         if (!limit) problems.Add("Holz kragt zu weit aus");
         if (!steel) problems.Add("Blech trägt nicht weiter");
         if (!floating) problems.Add("Bauen in der Luft möglich");
@@ -550,9 +597,12 @@ public static class TestRunner
         if (!collapse) problems.Add($"Einsturz falsch ({before} → {bb.Alive}, {fell})");
         if (!repair) problems.Add("Reparatur falsch");
         if (!dismantle) problems.Add("Rückbau falsch");
+        if (!upgrade) problems.Add($"Aufwerten falsch ({u1}/{u2}/{u3})");
+        if (!load) problems.Add($"Traglast falsch (Last {loadWood:0.0}, gebrochen {over})");
+        if (!reground) problems.Add($"Halt nach Graben falsch ({dug})");
         if (!save) problems.Add("Speichern falsch");
-        Check("Bauen: Material, Halt und Kragarm (Holz 3, Blech 5), Einsturz nach Stützenverlust, Hindernis, Rückbau, Reparatur, Speichern", problems.Count == 0,
-            problems.Count == 0 ? $"Plattform 5 Felder, Einsturz {fell} Teile" : string.Join("; ", problems.Take(5)));
+        Check("Bauen: Bauteile aus Stationen, Halt und Kragarm (Holz 3, Blech 5), Einsturz, Traglast, Halt nach Graben, Hindernis, Rückbau, Reparatur, Aufwerten, Speichern", problems.Count == 0,
+            problems.Count == 0 ? $"Plattform 5 Felder, Einsturz {fell} Teile, Überlast {over} Teile, nach Graben {dug}" : string.Join("; ", problems.Take(6)));
     }
 
     private static void CraftTest()
@@ -582,32 +632,67 @@ public static class TestRunner
         bool collect = got == 4 && inv.Count("brett") == 4 && wb.Output.Count == 0 && Craft.Collect(wb, inv) == 0;
         // volle Ausgabe: 6 verschiedene Ausgaben belegt → neues Rezept wartet ohne Verlust
         for (int k = 0; k < StationState.OutputSlots; k++) wb.Output["x" + k] = 1;
-        Craft.Enqueue(wb, Craft.Get("rohr"), inv, known);
+        inv.Add("holz", 2);
+        Craft.Enqueue(wb, Craft.Get("brett"), inv, known);
         Craft.Tick(wb, 100f);
-        bool full = wb.Queue.Count == 1 && !wb.Output.ContainsKey("rohr");
+        bool full = wb.Queue.Count == 1 && !wb.Output.ContainsKey("brett");
         wb.Output.Clear();
         Craft.Tick(wb, 100f);
-        full &= wb.Output.GetValueOrDefault("rohr") == 1 && wb.Queue.Count == 0;
-        // Wissen
+        full &= wb.Output.GetValueOrDefault("brett") == 4 && wb.Queue.Count == 0;
+        // Schmiede: Schrott und Holzkohle kommen aus dem Materialbestand, nicht aus dem Gepäck
+        var sm = new StationState { Kind = StationKind.Schmiede };
         inv.Add("holzkohle", 5);
-        bool locked = Craft.Enqueue(wb, Craft.Get("vorschlaghammer"), inv, known) != null;
+        bool noStock = Craft.Missing(Craft.Get("rohr"), inv, known, 1, sm) != null;
+        int dep = Craft.Deposit(sm, inv, "schrott") + Craft.Deposit(sm, inv, "holzkohle");
+        bool stock = noStock && dep == 15 && inv.Count("schrott") == 0 && Craft.Enqueue(sm, Craft.Get("rohr"), inv, known) == null
+                     && sm.Stock.GetValueOrDefault("schrott") == 7 && sm.Stock.GetValueOrDefault("holzkohle") == 4;
+        Craft.Tick(sm, 100f);
+        stock &= sm.Output.GetValueOrDefault("rohr") == 1;
+        // Wissen
+        bool locked = Craft.Enqueue(sm, Craft.Get("vorschlaghammer"), inv, known) != null;
         known.Add("schmieden");
-        locked &= Craft.Enqueue(wb, Craft.Get("vorschlaghammer"), inv, known) == null;
+        locked &= Craft.Enqueue(sm, Craft.Get("vorschlaghammer"), inv, known) == null;
+        int back = Craft.Withdraw(sm, inv);
+        stock &= back > 0 && sm.Stock.Count == 0;
+        // Lagerfeuer: Kochen braucht Kochtopf und Brennstoff; Brennzeit wird verbraucht
+        var lf = new StationState { Kind = StationKind.Lagerfeuer };
+        inv.Add("brunnenwasser", 2);
+        bool needPot = Craft.Missing(Craft.Get("abkochen"), inv, known, 1, lf) != null;
+        inv.Add("kochtopf", 1); inv.Add("holz", 2);
+        bool fire = needPot && Craft.Deposit(lf, inv, "kochtopf") == 1 && Craft.Deposit(lf, inv, "kochtopf") == 0 && Craft.Deposit(lf, inv, "holz") > 0;
+        float fuel0 = Craft.FuelMinutes(lf);
+        fire &= Craft.Enqueue(lf, Craft.Get("abkochen"), inv, known) == null;
+        Craft.Tick(lf, Craft.Get("abkochen").Minutes + 1f);
+        fire &= lf.Output.GetValueOrDefault("wasser") > 0 && Craft.FuelMinutes(lf) < fuel0;
+        // ohne Brennstoff steht das Feuer still
+        var cold = new StationState { Kind = StationKind.Lagerfeuer };
+        cold.Stock["kochtopf"] = 1;
+        inv.Add("brunnenwasser", 1);
+        Craft.Enqueue(cold, Craft.Get("abkochen"), inv, known);
+        Craft.Tick(cold, 100f);
+        fire &= cold.Output.Count == 0 && cold.Queue.Count == 1;
         // Hand: Ergebnis direkt ins Gepäck, falsche Station abgelehnt
         var hand = new StationState { Kind = StationKind.Hand };
         inv.Add("stoff", 2);
         Craft.Enqueue(hand, Craft.Get("verband"), inv, known);
         Craft.Tick(hand, 10f, inv);
         bool handOk = inv.Count("verband") == 1 && Craft.Enqueue(hand, Craft.Get("brett"), inv, known) != null;
+        // Bauteile gibt es nur an Stationen, nie aus der Hand
+        bool parts = Craft.All.Where(r => r.Out.id.StartsWith("bau_")).All(r => r.Station != StationKind.Hand)
+                     && Craft.All.Any(r => r.Out.id == "bau_beton_block" && r.Station == StationKind.Betonmischer);
         if (!booked) problems.Add("Zutaten nicht gebucht");
         if (!part) problems.Add("Fortschritt falsch");
         if (!refund) problems.Add("Rückgabe falsch");
         if (!collect) problems.Add("Ausgabe falsch");
         if (!full) problems.Add("volle Ausgabe falsch");
+        if (!stock) problems.Add("Schmiedebestand falsch");
         if (!locked) problems.Add("Wissenssperre falsch");
+        if (!fire) problems.Add("Lagerfeuer (Brennstoff/Kochtopf) falsch");
         if (!handOk) problems.Add("Handarbeit falsch");
-        Check("Herstellung: Rezepte, Buchung, Fortschritt, Abbruch mit Rückgabe, Ausgabe, volle Ausgabe, Wissen", problems.Count == 0,
-            problems.Count == 0 ? $"{Craft.All.Length} Rezepte an 3 Stationen" : string.Join("; ", problems.Take(5)));
+        if (!parts) problems.Add("Bauteile nicht an Stationen");
+        int stations = Craft.All.Select(r => r.Station).Distinct().Count();
+        Check("Herstellung: Rezepte, Buchung, Fortschritt, Abbruch, Ausgabe, Schmiedebestand, Lagerfeuer mit Brennstoff und Kochtopf, Wissen, Bauteile an Stationen", problems.Count == 0,
+            problems.Count == 0 ? $"{Craft.All.Length} Rezepte an {stations} Stationen" : string.Join("; ", problems.Take(5)));
     }
 
     private static void TreasureTest()

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace LordSurvival.Actors;
 
-public enum EffectType { Bleeding, Sprain, Fracture, Exhaustion, Dysentery, WellFed }
+public enum EffectType { Bleeding, Sprain, Fracture, Exhaustion, Dysentery, WellFed, Infection }
 
 public sealed class Effect
 {
@@ -11,6 +11,7 @@ public sealed class Effect
     public float Remaining;      // Sekunden Echtzeit, <0 = bis Behandlung
     public int Stacks = 1;
     public string Source = "";
+    public float Level;          // Infektion: Fortschritt 0..100
 }
 
 /// <summary>Versorgung und Zustände der Spielfigur (Kapitel 02). Aktuelle und maximale Werte getrennt.</summary>
@@ -30,6 +31,7 @@ public sealed class Survival
             if (Food < 20) m -= 25;
             if (Water < 20) m -= 25;
             if (Has(EffectType.Exhaustion)) m -= 15;
+            if (InfectionLevel > 50) m -= 20;
             return MathF.Max(25, m);
         }
     }
@@ -37,6 +39,27 @@ public sealed class Survival
     public bool Dead => Health <= 0;
 
     public bool Has(EffectType t) => Effects.Exists(e => e.Type == t);
+    public float InfectionLevel => Effects.Find(e => e.Type == EffectType.Infection)?.Level ?? 0f;
+    /// <summary>Infektion schreitet fort: 0 → 100 in etwa 30 Minuten Echtzeit; ab 100 kostet sie Gesundheit.</summary>
+    public const float InfectionRate = 100f / 1800f;
+
+    /// <summary>Biss: Infektion beginnen oder verschlimmern (+8).</summary>
+    public void Infect(string source)
+    {
+        var e = Effects.Find(x => x.Type == EffectType.Infection);
+        if (e == null) Effects.Add(new Effect { Type = EffectType.Infection, Remaining = -1, Source = source, Level = 1f });
+        else { e.Level = MathF.Min(100f, e.Level + 8f); e.Source = source; }
+    }
+
+    /// <summary>Antibiotika: senkt die Infektion um 60; unter 0 ist sie ausgeheilt. Gibt false zurück, wenn keine besteht.</summary>
+    public bool TreatInfection(float amount = 60f)
+    {
+        var e = Effects.Find(x => x.Type == EffectType.Infection);
+        if (e == null) return false;
+        e.Level -= amount;
+        if (e.Level <= 0) Effects.Remove(e);
+        return true;
+    }
 
     public void Add(EffectType t, float seconds, string source, int maxStacks = 3)
     {
@@ -88,6 +111,10 @@ public sealed class Survival
             {
                 case EffectType.Bleeding: Damage(0.6f * e.Stacks * dt); break;
                 case EffectType.Dysentery: Damage(0.05f * dt); break;
+                case EffectType.Infection:
+                    e.Level = MathF.Min(100f, e.Level + InfectionRate * dt);
+                    if (e.Level >= 100f) Damage(0.3f * dt);
+                    break;
             }
             if (e.Remaining > 0)
             {
@@ -96,7 +123,7 @@ public sealed class Survival
             }
         }
 
-        bool fed = Food > 50 && Water > 50 && !Has(EffectType.Bleeding);
+        bool fed = Food > 50 && Water > 50 && !Has(EffectType.Bleeding) && InfectionLevel < 50;
         if (fed && Health < HealthMax) Health = MathF.Min(HealthMax, Health + 0.18f * dt);
     }
 
@@ -108,6 +135,7 @@ public sealed class Survival
         EffectType.Exhaustion => "Erschöpfung",
         EffectType.Dysentery => "Ruhr",
         EffectType.WellFed => "Satt",
+        EffectType.Infection => "Infektion",
         _ => t.ToString(),
     };
 
@@ -118,6 +146,7 @@ public sealed class Survival
         EffectType.Fracture => "Schiene",
         EffectType.Exhaustion => "Pause, essen, trinken",
         EffectType.Dysentery => "abgekochtes Wasser, Zeit",
+        EffectType.Infection => "Antibiotika (Chemiestation)",
         _ => "",
     };
 }

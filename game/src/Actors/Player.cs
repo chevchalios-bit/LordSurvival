@@ -383,29 +383,62 @@ public partial class Player : CharacterBody3D
         else Message?.Invoke("Brunnenwasser getrunken. Durst +30. Abkochen am Lagerfeuer wäre sicherer.");
     }
 
+    /// <summary>Schnellleiste (Kapitel 06): 6 Plätze, frei belegbar im Rucksack.</summary>
+    public string[] Quick = { "konserve", "wasser", "verband", "schiene", null, null };
+    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "verband", "schiene", "antibiotika" };
+
+    /// <summary>Taste 1–6: belegten Gegenstand benutzen (Essen ersetzt Konserve durch Eintopf, wenn vorhanden).</summary>
     public void Consume(int slot)
     {
-        switch (slot)
+        if (slot < 1 || slot > Quick.Length || Quick[slot - 1] == null) { Message?.Invoke($"Platz {slot} ist leer. Im Rucksack belegen."); return; }
+        string id = Quick[slot - 1];
+        if (id == "konserve" && Inv.Count("konserve") == 0 && Inv.Count("eintopf") > 0) id = "eintopf";
+        Use(id);
+    }
+
+    public void Use(string id)
+    {
+        switch (id)
         {
-            case 1:
+            case "eintopf":
                 if (Inv.Take("eintopf")) { Surv.Food = MathF.Min(100, Surv.Food + 60); Surv.Water = MathF.Min(100, Surv.Water + 15); Message?.Invoke("Eintopf gegessen. Hunger +60, Durst +15."); }
-                else if (Inv.Take("konserve")) { Surv.Food = MathF.Min(100, Surv.Food + 35); Message?.Invoke("Konserve gegessen. Hunger +35."); }
+                else Message?.Invoke("Kein Eintopf dabei.");
+                break;
+            case "konserve":
+                if (Inv.Take("konserve")) { Surv.Food = MathF.Min(100, Surv.Food + 35); Message?.Invoke("Konserve gegessen. Hunger +35."); }
                 else Message?.Invoke("Keine Konserve dabei.");
                 break;
-            case 2:
+            case "wasser":
                 if (Inv.Take("wasser")) { Surv.Water = MathF.Min(100, Surv.Water + 40); Message?.Invoke("Wasser getrunken. Durst +40."); }
                 else Message?.Invoke("Kein Wasser dabei.");
                 break;
-            case 3:
+            case "brunnenwasser":
+                if (Inv.Count("brunnenwasser") > 0) DrinkRaw(); else Message?.Invoke("Kein Brunnenwasser dabei.");
+                break;
+            case "verband":
                 if (!Surv.Has(EffectType.Bleeding)) { Message?.Invoke("Keine Blutung zu behandeln."); break; }
                 if (Inv.Take("verband")) { Surv.Remove(EffectType.Bleeding); Surv.Health = MathF.Min(Surv.HealthMax, Surv.Health + 8); Message?.Invoke("Verband angelegt. Blutung gestoppt."); }
                 else Message?.Invoke("Kein Verband dabei. Stoff findet sich in Häusern.");
                 break;
-            case 4:
+            case "schiene":
                 if (!Surv.Has(EffectType.Fracture) && !Surv.Has(EffectType.Sprain)) { Message?.Invoke("Nichts zu schienen."); break; }
                 if (Inv.Take("schiene")) { Surv.Remove(EffectType.Fracture); Surv.Remove(EffectType.Sprain); Message?.Invoke("Schiene angelegt."); }
                 else Message?.Invoke("Keine Schiene dabei.");
                 break;
+            case "antibiotika":
+                UseAntibiotics();
+                break;
+            default:
+                Message?.Invoke("Das lässt sich nicht direkt benutzen.");
+                break;
         }
+    }
+
+    private void UseAntibiotics()
+    {
+        if (!Surv.Has(EffectType.Infection)) { Message?.Invoke("Keine Infektion zu behandeln."); return; }
+        if (!Inv.Take("antibiotika")) { Message?.Invoke("Keine Antibiotika dabei. Herstellen an der Chemiestation."); return; }
+        Surv.TreatInfection();
+        Message?.Invoke(Surv.Has(EffectType.Infection) ? $"Antibiotika genommen. Infektion noch {Surv.InfectionLevel:0} %." : "Antibiotika genommen. Die Infektion ist ausgeheilt.");
     }
 }

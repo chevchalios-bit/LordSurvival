@@ -82,6 +82,7 @@ public sealed class SaveData
     public List<StationState> Stations = new();
     public List<string> Known = new();
     public int CraftedTools;
+    public string[] Quick;
     public int MapSerial;
     public List<string> ChallengesDone = new();
     public List<int> Discovered = new();
