@@ -111,7 +111,7 @@
  "skaliert": 1.0,
  "echtlaenge_m": null,
  "laenge_mod_m": null,
- "hinweis_skala": "Nicht skaliert: Schaftlage im Modell unklar (MP9 303 mm eingeklappt / 523 mm ausgezogen, Modell 401 mm). Entscheidung beim Waffen-Designer.",
+ "hinweis_skala": "Bezug Lauf 130 mm: Muendung bis Magazinschacht im Modell ca. 130-135 mm, passt -> nicht skaliert",
  "rezepte": {
   "gunHandgunT3BTMP9": {
    "zeit_s": 90.0,

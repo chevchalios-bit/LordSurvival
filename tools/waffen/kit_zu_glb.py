@@ -69,13 +69,13 @@ def konvertiere(D,SG,N,E,basis_name,unter,pm={}):
         blank=(art_o=='blank')
         # QS 6.12. 19:28: bruenierter/phosphatierter Stahl dunkel und neutral (sRGB ~45-60, +-8 %), kein Chrom (Rauheit >=0,45).
         # 'blank' (Messing, Patronen, Lords Lackier-Varianten Chrom/Gold) behaelt Farbe, Rauheit >=0,28.
-        rau_min_met=0.28 if blank else K.get('stahl_rau_min',0.45)
+        rau_min_met=0.28 if blank else K.get('stahl_rau_min',0.55)
         rau_min_nm={'gummi':0.8,'stoff':0.85,'holz':0.55,'kunststoff':0.5}.get(art_o,0.55)
         rau=np.where(ist_met,np.maximum(rau,rau_min_met),np.maximum(rau,rau_min_nm))
         met=np.where(ist_met,np.clip(met,0.75,0.9),0.0)
         if not blank and ist_met.any():
             bl=lin(np.clip(basis,0,1)); grau=(0.2126*bl[...,0]+0.7152*bl[...,1]+0.0722*bl[...,2])
-            ziel=float(lin(np.float32(K.get('stahl_helligkeit',56)/255))); ist=float(grau[ist_met].mean())
+            ziel=float(lin(np.float32(K.get('stahl_helligkeit',90)/255))); ist=float(grau[ist_met].mean())
             f=min(1.0,ziel/max(ist,1e-6)); basis=np.where(ist_met[...,None],srgb((grau*f)[...,None].repeat(3,-1)),basis)
         basis=np.where(ist_met[...,None],basis,d[...,:3])
     else:

@@ -111,7 +111,7 @@
  "skaliert": 1.0,
  "echtlaenge_m": null,
  "laenge_mod_m": null,
- "hinweis_skala": "Nicht skaliert: Schaftlage unklar (MP5A5 550 mm eingeschoben / 700 mm ausgezogen, Modell 623 mm). Entscheidung beim Waffen-Designer.",
+ "hinweis_skala": "Bezug Lauf 225 mm: im Modell ca. 227 mm (Muendung bis Magazin-Oberkante vorn) -> nicht skaliert",
  "rezepte": {
   "gunHandgunT3HkMP5A5": {
    "zeit_s": 90.0,

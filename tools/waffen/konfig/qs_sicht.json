@@ -6,15 +6,15 @@
   ],
   "A6": [
    true,
-   "Schattenseiten dunkelgrau, nicht schwarz; Holz und Brünierung bleiben im Seitenbild lesbar."
+   "Stahl im Licht 44–75, Kanten und Nieten lesbar; Schattenseiten dunkelgrau, nicht schwarz."
   ],
   "A8": [
    true,
    "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
   ],
   "A9": [
-   false,
-   "OFFEN P1: Mit TA-Licht v2 wirkt die Oberseite des Stahls im Anschlagbild blau, weil sich der Himmel spiegelt: B/G 1,36 oben und 1,28 rechts, erlaubt sind ±8 %. In der Seitenansicht liegt B/G bei 1,10. Die Albedo ist neutral grau, die Rauheit ≥0,45. Rauheit und Spiegelanteil bzw. Umgebungslicht sind beim TA angefragt."
+   true,
+   "Neue Stahlregel (TA 6.12., Variante a): Rauheit ≥0,55, Albedo neutral sRGB ≈90. Im Endbild Anschlag oben 57/60/69, B/G 1,16 (TA-Ausnahme für Flächen zum Himmel ≤1,20); Seite Gehäuse 74/76/80 B/G 1,05, Laufmantel 44/45/47 B/G 1,04. Kein Chrom, Holz braun, nichts glüht."
   ],
   "B3": [
    true,
@@ -38,7 +38,7 @@
   ],
   "B8": [
    true,
-   "Gegenlicht (Mündung zur Sonne), Seite, Durchsicht links/rechts/unten angesehen: kein Himmel scheint durch Gehäuse, Laufmantel, Gurtkasten oder Deckel. Die Kühlschlitze des Laufmantels sind nur Textur (P2, im Katalog vermerkt), deshalb gibt es dort keine Durchsicht."
+   "Gegenlicht und Seite sind jetzt bildfüllend (Abstand 0,42 × Länge), die Untensicht näher. Im Gegenlicht sieht man durch die ovalen Kühllöcher und den unteren Schlitz des Laufmantels: innen den Lauf, daneben schmale Himmelsstreifen. Das entspricht dem echten MG42, dessen Laufmantel durchbrochen ist. Es fehlen keine Flächen. Gehäuse, Deckel, Gurtkasten, Abzugsbügel und Auswurf sind dicht."
   ]
  },
  "g17gen5": {
