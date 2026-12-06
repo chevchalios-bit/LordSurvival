@@ -153,8 +153,9 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-22 | P2 | M4 Block II 11,5″ frei (Lauf 0,295/0,292, gesamt 0,651 ≈−4 %): Soll für Höhe mit Magazin (Magazinart) und Schaft fehlt; Höhe 0,216 gegen erwartet 0,23–0,24 – über −5 % = P1. | Waffen-Umwandlung |
 | M-23 | erledigt / P2 | MP9/MP9N: Gehäuse 0,282 (eingeklappt 0,319 ≈ +5 %), Lauf ≈0,14 außen geschätzt; Abweichung nur im ausgezogenen Schaft 0,401 statt 0,523 → „Mod-Schaft (kurz)“, P2 Standardschaft. | Waffen-Umwandlung |
 | M-24 | P1 | M1911: Grundgehäuse 0,216 = Government, Höhe 0,146 (+4,3 %). Lauf +6,3 % (Kompensator-Ansatz) und Nachtvisier (Höhe 0,151) als Mod-Teile benennen, Griffschalen ebenso; bis dahin gesperrt, nicht skalieren. | Waffen-Umwandlung |
-| M-25 | P2 | Fab-Ambosse: Bahn amboss_1 0,70, amboss_3 0,66; Soll als Station 0,75–0,80 (Knöchelhöhe bei 1,80) → Klotz höher. amboss_2 (0,26, ohne Klotz) nur Deko/Beute. | Asset |
+| M-25 | frei mit Auflage (Ober-QS 00:31) | Fab-Ambosse: Bahn amboss_1 0,70, amboss_3 0,66; Soll als Station 0,75–0,80 (Knöchelhöhe bei 1,80) → Klotz höher. amboss_2 (0,26, ohne Klotz) nur Deko/Beute. | Asset |
 | M-26 | gesperrt | Fab backofen_gross_rostig etwa doppelt zu groß (Ofenfenster 0,72 m, Faktor ≈×0,6): zurückgestellt, nicht verwenden. | Asset |
+| M-27 | P2 | Fab-Werkbänke (1,67 × 0,98 bzw. 1,12 × 0,81) belegen 2 Felder: beim Setzen beide Felder reservieren (Vorbild Werkbank 2×2×1 bzw. 2×1). | Spiel-Thread, Code |
 
 ## 6. Werkzeug
 
