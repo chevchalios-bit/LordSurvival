@@ -19,6 +19,7 @@ varying float g_cap;   // 1 auf Stumpfkappen: Wundfläche wird prozedural gezeic
 varying vec2 g_hole;   // Öffnungen in der Kappe: COLOR.g (Tiefe 0–1), COLOR.b (Art)
 varying float g_creg;  // Bereich der Kappe (0 Hals … 9)
 varying float g_mask;  // Bitmaske der abgetrennten Bereiche (für den Blutsaum am Schnitt)
+varying float g_amp;   // R5: Reliefhöhe je Kappengröße (COLOR.a 0,8–1 auf Kappen: Hals/Arm/Bein)
 varying float g_cloth; // 1 = Stoff am Schnitt (COLOR.a 0,5): reißt in Fransen aus, statt als Dreieckszacken zu stehen
 
 float g_hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
@@ -106,8 +107,8 @@ float gore_relief(vec2 uv, vec3 gp, float creg) {
 	vec2 d = (uv - GORE_CAP_C) / GORE_CAP_R; float r = length(d);
 	vec3 g = gore_groups(d, gp, creg);
 	float base = (g_hash(vec3(g.z, creg, 7.0)) - 0.5) * 0.007;
-	float edge = smoothstep(0.0, 0.09, g.y - g.x);
-	float h = base + 0.0035 * edge - 0.002;
+	float edge = smoothstep(0.0, 0.16, g.y - g.x);
+	float h = base + 0.004 * edge - 0.0025;   // R5: Faszienspalt als breite Rinne statt Strich
 	float clot = smoothstep(0.58, 0.74, g_fbm(gp * 13.0 + 7.7)) * smoothstep(0.35, 0.8, r);
 	h += clot * 0.0045 + (g_fbm(gp * 70.0) - 0.5) * 0.0015;
 	h *= smoothstep(0.25, 0.36, r) * (1.0 - smoothstep(0.9, 0.99, r));
@@ -131,42 +132,48 @@ void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp,
 	// Muskel: wenige große Muskelgruppen je Körperteil (gewichtetes Voronoi, Lage anatomisch, +y = vorn),
 	// Faszien als dünne, unregelmäßige, unterbrochene Säume; innerhalb der Gruppe feine Faserpunkte.
 	vec3 gg = gore_groups(d, gp, creg); float f1 = gg.x, f2 = gg.y; int gi = int(gg.z + 0.5); int creg_i = int(creg + 0.5);
-	float fw = 0.008 + g_noise(gp * 40.0) * 0.018;                                         // ungleich breit
-	float fascia = (1.0 - smoothstep(fw, fw + 0.02, f2 - f1)) * smoothstep(0.35, 0.6, g_noise(gp * 26.0 + 4.0));   // unterbrochen
+	float fw = 0.02 + g_noise(gp * 40.0) * 0.03;   // R5: breiter, Spalt mit hellen Faszienflanken statt schwarzer Linie                                         // ungleich breit
+	float fascia = (1.0 - smoothstep(fw, fw + 0.025, f2 - f1)) * mix(0.45, 1.0, smoothstep(0.35, 0.6, g_noise(gp * 26.0 + 4.0)));   // R5: durchgehend, stellenweise dünner
 	float tint = g_hash(vec3(float(gi), creg, 3.0));
 	float fib = g_noise(gp * 300.0);
-	vec3 muscle = mix(vec3(0.06, 0.0065, 0.005), vec3(0.115, 0.014, 0.011), tint * 0.55 + n * 0.45);   // frisch, dunkelrot (QS R3: Hals ≤110 R bei Tageslicht)
+	vec3 muscle = mix(vec3(0.055, 0.006, 0.005), vec3(0.13, 0.018, 0.013), tint * 0.7 + n * 0.3);   // R5: Gruppen deutlicher verschieden (Bein wirkte einfarbig)   // frisch, dunkelrot (QS R3: Hals ≤110 R bei Tageslicht)
 	muscle *= 0.85 + fib * 0.25;
-	vec3 c = mix(muscle, vec3(0.17, 0.06, 0.05), fascia * 0.35);
+	// R5: Maserung im Muskelbauch (Faserbündel-Schatten + feine Fettstreifen), damit große Kappen nicht einfarbig wirken
+	float marb = smoothstep(0.72, 0.84, g_noise(gp * 70.0 + vec3(tint * 9.0)));
+	muscle = mix(muscle * (0.75 + 0.5 * g_noise(gp * 18.0 + 1.3)), vec3(0.19, 0.09, 0.065), marb * 0.35);
+	float gap = 1.0 - smoothstep(0.0, 0.012, f2 - f1);
+	vec3 c = mix(muscle, vec3(0.2, 0.09, 0.08), fascia * 0.55);   // Faszie: hell-rosa Haut der Muskelgruppe
+	c = mix(c, vec3(0.05, 0.008, 0.006), gap * 0.5);                  // Spaltgrund: dunkelrot, nicht schwarz
 	// Unterhautfett: unregelmäßig dicke, blutig überzogene Schicht unter der Haut
 	float fatW = 0.02 + g_noise(gp * 30.0) * 0.045;
-	float fat = smoothstep(0.93 - fatW - 0.02, 0.93 - fatW, r) * (1.0 - smoothstep(0.935, 0.955, r)) * smoothstep(0.55, 0.75, g_noise(gp * 45.0 + 2.0));   // nur Flecken, kein Ring
-	c = mix(c, mix(vec3(0.27, 0.17, 0.08), vec3(0.18, 0.08, 0.04), n), fat * 0.6);
+	float fat = smoothstep(0.93 - fatW - 0.02, 0.93 - fatW, r) * (1.0 - smoothstep(0.935, 0.955, r)) * mix(0.55, 1.0, smoothstep(0.45, 0.7, g_noise(gp * 45.0 + 2.0)));   // R5 (QS-Referenz): gelbliche Fettschicht am Rand, ungleich dick
+	c = mix(c, mix(vec3(0.3, 0.2, 0.09), vec3(0.2, 0.1, 0.05), n), fat * 0.75);
 	// Hautsaum
-	c = mix(c, mix(vec3(0.09, 0.03, 0.025), vec3(0.16, 0.07, 0.05), n), smoothstep(0.965, 0.99, r));   // gerissene Hautkante, blutig
+	c = mix(c, mix(vec3(0.2, 0.11, 0.085), vec3(0.12, 0.05, 0.04), n), smoothstep(0.955, 0.985, r));   // R5: Hautsaum als eingerollte Hautkante in Hautton, blutig gesprenkelt
 	// Knochen: Kortikalis (elfenbein, blutverschmiert) und Markraum (Röhrenknochen dunkelrot, Wirbelkörper schwammig hell)
 	float br = 0.205 + g_noise(gp * 25.0) * 0.02;
 	float isBone = 1.0 - smoothstep(br - 0.012, br + 0.004, r);
 	float mr = 0.115 + (g_noise(gp * 55.0) - 0.5) * 0.07 + (g_noise(vec3(atan(d.y, d.x) * 2.0, creg, 1.0)) - 0.5) * 0.05;   // Kompakta ungleich dick
 	float isMarrow = 1.0 - smoothstep(mr - 0.015, mr + 0.01, r);
 	float spongy = g_noise(gp * 420.0);
-	vec3 cortex = mix(vec3(0.2, 0.14, 0.09), vec3(0.11, 0.06, 0.04), n);
+	vec3 cortex = mix(vec3(0.17, 0.11, 0.075), vec3(0.09, 0.045, 0.03), n);   // R5: Knochen kein weißer Fleck
 	vec3 marrow = (creg < 0.5) ? mix(vec3(0.2, 0.1, 0.065), vec3(0.11, 0.04, 0.03), spongy)       // Wirbelkörper: Spongiosa
 	                           : mix(vec3(0.07, 0.01, 0.008), vec3(0.13, 0.03, 0.02), spongy);    // Markraum dunkelrot
 	vec3 boneC = mix(cortex, marrow, isMarrow);
-	boneC *= mix(1.0, 0.55, smoothstep(0.55, 0.8, g_fbm(gp * 18.0 + 3.0)) * 0.7);   // Blutflecken auf dem Knochen
+	boneC *= mix(1.0, 0.45, smoothstep(0.5, 0.75, g_fbm(gp * 18.0 + 3.0)) * 0.85);   // Blutflecken auf dem Knochen
 	c = mix(c, boneC, isBone);
 	// frisches Blut: Film zum Rand hin, Gerinnsel in Klumpen, läuft über den Hautsaum
-	float film = smoothstep(0.55, 0.95, r + (g_fbm(gp * 9.0) - 0.5) * 0.5) * (1.0 - isBone * 0.7);
+	float film = smoothstep(0.55, 0.95, r + (g_fbm(gp * 9.0) - 0.5) * 0.5) * (1.0 - isBone * 0.7) * (1.0 - smoothstep(0.88, 0.95, r) * 0.6);   // R5: Fett und Hautsaum bleiben sichtbar
 	float clot = smoothstep(0.58, 0.72, g_fbm(gp * 13.0 + 7.7)) * (1.0 - isBone) * smoothstep(0.35, 0.8, r);
 	c = mix(c, vec3(0.045, 0.004, 0.003), film * 0.7);
 	c = mix(c, vec3(0.022, 0.002, 0.002), clot * 0.85);
 	// Öffnungen
 	if (hole.x > 0.02) {
-		vec3 wall = hole.y < 0.25 ? vec3(0.2, 0.15, 0.14)        // Luftröhre: Knorpelring
+		vec3 wall = hole.y < 0.25 ? vec3(0.15, 0.09, 0.085)   // R5: Knorpel blutig-rosa statt weißer Unterlegscheibe
+		                 // Luftröhre: Knorpelring
 		          : hole.y < 0.75 ? vec3(0.16, 0.04, 0.035)        // Speiseröhre: Schleimhaut
-		                          : vec3(0.26, 0.19, 0.13);       // Wirbelbogen um den Kanal
-		vec3 lumen = hole.y > 0.75 ? mix(vec3(0.035, 0.008, 0.006), vec3(0.26, 0.19, 0.16), smoothstep(0.9, 0.98, hole.x))   // Rückenmark im dunklen Kanal
+		                          : vec3(0.17, 0.11, 0.08);       // Wirbelbogen um den Kanal
+		vec3 lumen = hole.y > 0.75 ? mix(vec3(0.035, 0.008, 0.006), vec3(0.2, 0.13, 0.11), smoothstep(0.9, 0.98, hole.x))   // Rückenmark im dunklen Kanal
 		                           : vec3(0.03, 0.006, 0.005);
 		c = mix(c, wall, smoothstep(0.15, 0.55, hole.x) * 0.85);
 		c = mix(c, lumen, smoothstep(0.6, 0.9, hole.x));
@@ -187,10 +194,13 @@ void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 
 			float soak = smoothstep(0.15, 0.85, hole.x + (g_fbm(gp * 24.0) - 0.5) * 0.6);
 			float runs = smoothstep(0.55, 0.75, g_noise(vec3(gp.x * 60.0, gp.y * 6.0, gp.z * 60.0))) * smoothstep(0.0, 0.4, hole.x);
 			float b = max(soak, runs);
-			albedo = mix(albedo, albedo * vec3(0.35, 0.12, 0.1), smoothstep(0.0, 0.3, b));   // ins Gewebe gezogen
-			albedo = mix(albedo, vec3(0.05, 0.004, 0.003), smoothstep(0.5, 0.9, b));           // deckend, frisch
-			rough = mix(rough, 0.3, smoothstep(0.5, 0.9, b));
-			spec = mix(spec, 0.45, smoothstep(0.5, 0.9, b));
+			// R5 (Bild-QS „Salamiende/Teller“): Saum war 6 cm deckend rot und glänzend → las sich als Fleischzylinder.
+			// Jetzt: Gewebe dunkelt ein und behält seine Struktur, deckend frisch nur am letzten Zentimeter, matt-feucht.
+			float wetEdge = smoothstep(0.84, 0.97, b);
+			albedo = mix(albedo, albedo * vec3(0.3, 0.1, 0.085), smoothstep(0.0, 0.35, b) * 0.9);
+			albedo = mix(albedo, vec3(0.045, 0.005, 0.004), wetEdge * 0.75);
+			rough = mix(rough, 0.55, wetEdge);
+			spec = mix(spec, 0.2, wetEdge);
 		}
 	}
 	if (gb <= 0.005) return;
@@ -221,6 +231,6 @@ void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 
 	spec = mix(spec, 0.35, b * wet);
 }
 
-#define GORE_VERTEX { vec4 _gv = gore_vertex(INSTANCE_CUSTOM.a, VERTEX, COLOR); g_obj = _gv.xyz; g_blood = _gv.w; g_cap = gore_is_cap(COLOR); g_hole = COLOR.gb; g_creg = float(int(COLOR.r * 255.0 + 0.5) - 16); g_mask = floor(INSTANCE_CUSTOM.a + 0.001); g_cloth = COLOR.a < 0.75 ? 1.0 : 0.0; if (g_cap > 0.5) VERTEX += NORMAL * gore_relief(UV, g_obj, g_creg); }
+#define GORE_VERTEX { vec4 _gv = gore_vertex(INSTANCE_CUSTOM.a, VERTEX, COLOR); g_obj = _gv.xyz; g_blood = _gv.w; g_cap = gore_is_cap(COLOR); g_hole = COLOR.gb; g_creg = float(int(COLOR.r * 255.0 + 0.5) - 16); g_mask = floor(INSTANCE_CUSTOM.a + 0.001); g_cloth = COLOR.a < 0.75 ? 1.0 : 0.0; float _rs = clamp((COLOR.a - 0.8) / 0.2, 0.0, 1.0); g_amp = 0.6 + 2.0 * _rs * _rs; if (g_cap > 0.5) VERTEX += NORMAL * gore_relief(UV, g_obj, g_creg) * g_amp; }
 // Kappen: echte Geometrie (Neubau 6.12.) → echte Normale; Körper-Normal-/AO-Karte gilt auf der Kappen-UV nicht
-#define GORE_FRAGMENT if (g_cloth > 0.5 && g_hole.x > 0.02 && ((int(g_mask) >> int(g_hole.y * 16.0 + 0.5)) & 1) == 1 && g_hole.x > 0.26 + g_fbm(g_obj * 55.0) * 0.36) discard; gore_fragment(ALBEDO, ROUGHNESS, SPECULAR, g_obj, g_blood, g_cap, UV, g_hole, g_creg); if (g_cap > 0.5) { NORMAL = gore_bump(NORMAL, VERTEX, gore_relief(UV, g_obj, g_creg) + gore_fine(g_obj)); NORMAL_MAP = vec3(0.5, 0.5, 1.0); AO = 1.0; }
+#define GORE_FRAGMENT if (g_cloth > 0.5 && g_hole.x > 0.02 && ((int(g_mask) >> int(g_hole.y * 16.0 + 0.5)) & 1) == 1 && g_hole.x > 0.8 + (g_noise(g_obj * 14.0) * 0.65 + g_noise(g_obj * 31.0) * 0.35) * 0.2) discard; gore_fragment(ALBEDO, ROUGHNESS, SPECULAR, g_obj, g_blood, g_cap, UV, g_hole, g_creg); if (g_cap > 0.5) { NORMAL = gore_bump(NORMAL, VERTEX, gore_relief(UV, g_obj, g_creg) * g_amp + gore_fine(g_obj)); NORMAL_MAP = vec3(0.5, 0.5, 1.0); AO = 1.0; }
