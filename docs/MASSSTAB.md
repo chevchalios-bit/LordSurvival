@@ -147,9 +147,10 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-16 | erledigt | Fab-Kiste jetzt 1,00 × 0,66 × 0,67 (1 Feld), Maßstabsbilder nachgeliefert. | Kisten-Thread |
 | M-17 | erledigt / P2 | SCAR-H (7,62, 20er-Magazin): Lauf 0,41 bei Faktor 1,0 (Soll 0,406), Gehäuse+Lauf frei. Gesamt 0,822 nur durch Schaft → Teil „kurzer Schaft (Mod)“. P2 offen: Standardschaft in Echtlänge (eingeschoben ≈0,89 gesamt) nachliefern. Entscheidung Ober-QS 6.12. 22:56 | Waffen-Umwandlung |
 | M-18 | P1 | Händler v3: yMin −0,03, Füße 3 cm im Boden → Fußsohle auf 0 (Liste D). | Asset |
-| M-19 | P2 | AR181 frei bei Faktor 1,0 (Lauf ≈0,25 vs AR-18S 0,26; gesamt 0,67, Höhe mit Magazin 0,295): Drei-Maß-Tabelle je Baugruppe im QS_CHECK fehlt; fester Schaft als „Designschaft (Mod)“ führen. | Waffen-Umwandlung |
+| M-19 | erledigt | AR181: Drei-Maß-Tabelle nachgetragen (Lauf 0,25 vs 0,26), Schaft „Designschaft (Mod)“. | Waffen-Umwandlung |
 | M-20 | erledigt (F3 86b98cc: Traufe 3,09) | Schaubild-Haus: Traufkante vor der Tür war ≈2,0 m (Überstand 1,0 m bei 1:1). Soll ≥2,2 m: Überstand kürzen oder Traufe höher. | Block-Designer, POI-Designer |
 | M-21 | P2 | Winchester 1867/1873: 1038 mm, Variante offen (Karabiner 20″ ≈990, Büchse 24″ ≈1090; 1250 = Musket 30″). Lauf ersatzweise Mündungsmarker bis Gehäusefront messen, Variante danach festlegen. | Waffen-Umwandlung |
+| M-22 | P2 | M4 Block II 11,5″ frei (Lauf 0,295/0,292, gesamt 0,651 ≈−4 %): Soll für Höhe mit Magazin (Magazinart) und Schaft fehlt; Höhe 0,216 gegen erwartet 0,23–0,24 – über −5 % = P1. | Waffen-Umwandlung |
 
 ## 6. Werkzeug
 
