@@ -94,7 +94,7 @@ public partial class WeaponRig : Node3D
             AddChild(_arms);
             // Modell blickt nach +Z → umdrehen; Augenpunkt der Spielerfigur (0, 1,618, 0,137) liegt auf der Kamera
             _arms.Basis = new Basis(Vector3.Up, Mathf.Pi);
-            _arms.Position = new Vector3(0f, -1.60f, 0.10f);
+            _arms.Position = new Vector3(0f, -1.66f, 0.10f);   // Augenhöhe Spielerfigur v2 (1,80 m)
             _sk = FindSkeleton(_arms);
             if (OS.HasEnvironment("LS_HANDACHSE") && _sk != null)
             {

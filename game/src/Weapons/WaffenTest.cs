@@ -87,7 +87,7 @@ public static class WaffenTest
                 lo = Mathf.Min(lo, r); hi = Mathf.Max(hi, r);
             }
         root.Free();
-        bool ok = lo > 0.018f && hi < 0.045f;
+        bool ok = lo > 0.018f && hi < 0.048f;   // Spielerfigur v2 (1,80 m): größere Hand, Grundglieder bis 4,8 cm
         return (ok, $"{WeaponDefs.All.Count()} Waffen mit Griffpose, Fingerglieder {lo * 100:0.0}–{hi * 100:0.0} cm von der Stielachse");
     }
 
