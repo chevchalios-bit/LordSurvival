@@ -21,7 +21,27 @@ public static class AudioTest
         Try("Klang: Schrittschlüssel nach Tempo", Steps);
         Try("Klang: Varianten ohne Wiederholung, fehlender Schlüssel still", Bank);
         Try("Klang: Blitzhelligkeit nach Entfernung", Flash);
+        Try("Klang: Atmo je Biom, Tag/Nacht, Regen, drinnen", Atmo);
         return res;
+    }
+
+    static (bool, string) Atmo()
+    {
+        var t = new Dictionary<string, float>();
+        var buche = new float[] { 1, 0, 0, 0, 0, 0, 0 }; var brand = new float[] { 0, 0, 0, 1, 0, 0, 0 };
+        AtmoAudio.FillTargets(t, buche, 1f, 0, 0, 0, 0, RoomKind.Haus, 0, 0.3f);
+        bool dayBirds = t["voegel_tag_loop"] > 0.9f && t["insekten_nacht_loop"] < 0.01f;
+        AtmoAudio.FillTargets(t, buche, 0f, 0, 0, 0, 0, RoomKind.Haus, 0, 0.3f);
+        bool nightBugs = t["voegel_tag_loop"] < 0.01f && t["insekten_nacht_loop"] > 0.9f;
+        AtmoAudio.FillTargets(t, brand, 1f, 0, 0, 0, 0, RoomKind.Haus, 0, 0.3f);
+        bool deadBurn = t["voegel_tag_loop"] < 0.01f && t["wind_offen_loop"] > 0.5f;
+        AtmoAudio.FillTargets(t, buche, 1f, 0, 0, 0, 0, RoomKind.Haus, 1f, 0.3f);
+        float rainBirds = t["voegel_tag_loop"];
+        AtmoAudio.FillTargets(t, buche, 1f, 0, 0, 0, 1f, RoomKind.Keller, 0, 0.3f);
+        float inDb = Mathf.LinearToDb(t["voegel_tag_loop"] / 0.96f);
+        bool inside = t["raum_keller_loop"] > 0.99f && t["raum_haus_loop"] == 0f && MathF.Abs(inDb + 18f) < 0.5f;
+        bool ok = dayBirds && nightBugs && deadBurn && rainBirds < 0.2f && inside;
+        return (ok, $"Tag Vögel, Nacht Insekten, Brand ohne Leben, Regen Vögel {rainBirds:0.00}, Keller innen Außen {inDb:0.0} dB");
     }
 
     static (bool, string) Flash()

@@ -13,6 +13,7 @@ public partial class AudioHub : Node
     public static AudioHub Instance { get; private set; }
     public readonly SoundBank Bank = new();
     public WeatherAudio Weather { get; private set; }
+    public AtmoAudio Atmo { get; private set; }
     AudioStreamPlayer3D[] _steps, _world;
     AudioStreamPlayer[] _ui;
     int _stepNext, _worldNext, _uiNext;
@@ -29,6 +30,7 @@ public partial class AudioHub : Node
         int q = 0; foreach (var f in Folders) q += Bank.QueueFolder(f);
         GD.Print($"Klang: {q} Dateien zum Laden im Hintergrund angestellt in {(Time.GetTicksUsec() - _t0) / 1000.0:0.0} ms");
         Weather = new WeatherAudio { Name = "WeatherAudio" }; AddChild(Weather); Weather.Init(Bank);
+        Atmo = new AtmoAudio { Name = "AtmoAudio" }; AddChild(Atmo); Atmo.Init(Bank);
         _steps = Pool3D(10, AudioBuses.Spieler, 25f);
         _world = Pool3D(16, AudioBuses.Welt, 40f);
         _ui = new AudioStreamPlayer[6];
@@ -62,10 +64,19 @@ public partial class AudioHub : Node
 
     // ---------- Wetter ----------
     /// <summary>Niederschlag 0..1 (Regen, Schnee). Schnee dämpft Regenbetten (Schneeklang folgt mit W4).</summary>
-    public void Precip(float regen, float schnee) { Weather.Rain = regen * (1f - Math.Clamp(schnee, 0f, 1f)); Weather.Snow = schnee; }
-    public void SetWind(float wind) => Weather.Wind = wind;
-    /// <summary>Innenanteil 0..1 (z. B. EnvController.IndoorFactor) und Dachart über dem Spieler.</summary>
-    public void Indoor(float f, RoofKind roof = RoofKind.Holz) { Weather.Indoor = f; Weather.Roof = roof; }
+    public void Precip(float regen, float schnee) { Weather.Rain = regen * (1f - Math.Clamp(schnee, 0f, 1f)); Weather.Snow = schnee; Atmo.Rain = regen; }
+    public void SetWind(float wind) { Weather.Wind = wind; Atmo.Wind = wind; }
+    /// <summary>Innenanteil 0..1 (z. B. EnvController.IndoorFactor), Dachart über dem Spieler und Raumart für den Raumton.</summary>
+    public void Indoor(float f, RoofKind roof = RoofKind.Holz, RoomKind room = RoomKind.Haus) { Weather.Indoor = f; Weather.Roof = roof; Atmo.Indoor = f; Atmo.Room = room; }
+
+    // ---------- Umgebung (Atmo je Biom) ----------
+    /// <summary>Je Bild oder alle paar Bilder: Biom-Gewichte am Spieler (7 Werte wie WorldGen.BiomeMaps, Summe etwa 1),
+    /// Tageslicht 0..1 (Nacht 0), Stadtanteil 0..1 (in Orten), Nähe zu Bach/Fluss 0..1 (1 = am Ufer).</summary>
+    public void Ambience(ReadOnlySpan<float> biome, float daylight, float town = 0f, float brook = 0f, float river = 0f)
+    {
+        for (int i = 0; i < AtmoAudio.BiomeCount; i++) Atmo.Biome[i] = i < biome.Length ? biome[i] : 0f;
+        Atmo.Daylight = daylight; Atmo.Town = town; Atmo.Brook = brook; Atmo.River = river;
+    }
     /// <summary>Blitz an Weltposition; Donner kommt nach Entfernung/343 s.</summary>
     public void Lightning(Vector3 pos) => Weather.Lightning(ListenerPos().DistanceTo(pos));
     /// <summary>Blitz ohne Ort (EnvController-Blitzlicht): Entfernung nach Gewitterstärke 0..1 gewürfelt.</summary>
