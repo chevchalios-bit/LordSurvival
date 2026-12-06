@@ -1236,6 +1236,10 @@ public static class TestRunner
             if (inv.Count("bau_holz_satz") - b2 != Blocks.All[stair].Units) problems.Add("Rückbau gibt keine Sätze zurück");
             if (!Craft.All.Any(r => r.Out.id == "bau_holz_satz" && r.Out.n == 4 && r.Station == StationKind.Werkbank)) problems.Add("Formbausatz Holz nicht an der Werkbank");
         }
+        // Formliste für Doku, POI- und UI-Thread (LS_FORMLISTE=Pfad)
+        var listPath = System.Environment.GetEnvironmentVariable("LS_FORMLISTE");
+        if (!string.IsNullOrEmpty(listPath))
+            System.IO.File.WriteAllLines(listPath, Blocks.All.Select(d => $"{d.Id};{d.Key};{d.Name};{d.Cat};{d.Group};{d.Units};{Blocks.Triangles(d.Id)};{d.Parts.Length};{(Blocks.CraterOk(d.Id) ? "Krater" : "nur Farbe")}").Prepend("Kennung;Schlüssel;Name;Kategorie;Gruppe;Formbausätze;Dreiecke;Kollisionsteile;Schaden"));
         string cats = string.Join(", ", Blocks.Categories.Select(c => $"{c} {perCat.GetValueOrDefault(c)}"));
         Check($"Blockvielfalt: {n} Formen (Vorbild 2.247), geschlossen, 48 Lagen, Kollision je Teil, keine Dubletten, Formbausätze, Spielstand über Schlüssel",
             problems.Count == 0 && n >= 2247,
