@@ -434,3 +434,21 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - VFX-Kappen R3 754f145 GESPERRT: keine Durchsicht mehr, aber flache Scheiben ohne Relief.
 - Code-QS: 0.41 (0ff31c3) gesperrt, weil das Kapitel fehlt und kein Test für „Ausrüsten“ existiert. Code von #12 und #13 frei.
 - 20-min-Prüfung 20:19: main unverändert b8d8b73. 0.41-Bilder an Bau/Welt und Bild verteilt.
+
+## 20:20–20:42 Ober-QS
+- 0.41 (0ff31c3) GESPERRT:
+  - Teilsatz Bau/Welt: Blech, Holz glatt, Ziegel wie Knetmasse.
+  - Code: Kapitel fehlt, kein Test für „Ausrüsten“.
+  - Bild-QS: Bilder fehlen.
+- Beta 0.40/0.41, kein P0. P1:
+  - Durchsicht in 56 von 96 Bunkern, in einem fehlt der Boden.
+  - Ferne Orte schweben.
+  - Gürtel wählt keine Keule.
+  - Sprint über 1 m geht nicht.
+  - Leiter Bunker 13.
+  - PC: Zombie-Arme steif.
+  - Alles sind Bedingungen für 0.41, Lord ist informiert.
+- PR #15 GESPERRT (Konflikte mit 0.41, Kraternetze 30k Dreiecke ohne Beleg).
+- PR #16 GESPERRT (Dictionary je Frame, Tests fehlen).
+- Kamin R4: Optik bis auf einen Punkt frei, P1 kalte Scheite 0/0/2.
+- 20-min-Prüfung 20:41: main unverändert b8d8b73.
