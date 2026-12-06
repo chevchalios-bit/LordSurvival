@@ -132,8 +132,8 @@ void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp,
 	// Muskel: wenige große Muskelgruppen je Körperteil (gewichtetes Voronoi, Lage anatomisch, +y = vorn),
 	// Faszien als dünne, unregelmäßige, unterbrochene Säume; innerhalb der Gruppe feine Faserpunkte.
 	vec3 gg = gore_groups(d, gp, creg); float f1 = gg.x, f2 = gg.y; int gi = int(gg.z + 0.5); int creg_i = int(creg + 0.5);
-	float fw = 0.02 + g_noise(gp * 40.0) * 0.03;   // R5: breiter, Spalt mit hellen Faszienflanken statt schwarzer Linie                                         // ungleich breit
-	float fascia = (1.0 - smoothstep(fw, fw + 0.025, f2 - f1)) * mix(0.45, 1.0, smoothstep(0.35, 0.6, g_noise(gp * 26.0 + 4.0)));   // R5: durchgehend, stellenweise dünner
+	float fw = 0.035 + g_noise(gp * 40.0) * 0.045;   // R6: breiter, weicher Übergang (kein Strich)   // R5: breiter, Spalt mit hellen Faszienflanken statt schwarzer Linie                                         // ungleich breit
+	float fascia = (1.0 - smoothstep(fw * 0.3, fw + 0.05, f2 - f1)) * mix(0.45, 1.0, smoothstep(0.35, 0.6, g_noise(gp * 26.0 + 4.0)));   // R5: durchgehend, stellenweise dünner
 	float tint = g_hash(vec3(float(gi), creg, 3.0));
 	float fib = g_noise(gp * 300.0);
 	vec3 muscle = mix(vec3(0.055, 0.006, 0.005), vec3(0.13, 0.018, 0.013), tint * 0.7 + n * 0.3);   // R5: Gruppen deutlicher verschieden (Bein wirkte einfarbig)   // frisch, dunkelrot (QS R3: Hals ≤110 R bei Tageslicht)
@@ -141,8 +141,8 @@ void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp,
 	// R5: Maserung im Muskelbauch (Faserbündel-Schatten + feine Fettstreifen), damit große Kappen nicht einfarbig wirken
 	float marb = smoothstep(0.72, 0.84, g_noise(gp * 70.0 + vec3(tint * 9.0)));
 	muscle = mix(muscle * (0.75 + 0.5 * g_noise(gp * 18.0 + 1.3)), vec3(0.19, 0.09, 0.065), marb * 0.35);
-	float gap = 1.0 - smoothstep(0.0, 0.012, f2 - f1);
-	vec3 c = mix(muscle, vec3(0.2, 0.09, 0.08), fascia * 0.55);   // Faszie: hell-rosa Haut der Muskelgruppe
+	float gap = 1.0 - smoothstep(0.0, 0.025, f2 - f1);
+	vec3 c = mix(muscle, vec3(0.19, 0.085, 0.075), fascia * 0.45);   // Faszie: hell-rosa Haut der Muskelgruppe
 	c = mix(c, vec3(0.05, 0.008, 0.006), gap * 0.5);                  // Spaltgrund: dunkelrot, nicht schwarz
 	// Unterhautfett: unregelmäßig dicke, blutig überzogene Schicht unter der Haut
 	float fatW = 0.02 + g_noise(gp * 30.0) * 0.045;
@@ -197,7 +197,9 @@ void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 
 			// R5 (Bild-QS „Salamiende/Teller“): Saum war 6 cm deckend rot und glänzend → las sich als Fleischzylinder.
 			// Jetzt: Gewebe dunkelt ein und behält seine Struktur, deckend frisch nur am letzten Zentimeter, matt-feucht.
 			float wetEdge = smoothstep(0.84, 0.97, b);
-			albedo = mix(albedo, albedo * vec3(0.3, 0.1, 0.085), smoothstep(0.0, 0.35, b) * 0.9);
+			// R6 (Bild-QS Gitterdither): Multiplizieren hob das feine Webmuster der Hemdtextur als Karo hervor → Blut deckt die Webung weitgehend zu
+			float lum_ = dot(albedo, vec3(0.3, 0.55, 0.15));
+			albedo = mix(albedo, vec3(0.13, 0.03, 0.025) * (0.75 + 0.5 * lum_) * (0.8 + 0.4 * g_noise(gp * 30.0)), smoothstep(0.0, 0.35, b) * 0.9);
 			albedo = mix(albedo, vec3(0.045, 0.005, 0.004), wetEdge * 0.75);
 			rough = mix(rough, 0.55, wetEdge);
 			spec = mix(spec, 0.2, wetEdge);
@@ -225,8 +227,9 @@ void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 
 	float b = smoothstep(thr, thr + 0.1, cover);                // deckendes Blut
 	float wet = smoothstep(thr + 0.16, thr + 0.3, cover) * smoothstep(0.35, 0.8, gb);   // frisch nur bei viel Blut
 	vec3 blood = mix(gore_blood_dry, gore_blood_wet, wet);
-	albedo *= mix(1.0, 0.55, stain * (1.0 - b));
-	albedo = mix(albedo, blood * (0.8 + 0.4 * albedo), b);
+	float lumb = dot(albedo, vec3(0.3, 0.55, 0.15));
+	albedo = mix(albedo, mix(albedo, vec3(lumb) * vec3(0.55, 0.3, 0.27), 0.6) * 0.7, stain * (1.0 - b));   // R6: eingezogen = entsättigt-bräunlich, Webung bleibt schwach
+	albedo = mix(albedo, blood * (0.85 + 0.3 * lumb), b);
 	rough = mix(rough, mix(0.78, 0.42, wet), b);                // angetrocknet matt, frisch höchstens seidig
 	spec = mix(spec, 0.35, b * wet);
 }
