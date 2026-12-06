@@ -1257,6 +1257,24 @@ public static class TestRunner
                 colDev = MathF.Max(colDev, dev);
                 if (dev > 0.02f) { problems.Add($"{d.Name} Lage {rot}: Kollision weicht {dev * 100:0.0} cm ab"); break; }
             }
+        // Maßstab M-04 (docs/MASSSTAB.md): Tür aus 2 Zellen (tuer + tuer_sturz) hat lichte Breite ≥ 0,80 m und lichte Höhe ≥ 1,875 m
+        {
+            int tu = Blocks.Find("tuer"), ts = Blocks.Find("tuer_sturz");
+            if (tu < 0 || ts < 0) problems.Add("Tür aus zwei Zellen fehlt");
+            else
+            {
+                float gap = 1, lintel = 2;
+                foreach (var (id, y0) in new[] { (tu, 0f), (ts, 1f) })
+                    foreach (var p in Blocks.Shapes[id])
+                    {
+                        if (p.Max.X - p.Min.X > 0.5f) lintel = MathF.Min(lintel, y0 + p.Min.Y);          // Querteil = Sturz
+                        else gap = MathF.Min(gap, p.Min.X > 0.5f ? p.Min.X - 0.1f : 0.9f - p.Max.X);   // Pfosten innen
+                    }
+                float clearW = 1 - 2 * (1 - gap - 0.8f + 0.1f);
+                bool okW = Blocks.Shapes[tu].All(p => p.Max.X <= 0.1f + 1e-3f || p.Min.X >= 0.9f - 1e-3f) && Blocks.Shapes[ts].Where(p => p.Max.X - p.Min.X < 0.5f).All(p => p.Max.X <= 0.1f + 1e-3f || p.Min.X >= 0.9f - 1e-3f);
+                if (!okW || lintel < 1.875f - 1e-3f) problems.Add($"Tür: lichte Breite/Höhe zu klein (Sturz bei {lintel:0.000} m)");
+            }
+        }
         // Namen eindeutig (Formenmenü beschriftet Felder mit dem Namen)
         foreach (var g in Blocks.All.GroupBy(d => d.Name).Where(g => g.Count() > 1).Take(5)) problems.Add($"Name doppelt: {g.Key} ({g.Count()}×)");
         // Dubletten: kein Paar gleicher Signatur (gedreht/gekippt/gespiegelt)
@@ -1307,7 +1325,7 @@ public static class TestRunner
         // Formliste für Doku, POI- und UI-Thread (LS_FORMLISTE=Pfad)
         var listPath = System.Environment.GetEnvironmentVariable("LS_FORMLISTE");
         if (!string.IsNullOrEmpty(listPath))
-            System.IO.File.WriteAllLines(listPath, Blocks.All.Select(d => $"{d.Id};{d.Key};{d.Name};{d.Cat};{d.Group};{d.Units};{Blocks.Triangles(d.Id)};{d.Parts.Length};{(Blocks.CraterOk(d.Id) ? "Krater" : "nur Farbe")}").Prepend("Kennung;Schlüssel;Name;Kategorie;Gruppe;Formbausätze;Dreiecke;Kollisionsteile;Schaden"));
+            System.IO.File.WriteAllLines(listPath, Blocks.All.Select(d => { var (mn, mx) = Blocks.Bounds(d.Id, Vector3.Zero, 0); var sz = mx - mn; return $"{d.Id};{d.Key};{d.Name};{d.Cat};{d.Group};{d.Units};{Blocks.Triangles(d.Id)};{d.Parts.Length};{(Blocks.CraterOk(d.Id) ? "Krater" : "Bruchstücke")};{sz.X:0.000};{sz.Y:0.000};{sz.Z:0.000}"; }).Prepend("Kennung;Schlüssel;Name;Kategorie;Gruppe;Formbausätze;Dreiecke;Kollisionsteile;Schaden;B m;H m;T m"));
         string cats = string.Join(", ", Blocks.Categories.Select(c => $"{c} {perCat.GetValueOrDefault(c)}"));
         Check($"Blockvielfalt: {n} Formen (Vorbild 2.247), geschlossen, 48 Lagen, Kollision je Teil, keine Dubletten, Formbausätze, Spielstand über Schlüssel",
             problems.Count == 0 && n >= 2247,

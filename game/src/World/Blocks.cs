@@ -80,7 +80,9 @@ public static class Blocks
         L("balken", "Balken", "Säulen und Träger", 0.25f, B(0, 0.75f, 0.375f, 1, 1, 0.625f));
         L("saeule", "Säule", "Säulen und Träger", 0.25f, B(0.35f, 0, 0.35f, 0.65f, 1, 0.65f));
         L("gelaender", "Geländer", "Zäune und Gitter", 0.25f, B(0, 0.85f, 0.45f, 1, 0.95f, 0.55f), B(0.45f, 0, 0.45f, 0.55f, 0.85f, 0.55f));
-        L("tuer", "Türrahmen", "Fenster und Türen", 0.45f, B(0, 0, 0.4f, 0.12f, 1, 0.6f), B(0.88f, 0, 0.4f, 1, 1, 0.6f), B(0.12f, 0.88f, 0.4f, 0.88f, 1, 0.6f));
+        // Türrahmen (Maßstab-Wächter M-04, docs/MASSSTAB.md): stapelbares Rahmenteil ohne Sturz, lichte Breite 0,80 m.
+        // Tür = 2 Zellen: unten „tuer“, oben „tuer_sturz“ (Sturz ab ⅞) → lichte Höhe 1,875 m.
+        L("tuer", "Türrahmen (unten, ohne Sturz)", "Fenster und Türen", 0.45f, B(0, 0, 0.4f, 0.1f, 1, 0.6f), B(0.9f, 0, 0.4f, 1, 1, 0.6f));
         L("first", "Dachfirst", "Dach", 0.5f, W(new Vector3(0, 0, 0), new Vector3(1, 0.5f, 0.5f)), W(new Vector3(0, 0, 0.5f), new Vector3(1, 0.5f, 1), true));
         // Kamin (Board M2-29, World/Fireplace.cs): gleiche Teile wie im Kamin-Zweig, damit beide zusammenpassen
         L("kaminoeffnung", "Kaminöffnung", "Bau", 0.6f, B(0, 0, 0, 1, 0.1f, 1), B(0, 0.1f, 0.8f, 1, 1, 1), B(0, 0.1f, 0, 0.18f, 1, 0.8f), B(0.82f, 0.1f, 0, 1, 1, 0.8f), B(0.18f, 0.75f, 0, 0.82f, 1, 0.25f));
