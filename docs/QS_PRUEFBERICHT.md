@@ -243,3 +243,9 @@ Bestätigt: **V5** aktiver Gürtelplatz mit Mausrad, Anzeige im HUD (`Player.Act
 | Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
 |---|---|---|---|---|
 | QS-A34 | P2 | 12a Z. 1185 („werden mit den Tasten 1 bis 9 und 0 gewählt“) | Taste 1–0 wählt den Platz **und** verbraucht sofort (`Main.cs:1322`); im Vorbild wählt die Taste nur, Benutzen über Maustaste | Taste nur wählen, Benutzen mit rechter Maustaste (schon vorhanden) |
+
+## Nachtrag v18 04e Physik-Erweiterungen (main 3331a34, 6.12. 14:45 UTC)
+
+v18 Z. 473–501: Freigegeben (MIT) Active Ragdoll, SpringBoneSimulator3D, Bone Cloth, VoronoiShatter (ShatterKit optional), Bounded Buoyancy, Shift Advanced Vehicle Physics (erst mit M3, M3 bleibt bis PC-Abnahme gesperrt); Swell nur beobachten. Gemeinsamer Windwert für Regen, Schnee, Rauch, Vegetation, Stoff, Haare.
+
+**QS-Tor (04e „Herkunft und Lizenz“):** Vor jeder Übernahme ins Repo muss in `docs/LIZENZEN.md` stehen: Name, Quelle (Repo-URL), Version bzw. Commit, Lizenz mit Lizenztext im Addon-Ordner. Die QS gibt den Eintrag frei; dazu Messung nach 10d mit derselben Messstrecke. Stand jetzt: keine der Erweiterungen im Repo (`game/addons/` leer), kein Befund.
