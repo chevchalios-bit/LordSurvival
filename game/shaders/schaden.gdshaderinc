@@ -40,17 +40,17 @@ float schaden_anwenden(float stufe, vec2 fp, inout vec3 col, inout float rough, 
 	float maske2 = maske1 * smoothstep(0.55, 0.8, sch_noise(fp * 1.9 + 7.0)) * step(0.4, stufe);
 	float b1 = 0.007 + 0.02 * stufe, b2 = 0.004 + 0.008 * stufe;
 	float riss = max((1.0 - smoothstep(b1 * 0.3, b1, k1)) * maske1, (1.0 - smoothstep(b2 * 0.3, b2, k2)) * maske2 * 0.8);
-	// Abplatzer ab Stufe 2: unregelmäßige Flecken, die mit der Stufe wachsen (Stufe 4 höchstens gut ein Drittel der Fläche).
+	// Abplatzer ab Stufe 2: unregelmäßige Flecken, die mit der Stufe wachsen (Stufe 4 etwa ein Viertel der Fläche).
 	// Innenmaterial mit eigener Struktur (Holzfasern, Körnung), unabhängig von Anstrich und Farbe der Oberfläche (QS A31).
 	float ab_wert = sch_noise(fp * 2.1 + 9.0) * 0.55 + sch_noise(fp * 6.5) * 0.3 + sch_noise(fp * 17.0) * 0.15;
-	float schwelle = 0.86 - stufe * 0.33;
+	float schwelle = 0.9 - stufe * 0.3;
 	float abpl = smoothstep(schwelle, schwelle + 0.015, ab_wert);
-	float rand = smoothstep(schwelle - 0.04, schwelle, ab_wert) * (1.0 - abpl);
+	float rand = smoothstep(schwelle - 0.02, schwelle, ab_wert) * (1.0 - abpl);
 	float lum = dot(col, vec3(0.3, 0.59, 0.11));
 	float faser = sch_noise(fp * schaden_faser * 9.0) * 0.6 + sch_noise(fp * schaden_faser * 31.0) * 0.4;
-	vec3 innen = schaden_innen * (0.78 + 0.44 * faser) * (0.92 + 0.16 * smoothstep(0.1, 0.6, lum));
+	vec3 innen = schaden_innen * (0.62 + 0.7 * faser) * (0.92 + 0.16 * smoothstep(0.1, 0.6, lum));
 	col = mix(col, innen, abpl);
-	col = mix(col, vec3(lum) * 0.62, 0.55 * rand);   // Bruchkante: verschattet und farbneutral, kein Farbstich
+	col *= 1.0 - 0.3 * rand;                         // Bruchkante: verschattet, Farbton bleibt (Mischen mit Grau ergab Lila)
 	col *= 1.0 - 0.55 * riss;                       // Riss
 	col *= 1.0 - 0.18 * stufe * smoothstep(0.3, 0.8, sch_noise(fp * 0.6 + 4.0)); // Staub und Ruß
 	rough = mix(rough, 0.95, max(abpl, riss));
