@@ -458,3 +458,7 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - PR #15 57618ef: Code frei; Bild-/Bau-QS + QS_CHECK offen → weiter gesperrt (Kratermessung Beleg).
 - PR #8 a639ec7: gesperrt (Konflikt 0.41, doppelte „Waffe in der Hand“; Bild R3: nur Rohr frei).
 - 0.41: weiter gesperrt (Kapitel, Test Ausrüsten/Gürtel, 1-m-Hindernis, Bild/Bau-Befunde).
+
+### 20:55 Ober-QS
+- [H Audio] UI-Klänge v2 (assets/sounds/oberflaeche, 984 OGG): TECHNIK FREI. Nachgemessen: TP max −1,4 dBTP (alle 984), 48 kHz mono Vorbis, 0 doppelte Dateien, Hörproben ≤60 s. Bedingung: Kenney CC0 + Sonniss GDC 2026 in LIZENZEN.md im Einbau-PR. Höreindruck: Hörprobe an Lord.
+- [G Code] 0.41 a717b55: Code-QS GESPERRT (TryLedge unverändert → 1-m-Hindernis offen, P1 GC je Physiktakt in TryLedge 52,9 ms, Durchsicht 56/96). EquipTest + Kapitel ok.
