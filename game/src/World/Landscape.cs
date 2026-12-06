@@ -92,10 +92,11 @@ public sealed class Landscape
         for (int it = 0; it < Iterations; it++)
         {
             Hydrology();
-            StreamPower();
+            { var before = (float[])H.Clone(); StreamPower(); WidenChannels(before); }
             if (it % 3 == 2) Talus(1);
         }
         Diffuse(2);
+        SoftenChannels(3);
         Hydrology();
         FindLakes();
         TraceRivers();
@@ -259,7 +260,7 @@ public sealed class Landscape
                 along += wa * n1; across += wa * n2;
             }
             // d: 0 in der Mitte, 1 am Rand des Kerns; Vorberge reichen bis d ≈ 2
-            float d, prof;
+            float d, prof, flankCut = 0f;
             if (g.Kind == Peak)
             {
                 // Einzelberg: Grate strahlen vom Gipfel aus (Spornrücken), dazwischen Kare/Täler
@@ -288,6 +289,9 @@ public sealed class Landscape
                 float p = g.Kind == Chain ? 3.2f : 2.2f;
                 d = MathF.Pow(MathF.Pow(ua, p) + MathF.Pow(ub, p), 1f / p);
                 prof = g.Kind == Chain ? 1.4f : 1.3f;
+                // Seitengrate und Quertäler an den Flanken (quer zur Kammlinie, ~300 m Abstand, unregelmäßig)
+                float spurN = 0.5f + 0.8f * _hill.Fbm(along * 0.0048f + k * 9.1f, ac * 0.0012f - 4.2f, 2);
+                flankCut = (g.Kind == Chain ? 0.6f : 0.35f) * (1f - Math.Clamp(spurN, 0f, 1f)) * Smooth(0.12f, 0.65f, ub);
             }
             float m = Smooth(1f, g.Kind == Peak ? 0f : 0.12f, d);
             // Vorberge: Hügelgürtel um das Gebirge, läuft weich ins Flachland aus
@@ -301,6 +305,7 @@ public sealed class Landscape
             float hh = g.Kind == Peak
                 ? MathF.Pow(m, prof) * g.Height * (0.4f + 0.55f * ridLow + 0.3f * rid)
                 : MathF.Pow(m, prof) * g.Height * (0.25f + 0.6f * ridLow + 0.45f * rid);
+            hh *= 1f - flankCut;
             h += hh;
             mtn = MathF.Max(mtn, m);
         }
@@ -311,7 +316,11 @@ public sealed class Landscape
         // Randwall als Weltgrenze, offen an den Talausgängen
         float e = MathF.Max(MathF.Abs(x), MathF.Abs(z)) / Half;
         float gate = GateFactor(x, z);
-        float rim = e > 0.86f ? (e - 0.86f) * (e - 0.86f) * 6500f * (1f - 0.6f * gate) : 0f;
+        // Randwall als natürliches Bergland (Bild-QS): Beginn und Höhe schwanken, Kammlinie mit Gipfeln und Sätteln statt Tafelwand
+        float ej = e + 0.035f * _hillMask.Fbm(x * 0.0016f + 77f, z * 0.0016f - 31f, 3);
+        float rr0 = MathF.Max(0f, ej - 0.85f);
+        float rimRid = Ridged(_ridge2, x * 0.0021f + 55f, z * 0.0021f - 13f, 4);
+        float rim = rr0 > 0 ? rr0 * rr0 * 5000f * (0.55f + 0.8f * rimRid) * (1f - 0.6f * gate) + Smooth(0.85f, 0.95f, ej) * 45f * rimRid * (1f - gate) : 0f;
         h -= gate * 18f * Smooth(0.55f, 1f, e);
 
         return (h + rim, mtn, rim);
@@ -405,9 +414,60 @@ public sealed class Landscape
             if (H[d] >= H[c]) continue;              // Senke oder Seeboden: dort wird abgelagert, nicht gegraben
             int ci = c % M, cj = c / M, di = d % M, dj = d / M;
             float dist = (ci != di && cj != dj ? 1.41421356f : 1f) * C;
-            float k0 = 0.0010f + 0.0030f * Mountain[c];
+            float k0 = 0.0010f + 0.0050f * Mountain[c];
             float f = k0 * MathF.Sqrt(Acc[c]) / dist;
             H[c] = (H[c] + f * H[d]) / (1f + f);
+        }
+    }
+
+    /// <summary>
+    /// Abtrag eines Erosionsschritts im Gebirge auf die Nachbarn verteilen: aus schnurgeraden Ein-Zellen-Rinnen entlang
+    /// der Rasterachsen werden breitere Täler (gegen die „Speichen“, Bild-QS).
+    /// </summary>
+    void WidenChannels(float[] before)
+    {
+        int n = M * M;
+        var d = new float[n];
+        for (int c = 0; c < n; c++) d[c] = H[c] - before[c];
+        for (int p = 0; p < 2; p++)
+        {
+            var o = (float[])d.Clone();
+            Parallel.For(1, M - 1, j =>
+            {
+                for (int i = 1; i < M - 1; i++)
+                {
+                    int c = j * M + i;
+                    float w = Smooth(0.03f, 0.3f, Mountain[c]);
+                    if (w <= 0) continue;
+                    float avg = (o[c - 1] + o[c + 1] + o[c - M] + o[c + M]) * 0.15f + (o[c - M - 1] + o[c - M + 1] + o[c + M - 1] + o[c + M + 1]) * 0.1f;
+                    d[c] = o[c] + (avg - o[c]) * w;
+                }
+            });
+        }
+        for (int c = 0; c < n; c++) H[c] = before[c] + d[c];
+    }
+
+    /// <summary>
+    /// Rasterrinnen glätten: der D8-Abfluss gräbt im Gebirge schnurgerade Ein-Zellen-Rinnen entlang der Rasterachsen
+    /// (in der Karte als feine Strahlen sichtbar, Bild-QS). Gewichtet nach Gebirgsanteil weichzeichnen; Grate und
+    /// Rinnen im Spiel kommen aus dem Feinrelief (LandWater.LandHeight).
+    /// </summary>
+    void SoftenChannels(int passes)
+    {
+        for (int p = 0; p < passes; p++)
+        {
+            var o = (float[])H.Clone();
+            Parallel.For(1, M - 1, j =>
+            {
+                for (int i = 1; i < M - 1; i++)
+                {
+                    int c = j * M + i;
+                    float w = 0.7f * Smooth(0.05f, 0.5f, Mountain[c]);
+                    if (w <= 0) continue;
+                    float avg = (o[c - 1] + o[c + 1] + o[c - M] + o[c + M]) * 0.15f + (o[c - M - 1] + o[c - M + 1] + o[c + M - 1] + o[c + M + 1]) * 0.1f;
+                    H[c] = o[c] + (avg / 1f - o[c] * 1f) * w;
+                }
+            });
         }
     }
 
@@ -662,12 +722,12 @@ public sealed class Landscape
                 x += dx * C; z += dz * C; lvl -= 0.05f * C;
                 rp.X.Add(x); rp.Z.Add(z); rp.Level.Add(lvl); rp.Width.Add(w);
                 int i0 = (int)MathF.Round((x + Half) / C), j0 = (int)MathF.Round((z + Half) / C);
-                for (int o = -6; o <= 6; o++)
+                for (int o = -16; o <= 16; o++)
                 {
                     int i = i0 + (dz != 0 ? o : 0), j = j0 + (dx != 0 ? o : 0);
                     if (i < 0 || j < 0 || i >= M || j >= M) continue;
                     int c = j * M + i;
-                    float bed = lvl - 1.5f + MathF.Abs(o) * MathF.Abs(o) * 1.6f;   // V-förmige Schlucht
+                    float bed = lvl - 1.5f + MathF.Abs(o) * MathF.Abs(o) * 0.3f;   // Kerbtal, weit offen (kein Schlitz, Flanken ≤ 1:0,8)
                     if (H[c] > bed) { H[c] = bed; Fill[c] = MathF.Max(bed, lvl); }
                 }
             }
@@ -677,6 +737,28 @@ public sealed class Landscape
     // ───────── Abfragen ─────────
 
     public float HeightAt(float x, float z) => Sample(H, x, z);
+
+    /// <summary>
+    /// Feinrelief im Gebirge (Grate, Rinnen, Rippen, Felsstufen), gleich für Spielgelände (2-m-Raster) und Karte,
+    /// damit die Übersicht zeigt, was im Spiel steht. h = Grundhöhe an der Stelle (für die Felsstufen).
+    /// </summary>
+    public float RockDetail(float x, float z, float h)
+    {
+        float m = MountainAt(x, z);
+        if (m <= 0.05f) return 0f;
+        float d = 0f;
+        // Rippen und Rinnen (~220 m und ~90 m, verzerrt): Hangrinnen mit Graten dazwischen
+        float wx = x + 90f * _warpA.Get(x * 0.003f + 3.1f, z * 0.003f), wz = z + 90f * _warpB.Get(x * 0.003f, z * 0.003f - 7.7f);
+        float g1 = 1f - MathF.Abs(_ridge.Get(wx * 0.0045f - 21f, wz * 0.0045f + 5f));
+        float g2 = 1f - MathF.Abs(_ridge2.Get(wx * 0.011f + 13f, wz * 0.011f - 2f));
+        float g3 = 1f - MathF.Abs(_detail.Get(x * 0.03f + 17.3f, z * 0.03f - 4.1f));
+        float a = Smooth(0.12f, 0.5f, m);   // schon an den unteren Flanken kräftig, nicht erst am Grat
+        d += a * (g1 * g1 * 52f - 20f) + a * (g2 * g2 * 16f - 6f) + a * (g3 * g3 * 5f - 2f);
+        // Felsstufen: in hohen Lagen terrassenartige Abbrüche (gequantelte Höhe weich gemischt)
+        float hh = h + d, step = 9f, q = MathF.Floor(hh / step) * step, f = (hh - q) / step;
+        d += (q + step * f * f * f - hh) * 0.5f * a * m;
+        return d;
+    }
     public float WaterAt(float x, float z) => Sample(Fill, x, z);
     public float MountainAt(float x, float z) => Sample(Mountain, x, z);
 
@@ -721,6 +803,71 @@ public sealed class Landscape
             }
         if (tested > 0 && spill > tested * 0.03f) bad.Add($"Uferprüfung: {spill} von {tested} Uferpunkten liegen mehr als 1 m unter dem Wasserspiegel");
         return bad;
+    }
+
+    /// <summary>
+    /// Formmesswerte je Regel (QS B18): Rasterrinnen im Gebirge, Ringstreuung um den Hauptgipfel (Kegelform),
+    /// kleinstes Flussgefälle, Randkamm (Höhenstreuung und Steilheit). Werte auf dem Gelände wie im Spiel (mit Feinrelief).
+    /// </summary>
+    public List<(string rule, string value, bool ok)> ShapeMetrics()
+    {
+        var res = new List<(string, string, bool)>();
+        var G = new float[M * M];
+        for (int c = 0; c < M * M; c++) G[c] = H[c] + RockDetail(-Half + (c % M) * C, -Half + (c / M) * C, H[c]);
+        // 1) Rasterrinnen: Ein-Zellen-Kerben (>1,5 m unter beiden Nachbarn einer Achse) im Gebirge
+        int mc = 0, notch = 0;
+        for (int j = 2; j < M - 2; j++)
+            for (int i = 2; i < M - 2; i++)
+            {
+                int c = j * M + i;
+                if (Mountain[c] < 0.3f) continue;
+                mc++;
+                if (G[c] < MathF.Min(G[c - 1], G[c + 1]) - 1.5f || G[c] < MathF.Min(G[c - M], G[c + M]) - 1.5f) notch++;
+            }
+        float notchPct = mc > 0 ? 100f * notch / mc : 0;
+        res.Add(("Rasterrinnen im Gebirge ≤ 2 %", $"{notchPct:0.0} % von {mc} Zellen", notchPct <= 2f));
+        // 2) Kegelform: Höhenstreuung auf Ringen um den höchsten Punkt (150–450 m); ein glatter Kegel streut kaum
+        int top = 0; for (int c = 1; c < M * M; c++) if (G[c] > G[top]) top = c;
+        float tx = -Half + (top % M) * C, tz = -Half + (top / M) * C, sum = 0; int rings = 0;
+        for (float r = 150; r <= 450; r += 50)
+        {
+            float mean = 0, sq = 0; int cnt = 0;
+            for (int q = 0; q < 48; q++)
+            {
+                float a = q * MathF.Tau / 48f, x = tx + MathF.Cos(a) * r, z = tz + MathF.Sin(a) * r;
+                if (MathF.Abs(x) > Half * 0.85f || MathF.Abs(z) > Half * 0.85f) continue;
+                int ci = Math.Clamp((int)MathF.Round((x + Half) / C), 0, M - 1), cj = Math.Clamp((int)MathF.Round((z + Half) / C), 0, M - 1);
+                float v = G[cj * M + ci]; mean += v; sq += v * v; cnt++;
+            }
+            if (cnt < 24) continue;
+            mean /= cnt; sum += MathF.Sqrt(MathF.Max(0, sq / cnt - mean * mean)); rings++;
+        }
+        float ringStd = rings > 0 ? sum / rings : 0;
+        res.Add(("Kein Kegel: Ringstreuung um den Hauptgipfel ≥ 15 m", $"{ringStd:0} m", ringStd >= 15f));
+        // 3) Flüsse: nie steigend, kleinstes mittleres Gefälle eines Laufs
+        float minGrad = float.MaxValue; int rising = 0;
+        foreach (var rp in Rivers)
+        {
+            float len = 0;
+            for (int k = 1; k < rp.Count; k++) { len += MathF.Sqrt((rp.X[k] - rp.X[k - 1]) * (rp.X[k] - rp.X[k - 1]) + (rp.Z[k] - rp.Z[k - 1]) * (rp.Z[k] - rp.Z[k - 1])); if (rp.Level[k] > rp.Level[k - 1] + 1e-3f) rising++; }
+            if (len > 200) minGrad = MathF.Min(minGrad, (rp.Level[0] - rp.Level[^1]) / len * 1000f);
+        }
+        res.Add(("Flüsse fallen (steigende Punkte 0), kleinstes Gefälle", $"steigend {rising}, kleinstes {(minGrad == float.MaxValue ? 0 : minGrad):0.0} ‰", rising == 0));
+        // 4) Randkamm: Höhenstreuung entlang des Kamms (≥ 12 m = Gipfel und Sättel statt Tafel) und größte Steigung
+        float rm = 0, rsq = 0; int rn = 0; var slopes = new List<float>();
+        for (int q = 0; q < 4 * (M - 1); q += 2)
+        {
+            int side = q / (M - 1), t = q % (M - 1), e = (int)(0.06f * (M - 1));
+            int i = side switch { 0 => t, 1 => M - 1 - e, 2 => M - 1 - t, _ => e }, j = side switch { 0 => e, 1 => t, 2 => M - 1 - e, _ => M - 1 - t };
+            if (i < 1 || j < 1 || i >= M - 1 || j >= M - 1) continue;
+            int c = j * M + i; float v = G[c]; rm += v; rsq += v * v; rn++;
+            float sx = (G[c + 1] - G[c - 1]) / (2 * C), sz = (G[c + M] - G[c - M]) / (2 * C);
+            slopes.Add(MathF.Sqrt(sx * sx + sz * sz));
+        }
+        slopes.Sort(); float rmax = slopes.Count > 0 ? slopes[(int)(slopes.Count * 0.98f)] : 0;
+        rm /= MathF.Max(rn, 1); float rstd = MathF.Sqrt(MathF.Max(0, rsq / MathF.Max(rn, 1) - rm * rm));
+        res.Add(("Randkamm unregelmäßig (Höhenstreuung ≥ 12 m), keine Wand (98 % der Steigungen ≤ 1,2)", $"Streuung {rstd:0} m, Steigung 98 % {rmax:0.00}", rstd >= 12f && rmax <= 1.2f));
+        return res;
     }
 
     public string Report()

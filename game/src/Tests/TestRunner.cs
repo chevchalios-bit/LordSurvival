@@ -777,6 +777,7 @@ public static class TestRunner
         string[] seeds = { "LORD-16", "A1", "B2", "C3", "D4", "E5", "F6", "G7", "H8", "K9", "M10", "N11", "P12", "Q13", "R14", "S15", "T16", "U17", "V18", "W19" };
         int rise = 0, noEnd = 0, lakeNoOut = 0, bankBad = 0, bankAll = 0, rivers = 0, lakes = 0, noRiver = 0;
         float minRelief = float.MaxValue;
+        var shapeBad = new List<string>();
         foreach (var seed in seeds)
         {
             var L = new Landscape(Rng.Hash(seed + "|ls-gen-1.9|3072"), 3072);
@@ -803,7 +804,10 @@ public static class TestRunner
             float lo = float.MaxValue, hi = float.MinValue;
             foreach (float h in L.H) { lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); }
             minRelief = MathF.Min(minRelief, hi - lo);
+            foreach (var (rule, val, ok) in L.ShapeMetrics()) if (!ok) shapeBad.Add($"{seed} {rule}: {val}");
         }
+        Check("Landschaft (01e, QS-E): Formregeln je Seed (Rasterrinnen ≤ 2 %, kein Kegel, Flüsse fallen, Randkamm ohne Wand)", shapeBad.Count == 0,
+              shapeBad.Count == 0 ? "20 Seeds, alle Formregeln eingehalten" : string.Join("; ", shapeBad.Take(8)));
         Check("Landschaft (01e): Flüsse fließen nie bergauf, 20 Seeds", rise == 0, $"{rivers} Läufe, steigend {rise}");
         Check("Landschaft (01e): jeder Fluss mündet (Fluss, See oder Weltrand)", noEnd == 0, $"ohne Mündung {noEnd}");
         Check("Landschaft (01e): jeder See hat einen Abfluss", lakeNoOut == 0, $"{lakes} Seen, ohne Abfluss {lakeNoOut}");

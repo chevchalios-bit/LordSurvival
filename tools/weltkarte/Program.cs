@@ -19,6 +19,7 @@ for (int a = 2; a < args.Length; a++)
     var B = new BiomeMap(L);
     var bad = L.Check();
     foreach (var (rule, val, ok) in B.Check()) { if (!ok) bad.Add($"Biome: {rule} ({val})"); else if (rule == "Anteile" || rule.StartsWith("Übergänge")) summary.AppendLine($"  {seed} {rule}: {val}"); }
+    foreach (var (rule, val, ok) in L.ShapeMetrics()) { summary.AppendLine($"  {seed} {rule}: {val}{(ok ? "" : "  ← VERSTOSS")}"); if (!ok) bad.Add($"Form: {rule} ({val})"); }
     string rep = $"{seed}: {L.Report()} · {ms:0} ms · Prüfung: {(bad.Count == 0 ? "stimmig" : string.Join("; ", bad))}";
     Console.WriteLine(rep); summary.AppendLine(rep);
     Render(L, B, Path.Combine(dir, $"karte_{seed}.png"));
@@ -29,7 +30,9 @@ static void Render(Landscape L, BiomeMap B, string path)
 {
     int n = L.M; var px = new byte[n * n * 3];
     (float, float, float)[] BiomeCol = { (78, 128, 62), (110, 150, 120), (46, 88, 60), (70, 58, 50), (205, 180, 120), (236, 238, 244), (150, 140, 95) };
-    float[] H = L.H;
+    // Höhen wie im Spiel: Großform plus Feinrelief im Gebirge
+    var H = new float[n * n];
+    for (int c = 0; c < n * n; c++) { float x = -L.Half + (c % n) * Landscape.C, z = -L.Half + (c / n) * Landscape.C; H[c] = L.H[c] + L.RockDetail(x, z, L.H[c]); }
     for (int j = 0; j < n; j++)
         for (int i = 0; i < n; i++)
         {
@@ -40,7 +43,8 @@ static void Render(Landscape L, BiomeMap B, string path)
             // Hillshade, Licht von Nordwest
             float nx = -dx / (2 * Landscape.C), nz = -dz / (2 * Landscape.C);
             float len = MathF.Sqrt(nx * nx + nz * nz + 1);
-            float shade = Math.Clamp((nx * -0.6f + nz * -0.6f + 0.55f) / len + 0.35f, 0.2f, 1.25f);
+            float lam = (nx * -0.6f + nz * -0.6f + 0.55f) / (len * 0.98f);
+            float shade = Math.Clamp(0.62f + 0.62f * (lam - 0.56f) / 0.44f * 0.8f, 0.42f, 1.2f);   // weiches Relieflicht: Schattenhänge bleiben lesbar
             var (r, g, b) = (0f, 0f, 0f);
             for (int bi = 0; bi < BiomeMap.Count; bi++)
             {

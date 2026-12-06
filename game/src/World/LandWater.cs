@@ -114,14 +114,7 @@ public sealed partial class WorldGen
         float h = Land.HeightAt(x, z);
         float m = Land.MountainAt(x, z);
         h += 1.2f * _n2.Fbm(x * 0.02f, z * 0.02f, 3);
-        if (m > 0.05f)
-        {
-            // Grate, Rinnen und Felsstufen (QS W-5: keine glatten Kegel)
-            float rid = 1f - MathF.Abs(_n3.Get(x * 0.011f, z * 0.011f));
-            float rid2 = 1f - MathF.Abs(_n3.Get(x * 0.031f + 17.3f, z * 0.031f - 4.1f));
-            float rid3 = 1f - MathF.Abs(_n2.Get(x * 0.07f - 9.7f, z * 0.07f + 2.2f));
-            h += MathF.Pow(m, 1.5f) * (rid * rid * 14f - 5f) + m * m * (rid2 * rid2 * 6f - 2f + rid3 * rid3 * 2.2f);
-        }
+        h += Land.RockDetail(x, z, h);   // Grate, Rinnen, Felsstufen (gleich wie in der Karte)
         return h;
     }
 

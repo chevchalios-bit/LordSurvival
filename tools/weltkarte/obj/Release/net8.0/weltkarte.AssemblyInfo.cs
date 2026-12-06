@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("weltkarte")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1b0e5031c0247b8eb732cfd74f7697b00dbf553f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+038fc901dbb041db482a6a6475660c82758cf5f3")]
 [assembly: System.Reflection.AssemblyProductAttribute("weltkarte")]
 [assembly: System.Reflection.AssemblyTitleAttribute("weltkarte")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

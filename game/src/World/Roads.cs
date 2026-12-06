@@ -103,8 +103,8 @@ public sealed partial class WorldGen
         if (Cfg.Size >= 2500) autobahn = BuildAutobahn(r, city);
         if (Land != null && autobahn != null)
         {
-            // ls-gen-2.5: Im engeren Gelände kann die Trasse eine Einzellage treffen; die entfällt (Weiler, Hof, Hütte, Waldhaus)
-            int gone = Settlements.RemoveAll(st => st.Type is SettlementType.Hamlet or SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse
+            // ls-gen-2.5: Im engeren Gelände kann die Trasse eine Einzellage treffen; die entfällt (Weiler, Hof, Hütte, Waldhaus, Raststätte)
+            int gone = Settlements.RemoveAll(st => st.Type is SettlementType.Hamlet or SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse or SettlementType.RestStop
                                                    && autobahn.Points.Any(q => q.DistanceTo(st.Pos) < st.Radius + 20f));
             if (gone > 0)
             {
@@ -648,7 +648,12 @@ public sealed partial class WorldGen
                 float turn = MathF.Abs((p[k] - p[k - 1]).AngleTo(p[k + 1] - p[k]));
                 if (turn <= lim) continue;
                 var np = p[k] + ((p[k - 1] + p[k + 1]) / 2 - p[k]) * 0.4f;
-                if (SettlementAt(np.X, np.Y, placeMargin) != null) continue;
+                var blk = SettlementAt(np.X, np.Y, placeMargin);
+                if (Land == null) { if (blk != null) continue; }   // alte Welten bit-gleich
+                // ls-gen-2.5: nur in einen Ort hineinrücken ist verboten; vom Ort weg darf der Bogen aufgehen. Einzellagen
+                // auf der Trasse entfallen danach ohnehin (Weiler, Hof, Hütte, Waldhaus, Raststätte)
+                else if (blk != null && blk.Type is not (SettlementType.Hamlet or SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse or SettlementType.RestStop)
+                         && np.DistanceTo(blk.Pos) < p[k].DistanceTo(blk.Pos)) continue;
                 p[k] = np; any = true;
             }
             if (!any) break;
@@ -1029,6 +1034,7 @@ public sealed partial class WorldGen
 
     private void StampRoads()
     {
+        if (Land != null) FixGrades();
         BuildRoadSections();
         // breite Klassen zuletzt: sie bestimmen die Höhe an Kreuzungen
         foreach (var road in Roads.OrderByDescending(x => x.Class)) StampRoad(road, false);
@@ -1040,6 +1046,34 @@ public sealed partial class WorldGen
         foreach (var r in Roads.Where(x => x.Spans.Count > 0)) FlushDeckEnds(r);
         // unterquerende Straßen zuletzt: Fahrbahn unter und neben der Brücke exakt auf ihrer Höhe (Dammfuß darf sie nicht überschütten)
         foreach (var br in Bridges) FlushUnder(br);
+    }
+
+    /// <summary>
+    /// ls-gen-2.5: Nach allen Anpassungen (Anschlussstellen, Ortseinfahrten) Steigung je Klasse nochmals sichern:
+    /// vorwärts und rückwärts auf das Klassenmaß begrenzen, Brückenpunkte bleiben fest.
+    /// </summary>
+    private void FixGrades()
+    {
+        foreach (var road in Roads)
+        {
+            if (road.Class is RoadClass.Autobahn or RoadClass.Rampe || road.Points.Count < 2 || road.Spans.Count > 0) continue;
+            float g = MaxGrade(road.Class);
+            bool bad = false;
+            for (int k = 1; k < road.Points.Count && !bad; k++)
+                bad = MathF.Abs(road.Heights[k] - road.Heights[k - 1]) > g * MathF.Max(0.5f, road.Points[k].DistanceTo(road.Points[k - 1])) + 0.01f;
+            if (!bad) continue;
+            g *= 0.98f;
+            for (int k = 1; k < road.Points.Count; k++)
+            {
+                float d = road.Points[k].DistanceTo(road.Points[k - 1]) * g;
+                road.Heights[k] = Math.Clamp(road.Heights[k], road.Heights[k - 1] - d, road.Heights[k - 1] + d);
+            }
+            for (int k = road.Points.Count - 2; k >= 0; k--)
+            {
+                float d = road.Points[k].DistanceTo(road.Points[k + 1]) * g;
+                road.Heights[k] = Math.Clamp(road.Heights[k], road.Heights[k + 1] - d, road.Heights[k + 1] + d);
+            }
+        }
     }
 
     private HashSet<int> _approachSet;   // im Rampen-Durchgang bereits gesetzte Punkte (höchster Damm gewinnt)
