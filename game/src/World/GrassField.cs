@@ -119,6 +119,9 @@ public partial class GrassField : Node3D
 
     private static int Lod(float d) => d < 18f ? 0 : 1;
 
+    /// <summary>Grasdichte je Biom (Reihenfolge wie <see cref="Biome"/>): Buchenwald, Aue, Bergwald, Brand, Tagebau, Hochgebirge, Ödland.</summary>
+    public static readonly float[] BiomeDensity = { 1.0f, 1.0f, 0.8f, 0.05f, 0.1f, 0.3f, 0.35f };
+
     /// <summary>Wie dicht das Gras an einer Stelle wächst (0 kein Gras .. 1 voll). Auch für Tests.</summary>
     public static float Density(WorldGen w, float x, float z)
     {
@@ -127,10 +130,21 @@ public partial class GrassField : Node3D
         float dirt = w.DirtMask(x, z);
         if (dirt > 0.5f) return 0;
         if (w.Slope(x, z) > 0.42f) return 0;
-        if (w.Height(x, z) > 140f) return 0;
+        var bm = w.Biomes;
+        if (bm == null && w.Height(x, z) > 140f) return 0;
         if (w.Obstacles.Inside(x, z, 0.4f)) return 0;
         float f = 1f - dirt * 1.6f;
         f *= 1f - 0.6f * w.Forest(x, z);
+        if (bm != null)
+        {
+            // Weltplan W2: Dichte je Biom (mit der Optik abgestimmt), weich nach Biomgewichten gemischt; statt der festen
+            // 140-m-Grenze (gerade Grasbänder an den Flanken) dünnt das Gras zur Schneegrenze hin aus
+            float g = 0, sum = 0;
+            for (int b = 0; b < BiomeDensity.Length; b++) { float wt = bm.Weight(x, z, (Biome)b); g += wt * BiomeDensity[b]; sum += wt; }
+            if (sum > 1e-4f) f *= g / sum;
+            float h = w.Height(x, z), t = Math.Clamp((bm.SnowLine + 10f - h) / 90f, 0f, 1f);
+            f *= t * t * (3 - 2 * t);
+        }
         return Math.Clamp(f, 0, 1);
     }
 
