@@ -36,10 +36,14 @@ public partial class BlockShowcase : Node3D
         if (!string.IsNullOrEmpty(wall))
         {
             var wm = wall.Split('x'); int bw = int.Parse(wm[0]), bh = int.Parse(wm[1]);
+            // LS_MISCH=1: zwischen je zwei Formen ein Vollwürfel (Fugen zwischen ungleichen Formen: Schräge an Würfel, Rund an Platte …)
+            bool mix = System.Environment.GetEnvironmentVariable("LS_MISCH") == "1";
+            int step = mix ? 2 : 1;
             for (int y = 0; y < bh; y++) for (int x = 0; x < bw; x++)
             {
                 int id = ids.Count == 0 ? 0 : ids[(y * bw + x) % ids.Count];
-                placed.Add((id, new Vector3(x - bw / 2f, y, 0), rot));
+                placed.Add((id, new Vector3(x * step - bw * step / 2f, y, 0), rot));
+                if (mix && x < bw - 1) placed.Add((0, new Vector3(x * step + 1 - bw * step / 2f, y, 0), 0));
             }
         }
         else

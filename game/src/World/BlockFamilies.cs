@@ -798,7 +798,7 @@ public static class BlockFamilies
         foreach (var y0 in Lv8) foreach (var y1 in Lv8)
         {
             if (y1 <= y0) continue;
-            foreach (var (z0, z1, wk, wn) in new[] { (0f, 0.25f, "r", ", am Rand"), (0.375f, 0.625f, "m", ", mittig"), (0f, 0.125f, "d", ", dünn") })
+            foreach (var (z0, z1, wk, wn) in new[] { (0f, 0.25f, "r", ", am Rand"), (0.375f, 0.625f, "m", ", mittig"), (0f, 0.125f, "d", ", dünn"), (0.4f, 0.6f, "w", ", Wandstärke") })
             {
                 // Wand in der y-x-Ebene (dünn in z), Oberkante steigt nach +x
                 var p = RampX(y0, y1)?.Clip(0, 0, 1, z1)?.Clip(0, 0, -1, -z0);
@@ -806,7 +806,7 @@ public static class BlockFamilies
             }
         }
         foreach (var h in new[] { 0.5f, 1f })
-            foreach (var (z0, z1, wk, wn) in new[] { (0f, 0.25f, "r", ", am Rand"), (0.375f, 0.625f, "m", ", mittig") })
+            foreach (var (z0, z1, wk, wn) in new[] { (0f, 0.25f, "r", ", am Rand"), (0.375f, 0.625f, "m", ", mittig"), (0.4f, 0.6f, "w", ", Wandstärke") })
                 Add($"gwf_{K(h)}_{wk}", $"Giebelspitze {Deg(h, 0.5f)}°{wn}", BlockPoly.Cell().Clip(new Vector3(-h, 0.5f, 0), 0).Clip(new Vector3(h, 0.5f, 0), h).Clip(0, 0, 1, z1).Clip(0, 0, -1, -z0));
         Cat("Dach", "Traufen und Ortgänge");
         foreach (var t in new[] { 0.125f, 0.25f })

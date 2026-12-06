@@ -255,6 +255,7 @@ public sealed class Structure
                 int before = b.Count;
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
                 if (stg > 0 && Blocks.CraterOk(p.ShapeId)) Fracture.Replace(b, before, Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4), p.C, stg, p.Id, StageColor(stg));
+                else if (stg > 0) BlockBreak.Replace(b, before, p.ShapeId, p.CellOrigin, p.Rot4, stg, p.Id, StageColor(stg));   // dünne Formen brechen stückweise ab
             }
             else
             {

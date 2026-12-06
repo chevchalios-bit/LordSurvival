@@ -105,6 +105,9 @@ public sealed class BaseBuilder
     /// <summary>Spannweite je lebendem Teil (0 = steht auf dem Boden), int.MaxValue = ohne Halt.</summary>
     public Dictionary<int, int> Spans() => Solve(out _, out _);
 
+    /// <summary>Trägt wie ein Sparren (schräg ohne Spannweitenverlust): alle Formen der Kategorie Dach.</summary>
+    public static bool IsRafter(BuildRec r) => r.Shape is BShape.Schraege or BShape.Dachfirst || ((int)r.Shape < Blocks.Count && Blocks.All[(int)r.Shape].Cat == "Dach");
+
     /// <summary>Halt suchen (kürzester Weg zur Stütze); liefert auch den tragenden Nachbarn und die Reihenfolge (Stütze zuerst).</summary>
     private Dictionary<int, int> Solve(out Dictionary<int, int> parent, out List<int> order)
     {
@@ -127,6 +130,9 @@ public sealed class BaseBuilder
                 dist[j] = nd; par[j] = i; pq.Enqueue(j, (nd, Recs[j].Y));
             }
             Relax((r.X, r.Y + 1, r.Z), d);          // nach oben ohne Verlust
+            // Sparren-Regel: Dachformen (Schrägen, First, Dachplatten, Giebelwände) tragen schräg von der Zelle darunter ohne Verlust
+            foreach (var c in new[] { (r.X + 1, r.Y + 1, r.Z), (r.X - 1, r.Y + 1, r.Z), (r.X, r.Y + 1, r.Z + 1), (r.X, r.Y + 1, r.Z - 1) })
+                if (_cell.TryGetValue(c, out int rj) && IsRafter(Recs[rj])) Relax(c, d);
             Relax((r.X + 1, r.Y, r.Z), d + 1);
             Relax((r.X - 1, r.Y, r.Z), d + 1);
             Relax((r.X, r.Y, r.Z + 1), d + 1);
@@ -162,7 +168,7 @@ public sealed class BaseBuilder
     public Func<(int x, int y, int z), bool> GroundProbe;
 
     /// <summary>Würde ein neues Teil an dieser Zelle halten? Gibt die Spannweite oder -1 zurück.</summary>
-    public int SpanIfPlaced((int x, int y, int z) c, BMat m, bool grounded)
+    public int SpanIfPlaced((int x, int y, int z) c, BMat m, bool grounded, BShape s = BShape.Block)
     {
         if (grounded) return 0;
         var sp = Spans();
@@ -170,6 +176,8 @@ public sealed class BaseBuilder
         void N((int, int, int) n, int add) { if (_cell.TryGetValue(n, out int j) && sp.TryGetValue(j, out int d)) best = Math.Min(best, d + add); }
         N((c.x, c.y - 1, c.z), 0);
         N((c.x + 1, c.y, c.z), 1); N((c.x - 1, c.y, c.z), 1); N((c.x, c.y, c.z + 1), 1); N((c.x, c.y, c.z - 1), 1);
+        if (IsRafter(new BuildRec { Shape = s }))
+        { N((c.x + 1, c.y - 1, c.z), 0); N((c.x - 1, c.y - 1, c.z), 0); N((c.x, c.y - 1, c.z + 1), 0); N((c.x, c.y - 1, c.z - 1), 0); }
         return best <= Span(m) ? best : -1;
     }
 
@@ -191,7 +199,7 @@ public sealed class BaseBuilder
         if (c.y * Cell < _w.BedrockY) return "Grundgestein";
         var miss = Missing(s, m, inv);
         if (miss != null) return miss;
-        if (SpanIfPlaced(c, m, grounded) < 0) return $"kein Halt (höchstens {Span(m)} Felder frei auskragend, {MatName(m)})";
+        if (SpanIfPlaced(c, m, grounded, s) < 0) return $"kein Halt (höchstens {Span(m)} Felder frei auskragend, {MatName(m)})";
         var paid = Cost(s, m, inv);
         foreach (var (id, n) in paid) inv.Take(id, n);
         Add(new BuildRec { X = c.x, Y = c.y, Z = c.z, Shape = s, Mat = m, Rot = rot, Grounded = grounded, Hp = MaxHp(s, m), Key = Blocks.Keys[(int)s], Kit = paid[0].id == KitOf(m) });

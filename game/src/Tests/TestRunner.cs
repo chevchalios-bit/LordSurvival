@@ -70,6 +70,8 @@ public static class TestRunner
         Run(BuildTest);
         Run(BlockCatalogTest);
         Run(BlockFormsTest);
+        Run(SeeThroughTest);
+        Run(BlockBreakTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
         Run(DamageStageTest);
@@ -1098,7 +1100,8 @@ public static class TestRunner
         Fracture.Debug = true;
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var probes = new List<(string name, Func<Fracture.Field> mk, Vector3 c)>();
-        for (int sh = 0; sh < Blocks.Shapes.Length; sh += sh < Blocks.LegacyCount ? 1 : 13) { if (!Blocks.CraterOk(sh)) continue; int s2 = sh; probes.Add((Blocks.Keys[sh], () => Fracture.ForShape(s2, new Vector3(3, 1, -2), s2 % 4), new Vector3(3.5f, 1.5f, -1.5f))); }
+        int kstep = int.TryParse(System.Environment.GetEnvironmentVariable("LS_KRATER_SCHRITT"), out var ks) ? Math.Max(1, ks) : 13;
+        for (int sh = 0; sh < Blocks.Shapes.Length; sh += sh < Blocks.LegacyCount ? 1 : kstep) { if (!Blocks.CraterOk(sh)) continue; int s2 = sh; probes.Add((Blocks.Keys[sh], () => Fracture.ForShape(s2, new Vector3(3, 1, -2), s2 % 4), new Vector3(3.5f, 1.5f, -1.5f))); }
         probes.Add(("kasten", () => Fracture.ForBox(new Vector3(0, 1, 0), new Vector3(2.4f, 0.3f, 1.2f), new Basis(Vector3.Up, 0.4f)), new Vector3(0, 1, 0)));
         var worst = "";
         foreach (var (name, mk, c) in probes)
@@ -1133,7 +1136,7 @@ public static class TestRunner
                 }
         Fracture.Debug = false;
         bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0;
-        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({probes.Count - 1} Formen (alle ersten, jede 13. weitere mit Kratern; {Blocks.All.Count(d => !Blocks.CraterOk(d.Id))} dünne oder kleine Formen nur Schadensfarbe) + Kasten × 4 Stufen × 3), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
+        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({probes.Count - 1} Formen (alle ersten, jede {kstep}. weitere mit Kratern; {Blocks.All.Count(d => !Blocks.CraterOk(d.Id))} dünne oder kleine Formen nur Schadensfarbe) + Kasten × 4 Stufen × 3), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
     }
 
     private static void BlockLimitTest()
@@ -1189,8 +1192,8 @@ public static class TestRunner
             }
             if (problems.Count > 30) break;
         }
-        // Lagen: alle 48 bleiben in der Zelle (Stichprobe jede 7. Form), Spiegeln kehrt die Flächen richtig
-        foreach (var d in Blocks.All.Where((x, i) => i % 7 == 0))
+        // Lagen: alle 48 bleiben in der Zelle (alle Formen), Spiegeln kehrt die Flächen richtig
+        foreach (var d in Blocks.All)
             foreach (int rot in Blocks.Orientations())
             {
                 var (mn, mx) = Blocks.Bounds(d.Id, Vector3.Zero, rot);
@@ -1234,6 +1237,15 @@ public static class TestRunner
             int b2 = inv.Count("bau_holz_satz");
             bb.Dismantle(1, inv);
             if (inv.Count("bau_holz_satz") - b2 != Blocks.All[stair].Units) problems.Add("Rückbau gibt keine Sätze zurück");
+            // Sparren-Regel: Dachschräge steigt 6 Felder schräg vom Holzwürfel auf (Holz trägt seitlich nur 3)
+            inv.Add("bau_holz", 2); inv.Add("bau_holz_satz", 40);
+            int dp = Blocks.Find("dp_0_8_2"); if (dp < 0) dp = Blocks.All.First(x => x.Key.StartsWith("dp_")).Id;
+            string eb = bb.TryPlace((80, 100, 80), BShape.Block, BMat.Holz, 0, true, inv);
+            for (int k = 1; k <= 6 && eb == null; k++) eb = bb.TryPlace((80 + k, 100 + k, 80), (BShape)dp, BMat.Holz, 0, false, inv);
+            int gwm = Blocks.Find("gw_0_8_w");
+            if (eb == null && gwm >= 0) eb = bb.TryPlace((79, 101, 80), (BShape)gwm, BMat.Holz, 0, false, inv) is string g ? "Giebelwand: " + g : null;
+            if (eb != null) problems.Add("Sparren-Regel: " + eb);
+            if (gwm < 0 || Blocks.Find("gwf_8_w") < 0) problems.Add("Giebelwand/-spitze in Wandstärke fehlt");
             if (!Craft.All.Any(r => r.Out.id == "bau_holz_satz" && r.Out.n == 4 && r.Station == StationKind.Werkbank)) problems.Add("Formbausatz Holz nicht an der Werkbank");
         }
         // Formliste für Doku, POI- und UI-Thread (LS_FORMLISTE=Pfad)
@@ -1244,6 +1256,136 @@ public static class TestRunner
         Check($"Blockvielfalt: {n} Formen (Vorbild 2.247), geschlossen, 48 Lagen, Kollision je Teil, keine Dubletten, Formbausätze, Spielstand über Schlüssel",
             problems.Count == 0 && n >= 2247,
             (problems.Count == 0 ? "" : string.Join("; ", problems.Take(12)) + " · ") + $"{cats}; {parts} Teile, Ø {tris / (float)n:0} Dreiecke je Form, höchstens {maxTris} ({maxName}); verworfene Dubletten {Blocks.Duplicates}; Aufbau {buildMs} ms");
+    }
+
+    private static void BlockBreakTest()
+    {
+        // Zerstörungsstufen 1–4 für Formen ohne Krater (Bau-QS Runde 3): echte Stücke fehlen, Teile geschlossen, in der Hülle, Bruchflächen markiert,
+        // alle Formen ohne Krater × 48 Lagen (Stufe je Lage wechselnd) und Stufen 1–4 in Grundlage; keine Durchsicht durch Restteile
+        int forms = 0, meshes = 0, open = 0, inverted = 0, outside = 0, noLoss = 0, noBreak = 0, empty = 0; var worst = new List<string>();
+        foreach (var d in Blocks.All)
+        {
+            if (Blocks.CraterOk(d.Id)) continue;
+            forms++;
+            float full = d.Volume;
+            for (int stage = 1; stage <= 4; stage++)
+            {
+                var parts = BlockBreak.Parts(d.Id, stage, d.Id * 3 + stage);
+                float vol = 0; bool brk = false;
+                if (parts.Count == 0) { empty++; continue; }
+                foreach (var (p, cuts) in parts)
+                {
+                    vol += p.Volume();
+                    var edges = new Dictionary<(int, int), int>();
+                    foreach (var f in p.F) for (int k = 0; k < f.Length; k++) { var e = (f[k], f[(k + 1) % f.Length]); edges[e] = edges.GetValueOrDefault(e) + 1; }
+                    if (!edges.All(e => e.Value == 1 && edges.ContainsKey((e.Key.Item2, e.Key.Item1)))) { open++; if (worst.Count < 5) worst.Add($"{d.Key} S{stage} offen"); }
+                    var c = Vector3.Zero; foreach (var q in p.P) c += q; c /= p.P.Length;
+                    for (int i = 0; i < p.F.Length; i++) if (p.Normal(i).Dot(p.P[p.F[i][0]] - c) < -1e-4f) { inverted++; break; }
+                    // innerhalb des unbeschädigten Körpers: jeder Punkt liegt in einem Originalteil
+                    foreach (var q in p.P)
+                    {
+                        bool inside = false;
+                        foreach (var op in Blocks.Shapes[d.Id])
+                        {
+                            bool ok = true;
+                            for (int i = 0; i < op.F.Length; i++) if (op.Normal(i).Dot(q - op.P[op.F[i][0]]) > 2e-3f) { ok = false; break; }
+                            if (ok) { inside = true; break; }
+                        }
+                        if (!inside) { outside++; if (worst.Count < 5) worst.Add($"{d.Key} S{stage} ragt heraus"); break; }
+                    }
+                    foreach (var (cn, cd) in cuts) for (int i = 0; i < p.F.Length; i++) if (p.Normal(i).Dot(cn) > 0.999f) brk = true;
+                }
+                if (vol > full * 0.97f) { noLoss++; if (worst.Count < 5) worst.Add($"{d.Key} S{stage} verliert nichts"); }
+                if (!brk) noBreak++;
+                // Netz in allen Lagen: nach außen, U2 vollständig
+                for (int rot = stage - 1; rot < 48; rot += 4)
+                {
+                    var mb = new MeshBuilder();
+                    BlockBreak.Replace(mb, 0, d.Id, Vector3.Zero, rot, stage, d.Id * 3 + stage, Colors.White);
+                    meshes++;
+                    float sv = 0;
+                    for (int i = 0; i + 2 < mb.V.Count; i += 3) sv += mb.V[i].Dot(mb.V[i + 2].Cross(mb.V[i + 1]));
+                    if (sv <= 0 || mb.U2.Count != mb.V.Count) { inverted++; if (worst.Count < 5) worst.Add($"{d.Key} S{stage} L{rot} Netz"); }
+                }
+            }
+        }
+        Check($"Zerstörungsstufen dünner Formen: {forms} Formen ohne Krater brechen stückweise ab (Stufen 1–4, alle 48 Lagen)",
+            open == 0 && inverted == 0 && outside == 0 && noLoss == 0 && empty == 0,
+            $"{meshes} Netze, offen {open}, nach innen {inverted}, außerhalb {outside}, ohne Verlust {noLoss}, leer {empty}, ohne Bruchfläche {noBreak}" + (worst.Count > 0 ? ", z. B. " + string.Join(", ", worst) : ""));
+    }
+
+    private static void SeeThroughTest()
+    {
+        // Durchsicht und Löcher (Lord 6.12. 19:33): Strahlen durch jede Form in 3 Lagen; wo die Teile Masse haben, muss das Netz getroffen werden.
+        // Zusätzlich Fugen: Strahlen entlang der Grenzfläche zu einem Nachbarwürfel und zwischen zwei gleichen Formen.
+        int rays = 0, holes = 0, odd = 0, seamHoles = 0; var worst = new List<string>();
+        const int G = 7;
+        float Off(int i) => (i + 0.5f) / G + 0.0137f * ((i * 7 + 3) % 5 - 2) / G;
+        float Off2(int j) => (j + 0.5f) / G + 0.0291f * ((j * 3 + 1) % 7 - 3) / G + 0.0071f;
+        bool Hit(List<Vector3> v, Vector3 o, Vector3 d, out int count)
+        {
+            count = 0; var ts = new List<float>(); var tn = new List<float>();
+            for (int t = 0; t + 2 < v.Count; t += 3)
+            {
+                Vector3 a = v[t], e1 = v[t + 1] - a, e2 = v[t + 2] - a, h = d.Cross(e2);
+                float det = e1.Dot(h); if (MathF.Abs(det) < 1e-9f) continue;
+                float f = 1 / det; var sv = o - a; float u = f * sv.Dot(h); if (u < 0 || u > 1) continue;
+                var q = sv.Cross(e1); float w = f * d.Dot(q); if (w < 0 || u + w > 1) continue;
+                float tt = f * e2.Dot(q);
+                var lst = det > 0 ? ts : tn;   // Eintritt/Austritt getrennt, Treffer auf Dreieckskanten nur einmal zählen
+                if (tt > 0 && !lst.Exists(z => MathF.Abs(z - tt) < 1e-4f)) lst.Add(tt);
+            }
+            count = ts.Count - tn.Count;   // geschlossene Körper: gleich viele Ein- wie Austritte
+            return ts.Count + tn.Count > 0;
+        }
+        bool Solid(int sh, int rot, Vector3 o, Vector3 d)
+        {
+            foreach (var p in Blocks.Shapes[sh])
+            {
+                var pl = Blocks.Planes(p, Vector3.Zero, rot);
+                for (int k = 1; k < 80; k++)
+                {
+                    var x = o + d * (k / 80f * 1.4f);
+                    bool inside = true;
+                    foreach (var (n, dd) in pl) if (n.Dot(x) - dd > -2e-3f) { inside = false; break; }
+                    if (inside) return true;
+                }
+            }
+            return false;
+        }
+        var axes = new[] { (Vector3.Right, 0), (Vector3.Up, 1), (Vector3.Back, 2) };
+        bool allRots = System.Environment.GetEnvironmentVariable("LS_LAGEN_ALLE") == "1";   // langer Lauf: alle 48 Lagen
+        foreach (var def in Blocks.All)
+            foreach (int rot in allRots ? Blocks.Orientations().ToArray() : new[] { 0, def.Id % 48, (def.Id * 7 + 13) % 48 })
+            {
+                var mb = new MeshBuilder();
+                Blocks.Mesh(mb, def.Id, Vector3.Zero, rot, new Color(1, 1, 1));
+                var partV = new List<List<Vector3>>();
+                foreach (var part in Blocks.Shapes[def.Id])
+                {
+                    var one = new List<Vector3>(); var w = Blocks.WorldPoints(part, Vector3.Zero, rot); bool mir = Blocks.Mirrored(rot);
+                    foreach (var f in part.F) for (int k = 1; k + 1 < f.Length; k++) { one.Add(w[f[0]]); one.Add(mir ? w[f[k]] : w[f[k + 1]]); one.Add(mir ? w[f[k + 1]] : w[f[k]]); }
+                    partV.Add(one);
+                }
+                foreach (var (d, ax) in axes)
+                    for (int i = 0; i < G; i++) for (int j = 0; j < G; j++)
+                    {
+                        var o = ax == 0 ? new Vector3(-0.2f, Off(i), Off2(j)) : ax == 1 ? new Vector3(Off(i), -0.2f, Off2(j)) : new Vector3(Off(i), Off2(j), -0.2f);
+                        rays++;
+                        bool hit = Hit(mb.V, o, d, out _);
+                        int c = 0;   // je Teil: gleich viele Ein- wie Austritte (Teile dürfen sich berühren)
+                        foreach (var pv in partV) { Hit(pv, o, d, out int cp); if (cp != 0) c = cp; }
+                        if (c != 0) { odd++; if (worst.Count < 8) worst.Add($"offen {def.Key} L{rot} A{ax} {o} c{c}"); }
+                        if (!hit && Solid(def.Id, rot, o, d)) { holes++; if (worst.Count < 5) worst.Add($"{def.Key} Lage {rot}"); }
+                    }
+                // Fuge zum Nachbarwürfel (+x): Strahl knapp neben der Grenzfläche x = 1 muss den Würfel treffen
+                var cube = new MeshBuilder(); Blocks.Mesh(cube, 0, new Vector3(1, 0, 0), 0, new Color(1, 1, 1));
+                var both = new List<Vector3>(mb.V); both.AddRange(cube.V);
+                for (int i = 0; i < G; i++) { rays++; if (!Hit(both, new Vector3(1.0005f, Off(i), -0.2f), Vector3.Back, out _)) seamHoles++; }
+            }
+        Check($"Durchsicht und Löcher: {Blocks.Count} Formen × {(allRots ? 48 : 3)} Lagen, je 3 Achsen × {G}×{G} Strahlen, Fugen zum Nachbarwürfel",
+            holes == 0 && odd == 0 && seamHoles == 0,
+            $"{rays} Strahlen, Löcher {holes}, Ein-/Austritte ungleich (offenes Netz) {odd}, Fugenlöcher {seamHoles}" + (worst.Count > 0 ? ", z. B. " + string.Join(", ", worst) : ""));
     }
 
     private static void BlockCatalogTest()
