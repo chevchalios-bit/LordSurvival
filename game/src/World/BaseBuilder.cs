@@ -171,6 +171,8 @@ public sealed class BaseBuilder
     public string TryPlace((int x, int y, int z) c, BShape s, BMat m, int rot, bool grounded, Inventory inv)
     {
         if (_cell.ContainsKey(c)) return "hier steht schon etwas";
+        if ((c.y + 1) * Cell > _w.BuildMaxY) return $"zu hoch zum Bauen (Baugrenze {_w.BuildMaxY:0} m)";
+        if (c.y * Cell < _w.BedrockY) return "Grundgestein";
         var miss = Missing(s, m, inv);
         if (miss != null) return miss;
         if (SpanIfPlaced(c, m, grounded) < 0) return $"kein Halt (höchstens {Span(m)} Felder frei auskragend, {MatName(m)})";

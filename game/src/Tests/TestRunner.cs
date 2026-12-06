@@ -69,6 +69,7 @@ public static class TestRunner
         Run(CraftTest);
         Run(BuildTest);
         Run(BlockCatalogTest);
+        Run(BlockLimitTest);
         Run(DamageStageTest);
         Run(InfectionTest);
         Run(MigrationTest);
@@ -86,6 +87,10 @@ public static class TestRunner
         Run(WaterTest);
         Run(HarvestTest);
         Run(WaterHordeTest);
+        Run(LandscapeTest);
+        Run(LandscapeOldWorldTest);
+        Run(BiomeTest);
+        Run(BiomeWorldTest);
         if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("LS_TEST"))) foreach (var (n, ok, d) in LordSurvival.Vfx.VfxTest.Run()) Check(n, ok, d);
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
@@ -681,6 +686,141 @@ public static class TestRunner
             ok ? $"Rohr Q4 hält {uses + 1} Schläge, abgenutzt ×0,75" : $"sync {sync} best {best} broke {broke} ({uses}) worn {worn} take {takeWorst} save {save} Rucksack {corpse}");
     }
 
+    // Weltplan W1 (Master 01e): Stimmigkeit der Großlandschaft über 20 Seeds, je Regel ein Messwert (QS B18)
+    private static void BiomeTest()
+    {
+        // Weltplan W2 (01e/03a), QS B18: 20 Seeds, Messwert je Regel; Biome zufällig, nie an denselben Stellen
+        string[] seeds = { "LORD-16", "A1", "B2", "C3", "D4", "E5", "F6", "G7", "H8", "K9", "M10", "N11", "P12", "Q13", "R14", "S15", "T16", "U17", "V18", "W19" };
+        var fails = new Dictionary<string, List<string>>(); var values = new Dictionary<string, List<string>>();
+        var special = new List<HashSet<int>>(); var kinds = new HashSet<string>(); float snowLo = 9999, snowHi = 0;
+        foreach (var seed in seeds)
+        {
+            var L = new Landscape(Rng.Hash(seed + "|ls-gen-1.9|3072"), 3072);
+            var B = new BiomeMap(L);
+            foreach (var (rule, val, ok) in B.Check())
+            {
+                if (!values.TryGetValue(rule, out var vl)) { values[rule] = vl = new List<string>(); fails[rule] = new List<string>(); }
+                vl.Add(val); if (!ok) fails[rule].Add($"{seed}: {val}");
+            }
+            var set = new HashSet<int>();
+            for (int c = 0; c < B.Main.Length; c++) if ((Biome)B.Main[c] is Biome.Oedland or Biome.Tagebau or Biome.Brandgebiet) set.Add(c * 8 + B.Main[c]);
+            special.Add(set);
+            foreach (var pt in B.Patches) kinds.Add(pt.kind.ToString());
+            snowLo = MathF.Min(snowLo, B.SnowLine); snowHi = MathF.Max(snowHi, B.SnowLine);
+        }
+        foreach (var rule in values.Keys.Where(r => r != "Anteile"))
+        {
+            var v = values[rule];
+            Check($"Biome (W2): {rule}, 20 Seeds", fails[rule].Count == 0,
+                fails[rule].Count == 0 ? $"alle stimmig, z. B. {v[0]}" : $"{fails[rule].Count} Seeds: " + string.Join("; ", fails[rule].Take(3)));
+        }
+        // nie an denselben Stellen: Überdeckung der Sonderbiome zweier Seeds (Jaccard), Mittel über alle Paare
+        float jac = 0; int pairs = 0;
+        for (int a = 0; a < special.Count; a++)
+            for (int b = a + 1; b < special.Count; b++)
+            {
+                int inter = special[a].Count(special[b].Contains), uni = special[a].Count + special[b].Count - inter;
+                if (uni > 0) { jac += inter / (float)uni; pairs++; }
+            }
+        jac = pairs > 0 ? jac / pairs : 1;
+        Check("Biome (W2): zufällig, je Seed an anderen Stellen", jac < 0.15f && kinds.Count >= 3 && snowHi - snowLo > 20f,
+            $"mittlere Überdeckung Sonderbiome {jac * 100:0.0} %, Arten {string.Join("/", kinds)}, Schneegrenze {snowLo:0}–{snowHi:0} m");
+    }
+
+    private static void BiomeWorldTest()
+    {
+        // Start im Buchenwald (Weltplan), Bewuchs je Biom, alte Welten ohne Biome
+        var notes = new List<string>(); bool ok = true;
+        foreach (var seed in new[] { "LORD-16", "E5", "K9" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            var st = w.StartSettlement();
+            float beech = w.Biomes.Weight(st.Pos.X, st.Pos.Y, Biome.Buchenwald);
+            // Wald im Tagebau/Hochgebirge praktisch null, im Bergwald dichter als im Mittel
+            float mine = 0, high = 0, mountain = 0, all = 0; int nm = 0, nh = 0, nb = 0, na = 0;
+            for (float x = -w.Half * 0.85f; x < w.Half * 0.85f; x += 24f)
+                for (float z = -w.Half * 0.85f; z < w.Half * 0.85f; z += 24f)
+                {
+                    float f = w.Forest(x, z); all += f; na++;
+                    var b = w.Biomes.At(x, z);
+                    if (b == Biome.Tagebau && w.Biomes.Weight(x, z, b) > 0.9f) { mine += f; nm++; }
+                    if (b == Biome.Hochgebirge && w.Biomes.Weight(x, z, b) > 0.9f) { high += f; nh++; }
+                    if (b == Biome.Bergwald && w.Biomes.Weight(x, z, b) > 0.9f) { mountain += f; nb++; }
+                }
+            float avg = all / na, fm = nm > 0 ? mine / nm : 0, fh = nh > 0 ? high / nh : 0, fb = nb > 0 ? mountain / nb : avg + 0.01f;
+            bool good = beech >= 0.7f && fm < 0.05f && fh < 0.05f && fb > avg;
+            ok &= good;
+            notes.Add($"{seed}: Start {st.Name} Buchenwald {beech * 100:0} %, Wald Tagebau {fm:0.00} Hochgebirge {fh:0.00} Bergwald {fb:0.00} Mittel {avg:0.00}");
+        }
+        var old = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.0" });
+        ok &= old.Biomes == null;
+        Check("Biome (W2): Start im Buchenwald, Bewuchs je Biom, ls-gen-2.0 ohne Biome", ok, string.Join("; ", notes) + $" · ls-gen-2.0 Biome {(old.Biomes == null ? "keine" : "vorhanden")}");
+    }
+
+    private static void LandscapeTest()
+    {
+        string[] seeds = { "LORD-16", "A1", "B2", "C3", "D4", "E5", "F6", "G7", "H8", "K9", "M10", "N11", "P12", "Q13", "R14", "S15", "T16", "U17", "V18", "W19" };
+        int rise = 0, noEnd = 0, lakeNoOut = 0, bankBad = 0, bankAll = 0, rivers = 0, lakes = 0, noRiver = 0;
+        float minRelief = float.MaxValue;
+        foreach (var seed in seeds)
+        {
+            var L = new Landscape(Rng.Hash(seed + "|ls-gen-1.9|3072"), 3072);
+            rivers += L.Rivers.Count; lakes += L.Lakes.Count;
+            if (L.Rivers.Count == 0) noRiver++;
+            foreach (var rp in L.Rivers)
+            {
+                for (int k = 1; k < rp.Count; k++) if (rp.Level[k] > rp.Level[k - 1] + 1e-3f) { rise++; break; }
+                if (rp.JoinsRiver < 0 && rp.EndsInLake < 0 && !rp.ReachesEdge) noEnd++;
+                for (int k = 1; k < rp.Count - 1; k += 3)
+                {
+                    float dx = rp.X[k + 1] - rp.X[k - 1], dz = rp.Z[k + 1] - rp.Z[k - 1], len = MathF.Sqrt(dx * dx + dz * dz);
+                    if (len < 1e-3f) continue;
+                    float off = MathF.Max(12f, rp.Width[k] * 2.5f);
+                    foreach (int sg in new[] { -1, 1 })
+                    {
+                        float x = rp.X[k] - dz / len * off * sg, z = rp.Z[k] + dx / len * off * sg;
+                        if (MathF.Abs(x) > L.Half * Landscape.RimStart || MathF.Abs(z) > L.Half * Landscape.RimStart) continue;
+                        bankAll++; if (L.WaterAt(x, z) < rp.Level[k] - 1f) bankBad++;
+                    }
+                }
+            }
+            foreach (var lk in L.Lakes) if (lk.OutletCell < 0) lakeNoOut++;
+            float lo = float.MaxValue, hi = float.MinValue;
+            foreach (float h in L.H) { lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); }
+            minRelief = MathF.Min(minRelief, hi - lo);
+        }
+        Check("Landschaft (01e): Flüsse fließen nie bergauf, 20 Seeds", rise == 0, $"{rivers} Läufe, steigend {rise}");
+        Check("Landschaft (01e): jeder Fluss mündet (Fluss, See oder Weltrand)", noEnd == 0, $"ohne Mündung {noEnd}");
+        Check("Landschaft (01e): jeder See hat einen Abfluss", lakeNoOut == 0, $"{lakes} Seen, ohne Abfluss {lakeNoOut}");
+        Check("Landschaft (01e): Wasser bleibt im Bett (Ufer nicht >1 m unter dem Spiegel)", bankBad <= bankAll * 0.03f, $"{bankBad} von {bankAll} Uferpunkten ({100f * bankBad / Math.Max(1, bankAll):0.0} %)");
+        Check("Landschaft (01e): Abwechslung, jede Welt mit Flüssen und Relief", noRiver == 0 && minRelief > 250f, $"Welten ohne Fluss {noRiver}, kleinstes Relief {minRelief:0} m");
+        // Orte trocken: kein Ortsmittelpunkt in See oder Fluss, keiner im Gebirgskern
+        int wet = 0, ridge = 0, total = 0;
+        foreach (var seed in new[] { "LORD-16", "E5", "K9" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            foreach (var st in w.Settlements)
+            {
+                total++;
+                if (w.WaterDepth(st.Pos.X, st.Pos.Y) > 0) wet++;
+                if (w.Land.MountainAt(st.Pos.X, st.Pos.Y) > 0.55f) ridge++;
+            }
+        }
+        Check("Landschaft (01e): Orte nicht im Wasser und nicht auf Graten", wet == 0 && ridge == 0, $"{total} Orte in 3 Welten, im Wasser {wet}, im Gebirgskern {ridge}");
+    }
+
+    // QS B20: eine neue Generatorversion verändert gespeicherte Welten nicht
+    private static void LandscapeOldWorldTest()
+    {
+        var a = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.0" });
+        var b = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-1.9" });
+        var n = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        GD.Print($"Hash ls-gen-2.0 LORD-16: {a.HeightHash():X16} · 1.9: {b.HeightHash():X16}");
+        bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
+        Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
+    }
+    const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
+
     private static void WaterTest()
     {
         // Gewässer (ls-gen-2.0, Kapitel 01a/02/10b): gleich je Seed, alte Welten ohne Teiche, fern von Anlagen, Straßen, Orten, Brücken;
@@ -689,7 +829,7 @@ public static class TestRunner
         var oldCfg = new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-1.9" };
         var old = new WorldGen(oldCfg);
         if (old.Ponds.Count != 0) problems.Add("ls-gen-1.9 erzeugt Teiche");
-        var neu = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var neu = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.0" });
         if (neu.Settlements.Count != old.Settlements.Count || neu.Roads.Count != old.Roads.Count || neu.Bunkers.Count != old.Bunkers.Count) problems.Add("ls-gen-2.0 verändert die Grundwelt");
         foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
         {
@@ -737,13 +877,13 @@ public static class TestRunner
                 if (p.Kind == PondKind.Loeschteich && (p.Settlement < 0 || w.Settlements[p.Settlement].Type != SettlementType.Village)) problems.Add($"{tag}: Löschteich nicht am Dorf");
             }
             // keine nassen Stellen auf Straßen (Stichprobe über die ganze Karte)
-            var rr = new Rng(91); int roadWet = 0;
+            var rr = new Rng(91); int roadWet = 0; string where = "";
             for (int k = 0; k < 20000; k++)
             {
                 float x = rr.Range(-w.Half, w.Half), z = rr.Range(-w.Half, w.Half);
-                if (w.RoadMask(x, z) > 0.2f && w.WaterDepth(x, z) > 0.05f) roadWet++;
+                if (w.RoadMask(x, z) > 0.2f && w.WaterDepth(x, z) > 0.05f) { roadWet++; where = $" (z. B. {x:0}/{z:0}, Maske {w.RoadMask(x, z):0.00}, Tiefe {w.WaterDepth(x, z):0.00}, Teich {w.PondAt(x, z, 1.5f) != null})"; }
             }
-            if (roadWet > 0) problems.Add($"{seed}: {roadWet} Straßenpunkte unter Wasser");
+            if (roadWet > 0) problems.Add($"{seed}: {roadWet} Straßenpunkte unter Wasser{where}");
             parts.Add($"{seed} {w.Ponds.Count(p => p.Kind == PondKind.Teich)}T/{w.Ponds.Count(p => p.Kind == PondKind.Weiher)}W/{w.Ponds.Count(p => p.Kind == PondKind.Loeschteich)}L");
         }
         // Trinken: Teich riskanter als Brunnen, Flasche bleibt leer zurück, Abkochen am Lagerfeuer mit Kochtopf
@@ -800,7 +940,7 @@ public static class TestRunner
                 sim.Update(1f / 30f, sense, rnd); t += 1f / 30f;
                 if (step % 30 == 0)
                 {
-                    int deep = ids.Count(i => sim.State[i] == ZState.Horde && w.WaterDepth(sim.X[i], sim.Z[i]) > 0.6f);
+                    int deep = ids.Count(i => sim.State[i] == ZState.Horde && w.PondAt(sim.X[i], sim.Z[i], 1.5f) != null && w.WaterDepth(sim.X[i], sim.Z[i]) > 0.6f);   // nur der Teich (Flussfurten: Weltplan W3)
                     deepMax = Math.Max(deepMax, deep);
                     passed = ids.All(i => sim.State[i] != ZState.Horde || sim.RouteS[i] > sPond + 120f);
                 }
@@ -947,6 +1087,23 @@ public static class TestRunner
         for (int k = 0; k < 9; k++) { var r = st.Damage(id, 10f); if (r.NewStage > 0) stages++; }
         if (stages != 4) problems.Add($"Stufenwechsel gemeldet {stages} statt 4");
         Check("Zerstörungsstufen je Block: 75/50/25/10 %, Farbe und Alpha je Stufe, Wechsel gemeldet", problems.Count == 0, problems.Count == 0 ? "5 Zustände, 4 Wechsel" : string.Join("; ", problems));
+    }
+
+    private static void BlockLimitTest()
+    {
+        // Block-Limit nach oben und unten (Lord 6.12. 16:31, Vorbild 256 Blöcke): Grundgestein unter dem tiefsten Gelände, Baugrenze darüber
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        float lo = float.MaxValue, hi = float.MinValue;
+        for (float x = -w.Half; x < w.Half; x += 16) for (float z = -w.Half; z < w.Half; z += 16) { float h = w.Height(x, z); lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); }
+        var inv = new Inventory(); inv.Add("bau_holz_block", 4);
+        var bb = new BaseBuilder(w, 990);
+        int top = (int)MathF.Floor(w.BuildMaxY) - 1;
+        string over = bb.TryPlace((0, top + 1, 0), BShape.Block, BMat.Holz, 0, true, inv);
+        string under = bb.TryPlace((0, (int)MathF.Floor(w.BedrockY) - 1, 0), BShape.Block, BMat.Holz, 0, true, inv);
+        string ok = bb.TryPlace((0, top, 0), BShape.Block, BMat.Holz, 0, true, inv);
+        bool good = w.BedrockY < lo - 40 && w.BuildMaxY - w.BedrockY >= 256 && w.BuildMaxY > hi + 40
+            && over != null && over.Contains("zu hoch") && under == "Grundgestein" && ok == null;
+        Check("Block-Limit oben und unten", good, $"Grundgestein {w.BedrockY:0} m, Gelände {lo:0}–{hi:0} m, Baugrenze {w.BuildMaxY:0} m; darüber: {over}; darunter: {under}; oberster Block: {ok ?? "ok"}");
     }
 
     private static void BlockCatalogTest()
@@ -1960,7 +2117,8 @@ public static class TestRunner
     {
         // Lord 6.12. (PC-Bild): Zombies stauen sich unter der Brücke. Unten → über die Auffahrt auf die Platte, oben → hinunter.
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
-        var bridges = w.Bridges.Where(b => b.DeckY - b.UnderY > 3f && b.Unders.Count > 0).Take(4).ToList();
+        // Zombies nehmen den Spieler nur bis 12 m Höhenunterschied wahr; Talbrücken (ls-gen-2.5) darüber prüft dieser Test nicht
+        var bridges = w.Bridges.Where(b => b.DeckY - b.UnderY > 3f && b.DeckY - b.UnderY < 11f && b.Unders.Count > 0).Take(4).ToList();
         if (bridges.Count == 0) { Check("Zombies über Brücken", false, "keine Brücke gefunden"); return; }
         int upOk = 0, downOk = 0; var notes = new List<string>();
         foreach (var br in bridges)

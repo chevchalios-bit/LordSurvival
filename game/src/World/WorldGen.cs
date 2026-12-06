@@ -150,10 +150,10 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-2.0";
+    public const string GeneratorVersion = "ls-gen-2.5";
     /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
     public string Generator = GeneratorVersion;
-    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0" };
+    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5" };
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
@@ -470,7 +470,9 @@ public sealed partial class WorldGen
         _hole = new byte[N * N];
 
         Log.AppendLine($"Generator {cfg.Generator} · Seed \"{cfg.Seed}\" · Größe {cfg.Size} m · Hash {SeedHash:X16}");
+        InitLandscape();                 // Großlandschaft ab ls-gen-2.5 (Weltplan W1)
         BuildRawHeights();
+        CarveRivers();
         var rng = new Rng(SeedHash ^ 0xABCDEF);
         PlaceSettlements(rng);
         StampSettlements();
@@ -542,6 +544,26 @@ public sealed partial class WorldGen
         _h[k] = h; Edits[k] = h;
     }
 
+    // ---------------------------------------------------------------- Block-Limit (Lord 6.12. 16:31, angelehnt an 7DtD)
+    // Regel vom Welt-Designer: Grundgestein = tiefster Geländepunkt − 64 m, höchstens 16 m unter dem tiefsten Bunkerboden;
+    // Baugrenze = größerer Wert aus Grundgestein + 256 und höchstem Gipfel + 48 m (Tal und Gipfel liegen bis ~550 m auseinander).
+
+    public const int WorldBlocks = 256;
+    private float? _bedrock, _buildMax;
+    private void BlockLimits()
+    {
+        float lo = float.MaxValue, hi = float.MinValue;
+        for (int k = 0; k < _h.Length; k++) { float h = _original.TryGetValue(k, out var o) ? o : _h[k]; lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); }
+        float b = lo - 64f;
+        foreach (var bk in Bunkers) b = MathF.Min(b, bk.FloorY - 16f);
+        _bedrock = MathF.Floor(b);
+        _buildMax = MathF.Ceiling(MathF.Max(_bedrock.Value + WorldBlocks, hi + 48f));
+    }
+    /// <summary>Unterste Grenze: darunter kein Graben und Bauen (Grundgestein, unzerstörbar).</summary>
+    public float BedrockY { get { if (_bedrock == null) BlockLimits(); return _bedrock.Value; } }
+    /// <summary>Oberste Baugrenze (Oberkante des höchsten Blocks).</summary>
+    public float BuildMaxY { get { if (_buildMax == null) BlockLimits(); return _buildMax.Value; } }
+
     public enum DigResult { Dug, TooDeep, Building, OpenedBunker }
 
     /// <summary>
@@ -563,6 +585,7 @@ public sealed partial class WorldGen
         int k = Math.Clamp(vj, 0, N - 1) * N + Math.Clamp(vi, 0, N - 1);
         float orig = _original.TryGetValue(k, out var o) ? o : _h[k];
         float nh = _h[k] - amount;
+        if (nh < BedrockY + 1f) return DigResult.TooDeep;   // Grundgestein
         foreach (var b in Bunkers)
         {
             foreach (var r in b.Rooms)
@@ -603,6 +626,7 @@ public sealed partial class WorldGen
 
     private float RawHeight(float x, float z)
     {
+        if (Land != null) return LandHeight(x, z);
         float h = _n1.Fbm(x * 0.0011f + 13.1f, z * 0.0011f - 7.7f, 5) * 85f;
         h += _n2.Fbm(x * 0.0045f, z * 0.0045f, 4) * 14f;
         float ridge = 1f - MathF.Abs(_n3.Get(x * 0.0016f, z * 0.0016f));
@@ -658,10 +682,23 @@ public sealed partial class WorldGen
     }
 
     /// <summary>Waldanteil 0..1: zusammenhängende Wälder mit freien Feldern und Tälern dazwischen.</summary>
+    // Buchenwald, Aue/Moor, Bergwald, Brandgebiet, Tagebau/Dünen, Hochgebirge, Ödland
+    private static readonly float[] ForestMul = { 1.0f, 0.5f, 1.0f, 0.3f, 0.0f, 0.0f, 0.15f };
+    private static readonly float[] ForestAdd = { 0.0f, 0.0f, 0.45f, 0.0f, 0.0f, 0.0f, 0.0f };
+
     public float Forest(float x, float z)
     {
         float f = _forest.Fbm(x * 0.0022f, z * 0.0022f, 4);
-        return Math.Clamp((f + 0.05f) * 2.6f, 0f, 1f);
+        float b = Math.Clamp((f + 0.05f) * 2.6f, 0f, 1f);
+        if (Biomes == null) return b;
+        // ls-gen-2.5 (W2): Bewuchs je Biom, weich gemischt über die Biomgewichte
+        float mul = 0, add = 0;
+        for (int k = 0; k < BiomeMap.Count; k++)
+        {
+            float wk = Biomes.Weight(x, z, (Biome)k);
+            mul += wk * ForestMul[k]; add += wk * ForestAdd[k];
+        }
+        return Math.Clamp(b * mul + add, 0f, 1f);
     }
 
     /// <summary>Fingerabdruck des Höhenfelds für den Seed-Vergleich (Kapitel 01, Probe).</summary>
@@ -711,6 +748,7 @@ public sealed partial class WorldGen
             // steiles Gelände meiden
             float sl = MathF.Abs(RawHeight(p.X + rad, p.Y) - RawHeight(p.X - rad, p.Y)) + MathF.Abs(RawHeight(p.X, p.Y + rad) - RawHeight(p.X, p.Y - rad));
             if (sl > rad * 0.9f) { fails++; continue; }
+            if (Land != null && !LandSiteDry(p, rad)) { fails++; continue; }
             var s = new Settlement { Id = Settlements.Count, Type = type, Pos = p, Radius = rad, Name = MakeName(r) };
             s.BaseHeight = RawHeight(p.X, p.Y);
             Settlements.Add(s);
