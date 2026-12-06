@@ -217,5 +217,6 @@
    0.053
   ]
  },
- "hinweis_verschieben": "Ladestreifen haengt im Prefab an der Nachladehand und ragte in Ruhe unten aus dem Kasten; hier in die Ladestreifenfuehrung an der hinteren Huelsenbruecke gelegt (Lage beim Laden)."
+ "hinweis_verschieben": "Ladestreifen haengt im Prefab an der Nachladehand und ragte in Ruhe unten aus dem Kasten; hier in die Ladestreifenfuehrung an der hinteren Huelsenbruecke gelegt (Lage beim Laden).",
+ "drei_mass": "Variante Mosin-Nagant M1891 Infanteriegewehr (800-mm-Lauf). Länge 1306 mm zu 1306 mm, nicht skaliert. Achtung: M1891/30 wäre 1232 mm, die Form (gerader Kammerstängel, Leitervisier) passt zur M1891. Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
 }

@@ -221,5 +221,6 @@
    -0.293
   ]
  },
- "hinweis_verschieben": "Ladestreifen und 5 Patronen haengen im Prefab an der Nachladehand und liegen in Ruhe im Schaft verborgen; hier in die Ladestreifenfuehrung an der hinteren Huelsenbruecke gelegt (Lage beim Laden). Animation des Waffen-Designers setzt die Bewegung."
+ "hinweis_verschieben": "Ladestreifen und 5 Patronen haengen im Prefab an der Nachladehand und liegen in Ruhe im Schaft verborgen; hier in die Ladestreifenfuehrung an der hinteren Huelsenbruecke gelegt (Lage beim Laden). Animation des Waffen-Designers setzt die Bewegung.",
+ "drei_mass": "Variante Karabiner 98k (600-mm-Lauf). Länge 1110 mm zu 1110 mm; Höhe 192 mm (kein verlässlicher Bezugswert). Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
 }

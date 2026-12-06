@@ -134,5 +134,6 @@
   "W73_Leather": "stoff"
  },
  "hinweis_marker": "Kimme = Kerbengrund des Buckhorn-Visiers (0,0857 bei z -0,151) + 0,5 mm, Korn = Kornperle, aus dem Querprofil gemessen",
- "hinweis_skala": "Bezug unklar (Buechse ~1250 mm oder Karabiner ~990 mm), Modell 1038 mm, nicht skaliert"
+ "hinweis_skala": "Bezug unklar (Buechse ~1250 mm oder Karabiner ~990 mm), Modell 1038 mm, nicht skaliert",
+ "drei_mass": "Variante offen: Modell 1038 mm, Karabiner ~990 mm (+4,8 %), Büchse ~1250 mm. Nicht skaliert, Variante zu klären. Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
 }

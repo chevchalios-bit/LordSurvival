@@ -110,7 +110,7 @@ Abgleich mit Lords fertiger Mod (zz_UL_LordWaffen): {REF.get('abgleich', abgleic
 {chr(10).join(S)}
 
 Maßstab (Maßstab-Wächter, docs/MASSSTAB.md): L×H×B = {_m[2]:.3f} × {_m[1]:.3f} × {_m[0]:.3f} m (Standardausstattung, 1:1; Echtmaß-Faktor {K.get('skala', 1.0)})
-
+{(chr(10) + 'Drei-Maß-Prüfung (Liste M): ' + K['drei_mass'] + chr(10)) if K.get('drei_mass') else ''}
 Anbauteile im Modell ({len(anbau_glb)}): {', '.join(anbau_glb) if anbau_glb else 'keine'}
 """
 open(V + 'QS_CHECK.md', 'w').write(txt); print(txt)

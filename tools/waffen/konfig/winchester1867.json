@@ -99,7 +99,7 @@
   ],
   "Visier_Kimme": [
    0,
-   0.0853,
+   0.0866,
    0.12
   ],
   "Visier_Korn": [
@@ -113,6 +113,7 @@
  "oberflaeche": {
   "W73_Leather": "stoff"
  },
- "hinweis_marker": "Aus Querprofilen gemessen: Kimme = Kerbengrund des Buckhorn-Visiers (0,0849 bei z -0,12) + 0,4 mm, Korn = Kornblatt-Oberkante (0,0946 bei z -0,518); Visierlinie steigt 1,3 Grad wie im Modell",
- "hinweis_skala": "Bezug unklar (Buechse ~1080 mm oder Karabiner ~990 mm), Modell 1038 mm, nicht skaliert"
+ "hinweis_marker": "Aus Querprofilen gemessen: Kimme = Kerbengrund des Buckhorn-Visiers (0,0849 bei z -0,12) + 1,7 mm, damit die Linie nach hinten frei ueber die gewoelbte Huelsenoberkante (0,0842 bei z -0,09) geht; Korn = Kornblatt-Oberkante (0,0946 bei z -0,518)",
+ "hinweis_skala": "Bezug unklar (Buechse ~1080 mm oder Karabiner ~990 mm), Modell 1038 mm, nicht skaliert",
+ "drei_mass": "Variante offen: Modell 1038 mm liegt zwischen Karabiner (~990 mm, 20 Zoll) und Büchse (~1080 mm, 24 Zoll), je über 4 % ab. Nach der Drei-Maß-Regel nicht skaliert, Variante bei Lord/Waffen-Designer zu klären. Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
 }

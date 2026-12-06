@@ -529,5 +529,6 @@
   "FG_HandguardWood": "holz"
  },
  "hinweis_marker": "Kimme = Mitte des Diopterrings (Oberkante 0,1322, Lochmitte ~0,1285 aus Anschlagbild und Profil), Korn = Kornspitze 0,1212; Hand_R am Pistolengriff, Hand_L_Magazin am Magazinende links (Lords FgMagRef ist der Vanilla-Bezugspunkt)",
- "hinweis_skala": "Modell 967 mm, FG 42 Original 975 mm, nicht skaliert"
+ "hinweis_skala": "Modell 967 mm, FG 42 Original 975 mm, nicht skaliert",
+ "drei_mass": "Variante FG 42 Ausf. E/Typ 2 (500-mm-Lauf). Länge 967 mm zu 975 mm (−0,8 %), nicht skaliert. Breite 215 mm wegen des seitlichen Magazins. Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
 }

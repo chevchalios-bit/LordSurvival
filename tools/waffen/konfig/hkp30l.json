@@ -174,5 +174,6 @@
  "skala": 0.8848,
  "echtlaenge_m": 0.192,
  "laenge_mod_m": 0.217,
- "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8848), Bezug HK P30L: 192 mm (7,56 Zoll); Lords Mod-Modell 217 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8848), Bezug HK P30L: 192 mm (7,56 Zoll); Lords Mod-Modell 217 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
+ "drei_mass": "Variante HK P30L (4,45-Zoll-Lauf). Länge 192 mm zu 192 mm, Höhe 138 mm zu 137 mm (+0,7 %). Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
 }
