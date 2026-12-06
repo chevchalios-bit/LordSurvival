@@ -12,7 +12,7 @@ namespace LordSurvival.Actors;
 /// </summary>
 public partial class Player : CharacterBody3D
 {
-    public const float StandHeight = 1.8f, CrouchHeight = 1.15f, Radius = 0.32f;
+    public const float StandHeight = 1.8f, CrouchHeight = 0.95f, Radius = 0.32f;   // Maßstab M-01 (docs/MASSSTAB.md): geduckt durch 1-Block-Spalt
     public float MouseSensitivity = 0.0022f;
     public bool InvertY;
     public bool AutoGrab = true;
@@ -273,7 +273,7 @@ public partial class Player : CharacterBody3D
         // Kopfbewegung dezent
         float hv = new Vector2(Velocity.X, Velocity.Z).Length();
         _bob += hv * dt * 1.6f;
-        float camH = _slideT > 0 ? 0.85f : _crouch ? 1.05f : 1.66f;
+        float camH = _slideT > 0 ? 0.72f : _crouch ? 0.80f : 1.66f;   // Maßstab M-01: Auge geduckt ~0,80 m
         _eyeY = Mathf.Lerp(_eyeY, camH + (nowFloor ? MathF.Sin(_bob * 2f) * 0.025f * Math.Min(1f, hv / 4f) : 0), Math.Clamp(dt * 12f, 0, 1));
 
         KeepInWorld();
@@ -347,7 +347,7 @@ public partial class Player : CharacterBody3D
 
     /// <summary>Kantengriff oder Überwinden: prüft Wand, Oberkante, Kopffreiheit und Landefläche am aktuellen Bauzustand.</summary>
     // Code-QS 0.41 (GC im Takt): Abfragen einmal anlegen und wiederverwenden
-    private static readonly float[] LedgeHeights = { 0.45f, 1.0f, 1.6f };
+    private static readonly float[] LedgeHeights = { 0.2f, 0.45f, 1.0f, 1.6f };   // 0,2 m: niedrige Stufen (Code-QS 0.41)
     private PhysicsRayQueryParameters3D _ledgeRay, _ledgeDown;
     private PhysicsShapeQueryParameters3D _ledgeShape;
     private Godot.Collections.Array<Rid> _ledgeEx;
@@ -365,7 +365,7 @@ public partial class Player : CharacterBody3D
         {
             _ledgeRay.From = feet + Vector3.Up * hgt; _ledgeRay.To = feet + Vector3.Up * hgt + fwd * 0.85f;
             var r = space.IntersectRay(_ledgeRay);
-            if (r.Count > 0) { hit = r; break; }
+            if (r.Count > 0) { var rn = (Vector3)r["normal"]; if (rn.Y > 0.6f) continue; hit = r; break; }   // Hang/Boden: nächste Höhe prüfen
         }
         if (hit == null) return false;
         var hp = (Vector3)hit["position"]; var n = (Vector3)hit["normal"];

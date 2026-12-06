@@ -405,7 +405,7 @@ public partial class Main : Node3D
                 {
                     bool rim = a == 0 || a == 4 || b == 0 || b == 4;
                     if (!rim) continue;
-                    if (b == 0 && a == 2 && y <= 2) { _build.Add(new BuildRec { X = hx + a, Y = y0 + y, Z = hz + b, Shape = BShape.Tuerrahmen, Mat = BMat.Holz, Hp = 1e9f, Grounded = true }); continue; }   // Tür
+                    if (b == 0 && a == 2 && y <= 1) continue;   // Tür: 1 × 2 Blöcke frei (Maßstab M-04, lichte Höhe 2 m statt gestapelter Türrahmen mit Sturz)
                     bool win = y == 2 && ((b == 0 && (a == 1 || a == 3)) || ((a == 0 || a == 4) && b == 2));
                     int rot = (a == 0 || a == 4) && b != 0 && b != 4 ? 1 : 0;
                     _build.Add(new BuildRec { X = hx + a, Y = y0 + y, Z = hz + b, Shape = win ? BShape.Fenster : BShape.Block, Mat = win ? BMat.Holz : BMat.Putz, Rot = rot, Hp = 1e9f, Grounded = true });
