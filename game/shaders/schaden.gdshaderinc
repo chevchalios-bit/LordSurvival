@@ -39,7 +39,8 @@ float sch_ab_feld(vec2 q) {
 }
 
 // stufe 0..1 (COLOR.a), fp = Flächenkoordinaten in m. Ändert Farbe, Rauheit und AO; gibt die Vertiefung 0..1 zurück.
-float schaden_anwenden_m(float stufe, vec2 fp, inout vec3 col, inout float rough, inout float ao, inout float met) {
+// vt = Blickrichtung (Fläche → Kamera) in Flächenkoordinaten (u, v, Normale); für die Tiefe herausgebrochener Ziegel.
+float schaden_anwenden_v(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout float rough, inout float ao, inout float met) {
 	if (stufe < 0.01) return 0.0;
 	// Gerichteter Raum: schaden_faser streckt das Muster (Holz: lang entlang u = Faser/Brett, schmal quer dazu).
 	// Bei Stein, Putz und Beton ist schaden_faser = (1, 1), das Muster bleibt dort ungerichtet.
@@ -103,7 +104,29 @@ float schaden_anwenden_m(float stufe, vec2 fp, inout vec3 col, inout float rough
 	// Innen: etwas dunkler als die Grundfarbe, je Abplatzer leicht anders (Holzalter, Feuchte), mit Faser bzw. Körnung
 	float je_fleck = sch_noise(fq * 1.3 + 21.0);
 	vec3 innen = schaden_innen * (0.5 + 0.6 * faser) * (0.8 + 0.35 * je_fleck);
-	if (schaden_stein.x > 0.0) innen *= 0.55;                     // Lücke: dahinterliegende Steinlage, im Schatten
+	if (schaden_stein.x > 0.0) {
+		// Herausgebrochener Stein mit Tiefe (QS PR #15 P1): Kastenparallaxe. Der Blickstrahl läuft 6 cm in die Lücke;
+		// landet er im selben Stein, sieht man den Grund (Mörtelbett, Steinbruch der hinteren Lage), sonst die Laibung.
+		const float tief = 0.06;
+		vec2 pg = fp - vt.xy / max(vt.z, 0.2) * tief;
+		float reihe_g = floor(pg.y / schaden_stein.y);
+		vec2 spg = vec2(pg.x / schaden_stein.x + 0.5 * mod(reihe_g, 2.0), pg.y / schaden_stein.y);
+		float reihe_f = floor(fp.y / schaden_stein.y);
+		vec2 zf = floor(vec2(fp.x / schaden_stein.x + 0.5 * mod(reihe_f, 2.0), fp.y / schaden_stein.y));
+		bool grund = all(equal(floor(spg), zf));
+		vec2 lg = fract(spg);
+		float korn = sch_noise(pg * 140.0);
+		vec3 moertel = vec3(0.30, 0.29, 0.27) * (0.75 + 0.5 * korn);
+		vec3 stein_bruch = schaden_innen * (0.7 + 0.5 * korn);
+		// Grund: Mörtelreste mit Abdrücken, an den Rändern Kontaktschatten
+		float rd = min(min(lg.x, 1.0 - lg.x) * schaden_stein.x, min(lg.y, 1.0 - lg.y) * schaden_stein.y);
+		vec3 boden = mix(moertel, stein_bruch * 0.8, smoothstep(0.4, 0.7, sch_noise(pg * 18.0))) * (0.45 + 0.55 * smoothstep(0.0, 0.03, rd));
+		// Laibung: Bruchfläche des Nachbarsteins bzw. Mörtelfuge, je nach Seite hell (unten, zur Sonne) oder dunkel (oben)
+		float oben = step(0.0, -vt.y);   // Blick von unten → man sieht die obere Laibung (im Schatten)
+		vec3 laib = stein_bruch * mix(0.75, 0.38, oben);
+		innen = grund ? boden : laib;
+		schatten = 0.0;   // Tiefe kommt jetzt aus der Parallaxe
+	}
 	col = mix(col, innen, abpl);
 	met = mix(met, schaden_metall, abpl);
 	// Stahlbeton: Bewehrung in tiefen Ausbrüchen (ab Stufe 3), rostige Stäbe im Raster
@@ -122,6 +145,10 @@ float schaden_anwenden_m(float stufe, vec2 fp, inout vec3 col, inout float rough
 	rough = mix(rough, 0.95, max(abpl, riss));
 	ao *= 1.0 - 0.5 * riss - 0.2 * abpl - 0.3 * rand;
 	return max(abpl * 0.6, riss);
+}
+
+float schaden_anwenden_m(float stufe, vec2 fp, inout vec3 col, inout float rough, inout float ao, inout float met) {
+	return schaden_anwenden_v(stufe, fp, vec3(0.0, 0.0, 1.0), col, rough, ao, met);
 }
 
 float schaden_anwenden(float stufe, vec2 fp, inout vec3 col, inout float rough, inout float ao) {
@@ -160,8 +187,13 @@ void schaden_bruchflaeche(vec2 fp, float tiefe, inout vec3 col, inout float roug
 	met = schaden_metall;
 	if (schaden_bewehrung > 0.0 && tiefe > 0.3) {
 		vec2 g = abs(fract(fp / schaden_bewehrung) - 0.5) * schaden_bewehrung;
-		float stab = 1.0 - smoothstep(0.006, 0.011, min(g.x, g.y));
-		col = mix(col, vec3(0.22, 0.13, 0.08) * (0.8 + 0.4 * sch_noise(fp * 40.0)), stab);
+		float dmin = min(g.x, g.y);
+		float stab = 1.0 - smoothstep(0.006, 0.011, dmin);
+		// Rundung: Mitte heller (Glanz), Ränder dunkel, daneben Kontaktschatten im Beton; Rippen quer zum Stab
+		float rund = sqrt(max(1.0 - pow(dmin / 0.008, 2.0), 0.0));
+		float rippe = 0.85 + 0.15 * step(0.5, fract((g.x < g.y ? fp.y : fp.x) / 0.012));
+		col *= 1.0 - 0.45 * (1.0 - smoothstep(0.008, 0.02, dmin)) * (1.0 - stab);
+		col = mix(col, vec3(0.22, 0.13, 0.08) * (0.45 + 0.75 * rund) * rippe * (0.8 + 0.4 * sch_noise(fp * 40.0)), stab);
 		met = mix(met, 0.5, stab);
 		rough = mix(rough, 0.6, stab);
 	}

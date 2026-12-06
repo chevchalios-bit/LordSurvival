@@ -211,12 +211,31 @@ void fragment() {
 			col *= 1.0 - 0.7 * fuge * (1.0 - hirn);
 			ao *= 1.0 - 0.5 * fuge;
 		}
+		if (schaden_stein.x > 0.0) {
+			// Ziegel: Bruch läuft durch Steine und Mörtel. Lagerfugen in Weltreihen, Stoßfugen je Reihe versetzt
+			float ry = wpos.y / schaden_stein.y;
+			float reihe = floor(ry);
+			float sx = dot(wpos, T) / schaden_stein.x + 0.5 * mod(reihe, 2.0);
+			float dl = min(fract(ry), 1.0 - fract(ry)) * schaden_stein.y;
+			float ds = min(fract(sx), 1.0 - fract(sx)) * schaden_stein.x;
+			float fm = 1.0 - smoothstep(0.004, 0.009, min(dl, ds * (1.0 - hirn)));
+			float korn2 = sch_noise(bp * 140.0);
+			col = mix(col, vec3(0.30, 0.29, 0.27) * (0.7 + 0.5 * korn2), fm);
+			// einzelne Steine unterschiedlich gebrannt
+			col *= 0.85 + 0.3 * sch_hash(vec2(floor(sx), reihe)).x;
+		}
 		const float e = 0.004;
 		float h0 = schaden_bruch_hoehe(bp);
 		vec2 gr = vec2(schaden_bruch_hoehe(bp + vec2(e, 0)) - h0, schaden_bruch_hoehe(bp + vec2(0, e)) - h0) / e;
 		nw = normalize(n - (gr.x * T + gr.y * B) * (faser ? 0.02 : 0.012));
 	} else
-		schaden_anwenden_m(1.0 - COLOR.a, fp, col, rough, ao, met);
+	{
+		vec3 V = normalize(CAMERA_POSITION_WORLD - wpos);
+		vec3 au = bw.y > 0.5 ? vec3(1, 0, 0) : (bw.x > 0.5 ? vec3(0, 0, 1) : vec3(1, 0, 0));
+		vec3 av = bw.y > 0.5 ? vec3(0, 0, 1) : vec3(0, 1, 0);
+		vec3 vt = vec3(dot(V, au), dot(V, av), abs(dot(V, n)));
+		schaden_anwenden_v(1.0 - COLOR.a, fp, vt, col, rough, ao, met);
+	}
 	float wet = wetness * (wall ? 0.7 : 1.0);
 	col *= 1.0 - wet * 0.3 * (1.0 - met);
 	rough = mix(rough, rough * 0.35, wet);
