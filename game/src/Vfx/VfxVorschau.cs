@@ -39,6 +39,7 @@ public partial class VfxVorschau : Node3D
         };
         AddChild(env);
         AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-48, -35, 0), LightEnergy = 1.6f, ShadowEnabled = true, LightColor = new Color(1f, 0.95f, 0.86f) });
+        AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-20, 150, 0), LightEnergy = 0.35f, ShadowEnabled = false, LightColor = new Color(0.8f, 0.86f, 1f) });   // Gegenlicht/Aufhellung
 
         // Boden (Erde) und Wand (Putz), Holzbalken, Betonblock, Blechplatte
         Box(new Vector3(0, -0.5f, 0), new Vector3(30, 1, 30), new Color(0.36f, 0.31f, 0.24f), 0.95f, 0, Surface.Earth);
@@ -244,6 +245,10 @@ public partial class VfxVorschau : Node3D
                 var src = mi.GetActiveMaterial(s) as BaseMaterial3D;
                 var m = new ShaderMaterial { Shader = shader };
                 m.SetShaderParameter("tex", src?.AlbedoTexture);
+                // volle PBR-Daten des Modells (Lord: Vorschau wirkte flach) – Normalkarte und AO/Rauheit/Metall
+                if (src?.NormalTexture != null) { m.SetShaderParameter("nrm", src.NormalTexture); m.SetShaderParameter("has_nrm", true); }
+                var ormTex = (src as OrmMaterial3D)?.OrmTexture ?? src?.RoughnessTexture ?? src?.AOTexture;
+                if (ormTex != null) { m.SetShaderParameter("orm", ormTex); m.SetShaderParameter("has_orm", true); }
                 m.SetShaderParameter("packed", packed);
                 mi.SetSurfaceOverrideMaterial(s, m);
             }

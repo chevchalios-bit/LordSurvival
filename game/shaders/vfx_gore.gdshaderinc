@@ -93,9 +93,11 @@ void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 
 	float dxz = length((gp.xz - wc.xz) * vec2(1.0, 1.6));
 	float below = max(0.0, wc.y - gp.y), above = max(0.0, gp.y - wc.y);
 	float reach = 0.25 + gb * 0.9;                                    // wie weit es herabläuft (m)
-	float run = g_noise(vec3(gp.x * 30.0, gp.y * 2.0, gp.z * 30.0));   // senkrechte Läufe
+	// senkrechte Läufe: verzerrt, damit keine Rechteckbalken entstehen (Werterauschen ist sonst kantig)
+	vec3 wq = gp + vec3(g_noise(gp * 9.0 + 3.0), 0.0, g_noise(gp * 9.0 + 9.0)) * 0.03;
+	float run = g_noise(vec3(wq.x * 42.0, wq.y * 1.4, wq.z * 42.0)) * 0.7 + g_noise(wq * 60.0) * 0.3;
 	float wide = exp(-dxz * dxz / (0.02 + gb * 0.05)) * exp(-above * above / 0.006) * exp(-below / reach);
-	float runs = smoothstep(0.55, 0.8, run) * exp(-dxz * dxz / 0.09) * exp(-below / (reach * 1.6)) * step(gp.y, wc.y + 0.02);
+	float runs = smoothstep(0.62, 0.78, run) * (0.6 + 0.4 * g_noise(gp * 20.0)) * exp(-dxz * dxz / 0.09) * exp(-below / (reach * 1.6)) * step(gp.y, wc.y + 0.02);
 	float n = g_fbm(gp * vec3(7.0, 3.0, 7.0)) * 0.75 + g_fbm(gp * 22.0) * 0.25;
 	float head = smoothstep(1.3, 1.45, gp.y);
 	float strand = g_noise(vec3(gp.x * 55.0, gp.y * 4.0, gp.z * 55.0));
