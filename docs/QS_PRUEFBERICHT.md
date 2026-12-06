@@ -390,3 +390,11 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - UI-Icon Lagerkiste: 1e79374 gesperrt (Deckelfugen, Strich-Stempel), a7c8929 FREI (Platzhalter).
 - PR #13 9127eb5: P2-1..3 ok. NEU P1: Schattenseite der Lagerkiste schwarz (4 % statt ≥35 %), Merge erst danach. P2: Deckelkerben, Querstange, Scheunenkiste als Rauschwürfel.
 - 20-min-Prüfung 18:47: main unverändert b8d8b73. MG42 GESPERRT (P1 Korn/Kimme, Ego-Textur, Schalldämpfer, Laufmantel-Farbe; P2 Kolben). Malorian/Rainier: Anbaubilder ohne QS_CHECK, ungeprüft.
+
+## 19:00–19:12 Nachträge
+- Bild-QS sperrt MG42 jetzt ebenfalls. Schalldämpfer als „qs_gesperrt“ markiert, Material- und Ego-Textur-Regel liegt beim TA.
+- TA-pc-funde-040 (32fbc52): Blaustich innen, Streifen und Holz-Scan FREI. P2 Beton wie Filz. Lords Ansicht folgt nach Übernahme.
+- Fab-Gruppe 2: Ambosse 1–3, Öfen, Gasherd und Werkbänke optisch ok, Endfreigabe nach Rückseiten. Backofen, Amboss 4, Generator und Retro-Geräte gesperrt.
+- PR #13 b217fee: Freigabe zurückgenommen (Bild-QS: Material Holz/Eisen P1). Schattenseite 35 % gilt jetzt als Licht-Aufgabe des TA.
+- Klang 2: Gewitter, Oberfläche und Schritte technisch frei, Höreindruck offen. Horror-Atmo gesperrt (Schleifen nicht nahtlos).
+- 20-min-Prüfung 19:10: main unverändert b8d8b73. Neue Waffenbilder (fn509, glock21, hkp30l, mp9, pt9m, starmodelb, benellim2) und TF-Zombie-Neubau noch ohne QS_CHECK, also ungeprüft.
