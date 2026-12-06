@@ -81,13 +81,14 @@ public partial class InventoryPanel : PanelContainer
         scroll.AddChild(_grid);
         v.AddChild(scroll);
 
-        v.AddChild(UiStyle.Head("Schnellleiste", 13, UiStyle.Dim));
+        v.AddChild(UiStyle.Head("Gürtel · Tasten 1–9 und 0", 13, UiStyle.Dim));
         var qrow = new HBoxContainer();
         qrow.AddThemeConstantOverride("separation", 4);
+        float qs = MathF.Floor((Cols * Cell + (Cols - 1) * 4 - (host.Quick.Length - 1) * 4) / Math.Max(1, host.Quick.Length));
         for (int k = 0; k < host.Quick.Length; k++)
         {
             int kk = k;
-            var s = new Slot(Cell) { Tag = "quick", Index = k, CanDrag = false, Dashed = true };
+            var s = new Slot(Math.Min(Cell, qs)) { Tag = "quick", Index = k, CanDrag = false, Dashed = true };
             s.Accepts = d => Player.Usable.Contains(d.Id);
             s.Dropped = d => { _host.Quick[kk] = d.Id; Refresh(); };
             s.Clicked = (sl, mb, _) => { if (mb == MouseButton.Right) { _host.Quick[kk] = null; Refresh(); } };
@@ -174,10 +175,11 @@ public partial class InventoryPanel : PanelContainer
         {
             var id = _host.Quick[k];
             _quick[k].Set(id, id == null ? 0 : inv.Count(id));
-            _quick[k].CountText = id == null ? (k + 1).ToString() : null;
+            _quick[k].CountText = id == null ? UiItems.BeltKey(k) : null;
             _quick[k].CountColor = id == null ? UiStyle.Faint : null;
             _quick[k].Dim = id != null && inv.Count(id) == 0;
-            _quick[k].Caption = id == null ? null : (k + 1).ToString();
+            _quick[k].Caption = id == null ? null : UiItems.BeltKey(k);
+            _quick[k].CaptionTop = true;
             _quick[k].CaptionColor = UiStyle.Faint;
         }
         foreach (var (f, b) in _filterBtns) UiStyle.SetActive(b, f == _filter);

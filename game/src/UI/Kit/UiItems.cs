@@ -58,6 +58,9 @@ public static class UiItems
         "Versorgung" => "topf", "Brennstoffe" => "kohle", "Wiederverwertung" => "schrott", "Zubehör" => "topf", "Elektrik" => "sicherung", _ => "alle",
     };
 
+    /// <summary>Taste eines Gürtelplatzes: 1–9, dann 0 (Lord 6.12.: zehn Plätze).</summary>
+    public static string BeltKey(int k) => k == 9 ? "0" : (k + 1).ToString();
+
     public static string Name(string id) => Inventory.Defs.TryGetValue(id, out var d) ? d.Name : id;
 
     /// <summary>Rezept, das diesen Gegenstand herstellt (für „Hergestellt an“).</summary>

@@ -17,7 +17,7 @@ public partial class UiPreview : Node
         public UiPreview Owner;
         public Inventory Inv { get; } = new();
         public HashSet<string> Known { get; } = new() { "schmieden" };
-        public string[] Quick { get; } = { "verband", "konserve", null, "wasser", null, null };
+        public string[] Quick { get; } = { "verband", "konserve", null, "wasser", null, null, null, null, "antibiotika", null };
         public readonly StationState Hand = new() { Kind = StationKind.Hand };
         public readonly List<StationState> Stations = new();
         public StationState StationOf(int idx) => idx < 0 ? Hand : Stations[idx];
@@ -100,6 +100,7 @@ public partial class UiPreview : Node
         {
             _fake = new Player();
             foreach (var (id, n) in _host.Inv.Items) _fake.Inv.Add(id, n);
+            _fake.Quick = (string[])_host.Quick.Clone();
             _fake.Inv.Inst["machete"][0].Q = 4;
             _fake.Inv.Inst["machete"][0].Cond = 0.81f;
             var s = _fake.Surv;

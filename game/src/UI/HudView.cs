@@ -20,6 +20,8 @@ public record CompassMark(string Label, float BearingDeg, float Meters, Color Co
 public partial class HudView : Control
 {
     public const float DW = 1600, DH = 900;
+    /// <summary>Gürtelplätze im HUD (Player.Quick sollte gleich lang sein).</summary>
+    public const int Belt = 10;
     public bool PerfVisible = true;
     /// <summary>Zusätzliche Textgröße aus den Einstellungen (Oberfläche), 1 = 100 %.</summary>
     public float UiScale = 1f;
@@ -148,12 +150,12 @@ public partial class HudView : Control
         _load = new SlantBar("gewicht", new Color("7d7566"), 14); bars.AddChild(_load);
         bars.OffsetTop = bars.OffsetBottom - (26 + 18 + 16 + 14 + 15);
 
-        // Unten Mitte: Schnellleiste
-        var qb = At(_root, new HBoxContainer { CustomMinimumSize = new Vector2(6 * 60 + 5 * 4, 60), MouseFilter = MouseFilterEnum.Ignore }, 0, 18, LayoutPreset.CenterBottom);
+        // Unten Mitte: Gürtel mit zehn Plätzen, Tasten 1–9 und 0 (Lord 6.12.)
+        var qb = At(_root, new HBoxContainer { CustomMinimumSize = new Vector2(Belt * 56 + (Belt - 1) * 4, 56), MouseFilter = MouseFilterEnum.Ignore }, 0, 18, LayoutPreset.CenterBottom);
         qb.AddThemeConstantOverride("separation", 4);
-        for (int k = 0; k < 6; k++)
+        for (int k = 0; k < Belt; k++)
         {
-            var s = new Slot(60) { CanDrag = false, MouseFilter = MouseFilterEnum.Ignore, FocusMode = FocusModeEnum.None, Background = new Color(0.07f, 0.065f, 0.05f, 0.7f), Caption = (k + 1).ToString(), CaptionTop = true, CaptionColor = UiStyle.Dim };
+            var s = new Slot(56) { CanDrag = false, MouseFilter = MouseFilterEnum.Ignore, FocusMode = FocusModeEnum.None, Background = new Color(0.07f, 0.065f, 0.05f, 0.7f), Caption = UiItems.BeltKey(k), CaptionTop = true, CaptionColor = UiStyle.Dim };
             _quick.Add(s);
             qb.AddChild(s);
         }
