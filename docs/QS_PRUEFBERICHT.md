@@ -488,3 +488,9 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - Regeln: B/G ≤1,20 für himmelwärts zeigende Metallflächen; gewollte Öffnungen wie beim Vorbild (Kühllöcher) keine Durchsicht, wenn Wandstärke, beidseitig geschlossen, Foto.
 - MG42 9f412eb/1829ec2 → Bild-QS (Stahl, Öffnungen) + Maßstab (1,220×0,228×0,243).
 - Kamin R6 0654b64: Bild-QS GESPERRT (Holzkohle-Kachelmuster, Glut Tigerstreifen, Stirnseiten rot), Maßstab FREI.
+
+### 21:50 Ober-QS
+- Kamin PR #12 f2c3261: ENDFREIGABE Ober-QS Optik (Bild R7 frei, Maßstab frei, Bau frei). Merge-Bedingungen: Code-QS f2c3261, nur zusammen mit/nach VFX-Kaminfeuer (keine brennende Feuerstelle ohne Flamme). P2 eigene Sicht: Feuerraum-Fliesenbild sauber, Feuerbock wie Couchtisch, Blockkamin ohne Sturz, weißer Feuerraumboden, Dreieckszeichen auf Ziegel. Discord: kalte Tafeln fertig + Blöcke.
+- Atmo je Biom v1: Technik + Lizenz frei, P2 Naht wind_gebirge/stadt_wind_blech; Hörprobe an Lord.
+- PR #17 W2f GESPERRT (Bild-QS P1, Bau/Welt zieht FREI zurück). VFX-Kappen R5 gesperrt. MG42: Bild/Maße frei, fehlt Maßstabsfigur + Vorbildfoto.
+- 0.41 jetzt 6011edc (Stufe im Gehen, Rauchtest geduckt, Fracture Halt von unten) → Code-QS.
