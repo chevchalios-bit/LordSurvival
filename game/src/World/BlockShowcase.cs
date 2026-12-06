@@ -34,7 +34,9 @@ public partial class BlockShowcase : Node3D
         var st = new Structure(9, "Formenschau", 12);
         float hp = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[stage];
         var placed = new List<(int id, Vector3 origin, int rot)>();
-        if (!string.IsNullOrEmpty(wall))
+        var matOf = new Dictionary<int, BMat>();   // Baustoff je Eintrag in placed (sonst LS_MAT)
+        if (System.Environment.GetEnvironmentVariable("LS_HAUS") == "1") House(placed, matOf);
+        else if (!string.IsNullOrEmpty(wall))
         {
             var wm = wall.Split('x'); int bw = int.Parse(wm[0]), bh = int.Parse(wm[1]);
             // LS_MISCH=1: zwischen je zwei Formen ein Vollwürfel (Fugen zwischen ungleichen Formen: Schräge an Würfel, Rund an Platte …)
@@ -58,10 +60,11 @@ public partial class BlockShowcase : Node3D
         }
         var hps = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f };
         for (int sg = allStages ? 0 : stage; sg <= (allStages ? 4 : stage); sg++)
-            foreach (var (id, o, ro) in placed)
+            for (int pi = 0; pi < placed.Count; pi++)
             {
+                var (id, o, ro) = placed[pi];
                 var oo = allStages ? o + new Vector3(sg * 7f, 0, 0) : o;
-                int pid = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)id, Rot4 = (byte)ro, Mat = Mat.Brick, Block = (sbyte)mat, C = oo + new Vector3(0.5f, 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
+                int pid = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)id, Rot4 = (byte)ro, Mat = Mat.Brick, Block = (sbyte)matOf.GetValueOrDefault(pi, mat), C = oo + new Vector3(0.5f, 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
                 st.Pieces[pid].Hp = 1000f * hps[sg];
             }
         AddChild(st.Instantiate());
@@ -81,6 +84,43 @@ public partial class BlockShowcase : Node3D
         if (col) AddChild(CollisionOverlay(placed));
         // Liste für den Bericht
         foreach (var (id, o, _) in placed.Take(64)) GD.Print($"FORMENSCHAU {id} {Blocks.Keys[id]} | {Blocks.Names[id]} | {Blocks.All[id].Cat} | {Blocks.Triangles(id)} Dreiecke | Kollision {Blocks.Shapes[id].Length} Teile | bei {o.X:0.0} {o.Z:0.0}");
+    }
+
+    /// <summary>Schaubild (Ober-QS 6.12.): kleines Haus 5 × 4 Felder nur aus Katalogformen – Ziegelwände, Tür aus 2 Zellen,
+    /// Fenster, Satteldach 45° aus Dachplatten, Giebel in Wandstärke (Holz), Kaminöffnung mit Bogen und Schornstein.</summary>
+    private static void House(List<(int id, Vector3 origin, int rot)> placed, Dictionary<int, BMat> matOf)
+    {
+        int F(string k) => Math.Max(0, Blocks.Find(k));
+        void P(string k, int x, int y, int z, int rot = 0, BMat? m = null) { if (m != null) matOf[placed.Count] = m.Value; placed.Add((F(k), new Vector3(x - 2.5f, y, z - 2f), rot)); }
+        const int W = 5, D = 4;
+        for (int y = 0; y < 3; y++)
+            for (int x = 0; x < W; x++)
+                for (int z = 0; z < D; z++)
+                {
+                    bool edge = x == 0 || x == W - 1 || z == 0 || z == D - 1;
+                    if (!edge) continue;
+                    if (z == 0 && x == 2 && y == 0) { P("tuer", x, y, z, 0, BMat.Holz); continue; }
+                    if (z == 0 && x == 2 && y == 1) { P("tuer_sturz", x, y, z, 0, BMat.Holz); continue; }
+                    if (z == 0 && (x == 1 || x == 3) && y == 1) { P("fo_6_2_7_m", x, y, z, 0); continue; }
+                    if (x == 0 && z == 2 && y == 1) { P("fo_6_2_7_m", x, y, z, 1); continue; }
+                    if (z == D - 1 && x == 3 && y == 0) { P("kaminoeffnung_bogen", x, y, z, 0); continue; }
+                    if (z == D - 1 && x == 3 && y >= 1) { P("schornstein", x, y, z, 0); continue; }
+                    P("block", x, y, z);
+                }
+        // Satteldach 45°, First in x-Richtung über z = 2
+        for (int x = 0; x < W; x++)
+        {
+            P("dp_0_8_2", x, 3, 0, 0, BMat.Holz); P("dp_0_8_2", x, 4, 1, 0, BMat.Holz);
+            P("dp_0_8_2", x, 4, 2, 2, BMat.Holz);
+            if (x != 3) P("dp_0_8_2", x, 3, 3, 2, BMat.Holz);
+        }
+        for (int y = 3; y < 6; y++) P("schornstein", 3, y, 3);
+        // Giebel in Wandstärke (Holz) an beiden Stirnseiten
+        foreach (int x in new[] { 0, W - 1 })
+        {
+            P("gw_0_8_w", x, 3, 0, 1, BMat.Holz); P("wand", x, 3, 1, 1, BMat.Holz); P("wand", x, 3, 2, 1, BMat.Holz); P("gw_0_8_w", x, 3, 3, 3, BMat.Holz);
+            P("gw_0_8_w", x, 4, 1, 1, BMat.Holz); P("gw_0_8_w", x, 4, 2, 3, BMat.Holz);
+        }
     }
 
     private static IEnumerable<int> Select(string sel)
