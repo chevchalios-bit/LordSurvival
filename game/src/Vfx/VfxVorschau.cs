@@ -77,6 +77,10 @@ public partial class VfxVorschau : Node3D
             () => { BloodRow(); Look(new Vector3(0.75f, 1.3f, 5.2f), new Vector3(0.75f, 0.95f, 2.6f)); _wait = 4; Shot("07_blut_am_koerper"); },
             () => { if (!GoreRow()) { _step++; return; } Look(new Vector3(0.3f, 1.4f, -3.6f), new Vector3(0.0f, 1.0f, -6.2f)); _wait = 4; Shot("08_gore_bereiche"); },
             () => { Look(new Vector3(0.75f, 1.55f, -4.9f), new Vector3(0.0f, 1.35f, -6.2f)); _wait = 4; Shot("09_gore_stumpf_nah"); },
+            // QS: Nahaufnahmen 1600×900 – Halsstumpf, Armstumpf, Schrägansicht (Bildpunkte aus 09 auf die Figur zurückgerechnet)
+            () => { _hals = Pick(new Vector2(720, 395)); _arm = Pick(new Vector2(895, 555)); Zoom(_cam.GlobalPosition, _hals, 9f); _wait = 4; Shot("09c_stumpf_hals_nah"); },
+            () => { Look(new Vector3(0.75f, 1.55f, -4.9f), _arm); Zoom(_cam.GlobalPosition, _arm, 9f); _wait = 4; Shot("09d_stumpf_arm_nah"); },
+            () => { Zoom(_hals + new Vector3(-0.35f, 0.45f, 0.5f), _hals, 16f); _wait = 4; Shot("09e_stumpf_schraeg"); _cam.Fov = 60; },
             () => { Look(new Vector3(-2.4f, 1.9f, 6.4f), new Vector3(-5.0f, 0.3f, 2.8f)); GoreFlug(); _wait = 12; Shot("11a_gore_teile_flug"); },
             () => { _wait = 60 * 5; Shot("11b_gore_teile_liegen"); GD.Print($"Teile {_vfx.PartsSpawned} aktiv {_vfx.ActiveParts} Lachen {_vfx.PartPools}"); },
             () => GetTree().Quit(),
@@ -133,7 +137,12 @@ public partial class VfxVorschau : Node3D
         }
     }
 
-    private void Look(Vector3 from, Vector3 to) { _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); }
+    private void Look(Vector3 from, Vector3 to) { _cam.Fov = 60; _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); }
+
+    private Vector3 _hals, _arm;
+    /// <summary>Weltpunkt unter einem Bildpunkt (Strahl gegen die Figur-Ebene in 1,45 m Abstand).</summary>
+    private Vector3 Pick(Vector2 px) { var v = GetViewport().GetVisibleRect().Size; px *= new Vector2(v.X / 1600f, v.Y / 900f); return _cam.ProjectRayOrigin(px) + _cam.ProjectRayNormal(px) * 1.45f; }
+    private void Zoom(Vector3 from, Vector3 to, float fov) { _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); _cam.Fov = fov; }
 
     private string _pending;
     private void Shot(string name) => _pending = name;
