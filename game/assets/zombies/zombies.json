@@ -67,9 +67,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.0
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 14209,
     "uv2_error": 0.0,
     "vertices": 7557
@@ -138,9 +194,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.00829149441303889
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.937179341197631
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.0000281038459554503
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 1.10505791232334
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.0000125200320512821
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.081000581203764
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.000030683563398407
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0187310010367108
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.000439881857552652
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 3822,
     "uv2_error": 0.0,
     "vertices": 2187
@@ -152,10 +264,18 @@
     "idle": 0.0,
     "kriechen": 0.01,
     "liegen": 0.0,
+    "liegen_1": 0.0,
+    "liegen_2": 0.0,
+    "liegen_3": 0.0,
+    "liegen_4": 0.0,
     "rennen": 3.68,
     "schlurfen": 0.92,
     "treffer": 0.01,
-    "umfallen": 0.27
+    "umfallen": 0.27,
+    "umfallen_1": 0.94,
+    "umfallen_2": 1.11,
+    "umfallen_3": 0.08,
+    "umfallen_4": 0.02
    }
   },
   {
@@ -224,9 +344,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.0
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 14210,
     "uv2_error": 0.0,
     "vertices": 7443
@@ -295,9 +471,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.00603480449671856
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.938186274634467
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.000227672790382865
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 1.14710475046397
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.0000538575634706006
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0881119945203045
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0000806317281563549
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0181410059078678
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.000379550268210512
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 3821,
     "uv2_error": 0.0,
     "vertices": 2103
@@ -309,10 +541,18 @@
     "idle": 0.0,
     "kriechen": 0.01,
     "liegen": 0.0,
+    "liegen_1": 0.0,
+    "liegen_2": 0.0,
+    "liegen_3": 0.0,
+    "liegen_4": 0.0,
     "rennen": 3.76,
     "schlurfen": 0.86,
     "treffer": 0.01,
-    "umfallen": 0.26
+    "umfallen": 0.26,
+    "umfallen_1": 0.94,
+    "umfallen_2": 1.15,
+    "umfallen_3": 0.09,
+    "umfallen_4": 0.02
    }
   },
   {
@@ -381,9 +621,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.0
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 14209,
     "uv2_error": 0.0,
     "vertices": 7817
@@ -452,9 +748,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.00598666199252137
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.917483766546586
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.000186840661703187
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 1.09225271502112
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.000129764915531517
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0872550741895441
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0000469195478822913
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0335203599808717
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.000378114882001247
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 3821,
     "uv2_error": 0.0,
     "vertices": 2373
@@ -466,10 +818,18 @@
     "idle": 0.0,
     "kriechen": 0.01,
     "liegen": 0.0,
+    "liegen_1": 0.0,
+    "liegen_2": 0.0,
+    "liegen_3": 0.0,
+    "liegen_4": 0.0,
     "rennen": 3.64,
     "schlurfen": 0.92,
     "treffer": 0.01,
-    "umfallen": 0.26
+    "umfallen": 0.26,
+    "umfallen_1": 0.92,
+    "umfallen_2": 1.09,
+    "umfallen_3": 0.09,
+    "umfallen_4": 0.03
    }
   },
   {
@@ -538,9 +898,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.0
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 14209,
     "uv2_error": 0.0,
     "vertices": 8386
@@ -609,9 +1025,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.00545157967032967
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.971082939672722
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.000350054572610294
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 1.18417639202542
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.000205715658211032
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0993888624351271
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.000044801513044469
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.038309167932581
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.000335019131378923
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 3821,
     "uv2_error": 0.0,
     "vertices": 2722
@@ -623,10 +1095,18 @@
     "idle": 0.0,
     "kriechen": 0.01,
     "liegen": 0.0,
+    "liegen_1": 0.0,
+    "liegen_2": 0.0,
+    "liegen_3": 0.0,
+    "liegen_4": 0.0,
     "rennen": 3.99,
     "schlurfen": 1.02,
     "treffer": 0.01,
-    "umfallen": 0.3
+    "umfallen": 0.3,
+    "umfallen_1": 0.97,
+    "umfallen_2": 1.18,
+    "umfallen_3": 0.1,
+    "umfallen_4": 0.04
    }
   },
   {
@@ -695,9 +1175,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.0
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 14209,
     "uv2_error": 0.0,
     "vertices": 7487
@@ -766,9 +1302,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.00810412286370314
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.89513937504101
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.000197246871477414
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 1.08900574973645
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.00000988423582995952
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0768354865931007
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0000856750772827433
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0138690770757906
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.000131821491309172
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 3821,
     "uv2_error": 0.0,
     "vertices": 2173
@@ -780,10 +1372,18 @@
     "idle": 0.0,
     "kriechen": 0.01,
     "liegen": 0.0,
+    "liegen_1": 0.0,
+    "liegen_2": 0.0,
+    "liegen_3": 0.0,
+    "liegen_4": 0.0,
     "rennen": 3.63,
     "schlurfen": 0.89,
     "treffer": 0.01,
-    "umfallen": 0.27
+    "umfallen": 0.27,
+    "umfallen_1": 0.9,
+    "umfallen_2": 1.09,
+    "umfallen_3": 0.08,
+    "umfallen_4": 0.01
    }
   },
   {
@@ -852,9 +1452,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.0
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 14209,
     "uv2_error": 0.0,
     "vertices": 7911
@@ -923,9 +1579,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.00546857114239927
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.793698469315559
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.000409248547676282
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 0.945143705801671
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.000112860343769419
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0708693235877722
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0000189019964410589
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0317777407377351
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.000230482408216783
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 3822,
     "uv2_error": 0.0,
     "vertices": 2421
@@ -937,10 +1649,18 @@
     "idle": 0.0,
     "kriechen": 0.01,
     "liegen": 0.0,
+    "liegen_1": 0.0,
+    "liegen_2": 0.0,
+    "liegen_3": 0.0,
+    "liegen_4": 0.0,
     "rennen": 3.13,
     "schlurfen": 0.79,
     "treffer": 0.01,
-    "umfallen": 0.23
+    "umfallen": 0.23,
+    "umfallen_1": 0.79,
+    "umfallen_2": 0.95,
+    "umfallen_3": 0.07,
+    "umfallen_4": 0.03
    }
   },
   {
@@ -1009,9 +1729,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.0
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 14210,
     "uv2_error": 0.0,
     "vertices": 8233
@@ -1080,9 +1856,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.0042015140892094
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.755629029210785
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.000386036437015824
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 0.895798256639896
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.000296577394974066
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0653274961822935
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0000213897266785211
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0208538091072095
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.000318718114305469
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 3821,
     "uv2_error": 0.0,
     "vertices": 2571
@@ -1094,10 +1926,18 @@
     "idle": 0.0,
     "kriechen": 0.0,
     "liegen": 0.0,
+    "liegen_1": 0.0,
+    "liegen_2": 0.0,
+    "liegen_3": 0.0,
+    "liegen_4": 0.0,
     "rennen": 3.0,
     "schlurfen": 0.78,
     "treffer": 0.01,
-    "umfallen": 0.22
+    "umfallen": 0.22,
+    "umfallen_1": 0.76,
+    "umfallen_2": 0.9,
+    "umfallen_3": 0.07,
+    "umfallen_4": 0.02
    }
   },
   {
@@ -1166,9 +2006,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.0
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.0
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 14209,
     "uv2_error": 0.0,
     "vertices": 8045
@@ -1237,9 +2133,65 @@
       "name": "kriechen",
       "row": 131,
       "speed": 0.00535857371794872
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_1",
+      "row": 151,
+      "speed": 0.794631431399772
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_1",
+      "row": 170,
+      "speed": 0.000275470021808251
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_2",
+      "row": 190,
+      "speed": 0.982275722002742
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_2",
+      "row": 209,
+      "speed": 0.000193033398480388
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_3",
+      "row": 229,
+      "speed": 0.0687064363040163
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_3",
+      "row": 248,
+      "speed": 0.000034094730139652
+     },
+     {
+      "frames": 19,
+      "loop": false,
+      "name": "umfallen_4",
+      "row": 268,
+      "speed": 0.0125598838310173
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen_4",
+      "row": 287,
+      "speed": 0.000116257440476191
      }
     ],
-    "rows": 151,
+    "rows": 307,
     "tris": 3821,
     "uv2_error": 0.0,
     "vertices": 2415
@@ -1251,10 +2203,18 @@
     "idle": 0.0,
     "kriechen": 0.01,
     "liegen": 0.0,
+    "liegen_1": 0.0,
+    "liegen_2": 0.0,
+    "liegen_3": 0.0,
+    "liegen_4": 0.0,
     "rennen": 3.23,
     "schlurfen": 0.72,
     "treffer": 0.01,
-    "umfallen": 0.22
+    "umfallen": 0.22,
+    "umfallen_1": 0.79,
+    "umfallen_2": 0.98,
+    "umfallen_3": 0.07,
+    "umfallen_4": 0.01
    }
   }
  ]

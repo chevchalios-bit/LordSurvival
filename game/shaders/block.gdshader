@@ -106,16 +106,20 @@ void probe(vec2 uv, out vec3 alb, out vec3 orm, out vec3 tn) {
 
 void fragment() {
 	vec3 n = normalize(wnrm);
-	vec3 bw = pow(abs(n), vec3(8.0)); bw /= (bw.x + bw.y + bw.z);
+	// Harte Achswahl nach der stärksten Normalenkomponente (QS A31): Auch schräge Bruchflächen gebrochener Blöcke
+	// (Structures.Batter) behalten Raster, Richtung und Maßstab der heilen Fläche, keine Doppelbilder durch Mischung.
+	// Kleiner Vorzug oben > x > z, damit 45°-Flächen nicht zwischen zwei Projektionen flackern. Nur eine Abtastung je Pixel.
+	vec3 an = abs(n) + vec3(0.001, 0.002, 0.0);
+	vec3 bw = (an.x >= an.y && an.x >= an.z) ? vec3(1.0, 0.0, 0.0) : (an.y >= an.z ? vec3(0.0, 1.0, 0.0) : vec3(0.0, 0.0, 1.0));
 	vec3 alb = vec3(0.0), orm = vec3(0.0), nw = vec3(0.0);
 	vec3 a, o, t;
 	// Bildrichtung „oben“ der Scans zeigt an Wänden nach oben (v = -y).
-	if (bw.x > 0.02) {
+	if (bw.x > 0.5) {
 		probe(vec2(wpos.z, -wpos.y) * uv_je_meter, a, o, t);
 		alb += a * bw.x; orm += o * bw.x;
 		nw += vec3(abs(t.z) * n.x, t.y + n.y, t.x + n.z) * bw.x;
 	}
-	if (bw.y > 0.02) {
+	if (bw.y > 0.5) {
 		if (eigene_oberseite && n.y > 0.0) {
 			vec2 uo = wpos.xz * uv_oben_je_meter;
 			a = texture(albedo_oben, uo).rgb; o = texture(orm_oben, uo).rgb; t = unpack_n(texture(normal_oben, uo));
@@ -123,20 +127,18 @@ void fragment() {
 		alb += a * bw.y; orm += o * bw.y;
 		nw += vec3(t.x + n.x, abs(t.z) * n.y, -t.y + n.z) * bw.y;
 	}
-	if (bw.z > 0.02) {
+	if (bw.z > 0.5) {
 		probe(vec2(wpos.x, -wpos.y) * uv_je_meter, a, o, t);
 		alb += a * bw.z; orm += o * bw.z;
 		nw += vec3(t.x + n.x, t.y + n.y, abs(t.z) * n.z) * bw.z;
 	}
-	float ws = bw.x * step(0.02, bw.x) + bw.y * step(0.02, bw.y) + bw.z * step(0.02, bw.z);
-	alb /= ws; orm /= ws;
 	nw = normalize(nw);
 
 	// Großräumige Variation (je Gebäude und Wandabschnitt) und Verwitterung an Wänden
 	float mk = vnoise(wpos.xz * 0.06 + wpos.y * 0.02) - 0.5;
 	vec3 col = alb * farbe * (1.0 + mk * 2.0 * makro_staerke);
 	// Flecken: zwei Rauschlagen mit krummen Maßstäben (0,37 m und 1,7 m), unabhängig vom 1-m-Raster
-	vec2 fp = abs(n.y) > 0.6 ? wpos.xz : vec2(wpos.x + wpos.z, wpos.y);
+	vec2 fp = bw.y > 0.5 ? wpos.xz : (bw.x > 0.5 ? vec2(wpos.z, wpos.y) : vec2(wpos.x, wpos.y));
 	float fl = smoothstep(0.45, 0.85, vnoise(fp * 0.59 + 11.0) * 0.6 + vnoise(fp * 2.7) * 0.4);
 	col = mix(col, col * vec3(0.72, 0.68, 0.62), fl * flecken);
 	orm.g = mix(orm.g, min(orm.g + 0.15, 1.0), fl * flecken);

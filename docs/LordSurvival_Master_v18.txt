@@ -24,6 +24,8 @@ Stand 06.12.2026. Diese Fassung übernimmt die Vorgaben des Auftraggebers vom 06
 
 Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das Bildbudget sinkt von 8,33 ms auf rund 6,99 ms. Alle Einträge sind angepasst.
 
+Vorspann: Ausnahme für die eigenen Mod-Waffen des Auftraggebers im Privatprojekt. Teile mit roter Lizenz sind gekennzeichnet und werden vor jeder Weitergabe ersetzt.
+
 01, 01e, 03 und 03a: Weltplan vom 06.12.2026: sieben Biome mit Gefahrenstufe nach außen und mit der Höhe, Landschaft aus Großform, Erosion, Flüssen, Seen und Wäldern, automatische Stimmigkeitsprüfung über 20 Seeds, Großwetterlage mit Ausprägung je Biom, Biomgefahren und Stürme ab Umsetzungsstufe W5. Neue Rolle Welt-Designer.
 
 01d und 04d: Alle Gebäude der Welt bestehen aus denselben herstellbaren Blöcken wie Spielerbauten. Es gibt keine fertigen Hausmodelle. Jede Gebäude- und POI-Art gibt es in drei Zuständen.
@@ -33,6 +35,8 @@ Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das 
 04a und 04c: Megascans-Oberflächen für Blöcke, Daz 3D für Massen-Zombies verworfen, Assets aus einem Guss, Buchenwald-Referenzbilder verbindlich.
 
 04e: Freigegebene Physik-Erweiterungen für Ragdoll, Stoff und Haare, Bruchstücke, Auftrieb und Fahrzeuge. Blut, Regen, Schnee und Rauch mit gemeinsamem Windwert.
+
+04, 04d und 08: Block-Limit mit Grundgestein und Baugrenze, nutzbare Sitzmöbel, Deko auf sinnvollen Abstellflächen, Kamine als Station und in Häusern, echte Krater bei Zerstörungsstufen.
 
 05: Bäume lassen sich fällen, jeder Abbau gibt Material.
 
@@ -76,13 +80,13 @@ Vorspann und 13f: Neue Reihenfolge. Zuerst Welt, Gebäude und Zombies, Fahrzeuge
 
 Neu 13f: Entwicklungsstand der Meilensteine M1 und M2 und die weitere Meilensteinfolge.
 
-Technische Grundlage · neu in v17
+Technische Grundlage · neu in v17 · geändert in v18
 
-LordSurvival entsteht mit der Engine Godot 4 und C# (.NET) als eigenständiges Windows-Projekt im Stammordner I:\LordSurvival. Das Projekt wird von Grund auf neu aufgebaut. Dateien der vorhandenen 7-Days-to-Die-Installation und ihrer Mods werden weder übernommen noch verändert. Ein Wechsel der Godot-Version innerhalb von Godot 4 setzt einen bestandenen Build, die Tests und eine Vergleichsmessung nach 10d voraus.
+LordSurvival entsteht mit der Engine Godot 4 und C# (.NET) als eigenständiges Windows-Projekt im Stammordner I:\LordSurvival. Das Projekt wird von Grund auf neu aufgebaut. Dateien der vorhandenen 7-Days-to-Die-Installation und ihrer Mods werden weder übernommen noch verändert. Ein Wechsel der Godot-Version innerhalb von Godot 4 setzt einen bestandenen Build, die Tests und eine Vergleichsmessung nach 10d voraus. Ausnahme seit 06.12.2026: LordSurvival ist ein reines Privatprojekt. Der Auftraggeber hat die Übernahme seiner eigenen 7-Days-to-Die-Mod-Waffen beauftragt, etwa Makarov, Malorian und Rainier AK. Teile mit roter Lizenz sind privat erlaubt, müssen aber in LIZENZEN.md gekennzeichnet sein und vor jeder Weitergabe ersetzt werden, auch vor einer Weitergabe an den Koop-Partner.
 
-Vorbilder und eigene Inhalte · neu in v17
+Vorbilder und eigene Inhalte · neu in v17 · geändert in v18
 
-Spielmechaniken dürfen sich an 7 Days to Die und Undead Legacy, Project Zomboid, Rust und SnowRunner orientieren. Karten, Orte, Namen, Auftraggeber, Texte, Modelle, Materialien, Klänge und Oberflächen sind eigene Entwürfe. Daten, Texte oder Dateien dieser Spiele werden nicht übernommen.
+Spielmechaniken dürfen sich an 7 Days to Die und Undead Legacy, Project Zomboid, Rust und SnowRunner orientieren. Karten, Orte, Namen, Auftraggeber, Texte, Modelle, Materialien, Klänge und Oberflächen sind eigene Entwürfe. Daten, Texte oder Dateien dieser Spiele werden nicht übernommen. Ausnahme für die Mod-Waffen des Auftraggebers siehe Technische Grundlage und LIZENZEN.md.
 
 Priorität · neu in v17
 
@@ -226,7 +230,7 @@ Die Stadt liegt an einem Fluss in einer Ebene, Kleinstädte an Brücken und Kreu
 
 Stimmigkeitsregeln
 
-Kein Flussabschnitt steigt. Jeder See hat einen Abfluss oder liegt als abflussloses Becken in trockener Lage. Schnee nur in der Höhe, Wüste nur in trockenen Ebenen und Becken, Moor nur in feuchten Senken. Biomübergänge sind 150 bis 400 m breite Mischzonen ohne harte Kante, Brandgebiet und Ödland grenzen nicht an Schnee. Orte liegen nie auf Graten oder in Hochwassersenken. Straßen meiden steile Hänge, queren Flüsse über Brücken und führen über Pässe. Für 3 km und später 8 bis 10 km gelten dieselben Regeln.
+Kein Flussabschnitt steigt. Jeder See hat einen Abfluss oder liegt als abflussloses Becken in trockener Lage. Schnee nur in der Höhe, Wüste nur in trockenen Ebenen und Becken, Moor nur in feuchten Senken. Biomübergänge sind 150 bis 400 m breite Mischzonen ohne harte Kante, Brandgebiet und Ödland grenzen nicht an Schnee. Orte liegen nie auf Graten oder in Hochwassersenken. Straßen meiden steile Hänge, queren Flüsse über Brücken und führen über Pässe. Für 3 km und später 8 bis 10 km gelten dieselben Regeln. Grundgestein und Baugrenze folgen dem Block-Limit nach Kapitel 04.
 
 Abnahme
 
@@ -329,6 +333,10 @@ Beim Aufstieg geht Regen in Schneeregen und dann Schnee über. Am Rand des Tageb
 Bearbeiten · geändert in v18
 
 Terrain und geformte Baublöcke unterscheiden. Auswahl, Kopieren von Form und Drehung, Platzierungsvorschau, Varianten, Farbe, Texturseiten, Materialstufen, Beschädigung, Reparatur und Rückbau unterstützen. Gebäude der Welt und Spielerbauten verwenden denselben Blockbaukasten nach 04d.
+
+Block-Limit · neu in v18
+
+Das Grundgestein liegt am tiefsten Geländepunkt minus 160 m und höchstens 16 m unter dem tiefsten Bunkerboden. Die Baugrenze ist der größere Wert aus Grundgestein plus 256 m und höchstem Gipfel plus 48 m. Unterhalb des Grundgesteins wird nicht gegraben, oberhalb der Baugrenze nicht gebaut. Die Regel ist mit dem Welt-Designer abgestimmt und gilt auch für 01e.
 
 Statik
 
@@ -448,7 +456,15 @@ Blöcke, Möbel und Stationen haben eine Kollision nach ihrer tatsächlichen For
 
 Zerstörungsstufen
 
-Jeder Block und jedes Bauteil zeigt Schaden in vier sichtbaren Stufen, ab 75, 50, 25 und 10 Prozent Zustand. Kanten brechen aus, Risse und Abplatzer passen zum Material. Beim Wechsel der Stufe fallen Brocken und Staub. Reparieren setzt die Stufe zurück.
+Jeder Block und jedes Bauteil zeigt Schaden in vier sichtbaren Stufen, ab 75, 50, 25 und 10 Prozent Zustand. Kanten brechen aus, Risse und Abplatzer passen zum Material. Beim Wechsel der Stufe fallen Brocken und Staub. Beschädigte Blöcke verlieren dabei echte Stücke, zufällig je Block, mit 1, 2, 3 oder 5 Kratern je Stufe. Die Bruchflächen zeigen das Innenmaterial. Die Krater entstehen als geschlossenes Netz aus einem Distanzfeld. Ein Test prüft Wasserdichtheit, Ausrichtung und Hülle. Reparieren setzt die Stufe zurück.
+
+Sitzmöbel
+
+Auf Stühle, Sessel, Sofas, Bänke und ähnliche Möbel kann man sich setzen. Taste E, jedes Möbel hat feste Sitzpunkte, Aufstehen durch Bewegung. Das gilt für Möbel der Welt und für hergestellte Möbel. Die Sitzanimation liefert die Animations-Rolle.
+
+Kamine
+
+Fertige Kamine sind herstellbare Stationen nach Kapitel 08, mit Wärme, Kochen und Brennstoff wie beim Lagerfeuer. In den Häusern der Welt gibt es außerdem Kamine samt Schornstein aus Spielblöcken.
 
 Nahtlose Texturen
 
@@ -457,6 +473,10 @@ Blocktexturen sind nahtlos. Auch über viele Blöcke hinweg darf kein sichtbares
 Deko
 
 Deko aller Art, etwa Bilder, Lampen, Pflanzen, Flaschen und Kleinteile, liegt nicht im Raster. Sie lässt sich frei an Flächen platzieren, auch auf Feldern mit Werkbank, Ofen, Regal oder Tisch. Deko hat keine oder nur eine einfache Kollision.
+
+Deko auf Oberflächen
+
+Lampen, Pflanzen, Bilder und Kleinkram lassen sich dort abstellen, wo es Sinn ergibt: auf Tischen, Fensterbänken, Regalen und Schränken, am Boden und an der Wand. Das gilt beim Bauen durch den Spieler und bei der Einrichtung der POIs. Jedes Möbel und jede Fensterbank meldet ihre Abstellflächen. Die Belegungsregeln je Zimmer, POI, Zustand und Biom legt der Welt-Designer fest.
 
 Statik
 
@@ -570,7 +590,7 @@ Die Handherstellung läuft im Rucksack beziehungsweise Inventar. Das Inventarfen
 
 Stationen für Bauteile · neu in v18
 
-Bauteile und Blöcke entstehen an getrennten Stationen: Werkbank, Schmiede, Chemiestation, Betonmischer, Lagerfeuer und weitere Stationen nach Kapitel 08. Jede Station hat eigene Rezepte, Eingänge, Brennstoff oder Energie und Arbeitszeiten. Was eine Station braucht, kann nicht von Hand hergestellt werden.
+Bauteile und Blöcke entstehen an getrennten Stationen: Werkbank, Schmiede, Chemiestation, Betonmischer, Lagerfeuer und weitere Stationen nach Kapitel 08. Jede Station hat eigene Rezepte, Eingänge, Brennstoff oder Energie und Arbeitszeiten. Was eine Station braucht, kann nicht von Hand hergestellt werden. Der Kamin ist eine herstellbare Station mit Wärme, Kochen und Brennstoff wie das Lagerfeuer (04d).
 
 UL-Werkstatt
 

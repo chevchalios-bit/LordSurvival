@@ -352,7 +352,7 @@ public sealed class ZombieSim
             }
         }
         // Wasser bremst (Gewässer, Kapitel 10b/11b): ab knietief langsamer, im tiefen Wasser stark
-        if (speed > 0 && lod < 2 && House[i] < 0 && _w.Ponds.Count > 0)
+        if (speed > 0 && lod < 2 && House[i] < 0 && _w.HasWater)
         {
             float wd = _w.WaterDepth(X[i], Z[i]);
             if (wd > 0.3f) speed *= MathF.Max(0.3f, 1f - (wd - 0.3f) * 0.6f);
