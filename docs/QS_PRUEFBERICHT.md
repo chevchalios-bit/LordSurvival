@@ -538,3 +538,4 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - SCAR M-17 bis auf P2 Standardschaft erledigt. AR181 P2 M-19 offen.
 - PR #19 46b2149 (MASSSTAB.md 3.2 Traufe ≥2,20 m, glbbox.py yMin in mm): Endfreigabe bleibt gültig.
 - 23:32 ENDFREIGABE Bilder Schaubild Haus F3 (86b98cc, bilder/M2-27b_blockformen/schaubild_haus): Bild-QS, Bau/Welt, Maßstab frei. P2: Stirnbrett-Stoß Traufe/Ortgang versetzt, Glas flach, Schornstein-Verwahrung, Kapselfigur. Code-Stand #15 86b98cc (13 neue Formen, 2.335) wartet auf Code-QS; bis dahin Merge nur c68da8b.
+- 23:36 ENDFREIGABE fab_kisten v2 (5 Zustände, Megascans Wood Planks, Fab-Standard): Bild-QS, Bau/Welt, Maßstab frei; P2 Deckel-Treppenschatten offen (TA), Nahbilder zu fern, Bruchbretter gerade, Boden weiß; Platzierungsregel LIESMICH gilt für POI. Schaubild Haus F3 Bilder endfrei (23:32). W2g PR #17 gesperrt (C3-Gipfel Nadelkegel).
