@@ -284,3 +284,13 @@ Ab jetzt Prüfung alle 20 min; kein Bild/Asset/Animation/PR an Lord oder main oh
 | #7 Welt W1/W2 | GESPERRT | QS-W1–W3 |
 | #6 Waffen-Assets | wartet | B22 Dreiecksbudget (TA) |
 | #4 VFX V2 | wartet | P2 Kappen, Kopf, Lachenfarbe |
+
+## 20-min-Prüfung 6.12. 16:00 UTC (main 93fdd72)
+
+| Gegenstand | Stand | Gründe |
+|---|---|---|
+| v18 93fdd72 (Block-Limit, Sitzmöbel, Kamine, Krater) | gemeldet | P1 B24 M2-28/29 fehlen im Board; P1 B25 M2-27d ohne Krater |
+| Bild M2-0.40.0-cp `bloecke_schaden_nah.png` | GESPERRT | P0/P1 Krater-Netz: abstehende Einzeldreiecke, umgeklappte Flächen, schwarze Spalten, verschmierte Textur |
+| PR #11 T9 Culling | GESPERRT | P1 kein Beleg nach 10e/10d (nur Zeichenaufrufe), stadt 791→857; P2 unverdrahtetes Wasser |
+| PR #11 A31 | GESPERRT | Risse/Splitter/Facetten (s. 15:53) |
+| PR #6 Waffen | Lizenz ok, Budget frei (TA: Ego ≤60k) | offen: MP9-Anbauteil-Nahaufnahmen, B&T-Logo rot markieren, Makarov-Nennung im Spiel |
