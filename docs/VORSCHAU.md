@@ -38,6 +38,7 @@ Ablage für die QS wie gewohnt in den Projektdateien unter `lordsurvival/bilder/
 | `--bloecke ziegel` | Wand aus echten Spielblöcken (holz, blech, beton, ziegel, putz, stahl, stahlbeton) | – |
 | `--wand 4x3`, `--stufe 0..4` | Wandgröße in Blöcken, Schadensstufe | 4x3, 0 |
 | `--figur 1.5,1` | Maßstabsfigur 1,80 m an Position x,z (mehrfach möglich) | – |
+| `--graukarte 2,1` | 18-%-Grauwürfel 0,3 m auf Grauplatte an x,z: neutrales Schattenverhältnis (Ober-QS-Lichtregel: Platte im Schatten / Platte in der Sonne ≥ 35 %) | – |
 | `--stufen` | Wand 5×2, Spalte 0–4 = Schadensstufe 0–4 (alle Stufen in einem Bild) | – |
 | `--name` | Dateiname und Ordner | vorschau |
 | `--zeit 10.5` | Uhrzeit (Spielstunden) | 10.5 |
@@ -51,6 +52,7 @@ Ablage für die QS wie gewohnt in den Projektdateien unter `lordsurvival/bilder/
 | `--ohne-gegenlicht` | ohne Pflichtansichten Gegenlicht/Seite | – |
 | `--raum beton` | Innenraum aus Spielblöcken, gilt als drinnen | – |
 | `--biom buchenwald` | Boden nach Biom (wie WorldGen.BiomeMaps) | wiese |
+| `--biom2 wiese` | Biomgrenze bei x = 0: links `--biom`, rechts `--biom2` (Übergang ±`--biom_breite` m, Standard 12) | – |
 | `--fov 80` | Sichtfeld | 80 |
 | `--aufloesung 2560x1440` | Bildgröße (Ziel 1440p, dauert länger) | 1600x900 |
 | `--aus <ordner>` | Ausgabeordner | tests/results/bilder/vorschau/<name> |

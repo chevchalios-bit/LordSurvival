@@ -127,6 +127,20 @@ public partial class SpielVorschau : Node3D
                 _inhalt.AddChild(fig);
             }
 
+        // Graukarte (--graukarte x,z, Ober-QS-Lichtregel 6.12.): neutraler 18-%-Grauwürfel 0,3 m auf einer 1,2 × 1,2 m
+        // Grauplatte. Schattenverhältnis neutral = Platte im Würfelschatten / Platte in der Sonne (Prüfmaß ≥ 35 %),
+        // daneben Würfel-Schattenseite / Sonnenseite. Unlit-frei: gleiches Licht wie alles andere.
+        if (_a.TryGetValue("graukarte", out var gk))
+            foreach (var f in gk)
+            {
+                var xz = f.Split(',').Select(q => float.Parse(q, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                var grau = new StandardMaterial3D { AlbedoColor = new Color(0.18f, 0.18f, 0.18f), Roughness = 1f, MetallicSpecular = 0.5f };
+                var gn = new Node3D { Position = new Vector3(xz[0], 0, xz[1]) };
+                gn.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.2f, 0.02f, 1.2f) }, Position = new Vector3(0, 0.01f, 0), MaterialOverride = grau });
+                gn.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.3f, 0.3f, 0.3f) }, Position = new Vector3(0, 0.17f, 0), MaterialOverride = grau });
+                _inhalt.AddChild(gn);
+            }
+
         // Blockwand aus echten Spielblöcken (--bloecke ziegel [--wand 4x3] [--stufe 0..4]): gleiches Netz, gleicher Shader wie im Spiel
         if (_a.TryGetValue("bloecke", out var bl))
             foreach (var mname in bl)
