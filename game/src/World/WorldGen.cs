@@ -545,7 +545,7 @@ public sealed partial class WorldGen
     }
 
     // ---------------------------------------------------------------- Block-Limit (Lord 6.12. 16:31, angelehnt an 7DtD)
-    // Regel vom Welt-Designer: Grundgestein = tiefster Geländepunkt − 64 m, höchstens 16 m unter dem tiefsten Bunkerboden;
+    // Regel vom Welt-Designer: Grundgestein = tiefster Geländepunkt − 160 m (Lord 16:53), höchstens 16 m unter dem tiefsten Bunkerboden;
     // Baugrenze = größerer Wert aus Grundgestein + 256 und höchstem Gipfel + 48 m (Tal und Gipfel liegen bis ~550 m auseinander).
 
     public const int WorldBlocks = 256;
@@ -554,7 +554,7 @@ public sealed partial class WorldGen
     {
         float lo = float.MaxValue, hi = float.MinValue;
         for (int k = 0; k < _h.Length; k++) { float h = _original.TryGetValue(k, out var o) ? o : _h[k]; lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); }
-        float b = lo - 64f;
+        float b = lo - 160f;
         foreach (var bk in Bunkers) b = MathF.Min(b, bk.FloorY - 16f);
         _bedrock = MathF.Floor(b);
         _buildMax = MathF.Ceiling(MathF.Max(_bedrock.Value + WorldBlocks, hi + 48f));

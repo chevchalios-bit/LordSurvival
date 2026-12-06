@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.39.0-cp";
+    public const string Version = "M2-0.40.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -381,6 +381,12 @@ public partial class Main : Node3D
             var dc = new Vector2(bx + 4.5f, dz - 3.5f);
             var e6 = new Vector2(bx + 4.5f, dz + 4.5f); await Shot("bloecke_schaden", e6, EyeH(e6, 1.6f), dc, -0.25f, hour: 10.5);
             var e7 = new Vector2(bx + 8.5f, dz + 2.2f); await Shot("bloecke_schaden_nah", e7, EyeH(e7, 1.4f), new Vector2(bx + 8.5f, dz - 1), -0.35f, hour: 15);
+            // Nahaufnahmen je Material, Stufe 0–4 von links nach rechts (QS 6.12. 16:56)
+            for (int m = 0; m < dmgMats.Length; m++)
+            {
+                var em = new Vector2(bx + 4.5f, dz - m * 2 + 3.4f);
+                await Shot("bloecke_schaden_" + BaseBuilder.MatName(dmgMats[m]).ToLowerInvariant(), em, EyeH(em, 1.3f), new Vector2(bx + 4.5f, dz - m * 2 + 0.5f), -0.3f, hour: 14);
+            }
             GetTree().Quit(); return;
         }
         // Gewässer (ls-gen-2.0): Weiher vom Ufer, Abendlicht, Regen, aus dem Wasser, Löschteich am Dorf

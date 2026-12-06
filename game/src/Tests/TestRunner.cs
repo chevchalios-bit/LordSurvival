@@ -70,6 +70,7 @@ public static class TestRunner
         Run(BuildTest);
         Run(BlockCatalogTest);
         Run(BlockLimitTest);
+        Run(FractureMeshTest);
         Run(DamageStageTest);
         Run(InfectionTest);
         Run(MigrationTest);
@@ -1089,6 +1090,51 @@ public static class TestRunner
         Check("Zerstörungsstufen je Block: 75/50/25/10 %, Farbe und Alpha je Stufe, Wechsel gemeldet", problems.Count == 0, problems.Count == 0 ? "5 Zustände, 4 Wechsel" : string.Join("; ", problems));
     }
 
+    private static void FractureMeshTest()
+    {
+        // Krater (Master v18 04d, QS-Sperre 6.12. 16:56): Netz geschlossen, einheitlich nach außen, ohne Überstand über die Hülle
+        int meshes = 0, open = 0, nonManifold = 0, inverted = 0, outside = 0, totalTris = 0, maxTris = 0, breakTris = 0;
+        Fracture.Debug = true;
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var probes = new List<(string name, Func<Fracture.Field> mk, Vector3 c)>();
+        for (int sh = 0; sh < Blocks.Shapes.Length; sh++) { int s2 = sh; probes.Add((Blocks.Keys[sh], () => Fracture.ForShape(s2, new Vector3(3, 1, -2), s2 % 4), new Vector3(3.5f, 1.5f, -1.5f))); }
+        probes.Add(("kasten", () => Fracture.ForBox(new Vector3(0, 1, 0), new Vector3(2.4f, 0.3f, 1.2f), new Basis(Vector3.Up, 0.4f)), new Vector3(0, 1, 0)));
+        var worst = "";
+        foreach (var (name, mk, c) in probes)
+            for (int stage = 1; stage <= 4; stage++)
+                for (int seed = 1; seed <= 3; seed++)
+                {
+                    var f = mk();
+                    var b = new MeshBuilder();
+                    Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, new Color(1, 1, 1, 1));
+                    meshes++;
+                    int nt = b.V.Count / 3; totalTris += nt; maxTris = Math.Max(maxTris, nt);
+                    var edges = new Dictionary<(int, int), int>();
+                    var tv = Fracture.DebugVerts; var tt = Fracture.DebugTris;
+                    double vol = 0;
+                    foreach (var (ia, ib, ic) in tt)
+                    {
+                        foreach (var (u, w) in new[] { (ia, ib), (ib, ic), (ic, ia) }) edges[(u, w)] = edges.GetValueOrDefault((u, w)) + 1;
+                        Vector3 a = tv[ia], bb = tv[ib], cc = tv[ic];
+                        vol += a.Dot(cc.Cross(bb)) / 6.0;   // Uhrzeigersinn = außen
+                        foreach (var q in new[] { a, bb, cc }) if (q.X < f.Min.X - 0.02f || q.Y < f.Min.Y - 0.02f || q.Z < f.Min.Z - 0.02f || q.X > f.Max.X + 0.02f || q.Y > f.Max.Y + 0.02f || q.Z > f.Max.Z + 0.02f) { outside++; break; }
+                    }
+                    for (int i = 0; i < b.U2.Count; i += 3) if (b.U2[i].X > 0.5f) breakTris++;
+                    bool bad = false;
+                    foreach (var ((u, w), n) in edges)
+                    {
+                        int back = edges.GetValueOrDefault((w, u));
+                        if (n > 1) { nonManifold++; bad = true; }
+                        else if (back != 1) { open++; bad = true; }
+                    }
+                    if (vol <= 0) { inverted++; bad = true; }
+                    if (bad && worst == "") worst = $"{name} Stufe {stage} Saat {seed}";
+                }
+        Fracture.Debug = false;
+        bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0;
+        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({Blocks.Shapes.Length} Formen + Kasten × 4 Stufen × 3), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
+    }
+
     private static void BlockLimitTest()
     {
         // Block-Limit nach oben und unten (Lord 6.12. 16:31, Vorbild 256 Blöcke): Grundgestein unter dem tiefsten Gelände, Baugrenze darüber
@@ -1101,7 +1147,7 @@ public static class TestRunner
         string over = bb.TryPlace((0, top + 1, 0), BShape.Block, BMat.Holz, 0, true, inv);
         string under = bb.TryPlace((0, (int)MathF.Floor(w.BedrockY) - 1, 0), BShape.Block, BMat.Holz, 0, true, inv);
         string ok = bb.TryPlace((0, top, 0), BShape.Block, BMat.Holz, 0, true, inv);
-        bool good = w.BedrockY < lo - 40 && w.BuildMaxY - w.BedrockY >= 256 && w.BuildMaxY > hi + 40
+        bool good = w.BedrockY < lo - 100 && w.BuildMaxY - w.BedrockY >= 256 && w.BuildMaxY > hi + 40
             && over != null && over.Contains("zu hoch") && under == "Grundgestein" && ok == null;
         Check("Block-Limit oben und unten", good, $"Grundgestein {w.BedrockY:0} m, Gelände {lo:0}–{hi:0} m, Baugrenze {w.BuildMaxY:0} m; darüber: {over}; darunter: {under}; oberster Block: {ok ?? "ok"}");
     }

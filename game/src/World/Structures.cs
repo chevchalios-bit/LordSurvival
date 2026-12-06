@@ -252,7 +252,7 @@ public sealed class Structure
                 int stg = DamageStage(p);
                 int before = b.Count;
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
-                if (stg > 0) Batter(b, before, p.C, stg, p.Id, 1f, 1f);
+                if (stg > 0) Fracture.Replace(b, before, Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4), p.C, stg, p.Id, StageColor(stg));
             }
             else
             {
@@ -262,7 +262,7 @@ public sealed class Structure
                 int before = b.Count;
                 b.Box(p.C, p.S, col, p.Rot);
                 float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
-                if (stg > 0 && maxDim <= 3.2f) Batter(b, before, p.C, stg, p.Id, minDim, maxDim);
+                if (stg > 0 && maxDim <= 3.2f) Fracture.Replace(b, before, Fracture.ForBox(p.C, p.S, p.Rot), p.C, stg, p.Id, col);
                 if (p.Kind == PieceKind.Box && !p.Detail && stg < 3 && IsOccluder(p.S))
                 {
                     if (!res.TryGetValue((p.Group, OccluderKey), out var ob)) res[(p.Group, OccluderKey)] = ob = new MeshBuilder();
@@ -406,113 +406,6 @@ public sealed class Structure
     /// Formblock sichtbar ramponieren: Dreiecke zweimal unterteilen, Eckpunkte nach Lage verrauschen und zur Mitte drücken,
     /// Flächennormalen neu. Gleiche Lage ergibt gleiche Verschiebung, das Netz bleibt geschlossen. Kollision bleibt die Form.
     /// </summary>
-    private static void Batter(MeshBuilder b, int start, Vector3 center, int stage, int seed, float minDim, float maxDim)
-    {
-        float amp = MathF.Min(stage switch { 1 => 0.03f, 2 => 0.05f, 3 => 0.075f, _ => 0.1f }, minDim * 0.22f);
-        float half = maxDim * 0.5f;
-        var v = b.V.GetRange(start, b.Count - start);
-        var c = b.C.GetRange(start, b.Count - start);
-        b.V.RemoveRange(start, b.Count - start); b.N.RemoveRange(start, b.N.Count - start); b.C.RemoveRange(start, b.C.Count - start);
-        // Ausbrüche (Lord 6.12. 15:48): echte Stücke fehlen, zufällig je Block. Je Stufe mehr und größere Krater an Ecken,
-        // Kanten und Flächen: ein zufälliger Vielflächner um einen Oberflächenpunkt wird herausgenommen; Punkte darin
-        // wandern nach innen bis zu seinem Rand. So bleiben heile Flächen eben und die Bruchstellen kantig.
-        var ext = Vector3.Zero;
-        foreach (var q in v) ext = new Vector3(MathF.Max(ext.X, MathF.Abs(q.X - center.X)), MathF.Max(ext.Y, MathF.Abs(q.Y - center.Y)), MathF.Max(ext.Z, MathF.Abs(q.Z - center.Z)));
-        uint hs = (uint)(seed * 2654435761u) ^ (uint)(int)(center.X * 97f) * 73856093u ^ (uint)(int)(center.Y * 89f) * 19349663u ^ (uint)(int)(center.Z * 83f) * 83492791u;
-        float Rs() { hs ^= hs << 13; hs ^= hs >> 17; hs ^= hs << 5; return (hs & 0xFFFFFF) / 16777215f; }
-        int craters = stage switch { 1 => 1, 2 => 2, 3 => 3, _ => 5 };
-        float rMin = stage switch { 1 => 0.16f, 2 => 0.2f, 3 => 0.24f, _ => 0.28f }, rMax = stage switch { 1 => 0.24f, 2 => 0.32f, 3 => 0.38f, _ => 0.45f };
-        float thick = MathF.Min(ext.X, MathF.Min(ext.Y, ext.Z)) * 2f;
-        var holes = new List<(Vector3 p, Vector3 d, Vector3[] m, float[] r)>();
-        for (int k = 0; k < craters; k++)
-        {
-            // Richtung: meist zu einer Ecke oder Kante, manchmal mitten auf eine Fläche
-            var d = new Vector3(Rs() < 0.5f ? -1 : 1, Rs() < 0.5f ? -1 : 1, Rs() < 0.5f ? -1 : 1) * new Vector3(0.2f + Rs(), 0.2f + Rs(), 0.2f + Rs());
-            float t = Rs();
-            if (t < 0.25f) { d.X *= 0.15f; } else if (t < 0.5f) { d.Z *= 0.15f; } else if (t < 0.62f) { d.X *= 0.15f; d.Z *= 0.15f; } else if (t < 0.72f) { d.Y *= 0.15f; d.Z *= 0.15f; }
-            d = d.Normalized();
-            float hit = MathF.Min(MathF.Min(ext.X / MathF.Max(MathF.Abs(d.X), 1e-3f), ext.Y / MathF.Max(MathF.Abs(d.Y), 1e-3f)), ext.Z / MathF.Max(MathF.Abs(d.Z), 1e-3f));
-            var pc = center + d * hit;
-            float rad = MathF.Max(0.06f, MathF.Min(maxDim * (rMin + (rMax - rMin) * Rs()), thick * 0.8f));
-            int nf = 7;
-            var m = new Vector3[nf]; var r = new float[nf];
-            for (int i = 0; i < nf; i++)
-            {
-                m[i] = new Vector3(Rs() * 2 - 1, Rs() * 2 - 1, Rs() * 2 - 1).Normalized();
-                r[i] = rad * (0.55f + 0.7f * Rs());
-            }
-            holes.Add((pc, d, m, r));
-        }
-        // Richtung, in die ein Punkt beim Ausbrechen nach innen wandert: senkrecht zu seiner Außenfläche, an Kanten und Ecken
-        // die Summe der Flächen; so bleiben die geteilten Kantenpunkte deckungsgleich und es entstehen keine Fahnen.
-        Vector3 InDir(Vector3 q, Vector3 nTri)
-        {
-            var r = q - center; var a = Vector3.Zero;
-            if (MathF.Abs(r.X) > ext.X - 0.01f) a.X = MathF.Sign(r.X);
-            if (MathF.Abs(r.Y) > ext.Y - 0.01f) a.Y = MathF.Sign(r.Y);
-            if (MathF.Abs(r.Z) > ext.Z - 0.01f) a.Z = MathF.Sign(r.Z);
-            return a.LengthSquared() > 0.5f ? a.Normalized() : nTri;
-        }
-        bool Cut(ref Vector3 q, Vector3 dir)
-        {
-            bool cut = false;
-            float moved = 0, maxMove = thick * 0.45f;
-            foreach (var (pc, _, m, r) in holes)
-            {
-                bool inside = true;
-                for (int i = 0; i < m.Length && inside; i++) if ((q - pc).Dot(m[i]) > r[i]) inside = false;
-                if (!inside) continue;
-                float tExit = float.MaxValue;
-                for (int i = 0; i < m.Length; i++)
-                {
-                    float c = -dir.Dot(m[i]);
-                    if (c > 1e-3f) tExit = MathF.Min(tExit, (r[i] - (q - pc).Dot(m[i])) / c);
-                }
-                if (tExit == float.MaxValue) continue;
-                float t = MathF.Min(tExit, maxMove - moved);
-                if (t <= 0) continue;
-                q -= dir * t; moved += t; cut = true;
-            }
-            return cut;
-        }
-        Vector3 J(Vector3 q, float f)
-        {
-            int hx = (int)MathF.Round(q.X * 64), hy = (int)MathF.Round(q.Y * 64), hz = (int)MathF.Round(q.Z * 64);
-            uint h = (uint)(hx * 73856093 ^ hy * 19349663 ^ hz * 83492791 ^ seed * 2654435761u);
-            float R() { h ^= h << 13; h ^= h >> 17; h ^= h << 5; return (h & 0xFFFF) / 32767.5f - 1f; }
-            var rnd = new Vector3(R(), R(), R());
-            var inward = (center - q);
-            float d = inward.Length();
-            // Kanten und Ecken (weit von der Mitte) platzen stärker ab
-            float edge = Math.Clamp((d - 1.0f * half) / (0.6f * half), 0, 1);
-            // Flächen bleiben fast eben, Kanten und Ecken brechen aus
-            return q + rnd * amp * f * (0.15f + 0.45f * edge) + (d > 1e-4f ? inward / d : Vector3.Zero) * amp * f * (0.05f + 1.4f * edge) * (0.4f + 0.6f * MathF.Abs(R()));
-        }
-        void Emit(Vector3 x, Vector3 y, Vector3 z, Color col)
-        {
-            var nt = (y - x).Cross(z - x); nt = nt.LengthSquared() > 1e-12f ? -nt.Normalized() : Vector3.Up;
-            if (nt.Dot((x + y + z) / 3 - center) < 0) nt = -nt;   // nach außen
-            bool cx = Cut(ref x, InDir(x, nt)), cy = Cut(ref y, InDir(y, nt)), cz = Cut(ref z, InDir(z, nt));
-            x = J(x, cx ? 0.6f : 0.35f); y = J(y, cy ? 0.6f : 0.35f); z = J(z, cz ? 0.6f : 0.35f);
-            var n = (z - x).Cross(y - x);
-            if (n.LengthSquared() < 1e-9f) return;   // ganz auf eine Kante gedrückt
-            // frische Bruchfläche etwas heller und rauer, Alpha (Stufe) bleibt
-            if (cx && cy && cz) col = new Color(MathF.Min(1, col.R * 1.12f), MathF.Min(1, col.G * 1.08f), MathF.Min(1, col.B * 1.02f), col.A);
-            n = n.LengthSquared() > 1e-10f ? n.Normalized() : Vector3.Up;
-            b.V.Add(x); b.V.Add(y); b.V.Add(z);
-            b.N.Add(n); b.N.Add(n); b.N.Add(n);
-            b.C.Add(col); b.C.Add(col); b.C.Add(col);
-        }
-        void Sub(Vector3 x, Vector3 y, Vector3 z, Color col, int lvl)
-        {
-            if (lvl == 0) { Emit(x, y, z, col); return; }
-            Vector3 xy = (x + y) / 2, yz = (y + z) / 2, zx = (z + x) / 2;
-            Sub(x, xy, zx, col, lvl - 1); Sub(xy, y, yz, col, lvl - 1); Sub(zx, yz, z, col, lvl - 1); Sub(xy, yz, zx, col, lvl - 1);
-        }
-        int lvl = (stage >= 2 ? 3 : 2) + (maxDim > 1.6f ? 1 : 0);
-        for (int i = 0; i + 2 < v.Count; i += 3) Sub(v[i], v[i + 1], v[i + 2], c[i], lvl);
-    }
-
     public DamageResult Damage(int id, float dmg)
     {
         if (id < 0 || id >= Pieces.Count) return default;
