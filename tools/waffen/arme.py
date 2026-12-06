@@ -20,6 +20,37 @@ def armw(v):
     return sum(w for k, w in d.items() if k in gi) / tot
 kill = [f for f in bm.faces if min(armw(v) for v in f.verts) < 0.5]
 bmesh.ops.delete(bm, geom=kill, context='FACES')
+# Ärmelreste (Hemdstoff) entfernen: Flächen, deren Farbe im Albedo nicht Haut ist (blau/grau statt rötlich)
+img = None
+for m in body.data.materials:
+    for n in (m.node_tree.nodes if m and m.use_nodes else []):
+        if n.type == 'TEX_IMAGE' and n.image and 'albedo' in n.image.name.lower(): img = n.image
+if img is None:
+    for m in body.data.materials:
+        for n in (m.node_tree.nodes if m and m.use_nodes else []):
+            if n.type == 'TEX_IMAGE' and n.image: img = n.image; break
+if img is not None:
+    W, H = img.size; px = list(img.pixels)
+    uvl = bm.loops.layers.uv.active
+    def col(u, v):
+        x = min(W - 1, max(0, int(u * W))); y = min(H - 1, max(0, int(v * H))); i = (y * W + x) * 4
+        return px[i], px[i + 1], px[i + 2]
+    def stoff(f):
+        u = sum(l[uvl].uv.x for l in f.loops) / len(f.loops); v = sum(l[uvl].uv.y for l in f.loops) / len(f.loops)
+        r, g, b = col(u, v)
+        return b > r * 0.95 or (r < 0.25 and g < 0.25)
+    kill2 = [f for f in bm.faces if stoff(f)]
+    print('AERMEL_FLAECHEN', len(kill2))
+    bmesh.ops.delete(bm, geom=kill2, context='FACES')
+# lose Splitter entfernen und offene Schnittkanten schließen
+bm.verts.ensure_lookup_table()
+res = bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=0)
+uvl = bm.loops.layers.uv.active
+for f in res['faces']:
+    for l in f.loops:   # Kappe bekommt die Hautfarbe ihres Randpunkts
+        other = [ol for ol in l.vert.link_loops if ol.face is not f]
+        if other: l[uvl].uv = other[0][uvl].uv
+print('KAPPEN', len(res['faces']))
 bmesh.update_edit_mesh(body.data); bpy.ops.object.mode_set(mode='OBJECT')
 body.name = 'arme'
 print('ARME_TRIS', sum(len(p.vertices) - 2 for p in body.data.polygons))

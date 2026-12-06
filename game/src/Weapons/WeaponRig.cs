@@ -152,7 +152,7 @@ public partial class WeaponRig : Node3D
         _virtL.Transform = new Transform3D(FistBasis(1f), FistL);
     }
 
-    private static readonly Vector3 FistL = new(-0.15f, -0.09f, -0.3f);
+    private static readonly Vector3 FistL = new(-0.17f, -0.09f, -0.27f);
     /// <summary>Faust: Zeigefinger vorn oben, Handfläche zur Mitte (side -1 rechts, +1 links).</summary>
     private static Basis FistBasis(float side)
     {
@@ -250,9 +250,9 @@ public partial class WeaponRig : Node3D
     // Schwungabläufe: (Zeit 0–1, Lage, Drehung in Grad Nicken/Gieren/Rollen)
     private static readonly Dictionary<string, (float t, Vector3 p, Vector3 r)[]> Swings = new()
     {
-        ["quer"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.30f, new Vector3(0.10f, 0.05f, 0.08f), new Vector3(-30, -65, -25)), (0.46f, new Vector3(-0.08f, -0.01f, -0.12f), new Vector3(-55, 45, 5)), (0.62f, new Vector3(-0.17f, -0.06f, -0.03f), new Vector3(-55, 90, 20)), (1f, Vector3.Zero, Vector3.Zero) },
-        ["schraeg"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.28f, new Vector3(0.10f, 0.12f, 0.08f), new Vector3(25, -50, -35)), (0.44f, new Vector3(-0.07f, -0.07f, -0.13f), new Vector3(-60, 35, 10)), (0.6f, new Vector3(-0.14f, -0.15f, -0.04f), new Vector3(-75, 65, 20)), (1f, Vector3.Zero, Vector3.Zero) },
-        ["oben"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.34f, new Vector3(-0.02f, 0.17f, 0.12f), new Vector3(45, -8, -8)), (0.52f, new Vector3(-0.05f, -0.10f, -0.14f), new Vector3(-70, 4, 0)), (0.66f, new Vector3(-0.05f, -0.2f, -0.06f), new Vector3(-95, 5, 4)), (1f, Vector3.Zero, Vector3.Zero) },
+        ["quer"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.30f, new Vector3(0.07f, 0.04f, 0.05f), new Vector3(0, -30, -10)), (0.46f, new Vector3(-0.08f, -0.02f, -0.20f), new Vector3(-50, 45, 10)), (0.62f, new Vector3(-0.17f, -0.06f, -0.05f), new Vector3(-55, 80, 20)), (1f, Vector3.Zero, Vector3.Zero) },
+        ["schraeg"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.28f, new Vector3(0.05f, 0.06f, 0.05f), new Vector3(15, -20, -15)), (0.44f, new Vector3(-0.10f, -0.08f, -0.20f), new Vector3(-60, 30, 25)), (0.6f, new Vector3(-0.18f, -0.15f, -0.06f), new Vector3(-80, 50, 30)), (1f, Vector3.Zero, Vector3.Zero) },
+        ["oben"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.34f, new Vector3(0.0f, 0.08f, 0.06f), new Vector3(25, 0, 0)), (0.52f, new Vector3(-0.04f, -0.10f, -0.18f), new Vector3(-70, 4, 0)), (0.66f, new Vector3(-0.04f, -0.2f, -0.06f), new Vector3(-90, 5, 4)), (1f, Vector3.Zero, Vector3.Zero) },
         ["stoss"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.25f, new Vector3(0.02f, -0.02f, 0.07f), new Vector3(4, 0, 0)), (0.42f, new Vector3(-0.09f, 0.07f, -0.34f), new Vector3(-6, 8, 0)), (0.58f, new Vector3(-0.09f, 0.06f, -0.32f), new Vector3(-6, 8, 0)), (1f, Vector3.Zero, Vector3.Zero) },
     };
 
@@ -298,7 +298,7 @@ public partial class WeaponRig : Node3D
             var lp = FistL + _swayPos.X + _movePos.X * new Vector3(-1, 1, 1) + _land.X + new Vector3(0.03f, -0.32f, 0.05f) * e;
             var lr = _swayRot.X + _moveRot.X * new Vector3(1, -1, -1) + new Vector3(Mathf.DegToRad(-55f), 0, 0) * e;
             if (_punchSide == 1 && _swingT >= 0) { lp += new Vector3(-sp.X, sp.Y, sp.Z); }
-            _virtL.Transform = new Transform3D(Basis.FromEuler(lr) * FistBasis(1f), lp);
+            _virtL.Transform = new Transform3D(Basis.FromEuler(lr) * FistFrameL(), lp);
             if (_punchSide == 1 && _swingT >= 0) _weapon.Transform = new Transform3D(Basis.FromEuler(_swayRot.X + _moveRot.X) * hold, pos + _swayPos.X + _movePos.X + _land.X);
         }
     }
@@ -336,6 +336,15 @@ public partial class WeaponRig : Node3D
         var a = e.GetProperty(k); return new Vector3(a[0].GetSingle(), a[1].GetSingle(), a[2].GetSingle());
     }
 
+    /// <summary>Linke Faust: gespiegelte Soll-Lage der rechten (griff_lage), sonst die alte Faustlage.</summary>
+    private Basis FistFrameL()
+    {
+        if (Def.GriffStiel is not Vector3 st || Def.GriffFlaeche is not Vector3 fl) return FistBasis(1f);
+        var y = new Vector3(-st.X, st.Y, st.Z).Normalized(); var z0 = new Vector3(-fl.X, fl.Y, fl.Z);
+        var z = (z0 - y * z0.Dot(y)).Normalized();
+        return new Basis(y.Cross(z), y, z);
+    }
+
     private void SolveArms()
     {
         if (_ik == null || _sk == null) return;
@@ -350,7 +359,7 @@ public partial class WeaponRig : Node3D
         _weapon.GlobalTransform = want * markerInWeapon.AffineInverse();
         WristR = _ik.LastWristDeg;
         var l = _gripL ?? _restL;
-        _ik.ExtraTwistDeg = Def.DrehungL;
+        _ik.ExtraTwistDeg = Def.DrehungL != 0 ? Def.DrehungL : -Def.Drehung;
         var actualL = _ik.Solve(_ik.L, inv * l.GlobalTransform, _gripL == null ? 25f : curl, _gripL == null ? null : pose);
         WristL = _ik.LastWristDeg;
         _ik.ExtraTwistDeg = 0f;
