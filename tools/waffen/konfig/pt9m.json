@@ -212,5 +212,28 @@
    ],
    "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
   }
+ },
+ "waffen_tag": "modsPT9M",
+ "vorschau_zusatz_eltern": {
+  "Gehaeuse_Skin2": [
+   "Schlitten_Skin2",
+   "Abzug_Skin2",
+   "Magazin_Skin2"
+  ],
+  "Schlitten_Skin2": [
+   "Gehaeuse_Skin2",
+   "Abzug_Skin2",
+   "Magazin_Skin2"
+  ],
+  "Abzug_Skin2": [
+   "Gehaeuse_Skin2",
+   "Schlitten_Skin2",
+   "Magazin_Skin2"
+  ],
+  "Magazin_Skin2": [
+   "Gehaeuse_Skin2",
+   "Schlitten_Skin2",
+   "Abzug_Skin2"
+  ]
  }
 }

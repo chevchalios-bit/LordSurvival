@@ -621,5 +621,6 @@
   "animationen": "Grundspiel-Pump-Clip (TFP): ROT, nur Timing; Verschluss-Kick aus Lords Werten",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)",
   "sounds": "m2_fire* aus demselben Fallout-4-Mod: ROT (nicht uebernommen)"
- }
+ },
+ "waffen_tag": "modsM2"
 }

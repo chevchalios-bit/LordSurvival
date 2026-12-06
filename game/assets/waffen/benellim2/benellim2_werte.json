@@ -18942,31 +18942,32 @@
     "SideRotation": "0,0,-90",
     "SideScale": "1,1,1"
    },
-   "hinweis": "Grundspiel-Lampe links an der Schiene (Marker Seitenschiene_Links), Lichtaustritt Marker Lampe_Licht"
-  },
-  "modGunReflexSight": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunChoke": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunRetractingStock": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunShotgunTubeExtenderMagazine": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunSoundSuppressorSilencer": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunBipod": {
-   "waffe_aendert": {},
-   "hinweis": null
+   "hinweis": "Grundspiel-Lampe links an der Schiene (Marker Seitenschiene_Links), Lichtaustritt Marker Lampe_Licht",
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "-0.0419,0.0310,0.3036",
+     "pos_godot": [
+      -0.0419,
+      0.031,
+      -0.3036
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "-0.0419,0.0310,0.3036",
+     "active": "false",
+     "pos_godot": [
+      -0.0419,
+      0.031,
+      -0.3036
+     ]
+    }
+   ]
   }
  },
  "varianten": {},

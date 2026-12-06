@@ -18093,14 +18093,6 @@
  "steckplaetze_modell": {},
  "anbauteile": {},
  "grundspiel_anpassungen": {
-  "modGunFlashlight": {
-   "waffe_aendert": {
-    "SideOffset": "0.0000,-0.0001,0.0348",
-    "SideRotation": "0.0000,0.0000,0.0000",
-    "SideScale": "0.7500,0.7500,0.7500"
-   },
-   "hinweis": null
-  },
   "modGunReflexSight": {
    "waffe_aendert": {
     "ScopeOffset": "0.0000,0.0666,0.0407",
@@ -18109,30 +18101,6 @@
     "ScopeCameraOffset": "-0.0022,-0.0277,0.0318",
     "ScopeCameraRotation": "-4.15,-0.02,0.00"
    },
-   "hinweis": null
-  },
-  "modGunChoke": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunRetractingStock": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunShotgunTubeExtenderMagazine": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunSoundSuppressorSilencer": {
-   "waffe_aendert": {
-    "BarrelOffset": "0.0006,0.0536,0.1316",
-    "BarrelRotation": "0.0000,0.0000,0.0000",
-    "BarrelScale": "0.7140,0.7140,0.7140"
-   },
-   "hinweis": null
-  },
-  "modGunBipod": {
-   "waffe_aendert": {},
    "hinweis": null
   },
   "modGunReflexSightA": {
@@ -18170,6 +18138,22 @@
     "SideOffset": "0.0000,0.0019,0.0396",
     "SideRotation": "0.0000,0.0000,0.0000",
     "SideScale": "0.7500,0.7500,0.7500"
+   },
+   "hinweis": null
+  },
+  "modGunFlashlight": {
+   "waffe_aendert": {
+    "SideOffset": "0.0000,-0.0001,0.0348",
+    "SideRotation": "0.0000,0.0000,0.0000",
+    "SideScale": "0.7500,0.7500,0.7500"
+   },
+   "hinweis": null
+  },
+  "modGunSoundSuppressorSilencer": {
+   "waffe_aendert": {
+    "BarrelOffset": "0.0006,0.0536,0.1316",
+    "BarrelRotation": "0.0000,0.0000,0.0000",
+    "BarrelScale": "0.7140,0.7140,0.7140"
    },
    "hinweis": null
   }

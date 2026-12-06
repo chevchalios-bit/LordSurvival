@@ -18137,36 +18137,7 @@
    "ausloeser": []
   }
  },
- "grundspiel_anpassungen": {
-  "modGunFlashlight": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunReflexSight": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunChoke": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunRetractingStock": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunShotgunTubeExtenderMagazine": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunSoundSuppressorSilencer": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunBipod": {
-   "waffe_aendert": {},
-   "hinweis": null
-  }
- },
+ "grundspiel_anpassungen": {},
  "varianten": {},
  "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Steckplaetze und Werte wie Lords Mod (je Platz ein Teil). Grundspiel-Anbauteile sind laut Lords Tags gesperrt (noVanLight, noSilencer, noReflex, noScopes, noVanMuzzleBrake, noVanBarrelExt, noVanMag).",
  "hinweis_marker": "Muendungen aus Lords items.xml/item_modifiers.xml (<Praefix>Muzzle), Lampe aus dem Lampen-Mod. Hand_R, Hand_L, Auswurf, Visier_Kimme, Visier_Korn, Hand_L_Magazin, Abzug aus der Geometrie geschaetzt. Kimme/Korn aus dem Hoehenprofil des Schlittens; fest eingebautes Mini-Reflexvisier auf dem Schlitten (Leuchtpunkt + Glas im Netz Schlitten), Zielpunkt Marker Visierpunkt_Rotpunkt = Mitte des Leuchtpunkts.",

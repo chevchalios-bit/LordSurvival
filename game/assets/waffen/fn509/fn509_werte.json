@@ -18253,40 +18253,11 @@
    "ausloeser": []
   }
  },
- "grundspiel_anpassungen": {
-  "modGunFlashlight": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunReflexSight": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunChoke": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunRetractingStock": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunShotgunTubeExtenderMagazine": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunSoundSuppressorSilencer": {
-   "waffe_aendert": {},
-   "hinweis": null
-  },
-  "modGunBipod": {
-   "waffe_aendert": {},
-   "hinweis": null
-  }
- },
+ "grundspiel_anpassungen": {},
  "varianten": {},
  "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Steckplaetze und Werte wie Lords Mod (je Platz ein Teil). Grundspiel-Anbauteile sind laut Lords Tags gesperrt (noVanLight, noSilencer, noReflex, noScopes, noVanMuzzleBrake, noVanBarrelExt, noVanMag).",
  "hinweis_marker": "Muendungen aus Lords items.xml/item_modifiers.xml (<Praefix>Muzzle), Lampe aus dem Lampen-Mod, Rotpunkt = Mitte des Leuchtpunkt-Netzes. Hand_R, Hand_L, Auswurf, Visier_Kimme, Visier_Korn, Hand_L_Magazin, Abzug aus der Geometrie geschaetzt. Kimme/Korn aus dem Hoehenprofil des Schlittens (Korn hoeher als Kimme, passt zu Lords SightsCameraRotation -3,99 Grad).",
- "fremdmarken": "FN Herstal (Name/Logo am Schlitten moeglich). Vor Weitergabe pruefen.",
+ "fremdmarken": "FN Herstal (Name/Logo am Schlitten moeglich); Schalldaempfer (Osprey) mit weissem Herstellerlogo in der Textur. Vor Weitergabe pruefen.",
  "lizenz": {
   "modell": "Modell 'FN509 pistol' laut Lords items.xml; Urheber und Lizenz nicht in der Mod vermerkt -> vorsorglich ROT bis geklaert",
   "texturen": "aus demselben Modell: vorsorglich ROT",
