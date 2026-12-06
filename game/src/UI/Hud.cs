@@ -23,6 +23,8 @@ public partial class Hud : CanvasLayer
     public OptionButton DensityOpt, QualityOpt;
     public Button BtnNew, BtnContinue, BtnStress, BtnResume, BtnSave, BtnQuit, BtnRespawn, BtnRespawnBed;
     public bool PerfVisible = true;
+    /// <summary>Neue Spielanzeige (UI-Designer, Tafel HUD). Ist sie gesetzt, zeigt die alte Anzeige nichts mehr; Dialoge, Menü und Tod bleiben hier.</summary>
+    public HudView View;
 
     private static readonly Color Ink = new(0.92f, 0.90f, 0.85f);
     private static readonly Color Dim = new(0.70f, 0.68f, 0.63f);
@@ -111,8 +113,8 @@ public partial class Hud : CanvasLayer
         BuildDialog();
     }
 
-    public void SetQuest(string text) { _quest.Text = text ?? ""; _quest.Visible = !string.IsNullOrEmpty(text); }
-    public void SetTreasure(string text) { _treasure.Text = text ?? ""; _treasure.Visible = !string.IsNullOrEmpty(text); }
+    public void SetQuest(string text) { if (View != null) { View.SetQuest(text); return; } _quest.Text = text ?? ""; _quest.Visible = !string.IsNullOrEmpty(text); }
+    public void SetTreasure(string text) { if (View != null) { View.SetTreasure(text); return; } _treasure.Text = text ?? ""; _treasure.Visible = !string.IsNullOrEmpty(text); }
 
     // ------------------------------------------------------------------ Aushang-Dialog
 
@@ -206,10 +208,11 @@ public partial class Hud : CanvasLayer
         v.Text = max < cap - 0.5f ? $"{cur:0}/{max:0}" : $"{cur:0}";
     }
 
-    public void Show(bool on) => _root.Visible = on;
+    public void Show(bool on) { if (View != null) { View.Show(on); _root.Visible = false; return; } _root.Visible = on; }
 
     public void Message(string text, double now, float seconds = 6f)
     {
+        if (View != null) { View.Message(text, now, seconds); return; }
         var l = L(_msgBox, 17, Ink);
         l.Text = text; l.HorizontalAlignment = HorizontalAlignment.Center; l.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         l.CustomMinimumSize = new Vector2(760, 0);
@@ -217,10 +220,11 @@ public partial class Hud : CanvasLayer
         while (_msgs.Count > 4) { _msgs[0].l.QueueFree(); _msgs.RemoveAt(0); }
     }
 
-    public void Hurt(float amount) => _hurt.Color = new Color(0.45f, 0, 0, Math.Clamp(_hurt.Color.A + amount, 0, 0.55f));
+    public void Hurt(float amount) { if (View != null) View.Hurt(amount); else _hurt.Color = new Color(0.45f, 0, 0, Math.Clamp(_hurt.Color.A + amount, 0, 0.55f)); }
 
     public void UpdateHud(double now, float dt, Player p, string clock, string place, string compass, string warn, string prompt, float search)
     {
+        if (View != null) { View.UpdateHud(now, dt, p, clock, place, compass, warn, prompt, search); return; }
         for (int k = _msgs.Count - 1; k >= 0; k--)
             if (_msgs[k].until < now) { _msgs[k].l.QueueFree(); _msgs.RemoveAt(k); }
         _hurt.Color = new Color(0.45f, 0, 0, MathF.Max(0, _hurt.Color.A - dt * 0.6f));
@@ -253,7 +257,7 @@ public partial class Hud : CanvasLayer
                       $"   Holz {inv.Count("holz")} · Schrott {inv.Count("schrott")} · Stoff {inv.Count("stoff")}\nF Lampe · Tab Rucksack / Herstellen · B Bauen · J Tagebuch · E Durchsuchen · C Ducken/Rutschen\nF3 Leistung · F4 Messlauf · Esc Menü";
     }
 
-    public void SetPerf(string text) { _perf.Text = text; _perf.GetParent<Control>().Visible = PerfVisible; }
+    public void SetPerf(string text) { if (View != null) { View.PerfVisible = PerfVisible; View.SetPerf(text); return; } _perf.Text = text; _perf.GetParent<Control>().Visible = PerfVisible; }
 
     // ------------------------------------------------------------------ Menü
 

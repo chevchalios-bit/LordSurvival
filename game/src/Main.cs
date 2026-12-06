@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.36.0-cp";
+    public const string Version = "M2-0.37.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -120,6 +120,7 @@ public partial class Main : Node3D
         _hud = new Hud();
         AddChild(_hud);
         _hud.Show(false);
+        InitUi();
         _hud.BtnNew.Pressed += () => StartWorld(_hud.SeedEdit.Text.Trim(), null, false);
         _hud.BtnStress.Pressed += () => StartWorld(_hud.SeedEdit.Text.Trim(), null, true);
         _hud.BtnContinue.Pressed += ContinueLast;
@@ -129,6 +130,7 @@ public partial class Main : Node3D
         _hud.BtnRespawn.Pressed += () => Respawn(false);
         _hud.BtnRespawnBed.Pressed += () => Respawn(true);
         RefreshMenu();
+        ShowMenu(true);
         GetTree().AutoAcceptQuit = false;
         if (args.Contains("--smoke")) RunSmoke();
         if (args.Contains("--bilder")) RunBilder();
@@ -225,6 +227,35 @@ public partial class Main : Node3D
             var img = GetViewport().GetTexture().GetImage();
             img.SavePng(Path.Combine(dir, name + ".png"));
             GD.Print("BILD: " + name);
+        }
+        // Neue Oberfläche im Spiel (UI-PR #3, Master v18 12a): Spielanzeige, Rucksack, Werkbank, Karte, Pausenmenü
+        if (OS.GetCmdlineUserArgs().Contains("--nur-ui"))
+        {
+            _hud.Visible = true;
+            async Task Cap(string name)
+            {
+                for (int f = 0; f < 30; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                GetViewport().GetTexture().GetImage().SavePng(Path.Combine(dir, name + ".png"));
+                GD.Print("BILD: " + name);
+            }
+            var inv = _player.Inv;
+            foreach (var (id, n) in new (string, int)[] { ("holz", 14), ("stoff", 6), ("schrott", 5), ("naegel", 40), ("konserve", 3), ("wasser", 2), ("verband", 4), ("forschungsakte", 1) }) inv.Add(id, n);
+            inv.Add("axt", 1, 3); inv.Add("keule", 1, 1);
+            _player.Quick[0] = "verband"; _player.Quick[1] = "konserve"; _player.Quick[2] = "wasser";
+            var e0 = _spawn + new Vector2(4, 4);
+            await Shot("ui_hud", e0, 1.66f, e0 + new Vector2(12, -4), -0.04f, hour: 10);
+            _hud.Message("Vorschau der neuen Spielanzeige.", _now, 30);
+            await Cap("ui_hud_meldung");
+            OpenCraftWindow(-1); await Cap("ui_rucksack"); CloseDialog();
+            inv.Add("werkbank", 1); PlaceStation("werkbank");
+            Craft.Enqueue(_stations[^1], Craft.Get("brett"), inv, _known);
+            OpenCraftWindow(_stations.Count - 1); await Cap("ui_werkbank"); CloseDialog();
+            try { _aerialTask?.Wait(120000); } catch (Exception ex) { GD.PushWarning("Luftbild: " + ex.Message); }
+            _waypoints.Add(new UI.Map.MapPoint { Name = "Vorschau-Wegpunkt", Pos = _spawn + new Vector2(300, -200), Own = true });
+            OpenMap(); await Cap("ui_karte"); CloseDialog();
+            SetPaused(true); await Cap("ui_pause"); SetPaused(false);
+            GetTree().Quit(); return;
         }
         // Blockkatalog (Board M2-27, Kapitel 04/04a): alle Formen × Materialien und ein kleines Blockhaus
         if (OS.GetCmdlineUserArgs().Contains("--nur-bloecke"))
@@ -828,7 +859,7 @@ public partial class Main : Node3D
                     int wi = _stations.Count - 1;
                     bool placed = wi >= 0 && _stationIt.ContainsKey(wi) && inv.Count("werkbank") == 0;
                     Interact(_stationIt[wi]);
-                    bool wdlg = _hud.Dialog.Visible;
+                    bool wdlg = _hud.Dialog.Visible || _window is CraftWindow;
                     CloseDialog();
                     inv.Add("holz", 2);
                     string ce = Craft.Enqueue(_stations[wi], Craft.Get("brett"), inv, _known);
@@ -849,6 +880,9 @@ public partial class Main : Node3D
                     OpenCraft(si); bool sdlg = _hud.Dialog.Visible && _hud.Dialog.Visible; CloseDialog();
                     inv.Add("schlafsack", 1); PlaceStation("schlafsack");
                     GD.Print($"RAUCHTEST M4: Schlafplatz {(_bed == _stations.Count - 1 ? "als Wiedereinstieg gesetzt" : "FEHLT")}, Knopf am Todesbild {(_bed >= 0)}");
+                    OpenCraftWindow(-1); bool uiw = _window is CraftWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog();
+                    OpenCraftWindow(si); bool uis = _window is CraftWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog();
+                    GD.Print($"RAUCHTEST UI: Rucksackfenster {uiw}, Stationsfenster {uis}, geschlossen {_window == null && !_dialogOpen}, Kompassmarken {CompassMarks().Count}, Kartenpunkte {MapPoints().Count}");
                     GD.Print($"RAUCHTEST M4: Holzblock an Werkbank {(cb ?? "ok")} → {blk}, Schmiede {_stations[si].Kind} Bestand {dep}, Dialog {sdlg}");
                     GD.Print($"RAUCHTEST M4: Rucksack + Reiter Herstellen {hdlg}, Verband {vb0} → {inv.Count("verband")}, Bausatz {kit}, Werkbank aufgestellt {placed}, Dialog {wdlg}, Bretter {(ce ?? "ok")} Ausgabe {out0}, Gepäck {br0} → {inv.Count("brett")}");
                     _smokeStations = _stations.Count(x => !x.Removed);
@@ -975,6 +1009,7 @@ public partial class Main : Node3D
         Key("bau_reparieren", Godot.Key.G);
         Key("bau_aufwerten", Godot.Key.U);
         Key("tagebuch", Godot.Key.J);
+        Key("karte", Godot.Key.M);
         Key("slot1", Godot.Key.Key1); Key("slot2", Godot.Key.Key2); Key("slot3", Godot.Key.Key3); Key("slot4", Godot.Key.Key4); Key("slot5", Godot.Key.Key5); Key("slot6", Godot.Key.Key6);
         Key("slot7", Godot.Key.Key7); Key("slot8", Godot.Key.Key8); Key("slot9", Godot.Key.Key9); Key("slot10", Godot.Key.Key0);
         Key("menue", Godot.Key.Escape);
@@ -1023,10 +1058,10 @@ public partial class Main : Node3D
             string folder = File.ReadAllText(LastWorldFile).Trim();
             var ss = new SaveSystem(SaveRoot, folder);
             var res = ss.LoadNewest();
-            if (res.Data == null) { _hud.MenuInfo.Text = "Kein gültiger Stand gefunden. " + string.Join("; ", res.Defective); return; }
+            if (res.Data == null) { _hud.MenuInfo.Text = "Kein gültiger Stand gefunden. " + string.Join("; ", res.Defective); ShowMenu(true); SetStatus(_hud.MenuInfo.Text); return; }
             StartWorld(res.Data.Seed, res, false);
         }
-        catch (Exception e) { _hud.MenuInfo.Text = "Laden fehlgeschlagen: " + e.Message; }
+        catch (Exception e) { _hud.MenuInfo.Text = "Laden fehlgeschlagen: " + e.Message; ShowMenu(true); SetStatus(_hud.MenuInfo.Text); }
     }
 
     private async void StartWorld(string seed, SaveSystem.LoadResult load, bool stress)
@@ -1035,6 +1070,7 @@ public partial class Main : Node3D
         _busy = true;
         if (string.IsNullOrEmpty(seed)) seed = "LORD-16";
         _hud.MenuInfo.Text = $"Welt \"{seed}\" wird erzeugt …";
+        ShowMenu(false); SetStatus(_hud.MenuInfo.Text);
         _quality = _hud.QualityOpt.Selected;
         float density = _hud.DensityOpt.Selected switch { 1 => 0.5f, 2 => 0.25f, _ => 1f };
         var cfg = new WorldConfig { Seed = seed, ZombieDensity = density };
@@ -1060,7 +1096,7 @@ public partial class Main : Node3D
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
         _containers.Clear(); _looted.Clear(); _discovered.Clear(); _kills = 0; _bm = new BloodMoonState();
-        _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
+        _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _hand = new StationState { Kind = StationKind.Hand }; _stations = new(); _stationIt.Clear(); _known = new(); _craftedTools = 0; _bed = -1;
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
         _vend = _w.Vending.Select(Vending.NewState).ToList();
@@ -1164,6 +1200,8 @@ public partial class Main : Node3D
         _realPlay = load?.Data?.RealPlaySeconds ?? 0;
         _sinceSave = 0;
         _playing = true; _busy = false;
+        SetStatus(null);
+        PrepareMap();
         _hud.Show(true);
         SetPaused(false);
         _hud.Message($"{farm.Name}. {_clock.Format()}. Seed \"{seed}\".", _now, 8);
@@ -1245,7 +1283,7 @@ public partial class Main : Node3D
         if (_paused) return;
         if (_dialogOpen)
         {
-            if (e.IsActionPressed("interagieren") || e.IsActionPressed("menue") || e.IsActionPressed("rucksack")) { CloseDialog(); GetViewport().SetInputAsHandled(); }
+            if (e.IsActionPressed("interagieren") || e.IsActionPressed("menue") || e.IsActionPressed("rucksack") || (e.IsActionPressed("karte") && _window is UI.Map.MapWindow)) { CloseDialog(); GetViewport().SetInputAsHandled(); }
             return;
         }
         if (e is InputEventMouseButton mb && mb.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Captured;
@@ -1261,7 +1299,8 @@ public partial class Main : Node3D
             if (e.IsActionPressed("bau_reparieren")) { BuildAction(false); return; }
             if (e.IsActionPressed("bau_aufwerten")) { UpgradeBuild(); return; }
         }
-        if (e.IsActionPressed("rucksack") && !_dialogOpen) { OpenInventory(); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed("rucksack") && !_dialogOpen) { OpenCraftWindow(-1); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed("karte") && !_dialogOpen) { OpenMap(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournal(); GetViewport().SetInputAsHandled(); return; }
         for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed("slot" + sl)) _player.Consume(sl);
         if (e.IsActionPressed("leistung")) _hud.PerfVisible = !_hud.PerfVisible;
@@ -1297,7 +1336,7 @@ public partial class Main : Node3D
         _paused = p;
         _clock.Paused = p;
         _player.Frozen = p;
-        _hud.Menu.Visible = p || !_playing;
+        ShowMenu(p || !_playing);
         Input.MouseMode = p ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
         RefreshMenu();
     }
@@ -1460,6 +1499,7 @@ public partial class Main : Node3D
             string compass = $"{Compass.Abbr(yaw)}  {deg:000}°";
             string weather = EnvController.WeatherName(_env.Weather) + (_env.Wetness > 0.3f ? ", nasser Boden" : "");
             string bmTxt = _bm.ActiveDay >= 0 ? $" · BLUTMOND Welle {_bm.Wave}, {_bm.Killed}/{_bm.Budget}" : BloodMoon.Phase(_bm, _clock.GameMinutes) == BloodMoonPhase.Warning ? " · Blutmond heute Nacht" : "";
+            _hud.View?.SetMarkers(CompassMarks());
             _hud.UpdateHud(_now, 0.1f, _player, $"{_clock.Format()} · {weather}{bmTxt}", _place, compass, _env.WarningText, prompt, _searchId >= 0 ? _searchT / SearchTime : 0);
         }
         _tPerf -= dt;
@@ -1585,7 +1625,7 @@ public partial class Main : Node3D
         if (_hud.Death.Visible) return;
         if (_dialogOpen) CloseDialog();
         _hud.Death.Visible = true;
-        _hud.Menu.Visible = false;
+        ShowMenu(false);
         _hud.DeathText.Text = $"Gestorben am {_clock.Format()}.\nDein Rucksack liegt an der Todesstelle.";
         _hud.BtnRespawnBed.Visible = _bed >= 0;
         Input.MouseMode = Input.MouseModeEnum.Visible;
@@ -1732,7 +1772,7 @@ public partial class Main : Node3D
             LootedContainers = _looted.ToList(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
-            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(),
+            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source));
@@ -1803,6 +1843,8 @@ public partial class Main : Node3D
         _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial;
         _challengesDone = new HashSet<string>(d.ChallengesDone ?? new());
         if (d.Discovered != null) foreach (int x in d.Discovered) _discovered.Add(x);
+        _waypoints.Clear();
+        if (d.Waypoints != null) foreach (var wp in d.Waypoints) _waypoints.Add(new UI.Map.MapPoint { Name = wp.Name, Pos = new Vector2(wp.X, wp.Z), Own = true });
         foreach (var mk in _mapMarks.Values) mk.QueueFree();
         _mapMarks.Clear();
         foreach (var m in _maps.Where(m => !m.Found)) AddMapMark(m);
@@ -2243,7 +2285,7 @@ public partial class Main : Node3D
                 OpenBoard(it.Tag);
                 break;
             case IKind.Station:
-                OpenCraft(it.Tag);
+                OpenCraftWindow(it.Tag);
                 break;
             case IKind.Vending:
                 OpenVending(it.Tag);
@@ -3171,6 +3213,7 @@ public partial class Main : Node3D
 
     private void CloseDialog()
     {
+        CloseWindow();
         _hud.HideDialog();
         _dialogOpen = false;
         if (!_paused) { _player.Frozen = false; Input.MouseMode = Input.MouseModeEnum.Captured; }

@@ -13,6 +13,7 @@ public partial class Player : CharacterBody3D
 {
     public const float StandHeight = 1.8f, CrouchHeight = 1.15f, Radius = 0.32f;
     public float MouseSensitivity = 0.0022f;
+    public bool InvertY;
     public bool AutoGrab = true;
 
     public Camera3D Cam;
@@ -95,7 +96,7 @@ public partial class Player : CharacterBody3D
     {
         if (Frozen) return;
         if (e is InputEventMouseMotion mm && Input.MouseMode == Input.MouseModeEnum.Captured)
-            SetLook(Rotation.Y - mm.Relative.X * MouseSensitivity, _pitch - mm.Relative.Y * MouseSensitivity);
+            SetLook(Rotation.Y - mm.Relative.X * MouseSensitivity, _pitch - mm.Relative.Y * MouseSensitivity * (InvertY ? -1f : 1f));
     }
 
     public float NoiseRadius
