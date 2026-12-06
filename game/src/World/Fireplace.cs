@@ -146,6 +146,7 @@ public static class Fireplace
         Restlicht = e;
         if (_soot is StandardMaterial3D a) a.EmissionEnergyMultiplier = e;
         if (_sootTop is StandardMaterial3D b) b.EmissionEnergyMultiplier = e;
+        if (_charred != null) _charred.EmissionEnergyMultiplier = e;
     }
     private static Material _soot, _sootTop, _sootFloor;
 
@@ -167,7 +168,13 @@ public static class Fireplace
         _iron ??= new StandardMaterial3D { AlbedoColor = new Color(0.16f, 0.16f, 0.17f), Metallic = 0.8f, Roughness = 0.6f };
         _ember ??= new StandardMaterial3D { AlbedoColor = new Color(0.32f, 0.3f, 0.28f), AlbedoTexture = Art.Noise(0.04f, 4, false, 31), Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(2, 2, 2) };   // graue Asche
         // angekohlte Scheite: Rinde mit Längsrissen, schwarzbraun (Rauschtextur, längs gestreckt)
-        _charred ??= new StandardMaterial3D { AlbedoColor = new Color(0.13f, 0.12f, 0.11f), AlbedoTexture = Art.Noise(0.03f, 5, false, 33), NormalEnabled = true, NormalTexture = Art.Noise(0.03f, 4, true, 34), Roughness = 0.95f, Uv1Triplanar = true, Uv1Scale = new Vector3(3, 3, 3) };
+        // Holzkohle grauschwarz mit Rissen; dasselbe Restlicht wie der Feuerraum, sonst sind die Scheite kalt in der Nische reines Schwarz
+        if (_charred == null)
+        {
+            var cc = Charcoal();
+            _charred = new StandardMaterial3D { AlbedoTexture = cc, Roughness = 0.95f,
+                EmissionEnabled = true, EmissionTexture = cc, Emission = new Color(0.9f, 0.9f, 0.9f), EmissionEnergyMultiplier = Restlicht };
+        }
         // Glutrisse und glühende Kohle: nur bei Feuer sichtbar (Kinder von GlutLicht)
         if (_glow == null)
         {
@@ -200,7 +207,7 @@ public static class Fireplace
             pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = _soot }, Position = new Vector3(-0.315f, 0.32f, 0.02f) });
             pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = _soot }, Position = new Vector3(0.315f, 0.32f, 0.02f) });
             pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.63f, 0.01f, 0.25f), Material = _sootTop }, Position = new Vector3(0, 0.64f, 0.29f) });
-            SootFade(pv, -0.369f, 0.309f, 0.41f, 0.22f, 0.635f);
+            SootFade(pv, -0.369f, 0.309f, 0.41f, 0.12f, 0.635f);
             pv.AddChild(SootPlume(new Vector3(0, 0.775f, 0.422f), new Vector2(0.64f, 0.25f)));
         }
         else
@@ -210,7 +217,7 @@ public static class Fireplace
             it = iw.Create(root, IKind.Station, pos, st.Yaw, Vector3.Zero, new Vector3(0.1f, 0.1f, 0.1f), brick, "Kamin");
             foreach (var c in it.Body.GetChildren()) { it.Body.RemoveChild(c); c.QueueFree(); }
             var p = it.Pivot;
-            var oak = Art.Wood;   // Eiche dunkel (Gebäudeholz), nicht das gestrichene Bretter-Blockmaterial
+            var oak = Oak();   // Eichenbalken mit durchlaufender Maserung (Gebäudeholz zeigte Kachelfugen)
             foreach (var part in PrefabParts)
             {
                 var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => _soot, _ => _sootFloor };
@@ -220,7 +227,7 @@ public static class Fireplace
             AddGrate(p, 0.11f);
             it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = GrateSize }, Position = GrateCenter + new Vector3(0, 0.11f, 0) });
             // oberes Drittel innen dichter verrußt, Rußfahne außen am Sturz
-            SootFade(p, -0.243f, 0.443f, 0.28f, 0.4f, 0.843f);
+            SootFade(p, -0.243f, 0.443f, 0.28f, 0.25f, 0.843f);
             p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.86f, 0.012f, 0.64f), Material = _sootTop }, Position = new Vector3(0, 0.847f, -0.05f) });
             p.AddChild(SootPlume(new Vector3(0, 0.95f, 0.302f), new Vector2(0.86f, 0.2f)));
         }
@@ -275,12 +282,78 @@ public static class Fireplace
         return _firebrick = ImageTexture.CreateFromImage(img);
     }
 
+    /// <summary>Eichenholz für den Sims: Maserung längs (x), Jahresringe mit weichem Schwung, Poren; Kachel 1 m × 0,25 m, triplanar.</summary>
+    private static StandardMaterial3D Oak()
+    {
+        if (_oak != null) return _oak;
+        const int W = 512, Hh = 128;
+        var img = Image.CreateEmpty(W, Hh, false, Image.Format.Rgb8);
+        static float Hs(int a, int b) { uint h = (uint)(a * 374761393 + b * 668265263); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffff) / 65535f; }
+        static float Vn(float x, float y, int per)   // kachelbares Wertrauschen
+        {
+            int x0 = (int)MathF.Floor(x), y0 = (int)MathF.Floor(y);
+            float fx = x - x0, fy = y - y0; fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+            int X(int v) => ((v % per) + per) % per;
+            float a = Hs(X(x0), y0), b = Hs(X(x0 + 1), y0), c = Hs(X(x0), y0 + 1), d = Hs(X(x0 + 1), y0 + 1);
+            return Mathf.Lerp(Mathf.Lerp(a, b, fx), Mathf.Lerp(c, d, fx), fy);
+        }
+        for (int y = 0; y < Hh; y++)
+            for (int x = 0; x < W; x++)
+            {
+                float warp = Vn(x / 64f, y / 16f, W / 64) * 1.6f + Vn(x / 16f, y / 8f, W / 16) * 0.3f;
+                float ring = MathF.Sin((y / (float)Hh * 7f + warp) * MathF.Tau);
+                float pore = Hs(x / 2, y) < 0.06f ? -0.05f : 0f;
+                float v = 0.9f + 0.12f * ring + (Vn(x / 4f, y, W / 4) - 0.5f) * 0.12f + pore;
+                img.SetPixel(x, y, new Color(0.36f * v, 0.245f * v, 0.15f * v));
+            }
+        img.GenerateMipmaps();
+        return _oak = new StandardMaterial3D { AlbedoTexture = ImageTexture.CreateFromImage(img), Roughness = 0.75f, Uv1Triplanar = true, Uv1Scale = new Vector3(1, 4, 4) };
+    }
+    private static StandardMaterial3D _oak;
+
+    /// <summary>
+    /// Holzkohle-Rinde für die Scheite (Zylinder-UV: u rundum, v längs): Schollen im Krokodilmuster (Voronoi), dazwischen tiefe schwarze Risse,
+    /// Schollen grauschwarz mit hellerem Aschesaum an den Kanten.
+    /// </summary>
+    private static ImageTexture Charcoal()
+    {
+        const int N = 256, CU = 8, CV = 10;
+        var img = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
+        static float Hs(int a, int b, int c) { uint h = (uint)(a * 374761393 + b * 668265263 + c * 1440662683); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffff) / 65535f; }
+        for (int y = 0; y < N; y++)
+            for (int x = 0; x < N; x++)
+            {
+                float u = x / (float)N * CU, v = y / (float)N * CV;
+                int iu = (int)u, iv = (int)v;
+                float f1 = 9, f2 = 9; int best = 0;
+                for (int dv = -1; dv <= 1; dv++)
+                    for (int du = -1; du <= 1; du++)
+                    {
+                        int cu = ((iu + du) % CU + CU) % CU, cv = iv + dv;   // rundum kachelbar
+                        float px = iu + du + 0.15f + 0.7f * Hs(cu, cv, 1), py = cv + 0.15f + 0.7f * Hs(cu, cv, 2);
+                        float d = MathF.Sqrt((u - px) * (u - px) + (v - py) * (v - py));
+                        if (d < f1) { f2 = f1; f1 = d; best = cu * 131 + cv; } else if (d < f2) f2 = d;
+                    }
+                float edge = f2 - f1;   // 0 am Riss
+                float g;
+                if (edge < 0.1f) g = 0.015f;   // Riss
+                else
+                {
+                    g = 0.1f + Hs(best, 0, 3) * 0.08f + (Hs(x, y, 4) - 0.5f) * 0.05f;
+                    if (edge < 0.2f) g += 0.12f;   // Aschesaum
+                }
+                img.SetPixel(x, y, new Color(g * 1.05f, g, g * 0.95f));
+            }
+        img.GenerateMipmaps();
+        return ImageTexture.CreateFromImage(img);
+    }
+
     /// <summary>Rußverlauf an Rückwand und Wangen: Flächen knapp vor der Wand, unten durchsichtig, nach oben fast schwarz.</summary>
     private static void SootFade(Node3D p, float backZ, float sideX, float frontZ, float y0, float y1)
     {
         _fade ??= new StandardMaterial3D
         {
-            AlbedoTexture = new GradientTexture2D { Gradient = new Gradient { Offsets = new[] { 0f, 1f }, Colors = new[] { new Color(0.02f, 0.019f, 0.018f, 0.78f), new Color(0.02f, 0.019f, 0.018f, 0f) } }, FillFrom = new Vector2(0.5f, 0f), FillTo = new Vector2(0.5f, 1f), Width = 8, Height = 64 },
+            AlbedoTexture = new GradientTexture2D { Gradient = new Gradient { Offsets = new[] { 0f, 1f }, Colors = new[] { new Color(0.02f, 0.019f, 0.018f, 0.9f), new Color(0.02f, 0.019f, 0.018f, 0f) } }, FillFrom = new Vector2(0.5f, 0f), FillTo = new Vector2(0.5f, 1f), Width = 8, Height = 64 },
             Transparency = BaseMaterial3D.TransparencyEnum.Alpha, Roughness = 1f,
         };
         float h = y1 - y0, cy = (y0 + y1) / 2, d = frontZ - backZ;

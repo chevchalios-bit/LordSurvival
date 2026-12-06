@@ -1,3 +1,21 @@
+# QS_CHECK – M2-29 Kamine · Runde 5 (Bild-QS-Befunde Runde 4)
+
+PR #12. Runde 4 liegt unter alt_runde4/. Die Feuerraum-Punkte aus Runde 4 hat die Bild-QS als erledigt bestätigt.
+
+| Befund | Änderung | Messung / Bild |
+|---|---|---|
+| P1 Scheite kalt reines Schwarz (0/0/2) | Eigene Holzkohle-Textur: Schollen im Krokodilmuster mit tiefen Rissen und hellerem Aschesaum. Bekommt dasselbe Restlicht wie der Feuerraum, folgt dem Umgebungslicht und ist nachts aus | kalt 34/34/36 (Ziel 20–40), kamin_fertig_tag_kalt_feuerraum / _rost_boden |
+| P2 Ruß im Feuerschein kaum sichtbar | Rußverlauf dichter (bis 90 %) und tiefer angesetzt (ab 25 cm über dem Herd statt 40 cm) | brennt: Rückwand oben 69/37/23 (vorher 83/48/32), unten 106/66/48 (vorher 115/74/55) |
+| P2 Sims ohne Maserung | Eigenes Eichenmaterial: Maserung längs, Jahresringe mit Schwung, Poren, keine Kachelfugen | kamin_fertig_tag_*_nah, _feuerraum |
+
+Unverändert:
+- Kalt, Tag: Rückwand unten 30, Wange 37 (Streuung 20).
+- Nachts außen 0, die Rückwand leuchtet nur bei Feuer.
+- Bau-QS-Freigabe gilt weiter; die Geometrie ist unverändert.
+- SeatingTest und FireplaceTest grün. Kein PC-Lauf.
+
+---
+
 # QS_CHECK – M2-28 Sitzmöbel, M2-29 Kamine · Runde 4 (Bild-QS-Befunde Runde 3)
 
 PR #12. Bilder aus der Spiel-Vorschau-Szene des TA (spiel_vorschau.tscn b681043, Vulkan/lavapipe). Runde 3 liegt unter alt_runde3/. Bau-QS hat den Bau-Teil in Runde 3 freigegeben.
