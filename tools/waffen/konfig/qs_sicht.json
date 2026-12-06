@@ -220,5 +220,131 @@
    true,
    "Ruhelage: Schlitten vorn, Magazin eingesetzt. ich_anschlag: Korn mittig in der Kimme bzw. Leuchtpunkt mittig im Reflexfenster (Bildmitte geprüft). Zeigefinger am Abzug entfällt: Arme/Hände kommen erst mit der neuen Spielfigur, das Bild zeigt nur die Waffe."
   ]
+ },
+ "m249": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahlregel TA 6.12. (Rauheit ≥0,55, Albedo neutral sRGB ≈90). Gemessen: Seite Stahl 41/42/45, B/G 1,06; Anschlag 44/46/49, B/G 1,07. Kein Chrom; Schaft und Griff Kunststoff, Gurtkasten Stoff, nichtmetallisch."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "19 Anbauteile einzeln montiert (Gurtkasten, STANAG, 4 Visiere auf dem Deckel, Mündungsbremse, 3 Schalldämpfer, 5 Schäfte, Zweibein, Lampe, Laser, Kombi)."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Kimme (Lochkimme) und Korn auf einer Linie, Korn mittig im Loch."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
+ },
+ "rs2m60": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahlregel TA 6.12. Gemessen: Seite 57/59/63 B/G 1,06; Anschlag 55/58/63 B/G 1,10. Kein Chrom, Munitionskasten Stoff/Holz nichtmetallisch."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Anbauteile einzeln montiert (Zweibein, Laser/Lampe als Grundspielteile); Schalldämpfer QS-gesperrt wie MG42, nicht gezeigt."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Visierblatt hochgeklappt; das Korn sitzt mittig in der Kerbe am Fuß des Blatts (Gefechtsvisier), beide auf der Laufachse."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
+ },
+ "scar": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahlregel TA 6.12.; Seite B/G ≈1,05. Kein Chrom; Griff Kunststoff. Weißes Klebeband am Schaft und türkise „12“ sind Waffennummern aus Lords Textur, sie leuchten nicht."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Anbauteile einzeln montiert (Klappvisier, EOTech, Vordergriff, langes Magazin, Kompensator, Mündungsbremse, Schalldämpfer)."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Nachgemessen: Kimme = Mitte Diopterloch (0,1278), Korn = Spitze des Kornstifts im Ringschutz (0,127; vorher die Ringoberkante). Im Anschlag sitzt die Kornspitze mittig im Loch."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
  }
 }

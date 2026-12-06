@@ -86,9 +86,19 @@ if 'hand' in nur:
     # SpielVorschau legt sie selbst an (ohne --nur-eigene), nah/mittel/fern dieses Laufs werden nicht abgelegt.
     # Bild-QS 19:10: bildfuellend -> Abstand aus der Waffenlaenge vorgeben (die Szenen-Huelle zaehlt verborgene Anbauteile mit)
     # Massstabsbild (Pruefliste M): gleiche Kamera wie „seite“, dazu Stab 1 m/20 cm (Kurzwaffe 20 cm/2 cm); vor dem Pflichtlauf, sonst ueberschreibt er seite.png
-    if lauf('massstab', ['--lage', 'hand', '--massstab', '--nah', f'{max(L * 0.42, 0.15):.3f}'], [('seite', None, None)], eigene=False):
+    # Ober-QS 21:11: Stab genau in der Waffenebene -> reine Seitenansicht (Kamera senkrecht zur Laufachse, von +x), Stab und Waffe gleich weit weg
+    _ab = max(L * 0.5, 0.15); _m = mitte_h + H + np.array([0, -0.06 * L, 0])
+    if lauf('massstab', ['--lage', 'hand', '--massstab'], [('seite', _m + np.array([_ab, 0, 0]), _m)]):
         os.replace(ABLAGE + 'seite.png', ABLAGE + 'seite_massstab.png')
-    lauf('pflicht', ['--lage', 'hand', '--nah', f'{max(L * 0.42, 0.15):.3f}'], [('gegenlicht', None, None), ('seite', None, None)], eigene=False)
+    lauf('pflicht', ['--lage', 'hand', '--nah', f'{max(L * 0.42, 0.26):.3f}'], [('gegenlicht', None, None), ('seite', None, None)], eigene=False)
+
+if nur == ['massstab']:   # nur das Massstabsbild neu (Aufruf: godot_vorschau.py <key> --nur massstab)
+    mitte_h = (lo + hi) / 2; _ab = max(L * 0.5, 0.15); _m = mitte_h + H + np.array([0, -0.06 * L, 0])
+    _alt = os.path.exists(ABLAGE + 'seite.png')
+    if _alt: shutil.copy(ABLAGE + 'seite.png', '/tmp/_seite_sicher.png')   # lauf() legt das Bild als seite.png ab
+    if lauf('massstab', ['--lage', 'hand', '--massstab'], [('seite', _m + np.array([_ab, 0, 0]), _m)]):
+        os.replace(ABLAGE + 'seite.png', ABLAGE + 'seite_massstab.png')
+    if _alt: shutil.move('/tmp/_seite_sicher.png', ABLAGE + 'seite.png')
 
 oben = np.array([0.22, 1.0, 0.18]); oben /= np.linalg.norm(oben)
 seite = np.array([1.0, 0.0, 0.35]); seite /= np.linalg.norm(seite)
