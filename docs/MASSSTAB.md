@@ -48,7 +48,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Spieler Kapsel stehend | 1,80 m, Radius 0,32 | 1,80 / 0,32 (Player.cs:14) | ok |
 | Augenhöhe stehend | 1,62 bis 1,68 m | 1,66 (Player.cs:62) | ok |
 | Spieler geduckt | **≤ 0,95 m**, passt durch 1-Block-Spalt | 1,15 m (Player.cs:14) | **P1 M-01** |
-| Spielermodell | 1,75 bis 1,82 m | 1,77 (assets/spieler/spieler.glb) | ok |
+| Spielermodell | **1,80 m ±1 cm** (Master 04f, Entscheidung Ober-QS 6.12.) | 1,765 (assets/spieler/spieler.glb) | **P1 M-14**, Umbau auf 1,80 bei Animations-Regie |
 | Händler | 1,65 bis 1,85 m | 1,72 bis 1,73 | ok |
 | Zombie aufrecht | 0,90 bis 1,20 × Spieler = **1,62 bis 2,16 m**, Standard 1,70 bis 1,90 | Männer 1,69 bis 1,82, Frauen **1,45 bis 1,59** (assets/zombies) | **P2 M-02** Frauen zu klein |
 | Zombie gebeugte Ruhehaltung | ≥ 0,80 × aufrecht | 1,38 bis 1,67, Mindestwert 1,40 (ZombieVat.cs:21) | ok |
@@ -84,7 +84,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Tisch | 0,72 bis 0,78 m hoch | 0,75 | ok |
 | Sitzhöhe Stuhl, Bank | 0,42 bis 0,48 m | Stuhl 0,46, Bank 0,45 (Seating.cs) | ok |
 | Sitzhöhe Sessel, Sofa | 0,38 bis 0,45 m | 0,42 | ok |
-| Sitztiefe | Stuhl ≥ 0,38, Bank ≥ 0,35, **Sofa 0,80 bis 1,00 m Gesamttiefe** | Fab sofa_holz **0,55** tief, bank_holz **0,29** tief | **P2 M-08** |
+| Sitztiefe | Stuhl ≥ 0,38, Bank mit Lehne ≥ 0,35, Bank ohne Lehne 0,25 bis 0,35, **Sofa 0,80 bis 1,00 m Gesamttiefe** | Fab sofa_holz **0,55** tief, bank_holz **0,29** tief | **P2 M-08** |
 | Augenhöhe sitzend | 1,15 bis 1,25 m | Sitz + 0,74 = 1,16 bis 1,20 | ok |
 | Sofa Breite | 2 bis 3 Felder | 2,0 (Generator), Fab 1,78 | ok |
 | Bett | 2,0 × 0,9 bis 2,0 × 1,8, Liegefläche 0,45 bis 0,60 hoch | 2,0 × 1,4 × 0,55 | ok |
@@ -113,9 +113,9 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 |---|---|---|---|
 | Waffen-Grundmodell | 1 : 1 zur echten Waffe, ±5 % | 30 Waffen gemessen (Branch 9bleiu, ohne Anbauteile): Glock 21 0,21, Glock 17 0,20, M1911 0,22, MP9 0,40, MP5 0,62, P90 0,50, MG42 1,22, SVD 1,23, Kar98k 1,11, Mosin 1,31 m | ok |
 | Anbauteile | 1 : 1, sitzen am Waffenpunkt | nur einzeln prüfbar | Bild je Teil (Bild-QS) |
-| Ego-Arme | gleiche Länge wie Spielermodell (Schulter–Handgelenk 0,55 bis 0,62 m, Hand 0,18 bis 0,20 m) | – | bei Abgabe messen |
+| Arme Spielerfigur (Ich- und Außenansicht gleich) | Gelenkmitte Schulter–Handgelenk 0,54 bis 0,60 m (Oberarm 0,29 bis 0,33, Unterarm 0,24 bis 0,27), Hand 0,18 bis 0,20 m; Ego-Arme nie allein strecken | Oberarm **0,252**, Unterarm 0,262, gesamt 0,514 (spieler.glb, Knochen upperarm–lowerarm–hand) | **P1 M-13** |
 | Abstand Auge–Griff | Pistole 0,40 bis 0,55 m, Gewehr im Anschlag 0,25 bis 0,35 m bis Wange | – | bei Abgabe messen |
-| Sichtfeld | 80° Standard (70 bis 100° wählbar); Waffen-Sichtfeld darf getrennt sein, Waffe darf nicht verkleinert werden | 80° (Player.cs:62) | ok |
+| Sichtfeld | 80° Standard (70 bis 100° wählbar); ein einziges Viewmodel-Sichtfeld für alle Ego-Waffen (Wert folgt), Waffe darf nicht verkleinert werden | 80° (Player.cs:62) | ok |
 
 ## 4. Prüfablauf
 
@@ -140,6 +140,8 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-10 | P1 | Fab-Schwerlaster 3,64 m breit, Lkw höchstens 2,55 m plus Spiegel. | Asset-Verteiler |
 | M-11 | P2 | Fab-Bushaltestelle 5 mit 6,67 × 4,33 × 4,62 m prüfen. | Asset-Verteiler, Welt |
 | M-12 | P2 | Zombies TF7, TF8, TF10: Hüllquader im GLB nicht messbar (Skin). Größe im Spiel nachweisen. | Asset-Verteiler |
+| M-13 | P1 | Spielerfigur: Oberarm 0,252 m statt 0,29 bis 0,33 (Gelenkmitten), Arm gesamt 0,514 statt ≥ 0,54. Korrektur am Skelett der Spielerfigur für Ich- und Außenansicht gleich (Entscheidung Ober-QS 6.12.), nicht nur Ego-Arme strecken. | Animations-Regie, Asset |
+| M-14 | P1 | Spielerfigur 1,765 m statt 1,80 ±0,01 (Master 04f). | Animations-Regie |
 
 ## 6. Werkzeug
 
