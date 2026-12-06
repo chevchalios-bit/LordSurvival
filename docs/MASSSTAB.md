@@ -144,7 +144,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-13 | P1 | Spielerfigur: Oberarm 0,252 m statt 0,29 bis 0,33 (Gelenkmitten), Arm gesamt 0,514 statt ≥ 0,54. Korrektur am Skelett der Spielerfigur für Ich- und Außenansicht gleich (Entscheidung Ober-QS 6.12.), nicht nur Ego-Arme strecken. | Animations-Regie, Asset |
 | M-14 | P1 | Spielerfigur 1,765 m statt 1,80 ±0,01 (Master 04f). | Animations-Regie |
 | M-15 | P2 | Händler v3: Oberarm 0,272 m, Soll bei 1,76 m etwa 0,28 bis 0,32. | Animations-Regie, Asset |
-| M-16 | erledigt / P2 | Fab-Kiste jetzt 1,00 × 0,66 × 0,67 (1 Feld). P2: Maßstabsbilder fehlen in assets/fab_kisten. | Kisten-Thread |
+| M-16 | erledigt | Fab-Kiste jetzt 1,00 × 0,66 × 0,67 (1 Feld), Maßstabsbilder nachgeliefert. | Kisten-Thread |
 | M-17 | erledigt / P2 | SCAR-H (7,62, 20er-Magazin): Lauf 0,41 bei Faktor 1,0 (Soll 0,406), Gehäuse+Lauf frei. Gesamt 0,822 nur durch Schaft → Teil „kurzer Schaft (Mod)“. P2 offen: Standardschaft in Echtlänge (eingeschoben ≈0,89 gesamt) nachliefern. Entscheidung Ober-QS 6.12. 22:56 | Waffen-Umwandlung |
 | M-18 | P1 | Händler v3: yMin −0,03, Füße 3 cm im Boden → Fußsohle auf 0 (Liste D). | Asset |
 | M-19 | P2 | AR181 frei bei Faktor 1,0 (Lauf ≈0,25 vs AR-18S 0,26; gesamt 0,67, Höhe mit Magazin 0,295): Drei-Maß-Tabelle je Baugruppe im QS_CHECK fehlt; fester Schaft als „Designschaft (Mod)“ führen. | Waffen-Umwandlung |
