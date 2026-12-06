@@ -39,13 +39,14 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 **Gemeinsame Maßstäbe (verbindlich für alle QS)**
 - Schattenseite ≥ 35 % der Lichtseite, gemessen als Mittel-RGB im Ausschnitt. Seit TA-Licht v2 (6479f17, 19:51) gilt das wieder ohne Ausnahme. Wer 6479f17 nicht hat, rendert neu.
 - Neutralgrau ±8 % (R/G, B/G). Farben nach docs/OPTIK_BUDGET.md.
+  - Ober-QS-Regel 21:36: Metallflächen, die zum Himmel zeigen, dürfen bis B/G 1,20 haben, weil sie den Himmel spiegeln. Seiten, Unterseiten und alle Nichtmetalle bleiben bei ±8 %.
 - Ego-Waffe ≤ 100k Dreiecke (montierte Teile). Weltwaffe LOD1 50 %, LOD2 15 %. Reduzieren nur als letztes Mittel.
 - Platzhalter dürfen rein, wenn sie im Board und im Katalog „Platzhalter“ heißen. Ihr Material darf trotzdem nicht wie Plastik oder ohne Struktur aussehen.
 - Rote Lizenzteile nur privat und in LIZENZ_ROT.txt. Fehlt Herkunft, ist die Abgabe gesperrt.
 
 ## A. Jede Vorschau (Lord 17:57)
 
-- [ ] **DURCHSICHT/LÖCHER (Lord 6.12. 19:33, Pflicht bei JEDEM Modell und Bild):** Bild gezielt absuchen, ob dort Himmel, Boden oder Hintergrund durchscheint, wo Körper, Kleidung, Wand oder Teil sein müsste. Besonders prüfen: Ärmel- und Hosenöffnungen, Stümpfe, Schnittkanten, Kragen, Fugen, Blockränder, Fenster und Türen. Pflichtbilder: Gegenlicht, Rückseite und schräg von unten in die Öffnungen. Die TA-Vorschau-Szene (6479f17, docs/VORSCHAU.md) rendert dafür „gegenlicht“ und „seite“ automatisch. Fehlen diese Bilder, ist das P1, jede Durchsicht ebenfalls P1.
+- [ ] **DURCHSICHT/LÖCHER (Lord 6.12. 19:33, Pflicht bei JEDEM Modell und Bild):** Bild gezielt absuchen, ob dort Himmel, Boden oder Hintergrund durchscheint, wo Körper, Kleidung, Wand oder Teil sein müsste. Besonders prüfen: Ärmel- und Hosenöffnungen, Stümpfe, Schnittkanten, Kragen, Fugen, Blockränder, Fenster und Türen. Pflichtbilder: Gegenlicht, Rückseite und schräg von unten in die Öffnungen. Die TA-Vorschau-Szene (6479f17, docs/VORSCHAU.md) rendert dafür „gegenlicht“ und „seite“ automatisch. Fehlen diese Bilder, ist das P1, jede Durchsicht ebenfalls P1. **Ausnahme (Ober-QS 21:36):** Gewollte Öffnungen, die das echte Vorbild genauso hat (Kühllöcher, Gitter, Lochbleche, Fenster), sind keine Durchsicht. Dafür müssen die Ränder sichtbare Wandstärke haben und von beiden Seiten geschlossen sein, dahinterliegende Teile müssen vorhanden sein, und ein Foto des Vorbilds muss beiliegen.
 - [ ] **Kein Bild an Lord vor der Endfreigabe der Ober-QS.** Auch keine „Zwischenstände“ und keine „zur Info“-Bilder. Lord bekommt Bilder nur über die Ober-QS.
 - [ ] Entstanden im **Spiel** (Godot) mit Spiel-Shadern, Spiel-Licht und Spielkamera bzw. der Vorschau-Szene des TA. Kein Blender-, Studio- oder Fremd-Render, keine reine Farbtextur.
 - [ ] 1600×900 oder größer.

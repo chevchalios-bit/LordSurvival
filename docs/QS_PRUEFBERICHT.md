@@ -483,3 +483,8 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - Horror-Atmo v2 Lizenz: Fab „Horror Ambient Sound Effects Pack_01“, danes_dysfunction, Fab Standard → FREI (P2 Bestätigung in Lords Bibliothek). Technik frei → Einbau mit LIZENZEN-Zeile erlaubt.
 - PR #16 334f9df (AudioHub.Strike) neu → Code-QS; Endfreigabe galt d00431a.
 - PR #15 be86d27: Bau/Welt korrigiert Ziegel-OK → P1 (strengere Sicht).
+
+### 21:36 Ober-QS
+- Regeln: B/G ≤1,20 für himmelwärts zeigende Metallflächen; gewollte Öffnungen wie beim Vorbild (Kühllöcher) keine Durchsicht, wenn Wandstärke, beidseitig geschlossen, Foto.
+- MG42 9f412eb/1829ec2 → Bild-QS (Stahl, Öffnungen) + Maßstab (1,220×0,228×0,243).
+- Kamin R6 0654b64: Bild-QS GESPERRT (Holzkohle-Kachelmuster, Glut Tigerstreifen, Stirnseiten rot), Maßstab FREI.
