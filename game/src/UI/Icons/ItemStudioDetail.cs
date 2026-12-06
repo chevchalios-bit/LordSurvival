@@ -122,12 +122,12 @@ public partial class ItemStudio
     private Material EndGrain => Img("hirnholz", "hirnholz_n", 0.8f);
     private Material Cloth(string hex) => Img("gewebe", "gewebe_n", 0.95f, 0f, new Color(hex), 1.2f);
     private Material BrushedSteel => Scan("metall_metal_sheet_tlbmdexn", 3f, new Color(2.6f, 2.65f, 2.75f), 1f, 0.28f, false);
-    private Material Blade => Scan("metall_forged_metal_tgtldcqaw", 7f, new Color(1.25f, 1.27f, 1.3f), 0.95f, 0.38f, false);
+    private Material Blade => Scan("beton_smooth_concrete_pjtbc0", 6f, new Color(0.62f, 0.72f, 0.88f), 0.85f, 0.4f, false);   // geschmiedeter Stahl, glatt (QS 6.12.: kein Riffelblech/Folie)
 
     /// <summary>Holzstiel mit Längsmaserung, leicht konisch, mit abgerundetem Ende.</summary>
     private void Handle(float r, float len, Vector3 pos, Node3D g, float rTop = -1, Material m = null)
     {
-        Tube(r, len, m ?? Grip, pos, default, 24, 1, 2, true, rTop < 0 ? r * 0.92f : rTop, g);
+        Tube(r, len, m ?? Grip, pos, default, 24, 1, m == null ? 1 : 2, m != null, rTop < 0 ? r * 0.92f : rTop, g);   // Fasern längs: Bild-x rundum, Bild-y längs (QS 6.12.: nicht quer)
         Ball(r, m ?? Grip, pos - new Vector3(0, len / 2, 0), Vector3.One, g);
     }
 
@@ -240,9 +240,13 @@ public partial class ItemStudio
         {
             var g = s.Tool();
             s.Handle(0.017f, 0.62f, new Vector3(0, -0.03f, 0), g, 0.02f);
-            s.Extrude(P(-0.035f, -0.035f, 0.045f, -0.035f, 0.07f, -0.065f, 0.15f, -0.095f, 0.162f, 0.07f, 0.075f, 0.05f, 0.045f, 0.035f, -0.035f, 0.035f, -0.05f, 0.02f, -0.05f, -0.02f), 0.032f, s.Blade, new Vector3(0, 0.25f, 0), default, 1, g);
-            s.Extrude(P(0.14f, -0.093f, 0.162f, -0.096f, 0.174f, 0.072f, 0.152f, 0.068f), 0.012f, Paint("dfe3e7", 0.18f, 1f), new Vector3(0, 0.25f, 0), default, 1, g);
-            s.Box(new Vector3(0.022f, 0.012f, 0.034f), Paint("333333", 0.6f, 0.9f), new Vector3(0, 0.29f, 0), default, g);
+            // massiver Keil: Öhr 36 mm dick, verjüngt zur Schneide; vorne geschliffene, helle Fase (QS 6.12.)
+            var kopf = s.Blade;
+            var body = P(-0.038f, -0.032f, 0.04f, -0.03f, 0.09f, -0.048f, 0.122f, -0.062f, 0.122f, 0.052f, 0.09f, 0.04f, 0.04f, 0.03f, -0.038f, 0.032f, -0.05f, 0.016f, -0.05f, -0.016f);
+            s.Wedge(body, 0.036f, 0.008f, 0.03f, 0.122f, kopf, new Vector3(0, 0.25f, 0), g);
+            var fase = P(0.121f, -0.062f, 0.132f, -0.066f, 0.142f, -0.05f, 0.147f, -0.005f, 0.142f, 0.04f, 0.132f, 0.056f, 0.121f, 0.052f);
+            s.Wedge(fase, 0.0082f, 0.0012f, 0.121f, 0.147f, Paint("d8dde2", 0.16f, 1f), new Vector3(0, 0.25f, 0), g);
+            s.Box(new Vector3(0.03f, 0.01f, 0.03f), Paint("3a2a1c", 0.7f), new Vector3(0, 0.285f, 0), default, g);
         },
         ["spitzhacke"] = s =>
         {
@@ -255,7 +259,7 @@ public partial class ItemStudio
         {
             var g = s.Tool();
             s.Handle(0.017f, 0.66f, new Vector3(0, 0.12f, 0), g);
-            s.Tube(0.012f, 0.12f, s.Grip, new Vector3(0, 0.49f, 0), new Vector3(0, 0, 90), 16, 1, 1, true, -1, g);
+            s.Tube(0.012f, 0.12f, s.Grip, new Vector3(0, 0.49f, 0), new Vector3(0, 0, 90), 16, 1, 1, false, -1, g);
             foreach (var x in new[] { -0.055f, 0.055f }) s.Box(new Vector3(0.012f, 0.06f, 0.012f), s.Grip, new Vector3(x * 0.8f, 0.46f, 0), new Vector3(0, 0, x > 0 ? -25 : 25), g);
             var blade = s.Scan("metall_rusty_painted_metal_sheet_tj2xahsbw", 6f, new Color(1.1f, 1.1f, 1.1f), 0.5f);
             s.Extrude(P(-0.115f, 0f, 0.115f, 0f, 0.11f, -0.2f, 0.06f, -0.27f, 0f, -0.3f, -0.06f, -0.27f, -0.11f, -0.2f), 0.01f, blade, new Vector3(0, -0.24f, 0), new Vector3(-14, 0, 0), 1, g);
@@ -439,7 +443,7 @@ public partial class ItemStudio
         },
         ["schmiede"] = s =>
         {
-            s.Tube(0.22f, 0.5f, s.Bark, new Vector3(0, -0.25f, 0), default, 24, 2, 2);
+            s.Tube(0.22f, 0.5f, s.Bark, new Vector3(0, -0.25f, 0), default, 32, 5, 1f);
             s.Disc(0.21f, s.EndGrain, new Vector3(0, 0.0f, 0), default, 24);
             var m = s.Blade;
             s.Box(new Vector3(0.2f, 0.06f, 0.18f), m, new Vector3(0, 0.03f, 0));
@@ -647,6 +651,34 @@ public partial class ItemStudio
         st.GenerateNormals();
         st.GenerateTangents();
         return Add(st.Commit(), m, pos, rot);
+    }
+
+
+    /// <summary>Keil aus einem Umriss (Axtkopf): Dicke in z verjüngt sich linear von d0 (bei x0) auf d1 (bei x1).</summary>
+    private MeshInstance3D Wedge(Vector2[] outline, float d0, float d1, float x0, float x1, Material m, Vector3 pos, Node3D p = null)
+    {
+        float Half(Vector2 v) => Mathf.Lerp(d0, d1, Mathf.Clamp((v.X - x0) / (x1 - x0), 0, 1)) / 2;
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        var tri = Geometry2D.TriangulatePolygon(outline);
+        Vector3 V(Vector2 v, float s) => new(v.X, v.Y, s * Half(v));
+        for (int i = 0; i < tri.Length; i += 3)
+        {
+            Vector2 a = outline[tri[i]], b = outline[tri[i + 1]], c = outline[tri[i + 2]];
+            if ((b - a).Cross(c - a) < 0) (b, c) = (c, b);
+            st.AddVertex(V(a, 1)); st.AddVertex(V(c, 1)); st.AddVertex(V(b, 1));
+            st.AddVertex(V(a, -1)); st.AddVertex(V(b, -1)); st.AddVertex(V(c, -1));
+        }
+        float area = 0; for (int i = 0; i < outline.Length; i++) area += outline[i].Cross(outline[(i + 1) % outline.Length]);
+        for (int i = 0; i < outline.Length; i++)
+        {
+            Vector2 a = outline[i], b = outline[(i + 1) % outline.Length];
+            if (area < 0) (a, b) = (b, a);
+            st.AddVertex(V(a, -1)); st.AddVertex(V(b, 1)); st.AddVertex(V(b, -1));
+            st.AddVertex(V(a, -1)); st.AddVertex(V(a, 1)); st.AddVertex(V(b, 1));
+        }
+        st.GenerateNormals();
+        return Add(st.Commit(), m, pos, default, p);
     }
 
     private Material Glass => Clear("e4eef2", 0.22f);

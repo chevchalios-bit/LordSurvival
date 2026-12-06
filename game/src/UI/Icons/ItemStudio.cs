@@ -11,11 +11,12 @@ namespace LordSurvival.UI.Icons;
 /// Baut jeden Gegenstand aus eigenen einfachen Modellen mit Fotoscan-Materialien, nimmt ihn in Dreiviertelansicht
 /// auf und speichert ein PNG mit durchsichtigem Hintergrund nach assets/ui/items/&lt;id&gt;.png.
 /// Aufruf (Forward+, in der Cloud über lavapipe: VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json … --rendering-driver vulkan):
-/// godot --path game scenes/ui_itembilder.tscn -- --tex &lt;materialien_1k&gt; [--aus &lt;ordner&gt;] [--nur id,id]. Doppelte Auflösung, verkleinert; Blöcke mit Höhenkarte.
+/// godot --path game scenes/ui_itembilder.tscn -- --tex &lt;materialien_1k&gt; [--aus &lt;ordner&gt;] [--nur id,id] [--gross]. Doppelte Auflösung, verkleinert; Blöcke mit Höhenkarte.
 /// </summary>
 public partial class ItemStudio : Node
 {
     private const int Size = 256;
+    private bool _gross;   // --gross: Nahaufnahme in doppelter Größe (512 px), nicht verkleinert
     private SubViewport _vp;
     private Camera3D _cam;
     private Node3D _root;
@@ -30,6 +31,7 @@ public partial class ItemStudio : Node
         {
             if (args[i] == "--tex") _tex = args[i + 1];
             if (args[i] == "--aus") _out = args[i + 1];
+            if (args[i] == "--gross") _gross = true;
             if (args[i] == "--nur") foreach (var s in args[i + 1].Split(',')) nur.Add(s);
         }
         if (_out == "") _out = ProjectSettings.GlobalizePath("res://assets/ui/items");
@@ -69,7 +71,7 @@ public partial class ItemStudio : Node
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             var img = _vp.GetTexture().GetImage();
-            img.Resize(Size, Size, Image.Interpolation.Lanczos);   // doppelt aufgenommen, verkleinert: saubere Kanten wie im Vorbild
+            if (!_gross) img.Resize(Size, Size, Image.Interpolation.Lanczos);   // doppelt aufgenommen, verkleinert: saubere Kanten wie im Vorbild
             img.SavePng(Path.Combine(_out, id + ".png"));
             _root.QueueFree();
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
