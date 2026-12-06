@@ -9,7 +9,7 @@ public enum Surface : byte { Wood, Bark, Stone, Earth, Brick, Concrete, Plaster,
 /// <summary>Einstellungen eines Partikel-Ausstoßes: Anteile der vier Schichten und Farben.</summary>
 public struct BurstSpec
 {
-    public float Chunks, Puff, Drops, Sparks;   // 0–1 Anteil der Höchstmenge je Schicht
+    public float Chunks, Puff, Drops, Sparks, Trickle;   // 0–1 Anteil der Höchstmenge je Schicht
     public Color ChunkColor, PuffColor, DropColor;
     public float Speed;                         // Grundgeschwindigkeit m/s
     public float Size;                          // Größenfaktor
@@ -60,9 +60,10 @@ public static class VfxCatalog
         float k = Mathf.Clamp(0.3f + strength * 0.7f, 0.2f, 1f) * bloodScale;
         return new BurstSpec
         {
-            Drops = 0.85f * k, Puff = 0.45f * k, Chunks = strength > 0.8f ? 0.15f * k : 0f,
+            Drops = Mathf.Min(1f, 1.0f * k), Puff = 0.3f * k, Chunks = strength > 0.8f ? 0.15f * k : 0f,
+            Trickle = strength > 0.35f ? Mathf.Min(1f, 0.5f + strength * 0.5f) * bloodScale : 0f,
             DropColor = BloodDark, PuffColor = BloodMist, ChunkColor = new(0.32f, 0.08f, 0.07f),
-            Speed = 3.2f + strength * 2.5f, Size = 1f, Spread = 28f, Sound = "treffer_fleisch",
+            Speed = 2.6f + strength * 2.2f, Size = 1.1f, Spread = 32f, Sound = "treffer_fleisch",
         };
     }
 
