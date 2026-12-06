@@ -595,19 +595,29 @@ public partial class ItemStudio
         ["lagerkiste"] = s =>
         {
             // Holzkiste aus Brettern mit Stahlecken, Deckel mit Scharnieren und Überfalle (für PR #13)
-            var w = s.Img("brett", "brett_n", 0.8f, 0f, new Color(0.72f, 0.64f, 0.55f), 1.5f);
+            // QS 6.12.: Deckelfugen laufen oben durch; Bretter mit verschiedenem Maserungsausschnitt (kein Stempel), Nagelköpfe an den Ecken
+            var w = s.Img("kistenbrett", "kistenbrett_n", 0.8f, 0f, new Color(0.72f, 0.64f, 0.55f), 1.5f);
+            var dunkel = Paint("1c1712", 0.9f);
+            var nagel = Paint("5a5c5e", 0.45f, 0.9f);
             float L = 0.8f, D = 0.5f, H = 0.46f, b = 0.115f;
+            float[] u = { 0.62f, -0.85f, 0.74f, -0.58f, 0.9f, -0.7f, 0.66f, -0.8f };
+            s.Box(new Vector3(L - 0.03f, H - 0.02f, D - 0.03f), dunkel, new Vector3(0, H / 2, 0));   // dunkles Inneres hinter den Fugen
             for (int i = 0; i < 4; i++)
             {
                 float y = 0.01f + b / 2 + i * (b + 0.008f);
-                s.UBox(new Vector3(L, b, 0.022f), w, new Vector3(0, y, D / 2 - 0.011f), default, s.EndGrain, null, i % 2 == 0 ? 1 : -1, 1);
-                s.UBox(new Vector3(L, b, 0.022f), w, new Vector3(0, y, -D / 2 + 0.011f), default, s.EndGrain);
-                s.UBox(new Vector3(D - 0.044f, b, 0.022f), w, new Vector3(L / 2 - 0.011f, y, 0), new Vector3(0, 90, 0), s.EndGrain, null, i % 2 == 0 ? -1 : 1, 1);
-                s.UBox(new Vector3(D - 0.044f, b, 0.022f), w, new Vector3(-L / 2 + 0.011f, y, 0), new Vector3(0, 90, 0), s.EndGrain);
+                s.UBox(new Vector3(L, b, 0.022f), w, new Vector3(0, y, D / 2 - 0.011f), default, s.EndGrain, null, u[i], 1);
+                s.UBox(new Vector3(L, b, 0.022f), w, new Vector3(0, y, -D / 2 + 0.011f), default, s.EndGrain, null, u[i + 4], 1);
+                s.UBox(new Vector3(D - 0.044f, b, 0.022f), w, new Vector3(L / 2 - 0.011f, y, 0), new Vector3(0, 90, 0), s.EndGrain, null, u[7 - i], 1);
+                s.UBox(new Vector3(D - 0.044f, b, 0.022f), w, new Vector3(-L / 2 + 0.011f, y, 0), new Vector3(0, 90, 0), s.EndGrain, null, u[3 - i], 1);
+                foreach (var x in new[] { -1f, 1f })
+                    foreach (var dy in new[] { -0.025f, 0.025f })
+                        s.Cyl(0.006f, 0.003f, nagel, new Vector3(x * (L / 2 - 0.065f), y + dy, D / 2 + 0.0015f), new Vector3(90, 0, 0), -1, 10);
             }
-            s.UBox(new Vector3(L - 0.04f, 0.02f, D - 0.04f), w, new Vector3(0, 0.02f, 0));
-            // Deckel
-            for (int i = 0; i < 4; i++) s.UBox(new Vector3(L + 0.02f, 0.024f, (D + 0.02f) / 4 - 0.004f), w, new Vector3(0, H + 0.012f, -D / 2 - 0.01f + (i + 0.5f) * (D + 0.02f) / 4), default, s.EndGrain, null, i % 2 == 0 ? 1 : -1, 1);
+            // Deckel: vier Bretter mit sichtbaren Fugen, darunter dunkle Leiste
+            float lw = (D + 0.02f) / 4;
+            s.Box(new Vector3(L, 0.012f, D), dunkel, new Vector3(0, H + 0.004f, 0));
+            for (int i = 0; i < 4; i++)
+                s.UBox(new Vector3(L + 0.02f, 0.024f, lw - 0.012f), w, new Vector3(0, H + 0.022f, -D / 2 - 0.01f + (i + 0.5f) * lw), default, s.EndGrain, null, u[(i * 3) % 8], 1);
             var st = s.Blade;
             foreach (var x in new[] { -1f, 1f }) foreach (var z in new[] { -1f, 1f })
             {
@@ -616,7 +626,7 @@ public partial class ItemStudio
             }
             s.Box(new Vector3(0.05f, 0.08f, 0.012f), st, new Vector3(0, H - 0.03f, D / 2 + 0.006f));
             s.Tube(0.012f, 0.012f, Paint("b8955a", 0.35f, 1f), new Vector3(0, H - 0.07f, D / 2 + 0.016f), new Vector3(90, 0, 0), 16);
-            foreach (var x in new[] { -0.25f, 0.25f }) s.Box(new Vector3(0.12f, 0.012f, 0.03f), Paint("2a2a2a", 0.5f, 0.7f), new Vector3(x, H + 0.03f, -D / 2 + 0.01f));
+            foreach (var x in new[] { -0.25f, 0.25f }) s.Box(new Vector3(0.12f, 0.012f, 0.03f), Paint("2a2a2a", 0.5f, 0.7f), new Vector3(x, H + 0.04f, -D / 2 + 0.01f));
         },
     };
 
