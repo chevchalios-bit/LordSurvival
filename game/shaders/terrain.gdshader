@@ -14,9 +14,40 @@ uniform sampler2D biome_a : filter_linear, repeat_disable;
 uniform sampler2D biome_b : filter_linear, repeat_disable;
 uniform vec2 biome_ursprung = vec2(-1536.0);
 uniform float biome_groesse = 3072.0;
+// Optik T3: Bodenscans (Poly Haven CC0) als Texturstapel, je Lage 1024² für 2 × 2 m. boden_lagen.json nennt die Lagen:
+// 0 Wiese, 1 Buchenlaub, 2 Waldboden, 3 Schlamm mit Laub, 4 Graspfad, 5 Kies, 6 Erde, 7 Erde mit Steinen.
+// boden_alb: RGB Grundfarbe, A Rauheit · boden_nrm: RG Normal (OpenGL), B Höhe, A AO
+uniform bool scans_aktiv = false;
+uniform sampler2DArray boden_alb : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2DArray boden_nrm : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float scan_meter = 2.4;            // Kachelgröße in m (Scan 2 m, etwas gestreckt)
+uniform vec3 lage_ton[8];                  // Farbabgleich je Lage (linear, mal Scanfarbe)
+uniform float scan_nah = 70.0;             // bis hier volle Scanschärfe, danach Übergang in die Fernfarbe
+uniform float scan_fern = 160.0;
 
 varying vec3 wpos;
 varying vec3 wnrm;
+
+// Eine Lage mit Kachelbruch: zweite Abtastung gedreht und versetzt, Überblendung per Rauschen mit Kontrasterhalt.
+// Ergebnis: Farbe (rgb) + Rauheit (a), Normal xy + Höhe + AO.
+void lage(int i, vec2 p, float t, out vec4 alb, out vec4 nrm) {
+	float L = float(i);
+	vec2 u1 = p / scan_meter;
+	const mat2 R = mat2(vec2(0.7374, 0.6755), vec2(-0.6755, 0.7374));   // 42,5°
+	vec2 u2 = R * (p / (scan_meter * 1.17)) + vec2(0.37, 0.71);
+	vec4 a1 = texture(boden_alb, vec3(u1, L)), a2 = texture(boden_alb, vec3(u2, L));
+	vec4 n1 = texture(boden_nrm, vec3(u1, L)), n2 = texture(boden_nrm, vec3(u2, L));
+	// Höhe entscheidet mit, welche Abtastung oben liegt (kein weiches Verschwimmen)
+	float h = clamp((n2.b - n1.b) * 2.0 + (t - 0.5) * 3.0 + 0.5, 0.0, 1.0);
+	h = smoothstep(0.3, 0.7, h);
+	vec4 mean = textureLod(boden_alb, vec3(u1, L), 12.0);
+	float k = inversesqrt(h * h + (1.0 - h) * (1.0 - h));
+	alb = mean + (mix(a1, a2, h) - mean) * k;
+	alb.rgb = max(alb.rgb, vec3(0.0)) * lage_ton[i];
+	// Normal der gedrehten Abtastung zurückdrehen
+	vec2 d1 = n1.rg * 2.0 - 1.0, d2 = transpose(R) * (n2.rg * 2.0 - 1.0);
+	nrm = vec4(mix(d1, d2, h), mix(n1.b, n2.b, h), mix(n1.a, n2.a, h));
+}
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -35,10 +66,12 @@ void fragment() {
 	vec3 grass_a = vec3(0.038, 0.068, 0.020);   // sattes Wiesengrün (Boden zwischen den Büscheln ist dichte Grasnarbe)
 	vec3 grass_b = vec3(0.075, 0.095, 0.035);   // trockener, gelblicher
 	vec3 grass = mix(grass_a, grass_b, smoothstep(0.45, 0.85, g_lo) * 0.7) * (0.8 + 0.4 * g_hi);
+	vec4 ba = vec4(0.0), bb = vec4(0.0);
+	float wiese = 1.0;
 	if (biome_aktiv) {
 		vec2 bu = (wpos.xz - biome_ursprung) / biome_groesse;
-		vec4 ba = texture(biome_a, bu), bb = texture(biome_b, bu);
-		float wiese = clamp(1.0 - dot(ba, vec4(1.0)) - dot(bb.rgb, vec3(1.0)), 0.0, 1.0);
+		ba = texture(biome_a, bu); bb = texture(biome_b, bu);
+		wiese = clamp(1.0 - dot(ba, vec4(1.0)) - dot(bb.rgb, vec3(1.0)), 0.0, 1.0);
 		// Laubboden (Buchenwald): braunes Altlaub, dazwischen Moos; Aue: sattes dunkles Grün; Bergwald: Nadelstreu;
 		// Brand: Asche/Kohle; Tagebau: Sand; Hochgebirge: karges Gras und Geröll; Ödland: trockenes Gras/Erde
 		vec3 laub = mix(vec3(0.062, 0.040, 0.022), vec3(0.095, 0.060, 0.030), g_hi) * mix(1.0, 0.7, smoothstep(0.6, 0.9, g_mid));
@@ -65,6 +98,50 @@ void fragment() {
 	float dirt_m = clamp(COLOR.r + smoothstep(0.62, 0.8, g_mid) * 0.35 * (1.0 - COLOR.g), 0.0, 1.0);   // vorher roher Rauschwert: überall 35 % Erde
 	dirt_m *= 1.0 - dirt_road * smoothstep(0.35, 1.0, wear + (n_mid - 0.5) * 0.5) * 0.85;
 	vec3 c = mix(grass, dirt, dirt_m);
+	float s_rough = 0.93;
+	vec3 s_n = vec3(0.0, 0.0, 1.0);
+	float s_ao = 1.0;
+	float dist = length(wpos - CAMERA_POSITION_WORLD);
+	float scan_m = scans_aktiv ? 1.0 - smoothstep(scan_nah, scan_fern, dist) : 0.0;
+	if (scans_aktiv) {
+		// Gewichte je Lage aus Biomen, Feldwegen und Rauschen
+		float w[8];
+		float trocken = smoothstep(0.55, 0.9, g_lo) * 0.5;
+		w[0] = wiese * (1.0 - trocken) + ba.g * 0.35;
+		w[4] = wiese * trocken + bb.g * 0.6 + bb.b * 0.7;
+		float flecken = smoothstep(0.55, 0.8, g_mid);
+		w[1] = ba.r * (1.0 - 0.45 * flecken);
+		w[2] = ba.r * 0.45 * flecken + ba.b;
+		w[3] = ba.g * 0.65;
+		w[5] = bb.r + bb.g * 0.4;
+		w[6] = bb.b * 0.3;
+		w[7] = ba.a;
+		// Feldwege und offene Erde: Erde
+		for (int i = 0; i < 8; i++) w[i] *= 1.0 - dirt_m;
+		w[6] += dirt_m;
+		// zwei stärkste Lagen
+		int i1 = 0, i2 = 1;
+		if (w[1] > w[0]) { i1 = 1; i2 = 0; }
+		for (int i = 2; i < 8; i++) {
+			if (w[i] > w[i1]) { i2 = i1; i1 = i; } else if (w[i] > w[i2]) { i2 = i; }
+		}
+		vec4 a1, n1, a2, n2;
+		lage(i1, wpos.xz, g_mid, a1, n1);
+		float f = w[i2] / max(w[i1] + w[i2], 1e-4);
+		vec4 a = a1, n = n1;
+		if (f > 0.02) {
+			lage(i2, wpos.xz + vec2(13.7, 5.3), g_mid, a2, n2);
+			// Höhenblende: Laub liegt über Erde, Erde füllt die Senken
+			float hb = smoothstep(-0.12, 0.12, (n2.b + f) - (n1.b + (1.0 - f)));
+			a = mix(a1, a2, hb); n = mix(n1, n2, hb);
+		}
+		// großflächige Helligkeitswolken gegen Gleichförmigkeit
+		a.rgb *= 0.82 + 0.36 * g_lo;
+		c = mix(c, a.rgb, scan_m);
+		s_rough = mix(s_rough, a.a, scan_m);
+		s_n = vec3(n.rg * scan_m, 1.0);
+		s_ao = mix(1.0, n.a, scan_m);
+	}
 	// Asphalt: ausbleichen, Risse (Netz aus zwei Rauschlagen), Schlaglöcher (Erde, sammeln Wasser), Bewuchs aus Rändern und Rissen
 	float n_crk2 = texture(detail, wpos.xz * 0.47 + vec2(0.29, 0.41)).r;
 	float cw = 0.012 + 0.035 * wear;
@@ -91,10 +168,19 @@ void fragment() {
 	float puddle = wet * max(smoothstep(1.0, 1.05, n_lo) * (COLOR.g * 0.6 + dirt_m * 0.5), pothole * COLOR.g);
 	ALBEDO = c * (1.0 - 0.38 * wet);
 	// nasses Gras bleibt matt (Halme streuen), nasser Asphalt glänzt
-	ROUGHNESS = mix(mix(0.93, 0.82 + 0.08 * wear, road_m), mix(0.78, 0.42, road_m), wet);
+	ROUGHNESS = mix(mix(s_rough, 0.82 + 0.08 * wear, road_m), mix(0.78, 0.42, road_m), wet);
 	ROUGHNESS = mix(ROUGHNESS, 0.12, puddle);
 	// Pflanzendecke glänzt kaum (sonst weißer Schleier im Streiflicht), Asphalt/Fels/Nässe wie bisher
 	SPECULAR = mix(0.2, 0.35, max(road_m, max(rock_m, snow_m))) + 0.15 * wet * (0.3 + 0.7 * max(road_m, puddle));
-	NORMAL_MAP = texture(detail_normal, wpos.xz * 0.35).rgb;
-	NORMAL_MAP_DEPTH = mix(0.9, 0.2, puddle) * (1.0 - snow_m * 0.6);
+	if (scans_aktiv) {
+		// Gelände hat keine Tangenten: Scan-Normal in Weltkoordinaten aufsetzen (u = +x, v = +z)
+		float nd = mix(1.0, 0.2, puddle) * (1.0 - snow_m * 0.8) * (1.0 - road_m) * (1.0 - rock_m);
+		vec3 wn = normalize(wnrm + vec3(s_n.x, 0.0, s_n.y) * nd);
+		NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
+		AO = mix(1.0, s_ao, (1.0 - road_m) * (1.0 - snow_m));
+		AO_LIGHT_AFFECT = 0.3;
+	} else {
+		NORMAL_MAP = texture(detail_normal, wpos.xz * 0.35).rgb;
+		NORMAL_MAP_DEPTH = mix(0.9, 0.2, puddle) * (1.0 - snow_m * 0.6);
+	}
 }

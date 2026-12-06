@@ -191,14 +191,22 @@ void fragment() {
 	float ao = orm.r;
 	float met = max(orm.b, metall);
 	if (bruch.x > 0.5) {
-		// Bruchfläche: Innenmaterial und eigene Bump-Normale (Faser/Körnung) statt Oberflächenscan
-		schaden_bruchflaeche(fp, clamp(bruch.y, 0.0, 1.0), col, rough, ao, met);
-		vec3 t1 = bw.y > 0.5 ? vec3(1, 0, 0) : (bw.x > 0.5 ? vec3(0, 0, 1) : vec3(1, 0, 0));
-		vec3 t2 = bw.y > 0.5 ? vec3(0, 0, 1) : vec3(0, 1, 0);
+		// Bruchfläche (QS Runde 7): Fracture-Facetten liegen schräg, die Achsprojektion streckte das Innenmaterial zu Streifen.
+		// Jetzt eigene Flächenkoordinaten aus der Facettennormale: v läuft entlang der Holzfaser (senkrechte Bretter: Y,
+		// waagerechte: waagerecht in der Fläche), u quer dazu. Ziegel/Beton: richtungslos, nur ohne Streckung.
+		vec3 F = schaden_brett < 0.0 ? vec3(0.0, 1.0, 0.0) : normalize(cross(vec3(0.0, 1.0, 0.0), n) + vec3(1e-4, 0.0, 0.0));
+		float hirn = abs(dot(n, F));                       // Hirnholz: Schnitt quer zur Faser
+		vec3 T = cross(F, n);
+		T = length(T) > 0.2 ? normalize(T) : normalize(cross(vec3(0.0, 0.0, 1.0), n) + vec3(1e-4, 0.0, 0.0));
+		vec3 B = normalize(cross(n, T));
+		vec2 bp = vec2(dot(wpos, T), dot(wpos, B));
+		schaden_bruchflaeche(bp, clamp(bruch.y, 0.0, 1.0), col, rough, ao, met);
+		bool faser = schaden_faser.x != schaden_faser.y;
+		if (faser) col *= mix(1.0, 0.78, smoothstep(0.6, 0.9, hirn));   // Hirnholz dunkler
 		const float e = 0.004;
-		float h0 = schaden_bruch_hoehe(fp);
-		vec2 gr = vec2(schaden_bruch_hoehe(fp + vec2(e, 0)) - h0, schaden_bruch_hoehe(fp + vec2(0, e)) - h0) / e;
-		nw = normalize(n - (gr.x * t1 + gr.y * t2) * 0.012);
+		float h0 = schaden_bruch_hoehe(bp);
+		vec2 gr = vec2(schaden_bruch_hoehe(bp + vec2(e, 0)) - h0, schaden_bruch_hoehe(bp + vec2(0, e)) - h0) / e;
+		nw = normalize(n - (gr.x * T + gr.y * B) * (faser ? 0.02 : 0.012));
 	} else
 		schaden_anwenden_m(1.0 - COLOR.a, fp, col, rough, ao, met);
 	float wet = wetness * (wall ? 0.7 : 1.0);

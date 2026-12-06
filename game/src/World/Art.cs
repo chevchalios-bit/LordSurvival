@@ -23,6 +23,7 @@ public static class Art
         Terrain = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/terrain.gdshader") };
         Terrain.SetShaderParameter("detail", detail);
         Terrain.SetShaderParameter("detail_normal", detailN);
+        GroundScans();
 
         var fine = Noise(0.05f, 4, false, 3);
         var fineN = Noise(0.06f, 3, true, 4);
@@ -52,6 +53,30 @@ public static class Art
     /// Biomkarten an das Geländematerial geben (Welt-Designer: WorldGen.BiomeMaps → a, b, Ursprung, Kantenlänge in m).
     /// Aufruf einmal nach dem Weltaufbau, z. B. in Main neben snow_line. Ohne Aufruf bleibt der Boden offene Wiese.
     /// </summary>
+    /// <summary>
+    /// Optik T3: Bodenscans (Poly Haven CC0, assets/materials/ground/boden_lagen.json) als zwei Texturstapel.
+    /// Farbabgleich je Lage: Scanfarbe mal Ton, damit Wiese grün bleibt (QS-Freigabe Wiese) und Laub zum Referenzwald passt.
+    /// Umgebungsvariable LS_SCANS=0 schaltet zurück auf den alten Rauschboden (Vergleich, Messung).
+    /// </summary>
+    private static void GroundScans()
+    {
+        if (OS.GetEnvironment("LS_SCANS") == "0") return;
+        var alb = GD.Load<TextureLayered>("res://assets/materials/ground/boden_albedo.webp");
+        var nrm = GD.Load<TextureLayered>("res://assets/materials/ground/boden_normal.webp");
+        if (alb == null || nrm == null) { GD.PushWarning("Bodenscans fehlen, Gelände ohne Scans"); return; }
+        Terrain.SetShaderParameter("boden_alb", alb);
+        Terrain.SetShaderParameter("boden_nrm", nrm);
+        Terrain.SetShaderParameter("lage_ton", GroundTone);
+        Terrain.SetShaderParameter("scans_aktiv", true);
+    }
+
+    /// <summary>Farbabgleich je Bodenlage (0 Wiese, 1 Buchenlaub, 2 Waldboden, 3 Schlamm/Laub, 4 Graspfad, 5 Kies, 6 Erde, 7 Erde/Steine).</summary>
+    public static Vector3[] GroundTone =
+    {
+        new(0.30f, 0.52f, 0.36f), new(0.37f, 0.44f, 0.80f), new(0.59f, 0.70f, 0.78f), new(0.55f, 0.60f, 0.62f),
+        new(0.50f, 0.55f, 0.48f), new(0.80f, 0.80f, 0.80f), new(0.70f, 0.70f, 0.70f), new(0.42f, 0.40f, 0.40f),
+    };
+
     public static void SetBiomes(Image a, Image b, Vector2 origin, float size)
     {
         if (Terrain == null || a == null || b == null) return;

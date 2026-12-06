@@ -120,6 +120,9 @@ public partial class GrassField : Node3D
     private static int Lod(float d) => d < 18f ? 0 : 1;
 
     /// <summary>Wie dicht das Gras an einer Stelle wächst (0 kein Gras .. 1 voll). Auch für Tests.</summary>
+    /// <summary>Anteil Gras, der im dichten Wald wegfällt (auch für die Spiel-Vorschau).</summary>
+    public const float ForestShade = 0.85f;
+
     public static float Density(WorldGen w, float x, float z)
     {
         if (MathF.Abs(x) > w.Half - 4 || MathF.Abs(z) > w.Half - 4) return 0;
@@ -130,7 +133,7 @@ public partial class GrassField : Node3D
         if (w.Height(x, z) > 140f) return 0;
         if (w.Obstacles.Inside(x, z, 0.4f)) return 0;
         float f = 1f - dirt * 1.6f;
-        f *= 1f - 0.6f * w.Forest(x, z);
+        f *= 1f - ForestShade * w.Forest(x, z);   // Optik T3: unter geschlossenem Buchendach kaum Gras (Referenzwald), vorher 0,6
         return Math.Clamp(f, 0, 1);
     }
 

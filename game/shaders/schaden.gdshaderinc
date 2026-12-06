@@ -134,13 +134,27 @@ float schaden_anwenden(float stufe, vec2 fp, inout vec3 col, inout float rough, 
 // Gibt die Bump-Höhe zurück (für die Normale im Aufrufer).
 float schaden_bruch_hoehe(vec2 fp) {
 	vec2 fs = max(schaden_faser / max(max(schaden_faser.x, schaden_faser.y), 1e-3), vec2(0.15));
-	return sch_noise(fp * fs * 9.0) * 0.6 + sch_noise(fp * fs * 31.0) * 0.4;
+	float h = sch_noise(fp * fs * 9.0) * 0.6 + sch_noise(fp * fs * 31.0) * 0.4;
+	if (schaden_faser.x == schaden_faser.y) h += 0.25 * sch_noise(fp * 140.0);   // Bruchkorn spürbar
+	return h;
 }
 void schaden_bruchflaeche(vec2 fp, float tiefe, inout vec3 col, inout float rough, inout float ao, inout float met) {
 	vec2 fs = max(schaden_faser / max(max(schaden_faser.x, schaden_faser.y), 1e-3), vec2(0.15));
 	float faser = sch_noise(fp * schaden_faser * 9.0) * 0.6 + sch_noise(fp * schaden_faser * 31.0) * 0.4;
 	float je_fleck = sch_noise(fp * fs * 1.3 + 21.0);
 	col = schaden_innen * (0.5 + 0.6 * faser) * (0.8 + 0.35 * je_fleck) * (1.0 - 0.35 * tiefe);
+	if (schaden_faser.x != schaden_faser.y) {
+		// Holz: Splitter und Spaltrillen längs der Faser (QS Runde 7: vorher glatt und beige)
+		float rille = sch_noise(fp * schaden_faser * 23.0 + 7.0);
+		col *= 1.0 - 0.55 * smoothstep(0.62, 0.85, rille);
+		col *= 0.85 + 0.3 * sch_noise(fp * schaden_faser * 70.0);
+	} else {
+		// Ziegel, Beton, Putz: Bruchkorn (Sand, Zuschlag) und Poren statt glatter Farbfläche
+		float korn = sch_noise(fp * 140.0), grob = sch_noise(fp * 38.0 + 3.0);
+		col *= 0.72 + 0.5 * korn;
+		col = mix(col, col * vec3(1.25, 1.2, 1.1), smoothstep(0.7, 0.85, grob) * 0.6);   // helle Zuschlagkörner
+		col *= 1.0 - 0.6 * smoothstep(0.82, 0.92, sch_noise(fp * 90.0 + 11.0));            // Poren
+	}
 	rough = 0.92;
 	ao *= 1.0 - 0.4 * tiefe;
 	met = schaden_metall;
