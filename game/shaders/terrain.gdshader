@@ -7,6 +7,7 @@ uniform sampler2D detail : hint_default_white, filter_linear_mipmap_anisotropic,
 uniform sampler2D detail_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
 uniform float snow_line = 150.0;
+uniform float schnee_versatz_m = 0.0;   // > 0: Alpha der Biomkarte b = Versatz der Schneegrenze (0,5 = 0, 0/1 = −/+ diesen Wert), Welt-Designer
 // Biomkarten des Weltgenerators (WorldGen.BiomeMaps, Art.SetBiomes): a = Buchenwald, Aue/Moor, Bergwald, Brand;
 // b = Tagebau/Dünen, Hochgebirge, Ödland, frei. Rest (1 − Summe) = offene Wiese.
 uniform bool biome_aktiv = false;
@@ -188,7 +189,10 @@ void fragment() {
 	float fels_hg = bb.g * smoothstep(0.62, 0.78, g_mid * 0.7 + g_hi * 0.3);
 	float rock_m = max(smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15), fels_hg) * (1.0 - COLOR.g);
 	c = mix(c, rock, rock_m);
-	float snow_m = smoothstep(snow_line - 15.0, snow_line + 10.0, wpos.y + n_lo * 20.0) * (1.0 - smoothstep(0.45, 0.65, slope));
+	// Schneegrenze (Bild-QS W2h: wie mit dem Lineal): Versatz je Ort aus der Welt-Karte (Rinne tiefer, Grat höher)
+	// plus mittleres Rauschen, damit sie auch im Kleinen ausfranst
+	float snow_ort = snow_line + (biome_aktiv && schnee_versatz_m > 0.0 ? (bb.a - 0.5) * 2.0 * schnee_versatz_m : 0.0) - (g_mid - 0.5) * 12.0;
+	float snow_m = smoothstep(snow_ort - 15.0, snow_ort + 10.0, wpos.y + n_lo * 20.0) * (1.0 - smoothstep(0.45, 0.65, slope));
 	c = mix(c, snow, snow_m);
 
 	// Nässe: offene, flache Flächen; in Senken stärker

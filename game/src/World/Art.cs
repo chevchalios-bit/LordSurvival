@@ -101,7 +101,8 @@ public static class Art
         }
     }
 
-    public static void SetBiomes(Image a, Image b, Vector2 origin, float size)
+    /// <param name="snowOffsetM">Wenn &gt; 0: Alpha von b ist der Versatz der Schneegrenze (0,5 = 0, 0 = −snowOffsetM, 1 = +snowOffsetM).</param>
+    public static void SetBiomes(Image a, Image b, Vector2 origin, float size, float snowOffsetM = 0f)
     {
         if (Terrain == null || a == null || b == null) return;
         Terrain.SetShaderParameter("biome_a", ImageTexture.CreateFromImage(a));
@@ -109,6 +110,7 @@ public static class Art
         Terrain.SetShaderParameter("biome_ursprung", origin);
         Terrain.SetShaderParameter("biome_groesse", size);
         Terrain.SetShaderParameter("biome_aktiv", true);
+        Terrain.SetShaderParameter("schnee_versatz_m", snowOffsetM);
     }
 
     /// <summary>Gebäudematerial (shaders/building.gdshader): Muster aus Weltkoordinaten, Verwitterung, Nässe.</summary>
