@@ -503,3 +503,11 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - Spielerfigur P1 (Arme/Größe) → Animations-Regie: 1,80 m ±1 cm, Oberarm 0,32, Unterarm 0,271; ein Viewmodel-FOV 55°.
 - W1 R5 Bild GESPERRT (Ego-Hand offen), Maßstab frei. Händler v3e GESPERRT (Haar-Alpha). Fab-Möbel: Bild 5/7 frei, M unvollständig, Sofa-Tiefe → keine Endfreigabe.
 - M249 → Bild-QS + Maßstab (Lizenz ROT ok).
+
+### 22:32 Ober-QS
+- main unverändert b8d8b73; 0.41 6011edc (Code-QS offen).
+- ENDFREIGABE Bilder: M249, RS2M60 (Discord, ROT). SCAR GESPERRT (P1 Maß −14 %, P1 Visier). Liste M: Drei-Maß-Regel.
+- fab_kisten GESPERRT (Bild: Holz ohne Maserung; Bau/Welt: Trimesh-Kollision, M widersprüchlich, Zustände). Lizenz adrbn/Fab, Art bestätigen (P2).
+- Spielerfigur v2: Arme frei, P1 Füße 3 cm unter Boden.
+- PR #19 Endfreigabe a3dbae1 (nur MASSSTAB.md).
+- Neu in Arbeit: VFX-Kappen R6b acef0c8, W1 b81acb1, Fab-Sitznamen 5af9777 → Fach-QS prüfen nach QS_CHECK.
