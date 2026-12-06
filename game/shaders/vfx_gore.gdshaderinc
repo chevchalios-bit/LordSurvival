@@ -116,7 +116,7 @@ float gore_relief(vec2 uv, vec3 gp, float creg) {
 	h += clot * 0.0035 + (g_fbm(gp * 70.0) - 0.5) * 0.0015;
 	h *= smoothstep(0.22, 0.34, r) * (1.0 - smoothstep(0.84, 0.93, r));
 	// Knochenstumpf steht etwas vor (Röhrenknochen; Hals: Wirbelkörper bündig)
-	if (creg > 0.5) h += 0.003 * (1.0 - smoothstep(0.16, 0.25, r));
+	if (creg > 0.5 && creg < 5.5) h += 0.003 * (1.0 - smoothstep(0.16, 0.25, r));   // R9: Bein ohne (Sternzacken am Kappenpol)
 	// Hautwulst: Haut zieht sich zurück und rollt sich am Rand auf (unrunder Rand, Fettschicht darunter tiefer)
 	float wn = g_noise(gp * 16.0 + 5.0);
 	h += (0.0025 + wn * 0.003) * smoothstep(0.9, 0.955, r) * (1.0 - smoothstep(0.975, 1.0, r));
@@ -125,6 +125,9 @@ float gore_relief(vec2 uv, vec3 gp, float creg) {
 	// die Fläche liegt als Mulde hinter dem Hautrand statt als Platte davor
 	int cr_ = int(creg + 0.5);
 	if (cr_ == 2 || cr_ == 4) h -= 0.009 * (1.0 - smoothstep(0.55, 0.93, r));
+	// R9 (Bild-QS „Scheibe im Rohr“): am Bein quillt der Muskelquerschnitt als Ganzes über den Hautrand vor,
+	// der Hautwulst tritt dahinter zurück → keine Rohrwand mit Ring
+	if (cr_ >= 6) h += 0.009 * (1.0 - r * r) * smoothstep(0.98, 0.85, r) * smoothstep(0.17, 0.32, r) - 0.004 * smoothstep(0.88, 0.97, r) * (1.0 - smoothstep(0.97, 1.0, r));
 	return h;
 }
 float gore_fine(vec3 gp) { return (g_noise(gp * 260.0) - 0.5) * 0.0004; }   // Faserkörnung, nur Schattierung
@@ -199,7 +202,7 @@ void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp,
 	}
 	albedo = c;
 	// frische Wunde: nass glänzend, Gerinnsel und Blutfilm am glattesten, Faszie und Knochen etwas matter
-	rough = mix(mix(mix(0.5, 0.42, max(film, clot)), 0.66, fascia * 0.6), 0.62, isBone);   // R8: feuchter Glanz zeigt die Muskelkuppeln auch im Schatten
+	rough = mix(mix(mix(0.56, 0.46, max(film, clot)), 0.68, fascia * 0.6), 0.62, isBone);   // R9: weniger Spiegelscheibe   // R8: feuchter Glanz zeigt die Muskelkuppeln auch im Schatten
 	spec = mix(mix(0.2, 0.12, max(film, clot)), 0.16, isBone);   // R7: Knochen spiegelte Himmel (las sich weiß)
 }
 
