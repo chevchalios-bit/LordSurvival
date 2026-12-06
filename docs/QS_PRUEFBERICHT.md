@@ -235,3 +235,11 @@ Bestätigt: **B16** Zerstörungsstufen (Board M2-27d, `Structure.DamageStage`, B
 | QS-A31 | P1 | 04d Z. 397–401 (Zerstörungsstufen, nahtlose Texturen) | `bilder/M2-0.38.0-cp/bloecke_schaden_nah.png`: Auf beschädigten Blöcken (ausgebrochene Kanten) ist die Textur stark verzerrt, die Bretter sind dort viel breiter als an heilen Blöcken, und es erscheinen große lila/rosa Flecken. Wirkt nicht wie Risse/Abplatzer passend zum Material | Projektion auf verformten Netzen in Weltkoordinaten wie bei heilen Blöcken; Fleckenfarbe der Schadensmaske je Material prüfen (Holz: helles Holz/Splitter, keine Lilatöne) |
 | QS-A32 | P1 | 10f (Blut glaubwürdig), 04b | `bilder/VFX-V3/09_gore_stumpf_nah.png`: Rechter Zombie mit Blut wirkt wie roter Lack (ganzer Kopf glänzend dunkelrot), an der Schnittstelle einfarbig rote, flache Flächen ohne Schattierung | Blut matter (Rauheit), Deckung abgestuft statt ganzflächig, Wundkappe mit Textur/Schattierung |
 | QS-A33 | P2 | 13e Abnahme mit Bildern | Gore-Vorschau zeigt Zombies in Grundpose (A-Pose) | Vorschau in Lauf-/Angriffshaltung rendern |
+
+## Nachprüfung 3a4b1ca (M2-0.39.0-cp, 6.12. 14:35 UTC)
+
+Bestätigt: **V5** aktiver Gürtelplatz mit Mausrad, Anzeige im HUD (`Player.ActiveSlot`, `Main.cs:1324`), **A26** vollständig (UI-Symbole in LIZENZEN.md). **A30** zurückgenommen (Überladung nur in der Bildvorschau mit Testgegenständen). A29 läuft mit den Gegenstandsbildern, A31 beim Technical Artist.
+
+| Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-A34 | P2 | 12a Z. 1185 („werden mit den Tasten 1 bis 9 und 0 gewählt“) | Taste 1–0 wählt den Platz **und** verbraucht sofort (`Main.cs:1322`); im Vorbild wählt die Taste nur, Benutzen über Maustaste | Taste nur wählen, Benutzen mit rechter Maustaste (schon vorhanden) |
