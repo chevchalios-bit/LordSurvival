@@ -8,7 +8,7 @@ namespace LordSurvival.UI.Preview;
 /// <summary>
 /// Vorschau der Fenster ohne Spielwelt (scenes/ui_vorschau.tscn). Test-Host mit gefülltem Rucksack und Stationen.
 /// Aufruf: godot --path game scenes/ui_vorschau.tscn [-- --bilder &lt;Ordner&gt;]. Mit --bilder werden Bildschirmfotos gespeichert und beendet.
-/// Tasten in der Vorschau: F1 Rucksack, F2 Lagerfeuer, F3 Werkbank, F4 Schmiede, F5 Chemie, F6 Betonmischer.
+/// Tasten in der Vorschau: F1 Rucksack, F2 Lagerfeuer, F3 Werkbank, F4 Schmiede, F5 Chemie, F6 Betonmischer, F7 HUD. -- --hintergrund &lt;png&gt; legt ein Spielbild dahinter.
 /// </summary>
 public partial class UiPreview : Node
 {
@@ -62,10 +62,16 @@ public partial class UiPreview : Node
         forge.Stock["schrott"] = 12; forge.Stock["holzkohle"] = 3;
         _host.Stations.AddRange(new[] { fire, bench, forge, new StationState { Kind = StationKind.Chemie }, new StationState { Kind = StationKind.Betonmischer } });
 
-        AddChild(new ColorRect { Color = new Color("39443a") }); // Ersatz für die Spielwelt hinter dem Fenster
-        GetChild<ColorRect>(0).SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        var args0 = OS.GetCmdlineUserArgs();
+        int hi = System.Array.IndexOf(args0, "--hintergrund");
+        Control bg = new ColorRect { Color = new Color("39443a") }; // Ersatz für die Spielwelt hinter dem Fenster
+        if (hi >= 0 && hi + 1 < args0.Length && Image.LoadFromFile(args0[hi + 1]) is { } bimg && !bimg.IsEmpty())
+            bg = new TextureRect { Texture = ImageTexture.CreateFromImage(bimg), ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered };
         _layer = new CanvasLayer();
         AddChild(_layer);
+        bg.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        bg.MouseFilter = Control.MouseFilterEnum.Ignore;
+        _layer.AddChild(bg);
 
         var args = OS.GetCmdlineUserArgs();
         int bi = System.Array.IndexOf(args, "--bilder");
@@ -76,15 +82,47 @@ public partial class UiPreview : Node
     public void Open(int idx)
     {
         CloseWindow();
+        if (_hud != null) _hud.Visible = false;
         _win = new CraftWindow(_host, idx);
         _layer.AddChild(_win);
     }
 
     public void CloseWindow() { _win?.QueueFree(); _win = null; }
 
+    private HudView _hud;
+    private Player _fake;
+
+    /// <summary>HUD mit Beispielwerten (Taste F7).</summary>
+    public void ShowHud()
+    {
+        CloseWindow();
+        if (_hud == null)
+        {
+            _fake = new Player();
+            foreach (var (id, n) in _host.Inv.Items) _fake.Inv.Add(id, n);
+            _fake.Inv.Inst["machete"][0].Q = 4;
+            _fake.Inv.Inst["machete"][0].Cond = 0.81f;
+            var s = _fake.Surv;
+            s.Health = 58; s.HealthMax = 85; s.Stamina = 72; s.Food = 46; s.Water = 18;
+            s.Effects.Add(new Effect { Type = EffectType.Bleeding, Remaining = -1, Source = "Biss" });
+            s.Effects.Add(new Effect { Type = EffectType.Sprain, Remaining = 194, Source = "Sturz" });
+            s.Effects.Add(new Effect { Type = EffectType.Infection, Remaining = -1, Level = 23, Source = "Biss" });
+            _fake.Rotation = new Vector3(0, -0.6f, 0);
+            _hud = new HudView();
+            _layer.AddChild(_hud);
+            _hud.SetQuest("Auftrag (Stufe 2): Funkgerät aus der Apotheke · Funkgerät finden · Apotheke in Brandau, NO 340 m");
+            _hud.SetPerf("124 FPS · 8,1 ms · 99 %: 8,3 ms · Zombies 312");
+            _hud.SetMarkers(new[] { new CompassMark("Basis", 300, 1200, new Color("9cc2a0")), new CompassMark("Auftrag", 40, 340, new Color("e3c56a")), new CompassMark("Horde", 2, 600, new Color("e08a5c")) });
+            _hud.Message("Viele Schritte aus Nordost", 0, 999);
+        }
+        _hud.Visible = true;
+        _hud.UpdateHud(1, 0.1f, _fake, "Tag 7 · 21:40 · Regen", "Brandau · Wohngebiet", "", "Blutmond in 3 Tagen", "E  Küchenschrank durchsuchen", 0.4f);
+    }
+
     public override void _UnhandledInput(InputEvent e)
     {
-        if (e is InputEventKey k && k.Pressed && k.Keycode >= Key.F1 && k.Keycode <= Key.F6) Open((int)(k.Keycode - Key.F1) - 1);
+        if (e is InputEventKey h && h.Pressed && h.Keycode == Key.F7) ShowHud();
+        else if (e is InputEventKey k && k.Pressed && k.Keycode >= Key.F1 && k.Keycode <= Key.F6) Open((int)(k.Keycode - Key.F1) - 1);
         else if (e is InputEventKey t && t.Pressed && t.Keycode is Key.Tab && _win == null) Open(-1);
     }
 
@@ -100,10 +138,11 @@ public partial class UiPreview : Node
             ("werkbank_reparieren", 1, w => w.ShowRepairTab()),
             ("schmiede", 2, null),
             ("chemie_gesperrt", 3, null),
+            ("hud", -2, null),
         };
         foreach (var (name, idx, prep) in plan)
         {
-            Open(idx);
+            if (idx == -2) ShowHud(); else Open(idx);
             for (int f = 0; f < 4; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             prep?.Invoke(_win);
             for (int f = 0; f < 6; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
