@@ -64,7 +64,7 @@ Vorspann: Ausnahme für die eigenen Mod-Waffen des Auftraggebers im Privatprojek
 
 04c: Vorschaubilder zeigen immer, wie es im Spiel aussieht. Regeln für Gratis-Inhalte von Fab: keine Dubletten, viele Lampen, mehr Fahrzeuge, Wracks und Anhänger, keine Scans mit eingebackenem Boden. Die Waffen kommen aus den fertigen Mods des Auftraggebers. Polygone nur als letztes Mittel und ohne Qualitätsverlust reduzieren.
 
-01d und 04d: POIs bestehen nur aus Blöcken, jede Art in drei Zuständen. Mindestens so viele Blockformen wie das Vorbild, Ziel über 2.400. Copycat-Blöcke wie in Minecraft sind für später vorgemerkt.
+01d und 04d: POIs bestehen nur aus Blöcken, jede Art in drei Zuständen. Mindestens so viele Blockformen wie das Vorbild, lieber mehr. Copycat-Blöcke wie in Minecraft sind für später vorgemerkt.
 
 04d, 06 und 12a: Sitzmöbel sind benutzbar, Kamine gibt es fertig und aus Blöcken, Deko steht auf sinnvollen Flächen, Kisten haben ein eigenes Fenster und Gegenstände ein Rechtsklick-Menü wie im Vorbild.
 
@@ -478,7 +478,7 @@ Vielfalt
 
 Es gibt mindestens so viele Blockvarianten wie im Vorbild, lieber mehr. Als Vergleichsmaßstab dient der Rohbestand im Datenregister, etwa shapes.xml und blocks.xml. Varianten entstehen aus Form, Material und Oberfläche: Würfel, Platte, Wand, Halbblock, Treppe, Schrägen, Dachfirst, Fenster- und Türrahmen, Balken, Säule, Geländer und weitere Formen, jeweils drehbar und spiegelbar. Materialstufen reichen von Holz über Ziegel, Putzmauerwerk und Beton bis Stahlbeton, Stahl und Blech. Tapete, Fliese oder Putzfarbe sind Oberflächenvarianten eines Blocks.
 
-Stand 06.12.2026: Das Vorbild hat 2.247 Formen, Ziel sind über 2.400 eigene Formen. Formen, die nur gedreht oder gespiegelt einer anderen gleichen, zählen nicht. Für später vorgemerkt sind Copycat-Blöcke wie im Minecraft-Mod Create: Ein Formblock übernimmt Material und Textur eines anderen Blocks. Die Mechanik folgt dem Vorbild, die Umsetzung ist eigen.
+Stand 06.12.2026: Das Vorbild hat 2.247 Formen. Vorgabe des Auftraggebers: mindestens so viele, lieber mehr. Der Block-Designer plant als Richtwert über 2.400 eigene Formen. Formen, die nur gedreht oder gespiegelt einer anderen gleichen, zählen nicht. Für später vorgemerkt sind Copycat-Blöcke wie im Minecraft-Mod Create: Ein Formblock übernimmt Material und Textur eines anderen Blocks. Die Mechanik folgt dem Vorbild, die Umsetzung ist eigen.
 
 Formgenaue Kollision
 
