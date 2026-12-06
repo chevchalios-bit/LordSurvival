@@ -54,7 +54,10 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 | Ego-Arme bumstrum: AK, LMG, Pistole, Pumpgun, Revolver | Sketchfab (über I:\ANIMATION) | 🟡 CC BY 4.0 | `I:\ANIMATION\…` → `animation_quellen/bumstrum_*/` | 30 fps, eine Zeitleiste (Schnitt nötig) | umgewandelt (unverändert) | AR, WD |
 | First Person Rifle Animation (20 Clips, Hände m/w, Handschuhe, Gewehr, Voxel-Fassung) | Fab, xidePunk Studio | 🟡 Fab-Standard | `_quellen\animationen\fab_gratis\FirstPersonRifleAnimations\` → `animation_quellen/xidepunk_rifle/` | UE5 Manny | roh abgelegt; Griffposen daraus eingebaut (`game/data/griffe.json`, `tools/waffen/griffe.py`) | WD, AR |
 | M4 FPS Weapon Animations Pack | Fab, BarcodeGames | 🟡 Fab-Standard | `_quellen\animationen\fab_gratis\m4_fps_barcodegames\` → `animation_quellen/barcodegames_m4/` | eigenes Arm-Skelett, 85 Knochen | roh abgelegt; Umrechnung macht WD | WD, AR |
-| Makarov PM, Malorian, Rainier AK | Lords 7DtD-Kits; Modell Makarov: Martin Trafas (Sketchfab) | 🟡 CC BY (Makarov) / 🔴 Malorian (Cyberpunk-Fan), Izayo-Animationen nur Timing | `I:\7 Days Mods\…` → `waffen/<key>/` + `game/assets/waffen/` (PR #6) | LOD0 ≤15k/30k, 2K | in PR #6 | WZ → WD, QS |
+| Makarov PM, Malorian, Rainier AK | Lords 7DtD-Kits; Modell Makarov: Martin Trafas (Sketchfab) | 🟡 CC BY (Makarov) / 🔴 Malorian (FO4-Mod „Cyberpunk 2077 - Malorian Arms 3516“, Fan-Nachbau), Izayo-Animationen nur Timing | `I:\7 Days Mods\…` → `waffen/<key>/` + `game/assets/waffen/` (PR #6) | LOD0 ≤15k/30k, 2K | in PR #6 | WZ → WD, QS |
+| MP9 (B&T, 32 Anbauteile) | FO4-Mod „MP9 Pack“ (Nexus 110809, FafnyB) über Lords MP9_Kit; Animationsvorlage 7DtD-SMG (TFP); Werte von Lord | 🔴 Modell und Animationsvorlage nur privat · 🟢 Werte | `I:\7 Days Mods\…MP9_Kit` → `game/assets/waffen/mp9/` (PR #6, 8f7dddf) | 32 Anbauteile | in PR #6 | WZ → WD, QS |
+
+Alle roten Dateien einzeln: `docs/LIZENZ_ROT.txt` (Prüfung `tools/waffen/rot_pruefen.sh`, Branch von PR #6).
 
 Nicht übernommen (🔴, nur Info): iiMothMan, Pants (7DtD-Mods), Misriah (hkx), Revolvers of the Wasteland (FO4); P90 = NC.
 
@@ -97,3 +100,4 @@ Ablage jeweils `I:\LordSurvival\_quellen\texturen\fab_gratis\<paket>\`. Status b
 | 6.12. 16:28 | Katalog angelegt; Bestand und erwartete Fab-Liste erfasst | AS, UE, AR, WD, WZ, TA, VFX, WELT, SPIEL, UI, QS |
 | 6.12. 16:29 | Stand Asset-Thread: Händler v3, Zombie-Clips umfallen/liegen 1–4, AAB mit VAT/Gore, Rotbuche nicht begonnen | – (nur Katalog) |
 | 6.12. 16:30 | Waffen-Rolle: Griffposen aus xidePunk `AS_Rifle_Idle_Pose` eingebaut; Wunsch Boxer-/Nahkampf-Idle (Mixamo) | – (nur Katalog) |
+| 6.12. 16:52 | WZ: MP9 fertig (rot, PR #6), Malorian als rot bestätigt, Liste docs/LIZENZ_ROT.txt | WD, QS |
