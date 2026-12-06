@@ -38,7 +38,7 @@ public sealed class Seating
         ["Sessel"] = SeatKind.Sessel, ["Ohrensessel"] = SeatKind.Sessel,
         ["Sofa"] = SeatKind.Sofa, ["Couch"] = SeatKind.Sofa,
         ["Bank"] = SeatKind.Bank, ["Sitzbank"] = SeatKind.Bank, ["Parkbank"] = SeatKind.Bank, ["Eckbank"] = SeatKind.Bank,
-        ["Truhenbank"] = SeatKind.Bank, ["Küchenbank"] = SeatKind.Bank, ["Wandbank"] = SeatKind.Bank,
+        ["Truhenbank"] = SeatKind.Bank, ["Küchenbank"] = SeatKind.Bank,   // „Wandbank“ (fab bank_holz, 0,21 m tief) bewusst nicht: Maßstab M-08, nur Deko
         ["Kanapee"] = SeatKind.Sofa,   // fab_moebel sofa_polster: Stil-Kanapee, 0,62 m tief, 2 Plätze (Maßstab-Wächter)
         ["Hocker"] = SeatKind.Hocker, ["Barhocker"] = SeatKind.Hocker,
     };
