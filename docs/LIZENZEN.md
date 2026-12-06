@@ -25,5 +25,7 @@ Gekaufte Profi-Modelle (spätere Endfassung, Lords Entscheidung) kommen mit Rech
 | `game/assets/waffen/malorian/malorian_werte.json`, `rainier_ak_werte.json` | Werte, Anbauteil-Werte, Rezepte, Forschung | Lords eigene Mod-Werte | eigenes Werk | – | 6.12.2026 |
 | alle übrigen Modelle, Shader, Texturen aus Code, Karten, Texte | Gelände, Häuser, Bäume, Gras, Himmel, Wasser, Händler, Ersatz-Zombiefigur | eigenes Werk (LordSurvival) | eigenes Werk | – | – |
 
-Kein Inhalt aus 7 Days to Die, Undead Legacy oder anderen Spielen. Prüfsummen der Quellpakete stehen in `lordsurvival/assets/zombies/LIESMICH.md`.
+Grundsätzlich kein Inhalt aus 7 Days to Die, Undead Legacy oder anderen Spielen. Ausnahme nach Lords Auftrag vom 6.12.2026 (Übernahme seiner 7DtD-Waffen-Mods, reines Privatprojekt): die oben mit ROT markierten Teile. Sie sind nur privat nutzbar und müssen vor jeder Weitergabe ersetzt werden, auch an Mitspieler. Alle roten Dateien stehen einzeln in `docs/LIZENZ_ROT.txt`; finden mit `grep -v '^#' docs/LIZENZ_ROT.txt`, prüfen ob alle noch da sind mit `tools/waffen/rot_pruefen.sh`.
+
+Prüfsummen der Quellpakete stehen in `lordsurvival/assets/zombies/LIESMICH.md`.
 Umwandlung ins Spiel: `tools/zombies/import_zombies.gd` (15 Bilder/s, Texturen GPU-komprimiert, Normale oktaedrisch).
