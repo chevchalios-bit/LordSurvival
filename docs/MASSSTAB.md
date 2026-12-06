@@ -84,7 +84,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Tisch | 0,72 bis 0,78 m hoch | 0,75 | ok |
 | Sitzhöhe Stuhl, Bank | 0,42 bis 0,48 m | Stuhl 0,46, Bank 0,45 (Seating.cs) | ok |
 | Sitzhöhe Sessel, Sofa | 0,38 bis 0,45 m | 0,42 | ok |
-| Sitztiefe | Stuhl ≥ 0,38, Bank ≥ 0,35, **Sofa 0,80 bis 1,00 m Gesamttiefe** | Fab sofa_holz **0,55** tief, bank_holz **0,29** tief | **P2 M-08** |
+| Sitztiefe | Stuhl ≥ 0,38, Bank mit Lehne ≥ 0,35, Bank ohne Lehne 0,25 bis 0,35, **Sofa 0,80 bis 1,00 m Gesamttiefe** | Fab sofa_holz **0,55** tief, bank_holz **0,29** tief | **P2 M-08** |
 | Augenhöhe sitzend | 1,15 bis 1,25 m | Sitz + 0,74 = 1,16 bis 1,20 | ok |
 | Sofa Breite | 2 bis 3 Felder | 2,0 (Generator), Fab 1,78 | ok |
 | Bett | 2,0 × 0,9 bis 2,0 × 1,8, Liegefläche 0,45 bis 0,60 hoch | 2,0 × 1,4 × 0,55 | ok |
