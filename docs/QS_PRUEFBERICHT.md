@@ -100,3 +100,20 @@ Bestätigt gegen die vorab gemeldeten Vorgaben: Wasser im Generator mit Versions
 | Nr | Prio | Kapitel / Zeile | Befund | Korrektur |
 |---|---|---|---|---|
 | QS-A13 | P1 | 05 Gewinnung, Z. 311 („Holz, Stein, Lehm, Erze, Brennstoffe und Schrott nach Material, Werkzeugklasse, Fertigkeit und Abbaustufe auszahlen“) | Vom Beta-Test gemeldet, im Code bestätigt: Bäume lassen sich nicht fällen, und zerstörte Hausteile, Möbel oder Wracks geben keinen Werkstoff. Holz und Schrott kommen nur aus Beute, vom Händler und einmalig unter losen Brettern. Nur Stein und Lehm entstehen beim Graben | Bäume fällen (Axt besser als Machete, Faust kaum), Baumstumpf bleibt, Holz nach Baumgröße; zerschlagene Bauteile, Möbel und Wracks geben Holz, Schrott, Stein nach Material; Ertrag nach Werkzeug und Qualität; gespeichert |
+
+## Nachprüfung M2-0.31.0-cp (`4074ebd`, 06.12.2026)
+
+Bestätigt: **B9** (Kapitelangabe 11b), **B10** (`docs/LIZENZEN.md`), Test-Zombies nach 04a/10e (8 Varianten, zwei Detailstufen, ein MultiMesh je Variante und Stufe, Tempo an die Bewegung gekoppelt, Vorschaubilder in `lordsurvival/bilder/M2-0.31.0-cp/`). Abnahme Grafiker/Performance bleibt bis zum PC-Test offen.
+
+### Vorgaben für M2-27 Blockwelt (vor Beginn geprüft)
+
+| Nr | Prio | Zeile | Hinweis |
+|---|---|---|---|
+| QS-B11 | P2 | 13d Priorisierung, Z. 1027 | M2-27 ist als P0 eingetragen. P0 heißt laut v17 Datenverlust, Absturz oder nicht baubarer Stand. Eine große Erweiterung ist P1 (nächster spielbarer Meilenstein). Ist es Lords ausdrücklicher Wunsch, das so zu vermerken |
+| QS-B12 | P1 | 13e Abnahme, Z. 1089 | Neue Gebäudearten brauchen die Abnahme von Designer, Grafiker, **Performance** und Beta. In M2-27 fehlen Performance und Grafiker in „Abnahme durch“ |
+| QS-B13 | P2 | Board M2-11 | M2-11 („Voxel nur bei Bedarf, Entscheidung Lord“) ist durch Lords Entscheidung zu M2-27 überholt und sollte darin aufgehen |
+| Vorgabe | – | 04, Z. 215–227 | Terrain und geformte Blöcke unterscheiden; Kopieren von Form/Drehung, Vorschau, Varianten, Farbe, Texturseiten, Materialstufen. Statik aus Masse, Tragfähigkeit, Nachbarschaft. Probe: belastete Plattform über einer **Chunkgrenze**, Stütze entfernen, Region neu laden |
+| Vorgabe | – | 04a, Z. 237; 04b, Z. 259 | Raster nur für die Zerstörbarkeit: Gelände, Böschungen, Straßenränder bleiben natürlich, Bruchflächen zeigen Innenmaterial; Licht reagiert auf entfernte Wände |
+| Vorgabe | – | 09, Z. 387 | POI mit Schwierigkeit, Zugängen, alternativen Wegen, Auslösern, Schlafgruppen, Endbereich und Beute; alle bestehenden Aufträge, Bunker, Keller, Treppen müssen in der Blockwelt erhalten bleiben |
+| Vorgabe | – | 10, Z. 463; 10e, Z. 583 | Wege nach Blockänderungen lokal neu bewerten; Zombies schlagen Blöcke ein; Leistung bei 600 Zombies trotz Blockänderungen (Messung) |
+| Vorgabe | – | 01 Probe, Z. 69; 13, Z. 939 | Gleicher Seed = gleiche Welt; neue Generatorversion mit Migration oder sauberer Ablehnung alter Stände; Blockänderungen gespeichert und nach Neustart gleich |
