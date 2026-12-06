@@ -1,0 +1,292 @@
+{
+ "key": "m4blockii",
+ "name": "M4 Block II",
+ "kategorie": "Sturmgewehr",
+ "name_knoten": "M4BlockII",
+ "kit": "m4blockii",
+ "quelle_art": "bundle",
+ "quelle_bundle": "zz_UL_LordWaffen/Resources/Gewehre/m4blockii.unity3d (Lords fertige Mod); Texturen verlustfrei aus M4_Kit/Data/tex",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunMGT2M4BlockII",
+ "waffen_tag": "modsM4BlockII",
+ "eigene_props_praefix": [
+  "Aussen",
+  "M4b"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (m4blockii.unity3d); Modell Sketchfab 'M4 Block II'",
+ "materialart": {
+  "M4_Glass": "glass",
+  "M4_Dot": "dot"
+ },
+ "materialwerte": {
+  "M4_Glass": {
+   "kind": "glass",
+   "color": [
+    0.55,
+    0.62,
+    0.66,
+    0.18
+   ]
+  },
+  "M4_Dot": {
+   "kind": "dot",
+   "emit": [
+    1.0,
+    0.1,
+    0.06
+   ]
+  }
+ },
+ "oberflaeche": {
+  "M4_Grip": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Vordergriff Kunststoff; Ober-/Unterteil (Aluminium) und Rest automatisch.",
+ "knoten": {
+  "M4B_m4_m4recv_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "M4B_m4_Trigger_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "M4B_m4_Action_Mesh": [
+   "Ladehebel",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "M4B_m4_m4bolt_Mesh": [
+   "Verschluss",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "M4B_m4_m4mag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "M4B_m4_m4rsup_Mesh": [
+   "Kimme_Hochgeklappt",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M4B_m4_m4rsfold_Mesh": [
+   "Kimme_Abgeklappt",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M4B_m4_m4seotech_Mesh": [
+   "Visier_EOTech",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M4B_m4_m4supp_Mesh": [
+   "Schalldaempfer",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M4B_m4_m4grip_Mesh": [
+   "Vordergriff",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M4B_m4_m4torch_Mesh": [
+   "Lampe",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Ladehebel": [
+   0.0,
+   0.0966,
+   -0.2093
+  ],
+  "Magazin": [
+   0.0,
+   0.0,
+   -0.0452
+  ]
+ },
+ "anbau": {
+  "Kimme_Hochgeklappt": {
+   "platz": "kimme",
+   "standard": true,
+   "hinweis": "Klappkimme hochgeklappt (Standard)"
+  },
+  "Kimme_Abgeklappt": {
+   "platz": "kimme",
+   "hinweis": "Klappkimme abgeklappt, erscheint mit modM4BlockIIEOTech"
+  },
+  "Visier_EOTech": {
+   "platz": "oben",
+   "hinweis": "EOTech-Holosight (modM4BlockIIEOTech), klappt die Kimme ab"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung",
+   "hinweis": "Schalldaempfer (modM4BlockIISuppressor), Muendung -> Marker Muendung_Schalldaempfer"
+  },
+  "Vordergriff": {
+   "platz": "unten",
+   "hinweis": "Vordergriff (modM4BlockIIForegrip), linke Hand an den Griff"
+  },
+  "Lampe": {
+   "platz": "seite",
+   "hinweis": "Waffenlampe (modM4BlockIILight), Licht an Marker Lichtpunkt_Lampe"
+  }
+ },
+ "mods": {
+  "modM4BlockIIEOTech": {
+   "art": "visier",
+   "platz": "oben",
+   "knoten": [
+    "Visier_EOTech",
+    "Kimme_Abgeklappt"
+   ],
+   "wirkung": "M4bShow m4_s_eotech+m4_rs_fold, M4bHide m4_rs_up"
+  },
+  "modM4BlockIISuppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Muendung -> Marker Muendung_Schalldaempfer"
+  },
+  "modM4BlockIIForegrip": {
+   "art": "griff",
+   "platz": "unten",
+   "knoten": [
+    "Vordergriff"
+   ],
+   "wirkung": "Linke Hand + Arm zum Griff (M4bGripHold)"
+  },
+  "modM4BlockIILight": {
+   "art": "lampe",
+   "platz": "seite",
+   "knoten": [
+    "Lampe"
+   ],
+   "wirkung": "Lampe, linke Hand haelt sie (M4bLightHold)"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0347,
+   0.2485
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0,
+   0.0347,
+   0.3701
+  ],
+  "Visier_Kimme": [
+   0.0002,
+   0.087,
+   -0.1598
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0846,
+   0.1343
+  ],
+  "Visierpunkt_Reflex": [
+   0.0,
+   0.0927,
+   -0.1075
+  ],
+  "Montage_Oben": [
+   0.0,
+   0.0997,
+   -0.1164
+  ],
+  "Lichtpunkt_Lampe": [
+   0.0368,
+   0.0352,
+   0.2418
+  ],
+  "Magazinloesehebel": [
+   -0.0192,
+   0.0286,
+   -0.1613
+  ],
+  "Hand_L": [
+   -0.017,
+   0.012,
+   0.1
+  ],
+  "Hand_L_Magazin": [
+   0.0,
+   -0.1245,
+   -0.0632
+  ],
+  "Hand_L_Vordergriff": [
+   0.0,
+   -0.02,
+   0.136
+  ],
+  "Abzug": [
+   0.0,
+   -0.015,
+   -0.13
+  ],
+  "Spannhebel_Griff": [
+   0.0,
+   0.055,
+   -0.195
+  ],
+  "Auswurf": [
+   0.015,
+   0.05,
+   -0.08
+  ]
+ },
+ "geschaetzt": [
+  "Hand_L",
+  "Hand_L_Vordergriff",
+  "Auswurf",
+  "Spannhebel_Griff"
+ ],
+ "ablaeufe": {
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Reload_time vom Grundspiel-Tactical-AR geerbt; M4bReloadHand .13/.3"
+  },
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Verschluss je Schuss (M4Extras.dll)"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Taste Waffe inspizieren - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile mit Steckplatz und Werten. Grundspiel-Visiere/Schalldaempfer/Muendung/Magazine/Schaft gesperrt (noScopes, noSilencer, noVan*), eigene Teile per M4bShow/M4bHide (M4Extras.dll).",
+ "hinweis_marker": "Muendungen (M4bMuzzle), Diopterloch-Mitte und Kornspitze aus Lords items.xml-Messung, Magazinboden (M4bMagRef), Hand_L (M4bGripPoint, Lords Schaetzwert), Lichtpunkt aus dem Prefab, EOTech-Mitte aus der Geometrie; Abzug gemessen, Ladehebelgriff/Vordergriffhand/Auswurf geschaetzt.",
+ "lizenz": {
+  "modell": "Sketchfab 'M4 Block II' (Urheber/Lizenz nicht geprueft, privat ok): GELB",
+  "texturen": "aus demselben Modell: GELB",
+  "animationen": "keine uebernommen (Izayo-M4-Clips ROT)",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "fremdmarken": "Colt M4, EOTech (Namen); Gravuren im Bild pruefen"
+}

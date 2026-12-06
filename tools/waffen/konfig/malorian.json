@@ -531,5 +531,10 @@
   "Schalldaempfer_LangerLauf": [
    "Lauf_Verlaengert"
   ]
- }
+ },
+ "oberflaeche": {
+  "griff_Wood_MAL_Grip": "holz",
+  "*MAL_Grip": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec)."
 }

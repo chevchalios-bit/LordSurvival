@@ -999,5 +999,10 @@
    "material": "P9_Rnd"
   }
  ],
- "hinweis_abgleich": "6.12. Abgleich mit Lords fertiger Mod (p90.unity3d): dort sitzen 50 einzelne Patronen im durchsichtigen Magazin (P9Rnd_00..49, je 406 Dreiecke), im Kit fehlten sie -> aus dem Bundle uebernommen als Patrone_00..49 unter dem Magazin (einzeln ausblendbar fuer den Fuellstand)."
+ "hinweis_abgleich": "6.12. Abgleich mit Lords fertiger Mod (p90.unity3d): dort sitzen 50 einzelne Patronen im durchsichtigen Magazin (P9Rnd_00..49, je 406 Dreiecke), im Kit fehlten sie -> aus dem Bundle uebernommen als Patrone_00..49 unter dem Magazin (einzeln ausblendbar fuer den Fuellstand).",
+ "oberflaeche": {
+  "P9_Body*": "kunststoff",
+  "P9_Mag*": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec)."
 }

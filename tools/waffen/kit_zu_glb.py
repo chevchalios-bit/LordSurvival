@@ -1,7 +1,7 @@
 """Allgemeiner Umwandler: Lords 7DtD-Waffen-Kit -> game/assets/waffen/<key>/ (siehe game/assets/waffen/LIESMICH.md).
 Aufruf: python3 -I kit_zu_glb.py <konfig.json> <Kit-Wurzel (Kopie von I:\\7 Days Mods)> <Zielordner>
 Konfig: siehe tools/waffen/konfig/*.json. Godot-Raum: Meter, Y oben, Lauf -Z, rechts +X."""
-import sys, os, io, json, math, numpy as np
+import fnmatch,sys, os, io, json, math, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit_lesen import obj_lesen, obj_zu_godot, unity_zu_godot, quat_unity_zu_godot, entdoppeln
 from glb_schreiben import GLB
@@ -52,7 +52,25 @@ def konvertiere(D,SG,N,E,basis_name,unter,pm={}):
         dl=lin(d[...,:3]); pd,ps=hell(dl),hell(sp); oms=1-sp.max(-1); a=0.04; b=pd*oms/(1-a)+ps-2*a; c=a-ps
         met=np.where(ps<a,0.0,np.clip((-b+np.sqrt(np.maximum(b*b-4*a*c,0)))/(2*a),0,1))
         bcD=dl*(oms/(1-a)/np.maximum(1-met,1e-4))[...,None]; bcS=(sp-a*(1-met)[...,None])/np.maximum(met,1e-4)[...,None]
-        basis=srgb(bcD+(bcS-bcD)*(met*met)[...,None]); rau=1-gloss
+        basis=srgb(bcD+(bcS-bcD)*(met*met)[...,None])
+        # TA-Regel 6.12. (Optik-Thread): Metall nur auf Metallteilen, Rauheit aus Gloss mit 1-gloss^0,8, Untergrenzen je Werkstoff,
+        # Nichtmetall: Albedo = reine Diffuse (keine Spec-Farbe einmischen -> kein rosa Lack), Specular bleibt 0,5.
+        rau=1-np.power(np.clip(gloss,0,1),0.8)
+        # 'oberflaeche' in der Konfig: {Muster: metall|blank|holz|kunststoff|gummi|stoff}, fnmatch auf den Materialnamen, erstes Muster gewinnt.
+        # Noetig, weil die Spec-Karten der Kits Metall und Kunststoff nicht sauber trennen (z. B. Mossberg-Polymerschaft mit heller Spec).
+        _mn=basis_name[len(key)+1:] if basis_name.startswith(key+'_') else basis_name
+        art_o=next((v for m_,v in K.get('oberflaeche',{}).items() if fnmatch.fnmatchcase(_mn,m_)),None)
+        # Holz/Lack erkennen: Diffuse farbig (braun/roetlich), Spec grau -> Nichtmetall. Bei diesen Kits ist die Spec auf Metall
+        # eine (graue oder farbige) Kopie der Diffuse; auf Holz bleibt sie grau. Kunststoff/Gummi je Material per 'oberflaeche' setzen.
+        dd=d[...,:3]; sat_d=dd.max(-1)-dd.min(-1); sat_s=sp.max(-1)-sp.min(-1)
+        holz=(sat_d>0.025)&(dd[...,0]>dd[...,2]*1.35)&(sat_s<0.015)
+        ist_met=((met>=0.5)&~holz) if art_o is None else np.full(met.shape,art_o in ('metall','blank'))
+        blank=(art_o=='blank') if art_o else (lin(d[...,:3]).max(-1)>0.35)
+        rau_min_met=np.where(blank,0.28,0.42)
+        rau_min_nm={'gummi':0.8,'stoff':0.85,'holz':0.55,'kunststoff':0.5}.get(art_o,0.55)
+        rau=np.where(ist_met,np.maximum(rau,rau_min_met),np.maximum(rau,rau_min_nm))
+        met=np.where(ist_met,np.clip(met,0.75,0.9),0.0)
+        basis=np.where(ist_met[...,None],basis,d[...,:3])
     else:
         basis=d[...,:3]; met=np.full(alpha.shape,pm.get('metal',0.0)); rau=np.full(alpha.shape,1-pm.get('gloss',0.5))
     out={}
@@ -96,6 +114,7 @@ def material(name):
     pm=packmat.get(name,{}); art=K.get('materialart',{}).get(name,pm.get('kind','metal'))
     D=lade(name+'_D.png','RGBA',grenze=MAXT if name in KOERPER_MATS else K.get('max_textur_anbau',MAXT))
     E_ret=None
+    if art=='dot' and D is not None and max(D.size)<=8: D=None   # 4x4-Farbflaeche aus dem Bundle -> flacher Leuchtpunkt (Farbe aus materialwerte.emit)
     if D is None and art=='cutout':   # Absehen (z. B. RET_Dot.png ohne _D): Bild = Farbe+Alpha und Leuchten
         D=lade(name+'.png','RGBA')
         if D is not None: E_ret=Image.fromarray((np.asarray(D,dtype=np.float32)[...,:3]*(np.asarray(D,dtype=np.float32)[...,3:]/255)).astype(np.uint8))

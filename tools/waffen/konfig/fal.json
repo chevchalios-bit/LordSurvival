@@ -454,5 +454,11 @@
   "texturen": "aus derselben Mod: ROT",
   "animationen": "Vorlage aus Lords Kit (7DtD-Grundspiel-Ableitung): ROT, nur Timing",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
- }
+ },
+ "oberflaeche": {
+  "FAL_Grip": "kunststoff",
+  "FAL_Stock": "kunststoff",
+  "FAL_Handguard": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec)."
 }

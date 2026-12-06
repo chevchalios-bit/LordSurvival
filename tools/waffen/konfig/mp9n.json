@@ -639,5 +639,14 @@
  "waffen_tag": "modsMP9N",
  "weglassen": [],
  "hinweis_abgleich": "Direkt aus Lords fertiger Mod (Bundle-Prefab MP9N). Gehaeuse Original-Modell ~141k Dreiecke (Standardausstattung) - ueber dem TA-Rahmen 100k; nicht reduziert (Lord: nur als allerletztes Mittel), an TA gemeldet.",
- "pack_json": "pack.json"
+ "pack_json": "pack.json",
+ "oberflaeche": {
+  "*Foregrip_*": "kunststoff",
+  "*MP9_Lower*": "kunststoff",
+  "*MP9_Stock": "kunststoff",
+  "*MP9_Mag_*": "kunststoff",
+  "*Presspad*": "gummi",
+  "*Wire_Kit": "gummi"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec)."
 }

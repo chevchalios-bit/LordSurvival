@@ -646,7 +646,32 @@
     "SideRotation": "0,0,0",
     "SideScale": ".8,.8,.8"
    },
-   "hinweis": "Normale Waffenlampe (Grundspiel-Anbauteil) unter dem Rahmen (Marker Schiene_Unten), Lichtkegel vorn, kein eigenes Modell im Kit"
+   "hinweis": "Normale Waffenlampe (Grundspiel-Anbauteil) unter dem Rahmen (Marker Schiene_Unten), Lichtkegel vorn, kein eigenes Modell im Kit",
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "0.0000,0.0128,0.1098",
+     "pos_godot": [
+      0.0,
+      0.0128,
+      -0.1098
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "0.0000,0.0128,0.1098",
+     "active": "false",
+     "pos_godot": [
+      0.0,
+      0.0128,
+      -0.1098
+     ]
+    }
+   ]
   }
  },
  "varianten": {},

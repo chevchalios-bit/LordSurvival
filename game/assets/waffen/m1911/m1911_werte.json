@@ -1524,7 +1524,55 @@
     "SideRotation": "0,0,0",
     "SideScale": ".8,.8,.8"
    },
-   "hinweis": null
+   "hinweis": null,
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "0.0000,-0.0091,0.1313",
+     "pos_godot": [
+      0.0,
+      -0.0091,
+      -0.1313
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "0.0000,-0.0091,0.1313",
+     "active": "false",
+     "pos_godot": [
+      0.0,
+      -0.0091,
+      -0.1313
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "0.0000,0.0139,0.1118",
+     "pos_godot": [
+      0.0,
+      0.0139,
+      -0.1118
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "0.0000,0.0139,0.1118",
+     "active": "false",
+     "pos_godot": [
+      0.0,
+      0.0139,
+      -0.1118
+     ]
+    }
+   ]
   }
  },
  "varianten": {},

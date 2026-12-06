@@ -1,0 +1,180 @@
+{
+ "key": "ar181",
+ "name": "AR 181",
+ "kategorie": "Sturmgewehr",
+ "name_knoten": "AR181",
+ "kit": "ar181",
+ "quelle_art": "bundle",
+ "quelle_bundle": "zz_UL_LordWaffen/Resources/Gewehre/ar181.unity3d (Lords fertige Mod); Texturen verlustfrei aus AR181_Kit/Data/tex",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunMGT2AR181",
+ "waffen_tag": "modsAR181",
+ "eigene_props_praefix": [
+  "Aussen",
+  "AR181"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (ar181.unity3d, Modell AR-181_01.fbx, Herkunft in Lords Mod nicht vermerkt)",
+ "knoten": {
+  "AR181_ar181_ar181body_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "AR181_ar181_ar181ch_Mesh": [
+   "Ladehebel",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "AR181_ar181_ar181mag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "AR181_ar181_ar181sightreflex_Mesh": [
+   "Kimme",
+   "Gehaeuse",
+   "teil"
+  ],
+  "AR181_ar181_ar181mzsupp_Mesh": [
+   "Schalldaempfer",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Ladehebel": [
+   -0.0008,
+   0.0595,
+   -0.0038
+  ],
+  "Magazin": [
+   0.0,
+   -0.0649,
+   0.005
+  ]
+ },
+ "anbau": {
+  "Schalldaempfer": {
+   "platz": "muendung",
+   "hinweis": "Schalldaempfer (modAR181Suppressor), Muendung um 0,17753 m nach vorn (AR181MuzzleLen)"
+  }
+ },
+ "mods": {
+  "modAR181Suppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "AR181Show ar181_mz_supp, Muendung -> Marker Muendung_Schalldaempfer"
+  },
+  "modAR181Reflex": {
+   "art": "visier",
+   "platz": "oben",
+   "knoten": [],
+   "wirkung": "Ohne Wirkung: Lord hat die Kimme am 17.11.2026 fest eingebaut (Knoten Kimme); Teil bleibt nur fuer alte Spielstaende definiert, kein Rezept"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0612,
+   0.2774
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0,
+   0.0612,
+   0.4549
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.124,
+   -0.077
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.1218,
+   0.2457
+  ],
+  "Montage_Oben": [
+   0.0,
+   0.1054,
+   -0.0843
+  ],
+  "Magazinloesehebel": [
+   -0.02,
+   0.02,
+   -0.05
+  ],
+  "Hand_L_Magazin": [
+   0.0,
+   -0.167,
+   0.008
+  ],
+  "Spannhebel_Griff": [
+   0.02,
+   0.06,
+   0.03
+  ],
+  "Abzug": [
+   0.0,
+   -0.01,
+   -0.13
+  ],
+  "Hand_L": [
+   0.0,
+   0.02,
+   0.12
+  ],
+  "Auswurf": [
+   0.025,
+   0.06,
+   -0.06
+  ]
+ },
+ "geschaetzt": [
+  "Spannhebel_Griff",
+  "Abzug",
+  "Hand_L",
+  "Auswurf"
+ ],
+ "ablaeufe": {
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Reload_time vom Grundspiel-Tactical-AR geerbt"
+  },
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile mit Steckplatz und Werten. Grundspiel-Visiere/Schalldaempfer/Muendung/Magazine/Schaft gesperrt (noScopes, noSilencer, noVan*).",
+ "hinweis_marker": "Muendung (AR181Muzzle + AR181MuzzleLen), Kimmenkerbe (0/0,124/-0,077) und Ringkorn-Mitte (0/0,1218/0,2457) aus Lords items.xml-Messung, Montage/Magazinloesehebel aus dem Prefab; Abzug, Hand_L, Ladehebelgriff, Auswurf geschaetzt.",
+ "hinweis_modell": "Sehr einfaches Modell (4.584 Dreiecke mit allen Teilen) - Detail wie in Lords Mod, nichts reduziert.",
+ "lizenz": {
+  "modell": "AR-181_01.fbx, Herkunft in Lords Mod nicht vermerkt: GELB (unbekannt, privat ok)",
+  "texturen": "aus demselben Paket: GELB",
+  "animationen": "keine uebernommen (Izayo-M4-Clips ROT)",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "fremdmarken": "Armalite AR-18/AR-180 (Name)"
+}

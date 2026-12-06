@@ -895,42 +895,15 @@ game/assets/waffen/mossberg590/mossberg590_MOS_RearSight_orm.png
 game/assets/waffen/mossberg590/mossberg590_MOS_Receiver_albedo.png
 game/assets/waffen/mossberg590/mossberg590_MOS_Receiver_normal_gl.png
 game/assets/waffen/mossberg590/mossberg590_MOS_Receiver_orm.png
-game/assets/waffen/mossberg590/mossberg590_MOS_RetCircleDot_albedo.png
-game/assets/waffen/mossberg590/mossberg590_MOS_RetCircleDot_emission.png
-game/assets/waffen/mossberg590/mossberg590_MOS_RetCircleDot_orm.png
 game/assets/waffen/mossberg590/mossberg590_MOS_RetDot_albedo.png
 game/assets/waffen/mossberg590/mossberg590_MOS_RetDot_emission.png
 game/assets/waffen/mossberg590/mossberg590_MOS_RetDot_orm.png
-game/assets/waffen/mossberg590/mossberg590_MOS_RetSepCircleDot_albedo.png
-game/assets/waffen/mossberg590/mossberg590_MOS_RetSepCircleDot_emission.png
-game/assets/waffen/mossberg590/mossberg590_MOS_RetSepCircleDot_orm.png
-game/assets/waffen/mossberg590/mossberg590_MOS_RetUH1_albedo.png
-game/assets/waffen/mossberg590/mossberg590_MOS_RetUH1_emission.png
-game/assets/waffen/mossberg590/mossberg590_MOS_RetUH1_orm.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SAimpoint_albedo.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SAimpoint_normal_gl.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SAimpoint_orm.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SEotech_albedo.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SEotech_normal_gl.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SEotech_orm.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SHolosun_albedo.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SHolosun_normal_gl.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SHolosun_orm.png
 game/assets/waffen/mossberg590/mossberg590_MOS_SMepro_albedo.png
 game/assets/waffen/mossberg590/mossberg590_MOS_SMepro_normal_gl.png
 game/assets/waffen/mossberg590/mossberg590_MOS_SMepro_orm.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SMro_albedo.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SMro_normal_gl.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SMro_orm.png
 game/assets/waffen/mossberg590/mossberg590_MOS_SNcstar_albedo.png
 game/assets/waffen/mossberg590/mossberg590_MOS_SNcstar_normal_gl.png
 game/assets/waffen/mossberg590/mossberg590_MOS_SNcstar_orm.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SRomeo_albedo.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SRomeo_normal_gl.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SRomeo_orm.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SUh1_albedo.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SUh1_normal_gl.png
-game/assets/waffen/mossberg590/mossberg590_MOS_SUh1_orm.png
 game/assets/waffen/mossberg590/mossberg590_MOS_StPistol_albedo.png
 game/assets/waffen/mossberg590/mossberg590_MOS_StPistol_normal_gl.png
 game/assets/waffen/mossberg590/mossberg590_MOS_StPistol_orm.png
@@ -974,8 +947,6 @@ game/assets/waffen/svd/svd_anim_vorlage.json
 game/assets/waffen/svd/svd_boden.glb
 game/assets/waffen/svd/svd_boden_lod2.glb
 game/assets/waffen/mp9n/mp9n.glb
-game/assets/waffen/mp9n/mp9n_M9_Glass_albedo.png
-game/assets/waffen/mp9n/mp9n_M9_Glass_orm.png
 game/assets/waffen/mp9n/mp9n_M9_MP9_MP9_Barrel_albedo.png
 game/assets/waffen/mp9n/mp9n_M9_MP9_MP9_Barrel_normal_gl.png
 game/assets/waffen/mp9n/mp9n_M9_MP9_MP9_Barrel_orm.png
@@ -1126,3 +1097,97 @@ game/assets/waffen/mp9n/mp9n_M9_Ret_UH1_orm.png
 game/assets/waffen/mp9n/mp9n_anim_vorlage.json
 game/assets/waffen/mp9n/mp9n_boden.glb
 game/assets/waffen/mp9n/mp9n_boden_lod2.glb
+game/assets/waffen/m249/m249.glb  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Barska_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Barska_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Barska_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Box_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Box_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Box_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Brake_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Brake_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Brake_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Brass_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Brass_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Brass_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_BulletHP_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_BulletHP_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_BulletHP_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Bullet_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Bullet_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Bullet_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Casing_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Casing_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Casing_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Combo_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Combo_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Combo_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_EOTech_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_EOTech_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_EOTech_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Kobra_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Kobra_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Kobra_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Laser_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Laser_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Laser_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Light_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Light_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Light_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Link_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Link_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Link_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Metal_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Metal_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Metal_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_MicroT1_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_MicroT1_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_MicroT1_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockAdapter_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockAdapter_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockAdapter_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockCombat_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockCombat_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockCombat_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockHeavy_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockHeavy_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockHeavy_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockModern_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockModern_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockModern_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockSkel_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockSkel_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_StockSkel_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Stock_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Stock_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Stock_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_SuppCover_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_SuppCover_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_SuppCover_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_SuppTac_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_SuppTac_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_SuppTac_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Supp_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Supp_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_Supp_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_T1Mount_albedo.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_T1Mount_normal_gl.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_SW_T1Mount_orm.png  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_anim_vorlage.json  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_boden.glb  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/m249/m249_boden_lod2.glb  Fallout-4-Mod Combined Arms NV + TFP-M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60.glb  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_RS2M60_Ammo_albedo.png  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_RS2M60_Ammo_normal_gl.png  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_RS2M60_Ammo_orm.png  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_RS2M60_Box_albedo.png  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_RS2M60_Box_normal_gl.png  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_RS2M60_Box_orm.png  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_RS2M60_Gun_albedo.png  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_RS2M60_Gun_normal_gl.png  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_RS2M60_Gun_orm.png  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_RS2M60_Silencer_albedo.png  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_RS2M60_Silencer_orm.png  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_anim_vorlage.json  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_boden.glb  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
+game/assets/waffen/rs2m60/rs2m60_boden_lod2.glb  Fallout-4-Mod RS2-M60 + TFP-Schalldaempfer/M60-Vorlage
