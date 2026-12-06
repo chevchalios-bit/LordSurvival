@@ -358,8 +358,14 @@ public partial class ShapeMenu : UiWindow
             if (!string.IsNullOrEmpty(SizeText))
             {
                 var f = UiStyle.CondBold;
-                DrawStringOutline(f, new Vector2(5, 14), SizeText, HorizontalAlignment.Left, Size.X - 22, 12, 3, new Color(0, 0, 0, 0.8f));
-                DrawString(f, new Vector2(5, 14), SizeText, HorizontalAlignment.Left, Size.X - 22, 12, UiStyle.Ink);
+                var lines = SizeText.Split('\n');
+                for (int i = 0; i < lines.Length; i++)
+                {
+                    var at = new Vector2(5, 14 + i * 12);
+                    var col = i == 0 && lines.Length > 1 ? UiStyle.Gold : UiStyle.Ink;
+                    DrawStringOutline(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 13 : 11, 3, new Color(0, 0, 0, 0.8f));
+                    DrawString(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 13 : 11, col);
+                }
             }
         }
     }
@@ -370,10 +376,10 @@ public partial class ShapeMenu : UiWindow
     {
         var d = Blocks.All[(int)s];
         var m = Deg.Match(d.Name);
-        if (m.Success) return m.Groups[1].Value + "°";
         var (a, b) = Blocks.Bounds((int)s, Vector3.Zero, 0);
         var z = b - a;
-        return $"{Frac(z.X)}×{Frac(z.Y)}×{Frac(z.Z)}";
+        string size = $"{Frac(z.X)}×{Frac(z.Y)}×{Frac(z.Z)}";
+        return m.Success ? m.Groups[1].Value + "°\n" + size : size;   // Dachplatten/Rampen: Winkel und Maß (QS 6.12.)
     }
 
     private static string Frac(float v)
