@@ -36,7 +36,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - Messwerte immer gleich erheben: Helligkeit als Mittel-RGB im Ausschnitt, Farbe R/G und B/G, Lautheit ebur128.
 
 **Gemeinsame Maßstäbe (verbindlich für alle QS)**
-- Schattenseite ≥ 35 % der Lichtseite. Solange das Szenenlicht des TA das nicht schafft: Objekt ≥ Bodenschatten derselben Szene, der Rest ist Licht-P1 beim TA.
+- Schattenseite ≥ 35 % der Lichtseite, gemessen als Mittel-RGB im Ausschnitt. Seit TA-Licht v2 (6479f17, 19:51) gilt das wieder ohne Ausnahme. Wer 6479f17 nicht hat, rendert neu.
 - Neutralgrau ±8 % (R/G, B/G). Farben nach docs/OPTIK_BUDGET.md.
 - Ego-Waffe ≤ 100k Dreiecke (montierte Teile). Weltwaffe LOD1 50 %, LOD2 15 %. Reduzieren nur als letztes Mittel.
 - Platzhalter dürfen rein, wenn sie im Board und im Katalog „Platzhalter“ heißen. Ihr Material darf trotzdem nicht wie Plastik oder ohne Struktur aussehen.
