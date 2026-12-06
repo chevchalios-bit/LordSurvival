@@ -68,6 +68,7 @@ public sealed class Inventory
         ["bau_beton_block"] = new("bau_beton_block", "Betonblock", 9.0f, "Bauteil, setzen mit B"),
         ["bau_beton_boden"] = new("bau_beton_boden", "Betonboden", 4.0f, "Bauteil, setzen mit B"),
         ["bau_beton_wand"] = new("bau_beton_wand", "Betonwand", 4.0f, "Bauteil, setzen mit B"),
+        ["ziegel"] = new("ziegel", "Ziegel", 0.8f, "Werkstoff: gebrannter Lehm, für Ziegelbauteile"),
     };
 
     public readonly Dictionary<string, int> Items = new();
@@ -85,6 +86,20 @@ public sealed class Inventory
     {
         ["keule"] = 120, ["rohr"] = 200, ["machete"] = 300, ["schaufel"] = 250, ["spitzhacke"] = 250, ["vorschlaghammer"] = 300, ["axt"] = 260,
     };
+    /// <summary>Blockkatalog (Board M2-27): Bauteile aller Formen je Material als Gegenstände.</summary>
+    static Inventory()
+    {
+        var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f) };
+        foreach (var (key, name, mass) in mats)
+            for (int sh = 0; sh < LordSurvival.World.Blocks.Keys.Length; sh++)
+            {
+                string id = $"bau_{key}_{LordSurvival.World.Blocks.Keys[sh]}";
+                if (Defs.ContainsKey(id)) continue;
+                string shapeName = LordSurvival.World.Blocks.Names[sh];
+                Defs[id] = new ItemDef(id, $"{shapeName} ({name})", MathF.Round(mass * LordSurvival.World.Blocks.Share[sh] * 10f) / 10f, "Bauteil, setzen mit B");
+            }
+    }
+
     public static bool IsDurable(string id) => Durability.ContainsKey(id);
     public static string QualityName(int q) => q switch { 1 => "notdürftig", 2 => "einfach", 3 => "ordentlich", 4 => "gut", 5 => "hervorragend", _ => "meisterhaft" };
     /// <summary>Wirkung nach Qualität: Q1 0,93 … Q6 1,30.</summary>
