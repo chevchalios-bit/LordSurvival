@@ -12,6 +12,7 @@ Stand: 06.12.2026 · nach Masterdokument v18, Kapitel 13c–13e · gilt für akt
 | Game Designer | Claude-Rolle | Regeln, Balance, Zahlen aus dem Masterdokument in Daten umsetzen | Designnotizen in docs/design/ | Regelverhalten |
 | Programmierer (Entwicklungsagenten) | Claude-Rollen je Komponente | abgegrenzte Änderungen an genau einer Komponente | Code + passende Tests | – |
 | Grafiker | Claude-Rolle, später echte Assets | Modelle und Konzeptgrafiken nach 04a–04c (Oberfläche: UI-Designer, Optik: Technical Artist) | Modellliste, Vergleichsbilder | neue Modelle (Darstellungstest) |
+| Welt-Designer | Claude-Rolle (Thread „Zufallswelt mit Landschaft, Biomen und Wetter ausbauen“) | ganze Landschaft nach 01/01a/01d/01e/03/03a: Berge, Täler, Wälder, Seen, Flüsse, Dörfer, Städte, Gebäude; Welt immer stimmig und realistisch | Generator, Übersichtskarten, Stimmigkeitsbericht über 20 Seeds | Weltgenerator, Landschaft, Biome |
 | Technical Artist | Claude-Rolle | Optik und Bildqualität: Licht, Schatten, Shader, Materialien, Post, Himmel, Wetter (04a–04d, 10e); Asset-Pipeline (_quellen, 2K, Unreal-Export per Remote Control) | Shader, Materialien, Vergleichsbilder | jede optische Änderung (mit Performance) |
 | UI-Designer | Claude-Rolle | Oberfläche und HUD nach 12/12a, sehr stark nach Vorbild Undead Legacy mit eigenen Grafiken; Vergleichstafel je Fenster | Vergleichstafeln, Fensterentwürfe | jede Änderung an der Oberfläche |
 | VFX Artist | Claude-Rolle | Blut, Gore, Partikel, Decals, Staub, Splitter, Feuer, Rauch, Wasser nach 10f mit festen Obergrenzen; Plan: https://claude.ai/artifact/1ctxiSB7dwKK8CsGJYRPYZ | Effekte, vfx.json, Vorschaubilder | Effekte (zusammen mit Performance) |
@@ -35,6 +36,7 @@ Regeln:
 - Änderung an der Oberfläche: UI-Designer, Beta
 - Neue Effekte, Blut und Gore: VFX Artist, Performance, Beta
 - Optik, Licht, Shader, Materialien: Technical Artist, Performance, Beta
+- Weltgenerator, Landschaft, Biome: Welt-Designer, Controller, Beta
 - Meilenstein: alle Rollen, zuletzt der Auftraggeber
 
 ## Ablauf je Aufgabe

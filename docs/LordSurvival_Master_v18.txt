@@ -24,6 +24,8 @@ Stand 06.12.2026. Diese Fassung übernimmt die Vorgaben des Auftraggebers vom 06
 
 Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das Bildbudget sinkt von 8,33 ms auf rund 6,99 ms. Alle Einträge sind angepasst.
 
+01, 01e, 03 und 03a: Weltplan vom 06.12.2026: sieben Biome mit Gefahrenstufe nach außen und mit der Höhe, Landschaft aus Großform, Erosion, Flüssen, Seen und Wäldern, automatische Stimmigkeitsprüfung über 20 Seeds, Großwetterlage mit Ausprägung je Biom, Biomgefahren und Stürme ab Umsetzungsstufe W5. Neue Rolle Welt-Designer.
+
 01d und 04d: Alle Gebäude der Welt bestehen aus denselben herstellbaren Blöcken wie Spielerbauten. Es gibt keine fertigen Hausmodelle. Jede Gebäude- und POI-Art gibt es in drei Zuständen.
 
 04d: Mindestens so viele Blockvarianten wie im Vorbild, formgenaue Kollision für Blöcke, Möbel und Stationen, frei platzierbare Deko.
@@ -50,7 +52,7 @@ Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das 
 
 12a: Schnellleiste mit 10 Plätzen, Hauptmenü mit Hintergrundbild, Karte als Luftbild im Kartenfenster nach Vorbild. Die UI-Tafeln sind abgenommen.
 
-13e und 13f: Neue Rollen UI-Designer, VFX Artist und Technical Artist für Optik und Bildqualität. Der Beta-Test läuft in der Cloud und prüft auch die Optik anhand von Screenshots, der PC dient der Leistungsmessung. Entwicklungsstand und Reihenfolge aktualisiert.
+13e und 13f: Neue Rollen UI-Designer, VFX Artist, Welt-Designer und Technical Artist für Optik und Bildqualität. Der Beta-Test läuft in der Cloud und prüft auch die Optik anhand von Screenshots, der PC dient der Leistungsmessung. Entwicklungsstand und Reihenfolge aktualisiert.
 
 Änderungen in Version 17
 
@@ -90,9 +92,9 @@ Weltwahl
 
 Vorgefertigte Karten und reproduzierbare Zufallswelten unterstützen. Seed, Größe, Generatorversion, Höhenfeld, Wasser, Straßen, Städte, Bezirke und Händlerstandorte speichern. Geländeübergänge an Grundstücksgrenzen angleichen.
 
-Regionen
+Regionen · geändert in v18
 
-Wald, verbrannten Wald, Wüste, Schnee und Ödland mit eigenen Ressourcen, Gefahren, Geräuschen und Beuteprofilen ausstatten. Kartennebel, Höhenangabe, Wegpunkte, Gruppenmarker und Kompass synchronisieren.
+Wald, verbrannten Wald, Wüste, Schnee und Ödland mit eigenen Ressourcen, Gefahren, Geräuschen und Beuteprofilen ausstatten. Kartennebel, Höhenangabe, Wegpunkte, Gruppenmarker und Kompass synchronisieren. Ausgestaltet als sieben Biome nach 01e.
 
 Zeit
 
@@ -198,6 +200,36 @@ Abnahme
 
 Über mehrere Seeds kommt jede POI-Art in allen drei Zuständen vor. Jeder Zustand ist begehbar, Aufträge darin sind erfüllbar, und nach Speichern und Laden ist der Zustand gleich.
 
+01e Landschaft, Biome und Stimmigkeit · neu in v18
+
+Grundsatz
+
+Die Welt setzt sich immer stimmig und realistisch zusammen. Flüsse fließen bergab, Orte liegen an sinnvollen Stellen, und Übergänge sind weich. Die Mechanik folgt dem Vorbild mit Biomen, deren Gefahr vom Start nach außen steigt. Inhalte und Namen sind eigen und passen zu einer mitteleuropäischen Welt. Grundlage ist der vom Auftraggeber am 06.12.2026 abgenommene Weltplan: https://claude.ai/artifact/8jz6ReahdYKxh2W7fWdpEi.
+
+Reihenfolge der Entstehung
+
+Erst die Großform mit ein bis zwei Gebirgszügen, Graten, Pässen, Mittelgebirge, Hochebenen, Becken und Ebenen. Dann Erosion, die Täler und Rinnen gräbt und Schwemmfächer ablegt. Dann das Wasser: Quellen im Gebirge, Bäche vereinigen sich zu Flüssen, die immer dem Gefälle folgen, in der Ebene mäandern und im Gebirge Schluchten schneiden. Seen liegen in echten Senken mit Abfluss, Moore in nassen Mulden, Stauseen hinter Dämmen in engen Tälern. Danach Biome und Wälder nach Höhe und Hangneigung, zuletzt Orte, Gebäude und Straßen.
+
+Sieben Biome
+
+Buchenwald als Start in der Kartenmitte, Gefahrenstufe 1. Flussaue und Moor, Stufe 2. Bergwald mit Fichte und Tanne, Stufe 2. Waldbrandgebiet, Stufe 3. Tagebau und Dünen als Wüste, Stufe 3. Hochgebirge mit Schnee, Stufe 4. Ödland und Sperrzone, Stufe 5. Die Gefahrenstufe steigt mit dem Abstand vom Start und mit der Höhe. Jedes Biom hat eigene Geländeform, Ressourcen, Beutetabellen mit Aufschlag je Stufe, Zombievarianten und Klänge.
+
+Biomgefahren
+
+Hitze im Tagebau, Kälte im Hochgebirge, Gift und Strahlung im Ödland, Rauch und Glut im Brandgebiet, Nässe und Unterkühlung im Moor. Sie wirken über die Zustände nach Kapitel 02 und lassen sich mit passender Kleidung und Ausrüstung abwehren. Biomgefahren und Stürme kommen mit der Umsetzungsstufe W5.
+
+Orte je Biom
+
+Die Stadt liegt an einem Fluss in einer Ebene, Kleinstädte an Brücken und Kreuzungen, Dörfer in Tälern und an Bächen, Höfe am Waldrand, Hütten im Wald und im Gebirge. Jedes Biom bringt eigene POI-Arten mit, etwa Mühle und Staudamm in der Aue, Sägewerk und Steinbruch im Bergwald, Berghotel und Wetterstation im Hochgebirge, Chemiewerk und Sperrgrenze im Ödland. Das Biom verschiebt die Anteile der Zustände nach 01d. Gebaut wird aus Blöcken nach 04d.
+
+Stimmigkeitsregeln
+
+Kein Flussabschnitt steigt. Jeder See hat einen Abfluss oder liegt als abflussloses Becken in trockener Lage. Schnee nur in der Höhe, Wüste nur in trockenen Ebenen und Becken, Moor nur in feuchten Senken. Biomübergänge sind 150 bis 400 m breite Mischzonen ohne harte Kante, Brandgebiet und Ödland grenzen nicht an Schnee. Orte liegen nie auf Graten oder in Hochwassersenken. Straßen meiden steile Hänge, queren Flüsse über Brücken und führen über Pässe. Für 3 km und später 8 bis 10 km gelten dieselben Regeln.
+
+Abnahme
+
+Eine automatische Prüfung läuft über mindestens 20 Seeds und schreibt jede Regel in einen Weltbericht. Je Umsetzungsstufe W1 bis W6 gibt es eine Übersichtskarte über sechs Seeds und Vorschaubilder aus dem Spiel. Danach prüft die QS, zuletzt nimmt der Auftraggeber ab. Eine neue Generatorversion lässt gespeicherte Welten unverändert.
+
 02 Überleben und Spielfigur
 
 Bewegung
@@ -256,9 +288,9 @@ Eine Route vom Fahrzeug über einen selbst gebauten Vorsprung, Fenster und Dach 
 
 03 Wetter und Biome
 
-Klima
+Klima · geändert in v18
 
-Tageszeit, Bewölkung, Wind, Regen, Schnee, Gewitter, Nebel, Nässe und Innenraumschutz koppeln. Übergänge lokal darstellen. Der Server bestimmt spielrelevante Zustände.
+Tageszeit, Bewölkung, Wind, Regen, Schnee, Gewitter, Nebel, Nässe und Innenraumschutz koppeln. Übergänge lokal darstellen. Der Server bestimmt spielrelevante Zustände. Ausprägung je Biom nach 03a.
 
 Biomefortschritt
 
@@ -271,6 +303,24 @@ Warnung, Beginn, Belastung, Schutzsuche und Entwarnung über dieselbe Ereignisze
 Probe
 
 Während einer Warnung eine Biomgrenze überqueren, Schutz aufsuchen und erneut verbinden. Dauer, Symbole und Belastung für beide Spieler protokollieren.
+
+03a Großwetterlage je Biom und Stürme · neu in v18
+
+Großwetterlage
+
+Die Welt hat eine Großwetterlage aus der Weltuhr. Jedes Biom setzt sie eigen um: Regen wird im Hochgebirge zu Schnee, im Tagebau zu Staubwind, im Brandgebiet zu Ascheregen, im Ödland zu saurem Regen. Nebel liegt dicht in der Aue, in Tälern des Bergwalds und als Giftnebel im Ödland. Der Wetterzustand ist spielrelevant, wird gespeichert und im Koop vom Server bestimmt.
+
+Temperatur
+
+Die Temperatur ergibt sich aus Biom, Höhe mit rund 0,65 Grad weniger je 100 m, Tageszeit, Wetter und Innenraum. Kleidung, Feuer und Getränke gleichen aus.
+
+Stürme
+
+Unwetter im Buchenwald und in der Aue, Sturmwurf im Bergwald, Glutsturm im Brandgebiet, Sandsturm im Tagebau, Schneesturm im Hochgebirge und Giftwolke im Ödland. Ablauf nach Kapitel 03: Warnung etwa zehn Spielminuten vorher mit Symbol und Klang, Beginn, Belastung nur im Freien, Schutzsuche in Gebäuden oder Fahrzeugen, Entwarnung. Stürme nur in Biomen ab Gefahrenstufe 2, umgesetzt mit Stufe W5.
+
+Übergänge
+
+Beim Aufstieg geht Regen in Schneeregen und dann Schnee über. Am Rand des Tagebaus wird Regen zu Staubwind. Schnee bleibt in der Höhe liegen und taut tiefer unten. Nässe macht Erde zu Schlamm nach Kapitel 11b.
 
 04 Voxel, Baustatik und Eigentum
 
@@ -1290,6 +1340,10 @@ UI-Designer · neu in v18
 
 Verantwortet Oberfläche und HUD nach 12 und 12a: Fensteraufbau, Bedienung, Symbole, Schrift und Vergleichstafeln zum Vorbild Undead Legacy. Nimmt jede Änderung an der Oberfläche ab.
 
+Welt-Designer · neu in v18
+
+Verantwortet die ganze Landschaft nach 01, 01a, 01d, 01e, 03 und 03a: Berge, Täler, Wälder, Seen, Flüsse, Dörfer, Städte, Gebäude und alles, was dazugehört. Sorgt dafür, dass sich die Welt immer stimmig und realistisch zusammensetzt. Nimmt den Weltgenerator mit Übersichtskarten und Stimmigkeitsbericht über 20 Seeds ab.
+
 Technical Artist · neu in v18
 
 Verantwortet Optik und Bildqualität: Licht, Schatten, Shader, Materialien, Nachbearbeitung, Himmel und Wetter, also alles Optische nach 04a bis 04d und 10e. Betreut die Asset-Pipeline einschließlich Unreal-Export per Remote Control. Nimmt jede optische Änderung mit Darstellungstest, Vergleichsbildern und Leistungsmessung ab.
@@ -1316,7 +1370,7 @@ Liefern abgegrenzte Änderungen an einer Komponente mit passenden Tests. Sie neh
 
 Abnahme nach Aufgabenart · geändert in v18
 
-Neue Gebäudeart: Designer, Grafiker, Performance und Beta. Neue Auftragsart: Designer, Beta und Controller. Leistungsänderung: Performance und Beta. Neue Klänge: Sound Artist und Beta. Speicherstand: Controller und Beta. Meilenstein: alle Rollen und zuletzt der Auftraggeber. Änderung an der Oberfläche: UI-Designer und Beta. Neue Effekte, Blut und Gore: VFX Artist, Performance und Beta. Optik, Licht, Shader und Materialien: Technical Artist, Performance und Beta.
+Neue Gebäudeart: Designer, Grafiker, Performance und Beta. Neue Auftragsart: Designer, Beta und Controller. Leistungsänderung: Performance und Beta. Neue Klänge: Sound Artist und Beta. Speicherstand: Controller und Beta. Meilenstein: alle Rollen und zuletzt der Auftraggeber. Änderung an der Oberfläche: UI-Designer und Beta. Neue Effekte, Blut und Gore: VFX Artist, Performance und Beta. Optik, Licht, Shader und Materialien: Technical Artist, Performance und Beta. Weltgenerator, Landschaft und Biome: Welt-Designer, Controller und Beta.
 
 Dokumente
 
