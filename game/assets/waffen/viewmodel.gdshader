@@ -12,7 +12,7 @@ uniform bool use_normal = false;
 uniform sampler2D rough_tex : filter_linear_mipmap, hint_default_white;
 uniform float roughness : hint_range(0.0, 1.0) = 0.6;
 uniform float metallic : hint_range(0.0, 1.0) = 0.0;
-uniform float vm_fov = 60.0;
+uniform float vm_fov = 55.0;
 uniform float depth_scale = 0.06;
 
 void vertex() {
