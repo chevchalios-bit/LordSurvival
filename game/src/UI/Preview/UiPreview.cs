@@ -8,7 +8,7 @@ namespace LordSurvival.UI.Preview;
 /// <summary>
 /// Vorschau der Fenster ohne Spielwelt (scenes/ui_vorschau.tscn). Test-Host mit gefülltem Rucksack und Stationen.
 /// Aufruf: godot --path game scenes/ui_vorschau.tscn [-- --bilder &lt;Ordner&gt;]. Mit --bilder werden Bildschirmfotos gespeichert und beendet.
-/// Tasten in der Vorschau: F1 Rucksack, F2 Lagerfeuer, F3 Werkbank, F4 Schmiede, F5 Chemie, F6 Betonmischer, F7 HUD, F8 Karte (Welt LORD-16). -- --hintergrund &lt;png&gt; legt ein Spielbild dahinter.
+/// Tasten in der Vorschau: F1 Rucksack, F2 Lagerfeuer, F3 Werkbank, F4 Schmiede, F5 Chemie, F6 Betonmischer, F7 HUD, F8 Karte (Welt LORD-16), F9 Hauptmenü, F10 Pause, F11 Neues Spiel, F12 Einstellungen. -- --hintergrund &lt;png&gt; legt ein Spielbild dahinter.
 /// </summary>
 public partial class UiPreview : Node
 {
@@ -137,6 +137,41 @@ public partial class UiPreview : Node
         _mapWin = mw;
     }
 
+    private sealed class FakeMenu : LordSurvival.UI.Menu.IMenuHost
+    {
+        public UiPreview Owner;
+        public bool InGame { get; set; }
+        public string Version => "M2-0.35.0-cp";
+        public LordSurvival.UI.Menu.SaveInfo LastSave => new("Hof Mühlfeld", "Tag 14, 10:35", "vor 4 Minuten");
+        public IReadOnlyList<LordSurvival.UI.Menu.SaveInfo> RecentSaves => new LordSurvival.UI.Menu.SaveInfo[] { new("Hof Mühlfeld", "Tag 14", "heute 10:31"), new("Testwelt LORD-16", "Tag 3", "gestern"), new("Pflichttest 600 Zombies", "", "5.12.") };
+        public IReadOnlyList<string> Changes => new[] { "Neue Oberfläche: Rucksack, Stationen, HUD und Karte mit Luftbild", "Gürtel mit zehn Plätzen", "Ziegel und 14 Bauteilformen", "Bäume fällen, Werkstoff aus Bauteilen", "Zombies mit echten Modellen" };
+        public void Continue() => GD.Print("Menü: Weiterspielen");
+        public void Resume() => Owner.CloseWindow();
+        public void SaveNow() => GD.Print("Menü: speichern");
+        public void NewWorld(LordSurvival.UI.Menu.NewGameOptions o) => GD.Print($"Menü: neue Welt {o.Seed} {o.ZombieDensity}");
+        public void ApplySettings(LordSurvival.UI.Menu.GameSettings s) => GD.Print("Menü: Einstellungen übernommen");
+        public void Quit() => Owner.GetTree().Quit();
+    }
+
+    /// <summary>Menüs: 0 Hauptmenü, 1 Pause, 2 Neues Spiel, 3 Einstellungen, 4 Einstellungen Steuerung.</summary>
+    public void ShowMenu(int which)
+    {
+        CloseWindow();
+        if (_hud != null) _hud.Visible = which == 1;
+        if (which == 1) ShowHud();
+        var host = new FakeMenu { Owner = this, InGame = which == 1 };
+        Control c = which switch
+        {
+            2 => new LordSurvival.UI.Menu.NewGameWindow(host),
+            3 or 4 => new LordSurvival.UI.Menu.SettingsWindow(host),
+            _ => new LordSurvival.UI.Menu.MainMenu(host),
+        };
+        if (c is LordSurvival.UI.Menu.DesignScreen ds) ds.Back = CloseWindow;
+        _layer.AddChild(c);
+        _mapWin = c;
+        if (which == 4 && c is LordSurvival.UI.Menu.SettingsWindow sw) sw.ShowTab(2);
+    }
+
     private HudView _hud;
     private Player _fake;
 
@@ -170,7 +205,8 @@ public partial class UiPreview : Node
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (e is InputEventKey mk && mk.Pressed && mk.Keycode == Key.F8) _ = ShowMap();
+        if (e is InputEventKey mn && mn.Pressed && mn.Keycode is >= Key.F9 and <= Key.F12) ShowMenu((int)(mn.Keycode - Key.F9));
+        else if (e is InputEventKey mk && mk.Pressed && mk.Keycode == Key.F8) _ = ShowMap();
         else if (e is InputEventKey h && h.Pressed && h.Keycode == Key.F7) ShowHud();
         else if (e is InputEventKey k && k.Pressed && k.Keycode >= Key.F1 && k.Keycode <= Key.F6) Open((int)(k.Keycode - Key.F1) - 1);
         else if (e is InputEventKey t && t.Pressed && t.Keycode is Key.Tab && _win == null) Open(-1);
@@ -190,10 +226,16 @@ public partial class UiPreview : Node
             ("chemie_gesperrt", 3, null),
             ("hud", -2, null),
             ("karte", -3, null),
+            ("hauptmenue", -10, null),
+            ("pause", -11, null),
+            ("neues_spiel", -12, null),
+            ("einstellungen", -13, null),
+            ("einstellungen_steuerung", -14, null),
         };
         foreach (var (name, idx, prep) in plan)
         {
-            if (idx == -3) await ShowMap(); else if (idx == -2) ShowHud(); else Open(idx);
+            if (idx <= -10) ShowMenu(-10 - idx);
+            else if (idx == -3) await ShowMap(); else if (idx == -2) ShowHud(); else Open(idx);
             for (int f = 0; f < 4; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             prep?.Invoke(_win);
             for (int f = 0; f < 6; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
