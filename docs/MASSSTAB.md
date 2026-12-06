@@ -46,9 +46,9 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Maß | Soll | Ist (Stand 06.12., Quelle) | Urteil |
 |---|---|---|---|
 | Spieler Kapsel stehend | 1,80 m, Radius 0,32 | 1,80 / 0,32 (Player.cs:14) | ok |
-| Augenhöhe stehend | 1,62 bis 1,68 m | 1,66 (Player.cs:62) | ok |
+| Augenhöhe stehend | 1,66 m ±2 cm (Kamera und Augenpunkt der Figur, Entscheidung Ober-QS 6.12.) | Kamera 1,66 (Player.cs:62), Figur v2 1,676 | ok |
 | Spieler geduckt | **≤ 0,95 m**, passt durch 1-Block-Spalt | 1,15 m (Player.cs:14) | **P1 M-01** |
-| Spielermodell | **1,80 m ±1 cm** (Master 04f, Entscheidung Ober-QS 6.12.) | 1,765 (assets/spieler/spieler.glb) | **P1 M-14**, Umbau auf 1,80 bei Animations-Regie |
+| Spielermodell | **1,80 m ±1 cm** (Master 04f, Entscheidung Ober-QS 6.12.) | v2: 1,80, Fußsohle auf 0 (assets/spieler/v2) | ok, M-14 erledigt |
 | Händler | 1,65 bis 1,85 m | 1,72 bis 1,73 | ok |
 | Zombie aufrecht | 0,90 bis 1,20 × Spieler = **1,62 bis 2,16 m**, Standard 1,70 bis 1,90 | Männer 1,69 bis 1,82, Frauen **1,45 bis 1,59** (assets/zombies) | **P2 M-02** Frauen zu klein |
 | Zombie gebeugte Ruhehaltung | ≥ 0,80 × aufrecht | 1,38 bis 1,67, Mindestwert 1,40 (ZombieVat.cs:21) | ok |
@@ -113,7 +113,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 |---|---|---|---|
 | Waffen-Grundmodell | 1 : 1 zur echten Waffe, ±5 % (außerhalb P1); Echtmaß-Faktor aus mindestens drei Maßen (Gesamtlänge, Gehäusehöhe mit Magazin, Lauf), Variante benennen | 30 Waffen gemessen (Branch 9bleiu, ohne Anbauteile): Glock 21 0,21, Glock 17 0,20, M1911 0,22, MP9 0,40, MP5 0,62, P90 0,50, MG42 1,22, SVD 1,23, Kar98k 1,11, Mosin 1,31 m | ok |
 | Anbauteile | 1 : 1, sitzen am Waffenpunkt | nur einzeln prüfbar | Bild je Teil (Bild-QS) |
-| Arme Spielerfigur (Ich- und Außenansicht gleich) | Gelenkmitte Schulter–Handgelenk 0,54 bis 0,60 m (Oberarm 0,29 bis 0,33, Unterarm 0,24 bis 0,27), Hand 0,18 bis 0,20 m; Ego-Arme nie allein strecken | Oberarm **0,252**, Unterarm 0,262, gesamt 0,514 (spieler.glb, Knochen upperarm–lowerarm–hand) | **P1 M-13** |
+| Arme Spielerfigur (Ich- und Außenansicht gleich) | Gelenkmitte Schulter–Handgelenk 0,54 bis 0,60 m (Oberarm 0,29 bis 0,33, Unterarm 0,24 bis 0,27), Hand 0,18 bis 0,205 m (Ober-QS: 0,203 bei 1,80 m zulässig); Ego-Arme nie allein strecken | v1: Oberarm 0,252, gesamt 0,514; **v2: Oberarm 0,320, Unterarm 0,267, Hand 0,203** (assets/spieler/v2) | ok, M-13 erledigt |
 | Abstand Auge–Griff | Pistole 0,40 bis 0,55 m, Gewehr im Anschlag 0,25 bis 0,35 m bis Wange | – | bei Abgabe messen |
 | Sichtfeld | 80° Standard (70 bis 100° wählbar); ein einziges Viewmodel-Sichtfeld für alle Ego-Waffen (Wert folgt), Waffe darf nicht verkleinert werden | 80° (Player.cs:62) | ok |
 
