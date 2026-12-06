@@ -103,10 +103,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
- "skaliert": 1.0,
+ "skaliert": 0.8954,
  "echtlaenge_m": null,
  "laenge_mod_m": null,
- "hinweis_skala": "Nicht skaliert: Vorbild nicht eindeutig (Modell 302 mm, passt zu 6-Zoll-Revolvern). Entscheidung beim Waffen-Designer.",
+ "hinweis_skala": "Waffen-Designer 6.12.: Vorbild S&W 627 (.357, 8 Schuss), Bezug Trommeldurchmesser 44,5 mm; im Modell 49,7 mm -> Faktor 0,8954. GLB und pos_godot skaliert.",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,
@@ -304,8 +304,8 @@
      "pos": "0,0.0677,0.2479",
      "pos_godot": [
       0.0,
-      0.0677,
-      -0.2479
+      0.06062,
+      -0.22197
      ]
     },
     {
@@ -316,8 +316,8 @@
      "beam_radius_tip": "0.03",
      "pos_godot": [
       0.0,
-      0.0677,
-      -0.2479
+      0.06062,
+      -0.22197
      ]
     },
     {

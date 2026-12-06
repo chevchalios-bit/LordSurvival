@@ -215,7 +215,7 @@ werte={'waffe':'makarov_pm','name':'Makarov PM','kategorie':'Pistole','quelle_it
  'forschung':{'station':fo.get('area'),'voraussetzung':fo.get('requires'),'zutaten':[{'name':i.get('name'),'anzahl':int(i.get('count','1'))} for i in fo.findall('ingredient')],'schaltet_frei':[u.get('name') for u in fo.findall('unlocks')]},
  'klaenge':{'schuss':['makarov_fire_1..3 (Kopie von pt9m_fire, kein eigener Makarov-Klang)'],'nachladen':'Izayo IZ_* (ROT)'},
  'magazin':{'standard':'buendig im Griff (aus Lords Magazin abgeleitet, Ueberstand %.1f mm nach oben geschoben)'%(MAG_HUB*1000),'Magazin_Lang':'Lords Kit-Magazin unveraendert als Anbauteil','patronen':'beide 8 Schuss (Lords Wert)'},
- 'skaliert':1.0,'hinweis_skala':'Nicht skaliert: Laenge 167 mm (Original 161 mm, +3,7 %), Hoehe mit buendigem Magazin 121 mm (Original 126,5 mm, -4,3 %) - Abweichungen gegenlaeufig, Proportionen des Sketchfab-Modells. Entscheidung beim Waffen-Designer.',
+ 'skaliert':1.0,'hinweis_skala':'Waffen-Designer 6.12.: Faktor 1,0. Laenge 167 mm (Original 161 mm, +3,7 %), Hoehe mit buendigem Magazin 121 mm (Original 126,5 mm, -4,3 %) - Abweichungen gegenlaeufig und unter 5 %.',
  'lizenz':{'modell':'"Makarov PM" von Martin Trafas (TinoD2), sketchfab.com/3d-models/dbf03ce95c834cb7b07edba799dcd46a, CC BY 4.0 (Namensnennung Pflicht), Ampel GRUEN; Schalldaempfer und Visieraufsatz des Originals weggelassen','texturen':'aus demselben Sketchfab-Paket (CC BY 4.0), auf 2K verkleinert, ORM gepackt','animationen':'Izayo Weaponpack (ROT, nur privat, nur Timing-Vorlage)','werte_rezepte':'Lords eigene Mod-Werte (GRUEN)'},
 }
 json.dump(werte,open(os.path.join(ZIEL,'makarov_pm_werte.json'),'w'),ensure_ascii=False,indent=1)

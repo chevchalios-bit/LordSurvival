@@ -60,6 +60,7 @@ B = [
  sicht('B5', 'Teile sitzen richtig, Anbauteile einzeln montiert gezeigt'),
  zeile(not any(m.startswith('Ref_') for m in marker), 'Marker am richtigen Bauteil, keine Ref_-Reste', f'{len(marker)} Marker: {", ".join(marker)}' + (f'; geschätzt: {", ".join(geschaetzt)}' if geschaetzt else '')),
  sicht('B7', 'Ruhelage stimmt (kein Animationsbild, Magazin drin, Hahn sichtbar)'),
+ zeile(all(os.path.exists(V + f + '.png') for f in ('gegenlicht', 'seite')) and SICHT.get('B8', [False])[0], 'Durchsicht und Löcher: Gegenlicht, Seite, Untensicht, Blick in Lauf/Auswurf/Magazinschacht ohne Himmel durch Material', SICHT.get('B8', [False, 'noch nicht selbst angesehen'])[1] + ('' if all(os.path.exists(V + f + '.png') for f in ('gegenlicht', 'seite')) else ' (gegenlicht.png/seite.png fehlen)')),
 ]
 S = [
  sicht('S1', 'Anschlagbild: Kimme und Korn sichtbar und in einer Linie'),

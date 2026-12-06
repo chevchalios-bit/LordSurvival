@@ -104,10 +104,10 @@
  "zielen": {
   "zoom_fov": null
  },
- "skaliert": 1.0,
+ "skaliert": 0.89,
  "echtlaenge_m": null,
  "laenge_mod_m": null,
- "hinweis_skala": "Nicht skaliert: Fantasiewaffe, kein Echtmass. Entscheidung beim Waffen-Designer.",
+ "hinweis_skala": "Waffen-Designer 6.12.: Fantasiewaffe, Ersatzwert = Mittel der Pistolenfaktoren (Glock 21 0,893, M1911 0,875, Revolver 0,895, Helfer-Pistolen ~0,905) = 0,89. GLB und pos_godot skaliert.",
  "rezepte": {
   "gunHandgunT3Malorian": {
    "zeit_s": 75.0,
@@ -1901,9 +1901,9 @@
      "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
      "pos": "-0.0205,0.0225,0.180",
      "pos_godot": [
-      -0.0205,
-      0.0225,
-      -0.18
+      -0.01825,
+      0.02003,
+      -0.1602
      ]
     },
     {
@@ -1913,9 +1913,9 @@
      "pos": "-0.0205,0.0225,0.180",
      "beam_radius_tip": "0.010",
      "pos_godot": [
-      -0.0205,
-      0.0225,
-      -0.18
+      -0.01825,
+      0.02003,
+      -0.1602
      ]
     },
     {
@@ -2020,9 +2020,9 @@
      "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
      "pos": "-0.0205,0.0225,0.180",
      "pos_godot": [
-      -0.0205,
-      0.0225,
-      -0.18
+      -0.01825,
+      0.02003,
+      -0.1602
      ]
     },
     {
@@ -2032,9 +2032,9 @@
      "pos": "-0.0205,0.0225,0.180",
      "active": "false",
      "pos_godot": [
-      -0.0205,
-      0.0225,
-      -0.18
+      -0.01825,
+      0.02003,
+      -0.1602
      ]
     }
    ]

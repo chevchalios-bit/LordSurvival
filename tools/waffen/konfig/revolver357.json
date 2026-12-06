@@ -324,6 +324,6 @@
   "animationen": "keine (Lords Mod nutzt Grundspiel-Magnum-Arme); nur Ablaufbeschreibung",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
- "skala": 1.0,
- "hinweis_skala": "Nicht skaliert: Vorbild nicht eindeutig (Modell 302 mm, passt zu 6-Zoll-Revolvern). Entscheidung beim Waffen-Designer."
+ "skala": 0.8954,
+ "hinweis_skala": "Waffen-Designer 6.12.: Vorbild S&W 627 (.357, 8 Schuss), Bezug Trommeldurchmesser 44,5 mm; im Modell 49,7 mm -> Faktor 0,8954. GLB und pos_godot skaliert."
 }
