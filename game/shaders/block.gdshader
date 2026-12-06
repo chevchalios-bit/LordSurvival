@@ -245,17 +245,17 @@ void fragment() {
 			ao *= 1.0 - 0.5 * fuge;
 		}
 		if (schaden_stein.x > 0.0) {
-			// Ziegel: Bruch läuft durch Steine und Mörtel. Lagerfugen in Weltreihen, Stoßfugen je Reihe versetzt
+			// Ziegel im Bruch (QS Runde 26: weiße Kurvenfugen, gestreckte Steine): nur Lagerfugen, dunkel und dünn (Spalt,
+			// kein heller Mörtel), nur auf steilen Facetten; Brennfarbe je Stein über Weltzellen statt Facettenkoordinaten.
 			float ry = wpos.y / schaden_stein.y;
 			float reihe = floor(ry);
-			float sx = dot(wpos, T) / schaden_stein.x + 0.5 * mod(reihe, 2.0);
 			float dl = min(fract(ry), 1.0 - fract(ry)) * schaden_stein.y;
-			float ds = min(fract(sx), 1.0 - fract(sx)) * schaden_stein.x;
-			float fm = 1.0 - smoothstep(0.004, 0.009, min(dl, ds * (1.0 - hirn)));
-			float korn2 = sch_noise(bp * 140.0);
-			col = mix(col, vec3(0.30, 0.29, 0.27) * (0.7 + 0.5 * korn2), fm);
-			// einzelne Steine unterschiedlich gebrannt
-			col *= 0.85 + 0.3 * sch_hash(vec2(floor(sx), reihe)).x;
+			float fwl = fwidth(ry) * schaden_stein.y;
+			float fm = (1.0 - smoothstep(0.0015, 0.0035 + fwl, dl)) * (1.0 - smoothstep(0.35, 0.6, abs(n.y)));
+			col *= 1.0 - 0.6 * fm;
+			ao *= 1.0 - 0.4 * fm;
+			vec3 zelle = floor(vec3(wpos.x / schaden_stein.x + 0.5 * mod(reihe, 2.0), reihe, wpos.z / schaden_stein.x + 0.5 * mod(reihe, 2.0)));
+			col *= 0.88 + 0.24 * sch_hash(zelle.xy + zelle.z * 7.31).x;
 		}
 		const float e = 0.004;
 		float h0 = schaden_bruch_hoehe(bp);
@@ -267,7 +267,18 @@ void fragment() {
 		vec3 au = bw.y > 0.5 ? vec3(1, 0, 0) : (bw.x > 0.5 ? vec3(0, 0, 1) : vec3(1, 0, 0));
 		vec3 av = bw.y > 0.5 ? vec3(0, 0, 1) : vec3(0, 1, 0);
 		vec3 vt = vec3(dot(V, au), dot(V, av), abs(dot(V, n)));
-		schaden_anwenden_v(1.0 - COLOR.a, fp, vt, col, rough, ao, met);
+		vec2 neig;
+		schaden_anwenden_n(1.0 - COLOR.a, fp, vt, col, rough, ao, met, neig);
+		if (COLOR.a < 0.99) {
+			// Heile Flächen beschädigter Blöcke (Fracture, Surface Nets) haben Feldgradient-Normalen, die an den Blockkanten
+			// abrunden (QS Runde 26: Kissenkanten). Dort die ebene Dreiecksnormale nehmen, solange sie nahe an der Netz-
+			// normale liegt (gewollte Rundungen bleiben). Scan-Normal und Schadensrelief kommen oben drauf.
+			vec3 nf = normalize(cross(dFdy(wpos), dFdx(wpos)));
+			nf *= sign(dot(nf, n));
+			if (dot(nf, n) > 0.9) nw = normalize(nw - n + nf);
+			// Abplatzer und Dellen: Höhengradient in Flächenkoordinaten → Normale (Vorzeichen je Flächenseite)
+			nw = normalize(nw - (au * neig.x + av * neig.y));
+		}
 	}
 	float wet = wetness * (wall ? 0.7 : 1.0);
 	col *= 1.0 - wet * 0.3 * (1.0 - met);
