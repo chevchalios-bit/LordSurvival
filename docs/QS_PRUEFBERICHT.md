@@ -195,3 +195,16 @@ Bestätigt: **A25** (Zombies im Bildtakt: `ZombieRenderer` mischt mit `Engine.Ge
 | QS-P3a | P2 | 04c Z. 379 | UI-PR #3 bringt Schrift Barlow (SIL OFL) und 67 Symbole; in `docs/LIZENZEN.md` noch nicht eingetragen | Beim Einbau eintragen |
 | QS-P3b | P1 | 06 (Gürtel/Rucksack); 12a Z. 1119 | UI-PR #3 speichert die Reihenfolge der Plätze noch nicht | Platzbelegung im Spielstand sichern |
 | QS-P3c | P1 | 12a Z. 1131 (V8) | UI-PR #3 nur Maus/Tastatur; Gamepad-Bedienung fehlt | Fokusführung für Gamepad vorsehen |
+
+## Nachprüfung 5240c3f (M2-0.37.0-cp Neue Oberfläche, 6.12. 13:15 UTC)
+
+Bestätigt: **V6** Gore-Stufe im Einstellungsfenster und an `VfxSettings` angebunden (`MainUi.cs:114`), Einstellungen gespeichert; **Gürtelbelegung** im Spielstand (`SaveData.Quick`, alte Stände auf 10 aufgefüllt); **V7** Karte (M) mit Luftbild und Wegpunkten im Spielstand. Erstmals mit Bildprüfung (`bilder/M2-0.37.0-cp`).
+
+| Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-V5 | P1 (offen) | 12a Z. 1119 | Mausrad wechselt den aktiven Gürtelplatz nicht; es gibt keinen aktiven Platz (Tasten 1–0 verbrauchen direkt) | Aktiven Platz mit Mausrad und Markierung im Gürtel |
+| QS-A26 | P2 | 04c Z. 379; QS-B10 | Schriften Barlow (SIL OFL, `game/assets/ui/fonts/`) und die UI-Symbole (`game/assets/ui/icons/`) fehlen in `docs/LIZENZEN.md` | Zeilen ergänzen (Quelle, Lizenz, Nennung) |
+| QS-A27 | P2 | 12a (lesbare Anzeige) | Kompass: Markennamen am rechten Rand laufen über die Leiste hinaus und überlagern sich („Händler 1,5 km“ doppelt, `ui_hud.png`) | Marken am Rand abschneiden oder stapeln |
+| QS-A28 | P2 | 12a | Rucksackfenster: Meldungen der Spielanzeige scheinen durch das mittlere Feld durch (`ui_rucksack.png`, Bereich „Ergibt“) | Fensterhintergrund deckend oder Meldungen bei offenem Fenster ausblenden |
+| QS-A29 | P2 | 12a, 08 | Über 40 Rezepte zeigen dasselbe Würfelsymbol (Bauteile an Werkbank/Schmiede/Mischer) und sind im Raster nicht zu unterscheiden | Eigene Symbole je Form/Material oder Material-Kennfarbe |
+| QS-A30 | P2 | 06 (Traglast) | Neues Spiel startet bereits überladen (33,8 / 32 kg) | Startausrüstung oder Traglast anpassen |
