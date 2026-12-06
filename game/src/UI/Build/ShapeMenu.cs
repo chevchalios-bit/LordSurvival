@@ -476,7 +476,8 @@ public partial class ShapeMenu : UiWindow
 
     private void Apply()
     {
-        if (!_h.Known(_shape, _mat)) return;
+        if (!_h.Known(_shape, _mat)) { UiSound.Play("fehler"); return; }
+        UiSound.Play("formenmenue_wahl");
         _h.Choose(_shape, _mat);
         Close();
     }

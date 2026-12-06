@@ -230,6 +230,7 @@ public partial class TradeWindow : UiWindow
     {
         int ok = 0; string err = null;
         for (int k = 0; k < n; k++) { err = LordSurvival.World.Trade.Buy(_t, _st, _host.Inv, id); if (err != null) break; ok++; }
+        UiSound.Play(ok > 0 ? "haendler_kaufen" : "fehler");
         _host.Message(ok > 0 ? $"Gekauft: {ok}× {UiItems.Name(id)}." + (err != null ? $" Mehr geht nicht: {err}." : "") : $"Nicht möglich: {err}.");
         if (!_st.Stock.TryGetValue(id, out int left) || left <= 0) _sel = null;
         _amount = 1;
@@ -247,6 +248,7 @@ public partial class TradeWindow : UiWindow
             if (err != null) break;
             ok++; got += Money - m0;
         }
+        UiSound.Play(ok > 0 ? "haendler_verkaufen" : "fehler");
         _host.Message(ok > 0 ? $"Verkauft: {ok}× {UiItems.Name(id)} für {got} Marken." + (err != null ? $" Mehr geht nicht: {err}." : "") : $"Nicht möglich: {err}.");
         if (_host.Inv.Count(id) <= 0) { _item = null; _inv.Current = null; }
         _amount = 1;

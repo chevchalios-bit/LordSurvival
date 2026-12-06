@@ -50,7 +50,31 @@ public partial class DeathScreen : Control
         Resized += Fit;
     }
 
-    public override void _Ready() { Fit(); Select(_sel); }
+    public override void _Ready()
+    {
+        UiSound.Install(this);
+        Fit(); Select(_sel);
+        // EINBAU.md: tod, danach Effekte 2 s auf −12 dB ziehen (Stille), Musik aus; beim Schließen zurück
+        UiSound.Play("tod");
+        int fx = AudioServer.GetBusIndex(Audio.AudioBuses.Effekte), mu = AudioServer.GetBusIndex(Audio.AudioBuses.Musik);
+        if (mu >= 0) { _musicWasMuted = AudioServer.IsBusMute(mu); AudioServer.SetBusMute(mu, true); }
+        if (fx >= 0)
+        {
+            _fxDb = AudioServer.GetBusVolumeDb(fx);
+            var tw = CreateTween();
+            tw.TweenMethod(Callable.From<float>(v => AudioServer.SetBusVolumeDb(fx, v)), _fxDb, _fxDb - 12f, 2.0);
+        }
+    }
+
+    private float _fxDb = float.NaN;
+    private bool _musicWasMuted;
+
+    public override void _ExitTree()
+    {
+        int fx = AudioServer.GetBusIndex(Audio.AudioBuses.Effekte), mu = AudioServer.GetBusIndex(Audio.AudioBuses.Musik);
+        if (fx >= 0 && !float.IsNaN(_fxDb)) AudioServer.SetBusVolumeDb(fx, _fxDb);
+        if (mu >= 0) AudioServer.SetBusMute(mu, _musicWasMuted);
+    }
 
     private void Fit()
     {

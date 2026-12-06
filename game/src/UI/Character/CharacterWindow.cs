@@ -61,7 +61,7 @@ public partial class CharacterWindow : UiWindow
             Selected = _ => { },
             Quick = e => { TryEquip(e, -1); return true; },
             MenuActions = e => ItemMenu.For(host, e, n => Do(n), null, new List<InfoAction> { new("Anziehen", "Umschalt", () => TryEquip(e, -1), true), null }),
-            ExternalDrop = d => { if (d.From?.Tag == "equip") Do(_ch.Unequip(d.From.Index)); },
+            ExternalDrop = d => { if (d.From?.Tag == "equip") Do(_ch.Unequip(d.From.Index), "ausziehen", d.Id); },
         };
         Body.AddChild(_inv);
     }
@@ -165,7 +165,7 @@ public partial class CharacterWindow : UiWindow
             int kk = k;
             s.Accepts = d => d.From?.Tag == "inv";
             s.Dropped = d => TryEquip(_inv.Current?.Id == d.Id ? _inv.Current : new InvEntry(d.Id, 1, null), kk);
-            s.Clicked = (_, mb, shift) => { if ((mb == MouseButton.Right || shift) && e.ItemId != null) Do(_ch.Unequip(kk)); };
+            s.Clicked = (_, mb, shift) => { if ((mb == MouseButton.Right || shift) && e.ItemId != null) Do(_ch.Unequip(kk), "ausziehen", e.ItemId); };
             cell.AddChild(s);
             var n = UiStyle.Text(e.Name, 11, e.ItemId == null ? new Color("566872") : UiStyle.Faint);
             n.HorizontalAlignment = HorizontalAlignment.Center;
@@ -189,11 +189,12 @@ public partial class CharacterWindow : UiWindow
     private void TryEquip(InvEntry e, int slot)
     {
         if (e == null) return;
-        Do(_ch.Wear(e, slot));
+        Do(_ch.Wear(e, slot), "anziehen", e.Id);
     }
 
-    private void Do(string err)
+    private void Do(string err, string sound = null, string id = null)
     {
+        if (sound != null) UiSound.Play(err == null ? sound : "fehler", err == null ? UiSound.WearArt(id) : null);
         if (err != null) _host.Message(err);
         Refresh();
     }

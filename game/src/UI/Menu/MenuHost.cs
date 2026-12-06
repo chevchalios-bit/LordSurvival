@@ -53,7 +53,7 @@ public abstract partial class DesignScreen : Control
         Resized += Fit;
     }
 
-    public override void _Ready() => Fit();
+    public override void _Ready() { Kit.UiSound.Install(this); Fit(); }
 
     protected void Fit()
     {
