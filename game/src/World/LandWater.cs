@@ -67,7 +67,9 @@ public sealed partial class WorldGen
                                    && MathF.Max(MathF.Abs(s.Pos.X), MathF.Abs(s.Pos.Y)) < Half * 0.6f;
         var pick = Settlements.Where(s => s.Type == SettlementType.Farm && Fits(s)).OrderBy(s => s.Id).ToList();
         if (pick.Count == 0) pick = Settlements.Where(s => s.Type is SettlementType.Hamlet or SettlementType.Village && Fits(s)).OrderBy(s => s.Id).ToList();
-        if (pick.Count == 0) return Old();
+        if (pick.Count == 0)
+            return Settlements.Where(s => s.Type is SettlementType.Farm or SettlementType.Hamlet && MathF.Max(MathF.Abs(s.Pos.X), MathF.Abs(s.Pos.Y)) < Half * 0.8f)
+                       .OrderByDescending(s => Biomes.Weight(s.Pos.X, s.Pos.Y, Biome.Buchenwald)).FirstOrDefault() ?? Old();
         return pick[(int)(Rng.Mix(SeedHash, 0x57A27UL) % (ulong)pick.Count)];
     }
 
@@ -114,8 +116,11 @@ public sealed partial class WorldGen
         h += 1.2f * _n2.Fbm(x * 0.02f, z * 0.02f, 3);
         if (m > 0.05f)
         {
+            // Grate, Rinnen und Felsstufen (QS W-5: keine glatten Kegel)
             float rid = 1f - MathF.Abs(_n3.Get(x * 0.011f, z * 0.011f));
-            h += m * m * (rid * rid * 7f - 2.5f);
+            float rid2 = 1f - MathF.Abs(_n3.Get(x * 0.031f + 17.3f, z * 0.031f - 4.1f));
+            float rid3 = 1f - MathF.Abs(_n2.Get(x * 0.07f - 9.7f, z * 0.07f + 2.2f));
+            h += MathF.Pow(m, 1.5f) * (rid * rid * 14f - 5f) + m * m * (rid2 * rid2 * 6f - 2f + rid3 * rid3 * 2.2f);
         }
         return h;
     }
@@ -188,11 +193,11 @@ public sealed partial class WorldGen
     }
 
     /// <summary>Ort trocken und nicht im Gebirgskern: kein See und kein Fluss im Umkreis (Flüsse dürfen am Rand vorbeifließen).</summary>
-    private bool LandSiteDry(Vector2 p, float rad)
+    private bool LandSiteDry(Vector2 p, float rad, bool checkRelief = true, bool city = false)
     {
         if (Land.MountainAt(p.X, p.Y) > 0.55f) return false;
         // Ort samt Angleichungssaum (StampSettlements) und Ortsstraßen bleibt trocken
-        float outer = rad * 1.6f + 24f;
+        float outer = city ? rad + 130f : rad * 1.6f + 24f;   // Stadt: Saum 120 m (StampSettlements)
         for (int ring = 0; ring <= 4; ring++)
             for (int k = 0; k < (ring == 0 ? 1 : 16); k++)
             {
@@ -201,17 +206,70 @@ public sealed partial class WorldGen
                 if (LakeIndex(x, z) >= 0) return false;
                 if (!float.IsNaN(RiverLevelAt(x, z, out float w))) return false;
             }
+        // nicht in steilen Hang gegraben: Höhenunterschied im Ortsbereich begrenzt (sonst tiefe Einschnitte, See darüber)
+        var (lo, hi) = LandRelief(p, rad);
+        if (checkRelief && hi - lo > 14f + rad * 0.12f) return false;   // Ortsplatz nicht tief in den Hang (Stufen am Ortsrand)
+        // kein See oberhalb des Ortes in der Nähe
+        foreach (var lk in Land.Lakes)
+        {
+            float reach = rad + 150f + MathF.Sqrt(lk.AreaM2 / MathF.PI);
+            if (lk.Level > lo + 4f && (lk.Cx - p.X) * (lk.Cx - p.X) + (lk.Cz - p.Y) * (lk.Cz - p.Y) < reach * reach) return false;
+        }
         return true;
+    }
+
+    /// <summary>Nasse Proben (See oder Fluss) im Ortsbereich samt Saum, für die Wahl des Stadtplatzes.</summary>
+    private bool _cityLakeStrict = true;
+    internal int LandWetCount(Vector2 p, float outer)
+    {
+        int wet = 0;
+        // Seen nie im Ort und nie oberhalb davon in der Nähe (sonst Einschnitt unter den Seespiegel)
+        float lo = LandRelief(p, outer - 130f).lo;
+        foreach (var lk in Land.Lakes)
+        {
+            float lr = MathF.Sqrt(lk.AreaM2 / MathF.PI), dx = lk.Cx - p.X, dz = lk.Cz - p.Y, d = MathF.Sqrt(dx * dx + dz * dz);
+            if (_cityLakeStrict)
+            {
+                if (d < outer + lr || (lk.Level > lo + 4f && d < outer + lr + 60f)) return 99;
+            }
+            else if (d < outer - 130f + lr * 0.5f || (lk.Level > lo + 4f && d < outer + lr)) return 99;   // Runde 2: See am Stadtrand erlaubt, wenn tiefer
+        }
+        for (int ring = 0; ring <= 4; ring++)
+            for (int k = 0; k < (ring == 0 ? 1 : 16); k++)
+            {
+                float a = k * MathF.Tau / 16f, d = outer * ring / 4f;
+                float x = p.X + MathF.Cos(a) * d, z = p.Y + MathF.Sin(a) * d;
+                if (LakeIndex(x, z) >= 0 || !float.IsNaN(RiverLevelAt(x, z, out _))) wet++;
+            }
+        return wet;
+    }
+
+    /// <summary>Tiefster und höchster Punkt der Großlandschaft im Ortsbereich (3 Ringe à 16 Proben).</summary>
+    internal (float lo, float hi) LandRelief(Vector2 p, float rad)
+    {
+        float h0 = Land.HeightAt(p.X, p.Y), lo = h0, hi = h0;
+        for (int ring = 1; ring <= 3; ring++)
+            for (int k = 0; k < 16; k++)
+            {
+                float a = k * MathF.Tau / 16f, d = (rad + 12f) * ring / 3f;
+                float hh = Land.HeightAt(p.X + MathF.Cos(a) * d, p.Y + MathF.Sin(a) * d);
+                lo = MathF.Min(lo, hh); hi = MathF.Max(hi, hh);
+            }
+        return (lo, hi);
     }
 
     /// <summary>Zusatzkosten der Straßensuche: Seen fast gesperrt, Flussquerung kostet nach Breite (führt zu kurzen, rechtwinkligen Querungen).</summary>
     private float LandWaterCost(float x, float z)
     {
+        // Seen praktisch gesperrt: Straßen führen außen herum (eine Seequerung ist Sache der Brücken in W3)
+        if (LakeIndex(x, z) >= 0) return 20000f;
+        float c = 0;
         for (int k = 0; k < 49; k++)
         {
             float ox = (k % 7 - 3) * 8f, oz = (k / 7 - 3) * 8f;
-            if (LakeIndex(x + ox, z + oz) >= 0) return MathF.Abs(ox) <= 8f && MathF.Abs(oz) <= 8f ? 400f : 40f;
+            if (LakeIndex(x + ox, z + oz) >= 0) c = MathF.Max(c, MathF.Abs(ox) <= 8f && MathF.Abs(oz) <= 8f ? 2000f : 40f);
         }
+        if (c > 0) return c;
         float lv = RiverLevelAt(x, z, out float w);
         return float.IsNaN(lv) ? 0f : 6f + w * 3f;
     }

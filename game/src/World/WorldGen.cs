@@ -501,9 +501,37 @@ public sealed partial class WorldGen
         World.Vending.Place(this, new Rng(SeedHash ^ 0x7E4D));
         Log.AppendLine("Händler: " + string.Join(", ", Traders.Select(t => $"{t.Name} ({t.Place}, Stufe {t.Tier}, Preis ×{t.PriceFactor:0.00})")));
         PlaceRoadProps(new Rng(SeedHash ^ 0x51611E));
+        SetBlockLimits();
         WriteSettlementReport();
         WriteBunkerReport();
         Log.AppendLine($"Aufträge (Kapitel 09): {Boards.Count} Aushänge, {Quests.Count} Aufträge · " + string.Join(", ", Quests.GroupBy(q => q.Type).Select(g => $"{g.Key} {g.Count()}")));
+    }
+
+    /// <summary>Grundgestein: darunter kein Graben (unzerstörbar). Lord 6.12.: Block-Limit oben und unten wie im Vorbild.</summary>
+    public float BedrockY { get; private set; }
+    /// <summary>Bauhöhe: darüber kein Bauen.</summary>
+    public float BuildMaxY { get; private set; }
+
+    /// <summary>
+    /// Block-Limits je Welt (nach 7DtD-Vorbild: 256 Blöcke Spanne, Grundgestein unten). Unsere Täler und Gipfel liegen
+    /// bis ~550 m auseinander, daher: Grundgestein 160 m unter dem tiefsten Tal (Platz für Keller, Bunker, U-Bahn, tiefe Minen und Höhlen; W7),
+    /// mindestens 16 m unter dem tiefsten Bunkerboden; Bauhöhe mindestens Grundgestein + 256, sonst höchster Gipfel + 48 m.
+    /// Rein aus dem fertigen Gelände berechnet, ändert keine Welt (gilt für alle Generatorversionen).
+    /// </summary>
+    private void SetBlockLimits()
+    {
+        float lo = float.MaxValue, hi = float.MinValue, lim = Land != null ? Half * Landscape.RimStart : Half;
+        for (int k = 0; k < _h.Length; k++)
+        {
+            float x = -Half + (k % N) * Cell, z = -Half + (k / N) * Cell;
+            if (MathF.Abs(x) > lim || MathF.Abs(z) > lim) continue;
+            lo = MathF.Min(lo, _h[k]); hi = MathF.Max(hi, _h[k]);
+        }
+        float bed = lo - 160f;   // Lord 6.12. 16:53: "kann gerne auch tiefer gehen"
+        foreach (var b in Bunkers) bed = MathF.Min(bed, b.FloorY - 16f);
+        BedrockY = MathF.Floor(bed);
+        BuildMaxY = MathF.Ceiling(MathF.Max(BedrockY + 256f, hi + 48f));
+        Log.AppendLine($"Block-Limits: Grundgestein {BedrockY:0} m, Bauhöhe bis {BuildMaxY:0} m (Gelände {lo:0}–{hi:0} m)");
     }
 
     private void WriteBunkerReport()
@@ -740,6 +768,34 @@ public sealed partial class WorldGen
     private int TryPlace(Rng r, SettlementType type, int count, float rMin, float rMax, float gap, float spread)
     {
         int placed = 0, fails = 0;
+        if (Land != null && type == SettlementType.City && count > 0)
+        {
+            // ls-gen-2.5: die Stadt braucht viel ebenen Platz; besten Bauplatz aus vielen Kandidaten wählen statt den ersten
+            Vector2 best = default; float bestRel = float.MaxValue, bestRad = 0; int cMtn = 0, cLake = 0, cWet = 0;
+            for (int t = 0; t < 800; t++)
+            {
+                _cityLakeStrict = t < 400;   // zweite Runde: tiefer liegende Seen in der Nähe erlaubt
+                float rad = r.Range(rMin, rMax);
+                float sp2 = MathF.Max(spread, Half * 0.62f);
+                var p = new Vector2(r.Range(-sp2, sp2), r.Range(-sp2, sp2));
+                if (!Free(p, rad, gap) || Land.MountainAt(p.X, p.Y) > 0.45f) { cMtn++; continue; }
+                int wet = LandWetCount(p, rad + 130f);   // Bäche dürfen am Stadtrand vorbeifließen, kosten aber
+                if (wet > 6) { if (wet == 99) cLake++; else cWet++; continue; }
+                var (lo, hi) = LandRelief(p, rad);
+                float score = hi - lo + wet * 25f;
+                if (score < bestRel) { bestRel = score; best = p; bestRad = rad; }
+                if (t == 399 && bestRel < 180f) break;   // erste Runde reicht
+            }
+            if (bestRel < 240f)
+            {
+                var s = new Settlement { Id = Settlements.Count, Type = type, Pos = best, Radius = bestRad, Name = MakeName(r) };
+                s.BaseHeight = RawHeight(best.X, best.Y);
+                Settlements.Add(s);
+                Log.AppendLine($"Stadt: bester von 400 Bauplätzen, Wertung {bestRel:0} (Höhenunterschied + 25 je nasse Probe)");
+                return 1;
+            }
+            Log.AppendLine($"Stadt: kein Bauplatz (Gebirge {cMtn}, See {cLake}, nass {cWet}, beste Wertung {bestRel:0})");
+        }
         while (placed < count && fails < 600)
         {
             float rad = r.Range(rMin, rMax);

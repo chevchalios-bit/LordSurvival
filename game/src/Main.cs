@@ -255,7 +255,7 @@ public partial class Main : Node3D
             var eyeM = peak + away * 650f;
             await Shot($"land_{tag}_gebirge", eyeM, 1.7f, peak, 0.10f, hour: 11);
             // Luftbild über dem Gebirge und den Tälern
-            await Shot($"land_{tag}_luftbild", peak + away * 650f + new Vector2(away.Y, -away.X) * 250f, 180f, peak - away * 200f, -0.42f, hour: 14);
+            await Shot($"land_{tag}_luftbild", peak + away * 1300f + new Vector2(away.Y, -away.X) * 300f, 320f, peak - away * 200f, -0.30f, hour: 14);
             // Fluss: breitester Lauf, Blick vom Ufer flussabwärts
             var riv = L.Rivers.OrderByDescending(r => r.Width.Max()).FirstOrDefault();
             if (riv != null && riv.Count > 12)
