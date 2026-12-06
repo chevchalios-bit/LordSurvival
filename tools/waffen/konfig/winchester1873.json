@@ -134,6 +134,9 @@
   "W73_Leather": "stoff"
  },
  "hinweis_marker": "Kimme = Kerbengrund des Buckhorn-Visiers (0,0857 bei z -0,151) + 0,5 mm, Korn = Kornperle, aus dem Querprofil gemessen",
- "hinweis_skala": "Bezug unklar (Buechse ~1250 mm oder Karabiner ~990 mm), Modell 1038 mm, nicht skaliert",
- "drei_mass": "Variante offen: Modell 1038 mm, Karabiner ~990 mm (+4,8 %), Büchse ~1250 mm. Nicht skaliert, Variante zu klären. Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
+ "hinweis_skala": "VORLAEUFIG (Koordinator 6.12. 23:36, Lord entscheidet noch): als Karabiner auf Echtmass skaliert (Faktor 0.9538), Bezug Winchester Model 1873 Karabiner, 20-Zoll-Lauf: ~990 mm; Lords Mod-Modell 1038 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot skaliert.",
+ "drei_mass": "Variante VORLÄUFIG Karabiner (Koordinator 6.12., Lord entscheidet noch): Modell 1038 mm auf ~990 mm skaliert (Faktor 0.9538). Bezugswerte aus dem Gedächtnis (Proxy sperrt Wikipedia), bitte gegenprüfen; Lauf im Modell nicht getrennt messbar.",
+ "skala": 0.9538,
+ "echtlaenge_m": 0.99,
+ "laenge_mod_m": 1.038
 }

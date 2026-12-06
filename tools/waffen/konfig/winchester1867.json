@@ -16,7 +16,7 @@
  "bildformat": "png",
  "mods_nur_konfig": true,
  "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Gewehre/winchester.unity3d, Prefab Winchester1867) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus Winchester_Kit/Data/tex (Rest 4x4 RGBA32 verlustfrei aus dem Bundle); Werte aus zz_UL_LordWaffen/Config",
- "fremdmarken": "Winchester (Herstellername). Vor Weitergabe pruefen.",
+ "fremdmarken": "Winchester; Wappen eines fremden Spiels (Dreieck mit Flügeln) auf dem Messinggehäuse in der Textur W67_Body (ROT, Bild-QS 6.12.: markieren oder entfernen; markiert, Textur bleibt original)",
  "lizenz": {
   "modell": "Modell aus Lords Mod (Herkunft in items.xml nicht vermerkt): ROT vorsorglich, nur privat",
   "texturen": "aus demselben Modell: ROT",
@@ -114,6 +114,9 @@
   "W73_Leather": "stoff"
  },
  "hinweis_marker": "Aus Querprofilen gemessen: Kimme = Kerbengrund des Buckhorn-Visiers (0,0849 bei z -0,12) + 1,7 mm, damit die Linie nach hinten frei ueber die gewoelbte Huelsenoberkante (0,0842 bei z -0,09) geht; Korn = Kornblatt-Oberkante (0,0946 bei z -0,518)",
- "hinweis_skala": "Bezug unklar (Buechse ~1080 mm oder Karabiner ~990 mm), Modell 1038 mm, nicht skaliert",
- "drei_mass": "Variante offen: Modell 1038 mm liegt zwischen Karabiner (~990 mm, 20 Zoll) und Büchse (~1080 mm, 24 Zoll), je über 4 % ab. Nach der Drei-Maß-Regel nicht skaliert, Variante bei Lord/Waffen-Designer zu klären. Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
+ "hinweis_skala": "VORLAEUFIG (Koordinator 6.12. 23:36, Lord entscheidet noch): als Karabiner auf Echtmass skaliert (Faktor 0.9538), Bezug Winchester Model 1866 „Yellow Boy“ Karabiner, 20-Zoll-Lauf: ~990 mm; Lords Mod-Modell 1038 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot skaliert.",
+ "drei_mass": "Variante VORLÄUFIG Karabiner (Koordinator 6.12., Lord entscheidet noch): Modell 1038 mm auf ~990 mm skaliert (Faktor 0.9538). Bezugswerte aus dem Gedächtnis (Proxy sperrt Wikipedia), bitte gegenprüfen; Lauf im Modell nicht getrennt messbar.",
+ "skala": 0.9538,
+ "echtlaenge_m": 0.99,
+ "laenge_mod_m": 1.038
 }

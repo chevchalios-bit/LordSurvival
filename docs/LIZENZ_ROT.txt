@@ -1416,9 +1416,9 @@ game/assets/waffen/mosin/mosin_boden.glb  Modell mosin-nagant-1891 (Herkunft ung
 game/assets/waffen/mosin/mosin_boden_lod2.glb  Modell mosin-nagant-1891 (Herkunft ungeklaert)
 game/assets/waffen/winchester1867/_bericht.json  Sketchfab-Modelle Winchester (Lizenz ungeklaert)
 game/assets/waffen/winchester1867/winchester1867.glb  Sketchfab-Modelle Winchester (Lizenz ungeklaert)
-game/assets/waffen/winchester1867/winchester1867_W67_Body_albedo.png  Sketchfab-Modelle Winchester (Lizenz ungeklaert)
-game/assets/waffen/winchester1867/winchester1867_W67_Body_normal_gl.png  Sketchfab-Modelle Winchester (Lizenz ungeklaert)
-game/assets/waffen/winchester1867/winchester1867_W67_Body_orm.png  Sketchfab-Modelle Winchester (Lizenz ungeklaert)
+game/assets/waffen/winchester1867/winchester1867_W67_Body_albedo.png  Sketchfab-Modelle Winchester (Lizenz ungeklaert) + fremdes Spielwappen (Dreieck mit Fluegeln) auf dem Gehaeuse
+game/assets/waffen/winchester1867/winchester1867_W67_Body_normal_gl.png  Sketchfab-Modelle Winchester (Lizenz ungeklaert) + fremdes Spielwappen (Dreieck mit Fluegeln) auf dem Gehaeuse
+game/assets/waffen/winchester1867/winchester1867_W67_Body_orm.png  Sketchfab-Modelle Winchester (Lizenz ungeklaert) + fremdes Spielwappen (Dreieck mit Fluegeln) auf dem Gehaeuse
 game/assets/waffen/winchester1867/winchester1867_W73_Leather_albedo.png  Sketchfab-Modelle Winchester (Lizenz ungeklaert)
 game/assets/waffen/winchester1867/winchester1867_W73_Leather_normal_gl.png  Sketchfab-Modelle Winchester (Lizenz ungeklaert)
 game/assets/waffen/winchester1867/winchester1867_W73_Leather_orm.png  Sketchfab-Modelle Winchester (Lizenz ungeklaert)
