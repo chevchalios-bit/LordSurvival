@@ -228,5 +228,9 @@
   "G7_Frame": "kunststoff",
   "G7_Mag": "kunststoff"
  },
- "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material gesetzt, wo das Material eindeutig ist; Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec."
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material gesetzt, wo das Material eindeutig ist; Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec.",
+ "skala": 0.8938,
+ "echtlaenge_m": 0.202,
+ "laenge_mod_m": 0.226,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8938), Bezug Glock 17 Gen5: 202 mm; Lords Mod-Modell 226 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
 }

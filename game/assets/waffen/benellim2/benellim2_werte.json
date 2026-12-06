@@ -87,6 +87,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
+ "skaliert": 0.9199,
+ "echtlaenge_m": 1.01,
+ "laenge_mod_m": 1.098,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9199), Bezug Benelli M2 Tactical 18,5-Zoll-Lauf mit Standardschaft: 39,75 Zoll = 1010 mm; Lords Mod-Modell 1098 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,
@@ -18950,9 +18954,9 @@
      "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
      "pos": "-0.0419,0.0310,0.3036",
      "pos_godot": [
-      -0.0419,
-      0.031,
-      -0.3036
+      -0.03854,
+      0.02852,
+      -0.27928
      ]
     },
     {
@@ -18962,9 +18966,9 @@
      "pos": "-0.0419,0.0310,0.3036",
      "active": "false",
      "pos_godot": [
-      -0.0419,
-      0.031,
-      -0.3036
+      -0.03854,
+      0.02852,
+      -0.27928
      ]
     }
    ]

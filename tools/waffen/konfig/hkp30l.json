@@ -170,5 +170,9 @@
   }
  },
  "waffen_tag": "modsHKP30L",
- "hinweis_oberflaeche": "TA-Materialregel 6.12.: Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec."
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec.",
+ "skala": 0.8848,
+ "echtlaenge_m": 0.192,
+ "laenge_mod_m": 0.217,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8848), Bezug HK P30L: 192 mm (7,56 Zoll); Lords Mod-Modell 217 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
 }

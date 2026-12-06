@@ -1,0 +1,31 @@
+{
+ "waffe": "winchester1873",
+ "einheit": "Sekunden",
+ "quelle": null,
+ "raum": "Godot: Meter, Y oben, Lauf -Z, Schlitten/Verschluss fahren +Z zurueck",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Unterhebelrepetierer: Unterhebel vor und zurueck, Hahn spannt (Verschlussweg 0,048 m, Hebel 60 Grad laut Lords Werten)"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "spuren": {}
+}

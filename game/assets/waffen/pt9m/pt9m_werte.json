@@ -108,6 +108,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
+ "skaliert": 1.0,
+ "echtlaenge_m": null,
+ "laenge_mod_m": null,
+ "hinweis_skala": "Vorbild (NZ PT-9M) ohne gesichertes Echtmass, Lords Mod-Mass unveraendert",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,

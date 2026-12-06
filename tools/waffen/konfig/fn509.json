@@ -288,5 +288,9 @@
   }
  },
  "waffen_tag": "modsFN509",
- "hinweis_oberflaeche": "TA-Materialregel 6.12.: Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec."
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec.",
+ "skala": 0.8952,
+ "echtlaenge_m": 0.188,
+ "laenge_mod_m": 0.21,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8952), Bezug FN 509: 188 mm (7,4 Zoll); Lords Mod-Modell 210 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
 }

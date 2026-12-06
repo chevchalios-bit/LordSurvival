@@ -1,0 +1,533 @@
+{
+ "key": "fg42",
+ "name": "FG 42",
+ "kategorie": "Gewehr",
+ "name_knoten": "FG42",
+ "kit": "fg42",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunMGT2FG42",
+ "eigene_props_praefix": [
+  "Fg"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Gewehre/fg42.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus FG42_Kit/Data/tex (Rest 4x4 RGBA32 verlustfrei aus dem Bundle); Werte aus zz_UL_LordWaffen/Config",
+ "fremdmarken": "Visiernamen Aimpoint (T1, T2, CompM4s, LCO), Barska, PK-06, EOTech, Holosun, Sig Romeo, Trijicon (MRO, SRO, SRS), Vortex UH-1. Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'FG 42 Ausf. E' von GoldenDarknezz (Nexus), ueber Lords Mod: ROT, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Spannhebel je Schuss 0,05 m in 0,07 s (FgKick)"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_L_Magazin",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "knoten": {
+  "FG42_fg42_Handle_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "FG42_fg42_Action_Mesh": [
+   "Spannhebel",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "FG42_fg42_fgmag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "FG42_fg42_fgtopstd_Mesh": [
+   "Oberteil_Standard",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "FG42_fg42_fgrear_Mesh": [
+   "Oberteil_Standard",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "FG42_fg42_fgtoprail_Mesh": [
+   "Oberteil_Schiene",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "FG42_fg42_fgrod_Mesh": [
+   "Putzstock",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "FG42_fg42_fgbayo_Mesh": [
+   "Bajonett",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "FG42_fg42_fgcomp_Mesh": [
+   "Muendungsbremse",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "FG42_fg42_fgfront_Mesh": [
+   "Korn_Standard",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "FG42_fg42_fgfrontF_Mesh": [
+   "Korn_Geklappt",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "FG42_fg42_fgsT1_Mesh": [
+   "Optik_T1",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsT2_Mesh": [
+   "Optik_T2",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsCompM4S_Mesh": [
+   "Optik_CompM4s",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsMRS_Mesh": [
+   "Optik_Barska",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsPK06_Mesh": [
+   "Optik_Pk06",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsEXPS3_Mesh": [
+   "Optik_Eotech",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsHS510c_Mesh": [
+   "Optik_Holosun",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsLCO_Mesh": [
+   "Optik_Lco",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsRomeo_Mesh": [
+   "Optik_Romeo",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsMRO_Mesh": [
+   "Optik_Mro",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsSRO_Mesh": [
+   "Optik_Sro",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsSRS_Mesh": [
+   "Optik_Srs",
+   "Oberteil_Schiene",
+   "anbau"
+  ],
+  "FG42_fg42_fgsUH1_Mesh": [
+   "Optik_UH1",
+   "Oberteil_Schiene",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Oberteil_Standard": {
+   "platz": "oberteil",
+   "standard": true,
+   "hinweis": "Deckel mit Kimme"
+  },
+  "Oberteil_Schiene": {
+   "platz": "oberteil",
+   "hinweis": "Picatinny-Schiene, kommt mit jedem Visier-Mod, ersetzt Deckel und Kimme"
+  },
+  "Putzstock": {
+   "platz": "bajonett",
+   "standard": true
+  },
+  "Bajonett": {
+   "platz": "bajonett",
+   "hinweis": "ersetzt Putzstock"
+  },
+  "Muendungsbremse": {
+   "platz": "muendung"
+  },
+  "Korn_Standard": {
+   "platz": "korn",
+   "standard": true
+  },
+  "Korn_Geklappt": {
+   "platz": "korn"
+  },
+  "Optik_T1": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_T2": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_CompM4s": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_Barska": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_Pk06": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_Eotech": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_Holosun": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_Lco": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_Romeo": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_Mro": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_Sro": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_Srs": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  },
+  "Optik_UH1": {
+   "platz": "visier",
+   "hinweis": "mit Oberteil_Schiene (ersetzt Deckel und Kimme)"
+  }
+ },
+ "mods": {
+  "modFG42Comp": {
+   "art": "muendungsbremse",
+   "platz": "muendung",
+   "knoten": [
+    "Muendungsbremse"
+   ],
+   "wirkung": "Muendungsbremse, Muendung 0,0458 m weiter vorn (Marker Muendung_Muendungsbremse)"
+  },
+  "modFG42Bayonet": {
+   "art": "bajonett",
+   "platz": "bajonett",
+   "knoten": [
+    "Bajonett"
+   ],
+   "wirkung": "Bajonett statt Putzstock"
+  },
+  "modFG42FrontFolded": {
+   "art": "korn",
+   "platz": "korn",
+   "knoten": [
+    "Korn_Geklappt"
+   ],
+   "wirkung": "Korn eingeklappt (freie Sicht fuer Visiere)"
+  },
+  "modFG42SightT1": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_T1"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightT2": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_T2"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightCompM4S": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_CompM4s"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightMRS": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_Barska"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightPK06": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_Pk06"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightEXPS3": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_Eotech"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightHS510c": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_Holosun"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightLCO": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_Lco"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightRomeo": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_Romeo"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightMRO": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_Mro"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightSRO": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_Sro"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightSRS": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_Srs"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  },
+  "modFG42SightUH1": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Oberteil_Schiene",
+    "Optik_UH1"
+   ],
+   "wirkung": "Visier auf der Schiene, ersetzt Deckel und Kimme"
+  }
+ },
+ "vorschau_zusatz_eltern": {
+  "Optik_T1": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_T2": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_CompM4s": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_Barska": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_Pk06": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_Eotech": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_Holosun": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_Lco": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_Romeo": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_Mro": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_Sro": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_Srs": [
+   "Oberteil_Schiene"
+  ],
+  "Optik_UH1": [
+   "Oberteil_Schiene"
+  ]
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0591,
+   0.3741
+  ],
+  "Muendung_Muendungsbremse": [
+   0.0,
+   0.0591,
+   0.4199
+  ],
+  "Hand_L_Magazin": [
+   -0.12,
+   0.058,
+   -0.215
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.116,
+   -0.225
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.1126,
+   0.338
+  ],
+  "Hand_R": [
+   0.0,
+   -0.03,
+   -0.26
+  ]
+ },
+ "hinweis_anbauteile": "Steckplaetze wie Lords Mod: visier (13 Rotpunkt/Holo, je mit Oberteil_Schiene statt Deckel+Kimme), muendung (Muendungsbremse), bajonett (statt Putzstock), korn (geklappt). Magazin seitlich links.",
+ "materialwerte": {
+  "FG_Glass": {
+   "kind": "glass",
+   "color": [
+    0.349,
+    0.451,
+    0.451,
+    0.1608
+   ],
+   "metal": 0.0,
+   "gloss": 0.949999988079071,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "FG_Pk06glow": {
+   "kind": "dot",
+   "color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "gloss": 0.20000000298023224,
+   "emit": [
+    0.3,
+    2.4,
+    0.5
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  }
+ },
+ "clips": {
+  "datei": "clips/kick.json",
+  "quelle": "Verschluss-Rueckstoss aus Lords FgKick (Action_Fix, 0,05 m, 0,07 s) erzeugt, Verlauf wie Glock-Kick; Izayo-Clips (ROT) nicht uebernommen",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Action/Action_Fix": "Spannhebel"
+  },
+  "abbild": {
+   "Kick": "schuss"
+  },
+  "ohne_drehung": [
+   "Spannhebel"
+  ]
+ },
+ "oberflaeche": {
+  "FG_HandguardWood": "holz"
+ },
+ "hinweis_marker": "Kimme/Korn aus dem Hoehenprofil (Diopter z 0,225, Korn im Tunnel), Hand_R am Pistolengriff, Hand_L_Magazin am Magazinende links (Lords FgMagRef ist der Vanilla-Bezugspunkt, nicht nutzbar)",
+ "hinweis_skala": "Modell 967 mm, FG 42 Original 975 mm, nicht skaliert"
+}

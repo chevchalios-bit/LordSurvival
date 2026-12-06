@@ -107,5 +107,9 @@
  },
  "materialwerte": {},
  "waffen_tag": "modsSteyrHahn",
- "hinweis_oberflaeche": "TA-Materialregel 6.12.: Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec."
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec.",
+ "skala": 0.8963,
+ "echtlaenge_m": 0.216,
+ "laenge_mod_m": 0.241,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8963), Bezug Steyr M1912 (Steyr-Hahn): 216 mm; Lords Mod-Modell 241 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
 }
