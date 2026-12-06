@@ -16,6 +16,8 @@ public partial class EnvController : Node3D
     public Godot.Environment Env;
     public DirectionalLight3D Sun;
     public ShaderMaterial SkyMat;
+    /// <summary>Blutmond: 0 = aus, 1 = roter Himmel und Nebel (Kapitel 10).</summary>
+    public float BloodTint;
     public ShaderMaterial GrassMat;
     public float Mist { get; private set; }   // Bodennebel 0..1 (Morgennebel in Tälern, Nebelwetter)
     public GpuParticles3D Rain;
@@ -171,7 +173,8 @@ public partial class EnvController : Node3D
         // Himmel: Farben nach Tageszeit und Bewölkung (nur alle 0,5 s, die Radiance-Map wird schrittweise erneuert)
         var top = new Color(0.20f, 0.36f, 0.62f).Lerp(new Color(0.42f, 0.45f, 0.48f), Cloud);
         var hor = new Color(0.66f, 0.70f, 0.74f).Lerp(new Color(0.85f, 0.55f, 0.35f), low * day * (1 - Cloud)).Lerp(new Color(0.55f, 0.57f, 0.58f), Cloud * 0.8f);
-        var night = new Color(0.010f, 0.014f, 0.025f);
+        var night = new Color(0.010f, 0.014f, 0.025f).Lerp(new Color(0.16f, 0.015f, 0.01f), BloodTint);
+        hor = hor.Lerp(new Color(0.75f, 0.22f, 0.12f), BloodTint * 0.6f);
         _skyT -= dt;
         if (_skyT <= 0)
         {

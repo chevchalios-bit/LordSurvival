@@ -19,6 +19,7 @@ public sealed class ZombieRec
     public int Ho;         // Haus + 1 (0 = draußen)
     public int Fl;         // Geschoss im Haus (M2-20b)
     public int Sl;         // 1 = schläft
+    public int Bm;         // 1 = Blutmondgegner
     public long Tile;
 }
 
@@ -30,7 +31,7 @@ public sealed class HordeRec
     public float[] RouteX, RouteZ;
 }
 
-public sealed class BackpackRec { public float X, Y, Z; public Dictionary<string, int> Items = new(); }
+public sealed class BackpackRec { public float X, Y, Z; public Dictionary<string, int> Items = new(); public Dictionary<string, List<float[]>> Durables; }
 
 public sealed class TileRec { public long Key; public int Target, Alive, Killed, Repop; public double Last; }
 
@@ -58,6 +59,7 @@ public sealed class SaveData
     public double NextHordeHours;
     public List<TileRec> Tiles = new();
     public int Kills;
+    public BloodMoonState BloodMoon;
     public List<BackpackRec> Backpacks = new();
     public string WeatherTarget;
     public string WarningText;

@@ -34,6 +34,7 @@ public sealed class ZombieSim
     private readonly float[] _climb = new float[Capacity];    // Sekunden im Fenster / an der Tür
     public readonly byte[] Sleep = new byte[Capacity];         // 1 = Gebäudeschläfer (Kapitel 09/10a): ruht, hört schlechter, wacht bei Nähe/Lärm/Treffer
     public int Woken;               // aufgewachte Schläfer seit Start (Messung)
+    public readonly byte[] BloodMark = new byte[Capacity];   // 1 = Blutmondgegner: kennt die Position des Spielers
     public readonly byte[] QuestMark = new byte[Capacity];   // 1 = gehört zum aktiven Auftrag   // -1 = an der Oberfläche
     private readonly short[] _bRoom = new short[Capacity];    // zuletzt sicher erkannter Raum (Türdurchgänge sind mehrdeutig)
     public readonly long[] Tile = new long[Capacity];
@@ -77,7 +78,7 @@ public sealed class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; _stairT[i] = -1;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; _stairT[i] = -1;
         Active++;
         return i;
     }
@@ -151,6 +152,10 @@ public sealed class ZombieSim
     public Func<int, bool> DoorPassable;
     public readonly struct DoorHit { public readonly int House, Zombie; public readonly float Damage; public DoorHit(int h, int z, float d) { House = h; Zombie = z; Damage = d; } }
     public readonly List<DoorHit> DoorHits = new();
+    /// <summary>Schläge gegen eigene Bauten (Hindernis-Box, Zombie, Schaden).</summary>
+    public readonly List<(int box, int zombie, float dmg)> BuildHits = new();
+    /// <summary>Gehört diese Hindernis-Box zu einem eigenen Bauteil? (von Main gesetzt)</summary>
+    public Func<int, bool> IsBuildBox;
     public int Climbs;              // Fensterdurchstiege seit Start (Messung)
 
     public readonly struct Attack { public readonly int Zombie; public readonly float Damage; public Attack(int z, float d) { Zombie = z; Damage = d; } }
@@ -162,6 +167,7 @@ public sealed class ZombieSim
         _tick++;
         Attacks.Clear();
         DoorHits.Clear();
+        BuildHits.Clear();
         CountNear = CountMid = CountFar = CountChasing = 0;
         BuildHash(p.Pos);
         for (int i = 0; i < Capacity; i++)
@@ -196,6 +202,11 @@ public sealed class ZombieSim
         Timer[i] -= dt;
         if (BunkerId[i] >= 0) { BunkerStep(i, dt, lod, p, dist, rnd); return; }
 
+        // Blutmond: kennt immer die Position des Spielers
+        if (BloodMark[i] != 0 && p.Valid && Sleep[i] == 0)
+        {
+            State[i] = ZState.Chase; TX[i] = p.Pos.X; TZ[i] = p.Pos.Z; Timer[i] = MathF.Max(Timer[i], 6f);
+        }
         // Wahrnehmung: Geräusch, Sicht, letzte bekannte Position (Kapitel 10)
         if (p.Valid && lod < 2 && MathF.Abs(p.Pos.Y - Y[i]) < 12f)
         {
@@ -320,7 +331,13 @@ public sealed class ZombieSim
         }
         else
         {
-            if (lod < 2) _w.Obstacles.PushOut(ref X[i], ref Z[i], 0.35f);
+            if (lod < 2 && _w.Obstacles.PushOut(ref X[i], ref Z[i], 0.35f, Y[i], out int box) && State[i] == ZState.Chase && dist > 1.2f
+                && IsBuildBox != null && IsBuildBox(box) && AttackCd[i] <= 0)
+            {
+                // eigene Bauten im Weg: einschlagen (Kapitel 04/10)
+                AttackCd[i] = 1.25f;
+                BuildHits.Add((box, i, 8f + Hp[i] * 0.02f));
+            }
             Y[i] = _w.Height(X[i], Z[i]);
         }
         Anim[i] += dt * (0.5f + Moving[i] * 2.4f);
