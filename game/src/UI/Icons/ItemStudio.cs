@@ -250,6 +250,14 @@ public partial class ItemStudio : Node
         return g;
     }
 
+    /// <summary>Langes Werkzeug schräg wie im Vorbild; dicker und etwas kürzer, damit es das Fach füllt und lesbar bleibt.</summary>
+    private Node3D Tool(bool flat = false)
+    {
+        var g = Group(Vector3.Zero, new Vector3(0, 0, -45));
+        g.Scale = flat ? new Vector3(1.0f, 0.85f, 1.6f) : new Vector3(1.5f, 0.82f, 1.5f);
+        return g;
+    }
+
     private static Vector2[] P(params float[] xy)
     {
         var o = new Vector2[xy.Length / 2];
@@ -297,9 +305,9 @@ public partial class ItemStudio : Node
             s.Cyl(0.0428f, 0.022f, Paint("e9dcc0", 0.7f), new Vector3(0, 0.06f, 0));
             s.Cyl(0.04f, 0.004f, s.Forged, new Vector3(0, 0.111f, 0));
         },
-        ["wasser"] = s => s.Bottle("5fa8d8", 0.55f, "2d6fb0", true),
-        ["brunnenwasser"] = s => s.Bottle("a59a6a", 0.7f, "6b6f73", true),
-        ["teichwasser"] = s => s.Bottle("6f7d43", 0.8f, "6b6f73", true),
+        ["wasser"] = s => s.Bottle("7cc4ee", 0.8f, "2d6fb0", true, "2d6fb0"),
+        ["brunnenwasser"] = s => s.Bottle("b9a874", 0.8f, "6b6f73", true, "8a7a52"),
+        ["teichwasser"] = s => s.Bottle("7d8f45", 0.8f, "6b6f73", true, "5a6a3a"),
         ["leere_flasche"] = s => s.Bottle(null, 0f, "6b6f73", false),
         ["verband"] = s =>
         {
@@ -342,33 +350,33 @@ public partial class ItemStudio : Node
         },
         ["rohr"] = s =>
         {
-            var g = s.Group(Vector3.Zero, new Vector3(0, 0, -40));
+            var g = s.Tool();
             s.Cyl(0.016f, 0.7f, s.Scan("metall_rusty_metal_sheet_tkdicbgew", 6f, new Color(1.5f, 1.5f, 1.5f), 0.1f), new Vector3(0, 0, 0), default, -1, 20, g);
             s.Cyl(0.018f, 0.18f, Paint("2a2a2a", 0.9f), new Vector3(0, -0.24f, 0), default, -1, 20, g);
         },
         ["vorschlaghammer"] = s =>
         {
-            var g = s.Group(Vector3.Zero, new Vector3(0, 0, -40));
+            var g = s.Tool();
             s.Cyl(0.017f, 0.8f, s.Wood, new Vector3(0, -0.05f, 0), default, 0.02f, 16, g);
             s.Box(new Vector3(0.22f, 0.075f, 0.075f), s.Forged, new Vector3(0, 0.37f, 0), default, g);
             s.Box(new Vector3(0.02f, 0.08f, 0.08f), Paint("3b3b3b", 0.4f, 0.9f), new Vector3(0.11f, 0.37f, 0), default, g);
         },
         ["spitzhacke"] = s =>
         {
-            var g = s.Group(Vector3.Zero, new Vector3(0, 0, -40));
+            var g = s.Tool(true);
             s.Cyl(0.017f, 0.78f, s.Wood, new Vector3(0, -0.05f, 0), default, 0.021f, 16, g);
-            s.Extrude(P(-0.3f, 0.0f, -0.1f, 0.035f, 0.1f, 0.035f, 0.3f, 0.0f, 0.1f, 0.012f, 0f, 0.0f, -0.1f, 0.012f), 0.035f, s.Forged, new Vector3(0, 0.33f, 0), default, 1, g);
+            s.Extrude(P(-0.3f, 0.0f, -0.12f, 0.06f, 0.12f, 0.06f, 0.3f, 0.0f, 0.12f, 0.025f, 0f, 0.015f, -0.12f, 0.025f), 0.04f, s.Forged, new Vector3(0, 0.33f, 0), default, 1, g);
         },
         ["axt"] = s =>
         {
-            var g = s.Group(Vector3.Zero, new Vector3(0, 0, -40));
+            var g = s.Tool();
             s.Cyl(0.016f, 0.62f, s.Wood, new Vector3(0, -0.04f, 0), default, 0.02f, 16, g);
             s.Extrude(P(-0.04f, -0.03f, 0.04f, -0.03f, 0.06f, -0.06f, 0.15f, -0.09f, 0.16f, 0.06f, 0.07f, 0.045f, 0.04f, 0.03f, -0.04f, 0.03f), 0.03f, s.Forged, new Vector3(0, 0.25f, 0), default, 1, g);
             s.Box(new Vector3(0.006f, 0.15f, 0.031f), Paint("d8dde2", 0.2f, 0.95f), new Vector3(0.158f, 0.235f, 0), default, g);
         },
         ["schaufel"] = s =>
         {
-            var g = s.Group(Vector3.Zero, new Vector3(0, 0, -40));
+            var g = s.Tool();
             s.Cyl(0.016f, 0.7f, s.Wood, new Vector3(0, 0.1f, 0), default, -1, 16, g);
             s.Box(new Vector3(0.12f, 0.02f, 0.02f), s.Wood, new Vector3(0, 0.46f, 0), default, g);
             s.Extrude(P(-0.11f, 0f, 0.11f, 0f, 0.1f, -0.2f, 0f, -0.28f, -0.1f, -0.2f), 0.012f, s.Rust, new Vector3(0, -0.25f, 0), new Vector3(-12, 0, 0), 1, g);
@@ -429,13 +437,13 @@ public partial class ItemStudio : Node
         },
         ["keule"] = s =>
         {
-            var g = s.Group(Vector3.Zero, new Vector3(0, 0, -40));
+            var g = s.Tool();
             s.Cyl(0.02f, 0.65f, s.Scan("holz_wooden_planks_ucojdhhcw", 5f, new Color("a8825a")), Vector3.Zero, default, 0.05f, 14, g);
             s.Cyl(0.023f, 0.14f, Paint("3c3026", 0.95f), new Vector3(0, -0.24f, 0), default, -1, 14, g);
         },
         ["machete"] = s =>
         {
-            var g = s.Group(Vector3.Zero, new Vector3(0, 0, -40));
+            var g = s.Tool(true);
             s.Extrude(P(-0.022f, 0f, 0.022f, 0f, 0.03f, 0.36f, 0.0f, 0.44f, -0.035f, 0.38f), 0.005f, s.Steel, new Vector3(0, 0.02f, 0), default, 1, g);
             s.Box(new Vector3(0.036f, 0.13f, 0.024f), Paint("2b2622", 0.8f), new Vector3(0, -0.06f, 0), default, g);
             s.Box(new Vector3(0.05f, 0.012f, 0.026f), Paint("3b3b3b", 0.4f, 0.9f), new Vector3(0, 0.006f, 0), default, g);
@@ -465,9 +473,9 @@ public partial class ItemStudio : Node
         },
         ["eintopf"] = s =>
         {
-            s.Cyl(0.08f, 0.06f, Paint("7d7466", 0.5f, 0.5f), new Vector3(0, 0.03f, 0), default, -1, 32);
-            s.Cyl(0.06f, 0.06f, Paint("7d7466", 0.5f, 0.5f), new Vector3(0, 0.03f, 0), default, 0.08f, 32);
-            s.Cyl(0.074f, 0.004f, s.Mud, new Vector3(0, 0.055f, 0));
+            s.Cyl(0.05f, 0.06f, Paint("2f4a5c", 0.35f), new Vector3(0, 0.03f, 0), default, 0.085f, 32);
+            s.Cyl(0.087f, 0.006f, Paint("e9e6de", 0.4f), new Vector3(0, 0.061f, 0), default, -1, 32);
+            s.Cyl(0.08f, 0.006f, Paint("6e3c1c", 0.45f), new Vector3(0, 0.059f, 0), default, -1, 32);
             for (int i = 0; i < 5; i++) s.Lump(0.012f, Paint(i % 2 == 0 ? "c98a3a" : "7a8a3a", 0.6f), new Vector3(Mathf.Cos(i * 1.3f) * 0.04f, 0.058f, Mathf.Sin(i * 1.3f) * 0.04f), i, 0.2f);
         },
         ["lagerfeuer"] = s =>
@@ -545,7 +553,7 @@ public partial class ItemStudio : Node
             s.Lump(0.08f, m, new Vector3(0, 0.05f, 0), 21, 0.2f, new Vector3(1.3f, 0.7f, 1.1f));
             s.Lump(0.045f, m, new Vector3(0.1f, 0.03f, 0.06f), 22, 0.2f, new Vector3(1.2f, 0.7f, 1f));
         },
-        ["zement"] = s => s.Sack("8f846c", "3e4a58"),
+        ["zement"] = s => s.Sack("7d7360", "3e4a58"),
         ["betonmischung"] = s =>
         {
             s.Cyl(0.14f, 0.24f, Paint("2c2f33", 0.6f), new Vector3(0, 0.12f, 0), default, 0.16f, 32);
@@ -562,14 +570,18 @@ public partial class ItemStudio : Node
 
     // zusammengesetzte Formen
 
-    private void Bottle(string water, float fill, string cap, bool label)
+    private void Bottle(string water, float fill, string cap, bool label, string labelCol = "e8e2d2")
     {
-        var glass = Clear("cfe0e8", 0.45f);
+        var glass = Clear("cfe0e8", 0.4f);
         Cyl(0.035f, 0.2f, glass, new Vector3(0, 0.1f, 0), default, -1, 32);
         Cyl(0.035f, 0.06f, glass, new Vector3(0, 0.23f, 0), default, 0.014f, 32);
         Cyl(0.015f, 0.025f, Paint(cap, 0.4f), new Vector3(0, 0.272f, 0), default, -1, 24);
-        if (water != null) Cyl(0.032f, 0.19f * fill + 0.01f, Clear(water, 0.75f), new Vector3(0, (0.19f * fill + 0.01f) / 2 + 0.003f, 0), default, -1, 32);
-        if (label) Cyl(0.0355f, 0.06f, Paint("e8e2d2", 0.7f), new Vector3(0, 0.11f, 0), default, -1, 32);
+        if (water != null) Cyl(0.032f, 0.19f * fill + 0.01f, Clear(water, 0.88f), new Vector3(0, (0.19f * fill + 0.01f) / 2 + 0.003f, 0), default, -1, 32);
+        if (label)
+        {
+            Cyl(0.0355f, 0.05f, Paint(labelCol, 0.7f), new Vector3(0, 0.12f, 0), default, -1, 32);
+            Cyl(0.0358f, 0.008f, Paint("f2f2ee", 0.6f), new Vector3(0, 0.12f, 0), default, -1, 32);
+        }
     }
 
     private void Flask(Vector3 at, string liquid, float k = 1f)
@@ -583,7 +595,10 @@ public partial class ItemStudio : Node
     private void Sack(string paper, string print)
     {
         var m = Paint(paper, 0.95f);
-        Lump(0.2f, m, new Vector3(0, 0.12f, 0), 5, 0.06f, new Vector3(0.75f, 0.6f, 0.5f));
-        Box(new Vector3(0.12f, 0.06f, 0.003f), Paint(print, 0.8f), new Vector3(0, 0.13f, 0.1f));
+        Box(new Vector3(0.3f, 0.12f, 0.45f), m, new Vector3(0, 0.06f, 0));
+        Lump(0.15f, m, new Vector3(0, 0.1f, 0), 5, 0.05f, new Vector3(0.98f, 0.28f, 1.45f));
+        Box(new Vector3(0.3f, 0.03f, 0.07f), m, new Vector3(0, 0.07f, 0.24f), new Vector3(-30, 0, 0));
+        Box(new Vector3(0.18f, 0.004f, 0.2f), Paint(print, 0.8f), new Vector3(0, 0.143f, 0));
+        Box(new Vector3(0.12f, 0.0045f, 0.04f), Paint("d9a441", 0.7f), new Vector3(0, 0.144f, -0.04f));
     }
 }
