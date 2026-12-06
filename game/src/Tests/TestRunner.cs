@@ -58,6 +58,7 @@ public static class TestRunner
         Run(TownLayouts);
         Run(RoadFurniture);
         Run(RoadWearTest);
+        Run(UpperFloors);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -92,7 +93,7 @@ public static class TestRunner
         Check("Gleicher Seed ergibt gleiche Welt", same, $"Höhen-Hash {a.HeightHash():X16}, {a.Settlements.Count} Orte, Erzeugung {ms} ms");
         Check("Anderer Seed ergibt andere Welt", a.HeightHash() != c.HeightHash(), $"{c.HeightHash():X16}");
         // Straße über mehrere Chunkgrenzen: Höhen am Rand stetig
-        var road = a.Roads.OrderByDescending(r => r.Points.Count).First();
+        var road = a.Roads.Where(r => r.Spans.Count == 0).OrderByDescending(r => r.Points.Count).First();   // ohne Brücken (darunter ist kein Gelände)
         float maxJump = 0;
         for (float t = 0; t < road.Points.Count - 1; t += 0.05f)
         {
@@ -492,6 +493,62 @@ public static class TestRunner
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
     }
 
+    private static void UpperFloors()
+    {
+        var problems = new List<string>();
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var two = w.Houses.Where(h => h.Stair != null).ToList();
+        int tall = w.Houses.Count(h => h.Kind is BuildingKind.House or BuildingKind.Farmhouse && h.Height >= 6f);
+        foreach (var h in two)
+        {
+            var sr = h.Stair; var ir = h.Interior;
+            if (!ir.Encloses(sr.Rect) || !ir.HasPoint(sr.Foot) || !ir.HasPoint(sr.Exit)) problems.Add($"Haus {h.HouseId}: Treppe nicht im Haus");
+            if (h.Furniture.Any(f => f.Rect.Intersects(sr.Rect) || f.Rect.HasPoint(sr.Foot))) problems.Add($"Haus {h.HouseId}: Möbel auf der Treppe");
+            if (h.Crates.Any(c => sr.Rect.Grow(0.4f).HasPoint(c.pos)) || h.UpperCrates.Any(c => sr.Rect.Grow(0.4f).HasPoint(c.pos))) problems.Add($"Haus {h.HouseId}: Kiste auf/über der Treppe");
+            for (int k = 0; k < h.Cuts.Length; k++)
+            {
+                float lo = h.CutX ? sr.Rect.Position.X : sr.Rect.Position.Y, hi = h.CutX ? sr.Rect.End.X : sr.Rect.End.Y;
+                if (h.Cuts[k] > lo - 0.3f && h.Cuts[k] < hi + 0.3f) problems.Add($"Haus {h.HouseId}: Trennwand schneidet Treppe");
+            }
+            float slope = MathF.Atan2(Building.StoreyH, sr.Run) * 180 / MathF.PI;
+            if (slope > 40f) problems.Add($"Haus {h.HouseId}: Treppe zu steil {slope:0}°");
+            if (h.Openings.Any(o => sr.Rect.Grow(0.5f).HasPoint(o.Inside))) problems.Add($"Haus {h.HouseId}: Öffnung direkt an der Treppe");
+        }
+        if (two.Count < tall * 0.5f) problems.Add($"nur {two.Count} von {tall} hohen Wohnhäusern mit Obergeschoss");
+        int upCrates = two.Sum(h => h.UpperCrates.Count);
+        if (upCrates < two.Count) problems.Add($"zu wenig Behälter oben ({upCrates})");
+        // Zombie im Erdgeschoss, Spieler oben: steigt die Treppe hinauf und greift an; danach Spieler draußen: kommt herunter und hinaus
+        var hb = two.OrderBy(h => h.Center.Length()).First();
+        var hordes = new HordeDirector(w, w.SeedHash, 8);
+        var sim = new ZombieSim(w, hordes) { DoorPassable = _ => true };
+        var rnd = new Random(5);
+        var far = hb.Interior.GetCenter() + (hb.Interior.GetCenter() - hb.Stair.Foot).Normalized() * 0.5f;
+        int z = sim.Spawn(hb.Stair.Foot.X - hb.Stair.Dir.X * 1.5f, hb.Stair.Foot.Y - hb.Stair.Dir.Y * 1.5f, rnd);
+        sim.House[z] = (short)hb.HouseId; sim.Y[z] = hb.GroundY;
+        var upPos = hb.Stair.Exit + hb.Stair.Dir * 0.8f;
+        if (!hb.Interior.Grow(-0.4f).HasPoint(upPos)) upPos = hb.Stair.Exit;
+        var sense = new ZombieSim.PlayerSense { Pos = new Vector3(upPos.X, hb.UpperY, upPos.Y), NoiseRadius = 30, SightRadius = 40, Valid = true, House = hb.HouseId, Bunker = -1 };
+        bool up = false, hit = false; float maxY = 0; int wall = 0;
+        for (int t = 0; t < 120 * 40 && !hit; t++)
+        {
+            sim.Update(1f / 120f, sense, rnd);
+            maxY = MathF.Max(maxY, sim.Y[z]);
+            if (sim.Storey[z] == 1) up = true;
+            if (sim.Storey[z] == 1 && sim.StairT(z) < 0 && hb.Stair.Rect.Grow(0.1f).HasPoint(new Vector2(sim.X[z], sim.Z[z]))) wall++;
+            if (sim.Attacks.Count > 0 && up) hit = true;
+        }
+        if (!up || !hit) problems.Add($"Zombie nicht oben: Geschoss {sim.Storey[z]}, Y bis {maxY:0.0} (oben {hb.UpperY:0.0}), Angriff {hit}");
+        if (wall > 0) problems.Add($"Zombie stand oben im Treppenloch ({wall})");
+        var door = hb.Openings.First(o => o.Door);
+        var outside = door.Outside + door.Out * 6;
+        sense.House = -1; sense.Pos = new Vector3(outside.X, w.Height(outside.X, outside.Y), outside.Y);
+        bool outOk = false;
+        for (int t = 0; t < 120 * 40 && !outOk; t++) { sim.Update(1f / 120f, sense, rnd); outOk = sim.House[z] < 0; }
+        if (!outOk) problems.Add($"Zombie kommt nicht herunter/hinaus: Geschoss {sim.Storey[z]}");
+        Check("Obergeschosse (M2-20b): Treppe, Kisten oben, Zombies steigen hinauf und hinunter", problems.Count == 0,
+            problems.Count == 0 ? $"{two.Count} von {tall} hohen Wohnhäusern zweigeschossig, {upCrates} Behälter oben; Zombie oben nach Treppe, Angriff, wieder hinaus" : string.Join("; ", problems.Take(6)) + $" ({problems.Count} Befunde)");
+    }
+
     private static void RoadFurniture()
     {
         var parts = new List<string>();
@@ -518,7 +575,8 @@ public static class TestRunner
             foreach (var p in props)
             {
                 float g = w.Height(p.Pos.X, p.Pos.Y);
-                if (p.Kind is PropKind.Leitplanke or PropKind.Mittelwand && MathF.Abs(g - p.Y) > 0.35f) problems.Add($"{seed}: {p.Kind} schwebt/versinkt {g - p.Y:0.00} m bei {p.Pos.X:0},{p.Pos.Y:0} Brücke {(w.Bridges.Count > 0 ? w.Bridges.Min(b => b.Center.DistanceTo(p.Pos)) : -1):0} Anschl {(w.Exits.Count > 0 ? w.Exits.Min(e => e.Road.Points[e.Index].DistanceTo(p.Pos)) : -1):0} Rd {w.DistanceToRoad(p.Pos, out var nr):0.0} {nr?.Name}");
+                bool onDeck = w.Bridges.Any(b => { float sArc = ArcOn(b.Road, p.Pos, out float lat); return sArc > b.S0 - 3f && sArc < b.S1 + 3f && lat < b.Width / 2 + 1f; });
+                if (!onDeck && p.Kind is PropKind.Leitplanke or PropKind.Mittelwand && MathF.Abs(g - p.Y) > 0.35f) problems.Add($"{seed}: {p.Kind} schwebt/versinkt {g - p.Y:0.00} m bei {p.Pos.X:0},{p.Pos.Y:0} Brücke {(w.Bridges.Count > 0 ? w.Bridges.Min(b => b.Center.DistanceTo(p.Pos)) : -1):0} (L {(w.Bridges.Count > 0 ? w.Bridges.OrderBy(b => b.Center.DistanceTo(p.Pos)).First().Length : 0):0}, along {(w.Bridges.Count > 0 ? w.Bridges.OrderBy(b => b.Center.DistanceTo(p.Pos)).Select(b => (p.Pos - b.Center).Dot(b.Dir)).First() : 0):0.0}) Anschl {(w.Exits.Count > 0 ? w.Exits.Min(e => e.Road.Points[e.Index].DistanceTo(p.Pos)) : -1):0} Rd {w.DistanceToRoad(p.Pos, out var nr):0.0} {nr?.Name}");
                 if (p.Kind == PropKind.Leitplanke)
                     foreach (var ramp in w.Roads.Where(x => x.Class == RoadClass.Rampe))
                     {
@@ -553,6 +611,34 @@ public static class TestRunner
         }
         Check("Straßenausstattung über 5 Seeds: Leitplanken, Mittelwand, Sperren, Orts- und Ausfahrtschilder", problems.Count == 0,
             problems.Count == 0 ? string.Join("; ", parts) : string.Join("; ", problems.Where(x => x.Contains("Knick")).Concat(problems).Take(40)) + $" ({problems.Count} Befunde)");
+    }
+
+    private static float ArcOn(Road r, Vector2 p, out float lat)
+    {
+        float best = float.MaxValue, arc = 0, acc = 0; lat = float.MaxValue;
+        for (int k = 0; k < r.Points.Count - 1; k++)
+        {
+            var a = r.Points[k]; var d = r.Points[k + 1] - a; float l = d.Length();
+            float t = Math.Clamp((p - a).Dot(d) / MathF.Max(l * l, 1e-4f), 0, 1);
+            float dist = p.DistanceTo(a + d * t);
+            if (dist < best) { best = dist; arc = acc + t * l; }
+            acc += l;
+        }
+        lat = best;
+        return arc;
+    }
+
+    private static float HeightOnRoad(Road r, Vector2 p)
+    {
+        float best = float.MaxValue, h = r.Heights[0];
+        for (int k = 0; k < r.Points.Count - 1; k++)
+        {
+            var a = r.Points[k]; var d = r.Points[k + 1] - a;
+            float t = Math.Clamp((p - a).Dot(d) / MathF.Max(d.LengthSquared(), 1e-4f), 0, 1);
+            float dist = p.DistanceTo(a + d * t);
+            if (dist < best) { best = dist; h = r.Heights[k] + (r.Heights[k + 1] - r.Heights[k]) * t - 0.05f; }
+        }
+        return h;
     }
 
     private static void RoadNetwork()
@@ -647,7 +733,7 @@ public static class TestRunner
             }
             if (worst > 0) problems.Add($"{seed}: zu steil {worstR}");
             if (bad > checkedPts * 0.02f) problems.Add($"{seed}: Querneigung/Bruch an {bad} von {checkedPts} Punkten");
-            // Brücken: jede befestigte Straße kreuzt die Autobahn nur auf einer Brücke, lichte Höhe ≥ 5 m
+            // Brücken: die Autobahn führt auf einer Brücke über jede befestigte Straße, lichte Höhe ≥ 5 m, Straße darunter frei
             int crossings = 0;
             foreach (var r in roads.Where(r => r.Class is not (RoadClass.Autobahn or RoadClass.Rampe) && !r.Unpaved))
                 foreach (var ab3 in roads.Where(x => x.Class == RoadClass.Autobahn))
@@ -657,9 +743,16 @@ public static class TestRunner
                             {
                                 crossings++;
                                 var mid = (r.Points[a] + r.Points[a + 1]) / 2;
-                                var br = w.Bridges.FirstOrDefault(x => x.Center.DistanceTo(mid) < 45f);
-                                if (br == null) problems.Add($"{seed}: {r.Class} kreuzt Autobahn ohne Brücke");
-                                else if (br.DeckY - 0.9f - br.UnderY < 5f) problems.Add($"{seed}: Brücke zu niedrig");
+                                // Kreuzungspunkt genau bestimmen; die Autobahn muss dort auf einer Brücke über der Straße liegen
+                                var ra = r.Points[a]; var rv = r.Points[a + 1] - ra; var aa = ab3.Points[b]; var av = ab3.Points[b + 1] - aa;
+                                float den = rv.X * av.Y - rv.Y * av.X;
+                                float tt = den == 0 ? 0.5f : ((aa - ra).X * av.Y - (aa - ra).Y * av.X) / den;
+                                var xp = ra + rv * tt;
+                                float hr = r.Heights[a] + (r.Heights[a + 1] - r.Heights[a]) * tt;
+                                var br = w.Bridges.FirstOrDefault(x => MathF.Abs((xp - x.Center).Dot(x.Dir)) < x.Length / 2 - 2f && MathF.Abs((xp - x.Center).Dot(new Vector2(-x.Dir.Y, x.Dir.X))) < x.Width);
+                                if (br == null) problems.Add($"{seed}: {r.Class} kreuzt Autobahn ohne Brücke bei {xp.X:0},{xp.Y:0}");
+                                else if (br.DeckY - 0.9f - hr < 5f) problems.Add($"{seed}: Durchfahrt unter der Autobahn zu niedrig ({br.DeckY - 0.9f - hr:0.0} m)");
+                                else if (MathF.Abs(w.Height(xp.X, xp.Y) - (hr - 0.05f)) > 0.2f && !roads.Any(o => o != r && o.Class is not (RoadClass.Autobahn or RoadClass.Rampe) && Dist(xp, o) < o.Width / 2 && MathF.Abs(w.Height(xp.X, xp.Y) - HeightOnRoad(o, xp)) < 0.25f)) problems.Add($"{seed}: Straße unter der Brücke verschüttet ({w.Height(xp.X, xp.Y) - hr:0.00} m)");
                             }
             bridges += w.Bridges.Count;
             // bündiger Anschluss: Gelände am Plattenende auf Fahrbahnhöhe (keine Stufe)

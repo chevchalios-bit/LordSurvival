@@ -27,6 +27,9 @@ public sealed class ZombieSim
     public readonly float[] Moving = new float[Capacity];
     public readonly int[] HordeId = new int[Capacity];
     public readonly short[] BunkerId = new short[Capacity];
+    public readonly byte[] Storey = new byte[Capacity];       // Geschoss im Haus (0 Erdgeschoss, 1 Obergeschoss)
+    private readonly float[] _stairT = new float[Capacity];   // Lage auf der Treppe 0..1, -1 = nicht auf der Treppe
+    public float StairT(int i) => _stairT[i];
     public readonly short[] House = new short[Capacity];      // begehbares Haus, in dem die Figur steht (-1 = draußen)
     private readonly float[] _climb = new float[Capacity];    // Sekunden im Fenster / an der Tür
     public readonly byte[] Sleep = new byte[Capacity];         // 1 = Gebäudeschläfer (Kapitel 09/10a): ruht, hört schlechter, wacht bei Nähe/Lärm/Treffer
@@ -67,7 +70,7 @@ public sealed class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; _stairT[i] = -1;
         Active++;
         return i;
     }
@@ -174,7 +177,7 @@ public sealed class ZombieSim
                 else { Moving[i] = 0; Anim[i] += dt * 0.15f; return; }
             }
             bool heard = dist < p.NoiseRadius;
-            bool seen = !p.Sheltered && same && dist < (p.House >= 0 ? 14f : p.SightRadius) && Facing(i, p.Pos, 0.2f);
+            bool seen = !p.Sheltered && same && dist < (p.House >= 0 ? 14f : p.SightRadius) && Facing(i, p.Pos, 0.2f) && (p.House < 0 || MathF.Abs(p.Pos.Y - Y[i]) < 2.2f);
             if (heard || seen || (same && dist < 2.2f))
             {
                 if (State[i] != ZState.Chase) Timer[i] = 0;
@@ -242,12 +245,25 @@ public sealed class ZombieSim
 
         // Häuser: über Tür oder Fenster hinein und hinaus (Kapitel 10)
         float gx = TX[i], gz = TZ[i];
+        bool stairMove = false;
         if (speed > 0 && State[i] != ZState.Horde)
         {
             int want = State[i] == ZState.Chase && p.Valid && p.Bunker < 0 ? p.House : _w.HouseAt(TX[i], _w.Height(TX[i], TZ[i]) + 0.5f, TZ[i]);
-            if (want != House[i] && !RouteHouse(i, want, ref gx, ref gz, dt)) speed = 0;
+            // Obergeschoss (M2-20b): erst über die Treppe ins richtige Geschoss, hinaus nur aus dem Erdgeschoss
+            int wantStorey = 0;
+            if (House[i] >= 0 && want == House[i])
+            {
+                var hb0 = _w.Houses[House[i]];
+                wantStorey = State[i] == ZState.Chase && p.Valid && p.House == House[i] ? (p.Pos.Y > hb0.GroundY + 1.5f ? 1 : 0) : Storey[i];
+            }
+            if (House[i] >= 0 && _w.Houses[House[i]].Stair != null && (_stairT[i] >= 0 || wantStorey != Storey[i]))
+            {
+                stairMove = StairGoal(_w.Houses[House[i]], i, wantStorey, speed, dt, ref gx, ref gz);
+            }
+            else if (want != House[i] && !RouteHouse(i, want, ref gx, ref gz, dt)) speed = 0;
             else if (want == House[i]) _climb[i] = 0;
         }
+        if (stairMove) { Moving[i] = speed; Anim[i] += dt * (0.5f + speed * 2.4f); return; }
         if (speed > 0 && House[i] >= 0) RoomGoal(_w.Houses[House[i]], i, ref gx, ref gz);
         if (speed > 0)
         {
@@ -269,7 +285,8 @@ public sealed class ZombieSim
         {
             var hb = _w.Houses[House[i]];
             ClampInHouse(hb, ref X[i], ref Z[i]);
-            Y[i] = hb.BaseY + 0.1f;
+            if (hb.Stair != null) AvoidStair(hb, Storey[i], ref X[i], ref Z[i]);
+            Y[i] = hb.GroundY + Storey[i] * Building.StoreyH;
         }
         else
         {
@@ -365,9 +382,54 @@ public sealed class ZombieSim
         if (b.CutX) { x = a; z = l; } else { x = l; z = a; }
     }
 
+    /// <summary>
+    /// Weg über die Treppe: zum Antritt (unten) bzw. Austritt (oben) gehen, dann den Lauf entlang steigen.
+    /// true = die Figur steht auf der Treppe (Lage und Höhe sind gesetzt).
+    /// </summary>
+    private bool StairGoal(Building b, int i, int wantStorey, float speed, float dt, ref float gx, ref float gz)
+    {
+        var sr = b.Stair;
+        if (_stairT[i] < 0)
+        {
+            var entry = Storey[i] == 0 ? sr.Foot : sr.Exit;
+            var me = new Vector2(X[i], Z[i]);
+            if (me.DistanceTo(entry) > 0.45f)
+            {
+                gx = entry.X; gz = entry.Y;
+                if (Storey[i] == 0) RoomGoal(b, i, ref gx, ref gz);
+                return false;
+            }
+            _stairT[i] = Storey[i] == 0 ? 0f : 1f;
+        }
+        float target = wantStorey >= 1 ? 1f : 0f;
+        float stepT = speed * 0.6f * dt / MathF.Max(1f, sr.Run + 1.2f);
+        float t = _stairT[i];
+        t = target > t ? MathF.Min(target, t + stepT) : MathF.Max(target, t - stepT);
+        // Antritt und Austritt gehören zum Weg (0,6 m vor und nach dem Lauf)
+        float total = sr.Run + 1.2f, s = t * total;
+        Vector2 pos = s < 0.6f ? sr.Foot.Lerp(sr.Low, s / 0.6f) : s > total - 0.6f ? sr.High.Lerp(sr.Exit, (s - (total - 0.6f)) / 0.6f) : sr.Low.Lerp(sr.High, (s - 0.6f) / sr.Run);
+        float yRel = s < 0.6f ? 0f : s > total - 0.6f ? Building.StoreyH : (s - 0.6f) / sr.Run * Building.StoreyH;
+        X[i] = pos.X; Z[i] = pos.Y; Y[i] = b.GroundY + yRel;
+        Heading[i] = LerpAngle(Heading[i], MathF.Atan2(sr.Dir.X * (target > _stairT[i] ? 1 : -1), sr.Dir.Y * (target > _stairT[i] ? 1 : -1)), MathF.Min(1f, dt * 6f));
+        _stairT[i] = t;
+        if (t >= 1f) { Storey[i] = 1; _stairT[i] = -1; }
+        else if (t <= 0f) { Storey[i] = 0; _stairT[i] = -1; }
+        return true;
+    }
+
+    /// <summary>Unten: nicht unter/in den Lauf laufen; oben: nicht ins Treppenloch.</summary>
+    public static void AvoidStair(Building b, int storey, ref float x, ref float z, float r = 0.35f)
+    {
+        var q = b.Stair.Rect.Grow(r);
+        if (!q.HasPoint(new Vector2(x, z))) return;
+        float dl = x - q.Position.X, dr = q.End.X - x, du = z - q.Position.Y, dd = q.End.Y - z;
+        float m = MathF.Min(MathF.Min(dl, dr), MathF.Min(du, dd));
+        if (m == dl) x = q.Position.X; else if (m == dr) x = q.End.X; else if (m == du) z = q.Position.Y; else z = q.End.Y;
+    }
+
     private void Pass(int i, Vector2 to, int house)
     {
-        X[i] = to.X; Z[i] = to.Y; House[i] = (short)house; _climb[i] = 0;
+        X[i] = to.X; Z[i] = to.Y; House[i] = (short)house; _climb[i] = 0; Storey[i] = 0; _stairT[i] = -1;
         if (house < 0) Y[i] = _w.Height(to.X, to.Y);
     }
 

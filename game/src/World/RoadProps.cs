@@ -24,6 +24,7 @@ public sealed class AutobahnExit
 {
     public Road Road;
     public int Index;
+    public Vector2 Pos;
     public Vector2 Side;
     public string Town;
 }

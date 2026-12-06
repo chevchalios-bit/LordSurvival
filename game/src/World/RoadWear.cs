@@ -56,7 +56,7 @@ public sealed partial class WorldGen
         Log.AppendLine($"Straßenabschnitte für Verschleiß: {RoadSections.Count}");
     }
 
-    private static Vector2 PointAlong(Road road, float sAt)
+    public static Vector2 PointAlong(Road road, float sAt)
     {
         float acc = 0;
         for (int k = 0; k < road.Points.Count - 1; k++)

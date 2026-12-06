@@ -362,7 +362,9 @@ public sealed partial class WorldGen
             }
         }
         // falls die Straßen nicht reichen: Rest locker am Ortsrand (wie Streusiedlung)
-        if (made < target) ScatterHouses(s, r, target - made, hamlet ? 6 : 10, s.Radius * 0.9f, new[] { BuildingKind.House, BuildingKind.Farmhouse });
+        // höchstens ein Fünftel abseits, damit das Dorf ein Straßendorf bleibt (Kapitel 01a)
+        int rest = hamlet ? target - made : Math.Min(target - made, made / 4);
+        if (rest > 0) ScatterHouses(s, r, rest, hamlet ? 6 : 10, s.Radius * 0.9f, new[] { BuildingKind.House, BuildingKind.Farmhouse });
     }
 
     /// <summary>Zufälliger Punkt auf einer Straße im Ort (Abstand zum Kern zwischen min und max), mit Seitenrichtung (achsparallel).</summary>

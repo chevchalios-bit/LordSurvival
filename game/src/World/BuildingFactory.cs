@@ -110,6 +110,41 @@ public static class BuildingFactory
         _ => r.Chance(0.25) ? Mat.Brick : Mat.Plaster,
     };
 
+    /// <summary>Obergeschoss (M2-20b): Geschossdecke mit Treppenloch, Treppe (begehbare Schräge mit Stufen), Geländer, Behälter oben.</summary>
+    private static void Upstairs(Structure st, Building b, float floor, List<int> fullWalls, List<ContainerInfo> containers, WorldGen w)
+    {
+        var sr = b.Stair;
+        float up = floor + Building.StoreyH;
+        var walls = fullWalls.ToArray();
+        var slab = st.SlabWithHole(Mat.Concrete, b.Interior, up - 0.2f, up, sr.Rect.Grow(0.03f), floor, walls, Math.Max(2, walls.Length / 4));
+        var S = slab.ToArray();
+        // Treppe: Schräge als Lauffläche (Kollision), darauf Stufen nur zur Ansicht
+        float run = sr.Run, rise = Building.StoreyH, len = MathF.Sqrt(run * run + rise * rise);
+        float yaw = MathF.Atan2(-sr.Dir.Y, sr.Dir.X), pitch = MathF.Atan2(rise, run);
+        var mid = (sr.Low + sr.High) / 2;
+        const float th = 0.16f;
+        var n3 = new Vector3(-MathF.Sin(pitch) * sr.Dir.X, MathF.Cos(pitch), -MathF.Sin(pitch) * sr.Dir.Y);   // Flächennormale der Schräge
+        float width = sr.Dir.X != 0 ? sr.Rect.Size.Y : sr.Rect.Size.X;
+        st.BoxYaw(Mat.Wood, new Vector3(mid.X, floor + rise / 2, mid.Y) - n3 * (th / 2), new Vector3(len, th, width), yaw, floor, true, pitch);
+        int steps = (int)MathF.Round(rise / 0.2f);
+        float tread = run / steps, sh = rise / steps;
+        for (int k = 0; k < steps; k++)
+        {
+            var p = sr.Low + sr.Dir * (tread * (k + 0.5f));
+            float top = floor + sh * (k + 1);
+            st.BoxYaw(Mat.Wood, new Vector3(p.X, top - sh / 2, p.Y), new Vector3(tread, sh, width), yaw, floor, false);
+        }
+        // Geländer oben an der offenen Längsseite und am unteren Ende des Lochs
+        var side = new Vector2(-sr.Dir.Y, sr.Dir.X);
+        var ic = b.Interior.GetCenter();
+        if (side.Dot(ic - mid) < 0) side = -side;   // zur Raummitte
+        var railC = mid + side * (width / 2 + 0.05f);
+        st.BoxYaw(Mat.Wood, new Vector3(railC.X, up + 0.5f, railC.Y), new Vector3(run, 1.0f, 0.08f), yaw, up, true);
+        var endC = sr.Low - sr.Dir * 0.05f;
+        st.BoxYaw(Mat.Wood, new Vector3(endC.X, up + 0.5f, endC.Y), new Vector3(0.08f, 1.0f, width), yaw, up, true);
+        foreach (var (p, table) in b.UpperCrates) AddCrate(st.Root, containers, w, new Vector3(p.X, up + 0.4f, p.Y), table);
+    }
+
     private static void House(Structure st, Building b, Rng r, Settlement s, List<ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker)
     {
         const float t = 0.3f;              // Wandstärke
@@ -186,7 +221,15 @@ public static class BuildingFactory
                     fullWalls.Add(a); fullWalls.Add(bb);
                     int sl = Wall(wallCenter + axis * wc + Vector3.Up * (wallBase + sill / 2), Size(winW, sill), F);
                     float top = sill + winH;
-                    Wall(wallCenter + axis * wc + Vector3.Up * (wallBase + top + (h - top) / 2), Size(winW, h - top), new[] { a, bb });
+                    if (b.Storeys == 2)
+                    {
+                        // Obergeschoss: zweite Fensterreihe
+                        float uSill = Building.StoreyH + sill, uTop = uSill + winH;
+                        Wall(wallCenter + axis * wc + Vector3.Up * (wallBase + top + (uSill - top) / 2), Size(winW, uSill - top), new[] { a, bb });
+                        Wall(wallCenter + axis * wc + Vector3.Up * (wallBase + uTop + (h - uTop) / 2), Size(winW, h - uTop), new[] { a, bb });
+                        st.Box(Mat.Wood, wallCenter + axis * wc + Vector3.Up * (wallBase + uSill + 0.03f), Size(winW, 0.06f), floor, false, new[] { a, bb });
+                    }
+                    else Wall(wallCenter + axis * wc + Vector3.Up * (wallBase + top + (h - top) / 2), Size(winW, h - top), new[] { a, bb });
                     // zerbrochene Scheiben nur als Rahmenleiste
                     st.Box(Mat.Wood, wallCenter + axis * wc + Vector3.Up * (wallBase + sill + 0.03f), Size(winW, 0.06f), floor, false, new[] { sl });
                 }
@@ -206,9 +249,18 @@ public static class BuildingFactory
                 float l1 = dm - dw / 2 - lo, l2 = hi - (dm + dw / 2);
                 int pa = st.Box(Mat.Plaster, P(lo + l1 / 2, floor + h / 2), S(l1, h), floor, true, F);
                 int pb = st.Box(Mat.Plaster, P(hi - l2 / 2, floor + h / 2), S(l2, h), floor, true, F);
-                st.Box(Mat.Plaster, P(dm, floor + dh + (h - dh) / 2), S(dw, h - dh), floor, true, new[] { pa, pb });
+                if (b.Storeys == 2)
+                {
+                    // Durchgang auch im Obergeschoss
+                    float u0 = Building.StoreyH, u1 = Building.StoreyH + dh;
+                    st.Box(Mat.Plaster, P(dm, floor + dh + (u0 - dh) / 2), S(dw, u0 - dh), floor, true, new[] { pa, pb });
+                    st.Box(Mat.Plaster, P(dm, floor + u1 + (h - u1) / 2), S(dw, h - u1), floor, true, new[] { pa, pb });
+                }
+                else st.Box(Mat.Plaster, P(dm, floor + dh + (h - dh) / 2), S(dw, h - dh), floor, true, new[] { pa, pb });
             }
         }
+
+        if (b.Storeys == 2 && b.Stair != null) Upstairs(st, b, floor, fullWalls, containers, w);
 
         // Decke (begehbare Kante) und Dach; Decke braucht mindestens 35 % der Wandabschnitte
         float roofY = floor + h;

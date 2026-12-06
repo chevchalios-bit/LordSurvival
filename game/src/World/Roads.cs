@@ -229,7 +229,7 @@ public sealed partial class WorldGen
                 MarkRoad(ramp, 1);
             }
             RouteRoad(join, s.Pos, RoadClass.Bundesstrasse, r, null, s, ab.Name + " Zubringer");
-            Exits.Add(new AutobahnExit { Road = ab, Index = bk, Side = side, Town = s.Name });
+            Exits.Add(new AutobahnExit { Road = ab, Index = bk, Pos = ab.Points[bk], Side = side, Town = s.Name });
         }
     }
 
@@ -357,6 +357,7 @@ public sealed partial class WorldGen
         var road = new Road { Class = cls, Width = WidthOf(cls), Overgrown = cls == RoadClass.Pfad, Name = name };
         float step = cls == RoadClass.Autobahn ? 25f : 22f;
         road.Points.AddRange(Resample(path, step));
+        if (cls == RoadClass.Autobahn) RelaxCurves(road.Points, 7f, 25f);
         FinishProfile(road);
         Roads.Add(road);
         MarkRoad(road, cls == RoadClass.Autobahn ? (byte)2 : (byte)1);
@@ -508,20 +509,46 @@ public sealed partial class WorldGen
                 if (ratio < worstRatio) { worstRatio = ratio; worst = k; }
             }
             if (worst < 0) break;
-            var a = res[worst - 1]; var b = res[worst + 1];
-            bool ok = true;
-            int steps = Math.Max(2, (int)(a.DistanceTo(b) / 16f));
-            for (int t = 1; t < steps && ok; t++)
+            bool Removable(int k)
             {
-                var q = a.Lerp(b, t / (float)steps);
-                var st = SettlementAt(q.X, q.Y, placeMargin);
-                if (st != null && st != sa && st != sb) ok = false;
-                if (MathF.Abs(q.X) > Half - 60f || MathF.Abs(q.Y) > Half - 60f) ok = false;
+                if (k <= 0 || k >= res.Count - 1) return false;
+                var a = res[k - 1]; var b = res[k + 1];
+                int steps = Math.Max(2, (int)(a.DistanceTo(b) / 16f));
+                for (int t = 1; t < steps; t++)
+                {
+                    var q = a.Lerp(b, t / (float)steps);
+                    var st = SettlementAt(q.X, q.Y, placeMargin);
+                    if (st != null && st != sa && st != sb) return false;
+                    if (MathF.Abs(q.X) > Half - 60f || MathF.Abs(q.Y) > Half - 60f) return false;
+                }
+                return true;
             }
-            if (ok) res.RemoveAt(worst);
+            // die enge Ecke selbst entfernen, sonst einen Nachbarn (verlängert die Kanten an der Ecke)
+            if (Removable(worst)) res.RemoveAt(worst);
+            else if (Removable(worst - 1) && !fixedPts.Contains(res[worst - 1])) res.RemoveAt(worst - 1);
+            else if (Removable(worst + 1) && !fixedPts.Contains(res[worst + 1])) res.RemoveAt(worst + 1);
             else fixedPts.Add(res[worst]);
         }
         return res;
+    }
+
+    /// <summary>Restliche enge Bögen (wo eine Ecke wegen eines Ortes bleiben musste) behutsam aufweiten, ohne in Orte zu rücken.</summary>
+    private void RelaxCurves(List<Vector2> p, float maxTurnDeg, float placeMargin)
+    {
+        float lim = maxTurnDeg * MathF.PI / 180f;
+        for (int it = 0; it < 400; it++)
+        {
+            bool any = false;
+            for (int k = 1; k < p.Count - 1; k++)
+            {
+                float turn = MathF.Abs((p[k] - p[k - 1]).AngleTo(p[k + 1] - p[k]));
+                if (turn <= lim) continue;
+                var np = p[k] + ((p[k - 1] + p[k + 1]) / 2 - p[k]) * 0.4f;
+                if (SettlementAt(np.X, np.Y, placeMargin) != null) continue;
+                p[k] = np; any = true;
+            }
+            if (!any) break;
+        }
     }
 
     private static List<Vector2> Chaikin(List<Vector2> p)
@@ -632,69 +659,207 @@ public sealed partial class WorldGen
         return t >= 0 && t <= 1 && u >= 0 && u <= 1;
     }
 
-    /// <summary>Wo eine befestigte Straße die Autobahn kreuzt, führt sie auf einer Brücke darüber (Lichte Höhe 5,5 m, Rampen nach Klassenmaß).</summary>
+    /// <summary>
+    /// Wo eine befestigte Straße die Autobahn kreuzt, führt die Autobahn auf Damm und Brücke darüber (wie in echt);
+    /// die Nebenstraße bleibt auf Geländehöhe und unterquert sie (lichte Höhe ≥ 5,5 m).
+    /// </summary>
     private void BuildBridges()
     {
         var abs = Roads.Where(x => x.Class == RoadClass.Autobahn).ToList();
         if (abs.Count == 0) return;
-        float halfSpan0 = WidthOf(RoadClass.Autobahn) / 2 + 28f + 3f;
-        foreach (var road in Roads.ToList())
+        float hwA = WidthOf(RoadClass.Autobahn) / 2;
+        foreach (var ab in abs)
         {
-            if (road.Class is RoadClass.Autobahn or RoadClass.Rampe || road.Unpaved) continue;
-            var hits = new List<(float s, float hA, Vector2 p, Vector2 dir, float sin)>();
-            float acc = 0;
-            for (int k = 0; k < road.Points.Count - 1; k++)
+            // 1) alle Kreuzungen sammeln
+            var hits = new List<(float sA, Vector2 p, Vector2 dirA, float hU, Road under, Vector2 dirU, float sin)>();
+            foreach (var road in Roads)
             {
-                var a = road.Points[k]; var b = road.Points[k + 1];
-                float len = a.DistanceTo(b);
-                foreach (var ab in abs)
-                    for (int m = 0; m < ab.Points.Count - 1; m++)
-                        if (SegX(a, b, ab.Points[m], ab.Points[m + 1], out float t, out float u))
-                        {
-                            var ad = (ab.Points[m + 1] - ab.Points[m]).Normalized();
-                            float sin = MathF.Abs((b - a).Normalized().Cross(ad));
-                            hits.Add((acc + t * len, ab.Heights[m] + (ab.Heights[m + 1] - ab.Heights[m]) * u, a.Lerp(b, t), (b - a).Normalized(), sin));
-                        }
-                acc += len;
-            }
-            foreach (var (sP, hA, p, dir, sin) in hits)
-            {
-                // schräge Kreuzung: Spannweite so lang, dass die Widerlager außerhalb des Autobahn-Einschnitts liegen
-                // mehrere Straßen im selben Korridor: eine gemeinsame Brücke mit gleicher Fahrbahnhöhe und Spannweite
-                var shared = Bridges.FirstOrDefault(x => x.Center.DistanceTo(p) < 30f);
-                float halfSpan = shared != null ? shared.Length / 2 + shared.Center.DistanceTo(p) : halfSpan0 / MathF.Max(sin, 0.5f);
-                float total = Length(road);
-                if (sP < halfSpan + 4f || sP > total - halfSpan - 4f) continue;   // zu nah am Straßenende: keine Rampe möglich
-                InsertAt(road, sP - halfSpan); InsertAt(road, sP); InsertAt(road, sP + halfSpan);
-
-                // benachbarte Brücken (Dämme überlagern sich): gleiche Fahrbahnhöhe, solange die Durchfahrtshöhe reicht
-                var neighbour = shared == null ? Bridges.Where(x => x.Center.DistanceTo(p) < 160f).OrderBy(x => x.Center.DistanceTo(p)).FirstOrDefault() : null;
-                float deck = shared?.DeckY ?? (neighbour != null && neighbour.DeckY >= hA + 6.3f && neighbour.DeckY <= hA + 8f ? neighbour.DeckY : hA + 6.8f);
-                float g = MaxGrade(road.Class) * 0.95f;
-                float s = 0;
-                for (int k = 0; k < road.Points.Count; k++)
+                if (road.Class is RoadClass.Autobahn or RoadClass.Rampe || road.Unpaved) continue;
+                float accA = 0;
+                for (int m = 0; m < ab.Points.Count - 1; m++)
                 {
-                    if (k > 0) s += road.Points[k - 1].DistanceTo(road.Points[k]);
-                    float d = MathF.Abs(s - sP) - halfSpan;
-                    if (d <= 0.01f) { road.Heights[k] = deck; continue; }
-                    road.Heights[k] = Math.Clamp(road.Heights[k], deck - d * g, deck + d * g);
+                    var a0 = ab.Points[m]; var a1 = ab.Points[m + 1];
+                    float lenA = a0.DistanceTo(a1);
+                    for (int k = 0; k < road.Points.Count - 1; k++)
+                    {
+                        var r0 = road.Points[k]; var r1 = road.Points[k + 1];
+                        if (!SegX(a0, a1, r0, r1, out float t, out float u)) continue;
+                        var dA = (a1 - a0).Normalized(); var dU = (r1 - r0).Normalized();
+                        float sin = MathF.Abs(dA.Cross(dU));
+                        hits.Add((accA + t * lenA, a0.Lerp(a1, t), dA, road.Heights[k] + (road.Heights[k + 1] - road.Heights[k]) * u, road, dU, sin));
+                    }
+                    accA += lenA;
                 }
-                road.Spans.Add((sP - halfSpan, sP + halfSpan));
-                if (shared == null) Bridges.Add(new Bridge { Center = p, Dir = dir, Length = 2 * halfSpan, Width = road.Width + 1.6f, DeckY = deck, UnderY = hA, Road = road });
-                else shared.Width = MathF.Max(shared.Width, road.Width + 1.6f);
             }
-            // Punkte auf Brücken merken
-            if (road.Spans.Count > 0)
+            if (hits.Count == 0) continue;
+            // 2) Spannweiten: Nebenstraße samt Bankett frei, schräge Kreuzung länger; nahe Kreuzungen teilen sich eine Brücke
+            var spans = new List<(float s0, float s1, float deck, float under, Vector2 p, Vector2 dirA, Road road, Vector2 dirU, float sin, List<(Road, Vector2, Vector2, float, float)> all)>();
+            foreach (var h in hits.OrderBy(x => x.sA))
             {
-                float s = 0;
-                for (int k = 0; k < road.Points.Count; k++)
+                float sin = MathF.Max(h.sin, 0.35f), cot = MathF.Sqrt(1 - sin * sin) / sin;
+                float half = (h.under.Width / 2 + 6f) / sin + (hwA + 12f) * cot;
+                float deck = MathF.Max(RoadHeightOn(ab, h.sA), h.hU + 6.8f);
+                if (spans.Count > 0 && h.sA - half < spans[^1].s1 + 20f)
                 {
-                    if (k > 0) s += road.Points[k - 1].DistanceTo(road.Points[k]);
-                    foreach (var (s0, s1) in road.Spans) if (s > s0 + 0.5f && s < s1 - 0.5f) road.BridgePoints.Add(k);
+                    var last = spans[^1];
+                    last.all.Add((h.under, h.p, h.dirU, h.under.Width / 2, sin));
+                    spans[^1] = (last.s0, MathF.Max(last.s1, h.sA + half), MathF.Max(last.deck, deck), MathF.Min(last.under, h.hU), last.p, last.dirA, last.road, last.dirU, last.sin, last.all);
+                }
+                else spans.Add((h.sA - half, h.sA + half, deck, h.hU, h.p, h.dirA, h.under, h.dirU, sin, new List<(Road, Vector2, Vector2, float, float)> { (h.under, h.p, h.dirU, h.under.Width / 2, sin) }));
+            }
+            float total = Length(ab);
+            spans.RemoveAll(x => x.s0 < 30f || x.s1 > total - 30f);   // zu nah am Autobahnende
+            foreach (var sp in spans) { InsertAt(ab, sp.s0); InsertAt(ab, sp.s1); }
+            // 3) Höhenprofil: Damm mit Steigungsgrenze, nur anheben; auf der Platte eben (höchster Punkt im Bereich)
+            float g = MaxGrade(RoadClass.Autobahn) * 0.95f;
+            float acc = 0;
+            for (int q = 0; q < spans.Count; q++)
+            {
+                var sp = spans[q]; float a2 = 0, mx = sp.deck;
+                for (int k = 0; k < ab.Points.Count; k++)
+                {
+                    if (k > 0) a2 += ab.Points[k - 1].DistanceTo(ab.Points[k]);
+                    if (a2 >= sp.s0 - 0.01f && a2 <= sp.s1 + 0.01f) mx = MathF.Max(mx, ab.Heights[k]);
+                }
+                spans[q] = sp with { deck = mx };
+            }
+            // benachbarte Platten: Damm des höheren Bauwerks darf keine tiefere Platte überragen
+            for (int it = 0; it < 6; it++)
+                for (int q = 0; q < spans.Count; q++)
+                    for (int o = 0; o < spans.Count; o++)
+                    {
+                        if (o == q) continue;
+                        float gap = MathF.Max(0, MathF.Max(spans[q].s0 - spans[o].s1, spans[o].s0 - spans[q].s1));
+                        float need = spans[o].deck - gap * g;
+                        if (need > spans[q].deck) spans[q] = spans[q] with { deck = need };
+                    }
+            acc = 0;
+            for (int k = 0; k < ab.Points.Count; k++)
+            {
+                if (k > 0) acc += ab.Points[k - 1].DistanceTo(ab.Points[k]);
+                foreach (var sp in spans)
+                {
+                    float d = acc < sp.s0 ? sp.s0 - acc : acc > sp.s1 ? acc - sp.s1 : 0f;
+                    ab.Heights[k] = MathF.Max(ab.Heights[k], sp.deck - d * g);
+                }
+            }
+            acc = 0;
+            for (int k = 0; k < ab.Points.Count; k++)
+            {
+                if (k > 0) acc += ab.Points[k - 1].DistanceTo(ab.Points[k]);
+                foreach (var sp in spans) if (acc >= sp.s0 - 0.01f && acc <= sp.s1 + 0.01f) ab.Heights[k] = sp.deck;
+            }
+            foreach (var sp in spans)
+            {
+                float deck = RoadHeightOn(ab, (sp.s0 + sp.s1) / 2);
+                ab.Spans.Add((sp.s0, sp.s1));
+                var c = PointOn(ab, (sp.s0 + sp.s1) / 2);
+                var bridge = new Bridge
+                {
+                    Center = c, Dir = (PointOn(ab, sp.s1) - PointOn(ab, sp.s0)).Normalized(), Length = sp.s1 - sp.s0, Width = WidthOf(RoadClass.Autobahn) + 1.6f, DeckY = deck, UnderY = sp.under,
+                    Road = ab, S0 = sp.s0, S1 = sp.s1, Under = sp.road, UnderDir = sp.dirU, UnderHalfWidth = sp.road.Width / 2, Sin = sp.sin,
+                };
+                bridge.Unders.AddRange(sp.all);
+                Bridges.Add(bridge);
+            }
+            acc = 0;
+            for (int k = 0; k < ab.Points.Count; k++)
+            {
+                if (k > 0) acc += ab.Points[k - 1].DistanceTo(ab.Points[k]);
+                foreach (var (s0, s1) in ab.Spans) if (acc > s0 + 0.5f && acc < s1 - 0.5f) ab.BridgePoints.Add(k);
+            }
+        }
+        // Anschlussstellen: Index nach dem Einfügen neu bestimmen, Rampen an die neue Autobahnhöhe anschließen
+        foreach (var e in Exits)
+        {
+            int bi = 0; float bd = float.MaxValue;
+            for (int k = 0; k < e.Road.Points.Count; k++) { float d = e.Road.Points[k].DistanceTo(e.Pos); if (d < bd) { bd = d; bi = k; } }
+            e.Index = bi;
+        }
+        // Rampenpaare teilen sich den Anschlusspunkt am Zubringer: gemeinsame Höhe innerhalb der Steigungsgrenze beider Rampen
+        var ramps = Roads.Where(x => x.Class == RoadClass.Rampe).ToList();
+        foreach (var grp in ramps.GroupBy(x => (MathF.Round(x.Points[^1].X, 1), MathF.Round(x.Points[^1].Y, 1))))
+        {
+            float lo = float.MinValue, hi = float.MaxValue, old = grp.First().Heights[^1];
+            var starts = new Dictionary<Road, float>();
+            foreach (var ramp in grp)
+            {
+                var ab = abs.OrderBy(x => DistToPolyline(ramp.Points[0], x)).First();
+                float h0 = HeightNear(ab, ramp.Points[0]);
+                starts[ramp] = h0;
+                float lim = Length(ramp) * MaxGrade(RoadClass.Rampe) * 0.9f;
+                lo = MathF.Max(lo, h0 - lim); hi = MathF.Min(hi, h0 + lim);
+            }
+            float join = lo <= hi ? Math.Clamp(old, lo, hi) : (lo + hi) / 2;
+            foreach (var ramp in grp)
+            {
+                float h0 = starts[ramp], tot = Length(ramp), a2 = 0;
+                for (int k = 0; k < ramp.Points.Count; k++)
+                {
+                    if (k > 0) a2 += ramp.Points[k - 1].DistanceTo(ramp.Points[k]);
+                    ramp.Heights[k] = h0 + (join - h0) * (a2 / MathF.Max(tot, 1f));
+                }
+            }
+            if (MathF.Abs(join - old) < 0.01f) continue;
+            // Zubringer ab dem Anschlusspunkt an die neue Höhe angleichen (Steigungsgrenze vorwärts)
+            var jp = grp.First().Points[^1];
+            foreach (var z in Roads.Where(x => x.Class is not (RoadClass.Rampe or RoadClass.Autobahn) && x.Points.Count > 1))
+            {
+                bool atStart = z.Points[0].DistanceTo(jp) < 1f, atEnd = z.Points[^1].DistanceTo(jp) < 1f;
+                if (!atStart && !atEnd) continue;
+                int n = z.Points.Count;
+                float g = MaxGrade(z.Class) * 0.95f;
+                int i0 = atStart ? 0 : n - 1, step = atStart ? 1 : -1;
+                z.Heights[i0] = join;
+                for (int k = i0 + step; k >= 0 && k < n; k += step)
+                {
+                    float l = z.Points[k].DistanceTo(z.Points[k - step]);
+                    float nh = Math.Clamp(z.Heights[k], z.Heights[k - step] - g * l, z.Heights[k - step] + g * l);
+                    if (MathF.Abs(nh - z.Heights[k]) < 0.001f) break;
+                    z.Heights[k] = nh;
                 }
             }
         }
-        if (Bridges.Count > 0) Log.AppendLine($"Brücken über die Autobahn: {Bridges.Count}");
+        if (Bridges.Count > 0) Log.AppendLine($"Brücken der Autobahn über andere Straßen: {Bridges.Count}");
+    }
+
+    private static float RoadHeightOn(Road r, float sAt)
+    {
+        float acc = 0;
+        for (int k = 0; k < r.Points.Count - 1; k++)
+        {
+            float l = r.Points[k].DistanceTo(r.Points[k + 1]);
+            if (acc + l >= sAt) { float t = Math.Clamp((sAt - acc) / MathF.Max(l, 1e-4f), 0, 1); return r.Heights[k] + (r.Heights[k + 1] - r.Heights[k]) * t; }
+            acc += l;
+        }
+        return r.Heights[^1];
+    }
+
+    private static Vector2 PointOn(Road r, float sAt) => PointAlong(r, sAt);
+
+    private static float HeightNear(Road r, Vector2 p)
+    {
+        float best = float.MaxValue, h = r.Heights[0];
+        for (int k = 0; k < r.Points.Count - 1; k++)
+        {
+            var a = r.Points[k]; var d = r.Points[k + 1] - a;
+            float t = Math.Clamp((p - a).Dot(d) / MathF.Max(d.LengthSquared(), 1e-4f), 0, 1);
+            float dist = p.DistanceTo(a + d * t);
+            if (dist < best) { best = dist; h = r.Heights[k] + (r.Heights[k + 1] - r.Heights[k]) * t; }
+        }
+        return h;
+    }
+
+    private static float DistToPolyline(Vector2 p, Road r)
+    {
+        float best = float.MaxValue;
+        for (int k = 0; k < r.Points.Count - 1; k++)
+        {
+            var a = r.Points[k]; var d = r.Points[k + 1] - a;
+            float t = Math.Clamp((p - a).Dot(d) / MathF.Max(d.LengthSquared(), 1e-4f), 0, 1);
+            best = MathF.Min(best, p.DistanceTo(a + d * t));
+        }
+        return best;
     }
 
     /// <summary>Stützpunkt an einer Bogenlänge einfügen (Höhe linear), falls dort noch keiner liegt.</summary>
@@ -729,9 +894,51 @@ public sealed partial class WorldGen
         _approachSet = null;
         // Plattenenden zuletzt exakt auf Fahrbahnhöhe setzen: keine Stufe, egal welche Straße hier zuletzt geprägt hat
         foreach (var r in Roads.Where(x => x.Spans.Count > 0)) FlushDeckEnds(r);
+        // unterquerende Straßen zuletzt: Fahrbahn unter und neben der Brücke exakt auf ihrer Höhe (Dammfuß darf sie nicht überschütten)
+        foreach (var br in Bridges) FlushUnder(br);
     }
 
     private HashSet<int> _approachSet;   // im Rampen-Durchgang bereits gesetzte Punkte (höchster Damm gewinnt)
+
+    private void FlushUnder(Bridge br)
+    {
+        // alle unterquerenden Straßen gemeinsam: je Punkt zählt die nächste Fahrbahnmitte (Einmündungen unter der Brücke)
+        var best = new Dictionary<int, (float d, float h)>();
+        foreach (var u in br.Unders.Select(x => x.road).Distinct()) FlushUnderRoad(br, u, best);
+        foreach (var (key, (_, h)) in best) _h[key] = h;
+    }
+
+    private void FlushUnderRoad(Bridge br, Road road, Dictionary<int, (float d, float h)> best)
+    {
+        float hw = road.Width * 0.5f, reach = br.Length / 2 + 45f;
+        for (int k = 0; k < road.Points.Count - 1; k++)
+        {
+            var a = road.Points[k]; var b = road.Points[k + 1];
+            float l = a.DistanceTo(b);
+            for (float t = 0; t <= l; t += 1f)
+            {
+                var q = a.Lerp(b, t / MathF.Max(l, 1e-4f));
+                if (q.DistanceTo(br.Center) > reach) continue;
+                // nur unter der Platte und im Dammbereich daneben, nie auf der Autobahn selbst außerhalb der Platte
+                float along = (q - br.Center).Dot(br.Dir), lat = MathF.Abs((q - br.Center).Dot(new Vector2(-br.Dir.Y, br.Dir.X)));
+                if (lat > br.Width / 2 + 30f) continue;
+                if (MathF.Abs(along) > br.Length / 2 - 4f && DistToPolyline(q, br.Road) < br.Width / 2 + 2f) continue;
+                float hq = road.Heights[k] + (road.Heights[k + 1] - road.Heights[k]) * (t / MathF.Max(l, 1e-4f)) - 0.05f;
+                int ci = (int)MathF.Round((q.X + Half) / Cell), cj = (int)MathF.Round((q.Y + Half) / Cell);
+                int rr = (int)MathF.Ceiling((hw + 1f) / Cell);
+                for (int dj = -rr; dj <= rr; dj++)
+                    for (int di = -rr; di <= rr; di++)
+                    {
+                        int i = ci + di, j = cj + dj;
+                        if (i < 0 || j < 0 || i >= N || j >= N) continue;
+                        float d = new Vector2(-Half + i * Cell, -Half + j * Cell).DistanceTo(q);
+                        if (d > hw + 1f) continue;
+                        int key = j * N + i;
+                        if (!best.TryGetValue(key, out var e) || d < e.d) best[key] = (d, hq);
+                    }
+            }
+        }
+    }
 
     private void FlushDeckEnds(Road road)
     {
@@ -759,6 +966,9 @@ public sealed partial class WorldGen
                                 var p = new Vector2(-Half + i * Cell, -Half + j * Cell);
                                 float d = p.DistanceTo(q);
                                 if (d > hw + 0.5f) continue;
+                                // nur quer zur Fahrbahn: breite Straßen würden sonst Punkte weit vor dem Bereich mitziehen
+                                var dirK = (road.Points[k + 1] - road.Points[k]) / MathF.Max(l, 1e-4f);
+                                if (MathF.Abs((p - q).Dot(dirK)) > 0.75f) continue;
                                 int key = j * N + i;
                                 if (!best.TryGetValue(key, out var e) || d < e.d) best[key] = (d, hq);
                             }

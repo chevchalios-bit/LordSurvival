@@ -31,6 +31,13 @@ public sealed class Building
     public readonly int[] Windows = new int[4];
     public readonly List<Opening> Openings = new();
     public int HouseId = -1;                  // Index in WorldGen.Houses (nur begehbare)
+    // Obergeschoss (M2-20b): zweigeschossige Wohnhäuser mit Treppe
+    public int Storeys = 1;
+    public Stair Stair;
+    public const float StoreyH = 3.1f;
+    public float GroundY => BaseY + 0.1f;
+    public float UpperY => BaseY + 0.1f + StoreyH;
+    public readonly List<(Vector2 pos, string table)> UpperCrates = new();
     public const float Wall = 0.3f;
     public Rect2 Interior => new(Center - Size * 0.5f + new Vector2(Wall, Wall), Size - new Vector2(2 * Wall, 2 * Wall));
 
@@ -72,6 +79,17 @@ public readonly struct Furniture
 }
 
 /// <summary>Tür oder Fenster in einer Außenwand: Mitte an der Außenkante, Normale nach außen.</summary>
+/// <summary>Treppe ins Obergeschoss: gerader Lauf an einer Stirnwand, unten Antritt, oben Austritt (beide frei zu halten).</summary>
+public sealed class Stair
+{
+    public Rect2 Rect;          // Grundriss des Laufs
+    public Vector2 Low, High;   // Mitte der unteren und oberen Laufkante
+    public Vector2 Dir;         // Laufrichtung (aufwärts)
+    public Vector2 Foot => Low - Dir * 0.6f;    // Antritt (Erdgeschoss)
+    public Vector2 Exit => High + Dir * 0.6f;   // Austritt (Obergeschoss)
+    public float Run => Low.DistanceTo(High);
+}
+
 public readonly struct Opening
 {
     public readonly Vector2 Pos, Out;
@@ -112,19 +130,25 @@ public sealed class Road
     public int SecBase, SecCount;
 }
 
-/// <summary>Überführung einer Straße über die Autobahn (Kapitel 01a, Straßennetz).</summary>
+/// <summary>Brücke der Autobahn über eine andere Straße (Kapitel 01a, Straßennetz).</summary>
 public sealed class Bridge
 {
-    public Vector2 Center, Dir;
+    public Vector2 Center, Dir;          // Mitte und Richtung der Fahrbahnplatte (Autobahn)
     public float Length, Width, DeckY, UnderY;
-    public Road Road;
+    public Road Road;                    // Straße auf der Brücke (Autobahn)
+    public float S0, S1;                 // Bogenlänge der Platte auf der Autobahn (die Platte folgt Kurven)
+    public Road Under;                   // unterquerende Straße (erste)
+    public Vector2 UnderDir;
+    public float UnderHalfWidth, Sin = 1f;
+    /// <summary>Alle unterquerenden Straßen (gemeinsame Brücke bei nahen Kreuzungen): Kreuzungspunkt, Richtung, halbe Breite, Sinus.</summary>
+    public readonly List<(Road road, Vector2 p, Vector2 dir, float hw, float sin)> Unders = new();
 }
 
 public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-1.7";
+    public const string GeneratorVersion = "ls-gen-1.8";
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
@@ -186,7 +210,53 @@ public sealed partial class WorldGen
                     if (hit) { b.Cuts = Array.Empty<float>(); b.InnerDoor = Array.Empty<float>(); }
                 }
             }
+            if (bunkerHere == null && !withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse && b.Height >= 6f) PlanStair(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x57A1)));
             Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)));
+        }
+    }
+
+    /// <summary>
+    /// Treppe an der Stirnwand des ersten oder letzten Raums (nicht an der Türseite), Lauf 4,4 m, Breite 1,0 m, Steigung 35°.
+    /// Antritt 1,2 m von der Ecke; Fenster an dieser Wand entfallen.
+    /// </summary>
+    private static void PlanStair(Building b, Rng r)
+    {
+        const float run = 4.4f, width = 1.0f, corner = 1.2f;
+        var ir = b.Interior;
+        // Stirnseiten: bei CutX West (3) und Ost (1), sonst Nord (0) und Süd (2)
+        int sA = b.CutX ? 3 : 0, sB = b.CutX ? 1 : 2;
+        var sides = new List<int>();
+        foreach (int sd in r.Chance(0.5) ? new[] { sA, sB } : new[] { sB, sA }) if (sd != b.DoorSide) sides.Add(sd);
+        foreach (int side in sides)
+        {
+            float span = b.CutX ? ir.Size.Y : ir.Size.X;
+            if (span < corner + run + 0.9f) continue;
+            bool fromLow = r.Chance(0.5);
+            // Lage quer zur Wand
+            float w0 = side switch { 3 => ir.Position.X + 0.05f, 1 => ir.End.X - 0.05f - width, 0 => ir.Position.Y + 0.05f, _ => ir.End.Y - 0.05f - width };
+            float a0 = fromLow ? (b.CutX ? ir.Position.Y : ir.Position.X) + corner : (b.CutX ? ir.End.Y : ir.End.X) - corner - run;
+            Rect2 rect = b.CutX ? new Rect2(w0, a0, width, run) : new Rect2(a0, w0, run, width);
+            var dir = b.CutX ? new Vector2(0, fromLow ? 1 : -1) : new Vector2(fromLow ? 1 : -1, 0);
+            var c = rect.GetCenter();
+            var st = new Stair { Rect = rect, Dir = dir, Low = c - dir * run / 2, High = c + dir * run / 2 };
+            // Durchgänge in den Trennwänden nicht verstellen
+            bool clash = false;
+            for (int k = 0; k < b.Cuts.Length; k++)
+            {
+                var d = b.CutX ? new Vector2(b.Cuts[k], b.InnerDoor[k]) : new Vector2(b.InnerDoor[k], b.Cuts[k]);
+                if (rect.Grow(1.0f).HasPoint(d)) clash = true;
+                // Trennwand darf den Lauf nicht schneiden
+                float lo = b.CutX ? rect.Position.X : rect.Position.Y, hi = b.CutX ? rect.End.X : rect.End.Y;
+                if (b.Cuts[k] > lo - 0.9f && b.Cuts[k] < hi + 0.9f) clash = true;
+            }
+            if (clash) continue;
+            var outward = side switch { 0 => new Vector2(0, -1), 2 => new Vector2(0, 1), 1 => new Vector2(1, 0), _ => new Vector2(-1, 0) };
+            // Fenster oder Tür direkt an der Treppe (außer an der Treppenwand, deren Fenster entfallen): andere Seite versuchen
+            if (b.Openings.Any(o => !(!o.Door && o.Out.Dot(outward) > 0.9f) && rect.Grow(0.6f).HasPoint(o.Inside))) continue;
+            b.Stair = st; b.Storeys = 2;
+            b.Windows[side] = 0;
+            b.Openings.RemoveAll(o => !o.Door && o.Out.Dot(outward) > 0.9f);
+            return;
         }
     }
 
@@ -247,7 +317,36 @@ public sealed partial class WorldGen
             keep.Add(new Rect2(d - new Vector2(1.3f, 1.3f), new Vector2(2.6f, 2.6f)));
         }
         if (bk != null) keep.Add(bk.ShaftRect.Grow(1.6f));
+        if (b.Stair != null)
+        {
+            keep.Add(b.Stair.Rect.Grow(0.3f));
+            keep.Add(new Rect2(b.Stair.Foot - new Vector2(0.9f, 0.9f), new Vector2(1.8f, 1.8f)));
+        }
         bool Free(Rect2 q) { foreach (var x in keep) if (x.Intersects(q)) return false; return true; }
+        if (b.Stair != null)
+        {
+            // Obergeschoss: je Raum ein Behälter (Schlafzimmer, Abstellkammer), nicht über dem Treppenloch oder am Austritt
+            var upKeep = new List<Rect2> { b.Stair.Rect.Grow(0.4f), new Rect2(b.Stair.Exit - new Vector2(1f, 1f), new Vector2(2f, 2f)) };
+            for (int k = 0; k < b.Cuts.Length; k++)
+            {
+                var d = b.CutX ? new Vector2(b.Cuts[k], b.InnerDoor[k]) : new Vector2(b.InnerDoor[k], b.Cuts[k]);
+                upKeep.Add(new Rect2(d - new Vector2(1.3f, 1.3f), new Vector2(2.6f, 2.6f)));
+            }
+            for (int k = 0; k < n; k++)
+            {
+                var room = b.RoomRect(k);
+                for (int t = 0; t < 16; t++)
+                {
+                    float sx = r.Chance(0.5) ? 1 : -1, sz = r.Chance(0.5) ? 1 : -1;
+                    var c = room.GetCenter() + new Vector2(sx * MathF.Max(0, room.Size.X / 2 - 0.6f), sz * MathF.Max(0, room.Size.Y / 2 - 0.45f)) * (t < 8 ? 1f : r.Range(0.2f, 1f));
+                    var q = new Rect2(c - new Vector2(0.55f, 0.4f), new Vector2(1.1f, 0.8f));
+                    bool free = room.Encloses(q); foreach (var x in upKeep) if (x.Intersects(q)) free = false;
+                    if (!free) continue;
+                    upKeep.Add(q.Grow(0.2f)); b.UpperCrates.Add((c, k == n - 1 ? "schlafzimmer" : "haus"));
+                    break;
+                }
+            }
+        }
 
         for (int k = 0; k < n; k++)
         {

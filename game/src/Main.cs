@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.13.0";
+    public const string Version = "M2-0.14.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -177,16 +177,30 @@ public partial class Main : Node3D
             img.SavePng(Path.Combine(dir, name + ".png"));
             GD.Print("BILD: " + name);
         }
-        // 1) Brücke von der Autobahn aus
+        // 1) Autobahnbrücke von der unterquerenden Straße aus, dazu von der Seite
         if (_w.Bridges.Count > 0)
         {
-            var br = _w.Bridges[0];
-            var ab = _w.Roads.First(r => r.Class == RoadClass.Autobahn);
-            int k = 0; float bd = float.MaxValue;
-            for (int i = 0; i < ab.Points.Count; i++) { float d = ab.Points[i].DistanceTo(br.Center); if (d < bd) { bd = d; k = i; } }
-            int k2 = Math.Clamp(k + 3, 0, ab.Points.Count - 1);
-            var side = new Vector2(-(ab.Points[k2] - ab.Points[k]).Normalized().Y, (ab.Points[k2] - ab.Points[k]).Normalized().X);
-            await Shot("bruecke", ab.Points[k2] + side * 4f, 1.7f, br.Center + Vector2.Zero, 0.08f);
+            var br = _w.Bridges.OrderByDescending(x => x.DeckY - x.UnderY).First();
+            var u = br.Unders[0];
+            var eye = u.p - u.dir * 38f;
+            await Shot("bruecke", eye, 1.7f, u.p + Vector2.Up * 0, 0.12f);
+            var up2 = new Vector2(-u.dir.Y, u.dir.X);
+            var eye2 = u.p - u.dir * 70f + up2 * 25f;
+            await Shot("bruecke_seite", eye2, 8f, u.p, -0.02f);
+        }
+        // Treppe ins Obergeschoss
+        var hs = _w.Houses.Where(h => h.Stair != null).OrderBy(h => h.Center.Length()).FirstOrDefault();
+        if (hs != null)
+        {
+            var sr = hs.Stair;
+            var sideV = new Vector2(-sr.Dir.Y, sr.Dir.X);
+            if ((hs.Interior.GetCenter() - sr.Low).Dot(sideV) < 0) sideV = -sideV;
+            var mid2 = (sr.Low + sr.High) / 2;
+            var eye = mid2 + sideV * 3.2f - sr.Dir * 1.5f;
+            var ir2 = hs.Interior.Grow(-0.4f);
+            eye = new Vector2(Math.Clamp(eye.X, ir2.Position.X, ir2.End.X), Math.Clamp(eye.Y, ir2.Position.Y, ir2.End.Y));
+            _clock.GameMinutes = 11.5 * 60;
+            await Shot("treppe", eye, 1.65f + (hs.GroundY - _w.Height(eye.X, eye.Y)), mid2 + sr.Dir * 0.5f, 0.25f);
         }
         // 2) Ortsschild und 3) Ausfahrtschild
         Vector2 EyeFor(RoadProp sp, float dist, float side) => sp.Pos + sp.Dir * dist + new Vector2(-sp.Dir.Y, sp.Dir.X) * side;
@@ -346,11 +360,27 @@ public partial class Main : Node3D
             var here = _w.BunkerAt(_player.GlobalPosition);
             GD.Print($"RAUCHTEST M2: Tiefenkomplex {deep.Complex}, von Ebene {up.Level + 1} ({up.FloorY:0.0}) nach {deep.TierName} ({deep.FloorY:0.0}): Spieler Y {_player.GlobalPosition.Y:0.0}, erkannt {(here == null ? "nein" : here.TierName)}, Leiter oben {ladder}");
         }
-        // g3) Brücke über die Autobahn: von der Rampe über die Fahrbahnplatte gehen
+        // g4) Obergeschoss (M2-20b): im zweigeschossigen Haus die Treppe hinauf
+        var two = _w.Houses.Where(h => h.Stair != null).OrderBy(h => h.Center.Length()).FirstOrDefault();
+        if (two != null)
+        {
+            var sr = two.Stair;
+            var doorH = _houseDoor[two.HouseId]; if (doorH != null && doorH.State == 0) Interact(doorH);
+            await Teleport(new Vector3(sr.Foot.X, two.GroundY + 0.2f, sr.Foot.Y), MathF.Atan2(-sr.Dir.X, -sr.Dir.Y), 0);
+            await Frames(20);
+            Input.ActionPress("vor");
+            float maxUp = 0;
+            for (int f = 0; f < 360; f++) { await Frames(1); maxUp = MathF.Max(maxUp, _player.GlobalPosition.Y); }
+            Input.ActionRelease("vor");
+            await Frames(30);
+            float yUp = _player.GlobalPosition.Y;
+            GD.Print($"RAUCHTEST M2: Obergeschoss Haus {two.HouseId}, Treppe {sr.Run:0.0} m, Spieler Y {yUp:0.00} (Erdgeschoss {two.GroundY:0.00}, oben {two.UpperY:0.00}), oben angekommen {yUp > two.UpperY - 0.3f}, im Haus {_w.HouseAt(_player.GlobalPosition.X, _player.GlobalPosition.Y, _player.GlobalPosition.Z) == two.HouseId}");
+        }
+        // g3) Autobahnbrücke: auf der Autobahn über die Platte gehen
         if (_w.Bridges.Count > 0)
         {
             var br = _w.Bridges[0];
-            var start = br.Center - br.Dir * (br.Length / 2 + 6f);
+            var start = br.Center - br.Dir * (br.Length / 2 + 6f) + new Vector2(-br.Dir.Y, br.Dir.X) * 5f;   // auf einer Fahrbahn, neben der Mittelwand
             await Teleport(new Vector3(start.X, _w.Height(start.X, start.Y) + 1.2f, start.Y), MathF.Atan2(-br.Dir.X, -br.Dir.Y), 0);
             Input.ActionPress("vor");
             float minY = float.MaxValue, maxBY = float.MinValue; bool mid = false;
@@ -363,7 +393,7 @@ public partial class Main : Node3D
                 if (along > br.Length / 2 + 4f) break;
             }
             Input.ActionRelease("vor");
-            GD.Print($"RAUCHTEST M2: Brücke 0 von {_w.Bridges.Count}, Fahrbahn {br.DeckY:0.0} über Autobahn {br.UnderY:0.0}, Spieler auf der Platte Y {minY:0.0}–{maxBY:0.0}, Mitte erreicht {mid}");
+            GD.Print($"RAUCHTEST M2: Brücke 0 von {_w.Bridges.Count}, Autobahn {br.DeckY:0.0} über {br.Under?.Name} {br.UnderY:0.0}, Spieler auf der Platte Y {minY:0.0}–{maxBY:0.0}, Mitte erreicht {mid}");
         }
         // h) Auftrag: Aushang lesen, Bergung annehmen, Gut holen, abgeben, Belohnung wählen; zweiten Auftrag offen lassen
         var qb = _w.Quests.FirstOrDefault(q => q.Type == QuestType.Bergen);
@@ -1041,7 +1071,7 @@ public partial class Main : Node3D
             d.Zombies.Add(new ZombieRec
             {
                 X = _sim.X[i], Z = _sim.Z[i], H = _sim.Heading[i], Hp = _sim.Hp[i], Sp = _sim.Speed[i], S = _sim.RouteS[i], Lat = _sim.Lat[i],
-                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Ho = _sim.House[i] + 1, Sl = _sim.Sleep[i],
+                HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Ho = _sim.House[i] + 1, Fl = _sim.Storey[i], Sl = _sim.Sleep[i],
             });
         }
         foreach (var h in _hordes.Hordes.Values)
@@ -1117,7 +1147,7 @@ public partial class Main : Node3D
             _sim.HomeX[i] = z.HX; _sim.HomeZ[i] = z.HZ; _sim.Scale[i] = z.Sc; _sim.Tint[i] = (byte)z.Tint;
             if (z.B > 0 && z.B - 1 < _w.Bunkers.Count) _sim.PlaceInBunker(i, _w.Bunkers[z.B - 1]);
             _sim.QuestMark[i] = (byte)z.Q;
-            if (z.Ho > 0 && z.Ho <= _w.Houses.Count && z.B == 0) { _sim.House[i] = (short)(z.Ho - 1); _sim.Y[i] = _w.Houses[z.Ho - 1].BaseY + 0.1f; _sim.Sleep[i] = (byte)z.Sl; }
+            if (z.Ho > 0 && z.Ho <= _w.Houses.Count && z.B == 0) { _sim.House[i] = (short)(z.Ho - 1); var hz = _w.Houses[z.Ho - 1]; _sim.Storey[i] = (byte)(hz.Stair != null && z.Fl == 1 ? 1 : 0); _sim.Y[i] = hz.GroundY + _sim.Storey[i] * Building.StoreyH; _sim.Sleep[i] = (byte)z.Sl; }
             if (z.Hid >= 0 && _hordes.Hordes.TryGetValue(z.Hid, out var h)) h.Alive++;
         }
         _pop.Tiles.Clear();
