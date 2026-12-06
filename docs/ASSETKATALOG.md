@@ -65,12 +65,12 @@ Nicht übernommen (🔴, nur Info): iiMothMan, Pants (7DtD-Mods), Misriah (hkx),
 
 ## 3. Fab-Gratislieferung (Freigabe Lord 6.12. 16:22, abgelegt 6.12. 17:33)
 
-Alles liegt roh unter `I:\LordSurvival\_quellen\texturen\fab_gratis\<Ordner>\` (zusammen 7,2 GB; FBX/OBJ/GLB mit PNG/JPG, teils TGA; Audio WAV/MP3/OGG). Ordner, die aus Unreal exportiert wurden, haben ein `manifest.json` (Assets, Skelett, Materialslots). Lizenz bei allen 🟡 Fab-Standard (gratis, jede Engine, Rohdateien nicht weitergeben). Status bei allen `roh`, Umwandlung durch **AS**.
+Alles liegt roh unter `I:\LordSurvival\_quellen\texturen\fab_gratis\<Ordner>\` (zusammen 7,2 GB; FBX/OBJ/GLB mit PNG/JPG, teils TGA; Audio WAV/MP3/OGG). Ordner, die aus Unreal exportiert wurden, haben ein `manifest.json` (Assets, Skelett, Materialslots). Lizenz bei allen 🟡 Fab-Standard (gratis, jede Engine, Rohdateien nicht weitergeben). Status bei allen `roh`, Umwandlung durch **AS**. **QS: gesperrt (Vorschau fehlt)** für alle Gruppen, bis die QS jede Gruppe mit Bildern freigibt.
 **Lords Regeln:** nur saubere Einzelmodelle, keine Scans oder Dioramen, keine Dubletten.
 
 | Gruppe | Ordner (in `fab_gratis\`) | Inhalt / Technik | Einbau / Hinweis an |
 |---|---|---|---|
-| Animation | `MCO_Mocap_Basics` | UE4-Mannequin + 39 Clips: Gehen (Power, Cheerful, Look Around, Scared), MOB1 Gehen/Joggen/Rennen/Ducken/Idle, **Kampfhaltung `MOB1_Stand_Relaxed_Fgt_v1/v4`**, Tod, Gespräch; je mit/ohne Wurzelbewegung (`_IP`/`_IPC`) | AR (Retarget LS-Mensch), WD (Kampfhaltung für Faust/Messer), SPIEL |
+| Animation | `MCO_Mocap_Basics` | UE4-Mannequin (**QS: gesperrt (Epic-Logo, Platzhalterfigur)**: Figur darf weder ins Spiel noch in eine Vorschau, nur die Clips nutzen) + 39 Clips: Gehen (Power, Cheerful, Look Around, Scared), MOB1 Gehen/Joggen/Rennen/Ducken/Idle, **Kampfhaltung `MOB1_Stand_Relaxed_Fgt_v1/v4`**, Tod, Gespräch; je mit/ohne Wurzelbewegung (`_IP`/`_IPC`) | AR (Retarget LS-Mensch), WD (Kampfhaltung für Faust/Messer), SPIEL |
 | Animation | `MC_Sample` | MCUE5v2 (eigenes UE5-Skelett) m/w, 127 Clips: **`UndeadFours` (Zombie auf allen vieren)**, `ProneCrawl` (Kriechen), `InjuredBelly` (verletzt gehen, zu Boden), `Drunk_Loco_Walk` (taumeln), `Ready_Fight_…_Knockdown`, `StandDrillLow`; dazu Verkaufsautomat (8 Static Meshes), Buch | AR (Zombie- und Verletzt-Clips), SPIEL, VFX (Knockdown/Ragdoll-Übergang) |
 | Zombies | `Zombie_Number_7_Animated`, `_8_`, `_10_` | Tony Flanagan, je `source/zom_*.glb` mit Animationen + 2K-Texturen (Körper, Hose) | **in Umwandlung** (AS, seit 17:34) → `assets/zombies_tf/` (glb + VAT); AR (Abnahme), SPIEL, VFX |
 | Stationen | `Blacksmith_Anvil` (×4), `Blacksmith_s_Forge`, `Worn_Metal_Workbench`, `Rusty_Metal_Workbench`, `Electric_Generator`, `Old_diesel_generator` | Amboss, Schmiede, Werkbänke, 2 Generatoren | SPIEL (Stationen, Strom) |
@@ -113,3 +113,4 @@ Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemb
 | 6.12. 16:55 | TA: Waffenbudget LOD0 bis 60k, Welt-LODs Pflicht; MP9/Malorian/Rainier frei | QS, WZ, WD |
 | 6.12. 17:33 | UE: Fab-Gratislieferung (rund 90 Ordner, 7,2 GB) in `_quellen\texturen\fab_gratis\` | AS, AR, WD, SPIEL, WELT, TA, VFX, UI, QS |
 | 6.12. 17:34 | AS beginnt Zombies 7/8/10 → `assets/zombies_tf/`; danach Stationen/Küche, Möbel/Lampen/Pflanzen, Klänge | – |
+| 6.12. 17:34 | QS: alle Fab-Gruppen gesperrt bis Vorschau-Freigabe; UE4-Mannequin gesperrt (Logo) | AS, AR |
