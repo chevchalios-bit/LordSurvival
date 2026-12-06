@@ -1,6 +1,6 @@
 # QS-Prüflisten (Selbstprüfung vor Abgabe)
 
-Stand: 6.12.2026, 18:05 Uhr. Gilt für alle Rollen.
+Stand: 6.12.2026, 18:05 Uhr, ergänzt um 18:08 Uhr mit Punkten der Bild-QS. Gilt für alle Rollen.
 
 **Regel:**
 - Jede Abgabe enthält diese Liste, abgehakt als `[x]` oder mit Begründung als `[–]`.
@@ -18,6 +18,9 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Bildfüllend, nichts angeschnitten, hell genug.
 - [ ] Es gibt ein Referenzfoto, verlinkt (echte Vorlage), und wir haben es daneben verglichen.
 - [ ] Nichts ist zu dunkel: Schattenseiten nicht schwarz, Himmelslicht vorhanden.
+- [ ] Schattenseite hat mindestens etwa 35 % der Helligkeit der Lichtseite (gemessen).
+- [ ] Gleiche Teile zeigen in allen Ansichten dieselbe Farbe und dasselbe Material.
+- [ ] Beschriftungen und Marker sind lesbar und nicht gestapelt.
 - [ ] Keine Fremdlogos und keine Herstellernamen, oder sie sind in LIZENZ_ROT.txt eingetragen.
 - [ ] Keine englischen Texte im Bild (Schilder werden deutsch und eigen).
 - [ ] Optik aus einem Guss: Farben nach docs/OPTIK_BUDGET.md, kein Neon, Türkis oder Glühen ohne Grund.
@@ -27,6 +30,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Herkunft, Urheber und Lizenz stehen in LIZENZEN.md bzw. info.json. Rote Teile stehen in LIZENZ_ROT.txt.
 - [ ] Dreiecke je LOD in dreiecke.txt. Budget nach OPTIK_BUDGET.md: Ego-Waffen höchstens 100k für montierte Teile, Zombie LOD0 höchstens 15k, LOD1 höchstens 4k. Reduzieren nur ohne Qualitätsverlust (Lord).
 - [ ] Keine Restdreiecke, keine Löcher, keine durchstechende Haut oder Kleidung, keine Hilfsflächen.
+- [ ] Keine Hilfs- oder Leuchtflächen, keine Emission ohne Grund.
 - [ ] Keine Platzhalternetze (UE-Mannequin, Manny, PSX).
 - [ ] Teile sitzen richtig: nichts schwebt, nichts steckt ineinander. Anbauteile einzeln montiert zeigen.
 - [ ] Marker (Hand, Abzug, Mündung …) sitzen am richtigen Bauteil, keine Reste wie Ref_*.
@@ -37,12 +41,16 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Nahtlos über mehrere Blöcke: Fugen und Bretter laufen an den Kanten durch. Wand 4×3 nah, fern und schräg zeigen.
 - [ ] Kein Kachel- oder Spiegelmuster und keine wiederholten Flecken je Block.
 - [ ] Kein Moiré in der Ferne, und das Material bleibt in der Ferne erkennbar (Ziegel bleibt Ziegel).
+- [ ] Die Ferne zeigt keinen Streifen- oder Bürsteneffekt (Anisotropie).
+- [ ] Das Kraterinnere hat Materialstruktur (Steine und Fugen, Fasern, Bewehrung), keine glatte Knetmasse.
 - [ ] Zerstörungsstufen 0–4 je Material: Bruch passend zum Material. Holz splittert entlang der Bretter, Ziegel brechen je Stein, Blech beult und reißt, Beton bricht eben aus, Stahlbeton zeigt Bewehrung.
 - [ ] Bruchkanten nicht weich wie Wachs, keine hängenden Laschen, keine schwebenden Brocken, Netz geschlossen (Test).
 
 ## D. Animationen und Figuren (Lord 15:25, 15:33)
 
 - [ ] Je Clip Bilder aus mehreren Phasen (Anfang, Mitte, Ende) plus Seitenansicht.
+- [ ] Dieselbe Phase zeigt aus allen Ansichten dieselbe Haltung.
+- [ ] Messwerte liegen bei: Fingerlücke unter 0,5 cm, Fingerspitze zum Abzug unter 0,5 cm, Handgelenkwinkel in Grad.
 - [ ] Finger umschließen den Griff dicht, Spitzen hinter der Stielachse, kein Schweben, nichts durchdringt.
 - [ ] Daumen über Zeige- und Mittelfinger, Handgelenk in Linie mit dem Unterarm, keine Knicke über 30°.
 - [ ] **Schusswaffen:** Zeigefinger immer am Abzug, beim Sichern gestreckt am Rahmen.
@@ -54,6 +62,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 
 - [ ] Prüfung über 20 Seeds plus Weltbericht, alle stimmig.
 - [ ] Gebirge mit Graten, Karen und verzweigten Tälern. Keine Kegel oder Pyramiden und keine radialen Rippen.
+- [ ] Einzelberge haben keinen Vulkankrater und keinen dunklen Gipfelpunkt, außer es ist ausdrücklich gewollt.
 - [ ] Quellen im Gelände, keine Bäche vom Kartenrand. Flüsse ohne Stufen, mit Böschung.
 - [ ] Biomkarte stimmt mit dem Spielbild überein (Farbe, Dichte). Buchenwald dicht und grün mit Laubboden.
 - [ ] Luftbild mit voller Sichtweite: nichts steht auf grauem Nichts.
