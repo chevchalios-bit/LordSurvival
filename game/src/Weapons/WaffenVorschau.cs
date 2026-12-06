@@ -164,7 +164,7 @@ public partial class WaffenVorschau : Node3D
                             var t1 = st.Cross(Vector3.Forward).Normalized(); var t2 = st.Cross(t1);
                             var fl = t1 * Mathf.Cos(rr) + t2 * Mathf.Sin(rr);
                             At(n1, () => { _rig.DebugLageStiel = st; _rig.DebugLageFlaeche = fl; });
-                            At(n1 + 0.05f, () => GD.Print($"LAGE {w} stiel [{st.X:0.00}, {st.Y:0.00}, {st.Z:0.00}] flaeche [{fl.X:0.00}, {fl.Y:0.00}, {fl.Z:0.00}] R {_rig.WristR:0} L {_rig.WristL:0}"));
+                            At(n1 + 0.05f, () => GD.Print($"LAGE {w} stiel [{st.X:0.00}, {st.Y:0.00}, {st.Z:0.00}] flaeche [{fl.X:0.00}, {fl.Y:0.00}, {fl.Z:0.00}] R {_rig.WristRWunsch:0} L {_rig.WristLWunsch:0}"));
                             n1 += 0.0667f;
                         }
                 At(n1, () => { _rig.DebugLageStiel = null; _rig.DebugLageFlaeche = null; });
