@@ -254,6 +254,9 @@ public partial class Main : Node3D
             var away = (-peak).Normalized(); if (away.LengthSquared() < 0.1f) away = new Vector2(1, 0);
             var eyeM = peak + away * 650f;
             await Shot($"land_{tag}_gebirge", eyeM, 1.7f, peak, 0.10f, hour: 11);
+            // Bergfuß (Blick hinauf) und halbe Höhe (Blick über Flanke und Tal), QS-E Nahbilder
+            await Shot($"land_{tag}_bergfuss", peak + away * 380f, 1.7f, peak, 0.16f, hour: 11);
+            await Shot($"land_{tag}_halbehoehe", peak + away * 170f + new Vector2(away.Y, -away.X) * 60f, 1.7f, peak + away * 900f + new Vector2(away.Y, -away.X) * 300f, -0.12f, hour: 15);
             // Luftbild über dem Gebirge und den Tälern
             await Shot($"land_{tag}_luftbild", peak + away * 1300f + new Vector2(away.Y, -away.X) * 300f, 320f, peak - away * 200f, -0.30f, hour: 14);
             // Fluss: breitester Lauf, Blick vom Ufer flussabwärts

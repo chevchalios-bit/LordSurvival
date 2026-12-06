@@ -79,6 +79,64 @@ public partial class TerrainManager : Node3D
         _w = w; _terrainMat = terrainMat; _pineMesh = pine; _broadMesh = broad;
         _pineNear = new Mesh[] { TreeModels.Pine(1), TreeModels.Pine(2), TreeModels.Pine(3) };
         _broadNear = new Mesh[] { TreeModels.Broad(1), TreeModels.Broad(2), TreeModels.Broad(3) };
+        BuildFarHull();
+    }
+
+    /// <summary>Knoten der Fernhülle (ganze Welt, grob). Die Optik hängt hier ihr Fernmaterial an (Art/terrain).</summary>
+    public MeshInstance3D FarHull { get; private set; }
+
+    /// <summary>
+    /// Fernhülle: ein grobes Netz über die ganze Welt (16 m Raster, bei großen Welten gröber), knapp UNTER dem echten
+    /// Gelände (Minimum je Rasterzelle − 1,5 m), damit die nahen Abschnitte sie überall verdecken. Jenseits der Ladeweite
+    /// steht so immer Gelände statt grauem Nichts (QS-E Luftbild).
+    /// </summary>
+    private void BuildFarHull()
+    {
+        FarHull?.QueueFree(); FarHull = null;
+        int N = _w.N;
+        int s = Math.Max(8, (int)MathF.Ceiling((N - 1) / 256f));
+        int n = (N - 1 + s - 1) / s;
+        var verts = new Vector3[(n + 1) * (n + 1)];
+        var cols = new Color[verts.Length];
+        for (int b = 0; b <= n; b++)
+            for (int a = 0; a <= n; a++)
+            {
+                int gi = Math.Min(a * s, N - 1), gk = Math.Min(b * s, N - 1);
+                float lo = float.MaxValue;
+                for (int dk = -s; dk <= s; dk += 2)
+                    for (int di = -s; di <= s; di += 2)
+                        lo = MathF.Min(lo, _w.HeightAtIndex(gi + di, gk + dk));
+                int v = b * (n + 1) + a;
+                verts[v] = new Vector3(-_w.Half + gi * WorldGen.Cell, lo - 1.5f, -_w.Half + gk * WorldGen.Cell);
+                cols[v] = new Color(_w.DirtMaskAtIndex(gi, gk), 0, 0, 1);
+            }
+        var norms = new Vector3[verts.Length];
+        for (int b = 0; b <= n; b++)
+            for (int a = 0; a <= n; a++)
+            {
+                float hl = verts[b * (n + 1) + Math.Max(a - 1, 0)].Y, hr = verts[b * (n + 1) + Math.Min(a + 1, n)].Y;
+                float hd = verts[Math.Max(b - 1, 0) * (n + 1) + a].Y, hu = verts[Math.Min(b + 1, n) * (n + 1) + a].Y;
+                norms[b * (n + 1) + a] = new Vector3(hl - hr, 2f * s * WorldGen.Cell, hd - hu).Normalized();
+            }
+        var idx = new int[n * n * 6];
+        int q = 0;
+        for (int b = 0; b < n; b++)
+            for (int a = 0; a < n; a++)
+            {
+                int v0 = b * (n + 1) + a, v1 = v0 + 1, v2 = v0 + n + 1, v3 = v2 + 1;
+                idx[q++] = v0; idx[q++] = v1; idx[q++] = v2; idx[q++] = v1; idx[q++] = v3; idx[q++] = v2;
+            }
+        var arrays = new Godot.Collections.Array();
+        arrays.Resize((int)Mesh.ArrayType.Max);
+        arrays[(int)Mesh.ArrayType.Vertex] = verts;
+        arrays[(int)Mesh.ArrayType.Normal] = norms;
+        arrays[(int)Mesh.ArrayType.Color] = cols;
+        arrays[(int)Mesh.ArrayType.Index] = idx;
+        var mesh = new ArrayMesh();
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
+        mesh.SurfaceSetMaterial(0, _terrainMat);
+        FarHull = new MeshInstance3D { Name = "Fernhuelle", Mesh = mesh, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+        AddChild(FarHull);
     }
 
     public void Clear()

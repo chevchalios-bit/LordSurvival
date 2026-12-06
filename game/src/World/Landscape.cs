@@ -252,6 +252,12 @@ public sealed class Landscape
             var g = _ranges[k];
             float px = wx - g.Cx, pz = wz - g.Cz;
             float along = px * g.Dx + pz * g.Dz, across = -px * g.Dz + pz * g.Dx;
+            {
+                // Umriss und Flanken verbiegen: keine radialsymmetrischen Kegel, Grate laufen schief und ungleich lang (QS P1)
+                float wf = 1f / MathF.Max(g.Width, 1f), wa = g.Width * 0.38f;
+                float n1 = _warpA.Fbm(along * wf * 0.9f + k * 11.3f, across * wf * 0.9f, 3), n2 = _warpB.Fbm(along * wf * 0.9f - k * 7.9f, across * wf * 0.9f + 3.3f, 3);
+                along += wa * n1; across += wa * n2;
+            }
             // d: 0 in der Mitte, 1 am Rand des Kerns; Vorberge reichen bis d ≈ 2
             float d, prof;
             if (g.Kind == Peak)
@@ -259,11 +265,13 @@ public sealed class Landscape
                 // Einzelberg: Grate strahlen vom Gipfel aus (Spornrücken), dazwischen Kare/Täler
                 float th = MathF.Atan2(across, along), rr = MathF.Sqrt(along * along + across * across);
                 // Umriss aus Rauschen über den Umfang (kein Stern): einige längere Rücken, dazwischen Buchten
-                float cx = MathF.Cos(th), cz = MathF.Sin(th);
-                float spur = _hill.Fbm(cx * 1.4f + k * 4.1f + g.Phase, cz * 1.4f - k * 2.3f, 3);
+                // Rauschen über die Fläche statt über den Winkel: Winkelrauschen erzeugt Speichen und einen Krater in der Mitte
+                float sf = 1.3f / g.Width;
+                float spur = _hill.Fbm(along * sf + k * 4.1f + g.Phase, across * sf - k * 2.3f, 2);
                 float rad = g.Width * (0.8f + 0.55f * Math.Clamp(0.5f + 0.8f * spur, 0f, 1f));
                 // innen: Grate laufen nicht bis zum Fuß gleich, das Rauschen auf dem Abstand zerfranst die Flanke
                 rr *= 1f + 0.12f * _ridge2.Get(along * 0.004f + k, across * 0.004f);
+                _ = th;
                 d = rr / rad;
                 prof = 1.7f;
             }
@@ -271,25 +279,28 @@ public sealed class Landscape
             {
                 float half = g.Len * 0.5f;
                 float ac = across - g.Bend * along * along / half;
-                float wid = g.Width * (0.8f + 0.4f * (0.5f + 0.5f * _hillMask.Get(along * 0.0015f + k * 7, 3.3f)));
+                float wid = g.Width * (0.8f + 0.4f * (0.5f + 0.5f * _hillMask.Get(along * 0.0015f + k * 7, across * 0.0015f + 3.3f)));
                 // ausgefranster Umriss mit Seitenrücken statt gleichmäßiger Kapsel
                 float lobe = _hill.Fbm(along * 0.0042f + k * 13.1f, ac * 0.0021f - k * 5.7f, 3);
                 wid *= 0.75f + 0.5f * Math.Clamp(0.5f + 0.7f * lobe, 0f, 1f);
-                float ua = MathF.Abs(along) / (half * (1f + 0.15f * _hillMask.Get(ac * 0.004f + k * 3.1f, 9.4f))), ub = MathF.Abs(ac) / wid;
+                float ua = MathF.Abs(along) / (half * (1f + 0.15f * _hillMask.Get(ac * 0.004f + k * 3.1f, along * 0.002f + 9.4f))), ub = MathF.Abs(ac) / wid;
                 // Kette: lange Grate, Enden laufen über ein Drittel der Länge aus; Massiv: rundlicher Block
                 float p = g.Kind == Chain ? 3.2f : 2.2f;
                 d = MathF.Pow(MathF.Pow(ua, p) + MathF.Pow(ub, p), 1f / p);
                 prof = g.Kind == Chain ? 1.4f : 1.3f;
             }
-            float m = Smooth(1f, 0.12f, d);
+            float m = Smooth(1f, g.Kind == Peak ? 0f : 0.12f, d);
             // Vorberge: Hügelgürtel um das Gebirge, läuft weich ins Flachland aus
             float foot = Smooth(2.1f, 0.8f, d);
             h += foot * 50f * (0.35f + 0.65f * (0.5f + 0.5f * _hill.Fbm(wx * 0.003f + 17f, wz * 0.003f, 4)));
             if (m <= 0) continue;
             float rid = Ridged(k == 0 ? _ridge : _ridge2, wx * 0.0016f, wz * 0.0016f, 5);
+            // grobe Gratstruktur (verzerrt, Wellenlänge ~1 km): verzweigte Haupt- und Seitengrate, dazwischen Kare und Täler
+            float qx = wx + 300f * _warpB.Fbm(wx * 0.0011f + k * 5f, wz * 0.0011f, 2), qz = wz + 300f * _warpA.Fbm(wx * 0.0011f, wz * 0.0011f - k * 5f, 2);
+            float ridLow = Ridged(k == 0 ? _ridge2 : _ridge, qx * 0.00085f + 40f, qz * 0.00085f, 3);
             float hh = g.Kind == Peak
-                ? MathF.Pow(m, prof) * g.Height * (0.6f + 0.55f * rid)
-                : MathF.Pow(m, prof) * g.Height * (0.35f + 0.85f * rid);
+                ? MathF.Pow(m, prof) * g.Height * (0.4f + 0.55f * ridLow + 0.3f * rid)
+                : MathF.Pow(m, prof) * g.Height * (0.25f + 0.6f * ridLow + 0.45f * rid);
             h += hh;
             mtn = MathF.Max(mtn, m);
         }
@@ -394,7 +405,7 @@ public sealed class Landscape
             if (H[d] >= H[c]) continue;              // Senke oder Seeboden: dort wird abgelagert, nicht gegraben
             int ci = c % M, cj = c / M, di = d % M, dj = d / M;
             float dist = (ci != di && cj != dj ? 1.41421356f : 1f) * C;
-            float k0 = 0.0010f + 0.0045f * Mountain[c];
+            float k0 = 0.0010f + 0.0030f * Mountain[c];
             float f = k0 * MathF.Sqrt(Acc[c]) / dist;
             H[c] = (H[c] + f * H[d]) / (1f + f);
         }
@@ -566,7 +577,7 @@ public sealed class Landscape
                 if (Down[c] < 0) { rp.ReachesEdge = true; break; }
                 c = Down[c];
             }
-            if (rp.Count >= 3) { Smooth(rp); Rivers.Add(rp); }
+            if (rp.Count >= 3) { Smooth(rp); Incise(rp); Rivers.Add(rp); }
             else foreach (var k in new List<int>()) { }
         }
     }
@@ -579,6 +590,23 @@ public sealed class Landscape
         rp.Level.Add(lvl);
         float a = Acc[c];
         rp.Width.Add(Math.Clamp(1.4f + 2.6f * MathF.Sqrt(a / 1e6f), 1.4f, 18f));
+    }
+
+    /// <summary>
+    /// Wasserspiegel unter die Talaue legen (QS: Fluss mit Uferböschung statt bündig): Bäche ~0,4 m, Flüsse bis 1,6 m.
+    /// Ab der Quelle auf 80 m eingeblendet, an einer Seemündung nie unter den Seespiegel. Bleibt fallend, weil Breite und
+    /// Einblendung flussab nur wachsen.
+    /// </summary>
+    static void Incise(RiverPath rp)
+    {
+        float end = rp.EndsInLake >= 0 ? rp.Level[^1] : float.MinValue, dist = 0;
+        for (int k = 0; k < rp.Count; k++)
+        {
+            if (k > 0) dist += MathF.Sqrt((rp.X[k] - rp.X[k - 1]) * (rp.X[k] - rp.X[k - 1]) + (rp.Z[k] - rp.Z[k - 1]) * (rp.Z[k] - rp.Z[k - 1]));
+            float inc = Math.Clamp(0.3f + 0.07f * rp.Width[k], 0.3f, 1.6f) * MathF.Min(1f, dist / 80f);
+            rp.Level[k] = MathF.Max(rp.Level[k] - inc, end);
+        }
+        for (int k = 1; k < rp.Count; k++) rp.Level[k] = MathF.Min(rp.Level[k], rp.Level[k - 1]);
     }
 
     /// <summary>Treppen des Rasters glätten (Chaikin). Wasserspiegel und Breite werden mitgeteilt und bleiben fallend.</summary>
