@@ -47,6 +47,11 @@ for name, info in ber.items():
         nrm = sp - c; nrm = (nrm - ax * nrm.dot(ax)).normalized()
     hc = c
     fdir = (H.to_3x3() @ Vector((0, 1, 0))).normalized()
+    # Korrekturform faust_<t> (Blendshape in v2) mit dem Faustgriff auf FORMWERT (Standard 1)
+    for o in bpy.data.objects:
+        if o.type == 'MESH' and o.data.shape_keys:
+            for kb in o.data.shape_keys.key_blocks:
+                if kb.name.startswith('faust_'): kb.value = float(os.environ.get('FORMWERT', '1')) if (kb.name == f'faust_{t}' and '_c' not in info) else 0.0
     # Netz mit angewandter Pose exportieren (ohne Skin)
     bpy.ops.object.select_all(action='DESELECT')
     vis = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_get() and o.name != 'Icosphere']
@@ -61,6 +66,22 @@ for name, info in ber.items():
         ('handflaeche', nrm + ax * 0.35), ('handruecken', -nrm + ax * 0.2), ('quer_fingerseite', q + ax * 0.3),
         ('quer_gelenkseite', -q + ax * 0.3), ('unten_kleinfinger', -ax * 0.8 - nrm * 0.5 + q * 0.4),
         ('oben_daumen', ax * 0.8 - nrm * 0.5 + q * 0.3))]
+    if '_c' not in info:
+        # Faust: Kameras um die Faust im Handrahmen, alle vor dem Handgelenk (Arm nicht im Bild), 22 cm Abstand
+        P = lambda n: tgt.matrix_world @ tgt.pose.bones[n].head
+        mcp = sum((P(f'{f}_01_{t}') for f in ('index', 'middle', 'ring', 'pinky')), Vector()) / 4
+        hcf = mcp + fdir * 0.02
+        quer = (P(f'index_01_{t}') - P(f'pinky_01_{t}')); quer = (quer - fdir * quer.dot(fdir)).normalized()   # zur Daumenseite
+        palm = nrm - fdir * nrm.dot(fdir); palm = (palm - quer * palm.dot(quer)).normalized()
+        def cf(v): return [g(hcf + v.normalized() * 0.22), g(hcf)]
+        kams = [('ego', [g(auge + Vector((0, -0.02, 0))), g(hcf)]), ('ego_nah', [g(auge + (hcf - auge) * 0.6), g(hcf)])]
+        kams += [(k, cf(v)) for k, v in (('knoechel', fdir), ('handflaeche', fdir * 0.6 + palm), ('unten', palm - fdir * 0.15 + quer * 0.2),
+                                          ('daumenseite', quer + fdir * 0.4), ('kleinfingerseite', -quer + fdir * 0.4),
+                                          ('handruecken', -palm + fdir * 0.5))]
+        # Gegenlicht: waagerechter Kranz, je 60°, das dunkelste Bild zeigt die Faust gegen den Himmel
+        for k in range(6):
+            w_ = math.radians(60 * k); v = Vector((math.cos(w_), math.sin(w_), 0.35))
+            kams.append((f'kranz{k * 60}', cf(v)))
     ANS[f'griff_{name}'] = dict(kameras=[(n, p, z) for n, (p, z) in kams])
     if stiel: bpy.data.objects.remove(stiel)
     tgt.pose.bones[f'lowerarm_{t}'].constraints.remove(ik); bpy.data.objects.remove(ziel); bpy.data.objects.remove(pol)

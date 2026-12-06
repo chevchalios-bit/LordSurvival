@@ -12,7 +12,7 @@ jedes Fingerglieds im anatomischen Handrahmen (Handgelenk, Zeige-, Mittel-, Klei
 Aufruf: python griff_nahkampf.py -- <knife.glb> <fists.glb> <spieler.glb> <ausgabeordner>
 Ausgabe: griffe.blend (Aktionen ego_nahkampf_<griff>), griffe_bericht.json"""
 import bpy, sys, math, json, os
-from mathutils import Matrix, Vector
+from mathutils import Matrix, Vector, Quaternion
 
 A = sys.argv[sys.argv.index('--') + 1:]
 MESSER, FISTS, SPIELER, AUS = A[:4]
@@ -63,6 +63,8 @@ def quelle_punkte(objs, aktion, bild, namen):
     for f, kette in namen['finger'].items():
         pts = [W @ knochen(arm, n).head for n in kette] + [W @ knochen(arm, kette[-1]).tail]
         D[f] = [(pts[i + 1] - pts[i]).normalized() for i in range(3)]
+    for f, n in namen.get('mittelhand', {}).items():
+        b = knochen(arm, n); D['mc_' + f] = ((W @ b.tail) - (W @ b.head)).normalized()
     return arm, P, D
 
 
@@ -106,6 +108,7 @@ for o in crow: bpy.data.objects.remove(o)
 fists = lade(FISTS)
 def NF(s):
     return dict(punkte=dict(w=f'DEF-hand.{s}', i=f'DEF-f_index.01.{s}', m=f'DEF-f_middle.01.{s}', p=f'DEF-f_pinky.01.{s}'),
+                mittelhand={f: f'DEF-palm.0{k}.{s}' for k, f in ((1, 'index'), (2, 'middle'), (3, 'ring'), (4, 'pinky'))},
                 finger={f: [f'DEF-{"thumb" if f == "thumb" else "f_" + f}.0{i}.{s}' for i in (1, 2, 3)] for f in FINGER})
 # Schlagfaust (Bild-QS 6.12.: Block_Loop ist Deckungsfaust): je Hand ihr eigener Schlag, Bild der vollen Krümmung
 FAUST_BILD = int(os.environ.get('FAUST_BILD', '12'))
@@ -129,12 +132,14 @@ REST_I = {k: m.inverted() for k, m in REST.items()}
 body = bpy.data.objects['spieler_Koerper']; BW = body.matrix_world
 names = {g.index: g.name for g in body.vertex_groups}
 PROBEN = {}
+VINFO = {}
 for v in body.data.vertices:
     gs = [(names[g.group], g.weight) for g in v.groups if g.weight > 0.01]
     if not gs: continue
     tot = sum(w for _, w in gs); best = max(gs, key=lambda x: x[1])
     if best[1] > 0.3 and best[0].split('_')[0] in FINGER + ('hand', 'lowerarm') and best[0][-2:] in ('_l', '_r'):
         PROBEN.setdefault(best[0], []).append((BW @ v.co, [(n, w / tot) for n, w in gs]))
+        VINFO[v.index] = (BW @ v.co, [(n, w / tot) for n, w in gs], best[0])
 
 
 def lbs(M, v, ws):
@@ -153,6 +158,9 @@ def spiegeln(P, D):
     return {k: S @ v for k, v in P.items()}, {f: [S @ d for d in ds] for f, ds in D.items()}
 
 
+MITTELHAND = False
+
+
 def pose(P, D, t):
     """Fingerrichtungen aus dem Quellrahmen in den Zielrahmen, kleinste Drehung je Glied; Hand in Ruhe."""
     Fs = frame3(P['w'], P['i'], P['m'], P['p']); TP = ziel_punkte(t); Ft = frame3(TP['w'], TP['i'], TP['m'], TP['p'])
@@ -163,7 +171,14 @@ def pose(P, D, t):
             if i > 0:
                 p = f'{f}_0{i}_{t}'
                 M[n] = M[p] @ REST_I[p] @ REST[n]
-            d = Ft @ (Fs.inverted() @ D[f][i])
+            if ('mc_' + f) in D and MITTELHAND:
+                # je Finger relativ zum Mittelhandknochen der Quelle: unsere Mittelhand ist flach (Hand -> Grundgelenk)
+                ys = D['mc_' + f]; xs = Fs.col[0] - ys * Fs.col[0].dot(ys); Fs_f = Matrix((xs.normalized(), ys, xs.normalized().cross(ys))).transposed()
+                yt = (REST[f'{f}_01_{t}'].translation - REST[f'hand_{t}'].translation).normalized(); xt = Ft.col[0] - yt * Ft.col[0].dot(yt)
+                Ft_f = Matrix((xt.normalized(), yt, xt.normalized().cross(yt))).transposed()
+                d = Ft_f @ (Fs_f.inverted() @ D[f][i])
+            else:
+                d = Ft @ (Fs.inverted() @ D[f][i])
             R = M[n].to_3x3(); h = M[n].translation.copy()
             S = R.col[1].normalized().rotation_difference(d.normalized()).to_matrix()
             M[n] = Matrix.Translation(h) @ (S @ R).to_4x4()
@@ -296,6 +311,164 @@ def daumen_nach(M, t, c, a, Ft):
                          spitze_zu_mittelfinger_nachher_mm=round(best[0] * 1000, 1))
 
 
+def flaechen_von(gruppen):
+    return [list(p.vertices) for p in body.data.polygons if all(i in VINFO and VINFO[i][2] in gruppen for i in p.vertices)]
+
+
+def haut_bvh(M, gruppen):
+    from mathutils.bvhtree import BVHTree
+    fl = flaechen_von(gruppen); ids = sorted({i for f in fl for i in f}); idx = {i: k for k, i in enumerate(ids)}
+    pos = [lbs(M, VINFO[i][0], VINFO[i][1]) for i in ids]
+    return BVHTree.FromPolygons(pos, [[idx[i] for i in f] for f in fl])
+
+
+def eindringen(M, bvh, gruppen):
+    """Tiefste Eindringung (m, positiv = drin) der Hautpunkte der Gruppen in die Fläche (Vorzeichen über Flächennormale)."""
+    tief = 0.0; nah = 1.0
+    for g in gruppen:
+        for v, ws in PROBEN.get(g, []):
+            p = lbs(M, v, ws); loc, nor, _, d = bvh.find_nearest(p, 0.03)
+            if loc is None: continue
+            sd = (p - loc).dot(nor)
+            if sd < 0: tief = max(tief, -sd)
+            nah = min(nah, max(sd, 0))
+    return tief, nah
+
+
+HAND_FL = {}
+def haut_paare(M, t):
+    """Sich schneidende Hautdreiecke der Hand (ohne gemeinsame Ecke), je Knochenpaar; wie im Hauttest."""
+    from mathutils.bvhtree import BVHTree
+    if t not in HAND_FL:
+        fl = [f for f in flaechen_von({g for g in {x[2] for x in VINFO.values()} if g.endswith('_' + t)})]
+        ids = sorted({i for f in fl for i in f}); HAND_FL[t] = (fl, ids, {i: k for k, i in enumerate(ids)})
+    fl, ids, idx = HAND_FL[t]
+    pos = [lbs(M, VINFO[i][0], VINFO[i][1]) for i in ids]
+    tri = [[idx[i] for i in f] for f in fl]
+    bvh = BVHTree.FromPolygons(pos, tri)
+    P = {}
+    for i, j in bvh.overlap(bvh):
+        if i < j and not set(tri[i]) & set(tri[j]):
+            k = tuple(sorted((VINFO[fl[i][0]][2], VINFO[fl[j][0]][2]))); P[k] = P.get(k, 0) + 1
+    return P
+
+
+def faust_anlegen(M, t, Ft):
+    """Faust an unsere Hand anpassen (Bild-QS 6.12. 22 Uhr: Haut knickt ein, Splitter). Die Quelle krümmt Mittel-/Endgelenk
+    sehr stark und wölbt die Mittelhand, die wir nicht haben; die Fingerspitzen stechen sonst in die Handfläche, der Daumen
+    in den Zeigefinger. Je Langfinger wird nur das Endglied, dann Mittel- und Endglied so weit geöffnet, bis die Haut der
+    Fingerspitze die Handflächenhaut berührt statt durchsticht (≤ 0,5 mm Eindringen). Der Daumen wird um seine Beugeachse
+    geöffnet, bis er auf Zeige- und Mittelfinger aufliegt. Die Grade stehen im Bericht."""
+    mess = {}
+    palm_g = [f'hand_{t}']
+    for f in (LANG if os.environ.get('FAUST_OEFFNEN', '1') == '1' else ()):
+        gl = kette(f, t)
+        def oeffne(M, stufe, sg):
+            M2 = dict(M)
+            g3 = min(stufe, 30) + max(0, stufe - 60) * 0.5; g2 = min(max(0, stufe - 30), 30) + max(0, stufe - 60) * 0.5
+            for g, grad in ((gl[1], g2), (gl[2], g3)):
+                if grad == 0: continue
+                ax_ = M2[g].to_3x3().col[0].normalized(); h = M2[g].translation.copy()
+                T = Matrix.Translation(h) @ Matrix.Rotation(math.radians(sg * grad), 4, ax_) @ Matrix.Translation(-h)
+                for gg in gl[gl.index(g):]: M2[gg] = T @ M2[gg]
+            return M2
+        def kosten(MM):
+            P = haut_paare(MM, t); fg = set(gl)
+            # nur Fingerspitze/Mittelglied gegen Handfläche (sichtbare Splitter in der Hohlhand)
+            return sum(n for k, n in P.items() if (k[0] in fg) != (k[1] in fg) and f'hand_{t}' in k)
+        k0 = kosten(M)
+        sg = 1 if (basis(oeffne(M, 10, 1), gl[2]).rotation_difference(Quaternion()).angle < basis(oeffne(M, 10, -1), gl[2]).rotation_difference(Quaternion()).angle) else -1
+        best = None
+        for stufe in range(0, 91, 6):
+            kk = kosten(oeffne(M, stufe, sg))
+            if best is None or kk < best[1] - 2: best = (stufe, kk)
+            if kk <= 2: break
+        M = oeffne(M, best[0], sg)
+        mess[f] = dict(oeffnung_grad=best[0], schnittpaare_vorher=k0, schnittpaare=best[1])
+    # Daumen über Zeige- und Mittelfinger legen (Regie 21:13): Daumenballen-Drehung um drei Handachsen + Beugung der
+    # Daumenglieder, Koordinatenabstieg. Kosten: Schnittpaare des Daumens mit allem außer seiner Kette (je Paar 3 mm)
+    # + Abstand der Daumen-Endglied-Haut zum Mittelglied von Zeige- und Mittelfinger (Ziel: aufliegen, 0–1,5 mm).
+    gl = kette('thumb', t); fg = set(gl)
+    def dmin(MM, ga, gb):
+        A = [lbs(MM, v, ws) for g in ga for v, ws in PROBEN[g]]; B = [lbs(MM, v, ws) for v, ws in PROBEN[gb]]
+        return min((p - q).length for p in A for q in B)
+    def tk(MM):
+        P = haut_paare(MM, t)
+        n = sum(k for kk, k in P.items() if (kk[0] in fg) != (kk[1] in fg))
+        di = dmin(MM, gl[1:], f'index_02_{t}') * 1000; dm = dmin(MM, gl[2:], f'middle_02_{t}') * 1000
+        # Daumen liegt VOR den Mittelgliedern (Faustvorderseite): Grundglied vor dem Zeige-Mittelglied, Endglied vor dem
+        # Mittelfinger-Mittelglied, je 9 mm (Fingerradius + Daumenradius) entlang Y des Handrahmens.
+        yv = Ft.col[1].normalized()
+        cen = lambda g: sum((lbs(MM, v, ws) for v, ws in PROBEN[g]), Vector()) / len(PROBEN[g])
+        # Unser Daumen-Endglied (41 mm) reicht quer über beide Mittelglieder: Mitte des Endglieds vor der Mitte zwischen
+        # Zeige- und Mittelfinger-Mittelglied, Grundglied nur vor dem Zeigefinger (schwach gewichtet)
+        # In der Faust zeigen die Grundglieder nach vorn (Schlagfläche), die Mittelglieder bilden die Unterseite; der Daumen
+        # liegt quer UNTER den Mittelgliedern von Zeige- und Mittelfinger (Handflächenseite), nicht davor.
+        zv = Ft.col[2].normalized()
+        if (cen(f'middle_02_{t}') - MM[f'hand_{t}'].translation).dot(zv) < 0: zv = -zv
+        if os.environ.get('DAUMEN_RICHTUNG', 'z') == 'y': zv = yv
+        ziel_m = (cen(f'index_02_{t}') + cen(f'middle_02_{t}')) / 2 + zv * float(os.environ.get('DAUMEN_VOR', '0.017'))
+        xv = Ft.col[0].normalized()   # zur Zeigefingerseite (Daumenseite der Faust)
+        if os.environ.get('DAUMEN_SEITE'):
+            # Daumen-Grundglied liegt seitlich am Zeige-Mittelglied an und schließt den Tunnel der Zeigefingerkrümmung
+            ziel_i = cen(f'index_02_{t}') + xv * float(os.environ['DAUMEN_SEITE']) + yv * 0.004
+        else:
+            ziel_i = (cen(f'index_01_{t}') + yv * 0.012) if os.environ.get('DAUMEN_RICHTUNG', 'z') == 'y' else (cen(f'index_02_{t}') + zv * 0.017)
+        e2 = float(os.environ.get('DAUMEN_E2', '0.3')) * (cen(gl[1]) - ziel_i).length * 1000; e3 = (cen(gl[2]) - ziel_m).length * 1000
+        return n * float(os.environ.get('DAUMEN_PAARGEWICHT', '2')) + e2 + 1.5 * e3, n, di, dm
+    def setze(M0, p):
+        M2 = dict(M0)
+        h = M2[gl[0]].translation.copy()
+        R = Matrix.Identity(4)
+        for w, ax_ in zip(p[:3], (Ft.col[0], Ft.col[1], Ft.col[2])):
+            R = Matrix.Rotation(math.radians(w), 4, ax_.normalized()) @ R
+        T = Matrix.Translation(h) @ R @ Matrix.Translation(-h)
+        for gg in gl: M2[gg] = T @ M2[gg]
+        for k_, g in ((3, gl[1]), (4, gl[2])):
+            if p[k_] == 0: continue
+            ax_ = M2[g].to_3x3().col[0].normalized(); hh = M2[g].translation.copy()
+            T = Matrix.Translation(hh) @ Matrix.Rotation(math.radians(p[k_]), 4, ax_) @ Matrix.Translation(-hh)
+            for gg in gl[gl.index(g):]: M2[gg] = T @ M2[gg]
+        return M2
+    p = [0.0] * 5; k0 = tk(M); best = k0
+    if os.environ.get('DAUMEN_DIAG'):
+        import random
+        yv = Ft.col[1].normalized()
+        def cenM(MM, g): return sum((lbs(MM, v, ws) for v, ws in PROBEN[g][::3]), Vector()) / len(PROBEN[g][::3])
+        zm = (cenM(M, f'index_02_{t}') + cenM(M, f'middle_02_{t}')) / 2 + yv * 0.009
+        bb = None
+        for _ in range(3000):
+            q = [random.uniform(-90, 90) for _ in range(3)] + [random.uniform(-5, 60), random.uniform(-5, 60)]
+            MM = setze(M, q); e = (cenM(MM, gl[2]) - zm).length * 1000
+            if bb is None or e < bb[0]: bb = (e, q)
+        print('DAUMEN_DIAG', bb, flush=True)
+    import itertools
+    import random
+    rnd = random.Random(7)   # feste Saat: gleiches Ergebnis bei jedem Lauf
+    for _ in range(int(os.environ.get('DAUMEN_PROBEN', '2500'))):
+        q = [round(rnd.uniform(-90, 90)) for _ in range(3)] + [round(rnd.uniform(-5, 60)), round(rnd.uniform(-5, 60))]
+        kk = tk(setze(M, q))
+        if kk[0] < best[0]: p, best = q, kk
+    print('DAUMEN_GITTER', p, best, flush=True)
+    _M = setze(M, p); MM = _M; cen = lambda g: sum((lbs(MM, v, ws) for v, ws in PROBEN[g]), Vector()) / len(PROBEN[g]); yv = Ft.col[1].normalized()
+    print('DAUMEN_ZIEL', 'e2', round((cen(gl[1]) - cen(f'index_02_{t}') - yv * 0.009).length * 1000, 1), 'e3', round((cen(gl[2]) - cen(f'middle_02_{t}') - yv * 0.009).length * 1000, 1), 'd_base_i', round((M[gl[0]].translation - cen(f'index_02_{t}')).length * 1000), 'd_base_m', round((M[gl[0]].translation - cen(f'middle_02_{t}')).length * 1000), 'laengen', [round(tgt.data.bones[g].length * 1000) for g in gl], flush=True)
+    for schritt in (8, 4, 2, 1):
+        besser = True
+        while besser:
+            besser = False
+            for i in range(5):
+                for sg in (1, -1):
+                    q = list(p); q[i] += sg * schritt
+                    if abs(q[i]) > 90 or (i >= 3 and q[i] < -5): continue
+                    kk = tk(setze(M, q))
+                    if kk[0] < best[0] - 0.05: p, best, besser = q, kk, True
+    M = setze(M, p)
+    mess['thumb'] = dict(drehung_grad_quer_laengs_normale=p[:3], beugung_grad_glied2_glied3=p[3:], schnittpaare_vorher=k0[1],
+                         schnittpaare=best[1], abstand_zeige_mittelglied_mm=round(best[2], 1), abstand_mittel_mittelglied_mm=round(best[3], 1))
+    print('DAUMEN', mess['thumb'], flush=True)
+    return M, mess
+
+
 def basis(M, g):
     b = tgt.data.bones[g]; p = b.parent.name
     return ((M[p] @ REST_I[p] @ REST[g]).inverted() @ M[g]).to_quaternion()
@@ -312,7 +485,84 @@ GRIFFE = [('stiel_r', CP, CD, False, 'r'), ('stiel_l', CP, CD, True, 'l'),
 tgt.animation_data_create()
 for name, P, D, sp, t in GRIFFE:
     if sp: P, D = spiegeln(P, D)
+    MITTELHAND = name.startswith('faust') and os.environ.get('FAUST_MITTELHAND', '1') == '1'
     M, Fs, Ft, TP = pose(P, D, t)
+    if name.startswith('faust') and os.environ.get('FAUST_WINKEL', '1') == '1':
+        # Regie 21:13: reine Beugewinkel je Gelenk aus der Quelle übernehmen (Grund-, Mittel-, Endgelenk), um die eigene
+        # Beugeachse (X) jedes Glieds; keine Seit-/Drehanteile, die bei Richtungsübertragung die Haut verdrehen.
+        Md = M; M = {k: v.copy() for k, v in Md.items()}
+        hand_dir_s = (P['m'] - P['w']).normalized()
+        WINKEL = {}
+        dip_max = float(os.environ.get('FAUST_DIP_MAX', '80'))
+        for f in LANG:
+            basis_s = D.get('mc_' + f, hand_dir_s)
+            w = [math.degrees(basis_s.angle(D[f][0])), math.degrees(D[f][0].angle(D[f][1])), math.degrees(D[f][1].angle(D[f][2]))]
+            w[2] = min(w[2], dip_max); WINKEL[f] = [round(x, 1) for x in w]
+            if os.environ.get('FAUST_PLUS_' + f.upper()):
+                w = [x + float(y) for x, y in zip(w, os.environ['FAUST_PLUS_' + f.upper()].split(','))]
+            if os.environ.get('FAUST_PLUS'):   # Anpassung an unsere Hand je Gelenk (Grad, Grund/Mittel/End), im Bericht
+                w = [x + float(y) for x, y in zip(w, os.environ['FAUST_PLUS'].split(','))]
+            def bau(MM, sk):
+                MM = dict(MM)
+                for i in range(3):
+                    n = f'{f}_0{i + 1}_{t}'
+                    if i > 0:
+                        p_ = f'{f}_0{i}_{t}'; MM[n] = MM[p_] @ REST_I[p_] @ REST[n]
+                    else:
+                        MM[n] = REST[n].copy()
+                    ziel_d = Md[n].to_3x3().col[1].normalized()
+                    h = MM[n].translation.copy(); ax_ = MM[n].to_3x3().col[0].normalized()
+                    kand = []
+                    for sg in (1, -1):
+                        Mt = Matrix.Translation(h) @ Matrix.Rotation(math.radians(sg * w[i] * sk), 4, ax_) @ Matrix.Translation(-h) @ MM[n]
+                        kand.append((Mt.to_3x3().col[1].normalized().angle(ziel_d), Mt))
+                    MM[n] = min(kand, key=lambda x: x[0])[1]
+                return MM
+            # Fingerspitzen dürfen die Handfläche nicht durchstechen (Nägel kamen am Handrücken heraus): alle drei Winkel
+            # gemeinsam um denselben Faktor verkleinern, bis Spitze/Mittelglied die Handflächenhaut nur berühren.
+            sk_best = 1.0
+            if os.environ.get('FAUST_SKALA', '1') == '1':
+                fg_ = {f'{f}_02_{t}', f'{f}_03_{t}'}
+                for sk in [1.0 - 0.025 * k for k in range(17)]:
+                    Pp = haut_paare(bau(M, sk), t)
+                    nn = sum(v for k, v in Pp.items() if f'hand_{t}' in k and (k[0] in fg_ or k[1] in fg_))
+                    sk_best = sk
+                    if nn <= int(os.environ.get('FAUST_PAARE_MAX', '2')): break
+            if os.environ.get('FAUST_SKALA_FEST'): sk_best = float(os.environ['FAUST_SKALA_FEST'])
+            if os.environ.get('FAUST_PIP_SUCHE') == '2':
+                # Fingerspitze darf in das Handflächenpolster sinken (verdeckt), aber muss ≥ RAND mm unter der Handrückenhaut
+                # bleiben (sonst Nagel am Handrücken sichtbar). Mittel-/Endgelenk öffnen, Grundgelenk bleibt.
+                w0 = list(w); rand = float(os.environ.get('FAUST_RAND_MM', '8')) / 1000
+                HV = PROBEN[f'hand_{t}']
+                for dd in range(0, 61, 4):
+                    w = [w0[0], w0[1] - dd, max(0, w0[2] - dd * 0.8)]
+                    MM = bau(M, 1.0)
+                    hd = Ft.col[2].normalized()
+                    mid = sum((lbs(MM, v, ws) for v, ws in PROBEN[f'middle_02_{t}']), Vector()) / len(PROBEN[f'middle_02_{t}'])
+                    if (mid - MM[f'hand_{t}'].translation).dot(hd) > 0: hd = -hd    # hd zeigt zum Handrücken
+                    H = [lbs(MM, v, ws) for v, ws in HV]
+                    schlimm = -1.0
+                    for v, ws in PROBEN[f'{f}_03_{t}'] + PROBEN[f'{f}_02_{t}']:
+                        p = lbs(MM, v, ws)
+                        nah = [q for q in H if ((q - p) - hd * (q - p).dot(hd)).length < 0.008]
+                        if not nah: continue
+                        rueck = max(q.dot(hd) for q in nah)
+                        schlimm = max(schlimm, p.dot(hd) - (rueck - rand))
+                    if schlimm <= 0: break
+                print('PIP', f, dd, round(schlimm * 1000, 1), flush=True)
+                sk_best = 1.0
+            if os.environ.get('FAUST_PIP_SUCHE') == '1':
+                # Grundgelenk bleibt (Faust geschlossen, Daumen erreicht die Mittelglieder); Mittel-/Endgelenk öffnen, bis die
+                # Spitze nur noch an der Handfläche anliegt (sonst kommen Nägel am Handrücken heraus)
+                fg_ = {f'{f}_02_{t}', f'{f}_03_{t}'}; w0 = list(w)
+                for dd in range(0, 61, 5):
+                    w = [w0[0], w0[1] - dd, max(0, w0[2] - dd * 0.8)]
+                    Pp = haut_paare(bau(M, 1.0), t)
+                    nn = sum(v for k, v in Pp.items() if f'hand_{t}' in k and (k[0] in fg_ or k[1] in fg_))
+                    if nn <= int(os.environ.get('FAUST_PAARE_MAX', '12')): break
+                sk_best = 1.0
+            M = bau(M, sk_best); WINKEL[f] = [round(x * sk_best, 1) for x in w] + [round(sk_best, 3)]
+        print('WINKEL', name, WINKEL, flush=True)
     info = {}
     if name.startswith('stiel'):
         hand_len_t = (TP['m'] - TP['w']).length
@@ -366,11 +616,12 @@ for name, P, D, sp, t in GRIFFE:
                          handgelenk_grad_clip=0.0, handgelenk_grad_quelle=round(STIEL_Q['handgelenk_grad'], 1)))
         info['_c'] = list(c); info['_a'] = list(a); info['_n'] = list(n_palm)
     else:
+        M, anlage = faust_anlegen(M, t, Ft) if os.environ.get('FAUST_ANLEGEN', '1') == '1' else (M, {})
         palm = [lbs(M, v, ws) for v, ws in PROBEN[f'hand_{t}']]
         dt = spitze(M, 'thumb', t)
         zm = {f: round(min((lbs(M, v, ws) - dt).length for v, ws in PROBEN[f'{f}_02_{t}']) * 1000, 1) for f in ('index', 'middle')}
         sp_palm = {f: round(min((p - spitze(M, f, t)).length for p in palm) * 1000, 1) for f in LANG}
-        info = dict(messung=dict(handgelenk_grad_clip=0.0, daumenspitze_zu_mittelglied_mm=zm, fingerspitze_zu_handflaeche_mm=sp_palm))
+        info = dict(messung=dict(handgelenk_grad_clip=0.0, daumenspitze_zu_mittelglied_mm=zm, fingerspitze_zu_handflaeche_mm=sp_palm), anpassung_an_unsere_hand=anlage)
     QUATS[name] = {g: basis(M, g) for f in FINGER for g in kette(f, t)}
     act = bpy.data.actions.new('ego_nahkampf_' + name); act.use_fake_user = True
     tgt.animation_data.action = act
@@ -383,6 +634,16 @@ for name, P, D, sp, t in GRIFFE:
     print('GRIFF', name, json.dumps({k: v for k, v in info.items() if not k.startswith('_')}, ensure_ascii=False))
     for pb in tgt.pose.bones: pb.matrix_basis = Matrix()
 
+# Linke Faust = Spiegelbild der rechten (Körper symmetrisch; lokale Drehung gespiegelt = (w, x, -y, -z)), wie beim Stiel
+if os.environ.get('FAUST_SPIEGEL', '1') == '1':
+    QUATS['faust_l'] = {g.replace('_r', '_l'): Quaternion((q.w, q.x, -q.y, -q.z)) for g, q in QUATS['faust_r'].items()}
+    act = bpy.data.actions['ego_nahkampf_faust_l']; tgt.animation_data.action = act
+    for fc in list(act.fcurves) if hasattr(act, 'fcurves') else []: act.fcurves.remove(fc)
+    for g, q in QUATS['faust_l'].items():
+        pb = tgt.pose.bones[g]; pb.rotation_mode = 'QUATERNION'; pb.rotation_quaternion = q
+        pb.keyframe_insert('rotation_quaternion', frame=0); pb.keyframe_insert('rotation_quaternion', frame=1)
+    for pb in tgt.pose.bones: pb.matrix_basis = Matrix()
+    ergebnis['faust_l'] = dict(gespiegelt_von='faust_r', messung=ergebnis['faust_r'].get('messung'))
 # beidhändige Clips (ArmRig.AddClipPose liest je Name einen Clip für beide Hände): ego_nahkampf_stiel, ego_nahkampf_faust
 for art in ('stiel', 'faust'):
     act = bpy.data.actions.new('ego_nahkampf_' + art); act.use_fake_user = True
@@ -397,6 +658,7 @@ json.dump(dict(
     quelle_faust=f'"Fists (2025) | First Person Animations" von 1Matzh, Sketchfab, CC BY 4.0, Clips Punch_R (rechte Hand) / Punch_L (linke Hand) Bild {FAUST_BILD}',
     stiel_quelle={k: (list(v) if hasattr(v, 'x') else v) for k, v in STIEL_Q.items()},
     griffe=ergebnis), open(os.path.join(AUS, 'griffe_bericht.json'), 'w'), indent=1, ensure_ascii=False)
+json.dump({n: {g: list(q) for g, q in Q.items()} for n, Q in QUATS.items()}, open(os.path.join(AUS, 'griffe_quats.json'), 'w'))
 tgt.animation_data.action = None
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(AUS, 'griffe.blend'))
 print('OK')

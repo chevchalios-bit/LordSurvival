@@ -19,212 +19,230 @@
  "griffe": {
   "stiel_r": {
    "mitte": [
-    -0.04354,
-    0.07728,
-    0.01013
+    -0.05084,
+    0.07995,
+    0.00829
    ],
    "achse": [
-    0.6919,
-    0.191,
-    0.69628
+    0.47126,
+    0.30021,
+    0.82933
    ],
    "normale": [
-    -0.67735,
-    0.50558,
-    0.5344
+    -0.84001,
+    0.43941,
+    0.31827
    ],
    "stiel_radius": 0.015,
    "raum": "Knochenraum hand_r (Y entlang Knochen, Meter)",
-   "quelle_stiel_radius_mm_skaliert": 13.7,
-   "stiel_verschoben_mm": 14.6,
+   "quelle_stiel_radius_mm_skaliert": 14.0,
+   "stiel_verschoben_mm": 18.8,
    "anpassung_an_unsere_hand": {
-    "stiel_gekippt_grad": 20.9,
-    "kipp_um_fingerrichtung_grad": 0.0,
-    "kipp_um_handflaechennormale_grad": 21.0,
+    "stiel_gekippt_grad": 30.6,
+    "kipp_um_fingerrichtung_grad": -15.0,
+    "kipp_um_handflaechennormale_grad": 27.0,
     "verschoben_laengs_finger_mm": -12.0
    },
    "messung": {
     "finger": {
      "thumb": {
-      "luecke_mm": 0.09,
-      "eindringen_mm": 0,
-      "kontakt_korrektur_grad": -12.0,
-      "nachgebeugt_grad": 10,
-      "nachgebeugt_glieder": "Mittel- und Endglied",
-      "spitze_zu_mittelfinger_vorher_mm": 31.0,
-      "spitze_zu_mittelfinger_nachher_mm": 25.5
-     },
-     "index": {
-      "luecke_mm": 0.27,
-      "eindringen_mm": 0,
-      "kontakt_korrektur_grad": -7.0
-     },
-     "middle": {
-      "luecke_mm": 0.04,
-      "eindringen_mm": 0,
-      "kontakt_korrektur_grad": -6.0
-     },
-     "ring": {
       "luecke_mm": 0.02,
       "eindringen_mm": 0,
-      "kontakt_korrektur_grad": -10.0
+      "kontakt_korrektur_grad": -10.0,
+      "nachgebeugt_grad": 10,
+      "nachgebeugt_glieder": "ganzer Daumen",
+      "spitze_zu_mittelfinger_vorher_mm": 32.1,
+      "spitze_zu_mittelfinger_nachher_mm": 27.5
+     },
+     "index": {
+      "luecke_mm": 0.1,
+      "eindringen_mm": 0,
+      "kontakt_korrektur_grad": -8.0
+     },
+     "middle": {
+      "luecke_mm": 0.37,
+      "eindringen_mm": 0,
+      "kontakt_korrektur_grad": -8.0
+     },
+     "ring": {
+      "luecke_mm": 0.14,
+      "eindringen_mm": 0,
+      "kontakt_korrektur_grad": -8.0
      },
      "pinky": {
-      "luecke_mm": 0.24,
+      "luecke_mm": 0.5,
       "eindringen_mm": 0,
-      "kontakt_korrektur_grad": -20.0
+      "kontakt_korrektur_grad": -19.0
      }
     },
-    "handflaeche_luecke_mm": 0.5,
-    "eindringen_hand_mm": 0.0,
+    "handflaeche_luecke_mm": -0.22,
+    "eindringen_hand_mm": 0.22,
     "eindringen_unterarm_mm": 0.0,
     "spitzen_hinter_achse_mm": {
-     "index": 21.8,
-     "middle": 27.9,
-     "ring": 21.3,
-     "pinky": 8.1
+     "index": 6.9,
+     "middle": 19.0,
+     "ring": 16.5,
+     "pinky": 7.5
     },
     "daumenspitze_zu_mittelglied_mm": {
-     "index": 11.6,
-     "middle": 25.5
+     "index": 13.2,
+     "middle": 27.5
     },
     "handgelenk_grad_clip": 0.0,
     "handgelenk_grad_quelle": 9.4
    },
    "_c": [
-    -0.4932349920272827,
-    -0.25204020738601685,
-    0.9836351275444031
+    -0.5465803742408752,
+    -0.2540997564792633,
+    0.9750056862831116
    ],
    "_a": [
-    0.5469964742660522,
-    -0.7000771164894104,
-    0.45900654792785645
+    0.6515209674835205,
+    -0.7314291000366211,
+    0.20132549107074738
    ],
    "_n": [
-    0.3838168680667877,
-    -0.27754873037338257,
-    -0.8807106614112854
+    0.21276254951953888,
+    -0.07855833321809769,
+    -0.9739408493041992
    ]
   },
   "stiel_l": {
    "mitte": [
-    0.04354,
-    0.07728,
-    0.01013
+    0.05083,
+    0.07995,
+    0.00829
    ],
    "achse": [
-    -0.6919,
-    0.191,
-    0.69628
+    -0.47126,
+    0.30021,
+    0.82933
    ],
    "normale": [
-    0.6769,
-    0.50708,
-    0.53354
+    0.83839,
+    0.44446,
+    0.31552
    ],
    "stiel_radius": 0.015,
    "raum": "Knochenraum hand_l (Y entlang Knochen, Meter)",
-   "quelle_stiel_radius_mm_skaliert": 13.7,
-   "stiel_verschoben_mm": 14.6,
+   "quelle_stiel_radius_mm_skaliert": 14.0,
+   "stiel_verschoben_mm": 18.8,
    "anpassung_an_unsere_hand": {
-    "stiel_gekippt_grad": 20.9,
-    "kipp_um_fingerrichtung_grad": 0.0,
-    "kipp_um_handflaechennormale_grad": 21.0,
+    "stiel_gekippt_grad": 30.6,
+    "kipp_um_fingerrichtung_grad": -15.0,
+    "kipp_um_handflaechennormale_grad": 27.0,
     "verschoben_laengs_finger_mm": -12.0,
     "hinweis": "Spiegelbild von stiel_r"
    },
    "messung": {
     "finger": {
      "thumb": {
-      "luecke_mm": 0.09,
+      "luecke_mm": 0.02,
       "eindringen_mm": 0,
-      "kontakt_korrektur_grad": 12.0,
+      "kontakt_korrektur_grad": 10.0,
       "nachgebeugt_grad": 10,
-      "nachgebeugt_glieder": "Mittel- und Endglied",
-      "spitze_zu_mittelfinger_vorher_mm": 31.1,
-      "spitze_zu_mittelfinger_nachher_mm": 25.5
+      "nachgebeugt_glieder": "ganzer Daumen",
+      "spitze_zu_mittelfinger_vorher_mm": 32.0,
+      "spitze_zu_mittelfinger_nachher_mm": 27.4
      },
      "index": {
-      "luecke_mm": 0.26,
+      "luecke_mm": 0.33,
       "eindringen_mm": 0,
-      "kontakt_korrektur_grad": 7.0
+      "kontakt_korrektur_grad": 8.0
      },
      "middle": {
-      "luecke_mm": 0,
-      "eindringen_mm": 0.04,
-      "kontakt_korrektur_grad": 6.0
+      "luecke_mm": 0.4,
+      "eindringen_mm": 0,
+      "kontakt_korrektur_grad": 8.0
      },
      "ring": {
-      "luecke_mm": 0.01,
+      "luecke_mm": 0.14,
       "eindringen_mm": 0,
-      "kontakt_korrektur_grad": 10.0
+      "kontakt_korrektur_grad": 8.0
      },
      "pinky": {
-      "luecke_mm": 0.26,
+      "luecke_mm": 0.47,
       "eindringen_mm": 0,
-      "kontakt_korrektur_grad": 20.0
+      "kontakt_korrektur_grad": 19.0
      }
     },
-    "handflaeche_luecke_mm": 0.5,
-    "eindringen_hand_mm": 0.0,
+    "handflaeche_luecke_mm": -0.23,
+    "eindringen_hand_mm": 0.23,
     "eindringen_unterarm_mm": 0.0,
     "spitzen_hinter_achse_mm": {
-     "index": 21.8,
-     "middle": 27.9,
-     "ring": 21.3,
-     "pinky": 8.1
+     "index": 7.1,
+     "middle": 19.2,
+     "ring": 16.6,
+     "pinky": 7.6
     },
     "daumenspitze_zu_mittelglied_mm": {
-     "index": 11.5,
-     "middle": 25.5
+     "index": 13.0,
+     "middle": 27.4
     },
     "handgelenk_grad_clip": 0.0,
     "handgelenk_grad_quelle": 9.4
    },
    "_c": [
-    0.4932349920272827,
-    -0.25204020738601685,
-    0.9836351275444031
+    0.5465803742408752,
+    -0.2540997564792633,
+    0.9750056862831116
    ],
    "_a": [
-    -0.5469964742660522,
-    -0.7000771164894104,
-    0.45900654792785645
+    -0.6515209674835205,
+    -0.7314291000366211,
+    0.20132549107074738
    ],
    "_n": [
-    -0.3824831545352936,
-    -0.2787272036075592,
-    -0.8809187412261963
+    -0.20840738713741302,
+    -0.08260467648506165,
+    -0.9745475053787231
    ]
   },
   "faust_r": {
    "messung": {
     "handgelenk_grad_clip": 0.0,
     "daumenspitze_zu_mittelglied_mm": {
-     "index": 28.0,
-     "middle": 4.4
+     "index": 16.0,
+     "middle": 10.8
     },
     "fingerspitze_zu_handflaeche_mm": {
-     "index": 10.7,
-     "middle": 13.6,
-     "ring": 9.7,
-     "pinky": 7.0
+     "index": 8.6,
+     "middle": 8.1,
+     "ring": 8.5,
+     "pinky": 7.5
+    }
+   },
+   "anpassung_an_unsere_hand": {
+    "thumb": {
+     "drehung_grad_quer_laengs_normale": [
+      39,
+      -15,
+      -64
+     ],
+     "beugung_grad_glied2_glied3": [
+      50,
+      41
+     ],
+     "schnittpaare_vorher": 269,
+     "schnittpaare": 3,
+     "abstand_zeige_mittelglied_mm": 1.7,
+     "abstand_mittel_mittelglied_mm": 0.9
     }
    }
   },
   "faust_l": {
+   "gespiegelt_von": "faust_r",
    "messung": {
     "handgelenk_grad_clip": 0.0,
     "daumenspitze_zu_mittelglied_mm": {
-     "index": 28.1,
-     "middle": 6.1
+     "index": 16.0,
+     "middle": 10.8
     },
     "fingerspitze_zu_handflaeche_mm": {
-     "index": 10.7,
-     "middle": 13.7,
-     "ring": 10.3,
-     "pinky": 7.0
+     "index": 8.6,
+     "middle": 8.1,
+     "ring": 8.5,
+     "pinky": 7.5
     }
    }
   }
