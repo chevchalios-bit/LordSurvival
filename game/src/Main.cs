@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.16.0";
+    public const string Version = "M2-0.17.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -204,7 +204,33 @@ public partial class Main : Node3D
             await Shot("zombie_nah", eyeN, 1.6f, zp + Vector2.Zero, -0.08f);
             await Shot("zombie_seite", zp + zs * 3.2f, 1.2f, zp, -0.02f);
             pin = null;
+            // Kleidung und Gefallene: Reihe von Figuren verschiedener Varianten, dazu drei Getötete
             _sim.Clear();
+            var row = new List<int>();
+            for (int k = 0; k < 8; k++)
+            {
+                var q = zp + zs * (-4.2f + k * 1.2f);
+                int zi = _sim.Spawn(q.X, q.Y, _rnd, ZState.Idle);
+                if (zi < 0) continue;
+                _sim.Tint[zi] = (byte)(k * 31 + 5); row.Add(zi);
+            }
+            var eyeR = zp - zd * 7.5f;
+            float faceR = MathF.Atan2(eyeR.X - zp.X, eyeR.Y - zp.Y);
+            pin = () => { for (int k = 0; k < row.Count; k++) { var q = zp + zs * (-4.2f + k * 1.2f); int zi = row[k]; _sim.X[zi] = q.X; _sim.Z[zi] = q.Y; _sim.Y[zi] = _w.Height(q.X, q.Y); _sim.Heading[zi] = faceR; _sim.State[zi] = ZState.Idle; } };
+            await Shot("zombie_kleidung", eyeR, 1.7f, zp, -0.05f);
+            pin = null; _sim.Clear();
+            for (int k = 0; k < 3; k++)
+            {
+                var q = zp - zd * 2.5f + zs * (-1.5f + k * 1.5f);
+                int zi = _sim.Spawn(q.X, q.Y, _rnd, ZState.Idle);
+                if (zi < 0) continue;
+                _sim.Y[zi] = _w.Height(q.X, q.Y); _sim.Tint[zi] = (byte)(k * 53 + 9); _sim.Heading[zi] = k * 2.1f;
+                _sim.Kill(zi);
+            }
+            for (int c = 0; c < _sim.CorpseCount; c++) _sim.Corpses[c].Age = 5f;
+            await Shot("zombie_gefallen", zp - zd * 6.5f + zs * 1.5f, 1.7f, zp - zd * 2.5f, -0.3f);
+            _sim.Clear();
+            if (OS.GetCmdlineUserArgs().Contains("--nur-zombies")) { GetTree().Quit(); return; }
         }
         // 1) Autobahnbrücke von der unterquerenden Straße aus, dazu von der Seite
         if (_w.Bridges.Count > 0)

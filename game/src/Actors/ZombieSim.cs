@@ -93,9 +93,19 @@ public sealed class ZombieSim
         if (State[i] is ZState.Horde or ZState.Investigate) State[i] = ZState.Idle;
     }
 
+    /// <summary>Gefallene Figur: liegt nach dem Tod noch eine Weile (Darstellung), Umfallen in den ersten 0,9 s.</summary>
+    public struct Corpse { public float X, Y, Z, Heading, Scale, Age; public byte Tint; }
+    public const int CorpseCap = 256;
+    public const float CorpseLife = 150f;
+    public readonly Corpse[] Corpses = new Corpse[CorpseCap];
+    public int CorpseCount { get; private set; }
+    private int _corpseNext;
+
     public void Kill(int i)
     {
         if (State[i] == ZState.Free) return;
+        Corpses[_corpseNext] = new Corpse { X = X[i], Y = Y[i], Z = Z[i], Heading = Heading[i], Scale = Scale[i], Tint = Tint[i], Age = 0 };
+        _corpseNext = (_corpseNext + 1) % CorpseCap; CorpseCount = Math.Min(CorpseCount + 1, CorpseCap);
         OnDied?.Invoke(i);
         if (HordeId[i] >= 0) _hordes.ReportLoss(HordeId[i]);
         Remove(i);
@@ -112,6 +122,7 @@ public sealed class ZombieSim
     public void Clear()
     {
         for (int i = 0; i < Capacity; i++) if (State[i] != ZState.Free) { State[i] = ZState.Free; }
+        CorpseCount = 0; _corpseNext = 0;
         _free.Clear();
         for (int i = Capacity - 1; i >= 0; i--) _free.Push(i);
         Active = 0;
@@ -140,6 +151,7 @@ public sealed class ZombieSim
 
     public void Update(float dt, PlayerSense p, Random rnd)
     {
+        for (int c = 0; c < CorpseCount; c++) Corpses[c].Age += dt;
         _tick++;
         Attacks.Clear();
         DoorHits.Clear();

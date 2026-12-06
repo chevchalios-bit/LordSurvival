@@ -510,9 +510,9 @@ public static class TestRunner
         var low = ZombieModel.Build(true);
         int lowTris = ((int[])low.SurfaceGetArrays(0)[(int)Mesh.ArrayType.Index]).Length / 3;
         var lowUv = (Vector2[])low.SurfaceGetArrays(0)[(int)Mesh.ArrayType.TexUV];
-        bool pass = tris <= 2000 && minY > -0.02f && minY < 0.03f && maxY > 1.72f && maxY < 1.85f && maxX < 0.35f && parts == 11 && regions == 6 && mat && lowTris * 2 < tris + 40 && lowUv.Select(t => (int)t.Y).Distinct().Count() == 11;
+        bool pass = tris <= 2000 && minY > -0.02f && minY < 0.03f && maxY > 1.72f && maxY < 1.85f && maxX < 0.35f && parts == 11 && regions == 7 && mat && lowTris * 2 < tris + 40 && lowUv.Select(t => (int)t.Y).Distinct().Count() == 11;
         Check("Zombiemodell: eigene Figur aus 11 Gliedern, Kleidung, Gang im Shader, Dreiecksbudget", pass,
-            $"{tris} Dreiecke, {v.Length} Ecken, Höhe {minY:0.00}–{maxY:0.00} m, Breite ±{maxX:0.00} m, Glieder {parts}, Bereiche {regions}, Shader {mat}; ferne Stufe ab 45 m {lowTris} Dreiecke; bei 700 sichtbaren Figuren (100 nah, 600 fern) {(tris * 100 + lowTris * 600) / 1000} Tsd. Dreiecke");
+            $"{tris} Dreiecke, {v.Length} Ecken, Höhe {minY:0.00}–{maxY:0.00} m, Breite ±{maxX:0.00} m, Glieder {parts}, Bereiche {regions} (mit Mantelschoß), Shader {mat}; ferne Stufe ab 45 m {lowTris} Dreiecke; bei 700 sichtbaren Figuren (100 nah, 600 fern) {(tris * 100 + lowTris * 600) / 1000} Tsd. Dreiecke");
     }
 
     private static void UpperFloors()

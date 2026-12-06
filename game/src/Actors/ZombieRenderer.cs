@@ -12,6 +12,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
     public float DrawDistance = 650f;
     public float NearDistance = 45f;          // bis hier volles Modell, dahinter die einfache Stufe
     public int FarCount { get; private set; }
+    public int CorpsesDrawn { get; private set; }
     private MultiMeshInstance3D _far;
     private float[] _fbuf, _fsend;
     public int VisibleCount { get; private set; }
@@ -53,7 +54,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         var cp = cam.GlobalPosition;
         var cf = -cam.GlobalTransform.Basis.Z;
         float d2max = DrawDistance * DrawDistance;
-        int n = 0, nf = 0;
+        int n = 0, nf = 0; CorpsesDrawn = 0;
         float fminX = float.MaxValue, fminY = float.MaxValue, fminZ = float.MaxValue, fmaxX = float.MinValue, fmaxY = float.MinValue, fmaxZ = float.MinValue;
         float minX = float.MaxValue, minY = float.MaxValue, minZ = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue, maxZ = float.MinValue;
         for (int i = 0; i < ZombieSim.Capacity; i++)
@@ -86,6 +87,28 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             tb[o + 12] = _sim.Anim[i] % AnimWrap; tb[o + 13] = MathF.Min(1f, _sim.Moving[i]);
             tb[o + 14] = flags + atk; tb[o + 15] = _sim.Tint[i] / 255f;
             if (far) nf++; else n++;
+        }
+        // Gefallene: liegen am Boden, Umfallen im Shader (Zustand 4, Bruchteil = Fallphase)
+        for (int c = 0; c < _sim.CorpseCount; c++)
+        {
+            ref var k = ref _sim.Corpses[c];
+            if (k.Age > ZombieSim.CorpseLife) continue;
+            float dx = k.X - cp.X, dz = k.Z - cp.Z;
+            float d2 = dx * dx + dz * dz;
+            if (d2 > 200f * 200f) continue;
+            bool far = d2 > NearDistance * NearDistance;
+            ref float[] tb = ref far ? ref _fbuf : ref _buf;
+            int slot = far ? nf : n;
+            if (slot * 16 >= tb.Length) Array.Resize(ref tb, tb.Length * 2);
+            var basis = new Basis(Vector3.Up, k.Heading).Scaled(new Vector3(k.Scale, k.Scale, k.Scale));
+            int o = slot * 16;
+            tb[o + 0] = basis.X.X; tb[o + 1] = basis.Y.X; tb[o + 2] = basis.Z.X; tb[o + 3] = k.X;
+            tb[o + 4] = basis.X.Y; tb[o + 5] = basis.Y.Y; tb[o + 6] = basis.Z.Y; tb[o + 7] = k.Y;
+            tb[o + 8] = basis.X.Z; tb[o + 9] = basis.Y.Z; tb[o + 10] = basis.Z.Z; tb[o + 11] = k.Z;
+            tb[o + 12] = 0; tb[o + 13] = 0; tb[o + 14] = 4f + Math.Clamp(k.Age / 0.9f, 0f, 0.99f); tb[o + 15] = k.Tint / 255f;
+            if (far) { nf++; fminX = MathF.Min(fminX, k.X); fmaxX = MathF.Max(fmaxX, k.X); fminZ = MathF.Min(fminZ, k.Z); fmaxZ = MathF.Max(fmaxZ, k.Z); fminY = MathF.Min(fminY, k.Y); fmaxY = MathF.Max(fmaxY, k.Y); }
+            else { n++; minX = MathF.Min(minX, k.X); maxX = MathF.Max(maxX, k.X); minZ = MathF.Min(minZ, k.Z); maxZ = MathF.Max(maxZ, k.Z); minY = MathF.Min(minY, k.Y); maxY = MathF.Max(maxY, k.Y); }
+            CorpsesDrawn++;
         }
         VisibleCount = n + nf;
         FarCount = nf;

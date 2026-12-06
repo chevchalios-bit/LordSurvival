@@ -14,8 +14,8 @@ public static class ZombieModel
 {
     // Glieder (Reihenfolge wie im Shader)
     public const int Pelvis = 0, Torso = 1, Head = 2, ThighL = 3, ShinL = 4, ThighR = 5, ShinR = 6, UpperArmL = 7, ForearmL = 8, UpperArmR = 9, ForearmR = 10;
-    // Bereiche: Haut, Hemd, Hose, Schuhe, Haare, Augen/Mund
-    public const int Skin = 0, Shirt = 1, Pants = 2, Shoes = 3, Hair = 4, Dark = 5;
+    // Bereiche: Haut, Hemd, Hose, Schuhe, Haare, Augen/Mund, Mantelschoß (nur bei Jacke/Mantel/Kittel sichtbar, sonst im Shader eingeklappt)
+    public const int Skin = 0, Shirt = 1, Pants = 2, Shoes = 3, Hair = 4, Dark = 5, Coat = 6;
 
     // Gelenke in Ruhehaltung (müssen mit dem Shader übereinstimmen)
     public static readonly Vector3 HipL = new(-0.095f, 0.93f, 0), HipR = new(0.095f, 0.93f, 0);
@@ -30,9 +30,9 @@ public static class ZombieModel
         public bool Low;   // ferne Stufe: weniger Seiten, keine Gesichtsdetails
         public Builder() { St.Begin(Mesh.PrimitiveType.Triangles); }
 
-        private void V(Vector3 p, int region, int part)
+        private void V(Vector3 p, int region, int part, float sub = 0.5f)
         {
-            St.SetUV(new Vector2(region + 0.5f, part + 0.5f));
+            St.SetUV(new Vector2(region + sub, part + 0.5f));
             St.AddVertex(p);
         }
 
@@ -85,6 +85,26 @@ public static class ZombieModel
             }
         }
 
+        /// <summary>Offener Mantelschoß: Bogen um Rücken und Seiten, beidseitig sichtbar.</summary>
+        public void Skirt(float yTop, float yBottom, float rTop, float rBottom, int part)
+        {
+            int seg = Low ? 6 : 12, rows = Low ? 2 : 4;
+            float a0 = MathF.PI - 0.55f, a1 = MathF.Tau + 0.55f;
+            Vector3 P(int k, int q)
+            {
+                float t = q / (float)rows, ang = a0 + (a1 - a0) * k / seg;
+                float r = rTop + (rBottom - rTop) * t;
+                return new Vector3(MathF.Cos(ang) * r, yTop + (yBottom - yTop) * t, MathF.Sin(ang) * r * 0.72f);
+            }
+            for (int q = 0; q < rows; q++)
+                for (int k = 0; k < seg; k++)
+                {
+                    var p0 = P(k, q); var p1 = P(k + 1, q); var p2 = P(k + 1, q + 1); var p3 = P(k, q + 1);
+                    V(p0, Coat, part); V(p1, Coat, part); V(p2, Coat, part); V(p0, Coat, part); V(p2, Coat, part); V(p3, Coat, part);
+                    V(p0, Coat, part, 0.8f); V(p2, Coat, part, 0.8f); V(p1, Coat, part, 0.8f); V(p0, Coat, part, 0.8f); V(p3, Coat, part, 0.8f); V(p2, Coat, part, 0.8f);   // Innenseite (eigene Ecken, damit die Normalen nicht verschmelzen)
+                }
+        }
+
         public void Box(Vector3 c, Vector3 size, int region, int part)
         {
             if (Low && size.LengthSquared() < 0.01f) return;
@@ -111,6 +131,8 @@ public static class ZombieModel
         {
             (0f, 0.15f, 0.10f, 0f, Pants), (0.45f, 0.175f, 0.115f, 0f, Pants), (1f, 0.16f, 0.105f, 0f, Pants),
         }, Pelvis);
+        // Mantelschoß bis über die Knie (Jacke: im Shader gekürzt)
+        b.Skirt(1.02f, 0.5f, 0.185f, 0.235f, Pelvis);
         // Rumpf: Bauch, Brust, Schultern (Hemd), Hals (Haut)
         b.Tube(new Vector3(0, 1.0f, 0), new Vector3(0, 1.56f, 0), new[]
         {
