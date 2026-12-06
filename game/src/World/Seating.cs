@@ -38,6 +38,8 @@ public sealed class Seating
         ["Sessel"] = SeatKind.Sessel, ["Ohrensessel"] = SeatKind.Sessel,
         ["Sofa"] = SeatKind.Sofa, ["Couch"] = SeatKind.Sofa,
         ["Bank"] = SeatKind.Bank, ["Sitzbank"] = SeatKind.Bank, ["Parkbank"] = SeatKind.Bank, ["Eckbank"] = SeatKind.Bank,
+        ["Truhenbank"] = SeatKind.Bank, ["Küchenbank"] = SeatKind.Bank, ["Wandbank"] = SeatKind.Bank,
+        ["Zweisitzer"] = SeatKind.Sessel,   // fab_moebel sofa_polster (0,62 m tief, Maßstab: kompakter Sessel/Zweisitzer, kein Sofa)
         ["Hocker"] = SeatKind.Hocker, ["Barhocker"] = SeatKind.Hocker,
     };
 
