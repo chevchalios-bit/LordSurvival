@@ -68,6 +68,7 @@ public static class TestRunner
         Run(TreasureTest);
         Run(CraftTest);
         Run(BuildTest);
+        Run(BlockCatalogTest);
         Run(InfectionTest);
         Run(MigrationTest);
         Run(ProgressionTest);
@@ -921,6 +922,70 @@ public static class TestRunner
         bool healed = !s.Has(EffectType.Infection) && !s.TreatInfection();
         bool ok = l0 > 0 && l1 > 45f && l1 < 55f && harm && treated && healed;
         Check("Infektion: Biss, Fortschritt, Schaden ab 100 %, Antibiotika, Ausheilen", ok, $"nach 15 min {l1:0} %, Behandlung −60");
+    }
+
+    private static void BlockCatalogTest()
+    {
+        // Blockkatalog (Kapitel 04/04a, Board M2-27): Formen im 1-m-Raster, Drehung, Kollision nach Form, Rezepte an Stationen,
+        // Gegenstände für alle Formen × Materialien, Setzen/Speichern geformter Blöcke
+        var problems = new List<string>();
+        int nShapes = System.Enum.GetValues<BShape>().Length, nMats = System.Enum.GetValues<BMat>().Length;
+        if (LordSurvival.World.Blocks.Shapes.Length != nShapes || LordSurvival.World.Blocks.Keys.Length != nShapes) problems.Add("Formliste unvollständig");
+        int colliders = 0;
+        for (int sh = 0; sh < nShapes; sh++)
+        {
+            float vol = LordSurvival.World.Blocks.Volume(sh);
+            if (vol <= 0.01f || vol > 1.001f) problems.Add($"{LordSurvival.World.Blocks.Names[sh]}: Volumen {vol:0.00}");
+            for (int rot = 0; rot < 4; rot++)
+            {
+                var (mn, mx) = LordSurvival.World.Blocks.Bounds(sh, Godot.Vector3.Zero, rot);
+                if (mn.X < -0.001f || mn.Y < -0.001f || mn.Z < -0.001f || mx.X > 1.001f || mx.Y > 1.001f || mx.Z > 1.001f)
+                    problems.Add($"{LordSurvival.World.Blocks.Names[sh]} Drehung {rot} ragt aus dem Feld");
+                var col = LordSurvival.World.Blocks.Collision(sh, Godot.Vector3.Zero, rot);
+                if (col.Count != LordSurvival.World.Blocks.Shapes[sh].Length) problems.Add($"{LordSurvival.World.Blocks.Names[sh]}: Kollision nicht nach Form");
+                colliders += col.Count;
+            }
+        }
+        // Treppe gedreht: höchste Stufe wandert mit
+        var (t0a, t0b) = LordSurvival.World.Blocks.BoxWorld(LordSurvival.World.Blocks.Shapes[(int)BShape.Treppe][^1], Godot.Vector3.Zero, 0);
+        var (t1a, t1b) = LordSurvival.World.Blocks.BoxWorld(LordSurvival.World.Blocks.Shapes[(int)BShape.Treppe][^1], Godot.Vector3.Zero, 2);
+        if (((t0a + t0b) / 2).Z < 0.5f || ((t1a + t1b) / 2).Z > 0.5f) problems.Add("Treppe dreht nicht");
+        // Rezepte und Gegenstände
+        int recipes = 0;
+        foreach (BMat m in System.Enum.GetValues<BMat>())
+            for (int sh = 0; sh < nShapes; sh++)
+            {
+                string id = $"bau_{m.ToString().ToLowerInvariant()}_{LordSurvival.World.Blocks.Keys[sh]}";
+                if (!Inventory.Defs.ContainsKey(id)) { problems.Add("Gegenstand fehlt: " + id); continue; }
+                var r = Craft.All.FirstOrDefault(x => x.Out.id == id);
+                if (r == null) problems.Add("Rezept fehlt: " + id);
+                else if (r.Station == StationKind.Hand) problems.Add("Bauteil von Hand: " + id);
+                else recipes++;
+            }
+        if (!Craft.All.Any(r => r.Out.id == "ziegel" && r.Station == StationKind.Lagerfeuer)) problems.Add("Ziegel nicht brennbar");
+        // Setzen, Kollision am Teil, Speichern/Laden
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var bb = new BaseBuilder(w, 996);
+        var inv = new Inventory();
+        inv.Add("bau_holz_treppe", 1); inv.Add("bau_ziegel_schraege", 1); inv.Add("bau_beton_fenster", 1); inv.Add("bau_ziegel_block", 1);
+        var e1 = bb.TryPlace((60, 100, 60), BShape.Treppe, BMat.Holz, 1, true, inv);
+        var e2 = bb.TryPlace((61, 100, 60), BShape.Schraege, BMat.Ziegel, 3, true, inv);
+        var e3 = bb.TryPlace((62, 100, 60), BShape.Fenster, BMat.Beton, 0, true, inv);
+        var e4 = bb.TryPlace((63, 100, 60), BShape.Block, BMat.Ziegel, 0, true, inv);
+        if (e1 != null || e2 != null || e3 != null || e4 != null) problems.Add($"Setzen: {e1}/{e2}/{e3}/{e4}");
+        else
+        {
+            var p1 = bb.St.Pieces[bb.PieceOfRec(0)];
+            if (p1.Kind != PieceKind.Shaped || p1.ShapeId != (byte)BShape.Treppe || p1.Rot4 != 1) problems.Add("Treppe nicht als Formteil");
+            if (bb.St.Pieces[bb.PieceOfRec(3)].Mat != Mat.Brick) problems.Add("Ziegelblock nicht aus Ziegel");
+            var bb2 = new BaseBuilder(w, 995);
+            foreach (var r in bb.Export()) bb2.Add(r);
+            var q = bb2.St.Pieces[bb2.PieceOfRec(1)];
+            if (bb2.Alive != 4 || q.ShapeId != (byte)BShape.Schraege || q.Rot4 != 3) problems.Add("Speichern geformter Blöcke falsch");
+            if (!bb.Dismantle(2, inv) || inv.Count("bau_beton_fenster") != 1) problems.Add("Rückbau Fensterrahmen falsch");
+        }
+        Check($"Blockkatalog: {nShapes} Formen × {nMats} Materialien, 4 Drehungen, Kollision nach Form, Rezepte an Stationen, Setzen, Speichern, Rückbau",
+            problems.Count == 0, problems.Count == 0 ? $"{recipes} Bauteilrezepte, {colliders} Kollisionsteile geprüft" : string.Join("; ", problems.Take(6)));
     }
 
     private static void BuildTest()

@@ -38,7 +38,31 @@ public sealed class StationState
 /// </summary>
 public static class Craft
 {
-    public static readonly Recipe[] All =
+    public static readonly Recipe[] All = BaseRecipes().Concat(BlockRecipes()).ToArray();
+
+    /// <summary>Blockkatalog (Board M2-27): weitere Formen je Material, Kosten nach Materialanteil der Form.</summary>
+    private static IEnumerable<Recipe> BlockRecipes()
+    {
+        yield return new("ziegel_brennen", "Ziegel brennen (Feldbrand)", StationKind.Lagerfeuer, new[] { ("lehm", 3) }, ("ziegel", 2), 60, null, "Werkstoffe");
+        var mats = new (string key, string name, StationKind st, (string id, int n)[] block, float minutes)[]
+        {
+            ("holz", "Holz", StationKind.Werkbank, new[] { ("brett", 4), ("naegel", 4) }, 12),
+            ("blech", "Blech", StationKind.Schmiede, new[] { ("blech", 2), ("brett", 2), ("naegel", 4) }, 20),
+            ("beton", "Beton", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("naegel", 4) }, 40),
+            ("ziegel", "Ziegel", StationKind.Betonmischer, new[] { ("ziegel", 6), ("betonmischung", 1) }, 30),
+        };
+        foreach (var m in mats)
+            for (int sh = 0; sh < LordSurvival.World.Blocks.Keys.Length; sh++)
+            {
+                if (m.key != "ziegel" && sh <= 2) continue;   // Block, Boden, Wand aus Holz/Blech/Beton stehen oben
+                float share = LordSurvival.World.Blocks.Share[sh];
+                var input = m.block.Select(x => (x.id, Math.Max(1, (int)MathF.Ceiling(x.n * share)))).ToArray();
+                string id = $"bau_{m.key}_{LordSurvival.World.Blocks.Keys[sh]}";
+                yield return new(id, Inventory.Defs[id].Name, m.st, input, (id, 1), MathF.Round(m.minutes * MathF.Max(0.4f, share)), null, "Bauteile");
+            }
+    }
+
+    private static Recipe[] BaseRecipes() => new Recipe[]
     {
         // Handarbeit (im Rucksack)
         new("verband", "Verband", StationKind.Hand, new[] { ("stoff", 2) }, ("verband", 1), 6, null, "Arznei"),

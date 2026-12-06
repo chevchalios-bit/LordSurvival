@@ -6,8 +6,8 @@ using LordSurvival.Actors;
 
 namespace LordSurvival.World;
 
-public enum BShape : byte { Block, Platte, Wand }
-public enum BMat : byte { Holz, Blech, Beton }
+public enum BShape : byte { Block, Platte, Wand, Halbblock, Treppe, Schraege, Fenster, Balken, Saeule, Gelaender }
+public enum BMat : byte { Holz, Blech, Beton, Ziegel }
 
 /// <summary>Eigenes Bauteil (gespeichert): Rasterzelle 1 m, Form, Material, Drehung, Zustand.</summary>
 public sealed class BuildRec
@@ -49,15 +49,19 @@ public sealed class BaseBuilder
         St.OnKilled = OnPieceKilled;
     }
 
-    public static string ShapeName(BShape s) => s switch { BShape.Block => "Block", BShape.Platte => "Boden/Decke", _ => "Wand" };
-    public static string MatName(BMat m) => m switch { BMat.Holz => "Holz", BMat.Blech => "Blech", _ => "Beton" };
-    public static int Span(BMat m) => m switch { BMat.Holz => 3, BMat.Blech => 5, _ => 4 };
-    public static float MaxHp(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 3f, _ => 5f }) * (s == BShape.Block ? 300f : 200f);
+    public static string ShapeName(BShape s) => Blocks.Names[(int)s];
+    public static string MatName(BMat m) => m switch { BMat.Holz => "Holz", BMat.Blech => "Blech", BMat.Ziegel => "Ziegel", _ => "Beton" };
+    public static int Span(BMat m) => m switch { BMat.Holz => 3, BMat.Blech => 5, BMat.Ziegel => 2, _ => 4 };
+    public static float MaxHp(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 3f, BMat.Ziegel => 3.5f, _ => 5f }) * (s == BShape.Block ? 300f : Blocks.Share[(int)s] >= 0.75f ? 300f : 200f) * (Blocks.Share[(int)s] <= 0.25f ? 0.6f : 1f);
+    public static Mat PieceMat(BMat m) => m switch { BMat.Holz => Mat.Wood, BMat.Blech => Mat.Steel, BMat.Ziegel => Mat.Brick, _ => Mat.Concrete };
+    public static string StationName(BMat m) => m switch { BMat.Holz => "Werkbank", BMat.Blech => "Schmiede", _ => "Betonmischer" };
 
     /// <summary>Bauteile werden vorher an Stationen hergestellt (Kapitel 08): Holz an der Werkbank, Blech an der Schmiede, Beton am Betonmischer.</summary>
-    public static string ItemOf(BShape s, BMat m) => $"bau_{m.ToString().ToLowerInvariant()}_{(s == BShape.Block ? "block" : s == BShape.Platte ? "boden" : "wand")}";
+    public static string ItemOf(BShape s, BMat m) => $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}";
     public static (string id, int n)[] Cost(BShape s, BMat m) => new[] { (ItemOf(s, m), 1) };
-    public static string RepairItem(BMat m) => m switch { BMat.Holz => "brett", BMat.Blech => "blech", _ => "betonmischung" };
+    public static string RepairItem(BMat m) => m switch { BMat.Holz => "brett", BMat.Blech => "blech", BMat.Ziegel => "ziegel", _ => "betonmischung" };
+    /// <summary>Geformte Blöcke (ab Halbblock) nutzen den Blockkatalog mit Kollision nach Form; Block, Boden, Wand bleiben Kästen.</summary>
+    public static bool IsShaped(BShape s) => (int)s >= (int)BShape.Halbblock;
 
     public static (Vector3 c, Vector3 s) Geometry(BuildRec r)
     {
@@ -66,8 +70,15 @@ public sealed class BaseBuilder
         {
             BShape.Block => (c + new Vector3(0, 0.5f, 0), new Vector3(1, 1, 1)),
             BShape.Platte => (c + new Vector3(0, 0.1f, 0), new Vector3(1, 0.2f, 1)),
-            _ => (c + new Vector3(0, 0.5f, 0), r.Rot == 0 ? new Vector3(1, 1, 0.2f) : new Vector3(0.2f, 1, 1)),
+            BShape.Wand => (c + new Vector3(0, 0.5f, 0), (r.Rot & 1) == 0 ? new Vector3(1, 1, 0.2f) : new Vector3(0.2f, 1, 1)),
+            _ => GeoShaped(r),
         };
+    }
+
+    private static (Vector3 c, Vector3 s) GeoShaped(BuildRec r)
+    {
+        var (mn, mx) = Blocks.Bounds((int)r.Shape, new Vector3(r.X * Cell, r.Y * Cell, r.Z * Cell), r.Rot);
+        return ((mn + mx) / 2, mx - mn);
     }
 
     public static (int x, int y, int z) CellOf(Vector3 p) => ((int)MathF.Floor(p.X / Cell), (int)MathF.Floor(p.Y / Cell), (int)MathF.Floor(p.Z / Cell));
@@ -113,9 +124,9 @@ public sealed class BaseBuilder
     }
 
     /// <summary>Gewicht eines Teils in Lasteinheiten (Kapitel 04: Masse und Last).</summary>
-    public static float Mass(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 1.5f, _ => 3f }) * (s == BShape.Block ? 1f : 0.4f);
+    public static float Mass(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 1.5f, BMat.Ziegel => 2.4f, _ => 3f }) * (s == BShape.Block ? 1f : s is BShape.Platte or BShape.Wand ? 0.4f : Blocks.Share[(int)s]);
     /// <summary>Was ein Teil zusätzlich zu sich selbst tragen kann, bevor es bricht.</summary>
-    public static float Capacity(BMat m) => m switch { BMat.Holz => 12f, BMat.Blech => 24f, _ => 60f };
+    public static float Capacity(BMat m) => m switch { BMat.Holz => 12f, BMat.Blech => 24f, BMat.Ziegel => 40f, _ => 60f };
 
     /// <summary>Last je Teil: alles, was über den Tragweg auf ihm ruht (ohne Eigengewicht).</summary>
     public Dictionary<int, float> Loads()
@@ -153,8 +164,7 @@ public sealed class BaseBuilder
     {
         string id = ItemOf(s, m);
         if (inv.Count(id) > 0) return null;
-        string where = m switch { BMat.Holz => "Werkbank", BMat.Blech => "Schmiede", _ => "Betonmischer" };
-        return $"kein {Inventory.Defs[id].Name} im Rucksack (herstellen an der {where})";
+        return $"kein {Inventory.Defs[id].Name} im Rucksack (herstellen an der {StationName(m)})";
     }
 
     /// <summary>Setzen. Prüft Platz, Material und Halt; bucht das Material.</summary>
@@ -177,7 +187,10 @@ public sealed class BaseBuilder
         Recs.Add(r);
         if (!r.Alive) return idx;
         var (c, s) = Geometry(r);
-        int pid = St.AddLive(new Piece { Kind = PieceKind.Box, Mat = r.Mat switch { BMat.Holz => Mat.Wood, BMat.Blech => Mat.Steel, _ => Mat.Concrete }, C = c, S = s, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) });
+        var piece = IsShaped(r.Shape)
+            ? new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)r.Shape, Rot4 = (byte)(r.Rot & 3), Mat = PieceMat(r.Mat), C = new Vector3((r.X + 0.5f) * Cell, (r.Y + 0.5f) * Cell, (r.Z + 0.5f) * Cell), S = Vector3.One, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) }
+            : new Piece { Kind = PieceKind.Box, Mat = PieceMat(r.Mat), C = c, S = s, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) };
+        int pid = St.AddLive(piece);
         St.Pieces[pid].Hp = Math.Clamp(r.Hp, 1, MaxHp(r.Shape, r.Mat));
         _piece[idx] = pid; _rec[pid] = idx;
         _cell[(r.X, r.Y, r.Z)] = idx;
@@ -248,13 +261,13 @@ public sealed class BaseBuilder
     }
 
     /// <summary>Aufwerten (Materialstufe): Holz → Blech (2 Blech), Blech → Beton (2 Betonmischung). Ort, Form und Zustandsanteil bleiben.</summary>
-    public static (string id, int n)? UpgradeCost(BMat m) => m switch { BMat.Holz => ("blech", 2), BMat.Blech => ("betonmischung", 2), _ => null };
+    public static (string id, int n)? UpgradeCost(BMat m) => m switch { BMat.Holz => ("blech", 2), BMat.Blech => ("betonmischung", 2), _ => null };   // Ziegel: eigene Linie, kein Aufwerten
 
     public string Upgrade(int idx, Inventory inv)
     {
         var r = Recs[idx];
         if (!r.Alive) return "nicht mehr da";
-        if (UpgradeCost(r.Mat) is not { } cost) return "Beton ist die höchste Stufe";
+        if (UpgradeCost(r.Mat) is not { } cost) return r.Mat == BMat.Ziegel ? "Ziegel lässt sich nicht aufwerten" : "Beton ist die höchste Stufe";
         if (inv.Count(cost.id) < cost.n) return $"fehlt: {cost.n} × {Inventory.Defs[cost.id].Name} ({inv.Count(cost.id)} dabei)";
         inv.Take(cost.id, cost.n);
         var pc = St.Pieces[_piece[idx]];

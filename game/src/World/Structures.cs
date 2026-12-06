@@ -8,7 +8,7 @@ namespace LordSurvival.World;
 
 public enum Mat : byte { Plaster, Brick, Wood, Roof, Concrete, Facade, Steel, Carpet }
 
-public enum PieceKind : byte { Box, Gable, Rubble }
+public enum PieceKind : byte { Box, Gable, Rubble, Shaped }
 
 /// <summary>Ein zerstörbares Bauteil (Wandabschnitt, Sturz, Decke, Dach ...). Statik über Träger-Liste.</summary>
 public sealed class Piece
@@ -30,6 +30,10 @@ public sealed class Piece
     public float FloorY;            // hier landen Trümmer
     public bool Alive = true;
     public CollisionShape3D Shape;
+    /// <summary>Geformter Block (Blocks.Shapes): Form und Drehung; C = Zellmitte, S = (1,1,1).</summary>
+    public byte ShapeId, Rot4;
+    public List<CollisionShape3D> Extra;
+    public Vector3 CellOrigin => C - new Vector3(0.5f, 0.5f, 0.5f);
 }
 
 /// <summary>
@@ -128,6 +132,20 @@ public sealed class Structure
     private void AttachShape(Piece p)
     {
         CollisionShape3D cs;
+        if (p.Kind == PieceKind.Shaped)
+        {
+            // Kollision nach Form: je Teil der Form eine eigene Kollisionsform (Kasten oder Keil)
+            p.Extra = new List<CollisionShape3D>();
+            foreach (var (shape, xf) in Blocks.Collision(p.ShapeId, p.CellOrigin, p.Rot4))
+            {
+                var c2 = new CollisionShape3D { Shape = shape, Transform = xf };
+                c2.SetMeta("piece", p.Id);
+                Body.AddChild(c2);
+                p.Extra.Add(c2);
+            }
+            p.Shape = p.Extra[0];
+            return;
+        }
         if (p.Kind == PieceKind.Gable) cs = new CollisionShape3D { Shape = new ConvexPolygonShape3D { Points = GablePoints(p) } };
         else cs = new CollisionShape3D { Shape = new BoxShape3D { Size = p.S }, Transform = new Transform3D(p.Rot, p.C) };
         cs.SetMeta("piece", p.Id);
@@ -159,6 +177,11 @@ public sealed class Structure
             var key = (p.Group, (int)p.Mat);
             if (!res.TryGetValue(key, out var b)) res[key] = b = new MeshBuilder();
             if (p.Kind == PieceKind.Gable) GableMesh(b, p, white);
+            else if (p.Kind == PieceKind.Shaped)
+            {
+                float k = p.MaxHp <= 0 ? 1f : 0.55f + 0.45f * Math.Clamp(p.Hp / p.MaxHp, 0, 1);
+                Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, new Color(k, k, k));
+            }
             else
             {
                 // angeschlagene Teile dunkler
@@ -286,6 +309,7 @@ public sealed class Structure
             if (!q.Alive) continue;
             q.Alive = false; q.Hp = 0; count++;
             hitGroups.Add(q.Group);
+            if (q.Extra != null) { foreach (var e in q.Extra) { e.Disabled = true; e.QueueFree(); } q.Extra = null; q.Shape = null; }
             if (q.Shape != null) { q.Shape.Disabled = true; q.Shape.QueueFree(); q.Shape = null; }
             if (rubble) AddRubble(q);
             OnKilled?.Invoke(q.Id);
@@ -322,7 +346,7 @@ public sealed class Structure
     private void AddRubble(Piece q)
     {
         if (q.Kind == PieceKind.Rubble || q.Mat == Mat.Carpet) return;
-        float vol = q.Kind == PieceKind.Gable ? q.S.X * q.S.Z * 0.15f : q.S.X * q.S.Y * q.S.Z;
+        float vol = q.Kind == PieceKind.Gable ? q.S.X * q.S.Z * 0.15f : q.Kind == PieceKind.Shaped ? Blocks.Volume(q.ShapeId) : q.S.X * q.S.Y * q.S.Z;
         if (vol < 0.08f) return;
         float fx = q.Kind == PieceKind.Gable ? q.S.X : q.S.X, fz = q.S.Z;
         float h = Math.Clamp(vol / MathF.Max(0.5f, fx * fz * 0.4f) * 0.25f, 0.2f, 0.7f);

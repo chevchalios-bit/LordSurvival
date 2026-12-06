@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.32.0-cp";
+    public const string Version = "M2-0.33.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -73,6 +73,7 @@ public partial class Main : Node3D
     private BMat _bMat = BMat.Holz;
     private int _bRot;
     private MeshInstance3D _ghost;
+    private int _ghostKey = -1;
     private StandardMaterial3D _ghostOk, _ghostBad;
     private (int x, int y, int z) _bCell;
     private bool _bValid, _bGrounded;
@@ -224,6 +225,63 @@ public partial class Main : Node3D
             var img = GetViewport().GetTexture().GetImage();
             img.SavePng(Path.Combine(dir, name + ".png"));
             GD.Print("BILD: " + name);
+        }
+        // Blockkatalog (Board M2-27, Kapitel 04/04a): alle Formen × Materialien und ein kleines Blockhaus
+        if (OS.GetCmdlineUserArgs().Contains("--nur-bloecke"))
+        {
+            Vector2? spot = null;
+            for (int k = 0; k < 6000 && spot == null; k++)
+            {
+                float x = -1300 + (k % 70) * 37f, z = -1300 + (k / 70) * 37f;
+                bool ok = true;
+                for (int a = -2; a <= 26 && ok; a += 4) for (int b = -2; b <= 16 && ok; b += 3)
+                    ok = _w.Slope(x + a, z + b) < 0.2f && _w.Forest(x + a, z + b) < 0.1f && _w.RoadMask(x + a, z + b) < 0.01f;
+                if (ok && _w.SettlementAt(x, z, 80f) == null) spot = new Vector2(x, z);
+            }
+            GD.Print("BLOECKE: Platz " + (spot?.ToString() ?? "keiner"));
+            var s0 = spot ?? new Vector2(_player.GlobalPosition.X, _player.GlobalPosition.Z);
+            int bx = (int)MathF.Floor(s0.X), bz = (int)MathF.Floor(s0.Y);
+            float hmax = -1e9f;
+            for (int a = -1; a <= 24; a++) for (int b = -1; b <= 14; b++) hmax = MathF.Max(hmax, _w.Height(bx + a, bz + b));
+            int y0 = (int)MathF.Floor(hmax);
+            var mats = new[] { BMat.Holz, BMat.Ziegel, BMat.Beton, BMat.Blech };
+            int ns = System.Enum.GetValues<BShape>().Length;
+            for (int a = -1; a <= ns * 2; a++) for (int b = -1; b <= mats.Length * 2 - 1; b++)
+                _build.Add(new BuildRec { X = bx + a, Y = y0, Z = bz + b, Shape = BShape.Block, Mat = BMat.Beton, Hp = 1e9f, Grounded = true });
+            for (int m = 0; m < mats.Length; m++)
+                for (int sh = 0; sh < ns; sh++)
+                    _build.Add(new BuildRec { X = bx + sh * 2, Y = y0 + 1, Z = bz + m * 2, Shape = (BShape)sh, Mat = mats[m], Rot = sh == (int)BShape.Wand ? 0 : 2, Hp = 1e9f, Grounded = true });
+            // Blockhaus 5×5 aus Ziegel: Fensterrahmen, Türlücke, Holztreppe, Satteldach aus Schrägen
+            int hx = bx + 3, hz = bz + mats.Length * 2 + 3;
+            for (int a = -1; a <= 5; a++) for (int b = -1; b <= 5; b++)
+                _build.Add(new BuildRec { X = hx + a, Y = y0, Z = hz + b, Shape = BShape.Block, Mat = BMat.Beton, Hp = 1e9f, Grounded = true });
+            for (int y = 1; y <= 3; y++)
+                for (int a = 0; a < 5; a++) for (int b = 0; b < 5; b++)
+                {
+                    bool rim = a == 0 || a == 4 || b == 0 || b == 4;
+                    if (!rim) continue;
+                    if (b == 0 && a == 2 && y <= 2) continue;   // Tür
+                    bool win = y == 2 && ((b == 0 && (a == 1 || a == 3)) || ((a == 0 || a == 4) && b == 2));
+                    int rot = (a == 0 || a == 4) && b != 0 && b != 4 ? 1 : 0;
+                    _build.Add(new BuildRec { X = hx + a, Y = y0 + y, Z = hz + b, Shape = win ? BShape.Fenster : BShape.Block, Mat = win ? BMat.Holz : BMat.Ziegel, Rot = rot, Hp = 1e9f, Grounded = true });
+                }
+            for (int st = 0; st < 3; st++) _build.Add(new BuildRec { X = hx + 3, Y = y0 + 1 + st, Z = hz + 1 + st, Shape = BShape.Treppe, Mat = BMat.Holz, Rot = 0, Hp = 1e9f, Grounded = true });
+            for (int a = 0; a < 5; a++)
+            {
+                _build.Add(new BuildRec { X = hx + a, Y = y0 + 4, Z = hz + 0, Shape = BShape.Schraege, Mat = BMat.Holz, Rot = 0, Hp = 1e9f, Grounded = true });
+                _build.Add(new BuildRec { X = hx + a, Y = y0 + 4, Z = hz + 4, Shape = BShape.Schraege, Mat = BMat.Holz, Rot = 2, Hp = 1e9f, Grounded = true });
+                for (int b = 1; b <= 3; b++) _build.Add(new BuildRec { X = hx + a, Y = y0 + 4, Z = hz + b, Shape = b == 2 ? BShape.Halbblock : BShape.Platte, Mat = BMat.Holz, Rot = 0, Hp = 1e9f, Grounded = true });
+            }
+            _build.Settle();
+            float EyeH(Vector2 e, float up) => y0 + 1f + up - _w.Height(e.X, e.Y);
+            var cat = new Vector2(bx + ns, bz + mats.Length);
+            var e1 = new Vector2(bx + ns, bz - 9); await Shot("bloecke_katalog", e1, EyeH(e1, 3.5f), cat, -0.42f, hour: 10.5);
+            var e2 = new Vector2(bx + 6, bz - 3.5f); await Shot("bloecke_formen", e2, EyeH(e2, 1.5f), new Vector2(bx + 6, bz + 1), -0.3f, hour: 14);
+            var e3 = new Vector2(bx - 5, bz - 5); await Shot("bloecke_schraeg", e3, EyeH(e3, 4f), cat, -0.35f, hour: 16);
+            var hc = new Vector2(hx + 2.5f, hz + 2.5f);
+            var e4 = hc + new Vector2(-7, -10); await Shot("blockhaus", e4, EyeH(e4, 2.2f), hc, -0.08f, hour: 11);
+            var e5 = hc + new Vector2(-1.2f, -1.2f); await Shot("blockhaus_innen", e5, EyeH(e5, 1.7f), hc + new Vector2(1.2f, 2f), 0.05f, hour: 11);
+            GetTree().Quit(); return;
         }
         // Gewässer (ls-gen-2.0): Weiher vom Ufer, Abendlicht, Regen, aus dem Wasser, Löschteich am Dorf
         if (_w.Ponds.Count > 0 && (OS.GetCmdlineUserArgs().Contains("--nur-wasser") || !OS.GetCmdlineUserArgs().Contains("--nur-himmel")) && !OS.GetCmdlineUserArgs().Contains("--nur-gebaeude") && !OS.GetCmdlineUserArgs().Contains("--nur-zombies"))
@@ -1145,9 +1203,9 @@ public partial class Main : Node3D
         if (_buildMode && !_dialogOpen)
         {
             if (e.IsActionPressed("angriff")) { PlaceBuild(); GetViewport().SetInputAsHandled(); return; }
-            if (e.IsActionPressed("bau_form")) { _bShape = (BShape)(((int)_bShape + 1) % 3); return; }
-            if (e.IsActionPressed("bau_material")) { _bMat = (BMat)(((int)_bMat + 1) % 3); return; }
-            if (e.IsActionPressed("bau_drehen")) { _bRot ^= 1; return; }
+            if (e.IsActionPressed("bau_form")) { _bShape = (BShape)(((int)_bShape + 1) % Blocks.Keys.Length); return; }
+            if (e.IsActionPressed("bau_material")) { _bMat = (BMat)(((int)_bMat + 1) % 4); return; }
+            if (e.IsActionPressed("bau_drehen")) { _bRot = (_bRot + 1) & 3; return; }
             if (e.IsActionPressed("bau_rueckbau")) { BuildAction(true); return; }
             if (e.IsActionPressed("bau_reparieren")) { BuildAction(false); return; }
             if (e.IsActionPressed("bau_aufwerten")) { UpgradeBuild(); return; }
@@ -2493,9 +2551,27 @@ public partial class Main : Node3D
         else _bWhy = _build.Missing(_bShape, _bMat, _player.Inv);
         _bValid = _bWhy == null;
         var rec = new BuildRec { X = _bCell.x, Y = _bCell.y, Z = _bCell.z, Shape = _bShape, Rot = _bRot };
-        var (c, s) = BaseBuilder.Geometry(rec);
-        ((BoxMesh)_ghost.Mesh).Size = s * 1.02f;
-        _ghost.GlobalPosition = c;
+        if (BaseBuilder.IsShaped(_bShape))
+        {
+            int key = (int)_bShape * 4 + _bRot;
+            if (_ghostKey != key)
+            {
+                var mb = new MeshBuilder();
+                Blocks.Mesh(mb, (int)_bShape, Vector3.Zero, _bRot, Colors.White);
+                _ghost.Mesh = mb.Commit(null);
+                _ghostKey = key;
+            }
+            var o = new Vector3(_bCell.x, _bCell.y, _bCell.z) * BaseBuilder.Cell;
+            _ghost.GlobalPosition = o;
+            _ghost.Scale = Vector3.One;
+        }
+        else
+        {
+            if (_ghostKey != -1) { _ghost.Mesh = new BoxMesh(); _ghostKey = -1; }
+            var (c, s) = BaseBuilder.Geometry(rec);
+            ((BoxMesh)_ghost.Mesh).Size = s * 1.02f;
+            _ghost.GlobalPosition = c;
+        }
         _ghost.MaterialOverride = _bValid ? _ghostOk : _ghostBad;
     }
 
@@ -2512,7 +2588,7 @@ public partial class Main : Node3D
             var up = BaseBuilder.UpgradeCost(lr.Mat);
             look = $" · anvisiert: {BaseBuilder.ShapeName(lr.Shape)} {BaseBuilder.MatName(lr.Mat)} {pc.Hp / pc.MaxHp * 100:0} %, Last {load:0.#}/{BaseBuilder.Capacity(lr.Mat):0} (X Rückbau, G reparieren" + (up is { } u ? $", U aufwerten: {u.n} {Inventory.Defs[u.id].Name}" : "") + ")";
         }
-        return $"Bauen: {BaseBuilder.ShapeName(_bShape)} aus {BaseBuilder.MatName(_bMat)}{(_bShape == BShape.Wand ? (_bRot == 0 ? " ═" : " ║") : "")} · {cost}" + (_bValid ? " · Linksklick setzen" : $" · {_bWhy}") + look;
+        return $"Bauen: {BaseBuilder.ShapeName(_bShape)} aus {BaseBuilder.MatName(_bMat)}{(_bShape == BShape.Wand ? ((_bRot & 1) == 0 ? " ═" : " ║") : BaseBuilder.IsShaped(_bShape) ? $" {"↑→↓←"[_bRot]}" : "")} · {cost}" + (_bValid ? " · Linksklick setzen" : $" · {_bWhy}") + look;
     }
 
     private void PlaceBuild()
