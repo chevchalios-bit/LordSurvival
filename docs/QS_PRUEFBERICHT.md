@@ -384,3 +384,9 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
   - Ziegelwand spiegelsymmetrisch.
   - Holzwand mit Blocknaht.
 - Stufe 4 offen bis 0.41.
+
+## 18:40–18:50 Nachträge
+- Prüfliste H Audio neu. Audio-Runde 2 (Fab-Standard): Lizenz ok, Inhalt gesperrt bis Messung und Hörprobe.
+- UI-Icon Lagerkiste: 1e79374 gesperrt (Deckelfugen, Strich-Stempel), a7c8929 FREI (Platzhalter).
+- PR #13 9127eb5: P2-1..3 ok. NEU P1: Schattenseite der Lagerkiste schwarz (4 % statt ≥35 %), Merge erst danach. P2: Deckelkerben, Querstange, Scheunenkiste als Rauschwürfel.
+- 20-min-Prüfung 18:47: main unverändert b8d8b73. MG42 GESPERRT (P1 Korn/Kimme, Ego-Textur, Schalldämpfer, Laufmantel-Farbe; P2 Kolben). Malorian/Rainier: Anbaubilder ohne QS_CHECK, ungeprüft.
