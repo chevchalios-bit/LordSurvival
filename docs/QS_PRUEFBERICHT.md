@@ -270,3 +270,5 @@ B18 (20 Seeds, Messwert je Regel) und B20 (ls-gen-1.9/2.0 bit-gleich) nachgewies
 | QS-B22 | P2 | 04c Dreiecksbudget | Malorian 32k, Rainier 38k Dreiecke über Budget | Entscheidung Technical Artist vor Merge |
 | QS-B23 | P2 | Lizenz CC BY | Makarov-Nennung nur in LIZENZEN.md | Im Spiel unter Mitwirkende |
 | QS-A35 | P1 | 02 Spielermodell, 04a | PR #8 Bilder `waffen-W1`: Hände umgreifen Griffe nicht, Finger schweben/durchdringen, Daumen steif | Griffpose je Gegenstand (IK/Fingerkurven), Durchdringungsprüfung |
+
+**15:25 UTC:** QS-B21 erledigt: Master v18 Z. 27/83/87 (main 3573b7f) mit Ausnahme für Lords Mod-Waffen; PR #6 fa310fc mit LIZENZEN-Ausnahme, `docs/LIZENZ_ROT.txt` (331 rote Dateien) und `tools/waffen/rot_pruefen.sh`. B22 (Dreiecke) wartet auf Technical Artist, B23 (CC-BY-Nennung im Spiel) beim Bau-Thread.
