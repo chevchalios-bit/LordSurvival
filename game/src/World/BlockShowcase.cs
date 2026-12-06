@@ -77,7 +77,7 @@ public partial class BlockShowcase : Node3D
             {
                 var fig = new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.32f, Height = 1.8f }, Name = "Massstabsfigur_1_80m" };
                 fig.MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.55f, 0.55f), Roughness = 0.8f };
-                fig.Position = haus ? new Vector3(-3.4f, 0.9f, -3.4f) : new Vector3(minX - 0.6f + sg * 7f, 0.9f, maxZ + 0.5f);   // in der Ebene der Formen, sonst täuscht die Perspektive
+                fig.Position = haus ? new Vector3(-3.3f, 0.9f, -2.3f) : new Vector3(minX - 0.6f + sg * 7f, 0.9f, maxZ + 0.5f);   // in der Ebene der Formen, sonst täuscht die Perspektive
                 AddChild(fig);
                 GD.Print($"FORMENSCHAU Maßstabsfigur 1,80 m bei {fig.Position.X:0.0} {fig.Position.Z:0.0}");
             }
