@@ -361,10 +361,10 @@ public partial class ShapeMenu : UiWindow
                 var lines = SizeText.Split('\n');
                 for (int i = 0; i < lines.Length; i++)
                 {
-                    var at = new Vector2(5, 14 + i * 12);
-                    var col = i == 0 && lines.Length > 1 ? UiStyle.Gold : UiStyle.Ink;
-                    DrawStringOutline(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 13 : 11, 3, new Color(0, 0, 0, 0.8f));
-                    DrawString(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 13 : 11, col);
+                    var at = new Vector2(5, 14 + i * 13);
+                    var col = i == 0 && lines.Length > 1 ? UiStyle.Gold : UiStyle.Bright;
+                    DrawStringOutline(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 13 : 12, 3, new Color(0, 0, 0, 0.85f));
+                    DrawString(f, at, lines[i], HorizontalAlignment.Left, Size.X - 10, i == 0 && lines.Length > 1 ? 13 : 12, col);
                 }
             }
         }
