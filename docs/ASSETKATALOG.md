@@ -87,7 +87,8 @@ Alles liegt roh unter `I:\LordSurvival\_quellen\texturen\fab_gratis\<Ordner>\` (
 | Klang | `Essential_Ambience_SFX`, `Free_City_Nature_Sounds`, `Male_Character_Vocalizations_Sound_Effects_Pack_LITE_Edition`, `Health_Damage_System_Sound_Effects_Pack` | Umgebung, Stimmen, Schaden | AS (OGG wie Sonniss), SPIEL, UI |
 | Musik | `LAMENT___Post_Apocalyptic_Horror_Music___Free_Starter_Pack` | Musik, niedrige Priorität | SPIEL |
 | U-Bahn | `ModularSubwayTunnels` | wird noch exportiert | WELT (W7), TA · angefragt |
-| Nahkampf | Sketchfab CC BY: bumstrum Brecheisen/Messer, 1Matzh Fäuste, relloksator Rohr; Mixamo | 🟡 CC BY / Mixamo | AS → AR, WD · wartet auf Lords Login |
+| Nahkampf (Ego) | Projektdateien `animation_quellen/`: `bumstrum_brecheisen` (1 Clip), `bumstrum_messer` (1), `1matzh_faeuste` (16), `relloksator_rohr` (5), `cloack3r_katana` (5, Objekt-Animation ohne Skelett), `javelinyu_nahkampf` (1), `drillimpact_psx_arme` (18) · je `info.json` mit Nennung | 🟡 CC BY 4.0 (PSX-Arme: Sketchfab Free Standard) · roh, von AR geholt 6.12. | AR (Umwandlung auf LS-Mensch), WD (Einbau Nahkampf) · QS: gesperrt (Vorschau fehlt) |
+| Mixamo | noch nicht geholt | Adobe-Mixamo-Bedingungen | AR · wartet auf Lords Login |
 
 **Ausgeschlossen (nicht verwenden, Lord-Regeln):** rotes Wrack, Crushed Classic, Traktor-Scan, Bus House, Bus Depot, `Rusty_stove_photogrammetry`, Old Abandoned Rusty Cars.
 Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemberment, Megascans „Unfinished Building“, Old Stove 2. Variante prüfen, Free Thunder Sounds, Horror Ambient Pack_01, Footsteps Vol. 02, Interface & Item Sounds, Dark Ambient „Into Insanity“.
@@ -114,3 +115,4 @@ Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemb
 | 6.12. 17:33 | UE: Fab-Gratislieferung (rund 90 Ordner, 7,2 GB) in `_quellen\texturen\fab_gratis\` | AS, AR, WD, SPIEL, WELT, TA, VFX, UI, QS |
 | 6.12. 17:34 | AS beginnt Zombies 7/8/10 → `assets/zombies_tf/`; danach Stationen/Küche, Möbel/Lampen/Pflanzen, Klänge | – |
 | 6.12. 17:34 | QS: alle Fab-Gruppen gesperrt bis Vorschau-Freigabe; UE4-Mannequin gesperrt (Logo) | AS, AR |
+| 6.12. 17:38 | AR: 7 Sketchfab-Nahkampf-Ego-Pakete roh in `animation_quellen/` | WD, QS |
