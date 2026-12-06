@@ -87,7 +87,7 @@ public partial class BlockShowcase : Node3D
     }
 
     /// <summary>Schaubild (Ober-QS 6.12.): kleines Haus 5 × 4 Felder nur aus Katalogformen – Ziegelwände, Tür aus 2 Zellen,
-    /// Fenster, Satteldach 45° aus Dachplatten, Giebel in Wandstärke (Holz), Kaminöffnung mit Bogen und Schornstein.</summary>
+    /// Fenster, Satteldach 45° aus Dachplatten (Holz), Ziegelgiebel aus Schrägen, Kaminöffnung mit Bogen und Schornstein.</summary>
     private static void House(List<(int id, Vector3 origin, int rot)> placed, Dictionary<int, BMat> matOf)
     {
         int F(string k) => Math.Max(0, Blocks.Find(k));
@@ -107,19 +107,18 @@ public partial class BlockShowcase : Node3D
                     if (z == D - 1 && x == 3 && y >= 1) { P("schornstein", x, y, z, 0); continue; }
                     P("block", x, y, z);
                 }
-        // Satteldach 45°, First in x-Richtung über z = 2
-        for (int x = 0; x < W; x++)
+        // Satteldach 45° aus Dachplatten (Holz), First in x-Richtung über z = 2; an den Stirnseiten Ziegelgiebel aus Schrägen (Ortgang bündig mit der Wand)
+        for (int x = 1; x < W - 1; x++)
         {
             P("dp_0_8_2", x, 3, 0, 0, BMat.Holz); P("dp_0_8_2", x, 4, 1, 0, BMat.Holz);
             P("dp_0_8_2", x, 4, 2, 2, BMat.Holz);
             if (x != 3) P("dp_0_8_2", x, 3, 3, 2, BMat.Holz);
         }
         for (int y = 3; y < 6; y++) P("schornstein", 3, y, 3);
-        // Giebel in Wandstärke (Holz) an beiden Stirnseiten
         foreach (int x in new[] { 0, W - 1 })
         {
-            P("gw_0_8_w", x, 3, 0, 1, BMat.Holz); P("wand", x, 3, 1, 1, BMat.Holz); P("wand", x, 3, 2, 1, BMat.Holz); P("gw_0_8_w", x, 3, 3, 3, BMat.Holz);
-            P("gw_0_8_w", x, 4, 1, 1, BMat.Holz); P("gw_0_8_w", x, 4, 2, 3, BMat.Holz);
+            P("schraege", x, 3, 0, 0); P("block", x, 3, 1); P("block", x, 3, 2); P("schraege", x, 3, 3, 2);
+            P("schraege", x, 4, 1, 0); P("schraege", x, 4, 2, 2);
         }
     }
 
