@@ -511,3 +511,12 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - Spielerfigur v2: Arme frei, P1 Füße 3 cm unter Boden.
 - PR #19 Endfreigabe a3dbae1 (nur MASSSTAB.md).
 - Neu in Arbeit: VFX-Kappen R6b acef0c8, W1 b81acb1, Fab-Sitznamen 5af9777 → Fach-QS prüfen nach QS_CHECK.
+
+### 22:53 Ober-QS
+- main unverändert b8d8b73; 0.41 6011edc: Gehen-Stufe als bekannter P1 nach 0.42 erlaubt, „Zustände nach Laden“ P1 Pflicht.
+- PR #15 c68da8b: Bild/Bau/Maßstab frei, Endfreigabe nach Code-QS-Bestätigung; Merge nach/mit 0.41. Ziegelkette (Ofen/Betonmischer/Werkbank) als eigener PR entschieden.
+- PR #17: P1 Hash-Änderung → ls-gen-2.6.
+- Spielerfigur v2: Maßstab frei, Bild gesperrt (Pose, Shirt, Haut).
+- TA Ziegel NF 12/m + Schaden-Shader in Arbeit (TA-zerstoerung-041).
+- Liste M: Maßstabsbild FOV ≤50°.
+- In Arbeit/neu ohne Meldung: W1 3e73396, A1 R3 0ecca15, Kisten e218a06 (bank_holz nur Deko).
