@@ -32,7 +32,9 @@ public sealed class Piece
     public bool Alive = true;
     public CollisionShape3D Shape;
     /// <summary>Geformter Block (Blocks.Shapes): Form und Drehung; C = Zellmitte, S = (1,1,1).</summary>
-    public byte ShapeId, Rot4;
+    public ushort ShapeId;
+    /// <summary>Lage nach Blocks.Rotate (0–63).</summary>
+    public byte Rot4;
     /// <summary>Baustoff aus dem Blockbaukasten (BMat) oder -1. Bestimmt das Material über Art.BlockMaterial.</summary>
     public sbyte Block = -1;
     /// <summary>Innenausstattung (Möbel): eigenes Netz je Gruppe mit kurzer Sichtweite (Optik T9), sonst wie ein Bauteil.</summary>
@@ -252,7 +254,7 @@ public sealed class Structure
                 int stg = DamageStage(p);
                 int before = b.Count;
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
-                if (stg > 0) Fracture.Replace(b, before, Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4), p.C, stg, p.Id, StageColor(stg));
+                if (stg > 0 && Blocks.CraterOk(p.ShapeId)) Fracture.Replace(b, before, Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4), p.C, stg, p.Id, StageColor(stg));
             }
             else
             {
