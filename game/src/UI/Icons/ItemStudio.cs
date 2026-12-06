@@ -59,7 +59,7 @@ public partial class ItemStudio : Node
 
         ApplyDetail();
         var ids = new List<string>(Models.Keys);
-        foreach (var m in Blocks.Keys) foreach (var mat in BlockMats.Keys) ids.Add($"bau_{mat}_{m}");
+        foreach (var m in System.Linq.Enumerable.Append(System.Linq.Enumerable.Take(Blocks.Keys, Blocks.LegacyCount), "satz")) foreach (var mat in BlockMats.Keys) ids.Add($"bau_{mat}_{m}");
         int n = 0;
         foreach (var id in ids)
         {
