@@ -24,6 +24,8 @@ Die QS prüft gegen diese Tabelle. Änderungen nur durch den Technical Artist, m
 | --- | --- | --- | --- |
 | Waffe in Ich-Perspektive (gleichzeitig montierte Teile; Farbvarianten zählen einmal) | bis 100k (6.12. 16:45, vorher 60k; Glock 21 ≈ 85k) | keine nötig | – |
 | davon: unsichtbare Innenteile | dürfen entfallen (kein Qualitätsverlust) | – | – |
+
+Begründung Ich-Waffe: Es ist immer genau ein Netz direkt vor der Kamera, ohne Instanzen. 100k Dreiecke kosten auf der RTX 4080 deutlich unter 0,05 ms (Vertex-Durchsatz im Milliardenbereich je Sekunde), Schatten wirft die Ich-Waffe nur auf den Spieler. Gekürzt wird nach Lords Regel nicht.
 | Waffe in der Welt (liegend, bei Figuren, Auslage) | wie Ich-Modell | Pflicht: LOD1 ≈ 50 %, LOD2 ≈ 15 % (Import-LOD oder eigene Stufen) | etwa 40 m |
 | Möbel, Deko, Kleinteile | nach Vorlage (Megascans) | Import-LOD (meshes/generate_lods) | Möbel 90 m (Piece.Detail) |
 | Bäume | nach Vorlage | LOD + Fernbild (Impostor) ab etwa 150 m | Gelände-LOD |
