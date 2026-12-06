@@ -120,7 +120,8 @@ float schaden_anwenden_v(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		vec3 stein_bruch = schaden_innen * (0.7 + 0.5 * korn);
 		// Grund: Mörtelreste mit Abdrücken, an den Rändern Kontaktschatten
 		float rd = min(min(lg.x, 1.0 - lg.x) * schaden_stein.x, min(lg.y, 1.0 - lg.y) * schaden_stein.y);
-		vec3 boden = mix(moertel, stein_bruch * 0.8, smoothstep(0.4, 0.7, sch_noise(pg * 18.0))) * (0.45 + 0.55 * smoothstep(0.0, 0.03, rd));
+		// Grund = hintere Steinlage (rot) mit Mörtelresten; liegt 6 cm tief und bekommt weniger Licht (QS-Bild: graue Flecken)
+		vec3 boden = mix(stein_bruch * 0.75, moertel * 0.7, smoothstep(0.6, 0.85, sch_noise(pg * 18.0))) * 0.6 * (0.45 + 0.55 * smoothstep(0.0, 0.03, rd));
 		// Laibung: Bruchfläche des Nachbarsteins bzw. Mörtelfuge, je nach Seite hell (unten, zur Sonne) oder dunkel (oben)
 		float oben = step(0.0, -vt.y);   // Blick von unten → man sieht die obere Laibung (im Schatten)
 		vec3 laib = stein_bruch * mix(0.75, 0.38, oben);
