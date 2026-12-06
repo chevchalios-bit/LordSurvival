@@ -1095,6 +1095,9 @@ public static class TestRunner
         var town = w.Settlements.First(x => x.Type == SettlementType.Town);
         pop.Update(new Vector3(town.Pos.X + 400, 0, town.Pos.Y), 8, rnd);
         int sleepers = Enumerable.Range(0, ZombieSim.Capacity).Count(i => sim.State[i] != ZState.Free && sim.Sleep[i] != 0 && sim.House[i] >= 0 && w.Houses[sim.House[i]].Interior.HasPoint(new Vector2(sim.X[i], sim.Z[i])));
+        int upper = Enumerable.Range(0, ZombieSim.Capacity).Count(i => sim.State[i] != ZState.Free && sim.Sleep[i] != 0 && sim.Storey[i] == 1);
+        bool upperOk = Enumerable.Range(0, ZombieSim.Capacity).Where(i => sim.State[i] != ZState.Free && sim.Sleep[i] != 0 && sim.Storey[i] == 1)
+            .All(i => { var hh = w.Houses[sim.House[i]]; return hh.Stair != null && MathF.Abs(sim.Y[i] - hh.UpperY) < 0.05f && !hh.Stair.Rect.HasPoint(new Vector2(sim.X[i], sim.Z[i])); });
         // e) Innenräume: Zombie im hintersten Raum, Spieler im vordersten -> durch die Durchgänge, nie durch Wände
         var h3 = w.Houses.Where(h => h.Cuts.Length >= 1).OrderByDescending(h => h.Cuts.Length).First();
         int partitions = w.Houses.Sum(h => h.Cuts.Length), multi = w.Houses.Count(h => h.Cuts.Length > 0);
@@ -1112,8 +1115,8 @@ public static class TestRunner
             crossed = sim.Attacks.Count > 0 && h3.RoomOf(new Vector2(sim.X[zr], sim.Z[zr])) == 0;
         }
         bad += wallHits;
-        bool pass = furnOk && furniture > 0 && crates >= w.Houses.Count && crossed && partitions > 0 && doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0 && slept && woke && sleepers > 0 && sleepers == pop.Sleepers;
+        bool pass = furnOk && furniture > 0 && crates >= w.Houses.Count && crossed && partitions > 0 && doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0 && slept && woke && sleepers > 0 && sleepers == pop.Sleepers && upper > 0 && upper == pop.UpperSleepers && upperOk;
         Check("Zombies betreten Häuser: Fenster, Tür einschlagen, wieder hinaus; nie in Wänden; Gebäudeschläfer", pass,
-            $"{w.Houses.Count} Häuser, {openings} Öffnungen, Öffnungen gültig {doorsOk}; Fenster: drinnen nach {tWin:0.0} s, Angriff {attacked}; Tür: {hits} Schläge, gebrochen nach {tBreak:0.0} s, drinnen {inside2}; hinaus und Angriff {left}; Bilder in Wänden {bad}; Schläfer ruhen {slept}, wachen auf {woke}, in Häusern einer Kleinstadt {sleepers}; Innenwände {partitions} in {multi} Häusern, Weg durch {h3.RoomCount} Räume {crossed}; Möbel {furniture} (gültig {furnOk}), Behälter {crates}");
+            $"{w.Houses.Count} Häuser, {openings} Öffnungen, Öffnungen gültig {doorsOk}; Fenster: drinnen nach {tWin:0.0} s, Angriff {attacked}; Tür: {hits} Schläge, gebrochen nach {tBreak:0.0} s, drinnen {inside2}; hinaus und Angriff {left}; Bilder in Wänden {bad}; Schläfer ruhen {slept}, wachen auf {woke}, in Häusern einer Kleinstadt {sleepers}, davon oben {upper} (gültig {upperOk}); Innenwände {partitions} in {multi} Häusern, Weg durch {h3.RoomCount} Räume {crossed}; Möbel {furniture} (gültig {furnOk}), Behälter {crates}");
     }
 }

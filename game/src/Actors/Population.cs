@@ -116,6 +116,7 @@ public sealed class Population
 
     /// <summary>Anteil der Punkte in Häusern, die als Schläfer besetzt werden (sonst verworfen).</summary>
     public const float SleeperChance = 0.8f;
+    public int UpperSleepers;
     public int Sleepers;
 
     private int HouseAtGround(float x, float z)
@@ -163,9 +164,13 @@ public sealed class Population
                         var hb = _w.Houses[h];
                         var ir = hb.RoomRect(hb.RoomOf(new Vector2(x, z))).Grow(-0.5f);
                         x = Math.Clamp(x, ir.Position.X, ir.End.X); z = Math.Clamp(z, ir.Position.Y, ir.End.Y);
+                        // zweigeschossige Häuser: jeder zweite Schläfer liegt oben (nie im Treppenloch)
+                        bool up = hb.Stair != null && r.Next() < 0.5f && !hb.Stair.Rect.Grow(0.7f).HasPoint(new Vector2(x, z));
                         int si = _sim.Spawn(x, z, rnd, ZState.Idle, -1, key);
                         if (si < 0) break;
-                        _sim.House[si] = (short)h; _sim.Sleep[si] = 1; _sim.Y[si] = hb.BaseY + 0.1f;
+                        _sim.House[si] = (short)h; _sim.Sleep[si] = 1; _sim.Storey[si] = (byte)(up ? 1 : 0);
+                        _sim.Y[si] = hb.GroundY + (up ? Building.StoreyH : 0f);
+                        if (up) UpperSleepers++;
                         st.Alive++; made++; Sleepers++;
                         break;
                     }
