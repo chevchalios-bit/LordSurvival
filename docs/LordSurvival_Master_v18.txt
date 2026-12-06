@@ -36,7 +36,7 @@ Vorspann: Ausnahme für die eigenen Mod-Waffen des Auftraggebers im Privatprojek
 
 04e: Freigegebene Physik-Erweiterungen für Ragdoll, Stoff und Haare, Bruchstücke, Auftrieb und Fahrzeuge. Blut, Regen, Schnee und Rauch mit gemeinsamem Windwert.
 
-04, 04d und 08: Block-Limit mit Grundgestein und Baugrenze, nutzbare Sitzmöbel, Kamine als Station und in Häusern, echte Krater bei Zerstörungsstufen.
+04, 04d und 08: Block-Limit mit Grundgestein und Baugrenze, nutzbare Sitzmöbel, Deko auf sinnvollen Abstellflächen, Kamine als Station und in Häusern, echte Krater bei Zerstörungsstufen.
 
 05: Bäume lassen sich fällen, jeder Abbau gibt Material.
 
@@ -456,7 +456,7 @@ Blöcke, Möbel und Stationen haben eine Kollision nach ihrer tatsächlichen For
 
 Zerstörungsstufen
 
-Jeder Block und jedes Bauteil zeigt Schaden in vier sichtbaren Stufen, ab 75, 50, 25 und 10 Prozent Zustand. Kanten brechen aus, Risse und Abplatzer passen zum Material. Beim Wechsel der Stufe fallen Brocken und Staub. Beschädigte Blöcke verlieren dabei echte Stücke, zufällig je Block, mit 1, 2, 3 oder 5 Kratern je Stufe. Die Bruchflächen zeigen das Innenmaterial. Reparieren setzt die Stufe zurück.
+Jeder Block und jedes Bauteil zeigt Schaden in vier sichtbaren Stufen, ab 75, 50, 25 und 10 Prozent Zustand. Kanten brechen aus, Risse und Abplatzer passen zum Material. Beim Wechsel der Stufe fallen Brocken und Staub. Beschädigte Blöcke verlieren dabei echte Stücke, zufällig je Block, mit 1, 2, 3 oder 5 Kratern je Stufe. Die Bruchflächen zeigen das Innenmaterial. Die Krater entstehen als geschlossenes Netz aus einem Distanzfeld. Ein Test prüft Wasserdichtheit, Ausrichtung und Hülle. Reparieren setzt die Stufe zurück.
 
 Sitzmöbel
 
@@ -473,6 +473,10 @@ Blocktexturen sind nahtlos. Auch über viele Blöcke hinweg darf kein sichtbares
 Deko
 
 Deko aller Art, etwa Bilder, Lampen, Pflanzen, Flaschen und Kleinteile, liegt nicht im Raster. Sie lässt sich frei an Flächen platzieren, auch auf Feldern mit Werkbank, Ofen, Regal oder Tisch. Deko hat keine oder nur eine einfache Kollision.
+
+Deko auf Oberflächen
+
+Lampen, Pflanzen, Bilder und Kleinkram lassen sich dort abstellen, wo es Sinn ergibt: auf Tischen, Fensterbänken, Regalen und Schränken, am Boden und an der Wand. Das gilt beim Bauen durch den Spieler und bei der Einrichtung der POIs. Jedes Möbel und jede Fensterbank meldet ihre Abstellflächen. Die Belegungsregeln je Zimmer, POI, Zustand und Biom legt der Welt-Designer fest.
 
 Statik
 
