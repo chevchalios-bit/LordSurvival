@@ -26,6 +26,7 @@ Die QS prüft gegen diese Tabelle. Änderungen nur durch den Technical Artist, m
 | davon: unsichtbare Innenteile | dürfen entfallen (kein Qualitätsverlust) | – | – |
 
 Begründung Ich-Waffe: Es ist immer genau ein Netz direkt vor der Kamera, ohne Instanzen. 100k Dreiecke kosten auf der RTX 4080 deutlich unter 0,05 ms (Vertex-Durchsatz im Milliardenbereich je Sekunde), Schatten wirft die Ich-Waffe nur auf den Spieler. Gekürzt wird nach Lords Regel nicht.
+Ausnahme MP9N (6.12.): ca. 141k Dreiecke im montierten Zustand, über der 100k-Grenze. Zugelassen, weil die Mehrkosten auf der RTX 4080 unter 0,01 ms liegen und Kürzen nach Lords Regel nur ohne Qualitätsverlust erlaubt ist; Innenteile, die nie sichtbar sind, dürfen trotzdem entfallen.
 | Waffe in der Welt (liegend, bei Figuren, Auslage) | wie Ich-Modell | Pflicht: LOD1 ≈ 50 %, LOD2 ≈ 15 % (Import-LOD oder eigene Stufen) | etwa 40 m |
 | Möbel, Deko, Kleinteile | nach Vorlage (Megascans) | Import-LOD (meshes/generate_lods) | Möbel 90 m (Piece.Detail) |
 | Bäume | nach Vorlage | LOD + Fernbild (Impostor) ab etwa 150 m | Gelände-LOD |
@@ -35,6 +36,13 @@ Begründung Ich-Waffe: Es ist immer genau ein Netz direkt vor der Kamera, ohne I
 
 Ziel: höchstens 1500 Zeichenaufrufe je Bild in der dichtesten Ansicht (Stadt, Wald, Horde). Messhilfe: `assets/materials/renderstats.tscn` mit `-- --bilder`, Ergebnis in `tests/results/bilder/renderstats.md`.
 Stand 6.12. nach PR #11: Dorf 412, Hauswand 378, Stadtstraße 857, Wald 1242, Wiese 1508.
+
+### Verdeckungs-Culling: Messung am Referenz-PC (6.12. abends, RTX 4080, Treiber 621.24)
+
+Kamerafahrt `occlusion_fahrt.tscn`, 24 Lagen, an und aus im selben Lauf: Bilder pixelgleich (kein Aufploppen), Zeichenaufrufe −10 % (bis −26 %), Objekte −24 %, Dreiecke −15 %.
+Zeit: GPU 0,50 → 0,45 ms (−0,06 ms), CPU 0,25 → 0,45 ms (+0,2 ms). Netto kein Gewinn, auf der CPU ein Verlust. **Entscheidung: Culling bleibt aus** (Projekteinstellung, `LS_OCC=1` zum Nachmessen).
+Neu messen, sobald dichte Städte mit Innenräumen und Horden stehen; dort kann sich das Verhältnis drehen.
+Die Messhilfe `renderstats.tscn` ordnete Werte beim Fund der Bilddatei zu und lag dadurch um eine Ansicht daneben. Seit diesem Stand: Zuordnung über die Schreibzeit des Bildes, Zeiten als Median über 30 Bilder, letztes Bild beim Beenden erfasst.
 
 ## Farbvorgabe Zombies und Figuren (6.12., einheitliche Optik, Referenz Buchenwald-Look)
 
