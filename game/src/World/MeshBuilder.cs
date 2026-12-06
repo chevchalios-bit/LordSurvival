@@ -12,6 +12,8 @@ public sealed class MeshBuilder
 {
     public readonly List<Vector3> V = new(), N = new();
     public readonly List<Color> C = new();
+    /// <summary>Optional UV2 (x = 1: frische Bruchfläche für den Blockshader, Lord 6.12. 15:48). Gilt für die ersten U2.Count Punkte, Rest 0.</summary>
+    public List<Vector2> U2;
     public int Count => V.Count;
 
     private static readonly Vector3[] Normals = { Vector3.Right, Vector3.Left, Vector3.Up, Vector3.Down, Vector3.Back, Vector3.Forward };
@@ -59,6 +61,7 @@ public sealed class MeshBuilder
         arrays[(int)Mesh.ArrayType.Vertex] = V.ToArray();
         arrays[(int)Mesh.ArrayType.Normal] = N.ToArray();
         arrays[(int)Mesh.ArrayType.Color] = C.ToArray();
+        if (U2 != null) { while (U2.Count < V.Count) U2.Add(Vector2.Zero); if (U2.Count > V.Count) U2.RemoveRange(V.Count, U2.Count - V.Count); arrays[(int)Mesh.ArrayType.TexUV2] = U2.ToArray(); }
         var mesh = new ArrayMesh();
         mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
         mesh.SurfaceSetMaterial(0, m);

@@ -11,7 +11,8 @@ public static class VfxTextures
 {
     public static Texture2D SoftPuff, Spark, Drop;
     public static Texture2D[] BloodSplat, BloodSplatNormal, BloodSplatOrm;
-    public static Texture2D BloodPool, BloodPoolNormal, BloodPoolOrm;
+    public static Texture2D BloodPool, BloodPoolNormal, BloodPoolOrm, BloodTongue, BloodTongueNormal, BloodTongueOrm;
+    public static Texture2D[] BloodDrip, BloodDripNormal, BloodDripOrm, BloodRun, BloodRunNormal, BloodRunOrm;
     private static bool _done;
 
     public static void Init()
@@ -21,18 +22,41 @@ public static class VfxTextures
         SoftPuff = ImageTexture.CreateFromImage(Puff(64, new Rng(11)));
         Spark = ImageTexture.CreateFromImage(Radial(32, 2.2f));
         Drop = ImageTexture.CreateFromImage(Radial(32, 1.4f));
-        BloodSplat = new Texture2D[4]; BloodSplatNormal = new Texture2D[4]; BloodSplatOrm = new Texture2D[4];
-        for (int v = 0; v < 4; v++)
+        const int ns = 8;
+        BloodSplat = new Texture2D[ns]; BloodSplatNormal = new Texture2D[ns]; BloodSplatOrm = new Texture2D[ns];
+        for (int v = 0; v < ns; v++)
         {
             var img = Splat(256, new Rng(100 + (ulong)v), v);
             BloodSplat[v] = ImageTexture.CreateFromImage(img);
             BloodSplatNormal[v] = ImageTexture.CreateFromImage(NormalFrom(img));
             BloodSplatOrm[v] = ImageTexture.CreateFromImage(OrmFrom(img));
         }
+        // Läufe an Wänden: dickes Blut rinnt kurz nach unten und endet in Tropfen
+        BloodDrip = new Texture2D[4]; BloodDripNormal = new Texture2D[4]; BloodDripOrm = new Texture2D[4];
+        for (int v = 0; v < 4; v++)
+        {
+            var img = Drip(256, new Rng(300 + (ulong)v), v);
+            BloodDrip[v] = ImageTexture.CreateFromImage(img);
+            BloodDripNormal[v] = ImageTexture.CreateFromImage(NormalFrom(img));
+            BloodDripOrm[v] = ImageTexture.CreateFromImage(OrmFrom(img));
+        }
+        // Spur eines Rinnsals: schmal, nach +X, dicker Tropfen am Kopf
+        BloodRun = new Texture2D[3]; BloodRunNormal = new Texture2D[3]; BloodRunOrm = new Texture2D[3];
+        for (int v = 0; v < 3; v++)
+        {
+            var img = Run(256, new Rng(500 + (ulong)v));
+            BloodRun[v] = ImageTexture.CreateFromImage(img);
+            BloodRunNormal[v] = ImageTexture.CreateFromImage(NormalFrom(img));
+            BloodRunOrm[v] = ImageTexture.CreateFromImage(OrmFrom(img));
+        }
         var pool = Pool(256, new Rng(77));
         BloodPool = ImageTexture.CreateFromImage(pool);
         BloodPoolNormal = ImageTexture.CreateFromImage(NormalFrom(pool));
         BloodPoolOrm = ImageTexture.CreateFromImage(OrmFrom(pool));
+        var tongue = Tongue(256, new Rng(91));
+        BloodTongue = ImageTexture.CreateFromImage(tongue);
+        BloodTongueNormal = ImageTexture.CreateFromImage(NormalFrom(tongue));
+        BloodTongueOrm = ImageTexture.CreateFromImage(OrmFrom(tongue));
     }
 
     private static Image Radial(int n, float pow)
@@ -98,26 +122,86 @@ public static class VfxTextures
         }
         float c = n * 0.38f;
         // Kern aus mehreren Klecksen
-        int core = 5 + variant;
-        for (int i = 0; i < core; i++) Blob(c + (float)(r.Next() - 0.4) * n * 0.16f, n * 0.5f + (float)(r.Next() - 0.5) * n * 0.16f, n * (0.06f + (float)r.Next() * 0.07f), 1f);
+        int core = 6 + variant % 4;
+        for (int i = 0; i < core; i++) Blob(c + (float)(r.Next() - 0.4) * n * 0.18f, n * 0.5f + (float)(r.Next() - 0.5) * n * 0.18f, n * (0.07f + (float)r.Next() * 0.08f), 1f);
         // Ausläufer und Tropfen in Schlagrichtung
-        int streaks = 6 + variant * 2;
+        int streaks = 4 + variant % 5;   // dickes Blut: wenige, kräftige Ausläufer
         for (int s = 0; s < streaks; s++)
         {
             float ang = (float)(r.Next() - 0.5) * 1.4f;
             float len = n * (0.15f + (float)r.Next() * 0.4f);
-            float w = n * (0.008f + (float)r.Next() * 0.016f);
+            float w = n * (0.014f + (float)r.Next() * 0.02f);
             for (float t = 0; t < 1; t += 0.02f)
                 Blob(c + MathF.Cos(ang) * len * t, n * 0.5f + MathF.Sin(ang) * len * t, w * (1 - t * 0.6f), 1f);
-            Blob(c + MathF.Cos(ang) * len * 1.05f, n * 0.5f + MathF.Sin(ang) * len * 1.05f, w * 1.6f, 1f);
+            Blob(c + MathF.Cos(ang) * len * 1.05f, n * 0.5f + MathF.Sin(ang) * len * 1.05f, w * 2.0f, 1f);   // runder Tropfen am Ende
         }
         // feine Sprühtropfen
-        for (int i = 0; i < 40; i++)
+        for (int i = 0; i < 18 + variant * 3; i++)
         {
             float ang = (float)(r.Next() - 0.5) * 2.2f, d = n * (0.1f + (float)r.Next() * 0.5f);
-            Blob(c + MathF.Cos(ang) * d, n * 0.5f + MathF.Sin(ang) * d, n * (0.004f + (float)r.Next() * 0.01f), 1f);
+            Blob(c + MathF.Cos(ang) * d, n * 0.5f + MathF.Sin(ang) * d, n * (0.007f + (float)r.Next() * 0.014f), 1f);
         }
         return ToBlood(a, n, 0.96f, 0.12f, 0.3f);
+    }
+
+    private static void BlobInto(float[] a, int n, float cx, float cy, float rad)
+    {
+        int x0 = Math.Max(0, (int)(cx - rad - 2)), x1 = Math.Min(n - 1, (int)(cx + rad + 2));
+        int y0 = Math.Max(0, (int)(cy - rad - 2)), y1 = Math.Min(n - 1, (int)(cy + rad + 2));
+        for (int y = y0; y <= y1; y++)
+            for (int x = x0; x <= x1; x++)
+            {
+                float d = MathF.Sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) / rad;
+                a[y * n + x] = MathF.Max(a[y * n + x], Math.Clamp((1 - d) * 3f, 0, 1));
+            }
+    }
+
+    /// <summary>Wandlauf: Klecks oben (kleines x), 3–6 Läufe Richtung +X (im Spiel nach unten), dick mit Tropfen am Ende.</summary>
+    private static Image Drip(int n, Rng r, int variant)
+    {
+        var a = new float[n * n];
+        float cx = n * 0.2f, cy = n * 0.5f;
+        for (int i = 0; i < 5; i++) BlobInto(a, n, cx + r.Range(-0.05f, 0.05f) * n, cy + r.Range(-0.12f, 0.12f) * n, n * r.Range(0.05f, 0.09f));
+        int runs = 3 + variant % 4;
+        for (int k = 0; k < runs; k++)
+        {
+            float y0 = cy + r.Range(-0.13f, 0.13f) * n;
+            float len = n * r.Range(0.25f, 0.68f);
+            float w = n * r.Range(0.011f, 0.022f);
+            float wig = r.Range(-0.02f, 0.02f) * n, ph = r.Range(0, 6.28f);
+            for (float t = 0; t < 1; t += 0.008f)
+                BlobInto(a, n, cx + len * t, y0 + MathF.Sin(t * 5f + ph) * wig, w * (1f - t * 0.25f));
+            BlobInto(a, n, cx + len, y0 + MathF.Sin(5f + ph) * wig, w * 1.9f);   // Tropfen am Ende des Laufs
+        }
+        for (int i = 0; i < 10; i++) BlobInto(a, n, cx + r.Range(-0.1f, 0.15f) * n, cy + r.Range(-0.25f, 0.25f) * n, n * r.Range(0.006f, 0.014f));
+        return ToBlood(a, n, 0.96f, 0.12f, 0.3f);
+    }
+
+    /// <summary>Rinnsal-Spur: dünn am Anfang (links), leicht gewellt, am Kopf (rechts) ein runder, dicker Tropfen.</summary>
+    private static Image Run(int n, Rng r)
+    {
+        var a = new float[n * n];
+        float ph = r.Range(0, 6.28f), wig = r.Range(0.01f, 0.03f) * n;
+        for (float t = 0.02f; t < 0.88f; t += 0.004f)
+            BlobInto(a, n, t * n, n * 0.5f + MathF.Sin(t * 7f + ph) * wig * t, n * (0.07f + 0.12f * t));
+        BlobInto(a, n, 0.88f * n, n * 0.5f + MathF.Sin(0.88f * 7f + ph) * wig * 0.88f, n * 0.11f);
+        return ToBlood(a, n, 0.96f, 0.12f, 0.3f);
+    }
+
+    /// <summary>Ausläufer einer Lache: längliche Zunge Richtung +X mit rundem, dickem Ende.</summary>
+    private static Image Tongue(int n, Rng r)
+    {
+        var a = new float[n * n];
+        for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                float u = (x + 0.5f) / n, v = (y + 0.5f) / n * 2 - 1;
+                float wid = 0.38f * MathF.Sqrt(MathF.Max(0f, MathF.Sin(MathF.Min(u, 0.97f) * MathF.PI * 0.95f))) * (0.85f + 0.3f * Fbm(u * 4 + 3, 1.7f, 31));
+                float d = MathF.Abs(v) / MathF.Max(0.01f, wid);
+                float fr = (Fbm(x / 6f, y / 6f, 33) - 0.5f) * 0.2f;
+                a[y * n + x] = Math.Clamp((1 - d + fr) * 4f, 0, 1) * Math.Clamp((0.98f - u) * 12f, 0, 1);
+            }
+        return ToBlood(a, n, 0.97f, 0.06f, 0.22f);
     }
 
     /// <summary>Blutlache: unregelmäßig runde Fläche mit Ausbuchtungen.</summary>
@@ -130,13 +214,13 @@ public static class VfxTextures
                 float dx = (x + 0.5f) / n * 2 - 1, dy = (y + 0.5f) / n * 2 - 1;
                 float ang = MathF.Atan2(dy, dx);
                 // Rauschen auf dem Kreis (cos/sin), damit keine Naht bei ±180° entsteht
-                float rad = 0.58f + 0.22f * Fbm(MathF.Cos(ang) * 1.6f + 7, MathF.Sin(ang) * 1.6f + 3, 9) + 0.05f * MathF.Sin(ang * 3 + 1.3f);
+                float rad = 0.55f + 0.3f * Fbm(MathF.Cos(ang) * 2.2f + 7, MathF.Sin(ang) * 2.2f + 3, 9) + 0.06f * MathF.Sin(ang * 3 + 1.3f) + 0.04f * MathF.Sin(ang * 7 + 0.4f);
                 float d = MathF.Sqrt(dx * dx + dy * dy) / rad;
                 // weicher, leicht ausgefranster Rand (Befund PC 6.12.: Rand zu kantig)
                 float fr = (Fbm(x / 6f, y / 6f, 21) - 0.5f) * 0.18f;
                 a[y * n + x] = Math.Clamp((1 - d + fr) * 4.5f, 0, 1);
             }
-        return ToBlood(a, n, 0.95f, 0.05f, 0.45f);
+        return ToBlood(a, n, 0.97f, 0.06f, 0.22f);
     }
 
     private static Image ToBlood(float[] a, int n, float alpha, float lo, float width)
@@ -149,7 +233,9 @@ public static class VfxTextures
                 float nz = Fbm(x / 14f, y / 14f, 3);
                 // sRGB: Mitte frisch dunkelrot, Rand dünner, bräunlich angetrocknet (Befund PC 6.12.: Lache fast schwarz)
                 float edge = Math.Clamp(1 - v, 0, 1);
-                var col = new Color(0.22f + nz * 0.06f - edge * 0.05f, 0.014f + edge * 0.025f, 0.012f + edge * 0.012f);
+                // dickes Blut: Rand (Meniskus) etwas dunkler, Mitte tief rot
+                float rim = MathF.Max(0f, 1f - MathF.Abs(v - 0.35f) * 4f);
+                var col = new Color(0.22f + nz * 0.06f - edge * 0.04f - rim * 0.07f, 0.014f + edge * 0.02f, 0.012f + edge * 0.01f);
                 float al = Math.Clamp((v - lo) / width, 0, 1);
                 al = al * al * (3 - 2 * al);
                 img.SetPixel(x, y, new Color(col.R, col.G, col.B, al * alpha));
@@ -167,7 +253,7 @@ public static class VfxTextures
             for (int x = 0; x < n; x++)
             {
                 float a = src.GetPixel(x, y).A;
-                float rough = 0.6f - 0.48f * a * a;
+                float rough = 0.6f - 0.36f * a * a;   // min. 0,24: sonst spiegelt der Himmel und dunkles Rot wirkt rosa
                 img.SetPixel(x, y, new Color(1f, rough, 0f, 1f));
             }
         img.GenerateMipmaps();
