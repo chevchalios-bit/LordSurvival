@@ -269,11 +269,6 @@
    0.0101,
    -0.0132
   ],
-  "Schiene_Unten": [
-   0,
-   0.00391,
-   0.07999
-  ],
   "Hand_L_Magazin": [
    0.00015,
    -0.09325,
@@ -454,5 +449,8 @@
   "animationen": "Vorlage aus Lords Kit (7DtD-Pistolen-Ableitung): ROT, nur Timing",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
- "mods_nur_konfig": true
+ "mods_nur_konfig": true,
+ "leuchtkarten_verkleinern": {
+  "PI_GlowGreen": 0.0025
+ }
 }

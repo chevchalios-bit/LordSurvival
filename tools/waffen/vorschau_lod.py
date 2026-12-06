@@ -73,15 +73,46 @@ def seite_abstand(objekte,rand=1.12):
     th=18/85; tv=th*0.625
     m=mathutils.Vector(((max(p[0] for p in pp)+min(p[0] for p in pp))/2,(max(p[1] for p in pp)+min(p[1] for p in pp))/2,(max(p[2] for p in pp)+min(p[2] for p in pp))/2))
     return max(L/(2*th),H/(2*tv))*rand/s, m
+def einpassen(objekte,richtung,rand=1.12):
+    """Kamera so setzen, dass alle Objekte (Huellquader) mit Rand ins Bild passen und mittig liegen (QS 6.12.: angeschnitten / nicht bildfuellend)."""
+    from bpy_extras.object_utils import world_to_camera_view as w2c
+    pp=[o.matrix_world@mathutils.Vector(c) for o in objekte for c in o.bound_box]
+    lo_=mathutils.Vector([min(p[i] for p in pp) for i in range(3)]); hi_=mathutils.Vector([max(p[i] for p in pp) for i in range(3)])
+    m=(lo_+hi_)/2; r=mathutils.Vector(richtung).normalized(); dist=max(max(hi_-lo_),0.01)*4
+    for _ in range(10):
+        cam.location=m+r*dist; cam.rotation_euler=(-r).to_track_quat('-Z','Y').to_euler(); bpy.context.view_layer.update()
+        cs=[w2c(sc,cam,p) for p in pp]; x0=min(c.x for c in cs); x1=max(c.x for c in cs); y0=min(c.y for c in cs); y1=max(c.y for c in cs)
+        W=dist*cam_d.sensor_width/cam_d.lens; Hh=W*sc.render.resolution_y/sc.render.resolution_x
+        mw=cam.matrix_world.to_3x3(); m=m+mw.col[0]*((x0+x1)/2-0.5)*W+mw.col[1]*((y0+y1)/2-0.5)*Hh
+        dist*=max(x1-x0,y1-y0)*rand
 def bild(name):
     sc.render.filepath=os.path.join(ziel,'vorschau',name); bpy.ops.render.render(write_still=True)
 def zeigen(liste,an):
     for o in liste: o.hide_render=not an
 zeigen(extra,False)
-_d,_m=seite_abstand(std); blick((_d,0.0,0.0),_m); bild('1_seite_rechts.png')
-blick((0.5,0.55,0.25)); bild('2_dreiviertel_vorn.png')
-blick((-0.5,-0.55,0.3)); bild('3_dreiviertel_hinten_links.png')
+einpassen(std,(1,0,0)); bild('1_seite_rechts.png')
+einpassen(std,(0.5,0.55,0.25),1.15); bild('2_dreiviertel_vorn.png')
+einpassen(std,(-0.5,-0.55,0.3),1.15); bild('3_dreiviertel_hinten_links.png')
 from bpy_extras.object_utils import world_to_camera_view
+def liste_beschriften(datei, punkte, titel=''):
+    """Beschriftung als Liste in einer Spalte rechts neben dem Bild, Leitlinien zu den Punkten, keine Ueberdeckung."""
+    from PIL import Image, ImageDraw, ImageFont
+    f=os.path.join(ziel,'vorschau',datei); alt_=Image.open(f).convert('RGB'); W,H=alt_.size; SP=560
+    im=Image.new('RGB',(W+SP,H),(28,29,32)); im.paste(alt_,(0,0)); d=ImageDraw.Draw(im)
+    try: ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',17); fb=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',19)
+    except Exception: ft=fb=ImageFont.load_default()
+    y0=14
+    if titel: d.text((W+16,y0),titel,fill=(235,235,235),font=fb); y0+=34
+    eintr=[]
+    for n,p in punkte.items():
+        c=world_to_camera_view(sc,cam,p); eintr.append((c.x*W,(1-c.y)*H,n))
+    eintr.sort(key=lambda e:e[1]); zh=max(18,min(26,(H-y0-10)//max(1,len(eintr))))
+    if len(eintr)*zh>H-y0-10: ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',max(10,zh-4)) if zh<22 else ft
+    for i,(x,y,n) in enumerate(eintr):
+        ty=y0+i*zh; farbe=[(255,220,120),(140,210,255),(170,255,170),(255,160,200)][i%4]
+        d.line([(x,y),(W+10,ty+zh/2)],fill=farbe,width=1); d.ellipse([x-3,y-3,x+3,y+3],outline=farbe)
+        d.text((W+16,ty),n,fill=farbe,font=ft)
+    im.save(f)
 def beschriften(datei, punkte):
     from PIL import Image, ImageDraw, ImageFont
     f=os.path.join(ziel,'vorschau',datei); im=Image.open(f).convert('RGB'); d=ImageDraw.Draw(im); W,H=im.size
@@ -104,11 +135,11 @@ for o in std:
     if v: alt[o]=o.matrix_world.copy(); o.matrix_world=mathutils.Matrix.Translation(mathutils.Vector(v)*s*0.6)@o.matrix_world
 BOEDEN=[o for o in bpy.context.scene.objects if o.name.startswith('Plane')]
 for o in BOEDEN: o.hide_render=True   # Teile unter der Bodenebene sonst unsichtbar
-_d,_m=seite_abstand(std,1.18); blick((_d,0.0,0.0),_m); bild('4_teile_einzeln.png')
+einpassen(std,(1,0,0),1.10); bild('4_teile_einzeln.png')
 def mass(o):
     pp=[o.matrix_world@mathutils.Vector(c) for c in o.bound_box]; d=[(max(p[i] for p in pp)-min(p[i] for p in pp))*1000 for i in (1,2,0)]
     return f"{o.name} {d[0]:.0f}x{d[1]:.0f}x{d[2]:.0f} mm"   # Laenge x Hoehe x Breite
-beschriften('4_teile_einzeln.png',{mass(o):sum((o.matrix_world@mathutils.Vector(c) for c in o.bound_box),mathutils.Vector())/8 for o in std if not (EX.get(o.name,{}).get('rolle','').startswith('patrone') and not o.name.endswith('_0'))})   # gleiche Patronen nur einmal beschriften
+liste_beschriften('4_teile_einzeln.png',{mass(o):sum((o.matrix_world@mathutils.Vector(c) for c in o.bound_box),mathutils.Vector())/8 for o in std if not (EX.get(o.name,{}).get('rolle','').startswith('patrone') and not o.name.endswith('_0'))})   # gleiche Patronen nur einmal beschriften
 for o,m in alt.items(): o.matrix_world=m
 # ---------- Marker
 mat=bpy.data.materials.new('marker'); mat.use_nodes=True; b=mat.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(1,0.1,0.05,1); b.inputs['Emission Color'].default_value=(1,0.1,0.05,1); b.inputs['Emission Strength'].default_value=4
@@ -123,18 +154,51 @@ for n,o in objs.items():
 for o in std:
     for sl in o.material_slots:
         if sl.material: sl.material.blend_method='BLEND'
-_d,_m=seite_abstand(std+kugeln,1.15); blick((_d,0.0,0.0),_m); bild('5_marker_seite.png'); beschriften('5_marker_seite.png',MARK)
-blick((0.0,0.0,0.8)); bild('6_marker_oben.png'); beschriften('6_marker_oben.png',MARK)
-# Bild 9: Anbauteil-Marker mit ihrem Teil (alle Anbauteile sichtbar, beschriftet)
+einpassen(std+kugeln,(1,0,0),1.10); bild('5_marker_seite.png'); liste_beschriften('5_marker_seite.png',MARK,'Marker (Grundwaffe)')
+einpassen(std+kugeln,(0.0001,0,1),1.10); bild('6_marker_oben.png'); liste_beschriften('6_marker_oben.png',MARK,'Marker (Grundwaffe)')
+# Bild 9 (QS 6.12.): je Anbauteil ein eigenes Bild, Waffe in Grundausstattung + nur dieses Teil (ersetzt das Standardteil
+# desselben Steckplatzes am selben Elternteil), nur dessen Marker
+for k in kugeln: bpy.data.objects.remove(k)
+kugeln=[]
 A={n:o.matrix_world.translation.copy() for n,o in objs.items() if EX.get(n,{}).get('marker') and not grund_marker(n)}
-if A:
+def kern(n):
+    for v in ('Hand_L_','Muendung_','Lichtpunkt_','Laserpunkt_'):
+        if n.startswith(v): n=n[len(v):]
+    return n[:-6] if n.endswith('_Punkt') else n
+def unter(o):
+    r=[]; st=list(o.children)
+    while st:
+        c=st.pop(); r.append(c); st+=list(c.children)
+    return [c for c in r if c.type=='MESH']
+TEILE9=[o for o in extra if EX.get(o.name,{}).get('steckplatz')]
+ZEILEN9=[]
+for i9,o in enumerate(TEILE9):
+    e=EX.get(o.name,{}); weg=[]
+    for so in std:
+        es=EX.get(so.name,{})
+        if es.get('steckplatz')==e.get('steckplatz') and so.parent==o.parent: weg+= [so]+unter(so)
+    kette=[o]+[c for c in unter(o)]; p_=o.parent
+    while p_ is not None and p_ in extra: kette.append(p_); p_=p_.parent
+    for so in weg: so.hide_render=True
+    for t in kette: t.hide_render=False
+    eig={n:p for n,p in A.items() if kern(n) in (o.name,o.name.split('_',1)[-1])}
+    for n,p in eig.items():
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0022*s,location=p); bpy.context.object.data.materials.append(mat); kugeln.append(bpy.context.object)
+    sicht=[x for x in std if x not in weg]+kette
+    einpassen(sicht+kugeln,(1,0,0),1.10)
+    nm=f"9_anbau_{i9+1:02d}_{o.name}.png"; bild(nm)
+    pkt={f"{o.name} ({e.get('steckplatz')})":sum((o.matrix_world@mathutils.Vector(c) for c in o.bound_box),mathutils.Vector())/8}
+    pkt.update({f"Marker {n}":p for n,p in eig.items()})
+    liste_beschriften(nm,pkt,f"Anbauteil {i9+1}/{len(TEILE9)}: {o.name}")
+    gr_t=max((max(c[i] for c in [o.matrix_world@mathutils.Vector(v) for v in o.bound_box])-min(c[i] for c in [o.matrix_world@mathutils.Vector(v) for v in o.bound_box])) for i in range(3))
+    if gr_t<0.3*G:   # kleines Teil: zusaetzlich Nahaufnahme vom Sitz
+        einpassen(kette+kugeln,(1,0,0),max(1.6,min(4.0,0.12*G/max(gr_t,1e-4)))); nn=nm[:-4]+'_nah.png'; bild(nn); liste_beschriften(nn,pkt,f"Anbauteil {i9+1}/{len(TEILE9)}: {o.name} (Nahaufnahme)")
+    ZEILEN9.append(f"{nm}: {o.name}, Steckplatz {e.get('steckplatz')}, ersetzt {', '.join(x.name for x in weg if EX.get(x.name,{}).get('steckplatz')) or '-'}, Marker {', '.join(eig) or '-'}")
+    for t in kette: t.hide_render=True
+    for so in weg: so.hide_render=False
     for k in kugeln: bpy.data.objects.remove(k)
     kugeln=[]
-    zeigen(extra,True)
-    for n,p in A.items():
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0022*s,location=p); bpy.context.object.data.materials.append(mat); kugeln.append(bpy.context.object)
-    _d,_m=seite_abstand(std+extra+kugeln,1.15); blick((_d,0.0,0.0),_m); bild('9_marker_anbauteile_seite.png'); beschriften('9_marker_anbauteile_seite.png',A)
-    zeigen(extra,False)
+if ZEILEN9: open(os.path.join(ziel,'vorschau','9_anbau_liste.txt'),'w').write('\n'.join(ZEILEN9)+'\n')
 for k in kugeln: bpy.data.objects.remove(k)
 # ---------- Anbauteile einzeln im Raster
 if extra:
@@ -146,7 +210,7 @@ if extra:
         pts=[o.matrix_world@mathutils.Vector(c) for c in o.bound_box]; mm=sum(pts,mathutils.Vector())/8
         r,c=divmod(i,sp); zielp=MITTE+mathutils.Vector(((c-(sp-1)/2)*0,(c-(sp-1)/2)*fel,-(r-0.5*(math.ceil(len(extra)/sp)-1))*fel*0.6))
         o.matrix_world=mathutils.Matrix.Translation(zielp-mm)@o.matrix_world
-    breite=max(sp*fel,zeilen*fel*0.6*1.6); blick((max(0.85,breite/s*2.6),0,0)); bild('7_anbauteile.png')
+    einpassen(extra,(1,0,0),1.06); bild('7_anbauteile.png')
     # Vierergruppen (QS: Teile einzeln beurteilbar), 2x2, Kamera auf die Gruppe
     ZEILEN_TXT=[]
     for gi in range(0,len(extra),4):
@@ -162,7 +226,7 @@ if extra:
             pts=[o.matrix_world@mathutils.Vector(c) for c in o.bound_box]; mm=sum(pts,mathutils.Vector())/8
             r,c=divmod(k,2); zielp=MITTE+mathutils.Vector((0,(c-0.5)*zel,-(r-0.5)*zel*0.75))
             o.matrix_world=mathutils.Matrix.Translation(zielp-mm)@o.matrix_world
-        blick((5.2*zel/s,0.0,0.0))
-        bild(f'8_anbauteile_{gi//4+1:02d}.png'); ZEILEN_TXT.append(f'8_anbauteile_{gi//4+1:02d}: '+', '.join(o.name for o in grp))
+        einpassen(grp,(1,0,0),1.12)
+        bild(f'8_anbauteile_{gi//4+1:02d}.png'); liste_beschriften(f'8_anbauteile_{gi//4+1:02d}.png',{f"{o.name} ({EX.get(o.name,{}).get('steckplatz','-')}{', Farbvariante' if EX.get(o.name,{}).get('steckplatz')=='farbe' else ''})":sum((o.matrix_world@mathutils.Vector(c) for c in o.bound_box),mathutils.Vector())/8 for o in grp},'Anbauteile'); ZEILEN_TXT.append(f'8_anbauteile_{gi//4+1:02d}: '+', '.join(o.name for o in grp))
     open(os.path.join(ziel,'vorschau','8_anbauteile_liste.txt'),'w').write('\n'.join(ZEILEN_TXT)+'\n')
 print('FERTIG', len(std), 'Standardteile,', len(extra), 'Anbauteile')

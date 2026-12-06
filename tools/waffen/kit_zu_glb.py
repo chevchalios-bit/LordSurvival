@@ -94,6 +94,10 @@ def material(name):
     if name in matidx: return matidx[name]
     pm=packmat.get(name,{}); art=K.get('materialart',{}).get(name,pm.get('kind','metal'))
     D=lade(name+'_D.png','RGBA',grenze=MAXT if name in KOERPER_MATS else K.get('max_textur_anbau',MAXT))
+    E_ret=None
+    if D is None and art=='cutout':   # Absehen (z. B. RET_Dot.png ohne _D): Bild = Farbe+Alpha und Leuchten
+        D=lade(name+'.png','RGBA')
+        if D is not None: E_ret=Image.fromarray((np.asarray(D,dtype=np.float32)[...,:3]*(np.asarray(D,dtype=np.float32)[...,3:]/255)).astype(np.uint8))
     if art!='glass' and K.get('pbr_tex') and os.path.exists(os.path.join(TEX,K['pbr_tex'].format(m=name,k='Base_color'))):
         t=konvertiere_pbr(name,f'{key}_{name}',MAXT if name in KOERPER_MATS else K.get('max_textur_anbau',MAXT)); D=True
     elif D is not None: t=None
@@ -103,10 +107,10 @@ def material(name):
         if art=='glass': m["alphaMode"]="BLEND"
         if any(e): m["emissiveFactor"]=[min(1,x) for x in e]
         g.j["materials"].append(m); matidx[name]=len(g.j["materials"])-1; return matidx[name]
-    if D is None:
-        c=pm.get('color',[0.3,0.3,0.3,1]); m={"name":name,"pbrMetallicRoughness":{"baseColorFactor":c,"metallicFactor":pm.get('metal',0.5),"roughnessFactor":1-pm.get('gloss',0.5)}}
+    if D is None:   # Unity-_Color ist sRGB, glTF-Faktor linear (QS 6.12.: Glock-Magazin/Schlitten zu hell)
+        c=pm.get('color',[0.3,0.3,0.3,1]); c=[float(lin(np.float32(x))) for x in c[:3]]+list(c[3:]); m={"name":name,"pbrMetallicRoughness":{"baseColorFactor":c,"metallicFactor":pm.get('metal',0.5),"roughnessFactor":1-pm.get('gloss',0.5)}}
         g.j["materials"].append(m); matidx[name]=len(g.j["materials"])-1; return matidx[name]
-    if t is None: t=konvertiere(D,lade(name+'_SG.png','RGBA',D.size),lade(name+'_N.png','RGB',D.size),lade(name+'_E.png','RGB',D.size),f'{key}_{name}','',pm)
+    if t is None: t=konvertiere(D,lade(name+'_SG.png','RGBA',D.size),lade(name+'_N.png','RGB',D.size),lade(name+'_E.png','RGB',D.size) or E_ret,f'{key}_{name}','',pm)
     mit_alpha=t['mit_alpha']
     for fn in t['dateien'].values(): texliste.append(fn)
     alb=g.bild_extern(t['dateien']['albedo']); orm=g.bild_extern(t['dateien']['orm'])
@@ -138,6 +142,24 @@ namen={n:(e,r) for _,(n,e,r) in kn.items()}
 # ---------- GLB-Knotenbaum
 wurzel=g.knoten(K['name_knoten'],extras={'quelle':K['quelle'],'einheit':'Meter','vorwaerts':'-Z'})
 idx={}; dreiecke={}
+def karten_verkleinern(P,groesse):
+    """QS 6.12.: Leuchtkarten (Glow-Quads aus Unity, dort additiv) ragen weit ueber Kimme/Korn hinaus.
+    Jede zusammenhaengende Flaeche um ihre Mitte auf hoechstens <groesse> m verkleinern (Leuchtpunkt bleibt)."""
+    P=P.copy(); n=len(P)//3; key_=[tuple(np.round(v,6)) for v in P]; eltern=list(range(n))
+    def f(i):
+        while eltern[i]!=i: eltern[i]=eltern[eltern[i]]; i=eltern[i]
+        return i
+    erst={}
+    for i,k_ in enumerate(key_):
+        t=i//3
+        if k_ in erst: eltern[f(t)]=f(erst[k_])
+        else: erst[k_]=t
+    gruppen={}
+    for t in range(n): gruppen.setdefault(f(t),[]).append(t)
+    for ts in gruppen.values():
+        idx_=np.array([3*t+j for t in ts for j in range(3)]); v=P[idx_]; m=(v.min(0)+v.max(0))/2; ausd=(v.max(0)-v.min(0)).max()
+        if ausd>groesse: P[idx_]=m+(v-m)*(groesse/ausd)
+    return P
 def bau(name):
     if name in idx: return idx[name]
     e,rolle=namen[name]; ei=wurzel if e is None else bau(e)
@@ -149,6 +171,7 @@ def bau(name):
         for mname in sorted(set(t['mat'] for t in ts)):
             tt=[t for t in ts if t['mat']==mname]
             Pp=np.vstack([t['pos'] for t in tt])-np.array(dreh[name]); Nn=np.vstack([t['nrm'] for t in tt]); Uv=np.vstack([t['uv'] for t in tt])
+            if mname in K.get('leuchtkarten_verkleinern',{}): Pp=karten_verkleinern(Pp,K['leuchtkarten_verkleinern'][mname])
             p,n,u,i=entdoppeln(Pp,Nn,Uv); u=u.copy(); u[:,1]=1-u[:,1]
             dreiecke[name]=dreiecke.get(name,0)+len(Pp)//3
             prims.append({"attributes":{"POSITION":g.accessor(p,"VEC3",target=34962,minmax=True),"NORMAL":g.accessor(n,"VEC3",target=34962),"TEXCOORD_0":g.accessor(u,"VEC2",target=34962)},

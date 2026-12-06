@@ -1,0 +1,1265 @@
+{
+ "waffe": "m4modular",
+ "name": "M4 Modular",
+ "kategorie": "Gewehr",
+ "quelle_item": "gunMGT2M4Modular (M4Modular_Kit, items.xml)",
+ "munition": "ulmAmmo556mmRoundST,ulmAmmo556mmRoundHP,ulmAmmo556mmRoundAP",
+ "originalwerte": {
+  "EntityDamage": {
+   "wert": 40.0,
+   "einheit": "Trefferpunkte je Treffer"
+  },
+  "RoundsPerMinute": {
+   "wert": 750.0,
+   "einheit": "Schuss/min"
+  },
+  "MagazineSize": {
+   "wert": 30.0,
+   "einheit": "Patronen"
+  },
+  "DegradationMax": {
+   "wert": 650.0,
+   "einheit": "Haltbarkeit (Punkte)"
+  },
+  "BlockDamage": {
+   "wert": 2.0,
+   "einheit": "Blockschaden je Treffer"
+  },
+  "MaxRange": {
+   "wert": 90.0,
+   "einheit": "Meter"
+  },
+  "DamageFalloffRange": {
+   "wert": 50.0,
+   "einheit": "Meter"
+  },
+  "BurstRoundCount": {
+   "wert": 1000.0,
+   "einheit": "Schuss je Abzug"
+  },
+  "ReloadSpeedMultiplier": {
+   "wert": 0.85,
+   "einheit": "Faktor"
+  },
+  "WeaponHandling": {
+   "wert": 0.75,
+   "einheit": "Faktor"
+  },
+  "SpreadDegreesVertical": {
+   "wert": 2.8,
+   "einheit": "Grad"
+  },
+  "SpreadDegreesHorizontal": {
+   "wert": 2.8,
+   "einheit": "Grad"
+  },
+  "SpreadMultiplierAiming": {
+   "wert": 0.35,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierCrouching": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierWalking": {
+   "wert": 1.5,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierRunning": {
+   "wert": 2.2,
+   "einheit": "Faktor"
+  },
+  "IncrementalSpreadMultiplier": {
+   "wert": 1.3,
+   "einheit": "Faktor je Schuss"
+  },
+  "KickDegreesVerticalMin": {
+   "wert": -0.4,
+   "einheit": "Grad"
+  },
+  "KickDegreesVerticalMax": {
+   "wert": 0.8,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMin": {
+   "wert": -0.8,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMax": {
+   "wert": 0.8,
+   "einheit": "Grad"
+  },
+  "DegradationPerUse": {
+   "wert": 1.0,
+   "einheit": "Punkte je Schuss"
+  }
+ },
+ "sonstiges": {
+  "EconomicValue": "1800",
+  "CarryWeight": "3.2",
+  "RepairTools": "ulmResourceAdvancedRepairKit",
+  "HoldType": "71"
+ },
+ "eigene_eigenschaften": {
+  "M4mMuzzle": "0.0000,0.0358,0.1983",
+  "M4mMuzzleLen": "0.0400"
+ },
+ "zielen": {
+  "zoom_fov": "55"
+ },
+ "rezepte": {
+  "gunMGT2M4Modular": {
+   "zeit_s": 100.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunMGT1AK47Parts",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 18
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 28
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 14
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceMetalPipe",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM4ModularHgClassic": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modM4ModularHgMK18": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 4
+    }
+   ]
+  },
+  "modM4ModularHgDMR": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceMetalPipe",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM4ModularStockDMR": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modM4ModularStockLightV": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 6
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modM4ModularStockTube": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 2
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM4ModularGripElvi": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM4ModularGripHoles": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM4ModularForegripVert": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM4ModularForegripAngled": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM4ModularMagLarge": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM4ModularMagLight": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM4ModularMuzzleBrake": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 6
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modM4ModularSuppressor": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM4ModularSuppressorMono": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 9
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM4ModularTriggerFlat": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  }
+ },
+ "forschung": {
+  "station": "ulmStationResearch_3",
+  "voraussetzung": "researchAssaultRifles",
+  "zutaten": [
+   {
+    "name": "ulmResourceResearchGuns",
+    "anzahl": 600
+   },
+   {
+    "name": "gunMGT1AK47Parts",
+    "anzahl": 5
+   },
+   {
+    "name": "resourceForgedSteel",
+    "anzahl": 20
+   },
+   {
+    "name": "resourceScrapPolymers",
+    "anzahl": 14
+   }
+  ],
+  "schaltet_frei": [
+   "gunMGT2M4Modular",
+   "modM4ModularHgClassic",
+   "modM4ModularHgMK18",
+   "modM4ModularHgDMR",
+   "modM4ModularStockDMR",
+   "modM4ModularStockLightV",
+   "modM4ModularStockTube",
+   "modM4ModularGripElvi",
+   "modM4ModularGripHoles",
+   "modM4ModularForegripVert",
+   "modM4ModularForegripAngled",
+   "modM4ModularMagLarge",
+   "modM4ModularMagLight",
+   "modM4ModularMuzzleBrake",
+   "modM4ModularSuppressor",
+   "modM4ModularSuppressorMono",
+   "modM4ModularTriggerFlat"
+  ]
+ },
+ "steckplaetze_modell": {
+  "Abzugzunge_Standard": {
+   "platz": "abzug",
+   "standard": true
+  },
+  "Abzugzunge_Flach": {
+   "platz": "abzug"
+  },
+  "Handschutz_Keymod": {
+   "platz": "handschutz",
+   "standard": true,
+   "hinweis": "Laufversatz 0 m"
+  },
+  "Handschutz_Klassisch": {
+   "platz": "handschutz",
+   "hinweis": "ohne Schiene: sperrt Vordergriffe; Muendungstraeger +0,04144 m nach vorn"
+  },
+  "Handschutz_DMR": {
+   "platz": "handschutz",
+   "hinweis": "Muendungstraeger +0,14884 m nach vorn"
+  },
+  "Handschutz_MK18": {
+   "platz": "handschutz",
+   "hinweis": "Muendungstraeger +0,01397 m nach vorn"
+  },
+  "Schaft_Klassisch": {
+   "platz": "schaft",
+   "standard": true
+  },
+  "Schaft_DMR": {
+   "platz": "schaft"
+  },
+  "Schaft_LightV": {
+   "platz": "schaft"
+  },
+  "Schaft_Rohr": {
+   "platz": "schaft"
+  },
+  "Griff_Standard": {
+   "platz": "griff",
+   "standard": true
+  },
+  "Griff_Elvi": {
+   "platz": "griff"
+  },
+  "Griff_Loch": {
+   "platz": "griff"
+  },
+  "Vordergriff_Vertikal": {
+   "platz": "vordergriff",
+   "hinweis": "nur mit Schienen-Handschutz (nicht Klassisch)"
+  },
+  "Vordergriff_Angewinkelt": {
+   "platz": "vordergriff",
+   "hinweis": "nur mit Schienen-Handschutz (nicht Klassisch)"
+  },
+  "Magazin": {
+   "platz": "magazin",
+   "standard": true,
+   "hinweis": "30 Schuss"
+  },
+  "Magazin_Gross": {
+   "platz": "magazin",
+   "hinweis": "40 Schuss"
+  },
+  "Magazin_Leicht": {
+   "platz": "magazin",
+   "hinweis": "30 Schuss, schneller nachladen"
+  },
+  "Muendungsfeuerdaempfer": {
+   "platz": "muendung",
+   "standard": true
+  },
+  "Muendungsbremse": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_Mono": {
+   "platz": "muendung"
+  }
+ },
+ "anbauteile": {
+  "modM4ModularHgClassic": {
+   "art": "handschutz",
+   "steckplatz": "handschutz",
+   "xml_steckplatz": "m4mGuard,m4mNoRail",
+   "modell_knoten": [
+    "Handschutz_Klassisch"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Klassischer Handschutz, laengerer Lauf: Schaden +4 %, Reichweite +10 %, Handhabung -2 %; ohne Schiene, sperrt Vordergriffe",
+   "gewicht_kg": 0.5,
+   "handelswert": 400.0,
+   "eigenschaften": {
+    "Tags": "m4mGuard,m4mNoRail",
+    "M4mShow": "m4m_hg_classic",
+    "M4mHide": "m4m_hg_keymod",
+    "M4mLauf": "0.04144"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": 0.04,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": 0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": 0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "SightsCameraOffset": "0.0019,-0.0043,-0.0080",
+    "ScopeCameraOffset": "0.0019,-0.0043,-0.0080",
+    "ScopeCameraRotation": "2.25,-0.03,-0.33"
+   },
+   "ausloeser": []
+  },
+  "modM4ModularHgMK18": {
+   "art": "handschutz",
+   "steckplatz": "handschutz",
+   "xml_steckplatz": "m4mGuard",
+   "modell_knoten": [
+    "Handschutz_MK18"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "MK18-Handschutz: Streuung im Anschlag -4 %, Schaden +2 %, Handhabung -1 %",
+   "gewicht_kg": 0.6,
+   "handelswert": 500.0,
+   "eigenschaften": {
+    "Tags": "m4mGuard",
+    "M4mShow": "m4m_hg_mk18",
+    "M4mHide": "m4m_hg_keymod",
+    "M4mLauf": "0.01397"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.04,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": 0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.01,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "SightsCameraOffset": "0.0019,-0.0037,-0.0080",
+    "ScopeCameraOffset": "0.0019,-0.0037,-0.0080",
+    "ScopeCameraRotation": "1.98,-0.03,-0.33"
+   },
+   "ausloeser": []
+  },
+  "modM4ModularHgDMR": {
+   "art": "handschutz",
+   "steckplatz": "handschutz",
+   "xml_steckplatz": "m4mGuard",
+   "modell_knoten": [
+    "Handschutz_DMR"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "DMR-Handschutz, langer Lauf: Schaden +10 %, Reichweite +30 %, Streuung im Anschlag -15 %, Handhabung -8 %",
+   "gewicht_kg": 0.9,
+   "handelswert": 700.0,
+   "eigenschaften": {
+    "Tags": "m4mGuard",
+    "M4mShow": "m4m_hg_dmr",
+    "M4mHide": "m4m_hg_keymod",
+    "M4mLauf": "0.14884"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": 0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": 0.3,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": 0.3,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "SightsCameraOffset": "0.0019,-0.0039,-0.0080",
+    "ScopeCameraOffset": "0.0019,-0.0039,-0.0080",
+    "ScopeCameraRotation": "2.06,-0.02,-0.33"
+   },
+   "ausloeser": []
+  },
+  "modM4ModularStockDMR": {
+   "art": "schaft",
+   "steckplatz": "schaft",
+   "xml_steckplatz": "m4mStock",
+   "modell_knoten": [
+    "Schaft_DMR"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "DMR-Schaft: Rueckstoss -10 %, Streuung im Anschlag -5 %, Handhabung -5 %",
+   "gewicht_kg": 0.6,
+   "handelswert": 400.0,
+   "eigenschaften": {
+    "Tags": "m4mStock",
+    "M4mShow": "m4m_st_dmr",
+    "M4mHide": "m4m_st_classic"
+   },
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMin",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMax",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM4ModularStockLightV": {
+   "art": "schaft",
+   "steckplatz": "schaft",
+   "xml_steckplatz": "m4mStock",
+   "modell_knoten": [
+    "Schaft_LightV"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Leichtschaft: Rueckstoss +5 %, Handhabung +5 %",
+   "gewicht_kg": 0.3,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Tags": "m4mStock",
+    "M4mShow": "m4m_st_lightv",
+    "M4mHide": "m4m_st_classic"
+   },
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": 0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": 0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMin",
+     "operation": "perc_add",
+     "wert": 0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMax",
+     "operation": "perc_add",
+     "wert": 0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM4ModularStockTube": {
+   "art": "schaft",
+   "steckplatz": "schaft",
+   "xml_steckplatz": "m4mStock",
+   "modell_knoten": [
+    "Schaft_Rohr"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Rohrschaft: Rueckstoss +25 %, Handhabung +10 %, Streuung im Anschlag +15 %",
+   "gewicht_kg": 0.1,
+   "handelswert": 100.0,
+   "eigenschaften": {
+    "Tags": "m4mStock",
+    "M4mShow": "m4m_st_tube",
+    "M4mHide": "m4m_st_classic"
+   },
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": 0.25,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": 0.25,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMin",
+     "operation": "perc_add",
+     "wert": 0.25,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMax",
+     "operation": "perc_add",
+     "wert": 0.25,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": 0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM4ModularGripElvi": {
+   "art": "griff",
+   "steckplatz": "griff",
+   "xml_steckplatz": "m4mGrip",
+   "modell_knoten": [
+    "Griff_Elvi"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Griff Elvi: Handhabung +3 %",
+   "gewicht_kg": 0.1,
+   "handelswert": 200.0,
+   "eigenschaften": {
+    "Tags": "m4mGrip",
+    "M4mShow": "m4m_gr_elvi",
+    "M4mHide": "m4m_gr_default"
+   },
+   "effekte": [
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.03,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM4ModularGripHoles": {
+   "art": "griff",
+   "steckplatz": "griff",
+   "xml_steckplatz": "m4mGrip",
+   "modell_knoten": [
+    "Griff_Loch"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Lochgriff: seitlicher Rueckstoss -5 %",
+   "gewicht_kg": 0.1,
+   "handelswert": 200.0,
+   "eigenschaften": {
+    "Tags": "m4mGrip",
+    "M4mShow": "m4m_gr_holes",
+    "M4mHide": "m4m_gr_default"
+   },
+   "effekte": [
+    {
+     "name": "KickDegreesHorizontalMin",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMax",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM4ModularForegripVert": {
+   "art": "vordergriff",
+   "steckplatz": "vordergriff",
+   "xml_steckplatz": "m4mForegrip",
+   "modell_knoten": [
+    "Vordergriff_Vertikal"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Vertikaler Vordergriff: Rueckstoss -12 %, Handhabung +4 %, Marker Hand_L_Vordergriff_Vertikal",
+   "gewicht_kg": 0.2,
+   "handelswert": 400.0,
+   "eigenschaften": {
+    "Tags": "m4mForegrip",
+    "M4mShow": "m4m_fg_vert"
+   },
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.12,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.12,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMin",
+     "operation": "perc_add",
+     "wert": -0.12,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMax",
+     "operation": "perc_add",
+     "wert": -0.12,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.04,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM4ModularForegripAngled": {
+   "art": "vordergriff",
+   "steckplatz": "vordergriff",
+   "xml_steckplatz": "m4mForegrip",
+   "modell_knoten": [
+    "Vordergriff_Angewinkelt"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Angewinkelter Vordergriff: senkrechter Rueckstoss -6 %, Handhabung +6 %, Marker Hand_L_Vordergriff_Angewinkelt",
+   "gewicht_kg": 0.15,
+   "handelswert": 400.0,
+   "eigenschaften": {
+    "Tags": "m4mForegrip",
+    "M4mShow": "m4m_fg_angled"
+   },
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM4ModularMagLarge": {
+   "art": "magazin_gross",
+   "steckplatz": "magazin",
+   "xml_steckplatz": "m4mMag",
+   "modell_knoten": [
+    "Magazin_Gross"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Grosses Magazin: +10 Schuss (40), Nachladen -10 %, Handhabung -3 %",
+   "gewicht_kg": 0.3,
+   "handelswert": 500.0,
+   "eigenschaften": {
+    "Tags": "m4mMag",
+    "M4mShow": "m4m_mag_large",
+    "M4mHide": "m4m_mag_default"
+   },
+   "effekte": [
+    {
+     "name": "MagazineSize",
+     "operation": "base_add",
+     "wert": 10.0,
+     "einheit": "Patronen"
+    },
+    {
+     "name": "ReloadSpeedMultiplier",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.03,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM4ModularMagLight": {
+   "art": "magazin_leicht",
+   "steckplatz": "magazin",
+   "xml_steckplatz": "m4mMag",
+   "modell_knoten": [
+    "Magazin_Leicht"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Leichtmagazin: Nachladen +10 % schneller",
+   "gewicht_kg": 0.1,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Tags": "m4mMag",
+    "M4mShow": "m4m_mag_light",
+    "M4mHide": "m4m_mag_default"
+   },
+   "effekte": [
+    {
+     "name": "ReloadSpeedMultiplier",
+     "operation": "perc_add",
+     "wert": 0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM4ModularMuzzleBrake": {
+   "art": "muendungsbremse",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment,m4mMuzzle",
+   "modell_knoten": [
+    "Muendungsbremse"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Muendungsbremse: Rueckstoss -15 %, Marker Muendung_Muendungsbremse",
+   "gewicht_kg": 0.2,
+   "handelswert": 400.0,
+   "eigenschaften": {
+    "Tags": "barrelAttachment,m4mMuzzle",
+    "M4mShow": "m4m_mz_brake",
+    "M4mHide": "m4m_mz_fh",
+    "M4mMuzzleLen": "0.03519"
+   },
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMin",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMax",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM4ModularSuppressor": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment,m4mMuzzle",
+   "modell_knoten": [
+    "Schalldaempfer"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Schalldaempfer: leiser (gedaempfter Schuss-Ton), Schaden -10 %, Reichweite -20 %, Marker Muendung_Schalldaempfer",
+   "gewicht_kg": 0.4,
+   "handelswert": 800.0,
+   "eigenschaften": {
+    "Tags": "barrelAttachment,m4mMuzzle",
+    "M4mShow": "m4m_mz_supp",
+    "M4mHide": "m4m_mz_fh",
+    "M4mMuzzleLen": "0.08942"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "ak47_s_fire",
+    "Sound_loop": "ak47_s_fire",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modM4ModularSuppressorMono": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment,m4mMuzzle",
+   "modell_knoten": [
+    "Schalldaempfer_Mono"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Monocore-Schalldaempfer: leiser, Schaden -5 %, Reichweite -20 %, Handhabung -4 %, Marker Muendung_Schalldaempfer_Mono",
+   "gewicht_kg": 0.6,
+   "handelswert": 1000.0,
+   "eigenschaften": {
+    "Tags": "barrelAttachment,m4mMuzzle",
+    "M4mShow": "m4m_mz_mono",
+    "M4mHide": "m4m_mz_fh",
+    "M4mMuzzleLen": "0.13378"
+   },
+   "effekte": [
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.04,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "ak47_s_fire",
+    "Sound_loop": "ak47_s_fire",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modM4ModularTriggerFlat": {
+   "art": "abzug",
+   "steckplatz": "abzug",
+   "xml_steckplatz": "m4mTrigger",
+   "modell_knoten": [
+    "Abzugzunge_Flach"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Flachabzug: Kadenz +5 %, Streuung im Anschlag -3 %",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Tags": "m4mTrigger",
+    "M4mShow": "m4m_trg_flat",
+    "M4mHide": "m4m_trg_std"
+   },
+   "effekte": [
+    {
+     "name": "RoundsPerMinute",
+     "operation": "perc_add",
+     "wert": 0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.03,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  }
+ },
+ "grundspiel_anpassungen": {},
+ "varianten": {},
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Je Steckplatz genau ein Teil. Muendungsteile haengen am Knoten Muendungstraeger; ihre Lage gilt fuer den Keymod-Handschutz. Mit anderem Handschutz den Muendungstraeger um den Laufversatz nach vorn (-Z) schieben (Klassisch 0,04144 m, MK18 0,01397 m, DMR 0,14884 m), Muendungsmarker ebenso. Klassischer Handschutz hat keine Schiene und sperrt die Vordergriffe. Keine Visiere (Lords Mod: smallTopAttachments fehlt), Zielen ueber Kimme/Korn des Gehaeuses.",
+ "hinweis_marker": "Muendung/Kimme/Korn/Abzug aus Lords refs.json (gerechnet aus Laufachse und Laufspitzen). Hand_R, Hand_L, Vordergriff-Haende, Auswurf, Spannhebel geschaetzt.",
+ "fremdmarken": "Keine Herstellerschriftzuege bekannt; Teilenamen MK18/Keymod/Elvi sind Bauart-Bezeichnungen. Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Sketchfab 'Free M4 Modular Kit Gun' (Urheber/Lizenz im Kit nicht vermerkt): ROT vorsorglich bis geklaert, nur privat",
+  "texturen": "aus demselben Sketchfab-Paket (PBR, von Lord nach Spec/Gloss gewandelt): ROT vorsorglich",
+  "animationen": "7DtD-Grundspiel Tactical AR (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN), Werte von Lords M4 Block II"
+ }
+}

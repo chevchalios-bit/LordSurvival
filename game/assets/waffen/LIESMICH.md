@@ -60,3 +60,10 @@ Lord 6.12.: Jedes Anbauteil soll im Spiel seinen Zweck erfüllen. Schalldämpfer
 - Knoten: `Rahmen` (Gehäuse, Griff, Schaft), `Spannhebel_Teil`, `Magazinschacht` mit `Magazin_20` (Standard), `Magazin_30`, `Magazin_60`, `Magazin_Regenbogen`; `Handschutz_Standard` bzw. `Handschutz_Einhorn` mit `Einhorn_Horn`; `Muendungsbremse` (Standard) oder `Schalldaempfer`; `Zweibein`, `Lampe`, `Laser`, `Visier_Reflex/Holo/Punkt`.
 - 10 Anbauteile mit Lords Werten. Marker: `Visier_*_Punkt` je Visier, `Lichtpunkt_Lampe`, `Laserpunkt`, `Muendung_Schalldaempfer`. Hände und Abzug sind geschätzt.
 - Lords Mod hatte in der Ich-Sicht Izayo-Arme; diese sind nicht übernommen (ROT, Arme kommen von der neuen Spielfigur).
+
+## M4 Modular, Stand 6.12.2026
+- Knoten: `Gehaeuse` (Upper+Lower), `Ladehebel`, `Abzugzunge_Standard/_Flach`, `Handschutz_Keymod` (Standard) / `_Klassisch` / `_DMR` / `_MK18`, `Schaft_Klassisch` (Standard) / `_DMR` / `_LightV` / `_Rohr`, `Griff_Standard/_Elvi/_Loch`, `Vordergriff_Vertikal/_Angewinkelt`, `Magazinschacht` mit `Magazin` (30), `Magazin_Gross` (40), `Magazin_Leicht`, `Muendungstraeger` mit `Muendungsfeuerdaempfer` (Standard), `Muendungsbremse`, `Schalldaempfer`, `Schalldaempfer_Mono`.
+- Je Steckplatz genau ein Teil. Der Mündungsträger sitzt für den Keymod-Handschutz. Bei anderem Handschutz ihn (samt Mündungsmarkern) um den Laufversatz nach vorn (-Z) schieben: Klassisch 0,04144 m, MK18 0,01397 m, DMR 0,14884 m. Der klassische Handschutz hat keine Schiene und sperrt die Vordergriffe.
+- Keine Visiere (Lords Mod hat keine), Zielen über `Visier_Kimme`/`Visier_Korn`. Marker `Hand_L_Vordergriff_*` je Vordergriff, `Muendung_*` je Mündungsteil. Hände, Auswurf und Spannhebel geschätzt.
+- 16 Anbauteile mit Lords Werten. Kein Verschluss-Netz im Modell, die Staubschutzklappe ist starr.
+
