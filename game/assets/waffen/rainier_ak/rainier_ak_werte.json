@@ -323,17 +323,8 @@
    "platz": "bildschirm"
   },
   "Gluecksbringer": {
-   "platz": "gluecksbringer"
-  },
-  "Anhaenger_Hinten": {
    "platz": "gluecksbringer",
-   "standard": true,
-   "hinweis": "Rosenkranz+Federn am Schaft, im Original immer sichtbar, schwingt (RakSwing)"
-  },
-  "Anhaenger_Vorn": {
-   "platz": "gluecksbringer",
-   "standard": true,
-   "hinweis": "Rosenkranz vorn, im Original immer sichtbar, schwingt (RakSwing)"
+   "hinweis": "Rosenkranz mit Anhaengern hinten (Federn) und vorn; in Lords fertiger Mod nur mit modRainierAKCharm sichtbar, Anhaenger schwingen (RakSwing)"
   }
  },
  "anbauteile": {
@@ -524,7 +515,9 @@
    "steckplatz": "gluecksbringer",
    "xml_steckplatz": "rakCharm",
    "modell_knoten": [
-    "Gluecksbringer"
+    "Gluecksbringer",
+    "Anhaenger_Hinten",
+    "Anhaenger_Vorn"
    ],
    "variante": null,
    "farbe": null,

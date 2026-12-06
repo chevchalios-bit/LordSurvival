@@ -46,6 +46,8 @@ def lod1(anteil,endung):
     print('LOD', endung, vor, '->', nach)
     bpy.data.objects.remove(j)
 for a_,e_ in STUFEN: lod1(a_,e_)
+import os as _os
+if _os.environ.get("NUR_LOD"): print("NUR_LOD: fertig"); sys.exit(0)
 # ---------- Groesse/Mitte der Standardausstattung (Blender-Raum)
 pts=[o.matrix_world@mathutils.Vector(c) for o in std for c in o.bound_box]
 lo=mathutils.Vector([min(p[i] for p in pts) for i in range(3)]); hi=mathutils.Vector([max(p[i] for p in pts) for i in range(3)])

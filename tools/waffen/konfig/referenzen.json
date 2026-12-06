@@ -1,0 +1,16 @@
+{
+ "mg42": {"ok": false, "text": "Vorbild: MG 42, https://de.wikipedia.org/wiki/MG_42. Foto konnte in der Cloud nicht geladen werden (Proxy sperrt Wikipedia); Form gegen bekannte Merkmale geprüft (Laufmantel mit Kühlschlitzen, Kolben, Pistolengriff, Gurtkasten links), Länge 1,22 m = Original 1,22 m", "abgleich": "Modell direkt aus mg42.unity3d"},
+ "makarov_pm": {"ok": false, "text": "Vorbild: Makarow PM, https://de.wikipedia.org/wiki/Makarow_PM. Foto in der Cloud nicht ladbar (Proxy), Maße gegen Original geprüft", "abgleich": "identisch (10.920 Dreiecke, gleiche Hülle)"},
+ "malorian": {"ok": false, "text": "Fiktive Waffe (Malorian Arms 3516), kein echtes Foto möglich; Vorlage ist Lords Mod", "abgleich": "identisch (32.048 / 127.320 Dreiecke, gleiche Hülle)"},
+ "rainier_ak": {"ok": false, "text": "Fiktive AK-Abwandlung, Grundform AK-47 (https://de.wikipedia.org/wiki/AK-47); Foto in der Cloud nicht ladbar", "abgleich": "nach Korrektur identisch (Glücksbringer ist Anbauteil, loser Abzug ausgeblendet wie in der Mod)"},
+ "mp9": {"ok": false, "text": "Vorbild: B&T MP9, https://de.wikipedia.org/wiki/B%26T_MP9; Foto in der Cloud nicht ladbar", "abgleich": "identisch (34.132 / 371.249 Dreiecke). Im selben Bundle liegt zusätzlich die MP9-N, die kommt als eigene Waffe"},
+ "glock21": {"ok": false, "text": "Vorbild: Glock 21, https://en.wikipedia.org/wiki/Glock; Foto in der Cloud nicht ladbar", "abgleich": "identisch (78.780 / 207.701 Dreiecke)"},
+ "m1911": {"ok": false, "text": "Vorbild: Colt M1911, https://de.wikipedia.org/wiki/Colt_M1911; Foto in der Cloud nicht ladbar", "abgleich": "identisch (9.533 / 56.561 Dreiecke, Prefab M1911 in pistolen.unity3d)"},
+ "revolver357": {"ok": false, "text": "Vorbild: Revolver .357 Magnum (Modell nicht eindeutig); Foto in der Cloud nicht ladbar", "abgleich": "identisch (20.413 / 29.357 Dreiecke)"},
+ "mp5a5": {"ok": false, "text": "Vorbild: HK MP5A5, https://de.wikipedia.org/wiki/Heckler_%26_Koch_MP5; Foto in der Cloud nicht ladbar", "abgleich": "identisch (20.758 Dreiecke)"},
+ "p90": {"ok": false, "text": "Vorbild: FN P90, https://de.wikipedia.org/wiki/FN_P90; Foto in der Cloud nicht ladbar", "abgleich": "nach Korrektur identisch (50 Patronen im Magazin aus der Mod übernommen)"},
+ "fal": {"ok": false, "text": "Vorbild: FN FAL, https://de.wikipedia.org/wiki/FN_FAL; Foto in der Cloud nicht ladbar", "abgleich": "identisch (13.054 / 55.211 Dreiecke)"},
+ "m4modular": {"ok": false, "text": "Vorbild: M4-Karabiner, https://de.wikipedia.org/wiki/M4_(Karabiner); Foto in der Cloud nicht ladbar", "abgleich": "identisch (23.027 / 83.461 Dreiecke)"},
+ "svd": {"ok": false, "text": "Vorbild: Dragunow SWD, https://de.wikipedia.org/wiki/Dragunow-Scharfsch%C3%BCtzengewehr; Foto in der Cloud nicht ladbar", "abgleich": "identisch (70.836 / 128.678 Dreiecke)"},
+ "mossberg590": {"ok": false, "text": "Vorbild: Mossberg 590, https://en.wikipedia.org/wiki/Mossberg_500; Foto in der Cloud nicht ladbar", "abgleich": "nach Korrektur gleich (6 Kit-Zusatzvisiere entfernt, die nicht in der Mod sind); Lampen/Laser je bis 190 Dreiecke Abweichung bei Kleinflächen"}
+}

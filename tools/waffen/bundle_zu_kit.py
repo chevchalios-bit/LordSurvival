@@ -38,6 +38,8 @@ def tex_speichern(pptr, normal=False):
     if not pptr or not pptr.path_id: return None
     if pptr.path_id in texs: return texs[pptr.path_id]
     t = lies(pptr); name = t.m_Name; f = os.path.join(ziel, 'tex', name + '.png'); herkunft = 'bundle'
+    if os.environ.get('OHNE_TEX'):
+        texs[pptr.path_id] = {'name': name, 'datei': None, 'herkunft': 'ausgelassen'}; return texs[pptr.path_id]
     for d in kit_tex:
         k = os.path.join(d, name + '.png')
         if os.path.exists(k): shutil.copy(k, f); herkunft = 'kit_png'; break

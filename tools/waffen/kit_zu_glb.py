@@ -14,6 +14,7 @@ P=lambda *a: os.path.join(KIT,*a)
 G=lambda p: [round(float(x),5) for x in obj_zu_godot(p)]          # Kit-/Unity-Handle-Punkt (OBJ-Konvention der refs = Unity) -> Godot
 U=lambda p: [round(float(x),5) for x in unity_zu_godot(p)]
 pj=json.load(open(P(K['parts_json']))); parts=pj['parts'] if 'parts' in pj else pj
+parts=list(parts)+K.get('zusatz_teile',[])   # Teile, die im Kit liegen, aber nicht in parts.json stehen
 TEILDIR=P(K['parts_dir'])
 
 # ---------- Teile laden
@@ -338,8 +339,15 @@ def anbau_werte():
             gn=xp.split("'")[1]; ueb={}
             for o in ap.findall('item_property_overrides'):
                 if o.get('name') in ('*',K['item']): ueb.update({p.get('name'):p.get('value') for p in o.findall('property')})
-            if ueb or ap.findall('effect_group'):
+            wt=K.get('waffen_tag')   # Sammel-XML (zz_UL_LordWaffen): nur Gruppen, die diese Waffe betreffen
+            egs=[eg for eg in ap.findall('effect_group') if not wt or any(wt in (rq.get('tags') or '') for rq in eg.findall('requirement'))]
+            if ueb or egs:
                 gg=grund.setdefault(gn,{'waffe_aendert':{},'hinweis':cfg.get(gn,{}).get('wirkung')}); gg['waffe_aendert'].update(ueb)
+                for eg in egs:
+                    for te in eg.findall('triggered_effect'):
+                        a={k3:v for k3,v in te.attrib.items() if k3 in ('trigger','action','prefab','pos','transform_path','active','barrel')}
+                        if a.get('pos'): a['pos_godot']=[round(float(x)*(-1 if i==2 else 1),5) for i,x in enumerate(a['pos'].split(','))]
+                        gg.setdefault('ausloeser',[]).append(a)
     return out,grund
 mods_w,grund_w=anbau_werte()
 

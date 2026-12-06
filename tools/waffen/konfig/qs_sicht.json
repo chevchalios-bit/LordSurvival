@@ -1,0 +1,32 @@
+{
+ "mg42": {
+  "A4": [
+   true,
+   "Nah-, Anbau- und Ich-Bilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstandsprüfung 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten grau-blau, nicht schwarz; Brünierung und Holz lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Brünierter Stahl + Holzgriff, matt, kein Glühen."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Lauf MG34, Zweibein, Schalldämpfer je einzeln montiert; Gurtkasten links wie Vorbild."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Deckel zu, Gurtkasten dran, Spannhebel vorn."
+  ]
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 2622,
+  "Deckel": 802,
+  "Spannhebel": 312,
+  "Gurtkasten": 1245,
+  "Gurt": 1596,
+  "Lauf_MG42": 3518,
+  "Lauf_MG34": 1684,
+  "Zweibein": 760,
+  "Schalldaempfer": 1316
+ },
+ "dreiecke_standard": 10095,
+ "dreiecke_alle": 13855,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Deckel": [
+   0.0,
+   0.08745,
+   -0.04553
+  ],
+  "Spannhebel": [
+   0.04447,
+   0.03559,
+   0.09642
+  ],
+  "Gurtkasten": [
+   -0.11562,
+   0.03043,
+   0.00204
+  ],
+  "Gurt": [
+   -0.11562,
+   0.03043,
+   0.00204
+  ],
+  "Lauf_MG42": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Lauf_MG34": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Zweibein": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schalldaempfer": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   -0.00035,
+   0.0486,
+   -0.70509
+  ],
+  "Muendung_MG34": [
+   -0.00386,
+   0.04716,
+   -0.66166
+  ],
+  "Muendung_Schalldaempfer": [
+   -0.00072,
+   0.04812,
+   -0.86863
+  ],
+  "Visier_Kimme": [
+   -0.0072,
+   0.1247,
+   -0.1148
+  ],
+  "Visier_Korn": [
+   -0.0013,
+   0.1247,
+   -0.5727
+  ],
+  "Visier_Kimme_MG34": [
+   -0.0158,
+   0.14,
+   -0.0985
+  ],
+  "Visier_Korn_MG34": [
+   0.0001,
+   0.1257,
+   -0.5858
+  ],
+  "Visierpunkt_Reflex": [
+   0.0,
+   0.128,
+   0.16813
+  ],
+  "Visierpunkt_Zielfernrohr": [
+   0.0,
+   0.13444,
+   0.29575
+  ],
+  "Seitenmontage": [
+   -0.05,
+   0.048,
+   -0.375
+  ],
+  "Lichtpunkt_Lampe": [
+   -0.0499,
+   0.047,
+   -0.4886
+  ],
+  "Spannhebel_Griff": [
+   0.0657,
+   0.0236,
+   0.0779
+  ],
+  "Hand_L": [
+   0.0,
+   -0.004,
+   -0.19
+  ],
+  "Hand_L_Magazin": [
+   -0.10157,
+   -0.03078,
+   -0.00711
+  ],
+  "Abzug": [
+   0.0,
+   -0.02,
+   0.125
+  ],
+  "Auswurf": [
+   0.0,
+   -0.01,
+   0.06
+  ],
+  "Hand_R": [
+   0.0,
+   -0.08179,
+   0.16107
+  ]
+ },
+ "texturen": [
+  "mg42_MG42_Ammo_albedo.png",
+  "mg42_MG42_Ammo_orm.png",
+  "mg42_MG42_Ammo_normal_gl.png",
+  "mg42_MG42_Gun_albedo.png",
+  "mg42_MG42_Gun_orm.png",
+  "mg42_MG42_Gun_normal_gl.png",
+  "mg42_MG42_Barrel_albedo.png",
+  "mg42_MG42_Barrel_orm.png",
+  "mg42_MG42_Barrel_normal_gl.png",
+  "mg42_MG42_Barrel34_albedo.png",
+  "mg42_MG42_Barrel34_orm.png",
+  "mg42_MG42_Barrel34_normal_gl.png",
+  "mg42_MG42_Silencer_albedo.png",
+  "mg42_MG42_Silencer_orm.png"
+ ],
+ "animationen": {
+  "nachladen": 5.0
+ }
+}

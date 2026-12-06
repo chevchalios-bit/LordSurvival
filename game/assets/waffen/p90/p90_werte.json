@@ -1032,7 +1032,32 @@
     "SideRotation": "0,0,-90",
     "SideScale": "1,1,1"
    },
-   "hinweis": "Grundspiel-Lampe links am Visiergehaeuse, Licht ab Marker Lichtpunkt_Seite"
+   "hinweis": "Grundspiel-Lampe links am Visiergehaeuse, Licht ab Marker Lichtpunkt_Seite",
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "-0.0449,0.0695,-0.0114",
+     "pos_godot": [
+      -0.0449,
+      0.0695,
+      0.0114
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "-0.0449,0.0695,-0.0114",
+     "active": "false",
+     "pos_godot": [
+      -0.0449,
+      0.0695,
+      0.0114
+     ]
+    }
+   ]
   }
  },
  "varianten": {},
