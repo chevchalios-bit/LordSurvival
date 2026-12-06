@@ -187,7 +187,7 @@ public static class Art
         get
         {
             if (_water != null) return _water;
-            _water = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/water.gdshader") };
+            _water = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/water_t7.gdshader") };
             NoiseTexture2D N(float f, int seed)
             {
                 var n = new FastNoiseLite { Frequency = f, FractalOctaves = 4, FractalGain = 0.45f, Seed = seed, NoiseType = FastNoiseLite.NoiseTypeEnum.SimplexSmooth };
