@@ -67,3 +67,13 @@ Im Code bestätigt erledigt: **A7** (Einzelstücke mit Qualität 1–6, Zustand,
 | Nr | Prio | Kapitel / Zeile | Befund | Korrektur |
 |---|---|---|---|---|
 | QS-A12 | P1 | 06 Gegenstände, Z. 329 („Typ, Instanz, … Qualität, Zustand … erhalten“); 02 Tod, Z. 161 | Vom Bau-Thread selbst gemeldet: Der Rucksack an der Todesstelle speichert nur Mengen, Werkzeuge kommen mit Standardqualität „einfach“ zurück. Qualität und Zustand gehen beim Tod verloren | Einzelstücke (Qualität, Zustand) im Rucksack mitspeichern; Test Tod → Aufnehmen → gleiche Stücke |
+
+## Nachprüfung M2-0.29.0-cp (`763d6ec`, 06.12.2026)
+
+Im Code bestätigt: **A12** (Rucksack speichert Einzelstücke), **Blutmond** nach Kap. 10, Z. 471 (`Actors/BloodMoon.cs`: Intervall 7 und Zufallsfenster ±1 getrennt, Warnung 18 Uhr, Nacht 22–4 Uhr aus der Weltuhr, Gruppenstufe beim Beginn, Budget, Höchstzahl, Wellen, Ersatzspawns ohne Doppelzählung, `DoneDay` gegen Doppelstart, eigener Zeitplan neben 10b).
+
+| Nr | Prio | Kapitel / Zeile | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-B7 | P1 | Priorität, Z. 51; 13f, Z. 1111 und 1115 | Als Nächstes sind Fahrzeuge (M3) geplant. Laut v17 beginnt M3 erst, wenn Welt, Gebäude und Zombies **spielbar abgenommen** sind, also am Referenz-PC gespielt und nach 10d gemessen. Seit M2-0.3.0 ist kein Stand auf dem PC gespielt oder gemessen worden | Entscheidung des Auftraggebers: erst Begehung/Messung am PC oder Fahrzeuge jetzt; im zweiten Fall Abweichung in der nächsten Fassung des Masterdokuments festhalten |
+| QS-C1 | P2 | 10c Einstellungen, Z. 541 | Blutmond-Intervall, Fenster, Budget und Höchstzahl sind feste Konstanten | in Welteinstellungen einstellbar machen |
+| QS-C2 | P2 | 10 Blutmond, Z. 471 | Blutmondgegner folgen nicht in Bunker (vom Bau-Thread selbst gemeldet); Koop-Gruppenstufe erst mit M7 | auf dem Board führen |
