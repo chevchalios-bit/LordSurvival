@@ -145,7 +145,7 @@ public partial class ShapeMenu : UiWindow
     /// <summary>Für die Vorschau: Kategorie (Name aus Blocks.Categories), Gruppe und Material wählen.</summary>
     public void ShowCategory(string cat, string group, BMat mat)
     {
-        _cat = Math.Max(0, Array.FindIndex(Cats, c => c.cat == cat));
+        _cat = cat == null ? 0 : Math.Max(0, Array.FindIndex(Cats, c => c.cat == cat));
         _group = group; _mat = mat; _page = 0;
         var first = ShownShapes().FirstOrDefault();
         _shape = first;
@@ -197,7 +197,7 @@ public partial class ShapeMenu : UiWindow
     {
         var c = Cats[_cat];
         return c.name == "Gemerkt" ? Enumerable.Range(0, Blocks.Count).Where(i => _h.Favorites.Contains(i))
-            : c.cat == null ? Enumerable.Range(0, Blocks.LegacyCount)
+            : c.cat == null ? Enumerable.Range(0, Blocks.Count)
             : Enumerable.Range(0, Blocks.Count).Where(i => Blocks.All[i].Cat == c.cat);
     }
 
@@ -219,7 +219,7 @@ public partial class ShapeMenu : UiWindow
         var shapes = ShownShapes().ToList();
         // Gruppenreiter
         ClearChildren(_groups);
-        var groups = _find.Length > 0 ? new List<string>() : CatShapes().Select(i => Blocks.All[i].Group).Distinct().ToList();
+        var groups = _find.Length > 0 || Cats[_cat].cat == null ? new List<string>() : CatShapes().Select(i => Blocks.All[i].Group).Distinct().ToList();   // „Alle“: ohne Gruppenreiter (über 100 Gruppen)
         _groups.Visible = groups.Count > 1;
         if (groups.Count > 1)
         {
@@ -233,8 +233,10 @@ public partial class ShapeMenu : UiWindow
         _cells.Clear();
         int known = shapes.Count(s => _h.Known(s, _mat));
         GridContainer grid = null; string cur = "\0";
-        bool heads = _group == null && (groups.Count > 1 || _find.Length > 0);
-        foreach (var s in shapes.Skip(_page * PerPage).Take(PerPage))
+        var onPage = shapes.Skip(_page * PerPage).Take(PerPage).ToList();
+        int gOnPage = onPage.Select(x => Blocks.All[(int)x].Group).Distinct().Count();
+        bool heads = _group == null && groups.Count > 1 && onPage.Count >= gOnPage * 4;   // kleine Gruppen: durchgehendes Raster (QS 6.12.)
+        foreach (var s in onPage)
         {
             var g = Blocks.All[(int)s].Group;
             if (grid == null || (heads && g != cur))
@@ -283,7 +285,7 @@ public partial class ShapeMenu : UiWindow
         bool kn = _h.Known(s, m);
         int n = _h.Have(s, m);
         var (tex, pic, tint) = Look(s, m);
-        var slot = new ShapeCell(Cell) { CanDrag = false, Dim = !kn, Selected = s == _shape && m == _mat, Tex = tex, Pic = pic, Tint = kn ? tint : new Color(tint, 0.35f) };
+        var slot = new ShapeCell(Cell) { CanDrag = false, Dim = !kn, Selected = s == _shape && m == _mat, Tex = tex, Pic = pic, Tint = kn ? tint : new Color(tint, 0.35f), SizeText = SizeLabel(s) };
         slot.Set(null, 0);
         slot.Background = s == _shape && m == _mat ? UiStyle.AccentDark : null;
         slot.CountText = n > 0 ? n.ToString() : null;
@@ -343,14 +345,43 @@ public partial class ShapeMenu : UiWindow
         public Texture2D Tex;
         public Color Tint = Colors.White;
         public bool Pic;   // gerendertes Blockbild (füllt das Fach) statt Strichsymbol
+        public string SizeText;   // Neigung oder Maß (B×H×T in Blöcken), weil das Bild jede Form bildfüllend zeigt
         public ShapeCell(float size) : base(size) { }
         public override void _Draw()
         {
             base._Draw();
-            if (Tex == null) return;
-            float s = Size.X * (Pic ? 0.86f : 0.62f);
-            DrawTextureRect(Tex, new Rect2((Size.X - s) / 2, (Size.Y - s) / 2 - 2, s, s), false, Tint);
+            if (Tex != null)
+            {
+                float s = Size.X * (Pic ? 0.8f : 0.62f);
+                DrawTextureRect(Tex, new Rect2((Size.X - s) / 2, (Size.Y - s) / 2 + 3, s, s), false, Tint);
+            }
+            if (!string.IsNullOrEmpty(SizeText))
+            {
+                var f = UiStyle.CondBold;
+                DrawStringOutline(f, new Vector2(5, 14), SizeText, HorizontalAlignment.Left, Size.X - 22, 12, 3, new Color(0, 0, 0, 0.8f));
+                DrawString(f, new Vector2(5, 14), SizeText, HorizontalAlignment.Left, Size.X - 22, 12, UiStyle.Ink);
+            }
         }
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex Deg = new(@"(\d+(?:,\d+)?)\s*°");
+    /// <summary>Feldbeschriftung: Neigung aus dem Namen (Dachplatten, Rampen), sonst Maß in Blöcken B×H×T.</summary>
+    public static string SizeLabel(BShape s)
+    {
+        var d = Blocks.All[(int)s];
+        var m = Deg.Match(d.Name);
+        if (m.Success) return m.Groups[1].Value + "°";
+        var (a, b) = Blocks.Bounds((int)s, Vector3.Zero, 0);
+        var z = b - a;
+        return $"{Frac(z.X)}×{Frac(z.Y)}×{Frac(z.Z)}";
+    }
+
+    private static string Frac(float v)
+    {
+        int e = (int)Math.Round(v * 8);
+        int whole = e / 8, r = e % 8;
+        string f = r switch { 1 => "⅛", 2 => "¼", 3 => "⅜", 4 => "½", 5 => "⅝", 6 => "¾", 7 => "⅞", _ => "" };
+        return whole == 0 ? (f == "" ? "0" : f) : whole + f;
     }
 
     /// <summary>Bildname des Blocks im Bildstudio: bau_&lt;material&gt;_&lt;form&gt; (wie die Bauteil-Gegenstände).</summary>

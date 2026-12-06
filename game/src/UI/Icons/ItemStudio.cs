@@ -64,7 +64,7 @@ public partial class ItemStudio : Node
 
         ApplyDetail();
         var ids = new List<string>(Models.Keys);
-        if (_formen != null) { ids.Clear(); foreach (var k in Blocks.Keys) ids.Add($"bau_{_formen}_{k}"); }
+        if (_formen != null) { ids.Clear(); foreach (var k in Blocks.Keys) ids.Add($"bau_{_formen}_{k}"); GD.Print($"Bildstudio: {Blocks.Count} Formen im Katalog"); }   // Form füllt das Bild (QS 6.12.), Größe steht als Zahl im Menü
         foreach (var m in System.Linq.Enumerable.Append(System.Linq.Enumerable.Take(Blocks.Keys, Blocks.LegacyCount), "satz")) foreach (var mat in BlockMats.Keys) ids.Add($"bau_{mat}_{m}");
         int n = 0;
         foreach (var id in ids)
@@ -73,8 +73,6 @@ public partial class ItemStudio : Node
             _root = new Node3D();
             _vp.AddChild(_root);
             if (id.StartsWith("bau_")) BuildBlock(id); else Models[id](this);
-            if (_formen != null)   // fester Würfelrahmen: Größen bleiben vergleichbar (Platte wirkt dünn, nicht bildfüllend)
-                Add(new BoxMesh { Size = Vector3.One }, new StandardMaterial3D { Transparency = BaseMaterial3D.TransparencyEnum.Alpha, AlbedoColor = new Color(0, 0, 0, 0), ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded }, Vector3.Zero).CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
             Frame(id);
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
@@ -294,7 +292,7 @@ public partial class ItemStudio : Node
 
     private static readonly Dictionary<string, (string scan, float metal, string tint)> BlockMats = new()
     {
-        ["holz"] = ("holz_flaked_wood_planks_tg2ldb2bw", 0f, "ffffff"),
+        ["holz"] = ("holz_wooden_planks_tiynbcjbw", 0f, "ffffff"),   // braunes Brettholz (QS 6.12.: rot gestrichen las sich als Ziegel)
         ["blech"] = ("metall_dirty_corrugated_metal_sheet_vcenefcew", 0.2f, "a9aba8"),
         ["beton"] = ("beton_raw_concrete_rlmuvjp0", 0f, "ffffff"),
         ["ziegel"] = ("ziegel_rough_brick_wall_vh2pddg", 0f, "ffffff"),
