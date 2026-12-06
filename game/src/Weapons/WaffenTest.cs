@@ -72,11 +72,12 @@ public static class WaffenTest
         void F(Node n) { if (n is Skeleton3D s) sk = s; foreach (var c in n.GetChildren()) F(c); }
         F(root);
         var ik = new ArmRig(sk);
+        WeaponRig.LoadClipGrips(ik);
         var sh = ik.R.GUp.Origin;
-        var grip = new Transform3D(new Basis(Vector3.Up, Mathf.Pi * 0.5f), sh + new Vector3(-0.05f, -0.25f, 0.45f));
-        ik.Solve(ik.R, grip, 0f, "stiel");
+        var grip0 = new Transform3D(new Basis(Vector3.Up, Mathf.Pi * 0.5f), sh + new Vector3(-0.05f, -0.25f, 0.45f));
+        var grip = ik.Solve(ik.R, grip0, 0f, "stiel");
         Transform3D G(int b) { var t = sk.GetBonePose(b); int p = sk.GetBoneParent(b); return p < 0 ? t : G(p) * t; }
-        // Mittel- und Endglieder der vier Finger: Abstand zur Stielachse zwischen 1,8 und 4 cm (Stiel 1,6 cm + Fingerdicke)
+        // Gelenkmitten von Mittel- und Endgliedern: 1,8–4,5 cm von der Stielachse (Stiel 3 cm, Fingerdicke 1,6–2,4 cm; Hautkontakt misst die Animations-Regie)
         float lo = 1f, hi = 0f;
         foreach (var f in new[] { "index", "middle", "ring", "pinky" })
             foreach (var j in new[] { "02", "03" })
@@ -86,7 +87,7 @@ public static class WaffenTest
                 lo = Mathf.Min(lo, r); hi = Mathf.Max(hi, r);
             }
         root.Free();
-        bool ok = lo > 0.018f && hi < 0.04f;
+        bool ok = lo > 0.018f && hi < 0.045f;
         return (ok, $"{WeaponDefs.All.Count()} Waffen mit Griffpose, Fingerglieder {lo * 100:0.0}–{hi * 100:0.0} cm von der Stielachse");
     }
 
@@ -104,17 +105,20 @@ public static class WaffenTest
         var sh = ik.R.GUp.Origin;
         var grip = new Transform3D(new Basis(Vector3.Up, Mathf.Pi * 0.5f), sh + new Vector3(-0.05f, -0.25f, 0.45f));
         var sw = Stopwatch.StartNew();
-        for (int i = 0; i < 1000; i++) ik.Solve(ik.R, grip, 62f);
+        Transform3D actual = grip;
+        for (int i = 0; i < 1000; i++) actual = ik.Solve(ik.R, grip, 62f);
+        float wrist = ik.LastWristDegClamped;
         double us = sw.Elapsed.TotalMilliseconds;   // 1000 Lösungen in ms = µs je Lösung
         // Lage der Hand aus den gesetzten Posen von Hand zurückrechnen
         Transform3D G(int b) { var t = sk.GetBonePose(b); int p = sk.GetBoneParent(b); return p < 0 ? t : G(p) * t; }
         var hand = G(ik.R.Hand);
         var m = hand.Basis.Orthonormalized() * ik.R.GHand.Basis.Orthonormalized().Inverse();
         var palm = hand.Origin + m * (ik.R.Palm - ik.R.GHand.Origin);
-        float err = (palm - grip.Origin).Length();
-        float ang = (m * ik.R.GripRest.Y).AngleTo(grip.Basis.Y);
+        // Die Hand sitzt auf der zurückgegebenen Grifflage (die Waffe folgt ihr), Handgelenk höchstens 25°
+        float err = (palm - actual.Origin).Length();
+        float ang = (m * ik.R.GripRest.Y).AngleTo(actual.Basis.Y);
         root.Free();
-        return (err < 0.01f && ang < 0.05f && us < 50, $"Abstand Griff {err * 1000:0.0} mm, Winkel {Mathf.RadToDeg(ang):0.0}°, {us:0.0} µs je Arm");
+        return (err < 0.01f && ang < 0.05f && wrist <= 25.01f && us < 50, $"Abstand Griff {err * 1000:0.0} mm, Winkel {Mathf.RadToDeg(ang):0.0}°, Handgelenk {wrist:0}°, {us:0.0} µs je Arm");
     }
 
     private static (bool, string) BeltTest()

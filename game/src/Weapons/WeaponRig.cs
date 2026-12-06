@@ -46,6 +46,12 @@ public partial class WeaponRig : Node3D
     private Node3D _model, _gripR, _gripL;
     /// <summary>Griffmarker der Hände (für Vorschau und spätere Effekte), GripL null bei einhändig.</summary>
     public Node3D GripR => _gripR; public Node3D GripL => _gripL;
+    /// <summary>Gewünschte Handgelenk-Abwinkelung der letzten Lösung (Grad, vor Begrenzung) für Prüfungen.</summary>
+    public float WristR, WristL;
+    public Vector3? DebugLageStiel, DebugLageFlaeche;
+    public float? DebugDrehung;
+    /// <summary>Lage der Waffe relativ zum Rig nach der Lösung (für das Einmessen der Haltelagen).</summary>
+    public Transform3D WeaponLocal => _weapon.Transform;
     private readonly Node3D _virtR = new() { Name = "FaustR" }, _virtL = new() { Name = "FaustL" }, _restL = new() { Name = "RuheL" };
     private string _curId = "\0", _wantId;
     private float _equip = 0f;     // 0 weg, 1 bereit
@@ -146,7 +152,7 @@ public partial class WeaponRig : Node3D
         _virtL.Transform = new Transform3D(FistBasis(1f), FistL);
     }
 
-    private static readonly Vector3 FistL = new(-0.16f, -0.17f, -0.37f);
+    private static readonly Vector3 FistL = new(-0.15f, -0.09f, -0.3f);
     /// <summary>Faust: Zeigefinger vorn oben, Handfläche zur Mitte (side -1 rechts, +1 links).</summary>
     private static Basis FistBasis(float side)
     {
@@ -247,7 +253,7 @@ public partial class WeaponRig : Node3D
         ["quer"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.30f, new Vector3(0.10f, 0.05f, 0.08f), new Vector3(-30, -65, -25)), (0.46f, new Vector3(-0.08f, -0.01f, -0.12f), new Vector3(-55, 45, 5)), (0.62f, new Vector3(-0.17f, -0.06f, -0.03f), new Vector3(-55, 90, 20)), (1f, Vector3.Zero, Vector3.Zero) },
         ["schraeg"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.28f, new Vector3(0.10f, 0.12f, 0.08f), new Vector3(25, -50, -35)), (0.44f, new Vector3(-0.07f, -0.07f, -0.13f), new Vector3(-60, 35, 10)), (0.6f, new Vector3(-0.14f, -0.15f, -0.04f), new Vector3(-75, 65, 20)), (1f, Vector3.Zero, Vector3.Zero) },
         ["oben"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.34f, new Vector3(-0.02f, 0.17f, 0.12f), new Vector3(45, -8, -8)), (0.52f, new Vector3(-0.05f, -0.10f, -0.14f), new Vector3(-70, 4, 0)), (0.66f, new Vector3(-0.05f, -0.2f, -0.06f), new Vector3(-95, 5, 4)), (1f, Vector3.Zero, Vector3.Zero) },
-        ["stoss"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.25f, new Vector3(0.02f, -0.02f, 0.07f), new Vector3(4, 0, 0)), (0.42f, new Vector3(-0.05f, 0.03f, -0.24f), new Vector3(-4, 6, 0)), (0.58f, new Vector3(-0.05f, 0.02f, -0.22f), new Vector3(-4, 6, 0)), (1f, Vector3.Zero, Vector3.Zero) },
+        ["stoss"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.25f, new Vector3(0.02f, -0.02f, 0.07f), new Vector3(4, 0, 0)), (0.42f, new Vector3(-0.09f, 0.07f, -0.34f), new Vector3(-6, 8, 0)), (0.58f, new Vector3(-0.09f, 0.06f, -0.32f), new Vector3(-6, 8, 0)), (1f, Vector3.Zero, Vector3.Zero) },
     };
 
     private static (Vector3 p, Vector3 r) Sample((float t, Vector3 p, Vector3 r)[] k, float u)
@@ -275,6 +281,15 @@ public partial class WeaponRig : Node3D
         var offP = _swayPos.X + _movePos.X + _land.X + sp + new Vector3(0.03f, -0.32f, 0.05f) * e;
         var offR = _swayRot.X + _moveRot.X + new Vector3(Mathf.DegToRad(sr.X), Mathf.DegToRad(sr.Y), Mathf.DegToRad(sr.Z)) + new Vector3(Mathf.DegToRad(-55f), Mathf.DegToRad(10f), 0) * e;
         var hold = Basis.FromEuler(new Vector3(Mathf.DegToRad(rotDeg.X), Mathf.DegToRad(rotDeg.Y), Mathf.DegToRad(rotDeg.Z)));
+        var lageS = DebugLageStiel ?? Def.GriffStiel; var lageF = DebugLageFlaeche ?? Def.GriffFlaeche;
+        if (DebugRot == null && lageS is Vector3 st && lageF is Vector3 fl)
+        {
+            // Lage über die Hand vorgeben: Griffrahmen (Y Stiel, Z Handfläche → Stiel), Waffe = Rahmen · Marker⁻¹
+            var y = st.Normalized(); var z = (fl - y * fl.Dot(y)).Normalized();
+            var frame = new Basis(y.Cross(z), y, z);
+            var marker = (_weapon.GlobalBasis.Orthonormalized().Inverse() * _gripR.GlobalBasis.Orthonormalized()).Orthonormalized();
+            hold = frame * marker.Inverse();
+        }
         _weapon.Transform = new Transform3D(Basis.FromEuler(offR) * hold, pos + offP);
         if (!_weapon.Transform.IsFinite()) GD.PrintErr($"WAFFE NaN offP={offP} offR={offR} sway={_swayPos.X}/{_swayRot.X} move={_movePos.X}/{_moveRot.X} land={_land.X} sp={sp}");
         // linke Faust bewegt sich mit, beim Schlag der linken Faust führt sie
@@ -289,7 +304,7 @@ public partial class WeaponRig : Node3D
     }
 
     /// <summary>Griffposen 1:1 aus Clips der Animations-Regie (data/griffe.json, Abschnitt "clips").</summary>
-    private static void LoadClipGrips(ArmRig ik)
+    public static void LoadClipGrips(ArmRig ik)
     {
         using var f = FileAccess.Open("res://data/griffe.json", FileAccess.ModeFlags.Read);
         if (f == null) return;
@@ -327,9 +342,19 @@ public partial class WeaponRig : Node3D
         var inv = _sk.GlobalTransform.AffineInverse();
         float curl = Def.Klasse == "faust" ? 68f : 62f;
         string pose = Def.Griff;
-        _ik.Solve(_ik.R, inv * _gripR.GlobalTransform, curl, pose);
+        _ik.ExtraTwistDeg = DebugDrehung ?? Def.Drehung;
+        var actualR = _ik.Solve(_ik.R, inv * _gripR.GlobalTransform, curl, pose);
+        // Handgelenk begrenzt: Waffe folgt der Hand (Griffmarker auf die erreichte Lage)
+        var want = _sk.GlobalTransform * actualR;
+        var markerInWeapon = _weapon.GlobalTransform.AffineInverse() * _gripR.GlobalTransform;
+        _weapon.GlobalTransform = want * markerInWeapon.AffineInverse();
+        WristR = _ik.LastWristDeg;
         var l = _gripL ?? _restL;
-        _ik.Solve(_ik.L, inv * l.GlobalTransform, _gripL == null ? 25f : curl, _gripL == null ? null : pose);
+        _ik.ExtraTwistDeg = Def.DrehungL;
+        var actualL = _ik.Solve(_ik.L, inv * l.GlobalTransform, _gripL == null ? 25f : curl, _gripL == null ? null : pose);
+        WristL = _ik.LastWristDeg;
+        _ik.ExtraTwistDeg = 0f;
+        if (l == _virtL) _virtL.GlobalTransform = _sk.GlobalTransform * actualL;   // linke Faust folgt der begrenzten Hand
         if (OS.HasEnvironment("LS_WAFFEN_DEBUG") && Engine.GetProcessFrames() % 30 == 0) GD.Print("FINGER ", Def.Id, " ", _ik.Debug(_ik.R));
     }
 

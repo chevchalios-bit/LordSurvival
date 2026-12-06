@@ -77,7 +77,15 @@ public sealed class ArmRig
         return _src;
     }
 
-    public static bool HasPose(string name) => name != null && Sources().ContainsKey(name);
+    public static bool HasPose(string name)
+    {
+        if (name == null) return false;
+        if (Sources().ContainsKey(name)) return true;
+        using var f = FileAccess.Open("res://data/griffe.json", FileAccess.ModeFlags.Read);
+        if (f == null) return false;
+        using var doc = System.Text.Json.JsonDocument.Parse(f.GetAsText());
+        return doc.RootElement.TryGetProperty("clips", out var c) && c.TryGetProperty(name, out _);
+    }
 
     /// <summary>Rechnet eine Quellpose auf das Skelett um: jedes Fingerglied wird per kürzestem Bogen
     /// auf die Quellrichtung im anatomischen Handrahmen gedreht (Hand in Ruhelage).</summary>
@@ -352,7 +360,19 @@ public sealed class ArmRig
     }
 
     /// <summary>Legt eine Hand auf den Griff (Skelettraum). curl in Grad je Fingerglied.</summary>
-    public void Solve(Side d, Transform3D grip, float curl, string pose = null)
+    /// <summary>Größte Abwinkelung des Handgelenks (Beugen/Seitneigen) in Grad; Rest übernimmt die Waffe.</summary>
+    public float WristLimitDeg = 25f;
+    /// <summary>Größte Unterarmdrehung (Pronation/Supination) gegenüber der Ruhelage in Grad.</summary>
+    public float TwistLimitDeg = 95f;
+    /// <summary>Abwinkelung des Handgelenks der letzten Lösung in Grad (vor der Begrenzung).</summary>
+    public float LastWristDeg, LastWristDegClamped;
+    /// <summary>Zusätzliche Unterarmdrehung (Grad, positiv = Pronation) für die nächste Lösung, Hand dreht mit.</summary>
+    public float ExtraTwistDeg;
+
+    /// <summary>Legt eine Hand auf den Griff (Skelettraum) und gibt die tatsächlich erreichte Grifflage zurück.
+    /// Unterarmdrehung wandert in den Unterarm, das Handgelenk biegt höchstens WristLimitDeg ab; den Rest muss
+    /// die Waffe mitgehen (WeaponRig setzt sie auf die zurückgegebene Lage).</summary>
+    public Transform3D Solve(Side d, Transform3D grip, float curl, string pose = null)
     {
         GripPose gp = null;
         if (pose != null) d.Poses.TryGetValue(pose, out gp);
@@ -381,9 +401,34 @@ public sealed class ArmRig
         var low1 = Frame(W - E, side1);
         var lowB = low1 * low0.Transposed() * d.GLow.Basis;
 
+        // Handgelenk: Drehung um die Unterarmachse in den Unterarm, Abwinkelung begrenzen
+        var rel0 = (d.GLow.Basis.Orthonormalized().Inverse() * d.GHand.Basis.Orthonormalized()).GetRotationQuaternion();
+        var lowN = lowB.Orthonormalized();
+        var relD = (lowN.Inverse() * handB.Orthonormalized()).GetRotationQuaternion();
+        var delta = (relD * rel0.Inverse()).Normalized();
+        var axis = (lowN.Inverse() * (W - E)).Normalized();
+        var proj = axis * new Vector3(delta.X, delta.Y, delta.Z).Dot(axis);
+        var twist = new Quaternion(proj.X, proj.Y, proj.Z, delta.W);
+        twist = twist.LengthSquared() < 1e-10f ? Quaternion.Identity : twist.Normalized();
+        float tAng = 2f * MathF.Acos(Math.Clamp(MathF.Abs(twist.W), 0f, 1f));
+        float tMax = Mathf.DegToRad(TwistLimitDeg);
+        var twistC = tAng > tMax ? Quaternion.Identity.Slerp(twist, tMax / tAng) : twist;
+        var swing = (twistC.Inverse() * delta).Normalized();          // Rest relativ zum gedrehten Unterarm
+        float sAng = 2f * MathF.Acos(Math.Clamp(MathF.Abs(swing.W), 0f, 1f));
+        LastWristDeg = Mathf.RadToDeg(sAng);
+        float lim = Mathf.DegToRad(WristLimitDeg);
+        if (sAng > lim) swing = Quaternion.Identity.Slerp(swing, lim / sAng);
+        LastWristDegClamped = Mathf.Min(LastWristDeg, WristLimitDeg);
+        float ex = Mathf.DegToRad(ExtraTwistDeg);
+        lowB = lowB * new Basis(twistC * new Quaternion(axis, ex));
+        handB = (lowB.Orthonormalized() * new Basis(swing * rel0)).Scaled(d.GHand.Basis.Scale);
+
         Sk.SetBonePoseRotation(d.Up, (d.GClav.Basis.Inverse() * upB).GetRotationQuaternion());
         Sk.SetBonePoseRotation(d.Low, (upB.Inverse() * lowB).GetRotationQuaternion());
         Sk.SetBonePoseRotation(d.Hand, (lowB.Inverse() * handB).GetRotationQuaternion());
+
+        var m2 = handB.Orthonormalized() * d.GHand.Basis.Orthonormalized().Inverse();
+        var actual = new Transform3D(m2 * gripRest, W + m2 * (palmPt - d.GHand.Origin));
 
         if (gp != null)
         {
@@ -399,10 +444,11 @@ public sealed class ArmRig
                 }
                 GD.Print(sb.ToString());
             }
-            return;
+            return actual;
         }
         float rad = Mathf.DegToRad(curl);
         for (int i = 0; i < d.Fingers.Length; i++)
             Sk.SetBonePoseRotation(d.Fingers[i], new Quaternion(d.FingerAxis[i], rad * d.FingerScale[i]) * d.FingerRest[i]);
+        return actual;
     }
 }

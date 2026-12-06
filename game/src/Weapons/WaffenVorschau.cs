@@ -67,6 +67,55 @@ public partial class WaffenVorschau : Node3D
 
     private void Plan()
     {
+        if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--lage-suchen") >= 0)
+        {
+            // Stielrichtung und Handfläche suchen, bei denen das Handgelenk (rechts, dann links) fast gerade bleibt
+            float n1 = 0.3f;
+            foreach (var id in (OS.GetEnvironment("LS_LAGE") is { Length: > 0 } ll ? ll.Split(",") : new[] { "faust", "rohr", "axt" }))
+            {
+                var w = id;
+                At(n1, () => { _item = w; _rig.DebugHalt = null; _rig.DebugRot = null; });
+                n1 += 0.6f;
+                for (int a = 0; a < 12; a++)
+                    for (int b = 0; b < 5; b++)
+                        for (int cc = 0; cc < 6; cc++)
+                        {
+                            float az = a * Mathf.Tau / 12f, el = Mathf.DegToRad(10 + b * 18), rr = cc * Mathf.Tau / 6f;
+                            var st = new Vector3(Mathf.Cos(el) * Mathf.Sin(az), Mathf.Sin(el), Mathf.Cos(el) * Mathf.Cos(az));
+                            var t1 = st.Cross(Vector3.Forward).Normalized(); var t2 = st.Cross(t1);
+                            var fl = t1 * Mathf.Cos(rr) + t2 * Mathf.Sin(rr);
+                            At(n1, () => { _rig.DebugLageStiel = st; _rig.DebugLageFlaeche = fl; });
+                            At(n1 + 0.05f, () => GD.Print($"LAGE {w} stiel [{st.X:0.00}, {st.Y:0.00}, {st.Z:0.00}] flaeche [{fl.X:0.00}, {fl.Y:0.00}, {fl.Z:0.00}] R {_rig.WristR:0} L {_rig.WristL:0}"));
+                            n1 += 0.0667f;
+                        }
+                At(n1, () => { _rig.DebugLageStiel = null; _rig.DebugLageFlaeche = null; });
+                n1 += 0.2f;
+            }
+            At(n1, () => GetTree().Quit());
+            return;
+        }
+        if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--halt-einmessen") >= 0)
+        {
+            // Haltelage so einmessen, dass das Handgelenk gerade bleibt: Waffe folgt der begrenzten Hand, Ergebnis übernehmen
+            float n0 = 0.3f;
+            foreach (var id in new[] { "faust", "keule", "rohr", "machete", "axt", "vorschlaghammer", "spitzhacke", "schaufel" })
+            {
+                var w = id;
+                At(n0, () => { _item = w; _rig.DebugHalt = null; _rig.DebugRot = null; });
+                for (int k = 0; k < 6; k++)
+                    At(n0 + 0.5f + k * 0.25f, () =>
+                    {
+                        var t = _rig.WeaponLocal;
+                        var e = t.Basis.Orthonormalized().GetEuler() * (180f / Mathf.Pi);
+                        _rig.DebugRot = e; _rig.DebugHalt = t.Origin;
+                    });
+                At(n0 + 2.2f, () => { var t = _rig.WeaponLocal; var e = t.Basis.Orthonormalized().GetEuler() * (180f / Mathf.Pi);
+                    GD.Print($"HALT {w} pos [{t.Origin.X:0.000}, {t.Origin.Y:0.000}, {t.Origin.Z:0.000}] rot [{e.X:0}, {e.Y:0}, {e.Z:0}] handgelenk R {_rig.WristR:0} L {_rig.WristL:0}"); });
+                n0 += 2.5f;
+            }
+            At(n0, () => GetTree().Quit());
+            return;
+        }
         if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--nah") >= 0)
         {
             // Nahaufnahmen der rechten Hand aus vier Richtungen (Griffprüfung)
@@ -89,7 +138,7 @@ public partial class WaffenVorschau : Node3D
                 var w = id;
                 At(n, () => { _item = w; _rig.DebugHalt = null; _rig.DebugRot = null; _cam.Current = true; });
                 At(n + 1.0f, () => ArmRig.DebugOut = true); At(n + 1.04f, () => ArmRig.DebugOut = false);
-                At(n + 1.1f, () => Shot($"nah_{w}_ego"));
+                At(n + 1.1f, () => { GD.Print($"HANDGELENK {w} R {_rig.WristR:0} L {_rig.WristL:0}"); Shot($"nah_{w}_ego"); });
                 At(n + 1.2f, () => View(w, "seite", new Vector3(1f, 0.2f, -0.9f), Vector3.Up));
                 At(n + 1.3f, () => Shot($"nah_{w}_seite"));
                 At(n + 1.4f, () => View(w, "innen", new Vector3(-1f, 0.25f, -0.2f), Vector3.Up));
