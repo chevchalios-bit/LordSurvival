@@ -482,7 +482,226 @@ public partial class ItemStudio
             }
             s.Disc(0.004f, Paint("c23a2a", 0.4f), new Vector3(0.0322f, 0.0125f, 0), new Vector3(0, 0, -90));
         },
+        ["brett"] = s =>
+        {
+            var w = s.Img("brett", "brett_n", 0.75f);
+            s.UBox(new Vector3(0.6f, 0.022f, 0.12f), w, new Vector3(0, 0.011f, 0), new Vector3(0, 28, 0), s.EndGrain);
+            s.UBox(new Vector3(0.6f, 0.022f, 0.12f), w, new Vector3(0.015f, 0.033f, 0.035f), new Vector3(0, 22, 0), s.EndGrain, null, -1, 1);
+            s.UBox(new Vector3(0.6f, 0.022f, 0.1f), w, new Vector3(0.0f, 0.055f, 0.0f), new Vector3(0, 34, 1), s.EndGrain, null, 1, -1);
+        },
+        ["naegel"] = s =>
+        {
+            var m = s.Scan("metall_metal_sheet_tlbmdexn", 8f, new Color(2.1f, 2.15f, 2.25f), 1f, 0.35f, false);
+            var rnd = new RandomNumberGenerator { Seed = 5 };
+            for (int i = 0; i < 13; i++)
+            {
+                float layer = i < 8 ? 0 : 1;
+                var g = s.Group(new Vector3(rnd.RandfRange(-0.04f, 0.04f), 0.0025f + layer * 0.0045f, rnd.RandfRange(-0.035f, 0.035f)),
+                    new Vector3(90 + rnd.RandfRange(-3, 3), rnd.RandfRange(0, 180), 0));
+                s.Tube(0.0022f, 0.085f, m, Vector3.Zero, default, 10, 1, 1, false, -1, g);
+                s.Cyl(0.0003f, 0.012f, m, new Vector3(0, -0.0485f, 0), default, 0.0022f, 10, g);
+                s.Cyl(0.0058f, 0.0016f, m, new Vector3(0, 0.0433f, 0), default, -1, 18, g);
+            }
+        },
+        ["blech"] = s =>
+        {
+            var zink = Paint("8f969b", 0.5f, 0.85f);
+            var rost = s.Scan("metall_rusty_painted_metal_sheet_vbzkeis", 3f, new Color(1.7f, 1.7f, 1.7f), 0.3f, -1f, false);
+            s.Wave(0.5f, 0.32f, 0.013f, 0.07f, rost, new Vector3(0, 0.014f, 0), new Vector3(0, 14, 0));
+            s.Wave(0.5f, 0.32f, 0.013f, 0.07f, zink, new Vector3(0.03f, 0.042f, 0.03f), new Vector3(0, 32, 2), 0.012f);
+        },
+        ["ziegel"] = s =>
+        {
+            var m = s.Img("ziegelstein", "ziegelstein_n", 0.9f, 0f, new Color(0.78f, 0.74f, 0.72f), 1.4f);
+            var sz = new Vector3(0.24f, 0.071f, 0.115f);
+            s.UBox(sz, m, new Vector3(0, 0.0355f, -0.062f), new Vector3(0, 2, 0), null, null, 1, 0.5f);
+            s.UBox(sz, m, new Vector3(0.006f, 0.0355f, 0.062f), new Vector3(0, -2, 0), null, null, -1, 0.5f);
+            s.UBox(sz, m, new Vector3(0.0f, 0.1075f, 0.0f), new Vector3(0, 80, 0), null, null, 1, -0.5f);
+        },
+        ["laborbesteck"] = s =>
+        {
+            s.Erlen(new Vector3(0, 0, 0), 1.1f, "3f9a6a", 0.4f);
+            s.Beaker(new Vector3(0.1f, 0, 0.07f), 1f, "c98a2a", 0.55f);
+            // Reagenzglasständer aus Holz mit drei Gläsern
+            var wd = s.Img("brett", "brett_n", 0.75f);
+            var at = new Vector3(-0.09f, 0, -0.07f);
+            s.UBox(new Vector3(0.16f, 0.012f, 0.05f), wd, at + new Vector3(0, 0.006f, 0), default, s.EndGrain);
+            s.UBox(new Vector3(0.16f, 0.012f, 0.05f), wd, at + new Vector3(0, 0.09f, 0), default, s.EndGrain);
+            foreach (var x in new[] { -0.074f, 0.074f }) s.UBox(new Vector3(0.012f, 0.09f, 0.05f), wd, at + new Vector3(x, 0.045f, 0));
+            string[] lq = { "c23a3a", "3a6ac2", "d9c23a" };
+            for (int i = 0; i < 3; i++) s.TestTube(at + new Vector3(-0.045f + i * 0.045f, 0.02f, 0), 1f, lq[i], i == 1 ? "2a2a2a" : "b5462e");
+            // Pipette liegend
+            var g = s.Group(new Vector3(0.0f, 0.006f, 0.13f), new Vector3(90, 0, 70));
+            s.Tube(0.004f, 0.16f, s.Glass, Vector3.Zero, default, 12, 1, 1, false, -1, g);
+            s.Cyl(0.0005f, 0.02f, s.Glass, new Vector3(0, -0.09f, 0), default, 0.004f, 12, g);
+            s.Ball(0.009f, Paint("c23a3a", 0.7f), new Vector3(0, 0.088f, 0), new Vector3(1, 1.5f, 1), g);
+        },
+        ["chemiestation"] = s =>
+        {
+            var steel = s.BrushedSteel;
+            var body = Paint("cfd3d5", 0.5f, 0.15f);
+            // Unterschrank mit zwei Türen und Griffen
+            s.Box(new Vector3(1.0f, 0.78f, 0.55f), body, new Vector3(0, 0.43f, 0));
+            s.Box(new Vector3(1.02f, 0.04f, 0.57f), Paint("1f2427", 0.35f), new Vector3(0, 0.02f, 0));
+            foreach (var x in new[] { -0.25f, 0.25f })
+            {
+                s.Box(new Vector3(0.46f, 0.68f, 0.012f), Paint("d6dadc", 0.45f, 0.3f), new Vector3(x, 0.43f, 0.28f));
+                s.Box(new Vector3(0.012f, 0.16f, 0.02f), steel, new Vector3(x - Mathf.Sign(x) * 0.19f, 0.58f, 0.295f));
+            }
+            s.Decal(0.12f, 0.12f, s.Img("etikett_gefahr", null, 0.5f), new Vector3(-0.25f, 0.52f, 0.2875f));
+            // Arbeitsplatte (dunkles Epoxid) mit Rückwand und Regal
+            s.Box(new Vector3(1.06f, 0.04f, 0.6f), Paint("2a2e31", 0.3f), new Vector3(0, 0.84f, 0));
+            s.Box(new Vector3(1.06f, 0.5f, 0.03f), body, new Vector3(0, 1.11f, -0.285f));
+            s.Box(new Vector3(1.0f, 0.02f, 0.14f), steel, new Vector3(0, 1.2f, -0.2f));
+            for (int i = 0; i < 6; i++)
+            {
+                var bx = new Vector3(-0.42f + i * 0.17f, 1.21f, -0.2f);
+                s.Tube(0.03f, 0.09f, Clear(i % 2 == 0 ? "6a3a12" : "d8e4ea", i % 2 == 0 ? 0.85f : 0.4f), bx + new Vector3(0, 0.045f, 0), default, 20);
+                s.Tube(0.017f, 0.02f, Paint(i % 3 == 0 ? "2a2a2a" : "c23a2a", 0.5f), bx + new Vector3(0, 0.1f, 0), default, 16);
+                s.Tube(0.0305f, 0.035f, Paint("efece4", 0.6f), bx + new Vector3(0, 0.045f, 0), default, 20);
+            }
+            // Stativ mit Rundkolben über Brenner
+            var top = new Vector3(0.18f, 0.86f, 0.05f);
+            s.Box(new Vector3(0.16f, 0.012f, 0.1f), Paint("2f3235", 0.5f, 0.6f), top + new Vector3(0.05f, 0.006f, -0.06f));
+            s.Tube(0.006f, 0.42f, steel, top + new Vector3(0.1f, 0.21f, -0.08f), default, 12);
+            s.Box(new Vector3(0.12f, 0.012f, 0.012f), steel, top + new Vector3(0.05f, 0.26f, -0.08f));
+            s.Ball(0.06f, s.Glass, top + new Vector3(0, 0.2f, 0), Vector3.One);
+            s.Ball(0.055f, Clear("4fa86a", 0.8f), top + new Vector3(0, 0.18f, 0), new Vector3(1, 0.6f, 1));
+            s.Tube(0.012f, 0.08f, s.Glass, top + new Vector3(0, 0.29f, 0), default, 16);
+            s.Tube(0.006f, 0.3f, s.Glass, top + new Vector3(-0.13f, 0.27f, 0), new Vector3(0, 0, 70), 12);
+            s.Tube(0.022f, 0.06f, Paint("2f5d86", 0.4f, 0.5f), top + new Vector3(0, 0.03f, 0), default, 20);
+            s.Tube(0.01f, 0.04f, Clear("6fb6ff", 0.55f), top + new Vector3(0, 0.08f, 0), default, 12, 1, 1, false, 0.002f);
+            // Kolben und Becher auf der Platte
+            s.Erlen(new Vector3(-0.18f, 0.86f, 0.08f), 2.0f, "c23a3a", 0.35f);
+            s.Beaker(new Vector3(-0.38f, 0.86f, 0.12f), 1.8f, "d9c23a", 0.5f);
+            // Kanister daneben am Boden
+            var kb = Paint("2f5d86", 0.5f);
+            s.Box(new Vector3(0.22f, 0.32f, 0.14f), kb, new Vector3(0.68f, 0.16f, 0.12f));
+            s.Box(new Vector3(0.14f, 0.03f, 0.03f), kb, new Vector3(0.66f, 0.345f, 0.12f));
+            s.Tube(0.022f, 0.03f, Paint("d9c23a", 0.5f), new Vector3(0.75f, 0.335f, 0.12f), default, 16);
+            s.Decal(0.2f, 0.05f, s.Img("etikett_kanister", null, 0.6f), new Vector3(0.68f, 0.2f, 0.1905f));
+            s.Decal(0.07f, 0.07f, s.Img("etikett_gefahr", null, 0.5f), new Vector3(0.68f, 0.11f, 0.1905f));
+        },
     };
+
+    // ---------- Runde 3 (Lord 6.12. 15:12): Brett, Nägel, Blech, Ziegel, Laborbesteck, Chemiestation ----------
+
+    /// <summary>Viereck mit UVs; Reihenfolge wird so gedreht, dass die Vorderseite zu n zeigt (Godot: Vorderseite im Uhrzeigersinn).</summary>
+    private static void Quad(SurfaceTool st, Vector3[] c, Vector2[] uv, Vector3 n)
+    {
+        int[] o = (c[1] - c[0]).Cross(c[2] - c[0]).Dot(n) > 0 ? new[] { 0, 2, 1, 0, 3, 2 } : new[] { 0, 1, 2, 0, 2, 3 };
+        foreach (var k in o) { st.SetNormal(n); st.SetUV(uv[k]); st.AddVertex(c[k]); }
+    }
+
+    private static Vector2[] QuadUv(float a, float b) => new[] { new Vector2(0, 0), new Vector2(a, 0), new Vector2(a, b), new Vector2(0, b) };
+
+    /// <summary>Quader mit echten UVs: u längs x (Länge), v quer; Stirnseiten (±x) optional eigenes Material.</summary>
+    private MeshInstance3D UBox(Vector3 size, Material m, Vector3 pos, Vector3 rot = default, Material ends = null, Node3D p = null, float uRep = 1, float vRep = 1)
+    {
+        var h = size / 2;
+        var st = new SurfaceTool(); st.Begin(Mesh.PrimitiveType.Triangles);
+        foreach (var sy in new[] { 1f, -1f })
+            Quad(st, new[] { new Vector3(-h.X, sy * h.Y, -h.Z), new Vector3(h.X, sy * h.Y, -h.Z), new Vector3(h.X, sy * h.Y, h.Z), new Vector3(-h.X, sy * h.Y, h.Z) }, QuadUv(uRep, vRep), new Vector3(0, sy, 0));
+        foreach (var sz in new[] { 1f, -1f })
+            Quad(st, new[] { new Vector3(-h.X, h.Y, sz * h.Z), new Vector3(h.X, h.Y, sz * h.Z), new Vector3(h.X, -h.Y, sz * h.Z), new Vector3(-h.X, -h.Y, sz * h.Z) }, QuadUv(uRep, vRep * size.Y / size.Z), new Vector3(0, 0, sz));
+        var endC = new[] { 1f, -1f };
+        if (ends == null)
+            foreach (var sx in endC)
+                Quad(st, new[] { new Vector3(sx * h.X, h.Y, -h.Z), new Vector3(sx * h.X, h.Y, h.Z), new Vector3(sx * h.X, -h.Y, h.Z), new Vector3(sx * h.X, -h.Y, -h.Z) }, QuadUv(uRep * size.Z / size.X, vRep * size.Y / size.Z), new Vector3(sx, 0, 0));
+        st.GenerateTangents();
+        var mi = Add(st.Commit(), m, pos, rot, p);
+        if (ends != null)
+        {
+            var st2 = new SurfaceTool(); st2.Begin(Mesh.PrimitiveType.Triangles);
+            float k = Mathf.Max(size.Y, size.Z);
+            foreach (var sx in endC)
+                Quad(st2, new[] { new Vector3(sx * h.X, h.Y, -h.Z), new Vector3(sx * h.X, h.Y, h.Z), new Vector3(sx * h.X, -h.Y, h.Z), new Vector3(sx * h.X, -h.Y, -h.Z) },
+                    new[] { new Vector2(0.5f - h.Z / k, 0.5f - h.Y / k), new Vector2(0.5f + h.Z / k, 0.5f - h.Y / k), new Vector2(0.5f + h.Z / k, 0.5f + h.Y / k), new Vector2(0.5f - h.Z / k, 0.5f + h.Y / k) }, new Vector3(sx, 0, 0));
+            st2.GenerateTangents();
+            mi.AddChild(new MeshInstance3D { Mesh = st2.Commit(), MaterialOverride = ends });
+        }
+        return mi;
+    }
+
+    /// <summary>Wellblechtafel (Sinuswellen quer zu x), beidseitig, optional leicht durchgebogen.</summary>
+    private MeshInstance3D Wave(float len, float wid, float amp, float period, Material m, Vector3 pos, Vector3 rot = default, float bend = 0f)
+    {
+        var st = new SurfaceTool(); st.Begin(Mesh.PrimitiveType.Triangles);
+        int nx = 12, nz = Mathf.CeilToInt(wid / period * 16);
+        const float t = 0.0015f;
+        Vector3 P(int i, int j, float off)
+        {
+            float x = -len / 2 + len * i / nx, z = -wid / 2 + wid * j / nz;
+            return new Vector3(x, amp * Mathf.Sin(z / period * Mathf.Tau) + bend * 4 * (x / len) * (x / len) + off, z);
+        }
+        for (int i = 0; i < nx; i++)
+            for (int j = 0; j < nz; j++)
+                foreach (var (off, up) in new[] { (0f, 1f), (-t, -1f) })
+                {
+                    var c = new[] { P(i, j, off), P(i + 1, j, off), P(i + 1, j + 1, off), P(i, j + 1, off) };
+                    var n = (c[1] - c[0]).Cross(c[3] - c[0]).Normalized();
+                    if (n.Y * up < 0) n = -n;
+                    var uv = new[] { new Vector2(i / (float)nx, j / (float)nz), new Vector2((i + 1) / (float)nx, j / (float)nz), new Vector2((i + 1) / (float)nx, (j + 1) / (float)nz), new Vector2(i / (float)nx, (j + 1) / (float)nz) };
+                    Quad(st, c, uv, n);
+                }
+        st.GenerateNormals();
+        st.GenerateTangents();
+        return Add(st.Commit(), m, pos, rot);
+    }
+
+    private Material Glass => Clear("e4eef2", 0.22f);
+
+    /// <summary>Durchsichtiges Bild (Messskala) auf Glas.</summary>
+    private Material ImgAlpha(string tex)
+    {
+        string key = "imga|" + tex;
+        if (_mats.TryGetValue(key, out var m0)) return m0;
+        var m = new StandardMaterial3D { AlbedoTexture = STex(tex), Transparency = BaseMaterial3D.TransparencyEnum.Alpha, Roughness = 0.3f, CullMode = BaseMaterial3D.CullModeEnum.Disabled };
+        _mats[key] = m;
+        return m;
+    }
+
+    /// <summary>Erlenmeyerkolben mit Flüssigkeit.</summary>
+    private void Erlen(Vector3 at, float k, string liquid, float fill = 0.35f)
+    {
+        float r = 0.05f * k, h = 0.11f * k, rn = 0.014f * k;
+        Tube(r, h, Glass, at + new Vector3(0, h / 2, 0), default, 40, 1, 1, false, rn);
+        Disc(r, Glass, at + new Vector3(0, 0.001f, 0), new Vector3(180, 0, 0));
+        Tube(rn, 0.04f * k, Glass, at + new Vector3(0, h + 0.02f * k, 0), default, 24);
+        Tube(rn * 1.25f, 0.006f * k, Glass, at + new Vector3(0, h + 0.04f * k, 0), default, 24);
+        if (liquid == null) return;
+        float lh = h * fill, lr = r - (r - rn) * fill;
+        var lq = Clear(liquid, 0.78f);
+        Tube(r * 0.95f, lh, lq, at + new Vector3(0, lh / 2 + 0.002f, 0), default, 40, 1, 1, false, lr * 0.95f);
+        Disc(lr * 0.95f, lq, at + new Vector3(0, lh + 0.002f, 0));
+    }
+
+    /// <summary>Becherglas mit Messskala zur Kamera.</summary>
+    private void Beaker(Vector3 at, float k, string liquid, float fill)
+    {
+        float r = 0.035f * k, h = 0.085f * k;
+        Tube(r, h, Glass, at + new Vector3(0, h / 2, 0), default, 40);
+        Disc(r, Glass, at + new Vector3(0, 0.001f, 0), new Vector3(180, 0, 0));
+        Tube(r * 1.04f, 0.003f * k, Glass, at + new Vector3(0, h, 0), default, 40);
+        var lq = Clear(liquid, 0.75f);
+        Tube(r * 0.95f, h * fill, lq, at + new Vector3(0, h * fill / 2 + 0.002f, 0), default, 40);
+        Disc(r * 0.95f, lq, at + new Vector3(0, h * fill + 0.002f, 0));
+        var d = new Vector3(Mathf.Sin(Mathf.DegToRad(37)), 0, Mathf.Cos(Mathf.DegToRad(37)));
+        Decal(r * 0.75f, h * 0.8f, ImgAlpha("skala"), at + new Vector3(0, h * 0.45f, 0) + d * (r * 1.01f), new Vector3(0, 37, 0));
+    }
+
+    /// <summary>Reagenzglas mit Stopfen, senkrecht.</summary>
+    private void TestTube(Vector3 at, float k, string liquid, string stopper)
+    {
+        float r = 0.009f * k, h = 0.12f * k;
+        Tube(r, h, Glass, at + new Vector3(0, h / 2, 0), default, 20);
+        Ball(r, Glass, at, Vector3.One);
+        var lq = Clear(liquid, 0.85f);
+        Tube(r * 0.9f, h * 0.45f, lq, at + new Vector3(0, h * 0.225f, 0), default, 20);
+        Ball(r * 0.9f, lq, at, Vector3.One);
+        Tube(r * 1.1f, 0.018f * k, Paint(stopper, 0.8f), at + new Vector3(0, h + 0.004f * k, 0), default, 20, 1, 1, false, r * 1.25f);
+        Disc(r * 1.25f, Paint(stopper, 0.8f), at + new Vector3(0, h + 0.013f * k, 0));
+    }
 
     private void Bottle2(string water, float fill, string cap, string label, bool tape)
     {
