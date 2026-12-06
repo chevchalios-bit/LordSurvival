@@ -249,3 +249,15 @@ Bestätigt: **V5** aktiver Gürtelplatz mit Mausrad, Anzeige im HUD (`Player.Act
 v18 Z. 473–501: Freigegeben (MIT) Active Ragdoll, SpringBoneSimulator3D, Bone Cloth, VoronoiShatter (ShatterKit optional), Bounded Buoyancy, Shift Advanced Vehicle Physics (erst mit M3, M3 bleibt bis PC-Abnahme gesperrt); Swell nur beobachten. Gemeinsamer Windwert für Regen, Schnee, Rauch, Vegetation, Stoff, Haare.
 
 **QS-Tor (04e „Herkunft und Lizenz“):** Vor jeder Übernahme ins Repo muss in `docs/LIZENZEN.md` stehen: Name, Quelle (Repo-URL), Version bzw. Commit, Lizenz mit Lizenztext im Addon-Ordner. Die QS gibt den Eintrag frei; dazu Messung nach 10d mit derselben Messstrecke. Stand jetzt: keine der Erweiterungen im Repo (`game/addons/` leer), kein Befund.
+
+## Prüfung PR #7 Welt W1/W2 (6.12. 15:10 UTC), Bilder lordsurvival/welt/W1, W2
+
+B18 (20 Seeds, Messwert je Regel) und B20 (ls-gen-1.9/2.0 bit-gleich) nachgewiesen; B19 offen bis Board-Eintrag. Bildbefunde gegen 01e (Z. 203–231):
+
+| Nr | Prio | Befund | Korrektur |
+|---|---|---|---|
+| QS-W1 | P1 | `land_K9_luftbild.png`: Schneefläche reicht bis auf Talhöhe (neben See), obwohl Bericht „stimmig“ | Regel am sichtbaren Schnee (Shader) messen, nicht nur an der Biomkarte |
+| QS-W2 | P1 | `land_K9_fluss.png`: Fluss als flache Wasserstufen mit harten Kanten (Treppe) | Wasserfläche durchgehend mit Gefälle, Stromschnellen |
+| QS-W3 | P1 | `biome_6_seeds.png`: Gebirgszüge als aufgesetzte Stempel mit dunklem Rand, ohne Vorberge/Erosionstäler; Bäche entspringen meist am Kartenrand statt im Gebirge (Q13 kein Abfluss vom Gebirge); Sonderbiome als runde Flecken | Erosion/Vorland, Quellen im Gebirge nach 01e „Reihenfolge der Entstehung“ |
+| QS-W4 | P2 | Keilförmige Artefakte an Kartenrändern/Ecken | beheben |
+| QS-W5 | P2 | Berg glatt ohne Fels/Grate; Umland sandgelb statt Buchenwald | Fels an Steilhängen, Startbiom erkennbar |
