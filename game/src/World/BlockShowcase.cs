@@ -77,7 +77,7 @@ public partial class BlockShowcase : Node3D
             {
                 var fig = new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.32f, Height = 1.8f }, Name = "Massstabsfigur_1_80m" };
                 fig.MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.55f, 0.55f), Roughness = 0.8f };
-                fig.Position = haus ? new Vector3(-1.4f, 0.9f, -3.6f) : new Vector3(minX - 0.6f + sg * 7f, 0.9f, maxZ + 0.5f);   // in der Ebene der Formen, sonst täuscht die Perspektive
+                fig.Position = haus ? new Vector3(-3.4f, 0.9f, -3.4f) : new Vector3(minX - 0.6f + sg * 7f, 0.9f, maxZ + 0.5f);   // in der Ebene der Formen, sonst täuscht die Perspektive
                 AddChild(fig);
                 GD.Print($"FORMENSCHAU Maßstabsfigur 1,80 m bei {fig.Position.X:0.0} {fig.Position.Z:0.0}");
             }
@@ -94,7 +94,7 @@ public partial class BlockShowcase : Node3D
         int F(string k) { int i = Blocks.Find(k); if (i < 0) throw new Exception("Form fehlt: " + k); return i; }
         void P(string k, int x, int y, int z, int rot = 0, BMat? m = null) { if (m != null) matOf[placed.Count] = m.Value; placed.Add((F(k), new Vector3(x - 2.5f, y, z - 2f), rot)); }
         const int W = 5, D = 4;
-        // Erdgeschoss 3 m, Ziegel; Tür (2 Zellen, Holz) vorn Mitte; Sprossenfenster (Holz) vorn 2× und an der linken Seite
+        // Erdgeschoss 3 m, Ziegel; Tür (2 Zellen, Holz) vorn Mitte; Sprossenfenster (Holz, außen bündig) vorn 2× und an der linken Seite
         for (int y = 0; y < 3; y++)
             for (int x = 0; x < W; x++)
                 for (int z = 0; z < D; z++)
@@ -103,15 +103,15 @@ public partial class BlockShowcase : Node3D
                     if (!edge) continue;
                     if (z == 0 && x == 2 && y == 0) { P("tuer", x, y, z, 0, BMat.Holz); continue; }
                     if (z == 0 && x == 2 && y == 1) { P("tuer_sturz", x, y, z, 0, BMat.Holz); continue; }
-                    if (z == 0 && (x == 1 || x == 3) && y == 1) { P("sf_k_m", x, y, z, 0, BMat.Holz); continue; }
-                    if (x == 0 && z == 2 && y == 1) { P("sf_k_m", x, y, z, 1, BMat.Holz); continue; }
+                    if (z == 0 && (x == 1 || x == 3) && y == 1) { P("sf_k_r", x, y, z, 2, BMat.Holz); continue; }
+                    if (x == 0 && z == 2 && y == 1) { P("sf_k_r", x, y, z, 1, BMat.Holz); continue; }
                     if (z == D - 1 && x == 3 && y == 0) { P("kaminoeffnung_bogen", x, y, z, 0); continue; }
                     if (z == D - 1 && x == 3 && y >= 1) { P("schornstein", x, y, z, 0); continue; }
                     P("block", x, y, z);
                 }
         // Außensockel (Beton) rundum außer vor der Tür
         for (int x = 0; x < W; x++) { if (x != 2) P("sockel_a", x, 0, -1, 0, BMat.Beton); P("sockel_a", x, 0, D, 2, BMat.Beton); }
-        for (int z = 0; z < D; z++) { P("sockel_a", -1, 0, z, 1, BMat.Beton); P("sockel_a", W, 0, z, 3, BMat.Beton); }
+        for (int z = 0; z < D; z++) { P("sockel_a", -1, 0, z, 3, BMat.Beton); P("sockel_a", W, 0, z, 1, BMat.Beton); }
         // Satteldach 45° aus Holz-Dachplatten, First über z = 2; Überstand 1 Zelle an Traufe (z = -1, z = D) und Ortgang (x = -1, x = W)
         for (int x = -1; x <= W; x++)
         {
@@ -142,9 +142,9 @@ public partial class BlockShowcase : Node3D
         var hinge = new Node3D { Position = new Vector3(-0.4f, 0.94f, -1.5f), RotationDegrees = new Vector3(0, 25, 0) };
         leaf.Position = new Vector3(0.39f, 0, 0);
         hinge.AddChild(leaf); AddChild(hinge);
-        // Scheiben in den Sprossenfenstern (Rahmen mittig in der Zelle)
-        foreach (float x in new[] { -1.5f, 1.5f }) Box(new Vector3(x, 1.5f, -1.5f), new Vector3(0.9f, 0.9f, 0.01f), Art.Glass);
-        Box(new Vector3(-2.0f, 1.5f, 0.5f), new Vector3(0.01f, 0.9f, 0.9f), Art.Glass);
+        // Scheiben in den Sprossenfenstern (Rahmen außen bündig, Rand-Variante)
+        foreach (float x in new[] { -1.5f, 1.5f }) Box(new Vector3(x, 1.5f, -1.875f), new Vector3(0.76f, 0.76f, 0.01f), Art.Glass);
+        Box(new Vector3(-2.375f, 1.5f, 0.5f), new Vector3(0.01f, 0.76f, 0.76f), Art.Glass);
     }
 
     private static IEnumerable<int> Select(string sel)
