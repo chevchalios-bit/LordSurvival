@@ -1,4 +1,31 @@
-# QS_CHECK – M2-28 Sitzmöbel, M2-29 Kamine · Runde 3 (Master v18 04d Z.461–467, 08 Z.593)
+# QS_CHECK – M2-28 Sitzmöbel, M2-29 Kamine · Runde 4 (Bild-QS-Befunde Runde 3)
+
+PR #12. Bilder aus der Spiel-Vorschau-Szene des TA (spiel_vorschau.tscn b681043, Vulkan/lavapipe). Runde 3 liegt unter alt_runde3/. Bau-QS hat den Bau-Teil in Runde 3 freigegeben.
+
+## Änderungen
+| Befund Bild-QS | Änderung | Bild |
+|---|---|---|
+| P1 kalter Feuerraum reines Schwarz (0/0/0) | Ursache: SSAO löscht das Himmelslicht in der 60 cm tiefen Nische, ohne GI fehlt das Streulicht vom Raumboden. Neu: kleines **Restlicht** aus der Steintextur, das dem Umgebungslicht der Welt folgt (Fireplace.SetRestlicht über GlutLicht). Tags sichtbar, nachts praktisch aus. Albedo Steine 0,17–0,24, Fugen 0,09–0,13 (nie unter 0,045) | kamin_fertig_tag_kalt_feuerraum, kamin_bloecke_tag_kalt_oeffnung |
+| P1 Innenwände glatt wie Putz | Eigene Schamottstein-Textur: 25 × 6,25 cm im Läuferverband, 1-cm-Fugen, Kanten dunkler, je Stein andere Tönung. Rußverlauf über Flächen vor Rückwand und Wangen, unten klar, oben bis 78 % Ruß; Decke dicht verrußt, Fugen noch erkennbar | *_feuerraum, *_oeffnung |
+| P2 Glut als Streusel | Glut nur noch in einer Rissnaht an der Unterseite jedes Scheits und auf den Schnittenden. Oberseite ist Holzkohle grau-schwarz (Albedo 0,13/0,12/0,11) | kamin_fertig_tag_brennt_feuerraum, _rost_boden |
+| P2 keine Flamme | VFX ist angefragt, der Einhängepunkt ist der Knoten „Glut“ | – |
+
+## Messwerte (Mittel-RGB [Streuung], kamin_fertig_*_feuerraum)
+- Kalt, Tag: Rückwand 24/25/26 [6,3], Wange 45/44/45 [21,9], Sturzband oben 7/7/9 [3,7]. Ziel 15–30 bei Streuung > 5 ist für die Rückwand erfüllt. Das Sturzband ist bewusst die dunkelste Stelle.
+- Brennt, Tag: Rückwand 124/74/50 [35], Wange 91/65/55 [17]. Glutlicht 0,4/0,24/0,13 (vorher 0,5/0,3/0,16).
+- Abend, brennt: Rückwand 138/74/37, außen 0/0/0. Das Restlicht leuchtet nachts nicht.
+- Schattenseite: 55 % (Ziel ≥ 35 %).
+
+## Durchsicht und Löcher
+- [x] Gegenlicht (kamin_bloecke_tag_brennt_gegenlicht) und Blick in den Schornstein (…_schornstein_blick) zeigen nichts Durchscheinendes. Die Bau-QS hat in Runde 3 bestätigt.
+- [–] P2 Glutsaum außen an den Wangenkanten (Glutlicht ohne Schatten).
+
+## G. Code
+- [x] SeatingTest und FireplaceTest grün, Build grün. Kein PC-Lauf.
+
+---
+
+# (Runde 3) QS_CHECK – M2-28 Sitzmöbel, M2-29 Kamine · Runde 3 (Master v18 04d Z.461–467, 08 Z.593)
 
 PR #12, Stand c5f9a1c. Bilder aus der Spiel-Vorschau-Szene des TA (spiel_vorschau.tscn b681043, Vulkan/lavapipe). Runde 1 und 2 liegen unter alt_runde1/ und alt_runde2/.
 

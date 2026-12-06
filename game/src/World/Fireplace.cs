@@ -134,7 +134,19 @@ public static class Fireplace
     };
 
 
-    private static StandardMaterial3D _iron, _ember, _charred, _glow;
+    private static StandardMaterial3D _iron, _ember, _charred, _glow, _glowSeam, _fade;
+    private static ImageTexture _firebrick;
+    /// <summary>Restlicht im Feuerraum (Ersatz für Streulicht ohne GI) je Einheit Umgebungslicht; Tag ≈ 1, Nacht ≈ 0,08.</summary>
+    public const float RestlichtJeUmgebung = 0.03f;
+    private static float Restlicht = RestlichtJeUmgebung;
+    public static void SetRestlicht(float ambient)
+    {
+        float e = RestlichtJeUmgebung * Mathf.Max(ambient, 0f);
+        if (Mathf.Abs(e - Restlicht) < 0.0005f) return;
+        Restlicht = e;
+        if (_soot is StandardMaterial3D a) a.EmissionEnergyMultiplier = e;
+        if (_sootTop is StandardMaterial3D b) b.EmissionEnergyMultiplier = e;
+    }
     private static Material _soot, _sootTop, _sootFloor;
 
     /// <summary>
@@ -145,13 +157,17 @@ public static class Fireplace
     public static Interactable Build(Node root, InteractWorld iw, StationState st, BaseBuilder b)
     {
         // Feuerraum: Schamotte (graues Steinmaterial) verrußt, dunkelgrau, oben zur Decke und zum Sturz hin fast schwarz
-        _soot ??= Sooted(Art.BlockMaterial(BMat.Beton), new Color(0.1f, 0.095f, 0.092f));
-        _sootTop ??= Sooted(Art.BlockMaterial(BMat.Beton), new Color(0.045f, 0.043f, 0.042f));
+        // Schamottsteine mit Fugen, verrußt. Kleiner Restlicht-Anteil (Emission aus derselben Textur) ersetzt das Streulicht vom Raumboden,
+        // das ohne GI in der 60 cm tiefen Nische fehlt (SSAO löscht dort das Himmelslicht): kalter Feuerraum bleibt dunkel, aber nie reines Schwarz.
+        _soot ??= new StandardMaterial3D { AlbedoTexture = Firebrick(), Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(2, 2, 2),
+            EmissionEnabled = true, EmissionTexture = Firebrick(), Emission = new Color(1, 1, 1), EmissionEnergyMultiplier = Restlicht };
+        _sootTop ??= new StandardMaterial3D { AlbedoColor = new Color(0.05f, 0.048f, 0.046f), AlbedoTexture = Firebrick(), Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(2, 2, 2),
+            EmissionEnabled = true, EmissionTexture = Firebrick(), Emission = new Color(0.3f, 0.3f, 0.3f), EmissionEnergyMultiplier = Restlicht };   // Decke: dicht verrußt, Fugen noch erkennbar
         _sootFloor ??= Sooted(Art.BlockMaterial(BMat.Beton), new Color(0.32f, 0.3f, 0.28f)); // Aschebett/Herdboden
         _iron ??= new StandardMaterial3D { AlbedoColor = new Color(0.16f, 0.16f, 0.17f), Metallic = 0.8f, Roughness = 0.6f };
         _ember ??= new StandardMaterial3D { AlbedoColor = new Color(0.32f, 0.3f, 0.28f), AlbedoTexture = Art.Noise(0.04f, 4, false, 31), Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(2, 2, 2) };   // graue Asche
         // angekohlte Scheite: Rinde mit Längsrissen, schwarzbraun (Rauschtextur, längs gestreckt)
-        _charred ??= new StandardMaterial3D { AlbedoColor = new Color(0.27f, 0.23f, 0.2f), AlbedoTexture = Art.Noise(0.03f, 5, false, 33), NormalEnabled = true, NormalTexture = Art.Noise(0.03f, 4, true, 34), Roughness = 0.95f, Uv1Triplanar = true, Uv1Scale = new Vector3(3, 3, 3) };
+        _charred ??= new StandardMaterial3D { AlbedoColor = new Color(0.13f, 0.12f, 0.11f), AlbedoTexture = Art.Noise(0.03f, 5, false, 33), NormalEnabled = true, NormalTexture = Art.Noise(0.03f, 4, true, 34), Roughness = 0.95f, Uv1Triplanar = true, Uv1Scale = new Vector3(3, 3, 3) };
         // Glutrisse und glühende Kohle: nur bei Feuer sichtbar (Kinder von GlutLicht)
         if (_glow == null)
         {
@@ -160,6 +176,14 @@ public static class Fireplace
             cracks.ColorRamp = new Gradient { Offsets = new[] { 0f, 0.58f, 0.64f, 1f }, Colors = new[] { new Color(1, 1, 1, 0), new Color(1, 1, 1, 0), new Color(1, 0.8f, 0.6f, 1), new Color(1, 1, 1, 1) } };
             _glow = new StandardMaterial3D { AlbedoColor = new Color(0.1f, 0.04f, 0.02f), AlbedoTexture = cracks, Transparency = BaseMaterial3D.TransparencyEnum.AlphaScissor, AlphaScissorThreshold = 0.75f,
                 EmissionEnabled = true, Emission = new Color(1f, 0.3f, 0.05f), EmissionEnergyMultiplier = 0.9f, Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(5, 5, 5) };
+        }
+        if (_glowSeam == null)
+        {
+            var seam = Art.Noise(0.05f, 3, false, 36);
+            seam.ColorRamp = new Gradient { Offsets = new[] { 0f, 0.45f, 0.5f, 1f }, Colors = new[] { new Color(1, 1, 1, 0), new Color(1, 1, 1, 0), new Color(1, 0.8f, 0.6f, 1), new Color(1, 1, 1, 1) } };
+            _glowSeam = (StandardMaterial3D)_glow.Duplicate();
+            _glowSeam.AlbedoTexture = seam;
+            _glowSeam.AlphaScissorThreshold = 0.5f;
         }
         var pos = new Vector3(st.X, st.Y, st.Z);
         bool insert = b != null && OpeningAt(b.Recs, st) != null;
@@ -176,7 +200,7 @@ public static class Fireplace
             pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = _soot }, Position = new Vector3(-0.315f, 0.32f, 0.02f) });
             pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = _soot }, Position = new Vector3(0.315f, 0.32f, 0.02f) });
             pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.63f, 0.01f, 0.25f), Material = _sootTop }, Position = new Vector3(0, 0.64f, 0.29f) });
-            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.62f, 0.22f, 0.012f), Material = _sootTop }, Position = new Vector3(0, 0.53f, -0.372f) });
+            SootFade(pv, -0.369f, 0.309f, 0.41f, 0.22f, 0.635f);
             pv.AddChild(SootPlume(new Vector3(0, 0.775f, 0.422f), new Vector2(0.64f, 0.25f)));
         }
         else
@@ -196,23 +220,74 @@ public static class Fireplace
             AddGrate(p, 0.11f);
             it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = GrateSize }, Position = GrateCenter + new Vector3(0, 0.11f, 0) });
             // oberes Drittel innen dichter verrußt, Rußfahne außen am Sturz
-            p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.86f, 0.32f, 0.022f), Material = _sootTop }, Position = new Vector3(0, 0.68f, -0.252f) });
-            p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.012f, 0.32f, 0.64f), Material = _sootTop }, Position = new Vector3(-0.447f, 0.68f, -0.05f) });
-            p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.012f, 0.32f, 0.64f), Material = _sootTop }, Position = new Vector3(0.447f, 0.68f, -0.05f) });
+            SootFade(p, -0.243f, 0.443f, 0.28f, 0.4f, 0.843f);
             p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.86f, 0.012f, 0.64f), Material = _sootTop }, Position = new Vector3(0, 0.847f, -0.05f) });
             p.AddChild(SootPlume(new Vector3(0, 0.95f, 0.302f), new Vector2(0.86f, 0.2f)));
         }
         // Glut am Rost: tief, knapp vor dem Rost, kurze Reichweite und steiler Abfall, damit nur der untere Feuerraum und der Boden davor angestrahlt werden.
         // Aus, solange nichts brennt (Main.UpdateStationLight). Flammen und Funken liefert VFX.
         float gy = insert ? 0f : 0.11f;
-        var glut = new GlutLicht { Name = "Glut", Position = new Vector3(0, gy + 0.5f, 0.0f), LightColor = new Color(0.5f, 0.3f, 0.16f), LightEnergy = 0f, OmniRange = 2.2f, OmniAttenuation = 2.6f, ShadowEnabled = false };
+        var glut = new GlutLicht { Name = "Glut", Position = new Vector3(0, gy + 0.5f, 0.0f), LightColor = new Color(0.4f, 0.24f, 0.13f), LightEnergy = 0f, OmniRange = 2.2f, OmniAttenuation = 2.6f, ShadowEnabled = false };
         it.Pivot.AddChild(glut);
         // glühende Kohle im Aschebett und Glutrisse an den Scheiten (nur bei Feuer sichtbar)
         var gp = glut.Position;
         glut.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.3f, 0.045f, 0.22f), Material = _glow }, Position = new Vector3(0, gy + 0.022f, -0.05f) - gp, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        // Glut sitzt in den Rissen an der Unterseite und an den Schnittenden; oben bleibt Holzkohle grau-schwarz
         for (int k = 0; k < 3; k++)
-            glut.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = LogR + 0.003f, BottomRadius = LogR + 0.003f, Height = 0.4f, RadialSegments = 16, Rings = 1, Material = _glow }, Position = LogPos(k, gy) - gp, Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        {
+            var log = new Node3D { Position = LogPos(k, gy) - gp, Rotation = new Vector3(0, 0.3f * (k - 1), 0) };   // Achse = lokales x
+            glut.AddChild(log);
+            log.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.39f, 0.014f, 0.092f), Material = _glowSeam }, Position = new Vector3(0, -LogR * 0.78f, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+            foreach (float e in new[] { -0.2105f, 0.2105f })
+                log.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = LogR * 0.82f, BottomRadius = LogR * 0.82f, Height = 0.002f, RadialSegments = 16, Rings = 1, Material = _glow }, Position = new Vector3(e, 0, 0), Rotation = new Vector3(0, 0, MathF.PI / 2), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        }
         return it;
+    }
+
+    /// <summary>
+    /// Schamottsteine im Feuerraum: 25 × 6,25 cm im Läuferverband, 1-cm-Fugen, Kachel 0,5 m.
+    /// Verrußt (dunkles Graubraun, je Stein leicht anders, Rauschen für Struktur); Albedo nie unter 0,04.
+    /// </summary>
+    private static ImageTexture Firebrick()
+    {
+        if (_firebrick != null) return _firebrick;
+        const int N = 256;
+        var img = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
+        static float H(int a, int b) { uint h = (uint)(a * 374761393 + b * 668265263); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffff) / 65535f; }
+        float px = 0.5f / N;   // Meter je Pixel
+        for (int y = 0; y < N; y++)
+            for (int x = 0; x < N; x++)
+            {
+                float my = y * px, mx = x * px;
+                int row = (int)(my / 0.0625f);
+                float ox = (row & 1) == 1 ? 0.125f : 0f;
+                float bx = (mx + ox) % 0.25f, by = my % 0.0625f;
+                int col = (int)((mx + ox) / 0.25f) % 2;
+                bool mortar = bx < 0.009f || by < 0.009f;
+                float n = H(x, y) * 0.5f + H(x / 4, y / 4) * 0.5f;   // Korn
+                float v;
+                if (mortar) v = 0.09f + n * 0.04f;
+                else v = 0.17f + H(row, col) * 0.07f + (n - 0.5f) * 0.06f + (by < 0.014f || bx < 0.014f ? -0.04f : 0f);   // Stein, Kanten dunkler
+                v = Mathf.Max(v, 0.045f);
+                img.SetPixel(x, y, new Color(v * 1.08f, v, v * 0.92f));
+            }
+        img.GenerateMipmaps();
+        return _firebrick = ImageTexture.CreateFromImage(img);
+    }
+
+    /// <summary>Rußverlauf an Rückwand und Wangen: Flächen knapp vor der Wand, unten durchsichtig, nach oben fast schwarz.</summary>
+    private static void SootFade(Node3D p, float backZ, float sideX, float frontZ, float y0, float y1)
+    {
+        _fade ??= new StandardMaterial3D
+        {
+            AlbedoTexture = new GradientTexture2D { Gradient = new Gradient { Offsets = new[] { 0f, 1f }, Colors = new[] { new Color(0.02f, 0.019f, 0.018f, 0.78f), new Color(0.02f, 0.019f, 0.018f, 0f) } }, FillFrom = new Vector2(0.5f, 0f), FillTo = new Vector2(0.5f, 1f), Width = 8, Height = 64 },
+            Transparency = BaseMaterial3D.TransparencyEnum.Alpha, Roughness = 1f,
+        };
+        float h = y1 - y0, cy = (y0 + y1) / 2, d = frontZ - backZ;
+        var off = GeometryInstance3D.ShadowCastingSetting.Off;
+        p.AddChild(new MeshInstance3D { Mesh = new QuadMesh { Size = new Vector2(sideX * 2, h), Material = _fade }, Position = new Vector3(0, cy, backZ), CastShadow = off });
+        p.AddChild(new MeshInstance3D { Mesh = new QuadMesh { Size = new Vector2(d, h), Material = _fade }, Position = new Vector3(-sideX, cy, backZ + d / 2), Rotation = new Vector3(0, MathF.PI / 2, 0), CastShadow = off });
+        p.AddChild(new MeshInstance3D { Mesh = new QuadMesh { Size = new Vector2(d, h), Material = _fade }, Position = new Vector3(sideX, cy, backZ + d / 2), Rotation = new Vector3(0, -MathF.PI / 2, 0), CastShadow = off });
     }
 
     /// <summary>Verrußte Fassung eines Blockmaterials (gleiche Textur, dunkler getönt, mehr Schmutz).</summary>
