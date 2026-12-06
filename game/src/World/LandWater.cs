@@ -41,6 +41,17 @@ public sealed partial class WorldGen
     /// a = (Buchenwald, Aue/Moor, Bergwald, Brandgebiet), b = (Tagebau/Dünen, Hochgebirge, Ödland, frei = 0).
     /// Abtastung: uv = (Weltposition.xz − origin) / size, Filter linear, Wiederholung aus. null in Welten vor ls-gen-2.5.
     /// </summary>
+    /// <summary>Versatz der Schneegrenze je Rasterzelle (Biomkarte b, Alpha): 0,5 = keiner, 0 = −V, 1 = +V (V setzt die Optik, 25 m).
+    /// In Rinnen tiefer, an Graten höher (Krümmung über 24 m), dazu großräumiges Rauschen. ls-gen-2.5: neutral.</summary>
+    float SnowOffset(int i, int j)
+    {
+        if (!L26) return 0.5f;
+        int n = Land.M; float G(int a, int b) { a = Math.Clamp(a, 0, n - 1); b = Math.Clamp(b, 0, n - 1); float x = -Land.Half + a * Landscape.C, z = -Land.Half + b * Landscape.C; return Land.H[b * n + a] + Land.RockDetail(x, z, Land.H[b * n + a]); }
+        float h = G(i, j), ring = (G(i + 3, j) + G(i - 3, j) + G(i, j + 3) + G(i, j - 3)) * 0.25f;
+        float off = (h - ring) * 1.4f + 8f * _n2.Get(i * 0.05f + 7.1f, j * 0.05f - 3.3f);   // Grat (h > Umgebung) höher, Rinne tiefer
+        return 0.5f + Math.Clamp(off / 25f, -1f, 1f) * 0.5f;
+    }
+
     public (Image a, Image b, Vector2 origin, float size) BiomeMaps()
     {
         if (Biomes == null) return (null, null, Vector2.Zero, 0f);
@@ -49,6 +60,7 @@ public sealed partial class WorldGen
         {
             for (int k = 0; k < 4; k++) da[c * 4 + k] = (byte)Math.Clamp((int)MathF.Round(Biomes.W[c * BiomeMap.Count + k] * 255f), 0, 255);
             for (int k = 0; k < 3; k++) db[c * 4 + k] = (byte)Math.Clamp((int)MathF.Round(Biomes.W[c * BiomeMap.Count + 4 + k] * 255f), 0, 255);
+            db[c * 4 + 3] = (byte)Math.Clamp((int)MathF.Round(SnowOffset(c % m, c / m) * 255f), 0, 255);
         }
         var a = Image.CreateFromData(m, m, false, Image.Format.Rgba8, da);
         var b = Image.CreateFromData(m, m, false, Image.Format.Rgba8, db);

@@ -46,6 +46,7 @@ public static class TestRunner
         var sw = Stopwatch.StartNew();
         Run(RoadCutTest);
         Run(StraightStepTest);
+        Run(SnowLineTerrainTest);
         Run(FarTownsOnHullTest);
         Run(SeedDeterminism);
         Run(SettlementReport);
@@ -163,6 +164,26 @@ public static class TestRunner
         }
         Check("Ferne Orte schweben nicht (Gelände unter Gebäuden höchstens 0,5 m über Fernhülle und groben Detailstufen 8/16 m, 20 Seeds)", bad.Count == 0,
             $"{nb} Gebäude, größter Abstand nach oben {worstAll:0.00} m ({where}); je Seed 99 % / tiefstes Einsinken: " + string.Join(", ", lines) + (bad.Count > 0 ? "; zu groß: " + string.Join(", ", bad) : ""));
+    }
+    // Bild-QS W2h (P2): Schneegrenze nicht wie mit dem Lineal: Versatz (Biomkarte b, Alpha) in Rinnen tiefer, an Graten höher.
+    private static void SnowLineTerrainTest()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "C3" });
+        var (_, b, _, _) = w.BiomeMaps();
+        var L = w.Land; int n = L.M; double sumR = 0, sumG = 0; int nr = 0, ng = 0; float lo = 1, hi = 0;
+        for (int j = 3; j < n - 3; j += 2)
+            for (int i = 3; i < n - 3; i += 2)
+            {
+                if (L.Mountain[j * n + i] < 0.3f) continue;
+                float G(int a, int c) { float x = -L.Half + a * Landscape.C, z = -L.Half + c * Landscape.C; return L.H[c * n + a] + L.RockDetail(x, z, L.H[c * n + a]); }
+                float d = G(i, j) - (G(i + 3, j) + G(i - 3, j) + G(i, j + 3) + G(i, j - 3)) * 0.25f;
+                float al = b.GetPixel(i, j).A; lo = MathF.Min(lo, al); hi = MathF.Max(hi, al);
+                if (d < -6f) { sumR += al; nr++; } else if (d > 6f) { sumG += al; ng++; }
+            }
+        double r = nr > 0 ? sumR / nr : 0.5, g = ng > 0 ? sumG / ng : 0.5;
+        bool ok = nr > 50 && ng > 50 && r < 0.42 && g > 0.58 && hi - lo > 0.6f;
+        Check("Schneegrenze folgt dem Gelände (Rinne tiefer, Grat höher; Versatz ±25 m in Biomkarte b, Alpha)", ok,
+            $"C3: Rinnen Ø {(r - 0.5) * 50:0} m ({nr} Zellen), Grate Ø {(g - 0.5) * 50:+0;-0} m ({ng} Zellen), Spanne {(lo - 0.5f) * 50:0}…{(hi - 0.5f) * 50:+0} m");
     }
     // QS Runde 5 (Liste E, P1-Muster): keine schnurgeraden Geländestufen neben Straßen. Gesucht wird je Straßenpunkt und Seite
     // die stärkste Knickkante im Querprofil (Neigungswechsel ≥ 0,3 auf 4 m); bleibt sie über ≥ 50 m im gleichen Abstand
