@@ -68,6 +68,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Innenwand | 0,1 bis 0,2 m | Wand-Form 0,2 m | ok |
 | Treppe | 1 Block hoch auf 1 Block Länge wie Vorbild, 3 bis 6 Stufen je Block | 3 Stufen je Block | ok |
 | Geländer, Brüstung | 0,90 bis 1,10 m | Geländer 0,95 | ok |
+| Traufkante, Dachüberstand über Wegen und Türen | ≥ 2,20 m über Gelände bzw. Weg (Ober-QS 6.12. 23:22) | Schaubild-Haus ≈2,0 m | **P2 M-20** |
 | Deckenplatte | 0,125 bis 0,25 m | 0,20 | ok |
 
 ### 3.3 Stationen, Möbel, Behälter
@@ -147,6 +148,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-17 | erledigt / P2 | SCAR-H (7,62, 20er-Magazin): Lauf 0,41 bei Faktor 1,0 (Soll 0,406), Gehäuse+Lauf frei. Gesamt 0,822 nur durch Schaft → Teil „kurzer Schaft (Mod)“. P2 offen: Standardschaft in Echtlänge (eingeschoben ≈0,89 gesamt) nachliefern. Entscheidung Ober-QS 6.12. 22:56 | Waffen-Umwandlung |
 | M-18 | P1 | Händler v3: yMin −0,03, Füße 3 cm im Boden → Fußsohle auf 0 (Liste D). | Asset |
 | M-19 | P2 | AR181 frei bei Faktor 1,0 (Lauf ≈0,25 vs AR-18S 0,26; gesamt 0,67, Höhe mit Magazin 0,295): Drei-Maß-Tabelle je Baugruppe im QS_CHECK fehlt; fester Schaft als „Designschaft (Mod)“ führen. | Waffen-Umwandlung |
+| M-20 | P2 | Schaubild-Haus: Traufkante vor der Tür ≈2,0 m (Überstand 1,0 m bei 1:1). Soll ≥2,2 m: Überstand kürzen oder Traufe höher. | Block-Designer, POI-Designer |
 
 ## 6. Werkzeug
 
