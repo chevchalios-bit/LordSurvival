@@ -254,6 +254,9 @@ public partial class Main : Node3D
             try { _aerialTask?.Wait(120000); } catch (Exception ex) { GD.PushWarning("Luftbild: " + ex.Message); }
             _waypoints.Add(new UI.Map.MapPoint { Name = "Vorschau-Wegpunkt", Pos = _spawn + new Vector2(300, -200), Own = true });
             OpenMap(); await Cap("ui_karte"); CloseDialog();
+            if (_w.Traders.Count > 0) { _clock.GameMinutes = 10 * 60; OpenTradeWindow(0); await Cap("ui_haendler"); CloseDialog(); }
+            { var bq = _w.Quests.First(q => q.Trader < 0); OpenBoard(bq.Settlement); await Cap("ui_aushang"); CloseDialog(); }
+            _player.Surv.Health = 0; Die(); await Cap("ui_tod"); Respawn(false);
             SetPaused(true); await Cap("ui_pause"); SetPaused(false);
             GetTree().Quit(); return;
         }
@@ -768,7 +771,9 @@ public partial class Main : Node3D
         {
             var board = _iw.All.First(i => i.Kind == IKind.Board && i.Tag == qb.Settlement);
             Interact(board);
-            bool dlg = _hud.Dialog.Visible;
+            bool dlg = _window is UI.Quests.QuestWindow;
+            var qv = ViewOf(qb, 0);
+            GD.Print($"RAUCHTEST UI: Auftragsfenster {dlg}, Angebot {qv.Title} Stufe {qv.Tier} {qv.Kind}, Ziele {qv.Goals.Count}, Belohnungen {qv.Rewards.Count}, {qv.Meters:0} m {qv.Dir}");
             AcceptQuest(qb);
             var cargo = _iw.All.First(i => i.Kind == IKind.Cargo && i.Tag == qb.Id);
             await Teleport(cargo.Pivot.GlobalPosition + new Vector3(0, 0.3f, 1.2f));
@@ -783,7 +788,7 @@ public partial class Main : Node3D
             var q2 = _w.Quests.First(q => q.Settlement != qb.Settlement && _quests.IsOpen(q));
             AcceptQuest(q2);
             UpdateQuest(_player.GlobalPosition);
-            GD.Print($"RAUCHTEST M2: Auftrag {qb.Id} ({qb.Type}) Aushang offen {dlg}, Gut {cargo.State}, Stufe nach Aufnahme {stage}, erledigt {_quests.Done.Contains(qb.Id)}, Last {before:0.0} → {after:0.0} kg (Gut ab, Belohnung dazu), Gut abgegeben {_player.Inv.Count("auftragsgut") == 0}, zweiter Auftrag {q2.Id} ({q2.Type}) aktiv {_quests.Active == q2.Id}, Dialog zu {!_hud.Dialog.Visible}");
+            GD.Print($"RAUCHTEST M2: Auftrag {qb.Id} ({qb.Type}) Aushang offen {dlg}, Gut {cargo.State}, Stufe nach Aufnahme {stage}, erledigt {_quests.Done.Contains(qb.Id)}, Last {before:0.0} → {after:0.0} kg (Gut ab, Belohnung dazu), Gut abgegeben {_player.Inv.Count("auftragsgut") == 0}, zweiter Auftrag {q2.Id} ({q2.Type}) aktiv {_quests.Active == q2.Id}, Dialog zu {!_hud.Dialog.Visible && _window == null}");
             // h2) Handelsposten: Theke vorhanden, Dialog öffnet tagsüber, Kauf mit Marken, nachts geschlossen
             if (_w.Traders.Count > 0)
             {
@@ -811,7 +816,7 @@ public partial class Main : Node3D
                     _quests.Active = -1;
                     _clock.GameMinutes = Math.Floor(_clock.GameMinutes / 1440) * 1440 + 10 * 60;
                     OpenTraderQuests(tr.Id);
-                    bool qdlg = _hud.Dialog.Visible;
+                    bool qdlg = _window is UI.Quests.QuestWindow;
                     AcceptQuest(tq);
                     bool acc = _quests.Active == tq.Id;
                     UpdateQuest(_player.GlobalPosition);
@@ -898,6 +903,9 @@ public partial class Main : Node3D
                     GD.Print($"RAUCHTEST M4: Schlafplatz {(_bed == _stations.Count - 1 ? "als Wiedereinstieg gesetzt" : "FEHLT")}, Knopf am Todesbild {(_bed >= 0)}");
                     OpenCraftWindow(-1); bool uiw = _window is CraftWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog();
                     OpenCraftWindow(si); bool uis = _window is CraftWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog();
+                    bool uit = false;
+                    if (_w.Traders.Count > 0) { OpenTradeWindow(0); uit = _window is UI.Trade.TradeWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog(); }
+                    GD.Print($"RAUCHTEST UI: Händlerfenster {uit}");
                     GD.Print($"RAUCHTEST UI: Rucksackfenster {uiw}, Stationsfenster {uis}, geschlossen {_window == null && !_dialogOpen}, Kompassmarken {CompassMarks().Count}, Kartenpunkte {MapPoints().Count}");
                     GD.Print($"RAUCHTEST M4: Holzblock an Werkbank {(cb ?? "ok")} → {blk}, Schmiede {_stations[si].Kind} Bestand {dep}, Dialog {sdlg}");
                     GD.Print($"RAUCHTEST M4: Rucksack + Reiter Herstellen {hdlg}, Verband {vb0} → {inv.Count("verband")}, Bausatz {kit}, Werkbank aufgestellt {placed}, Dialog {wdlg}, Bretter {(ce ?? "ok")} Ausgabe {out0}, Gepäck {br0} → {inv.Count("brett")}");
@@ -1026,6 +1034,8 @@ public partial class Main : Node3D
         Key("bau_aufwerten", Godot.Key.U);
         Key("tagebuch", Godot.Key.J);
         Key("karte", Godot.Key.M);
+        Key("bau_formen", Godot.Key.V);
+        if (!InputMap.ActionGetEvents("bau_formen").Any(x => x is InputEventMouseButton)) InputMap.ActionAddEvent("bau_formen", new InputEventMouseButton { ButtonIndex = MouseButton.Middle });
         if (!InputMap.HasAction("guertel_benutzen")) { InputMap.AddAction("guertel_benutzen"); InputMap.ActionAddEvent("guertel_benutzen", new InputEventMouseButton { ButtonIndex = MouseButton.Right }); }
         Key("slot1", Godot.Key.Key1); Key("slot2", Godot.Key.Key2); Key("slot3", Godot.Key.Key3); Key("slot4", Godot.Key.Key4); Key("slot5", Godot.Key.Key5); Key("slot6", Godot.Key.Key6);
         Key("slot7", Godot.Key.Key7); Key("slot8", Godot.Key.Key8); Key("slot9", Godot.Key.Key9); Key("slot10", Godot.Key.Key0);
@@ -1294,7 +1304,7 @@ public partial class Main : Node3D
             return;
         }
         if (!_playing) return;
-        if (_hud.Death.Visible) return;
+        if (DeathOpen) return;
         if (e.IsActionPressed("menue") && _dialogOpen) { CloseDialog(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("menue")) { SetPaused(!_paused); GetViewport().SetInputAsHandled(); return; }
         if (_paused) return;
@@ -1309,6 +1319,7 @@ public partial class Main : Node3D
         if (_buildMode && !_dialogOpen)
         {
             if (e.IsActionPressed("angriff")) { PlaceBuild(); GetViewport().SetInputAsHandled(); return; }
+            if (e.IsActionPressed("bau_formen")) { OpenShapeMenu(); GetViewport().SetInputAsHandled(); return; }
             if (e.IsActionPressed("bau_form")) { _bShape = (BShape)(((int)_bShape + 1) % Blocks.Keys.Length); return; }
             if (e.IsActionPressed("bau_material")) { _bMat = (BMat)(((int)_bMat + 1) % System.Enum.GetValues<BMat>().Length); return; }
             if (e.IsActionPressed("bau_drehen")) { _bRot = (_bRot + 1) & 3; return; }
@@ -1318,8 +1329,8 @@ public partial class Main : Node3D
         }
         if (e.IsActionPressed("rucksack") && !_dialogOpen) { OpenCraftWindow(-1); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("karte") && !_dialogOpen) { OpenMap(); GetViewport().SetInputAsHandled(); return; }
-        if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournal(); GetViewport().SetInputAsHandled(); return; }
-        for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed("slot" + sl)) { _player.ActiveSlot = sl - 1; _player.Consume(sl); }
+        if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournalWindow(); GetViewport().SetInputAsHandled(); return; }
+        for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed("slot" + sl)) { _player.ActiveSlot = sl - 1; string qs = _player.Quick[sl - 1]; _hud.Message($"Gürtel {sl % 10}: {(qs == null ? "leer" : Inventory.Defs[qs].Name + " · rechte Maustaste benutzt")}", _now, 1.2f); }   // QS-A34: Tasten wählen nur
         // Mausrad wählt den aktiven Gürtelplatz, rechte Maustaste benutzt ihn (QS-V5, 12a)
         if (!_buildMode && e is InputEventMouseButton wb && wb.Pressed && wb.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown)
         {
@@ -1650,12 +1661,10 @@ public partial class Main : Node3D
 
     private void Die()
     {
-        if (_hud.Death.Visible) return;
+        if (DeathOpen) return;
         if (_dialogOpen) CloseDialog();
-        _hud.Death.Visible = true;
         ShowMenu(false);
-        _hud.DeathText.Text = $"Gestorben am {_clock.Format()}.\nDein Rucksack liegt an der Todesstelle.";
-        _hud.BtnRespawnBed.Visible = _bed >= 0;
+        ShowDeathScreen();
         Input.MouseMode = Input.MouseModeEnum.Visible;
         _player.Frozen = true;
         _player.ResetMotion();
@@ -1737,6 +1746,7 @@ public partial class Main : Node3D
     private void Respawn(bool atBed)
     {
         _hud.Death.Visible = false;
+        _deathScreen?.QueueFree(); _deathScreen = null;
         var s = _player.Surv;
         s.Health = 60; s.Stamina = 60; s.Food = MathF.Max(s.Food, 40); s.Water = MathF.Max(s.Water, 40);
         s.Effects.Clear();
@@ -1928,7 +1938,7 @@ public partial class Main : Node3D
 
     private void SaveNow(bool manual)
     {
-        if (_saving || !_playing || _player.Surv.Dead || _hud.Death.Visible) return;
+        if (_saving || !_playing || _player.Surv.Dead || DeathOpen) return;
         _sinceSave = 0;
         var sw = Stopwatch.StartNew();
         SaveData snap;
@@ -2321,7 +2331,7 @@ public partial class Main : Node3D
                 break;
             case IKind.Trader:
                 if (!Trade.IsOpen(_clock.GameMinutes)) { _hud.Message($"Geschlossen. Der Handelsposten öffnet um {Trader.OpenHour} Uhr.", _now, 4); return; }
-                OpenTrader(it.Tag);
+                OpenTradeWindow(it.Tag);
                 break;
             case IKind.Cargo:
                 if (_quests.Active != it.Tag) { _hud.Message("Auf dem Schild steht ein Name. Am Aushang im Ort sucht vielleicht jemand danach.", _now, 5); return; }
@@ -2558,52 +2568,7 @@ public partial class Main : Node3D
         _hud.SetQuest($"Auftrag (Stufe {q.Tier}): {q.Title} · {goal} · {where}");
     }
 
-    private void OpenBoard(int si)
-    {
-        var s = _w.Settlements[si];
-        var offers = _w.Quests.Where(q => q.Settlement == si).ToList();
-        var buttons = new List<(string, Action)>();
-        string body;
-        var active = _quests.Active >= 0 ? _w.Quests[_quests.Active] : null;
-        if (active != null && active.Settlement == si)
-        {
-            _quests.Evaluate(active, FactsFor(active));
-            if (_quests.Stage == QuestLog.Ready)
-            {
-                body = $"{active.Giver}:\n{active.DoneText}\n\nIn der Ablagekiste unter dem Aushang liegt:";
-                foreach (var r in active.Rewards)
-                {
-                    var rr = r;
-                    buttons.Add(($"{r.Label}: {string.Join(", ", r.Items.Select(x => $"{x.n} × {Inventory.Defs[x.id].Name}"))}", () => CompleteQuest(active, rr)));
-                }
-            }
-            else
-            {
-                body = $"Dein Auftrag von {active.Giver}:\n{active.Text}\n\nNoch nicht erledigt.";
-                buttons.Add(("Auftrag aufgeben (gilt als gescheitert)", () => { AbandonQuest(active); OpenBoard(si); }));
-                buttons.Add(("Schließen", CloseDialog));
-            }
-        }
-        else
-        {
-            var open = offers.Where(_quests.IsOpen).ToList();
-            var sb = new System.Text.StringBuilder();
-            if (open.Count == 0) sb.Append("Am Aushang hängen nur noch abgehakte Zettel.");
-            foreach (var q in open.OrderBy(q => q.Tier)) sb.Append($"Stufe {q.Tier}/6 ({QuestGen.TierNames[q.Tier]}) · {q.Title} · {q.Giver}" + (q.TimeLimit > 0 ? $" · EILIG: {TimeLeft(q)} Zeit" : "") + $":\n{q.Text}\n\n");
-            if (active != null)
-                sb.Append($"Du hast schon einen Auftrag von {active.Giver} ({ReturnPlace(active)}). Erst erledigen oder dort aufgeben.");
-            else
-                foreach (var q in open.OrderBy(q => q.Tier)) { var qq = q; buttons.Add(($"Annehmen: {q.Title} (Stufe {q.Tier})", () => AcceptQuest(qq))); }
-            int done = offers.Count(q => _quests.Done.Contains(q.Id));
-            if (done > 0) sb.Append($"\nErledigt an diesem Aushang: {done}.");
-            body = sb.ToString().TrimEnd();
-            buttons.Add(("Schließen", CloseDialog));
-        }
-        _hud.ShowDialog($"Aushang · {s.Name}", body, buttons);
-        _dialogOpen = true;
-        _player.Frozen = true;
-        Input.MouseMode = Input.MouseModeEnum.Visible;
-    }
+    private void OpenBoard(int si) => OpenQuestWindow(si, -1);
 
     private List<TraderState> _traders = new();
     private List<VendState> _vend = new();
@@ -3152,55 +3117,7 @@ public partial class Main : Node3D
     private string ReturnText(QuestDef q) => q.Trader >= 0 ? $"Zurück zum {_w.Traders[q.Trader].Name} ({_w.Traders[q.Trader].Place})" : $"Zurück zum Aushang in {_w.Settlements[q.Settlement].Name}";
 
     /// <summary>Händlervermittlung: Aufträge des Handelspostens annehmen und dort abgeben. Ab Stufe 5 erst mit Ruf.</summary>
-    private void OpenTraderQuests(int id)
-    {
-        var t = _w.Traders[id];
-        var st = _traders[id];
-        int lvl = Trade.RepLevel(st.Rep);
-        var offers = _w.Quests.Where(q => q.Trader == id).ToList();
-        var buttons = new List<(string, Action)>();
-        var sb = new System.Text.StringBuilder();
-        var active = _quests.Active >= 0 ? _w.Quests[_quests.Active] : null;
-        if (active != null && active.Trader == id)
-        {
-            _quests.Evaluate(active, FactsFor(active));
-            if (_quests.Stage == QuestLog.Ready)
-            {
-                sb.Append($"{active.Giver}:\n{active.DoneText}\n\nDer Händler legt dir hin:");
-                foreach (var r in active.Rewards)
-                {
-                    var rr = r;
-                    buttons.Add(($"{r.Label}: {string.Join(", ", r.Items.Select(x => $"{x.n} × {Inventory.Defs[x.id].Name}"))}", () => CompleteQuest(active, rr)));
-                }
-            }
-            else
-            {
-                sb.Append($"Dein Auftrag über {t.Name}:\n{active.Text}\n\nNoch nicht erledigt.");
-                buttons.Add(("Auftrag aufgeben (gilt als gescheitert)", () => { AbandonQuest(active); OpenTraderQuests(id); }));
-                buttons.Add(("Zurück zum Handel", () => OpenTrader(id)));
-            }
-        }
-        else
-        {
-            var open = offers.Where(_quests.IsOpen).ToList();
-            if (open.Count == 0) sb.Append("Der Händler hat gerade nichts für dich.");
-            foreach (var q in open.OrderBy(q => q.Tier))
-            {
-                bool locked = lvl < q.MinRepLevel;
-                sb.Append($"Stufe {q.Tier}/6 ({QuestGen.TierNames[q.Tier]}) · {q.Title} · {q.Giver}" + (q.TimeLimit > 0 ? $" · EILIG: {TimeLeft(q)} Zeit" : "") + (locked ? $" · erst ab Ruf „{Trade.RepName(q.MinRepLevel)}“" : "") + $":\n{q.Text}\n\n");
-            }
-            if (active != null) sb.Append($"Du hast schon einen Auftrag von {active.Giver} ({ReturnPlace(active)}). Erst erledigen oder dort aufgeben.");
-            else foreach (var q in open.Where(q => lvl >= q.MinRepLevel).OrderBy(q => q.Tier)) { var qq = q; buttons.Add(($"Annehmen: {q.Title} (Stufe {q.Tier})", () => AcceptQuest(qq))); }
-            int done = offers.Count(q => _quests.Done.Contains(q.Id));
-            if (done > 0) sb.Append($"\nFür diesen Händler erledigt: {done}.");
-            buttons.Add(("Zurück zum Handel", () => OpenTrader(id)));
-        }
-        buttons.Add(("Schließen", CloseDialog));
-        _hud.ShowDialog($"Aufträge · {t.Name}", sb.ToString().TrimEnd(), buttons);
-        _dialogOpen = true;
-        _player.Frozen = true;
-        Input.MouseMode = Input.MouseModeEnum.Visible;
-    }
+    private void OpenTraderQuests(int id) => OpenQuestWindow(-1, id);
 
     /// <summary>Handelsdialog (Kapitel 09 Handel): Kaufen aus dem Bestand, Verkaufen bis zur Ankaufsgrenze.</summary>
     private void OpenTrader(int id, string note = null)
@@ -3248,11 +3165,11 @@ public partial class Main : Node3D
         if (!_paused) { _player.Frozen = false; Input.MouseMode = Input.MouseModeEnum.Captured; }
     }
 
-    private void AcceptQuest(QuestDef q)
+    private void AcceptQuest(QuestDef q, bool close = true)
     {
         _quests.Accept(q, _clock.TotalHours);
         _questWave = 0;
-        CloseDialog();
+        if (close) CloseDialog();
         _hud.Message($"Auftrag angenommen: {q.Title}.", _now, 5);
         UpdateQuest(_player.GlobalPosition);
     }
@@ -3266,16 +3183,17 @@ public partial class Main : Node3D
         _hud.SetQuest(null);
     }
 
-    private void CompleteQuest(QuestDef q, Reward r)
+    private string CompleteQuest(QuestDef q, Reward r, bool close = true)
     {
-        if (q.Type == QuestType.Bergen && !_player.Inv.Take("auftragsgut")) { CloseDialog(); return; }
-        if (q.Type == QuestType.Liefern && !_player.Inv.Take(q.Item, q.Count)) { CloseDialog(); return; }
+        if (q.Type == QuestType.Bergen && !_player.Inv.Take("auftragsgut")) { if (close) CloseDialog(); return "Das Auftragsgut fehlt im Rucksack."; }
+        if (q.Type == QuestType.Liefern && !_player.Inv.Take(q.Item, q.Count)) { if (close) CloseDialog(); return $"Es fehlen {Inventory.Defs[q.Item].Name}."; }
         ClearQuestMarks();
         foreach (var (id, n) in r.Items) _player.Inv.Add(id, n);
         _quests.Complete(q, r);
         if (q.Trader >= 0) _traders[q.Trader].Rep += 1 + q.Tier / 2;   // Händlerruf
-        CloseDialog();
+        if (close) CloseDialog();
         _hud.SetQuest(null);
         _hud.Message($"Belohnung: {r.Label}. Last jetzt {_player.Inv.Mass:0.0} kg.", _now, 6);
+        return null;
     }
 }

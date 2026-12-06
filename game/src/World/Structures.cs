@@ -364,6 +364,41 @@ public sealed class Structure
         var v = b.V.GetRange(start, b.Count - start);
         var c = b.C.GetRange(start, b.Count - start);
         b.V.RemoveRange(start, b.Count - start); b.N.RemoveRange(start, b.N.Count - start); b.C.RemoveRange(start, b.C.Count - start);
+        // Ausbrüche (Lord 6.12. 15:48): echte Stücke fehlen, zufällig je Block. Je Stufe mehr und tiefere Schnittebenen
+        // an Ecken und Kanten; Punkte jenseits einer Ebene landen auf ihr, so entsteht eine Bruchfläche.
+        var ext = Vector3.Zero;
+        foreach (var q in v) ext = new Vector3(MathF.Max(ext.X, MathF.Abs(q.X - center.X)), MathF.Max(ext.Y, MathF.Abs(q.Y - center.Y)), MathF.Max(ext.Z, MathF.Abs(q.Z - center.Z)));
+        uint hs = (uint)(seed * 2654435761u) ^ (uint)(int)(center.X * 97f) * 73856093u ^ (uint)(int)(center.Y * 89f) * 19349663u ^ (uint)(int)(center.Z * 83f) * 83492791u;
+        float Rs() { hs ^= hs << 13; hs ^= hs >> 17; hs ^= hs << 5; return (hs & 0xFFFFFF) / 16777215f; }
+        int cuts = stage switch { 1 => 1, 2 => 3, 3 => 5, _ => 8 };
+        float dMin = stage switch { 1 => 0.10f, 2 => 0.13f, 3 => 0.18f, _ => 0.24f }, dMax = stage switch { 1 => 0.2f, 2 => 0.28f, 3 => 0.38f, _ => 0.5f };
+        var planes = new List<(Vector3 n, float lim)>();
+        for (int k = 0; k < cuts; k++)
+        {
+            // Richtung zu einer zufälligen Ecke oder Kante (eine Achse wird oft weggelassen)
+            var d = new Vector3(Rs() < 0.5f ? -1 : 1, Rs() < 0.5f ? -1 : 1, Rs() < 0.5f ? -1 : 1) * new Vector3(0.35f + Rs(), 0.35f + Rs(), 0.35f + Rs());
+            int drop = (int)(Rs() * 4.99f);
+            if (drop == 0) d.X *= 0.1f; else if (drop == 1) d.Y *= 0.1f; else if (drop == 2) d.Z *= 0.1f;
+            d = d.Normalized();
+            float sup = MathF.Abs(d.X) * ext.X + MathF.Abs(d.Y) * ext.Y + MathF.Abs(d.Z) * ext.Z;
+            float depth = MathF.Min(sup * (dMin + (dMax - dMin) * Rs()), minDim * 0.45f);
+            planes.Add((d, sup - depth));
+            // zweite, leicht gekippte Ebene: Ausbruch mit Grat statt glatter Fase
+            var d2 = (d + new Vector3(Rs() - 0.5f, Rs() - 0.5f, Rs() - 0.5f) * 0.7f).Normalized();
+            float sup2 = MathF.Abs(d2.X) * ext.X + MathF.Abs(d2.Y) * ext.Y + MathF.Abs(d2.Z) * ext.Z;
+            planes.Add((d2, sup2 - depth * (0.7f + 0.5f * Rs())));
+        }
+        bool Cut(ref Vector3 q)
+        {
+            bool hit = false;
+            for (int it = 0; it < 2; it++)
+                foreach (var (n, lim) in planes)
+                {
+                    float e = (q - center).Dot(n) - lim;
+                    if (e > 0) { q -= n * e; hit = true; }
+                }
+            return hit;
+        }
         Vector3 J(Vector3 q)
         {
             int hx = (int)MathF.Round(q.X * 64), hy = (int)MathF.Round(q.Y * 64), hz = (int)MathF.Round(q.Z * 64);
@@ -379,8 +414,12 @@ public sealed class Structure
         }
         void Emit(Vector3 x, Vector3 y, Vector3 z, Color col)
         {
+            bool cx = Cut(ref x), cy = Cut(ref y), cz = Cut(ref z);
             x = J(x); y = J(y); z = J(z);
             var n = (z - x).Cross(y - x);
+            if (n.LengthSquared() < 1e-9f) return;   // ganz auf eine Kante gedrückt
+            // frische Bruchfläche etwas heller und rauer, Alpha (Stufe) bleibt
+            if (cx && cy && cz) col = new Color(MathF.Min(1, col.R * 1.12f), MathF.Min(1, col.G * 1.08f), MathF.Min(1, col.B * 1.02f), col.A);
             n = n.LengthSquared() > 1e-10f ? n.Normalized() : Vector3.Up;
             b.V.Add(x); b.V.Add(y); b.V.Add(z);
             b.N.Add(n); b.N.Add(n); b.N.Add(n);
@@ -392,7 +431,7 @@ public sealed class Structure
             Vector3 xy = (x + y) / 2, yz = (y + z) / 2, zx = (z + x) / 2;
             Sub(x, xy, zx, col, lvl - 1); Sub(xy, y, yz, col, lvl - 1); Sub(zx, yz, z, col, lvl - 1); Sub(xy, yz, zx, col, lvl - 1);
         }
-        int lvl = (stage >= 3 ? 2 : 1) + (maxDim > 1.6f ? 1 : 0);
+        int lvl = 2 + (stage >= 3 || maxDim > 1.6f ? 1 : 0);
         for (int i = 0; i + 2 < v.Count; i += 3) Sub(v[i], v[i + 1], v[i + 2], c[i], lvl);
     }
 
