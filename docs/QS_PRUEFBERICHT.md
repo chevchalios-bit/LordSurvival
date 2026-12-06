@@ -1,0 +1,48 @@
+# QS-Prüfbericht: Abgleich mit Masterdokument v17
+
+**Rolle:** Controller/QS (Kapitel 13e, Z. 1061) · **Geprüfter Stand:** main `5b14b49` = M2-0.26.0 · **Datum:** 06.12.2026
+**Grundlage:** `LordSurvival_Master_v17.txt` (Zeilenangaben beziehen sich auf diese Datei), Code unter `game/src`, `docs/BOARD.md`, `docs/UEBERGABE.md`, `docs/MEILENSTEINE.md`, `docs/STUDIO.md`.
+**Methode:** Code gelesen und gegen den Dokumenttext gehalten. Nicht gespielt, nicht gebaut (keine Grafik in der Prüfumgebung). Jede Aussage nennt die Code-Stelle.
+
+Prioritäten nach 13d (Z. 1027): **P0** Datenverlust, Absturz, nicht baubar · **P1** nächster spielbarer Meilenstein · **P2** Erweiterung, Feinschliff.
+Vorbild-Regel (Z. 47): Mechanik darf sich an 7 Days to Die / Undead Legacy orientieren, Inhalte (Namen, Texte, Rezepte, Modelle) bleiben eigen.
+
+---
+
+## A. Abweichungen im bereits Gebauten (korrigieren)
+
+| Nr | Prio | Kapitel / Zeile | Soll laut v17 | Ist im Code | Korrektur |
+|---|---|---|---|---|---|
+| QS-A1 | P1 | 08 Grundspiel, Z. 369 | Handarbeit, Lagerfeuer, **Schmiede mit internem Materialbestand**, Werkbank, **Chemie**, **Betonverarbeitung** mit eigenen Eingaben und Arbeitszeiten | `Crafting.cs:8` kennt nur `Hand, Lagerfeuer, Werkbank`. Schmiedearbeit (Blech aus Schrott + Holzkohle, Spitzhacke, Vorschlaghammer) läuft an der Werkbank, Wissen „Schmieden“ wird an der Werkbank geübt (`Crafting.cs:51–62`, `Main.cs:2232`) | Stationen Schmiede (Materialbestand: Schrott/Erz einschmelzen, daraus Teile ziehen), Chemiestation, Betonmischer ergänzen; Metallrezepte an die Schmiede verlegen |
+| QS-A2 | P1 | 06 Gegenstände, Z. 329; 12 Oberfläche, Z. 917; 08 Auftrag, Z. 365 | Inventarfenster mit Teilen, Stapeln, Sortieren, Sperren, Vergleichen, Schnellleiste, Ablegen, Containertransfer; Herstellung als Fenster mit Filter nach Name, Kategorie, Verfügbarkeit (wie Vorbild: Handherstellung im Inventar/Charakterfenster) | Es gibt **kein Inventarfenster**. Handherstellung über eigene Taste H (`Main.cs:788`). Schnellleiste fest verdrahtet: 1 = Essen, 2 = Wasser, 3 = Verband, 4 = Schiene (`Player.cs:377–401`). Rezeptliste ohne Filter (`Main.cs:2295–2298`) | Inventarfenster (Tab/I) mit Raster, Masse, Behältertransfer; Handherstellung als Reiter darin; frei belegbare Schnellleiste; Rezeptfilter |
+| QS-A3 | P1 | 04 Bearbeiten, Z. 215 | Geformte Baublöcke mit Varianten, Kopieren von Form und Drehung, **Materialstufen**, Beschädigung, Reparatur, Rückbau (wie Vorbild: Bauteil/Rahmen erst herstellen, dann setzen, dann mit Material aufwerten) | Bauteile werden beim Setzen direkt aus Brett + Nägel bzw. Blech bezahlt (`BaseBuilder.cs:53–60`). Kein herstellbares Bauteil im Inventar, keine Aufwertung Holz → Stein/Beton → Stahl, keine Varianten/Farbe | Bauteile als Gegenstände herstellen (Hand/Werkbank), mit Bauteil in der Hand setzen, mit Werkzeug und Material eine Stufe aufwerten |
+| QS-A4 | P1 | 04 Statik, Z. 219; 02a Geometrie, Z. 179 | Masse, Tragfähigkeit, Bodenanbindung aus Material und Nachbarschaft; **nach Änderungen betroffene Verbindungen neu bewerten** | `Grounded` wird nur einmal beim Setzen bestimmt (`BaseBuilder.cs:20, 132`) und nie neu geprüft. Gräbt man das Gelände darunter weg oder zerstört das tragende Hausteil, bleibt der Eigenbau stehen. Statik rechnet nur Spannweite (Holz 3 / Blech 5), keine Masse oder Last | Bodenkontakt bei jeder Grabung und jedem zerstörten Weltbauteil im Umkreis neu prüfen; Last nach Masse, nicht nur nach Abstand |
+| QS-A5 | P1 | 02 Zustände, Z. 157; 02 Versorgung, Z. 153 | Infektion als zeitabhängiger Zustand mit Behandlung; unterschiedliche Wasserquellen | `EffectType` (`Survival.cs:6`) hat **keine Infektion**. Antibiotika werden hergestellt, verkauft und als Belohnung vergeben, haben aber **keine Wirkung**. Brunnenwasser („Durst +30, Ruhrgefahr“, `Inventory.cs:17`) **lässt sich nicht trinken**, Ruhr wird nirgends ausgelöst | Infektion durch Biss (wie Vorbild: steigt langsam, Antibiotika stoppen); Brunnenwasser trinkbar mit Ruhrchance |
+| QS-A6 | P1 | 05 Versorgung, Z. 319 | Feuerstelle mit Zubehör, **Brennzeit** und Ausgabefächern | Holz ist bei jedem Lagerfeuer-Rezept eine Zutat (`Crafting.cs:46–48`), kein Brennstofffach, keine Brennzeit, kein Zubehör (Topf, Rost) | Brennstofffach mit Brennzeit; Kochtopf/Rost als Zubehör, das Rezepte freischaltet |
+| QS-A7 | P1 | 06 Gegenstände, Z. 329; 08 Erhaltung, Z. 377 | Gegenstände mit Instanz, **Qualität und Zustand**; Zustand und Qualitätsrang getrennt | Inventar speichert nur Menge je Art (`Inventory.cs:44`). Werkzeuge und Waffen verschleißen nicht, keine Qualität, keine Wartung | Werkzeug/Waffe als Instanz mit Zustand 0–100 und Qualität 1–6, Verschleiß bei Benutzung, Reparatur |
+| QS-A8 | P2 | 09a Schwierigkeitsstufen, Z. 413–415 | Stufe ergibt sich aus Gebäudeart, Ortsgröße und Lage | Eilauftrag erhöht die Stufe um 1 (`Quests.cs:453`), Suche senkt sie um 1 (`Quests.cs:384`) | Stufe nur nach 09a; Eile als Zeitlimit, nicht als Stufe ausweisen (oder Regel ins Dokument aufnehmen lassen) |
+| QS-A9 | P2 | 09a Gegner je Stufe, Z. 419 | Wächter am Zielgebäude ab Stufe 1 (3, 5, 8 …) | Bergen in Gebäuden erst ab Stufe 3 bewacht (`Quests.cs:440`) | Wächter auch in Stufe 1–2 |
+| QS-A10 | P2 | 02 Tod, Z. 161; 04 Basis, Z. 223 | Bettplatz als Wiedereinstieg | Wiedereinstieg nur „am Hof“ (`Hud.cs:316`), kein Bett im Eigenbau | Bettplatz bauen und als Wiedereinstieg setzen |
+
+## B. Dokumente und Ablauf (13a, 13d, 13e)
+
+| Nr | Prio | Zeile | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-B1 | P1 | 13e Dokumente, Z. 1093 | Das verbindliche **Master v17 liegt nicht im Repo**, `docs/` enthält nur v16 | `LordSurvival_Master_v17.txt/.docx` nach `docs/` übernehmen |
+| QS-B2 | P1 | 13a Übergabe, Z. 965 | `UEBERGABE.md` widerspricht sich: Kopf sagt M2-0.26.0, Abschnitt „Stand“ sagt „M2-0.3.0, nur in der Entwicklungskopie“, Tests 28/28 statt 35/35, „Nächster konkreter Schritt“ stammt noch aus M1 | Stand, Testergebnis, offene Fehler und nächsten Schritt auf M2-0.26.0 bringen |
+| QS-B3 | P1 | 13e Grundsatz, Z. 1049; 13d Board, Z. 1023 | Board nennt nur „Verantwortlich“, **nicht die abnehmenden Rollen**. Keine Aufgabe ist „freigegeben“, Rollenabnahmen werden nicht dokumentiert | Spalte „Abnahme durch“ ergänzen (nach Z. 1089), Abnahmen je Rolle eintragen |
+| QS-B4 | P2 | 13d Versionen, Z. 1039; STUDIO.md | Ungeprüfte Stände sollen als technischer Checkpoint `-cp` gekennzeichnet sein; alle M2-0.x tragen kein `-cp`, obwohl nicht am PC gespielt | Kennung `-cp` verwenden, bis Lord am PC abnimmt |
+| QS-B5 | P2 | 13f, Z. 1111 | Inhalte aus M4/M5/M6 laufen unter M2-Versionsnummern, `MEILENSTEINE.md` zeigt bei M2 noch „M2-0.3.0“ | Meilensteintabelle nachziehen |
+| QS-B6 | P2 | Vorspann, Z. 13; 13 Speichern, Z. 939 | Spielprofil (Grundspiel/UL) wird beim Anlegen der Welt nicht gespeichert; neue Generatorversionen machen alte Spielstände unbrauchbar (UEBERGABE M2-0.14.0), Migration fehlt | Entscheidung Lord: ein Profil (eigenes, UL-nah) festschreiben; Spielstand-Migration vorsehen |
+
+## C. Noch nicht umgesetzt (laut Reihenfolge 13f später, nur zur Nachverfolgung)
+
+Biome mit eigenen Ressourcen und Gefahren (01, Z. 61), Karte mit Kartennebel, Kompass, Wegpunkte (01), Schwimmen und Atemluft (02, Z. 149), Tiere und Jagd (10, 05), Blutmond (10, Z. 471, als Nächstes geplant), Anbau (05), Erze und Bergbau (05, Z. 311), Erfahrung, Level, Fertigkeiten und Forschung (07, Z. 347–351), Elektrik (11), Klang (12), Einstellungsmenü und Tastenbelegung (12, Z. 917–921), Mehrspieler (13), Fahrzeuge (11–11j, bewusst zurückgestellt).
+
+## D. Übereinstimmend geprüft (Stichproben)
+
+- Wanderhorden 10b: Intervall 6–24 h, Klassen 55/30/12/3 % mit 40–79/80–149/150–249/250–400 (`HordeDirector.cs:49–53`) ✓
+- Ortsdichte 10a: Wildnis 5–15, Dorf 25–50, Kleinstadt 60–100, Wohnviertel 120–180, Innenstadt 200–300 je 250 × 250 m (`Population.cs:20–27`) ✓
+- Aufträge 09a: Stufennamen, Gebäudestufen inkl. Kleinstadt +1, Großstadt 4, Stadtkern 6, Ruine +1, Bunkerstufen 2/3/5/6, Wächter 3/5/8/12/18/26, Zähigkeit 1/1/1,2/1,4/1,7/2 (`Quests.cs:53–58, 124–139`) ✓; ein aktiver Auftrag je Spieler (`Main.cs:2098`) ✓
+- Autosave 13b: 5 min, 10 Generationen (`Main.cs:1222`, `SaveSystem.cs:108`) ✓
+- Herstellung 08: Warteschlange, Abbruch mit einmaliger Rückgabe, volle Ausgabe hält an, fehlende Zutaten/Wissen einzeln erklärt (`Crafting.cs`) ✓
