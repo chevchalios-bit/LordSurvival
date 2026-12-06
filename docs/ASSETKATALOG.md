@@ -78,6 +78,12 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 | MP9 (B&T, 32 Anbauteile) | FO4-Mod „MP9 Pack“ (Nexus 110809, FafnyB) über Lords MP9_Kit; Animationsvorlage 7DtD-SMG (TFP); Werte von Lord | 🔴 Modell und Animationsvorlage nur privat · 🟢 Werte | `I:\7 Days Mods\…MP9_Kit` → `game/assets/waffen/mp9/` (PR #6, 8f7dddf) | 32 Anbauteile, ~34k Dreiecke | in PR #6 · QS: Lizenz ok (rot, Master v18 Z.83), Budget von TA frei, Grundwaffe optisch frei; gesperrt: Anbauteile · **Vorschau nicht aus Spiel** | WZ → WD, QS | nein | offen |
 | Glock 21, M1911, Revolver .357, MP5A5, P90, FAL | Lords 7DtD-Kits; Modelle: Sketchfab „Glock 21 custom“ und „low-poly-revolver-357-magnum“ (Urheber/Lizenz unbekannt), FO4-Mods Combined Arms (M1911, P90), FN FAL + Unicorn, CP2077-Mod HK SMG PACK (MP5A5); Animationsvorlagen aus den Kits/7DtD (TFP); Werte von Lord | 🔴 Modelle und Animationsvorlagen nur privat (`docs/LIZENZ_ROT.txt`, Lords Ausnahme v18 Z.27/83/87): Glock und Revolver „ROT, Urheber unbekannt – vor Weitergabe ersetzen“; MP5A5 „Cyberpunk-Mod“; FAL und P90 „FN-Marken“ · 🟢 Werte | `I:\7 Days Mods\…_Kit` → `game/assets/waffen/<key>/` (Branch claude/project-thread-yrgltu, 3bdac6a), Vorschau `waffen/<key>/vorschau/` | LOD0 Standardausstattung: Glock 78,8k (alle Anbauteile 208k), M1911 9,5k, Revolver 20,4k; Welt-LODs `_boden.glb` 50 %, `_boden_lod2.glb` 15 % für alle Waffen | in PR #6 · QS: Lizenz ok (rot); optisch gesperrt: M1911, Revolver und alle Anbauteile; Glock: QS gesperrt (Magazinboden silbern/versetzt, Anbauteil-Einzelbilder); MP5A5/P90/FAL warten auf Bilder; Glock (~85k montiert) vom TA freigegeben 17:46 · **Vorschau nicht aus Spiel** | WZ → WD, TA, QS | nein | offen |
 
+**Waffen-Bildfreigabe, Stand 6.12. 00:11 (WZ, PR #6 f83a560, Branch claude/project-thread-yrgltu, je Waffe `game/assets/waffen/<key>/`: `<key>.glb`, `_boden.glb`, `_boden_lod2.glb`, PNG, `_werte.json`, `_anim_vorlage.json`; Quelle Lords Mod `zz_UL_LordWaffen`):**
+- **Endfreigabe Ober-QS:** MG42, M249, RS2M60, AR181 · **frei:** SCAR
+- **In Prüfung:** M4 Block II, MP9, MP9-N, Glock 21, M1911
+- **Noch nicht nach neuer Vorschauregel geprüft:** Makarov, Malorian, Rainier AK, Revolver .357, MP5A5, P90, FAL, M4 Modular, SVD, Mossberg 590
+- **Ins Spiel nur Waffen mit Bildfreigabe.** Die Einzelzeilen oben gelten für Lizenz/Budget; für die Optik gilt diese Liste.
+
 Alle roten Dateien einzeln: `docs/LIZENZ_ROT.txt` (Prüfung `tools/waffen/rot_pruefen.sh`, Branch von PR #6).
 
 Nicht übernommen (🔴, nur Info): iiMothMan, Pants (7DtD-Mods), Misriah (hkx), Revolvers of the Wasteland (FO4); P90 = NC.
@@ -201,3 +207,4 @@ Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemb
 | 6.12. 22:59 | MASS/Ober-QS: kamin_2 nur Deko draußen/Hallen (M-09); fab_kisten Maßstab frei (M-16); Händler v3 gesperrt P1 M-18 (Füße im Boden) | AS, SITZ, POI |
 | 6.12. 23:16 | Bau/Welt-QS: fab_kisten v2 ungeprüft (vorschau/ leer), P2 Platzierungsregel Trümmer | AS |
 | 6.12. 23:34 | AS: fab_kisten v2 Bilder nachgelegt (80), Platzierungsregel erledigt | Bau/Welt-QS |
+| 7.12. 00:11 | WZ: Waffen-Bildfreigabe (5 frei, 5 in Prüfung, 10 offen), PR #6 f83a560 | – (nur Katalog) |
