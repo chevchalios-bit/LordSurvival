@@ -1,0 +1,348 @@
+{
+ "waffe": "revolver357",
+ "name": "Revolver .357 Magnum (8 Schuss)",
+ "kategorie": "Pistole",
+ "quelle_item": "gunHandgunT2Revolver357 (Revolver357_Kit, items.xml)",
+ "munition": "ammo357MagnumBulletBall",
+ "originalwerte": {
+  "EntityDamage": {
+   "wert": 65.0,
+   "einheit": "Trefferpunkte je Treffer"
+  },
+  "RoundsPerMinute": {
+   "wert": 110.0,
+   "einheit": "Schuss/min"
+  },
+  "MagazineSize": {
+   "wert": 8.0,
+   "einheit": "Patronen"
+  },
+  "DegradationMax": {
+   "wert": 380.0,
+   "einheit": "Haltbarkeit (Punkte)"
+  },
+  "BlockDamage": {
+   "wert": 1.0,
+   "einheit": "Blockschaden je Treffer"
+  },
+  "MaxRange": {
+   "wert": 50.0,
+   "einheit": "Meter"
+  },
+  "DamageFalloffRange": {
+   "wert": 25.0,
+   "einheit": "Meter"
+  },
+  "BurstRoundCount": {
+   "wert": 1.0,
+   "einheit": "Schuss je Abzug"
+  },
+  "ReloadSpeedMultiplier": {
+   "wert": 1.0,
+   "einheit": "Faktor"
+  },
+  "WeaponHandling": {
+   "wert": 0.6,
+   "einheit": "Faktor"
+  },
+  "SpreadDegreesVertical": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadDegreesHorizontal": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadMultiplierAiming": {
+   "wert": 0.35,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierCrouching": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierWalking": {
+   "wert": 1.5,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierRunning": {
+   "wert": 2.2,
+   "einheit": "Faktor"
+  },
+  "IncrementalSpreadMultiplier": {
+   "wert": 3.0,
+   "einheit": "Faktor je Schuss"
+  },
+  "KickDegreesVerticalMin": {
+   "wert": 1.3,
+   "einheit": "Grad"
+  },
+  "KickDegreesVerticalMax": {
+   "wert": 2.6,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMin": {
+   "wert": -0.3,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMax": {
+   "wert": 0.3,
+   "einheit": "Grad"
+  },
+  "DegradationPerUse": {
+   "wert": 1.0,
+   "einheit": "Punkte je Schuss"
+  }
+ },
+ "sonstiges": {
+  "EconomicValue": "1100",
+  "CarryWeight": "1.3",
+  "HoldType": "44"
+ },
+ "eigene_eigenschaften": {},
+ "zielen": {
+  "zoom_fov": "55"
+ },
+ "rezepte": {
+  "gunHandgunT2Revolver357": {
+   "zeit_s": 90.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunHandgunT1PistolParts",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 9
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 14
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "ammo357MagnumBulletBall": {
+   "zeit_s": 2.0,
+   "station": "ulmStationBallistics_1",
+   "zutaten": [
+    {
+     "name": "resourceBulletTip",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceGunPowder",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceBulletCasing",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modRevolver357RedDot": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modRevolver357Light": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceBatterySmall",
+     "anzahl": 1
+    }
+   ]
+  }
+ },
+ "forschung": {
+  "station": "ulmStationResearch_2",
+  "voraussetzung": "researchMagnum44",
+  "zutaten": [
+   {
+    "name": "ulmResourceResearchGuns",
+    "anzahl": 300
+   },
+   {
+    "name": "gunHandgunT1PistolParts",
+    "anzahl": 4
+   },
+   {
+    "name": "resourceForgedSteel",
+    "anzahl": 10
+   }
+  ],
+  "schaltet_frei": [
+   "ammo357MagnumBulletBall"
+  ]
+ },
+ "steckplaetze_modell": {
+  "Schiene_Oben": {
+   "platz": "visier",
+   "hinweis": "gehoert zum Rotpunktvisier (modRevolver357RedDot), wird mit ihm ein-/ausgeblendet"
+  },
+  "Visier_Rotpunkt": {
+   "platz": "visier"
+  },
+  "Lampe": {
+   "platz": "unterlauf"
+  }
+ },
+ "anbauteile": {
+  "modRevolver357RedDot": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope,rev357Sight",
+   "modell_knoten": [
+    "Visier_Rotpunkt",
+    "Schiene_Oben"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Rotpunktvisier mit Schiene: genauer beim Zielen (-10 % Streuung), Zielpunkt Marker Visier_Rotpunkt_Punkt; nur ein Visier",
+   "gewicht_kg": 0.2,
+   "handelswert": 600.0,
+   "eigenschaften": {
+    "Tags": "scope,rev357Sight",
+    "DescriptionKey": "modRevolver357RedDotDesc"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,-0.0059,-0.0300",
+    "ScopeCameraRotation": "0,0,0"
+   },
+   "ausloeser": []
+  },
+  "modRevolver357Light": {
+   "art": "lampe",
+   "steckplatz": "unterlauf",
+   "xml_steckplatz": "rev357Light",
+   "modell_knoten": [
+    "Lampe"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Waffenlampe unter dem Lauf (500 Ladungen, Lichtstaerke 0,5), Lichtkegel ab Marker Lichtpunkt_Lampe, an/aus per Taste",
+   "gewicht_kg": 0.3,
+   "handelswert": 500.0,
+   "eigenschaften": {
+    "Tags": "rev357Light,hasCharges",
+    "DescriptionKey": "modRevolver357LightDesc",
+    "LightValue": ".5"
+   },
+   "effekte": [
+    {
+     "name": "ChargesMax",
+     "operation": "base_set",
+     "wert": 500.0,
+     "einheit": ""
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "0,0.0677,0.2479",
+     "pos_godot": [
+      0.0,
+      0.0677,
+      -0.2479
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "0,0.0677,0.2479",
+     "beam_radius_tip": "0.03",
+     "pos_godot": [
+      0.0,
+      0.0677,
+      -0.2479
+     ]
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "AddBuff",
+     "buff": "ulmBuffGunLightActivate"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "RemoveBuff",
+     "buff": "ulmBuffGunLightActive"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "RemoveBuff",
+     "buff": "ulmBuffGunLightActive"
+    }
+   ]
+  }
+ },
+ "grundspiel_anpassungen": {},
+ "varianten": {},
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Werte = Lords Original. Grundwaffe ohne Rotpunkt, Schiene und Lampe. Keine Grundspiel-Anbauteile (Lords Mod sperrt sie).",
+ "hinweis_marker": "Kimme/Korn aus Lords Modellmessung (LIESMICH: Kimmenboden/Korn oben); Visierlinie ca. 1,8 Grad zur Laufachse. Trommelkammer k: Huelse_k/Geschoss_k, Winkel 90+45*k Grad um die Trommelachse.",
+ "fremdmarken": null,
+ "lizenz": {
+  "modell": "Sketchfab 'low-poly-revolver-357-magnum-game-ready-2' (Ordnername); Urheber/Lizenz nicht im Kit vermerkt -> vorsorglich ROT bis geklaert",
+  "texturen": "aus demselben Modell: vorsorglich ROT",
+  "animationen": "keine (Lords Mod nutzt Grundspiel-Magnum-Arme); nur Ablaufbeschreibung",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ }
+}

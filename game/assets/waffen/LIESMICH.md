@@ -5,8 +5,8 @@ Je Waffe ein Ordner `<schluessel>/`. Einbau, Verhalten und Animation macht die W
 | Datei | Inhalt |
 |---|---|
 | `<schluessel>.glb` | Ich-Sicht-Modell. Meter, Y oben, Lauf zeigt nach -Z, rechts = +X. Getrennte Knoten mit Ursprung am Drehpunkt bzw. in Ruhelage: `Rahmen` (Kinder `Hahn`, `Abzugteil`), `Schlitten` (fährt entlang +Z zurück), `Magazin` (Ursprung an der Einsteckstelle, Kind `Patrone`). Marker als leere Node3D: `Muendung`, `Hand_R`, `Hand_L` (Stützhand), `Hand_L_Magazin`, `Abzug`, `Visier_Kimme`, `Visier_Korn`, `Auswurf`; `Ref_Izayo_*` nur zum Vergleich. Animationen nur für Waffenteile. |
-| `<schluessel>_boden.glb` | LOD1 für die Waffe am Boden (ca. 25 %, ein Netz). |
-| `<schluessel>_albedo.png`, `_normal_gl.png`, `_orm.png` | 2K-Texturen (Normal OpenGL, ORM = AO/Rauheit/Metall); beide GLB verweisen darauf. Endgültige Materialien entstehen in Godot. |
+| `<schluessel>_boden.glb`, `<schluessel>_boden_lod2.glb` | Welt-LODs nur mit Standardausstattung, je ein Netz: LOD1 ca. 50 %, LOD2 ca. 15 % (TA 6.12.: Sichtweite ca. 40 m). LOD0 = `<schluessel>.glb` für die Ich-Sicht, ungekürzt. |
+| `<schluessel>_albedo.png`, `_normal_gl.png`, `_orm.png` | Texturen in Originalauflösung (Normal OpenGL, ORM = AO/Rauheit/Metall); beide GLB verweisen darauf. Endgültige Materialien entstehen in Godot. |
 | `<schluessel>_werte.json` | Originalwerte aus Lords items.xml mit Einheit, Rezept, Forschung, Lizenz. |
 | `<schluessel>_anim_vorlage.json` | Ereignisliste in Sekunden je Ablauf (nachladen_leer/teil, schuss, ziehen …) und Keyframe-Spuren der Teile im Godot-Raum. Nur Timing-Vorlage. |
 
@@ -30,3 +30,19 @@ Lord 6.12.: Jedes Anbauteil soll im Spiel seinen Zweck erfüllen. Schalldämpfer
 - Regeln aus Lords Mod: je Steckplatz ein Teil; `unterschiene` = Vordergriff ODER X400; X400 nur mit Schalldämpfer (hängt unter `Schalldaempfer`); `modMP9StockNone` blendet beide Schaftteile aus.
 - Marker: `Visier_<Name>_Punkt` je Visier (Mitte Absehen), `Lichtpunkt_*`, `Laserpunkt_*` (geschätzt), `Hand_L_Vordergriff_*` (vorläufig: Mitte der Griffbox), `Spannhebel`.
 - Texturen in Originalauflösung, verlustfrei (Lord 6.12.: Reduzierung nur ohne Qualitätsverlust und nur als letztes Mittel).
+
+## Glock 21, Stand 6.12.2026
+- Knoten: `Rahmen` mit Farbteilen `Griffstueck_Schwarz/FDE/Oliv`; leerer `Schlitten` (fährt +Z zurück) mit `Schlitten_Schwarz/Edelstahl`, `Schlitten_Teile`, Visieren und Schalldämpfern; leerer `Magazinschacht` mit `Magazin`/`Magazin_Verlaengert`.
+- 8 Anbauteile aus Lords Mod (Nachtvisier, DeltaPoint, 2 Schalldämpfer, Magazin +13, 3 Farben). Laser und Lampe sind in Lords Mod Grundspiel-Teile ohne eigenes Modell: Marker `Schiene_Unten`.
+- Standardausstattung LOD0 hat ca. 78.800 Dreiecke (Rahmen allein ca. 55.000), also über dem TA-Rahmen von 60.000. Nicht gekürzt (Lord: nur als letztes Mittel); Entscheidung beim TA.
+
+## M1911, Stand 6.12.2026
+- Knoten: leerer `Rahmen` mit `Rahmen_Schwarz/Silber`, `Hahn`, `Abzugteil`, Visieren `Visier_Kobra/MicroT1/Vortex`; `Schlitten` mit Farben, Nachtvisier, DeltaPoint, Kompensatoren und 4 Schalldämpfern; Magazin normal/verlängert.
+- 13 Anbauteile. Lords XML enthält auch M9A1-Teile; die gehören zu einer anderen Waffe und sind hier ausgelassen (`mods_nur_konfig`).
+
+## Revolver .357 Magnum (8 Schuss), Stand 6.12.2026
+- Quelle ist kein Kit-Export, sondern Lords FBX: `tools/waffen/fbx_zu_kit.py` legt Teile im Kit-Format an (Skala 1,15, Versatz 0/0,076/0,076 wie Lords Mod), danach `kit_zu_glb.py konfig/revolver357.json`. Fertige PBR-Texturen werden nur gepackt (`pbr_tex`).
+- Knoten: `Rahmen` → `Kran` (Drehpunkt auf der Kranachse, schwenkt um eine Achse parallel zum Lauf) → `Trommel` (dreht um die Laufachse, 45° je Schuss) → `Auswerferstern` (schiebt entlang +Z) und `Huelse_0..7` mit je `Geschoss_k`. Kammer k liegt bei 90° + 45°·k. Dazu `Hahn`, `Abzugteil`, `Trommelriegel`, `Trommelstopp`.
+- Patronenzustand wie in Lords Mod: geladen = `Huelse_k` + `Geschoss_k` sichtbar, abgeschossen = nur `Huelse_k`, leer = beides aus. Nachladen einzeln, je Patrone 0,85 s, Feuertaste bricht ab.
+- 2 Anbauteile: Rotpunkt (`Visier_Rotpunkt` + `Schiene_Oben`, Marker `Visier_Rotpunkt_Punkt`) und Lampe (`Lampe`, Marker `Lichtpunkt_Lampe`). Grundwaffe ohne beides.
+- Keine Bewegungsdaten in Lords Mod (nutzte Grundspiel-Arme); `revolver357_anim_vorlage.json` beschreibt nur die Abläufe.

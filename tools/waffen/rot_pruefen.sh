@@ -6,5 +6,5 @@ grep -v '^#' docs/LIZENZ_ROT.txt | while read -r f _; do
 done
 # Dateien in Waffenordnern, die in keiner Liste stehen:
 for f in $(find game/assets/waffen -type f ! -name '*.import' ! -name LIESMICH.md ! -name '*_werte.json'); do
-  grep -q "^$f" docs/LIZENZ_ROT.txt || case "$f" in game/assets/waffen/makarov_pm/*) ;; *) echo "UNGELISTET $f";; esac
+  grep -q "^$f" docs/LIZENZ_ROT.txt || case "$f" in game/assets/waffen/makarov_pm/*|game/assets/waffen/revolver357/revolver357_anim_vorlage.json) ;; *) echo "UNGELISTET $f";; esac
 done

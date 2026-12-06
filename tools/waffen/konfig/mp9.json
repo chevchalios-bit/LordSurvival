@@ -483,13 +483,13 @@
   ],
   "Visier_Kimme": [
    0.0,
-   0.0566,
-   -0.29
+   0.0513,
+   -0.26
   ],
   "Visier_Korn": [
    0.0,
-   0.0566,
-   -0.075
+   0.0507,
+   -0.07
   ],
   "Lichtpunkt_M600V": [
    0.0374,
@@ -854,5 +854,7 @@
   "animationen": "7DtD-Grundspiel (TFP): ROT, nur Timing-Vorlage",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
- "bildformat": "png"
+ "bildformat": "png",
+ "hinweis_marker": "Visier_Kimme/Visier_Korn = Oberkante der Schiene (das Modell hat keine festen Visiere; Zielen ueber Rotpunkt/Holo, Marker Visier_<Name>_Punkt)",
+ "fremdmarken": "Gehaeuse-Textur zeigt B&T-Logo und Seriennummer (Herstellermarke): privat ok, vor Weitergabe entfernen"
 }

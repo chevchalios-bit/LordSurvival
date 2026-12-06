@@ -31,6 +31,7 @@ def lin(c): return np.where(c<=0.04045,c/12.92,((c+0.055)/1.055)**2.4)
 def srgb(c): c=np.clip(c,0,1); return np.where(c<=0.0031308,c*12.92,1.055*c**(1/2.4)-0.055)
 def hell(c): return np.sqrt(0.299*c[...,0]**2+0.587*c[...,1]**2+0.114*c[...,2]**2)
 packmat={m['name']:m for m in (json.load(open(P(K['pack_json'])))['materials'] if K.get('pack_json') else [])}
+packmat.update(K.get('materialwerte',{}))   # Ersatz/Ergaenzung ohne pack.json: {mat:{kind,color,emit,metal,gloss}}
 MAXT=K.get('max_textur',2048)
 BILDFORMAT=K.get('bildformat','png')   # webp = VERLUSTFREI (Lord 6.12.: keine Qualitaetsverluste), Godot liest EXT_texture_webp
 WEBP_ARGS={'lossless':True,'quality':100,'method':4,'exact':True}
@@ -66,11 +67,36 @@ def konvertiere(D,SG,N,E,basis_name,unter,pm={}):
     if N is not None: speichern(np.asarray(N,dtype=np.float32)/255,'normal_gl')
     if E is not None: speichern(np.asarray(E,dtype=np.float32)/255,'emission')
     return {'dateien':out,'mit_alpha':mit_alpha}
+def konvertiere_pbr(name,basis_name,grenze):
+    """Fertige Metall/Rau-Texturen (z. B. Substance-Export <mat>_Base_color/_Metallic/_Roughness/_Mixed_AO/_Normal_OpenGL/_Emissive/_Opacity).
+    Keine Umrechnung, nur Packen: ORM = (AO, Rauheit, Metall). Originalaufloesung (Lord 6.12.)."""
+    f=lambda art: K['pbr_tex'].format(m=name,k=art)
+    D=lade(f('Base_color'),'RGBA',grenze=grenze); s=D.size
+    d=np.asarray(D,dtype=np.float32)/255
+    op=lade(f('Opacity'),'L',s); alpha=np.asarray(op,dtype=np.float32)/255 if op is not None else d[...,3]
+    gr=lambda art,default: (np.asarray(x,dtype=np.float32)/255 if (x:=lade(f(art),'L',s)) is not None else np.full(alpha.shape,default))
+    met,rau,ao=gr('Metallic',0.0),gr('Roughness',0.5),gr('Mixed_AO',1.0)
+    N=lade(f('Normal_OpenGL'),'RGB',s); E=lade(f('Emissive'),'RGB',s)
+    out={}
+    def speichern(arr,suffix):
+        fn=f'{basis_name}_{suffix}.{BILDFORMAT}'; im=Image.fromarray((np.clip(arr,0,1)*255+0.5).astype(np.uint8))
+        if BILDFORMAT=='webp': im.save(os.path.join(ZIEL,fn),**WEBP_ARGS)
+        else: im.save(os.path.join(ZIEL,fn))
+        out[suffix]=fn
+    mit_alpha=bool(alpha.min()<0.98)
+    speichern(np.dstack([d[...,:3],alpha]) if mit_alpha else d[...,:3],'albedo')
+    speichern(np.stack([ao,rau,met],-1),'orm')
+    if N is not None: speichern(np.asarray(N,dtype=np.float32)/255,'normal_gl')
+    if E is not None and np.asarray(E).max()>3: speichern(np.asarray(E,dtype=np.float32)/255,'emission')
+    return {'dateien':out,'mit_alpha':mit_alpha}
 g=GLB(); matidx={}; texliste=[]
 def material(name):
     if name in matidx: return matidx[name]
     pm=packmat.get(name,{}); art=K.get('materialart',{}).get(name,pm.get('kind','metal'))
     D=lade(name+'_D.png','RGBA',grenze=MAXT if name in KOERPER_MATS else K.get('max_textur_anbau',MAXT))
+    if art!='glass' and K.get('pbr_tex') and os.path.exists(os.path.join(TEX,K['pbr_tex'].format(m=name,k='Base_color'))):
+        t=konvertiere_pbr(name,f'{key}_{name}',MAXT if name in KOERPER_MATS else K.get('max_textur_anbau',MAXT)); D=True
+    elif D is not None: t=None
     if art=='glass' or D is None and art in ('glass','dot'):
         c=pm.get('color',[0.35,0.45,0.45,0.16]); e=pm.get('emit',[0,0,0])
         m={"name":name,"pbrMetallicRoughness":{"baseColorFactor":c if art=='glass' else [0,0,0,1],"metallicFactor":0.0,"roughnessFactor":0.05}}
@@ -80,7 +106,7 @@ def material(name):
     if D is None:
         c=pm.get('color',[0.3,0.3,0.3,1]); m={"name":name,"pbrMetallicRoughness":{"baseColorFactor":c,"metallicFactor":pm.get('metal',0.5),"roughnessFactor":1-pm.get('gloss',0.5)}}
         g.j["materials"].append(m); matidx[name]=len(g.j["materials"])-1; return matidx[name]
-    t=konvertiere(D,lade(name+'_SG.png','RGBA',D.size),lade(name+'_N.png','RGB',D.size),lade(name+'_E.png','RGB',D.size),f'{key}_{name}','',pm)
+    if t is None: t=konvertiere(D,lade(name+'_SG.png','RGBA',D.size),lade(name+'_N.png','RGB',D.size),lade(name+'_E.png','RGB',D.size),f'{key}_{name}','',pm)
     mit_alpha=t['mit_alpha']
     for fn in t['dateien'].values(): texliste.append(fn)
     alb=g.bild_extern(t['dateien']['albedo']); orm=g.bild_extern(t['dateien']['orm'])
@@ -88,6 +114,7 @@ def material(name):
     if 'normal_gl' in t['dateien']: m["normalTexture"]={"index":g.bild_extern(t['dateien']['normal_gl'])}
     if 'emission' in t['dateien']: m["emissiveTexture"]={"index":g.bild_extern(t['dateien']['emission'])}; m["emissiveFactor"]=[1,1,1]
     if mit_alpha: m["alphaMode"]="BLEND" if K.get('materialart',{}).get(name)!='cutout' and art!='cutout' else "MASK"
+    if 'emissiveTexture' not in m and any(pm.get('emit',[0])): m["emissiveFactor"]=[min(1,x) for x in pm['emit']]
     g.j["materials"].append(m); matidx[name]=len(g.j["materials"])-1; return matidx[name]
 
 # ---------- Drehpunkte je Knoten (Godot): aus Konfig (Unity-Punkt) oder Regel nach Rolle aus der Geometrie
@@ -260,6 +287,7 @@ def anbau_werte():
         xp=ap.get('xpath','')
         for im in ap.findall('item_modifier'):
             n=im.get('name'); c=cfg.get(n,{})
+            if K.get('mods_nur_konfig') and n not in cfg: continue   # fremde Waffen in derselben XML (z. B. M9A1 bei M1911)
             pr={p.get('name'):p.get('value') for p in im.findall('property') if p.get('name')}
             eff=[]
             for eg in im.findall('effect_group'):
@@ -330,7 +358,7 @@ werte={'waffe':key,'name':K['name'],'kategorie':K['kategorie'],'quelle_item':K['
  'sonstiges':{k2:props.get(k2) for k2 in ('EconomicValue','CarryWeight','RepairTools','HoldType') if props.get(k2)},
  'eigene_eigenschaften':{k2:v for k2,v in props.items() if any(k2.startswith(p) for p in K.get('eigene_props_praefix',[]))},
  'zielen':{'zoom_fov':a1.get('Zoom_max_in')},
- 'rezepte':rz,'forschung':fo,'steckplaetze_modell':{n:a for n,a in K.get('anbau',{}).items()},'anbauteile':mods_w,'grundspiel_anpassungen':grund_w,'varianten':var_out,'hinweis_anbauteile':K.get('hinweis_anbauteile'),'lizenz':K['lizenz']}
+ 'rezepte':rz,'forschung':fo,'steckplaetze_modell':{n:a for n,a in K.get('anbau',{}).items()},'anbauteile':mods_w,'grundspiel_anpassungen':grund_w,'varianten':var_out,'hinweis_anbauteile':K.get('hinweis_anbauteile'),'hinweis_marker':K.get('hinweis_marker'),'fremdmarken':K.get('fremdmarken'),'lizenz':K['lizenz']}
 json.dump(werte,open(os.path.join(ZIEL,key+'_werte.json'),'w'),ensure_ascii=False,indent=1)
 bericht={'dreiecke':dreiecke,'dreiecke_standard':sum(v for n,v in dreiecke.items() if not K.get('anbau',{}).get(n) or K['anbau'][n].get('standard')),
  'dreiecke_alle':sum(dreiecke.values()),'drehpunkte':dreh,'marker':mk,'texturen':texliste,'animationen':{a:v['dauer_s'] for a,v in anim_tab.items()}}

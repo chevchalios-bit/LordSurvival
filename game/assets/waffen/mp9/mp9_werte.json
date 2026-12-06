@@ -2262,6 +2262,8 @@
  "grundspiel_anpassungen": {},
  "varianten": {},
  "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck im Spiel erfuellen. Werte = Lords Original aus der 7DtD-Mod. Je Steckplatz nur ein Teil (blocked_tags). unterschiene: Vordergriffe ODER X400. X400 nur mit Schalldaempfer. Die Izayo-Variante MP9N ist nicht enthalten.",
+ "hinweis_marker": "Visier_Kimme/Visier_Korn = Oberkante der Schiene (das Modell hat keine festen Visiere; Zielen ueber Rotpunkt/Holo, Marker Visier_<Name>_Punkt)",
+ "fremdmarken": "Gehaeuse-Textur zeigt B&T-Logo und Seriennummer (Herstellermarke): privat ok, vor Weitergabe entfernen",
  "lizenz": {
   "modell": "Fallout-4-Mod 'MP9 Pack' (Nexus 110809, FafnyB): ROT, nur privat, vor jeder Weitergabe ersetzen",
   "texturen": "aus derselben Mod: ROT",

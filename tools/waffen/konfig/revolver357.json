@@ -1,0 +1,327 @@
+{
+ "key": "revolver357",
+ "name": "Revolver .357 Magnum (8 Schuss)",
+ "kategorie": "Pistole",
+ "name_knoten": "Revolver357",
+ "kit": "Revolver357_Kit",
+ "parts_json": "gen/parts.json",
+ "parts_dir": "gen/parts",
+ "tex_dir": "tex",
+ "xml_dir": "Mod/zz_UL_Revolver357/Config",
+ "item": "gunHandgunT2Revolver357",
+ "eigene_props_praefix": [
+  "Rev357"
+ ],
+ "max_textur": 4096,
+ "bildformat": "png",
+ "pbr_tex": "{m}_{k}.png",
+ "quelle": "Lords Revolver357_Kit (7DtD-Mod); Modell Sketchfab 'low-poly-revolver-357-magnum-game-ready-2' (I:\\7 Days Mods\\MODS, Urheber/Lizenz noch nicht geklaert); Teile aus revolver.fbx mit tools/waffen/fbx_zu_kit.py (Skala 1.15, Versatz 0/.076/.076 wie Lords Mod)",
+ "materialart": {
+  "RedDotScopeLense": "glass"
+ },
+ "materialwerte": {
+  "RedDotScopeLense": {
+   "color": [
+    0.3,
+    0.42,
+    0.4,
+    0.18
+   ]
+  },
+  "RedDotScopeDot": {
+   "emit": [
+    1.0,
+    0.06,
+    0.03
+   ]
+  }
+ },
+ "knoten": {
+  "Revolver_body": [
+   "Rahmen",
+   null,
+   "rahmen"
+  ],
+  "Crane": [
+   "Kran",
+   "Rahmen",
+   "kran"
+  ],
+  "Cylinder": [
+   "Trommel",
+   "Kran",
+   "trommel"
+  ],
+  "Ratchet": [
+   "Auswerferstern",
+   "Trommel",
+   "auswerfer"
+  ],
+  "Hammer": [
+   "Hahn",
+   "Rahmen",
+   "hahn"
+  ],
+  "Trigger": [
+   "Abzugteil",
+   "Rahmen",
+   "abzug"
+  ],
+  "Release": [
+   "Trommelriegel",
+   "Rahmen",
+   "teil"
+  ],
+  "Cylinder_stop": [
+   "Trommelstopp",
+   "Rahmen",
+   "teil"
+  ],
+  "Rail": [
+   "Schiene_Oben",
+   "Rahmen",
+   "anbau"
+  ],
+  "RedDotScope": [
+   "Visier_Rotpunkt",
+   "Rahmen",
+   "anbau"
+  ],
+  "Flashlight": [
+   "Lampe",
+   "Rahmen",
+   "anbau"
+  ],
+  "Case.002": [
+   "Huelse_0",
+   "Trommel",
+   "patrone_huelse"
+  ],
+  "Bullet.006": [
+   "Geschoss_0",
+   "Huelse_0",
+   "patrone_geschoss"
+  ],
+  "Case.001": [
+   "Huelse_1",
+   "Trommel",
+   "patrone_huelse"
+  ],
+  "Bullet.007": [
+   "Geschoss_1",
+   "Huelse_1",
+   "patrone_geschoss"
+  ],
+  "Case": [
+   "Huelse_2",
+   "Trommel",
+   "patrone_huelse"
+  ],
+  "Bullet": [
+   "Geschoss_2",
+   "Huelse_2",
+   "patrone_geschoss"
+  ],
+  "Case.007": [
+   "Huelse_3",
+   "Trommel",
+   "patrone_huelse"
+  ],
+  "Bullet.001": [
+   "Geschoss_3",
+   "Huelse_3",
+   "patrone_geschoss"
+  ],
+  "Case.006": [
+   "Huelse_4",
+   "Trommel",
+   "patrone_huelse"
+  ],
+  "Bullet.002": [
+   "Geschoss_4",
+   "Huelse_4",
+   "patrone_geschoss"
+  ],
+  "Case.005": [
+   "Huelse_5",
+   "Trommel",
+   "patrone_huelse"
+  ],
+  "Bullet.003": [
+   "Geschoss_5",
+   "Huelse_5",
+   "patrone_geschoss"
+  ],
+  "Case.004": [
+   "Huelse_6",
+   "Trommel",
+   "patrone_huelse"
+  ],
+  "Bullet.004": [
+   "Geschoss_6",
+   "Huelse_6",
+   "patrone_geschoss"
+  ],
+  "Case.003": [
+   "Huelse_7",
+   "Trommel",
+   "patrone_huelse"
+  ],
+  "Bullet.005": [
+   "Geschoss_7",
+   "Huelse_7",
+   "patrone_geschoss"
+  ]
+ },
+ "drehpunkt": {
+  "Kran": [
+   -0.0034,
+   0.045,
+   0.1132
+  ],
+  "Trommel": [
+   0.0,
+   0.076,
+   0.076
+  ],
+  "Auswerferstern": [
+   0.0,
+   0.076,
+   0.076
+  ]
+ },
+ "anbau": {
+  "Schiene_Oben": {
+   "platz": "visier",
+   "hinweis": "gehoert zum Rotpunktvisier (modRevolver357RedDot), wird mit ihm ein-/ausgeblendet"
+  },
+  "Visier_Rotpunkt": {
+   "platz": "visier"
+  },
+  "Lampe": {
+   "platz": "unterlauf"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0931,
+   0.2447
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.1108,
+   0.0358
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.1176,
+   0.2152
+  ],
+  "Visier_Rotpunkt_Punkt": [
+   0.0,
+   0.1404,
+   0.1448
+  ],
+  "Lichtpunkt_Lampe": [
+   0.0,
+   0.0677,
+   0.2479
+  ],
+  "Abzug": [
+   0.0,
+   0.025,
+   0.062
+  ],
+  "Auswurf": [
+   0.0,
+   0.076,
+   0.05
+  ],
+  "Trommel_Ladeposition": [
+   -0.0171,
+   0.076,
+   0.05
+  ]
+ },
+ "geschaetzt": [
+  "Abzug",
+  "Auswurf",
+  "Trommel_Ladeposition"
+ ],
+ "mods": {
+  "modRevolver357RedDot": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Rotpunkt",
+    "Schiene_Oben"
+   ],
+   "wirkung": "Rotpunktvisier mit Schiene: genauer beim Zielen (-10 % Streuung), Zielpunkt Marker Visier_Rotpunkt_Punkt; nur ein Visier"
+  },
+  "modRevolver357Light": {
+   "art": "lampe",
+   "platz": "unterlauf",
+   "knoten": [
+    "Lampe"
+   ],
+   "wirkung": "Waffenlampe unter dem Lauf (500 Ladungen, Lichtstaerke 0,5), Lichtkegel ab Marker Lichtpunkt_Lampe, an/aus per Taste"
+  }
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Hahn faellt, Trommel dreht 45 Grad je Schuss (8 Kammern), Huelse bleibt in der Trommel"
+  },
+  "spannen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Double/Single Action: Abzug/Hahn spannen dreht die Trommel um 45 Grad"
+  },
+  "nachladen_einzeln": {
+   "dauer": null,
+   "ereignisse": [
+    {
+     "t": null,
+     "ereignis": "kran_offen"
+    },
+    {
+     "t": null,
+     "ereignis": "huelsen_raus"
+    },
+    {
+     "t": null,
+     "ereignis": "patrone_ein (je Patrone 0,85 s in Lords Mod)"
+    },
+    {
+     "t": null,
+     "ereignis": "kran_zu"
+    }
+   ],
+   "hinweis": "Lords Mod: Kran schwenkt (Knoten Kran, Achse parallel zum Lauf), Auswerferstern schiebt leere Huelsen raus, linke Hand laedt je Patrone 0,85 s, Feuertaste bricht ab; Teilfuellung bleibt. Kammer k liegt bei 90+45*k Grad; geladen = Huelse_k+Geschoss_k sichtbar, abgeschossen = nur Huelse_k, leer = nichts"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Werte = Lords Original. Grundwaffe ohne Rotpunkt, Schiene und Lampe. Keine Grundspiel-Anbauteile (Lords Mod sperrt sie).",
+ "hinweis_marker": "Kimme/Korn aus Lords Modellmessung (LIESMICH: Kimmenboden/Korn oben); Visierlinie ca. 1,8 Grad zur Laufachse. Trommelkammer k: Huelse_k/Geschoss_k, Winkel 90+45*k Grad um die Trommelachse.",
+ "fremdmarken": null,
+ "lizenz": {
+  "modell": "Sketchfab 'low-poly-revolver-357-magnum-game-ready-2' (Ordnername); Urheber/Lizenz nicht im Kit vermerkt -> vorsorglich ROT bis geklaert",
+  "texturen": "aus demselben Modell: vorsorglich ROT",
+  "animationen": "keine (Lords Mod nutzt Grundspiel-Magnum-Arme); nur Ablaufbeschreibung",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ }
+}

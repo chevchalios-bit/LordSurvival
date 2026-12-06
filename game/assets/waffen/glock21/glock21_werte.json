@@ -1,0 +1,660 @@
+{
+ "waffe": "glock21",
+ "name": "Glock 21",
+ "kategorie": "Pistole",
+ "quelle_item": "gunHandgunT2Glock21 (Glock21_Kit, items.xml)",
+ "munition": "ulmAmmo45CalRoundST,ulmAmmo45CalRoundHP,ulmAmmo45CalRoundAP",
+ "originalwerte": {
+  "EntityDamage": {
+   "wert": 40.0,
+   "einheit": "Trefferpunkte je Treffer"
+  },
+  "RoundsPerMinute": {
+   "wert": 190.0,
+   "einheit": "Schuss/min"
+  },
+  "MagazineSize": {
+   "wert": 13.0,
+   "einheit": "Patronen"
+  },
+  "DegradationMax": {
+   "wert": 400.0,
+   "einheit": "Haltbarkeit (Punkte)"
+  },
+  "BlockDamage": {
+   "wert": 1.0,
+   "einheit": "Blockschaden je Treffer"
+  },
+  "MaxRange": {
+   "wert": 45.0,
+   "einheit": "Meter"
+  },
+  "DamageFalloffRange": {
+   "wert": 20.0,
+   "einheit": "Meter"
+  },
+  "BurstRoundCount": {
+   "wert": 1.0,
+   "einheit": "Schuss je Abzug"
+  },
+  "ReloadSpeedMultiplier": {
+   "wert": 1.0,
+   "einheit": "Faktor"
+  },
+  "WeaponHandling": {
+   "wert": 0.9,
+   "einheit": "Faktor"
+  },
+  "SpreadDegreesVertical": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadDegreesHorizontal": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadMultiplierAiming": {
+   "wert": 0.4,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierCrouching": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierWalking": {
+   "wert": 1.5,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierRunning": {
+   "wert": 2.2,
+   "einheit": "Faktor"
+  },
+  "IncrementalSpreadMultiplier": {
+   "wert": 2.0,
+   "einheit": "Faktor je Schuss"
+  },
+  "KickDegreesVerticalMin": {
+   "wert": 0.7,
+   "einheit": "Grad"
+  },
+  "KickDegreesVerticalMax": {
+   "wert": 0.9,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMin": {
+   "wert": -0.2,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMax": {
+   "wert": 0.2,
+   "einheit": "Grad"
+  },
+  "DegradationPerUse": {
+   "wert": 1.0,
+   "einheit": "Punkte je Schuss"
+  }
+ },
+ "sonstiges": {
+  "EconomicValue": "950",
+  "CarryWeight": "0.9",
+  "RepairTools": "resourceRepairKit",
+  "HoldType": "1"
+ },
+ "eigene_eigenschaften": {
+  "GlkIzayo": "true",
+  "GlkSlideBack": "0,0,-0.09",
+  "GlkKickTime": "0.12",
+  "GlkMuzzle": "0.0003,0.0522,0.1098"
+ },
+ "zielen": {
+  "zoom_fov": "55"
+ },
+ "rezepte": {
+  "gunHandgunT2Glock21": {
+   "zeit_s": 80.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunHandgunT1PistolParts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 6
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 12
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modGlock21Night": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modGlock21DeltaPoint": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modGlock21Suppressor": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modGlock21SuppSmokeStack": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modGlock21MagExt": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modGlock21SkinFDE": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modGlock21SkinOD": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modGlock21SkinSilver": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  }
+ },
+ "forschung": {
+  "station": "ulmStationResearch_2",
+  "voraussetzung": "researchPistols10mm",
+  "zutaten": [
+   {
+    "name": "ulmResourceResearchGuns",
+    "anzahl": 300
+   },
+   {
+    "name": "gunHandgunT1PistolParts",
+    "anzahl": 4
+   },
+   {
+    "name": "resourceScrapPolymers",
+    "anzahl": 10
+   }
+  ],
+  "schaltet_frei": []
+ },
+ "steckplaetze_modell": {
+  "Griffstueck_Schwarz": {
+   "platz": "farbe_rahmen",
+   "standard": true
+  },
+  "Griffstueck_FDE": {
+   "platz": "farbe_rahmen",
+   "hinweis": "ersetzt Griffstueck_Schwarz"
+  },
+  "Griffstueck_Oliv": {
+   "platz": "farbe_rahmen",
+   "hinweis": "ersetzt Griffstueck_Schwarz"
+  },
+  "Schlitten_Schwarz": {
+   "platz": "farbe_schlitten",
+   "standard": true
+  },
+  "Schlitten_Edelstahl": {
+   "platz": "farbe_schlitten",
+   "hinweis": "ersetzt Schlitten_Schwarz"
+  },
+  "Nachtvisier": {
+   "platz": "visier",
+   "hinweis": "Leuchtpunkte auf Kimme und Korn, Visier bleibt sonst gleich"
+  },
+  "Visier_DeltaPoint": {
+   "platz": "visier"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_SmokeStack": {
+   "platz": "muendung"
+  },
+  "Magazin": {
+   "platz": "magazin",
+   "standard": true
+  },
+  "Magazin_Verlaengert": {
+   "platz": "magazin"
+  }
+ },
+ "anbauteile": {
+  "modGlock21Night": {
+   "art": "visier_nacht",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Nachtvisier"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Tritium-Nachtvisier: gruen leuchtende Punkte auf Kimme und Korn, im Dunkeln besser zielen, etwas genauer",
+   "gewicht_kg": 0.15,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "GlkShow": "glk_night"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,0.0298,0.0000",
+    "ScopeCameraRotation": "0.46,0,0"
+   },
+   "ausloeser": []
+  },
+  "modGlock21DeltaPoint": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_DeltaPoint"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Leupold DeltaPoint Pro Rotpunkt auf dem Schlitten (Marker Visier_DeltaPoint_Punkt), genauer beim Zielen; faehrt mit dem Schlitten",
+   "gewicht_kg": 0.15,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "GlkShow": "glk_delta"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "-0.0001,0.0261,0.0000",
+    "ScopeCameraRotation": "0.46,0,0"
+   },
+   "ausloeser": []
+  },
+  "modGlock21Suppressor": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Schalldaempfer"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Osprey-Schalldaempfer: leiser (eigener gedaempfter Klang), etwas weniger Schaden und Reichweite (Marker Muendung_Schalldaempfer)",
+   "gewicht_kg": 0.3,
+   "handelswert": 550.0,
+   "eigenschaften": {
+    "GlkShow": "glk_supp",
+    "GlkMuzzle": "0.0003,0.0522,0.2852"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "glk_fire_s",
+    "Sound_loop": "glk_fire_s",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modGlock21SuppSmokeStack": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Schalldaempfer_SmokeStack"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Langer SmokeStack-Schalldaempfer: leiser, weniger Schaden/Reichweite, etwas traeger (Marker Muendung_Schalldaempfer_SmokeStack)",
+   "gewicht_kg": 0.35,
+   "handelswert": 650.0,
+   "eigenschaften": {
+    "GlkShow": "glk_bhsupp",
+    "GlkMuzzle": "0.0003,0.0522,0.3358"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.04,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "glk_fire_s",
+    "Sound_loop": "glk_fire_s",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modGlock21MagExt": {
+   "art": "magazin_gross",
+   "steckplatz": "magazin",
+   "xml_steckplatz": "magazine",
+   "modell_knoten": [
+    "Magazin_Verlaengert"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Verlaengertes Magazin: +13 Patronen (26 statt 13), etwas traeger, langsamer nachladen",
+   "gewicht_kg": 0.25,
+   "handelswert": 500.0,
+   "eigenschaften": {
+    "GlkShow": "glk_mag_ext",
+    "GlkHide": "glk_mag"
+   },
+   "effekte": [
+    {
+     "name": "MagazineSize",
+     "operation": "base_add",
+     "wert": 13.0,
+     "einheit": "Patronen"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "ReloadSpeedMultiplier",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modGlock21SkinFDE": {
+   "art": "farbe",
+   "steckplatz": "farbe_rahmen",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Griffstueck_FDE"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Rahmen sandfarben (FDE), nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "GlkShow": "glk_skin_fde_f",
+    "GlkHide": "glk_frame"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modGlock21SkinOD": {
+   "art": "farbe",
+   "steckplatz": "farbe_rahmen",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Griffstueck_Oliv"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Rahmen olivgruen, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "GlkShow": "glk_skin_od_f",
+    "GlkHide": "glk_frame"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modGlock21SkinSilver": {
+   "art": "farbe",
+   "steckplatz": "farbe_schlitten",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Schlitten_Edelstahl"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Schlitten Edelstahl, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "GlkShow": "glk_skin_silver_s",
+    "GlkHide": "glk_slide"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  }
+ },
+ "grundspiel_anpassungen": {
+  "modGunLaserSight": {
+   "waffe_aendert": {
+    "SideOffset": "0.0000,0.0128,0.0188",
+    "SideRotation": "0,0,0",
+    "SideScale": ".8,.8,.8"
+   },
+   "hinweis": "Normaler Laser (Grundspiel-Anbauteil) unter dem Rahmen vor dem Abzugsbuegel (Marker Schiene_Unten), kein eigenes Modell im Kit"
+  },
+  "modGunFlashlight": {
+   "waffe_aendert": {
+    "SideOffset": "0.0000,0.0128,0.0188",
+    "SideRotation": "0,0,0",
+    "SideScale": ".8,.8,.8"
+   },
+   "hinweis": "Normale Waffenlampe (Grundspiel-Anbauteil) unter dem Rahmen (Marker Schiene_Unten), Lichtkegel vorn, kein eigenes Modell im Kit"
+  }
+ },
+ "varianten": {},
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Werte = Lords Original. Je Steckplatz ein Teil. Laser/Lampe sind Grundspiel-Teile ohne eigenes Modell (Platz Marker Schiene_Unten).",
+ "lizenz": {
+  "modell": "Sketchfab 'Glock 21 custom' laut Lords items.xml; Urheber und Lizenz nicht im Kit vermerkt -> vorsorglich ROT bis geklaert",
+  "texturen": "aus demselben Modell: vorsorglich ROT",
+  "animationen": "Vorlage aus Lords Kit (7DtD-Pistolen-Ableitung): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ }
+}

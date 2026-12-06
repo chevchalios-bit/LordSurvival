@@ -1,0 +1,1540 @@
+{
+ "waffe": "m1911",
+ "name": "Colt M1911",
+ "kategorie": "Pistole",
+ "quelle_item": "gunHandgunT2M1911 (Pistolen_Kit, items.xml)",
+ "munition": "ulmAmmo45CalRoundST,ulmAmmo45CalRoundHP,ulmAmmo45CalRoundAP",
+ "originalwerte": {
+  "EntityDamage": {
+   "wert": 40.0,
+   "einheit": "Trefferpunkte je Treffer"
+  },
+  "RoundsPerMinute": {
+   "wert": 170.0,
+   "einheit": "Schuss/min"
+  },
+  "MagazineSize": {
+   "wert": 7.0,
+   "einheit": "Patronen"
+  },
+  "DegradationMax": {
+   "wert": 350.0,
+   "einheit": "Haltbarkeit (Punkte)"
+  },
+  "BlockDamage": {
+   "wert": 1.0,
+   "einheit": "Blockschaden je Treffer"
+  },
+  "MaxRange": {
+   "wert": 45.0,
+   "einheit": "Meter"
+  },
+  "DamageFalloffRange": {
+   "wert": 20.0,
+   "einheit": "Meter"
+  },
+  "BurstRoundCount": {
+   "wert": 1.0,
+   "einheit": "Schuss je Abzug"
+  },
+  "ReloadSpeedMultiplier": {
+   "wert": 1.0,
+   "einheit": "Faktor"
+  },
+  "WeaponHandling": {
+   "wert": 0.9,
+   "einheit": "Faktor"
+  },
+  "SpreadDegreesVertical": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadDegreesHorizontal": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadMultiplierAiming": {
+   "wert": 0.4,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierCrouching": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierWalking": {
+   "wert": 1.5,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierRunning": {
+   "wert": 2.2,
+   "einheit": "Faktor"
+  },
+  "IncrementalSpreadMultiplier": {
+   "wert": 2.0,
+   "einheit": "Faktor je Schuss"
+  },
+  "KickDegreesVerticalMin": {
+   "wert": 0.7,
+   "einheit": "Grad"
+  },
+  "KickDegreesVerticalMax": {
+   "wert": 0.9,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMin": {
+   "wert": -0.2,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMax": {
+   "wert": 0.2,
+   "einheit": "Grad"
+  },
+  "DegradationPerUse": {
+   "wert": 1.0,
+   "einheit": "Punkte je Schuss"
+  }
+ },
+ "sonstiges": {
+  "EconomicValue": "900",
+  "CarryWeight": "1.1",
+  "RepairTools": "resourceRepairKit",
+  "HoldType": "1"
+ },
+ "eigene_eigenschaften": {
+  "PistIzayo": "true",
+  "PistAimLevel": "-1.73",
+  "PistSlideBack": "0,0,-0.09",
+  "PistKickTime": "0.12",
+  "PistMuzzle": "0.0000,0.0576,0.1313",
+  "PistHammer": "Hammer,35,0.0285,-0.0910"
+ },
+ "zielen": {
+  "zoom_fov": "55"
+ },
+ "rezepte": {
+  "gunHandgunT2M1911": {
+   "zeit_s": 80.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunHandgunT1PistolParts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 12
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "gunHandgunT2BerettaM9A1": {
+   "zeit_s": 80.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunHandgunT1PistolParts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 12
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "gunHandgunT2BerettaM9A1Amber": {
+   "zeit_s": 80.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunHandgunT1PistolParts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 12
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM1911Night": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM1911DeltaPoint": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM1911Kobra": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM1911MicroT1": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM1911Vortex": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM1911Comp": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 5
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM1911HeavyComp": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 5
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM1911Suppressor": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM1911SuppCovert": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM1911OilFilter": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM1911SuppSmokeStack": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM1911MagExt": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 2
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM1911SkinSilver": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1Glow": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1Barska": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1Eotech": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1Holosun": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1Kobra": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1MicroT1": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1Comp": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 5
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM9A1BrakeHeavy": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 5
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM9A1BrakeLight": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 5
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM9A1Suppressor": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM9A1SuppCovert": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM9A1SuppHeavy": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM9A1MagExt": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 2
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1Mag33": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 2
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1SkinUCP": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1SkinDesert": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1SkinDarkForest": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1SkinSnow": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modM9A1SkinAmber": {
+   "zeit_s": 40.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "ulmAmmo45CalRoundST": {
+   "zeit_s": 2.0,
+   "station": "ulmStationBallistics_1",
+   "zutaten": [
+    {
+     "name": "resourceBulletTip",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceGunPowder",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceBulletCasing",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceScrapLead",
+     "anzahl": 1
+    }
+   ]
+  },
+  "ulmAmmo45CalRoundHP": {
+   "zeit_s": 3.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceBulletTip",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGunPowder",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceBulletCasing",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceScrapLead",
+     "anzahl": 1
+    }
+   ]
+  },
+  "ulmAmmo45CalRoundAP": {
+   "zeit_s": 3.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceBulletTip",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceGunPowder",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceBulletCasing",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modM1911_10mmFlashlight": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceBatterySmall",
+     "anzahl": 1
+    }
+   ]
+  }
+ },
+ "forschung": {
+  "station": "ulmStationResearch_2",
+  "voraussetzung": "researchPistols10mm",
+  "zutaten": [
+   {
+    "name": "ulmResourceResearchGuns",
+    "anzahl": 300
+   },
+   {
+    "name": "gunHandgunT1PistolParts",
+    "anzahl": 4
+   },
+   {
+    "name": "resourceForgedSteel",
+    "anzahl": 10
+   }
+  ],
+  "schaltet_frei": []
+ },
+ "steckplaetze_modell": {
+  "Rahmen_Schwarz": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Rahmen_Silber": {
+   "platz": "farbe",
+   "hinweis": "mit Schlitten_Silber zusammen (modM1911SkinSilver)"
+  },
+  "Schlitten_Schwarz": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Schlitten_Silber": {
+   "platz": "farbe"
+  },
+  "Nachtvisier": {
+   "platz": "visier"
+  },
+  "Visier_DeltaPoint": {
+   "platz": "visier"
+  },
+  "Visier_Kobra": {
+   "platz": "visier",
+   "hinweis": "auf Montageschiene am Rahmen (steht still beim Schuss)"
+  },
+  "Visier_MicroT1": {
+   "platz": "visier",
+   "hinweis": "auf Montageschiene am Rahmen"
+  },
+  "Visier_Vortex": {
+   "platz": "visier",
+   "hinweis": "auf Montageschiene am Rahmen"
+  },
+  "Kompensator": {
+   "platz": "muendung"
+  },
+  "Kompensator_Schwer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_Verdeckt": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_Oelfilter": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_SmokeStack": {
+   "platz": "muendung"
+  },
+  "Magazin": {
+   "platz": "magazin",
+   "standard": true
+  },
+  "Magazin_Verlaengert": {
+   "platz": "magazin"
+  }
+ },
+ "anbauteile": {
+  "modM1911Night": {
+   "art": "visier_nacht",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Nachtvisier"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Nachtvisier (gruene Leuchtpunkte), im Dunkeln besser zielen, etwas genauer",
+   "gewicht_kg": 0.15,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "PistShow": "m19_night"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0.0000,0.0239,0.0000",
+    "ScopeCameraRotation": "0.46,0,0"
+   },
+   "ausloeser": []
+  },
+  "modM1911DeltaPoint": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_DeltaPoint"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "DeltaPoint Pro auf dem Schlitten (Marker Visier_DeltaPoint_Punkt), genauer beim Zielen",
+   "gewicht_kg": 0.15,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "PistShow": "m19_delta"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "-0.0001,0.0193,0.0000",
+    "ScopeCameraRotation": "0.46,0,0"
+   },
+   "ausloeser": []
+  },
+  "modM1911Kobra": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_Kobra"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Kobra-Reflexvisier auf Schiene (Marker Visier_Kobra_Punkt), genauer beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "PistShow": "m19_kobra"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "-0.0001,-0.0208,0.0000",
+    "ScopeCameraRotation": "0.46,0,0"
+   },
+   "ausloeser": []
+  },
+  "modM1911MicroT1": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_MicroT1"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Aimpoint Micro T-1 auf Schiene (Marker Visier_MicroT1_Punkt), genauer beim Zielen",
+   "gewicht_kg": 0.25,
+   "handelswert": 500.0,
+   "eigenschaften": {
+    "PistShow": "m19_t1"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "-0.0002,0.0079,0.0000",
+    "ScopeCameraRotation": "0.46,0,0"
+   },
+   "ausloeser": []
+  },
+  "modM1911Vortex": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_Vortex"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Vortex-Rotpunkt auf Schiene (Marker Visier_Vortex_Punkt), genauer beim Zielen",
+   "gewicht_kg": 0.2,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "PistShow": "m19_vortex"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.07,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "ScopeCameraOffset": "-0.0002,0.0045,0.0000",
+    "ScopeCameraRotation": "0.46,0,0"
+   },
+   "ausloeser": []
+  },
+  "modM1911Comp": {
+   "art": "kompensator",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Kompensator"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Kompensator: 15 % weniger Hochschlag",
+   "gewicht_kg": 0.15,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "PistShow": "m19_comp",
+    "PistMuzzle": "0.0000,0.0576,0.1494"
+   },
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM1911HeavyComp": {
+   "art": "kompensator",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Kompensator_Schwer"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Schwerer Kompensator: 25 % weniger Hochschlag, minimal traeger",
+   "gewicht_kg": 0.2,
+   "handelswert": 380.0,
+   "eigenschaften": {
+    "PistShow": "m19_hcomp",
+    "PistMuzzle": "0.0000,0.0576,0.1645"
+   },
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.25,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.25,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.03,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM1911Suppressor": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Schalldaempfer"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Langer Schalldaempfer (MK23-Stil): leiser, etwas weniger Schaden und Reichweite",
+   "gewicht_kg": 0.25,
+   "handelswert": 550.0,
+   "eigenschaften": {
+    "PistShow": "m19_supp",
+    "PistMuzzle": "0.0000,0.0576,0.2965"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "m1911_fire_s",
+    "Sound_loop": "m1911_fire_s",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modM1911SuppCovert": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Schalldaempfer_Verdeckt"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Verdeckter Schalldaempfer: leiser, etwas weniger Schaden und Reichweite",
+   "gewicht_kg": 0.25,
+   "handelswert": 550.0,
+   "eigenschaften": {
+    "PistShow": "m19_suppc",
+    "PistMuzzle": "0.0000,0.0576,0.2688"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "m1911_fire_s",
+    "Sound_loop": "m1911_fire_s",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modM1911OilFilter": {
+   "art": "schalldaempfer_behelf",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Schalldaempfer_Oelfilter"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Behelfs-Schalldaempfer aus Oelfilter: leiser, weniger Schaden/Reichweite, deutlich traeger (passt zum Survival-Thema)",
+   "gewicht_kg": 0.4,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "PistShow": "m19_oil",
+    "PistMuzzle": "0.0000,0.0576,0.2759"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "m1911_fire_s",
+    "Sound_loop": "m1911_fire_s",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modM1911SuppSmokeStack": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Schalldaempfer_SmokeStack"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "SmokeStack-Schalldaempfer: leiser, etwas weniger Schaden und Reichweite",
+   "gewicht_kg": 0.3,
+   "handelswert": 650.0,
+   "eigenschaften": {
+    "PistShow": "m19_bhsupp",
+    "PistMuzzle": "0.0000,0.0576,0.3455"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "m1911_fire_s",
+    "Sound_loop": "m1911_fire_s",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modM1911MagExt": {
+   "art": "magazin_gross",
+   "steckplatz": "magazin",
+   "xml_steckplatz": "magazine",
+   "modell_knoten": [
+    "Magazin_Verlaengert"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Verlaengertes Magazin: +3 Patronen",
+   "gewicht_kg": 0.1,
+   "handelswert": 350.0,
+   "eigenschaften": {
+    "PistShow": "m19_mag_ext",
+    "PistHide": "m19_mag"
+   },
+   "effekte": [
+    {
+     "name": "MagazineSize",
+     "operation": "base_add",
+     "wert": 3.0,
+     "einheit": "Patronen"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modM1911SkinSilver": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Rahmen_Silber",
+    "Schlitten_Silber"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Rahmen und Schlitten Edelstahl, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "PistShow": "m19_skin_silver_f,m19_skin_silver_s",
+    "PistHide": "m19_frame,m19_slide"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  }
+ },
+ "grundspiel_anpassungen": {
+  "modGunLaserSight": {
+   "waffe_aendert": {
+    "SideOffset": "0.0000,-0.0091,0.0403",
+    "SideRotation": "0,0,0",
+    "SideScale": ".8,.8,.8"
+   },
+   "hinweis": null
+  },
+  "modGunFlashlight": {
+   "waffe_aendert": {
+    "SideOffset": "0.0000,-0.0091,0.0403",
+    "SideRotation": "0,0,0",
+    "SideScale": ".8,.8,.8"
+   },
+   "hinweis": null
+  }
+ },
+ "varianten": {},
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Werte = Lords Original. Je Steckplatz ein Teil. Die Variante M1911 10mm (mit Lampe) ist hier nicht enthalten.",
+ "hinweis_marker": null,
+ "fremdmarken": "Fallout-Mod-Texturen koennen Hersteller-Gravuren tragen: privat ok, vor Weitergabe pruefen",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'Combined Arms' (M1911nv): ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod (Anbauteile z. T. aus 'HeavyReconPack'): ROT",
+  "animationen": "Vorlage aus Lords Kit (7DtD-Pistolen-Ableitung): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ }
+}

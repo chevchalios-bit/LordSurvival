@@ -1,10 +1,11 @@
 """Blender (bpy): GLB pruefen, LOD1 (Standardausstattung, ~25 %), Vorschaubilder.
-Aufruf: python3 -I vorschau_lod.py <glb> <zielordner> <schluessel> [lod_anteil]"""
+Aufruf: python3 -I vorschau_lod.py <glb> <zielordner> <schluessel>
+LOD: <key>_boden.glb (~50 %) und <key>_boden_lod2.glb (~15 %), nur Standardausstattung."""
 import sys, os, json, struct, math, bpy, mathutils
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import glb_schreiben
 glb, ziel, key = sys.argv[1], sys.argv[2], sys.argv[3]
-anteil=float(sys.argv[4]) if len(sys.argv)>4 else 0.25
+STUFEN=[(0.50,'_boden'),(0.15,'_boden_lod2')]   # TA 6.12.: LOD1 ~50 %, LOD2 ~15 % (Welt, Sichtweite ~40 m); LOD0 = Ich-Perspektive ungekuerzt
 d=open(glb,'rb').read(); n=struct.unpack('<I',d[12:16])[0]; J=json.loads(d[20:20+n])
 EX={nd['name']:nd.get('extras',{}) for nd in J['nodes']}
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -21,24 +22,24 @@ std=[o for o in meshes if standard(o.name) and standard(o.parent.name if o.paren
 extra=[o for o in meshes if o not in std]
 os.makedirs(os.path.join(ziel,'vorschau'),exist_ok=True)
 # ---------- LOD1 (nur Standardausstattung, ein Netz)
-def lod1():
+def lod1(anteil,endung):
     bpy.ops.object.select_all(action='DESELECT'); kopien=[]
     for o in std:
         c=o.copy(); c.data=o.data.copy(); bpy.context.collection.objects.link(c)
         c.parent=None; c.matrix_world=o.matrix_world.copy(); kopien.append(c)
     for c in kopien: c.select_set(True)
     bpy.context.view_layer.objects.active=kopien[0]; bpy.ops.object.join()
-    j=bpy.context.view_layer.objects.active; j.name=key+'_boden'
+    j=bpy.context.view_layer.objects.active; j.name=key+endung
     vor=sum(len(p.vertices)-2 for p in j.data.polygons)
     m=j.modifiers.new('dez','DECIMATE'); m.ratio=anteil; bpy.ops.object.modifier_apply(modifier='dez')
     nach=sum(len(p.vertices)-2 for p in j.data.polygons)
     bpy.ops.object.select_all(action='DESELECT'); j.select_set(True)
-    p=os.path.join(ziel,key+'_boden.glb')
+    p=os.path.join(ziel,key+endung+'.glb')
     bpy.ops.export_scene.gltf(filepath=p,use_selection=True,export_animations=False,export_yup=True,export_image_format='NONE')
     glb_schreiben.materialien_uebernehmen(p,glb)
-    print('LOD1', vor, '->', nach)
+    print('LOD', endung, vor, '->', nach)
     bpy.data.objects.remove(j)
-lod1()
+for a_,e_ in STUFEN: lod1(a_,e_)
 # ---------- Groesse/Mitte der Standardausstattung (Blender-Raum)
 pts=[o.matrix_world@mathutils.Vector(c) for o in std for c in o.bound_box]
 lo=mathutils.Vector([min(p[i] for p in pts) for i in range(3)]); hi=mathutils.Vector([max(p[i] for p in pts) for i in range(3)])
@@ -66,26 +67,58 @@ zeigen(extra,False)
 blick((0.85,0.0,0.0)); bild('1_seite_rechts.png')
 blick((0.5,0.55,0.25)); bild('2_dreiviertel_vorn.png')
 blick((-0.5,-0.55,0.3)); bild('3_dreiviertel_hinten_links.png')
+from bpy_extras.object_utils import world_to_camera_view
+def beschriften(datei, punkte):
+    from PIL import Image, ImageDraw, ImageFont
+    f=os.path.join(ziel,'vorschau',datei); im=Image.open(f).convert('RGB'); d=ImageDraw.Draw(im); W,H=im.size
+    try: ft=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',18)
+    except Exception: ft=ImageFont.load_default()
+    belegt=[]
+    for n,p in sorted(punkte.items(),key=lambda kv:-kv[1].z):
+        c=world_to_camera_view(sc,cam,p); x,y=c.x*W,(1-c.y)*H
+        tx,ty=x+14,y-24
+        while any(abs(ty-b[1])<20 and abs(tx-b[0])<190 for b in belegt): ty-=22
+        belegt.append((tx,ty)); d.line([(x,y),(tx,ty+10)],fill=(255,220,120),width=1)
+        d.rectangle([tx-2,ty-1,tx+d.textlength(n,font=ft)+2,ty+21],fill=(20,20,20)); d.text((tx,ty),n,fill=(255,220,120),font=ft)
+    im.save(f)
 # ---------- Explosionsansicht nach Rolle
 VER={'schlitten':(0,0,0.06),'verschluss':(0,-0.05,0.05),'magazin':(0,0,-0.10),'abzug':(0,0,-0.04),'hahn':(0,-0.04,0.04)}
 VER_ANBAU={'lauf':(0,0.08,0),'muendung':(0,0.14,0),'visier':(0,0,0.08),'schaft':(0,-0.08,0),'griff':(0,0,-0.08),'unterlauf':(0,0.04,-0.08),'licht':(0.06,0,0)}
 alt={}
 for o in std:
     e=EX.get(o.name,{}); v=VER.get(e.get('rolle')) or VER_ANBAU.get(e.get('steckplatz'))
-    if v: alt[o]=o.matrix_world.copy(); o.matrix_world=mathutils.Matrix.Translation(mathutils.Vector(v)*s)@o.matrix_world
+    if v: alt[o]=o.matrix_world.copy(); o.matrix_world=mathutils.Matrix.Translation(mathutils.Vector(v)*s*0.6)@o.matrix_world
+BOEDEN=[o for o in bpy.context.scene.objects if o.name.startswith('Plane')]
+for o in BOEDEN: o.hide_render=True   # Teile unter der Bodenebene sonst unsichtbar
 blick((1.0,0.0,-0.03)); bild('4_teile_einzeln.png')
+beschriften('4_teile_einzeln.png',{o.name:sum((o.matrix_world@mathutils.Vector(c) for c in o.bound_box),mathutils.Vector())/8 for o in std})
 for o,m in alt.items(): o.matrix_world=m
+for o in BOEDEN: o.hide_render=False
 # ---------- Marker
 mat=bpy.data.materials.new('marker'); mat.use_nodes=True; b=mat.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(1,0.1,0.05,1); b.inputs['Emission Color'].default_value=(1,0.1,0.05,1); b.inputs['Emission Strength'].default_value=4
-kugeln=[]
+kugeln=[]; MARK={}
+def grund_marker(n):
+    if not EX.get(n,{}).get('marker'): return False
+    if n.endswith('_Punkt') or n.startswith(('Hand_L_Vordergriff','Lichtpunkt_','Laserpunkt_')): return False   # Anbauteil-Marker: in Bild 9 mit ihrem Teil
+    return True
 for n,o in objs.items():
-    if EX.get(n,{}).get('marker') and ('_' not in n or n.startswith(('Hand_','Visier_'))):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0035*s,location=o.matrix_world.translation); bpy.context.object.data.materials.append(mat); kugeln.append(bpy.context.object)
+    if grund_marker(n):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0028*s,location=o.matrix_world.translation); bpy.context.object.data.materials.append(mat); kugeln.append(bpy.context.object); MARK[n]=o.matrix_world.translation.copy()
 for o in std:
     for sl in o.material_slots:
         if sl.material: sl.material.blend_method='BLEND'
-blick((0.85,0.0,0.0)); bild('5_marker_seite.png')
-blick((0.0,0.0,0.8)); bild('6_marker_oben.png')
+blick((0.85,0.0,0.0)); bild('5_marker_seite.png'); beschriften('5_marker_seite.png',MARK)
+blick((0.0,0.0,0.8)); bild('6_marker_oben.png'); beschriften('6_marker_oben.png',MARK)
+# Bild 9: Anbauteil-Marker mit ihrem Teil (alle Anbauteile sichtbar, beschriftet)
+A={n:o.matrix_world.translation.copy() for n,o in objs.items() if EX.get(n,{}).get('marker') and not grund_marker(n)}
+if A:
+    for k in kugeln: bpy.data.objects.remove(k)
+    kugeln=[]
+    zeigen(extra,True)
+    for n,p in A.items():
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.0022*s,location=p); bpy.context.object.data.materials.append(mat); kugeln.append(bpy.context.object)
+    blick((0.85,0.0,0.0)); bild('9_marker_anbauteile_seite.png'); beschriften('9_marker_anbauteile_seite.png',A)
+    zeigen(extra,False)
 for k in kugeln: bpy.data.objects.remove(k)
 # ---------- Anbauteile einzeln im Raster
 if extra:
@@ -98,4 +131,22 @@ if extra:
         r,c=divmod(i,sp); zielp=MITTE+mathutils.Vector(((c-(sp-1)/2)*0,(c-(sp-1)/2)*fel,-(r-0.5*(math.ceil(len(extra)/sp)-1))*fel*0.6))
         o.matrix_world=mathutils.Matrix.Translation(zielp-mm)@o.matrix_world
     breite=max(sp*fel,zeilen*fel*0.6*1.6); blick((max(0.85,breite/s*2.6),0,0)); bild('7_anbauteile.png')
+    # Vierergruppen (QS: Teile einzeln beurteilbar), 2x2, Kamera auf die Gruppe
+    ZEILEN_TXT=[]
+    for gi in range(0,len(extra),4):
+        grp=extra[gi:gi+4]
+        for o in extra: o.hide_render=True
+        for o in grp: o.hide_render=False
+        gr=[]
+        for o in grp:
+            pts=[o.matrix_world@mathutils.Vector(c) for c in o.bound_box]; lo_=mathutils.Vector([min(p[i] for p in pts) for i in range(3)]); hi_=mathutils.Vector([max(p[i] for p in pts) for i in range(3)])
+            gr.append(max(hi_-lo_))
+        zel=max(max(gr)*1.25,0.03)
+        for k,o in enumerate(grp):
+            pts=[o.matrix_world@mathutils.Vector(c) for c in o.bound_box]; mm=sum(pts,mathutils.Vector())/8
+            r,c=divmod(k,2); zielp=MITTE+mathutils.Vector((0,(c-0.5)*zel,-(r-0.5)*zel*0.75))
+            o.matrix_world=mathutils.Matrix.Translation(zielp-mm)@o.matrix_world
+        blick((5.2*zel/s,0.0,0.0))
+        bild(f'8_anbauteile_{gi//4+1:02d}.png'); ZEILEN_TXT.append(f'8_anbauteile_{gi//4+1:02d}: '+', '.join(o.name for o in grp))
+    open(os.path.join(ziel,'vorschau','8_anbauteile_liste.txt'),'w').write('\n'.join(ZEILEN_TXT)+'\n')
 print('FERTIG', len(std), 'Standardteile,', len(extra), 'Anbauteile')
