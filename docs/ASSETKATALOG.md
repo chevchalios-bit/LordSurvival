@@ -113,6 +113,7 @@ Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemb
 | Seit | Gesucht | Für | Kandidaten |
 |---|---|---|---|
 | 6.12. 19:04 | Holztruhe mit Eisenbeschlag, ca. 1,0 × 0,62 × 0,6 m, Deckelfuge, Scharniere, Eckwinkel, Seitengriffe (ersetzt Code-Platzhalter Lagerkiste) | KISTE (QS-Wunsch) | U-Bahn `wood_box` (8 Varianten, prüfen); sonst offen |
+| 6.12. 19:28 | **Vorrang (sperrt PR #12):** je 1 Sofa, Sessel/Stuhl, Bank + `Fireplace` (nicht Low_poly); info.json mit Sitzhöhe und Mitte der Sitzfläche; Kamin wird Modellvariante in `Fireplace.Build` | SITZ | Rural `Sofa_Wood`, Mansion `Sofa_Mixed_Old_02`, Rural `Chair_Wood_Worn_01` / Mansion `Chair_Mixed_Old_13`, Rural `Bench_Wood_S`, `Fireplace` |
 | 6.12. 17:30 | Boxer-/Nahkampf-Idle | WD | MCO `MOB1_Stand_Relaxed_Fgt_v1/v4`, Sketchfab-Nahkampf (AR) |
 
 ## 4. Doppelarbeit: Absprachen und Auffälligkeiten
@@ -165,3 +166,4 @@ Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemb
 | 6.12. 19:13 | QS-Abgleich: Gasherd, Toaster gesperrt; Backofen bleibt gesperrt | – |
 | 6.12. 19:15 | Lord: Gewitter gut (verbesserbar), Schritte und UI-Klänge abgelehnt; neue Rolle SOUND | SOUND, AS, SPIEL, UI, QS |
 | 6.12. 19:16 | SOUND übernimmt alle Klänge (Auswahl bis QS_CHECK); Schritte/Oberfläche werden ersetzt | AS |
+| 6.12. 19:28 | SITZ braucht zuerst Sofa, Stuhl, Bank, Kamin (sperrt PR #12) | AS |
