@@ -70,6 +70,8 @@ public sealed class SaveData
     public List<int> BunkersPopulated = new();
     // M2: Aufträge (Kapitel 09)
     public int QuestActive = -1;
+    // M2-25: Straßenzustand je Abschnitt (Base64, 0..255)
+    public string RoadWear;
     public int QuestStage;
     public double QuestAccepted;
     public bool QuestSpawned;

@@ -207,7 +207,7 @@ public partial class TerrainManager : Node3D
                 float hl = _w.HeightAtIndex(gi - 1, gk), hr = _w.HeightAtIndex(gi + 1, gk);
                 float hd = _w.HeightAtIndex(gi, gk - 1), hu = _w.HeightAtIndex(gi, gk + 1);
                 norms[v] = new Vector3(hl - hr, 2f * WorldGen.Cell, hd - hu).Normalized();
-                cols[v] = new Color(_w.DirtMaskAtIndex(gi, gk), _w.RoadMaskAtIndex(gi, gk), 0, 1);
+                cols[v] = new Color(_w.DirtMaskAtIndex(gi, gk), _w.RoadMaskAtIndex(gi, gk), _w.WearAtIndex(gi, gk), 1);
             }
         var idx = new List<int>(n * n * 6 + skirt * 6);
         for (int b = 0; b < n; b++)

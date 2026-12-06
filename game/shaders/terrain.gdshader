@@ -30,9 +30,30 @@ void fragment() {
 	vec3 rock = vec3(0.17, 0.16, 0.15) * (0.65 + 0.6 * n_mid);
 	vec3 snow = vec3(0.78, 0.80, 0.84);
 
+	// Straßenzustand (M2-25) in COLOR.b: 0 intakt .. 1 zerfallen
+	float wear = COLOR.b;
+	float n_crk = texture(detail, wpos.xz * 0.21 + vec2(0.57, 0.13)).r;
+	float n_pot = texture(detail, wpos.xz * 0.17 + vec2(0.11, 0.62)).r;
+	// Feldwege: mit der Zeit wächst Gras in der Mitte und von den Rändern herein
+	float dirt_road = COLOR.r * (1.0 - COLOR.g);
 	float dirt_m = clamp(COLOR.r + smoothstep(0.62, 0.8, n_mid) * 0.35 * (1.0 - COLOR.g), 0.0, 1.0);
+	dirt_m *= 1.0 - dirt_road * smoothstep(0.35, 1.0, wear + (n_mid - 0.5) * 0.5) * 0.85;
 	vec3 c = mix(grass, dirt, dirt_m);
-	c = mix(c, asphalt, COLOR.g);
+	// Asphalt: ausbleichen, Risse (Netz aus zwei Rauschlagen), Schlaglöcher (Erde, sammeln Wasser), Bewuchs aus Rändern und Rissen
+	float n_crk2 = texture(detail, wpos.xz * 0.47 + vec2(0.29, 0.41)).r;
+	float cw = 0.012 + 0.035 * wear;
+	float crack = max(1.0 - smoothstep(0.0, cw, abs(n_crk - 0.5)), (1.0 - smoothstep(0.0, cw * 0.8, abs(n_crk2 - 0.5))) * smoothstep(0.4, 0.7, wear));
+	crack *= smoothstep(0.12, 0.45, wear);
+	float pothole = smoothstep(0.82 - 0.3 * wear, 0.85 - 0.3 * wear, n_pot) * smoothstep(0.3, 0.55, wear);
+	float pot_rim = smoothstep(0.77 - 0.3 * wear, 0.82 - 0.3 * wear, n_pot) * smoothstep(0.3, 0.55, wear) * (1.0 - pothole);
+	float edge_grass = smoothstep(1.0 - wear * 0.9, 1.05 - wear * 0.9, 1.0 - COLOR.g + (n_hi - 0.5) * 0.3) * smoothstep(0.3, 0.7, wear);
+	vec3 worn = asphalt * mix(1.0, 2.1, smoothstep(0.1, 0.9, wear) * (0.6 + 0.4 * n_lo));   // ausgeblichen, grauer
+	worn = mix(worn, vec3(0.012), crack);
+	worn = mix(worn, grass * 0.8, crack * smoothstep(0.55, 0.9, wear) * smoothstep(0.4, 0.7, n_hi));   // Gras in den Rissen
+	worn = mix(worn, vec3(0.02, 0.018, 0.016), pot_rim);
+	worn = mix(worn, dirt * 0.65, pothole);
+	float road_m = COLOR.g * (1.0 - edge_grass);
+	c = mix(c, worn, road_m);
 	float rock_m = smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15) * (1.0 - COLOR.g);
 	c = mix(c, rock, rock_m);
 	float snow_m = smoothstep(snow_line - 15.0, snow_line + 10.0, wpos.y + n_lo * 20.0) * (1.0 - smoothstep(0.45, 0.65, slope));
@@ -40,9 +61,9 @@ void fragment() {
 
 	// Nässe: offene, flache Flächen; in Senken stärker
 	float wet = wetness * (1.0 - smoothstep(0.2, 0.5, slope)) * (1.0 - snow_m);
-	float puddle = wet * smoothstep(0.62, 0.72, n_lo) * (COLOR.g * 0.6 + dirt_m * 0.8);
+	float puddle = wet * max(smoothstep(0.62, 0.72, n_lo) * (COLOR.g * 0.6 + dirt_m * 0.8), pothole * COLOR.g);
 	ALBEDO = c * (1.0 - 0.38 * wet);
-	ROUGHNESS = mix(mix(0.93, 0.82, COLOR.g), mix(0.42, 0.18, COLOR.g), wet);
+	ROUGHNESS = mix(mix(0.93, 0.82 + 0.08 * wear, road_m), mix(0.42, 0.18, road_m), wet);
 	ROUGHNESS = mix(ROUGHNESS, 0.05, puddle);
 	SPECULAR = 0.35 + 0.25 * wet;
 	NORMAL_MAP = texture(detail_normal, wpos.xz * 0.35).rgb;

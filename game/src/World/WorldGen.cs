@@ -108,6 +108,8 @@ public sealed class Road
     /// <summary>Brückenabschnitte als Bogenlänge entlang der Straße (dort wird das Gelände nicht angepasst).</summary>
     public readonly List<(float s0, float s1)> Spans = new();
     public readonly HashSet<int> BridgePoints = new();
+    /// <summary>Abschnitte für den Verschleiß (M2-25): erster Index in WorldGen.RoadSections und Anzahl.</summary>
+    public int SecBase, SecCount;
 }
 
 /// <summary>Überführung einer Straße über die Autobahn (Kapitel 01a, Straßennetz).</summary>
@@ -122,7 +124,7 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-1.6";
+    public const string GeneratorVersion = "ls-gen-1.7";
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 

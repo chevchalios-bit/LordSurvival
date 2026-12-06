@@ -20,11 +20,11 @@ public static class RoadPropFactory
             switch (p.Kind)
             {
                 case PropKind.Leitplanke:
-                    st.BoxYaw(Mat.Steel, c + Vector3.Up * 0.72f, new Vector3(p.Len, 0.34f, 0.12f), yaw, p.Y);
+                    st.BoxYaw(Mat.Steel, c + Vector3.Up * 0.72f, new Vector3(p.Len, 0.34f, 0.12f), yaw, p.Y, true, p.Pitch);
                     st.BoxYaw(Mat.Steel, c + Vector3.Up * 0.3f - new Vector3(p.Dir.X, 0, p.Dir.Y) * (p.Len / 2 - 0.1f), new Vector3(0.12f, 0.9f, 0.12f), yaw, p.Y - 0.3f, false);
                     break;
                 case PropKind.Mittelwand:
-                    st.BoxYaw(Mat.Concrete, c + Vector3.Up * 0.38f, new Vector3(p.Len, 0.95f, 0.55f), yaw, p.Y - 0.1f);
+                    st.BoxYaw(Mat.Concrete, c + Vector3.Up * 0.38f, new Vector3(p.Len, 0.95f, 0.55f), yaw, p.Y - 0.1f, true, p.Pitch);
                     break;
                 case PropKind.Betonsperre:
                     st.BoxYaw(Mat.Concrete, c + Vector3.Up * 0.42f, new Vector3(p.Len, 1.0f, 0.65f), yaw, p.Y - 0.1f);

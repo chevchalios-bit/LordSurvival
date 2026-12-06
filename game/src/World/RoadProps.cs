@@ -16,6 +16,7 @@ public sealed class RoadProp
     public float Y;            // Bodenhöhe
     public Vector2 Dir;        // Längsrichtung (Schilder: Blickrichtung der Tafel, zum ankommenden Verkehr)
     public float Len;
+    public float Pitch;        // Längsneigung (Steigung der Fahrbahn)
     public string Text = "";
 }
 
@@ -54,6 +55,7 @@ public sealed partial class WorldGen
             var dir = (b - a) / l;
             var side = new Vector2(-dir.Y, dir.X);
             int parts = Math.Max(1, (int)MathF.Round(l / RailPiece));
+            float pitch = MathF.Atan((ab.Heights[i + 1] - ab.Heights[i]) / l);
             bool nearEnd = i < 2 || i >= n - 3;
             for (int q = 0; q < parts; q++)
             {
@@ -61,14 +63,14 @@ public sealed partial class WorldGen
                 var m = a.Lerp(b, u);
                 float y = RoadY(ab, i, u);
                 float len = l / parts + 0.05f;
-                RoadProps.Add(new RoadProp { Kind = PropKind.Mittelwand, Pos = m, Y = y, Dir = dir, Len = len });
+                RoadProps.Add(new RoadProp { Kind = PropKind.Mittelwand, Pos = m, Y = y, Dir = dir, Len = len, Pitch = pitch });
                 if (nearEnd) continue;
                 foreach (float sg in new[] { -1f, 1f })
                 {
                     var off = side * sg;
                     // Lücke an den Anschlussstellen: dort münden Ein- und Ausfahrt
                     if (exits.Any(e => Math.Abs(e.Index - i) <= 6 && e.Side.Dot(off) > 0)) continue;
-                    RoadProps.Add(new RoadProp { Kind = PropKind.Leitplanke, Pos = m + off * (hw - 0.45f), Y = y, Dir = dir, Len = len });
+                    RoadProps.Add(new RoadProp { Kind = PropKind.Leitplanke, Pos = m + off * (hw - 0.45f), Y = y, Dir = dir, Len = len, Pitch = pitch });
                 }
             }
         }

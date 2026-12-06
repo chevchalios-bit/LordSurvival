@@ -57,6 +57,7 @@ public static class TestRunner
         Run(RoadNetwork);
         Run(TownLayouts);
         Run(RoadFurniture);
+        Run(RoadWearTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -437,6 +438,60 @@ public static class TestRunner
     }
 
     // Kapitel 01a: Straßennetz mit Rangordnung, alles stimmig verbunden (Prüfregel über mehrere Seeds)
+    private static void RoadWearTest()
+    {
+        var problems = new List<string>();
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var w2 = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var secs = w.RoadSections;
+        if (secs.Count == 0) problems.Add("keine Abschnitte");
+        if (!secs.Select(x => x.Wear0).SequenceEqual(w2.RoadSections.Select(x => x.Wear0))) problems.Add("Ausgangszustand nicht reproduzierbar");
+        // jeder Asphalt- und Feldwegpunkt gehört zu einem Abschnitt
+        int paved = 0, mapped = 0;
+        for (int j = 0; j < w.N; j += 3)
+            for (int i = 0; i < w.N; i += 3)
+                if (w.RoadMaskAtIndex(i, j) > 0.99f) { paved++; if (w.SectionAtIndex(i, j) >= 0) mapped++; }
+        if (mapped < paved * 0.99f) problems.Add($"Abschnittskarte deckt nur {mapped}/{paved} Asphaltpunkte");
+        float avg0 = secs.Average(x => x.Wear);
+        // 30 Tage klar gegen 30 Tage Regen (auf Kopie), Feldweg schneller als Autobahn
+        RoadWear.Advance(w, 30 * 24, LordSurvival.Env.WeatherKind.Klar);
+        float avgClear = secs.Average(x => x.Wear);
+        RoadWear.Advance(w2, 30 * 24, LordSurvival.Env.WeatherKind.Regen);
+        float avgRain = w2.RoadSections.Average(x => x.Wear);
+        if (!(avgClear > avg0 && avgRain > avgClear * 1.0f && avgRain - avg0 > 1.8f * (avgClear - avg0))) problems.Add($"Witterung wirkt nicht: Start {avg0:0.000}, klar {avgClear:0.000}, Regen {avgRain:0.000}");
+        float dA = 0, dF = 0; int nA = 0, nF = 0;
+        var w3 = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var before = w3.RoadSections.Select(x => x.Wear).ToArray();
+        RoadWear.Advance(w3, 100 * 24, LordSurvival.Env.WeatherKind.Bewoelkt);
+        for (int i = 0; i < before.Length; i++)
+        {
+            var sc = w3.RoadSections[i];
+            if (sc.Class == RoadClass.Autobahn && before[i] < 0.4f) { dA += sc.Wear - before[i]; nA++; }
+            if (sc.Class == RoadClass.Feldweg && before[i] < 0.6f) { dF += sc.Wear - before[i]; nF++; }
+            if (sc.Wear < before[i] || sc.Wear > 1f) problems.Add("Zustand fällt oder übersteigt 1");
+        }
+        if (nA > 0 && nF > 0 && !(dF / nF > dA / nA)) problems.Add($"Feldweg verfällt nicht schneller ({dF / nF:0.000} gegen {dA / nA:0.000})");
+        // Nutzung: Horde 200 × 17 s auf einem Abschnitt
+        int asp = -1;
+        for (int i = 0; i < w3.RoadSections.Count && asp < 0; i++)
+            if (w3.RoadSections[i].Class == RoadClass.Landstrasse && w3.SectionAt(w3.RoadSections[i].Pos.X, w3.RoadSections[i].Pos.Y) == i) asp = i;
+        var sec = w3.RoadSections[asp];
+        float w0 = sec.Wear;
+        var ch = new List<int>();
+        int hit = RoadWear.AddUsage(w3, sec.Pos.X, sec.Pos.Y, 200 * 17f, ch);
+        float dUse = sec.Wear - w0;
+        if (hit < 0 || dUse < 0.002f || dUse > 0.006f) problems.Add($"Nutzung durch Horde: Abschnitt {hit}, Zunahme {dUse:0.0000}");
+        // Speichern und Laden
+        string data = RoadWear.Export(w3);
+        var w4 = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        bool ok = RoadWear.Import(w4, data);
+        float maxDiff = 0; for (int i = 0; i < secs.Count; i++) maxDiff = MathF.Max(maxDiff, MathF.Abs(w4.RoadSections[i].Wear - w3.RoadSections[i].Wear));
+        if (!ok || maxDiff > 0.003f) problems.Add($"Speichern/Laden: {ok}, Abweichung {maxDiff:0.0000}");
+        if (RoadWear.Import(w4, "kaputt!")) problems.Add("defekte Daten angenommen");
+        Check("Straßenverschleiß (M2-25): Zeit, Witterung, Klasse, Nutzung, Speichern", problems.Count == 0,
+            problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
+    }
+
     private static void RoadFurniture()
     {
         var parts = new List<string>();
@@ -524,7 +579,9 @@ public static class TestRunner
             {
                 float Cr(Vector2 o, Vector2 p, Vector2 q) => (p.X - o.X) * (q.Y - o.Y) - (p.Y - o.Y) * (q.X - o.X);
                 float d1 = Cr(c, d, a), d2 = Cr(c, d, b), d3 = Cr(a, b, c), d4 = Cr(a, b, d);
-                return d1 * d2 < 0 && d3 * d4 < 0;
+                // auch Berührung in einem Stützpunkt zählt (Ortsstraßenraster kreuzt sich oft genau in Stützpunkten)
+                if (d1 == 0 && d2 == 0) return false;   // gleichlaufend
+                return d1 * d2 <= 0 && d3 * d4 <= 0;
             }
             static bool Crosses(Road x, Road y)
             {

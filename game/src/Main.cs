@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.12.0";
+    public const string Version = "M2-0.13.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -104,6 +104,7 @@ public partial class Main : Node3D
         RefreshMenu();
         GetTree().AutoAcceptQuit = false;
         if (args.Contains("--smoke")) RunSmoke();
+        if (args.Contains("--bilder")) RunBilder();
         if (args.Contains("--pflichttest"))
         {
             // automatischer Pflichttest mit Grafik: Qualität Hoch, Vollbild-Auflösung des Monitors, 60 s Messung, Ergebnis schreiben, beenden
@@ -147,6 +148,82 @@ public partial class Main : Node3D
     }
 
     private int _smokeStates, _smokeDead, _smokeEdits, _smokeBz;
+
+    /// <summary>Ansichtsbilder für Lord (Kapitel 13a, Bericht): feste Blickpunkte rendern und als PNG ablegen, dann beenden.</summary>
+    private async void RunBilder()
+    {
+        StartWorld("LORD-16", null, true);
+        while (!_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        _hud.Visible = false;
+        _sim.Clear();
+        _pop.Density = 0;
+        string dir = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "bilder"));
+        Directory.CreateDirectory(dir);
+        float YawTo(Vector2 from, Vector2 to) { var d = (to - from).Normalized(); return MathF.Atan2(-d.X, -d.Y); }
+        async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch)
+        {
+            _clock.GameMinutes = 11.5 * 60; _clock.Paused = true;
+            _env.Weather = WeatherKind.Klar; _env.Target = WeatherKind.Klar; _env.Wetness = 0; _env.NextChangeHours = 1e9;
+            _env.RainAmt = 0; _env.Rain.Emitting = false;
+            float gy = _w.Height(eye.X, eye.Y);
+            await Teleport(new Vector3(eye.X, gy + 0.3f, eye.Y), YawTo(eye, look), pitch);
+            for (int f = 0; f < 90; f++)
+            {
+                _player.GlobalPosition = new Vector3(eye.X, gy + eyeH - 1.66f, eye.Y); _player.ResetMotion();
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            }
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            var img = GetViewport().GetTexture().GetImage();
+            img.SavePng(Path.Combine(dir, name + ".png"));
+            GD.Print("BILD: " + name);
+        }
+        // 1) Brücke von der Autobahn aus
+        if (_w.Bridges.Count > 0)
+        {
+            var br = _w.Bridges[0];
+            var ab = _w.Roads.First(r => r.Class == RoadClass.Autobahn);
+            int k = 0; float bd = float.MaxValue;
+            for (int i = 0; i < ab.Points.Count; i++) { float d = ab.Points[i].DistanceTo(br.Center); if (d < bd) { bd = d; k = i; } }
+            int k2 = Math.Clamp(k + 3, 0, ab.Points.Count - 1);
+            var side = new Vector2(-(ab.Points[k2] - ab.Points[k]).Normalized().Y, (ab.Points[k2] - ab.Points[k]).Normalized().X);
+            await Shot("bruecke", ab.Points[k2] + side * 4f, 1.7f, br.Center + Vector2.Zero, 0.08f);
+        }
+        // 2) Ortsschild und 3) Ausfahrtschild
+        Vector2 EyeFor(RoadProp sp, float dist, float side) => sp.Pos + sp.Dir * dist + new Vector2(-sp.Dir.Y, sp.Dir.X) * side;
+        bool Free(Vector2 e) => _w.Obstacles.Find(e.X, e.Y, 4f) < 0 && MathF.Abs(_w.Height(e.X, e.Y) - _w.Height(e.X + 1, e.Y)) < 0.5f;
+        var town = _w.RoadProps.Where(p => p.Kind == PropKind.Ortsschild && Free(EyeFor(p, 12f, 3f))).OrderBy(p => p.Text.Length).FirstOrDefault();
+        if (town != null) await Shot("ortsschild", EyeFor(town, 12f, 3f), 1.7f, town.Pos, 0.12f);
+        var exit = _w.RoadProps.FirstOrDefault(p => p.Kind == PropKind.Ausfahrtschild);
+        if (exit != null) await Shot("ausfahrtschild", EyeFor(exit, 24f, 6f), 1.7f, exit.Pos, 0.2f);
+        // 4) Autobahnende mit Trümmersperre
+        var block = _w.RoadProps.FirstOrDefault(p => p.Kind == PropKind.Betonsperre);
+        var abEnd = _w.Roads.FirstOrDefault(r => r.Class == RoadClass.Autobahn);
+        if (block != null && abEnd != null)
+        {
+            var end = abEnd.Points[0]; var inward = (abEnd.Points[2] - abEnd.Points[0]).Normalized();
+            await Shot("autobahnende", end + inward * 45f, 2.2f, end, 0.02f);
+        }
+        // 5) Verschleiß: dieselbe Landstraße in drei Zuständen nebeneinander
+        var land = _w.Roads.Where(r => r.Class == RoadClass.Landstrasse && r.Spans.Count == 0 && r.SecCount > 12).OrderByDescending(r => r.SecCount).FirstOrDefault();
+        if (land != null)
+        {
+            int b0 = land.SecBase + land.SecCount / 2 - 4;
+            float[] demo = { 0.05f, 0.05f, 0.05f, 0.45f, 0.45f, 0.7f, 0.7f, 0.95f, 0.95f, 0.95f };
+            for (int q = 0; q < demo.Length; q++) { var sec = _w.RoadSections[b0 + q]; sec.Wear = demo[q]; sec.Level = RoadWear.LevelOf(demo[q]); }
+            var a = _w.RoadSections[b0].Pos; var bb = _w.RoadSections[b0 + 8].Pos;
+            var dirr = (bb - a).Normalized();
+            var perp = new Vector2(-dirr.Y, dirr.X);
+            _terrain.Clear();
+            for (int q = 0; q < 4; q++)
+            {
+                var sp = _w.RoadSections[b0 + q * 2 + 1].Pos;
+                await Shot($"verschleiss_{q + 1}", sp - dirr * 9f, 1.8f, sp, -0.28f);
+            }
+            await Shot("verschleiss_oben", (a + bb) / 2 + perp * 40f, 30f, (a + bb) / 2, -0.55f);
+        }
+        GD.Print("BILDER fertig: " + dir);
+        GetTree().Quit();
+    }
 
     private async Task Frames(int n) { for (int f = 0; f < n; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
 
@@ -730,6 +807,7 @@ public partial class Main : Node3D
             _tSlow = 1f;
             _prevSlow = true;
             _prevSpawned = _pop.Update(p, _clock.TotalHours, _rnd);
+            UpdateRoadWear();
             PopulateBunkers(p);
             UpdateQuest(p);
             var bkHere = _w.BunkerAt(p);
@@ -915,6 +993,31 @@ public partial class Main : Node3D
 
     // ------------------------------------------------------------------ Speichern
 
+    // ------------------------------------------------------------ Straßenverschleiß (M2-25)
+    private double _wearAt = -1;
+    private readonly List<int> _wearChanged = new();
+
+    /// <summary>Einmal je Sekunde: Nutzung durch ziehende Horden, alle 15 Spielminuten Zeit und Witterung; geänderte Abschnitte neu einfärben.</summary>
+    private void UpdateRoadWear()
+    {
+        double now = _clock.TotalHours;
+        if (_wearAt < 0 || now < _wearAt) _wearAt = now;
+        _wearChanged.Clear();
+        for (int i = 0; i < ZombieSim.Capacity; i++)
+            if (_sim.State[i] != ZState.Free && _sim.HordeId[i] >= 0 && _sim.Moving[i] > 0.1f)
+                RoadWear.AddUsage(_w, _sim.X[i], _sim.Z[i], 1f, _wearChanged);
+        if (now - _wearAt >= 0.25) { _wearChanged.AddRange(RoadWear.Advance(_w, now - _wearAt, _env.Weather)); _wearAt = now; }
+        foreach (int si in _wearChanged)
+        {
+            var sp = _w.RoadSections[si].Pos;
+            foreach (var (ox, oz) in new[] { (-18f, -18f), (18f, -18f), (-18f, 18f), (18f, 18f) })
+            {
+                var (vi, vj) = _w.VertexOf(sp.X + ox, sp.Y + oz);
+                _terrain.Invalidate(vi, vj);
+            }
+        }
+    }
+
     private SaveData Snapshot()
     {
         var d = new SaveData
@@ -928,6 +1031,7 @@ public partial class Main : Node3D
             LootedContainers = _looted.ToList(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
+            RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source));
         for (int i = 0; i < ZombieSim.Capacity; i++)
@@ -987,6 +1091,7 @@ public partial class Main : Node3D
         foreach (var (k, v) in d.Inventory) if (Inventory.Defs.ContainsKey(k)) _player.Inv.Add(k, v);
         foreach (var id in d.LootedContainers) _looted.Add(id);
         ApplyWorldChanges(d);
+        RoadWear.Import(_w, d.RoadWear);
         _kills = d.Kills;
         if (d.SpawnX != 0 || d.SpawnZ != 0) _spawn = new Vector2(d.SpawnX, d.SpawnZ);
 

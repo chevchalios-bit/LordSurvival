@@ -720,6 +720,7 @@ public sealed partial class WorldGen
 
     private void StampRoads()
     {
+        BuildRoadSections();
         // breite Klassen zuletzt: sie bestimmen die Höhe an Kreuzungen
         foreach (var road in Roads.OrderByDescending(x => x.Class)) StampRoad(road, false);
         // Brückenrampen zum Schluss nochmals: kein anderer Weg (Rampen, Zubringer) darf den Damm vor der Platte absenken
@@ -818,6 +819,7 @@ public sealed partial class WorldGen
             }
             else if (approachesOnly && _approachSet.Contains(k)) { }
             else _h[k] = _h[k] + (target - 0.05f - _h[k]) * w;
+            if (!approachesOnly && d < hw + 1.5f) _roadSec[k] = (ushort)(road.SecBase + Math.Min((int)(sa / RoadSection.Length), road.SecCount - 1) + 1);
             if (road.Class == RoadClass.Pfad)
             {
                 if (d < hw) _dirt[k] = (byte)Math.Max((int)_dirt[k], 120);
@@ -832,7 +834,7 @@ public sealed partial class WorldGen
             }
             else
             {
-                if (d < hw) _road[k] = 255;
+                if (d < hw + 1f) _road[k] = (byte)Math.Max((int)_road[k], (int)(255 * Math.Clamp((hw + 1f - d) / 2f, 0f, 1f)));   // weiche Kante statt 2-m-Treppe
                 else if (d < hw + 2.5f) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(200 * (1 - (d - hw) / 2.5f)));
             }
         }

@@ -18,6 +18,8 @@ public sealed class Piece
     public Mat Mat;
     public Vector3 C, S;            // Mittelpunkt, Größe (Gable: Grundfläche S.X/S.Z, Basis in C)
     public float Yaw;               // Drehung um die Hochachse (nur unzerstörbare Kästen, z. B. Brücken)
+    public float Pitch;             // Neigung der Längsachse (Leitplanken, Mittelwand an Steigungen)
+    public Basis Rot => Yaw == 0f && Pitch == 0f ? Basis.Identity : new Basis(Vector3.Up, Yaw) * new Basis(Vector3.Back, Pitch);
     public bool RidgeX; public float Rise;
     public float Hp, MaxHp;
     public bool Indestructible;
@@ -80,8 +82,8 @@ public sealed class Structure
         => Add(new Piece { Kind = PieceKind.Box, Mat = m, C = c, S = size, FloorY = floorY, Collide = collide, Supports = supports ?? Array.Empty<int>(), Need = need, Indestructible = indestructible });
 
     /// <summary>Gedrehter, unzerstörbarer Kasten (Brückenteile).</summary>
-    public int BoxYaw(Mat m, Vector3 c, Vector3 size, float yaw, float floorY, bool collide = true)
-        => Add(new Piece { Kind = PieceKind.Box, Mat = m, C = c, S = size, Yaw = yaw, FloorY = floorY, Collide = collide, Indestructible = true });
+    public int BoxYaw(Mat m, Vector3 c, Vector3 size, float yaw, float floorY, bool collide = true, float pitch = 0f)
+        => Add(new Piece { Kind = PieceKind.Box, Mat = m, C = c, S = size, Yaw = yaw, Pitch = pitch, FloorY = floorY, Collide = collide, Indestructible = true });
 
     /// <summary>Platte mit rechteckiger Aussparung (Luke, Schacht) als bis zu vier Teile.</summary>
     public List<int> SlabWithHole(Mat m, Rect2 slab, float y0, float y1, Rect2? hole, float floorY, int[] supports = null, int need = 1, bool indestructible = false)
@@ -125,7 +127,7 @@ public sealed class Structure
     {
         CollisionShape3D cs;
         if (p.Kind == PieceKind.Gable) cs = new CollisionShape3D { Shape = new ConvexPolygonShape3D { Points = GablePoints(p) } };
-        else cs = new CollisionShape3D { Shape = new BoxShape3D { Size = p.S }, Transform = new Transform3D(p.Yaw == 0f ? Basis.Identity : new Basis(Vector3.Up, p.Yaw), p.C) };
+        else cs = new CollisionShape3D { Shape = new BoxShape3D { Size = p.S }, Transform = new Transform3D(p.Rot, p.C) };
         cs.SetMeta("piece", p.Id);
         Body.AddChild(cs);
         p.Shape = cs;
@@ -159,7 +161,7 @@ public sealed class Structure
             {
                 // angeschlagene Teile dunkler
                 float k = p.Indestructible || p.MaxHp <= 0 ? 1f : 0.55f + 0.45f * Math.Clamp(p.Hp / p.MaxHp, 0, 1);
-                b.Box(p.C, p.S, p.Kind == PieceKind.Rubble ? new Color(0.8f, 0.78f, 0.74f) : new Color(k, k, k), p.Yaw);
+                b.Box(p.C, p.S, p.Kind == PieceKind.Rubble ? new Color(0.8f, 0.78f, 0.74f) : new Color(k, k, k), p.Rot);
             }
         }
         return res;
