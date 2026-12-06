@@ -55,3 +55,7 @@ Biome mit eigenen Ressourcen und Gefahren (01, Z. 61), Karte mit Kartennebel, Ko
 - Aufträge 09a: Stufennamen, Gebäudestufen inkl. Kleinstadt +1, Großstadt 4, Stadtkern 6, Ruine +1, Bunkerstufen 2/3/5/6, Wächter 3/5/8/12/18/26, Zähigkeit 1/1/1,2/1,4/1,7/2 (`Quests.cs:53–58, 124–139`) ✓; ein aktiver Auftrag je Spieler (`Main.cs:2098`) ✓
 - Autosave 13b: 5 min, 10 Generationen (`Main.cs:1222`, `SaveSystem.cs:108`) ✓
 - Herstellung 08: Warteschlange, Abbruch mit einmaliger Rückgabe, volle Ausgabe hält an, fehlende Zutaten/Wissen einzeln erklärt (`Crafting.cs`) ✓
+
+## Nachprüfung M2-0.27.1-cp (`4c762de`, 06.12.2026)
+
+Im Code bestätigt erledigt: **A11** (Stein/Lehm von Hand und mit Schaufel, Werkbank-Bausatz ohne Rohr, Test „Fortschritt“), **B1** (v17 in `docs/`), **B2** (Übergabe aktuell), **B3** (Board-Spalte „Abnahme durch“), **B4** (Kennung `-cp`), **B5** (Meilensteine), **B6** (Profil UL gespeichert, Speicherformat 2 mit Migration). Offen: **A7** (Zustand/Qualität/Verschleiß), **A8–A10**. Vor dem Blutmond Kap. 10, Z. 471 beachten.
