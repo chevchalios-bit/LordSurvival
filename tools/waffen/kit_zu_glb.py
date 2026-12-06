@@ -136,7 +136,7 @@ def material(name):
     alb=g.bild_extern(t['dateien']['albedo']); orm=g.bild_extern(t['dateien']['orm'])
     m={"name":name,"pbrMetallicRoughness":{"baseColorTexture":{"index":alb},"metallicRoughnessTexture":{"index":orm},"metallicFactor":1.0,"roughnessFactor":1.0},"occlusionTexture":{"index":orm}}
     if 'normal_gl' in t['dateien']: m["normalTexture"]={"index":g.bild_extern(t['dateien']['normal_gl'])}
-    if 'emission' in t['dateien']: m["emissiveTexture"]={"index":g.bild_extern(t['dateien']['emission'])}; m["emissiveFactor"]=[1,1,1]
+    if 'emission' in t['dateien']: m["emissiveTexture"]={"index":g.bild_extern(t['dateien']['emission'])}; m["emissiveFactor"]=K.get('emission_faktor',{}).get(name,[1,1,1])   # Bild-QS 6.12.: Leuchtpunkte am Tag nicht gluehen lassen
     if mit_alpha: m["alphaMode"]="BLEND" if K.get('materialart',{}).get(name)!='cutout' and art!='cutout' else "MASK"
     if 'emissiveTexture' not in m and any(pm.get('emit',[0])): m["emissiveFactor"]=[min(1,x) for x in pm['emit']]
     g.j["materials"].append(m); matidx[name]=len(g.j["materials"])-1; return matidx[name]

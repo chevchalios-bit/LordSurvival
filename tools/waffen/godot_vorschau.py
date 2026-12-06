@@ -70,10 +70,17 @@ if os.path.isdir(ABLAGE):
 H = np.array([0, 1.5, 0])
 if 'hand' in nur:
     K, C = mk.get('Visier_Kimme', np.array([0, hi[1], hi[2] * 0.5])), mk.get('Visier_Korn', np.array([0, hi[1], lo[2]]))
-    d = (C - K) / np.linalg.norm(C - K); auge = K + np.array([0, 0.006, 0]) - d * 0.10
-    ruhe = K + np.array([-0.12, 0.08, 0.22 + 0.2 * min(L, 1.2)])
-    lauf('hand', ['--lage', 'hand'], [('ich_ruhe', ruhe + H, ruhe + H + np.array([0.04, -0.13, -1.0])),
-                                     ('ich_anschlag', auge + H, auge + H + d * 20)])
+    # Bild-QS 6.12. 19:36: Auge genau auf der Linie Kimme-Korn (kein Versatz nach oben), Pistole mit gestrecktem Arm weiter weg
+    pistole = L < 0.4
+    d = (C - K) / np.linalg.norm(C - K); auge = K - d * (0.30 if pistole else 0.10)
+    # Ruhelage wie Ich-Sicht: Waffe unten rechts, Muendung nach vorn (Kamera links oberhalb und hinter der Waffe, Blick geradeaus leicht abwaerts)
+    ruhe = K + (np.array([-0.11, 0.13, 0.42]) if pistole else np.array([-0.13, 0.12, 0.22 + 0.2 * min(L, 1.2)]))
+    mitte_h = (lo + hi) / 2; r_ = max(L * 0.75, 0.3)
+    kams = [('ich_ruhe', ruhe + H, ruhe + H + np.array([0.0, -0.10, -1.0])), ('ich_anschlag', auge + H, auge + H + d * 20),
+            # Pflichtpunkt Durchsicht (Ober-QS 19:33): Gegenlicht/Seiten, Untensicht (Abzugsbuegel, Magazinschacht, Auswurf)
+            ('durchsicht_links', mitte_h + H + np.array([-r_, 0.02, 0.0]), mitte_h + H), ('durchsicht_rechts', mitte_h + H + np.array([r_, 0.02, 0.0]), mitte_h + H),
+            ('durchsicht_unten', mitte_h + H + np.array([0.12 * r_, -r_, 0.2 * r_]), mitte_h + H)]
+    lauf('hand', ['--lage', 'hand'], kams)
 
 oben = np.array([0.22, 1.0, 0.18]); oben /= np.linalg.norm(oben)
 seite = np.array([1.0, 0.0, 0.35]); seite /= np.linalg.norm(seite)
