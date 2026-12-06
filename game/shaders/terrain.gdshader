@@ -32,7 +32,7 @@ float flecken_oed(float n) { return smoothstep(0.45, 0.7, n); }
 
 // Eine Lage mit Kachelbruch: zweite Abtastung gedreht und versetzt, Überblendung per Rauschen mit Kontrasterhalt.
 // Ergebnis: Farbe (rgb) + Rauheit (a), Normal xy + Höhe + AO.
-void lage(int i, vec2 p, float t, out vec4 alb, out vec4 nrm) {
+void lage(int i, vec2 p, float t, float fern, out vec4 alb, out vec4 nrm) {
 	float L = float(i);
 	vec2 u1 = p / scan_meter;
 	const mat2 R = mat2(vec2(0.7374, 0.6755), vec2(-0.6755, 0.7374));   // 42,5°
@@ -45,6 +45,14 @@ void lage(int i, vec2 p, float t, out vec4 alb, out vec4 nrm) {
 	vec4 mean = textureLod(boden_alb, vec3(u1, L), 12.0);
 	float k = inversesqrt(h * h + (1.0 - h) * (1.0 - h));
 	alb = mean + (mix(a1, a2, h) - mean) * k;
+	// Ferne (Bau/Welt-QS: Kachelraster im Laub von oben sichtbar): dritte, große und anders gedrehte Abtastung einmischen
+	// und den Kachelkontrast zum Mittelwert hin abbauen; großräumige Struktur kommt dann aus Biom- und Helligkeitswolken
+	if (fern > 0.01) {
+		const mat2 R3 = mat2(vec2(0.2588, -0.9659), vec2(0.9659, 0.2588));   // −75°
+		vec4 a3 = texture(boden_alb, vec3(R3 * (p / (scan_meter * 3.7)) + vec2(0.13, 0.52), L));
+		alb = mix(alb, mix(a3, mean, 0.35), fern * 0.55);
+		alb = mean + (alb - mean) * (1.0 - 0.45 * fern);
+	}
 	alb.rgb = max(alb.rgb, vec3(0.0)) * lage_ton[i];
 	// Normal der gedrehten Abtastung zurückdrehen
 	vec2 d1 = n1.rg * 2.0 - 1.0, d2 = transpose(R) * (n2.rg * 2.0 - 1.0);
@@ -110,6 +118,7 @@ void fragment() {
 	vec3 s_n = vec3(0.0, 0.0, 1.0);
 	float s_ao = 1.0;
 	float dist = length(wpos - CAMERA_POSITION_WORLD);
+	float fern_k = smoothstep(12.0, 45.0, dist);
 	float scan_m = scans_aktiv ? 1.0 - smoothstep(scan_nah, scan_fern, dist) : 0.0;
 	if (scans_aktiv) {
 		// Gewichte je Lage aus Biomen, Feldwegen und Rauschen
@@ -137,11 +146,11 @@ void fragment() {
 			if (w[i] > w[i1]) { i2 = i1; i1 = i; } else if (w[i] > w[i2]) { i2 = i; }
 		}
 		vec4 a1, n1, a2, n2;
-		lage(i1, wpos.xz, g_mid, a1, n1);
+		lage(i1, wpos.xz, g_mid, fern_k, a1, n1);
 		float f = w[i2] / max(w[i1] + w[i2], 1e-4);
 		vec4 a = a1, n = n1;
 		if (f > 0.02) {
-			lage(i2, wpos.xz + vec2(13.7, 5.3), g_mid, a2, n2);
+			lage(i2, wpos.xz + vec2(13.7, 5.3), g_mid, fern_k, a2, n2);
 			// Höhenblende: Laub liegt über Erde, Erde füllt die Senken
 			float hb = smoothstep(-0.12, 0.12, (n2.b + f) - (n1.b + (1.0 - f)));
 			a = mix(a1, a2, hb); n = mix(n1, n2, hb);
