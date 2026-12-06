@@ -19,6 +19,8 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 **Status**
 `angefragt` → `roh` (liegt auf dem PC) → `in Umwandlung` → `umgewandelt` (Projektdateien, Vorschau da) → `QS ok` → `eingebaut` (Commit) · daneben `zurückgestellt` / `verworfen`.
 
+**Budget Waffen (TA, 6.12. 16:55):** Ich-Perspektive LOD0 bis 60k Dreiecke je Waffe inkl. Anbauteile, nicht reduzieren. Waffen in der Welt brauchen LODs (Import `meshes/generate_lods=true` oder LOD1 ≈ 50 %, LOD2 ≈ 15 %, Sichtweite ca. 40 m). Bisher: MP9 34k, Malorian 32k, Rainier AK 38k.
+
 **Wer macht was**
 | Kürzel | Rolle | Aufgabe am Asset |
 |---|---|---|
@@ -54,8 +56,8 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 | Ego-Arme bumstrum: AK, LMG, Pistole, Pumpgun, Revolver | Sketchfab (über I:\ANIMATION) | 🟡 CC BY 4.0 | `I:\ANIMATION\…` → `animation_quellen/bumstrum_*/` | 30 fps, eine Zeitleiste (Schnitt nötig) | umgewandelt (unverändert) | AR, WD |
 | First Person Rifle Animation (20 Clips, Hände m/w, Handschuhe, Gewehr, Voxel-Fassung) | Fab, xidePunk Studio | 🟡 Fab-Standard | `_quellen\animationen\fab_gratis\FirstPersonRifleAnimations\` → `animation_quellen/xidepunk_rifle/` | UE5 Manny | roh abgelegt; Griffposen daraus eingebaut (`game/data/griffe.json`, `tools/waffen/griffe.py`) | WD, AR |
 | M4 FPS Weapon Animations Pack | Fab, BarcodeGames | 🟡 Fab-Standard | `_quellen\animationen\fab_gratis\m4_fps_barcodegames\` → `animation_quellen/barcodegames_m4/` | eigenes Arm-Skelett, 85 Knochen | roh abgelegt; Umrechnung macht WD | WD, AR |
-| Makarov PM, Malorian, Rainier AK | Lords 7DtD-Kits; Modell Makarov: Martin Trafas (Sketchfab) | 🟡 CC BY (Makarov) / 🔴 Malorian (FO4-Mod „Cyberpunk 2077 - Malorian Arms 3516“, Fan-Nachbau), Izayo-Animationen nur Timing | `I:\7 Days Mods\…` → `waffen/<key>/` + `game/assets/waffen/` (PR #6) | LOD0 ≤15k/30k, 2K | in PR #6 · QS: Lizenz ok; gesperrt: Makarov Nennung unter „Mitwirkende“ fehlt (SPIEL), Malorian/Rainier Dreiecksbudget offen (TA) | WZ → WD, QS |
-| MP9 (B&T, 32 Anbauteile) | FO4-Mod „MP9 Pack“ (Nexus 110809, FafnyB) über Lords MP9_Kit; Animationsvorlage 7DtD-SMG (TFP); Werte von Lord | 🔴 Modell und Animationsvorlage nur privat · 🟢 Werte | `I:\7 Days Mods\…MP9_Kit` → `game/assets/waffen/mp9/` (PR #6, 8f7dddf) | 32 Anbauteile, ~34k Dreiecke | in PR #6 · QS: Lizenz ok (rot, Master v18 Z.83); gesperrt: Dreiecksbudget (TA), Nahaufnahmen Anbauteile | WZ → WD, QS |
+| Makarov PM, Malorian, Rainier AK | Lords 7DtD-Kits; Modell Makarov: Martin Trafas (Sketchfab) | 🟡 CC BY (Makarov) / 🔴 Malorian (FO4-Mod „Cyberpunk 2077 - Malorian Arms 3516“, Fan-Nachbau), Izayo-Animationen nur Timing | `I:\7 Days Mods\…` → `waffen/<key>/` + `game/assets/waffen/` (PR #6) | LOD0 ≤15k/30k, 2K | in PR #6 · QS: Lizenz ok; gesperrt: Makarov Nennung unter „Mitwirkende“ fehlt (SPIEL), Budget von TA frei (16:55) | WZ → WD, QS |
+| MP9 (B&T, 32 Anbauteile) | FO4-Mod „MP9 Pack“ (Nexus 110809, FafnyB) über Lords MP9_Kit; Animationsvorlage 7DtD-SMG (TFP); Werte von Lord | 🔴 Modell und Animationsvorlage nur privat · 🟢 Werte | `I:\7 Days Mods\…MP9_Kit` → `game/assets/waffen/mp9/` (PR #6, 8f7dddf) | 32 Anbauteile, ~34k Dreiecke | in PR #6 · QS: Lizenz ok (rot, Master v18 Z.83), Budget von TA frei; gesperrt: Nahaufnahmen Anbauteile | WZ → WD, QS |
 
 Alle roten Dateien einzeln: `docs/LIZENZ_ROT.txt` (Prüfung `tools/waffen/rot_pruefen.sh`, Branch von PR #6).
 
@@ -102,3 +104,4 @@ Ablage jeweils `I:\LordSurvival\_quellen\texturen\fab_gratis\<paket>\`. Status b
 | 6.12. 16:30 | Waffen-Rolle: Griffposen aus xidePunk `AS_Rifle_Idle_Pose` eingebaut; Wunsch Boxer-/Nahkampf-Idle (Mixamo) | – (nur Katalog) |
 | 6.12. 16:52 | WZ: MP9 fertig (rot, PR #6), Malorian als rot bestätigt, Liste docs/LIZENZ_ROT.txt | WD, QS |
 | 6.12. 16:53 | QS: Lizenzen der vier Waffen ok, „QS ok“ gesperrt bis Budget (TA), Nahaufnahmen MP9, Nennung Makarov | TA, SPIEL |
+| 6.12. 16:55 | TA: Waffenbudget LOD0 bis 60k, Welt-LODs Pflicht; MP9/Malorian/Rainier frei | QS, WZ, WD |
