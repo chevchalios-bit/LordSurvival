@@ -64,6 +64,8 @@ public partial class VfxVorschau : Node3D
             () => { Abbau(); _wait = 25; Shot("05_abbau_nach_0_4s"); },
             () => { Look(new Vector3(-1.6f, 1.6f, 4f), new Vector3(-1.4f, 0.6f, 1.2f)); _vfx.Break(new Vector3(-1.4f, 0.6f, 1.3f), Surface.Concrete, 1.4f); _vfx.Break(new Vector3(-3.2f, 0.6f, 1.3f), Surface.Wood, 1.2f); _wait = 10; Shot("06_bauteil_bricht"); },
             () => { BloodRow(); Look(new Vector3(0.75f, 1.3f, 5.2f), new Vector3(0.75f, 0.95f, 2.6f)); _wait = 4; Shot("07_blut_am_koerper"); },
+            () => { if (!GoreRow()) { _step++; return; } Look(new Vector3(0.3f, 1.4f, -3.6f), new Vector3(0.0f, 1.0f, -6.2f)); _wait = 4; Shot("08_gore_bereiche"); },
+            () => { Look(new Vector3(0.75f, 1.55f, -4.9f), new Vector3(0.0f, 1.35f, -6.2f)); _wait = 4; Shot("09_gore_stumpf_nah"); },
             () => GetTree().Quit(),
         };
     }
@@ -125,6 +127,47 @@ public partial class VfxVorschau : Node3D
         body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = s } });
         body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = s, Material = new StandardMaterial3D { AlbedoColor = col, Roughness = rough, Metallic = metal } } });
         AddChild(body);
+    }
+
+    /// <summary>
+    /// Gore-Probe mit dem AAB-Körper (Bereiche je Dreieck in COLOR.r, Stumpfkappen im Mesh), nur wenn die Testdatei
+    /// lokal unter assets/vfx/_test liegt (92 MB, nicht im Repo). Drei Figuren: unversehrt mit Blut, Kopf+Unterarm L ab, Oberschenkel R + Oberarm R ab.
+    /// </summary>
+    private bool GoreRow()
+    {
+        const string f = "res://assets/vfx/_test/gore_koerper_bereiche.glb";
+        if (!ResourceLoader.Exists(f)) return false;
+        var scene = GD.Load<PackedScene>(f);
+        var shader = GD.Load<Shader>("res://assets/vfx/_test/gore_test.gdshader");
+        int[] masks =
+        {
+            0,
+            VfxGore.WithChildren(VfxGore.Head) | (1 << VfxGore.LowerArmL),
+            VfxGore.WithChildren(VfxGore.ThighR) | VfxGore.WithChildren(VfxGore.UpperArmR),
+        };
+        float[] blood = { 0.5f, 0.7f, 0.85f };
+        for (int k = 0; k < 3; k++)
+        {
+            var n = scene.Instantiate<Node3D>();
+            AddChild(n);
+            n.Position = new Vector3(-1.1f + k * 1.1f, 0, -6.2f);
+            ApplyGore(n, shader, VfxGore.Pack(masks[k], blood[k]));
+        }
+        return true;
+    }
+
+    private static void ApplyGore(Node n, Shader shader, float packed)
+    {
+        if (n is MeshInstance3D mi && mi.Mesh != null)
+            for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
+            {
+                var src = mi.GetActiveMaterial(s) as BaseMaterial3D;
+                var m = new ShaderMaterial { Shader = shader };
+                m.SetShaderParameter("tex", src?.AlbedoTexture);
+                m.SetShaderParameter("packed", packed);
+                mi.SetSurfaceOverrideMaterial(s, m);
+            }
+        foreach (var c in n.GetChildren()) ApplyGore(c, shader, packed);
     }
 
     /// <summary>Vier Zombies mit wachsender Blutmenge (0, 0,3, 0,6, 0,95) über INSTANCE_CUSTOM.a.</summary>

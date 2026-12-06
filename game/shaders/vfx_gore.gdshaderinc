@@ -4,11 +4,14 @@
 //   vertex():   am Ende  GORE_VERTEX
 //   fragment(): nach ALBEDO/ROUGHNESS/SPECULAR  GORE_FRAGMENT
 // INSTANCE_CUSTOM.a = VfxGore.Pack(maske, blut): ganzzahliger Teil Bitmaske der 12 Bereiche, Nachkomma Blutmenge 0–0,99.
-// Bereichsnummer je Eckpunkt (ab V3) in COLOR.r * 255: 0–11 Körperbereich, 16–27 Stumpfkappe des Bereichs (n - 16), 255 = keiner.
+// Bereichsnummer je Dreieck (ab V3) in COLOR.r * 255: 0–11 Körperbereich, 16–25 Stumpfkappe des Bereichs (n - 16), 255 = keiner.
 
-uniform bool gore_regions = false;          // erst an, wenn die Modelle Bereichsnummern tragen (V3)
+uniform bool gore_regions = true;           // Modelle ohne Vertexfarbe liefern COLOR.r = 1 (255) und bleiben unberührt
 uniform vec3 gore_blood_wet = vec3(0.032, 0.0018, 0.0015);   // linear, dunkles altes Blut
 uniform vec3 gore_blood_dry = vec3(0.022, 0.0065, 0.004);
+
+// Elternbereich je Bereich (Asset-Thread 6.12.): 1→0, 0→11, 2/4→11, 3→2, 5→4, 6/8→10, 7→6, 9→8
+const int GORE_PARENT[12] = int[](11, 0, 11, 2, 11, 4, 10, 6, 10, 8, -1, -1);
 
 varying float g_blood;
 varying vec3 g_obj;
@@ -28,11 +31,17 @@ vec4 gore_vertex(float packed, inout vec3 vtx, vec4 col) {
 	if (gore_regions) {
 		int region = int(col.r * 255.0 + 0.5);
 		int mask = int(m);
-		bool cap = region >= 16 && region < 28;
-		int bit = cap ? region - 16 : region;
-		bool cut = bit < 12 && ((mask >> bit) & 1) == 1;
-		// abgetrennter Bereich verschwindet, seine Stumpfkappe erscheint nur dann
-		if ((cut && !cap) || (cap && !cut)) vtx = vec3(0.0, -1000.0, 0.0);
+		if (region < 12) {
+			// Körperbereich verschwindet, wenn er abgetrennt ist
+			if (((mask >> region) & 1) == 1) vtx = vec3(0.0, -1000.0, 0.0);
+		} else if (region >= 16 && region < 28) {
+			// Stumpfkappe r+16 nur zeigen, wenn r ab ist und sein Elternbereich nicht (sonst hängt sie in der Luft)
+			int r = region - 16;
+			int parent = GORE_PARENT[r];
+			bool cut = ((mask >> r) & 1) == 1;
+			bool parentCut = parent >= 0 && ((mask >> parent) & 1) == 1;
+			if (!cut || parentCut) vtx = vec3(0.0, -1000.0, 0.0);
+		}
 	}
 	return res;
 }
