@@ -551,3 +551,4 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - 00:31 Entscheidung Ambosshöhe: strengere Sicht (Maßstab 0,75–0,80 als Station, Klotz +0,08–0,12 m; Deko so ok) gegen Bau/Welt. Werkbänke reservieren 2 Felder (P2 Code/Spiel). Nicht mehr versendet: Ober-QS-Nachrichtenlimit erreicht (frei ab 7.12. 21:46 Berlin oder wenn Lord schreibt).
 - 00:29 Code-QS Lauf 13: 0.41 adb3c84 gesperrt (Überwinden ohne Höhe). Konflikte gegen 0.41: #8, #12, #10 (.gitignore). Konfliktfrei #4, #6, #11, #13, #14, #19.
 - 00:33 ofen_alt_2 neue Kollision 982 Dreiecke/1,71 cm von Bau/Welt abgenommen → Endfreigabe Gruppe 2 bleibt gültig (Bestätigung an Verteiler wegen Nachrichtenlimit nicht versendbar). MP9N 561b6e3 neu gerendert, wartet auf Bild-QS.
+- 00:34 W2h PR #17 de47c776: Bau/Welt frei (C3 ok). Endfreigabe offen bis Bild-QS (P1 Berg wie Gips/überstrahlt, TA) und Code-QS für de47c776.
