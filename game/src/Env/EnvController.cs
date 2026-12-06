@@ -84,6 +84,9 @@ public partial class EnvController : Node3D
             // eine senkrechte Helligkeitsstufe an der Stufengrenze (Selbstverschattung der gröberen Stufe, QS 6.12.)
             DirectionalShadowBlendSplits = true, ShadowNormalBias = 1.6f,
             LightAngularDistance = 0.5f,
+            // Erste Stufe enger (Asset-/Bild-QS: Treppenkante am Schatten nah, z. B. Kistendeckel): 5 % der Schattenweite
+            // statt 10 %, also bei 140 m etwa 7 m mit 2048 px (≈ 3,4 mm/px). Weitere Stufen entsprechend nachgezogen.
+            DirectionalShadowSplit1 = 0.05f, DirectionalShadowSplit2 = 0.16f, DirectionalShadowSplit3 = 0.42f,
         };
         AddChild(Sun);
 

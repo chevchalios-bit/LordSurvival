@@ -79,8 +79,8 @@ float sch_dellen(vec2 p, float stufe, out vec2 grad, out float loch, out float l
 float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout float rough, inout float ao, inout float met, out vec2 neig) {
 	neig = vec2(0.0);
 	if (stufe < 0.01) return 0.0;
-	bool ziegel = schaden_stein.x > 0.0;
-	bool metall = schaden_metall > 0.5 && !ziegel;
+	bool ist_ziegel = schaden_stein.x > 0.0;
+	bool ist_metall = schaden_metall > 0.5 && !ist_ziegel;
 	// Gerichteter Raum: schaden_faser streckt das Muster (Holz: lang entlang der Faser, schmal quer dazu), höchstens 1:3,3
 	// (QS Runde 26: Holz Stufe 4 sonst gestreckte Streifen). Stein, Putz, Beton: (1, 1), ungerichtet.
 	vec2 fs = max(schaden_faser / max(max(schaden_faser.x, schaden_faser.y), 1e-3), vec2(0.3));
@@ -107,7 +107,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		riss *= smoothstep(0.06, 0.2, yb) * smoothstep(0.06, 0.2, 1.0 - yb);
 	}
 
-	if (metall) {
+	if (ist_metall) {
 		// Blech/Stahl (QS Runde 26): Dellen über die Normale, Kratzer bis aufs blanke Metall, Rost in Teilen der Fläche,
 		// ab Stufe 2 Risse mit hellem, aufgebogenem Rand, in Stufe 4 herausgerissene Löcher. Keine Farbringe.
 		vec2 g; float loch, lochrand;
@@ -158,7 +158,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		return max(max(mulde * 0.5, spalt), loch);
 	}
 
-	if (ziegel) {
+	if (ist_ziegel) {
 		// Ziegel: Risse folgen den Fugen (Treppenriss), Steine selbst bleiben meist heil
 		float reihe = floor(fp.y / schaden_stein.y);
 		vec2 sp = vec2(fp.x / schaden_stein.x + 0.5 * mod(reihe, 2.0), fp.y / schaden_stein.y);
@@ -171,7 +171,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 	float abpl;
 	vec3 innen;
 	float ab_wert = 0.0;
-	if (ziegel) {
+	if (ist_ziegel) {
 		// Ziegel: Entscheidung je Stein (Läuferverband, jede zweite Reihe um einen halben Stein versetzt), Bruch an den Fugen.
 		vec2 sz = schaden_stein;
 		float reihe = floor(fp.y / sz.y);
