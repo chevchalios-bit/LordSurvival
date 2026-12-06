@@ -175,3 +175,11 @@ Vom Beta-Thread an den Bau-Thread gemeldet, hier dem Dokument zugeordnet (Protok
 
 Bestätigt: **A17** (Kollision geformter Blöcke je 16-m-Abschnitt als ein Netz, M2-27c), **A21** (Bunkerwände geschlossen, neuer Test `BunkerSealed`), **A15** als Board-Aufgabe UI-01 angelegt (Vergleichstafeln vor Umsetzung), **B15** (UI-Designer/VFX in der Abnahme). **A16 teilweise**: 12 Formen × 7 Materialien (neu Türrahmen, Dachfirst, Putz, Stahl, Stahlbeton); offen Spiegeln, Oberflächen (Tapete, Fliese, Putzfarbe) und die Zählung gegen das Datenregister.
 Weiter offen: **A19** (Physik 120 Hz ohne Interpolation), **A20** (8,33 ms in `Main.cs:1924`, `FrameStats.cs`, `TestRunner.cs:341`), **A22** (Leiter), **A23**, **A24** (Zombies unter Brücken), A14, A18, C2.
+
+## Nachprüfung M2-0.35.0-cp (`f2cf5ed`)
+
+Bestätigt: **A19** (Physik-Interpolation an, Kamera im Bildtakt aus der interpolierten Lage), **A20** (`FrameStats.TargetFps = 143`, `BudgetMs` zentral, HUD/Messlauf/Simulationsgrenze abgeleitet), **A22** (Leiter), **A23** (Hilfezeile), **A24** Grundfall (Zombies auf Brückenfahrbahn, Test `BridgeZombies`; offen: alle Brücken einer Welt, Obergeschoss, Blockbauten). A16-Rest auf Board M2-27b.
+
+| Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-A25 | P1 | 10e, Z. 683; 04a Figuren (Bewegung „auch in großen Gruppen überzeugen“) | Die Zombie-Simulation rechnet im Physiktakt (120/s, `Main.cs:1327`), der Renderer übernimmt in `_Process` die Lage ohne Zwischenwert (`ZombieRenderer.Refresh`, `_sim.X/Z`). Die Kamera ist jetzt interpoliert, die Zombies nicht: bei 143 Bildern/s springen nahe, laufende Zombies sichtbar (jedes 6. Bild ohne Fortschritt) | Vorherige Lage je Zombie speichern und im Renderer mit `Engine.GetPhysicsInterpolationFraction()` mischen (nahe Stufe genügt); dasselbe für Händler und andere selbst bewegte Figuren prüfen |
