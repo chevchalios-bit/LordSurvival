@@ -93,43 +93,56 @@ public partial class BlockShowcase : Node3D
     {
         int F(string k) { int i = Blocks.Find(k); if (i < 0) throw new Exception("Form fehlt: " + k); return i; }
         void P(string k, int x, int y, int z, int rot = 0, BMat? m = null) { if (m != null) matOf[placed.Count] = m.Value; placed.Add((F(k), new Vector3(x - 2.5f, y, z - 2f), rot)); }
-        const int W = 5, D = 4;
-        // Erdgeschoss 3 m, Ziegel; Tür (2 Zellen, Holz) vorn Mitte; Sprossenfenster (Holz, außen bündig) vorn 2× und an der linken Seite
-        for (int y = 0; y < 3; y++)
+        const int W = 5, D = 4, H = 4;   // Mauer 4 m (Erdgeschoss 3 m + Drempel 1 m), Dach beginnt bei 4 m
+        // Ziegelmauer; Tür 0,875 × 2,0 m aus zwei Türöffnungen (außen bündig) mit Ziegelsturz; Sprossenfenster außen bündig, Brüstung 1,0 m
+        for (int y = 0; y < H; y++)
             for (int x = 0; x < W; x++)
                 for (int z = 0; z < D; z++)
                 {
                     bool edge = x == 0 || x == W - 1 || z == 0 || z == D - 1;
                     if (!edge) continue;
-                    if (z == 0 && x == 2 && y == 0) { P("tuer", x, y, z, 0, BMat.Holz); continue; }
-                    if (z == 0 && x == 2 && y == 1) { P("tuer_sturz", x, y, z, 0, BMat.Holz); continue; }
+                    if (z == 0 && x == 2 && y <= 1) { P("to_7_8_r", x, y, z, 2); continue; }
                     if (z == 0 && (x == 1 || x == 3) && y == 1) { P("sf_k_r", x, y, z, 2, BMat.Holz); continue; }
                     if (x == 0 && z == 2 && y == 1) { P("sf_k_r", x, y, z, 1, BMat.Holz); continue; }
                     if (z == D - 1 && x == 3 && y == 0) { P("kaminoeffnung_bogen", x, y, z, 0); continue; }
                     if (z == D - 1 && x == 3 && y >= 1) { P("schornstein", x, y, z, 0); continue; }
                     P("block", x, y, z);
                 }
-        // Außensockel (Beton) rundum außer vor der Tür
+        // Außensockel (Beton) rundum außer vor der Tür, Außenecken geschlossen
         for (int x = 0; x < W; x++) { if (x != 2) P("sockel_a", x, 0, -1, 0, BMat.Beton); P("sockel_a", x, 0, D, 2, BMat.Beton); }
         for (int z = 0; z < D; z++) { P("sockel_a", -1, 0, z, 3, BMat.Beton); P("sockel_a", W, 0, z, 1, BMat.Beton); }
-        // Satteldach 45° aus Holz-Dachplatten, First über z = 2; Überstand 1 Zelle an Traufe (z = -1, z = D) und Ortgang (x = -1, x = W)
+        P("sockel_e", -1, 0, -1, 0, BMat.Beton); P("sockel_e", W, 0, -1, 1, BMat.Beton); P("sockel_e", W, 0, D, 2, BMat.Beton); P("sockel_e", -1, 0, D, 3, BMat.Beton);
+        // Satteldach 45° aus Holz-Dachplatten, First über z = 2. Überstand 0,5 m: an der Traufe dpu (halbe Tiefe, Stirnbrett),
+        // am Ortgang Platten halber Breite; Zwickel (dpz) unter jedem Zellübergang, damit die Untersicht glatt durchläuft.
+        // Halbe Breite liegt bei x 0…0,5; zur Hauswand hin: Spalte −1 braucht x 0,5…1 (Spiegeln), rot 2 dreht x ebenfalls um.
+        int Lg(int rot, bool high) => rot | ((high ^ rot == 2) ? 32 : 0);
         for (int x = -1; x <= W; x++)
         {
-            P("dp_0_8_2", x, 2, -1, 0, BMat.Holz); P("dp_0_8_2", x, 2, D, 2, BMat.Holz);
-            if (x == 0 || x == W - 1) continue;
-            P("dp_0_8_2", x, 3, 0, 0, BMat.Holz); P("dp_0_8_2", x, 4, 1, 0, BMat.Holz);
-            P("dp_0_8_2", x, 4, 2, 2, BMat.Holz);
-            if (x != 3) P("dp_0_8_2", x, 3, 3, 2, BMat.Holz);
+            bool over = x == -1 || x == W;
+            string sfx = over ? "_h" : "";
+            bool high = x == -1;
+            int r0 = over ? Lg(0, high) : 0, r2 = over ? Lg(2, high) : 2;
+            P("dpu_2" + sfx, x, H - 1, -1, r0, BMat.Holz); P("dpu_2" + sfx, x, H - 1, D, r2, BMat.Holz);
+            bool gable = x == 0 || x == W - 1;
+            if (!gable)
+            {
+                P("dp_0_8_2" + sfx, x, H, 0, r0, BMat.Holz); P("dp_0_8_2" + sfx, x, H + 1, 1, r0, BMat.Holz);
+                P("dp_0_8_2" + sfx, x, H + 1, 2, r2, BMat.Holz);
+                if (x != 3) P("dp_0_8_2" + sfx, x, H, 3, r2, BMat.Holz);
+                // Zwickel: im Dachraum der Hausspalten unsichtbar, am Ortgang Teil der Untersicht
+                P("dpz_2" + sfx, x, H, 1, r0, BMat.Holz); P("dpz_2" + sfx, x, H, 2, r2, BMat.Holz);
+                if (over) { P("dpz_2" + sfx, x, H - 1, 0, r0, BMat.Holz); P("dpz_2" + sfx, x, H - 1, 3, r2, BMat.Holz); }
+            }
         }
-        // Giebeldreieck in Holz (Holzgiebel über Ziegelmauer): Schrägen bündig mit der Dachfläche, darunter Vollblöcke
+        // Holzgiebel über der Ziegelmauer: Schrägen bündig mit der Dachfläche, darunter Vollblöcke
         foreach (int x in new[] { 0, W - 1 })
         {
-            P("schraege", x, 3, 0, 0, BMat.Holz); P("block", x, 3, 1, 0, BMat.Holz); P("block", x, 3, 2, 0, BMat.Holz); P("schraege", x, 3, 3, 2, BMat.Holz);
-            P("schraege", x, 4, 1, 0, BMat.Holz); P("schraege", x, 4, 2, 2, BMat.Holz);
+            P("schraege", x, H, 0, 0, BMat.Holz); P("block", x, H, 1, 0, BMat.Holz); P("block", x, H, 2, 0, BMat.Holz); P("schraege", x, H, 3, 2, BMat.Holz);
+            P("schraege", x, H + 1, 1, 0, BMat.Holz); P("schraege", x, H + 1, 2, 2, BMat.Holz);
         }
-        // Schornstein bis 6 m, Abdeckplatte (Beton)
-        for (int y = 3; y < 6; y++) P("schornstein", 3, y, 3);
-        P("boden", 3, 6, 3, 0, BMat.Beton);
+        // Schornstein bis 7 m, Abdeckplatte (Beton)
+        for (int y = H; y < H + 3; y++) P("schornstein", 3, y, 3);
+        P("boden", 3, H + 3, 3, 0, BMat.Beton);
     }
 
     /// <summary>Spielobjekte, die keine Blockform sind (Türblatt wie in Häusern, Glasscheiben mit Art.Glass) – nur im Schaubild.</summary>
@@ -137,16 +150,13 @@ public partial class BlockShowcase : Node3D
     {
         void Box(Vector3 c, Vector3 size, Material m)
         { AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = size }, MaterialOverride = m, Position = c }); }
-        // Türblatt, angelehnt geöffnet (Zelle x = 2 → Weltmitte x = 0, Wandmitte z = -1,5; lichte Breite 0,80, Höhe 1,875)
-        var leaf = new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.78f, 1.86f, 0.05f) }, MaterialOverride = Art.Wood };
-        var hinge = new Node3D { Position = new Vector3(-0.4f, 0.94f, -1.5f), RotationDegrees = new Vector3(0, 25, 0) };
-        leaf.Position = new Vector3(0.39f, 0, 0);
-        hinge.AddChild(leaf); AddChild(hinge);
+                // Türblatt geschlossen in der außen bündigen Öffnung (lichte 0,875 × 2,0 m), 3 cm hinter der Außenflucht
+        Box(new Vector3(0, 0.995f, -1.92f), new Vector3(0.86f, 1.97f, 0.05f), Art.Wood);
         // matte Scheibe (Art.Glass spiegelt im Schaubild die Laibung und liest sich wie ein Loch)
-        var glass = new StandardMaterial3D { AlbedoColor = new Color(0.13f, 0.15f, 0.17f), Roughness = 0.3f, Metallic = 0f };
+        var glass = new StandardMaterial3D { AlbedoColor = new Color(0.2f, 0.23f, 0.24f), Roughness = 0.12f, Metallic = 0.15f };
         // Scheiben in den Sprossenfenstern (Rahmen außen bündig, Rand-Variante)
-        foreach (float x in new[] { -1f, 1f }) Box(new Vector3(x, 1.5f, -1.875f), new Vector3(0.76f, 0.76f, 0.01f), glass);
-        Box(new Vector3(-2.375f, 1.5f, 0.5f), new Vector3(0.01f, 0.76f, 0.76f), glass);
+        foreach (float x in new[] { -1f, 1f }) Box(new Vector3(x, 1.5f, -1.875f), new Vector3(0.74f, 0.74f, 0.01f), glass);
+        Box(new Vector3(-2.375f, 1.5f, 0.5f), new Vector3(0.01f, 0.74f, 0.74f), glass);
     }
 
     private static IEnumerable<int> Select(string sel)
