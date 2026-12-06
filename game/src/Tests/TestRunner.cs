@@ -1246,6 +1246,10 @@ public static class TestRunner
             if (eb == null && gwm >= 0) eb = bb.TryPlace((79, 101, 80), (BShape)gwm, BMat.Holz, 0, false, inv) is string g ? "Giebelwand: " + g : null;
             if (eb != null) problems.Add("Sparren-Regel: " + eb);
             if (gwm < 0 || Blocks.Find("gwf_8_w") < 0) problems.Add("Giebelwand/-spitze in Wandstärke fehlt");
+            // jede Form mit jedem Material herstellbar: Formbausatz-Rezept je Material, jede Katalogform braucht 1–4 Sätze
+            foreach (BMat m in Enum.GetValues<BMat>())
+                if (!Craft.All.Any(r => r.Out.id == BaseBuilder.KitOf(m) && r.Out.n == 4)) problems.Add($"kein Formbausatz-Rezept für {m}");
+            foreach (var d in Blocks.All) if (!d.Legacy && (d.Units < 1 || d.Units > 4)) problems.Add($"{d.Key}: {d.Units} Sätze");
             if (!Craft.All.Any(r => r.Out.id == "bau_holz_satz" && r.Out.n == 4 && r.Station == StationKind.Werkbank)) problems.Add("Formbausatz Holz nicht an der Werkbank");
         }
         // Formliste für Doku, POI- und UI-Thread (LS_FORMLISTE=Pfad)
