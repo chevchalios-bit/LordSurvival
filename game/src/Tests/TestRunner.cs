@@ -1208,6 +1208,8 @@ public static class TestRunner
                 var col = Blocks.Collision(d.Id, Vector3.Zero, rot);
                 if (col.Count != d.Parts.Length) { problems.Add($"{d.Name}: Kollision nicht je Teil"); break; }
             }
+        // Namen eindeutig (Formenmenü beschriftet Felder mit dem Namen)
+        foreach (var g in Blocks.All.GroupBy(d => d.Name).Where(g => g.Count() > 1).Take(5)) problems.Add($"Name doppelt: {g.Key} ({g.Count()}×)");
         // Dubletten: kein Paar gleicher Signatur (gedreht/gekippt/gespiegelt)
         var sigs = new HashSet<string>();
         foreach (var d in Blocks.All) if (!sigs.Add(Blocks.Signature(d.Parts))) problems.Add("Dublette: " + d.Name);

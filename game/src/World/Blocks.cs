@@ -119,12 +119,54 @@ public static class Blocks
             d.MinThick = d.Parts.Min(Thickness);
             _byKey[d.Key] = i;
         }
+        UniqueNames();
         Shapes = All.Select(d => d.Parts).ToArray();
         Share = All.Select(d => d.Legacy ? d.Volume : MathF.Max(0.05f, d.Volume)).ToArray();
         Keys = All.Select(d => d.Key).ToArray();
         Names = All.Select(d => d.Name).ToArray();
     }
     private static HashSet<string> _byKeyTmp = new();
+
+    /// <summary>Gleichnamige Formen (z. B. gleiche Maße, andere Lage in der Zelle) bekommen die Lage als Zusatz, damit jedes Feld im Formenmenü eindeutig heißt.
+    /// Nur Achsen, in denen sich die Gruppe unterscheidet; bleibt dann noch Gleichheit, zählt „Variante n“.</summary>
+    private static void UniqueNames()
+    {
+        static string Fr8(float v) { int e = (int)MathF.Round(v * 8); return e switch { 0 => "0", 8 => "1", 4 => "½", 2 => "¼", 6 => "¾", _ => $"{e}/8" }; }
+        static string Pos(float lo, float hi, string a, string b)
+        {
+            if (lo < 0.01f && hi > 0.99f) return "";
+            if (lo < 0.01f) return a;
+            if (hi > 0.99f) return b;
+            if (MathF.Abs(lo + hi - 1) < 0.01f) return "mittig";
+            return "ab " + Fr8(lo);
+        }
+        foreach (var g in All.Where(d => !d.Legacy).GroupBy(d => d.Name).Where(g => g.Count() > 1).ToList())
+        {
+            var list = g.ToList();
+            var desc = new List<string[]>();
+            foreach (var d in list)
+            {
+                var mn = new Vector3(9, 9, 9); var mx = -mn;
+                foreach (var p in d.Parts) { mn = mn.Min(p.Min); mx = mx.Max(p.Max); }
+                desc.Add(new[] { Pos(mn.X, mx.X, "links", "rechts"), Pos(mn.Y, mx.Y, "unten", "oben"), Pos(mn.Z, mx.Z, "hinten", "vorn"),
+                    d.Parts.Length > 1 ? $"{d.Parts.Length} Teile" : "" });
+            }
+            var axisName = new[] { "quer ", "Höhe ", "Tiefe ", "" };
+            for (int i = 0; i < list.Count; i++)
+            {
+                var parts = new List<string>();
+                for (int a = 0; a < 4; a++)
+                    if (desc.Select(x => x[a]).Distinct().Count() > 1 && desc[i][a] != "") parts.Add(axisName[a] + desc[i][a]);
+                if (parts.Count > 0) list[i].Name += " · " + string.Join(", ", parts);
+            }
+            var seen = new Dictionary<string, int>();
+            foreach (var d in list)
+            {
+                int n = seen.GetValueOrDefault(d.Name) + 1; seen[d.Name] = n;
+                if (n > 1 || list.Count(x => x.Name == d.Name) > 1) d.Name += $" · Variante {n}";
+            }
+        }
+    }
 
     public static int Count => All.Count;
     /// <summary>Krater nach Zerstörungsstufe möglich (keine Drähte, Stäbe, dünnen Leisten, keine Kleinteile unter 0,12 m³: Krater sind für Blockgröße bemessen).</summary>
