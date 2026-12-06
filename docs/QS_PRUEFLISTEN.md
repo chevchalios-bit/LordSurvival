@@ -42,6 +42,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Kein Kachel- oder Spiegelmuster und keine wiederholten Flecken je Block.
 - [ ] Kein Moiré in der Ferne, und das Material bleibt in der Ferne erkennbar (Ziegel bleibt Ziegel).
 - [ ] Die Ferne zeigt keinen Streifen- oder Bürsteneffekt (Anisotropie).
+- [ ] Innenraum-Bild aus dem Spiel (Bunker/Haus, Tageslicht): kein Blaustich (Boden/Wand neutral, R≈G≈B ±8 %), keine gestreckten Texturen an Wänden/Säulen (Lords PC-Fund 0.40).
 - [ ] Das Kraterinnere hat Materialstruktur (Steine und Fugen, Fasern, Bewehrung), keine glatte Knetmasse.
 - [ ] Zerstörungsstufen 0–4 je Material: Bruch passend zum Material. Holz splittert entlang der Bretter, Ziegel brechen je Stein, Blech beult und reißt, Beton bricht eben aus, Stahlbeton zeigt Bewehrung.
 - [ ] Bruchkanten nicht weich wie Wachs, keine hängenden Laschen, keine schwebenden Brocken, Netz geschlossen (Test).
