@@ -211,8 +211,10 @@ public static class PoiBlocks
             // Giebel an beiden Stirnseiten unter der Schräge
             for (int a = l + 1; a < h; a++)
             {
-                P(a, y, b0, BShape.Wand, m.wall, ridgeZ ? 0 : 1, Part.Giebel);
-                P(a, y, b1, BShape.Wand, m.wall, ridgeZ ? 0 : 1, Part.Giebel);
+                // unterste Giebellage als voller Block: schließt den Streifen zwischen Wand (Zellmitte) und Decke (Zellkante), außen ein Gesims
+                var sh = k == 0 ? BShape.Block : BShape.Wand;
+                P(a, y, b0, sh, m.wall, ridgeZ ? 0 : 1, Part.Giebel);
+                P(a, y, b1, sh, m.wall, ridgeZ ? 0 : 1, Part.Giebel);
             }
         }
     }
@@ -328,7 +330,7 @@ public static class PoiBlocks
                     if (room.Size.X > 0.5f && room.Size.Y > 0.5f)
                     {
                         var ch = room.Position + new Vector2((float)r2.Next() * room.Size.X, (float)r2.Next() * room.Size.Y);
-                        p.Props.Add((new Vector3(ch.X, p.Yg + 0.22f, ch.Y), new Vector3(0.45f, 0.44f, 0.9f), "Stuhl umgekippt"));
+                        foreach (var (c, sz, _) in PoiFurniture.FallenChair(new Vector3(ch.X, p.Yg, ch.Y))) p.Props.Add((c, sz, "Stuhl"));
                     }
                 }
                 break;
@@ -465,7 +467,7 @@ public static class PoiBlocks
             st.Add(new Piece { Kind = PieceKind.Rubble, Mat = Mat.Concrete, C = c, S = sz, FloorY = floor, Indestructible = true, Collide = sz.Y > 0.3f });
         foreach (var (c, sz, name) in p.Props)
         {
-            int id = st.Box(name == "Zapfsäule" ? Mat.Steel : Mat.Carpet, c, sz, floor, true);
+            int id = st.Box(name == "Zapfsäule" ? Mat.Steel : name == "Stuhl" ? Mat.Wood : Mat.Carpet, c, sz, floor, true);
             st.Pieces[id].Detail = true;
             w.Obstacles.Add(new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)), c.Y - sz.Y / 2, c.Y + sz.Y / 2);
         }
@@ -481,16 +483,19 @@ public static class PoiBlocks
             leaf.Tag = b.HouseId;
             int side = b.DoorSide;
             leaf.OpenYaw = side is 0 or 3 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;
+            // fluchtartig verlassen: Haustür steht offen (Ausgangszustand, siehe Interactable.Initial)
+            if (p.State == PoiState.Intakt) { leaf.Initial = 1; iw.SetState(leaf, 1); }
         }
         // Behälter und Möbel (vom Generator geplant), je nach Zustand ausgedünnt
         foreach (int i in p.KeepCrates) { var (pos, table) = b.Crates[i]; BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(pos.X, floor + 0.4f, pos.Y), table); }
         foreach (int i in p.KeepFurniture)
         {
-            var fu = b.Furniture[i];
-            var fc = fu.Rect.GetCenter();
-            var fm = fu.Name is "Sofa" or "Bett" ? Mat.Carpet : Mat.Wood;
-            int fid = st.Box(fm, new Vector3(fc.X, floor + fu.H / 2, fc.Y), new Vector3(fu.Rect.Size.X, fu.H, fu.Rect.Size.Y), floor, true);
-            st.Pieces[fid].Detail = true;
+            // Möbel aus Teilen, jedes Teil mit eigener Kollision (Kollision nach Form); gut erhalten: Schranktüren offen
+            foreach (var (c, sz, mat) in PoiFurniture.Parts(b.Furniture[i], b.Interior, floor, p.State == PoiState.Intakt))
+            {
+                int fid = st.Box(mat, c, sz, floor, true);
+                st.Pieces[fid].Detail = true;
+            }
         }
         if (bunker != null) BuildingFactory.Entrance(st, b, bunker, iw, r, floor);
         return p;

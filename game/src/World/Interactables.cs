@@ -22,6 +22,8 @@ public sealed class Interactable
     public Vector3 BasePos; public float BaseYaw;
     public Vector3 OpenOffset; public float OpenYaw;
     public bool HideWhenOpen;
+    /// <summary>Zustand ab Werk (offene Haustür in gut erhaltenen POIs). Gespeichert wird nur, was davon abweicht.</summary>
+    public int Initial;
 }
 
 /// <summary>Verwaltet alle beweglichen Objekte einer Welt, Stromzustand der Anlagen und Leiterbereiche.</summary>
