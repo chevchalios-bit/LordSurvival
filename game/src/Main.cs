@@ -221,7 +221,7 @@ public partial class Main : Node3D
         Action pin = null;   // hält Figuren für ein Bild an Ort und Haltung fest
         async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false, double hour = 11.5, WeatherKind? wxo = null, float wetAmt = -1f)
         {
-            if (System.Environment.GetEnvironmentVariable("LS_BILD") is { Length: > 0 } only && !name.Contains(only)) return;   // nur bestimmte Bilder
+            if (System.Environment.GetEnvironmentVariable("LS_BILD") is { Length: > 0 } only && !only.Split(',').Any(o => name.Contains(o.Trim()))) return;   // nur bestimmte Bilder (Komma-Liste)
             _clock.GameMinutes = hour * 60; _clock.Paused = true;
             var wx = wxo ?? (wet ? WeatherKind.Regen : WeatherKind.Klar);
             _env.Weather = wx; _env.Target = wx; _env.Wetness = wetAmt >= 0 ? wetAmt : wet ? 1f : 0f; _env.NextChangeHours = 1e9;
@@ -359,13 +359,13 @@ public partial class Main : Node3D
             // Zerstörungsstufen: je Material eine Reihe heil, 75, 50, 25, 10 %
             var dmgMats = new[] { BMat.Holz, BMat.Ziegel, BMat.Beton, BMat.Blech };
             int dz = bz - 5;
-            for (int a = -1; a <= 10; a++) for (int b = -1; b <= dmgMats.Length * 2 - 1; b++)
+            for (int a = -1; a <= 10; a++) for (int b = -1; b <= dmgMats.Length * 4 - 1; b++)
                 _build.Add(new BuildRec { X = bx + a, Y = y0, Z = dz - b, Shape = BShape.Block, Mat = BMat.Beton, Hp = 1e9f, Grounded = true });
             var dmgFrac = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f };
             for (int m = 0; m < dmgMats.Length; m++)
                 for (int k = 0; k < dmgFrac.Length; k++)
                 {
-                    _build.Add(new BuildRec { X = bx + k * 2, Y = y0 + 1, Z = dz - m * 2, Shape = BShape.Block, Mat = dmgMats[m], Hp = 1e9f, Grounded = true });
+                    _build.Add(new BuildRec { X = bx + k * 2, Y = y0 + 1, Z = dz - m * 4, Shape = BShape.Block, Mat = dmgMats[m], Hp = 1e9f, Grounded = true });
                     var pc = _build.St.Pieces[_build.PieceOfRec(_build.Recs.Count - 1)];
                     pc.Hp = pc.MaxHp * dmgFrac[k]; _build.St.Touch(pc.Id);
                 }
@@ -384,8 +384,8 @@ public partial class Main : Node3D
             // Nahaufnahmen je Material, Stufe 0–4 von links nach rechts (QS 6.12. 16:56)
             for (int m = 0; m < dmgMats.Length; m++)
             {
-                var em = new Vector2(bx + 4.5f, dz - m * 2 + 3.4f);
-                await Shot("bloecke_schaden_" + BaseBuilder.MatName(dmgMats[m]).ToLowerInvariant(), em, EyeH(em, 1.3f), new Vector2(bx + 4.5f, dz - m * 2 + 0.5f), -0.3f, hour: 14);
+                var em = new Vector2(bx + 4.5f, dz - m * 4 + 3.6f);
+                await Shot("bloecke_schaden_" + BaseBuilder.MatName(dmgMats[m]).ToLowerInvariant(), em, EyeH(em, 1.3f), new Vector2(bx + 4.5f, dz - m * 4 + 0.5f), -0.3f, hour: 14);
             }
             GetTree().Quit(); return;
         }
@@ -1264,6 +1264,7 @@ public partial class Main : Node3D
             if (load.UsedFallback) _hud.Message($"Ein neuerer Stand war beschädigt ({string.Join("; ", load.Defective)}). Geladen wurde der Stand vom {DateTime.Parse(load.Data.CreatedUtc).ToLocalTime():dd.MM. HH:mm:ss}. Fortschritt seitdem kann fehlen.", _now, 15);
             if (_player.Surv.Dead) { _player.Surv.Health = 1; CallDeferred(nameof(Respawn)); }
         }
+        _player.AutoBelt(true);   // Waffe in den Gürtel und in die Hand (Lord-Fund 18:07)
         if (stress)
         {
             var city = _w.Settlements.FirstOrDefault(s => s.Type == SettlementType.City);
@@ -1598,6 +1599,7 @@ public partial class Main : Node3D
             string bmTxt = _bm.ActiveDay >= 0 ? $" · BLUTMOND Welle {_bm.Wave}, {_bm.Killed}/{_bm.Budget}" : BloodMoon.Phase(_bm, _clock.GameMinutes) == BloodMoonPhase.Warning ? " · Blutmond heute Nacht" : "";
             _hud.View?.SetMarkers(CompassMarks());
             _hud.View?.SetActiveSlot(_player.ActiveSlot);
+            _player.AutoBelt();
             _hud.UpdateHud(_now, 0.1f, _player, $"{_clock.Format()} · {weather}{bmTxt}", _place, compass, _env.WarningText, prompt, _searchId >= 0 ? _searchT / SearchTime : 0);
         }
         _tPerf -= dt;

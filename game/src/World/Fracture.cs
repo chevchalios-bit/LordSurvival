@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace LordSurvival.World;
@@ -42,24 +43,28 @@ public static class Fracture
     public sealed class Field
     {
         internal readonly List<Solid> Parts = new();
-        internal readonly List<(Vector3 pc, Vector3[] m, float[] r)> Craters = new();
+        /// <summary>Herausgenommene Körper (Krater, Bretter, Steine, Löcher).</summary>
+        internal readonly List<Solid> Craters = new();
+        /// <summary>Dellen (Blech/Stahl): Mittelpunkt, Radius, Tiefe – Fläche weicht glatt nach innen.</summary>
+        internal readonly List<(Vector3 pc, float r, float a)> Dents = new();
         internal uint Seed;
         public Vector3 Min, Max;
         public float ShapeSdf(Vector3 q) { float s = float.MaxValue; foreach (var p in Parts) s = MathF.Min(s, p.Sdf(q)); return s; }
-        /// <summary>Abstand zum Kraterinneren (negativ = im Krater), mit Rauschen für unregelmäßige Bruchkanten.</summary>
-        public float CraterSdf(Vector3 q)
+        /// <summary>Abstand zum Inneren der herausgenommenen Körper (negativ = herausgenommen).</summary>
+        public float CraterSdf(Vector3 q) { float best = float.MaxValue; foreach (var c in Craters) best = MathF.Min(best, c.Sdf(q)); return best; }
+        private float Dent(Vector3 q)
         {
-            float best = float.MaxValue;
-            foreach (var (pc, m, r) in Craters)
-            {
-                float c = float.MinValue;
-                for (int i = 0; i < m.Length; i++) c = MathF.Max(c, (q - pc).Dot(m[i]) - r[i]);
-                best = MathF.Min(best, c);
-            }
-            return best == float.MaxValue ? best : best + 0.02f * Noise(q * 7f);
+            float d = 0;
+            foreach (var (pc, r, a) in Dents) { float t = 1 - (q - pc).LengthSquared() / (r * r); if (t > 0) d += a * t * t; }
+            return d;
         }
-        public float Sdf(Vector3 q) { float s = ShapeSdf(q); return Craters.Count == 0 ? s : MathF.Max(s, -CraterSdf(q)); }
-        public bool IsBreak(Vector3 q) => Craters.Count > 0 && -CraterSdf(q) >= ShapeSdf(q) - 1e-4f;
+        public float Sdf(Vector3 q)
+        {
+            float s = ShapeSdf(q);
+            if (Dents.Count > 0) s += Dent(q);
+            return Craters.Count == 0 ? s : MathF.Max(s, -CraterSdf(q));
+        }
+        public bool IsBreak(Vector3 q) => Craters.Count > 0 && -CraterSdf(q) >= ShapeSdf(q) + (Dents.Count > 0 ? Dent(q) : 0) - 1e-4f;
 
         private float Noise(Vector3 p)
         {
@@ -114,8 +119,25 @@ public static class Fracture
         return f;
     }
 
-    /// <summary>Zufällige Krater je Stufe (1, 2, 3, 5) an Ecken, Kanten und Flächen.</summary>
-    public static void AddCraters(Field f, Vector3 center, int stage, int seed)
+    /// <summary>Bruchverhalten je Baustoff (Vorschlag Technical Artist 6.12. 17:24, QS/Bild-QS 17:36).</summary>
+    public enum Break : byte { Holz, Ziegel, Beton, Metall }
+    public static Break BreakOf(BMat m) => m switch { BMat.Holz => Break.Holz, BMat.Ziegel => Break.Ziegel, BMat.Blech or BMat.Stahl => Break.Metall, _ => Break.Beton };
+    public static Break BreakOf(Mat m) => m switch { Mat.Wood => Break.Holz, Mat.Brick => Break.Ziegel, Mat.Steel or Mat.Roof => Break.Metall, _ => Break.Beton };
+
+    // Raster wie im Blockshader (schaden_stein): Ziegelreihe 0,105 m, Stein 0,25 m, Läuferverband; Bretter 0,25 m
+    public const float BrickRow = 0.105f, BrickLen = 0.25f, Board = 0.25f;
+
+    private static Vector3 Axis(Vector3 n)
+    {
+        var a = n.Abs();
+        return a.X >= a.Y && a.X >= a.Z ? new Vector3(MathF.Sign(n.X), 0, 0) : a.Y >= a.Z ? new Vector3(0, MathF.Sign(n.Y), 0) : new Vector3(0, 0, MathF.Sign(n.Z));
+    }
+
+    private static Solid Box(Vector3 mn, Vector3 mx) => new() { IsBox = true, C = (mn + mx) / 2, H = (mx - mn) / 2 };
+    private static Solid Poly(List<(Vector3 n, float d)> pl) => new() { Planes = pl.ToArray() };
+
+    /// <summary>Zufällige Ausbrüche je Stufe nach Baustoff: Holz verliert Brettstücke, Ziegel ganze Steine, Beton kantige Krater, Metall bekommt Dellen und Löcher.</summary>
+    public static void AddCraters(Field f, Vector3 center, int stage, int seed, Break kind = Break.Beton)
     {
         uint hs = (uint)(seed * 2654435761u) ^ (uint)(int)(center.X * 97f) * 73856093u ^ (uint)(int)(center.Y * 89f) * 19349663u ^ (uint)(int)(center.Z * 83f) * 83492791u;
         if (hs == 0) hs = 1;
@@ -124,22 +146,118 @@ public static class Fracture
         int craters = stage switch { 1 => 1, 2 => 2, 3 => 3, _ => 5 };
         var size = f.Max - f.Min;
         float maxDim = MathF.Max(size.X, MathF.Max(size.Y, size.Z));
-        float inner = MathF.Max(0.02f, -f.ShapeSdf(center));   // halbe Dicke an der Mitte
-        float rMin = stage switch { 1 => 0.14f, 2 => 0.18f, 3 => 0.22f, _ => 0.26f }, rMax = stage switch { 1 => 0.22f, 2 => 0.28f, 3 => 0.34f, _ => 0.4f };
+        float inner = MathF.Max(0.02f, -f.ShapeSdf(center));
+        float big = maxDim + 1f;
         for (int k = 0; k < craters; k++)
         {
             var d = new Vector3(Rs() < 0.5f ? -1 : 1, Rs() < 0.5f ? -1 : 1, Rs() < 0.5f ? -1 : 1) * new Vector3(0.2f + Rs(), 0.2f + Rs(), 0.2f + Rs());
             float t = Rs();
             if (t < 0.25f) d.X *= 0.15f; else if (t < 0.5f) d.Z *= 0.15f; else if (t < 0.62f) { d.X *= 0.15f; d.Z *= 0.15f; } else if (t < 0.72f) { d.Y *= 0.15f; d.Z *= 0.15f; }
             d = d.Normalized();
-            // Oberflächenpunkt entlang d suchen
-            float step = 0.02f, tt = 0; var pc = center;
-            for (int i = 0; i < 400; i++) { tt += step; pc = center + d * tt; if (f.ShapeSdf(pc) >= 0) break; }
-            float rad = MathF.Max(0.05f, MathF.Min(maxDim * (rMin + (rMax - rMin) * Rs()), MathF.Max(inner * 1.6f, 0.08f)));
-            const int nf = 8;
-            var m = new Vector3[nf]; var r = new float[nf];
-            for (int i = 0; i < nf; i++) { m[i] = new Vector3(Rs() * 2 - 1, Rs() * 2 - 1, Rs() * 2 - 1).Normalized(); r[i] = rad * (0.6f + 0.6f * Rs()); }
-            f.Craters.Add((pc, m, r));
+            float tt = 0; var pc = center;
+            for (int i = 0; i < 400; i++) { tt += 0.02f; pc = center + d * tt; if (f.ShapeSdf(pc) >= 0) break; }
+            // Außenfläche am Treffpunkt
+            const float e = 0.01f;
+            var g = new Vector3(f.ShapeSdf(pc + new Vector3(e, 0, 0)) - f.ShapeSdf(pc - new Vector3(e, 0, 0)), f.ShapeSdf(pc + new Vector3(0, e, 0)) - f.ShapeSdf(pc - new Vector3(0, e, 0)), f.ShapeSdf(pc + new Vector3(0, 0, e)) - f.ShapeSdf(pc - new Vector3(0, 0, e)));
+            var n = Axis(g.LengthSquared() > 1e-12f ? g : d);
+            // waagerechte Richtung entlang der Fläche (Faser/Reihe)
+            var u = MathF.Abs(n.X) > 0.5f ? Vector3.Back : Vector3.Right;
+            switch (kind)
+            {
+                case Break.Holz:
+                {
+                    // Brettstück: ganze Brett-Höhe, durch die ganze Tiefe, Enden schräg abgesplittert
+                    float y = pc.Y - n.Y * 0.01f;
+                    int bi = (int)MathF.Floor(y / Board);
+                    int boards = stage >= 4 && Rs() < 0.5f ? 2 : 1;
+                    float len = MathF.Min(maxDim, (0.35f + 0.65f * Rs()) * (0.6f + 0.15f * stage));
+                    float u0 = pc.Dot(u) - len * Rs(), u1 = u0 + len;
+                    var pl = new List<(Vector3, float)>
+                    {
+                        (Vector3.Down, -(bi * Board - 0.002f)), (Vector3.Up, (bi + boards) * Board + 0.002f),
+                    };
+                    // Tiefe: Stufe 1–2 halbe Dicke, ab 3 durch (Durchblick)
+                    float depth = stage >= 3 ? big : MathF.Max(0.06f, inner * (0.6f + 0.5f * Rs()));
+                    float face = pc.Dot(n);
+                    pl.Add((n, face + 0.05f)); pl.Add((-n, -(face - depth)));
+                    // Splitterenden: Ebenen leicht in Tiefe und Höhe gekippt
+                    var e0 = (-u + n * (Rs() - 0.5f) * 1.2f + Vector3.Up * (Rs() - 0.5f) * 0.6f).Normalized();
+                    var e1 = (u + n * (Rs() - 0.5f) * 1.2f + Vector3.Up * (Rs() - 0.5f) * 0.6f).Normalized();
+                    pl.Add((e0, e0.Dot(pc + u * (u0 - pc.Dot(u)))));
+                    pl.Add((e1, e1.Dot(pc + u * (u1 - pc.Dot(u)))));
+                    f.Craters.Add(Poly(pl));
+                    break;
+                }
+                case Break.Ziegel:
+                {
+                    // ganze Steine im Läuferverband, als Gruppe um den Treffpunkt
+                    int count = stage switch { 1 => 2 + (int)(Rs() * 2), 2 => 4 + (int)(Rs() * 3), 3 => 6 + (int)(Rs() * 5), _ => 10 + (int)(Rs() * 7) };
+                    float face = pc.Dot(n);
+                    var taken = new HashSet<(int, int)>();
+                    int row = (int)MathF.Floor((pc.Y - n.Y * 0.01f) / BrickRow);
+                    int Stone(float uu, int r) => (int)MathF.Floor(uu / BrickLen + 0.5f * (((r % 2) + 2) % 2));
+                    var open = new List<(int r, int s)> { (row, Stone(pc.Dot(u), row)) };
+                    while (taken.Count < count && open.Count > 0)
+                    {
+                        int pick = (int)(Rs() * open.Count) % open.Count;
+                        var (r, st) = open[pick]; open.RemoveAt(pick);
+                        if (!taken.Add((r, st))) continue;
+                        float off = 0.5f * (((r % 2) + 2) % 2);
+                        float su0 = (st - off) * BrickLen, su1 = su0 + BrickLen;
+                        float deep = stage >= 4 && Rs() < 0.4f ? big : 0.12f + 0.02f * Rs();
+                        // Kasten in Weltachsen: u-Bereich, Reihe, Tiefe ab der Fläche
+                        var lo = new Vector3(float.MinValue, r * BrickRow - 0.002f, float.MinValue); var hi = new Vector3(float.MaxValue, (r + 1) * BrickRow + 0.002f, float.MaxValue);
+                        if (u.X != 0) { lo.X = su0 - 0.002f; hi.X = su1 + 0.002f; } else { lo.Z = su0 - 0.002f; hi.Z = su1 + 0.002f; }
+                        float dIn = face - deep, dOut = face + 0.05f;
+                        if (n.X > 0.5f) { lo.X = dIn; hi.X = dOut; } else if (n.X < -0.5f) { lo.X = -dOut; hi.X = -dIn; }
+                        else if (n.Z > 0.5f) { lo.Z = dIn; hi.Z = dOut; } else if (n.Z < -0.5f) { lo.Z = -dOut; hi.Z = -dIn; }
+                        else if (n.Y > 0.5f) { lo.Y = MathF.Max(lo.Y, dIn); hi.Y = dOut; } else { hi.Y = MathF.Min(hi.Y, -dIn); lo.Y = -dOut; }
+                        lo = lo.Max(f.Min - Vector3.One); hi = hi.Min(f.Max + Vector3.One);
+                        if (lo.X < hi.X && lo.Y < hi.Y && lo.Z < hi.Z) f.Craters.Add(Box(lo, hi));
+                        open.Add((r, st - 1)); open.Add((r, st + 1)); open.Add((r + 1, Stone(su0 + 0.1f, r + 1))); open.Add((r - 1, Stone(su0 + 0.1f, r - 1)));
+                    }
+                    break;
+                }
+                case Break.Metall:
+                {
+                    // glatte Delle nach innen, ab Stufe 3 Loch mit Rand
+                    float r = MathF.Min(maxDim * (0.18f + 0.1f * stage * Rs() + 0.05f * stage), 0.6f);
+                    f.Dents.Add((pc + n * r * 0.15f, r, MathF.Min(0.03f + 0.025f * stage * (0.5f + Rs()), inner * 0.9f)));
+                    if (stage >= 3 && Rs() < 0.6f)
+                    {
+                        float hr = 0.04f + 0.05f * Rs() * (stage - 2);
+                        var pl = new List<(Vector3, float)>();
+                        for (int i = 0; i < 6; i++)
+                        {
+                            float ang = i / 6f * MathF.Tau + Rs() * 0.5f;
+                            var v = MathF.Cos(ang) * u + MathF.Sin(ang) * Vector3.Up * (MathF.Abs(n.Y) > 0.5f ? 0 : 1) + (MathF.Abs(n.Y) > 0.5f ? MathF.Sin(ang) * n.Cross(u) : Vector3.Zero);
+                            v = v.Normalized();
+                            pl.Add((v, v.Dot(pc) + hr * (0.7f + 0.6f * Rs())));
+                        }
+                        pl.Add((n, pc.Dot(n) + 0.05f)); pl.Add((-n, -(pc.Dot(n) - big)));
+                        f.Craters.Add(Poly(pl));
+                    }
+                    break;
+                }
+                default:
+                {
+                    // Beton/Putz: kantiger Ausbruch aus 5–6 ebenen Bruchflächen, Grund flach
+                    float rMin = stage switch { 1 => 0.14f, 2 => 0.18f, 3 => 0.22f, _ => 0.26f }, rMax = stage switch { 1 => 0.22f, 2 => 0.28f, 3 => 0.34f, _ => 0.4f };
+                    float rad = MathF.Max(0.05f, MathF.Min(maxDim * (rMin + (rMax - rMin) * Rs()), MathF.Max(inner * 1.6f, 0.08f)));
+                    var pl = new List<(Vector3, float)>();
+                    int nf = 5 + (int)(Rs() * 2);
+                    for (int i = 0; i < nf; i++)
+                    {
+                        var m = new Vector3(Rs() * 2 - 1, Rs() * 2 - 1, Rs() * 2 - 1);
+                        m -= n * MathF.Max(0, m.Dot(n)) * 0.5f;   // Seitenwände eher quer zur Fläche
+                        m = m.Normalized();
+                        pl.Add((m, m.Dot(pc) + rad * (0.6f + 0.6f * Rs())));
+                    }
+                    pl.Add((-n, -(pc.Dot(n) - rad * (0.5f + 0.4f * Rs()))));   // flacher Grund
+                    f.Craters.Add(Poly(pl));
+                    break;
+                }
+            }
         }
     }
 
@@ -155,6 +273,69 @@ public static class Fracture
         int I(int x, int y, int z) => (z * ny + y) * nx + x;
         Vector3 P(int x, int y, int z) => o + new Vector3(x, y, z) * h;
         for (int z = 0; z < nz; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) s[I(x, y, z)] = f.Sdf(P(x, y, z));
+        // Dünne Reste (unter etwa zwei Gitterzellen, ~10–15 cm) fallen weg, wo die heile Form dort dick ist (Bild-QS 17:36):
+        // Öffnung (Erodieren + Dilatieren um eine Zelle) der beschädigten Form gegen die der heilen Form.
+        if (f.Craters.Count > 0 || f.Dents.Count > 0)
+        {
+            var s0 = new float[s.Length];
+            for (int z = 0; z < nz; z++) for (int y = 0; y < ny; y++) for (int x = 0; x < nx; x++) s0[I(x, y, z)] = f.ShapeSdf(P(x, y, z));
+            bool[] Open(float[] a)
+            {
+                var er = new bool[a.Length]; var op = new bool[a.Length];
+                for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
+                {
+                    int i = I(x, y, z);
+                    er[i] = a[i] < 0 && a[i - 1] < 0 && a[i + 1] < 0 && a[i - nx] < 0 && a[i + nx] < 0 && a[i - nx * ny] < 0 && a[i + nx * ny] < 0;
+                }
+                for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
+                {
+                    int i = I(x, y, z);
+                    op[i] = a[i] < 0 && (er[i] || er[i - 1] || er[i + 1] || er[i - nx] || er[i + nx] || er[i - nx * ny] || er[i + nx * ny]);
+                }
+                return op;
+            }
+            var opNow = Open(s); var opOrig = Open(s0);
+            for (int i = 0; i < s.Length; i++) if (s[i] < 0 && !opNow[i] && opOrig[i]) s[i] = h * 0.5f;
+            // Lose Bruchstücke (schwebende Bretter, Stücke auf dünnen Beinen, hängende Zungen) fallen ab (Bild-QS 0.41):
+            // Kern = um eine Zelle erodiertes Inneres. Kernstücke werden verbunden; es bleibt das größte Kernstück, das auf dem
+            // Boden der heilen Form steht (sonst das größte), samt einer Zelle Rand. Dünne Stege trennen so ihre Last ab.
+            var core = new bool[s.Length];
+            for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
+            {
+                int i = I(x, y, z);
+                core[i] = s[i] < 0 && s[i - 1] < 0 && s[i + 1] < 0 && s[i - nx] < 0 && s[i + nx] < 0 && s[i - nx * ny] < 0 && s[i + nx * ny] < 0;
+            }
+            int floorY = ny;
+            for (int y = 0; y < ny && floorY == ny; y++) for (int z = 0; z < nz && floorY == ny; z++) for (int x = 0; x < nx; x++) if (s0[I(x, y, z)] < 0) { floorY = y; break; }
+            var lab = new int[s.Length]; var sizes = new List<int> { 0 }; var grounded = new List<bool> { false }; var stack = new Stack<int>();
+            for (int i0 = 0; i0 < s.Length; i0++)
+            {
+                if (!core[i0] || lab[i0] != 0) continue;
+                int id = sizes.Count, cnt = 0; bool gr = false; lab[i0] = id; stack.Push(i0);
+                while (stack.Count > 0)
+                {
+                    int i = stack.Pop(); cnt++;
+                    int y = i / nx % ny;
+                    if (y <= floorY + 2) gr = true;
+                    void Visit(int j) { if (core[j] && lab[j] == 0) { lab[j] = id; stack.Push(j); } }
+                    Visit(i - 1); Visit(i + 1); Visit(i - nx); Visit(i + nx); Visit(i - nx * ny); Visit(i + nx * ny);
+                }
+                sizes.Add(cnt); grounded.Add(gr);
+            }
+            if (sizes.Count > 2)
+            {
+                int best = 0;
+                for (int k = 1; k < sizes.Count; k++) if (grounded[k] && (best == 0 || sizes[k] > sizes[best])) best = k;
+                if (best == 0 || sizes[best] * 8 < sizes.Max()) { best = 1; for (int k = 2; k < sizes.Count; k++) if (sizes[k] > sizes[best]) best = k; }
+                for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
+                {
+                    int i = I(x, y, z);
+                    if (s[i] >= 0) continue;
+                    bool keep = lab[i] == best || lab[i - 1] == best || lab[i + 1] == best || lab[i - nx] == best || lab[i + nx] == best || lab[i - nx * ny] == best || lab[i + nx * ny] == best;
+                    if (!keep) s[i] = h * 0.5f;
+                }
+            }
+        }
         for (int k = 0; k < s.Length; k++) if (s[k] == 0f) s[k] = 1e-6f;
         // Marching Tetrahedra (Kuhn-Zerlegung, an Nachbarwürfeln deckungsgleich): eindeutig, daher immer geschlossen und mannigfaltig.
         var verts = new List<Vector3>();
@@ -224,24 +405,31 @@ public static class Fracture
         }
         var fresh = new Color(MathF.Min(1, col.R * 1.08f), MathF.Min(1, col.G * 1.06f), MathF.Min(1, col.B * 1.02f), col.A);
         foreach (var (ta, tb, tc) in triList)
+        {
+            // Bruchflächen kantig (Flächennormale), heile Flächen und Dellen weich (Feldgradient)
+            bool flat = brk[ta] && brk[tb] && brk[tc];
+            var fn = flat ? (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]) : Vector3.Zero;
+            if (flat) fn = fn.LengthSquared() > 1e-14f ? fn.Normalized() : nrm[ta];
             foreach (var k in new[] { ta, tb, tc })
             {
-                b.V.Add(verts[k]); b.N.Add(nrm[k]); b.C.Add(brk[k] ? fresh : col);
-                b.U2.Add(new Vector2(brk[k] ? 1f : 0f, 0f));
+                b.V.Add(verts[k]); b.N.Add(flat ? fn : nrm[k]); b.C.Add(brk[k] ? fresh : col);
+                // UV2: x = 1 Bruchfläche, y = Tiefe im Krater (0 Rand … 1 Grund, 25 cm)
+                b.U2.Add(new Vector2(brk[k] ? 1f : 0f, brk[k] ? Math.Clamp(-f.ShapeSdf(verts[k]) / 0.25f, 0f, 1f) : 0f));
             }
+        }
         int tris = triList.Count;
         if (Debug) { DebugVerts = verts; DebugTris = triList; }
         return tris;
     }
 
     /// <summary>Beschädigtes Teil komplett erzeugen (Netz statt Würfel). start = Index, ab dem das Teil im Baukasten steht.</summary>
-    public static void Replace(MeshBuilder b, int start, Field f, Vector3 center, int stage, int seed, Color col)
+    public static void Replace(MeshBuilder b, int start, Field f, Vector3 center, int stage, int seed, Color col, Break kind = Break.Beton)
     {
         b.V.RemoveRange(start, b.V.Count - start); b.N.RemoveRange(start, b.N.Count - start); b.C.RemoveRange(start, b.C.Count - start);
         b.U2 ??= new List<Vector2>();
         if (b.U2.Count > start) b.U2.RemoveRange(start, b.U2.Count - start);
         while (b.U2.Count < start) b.U2.Add(Vector2.Zero);
-        AddCraters(f, center, stage, seed);
+        AddCraters(f, center, stage, seed, kind);
         Mesh(b, f, col);
     }
 }

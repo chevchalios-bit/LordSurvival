@@ -252,7 +252,7 @@ public sealed class Structure
                 int stg = DamageStage(p);
                 int before = b.Count;
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
-                if (stg > 0) Fracture.Replace(b, before, Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4), p.C, stg, p.Id, StageColor(stg));
+                if (stg > 0) Fracture.Replace(b, before, Fracture.ForShape(p.ShapeId, p.CellOrigin, p.Rot4), p.C, stg, p.Id, StageColor(stg), p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat));
             }
             else
             {
@@ -262,7 +262,7 @@ public sealed class Structure
                 int before = b.Count;
                 b.Box(p.C, p.S, col, p.Rot);
                 float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
-                if (stg > 0 && maxDim <= 3.2f) Fracture.Replace(b, before, Fracture.ForBox(p.C, p.S, p.Rot), p.C, stg, p.Id, col);
+                if (stg > 0 && maxDim <= 3.2f) Fracture.Replace(b, before, Fracture.ForBox(p.C, p.S, p.Rot), p.C, stg, p.Id, col, p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat));
                 if (p.Kind == PieceKind.Box && !p.Detail && stg < 3 && IsOccluder(p.S))
                 {
                     if (!res.TryGetValue((p.Group, OccluderKey), out var ob)) res[(p.Group, OccluderKey)] = ob = new MeshBuilder();

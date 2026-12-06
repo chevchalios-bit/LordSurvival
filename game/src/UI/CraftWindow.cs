@@ -567,7 +567,7 @@ public partial class CraftWindow : Control
         if (Craft.Kits.ContainsKey(e.Id)) acts.Add(new("Aufstellen", "E", () => _host.Place(e.Id), true));
         if (e.Id == "forschungsakte") acts.Add(new("Lesen", "E", () => { _host.Read(e.Id); Changed(null); ShowItem(); }, true));
         if (Craft.Accepts(_st.Kind).Contains(e.Id) && !Hand) acts.Add(new($"In die Station legen ({e.Count})", "Rechtsklick", () => Deposit(e.Id, e.Count)));
-        if (Player.Usable.Contains(e.Id)) acts.Add(new("Auf die Schnellleiste", "", () =>
+        if (Player.Usable.Contains(e.Id) || Craft.IsWeapon(e.Id)) acts.Add(new("Auf die Schnellleiste", "", () =>
         {
             int k = Array.IndexOf(_host.Quick, null);
             if (k < 0) { Note("Schnellleiste ist voll. Ein Fach mit Rechtsklick leeren."); return; }

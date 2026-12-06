@@ -71,6 +71,7 @@ public static class TestRunner
         Run(BlockCatalogTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
+        Run(TerrainInHousesTest);
         Run(DamageStageTest);
         Run(InfectionTest);
         Run(MigrationTest);
@@ -661,7 +662,7 @@ public static class TestRunner
         var inv = new Inventory();
         inv.Add("rohr", 1, 1); inv.Add("rohr", 1, 4); inv.Add("holz", 5);
         bool sync = inv.Inst["rohr"].Count == 2 && !inv.Inst.ContainsKey("holz");
-        bool best = inv.Best("rohr").Q == 4 && Craft.Damage(inv) > Craft.BaseDamage("rohr");
+        bool best = inv.Best("rohr").Q == 4 && Craft.Damage(inv, "rohr") > Craft.BaseDamage("rohr");
         int uses = 0;
         while (!inv.Wear("rohr") && uses < 10000) uses++;
         bool broke = inv.Count("rohr") == 1 && inv.Best("rohr").Q == 1 && uses > 200 * (0.7f + 0.15f * 4) - 3 && uses < 200 * (0.7f + 0.15f * 4) + 3;
@@ -1090,6 +1091,26 @@ public static class TestRunner
         Check("Zerstörungsstufen je Block: 75/50/25/10 %, Farbe und Alpha je Stufe, Wechsel gemeldet", problems.Count == 0, problems.Count == 0 ? "5 Zustände, 4 Wechsel" : string.Join("; ", problems));
     }
 
+    private static void TerrainInHousesTest()
+    {
+        // Lord-Fund 6.12. 18:08: kein Gelände über dem Fußboden in begehbaren Gebäuden; Grundwelt-Hash bleibt
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        int pts = 0, above = 0; string worst = "";
+        float maxOver = 0;
+        foreach (var b in w.Houses)
+        {
+            var fp = b.Footprint.Grow(-0.3f);
+            for (float x = fp.Position.X; x <= fp.End.X; x += 0.5f)
+                for (float z = fp.Position.Y; z <= fp.End.Y; z += 0.5f)
+                {
+                    pts++;
+                    float over = w.Height(x, z) - b.BaseY;
+                    if (over > 0.02f) { above++; if (over > maxOver) { maxOver = over; worst = $"{b.Kind} bei {b.Center.X:0}/{b.Center.Y:0}"; } }
+                }
+        }
+        Check("Kein Gelände im Gebäude", above == 0, $"{w.Houses.Count} begehbare Gebäude, {pts} Messpunkte, darüber {above}" + (above > 0 ? $", max {maxOver:0.00} m ({worst})" : ""));
+    }
+
     private static void FractureMeshTest()
     {
         // Krater (Master v18 04d, QS-Sperre 6.12. 16:56): Netz geschlossen, einheitlich nach außen, ohne Überstand über die Hülle
@@ -1102,11 +1123,12 @@ public static class TestRunner
         var worst = "";
         foreach (var (name, mk, c) in probes)
             for (int stage = 1; stage <= 4; stage++)
-                for (int seed = 1; seed <= 3; seed++)
+                for (int seed = 1; seed <= 4; seed++)
                 {
                     var f = mk();
                     var b = new MeshBuilder();
-                    Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, new Color(1, 1, 1, 1));
+                    var kind = (Fracture.Break)((seed - 1) % 4);   // je Saat ein Baustoff: Holz, Ziegel, Beton, Metall
+                    Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, new Color(1, 1, 1, 1), kind);
                     meshes++;
                     int nt = b.V.Count / 3; totalTris += nt; maxTris = Math.Max(maxTris, nt);
                     var edges = new Dictionary<(int, int), int>();
@@ -1132,7 +1154,7 @@ public static class TestRunner
                 }
         Fracture.Debug = false;
         bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0;
-        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({Blocks.Shapes.Length} Formen + Kasten × 4 Stufen × 3), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
+        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({Blocks.Shapes.Length} Formen + Kasten × 4 Stufen × 4 Baustoffe), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
     }
 
     private static void BlockLimitTest()

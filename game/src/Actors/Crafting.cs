@@ -276,8 +276,14 @@ public static class Craft
 
     /// <summary>Beste mitgeführte Nahkampfwaffe oder null (Faust).</summary>
     public static string WeaponOf(Inventory inv) => inv.Count("machete") > 0 ? "machete" : inv.Count("rohr") > 0 ? "rohr" : inv.Count("keule") > 0 ? "keule" : null;
+    /// <summary>Nahkampfwaffen, die man in die Hand nimmt (Gürtel, Master v18 12a; Lord-Fund 6.12. 18:07).</summary>
+    public static readonly string[] Weapons = { "keule", "rohr", "machete" };
+    public static bool IsWeapon(string id) => id != null && Array.IndexOf(Weapons, id) >= 0;
+    /// <summary>Waffe in der Hand: gewählte Waffe (aktiver Gürtelplatz oder „Ausrüsten“), sonst wie bisher die beste mitgeführte.</summary>
+    public static string WeaponOf(Inventory inv, string held) => IsWeapon(held) && inv.Count(held) > 0 ? held : WeaponOf(inv);
     public static float BaseDamage(string w) => w switch { "machete" => 42f, "rohr" => 34f, "keule" => 22f, _ => 14f };
     public static float Damage(Inventory inv) { var w = WeaponOf(inv); return BaseDamage(w) * (w == null ? 1f : inv.Effect(w)); }
+    public static float Damage(Inventory inv, string held) { var w = WeaponOf(inv, held); return BaseDamage(w) * (w == null ? 1f : inv.Effect(w)); }
 
     /// <summary>Wartung an der Werkbank (UL-Werkstatt): Zustand wieder voll. Kosten: Holz für die Keule, sonst Schrott.</summary>
     public static (string id, int n) MaintainCost(string id) => id == "keule" ? ("holz", 1) : ("schrott", id == "vorschlaghammer" ? 3 : 2);
