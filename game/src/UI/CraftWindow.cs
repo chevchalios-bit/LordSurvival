@@ -15,7 +15,7 @@ namespace LordSurvival.UI;
 /// </summary>
 public partial class CraftWindow : Control
 {
-    public const float W = 1560, H = 820, Cell = 64;
+    public const float W = 1560, H = 820, Cell = 72;
     private enum Side { Herstellen, Reparieren }
 
     private readonly IUiHost _host;
@@ -58,6 +58,10 @@ public partial class CraftWindow : Control
 
     private bool Hand => _idx < 0;
     private Inventory Inv => _host.Inv;
+    private int _page, _rows = 7;
+    private Label _pageLabel, _total;
+
+    private void Page(int d) { _page += d; RefreshSlots(); }
 
     public override void _Ready()
     {
@@ -97,7 +101,7 @@ public partial class CraftWindow : Control
             {
                 var b = UiStyle.IconBtn(icon, tip, 52, sd == _side);
                 var sdd = sd;
-                b.Pressed += () => { _side = sdd; _sel = null; _repair = null; RefreshAll(); ShowFirst(); };
+                b.Pressed += () => { _side = sdd; _sel = null; _repair = null; _page = 0; RefreshAll(); ShowFirst(); };
                 _sideBtns[sd] = b;
                 side.AddChild(b);
             }
@@ -121,13 +125,22 @@ public partial class CraftWindow : Control
 
     private Control BuildHeader()
     {
-        var head = new PanelContainer { CustomMinimumSize = new Vector2(0, 56) };
-        head.AddThemeStyleboxOverride("panel", UiStyle.Box(UiStyle.Panel, UiStyle.PanelBorder, 1, 3, 8));
+        var head = new PanelContainer { CustomMinimumSize = new Vector2(0, 64) };
+        head.AddThemeStyleboxOverride("panel", UiStyle.Box(UiStyle.PanelHead, UiStyle.PanelBorder, 1, 2, 6));
         var row = new HBoxContainer();
-        row.AddThemeConstantOverride("separation", 6);
+        row.AddThemeConstantOverride("separation", 4);
         head.AddChild(row);
         if (Hand)
         {
+            // wie im Vorbild: Titel links in einem eigenen Feld, daran anschließend die Reiter als große Symbolfelder
+            var tbox = new PanelContainer { CustomMinimumSize = new Vector2(250, 0) };
+            tbox.AddThemeStyleboxOverride("panel", UiStyle.Box(UiStyle.Well, UiStyle.Well, 0, 2, 10));
+            var title = UiStyle.Head("Rucksack", 26);
+            title.HorizontalAlignment = HorizontalAlignment.Center;
+            title.VerticalAlignment = VerticalAlignment.Center;
+            tbox.AddChild(title);
+            row.AddChild(tbox);
+            row.AddChild(UiStyle.Gap(6, 0));
             // Reiter wie im Vorbild; was es im Spiel noch nicht gibt, ist sichtbar, aber gesperrt.
             var tabs = new (string name, string icon, bool on)[]
             {
@@ -138,15 +151,11 @@ public partial class CraftWindow : Control
             foreach (var t in tabs)
             {
                 bool on = t.on || _host.HasTab(t.name);
-                var b = UiStyle.IconBtn(t.icon, on ? t.name : t.name + " (kommt später)", 40, t.name == "Herstellen");
+                var b = UiStyle.IconBtn(t.icon, on ? t.name : t.name + " (kommt später)", 54, t.name == "Herstellen");
                 b.Disabled = !on;
                 if (!t.on && on) { string name = t.name; b.Pressed += () => _host.OpenTab(name); }
                 row.AddChild(b);
             }
-            row.AddChild(UiStyle.Gap(10, 0));
-            var title = UiStyle.Head("Rucksack · Herstellen", 22);
-            title.VerticalAlignment = VerticalAlignment.Center;
-            row.AddChild(title);
         }
         else
         {
@@ -191,7 +200,7 @@ public partial class CraftWindow : Control
         find.AddThemeFontSizeOverride("font_size", 14);
         find.AddThemeStyleboxOverride("normal", UiStyle.Box(UiStyle.SlotBg, UiStyle.PanelBorder, 1, 2, 6));
         find.AddThemeStyleboxOverride("focus", UiStyle.Box(UiStyle.SlotBg, UiStyle.Accent, 1, 2, 6));
-        find.TextChanged += s => { _find = s; RefreshSlots(); };
+        find.TextChanged += s => { _find = s; _page = 0; RefreshSlots(); };
         top.AddChild(find);
         v.AddChild(top);
 
@@ -234,11 +243,35 @@ public partial class CraftWindow : Control
         _cats = new VBoxContainer();
         _cats.AddThemeConstantOverride("separation", 4);
         mid.AddChild(_cats);
-        var scroll = new ScrollContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
-        _grid = new GridContainer { Columns = 8 };
+        // Seitenweise wie im Vorbild (‹ 1 › … insgesamt), Mausrad blättert
+        _rows = Hand ? 7 : acc.Length > 0 ? 4 : 5;
+        var gv = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
+        gv.AddThemeConstantOverride("separation", 6);
+        _grid = new GridContainer { Columns = 9, SizeFlagsVertical = SizeFlags.ExpandFill };
         _grid.AddThemeConstantOverride("h_separation", 4); _grid.AddThemeConstantOverride("v_separation", 4);
-        scroll.AddChild(_grid);
-        mid.AddChild(scroll);
+        _grid.GuiInput += e =>
+        {
+            if (e is InputEventMouseButton w && w.Pressed && w.ButtonIndex is MouseButton.WheelDown or MouseButton.WheelUp)
+            { Page(w.ButtonIndex == MouseButton.WheelDown ? 1 : -1); _grid.AcceptEvent(); }
+        };
+        gv.AddChild(_grid);
+        var foot = new HBoxContainer();
+        foot.AddThemeConstantOverride("separation", 6);
+        var hand = UiStyle.IconBtn("hand", "Ziehen: Gegenstände mit der Maus verschieben", 34);
+        hand.Disabled = true;
+        foot.AddChild(hand);
+        foot.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        var prev = UiStyle.Btn("‹", false, 20, true); prev.CustomMinimumSize = new Vector2(34, 34); prev.Pressed += () => Page(-1);
+        _pageLabel = UiStyle.Text("1", 20, UiStyle.Bright, UiStyle.CondBold);
+        _pageLabel.HorizontalAlignment = HorizontalAlignment.Center; _pageLabel.CustomMinimumSize = new Vector2(46, 0); _pageLabel.VerticalAlignment = VerticalAlignment.Center;
+        var next = UiStyle.Btn("›", false, 20, true); next.CustomMinimumSize = new Vector2(34, 34); next.Pressed += () => Page(1);
+        foot.AddChild(prev); foot.AddChild(_pageLabel); foot.AddChild(next);
+        foot.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
+        _total = UiStyle.Text("", 16, UiStyle.Faint, UiStyle.CondBold);
+        _total.VerticalAlignment = VerticalAlignment.Center;
+        foot.AddChild(_total);
+        gv.AddChild(foot);
+        mid.AddChild(gv);
         v.AddChild(mid);
 
         _queueHead = UiStyle.Head(Hand ? "Herstellungsliste · läuft auch unterwegs" : _st.Kind == StationKind.Lagerfeuer ? "Warteschlange · läuft, solange das Feuer brennt" : "Warteschlange", 14, UiStyle.Dim);
@@ -329,7 +362,7 @@ public partial class CraftWindow : Control
             {
                 string cc = c;
                 var b = UiStyle.IconBtn(c == "Alle" ? "alle" : UiItems.CategoryIcon(c), c, 46, c == _cat);
-                b.Pressed += () => { _cat = cc; RefreshAll(); };
+                b.Pressed += () => { _cat = cc; _page = 0; RefreshAll(); };
                 _cats.AddChild(b);
             }
         }
@@ -353,7 +386,12 @@ public partial class CraftWindow : Control
             _listHead.Text = $"REPARIEREN · {_repairs.Count} STÜCKE";
         }
         int n = _side == Side.Herstellen ? _shown.Count : _repairs.Count;
-        int need = Math.Max(8 * 5, (n + 7) / 8 * 8);
+        int need = 9 * _rows;
+        int pages = Math.Max(1, (n + need - 1) / need);
+        _page = Math.Clamp(_page, 0, pages - 1);
+        int off = _page * need;
+        _pageLabel.Text = (_page + 1).ToString();
+        _total.Text = $"{n} insgesamt";
         while (_recipeSlots.Count < need)
         {
             var s = new Slot(Cell) { Tag = "recipe", Index = _recipeSlots.Count, CanDrag = false };
@@ -365,25 +403,26 @@ public partial class CraftWindow : Control
         for (int k = 0; k < _recipeSlots.Count; k++)
         {
             var s = _recipeSlots[k];
-            s.Locked = s.Dim = s.Selected = false; s.Caption = null; s.CountText = null; s.Background = null; s.CaptionTop = true; s.CaptionColor = UiStyle.Gold;
+            s.Index = off + k;
+            s.Locked = s.Dim = s.Selected = false; s.Caption = null; s.Badge = null; s.CountText = null; s.Background = null; s.CaptionTop = true; s.CaptionColor = UiStyle.Gold;
             if (_side == Side.Herstellen)
             {
-                var r = k < _shown.Count ? _shown[k] : null;
+                var r = off + k < _shown.Count ? _shown[off + k] : null;
                 if (r == null) { s.Set(null, 0); continue; }
                 bool known = Known(r), here = r.Station == _st.Kind;
                 bool can = here && known && Craft.Missing(r, inv, _host.Known, 1, _st) == null;
                 s.Set(r.Out.id, r.Out.n, Inventory.IsDurable(r.Out.id) ? Craft.QualityOf(r.Station) : 0);
                 s.Locked = !known;
                 s.Dim = !can;
-                if (!here) s.Caption = ShortStation(r.Station);
-                else if (r.Tool != null) s.Caption = "Topf";
+                if (!here) s.Badge = UiItems.Icon(Craft.Kits.FirstOrDefault(x => x.Value == r.Station).Key) ?? "werk";
+                else if (r.Tool != null) s.Badge = "topf";
                 s.Selected = r == _sel;
                 s.TooltipText = r.Name + (!known ? " (Wissen fehlt)" : !here ? $" ({Craft.StationName(r.Station)})" : can ? "" : " (Zutaten fehlen)");
             }
             else
             {
-                if (k >= _repairs.Count) { s.Set(null, 0); continue; }
-                var (id, d) = _repairs[k];
+                if (off + k >= _repairs.Count) { s.Set(null, 0); continue; }
+                var (id, d) = _repairs[off + k];
                 s.Set(id, 1, d.Q, d.Cond);
                 s.CountText = $"{d.Cond * 100:0}%";
                 s.CountColor = d.Cond < 0.25f ? UiStyle.Bad : UiStyle.Dim;

@@ -24,7 +24,7 @@ public partial class SettingsWindow : DesignScreen
 
     private static readonly string[] TabNames = { "Grafik und Effekte", "Ton", "Steuerung", "Controller", "Oberfläche", "Spiel", "Konto und Koop" };
 
-    public SettingsWindow(IMenuHost host) : base(host, new Color(0.03f, 0.03f, 0.025f, 0.93f))
+    public SettingsWindow(IMenuHost host) : base(host, new Color(0.025f, 0.035f, 0.042f, 0.93f))
     {
         var head = Place(Root, UiStyle.PanelBox(10), 24, 16, 1552, 56);
         var hr = new HBoxContainer(); head.AddChild(hr);
@@ -136,10 +136,10 @@ public partial class SettingsWindow : DesignScreen
         b.AddThemeStyleboxOverride("normal", UiStyle.Box(on ? UiStyle.AccentDark : UiStyle.SlotBg, on ? UiStyle.Accent : UiStyle.PanelBorder, 1, 2, 6));
         b.AddThemeStyleboxOverride("hover", UiStyle.Box((on ? UiStyle.AccentDark : UiStyle.SlotBg).Lightened(0.1f), UiStyle.Accent, 1, 2, 6));
         b.AddThemeStyleboxOverride("pressed", UiStyle.Box(UiStyle.AccentDark, UiStyle.Accent, 1, 2, 6));
-        b.AddThemeStyleboxOverride("focus", UiStyle.Box(new Color(0, 0, 0, 0), new Color("fff6ea"), 2, 2, 6));
+        b.AddThemeStyleboxOverride("focus", UiStyle.Box(new Color(0, 0, 0, 0), UiStyle.Bright, 2, 2, 6));
         b.AddThemeStyleboxOverride("disabled", UiStyle.Box(on ? UiStyle.AccentDark : UiStyle.SlotBg, on ? UiStyle.Accent : UiStyle.PanelBorder, 1, 2, 6));
-        b.AddThemeColorOverride("font_color", on ? new Color("fff6ea") : UiStyle.Dim);
-        b.AddThemeColorOverride("font_disabled_color", on ? new Color("fff6ea") : UiStyle.Dim);
+        b.AddThemeColorOverride("font_color", on ? UiStyle.Bright : UiStyle.Dim);
+        b.AddThemeColorOverride("font_disabled_color", on ? UiStyle.Bright : UiStyle.Dim);
     }
 
     private void Slider(string name, string desc, float min, float max, float step, float value, Action<float> set, Func<float, string> fmt, bool game = true)
@@ -164,9 +164,9 @@ public partial class SettingsWindow : DesignScreen
             sb.BorderWidthLeft = 4; sb.BorderColor = on ? UiStyle.Accent : new Color(0, 0, 0, 0);
             _tabs[k].AddThemeStyleboxOverride("normal", sb);
             _tabs[k].AddThemeStyleboxOverride("hover", UiStyle.Box(UiStyle.AccentDark.Lightened(0.05f), UiStyle.Accent, 0, 0, 14));
-            _tabs[k].AddThemeStyleboxOverride("focus", UiStyle.Box(new Color(0, 0, 0, 0), new Color("fff6ea"), 1, 0, 14));
+            _tabs[k].AddThemeStyleboxOverride("focus", UiStyle.Box(new Color(0, 0, 0, 0), UiStyle.Bright, 1, 0, 14));
             _tabs[k].AddThemeStyleboxOverride("disabled", UiStyle.Box(new Color(0, 0, 0, 0), new Color(0, 0, 0, 0), 0, 0, 14));
-            _tabs[k].AddThemeColorOverride("font_color", on ? new Color("fff6ea") : UiStyle.Dim);
+            _tabs[k].AddThemeColorOverride("font_color", on ? UiStyle.Bright : UiStyle.Dim);
         }
         var s = _s;
         switch (_tab)

@@ -82,7 +82,7 @@ public partial class HudView : Control
     private static PanelContainer Glass(int pad = 10, float alpha = 0.72f)
     {
         var p = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore };
-        p.AddThemeStyleboxOverride("panel", UiStyle.Box(new Color(0.07f, 0.065f, 0.05f, alpha), new Color(0.24f, 0.22f, 0.18f, 0.8f), 1, 3, pad));
+        p.AddThemeStyleboxOverride("panel", UiStyle.Box(new Color(0.10f, 0.135f, 0.155f, alpha), new Color(0.30f, 0.38f, 0.43f, 0.8f), 1, 3, pad));
         return p;
     }
 
@@ -147,7 +147,7 @@ public partial class HudView : Control
         var fw = new HBoxContainer(); fw.AddThemeConstantOverride("separation", 6); bars.AddChild(fw);
         _food = new SlantBar("dose", new Color("8c9a4a"), 16) { SizeFlagsHorizontal = SizeFlags.ExpandFill }; fw.AddChild(_food);
         _water = new SlantBar("tropfen", new Color("4a8fb0"), 16) { SizeFlagsHorizontal = SizeFlags.ExpandFill }; fw.AddChild(_water);
-        _load = new SlantBar("gewicht", new Color("7d7566"), 14); bars.AddChild(_load);
+        _load = new SlantBar("gewicht", new Color("8a98a2"), 14); bars.AddChild(_load);
         bars.OffsetTop = bars.OffsetBottom - (26 + 18 + 16 + 14 + 15);
 
         // Unten Mitte: Gürtel mit zehn Plätzen, Tasten 1–9 und 0 (Lord 6.12.)
@@ -155,7 +155,7 @@ public partial class HudView : Control
         qb.AddThemeConstantOverride("separation", 4);
         for (int k = 0; k < Belt; k++)
         {
-            var s = new Slot(56) { CanDrag = false, MouseFilter = MouseFilterEnum.Ignore, FocusMode = FocusModeEnum.None, Background = new Color(0.07f, 0.065f, 0.05f, 0.7f), Caption = UiItems.BeltKey(k), CaptionTop = true, CaptionColor = UiStyle.Dim };
+            var s = new Slot(56) { CanDrag = false, MouseFilter = MouseFilterEnum.Ignore, FocusMode = FocusModeEnum.None, Background = new Color(0.10f, 0.135f, 0.155f, 0.7f), Caption = UiItems.BeltKey(k), CaptionTop = true, CaptionColor = UiStyle.Dim };
             _quick.Add(s);
             qb.AddChild(s);
         }
@@ -335,11 +335,11 @@ public partial class SlantBar : Control
         float h = Size.Y, sl = h * 0.35f, ix = h + 4, w = Size.X - ix - sl;
         if (UiStyle.Icon(_icon) is { } tex)
         {
-            DrawRect(new Rect2(0, 0, h, h), new Color(0.07f, 0.065f, 0.05f, 0.75f));
+            DrawRect(new Rect2(0, 0, h, h), new Color(0.10f, 0.135f, 0.155f, 0.75f));
             float pad = h * 0.18f;
             DrawTextureRect(tex, new Rect2(pad, pad, h - 2 * pad, h - 2 * pad), false, _alarm ? UiStyle.Bad : _color.Lightened(0.25f));
         }
-        DrawColoredPolygon(Shift(Para(0, w, h, sl), ix), new Color(0.07f, 0.065f, 0.05f, 0.75f));
+        DrawColoredPolygon(Shift(Para(0, w, h, sl), ix), new Color(0.10f, 0.135f, 0.155f, 0.75f));
         float fMax = w * Math.Clamp(_max / _cap, 0, 1);
         if (fMax < w) DrawColoredPolygon(Shift(Para(fMax, w, h, sl), ix), new Color("4a1a14") * new Color(1, 1, 1, 0.9f));
         float f = w * Math.Clamp(_cur / _cap, 0, 1);
@@ -368,8 +368,8 @@ public partial class CompassTape : Control
     public override void _Draw()
     {
         var r = new Rect2(Vector2.Zero, Size);
-        DrawRect(r, new Color(0.07f, 0.065f, 0.05f, 0.72f));
-        DrawRect(r, new Color(0.24f, 0.22f, 0.18f, 0.8f), false, 1);
+        DrawRect(r, new Color(0.10f, 0.135f, 0.155f, 0.72f));
+        DrawRect(r, new Color(0.30f, 0.38f, 0.43f, 0.8f), false, 1);
         float pxPerDeg = Size.X / 180f, cx = Size.X / 2;
         for (int d = 0; d < 360; d += 15)
         {

@@ -5,32 +5,39 @@ namespace LordSurvival.UI.Kit;
 
 /// <summary>
 /// Gemeinsames Aussehen der Fenster nach Master v18, 12a (Aufbau wie Undead Legacy, Aussehen eigen):
-/// dunkle warme Tafeln, Rost als Akzent, Barlow / Barlow Condensed (SIL OFL, assets/ui/fonts/OFL.txt).
+/// kühle schiefergraue Tafeln wie im Vorbild, Auswahl türkis, Barlow / Barlow Condensed (SIL OFL, assets/ui/fonts/OFL.txt).
+/// Gegenstände als gerenderte Bilder (assets/ui/items, Bildstudio UI/Icons/ItemStudio), Strichsymbole nur für Reiter und Knöpfe.
 /// </summary>
 public static class UiStyle
 {
-    public static readonly Color Ink = new("ece6d6");
-    public static readonly Color Dim = new("b8b1a1");
-    public static readonly Color Faint = new("a39c8c");
-    public static readonly Color Panel = new(0.086f, 0.082f, 0.067f, 0.95f);
-    public static readonly Color PanelBorder = new("3d382e");
-    public static readonly Color SlotBg = new("1d1b16");
-    public static readonly Color SlotBorder = new(0.20f, 0.19f, 0.15f, 0.5f);
-    public static readonly Color Button = new("24211b");
-    public static readonly Color ButtonBorder = new("4a4438");
-    public static readonly Color Accent = new("d0693a");
-    public static readonly Color AccentDark = new("3a2a1f");
-    public static readonly Color AccentButton = new("a9502e");
-    public static readonly Color Good = new("8fd08a");
-    public static readonly Color GoodBg = new("23301f");
-    public static readonly Color Bad = new("f08a70");
-    public static readonly Color BadBg = new("3a1f1a");
-    public static readonly Color Gold = new("d6c46a");
-    public static readonly Color Line = new("2d2a22");
+    // Farben nach dem Vorbild (UL-Aufbau, 12a): kühle schiefergraue Tafeln, helle Schrift, Auswahl türkis, Warnung orange.
+    public static readonly Color Ink = new("eef2f4");
+    public static readonly Color Bright = new("ffffff");
+    public static readonly Color Dim = new("b4c1c9");
+    public static readonly Color Faint = new("8a9ba6");
+    public static readonly Color Panel = new(0.125f, 0.165f, 0.192f, 0.94f);
+    public static readonly Color PanelHead = new(0.16f, 0.21f, 0.24f, 0.97f);
+    public static readonly Color PanelBorder = new("435866");
+    public static readonly Color SlotBg = new("27333b");
+    public static readonly Color SlotBorder = new(0.36f, 0.44f, 0.49f, 0.45f);
+    public static readonly Color Well = new("1b252c");
+    public static readonly Color Button = new("2e3c45");
+    public static readonly Color ButtonBorder = new("51666f");
+    public static readonly Color Accent = new("6cc9dc");
+    public static readonly Color AccentDark = new("2b4652");
+    public static readonly Color AccentButton = new("2d7486");
+    public static readonly Color Warn = new("e07a2e");
+    public static readonly Color Good = new("74d37c");
+    public static readonly Color GoodBg = new("1e3a2c");
+    public static readonly Color Bad = new("ff7d5e");
+    public static readonly Color BadBg = new("4a2424");
+    public static readonly Color Gold = new("ecc75a");
+    public static readonly Color Line = new("364650");
 
-    /// <summary>Qualität 1–6: Hintergrund des Fachs und Randfarbe (Farbcodierung nach 12a, eigene Töne).</summary>
-    public static readonly Color[] QualityBg = { new("1d1b16"), new("3a3833"), new("4a3a28"), new("4a4426"), new("2e4630"), new("25404e"), new("3e2c4a") };
-    public static readonly Color[] QualityFg = { new("8f8a80"), new("8f8a80"), new("c9a070"), new("d6c46a"), new("8fc98a"), new("7fb6d8"), new("c39be0") };
+    /// <summary>Qualität 1–6 wie im Vorbild als Flächenfarbe des Fachs mit Balken unten: grau, braun, gelb, grün, blau, lila.</summary>
+    public static readonly Color[] QualityFg = { new("8d969c"), new("8d969c"), new("a8703c"), new("d2ad2c"), new("3fbd4c"), new("3083e0"), new("b257dc") };
+    public static readonly Color[] QualityBg = { SlotBg, Mix(1), Mix(2), Mix(3), Mix(4), Mix(5), Mix(6) };
+    private static Color Mix(int q) => new Color("27333b").Lerp(QualityFg[q], 0.34f);
 
     private static Font _body, _bodyBold, _cond, _condBold;
     public static Font Body => _body ??= LoadFont("Barlow-Regular.ttf");
@@ -65,6 +72,38 @@ public static class UiStyle
         return tex;
     }
 
+    private static readonly Dictionary<string, Texture2D> _pics = new();
+    /// <summary>Gerendertes Gegenstandsbild (assets/ui/items/&lt;id&gt;.png) oder null, dann gilt das Strichsymbol.</summary>
+    public static Texture2D ItemPic(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        if (_pics.TryGetValue(id, out var t)) return t;
+        string path = $"res://assets/ui/items/{id}.png";
+        Texture2D tex = null;
+        if (ResourceLoader.Exists(path)) tex = GD.Load<Texture2D>(path);
+        if (tex == null && FileAccess.FileExists(path))
+        {
+            var img = Image.LoadFromFile(path);
+            if (img != null && !img.IsEmpty()) { img.GenerateMipmaps(); tex = ImageTexture.CreateFromImage(img); }
+        }
+        _pics[id] = tex;
+        return tex;
+    }
+
+    private static Texture2D _hatch;
+    /// <summary>Feine Schrägstreifen der Fächer (wie im Vorbild), 32 px, gekachelt.</summary>
+    public static Texture2D Hatch
+    {
+        get
+        {
+            if (_hatch != null) return _hatch;
+            var img = Image.CreateEmpty(32, 32, false, Image.Format.Rgba8);
+            for (int y = 0; y < 32; y++) for (int x = 0; x < 32; x++)
+                img.SetPixel(x, y, (x + y) % 8 < 2 ? new Color(1, 1, 1, 0.035f) : new Color(0, 0, 0, 0));
+            return _hatch = ImageTexture.CreateFromImage(img);
+        }
+    }
+
     public static StyleBoxFlat Box(Color bg, Color border, int borderWidth = 1, int radius = 3, int pad = 0)
     {
         var sb = new StyleBoxFlat { BgColor = bg, BorderColor = border };
@@ -77,7 +116,10 @@ public static class UiStyle
     public static PanelContainer PanelBox(int pad = 12)
     {
         var p = new PanelContainer();
-        p.AddThemeStyleboxOverride("panel", Box(Panel, PanelBorder, 1, 3, pad));
+        var sb = Box(Panel, PanelBorder, 1, 2, pad);
+        sb.BorderWidthTop = 2;
+        sb.BorderColor = new Color("4f6775");
+        p.AddThemeStyleboxOverride("panel", sb);
         return p;
     }
 
@@ -106,17 +148,17 @@ public static class UiStyle
         b.AddThemeStyleboxOverride("pressed", Box(bg.Darkened(0.2f), Accent, 1, 2, 6));
         b.AddThemeStyleboxOverride("focus", Box(new Color(0, 0, 0, 0), Accent, 2, 2, 6));
         b.AddThemeStyleboxOverride("disabled", Box(Button.Darkened(0.3f), ButtonBorder.Darkened(0.3f), 1, 2, 6));
-        b.AddThemeColorOverride("font_color", primary ? new Color("fff6ea") : Ink);
-        b.AddThemeColorOverride("font_hover_color", new Color("fff6ea"));
+        b.AddThemeColorOverride("font_color", primary ? Bright : Ink);
+        b.AddThemeColorOverride("font_hover_color", Bright);
         b.AddThemeColorOverride("font_disabled_color", Faint.Darkened(0.3f));
         return b;
     }
 
-    /// <summary>Quadratischer Symbolknopf; aktiv = Akzentfarbe.</summary>
+    /// <summary>Quadratischer Symbolknopf wie die Reiter im Vorbild: weißes Symbol, aktiv heller mit Strich unten.</summary>
     public static Button IconBtn(string icon, string tip, int size = 44, bool active = false)
     {
         var b = new Button { TooltipText = tip, CustomMinimumSize = new Vector2(size, size), Icon = Icon(icon), ExpandIcon = true, FocusMode = Control.FocusModeEnum.All };
-        b.AddThemeConstantOverride("icon_max_width", (int)(size * 0.5f));
+        b.AddThemeConstantOverride("icon_max_width", (int)(size * 0.6f));
         b.IconAlignment = HorizontalAlignment.Center;
         SetActive(b, active);
         return b;
@@ -124,14 +166,22 @@ public static class UiStyle
 
     public static void SetActive(Button b, bool active)
     {
-        var bg = active ? AccentDark : SlotBg;
-        var br = active ? Accent : PanelBorder;
-        b.AddThemeStyleboxOverride("normal", Box(bg, br, 1, 2, 4));
-        b.AddThemeStyleboxOverride("hover", Box(bg.Lightened(0.1f), Accent, 1, 2, 4));
-        b.AddThemeStyleboxOverride("pressed", Box(AccentDark, Accent, 1, 2, 4));
+        StyleBoxFlat Tab(Color bg, Color line, int lw)
+        {
+            var sb = Box(bg, line, 0, 2, 4);
+            sb.BorderWidthBottom = lw;
+            return sb;
+        }
+        var bg = active ? new Color("4d5f69") : Well;
+        b.AddThemeStyleboxOverride("normal", Tab(bg, Bright, active ? 3 : 0));
+        b.AddThemeStyleboxOverride("hover", Tab(bg.Lightened(0.1f), Accent, 3));
+        b.AddThemeStyleboxOverride("pressed", Tab(new Color("4d5f69"), Bright, 3));
         b.AddThemeStyleboxOverride("focus", Box(new Color(0, 0, 0, 0), Accent, 2, 2, 4));
-        b.AddThemeColorOverride("icon_normal_color", active ? new Color("fff6ea") : Dim);
-        b.AddThemeColorOverride("icon_hover_color", new Color("fff6ea"));
+        b.AddThemeStyleboxOverride("disabled", Tab(Well, Well, 0));
+        b.AddThemeColorOverride("icon_normal_color", active ? Bright : new Color("dfe6ea"));
+        b.AddThemeColorOverride("icon_hover_color", Bright);
+        b.AddThemeColorOverride("icon_pressed_color", Bright);
+        b.AddThemeColorOverride("icon_disabled_color", new Color(0.55f, 0.62f, 0.66f, 0.45f));
     }
 
     public static Control Gap(float w, float h) => new Control { CustomMinimumSize = new Vector2(w, h), MouseFilter = Control.MouseFilterEnum.Ignore };

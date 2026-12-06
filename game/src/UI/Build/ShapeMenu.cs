@@ -133,7 +133,7 @@ public partial class ShapeMenu : UiWindow
         _name = UiStyle.Head("", 26);
         v.AddChild(_name);
         var frame = new PanelContainer { CustomMinimumSize = new Vector2(0, 230) };
-        frame.AddThemeStyleboxOverride("panel", UiStyle.Box(new Color("201e19"), UiStyle.PanelBorder, 1, 3, 24));
+        frame.AddThemeStyleboxOverride("panel", UiStyle.Box(UiStyle.Well, UiStyle.PanelBorder, 1, 3, 24));
         _preview = new TextureRect { ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize, StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered };
         frame.AddChild(_preview);
         v.AddChild(frame);
@@ -197,7 +197,7 @@ public partial class ShapeMenu : UiWindow
                 bool kn = _h.Known(s, m);
                 if (kn) known++;
                 int n = _h.Have(s, m);
-                var slot = new ShapeCell(Cell) { CanDrag = false, Dim = !kn, Selected = s == _shape && m == _mat, Tex = UiStyle.Icon(IconOf(s)), Tint = kn ? MatColors[(int)m].Lerp(UiStyle.Ink, 0.55f) : new Color(1, 1, 1, 0.25f) };
+                var slot = new ShapeCell(Cell) { CanDrag = false, Dim = !kn, Selected = s == _shape && m == _mat, Tex = UiStyle.ItemPic(PicOf(s, m)) ?? UiStyle.Icon(IconOf(s)), Pic = UiStyle.ItemPic(PicOf(s, m)) != null, Tint = kn ? (UiStyle.ItemPic(PicOf(s, m)) != null ? Colors.White : MatColors[(int)m].Lerp(UiStyle.Ink, 0.55f)) : new Color(1, 1, 1, 0.3f) };
                 slot.Set(null, 0);
                 slot.Background = s == _shape && m == _mat ? UiStyle.AccentDark : null;
                 slot.CountText = n > 0 ? n.ToString() : null;
@@ -222,8 +222,9 @@ public partial class ShapeMenu : UiWindow
     private void ShowSide()
     {
         _name.Text = $"{BaseBuilder.ShapeName(_shape)}".ToUpperInvariant();
-        _preview.Texture = UiStyle.Icon(IconOf(_shape));
-        _preview.Modulate = MatColors[(int)_mat].Lerp(UiStyle.Ink, 0.5f);
+        var pic = UiStyle.ItemPic(PicOf(_shape, _mat));
+        _preview.Texture = pic ?? UiStyle.Icon(IconOf(_shape));
+        _preview.Modulate = pic != null ? Colors.White : MatColors[(int)_mat].Lerp(UiStyle.Ink, 0.5f);
         ClearChildren(_mats);
         foreach (var m in Enum.GetValues<BMat>())
         {
@@ -254,15 +255,19 @@ public partial class ShapeMenu : UiWindow
     {
         public Texture2D Tex;
         public Color Tint = Colors.White;
+        public bool Pic;   // gerendertes Blockbild (füllt das Fach) statt Strichsymbol
         public ShapeCell(float size) : base(size) { }
         public override void _Draw()
         {
             base._Draw();
             if (Tex == null) return;
-            float s = Size.X * 0.62f;
+            float s = Size.X * (Pic ? 0.86f : 0.62f);
             DrawTextureRect(Tex, new Rect2((Size.X - s) / 2, (Size.Y - s) / 2 - 2, s, s), false, Tint);
         }
     }
+
+    /// <summary>Bildname des Blocks im Bildstudio: bau_&lt;material&gt;_&lt;form&gt; (wie die Bauteil-Gegenstände).</summary>
+    private static string PicOf(BShape s, BMat m) => (int)s < Blocks.Keys.Length ? $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}" : null;
 
     private static readonly Dictionary<BMat, ImageTexture> _sw = new();
     private static Texture2D MatSwatch(BMat m)

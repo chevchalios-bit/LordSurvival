@@ -212,7 +212,7 @@ public partial class SkillsWindow : UiWindow
     {
         private readonly int _l, _m;
         public Pips(int l, int m) { _l = l; _m = m; }
-        public override void _Draw() { for (int k = 0; k < _m; k++) DrawRect(new Rect2(k * 21, 0, 18, 6), k < _l ? new Color("c9a63a") : new Color("3d382e")); }
+        public override void _Draw() { for (int k = 0; k < _m; k++) DrawRect(new Rect2(k * 21, 0, 18, 6), k < _l ? new Color("c9a63a") : UiStyle.Line); }
     }
 
     private void BookRow(BookSeriesView b)
@@ -222,7 +222,7 @@ public partial class SkillsWindow : UiWindow
         r.AddThemeConstantOverride("separation", 4);
         for (int k = 0; k < b.Total; k++)
         {
-            var s = new Slot(56) { CanDrag = false, Dim = k >= b.Have, Background = k < b.Have ? new Color("2d2a22") : null };
+            var s = new Slot(56) { CanDrag = false, Dim = k >= b.Have, Background = k < b.Have ? UiStyle.Well : null };
             s.Set("forschungsakte", 1);
             s.TooltipText = $"{b.Name} {k + 1}" + (k < b.Have ? " · gelesen" : " · fehlt");
             r.AddChild(s);
