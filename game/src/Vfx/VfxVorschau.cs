@@ -1,0 +1,146 @@
+using System;
+using System.IO;
+using Godot;
+using LordSurvival.Actors;
+
+namespace LordSurvival.Vfx;
+
+/// <summary>
+/// Eigene Vorschau-Szene der VFX-Rolle (assets/vfx/vfx_vorschau.tscn), unabhängig von Main:
+/// zeigt Treffer-Blut, Spritzer, Lache und Abbau-Effekte und speichert Bilder nach tests/results/bilder/vfx.
+/// Start (Cloud): xvfb-run -a godot --rendering-driver vulkan --fixed-fps 60 --path game res://assets/vfx/vfx_vorschau.tscn
+/// </summary>
+public partial class VfxVorschau : Node3D
+{
+    private VfxSystem _vfx;
+    private Camera3D _cam;
+    private string _out;
+    private int _frame;
+    private Action[] _steps;
+    private int _step = -1;
+    private int _wait;
+    private MultiMeshInstance3D _zombie;
+
+    public override void _Ready()
+    {
+        _out = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "bilder", "vfx"));
+        Directory.CreateDirectory(_out);
+        GetWindow().Size = new Vector2I(1600, 900);
+
+        var env = new WorldEnvironment
+        {
+            Environment = new Godot.Environment
+            {
+                BackgroundMode = Godot.Environment.BGMode.Sky,
+                Sky = new Sky { SkyMaterial = new ProceduralSkyMaterial { SkyTopColor = new Color(0.38f, 0.52f, 0.7f), SkyHorizonColor = new Color(0.72f, 0.74f, 0.72f), GroundBottomColor = new Color(0.2f, 0.18f, 0.15f), GroundHorizonColor = new Color(0.5f, 0.48f, 0.42f) } },
+                AmbientLightSource = Godot.Environment.AmbientSource.Sky, AmbientLightEnergy = 0.8f,
+                TonemapMode = Godot.Environment.ToneMapper.Filmic, SsaoEnabled = true,
+            },
+        };
+        AddChild(env);
+        AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-48, -35, 0), LightEnergy = 1.6f, ShadowEnabled = true, LightColor = new Color(1f, 0.95f, 0.86f) });
+
+        // Boden (Erde) und Wand (Putz), Holzbalken, Betonblock, Blechplatte
+        Box(new Vector3(0, -0.5f, 0), new Vector3(30, 1, 30), new Color(0.36f, 0.31f, 0.24f), 0.95f);
+        Box(new Vector3(0, 1.5f, -3f), new Vector3(8, 3, 0.25f), new Color(0.82f, 0.80f, 0.75f), 0.9f);
+        Box(new Vector3(-3.2f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.58f, 0.44f, 0.28f), 0.8f);
+        Box(new Vector3(-1.4f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.6f, 0.6f, 0.58f), 0.95f);
+        Box(new Vector3(0.4f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.55f, 0.28f, 0.2f), 0.9f);
+        Box(new Vector3(2.2f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.05f), new Color(0.45f, 0.47f, 0.5f), 0.4f, 0.8f);
+
+        _vfx = new VfxSystem(null, new VfxSettings { ParticleCollision = true });
+        AddChild(_vfx);
+
+        _zombie = MakeZombie(new Vector3(0, 0, -1.6f));
+        _cam = new Camera3D { Fov = 60, Current = true };
+        AddChild(_cam);
+
+        _steps = new Action[]
+        {
+            () => { Look(new Vector3(2.2f, 1.6f, 0.4f), new Vector3(-0.3f, 1.2f, -2f)); Hit(new Vector3(0, 1.35f, -1.6f), 0.7f); _wait = 7; Shot("01_treffer_blut_flug"); },
+            () => { Hit(new Vector3(0.1f, 1.5f, -1.6f), 1f); Hit(new Vector3(-0.1f, 1.1f, -1.6f), 0.8f); _wait = 90; Shot("02_spritzer_wand_boden"); },
+            () => { if (_zombie != null) _zombie.Visible = false; _vfx.ZombieDeath(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(-1.4f, 0, -0.9f), 0.8f); Look(new Vector3(0.2f, 2.6f, 1.6f), new Vector3(0, 0, -1.2f)); _wait = 60 * 14; Shot("03_blutlache"); },
+            () => { Look(new Vector3(-0.5f, 1.4f, 3.6f), new Vector3(-0.5f, 0.6f, 1.2f)); Abbau(); _wait = 6; Shot("04_abbau_splitter_staub"); },
+            () => { Abbau(); _wait = 25; Shot("05_abbau_nach_0_4s"); },
+            () => { Look(new Vector3(-1.6f, 1.6f, 4f), new Vector3(-1.4f, 0.6f, 1.2f)); _vfx.Break(new Vector3(-1.4f, 0.6f, 1.3f), Surface.Concrete, 1.4f); _vfx.Break(new Vector3(-3.2f, 0.6f, 1.3f), Surface.Wood, 1.2f); _wait = 10; Shot("06_bauteil_bricht"); },
+            () => GetTree().Quit(),
+        };
+    }
+
+    private void Hit(Vector3 at, float s)
+    {
+        var from = _cam.GlobalPosition;
+        var dir = (at - from).Normalized();
+        _vfx.Impact(at, -dir, dir, Surface.Flesh, s);
+        for (int k = 0; k < 4; k++)
+        {
+            var d = k == 0 ? dir : (dir * 0.5f + Vector3.Down * 0.8f + new Vector3(k * 0.2f - 0.3f, 0, 0)).Normalized();
+            QueueSplat(at, d, 0.4f + s * 0.6f);
+        }
+    }
+
+    private void QueueSplat(Vector3 from, Vector3 dir, float size)
+    {
+        var q = PhysicsRayQueryParameters3D.Create(from, from + dir * 3.2f);
+        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+        if (r.Count > 0) _vfx.PlaceSplat((Vector3)r["position"], (Vector3)r["normal"], dir, size);
+    }
+
+    private void Abbau()
+    {
+        var d = Vector3.Forward;
+        _vfx.Harvest(new Vector3(-3.2f, 0.7f, 1.36f), Vector3.Back, d, Surface.Wood, 0.9f);
+        _vfx.Harvest(new Vector3(-1.4f, 0.7f, 1.36f), Vector3.Back, d, Surface.Concrete, 0.9f);
+        _vfx.Harvest(new Vector3(0.4f, 0.7f, 1.36f), Vector3.Back, d, Surface.Brick, 0.9f);
+        _vfx.Harvest(new Vector3(2.2f, 0.7f, 1.23f), Vector3.Back, d, Surface.Metal, 0.9f);
+        _vfx.Harvest(new Vector3(4.0f, 0.02f, 1.4f), Vector3.Up, Vector3.Down, Surface.Earth, 0.9f);
+    }
+
+    private void Look(Vector3 from, Vector3 to) { _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); }
+
+    private string _pending;
+    private void Shot(string name) => _pending = name;
+
+    public override void _Process(double delta)
+    {
+        _frame++;
+        if (_frame < 20) return;   // Laden, Schatten
+        if (_wait > 0) { _wait--; return; }
+        if (_pending != null)
+        {
+            var img = GetViewport().GetTexture().GetImage();
+            img.SavePng(Path.Combine(_out, _pending + ".png"));
+            GD.Print("VFX-Bild: " + _pending);
+            _pending = null;
+            return;
+        }
+        _step++;
+        if (_step < _steps.Length) _steps[_step]();
+    }
+
+    private void Box(Vector3 c, Vector3 s, Color col, float rough, float metal = 0)
+    {
+        var body = new StaticBody3D { Position = c };
+        body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = s } });
+        body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = s, Material = new StandardMaterial3D { AlbedoColor = col, Roughness = rough, Metallic = metal } } });
+        AddChild(body);
+    }
+
+    private MultiMeshInstance3D MakeZombie(Vector3 at)
+    {
+        try
+        {
+            var set = ZombieVatSet.Load();
+            if (set == null) return null;
+            var v = set.Variants[0];
+            var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = v.Lods[0].Mesh, InstanceCount = 1 };
+            mm.SetInstanceTransform(0, new Transform3D(Basis.Identity.Scaled(Vector3.One * v.Norm), at));
+            mm.SetInstanceCustomData(0, new Color(set.ClipOf(v, "idle"), 0.4f, 0.3f, 0));
+            var mi = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = v.Lods[0].Mat };
+            AddChild(mi);
+            // Kollision für Strahlen: grobe Kapsel (Zombies liegen später auf eigener Ebene)
+            return mi;
+        }
+        catch (Exception e) { GD.Print("Zombie für Vorschau nicht geladen: " + e.Message); return null; }
+    }
+}

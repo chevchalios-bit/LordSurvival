@@ -391,6 +391,7 @@ public partial class Player : CharacterBody3D
         float dmg = Craft.Damage(Inv);
         var fwd = -Cam.GlobalTransform.Basis.Z;
         int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.5f) ?? -1;
+        if (hit >= 0) Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg);   // Blut und Spritzer (Plan VFX V1)
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
         else if (Craft.WeaponOf(Inv) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");
         var cp = Cam.Rotation; Cam.Rotation = new Vector3(cp.X, cp.Y, 0.04f);
