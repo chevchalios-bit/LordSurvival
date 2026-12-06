@@ -466,3 +466,7 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 ### 21:05 Ober-QS
 - [H Audio] PR #16 d00431a (UI-Klänge v2 eingebaut): ENDFREIGABE bleibt. 984 OGG byte-gleich mit geprüfter Abgabe (md5), LIZENZEN.md Kenney CC0 + Sonniss Teil 1 vollständig, AudioHub.UiKlang/--ohne-ui-klang trivial. Lord-Höreindruck vorläufig ok (21:00), endgültig im Spiel.
 - Kamin R5 PR #12 + Kaminfeuer VFX 669bf94: GESPERRT (Bild-QS: Holzkohle-Waben, Billboard-Kante, Kaminfront 2/0/0).
+
+### 21:10 Ober-QS
+- Prüfliste M Maßstab neu (Maßstab-Wächter, Lord 20:56), Rolle in Abschnitt 0.
+- PR #19 428a801 (MASSSTAB.md, Master v18 Nachtrag 04c/04d/04f/06/12/13c–e): ENDFREIGABE Ober-QS. Inhalt deckt Lords Vorgaben des Tages, nichts gegen v18. P2: „Ziel über 2.400 Formen“ ist eine Zahl ohne Lord-Entscheidung (Lord: mindestens Vorbild 2.247, lieber mehr) → als Richtwert kennzeichnen.

@@ -1,6 +1,6 @@
 # QS-Prüflisten (Selbstprüfung vor Abgabe)
 
-Stand: 6.12.2026, 18:05 Uhr, ergänzt 18:08 (Bild-QS), 18:40 (H Audio), 19:15 (Abschnitt 0 QS-Aufbau). Gilt für alle Rollen.
+Stand: 6.12.2026, 18:05 Uhr, ergänzt 18:08 (Bild-QS), 18:40 (H Audio), 19:15 (Abschnitt 0 QS-Aufbau), 21:10 (M Maßstab). Gilt für alle Rollen.
 
 **Regel:**
 - Jede Abgabe enthält diese Liste, abgehakt als `[x]` oder mit Begründung als `[–]`.
@@ -19,6 +19,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 | Bild-QS | „Bilder und Animationen streng prüfen“ | A Vorschau, B Modell-Optik, D Animation und Griffe, F VFX, Waffen (Visierlinie, Ego-Texturschärfe) |
 | Bau-/Welt-QS | „Bauen und Welt streng prüfen“ | C Blöcke und Zerstörung, E Welt, POIs, Möbel und Stationen (Form, Kollision nach Form, 04d) |
 | Code-QS | „Code und Spielablauf streng prüfen“ | G Code, PRs, Tests, Spielstände, Leistung (10d/10e, 143 FPS), Beta-Befunde |
+| Maßstab-Wächter | „Maßstab“ (Lord 6.12. 20:56) | M Maßstab nach v18 04f und docs/MASSSTAB.md |
 
 **Ablauf**
 1. Der Lieferant gibt mit QS_CHECK.md ab. Ohne die Datei geht die Abgabe ungeprüft zurück, das gilt für jede QS gleich.
@@ -126,6 +127,15 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Board-Eintrag mit Status.
 - [ ] Keine gesperrten Teile in main (QS-Status im Katalog bzw. Bericht prüfen).
 - [ ] M3 erst nach PC-Abnahme. PC-Läufe nur mit Lords Freigabe.
+
+## M. Maßstab (Lord 6.12. 20:56, v18 04f, docs/MASSSTAB.md) – Pflicht
+Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, Figur, Waffe oder Ego-Animation.
+- [ ] QS_CHECK nennt „Maßstab: gemessen nach docs/MASSSTAB.md“ mit B×H×T in m (Soll/Ist, Abweichung in %).
+- [ ] Vorschaubild zeigt eine Maßstabsfigur: 1,80-m-Spieler oder 1-m-Block daneben.
+- [ ] Modelle 1 : 1 in Metern, nicht ungleichmäßig gestreckt; Waffen ±5 % zur echten Waffe, nicht für das Sichtfeld verkleinert.
+- [ ] Türen lichte Breite ≥0,80 m und lichte Höhe ≥1,875 m, Fensterbrüstung 0,9–1,0 m, Arbeitshöhe 0,85–0,95 m, Sitzhöhe 0,42–0,48 m, Geschoss 3 Blöcke.
+- [ ] Figuren: Zombies 0,9–1,2 × Spieler, Spieler geduckt ≤0,95 m.
+- Fehlt die Maßangabe oder die Figur: UNGEPRÜFT zurück. Abweichung außerhalb der Soll-Spanne: P1, wenn man sie im Spiel sieht (Tür, Sitz, Werkbank, Figur), sonst P2.
 
 ## H. Audio (Klang, Musik)
 - [ ] Lizenz: Paket, Verkäufer, Fab-Link und Lizenz in LIZENZEN.md. Keine KI-Stimmen ohne Rechte, keine Markennamen in Sprachaufnahmen.
