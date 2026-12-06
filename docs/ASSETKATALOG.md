@@ -23,7 +23,7 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 
 **Zombie-Palette (TA, 6.12. 17:46, verbindlich, Details `docs/OPTIK_BUDGET.md`):** Haut blass graubeige bis fahl gelblichgrau (#b9ab9a–#8c8273; dunkle Haut entsättigt #6e5a4c–#4a3c33), Sättigung ≤ 25 %, kein Minzgrün. Wunden frisch tiefrot bis rotbraun (#6e1a12–#4a0f0a), feucht; alt schwarzbraun, matt; kein Orange, kein Türkis, keine Emission. Haare natürlich, Sättigung ≤ 35 %, kein Rosa. Totenflecken grauviolett nur in Mulden.
 
-**Vorschau-Regel (Lord 6.12. 17:57):** Vorschaubilder nur so, wie es im Spiel aussieht: in der Vorschau-Szene des TA mit Spiel-Shadern und Spiel-Licht. Blender-, Studio- oder Fremdbilder gelten nicht. „QS ok“ erst nach einem Spielbild. Einträge mit solchen Bildern sind mit **Vorschau nicht aus Spiel** markiert.
+**Vorschau-Regel (Lord 6.12. 17:57):** Vorschaubilder nur so, wie es im Spiel aussieht: in der Vorschau-Szene des TA mit Spiel-Shadern und Spiel-Licht. Blender-, Studio- oder Fremdbilder gelten nicht. „QS ok“ erst nach einem Spielbild. Einträge mit solchen Bildern sind mit **Vorschau nicht aus Spiel** markiert. Werkzeug (TA, Branch claude/project-thread-grj5i0, b681043): `game/assets/materials/spiel_vorschau.tscn` + `game/src/Render/SpielVorschau.cs`, Anleitung `docs/VORSCHAU.md`; Aufruf `… godot --rendering-driver vulkan --path game res://assets/materials/spiel_vorschau.tscn -- --inhalt res://pfad/modell.glb --name x` (Blöcke: `--bloecke ziegel --wand 4x3`).
 
 **Selbstprüfung (QS, 6.12. 18:03):** Jede Lieferung braucht `QS_CHECK.md` neben den Bildern (Liste aus Projektdateien `lordsurvival/qs/QS_PRUEFLISTEN.md`, mindestens Abschnitte A und B abgehakt). Ohne die Datei schickt der Verteiler die Lieferung sofort an den Absender zurück, sie geht nicht zur QS. Spalte „Selbstprüfung“ in Abschnitt 2 und 3.
 
@@ -136,3 +136,4 @@ Nicht geliefert bzw. offen aus der Holliste: Zombie Crawl, Zombie Lite + Dismemb
 | 6.12. 17:57 | Lord-Regel: Vorschau nur aus dem Spiel (TA-Vorschau-Szene); betroffene Einträge markiert | AS, WZ, AR, WELT |
 | 6.12. 18:00 | WELT: U-Bahn erst W7 (Teileliste eingetragen); für W3 vorher Straßenlaternen, Bushaltestellen, 8 Fahrzeugwracks | AS |
 | 6.12. 18:03 | QS-Regel: nur Lieferungen mit `QS_CHECK.md` (A+B) annehmen; bisher hat keine Lieferung eine | alle liefernden Rollen |
+| 6.12. 18:13 | TA: Spiel-Vorschau-Szene fertig (b681043, docs/VORSCHAU.md) | AS, WZ, AR, WD, VFX, WELT, SPIEL, UI |
