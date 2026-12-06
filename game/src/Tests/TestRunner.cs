@@ -64,6 +64,7 @@ public static class TestRunner
         Run(GrassTest);
         Run(TraderQuestTest);
         Run(VendingTest);
+        Run(TreasureTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -496,6 +497,51 @@ public static class TestRunner
         if (RoadWear.Import(w4, "kaputt!")) problems.Add("defekte Daten angenommen");
         Check("Straßenverschleiß (M2-25): Zeit, Witterung, Klasse, Nutzung, Speichern", problems.Count == 0,
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
+    }
+
+    private static void TreasureTest()
+    {
+        // Schatzkarten und Herausforderungen (Kapitel 09)
+        var problems = new List<string>(); var parts = new List<string>();
+        foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            int ok = 0, n = 0;
+            foreach (var s0 in w.Settlements.Where(x => x.Type is SettlementType.Town or SettlementType.Village).Take(6))
+                for (int k = 1; k <= 5; k++)
+                {
+                    n++;
+                    var m = Treasure.Make(w, w.SeedHash, k + s0.Id * 10, s0.Pos);
+                    if (m == null) continue;
+                    ok++;
+                    float d = m.Spot.DistanceTo(s0.Pos);
+                    if (d < 249 || d > 901) problems.Add($"{seed}: Versteck {d:0} m entfernt");
+                    if (w.Obstacles.Inside(m.X, m.Z, 5f) || w.RoadMask(m.X, m.Z) > 0.01f) problems.Add($"{seed}: Versteck verbaut");
+                    if (string.IsNullOrEmpty(m.Hint) || m.Hint.Contains('{')) problems.Add($"{seed}: Hinweis fehlt");
+                    if (Treasure.Loot(m).GetValueOrDefault(Trade.Currency) < 30) problems.Add($"{seed}: Beute zu klein");
+                }
+            if (ok < n * 0.95f) problems.Add($"{seed}: nur {ok}/{n} Karten lesbar");
+            // ausgraben: 0,8 m Tiefe erreichbar
+            var mm = Treasure.Make(w, w.SeedHash, 99, w.Settlements[0].Pos);
+            if (mm != null)
+            {
+                int vi = 0, vj = 0;
+                for (int k = 0; k < 4; k++) w.Dig(mm.X, mm.Z, 0.35f, out vi, out vj);
+                if (w.DugDepth(vi, vj) < Treasure.Depth) problems.Add($"{seed}: nach 4 Schaufelstichen nur {w.DugDepth(vi, vj):0.00} m");
+            }
+            parts.Add($"{seed} {ok}/{n}");
+        }
+        // Herausforderungen
+        var done = new HashSet<string>();
+        var st = new Dictionary<string, int> { ["kills"] = 30, ["tage"] = 3 };
+        var hit = Challenges.Check(k => st.GetValueOrDefault(k), done);
+        bool ch = hit.Select(c => c.Id).OrderBy(x => x).SequenceEqual(new[] { "kill25", "tage3" });
+        foreach (var c in hit) done.Add(c.Id);
+        ch &= Challenges.Check(k => st.GetValueOrDefault(k), done).Count == 0;
+        ch &= Challenges.All.Select(c => c.Id).Distinct().Count() == Challenges.All.Length && Challenges.All.All(c => c.Reward > 0 && c.Target > 0);
+        if (!ch) problems.Add("Herausforderungen falsch ausgewertet");
+        Check("Schatzkarten: Verstecke im offenen Gelände, Hinweis, Beute, ausgrabbar; Herausforderungen", problems.Count == 0,
+            (problems.Count == 0 ? "" : string.Join("; ", problems.Take(4)) + " · ") + "Karten: " + string.Join(", ", parts));
     }
 
     private static void VendingTest()

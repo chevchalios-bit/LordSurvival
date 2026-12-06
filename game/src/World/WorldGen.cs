@@ -539,6 +539,13 @@ public sealed partial class WorldGen
     /// Graben am nächsten Stützpunkt (Kapitel 04: freies Graben). Höchstens 6 m unter Ursprung.
     /// Trifft die Grube eine Bunkerdecke, öffnet sich das Gelände darüber.
     /// </summary>
+    /// <summary>Wie tief an einem Gitterpunkt gegraben wurde (m).</summary>
+    public float DugDepth(int vi, int vj)
+    {
+        int k = Math.Clamp(vj, 0, N - 1) * N + Math.Clamp(vi, 0, N - 1);
+        return _original.TryGetValue(k, out var o) ? MathF.Max(0, o - _h[k]) : 0f;
+    }
+
     public DigResult Dig(float x, float z, float amount, out int vi, out int vj)
     {
         (vi, vj) = VertexOf(x, z);

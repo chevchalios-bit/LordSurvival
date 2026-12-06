@@ -75,6 +75,10 @@ public sealed class SaveData
     // M5: Händler (Bestand, Ankauf je Tag)
     public List<TraderState> Traders = new();
     public List<VendState> Vending = new();
+    public List<TreasureMap> Maps = new();
+    public int MapSerial;
+    public List<string> ChallengesDone = new();
+    public List<int> Discovered = new();
     // M2-25: Straßenzustand je Abschnitt (Base64, 0..255)
     public string RoadWear;
     public int QuestStage;

@@ -18,6 +18,7 @@ Spielstände liegen unter `%APPDATA%\Godot\app_userdata\LordSurvival\saves`. Das
 | Linke Maustaste | schlagen: Zombies, Bauteile, Türen, Boden (graben) |
 | E | benutzen: Türen, Luken, Regale, Kisten, Aushang, Aufträge, Geräte |
 | F | Lampe an/aus |
+| J | Tagebuch: Herausforderungen und Schatzkarten |
 | 1 | Konserve essen |
 | 2 | Wasser trinken |
 | 3 | Verband (stoppt Blutung) |

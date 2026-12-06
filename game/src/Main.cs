@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.23.0";
+    public const string Version = "M2-0.24.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -59,6 +59,11 @@ public partial class Main : Node3D
     private Vector2 _spawn;
     private string _place = "";
     private readonly HashSet<int> _discovered = new();
+    private List<TreasureMap> _maps = new();
+    private int _mapSerial;
+    private readonly Dictionary<int, Node3D> _mapMarks = new();
+    private HashSet<string> _challengesDone = new();
+    private float _tChallenge;
 
     // Durchsuchen
     private int _searchId = -1; private float _searchT; private const float SearchTime = 1.3f;
@@ -629,6 +634,31 @@ public partial class Main : Node3D
                     string ve = Vending.Buy(vst, _player.Inv, ware);
                     GD.Print($"RAUCHTEST M5: Automat {_w.Vending[0].Kind} Dialog {vdlg}, Kauf {ware} {(ve ?? "ok")}, {vk0} → {_player.Inv.Count(ware)}, Automaten {_w.Vending.Count}");
                 }
+                // h5) Schatzkarte lesen, hingehen, graben; Tagebuch öffnen
+                {
+                    var here = _player.GlobalPosition;
+                    _player.Inv.Add(Treasure.Item, 1);
+                    ReadMaps(here);
+                    var tm = _maps.LastOrDefault();
+                    bool marked = tm != null && _mapMarks.ContainsKey(tm.Serial);
+                    bool found = false; int stabs = 0;
+                    if (tm != null)
+                    {
+                        await Teleport(new Vector3(tm.X + 1.2f, _w.Height(tm.X + 1.2f, tm.Z) + 0.3f, tm.Z));
+                        UpdateTreasure(_player.GlobalPosition);
+                        for (; stabs < 8 && !tm.Found; stabs++)
+                        {
+                            _w.Dig(tm.X, tm.Z, 0.35f, out int dvi, out int dvj);
+                            DigForTreasure(tm.Spot, dvi, dvj);
+                        }
+                        found = tm.Found;
+                    }
+                    OpenJournal();
+                    bool jdlg = _hud.Dialog.Visible;
+                    CloseDialog();
+                    GD.Print($"RAUCHTEST M5: Schatzkarte {(tm == null ? "unlesbar" : tm.Hint)}, Steinhaufen {marked}, ausgegraben {found} nach {stabs} Stichen, Tagebuch {jdlg}, Herausforderungen {_challengesDone.Count}");
+                    await Teleport(here);
+                }
             }
             // i) Gebäudeauftrag mit Stufe: Wächter erscheinen beim Annähern, alle besiegen → erfüllt
             var qg = _w.Quests.Where(q => q.AtBuilding && q.Type == QuestType.Raeumen && _quests.IsOpen(q)).OrderByDescending(q => q.Tier).First();
@@ -692,6 +722,7 @@ public partial class Main : Node3D
         Key("ducken", Godot.Key.C, Godot.Key.Ctrl);
         Key("interagieren", Godot.Key.E);
         Key("lampe", Godot.Key.F);
+        Key("tagebuch", Godot.Key.J);
         Key("slot1", Godot.Key.Key1); Key("slot2", Godot.Key.Key2); Key("slot3", Godot.Key.Key3); Key("slot4", Godot.Key.Key4);
         Key("menue", Godot.Key.Escape);
         Key("leistung", Godot.Key.F3);
@@ -754,6 +785,7 @@ public partial class Main : Node3D
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
         _containers.Clear(); _looted.Clear(); _discovered.Clear(); _kills = 0;
+        _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
         _vend = _w.Vending.Select(Vending.NewState).ToList();
         _iw = new InteractWorld(); _quests = new QuestLog(); _dialogOpen = false; _hud.HideDialog(); _hud.SetQuest(null); _structs.Clear(); _bunkersFound.Clear(); _bunkersPopulated.Clear();
@@ -929,6 +961,7 @@ public partial class Main : Node3D
         }
         if (e is InputEventMouseButton mb && mb.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Captured;
         if (e.IsActionPressed("lampe")) _player.ToggleLamp();
+        if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournal(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("slot1")) _player.Consume(1);
         if (e.IsActionPressed("slot2")) _player.Consume(2);
         if (e.IsActionPressed("slot3")) _player.Consume(3);
@@ -1062,6 +1095,9 @@ public partial class Main : Node3D
             UpdateRoadWear();
             PopulateBunkers(p);
             UpdateQuest(p);
+            ReadMaps(p);
+            UpdateTreasure(p);
+            CheckChallenges();
             var bkHere = _w.BunkerAt(p);
             if (bkHere != null && _bunkersFound.Add(bkHere.Id))
                 _hud.Message(bkHere.Tier == 0 ? "Keller" : $"Bunker entdeckt: Stufe {bkHere.Tier} · {bkHere.TierName} ({bkHere.Rooms.Count(r => !r.Corridor)} Räume)", _now, bkHere.Tier == 0 ? 3 : 7);
@@ -1283,6 +1319,7 @@ public partial class Main : Node3D
             LootedContainers = _looted.ToList(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
+            Maps = _maps.ToList(), MapSerial = _mapSerial, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(),
             RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source));
@@ -1347,6 +1384,12 @@ public partial class Main : Node3D
         ApplyWorldChanges(d);
         RoadWear.Import(_w, d.RoadWear);
         _kills = d.Kills;
+        _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial;
+        _challengesDone = new HashSet<string>(d.ChallengesDone ?? new());
+        if (d.Discovered != null) foreach (int x in d.Discovered) _discovered.Add(x);
+        foreach (var mk in _mapMarks.Values) mk.QueueFree();
+        _mapMarks.Clear();
+        foreach (var m in _maps.Where(m => !m.Found)) AddMapMark(m);
         if (d.SpawnX != 0 || d.SpawnZ != 0) _spawn = new Vector2(d.SpawnX, d.SpawnZ);
 
         _hordes.Hordes.Clear();
@@ -1595,6 +1638,7 @@ public partial class Main : Node3D
             _terrain.Invalidate(vi, vj);
             _grass.Invalidate(-_w.Half + vi * WorldGen.Cell, -_w.Half + vj * WorldGen.Cell);
             _player.Noise(10f, 0.5f);
+            DigForTreasure(new Vector2(at.X, at.Z), vi, vj);
         }
     }
 
@@ -1969,6 +2013,96 @@ public partial class Main : Node3D
 
     private List<TraderState> _traders = new();
     private List<VendState> _vend = new();
+
+    // ------------------------------------------------------------------ Schatzkarten und Herausforderungen (Kapitel 09)
+
+    /// <summary>Gefundene Schatzkarten werden sofort gelesen: Versteck festlegen, Steinhaufen setzen.</summary>
+    private void ReadMaps(Vector3 p)
+    {
+        int n = _player.Inv.Count(Treasure.Item);
+        for (int k = 0; k < n; k++)
+        {
+            _player.Inv.Take(Treasure.Item, 1);
+            var m = Treasure.Make(_w, _w.SeedHash, ++_mapSerial, new Vector2(p.X, p.Z));
+            if (m == null) { _hud.Message("Die Karte ist zu verwittert, um sie zu lesen.", _now, 4); continue; }
+            _maps.Add(m);
+            AddMapMark(m);
+            _hud.Message($"Schatzkarte gelesen: {m.Hint}.", _now, 8);
+        }
+    }
+
+    private void AddMapMark(TreasureMap m)
+    {
+        var mk = Treasure.Marker(_w, m);
+        _worldRoot.AddChild(mk);
+        _mapMarks[m.Serial] = mk;
+    }
+
+    private void UpdateTreasure(Vector3 p)
+    {
+        var me = new Vector2(p.X, p.Z);
+        var m = _maps.Where(x => !x.Found).OrderBy(x => x.Spot.DistanceTo(me)).FirstOrDefault();
+        if (m == null) { _hud.SetTreasure(null); return; }
+        string dir = QuestGen.Direction(me, m.Spot, out float dist);
+        int open = _maps.Count(x => !x.Found);
+        string where = dist < 40 ? "Suchgebiet erreicht: Steinhaufen suchen und daneben graben" : $"etwa {MathF.Round(dist / 50f) * 50f:0} m {dir}";
+        _hud.SetTreasure($"Schatzkarte{(open > 1 ? $" (1 von {open})" : "")}: {m.Hint} · {where}");
+    }
+
+    private void DigForTreasure(Vector2 at, int vi, int vj)
+    {
+        foreach (var m in _maps.Where(x => !x.Found))
+        {
+            float d = at.DistanceTo(m.Spot);
+            if (d > Treasure.NearRadius) continue;
+            if (d > Treasure.FindRadius) { _hud.Message("Der Boden ist hier locker aufgeschüttet.", _now, 2); return; }
+            if (_w.DugDepth(vi, vj) < Treasure.Depth) { _hud.Message("Die Schaufel klingt dumpf auf etwas Hartem. Tiefer graben.", _now, 2); return; }
+            m.Found = true;
+            if (_mapMarks.Remove(m.Serial, out var mk)) mk.QueueFree();
+            var loot = Treasure.Loot(m);
+            foreach (var (k, v) in loot) _player.Inv.Add(k, v);
+            _hud.Message($"Versteck ausgegraben: {string.Join(", ", loot.Select(x => $"{x.Value}× {Inventory.Defs[x.Key].Name}"))}.", _now, 8);
+            _player.Noise(12f, 1f);
+            UpdateTreasure(_player.GlobalPosition);
+            CheckChallenges();
+            return;
+        }
+    }
+
+    private int ChallengeStat(string s) => s switch
+    {
+        "kills" => _kills, "orte" => _discovered.Count, "auftraege" => _quests.Done.Count, "schaetze" => _maps.Count(m => m.Found),
+        "anlagen" => _bunkersFound.Count(id => _w.Bunkers[id].Tier > 0), "tage" => (int)(_clock.GameMinutes / 1440),
+        "ruf" => _traders.Count == 0 ? 0 : _traders.Max(t => Trade.RepLevel(t.Rep)), _ => 0,
+    };
+
+    private void CheckChallenges()
+    {
+        foreach (var c in Challenges.Check(ChallengeStat, _challengesDone))
+        {
+            _challengesDone.Add(c.Id);
+            _player.Inv.Add(Trade.Currency, c.Reward);
+            _hud.Message($"Herausforderung geschafft: {c.Title} ({c.Target} {Challenges.StatName(c.Stat)}). +{c.Reward} Tauschmarken.", _now, 7);
+        }
+    }
+
+    /// <summary>Tagebuch (Taste J): Herausforderungen mit Fortschritt, offene Schatzkarten.</summary>
+    private void OpenJournal()
+    {
+        var sb = new System.Text.StringBuilder("Herausforderungen\n");
+        foreach (var c in Challenges.All)
+        {
+            bool done = _challengesDone.Contains(c.Id);
+            sb.Append($"{(done ? "✓" : "·")} {c.Title}: {Math.Min(ChallengeStat(c.Stat), c.Target)}/{c.Target} {Challenges.StatName(c.Stat)} · {c.Reward} Marken\n");
+        }
+        var open = _maps.Where(m => !m.Found).ToList();
+        sb.Append($"\nSchatzkarten: {open.Count} offen, {_maps.Count(m => m.Found)} ausgegraben\n");
+        foreach (var m in open) sb.Append($"· {m.Hint}\n");
+        _hud.ShowDialog("Tagebuch", sb.ToString().TrimEnd(), new List<(string, Action)> { ("Schließen", CloseDialog) });
+        _dialogOpen = true;
+        _player.Frozen = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
 
     /// <summary>Automat (Kapitel 09 Handel): kaufen mit Marken, Tag und Nacht; aufbrechen mit schwerem Werkzeug ist laut.</summary>
     private void OpenVending(int id, string note = null)
