@@ -142,9 +142,11 @@ public partial class BlockShowcase : Node3D
         var hinge = new Node3D { Position = new Vector3(-0.4f, 0.94f, -1.5f), RotationDegrees = new Vector3(0, 25, 0) };
         leaf.Position = new Vector3(0.39f, 0, 0);
         hinge.AddChild(leaf); AddChild(hinge);
+        // matte Scheibe (Art.Glass spiegelt im Schaubild die Laibung und liest sich wie ein Loch)
+        var glass = new StandardMaterial3D { AlbedoColor = new Color(0.13f, 0.15f, 0.17f), Roughness = 0.3f, Metallic = 0f };
         // Scheiben in den Sprossenfenstern (Rahmen außen bündig, Rand-Variante)
-        foreach (float x in new[] { -1.5f, 1.5f }) Box(new Vector3(x, 1.5f, -1.875f), new Vector3(0.76f, 0.76f, 0.01f), Art.Glass);
-        Box(new Vector3(-2.375f, 1.5f, 0.5f), new Vector3(0.01f, 0.76f, 0.76f), Art.Glass);
+        foreach (float x in new[] { -1.5f, 1.5f }) Box(new Vector3(x, 1.5f, -1.875f), new Vector3(0.76f, 0.76f, 0.01f), glass);
+        Box(new Vector3(-2.375f, 1.5f, 0.5f), new Vector3(0.01f, 0.76f, 0.76f), glass);
     }
 
     private static IEnumerable<int> Select(string sel)
