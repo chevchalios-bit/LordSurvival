@@ -272,3 +272,15 @@ B18 (20 Seeds, Messwert je Regel) und B20 (ls-gen-1.9/2.0 bit-gleich) nachgewies
 | QS-A35 | P1 | 02 Spielermodell, 04a | PR #8 Bilder `waffen-W1`: Hände umgreifen Griffe nicht, Finger schweben/durchdringen, Daumen steif | Griffpose je Gegenstand (IK/Fingerkurven), Durchdringungsprüfung |
 
 **15:25 UTC:** QS-B21 erledigt: Master v18 Z. 27/83/87 (main 3573b7f) mit Ausnahme für Lords Mod-Waffen; PR #6 fa310fc mit LIZENZEN-Ausnahme, `docs/LIZENZ_ROT.txt` (331 rote Dateien) und `tools/waffen/rot_pruefen.sh`. B22 (Dreiecke) wartet auf Technical Artist, B23 (CC-BY-Nennung im Spiel) beim Bau-Thread.
+
+## 6.12. 15:40 UTC: Torprüfung (Lord: „öfter und gewissenhafter“, „nichts durchgehen lassen“)
+
+Ab jetzt Prüfung alle 20 min; kein Bild/Asset/Animation/PR an Lord oder main ohne QS-Freigabe. Zweite QS für Bilder/Animationen („Bilder und Animationen streng prüfen“) meldet an die Haupt-QS.
+
+| PR | Stand | Gründe |
+|---|---|---|
+| #8 Waffengefühl (Griffe) | GESPERRT | P0 Stiel läuft durch Handgelenk/Unterarm (07_griffe_qs_runde2); P1 Finger umschließen nicht/Lücken, Daumen fehlt, Handgelenk 40–90° geknickt, Machete-Griff zu dünn, Axt rechts ohne Griff, Faust als Kralle, Restdreieck am Armende |
+| #10 Animation A1 Makarov | GESPERRT | P1 linke Hand „Daumen hoch“ (025, schnell_060), flach gespreizt (110), Verschlussgriff widersprüchlich (150), Griff durchdringt linken Zeigefinger, Viewmodel winzig |
+| #7 Welt W1/W2 | GESPERRT | QS-W1–W3 |
+| #6 Waffen-Assets | wartet | B22 Dreiecksbudget (TA) |
+| #4 VFX V2 | wartet | P2 Kappen, Kopf, Lachenfarbe |
