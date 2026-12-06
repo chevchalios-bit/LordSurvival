@@ -653,5 +653,9 @@
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
  "fremdmarken": "EOTech, Kobra, Aimpoint Micro T1, Barska als Visiernamen (Modelle aus Combined Arms)",
- "hinweis_marker": "Muendungen (SawMuzzle je Mod), Reflex-/Zielfernrohrpunkt, Licht-/Laserpunkte aus Lords Prefab/items.xml. Kimme = Mitte der Lochkimme auf dem Deckel, Korn = Kornspitze, aus der Geometrie gemessen (Kimme sitzt auf dem Deckel). Abzug, Auswurf (unten), Spannhebelgriff (rechts), Hand_L geschaetzt."
+ "hinweis_marker": "Muendungen (SawMuzzle je Mod), Reflex-/Zielfernrohrpunkt, Licht-/Laserpunkte aus Lords Prefab/items.xml. Kimme = Mitte der Lochkimme auf dem Deckel, Korn = Kornspitze, aus der Geometrie gemessen (Kimme sitzt auf dem Deckel). Abzug, Auswurf (unten), Spannhebelgriff (rechts), Hand_L geschaetzt.",
+ "skala": 0.9311,
+ "echtlaenge_m": 1.041,
+ "laenge_mod_m": 1.118,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9311), Bezug M249 mit festem Kolben: 1.041 mm; Lords Mod-Modell 1118 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
 }

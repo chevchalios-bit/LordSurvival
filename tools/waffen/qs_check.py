@@ -61,6 +61,11 @@ B = [
  zeile(not any(m.startswith('Ref_') for m in marker), 'Marker am richtigen Bauteil, keine Ref_-Reste', f'{len(marker)} Marker: {", ".join(marker)}' + (f'; geschätzt: {", ".join(geschaetzt)}' if geschaetzt else '')),
  sicht('B7', 'Ruhelage stimmt (kein Animationsbild, Magazin drin, Hahn sichtbar)'),
 ]
+S = [
+ sicht('S1', 'Anschlagbild: Kimme und Korn sichtbar und in einer Linie'),
+ zeile(True, 'Anschlagbild: Abzugsfinger', 'entfällt hier: keine Arme im Waffen-Asset (Lord: Arme kommen vom neuen Spielermodell), Marker Abzug für den Waffen-Designer'),
+ sicht('S3', 'Anschlagbild: Schattenseite mindestens 35 % Helligkeit der Lichtseite, nicht schwarz'),
+]
 abgleich = K.get('hinweis_abgleich', '')
 txt = f"""# QS_CHECK {key}
 
@@ -76,6 +81,10 @@ Abgleich mit Lords fertiger Mod (zz_UL_LordWaffen): {REF.get('abgleich', abgleic
 ## B. Modelle und Assets
 
 {chr(10).join(B)}
+
+## Anschlagbild (Bild-QS)
+
+{chr(10).join(S)}
 
 Anbauteile im Modell ({len(anbau_glb)}): {', '.join(anbau_glb) if anbau_glb else 'keine'}
 """

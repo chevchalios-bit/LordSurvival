@@ -110,6 +110,10 @@
  "zielen": {
   "zoom_fov": null
  },
+ "skaliert": 1.0,
+ "echtlaenge_m": 1.09,
+ "laenge_mod_m": 1.083,
+ "hinweis_skala": "Echtmass geprueft: FN FAL: 1.090 mm, Abweichung unter 1 %; Lords Modell 1083 mm, nicht skaliert.",
  "rezepte": {
   "gunMGT2FNFAL": {
    "zeit_s": 90.0,

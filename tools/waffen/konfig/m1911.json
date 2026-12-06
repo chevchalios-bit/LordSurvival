@@ -452,5 +452,9 @@
  "mods_nur_konfig": true,
  "leuchtkarten_verkleinern": {
   "PI_GlowGreen": 0.0025
- }
+ },
+ "skala": 0.8745,
+ "echtlaenge_m": 0.216,
+ "laenge_mod_m": 0.247,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8745), Bezug Colt M1911 Government (5-Zoll-Lauf): 216 mm; Lords Mod-Modell 247 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
 }

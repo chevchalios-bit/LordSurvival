@@ -43,6 +43,7 @@ def lade(name,mode,groesse=None,grenze=None):
     s=groesse or im.size; gz=grenze or MAXT
     if max(s)>gz: s=(gz,gz)
     return im.resize(s,Image.LANCZOS) if im.size!=s else im
+BLANK_STANDARD={'*Ammo*':'blank','*Rnd*':'blank','*Bullet*':'blank','*Brass*':'blank','*Casing*':'blank'}   # Messing/Patronen behalten Farbe
 def konvertiere(D,SG,N,E,basis_name,unter,pm={}):
     """Spec/Gloss (Lord) -> Metall/Rau (KHR). Schreibt <basis>_albedo/orm/normal_gl/emission.png nach ZIEL/unter."""
     os.makedirs(os.path.join(ZIEL,unter),exist_ok=True)
@@ -59,17 +60,23 @@ def konvertiere(D,SG,N,E,basis_name,unter,pm={}):
         # 'oberflaeche' in der Konfig: {Muster: metall|blank|holz|kunststoff|gummi|stoff}, fnmatch auf den Materialnamen, erstes Muster gewinnt.
         # Noetig, weil die Spec-Karten der Kits Metall und Kunststoff nicht sauber trennen (z. B. Mossberg-Polymerschaft mit heller Spec).
         _mn=basis_name[len(key)+1:] if basis_name.startswith(key+'_') else basis_name
-        art_o=next((v for m_,v in K.get('oberflaeche',{}).items() if fnmatch.fnmatchcase(_mn,m_)),None)
+        art_o=next((v for m_,v in list(K.get('oberflaeche',{}).items())+list(BLANK_STANDARD.items()) if fnmatch.fnmatchcase(_mn,m_)),None)
         # Holz/Lack erkennen: Diffuse farbig (braun/roetlich), Spec grau -> Nichtmetall. Bei diesen Kits ist die Spec auf Metall
         # eine (graue oder farbige) Kopie der Diffuse; auf Holz bleibt sie grau. Kunststoff/Gummi je Material per 'oberflaeche' setzen.
         dd=d[...,:3]; sat_d=dd.max(-1)-dd.min(-1); sat_s=sp.max(-1)-sp.min(-1)
         holz=(sat_d>0.025)&(dd[...,0]>dd[...,2]*1.35)&(sat_s<0.015)
         ist_met=((met>=0.5)&~holz) if art_o is None else np.full(met.shape,art_o in ('metall','blank'))
-        blank=(art_o=='blank') if art_o else (lin(d[...,:3]).max(-1)>0.35)
-        rau_min_met=np.where(blank,0.28,0.42)
+        blank=(art_o=='blank')
+        # QS 6.12. 19:28: bruenierter/phosphatierter Stahl dunkel und neutral (sRGB ~45-60, +-8 %), kein Chrom (Rauheit >=0,45).
+        # 'blank' (Messing, Patronen, Lords Lackier-Varianten Chrom/Gold) behaelt Farbe, Rauheit >=0,28.
+        rau_min_met=0.28 if blank else K.get('stahl_rau_min',0.45)
         rau_min_nm={'gummi':0.8,'stoff':0.85,'holz':0.55,'kunststoff':0.5}.get(art_o,0.55)
         rau=np.where(ist_met,np.maximum(rau,rau_min_met),np.maximum(rau,rau_min_nm))
         met=np.where(ist_met,np.clip(met,0.75,0.9),0.0)
+        if not blank and ist_met.any():
+            bl=lin(np.clip(basis,0,1)); grau=(0.2126*bl[...,0]+0.7152*bl[...,1]+0.0722*bl[...,2])
+            ziel=float(lin(np.float32(K.get('stahl_helligkeit',56)/255))); ist=float(grau[ist_met].mean())
+            f=min(1.0,ziel/max(ist,1e-6)); basis=np.where(ist_met[...,None],srgb((grau*f)[...,None].repeat(3,-1)),basis)
         basis=np.where(ist_met[...,None],basis,d[...,:3])
     else:
         basis=d[...,:3]; met=np.full(alpha.shape,pm.get('metal',0.0)); rau=np.full(alpha.shape,1-pm.get('gloss',0.5))
@@ -281,6 +288,24 @@ if K.get('clips'):
                 ev+=[{'t':round(float(t[ih]),3),'ereignis':r+'_hinten'},{'t':round(float(t[iv]),3),'ereignis':r+'_vorn'}]
         anim_ev=sorted(ev,key=lambda x:x['t'])
         anim_tab[ablauf]={'clip':cname,'dauer_s':round(float(t[-1]),4),'spuren':tab,'ereignisse':anim_ev if spuren else []}
+# ---------- Echtmass (Waffen-Designer 6.12.): Lords Mod-Modelle sind teils groesser als das Original (Izayo-Haende 1,105).
+# Gleichmaessig skalieren: Knoten-Verschiebungen, Netzpunkte, Animationswege (Drehpunkte/Marker liegen in den Verschiebungen).
+SK=float(K.get('skala',1.0))
+def _skal_acc(i):
+    a=g.j['accessors'][i]; bv=g.j['bufferViews'][a['bufferView']]; off=bv.get('byteOffset',0)+a.get('byteOffset',0)
+    arr=np.frombuffer(g.bin,dtype=np.float32,count=a['count']*3,offset=off); arr*=SK
+    if 'min' in a: a['min']=[float(x)*SK for x in a['min']]; a['max']=[float(x)*SK for x in a['max']]
+if SK!=1.0:
+    for nd in g.j['nodes']:
+        if 'translation' in nd: nd['translation']=[x*SK for x in nd['translation']]
+    for i in {pr['attributes']['POSITION'] for m in g.j['meshes'] for pr in m['primitives']}: _skal_acc(i)
+    for an in g.j.get('animations',[]):
+        for ch in an['channels']:
+            if ch['target']['path']=='translation': _skal_acc(an['samplers'][ch['sampler']]['output'])
+    for a_ in anim_tab.values():
+        for k_,v_ in a_['spuren'].items():
+            if k_.endswith('_pos'): a_['spuren'][k_]=(np.array(v_)*SK).round(5).tolist()
+    mk={n_:[round(x*SK,5) for x in p_] for n_,p_ in mk.items()}; dreh={n_:[round(x*SK,5) for x in p_] for n_,p_ in dreh.items()}
 g.speichern(os.path.join(ZIEL,key+'.glb'))
 
 # ---------- Ereignisse (aus Konfig, Sekunden) + Animationsvorlage
@@ -349,7 +374,7 @@ def anbau_werte():
             for eg in im.findall('effect_group'):
                 for te in eg.findall('triggered_effect'):
                     a={k3:v for k3,v in te.attrib.items() if k3 in ('trigger','action','prefab','pos','buff','transform_path','beam_radius_tip')}
-                    if a.get('pos'): a['pos_godot']=[round(float(x)*(-1 if i==2 else 1),5) for i,x in enumerate(a['pos'].split(','))]
+                    if a.get('pos'): a['pos_godot']=[round(float(x)*(-1 if i==2 else 1)*float(K.get('skala',1.0)),5) for i,x in enumerate(a['pos'].split(','))]
                     aus.append(a)
             out[n]={'art':c.get('art'),'steckplatz':c.get('platz',im.get('modifier_tags')),'xml_steckplatz':im.get('modifier_tags'),
                     'modell_knoten':c.get('knoten',[]),'variante':c.get('variante'),'farbe':c.get('farbe'),'wirkung':c.get('wirkung'),
@@ -367,7 +392,7 @@ def anbau_werte():
                 for eg in egs:
                     for te in eg.findall('triggered_effect'):
                         a={k3:v for k3,v in te.attrib.items() if k3 in ('trigger','action','prefab','pos','transform_path','active','barrel')}
-                        if a.get('pos'): a['pos_godot']=[round(float(x)*(-1 if i==2 else 1),5) for i,x in enumerate(a['pos'].split(','))]
+                        if a.get('pos'): a['pos_godot']=[round(float(x)*(-1 if i==2 else 1)*float(K.get('skala',1.0)),5) for i,x in enumerate(a['pos'].split(','))]
                         gg.setdefault('ausloeser',[]).append(a)
     return out,grund
 mods_w,grund_w=anbau_werte()
@@ -410,6 +435,7 @@ werte={'waffe':key,'name':K['name'],'kategorie':K['kategorie'],'quelle_item':K['
  'sonstiges':{k2:props.get(k2) for k2 in ('EconomicValue','CarryWeight','RepairTools','HoldType') if props.get(k2)},
  'eigene_eigenschaften':{k2:v for k2,v in props.items() if any(k2.startswith(p) for p in K.get('eigene_props_praefix',[]))},
  'zielen':{'zoom_fov':a1.get('Zoom_max_in')},
+ 'skaliert':SK,'echtlaenge_m':K.get('echtlaenge_m'),'laenge_mod_m':K.get('laenge_mod_m'),'hinweis_skala':K.get('hinweis_skala','Lords Mod-Mass unveraendert' if SK==1.0 else 'GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind auf Echtmass skaliert'),
  'rezepte':rz,'forschung':fo,'steckplaetze_modell':{n:a for n,a in K.get('anbau',{}).items()},'anbauteile':mods_w,'grundspiel_anpassungen':grund_w,'varianten':var_out,'hinweis_anbauteile':K.get('hinweis_anbauteile'),'hinweis_marker':K.get('hinweis_marker'),'fremdmarken':K.get('fremdmarken'),'lizenz':K['lizenz']}
 json.dump(werte,open(os.path.join(ZIEL,key+'_werte.json'),'w'),ensure_ascii=False,indent=1)
 bericht={'dreiecke':dreiecke,'dreiecke_standard':sum(v for n,v in dreiecke.items() if not K.get('anbau',{}).get(n) or K['anbau'][n].get('standard')),

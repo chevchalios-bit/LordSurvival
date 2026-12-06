@@ -104,6 +104,10 @@
  "zielen": {
   "zoom_fov": null
  },
+ "skaliert": 1.0,
+ "echtlaenge_m": null,
+ "laenge_mod_m": null,
+ "hinweis_skala": "Nicht skaliert: Fantasiewaffe, kein Echtmass. Entscheidung beim Waffen-Designer.",
  "rezepte": {
   "gunHandgunT3Malorian": {
    "zeit_s": 75.0,

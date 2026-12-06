@@ -39,7 +39,7 @@ marker={
  'Muendung':      G(refs['muzzle']),
  'Hand_R':        [round(float(gm[0]),5), round(float(gm[1]),5), round(float(gm[2]),5)],
  'Hand_L':        [round(float(gm[0])-0.028,5), round(float(gm[1])-0.008,5), round(float(gm[2])-0.012,5)],
- 'Hand_L_Magazin':[0.0, round(float(mg[:,1].min()),5), round(float(mg[:,2].mean()),5)],
+ 'Hand_L_Magazin':[0.0, round(float(base[:,1].min())-0.001,5), round(float(mg[:,2].mean()),5)],   # Boden des buendigen Magazins
  'Abzug':         G(refs['trigger']),
  'Visier_Kimme':  [0.0, round(float(kimme[:,1].max()),5), round(float(kimme[:,2].mean()),5)],
  'Visier_Korn':   [0.0, round(float(korn[:,1].max()),5), round(float(korn[:,2].mean()),5)],
@@ -80,7 +80,14 @@ k['Rahmen']=teilknoten('Rahmen',['base'],wurzel)
 k['Hahn']=teilknoten('Hahn',['hammer'],k['Rahmen'],dreh['Hahn'])
 k['Abzug']=teilknoten('Abzugteil',['trigger'],k['Rahmen'],dreh['Abzug'])
 k['Schlitten']=teilknoten('Schlitten',['slide'],wurzel,dreh['Schlitten'])
-k['Magazin']=teilknoten('Magazin',['mag'],wurzel,dreh['Magazin'])
+# Waffen-Designer 6.12. (P2): Standardmagazin buendig im Griff wie beim Original. Lords Kit-Magazin ragt 42 mm unter dem Griff heraus.
+# Buendige Fassung ohne Netzverlust: alle Punkte unterhalb der Griffunterkante um den Ueberstand nach oben schieben (der verschobene
+# Magazinkoerper verschwindet im Griff, der Boden sitzt 1 mm unter der Griffunterkante). Das Originalmagazin bleibt als Anbauteil Magazin_Lang.
+_gu=float(teil['base'][0][:,1].min()); _mp,_mn,_mu=teil['mag']; MAG_HUB=round(_gu-0.001-float(_mp[:,1].min()),5)
+_mp2=_mp.copy(); _mp2[_mp2[:,1]<_gu,1]+=MAG_HUB; teil['mag_buendig']=(_mp2,_mn,_mu)
+k['Magazin']=teilknoten('Magazin',['mag_buendig'],wurzel,dreh['Magazin'])
+k['Magazin_Lang']=teilknoten('Magazin_Lang',['mag'],wurzel,dreh['Magazin'])
+g.j['nodes'][k['Magazin_Lang']]['extras']={'steckplatz':'magazin','standard':False,'hinweis':'Lords Kit-Magazin (8 Schuss), ragt 42 mm unter dem Griff heraus'}
 # Patrone liegt im Modell oben im Magazin -> Kind des Magazins (Drehpunkt = Magazin)
 P=teil['bullet'][0]; mp=np.array(dreh['Magazin'])
 pp,nn,uu,ii=entdoppeln(P-mp,teil['bullet'][1],teil['bullet'][2]); uu=uu.copy(); uu[:,1]=1-uu[:,1]; dreiecke['Patrone']=len(P)//3
@@ -207,6 +214,8 @@ werte={'waffe':'makarov_pm','name':'Makarov PM','kategorie':'Pistole','quelle_it
  'rezept':rezept('gunHandgunT1MakarovPM'),'rezept_munition':rezept('ammo9x18MakarovBulletBall'),
  'forschung':{'station':fo.get('area'),'voraussetzung':fo.get('requires'),'zutaten':[{'name':i.get('name'),'anzahl':int(i.get('count','1'))} for i in fo.findall('ingredient')],'schaltet_frei':[u.get('name') for u in fo.findall('unlocks')]},
  'klaenge':{'schuss':['makarov_fire_1..3 (Kopie von pt9m_fire, kein eigener Makarov-Klang)'],'nachladen':'Izayo IZ_* (ROT)'},
+ 'magazin':{'standard':'buendig im Griff (aus Lords Magazin abgeleitet, Ueberstand %.1f mm nach oben geschoben)'%(MAG_HUB*1000),'Magazin_Lang':'Lords Kit-Magazin unveraendert als Anbauteil','patronen':'beide 8 Schuss (Lords Wert)'},
+ 'skaliert':1.0,'hinweis_skala':'Nicht skaliert: Laenge 167 mm (Original 161 mm, +3,7 %), Hoehe mit buendigem Magazin 121 mm (Original 126,5 mm, -4,3 %) - Abweichungen gegenlaeufig, Proportionen des Sketchfab-Modells. Entscheidung beim Waffen-Designer.',
  'lizenz':{'modell':'"Makarov PM" von Martin Trafas (TinoD2), sketchfab.com/3d-models/dbf03ce95c834cb7b07edba799dcd46a, CC BY 4.0 (Namensnennung Pflicht), Ampel GRUEN; Schalldaempfer und Visieraufsatz des Originals weggelassen','texturen':'aus demselben Sketchfab-Paket (CC BY 4.0), auf 2K verkleinert, ORM gepackt','animationen':'Izayo Weaponpack (ROT, nur privat, nur Timing-Vorlage)','werte_rezepte':'Lords eigene Mod-Werte (GRUEN)'},
 }
 json.dump(werte,open(os.path.join(ZIEL,'makarov_pm_werte.json'),'w'),ensure_ascii=False,indent=1)

@@ -110,3 +110,10 @@ Nur noch aus der Spiel-Vorschau-Szene des TA (`assets/materials/spiel_vorschau.t
 - **M4 Block II** (m4blockii.unity3d, Sketchfab, GELB): Klappkimme, EOTech, Schalldämpfer, Vordergriff, Lampe. 75,9k Dreiecke Standard.
 - Kar98k, Mosin, Winchester und FG42 wandelt der Helfer-Thread um.
 - Lords Mod-Modelle sind teils größer als die Originale (Pistolen etwa Faktor 1,105, Helfer-Messung). Unverändert übernommen; ob auf Echtmaß skaliert wird, entscheidet der Waffen-Designer.
+
+## QS-Nachbesserung und Echtmaß (6.12. abends)
+- Stahl (brüniert/phosphatiert, alle Metallflächen ohne eigene Angabe): neutral grau, Grundfarbe auf sRGB ≈ 56 abgedunkelt (Verhältnisse in der Textur bleiben), Rauheit mindestens 0,45, also kein Chrom. Konfig `stahl_helligkeit`/`stahl_rau_min` je Waffe änderbar.
+- `blank` behält die Farbe (Rauheit ≥ 0,28): Messing, Patronen, Hülsen (Standardmuster `*Ammo*`, `*Rnd*`, `*Bullet*`, `*Brass*`, `*Casing*`) und Lords Lackier-Varianten der Malorian.
+- Echtmaß (Waffen-Designer): Konfig `skala` skaliert Netze, Drehpunkte, Marker, Animationswege und `pos_godot`; `_werte.json` enthält `skaliert`, `echtlaenge_m`, `laenge_mod_m`, `hinweis_skala`. Skaliert: Glock 21 (0,893), M1911 (0,875), P90 (0,967), Rainier AK (0,906), M249 (0,931), Mossberg 590 (0,921). Geprüft und gleich: FAL, SVD, MG42, RS2 M60. Nicht skaliert, weil das Bezugsmaß unklar ist (Schaftlage, Vorbild, Fantasiewaffe): MP9, MP9-N, MP5A5, M4 Modular, M4 Block II, SCAR-H, AR 181, Revolver, Malorian, Makarov (Länge +3,7 %, Höhe −4,3 %).
+- Makarov: Standardmagazin bündig im Griff (Lords Magazin, Überstand von 42 mm in den Griff geschoben, ohne Netzverlust), Originalmagazin als Anbauteil `Magazin_Lang`, beide 8 Schuss.
+- MG42-Laufmantel: Die ovalen Kühlschlitze sind nur in der Textur (Diffuse/Normal) gemalt, im Netz von Lords Modell gibt es keine Öffnungen.

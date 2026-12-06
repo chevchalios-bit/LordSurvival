@@ -506,5 +506,7 @@
   "MM_Fg*": "kunststoff",
   "MM_Stock*": "kunststoff"
  },
- "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec)."
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
+ "skala": 1.0,
+ "hinweis_skala": "Nicht skaliert: Standardausstattung ohne Schaft (Modell 565 mm), Vergleich mit 757/838 mm nicht moeglich. Entscheidung beim Waffen-Designer."
 }

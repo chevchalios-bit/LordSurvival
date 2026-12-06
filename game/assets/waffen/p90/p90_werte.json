@@ -111,6 +111,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
+ "skaliert": 0.9671,
+ "echtlaenge_m": 0.5,
+ "laenge_mod_m": 0.517,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9671), Bezug FN P90: 500 mm; Lords Mod-Modell 517 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
  "rezepte": {
   "gunHandgunT3FNP90": {
    "zeit_s": 100.0,
@@ -1040,9 +1044,9 @@
      "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
      "pos": "-0.0449,0.0695,-0.0114",
      "pos_godot": [
-      -0.0449,
-      0.0695,
-      0.0114
+      -0.04342,
+      0.06721,
+      0.01102
      ]
     },
     {
@@ -1052,9 +1056,9 @@
      "pos": "-0.0449,0.0695,-0.0114",
      "active": "false",
      "pos_godot": [
-      -0.0449,
-      0.0695,
-      0.0114
+      -0.04342,
+      0.06721,
+      0.01102
      ]
     }
    ]

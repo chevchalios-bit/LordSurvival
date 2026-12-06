@@ -343,5 +343,7 @@
   "animationen": "keine uebernommen (Izayo-SCAR-H-Clips ROT, nicht uebernommen)",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
- "fremdmarken": "FN SCAR, EOTech (Namen)"
+ "fremdmarken": "FN SCAR, EOTech (Namen)",
+ "skala": 1.0,
+ "hinweis_skala": "Nicht skaliert: Modell 822 mm, Schaftlage unklar (SCAR-H 750 eingeklappt / 997 mm ausgezogen). Entscheidung beim Waffen-Designer."
 }

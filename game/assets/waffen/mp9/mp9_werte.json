@@ -108,6 +108,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
+ "skaliert": 1.0,
+ "echtlaenge_m": null,
+ "laenge_mod_m": null,
+ "hinweis_skala": "Nicht skaliert: Schaftlage im Modell unklar (MP9 303 mm eingeklappt / 523 mm ausgezogen, Modell 401 mm). Entscheidung beim Waffen-Designer.",
  "rezepte": {
   "gunHandgunT3BTMP9": {
    "zeit_s": 90.0,

@@ -119,6 +119,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
+ "skaliert": 0.9062,
+ "echtlaenge_m": 0.87,
+ "laenge_mod_m": 0.96,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9062), Bezug Grundform AK-47 mit festem Kolben: 870 mm (Lords Modell = Faktor 1,10, passt zur Izayo-Hand 1,105); Lords Mod-Modell 960 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
  "rezepte": {
   "gunMGT2RainierAK": {
    "zeit_s": 100.0,

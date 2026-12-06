@@ -361,5 +361,9 @@
   "animationen": "7DtD-Grundspiel M60 (TFP): ROT, nur Timing",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
- "hinweis_visier": "QS 6.12. 17:49: Kimme/Korn auf die Mitte von Visierblatt und Korn gesetzt (aus der Geometrie gemessen, x -0,0008/-0,0006), vorher Kimme 6 mm seitlich. MG34-Lauf: Kimme_MG34 weiter aus Lords Mod-Position, nicht im Ego-Bild."
+ "hinweis_visier": "QS 6.12. 17:49: Kimme/Korn auf die Mitte von Visierblatt und Korn gesetzt (aus der Geometrie gemessen, x -0,0008/-0,0006), vorher Kimme 6 mm seitlich. MG34-Lauf: Kimme_MG34 weiter aus Lords Mod-Position, nicht im Ego-Bild.",
+ "skala": 1.0,
+ "echtlaenge_m": 1.22,
+ "laenge_mod_m": 1.22,
+ "hinweis_skala": "Echtmass geprueft: MG 42: 1.220 mm; Lords Modell 1220 mm, nicht skaliert."
 }

@@ -865,5 +865,7 @@
   "*Presspad*": "gummi",
   "*Wire_Kit": "gummi"
  },
- "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec)."
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
+ "skala": 1.0,
+ "hinweis_skala": "Nicht skaliert: Schaftlage im Modell unklar (MP9 303 mm eingeklappt / 523 mm ausgezogen, Modell 401 mm). Entscheidung beim Waffen-Designer."
 }

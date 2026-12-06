@@ -821,5 +821,9 @@
   "MOS_St*": "kunststoff",
   "MOS_Cordura": "stoff"
  },
- "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec)."
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
+ "skala": 0.9212,
+ "echtlaenge_m": 1.041,
+ "laenge_mod_m": 1.13,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9212), Bezug Mossberg 590A1 mit 20-Zoll-Lauf und Standardschaft: 41 Zoll = 1.041 mm; Lords Mod-Modell 1130 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
 }

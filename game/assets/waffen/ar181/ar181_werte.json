@@ -108,6 +108,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
+ "skaliert": 1.0,
+ "echtlaenge_m": null,
+ "laenge_mod_m": null,
+ "hinweis_skala": "Nicht skaliert: Modell 670 mm, Schaftlage unklar (AR-180 965 mm ausgezogen). Entscheidung beim Waffen-Designer.",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,

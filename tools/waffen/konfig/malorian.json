@@ -534,7 +534,15 @@
  },
  "oberflaeche": {
   "griff_Wood_MAL_Grip": "holz",
-  "*MAL_Grip": "kunststoff"
+  "*MAL_Grip": "kunststoff",
+  "*MAL_Sight": "kunststoff",
+  "lackierung_Chrome_*": "blank",
+  "lackierung_Golden_*": "blank",
+  "lackierung_BlackGold_*": "blank",
+  "lackierung_BlackChrome_*": "blank",
+  "MAL_*": "blank"
  },
- "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec)."
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Malorian ist eine Fantasiewaffe mit Lords Lackier-Varianten (Chrom, Gold, Schwarz-Gold, Schwarz-Chrom, Ganz schwarz). Grundlack und Varianten bleiben farbtreu ('blank', Rauheit >=0,28), nur 'Ganz schwarz' wird als bruenierter Stahl gefuehrt. Griffe Kunststoff/Holz.",
+ "skala": 1.0,
+ "hinweis_skala": "Nicht skaliert: Fantasiewaffe, kein Echtmass. Entscheidung beim Waffen-Designer."
 }

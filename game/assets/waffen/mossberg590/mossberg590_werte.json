@@ -82,6 +82,10 @@
  "zielen": {
   "zoom_fov": null
  },
+ "skaliert": 0.9212,
+ "echtlaenge_m": 1.041,
+ "laenge_mod_m": 1.13,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9212), Bezug Mossberg 590A1 mit 20-Zoll-Lauf und Standardschaft: 41 Zoll = 1.041 mm; Lords Mod-Modell 1130 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
  "rezepte": {
   "gunShotgunT3Mossberg590": {
    "zeit_s": 70.0,

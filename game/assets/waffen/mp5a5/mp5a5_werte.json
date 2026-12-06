@@ -108,6 +108,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
+ "skaliert": 1.0,
+ "echtlaenge_m": null,
+ "laenge_mod_m": null,
+ "hinweis_skala": "Nicht skaliert: Schaftlage unklar (MP5A5 550 mm eingeschoben / 700 mm ausgezogen, Modell 623 mm). Entscheidung beim Waffen-Designer.",
  "rezepte": {
   "gunHandgunT3HkMP5A5": {
    "zeit_s": 90.0,

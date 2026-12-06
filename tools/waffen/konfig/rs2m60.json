@@ -305,5 +305,9 @@
   "animationen": "7DtD-Grundspiel M60 (TFP): ROT, nur Timing",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
- "fremdmarken": "Keine Herstellerschriftzuege bekannt (im Bild pruefen)"
+ "fremdmarken": "Keine Herstellerschriftzuege bekannt (im Bild pruefen)",
+ "skala": 1.0,
+ "echtlaenge_m": 1.105,
+ "laenge_mod_m": 1.103,
+ "hinweis_skala": "Echtmass geprueft: M60: 1.105 mm; Lords Modell 1103 mm, nicht skaliert."
 }

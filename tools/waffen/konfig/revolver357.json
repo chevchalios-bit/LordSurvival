@@ -323,5 +323,7 @@
   "texturen": "aus demselben Modell: vorsorglich ROT",
   "animationen": "keine (Lords Mod nutzt Grundspiel-Magnum-Arme); nur Ablaufbeschreibung",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
- }
+ },
+ "skala": 1.0,
+ "hinweis_skala": "Nicht skaliert: Vorbild nicht eindeutig (Modell 302 mm, passt zu 6-Zoll-Revolvern). Entscheidung beim Waffen-Designer."
 }

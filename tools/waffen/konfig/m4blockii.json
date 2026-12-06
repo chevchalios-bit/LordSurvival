@@ -288,5 +288,7 @@
   "animationen": "keine uebernommen (Izayo-M4-Clips ROT)",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
- "fremdmarken": "Colt M4, EOTech (Namen); Gravuren im Bild pruefen"
+ "fremdmarken": "Colt M4, EOTech (Namen); Gravuren im Bild pruefen",
+ "skala": 1.0,
+ "hinweis_skala": "Nicht skaliert: Modell 651 mm, Schaftlage unklar (M4 757/838 mm). Entscheidung beim Waffen-Designer."
 }

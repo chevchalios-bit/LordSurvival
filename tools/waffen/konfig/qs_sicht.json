@@ -14,7 +14,7 @@
   ],
   "A9": [
    true,
-   "Brünierter Stahl + Holzgriff, matt, kein Glühen."
+   "TA-Materialregel: Stahl grau-matt (Metall 0,75–0,9, Rauheit ≥0,42), Holz braun und nichtmetallisch, kein Chrom, kein Rosa, kein Glühen."
   ],
   "B3": [
    true,
@@ -22,11 +22,19 @@
   ],
   "B5": [
    true,
-   "Lauf MG34, Zweibein, Schalldämpfer je einzeln montiert; Gurtkasten links wie Vorbild."
+   "Lauf MG34 und Zweibein je einzeln montiert; Schalldämpfer QS-gesperrt (nicht gezeigt, bleibt im Modell). Gurtkasten links wie Vorbild."
   ],
   "B7": [
    true,
    "Ruhelage: Deckel zu, Gurtkasten dran, Spannhebel vorn."
+  ],
+  "S1": [
+   true,
+   "Korn mittig über der Kimme, beide auf der Laufachse (Kimme x -0,8 mm, Korn x -0,6 mm aus der Geometrie); Auge 6 mm über der Visierlinie, deshalb steht das Korn knapp über den Kimmenschultern."
+  ],
+  "S3": [
+   true,
+   "Gehäuse links 108 / rechts 105 (Mittelwert 0–255) im Anschlagbild, Schattenseite also weit über 35 %."
   ]
  },
  "g17gen5": {

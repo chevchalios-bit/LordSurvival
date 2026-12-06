@@ -111,6 +111,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
+ "skaliert": 0.8745,
+ "echtlaenge_m": 0.216,
+ "laenge_mod_m": 0.247,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8745), Bezug Colt M1911 Government (5-Zoll-Lauf): 216 mm; Lords Mod-Modell 247 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
  "rezepte": {
   "gunHandgunT2M1911": {
    "zeit_s": 80.0,
@@ -1533,8 +1537,8 @@
      "pos": "0.0000,-0.0091,0.1313",
      "pos_godot": [
       0.0,
-      -0.0091,
-      -0.1313
+      -0.00796,
+      -0.11482
      ]
     },
     {
@@ -1545,8 +1549,8 @@
      "active": "false",
      "pos_godot": [
       0.0,
-      -0.0091,
-      -0.1313
+      -0.00796,
+      -0.11482
      ]
     },
     {
@@ -1556,8 +1560,8 @@
      "pos": "0.0000,0.0139,0.1118",
      "pos_godot": [
       0.0,
-      0.0139,
-      -0.1118
+      0.01216,
+      -0.09777
      ]
     },
     {
@@ -1568,8 +1572,8 @@
      "active": "false",
      "pos_godot": [
       0.0,
-      0.0139,
-      -0.1118
+      0.01216,
+      -0.09777
      ]
     }
    ]

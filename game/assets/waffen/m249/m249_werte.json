@@ -114,6 +114,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
+ "skaliert": 0.9311,
+ "echtlaenge_m": 1.041,
+ "laenge_mod_m": 1.118,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9311), Bezug M249 mit festem Kolben: 1.041 mm; Lords Mod-Modell 1118 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,

@@ -128,6 +128,10 @@
  "zielen": {
   "zoom_fov": "50"
  },
+ "skaliert": 1.0,
+ "echtlaenge_m": null,
+ "laenge_mod_m": null,
+ "hinweis_skala": "Nicht skaliert: Modell 822 mm, Schaftlage unklar (SCAR-H 750 eingeklappt / 997 mm ausgezogen). Entscheidung beim Waffen-Designer.",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,

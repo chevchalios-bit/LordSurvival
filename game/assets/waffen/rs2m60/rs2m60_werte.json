@@ -103,6 +103,10 @@
  "zielen": {
   "zoom_fov": null
  },
+ "skaliert": 1.0,
+ "echtlaenge_m": 1.105,
+ "laenge_mod_m": 1.103,
+ "hinweis_skala": "Echtmass geprueft: M60: 1.105 mm; Lords Modell 1103 mm, nicht skaliert.",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,

@@ -460,5 +460,9 @@
   "FAL_Stock": "kunststoff",
   "FAL_Handguard": "kunststoff"
  },
- "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec)."
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
+ "skala": 1.0,
+ "echtlaenge_m": 1.09,
+ "laenge_mod_m": 1.083,
+ "hinweis_skala": "Echtmass geprueft: FN FAL: 1.090 mm, Abweichung unter 1 %; Lords Modell 1083 mm, nicht skaliert."
 }

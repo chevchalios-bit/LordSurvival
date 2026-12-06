@@ -107,6 +107,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
+ "skaliert": 1.0,
+ "echtlaenge_m": null,
+ "laenge_mod_m": null,
+ "hinweis_skala": "Nicht skaliert: Standardausstattung ohne Schaft (Modell 565 mm), Vergleich mit 757/838 mm nicht moeglich. Entscheidung beim Waffen-Designer.",
  "rezepte": {
   "gunMGT2M4Modular": {
    "zeit_s": 100.0,

@@ -110,6 +110,10 @@
  "zielen": {
   "zoom_fov": "50"
  },
+ "skaliert": 1.0,
+ "echtlaenge_m": 1.225,
+ "laenge_mod_m": 1.225,
+ "hinweis_skala": "Echtmass geprueft: SWD: 1.225 mm; Lords Modell 1225 mm, nicht skaliert.",
  "rezepte": {
   "gunRifleT3SVDDragunov": {
    "zeit_s": 120.0,
