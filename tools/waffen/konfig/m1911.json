@@ -458,28 +458,42 @@
  "laenge_mod_m": 0.247,
  "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8745), Bezug Colt M1911 Government (5-Zoll-Lauf): 216 mm; Lords Mod-Modell 247 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
  "drei_mass": {
-  "variante": "Colt M1911A1 Government (5″), Faktor 0,8745",
+  "variante": "Colt M1911 Government (.45 ACP) mit Mod-Teilen, Faktor 1,0 (nicht skaliert)",
   "baugruppen": [
    {
-    "name": "Lauf",
-    "mass": "Mündung bis Patronenlager (Näherung)",
-    "soll": 0.127,
-    "ist": 0.135,
-    "hinweis": "5″; Näherung bis Magazin-Oberkante vorn, ±6 %"
-   },
-   {
-    "name": "Gesamt",
+    "name": "Grundgehäuse (Rahmen + Schlitten)",
     "mass": "Länge",
     "soll": 0.216,
     "ist": 0.216,
-    "hinweis": "Ist aus dem Modell (Standardausstattung)"
+    "hinweis": "Government-Maß"
    },
    {
-    "name": "Griffstück mit Magazin",
+    "name": "Lauf mit Kompensator-Ansatz (Mod)",
+    "mass": "Mündung bis Patronenlager (Näherung)",
+    "soll": 0.127,
+    "ist": 0.135,
+    "hinweis": "Mod-Teil: ragt 2–4 mm vor den Schlitten, daher +6,3 %; Maßstab-Wächter: nicht skalieren"
+   },
+   {
+    "name": "Griffstück mit Magazin, ohne Nachtvisier",
     "mass": "Höhe",
     "soll": 0.14,
-    "ist": 0.147,
-    "hinweis": "Ist mit Visier und Magazinboden; Soll ohne Visier"
+    "ist": 0.146,
+    "hinweis": "Griffschalen (Mod) dicker/länger; innerhalb 5 %"
+   },
+   {
+    "name": "Nachtvisier (Mod)",
+    "mass": "Höhe gesamt mit Nachtvisier",
+    "soll": 0.14,
+    "ist": 0.151,
+    "hinweis": "Mod-Teil, +7,9 % nur durch das höhere Visier"
+   },
+   {
+    "name": "Griffschalen (Mod)",
+    "mass": "Form",
+    "soll": null,
+    "ist": null,
+    "hinweis": "Mod-Teil, eigene Form, kein Originalmaß"
    }
   ]
  }
