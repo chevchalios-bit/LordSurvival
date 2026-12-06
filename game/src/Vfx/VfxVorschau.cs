@@ -83,9 +83,9 @@ public partial class VfxVorschau : Node3D
             // QS: Nahaufnahmen 1600×900 – Halsstumpf, Armstumpf, Schrägansicht (Bildpunkte aus 09 auf die Figur zurückgerechnet)
             // QS F2: Nahaufnahmen 1600×900 direkt auf die Gelenke der Figuren (Skelett), Blick entlang der Schnittrichtung
             () => { StumpCam(1, "neck_01", "head", 0.42f, 0.0f, 1.3f); _wait = 4; Shot("09c_stumpf_hals_nah"); },
-            () => { AlongCam(2, "upperarm_r", "lowerarm_r", 0.42f, 0.5f); _wait = 4; Shot("09d_stumpf_arm_nah"); },
+            () => { StumpCam(2, "upperarm_r", "lowerarm_r", 0.55f, 0.9f, 0.6f); _wait = 4; Shot("09d_stumpf_arm_nah"); },
             () => { StumpCam(1, "neck_01", "head", 0.5f, 0.0f, 0.6f); _wait = 4; Shot("09e_stumpf_schraeg"); },
-            () => { AlongCam(2, "thigh_r", "calf_r", 0.5f, 0.6f); _wait = 4; Shot("09f_stumpf_bein_nah"); },
+            () => { AlongCam(2, "thigh_r", "calf_r", 0.6f, 0.3f); _wait = 4; Shot("09f_stumpf_bein_nah"); },
             () => { AlongCam(1, "lowerarm_l", "hand_l", 0.35f, 0.5f); _wait = 4; Shot("09g_stumpf_unterarm_nah"); _cam.Fov = 60; },
             () => { Look(new Vector3(-2.4f, 1.9f, 6.4f), new Vector3(-5.0f, 0.3f, 2.8f)); GoreFlug(); _wait = 12; Shot("11a_gore_teile_flug"); },
             () => { _wait = 60 * 5; Shot("11b_gore_teile_liegen"); GD.Print($"Teile {_vfx.PartsSpawned} aktiv {_vfx.ActiveParts} Lachen {_vfx.PartPools}"); },
@@ -218,8 +218,8 @@ public partial class VfxVorschau : Node3D
         const string fa = "res://assets/vfx/_test/gore_vat_test.glb";
         string f = ResourceLoader.Exists(fa) ? fa : "res://assets/vfx/_test/gore_koerper_bereiche.glb";
         if (!ResourceLoader.Exists(f)) return false;
-        string[] clips = { "gehen", "angriff", "schlurfen" };
-        float[] at = { 0.45f, 0.5f, 0.8f };
+        string[] clips = { "gehen", "angriff", "kriechen" };   // Figur 3 ohne Bein kriecht (VfxGore.MustCrawl): Stümpfe liegen waagerecht im Licht
+        float[] at = { 0.45f, 0.5f, 0.5f };
         var scene = GD.Load<PackedScene>(f);
         var shader = GD.Load<Shader>("res://assets/vfx/_test/gore_test.gdshader");
         int[] masks =

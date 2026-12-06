@@ -16,6 +16,8 @@ const int GORE_PARENT[12] = int[](11, 0, 11, 2, 11, 4, 10, 6, 10, 8, -1, -1);
 varying float g_blood;
 varying vec3 g_obj;
 varying float g_cap;   // 1 auf Stumpfkappen: Wundfläche wird prozedural gezeichnet (QS A32)
+varying vec2 g_hole;   // Öffnungen in der Kappe: COLOR.g (Tiefe 0–1), COLOR.b (Art)
+varying float g_creg;  // Bereich der Kappe (0 Hals … 9)
 
 float g_hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float g_noise(vec3 x) {
@@ -49,42 +51,76 @@ vec4 gore_vertex(float packed, inout vec3 vtx, vec4 col) {
 	return res;
 }
 
-// Wundfläche einer Stumpfkappe (QS P1): Schichten von außen nach innen – ausgefranster Hautrand, gelbliches Fett,
-// dunkles Muskelfleisch mit Fasern, mittig heller Knochen mit dunklem Mark; Rand radial abgedunkelt.
-// Alle Kappen des AAB-Modells liegen in UV auf derselben Scheibe (Mitte 0,421/0,098, Radius ≈ 0,09).
+// Wundfläche einer Stumpfkappe (QS P1 F2, Neubau 6.12.): Die Form steckt in der Geometrie (eingesunkenes Fleisch,
+// vorstehender Knochen), der Shader malt nur das Gewebe. Von außen nach innen: schmaler Hautsaum, fleckiges Unterhautfett,
+// Muskelbündel mit hellen Faszienlinien (Zellmuster, keine Ringe), Knochen mit Kortikalis und schwammigem Mark.
+// Öffnungen (Luft-/Speiseröhre, Rückenmarkkanal) kommen als eigene Scheiben: hole.x = 0 Fleisch … 0,55 Wand … 1 Lumen,
+// hole.y = Art (0 Luftröhre, 0,5 Speiseröhre, 1 Rückenmark). Alle Kappen liegen in UV auf derselben Scheibe.
 const vec2 GORE_CAP_C = vec2(0.421, 0.098);
 const float GORE_CAP_R = 0.088;
-void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, vec2 uv) {
+vec2 g_cell(vec2 p) {   // Abstand zur nächsten und zweitnächsten Zelle (Muskelbündel), x = F1, y = F2
+	vec2 ip = floor(p); vec2 fp = fract(p); float f1 = 8.0, f2 = 8.0;
+	for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+		vec2 o = vec2(float(x), float(y));
+		vec2 h = vec2(g_hash(vec3(ip + o, 1.7)), g_hash(vec3(ip + o, 4.3)));
+		float d = length(o + h * 0.8 + 0.1 - fp);
+		if (d < f1) { f2 = f1; f1 = d; } else if (d < f2) { f2 = d; }
+	}
+	return vec2(f1, f2);
+}
+void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, vec2 uv, vec2 hole, float creg) {
 	vec2 d = (uv - GORE_CAP_C) / GORE_CAP_R;
-	// konzentrisch (QS): nur der Abstand zur Mitte zählt, Rand nur leicht unruhig, nichts ragt über den Rand
-	float r = min(length(d) + (g_noise(gp * 70.0) - 0.5) * 0.03, 1.0);   // neue Kappen: Rand = 1, Ringe 0,95/0,78/0,58/0,38, Knochen 0,22
 	float n = g_fbm(gp * 38.0);
-	float fib = g_noise(vec3(gp.x * 90.0, gp.y * 12.0, gp.z * 90.0));
-	vec3 muscle = mix(vec3(0.022, 0.0045, 0.0035), vec3(0.048, 0.009, 0.007), n * 0.6 + fib * 0.4);
-	vec3 fat = mix(vec3(0.11, 0.06, 0.035), vec3(0.17, 0.11, 0.06), n);   // dünn, blutig überzogen, kein gelber Ring
-	vec3 skin = mix(vec3(0.075, 0.016, 0.012), vec3(0.17, 0.11, 0.07), smoothstep(0.965, 0.998, r + (n - 0.5) * 0.04));   // nur ein schmaler, unruhiger Hautsaum, davor blutgetränkt
-	vec3 bone = mix(vec3(0.20, 0.16, 0.11), vec3(0.27, 0.22, 0.15), n);   // blutverschmiert, kein Weiß   // blutverschmiert, nicht weiß
-	vec3 marrow = vec3(0.06, 0.012, 0.008);
-	// Tiefe ohne Geometrie: Hautrand liegt höher (Schatten innen davor), Muskel quillt leicht, Knochen steht vor
-	// (helle Oberkante, dunkle Fuge rundherum). Licht grob von oben (UV-y klein = oben).
-	float br = 0.215 + g_noise(gp * 25.0) * 0.02;   // vorstehender Knochen (Kappe neu, VFX 6.12.) reicht bis r≈0.24
-	vec3 c = muscle * (0.85 + 0.35 * (1.0 - smoothstep(0.3, 0.75, r)));                  // Mitte gewölbt, heller
-	c = mix(c, fat, smoothstep(0.84, 0.88, r) * (1.0 - smoothstep(0.92, 0.95, r)) * smoothstep(0.35, 0.65, g_fbm(gp * 60.0)) * 0.7);
-	c = mix(c, skin, smoothstep(0.93, 0.96, r));
-		c *= mix(1.0, 0.35, smoothstep(br, br + 0.04, r) * (1.0 - smoothstep(br + 0.04, br + 0.12, r)));   // Fuge um den Knochen
-	float lit = clamp(0.75 - d.y * 0.6, 0.4, 1.2);                                         // Knochen: Oberkante heller
-	c = mix(c, bone * lit, 1.0 - smoothstep(br - 0.03, br, r));
-	c = mix(c, marrow, (1.0 - smoothstep(0.045, 0.07, r)) * 0.8);
-	float clot = smoothstep(0.58, 0.72, g_fbm(gp * 11.0 + 7.7)) * step(br + 0.1, r) * (1.0 - step(0.7, r));
-	c = mix(c, vec3(0.018, 0.002, 0.002), clot * 0.7);
+	float r = min(length(d) + (n - 0.5) * 0.04, 1.0);
+	// Muskel: Bündel als Zellen, jede etwas anders getönt; dazwischen dünne helle Faszie; feine Faserpunkte
+	vec2 wd = d * 3.4 + vec2(creg * 3.1, creg * 1.7) + (vec2(g_noise(gp * 21.0), g_noise(gp * 21.0 + 5.0)) - 0.5) * 0.7;   // verzerrt: Bündel ungleich groß
+	vec2 cl = g_cell(wd);
+	float fascia = (1.0 - smoothstep(0.012, 0.045, cl.y - cl.x)) * (0.45 + 0.55 * g_noise(gp * 45.0));
+	float tint = g_noise(vec3(wd * 1.3, 2.0));
+	float fib = g_noise(gp * 260.0);
+	vec3 muscle = mix(vec3(0.12, 0.020, 0.015), vec3(0.20, 0.032, 0.024), tint * 0.6 + n * 0.4);   // dunkel, leicht bräunlich (Zombie)
+	muscle *= 0.82 + fib * 0.3;
+	vec3 c = mix(muscle, vec3(0.28, 0.14, 0.11), fascia * 0.4);
+	// Unterhautfett: unregelmäßig dicke, blutig überzogene Schicht unter der Haut
+	float fatW = 0.02 + g_noise(gp * 30.0) * 0.045;
+	float fat = smoothstep(0.93 - fatW - 0.02, 0.93 - fatW, r) * (1.0 - smoothstep(0.935, 0.955, r));
+	c = mix(c, mix(vec3(0.27, 0.17, 0.08), vec3(0.18, 0.08, 0.04), n), fat * 0.6);
+	// Hautsaum
+	c = mix(c, mix(vec3(0.22, 0.14, 0.10), vec3(0.30, 0.20, 0.14), n), smoothstep(0.955, 0.985, r));
+	// Knochen: Kortikalis (elfenbein, blutverschmiert) und Markraum (Röhrenknochen dunkelrot, Wirbelkörper schwammig hell)
+	float br = 0.205 + g_noise(gp * 25.0) * 0.02;
+	float isBone = 1.0 - smoothstep(br - 0.012, br + 0.004, r);
+	float mr = 0.12 + (g_noise(gp * 55.0) - 0.5) * 0.04;
+	float isMarrow = 1.0 - smoothstep(mr - 0.015, mr + 0.01, r);
+	float spongy = g_noise(gp * 420.0);
+	vec3 cortex = mix(vec3(0.31, 0.24, 0.16), vec3(0.22, 0.14, 0.09), n);
+	vec3 marrow = (creg < 0.5) ? mix(vec3(0.34, 0.19, 0.13), vec3(0.22, 0.09, 0.06), spongy)       // Wirbelkörper: Spongiosa
+	                           : mix(vec3(0.16, 0.035, 0.025), vec3(0.24, 0.09, 0.05), spongy);    // Mark
+	vec3 boneC = mix(cortex, marrow, isMarrow);
+	boneC *= mix(1.0, 0.55, smoothstep(0.55, 0.8, g_fbm(gp * 18.0 + 3.0)) * 0.7);   // Blutflecken auf dem Knochen
+	c = mix(c, boneC, isBone);
+	// geronnenes Blut in Flecken, nicht auf dem Knochen
+	float clot = smoothstep(0.6, 0.75, g_fbm(gp * 11.0 + 7.7)) * (1.0 - isBone) * (1.0 - smoothstep(0.9, 0.95, r));
+	c = mix(c, vec3(0.07, 0.008, 0.006), clot * 0.75);
+	// Öffnungen
+	if (hole.x > 0.02) {
+		vec3 wall = hole.y < 0.25 ? vec3(0.24, 0.16, 0.13)        // Luftröhre: Knorpelring
+		          : hole.y < 0.75 ? vec3(0.16, 0.04, 0.035)        // Speiseröhre: Schleimhaut
+		                          : vec3(0.26, 0.19, 0.13);       // Wirbelbogen um den Kanal
+		vec3 lumen = hole.y > 0.75 ? mix(vec3(0.035, 0.008, 0.006), vec3(0.26, 0.19, 0.16), smoothstep(0.9, 0.98, hole.x))   // Rückenmark im dunklen Kanal
+		                           : vec3(0.03, 0.006, 0.005);
+		c = mix(c, wall, smoothstep(0.15, 0.55, hole.x) * 0.85);
+		c = mix(c, lumen, smoothstep(0.6, 0.9, hole.x));
+		clot *= 1.0 - smoothstep(0.1, 0.5, hole.x);
+	}
 	albedo = c;
-	float isBone = 1.0 - smoothstep(br - 0.03, br, r);
-	rough = mix(mix(0.5, 0.7, clot), 0.55, isBone);
-	spec = mix(0.28, 0.4, isBone);
+	// matt: angetrocknetes Fleisch, nur Gerinnsel und frische Stellen seidig
+	rough = mix(mix(0.78, 0.55, clot), 0.68, isBone);
+	spec = mix(0.22, 0.3, isBone);
 }
 
-void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, float gb, float cap, vec2 uv) {
-	if (cap > 0.5) { gore_wound(albedo, rough, spec, gp, uv); return; }
+void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, float gb, float cap, vec2 uv, vec2 hole, float creg) {
+	if (cap > 0.5) { gore_wound(albedo, rough, spec, gp, uv, hole, creg); return; }
 	if (gb <= 0.005) return;
 	// QS P2: Blut sitzt örtlich um Wunden (Hals/Brust vorn, wohin Schläge meist gehen) und läuft nach unten;
 	// die Kleidung bleibt sonst in ihrer Farbe. Mehr Blut = größerer Bereich und längere Läufe, nie flächig.
@@ -113,6 +149,6 @@ void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 
 	spec = mix(spec, 0.35, b * wet);
 }
 
-#define GORE_VERTEX { vec4 _gv = gore_vertex(INSTANCE_CUSTOM.a, VERTEX, COLOR); g_obj = _gv.xyz; g_blood = _gv.w; g_cap = gore_is_cap(COLOR); }
-// Kappen: Fächernetz würde in Tortenstücken schattieren → Normale fast zur Kamera, Normalkarte neutral (QS 09)
-#define GORE_FRAGMENT gore_fragment(ALBEDO, ROUGHNESS, SPECULAR, g_obj, g_blood, g_cap, UV); if (g_cap > 0.5) { NORMAL = normalize(mix(NORMAL, vec3(0.0, 0.0, 1.0), 0.85)); NORMAL_MAP = vec3(0.5, 0.5, 1.0); }
+#define GORE_VERTEX { vec4 _gv = gore_vertex(INSTANCE_CUSTOM.a, VERTEX, COLOR); g_obj = _gv.xyz; g_blood = _gv.w; g_cap = gore_is_cap(COLOR); g_hole = COLOR.gb; g_creg = float(int(COLOR.r * 255.0 + 0.5) - 16); }
+// Kappen: echte Geometrie (Neubau 6.12.) → echte Normale; Körper-Normal-/AO-Karte gilt auf der Kappen-UV nicht
+#define GORE_FRAGMENT gore_fragment(ALBEDO, ROUGHNESS, SPECULAR, g_obj, g_blood, g_cap, UV, g_hole, g_creg); if (g_cap > 0.5) { NORMAL_MAP = vec3(0.5, 0.5, 1.0); AO = 1.0; }
