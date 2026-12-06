@@ -20,7 +20,15 @@ public static class AudioTest
         Try("Klang: Donner nach Entfernung und Laufzeit d/343", Thunder);
         Try("Klang: Schrittschlüssel nach Tempo", Steps);
         Try("Klang: Varianten ohne Wiederholung, fehlender Schlüssel still", Bank);
+        Try("Klang: Blitzhelligkeit nach Entfernung", Flash);
         return res;
+    }
+
+    static (bool, string) Flash()
+    {
+        float a = AudioHub.FlashForDistance(300), b = AudioHub.FlashForDistance(2000), c = AudioHub.FlashForDistance(9000);
+        bool ok = a == 1f && b < a && b > c && c == 0.25f;
+        return (ok, $"300 m {a:0.00}, 2 km {b:0.00}, 9 km {c:0.00}");
     }
 
     static readonly string[] Rain = { "regen_leicht_loop", "regen_mittel_loop", "regen_stark_loop" };

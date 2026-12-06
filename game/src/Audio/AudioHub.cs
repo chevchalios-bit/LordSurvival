@@ -71,6 +71,19 @@ public partial class AudioHub : Node
     /// <summary>Blitz ohne Ort (EnvController-Blitzlicht): Entfernung nach Gewitterstärke 0..1 gewürfelt.</summary>
     public void LightningRandom(float strength) => Weather.Lightning(Weather.RandomStrikeDistance(strength));
 
+    /// <summary>Blitz mit Donner: wählt Entfernung, plant den Donner (Laufzeit d/343) und gibt die Blitzhelligkeit 0,25–1 zurück
+    /// (nah = hell). Für EnvController: <c>_flash = AudioHub.Strike(0.8f);</c> Ohne AudioHub nur Helligkeit 1.</summary>
+    public static float Strike(float strength)
+    {
+        var h = Instance; if (h == null) return 1f;
+        float d = h.Weather.RandomStrikeDistance(strength);
+        h.Weather.Lightning(d);
+        return FlashForDistance(d);
+    }
+
+    /// <summary>Blitzhelligkeit nach Entfernung: ≤500 m voll, 6 km und mehr 0,25 (Wetterleuchten).</summary>
+    public static float FlashForDistance(float d) => Mathf.Clamp(1f - (d - 500f) / 7300f, 0.25f, 1f);
+
     // ---------- Schritte ----------
     /// <summary>Untergrundnamen von Main.SurfaceUnderPlayer() (Spiel-Thread).</summary>
     public static readonly string[] Surfaces = { "beton", "holz", "metall", "ziegel", "erde", "gras", "laub", "kies", "sand", "asphalt", "wasser", "schlamm", "schnee", "teppich", "fliese", "stein" };
