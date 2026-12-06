@@ -565,7 +565,7 @@ public sealed partial class WorldGen
         }
     }
 
-    private static List<Vector2> Simplify(List<Vector2> p, float tol)
+    private List<Vector2> Simplify(List<Vector2> p, float tol)
     {
         if (p.Count < 3) return p;
         var keep = new bool[p.Count];
@@ -581,7 +581,7 @@ public sealed partial class WorldGen
                 float d = p[k].DistanceTo(p[a] + ab * t);
                 if (d > best) { best = d; bi = k; }
             }
-            if (best > tol) { keep[bi] = true; Rec(a, bi); Rec(bi, b); }
+            if (bi >= 0 && (best > tol || CutsRidge(p[a], p[b]))) { keep[bi] = true; Rec(a, bi); Rec(bi, b); }   // kein Abkürzen durch Bergsporne (2.5)
         }
         Rec(0, p.Count - 1);
         var res = new List<Vector2>();
@@ -625,7 +625,7 @@ public sealed partial class WorldGen
                     if (st != null && st != sa && st != sb) return false;
                     if (MathF.Abs(q.X) > Half - 60f || MathF.Abs(q.Y) > Half - 60f) return false;
                 }
-                return true;
+                return !CutsRidge(a, b);
             }
             // die enge Ecke selbst entfernen, sonst einen Nachbarn (verlängert die Kanten an der Ecke)
             if (Removable(worst)) res.RemoveAt(worst);
@@ -634,6 +634,24 @@ public sealed partial class WorldGen
             else fixedPts.Add(res[worst]);
         }
         return res;
+    }
+
+    /// <summary>
+    /// ls-gen-2.5: würde die gerade Verbindung a→b einen Bergsporn anschneiden (Gelände mehr als 18 m über der
+    /// Verbindungslinie)? Dann darf das Glätten die Ecke nicht abkürzen, sonst entsteht ein senkrechter Einschnitt
+    /// (QS Runde 4: „Kerbtal“ neben dem Hauptgipfel war die Autobahn 270 m tief im Fels). Alte Welten: nie.
+    /// </summary>
+    private bool CutsRidge(Vector2 a, Vector2 b)
+    {
+        if (Land == null) return false;
+        float ha = Height(a.X, a.Y), hb = Height(b.X, b.Y);
+        int steps = Math.Max(2, (int)(a.DistanceTo(b) / 8f));
+        for (int t = 1; t < steps; t++)
+        {
+            float u = t / (float)steps; var q = a.Lerp(b, u);
+            if (Height(q.X, q.Y) > ha + (hb - ha) * u + 18f) return true;
+        }
+        return false;
     }
 
     /// <summary>Restliche enge Bögen (wo eine Ecke wegen eines Ortes bleiben musste) behutsam aufweiten, ohne in Orte zu rücken.</summary>
@@ -654,6 +672,7 @@ public sealed partial class WorldGen
                 // auf der Trasse entfallen danach ohnehin (Weiler, Hof, Hütte, Waldhaus, Raststätte)
                 else if (blk != null && blk.Type is not (SettlementType.Hamlet or SettlementType.Farm or SettlementType.Hut or SettlementType.ForestHouse or SettlementType.RestStop)
                          && np.DistanceTo(blk.Pos) < p[k].DistanceTo(blk.Pos)) continue;
+                if (Land != null && (CutsRidge(p[k - 1], np) || CutsRidge(np, p[k + 1]))) continue;
                 p[k] = np; any = true;
             }
             if (!any) break;

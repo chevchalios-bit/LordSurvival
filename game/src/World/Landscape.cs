@@ -742,6 +742,7 @@ public sealed class Landscape
     /// Feinrelief im Gebirge (Grate, Rinnen, Rippen, Felsstufen), gleich für Spielgelände (2-m-Raster) und Karte,
     /// damit die Übersicht zeigt, was im Spiel steht. h = Grundhöhe an der Stelle (für die Felsstufen).
     /// </summary>
+    float _hTop = -1f;
     public float RockDetail(float x, float z, float h)
     {
         float m = MountainAt(x, z);
@@ -754,9 +755,19 @@ public sealed class Landscape
         float g3 = 1f - MathF.Abs(_detail.Get(x * 0.03f + 17.3f, z * 0.03f - 4.1f));
         float a = Smooth(0.12f, 0.5f, m);   // schon an den unteren Flanken kräftig, nicht erst am Grat
         d += a * (g1 * g1 * 52f - 20f) + a * (g2 * g2 * 16f - 6f) + a * (g3 * g3 * 5f - 2f);
+        // Gipfelzone: scharfe Grate, Zacken und Scharten statt glatter Kuppe (QS Runde 4)
+        if (_hTop < 0) { float t = 0; foreach (var v in H) t = MathF.Max(t, v); _hTop = t; }
+        float s = Smooth(0.45f, 0.85f, m) * Smooth(_hTop * 0.55f, _hTop * 0.85f, h);   // obere Gipfelzone, je Welt nach ihrer Gipfelhöhe
+        if (s > 0f)
+        {
+            // breite Grate (~200 m) mit Scharten, dazu kleine Zacken; keine Felsnadeln
+            float g4 = 1f - MathF.Abs(_ridge2.Get(wx * 0.005f + 41f, wz * 0.005f - 9f));
+            float g5 = 1f - MathF.Abs(_detail.Get(wx * 0.018f - 7f, wz * 0.018f + 23f));
+            d += s * (g4 * g4 * 24f - 10f) + s * (g5 * g5 * 7f - 3f);
+        }
         // Felsstufen: in hohen Lagen terrassenartige Abbrüche (gequantelte Höhe weich gemischt)
         float hh = h + d, step = 9f, q = MathF.Floor(hh / step) * step, f = (hh - q) / step;
-        d += (q + step * f * f * f - hh) * 0.5f * a * m;
+        d += (q + step * f * f * (3f - 2f * f) * 0.5f + step * f * 0.5f - hh) * 0.35f * a * m;   // weiche Stufen (keine senkrechten Sägezähne)
         return d;
     }
     public float WaterAt(float x, float z) => Sample(Fill, x, z);

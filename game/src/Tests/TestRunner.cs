@@ -44,6 +44,8 @@ public static class TestRunner
         Report.AppendLine("|---|---|---|");
 
         var sw = Stopwatch.StartNew();
+        Run(RoadCutTest);
+        Run(FarTownsOnHullTest);
         Run(SeedDeterminism);
         Run(SettlementReport);
         Run(HordeDistribution);
@@ -103,6 +105,64 @@ public static class TestRunner
         return _fail == 0;
     }
 
+    // ls-gen-2.5 (QS Runde 4): Straßen schneiden keine Bergsporne an (kein senkrechter Schlitz im Fels)
+    private static void RoadCutTest()
+    {
+        var lines = new List<string>(); bool ok = true;
+        foreach (var seed in new[] { "C3", "LORD-16", "B2", "E5", "F6", "K9" })
+        {
+            var ww = new WorldGen(new WorldConfig { Seed = seed });
+            float worst = 0; Vector2 wp = default;
+            foreach (var r in ww.Roads.Where(r => r.Class is RoadClass.Autobahn or RoadClass.Bundesstrasse or RoadClass.Landstrasse))
+                for (int i = 1; i < r.Points.Count - 1; i++)
+                {
+                    var dir = (r.Points[i + 1] - r.Points[i - 1]).Normalized(); var side = new Vector2(-dir.Y, dir.X);
+                    float hw = r.Width / 2 + 20f, ry = ww.Height(r.Points[i].X, r.Points[i].Y);
+                    float cut = MathF.Min(ww.Height(r.Points[i].X + side.X * hw, r.Points[i].Y + side.Y * hw), ww.Height(r.Points[i].X - side.X * hw, r.Points[i].Y - side.Y * hw)) - ry;
+                    if (cut > worst) { worst = cut; wp = r.Points[i]; }
+                }
+            lines.Add($"{seed} {worst:0} m");
+            if (worst > 35f) ok = false;
+        }
+        Check("Straßen ohne tiefe Einschnitte (beidseitig ≤ 35 m über der Fahrbahn, 20 m neben dem Rand)", ok, string.Join(", ", lines));
+    }
+    // QS Runde 4 (P1 Beta 0.40): ferne Orte schweben nicht. Die Fernhülle zeigt in der Ferne die genaue Höhe der groben
+    // Stufe; unter jedem Gebäude (Ecken und Mitte) weicht sie höchstens 0,5 m vom Gelände ab, auf dem das Gebäude steht.
+    private static void FarTownsOnHullTest()
+    {
+        var seeds = new[] { "LORD-16", "A1", "B2", "C3", "D4", "E5", "F6", "G7", "H8", "K9", "M10", "N11", "P12", "Q13", "R14", "S15", "T16", "U17", "V18", "W19" };
+        float worstAll = 0; string where = ""; int nb = 0; var bad = new List<string>(); var lines = new List<string>();
+        foreach (var seed in seeds)
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            float worst = 0;
+            foreach (var st in w.Settlements)
+                foreach (var b in st.Buildings)
+                {
+                    nb++;
+                    var f = b.Footprint;
+                    foreach (var p in new[] { f.Position, f.End, new Vector2(f.Position.X, f.End.Y), new Vector2(f.End.X, f.Position.Y), b.Center })
+                    {
+                        float gnd = w.Height(p.X, p.Y);   // > 0: Gebäude über Fernhülle bzw. mittlerer/grober Detailstufe
+                        float gap = MathF.Max(gnd - TerrainManager.FarHullExactAt(w, p.X, p.Y), MathF.Max(gnd - TerrainManager.LodHeightAt(w, 4, p.X, p.Y), gnd - TerrainManager.LodHeightAt(w, 8, p.X, p.Y)));
+                        if (gap > worst) worst = gap;
+                        if (gap > worstAll) { worstAll = gap; where = $"{seed} {st.Name} {p.X:0},{p.Y:0}"; }
+                    }
+                }
+            if (worst > 0.5f) bad.Add($"{seed} {worst:0.00} m");
+            var gaps = new List<float>();
+            foreach (var st in w.Settlements) foreach (var b in st.Buildings)
+            {
+                var f = b.Footprint; float g = -99;
+                foreach (var p in new[] { f.Position, f.End, new Vector2(f.Position.X, f.End.Y), new Vector2(f.End.X, f.Position.Y), b.Center })
+                    g = MathF.Max(g, w.Height(p.X, p.Y) - TerrainManager.FarHullExactAt(w, p.X, p.Y));
+                gaps.Add(g);
+            }
+            gaps.Sort(); if (gaps.Count > 0) lines.Add($"{seed} p99 {gaps[(int)(gaps.Count * 0.99f)]:0.00} min {gaps[0]:0.00}");
+        }
+        Check("Ferne Orte schweben nicht (Gelände unter Gebäuden höchstens 0,5 m über Fernhülle und groben Detailstufen 8/16 m, 20 Seeds)", bad.Count == 0,
+            $"{nb} Gebäude, größter Abstand nach oben {worstAll:0.00} m ({where}); je Seed 99 % / tiefstes Einsinken: " + string.Join(", ", lines) + (bad.Count > 0 ? "; zu groß: " + string.Join(", ", bad) : ""));
+    }
     private static void Run(Action a)
     {
         // Einzelne Tests: Umgebungsvariable LS_TEST=Name1,Name2 (nur zur Fehlersuche)
