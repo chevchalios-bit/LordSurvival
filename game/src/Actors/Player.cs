@@ -107,6 +107,15 @@ public partial class Player : CharacterBody3D
 
     public void Noise(float radius, float seconds) { _noiseBoost = radius; _noiseBoostT = seconds; OnNoise?.Invoke(radius, seconds); }
 
+    /// <summary>Wasserspiegel an einer Stelle (NaN = kein Gewässer), von Main gesetzt.</summary>
+    public Func<float, float, float> WaterLevel;
+    public const float BreathMax = 30f;
+    /// <summary>Atemluft in Sekunden (Kapitel 02 Bewegung): sinkt unter Wasser, bei 0 gibt es Schaden.</summary>
+    public float Breath = BreathMax;
+    public bool Swimming, HeadUnder;
+    public float WaterDepthAtFeet;
+    private float _drownMsg;
+
     public override void _PhysicsProcess(double delta)
     {
         float dt = (float)delta;
@@ -146,6 +155,20 @@ public partial class Player : CharacterBody3D
             return;
         }
 
+        // Wasser: Waten bremst, ab Brusttiefe schwimmen (Kapitel 02: Schwimmen, Atemluft, Traglast, Ausdauer)
+        float wl = WaterLevel?.Invoke(GlobalPosition.X, GlobalPosition.Z) ?? float.NaN;
+        WaterDepthAtFeet = float.IsNaN(wl) ? 0f : MathF.Max(0f, wl - GlobalPosition.Y);
+        Swimming = WaterDepthAtFeet > 1.3f;
+        HeadUnder = !float.IsNaN(wl) && Cam.GlobalPosition.Y < wl - 0.05f;
+        if (HeadUnder) Breath -= dt; else Breath = MathF.Min(BreathMax, Breath + dt * 6f);
+        if (Breath <= 0f)
+        {
+            Breath = 0f; Surv.Damage(6f * dt);
+            if (_drownMsg <= 0) { _drownMsg = 4f; Message?.Invoke("Keine Luft mehr! Nach oben!"); }
+        }
+        if (_drownMsg > 0) _drownMsg -= dt;
+        if (Swimming) { SwimStep(dt, wish, wl); return; }
+
         bool crouchKey = Input.IsActionPressed("ducken");
         if (Input.IsActionJustPressed("ducken")) _rollWindow = 0.35f;
         bool onFloor = IsOnFloor();
@@ -162,8 +185,10 @@ public partial class Player : CharacterBody3D
         }
         SetCrouch(crouchKey || _slideT > 0);
 
+        if (WaterDepthAtFeet > 0.6f) _sprinting = false;
         float speed = _crouch ? 2.2f : _sprinting ? 7.2f : 4.4f;
         speed *= 1f - 0.55f * enc;
+        if (WaterDepthAtFeet > 0.2f) speed *= MathF.Max(0.4f, 1f - (WaterDepthAtFeet - 0.2f) * 0.55f);   // Waten
         if (Surv.Has(EffectType.Sprain)) speed *= 0.8f;
         if (Surv.Has(EffectType.Fracture)) { speed *= 0.55f; _sprinting = false; }
 
@@ -216,6 +241,37 @@ public partial class Player : CharacterBody3D
         KeepInWorld();
         if (Input.IsActionJustPressed("angriff") && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
     }
+
+    /// <summary>Schwimmen: Auftrieb hält den Kopf über Wasser, Ducken taucht, Springen steigt auf. Gepäck und Erschöpfung ziehen nach unten.</summary>
+    private void SwimStep(float dt, Vector3 wish, float wl)
+    {
+        _sprinting = false; _slideT = 0; SetCrouch(false);
+        float enc = Inv.Encumbrance;
+        bool moving = wish.LengthSquared() > 0.01f;
+        bool fast = Input.IsActionPressed("sprinten") && Surv.Stamina > 5f;
+        // Ausdauer: Schwimmen kostet ständig, schnelles Schwimmen und Gepäck mehr
+        Surv.Stamina = MathF.Max(0f, Surv.Stamina - dt * ((moving ? (fast ? 6f : 2.5f) : 1f) * (1f + 1.5f * enc)));
+        float speed = (fast ? 3.3f : 2.3f) * (1f - 0.6f * enc);
+        var vel = Velocity;
+        var h = new Vector3(vel.X, 0, vel.Z).Lerp(wish * speed, Math.Clamp(4f * dt, 0, 1));
+        float target = wl - 1.4f - enc * 0.9f - (Surv.Stamina <= 0.5f ? 0.7f : 0f);
+        if (Input.IsActionPressed("ducken")) vel.Y = -1.3f;                       // tauchen
+        else if (Input.IsActionPressed("springen"))
+        {
+            if (Input.IsActionJustPressed("springen") && TryLedge(1.4f)) return;  // am Ufer hinaus
+            vel.Y = GlobalPosition.Y < target + 0.25f ? 1.6f : (target + 0.25f - GlobalPosition.Y) * 3f;
+        }
+        else vel.Y = Mathf.Lerp(vel.Y, (target - GlobalPosition.Y) * 2.2f, Math.Clamp(dt * 4f, 0, 1));
+        vel.X = h.X; vel.Z = h.Z;
+        Velocity = vel;
+        MoveAndSlide();
+        _wasOnFloor = true; _prevVy = 0;   // im Wasser kein Fallschaden
+        var cp = Cam.Position; cp.Y = Mathf.Lerp(cp.Y, 1.66f, Math.Clamp(dt * 8f, 0, 1)); Cam.Position = cp;
+        if (moving && _swimNoise <= 0) { _swimNoise = 0.8f; Noise(fast ? 12f : 7f, 0.5f); }
+        if (_swimNoise > 0) _swimNoise -= dt;
+        KeepInWorld();
+    }
+    private float _swimNoise;
 
     private void SetCrouch(bool c)
     {
@@ -375,18 +431,23 @@ public partial class Player : CharacterBody3D
         if (moved) GlobalPosition = p;
     }
 
-    /// <summary>Ungefiltertes Wasser trinken: Durst +30, jedes dritte Mal etwa Ruhr.</summary>
-    public void DrinkRaw()
+    /// <summary>Ungefiltertes Wasser trinken (Kapitel 02: Wasserquellen unterschiedlich): Brunnen Durst +30, Ruhr 33 %; Teich Durst +25, Ruhr 50 %.
+    /// Die Flasche bleibt leer zurück.</summary>
+    public void DrinkRaw(string id = "brunnenwasser")
     {
-        if (!Inv.Take("brunnenwasser")) return;
-        Surv.Water = MathF.Min(100, Surv.Water + 30);
-        if (GD.Randf() < 0.33f) { Surv.Add(EffectType.Dysentery, 240f, "ungefiltertes Wasser", 1); Message?.Invoke("Brunnenwasser getrunken. Der Magen rebelliert: Ruhr."); }
-        else Message?.Invoke("Brunnenwasser getrunken. Durst +30. Abkochen am Lagerfeuer wäre sicherer.");
+        if (!Inv.Take(id)) return;
+        Inv.Add("leere_flasche", 1);
+        bool pond = id == "teichwasser";
+        string name = pond ? "Teichwasser" : "Brunnenwasser";
+        float gain = pond ? 25f : 30f;
+        Surv.Water = MathF.Min(100, Surv.Water + gain);
+        if (GD.Randf() < (pond ? 0.5f : 0.33f)) { Surv.Add(EffectType.Dysentery, 240f, pond ? "Teichwasser" : "ungefiltertes Wasser", 1); Message?.Invoke($"{name} getrunken. Der Magen rebelliert: Ruhr."); }
+        else Message?.Invoke($"{name} getrunken. Durst +{gain:0}. Abkochen am Lagerfeuer wäre sicherer.");
     }
 
     /// <summary>Schnellleiste (Kapitel 06): 6 Plätze, frei belegbar im Rucksack.</summary>
     public string[] Quick = { "konserve", "wasser", "verband", "schiene", null, null };
-    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "verband", "schiene", "antibiotika" };
+    public static readonly string[] Usable = { "eintopf", "konserve", "wasser", "brunnenwasser", "teichwasser", "verband", "schiene", "antibiotika" };
 
     /// <summary>Taste 1–6: belegten Gegenstand benutzen (Essen ersetzt Konserve durch Eintopf, wenn vorhanden).</summary>
     public void Consume(int slot)
@@ -410,11 +471,12 @@ public partial class Player : CharacterBody3D
                 else Message?.Invoke("Keine Konserve dabei.");
                 break;
             case "wasser":
-                if (Inv.Take("wasser")) { Surv.Water = MathF.Min(100, Surv.Water + 40); Message?.Invoke("Wasser getrunken. Durst +40."); }
+                if (Inv.Take("wasser")) { Inv.Add("leere_flasche", 1); Surv.Water = MathF.Min(100, Surv.Water + 40); Message?.Invoke("Wasser getrunken. Durst +40."); }
                 else Message?.Invoke("Kein Wasser dabei.");
                 break;
             case "brunnenwasser":
-                if (Inv.Count("brunnenwasser") > 0) DrinkRaw(); else Message?.Invoke("Kein Brunnenwasser dabei.");
+            case "teichwasser":
+                if (Inv.Count(id) > 0) DrinkRaw(id); else Message?.Invoke($"Kein {Inventory.Defs[id].Name} dabei.");
                 break;
             case "verband":
                 if (!Surv.Has(EffectType.Bleeding)) { Message?.Invoke("Keine Blutung zu behandeln."); break; }

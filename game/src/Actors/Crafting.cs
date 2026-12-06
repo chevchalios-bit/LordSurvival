@@ -48,6 +48,7 @@ public static class Craft
         new("lagerfeuer", "Lagerfeuer (Bausatz)", StationKind.Hand, new[] { ("holz", 4), ("stein", 3) }, ("lagerfeuer", 1), 20, null, "Stationen"),
         new("werkbank", "Werkbank (Bausatz)", StationKind.Hand, new[] { ("holz", 10), ("schrott", 6) }, ("werkbank", 1), 60, null, "Stationen"),
         // Lagerfeuer (Holz ist zugleich Brennstoff)
+        new("abkochen_teich", "Teichwasser abkochen", StationKind.Lagerfeuer, new[] { ("teichwasser", 1) }, ("wasser", 1), 25, null, "Versorgung", "kochtopf"),
         new("abkochen", "Wasser abkochen", StationKind.Lagerfeuer, new[] { ("brunnenwasser", 1) }, ("wasser", 1), 20, null, "Versorgung", "kochtopf"),
         new("eintopf", "Eintopf", StationKind.Lagerfeuer, new[] { ("konserve", 2), ("wasser", 1) }, ("eintopf", 1), 30, null, "Versorgung", "kochtopf"),
         new("holzkohle", "Holzkohle", StationKind.Lagerfeuer, new[] { ("holz", 3) }, ("holzkohle", 2), 45, null, "Brennstoffe"),

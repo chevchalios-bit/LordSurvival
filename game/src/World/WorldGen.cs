@@ -148,7 +148,12 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-1.9";
+    public const string GeneratorVersion = "ls-gen-2.0";
+    /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
+    public string Generator = GeneratorVersion;
+    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0" };
+    /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
+    public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
@@ -451,7 +456,8 @@ public sealed partial class WorldGen
         Cfg = cfg;
         Half = cfg.Size * 0.5f;
         N = (int)(cfg.Size / Cell) + 1;
-        SeedHash = Rng.Hash(cfg.Seed + "|" + WorldConfig.GeneratorVersion + "|" + cfg.Size);
+        // ls-gen-2.0 ergänzt nur Gewässer: Grundwelt (Gelände, Orte, Straßen, Anlagen) bleibt die von ls-gen-1.9, damit ein Seed seine Welt behält
+        SeedHash = Rng.Hash(cfg.Seed + "|" + (cfg.AtLeast("ls-gen-1.9") ? "ls-gen-1.9" : cfg.Generator) + "|" + cfg.Size);
         _n1 = new Noise2(SeedHash ^ 0x11);
         _n2 = new Noise2(SeedHash ^ 0x22);
         _n3 = new Noise2(SeedHash ^ 0x33);
@@ -461,7 +467,7 @@ public sealed partial class WorldGen
         _dirt = new byte[N * N];
         _hole = new byte[N * N];
 
-        Log.AppendLine($"Generator {WorldConfig.GeneratorVersion} · Seed \"{cfg.Seed}\" · Größe {cfg.Size} m · Hash {SeedHash:X16}");
+        Log.AppendLine($"Generator {cfg.Generator} · Seed \"{cfg.Seed}\" · Größe {cfg.Size} m · Hash {SeedHash:X16}");
         BuildRawHeights();
         var rng = new Rng(SeedHash ^ 0xABCDEF);
         PlaceSettlements(rng);
@@ -483,6 +489,7 @@ public sealed partial class WorldGen
                 _boxHouse[box] = b.HouseId;
             }
         BunkerGen.Generate(this, new Rng(SeedHash ^ 0xB0B0B0));
+        if (cfg.AtLeast("ls-gen-2.0")) PlacePonds(new Rng(SeedHash ^ 0x7E1C4));   // Gewässer ab ls-gen-2.0
         PlanInteriors();
         QuestGen.Generate(this, new Rng(SeedHash ^ 0x0A0F7A));
         Trade.Place(this, new Rng(SeedHash ^ 0x7AADE));

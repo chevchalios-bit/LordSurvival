@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.29.1-cp";
+    public const string Version = "M2-0.30.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -224,6 +224,30 @@ public partial class Main : Node3D
             var img = GetViewport().GetTexture().GetImage();
             img.SavePng(Path.Combine(dir, name + ".png"));
             GD.Print("BILD: " + name);
+        }
+        // Gewässer (ls-gen-2.0): Weiher vom Ufer, Abendlicht, Regen, aus dem Wasser, Löschteich am Dorf
+        if (_w.Ponds.Count > 0 && (OS.GetCmdlineUserArgs().Contains("--nur-wasser") || !OS.GetCmdlineUserArgs().Contains("--nur-himmel")) && !OS.GetCmdlineUserArgs().Contains("--nur-gebaeude") && !OS.GetCmdlineUserArgs().Contains("--nur-zombies"))
+        {
+            var big = _w.Ponds.Where(p => p.Kind != PondKind.Loeschteich).OrderByDescending(p => p.R * p.Stretch).First();
+            Vector2 Shore(Pond pd, float ang, float extra) { var d = new Vector2(MathF.Cos(ang), MathF.Sin(ang)); return pd.Center + d * (_w.PondEdge(pd, pd.Center.X + d.X * 100f, pd.Center.Y + d.Y * 100f) + extra); }
+            // Ufer mit dem höchsten Blickpunkt wählen (Blick über das Wasser)
+            float bestA = 0, bestH = float.MinValue;
+            for (int k = 0; k < 16; k++) { var q = Shore(big, k * MathF.Tau / 16f, 9f); float h = _w.Height(q.X, q.Y) - _w.Forest(q.X, q.Y) * 20f; if (h > bestH && _w.Obstacles.Inside(q.X, q.Y, 2f) == false) { bestH = h; bestA = k * MathF.Tau / 16f; } }
+            var e0 = Shore(big, bestA, 9f);
+            await Shot("weiher", e0, 1.7f, big.Center - (e0 - big.Center) * 0.4f, -0.12f, hour: 10.5);
+            await Shot("weiher_ufer", Shore(big, bestA + 0.5f, 2.5f), 1.6f, Shore(big, bestA + 1.6f, 0f), -0.18f, hour: 15);
+            await Shot("weiher_abend", e0, 1.7f, big.Center, -0.05f, hour: 18.8);
+            await Shot("weiher_regen", e0, 1.7f, big.Center, -0.1f, wet: true);
+            var sw = big.Center.Lerp(e0, 0.45f);
+            await Shot("schwimmen", sw, big.Level - _w.Height(sw.X, sw.Y) + 0.25f, Shore(big, bestA + MathF.PI, 0f), 0.02f, hour: 12);
+            var fire = _w.Ponds.FirstOrDefault(p => p.Kind == PondKind.Loeschteich);
+            if (fire != null)
+            {
+                var s = _w.Settlements[fire.Settlement];
+                var dirv = (fire.Center - s.Pos).Normalized();
+                await Shot("loeschteich", fire.Center + dirv * (fire.R + 14f) + new Vector2(-dirv.Y, dirv.X) * 4f, 1.7f, fire.Center - dirv * 4f, -0.1f, hour: 11);
+            }
+            if (OS.GetCmdlineUserArgs().Contains("--nur-wasser")) { GetTree().Quit(); return; }
         }
         // Himmel, Nebel, Gras (M6-03/04): offene Wiese am Waldrand
         Vector2? mead = null;
@@ -890,7 +914,12 @@ public partial class Main : Node3D
         _quality = _hud.QualityOpt.Selected;
         float density = _hud.DensityOpt.Selected switch { 1 => 0.5f, 2 => 0.25f, _ => 1f };
         var cfg = new WorldConfig { Seed = seed, ZombieDensity = density };
-        if (load?.Data != null) cfg.Size = load.Data.WorldSize;
+        if (load?.Data != null)
+        {
+            cfg.Size = load.Data.WorldSize;
+            // Migration: ein älterer Stand behält seinen Generator, die Welt bleibt genau dieselbe
+            if (WorldConfig.Supported.Contains(load.Data.Generator)) cfg.Generator = load.Data.Generator;
+        }
         var sw = Stopwatch.StartNew();
         var w = await Task.Run(() => new WorldGen(cfg));
         GD.Print(w.Log.ToString());
@@ -937,6 +966,7 @@ public partial class Main : Node3D
         _grass.Init(_w);
         if (_quality != 0) _grass.SetRadius(_quality == 1 ? 34f : 24f);
         _env.GrassMat = _grass.Mat;
+        if (_w.Ponds.Count > 0) _worldRoot.AddChild(WaterMesh.Build(_w));   // Gewässer (ls-gen-2.0)
 
         _hordes = new HordeDirector(_w, _w.SeedHash, _clock.TotalHours);
         _sim = new ZombieSim(_w, _hordes);
@@ -956,6 +986,7 @@ public partial class Main : Node3D
         _player.Message = m => _hud.Message(m, _now);
         _player.WorldHalf = _w.Half;
         _player.GroundHeight = _w.Height;
+        _player.WaterLevel = (x, z) => _w.PondAt(x, z) is { } pd ? pd.Level : float.NaN;
         _player.OnSwing = HandleSwing;
         _player.OnLadderAt = _iw.OnLadder;
         _player.InCavity = p => _w.BunkerAt(p) != null;
@@ -1272,6 +1303,7 @@ public partial class Main : Node3D
                 _hud.Message(bkHere.Tier == 0 ? "Keller" : $"Bunker entdeckt: Stufe {bkHere.Tier} · {bkHere.TierName} ({bkHere.Rooms.Count(r => !r.Corridor)} Räume)", _now, bkHere.Tier == 0 ? 3 : 7);
             var h = _hordes.Update(_clock.TotalHours, p, _sim, _rnd);
             if (h != null) GD.Print($"Horde {h.Id}: {h.Size} Mitglieder, Route {h.Length:0} m");
+            WaterMesh.Mat?.SetShaderParameter("rain", _env.RainAmt);
             var wmsg = _env.UpdateWeather(_clock.TotalHours);
             if (wmsg != null) _hud.Message(wmsg, _now, 7);
             UpdatePlace(p);
@@ -1354,7 +1386,7 @@ public partial class Main : Node3D
         int id = LookContainer(out _);
         if (id == -2) { TakeBackpack(_lookBackpack); return; }
         if (id == -3) { Interact(_lookInteract); return; }
-        if (id < 0) return;
+        if (id < 0) { if (WaterInReach()) FillBottle(); return; }
         if (_looted.Contains(id)) { _hud.Message("Schon durchsucht. Leer.", _now, 3); return; }
         _searchId = id; _searchT = 0;
     }
@@ -1390,7 +1422,28 @@ public partial class Main : Node3D
         if (look == -2) return "E: Rucksack aufnehmen";
         if (look == -3) return Prompt(_lookInteract);
         if (look >= 0) return _looted.Contains(look) ? "Kiste (leer)" : "E: Kiste durchsuchen";
+        if (WaterInReach()) return _player.Inv.Count("leere_flasche") > 0 ? $"E: Flasche füllen (Teichwasser, {_player.Inv.Count("leere_flasche")} leer)" : "Teich · zum Schöpfen fehlt eine leere Flasche";
         return null;
+    }
+
+    /// <summary>Wasser in Reichweite: unter den Füßen oder 1,5 m voraus (Kapitel 02: Wasserquellen).</summary>
+    private bool WaterInReach()
+    {
+        if (_w.Ponds.Count == 0) return false;
+        var p = _player.GlobalPosition; var f = -_player.Cam.GlobalTransform.Basis.Z; f.Y = 0;
+        var a = p + f.Normalized() * 1.5f;
+        return _w.WaterDepth(p.X, p.Z) > 0.15f || _w.WaterDepth(a.X, a.Z) > 0.15f;
+    }
+
+    /// <summary>Schöpfen: jede leere Flasche wird mit Teichwasser gefüllt (ungefiltert, abkochen am Lagerfeuer).</summary>
+    private void FillBottle()
+    {
+        var inv = _player.Inv;
+        int n = inv.Count("leere_flasche");
+        if (n == 0) { _hud.Message("Zum Schöpfen brauchst du eine leere Flasche.", _now, 3); return; }
+        inv.Take("leere_flasche", n); inv.Add("teichwasser", n);
+        _hud.Message($"{n} Flasche{(n > 1 ? "n" : "")} mit Teichwasser gefüllt. Vor dem Trinken besser abkochen.", _now, 4);
+        _player.Noise(4f, 0.4f);
     }
 
     // ------------------------------------------------------------------ Tod
@@ -1541,7 +1594,7 @@ public partial class Main : Node3D
     {
         var d = new SaveData
         {
-            Seed = _w.Cfg.Seed, WorldSize = _w.Cfg.Size, Generator = WorldConfig.GeneratorVersion,
+            Seed = _w.Cfg.Seed, WorldSize = _w.Cfg.Size, Generator = _w.Cfg.Generator,
             GameMinutes = _clock.GameMinutes, RealPlaySeconds = _realPlay,
             Weather = _env.Weather.ToString(), Wetness = _env.Wetness, NextWeatherHours = _env.NextChangeHours,
             PX = _player.GlobalPosition.X, PY = _player.GlobalPosition.Y, PZ = _player.GlobalPosition.Z, Yaw = _player.Yaw, Pitch = _player.Pitch,
@@ -1666,7 +1719,7 @@ public partial class Main : Node3D
         foreach (var bp in d.Backpacks) PlaceBackpack(new Vector3(bp.X, bp.Y, bp.Z), new Dictionary<string, int>(bp.Items), bp.Durables);
         if (Enum.TryParse<WeatherKind>(d.WeatherTarget, out var wt)) _env.Target = wt;
         _env.WarningText = d.WarningText;
-        if (d.Generator != WorldConfig.GeneratorVersion)
+        if (d.Generator != _w.Cfg.Generator)
             _hud.Message($"Achtung: Stand stammt von Generator {d.Generator}, aktuell {WorldConfig.GeneratorVersion}. Orte und Behälter können abweichen.", _now, 15);
     }
 
@@ -1786,7 +1839,7 @@ public partial class Main : Node3D
     private void ApplyWorldChanges(SaveData d)
     {
         // Bauteil- und Objektnummern gelten nur für dieselbe Generatorversion
-        if (d.Generator != WorldConfig.GeneratorVersion) { GD.PushWarning($"Weltänderungen aus {d.Generator} verworfen"); return; }
+        if (d.Generator != _w.Cfg.Generator) { GD.PushWarning($"Weltänderungen aus {d.Generator} verworfen"); return; }
         foreach (var (k, h) in d.TerrainEdits) _w.SetHeightAtIndex(k % _w.N, k / _w.N, h);
         foreach (var c in d.DugHoles) _w.SetDugHole(c);
         var touched = new HashSet<Structure>();
