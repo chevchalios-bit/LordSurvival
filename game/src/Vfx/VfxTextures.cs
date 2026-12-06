@@ -235,7 +235,7 @@ public static class VfxTextures
                 float edge = Math.Clamp(1 - v, 0, 1);
                 // dickes Blut: Rand (Meniskus) etwas dunkler, Mitte tief rot
                 float rim = MathF.Max(0f, 1f - MathF.Abs(v - 0.35f) * 4f);
-                var col = new Color(0.22f + nz * 0.06f - edge * 0.04f - rim * 0.07f, 0.014f + edge * 0.02f, 0.012f + edge * 0.01f);
+                var col = new Color(0.22f + nz * 0.06f - edge * 0.04f - rim * 0.07f, 0.026f + edge * 0.02f, 0.004f + edge * 0.006f);   // wenig Blau: unter blauem Himmel kippt Rot sonst ins Magenta (QS 10b)
                 float al = Math.Clamp((v - lo) / width, 0, 1);
                 al = al * al * (3 - 2 * al);
                 img.SetPixel(x, y, new Color(col.R, col.G, col.B, al * alpha));
@@ -253,8 +253,8 @@ public static class VfxTextures
             for (int x = 0; x < n; x++)
             {
                 float a = src.GetPixel(x, y).A;
-                float rough = 0.6f - 0.36f * a * a;   // min. 0,24: sonst spiegelt der Himmel und dunkles Rot wirkt rosa
-                img.SetPixel(x, y, new Color(1f, rough, 0f, 1f));
+                float rough = 0.72f - 0.27f * a * a;   // min. 0,45 und AO bis 0,2: flache Lachen spiegelten sonst den Himmel, Rot wirkte magenta (QS 10b)
+                img.SetPixel(x, y, new Color(1f - 0.8f * a, rough, 0f, a));   // Alpha = Blutform: außerhalb bleibt der Untergrund unverändert
             }
         img.GenerateMipmaps();
         return img;
@@ -265,11 +265,12 @@ public static class VfxTextures
     {
         int n = src.GetWidth();
         var img = Image.CreateEmpty(n, n, true, Image.Format.Rgba8);
-        float H(int x, int y) => src.GetPixel(Math.Clamp(x, 0, n - 1), Math.Clamp(y, 0, n - 1)).A;
+        // flacher Film mit Randwulst (QS): Höhe steigt nur am Rand steil an, innen eben, keine Blasen
+        float H(int x, int y) { float a = src.GetPixel(Math.Clamp(x, 0, n - 1), Math.Clamp(y, 0, n - 1)).A; return MathF.Min(1f, a * 2.4f) - MathF.Max(0f, MathF.Min(a * 2.4f, 2.4f - a * 2.4f) - 0.6f) * 0.25f; }
         for (int y = 0; y < n; y++)
             for (int x = 0; x < n; x++)
             {
-                float dx = (H(x - 1, y) - H(x + 1, y)) * 2.5f, dy = (H(x, y - 1) - H(x, y + 1)) * 2.5f;
+                float dx = (H(x - 1, y) - H(x + 1, y)) * 1.6f, dy = (H(x, y - 1) - H(x, y + 1)) * 1.6f;
                 var v = new Vector3(dx, dy, 1).Normalized();
                 img.SetPixel(x, y, new Color(v.X * 0.5f + 0.5f, v.Y * 0.5f + 0.5f, v.Z * 0.5f + 0.5f, 1));
             }

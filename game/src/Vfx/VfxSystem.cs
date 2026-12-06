@@ -285,6 +285,7 @@ public partial class VfxSystem : Node3D
             if (down.LengthSquared() > 0.01f) dir = (dir * 0.4f + down.Normalized() * 0.6f).Normalized();
             _poolDir[i] = dir;
             float soak = Absorb(surf);
+            d.TextureOrm = k == 0 ? VfxTextures.BloodPoolOrm : VfxTextures.BloodTongueOrm;   // Platz kann vorher auf saugendem Boden ohne Glanzkarte gelegen haben
             ApplySurfaceLook(d, surf);
             if (k == 0) { _poolDelay[i] = 0f; _poolTau[i] = 14f; _poolTarget[i] = size * (1f - 0.45f * soak); d.Transform = AlignTo(p, n, dir); }
             else if (!tongues || soak > 0.6f) { _poolTarget[i] = 0f; d.Visible = false; continue; }   // saugender Boden: keine Ausläufer
@@ -295,8 +296,7 @@ public partial class VfxSystem : Node3D
             }
             _poolAge[i] = 0f;
             d.Size = new Vector3(0.05f, 0.12f, 0.05f);
-            d.Modulate = Colors.White;
-            d.Visible = false;
+            d.Visible = false;   // Modulate kommt aus ApplySurfaceLook (vorher hier mit Weiß überschrieben → Lachen rosa)
         }
         DecalsPlaced++;
         if (tongues) CheckPoolEdge(p, n, size, surf, slot);

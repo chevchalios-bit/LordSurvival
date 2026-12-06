@@ -50,29 +50,32 @@ vec4 gore_vertex(float packed, inout vec3 vtx, vec4 col) {
 }
 
 // Wundfläche einer Stumpfkappe: rohes Muskelfleisch mit Fett- und Sehnenadern, Knochenkern, dunkles geronnenes Blut, nass glänzend.
-void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp) {
+void gore_wound(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, float rimv) {
 	float n = g_fbm(gp * 38.0);
 	float fib = g_noise(vec3(gp.x * 90.0, gp.y * 12.0, gp.z * 90.0));      // Muskelfasern
 	float fat = smoothstep(0.62, 0.75, g_fbm(gp * 17.0 + 3.1));             // gelbliche Fettinseln
 	float clot = smoothstep(0.55, 0.7, g_fbm(gp * 9.0 + 7.7));              // geronnene Stellen
 	float bone = smoothstep(0.80, 0.86, g_fbm(gp * 6.0 + 11.0));            // Knochenquerschnitt (selten, hell)
-	vec3 meat = mix(vec3(0.045, 0.004, 0.003), vec3(0.11, 0.012, 0.009), n * 0.7 + fib * 0.3);
+	vec3 meat = mix(vec3(0.028, 0.006, 0.005), vec3(0.065, 0.014, 0.011), n * 0.7 + fib * 0.3);   // dunkel, wenig gesättigt (QS 09)
 	meat = mix(meat, vec3(0.30, 0.20, 0.10), fat * 0.6);
 	meat = mix(meat, vec3(0.035, 0.002, 0.002), clot);
 	meat = mix(meat, vec3(0.42, 0.36, 0.28), bone);
-	albedo = meat;
+	albedo = meat * mix(1.0, 0.35, rimv);   // fleckig dunkler (geronnenes Blut); Kappen haben keine Randinfo
 	rough = mix(0.55, 0.75, clot * 0.6 + bone * 0.4);   // nass, aber Kappe ist grob vernetzt: kein Spiegelfächer
 	spec = 0.22;
 }
 
 void gore_fragment(inout vec3 albedo, inout float rough, inout float spec, vec3 gp, float gb, float cap) {
-	if (cap > 0.5) { gore_wound(albedo, rough, spec, gp); return; }
+	if (cap > 0.5) { gore_wound(albedo, rough, spec, gp, smoothstep(0.35, 0.7, g_fbm(gp * 14.0 + 5.0)) * 0.7); return; }
 	if (gb <= 0.005) return;
 	// Blut läuft von oben nach unten: Brust und Arme zuerst, Beine später; Rauschen für Flecken und Läufe
-	float h = clamp(gp.y / 1.7, 0.0, 1.0);
+	// Höhe: Brust/Schultern am meisten, Kopf nur am Haaransatz und in Strähnen (QS 07)
+	float h = smoothstep(0.2, 1.25, gp.y);
 	float n = g_fbm(gp * vec3(7.0, 3.0, 7.0)) * 0.75 + g_fbm(gp * 22.0) * 0.25;
 	float run = g_noise(vec3(gp.x * 30.0, gp.y * 2.0, gp.z * 30.0));   // senkrechte Läufe
-	float cover = n + h * 0.35 + run * 0.12;
+	float head = smoothstep(1.3, 1.45, gp.y);   // Figuren 1,53–1,85 m: ab Kinn/Haaransatz
+	float strand = g_noise(vec3(gp.x * 55.0, gp.y * 4.0, gp.z * 55.0));   // Strähnen, senkrecht
+	float cover = mix(n + h * 0.35 + run * 0.12, n * 0.55 + strand * 0.55 + (1.0 - smoothstep(1.4, 1.6, gp.y)) * 0.2, head);
 	// QS A32: abgestuft statt flächig – erst eingezogene Flecken im Stoff, nur bei viel Blut geschlossene nasse Stellen
 	float thr = 1.34 - gb * 0.62;
 	float stain = smoothstep(thr - 0.22, thr, cover);           // ins Gewebe gezogen, nur abgedunkelt
