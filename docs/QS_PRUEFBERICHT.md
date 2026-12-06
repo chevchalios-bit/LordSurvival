@@ -170,3 +170,8 @@ Vom Beta-Thread an den Bau-Thread gemeldet, hier dem Dokument zugeordnet (Protok
 | QS-A23 | P2 | 12, Z. 1059 („deutsche Texte skalierbar“) | Hilfezeile unten rechts ragt über den Bildrand |
 | Hinweis | P1 | 04a Figuren | T-Pose der Zombies auf Lords PC, in der Cloud nicht nachstellbar. Da der PC laut v18 der Messung dient, muss das vor der Messung geklärt sein (Import der Animationstexturen am PC prüfen, z. B. Format/Kompression der VAT) |
 | QS-A24 | P1 | 10 Wahrnehmung, Z. 555 | Zombies folgen auf Brücken dem Gelände darunter statt der Fahrbahn und stehen 7 m unter dem Spieler (Beta B-5, Lords eigener Fund). Zombie-Höhe muss begehbare Flächen (Brücken, Dämme, Obergeschosse) berücksichtigen; Test: Zombie folgt dem Spieler über jede Brücke einer Welt |
+
+## Nachprüfung M2-0.34.0-cp (`36f1962`, Stand main `b7e918c`)
+
+Bestätigt: **A17** (Kollision geformter Blöcke je 16-m-Abschnitt als ein Netz, M2-27c), **A21** (Bunkerwände geschlossen, neuer Test `BunkerSealed`), **A15** als Board-Aufgabe UI-01 angelegt (Vergleichstafeln vor Umsetzung), **B15** (UI-Designer/VFX in der Abnahme). **A16 teilweise**: 12 Formen × 7 Materialien (neu Türrahmen, Dachfirst, Putz, Stahl, Stahlbeton); offen Spiegeln, Oberflächen (Tapete, Fliese, Putzfarbe) und die Zählung gegen das Datenregister.
+Weiter offen: **A19** (Physik 120 Hz ohne Interpolation), **A20** (8,33 ms in `Main.cs:1924`, `FrameStats.cs`, `TestRunner.cs:341`), **A22** (Leiter), **A23**, **A24** (Zombies unter Brücken), A14, A18, C2.
