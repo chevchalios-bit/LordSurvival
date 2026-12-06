@@ -19,13 +19,67 @@ public sealed class SoundBank
 
     public SoundBank(int seed = 0x50D) { _rng = new Random(seed); }
 
-    /// <summary>Liest einen Ordner ein und gruppiert nach Schlüssel (Name ohne _NN und ohne _loop-Endung bleibt erhalten).</summary>
+    readonly List<(string key, string path)> _queued = new();
+
+    /// <summary>Liest einen Ordner sofort ein (für kleine Ordner wie wetter). Gibt die Zahl der Dateien zurück.</summary>
     public int LoadFolder(string folder)
     {
+        int n = 0;
+        foreach (var (key, files) in Scan(folder))
+        {
+            var arr = new List<AudioStream>();
+            foreach (var p in files) if (ResourceLoader.Load(p) is AudioStream s) arr.Add(Prep(key, s));
+            if (arr.Count > 0) { _sets[key] = arr.ToArray(); n += arr.Count; }
+        }
+        return n;
+    }
+
+    /// <summary>Stellt einen Ordner zum Laden im Hintergrund an (ResourceLoader.LoadThreadedRequest), ohne Start-Hänger.</summary>
+    public int QueueFolder(string folder)
+    {
+        int n = 0;
+        foreach (var (key, files) in Scan(folder))
+            foreach (var p in files) { if (ResourceLoader.LoadThreadedRequest(p, "AudioStream") == Error.Ok) { _queued.Add((key, p)); n++; } }
+        return n;
+    }
+
+    /// <summary>Übernimmt fertig geladene Dateien; je Bild aufrufen. Gibt die Zahl noch offener zurück.</summary>
+    public int Poll()
+    {
+        for (int i = _queued.Count - 1; i >= 0; i--)
+        {
+            var (key, p) = _queued[i];
+            var st = ResourceLoader.LoadThreadedGetStatus(p);
+            if (st == ResourceLoader.ThreadLoadStatus.InProgress) continue;
+            _queued.RemoveAt(i);
+            if (st != ResourceLoader.ThreadLoadStatus.Loaded || ResourceLoader.LoadThreadedGet(p) is not AudioStream s) { GD.Print($"Klang nicht ladbar: {p}"); continue; }
+            Add(key, Prep(key, s));
+        }
+        return _queued.Count;
+    }
+
+    public int Pending => _queued.Count;
+
+    static AudioStream Prep(string key, AudioStream s)
+    {
+        if (key.EndsWith("_loop") && s is AudioStreamOggVorbis o) o.Loop = true;
+        return s;
+    }
+
+    /// <summary>Fügt eine Variante hinzu (auch für Tests).</summary>
+    public void Add(string key, AudioStream s)
+    {
+        var a = _sets.TryGetValue(key, out var old) ? old : Array.Empty<AudioStream>();
+        var b = new AudioStream[a.Length + 1]; a.CopyTo(b, 0); b[^1] = s; _sets[key] = b;
+    }
+
+    /// <summary>Ordner lesen und nach Schlüssel gruppieren (Name ohne _NN).</summary>
+    static SortedDictionary<string, List<string>> Scan(string folder)
+    {
         string path = Root + folder.TrimEnd('/') + "/";
-        using var dir = DirAccess.Open(path);
-        if (dir == null) return 0;
         var groups = new SortedDictionary<string, List<string>>();
+        using var dir = DirAccess.Open(path);
+        if (dir == null) return groups;
         foreach (var f0 in dir.GetFiles())
         {
             string f = f0.EndsWith(".import") ? f0[..^7] : f0;   // exportierte Spiele listen nur .import
@@ -35,15 +89,8 @@ public sealed class SoundBank
             if (!groups.TryGetValue(key, out var l)) groups[key] = l = new List<string>();
             if (!l.Contains(path + f)) l.Add(path + f);
         }
-        int n = 0;
-        foreach (var (key, files) in groups)
-        {
-            files.Sort(StringComparer.Ordinal);
-            var arr = new List<AudioStream>();
-            foreach (var p in files) if (ResourceLoader.Load(p) is AudioStream s) { if (key.EndsWith("_loop") && s is AudioStreamOggVorbis o) o.Loop = true; arr.Add(s); }
-            if (arr.Count > 0) { _sets[key] = arr.ToArray(); n += arr.Count; }
-        }
-        return n;
+        foreach (var l in groups.Values) l.Sort(StringComparer.Ordinal);
+        return groups;
     }
 
     static string StripIndex(string stem)
@@ -62,7 +109,7 @@ public sealed class SoundBank
     {
         if (!_sets.TryGetValue(key, out var a))
         {
-            if (_missing.Add(key)) GD.Print($"Klang fehlt: {key}");
+            if (_queued.Count == 0 && _missing.Add(key)) GD.Print($"Klang fehlt: {key}");   // während des Ladens nicht melden
             return null;
         }
         if (a.Length == 1) return a[0];

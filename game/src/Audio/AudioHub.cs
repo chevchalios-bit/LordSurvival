@@ -24,13 +24,21 @@ public partial class AudioHub : Node
     {
         Instance = this;
         AudioBuses.Ensure();
-        int n = 0; foreach (var f in Folders) n += Bank.LoadFolder(f);
-        GD.Print($"Klang: {n} Dateien geladen");
+        // alles im Hintergrund laden (kein Start-Hänger); Wetterbetten entstehen, sobald ihr Klang da ist
+        _t0 = Time.GetTicksUsec();
+        int q = 0; foreach (var f in Folders) q += Bank.QueueFolder(f);
+        GD.Print($"Klang: {q} Dateien zum Laden im Hintergrund angestellt in {(Time.GetTicksUsec() - _t0) / 1000.0:0.0} ms");
         Weather = new WeatherAudio { Name = "WeatherAudio" }; AddChild(Weather); Weather.Init(Bank);
         _steps = Pool3D(10, AudioBuses.Spieler, 25f);
         _world = Pool3D(16, AudioBuses.Welt, 40f);
         _ui = new AudioStreamPlayer[6];
         for (int i = 0; i < _ui.Length; i++) { _ui[i] = new AudioStreamPlayer { Bus = AudioBuses.UI }; AddChild(_ui[i]); }
+    }
+
+    ulong _t0;
+    public override void _Process(double delta)
+    {
+        if (Bank.Pending > 0 && Bank.Poll() == 0) GD.Print($"Klang: Hintergrundladen fertig nach {(Time.GetTicksUsec() - _t0) / 1000.0:0} ms");
     }
 
     public override void _ExitTree() { if (Instance == this) Instance = null; }

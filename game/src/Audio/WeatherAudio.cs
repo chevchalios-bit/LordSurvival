@@ -23,6 +23,8 @@ public partial class WeatherAudio : Node
     int _thunderNext;
     readonly List<(double at, float dist)> _pending = new();
     double _time;
+    float _lastIndoor = -1f;
+    readonly List<string> _bedKeys = new();
 
     public float Rain, Snow, Wind, Indoor;
     public RoofKind Roof = RoofKind.Holz;
@@ -33,43 +35,38 @@ public partial class WeatherAudio : Node
     public void Init(SoundBank bank)
     {
         _bank = bank;
-        foreach (var k in Outdoor) MakeBed(k, AudioBuses.Wetter);
-        foreach (var k in Inside) MakeBed(k, AudioBuses.Atmo);   // nicht durch den Innen-Tiefpass
+        // Betten entstehen, sobald ihr Klang im Hintergrund geladen ist (siehe _Process)
         for (int i = 0; i < _thunder.Length; i++) { _thunder[i] = new AudioStreamPlayer { Bus = AudioBuses.Wetter }; AddChild(_thunder[i]); }
     }
 
     void MakeBed(string key, string bus)
     {
+        if (_beds.ContainsKey(key) || !_bank.Has(key)) return;
         var s = _bank.Pick(key);
-        if (s == null) return;
         var p = new AudioStreamPlayer { Stream = s, Bus = bus, VolumeDb = -80f, Autoplay = false };
         AddChild(p);
-        _beds[key] = p; _gain[key] = 0f; _target[key] = 0f;
+        _beds[key] = p; _gain[key] = 0f; _target[key] = 0f; _bedKeys.Add(key);
     }
 
     /// <summary>Dreiecksgewicht um eine Stufe, als Leistung (gleichleistungs-Überblendung).</summary>
     static float Tri(float x, float center, float width) => MathF.Sqrt(Math.Clamp(1f - MathF.Abs(x - center) / width, 0f, 1f));
 
-    /// <summary>Zielpegel aus Niederschlag, Wind und Innenanteil (reine Rechnung, testbar).</summary>
-    public static Dictionary<string, float> Targets(float rain, float wind, float indoor, RoofKind roof)
+    /// <summary>Zielpegel aus Niederschlag, Wind und Innenanteil (reine Rechnung, testbar). Schreibt in t, legt nichts neu an.</summary>
+    public static void FillTargets(Dictionary<string, float> t, float rain, float wind, float indoor, RoofKind roof)
     {
         rain = Math.Clamp(rain, 0f, 1f); wind = Math.Clamp(wind, 0f, 1f); indoor = Math.Clamp(indoor, 0f, 1f);
         float outside = 1f - 0.874f * indoor;                 // innen −18 dB
         bool storm = rain > 0.65f && wind > 0.6f;
-        var t = new Dictionary<string, float>
-        {
-            ["regen_leicht_loop"] = rain < 0.03f ? 0f : Tri(rain, 0.2f, 0.3f) * outside,
-            ["regen_mittel_loop"] = Tri(rain, 0.5f, 0.3f) * outside,
-            ["regen_stark_loop"] = (storm ? 0.5f : 1f) * Tri(Math.Min(rain, 0.85f), 0.85f, 0.35f) * outside,
-            ["sturm_regen_loop"] = storm ? MathF.Sqrt(Math.Clamp((wind - 0.6f) / 0.25f, 0f, 1f)) * outside : 0f,
-            ["wind_boeen_laub_loop"] = Tri(wind, 0.45f, 0.35f) * outside,
-            ["wind_stark_loop"] = MathF.Sqrt(Math.Clamp((wind - 0.6f) / 0.3f, 0f, 1f)) * outside,
-        };
+        t["regen_leicht_loop"] = rain < 0.03f ? 0f : Tri(rain, 0.2f, 0.3f) * outside;
+        t["regen_mittel_loop"] = Tri(rain, 0.5f, 0.3f) * outside;
+        t["regen_stark_loop"] = (storm ? 0.5f : 1f) * Tri(Math.Min(rain, 0.85f), 0.85f, 0.35f) * outside;
+        t["sturm_regen_loop"] = storm ? MathF.Sqrt(Math.Clamp((wind - 0.6f) / 0.25f, 0f, 1f)) * outside : 0f;
+        t["wind_boeen_laub_loop"] = Tri(wind, 0.45f, 0.35f) * outside;
+        t["wind_stark_loop"] = MathF.Sqrt(Math.Clamp((wind - 0.6f) / 0.3f, 0f, 1f)) * outside;
         float r = MathF.Sqrt(rain) * indoor;
         t["regen_dach_holz_innen_loop"] = roof == RoofKind.Holz ? r : 0f;
         t["regen_dach_metall_innen_loop"] = roof == RoofKind.Metall ? r : 0f;
         t["regen_fenster_innen_loop"] = roof == RoofKind.Massiv ? r : 0f;
-        return t;
     }
 
     /// <summary>Ein Blitz in dist Metern: Donner folgt nach dist/343 s (KLANGREGELN 4).</summary>
@@ -94,11 +91,17 @@ public partial class WeatherAudio : Node
     public override void _Process(double delta)
     {
         _time += delta;
-        AudioBuses.SetWetterInnen(Indoor);
-        foreach (var (k, v) in Targets(Rain, Wind, Indoor, Roof)) _target[k] = v;
-        float a = (float)Math.Clamp(delta / 1.5, 0, 1);     // ~1,5 s Überblendung
-        foreach (var (k, p) in _beds)
+        if (_bedKeys.Count < Outdoor.Length + Inside.Length)
         {
+            foreach (var k in Outdoor) MakeBed(k, AudioBuses.Wetter);
+            foreach (var k in Inside) MakeBed(k, AudioBuses.Atmo);   // nicht durch den Innen-Tiefpass
+        }
+        if (MathF.Abs(Indoor - _lastIndoor) > 0.005f) { _lastIndoor = Indoor; AudioBuses.SetWetterInnen(Indoor); }
+        FillTargets(_target, Rain, Wind, Indoor, Roof);       // schreibt in vorhandenes Feld, keine Speicheranforderung je Bild
+        float a = (float)Math.Clamp(delta / 1.5, 0, 1);     // ~1,5 s Überblendung
+        for (int bi = 0; bi < _bedKeys.Count; bi++)
+        {
+            string k = _bedKeys[bi]; var p = _beds[k];
             float g = _gain[k] + (_target[k] - _gain[k]) * a;
             _gain[k] = g;
             if (g < 0.002f) { if (p.Playing) p.Stop(); continue; }
