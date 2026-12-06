@@ -1,0 +1,275 @@
+{
+ "dreiecke": {
+  "Rahmen": 18081,
+  "Schlitten": 7666,
+  "Hahn": 288,
+  "Abzugteil": 714,
+  "Magazin": 2506,
+  "Magazin_Mittel": 2506,
+  "Magazin_Gross": 2506,
+  "Lauf_Standard": 2793,
+  "Lauf_Verlaengert": 2793,
+  "Lauf_Verbessert": 2793,
+  "Lauf_Lang": 2793,
+  "Muendungsbremse": 3982,
+  "Muendungsbremse_LangerLauf": 3982,
+  "Schalldaempfer": 8623,
+  "Schalldaempfer_LangerLauf": 8623,
+  "Gauss_Aufsatz": 6345,
+  "Kompensator": 2066,
+  "Visier_Reflex": 26266,
+  "Visier_Holo": 11555,
+  "Visier_Arasaka": 10439
+ },
+ "dreiecke_standard": 32048,
+ "dreiecke_alle": 127320,
+ "drehpunkte": {
+  "Rahmen": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schlitten": [
+   -0.00026,
+   0.05077,
+   -0.03116
+  ],
+  "Hahn": [
+   0.0,
+   0.03298,
+   0.07687
+  ],
+  "Abzugteil": [
+   0.0,
+   0.01384,
+   0.01457
+  ],
+  "Magazin": [
+   -0.00023,
+   0.03333,
+   -0.0595
+  ],
+  "Magazin_Mittel": [
+   -0.00023,
+   0.03333,
+   -0.0595
+  ],
+  "Magazin_Gross": [
+   -0.00023,
+   0.03333,
+   -0.0595
+  ],
+  "Lauf_Standard": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Lauf_Verlaengert": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Lauf_Verbessert": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Lauf_Lang": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Muendungsbremse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Muendungsbremse_LangerLauf": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schalldaempfer": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schalldaempfer_LangerLauf": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Gauss_Aufsatz": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Kompensator": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Visier_Reflex": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Visier_Holo": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Visier_Arasaka": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0,
+   0.039,
+   -0.226
+  ],
+  "Muendung_LangerLauf": [
+   0.0,
+   0.039,
+   -0.2589
+  ],
+  "Muendung_Bremse": [
+   0.0,
+   0.039,
+   -0.3115
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0,
+   0.039,
+   -0.4234
+  ],
+  "Lampe": [
+   -0.0205,
+   0.0225,
+   -0.18
+  ],
+  "Laser": [
+   -0.0205,
+   0.005,
+   -0.176
+  ],
+  "Hand_R": [
+   -6e-05,
+   -0.02645,
+   0.06635
+  ],
+  "Hand_L": [
+   -0.02806,
+   -0.03445,
+   0.05435
+  ],
+  "Hand_L_Magazin": [
+   -0.00147,
+   -0.02742,
+   -0.05816
+  ],
+  "Auswurf": [
+   0.01798,
+   0.05434,
+   0.04367
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.06928,
+   0.08008
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.06939,
+   -0.02897
+  ]
+ },
+ "texturen": [
+  "malorian_MAL_Decal1_albedo.png",
+  "malorian_MAL_Decal1_orm.png",
+  "malorian_MAL_Decal1_normal_gl.png",
+  "malorian_MAL_Decal2_albedo.png",
+  "malorian_MAL_Decal2_orm.png",
+  "malorian_MAL_Decal2_normal_gl.png",
+  "malorian_MAL_Decal3_albedo.png",
+  "malorian_MAL_Decal3_orm.png",
+  "malorian_MAL_Decal3_normal_gl.png",
+  "malorian_MAL_Frame_albedo.png",
+  "malorian_MAL_Frame_orm.png",
+  "malorian_MAL_Frame_normal_gl.png",
+  "malorian_MAL_Grip_albedo.png",
+  "malorian_MAL_Grip_orm.png",
+  "malorian_MAL_Grip_normal_gl.png",
+  "malorian_MAL_GripDecal_albedo.png",
+  "malorian_MAL_GripDecal_orm.png",
+  "malorian_MAL_GripDecal_normal_gl.png",
+  "malorian_MAL_Lights_albedo.png",
+  "malorian_MAL_Lights_orm.png",
+  "malorian_MAL_Lights_emission.png",
+  "malorian_MAL_Sight_albedo.png",
+  "malorian_MAL_Sight_orm.png",
+  "malorian_MAL_Sight_emission.png",
+  "malorian_MAL_Att12_albedo.png",
+  "malorian_MAL_Att12_orm.png",
+  "malorian_MAL_Att12_normal_gl.png",
+  "malorian_MAL_Att02_albedo.png",
+  "malorian_MAL_Att02_orm.png",
+  "malorian_MAL_Att02_normal_gl.png",
+  "malorian_MAL_Att06_albedo.png",
+  "malorian_MAL_Att06_orm.png",
+  "malorian_MAL_Att06_normal_gl.png",
+  "malorian_MAL_Att13_albedo.png",
+  "malorian_MAL_Att13_orm.png",
+  "malorian_MAL_Att13_normal_gl.png",
+  "malorian_MAL_OA_Body_albedo.png",
+  "malorian_MAL_OA_Body_orm.png",
+  "malorian_MAL_OA_Body_normal_gl.png",
+  "malorian_MAL_OA_Cross1_albedo.png",
+  "malorian_MAL_OA_Cross1_orm.png",
+  "malorian_MAL_OA_Cross1_emission.png",
+  "malorian_MAL_OA_Cross2_albedo.png",
+  "malorian_MAL_OA_Cross2_orm.png",
+  "malorian_MAL_OA_Cross2_emission.png",
+  "malorian_MAL_OA_Decal1_albedo.png",
+  "malorian_MAL_OA_Decal1_orm.png",
+  "malorian_MAL_OA_Decal1_normal_gl.png",
+  "malorian_MAL_OA_Decal2_albedo.png",
+  "malorian_MAL_OA_Decal2_orm.png",
+  "malorian_MAL_OA_Decal2_normal_gl.png",
+  "malorian_MAL_OB_Body_albedo.png",
+  "malorian_MAL_OB_Body_orm.png",
+  "malorian_MAL_OB_Body_normal_gl.png",
+  "malorian_MAL_OB_Cross1_albedo.png",
+  "malorian_MAL_OB_Cross1_orm.png",
+  "malorian_MAL_OB_Cross1_emission.png",
+  "malorian_MAL_OB_Cross2_albedo.png",
+  "malorian_MAL_OB_Cross2_orm.png",
+  "malorian_MAL_OB_Cross2_emission.png",
+  "malorian_MAL_OB_Decal_albedo.png",
+  "malorian_MAL_OB_Decal_orm.png",
+  "malorian_MAL_OB_Decal_normal_gl.png",
+  "malorian_MAL_OC_Body_albedo.png",
+  "malorian_MAL_OC_Body_orm.png",
+  "malorian_MAL_OC_Body_normal_gl.png",
+  "malorian_MAL_OC_Cross_albedo.png",
+  "malorian_MAL_OC_Cross_orm.png",
+  "malorian_MAL_OC_Cross_emission.png",
+  "malorian_MAL_OC_Decal1_albedo.png",
+  "malorian_MAL_OC_Decal1_orm.png",
+  "malorian_MAL_OC_Decal1_normal_gl.png",
+  "malorian_MAL_OC_Decal2_albedo.png",
+  "malorian_MAL_OC_Decal2_orm.png",
+  "malorian_MAL_OC_Decal2_normal_gl.png",
+  "malorian_MAL_OC_Holo_albedo.png",
+  "malorian_MAL_OC_Holo_orm.png"
+ ],
+ "animationen": {
+  "schuss": 0.5,
+  "nachladen_kurz": 0.3,
+  "nachladen_lang": 1.6667,
+  "nachladen_ego": 2.0
+ }
+}

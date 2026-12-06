@@ -87,3 +87,20 @@ def texturen_extern(pfad,uris,matname):
     for m in j.get("meshes",[]):
         for p in m["primitives"]: p["material"]=0
     schreiben(pfad,j,bn)
+
+def materialien_uebernehmen(pfad, quelle):
+    """Uebernimmt Materialien/Bilder (externe uris) aus dem Quell-GLB, Zuordnung ueber Materialnamen."""
+    j,bn=lesen(pfad); q,_=lesen(quelle)
+    for k in ("images","samplers","textures"):
+        if k in q: j[k]=q[k]
+        else: j.pop(k,None)
+    qn={m["name"]:i for i,m in enumerate(q.get("materials",[]))}
+    alt=j.get("materials",[]); neu=[]; abb={}
+    for i,m in enumerate(alt):
+        n=m.get("name","").split(".")[0]
+        if n in qn: abb[i]=qn[n]
+    j["materials"]=q.get("materials",[])
+    for m in j.get("meshes",[]):
+        for p in m["primitives"]:
+            if "material" in p: p["material"]=abb.get(p["material"],0)
+    schreiben(pfad,j,bn)

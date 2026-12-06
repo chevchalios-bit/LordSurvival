@@ -1,0 +1,186 @@
+{
+ "dreiecke": {
+  "Rahmen": 33400,
+  "Spannschieber": 98,
+  "Abzugteil": 238,
+  "Magazin": 1262,
+  "Muendungsbremse": 100,
+  "Visier_Kimme_Teil": 402,
+  "Visier_Holo": 2588,
+  "Waffenlampe": 4195,
+  "Bewegungsmelder": 759,
+  "Gluecksbringer": 1640,
+  "Anhaenger_Hinten": 1722,
+  "Anhaenger_Vorn": 940,
+  "Schalldaempfer": 1216
+ },
+ "dreiecke_standard": 38162,
+ "dreiecke_alle": 48560,
+ "drehpunkte": {
+  "Rahmen": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Spannschieber": [
+   0.04242,
+   0.05389,
+   0.05582
+  ],
+  "Abzugteil": [
+   0.0,
+   0.00184,
+   0.16597
+  ],
+  "Magazin": [
+   -2e-05,
+   0.04596,
+   0.09372
+  ],
+  "Muendungsbremse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Visier_Kimme_Teil": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Visier_Holo": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Waffenlampe": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bewegungsmelder": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Gluecksbringer": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Anhaenger_Hinten": [
+   -0.00712,
+   -0.02424,
+   0.44607
+  ],
+  "Anhaenger_Vorn": [
+   -0.01149,
+   0.00444,
+   -0.20058
+  ],
+  "Schalldaempfer": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   2e-05,
+   0.02807,
+   -0.48688
+  ],
+  "Muendung_Schalldaempfer": [
+   2e-05,
+   0.02807,
+   -0.69426
+  ],
+  "Lampe": [
+   0.03807,
+   0.02598,
+   -0.38133
+  ],
+  "Visier_Holo_Punkt": [
+   -3e-05,
+   0.10585,
+   -0.1453
+  ],
+  "Visier_Kimme": [
+   0.0002,
+   0.09253,
+   0.08799
+  ],
+  "Visier_Korn": [
+   -0.00013,
+   0.10102,
+   -0.43058
+  ],
+  "Hand_L_Magazin": [
+   -2e-05,
+   -0.09664,
+   0.09214
+  ],
+  "Abzug": [
+   0.0,
+   -0.01,
+   0.165
+  ],
+  "Spannhebel": [
+   0.05271,
+   0.05862,
+   0.0569
+  ],
+  "Hand_R": [
+   -4e-05,
+   -0.06423,
+   0.21532
+  ],
+  "Hand_L": [
+   0.0,
+   -0.054,
+   0.43923
+  ],
+  "Auswurf": [
+   0.0641,
+   0.05776,
+   0.05717
+  ]
+ },
+ "texturen": [
+  "rainier_ak_RA_Detail_albedo.png",
+  "rainier_ak_RA_Detail_orm.png",
+  "rainier_ak_RA_Detail_normal_gl.png",
+  "rainier_ak_RA_Detail_emission.png",
+  "rainier_ak_RA_Front_albedo.png",
+  "rainier_ak_RA_Front_orm.png",
+  "rainier_ak_RA_Front_normal_gl.png",
+  "rainier_ak_RA_Handle_albedo.png",
+  "rainier_ak_RA_Handle_orm.png",
+  "rainier_ak_RA_Handle_normal_gl.png",
+  "rainier_ak_RA_Mid_albedo.png",
+  "rainier_ak_RA_Mid_orm.png",
+  "rainier_ak_RA_Mid_normal_gl.png",
+  "rainier_ak_RA_Wires_albedo.png",
+  "rainier_ak_RA_Wires_orm.png",
+  "rainier_ak_RA_Wires_normal_gl.png",
+  "rainier_ak_RA_Wood_albedo.png",
+  "rainier_ak_RA_Wood_orm.png",
+  "rainier_ak_RA_Wood_normal_gl.png",
+  "rainier_ak_RA_Aim_albedo.png",
+  "rainier_ak_RA_Aim_orm.png",
+  "rainier_ak_RA_Aim_normal_gl.png",
+  "rainier_ak_RA_Aim_emission.png",
+  "rainier_ak_RA_Feather_albedo.png",
+  "rainier_ak_RA_Feather_orm.png",
+  "rainier_ak_RA_Feather_normal_gl.png",
+  "rainier_ak_RA_Supp_albedo.png",
+  "rainier_ak_RA_Supp_orm.png",
+  "rainier_ak_RA_Supp_normal_gl.png",
+  "rainier_ak_RA_SuppMount_albedo.png",
+  "rainier_ak_RA_SuppMount_orm.png",
+  "rainier_ak_RA_SuppMount_normal_gl.png"
+ ],
+ "animationen": {
+  "schuss": 0.2,
+  "nachladen": 1.8333
+ }
+}

@@ -1,0 +1,2515 @@
+{
+ "waffe": "malorian",
+ "name": "Malorian Arms 3516",
+ "kategorie": "Pistole",
+ "quelle_item": "gunHandgunT3Malorian (Malorian_Kit, items.xml)",
+ "munition": null,
+ "originalwerte": {
+  "EntityDamage": {
+   "wert": 85.0,
+   "einheit": "Trefferpunkte je Treffer"
+  },
+  "RoundsPerMinute": {
+   "wert": 120.0,
+   "einheit": "Schuss/min"
+  },
+  "MagazineSize": {
+   "wert": 8.0,
+   "einheit": "Patronen"
+  },
+  "DegradationMax": {
+   "wert": 400.0,
+   "einheit": "Haltbarkeit (Punkte)"
+  },
+  "BlockDamage": {
+   "wert": 1.0,
+   "einheit": "Blockschaden je Treffer"
+  },
+  "MaxRange": {
+   "wert": 50.0,
+   "einheit": "Meter"
+  },
+  "DamageFalloffRange": {
+   "wert": 25.0,
+   "einheit": "Meter"
+  },
+  "BurstRoundCount": {
+   "wert": 1.0,
+   "einheit": "Schuss je Abzug"
+  },
+  "ReloadSpeedMultiplier": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "WeaponHandling": {
+   "wert": 0.6,
+   "einheit": "Faktor"
+  },
+  "SpreadDegreesVertical": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadDegreesHorizontal": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadMultiplierAiming": {
+   "wert": 0.35,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierCrouching": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierWalking": {
+   "wert": 1.5,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierRunning": {
+   "wert": 2.2,
+   "einheit": "Faktor"
+  },
+  "IncrementalSpreadMultiplier": {
+   "wert": 3.0,
+   "einheit": "Faktor je Schuss"
+  },
+  "KickDegreesVerticalMin": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "KickDegreesVerticalMax": {
+   "wert": 3.0,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMin": {
+   "wert": -0.3,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMax": {
+   "wert": 0.3,
+   "einheit": "Grad"
+  },
+  "DegradationPerUse": {
+   "wert": 1.0,
+   "einheit": "Punkte je Schuss"
+  }
+ },
+ "sonstiges": {
+  "EconomicValue": "1100",
+  "CarryWeight": "2",
+  "RepairTools": "ulmResourceSuperiorRepairKit",
+  "HoldType": "75"
+ },
+ "zielen": {
+  "zoom_fov": null
+ },
+ "rezepte": {
+  "gunHandgunT3Malorian": {
+   "zeit_s": 75.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunHandgunT1PistolParts",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 25
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 24
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 20
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceDuctTape",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modMalorianSkinAllBlack": {
+   "zeit_s": 30.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modMalorianSkinBlackChrome": {
+   "zeit_s": 30.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modMalorianSkinChrome": {
+   "zeit_s": 30.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modMalorianSkinBlackGold": {
+   "zeit_s": 30.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modMalorianSkinGolden": {
+   "zeit_s": 30.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modMalorianGripFiber": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceDuctTape",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMalorianGripMarble": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceRockSmall",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMalorianGripWood": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourcePlank",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMalorianBarrelImproved": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 12
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceMechanicalParts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMalorianBarrelLong": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 16
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceMechanicalParts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMalorianMuzzleGauss": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 6
+    },
+    {
+     "name": "ulmResourceScrapWires",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceMechanicalParts",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMalorianMuzzleComp": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedIron",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceMechanicalParts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMalorianMagMedium": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedIron",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceMechanicalParts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modMalorianScopeArasaka": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 5
+    }
+   ]
+  },
+  "modMalorianLaserBlue": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceAdhesive",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceMechanicalParts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceScrapWires",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceElectronicCircuitboard",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceBatterySmall",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modMalorianLaserGreen": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceAdhesive",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceMechanicalParts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceScrapWires",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceElectronicCircuitboard",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceBatterySmall",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modMalorianLaserOrange": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceAdhesive",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceMechanicalParts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceScrapWires",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceElectronicCircuitboard",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceBatterySmall",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modMalorianLaserPurple": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceAdhesive",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceMechanicalParts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceScrapWires",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceElectronicCircuitboard",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceBatterySmall",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modMalorianLaserWhite": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceAdhesive",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceMechanicalParts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceScrapWires",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceElectronicCircuitboard",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceBatterySmall",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modMalorianLaserYellow": {
+   "zeit_s": 60.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceAdhesive",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceMechanicalParts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceScrapWires",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceElectronicCircuitboard",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceBatterySmall",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modMalorianSuppressor": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modMalorianMuzzleBrake": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 6
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modMalorianBarrelExtended": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 6
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modMalorianMagLarge": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 5
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 2
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMalorianSightReflex": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMalorianSightHolo": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modMalorianLight": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceBatterySmall",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modMalorianLaserRed": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    }
+   ]
+  }
+ },
+ "forschung": {
+  "station": "ulmStationResearch_3",
+  "voraussetzung": "gunHandgunT3DesertVulture",
+  "zutaten": [
+   {
+    "name": "ulmResourceResearchGuns",
+    "anzahl": 600
+   },
+   {
+    "name": "ulmResourceResearchAdvanced",
+    "anzahl": 300
+   },
+   {
+    "name": "gunHandgunT1PistolParts",
+    "anzahl": 6
+   },
+   {
+    "name": "resourceForgedSteel",
+    "anzahl": 25
+   },
+   {
+    "name": "resourceElectricParts",
+    "anzahl": 10
+   },
+   {
+    "name": "resourceScrapPolymers",
+    "anzahl": 20
+   }
+  ],
+  "schaltet_frei": []
+ },
+ "steckplaetze_modell": {
+  "Lauf_Standard": {
+   "platz": "lauf",
+   "standard": true
+  },
+  "Lauf_Verlaengert": {
+   "platz": "lauf"
+  },
+  "Lauf_Verbessert": {
+   "platz": "lauf"
+  },
+  "Lauf_Lang": {
+   "platz": "lauf"
+  },
+  "Magazin": {
+   "platz": "magazin",
+   "standard": true
+  },
+  "Magazin_Mittel": {
+   "platz": "magazin"
+  },
+  "Magazin_Gross": {
+   "platz": "magazin"
+  },
+  "Muendungsbremse": {
+   "platz": "muendung"
+  },
+  "Muendungsbremse_LangerLauf": {
+   "platz": "muendung",
+   "hinweis": "passt zu Lauf_Verlaengert"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_LangerLauf": {
+   "platz": "muendung",
+   "hinweis": "passt zu Lauf_Verlaengert"
+  },
+  "Gauss_Aufsatz": {
+   "platz": "muendung"
+  },
+  "Kompensator": {
+   "platz": "muendung"
+  },
+  "Visier_Reflex": {
+   "platz": "visier"
+  },
+  "Visier_Holo": {
+   "platz": "visier"
+  },
+  "Visier_Arasaka": {
+   "platz": "visier"
+  }
+ },
+ "anbauteile": {
+  "modMalorianSkinAllBlack": {
+   "art": "lackierung",
+   "steckplatz": "lackierung",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [],
+   "variante": "lackierung_AllBlack",
+   "farbe": null,
+   "wirkung": "Lackierung tauschen (Variante lackierung_AllBlack), rein optisch",
+   "gewicht_kg": 0.05,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianSkinBlackChrome": {
+   "art": "lackierung",
+   "steckplatz": "lackierung",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [],
+   "variante": "lackierung_BlackChrome",
+   "farbe": null,
+   "wirkung": "Lackierung tauschen (Variante lackierung_BlackChrome), rein optisch",
+   "gewicht_kg": 0.05,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianSkinBlackGold": {
+   "art": "lackierung",
+   "steckplatz": "lackierung",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [],
+   "variante": "lackierung_BlackGold",
+   "farbe": null,
+   "wirkung": "Lackierung tauschen (Variante lackierung_BlackGold), rein optisch",
+   "gewicht_kg": 0.05,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianSkinChrome": {
+   "art": "lackierung",
+   "steckplatz": "lackierung",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [],
+   "variante": "lackierung_Chrome",
+   "farbe": null,
+   "wirkung": "Lackierung tauschen (Variante lackierung_Chrome), rein optisch",
+   "gewicht_kg": 0.05,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianSkinGolden": {
+   "art": "lackierung",
+   "steckplatz": "lackierung",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [],
+   "variante": "lackierung_Golden",
+   "farbe": null,
+   "wirkung": "Lackierung tauschen (Variante lackierung_Golden), rein optisch",
+   "gewicht_kg": 0.05,
+   "handelswert": 250.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianGripFiber": {
+   "art": "griff",
+   "steckplatz": "griff",
+   "xml_steckplatz": "malorianGrip",
+   "modell_knoten": [],
+   "variante": "griff_Fiber",
+   "farbe": null,
+   "wirkung": "Griffschalen-Material tauschen (Varianten griff_Fiber)",
+   "gewicht_kg": 0.1,
+   "handelswert": 400.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianGripMarble": {
+   "art": "griff",
+   "steckplatz": "griff",
+   "xml_steckplatz": "malorianGrip",
+   "modell_knoten": [],
+   "variante": "griff_Marble",
+   "farbe": null,
+   "wirkung": "Griffschalen-Material tauschen (Varianten griff_Marble)",
+   "gewicht_kg": 0.3,
+   "handelswert": 400.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.02,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianGripWood": {
+   "art": "griff",
+   "steckplatz": "griff",
+   "xml_steckplatz": "malorianGrip",
+   "modell_knoten": [],
+   "variante": "griff_Wood",
+   "farbe": null,
+   "wirkung": "Griffschalen-Material tauschen (Varianten griff_Wood)",
+   "gewicht_kg": 0.2,
+   "handelswert": 400.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": -0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianBarrelImproved": {
+   "art": "lauf",
+   "steckplatz": "lauf",
+   "xml_steckplatz": "malorianBarrel",
+   "modell_knoten": [
+    "Lauf_Verbessert"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "mehr Reichweite, praeziser beim Zielen",
+   "gewicht_kg": 0.25,
+   "handelswert": 400.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": 0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": 0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.03,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianBarrelLong": {
+   "art": "lauf",
+   "steckplatz": "lauf",
+   "xml_steckplatz": "malorianBarrel",
+   "modell_knoten": [
+    "Lauf_Lang"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "viel mehr Reichweite, praeziser, schwerfaelliger",
+   "gewicht_kg": 0.35,
+   "handelswert": 400.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": 0.25,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": 0.25,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianMuzzleGauss": {
+   "art": "gauss_aufsatz",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Gauss_Aufsatz"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "mehr Schaden und Reichweite, mehr Rueckstoss",
+   "gewicht_kg": 0.3,
+   "handelswert": 400.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": 0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": 0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": 0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": 0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianMuzzleComp": {
+   "art": "kompensator",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Kompensator"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "deutlich weniger Rueckstoss, etwas mehr Streuung aus der Huefte",
+   "gewicht_kg": 0.25,
+   "handelswert": 400.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMin",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMax",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": 0.03,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianMagMedium": {
+   "art": "magazin",
+   "steckplatz": "magazin",
+   "xml_steckplatz": "magazine",
+   "modell_knoten": [
+    "Magazin_Mittel"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "+2 Patronen, etwas langsamer nachladen",
+   "gewicht_kg": 0.15,
+   "handelswert": 400.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "MagazineSize",
+     "operation": "base_add",
+     "wert": 2.0,
+     "einheit": "Patronen"
+    },
+    {
+     "name": "ReloadSpeedMultiplier",
+     "operation": "perc_add",
+     "wert": -0.03,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianScopeArasaka": {
+   "art": "visier_holo",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_Arasaka"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Arasaka-Holovisier, praeziser; Punkt y .10195",
+   "gewicht_kg": 0.2,
+   "handelswert": 500.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Zoom_max_out": "55",
+    "Zoom_max_in": "55",
+    "ScopeCameraOffset": "0,-.0048,0",
+    "ScopeCameraRotation": "0.46,0,0"
+   },
+   "ausloeser": []
+  },
+  "modMalorianLaserBlue": {
+   "art": "laser",
+   "steckplatz": "seite",
+   "xml_steckplatz": "sideAttachment",
+   "modell_knoten": [],
+   "variante": null,
+   "farbe": "blue",
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "gewicht_kg": 0.2,
+   "handelswert": 450.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "CrosshairOnAim": "true",
+    "SideOffset": "0,-.022,.14",
+    "SideRotation": "0,0,0",
+    "SideScale": "1,1,1"
+   },
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "AttachPrefabToHeldItem",
+     "prefab": "@:Other/Items/?Mods/Sides/side_attachment_laserPrefab.prefab"
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    }
+   ]
+  },
+  "modMalorianLaserGreen": {
+   "art": "laser",
+   "steckplatz": "seite",
+   "xml_steckplatz": "sideAttachment",
+   "modell_knoten": [],
+   "variante": null,
+   "farbe": "green",
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "gewicht_kg": 0.2,
+   "handelswert": 450.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "CrosshairOnAim": "true",
+    "SideOffset": "0,-.022,.14",
+    "SideRotation": "0,0,0",
+    "SideScale": "1,1,1"
+   },
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "AttachPrefabToHeldItem",
+     "prefab": "@:Other/Items/?Mods/Sides/side_attachment_laserPrefab.prefab"
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    }
+   ]
+  },
+  "modMalorianLaserOrange": {
+   "art": "laser",
+   "steckplatz": "seite",
+   "xml_steckplatz": "sideAttachment",
+   "modell_knoten": [],
+   "variante": null,
+   "farbe": "orange",
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "gewicht_kg": 0.2,
+   "handelswert": 450.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "CrosshairOnAim": "true",
+    "SideOffset": "0,-.022,.14",
+    "SideRotation": "0,0,0",
+    "SideScale": "1,1,1"
+   },
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "AttachPrefabToHeldItem",
+     "prefab": "@:Other/Items/?Mods/Sides/side_attachment_laserPrefab.prefab"
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    }
+   ]
+  },
+  "modMalorianLaserPurple": {
+   "art": "laser",
+   "steckplatz": "seite",
+   "xml_steckplatz": "sideAttachment",
+   "modell_knoten": [],
+   "variante": null,
+   "farbe": "purple",
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "gewicht_kg": 0.2,
+   "handelswert": 450.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "CrosshairOnAim": "true",
+    "SideOffset": "0,-.022,.14",
+    "SideRotation": "0,0,0",
+    "SideScale": "1,1,1"
+   },
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "AttachPrefabToHeldItem",
+     "prefab": "@:Other/Items/?Mods/Sides/side_attachment_laserPrefab.prefab"
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    }
+   ]
+  },
+  "modMalorianLaserWhite": {
+   "art": "laser",
+   "steckplatz": "seite",
+   "xml_steckplatz": "sideAttachment",
+   "modell_knoten": [],
+   "variante": null,
+   "farbe": "white",
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "gewicht_kg": 0.2,
+   "handelswert": 450.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "CrosshairOnAim": "true",
+    "SideOffset": "0,-.022,.14",
+    "SideRotation": "0,0,0",
+    "SideScale": "1,1,1"
+   },
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "AttachPrefabToHeldItem",
+     "prefab": "@:Other/Items/?Mods/Sides/side_attachment_laserPrefab.prefab"
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    }
+   ]
+  },
+  "modMalorianLaserYellow": {
+   "art": "laser",
+   "steckplatz": "seite",
+   "xml_steckplatz": "sideAttachment",
+   "modell_knoten": [],
+   "variante": null,
+   "farbe": "yellow",
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "gewicht_kg": 0.2,
+   "handelswert": 450.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "CrosshairOnAim": "true",
+    "SideOffset": "0,-.022,.14",
+    "SideRotation": "0,0,0",
+    "SideScale": "1,1,1"
+   },
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "AttachPrefabToHeldItem",
+     "prefab": "@:Other/Items/?Mods/Sides/side_attachment_laserPrefab.prefab"
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    }
+   ]
+  },
+  "modMalorianSuppressor": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Schalldaempfer",
+    "Schalldaempfer_LangerLauf"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "leiser Schuss (eigener gedaempfter Klang malorian_fire_s), weniger Schaden/Reichweite; Knoten _LangerLauf bei Lauf_Verlaengert",
+   "gewicht_kg": 0.3,
+   "handelswert": 600.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.25,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "malorian_fire_s",
+    "Sound_loop": "malorian_fire_s"
+   },
+   "ausloeser": []
+  },
+  "modMalorianMuzzleBrake": {
+   "art": "muendungsbremse",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Muendungsbremse",
+    "Muendungsbremse_LangerLauf"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "weniger Rueckstoss",
+   "gewicht_kg": 0.2,
+   "handelswert": 350.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMin",
+     "operation": "perc_add",
+     "wert": -0.12,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMax",
+     "operation": "perc_add",
+     "wert": -0.12,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianBarrelExtended": {
+   "art": "lauf",
+   "steckplatz": "lauf",
+   "xml_steckplatz": "malorianBarrel",
+   "modell_knoten": [
+    "Lauf_Verlaengert"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "mehr Reichweite, praeziser beim Zielen",
+   "gewicht_kg": 0.3,
+   "handelswert": 400.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": 0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": 0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": 0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianMagLarge": {
+   "art": "magazin",
+   "steckplatz": "magazin",
+   "xml_steckplatz": "magazine",
+   "modell_knoten": [
+    "Magazin_Gross"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "+4 Patronen, langsamer nachladen",
+   "gewicht_kg": 0.25,
+   "handelswert": 600.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "MagazineSize",
+     "operation": "base_add",
+     "wert": 4.0,
+     "einheit": "Patronen"
+    },
+    {
+     "name": "ReloadSpeedMultiplier",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modMalorianSightReflex": {
+   "art": "visier_reflex",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_Reflex"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Leuchtpunkt, Zoom 55 (FOV), praeziser; Zielhoehe Punkt y .1086 (Waffenraum)",
+   "gewicht_kg": 0.2,
+   "handelswert": 500.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Zoom_max_out": "55",
+    "Zoom_max_in": "55",
+    "ScopeCameraOffset": "0,-.0115,0",
+    "ScopeCameraRotation": "0.46,0,0"
+   },
+   "ausloeser": []
+  },
+  "modMalorianSightHolo": {
+   "art": "visier_holo",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_Holo"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Punkt mit Kreis, 1,4-fach (FOV 40), praeziser; Punkt y .1046",
+   "gewicht_kg": 0.25,
+   "handelswert": 650.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Zoom_max_out": "40",
+    "Zoom_max_in": "40",
+    "Zoom_overlay": "",
+    "ScopeCameraOffset": "0,-.0074,0",
+    "ScopeCameraRotation": "0.46,0,0"
+   },
+   "ausloeser": []
+  },
+  "modMalorianLight": {
+   "art": "lampe",
+   "steckplatz": "lampe",
+   "xml_steckplatz": "malorianLight",
+   "modell_knoten": [],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Waffenlampe im Rahmen (Marker Lampe), Lichtkegel Radius Spitze 1 cm, Akku 500 Ladungen, an/aus",
+   "gewicht_kg": 0.2,
+   "handelswert": 500.0,
+   "eigenschaften": {
+    "Tags": "malorianLight,hasCharges",
+    "LightValue": ".5"
+   },
+   "effekte": [
+    {
+     "name": "ChargesMax",
+     "operation": "base_set",
+     "wert": 500.0,
+     "einheit": ""
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "-0.0205,0.0225,0.180",
+     "pos_godot": [
+      -0.0205,
+      0.0225,
+      -0.18
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "-0.0205,0.0225,0.180",
+     "beam_radius_tip": "0.010",
+     "pos_godot": [
+      -0.0205,
+      0.0225,
+      -0.18
+     ]
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "AddBuff",
+     "buff": "ulmBuffGunLightActivate"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "RemoveBuff",
+     "buff": "ulmBuffGunLightActive"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "RemoveBuff",
+     "buff": "ulmBuffGunLightActive"
+    }
+   ]
+  },
+  "modMalorianLaserRed": {
+   "art": "laser",
+   "steckplatz": "seite",
+   "xml_steckplatz": "sideAttachment",
+   "modell_knoten": [],
+   "variante": null,
+   "farbe": "red",
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "gewicht_kg": 0.2,
+   "handelswert": 450.0,
+   "eigenschaften": {},
+   "effekte": [
+    {
+     "name": "SpreadMultiplierHip",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": 0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "CrosshairOnAim": "true",
+    "SideOffset": "0,-.022,.14",
+    "SideRotation": "0,0,0",
+    "SideScale": "1,1,1"
+   },
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "AttachPrefabToHeldItem",
+     "prefab": "@:Other/Items/?Mods/Sides/side_attachment_laserPrefab.prefab"
+    },
+    {
+     "trigger": "onSelfItemActivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfItemDeactivate",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    },
+    {
+     "trigger": "onSelfEquipStop",
+     "action": "SetTransformChildrenActive",
+     "transform_path": "gun_laser"
+    }
+   ]
+  }
+ },
+ "grundspiel_anpassungen": {
+  "modGunSoundSuppressorSilencer": {
+   "waffe_aendert": {
+    "Sound_start": "malorian_fire_s",
+    "Sound_loop": "malorian_fire_s"
+   },
+   "hinweis": "Grundspiel-Schalldaempfer: an der Malorian gesperrt, stattdessen eigener Klang"
+  },
+  "modGunLaserSight": {
+   "waffe_aendert": {
+    "SideOffset": "0,-.022,.14",
+    "SideRotation": "0,0,0",
+    "SideScale": "1,1,1"
+   },
+   "hinweis": "Grundspiel-Laser an der Malorian: Gehaeuse ausgeblendet, Strahl aus dem Rahmen"
+  },
+  "modGunFlashlight": {
+   "waffe_aendert": {
+    "SideOffset": "0,-.022,.14",
+    "SideRotation": "0,0,0",
+    "SideScale": ".6,.6,.6"
+   },
+   "hinweis": "Grundspiel-Lampe an der Malorian: Gehaeuse ausgeblendet, Licht aus dem Rahmen"
+  },
+  "modGunReflexSight": {
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0,-.0115,0",
+    "ScopeCameraRotation": "0.46,0,0"
+   },
+   "hinweis": "Grundspiel-Reflexvisier zeigt an der Malorian das Malorian-Reflexvisier"
+  },
+  "modGunScopeSmall": {
+   "waffe_aendert": {
+    "ScopeCameraOffset": "0,-.0074,0",
+    "ScopeCameraRotation": "0.46,0,0",
+    "Zoom_overlay": ""
+   },
+   "hinweis": "Grundspiel-Kleines Zielfernrohr zeigt an der Malorian das Holovisier"
+  }
+ },
+ "varianten": {
+  "griff_Fiber": {
+   "gruppe": "griff",
+   "mod": "modMalorianGripFiber",
+   "materialien": {
+    "MAL_Grip": {
+     "albedo": "varianten/griff_Fiber/malorian_griff_Fiber_MAL_Grip_albedo.png",
+     "orm": "varianten/griff_Fiber/malorian_griff_Fiber_MAL_Grip_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Grip_56897184d0_normal_gl.png"
+    },
+    "MAL_GripDecal": {
+     "albedo": "varianten/griff_Fiber/malorian_griff_Fiber_MAL_GripDecal_albedo.png",
+     "orm": "varianten/griff_Fiber/malorian_griff_Fiber_MAL_GripDecal_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_GripDecal_24b8a46481_normal_gl.png"
+    }
+   }
+  },
+  "griff_Marble": {
+   "gruppe": "griff",
+   "mod": "modMalorianGripMarble",
+   "materialien": {
+    "MAL_Grip": {
+     "albedo": "varianten/griff_Marble/malorian_griff_Marble_MAL_Grip_albedo.png",
+     "orm": "varianten/griff_Marble/malorian_griff_Marble_MAL_Grip_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Grip_5ee7466caa_normal_gl.png"
+    },
+    "MAL_GripDecal": {
+     "albedo": "varianten/griff_Marble/malorian_griff_Marble_MAL_GripDecal_albedo.png",
+     "orm": "varianten/griff_Marble/malorian_griff_Marble_MAL_GripDecal_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_GripDecal_43b190a75c_normal_gl.png"
+    }
+   }
+  },
+  "griff_Wood": {
+   "gruppe": "griff",
+   "mod": "modMalorianGripWood",
+   "materialien": {
+    "MAL_Grip": {
+     "albedo": "varianten/griff_Wood/malorian_griff_Wood_MAL_Grip_albedo.png",
+     "orm": "varianten/griff_Wood/malorian_griff_Wood_MAL_Grip_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Grip_68f0b3ae19_normal_gl.png"
+    },
+    "MAL_GripDecal": {
+     "albedo": "varianten/griff_Wood/malorian_griff_Wood_MAL_GripDecal_albedo.png",
+     "orm": "varianten/griff_Wood/malorian_griff_Wood_MAL_GripDecal_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_GripDecal_e046882f91_normal_gl.png"
+    }
+   }
+  },
+  "lackierung_AllBlack": {
+   "gruppe": "lackierung",
+   "mod": "modMalorianSkinAllBlack",
+   "materialien": {
+    "MAL_Frame": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Frame_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Frame_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Frame_3fff37e10f_normal_gl.png"
+    },
+    "MAL_Decal1": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Decal1_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Decal1_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal1_eb781c7210_normal_gl.png"
+    },
+    "MAL_Decal2": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Decal2_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Decal2_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal2_23b1d88d03_normal_gl.png"
+    },
+    "MAL_Decal3": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Decal3_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Decal3_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal3_2fd822b497_normal_gl.png"
+    },
+    "MAL_Att02": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Att02_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Att02_orm.png",
+     "normal_gl": "malorian_MAL_Att02_normal_gl.png"
+    },
+    "MAL_Att06": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Att06_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Att06_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att06_881d2d0ee6_normal_gl.png"
+    },
+    "MAL_Att12": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Att12_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Att12_orm.png",
+     "normal_gl": "malorian_MAL_Att12_normal_gl.png"
+    },
+    "MAL_Att13": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Att13_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_Att13_orm.png",
+     "normal_gl": "malorian_MAL_Att13_normal_gl.png"
+    },
+    "MAL_OA_Body": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OA_Body_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OA_Body_orm.png",
+     "normal_gl": "malorian_MAL_OA_Body_normal_gl.png"
+    },
+    "MAL_OA_Decal1": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OA_Decal1_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OA_Decal1_orm.png",
+     "normal_gl": "malorian_MAL_OA_Decal1_normal_gl.png"
+    },
+    "MAL_OA_Decal2": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OA_Decal2_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OA_Decal2_orm.png",
+     "normal_gl": "malorian_MAL_OA_Decal2_normal_gl.png"
+    },
+    "MAL_OB_Body": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OB_Body_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OB_Body_orm.png",
+     "normal_gl": "malorian_MAL_OB_Body_normal_gl.png"
+    },
+    "MAL_OB_Decal": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OB_Decal_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OB_Decal_orm.png",
+     "normal_gl": "malorian_MAL_OB_Decal_normal_gl.png"
+    },
+    "MAL_OC_Body": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OC_Body_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OC_Body_orm.png",
+     "normal_gl": "malorian_MAL_OC_Body_normal_gl.png"
+    },
+    "MAL_OC_Decal2": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OC_Decal2_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OC_Decal2_orm.png",
+     "normal_gl": "malorian_MAL_OC_Decal2_normal_gl.png"
+    },
+    "MAL_OC_Decal1": {
+     "albedo": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OC_Decal1_albedo.png",
+     "orm": "varianten/lackierung_AllBlack/malorian_lackierung_AllBlack_MAL_OC_Decal1_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OC_Decal1_63523e1884_normal_gl.png"
+    }
+   }
+  },
+  "lackierung_BlackChrome": {
+   "gruppe": "lackierung",
+   "mod": "modMalorianSkinBlackChrome",
+   "materialien": {
+    "MAL_Frame": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Frame_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Frame_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Frame_e1a0a7a10d_normal_gl.png"
+    },
+    "MAL_Decal1": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Decal1_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Decal1_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal1_b3b9058e18_normal_gl.png"
+    },
+    "MAL_Decal2": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Decal2_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Decal2_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal2_4b8b6eb3b9_normal_gl.png"
+    },
+    "MAL_Decal3": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Decal3_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Decal3_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal3_8b0fb2ee1e_normal_gl.png"
+    },
+    "MAL_Att02": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Att02_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Att02_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att02_d5be264963_normal_gl.png"
+    },
+    "MAL_Att06": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Att06_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Att06_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att06_881d2d0ee6_normal_gl.png"
+    },
+    "MAL_Att12": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Att12_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Att12_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att12_905a6744a9_normal_gl.png"
+    },
+    "MAL_Att13": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Att13_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_Att13_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att13_453e91eba3_normal_gl.png"
+    },
+    "MAL_OA_Body": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OA_Body_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OA_Body_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OA_Body_edf9c1ec60_normal_gl.png"
+    },
+    "MAL_OA_Decal1": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OA_Decal1_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OA_Decal1_orm.png",
+     "normal_gl": "malorian_MAL_OA_Decal1_normal_gl.png"
+    },
+    "MAL_OA_Decal2": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OA_Decal2_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OA_Decal2_orm.png",
+     "normal_gl": "malorian_MAL_OA_Decal2_normal_gl.png"
+    },
+    "MAL_OB_Body": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OB_Body_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OB_Body_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OB_Body_510f787735_normal_gl.png"
+    },
+    "MAL_OB_Decal": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OB_Decal_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OB_Decal_orm.png",
+     "normal_gl": "malorian_MAL_OB_Decal_normal_gl.png"
+    },
+    "MAL_OC_Body": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OC_Body_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OC_Body_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OC_Body_cb299c8448_normal_gl.png"
+    },
+    "MAL_OC_Decal2": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OC_Decal2_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OC_Decal2_orm.png",
+     "normal_gl": "malorian_MAL_OC_Decal2_normal_gl.png"
+    },
+    "MAL_OC_Decal1": {
+     "albedo": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OC_Decal1_albedo.png",
+     "orm": "varianten/lackierung_BlackChrome/malorian_lackierung_BlackChrome_MAL_OC_Decal1_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OC_Decal1_9b1d25ab3f_normal_gl.png"
+    }
+   }
+  },
+  "lackierung_BlackGold": {
+   "gruppe": "lackierung",
+   "mod": "modMalorianSkinBlackGold",
+   "materialien": {
+    "MAL_Frame": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Frame_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Frame_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Frame_23ae68a426_normal_gl.png"
+    },
+    "MAL_Decal1": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Decal1_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Decal1_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal1_16915b87b0_normal_gl.png"
+    },
+    "MAL_Decal2": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Decal2_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Decal2_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal2_0c132772b7_normal_gl.png"
+    },
+    "MAL_Decal3": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Decal3_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Decal3_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal3_df7e2af4bb_normal_gl.png"
+    },
+    "MAL_Att02": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Att02_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Att02_orm.png",
+     "normal_gl": "malorian_MAL_Att02_normal_gl.png"
+    },
+    "MAL_Att06": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Att06_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Att06_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att06_881d2d0ee6_normal_gl.png"
+    },
+    "MAL_Att12": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Att12_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Att12_orm.png",
+     "normal_gl": "malorian_MAL_Att12_normal_gl.png"
+    },
+    "MAL_Att13": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Att13_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_Att13_orm.png",
+     "normal_gl": "malorian_MAL_Att13_normal_gl.png"
+    },
+    "MAL_OA_Body": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OA_Body_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OA_Body_orm.png",
+     "normal_gl": "malorian_MAL_OA_Body_normal_gl.png"
+    },
+    "MAL_OA_Decal1": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OA_Decal1_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OA_Decal1_orm.png",
+     "normal_gl": "malorian_MAL_OA_Decal1_normal_gl.png"
+    },
+    "MAL_OA_Decal2": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OA_Decal2_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OA_Decal2_orm.png",
+     "normal_gl": "malorian_MAL_OA_Decal2_normal_gl.png"
+    },
+    "MAL_OB_Body": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OB_Body_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OB_Body_orm.png",
+     "normal_gl": "malorian_MAL_OB_Body_normal_gl.png"
+    },
+    "MAL_OB_Decal": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OB_Decal_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OB_Decal_orm.png",
+     "normal_gl": "malorian_MAL_OB_Decal_normal_gl.png"
+    },
+    "MAL_OC_Body": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OC_Body_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OC_Body_orm.png",
+     "normal_gl": "malorian_MAL_OC_Body_normal_gl.png"
+    },
+    "MAL_OC_Decal2": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OC_Decal2_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OC_Decal2_orm.png",
+     "normal_gl": "malorian_MAL_OC_Decal2_normal_gl.png"
+    },
+    "MAL_OC_Decal1": {
+     "albedo": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OC_Decal1_albedo.png",
+     "orm": "varianten/lackierung_BlackGold/malorian_lackierung_BlackGold_MAL_OC_Decal1_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OC_Decal1_b8a0632f0a_normal_gl.png"
+    }
+   }
+  },
+  "lackierung_Chrome": {
+   "gruppe": "lackierung",
+   "mod": "modMalorianSkinChrome",
+   "materialien": {
+    "MAL_Frame": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Frame_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Frame_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Frame_6514994b50_normal_gl.png"
+    },
+    "MAL_Decal1": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Decal1_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Decal1_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal1_dd16b24c98_normal_gl.png"
+    },
+    "MAL_Decal2": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Decal2_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Decal2_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal2_12ab8e7380_normal_gl.png"
+    },
+    "MAL_Decal3": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Decal3_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Decal3_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal3_7f4c3dc7a2_normal_gl.png"
+    },
+    "MAL_Att02": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Att02_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Att02_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att02_d5be264963_normal_gl.png"
+    },
+    "MAL_Att06": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Att06_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Att06_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att06_881d2d0ee6_normal_gl.png"
+    },
+    "MAL_Att12": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Att12_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Att12_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att12_905a6744a9_normal_gl.png"
+    },
+    "MAL_Att13": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Att13_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_Att13_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att13_453e91eba3_normal_gl.png"
+    },
+    "MAL_OA_Body": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OA_Body_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OA_Body_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OA_Body_edf9c1ec60_normal_gl.png"
+    },
+    "MAL_OA_Decal1": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OA_Decal1_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OA_Decal1_orm.png",
+     "normal_gl": "malorian_MAL_OA_Decal1_normal_gl.png"
+    },
+    "MAL_OA_Decal2": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OA_Decal2_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OA_Decal2_orm.png",
+     "normal_gl": "malorian_MAL_OA_Decal2_normal_gl.png"
+    },
+    "MAL_OB_Body": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OB_Body_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OB_Body_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OB_Body_510f787735_normal_gl.png"
+    },
+    "MAL_OB_Decal": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OB_Decal_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OB_Decal_orm.png",
+     "normal_gl": "malorian_MAL_OB_Decal_normal_gl.png"
+    },
+    "MAL_OC_Body": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OC_Body_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OC_Body_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OC_Body_cb299c8448_normal_gl.png"
+    },
+    "MAL_OC_Decal2": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OC_Decal2_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OC_Decal2_orm.png",
+     "normal_gl": "malorian_MAL_OC_Decal2_normal_gl.png"
+    },
+    "MAL_OC_Decal1": {
+     "albedo": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OC_Decal1_albedo.png",
+     "orm": "varianten/lackierung_Chrome/malorian_lackierung_Chrome_MAL_OC_Decal1_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OC_Decal1_bfe3c94763_normal_gl.png"
+    }
+   }
+  },
+  "lackierung_Golden": {
+   "gruppe": "lackierung",
+   "mod": "modMalorianSkinGolden",
+   "materialien": {
+    "MAL_Frame": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Frame_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Frame_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Frame_8c8d07f442_normal_gl.png"
+    },
+    "MAL_Decal1": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Decal1_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Decal1_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal1_6bdadd2aa1_normal_gl.png"
+    },
+    "MAL_Decal2": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Decal2_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Decal2_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal2_741c8fe02f_normal_gl.png"
+    },
+    "MAL_Decal3": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Decal3_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Decal3_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Decal3_14198f818f_normal_gl.png"
+    },
+    "MAL_Att02": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Att02_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Att02_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att02_d5be264963_normal_gl.png"
+    },
+    "MAL_Att06": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Att06_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Att06_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att06_881d2d0ee6_normal_gl.png"
+    },
+    "MAL_Att12": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Att12_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Att12_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att12_905a6744a9_normal_gl.png"
+    },
+    "MAL_Att13": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Att13_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_Att13_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_Att13_453e91eba3_normal_gl.png"
+    },
+    "MAL_OA_Body": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OA_Body_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OA_Body_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OA_Body_edf9c1ec60_normal_gl.png"
+    },
+    "MAL_OA_Decal1": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OA_Decal1_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OA_Decal1_orm.png",
+     "normal_gl": "malorian_MAL_OA_Decal1_normal_gl.png"
+    },
+    "MAL_OA_Decal2": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OA_Decal2_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OA_Decal2_orm.png",
+     "normal_gl": "malorian_MAL_OA_Decal2_normal_gl.png"
+    },
+    "MAL_OB_Body": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OB_Body_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OB_Body_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OB_Body_510f787735_normal_gl.png"
+    },
+    "MAL_OB_Decal": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OB_Decal_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OB_Decal_orm.png",
+     "normal_gl": "malorian_MAL_OB_Decal_normal_gl.png"
+    },
+    "MAL_OC_Body": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OC_Body_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OC_Body_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OC_Body_cb299c8448_normal_gl.png"
+    },
+    "MAL_OC_Decal2": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OC_Decal2_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OC_Decal2_orm.png",
+     "normal_gl": "malorian_MAL_OC_Decal2_normal_gl.png"
+    },
+    "MAL_OC_Decal1": {
+     "albedo": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OC_Decal1_albedo.png",
+     "orm": "varianten/lackierung_Golden/malorian_lackierung_Golden_MAL_OC_Decal1_orm.png",
+     "normal_gl": "varianten/_normalen/malorian_MAL_OC_Decal1_4cc71aa958_normal_gl.png"
+    }
+   }
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck im Spiel erfuellen (Schalldaempfer leiser, grosses Magazin mehr Patronen, Lampe, Laser, Visiere usw.). Werte = Lords Original aus der 7DtD-Mod.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'Cyberpunk 2077 - Malorian Arms 3516' (Nexus), Nachbau einer CD-Projekt-Waffe: ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "ROT, nur Timing-Vorlage",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ }
+}

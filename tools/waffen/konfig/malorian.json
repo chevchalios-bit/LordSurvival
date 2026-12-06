@@ -1,0 +1,526 @@
+{
+ "key": "malorian",
+ "name": "Malorian Arms 3516",
+ "kategorie": "Pistole",
+ "name_knoten": "Malorian",
+ "kit": "Malorian_Kit",
+ "parts_json": "Data/parts.json",
+ "parts_dir": "Data/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_Malorian/Config",
+ "item": "gunHandgunT3Malorian",
+ "quelle": "Lords Malorian_Kit (7DtD-Mod); Modell aus der Fallout-4-Mod 'Cyberpunk 2077 - Malorian Arms 3516'",
+ "materialart": {
+  "MAL_OptGlass": "glass"
+ },
+ "knoten": {
+  "Handle": [
+   "Rahmen",
+   null,
+   "rahmen"
+  ],
+  "Slide": [
+   "Schlitten",
+   null,
+   "schlitten"
+  ],
+  "Hammer": [
+   "Hahn",
+   "Rahmen",
+   "hahn"
+  ],
+  "Trigger": [
+   "Abzugteil",
+   "Rahmen",
+   "abzug"
+  ],
+  "mal_mag_std": [
+   "Magazin",
+   null,
+   "magazin"
+  ],
+  "mal_mag_medium": [
+   "Magazin_Mittel",
+   null,
+   "magazin"
+  ],
+  "mal_mag_large": [
+   "Magazin_Gross",
+   null,
+   "magazin"
+  ],
+  "mal_barrel_std": [
+   "Lauf_Standard",
+   "Rahmen",
+   "anbau"
+  ],
+  "mal_barrel_ext": [
+   "Lauf_Verlaengert",
+   "Rahmen",
+   "anbau"
+  ],
+  "mal_barrel_imp": [
+   "Lauf_Verbessert",
+   "Rahmen",
+   "anbau"
+  ],
+  "mal_barrel_long": [
+   "Lauf_Lang",
+   "Rahmen",
+   "anbau"
+  ],
+  "mal_brake_std": [
+   "Muendungsbremse",
+   "Rahmen",
+   "anbau"
+  ],
+  "mal_brake_ext": [
+   "Muendungsbremse_LangerLauf",
+   "Rahmen",
+   "anbau"
+  ],
+  "mal_sil_std": [
+   "Schalldaempfer",
+   "Rahmen",
+   "anbau"
+  ],
+  "mal_sil_ext": [
+   "Schalldaempfer_LangerLauf",
+   "Rahmen",
+   "anbau"
+  ],
+  "mal_gauss_std": [
+   "Gauss_Aufsatz",
+   "Rahmen",
+   "anbau"
+  ],
+  "mal_comp_std": [
+   "Kompensator",
+   "Rahmen",
+   "anbau"
+  ],
+  "mal_reflex_a": [
+   "Visier_Reflex",
+   "Schlitten",
+   "anbau"
+  ],
+  "mal_reflex_b": [
+   "Visier_Holo",
+   "Schlitten",
+   "anbau"
+  ],
+  "mal_reflex_c": [
+   "Visier_Arasaka",
+   "Schlitten",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Lauf_Standard": {
+   "platz": "lauf",
+   "standard": true
+  },
+  "Lauf_Verlaengert": {
+   "platz": "lauf"
+  },
+  "Lauf_Verbessert": {
+   "platz": "lauf"
+  },
+  "Lauf_Lang": {
+   "platz": "lauf"
+  },
+  "Magazin": {
+   "platz": "magazin",
+   "standard": true
+  },
+  "Magazin_Mittel": {
+   "platz": "magazin"
+  },
+  "Magazin_Gross": {
+   "platz": "magazin"
+  },
+  "Muendungsbremse": {
+   "platz": "muendung"
+  },
+  "Muendungsbremse_LangerLauf": {
+   "platz": "muendung",
+   "hinweis": "passt zu Lauf_Verlaengert"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_LangerLauf": {
+   "platz": "muendung",
+   "hinweis": "passt zu Lauf_Verlaengert"
+  },
+  "Gauss_Aufsatz": {
+   "platz": "muendung"
+  },
+  "Kompensator": {
+   "platz": "muendung"
+  },
+  "Visier_Reflex": {
+   "platz": "visier"
+  },
+  "Visier_Holo": {
+   "platz": "visier"
+  },
+  "Visier_Arasaka": {
+   "platz": "visier"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.039,
+   0.226
+  ],
+  "Muendung_LangerLauf": [
+   0.0,
+   0.039,
+   0.2589
+  ],
+  "Muendung_Bremse": [
+   0.0,
+   0.039,
+   0.3115
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0,
+   0.039,
+   0.4234
+  ]
+ },
+ "clips": {
+  "datei": "Data/mal_clips.json",
+  "quelle": "Lords Malorian_Kit mal_clips.json (gleich den Clips anderer Kits, vermutlich aus 7DtD-Grundspiel-Pistolen abgeleitet: ROT, nur Timing-Vorlage)",
+  "skala": 0.769,
+  "weg": {
+   "Schlitten": [
+    "+",
+    0.032
+   ]
+  },
+  "knoten": {
+   "Handle/Slide": "Schlitten",
+   "Handle/Clip": "Magazin",
+   "Handle/Trigger": "Abzugteil",
+   "Handle/Hammer": "Hahn"
+  },
+  "abbild": {
+   "MALFire": "schuss",
+   "MALReloadA": "nachladen_kurz",
+   "MALReloadB": "nachladen_lang",
+   "MALReloadFP": "nachladen_ego"
+  }
+ },
+ "ablaeufe": {
+  "schuss": {},
+  "nachladen_kurz": {
+   "hinweis": "Clip A der Vorlage (0,3 s)"
+  },
+  "nachladen_lang": {
+   "hinweis": "Clip B der Vorlage"
+  },
+  "nachladen_ego": {
+   "hinweis": "Ego-Fassung der Vorlage, wohl A+B"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "nicht in der Vorlage"
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "nicht in der Vorlage"
+  },
+  "inspizieren": {
+   "dauer": 2.633,
+   "ereignisse": [
+    {
+     "t": 0.33,
+     "ereignis": "greifen"
+    },
+    {
+     "t": 1.1,
+     "ereignis": "schlitten_ziehen"
+    },
+    {
+     "t": 1.67,
+     "ereignis": "schlitten_loslassen"
+    },
+    {
+     "t": 2.633,
+     "ereignis": "ende"
+    }
+   ],
+   "hinweis": "Zeiten aus Lords Fallout-4-Inspektion (NOTIZEN_IZAYO_INSPEKTION.md), Kurven nicht uebernommen"
+  }
+ },
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'Cyberpunk 2077 - Malorian Arms 3516' (Nexus), Nachbau einer CD-Projekt-Waffe: ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "ROT, nur Timing-Vorlage",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "marker_waffenraum": {
+  "Lampe": [
+   -0.0205,
+   0.0225,
+   0.18
+  ],
+  "Laser": [
+   -0.0205,
+   0.005,
+   0.176
+  ]
+ },
+ "geschaetzt": [
+  "Laser"
+ ],
+ "mods": {
+  "modMalorianSuppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer",
+    "Schalldaempfer_LangerLauf"
+   ],
+   "wirkung": "leiser Schuss (eigener gedaempfter Klang malorian_fire_s), weniger Schaden/Reichweite; Knoten _LangerLauf bei Lauf_Verlaengert"
+  },
+  "modMalorianMuzzleBrake": {
+   "art": "muendungsbremse",
+   "platz": "muendung",
+   "knoten": [
+    "Muendungsbremse",
+    "Muendungsbremse_LangerLauf"
+   ],
+   "wirkung": "weniger Rueckstoss"
+  },
+  "modMalorianMuzzleGauss": {
+   "art": "gauss_aufsatz",
+   "platz": "muendung",
+   "knoten": [
+    "Gauss_Aufsatz"
+   ],
+   "wirkung": "mehr Schaden und Reichweite, mehr Rueckstoss"
+  },
+  "modMalorianMuzzleComp": {
+   "art": "kompensator",
+   "platz": "muendung",
+   "knoten": [
+    "Kompensator"
+   ],
+   "wirkung": "deutlich weniger Rueckstoss, etwas mehr Streuung aus der Huefte"
+  },
+  "modMalorianBarrelExtended": {
+   "art": "lauf",
+   "platz": "lauf",
+   "knoten": [
+    "Lauf_Verlaengert"
+   ],
+   "wirkung": "mehr Reichweite, praeziser beim Zielen"
+  },
+  "modMalorianBarrelImproved": {
+   "art": "lauf",
+   "platz": "lauf",
+   "knoten": [
+    "Lauf_Verbessert"
+   ],
+   "wirkung": "mehr Reichweite, praeziser beim Zielen"
+  },
+  "modMalorianBarrelLong": {
+   "art": "lauf",
+   "platz": "lauf",
+   "knoten": [
+    "Lauf_Lang"
+   ],
+   "wirkung": "viel mehr Reichweite, praeziser, schwerfaelliger"
+  },
+  "modMalorianMagMedium": {
+   "art": "magazin",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_Mittel"
+   ],
+   "wirkung": "+2 Patronen, etwas langsamer nachladen"
+  },
+  "modMalorianMagLarge": {
+   "art": "magazin",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_Gross"
+   ],
+   "wirkung": "+4 Patronen, langsamer nachladen"
+  },
+  "modMalorianSightReflex": {
+   "art": "visier_reflex",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Reflex"
+   ],
+   "wirkung": "Leuchtpunkt, Zoom 55 (FOV), praeziser; Zielhoehe Punkt y .1086 (Waffenraum)"
+  },
+  "modMalorianSightHolo": {
+   "art": "visier_holo",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Holo"
+   ],
+   "wirkung": "Punkt mit Kreis, 1,4-fach (FOV 40), praeziser; Punkt y .1046"
+  },
+  "modMalorianScopeArasaka": {
+   "art": "visier_holo",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Arasaka"
+   ],
+   "wirkung": "Arasaka-Holovisier, praeziser; Punkt y .10195"
+  },
+  "modMalorianLight": {
+   "art": "lampe",
+   "platz": "lampe",
+   "knoten": [],
+   "wirkung": "Waffenlampe im Rahmen (Marker Lampe), Lichtkegel Radius Spitze 1 cm, Akku 500 Ladungen, an/aus"
+  },
+  "modMalorianLaserRed": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "farbe": "red"
+  },
+  "modMalorianLaserBlue": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "farbe": "blue"
+  },
+  "modMalorianLaserGreen": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "farbe": "green"
+  },
+  "modMalorianLaserOrange": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "farbe": "orange"
+  },
+  "modMalorianLaserPurple": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "farbe": "purple"
+  },
+  "modMalorianLaserWhite": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "farbe": "white"
+  },
+  "modMalorianLaserYellow": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Laserpunkt aus dem Laserstab im Rahmen (Marker Laser), Fadenkreuz beim Zielen, weniger Streuung aus der Huefte, bessere Handhabung",
+   "farbe": "yellow"
+  },
+  "modMalorianGripFiber": {
+   "art": "griff",
+   "platz": "griff",
+   "knoten": [],
+   "wirkung": "Griffschalen-Material tauschen (Varianten griff_Fiber)",
+   "variante": "griff_Fiber"
+  },
+  "modMalorianGripMarble": {
+   "art": "griff",
+   "platz": "griff",
+   "knoten": [],
+   "wirkung": "Griffschalen-Material tauschen (Varianten griff_Marble)",
+   "variante": "griff_Marble"
+  },
+  "modMalorianGripWood": {
+   "art": "griff",
+   "platz": "griff",
+   "knoten": [],
+   "wirkung": "Griffschalen-Material tauschen (Varianten griff_Wood)",
+   "variante": "griff_Wood"
+  },
+  "modMalorianSkinAllBlack": {
+   "art": "lackierung",
+   "platz": "lackierung",
+   "knoten": [],
+   "wirkung": "Lackierung tauschen (Variante lackierung_AllBlack), rein optisch",
+   "variante": "lackierung_AllBlack"
+  },
+  "modMalorianSkinBlackChrome": {
+   "art": "lackierung",
+   "platz": "lackierung",
+   "knoten": [],
+   "wirkung": "Lackierung tauschen (Variante lackierung_BlackChrome), rein optisch",
+   "variante": "lackierung_BlackChrome"
+  },
+  "modMalorianSkinBlackGold": {
+   "art": "lackierung",
+   "platz": "lackierung",
+   "knoten": [],
+   "wirkung": "Lackierung tauschen (Variante lackierung_BlackGold), rein optisch",
+   "variante": "lackierung_BlackGold"
+  },
+  "modMalorianSkinChrome": {
+   "art": "lackierung",
+   "platz": "lackierung",
+   "knoten": [],
+   "wirkung": "Lackierung tauschen (Variante lackierung_Chrome), rein optisch",
+   "variante": "lackierung_Chrome"
+  },
+  "modMalorianSkinGolden": {
+   "art": "lackierung",
+   "platz": "lackierung",
+   "knoten": [],
+   "wirkung": "Lackierung tauschen (Variante lackierung_Golden), rein optisch",
+   "variante": "lackierung_Golden"
+  },
+  "modGunSoundSuppressorSilencer": {
+   "wirkung": "Grundspiel-Schalldaempfer: an der Malorian gesperrt, stattdessen eigener Klang"
+  },
+  "modGunLaserSight": {
+   "wirkung": "Grundspiel-Laser an der Malorian: Gehaeuse ausgeblendet, Strahl aus dem Rahmen"
+  },
+  "modGunFlashlight": {
+   "wirkung": "Grundspiel-Lampe an der Malorian: Gehaeuse ausgeblendet, Licht aus dem Rahmen"
+  },
+  "modGunReflexSight": {
+   "wirkung": "Grundspiel-Reflexvisier zeigt an der Malorian das Malorian-Reflexvisier"
+  },
+  "modGunScopeSmall": {
+   "wirkung": "Grundspiel-Kleines Zielfernrohr zeigt an der Malorian das Holovisier"
+  }
+ },
+ "varianten": {
+  "datei": "Data/variants.json",
+  "praefix": {
+   "MALG_": "griff",
+   "MALS_": "lackierung"
+  },
+  "mods": {
+   "griff_Fiber": "modMalorianGripFiber",
+   "griff_Marble": "modMalorianGripMarble",
+   "griff_Wood": "modMalorianGripWood",
+   "lackierung_AllBlack": "modMalorianSkinAllBlack",
+   "lackierung_BlackChrome": "modMalorianSkinBlackChrome",
+   "lackierung_BlackGold": "modMalorianSkinBlackGold",
+   "lackierung_Chrome": "modMalorianSkinChrome",
+   "lackierung_Golden": "modMalorianSkinGolden"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck im Spiel erfuellen (Schalldaempfer leiser, grosses Magazin mehr Patronen, Lampe, Laser, Visiere usw.). Werte = Lords Original aus der 7DtD-Mod."
+}

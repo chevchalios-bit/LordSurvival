@@ -1,0 +1,329 @@
+"""Allgemeiner Umwandler: Lords 7DtD-Waffen-Kit -> game/assets/waffen/<key>/ (siehe game/assets/waffen/LIESMICH.md).
+Aufruf: python3 -I kit_zu_glb.py <konfig.json> <Kit-Wurzel (Kopie von I:\\7 Days Mods)> <Zielordner>
+Konfig: siehe tools/waffen/konfig/*.json. Godot-Raum: Meter, Y oben, Lauf -Z, rechts +X."""
+import sys, os, io, json, math, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kit_lesen import obj_lesen, obj_zu_godot, unity_zu_godot, quat_unity_zu_godot, entdoppeln
+from glb_schreiben import GLB
+from PIL import Image
+import xml.etree.ElementTree as ET
+
+K=json.load(open(sys.argv[1])); WURZEL=sys.argv[2]; ZIEL=sys.argv[3]; os.makedirs(ZIEL,exist_ok=True)
+KIT=os.path.join(WURZEL,K['kit']); key=K['key']
+P=lambda *a: os.path.join(KIT,*a)
+G=lambda p: [round(float(x),5) for x in obj_zu_godot(p)]          # Kit-/Unity-Handle-Punkt (OBJ-Konvention der refs = Unity) -> Godot
+U=lambda p: [round(float(x),5) for x in unity_zu_godot(p)]
+pj=json.load(open(P(K['parts_json']))); parts=pj['parts'] if 'parts' in pj else pj
+TEILDIR=P(K['parts_dir'])
+
+# ---------- Teile laden
+teile=[]
+for p in parts:
+    if p['file'] in K.get('weglassen',[]): continue
+    pos,nrm,uv=obj_lesen(os.path.join(TEILDIR,p['file']))
+    teile.append(dict(datei=p['file'],gruppe=p['node'],mat=p['material'],pos=obj_zu_godot(pos),nrm=obj_zu_godot(nrm),uv=uv))
+# Gruppe -> Knoten im GLB. K['knoten']: {gruppe: [name, eltern, rolle]}; nicht genannte Gruppen haengen an Rahmen
+kn=K['knoten']
+
+# ---------- Materialien (Lords Texturen: _D sRGB-Diffus, _SG Glanzfarbe linear + Glaette, _N OpenGL, _E Leuchten)
+TEX=P(K['tex_dir'])
+def lin(c): return np.where(c<=0.04045,c/12.92,((c+0.055)/1.055)**2.4)
+def srgb(c): c=np.clip(c,0,1); return np.where(c<=0.0031308,c*12.92,1.055*c**(1/2.4)-0.055)
+def hell(c): return np.sqrt(0.299*c[...,0]**2+0.587*c[...,1]**2+0.114*c[...,2]**2)
+packmat={m['name']:m for m in (json.load(open(P(K['pack_json'])))['materials'] if K.get('pack_json') else [])}
+MAXT=K.get('max_textur',2048)
+def lade(name,mode,groesse=None):
+    f=os.path.join(TEX,name)
+    if not os.path.exists(f): return None
+    im=Image.open(f).convert(mode)
+    s=groesse or im.size
+    if max(s)>MAXT: s=(MAXT,MAXT)
+    return im.resize(s,Image.LANCZOS) if im.size!=s else im
+def konvertiere(D,SG,N,E,basis_name,unter,pm={}):
+    """Spec/Gloss (Lord) -> Metall/Rau (KHR). Schreibt <basis>_albedo/orm/normal_gl/emission.png nach ZIEL/unter."""
+    os.makedirs(os.path.join(ZIEL,unter),exist_ok=True)
+    d=np.asarray(D,dtype=np.float32)/255; alpha=d[...,3]
+    if SG is not None:
+        sg=np.asarray(SG,dtype=np.float32)/255; sp=sg[...,:3]; gloss=sg[...,3]
+        dl=lin(d[...,:3]); pd,ps=hell(dl),hell(sp); oms=1-sp.max(-1); a=0.04; b=pd*oms/(1-a)+ps-2*a; c=a-ps
+        met=np.where(ps<a,0.0,np.clip((-b+np.sqrt(np.maximum(b*b-4*a*c,0)))/(2*a),0,1))
+        bcD=dl*(oms/(1-a)/np.maximum(1-met,1e-4))[...,None]; bcS=(sp-a*(1-met)[...,None])/np.maximum(met,1e-4)[...,None]
+        basis=srgb(bcD+(bcS-bcD)*(met*met)[...,None]); rau=1-gloss
+    else:
+        basis=d[...,:3]; met=np.full(alpha.shape,pm.get('metal',0.0)); rau=np.full(alpha.shape,1-pm.get('gloss',0.5))
+    out={}
+    def speichern(arr,suffix):
+        fn=os.path.join(unter,f'{basis_name}_{suffix}.png') if unter else f'{basis_name}_{suffix}.png'
+        Image.fromarray((np.clip(arr,0,1)*255+0.5).astype(np.uint8)).save(os.path.join(ZIEL,fn)); out[suffix]=fn
+    mit_alpha=bool(alpha.min()<0.98)
+    speichern(np.dstack([basis,alpha]) if mit_alpha else basis,'albedo')
+    speichern(np.stack([np.ones_like(rau),rau,met],-1),'orm')
+    if N is not None: speichern(np.asarray(N,dtype=np.float32)/255,'normal_gl')
+    if E is not None: speichern(np.asarray(E,dtype=np.float32)/255,'emission')
+    return {'dateien':out,'mit_alpha':mit_alpha}
+g=GLB(); matidx={}; texliste=[]
+def material(name):
+    if name in matidx: return matidx[name]
+    pm=packmat.get(name,{}); art=K.get('materialart',{}).get(name,pm.get('kind','metal'))
+    D=lade(name+'_D.png','RGBA')
+    if art=='glass' or D is None and art in ('glass','dot'):
+        c=pm.get('color',[0.35,0.45,0.45,0.16]); e=pm.get('emit',[0,0,0])
+        m={"name":name,"pbrMetallicRoughness":{"baseColorFactor":c if art=='glass' else [0,0,0,1],"metallicFactor":0.0,"roughnessFactor":0.05}}
+        if art=='glass': m["alphaMode"]="BLEND"
+        if any(e): m["emissiveFactor"]=[min(1,x) for x in e]
+        g.j["materials"].append(m); matidx[name]=len(g.j["materials"])-1; return matidx[name]
+    if D is None:
+        c=pm.get('color',[0.3,0.3,0.3,1]); m={"name":name,"pbrMetallicRoughness":{"baseColorFactor":c,"metallicFactor":pm.get('metal',0.5),"roughnessFactor":1-pm.get('gloss',0.5)}}
+        g.j["materials"].append(m); matidx[name]=len(g.j["materials"])-1; return matidx[name]
+    t=konvertiere(D,lade(name+'_SG.png','RGBA',D.size),lade(name+'_N.png','RGB',D.size),lade(name+'_E.png','RGB',D.size),f'{key}_{name}','',pm)
+    mit_alpha=t['mit_alpha']
+    for fn in t['dateien'].values(): texliste.append(fn)
+    alb=g.bild_extern(t['dateien']['albedo']); orm=g.bild_extern(t['dateien']['orm'])
+    m={"name":name,"pbrMetallicRoughness":{"baseColorTexture":{"index":alb},"metallicRoughnessTexture":{"index":orm},"metallicFactor":1.0,"roughnessFactor":1.0},"occlusionTexture":{"index":orm}}
+    if 'normal_gl' in t['dateien']: m["normalTexture"]={"index":g.bild_extern(t['dateien']['normal_gl'])}
+    if 'emission' in t['dateien']: m["emissiveTexture"]={"index":g.bild_extern(t['dateien']['emission'])}; m["emissiveFactor"]=[1,1,1]
+    if mit_alpha: m["alphaMode"]="BLEND" if K.get('materialart',{}).get(name)!='cutout' and art!='cutout' else "MASK"
+    g.j["materials"].append(m); matidx[name]=len(g.j["materials"])-1; return matidx[name]
+
+# ---------- Drehpunkte je Knoten (Godot): aus Konfig (Unity-Punkt) oder Regel nach Rolle aus der Geometrie
+def geo(gruppen):
+    v=[t['pos'] for t in teile if t['gruppe'] in gruppen]; return np.vstack(v) if v else None
+dreh={}
+for gname,(name,eltern,rolle) in kn.items():
+    if 'drehpunkt' in K and name in K['drehpunkt']: dreh[name]=U(K['drehpunkt'][name]); continue
+    v=geo([gr for gr,(n2,_,_) in kn.items() if n2==name])
+    if v is None or rolle in ('rahmen','anbau'): dreh[name]=[0.0,0.0,0.0]; continue
+    lo,hi=v.min(0),v.max(0); mid=(lo+hi)/2
+    if rolle=='abzug': dreh[name]=[0.0,round(float(hi[1]),5),round(float(mid[2]),5)]
+    elif rolle=='hahn': dreh[name]=[0.0,round(float(lo[1])+0.003,5),round(float(mid[2]),5)]
+    elif rolle=='magazin': dreh[name]=[round(float(mid[0]),5),round(float(hi[1]),5),round(float(mid[2]),5)]
+    else: dreh[name]=[round(float(mid[0]),5),round(float(mid[1]),5),round(float(mid[2]),5)]
+# Weltposition eines Knotens (Eltern-Drehpunkte sind absolut gespeichert -> lokale Translation = eigener - Eltern)
+namen={n:(e,r) for _,(n,e,r) in kn.items()}
+
+# ---------- GLB-Knotenbaum
+wurzel=g.knoten(K['name_knoten'],extras={'quelle':K['quelle'],'einheit':'Meter','vorwaerts':'-Z'})
+idx={}; dreiecke={}
+def bau(name):
+    if name in idx: return idx[name]
+    e,rolle=namen[name]; ei=wurzel if e is None else bau(e)
+    ep=np.zeros(3) if e is None else np.array(dreh[e])
+    ts=[t for t in teile if kn.get(t['gruppe'],[None])[0]==name]
+    mesh=None
+    if ts:
+        prims=[]
+        for mname in sorted(set(t['mat'] for t in ts)):
+            tt=[t for t in ts if t['mat']==mname]
+            Pp=np.vstack([t['pos'] for t in tt])-np.array(dreh[name]); Nn=np.vstack([t['nrm'] for t in tt]); Uv=np.vstack([t['uv'] for t in tt])
+            p,n,u,i=entdoppeln(Pp,Nn,Uv); u=u.copy(); u[:,1]=1-u[:,1]
+            dreiecke[name]=dreiecke.get(name,0)+len(Pp)//3
+            prims.append({"attributes":{"POSITION":g.accessor(p,"VEC3",target=34962,minmax=True),"NORMAL":g.accessor(n,"VEC3",target=34962),"TEXCOORD_0":g.accessor(u,"VEC2",target=34962)},
+                          "indices":g.accessor(i,"SCALAR",5125,target=34963),"material":material(mname)})
+        g.j["meshes"].append({"name":name,"primitives":prims}); mesh=len(g.j["meshes"])-1
+    ex={'rolle':rolle}
+    an=K.get('anbau',{}).get(name)
+    if an: ex.update({'steckplatz':an['platz'],'standard':an.get('standard',False)})
+    idx[name]=g.knoten(name,t=np.array(dreh[name])-ep,mesh=mesh,eltern=ei,extras=ex); return idx[name]
+for n in namen: bau(n)
+
+# ---------- Marker
+rahmen=geo([gr for gr,(n,_,r) in kn.items() if r=='rahmen'])
+mk={}
+for n,p in K.get('marker_unity',{}).items(): mk[n]=U(p)
+for n,p in K.get('marker_waffenraum',{}).items(): mk[n]=[round(p[0],5),round(p[1],5),round(-p[2],5)]
+trig=np.array(mk.get('Abzug',dreh.get('Abzugteil',[0,0,0])))
+if 'Hand_R' not in mk:
+    sel=rahmen[(rahmen[:,1]<trig[1])&(rahmen[:,2]>trig[2]+0.015)&(rahmen[:,2]<trig[2]+0.09)]; c=sel.mean(0); mk['Hand_R']=[round(float(c[0]),5),round(float(c[1]),5),round(float(c[2]),5)]
+if 'Hand_L' not in mk:
+    if K['kategorie']=='Pistole': h=mk['Hand_R']; mk['Hand_L']=[round(h[0]-0.028,5),round(h[1]-0.008,5),round(h[2]-0.012,5)]
+    else:
+        z0,z1=K.get('handschutz_z',[-0.30,-0.15]); sel=rahmen[(rahmen[:,2]>trig[2]+z0)&(rahmen[:,2]<trig[2]+z1)]
+        mk['Hand_L']=[0.0,round(float(sel[:,1].min()),5),round(float(sel[:,2].mean()),5)]
+magn=[n for n,(e,r) in namen.items() if r=='magazin']
+if 'Hand_L_Magazin' not in mk and magn:
+    v=geo([gr for gr,(n,_,_) in kn.items() if n==magn[0]]); mk['Hand_L_Magazin']=[round(float(v[:,0].mean()),5),round(float(v[:,1].min()),5),round(float(v[:,2].mean()),5)]
+if 'Auswurf' not in mk:
+    vn=[n for n,(e,r) in namen.items() if r in ('schlitten','verschluss')]
+    v=geo([gr for gr,(n,_,_) in kn.items() if n==vn[0]]) if vn else rahmen
+    mk['Auswurf']=[round(float(v[:,0].max()),5),round(float(v[:,1].mean()),5),round(float(v[:,2].mean()),5)]
+if 'Visier_Kimme' not in mk:
+    vn=[n for n,(e,r) in namen.items() if r=='schlitten']
+    v=geo([gr for gr,(n,_,_) in kn.items() if n==vn[0]]) if vn else rahmen
+    top=v[v[:,1]>v[:,1].max()-0.004]
+    ki=top[top[:,2]>top[:,2].max()-0.012]; ko=top[top[:,2]<top[:,2].min()+0.012]
+    mk['Visier_Kimme']=[0.0,round(float(ki[:,1].max()),5),round(float(ki[:,2].mean()),5)]
+    mk['Visier_Korn']=[0.0,round(float(ko[:,1].max()),5),round(float(ko[:,2].mean()),5)]
+for n,p in mk.items(): g.knoten(n,t=p,eltern=wurzel,extras={'marker':True,'geschaetzt':n in K.get('geschaetzt',[]) or n not in K.get('marker_unity',{}) and n not in K.get('marker_waffenraum',{})})
+
+# ---------- Animationen aus lokalen Clips (Pfade Handle/<Knoten>), nur Waffenteile, Bewegung relativ zur Ruhelage
+anim_tab={}
+if K.get('clips'):
+    cl=json.load(open(P(K['clips']['datei'])))
+    for cname,ablauf in K['clips']['abbild'].items():
+        c=next((x for x in cl['clips'] if x['name']==cname),None)
+        if c is None: continue
+        t=np.array(c['times'])/K['clips'].get('tempo',{}).get(cname,1.0); spuren=[]; tab={'zeit_s':[round(float(x),4) for x in t]}
+        for upfad,name in K['clips']['knoten'].items():
+            if name not in idx: continue
+            def kv(prop):
+                for x in c['curves']:
+                    if x['path']==upfad and x['prop']==prop: return np.array(x['values'])
+            pos=[kv('m_LocalPosition.'+a) for a in 'xyz']; rot=[kv('m_LocalRotation.'+a) for a in 'xyzw']
+            e=namen[name][0]; basis=np.array(dreh[name])-(np.zeros(3) if e is None else np.array(dreh[e]))
+            if any(v is not None for v in pos):
+                d=np.stack([(v-v[0]) if v is not None else np.zeros(len(t)) for v in pos],1)*K['clips'].get('skala',1.0)
+                d=d*np.array([1,1,-1])
+                weg=K['clips'].get('weg',{}).get(name)
+                if weg is not None and np.abs(d).max()>1e-6:   # Weg normieren (Vorlage im fremden Rig-Massstab)
+                    ach=int(np.argmax(np.abs(d).max(0))); s=d[:,ach]; d=np.zeros_like(d); d[:,ach]=np.abs(s)/np.abs(s).max()*weg[1]; d=d if weg[0]=='+' else d
+                    d[:,ach]=np.abs(s)/np.abs(s).max()*weg[1]*(1 if weg[0]=='+' else -1)
+                if np.abs(d).max()>1e-5:
+                    spuren.append((idx[name],'translation',t,basis+d)); tab[name+'_pos']=(basis+d).round(5).tolist()
+            if all(v is not None for v in rot):
+                Q=np.stack(rot,1); q0=Q[0]
+                if np.abs(Q-q0).max()>1e-4:
+                    out=[]
+                    for q in Q:
+                        x0,y0,z0,w0=-q0[0],-q0[1],-q0[2],q0[3]; x,y,z,w=q
+                        r=np.array([w*x0+x*w0+y*z0-z*y0, w*y0-x*z0+y*w0+z*x0, w*z0+x*y0-y*x0+z*w0, w*w0-x*x0-y*y0-z*z0])
+                        out.append(quat_unity_zu_godot(r))
+                    out=np.array(out); out*=np.sign(out[:,3:4]+1e-9)
+                    spuren.append((idx[name],'rotation',t,out)); tab[name+'_rot_xyzw']=out.round(5).tolist()
+        if spuren: g.animation(ablauf,spuren)
+        ev=[]
+        for name,(e,r) in namen.items():
+            if name+'_pos' not in tab: continue
+            d=np.linalg.norm(np.array(tab[name+'_pos'])-np.array(tab[name+'_pos'][0]),axis=1)
+            if r=='magazin' and d.max()>0.02:
+                i0=int(np.argmax(d>0.02)); i1=len(d)-1-int(np.argmax(d[::-1]>0.002))
+                ev+=[{'t':round(float(t[i0]),3),'ereignis':'magazin_raus'},{'t':round(float(t[min(i1+1,len(t)-1)]),3),'ereignis':'magazin_eingerastet'}]
+            if r in ('schlitten','verschluss') and d.max()>0.005:
+                ih=int(np.argmax(d)); iv=next((i for i in range(ih,len(d)) if d[i]<0.0015),len(d)-1)
+                ev+=[{'t':round(float(t[ih]),3),'ereignis':r+'_hinten'},{'t':round(float(t[iv]),3),'ereignis':r+'_vorn'}]
+        anim_ev=sorted(ev,key=lambda x:x['t'])
+        anim_tab[ablauf]={'clip':cname,'dauer_s':round(float(t[-1]),4),'spuren':tab,'ereignisse':anim_ev if spuren else []}
+g.speichern(os.path.join(ZIEL,key+'.glb'))
+
+# ---------- Ereignisse (aus Konfig, Sekunden) + Animationsvorlage
+ab={}
+for a,info in K.get('ablaeufe',{}).items():
+    ab[a]=dict(info); 
+    if a in anim_tab:
+        ab[a]['dauer']=anim_tab[a]['dauer_s']; ab[a]['glb_animation']=a
+        if not ab[a].get('ereignisse'): ab[a]['ereignisse']=anim_tab[a]['ereignisse']+[{'t':anim_tab[a]['dauer_s'],'ereignis':'ende'}]; ab[a]['ereignisse_aus_kurven']=True
+json.dump({'waffe':key,'einheit':'Sekunden','quelle':K['clips']['quelle'] if K.get('clips') else None,'raum':'Godot: Meter, Y oben, Lauf -Z, Schlitten/Verschluss fahren +Z zurueck',
+           'ablaeufe':ab,'spuren':{a:v['spuren'] for a,v in anim_tab.items()}},open(os.path.join(ZIEL,key+'_anim_vorlage.json'),'w'),ensure_ascii=False,indent=1)
+
+# ---------- Werte aus Lords XML
+EINH={'EntityDamage':'Trefferpunkte je Treffer','BlockDamage':'Blockschaden je Treffer','RoundsPerMinute':'Schuss/min','MagazineSize':'Patronen','DegradationMax':'Haltbarkeit (Punkte)',
+ 'MaxRange':'Meter','DamageFalloffRange':'Meter','BurstRoundCount':'Schuss je Abzug','ReloadSpeedMultiplier':'Faktor','WeaponHandling':'Faktor','RoundRayCount':'Projektile je Schuss',
+ 'SpreadDegreesVertical':'Grad','SpreadDegreesHorizontal':'Grad','SpreadMultiplierAiming':'Faktor','SpreadMultiplierCrouching':'Faktor','SpreadMultiplierWalking':'Faktor','SpreadMultiplierRunning':'Faktor',
+ 'IncrementalSpreadMultiplier':'Faktor je Schuss','KickDegreesVerticalMin':'Grad','KickDegreesVerticalMax':'Grad','KickDegreesHorizontalMin':'Grad','KickDegreesHorizontalMax':'Grad','DegradationPerUse':'Punkte je Schuss'}
+items=ET.parse(P(K['xml_dir'],'items.xml')).getroot()
+it=next(e for e in items.iter('item') if e.get('name')==K['item'])
+props={p.get('name'):p.get('value') for p in it.findall('property') if p.get('name')}
+a0={p.get('name'):p.get('value') for p in (it.find("property[@class='Action0']") or [])}
+a1={p.get('name'):p.get('value') for p in (it.find("property[@class='Action1']") or [])}
+eff={}
+for eg in it.findall('effect_group'):
+    for pe in eg.findall('passive_effect'):
+        if pe.get('operation')=='base_set' and not pe.get('tier') and not pe.get('tags'):
+            try: eff[pe.get('name')]={'wert':float(pe.get('value')),'einheit':EINH.get(pe.get('name'),'')}
+            except ValueError: eff[pe.get('name')]={'wert':pe.get('value'),'einheit':EINH.get(pe.get('name'),'')}
+def rezepte():
+    try: rec=ET.parse(P(K['xml_dir'],'recipes.xml')).getroot()
+    except Exception: return {},None
+    out={}
+    for r in rec.iter('recipe'):
+        out[r.get('name')]={'zeit_s':float(r.get('time','0')),'station':r.get('area') or r.get('craft_area'),'zutaten':[{'name':i.get('name'),'anzahl':int(i.get('count','1'))} for i in r.findall('ingredient')]}
+    fo=next((e for e in rec.iter('research') if e.get('name')==K['item']),None)
+    return out,(None if fo is None else {'station':fo.get('area'),'voraussetzung':fo.get('requires'),'zutaten':[{'name':i.get('name'),'anzahl':int(i.get('count','1'))} for i in fo.findall('ingredient')],'schaltet_frei':[u.get('name') for u in fo.findall('unlocks')]})
+rz,fo=rezepte()
+
+# ---------- Anbauteile: alle item_modifier aus Lords item_modifiers.xml (Originalwerte, Steckplatz, Art)
+def anbau_werte():
+    try: root=ET.parse(P(K['xml_dir'],'item_modifiers.xml')).getroot()
+    except Exception: return {},{}
+    cfg=K.get('mods',{}); out={}; grund={}
+    def num(v):
+        try: return float(v)
+        except (TypeError,ValueError): return v
+    for ap in root.iter('append'):
+        xp=ap.get('xpath','')
+        for im in ap.findall('item_modifier'):
+            n=im.get('name'); c=cfg.get(n,{})
+            pr={p.get('name'):p.get('value') for p in im.findall('property') if p.get('name')}
+            eff=[]
+            for eg in im.findall('effect_group'):
+                for pe in eg.findall('passive_effect'):
+                    e={'name':pe.get('name'),'operation':pe.get('operation'),'wert':num(pe.get('value')),'einheit':EINH.get(pe.get('name'),'')}
+                    if pe.get('operation')=='perc_add': e['einheit']='Anteil (+0,1 = +10 %)'
+                    rq=pe.find('requirement')
+                    if rq is not None: e['bedingung']={k3:v for k3,v in rq.attrib.items()}
+                    eff.append(e)
+            ueb={}
+            for o in im.findall('item_property_overrides'):
+                if o.get('name') in ('*',K['item']): ueb.update({p.get('name'):p.get('value') for p in o.findall('property')})
+            aus=[]
+            for eg in im.findall('effect_group'):
+                for te in eg.findall('triggered_effect'):
+                    a={k3:v for k3,v in te.attrib.items() if k3 in ('trigger','action','prefab','pos','buff','transform_path','beam_radius_tip')}
+                    if a.get('pos'): a['pos_godot']=[round(float(x)*(-1 if i==2 else 1),5) for i,x in enumerate(a['pos'].split(','))]
+                    aus.append(a)
+            out[n]={'art':c.get('art'),'steckplatz':c.get('platz',im.get('modifier_tags')),'xml_steckplatz':im.get('modifier_tags'),
+                    'modell_knoten':c.get('knoten',[]),'variante':c.get('variante'),'farbe':c.get('farbe'),'wirkung':c.get('wirkung'),
+                    'gewicht_kg':num(pr.get('CarryWeight')),'handelswert':num(pr.get('EconomicValue')),
+                    'eigenschaften':{k3:v for k3,v in pr.items() if k3 not in ('Extends','SoundPickup','SoundPlace','CarryWeight','EconomicValue','CustomIcon','CustomIconTint')},
+                    'effekte':eff,'waffe_aendert':ueb,'ausloeser':aus}
+        if xp.startswith("/item_modifiers/item_modifier[@name='") and ap.find('item_modifier') is None:
+            gn=xp.split("'")[1]; ueb={}
+            for o in ap.findall('item_property_overrides'):
+                if o.get('name') in ('*',K['item']): ueb.update({p.get('name'):p.get('value') for p in o.findall('property')})
+            if ueb or ap.findall('effect_group'):
+                gg=grund.setdefault(gn,{'waffe_aendert':{},'hinweis':cfg.get(gn,{}).get('wirkung')}); gg['waffe_aendert'].update(ueb)
+    return out,grund
+mods_w,grund_w=anbau_werte()
+
+# ---------- Material-Varianten (Griffe, Lackierungen): Data/variants.json, eigene Texturen je Variante
+var_out={}
+if K.get('varianten'):
+    vj=json.load(open(P(K['varianten']['datei'])))['variants']; mats=sorted({t['mat'] for t in teile},key=len,reverse=True)
+    for v in vj:
+        pre=next((p for p in K['varianten']['praefix'] if v['name'].startswith(p)),None)
+        if pre is None: continue
+        rest=v['name'][len(pre):]; mat=next((m for m in mats if rest.endswith('_'+m)),None)
+        if mat is None: continue
+        vn=rest[:-len(mat)-1]; gruppe=K['varianten']['praefix'][pre]
+        def ld(f,mode,gr=None):
+            if not f: return None
+            fp=os.path.join(TEX,f)
+            if not os.path.exists(fp): return None
+            im=Image.open(fp).convert(mode); s0=gr or im.size
+            if max(s0)>MAXT: s0=(MAXT,MAXT)
+            return im.resize(s0,Image.LANCZOS) if im.size!=s0 else im
+        D=ld(v.get('d'),'RGBA')
+        if D is None: print('VARIANTE FEHLT',v['name']); continue
+        t=konvertiere(D,ld(v.get('sg'),'RGBA',D.size),None,ld(v.get('e'),'RGB',D.size),f'{key}_{gruppe}_{vn}_{mat}',os.path.join('varianten',f'{gruppe}_{vn}'),packmat.get(mat,{}))
+        # Normalen: gleiche Quelldatei nur einmal umwandeln (Grundmaterial oder gemeinsamer Ordner)
+        nq=v.get('n')
+        if nq and nq==mat+'_N.png' and os.path.exists(os.path.join(ZIEL,f'{key}_{mat}_normal_gl.png')): t['dateien']['normal_gl']=f'{key}_{mat}_normal_gl.png'
+        elif nq:
+            import hashlib
+            hq=hashlib.sha1(open(os.path.join(TEX,nq),'rb').read()).hexdigest()[:10]
+            ziel_n=os.path.join('varianten','_normalen',f'{key}_{mat}_{hq}_normal_gl.png')
+            if not os.path.exists(os.path.join(ZIEL,ziel_n)):
+                os.makedirs(os.path.join(ZIEL,'varianten','_normalen'),exist_ok=True)
+                N=ld(nq,'RGB',D.size); N.save(os.path.join(ZIEL,ziel_n))
+            t['dateien']['normal_gl']=ziel_n
+        e=var_out.setdefault(f'{gruppe}_{vn}',{'gruppe':gruppe,'mod':K['varianten'].get('mods',{}).get(f'{gruppe}_{vn}'),'materialien':{}})
+        e['materialien'][mat]=t['dateien']
+werte={'waffe':key,'name':K['name'],'kategorie':K['kategorie'],'quelle_item':K['item']+' ('+K['kit']+', items.xml)',
+ 'munition':a0.get('Magazine_items'),'originalwerte':eff,
+ 'sonstiges':{k2:props.get(k2) for k2 in ('EconomicValue','CarryWeight','RepairTools','HoldType') if props.get(k2)},
+ 'eigene_eigenschaften':{k2:v for k2,v in props.items() if any(k2.startswith(p) for p in K.get('eigene_props_praefix',[]))},
+ 'zielen':{'zoom_fov':a1.get('Zoom_max_in')},
+ 'rezepte':rz,'forschung':fo,'steckplaetze_modell':{n:a for n,a in K.get('anbau',{}).items()},'anbauteile':mods_w,'grundspiel_anpassungen':grund_w,'varianten':var_out,'hinweis_anbauteile':K.get('hinweis_anbauteile'),'lizenz':K['lizenz']}
+json.dump(werte,open(os.path.join(ZIEL,key+'_werte.json'),'w'),ensure_ascii=False,indent=1)
+bericht={'dreiecke':dreiecke,'dreiecke_standard':sum(v for n,v in dreiecke.items() if not K.get('anbau',{}).get(n) or K['anbau'][n].get('standard')),
+ 'dreiecke_alle':sum(dreiecke.values()),'drehpunkte':dreh,'marker':mk,'texturen':texliste,'animationen':{a:v['dauer_s'] for a,v in anim_tab.items()}}
+json.dump(bericht,open(os.path.join(ZIEL,'_bericht.json'),'w'),indent=1); print(json.dumps({k2:v for k2,v in bericht.items() if k2!='texturen'},indent=1)); print('TEXTUREN',len(texliste))

@@ -14,3 +14,13 @@ Werkzeug: `tools/waffen/` (Python 3, numpy, Pillow, bpy). Beispiel:
 `python3 -I tools/waffen/makarov_pm.py "<Kopie von I:\7 Days Mods>\Makarov_Kit" game/assets/waffen/makarov_pm` und danach `vorschau_lod.py <glb> <ordner> <schluessel>` (LOD1 + Vorschaubilder).
 Vorschaubilder liegen in den Projektdateien `lordsurvival/assets/waffen/<schluessel>/vorschau/`.
 Lords Mod-Ordner wird nur gelesen, nie verändert.
+
+## Anbauteile und Varianten (seit Malorian/Rainier AK)
+
+Lord 6.12.: Jedes Anbauteil soll im Spiel seinen Zweck erfüllen. Schalldämpfer machen leiser, große Magazine fassen mehr, Lampen leuchten, Laser zeigen einen Punkt und Visiere verbessern das Zielen.
+
+- Im GLB trägt jedes Teil in `extras` den `steckplatz` und den Wert `standard` (ob es ab Werk dran ist). Nicht-Standardteile sind beim Laden sichtbar. Das Spiel blendet sie nach Ausstattung ein oder aus.
+- In `<key>_werte.json` steht unter `anbauteile` jedes Anbauteil aus Lords Mod: `art`, `steckplatz`, `modell_knoten` (welche Knoten sichtbar werden), `wirkung` (Kurzbeschreibung), `gewicht_kg`, `handelswert`, `effekte` (Originalwerte). Bei `perc_add` heißt +0,1 = +10 %, bei `base_add` wird der Wert addiert. Dazu kommen `waffe_aendert` (z. B. Schussklang, Zielversatz) und `ausloeser` (z. B. Lichtquelle mit Position `pos_godot`).
+- Lampe und Laser ohne eigenes Modell haben Marker (`Lampe`, `Laser`). Weitere Marker: `Muendung_*` je Laufart und Mündungsaufsatz, `Visier_Holo_Punkt`, `Spannhebel`.
+- Griffe und Lackierungen sind Material-Varianten unter `varianten/<gruppe>_<name>/`. In `_werte.json` steht unter `varianten` je Variante, welches Material welche Texturen bekommt. Gleiche Normalen liegen nur einmal in `varianten/_normalen/`.
+- `eigene_eigenschaften` enthält Lords Sonderwerte aus der Mod, z. B. `RakTracker` (Bewegungsmelder: Reichweite m, halber Winkel, Pulse) und `RakSwing` (schwingende Anhänger).

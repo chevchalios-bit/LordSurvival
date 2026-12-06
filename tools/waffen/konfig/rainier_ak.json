@@ -1,0 +1,278 @@
+{
+ "key": "rainier_ak",
+ "name": "Rainier AK",
+ "kategorie": "Gewehr",
+ "name_knoten": "Rainier_AK",
+ "kit": "RainierAK_Kit",
+ "parts_json": "Data/rak/parts.json",
+ "parts_dir": "Data/rak/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_RainierAK/Config",
+ "pack_json": "Data/pack.json",
+ "item": "gunMGT2RainierAK",
+ "eigene_props_praefix": [
+  "Rak"
+ ],
+ "quelle": "Lords RainierAK_Kit (7DtD-Mod); Modell und Texturen aus der Fallout-4-Mod 'Rainier AK'",
+ "materialart": {
+  "RA_Feather": "cutout"
+ },
+ "knoten": {
+  "Handle": [
+   "Rahmen",
+   null,
+   "rahmen"
+  ],
+  "Action": [
+   "Spannschieber",
+   null,
+   "verschluss"
+  ],
+  "Trigger": [
+   "Abzugteil",
+   "Rahmen",
+   "abzug"
+  ],
+  "rak_mag": [
+   "Magazin",
+   null,
+   "magazin"
+  ],
+  "rak_mz": [
+   "Muendungsbremse",
+   "Rahmen",
+   "anbau"
+  ],
+  "rak_irons": [
+   "Visier_Kimme_Teil",
+   "Rahmen",
+   "anbau"
+  ],
+  "rak_holo": [
+   "Visier_Holo",
+   "Rahmen",
+   "anbau"
+  ],
+  "rak_light": [
+   "Waffenlampe",
+   "Rahmen",
+   "anbau"
+  ],
+  "rak_screen": [
+   "Bewegungsmelder",
+   "Rahmen",
+   "anbau"
+  ],
+  "rak_charm": [
+   "Gluecksbringer",
+   "Rahmen",
+   "anbau"
+  ],
+  "charm_rear": [
+   "Anhaenger_Hinten",
+   "Rahmen",
+   "anhaenger"
+  ],
+  "charm_front": [
+   "Anhaenger_Vorn",
+   "Rahmen",
+   "anhaenger"
+  ],
+  "rak_supp": [
+   "Schalldaempfer",
+   "Rahmen",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Anhaenger_Hinten": [
+   -0.00712,
+   -0.02424,
+   -0.44607
+  ],
+  "Anhaenger_Vorn": [
+   -0.01149,
+   0.00444,
+   0.20058
+  ]
+ },
+ "anbau": {
+  "Magazin": {
+   "platz": "magazin",
+   "standard": true
+  },
+  "Muendungsbremse": {
+   "platz": "muendung",
+   "standard": true
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Visier_Kimme_Teil": {
+   "platz": "visier",
+   "standard": true,
+   "hinweis": "Kimme, verschwindet mit Holovisier"
+  },
+  "Visier_Holo": {
+   "platz": "visier"
+  },
+  "Waffenlampe": {
+   "platz": "lampe"
+  },
+  "Bewegungsmelder": {
+   "platz": "bildschirm"
+  },
+  "Gluecksbringer": {
+   "platz": "gluecksbringer"
+  },
+  "Anhaenger_Hinten": {
+   "platz": "gluecksbringer",
+   "standard": true,
+   "hinweis": "Rosenkranz+Federn am Schaft, im Original immer sichtbar, schwingt (RakSwing)"
+  },
+  "Anhaenger_Vorn": {
+   "platz": "gluecksbringer",
+   "standard": true,
+   "hinweis": "Rosenkranz vorn, im Original immer sichtbar, schwingt (RakSwing)"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   2e-05,
+   0.02807,
+   0.48688
+  ],
+  "Muendung_Schalldaempfer": [
+   2e-05,
+   0.02807,
+   0.69426
+  ],
+  "Lampe": [
+   0.03807,
+   0.02598,
+   0.38133
+  ],
+  "Visier_Holo_Punkt": [
+   -3e-05,
+   0.10585,
+   0.1453
+  ],
+  "Visier_Kimme": [
+   0.0002,
+   0.09253,
+   -0.08799
+  ],
+  "Visier_Korn": [
+   -0.00013,
+   0.10102,
+   0.43058
+  ],
+  "Hand_L_Magazin": [
+   -2e-05,
+   -0.09664,
+   -0.09214
+  ],
+  "Abzug": [
+   0.0,
+   -0.01,
+   -0.165
+  ],
+  "Spannhebel": [
+   0.05271,
+   0.05862,
+   -0.0569
+  ]
+ },
+ "handschutz_z": [
+  0.25,
+  0.4
+ ],
+ "clips": {
+  "datei": "Data/clips/tar_clips.json",
+  "quelle": "7DtD-Grundspiel Tactical AR (TFP): ROT, nur Timing-Vorlage",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Action": "Spannschieber",
+   "Handle/Clip": "Magazin"
+  },
+  "abbild": {
+   "MA5DFire": "schuss",
+   "MA5DReload": "nachladen"
+  }
+ },
+ "ablaeufe": {
+  "schuss": {},
+  "nachladen": {
+   "hinweis": "Vorlage Tactical AR; Lord: AK-Magazin wird vorn eingehakt und eingewippt (RakMagRock -18 Grad, 0,22 s)"
+  },
+  "durchladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Ladehebel rechts (Marker Spannhebel), Spannschieber faehrt 12,8 cm zurueck (Kurve in nachladen)"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "nicht in der Vorlage"
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "nicht in der Vorlage"
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs (Lords Code) - Ablauf neu bauen"
+  }
+ },
+ "mods": {
+  "modRainierAKHolo": {
+   "art": "visier_holo",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Holo"
+   ],
+   "wirkung": "Zwei-Fenster-Holovisier, roter Punkt (Marker Visier_Holo_Punkt), Zoom FOV 50, praeziser, blendet die Kimme aus"
+  },
+  "modRainierAKLight": {
+   "art": "lampe",
+   "platz": "lampe",
+   "knoten": [
+    "Waffenlampe"
+   ],
+   "wirkung": "Taktische Lampe rechts vorn (Marker Lampe), Lichtkegel Radius Spitze 3 cm, Akku 500 Ladungen, an/aus"
+  },
+  "modRainierAKSuppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "MK12-Schalldaempfer: leiser (gedaempfter AK-Klang), ersetzt die Muendungsbremse, Muendung wandert nach vorn (Marker Muendung_Schalldaempfer)"
+  },
+  "modRainierAKScreen": {
+   "art": "bewegungsmelder",
+   "platz": "bildschirm",
+   "knoten": [
+    "Bewegungsmelder"
+   ],
+   "wirkung": "Bewegungsmelder links: zeigt Gegner vorn (30 m, +-60 Grad) als Punkte mit Entfernung zum naechsten, piept schneller/hoeher je naeher (Pulse 0,35-1,2 s, ohne Ziel 1,6 s); Bildschirm = Material RA_Tracker; etwas praeziser beim Zielen"
+  },
+  "modRainierAKCharm": {
+   "art": "gluecksbringer",
+   "platz": "gluecksbringer",
+   "knoten": [
+    "Gluecksbringer"
+   ],
+   "wirkung": "Rosenkranz und Federn, nur Optik, Anhaenger schwingen (RakSwing)"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck im Spiel erfuellen. Werte = Lords Original aus der 7DtD-Mod.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'Rainier AK' (Nexus): ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "7DtD-Grundspiel (TFP): ROT, nur Timing-Vorlage",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ }
+}

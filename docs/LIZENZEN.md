@@ -18,6 +18,11 @@ Gekaufte Profi-Modelle (spätere Endfassung, Lords Entscheidung) kommen mit Rech
 | `game/assets/waffen/makarov_pm/*` (GLB, Texturen) | Pistole Makarov PM (Modell, Texturen) | „Makarov PM“ von Martin Trafas (TinoD2), Sketchfab dbf03ce95c834cb7b07edba799dcd46a, über Lords 7DtD-Mod Makarov_Kit | CC BY 4.0 | ja: „Makarov PM“ by Martin Trafas, CC BY 4.0 | 6.12.2026 |
 | `game/assets/waffen/makarov_pm/makarov_pm_anim_vorlage.json`, Animationen im GLB | Bewegung von Schlitten/Magazin/Abzug, Ereigniszeiten | Izayo Weaponpack (7DtD-Mod), aus Lords Makarov_Kit | ROT: nur privat, nur Vorlage; vor jeder Weitergabe ersetzen | – | 6.12.2026 |
 | `game/assets/waffen/makarov_pm/makarov_pm_werte.json` | Werte, Rezept, Forschung | Lords eigene Mod-Werte | eigenes Werk | – | 6.12.2026 |
+| `game/assets/waffen/malorian/*` (GLB, Texturen, Varianten) | Pistole Malorian Arms 3516 mit allen Anbauteilen, Griffen, Lackierungen | Fallout-4-Mod „Cyberpunk 2077 - Malorian Arms 3516“ (Nexus), Nachbau einer CD-Projekt-Waffe, über Lords 7DtD-Mod Malorian_Kit | ROT: nur privat; vor jeder Weitergabe ersetzen | – | 6.12.2026 |
+| `game/assets/waffen/malorian/malorian_anim_vorlage.json`, Animationen im GLB | Bewegung Schlitten/Magazin/Abzug/Hahn, Zeiten | Clips aus Lords Malorian_Kit (vermutlich 7DtD-Grundspiel-Ableitung) | ROT: nur Vorlage | – | 6.12.2026 |
+| `game/assets/waffen/rainier_ak/*` (GLB, Texturen) | Sturmgewehr Rainier AK mit Holovisier, Lampe, Schalldämpfer, Bewegungsmelder, Glücksbringer | Fallout-4-Mod „Rainier AK“ (Nexus), über Lords 7DtD-Mod RainierAK_Kit | ROT: nur privat; vor jeder Weitergabe ersetzen | – | 6.12.2026 |
+| `game/assets/waffen/rainier_ak/rainier_ak_anim_vorlage.json`, Animationen im GLB | Spannschieber/Magazin beim Nachladen | 7DtD-Grundspiel Tactical AR (The Fun Pimps), aus Lords Kit | ROT: nur Vorlage | – | 6.12.2026 |
+| `game/assets/waffen/malorian/malorian_werte.json`, `rainier_ak_werte.json` | Werte, Anbauteil-Werte, Rezepte, Forschung | Lords eigene Mod-Werte | eigenes Werk | – | 6.12.2026 |
 | alle übrigen Modelle, Shader, Texturen aus Code, Karten, Texte | Gelände, Häuser, Bäume, Gras, Himmel, Wasser, Händler, Ersatz-Zombiefigur | eigenes Werk (LordSurvival) | eigenes Werk | – | – |
 
 Kein Inhalt aus 7 Days to Die, Undead Legacy oder anderen Spielen. Prüfsummen der Quellpakete stehen in `lordsurvival/assets/zombies/LIESMICH.md`.
