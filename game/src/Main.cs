@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.18.0";
+    public const string Version = "M2-0.19.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -269,6 +269,19 @@ public partial class Main : Node3D
                     }
                 if (eyeC != null) await Shot("stadt", eyeC.Value, 1.7f, blk.Center, 0.3f);
             }
+        }
+        // Bäume (M6): Waldrand von der Wiese aus, dazu Laubbaum und Fichte von nah
+        Vector2? edge = null;
+        for (int k = 0; k < 4000 && edge == null; k++)
+        {
+            float x = -1200 + (k % 63) * 38f, z = -1200 + (k / 63) * 38f;
+            if (_w.Forest(x, z) < 0.12f && _w.Forest(x + 90, z) > 0.55f && _w.Slope(x, z) < 0.25f && _w.SettlementAt(x, z, 30f) == null && _w.RoadMask(x, z) < 0.01f) edge = new Vector2(x, z);
+        }
+        if (edge != null)
+        {
+            _clock.GameMinutes = 16 * 60;
+            await Shot("wald", edge.Value, 1.7f, edge.Value + new Vector2(90, 0), 0.1f);
+            await Shot("wald_nah", edge.Value + new Vector2(70, 0), 1.7f, edge.Value + new Vector2(100, 8), 0.3f);
         }
         if (OS.GetCmdlineUserArgs().Contains("--nur-gebaeude")) { GetTree().Quit(); return; }
         // 1) Autobahnbrücke von der unterquerenden Straße aus, dazu von der Seite

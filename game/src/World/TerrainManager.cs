@@ -24,6 +24,7 @@ public partial class TerrainManager : Node3D
     private WorldGen _w;
     private Material _terrainMat;
     private Mesh _pineMesh, _broadMesh;
+    private Mesh[] _pineNear, _broadNear;   // M6: eigene Baummodelle für die nahen Abschnitte, je drei Formen
 
     private sealed class Chunk
     {
@@ -33,7 +34,8 @@ public partial class TerrainManager : Node3D
         public bool Dirty;
         public MeshInstance3D Mesh;
         public StaticBody3D Body;
-        public MultiMeshInstance3D Pines, Broads;
+        public Node3D Pines, Broads;   // Behälter: ferne Stufe ein Bündel, nahe Stufe je Baumform ein Bündel
+        public int TreeCount;
     }
 
     private sealed class Job
@@ -57,6 +59,8 @@ public partial class TerrainManager : Node3D
     public void Init(WorldGen w, Material terrainMat, Mesh pine, Mesh broad)
     {
         _w = w; _terrainMat = terrainMat; _pineMesh = pine; _broadMesh = broad;
+        _pineNear = new Mesh[] { TreeModels.Pine(1), TreeModels.Pine(2), TreeModels.Pine(3) };
+        _broadNear = new Mesh[] { TreeModels.Broad(1), TreeModels.Broad(2), TreeModels.Broad(3) };
     }
 
     public void Clear()
@@ -311,13 +315,14 @@ public partial class TerrainManager : Node3D
             AddChild(c.Body);
         }
 
-        TreeInstances -= (c.Pines?.Multimesh?.InstanceCount ?? 0) + (c.Broads?.Multimesh?.InstanceCount ?? 0);
+        TreeInstances -= c.TreeCount; c.TreeCount = 0;
         c.Pines?.QueueFree(); c.Broads?.QueueFree(); c.Pines = null; c.Broads = null;
         if (j.Pines != null)
         {
-            c.Pines = MakeTrees(_pineMesh, j.Pines, j.Lod);
-            c.Broads = MakeTrees(_broadMesh, j.Broads, j.Lod);
-            TreeInstances += j.Pines.Count + j.Broads.Count;
+            c.Pines = MakeTrees(_pineMesh, _pineNear, j.Pines, j.Lod);
+            c.Broads = MakeTrees(_broadMesh, _broadNear, j.Broads, j.Lod);
+            c.TreeCount = j.Pines.Count + j.Broads.Count;
+            TreeInstances += c.TreeCount;
         }
     }
 
@@ -328,19 +333,36 @@ public partial class TerrainManager : Node3D
         body.AddChild(cs);
     }
 
-    private MultiMeshInstance3D MakeTrees(Mesh mesh, List<Transform3D> list, int lod)
+    /// <summary>Nahe Abschnitte: eigene Baummodelle (drei Formen, Maßstab 0,7 passend zur fernen Stufe); ferne: Grundkörper.</summary>
+    private Node3D MakeTrees(Mesh far, Mesh[] near, List<Transform3D> list, int lod)
     {
-        var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = mesh, InstanceCount = list.Count };
+        var holder = new Node3D();
         var r = new Rng((ulong)list.Count * 31 + 7);
+        var groups = new List<Transform3D>[lod == 0 ? near.Length : 1];
+        for (int g = 0; g < groups.Length; g++) groups[g] = new List<Transform3D>();
+        var colors = new List<Color>[groups.Length];
+        for (int g = 0; g < groups.Length; g++) colors[g] = new List<Color>();
         for (int k = 0; k < list.Count; k++)
         {
-            mm.SetInstanceTransform(k, list[k]);
             float v = r.Range(0.78f, 1.12f);
-            mm.SetInstanceColor(k, new Color(v * r.Range(0.92f, 1.05f), v, v * r.Range(0.85f, 1f)));
+            var col = new Color(v * r.Range(0.92f, 1.05f), v, v * r.Range(0.85f, 1f));
+            int g = lod == 0 ? (int)(Math.Abs(list[k].Origin.X * 7.3f + list[k].Origin.Z * 3.1f) % near.Length) : 0;
+            var t = list[k];
+            if (lod == 0) t = new Transform3D(t.Basis.Scaled(new Vector3(0.7f, 0.7f, 0.7f)), t.Origin);
+            groups[g].Add(t); colors[g].Add(col);
         }
-        var inst = new MultiMeshInstance3D { Multimesh = mm };
-        inst.CastShadow = lod == 0 ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off;
-        AddChild(inst);
-        return inst;
+        for (int g = 0; g < groups.Length; g++)
+        {
+            if (groups[g].Count == 0) continue;
+            var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseColors = true, Mesh = lod == 0 ? near[g] : far, InstanceCount = groups[g].Count };
+            for (int k = 0; k < groups[g].Count; k++) { mm.SetInstanceTransform(k, groups[g][k]); mm.SetInstanceColor(k, colors[g][k]); }
+            holder.AddChild(new MultiMeshInstance3D
+            {
+                Multimesh = mm,
+                CastShadow = lod == 0 ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
+            });
+        }
+        AddChild(holder);
+        return holder;
     }
 }
