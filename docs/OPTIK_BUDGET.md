@@ -18,6 +18,20 @@ Die QS prüft gegen diese Tabelle. Änderungen nur durch den Technical Artist, m
 | Nachbearbeitung | 0,3 |
 | Reserve | 0,7 |
 
+## PC-Messung SDFGI und AgX (6.12. ~23 Uhr, RTX 4080, 2560×1440, Stand b4aafe3)
+
+| Ansicht | GPU Standard | + SDFGI | + AgX | beide |
+|---|---|---|---|---|
+| Mittel aus 8 Ansichten (Dorf, Stadt, Wald, Handel …) | 2,24 ms | 2,58 ms | 2,26 ms | 2,59 ms |
+
+- **AgX** (Tonemapping) kostet nichts Messbares (+0,02 ms). Einführung entscheidet die Bildabstimmung (Stufe Post).
+- **SDFGI** kostet +0,34 ms GPU (passt ins Budget GI/AO/SSR 0,7), aber **+3,5 bis 5 ms CPU** (3,5–4,6 → 7,5–9,5 ms) und
+  +440 MB VRAM. Das CPU-Budget von 6,99 ms je Bild sprengt das allein. Dazu war der Testraum mit SDFGI fast schwarz
+  (Mittel 15 von 255 statt 111), weil SDFGI das Fülllicht ersetzt und in wenigen Bildern nicht einschwingt.
+  **Entscheidung: SDFGI bleibt aus** (Schalter LS_SDFGI=1 nur zum Messen). Mehrfachlicht weiter über SSIL + Fülllicht;
+  später prüfen: VoxelGI/LightmapGI für Innenräume von POIs, SDFGI nur als Ultra-Option mit eigenem Fülllicht-Abgleich.
+- Einmalige Stockungen beim Aufnehmen (Laden/Shader-Kompilieren, 100–1100 ms) betreffen den Shader-Vorwärmer (Spiel-Thread).
+
 ## Dreiecke je Asset (LOD0 = Nahstufe)
 
 | Asset-Art | LOD0 | Weitere Stufen | Sichtweite |
