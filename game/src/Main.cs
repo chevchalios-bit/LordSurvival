@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.14.0";
+    public const string Version = "M2-0.15.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -209,6 +209,14 @@ public partial class Main : Node3D
         if (town != null) await Shot("ortsschild", EyeFor(town, 12f, 3f), 1.7f, town.Pos, 0.12f);
         var exit = _w.RoadProps.FirstOrDefault(p => p.Kind == PropKind.Ausfahrtschild);
         if (exit != null) await Shot("ausfahrtschild", EyeFor(exit, 24f, 6f), 1.7f, exit.Pos, 0.2f);
+        // Wegweiser an einer Kreuzung außerorts, aus Sicht des ankommenden Fahrers
+        var way = _w.RoadProps.Where(p => p.Kind == PropKind.Wegweiser && Free(EyeFor(p, 14f, 4.5f))).OrderByDescending(p => p.Text.Split('\n').Length).FirstOrDefault();
+        if (way != null)
+        {
+            _clock.GameMinutes = 12 * 60;
+            await Shot("wegweiser", EyeFor(way, 14f, 4.5f), 1.7f, way.Pos + Vector2.Zero, 0.15f);
+            await Shot("wegweiser_nah", EyeFor(way, 6f, 1.2f), 2.2f, way.Pos, 0.1f);
+        }
         // 4) Autobahnende mit Trümmersperre
         var block = _w.RoadProps.FirstOrDefault(p => p.Kind == PropKind.Betonsperre);
         var abEnd = _w.Roads.FirstOrDefault(r => r.Class == RoadClass.Autobahn);

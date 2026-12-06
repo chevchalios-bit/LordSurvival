@@ -45,18 +45,37 @@ public static class RoadPropFactory
                     }
                     st.BoxYaw(Mat.Steel, c + Vector3.Up * 4.6f, new Vector3(p.Len, 2.2f, 0.08f), YawOf(perp), p.Y, false);
                     break;
+                case PropKind.Wegweiser:
+                {
+                    int rows = Math.Max(1, p.Text.Split('\n').Length);
+                    float top = WegTop(rows);
+                    foreach (float sg in new[] { -1f, 1f })
+                    {
+                        var pc = c + new Vector3(perp.X, 0, perp.Y) * sg * (p.Len / 2 - 0.35f) - new Vector3(p.Dir.X, 0, p.Dir.Y) * 0.06f;
+                        st.BoxYaw(Mat.Steel, pc + Vector3.Up * (top / 2), new Vector3(0.08f, top + 0.3f, 0.08f), yaw, p.Y - 0.15f);
+                    }
+                    float h = rows * WegRow;
+                    st.BoxYaw(Mat.Steel, c + Vector3.Up * (top - h / 2), new Vector3(p.Len, h, 0.05f), YawOf(perp), p.Y, false);
+                    break;
+                }
             }
         }
         return st;
     }
+
+    public const float WegRow = 0.42f;
+    public static float WegTop(int rows) => 1.7f + rows * WegRow;
 
     /// <summary>Farbige Tafelflächen und Beschriftung (nur Darstellung, ohne Kollision).</summary>
     public static void AddSignFaces(WorldGen w, Node3D root)
     {
         var yellow = new StandardMaterial3D { AlbedoColor = new Color(0.93f, 0.74f, 0.08f), Roughness = 0.7f };
         var blue = new StandardMaterial3D { AlbedoColor = new Color(0.10f, 0.27f, 0.58f), Roughness = 0.7f };
+        var dark = new StandardMaterial3D { AlbedoColor = new Color(0.04f, 0.04f, 0.04f), Roughness = 0.8f };
+        var white = new StandardMaterial3D { AlbedoColor = new Color(0.95f, 0.95f, 0.95f), Roughness = 0.8f };
         foreach (var p in w.RoadProps)
         {
+            if (p.Kind == PropKind.Wegweiser) { AddWegweiser(p, root, yellow, blue, dark, white); continue; }
             if (p.Kind is not (PropKind.Ortsschild or PropKind.Ausfahrtschild)) continue;
             bool town = p.Kind == PropKind.Ortsschild;
             float bw = p.Len - 0.08f, bh = town ? 0.72f : 2.1f, cy = p.Y + (town ? 2.2f : 4.6f);
@@ -80,6 +99,54 @@ public static class RoadPropFactory
                 Modulate = town ? new Color(0.05f, 0.05f, 0.05f) : new Color(0.97f, 0.97f, 0.97f),
                 Position = centre + n3 * 0.012f, Rotation = new Vector3(0, rotY, 0),
                 DoubleSided = false, Shaded = true, VisibilityRangeEnd = 220f,
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            });
+        }
+    }
+
+    /// <summary>Tabellenwegweiser: je Ziel eine Zeile (gelb, Autobahn blau) mit Pfeil, Name und Entfernung.</summary>
+    private static void AddWegweiser(RoadProp p, Node3D root, Material yellow, Material blue, Material dark, Material white)
+    {
+        var lines = p.Text.Split('\n');
+        float top = WegTop(lines.Length);
+        float rotY = MathF.Atan2(p.Dir.X, p.Dir.Y);
+        var n3 = new Vector3(p.Dir.X, 0, p.Dir.Y);
+        int longest = 8;
+        foreach (var l in lines) { var f0 = l.Split('|'); if (f0.Length >= 3) longest = Math.Max(longest, f0[1].Length + 3 + f0[2].Length); }
+        for (int i = 0; i < lines.Length; i++)
+        {
+            var f = lines[i].Split('|');
+            if (f.Length < 3) continue;
+            char turn = f[0].Length > 0 ? f[0][0] : 'S';
+            bool ab = f[1] == "Autobahn";
+            float cy = p.Y + top - (i + 0.5f) * WegRow;
+            var row = new Node3D { Position = new Vector3(p.Pos.X, cy, p.Pos.Y) + n3 * 0.035f, Rotation = new Vector3(0, rotY, 0) };
+            root.AddChild(row);
+            float bw = p.Len - 0.06f, bh = WegRow - 0.04f;
+            row.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(bw, bh, 0.01f), Material = ab ? blue : yellow }, VisibilityRangeEnd = 300f, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+            var ink = ab ? white : dark;
+            // Pfeil: links/geradeaus am linken Rand, rechts am rechten Rand
+            float ax = turn == 'R' ? bw / 2 - 0.24f : -bw / 2 + 0.24f;
+            var arrow = new Node3D { Position = new Vector3(ax, 0, 0.012f) };
+            arrow.Rotation = new Vector3(0, 0, turn switch { 'L' => MathF.PI, 'R' => 0f, _ => MathF.PI / 2 });
+            row.AddChild(arrow);
+            void Bar(Vector3 pos, Vector3 size, float rz) => arrow.AddChild(new MeshInstance3D
+            {
+                Mesh = new BoxMesh { Size = size, Material = ink }, Position = pos, Rotation = new Vector3(0, 0, rz),
+                VisibilityRangeEnd = 220f, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
+            });
+            Bar(new Vector3(-0.02f, 0, 0), new Vector3(0.26f, 0.06f, 0.006f), 0);
+            Bar(new Vector3(0.06f, 0.045f, 0), new Vector3(0.15f, 0.055f, 0.006f), -0.75f);
+            Bar(new Vector3(0.06f, -0.045f, 0), new Vector3(0.15f, 0.055f, 0.006f), 0.75f);
+            string text = $"{f[1]}   {f[2]}";
+            const int fs = 64;
+            float px = MathF.Min(0.0042f, (p.Len - 0.66f) / (longest * fs * 0.55f));   // eine Schriftgröße je Tafel
+            row.AddChild(new Label3D
+            {
+                Text = text, FontSize = fs, PixelSize = px, OutlineSize = 0,
+                Modulate = ab ? new Color(0.97f, 0.97f, 0.97f) : new Color(0.05f, 0.05f, 0.05f),
+                Position = new Vector3(turn == 'R' ? -0.2f : 0.2f, 0, 0.012f),
+                DoubleSided = false, Shaded = true, VisibilityRangeEnd = 160f,
                 HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
             });
         }

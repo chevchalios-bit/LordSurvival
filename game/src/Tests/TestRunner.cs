@@ -589,7 +589,7 @@ public static class TestRunner
                         }
                         if (d < ramp.Width / 2 + 0.3f) { problems.Add($"{seed}: Leitplanke sperrt Rampe bei {p.Pos.X:0},{p.Pos.Y:0}"); break; }
                     }
-                if (p.Kind is PropKind.Ortsschild or PropKind.Ausfahrtschild)
+                if (p.Kind is PropKind.Ortsschild or PropKind.Ausfahrtschild or PropKind.Wegweiser)
                 {
                     float dr = w.DistanceToRoad(p.Pos, out var near);
                     if (near != null && dr < near.Width / 2 + 0.3f && MathF.Abs(w.Height(p.Pos.X, p.Pos.Y) - p.Y) < 2f) problems.Add($"{seed}: {p.Kind} „{p.Text.Replace('\n', ' ')}“ steht auf {near.Name} d={dr:0.0} bei {p.Pos.X:0},{p.Pos.Y:0}");
@@ -600,6 +600,23 @@ public static class TestRunner
                 if (!props.Any(p => p.Kind == PropKind.Ortsschild && p.Text == s.Name)) problems.Add($"{seed}: kein Ortsschild für {s.Name}");
             foreach (var e in w.Exits)
                 if (props.Count(p => p.Kind == PropKind.Ausfahrtschild && p.Text.EndsWith(e.Town)) < 2) problems.Add($"{seed}: Anschluss {e.Town} ohne zwei Ausfahrtschilder");
+            // Wegweiser: jede Kreuzung außerorts beschildert, Ziele vorhanden und plausibel entfernt, Richtung stimmt
+            foreach (var j in w.Junctions)
+                if (!props.Any(p => p.Kind == PropKind.Wegweiser && p.Pos.DistanceTo(j.p) < 45f)) problems.Add($"{seed}: Kreuzung ohne Wegweiser bei {j.p.X:0},{j.p.Y:0}");
+            foreach (var (sp, rows) in w.SignRows)
+            {
+                if (rows.Count == 0) problems.Add($"{seed}: leerer Wegweiser");
+                foreach (var row in rows)
+                {
+                    if (row.Autobahn) { if (w.Exits.Count == 0) problems.Add($"{seed}: Autobahn-Ziel ohne Anschluss"); continue; }
+                    var s = w.Settlements.FirstOrDefault(x => x.Name == row.Name);
+                    if (s == null) { problems.Add($"{seed}: Ziel {row.Name} unbekannt"); continue; }
+                    float air = MathF.Max(0, sp.Pos.DistanceTo(s.Pos) - s.Radius - 80f);
+                    if (row.Km * 1000f < air) problems.Add($"{seed}: {row.Name} {row.Km:0.0} km kürzer als Luftlinie {air:0} m");
+                }
+                if (rows.Select(r => r.Name).Distinct().Count() != rows.Count) problems.Add($"{seed}: Ziel doppelt auf einem Wegweiser");
+            }
+            if (w.Junctions.Count < 3) problems.Add($"{seed}: nur {w.Junctions.Count} Kreuzungen außerorts erkannt");
             foreach (var ab in w.Roads.Where(x => x.Class == RoadClass.Autobahn))
                 for (int k = 1; k < ab.Points.Count - 1; k++)
                 {
@@ -607,9 +624,9 @@ public static class TestRunner
                     float turn = MathF.Abs(d0.AngleTo(d1)) * 180 / MathF.PI;
                     if (turn > 16f) problems.Add($"{seed}: Knick {turn:0}° bei {ab.Points[k].X:0},{ab.Points[k].Y:0} k={k}/{ab.Points.Count} l={d0.Length():0}/{d1.Length():0}");
                 }
-            parts.Add($"{seed}: {Cnt(PropKind.Leitplanke)} Leitplanken, {Cnt(PropKind.Ortsschild)} Ortsschilder, {Cnt(PropKind.Ausfahrtschild)} Ausfahrtschilder, {Cnt(PropKind.Wrack)} Wracks");
+            parts.Add($"{seed}: {Cnt(PropKind.Leitplanke)} Leitplanken, {Cnt(PropKind.Ortsschild)} Ortsschilder, {Cnt(PropKind.Ausfahrtschild)} Ausfahrtschilder, {w.Junctions.Count} Kreuzungen mit {Cnt(PropKind.Wegweiser)} Wegweisern, {Cnt(PropKind.Wrack)} Wracks");
         }
-        Check("Straßenausstattung über 5 Seeds: Leitplanken, Mittelwand, Sperren, Orts- und Ausfahrtschilder", problems.Count == 0,
+        Check("Straßenausstattung über 5 Seeds: Leitplanken, Mittelwand, Sperren, Orts-, Ausfahrtschilder und Wegweiser", problems.Count == 0,
             problems.Count == 0 ? string.Join("; ", parts) : string.Join("; ", problems.Where(x => x.Contains("Knick")).Concat(problems).Take(40)) + $" ({problems.Count} Befunde)");
     }
 

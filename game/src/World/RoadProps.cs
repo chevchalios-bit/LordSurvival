@@ -7,7 +7,7 @@ using LordSurvival.Core;
 namespace LordSurvival.World;
 
 /// <summary>Straßenausstattung (Kapitel 01a): Leitplanken, Mittelwand, Trümmersperren an den Autobahnenden, Orts- und Ausfahrtschilder.</summary>
-public enum PropKind : byte { Leitplanke, Mittelwand, Betonsperre, Wrack, Ortsschild, Ausfahrtschild }
+public enum PropKind : byte { Leitplanke, Mittelwand, Betonsperre, Wrack, Ortsschild, Ausfahrtschild, Wegweiser }
 
 public sealed class RoadProp
 {
@@ -38,6 +38,7 @@ public sealed partial class WorldGen
     {
         foreach (var ab in Roads.Where(x => x.Class == RoadClass.Autobahn)) PlaceAutobahnProps(ab, r);
         PlaceTownSigns();
+        PlaceWayfinding();
         Log.AppendLine("Straßenausstattung: " + string.Join(", ", RoadProps.GroupBy(p => p.Kind).Select(g => $"{g.Key} {g.Count()}")));
     }
 
