@@ -46,6 +46,8 @@ Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das 
 
 10: Zombies laufen über Brücken und Auffahrten.
 
+04d und 10e: Vier sichtbare Zerstörungsstufen je Block, Optimierungen ohne Qualitätsverlust, Raytracing und Pathtracing als spätere Zusatzoption.
+
 12a: Schnellleiste mit 10 Plätzen, Hauptmenü mit Hintergrundbild, Karte als Luftbild im Kartenfenster nach Vorbild. Die UI-Tafeln sind abgenommen.
 
 13e und 13f: Neue Rollen UI-Designer, VFX Artist und Technical Artist für Optik und Bildqualität. Der Beta-Test läuft in der Cloud und prüft auch die Optik anhand von Screenshots, der PC dient der Leistungsmessung. Entwicklungsstand und Reihenfolge aktualisiert.
@@ -392,6 +394,10 @@ Formgenaue Kollision
 
 Blöcke, Möbel und Stationen haben eine Kollision nach ihrer tatsächlichen Form, keine Würfel-Kollision. Treppen haben ein Stufenprofil, Schrägen einen Keil, Platten und Wände flache Körper. Möbel und Stationen erhalten eine passende Hülle aus ihrem Modell. Man kann unter einem Tisch hindurchkriechen und neben einem Ofen stehen, wo Platz ist.
 
+Zerstörungsstufen
+
+Jeder Block und jedes Bauteil zeigt Schaden in vier sichtbaren Stufen, ab 75, 50, 25 und 10 Prozent Zustand. Kanten brechen aus, Risse und Abplatzer passen zum Material. Beim Wechsel der Stufe fallen Brocken und Staub. Reparieren setzt die Stufe zurück.
+
 Nahtlose Texturen
 
 Blocktexturen sind nahtlos. Auch über viele Blöcke hinweg darf kein sichtbares Kachelmuster entstehen. Dafür werden die Oberflächen über Weltkoordinaten oder triplanar projiziert und mit Verfahren gegen Kachelwiederholung kombiniert, etwa zufälliger Versatz, Drehung und Mischung mehrerer Varianten. Eine Wand aus zwanzig Blöcken wirkt wie eine durchgehende Fläche.
@@ -718,6 +724,10 @@ Diagnose
 
 Einblendung für Bildzeiten, CPU, GPU soweit messbar, Speicher, Warteschlangen, sichtbare Zombies und Serververzug bereitstellen. Bei Ausreißern Szene und laufende Aufgaben festhalten. Nach jeder Optimierung dieselbe Strecke wiederholen und Darstellung sowie Spielverhalten vergleichen.
 
+Optimierungen ohne Qualitätsverlust · neu in v18
+
+Alle Optimierungen, die Bildrate bringen, ohne sichtbar Qualität zu kosten, werden genutzt: Detailstufen (LOD), Verdeckungs-Culling, Bündeln von Zeichenaufrufen, Impostors für ferne Objekte sowie Multithreading von Simulation und Aufbau. Jede Optimierung wird mit Vergleichsbildern und derselben Messstrecke nach 10d belegt.
+
 Grafikoptionen · neu in v18 · später
 
 Erst später umsetzen, nach Absprache mit dem Auftraggeber. Das Einstellungsmenü erhält dann: Hochskalierung mit FSR 2, das Godot mitbringt, und DLSS über eine Streamline-Erweiterung, deren Aufwand vorher geprüft wird. Die DLSS-Erweiterung soll auch DLSS 5 unterstützen. Verfügbarkeit, SDK, Anbindung an Godot und Lizenz werden beim Umsetzen geprüft. Dazu Kantenglättung, Render-Skalierung und eine Bildratenbegrenzung.
@@ -725,6 +735,10 @@ Erst später umsetzen, nach Absprache mit dem Auftraggeber. Das Einstellungsmen�
 Anzeige und Synchronisation · neu in v18 · später
 
 Unterstützung für G-Sync und andere variable Bildwiederholraten (VRR, FreeSync). Anzeigemodus exklusives Vollbild, randloses Fenster oder Fenster. VSync aus, an, adaptiv oder Mailbox. Eine Bildratenbegrenzung knapp unter der Monitorfrequenz, damit G-Sync wirksam bleibt. Wahl von Monitor und Bildwiederholrate bei mehreren Monitoren. NVIDIA Reflex beziehungsweise ein Modus für niedrige Latenz, angebunden wie DLSS über Streamline. HDR-Ausgabe mit Helligkeitsabgleich. Machbarkeit in Godot und Treiberverhalten werden beim Umsetzen geprüft.
+
+Raytracing · neu in v18 · später
+
+Option in zwei Stufen. Stufe 1: einzelne Raytracing-Effekte wie Schatten, indirektes Licht und Spiegelungen, sobald Godot sie mitbringt. Stufe 2: Pathtracing als Ultra- oder Fotomodus. Beide nur als Zusatz: Die Pflicht von 143 echten FPS gilt ohne Raytracing, und die Optik ohne Raytracing muss allein überzeugen (04b). Die zerstörbare Welt mit Neuaufbau der Beschleunigungsstruktur nach Blockänderungen und die im Shader animierten Zombies werden beim Umsetzen gesondert geprüft. Die NVIDIA-RTX-Fassung von Godot wird beobachtet. Ein Wechsel der Engine-Fassung erfolgt nur nach 13a mit Build, Tests und Vergleichsmessung.
 
 Frame Generation · neu in v18 · später
 
