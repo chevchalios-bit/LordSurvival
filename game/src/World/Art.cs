@@ -77,6 +77,30 @@ public static class Art
         new(0.40f, 0.50f, 0.40f), new(0.80f, 0.80f, 0.80f), new(0.70f, 0.70f, 0.70f), new(0.42f, 0.40f, 0.40f),
     };
 
+    /// <summary>
+    /// Haar und Wimpern aus glb (dort nur Alpha-Schnitt, wirkt klumpig): Materialien haar_* und wimpern* auf Alpha-Hash mit
+    /// Alpha-to-Coverage umstellen (Asset-Prüfung 6.12.). Aufruf nach dem Laden einer Figur, z. B. Händler: Art.FixHair(node).
+    /// </summary>
+    public static void FixHair(Node root)
+    {
+        foreach (var n in root.FindChildren("*", nameof(MeshInstance3D), true, false))
+        {
+            var mi = (MeshInstance3D)n;
+            if (mi.Mesh == null) continue;
+            for (int i = 0; i < mi.Mesh.GetSurfaceCount(); i++)
+            {
+                if (mi.GetActiveMaterial(i) is not BaseMaterial3D m) continue;
+                string name = (m.ResourceName ?? "").ToLowerInvariant();
+                if (!name.StartsWith("haar") && !name.StartsWith("wimpern") && !name.Contains("hair") && !name.Contains("lash")) continue;
+                var c = (BaseMaterial3D)m.Duplicate();
+                c.Transparency = BaseMaterial3D.TransparencyEnum.AlphaHash;
+                c.AlphaAntialiasingMode = BaseMaterial3D.AlphaAntiAliasing.AlphaToCoverage;
+                c.CullMode = BaseMaterial3D.CullModeEnum.Disabled;
+                mi.SetSurfaceOverrideMaterial(i, c);
+            }
+        }
+    }
+
     public static void SetBiomes(Image a, Image b, Vector2 origin, float size)
     {
         if (Terrain == null || a == null || b == null) return;
