@@ -12,7 +12,7 @@ public enum SettlementType { City, Town, Village, Hamlet, Farm, Hut, ForestHouse
 
 public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
 
-public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse }
+public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation }
 
 public sealed class Building
 {
@@ -24,6 +24,10 @@ public sealed class Building
     public int DoorSide;      // 0=Nord(-Z) 1=Ost(+X) 2=Süd(+Z) 3=West(-X)
     public bool Enterable;    // Häuser mit Innenraum; Stadtblöcke sind massiv
     public bool Ruined;
+    /// <summary>Zustand nach Master v18 01d (ab ls-gen-3.0): gut erhalten/fluchtartig verlassen, zerstört, völlig zerstört.</summary>
+    public PoiState State;
+    /// <summary>Grundstück inklusive Außenanlagen (Tankstelle: Vordach mit Zapfsäulen), sonst leer.</summary>
+    public Rect2 Lot;
     public District District;   // Bezirk im Ort (Ortsaufbau)
     public Rect2 Footprint => new(Center - Size * 0.5f, Size);
     // Öffnungen (Kapitel 10: Zombies betreten Häuser), vom Generator festgelegt
@@ -150,10 +154,10 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-2.5";
+    public const string GeneratorVersion = "ls-gen-3.0";
     /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
     public string Generator = GeneratorVersion;
-    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5" };
+    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0" };
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
@@ -206,6 +210,7 @@ public sealed partial class WorldGen
             if (!withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.RestStop)
             {
                 PlanPartitions(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x1A7E)));
+                if (BlockHouses && PoiBlocks.Handles(b.Kind)) SnapPartitions(b);
                 // Kellerluke darf nicht unter einer Trennwand oder im Durchgang liegen
                 if (bunkerHere != null && b.Cuts.Length > 0)
                 {
@@ -219,7 +224,7 @@ public sealed partial class WorldGen
                     if (hit) { b.Cuts = Array.Empty<float>(); b.InnerDoor = Array.Empty<float>(); }
                 }
             }
-            if (bunkerHere == null && !withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse && b.Height >= 6f) PlanStair(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x57A1)));
+            if (bunkerHere == null && !withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse && b.Height >= 6f && !(BlockHouses && PoiBlocks.Handles(b.Kind))) PlanStair(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x57A1)));
             Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)));
         }
     }
@@ -315,7 +320,7 @@ public sealed partial class WorldGen
                 BuildingKind.Workshop => k == 0 ? RoomKind.Werkstatt : RoomKind.Lager,
                 BuildingKind.FireStation => k == 0 ? RoomKind.Halle : RoomKind.Lager,
                 BuildingKind.RestStop => k == 0 ? RoomKind.Gastraum : RoomKind.Kueche,
-                BuildingKind.Shop => RoomKind.Laden,
+                BuildingKind.Shop or BuildingKind.GasStation => RoomKind.Laden,
                 _ => RoomKind.Lager,
             };
         var keep = new List<Rect2>();
@@ -481,13 +486,15 @@ public sealed partial class WorldGen
         BuildBridges();
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
+        if (BlockHouses) PlanBlockPois();   // ls-gen-3.0: Gebäude im 1-m-Raster, Tankstellen, Zustände (Master v18 01d/04d)
         foreach (var s in Settlements)
             for (int bi = 0; bi < s.Buildings.Count; bi++)
             {
                 var b = s.Buildings[bi];
                 int box = Obstacles.Add(b.Footprint, b.BaseY - 2f, b.BaseY + b.Height + 0.4f);
                 if (b.Kind == BuildingKind.CityBlock) continue;
-                PlanOpenings(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
+                if (BlockHouses && PoiBlocks.Handles(b.Kind)) PlanOpeningsGrid(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
+                else PlanOpenings(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
                 if (!b.Enterable) continue;
                 b.HouseId = Houses.Count; Houses.Add(b);
                 _boxHouse[box] = b.HouseId;
@@ -874,6 +881,7 @@ public sealed partial class WorldGen
                 BuildingKind.Shed => new Vector2(r.Range(4, 6), r.Range(3.5f, 5)),
                 BuildingKind.Workshop or BuildingKind.FireStation => new Vector2(r.Range(11, 15), r.Range(9, 12)),
                 BuildingKind.Hut => new Vector2(5.5f, 4.5f),
+                BuildingKind.GasStation => new Vector2(14, 14),
                 _ => new Vector2(r.Range(7.5f, 11.5f), r.Range(7.5f, 11f)),
             };
             if (r.Chance(0.5)) size = new Vector2(size.Y, size.X);

@@ -71,6 +71,7 @@ public static class TestRunner
         Run(BlockCatalogTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
+        Run(PoiBlocksTest);
         Run(DamageStageTest);
         Run(InfectionTest);
         Run(MigrationTest);
@@ -1133,6 +1134,75 @@ public static class TestRunner
         Fracture.Debug = false;
         bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0;
         Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({Blocks.Shapes.Length} Formen + Kasten × 4 Stufen × 3), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
+    }
+
+    private static void PoiBlocksTest()
+    {
+        // POIs aus Blöcken (Master v18 01d, 04d; docs/POI.md): Hütte, Wohnhaus, Tankstelle je drei Zustände über mehrere Seeds;
+        // gültige Statik (gut erhalten ohne entfallene Zellen), Tür und Fenster offen, Boden geschlossen, alter Generator unverändert
+        var problems = new List<string>();
+        var seen = new Dictionary<(BuildingKind, PoiState), int>();
+        int houses = 0, cells = 0, maxCells = 0;
+        foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            if (!w.BlockHouses) { problems.Add($"{seed}: kein ls-gen-3.0"); continue; }
+            foreach (var s in w.Settlements)
+                for (int bi = 0; bi < s.Buildings.Count; bi++)
+                {
+                    var b = s.Buildings[bi];
+                    if (!PoiBlocks.Handles(b.Kind)) continue;
+                    houses++;
+                    seen[(b.Kind, b.State)] = seen.GetValueOrDefault((b.Kind, b.State)) + 1;
+                    var bunker = w.Bunkers.FirstOrDefault(x => x.Settlement == w.Settlements.IndexOf(s) && x.Building == bi && x.Entrance != BunkerEntrance.Well);
+                    var p = PoiBlocks.Design(w, b, bunker, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + bi) + 0xB10C)));
+                    cells += p.Cells.Count; maxCells = Math.Max(maxCells, p.Cells.Count);
+                    string id = $"{seed}/{s.Name}/{b.Kind}#{bi} {b.State}";
+                    if (MathF.Abs(b.GroundY - MathF.Round(b.GroundY)) > 0.001f) problems.Add($"{id}: Boden nicht im Raster ({b.GroundY})");
+                    if (b.State == PoiState.Intakt && (p.Dropped > 0 || p.Removed > 0)) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}{d.c}"))}; Yg {p.Yg}, Bunker {bunker?.Entrance}), {p.Removed} entfernt");
+                    if (b.State != PoiState.Intakt && p.Removed == 0) problems.Add($"{id}: Zustand ohne Wirkung");
+                    // Boden: Fundament unter jeder Innenzelle (außer Bunkeröffnung)
+                    for (int x = p.X0 + 1; x < p.X1; x++)
+                        for (int z = p.Z0 + 1; z < p.Z1; z++)
+                            if (!p.Cells.ContainsKey((x, p.Yg - 1, z)) && !(p.HasShaft && p.ShaftCells.HasPoint(new Vector2(x + 0.5f, z + 0.5f)))) { problems.Add($"{id}: Loch im Boden bei {x},{z}"); x = p.X1; break; }
+                    // Öffnungen frei, gut erhaltene Häuser ringsum geschlossen bis auf Tür und Fenster
+                    foreach (var o in b.Openings)
+                    {
+                        var c = ((int)MathF.Floor(o.Pos.X), p.Yg + 1, (int)MathF.Floor(o.Pos.Y));
+                        if (p.Cells.ContainsKey(c)) problems.Add($"{id}: {(o.Door ? "Tür" : "Fenster")} zugesetzt");
+                        if (o.Door && p.Cells.ContainsKey((c.Item1, p.Yg, c.Item3))) problems.Add($"{id}: Türschwelle zugesetzt");
+                        if (!b.Interior.HasPoint(o.Inside)) problems.Add($"{id}: Öffnung führt nicht hinein");
+                    }
+                    if (b.State == PoiState.Intakt)
+                    {
+                        int gaps = 0;
+                        for (int y = p.Yg; y < p.Yg + PoiBlocks.StoreyCells; y++)
+                            for (int x = p.X0; x <= p.X1; x++)
+                                for (int z = p.Z0; z <= p.Z1; z++)
+                                {
+                                    if (x != p.X0 && x != p.X1 && z != p.Z0 && z != p.Z1) continue;
+                                    if (p.Cells.ContainsKey((x, y, z))) continue;
+                                    if (b.Openings.Any(o => MathF.Floor(o.Pos.X) == x && MathF.Floor(o.Pos.Y) == z)) continue;
+                                    gaps++;
+                                }
+                        if (gaps > 0) problems.Add($"{id}: {gaps} Lücken in der Außenwand");
+                        if (b.Kind != BuildingKind.GasStation && !p.Cells.Values.Any(c => c.Shape == BShape.Dachfirst || c.Shape == BShape.Schraege)) problems.Add($"{id}: kein Dach");
+                    }
+                    // Träger kreisfrei und vorhanden
+                    foreach (var c in p.Cells.Keys)
+                        if (!p.Ground.Contains(c) && PoiBlocks.SupportsOf(p, c).Count == 0) { problems.Add($"{id}: Zelle {c} ohne Träger"); break; }
+                    if (problems.Count > 12) break;
+                }
+        }
+        foreach (var k in new[] { BuildingKind.Hut, BuildingKind.House, BuildingKind.GasStation })
+            foreach (var st in Enum.GetValues<PoiState>())
+                if (!seen.ContainsKey((k, st))) problems.Add($"{k} {st} kommt in 6 Seeds nicht vor");
+        // alter Generator: keine Tankstellen, keine Zustände, Häuser nicht im Raster
+        var old = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.5" });
+        if (old.BlockHouses || old.Settlements.Any(s => s.Buildings.Any(b => b.Kind == BuildingKind.GasStation || b.State != PoiState.Intakt))) problems.Add("ls-gen-2.5 verändert");
+        string dist = string.Join(", ", seen.OrderBy(k => k.Key.Item1).ThenBy(k => k.Key.Item2).Select(k => $"{k.Key.Item1} {k.Key.Item2} {k.Value}"));
+        Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", problems.Count == 0,
+            problems.Count == 0 ? $"{houses} Gebäude, Ø {cells / Math.Max(1, houses)} Blöcke (max. {maxCells}); {dist}" : string.Join("; ", problems.Take(12)));
     }
 
     private static void BlockLimitTest()

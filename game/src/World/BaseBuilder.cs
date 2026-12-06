@@ -61,6 +61,8 @@ public sealed class BaseBuilder
     public static (string id, int n)[] Cost(BShape s, BMat m) => new[] { (ItemOf(s, m), 1) };
     public static string RepairItem(BMat m) => m switch { BMat.Holz => "brett", BMat.Blech or BMat.Stahl => "blech", BMat.Ziegel => "ziegel", BMat.Putz => "lehm", _ => "betonmischung" };
     /// <summary>Geformte Blöcke (ab Halbblock) nutzen den Blockkatalog mit Kollision nach Form; Block, Boden, Wand bleiben Kästen.</summary>
+    /// <summary>Dachformen, die schräg auf der Zelle darunter aufliegen (Sparren).</summary>
+    public static bool IsRafter(BShape s) => s is BShape.Schraege or BShape.Dachfirst;
     public static bool IsShaped(BShape s) => (int)s >= (int)BShape.Halbblock;
 
     public static (Vector3 c, Vector3 s) Geometry(BuildRec r)
@@ -114,6 +116,9 @@ public sealed class BaseBuilder
                 dist[j] = nd; par[j] = i; pq.Enqueue(j, (nd, Recs[j].Y));
             }
             Relax((r.X, r.Y + 1, r.Z), d);          // nach oben ohne Verlust
+            // Sparren (POI-Designer, Dächer aus Blöcken): Schräge und First liegen schräg darüber ohne Verlust auf
+            foreach (var n in new[] { (r.X + 1, r.Y + 1, r.Z), (r.X - 1, r.Y + 1, r.Z), (r.X, r.Y + 1, r.Z + 1), (r.X, r.Y + 1, r.Z - 1) })
+                if (_cell.TryGetValue(n, out int jr) && Recs[jr].Alive && IsRafter(Recs[jr].Shape)) Relax(n, d);
             Relax((r.X + 1, r.Y, r.Z), d + 1);
             Relax((r.X - 1, r.Y, r.Z), d + 1);
             Relax((r.X, r.Y, r.Z + 1), d + 1);
