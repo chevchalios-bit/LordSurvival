@@ -60,6 +60,7 @@ public sealed class Inventory
         ["lehm"] = new("lehm", "Lehm", 1.0f, "Rohstoff aus dem Boden (Schaufel)"),
         ["zement"] = new("zement", "Zement", 2.0f, "Werkstoff für Beton"),
         ["betonmischung"] = new("betonmischung", "Betonmischung", 2.5f, "Werkstoff für Betonbauteile"),
+        ["moertel"] = new("moertel", "Mörtel", 2.0f, "Werkstoff: Zementmörtel zum Vermauern von Ziegeln"),
         ["bau_holz_block"] = new("bau_holz_block", "Holzblock", 4.0f, "Bauteil, setzen mit B"),
         ["bau_holz_boden"] = new("bau_holz_boden", "Holzboden", 1.6f, "Bauteil, setzen mit B"),
         ["bau_holz_wand"] = new("bau_holz_wand", "Holzwand", 1.6f, "Bauteil, setzen mit B"),

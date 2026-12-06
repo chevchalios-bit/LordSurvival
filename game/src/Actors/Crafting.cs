@@ -49,7 +49,7 @@ public static class Craft
             ("holz", "Holz", StationKind.Werkbank, new[] { ("brett", 4), ("naegel", 4) }, 12),
             ("blech", "Blech", StationKind.Schmiede, new[] { ("blech", 2), ("brett", 2), ("naegel", 4) }, 20),
             ("beton", "Beton", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("naegel", 4) }, 40),
-            ("ziegel", "Ziegel", StationKind.Betonmischer, new[] { ("ziegel", 6), ("betonmischung", 1) }, 30),
+            ("ziegel", "Ziegel", StationKind.Werkbank, new[] { ("ziegel", 6), ("moertel", 1) }, 30),   // Ziegelkette: brennen am Feuer, Mörtel am Betonmischer, vermauern an der Werkbank
             ("putz", "Putzmauerwerk", StationKind.Betonmischer, new[] { ("ziegel", 6), ("lehm", 2), ("stein", 1) }, 35),
             ("stahl", "Stahl", StationKind.Schmiede, new[] { ("schrott", 6), ("blech", 2), ("holzkohle", 2) }, 45),
             ("stahlbeton", "Stahlbeton", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("schrott", 3), ("naegel", 2) }, 55),
@@ -118,6 +118,7 @@ public static class Craft
         new("sicherung", "Sicherung", StationKind.Chemie, new[] { ("schrott", 1), ("blech", 1) }, ("sicherung", 1), 30, "elektrik", "Elektrik"),
         // Betonmischer
         new("betonmischung", "Betonmischung (2)", StationKind.Betonmischer, new[] { ("zement", 1), ("stein", 2), ("wasser", 1) }, ("betonmischung", 2), 30, null, "Werkstoffe"),
+        new("moertel", "Mörtel (3)", StationKind.Betonmischer, new[] { ("zement", 1), ("stein", 1), ("wasser", 1) }, ("moertel", 3), 20, null, "Werkstoffe"),
         new("bau_beton_block", "Betonblock", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("rohr", 1) }, ("bau_beton_block", 1), 40, null, "Bauteile"),
         new("bau_beton_boden", "Betonboden", StationKind.Betonmischer, new[] { ("betonmischung", 1), ("naegel", 4) }, ("bau_beton_boden", 1), 30, null, "Bauteile"),
         new("bau_beton_wand", "Betonwand", StationKind.Betonmischer, new[] { ("betonmischung", 1), ("naegel", 4) }, ("bau_beton_wand", 1), 30, null, "Bauteile"),

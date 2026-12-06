@@ -1035,10 +1035,24 @@ public static class TestRunner
         // ohne Händler: Lagerfeuer und Werkbank müssen allein aus Startquellen und Beute erreichbar sein, ohne das Startrohr zu opfern
         bool earlyFire = Craft.Get("lagerfeuer").In.All(x => startOnly.Contains(x.id));
         bool earlyBench = Craft.Get("werkbank").In.All(x => startOnly.Contains(x.id) && x.id != "rohr");
-        bool ok = missingRecipes.Count == 0 && missingStations.Count == 0 && parts.Count == 0 && earlyFire && earlyBench;
+        // Ziegelkette (Ober-QS 6.12.): Lehm → Ziegel am Feuer, Mörtel am Betonmischer, Ziegelblock und Ziegel-Bausatz an der Werkbank (6 Ziegel + 1 Mörtel)
+        var chain = new List<string>();
+        var brennen = Craft.All.FirstOrDefault(r => r.Out.id == "ziegel");
+        if (brennen == null || brennen.Station != StationKind.Lagerfeuer || brennen.In.Any(x => x.id != "lehm")) chain.Add("Ziegel nicht aus Lehm am Feuer");
+        var moertel = Craft.All.FirstOrDefault(r => r.Out.id == "moertel");
+        if (moertel == null || moertel.Station != StationKind.Betonmischer || !moertel.In.Any(x => x.id == "zement")) chain.Add("Mörtel nicht aus Zement am Betonmischer");
+        foreach (var id in new[] { "bau_ziegel_block", "bau_ziegel_satz" })
+        {
+            var r = Craft.All.FirstOrDefault(x => x.Out.id == id);
+            if (r == null || r.Station != StationKind.Werkbank || r.In.Length != 2 || r.In.FirstOrDefault(x => x.id == "ziegel").n != 6 || r.In.FirstOrDefault(x => x.id == "moertel").n != 1) chain.Add(id + " nicht 6 Ziegel + 1 Mörtel an der Werkbank");
+        }
+        if (Craft.All.Any(r => r.Out.id.StartsWith("bau_ziegel_") && r.Station != StationKind.Werkbank)) chain.Add("Ziegelbauteil nicht an der Werkbank");
+        if (BaseBuilder.StationName(BMat.Ziegel) != Craft.StationName(StationKind.Werkbank)) chain.Add("Hinweis nennt falsche Station für Ziegel");
+        foreach (var id in new[] { "ziegel", "moertel", "bau_ziegel_block", "bau_ziegel_satz" }) if (!have.Contains(id)) chain.Add(id + " nicht erreichbar");
+        bool ok = missingRecipes.Count == 0 && missingStations.Count == 0 && parts.Count == 0 && earlyFire && earlyBench && chain.Count == 0;
         Check("Fortschritt: jedes Rezept, jede Station und jedes Bauteil bis zu einer Startquelle zurückverfolgbar", ok,
-            ok ? $"{Craft.All.Length} Rezepte, {stations.Count} Stationen erreichbar; Lagerfeuer und Werkbank ohne Händler"
-               : $"fehlt: {string.Join(", ", missingRecipes.Concat(missingStations.Select(x => x.ToString())).Concat(parts).Take(8))}; früh Feuer {earlyFire}, Werkbank {earlyBench}");
+            ok ? $"{Craft.All.Length} Rezepte, {stations.Count} Stationen erreichbar; Lagerfeuer und Werkbank ohne Händler; Ziegelkette Lehm → Feuer → Mörtel → Werkbank"
+               : $"fehlt: {string.Join(", ", missingRecipes.Concat(missingStations.Select(x => x.ToString())).Concat(parts).Concat(chain).Take(8))}; früh Feuer {earlyFire}, Werkbank {earlyBench}");
     }
 
     private static void MigrationTest()
