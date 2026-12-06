@@ -129,3 +129,21 @@ Bestätigt: Blockkatalog mit 10 Formen und 4 Materialien, herstellbar an den pas
 | Nr | Prio | Zeile | Befund | Korrektur |
 |---|---|---|---|---|
 | QS-A14 | P2 | 04 Bearbeiten, Z. 215 | Es fehlen noch: **Form und Drehung eines Blocks übernehmen** (Pipette), **Farbe** und **Texturseiten** (je Seite eigene Oberfläche). Varianten und Materialstufen sind vorhanden | mit M2-27b nachziehen |
+
+---
+
+# Umstellung auf Masterdokument v18 (gilt ab 06.12.2026, ersetzt v17)
+
+Ab hier beziehen sich Zeilenangaben auf `LordSurvival_Master_v18.txt`. Abgleich der Stellen „neu/geändert in v18“ mit main `b0cc3c3` (M2-0.33.0-cp).
+
+| Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-B14 | P1 | 13e Dokumente, Z. 1225 | v18 liegt nicht im Repo (`docs/` hat v16 und v17) | v18 (.txt und .docx) nach `docs/` übernehmen, README/STUDIO auf v18 verweisen |
+| QS-B15 | P1 | 13e UI-Designer, Z. 1201; Abnahme, Z. 1221 | Rolle UI-Designer fehlt in `STUDIO.md` und auf dem Board. Änderungen an der Oberfläche brauchen die Abnahme von UI-Designer und Beta. Der Beta-Test läuft jetzt in der Cloud, der PC dient nur der Messung | STUDIO.md und Board ergänzen, offene Oberflächenaufgaben mit „UI-Designer + Beta“ führen |
+| QS-A15 | P1 | 12a, Z. 1041–1053 | Rucksackfenster, Stationsfenster, Händler, Aushang und Tagebuch sind ohne Vergleichstafel zum Vorbild Undead Legacy entstanden. v18 verlangt je Fenster zuerst eine Vergleichstafel und erst nach deren Abnahme die Umsetzung | Für jedes bestehende Fenster eine Tafel nachholen (Rucksack zuerst), dann angleichen; keine neuen Fenster ohne abgenommene Tafel |
+| QS-A16 | P1 | 04d Vielfalt, Z. 365 | Es gibt 10 Formen in 4 Materialien. Es fehlen Dachfirst, Türrahmen, Spiegeln sowie die Materialstufen Putzmauerwerk, Stahlbeton und Stahl und die Oberflächenvarianten Tapete, Fliese und Putzfarbe. Ziel ist mindestens die Vielfalt des Vorbilds | im Board M2-27b führen; Zählung Formen × Material × Oberfläche gegen das Datenregister ausgeben |
+| QS-A17 | P1 | 04d Leistung, Z. 381 | Eigene Bauteile erhalten je Teil eine eigene Kollisionsform (`Structures.AddLive` → `AttachShape`). Die Zusammenfassung je Abschnitt ist auf dem Board noch offen | vor den Häusern aus Blöcken umsetzen, Messung in der Innenstadt |
+| QS-A18 | P2 | 05 Gewinnung, Z. 391 | Ein gefällter Baum verschwindet nur (`TerrainManager.Fell`). v18 verlangt, dass der Stamm in Schlagrichtung fällt und je nach Baum weitere Stoffe als Ertrag gibt; bisher gibt es nur Holz | Fallen des Stamms in Schlagrichtung, Zusatzertrag je Baumart (eigene Stoffe) |
+| Hinweis | – | 01d, Z. 165; 10f, Z. 689 | POI-Arten in drei Zuständen und Trefferreaktionen mit Ragdoll sind geplant (M2-27, M1-16c). Prüfpunkte: Zustände reproduzierbar aus Seed, Aufträge, Bunker und Keller in jedem Zustand nutzbar; Ragdoll mit Startwert 32, Unterschied zwischen Kopf, Rumpf und Bein | – |
+
+Bestätigt nach v18: Handherstellung nur im Rucksack ohne eigene Taste (08, Z. 453), Bauteile an getrennten Stationen, Bäume fällen und Abbau gibt Material (Grundfunktion), Kompass im HUD, Reihenfolge laut 13f (Blockwelt als Nächstes, M3 erst nach PC-Abnahme).
