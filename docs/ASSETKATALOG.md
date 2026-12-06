@@ -1,6 +1,6 @@
 # Asset-Katalog LordSurvival
 
-Stand: 6.12.2026, 16:45 Uhr · geführt vom Asset-Verteiler (Thread „Neue Assets verteilen und katalogisieren“)
+Stand: 6.12.2026, 16:30 Uhr · geführt vom Asset-Verteiler (Thread „Neue Assets verteilen und katalogisieren“)
 Kopie in den Projektdateien: `lordsurvival/assets/KATALOG.md` (beide Fassungen sind gleich, das Repo ist maßgeblich).
 Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md` die Pflichtliste; dieser Katalog führt alles, auch was noch nicht eingebaut ist.
 
@@ -94,5 +94,5 @@ Ablage jeweils `I:\LordSurvival\_quellen\texturen\fab_gratis\<paket>\`. Status b
 
 | Zeit | Neuzugang | Benachrichtigt |
 |---|---|---|
+| 6.12. 16:28 | Katalog angelegt; Bestand und erwartete Fab-Liste erfasst | AS, UE, AR, WD, WZ, TA, VFX, WELT, SPIEL, UI, QS |
 | 6.12. 16:29 | Stand Asset-Thread: Händler v3, Zombie-Clips umfallen/liegen 1–4, AAB mit VAT/Gore, Rotbuche nicht begonnen | – (nur Katalog) |
-| 6.12. 16:45 | Katalog angelegt; Bestand und erwartete Fab-Liste erfasst | AS, UE, AR, WD, WZ, TA, VFX, WELT, SPIEL, UI, QS |
