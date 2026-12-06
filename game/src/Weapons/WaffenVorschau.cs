@@ -93,7 +93,7 @@ public partial class WaffenVorschau : Node3D
                         _rig.HandGizmo.AddChild(mi2); mi2.GlobalTransform = new Transform3D(new Basis(new Quaternion(Vector3.Up, yH.Basis.Y.Normalized())), yH.Origin);
                         GD.Print($"GIZMO {w} {p} hand {_rig.HandGizmo.GlobalPosition} grip {_rig.GripR.GlobalPosition}");
                     });
-                    At(n + 1.6f, () => Shot($"fest_{w}_{p:0.00}"));
+                    At(n + 1.6f, () => { GD.Print($"FEST {w} {p:0.00} links-Abstand {_rig.GripErrL * 1000f:0} mm Handgelenk R {_rig.WristR:0} L {_rig.WristL:0}"); Shot($"fest_{w}_{p:0.00}"); });
                     At(n + 1.65f, () =>
                     {
                         var t = _rig.GripR.GlobalPosition; var b = _cam.GlobalBasis;
@@ -140,8 +140,8 @@ public partial class WaffenVorschau : Node3D
                 GD.Print($"MASSSTAB {id} B {aabb2.Size.X:0.000} H {aabb2.Size.Y:0.000} T {aabb2.Size.Z:0.000} m");
                 x += aabb2.Size.X + 0.18f;
             }
-            _cam.Projection = Camera3D.ProjectionType.Orthogonal; _cam.KeepAspect = Camera3D.KeepAspectEnum.Width; _cam.Size = x + 1.9f;
-            _cam.Position = new Vector3((x - 1.8f) * 0.5f, (x + 1.9f) * 9f / 32f - 0.05f, 6f); _cam.Rotation = Vector3.Zero;
+            _cam.Projection = Camera3D.ProjectionType.Orthogonal; _cam.KeepAspect = Camera3D.KeepAspectEnum.Width; _cam.Size = x + 2.6f;
+            _cam.Position = new Vector3((x - 1.8f) * 0.5f + 0.35f, (x + 2.6f) * 9f / 32f - 0.05f, 6f); _cam.Rotation = Vector3.Zero;
             At(1.0f, () => Shot("masstab_nahkampf"));
             At(1.2f, () => GetTree().Quit());
             return;

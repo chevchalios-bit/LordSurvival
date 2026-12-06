@@ -41,6 +41,7 @@ public partial class WeaponRig : Node3D
     /// <summary>Fortschritt des laufenden Schwungs 0–1, sonst -1.</summary>
     public float? DebugPhase;
     public BoneAttachment3D HandGizmo;
+    public float GripErrL;   // Rest-Abstand linke Hand zum Griff (m), Prüfwert
     /// <summary>Prüfhilfe: Griffrahmen, wie ihn der gerenderte Handknochen (global) vorgibt.</summary>
     public Transform3D HandAxisFromBone(Transform3D handGlobal)
     {
@@ -123,6 +124,7 @@ public partial class WeaponRig : Node3D
             for (int i = 0; i < mi.Mesh.GetSurfaceCount(); i++)
             {
                 var sm = new ShaderMaterial { Shader = _shader };
+                if (OS.GetEnvironment("LS_VM_TIEFE") is { Length: > 0 } vt) sm.SetShaderParameter("depth_scale", float.Parse(vt, System.Globalization.CultureInfo.InvariantCulture));
                 if (mi.GetActiveMaterial(i) is BaseMaterial3D b)
                 {
                     sm.SetShaderParameter("albedo", b.AlbedoColor);
@@ -369,27 +371,41 @@ public partial class WeaponRig : Node3D
         string pose = Def.Griff;
         _ik.ExtraTwistDeg = DebugDrehung ?? Def.Drehung;
         // Ruhe: Handgelenk fast gerade (≤ 25°); im Schwung darf es bis 50° abwinkeln (Beugung/Streckung, anatomisch bis ~70°)
-        float sw = _swingT >= 0 ? MathF.Sin(MathF.PI * SwingPhase) : 0f;
+        float sph = SwingPhase; float sw = sph >= 0f ? MathF.Sin(MathF.PI * sph) : 0f;
         _ik.WristLimitDeg = 25f + (Def.Haende == 2 ? 25f : 0f) * sw;
-        var actualR = _ik.Solve(_ik.R, inv * _gripR.GlobalTransform, curl, pose);
-        // Handgelenk begrenzt: Waffe folgt der Hand (Griffmarker auf die erreichte Lage)
-        var want = _sk.GlobalTransform * actualR;
-        var markerInWeapon = _weapon.GlobalTransform.AffineInverse() * _gripR.GlobalTransform;
-        _weapon.GlobalTransform = want * markerInWeapon.AffineInverse();
-        WristR = _ik.LastWristDegClamped; WristRWunsch = _ik.LastWristDeg;
-        if (ArmRig.DebugOut || OS.HasEnvironment("LS_GRIFFACHSE"))
+        // Beidhändig: erreicht die linke Hand ihren Griff nicht (Reichweite/Handgelenk), rückt die Waffe zur linken Hand nach,
+        // dann folgt die rechte erneut. Drei Durchgänge reichen (Fehler < 5 mm).
+        int passes = _gripL != null && Def.Haende >= 2 ? 3 : 1;
+        Transform3D actualL = default; Node3D l = _gripL ?? _restL;
+        for (int pass = 0; pass < passes; pass++)
         {
-            _sk.ForceUpdateAllBoneTransforms();
-            var hb = _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
-            _ik.R.Poses.TryGetValue(Def.Griff ?? "", out var gpp); var gr = gpp?.GripRest ?? _ik.R.GripRest;
-            var expY = (_sk.GlobalTransform.Basis * _sk.GetBoneGlobalPose(_ik.R.Hand).Basis.Orthonormalized() * _ik.R.GHand.Basis.Orthonormalized().Inverse() * gr).Y.Normalized();
-            GD.Print($"GRIFFACHSE {Def.Id} Winkel Stiel(Waffe) zu Stiel(Hand) {Mathf.RadToDeg(expY.AngleTo(_gripR.GlobalBasis.Y.Normalized())):0.0}° swing {SwingPhase:0.00}"); GD.Print($"GRIFFLAGE {Def.Id} actual-hand {(want.Origin - hb.Origin).Length():0.000} marker-actual {(_gripR.GlobalPosition - want.Origin).Length():0.000} sk-scale {_sk.GlobalTransform.Basis.Scale}");
+            var actualR = _ik.Solve(_ik.R, inv * _gripR.GlobalTransform, curl, pose);
+            // Handgelenk begrenzt: Waffe folgt der Hand (Griffmarker auf die erreichte Lage)
+            var want = _sk.GlobalTransform * actualR;
+            var markerInWeapon = _weapon.GlobalTransform.AffineInverse() * _gripR.GlobalTransform;
+            _weapon.GlobalTransform = want * markerInWeapon.AffineInverse();
+            WristR = _ik.LastWristDegClamped; WristRWunsch = _ik.LastWristDeg;
+            if (ArmRig.DebugOut || OS.HasEnvironment("LS_GRIFFACHSE"))
+            {
+                _sk.ForceUpdateAllBoneTransforms();
+                var hb = _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
+                _ik.R.Poses.TryGetValue(Def.Griff ?? "", out var gpp); var gr = gpp?.GripRest ?? _ik.R.GripRest;
+                var expY = (_sk.GlobalTransform.Basis * _sk.GetBoneGlobalPose(_ik.R.Hand).Basis.Orthonormalized() * _ik.R.GHand.Basis.Orthonormalized().Inverse() * gr).Y.Normalized();
+                GD.Print($"GRIFFACHSE {Def.Id} Winkel Stiel(Waffe) zu Stiel(Hand) {Mathf.RadToDeg(expY.AngleTo(_gripR.GlobalBasis.Y.Normalized())):0.0}° swing {SwingPhase:0.00}"); GD.Print($"GRIFFLAGE {Def.Id} actual-hand {(want.Origin - hb.Origin).Length():0.000} marker-actual {(_gripR.GlobalPosition - want.Origin).Length():0.000} sk-scale {_sk.GlobalTransform.Basis.Scale}");
+            }
+            _ik.ExtraTwistDeg = Def.DrehungL != 0 ? Def.DrehungL : -Def.Drehung;
+            actualL = _ik.Solve(_ik.L, inv * l.GlobalTransform, _gripL == null ? 25f : curl, _gripL == null ? null : pose);
+            WristL = _ik.LastWristDegClamped; WristLWunsch = _ik.LastWristDeg;
+            _ik.ExtraTwistDeg = 0f;
+
+            if (pass + 1 < passes)
+            {
+                var err = (_sk.GlobalTransform * actualL).Origin - l.GlobalPosition;
+                if (err.Length() < 0.005f) break;
+                _weapon.GlobalPosition += err;
+            }
         }
-        var l = _gripL ?? _restL;
-        _ik.ExtraTwistDeg = Def.DrehungL != 0 ? Def.DrehungL : -Def.Drehung;
-        var actualL = _ik.Solve(_ik.L, inv * l.GlobalTransform, _gripL == null ? 25f : curl, _gripL == null ? null : pose);
-        WristL = _ik.LastWristDegClamped; WristLWunsch = _ik.LastWristDeg;
-        _ik.ExtraTwistDeg = 0f;
+        GripErrL = _gripL != null ? ((_sk.GlobalTransform * actualL).Origin - _gripL.GlobalPosition).Length() : 0f;
         if (l == _virtL) _virtL.GlobalTransform = _sk.GlobalTransform * actualL;   // linke Faust folgt der begrenzten Hand
         _sk.ForceUpdateAllBoneTransforms();   // Haut im selben Bild wie die Waffe (sonst hängt die Hand ein Bild hinterher)
         if (OS.HasEnvironment("LS_WAFFEN_DEBUG") && Engine.GetProcessFrames() % 30 == 0) GD.Print("FINGER ", Def.Id, " ", _ik.Debug(_ik.R));

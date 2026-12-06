@@ -93,8 +93,8 @@ finish('keule', (0, 0, 0.09), blade=((0, 0, 0.35), (0, 0, 0.62)))
 
 # --- Stahlrohr: 0,75 m, Griff mit Klebeband
 reset(); parts.clear()
-cyl(0.0165, 0.75, 0, STAHL_DUNKEL(), seg=18); cyl(0.0185, 0.2, 0.02, TAPE(), seg=18)
-cyl(0.017, 0.12, 0.5, ROST(), seg=18)
+cyl(0.01685, 0.75, 0, STAHL_DUNKEL(), seg=18); cyl(0.0178, 0.2, 0.02, TAPE(), seg=18)   # DN25: Außen-Ø 33,7 mm, Band 1 mm
+cyl(0.0171, 0.12, 0.5, ROST(), seg=18)
 finish('rohr', (0, 0, 0.1), blade=((0, 0, 0.3), (0, 0, 0.75)))
 
 # --- Machete: Griff 0,14 m, Klinge 0,45 m, Schneide vorn (+Y in Blender)
@@ -110,8 +110,8 @@ finish('machete', (0, 0, 0.07), blade=((0, 0.02, 0.18), (0, 0.02, 0.56)))
 reset(); parts.clear()
 box(0.026, 0.034, 0.7, (0, 0, 0.35), HOLZ_HELL(), 0.006)
 box(0.03, 0.06, 0.07, (0, -0.005, 0.66), STAHL_DUNKEL(), 0.003)
-box(0.012, 0.09, 0.1, (0, 0.07, 0.66), STAHL(), 0.002, taper=(0.3, 1.5))
-finish('axt', (0, 0, 0.08), grip_l=(0, 0, 0.26), blade=((0, 0.1, 0.62), (0, 0.1, 0.7)))
+box(0.012, 0.11, 0.1, (0, 0.08, 0.66), STAHL(), 0.002, taper=(0.3, 1.5))   # Kopf gesamt 0,17 m
+finish('axt', (0, 0, 0.08), grip_l=(0, 0, 0.26), blade=((0, 0.12, 0.62), (0, 0.12, 0.7)))
 
 # --- Vorschlaghammer: Stiel 0,85 m, Kopf 0,16 m quer
 reset(); parts.clear()
@@ -123,9 +123,9 @@ finish('vorschlaghammer', (0, 0, 0.09), grip_l=(0, 0, 0.29), blade=((0, 0.08, 0.
 reset(); parts.clear()
 box(0.028, 0.036, 0.85, (0, 0, 0.425), HOLZ_HELL(), 0.006)
 box(0.035, 0.05, 0.05, (0, 0, 0.83), STAHL_DUNKEL(), 0.004)
-box(0.022, 0.22, 0.03, (0, 0.12, 0.81), STAHL_DUNKEL(), 0.003, taper=(0.25, 0.25))
-box(0.03, 0.18, 0.03, (0, -0.1, 0.82), STAHL_DUNKEL(), 0.003, taper=(1.0, 1.0))
-finish('spitzhacke', (0, 0, 0.09), grip_l=(0, 0, 0.29), blade=((0, 0.2, 0.8), (0, 0.23, 0.8)))
+box(0.022, 0.25, 0.03, (0, 0.135, 0.81), STAHL_DUNKEL(), 0.003, taper=(0.25, 0.25))   # Kopf gesamt 0,48 m
+box(0.03, 0.22, 0.03, (0, -0.12, 0.82), STAHL_DUNKEL(), 0.003, taper=(1.0, 1.0))
+finish('spitzhacke', (0, 0, 0.09), grip_l=(0, 0, 0.29), blade=((0, 0.22, 0.8), (0, 0.25, 0.8)))
 
 # --- Schaufel: Stiel 0,9 m, Blatt oben vorn
 reset(); parts.clear()

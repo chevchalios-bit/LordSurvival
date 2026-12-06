@@ -362,6 +362,7 @@ public sealed class ArmRig
     /// <summary>Legt eine Hand auf den Griff (Skelettraum). curl in Grad je Fingerglied.</summary>
     /// <summary>Größte Abwinkelung des Handgelenks (Beugen/Seitneigen) in Grad; Rest übernimmt die Waffe.</summary>
     public Basis LastHandB;
+    public float FaustKruemmung = 1f;    // Anteil der Clip-Fingerkrümmung bei Fäusten
     public float PoleFollow = 0.85f;   // 0 = feste Ellenbogenrichtung, 1 = ganz nach Handlage
     public float WristLimitDeg = 25f;
     /// <summary>Größte Unterarmdrehung (Pronation/Supination) gegenüber der Ruhelage in Grad.</summary>
@@ -442,7 +443,10 @@ public sealed class ArmRig
 
         if (gp != null)
         {
-            for (int i = 0; i < gp.Bones.Length; i++) Sk.SetBonePoseRotation(gp.Bones[i], gp.Local[i]);
+            // Faust: Krümmung leicht zurücknehmen, sonst faltet die Haut der Spielerfigur in der Hohlhand ein (Splitter)
+            float k = pose != null && pose.StartsWith("faust") ? FaustKruemmung : 1f;
+            for (int i = 0; i < gp.Bones.Length; i++)
+                Sk.SetBonePoseRotation(gp.Bones[i], k >= 1f ? gp.Local[i] : Sk.GetBoneRest(gp.Bones[i]).Basis.GetRotationQuaternion().Slerp(gp.Local[i], k));
             if (DebugOut)
             {
                 var sb = new System.Text.StringBuilder($"GRIFFDBG wristErr {(Sk.GetBoneGlobalPose(d.Hand).Origin - wrist).Length():0.0000} dist {(wrist - S).Length():0.000} A+B {d.A + d.B:0.000} ");
