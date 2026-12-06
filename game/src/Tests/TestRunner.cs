@@ -2966,6 +2966,13 @@ public static class TestRunner
         var d2 = Fireplace.Draft(bb.Recs, (70, y0, 70));
         var far = new StationState { Kind = StationKind.Kamin, X = 80, Y = y0, Z = 80 };
         bool farFree = Fireplace.Snap(bb, far) == null && far.X == 80;
+        // Kaminöffnung mit Segmentbogen (#15-Katalog): Bausatz rastet ebenso ein
+        int arch = Fireplace.ArchShapeId;
+        binv.Add(BaseBuilder.KitOf(BMat.Ziegel), 4);   // neue Formen über den Formbausatz
+        string e5 = arch < 0 ? "kaminoeffnung_bogen fehlt" : bb.TryPlace((90, y0, 90), (BShape)arch, BMat.Ziegel, 1, true, binv);
+        var sta = new StationState { Kind = StationKind.Kamin, X = 90.2f, Y = y0, Z = 89.0f };
+        bool archSnap = e5 == null && Fireplace.Snap(bb, sta) != null && Fireplace.OpeningAt(bb.Recs, sta) != null;
+        if (!archSnap) problems.Add($"Einrasten Bogen ({e5})");
         var plan = Fireplace.BlockPlan(2, 3);
         if (e1 != null || e2 != null || e3 != null || e4 != null) problems.Add($"Bauen: {e1 ?? e2 ?? e3 ?? e4}");
         if (d1 != (2, true) || d2.draws) problems.Add($"Zug {d1} / {d2}");

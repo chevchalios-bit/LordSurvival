@@ -18,6 +18,11 @@ public static class Fireplace
     public const string Kit = "kamin";
     /// <summary>Formen im Blockkatalog (am Ende von Blocks.Shapes angehängt).</summary>
     public const BShape OpeningShape = BShape.Kaminoeffnung, ChimneyShape = BShape.Schornstein;
+    /// <summary>Kaminöffnung mit Segmentbogen aus dem Formkatalog (PR #15, gleicher Feuerraum wie die flache Öffnung); -1 wenn nicht vorhanden.</summary>
+    public static int ArchShapeId => _arch ??= Blocks.Find("kaminoeffnung_bogen");
+    private static int? _arch;
+    /// <summary>Öffnung, in die der Kamin-Bausatz einrastet: flacher Sturz oder Segmentbogen.</summary>
+    public static bool IsOpening(BShape s) => s == OpeningShape || (ArchShapeId >= 0 && (int)s == ArchShapeId);
 
     // ------------------------------------------------------------------ Blöcke
 
@@ -45,7 +50,7 @@ public static class Fireplace
         BuildRec best = null; float bd = 1.6f;
         foreach (var r in recs)
         {
-            if (!r.Alive || r.Shape != OpeningShape) continue;
+            if (!r.Alive || !IsOpening(r.Shape)) continue;
             var c = new Vector3((r.X + 0.5f) * BaseBuilder.Cell, r.Y * BaseBuilder.Cell, (r.Z + 0.5f) * BaseBuilder.Cell);
             if (MathF.Abs(c.Y - p.Y) > 1.5f) continue;
             float d = new Vector2(c.X - p.X, c.Z - p.Z).Length();
@@ -58,7 +63,7 @@ public static class Fireplace
     public static BuildRec OpeningAt(IEnumerable<BuildRec> recs, StationState st)
     {
         var (x, y, z) = BaseBuilder.CellOf(new Vector3(st.X, st.Y + 0.05f, st.Z));
-        foreach (var r in recs) if (r.Alive && r.Shape == OpeningShape && r.X == x && r.Z == z && (r.Y == y || r.Y == y - 1)) return r;
+        foreach (var r in recs) if (r.Alive && IsOpening(r.Shape) && r.X == x && r.Z == z && (r.Y == y || r.Y == y - 1)) return r;
         return null;
     }
 
