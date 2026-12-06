@@ -50,7 +50,7 @@ static void Render(Landscape L, BiomeMap B, string path)
             if (L.LakeOf[c] >= 0) { r = 70; g = 120; b = 170; shade = 1; }
             // Randwall = Weltgrenze außerhalb der Spielfläche: neutral grau, nicht als Gelände gezeichnet (QS W-4)
             float e = MathF.Max(MathF.Abs(i - (n - 1) * 0.5f), MathF.Abs(j - (n - 1) * 0.5f)) / ((n - 1) * 0.5f);
-            if (e >= 0.9f) { float t = Math.Clamp((e - 0.9f) / 0.02f, 0f, 1f); r += (45 - r) * t; g += (45 - g) * t; b += (48 - b) * t; shade += (1 - shade) * t; }
+            if (e >= 0.865f) { float t = Math.Clamp((e - 0.865f) / 0.01f, 0f, 1f); r += (45 - r) * t; g += (45 - g) * t; b += (48 - b) * t; shade += (1 - shade) * t; }
             px[c * 3] = (byte)Math.Clamp(r * shade, 0, 255);
             px[c * 3 + 1] = (byte)Math.Clamp(g * shade, 0, 255);
             px[c * 3 + 2] = (byte)Math.Clamp(b * shade, 0, 255);
@@ -58,6 +58,8 @@ static void Render(Landscape L, BiomeMap B, string path)
     foreach (var rp in L.Rivers)
         for (int k = 1; k < rp.Count; k++)
         {
+            // im Randwall (Kulisse, außerhalb der Spielfläche) keine Wasserläufe zeichnen
+            if (MathF.Max(MathF.Abs(rp.X[k]), MathF.Abs(rp.Z[k])) / L.Half >= 0.87f) continue;
             float w = Math.Max(1f, rp.Width[k] / Landscape.C * 1.6f);
             Line(px, n, (rp.X[k - 1] + L.Half) / Landscape.C, (rp.Z[k - 1] + L.Half) / Landscape.C, (rp.X[k] + L.Half) / Landscape.C, (rp.Z[k] + L.Half) / Landscape.C, w, rp.IsRiver ? (50, 100, 165) : (80, 135, 190));
         }

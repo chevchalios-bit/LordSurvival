@@ -258,6 +258,18 @@ public sealed partial class WorldGen
         return null;
     }
 
+    private bool ExitWet(Vector2 p)
+    {
+        if (Land == null) return false;
+        for (int dj = -3; dj <= 3; dj++)
+            for (int di = -3; di <= 3; di++)
+            {
+                float x = p.X + di * 8f, z = p.Y + dj * 8f;
+                if (LakeIndex(x, z) >= 0 || !float.IsNaN(RiverLevelAt(x, z, out _))) return true;
+            }
+        return false;
+    }
+
     private void BuildExits(Road ab, List<Settlement> hubs, Rng r)
     {
         var used = new List<int>();
@@ -267,7 +279,12 @@ public sealed partial class WorldGen
             for (int k = 4; k < ab.Points.Count - 4; k++)
             {
                 float d = ab.Points[k].DistanceTo(s.Pos);
-                if (d < bd) { bd = d; bk = k; }
+                if (d >= bd) continue;
+                // Anschlusspunkt und Rampen nicht in einen See oder Fluss legen
+                var tk = (ab.Points[k + 1] - ab.Points[k - 1]).Normalized();
+                var sk = new Vector2(-tk.Y, tk.X); if (sk.Dot(s.Pos - ab.Points[k]) < 0) sk = -sk;
+                if (ExitWet(ab.Points[k] + sk * (WidthOf(RoadClass.Autobahn) / 2 + 45f))) continue;
+                bd = d; bk = k;
             }
             if (bk < 0 || bd > 1100 || used.Any(u => Math.Abs(u - bk) < 16)) continue;
             used.Add(bk);
@@ -740,7 +757,7 @@ public sealed partial class WorldGen
             var ramp = (float[])floor.Clone();
             for (int k = 1; k < n; k++) ramp[k] = MathF.Max(ramp[k], ramp[k - 1] - road.Points[k - 1].DistanceTo(road.Points[k]) * g);
             for (int k = n - 2; k >= 0; k--) ramp[k] = MathF.Max(ramp[k], ramp[k + 1] - road.Points[k + 1].DistanceTo(road.Points[k]) * g);
-            for (int k = 0; k < n; k++) if (!(k == 0 && fix0) && !(k == n - 1 && fix1) && !fixAt[k]) h[k] = MathF.Max(h[k], ramp[k]);
+            for (int k = 0; k < n; k++) if (!(k == 0 && fix0) && !(k == n - 1 && fix1)) h[k] = MathF.Max(h[k], ramp[k]);
         }
         road.Heights.Clear();
         road.Heights.AddRange(h);

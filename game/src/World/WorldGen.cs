@@ -786,7 +786,7 @@ public sealed partial class WorldGen
                 if (score < bestRel) { bestRel = score; best = p; bestRad = rad; }
                 if (t == 399 && bestRel < 180f) break;   // erste Runde reicht
             }
-            if (bestRel < 240f)
+            if (bestRel < float.MaxValue)   // die Stadt gibt es in jeder Welt; im Bergland liegt sie eben am Hang
             {
                 var s = new Settlement { Id = Settlements.Count, Type = type, Pos = best, Radius = bestRad, Name = MakeName(r) };
                 s.BaseHeight = RawHeight(best.X, best.Y);

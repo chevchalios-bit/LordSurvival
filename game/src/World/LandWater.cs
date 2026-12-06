@@ -280,11 +280,14 @@ public sealed partial class WorldGen
         var f = new float[road.Points.Count];
         for (int k = 0; k < f.Length; k++)
         {
-            var p = road.Points[k];
             float best = float.MinValue;
-            for (int o = 0; o < 9; o++)
+            // Punkt und die halben Wege zu den Nachbarpunkten (Stützpunkte liegen bis ~20 m auseinander)
+            for (int o = 0; o < 75; o++)
             {
-                float x = p.X + (o % 3 - 1) * road.Width * 0.5f, z = p.Y + (o / 3 - 1) * road.Width * 0.5f;
+                int part = o / 25, oo = o % 25;
+                var p = part == 0 ? road.Points[k] : part == 1 ? (k > 0 ? (road.Points[k] + road.Points[k - 1]) * 0.5f : road.Points[k])
+                                                               : (k < f.Length - 1 ? (road.Points[k] + road.Points[k + 1]) * 0.5f : road.Points[k]);
+                float x = p.X + (oo % 5 - 2) * road.Width * 0.5f, z = p.Y + (oo / 5 - 2) * road.Width * 0.5f;   // bis eine Fahrbahnbreite seitlich (Uferzellen)
                 int li = LakeIndex(x, z);
                 if (li >= 0) best = MathF.Max(best, Land.Lakes[li].Level + 1.2f);
                 float rl = RiverLevelAt(x, z, out _);
@@ -361,7 +364,8 @@ public sealed partial class WorldGen
         if (Land == null) return float.NaN;
         float h = Height(x, z);
         int li = LakeIndex(x, z);
-        if (li >= 0 && Land.Lakes[li].Level > h) return Land.Lakes[li].Level;
+        // Uferzelle unter einer Straße (Damm knapp am Spiegel): trocken, die Fahrbahn liegt höchstens eine Handbreit tiefer
+        if (li >= 0 && Land.Lakes[li].Level > h && !(Land.Lakes[li].Level - h < 0.4f && RoadMask(x, z) >= 0.12f)) return Land.Lakes[li].Level;
         float rl = RiverLevelAt(x, z, out _);
         if (!float.IsNaN(rl) && rl > h && RoadMask(x, z) < 0.12f) return rl;
         return float.NaN;

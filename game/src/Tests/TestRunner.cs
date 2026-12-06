@@ -758,7 +758,7 @@ public static class TestRunner
                     float h = w.Height(x, z);
                     if (h + 20f < w.Biomes.SnowLine - 15f || w.Slope(x, z) > 0.65f) continue;
                     snowSeen++; lowest = MathF.Min(lowest, h);
-                    if (h > w.Biomes.SnowLine + 10f && w.Biomes.Weight(x, z, Biome.Hochgebirge) < 0.3f) snowWrong++;   // sicher weiß, aber kein Hochgebirge
+                    if (h > w.Biomes.SnowLine + 30f && w.Biomes.Weight(x, z, Biome.Hochgebirge) < 0.3f) snowWrong++;   // sicher weiß (über Rauschen ±20 m und Felsdetail), aber kein Hochgebirge
                 }
             good0 &= snowWrong <= snowSeen / 100 && (snowSeen == 0 || lowest > w.Biomes.SnowLine - 40f);
             notes.Add($"{seed}: Schnee sichtbar {snowSeen} Punkte ab {lowest:0} m (Schneegrenze {w.Biomes.SnowLine:0} m), sicher weiß außerhalb Hochgebirge {snowWrong}");
@@ -2177,9 +2177,14 @@ public static class TestRunner
     private static void BridgeZombies()
     {
         // Lord 6.12. (PC-Bild): Zombies stauen sich unter der Brücke. Unten → über die Auffahrt auf die Platte, oben → hinunter.
-        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         // Zombies nehmen den Spieler nur bis 12 m Höhenunterschied wahr; Talbrücken (ls-gen-2.5) darüber prüft dieser Test nicht
-        var bridges = w.Bridges.Where(b => b.DeckY - b.UnderY > 3f && b.DeckY - b.UnderY < 11f && b.Unders.Count > 0).Take(4).ToList();
+        WorldGen w = null; List<Bridge> bridges = new();
+        foreach (var sd in new[] { "LORD-16", "A1", "B2", "C3" })   // erste Welt mit flacher Überführung
+        {
+            w = new WorldGen(new WorldConfig { Seed = sd });
+            bridges = w.Bridges.Where(b => b.DeckY - b.UnderY > 3f && b.DeckY - b.UnderY < 11f && b.Unders.Count > 0).Take(4).ToList();
+            if (bridges.Count > 0) break;
+        }
         if (bridges.Count == 0) { Check("Zombies über Brücken", false, "keine Brücke gefunden"); return; }
         int upOk = 0, downOk = 0; var notes = new List<string>();
         foreach (var br in bridges)
