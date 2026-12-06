@@ -40,6 +40,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - Schattenseite ≥ 35 % der Lichtseite, gemessen als Mittel-RGB im Ausschnitt. Seit TA-Licht v2 (6479f17, 19:51) gilt das wieder ohne Ausnahme. Wer 6479f17 nicht hat, rendert neu.
 - Neutralgrau ±8 % (R/G, B/G). Farben nach docs/OPTIK_BUDGET.md.
   - Ober-QS-Regel 21:36: Metallflächen, die zum Himmel zeigen, dürfen bis B/G 1,20 haben, weil sie den Himmel spiegeln. Seiten, Unterseiten und alle Nichtmetalle bleiben bei ±8 %.
+  - Ober-QS 23:16: Die Farbmessung gilt in den Standardansichten (seite, vorn, nah, ich). Im Gegenlicht sind Schattenseiten vom Himmel beleuchtet, und unter 50 sRGB kippt das Verhältnis leicht. Deshalb gilt dort B/G bis 1,35 nur als P2.
 - Ego-Waffe ≤ 100k Dreiecke (montierte Teile). Weltwaffe LOD1 50 %, LOD2 15 %. Reduzieren nur als letztes Mittel.
 - Platzhalter dürfen rein, wenn sie im Board und im Katalog „Platzhalter“ heißen. Ihr Material darf trotzdem nicht wie Plastik oder ohne Struktur aussehen.
 - Rote Lizenzteile nur privat und in LIZENZ_ROT.txt. Fehlt Herkunft, ist die Abgabe gesperrt.
