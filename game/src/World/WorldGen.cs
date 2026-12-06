@@ -159,6 +159,7 @@ public sealed class WorldConfig
 public sealed partial class WorldGen
 {
     public readonly List<Trader> Traders = new();
+    public readonly List<VendingMachine> Vending = new();
     public const float Cell = 2f;
     public readonly WorldConfig Cfg;
     public readonly float Half;
@@ -486,6 +487,7 @@ public sealed partial class WorldGen
         QuestGen.Generate(this, new Rng(SeedHash ^ 0x0A0F7A));
         Trade.Place(this, new Rng(SeedHash ^ 0x7AADE));
         QuestGen.GenerateTraderQuests(this, new Rng(SeedHash ^ 0x7AAD0A));
+        World.Vending.Place(this, new Rng(SeedHash ^ 0x7E4D));
         Log.AppendLine("Händler: " + string.Join(", ", Traders.Select(t => $"{t.Name} ({t.Place}, Stufe {t.Tier}, Preis ×{t.PriceFactor:0.00})")));
         PlaceRoadProps(new Rng(SeedHash ^ 0x51611E));
         WriteSettlementReport();

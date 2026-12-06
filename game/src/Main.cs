@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.22.0";
+    public const string Version = "M2-0.23.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -310,6 +310,14 @@ public partial class Main : Node3D
             var fwd = new Vector2(MathF.Sin(tr.Yaw), MathF.Cos(tr.Yaw));
             var side = new Vector2(fwd.Y, -fwd.X);
             await Shot("handel", tr.P2 + fwd * 7.5f + side * 2.5f, 1.7f, tr.P2 + fwd * 0.3f, 0.12f);
+        }
+        // Automat (M5-03) an einer Hauswand
+        var vmS = _w.Vending.FirstOrDefault(v => _w.Settlements[v.Settlement].Type == SettlementType.Town) ?? _w.Vending.FirstOrDefault();
+        if (vmS != null)
+        {
+            var vf = new Vector2(MathF.Sin(vmS.Yaw), MathF.Cos(vmS.Yaw));
+            var vs = new Vector2(vf.Y, -vf.X);
+            await Shot("automat", vmS.P2 + vf * 3.2f + vs * 1.4f, 1.65f, vmS.P2 + vf * 0.3f, -0.05f);
         }
         if (OS.GetCmdlineUserArgs().Contains("--nur-gebaeude")) { GetTree().Quit(); return; }
         // 1) Autobahnbrücke von der unterquerenden Straße aus, dazu von der Seite
@@ -608,6 +616,19 @@ public partial class Main : Node3D
                     _clock.GameMinutes = keepMin;
                     _quests.Active = keepActive; _quests.Stage = keepStage;
                 }
+                // h4) Automat: kaufen, ohne Werkzeug nicht aufbrechbar
+                if (_w.Vending.Count > 0)
+                {
+                    var vst = _vend[0];
+                    var vbox = _iw.All.FirstOrDefault(i => i.Kind == IKind.Vending && i.Tag == 0);
+                    Interact(vbox);
+                    bool vdlg = _hud.Dialog.Visible;
+                    CloseDialog();
+                    var ware = vst.Stock.First(kv => kv.Value > 0).Key;
+                    int vk0 = _player.Inv.Count(ware);
+                    string ve = Vending.Buy(vst, _player.Inv, ware);
+                    GD.Print($"RAUCHTEST M5: Automat {_w.Vending[0].Kind} Dialog {vdlg}, Kauf {ware} {(ve ?? "ok")}, {vk0} → {_player.Inv.Count(ware)}, Automaten {_w.Vending.Count}");
+                }
             }
             // i) Gebäudeauftrag mit Stufe: Wächter erscheinen beim Annähern, alle besiegen → erfüllt
             var qg = _w.Quests.Where(q => q.AtBuilding && q.Type == QuestType.Raeumen && _quests.IsOpen(q)).OrderByDescending(q => q.Tier).First();
@@ -734,6 +755,7 @@ public partial class Main : Node3D
         AddChild(_worldRoot);
         _containers.Clear(); _looted.Clear(); _discovered.Clear(); _kills = 0;
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
+        _vend = _w.Vending.Select(Vending.NewState).ToList();
         _iw = new InteractWorld(); _quests = new QuestLog(); _dialogOpen = false; _hud.HideDialog(); _hud.SetQuest(null); _structs.Clear(); _bunkersFound.Clear(); _bunkersPopulated.Clear();
         var swB = Stopwatch.StartNew();
         foreach (var s in _w.Settlements) { var st = BuildingFactory.Build(_w, s, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
@@ -1302,6 +1324,7 @@ public partial class Main : Node3D
         d.Powered = _iw.Powered.ToList();
         d.BunkersPopulated = _bunkersPopulated.ToList();
         d.Traders = _traders.ToList();
+        d.Vending = _vend.ToList();
         d.QuestActive = _quests.Active; d.QuestStage = _quests.Stage; d.QuestAccepted = _quests.AcceptedHours; d.QuestSpawned = _quests.Spawned;
         d.QuestProgress = _quests.Progress; d.QuestVisited = _quests.Visited; d.QuestWave = _questWave;
         d.QuestsDone = _quests.Done.ToList(); d.QuestsFailed = _quests.Failed.ToList();
@@ -1497,6 +1520,7 @@ public partial class Main : Node3D
         foreach (var b in d.BunkersPopulated) _bunkersPopulated.Add(b);
         SyncLocks();
         if (d.Traders != null && d.Traders.Count == _w.Traders.Count) _traders = d.Traders.ToList();
+        if (d.Vending != null && d.Vending.Count == _w.Vending.Count) _vend = d.Vending.ToList();
         // Aufträge: Nummern gelten ebenfalls nur für dieselbe Generatorversion
         int nq = _w.Quests.Count;
         _quests.Active = d.QuestActive >= 0 && d.QuestActive < nq ? d.QuestActive : -1;
@@ -1594,6 +1618,7 @@ public partial class Main : Node3D
             IKind.Switch => it.State == 1 ? "Stromverteiler: Strom ein" : _player.Inv.Count("sicherung") > 0 ? "E: Sicherung einsetzen und Strom einschalten" : "Stromverteiler: Sicherung fehlt",
             IKind.SecDoor => !power ? "Sicherheitstür. Ohne Strom bewegt sie sich nicht." : it.State == 0 ? "E: Sicherheitstür öffnen" : "E: Sicherheitstür schließen",
             IKind.Note => "E: Notiz lesen",
+            IKind.Vending => _vend[it.Tag].Broken ? $"{it.Text} – aufgebrochen, leer" : $"E: {it.Text} – kaufen",
             IKind.Trader => Trade.IsOpen(_clock.GameMinutes) ? $"E: {it.Text} – handeln" + (_quests.Active >= 0 && _w.Quests[_quests.Active].Trader == it.Tag && _quests.Stage == QuestLog.Ready ? " · Auftrag abgeben" : "") : $"{it.Text} – geschlossen (geöffnet {Trader.OpenHour}–{Trader.CloseHour} Uhr)",
             IKind.Board => $"E: {it.Text} lesen" + (_quests.Active >= 0 && _w.Quests[_quests.Active].Settlement == it.Tag && _quests.Stage == QuestLog.Ready ? " · Auftrag abgeben" : ""),
             IKind.Cargo => _quests.Active == it.Tag ? $"E: {Cap(it.Text)} an dich nehmen" : "Ein verschnürtes Bündel mit Namensschild. Es gehört jemandem.",
@@ -1652,6 +1677,9 @@ public partial class Main : Node3D
                 break;
             case IKind.Board:
                 OpenBoard(it.Tag);
+                break;
+            case IKind.Vending:
+                OpenVending(it.Tag);
                 break;
             case IKind.Trader:
                 if (!Trade.IsOpen(_clock.GameMinutes)) { _hud.Message($"Geschlossen. Der Handelsposten öffnet um {Trader.OpenHour} Uhr.", _now, 4); return; }
@@ -1940,6 +1968,43 @@ public partial class Main : Node3D
     }
 
     private List<TraderState> _traders = new();
+    private List<VendState> _vend = new();
+
+    /// <summary>Automat (Kapitel 09 Handel): kaufen mit Marken, Tag und Nacht; aufbrechen mit schwerem Werkzeug ist laut.</summary>
+    private void OpenVending(int id, string note = null)
+    {
+        var vm = _w.Vending[id];
+        var st = _vend[id];
+        var inv = _player.Inv;
+        var sb = new System.Text.StringBuilder();
+        if (note != null) sb.Append(note).Append("\n\n");
+        var buttons = new List<(string, Action)>();
+        if (st.Broken) sb.Append("Die Front ist aufgebogen, die Fächer sind leer.");
+        else
+        {
+            sb.Append($"{Vending.KindName(vm.Kind)} mit Notstrom. Das Display nimmt Tauschmarken. Du hast {inv.Count(Trade.Currency)}.");
+            if (!st.Stock.Any(kv => kv.Value > 0)) sb.Append("\nAlle Fächer sind leer.");
+            foreach (var (iid, n) in st.Stock.Where(kv => kv.Value > 0).OrderBy(kv => Vending.Price(kv.Key)))
+            {
+                string idc = iid;
+                buttons.Add(($"Kaufen: {Inventory.Defs[iid].Name} – {Vending.Price(iid)} Marken (noch {n})", () => { var e = Vending.Buy(st, inv, idc); OpenVending(id, e == null ? $"Klonk. {Inventory.Defs[idc].Name} liegt in der Ausgabe." : $"Nicht möglich: {e}."); }));
+            }
+            if (st.Stock.Any(kv => kv.Value > 0))
+                buttons.Add(("Aufbrechen (schweres Werkzeug, sehr laut)", () =>
+                {
+                    int got = Vending.Break(st, inv);
+                    if (got < 0) { OpenVending(id, "Mit bloßen Händen geht das nicht. Vorschlaghammer, Spitzhacke oder ein Rohr wären nötig."); return; }
+                    _player.Noise(Vending.BreakNoise, 3f);
+                    CloseDialog();
+                    _hud.Message($"Aufgebrochen: {got} Teile eingesteckt. Das Scheppern war weit zu hören.", _now, 6);
+                }));
+        }
+        buttons.Add(("Schließen", CloseDialog));
+        _hud.ShowDialog(Vending.KindName(vm.Kind), sb.ToString(), buttons);
+        _dialogOpen = true;
+        _player.Frozen = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
 
     /// <summary>Abgabeort eines Auftrags: Aushang der Siedlung oder vermittelnder Händler.</summary>
     private Vector2 ReturnPos(QuestDef q)

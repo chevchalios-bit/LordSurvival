@@ -63,6 +63,7 @@ public static class TestRunner
         Run(TraderTest);
         Run(GrassTest);
         Run(TraderQuestTest);
+        Run(VendingTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -495,6 +496,48 @@ public static class TestRunner
         if (RoadWear.Import(w4, "kaputt!")) problems.Add("defekte Daten angenommen");
         Check("Straßenverschleiß (M2-25): Zeit, Witterung, Klasse, Nutzung, Speichern", problems.Count == 0,
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
+    }
+
+    private static void VendingTest()
+    {
+        // Automaten (Kapitel 09 Handel): Standorte an Hauswänden, Ware, Kaufen, kein Auffüllen, Aufbrechen nur mit Werkzeug
+        var problems = new List<string>(); var parts = new List<string>();
+        foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            int towns = w.Settlements.Count(x => x.Type is SettlementType.Town or SettlementType.City);
+            if (w.Vending.Count < towns * 2) problems.Add($"{seed}: nur {w.Vending.Count} Automaten für {towns} Städte");
+            foreach (var m in w.Vending)
+            {
+                if (m.Initial.Count == 0 || m.Initial.Values.Sum() <= 0) problems.Add($"{seed}: Automat {m.Id} leer");
+                var f = new Vector2(MathF.Sin(m.Yaw), MathF.Cos(m.Yaw));
+                var front = m.P2 + f * 1.0f;
+                if (w.Obstacles.Inside(front.X, front.Y)) problems.Add($"{seed}: Automat {m.Id} Front verbaut");
+                var back = m.P2 - f * 0.75f;
+                if (!w.Obstacles.Inside(back.X, back.Y, 0.3f)) problems.Add($"{seed}: Automat {m.Id} steht nicht an einer Wand");
+                if (w.RoadMask(m.P2.X, m.P2.Y) > 0.6f) problems.Add($"{seed}: Automat {m.Id} auf der Fahrbahn");
+                if (MathF.Abs(m.Pos.Y - w.Height(m.P2.X, m.P2.Y)) > 1.2f) problems.Add($"{seed}: Automat {m.Id} schwebt");
+            }
+            parts.Add($"{seed} {w.Vending.Count}");
+        }
+        // Kaufen und Aufbrechen
+        var vm = new VendingMachine { Initial = new Dictionary<string, int> { ["wasser"] = 3 } };
+        var st = Vending.NewState(vm);
+        var inv = new Inventory();
+        inv.Add(Trade.Currency, 40);
+        string e1 = Vending.Buy(st, inv, "wasser"), e2 = Vending.Buy(st, inv, "wasser"), e3 = Vending.Buy(st, inv, "wasser");
+        bool buy = e1 == null && e2 == null && e3 != null && inv.Count("wasser") == 2 && st.Stock["wasser"] == 1 && inv.Count(Trade.Currency) == 40 - 2 * Vending.Price("wasser");
+        bool pricier = Vending.Price("wasser") > Trade.Value["wasser"];
+        bool noTool = Vending.Break(st, inv) == -1 && !st.Broken;
+        inv.Add("rohr", 1);
+        int got = Vending.Break(st, inv);
+        bool broke = got == 1 && st.Broken && inv.Count("wasser") == 3 && Vending.Buy(st, inv, "wasser") != null;
+        if (!buy) problems.Add($"Kauf falsch ({e1}/{e2}/{e3})");
+        if (!pricier) problems.Add("Automat nicht teurer als Händler");
+        if (!noTool) problems.Add("Aufbrechen ohne Werkzeug möglich");
+        if (!broke) problems.Add("Aufbrechen falsch");
+        Check("Automaten: an Hauswänden in Städten und Raststätte, Ware, Kauf, Aufbrechen nur mit Werkzeug", problems.Count == 0,
+            (problems.Count == 0 ? "" : string.Join("; ", problems.Take(4)) + " · ") + "Automaten je Seed: " + string.Join(", ", parts));
     }
 
     private static void TraderQuestTest()

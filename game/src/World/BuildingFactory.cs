@@ -40,6 +40,7 @@ public static class BuildingFactory
         }
         foreach (var bd in w.Boards.Where(x => x.Settlement == si)) Board(st, bd, iw, s);
         foreach (var tr in w.Traders.Where(x => x.Settlement == si)) Stall(st, tr, iw);
+        foreach (var vm in w.Vending.Where(x => x.Settlement == si)) VendBox(st, vm, iw);
         // Auftragsgut in Gebäuden (Kapitel 09)
         foreach (var q in w.Quests.Where(q => q.Type == QuestType.Bergen && q.TargetSettlement == si && q.AtBuilding))
         {
@@ -82,6 +83,27 @@ public static class BuildingFactory
         // Händler hinter der Theke (lebende Figur: gleiches Modell, ruhige Haltung, saubere Kleidung)
         var npc = new MeshInstance3D { Mesh = TraderFigure(), Position = c - f * 0.45f, Rotation = new Vector3(0, tr.Yaw, 0), VisibilityRangeEnd = 160f };
         st.Root.AddChild(npc);
+    }
+
+    private static StandardMaterial3D _vendBody, _vendGlass;
+    /// <summary>Automat: Blechkasten mit farbiger Front, beleuchtetem Fenster mit Fächern, Münzfeld und Ausgabeklappe.</summary>
+    private static void VendBox(Structure st, VendingMachine vm, InteractWorld iw)
+    {
+        _vendBody ??= new StandardMaterial3D { AlbedoColor = new Color(0.32f, 0.33f, 0.34f), Metallic = 0.6f, Roughness = 0.5f };
+        _vendGlass ??= new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.65f, 0.7f, 0.35f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha, Roughness = 0.05f, Metallic = 0.2f };
+        var front = vm.Kind switch { VendKind.Getraenke => new Color(0.55f, 0.1f, 0.08f), VendKind.Vorrat => new Color(0.12f, 0.24f, 0.46f), _ => new Color(0.1f, 0.42f, 0.22f) };
+        var it = iw.Create(st.Root, IKind.Vending, vm.Pos, vm.Yaw, new Vector3(0, 0.92f, 0), new Vector3(0.95f, 1.84f, 0.8f), _vendBody, Vending.KindName(vm.Kind));
+        it.Tag = vm.Id;
+        var fm = new StandardMaterial3D { AlbedoColor = front, Roughness = 0.45f, Metallic = 0.3f };
+        void Part(Vector3 pos, Vector3 size, Material m) => it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = size, Material = m }, Position = pos, VisibilityRangeEnd = 120f });
+        Part(new Vector3(0, 1.62f, 0.405f), new Vector3(0.9f, 0.34f, 0.02f), fm);                    // Kopfschild
+        Part(new Vector3(-0.12f, 1.0f, 0.39f), new Vector3(0.6f, 0.85f, 0.02f), new StandardMaterial3D { AlbedoColor = new Color(0.08f, 0.08f, 0.09f), EmissionEnabled = true, Emission = new Color(0.75f, 0.8f, 0.7f), EmissionEnergyMultiplier = 0.25f });   // Innenraum hinter Glas
+        for (int k = 0; k < 4; k++) Part(new Vector3(-0.12f, 0.7f + k * 0.21f, 0.4f), new Vector3(0.58f, 0.025f, 0.03f), _vendBody);   // Fächer
+        Part(new Vector3(-0.12f, 1.0f, 0.415f), new Vector3(0.62f, 0.88f, 0.012f), _vendGlass);
+        Part(new Vector3(0.33f, 1.0f, 0.405f), new Vector3(0.2f, 0.85f, 0.02f), fm);                   // Bedienfeld
+        Part(new Vector3(0.33f, 1.15f, 0.418f), new Vector3(0.1f, 0.14f, 0.01f), new StandardMaterial3D { AlbedoColor = new Color(0.1f, 0.12f, 0.1f), EmissionEnabled = true, Emission = new Color(0.3f, 0.9f, 0.4f), EmissionEnergyMultiplier = 0.6f });
+        Part(new Vector3(-0.12f, 0.32f, 0.405f), new Vector3(0.6f, 0.2f, 0.03f), new StandardMaterial3D { AlbedoColor = new Color(0.06f, 0.06f, 0.06f) });  // Ausgabe
+        it.Pivot.AddChild(new Label3D { Text = vm.Kind switch { VendKind.Getraenke => "GETRÄNKE", VendKind.Vorrat => "VORRAT", _ => "ERSTE HILFE" }, FontSize = 48, PixelSize = 0.0034f, Position = new Vector3(0, 1.62f, 0.418f), Modulate = new Color(0.95f, 0.93f, 0.86f), OutlineSize = 0, Shaded = true, DoubleSided = false, VisibilityRangeEnd = 60f });
     }
 
     private static ArrayMesh _traderMesh;
