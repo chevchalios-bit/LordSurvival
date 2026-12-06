@@ -1,0 +1,32 @@
+{
+ "waffe": "kar98k",
+ "einheit": "Sekunden",
+ "quelle": null,
+ "raum": "Godot: Meter, Y oben, Lauf -Z, Schlitten/Verschluss fahren +Z zurueck",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Repetierer: nach jedem Schuss Kammerstengel hoch, zurueck, vor, runter (Knoten Verschluss)"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Ladestreifen mit 5 Patronen von oben (Requisiten Ladestreifen, Patrone_1-5), Einzelpatrone Patrone_Lose"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "spuren": {}
+}

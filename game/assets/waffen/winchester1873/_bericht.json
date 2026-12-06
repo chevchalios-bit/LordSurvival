@@ -1,0 +1,85 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 2823,
+  "Unterhebel": 338,
+  "Hahn": 100,
+  "Patrone": 348,
+  "Verschluss": 34,
+  "Schaftmanschette": 7996
+ },
+ "dreiecke_standard": 3295,
+ "dreiecke_alle": 11639,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Unterhebel": [
+   -0.0,
+   -0.02244,
+   0.09501
+  ],
+  "Hahn": [
+   0.0,
+   0.04346,
+   0.09407
+  ],
+  "Patrone": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Verschluss": [
+   -0.0,
+   0.06399,
+   0.03627
+  ],
+  "Schaftmanschette": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0,
+   0.0777,
+   -0.6073
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.0862,
+   -0.151
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0955,
+   -0.585
+  ],
+  "Hand_R": [
+   2e-05,
+   -0.01,
+   0.08049
+  ],
+  "Hand_L": [
+   0.0,
+   0.07794,
+   -0.1694
+  ],
+  "Auswurf": [
+   0.00392,
+   0.06374,
+   0.04727
+  ]
+ },
+ "texturen": [
+  "winchester1873_W73_Gun_albedo.png",
+  "winchester1873_W73_Gun_orm.png",
+  "winchester1873_W73_Gun_normal_gl.png",
+  "winchester1873_W73_Leather_albedo.png",
+  "winchester1873_W73_Leather_orm.png",
+  "winchester1873_W73_Leather_normal_gl.png"
+ ],
+ "animationen": {}
+}

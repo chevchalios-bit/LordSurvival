@@ -56,7 +56,7 @@
   ],
   "A9": [
    true,
-   "Schwarzer Polymer-/Stahl-Look matt, kein Glühen, keine Neon- oder Türkistöne."
+   "Stahlregel des TA (Albedo neutral ~90, Rauheit ≥ 0,55): Schlitten schwarz (Original nDLC), Polymer matt, kein Chrom, kein Glühen, keine Neon- oder Türkistöne."
   ],
   "B3": [
    true,
@@ -69,6 +69,18 @@
   "B7": [
    true,
    "Ruhelage: Schlitten vorn, Magazin eingesetzt (Bodenplatte goldfarben aus der Original-Textur). ich_anschlag: Korn mittig in der Kimme (Bildmitte geprüft). Zeigefinger am Abzug entfällt: Arme/Hände kommen erst mit der neuen Spielfigur, das Bild zeigt nur die Waffe."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material, Lauf-, Auswurf- und Magazinschacht-Öffnungen geschlossen, keine Löcher."
+  ],
+  "S1": [
+   true,
+   "Kimme mit zwei Punkten, Korn mittig dazwischen, Oberkanten auf einer Höhe (Bildmitte vergrößert geprüft)."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: Waffe links 25 / rechts 33 (Mittel 0–255), Schattenseite 75 % der Lichtseite, nicht schwarz."
   ]
  },
  "fn509": {
@@ -86,7 +98,7 @@
   ],
   "A9": [
    true,
-   "Schwarzer Polymer-/Stahl-Look matt, kein Glühen, keine Neon- oder Türkistöne."
+   "Stahlregel des TA: Stahlteile neutral grau-schwarz, matt, Polymer matt; kein Chrom, kein Glühen."
   ],
   "B3": [
    true,
@@ -99,6 +111,18 @@
   "B7": [
    true,
    "Ruhelage: Schlitten vorn, Magazin eingesetzt, Gewindelauf steht vorn heraus wie im Original-Modell. ich_anschlag: Korn mittig in der Kimme (Bildmitte geprüft). Zeigefinger am Abzug entfällt: Arme/Hände kommen erst mit der neuen Spielfigur, das Bild zeigt nur die Waffe."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material, keine Löcher."
+  ],
+  "S1": [
+   true,
+   "Korn mittig in der Kimmenkerbe, Oberkante bündig mit den Kimmenschultern (Bildmitte vergrößert geprüft)."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: links 36 / rechts 49, Schattenseite 73 %."
   ]
  },
  "hkp30l": {
@@ -116,7 +140,7 @@
   ],
   "A9": [
    true,
-   "Schwarzer Polymer-/Stahl-Look matt, kein Glühen, keine Neon- oder Türkistöne."
+   "Stahlregel des TA: Schlitten neutral, matt; Tritiumpunkte grün als Farbe, kein Leuchten."
   ],
   "B3": [
    true,
@@ -129,6 +153,18 @@
   "B7": [
    true,
    "Ruhelage: Schlitten vorn, Magazin eingesetzt (Hahn im Modell nicht als eigenes Teil). ich_anschlag: Korn mittig in der Kimme (Bildmitte geprüft). Zeigefinger am Abzug entfällt: Arme/Hände kommen erst mit der neuen Spielfigur, das Bild zeigt nur die Waffe."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material, keine Löcher."
+  ],
+  "S1": [
+   true,
+   "Kimme mit zwei grünen Tritiumpunkten, Korn mittig dazwischen, gleich hoch (Bildmitte vergrößert geprüft). Die Punkte sind Farbe in Lords Textur, kein Leuchten."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: links 40 / rechts 52, Schattenseite 77 %."
   ]
  },
  "steyrhahn": {
@@ -146,7 +182,7 @@
   ],
   "A9": [
    true,
-   "Blanker Stahl mit Holzgriffschalen, kein Glühen; Glanz ist Himmelsspiegelung."
+   "Stahlregel des TA: abgenutzte Brünierung grau mit hellen Kanten aus Lords Textur, matt, kein Chrom."
   ],
   "B3": [
    true,
@@ -159,6 +195,18 @@
   "B7": [
    true,
    "Ruhelage: Schlitten vorn, Hahn sichtbar; festes Magazin im Griff (kein Wechselmagazin). ich_anschlag: Korn mittig in der Kimme (Bildmitte geprüft). Zeigefinger am Abzug entfällt: Arme/Hände kommen erst mit der neuen Spielfigur, das Bild zeigt nur die Waffe."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material, keine Löcher."
+  ],
+  "S1": [
+   true,
+   "Kornspitze mittig in der Kimmenkerbe, Oberkante bündig mit den Schultern (Bildmitte vergrößert geprüft)."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: links 42 / rechts 50, Schattenseite 85 %."
   ]
  },
  "starmodelb": {
@@ -176,11 +224,11 @@
   ],
   "A9": [
    true,
-   "Brünierter Stahl mit Holzgriff. Der Blauton ist die Spiegelung des Himmels auf poliertem Metall: Albedo gemessen neutral grau (R 144 / G 144 / B 143), Metall 0,8, Rauheit 0,42. Kein Neon."
+   "Stahlregel des TA: Brünierung grau-blau matt; Holzgriffschalen braun, nichtmetallisch; Rückenteil des Griffs heller Stahl wie in Lords Textur (kein Spiegel)."
   ],
   "B3": [
    true,
-   "Keine Löcher, Restflächen oder Hilfsflächen in nah/Anbau; LOD1/LOD2 geschlossen."
+   "Keine Löcher in nah/Anbau. LOD2 vorher zerrissen (Decimate an UV-Nähten), jetzt mit verschweißten Nähten geschlossen (boden_lod2_nah geprüft)."
   ],
   "B5": [
    true,
@@ -189,6 +237,18 @@
   "B7": [
    true,
    "Ruhelage: Schlitten vorn, Hahn sichtbar, Magazin eingesetzt. ich_anschlag: Korn mittig in der Kimme (Bildmitte geprüft). Zeigefinger am Abzug entfällt: Arme/Hände kommen erst mit der neuen Spielfigur, das Bild zeigt nur die Waffe."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material, keine Löcher."
+  ],
+  "S1": [
+   true,
+   "Kimme mit Kerbe, Kornblatt mittig darin, Oberkante bündig (Bildmitte vergrößert geprüft)."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: links 55 / rechts 71, Schattenseite 78 %."
   ]
  },
  "pt9m": {
@@ -206,7 +266,7 @@
   ],
   "A9": [
    true,
-   "Silberner Schlitten, schwarzes Griffstück, orangefarbener Akzent am Schlitten aus der Original-Textur; Skin 02 sandfarben/gold. Einziges Leuchten ist der rote Punkt des eingebauten Reflexvisiers (gewollt)."
+   "Stahlregel des TA: Schlitten und Rahmen neutral grau-schwarz, matt; Reflexpunkt rot nur im Visierfenster."
   ],
   "B3": [
    true,
@@ -219,6 +279,18 @@
   "B7": [
    true,
    "Ruhelage: Schlitten vorn, Magazin eingesetzt. ich_anschlag: Korn mittig in der Kimme bzw. Leuchtpunkt mittig im Reflexfenster (Bildmitte geprüft). Zeigefinger am Abzug entfällt: Arme/Hände kommen erst mit der neuen Spielfigur, das Bild zeigt nur die Waffe."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material, keine Löcher."
+  ],
+  "S1": [
+   true,
+   "Eingebautes Mini-Reflexvisier: roter Punkt mittig im Fenster über der Kimme (Bildmitte vergrößert geprüft); Kimme frei sichtbar darunter."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: links 24 / rechts 30, Schattenseite 80 %."
   ]
  },
  "m249": {
@@ -597,6 +669,258 @@
   "S3": [
    true,
    "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
+ },
+ "benellim2": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Seiten- und Ich-Bilder zeigen die ganze Flinte; mittel/fern absichtlich klein (LOD-Abstandsprüfung)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten grau, nicht schwarz; Gehäuse und Schaft lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild (Herstellerlogos in Texturen siehe Fremdmarken)."
+  ],
+  "A9": [
+   true,
+   "Stahlregel des TA: Lauf und Gehäuse neutral grau-schwarz, matt; Schaft Kunststoff matt; Patronen im Ladefenster messingfarben (blank) wie Original."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/Anbau; LOD1/LOD2 geschlossen."
+  ],
+  "B5": [
+   true,
+   "Alle 25 Anbauteile je einzeln montiert gezeigt (14 Visiere auf der Schiene, 3 Mündungsteile am Lauf, 2 Winkelgriffe und Handstopp an der Seitenschiene, 3 Schäfte, 2 Magazinrohre)."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Verschluss zu, Standardschaft, kurzes Magazinrohr, Mündungskappe."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material; Ladefenster und Auswurf zeigen die Patrone bzw. das Gehäuseinnere, keine Löcher."
+  ],
+  "S1": [
+   true,
+   "Standard ohne Kimme (nur Schiene, in Lords Mod immer mit Optik): Kornperle mittig über der Gehäuseoberkante, Visierlinie parallel zur Laufachse (vorher lag das Auge im Gehäuse, behoben)."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: links 42 / rechts 41, Schattenseite 98 %."
+  ]
+ },
+ "kar98k": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Seiten- und Ich-Bilder zeigen das ganze Gewehr; mittel/fern absichtlich klein."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten grau, nicht schwarz; Holzmaserung und Stahl lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild."
+  ],
+  "A9": [
+   true,
+   "Stahlregel des TA: Stahl neutral grau, matt; Schaft Holz braun, nichtmetallisch; kein Chrom."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/Anbau; LOD1/LOD2 geschlossen."
+  ],
+  "B5": [
+   true,
+   "Nachlade-Requisiten (Ladestreifen, 5 Patronen, lose Patrone) einzeln gezeigt; Ladestreifen und Patronen lagen im Prefab im Schaft (hängen in Lords Mod an der Nachladehand) und sitzen jetzt in der Ladestreifenführung."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Kammer geschlossen, Kammerstängel unten, Sicherung waagerecht."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material, keine Löcher."
+  ],
+  "S1": [
+   true,
+   "Kornspitze im Korntunnel mittig über der Kimmenkerbe (Bildmitte vergrößert geprüft); Kimme und Korn aus dem Profil gemessen."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: links 60 / rechts 50, Schattenseite 83 %."
+  ]
+ },
+ "mosin": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Seiten- und Ich-Bilder zeigen das ganze Gewehr; mittel/fern absichtlich klein."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten grau, nicht schwarz."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild."
+  ],
+  "A9": [
+   true,
+   "Stahlregel des TA: Stahl grau matt; Schaft Holz braun, nichtmetallisch; Bajonett heller Stahl (blank) wie Original."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen; LOD1/LOD2 geschlossen."
+  ],
+  "B5": [
+   true,
+   "Seitenmontage, PSO-1, Rotpunkt, Bajonett und Ladestreifen je einzeln gezeigt. Seitenmontage sitzt links an der Hülse wie in Lords Mod (Berührung bei x −0,017 zu Hülse −0,019 m); Ladestreifen ragte unten aus dem Kasten und sitzt jetzt in der Ladestreifenführung."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Kammer geschlossen, Kammerstängel unten."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material, keine Löcher."
+  ],
+  "S1": [
+   true,
+   "Kornspitze mittig in der Kimmenkerbe, Oberkante bündig (Bildmitte vergrößert geprüft)."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: links 74 / rechts 71, Schattenseite 97 %."
+  ]
+ },
+ "winchester1873": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Seiten- und Ich-Bilder zeigen das ganze Gewehr; mittel/fern absichtlich klein."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten grau, nicht schwarz."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild."
+  ],
+  "A9": [
+   true,
+   "Stahlregel des TA: Stahl grau matt; Holz braun nichtmetallisch; Ledermanschette braun, matt."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen; sehr einfaches Modell (2.823 Dreiecke Gehäuse) wie in Lords Mod, Kanten facettiert."
+  ],
+  "B5": [
+   true,
+   "Patrone (Nachlade-Requisit) und Schaftmanschette je einzeln gezeigt, Manschette liegt am Schaft an."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Unterhebel geschlossen, Hahn in Rast."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material, keine Löcher."
+  ],
+  "S1": [
+   true,
+   "Kornperle mittig im Kerbengrund des Buckhorn-Visiers (Bildmitte vergrößert geprüft); Kimme aus dem Querprofil gemessen."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: links 76 / rechts 79, Schattenseite 97 %."
+  ]
+ },
+ "fg42": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Seiten- und Ich-Bilder zeigen das ganze Gewehr; mittel/fern absichtlich klein."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten grau, nicht schwarz."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer der Skala der Diopter-Trommel (Ziffern im Modell)."
+  ],
+  "A9": [
+   true,
+   "Stahlregel des TA: Stahl grau matt; Handschutz Holz braun; Schaft Kunststoff/Blech matt; Leuchtpunkt PK-06 nur im Glas."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen; LOD1/LOD2 geschlossen."
+  ],
+  "B5": [
+   true,
+   "Oberteil mit Schiene, 13 Visiere (auf der Schiene), Mündungsbremse, Bajonett, Klappkorn je einzeln montiert gezeigt."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Spannhebel vorn, Magazin links eingesetzt, Diopter aufgeklappt."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material; Diopterloch und Mündungsbremse sind gewollte Öffnungen."
+  ],
+  "S1": [
+   true,
+   "Kornspitze (Stift gemessen, 0,1212) in der Mitte des Diopterlochs, etwa 0,3 mm darunter (Bildmitte vergrößert geprüft)."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: links 35 / rechts 38, Schattenseite 91 %."
+  ]
+ },
+ "winchester1867": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Seiten- und Ich-Bilder zeigen das ganze Gewehr; mittel/fern absichtlich klein."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten grau, nicht schwarz."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild."
+  ],
+  "A9": [
+   true,
+   "Stahlregel des TA: Lauf grau matt; Messinggehäuse (Yellow Boy) messingfarben als Metall; Holz braun nichtmetallisch; kein Chrom."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen; LOD1/LOD2 geschlossen."
+  ],
+  "B5": [
+   true,
+   "Patrone (Nachlade-Requisit an der Ladeklappe) einzeln gezeigt."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Unterhebel geschlossen, Hahn in Rast."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material, keine Löcher."
+  ],
+  "S1": [
+   true,
+   "Kornblatt mittig im V des Buckhorn-Visiers; die gewölbte Hülsenoberkante liegt jetzt unter der Visierlinie (vorher verdeckte sie das Korn, Kimme um 1,3 mm angehoben)."
+  ],
+  "S3": [
+   true,
+   "Gemessen im Anschlagbild: links 53 / rechts 50, Schattenseite 94 %."
   ]
  }
 }

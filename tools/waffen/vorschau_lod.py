@@ -37,6 +37,8 @@ def lod1(anteil,endung):
     bpy.context.view_layer.objects.active=kopien[0]; bpy.ops.object.join()
     j=bpy.context.view_layer.objects.active; j.name=key+endung
     vor=sum(len(p.vertices)-2 for p in j.data.polygons)
+    # Naehte verschweissen (glTF trennt Ecken an UV-/Normalen-Naehten): sonst zerreisst Decimate kleine Modelle (Star B LOD2 6.12.)
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-5); bpy.ops.object.mode_set(mode='OBJECT')
     m=j.modifiers.new('dez','DECIMATE'); m.ratio=anteil; bpy.ops.object.modifier_apply(modifier='dez')
     nach=sum(len(p.vertices)-2 for p in j.data.polygons)
     bpy.ops.object.select_all(action='DESELECT'); j.select_set(True)

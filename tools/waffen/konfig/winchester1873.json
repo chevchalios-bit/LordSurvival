@@ -1,0 +1,139 @@
+{
+ "key": "winchester1873",
+ "name": "Winchester 1873",
+ "kategorie": "Gewehr",
+ "name_knoten": "Winchester1873",
+ "kit": "winchester",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunRifleT3Winchester1873",
+ "eigene_props_praefix": [
+  "Win"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Gewehre/winchester.unity3d, Prefab Winchester1873) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus Winchester_Kit/Data/tex (Rest 4x4 RGBA32 verlustfrei aus dem Bundle); Werte aus zz_UL_LordWaffen/Config",
+ "fremdmarken": "Winchester (Herstellername). Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Modell aus Lords Mod (Herkunft in items.xml nicht vermerkt): ROT vorsorglich, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Unterhebelrepetierer: Unterhebel vor und zurueck, Hahn spannt (Verschlussweg 0,048 m, Hebel 60 Grad laut Lords Werten)"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "weglassen": [
+  "Handle_Bullet_WIN_w67_Bullet_Mesh__W73_Leather.obj",
+  "Handle_Lever_Lever_Fix_WIN_w67_Lever_Mesh__W67_Body.obj",
+  "Handle_HammerP_HammerP_Fix_WIN_w67_HammerP_Mesh__W67_Body.obj",
+  "Handle_WIN_w67_Handle_Mesh__W67_Body.obj"
+ ],
+ "knoten": {
+  "WIN_w73_Handle_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "WIN_w73_Lever_Mesh": [
+   "Unterhebel",
+   "Gehaeuse",
+   "hebel"
+  ],
+  "WIN_w73_HammerP_Mesh": [
+   "Hahn",
+   "Gehaeuse",
+   "hahn"
+  ],
+  "WIN_w73_Bullet_Mesh": [
+   "Patrone",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "WIN_w73_BoltP_Mesh": [
+   "Verschluss",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "WIN_w73_w73cuff_Mesh": [
+   "Schaftmanschette",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Patrone": {
+   "platz": "requisit_nachladen",
+   "hinweis": "Patrone beim Laden durch die Ladeklappe (Requisit)"
+  },
+  "Schaftmanschette": {
+   "platz": "manschette"
+  }
+ },
+ "mods": {
+  "modWin73Cuff": {
+   "art": "manschette",
+   "platz": "manschette",
+   "knoten": [
+    "Schaftmanschette"
+   ],
+   "wirkung": "Leder-Schaftmanschette mit Patronenschlaufen"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0777,
+   0.6073
+  ],
+  "Visier_Kimme": [
+   0,
+   0.0862,
+   0.151
+  ],
+  "Visier_Korn": [
+   0,
+   0.0955,
+   0.585
+  ]
+ },
+ "hinweis_anbauteile": "Leder-Schaftmanschette als einziges Anbauteil. Patrone = Requisit fuer das Nachladen.",
+ "materialwerte": {},
+ "oberflaeche": {
+  "W73_Leather": "stoff"
+ },
+ "hinweis_marker": "Kimme = Kerbengrund des Buckhorn-Visiers (0,0857 bei z -0,151) + 0,5 mm, Korn = Kornperle, aus dem Querprofil gemessen",
+ "hinweis_skala": "Bezug unklar (Buechse ~1250 mm oder Karabiner ~990 mm), Modell 1038 mm, nicht skaliert",
+ "drei_mass": "Variante offen: Modell 1038 mm, Karabiner ~990 mm (+4,8 %), Büchse ~1250 mm. Nicht skaliert, Variante zu klären. Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
+}

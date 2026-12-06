@@ -1,0 +1,222 @@
+{
+ "key": "mosin",
+ "name": "Mosin-Nagant 1891",
+ "kategorie": "Gewehr",
+ "name_knoten": "MosinNagant1891",
+ "kit": "mosin",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunRifleT2MosinNagant1891",
+ "eigene_props_praefix": [
+  "Mosin"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Sniper/mosin.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus Mosin_Kit/Data/tex (Rest 4x4 RGBA32 verlustfrei aus dem Bundle); Werte aus zz_UL_LordWaffen/Config",
+ "fremdmarken": "PSO-1 und Rotpunkt ohne Herstellernamen bekannt; Gravuren in Texturen moeglich. Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Modell 'mosin-nagant-1891' laut Lords items.xml (Urheber/Lizenz nicht vermerkt): ROT vorsorglich, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Repetierer: Kammerstengel hoch, zurueck, vor, runter"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "geschaetzt": [
+  "Hand_R",
+  "Hand_L",
+  "Auswurf",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "knoten": {
+  "MO_mosin_morecv_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "MO_mosin_mobarrel_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "MO_mosin_mobolt_Mesh": [
+   "Verschluss",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "MO_mosin_Trigger_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "MO_mosin_moclip_Mesh": [
+   "Ladestreifen",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "MO_mosin_momount_Mesh": [
+   "Seitenmontage",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "MO_mosin_mopso_Mesh": [
+   "Optik_PSO1",
+   "Seitenmontage",
+   "anbau"
+  ],
+  "MO_mosin_mord_Mesh": [
+   "Optik_Rotpunkt",
+   "Seitenmontage",
+   "anbau"
+  ],
+  "MO_mosin_mobayo_Mesh": [
+   "Bajonett",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Ladestreifen": {
+   "platz": "requisit_nachladen",
+   "hinweis": "Requisit fuer das Nachladen"
+  },
+  "Seitenmontage": {
+   "platz": "visier_montage",
+   "hinweis": "kommt mit jedem Visier-Mod"
+  },
+  "Optik_PSO1": {
+   "platz": "visier"
+  },
+  "Optik_Rotpunkt": {
+   "platz": "visier"
+  },
+  "Bajonett": {
+   "platz": "muendung"
+  }
+ },
+ "mods": {
+  "modMosinScopePSO1": {
+   "art": "zielfernrohr",
+   "platz": "visier",
+   "knoten": [
+    "Seitenmontage",
+    "Optik_PSO1"
+   ],
+   "wirkung": "PSO-1-Zielfernrohr auf Seitenmontage"
+  },
+  "modMosinRedDot": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Seitenmontage",
+    "Optik_Rotpunkt"
+   ],
+   "wirkung": "Rotpunkt auf Seitenmontage"
+  },
+  "modMosinBayonet": {
+   "art": "bajonett",
+   "platz": "muendung",
+   "knoten": [
+    "Bajonett"
+   ],
+   "wirkung": "Bajonett"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.061,
+   0.945
+  ]
+ },
+ "hinweis_anbauteile": "Visier-Mods bringen die Seitenmontage mit (Optiken haengen an ihr). Ladestreifen = Requisit fuer das Nachladen.",
+ "materialwerte": {
+  "MO_Glass": {
+   "kind": "glass",
+   "color": [
+    0.349,
+    0.502,
+    0.549,
+    0.1608
+   ],
+   "metal": 0.0,
+   "gloss": 0.949999988079071,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "MO_Dot": {
+   "kind": "dot",
+   "color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "gloss": 0.20000000298023224,
+   "emit": [
+    2.6,
+    0.25,
+    0.15
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "MO_Bayo": {
+   "kind": "metal",
+   "color": [
+    0.6196,
+    0.6392,
+    0.6706,
+    1.0
+   ],
+   "metal": 0.8500000238418579,
+   "gloss": 0.6200000047683716,
+   "emit": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  }
+ },
+ "hinweis_skala": "Modell 1306 mm = Mosin M1891 Infanteriegewehr 1306 mm, nicht skaliert",
+ "verschieben": {
+  "Ladestreifen": [
+   0.0,
+   0.115,
+   0.053
+  ]
+ },
+ "hinweis_verschieben": "Ladestreifen haengt im Prefab an der Nachladehand und ragte in Ruhe unten aus dem Kasten; hier in die Ladestreifenfuehrung an der hinteren Huelsenbruecke gelegt (Lage beim Laden).",
+ "drei_mass": "Variante Mosin-Nagant M1891 Infanteriegewehr (800-mm-Lauf). Länge 1306 mm zu 1306 mm, nicht skaliert. Achtung: M1891/30 wäre 1232 mm, die Form (gerader Kammerstängel, Leitervisier) passt zur M1891. Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
+}

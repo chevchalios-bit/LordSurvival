@@ -1,0 +1,277 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 18337,
+  "Spannhebel": 1095,
+  "Magazin": 956,
+  "Oberteil_Standard": 3954,
+  "Oberteil_Schiene": 3076,
+  "Putzstock": 629,
+  "Bajonett": 629,
+  "Muendungsbremse": 298,
+  "Korn_Standard": 440,
+  "Korn_Geklappt": 440,
+  "Optik_T1": 4550,
+  "Optik_T2": 4139,
+  "Optik_CompM4s": 6722,
+  "Optik_Barska": 1691,
+  "Optik_Pk06": 4686,
+  "Optik_Eotech": 7347,
+  "Optik_Holosun": 4475,
+  "Optik_Lco": 2878,
+  "Optik_Romeo": 2714,
+  "Optik_Mro": 4790,
+  "Optik_Sro": 2086,
+  "Optik_Srs": 2082,
+  "Optik_UH1": 13060
+ },
+ "dreiecke_standard": 25411,
+ "dreiecke_alle": 91074,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Spannhebel": [
+   0.02043,
+   0.0435,
+   0.08354
+  ],
+  "Magazin": [
+   -0.08477,
+   0.07457,
+   0.21464
+  ],
+  "Oberteil_Standard": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Oberteil_Schiene": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Putzstock": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bajonett": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Muendungsbremse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Korn_Standard": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Korn_Geklappt": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_T1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_T2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_CompM4s": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Barska": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Pk06": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Eotech": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Holosun": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Lco": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Romeo": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Mro": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Sro": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Srs": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_UH1": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0,
+   0.0591,
+   -0.3741
+  ],
+  "Muendung_Muendungsbremse": [
+   0.0,
+   0.0591,
+   -0.4199
+  ],
+  "Hand_L_Magazin": [
+   -0.12,
+   0.058,
+   0.215
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.1285,
+   0.225
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.1212,
+   -0.338
+  ],
+  "Hand_R": [
+   0.0,
+   -0.03,
+   0.26
+  ],
+  "Hand_L": [
+   0.0,
+   0.02619,
+   -0.21745
+  ],
+  "Auswurf": [
+   0.05125,
+   0.03559,
+   0.07076
+  ]
+ },
+ "texturen": [
+  "fg42_FG_HandguardWood_albedo.png",
+  "fg42_FG_HandguardWood_orm.png",
+  "fg42_FG_HandguardWood_normal_gl.png",
+  "fg42_FG_Main_albedo.png",
+  "fg42_FG_Main_orm.png",
+  "fg42_FG_Main_normal_gl.png",
+  "fg42_FG_Parts_albedo.png",
+  "fg42_FG_Parts_orm.png",
+  "fg42_FG_Parts_normal_gl.png",
+  "fg42_FG_Stock_albedo.png",
+  "fg42_FG_Stock_orm.png",
+  "fg42_FG_Stock_normal_gl.png",
+  "fg42_FG_UpperPicRail_albedo.png",
+  "fg42_FG_UpperPicRail_orm.png",
+  "fg42_FG_UpperPicRail_normal_gl.png",
+  "fg42_FG_Ret_reddotreticule_albedo.png",
+  "fg42_FG_Ret_reddotreticule_orm.png",
+  "fg42_FG_Ret_reddotreticule_emission.png",
+  "fg42_FG_t1_albedo.png",
+  "fg42_FG_t1_orm.png",
+  "fg42_FG_t1_normal_gl.png",
+  "fg42_FG_T2_albedo.png",
+  "fg42_FG_T2_orm.png",
+  "fg42_FG_T2_normal_gl.png",
+  "fg42_FG_microlow_albedo.png",
+  "fg42_FG_microlow_orm.png",
+  "fg42_FG_microlow_normal_gl.png",
+  "fg42_FG_CompM4_albedo.png",
+  "fg42_FG_CompM4_orm.png",
+  "fg42_FG_CompM4_normal_gl.png",
+  "fg42_FG_Barska_albedo.png",
+  "fg42_FG_Barska_orm.png",
+  "fg42_FG_Barska_normal_gl.png",
+  "fg42_FG_Pk06_albedo.png",
+  "fg42_FG_Pk06_orm.png",
+  "fg42_FG_Pk06_normal_gl.png",
+  "fg42_FG_Ret_Pk06reticule_albedo.png",
+  "fg42_FG_Ret_Pk06reticule_orm.png",
+  "fg42_FG_Ret_Pk06reticule_emission.png",
+  "fg42_FG_Eotech_albedo.png",
+  "fg42_FG_Eotech_orm.png",
+  "fg42_FG_Eotech_normal_gl.png",
+  "fg42_FG_Ret_EotechReticule_albedo.png",
+  "fg42_FG_Ret_EotechReticule_orm.png",
+  "fg42_FG_Ret_EotechReticule_emission.png",
+  "fg42_FG_Holosun_albedo.png",
+  "fg42_FG_Holosun_orm.png",
+  "fg42_FG_Holosun_normal_gl.png",
+  "fg42_FG_Ret_HolosunBGEM_albedo.png",
+  "fg42_FG_Ret_HolosunBGEM_orm.png",
+  "fg42_FG_Ret_HolosunBGEM_emission.png",
+  "fg42_FG_Lco_albedo.png",
+  "fg42_FG_Lco_orm.png",
+  "fg42_FG_Lco_normal_gl.png",
+  "fg42_FG_Ret_Lcoreticule_albedo.png",
+  "fg42_FG_Ret_Lcoreticule_orm.png",
+  "fg42_FG_Ret_Lcoreticule_emission.png",
+  "fg42_FG_Romeo1_albedo.png",
+  "fg42_FG_Romeo1_orm.png",
+  "fg42_FG_Romeo1_normal_gl.png",
+  "fg42_FG_mrdlow_albedo.png",
+  "fg42_FG_mrdlow_orm.png",
+  "fg42_FG_mrdlow_normal_gl.png",
+  "fg42_FG_mro_albedo.png",
+  "fg42_FG_mro_orm.png",
+  "fg42_FG_mro_normal_gl.png",
+  "fg42_FG_mrobottom_albedo.png",
+  "fg42_FG_mrobottom_orm.png",
+  "fg42_FG_mrobottom_normal_gl.png",
+  "fg42_FG_Sro_albedo.png",
+  "fg42_FG_Sro_orm.png",
+  "fg42_FG_Sro_normal_gl.png",
+  "fg42_FG_SroMount_albedo.png",
+  "fg42_FG_SroMount_orm.png",
+  "fg42_FG_SroMount_normal_gl.png",
+  "fg42_FG_Srs_albedo.png",
+  "fg42_FG_Srs_orm.png",
+  "fg42_FG_Srs_normal_gl.png",
+  "fg42_FG_Ret_UH1reticule_albedo.png",
+  "fg42_FG_Ret_UH1reticule_orm.png",
+  "fg42_FG_Ret_UH1reticule_emission.png",
+  "fg42_FG_UH1_albedo.png",
+  "fg42_FG_UH1_orm.png",
+  "fg42_FG_UH1_normal_gl.png"
+ ],
+ "animationen": {
+  "schuss": 0.07
+ }
+}

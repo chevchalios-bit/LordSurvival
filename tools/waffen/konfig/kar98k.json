@@ -1,0 +1,226 @@
+{
+ "key": "kar98k",
+ "name": "Karabiner 98k",
+ "kategorie": "Gewehr",
+ "name_knoten": "Karabiner98k",
+ "kit": "kar98k",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunRifleT2Kar98K",
+ "eigene_props_praefix": [
+  "Ka"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Sniper/kar98k.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus Kar98K_Kit_V2/Data/tex (Rest 4x4 RGBA32 verlustfrei aus dem Bundle); Werte aus zz_UL_LordWaffen/Config",
+ "fremdmarken": "Mauser/Kar98k ist Bauartbezeichnung; Texturen ggf. mit Waffenamt-/Herstellerstempeln. Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'MW2019 Kar98K' von PanzerKaii (Nexus), ueber Lords Mod: ROT, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Repetierer: nach jedem Schuss Kammerstengel hoch, zurueck, vor, runter (Knoten Verschluss)"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Ladestreifen mit 5 Patronen von oben (Requisiten Ladestreifen, Patrone_1-5), Einzelpatrone Patrone_Lose"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "knoten": {
+  "KA_kar_kabody_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "KA_kar_KaBolt_Mesh": [
+   "Verschluss",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "KA_kar_KaEx1_Mesh": [
+   "Verschluss_Teil1",
+   "Verschluss",
+   "teil"
+  ],
+  "KA_kar_KaEx2_Mesh": [
+   "Verschluss_Teil2",
+   "Verschluss",
+   "teil"
+  ],
+  "KA_kar_KaOp1_Mesh": [
+   "Sicherung",
+   "Gehaeuse",
+   "teil"
+  ],
+  "KA_kar_KaTrig_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "KA_kar_KaClip_Mesh": [
+   "Ladestreifen",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "KA_kar_KaB1_Mesh": [
+   "Patrone_1",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "KA_kar_KaB2_Mesh": [
+   "Patrone_2",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "KA_kar_KaB3_Mesh": [
+   "Patrone_3",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "KA_kar_KaB4_Mesh": [
+   "Patrone_4",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "KA_kar_KaB5_Mesh": [
+   "Patrone_5",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "KA_kar_KaLoose_Mesh": [
+   "Patrone_Lose",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Ladestreifen": {
+   "platz": "requisit_nachladen",
+   "hinweis": "Requisit fuer das Nachladen mit Ladestreifen (in Ruhe unsichtbar, kein Anbauteil)"
+  },
+  "Patrone_1": {
+   "platz": "requisit_nachladen",
+   "hinweis": "Patrone im Ladestreifen (Requisit)"
+  },
+  "Patrone_2": {
+   "platz": "requisit_nachladen",
+   "hinweis": "Patrone im Ladestreifen (Requisit)"
+  },
+  "Patrone_3": {
+   "platz": "requisit_nachladen",
+   "hinweis": "Patrone im Ladestreifen (Requisit)"
+  },
+  "Patrone_4": {
+   "platz": "requisit_nachladen",
+   "hinweis": "Patrone im Ladestreifen (Requisit)"
+  },
+  "Patrone_5": {
+   "platz": "requisit_nachladen",
+   "hinweis": "Patrone im Ladestreifen (Requisit)"
+  },
+  "Patrone_Lose": {
+   "platz": "requisit_nachladen",
+   "hinweis": "einzelne Patrone beim Laden (Requisit)"
+  }
+ },
+ "mods": {},
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.066,
+   0.893
+  ],
+  "Visier_Kimme": [
+   0,
+   0.0874,
+   0.325
+  ],
+  "Visier_Korn": [
+   0,
+   0.089,
+   0.87
+  ]
+ },
+ "vorschau_zusatz_eltern": {
+  "Ladestreifen": [
+   "Patrone_1",
+   "Patrone_2",
+   "Patrone_3",
+   "Patrone_4",
+   "Patrone_5"
+  ]
+ },
+ "hinweis_anbauteile": "Lords Mod hat fuer den Kar98k keine eigenen Anbauteile. Ladestreifen und Patronen sind Requisiten fuer das Nachladen (Steckplatz requisit_nachladen), keine Anbauteile.",
+ "materialwerte": {},
+ "oberflaeche": {
+  "KA_Stock": "holz"
+ },
+ "hinweis_marker": "Kimme/Korn aus dem Hoehenprofil gemessen (Korn-Schneide, Kimmenkerbe), geschaetzt",
+ "skala": 0.9143,
+ "echtlaenge_m": 1.11,
+ "laenge_mod_m": 1.214,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9143), Bezug Karabiner 98k: 1110 mm; Lords Mod-Modell 1214 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
+ "verschieben": {
+  "Ladestreifen": [
+   0.0,
+   0.07,
+   -0.293
+  ],
+  "Patrone_1": [
+   0.0,
+   0.07,
+   -0.293
+  ],
+  "Patrone_2": [
+   0.0,
+   0.07,
+   -0.293
+  ],
+  "Patrone_3": [
+   0.0,
+   0.07,
+   -0.293
+  ],
+  "Patrone_4": [
+   0.0,
+   0.07,
+   -0.293
+  ],
+  "Patrone_5": [
+   0.0,
+   0.07,
+   -0.293
+  ]
+ },
+ "hinweis_verschieben": "Ladestreifen und 5 Patronen haengen im Prefab an der Nachladehand und liegen in Ruhe im Schaft verborgen; hier in die Ladestreifenfuehrung an der hinteren Huelsenbruecke gelegt (Lage beim Laden). Animation des Waffen-Designers setzt die Bewegung.",
+ "drei_mass": "Variante Karabiner 98k (600-mm-Lauf). Länge 1110 mm zu 1110 mm; Höhe 192 mm (kein verlässlicher Bezugswert). Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
+}

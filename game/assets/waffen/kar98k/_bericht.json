@@ -1,0 +1,133 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 21074,
+  "Verschluss": 3362,
+  "Verschluss_Teil1": 979,
+  "Verschluss_Teil2": 2906,
+  "Sicherung": 582,
+  "Abzugteil": 262,
+  "Ladestreifen": 1062,
+  "Patrone_1": 574,
+  "Patrone_2": 574,
+  "Patrone_3": 574,
+  "Patrone_4": 574,
+  "Patrone_5": 574,
+  "Patrone_Lose": 574
+ },
+ "dreiecke_standard": 29165,
+ "dreiecke_alle": 33671,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Verschluss": [
+   0.01872,
+   0.04166,
+   -0.12436
+  ],
+  "Verschluss_Teil1": [
+   0.0,
+   0.05736,
+   -0.03605
+  ],
+  "Verschluss_Teil2": [
+   -2e-05,
+   0.06462,
+   -0.11202
+  ],
+  "Sicherung": [
+   -0.00755,
+   0.07084,
+   -0.03686
+  ],
+  "Abzugteil": [
+   0.0,
+   0.02038,
+   -0.0469
+  ],
+  "Ladestreifen": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone_1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone_2": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone_3": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone_4": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone_5": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone_Lose": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0,
+   0.06034,
+   -0.81647
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.07991,
+   -0.29715
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.08137,
+   -0.79544
+  ],
+  "Hand_R": [
+   -0.0002,
+   -0.001,
+   -0.00692
+  ],
+  "Hand_L": [
+   0.0,
+   0.01131,
+   -0.24202
+  ],
+  "Auswurf": [
+   0.047,
+   0.04815,
+   -0.10899
+  ]
+ },
+ "texturen": [
+  "kar98k_KA_Irons_albedo.png",
+  "kar98k_KA_Irons_orm.png",
+  "kar98k_KA_Irons_normal_gl.png",
+  "kar98k_KA_Metal_albedo.png",
+  "kar98k_KA_Metal_orm.png",
+  "kar98k_KA_Metal_normal_gl.png",
+  "kar98k_KA_Stock_albedo.png",
+  "kar98k_KA_Stock_orm.png",
+  "kar98k_KA_Stock_normal_gl.png",
+  "kar98k_KA_Bullet_albedo.png",
+  "kar98k_KA_Bullet_orm.png",
+  "kar98k_KA_Bullet_normal_gl.png"
+ ],
+ "animationen": {}
+}

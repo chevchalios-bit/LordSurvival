@@ -1,137 +1,34 @@
 {
- "mg42": {
-  "ok": false,
-  "text": "Vorbild: MG 42, https://de.wikipedia.org/wiki/MG_42. Foto konnte in der Cloud nicht geladen werden (Proxy sperrt Wikipedia); Form gegen bekannte Merkmale geprüft (Laufmantel mit Kühlschlitzen, Kolben, Pistolengriff, Gurtkasten links), Länge 1,22 m = Original 1,22 m. Laufmantel-Referenz: vorschau/REFERENZ_LAUFMANTEL.md (imfdb.org/wiki/MG_42, en.wikipedia.org/wiki/MG_42, nationalww2museum.org/node/50161)",
-  "abgleich": "Modell direkt aus mg42.unity3d"
- },
- "makarov_pm": {
-  "ok": false,
-  "text": "Vorbild: Makarow PM, https://de.wikipedia.org/wiki/Makarow_PM. Foto in der Cloud nicht ladbar (Proxy), Maße gegen Original geprüft",
-  "abgleich": "identisch (10.920 Dreiecke, gleiche Hülle)"
- },
- "malorian": {
-  "ok": false,
-  "text": "Fiktive Waffe (Malorian Arms 3516), kein echtes Foto möglich; Vorlage ist Lords Mod",
-  "abgleich": "identisch (32.048 / 127.320 Dreiecke, gleiche Hülle)"
- },
- "rainier_ak": {
-  "ok": false,
-  "text": "Fiktive AK-Abwandlung, Grundform AK-47 (https://de.wikipedia.org/wiki/AK-47); Foto in der Cloud nicht ladbar",
-  "abgleich": "nach Korrektur identisch (Glücksbringer ist Anbauteil, loser Abzug ausgeblendet wie in der Mod)"
- },
- "mp9": {
-  "ok": false,
-  "text": "Vorbild: B&T MP9, https://de.wikipedia.org/wiki/B%26T_MP9; Foto in der Cloud nicht ladbar",
-  "abgleich": "identisch (34.132 / 371.249 Dreiecke). Im selben Bundle liegt zusätzlich die MP9-N, die kommt als eigene Waffe"
- },
- "glock21": {
-  "ok": false,
-  "text": "Vorbild: Glock 21, https://en.wikipedia.org/wiki/Glock; Foto in der Cloud nicht ladbar",
-  "abgleich": "identisch (78.780 / 207.701 Dreiecke)"
- },
- "m1911": {
-  "ok": false,
-  "text": "Vorbild: Colt M1911, https://de.wikipedia.org/wiki/Colt_M1911; Foto in der Cloud nicht ladbar",
-  "abgleich": "identisch (9.533 / 56.561 Dreiecke, Prefab M1911 in pistolen.unity3d)"
- },
- "revolver357": {
-  "ok": false,
-  "text": "Vorbild: Revolver .357 Magnum (Modell nicht eindeutig); Foto in der Cloud nicht ladbar",
-  "abgleich": "identisch (20.413 / 29.357 Dreiecke)"
- },
- "mp5a5": {
-  "ok": false,
-  "text": "Vorbild: HK MP5A5, https://de.wikipedia.org/wiki/Heckler_%26_Koch_MP5; Foto in der Cloud nicht ladbar",
-  "abgleich": "identisch (20.758 Dreiecke)"
- },
- "p90": {
-  "ok": false,
-  "text": "Vorbild: FN P90, https://de.wikipedia.org/wiki/FN_P90; Foto in der Cloud nicht ladbar",
-  "abgleich": "nach Korrektur identisch (50 Patronen im Magazin aus der Mod übernommen)"
- },
- "fal": {
-  "ok": false,
-  "text": "Vorbild: FN FAL, https://de.wikipedia.org/wiki/FN_FAL; Foto in der Cloud nicht ladbar",
-  "abgleich": "identisch (13.054 / 55.211 Dreiecke)"
- },
- "m4modular": {
-  "ok": false,
-  "text": "Vorbild: M4-Karabiner, https://de.wikipedia.org/wiki/M4_(Karabiner); Foto in der Cloud nicht ladbar",
-  "abgleich": "identisch (23.027 / 83.461 Dreiecke)"
- },
- "svd": {
-  "ok": false,
-  "text": "Vorbild: Dragunow SWD, https://de.wikipedia.org/wiki/Dragunow-Scharfsch%C3%BCtzengewehr; Foto in der Cloud nicht ladbar",
-  "abgleich": "identisch (70.836 / 128.678 Dreiecke)"
- },
- "mossberg590": {
-  "ok": false,
-  "text": "Vorbild: Mossberg 590, https://en.wikipedia.org/wiki/Mossberg_500; Foto in der Cloud nicht ladbar",
-  "abgleich": "nach Korrektur gleich (6 Kit-Zusatzvisiere entfernt, die nicht in der Mod sind); Lampen/Laser je bis 190 Dreiecke Abweichung bei Kleinflächen"
- },
- "benellim2": {
-  "ok": false,
-  "text": "Vorbild: Benelli M2 (Tactical), https://de.wikipedia.org/wiki/Benelli_M2; Foto in der Cloud nicht ladbar (Proxy). Form gegen bekannte Merkmale geprüft (Röhrenmagazin unter dem Lauf, Picatinny-Schiene, Pistolengriffschaft, Ladeklappe unten). Modell 1,10 m lang, Original etwa 1,01 m: in Lords Mod um Faktor 1,105 vergrößert (items.xml: auf die SPAS12-Hände gesetzt), unverändert übernommen",
-  "abgleich": "identisch mit benellim2.unity3d (153.045 Dreiecke alle Teile, 84 Teilnetze, Izayo-Arme weggelassen)"
- },
- "g17gen5": {
-  "ok": false,
-  "text": "Vorbild: Glock 17 Gen5, https://de.wikipedia.org/wiki/Glock_17; Foto in der Cloud nicht ladbar. Modell 225 mm lang, Original 202 mm: Modell in Lords Mod etwa 11,5 % groesser als das Original (an die Izayo-Haende angepasst), Mass unveraendert uebernommen",
-  "abgleich": "identisch mit g17gen5.unity3d (30.724 Dreiecke, 12 Teilnetze)"
- },
- "fn509": {
-  "ok": false,
-  "text": "Vorbild: FN 509, https://en.wikipedia.org/wiki/FN_509; Foto in der Cloud nicht ladbar. Modell 210 mm lang, Original 188 mm: Modell in Lords Mod etwa 11,5 % groesser als das Original (an die Izayo-Haende angepasst), Mass unveraendert uebernommen",
-  "abgleich": "identisch mit fn509.unity3d (26.680 Dreiecke, 15 Teilnetze)"
- },
- "hkp30l": {
-  "ok": false,
-  "text": "Vorbild: HK P30L, https://de.wikipedia.org/wiki/HK_P30; Foto in der Cloud nicht ladbar. Modell 217 mm lang (Original kürzer, Lords Mod vergrößert vermutlich wie die anderen Pistolen um etwa 11 %)",
-  "abgleich": "identisch mit hkp30l.unity3d (72.732 Dreiecke, 9 Teilnetze)"
- },
- "steyrhahn": {
-  "ok": false,
-  "text": "Vorbild: Steyr M1912 (Steyr Hahn), https://de.wikipedia.org/wiki/Steyr_M1912; Foto in der Cloud nicht ladbar. Modell 241 mm lang, Original 216 mm: Modell in Lords Mod etwa 11,5 % groesser als das Original (an die Izayo-Haende angepasst), Mass unveraendert uebernommen",
-  "abgleich": "identisch mit steyrhahn.unity3d (4.822 Dreiecke, 4 Teilnetze)"
- },
- "starmodelb": {
-  "ok": false,
-  "text": "Vorbild: Star Modelo B, https://en.wikipedia.org/wiki/Star_Model_B; Foto in der Cloud nicht ladbar. Modell 240 mm lang, Original 215 mm: Modell in Lords Mod etwa 11,5 % groesser als das Original (an die Izayo-Haende angepasst), Mass unveraendert uebernommen",
-  "abgleich": "identisch mit starmodelb.unity3d (20.824 Dreiecke, 9 Teilnetze)"
- },
- "pt9m": {
-  "ok": false,
-  "text": "Vorlage: Unity-Asset „NZ PT-9M Pistol“ (an Makarow-Bauart angelehnt, kein eindeutiges echtes Vorbild); Foto in der Cloud nicht ladbar. Modell 264 mm lang",
-  "abgleich": "identisch mit pt9m.unity3d (35.948 Dreiecke inkl. Skin 02, 12 Teilnetze)"
- },
- "m249": {
-  "ok": false,
-  "text": "Vorbild: FN M249 SAW, Fotos: https://imfdb.org/wiki/FN_Minimi. Fotos konnten in der Cloud nicht angesehen werden; Form gegen bekannte Merkmale und Maße geprüft (Länge 1,041 m ≈ Original 1,04 m (Schaft ausgezogen)).",
-  "abgleich": "Modell direkt aus m249.unity3d"
- },
- "rs2m60": {
-  "ok": false,
-  "text": "Vorbild: M60, Fotos: https://imfdb.org/wiki/M60. Fotos konnten in der Cloud nicht angesehen werden; Form gegen bekannte Merkmale und Maße geprüft (Länge siehe Maßstabzeile, Original 1,105 m).",
-  "abgleich": "Modell direkt aus rs2m60.unity3d"
- },
- "scar": {
-  "ok": false,
-  "text": "Vorbild: FN SCAR-H (Mk17) 16 Zoll, Fotos: https://imfdb.org/wiki/FN_SCAR. Fotos konnten in der Cloud nicht angesehen werden. Maße je Baugruppe (docs/MASSSTAB.md 3.5): Lauf 0,41 m (Soll 0,406, +1 %), Gehäuse mit 20er-Magazin passend, Schaft „kurzer Schaft (Mod)“ (Gesamtlänge eingeschoben 0,822 statt ≈0,89 m; P2 Standardschaft in Echtlänge).",
-  "abgleich": "Modell direkt aus scar.unity3d"
- },
- "ar181": {
-  "ok": false,
-  "text": "Vorbild: ArmaLite AR-18 (Kurzversion AR-18S), Fotos: https://imfdb.org/wiki/ArmaLite_AR-18. Fotos konnten in der Cloud nicht angesehen werden; Form gegen bekannte Merkmale und Maße geprüft (Kurzlauf, nicht skaliert (Designer bestätigt)).",
-  "abgleich": "Modell direkt aus ar181.unity3d"
- },
- "m4blockii": {
-  "ok": false,
-  "text": "Vorbild: M4A1 Block II (SOPMOD), Fotos: https://imfdb.org/wiki/M4_Carbine. Fotos konnten in der Cloud nicht angesehen werden; Form gegen bekannte Merkmale und Maße geprüft (Lauf 11,5 Zoll (Kurzlauf), nicht skaliert (Designer bestätigt)).",
-  "abgleich": "Modell direkt aus m4blockii.unity3d"
- },
- "mp9n": {
-  "ok": false,
-  "text": "Vorbild: B&T MP9-N, Fotos: https://imfdb.org/wiki/Brugger_%26_Thomet_MP9. Fotos konnten in der Cloud nicht angesehen werden; Form gegen bekannte Merkmale und Maße geprüft (Länge eingeklappt ~0,30 m, ausgezogen ~0,52 m).",
-  "abgleich": "Modell direkt aus mp9n.unity3d"
- }
+ "mg42": {"ok": false, "text": "Vorbild: MG 42, https://de.wikipedia.org/wiki/MG_42. Foto konnte in der Cloud nicht geladen werden (Proxy sperrt Wikipedia); Form gegen bekannte Merkmale geprüft (Laufmantel mit Kühlschlitzen, Kolben, Pistolengriff, Gurtkasten links), Länge 1,22 m = Original 1,22 m. Laufmantel-Referenz: vorschau/REFERENZ_LAUFMANTEL.md (imfdb.org/wiki/MG_42, en.wikipedia.org/wiki/MG_42, nationalww2museum.org/node/50161)", "abgleich": "Modell direkt aus mg42.unity3d"},
+ "makarov_pm": {"ok": false, "text": "Vorbild: Makarow PM, https://de.wikipedia.org/wiki/Makarow_PM. Foto in der Cloud nicht ladbar (Proxy), Maße gegen Original geprüft", "abgleich": "identisch (10.920 Dreiecke, gleiche Hülle)"},
+ "malorian": {"ok": false, "text": "Fiktive Waffe (Malorian Arms 3516), kein echtes Foto möglich; Vorlage ist Lords Mod", "abgleich": "identisch (32.048 / 127.320 Dreiecke, gleiche Hülle)"},
+ "rainier_ak": {"ok": false, "text": "Fiktive AK-Abwandlung, Grundform AK-47 (https://de.wikipedia.org/wiki/AK-47); Foto in der Cloud nicht ladbar", "abgleich": "nach Korrektur identisch (Glücksbringer ist Anbauteil, loser Abzug ausgeblendet wie in der Mod)"},
+ "mp9": {"ok": false, "text": "Vorbild: B&T MP9, https://de.wikipedia.org/wiki/B%26T_MP9; Foto in der Cloud nicht ladbar", "abgleich": "identisch (34.132 / 371.249 Dreiecke). Im selben Bundle liegt zusätzlich die MP9-N, die kommt als eigene Waffe"},
+ "glock21": {"ok": false, "text": "Vorbild: Glock 21, https://en.wikipedia.org/wiki/Glock; Foto in der Cloud nicht ladbar", "abgleich": "identisch (78.780 / 207.701 Dreiecke)"},
+ "m1911": {"ok": false, "text": "Vorbild: Colt M1911, https://de.wikipedia.org/wiki/Colt_M1911; Foto in der Cloud nicht ladbar", "abgleich": "identisch (9.533 / 56.561 Dreiecke, Prefab M1911 in pistolen.unity3d)"},
+ "revolver357": {"ok": false, "text": "Vorbild: Revolver .357 Magnum (Modell nicht eindeutig); Foto in der Cloud nicht ladbar", "abgleich": "identisch (20.413 / 29.357 Dreiecke)"},
+ "mp5a5": {"ok": false, "text": "Vorbild: HK MP5A5, https://de.wikipedia.org/wiki/Heckler_%26_Koch_MP5; Foto in der Cloud nicht ladbar", "abgleich": "identisch (20.758 Dreiecke)"},
+ "p90": {"ok": false, "text": "Vorbild: FN P90, https://de.wikipedia.org/wiki/FN_P90; Foto in der Cloud nicht ladbar", "abgleich": "nach Korrektur identisch (50 Patronen im Magazin aus der Mod übernommen)"},
+ "fal": {"ok": false, "text": "Vorbild: FN FAL, https://de.wikipedia.org/wiki/FN_FAL; Foto in der Cloud nicht ladbar", "abgleich": "identisch (13.054 / 55.211 Dreiecke)"},
+ "m4modular": {"ok": false, "text": "Vorbild: M4-Karabiner, https://de.wikipedia.org/wiki/M4_(Karabiner); Foto in der Cloud nicht ladbar", "abgleich": "identisch (23.027 / 83.461 Dreiecke)"},
+ "svd": {"ok": false, "text": "Vorbild: Dragunow SWD, https://de.wikipedia.org/wiki/Dragunow-Scharfsch%C3%BCtzengewehr; Foto in der Cloud nicht ladbar", "abgleich": "identisch (70.836 / 128.678 Dreiecke)"},
+ "mossberg590": {"ok": false, "text": "Vorbild: Mossberg 590, https://en.wikipedia.org/wiki/Mossberg_500; Foto in der Cloud nicht ladbar", "abgleich": "nach Korrektur gleich (6 Kit-Zusatzvisiere entfernt, die nicht in der Mod sind); Lampen/Laser je bis 190 Dreiecke Abweichung bei Kleinflächen"},
+ "benellim2": {"ok": false, "text": "Vorbild: Benelli M2 (Tactical), https://de.wikipedia.org/wiki/Benelli_M2; Foto in der Cloud nicht ladbar (Proxy). Form gegen bekannte Merkmale geprüft (Röhrenmagazin unter dem Lauf, Picatinny-Schiene, Pistolengriffschaft, Ladeklappe unten). Modell 1,10 m lang, Original etwa 1,01 m: in Lords Mod um Faktor 1,105 vergrößert (items.xml: auf die SPAS12-Hände gesetzt), unverändert übernommen", "abgleich": "identisch mit benellim2.unity3d (153.045 Dreiecke alle Teile, 84 Teilnetze, Izayo-Arme weggelassen)"},
+ "g17gen5": {"ok": false, "text": "Vorbild: Glock 17 Gen5, https://de.wikipedia.org/wiki/Glock_17; Foto in der Cloud nicht ladbar. Modell 225 mm lang, Original 202 mm: Modell in Lords Mod etwa 11,5 % groesser als das Original (an die Izayo-Haende angepasst), Mass unveraendert uebernommen", "abgleich": "identisch mit g17gen5.unity3d (30.724 Dreiecke, 12 Teilnetze)"},
+ "fn509": {"ok": false, "text": "Vorbild: FN 509, https://en.wikipedia.org/wiki/FN_509; Foto in der Cloud nicht ladbar. Modell 210 mm lang, Original 188 mm: Modell in Lords Mod etwa 11,5 % groesser als das Original (an die Izayo-Haende angepasst), Mass unveraendert uebernommen", "abgleich": "identisch mit fn509.unity3d (26.680 Dreiecke, 15 Teilnetze)"},
+ "hkp30l": {"ok": false, "text": "Vorbild: HK P30L, https://de.wikipedia.org/wiki/HK_P30; Foto in der Cloud nicht ladbar. Modell 217 mm lang (Original kürzer, Lords Mod vergrößert vermutlich wie die anderen Pistolen um etwa 11 %)", "abgleich": "identisch mit hkp30l.unity3d (72.732 Dreiecke, 9 Teilnetze)"},
+ "steyrhahn": {"ok": false, "text": "Vorbild: Steyr M1912 (Steyr Hahn), https://de.wikipedia.org/wiki/Steyr_M1912; Foto in der Cloud nicht ladbar. Modell 241 mm lang, Original 216 mm: Modell in Lords Mod etwa 11,5 % groesser als das Original (an die Izayo-Haende angepasst), Mass unveraendert uebernommen", "abgleich": "identisch mit steyrhahn.unity3d (4.822 Dreiecke, 4 Teilnetze)"},
+ "starmodelb": {"ok": false, "text": "Vorbild: Star Modelo B, https://en.wikipedia.org/wiki/Star_Model_B; Foto in der Cloud nicht ladbar. Modell 240 mm lang, Original 215 mm: Modell in Lords Mod etwa 11,5 % groesser als das Original (an die Izayo-Haende angepasst), Mass unveraendert uebernommen", "abgleich": "identisch mit starmodelb.unity3d (20.824 Dreiecke, 9 Teilnetze)"},
+ "pt9m": {"ok": false, "text": "Vorlage: Unity-Asset „NZ PT-9M Pistol“ (an Makarow-Bauart angelehnt, kein eindeutiges echtes Vorbild); Foto in der Cloud nicht ladbar. Modell 264 mm lang", "abgleich": "identisch mit pt9m.unity3d (35.948 Dreiecke inkl. Skin 02, 12 Teilnetze)"},
+ "m249": {"ok": false, "text": "Vorbild: FN M249 SAW, Fotos: https://imfdb.org/wiki/FN_Minimi. Fotos konnten in der Cloud nicht angesehen werden; Form gegen bekannte Merkmale und Maße geprüft (Länge 1,041 m ≈ Original 1,04 m (Schaft ausgezogen)).", "abgleich": "Modell direkt aus m249.unity3d"},
+ "rs2m60": {"ok": false, "text": "Vorbild: M60, Fotos: https://imfdb.org/wiki/M60. Fotos konnten in der Cloud nicht angesehen werden; Form gegen bekannte Merkmale und Maße geprüft (Länge siehe Maßstabzeile, Original 1,105 m).", "abgleich": "Modell direkt aus rs2m60.unity3d"},
+ "scar": {"ok": false, "text": "Vorbild: FN SCAR-H (Mk17) 16 Zoll, Fotos: https://imfdb.org/wiki/FN_SCAR. Fotos konnten in der Cloud nicht angesehen werden. Maße je Baugruppe (docs/MASSSTAB.md 3.5): Lauf 0,41 m (Soll 0,406, +1 %), Gehäuse mit 20er-Magazin passend, Schaft „kurzer Schaft (Mod)“ (Gesamtlänge eingeschoben 0,822 statt ≈0,89 m; P2 Standardschaft in Echtlänge).", "abgleich": "Modell direkt aus scar.unity3d"},
+ "ar181": {"ok": false, "text": "Vorbild: ArmaLite AR-18 (Kurzversion AR-18S), Fotos: https://imfdb.org/wiki/ArmaLite_AR-18. Fotos konnten in der Cloud nicht angesehen werden; Form gegen bekannte Merkmale und Maße geprüft (Kurzlauf, nicht skaliert (Designer bestätigt)).", "abgleich": "Modell direkt aus ar181.unity3d"},
+ "m4blockii": {"ok": false, "text": "Vorbild: M4A1 Block II (SOPMOD), Fotos: https://imfdb.org/wiki/M4_Carbine. Fotos konnten in der Cloud nicht angesehen werden; Form gegen bekannte Merkmale und Maße geprüft (Lauf 11,5 Zoll (Kurzlauf), nicht skaliert (Designer bestätigt)).", "abgleich": "Modell direkt aus m4blockii.unity3d"},
+ "mp9n": {"ok": false, "text": "Vorbild: B&T MP9-N, Fotos: https://imfdb.org/wiki/Brugger_%26_Thomet_MP9. Fotos konnten in der Cloud nicht angesehen werden; Form gegen bekannte Merkmale und Maße geprüft (Länge eingeklappt ~0,30 m, ausgezogen ~0,52 m).", "abgleich": "Modell direkt aus mp9n.unity3d"},
+ "kar98k": {"ok": false, "text": "Vorbild: Karabiner 98k, https://de.wikipedia.org/wiki/Karabiner_98k; Foto in der Cloud nicht ladbar (Proxy). Modell 1,214 m lang, Original 1,11 m: in Lords Mod etwa 9 % größer (wie die übrigen Izayo-Waffen), unverändert übernommen. Merkmale geprüft: Tangentenvisier, Korntunnel, abgewinkelter Kammerstängel", "abgleich": "direkt aus kar98k.unity3d (29.165 / 33.671 Dreiecke)"},
+ "mosin": {"ok": false, "text": "Vorbild: Mosin-Nagant M1891, https://de.wikipedia.org/wiki/Mosin-Nagant; Foto in der Cloud nicht ladbar. Modell 1,306 m = Original 1,306 m (Infanteriegewehr). Merkmale: gerader Kammerstängel, Leitervisier, Seitenmontage für PSO-1", "abgleich": "direkt aus mosin.unity3d (15.835 / 53.005 Dreiecke)"},
+ "winchester1867": {"ok": false, "text": "Vorbild: Winchester Model 1866 „Yellow Boy“ (Lord nennt sie 1867), https://de.wikipedia.org/wiki/Winchester_Model_1866; Foto in der Cloud nicht ladbar. Modell 1,04 m (Original Büchse ~1,08 m). Merkmale: Messing-Gehäuse, Unterhebel, Röhrenmagazin", "abgleich": "direkt aus winchester.unity3d, Prefab w67 (23.382 Dreiecke)"},
+ "winchester1873": {"ok": false, "text": "Vorbild: Winchester Model 1873, https://de.wikipedia.org/wiki/Winchester_Model_1873; Foto in der Cloud nicht ladbar. Modell 1,04 m (Karabiner ~0,99 m, Büchse ~1,25 m). Sehr einfaches Modell (2.823 Dreiecke Gehäuse), so in Lords Mod", "abgleich": "direkt aus winchester.unity3d, Prefab w73 (3.295 / 11.639 Dreiecke mit Manschette)"},
+ "fg42": {"ok": false, "text": "Vorbild: FG 42, https://de.wikipedia.org/wiki/FG_42; Foto in der Cloud nicht ladbar. Modell 0,967 m = Original 0,975 m. Merkmale: Magazin links seitlich, Diopter auf Klappsockel, Mündungsbremse", "abgleich": "direkt aus fg42.unity3d (25.411 / 91.074 Dreiecke)"}
 }

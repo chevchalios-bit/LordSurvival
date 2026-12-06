@@ -25,6 +25,10 @@ for p in parts:
     teile.append(dict(datei=p['file'],gruppe=p['node'],mat=p['material'],pos=obj_zu_godot(pos),nrm=obj_zu_godot(nrm),uv=uv))
 # Gruppe -> Knoten im GLB. K['knoten']: {gruppe: [name, eltern, rolle]}; nicht genannte Gruppen haengen an Rahmen
 kn=K['knoten']
+# 'verschieben' {Knotenname: [dx,dy,dz] Godot-Meter vor Skala}: Requisiten, die im Prefab an der Hand haengen (z. B. Ladestreifen im Schaft versteckt), an ihren Platz an der Waffe legen
+for t in teile:
+    d=K.get('verschieben',{}).get(kn.get(t['gruppe'],[None])[0])
+    if d: t['pos']=t['pos']+np.array(d,dtype=t['pos'].dtype)
 
 # ---------- Materialien (Lords Texturen: _D sRGB-Diffus, _SG Glanzfarbe linear + Glaette, _N OpenGL, _E Leuchten)
 TEX=P(K['tex_dir'])

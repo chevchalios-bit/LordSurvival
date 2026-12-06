@@ -60,6 +60,7 @@ def _dreimass():
     """Drei-Maß-Tabelle je Baugruppe (docs/MASSSTAB.md 3.5), aus Konfig "drei_mass": {variante, baugruppen: [{name, mass, soll, ist, hinweis}]}"""
     d = K.get('drei_mass')
     if not d: return 'Drei-Maß-Tabelle: fehlt noch'
+    if isinstance(d, str): return 'Drei-Maß-Prüfung (Liste M): ' + d   # Kurzform (Helfer-Konfigs)
     z = [f"Variante: {d.get('variante', '–')}", '', '| Baugruppe | Maß | Soll (m) | Ist (m) | Abw. | Hinweis |', '|---|---|---|---|---|---|']
     for b in d.get('baugruppen', []):
         so, ist = b.get('soll'), b.get('ist')

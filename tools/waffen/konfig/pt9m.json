@@ -236,5 +236,7 @@
    "Abzug_Skin2"
   ]
  },
- "hinweis_oberflaeche": "TA-Materialregel 6.12.: Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec."
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec.",
+ "hinweis_skala": "Vorbild (NZ PT-9M) ohne gesichertes Echtmass, Lords Mod-Mass unveraendert",
+ "drei_mass": "Kein gesichertes Vorbild (NZ PT-9M, Fantasie-/Asset-Waffe): nicht skaliert, Lords Mod-Maß (L 264, H 168 mm). Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
 }
