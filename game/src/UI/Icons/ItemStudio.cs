@@ -69,7 +69,7 @@ public partial class ItemStudio : Node
         int n = 0;
         foreach (var id in ids)
         {
-            if (nur.Count > 0 && !nur.Contains(id)) continue;
+            if (nur.Count > 0 && !nur.Contains(id) && !(_formen != null && nur.Contains(id[($"bau_{_formen}_").Length..]))) continue;
             _root = new Node3D();
             _vp.AddChild(_root);
             if (id.StartsWith("bau_")) BuildBlock(id); else Models[id](this);
