@@ -18,6 +18,7 @@ uniform vec2 uv_je_meter = vec2(0.5, 0.5);
 uniform int muster = 0;
 uniform bool spiegeln_u = true;            // Blech/Stahl: aus, sonst kippt das Wellenprofil sichtbar
 uniform bool spiegeln_v = false;
+uniform float raster_schritt_v = 0.0;      // > 0: je Block um ganze Schritte (z. B. 0,25 = ein Brett) verschieben
 uniform int versatz_achse = 0;             // muster 1: 1 = jede Kachelreihe zufällig entlang u verschieben (waagerechte Rippen), 2 = jede Spalte entlang v (senkrechte Rippen)
 // Eigene Oberseite (z. B. Mauerkrone auf Ziegeln): Deckflächen nutzen einen zweiten Scan
 uniform bool eigene_oberseite = false;
@@ -29,6 +30,8 @@ uniform float zellgroesse = 0.9;           // Zellen des Zufallsgitters in Kache
 uniform vec3 farbe = vec3(1.0);            // linearer Faktor (keine Farbumrechnung)
 uniform float ton_streuung = 0.07;         // weicher Helligkeitsverlauf über mehrere Kacheln (muster 1), ohne Stufen an Kachelkanten
 uniform float makro_staerke = 0.10;
+uniform float flecken = 0.18;
+uniform float scan_flecken_weg = 0.0;      // 0..1: Flecken des Scans entfernen (Blech: Rost wiederholt sich sonst je Meter)              // Schmutz-/Fleckenebene in Weltkoordinaten, nicht am Raster: bricht sichtbare Wiederholung
 uniform float schmutz = 0.35;              // Schmutz und Regenläufer an Wänden
 uniform float normal_staerke = 1.0;
 uniform float metall = 0.0;                // Scans ohne Metallkarte: Metallanteil von Hand (Stahl, Blech)
@@ -60,14 +63,23 @@ vec3 unpack_n(vec4 t) {
 void probe(vec2 uv, out vec3 alb, out vec3 orm, out vec3 tn) {
 	vec2 dx = dFdx(uv), dy = dFdy(uv);
 	if (muster == 1) {
-		if (versatz_achse == 1) uv.x += hash2(vec2(floor(uv.y), 41.0)).x * 7.0;
-		else if (versatz_achse == 2) uv.y += hash2(vec2(floor(uv.x), 43.0)).x * 7.0;
 		vec2 cell = floor(uv);
+		// Versatz je Kachel entlang der Rippen (Blech/Stahl): das Profil bleibt durchgehend, Rost und Flecken wechseln
+		if (versatz_achse == 1) uv.x += hash2(cell + 41.0).x * 7.0;
+		else if (versatz_achse == 2) uv.y += hash2(cell + 43.0).x * 7.0;
+		// Versatz je Block in ganzen Brettbreiten (Bretter im 1-m-Raster): Fugen bleiben auf den Kanten, Inhalt wechselt
+		if (raster_schritt_v > 0.0) uv.y += floor(hash2(cell + 47.0).y / raster_schritt_v) * raster_schritt_v;
 		vec2 h = hash2(cell + 17.0);
 		vec2 f = fract(uv);
 		vec2 m = vec2((spiegeln_u && h.x > 0.5) ? -1.0 : 1.0, (spiegeln_v && h.y > 0.5) ? -1.0 : 1.0);
 		vec2 u = vec2(m.x < 0.0 ? 1.0 - f.x : f.x, m.y < 0.0 ? 1.0 - f.y : f.y);
 		alb = textureGrad(albedo_tex, u, dx * m, dy * m).rgb * (1.0 + (vnoise(uv * 0.6 + 3.0) - 0.5) * 2.0 * ton_streuung);
+		if (scan_flecken_weg > 0.0) {
+			// großflächige Flecken des Scans (wiederholen sich je Kachel) herausrechnen, Feinstruktur bleibt
+			vec3 low = textureLod(albedo_tex, u, 5.0).rgb;
+			vec3 mean = textureLod(albedo_tex, vec2(0.5), 12.0).rgb;
+			alb = mix(alb, alb / max(low, vec3(0.03)) * mean, scan_flecken_weg);
+		}
 		orm = textureGrad(orm_tex, u, dx * m, dy * m).rgb;
 		tn = unpack_n(textureGrad(normal_tex, u, dx * m, dy * m));
 		tn.xy *= m;
@@ -121,6 +133,11 @@ void fragment() {
 	// Großräumige Variation (je Gebäude und Wandabschnitt) und Verwitterung an Wänden
 	float mk = vnoise(wpos.xz * 0.06 + wpos.y * 0.02) - 0.5;
 	vec3 col = alb * farbe * (1.0 + mk * 2.0 * makro_staerke);
+	// Flecken: zwei Rauschlagen mit krummen Maßstäben (0,37 m und 1,7 m), unabhängig vom 1-m-Raster
+	vec2 fp = abs(n.y) > 0.6 ? wpos.xz : vec2(wpos.x + wpos.z, wpos.y);
+	float fl = smoothstep(0.45, 0.85, vnoise(fp * 0.59 + 11.0) * 0.6 + vnoise(fp * 2.7) * 0.4);
+	col = mix(col, col * vec3(0.72, 0.68, 0.62), fl * flecken);
+	orm.g = mix(orm.g, min(orm.g + 0.15, 1.0), fl * flecken);
 	bool wall = abs(n.y) < 0.6;
 	if (wall && schmutz > 0.0) {
 		float along = abs(n.x) > abs(n.z) ? wpos.z : wpos.x;

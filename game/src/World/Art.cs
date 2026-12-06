@@ -68,8 +68,8 @@ public static class Art
     }
 
     /// <summary>Scan je Blockmaterial: Ordner, Scanfläche in m (aus material.json), Muster (0 gewachsen, 1 gebaut), Farbe.</summary>
-    public sealed record ScanDef(string Dir, float SizeM, int Pattern, bool MirrorU = true, bool MirrorV = false, int Shift = 0,
-        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f);
+    public sealed record ScanDef(string Dir, float SizeM, int Pattern, bool MirrorU = true, bool MirrorV = false, int Shift = 0, float StepV = 0f,
+        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f);
 
     /// <summary>
     /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton.
@@ -77,8 +77,8 @@ public static class Art
     /// </summary>
     public static readonly ScanDef[] BlockDefs =
     {
-        new("holz", 1.0f, 1, MirrorV: true, Dirt: 0.25f),
-        new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.15f, 1.15f, 1.15f), Metal: 0.25f),
+        new("holz", 1.0f, 1, MirrorV: true, StepV: 0.25f, Dirt: 0.25f),
+        new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.15f, 1.15f, 1.15f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f),
         new("beton", 0.42f, 0, Cell: 1.6f),
         new("ziegel", 2.0f, 1, Tone: 0.05f, Top: "putz", TopSizeM: 2f),
         new("putz", 2.0f, 0, Cell: 0.8f),
@@ -105,6 +105,9 @@ public static class Art
         m.SetShaderParameter("farbe", d.Tint ?? new Color(1, 1, 1));
         m.SetShaderParameter("metall", d.Metal);
         m.SetShaderParameter("versatz_achse", d.Shift);
+        m.SetShaderParameter("raster_schritt_v", d.StepV);
+        m.SetShaderParameter("flecken", d.Stains);
+        m.SetShaderParameter("scan_flecken_weg", d.RemoveScanStains);
         if (d.Top != null)
         {
             string t = "res://assets/materials/blocks/" + d.Top + "/";
