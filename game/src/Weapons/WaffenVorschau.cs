@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -62,12 +63,89 @@ public partial class WaffenVorschau : Node3D
     }
 
     private DirectionalLight3D _sun;
+    private Camera3D _obs;
     private int T(float s) => (int)MathF.Round(s * 30f);
     private void At(float s, Action a) => _steps.Add((T(s), a));
     private void Shot(string name) => GetViewport().GetTexture().GetImage().SavePng(Path.Combine(_out, name + ".png"));
 
     private void Plan()
     {
+        if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--phase-fest") >= 0)
+        {
+            // Schwungphase einfrieren: zeigt, ob Hand und Waffe ohne Bewegung zusammenpassen
+            _obs = new Camera3D { Fov = 40f, Near = 0.02f }; AddChild(_obs);
+            float n = 0.3f;
+            foreach (var id in new[] { "rohr", "machete", "axt" })
+                foreach (var ph in WeaponRig.Swings[WeaponDefs.Get(id).Schwung][1..4].Select(k => k.t))
+                {
+                    var w = id; var p = ph;
+                    At(n, () => { _item = w; _rig.DebugPhase = null; });
+                    At(n + 1.0f, () => _rig.DebugPhase = p);
+                    At(n + 1.5f, () =>
+                    {
+                        if (_rig.HandGizmo == null) return;
+                        foreach (var c in _rig.HandGizmo.GetChildren()) c.QueueFree();
+                        var yW = _rig.GripR.GlobalBasis.Y.Normalized();
+                        var mi = new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.004f, BottomRadius = 0.004f, Height = 0.4f }, MaterialOverride = new StandardMaterial3D { AlbedoColor = Colors.Red, ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, NoDepthTest = true } };
+                        AddChild(mi); mi.GlobalTransform = new Transform3D(new Basis(new Quaternion(Vector3.Up, yW)), _rig.GripR.GlobalPosition);
+                        var yH = _rig.HandAxisFromBone(_rig.HandGizmo.GlobalTransform);
+                        var mi2 = new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.004f, BottomRadius = 0.004f, Height = 0.4f }, MaterialOverride = new StandardMaterial3D { AlbedoColor = Colors.Lime, ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, NoDepthTest = true } };
+                        _rig.HandGizmo.AddChild(mi2); mi2.GlobalTransform = new Transform3D(new Basis(new Quaternion(Vector3.Up, yH.Basis.Y.Normalized())), yH.Origin);
+                        GD.Print($"GIZMO {w} {p} hand {_rig.HandGizmo.GlobalPosition} grip {_rig.GripR.GlobalPosition}");
+                    });
+                    At(n + 1.6f, () => Shot($"fest_{w}_{p:0.00}"));
+                    At(n + 1.65f, () =>
+                    {
+                        var t = _rig.GripR.GlobalPosition; var b = _cam.GlobalBasis;
+                        _obs.GlobalTransform = Transform3D.Identity.Translated(t + b * new Vector3(0.6f, 0.15f, -0.5f).Normalized() * 0.35f).LookingAt(t, b * Vector3.Up);
+                        _obs.Current = true;
+                    });
+                    At(n + 1.75f, () => { Shot($"fest_{w}_{p:0.00}_seite"); _cam.Current = true; });
+                    n += 1.9f;
+                }
+            At(n, () => GetTree().Quit());
+            return;
+        }
+        if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--masstab") >= 0)
+        {
+            // Maßstab (QS-Liste M): Waffen aufrecht neben 1-m-Block und 1,80-m-Spieler, Seitenansicht orthografisch
+            _rig.QueueFree();
+            foreach (var ch in GetChildren()) if (ch is MeshInstance3D bm && bm.Mesh is BoxMesh) bm.Visible = false;   // Kulisse aus
+            var mat = new StandardMaterial3D { AlbedoColor = new Color(0.75f, 0.72f, 0.66f), Roughness = 0.9f };
+            AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = Vector3.One }, Position = new Vector3(-1.2f, 0.5f, 0f), MaterialOverride = mat });
+            AddChild(new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.22f, Height = 1.8f }, Position = new Vector3(-0.3f, 0.9f, 0f), MaterialOverride = mat });
+            float x = 0.4f;
+            foreach (var id in new[] { "rohr", "machete", "axt", "keule", "vorschlaghammer", "spitzhacke", "schaufel" })
+            {
+                var m = GD.Load<PackedScene>(WeaponDefs.Get(id).Modell).Instantiate<Node3D>();
+                AddChild(m);
+                var aabb = new Aabb(); bool first = true;
+                foreach (var mi in m.FindChildren("*", "MeshInstance3D", true, false))
+                {
+                    var b = ((MeshInstance3D)mi).GetAabb(); var tr = ((Node3D)mi).GlobalTransform;
+                    var w = tr * b; aabb = first ? w : aabb.Merge(w); first = false;
+                }
+                // längste Achse nach oben stellen
+                var sz = aabb.Size;
+                if (sz.Z >= sz.Y && sz.Z >= sz.X) m.RotationDegrees = new Vector3(-90, 0, 0);
+                else if (sz.X > sz.Y) m.RotationDegrees = new Vector3(0, 0, 90);
+                Aabb Box() { var bb = new Aabb(); bool f1 = true; foreach (var mi in m.FindChildren("*", "MeshInstance3D", true, false)) { var w = ((Node3D)mi).GlobalTransform * ((MeshInstance3D)mi).GetAabb(); bb = f1 ? w : bb.Merge(w); f1 = false; } return bb; }
+                var bz = Box(); if (bz.Size.Z > bz.Size.X) m.RotateY(Mathf.Pi * 0.5f);   // breite Seite zur Kamera
+                var aabb2 = new Aabb(); first = true;
+                foreach (var mi in m.FindChildren("*", "MeshInstance3D", true, false))
+                {
+                    var w = ((Node3D)mi).GlobalTransform * ((MeshInstance3D)mi).GetAabb(); aabb2 = first ? w : aabb2.Merge(w); first = false;
+                }
+                m.Position += new Vector3(x - aabb2.Position.X, -aabb2.Position.Y, -aabb2.GetCenter().Z);
+                GD.Print($"MASSSTAB {id} B {aabb2.Size.X:0.000} H {aabb2.Size.Y:0.000} T {aabb2.Size.Z:0.000} m");
+                x += aabb2.Size.X + 0.18f;
+            }
+            _cam.Projection = Camera3D.ProjectionType.Orthogonal; _cam.KeepAspect = Camera3D.KeepAspectEnum.Width; _cam.Size = x + 1.9f;
+            _cam.Position = new Vector3((x - 1.8f) * 0.5f, (x + 1.9f) * 9f / 32f - 0.05f, 6f); _cam.Rotation = Vector3.Zero;
+            At(1.0f, () => Shot("masstab_nahkampf"));
+            At(1.2f, () => GetTree().Quit());
+            return;
+        }
         if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--lage-suchen") >= 0)
         {
             // Stielrichtung und Handfläche suchen, bei denen das Handgelenk (rechts, dann links) fast gerade bleibt
@@ -139,7 +217,7 @@ public partial class WaffenVorschau : Node3D
                 var w = id;
                 At(n, () => { _item = w; _rig.DebugHalt = null; _rig.DebugRot = null; _cam.Current = true; });
                 At(n + 1.0f, () => ArmRig.DebugOut = true); At(n + 1.04f, () => ArmRig.DebugOut = false);
-                At(n + 1.1f, () => { GD.Print($"HANDGELENK {w} ruhe R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"nah_{w}_ego"); });
+                At(n + 1.1f, () => { GD.Print($"AUGE-GRIFF {w} {(_rig.GripR.GlobalPosition - _cam.GlobalPosition).Length():0.000} m"); GD.Print($"HANDGELENK {w} ruhe R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"nah_{w}_ego"); });
                 At(n + 1.2f, () => View(w, "seite", new Vector3(1f, 0.2f, -0.9f), Vector3.Up));
                 At(n + 1.3f, () => Shot($"nah_{w}_seite"));
                 At(n + 1.4f, () => View(w, "innen", new Vector3(-1f, 0.25f, -0.2f), Vector3.Up));
@@ -165,7 +243,7 @@ public partial class WaffenVorschau : Node3D
             float d = def.Dauer;
             var keys = WeaponRig.Swings[def.Schwung];
             At(t + 1.05f + d * keys[1].t, () => { GD.Print($"HANDGELENK {w} ausholen R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"schwung_{w}_1_ausholen"); });
-            At(t + 1.05f + d * keys[2].t, () => { GD.Print($"HANDGELENK {w} treffen R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"schwung_{w}_2_treffen"); });
+            At(t + 1.05f + d * keys[2].t - 0.04f, () => ArmRig.DebugOut = true); At(t + 1.05f + d * keys[2].t, () => { ArmRig.DebugOut = false; GD.Print($"HANDGELENK {w} treffen R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"schwung_{w}_2_treffen"); });
             At(t + 1.05f + d * keys[3].t, () => Shot($"schwung_{w}_3_durchziehen"));
             t += 2.0f + d;
         }

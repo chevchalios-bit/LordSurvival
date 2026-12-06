@@ -39,7 +39,17 @@ public partial class WeaponRig : Node3D
     public WeaponDef Def { get; private set; } = new();
     public bool Swinging => _swingT >= 0;
     /// <summary>Fortschritt des laufenden Schwungs 0–1, sonst -1.</summary>
-    public float SwingPhase => _swingT < 0 ? -1f : Math.Clamp(_swingT / MathF.Max(0.05f, Def.Dauer), 0f, 1f);
+    public float? DebugPhase;
+    public BoneAttachment3D HandGizmo;
+    /// <summary>Prüfhilfe: Griffrahmen, wie ihn der gerenderte Handknochen (global) vorgibt.</summary>
+    public Transform3D HandAxisFromBone(Transform3D handGlobal)
+    {
+        _ik.R.Poses.TryGetValue(Def.Griff ?? "", out var gp);
+        var gr = gp?.GripRest ?? _ik.R.GripRest; var palm = gp?.Palm ?? _ik.R.Palm;
+        var m = handGlobal.Basis.Orthonormalized() * (_sk.GlobalTransform.Basis * _ik.R.GHand.Basis).Orthonormalized().Inverse();
+        return new Transform3D(m * _sk.GlobalTransform.Basis.Orthonormalized() * gr, handGlobal.Origin + m * (_sk.GlobalTransform.Basis * (palm - _ik.R.GHand.Origin)));
+    }
+    public float SwingPhase => DebugPhase ?? (_swingT < 0 ? -1f : Math.Clamp(_swingT / MathF.Max(0.05f, Def.Dauer), 0f, 1f));
 
     private Node3D _arms; private Skeleton3D _sk; private ArmRig _ik;
     private readonly Node3D _weapon = new() { Name = "Waffe" };
@@ -69,6 +79,7 @@ public partial class WeaponRig : Node3D
 
     public override void _Ready()
     {
+        ProcessPriority = -100;   // vor dem Skelett rechnen, damit Hand und Waffe im selben Bild stehen
         Name = "WeaponRig";
         AddChild(_weapon); AddChild(_virtL); AddChild(_restL);
         _weapon.AddChild(_virtR);
@@ -84,6 +95,11 @@ public partial class WeaponRig : Node3D
             _arms.Basis = new Basis(Vector3.Up, Mathf.Pi);
             _arms.Position = new Vector3(0f, -1.60f, 0.10f);
             _sk = FindSkeleton(_arms);
+            if (OS.HasEnvironment("LS_HANDACHSE") && _sk != null)
+            {
+                // Prüfhilfe: roter Stab am Handknochen entlang der erwarteten Stielachse
+                var ba = new BoneAttachment3D { BoneName = "hand_r" }; _sk.AddChild(ba); HandGizmo = ba;
+            }
             if (_sk != null) { _ik = new ArmRig(_sk); LoadClipGrips(_ik); }
             Prepare(_arms);
         }
@@ -250,8 +266,8 @@ public partial class WeaponRig : Node3D
     // Schwungabläufe: (Zeit 0–1, Lage, Drehung in Grad Nicken/Gieren/Rollen)
     internal static readonly Dictionary<string, (float t, Vector3 p, Vector3 r)[]> Swings = new()
     {
-        ["quer"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.30f, new Vector3(0.03f, 0.02f, 0.03f), new Vector3(10, -25, -30)), (0.46f, new Vector3(-0.09f, -0.02f, -0.20f), new Vector3(-20, 10, 50)), (0.62f, new Vector3(-0.20f, -0.05f, -0.06f), new Vector3(-35, 60, 80)), (1f, Vector3.Zero, Vector3.Zero) },
-        ["schraeg"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.28f, new Vector3(0.02f, 0.04f, 0.03f), new Vector3(15, -15, -25)), (0.44f, new Vector3(-0.09f, -0.04f, -0.20f), new Vector3(-25, 20, 30)), (0.6f, new Vector3(-0.18f, -0.14f, -0.06f), new Vector3(-60, 45, 70)), (1f, Vector3.Zero, Vector3.Zero) },
+        ["quer"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.30f, new Vector3(0.03f, 0.02f, 0.03f), new Vector3(10, -25, -30)), (0.46f, new Vector3(-0.09f, -0.02f, -0.20f), new Vector3(-20, 10, 50)), (0.62f, new Vector3(-0.18f, -0.04f, -0.08f), new Vector3(-20, 40, 65)), (1f, Vector3.Zero, Vector3.Zero) },
+        ["schraeg"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.28f, new Vector3(0.02f, 0.04f, 0.03f), new Vector3(15, -15, -25)), (0.44f, new Vector3(-0.09f, -0.04f, -0.20f), new Vector3(-25, 20, 30)), (0.6f, new Vector3(-0.16f, -0.12f, -0.08f), new Vector3(-40, 30, 55)), (1f, Vector3.Zero, Vector3.Zero) },
         ["oben"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.34f, new Vector3(0.0f, 0.02f, -0.02f), new Vector3(18, 0, 0)), (0.52f, new Vector3(-0.03f, -0.10f, -0.25f), new Vector3(-95, 4, 0)), (0.66f, new Vector3(-0.03f, -0.20f, -0.18f), new Vector3(-125, 5, 4)), (1f, Vector3.Zero, Vector3.Zero) },
         ["stoss"] = new[] { (0f, Vector3.Zero, Vector3.Zero), (0.25f, new Vector3(0.02f, -0.02f, 0.07f), new Vector3(4, 0, 0)), (0.42f, new Vector3(-0.09f, 0.07f, -0.34f), new Vector3(-6, 8, 0)), (0.58f, new Vector3(-0.09f, 0.06f, -0.32f), new Vector3(-6, 8, 0)), (1f, Vector3.Zero, Vector3.Zero) },
     };
@@ -272,7 +288,7 @@ public partial class WeaponRig : Node3D
     {
         var pos = DebugHalt ?? Def.HaltPos; var rotDeg = DebugRot ?? Def.HaltRot;
         Vector3 sp = Vector3.Zero, sr = Vector3.Zero;
-        if (_swingT >= 0 && Swings.TryGetValue(Def.Schwung, out var keys))
+        if ((_swingT >= 0 || DebugPhase != null) && Swings.TryGetValue(Def.Schwung, out var keys))
         {
             (sp, sr) = Sample(keys, SwingPhase);
             if (Def.Klasse == "faust" && _punchSide == 1) { sp.X = -sp.X; }
@@ -361,12 +377,21 @@ public partial class WeaponRig : Node3D
         var markerInWeapon = _weapon.GlobalTransform.AffineInverse() * _gripR.GlobalTransform;
         _weapon.GlobalTransform = want * markerInWeapon.AffineInverse();
         WristR = _ik.LastWristDegClamped; WristRWunsch = _ik.LastWristDeg;
+        if (ArmRig.DebugOut || OS.HasEnvironment("LS_GRIFFACHSE"))
+        {
+            _sk.ForceUpdateAllBoneTransforms();
+            var hb = _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
+            _ik.R.Poses.TryGetValue(Def.Griff ?? "", out var gpp); var gr = gpp?.GripRest ?? _ik.R.GripRest;
+            var expY = (_sk.GlobalTransform.Basis * _sk.GetBoneGlobalPose(_ik.R.Hand).Basis.Orthonormalized() * _ik.R.GHand.Basis.Orthonormalized().Inverse() * gr).Y.Normalized();
+            GD.Print($"GRIFFACHSE {Def.Id} Winkel Stiel(Waffe) zu Stiel(Hand) {Mathf.RadToDeg(expY.AngleTo(_gripR.GlobalBasis.Y.Normalized())):0.0}° swing {SwingPhase:0.00}"); GD.Print($"GRIFFLAGE {Def.Id} actual-hand {(want.Origin - hb.Origin).Length():0.000} marker-actual {(_gripR.GlobalPosition - want.Origin).Length():0.000} sk-scale {_sk.GlobalTransform.Basis.Scale}");
+        }
         var l = _gripL ?? _restL;
         _ik.ExtraTwistDeg = Def.DrehungL != 0 ? Def.DrehungL : -Def.Drehung;
         var actualL = _ik.Solve(_ik.L, inv * l.GlobalTransform, _gripL == null ? 25f : curl, _gripL == null ? null : pose);
         WristL = _ik.LastWristDegClamped; WristLWunsch = _ik.LastWristDeg;
         _ik.ExtraTwistDeg = 0f;
         if (l == _virtL) _virtL.GlobalTransform = _sk.GlobalTransform * actualL;   // linke Faust folgt der begrenzten Hand
+        _sk.ForceUpdateAllBoneTransforms();   // Haut im selben Bild wie die Waffe (sonst hängt die Hand ein Bild hinterher)
         if (OS.HasEnvironment("LS_WAFFEN_DEBUG") && Engine.GetProcessFrames() % 30 == 0) GD.Print("FINGER ", Def.Id, " ", _ik.Debug(_ik.R));
     }
 

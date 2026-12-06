@@ -361,6 +361,7 @@ public sealed class ArmRig
 
     /// <summary>Legt eine Hand auf den Griff (Skelettraum). curl in Grad je Fingerglied.</summary>
     /// <summary>Größte Abwinkelung des Handgelenks (Beugen/Seitneigen) in Grad; Rest übernimmt die Waffe.</summary>
+    public Basis LastHandB;
     public float PoleFollow = 0.85f;   // 0 = feste Ellenbogenrichtung, 1 = ganz nach Handlage
     public float WristLimitDeg = 25f;
     /// <summary>Größte Unterarmdrehung (Pronation/Supination) gegenüber der Ruhelage in Grad.</summary>
@@ -431,6 +432,7 @@ public sealed class ArmRig
         lowB = lowB * new Basis(twistC * new Quaternion(axis, ex));
         handB = (lowB.Orthonormalized() * new Basis(swing * rel0)).Scaled(d.GHand.Basis.Scale);
 
+        LastHandB = handB.Orthonormalized();
         Sk.SetBonePoseRotation(d.Up, (d.GClav.Basis.Inverse() * upB).GetRotationQuaternion());
         Sk.SetBonePoseRotation(d.Low, (upB.Inverse() * lowB).GetRotationQuaternion());
         Sk.SetBonePoseRotation(d.Hand, (lowB.Inverse() * handB).GetRotationQuaternion());
