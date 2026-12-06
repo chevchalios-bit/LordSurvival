@@ -456,6 +456,7 @@ public partial class ShapeMenu : UiWindow
 
     private static string Frac(float v)
     {
+        if (v > 0.001f && v < 0.0625f) return "<⅛";   // dünne Bretter (Ortgang, Leisten) nicht als 0 zeigen
         int e = (int)Math.Round(v * 8);
         int whole = e / 8, r = e % 8;
         string f = r switch { 1 => "⅛", 2 => "¼", 3 => "⅜", 4 => "½", 5 => "⅝", 6 => "¾", 7 => "⅞", _ => "" };

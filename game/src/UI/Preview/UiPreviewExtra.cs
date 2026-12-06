@@ -47,6 +47,7 @@ public partial class UiPreview
             var mm = m;
             yield return ($"formen_alle_{m.ToString().ToLowerInvariant()}", () => { var w = new ShapeMenu(new FakeShapes { Owner = this }); w.Ready += () => w.ShowCategory(null, null, mm); return w; });
         }
+        yield return ("formen_gruppe_traufen", () => { var w = new ShapeMenu(new FakeShapes { Owner = this }); w.Ready += () => w.ShowCategory("Dach", "Traufen und Ortgänge", BMat.Beton); return w; });
         int k = 0;
         foreach (var c in Blocks.Categories)
         {
