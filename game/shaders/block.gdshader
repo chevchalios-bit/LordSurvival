@@ -152,9 +152,9 @@ void fragment() {
 	col *= COLOR.rgb;
 	float rough = orm.g;
 	float ao = orm.r;
-	schaden_anwenden(1.0 - COLOR.a, fp, col, rough, ao);
-	float wet = wetness * (wall ? 0.7 : 1.0);
 	float met = max(orm.b, metall);
+	schaden_anwenden_m(1.0 - COLOR.a, fp, col, rough, ao, met);
+	float wet = wetness * (wall ? 0.7 : 1.0);
 	col *= 1.0 - wet * 0.3 * (1.0 - met);
 	rough = mix(rough, rough * 0.35, wet);
 

@@ -27,7 +27,7 @@ public partial class MaterialVorschau : Node3D
         Directory.CreateDirectory(_out);
         GetWindow().Size = new Vector2I(1600, 900);
 
-        var sky = new Sky { SkyMaterial = new ProceduralSkyMaterial { SkyTopColor = new Color(0.32f, 0.46f, 0.68f), SkyHorizonColor = new Color(0.68f, 0.72f, 0.76f), GroundHorizonColor = new Color(0.45f, 0.43f, 0.40f), GroundBottomColor = new Color(0.2f, 0.19f, 0.17f) } };
+        var sky = new Sky { SkyMaterial = new ProceduralSkyMaterial { SkyTopColor = new Color(0.32f, 0.46f, 0.68f), SkyHorizonColor = new Color(0.68f, 0.72f, 0.76f), GroundHorizonColor = new Color(0.52f, 0.50f, 0.46f), GroundBottomColor = new Color(0.42f, 0.40f, 0.36f) } };   // Boden hell wie im Spiel (Gelände reflektiert), sonst Schattenseiten zu dunkel
         var env = new Godot.Environment
         {
             BackgroundMode = Godot.Environment.BGMode.Sky, Sky = sky,
@@ -77,10 +77,14 @@ public partial class MaterialVorschau : Node3D
                 int id = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)mats[i], C = c, S = Vector3.One, FloorY = 0, MaxHp = 1000f });
                 st.Pieces[id].Hp = 1000f * frac[k];
             }
+            // Wandstück 4 × 3 Blöcke in Stufe 0 (Kachelprüfung, Bild-QS)
+            for (int x = 0; x < 4; x++) for (int y = 0; y < 3; y++)
+                st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)mats[i], C = new Vector3(34.5f + x, y + 0.5f, z + 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
+            nah.Add(("wand4x3_" + mats[i].ToString().ToLowerInvariant(), new Vector3(36f, 1.6f, z - 4.2f), new Vector3(36f, 1.5f, z + 0.5f)));
             nah.Add(("nah_" + mats[i].ToString().ToLowerInvariant(), new Vector3(24.3f, 1.65f, z - 3.1f), new Vector3(24.3f, 0.45f, z + 0.5f)));
         }
         AddChild(st.Instantiate());
-        AddMesh(BMat.Beton, b => { for (int x = 18; x < 31; x++) for (int z = -4; z < 66; z++) b.Box(new Vector3(x + 0.5f, -0.5f, z + 0.5f), Vector3.One, Colors.White); });
+        AddMesh(BMat.Beton, b => { for (int x = 18; x < 40; x++) for (int z = -4; z < 66; z++) b.Box(new Vector3(x + 0.5f, -0.5f, z + 0.5f), Vector3.One, Colors.White); });
         _shots = _shots.Concat(nah).ToArray();
         if (OS.GetEnvironment("LS_NUR_NAH") == "1") _shots = nah.ToArray();   // nur die Nahaufnahmen (schneller)
         _cam = new Camera3D { Fov = 70f, Current = true };
