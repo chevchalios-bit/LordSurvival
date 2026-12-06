@@ -114,22 +114,102 @@ public sealed class ArmRig
             }
         }
         gp.Bones = bones.ToArray(); gp.Local = local.ToArray();
-        // Stielachse: Mittelpunkte der Krümmungskreise von Zeige- und kleinem Finger
-        Vector3? cI = joints[1] != null ? Circum(joints[1][0], joints[1][1], joints[1][2]) : null;
+        FinishPose(d, s, gp, joints, true);
+        return gp;
+    }
+
+    /// <summary>Stielachse und Stielmitte aus den Krümmungskreisen von Mittel- und kleinem Finger
+    /// (Zeigefinger zählt nicht, er kann am Abzug liegen).</summary>
+    private void FinishPose(Side d, string s, GripPose gp, Vector3[][] joints, bool withIndex = false)
+    {
+        Vector3? cI = withIndex && joints[1] != null ? Circum(joints[1][0], joints[1][1], joints[1][2]) : null;
         Vector3? cM = joints[2] != null ? Circum(joints[2][0], joints[2][1], joints[2][2]) : null;
         Vector3? cP = joints[4] != null ? Circum(joints[4][0], joints[4][1], joints[4][2]) : null;
-        if (cI.HasValue && cM.HasValue && cP.HasValue)
+        if (cM.HasValue && cP.HasValue)
         {
-            var y = (cI.Value - cP.Value).Normalized();
+            var y = ((cI ?? cM.Value) - cP.Value).Normalized();
             if (y.Dot(d.FHandle) < 0) y = -y;
             var palmC = d.GHand.Origin + (Sk.GetBoneGlobalRest(Sk.FindBone("middle_01_" + s)).Origin - d.GHand.Origin) * 0.5f;
             var z = cM.Value - palmC; z = (z - y * z.Dot(y)).Normalized();
             gp.GripRest = new Basis(y.Cross(z), y, z).Orthonormalized();
-            gp.Palm = (cI.Value + cM.Value + cP.Value) / 3f;
-            if (OS.HasEnvironment("LS_WAFFEN_DEBUG")) GD.Print($"POSE {s} palm {gp.Palm} cI {cI} cM {cM} cP {cP} mid {joints[2][0]} {joints[2][1]} {joints[2][2]} hand {d.GHand.Origin}");
+            gp.Palm = cI.HasValue ? (cI.Value + cM.Value + cP.Value) / 3f : (cM.Value + cP.Value) * 0.5f + y * 0.006f;
         }
         else { gp.GripRest = d.GripRest; gp.Palm = d.Palm; }
-        return gp;
+    }
+
+    /// <summary>Griffpose 1:1 aus einem Clip der Animations-Regie zur Zeit t. Die Fingerdrehungen werden relativ zur
+    /// Hand und zur Ruhelage des Quellskeletts übernommen, damit abweichende Knochenachsen beim Export nichts verfälschen.</summary>
+    public void AddClipPose(string name, Skeleton3D src, Animation anim, float t)
+    {
+        foreach (var (d, s) in new[] { (L, "l"), (R, "r") })
+        {
+            var gp = new GripPose();
+            var bones = new System.Collections.Generic.List<int>(); var local = new System.Collections.Generic.List<Quaternion>();
+            var joints = new Vector3[5][];
+            bool any = false;
+            int sh = src.FindBone("hand_" + s);
+            if (sh < 0) continue;
+            for (int k = 0; k < 5; k++)
+            {
+                joints[k] = new Vector3[4];
+                Basis srcPosedParent = Basis.Identity, srcRestParent = Basis.Identity;   // relativ zur Quellhand
+                Basis ourPosedParent = Basis.Identity;                                    // relativ zu unserer Hand
+                Transform3D ourG = default; bool first = true;
+                for (int j = 0; j < 3; j++)
+                {
+                    string bn = $"{FingerNames[k]}_0{j + 1}_{s}";
+                    int bi = Sk.FindBone(bn), si = src.FindBone(bn);
+                    if (bi < 0 || si < 0) { joints[k] = null; break; }
+                    if (first)
+                    {
+                        // Elternkette zwischen Hand und Grundglied (z. B. Mittelhand) in Ruhe
+                        var sp = src.GetBoneGlobalRest(src.GetBoneParent(si)); var sH = src.GetBoneGlobalRest(sh);
+                        srcRestParent = srcPosedParent = (sH.Basis.Inverse() * sp.Basis).Orthonormalized();
+                        var op = Sk.GetBoneGlobalRest(Sk.GetBoneParent(bi)); var oH = d.GHand;
+                        ourPosedParent = (oH.Basis.Orthonormalized().Inverse() * op.Basis.Orthonormalized()).Orthonormalized();
+                        ourG = Sk.GetBoneGlobalRest(Sk.GetBoneParent(bi));
+                        first = false;
+                    }
+                    var sRestL = src.GetBoneRest(si).Basis.Orthonormalized();
+                    var q = sRestL.GetRotationQuaternion();
+                    int tr = FindTrack(anim, bn, Animation.TrackType.Rotation3D);
+                    if (tr >= 0) { q = anim.RotationTrackInterpolate(tr, t); any = true; }
+                    var srcRest = srcRestParent * sRestL;          // Quelle Ruhe relativ Hand
+                    var srcPosed = srcPosedParent * new Basis(q);  // Quelle Pose relativ Hand
+                    var ourRest = (d.GHand.Basis.Orthonormalized().Inverse() * Sk.GetBoneGlobalRest(bi).Basis.Orthonormalized());
+                    var ourPosed = srcPosed * srcRest.Inverse() * ourRest;
+                    var loc = (ourPosedParent.Inverse() * ourPosed).Orthonormalized().GetRotationQuaternion();
+                    bones.Add(bi); local.Add(loc);
+                    var restT = Sk.GetBoneRest(bi);
+                    ourG = ourG * new Transform3D(new Basis(loc).Scaled(restT.Basis.Scale), restT.Origin);
+                    joints[k][j] = ourG.Origin;
+                    srcRestParent = srcRest; srcPosedParent = srcPosed; ourPosedParent = ourPosed;
+                }
+            }
+            if (!any) continue;
+            gp.Bones = bones.ToArray(); gp.Local = local.ToArray();
+            FinishPose(d, s, gp, joints);
+            d.Poses[name] = gp;
+        }
+    }
+
+    /// <summary>Stielrahmen aus dem Clip-json übernehmen (relativ zum Handknochen: Stielmitte, Stielachse zur
+    /// Zeigefingerseite, Normale von der Handfläche zum Stiel). Ersetzt die Schätzung aus den Fingerkrümmungen.</summary>
+    public void SetGripFrame(string name, string side, Vector3 mitte, Vector3 achse, Vector3 normale)
+    {
+        var d = side == "l" ? L : R;
+        if (!d.Poses.TryGetValue(name, out var gp)) return;
+        var hb = d.GHand.Basis.Orthonormalized();
+        var y = (hb * achse).Normalized(); var z = hb * normale; z = (z - y * z.Dot(y)).Normalized();
+        gp.GripRest = new Basis(y.Cross(z), y, z).Orthonormalized();
+        gp.Palm = d.GHand.Origin + hb * mitte;
+    }
+
+    private static int FindTrack(Animation a, string bone, Animation.TrackType type)
+    {
+        for (int i = 0; i < a.GetTrackCount(); i++)
+            if (a.TrackGetType(i) == type && a.TrackGetPath(i).ToString().EndsWith(":" + bone)) return i;
+        return -1;
     }
 
     private static Quaternion Arc(Vector3 a, Vector3 b)

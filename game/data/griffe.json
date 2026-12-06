@@ -547,5 +547,7 @@
     }
    }
   }
- }
+ },
+ "clips": {},
+ "_clips_info": "clips: Griffposen 1:1 aus Clips der Animations-Regie, {\"name\": {\"datei\": res://...glb, \"clip\": ..., \"zeit\": s, \"r\"/\"l\": {\"mitte\",\"achse\",\"normale\"} relativ zum Handknochen}}. Name wie in waffen.json \"griff\"."
 }

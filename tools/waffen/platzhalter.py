@@ -99,8 +99,8 @@ finish('rohr', (0, 0, 0.1), blade=((0, 0, 0.3), (0, 0, 0.75)))
 
 # --- Machete: Griff 0,14 m, Klinge 0,45 m, Schneide vorn (+Y in Blender)
 reset(); parts.clear()
-box(0.016, 0.03, 0.14, (0, 0, 0.07), KUNST(), 0.004)
-for z in (0.04, 0.1): cyl(0.0035, 0.018, 0, STAHL(), seg=8).rotation_euler = (0, math.pi / 2, 0); parts[-1].location = (-0.009, 0, z)
+box(0.024, 0.034, 0.14, (0, 0, 0.07), KUNST(), 0.007)
+for z in (0.04, 0.1): cyl(0.0035, 0.018, 0, STAHL(), seg=8).rotation_euler = (0, math.pi / 2, 0); parts[-1].location = (-0.013, 0, z)
 bl = box(0.003, 0.05, 0.42, (0, 0.006, 0.35), STAHL(), 0.0008, taper=(1.0, 1.0))
 # Spitze: oberste Ecke der Klinge schräg
 cyl(0.003, 0.002, 0.14, STAHL_DUNKEL(), seg=8)

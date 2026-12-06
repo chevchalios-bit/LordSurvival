@@ -44,6 +44,8 @@ public partial class WeaponRig : Node3D
     private Node3D _arms; private Skeleton3D _sk; private ArmRig _ik;
     private readonly Node3D _weapon = new() { Name = "Waffe" };
     private Node3D _model, _gripR, _gripL;
+    /// <summary>Griffmarker der Hände (für Vorschau und spätere Effekte), GripL null bei einhändig.</summary>
+    public Node3D GripR => _gripR; public Node3D GripL => _gripL;
     private readonly Node3D _virtR = new() { Name = "FaustR" }, _virtL = new() { Name = "FaustL" }, _restL = new() { Name = "RuheL" };
     private string _curId = "\0", _wantId;
     private float _equip = 0f;     // 0 weg, 1 bereit
@@ -76,7 +78,7 @@ public partial class WeaponRig : Node3D
             _arms.Basis = new Basis(Vector3.Up, Mathf.Pi);
             _arms.Position = new Vector3(0f, -1.60f, 0.10f);
             _sk = FindSkeleton(_arms);
-            if (_sk != null) _ik = new ArmRig(_sk);
+            if (_sk != null) { _ik = new ArmRig(_sk); LoadClipGrips(_ik); }
             Prepare(_arms);
         }
         WeaponDefs.Load();
@@ -284,6 +286,39 @@ public partial class WeaponRig : Node3D
             _virtL.Transform = new Transform3D(Basis.FromEuler(lr) * FistBasis(1f), lp);
             if (_punchSide == 1 && _swingT >= 0) _weapon.Transform = new Transform3D(Basis.FromEuler(_swayRot.X + _moveRot.X) * hold, pos + _swayPos.X + _movePos.X + _land.X);
         }
+    }
+
+    /// <summary>Griffposen 1:1 aus Clips der Animations-Regie (data/griffe.json, Abschnitt "clips").</summary>
+    private static void LoadClipGrips(ArmRig ik)
+    {
+        using var f = FileAccess.Open("res://data/griffe.json", FileAccess.ModeFlags.Read);
+        if (f == null) return;
+        using var doc = System.Text.Json.JsonDocument.Parse(f.GetAsText());
+        if (!doc.RootElement.TryGetProperty("clips", out var clips)) return;
+        foreach (var c in clips.EnumerateObject())
+        {
+            string datei = c.Value.GetProperty("datei").GetString(), clip = c.Value.GetProperty("clip").GetString();
+            float zeit = c.Value.TryGetProperty("zeit", out var z) ? z.GetSingle() : 0f;
+            if (!ResourceLoader.Exists(datei)) { GD.PrintErr($"Griff-Clip fehlt: {datei}"); continue; }
+            var root = GD.Load<PackedScene>(datei).Instantiate();
+            var aps = root.FindChildren("*", "AnimationPlayer", true, false);
+            var sks = root.FindChildren("*", "Skeleton3D", true, false);
+            if (aps.Count > 0 && aps[0] is AnimationPlayer ap && ap.HasAnimation(clip) && sks.Count > 0)
+            {
+                ik.AddClipPose(c.Name, (Skeleton3D)sks[0], ap.GetAnimation(clip), zeit);
+                // optional: Stielrahmen je Seite {"r": {"mitte": [..], "achse": [..], "normale": [..]}}
+                foreach (var side in new[] { "r", "l" })
+                    if (c.Value.TryGetProperty(side, out var fr))
+                        ik.SetGripFrame(c.Name, side, V(fr, "mitte"), V(fr, "achse"), V(fr, "normale"));
+            }
+            else GD.PrintErr($"Griff-Clip {clip} nicht in {datei}");
+            root.Free();
+        }
+    }
+
+    private static Vector3 V(System.Text.Json.JsonElement e, string k)
+    {
+        var a = e.GetProperty(k); return new Vector3(a[0].GetSingle(), a[1].GetSingle(), a[2].GetSingle());
     }
 
     private void SolveArms()
