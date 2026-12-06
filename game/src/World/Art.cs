@@ -124,7 +124,7 @@ public static class Art
     public static readonly ScanDef[] BlockDefs =
     {
         new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0.25f, Tone: 0.06f, Inner: new Color(0.55f, 0.45f, 0.33f), Fiber: new Vector2(1.6f, 0.12f), Board: -1f / 6f),   // senkrechte Bretterschalung, verwittert (QS: lange Bretter, Naturholz); rot gestrichen: Ordner holz
-        new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.15f, 1.15f, 1.15f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f, Inner: new Color(0.58f, 0.59f, 0.60f), InnerMetal: 0.9f),
+        new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.0f, 1.0f, 1.0f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f, Inner: new Color(0.58f, 0.59f, 0.60f), InnerMetal: 0.9f),
         // Beton-Scan ist gelbbraun (Mittel R/G/B 103/92/74): Farbfaktor zieht ihn auf neutrales Betongrau (QS: R≈G≈B ±8 %)
         new("beton", 0.42f, 0, Cell: 1.6f, Tint: new Color(1.38f, 1.5f, 1.78f), Inner: new Color(0.47f, 0.45f, 0.41f)),
         new("ziegel", 2.0f, 1, MirrorU: false, Tone: 0.05f, Top: "putz", TopSizeM: 2f, Inner: new Color(0.36f, 0.17f, 0.11f), Brick: new Vector2(0.25f, 2f / 19f)),
