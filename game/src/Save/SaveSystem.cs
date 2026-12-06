@@ -56,6 +56,7 @@ public sealed class SaveData
     public Dictionary<string, int> Inventory = new();
     public Dictionary<string, List<float[]>> Durables;   // Werkzeuge/Waffen: je Stück [Qualität, Zustand]
     public List<int> LootedContainers = new();
+    public List<ContainerRec> Containers;   // Inhalt geöffneter Kisten und Lagerkisten (Board V9)
     public List<ZombieRec> Zombies = new();
     public List<HordeRec> Hordes = new();
     public int NextHordeId;

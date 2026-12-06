@@ -87,6 +87,25 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     /// <summary>Rucksack mit Reiter Herstellen (idx -1) oder Station (Kapitel 08) im Fenster nach Tafel 1/2.</summary>
     private void OpenCraftWindow(int idx) => OpenWindow(new CraftWindow(this, idx));
 
+    /// <summary>
+    /// Behälterfenster nach Tafel 6c (Board V9): Beutekiste in der Welt (<paramref name="loot"/> ≥ 0, nach dem Durchsuchen)
+    /// oder eigene Lagerkiste (<paramref name="station"/> ≥ 0). Inhalte hält World/Containers.cs, sie gehen in den Spielstand.
+    /// </summary>
+    private void OpenContainerWindow(int loot, int station = -1)
+    {
+        UI.Loot.ContainerData c;
+        if (station >= 0)
+            c = _boxes.StorageData(station, _stations[station], _w, null, () => RemoveStation(station));
+        else
+        {
+            var info = _containers[loot];
+            bool fresh = !_boxes.HasLoot(loot);
+            c = _boxes.LootData(info, _w, null);
+            if (fresh) { _player.Noise(5f, 0.5f); if (c.Box.Items.Count == 0) _hud.Message("Nichts Brauchbares.", _now, 3); }
+        }
+        OpenWindow(new UI.Loot.ContainerWindow(this, c));
+    }
+
     private void OpenMap()
     {
         if (_aerial == null && _aerialTask is { IsCompleted: true }) _aerial = _aerialTask.Result;
