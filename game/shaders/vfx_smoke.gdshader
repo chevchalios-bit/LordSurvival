@@ -4,8 +4,9 @@
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_disabled, diffuse_lambert_wrap, specular_disabled, shadows_disabled;
 
-uniform vec3 smoke_color : source_color = vec3(0.56, 0.55, 0.53);
+uniform vec3 smoke_color : source_color = vec3(0.6, 0.62, 0.66);   // Holzrauch grau-bläulich (Bild-QS P2)
 uniform float density = 1.0;
+instance uniform float base_y = -10000.0;   // Weltshöhe des Schornsteinkopfs: darunter kein Rauch (Bild-QS: Rauch lag vor dem Mauerwerk)
 uniform float fade_dist = 0.35;
 uniform sampler2D depth_tex : hint_depth_texture, filter_linear_mipmap;
 
@@ -45,7 +46,9 @@ void fragment() {
 	float soft = clamp((sceneZ + VERTEX.z) / fade_dist, 0.0, 1.0);
 	// frisch dunkler und dichter (unverbranntes Holz), später heller und dünner
 	ALBEDO = smoke_color * mix(0.62, 1.05, v_age) * COLOR.rgb;
-	ALPHA = clamp(puff * COLOR.a * density * soft, 0.0, 1.0);
+	float wy = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).y;
+	float above = smoothstep(base_y - 0.02, base_y + 0.1, wy);
+	ALPHA = clamp(puff * COLOR.a * density * soft * above, 0.0, 1.0);
 	// Rauch ist innen beleuchtet und streut: Rückseite leicht mitbelichtet
 	BACKLIGHT = vec3(0.35);
 }

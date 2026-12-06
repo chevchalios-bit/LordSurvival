@@ -12,12 +12,12 @@ namespace LordSurvival.Vfx;
 ///   VfxFire.Attach(glut, LogPos(1, gy) mit y auf Scheitmitte, chimneyTop, draws);
 ///   chimneyTop: fertiger Kamin = Oberkante „Schornsteinzug“ (0, 2.61, −0.1) im Pivot;
 ///   Blockbau = Mitte der obersten Schornsteinzelle + 1 Zelle, relativ zum Pivot; draws aus Fireplace.Draft(…).
-/// Kosten (lavapipe gemessen, PC folgt): 3 Flammenflächen + 14 Funken + 64 Rauchpartikel, ein Licht ohne Schatten.
+/// Kosten (lavapipe gemessen, PC folgt): 4 Flammenkarten + 14 Funken + 64 Rauchpartikel, zwei Lichter ohne Schatten.
 /// Sichtweite: Flammen/Funken 45 m, Rauch 160 m (Rauch über Dächern zeigt bewohnte Häuser, Kap. 01d).
 /// </summary>
 public static class VfxFire
 {
-    private static ShaderMaterial _flameMat, _smokeMat;
+    private static ShaderMaterial _flameMat, _flameTopMat, _smokeMat;
     private static StandardMaterial3D _sparkMat;
 
     /// <summary>Flammen, Funken und Flammenlicht über dem Glutbett, Rauch am Schornsteinkopf. Positionen im Elternraum von glut (Pivot).</summary>
@@ -29,26 +29,40 @@ public static class VfxFire
         root.AddChild(Flames(logCenter, width, 0.55f));
         root.AddChild(Sparks(logCenter + new Vector3(0, 0.08f, 0), width));
         root.AddChild(new FlameLight { Name = "Flammenlicht", Position = logCenter + new Vector3(0, 0.22f, 0.12f) });
-        if (chimneyTop is Vector3 top && draws) root.AddChild(ChimneySmoke(top, new Vector2(0.34f, 0.22f)));
+        // Feuerschein vor der Öffnung: ersetzt das Streulicht von Herdplatte/Boden, damit Front, Sims-Unterseite und Herdplatte
+        // nachts nicht schwarz bleiben (Bild-QS P1). Richtung Raum = +Z des Pivots (Öffnung des fertigen Kamins).
+        root.AddChild(new FlameLight(0.32f, 3.2f) { Name = "Feuerschein", Position = logCenter + new Vector3(0, 0.3f, 0.6f) });
+        if (chimneyTop is Vector3 top && draws)
+        {
+            var sm = ChimneySmoke(top, new Vector2(0.34f, 0.22f));
+            root.AddChild(sm);
+            sm.SetInstanceShaderParameter("base_y", sm.GlobalPosition.Y);   // Pivot steht beim Bau schon, sonst Spiel-Thread nach dem Platzieren neu setzen
+        }
         return root;
     }
 
-    /// <summary>Drei gekreuzte Flammenflächen (60° versetzt), Unterkante auf den Scheiten.</summary>
+    /// <summary>Drei Flammenkarten (drehen sich um die Hochachse zur Kamera, versetzt mit eigenem Rauschen) und eine
+    /// Draufsicht-Karte für steilen Blick von oben; Unterkante auf den Scheiten.</summary>
     public static Node3D Flames(Vector3 baseCenter, float width, float height)
     {
-        _flameMat ??= new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/vfx_fire.gdshader") };
+        var sh = GD.Load<Shader>("res://shaders/vfx_fire.gdshader");
+        _flameMat ??= new ShaderMaterial { Shader = sh };
+        if (_flameTopMat == null) { _flameTopMat = new ShaderMaterial { Shader = sh }; _flameTopMat.SetShaderParameter("top", 1f); }
         var n = new Node3D { Name = "Flammen", Position = baseCenter };
         var quad = new QuadMesh { Size = new Vector2(width, height), CenterOffset = new Vector3(0, height * 0.5f - 0.03f, 0) };
         for (int k = 0; k < 3; k++)
-        {
-            var mi = new MeshInstance3D
+            n.AddChild(new MeshInstance3D
             {
                 Mesh = quad, MaterialOverride = _flameMat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
-                Rotation = new Vector3(0, k * MathF.PI / 3f + 0.2f, 0), Position = new Vector3((k - 1) * width * 0.12f, 0, (k % 2) * 0.03f),
-                VisibilityRangeEnd = 45f, VisibilityRangeEndMargin = 5f,
-            };
-            n.AddChild(mi);
-        }
+                Position = new Vector3((k - 1) * width * 0.16f, 0, (k - 1) * 0.04f),
+                VisibilityRangeEnd = 45f, VisibilityRangeEndMargin = 5f, ExtraCullMargin = height,
+            });
+        n.AddChild(new MeshInstance3D
+        {
+            Name = "Draufsicht", Mesh = new QuadMesh { Size = new Vector2(width * 0.95f, width * 0.95f) }, MaterialOverride = _flameTopMat,
+            CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Position = new Vector3(0, 0.1f, 0),
+            VisibilityRangeEnd = 45f, VisibilityRangeEndMargin = 5f, ExtraCullMargin = width,
+        });
         return n;
     }
 
@@ -92,8 +106,8 @@ public static class VfxFire
             TurbulenceEnabled = true, TurbulenceNoiseStrength = 0.35f, TurbulenceNoiseScale = 2.5f, TurbulenceInfluenceMin = 0.05f, TurbulenceInfluenceMax = 0.12f,
             AngleMin = -180f, AngleMax = 180f, AngularVelocityMin = -12f, AngularVelocityMax = 12f,
             ScaleMin = 0.8f, ScaleMax = 1.2f,
-            ScaleCurve = new CurveTexture { Curve = Curve(0.4f, 1.6f, 3.0f) },
-            ColorRamp = new GradientTexture1D { Gradient = new Gradient { Offsets = new[] { 0f, 0.08f, 0.45f, 1f }, Colors = new[] { new Color(1, 1, 1, 0), new Color(1, 1, 1, 0.62f * strength), new Color(1, 1, 1, 0.38f * strength), new Color(1, 1, 1, 0) } } },
+            ScaleCurve = new CurveTexture { Curve = Curve(0.22f, 1.5f, 3.0f) },
+            ColorRamp = new GradientTexture1D { Gradient = new Gradient { Offsets = new[] { 0f, 0.16f, 0.45f, 1f }, Colors = new[] { new Color(1, 1, 1, 0), new Color(1, 1, 1, 0.55f * strength), new Color(1, 1, 1, 0.38f * strength), new Color(1, 1, 1, 0) } } },
         };
         return new GpuParticles3D
         {
@@ -115,10 +129,12 @@ public static class VfxFire
 /// <summary>Flackerndes Flammenlicht: warm, ohne Schatten, kurze Reichweite; an, solange das Eltern-Glutlicht an ist (Sichtbarkeit).</summary>
 public partial class FlameLight : OmniLight3D
 {
-    private float _t, _seed;
-    public FlameLight()
+    private float _t, _seed, _base;
+    public FlameLight() : this(0.9f, 4.5f) { }
+    public FlameLight(float energy, float range)
     {
-        LightColor = new Color(1f, 0.55f, 0.22f); LightEnergy = 0.9f; OmniRange = 4.5f; OmniAttenuation = 1.6f; ShadowEnabled = false;
+        _base = energy;
+        LightColor = new Color(1f, 0.55f, 0.22f); LightEnergy = energy; OmniRange = range; OmniAttenuation = 1.6f; ShadowEnabled = false;
         DistanceFadeEnabled = true; DistanceFadeBegin = 30f; DistanceFadeLength = 10f;
         _seed = (float)GD.RandRange(0.0, 100.0);
     }
@@ -127,6 +143,6 @@ public partial class FlameLight : OmniLight3D
         if (!IsVisibleInTree()) return;
         _t += (float)delta;
         float f = 0.5f * MathF.Sin(_t * 11.3f + _seed) + 0.3f * MathF.Sin(_t * 23.7f + _seed * 2f) + 0.2f * MathF.Sin(_t * 5.1f);
-        LightEnergy = 0.9f + f * 0.22f;
+        LightEnergy = _base * (1f + f * 0.24f);
     }
 }
