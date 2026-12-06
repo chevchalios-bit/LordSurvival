@@ -72,6 +72,7 @@ public static class TestRunner
         Run(BlockFormsTest);
         Run(SeeThroughTest);
         Run(BlockBreakTest);
+        Run(SameOutlineTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
         Run(DamageStageTest);
@@ -1136,7 +1137,7 @@ public static class TestRunner
                 }
         Fracture.Debug = false;
         bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0;
-        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({probes.Count - 1} Formen (alle ersten, jede {kstep}. weitere mit Kratern; {Blocks.All.Count(d => !Blocks.CraterOk(d.Id))} dünne oder kleine Formen nur Schadensfarbe) + Kasten × 4 Stufen × 3), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
+        Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({probes.Count - 1} Formen (alle ersten, jede {kstep}. weitere mit Kratern; {Blocks.All.Count(d => !Blocks.CraterOk(d.Id))} dünne oder kleine Formen brechen stückweise ab, BlockBreakTest) + Kasten × 4 Stufen × 3), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
     }
 
     private static void BlockLimitTest()
@@ -1316,6 +1317,67 @@ public static class TestRunner
         Check($"Zerstörungsstufen dünner Formen: {forms} Formen ohne Krater brechen stückweise ab (Stufen 1–4, alle 48 Lagen)",
             open == 0 && inverted == 0 && outside == 0 && noLoss == 0 && empty == 0,
             $"{meshes} Netze, offen {open}, nach innen {inverted}, außerhalb {outside}, ohne Verlust {noLoss}, leer {empty}, ohne Bruchfläche {noBreak}" + (worst.Count > 0 ? ", z. B. " + string.Join(", ", worst) : ""));
+    }
+
+    /// <summary>Belegung einer Form im n³-Raster (Punkt in einem Teil, Grenzflächen zählen als belegt).</summary>
+    public static System.Collections.BitArray Occupancy(int shape, int n)
+    {
+        var bits = new System.Collections.BitArray(n * n * n);
+        foreach (var p in Blocks.Shapes[shape])
+        {
+            var pl = new (Vector3 nrm, float d)[p.F.Length];
+            for (int i = 0; i < p.F.Length; i++) { var nn = p.Normal(i); pl[i] = (nn, nn.Dot(p.P[p.F[i][0]])); }
+            int x0 = Math.Max(0, (int)(p.Min.X * n) - 1), x1 = Math.Min(n - 1, (int)(p.Max.X * n) + 1);
+            int y0 = Math.Max(0, (int)(p.Min.Y * n) - 1), y1 = Math.Min(n - 1, (int)(p.Max.Y * n) + 1);
+            int z0 = Math.Max(0, (int)(p.Min.Z * n) - 1), z1 = Math.Min(n - 1, (int)(p.Max.Z * n) + 1);
+            for (int x = x0; x <= x1; x++) for (int y = y0; y <= y1; y++) for (int z = z0; z <= z1; z++)
+            {
+                var q = new Vector3((x + 0.5f) / n, (y + 0.5f) / n, (z + 0.5f) / n);
+                bool inside = true;
+                foreach (var (nrm, d) in pl) if (nrm.Dot(q) - d > 1e-4f) { inside = false; break; }
+                if (inside) bits[(x * n + y) * n + z] = true;
+            }
+        }
+        return bits;
+    }
+
+    private static void SameOutlineTest()
+    {
+        // Gleiche Außenform bei anderer Zerlegung in Teile (Bau-QS 6.12. 20:00): Belegung im 48er-Raster, verglichen über alle 48 Lagen
+        const int N = 48;
+        var perms = new List<int[]>();
+        foreach (int rot in Blocks.Orientations())
+        {
+            var pm = new int[N * N * N];
+            for (int x = 0; x < N; x++) for (int y = 0; y < N; y++) for (int z = 0; z < N; z++)
+            {
+                var r = Blocks.Rotate(new Vector3((x + 0.5f) / N, (y + 0.5f) / N, (z + 0.5f) / N), rot);
+                int rx = Math.Clamp((int)MathF.Floor(r.X * N), 0, N - 1), ry = Math.Clamp((int)MathF.Floor(r.Y * N), 0, N - 1), rz = Math.Clamp((int)MathF.Floor(r.Z * N), 0, N - 1);
+                pm[(x * N + y) * N + z] = (rx * N + ry) * N + rz;
+            }
+            perms.Add(pm);
+        }
+        var occ = new System.Collections.BitArray[Blocks.Count];
+        var seen = new Dictionary<string, int>();
+        var dups = new List<string>();
+        for (int i = 0; i < Blocks.Count; i++)
+        {
+            var b = Occupancy(i, N); occ[i] = b;
+            var keys = new List<string>();
+            foreach (var pm in perms)
+            {
+                var r = new byte[(N * N * N + 7) / 8];
+                for (int k = 0; k < pm.Length; k++) if (b[k]) { int t = pm[k]; r[t >> 3] |= (byte)(1 << (t & 7)); }
+                keys.Add(Convert.ToBase64String(System.Security.Cryptography.SHA1.HashData(r)));
+            }
+            string key = keys.Min(StringComparer.Ordinal);
+            if (seen.TryGetValue(key, out int j)) dups.Add($"{Blocks.Keys[i]}={Blocks.Keys[j]}");
+            else seen[key] = i;
+        }
+        var path = System.Environment.GetEnvironmentVariable("LS_DUBLETTEN");
+        if (!string.IsNullOrEmpty(path)) System.IO.File.WriteAllLines(path, dups);
+        Check($"Gleiche Außenform (Belegung {N}³ über 48 Lagen, unabhängig von der Teilung): keine Dubletten",
+            dups.Count == 0, $"{Blocks.Count} Formen, {dups.Count} Dubletten" + (dups.Count > 0 ? ": " + string.Join(", ", dups.Take(12)) : ""));
     }
 
     private static void SeeThroughTest()

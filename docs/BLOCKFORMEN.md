@@ -4,29 +4,29 @@ Lord 6.12.2026: Baublöcke in allen möglichen Formen, mindestens so viele wie d
 
 ## Stand 6.12.2026
 
-**2.364 Formen** in 12 Kategorien (Vorbild: 2.247 Formen). Formen, die nur gedreht, gekippt oder gespiegelt einer anderen gleichen, zählen nicht: Der Katalog verwirft sie beim Aufbau (1.905 verworfen), der Test prüft alle Paare.
+**2.320 Formen** in 12 Kategorien (Vorbild: 2.247 Formen). Formen, die nur gedreht, gekippt oder gespiegelt einer anderen gleichen, zählen nicht: Der Katalog verwirft sie beim Aufbau (1.949 verworfen), der Test prüft alle Paare. Zusätzlich prüft SameOutlineTest die Außenform unabhängig von der Zerlegung in Teile (Belegung 48³ über alle 48 Lagen); 44 solche Doppel sind entfernt, ihre Schlüssel bleiben reserviert.
 
 ### Zähltabelle
 
 | Kategorie (eigen) | Ist | Vorbild (Kategorie in shapes.xml) | Ziel | Bemerkung |
 |---|---:|---|---:|---|
-| Würfel | 389 | Square 197, Basic 42 | 400 | Teilblöcke und Klötze im Achtelraster, Achtelkombinationen, Fasen |
-| Platten und Wände | 100 | (in Square) | 150 | Wandecken, T-Stöße, Kreuzungen, Wand mit Boden/Decke, Diagonalwände, Teilplatten |
+| Würfel | 384 | Square 197, Basic 42 | 400 | Teilblöcke und Klötze im Achtelraster, Achtelkombinationen, Fasen |
+| Platten und Wände | 93 | (in Square) | 150 | Wandecken, T-Stöße, Kreuzungen, Wand mit Boden/Decke, Diagonalwände, Teilplatten |
 | Rampen und Keile | 399 | Wedge 465 | 480 | Rampen in Achtelneigungen, Steilrampen, Absatzrampen, Grat- und Kehlecken, Spitzen, Keile |
-| Dach | 305 | (in Wedge) | 300 | Dachplatten in Achtelneigungen, Firste, Giebelwände, Traufen, Gauben, Dachfenster |
+| Dach | 301 | (in Wedge) | 300 | Dachplatten in Achtelneigungen, Firste, Giebelwände, Traufen, Gauben, Dachfenster |
 | Rund | 222 | Round 253 | 300 | Rund- und Halbsäulen, Viertelrund, Kehlen, Bögen (Rund-, Segment-, Spitzbogen), Kuppeln, Rohre |
 | Säulen und Träger | 122 | Poles 90 | 130 | Stahlprofile, Knoten, Streben, Säulen mit Fuß/Kopf, Vieleck-Säulen, Pilaster |
-| Treppen und Stege | 98 | Stairs 75, Catwalks 87 | 170 | gerade, flach, hohl, Wangen-, Eck-, Wendeltreppen, Leitern, Laufstege, Podeste |
-| Zierleisten | 178 | Trim 415 | 420 | Sockel-, Stuhl-, Deckenleisten, Paneele, Fliesensockel an Wänden und frei, Gesimse |
-| Fenster und Türen | 177 | Windows 303 | 310 | Öffnungen mittig/seitlich, Rahmenteile für große Öffnungen, Brüstungen, Stürze, Oberlichter, Sprossen, Rundfenster, Luken |
+| Treppen und Stege | 97 | Stairs 75, Catwalks 87 | 170 | gerade, flach, hohl, Wangen-, Eck-, Wendeltreppen, Leitern, Laufstege, Podeste |
+| Zierleisten | 177 | Trim 415 | 420 | Sockel-, Stuhl-, Deckenleisten, Paneele, Fliesensockel an Wänden und frei, Gesimse |
+| Fenster und Türen | 153 | Windows 303 | 310 | Öffnungen mittig/seitlich, Rahmenteile für große Öffnungen, Brüstungen, Stürze, Oberlichter, Sprossen, Rundfenster, Luken |
 | Zäune und Gitter | 83 | (in Trim/Catwalks) | 100 | Latten-, Bretter-, Jäger-, Koppelzäune, Palisaden, Geländer, Gitter |
-| Bau | 208 | Construction 59, Letters 44, Design 10 | 220 | Gerüst, Balkenlagen, Ständerwände, Dachstuhl, Bewehrung, Schrift (51 Zeichen), Straße, Schutz, Lager |
+| Bau | 206 | Construction 59, Letters 44, Design 10 | 220 | Gerüst, Balkenlagen, Ständerwände, Dachstuhl, Bewehrung, Schrift (51 Zeichen), Straße, Schutz, Lager |
 | Ruinen | 83 | Destruction 101 | 110 | Mauerreste, abgebrochene Platten, Blöcke, Treppen, Dächer, Säulenreste, Schutt |
 | Deko | – | Deco 236 | – | bei uns eigene Möbel und freie Deko (04d), keine Blockformen |
-| **Summe** | **2.364** | **2.247** | **2.900** | |
+| **Summe** | **2.320** | **2.247** | **2.900** | |
 
 Das Vorbild zählt manche Formen in zwei Kategorien, deshalb ergeben dessen Spalten zusammen mehr als 2.247.
-Noch unter dem Vorbild je Kategorie: Rund, Treppen und Stege, Zierleisten, Fenster, Ruinen. Das sind die nächsten Familien.
+Noch unter dem Vorbild je Kategorie: Rampen, Rund, Treppen und Stege, Zierleisten, Fenster, Ruinen. Das sind die nächsten Familien.
 
 Die vollständige Liste (Kennung, Schlüssel, Name, Kategorie, Gruppe, Formbausätze, Dreiecke, Kollisionsteile, Schaden) entsteht mit
 `LS_FORMLISTE=formliste.csv LS_TEST=BlockFormsTest godot --headless --path game -- --test`.
