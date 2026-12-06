@@ -23,6 +23,7 @@ public partial class BlockShowcase : Node3D
         string sel = System.Environment.GetEnvironmentVariable("LS_FORMEN") ?? "";
         var mat = Enum.TryParse<BMat>(System.Environment.GetEnvironmentVariable("LS_MAT") ?? "ziegel", true, out var bm) ? bm : BMat.Ziegel;
         int stage = int.TryParse(System.Environment.GetEnvironmentVariable("LS_STUFE"), out var s) ? Math.Clamp(s, 0, 4) : 0;
+        bool allStages = System.Environment.GetEnvironmentVariable("LS_STUFE") == "alle";   // Stufen 0–4 nebeneinander, je 7 m versetzt
         int max = int.TryParse(System.Environment.GetEnvironmentVariable("LS_ANZAHL"), out var a) ? a : 24;
         int rot = int.TryParse(System.Environment.GetEnvironmentVariable("LS_LAGE"), out var r) ? r : 0;
         bool col = System.Environment.GetEnvironmentVariable("LS_KOLLISION") == "1";
@@ -55,11 +56,14 @@ public partial class BlockShowcase : Node3D
                 placed.Add((ids[i], new Vector3((cx - cols / 2f) * 1.6f, 0, -cz * 1.6f), rot));
             }
         }
-        foreach (var (id, o, ro) in placed)
-        {
-            int pid = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)id, Rot4 = (byte)ro, Mat = Mat.Brick, Block = (sbyte)mat, C = o + new Vector3(0.5f, 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
-            st.Pieces[pid].Hp = 1000f * hp;
-        }
+        var hps = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f };
+        for (int sg = allStages ? 0 : stage; sg <= (allStages ? 4 : stage); sg++)
+            foreach (var (id, o, ro) in placed)
+            {
+                var oo = allStages ? o + new Vector3(sg * 7f, 0, 0) : o;
+                int pid = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)id, Rot4 = (byte)ro, Mat = Mat.Brick, Block = (sbyte)mat, C = oo + new Vector3(0.5f, 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
+                st.Pieces[pid].Hp = 1000f * hps[sg];
+            }
         AddChild(st.Instantiate());
         if (col) AddChild(CollisionOverlay(placed));
         // Liste für den Bericht
