@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.IO;
 using Godot;
 using LordSurvival.World;
@@ -61,6 +62,27 @@ public partial class MaterialVorschau : Node3D
             _shots[i] = ("wand_" + mats[i].ToString().ToLowerInvariant(), new Vector3(-5.6f, 3.6f, z - 4.6f), new Vector3(-1.2f, 0.9f, z + 0.3f));
         }
         _shots[^1] = ("uebersicht", new Vector3(10f, 6f, -6f), new Vector3(0f, 1f, 14f));
+
+        // Nahaufnahmen für die QS (A31): je Material fünf Blöcke mit Stufe 0–4 als echtes Spielnetz (Structure mit Batter/Krater),
+        // in einer Reihe bei x = 20..28, Kamera 1600×900 aus 3,2 m. Einzelblöcke nebeneinander, damit Kanten frei liegen.
+        var st = new Structure(9, "Nahaufnahme", 11);
+        var nah = new System.Collections.Generic.List<(string, Vector3, Vector3)>();
+        float[] frac = { 1f, 0.7f, 0.45f, 0.2f, 0.06f };
+        for (int i = 0; i < mats.Length; i++)
+        {
+            float z = 4 + i * 9f;
+            for (int k = 0; k < 5; k++)
+            {
+                var c = new Vector3(27.5f - k * 1.6f, 0.5f, z + 0.5f);   // von links nach rechts Stufe 0 … 4 (Kamera blickt nach +z)
+                int id = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)mats[i], C = c, S = Vector3.One, FloorY = 0, MaxHp = 1000f });
+                st.Pieces[id].Hp = 1000f * frac[k];
+            }
+            nah.Add(("nah_" + mats[i].ToString().ToLowerInvariant(), new Vector3(24.3f, 1.65f, z - 3.1f), new Vector3(24.3f, 0.45f, z + 0.5f)));
+        }
+        AddChild(st.Instantiate());
+        AddMesh(BMat.Beton, b => { for (int x = 18; x < 31; x++) for (int z = -4; z < 66; z++) b.Box(new Vector3(x + 0.5f, -0.5f, z + 0.5f), Vector3.One, Colors.White); });
+        _shots = _shots.Concat(nah).ToArray();
+        if (OS.GetEnvironment("LS_NUR_NAH") == "1") _shots = nah.ToArray();   // nur die Nahaufnahmen (schneller)
         _cam = new Camera3D { Fov = 70f, Current = true };
         AddChild(_cam);
     }

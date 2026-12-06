@@ -398,7 +398,7 @@ public sealed class Structure
         foreach (float t in StageAt) if (f <= t) s++;
         return s;
     }
-    private static readonly float[] StageShade = { 1f, 0.92f, 0.82f, 0.7f, 0.58f };
+    private static readonly float[] StageShade = { 1f, 0.96f, 0.92f, 0.87f, 0.82f };   // Optik: Schaden zeigt der Shader, hier nur leichte Verschmutzung (QS A31: Stufe 4 war fast schwarz)
     /// <summary>Helligkeit je Stufe in RGB, 1 - Stufe/4 in Alpha (1 = heil; Einhängepunkt für Risse und Abplatzer im Material, Technical Artist).</summary>
     public static Color StageColor(int stage) { float k = StageShade[Math.Clamp(stage, 0, Stages)]; return new Color(k, k, k, 1f - stage / (float)Stages); }
 
