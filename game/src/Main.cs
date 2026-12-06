@@ -102,6 +102,15 @@ public partial class Main : Node3D
     public override void _Ready()
     {
         RegisterInput();
+        // VFX-Einhängepunkt 8: Blut passt sich dem getroffenen Bauteil-Material an (docs/VFX.md)
+        LordSurvival.Vfx.VfxSystem.SurfaceResolver = r =>
+        {
+            if (r["collider"].AsGodotObject() is not Node c || !c.HasMeta("structure")) return null;
+            int sid = c.GetMeta("structure").AsInt32();
+            var st = _build != null && sid == _build.St.Id ? _build.St : sid >= 0 && sid < _structs.Count ? _structs[sid] : null;
+            int pid = st?.PieceFromHit(r) ?? -1;
+            return pid >= 0 ? LordSurvival.Vfx.VfxCatalog.FromMat(st.Pieces[pid].Mat) : null;
+        };
         var args = OS.GetCmdlineUserArgs();
         // Kapitel 10d: keine blockierenden Gen2-Sammlungen im laufenden Spiel; volle Bereinigung nur bei Ladepausen
         if (!args.Contains("--test")) System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
