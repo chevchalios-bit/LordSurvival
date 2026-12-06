@@ -174,7 +174,7 @@ public sealed class Containers
         p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.03f, 0.06f, 0.63f), Material = Art.Wood }, Position = new Vector3(0, size.Y + 0.01f, 0) });
         p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.012f, 0.012f, 0.612f), Material = _band }, Position = new Vector3(0, size.Y - 0.08f, 0) });
         foreach (float x in new[] { -0.32f, 0.32f })
-            p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.05f, size.Y + 0.08f, 0.616f), Material = _band }, Position = new Vector3(x, (size.Y + 0.04f) / 2, 0) });
+            p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.05f, size.Y + 0.045f, 0.636f), Material = _band }, Position = new Vector3(x, (size.Y + 0.045f) / 2, 0) });   // vom Boden bis knapp über den Deckel (QS P2)
         // Griffe an den Seiten, Überfalle vorne
         foreach (float x in new[] { -0.515f, 0.515f })
             p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.03f, 0.04f, 0.18f), Material = _band }, Position = new Vector3(x, size.Y * 0.7f, 0) });

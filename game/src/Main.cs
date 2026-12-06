@@ -667,7 +667,7 @@ public partial class Main : Node3D
                 var to = ci.Pos - (feet + new Vector3(0, 1.66f, 0));
                 float yaw = MathF.Atan2(-to.X, -to.Z), pitch = MathF.Atan2(to.Y, new Vector2(to.X, to.Z).Length());
                 await Teleport(feet, yaw, pitch);
-                double until = _now + 7;   // Begrüßungsmeldungen ablaufen lassen
+                double until = _now + 11;   // Begrüßungs- und Pflichttest-Meldung (nur Stresswelt der Bilder) ablaufen lassen
                 while (_now < until)
                 {
                     // Figur kann von der Wand weggeschoben werden: Blick jedes Bild von der echten Kamera aus auf die Kiste richten
