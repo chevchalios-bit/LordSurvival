@@ -10,6 +10,7 @@ namespace LordSurvival.Render;
 /// zeigt die Standardausstattung oder ein einzelnes Anbauteil montiert und legt die Waffe in Augenhöhe (Ich-Sicht) oder auf den Boden.
 /// Aufruf: ... spiel_vorschau.tscn -- --klasse LordSurvival.Render.WaffenVorschau --waffe res://assets/waffen/mg42/mg42.glb
 ///   [--anbau Lauf_MG34]   nur dieses Anbauteil (plus Eltern) statt des Standardteils mit demselben Steckplatz
+///   [--drehung Grad]      nur Lage hand: Waffe um die Hochachse drehen (Gegenlicht von der Seite)
 ///   [--lage hand|boden]   hand = Waffe in 1,5 m Höhe, Lauf nach -Z (Kameras per --kamera); boden = auf der linken Seite liegend
 /// Anbauteile erkennt die Klasse an den glTF-extras der Knoten (steckplatz, standard), Marker (extras.marker) bleiben unsichtbar.
 /// Zuständig: Waffen-Umwandler. Licht, Himmel, Post und Kamera kommen unverändert aus SpielVorschau.
@@ -62,17 +63,22 @@ public partial class WaffenVorschau : Node3D
             var box = Huelle(w);
             w.Position = new Vector3(0, -box.Position.Y + 0.004f, 0);
         }
-        else w.Position = new Vector3(0, HandHoehe, 0);
+        else
+        {
+            w.Position = new Vector3(0, HandHoehe, 0);
+            // --drehung <Grad>: Waffe um die Hochachse drehen, z. B. 90 = Seitenansicht im Gegenlicht für Pistolen (Bild-QS P2)
+            if (a.TryGetValue("drehung", out var dr)) w.Rotation = new Vector3(0, Mathf.DegToRad(float.Parse(dr, System.Globalization.CultureInfo.InvariantCulture)), 0);
+        }
 
         var b = Huelle(w);
         GD.Print($"WAFFENVORSCHAU: {pfad} anbau={gewaehlt} huelle={b.Position} .. {b.End}");
 
         // Maßstabsbild (QS-Prüfliste M, Maßstab-Wächter 6.12.): --massstab legt einen Stab unter die Waffe, ab dem Schaftende nach vorn.
-        // Langwaffen: 1 m mit 20-cm-Teilung; Kurzwaffen (Länge < 0,4 m): 20 cm mit 2-cm-Teilung. Der Stab hängt nicht im Inhalt,
+        // Langwaffen: 1 m mit 20-cm-Teilung; Kurzwaffen (Länge < 0,33 m): 20 cm mit 2-cm-Teilung. Der Stab hängt nicht im Inhalt,
         // damit die Kameras (Hülle des Inhalts) genau wie bei „seite“ stehen.
         if (a.ContainsKey("massstab"))
         {
-            bool kurz = b.Size.Z < 0.4f;
+            bool kurz = b.Size.Z < 0.33f;
             float laenge = kurz ? 0.2f : 1f, teil = kurz ? 0.02f : 0.2f, dick = kurz ? 0.004f : 0.012f;
             var stab = new Node3D { Name = "Massstab" };
             var hell = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.85f, 0.82f), Roughness = 0.9f };

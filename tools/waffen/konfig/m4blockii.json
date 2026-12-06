@@ -293,5 +293,31 @@
  "hinweis_skala": "Kurzlauf, Vorbild M4 Block II 11,5 Zoll (292 mm); Modell ca. 295 mm -> 1,0, vom Waffen-Designer 6.12. bestaetigt",
  "selbst_ergaenzt": [
   "Kornstift nach A2-Maß (1,85 × 1,9 mm, Spitze auf der alten Kornspitze), weil das Mod-Korn nur eine Fläche ohne Dicke ist (Ober-QS 6.12. 22:01). Erzeugt mit tools/waffen/kornstift_m4.py vor kit_zu_glb; Teil des Gehäuse-Oberteils, Material M4_Upper (Stahlregel)."
- ]
+ ],
+ "drei_mass": {
+  "variante": "M4A1 Block II 11,5″ (Kurzlauf), Railsystem ohne festen Kornsockel, Magazin 30 Schuss (Kunststoff, sandfarben), Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Patronenlager",
+    "soll": 0.292,
+    "ist": 0.295,
+    "hinweis": "11,5″"
+   },
+   {
+    "name": "Gehäuse mit Magazin",
+    "mass": "Höhe mit 30er-Magazin",
+    "soll": null,
+    "ist": 0.216,
+    "hinweis": "Block II hat statt A2-Kornsockel ein Railsystem mit Klappkorn (abgeklappt flach), daher gilt das Höhenmaß 0,23–0,24 m mit Kornsockel nicht; ein gesichertes Sollmaß für Block II liegt mir nicht vor"
+   },
+   {
+    "name": "Schaft",
+    "mass": "Gesamtlänge eingeschoben",
+    "soll": 0.68,
+    "ist": 0.651,
+    "hinweis": "Soll laut Maßstab-Wächter; −4 %, innerhalb ±5 %"
+   }
+  ]
+ }
 }

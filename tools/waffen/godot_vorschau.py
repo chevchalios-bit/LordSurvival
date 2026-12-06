@@ -68,11 +68,22 @@ if os.path.isdir(ABLAGE):
     for f in os.listdir(ABLAGE):
         if f.endswith('.jpg') or (f.endswith('.png') and 'hand' in nur and 'boden' in nur and 'lod1' in nur): os.remove(ABLAGE + f)
 
+def zusatz(K, C, auge, d, pistole):
+    """Bild-QS 6.12. 23:12 (P2): Kimme/Korn als echtes Nahbild (eigene Kamera am Auge, enge Brennweite) und
+    bei Pistolen zusaetzlich Gegenlicht von der Seite (Waffe um 90 Grad gedreht, Sonne dahinter)."""
+    lauf('visier', ['--lage', 'hand', '--fov', '7' if pistole else '10'], [('kimme_korn_nah', auge + H, auge + H + d * 20)])
+    if pistole:
+        _alt = os.path.exists(ABLAGE + 'gegenlicht.png')
+        if _alt: shutil.copy(ABLAGE + 'gegenlicht.png', '/tmp/_gl_sicher.png')
+        if lauf('pflicht_gls', ['--lage', 'hand', '--drehung', '90', '--nah', f'{max(L * 0.9, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False):
+            os.replace(ABLAGE + 'gegenlicht.png', ABLAGE + 'gegenlicht_seite.png')
+        if _alt: shutil.move('/tmp/_gl_sicher.png', ABLAGE + 'gegenlicht.png')
+
 H = np.array([0, 1.5, 0])
-if 'hand' in nur:
+if 'hand' in nur or nur == ['visier']:
     K, C = mk.get('Visier_Kimme', np.array([0, hi[1], hi[2] * 0.5])), mk.get('Visier_Korn', np.array([0, hi[1], lo[2]]))
     # Bild-QS 6.12. 19:36: Auge genau auf der Linie Kimme-Korn (kein Versatz nach oben), Pistole mit gestrecktem Arm weiter weg
-    pistole = L < 0.4
+    pistole = L < 0.33   # Kurzwaffen ohne Schaft (Revolver 0,27, Malorian 0,30); MP9/MP9N (0,40) haben einen Schaft
     d = (C - K) / np.linalg.norm(C - K); auge = K - d * (0.30 if pistole else 0.10)
     # Ruhelage wie Ich-Sicht: Waffe unten rechts, Muendung nach vorn (Kamera links oberhalb und hinter der Waffe, Blick geradeaus leicht abwaerts)
     ruhe = K + (np.array([-0.11, 0.13, 0.42]) if pistole else np.array([-0.13, 0.12, 0.22 + 0.2 * min(L, 1.2)]))
@@ -81,17 +92,20 @@ if 'hand' in nur:
             # Pflichtpunkt Durchsicht (Ober-QS 19:33): Gegenlicht/Seiten, Untensicht (Abzugsbuegel, Magazinschacht, Auswurf)
             ('durchsicht_links', mitte_h + H + np.array([-r_, 0.02, 0.0]), mitte_h + H), ('durchsicht_rechts', mitte_h + H + np.array([r_, 0.02, 0.0]), mitte_h + H),
             ('durchsicht_unten', mitte_h + H + np.array([0.08 * r_, -0.62 * r_, 0.12 * r_]), mitte_h + H)]
-    lauf('hand', ['--lage', 'hand'], kams)
+    if nur == ['visier']: kams = []   # nur Zusatzbilder (Aufruf: godot_vorschau.py <key> --nur visier)
+    if kams: lauf('hand', ['--lage', 'hand'], kams)
     # Pflichtansichten der TA-Szene (Ober-QS 6.12. 19:50, docs/VORSCHAU.md): gegenlicht (Rueckseite, Sonne dahinter, leicht von unten) und seite.
     # SpielVorschau legt sie selbst an (ohne --nur-eigene), nah/mittel/fern dieses Laufs werden nicht abgelegt.
     # Bild-QS 19:10: bildfuellend -> Abstand aus der Waffenlaenge vorgeben (die Szenen-Huelle zaehlt verborgene Anbauteile mit)
     # Massstabsbild (Pruefliste M): gleiche Kamera wie „seite“, dazu Stab 1 m/20 cm (Kurzwaffe 20 cm/2 cm); vor dem Pflichtlauf, sonst ueberschreibt er seite.png
     # Ober-QS 21:11: Stab genau in der Waffenebene -> reine Seitenansicht (Kamera senkrecht zur Laufachse, von +x), Stab und Waffe gleich weit weg
     _ab = max(L * 0.5, 0.15); _m = mitte_h + H + np.array([0, -0.06 * L, 0])
-    if lauf('massstab', ['--lage', 'hand', '--massstab'], [('seite', _m + np.array([_ab, 0, 0]), _m)]):
+    if kams and lauf('massstab', ['--lage', 'hand', '--massstab'], [('seite', _m + np.array([_ab, 0, 0]), _m)]):
         os.replace(ABLAGE + 'seite.png', ABLAGE + 'seite_massstab.png')
+    zusatz(K, C, auge, d, pistole)
+    if not kams: sys.exit(0)
     # Gegenlicht weiter weg (Helfer 22:04: Lauf ragte bei Langwaffen oben aus dem Bild), Seite bildfuellend; zwei Laeufe, je eine Ansicht uebernommen
-    lauf('pflicht_gl', ['--lage', 'hand', '--nah', f'{max(L * 0.9, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False)
+    lauf('pflicht_gl', ['--lage', 'hand', '--nah', f'{max(L * 0.6, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False)
     lauf('pflicht', ['--lage', 'hand', '--nah', f'{max(L * 0.42, 0.26):.3f}'], [('seite', None, None)], eigene=False)
 
 if nur == ['massstab']:   # nur das Massstabsbild neu (Aufruf: godot_vorschau.py <key> --nur massstab)
