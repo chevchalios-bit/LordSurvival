@@ -494,3 +494,12 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - Atmo je Biom v1: Technik + Lizenz frei, P2 Naht wind_gebirge/stadt_wind_blech; Hörprobe an Lord.
 - PR #17 W2f GESPERRT (Bild-QS P1, Bau/Welt zieht FREI zurück). VFX-Kappen R5 gesperrt. MG42: Bild/Maße frei, fehlt Maßstabsfigur + Vorbildfoto.
 - 0.41 jetzt 6011edc (Stufe im Gehen, Rauchtest geduckt, Fracture Halt von unten) → Code-QS.
+
+### 22:11 Ober-QS
+- main unverändert b8d8b73. 0.41 6011edc bei Code-QS.
+- MG42 Grundwaffe: ENDFREIGABE Bilder (Discord, ROT markiert). PR #6: keine Waffe im Spiel, enthält 0.41 → Merge nur nach/mit 0.41.
+- PR #12 Kamin Code gesperrt (Konflikte) → Entscheidung: #15 zuerst, #12 umgestellt (726fdb9).
+- PR #19 Endfreigabe jetzt 722ea30 (nur MASSSTAB.md-Nachträge).
+- Spielerfigur P1 (Arme/Größe) → Animations-Regie: 1,80 m ±1 cm, Oberarm 0,32, Unterarm 0,271; ein Viewmodel-FOV 55°.
+- W1 R5 Bild GESPERRT (Ego-Hand offen), Maßstab frei. Händler v3e GESPERRT (Haar-Alpha). Fab-Möbel: Bild 5/7 frei, M unvollständig, Sofa-Tiefe → keine Endfreigabe.
+- M249 → Bild-QS + Maßstab (Lizenz ROT ok).
