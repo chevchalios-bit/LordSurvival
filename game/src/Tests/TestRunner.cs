@@ -66,6 +66,7 @@ public static class TestRunner
         Run(VendingTest);
         Run(TreasureTest);
         Run(CraftTest);
+        Run(BuildTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -498,6 +499,60 @@ public static class TestRunner
         if (RoadWear.Import(w4, "kaputt!")) problems.Add("defekte Daten angenommen");
         Check("Straßenverschleiß (M2-25): Zeit, Witterung, Klasse, Nutzung, Speichern", problems.Count == 0,
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
+    }
+
+    private static void BuildTest()
+    {
+        // Bauen (Kapitel 04 Probe): Plattform auskragen, Stütze entfernen, Einsturz; Material, Rückbau, Reparatur
+        var problems = new List<string>();
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var bb = new BaseBuilder(w, 999);
+        var inv = new Inventory();
+        inv.Add("brett", 200); inv.Add("naegel", 200); inv.Add("blech", 20);
+        int b0 = inv.Count("brett");
+        // Stütze: 3 Blöcke übereinander auf dem Boden
+        for (int y = 0; y < 3; y++) { var e = bb.TryPlace((0, 100 + y, 0), BShape.Block, BMat.Holz, 0, y == 0, inv); if (e != null) problems.Add("Stütze: " + e); }
+        bool booked = inv.Count("brett") == b0 - 12;
+        // Holzplattform auf Höhe 102 auskragend: 3 Felder gehen, das 4. nicht
+        for (int x = 1; x <= 3; x++) { var e = bb.TryPlace((x, 102, 0), BShape.Platte, BMat.Holz, 0, false, inv); if (e != null) problems.Add($"Kragarm {x}: " + e); }
+        bool limit = bb.TryPlace((4, 102, 0), BShape.Platte, BMat.Holz, 0, false, inv) != null;
+        // Blech trägt weiter
+        bool steel = bb.TryPlace((4, 102, 0), BShape.Platte, BMat.Blech, 0, false, inv) == null && bb.TryPlace((5, 102, 0), BShape.Platte, BMat.Blech, 0, false, inv) == null;
+        // freischwebend unmöglich
+        bool floating = bb.TryPlace((20, 110, 20), BShape.Block, BMat.Holz, 0, false, inv) != null;
+        int before = bb.Alive;
+        // Hindernis für Zombies vorhanden
+        bool obst = w.Obstacles.Inside(0.5f, 0.5f);
+        // Stütze am Boden einschlagen → alles darüber stürzt ein
+        bb.St.Kill(bb.PieceOfRec(0));
+        int fell = bb.Settle();
+        bool collapse = before == 8 && bb.Alive == 0 && fell == 7;
+        bool obstGone = !w.Obstacles.Inside(0.5f, 0.5f);
+        // Rückbau und Reparatur
+        var e2 = bb.TryPlace((10, 100, 10), BShape.Wand, BMat.Holz, 1, true, inv);
+        int idx = bb.Recs.Count - 1;
+        int br = inv.Count("brett");
+        var pc = bb.St.Pieces[bb.PieceOfRec(idx)];
+        pc.Hp = 50;
+        bool repair = bb.Repair(idx, inv) == null && pc.Hp == 150 && inv.Count("brett") == br - 1;
+        bb.Dismantle(idx, inv);
+        bool dismantle = e2 == null && inv.Count("brett") == br - 1 + 1 && !bb.Occupied((10, 100, 10)) && bb.Settle() == 0;
+        // Speichern/Laden
+        var bb2 = new BaseBuilder(w, 998);
+        bb.TryPlace((30, 100, 30), BShape.Block, BMat.Blech, 0, true, inv);
+        foreach (var r in bb.Export()) bb2.Add(r);
+        bool save = bb2.Alive == 1 && bb2.Occupied((30, 100, 30));
+        if (!booked) problems.Add("Material nicht gebucht");
+        if (!limit) problems.Add("Holz kragt zu weit aus");
+        if (!steel) problems.Add("Blech trägt nicht weiter");
+        if (!floating) problems.Add("Bauen in der Luft möglich");
+        if (!obst || !obstGone) problems.Add("Hindernis für Zombies falsch");
+        if (!collapse) problems.Add($"Einsturz falsch ({before} → {bb.Alive}, {fell})");
+        if (!repair) problems.Add("Reparatur falsch");
+        if (!dismantle) problems.Add("Rückbau falsch");
+        if (!save) problems.Add("Speichern falsch");
+        Check("Bauen: Material, Halt und Kragarm (Holz 3, Blech 5), Einsturz nach Stützenverlust, Hindernis, Rückbau, Reparatur, Speichern", problems.Count == 0,
+            problems.Count == 0 ? $"Plattform 5 Felder, Einsturz {fell} Teile" : string.Join("; ", problems.Take(5)));
     }
 
     private static void CraftTest()

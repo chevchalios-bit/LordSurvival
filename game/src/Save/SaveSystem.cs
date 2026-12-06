@@ -78,6 +78,7 @@ public sealed class SaveData
     public List<VendState> Vending = new();
     public List<TreasureMap> Maps = new();
     public StationState Hand;
+    public List<BuildRec> Builds = new();
     public List<StationState> Stations = new();
     public List<string> Known = new();
     public int CraftedTools;

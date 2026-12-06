@@ -60,6 +60,8 @@ public sealed class Structure
     private bool _built;
     public StaticBody3D Body;
     public bool CastShadow = true;
+    public bool PlayerBuilt;        // eigene Bauten (gespeichert über BaseBuilder, nicht über PieceHp)
+    public Action<int> OnKilled;    // je entferntem Teil
     public float VisibilityEnd;     // 0 = unbegrenzt
     public readonly List<Piece> Pieces = new();
     private Dictionary<int, List<int>> _dependents;
@@ -251,7 +253,25 @@ public sealed class Structure
     }
 
     /// <summary>Entfernt ein Teil und alle Teile, die danach ohne ausreichende Träger sind. Gibt die Anzahl zurück.</summary>
-    public int Kill(int id)
+    /// <summary>Teil zur Laufzeit hinzufügen (eigene Bauten): Kollision sofort, Netz im Hintergrund.</summary>
+    public int AddLive(Piece p)
+    {
+        int id = Add(p);
+        if (_built)
+        {
+            if (p.Collide) AttachShape(p);
+            _dirty.Add(p.Group);
+            if (_task == null) StartRebuild();
+        }
+        return id;
+    }
+
+    /// <summary>Netz einer Gruppe neu aufbauen (z. B. nach Reparatur, damit die Abdunklung stimmt).</summary>
+    public void Touch(int id) { if (_built && id >= 0 && id < Pieces.Count) { _dirty.Add(Pieces[id].Group); if (_task == null) StartRebuild(); } }
+
+    public int Kill(int id) => Kill(id, true);
+
+    public int Kill(int id, bool rubble)
     {
         var p = Pieces[id];
         if (!p.Alive) return 0;
@@ -267,7 +287,8 @@ public sealed class Structure
             q.Alive = false; q.Hp = 0; count++;
             hitGroups.Add(q.Group);
             if (q.Shape != null) { q.Shape.Disabled = true; q.Shape.QueueFree(); q.Shape = null; }
-            AddRubble(q);
+            if (rubble) AddRubble(q);
+            OnKilled?.Invoke(q.Id);
             if (!_dependents.TryGetValue(q.Id, out var deps)) continue;
             foreach (int d in deps)
             {

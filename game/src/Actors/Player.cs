@@ -324,9 +324,11 @@ public partial class Player : CharacterBody3D
         }
     }
 
+    public bool BuildMode;   // Baumodus: Linksklick setzt Bauteile statt zu schlagen
+
     private void Attack()
     {
-        if (_attackCd > 0) return;
+        if (_attackCd > 0 || BuildMode) return;
         if (!Surv.UseStamina(8f)) { Message?.Invoke("Keine Kraft für einen Schlag."); return; }
         _attackCd = 0.55f;
         Noise(14f, 1f);

@@ -942,6 +942,8 @@ public sealed class StaticGrid
 
     private long Key(int x, int z) => ((long)x << 32) ^ (uint)z;
 
+    public void SetOn(int id, bool on) { var b = Boxes[id]; b.On = on; Boxes[id] = b; }
+
     public int Add(Rect2 r, float y0, float y1)
     {
         int id = Boxes.Count;

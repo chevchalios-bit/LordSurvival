@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.25.0";
+    public const string Version = "M2-0.26.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -64,6 +64,16 @@ public partial class Main : Node3D
     private List<StationState> _stations = new();
     private readonly Dictionary<int, Interactable> _stationIt = new();
     private HashSet<string> _known = new();
+    private BaseBuilder _build;
+    private bool _buildMode;
+    private BShape _bShape = BShape.Block;
+    private BMat _bMat = BMat.Holz;
+    private int _bRot;
+    private MeshInstance3D _ghost;
+    private StandardMaterial3D _ghostOk, _ghostBad;
+    private (int x, int y, int z) _bCell;
+    private bool _bValid, _bGrounded;
+    private string _bWhy;
     private int _craftedTools;
     private int _mapSerial;
     private readonly Dictionary<int, Node3D> _mapMarks = new();
@@ -152,8 +162,8 @@ public partial class Main : Node3D
         while (_busy || !_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         for (int f = 0; f < 30; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         GD.Print($"RAUCHTEST: geladen, Zombies vorher {zBefore}, nachher {_sim.Active}, Spieler {_player.GlobalPosition}");
-        GD.Print($"RAUCHTEST M4 nach Laden: Stationen {_stations.Count(x => !x.Removed)} (vorher {_smokeStations}), Objekte {_stationIt.Count}");
-        GD.Print($"RAUCHTEST M2 nach Laden: Zustände {_iw.All.Count(i => i.State != 0)} (vorher {_smokeStates}), zerstörte Bauteile {_structs.Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
+        GD.Print($"RAUCHTEST M4 nach Laden: Stationen {_stations.Count(x => !x.Removed)} (vorher {_smokeStations}), Objekte {_stationIt.Count}, Bauteile {_build.Alive} (vorher {_smokeBuilds})");
+        GD.Print($"RAUCHTEST M2 nach Laden: Zustände {_iw.All.Count(i => i.State != 0)} (vorher {_smokeStates}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
         GD.Print($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done}), Fortschritt {_quests.Progress:0} s");
         GD.Print("RAUCHTEST: Ende");
         GetTree().Quit(0);
@@ -161,6 +171,7 @@ public partial class Main : Node3D
 
     private int _smokeStates, _smokeDead, _smokeEdits, _smokeBz;
     private int _smokeStations;
+    private int _smokeBuilds;
 
     /// <summary>Ansichtsbilder für Lord (Kapitel 13a, Bericht): feste Blickpunkte rendern und als PNG ablegen, dann beenden.</summary>
     private async void RunBilder()
@@ -691,6 +702,26 @@ public partial class Main : Node3D
                     GD.Print($"RAUCHTEST M4: Hand-Dialog {hdlg}, Verband {vb0} → {inv.Count("verband")}, Bausatz {kit}, Werkbank aufgestellt {placed}, Dialog {wdlg}, Bretter {(ce ?? "ok")} Ausgabe {out0}, Gepäck {br0} → {inv.Count("brett")}");
                     _smokeStations = _stations.Count(x => !x.Removed);
                 }
+                // h7) Bauen: Baumodus, Blockturm mit Kragarm, Stütze einschlagen, Einsturz, wieder aufbauen
+                {
+                    var inv = _player.Inv;
+                    inv.Add("brett", 60); inv.Add("naegel", 60);
+                    SetBuildMode(true);
+                    UpdateBuildTarget();
+                    string bpr = BuildPrompt();
+                    var pp = _player.GlobalPosition;
+                    var c0 = BaseBuilder.CellOf(new Vector3(pp.X + 3f, _w.Height(pp.X + 3f, pp.Z) + 0.3f, pp.Z));
+                    string e0 = _build.TryPlace(c0, BShape.Block, BMat.Holz, 0, GroundedAt(c0), inv);
+                    string e1 = _build.TryPlace((c0.x, c0.y + 1, c0.z), BShape.Block, BMat.Holz, 0, false, inv);
+                    string e2 = _build.TryPlace((c0.x + 1, c0.y + 1, c0.z), BShape.Platte, BMat.Holz, 0, false, inv);
+                    int built = _build.Alive;
+                    var res = _build.St.Damage(_build.PieceOfRec(_build.Recs.Count - 3), 1000f);
+                    int fell = _build.Settle();
+                    string e3 = _build.TryPlace(c0, BShape.Block, BMat.Holz, 0, GroundedAt(c0), inv);
+                    SetBuildMode(false);
+                    GD.Print($"RAUCHTEST M4: Bauen Prompt „{bpr[..Math.Min(40, bpr.Length)]}…“, Setzen {(e0 ?? "ok")}/{(e1 ?? "ok")}/{(e2 ?? "ok")}, Teile {built}, Stütze zerstört {res.Destroyed}, eingestürzt {fell}, neu {(e3 ?? "ok")}, jetzt {_build.Alive}");
+                    _smokeBuilds = _build.Alive;
+                }
             }
             // i) Gebäudeauftrag mit Stufe: Wächter erscheinen beim Annähern, alle besiegen → erfüllt
             var qg = _w.Quests.Where(q => q.AtBuilding && q.Type == QuestType.Raeumen && _quests.IsOpen(q)).OrderByDescending(q => q.Tier).First();
@@ -731,7 +762,7 @@ public partial class Main : Node3D
             _smokeQuest = (_quests.Active, _quests.Done.Count);
         }
         _smokeStates = _iw.All.Count(i => i.State != 0);
-        _smokeDead = _structs.Sum(x => x.Pieces.Count(pc => !pc.Alive));
+        _smokeDead = _structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive));
         _smokeEdits = _w.Edits.Count;
         _smokeBz = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0);
         GD.Print($"RAUCHTEST M2: Bunkerzombies {_smokeBz} in {_bunkersPopulated.Count} Anlagen, Treffer auf Spieler im Bunker möglich: {_player.Surv.Health:0} Gesundheit");
@@ -755,6 +786,12 @@ public partial class Main : Node3D
         Key("interagieren", Godot.Key.E);
         Key("lampe", Godot.Key.F);
         Key("herstellen", Godot.Key.H);
+        Key("bauen", Godot.Key.B);
+        Key("bau_form", Godot.Key.Q);
+        Key("bau_material", Godot.Key.T);
+        Key("bau_drehen", Godot.Key.R);
+        Key("bau_rueckbau", Godot.Key.X);
+        Key("bau_reparieren", Godot.Key.G);
         Key("tagebuch", Godot.Key.J);
         Key("slot1", Godot.Key.Key1); Key("slot2", Godot.Key.Key2); Key("slot3", Godot.Key.Key3); Key("slot4", Godot.Key.Key4);
         Key("menue", Godot.Key.Escape);
@@ -828,6 +865,8 @@ public partial class Main : Node3D
         foreach (var bk in _w.Bunkers) { var st = BunkerFactory.Build(_w, bk, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         for (int bi = 0; bi < _w.Bridges.Count; bi++) { var st = BridgeFactory.Build(_w, _w.Bridges[bi], _structs.Count, bi); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         { var st = RoadPropFactory.Build(_w, _structs.Count); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); RoadPropFactory.AddSignFaces(_w, _worldRoot); }
+        _build = new BaseBuilder(_w, _structs.Count); _structs.Add(_build.St); _worldRoot.AddChild(_build.St.Instantiate());
+        _buildMode = false; _ghost = null;
         GD.Print($"Gebäude und Bunker: {_structs.Sum(x => x.Pieces.Count)} Bauteile, {_iw.All.Count} bewegliche Objekte, {_w.Bunkers.Count} Bunker, {swB.ElapsedMilliseconds} ms");
 
         _env = new EnvController();
@@ -995,6 +1034,16 @@ public partial class Main : Node3D
         }
         if (e is InputEventMouseButton mb && mb.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Captured;
         if (e.IsActionPressed("lampe")) _player.ToggleLamp();
+        if (e.IsActionPressed("bauen") && !_dialogOpen) { SetBuildMode(!_buildMode); GetViewport().SetInputAsHandled(); return; }
+        if (_buildMode && !_dialogOpen)
+        {
+            if (e.IsActionPressed("angriff")) { PlaceBuild(); GetViewport().SetInputAsHandled(); return; }
+            if (e.IsActionPressed("bau_form")) { _bShape = (BShape)(((int)_bShape + 1) % 3); return; }
+            if (e.IsActionPressed("bau_material")) { _bMat = _bMat == BMat.Holz ? BMat.Blech : BMat.Holz; return; }
+            if (e.IsActionPressed("bau_drehen")) { _bRot ^= 1; return; }
+            if (e.IsActionPressed("bau_rueckbau")) { BuildAction(true); return; }
+            if (e.IsActionPressed("bau_reparieren")) { BuildAction(false); return; }
+        }
         if (e.IsActionPressed("herstellen") && !_dialogOpen) { OpenCraft(-1); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournal(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed("slot1")) _player.Consume(1);
@@ -1155,6 +1204,8 @@ public partial class Main : Node3D
         _tLook -= dt;
         if (_tLook <= 0 || _searchId >= 0) { _tLook = 0.1f; _prompt = UpdateSearch(_searchId >= 0 ? dt : 0.1f); }
         string prompt = _prompt;
+        if (_buildMode) { UpdateBuildTarget(); prompt = BuildPrompt(); }
+        { int fell = _build.Settle(); if (fell > 0) { _player.Noise(40f, 1.5f); _hud.Message($"Ohne Halt stürzen {fell} Bauteile ein!", _now, 4); } }
         _tHud -= dt;
         if (_tHud <= 0)
         {
@@ -1355,7 +1406,7 @@ public partial class Main : Node3D
             LootedContainers = _looted.ToList(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
             Kills = _kills, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
-            Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(),
+            Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(),
             RoadWear = RoadWear.Export(_w),
         };
         foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source));
@@ -1385,7 +1436,7 @@ public partial class Main : Node3D
         d.WeatherTarget = _env.Target.ToString(); d.WarningText = _env.WarningText;
         foreach (var st in _structs)
             foreach (var pc in st.Pieces)
-                if (pc.Kind != PieceKind.Rubble && !pc.Indestructible && pc.Hp < pc.MaxHp) d.PieceHp.Add(new[] { st.Id, pc.Id, pc.Alive ? Math.Max(1, (int)(pc.Hp * 10)) : 0 });
+                if (!st.PlayerBuilt && pc.Kind != PieceKind.Rubble && !pc.Indestructible && pc.Hp < pc.MaxHp) d.PieceHp.Add(new[] { st.Id, pc.Id, pc.Alive ? Math.Max(1, (int)(pc.Hp * 10)) : 0 });
         foreach (var it in _iw.All)
         {
             if (it.State != 0) d.InteractStates[it.Id] = it.State;
@@ -1427,6 +1478,7 @@ public partial class Main : Node3D
         _mapMarks.Clear();
         foreach (var m in _maps.Where(m => !m.Found)) AddMapMark(m);
         _hand = d.Hand ?? new StationState { Kind = StationKind.Hand };
+        if (d.Builds != null && _build.Alive == 0) foreach (var br in d.Builds) _build.Add(br);
         _known = new HashSet<string>(d.Known ?? new()); _craftedTools = d.CraftedTools;
         foreach (var it in _stationIt.Values) if (GodotObject.IsInstanceValid(it.Pivot)) it.Pivot.QueueFree();
         _stationIt.Clear();
@@ -2061,6 +2113,108 @@ public partial class Main : Node3D
     private List<VendState> _vend = new();
 
     // ------------------------------------------------------------------ Herstellung (Kapitel 08)
+
+    // ------------------------------------------------------------------ Bauen (Kapitel 04)
+
+    private void SetBuildMode(bool on)
+    {
+        _buildMode = on;
+        _player.BuildMode = on;
+        if (_ghost == null)
+        {
+            _ghostOk = new StandardMaterial3D { AlbedoColor = new Color(0.4f, 0.9f, 0.45f, 0.35f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha, ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
+            _ghostBad = new StandardMaterial3D { AlbedoColor = new Color(0.95f, 0.3f, 0.25f, 0.35f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha, ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
+            _ghost = new MeshInstance3D { Mesh = new BoxMesh(), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+            _worldRoot.AddChild(_ghost);
+        }
+        _ghost.Visible = on;
+        _hud.Message(on ? "Baumodus: Linksklick setzen · Q Form · T Material · R drehen · X Rückbau · G reparieren · B beenden" : "Baumodus beendet.", _now, on ? 6 : 2);
+    }
+
+    private Godot.Collections.Dictionary RayFromCam(float len)
+    {
+        var cam = _player.Cam;
+        var from = cam.GlobalPosition;
+        var q = PhysicsRayQueryParameters3D.Create(from, from - cam.GlobalTransform.Basis.Z * len);
+        q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
+        return GetWorld3D().DirectSpaceState.IntersectRay(q);
+    }
+
+    /// <summary>Eigenes Bauteil unter dem Fadenkreuz (Index in BaseBuilder.Recs) oder -1.</summary>
+    private int LookBuildRec()
+    {
+        var r = RayFromCam(5f);
+        if (r.Count == 0 || r["collider"].AsGodotObject() is not StaticBody3D body || !body.HasMeta("structure")) return -1;
+        if (body.GetMeta("structure").AsInt32() != _build.St.Id) return -1;
+        uint owner = body.ShapeFindOwner(r["shape"].AsInt32());
+        if (body.ShapeOwnerGetOwner(owner) is not Node sn || !sn.HasMeta("piece")) return -1;
+        return _build.RecOfPiece(sn.GetMeta("piece").AsInt32());
+    }
+
+    private bool GroundedAt((int x, int y, int z) c)
+    {
+        float cx = (c.x + 0.5f) * BaseBuilder.Cell, cz = (c.z + 0.5f) * BaseBuilder.Cell, by = c.y * BaseBuilder.Cell;
+        float h = _w.Height(cx, cz);
+        if (h >= by - 0.6f && h <= by + 0.95f) return true;
+        // auf einem Gebäude der Welt (Boden, Mauer, Dach)
+        var q = PhysicsRayQueryParameters3D.Create(new Vector3(cx, by + 0.05f, cz), new Vector3(cx, by - 0.6f, cz));
+        q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
+        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+        return r.Count > 0 && r["collider"].AsGodotObject() is Node n && n.HasMeta("structure") && n.GetMeta("structure").AsInt32() != _build.St.Id;
+    }
+
+    private void UpdateBuildTarget()
+    {
+        var r = RayFromCam(5f);
+        Vector3 target;
+        if (r.Count > 0) target = (Vector3)r["position"] + (Vector3)r["normal"] * 0.5f * BaseBuilder.Cell;
+        else { var cam = _player.Cam; target = cam.GlobalPosition - cam.GlobalTransform.Basis.Z * 3.5f; }
+        _bCell = BaseBuilder.CellOf(target);
+        _bGrounded = GroundedAt(_bCell);
+        _bWhy = null;
+        var pp = _player.GlobalPosition;
+        var feet = BaseBuilder.CellOf(pp + new Vector3(0, 0.2f, 0)); var head = BaseBuilder.CellOf(pp + new Vector3(0, 1.5f, 0));
+        if (_bCell == feet || _bCell == head) _bWhy = "du stehst im Weg";
+        else if (_build.Occupied(_bCell)) _bWhy = "hier steht schon etwas";
+        else if (_build.SpanIfPlaced(_bCell, _bMat, _bGrounded) < 0) _bWhy = $"kein Halt (höchstens {BaseBuilder.Span(_bMat)} Felder auskragend)";
+        else _bWhy = _build.Missing(_bShape, _bMat, _player.Inv);
+        _bValid = _bWhy == null;
+        var rec = new BuildRec { X = _bCell.x, Y = _bCell.y, Z = _bCell.z, Shape = _bShape, Rot = _bRot };
+        var (c, s) = BaseBuilder.Geometry(rec);
+        ((BoxMesh)_ghost.Mesh).Size = s * 1.02f;
+        _ghost.GlobalPosition = c;
+        _ghost.MaterialOverride = _bValid ? _ghostOk : _ghostBad;
+    }
+
+    private string BuildPrompt()
+    {
+        string cost = string.Join(", ", BaseBuilder.Cost(_bShape, _bMat).Select(x => $"{x.n} {Inventory.Defs[x.id].Name} ({_player.Inv.Count(x.id)})"));
+        string look = "";
+        int li = LookBuildRec();
+        if (li >= 0)
+        {
+            var pc = _build.St.Pieces[_build.PieceOfRec(li)];
+            look = $" · anvisiert: {BaseBuilder.ShapeName(_build.Recs[li].Shape)} {pc.Hp / pc.MaxHp * 100:0} % (X Rückbau, G reparieren)";
+        }
+        return $"Bauen: {BaseBuilder.ShapeName(_bShape)} aus {BaseBuilder.MatName(_bMat)}{(_bShape == BShape.Wand ? (_bRot == 0 ? " ═" : " ║") : "")} · {cost}" + (_bValid ? " · Linksklick setzen" : $" · {_bWhy}") + look;
+    }
+
+    private void PlaceBuild()
+    {
+        UpdateBuildTarget();
+        if (!_bValid) { _hud.Message($"Nicht möglich: {_bWhy}.", _now, 2); return; }
+        var e = _build.TryPlace(_bCell, _bShape, _bMat, _bRot, _bGrounded, _player.Inv);
+        if (e != null) { _hud.Message($"Nicht möglich: {e}.", _now, 2); return; }
+        _player.Noise(12f, 0.5f);
+    }
+
+    private void BuildAction(bool dismantle)
+    {
+        int li = LookBuildRec();
+        if (li < 0) { _hud.Message("Kein eigenes Bauteil anvisiert.", _now, 2); return; }
+        if (dismantle) { _build.Dismantle(li, _player.Inv); _hud.Message("Zurückgebaut, die Hälfte des Materials ist im Gepäck.", _now, 3); _player.Noise(10f, 0.5f); }
+        else { var e = _build.Repair(li, _player.Inv); _hud.Message(e == null ? "Repariert (+50 %)." : $"Nicht möglich: {e}.", _now, 2); }
+    }
 
     private StationState StationOf(int idx) => idx < 0 ? _hand : _stations[idx];
 

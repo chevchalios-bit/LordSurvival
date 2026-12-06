@@ -246,7 +246,7 @@ public partial class Hud : CanvasLayer
         var inv = p.Inv;
         _quick.Text = $"1 Konserve ×{inv.Count("konserve")}   2 Wasser ×{inv.Count("wasser")}   3 Verband ×{inv.Count("verband")}   4 Schiene ×{inv.Count("schiene")}\n" +
                       $"Last {inv.Mass:0.0} / {inv.Capacity:0} kg" + (inv.Encumbrance > 0 ? " · überladen" : "") +
-                      $"   Holz {inv.Count("holz")} · Schrott {inv.Count("schrott")} · Stoff {inv.Count("stoff")}\nF Lampe · H Herstellen · J Tagebuch · E Durchsuchen · C Ducken/Rutschen · F3 Leistung · F4 Messlauf · Esc Menü";
+                      $"   Holz {inv.Count("holz")} · Schrott {inv.Count("schrott")} · Stoff {inv.Count("stoff")}\nF Lampe · H Herstellen · B Bauen · J Tagebuch · E Durchsuchen · C Ducken/Rutschen · F3 Leistung · F4 Messlauf · Esc Menü";
     }
 
     public void SetPerf(string text) { _perf.Text = text; _perf.GetParent<Control>().Visible = PerfVisible; }
@@ -290,7 +290,7 @@ public partial class Hud : CanvasLayer
         BtnQuit = Btn(v, "Beenden");
         var help = L(v, 14, Dim);
         help.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        help.Text = "WASD gehen · Maus umsehen · Umschalt sprinten · Leertaste springen und an Kanten hochziehen · C ducken, im Sprint rutschen, vor der Landung abrollen · Linksklick Schlag · E durchsuchen · F Lampe · H Herstellen · J Tagebuch · 1–4 Schnellleiste · F3 Leistungsanzeige · F4 Messlauf 60 s · F6 Horde (Debug) · F7 +1 Stunde (Debug)";
+        help.Text = "WASD gehen · Maus umsehen · Umschalt sprinten · Leertaste springen und an Kanten hochziehen · C ducken, im Sprint rutschen, vor der Landung abrollen · Linksklick Schlag · E durchsuchen · F Lampe · H Herstellen · B Bauen (Q Form, T Material, R drehen, X Rückbau, G reparieren) · J Tagebuch · 1–4 Schnellleiste · F3 Leistungsanzeige · F4 Messlauf 60 s · F6 Horde (Debug) · F7 +1 Stunde (Debug)";
     }
 
     private static Button Btn(Control parent, string text)
