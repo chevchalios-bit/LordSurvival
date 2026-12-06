@@ -1,0 +1,1261 @@
+{
+ "fps": 15.0,
+ "variants": [
+  {
+   "height": 1.6,
+   "lod0": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.0
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.0
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 0.0
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.0
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.0
+     }
+    ],
+    "rows": 151,
+    "tris": 14209,
+    "uv2_error": 0.0,
+    "vertices": 7557
+   },
+   "lod1": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.000183329040750916
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 1.25773516139094
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.920579824745093
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 3.68170337795471
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.000333739031711823
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.00819614955357143
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.27106976636132
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.00829149441303889
+     }
+    ],
+    "rows": 151,
+    "tris": 3822,
+    "uv2_error": 0.0,
+    "vertices": 2187
+   },
+   "name": "zm_arbeiter_alt",
+   "speeds": {
+    "angriff": 0.0,
+    "gehen": 1.26,
+    "idle": 0.0,
+    "kriechen": 0.01,
+    "liegen": 0.0,
+    "rennen": 3.68,
+    "schlurfen": 0.92,
+    "treffer": 0.01,
+    "umfallen": 0.27
+   }
+  },
+  {
+   "height": 1.59,
+   "lod0": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.0
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.0
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 0.0
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.0
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.0
+     }
+    ],
+    "rows": 151,
+    "tris": 14210,
+    "uv2_error": 0.0,
+    "vertices": 7443
+   },
+   "lod1": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.00006866455078125
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 1.27312011723258
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.857850066568147
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 3.75746715681355
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.000183631633890086
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.00699288504464286
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.255955012228601
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.00603480449671856
+     }
+    ],
+    "rows": 151,
+    "tris": 3821,
+    "uv2_error": 0.0,
+    "vertices": 2103
+   },
+   "name": "zm_mann_buero",
+   "speeds": {
+    "angriff": 0.0,
+    "gehen": 1.27,
+    "idle": 0.0,
+    "kriechen": 0.01,
+    "liegen": 0.0,
+    "rennen": 3.76,
+    "schlurfen": 0.86,
+    "treffer": 0.01,
+    "umfallen": 0.26
+   }
+  },
+  {
+   "height": 1.53,
+   "lod0": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.0
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.0
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 0.0
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.0
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.0
+     }
+    ],
+    "rows": 151,
+    "tris": 14209,
+    "uv2_error": 0.0,
+    "vertices": 7817
+   },
+   "lod1": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.000017668837131758
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 1.21832666607881
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.92338224647302
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 3.64455983197923
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.0000342814292619169
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.00540821419912382
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.263159180192048
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.00598666199252137
+     }
+    ],
+    "rows": 151,
+    "tris": 3821,
+    "uv2_error": 0.0,
+    "vertices": 2373
+   },
+   "name": "zm_mann_jung",
+   "speeds": {
+    "angriff": 0.0,
+    "gehen": 1.22,
+    "idle": 0.0,
+    "kriechen": 0.01,
+    "liegen": 0.0,
+    "rennen": 3.64,
+    "schlurfen": 0.92,
+    "treffer": 0.01,
+    "umfallen": 0.26
+   }
+  },
+  {
+   "height": 1.67,
+   "lod0": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.0
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.0
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 0.0
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.0
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.0
+     }
+    ],
+    "rows": 151,
+    "tris": 14209,
+    "uv2_error": 0.0,
+    "vertices": 8386
+   },
+   "lod1": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.00000991169204059827
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 1.28968839428309
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 1.01952081431108
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 3.98628103362848
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.0000371823365660919
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.007598876953125
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.301927082868281
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.00545157967032967
+     }
+    ],
+    "rows": 151,
+    "tris": 3821,
+    "uv2_error": 0.0,
+    "vertices": 2722
+   },
+   "name": "zm_mann_mittel",
+   "speeds": {
+    "angriff": 0.0,
+    "gehen": 1.29,
+    "idle": 0.0,
+    "kriechen": 0.01,
+    "liegen": 0.0,
+    "rennen": 3.99,
+    "schlurfen": 1.02,
+    "treffer": 0.01,
+    "umfallen": 0.3
+   }
+  },
+  {
+   "height": 1.56,
+   "lod0": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.0
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.0
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 0.0
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.0
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.0
+     }
+    ],
+    "rows": 151,
+    "tris": 14209,
+    "uv2_error": 0.0,
+    "vertices": 7487
+   },
+   "lod1": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.000183887970753205
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 1.19664436511444
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.894352046561328
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 3.62983865161726
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.000307806606950431
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.00706340201758584
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.270435456007454
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.00810412286370314
+     }
+    ],
+    "rows": 151,
+    "tris": 3821,
+    "uv2_error": 0.0,
+    "vertices": 2173
+   },
+   "name": "zm_mann_schwer",
+   "speeds": {
+    "angriff": 0.0,
+    "gehen": 1.2,
+    "idle": 0.0,
+    "kriechen": 0.01,
+    "liegen": 0.0,
+    "rennen": 3.63,
+    "schlurfen": 0.89,
+    "treffer": 0.01,
+    "umfallen": 0.27
+   }
+  },
+  {
+   "height": 1.47,
+   "lod0": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.0
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.0
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 0.0
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.0
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.0
+     }
+    ],
+    "rows": 151,
+    "tris": 14209,
+    "uv2_error": 0.0,
+    "vertices": 7911
+   },
+   "lod1": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.000139044586723372
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 1.02637240564294
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.791932831415917
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 3.13311125082012
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.00025741617622679
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.00763803335336538
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.225131876546934
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.00546857114239927
+     }
+    ],
+    "rows": 151,
+    "tris": 3822,
+    "uv2_error": 0.0,
+    "vertices": 2421
+   },
+   "name": "zw_frau_alt",
+   "speeds": {
+    "angriff": 0.0,
+    "gehen": 1.03,
+    "idle": 0.0,
+    "kriechen": 0.01,
+    "liegen": 0.0,
+    "rennen": 3.13,
+    "schlurfen": 0.79,
+    "treffer": 0.01,
+    "umfallen": 0.23
+   }
+  },
+  {
+   "height": 1.38,
+   "lod0": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.0
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.0
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 0.0
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.0
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.0
+     }
+    ],
+    "rows": 151,
+    "tris": 14210,
+    "uv2_error": 0.0,
+    "vertices": 8233
+   },
+   "lod1": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.0000659537402701465
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 0.955223986751492
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.777960051825695
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 3.0010020037436
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.000121619313808498
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.0141741071428571
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.219482092598751
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.0042015140892094
+     }
+    ],
+    "rows": 151,
+    "tris": 3821,
+    "uv2_error": 0.0,
+    "vertices": 2571
+   },
+   "name": "zw_frau_jung",
+   "speeds": {
+    "angriff": 0.0,
+    "gehen": 0.96,
+    "idle": 0.0,
+    "kriechen": 0.0,
+    "liegen": 0.0,
+    "rennen": 3.0,
+    "schlurfen": 0.78,
+    "treffer": 0.01,
+    "umfallen": 0.22
+   }
+  },
+  {
+   "height": 1.53,
+   "lod0": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.0
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.0
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 0.0
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.0
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.0
+     }
+    ],
+    "rows": 151,
+    "tris": 14209,
+    "uv2_error": 0.0,
+    "vertices": 8045
+   },
+   "lod1": {
+    "clips": [
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "idle",
+      "row": 0,
+      "speed": 0.000108838914991259
+     },
+     {
+      "frames": 16,
+      "loop": true,
+      "name": "gehen",
+      "row": 20,
+      "speed": 1.07573860091379
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "schlurfen",
+      "row": 36,
+      "speed": 0.723059600433534
+     },
+     {
+      "frames": 12,
+      "loop": true,
+      "name": "rennen",
+      "row": 56,
+      "speed": 3.23395594145066
+     },
+     {
+      "frames": 15,
+      "loop": false,
+      "name": "angriff",
+      "row": 68,
+      "speed": 0.000155553548687304
+     },
+     {
+      "frames": 8,
+      "loop": false,
+      "name": "treffer",
+      "row": 83,
+      "speed": 0.00848388671875
+     },
+     {
+      "frames": 20,
+      "loop": false,
+      "name": "umfallen",
+      "row": 91,
+      "speed": 0.216674088403719
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "liegen",
+      "row": 111,
+      "speed": 0.0
+     },
+     {
+      "frames": 20,
+      "loop": true,
+      "name": "kriechen",
+      "row": 131,
+      "speed": 0.00535857371794872
+     }
+    ],
+    "rows": 151,
+    "tris": 3821,
+    "uv2_error": 0.0,
+    "vertices": 2415
+   },
+   "name": "zw_frau_mittel",
+   "speeds": {
+    "angriff": 0.0,
+    "gehen": 1.08,
+    "idle": 0.0,
+    "kriechen": 0.01,
+    "liegen": 0.0,
+    "rennen": 3.23,
+    "schlurfen": 0.72,
+    "treffer": 0.01,
+    "umfallen": 0.22
+   }
+  }
+ ]
+}

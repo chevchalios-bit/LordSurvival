@@ -60,6 +60,7 @@ public static class TestRunner
         Run(RoadWearTest);
         Run(UpperFloors);
         Run(ZombieModelTest);
+        Run(ZombieVatTest);
         Run(TraderTest);
         Run(GrassTest);
         Run(TraderQuestTest);
@@ -1277,6 +1278,55 @@ public static class TestRunner
         }
         Check("Händler über 5 Seeds: Standorte, Preise, Bestand, Ankaufsgrenze, Öffnungszeit, Schutzgebiet, Speichern", problems.Count == 0,
             problems.Count == 0 ? string.Join("; ", parts) : string.Join("; ", problems.Take(20)));
+    }
+
+    private static void ZombieVatTest()
+    {
+        // Test-Zombies (MakeHuman/MPFB CC0, Quaternius CC0): 8 Varianten, 2 Stufen, 9 Clips; Füße am Boden, VAT-Spalten eindeutig,
+        // Laufgeschwindigkeit der Clips plausibel, Clipwahl aus dem Zustand, Dreiecksbudget (Kapitel 04a Figuren, 10e)
+        var problems = new List<string>();
+        var set = ZombieVatSet.Load(false);
+        if (set == null) { Check("Zombiemodelle mit Animation (VAT)", false, "assets/zombies fehlt"); return; }
+        if (set.Variants.Count < 8) problems.Add($"nur {set.Variants.Count} Varianten");
+        string[] need = { "idle", "gehen", "schlurfen", "rennen", "angriff", "treffer", "umfallen", "liegen", "kriechen" };
+        int t0 = 0, t1 = 0;
+        foreach (var v in set.Variants)
+        {
+            foreach (var n in need) if (!v.ClipIndex.ContainsKey(n)) problems.Add($"{v.Name}: Clip {n} fehlt");
+            for (int l = 0; l < 2; l++)
+            {
+                var lod = v.Lods[l];
+                var arr = lod.Mesh.SurfaceGetArrays(0);
+                var uv2 = (Vector2[])arr[(int)Mesh.ArrayType.TexUV2];
+                int tris = ((int[])arr[(int)Mesh.ArrayType.Index]).Length / 3;
+                if (l == 0) t0 = Math.Max(t0, tris); else t1 = Math.Max(t1, tris);
+                if (tris > (l == 0 ? 15000 : 4000)) problems.Add($"{v.Name} Stufe {l}: {tris} Dreiecke");
+                var cols = new HashSet<int>();
+                foreach (var u in uv2) { float c = u.X * lod.Vertices; if (MathF.Abs(c - MathF.Floor(c) - 0.5f) > 0.05f || c < 0 || c >= lod.Vertices) { problems.Add($"{v.Name} Stufe {l}: VAT-Spalte ungenau"); break; } cols.Add((int)c); }
+                if (cols.Count < lod.Vertices * 0.9f) problems.Add($"{v.Name} Stufe {l}: nur {cols.Count}/{lod.Vertices} Spalten genutzt");
+                var img = GD.Load<Image>($"{ZombieVatSet.Dir}/{v.Name}_lod{l}_vpos.res");
+                if (img.GetWidth() != lod.Vertices || img.GetHeight() != lod.Rows) problems.Add($"{v.Name} Stufe {l}: VAT {img.GetWidth()}×{img.GetHeight()}");
+                // Füße am Boden: Ruhehaltung (idle, Bild 0) und mitten im Gehen
+                foreach (var cn in new[] { "idle", "gehen" })
+                {
+                    var c = lod.Clips[v.ClipIndex[cn]];
+                    float lo = float.MaxValue, hi = float.MinValue;
+                    for (int x = 0; x < lod.Vertices; x += 2) { float y = img.GetPixel(x, c.Row + c.Frames / 2).G; lo = MathF.Min(lo, y); hi = MathF.Max(hi, y); }
+                    if (lo < -0.06f || lo > 0.06f || hi * v.Norm < 1.38f || hi * v.Norm > 1.98f) problems.Add($"{v.Name} {cn}: Höhe {lo:0.00}–{hi * v.Norm:0.00} m");
+                }
+            }
+            if (v.WalkSpeed < 0.7f || v.WalkSpeed > 1.6f || v.RunSpeed < 2.5f || v.RunSpeed > 4.6f || v.ShuffleSpeed >= v.WalkSpeed) problems.Add($"{v.Name}: Tempo gehen {v.WalkSpeed:0.00}, schlurfen {v.ShuffleSpeed:0.00}, rennen {v.RunSpeed:0.00}");
+        }
+        var vv = set.Variants[0];
+        bool pick = ZombieAnim.Pick(false, true, 0, 0, false) == "liegen" && ZombieAnim.Pick(true, false, 0, 0.75f, false) == "angriff"
+            && ZombieAnim.Pick(false, false, 0, 0, false) == "idle" && ZombieAnim.Pick(true, false, 3.2f, 0, false) == "rennen"
+            && ZombieAnim.Pick(false, false, 1f, 0, false) == "gehen" && ZombieAnim.Pick(false, false, 1f, 0, true) == "schlurfen"
+            && MathF.Abs(ZombieAnim.Rate(vv, "gehen", vv.WalkSpeed, 1f) - 1f) < 0.01f && ZombieAnim.Rate(vv, "angriff", 0, 1f) == 1f;
+        if (!pick) problems.Add("Clipwahl/Tempo falsch");
+        Check("Zombiemodelle mit Animation (VAT): 8 Varianten, 2 Stufen, 9 Clips, Füße am Boden, Tempo, Clipwahl, Budget", problems.Count == 0,
+            problems.Count == 0 ? string.Format(De, "{0} Varianten, nah bis {1} Dreiecke, fern bis {2}; Gehen {3:0.00}–{4:0.00} m/s, Rennen {5:0.0}–{6:0.0} m/s; 100 nah + 600 fern = {7:0.0} Mio. Dreiecke, {8} Draw Calls (je Variante und Stufe)",
+                set.Variants.Count, t0, t1, set.Variants.Min(x => x.WalkSpeed), set.Variants.Max(x => x.WalkSpeed), set.Variants.Min(x => x.RunSpeed), set.Variants.Max(x => x.RunSpeed), (t0 * 100 + t1 * 600) / 1e6, set.Variants.Count * 2)
+            : string.Join("; ", problems.Take(10)));
     }
 
     private static void ZombieModelTest()
