@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -23,6 +24,7 @@ public static class WaffenTest
         Try("Waffen: Modelle mit Griffmarkern", ModelTest);
         Try("Waffen: Hand-IK erreicht den Griff", IkTest);
         Try("Waffen: Waffe aus dem aktiven Gürtelplatz", BeltTest);
+        Try("Waffen: Griffposen aus Animationsquellen", GripTest);
         return res;
     }
 
@@ -58,6 +60,34 @@ public static class WaffenTest
             n.Free();
         }
         return (ok, miss.Count == 0 ? "alle Modelle mit Hand_R, Hand_L (beidhändig), Klinge_A/B" : "fehlt: " + string.Join(", ", miss));
+    }
+
+    /// <summary>Jede Waffe hat eine Griffpose; Finger umschließen den Stiel ohne ihn zu durchdringen.</summary>
+    private static (bool, string) GripTest()
+    {
+        foreach (var d in WeaponDefs.All.Values)
+            if (d.Griff == null || !ArmRig.HasPose(d.Griff)) return (false, $"{d.Id}: Griffpose '{d.Griff}' fehlt in griffe.json");
+        var root = GD.Load<PackedScene>(WeaponRig.ArmsScene).Instantiate<Node3D>();
+        Skeleton3D sk = null;
+        void F(Node n) { if (n is Skeleton3D s) sk = s; foreach (var c in n.GetChildren()) F(c); }
+        F(root);
+        var ik = new ArmRig(sk);
+        var sh = ik.R.GUp.Origin;
+        var grip = new Transform3D(new Basis(Vector3.Up, Mathf.Pi * 0.5f), sh + new Vector3(-0.05f, -0.25f, 0.45f));
+        ik.Solve(ik.R, grip, 0f, "stiel");
+        Transform3D G(int b) { var t = sk.GetBonePose(b); int p = sk.GetBoneParent(b); return p < 0 ? t : G(p) * t; }
+        // Mittel- und Endglieder der vier Finger: Abstand zur Stielachse zwischen 1,8 und 4 cm (Stiel 1,6 cm + Fingerdicke)
+        float lo = 1f, hi = 0f;
+        foreach (var f in new[] { "index", "middle", "ring", "pinky" })
+            foreach (var j in new[] { "02", "03" })
+            {
+                var p = G(sk.FindBone($"{f}_{j}_r")).Origin - grip.Origin;
+                var y = grip.Basis.Y.Normalized(); float r = (p - y * p.Dot(y)).Length();
+                lo = Mathf.Min(lo, r); hi = Mathf.Max(hi, r);
+            }
+        root.Free();
+        bool ok = lo > 0.018f && hi < 0.04f;
+        return (ok, $"{WeaponDefs.All.Count()} Waffen mit Griffpose, Fingerglieder {lo * 100:0.0}–{hi * 100:0.0} cm von der Stielachse");
     }
 
     private static (bool, string) IkTest()

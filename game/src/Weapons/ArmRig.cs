@@ -12,6 +12,7 @@ namespace LordSurvival.Weapons;
 public sealed class ArmRig
 {
     public readonly Skeleton3D Sk;
+    public static bool DebugOut;
     public readonly Side L, R;
 
     public sealed class Side
@@ -27,6 +28,124 @@ public sealed class ArmRig
         public Vector3[] FingerAxis = Array.Empty<Vector3>();
         public float[] FingerScale = Array.Empty<float>();
         public float A, B;
+        public Vector3 FHandle, FFing, FN;   // anatomischer Handrahmen in Ruhelage (wie tools/waffen/griffe.py)
+        public readonly System.Collections.Generic.Dictionary<string, GripPose> Poses = new();
+    }
+
+    /// <summary>Aus einer Ego-Animation übernommene Griffpose, auf dieses Skelett umgerechnet.</summary>
+    public sealed class GripPose
+    {
+        public int[] Bones = Array.Empty<int>();
+        public Quaternion[] Local = Array.Empty<Quaternion>();
+        public Basis GripRest;   // Griffrahmen der Hand (Stielachse aus den Fingerkrümmungen)
+        public Vector3 Palm;     // Stielmitte in Ruhelage der Hand
+    }
+
+    private static System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Vector3[][]>> _src;
+    private static readonly string[] FingerNames = { "thumb", "index", "middle", "ring", "pinky" };
+
+    /// <summary>Lädt res://data/griffe.json (Fingerrichtungen im Handrahmen, erzeugt mit tools/waffen/griffe.py).</summary>
+    private static System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, Vector3[][]>> Sources()
+    {
+        if (_src != null) return _src;
+        _src = new();
+        using var f = FileAccess.Open("res://data/griffe.json", FileAccess.ModeFlags.Read);
+        if (f == null) return _src;
+        using var doc = System.Text.Json.JsonDocument.Parse(f.GetAsText());
+        foreach (var pose in doc.RootElement.GetProperty("posen").EnumerateObject())
+        {
+            var sides = new System.Collections.Generic.Dictionary<string, Vector3[][]>();
+            foreach (var side in pose.Value.EnumerateObject())
+            {
+                var fing = side.Value.GetProperty("finger");
+                var arr = new Vector3[5][];
+                for (int k = 0; k < 5; k++)
+                {
+                    arr[k] = new Vector3[3];
+                    int j = 0;
+                    foreach (var v in fing.GetProperty(FingerNames[k]).EnumerateArray())
+                    {
+                        var e = v.EnumerateArray().GetEnumerator();
+                        e.MoveNext(); float a = e.Current.GetSingle(); e.MoveNext(); float b = e.Current.GetSingle(); e.MoveNext(); float c = e.Current.GetSingle();
+                        arr[k][j++] = new Vector3(a, b, c);
+                    }
+                }
+                sides[side.Name] = arr;
+            }
+            _src[pose.Name] = sides;
+        }
+        return _src;
+    }
+
+    public static bool HasPose(string name) => name != null && Sources().ContainsKey(name);
+
+    /// <summary>Rechnet eine Quellpose auf das Skelett um: jedes Fingerglied wird per kürzestem Bogen
+    /// auf die Quellrichtung im anatomischen Handrahmen gedreht (Hand in Ruhelage).</summary>
+    private GripPose BuildPose(Side d, string s, Vector3[][] src)
+    {
+        var gp = new GripPose();
+        var bones = new System.Collections.Generic.List<int>(); var local = new System.Collections.Generic.List<Quaternion>();
+        var joints = new Vector3[5][];
+        for (int k = 0; k < 5; k++)
+        {
+            int[] b = { Sk.FindBone($"{FingerNames[k]}_01_{s}"), Sk.FindBone($"{FingerNames[k]}_02_{s}"), Sk.FindBone($"{FingerNames[k]}_03_{s}") };
+            if (b[0] < 0 || b[1] < 0 || b[2] < 0) continue;
+            int parent = Sk.GetBoneParent(b[0]);
+            var pPose = Sk.GetBoneGlobalRest(parent);
+            var r = new Transform3D[3]; var jr = new Vector3[3];
+            for (int j = 0; j < 3; j++) { r[j] = Sk.GetBoneGlobalRest(b[j]); jr[j] = r[j].Origin; }
+            joints[k] = new Vector3[4];
+            for (int j = 0; j < 3; j++)
+            {
+                var restLocal = Sk.GetBoneRest(b[j]);
+                var g = pPose * restLocal;
+                var segRest = j < 2 ? jr[j + 1] - jr[j] : jr[2] - jr[1];
+                float len = j < 2 ? segRest.Length() : segRest.Length() * 0.85f;
+                var vLocal = r[j].Basis.Inverse() * segRest.Normalized();
+                var cur = (g.Basis * vLocal).Normalized();
+                var tl = src[k][j];
+                var D = (d.FHandle * tl.X + d.FFing * tl.Y + d.FN * tl.Z).Normalized();
+                var q = Arc(cur, D);
+                var gb = new Basis(q) * g.Basis;
+                local.Add((pPose.Basis.Inverse() * gb).GetRotationQuaternion()); bones.Add(b[j]);
+                joints[k][j] = g.Origin;
+                pPose = new Transform3D(gb, g.Origin);
+                if (j == 2) joints[k][3] = g.Origin + D * len;
+            }
+        }
+        gp.Bones = bones.ToArray(); gp.Local = local.ToArray();
+        // Stielachse: Mittelpunkte der Krümmungskreise von Zeige- und kleinem Finger
+        Vector3? cI = joints[1] != null ? Circum(joints[1][0], joints[1][1], joints[1][2]) : null;
+        Vector3? cM = joints[2] != null ? Circum(joints[2][0], joints[2][1], joints[2][2]) : null;
+        Vector3? cP = joints[4] != null ? Circum(joints[4][0], joints[4][1], joints[4][2]) : null;
+        if (cI.HasValue && cM.HasValue && cP.HasValue)
+        {
+            var y = (cI.Value - cP.Value).Normalized();
+            if (y.Dot(d.FHandle) < 0) y = -y;
+            var palmC = d.GHand.Origin + (Sk.GetBoneGlobalRest(Sk.FindBone("middle_01_" + s)).Origin - d.GHand.Origin) * 0.5f;
+            var z = cM.Value - palmC; z = (z - y * z.Dot(y)).Normalized();
+            gp.GripRest = new Basis(y.Cross(z), y, z).Orthonormalized();
+            gp.Palm = (cI.Value + cM.Value + cP.Value) / 3f;
+            if (OS.HasEnvironment("LS_WAFFEN_DEBUG")) GD.Print($"POSE {s} palm {gp.Palm} cI {cI} cM {cM} cP {cP} mid {joints[2][0]} {joints[2][1]} {joints[2][2]} hand {d.GHand.Origin}");
+        }
+        else { gp.GripRest = d.GripRest; gp.Palm = d.Palm; }
+        return gp;
+    }
+
+    private static Quaternion Arc(Vector3 a, Vector3 b)
+    {
+        var ax = a.Cross(b); float c = Math.Clamp(a.Dot(b), -1f, 1f);
+        if (ax.LengthSquared() < 1e-10f) return Quaternion.Identity;
+        return new Quaternion(ax.Normalized(), MathF.Acos(c));
+    }
+
+    /// <summary>Umkreismittelpunkt dreier Punkte (Krümmungsmitte einer Fingerkette).</summary>
+    private static Vector3 Circum(Vector3 a, Vector3 b, Vector3 c)
+    {
+        var ab = b - a; var ac = c - a; var n = ab.Cross(ac);
+        float den = 2f * n.LengthSquared();
+        if (den < 1e-12f) return (a + b + c) / 3f;
+        return a + (ac.LengthSquared() * n.Cross(ab) + ab.LengthSquared() * ac.Cross(n)) / den;
     }
 
     public ArmRig(Skeleton3D sk)
@@ -59,6 +178,11 @@ public sealed class ArmRig
         palm = (palm - handle * palm.Dot(handle)).Normalized();
         d.GripRest = new Basis(handle.Cross(palm), handle, palm).Orthonormalized();
         d.Palm = hand + (P("middle_01") - hand) * 0.75f + palm * 0.04f + fingerDir * 0.0f;
+        d.FHandle = handle;
+        d.FFing = (P("middle_01") - hand); d.FFing = (d.FFing - handle * d.FFing.Dot(handle)).Normalized();
+        d.FN = d.FFing.Cross(handle).Normalized();
+        foreach (var kv in Sources())
+            if (kv.Value.TryGetValue(s, out var src)) d.Poses[kv.Key] = BuildPose(d, s, src);
 
         // Finger: Beugung um die Stielachse, Richtung so, dass die Spitzen zur Handfläche gehen
         var names = new[] { "index", "middle", "ring", "pinky" };
@@ -148,11 +272,14 @@ public sealed class ArmRig
     }
 
     /// <summary>Legt eine Hand auf den Griff (Skelettraum). curl in Grad je Fingerglied.</summary>
-    public void Solve(Side d, Transform3D grip, float curl)
+    public void Solve(Side d, Transform3D grip, float curl, string pose = null)
     {
-        var m = grip.Basis.Orthonormalized() * d.GripRest.Inverse();
+        GripPose gp = null;
+        if (pose != null) d.Poses.TryGetValue(pose, out gp);
+        var gripRest = gp?.GripRest ?? d.GripRest; var palmPt = gp?.Palm ?? d.Palm;
+        var m = grip.Basis.Orthonormalized() * gripRest.Inverse();
         var handB = m * d.GHand.Basis;
-        var wrist = grip.Origin + m * (d.GHand.Origin - d.Palm);
+        var wrist = grip.Origin + m * (d.GHand.Origin - palmPt);
 
         var S = d.GUp.Origin;
         var toT = wrist - S; float dist = toT.Length();
@@ -178,6 +305,22 @@ public sealed class ArmRig
         Sk.SetBonePoseRotation(d.Low, (upB.Inverse() * lowB).GetRotationQuaternion());
         Sk.SetBonePoseRotation(d.Hand, (lowB.Inverse() * handB).GetRotationQuaternion());
 
+        if (gp != null)
+        {
+            for (int i = 0; i < gp.Bones.Length; i++) Sk.SetBonePoseRotation(gp.Bones[i], gp.Local[i]);
+            if (DebugOut)
+            {
+                var sb = new System.Text.StringBuilder($"GRIFFDBG wristErr {(Sk.GetBoneGlobalPose(d.Hand).Origin - wrist).Length():0.0000} dist {(wrist - S).Length():0.000} A+B {d.A + d.B:0.000} ");
+                var gy = grip.Basis.Y.Normalized(); var gz = grip.Basis.Z.Normalized(); var gx = grip.Basis.X.Normalized();
+                foreach (var b in gp.Bones)
+                {
+                    var p = Sk.GetBoneGlobalPose(b).Origin - grip.Origin;
+                    sb.Append($"{Sk.GetBoneName(b)} x{p.Dot(gx):0.000} y{p.Dot(gy):0.000} z{p.Dot(gz):0.000} | ");
+                }
+                GD.Print(sb.ToString());
+            }
+            return;
+        }
         float rad = Mathf.DegToRad(curl);
         for (int i = 0; i < d.Fingers.Length; i++)
             Sk.SetBonePoseRotation(d.Fingers[i], new Quaternion(d.FingerAxis[i], rad * d.FingerScale[i]) * d.FingerRest[i]);

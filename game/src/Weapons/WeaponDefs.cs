@@ -10,6 +10,7 @@ public sealed class WeaponDef
 {
     public string Id = "", Name = "", Klasse = "faust", Wunde = "Blunt", Modell = "", Schwung = "quer";
     public int Haende;
+    public string Griff;   // Griffpose aus data/griffe.json (null = gerechnete Fingerbeugung)
     public float Schaden = 14, Ausdauer = 6, Dauer = 0.5f, Reichweite = 2f, Wucht = 0.3f;
     /// <summary>Haltelage im Kamera-Raum (Griffpunkt rechte Hand).</summary>
     public Vector3 HaltPos = new(0.2f, -0.25f, -0.36f), HaltRot;
@@ -36,7 +37,7 @@ public static class WeaponDefs
             var e = p.Value; var d = new WeaponDef { Id = p.Name };
             d.Name = Str(e, "name", p.Name); d.Klasse = Str(e, "klasse", d.Klasse); d.Wunde = Str(e, "wunde", d.Wunde);
             d.Modell = Str(e, "modell", ""); d.Schwung = Str(e, "schwung", d.Schwung);
-            d.Haende = (int)Num(e, "haende", 1); d.Schaden = Num(e, "schaden", d.Schaden); d.Ausdauer = Num(e, "ausdauer", d.Ausdauer);
+            d.Haende = (int)Num(e, "haende", 1); d.Griff = e.TryGetProperty("griff", out var gr) ? gr.GetString() : null; d.Schaden = Num(e, "schaden", d.Schaden); d.Ausdauer = Num(e, "ausdauer", d.Ausdauer);
             d.Dauer = Num(e, "dauer", d.Dauer); d.Reichweite = Num(e, "reichweite", d.Reichweite); d.Wucht = Num(e, "wucht", d.Wucht);
             if (e.TryGetProperty("halt", out var h))
             {

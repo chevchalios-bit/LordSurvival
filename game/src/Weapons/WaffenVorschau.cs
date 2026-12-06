@@ -71,12 +71,20 @@ public partial class WaffenVorschau : Node3D
         {
             // Nahaufnahmen der rechten Hand aus vier Richtungen (Griffprüfung)
             float n = 0.3f;
-            foreach (var id in new[] { "faust", "rohr" })
+            foreach (var id in new[] { "faust", "rohr", "machete", "axt" })
             {
                 var w = id;
-                At(n, () => { _item = w; _rig.DebugHalt = new Vector3(0f, -0.02f, -0.42f); });
-                for (int k = 0; k < 4; k++) { int kk = k; At(n + 1f + k * 0.2f, () => { _rig.DebugRot = new Vector3(0, kk * 90, 0); }); At(n + 1.15f + k * 0.2f, () => Shot($"nah_{w}_{kk * 90}")); }
-                n += 2.2f;
+                // Ego: echte Haltelage im Spiel; seitlich und von unten: Waffe vor die Kamera gedreht
+                At(n, () => { _item = w; _rig.DebugHalt = null; _rig.DebugRot = null; });
+                At(n + 1.0f, () => ArmRig.DebugOut = true); At(n + 1.04f, () => ArmRig.DebugOut = false);
+                At(n + 1.1f, () => Shot($"nah_{w}_ego"));
+                At(n + 1.2f, () => { _rig.DebugHalt = new Vector3(0.04f, -0.06f, -0.34f); _rig.DebugRot = new Vector3(0, 90, 0); });
+                At(n + 1.4f, () => Shot($"nah_{w}_seite"));
+                At(n + 1.5f, () => { _rig.DebugRot = new Vector3(0, 0, 0); });
+                At(n + 1.7f, () => Shot($"nah_{w}_vorn"));
+                At(n + 1.8f, () => { _rig.DebugHalt = new Vector3(0.04f, 0.02f, -0.30f); _rig.DebugRot = new Vector3(-80, 0, 0); });
+                At(n + 2.0f, () => Shot($"nah_{w}_unten"));
+                n += 2.3f;
             }
             At(n, () => GetTree().Quit());
             return;

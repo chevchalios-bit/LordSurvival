@@ -291,9 +291,10 @@ public partial class WeaponRig : Node3D
         if (_ik == null || _sk == null) return;
         var inv = _sk.GlobalTransform.AffineInverse();
         float curl = Def.Klasse == "faust" ? 68f : 62f;
-        _ik.Solve(_ik.R, inv * _gripR.GlobalTransform, curl);
+        string pose = Def.Griff;
+        _ik.Solve(_ik.R, inv * _gripR.GlobalTransform, curl, pose);
         var l = _gripL ?? _restL;
-        _ik.Solve(_ik.L, inv * l.GlobalTransform, _gripL == null ? 25f : curl);
+        _ik.Solve(_ik.L, inv * l.GlobalTransform, _gripL == null ? 25f : curl, _gripL == null ? null : pose);
         if (OS.HasEnvironment("LS_WAFFEN_DEBUG") && Engine.GetProcessFrames() % 30 == 0) GD.Print("FINGER ", Def.Id, " ", _ik.Debug(_ik.R));
     }
 
