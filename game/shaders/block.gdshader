@@ -41,10 +41,12 @@ uniform float wetness : hint_range(0.0, 1.0) = 0.0;
 
 varying vec3 wpos;
 varying vec3 wnrm;
+varying vec2 bruch;   // UV2 vom Netz: x = 1 frische Bruchfläche (Fracture.cs), y = Tiefe im Krater
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	bruch = UV2;
 }
 
 vec2 hash2(vec2 p) {
@@ -153,7 +155,17 @@ void fragment() {
 	float rough = orm.g;
 	float ao = orm.r;
 	float met = max(orm.b, metall);
-	schaden_anwenden_m(1.0 - COLOR.a, fp, col, rough, ao, met);
+	if (bruch.x > 0.5) {
+		// Bruchfläche: Innenmaterial und eigene Bump-Normale (Faser/Körnung) statt Oberflächenscan
+		schaden_bruchflaeche(fp, clamp(bruch.y, 0.0, 1.0), col, rough, ao, met);
+		vec3 t1 = bw.y > 0.5 ? vec3(1, 0, 0) : (bw.x > 0.5 ? vec3(0, 0, 1) : vec3(1, 0, 0));
+		vec3 t2 = bw.y > 0.5 ? vec3(0, 0, 1) : vec3(0, 1, 0);
+		const float e = 0.004;
+		float h0 = schaden_bruch_hoehe(fp);
+		vec2 gr = vec2(schaden_bruch_hoehe(fp + vec2(e, 0)) - h0, schaden_bruch_hoehe(fp + vec2(0, e)) - h0) / e;
+		nw = normalize(n - (gr.x * t1 + gr.y * t2) * 0.012);
+	} else
+		schaden_anwenden_m(1.0 - COLOR.a, fp, col, rough, ao, met);
 	float wet = wetness * (wall ? 0.7 : 1.0);
 	col *= 1.0 - wet * 0.3 * (1.0 - met);
 	rough = mix(rough, rough * 0.35, wet);

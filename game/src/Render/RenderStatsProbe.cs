@@ -30,9 +30,11 @@ public partial class RenderStatsProbe : Node
     {
         _dir = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "bilder"));
         Directory.CreateDirectory(_dir);
-        _occ = OS.GetEnvironment("LS_OCC") != "0";
+        // LS_OCC=1 an, LS_OCC=0 aus, sonst wie Projekteinstellung (seit QS-Auflage 6.12. standardmäßig aus bis zur PC-Messung)
+        var env = OS.GetEnvironment("LS_OCC");
+        _occ = env == "1" || (env != "0" && (bool)ProjectSettings.GetSetting("rendering/occlusion_culling/use_occlusion_culling", false));
         _mode = _occ ? "occ_an" : "occ_aus";
-        GetViewport().UseOcclusionCulling = _occ && (bool)ProjectSettings.GetSetting("rendering/occlusion_culling/use_occlusion_culling", false);
+        GetViewport().UseOcclusionCulling = _occ;
         RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
         Directory.CreateDirectory(Path.Combine(_dir, _mode));
         _out = Path.Combine(_dir, "renderstats_" + _mode + ".md");

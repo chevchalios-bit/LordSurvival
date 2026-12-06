@@ -53,18 +53,24 @@ void fragment() {
 		float row = floor(b.y);
 		b.x += mod(row, 2.0) * 0.5;
 		vec2 cell = floor(b), f = fract(b);
-		float joint = step(f.x, 0.04) + step(f.y, 0.12);
+		// Gefiltert gegen Moiré (QS): Fugen weich nach Pixelgröße, in der Ferne Übergang zum Mittelwert (Fugenanteil 15,5 %)
+		vec2 fw = fwidth(b);
+		float jx = 1.0 - smoothstep(0.04 - fw.x, 0.04 + fw.x, f.x);
+		float jy = 1.0 - smoothstep(0.12 - fw.y, 0.12 + fw.y, f.y);
+		float fern = smoothstep(0.2, 0.5, max(fw.x, fw.y));
+		float joint = mix(max(jx, jy), 0.155, fern);
 		mortar = wall ? clamp(joint, 0.0, 1.0) : 0.0;
-		float tone = hash2(cell + 11.0);
-		col *= mix(0.78, 1.18, tone) * mix(vec3(1.0), vec3(1.1, 0.92, 0.85), hash2(cell + 5.0) * 0.6);
+		float tone = mix(hash2(cell + 11.0), 0.5, fern);
+		col *= mix(0.78, 1.18, tone) * mix(vec3(1.0), vec3(1.1, 0.92, 0.85), mix(hash2(cell + 5.0), 0.5, fern) * 0.6);
 		col = mix(col, vec3(0.55, 0.53, 0.49), mortar);
 	} else if (kind == 2) {
 		// Bretter, 14 cm, senkrecht an Wänden, mit Maserung und dunklen Fugen
 		float pl = uv.x / 0.14;
 		float f = fract(pl);
+		float fwp = fwidth(pl), fernp = smoothstep(0.2, 0.5, fwp);
 		col *= mix(0.8, 1.15, hash2(vec2(floor(pl), 3.0)));
 		col *= 0.9 + 0.2 * vnoise(vec2(pl * 6.0, uv.y * 0.8 + floor(pl) * 3.1));
-		mortar = step(f, 0.05);
+		mortar = mix(1.0 - smoothstep(0.05 - fwp, 0.05 + fwp, f), 0.05, fernp);
 		col *= 1.0 - mortar * 0.55;
 	} else if (kind == 3) {
 		// Dachziegel: Reihen 33 cm, versetzte Stöße, Schattenkante unter jeder Reihe, Moos auf der Wetterseite
@@ -79,7 +85,8 @@ void fragment() {
 	} else if (kind == 4) {
 		// Beton: Schalungsstöße alle 2,5 m waagerecht, Ankerlöcher, poröse Flecken
 		float sh = fract(uv.y / 1.25);
-		mortar = wall ? step(sh, 0.012) : 0.0;
+		float fws = fwidth(uv.y / 1.25);
+		mortar = wall ? mix(1.0 - smoothstep(0.012 - fws, 0.012 + fws, sh), 0.012, smoothstep(0.02, 0.1, fws)) : 0.0;
 		col *= 1.0 - mortar * 0.25;
 		vec2 a = fract(vec2(uv.x / 0.9, uv.y / 1.25) + vec2(0.5, 0.5));
 		col *= 1.0 - (wall ? step(length(a - 0.5), 0.02) * 0.4 : 0.0);

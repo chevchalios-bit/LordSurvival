@@ -128,3 +128,27 @@ float schaden_anwenden(float stufe, vec2 fp, inout vec3 col, inout float rough, 
 	float met = 0.0;
 	return schaden_anwenden_m(stufe, fp, col, rough, ao, met);
 }
+
+// Frische Bruchfläche aus dem Netz (Fracture.cs: UV2.x = 1, UV2.y = Tiefe im Krater 0 Rand … 1 Grund, falls geliefert).
+// Ganze Fläche zeigt das Innenmaterial mit Faser bzw. Körnung, zum Grund hin dunkler; Bewehrung bei Stahlbeton.
+// Gibt die Bump-Höhe zurück (für die Normale im Aufrufer).
+float schaden_bruch_hoehe(vec2 fp) {
+	vec2 fs = max(schaden_faser / max(max(schaden_faser.x, schaden_faser.y), 1e-3), vec2(0.15));
+	return sch_noise(fp * fs * 9.0) * 0.6 + sch_noise(fp * fs * 31.0) * 0.4;
+}
+void schaden_bruchflaeche(vec2 fp, float tiefe, inout vec3 col, inout float rough, inout float ao, inout float met) {
+	vec2 fs = max(schaden_faser / max(max(schaden_faser.x, schaden_faser.y), 1e-3), vec2(0.15));
+	float faser = sch_noise(fp * schaden_faser * 9.0) * 0.6 + sch_noise(fp * schaden_faser * 31.0) * 0.4;
+	float je_fleck = sch_noise(fp * fs * 1.3 + 21.0);
+	col = schaden_innen * (0.5 + 0.6 * faser) * (0.8 + 0.35 * je_fleck) * (1.0 - 0.35 * tiefe);
+	rough = 0.92;
+	ao *= 1.0 - 0.4 * tiefe;
+	met = schaden_metall;
+	if (schaden_bewehrung > 0.0 && tiefe > 0.3) {
+		vec2 g = abs(fract(fp / schaden_bewehrung) - 0.5) * schaden_bewehrung;
+		float stab = 1.0 - smoothstep(0.006, 0.011, min(g.x, g.y));
+		col = mix(col, vec3(0.22, 0.13, 0.08) * (0.8 + 0.4 * sch_noise(fp * 40.0)), stab);
+		met = mix(met, 0.5, stab);
+		rough = mix(rough, 0.6, stab);
+	}
+}

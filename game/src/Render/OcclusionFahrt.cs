@@ -95,6 +95,7 @@ public partial class OcclusionFahrt : Node3D
         _cam = new Camera3D { Fov = 70f, Current = true };
         AddChild(_cam);
         RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
+        GetViewport().UseOcclusionCulling = true;   // Phase „an“ unabhängig von der Projekteinstellung
         Place(0);
     }
 
