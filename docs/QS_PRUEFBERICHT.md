@@ -94,3 +94,9 @@ Bestätigt gegen die vorab gemeldeten Vorgaben: Wasser im Generator mit Versions
 |---|---|---|---|---|
 | QS-B9 | P2 | — | Board M2-26 und Commit nennen „Kapitel 16“, das es in v17 nicht gibt (gemeint: 11b, Z. 657) | Kapitelangabe berichtigen |
 | QS-B10 | P2 | Vorbilder, Z. 47 | Für den Testbetrieb kommen fremde Grundmodelle (MakeHuman CC0, Mixamo) und später gekaufte Modelle (Lords Entscheidung vom 06.12.). v17 verlangt eigene Modelle; fremde Spieldateien sind nicht betroffen | Lords Entscheidung in die nächste Fassung des Masterdokuments aufnehmen und eine Lizenzliste in `docs/` führen |
+
+## Hinweis Beta-Test (M2-0.29.1-cp), geprüft am Code von `a63199a`
+
+| Nr | Prio | Kapitel / Zeile | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-A13 | P1 | 05 Gewinnung, Z. 311 („Holz, Stein, Lehm, Erze, Brennstoffe und Schrott nach Material, Werkzeugklasse, Fertigkeit und Abbaustufe auszahlen“) | Vom Beta-Test gemeldet, im Code bestätigt: Bäume lassen sich nicht fällen, und zerstörte Hausteile, Möbel oder Wracks geben keinen Werkstoff. Holz und Schrott kommen nur aus Beute, vom Händler und einmalig unter losen Brettern. Nur Stein und Lehm entstehen beim Graben | Bäume fällen (Axt besser als Machete, Faust kaum), Baumstumpf bleibt, Holz nach Baumgröße; zerschlagene Bauteile, Möbel und Wracks geben Holz, Schrott, Stein nach Material; Ertrag nach Werkzeug und Qualität; gespeichert |
