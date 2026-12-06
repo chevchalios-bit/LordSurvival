@@ -1,3 +1,39 @@
+# QS_CHECK – M2-29 Kamine · Runde 6 (Bild-QS R5 + Befunde aus der VFX-Kaminfeuer-Prüfung)
+
+PR #12. Runde 5 liegt unter alt_runde5/.
+
+| Befund | Änderung | Messung / Bild |
+|---|---|---|
+| P1 Holzkohle als Wabenmuster, Scheite ideal rund | Neue Holzkohle-Textur: Längsrisse entlang der Faser in wechselnden Abständen, dazwischen versetzte Querrisse. Ergibt unregelmäßig rechteckige Schollen verschiedener Größe mit Aschesaum. Scheite leicht unrund (±9 %, zu den Enden schlanker), zwei mit Aststumpf, Stirnseiten als dunkles Hirnholz | kalt 32/32/34 [6,6]; kamin_fertig_tag_kalt_scheite, _rost_boden |
+| VFX-Prüfung: Glut an Unterseiten als Leopardenmuster | Die Glut sitzt jetzt in denselben Holzkohle-Rissen: eine eigene Rissmaske, nur an der Unterseite und nach oben auslaufend, nur ein Teil der Risse glüht. Die Schnittenden haben einen glühenden Kern | kamin_fertig_tag_brennt_scheite |
+| VFX-Prüfung: Seitenwände milchig/durchscheinend, waagerechte Linie | Ursache waren die halbdurchsichtigen Rußverlauf-Flächen vor den Wänden. Sie sind **entfernt**. Ruß und Schamott stecken jetzt in einem deckenden Wandmaterial (Rußverlauf nach oben im Shader), nichts im Feuerraum ist mehr transparent | kamin_fertig_tag_kalt_seitenwand (Gegenlicht auf die Seitenwand) |
+| P2 Rauchschlund 0/0/0 | Decke heller verrußt, Steine sichtbar | 17/15/13 [5,3] |
+| P2 Rost/Aschewanne untexturiert | Gusseisen mit Zunderflecken und rauer Oberfläche; Asche körnig (Normal-Map) | _rost_boden, _scheite |
+| P2 Ruß im Feuerraum fehlt (VFX) | Rußverlauf im Wandmaterial: Rückwand oben kalt 11, unten 29 | – |
+| Maßstab-Wächter: Maße + 1,80-m-Figur | Maßstabsfigur 1,80 m mit 20-cm-Teilung | kamin_fertig_tag_brennt_massstab, _nah, _seite |
+
+## Maße fertiger Kamin
+- Breite: Herdplatte 1,70 m, Sims 1,74 m, Schornsteinzug 1,50 m.
+- Höhe: Sims-Oberkante 1,17 m, Schornsteinzug bis 2,61 m.
+- Feuerraum: 0,88 m breit, 0,75 m hoch, 0,53 m tief. Herd 0,11 m über dem Boden, Herdplatte 0,55 m tief.
+- Kamin aus Blöcken: Öffnung 1 Feld (Feuerraum 0,63 × 0,54 × 0,79 m), Schornstein je Feld 1 m.
+
+## Kaminfeuer von VFX
+- Einhängepunkt im PR: `Fireplace.FireHook(glut, feuerpunkt, schornsteinkopf|null, zug)`. Er wird am Ende von `Fireplace.Build` aufgerufen. Beim fertigen Kamin liegt der Schornsteinkopf bei (0, 2,61, −0,1) im Pivot, beim Blockbau oben auf den Draft-Zellen.
+- Beim Merge eine Zeile ergänzen: `Fireplace.FireHook = (g, at, top, draws) => VfxFire.Attach(g, at, top, draws);` (VFX-Branch claude/project-thread-15c5lf). Der Kamin steht dann schon in der Welt, base_y stimmt also.
+
+## Messwerte (Mittel-RGB [Streuung], kamin_fertig_*_feuerraum)
+| | Scheite | Rauchschlund | Rückwand oben | Rückwand unten | Wange |
+|---|---|---|---|---|---|
+| kalt | 32/32/34 [6,6] | 17/15/13 [5,3] | 11/9/9 | 29/26/24 [9,2] | 38/36/35 [22] |
+| brennt | 92/63/49 | 114/66/39 | 83/44/26 | 106/63/43 | 80/54/44 |
+| Abend, brennt | 90/50/26 | 133/73/36 | 96/45/19 | 115/58/27 | 73/33/15 |
+
+- Durchsicht: keine transparenten Flächen im Feuerraum; Gegenlicht und Schornsteinblick wie in Runde 3, von der Bau-QS bestätigt.
+- SeatingTest und FireplaceTest grün. Kein PC-Lauf.
+
+---
+
 # QS_CHECK – M2-29 Kamine · Runde 5 (Bild-QS-Befunde Runde 4)
 
 PR #12. Runde 4 liegt unter alt_runde4/. Die Feuerraum-Punkte aus Runde 4 hat die Bild-QS als erledigt bestätigt.

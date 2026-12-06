@@ -134,7 +134,7 @@ public static class Fireplace
     };
 
 
-    private static StandardMaterial3D _iron, _ember, _charred, _glow, _glowSeam, _fade;
+    private static StandardMaterial3D _iron, _ember, _charred, _glow, _glowEnd;
     private static ImageTexture _firebrick;
     /// <summary>Restlicht im Feuerraum (Ersatz für Streulicht ohne GI) je Einheit Umgebungslicht; Tag ≈ 1, Nacht ≈ 0,08.</summary>
     public const float RestlichtJeUmgebung = 0.03f;
@@ -144,11 +144,11 @@ public static class Fireplace
         float e = RestlichtJeUmgebung * Mathf.Max(ambient, 0f);
         if (Mathf.Abs(e - Restlicht) < 0.0005f) return;
         Restlicht = e;
-        if (_soot is StandardMaterial3D a) a.EmissionEnergyMultiplier = e;
-        if (_sootTop is StandardMaterial3D b) b.EmissionEnergyMultiplier = e;
+        foreach (var lm in _liners.Values) lm.SetShaderParameter("rest", e);
         if (_charred != null) _charred.EmissionEnergyMultiplier = e;
+        if (_endgrain != null) _endgrain.EmissionEnergyMultiplier = e;
     }
-    private static Material _soot, _sootTop, _sootFloor;
+    private static Material _sootFloor;
 
     /// <summary>
     /// Modell und Interaktion (Einhängepunkt Main.BuildStation). Vorne = +z lokal (wie die anderen Stationen).
@@ -158,15 +158,10 @@ public static class Fireplace
     public static Interactable Build(Node root, InteractWorld iw, StationState st, BaseBuilder b)
     {
         // Feuerraum: Schamotte (graues Steinmaterial) verrußt, dunkelgrau, oben zur Decke und zum Sturz hin fast schwarz
-        // Schamottsteine mit Fugen, verrußt. Kleiner Restlicht-Anteil (Emission aus derselben Textur) ersetzt das Streulicht vom Raumboden,
-        // das ohne GI in der 60 cm tiefen Nische fehlt (SSAO löscht dort das Himmelslicht): kalter Feuerraum bleibt dunkel, aber nie reines Schwarz.
-        _soot ??= new StandardMaterial3D { AlbedoTexture = Firebrick(), Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(2, 2, 2),
-            EmissionEnabled = true, EmissionTexture = Firebrick(), Emission = new Color(1, 1, 1), EmissionEnergyMultiplier = Restlicht };
-        _sootTop ??= new StandardMaterial3D { AlbedoColor = new Color(0.05f, 0.048f, 0.046f), AlbedoTexture = Firebrick(), Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(2, 2, 2),
-            EmissionEnabled = true, EmissionTexture = Firebrick(), Emission = new Color(0.3f, 0.3f, 0.3f), EmissionEnergyMultiplier = Restlicht };   // Decke: dicht verrußt, Fugen noch erkennbar
         _sootFloor ??= Sooted(Art.BlockMaterial(BMat.Beton), new Color(0.32f, 0.3f, 0.28f)); // Aschebett/Herdboden
-        _iron ??= new StandardMaterial3D { AlbedoColor = new Color(0.16f, 0.16f, 0.17f), Metallic = 0.8f, Roughness = 0.6f };
-        _ember ??= new StandardMaterial3D { AlbedoColor = new Color(0.32f, 0.3f, 0.28f), AlbedoTexture = Art.Noise(0.04f, 4, false, 31), Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(2, 2, 2) };   // graue Asche
+        _iron ??= new StandardMaterial3D { AlbedoColor = new Color(0.17f, 0.155f, 0.15f), AlbedoTexture = Art.Noise(0.06f, 4, false, 37), Metallic = 0.7f, Roughness = 0.75f,
+            RoughnessTexture = Art.Noise(0.09f, 3, false, 38), Uv1Triplanar = true, Uv1Scale = new Vector3(4, 4, 4) };   // Gusseisen, Zunder und Flugrost fleckig
+        _ember ??= new StandardMaterial3D { AlbedoColor = new Color(0.32f, 0.3f, 0.28f), AlbedoTexture = Art.Noise(0.05f, 5, false, 31), NormalEnabled = true, NormalTexture = Art.Noise(0.05f, 5, true, 32), Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(6, 6, 6) };   // graue Asche, körnig
         // angekohlte Scheite: Rinde mit Längsrissen, schwarzbraun (Rauschtextur, längs gestreckt)
         // Holzkohle grauschwarz mit Rissen; dasselbe Restlicht wie der Feuerraum, sonst sind die Scheite kalt in der Nische reines Schwarz
         if (_charred == null)
@@ -184,14 +179,6 @@ public static class Fireplace
             _glow = new StandardMaterial3D { AlbedoColor = new Color(0.1f, 0.04f, 0.02f), AlbedoTexture = cracks, Transparency = BaseMaterial3D.TransparencyEnum.AlphaScissor, AlphaScissorThreshold = 0.75f,
                 EmissionEnabled = true, Emission = new Color(1f, 0.3f, 0.05f), EmissionEnergyMultiplier = 0.9f, Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(5, 5, 5) };
         }
-        if (_glowSeam == null)
-        {
-            var seam = Art.Noise(0.05f, 3, false, 36);
-            seam.ColorRamp = new Gradient { Offsets = new[] { 0f, 0.45f, 0.5f, 1f }, Colors = new[] { new Color(1, 1, 1, 0), new Color(1, 1, 1, 0), new Color(1, 0.8f, 0.6f, 1), new Color(1, 1, 1, 1) } };
-            _glowSeam = (StandardMaterial3D)_glow.Duplicate();
-            _glowSeam.AlbedoTexture = seam;
-            _glowSeam.AlphaScissorThreshold = 0.5f;
-        }
         var pos = new Vector3(st.X, st.Y, st.Z);
         bool insert = b != null && OpeningAt(b.Recs, st) != null;
         Interactable it;
@@ -203,11 +190,11 @@ public static class Fireplace
             AddGrate(it.Pivot, 0f);
             // Feuerraum innen verrußt (Rückwand, Wangen, Unterseite Sturz): echte Kamine sind innen schwarz
             var pv = it.Pivot;
-            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.63f, 0.64f, 0.01f), Material = _soot }, Position = new Vector3(0, 0.32f, -0.375f) });
-            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = _soot }, Position = new Vector3(-0.315f, 0.32f, 0.02f) });
-            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = _soot }, Position = new Vector3(0.315f, 0.32f, 0.02f) });
-            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.63f, 0.01f, 0.25f), Material = _sootTop }, Position = new Vector3(0, 0.64f, 0.29f) });
-            SootFade(pv, -0.369f, 0.309f, 0.41f, 0.12f, 0.635f);
+            var wall = Liner(0.32f, 0.12f, 0.635f, 0.3f);
+            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.63f, 0.64f, 0.01f), Material = wall }, Position = new Vector3(0, 0.32f, -0.375f) });
+            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = wall }, Position = new Vector3(-0.315f, 0.32f, 0.02f) });
+            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = wall }, Position = new Vector3(0.315f, 0.32f, 0.02f) });
+            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.63f, 0.01f, 0.25f), Material = Liner(0.64f, -9f, -8f, 0.6f) }, Position = new Vector3(0, 0.64f, 0.29f) });   // Rauchschlund
             pv.AddChild(SootPlume(new Vector3(0, 0.775f, 0.422f), new Vector2(0.64f, 0.25f)));
         }
         else
@@ -220,15 +207,14 @@ public static class Fireplace
             var oak = Oak();   // Eichenbalken mit durchlaufender Maserung (Gebäudeholz zeigte Kachelfugen)
             foreach (var part in PrefabParts)
             {
-                var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => _soot, _ => _sootFloor };
+                var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => part.Center.Y > 0.8f ? Liner(part.Center.Y, -9f, -8f, 0.6f) : Liner(part.Center.Y, 0.25f, 0.843f, 0.3f), _ => _sootFloor };
                 p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = part.Size, Material = m }, Position = part.Center });
                 if (part.Collide) it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = part.Size }, Position = part.Center });   // Kollision nach Form, je Teil
             }
             AddGrate(p, 0.11f);
             it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = GrateSize }, Position = GrateCenter + new Vector3(0, 0.11f, 0) });
             // oberes Drittel innen dichter verrußt, Rußfahne außen am Sturz
-            SootFade(p, -0.243f, 0.443f, 0.28f, 0.25f, 0.843f);
-            p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.86f, 0.012f, 0.64f), Material = _sootTop }, Position = new Vector3(0, 0.847f, -0.05f) });
+            p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.86f, 0.012f, 0.64f), Material = Liner(0.847f, -9f, -8f, 0.6f) }, Position = new Vector3(0, 0.847f, -0.05f) });   // Rauchschlund
             p.AddChild(SootPlume(new Vector3(0, 0.95f, 0.302f), new Vector2(0.86f, 0.2f)));
         }
         // Glut am Rost: tief, knapp vor dem Rost, kurze Reichweite und steiler Abfall, damit nur der untere Feuerraum und der Boden davor angestrahlt werden.
@@ -242,14 +228,76 @@ public static class Fireplace
         // Glut sitzt in den Rissen an der Unterseite und an den Schnittenden; oben bleibt Holzkohle grau-schwarz
         for (int k = 0; k < 3; k++)
         {
+            // Risse an der Unterseite: gleiche Scheitform, 2 % größer, Material zeigt nur die Holzkohle-Risse
+            glut.AddChild(new MeshInstance3D { Mesh = LogMesh(k), MaterialOverride = GlowCracks(), Position = LogPos(k, gy) - gp, Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2),
+                Scale = new Vector3(1.02f, 1.002f, 1.02f), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+            // Schnittenden: glühender Kern, Rand bleibt Holzkohle
             var log = new Node3D { Position = LogPos(k, gy) - gp, Rotation = new Vector3(0, 0.3f * (k - 1), 0) };   // Achse = lokales x
             glut.AddChild(log);
-            log.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.39f, 0.014f, 0.092f), Material = _glowSeam }, Position = new Vector3(0, -LogR * 0.78f, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
-            foreach (float e in new[] { -0.2105f, 0.2105f })
-                log.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = LogR * 0.82f, BottomRadius = LogR * 0.82f, Height = 0.002f, RadialSegments = 16, Rings = 1, Material = _glow }, Position = new Vector3(e, 0, 0), Rotation = new Vector3(0, 0, MathF.PI / 2), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+            _glowEnd ??= new StandardMaterial3D { AlbedoColor = new Color(0.05f, 0.02f, 0.01f), EmissionEnabled = true, Emission = new Color(1f, 0.3f, 0.05f), EmissionEnergyMultiplier = 0.45f, Roughness = 1f };
+            foreach (float e in new[] { -0.2125f, 0.2125f })
+                log.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = LogR * 0.45f, BottomRadius = LogR * 0.45f, Height = 0.002f, RadialSegments = 12, Rings = 1, Material = _glowEnd }, Position = new Vector3(e, -LogR * 0.2f, 0), Rotation = new Vector3(0, 0, MathF.PI / 2), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        }
+        // Einhängepunkt Flammen/Funken/Schornsteinrauch (VFX): Feuer über dem mittleren Scheit, Rauch am Schornsteinaustritt (Pivot-Raum)
+        if (FireHook != null)
+        {
+            Vector3? top = null; bool draws = true;
+            if (!insert) top = new Vector3(0, 1.885f + 1.45f / 2, -0.1f);
+            else if (OpeningAt(b.Recs, st) is BuildRec op)
+            {
+                var (h, d) = Draft(b.Recs, (op.X, op.Y, op.Z));
+                draws = d;
+                if (d)
+                {
+                    var world = new Vector3((op.X + 0.5f) * BaseBuilder.Cell, (op.Y + 1 + h) * BaseBuilder.Cell, (op.Z + 0.5f) * BaseBuilder.Cell);
+                    var tf = it.Pivot.IsInsideTree() ? it.Pivot.GlobalTransform : it.Pivot.Transform;
+                    top = tf.AffineInverse() * world;
+                }
+            }
+            FireHook(glut, LogPos(1, gy) + new Vector3(0, 0.02f, 0), top, draws);
         }
         return it;
     }
+
+    /// <summary>
+    /// Einhängepunkt für das Kaminfeuer von VFX (Branch claude/project-thread-15c5lf, VfxFire.Attach):
+    /// (Glut-Knoten, Feuerpunkt, Schornsteinaustritt oder null, Zug frei). Alles unter „Glut“ geht mit dem Feuer an und aus.
+    /// Beim Merge setzen: Fireplace.FireHook = (g, at, top, draws) => VfxFire.Attach(g, at, top, draws);
+    /// </summary>
+    public static Action<Node3D, Vector3, Vector3?, bool> FireHook;
+
+    /// <summary>
+    /// Feuerraum-Auskleidung: Schamottsteine (Textur) mit Rußverlauf nach oben im selben, deckenden Material (keine durchsichtigen Ruß-Flächen,
+    /// die mit Flammen/Nebel milchig wirken). y0/y1 = Rußverlauf in Kaminhöhe, yoff = Höhe der Fläche im Kamin, dark = Helligkeit oben.
+    /// Restlicht (Emission aus der Textur) folgt dem Umgebungslicht und ersetzt das ohne GI fehlende Streulicht in der Nische.
+    /// </summary>
+    private static ShaderMaterial Liner(float yoff, float y0, float y1, float dark)
+    {
+        var key = (yoff, y0, y1, dark);
+        if (_liners.TryGetValue(key, out var m)) return m;
+        _linerShader ??= new Shader { Code = @"shader_type spatial;
+render_mode cull_back;
+uniform sampler2D tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform float yoff; uniform float y0; uniform float y1; uniform float dark; uniform float rest;
+varying vec3 lp; varying vec3 ln;
+void vertex() { lp = VERTEX; ln = NORMAL; }
+void fragment() {
+    vec2 uv = abs(ln.y) > 0.5 ? lp.xz : (abs(ln.x) > 0.5 ? vec2(lp.z, -lp.y - yoff) : vec2(lp.x, -lp.y - yoff));
+    vec3 t = texture(tex, uv * 2.0).rgb;
+    float s = mix(1.0, dark, smoothstep(y0, y1, lp.y + yoff));
+    ALBEDO = t * s;
+    ROUGHNESS = 1.0;
+    EMISSION = t * s * rest * 30.0;   // gleiche Helligkeit wie das frühere StandardMaterial-Restlicht
+}" };
+        m = new ShaderMaterial { Shader = _linerShader };
+        m.SetShaderParameter("tex", Firebrick());
+        m.SetShaderParameter("yoff", yoff); m.SetShaderParameter("y0", y0); m.SetShaderParameter("y1", y1); m.SetShaderParameter("dark", dark);
+        m.SetShaderParameter("rest", Restlicht);
+        _liners[key] = m;
+        return m;
+    }
+    private static Shader _linerShader;
+    private static readonly Dictionary<(float, float, float, float), ShaderMaterial> _liners = new();
 
     /// <summary>
     /// Schamottsteine im Feuerraum: 25 × 6,25 cm im Läuferverband, 1-cm-Fugen, Kachel 0,5 m.
@@ -258,7 +306,7 @@ public static class Fireplace
     private static ImageTexture Firebrick()
     {
         if (_firebrick != null) return _firebrick;
-        const int N = 256;
+        const int N = 512;
         var img = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
         static float H(int a, int b) { uint h = (uint)(a * 374761393 + b * 668265263); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffff) / 65535f; }
         float px = 0.5f / N;   // Meter je Pixel
@@ -271,7 +319,7 @@ public static class Fireplace
                 float bx = (mx + ox) % 0.25f, by = my % 0.0625f;
                 int col = (int)((mx + ox) / 0.25f) % 2;
                 bool mortar = bx < 0.009f || by < 0.009f;
-                float n = H(x, y) * 0.5f + H(x / 4, y / 4) * 0.5f;   // Korn
+                float n = H(x, y) * 0.6f + H(x / 2, y / 2) * 0.4f;   // Korn (fein, nicht blockig)
                 float v;
                 if (mortar) v = 0.09f + n * 0.04f;
                 else v = 0.17f + H(row, col) * 0.07f + (n - 0.5f) * 0.06f + (by < 0.014f || bx < 0.014f ? -0.04f : 0f);   // Stein, Kanten dunkler
@@ -309,58 +357,125 @@ public static class Fireplace
         img.GenerateMipmaps();
         return _oak = new StandardMaterial3D { AlbedoTexture = ImageTexture.CreateFromImage(img), Roughness = 0.75f, Uv1Triplanar = true, Uv1Scale = new Vector3(1, 4, 4) };
     }
-    private static StandardMaterial3D _oak;
+    private static StandardMaterial3D _oak, _endgrain;
 
     /// <summary>
-    /// Holzkohle-Rinde für die Scheite (Zylinder-UV: u rundum, v längs): Schollen im Krokodilmuster (Voronoi), dazwischen tiefe schwarze Risse,
-    /// Schollen grauschwarz mit hellerem Aschesaum an den Kanten.
+    /// Holzkohle-Rinde (alligator char) für die Scheite, Zylinder-UV: u rundum (0,31 m), v längs (0,42 m).
+    /// Längsrisse folgen der Faser (unterschiedliche Abstände, leicht gewellt), dazwischen versetzte Querrisse:
+    /// unregelmäßig rechteckige Schollen verschiedener Größe, Risse schwarz, Schollenkanten mit hellerem Aschesaum.
     /// </summary>
     private static ImageTexture Charcoal()
     {
-        const int N = 256, CU = 8, CV = 10;
+        const int N = 256;
         var img = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
+        var mask = Image.CreateEmpty(N, N, false, Image.Format.L8);   // Rissmaske für die Glut (gleiche UV)
         static float Hs(int a, int b, int c) { uint h = (uint)(a * 374761393 + b * 668265263 + c * 1440662683); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffff) / 65535f; }
+        // Längsrisse: Spaltengrenzen rundum (kachelbar), Breite 1,2–3,8 cm
+        var cols = new List<int> { 0 };
+        int seed = 0;
+        while (cols[^1] < N - 14) cols.Add(cols[^1] + 10 + (int)(Hs(seed++, 7, 1) * 22));
+        cols[^1] = N;   // letzte Spalte bis zum Rand, Naht = Riss bei 0
+        // Querrisse je Spalte: Abstand 1,5–5 cm, versetzt
+        var cross = new List<int>[cols.Count];
+        for (int c = 0; c < cols.Count - 1; c++)
+        {
+            cross[c] = new List<int>();
+            int v = (int)(Hs(c, 3, 2) * 30);
+            while (v < N) { cross[c].Add(v); v += 8 + (int)(Hs(c, v, 3) * 16); }
+        }
+        float[] cw = new float[cols.Count];
+        for (int c = 0; c < cols.Count; c++) cw[c] = 1.2f + Hs(c, 1, 4) * 2.2f;   // Rissbreite in Pixeln
         for (int y = 0; y < N; y++)
             for (int x = 0; x < N; x++)
             {
-                float u = x / (float)N * CU, v = y / (float)N * CV;
-                int iu = (int)u, iv = (int)v;
-                float f1 = 9, f2 = 9; int best = 0;
-                for (int dv = -1; dv <= 1; dv++)
-                    for (int du = -1; du <= 1; du++)
-                    {
-                        int cu = ((iu + du) % CU + CU) % CU, cv = iv + dv;   // rundum kachelbar
-                        float px = iu + du + 0.15f + 0.7f * Hs(cu, cv, 1), py = cv + 0.15f + 0.7f * Hs(cu, cv, 2);
-                        float d = MathF.Sqrt((u - px) * (u - px) + (v - py) * (v - py));
-                        if (d < f1) { f2 = f1; f1 = d; best = cu * 131 + cv; } else if (d < f2) f2 = d;
-                    }
-                float edge = f2 - f1;   // 0 am Riss
+                // Spalte finden; Längsriss leicht gewellt
+                float wob = MathF.Sin(y * 0.035f + x * 0.4f) * 0.8f;
+                float xx = x + wob;
+                int c = 0;
+                while (c < cols.Count - 2 && xx >= cols[c + 1]) c++;
+                float dL = MathF.Min(MathF.Abs(xx - cols[c]), MathF.Abs(cols[c + 1] - xx));
+                float dQ = 99;
+                foreach (int q in cross[c])
+                {
+                    float qq = q + MathF.Sin(x * 0.15f + c) * 0.9f;   // Querriss nicht ganz gerade
+                    float yy = y; if (yy - qq > N / 2) yy -= N; else if (qq - yy > N / 2) yy += N;
+                    dQ = MathF.Min(dQ, MathF.Abs(yy - qq));
+                }
+                float w = cw[c];
+                int cell = c * 977 + (int)(dQ < 99 ? y / 8 : 0);
                 float g;
-                if (edge < 0.1f) g = 0.015f;   // Riss
+                float dc = MathF.Min(dL - w, dQ - w * 1.1f - 0.8f);
+                mask.SetPixel(x, y, new Color(1, 1, 1) * Mathf.Clamp(-dc / 1.5f + 0.5f, 0f, 1f));   // nur das Rissinnere
+                if (dL < w || dQ < w * 1.1f + 0.8f) g = 0.015f;   // Riss
                 else
                 {
-                    g = 0.1f + Hs(best, 0, 3) * 0.08f + (Hs(x, y, 4) - 0.5f) * 0.05f;
-                    if (edge < 0.2f) g += 0.12f;   // Aschesaum
+                    g = 0.1f + Hs(c, y / 24, 5) * 0.07f + (Hs(x, y, 6) - 0.5f) * 0.05f;   // Scholle, je Abschnitt anders
+                    float rim = MathF.Min(dL - w, dQ - w * 1.1f - 0.8f);
+                    if (rim < 2.5f) g += 0.1f * (1 - rim / 2.5f);   // Aschesaum an der Kante
+                    g += MathF.Sin(y * 0.9f + x * 0.05f) * 0.012f;   // feine Faser
                 }
                 img.SetPixel(x, y, new Color(g * 1.05f, g, g * 0.95f));
             }
         img.GenerateMipmaps();
+        mask.GenerateMipmaps();
+        _crackMask = ImageTexture.CreateFromImage(mask);
         return ImageTexture.CreateFromImage(img);
     }
+    private static ImageTexture _crackMask;
 
-    /// <summary>Rußverlauf an Rückwand und Wangen: Flächen knapp vor der Wand, unten durchsichtig, nach oben fast schwarz.</summary>
-    private static void SootFade(Node3D p, float backZ, float sideX, float frontZ, float y0, float y1)
+    /// <summary>
+    /// Glut in den Holzkohle-Rissen: dieselbe Scheitform, minimal größer, nur die Risse leuchten, unten kräftig, nach oben auslaufend
+    /// (oben bleibt Holzkohle). Ersetzt das frühere Rauschmuster („Leopard“).
+    /// </summary>
+    private static ShaderMaterial GlowCracks()
     {
-        _fade ??= new StandardMaterial3D
+        if (_glowCracks != null) return _glowCracks;
+        var sh = new Shader { Code = @"shader_type spatial;
+render_mode cull_back, shadows_disabled;
+uniform sampler2D mask : filter_linear_mipmap, repeat_enable;
+uniform sampler2D patch : filter_linear_mipmap, repeat_enable;
+uniform vec3 glut = vec3(1.0, 0.22, 0.03);
+uniform float energy = 0.8;
+varying float down;
+void vertex() { down = -(MODEL_MATRIX * vec4(NORMAL, 0.0)).y; }
+void fragment() {
+    float m = texture(mask, UV).r;
+    float p = texture(patch, UV * vec2(1.0, 1.4)).r;   // nur ein Teil der Risse glüht, unregelmäßig
+    float w = smoothstep(-0.2, 0.6, down) * smoothstep(0.42, 0.62, p);
+    if (m < 0.8 || w < 0.3) discard;
+    ALBEDO = vec3(0.05, 0.02, 0.01);
+    ROUGHNESS = 1.0;
+    EMISSION = glut * energy * (0.35 + 0.65 * w);
+}" };
+        _glowCracks = new ShaderMaterial { Shader = sh };
+        _glowCracks.SetShaderParameter("mask", _crackMask);
+        var pn = Art.Noise(0.012f, 3, false, 41); pn.ColorRamp = null;
+        _glowCracks.SetShaderParameter("patch", pn);
+        return _glowCracks;
+    }
+    private static ShaderMaterial _glowCracks;
+
+    /// <summary>Scheit als leicht unrunder Zylinder (Achse y): Radius schwankt um bis zu ±9 % rundum und längs.</summary>
+    private static ArrayMesh LogMesh(int k)
+    {
+        var cyl = new CylinderMesh { TopRadius = LogR, BottomRadius = LogR, Height = 0.42f, RadialSegments = 16, Rings = 8 };
+        var arr = cyl.GetMeshArrays();
+        var vs = (Vector3[])arr[(int)Mesh.ArrayType.Vertex];
+        float ph = k * 1.7f;
+        for (int i = 0; i < vs.Length; i++)
         {
-            AlbedoTexture = new GradientTexture2D { Gradient = new Gradient { Offsets = new[] { 0f, 1f }, Colors = new[] { new Color(0.02f, 0.019f, 0.018f, 0.9f), new Color(0.02f, 0.019f, 0.018f, 0f) } }, FillFrom = new Vector2(0.5f, 0f), FillTo = new Vector2(0.5f, 1f), Width = 8, Height = 64 },
-            Transparency = BaseMaterial3D.TransparencyEnum.Alpha, Roughness = 1f,
-        };
-        float h = y1 - y0, cy = (y0 + y1) / 2, d = frontZ - backZ;
-        var off = GeometryInstance3D.ShadowCastingSetting.Off;
-        p.AddChild(new MeshInstance3D { Mesh = new QuadMesh { Size = new Vector2(sideX * 2, h), Material = _fade }, Position = new Vector3(0, cy, backZ), CastShadow = off });
-        p.AddChild(new MeshInstance3D { Mesh = new QuadMesh { Size = new Vector2(d, h), Material = _fade }, Position = new Vector3(-sideX, cy, backZ + d / 2), Rotation = new Vector3(0, MathF.PI / 2, 0), CastShadow = off });
-        p.AddChild(new MeshInstance3D { Mesh = new QuadMesh { Size = new Vector2(d, h), Material = _fade }, Position = new Vector3(sideX, cy, backZ + d / 2), Rotation = new Vector3(0, -MathF.PI / 2, 0), CastShadow = off });
+            var v = vs[i];
+            float r = MathF.Sqrt(v.X * v.X + v.Z * v.Z);
+            if (r < 1e-4f) continue;
+            float a = MathF.Atan2(v.Z, v.X);
+            float f = 1f + 0.06f * MathF.Sin(2 * a + ph) + 0.035f * MathF.Sin(3 * a + v.Y * 14f + ph * 2) - 0.04f * MathF.Abs(v.Y) / 0.21f;
+            vs[i] = new Vector3(v.X * f, v.Y, v.Z * f);
+        }
+        arr[(int)Mesh.ArrayType.Vertex] = vs;
+        var m = new ArrayMesh();
+        m.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr);
+        m.SurfaceSetMaterial(0, _charred);
+        return m;
     }
 
     /// <summary>Verrußte Fassung eines Blockmaterials (gleiche Textur, dunkler getönt, mehr Schmutz).</summary>
@@ -391,7 +506,22 @@ public static class Fireplace
             p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.025f, 0.09f, 0.025f), Material = _iron }, Position = new Vector3(lx, y + 0.045f, lz) });
         p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.36f, 0.04f, 0.26f), Material = _ember }, Position = new Vector3(0, y + 0.02f, -0.05f) });   // Asche liegt auf
         for (int k = 0; k < 3; k++)
-            p.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = LogR, BottomRadius = LogR, Height = 0.42f, RadialSegments = 16, Rings = 1, Material = _charred }, Position = LogPos(k, y), Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2) });
+        {
+            var log = new MeshInstance3D { Mesh = LogMesh(k), Position = LogPos(k, y), Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2) };
+            p.AddChild(log);
+            _endgrain ??= new StandardMaterial3D { AlbedoColor = new Color(0.16f, 0.15f, 0.14f), AlbedoTexture = Art.Noise(0.08f, 4, false, 39), Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(8, 8, 8),
+                EmissionEnabled = true, EmissionTexture = Art.Noise(0.08f, 4, false, 39), Emission = new Color(0.12f, 0.11f, 0.1f), EmissionEnergyMultiplier = Restlicht };   // Hirnholz verkohlt, dunkel
+            foreach (float e in new[] { -0.2104f, 0.2104f })
+                log.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = LogR * 0.93f, BottomRadius = LogR * 0.93f, Height = 0.0016f, RadialSegments = 16, Rings = 1, Material = _endgrain }, Position = new Vector3(0, e, 0) });
+            if (k != 1)
+            {
+                // Aststumpf: kurzer, verkohlter Zapfen schräg nach oben-vorn (lokal: Achse y, x = oben, z = vorn)
+                var dir = new Vector3(0.55f, 0f, 0.83f).Normalized();
+                var bx = dir.Cross(Vector3.Up).Normalized(); var bz = bx.Cross(dir);
+                log.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.009f, BottomRadius = 0.014f, Height = 0.03f, RadialSegments = 8, Rings = 1, Material = _charred },
+                    Transform = new Transform3D(new Basis(bx, dir, bz), dir * (LogR * 0.95f) + new Vector3(0, k == 0 ? 0.07f : -0.09f, 0)) });
+            }
+        }
     }
 
     /// <summary>Rußfahne über einer Feueröffnung: Fläche vor dem Sturz, unten dicht, nach oben auslaufend.</summary>
