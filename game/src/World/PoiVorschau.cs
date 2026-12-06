@@ -36,7 +36,7 @@ public partial class PoiVorschau : Node3D
         var root = st.Instantiate();
         AddChild(root);
         var lot = pick.b.Lot.Size != Vector2.Zero ? pick.b.Lot : pick.b.Footprint;
-        root.Position = new Vector3(-lot.GetCenter().X, -p.Yg, -lot.GetCenter().Y);
+        root.Position = new Vector3(-lot.GetCenter().X, -p.Yg + 0.04f, -lot.GetCenter().Y);   // Boden knapp über der Vorschau-Ebene
         GD.Print($"PoiVorschau: {kind} {state} in {pick.s.Name} ({seed}), {p.Cells.Count} Blöcke, {p.Removed} durch Zustand entfernt, {p.Dropped} ohne Halt");
     }
 }

@@ -64,7 +64,11 @@ public sealed partial class WorldGen
         float x0 = MathF.Round(b.Center.X - size.X / 2 - 0.5f) + 0.5f, z0 = MathF.Round(b.Center.Y - size.Y / 2 - 0.5f) + 0.5f;
         b.Size = size;
         b.Center = new Vector2(x0 + size.X / 2, z0 + size.Y / 2);
-        int yg = (int)MathF.Round(Height(b.Center.X, b.Center.Y) + 0.1f);
+        // Boden über dem höchsten Geländepunkt des Grundrisses (kein Gras im Haus), am Hang trägt das Fundament
+        float hmax = float.MinValue;
+        for (float fx = 0; fx <= 1.001f; fx += 0.25f)
+            for (float fz = 0; fz <= 1.001f; fz += 0.25f) hmax = MathF.Max(hmax, Height(x0 + size.X * fx, z0 + size.Y * fz));
+        int yg = (int)MathF.Ceiling(hmax + 0.05f);
         b.BaseY = yg - 0.1f;   // GroundY = BaseY + 0.1 = Oberkante Fundament
         if (b.Lot.Size != Vector2.Zero)
         {
