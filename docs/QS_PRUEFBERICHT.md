@@ -452,3 +452,9 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - PR #16 GESPERRT (Dictionary je Frame, Tests fehlen).
 - Kamin R4: Optik bis auf einen Punkt frei, P1 kalte Scheite 0/0/2.
 - 20-min-Prüfung 20:41: main unverändert b8d8b73.
+
+### 20:46 Ober-QS – Code-QS Lauf 4
+- ENDFREIGABE Ober-QS: PR #16 Klang c5a2ad0 (Code-QS frei 75/75, Audio/Lizenzen vorher frei).
+- PR #15 57618ef: Code frei; Bild-/Bau-QS + QS_CHECK offen → weiter gesperrt (Kratermessung Beleg).
+- PR #8 a639ec7: gesperrt (Konflikt 0.41, doppelte „Waffe in der Hand“; Bild R3: nur Rohr frei).
+- 0.41: weiter gesperrt (Kapitel, Test Ausrüsten/Gürtel, 1-m-Hindernis, Bild/Bau-Befunde).
