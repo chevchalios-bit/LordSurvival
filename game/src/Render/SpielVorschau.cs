@@ -106,6 +106,18 @@ public partial class SpielVorschau : Node3D
                 _inhalt.AddChild((Node)Activator.CreateInstance(t));
             }
 
+        // Maßstabsfigur 1,80 m (--figur x,z): schlichte graue Figur mit Kopf, für Maßstabsvergleiche (QS Liste M)
+        if (_a.TryGetValue("figur", out var fg))
+            foreach (var f in fg)
+            {
+                var xz = f.Split(',').Select(q => float.Parse(q, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                var mat = new StandardMaterial3D { AlbedoColor = new Color(0.35f, 0.36f, 0.38f), Roughness = 0.8f };
+                var fig = new Node3D { Position = new Vector3(xz[0], 0, xz[1]) };
+                fig.AddChild(new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.2f, Height = 1.56f }, Position = new Vector3(0, 0.78f, 0), MaterialOverride = mat });
+                fig.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.12f, Height = 0.24f }, Position = new Vector3(0, 1.68f, 0), MaterialOverride = mat });
+                _inhalt.AddChild(fig);
+            }
+
         // Blockwand aus echten Spielblöcken (--bloecke ziegel [--wand 4x3] [--stufe 0..4]): gleiches Netz, gleicher Shader wie im Spiel
         if (_a.TryGetValue("bloecke", out var bl))
             foreach (var mname in bl)

@@ -78,8 +78,8 @@ public static class Art
     };
 
     /// <summary>
-    /// Haar und Wimpern aus glb (dort nur Alpha-Schnitt, wirkt klumpig): Materialien haar_* und wimpern* auf Alpha-Hash mit
-    /// Alpha-to-Coverage umstellen (Asset-Prüfung 6.12.). Aufruf nach dem Laden einer Figur, z. B. Händler: Art.FixHair(node).
+    /// Haar und Wimpern aus glb (dort nur Alpha-Schnitt, wirkt klumpig): Materialien haar_* und wimpern* auf Alpha mit
+    /// Tiefen-Vorpass umstellen (Asset-Prüfung 6.12.). Aufruf nach dem Laden einer Figur, z. B. Händler: Art.FixHair(node).
     /// </summary>
     public static void FixHair(Node root)
     {
@@ -93,8 +93,8 @@ public static class Art
                 string name = (m.ResourceName ?? "").ToLowerInvariant();
                 if (!name.StartsWith("haar") && !name.StartsWith("wimpern") && !name.Contains("hair") && !name.Contains("lash")) continue;
                 var c = (BaseMaterial3D)m.Duplicate();
-                c.Transparency = BaseMaterial3D.TransparencyEnum.AlphaHash;
-                c.AlphaAntialiasingMode = BaseMaterial3D.AlphaAntiAliasing.AlphaToCoverage;
+                // Ohne MSAA/TAA (Spiel: FXAA) bleibt Alpha-Hash körnig (Bild-QS P1). Tiefen-Vorpass: weich, ohne Funkeln im Gegenlicht.
+                c.Transparency = BaseMaterial3D.TransparencyEnum.AlphaDepthPrePass;
                 c.CullMode = BaseMaterial3D.CullModeEnum.Disabled;
                 mi.SetSurfaceOverrideMaterial(i, c);
             }
@@ -139,7 +139,7 @@ public static class Art
 
     /// <summary>Scan je Blockmaterial: Ordner, Scanfläche in m (aus material.json), Muster (0 gewachsen, 1 gebaut), Farbe.</summary>
     public sealed record ScanDef(string Dir, float SizeM, int Pattern, bool MirrorU = true, bool MirrorV = false, int Shift = 0, float StepV = 0f,
-        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null, Vector2? Fiber = null, float Board = 0f, float InnerMetal = 0f, Vector2? Brick = null, float Rebar = 0f, float Joint = 0f, float Panels = 0f, float PanelTone = 0f, float Columns = 0f);
+        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null, Vector2? Fiber = null, float Board = 0f, float InnerMetal = 0f, Vector2? Brick = null, float Rebar = 0f, float Joint = 0f, float Panels = 0f, float PanelTone = 0f, float Columns = 0f, float SizeV = 0f);
 
     /// <summary>
     /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton.
@@ -151,7 +151,7 @@ public static class Art
         new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.0f, 1.0f, 1.0f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f, Inner: new Color(0.58f, 0.59f, 0.60f), InnerMetal: 0.9f),
         // Beton-Scan ist gelbbraun (Mittel R/G/B 103/92/74): Farbfaktor zieht ihn auf neutrales Betongrau (QS: R≈G≈B ±8 %)
         new("beton", 0.42f, 0, Cell: 1.6f, Tint: new Color(1.38f, 1.5f, 1.78f), Inner: new Color(0.47f, 0.45f, 0.41f)),
-        new("ziegel", 2.0f, 1, MirrorU: false, Tone: 0.05f, Inner: new Color(0.36f, 0.17f, 0.11f), Brick: new Vector2(0.25f, 2f / 19f)),
+        new("ziegel", 2.0f, 1, MirrorU: false, Tone: 0.05f, Inner: new Color(0.36f, 0.17f, 0.11f), Brick: new Vector2(0.25f, 1.583f / 19f), SizeV: 1.583f),   // Ober-QS P1 Maßstab: NF 71 mm + Fuge = 12 Reihen/m (Scan hat 19 Reihen auf 2 m → senkrecht auf 1,583 m)
         new("putz", 2.0f, 0, Cell: 0.8f, Inner: new Color(0.42f, 0.29f, 0.22f)),
         new("stahl", 1.0f, 1, MirrorU: false, Shift: 2, Dirt: 0.2f, Tone: 0.04f, Tint: new Color(2.4f, 2.4f, 2.4f), Metal: 0.5f, Inner: new Color(0.60f, 0.61f, 0.62f), InnerMetal: 0.95f),
         new("stahlbeton", 2.0f, 1, MirrorU: false, Dirt: 0.4f, Tone: 0.04f, Panels: 2f, PanelTone: 0.07f, Inner: new Color(0.40f, 0.38f, 0.35f), Rebar: 0.2f),
@@ -166,7 +166,7 @@ public static class Art
         m.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(p + "albedo.jpg"));
         m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(p + "normal_gl.jpg"));
         m.SetShaderParameter("orm_tex", GD.Load<Texture2D>(p + "orm.jpg"));
-        m.SetShaderParameter("uv_je_meter", new Vector2(1f / d.SizeM, 1f / d.SizeM));
+        m.SetShaderParameter("uv_je_meter", new Vector2(1f / d.SizeM, 1f / (d.SizeV > 0f ? d.SizeV : d.SizeM)));
         m.SetShaderParameter("muster", d.Pattern);
         m.SetShaderParameter("spiegeln_u", d.MirrorU);
         m.SetShaderParameter("spiegeln_v", d.MirrorV);
