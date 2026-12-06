@@ -67,3 +67,9 @@ Lord 6.12.: Jedes Anbauteil soll im Spiel seinen Zweck erfüllen. Schalldämpfer
 - Keine Visiere (Lords Mod hat keine), Zielen über `Visier_Kimme`/`Visier_Korn`. Marker `Hand_L_Vordergriff_*` je Vordergriff, `Muendung_*` je Mündungsteil. Hände, Auswurf und Spannhebel geschätzt.
 - 16 Anbauteile mit Lords Werten. Kein Verschluss-Netz im Modell, die Staubschutzklappe ist starr.
 
+
+## MG42, Stand 6.12.2026 (erste Waffe aus Lords fertiger Mod)
+- Quelle: `zz_UL_LordWaffen/Resources/MGs/mg42.unity3d` über `tools/waffen/bundle_zu_kit.py`, Texturen verlustfrei aus MG42_Kit, Werte aus `zz_UL_LordWaffen/Config`.
+- Knoten: `Gehaeuse`, `Deckel` (Drehpunkt am Scharnier), `Spannhebel`, `Gurtkasten` mit `Gurt` (7 Patronen), `Lauf_MG42` (Standard) mit `Zweibein`, `Lauf_MG34`, `Schalldaempfer`.
+- Marker: `Muendung`/`Muendung_MG34`/`Muendung_Schalldaempfer`, Kimme und Korn je Lauf, `Seitenmontage` und `Lichtpunkt_Lampe` (Grundspiel-Laser/-Lampe), `Visierpunkt_Reflex`/`_Zielfernrohr` (Visiere an der MG42 gesperrt). Abzug, Auswurf, Spannhebelgriff geschätzt.
+- 6 Anbauteile: MG34-Lauf, eigenes Zweibein, Schalldämpfer, Laser, Lampe, Grundspiel-Zweibein (gesperrt).
