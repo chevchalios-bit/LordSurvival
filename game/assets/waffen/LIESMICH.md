@@ -85,3 +85,28 @@ Die früher aus den Kits gebauten Waffen wurden Teil für Teil gegen die Bundles
 ## Vorschaubilder
 
 Nur noch aus der Spiel-Vorschau-Szene des TA (`assets/materials/spiel_vorschau.tscn`, siehe docs/VORSCHAU.md) mit `src/Render/WaffenVorschau.cs`. Aufruf: `python3 tools/waffen/godot_vorschau.py <key>`; danach `tools/waffen/qs_check.py <key>` für QS_CHECK.md (Sichtpunkte in `konfig/qs_sicht.json`). Ablage: Projektdateien `lordsurvival/assets/waffen/<key>/vorschau/`.
+
+## MP9-N (B&T), Stand 6.12.2026 (aus Lords fertiger Mod)
+- Quelle: `zz_UL_LordWaffen/Resources/SMGs/mp9.unity3d`, Prefab MP9N; Texturen verlustfrei aus MP9_Kit/Data/tex. Item `gunHandgunT3BTMP9N`, Anbauteile mit `installable_tags` modsMP9N.
+- Fester Vordergriff im Gehäuse (Marker `Hand_L` aus Lords Handbeschreibung). Die 9 Zusatz-Vordergriffe und die Farbe Tan gibt es in Lords Mod nur für die MP9, deshalb hier nicht.
+- 23 Anbauteile: Magazin 20, Schaft eingeklappt/ohne, Schalldämpfer, M600V, X400 (nur mit Schalldämpfer), PEQ-15, DBAL, 15 Visiere.
+- Dreiecke Standardausstattung 141.387 (Lords Original-Gehäuse), über dem TA-Rahmen von 100k; nicht reduziert (Lord: nur als letztes Mittel), an den TA gemeldet. Boden-LODs 70.693 / 21.208.
+
+## Gesperrte Anbauteile
+- `qs_gesperrt: true` im GLB-Extra und in der Konfig: Teil bleibt mit Steckplatz und Werten im Modell (Lords Regel „alle Anbauteile“), ist aber von der QS gesperrt und muss ersetzt werden.
+- mg42 `Schalldaempfer`: Grundspiel-Teil mit 4×4-Farbfläche, formlos, fast schwarz.
+
+## Materialregel der TA (6.12., gilt für alle Waffen aus Spec/Gloss-Kits)
+- Rauheit = 1 − Glanz^0,8. Metall nur auf Metallteilen: Metallwert 0,75–0,9, Rauheit mindestens 0,42 (brüniert/parkerisiert) bzw. 0,28 (blank).
+- Holz, Kunststoff, Gummi, Stoff: Metallwert 0, Albedo = reine Diffuse (keine Spec-Farbe eingemischt), Rauheit mindestens 0,55 (Holz), 0,5 (Kunststoff), 0,8 (Gummi), 0,85 (Stoff).
+- Holz wird automatisch erkannt (farbige, rötlich-braune Diffuse bei grauer Spec). Kunststoff lässt sich aus den Spec-Karten nicht sicher erkennen (Mossberg-Polymerschaft und FAL-Griff haben helle Spec), deshalb legt die Konfig je Material fest: `"oberflaeche": {"<fnmatch-Muster>": "metall|blank|holz|kunststoff|gummi|stoff"}`.
+- Makarov PM (fertige PBR-Texturen aus dem Sketchfab-Paket) ist nicht betroffen.
+
+## Neu aus Lords fertiger Mod (6.12. abends)
+- **M249** (m249.unity3d, Combined Arms NV, ROT): 19 Anbauteile mit Werten. Visiere sitzen auf dem Zuführdeckel (Eltern = Deckel, klappen mit). Kimme = Mitte der Lochkimme, Korn = Kornspitze, aus der Geometrie gemessen. Nachlade-Vorlage = Grundspiel-M60 (gleiche Knoten Handle/Ammo, Lock, Cover).
+- **RS2 M60** (rs2m60.unity3d, ROT): eigenes Zweibein, Grundspiel-Schalldämpfer (wie MG42 QS-gesperrt, 4x4-Farbfläche), Laser/Lampe als Grundspiel-Teile an Seitenmontage_Laser/_Lampe.
+- **FN SCAR-H** (scar.unity3d, Sketchfab, GELB): Klappvisier hoch/ab, EOTech, Vordergriff, langes Magazin, Kompensator, Mündungsbremse, Schalldämpfer. Grundspiel-Laser/Lampe erlaubt (Tag sideAttachments), Lords Mod setzt dafür keine eigene Lage.
+- **AR 181** (ar181.unity3d, GELB): sehr einfaches Modell (4,6k Dreiecke), Schalldämpfer; Kimme fest (modAR181Reflex ohne Wirkung, nur für alte Spielstände).
+- **M4 Block II** (m4blockii.unity3d, Sketchfab, GELB): Klappkimme, EOTech, Schalldämpfer, Vordergriff, Lampe. 75,9k Dreiecke Standard.
+- Kar98k, Mosin, Winchester und FG42 wandelt der Helfer-Thread um.
+- Lords Mod-Modelle sind teils größer als die Originale (Pistolen etwa Faktor 1,105, Helfer-Messung). Unverändert übernommen; ob auf Echtmaß skaliert wird, entscheidet der Waffen-Designer.

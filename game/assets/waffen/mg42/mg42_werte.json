@@ -18120,7 +18120,9 @@
   },
   "Schalldaempfer": {
    "platz": "muendung",
-   "hinweis": "Grundspiel-Schalldaempfer (modGunSoundSuppressorSilencer), Ton m60_s_fire"
+   "hinweis": "Grundspiel-Schalldaempfer (modGunSoundSuppressorSilencer), Ton m60_s_fire",
+   "gesperrt": "QS 6.12.: Grundspiel-Schalldaempfer mit 4x4-Farbflaeche, formlos und fast schwarz - gesperrt, Ersatz noetig (bleibt wegen Lords Regel 'alle Anbauteile' im Modell)",
+   "qs_gesperrt": true
   }
  },
  "anbauteile": {

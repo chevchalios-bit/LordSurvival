@@ -813,5 +813,13 @@
   "animationen": "7DtD-Grundspiel (TFP): ROT, nur Timing",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
- "hinweis_abgleich": "6.12. Abgleich mit Lords fertiger Mod (mossberg590.unity3d): die 6 Zusatzvisiere aus dem Kit (Aimpoint, EOTech, Holosun, MRO, Romeo, UH-1) sind in der fertigen Mod nicht enthalten und ohne Werte -> entfernt. Sonst identisch."
+ "hinweis_abgleich": "6.12. Abgleich mit Lords fertiger Mod (mossberg590.unity3d): die 6 Zusatzvisiere aus dem Kit (Aimpoint, EOTech, Holosun, MRO, Romeo, UH-1) sind in der fertigen Mod nicht enthalten und ohne Werte -> entfernt. Sonst identisch.",
+ "oberflaeche": {
+  "MOS_FgStandard*": "holz",
+  "MOS_StStandard*": "holz",
+  "MOS_Fg*": "kunststoff",
+  "MOS_St*": "kunststoff",
+  "MOS_Cordura": "stoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec)."
 }

@@ -524,7 +524,32 @@
     "SideRotation": "0,0,-90",
     "SideScale": "1,1,1"
    },
-   "hinweis": null
+   "hinweis": null,
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "-0.0263,0.0481,0.5136",
+     "pos_godot": [
+      -0.0263,
+      0.0481,
+      -0.5136
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "-0.0263,0.0481,0.5136",
+     "active": "false",
+     "pos_godot": [
+      -0.0263,
+      0.0481,
+      -0.5136
+     ]
+    }
+   ]
   }
  },
  "varianten": {},

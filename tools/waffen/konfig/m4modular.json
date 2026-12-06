@@ -499,5 +499,12 @@
   "texturen": "aus demselben Sketchfab-Paket (PBR, von Lord nach Spec/Gloss gewandelt): ROT vorsorglich",
   "animationen": "7DtD-Grundspiel Tactical AR (TFP): ROT, nur Timing",
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN), Werte von Lords M4 Block II"
- }
+ },
+ "oberflaeche": {
+  "MM_StockTube": "metall",
+  "MM_Grip*": "kunststoff",
+  "MM_Fg*": "kunststoff",
+  "MM_Stock*": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec)."
 }

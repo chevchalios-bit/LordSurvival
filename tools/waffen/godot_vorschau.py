@@ -38,7 +38,8 @@ mesh_knoten = [i for i, nd in enumerate(N) if 'mesh' in nd]
 std = [i for i in mesh_knoten if sichtbar_std(i)]
 lo = np.min([box(i)[0] for i in std], 0); hi = np.max([box(i)[1] for i in std], 0)
 mk = {nd['name']: welt(i) for i, nd in enumerate(N) if nd.get('extras', {}).get('marker')}
-anbau = [N[i]['name'] for i in mesh_knoten if 'steckplatz' in ex(i) and not ex(i).get('standard')]
+anbau = [N[i]['name'] for i in mesh_knoten if 'steckplatz' in ex(i) and not ex(i).get('standard') and not ex(i).get('gesperrt')]
+gesperrt = [N[i]['name'] for i in mesh_knoten if ex(i).get('gesperrt')]
 L = float((hi - lo).max())
 
 def F(v): return ','.join(f'{x:.4f}' for x in v)
@@ -70,7 +71,7 @@ H = np.array([0, 1.5, 0])
 if 'hand' in nur:
     K, C = mk.get('Visier_Kimme', np.array([0, hi[1], hi[2] * 0.5])), mk.get('Visier_Korn', np.array([0, hi[1], lo[2]]))
     d = (C - K) / np.linalg.norm(C - K); auge = K + np.array([0, 0.006, 0]) - d * 0.10
-    ruhe = K + np.array([-0.16, 0.10, 0.34 + 0.15 * min(L, 1.2)])
+    ruhe = K + np.array([-0.12, 0.08, 0.22 + 0.2 * min(L, 1.2)])
     lauf('hand', ['--lage', 'hand'], [('ich_ruhe', ruhe + H, ruhe + H + np.array([0.04, -0.13, -1.0])),
                                      ('ich_anschlag', auge + H, auge + H + d * 20)])
 
@@ -87,14 +88,17 @@ if 'boden' in nur:
     for n_, a in enumerate(anbau, 1):
         teile = [a] + ZUSATZ.get(a, [])
         i = next(k for k in mesh_knoten if N[k]['name'] == a)
-        pl, ph = box(i); pb = (np.minimum(boden(pl), boden(ph)) + np.maximum(boden(pl), boden(ph))) / 2
+        pl, ph = box(i)
+        if (ph - pl).max() > 0.5 * L:   # grosses Teil (z. B. Lauf/Verschluss): Nahbild auf das vordere Ende, wo es sich unterscheidet
+            ph = ph.copy(); ph[2] = min(ph[2], pl[2] + 0.10)
+        pb = (np.minimum(boden(pl), boden(ph)) + np.maximum(boden(pl), boden(ph))) / 2
         s = float((ph - pl).max())
         g = mitte + oben * max(L * 0.62, 0.3) + np.array([0.006 * n_, 0, 0])   # kleiner Versatz: je Schuss eindeutige Kamera
         nah = pb + oben * max(s * 1.5, 0.22)
         kams += [(f'anbau_{n_:02d}_{a}_gesamt', g, mitte), (f'anbau_{n_:02d}_{a}_nah', nah, pb)]
         schuesse += [(g, '+'.join(teile)), (nah, '+'.join(teile))]
     lauf('boden', frei, kams, schuesse)
-    open(ABLAGE + 'anbau_liste.txt', 'w').write('\n'.join(f'{n_:02d} {a} (Steckplatz {ex(next(k for k in mesh_knoten if N[k]["name"] == a))["steckplatz"]})' + (f' mit {", ".join(ZUSATZ[a])}' if a in ZUSATZ else '') for n_, a in enumerate(anbau, 1)) + '\n')
+    open(ABLAGE + 'anbau_liste.txt', 'w').write('\n'.join(f'{n_:02d} {a} (Steckplatz {ex(next(k for k in mesh_knoten if N[k]["name"] == a))["steckplatz"]})' + (f' mit {", ".join(ZUSATZ[a])}' if a in ZUSATZ else '') for n_, a in enumerate(anbau, 1)) + '\n' + ''.join(f'-- {g} (QS gesperrt, Ersatz noetig; bleibt im Modell)\n' for g in gesperrt))
 for st, datei in (('lod1', f'{key}_boden.glb'), ('lod2', f'{key}_boden_lod2.glb')):
     if st in nur and os.path.exists(f'{WDIR}/{datei}'):
         lauf(st, frei, drei(f'boden_{st}'), inhalt=f'res://assets/waffen/{key}/{datei}')
