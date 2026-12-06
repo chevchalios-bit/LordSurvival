@@ -118,24 +118,26 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		float kratz = 0.0;
 		for (int s = 0; s < 2; s++) {
 			float fsd = float(s);
-			float wink = sch_noise(fp * 0.6 + fsd * 17.0) * 6.2832;
+			float wink = sch_noise(fp * 0.12 + fsd * 17.0) * 6.2832;   // Richtung wandert nur langsam (keine Bögen)
 			vec2 dir = vec2(cos(wink), sin(wink));
 			float quer = dot(fp, vec2(-dir.y, dir.x)) * 70.0;
 			float laengs = dot(fp, dir);
 			float fw = fwidth(quer);
 			float linie = 1.0 - smoothstep(0.03, 0.03 + fw + 0.04, abs(fract(quer) - 0.5));
-			float stueck = smoothstep(0.62, 0.72, sch_noise(vec2(laengs * 5.0, floor(quer) * 0.71 + fsd * 9.0)));
+			float stueck = smoothstep(0.68, 0.76, sch_noise(vec2(laengs * 5.0, floor(quer) * 0.71 + fsd * 9.0)));
 			kratz = max(kratz, linie * stueck * clamp(0.3 / max(fw, 1e-3), 0.0, 1.0));
 		}
 		kratz *= smoothstep(0.0, 0.5, stufe) * smoothstep(0.4, 0.75, sch_noise(fp * 1.7 + 23.0) + 0.25 * mulde);
 		// Rost: wolkig, weiche Ränder, sammelt sich in Mulden und an Rissen
-		float rost = smoothstep(0.5, 0.85, sch_noise(fp * 2.2 + 41.0) * 0.55 + sch_noise(sch_dreh1(fp) * 9.0) * 0.3 + mulde * 0.3 + riss * 0.4)
-		           * smoothstep(0.2, 0.9, stufe);
-		vec3 rostfarbe = mix(vec3(0.26, 0.12, 0.05), vec3(0.42, 0.22, 0.09), sch_noise(fp * 31.0));
-		col = mix(col, rostfarbe, rost * 0.85);
+		// Rost: senkrecht gelaufene Fahnen (Wasser läuft ab), dunkelbraun, weiche Ränder; nicht an die Mulden gebunden
+		// (Bild-QS: runde helle Flecken lasen sich wieder als Kringel)
+		float rost = smoothstep(0.58, 0.86, sch_noise(fp * vec2(2.6, 0.7) + 41.0) * 0.55 + sch_noise(sch_dreh1(fp) * 9.0) * 0.3 + riss * 0.4 + mulde * 0.08)
+		           * smoothstep(0.3, 1.0, stufe);
+		vec3 rostfarbe = mix(vec3(0.13, 0.065, 0.03), vec3(0.24, 0.12, 0.05), sch_noise(fp * 31.0));
+		col = mix(col, rostfarbe, rost * 0.75);
 		met = mix(met, 0.0, rost);
 		rough = mix(rough, 0.9, rost);
-		col = mix(col, schaden_innen, kratz * 0.8);
+		col = mix(col, max(col * 1.3, schaden_innen), kratz * 0.6);   // blank gekratzt: heller als die Fläche
 		met = mix(met, schaden_metall, kratz);
 		rough = mix(rough, 0.42, kratz);
 		rough = min(rough + 0.12 * mulde, 1.0);              // gestauchte Mulde matter (P2: Delle überstrahlt)

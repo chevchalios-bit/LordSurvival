@@ -71,7 +71,11 @@ void fragment() {
 	vec4 ba = vec4(0.0), bb = vec4(0.0);
 	float wiese = 1.0;
 	if (biome_aktiv) {
-		vec2 bu = (wpos.xz - biome_ursprung) / biome_groesse;
+		// Biomgrenzen natürlich verzahnt (Bau/Welt-QS Runde 27: Übergänge): Abtastort großräumig (±8 m) und mittel (±2,5 m)
+		// verschoben, so folgt die Grenze keinem 8-m-Zellraster und keiner Geraden, sondern greift in Zungen ineinander.
+		float n_lo2 = clamp((texture(detail, wpos.xz * 0.013 + vec2(0.53, 0.21)).r - 0.55) / 0.53, 0.0, 1.0);
+		vec2 verz = (vec2(g_lo, n_lo2) - 0.5) * 16.0 + (vec2(g_mid, g_hi) - 0.5) * 5.0;
+		vec2 bu = (wpos.xz + verz - biome_ursprung) / biome_groesse;
 		ba = texture(biome_a, bu); bb = texture(biome_b, bu);
 		wiese = clamp(1.0 - dot(ba, vec4(1.0)) - dot(bb.rgb, vec3(1.0)), 0.0, 1.0);
 		// Laubboden (Buchenwald): braunes Altlaub, dazwischen Moos; Aue: sattes dunkles Grün; Bergwald: Nadelstreu;
@@ -97,7 +101,9 @@ void fragment() {
 	float n_pot = texture(detail, wpos.xz * 0.17 + vec2(0.11, 0.62)).r;
 	// Feldwege: mit der Zeit wächst Gras in der Mitte und von den Rändern herein
 	float dirt_road = COLOR.r * (1.0 - COLOR.g);
-	float dirt_m = clamp(COLOR.r + smoothstep(0.62, 0.8, g_mid) * 0.35 * (1.0 - COLOR.g), 0.0, 1.0);   // vorher roher Rauschwert: überall 35 % Erde
+	// Erdflecken je Biom unterschiedlich (QS P2: überall dieselben schwarzen Klumpen): Wald/Aue vom Laub bedeckt, Hochgebirge ohne
+	float erd_anteil = 0.35 * (1.0 - 0.6 * ba.r - 0.5 * ba.b - 0.7 * ba.g - bb.g);
+	float dirt_m = clamp(COLOR.r + smoothstep(0.62, 0.8, g_mid) * max(erd_anteil, 0.0) * (1.0 - COLOR.g), 0.0, 1.0);   // vorher roher Rauschwert: überall 35 % Erde
 	dirt_m *= 1.0 - dirt_road * smoothstep(0.35, 1.0, wear + (n_mid - 0.5) * 0.5) * 0.85;
 	vec3 c = mix(grass, dirt, dirt_m);
 	float s_rough = 0.93;
@@ -114,10 +120,13 @@ void fragment() {
 		float flecken = smoothstep(0.55, 0.8, g_mid);
 		w[1] = ba.r * (1.0 - 0.45 * flecken);
 		w[2] = ba.r * 0.45 * flecken + ba.b;
-		w[3] = ba.g * 0.65;
-		w[5] = bb.r + bb.g * 0.65;                       // Hochgebirge: Schotter und Kies statt Wiese (QS: sah aus wie Ödland)
-		w[6] = bb.b * (0.3 + 0.45 * flecken_oed(g_mid));  // Ödland: offene, trockene Erde in Flecken
-		w[7] = ba.a;
+		// Aue (QS Runde 27: war ziegelrot): Auelehm grau- bis dunkelbraun und feucht, Laub nur in Flecken
+		w[3] = ba.g * 0.3 * flecken;
+		w[6] = ba.g * 0.5;
+		// Hochgebirge (QS Runde 27: wie heller Strandsand): grober, kantiger Schotter mit Steinen, wenig Feinkies
+		w[5] = bb.r + bb.g * 0.3;                       // Hochgebirge: Schotter und Kies statt Wiese (QS: sah aus wie Ödland)
+		w[6] += bb.b * (0.3 + 0.45 * flecken_oed(g_mid));  // Ödland: offene, trockene Erde in Flecken
+		w[7] = ba.a + bb.g * 0.6;
 		// Feldwege und offene Erde: Erde
 		for (int i = 0; i < 8; i++) w[i] *= 1.0 - dirt_m;
 		w[6] += dirt_m;
@@ -141,7 +150,11 @@ void fragment() {
 		a.rgb *= 0.82 + 0.36 * g_lo;
 		// Ödland trocken und ausgeblichen, Hochgebirge grau-kühl (Biome unterscheidbar, QS Bau/Welt)
 		a.rgb *= mix(vec3(1.0), vec3(1.10, 0.98, 0.76), bb.b);
-		a.rgb = mix(a.rgb, vec3(dot(a.rgb, vec3(0.3, 0.59, 0.11))) * vec3(0.97, 1.0, 1.04) * 0.7, bb.g * 0.55);   // Schotter grau, nicht weiß
+		float lum = dot(a.rgb, vec3(0.3, 0.59, 0.11));
+		a.rgb = mix(a.rgb, vec3(lum) * vec3(0.96, 1.0, 1.05) * 0.62, bb.g * 0.8);   // Schotter grau (Gneis/Granit), nicht weiß
+		// Auelehm: entsättigt grau-dunkelbraun, feucht dunkler und glatter
+		a.rgb = mix(a.rgb, vec3(lum) * vec3(1.06, 0.98, 0.86) * 0.72, ba.g * 0.65);
+		a.a = mix(a.a, a.a * 0.62, ba.g);
 		c = mix(c, a.rgb, scan_m);
 		s_rough = mix(s_rough, a.a, scan_m);
 		s_n = vec3(n.rg * scan_m, 1.0);
@@ -162,7 +175,9 @@ void fragment() {
 	worn = mix(worn, dirt * 0.65, pothole);
 	float road_m = COLOR.g * (1.0 - edge_grass);
 	c = mix(c, worn, road_m);
-	float rock_m = smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15) * (1.0 - COLOR.g);
+	// Hochgebirge: anstehender Fels auch in der Ebene, als Platten zwischen dem Schotter
+	float fels_hg = bb.g * smoothstep(0.62, 0.78, g_mid * 0.7 + g_hi * 0.3);
+	float rock_m = max(smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15), fels_hg) * (1.0 - COLOR.g);
 	c = mix(c, rock, rock_m);
 	float snow_m = smoothstep(snow_line - 15.0, snow_line + 10.0, wpos.y + n_lo * 20.0) * (1.0 - smoothstep(0.45, 0.65, slope));
 	c = mix(c, snow, snow_m);
@@ -179,7 +194,7 @@ void fragment() {
 	SPECULAR = mix(0.2, 0.35, max(road_m, max(rock_m, snow_m))) + 0.15 * wet * (0.3 + 0.7 * max(road_m, puddle));
 	if (scans_aktiv) {
 		// Gelände hat keine Tangenten: Scan-Normal in Weltkoordinaten aufsetzen (u = +x, v = +z)
-		float nd = mix(1.0, 0.2, puddle) * (1.0 - snow_m * 0.8) * (1.0 - road_m) * (1.0 - rock_m);
+		float nd = mix(1.0, 0.2, puddle) * (1.0 - snow_m * 0.8) * (1.0 - road_m) * (1.0 - rock_m * (1.0 - 0.7 * bb.g));
 		vec3 wn = normalize(wnrm + vec3(s_n.x, 0.0, s_n.y) * nd);
 		NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
 		// Scan-AO steht für Hohlräume unter Blattgröße: dunkelt Sonne und Himmelslicht gleich ab. Mit 0,3 nur im Schatten

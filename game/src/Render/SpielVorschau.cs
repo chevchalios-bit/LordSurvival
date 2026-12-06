@@ -74,13 +74,22 @@ public partial class SpielVorschau : Node3D
 
         // Boden: Spielgelände (Wiese) mit Gras aus dem Spiel, oder Betonplatte / keiner
         // Biom des Bodens (--biom buchenwald|aue|bergwald|brand|tagebau|hochgebirge|oedland|wiese), wie WorldGen.BiomeMaps es liefert
-        if (_a.ContainsKey("biom"))
+        // --biom2 <name>: Biomgrenze bei x = 0 (links --biom, rechts --biom2), Übergang über ±BiomBreite m wie WorldGen
+        if (_a.ContainsKey("biom") || _a.ContainsKey("biom2"))
         {
-            int bi = Array.IndexOf(new[] { "buchenwald", "aue", "bergwald", "brand", "tagebau", "hochgebirge", "oedland" }, A("biom", "wiese"));
-            var ia = Image.CreateEmpty(4, 4, false, Image.Format.Rgba8); var ib = Image.CreateEmpty(4, 4, false, Image.Format.Rgba8);
-            var ca = new Color(0, 0, 0, 0); var cb = new Color(0, 0, 0, 0);
-            if (bi >= 0 && bi < 4) ca[bi] = 1f; else if (bi >= 4) cb[bi - 4] = 1f;
-            ia.Fill(ca); ib.Fill(cb);
+            const int n = 128;
+            var ia = Image.CreateEmpty(n, n, false, Image.Format.Rgba8); var ib = Image.CreateEmpty(n, n, false, Image.Format.Rgba8);
+            Color ca1 = BiomFarbe(A("biom", "wiese"), false), cb1 = BiomFarbe(A("biom", "wiese"), true);
+            string b2 = A("biom2", A("biom", "wiese"));
+            Color ca2 = BiomFarbe(b2, false), cb2 = BiomFarbe(b2, true);
+            float breite = F("biom_breite", 12f);
+            for (int ix = 0; ix < n; ix++)
+            {
+                float wx = -200f + (ix + 0.5f) * 400f / n;
+                float t = Mathf.SmoothStep(-breite, breite, wx);
+                var a = ca1.Lerp(ca2, t); var b = cb1.Lerp(cb2, t);
+                for (int iz = 0; iz < n; iz++) { ia.SetPixel(ix, iz, a); ib.SetPixel(ix, iz, b); }
+            }
             Art.SetBiomes(ia, ib, new Vector2(-200, -200), 400f);
         }
         string boden = A("boden", "gelaende");
@@ -184,6 +193,15 @@ public partial class SpielVorschau : Node3D
         AddChild(new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = Art.Terrain });
     }
 
+    /// <summary>Biomgewichte wie WorldGen.BiomeMaps: a = Buchenwald/Aue/Bergwald/Brand, b = Tagebau/Hochgebirge/Ödland; Wiese = 0.</summary>
+    private static Color BiomFarbe(string biom, bool zweite)
+    {
+        int bi = Array.IndexOf(new[] { "buchenwald", "aue", "bergwald", "brand", "tagebau", "hochgebirge", "oedland" }, biom);
+        var c = new Color(0, 0, 0, 0);
+        if (!zweite && bi >= 0 && bi < 4) c[bi] = 1f; else if (zweite && bi >= 4) c[bi - 4] = 1f;
+        return c;
+    }
+
     private void Gras()
     {
         var mat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/grass.gdshader") };
@@ -193,16 +211,16 @@ public partial class SpielVorschau : Node3D
         var xf = new List<Transform3D>(); var cd = new List<Color>();
         float r = F("gras_frei", _a.ContainsKey("raum") ? 8f : 0f);   // Radius um den Ursprung ohne Gras (z. B. für Bodenobjekte)
         // Waldbiome wie im Spiel (GrassField.Density): unter dem Kronendach fällt der größte Teil des Grases weg
-        string biom = A("biom", "wiese");
-        float wald = biom is "buchenwald" or "bergwald" ? 1f : 0f;
-        float dichte = 1f - GrassField.ForestShade * wald;
+        static float Wald(string b) => b is "buchenwald" or "bergwald" ? 1f : 0f;
+        float wald1 = Wald(A("biom", "wiese")), wald2 = Wald(A("biom2", A("biom", "wiese")));
+        float breite = F("biom_breite", 12f);
         for (float z = -42; z < 42; z += 0.42f)
             for (float x = -42; x < 42; x += 0.42f)
             {
                 float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;   // wie GrassField: kein Raster
                 if (px * px + pz * pz < r * r) continue;
                 float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
-                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * dichte) continue;
+                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - GrassField.ForestShade * Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px)))) continue;
                 float sc = 0.7f + (float)rng.Next() * 0.6f;
                 xf.Add(new Transform3D(new Basis(Vector3.Up, (float)rng.Next() * MathF.Tau).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc)), new Vector3(px, -0.03f, pz)));
                 cd.Add(new Color((float)rng.Next(), Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1), 0, 0));
