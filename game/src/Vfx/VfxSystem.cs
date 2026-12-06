@@ -13,6 +13,14 @@ namespace LordSurvival.Vfx;
 /// </summary>
 public partial class VfxSystem : Node3D
 {
+    // Eine Strahl-Abfrage für alle VFX-Strahlen (Code-QS P2): kein neues Query-Objekt je Treffer/Tropfen.
+    // Nur im Hauptthread benutzt (IntersectRay läuft synchron), daher teilbar.
+    private static readonly PhysicsRayQueryParameters3D _ray = new() { CollideWithAreas = false };
+    internal static PhysicsRayQueryParameters3D Ray(Vector3 from, Vector3 to, uint mask)
+    {
+        _ray.From = from; _ray.To = to; _ray.CollisionMask = mask; return _ray;
+    }
+
     public static VfxSystem I { get; private set; }
 
     /// <summary>Renderebenen: Figuren auf Ebene 2, Gras/Laub/Halme auf Ebene 3 bekommen keine Decals.</summary>
@@ -231,9 +239,7 @@ public partial class VfxSystem : Node3D
         {
             var j = _jobs[_jobHead]; _jobHead = (_jobHead + 1) % _jobs.Length; _jobCount--;
             float len = j.Kind == 1 ? 3f : 3.2f;
-            var q = PhysicsRayQueryParameters3D.Create(j.From, j.From + j.Dir * len);
-            q.CollideWithAreas = false;
-            q.CollisionMask = RayMask;
+            var q = Ray(j.From, j.From + j.Dir * len, RayMask);
             var r = space.IntersectRay(q);
             RaysCast++;
             if (r.Count == 0) continue;

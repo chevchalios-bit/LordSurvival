@@ -131,7 +131,7 @@ public partial class VfxSystem
             float ang = k * MathF.PI * 0.5f + (float)_rng.Next() * 0.6f;
             var dir = new Vector3(MathF.Cos(ang), 0, MathF.Sin(ang));
             var probe = p + dir * r + n * 0.1f;
-            var q = PhysicsRayQueryParameters3D.Create(probe, probe - n * 0.25f); q.CollisionMask = RayMask;
+            var q = VfxSystem.Ray(probe, probe - n * 0.25f, RayMask);
             RaysCast++;
             if (space.IntersectRay(q).Count > 0) continue;
             // Kante: Blut erreicht sie nach einigen Sekunden und tropft dort ab
@@ -157,7 +157,7 @@ public partial class VfxSystem
             {
                 // Abtropfen an der Kante: Tropfen fallen, unten wächst eine neue Lache, solange Blut nachkommt
                 budget--; RaysCast++;
-                var q = PhysicsRayQueryParameters3D.Create(r.Pos + Vector3.Down * 0.02f, r.Pos + Vector3.Down * 6f); q.CollisionMask = RayMask;
+                var q = VfxSystem.Ray(r.Pos + Vector3.Down * 0.02f, r.Pos + Vector3.Down * 6f, RayMask);
                 var hit = space.IntersectRay(q);
                 FireDrip(r.Pos, r.Volume);
                 if (hit.Count > 0)
@@ -190,7 +190,7 @@ public partial class VfxSystem
             float speed = 0.05f + 0.22f * slope * Slide(r.Surf) * MathF.Min(1f, r.Volume * 2.5f);   // m/s, dickflüssig
             var next = r.Pos + dir * speed * tick;
             budget--; RaysCast++;
-            var probe = PhysicsRayQueryParameters3D.Create(next + r.Normal * 0.05f, next - r.Normal * 0.12f); probe.CollisionMask = RayMask;
+            var probe = VfxSystem.Ray(next + r.Normal * 0.05f, next - r.Normal * 0.12f, RayMask);
             var h = space.IntersectRay(probe);
             if (h.Count == 0)
             {
