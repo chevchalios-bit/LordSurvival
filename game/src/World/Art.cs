@@ -165,6 +165,7 @@ public static class Art
         m.SetShaderParameter("stoss_fuge", d.Joint);
         m.SetShaderParameter("platten_je_kachel", d.Panels);
         m.SetShaderParameter("platten_ton", d.PanelTone);
+        if (d.Dir == "beton") m.SetShaderParameter("beton_schalung", 1f);   // QS P2 Beton innen: Schalung, Poren, Estrich
         if (d.Top != null)
         {
             string t = "res://assets/materials/blocks/" + d.Top + "/";

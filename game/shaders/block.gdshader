@@ -40,6 +40,8 @@ uniform float schmutz = 0.35;              // Schmutz und Regenläufer an Wände
 uniform float normal_staerke = 1.0;
 uniform float metall = 0.0;                // Scans ohne Metallkarte: Metallanteil von Hand (Stahl, Blech)
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
+// Ortbeton (QS P2 „Beton innen wie Filz“): Schalungsfelder mit Ankerlöchern an Wänden, Poren, geglätteter Estrich auf Böden
+uniform float beton_schalung = 0.0;
 
 #include "res://shaders/schaden.gdshaderinc"
 
@@ -185,6 +187,37 @@ void fragment() {
 		// (Lords PC-Fund 0.40). Wieder an, sobald Außenflächen markiert sind (z. B. UV2.y < 0 an Außenseiten).
 		float foot = 1.0 - smoothstep(0.0, 0.6, fract(wpos.y / 3.0) * 3.0); // Sockel je Geschoss (3 m)
 		col *= 1.0 - schmutz * (0.0 * streak + 0.25 * foot * vnoise(vec2(along * 1.7, 3.0)));
+	}
+	if (beton_schalung > 0.0) {
+		// Poren (Lunker): kleine dunkle Punkte, an Wänden mehr als am Boden
+		vec2 pz = fp * 38.0;
+		vec2 pc = floor(pz), pf = fract(pz) - hash2(pc) * 0.6 - 0.2;
+		float lunk = (1.0 - smoothstep(0.03, 0.09, length(pf))) * step(0.82, hash2(pc + 3.1).x);
+		vec2 pz2 = fp * 140.0;
+		vec2 pf2 = fract(pz2) - 0.5;
+		float lunk2 = (1.0 - smoothstep(0.08, 0.2, length(pf2))) * step(0.9, hash2(floor(pz2)).x);
+		float filt = 1.0 - smoothstep(0.02, 0.06, length(fwidth(fp)));   // in der Ferne ausblenden (kein Flimmern)
+		if (wall) {
+			col *= 1.0 - (0.55 * lunk + 0.35 * lunk2) * filt;
+			// Schalungsfelder 2,5 × 1,25 m: feiner Grat an den Stößen, je Feld leicht anderer Ton (Schalhaut alt/neu)
+			vec2 sf = vec2(fp.x / 2.5, fp.y / 1.25);
+			vec2 sl = fract(sf);
+			float grat = 1.0 - smoothstep(0.0, 0.004, min(min(sl.x, 1.0 - sl.x) * 2.5, min(sl.y, 1.0 - sl.y) * 1.25));
+			col *= (0.94 + 0.12 * hash2(floor(sf) + 7.0).x) * (1.0 - 0.3 * grat * filt);
+			// Ankerlöcher: Raster 0,625 × 0,625 m innerhalb der Felder, Kreis 2,2 cm mit dunklem Kern und hellem Rand (Konus)
+			vec2 al = fract(fp / 0.625 + 0.5) - 0.5;
+			float ad = length(al * 0.625);
+			float anker = 1.0 - smoothstep(0.009, 0.012, ad);
+			float konus = (1.0 - smoothstep(0.012, 0.016, ad)) * (1.0 - anker);
+			col = mix(col, col * 0.35, anker * filt);
+			col = mix(col, col * 1.12, konus * filt);
+			orm.r *= 1.0 - 0.5 * anker * filt;
+		} else if (n.y > 0.0) {
+			// Estrich: geglättet, etwas dunkler und glatter, Kellenbögen
+			float kelle = vnoise(fp * vec2(3.0, 9.0) + vnoise(fp * 1.3) * 2.0);
+			col *= 0.88 + 0.1 * kelle - 0.25 * lunk2 * filt;
+			orm.g = clamp(orm.g - 0.18 + 0.08 * kelle, 0.35, 1.0);
+		}
 	}
 	col *= COLOR.rgb;
 	float rough = orm.g;
