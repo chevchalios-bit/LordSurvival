@@ -1,0 +1,177 @@
+{
+ "_info": "Nahkampfgriffe auf LS-Mensch (spieler.glb). Je Griff ein Clip (2 Bilder, gleiche Pose), nur Fingerknochen der genannten Hand. mitte/achse/normale: Stielrahmen im Knochenraum hand_<seite> (Meter; achse = Stielachse zur Zeigefingerseite, normale = von der Handfläche zum Stiel). Format wie game/data/griffe.json \"clips\".",
+ "skelett": "LS-Mensch (spieler.glb, UE4/Manny-Knochennamen)",
+ "datei": "res://assets/animation/ego/ego_nahkampf.glb",
+ "quelle_stiel": "\"knife Animated\" von bumstrum, Sketchfab, CC BY 4.0, Clip anims Bild 0, rechte Hand (links gespiegelt)",
+ "quelle_faust": "\"Fists (2025) | First Person Animations\" von 1Matzh, Sketchfab, CC BY 4.0, Clip Block_Loop Bild 0",
+ "lizenz": "CC BY 4.0 (beide Quellen), Nennung in docs/LIZENZEN.md",
+ "griffe": {
+  "stiel_r": {
+   "clip": "ego_nahkampf_stiel_r",
+   "zeit": 0.0,
+   "hand": "r",
+   "r": {
+    "mitte": [
+     -0.04354,
+     0.07728,
+     0.01013
+    ],
+    "achse": [
+     0.6919,
+     0.191,
+     0.69628
+    ],
+    "normale": [
+     -0.67733,
+     0.50567,
+     0.53435
+    ]
+   },
+   "stiel_durchmesser_m": 0.03
+  },
+  "stiel_l": {
+   "clip": "ego_nahkampf_stiel_l",
+   "zeit": 0.0,
+   "hand": "l",
+   "l": {
+    "mitte": [
+     0.04354,
+     0.07728,
+     0.01013
+    ],
+    "achse": [
+     -0.6919,
+     0.191,
+     0.69628
+    ],
+    "normale": [
+     0.67688,
+     0.50716,
+     0.5335
+    ]
+   },
+   "stiel_durchmesser_m": 0.03
+  },
+  "faust_r": {
+   "clip": "ego_nahkampf_faust_r",
+   "zeit": 0.0,
+   "hand": "r"
+  },
+  "faust_l": {
+   "clip": "ego_nahkampf_faust_l",
+   "zeit": 0.0,
+   "hand": "l"
+  }
+ },
+ "messung": {
+  "stiel_r": {
+   "finger": {
+    "thumb": {
+     "luecke_mm": 0.22,
+     "eindringen_mm": 0,
+     "kontakt_korrektur_grad": -12.0
+    },
+    "index": {
+     "luecke_mm": 0.27,
+     "eindringen_mm": 0,
+     "kontakt_korrektur_grad": -7.0
+    },
+    "middle": {
+     "luecke_mm": 0.04,
+     "eindringen_mm": 0,
+     "kontakt_korrektur_grad": -6.0
+    },
+    "ring": {
+     "luecke_mm": 0.02,
+     "eindringen_mm": 0,
+     "kontakt_korrektur_grad": -10.0
+    },
+    "pinky": {
+     "luecke_mm": 0.24,
+     "eindringen_mm": 0,
+     "kontakt_korrektur_grad": -20.0
+    }
+   },
+   "handflaeche_luecke_mm": 0.5,
+   "eindringen_hand_mm": 0.0,
+   "eindringen_unterarm_mm": 0.0,
+   "spitzen_hinter_achse_mm": {
+    "index": 21.8,
+    "middle": 27.9,
+    "ring": 21.3,
+    "pinky": 8.1
+   },
+   "daumenspitze_zu_mittelglied_mm": {
+    "index": 15.4,
+    "middle": 31.0
+   },
+   "handgelenk_grad_clip": 0.0,
+   "handgelenk_grad_quelle": 9.4
+  },
+  "stiel_l": {
+   "finger": {
+    "thumb": {
+     "luecke_mm": 0.22,
+     "eindringen_mm": 0,
+     "kontakt_korrektur_grad": 12.0
+    },
+    "index": {
+     "luecke_mm": 0.26,
+     "eindringen_mm": 0,
+     "kontakt_korrektur_grad": 7.0
+    },
+    "middle": {
+     "luecke_mm": 0,
+     "eindringen_mm": 0.04,
+     "kontakt_korrektur_grad": 6.0
+    },
+    "ring": {
+     "luecke_mm": 0.01,
+     "eindringen_mm": 0,
+     "kontakt_korrektur_grad": 10.0
+    },
+    "pinky": {
+     "luecke_mm": 0.26,
+     "eindringen_mm": 0,
+     "kontakt_korrektur_grad": 20.0
+    }
+   },
+   "handflaeche_luecke_mm": 0.5,
+   "eindringen_hand_mm": 0.0,
+   "eindringen_unterarm_mm": 0.0,
+   "spitzen_hinter_achse_mm": {
+    "index": 21.8,
+    "middle": 27.9,
+    "ring": 21.3,
+    "pinky": 8.1
+   },
+   "daumenspitze_zu_mittelglied_mm": {
+    "index": 15.4,
+    "middle": 31.1
+   },
+   "handgelenk_grad_clip": 0.0,
+   "handgelenk_grad_quelle": 9.4
+  },
+  "faust_r": {
+   "handgelenk_grad_clip": 0.0
+  },
+  "faust_l": {
+   "handgelenk_grad_clip": 0.0
+  }
+ },
+ "anpassung": {
+  "stiel_r": {
+   "stiel_gekippt_grad": 20.9,
+   "kipp_um_fingerrichtung_grad": 0.0,
+   "kipp_um_handflaechennormale_grad": 21.0,
+   "verschoben_laengs_finger_mm": -12.0
+  },
+  "stiel_l": {
+   "stiel_gekippt_grad": 20.9,
+   "kipp_um_fingerrichtung_grad": 0.0,
+   "kipp_um_handflaechennormale_grad": 21.0,
+   "verschoben_laengs_finger_mm": -12.0,
+   "hinweis": "Spiegelbild von stiel_r"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+#!/bin/sh
+# Ego-Posen im Spiel-Renderer (SpielVorschau des TA) rendern.
+# godot_vorschau.sh <glb-ordner mit ansichten.json> <game-ordner> <ausgabe>
+EIN=$(realpath "$1"); GAME=$(realpath "$2"); mkdir -p "$3"; AUS=$(realpath "$3")
+mkdir -p "$GAME/assets/animation/_vorschau" "$AUS"
+cp "$EIN"/*.glb "$GAME/assets/animation/_vorschau/"
+(cd "$GAME" && timeout 1500 godot --headless --path . --import >/dev/null 2>&1)
+for G in "$EIN"/*.glb; do
+  N=$(basename "$G" .glb)
+  KAMS=$(python3 - "$EIN/ansichten.json" "$N" <<'PY'
+import json,sys
+a=json.load(open(sys.argv[1]))[sys.argv[2]]
+if 'kameras' in a:
+    f=lambda v: ','.join(str(round(x,4)) for x in v)
+    print(' '.join(f'--kamera {n}:{f(p)}:{f(z)}' for n,p,z in a['kameras'])); sys.exit()
+def add(p,d): return [round(p[i]+d[i],4) for i in range(3)]
+def f(v): return ','.join(str(x) for x in v)
+au,hr,hl,mi=a['auge'],a['hand_r'],a['hand_l'],a['mitte']
+k=[('ich',au,add(au,[0,-0.05,-1])),('rechts',add(hr,[0.22,0.03,-0.03]),add(hr,[0,0.02,-0.06])),
+   ('links',add(hl,[-0.22,0.02,-0.04]),add(hl,[0,0.02,-0.06])),('unten',add(mi,[0.03,-0.22,-0.07]),add(mi,[0,0,-0.05])),
+   ('oben',add(hr,[0.02,0.22,0.06]),add(hr,[0,0,-0.05])),('seite',add(au,[1.1,-0.15,-0.25]),add(au,[0,-0.25,-0.25]))]
+print(' '.join(f'--kamera {n}:{f(p)}:{f(z)}' for n,p,z in k))
+PY
+)
+  VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json timeout 600 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver vulkan --path "$GAME" res://assets/materials/spiel_vorschau.tscn -- \
+    --inhalt "res://assets/animation/_vorschau/$N.glb" --name "$N" --nur-eigene --fov 80 --boden gelaende --gras_frei 2 $KAMS --aus "$AUS/$N" > "$AUS/$N.log" 2>&1
+  echo "BILD $N $(ls "$AUS/$N" | wc -l)"
+done
