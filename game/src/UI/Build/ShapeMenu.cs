@@ -58,8 +58,12 @@ public partial class ShapeMenu : UiWindow
     private int _cat;
     private string _find = "";
     private readonly List<Button> _catBtns = new();
-    private GridContainer _grid;
-    private Label _count, _name;
+    private VBoxContainer _list;
+    private HFlowContainer _groups;
+    private string _group;          // null = alle Gruppen der Kategorie
+    private int _page;
+    private Label _count, _name, _pageLabel, _total;
+    private const int Cols = 13, Rows = 6, PerPage = Cols * Rows;
     private TextureRect _preview;
     private HFlowContainer _mats;
     private VBoxContainer _stats;
@@ -94,7 +98,7 @@ public partial class ShapeMenu : UiWindow
         {
             var b = UiStyle.IconBtn(Cats[k].icon, Cats[k].name, 48, k == _cat);
             int kk = k;
-            b.Pressed += () => { _cat = kk; Refresh(); };
+            b.Pressed += () => { _cat = kk; _group = null; _page = 0; Refresh(); };
             _catBtns.Add(b);
             cats.AddChild(b);
         }
@@ -104,25 +108,55 @@ public partial class ShapeMenu : UiWindow
         row.AddChild(v);
         var top = new HBoxContainer();
         top.AddThemeConstantOverride("separation", 8);
-        var find = new LineEdit { PlaceholderText = "Form suchen", ClearButtonEnabled = true, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        var find = new LineEdit { PlaceholderText = "Form suchen (Name oder Gruppe)", ClearButtonEnabled = true, SizeFlagsHorizontal = SizeFlags.ExpandFill };
         find.AddThemeFontOverride("font", UiStyle.Body);
         find.AddThemeFontSizeOverride("font_size", 14);
         find.AddThemeStyleboxOverride("normal", UiStyle.Box(UiStyle.SlotBg, UiStyle.PanelBorder, 1, 2, 6));
         find.AddThemeStyleboxOverride("focus", UiStyle.Box(UiStyle.SlotBg, UiStyle.Accent, 1, 2, 6));
-        find.TextChanged += s => { _find = s; Refresh(); };
+        find.TextChanged += s => { _find = s; _page = 0; Refresh(); };
         top.AddChild(find);
         _count = UiStyle.Text("", 14, UiStyle.Faint); _count.VerticalAlignment = VerticalAlignment.Center;
         top.AddChild(_count);
         v.AddChild(top);
-        _grid = new GridContainer { Columns = 13 };
-        _grid.AddThemeConstantOverride("h_separation", 4); _grid.AddThemeConstantOverride("v_separation", 4);
-        var sc = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
-        sc.AddChild(_grid);
+        // Gruppen der Kategorie als Reiterzeile (Unterebene, Block-Designer 6.12.)
+        _groups = new HFlowContainer();
+        _groups.AddThemeConstantOverride("h_separation", 4); _groups.AddThemeConstantOverride("v_separation", 4);
+        v.AddChild(_groups);
+        _list = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        _list.AddThemeConstantOverride("separation", 4);
+        var sc = new ScrollContainer { SizeFlagsVertical = SizeFlags.ExpandFill, HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, CustomMinimumSize = new Vector2(0, 100) };
+        sc.AddChild(_list);
         v.AddChild(sc);
-        var help = UiStyle.Text("Zeilen: Material · Spalten: Form · Klick wählt, Doppelklick oder Enter übernimmt · Rechtsklick merkt · Ausgegraut: noch nicht herstellbar", 13, UiStyle.Faint);
-        help.AutowrapMode = TextServer.AutowrapMode.WordSmart;
-        v.AddChild(help);
+        // Blättern wie im Rucksack: ‹ 1 ›   N insgesamt
+        var foot = new HBoxContainer();
+        foot.AddThemeConstantOverride("separation", 10);
+        var help = UiStyle.Text("Klick wählt · Doppelklick oder Enter übernimmt · Rechtsklick merkt · R drehen · H kippen · N spiegeln", 13, UiStyle.Faint);
+        help.SizeFlagsHorizontal = SizeFlags.ExpandFill; help.VerticalAlignment = VerticalAlignment.Center;
+        foot.AddChild(help);
+        var prev = UiStyle.Btn("‹", false, 18); prev.CustomMinimumSize = new Vector2(34, 32); prev.Pressed += () => Page(-1);
+        _pageLabel = UiStyle.Text("1", 18, UiStyle.Ink, UiStyle.CondBold); _pageLabel.VerticalAlignment = VerticalAlignment.Center; _pageLabel.CustomMinimumSize = new Vector2(46, 0); _pageLabel.HorizontalAlignment = HorizontalAlignment.Center;
+        var next = UiStyle.Btn("›", false, 18); next.CustomMinimumSize = new Vector2(34, 32); next.Pressed += () => Page(1);
+        _total = UiStyle.Text("", 14, UiStyle.Dim, UiStyle.CondBold); _total.VerticalAlignment = VerticalAlignment.Center; _total.CustomMinimumSize = new Vector2(120, 0); _total.HorizontalAlignment = HorizontalAlignment.Right;
+        foot.AddChild(prev); foot.AddChild(_pageLabel); foot.AddChild(next); foot.AddChild(_total);
+        v.AddChild(foot);
         return p;
+    }
+
+    /// <summary>Für die Vorschau: Kategorie (Name aus Blocks.Categories), Gruppe und Material wählen.</summary>
+    public void ShowCategory(string cat, string group, BMat mat)
+    {
+        _cat = Math.Max(0, Array.FindIndex(Cats, c => c.cat == cat));
+        _group = group; _mat = mat; _page = 0;
+        var first = ShownShapes().FirstOrDefault();
+        _shape = first;
+        Refresh();
+    }
+
+    private void Page(int d)
+    {
+        int pages = Math.Max(1, (ShownShapes().Count() + PerPage - 1) / PerPage);
+        _page = (_page + d + pages) % pages;
+        Refresh();
     }
 
     private Control BuildSide()
@@ -159,12 +193,19 @@ public partial class ShapeMenu : UiWindow
         return p;
     }
 
-    private IEnumerable<BShape> ShownShapes()
+    private IEnumerable<int> CatShapes()
     {
         var c = Cats[_cat];
-        IEnumerable<int> ids = c.name == "Gemerkt" ? Enumerable.Range(0, Blocks.Count).Where(i => _h.Favorites.Contains(i))
+        return c.name == "Gemerkt" ? Enumerable.Range(0, Blocks.Count).Where(i => _h.Favorites.Contains(i))
             : c.cat == null ? Enumerable.Range(0, Blocks.LegacyCount)
             : Enumerable.Range(0, Blocks.Count).Where(i => Blocks.All[i].Cat == c.cat);
+    }
+
+    /// <summary>Formen in Katalogreihenfolge (Id: Familien geordnet nach Neigung/Größe, Block-Designer 6.12.).</summary>
+    private IEnumerable<BShape> ShownShapes()
+    {
+        IEnumerable<int> ids = CatShapes();
+        if (_group != null) ids = ids.Where(i => Blocks.All[i].Group == _group);
         if (_find.Length > 0) ids = Enumerable.Range(0, Blocks.Count).Where(i => Blocks.Names[i].Contains(_find, StringComparison.CurrentCultureIgnoreCase) || Blocks.All[i].Group.Contains(_find, StringComparison.CurrentCultureIgnoreCase));
         return ids.Select(i => (BShape)i);
     }
@@ -176,65 +217,98 @@ public partial class ShapeMenu : UiWindow
         SetChips(("Gewählt", $"{BaseBuilder.ShapeName(_shape)}", null), ("Im Rucksack", have.ToString(), have > 0 ? UiStyle.Good : UiStyle.Bad));
         for (int k = 0; k < _catBtns.Count; k++) UiStyle.SetActive(_catBtns[k], k == _cat);
         var shapes = ShownShapes().ToList();
-        ClearChildren(_grid);
+        // Gruppenreiter
+        ClearChildren(_groups);
+        var groups = _find.Length > 0 ? new List<string>() : CatShapes().Select(i => Blocks.All[i].Group).Distinct().ToList();
+        _groups.Visible = groups.Count > 1;
+        if (groups.Count > 1)
+        {
+            _groups.AddChild(GroupBtn(null, "Alle", CatShapes().Count()));
+            foreach (var g in groups) _groups.AddChild(GroupBtn(g, g, CatShapes().Count(i => Blocks.All[i].Group == g)));
+        }
+        int pages = Math.Max(1, (shapes.Count + PerPage - 1) / PerPage);
+        if (_page >= pages) _page = pages - 1;
+        // Seite: Abschnitt je Gruppe mit Überschrift (wie die Familien im Vorbild nebeneinander)
+        ClearChildren(_list);
         _cells.Clear();
-        bool wide = shapes.Count > WideLimit;
-        _grid.Columns = wide ? 10 : shapes.Count + 1;
-        if (!wide) _grid.AddChild(UiStyle.Gap(96, 0));
-        if (!wide) foreach (var s in shapes)
+        int known = shapes.Count(s => _h.Known(s, _mat));
+        GridContainer grid = null; string cur = "\0";
+        bool heads = _group == null && (groups.Count > 1 || _find.Length > 0);
+        foreach (var s in shapes.Skip(_page * PerPage).Take(PerPage))
         {
-            var l = UiStyle.Text(BaseBuilder.ShapeName(s), 11, UiStyle.Faint);
-            l.CustomMinimumSize = new Vector2(Cell, 0); l.HorizontalAlignment = HorizontalAlignment.Center;
-            l.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; l.ClipText = true;
-            _grid.AddChild(l);
-        }
-        int known = 0;
-        foreach (var m in Enum.GetValues<BMat>())
-        {
-            if (wide && m != _mat) continue;
-            if (!wide)
+            var g = Blocks.All[(int)s].Group;
+            if (grid == null || (heads && g != cur))
             {
-                var ml = new HBoxContainer { CustomMinimumSize = new Vector2(96, Cell) };
-                ml.AddThemeConstantOverride("separation", 6);
-                ml.AddChild(new ColorRect { Color = MatColors[(int)m], CustomMinimumSize = new Vector2(10, 10), SizeFlagsVertical = SizeFlags.ShrinkCenter });
-                var mt = UiStyle.Text(BaseBuilder.MatName(m), 13, m == _mat ? UiStyle.Ink : UiStyle.Dim, m == _mat ? UiStyle.BodyBold : UiStyle.Body);
-                mt.VerticalAlignment = VerticalAlignment.Center; mt.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis; mt.ClipText = true; mt.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-                ml.AddChild(mt);
-                _grid.AddChild(ml);
-            }
-            foreach (var s in shapes)
-            {
-                bool kn = _h.Known(s, m);
-                if (kn) known++;
-                int n = _h.Have(s, m);
-                var slot = new ShapeCell(Cell) { CanDrag = false, Dim = !kn, Selected = s == _shape && m == _mat, Tex = UiStyle.ItemPic(PicOf(s, m)) ?? UiStyle.Icon(IconOf(s)), Pic = UiStyle.ItemPic(PicOf(s, m)) != null, Tint = kn ? (UiStyle.ItemPic(PicOf(s, m)) != null ? Colors.White : MatColors[(int)m].Lerp(UiStyle.Ink, 0.55f)) : new Color(1, 1, 1, 0.3f) };
-                slot.Set(null, 0);
-                slot.Background = s == _shape && m == _mat ? UiStyle.AccentDark : null;
-                slot.CountText = n > 0 ? n.ToString() : null;
-                if (_h.Favorites.Contains((int)s)) { slot.Caption = "★"; slot.CaptionTop = true; }
-                slot.TooltipText = $"{BaseBuilder.ShapeName(s)} · {BaseBuilder.MatName(m)}" + ((int)s >= Blocks.LegacyCount ? $"\n{Blocks.All[(int)s].Units} × Formbausatz" : "") + (kn ? $"\nIm Rucksack: {n}" : "\nNoch nicht herstellbar") + "\nRechtsklick: merken";
-                var ss = s; var mm = m;
-                slot.Clicked = (sl, mb, _) =>
+                if (heads)
                 {
-                    if (mb == MouseButton.Right) { if (!_h.Favorites.Remove((int)ss)) _h.Favorites.Add((int)ss); Refresh(); return; }
-                    bool again = _shape == ss && _mat == mm;
-                    _shape = ss; _mat = mm;
-                    if (again) Apply(); else Refresh();
-                };
-                _grid.AddChild(slot);
-                _cells.Add((slot, s, m));
+                    var h = UiStyle.Head(g, 13, UiStyle.Dim);
+                    _list.AddChild(h);
+                }
+                grid = new GridContainer { Columns = Cols };
+                grid.AddThemeConstantOverride("h_separation", 4); grid.AddThemeConstantOverride("v_separation", 4);
+                _list.AddChild(grid);
+                cur = g;
             }
+            grid.AddChild(Cell1(s, _mat));
         }
+        _pageLabel.Text = (_page + 1).ToString();
+        _total.Text = $"{pages} {(pages == 1 ? "Seite" : "Seiten")} · {shapes.Count}";
         _count.Text = $"{shapes.Count} Formen · {known} herstellbar";
         ShowSide();
+    }
+
+    private Button GroupBtn(string g, string text, int n)
+    {
+        var b = UiStyle.Btn($"{text}  {n}", false, 13, true);
+        bool on = g == _group;
+        b.AddThemeStyleboxOverride("normal", UiStyle.Box(on ? UiStyle.AccentDark : UiStyle.SlotBg, on ? UiStyle.Accent : UiStyle.PanelBorder, 1, 2, 6));
+        b.AddThemeColorOverride("font_color", on ? UiStyle.Bright : UiStyle.Dim);
+        b.CustomMinimumSize = new Vector2(0, 28);
+        b.Pressed += () => { _group = g; _page = 0; Refresh(); };
+        return b;
+    }
+
+    /// <summary>Bild einer Form im Material: alte Grundformen mit echtem Materialbild, sonst Katalogbild in Materialfarbe.</summary>
+    private static (Texture2D tex, bool pic, Color tint) Look(BShape s, BMat m)
+    {
+        var item = UiStyle.ItemPic(PicOf(s, m));
+        if (item != null) return (item, true, Colors.White);
+        var form = UiStyle.FormPic(Blocks.Keys[(int)s]);
+        if (form != null) return (form, true, Colors.White.Lerp(MatColors[(int)m], 0.5f) * 1.15f);
+        return (UiStyle.Icon(IconOf(s)), false, MatColors[(int)m].Lerp(UiStyle.Ink, 0.55f));
+    }
+
+    private ShapeCell Cell1(BShape s, BMat m)
+    {
+        bool kn = _h.Known(s, m);
+        int n = _h.Have(s, m);
+        var (tex, pic, tint) = Look(s, m);
+        var slot = new ShapeCell(Cell) { CanDrag = false, Dim = !kn, Selected = s == _shape && m == _mat, Tex = tex, Pic = pic, Tint = kn ? tint : new Color(tint, 0.35f) };
+        slot.Set(null, 0);
+        slot.Background = s == _shape && m == _mat ? UiStyle.AccentDark : null;
+        slot.CountText = n > 0 ? n.ToString() : null;
+        if (_h.Favorites.Contains((int)s)) { slot.Caption = "★"; slot.CaptionTop = true; }
+        var d = Blocks.All[(int)s];
+        slot.TooltipText = $"{d.Name} · {BaseBuilder.MatName(m)}\n{d.Cat} · {d.Group}" + ((int)s >= Blocks.LegacyCount ? $"\n{d.Units} × Formbausatz" : "") + (kn ? $"\nIm Rucksack: {n}" : "\nNoch nicht herstellbar") + "\nRechtsklick: merken";
+        var ss = s; var mm = m;
+        slot.Clicked = (sl, mb, _) =>
+        {
+            if (mb == MouseButton.Right) { if (!_h.Favorites.Remove((int)ss)) _h.Favorites.Add((int)ss); Refresh(); return; }
+            bool again = _shape == ss && _mat == mm;
+            _shape = ss; _mat = mm;
+            if (again) Apply(); else Refresh();
+        };
+        _cells.Add((slot, s, m));
+        return slot;
     }
 
     private void ShowSide()
     {
         _name.Text = $"{BaseBuilder.ShapeName(_shape)}".ToUpperInvariant();
-        var pic = UiStyle.ItemPic(PicOf(_shape, _mat));
-        _preview.Texture = pic ?? UiStyle.Icon(IconOf(_shape));
-        _preview.Modulate = pic != null ? Colors.White : MatColors[(int)_mat].Lerp(UiStyle.Ink, 0.5f);
+        _name.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        var (ptex, _, ptint) = Look(_shape, _mat);
+        _preview.Texture = ptex;
+        _preview.Modulate = ptint;
         ClearChildren(_mats);
         foreach (var m in Enum.GetValues<BMat>())
         {
@@ -249,6 +323,9 @@ public partial class ShapeMenu : UiWindow
         }
         ClearChildren(_stats);
         int have = _h.Have(_shape, _mat);
+        var dd = Blocks.All[(int)_shape];
+        _stats.AddChild(Row("Gruppe", $"{dd.Cat} · {dd.Group}", null, "block"));
+        if ((int)_shape >= Blocks.LegacyCount) _stats.AddChild(Row("Kosten", $"{dd.Units} × Formbausatz {BaseBuilder.MatName(_mat)}", null, "werk"));
         _stats.AddChild(Row("Haltbarkeit", $"{BaseBuilder.MaxHp(_shape, _mat):0}", null, "schild"));
         string item = BaseBuilder.ItemOf(_shape, _mat);
         if (LordSurvival.Actors.Inventory.Defs.TryGetValue(item, out var def)) _stats.AddChild(Row("Gewicht im Rucksack", UiStyle.Kg(def.Mass), null, "gewicht"));
@@ -306,6 +383,8 @@ public partial class ShapeMenu : UiWindow
             case Key.Right when shapes.Count > 0: _shape = shapes[(si + 1) % shapes.Count]; Refresh(); return true;
             case Key.Up: _mat = (BMat)(((int)_mat + 6) % 7); Refresh(); return true;
             case Key.Down: _mat = (BMat)(((int)_mat + 1) % 7); Refresh(); return true;
+            case Key.Pageup: Page(-1); return true;
+            case Key.Pagedown: Page(1); return true;
             case Key.R: if (!_h.Favorites.Remove((int)_shape)) _h.Favorites.Add((int)_shape); Refresh(); return true;
         }
         return false;

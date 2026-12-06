@@ -16,7 +16,10 @@ namespace LordSurvival.UI.Icons;
 public partial class ItemStudio : Node
 {
     private const int Size = 256;
-    private bool _gross;   // --gross: Nahaufnahme in doppelter Größe (512 px), nicht verkleinert
+    private bool _gross;
+    /// <summary>--formen &lt;mat&gt;: je Blockform aus dem Katalog ein Vorschaubild (assets/ui/formen/&lt;Key&gt;.png, 128 px) fürs Formenmenü.</summary>
+    private string _formen;
+    private const int FormSize = 128;   // --gross: Nahaufnahme in doppelter Größe (512 px), nicht verkleinert
     private SubViewport _vp;
     private Camera3D _cam;
     private Node3D _root;
@@ -32,12 +35,14 @@ public partial class ItemStudio : Node
             if (args[i] == "--tex") _tex = args[i + 1];
             if (args[i] == "--aus") _out = args[i + 1];
             if (args[i] == "--gross") _gross = true;
+            if (args[i] == "--formen") _formen = args[i + 1];
             if (args[i] == "--nur") foreach (var s in args[i + 1].Split(',')) nur.Add(s);
         }
-        if (_out == "") _out = ProjectSettings.GlobalizePath("res://assets/ui/items");
+        if (_out == "") _out = ProjectSettings.GlobalizePath(_formen != null ? "res://assets/ui/formen" : "res://assets/ui/items");
         Directory.CreateDirectory(_out);
 
-        _vp = new SubViewport { Size = new Vector2I(Size * 2, Size * 2), TransparentBg = true, Msaa3D = Viewport.Msaa.Msaa8X, RenderTargetUpdateMode = SubViewport.UpdateMode.Always, OwnWorld3D = true };
+        int px = _formen != null ? FormSize : Size;
+        _vp = new SubViewport { Size = new Vector2I(px * 2, px * 2), TransparentBg = true, Msaa3D = Viewport.Msaa.Msaa8X, RenderTargetUpdateMode = SubViewport.UpdateMode.Always, OwnWorld3D = true };
         AddChild(_vp);
         var env = new Godot.Environment
         {
@@ -59,6 +64,7 @@ public partial class ItemStudio : Node
 
         ApplyDetail();
         var ids = new List<string>(Models.Keys);
+        if (_formen != null) { ids.Clear(); foreach (var k in Blocks.Keys) ids.Add($"bau_{_formen}_{k}"); }
         foreach (var m in System.Linq.Enumerable.Append(System.Linq.Enumerable.Take(Blocks.Keys, Blocks.LegacyCount), "satz")) foreach (var mat in BlockMats.Keys) ids.Add($"bau_{mat}_{m}");
         int n = 0;
         foreach (var id in ids)
@@ -67,12 +73,15 @@ public partial class ItemStudio : Node
             _root = new Node3D();
             _vp.AddChild(_root);
             if (id.StartsWith("bau_")) BuildBlock(id); else Models[id](this);
+            if (_formen != null)   // fester Würfelrahmen: Größen bleiben vergleichbar (Platte wirkt dünn, nicht bildfüllend)
+                Add(new BoxMesh { Size = Vector3.One }, new StandardMaterial3D { Transparency = BaseMaterial3D.TransparencyEnum.Alpha, AlbedoColor = new Color(0, 0, 0, 0), ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded }, Vector3.Zero).CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
             Frame(id);
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             var img = _vp.GetTexture().GetImage();
-            if (!_gross) img.Resize(Size, Size, Image.Interpolation.Lanczos);   // doppelt aufgenommen, verkleinert: saubere Kanten wie im Vorbild
-            img.SavePng(Path.Combine(_out, id + ".png"));
+            if (!_gross && _formen == null) img.Resize(Size, Size, Image.Interpolation.Lanczos);   // doppelt aufgenommen, verkleinert: saubere Kanten wie im Vorbild
+            if (_formen != null && !_gross) img.Resize(FormSize, FormSize, Image.Interpolation.Lanczos);
+            img.SavePng(Path.Combine(_out, (_formen != null ? id[($"bau_{_formen}_").Length..] : id) + ".png"));
             _root.QueueFree();
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             n++;

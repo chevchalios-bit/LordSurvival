@@ -30,6 +30,8 @@ public partial class UiPreview
         ("tagebuch", () => new JournalWindow(new FakeJournal { Owner = this })),
         ("tod", () => FakeDeath()),
         ("formen", () => new ShapeMenu(new FakeShapes { Owner = this })),
+        ("formen_rampen", () => { var w = new ShapeMenu(new FakeShapes { Owner = this }); w.Ready += () => w.ShowCategory("Rampen und Keile", null, BMat.Beton); return w; }),
+        ("formen_dach", () => { var w = new ShapeMenu(new FakeShapes { Owner = this }); w.Ready += () => w.ShowCategory("Dach", null, BMat.Ziegel); return w; }),
         ("charakter", () => new CharacterWindow(_host, new FakeChar())),
         ("fertigkeiten", () => new SkillsWindow(FakeSkills(true))),
         ("fertigkeiten_heute", () => new SkillsWindow(FakeSkills(false))),
@@ -117,7 +119,7 @@ public partial class UiPreview
         public BShape Shape { get; private set; } = BShape.Treppe;
         public BMat Mat { get; private set; } = BMat.Holz;
         public int Have(BShape s, BMat m) => m == BMat.Holz ? (int)s * 3 % 7 + (s == BShape.Treppe ? 4 : 0) : m == BMat.Blech && s < BShape.Treppe ? 2 : 0;
-        public bool Known(BShape s, BMat m) => m is BMat.Holz or BMat.Blech or BMat.Beton || m == BMat.Ziegel && s <= BShape.Wand;
+        public bool Known(BShape s, BMat m) => (m is BMat.Holz or BMat.Blech or BMat.Beton or BMat.Ziegel) && (int)s % 5 != 3;
         public HashSet<int> Favorites { get; } = new() { (int)BShape.Wand, (int)BShape.Treppe };
         public void Choose(BShape s, BMat m) { Shape = s; Mat = m; GD.Print($"Form {s} {m}"); }
         public void Close() => Owner.CloseWindow();
