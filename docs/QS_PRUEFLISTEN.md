@@ -1,6 +1,6 @@
 # QS-Prüflisten (Selbstprüfung vor Abgabe)
 
-Stand: 6.12.2026, 18:05 Uhr, ergänzt um 18:08 Uhr mit Punkten der Bild-QS. Gilt für alle Rollen.
+Stand: 6.12.2026, 18:05 Uhr, ergänzt 18:08 (Bild-QS), 18:40 (H Audio), 19:15 (Abschnitt 0 QS-Aufbau). Gilt für alle Rollen.
 
 **Regel:**
 - Jede Abgabe enthält diese Liste, abgehakt als `[x]` oder mit Begründung als `[–]`.
@@ -9,6 +9,38 @@ Stand: 6.12.2026, 18:05 Uhr, ergänzt um 18:08 Uhr mit Punkten der Bild-QS. Gilt
 - P1 heißt: gesperrt. P2 heißt: nachliefern.
 
 Alle Zeilenangaben beziehen sich auf Master v18.
+
+## 0. QS-Aufbau und Spielregeln (Lord 6.12. 19:13: mehr QS plus Ober-QS)
+
+**Rollen**
+| QS | Thread | Prüft im Detail |
+|---|---|---|
+| Ober-QS | „Einhaltung des Masterdokuments überwachen“ | Einheitlichkeit aller QS, Master v18, Lizenzen, Audio (H). **Einzige Endfreigabe** an Lord und main. |
+| Bild-QS | „Bilder und Animationen streng prüfen“ | A Vorschau, B Modell-Optik, D Animation und Griffe, F VFX, Waffen (Visierlinie, Ego-Texturschärfe) |
+| Bau-/Welt-QS | „Bauen und Welt streng prüfen“ | C Blöcke und Zerstörung, E Welt, POIs, Möbel und Stationen (Form, Kollision nach Form, 04d) |
+| Code-QS | „Code und Spielablauf streng prüfen“ | G Code, PRs, Tests, Spielstände, Leistung (10d/10e, 143 FPS), Beta-Befunde |
+
+**Ablauf**
+1. Der Lieferant gibt mit QS_CHECK.md ab. Ohne die Datei geht die Abgabe ungeprüft zurück, das gilt für jede QS gleich.
+2. Die Fach-QS prüft ihren Bereich und schickt den Befund an den Lieferanten **und** an die Ober-QS.
+3. Berührt eine Abgabe mehrere Bereiche, etwa Kamin = Bau plus Bild, prüft jede zuständige QS ihren Teil. **Die strengere Sicht gilt.**
+4. Bei Widerspruch zwischen Fach-QS entscheidet die Ober-QS, und die Entscheidung wird hier als Regel nachgetragen.
+5. „FREI“ von einer Fach-QS heißt nur „Fachprüfung bestanden“. An Lord oder main geht etwas erst mit „ENDFREIGABE Ober-QS“.
+6. Lord bekommt Befunde und Freigaben nur von der Ober-QS, kurz und ohne Fachsprache.
+
+**Einheitliche Befundform** (für jede QS, eine Zeile je Punkt)
+`[QS-Bereich] <Gegenstand> (<Commit/Ordner>): FREI | GESPERRT | UNGEPRÜFT (QS_CHECK fehlt)`
+`P0/P1/P2 <Befund> – <Bild/Datei, Stelle> – <Messwert> – <Soll laut Liste/Master-Zeile>`
+- P0: kaputt oder gefährlich (Absturz, Datenverlust, Lizenzbruch). P1: gesperrt. P2: nachliefern, sperrt nicht.
+- Jeder Befund nennt die Prüflistenzeile oder Master-Zeile. Geschmacksurteile ohne Maßstab gibt es nicht.
+- Messwerte immer gleich erheben: Helligkeit als Mittel-RGB im Ausschnitt, Farbe R/G und B/G, Lautheit ebur128.
+
+**Gemeinsame Maßstäbe (verbindlich für alle QS)**
+- Schattenseite ≥ 35 % der Lichtseite. Solange das Szenenlicht des TA das nicht schafft: Objekt ≥ Bodenschatten derselben Szene, der Rest ist Licht-P1 beim TA.
+- Neutralgrau ±8 % (R/G, B/G). Farben nach docs/OPTIK_BUDGET.md.
+- Ego-Waffe ≤ 100k Dreiecke (montierte Teile). Weltwaffe LOD1 50 %, LOD2 15 %. Reduzieren nur als letztes Mittel.
+- Platzhalter dürfen rein, wenn sie im Board und im Katalog „Platzhalter“ heißen. Ihr Material darf trotzdem nicht wie Plastik oder ohne Struktur aussehen.
+- Rote Lizenzteile nur privat und in LIZENZ_ROT.txt. Fehlt Herkunft, ist die Abgabe gesperrt.
 
 ## A. Jede Vorschau (Lord 17:57)
 
