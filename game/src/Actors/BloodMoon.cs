@@ -25,12 +25,44 @@ public enum BloodMoonPhase : byte { None, Warning, Night }
 /// Beginn und Ende aus der Weltuhr, Gruppenstufe, Wellenbudget, Höchstzahl gleichzeitiger Gegner, Ersatzspawns.
 /// Reine Logik ohne Szene, damit die Nacht ohne Grafik geprüft werden kann. Alle Zahlen sind Startwerte für die Balance.
 /// </summary>
+/// <summary>Einstellbare Werte des Blutmonds (10c: Startwerte für die Balance). Datei data/blutmond.json, überschreibbar im Benutzerordner.</summary>
+public sealed class BloodMoonSettings
+{
+    public int Interval = 7;            // Tage zwischen zwei Nächten
+    public int Window = 1;              // Zufallsfenster ± Tage
+    public int WarnHour = 18, StartHour = 22, EndHour = 4;
+    public float ReplaceDistance = 140f;   // weiter weg = abgehängt → Ersatzspawn näher am Spieler
+    public int BudgetBase = 12, BudgetPerLevel = 3, BudgetMax = 400;
+    public int AliveBase = 8, AliveLevelDivisor = 2, AliveMax = 64;
+    public float WaveNextFraction = 0.25f;  // nächste Welle, wenn die laufende auf diesen Anteil geschrumpft ist
+    public int KillsPerLevel = 40, QuestsPerLevel = 2;
+    public float ToughnessMaxBonus = 1f; public int ToughnessFullLevel = 40;
+    public float SpawnMinDistance = 38f, SpawnMaxDistance = 60f;
+}
+
 public static class BloodMoon
 {
-    public const int Interval = 7;          // Tage zwischen zwei Nächten
-    public const int Window = 1;            // Zufallsfenster ± Tage
-    public const int WarnHour = 18, StartHour = 22, EndHour = 4;
-    public const float ReplaceDistance = 140f;   // weiter weg = abgehängt → Ersatzspawn näher am Spieler
+    public static BloodMoonSettings S = new();
+    public static int Interval => S.Interval;
+    public static int Window => S.Window;
+    public static int WarnHour => S.WarnHour;
+    public static int StartHour => S.StartHour;
+    public static int EndHour => S.EndHour;
+    public static float ReplaceDistance => S.ReplaceDistance;
+
+    /// <summary>Werte aus JSON laden (fehlende Felder behalten den Startwert). Gibt eine Meldung bei Fehlern zurück.</summary>
+    public static string Load(string json)
+    {
+        try
+        {
+            var s = System.Text.Json.JsonSerializer.Deserialize<BloodMoonSettings>(json, new System.Text.Json.JsonSerializerOptions { IncludeFields = true, ReadCommentHandling = System.Text.Json.JsonCommentHandling.Skip, AllowTrailingCommas = true });
+            if (s == null) return "leer";
+            if (s.Interval < 1 || s.Window < 0 || s.Window >= s.Interval || s.AliveMax < 1 || s.BudgetMax < 1 || s.AliveLevelDivisor < 1) return "ungültige Werte";
+            S = s;
+            return null;
+        }
+        catch (Exception e) { return e.Message; }
+    }
 
     /// <summary>Nächste Nacht nach einem Tag: Intervall plus Zufallsfenster, deterministisch aus Seed und Tag.</summary>
     public static int ScheduleAfter(ulong seed, int afterDay)
@@ -43,16 +75,16 @@ public static class BloodMoon
     public static int First(ulong seed) => ScheduleAfter(seed, -1);
 
     /// <summary>Gruppenstufe aus überlebten Tagen, Kills und erledigten Aufträgen (Solo; im Koop später Mittel der Gruppe).</summary>
-    public static int GroupLevel(int day, int kills, int questsDone) => 1 + day + kills / 40 + questsDone / 2;
+    public static int GroupLevel(int day, int kills, int questsDone) => 1 + day + kills / Math.Max(1, S.KillsPerLevel) + questsDone / Math.Max(1, S.QuestsPerLevel);
 
     /// <summary>Gegner der ganzen Nacht.</summary>
-    public static int Budget(int gl) => Math.Min(400, 12 + gl * 3);
+    public static int Budget(int gl) => Math.Min(S.BudgetMax, S.BudgetBase + gl * S.BudgetPerLevel);
     /// <summary>Höchstens gleichzeitig aktive Gegner (10c: Blutmond getrennt budgetiert).</summary>
-    public static int MaxAlive(int gl) => Math.Min(64, 8 + gl / 2);
+    public static int MaxAlive(int gl) => Math.Min(S.AliveMax, S.AliveBase + gl / S.AliveLevelDivisor);
     /// <summary>Wellengröße; die nächste Welle beginnt, wenn die laufende auf ein Viertel geschrumpft ist.</summary>
     public static int WaveSize(int gl) => MaxAlive(gl);
     /// <summary>Zähigkeit nach Gruppenstufe.</summary>
-    public static float Toughness(int gl) => 1f + MathF.Min(1f, gl / 40f);
+    public static float Toughness(int gl) => 1f + S.ToughnessMaxBonus * MathF.Min(1f, gl / (float)Math.Max(1, S.ToughnessFullLevel));
 
     public static int DayOf(double gameMinutes) => (int)Math.Floor(gameMinutes / 1440.0);
     public static double HourOf(double gameMinutes) => (gameMinutes % 1440.0) / 60.0;
@@ -108,7 +140,7 @@ public static class BloodMoon
         }
         int ws = WaveSize(s.GroupLevel);
         int waveCap = Math.Min(s.Budget, s.Wave * ws);
-        if (s.Spawned >= waveCap && s.Spawned < s.Budget && alive <= ws / 4)
+        if (s.Spawned >= waveCap && s.Spawned < s.Budget && alive <= (int)(ws * S.WaveNextFraction))
         {
             s.Wave++;
             waveCap = Math.Min(s.Budget, s.Wave * ws);
