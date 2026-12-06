@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.11.0";
+    public const string Version = "M2-0.12.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -439,6 +439,7 @@ public partial class Main : Node3D
         foreach (var s in _w.Settlements) { var st = BuildingFactory.Build(_w, s, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         foreach (var bk in _w.Bunkers) { var st = BunkerFactory.Build(_w, bk, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         for (int bi = 0; bi < _w.Bridges.Count; bi++) { var st = BridgeFactory.Build(_w, _w.Bridges[bi], _structs.Count, bi); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
+        { var st = RoadPropFactory.Build(_w, _structs.Count); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); RoadPropFactory.AddSignFaces(_w, _worldRoot); }
         GD.Print($"Gebäude und Bunker: {_structs.Sum(x => x.Pieces.Count)} Bauteile, {_iw.All.Count} bewegliche Objekte, {_w.Bunkers.Count} Bunker, {swB.ElapsedMilliseconds} ms");
 
         _env = new EnvController();

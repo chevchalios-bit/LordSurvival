@@ -122,7 +122,7 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-1.5";
+    public const string GeneratorVersion = "ls-gen-1.6";
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
@@ -382,6 +382,7 @@ public sealed partial class WorldGen
         BunkerGen.Generate(this, new Rng(SeedHash ^ 0xB0B0B0));
         PlanInteriors();
         QuestGen.Generate(this, new Rng(SeedHash ^ 0x0A0F7A));
+        PlaceRoadProps(new Rng(SeedHash ^ 0x51611E));
         WriteSettlementReport();
         WriteBunkerReport();
         Log.AppendLine($"Aufträge (Kapitel 09): {Boards.Count} Aushänge, {Quests.Count} Aufträge · " + string.Join(", ", Quests.GroupBy(q => q.Type).Select(g => $"{g.Key} {g.Count()}")));

@@ -19,7 +19,7 @@ public sealed partial class WorldGen
     private int _rm;                           // Knoten je Achse
     private float[] _rcBase;                   // Grundkosten je Knoten (Querneigung, Rand)
     private short[] _rcTown;                   // Ort am Knoten (+1), 0 = frei
-    private byte[] _rcRoad;                    // 0 frei, 1 Straße, 2 Autobahn
+    private byte[] _rcRoad;                    // 0 frei, 1 Straße, 2 Autobahn, 3 Umfeld der Autobahn
     private float[] _rcH;                      // Geländehöhe am Knoten
     private float[] _rcNear;                   // Abstand zum nächsten Ortsrand (negativ = im Ort)
 
@@ -161,9 +161,12 @@ public sealed partial class WorldGen
 
     // ---------------------------------------------------------------- Autobahn
 
+    /// <summary>Anschlussstellen der Autobahn (für Leitplankenlücken und Ausfahrtschilder).</summary>
+    public readonly List<AutobahnExit> Exits = new();
+
     private Road BuildAutobahn(Rng r, Settlement city)
     {
-        for (int attempt = 0; attempt < 6; attempt++)
+        for (int attempt = 0; attempt < 16; attempt++)
         {
             float ang = r.Range(0, MathF.Tau);
             var dir = new Vector2(MathF.Cos(ang), MathF.Sin(ang));
@@ -226,6 +229,7 @@ public sealed partial class WorldGen
                 MarkRoad(ramp, 1);
             }
             RouteRoad(join, s.Pos, RoadClass.Bundesstrasse, r, null, s, ab.Name + " Zubringer");
+            Exits.Add(new AutobahnExit { Road = ab, Index = bk, Side = side, Town = s.Name });
         }
     }
 
@@ -267,9 +271,35 @@ public sealed partial class WorldGen
             foreach (var o in Settlements) if (o != s && p.DistanceTo(o.Pos) < o.Radius + 25) return;
             road2.Points.Add(p);
         }
+        // nicht neben der Autobahn herführen; kreuzen nur steil (sonst wäre die Brücke zu lang und die Dämme lägen auf der Autobahn)
+        for (int k = 0; k < road2.Points.Count; k++)
+        {
+            float d = NearestAutobahn(road2.Points[k], out var adir);
+            if (d > WidthOf(RoadClass.Autobahn) / 2 + 40f) continue;
+            var t = (road2.Points[Math.Min(k + 1, road2.Points.Count - 1)] - road2.Points[Math.Max(k - 1, 0)]).Normalized();
+            if (MathF.Abs(t.Cross(adir)) < 0.7f) return;
+        }
         FinishProfile(road2);
         Roads.Add(road2);
         MarkRoad(road2, 1);
+    }
+
+    /// <summary>Abstand zur nächsten Autobahn und deren Richtung dort (float.MaxValue ohne Autobahn).</summary>
+    private float NearestAutobahn(Vector2 p, out Vector2 dir)
+    {
+        float best = float.MaxValue; dir = Vector2.Right;
+        foreach (var ab in Roads)
+        {
+            if (ab.Class != RoadClass.Autobahn) continue;
+            for (int k = 0; k < ab.Points.Count - 1; k++)
+            {
+                var a = ab.Points[k]; var d = ab.Points[k + 1] - a; float l2 = MathF.Max(d.LengthSquared(), 1e-4f);
+                float t = Math.Clamp((p - a).Dot(d) / l2, 0, 1);
+                float dist = p.DistanceTo(a + d * t);
+                if (dist < best) { best = dist; dir = d.Normalized(); }
+            }
+        }
+        return best;
     }
 
     // ---------------------------------------------------------------- Wegsuche
@@ -320,6 +350,8 @@ public sealed partial class WorldGen
         path[0] = from; path[^1] = to;
         float tol = cls == RoadClass.Autobahn ? 45f : cls <= RoadClass.Umgehung ? 14f : 8f;
         path = Simplify(path, tol);
+        float rmin = cls switch { RoadClass.Autobahn => 320f, RoadClass.Bundesstrasse => 110f, RoadClass.Landstrasse => 55f, _ => 0f };
+        if (rmin > 0) path = EnforceRadius(path, rmin, cls == RoadClass.Autobahn ? 45f : 0f, sa, sb);
         int it = cls == RoadClass.Autobahn ? 4 : cls <= RoadClass.Landstrasse ? 3 : 2;
         for (int k = 0; k < it; k++) path = Chaikin(path);
         var road = new Road { Class = cls, Width = WidthOf(cls), Overgrown = cls == RoadClass.Pfad, Name = name };
@@ -383,6 +415,7 @@ public sealed partial class WorldGen
                 if (cls == RoadClass.Autobahn && _rcNear[nb] < 70f) c += (_rcNear[nb] < 30f ? 400f : 60f) * len;   // Abstand zu allen Orten
                 byte rd = _rcRoad[nb];
                 if (rd == 2 && cls != RoadClass.Autobahn) c *= 8f;                       // Autobahn nur kreuzen, nie mitbenutzen
+                else if (rd == 3 && cls != RoadClass.Autobahn) c *= 5f;                  // Umfeld: auf kurzem Weg (rechtwinklig) queren
                 else if (rd == 1 && cls != RoadClass.Autobahn) c *= cls <= RoadClass.Bundesstrasse ? 0.55f : 0.4f;
                 float ng = g[cur] + c;
                 if (ng >= g[nb]) continue;
@@ -411,7 +444,18 @@ public sealed partial class WorldGen
                 int i = (int)MathF.Round((p.X + Half) / RG), j = (int)MathF.Round((p.Y + Half) / RG);
                 if (i < 0 || j < 0 || i >= _rm || j >= _rm) continue;
                 int idx = j * _rm + i;
-                _rcRoad[idx] = Math.Max(_rcRoad[idx], v);
+                _rcRoad[idx] = v == 2 ? (byte)2 : _rcRoad[idx] == 3 ? (byte)3 : Math.Max(_rcRoad[idx], v);
+                if (v != 2) continue;
+                // Umfeld der Autobahn (3): teuer zu durchqueren, so wird sie möglichst rechtwinklig gekreuzt und nicht begleitet
+                for (int dj = -3; dj <= 3; dj++)
+                    for (int di = -3; di <= 3; di++)
+                    {
+                        int ii = i + di, jj = j + dj;
+                        if (ii < 0 || jj < 0 || ii >= _rm || jj >= _rm) continue;
+                        var c = new Vector2(-Half + ii * RG, -Half + jj * RG);
+                        int id2 = jj * _rm + ii;
+                        if (_rcRoad[id2] != 2 && c.DistanceTo(p) <= 42f) _rcRoad[id2] = 3;
+                    }
             }
         }
     }
@@ -437,6 +481,46 @@ public sealed partial class WorldGen
         Rec(0, p.Count - 1);
         var res = new List<Vector2>();
         for (int k = 0; k < p.Count; k++) if (keep[k]) res.Add(p[k]);
+        return res;
+    }
+
+    /// <summary>
+    /// Mindestradius je Klasse: Ecken, die zu eng aufeinander folgen, als dass die Glättung einen Bogen mit diesem Radius
+    /// einpassen könnte, werden entfernt (Sehne statt Haarnadel), solange die Sehne keinen fremden Ort schneidet.
+    /// </summary>
+    private List<Vector2> EnforceRadius(List<Vector2> p, float rmin, float placeMargin, Settlement sa, Settlement sb)
+    {
+        var res = new List<Vector2>(p);
+        var fixedPts = new HashSet<Vector2>();
+        for (int guard = 0; guard < 400 && res.Count > 2; guard++)
+        {
+            int worst = -1; float worstRatio = 1f;
+            for (int k = 1; k < res.Count - 1; k++)
+            {
+                if (fixedPts.Contains(res[k])) continue;
+                var d0 = res[k] - res[k - 1]; var d1 = res[k + 1] - res[k];
+                float th = MathF.Abs(d0.AngleTo(d1));
+                if (th < 0.02f) continue;
+                // Chaikin nähert eine quadratische Kurve zwischen den Kantenmitten an: Tangentenlänge = halbe kürzere Kante
+                float lHalf = MathF.Min(d0.Length(), d1.Length()) * 0.5f;
+                float need = rmin * MathF.Tan(MathF.Min(th, 3.0f) / 2);
+                float ratio = lHalf / need;
+                if (ratio < worstRatio) { worstRatio = ratio; worst = k; }
+            }
+            if (worst < 0) break;
+            var a = res[worst - 1]; var b = res[worst + 1];
+            bool ok = true;
+            int steps = Math.Max(2, (int)(a.DistanceTo(b) / 16f));
+            for (int t = 1; t < steps && ok; t++)
+            {
+                var q = a.Lerp(b, t / (float)steps);
+                var st = SettlementAt(q.X, q.Y, placeMargin);
+                if (st != null && st != sa && st != sb) ok = false;
+                if (MathF.Abs(q.X) > Half - 60f || MathF.Abs(q.Y) > Half - 60f) ok = false;
+            }
+            if (ok) res.RemoveAt(worst);
+            else fixedPts.Add(res[worst]);
+        }
         return res;
     }
 
@@ -583,7 +667,9 @@ public sealed partial class WorldGen
                 if (sP < halfSpan + 4f || sP > total - halfSpan - 4f) continue;   // zu nah am Straßenende: keine Rampe möglich
                 InsertAt(road, sP - halfSpan); InsertAt(road, sP); InsertAt(road, sP + halfSpan);
 
-                float deck = shared?.DeckY ?? hA + 6.8f;
+                // benachbarte Brücken (Dämme überlagern sich): gleiche Fahrbahnhöhe, solange die Durchfahrtshöhe reicht
+                var neighbour = shared == null ? Bridges.Where(x => x.Center.DistanceTo(p) < 160f).OrderBy(x => x.Center.DistanceTo(p)).FirstOrDefault() : null;
+                float deck = shared?.DeckY ?? (neighbour != null && neighbour.DeckY >= hA + 6.3f && neighbour.DeckY <= hA + 8f ? neighbour.DeckY : hA + 6.8f);
                 float g = MaxGrade(road.Class) * 0.95f;
                 float s = 0;
                 for (int k = 0; k < road.Points.Count; k++)
@@ -640,9 +726,46 @@ public sealed partial class WorldGen
         _approachSet = new HashSet<int>();
         foreach (var r in Roads.Where(x => x.Spans.Count > 0)) StampRoad(r, true);
         _approachSet = null;
+        // Plattenenden zuletzt exakt auf Fahrbahnhöhe setzen: keine Stufe, egal welche Straße hier zuletzt geprägt hat
+        foreach (var r in Roads.Where(x => x.Spans.Count > 0)) FlushDeckEnds(r);
     }
 
     private HashSet<int> _approachSet;   // im Rampen-Durchgang bereits gesetzte Punkte (höchster Damm gewinnt)
+
+    private void FlushDeckEnds(Road road)
+    {
+        float hw = road.Width * 0.5f;
+        var best = new Dictionary<int, (float d, float h)>();   // je Punkt zählt die nächste Stelle der Fahrbahn
+        foreach (var (s0, s1) in road.Spans)
+            foreach (var (from, to) in new[] { (s0 - 8f, s0 + 4f), (s1 - 4f, s1 + 8f) })
+                for (float sAt = from; sAt <= to; sAt += 1f)
+                {
+                    float acc = 0;
+                    for (int k = 0; k < road.Points.Count - 1; k++)
+                    {
+                        float l = road.Points[k].DistanceTo(road.Points[k + 1]);
+                        if (acc + l < sAt) { acc += l; continue; }
+                        float t = Math.Clamp((sAt - acc) / MathF.Max(l, 1e-4f), 0, 1);
+                        var q = road.Points[k].Lerp(road.Points[k + 1], t);
+                        float hq = road.Heights[k] + (road.Heights[k + 1] - road.Heights[k]) * t - 0.05f;
+                        int ci = (int)MathF.Round((q.X + Half) / Cell), cj = (int)MathF.Round((q.Y + Half) / Cell);
+                        int rr = (int)MathF.Ceiling((hw + 0.5f) / Cell);
+                        for (int dj = -rr; dj <= rr; dj++)
+                            for (int di = -rr; di <= rr; di++)
+                            {
+                                int i = ci + di, j = cj + dj;
+                                if (i < 0 || j < 0 || i >= N || j >= N) continue;
+                                var p = new Vector2(-Half + i * Cell, -Half + j * Cell);
+                                float d = p.DistanceTo(q);
+                                if (d > hw + 0.5f) continue;
+                                int key = j * N + i;
+                                if (!best.TryGetValue(key, out var e) || d < e.d) best[key] = (d, hq);
+                            }
+                        break;
+                    }
+                }
+        foreach (var (key, (_, h)) in best) _h[key] = h;
+    }
 
     private void StampRoad(Road road, bool approachesOnly)
     {

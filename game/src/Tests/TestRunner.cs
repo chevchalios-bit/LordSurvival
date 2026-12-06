@@ -56,6 +56,7 @@ public static class TestRunner
         Run(DeepComplexes);
         Run(RoadNetwork);
         Run(TownLayouts);
+        Run(RoadFurniture);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -436,6 +437,69 @@ public static class TestRunner
     }
 
     // Kapitel 01a: Straßennetz mit Rangordnung, alles stimmig verbunden (Prüfregel über mehrere Seeds)
+    private static void RoadFurniture()
+    {
+        var parts = new List<string>();
+        var problems = new List<string>();
+        foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            var props = w.RoadProps;
+            int Cnt(PropKind k) => props.Count(p => p.Kind == k);
+            foreach (var ab in w.Roads.Where(x => x.Class == RoadClass.Autobahn))
+            {
+                foreach (var end in new[] { ab.Points[0], ab.Points[^1] })
+                {
+                    int blocks = props.Count(p => p.Kind == PropKind.Betonsperre && p.Pos.DistanceTo(end) < 25f);
+                    int wr = props.Count(p => p.Kind == PropKind.Wrack && p.Pos.DistanceTo(end) < 25f);
+                    if (blocks < 6 || wr < 3) problems.Add($"{seed}: Autobahnende ohne Sperre ({blocks} Blöcke, {wr} Wracks)");
+                }
+                float len = 0; for (int k = 1; k < ab.Points.Count; k++) len += ab.Points[k - 1].DistanceTo(ab.Points[k]);
+                float rail = props.Where(p => p.Kind == PropKind.Leitplanke).Sum(p => p.Len);
+                float wall = props.Where(p => p.Kind == PropKind.Mittelwand).Sum(p => p.Len);
+                if (rail < 2 * len * 0.75f) problems.Add($"{seed}: Leitplanken nur {rail / (2 * len):P0}");
+                if (wall < len * 0.97f) problems.Add($"{seed}: Mittelwand nur {wall / len:P0}");
+            }
+            foreach (var p in props)
+            {
+                float g = w.Height(p.Pos.X, p.Pos.Y);
+                if (p.Kind is PropKind.Leitplanke or PropKind.Mittelwand && MathF.Abs(g - p.Y) > 0.35f) problems.Add($"{seed}: {p.Kind} schwebt/versinkt {g - p.Y:0.00} m bei {p.Pos.X:0},{p.Pos.Y:0} Brücke {(w.Bridges.Count > 0 ? w.Bridges.Min(b => b.Center.DistanceTo(p.Pos)) : -1):0} Anschl {(w.Exits.Count > 0 ? w.Exits.Min(e => e.Road.Points[e.Index].DistanceTo(p.Pos)) : -1):0} Rd {w.DistanceToRoad(p.Pos, out var nr):0.0} {nr?.Name}");
+                if (p.Kind == PropKind.Leitplanke)
+                    foreach (var ramp in w.Roads.Where(x => x.Class == RoadClass.Rampe))
+                    {
+                        float d = float.MaxValue;
+                        for (int k = 0; k < ramp.Points.Count - 1; k++)
+                        {
+                            var a = ramp.Points[k]; var ab2 = ramp.Points[k + 1] - a;
+                            float t = Math.Clamp((p.Pos - a).Dot(ab2) / MathF.Max(ab2.LengthSquared(), 1e-4f), 0, 1);
+                            d = MathF.Min(d, p.Pos.DistanceTo(a + ab2 * t));
+                        }
+                        if (d < ramp.Width / 2 + 0.3f) { problems.Add($"{seed}: Leitplanke sperrt Rampe bei {p.Pos.X:0},{p.Pos.Y:0}"); break; }
+                    }
+                if (p.Kind is PropKind.Ortsschild or PropKind.Ausfahrtschild)
+                {
+                    float dr = w.DistanceToRoad(p.Pos, out var near);
+                    if (near != null && dr < near.Width / 2 + 0.3f && MathF.Abs(w.Height(p.Pos.X, p.Pos.Y) - p.Y) < 2f) problems.Add($"{seed}: {p.Kind} „{p.Text.Replace('\n', ' ')}“ steht auf {near.Name} d={dr:0.0} bei {p.Pos.X:0},{p.Pos.Y:0}");
+                    if (w.Obstacles.Find(p.Pos.X, p.Pos.Y, 0.3f) >= 0) problems.Add($"{seed}: {p.Kind} in einem Gebäude");
+                }
+            }
+            foreach (var s in w.Settlements.Where(x => x.Type is SettlementType.City or SettlementType.Town or SettlementType.Village))
+                if (!props.Any(p => p.Kind == PropKind.Ortsschild && p.Text == s.Name)) problems.Add($"{seed}: kein Ortsschild für {s.Name}");
+            foreach (var e in w.Exits)
+                if (props.Count(p => p.Kind == PropKind.Ausfahrtschild && p.Text.EndsWith(e.Town)) < 2) problems.Add($"{seed}: Anschluss {e.Town} ohne zwei Ausfahrtschilder");
+            foreach (var ab in w.Roads.Where(x => x.Class == RoadClass.Autobahn))
+                for (int k = 1; k < ab.Points.Count - 1; k++)
+                {
+                    var d0 = (ab.Points[k] - ab.Points[k - 1]); var d1 = (ab.Points[k + 1] - ab.Points[k]);
+                    float turn = MathF.Abs(d0.AngleTo(d1)) * 180 / MathF.PI;
+                    if (turn > 16f) problems.Add($"{seed}: Knick {turn:0}° bei {ab.Points[k].X:0},{ab.Points[k].Y:0} k={k}/{ab.Points.Count} l={d0.Length():0}/{d1.Length():0}");
+                }
+            parts.Add($"{seed}: {Cnt(PropKind.Leitplanke)} Leitplanken, {Cnt(PropKind.Ortsschild)} Ortsschilder, {Cnt(PropKind.Ausfahrtschild)} Ausfahrtschilder, {Cnt(PropKind.Wrack)} Wracks");
+        }
+        Check("Straßenausstattung über 5 Seeds: Leitplanken, Mittelwand, Sperren, Orts- und Ausfahrtschilder", problems.Count == 0,
+            problems.Count == 0 ? string.Join("; ", parts) : string.Join("; ", problems.Where(x => x.Contains("Knick")).Concat(problems).Take(40)) + $" ({problems.Count} Befunde)");
+    }
+
     private static void RoadNetwork()
     {
         var parts = new List<string>();
@@ -553,7 +617,7 @@ public static class TestRunner
                             if (acc + l >= sAt) { float t = (sAt - acc) / l; q = r.Points[k].Lerp(r.Points[k + 1], t); hq = r.Heights[k] + (r.Heights[k + 1] - r.Heights[k]) * t; break; }
                             acc += l;
                         }
-                        if (MathF.Abs(w.Height(q.X, q.Y) - (hq - 0.05f)) > 0.12f) problems.Add($"{seed}: Stufe am Brückenende {w.Height(q.X, q.Y) - hq:0.00} m");
+                        if (MathF.Abs(w.Height(q.X, q.Y) - (hq - 0.05f)) > 0.12f) problems.Add($"{seed}: Stufe am Brückenende {w.Height(q.X, q.Y) - hq:0.00} m ({r.Name}, {r.Class}, bei {q.X:0},{q.Y:0}, Spans {r.Spans.Count}, Brücken nah {w.Bridges.Count(b => b.Center.DistanceTo(q) < 150)}, Abstand Brücken {string.Join("/", w.Bridges.Select(b => b.Center.DistanceTo(q)).Where(d => d < 200).Select(d => d.ToString("0")))})");
                     }
             bypass += roads.Count(r => r.Class == RoadClass.Umgehung);
             ramps += roads.Count(r => r.Class == RoadClass.Rampe);
