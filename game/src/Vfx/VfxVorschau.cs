@@ -63,6 +63,7 @@ public partial class VfxVorschau : Node3D
             () => { Look(new Vector3(-0.5f, 1.4f, 3.6f), new Vector3(-0.5f, 0.6f, 1.2f)); Abbau(); _wait = 6; Shot("04_abbau_splitter_staub"); },
             () => { Abbau(); _wait = 25; Shot("05_abbau_nach_0_4s"); },
             () => { Look(new Vector3(-1.6f, 1.6f, 4f), new Vector3(-1.4f, 0.6f, 1.2f)); _vfx.Break(new Vector3(-1.4f, 0.6f, 1.3f), Surface.Concrete, 1.4f); _vfx.Break(new Vector3(-3.2f, 0.6f, 1.3f), Surface.Wood, 1.2f); _wait = 10; Shot("06_bauteil_bricht"); },
+            () => { BloodRow(); Look(new Vector3(0.75f, 1.3f, 5.2f), new Vector3(0.75f, 0.95f, 2.6f)); _wait = 4; Shot("07_blut_am_koerper"); },
             () => GetTree().Quit(),
         };
     }
@@ -126,16 +127,23 @@ public partial class VfxVorschau : Node3D
         AddChild(body);
     }
 
-    private MultiMeshInstance3D MakeZombie(Vector3 at)
+    /// <summary>Vier Zombies mit wachsender Blutmenge (0, 0,3, 0,6, 0,95) über INSTANCE_CUSTOM.a.</summary>
+    private void BloodRow()
+    {
+        float[] b = { 0f, 0.3f, 0.6f, 0.95f };
+        for (int k = 0; k < 4; k++) MakeZombie(new Vector3(-0.9f + k * 1.1f, 0, 2.6f), VfxGore.Pack(0, b[k]), k % 2);
+    }
+
+    private MultiMeshInstance3D MakeZombie(Vector3 at, float gore = 0f, int variant = 0)
     {
         try
         {
             var set = ZombieVatSet.Load();
             if (set == null) return null;
-            var v = set.Variants[0];
+            var v = set.Variants[Math.Min(variant, set.Variants.Count - 1)];
             var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = v.Lods[0].Mesh, InstanceCount = 1 };
             mm.SetInstanceTransform(0, new Transform3D(Basis.Identity.Scaled(Vector3.One * v.Norm), at));
-            mm.SetInstanceCustomData(0, new Color(set.ClipOf(v, "idle"), 0.4f, 0.3f, 0));
+            mm.SetInstanceCustomData(0, new Color(set.ClipOf(v, "idle"), 0.4f, 0.3f, gore));
             var mi = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = v.Lods[0].Mat };
             AddChild(mi);
             // Kollision für Strahlen: grobe Kapsel (Zombies liegen später auf eigener Ebene)
