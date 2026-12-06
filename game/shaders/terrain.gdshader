@@ -182,8 +182,10 @@ void fragment() {
 		float nd = mix(1.0, 0.2, puddle) * (1.0 - snow_m * 0.8) * (1.0 - road_m) * (1.0 - rock_m);
 		vec3 wn = normalize(wnrm + vec3(s_n.x, 0.0, s_n.y) * nd);
 		NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
-		AO = mix(1.0, s_ao, (1.0 - road_m) * (1.0 - snow_m));
-		AO_LIGHT_AFFECT = 0.3;
+		// Scan-AO steht für Hohlräume unter Blattgröße: dunkelt Sonne und Himmelslicht gleich ab. Mit 0,3 nur im Schatten
+		// wirkte, fiel der Bodenschatten auf Laub auf 22 % (QS-Maß ≥ 35 %).
+		AO = mix(1.0, s_ao, 0.8 * (1.0 - road_m) * (1.0 - snow_m));
+		AO_LIGHT_AFFECT = 1.0;
 	} else {
 		NORMAL_MAP = texture(detail_normal, wpos.xz * 0.35).rgb;
 		NORMAL_MAP_DEPTH = mix(0.9, 0.2, puddle) * (1.0 - snow_m * 0.6);
