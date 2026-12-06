@@ -6,7 +6,7 @@ using LordSurvival.Actors;
 
 namespace LordSurvival.World;
 
-public enum BShape : byte { Block, Platte, Wand, Halbblock, Treppe, Schraege, Fenster, Balken, Saeule, Gelaender, Tuerrahmen, Dachfirst }
+public enum BShape : byte { Block, Platte, Wand, Halbblock, Treppe, Schraege, Fenster, Balken, Saeule, Gelaender, Tuerrahmen, Dachfirst, Kaminoeffnung, Schornstein }
 public enum BMat : byte { Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton }
 
 /// <summary>Eigenes Bauteil (gespeichert): Rasterzelle 1 m, Form, Material, Drehung, Zustand.</summary>

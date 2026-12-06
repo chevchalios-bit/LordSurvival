@@ -69,6 +69,8 @@ public static class TestRunner
         Run(CraftTest);
         Run(BuildTest);
         Run(BlockCatalogTest);
+        Run(SeatingTest);
+        Run(FireplaceTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
         Run(DamageStageTest);
@@ -2413,5 +2415,116 @@ public static class TestRunner
         bool pass = furnOk && furniture > 0 && crates >= w.Houses.Count && crossed && partitions > 0 && doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0 && slept && woke && sleepers > 0 && sleepers == pop.Sleepers && upper > 0 && upper == pop.UpperSleepers && upperOk;
         Check("Zombies betreten Häuser: Fenster, Tür einschlagen, wieder hinaus; nie in Wänden; Gebäudeschläfer", pass,
             $"{w.Houses.Count} Häuser, {openings} Öffnungen, Öffnungen gültig {doorsOk}; Fenster: drinnen nach {tWin:0.0} s, Angriff {attacked}; Tür: {hits} Schläge, gebrochen nach {tBreak:0.0} s, drinnen {inside2}; hinaus und Angriff {left}; Bilder in Wänden {bad}; Schläfer ruhen {slept}, wachen auf {woke}, in Häusern einer Kleinstadt {sleepers}, davon oben {upper} (gültig {upperOk}); Innenwände {partitions} in {multi} Häusern, Weg durch {h3.RoomCount} Räume {crossed}; Möbel {furniture} (gültig {furnOk}), Behälter {crates}");
+    }
+
+    // Board M2-28 (Master v18 04d/08): Sitzmöbel nutzbar. Sitzplätze auf Hausmöbeln, Front zum Raum, Plätze auf Sofas, freie Sitzplätze.
+    private static void SeatingTest()
+    {
+        var problems = new List<string>();
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        int sofas = 0, seats = 0, faced = 0, inside = 0, slotsOk = 0, others = 0, othersRefused = 0;
+        foreach (var b in w.Houses)
+            foreach (var f in b.Furniture)
+            {
+                var c = f.Rect.GetCenter();
+                var top = new Vector3(c.X, b.GroundY + f.H, c.Y);
+                bool ok = Seating.FindHouseSeat(w, top, out var s);
+                if (!Seating.ByName.ContainsKey(f.Name)) { others++; if (!ok) othersRefused++; continue; }
+                sofas++;
+                if (!ok) { problems.Add($"Haus {b.HouseId}: {f.Name} nicht nutzbar"); continue; }
+                seats++;
+                var rc = b.RoomRect(b.RoomOf(c)).GetCenter();
+                if (s.Forward.Dot(new Vector3(rc.X - s.Foot.X, 0, rc.Y - s.Foot.Z)) > 0) faced++;
+                if (f.Rect.Grow(0.05f).HasPoint(new Vector2(s.Foot.X, s.Foot.Z)) && b.Interior.HasPoint(new Vector2(s.Foot.X, s.Foot.Z))) inside++;
+                if (s.Eye < 1.0f || s.Eye > 1.4f || MathF.Abs(s.Foot.Y - b.GroundY) > 0.01f) problems.Add($"Haus {b.HouseId}: Augenhöhe {s.Eye:0.00}");
+                // Sofa: Treffer links und rechts ergeben verschiedene Plätze
+                bool alongX = f.Rect.Size.X >= f.Rect.Size.Y;
+                var dl = alongX ? new Vector3(f.Rect.Size.X * 0.45f, 0, 0) : new Vector3(0, 0, f.Rect.Size.Y * 0.45f);
+                Seating.SeatOn(b, f, top - dl, b.GroundY, out var sl);
+                Seating.SeatOn(b, f, top + dl, b.GroundY, out var sr);
+                if (sl.Foot.DistanceTo(sr.Foot) > Seating.PlaceWidth) slotsOk++;
+            }
+        // Treffer neben dem Möbel oder in der Luft: kein Sitzplatz
+        var h0 = w.Houses.FirstOrDefault(h => h.Furniture.Any(f => f.Name == "Sofa"));
+        bool air = h0 != null && !Seating.FindHouseSeat(w, new Vector3(h0.Furniture.First(f => f.Name == "Sofa").Rect.GetCenter().X, h0.GroundY + 2.4f, h0.Furniture.First(f => f.Name == "Sofa").Rect.GetCenter().Y), out _);
+        // frei gesetzte Sitzplätze (Fab-Stühle, Parkbänke)
+        var seating = new Seating();
+        seating.Register(new Seat(new Vector3(10, 0, 10), 0, SeatKind.Stuhl, Seating.SeatHeight(SeatKind.Stuhl)));
+        bool extra = seating.FindExtra(new Vector3(10.1f, 0.5f, 10f), out var se) && se.Kind == SeatKind.Stuhl && !seating.FindExtra(new Vector3(13, 0.5f, 10), out _);
+        bool clips = Seating.AnimClip(SeatKind.Sofa) == "sitzen_sofa" && Enum.GetValues<SeatKind>().All(k => Seating.SeatHeight(k) is > 0.35f and < 0.7f);
+        if (sofas == 0) problems.Add("keine Sitzmöbel in der Welt");
+        if (faced != seats) problems.Add($"Blick zur Wand: {seats - faced}");
+        if (inside != seats) problems.Add($"Fußpunkt außerhalb: {seats - inside}");
+        if (slotsOk != seats) problems.Add($"Sofaplätze: {slotsOk}/{seats}");
+        if (othersRefused != others) problems.Add("Nicht-Sitzmöbel nutzbar");
+        if (!air) problems.Add("Sitzen in der Luft");
+        if (!extra) problems.Add("freie Sitzplätze");
+        if (!clips) problems.Add("Clipnamen/Sitzhöhen");
+        Check("Sitzmöbel (M2-28): Sitzplatz je Möbel, Blick in den Raum, Plätze auf dem Sofa, freie Sitzplätze, Animationsnamen", problems.Count == 0,
+            problems.Count == 0 ? $"{seats} Sitzmöbel in {w.Houses.Count} Häusern nutzbar, {others} andere Möbel abgelehnt" : string.Join("; ", problems.Take(6)));
+    }
+
+    // Board M2-29 (Master v18 04d/08): Kamin als Station wie das Lagerfeuer, Kaminöffnung und Schornstein als Formblöcke, Einrasten, Zug, Wärme.
+    private static void FireplaceTest()
+    {
+        var problems = new List<string>();
+        // Station: Bausatz an der Werkbank, Rezepte des Lagerfeuers, Brennstoff
+        var kit = Craft.All.FirstOrDefault(r => r.Out.id == Fireplace.Kit);
+        if (kit == null || kit.Station != StationKind.Werkbank || !Craft.Kits.TryGetValue(Fireplace.Kit, out var kk) || kk != StationKind.Kamin || Craft.KitOf(StationKind.Kamin) != Fireplace.Kit) problems.Add("Bausatz/Station");
+        if (!Craft.IsFire(StationKind.Kamin) || Craft.RecipeKind(StationKind.Kamin) != StationKind.Lagerfeuer || !Craft.Accepts(StationKind.Kamin).Contains("holz")) problems.Add("Feuerstation");
+        var inv = new Inventory(); var known = new HashSet<string>();
+        var km = new StationState { Kind = StationKind.Kamin };
+        inv.Add("kochtopf", 1); inv.Add("holz", 3); inv.Add("brunnenwasser", 1);
+        Craft.Deposit(km, inv, "kochtopf"); Craft.Deposit(km, inv, "holz");
+        float fuel0 = Craft.FuelMinutes(km);
+        string eq = Craft.Enqueue(km, Craft.Get("abkochen"), inv, known);
+        Craft.Tick(km, Craft.Get("abkochen").Minutes + 1f);
+        if (eq != null || km.Output.GetValueOrDefault("wasser") != 1 || Craft.FuelMinutes(km) >= fuel0) problems.Add("Kochen am Kamin: " + eq);
+        if (Craft.Enqueue(km, Craft.Get("brett"), inv, known) == null) problems.Add("Werkbankrezept am Kamin");
+        // Wärme: brennt → warm in der Nähe, kalt in der Ferne; aus → keine Wärme; Kamin wärmt weiter als Lagerfeuer
+        km.X = 0; km.Y = 0; km.Z = 0; km.Burn = 10;
+        var lf = new StationState { Kind = StationKind.Lagerfeuer, Burn = 10 };
+        var cold = new StationState { Kind = StationKind.Kamin };
+        if (Fireplace.Warmth(km, new Vector3(1, 0, 0)) < 0.99f || Fireplace.Warmth(km, new Vector3(10, 0, 0)) > 0 || Fireplace.Warmth(cold, Vector3.Zero) > 0
+            || Fireplace.Warmth(km, new Vector3(4, 0, 0)) <= Fireplace.Warmth(lf, new Vector3(4, 0, 0))) problems.Add("Wärme");
+        // Formblöcke: vorne offen, oben offen, Schacht hohl
+        bool Solid(int sh, int rot, Vector3 p) => Blocks.Shapes[sh].Any(pt => { var (a, b) = Blocks.BoxWorld(pt, Vector3.Zero, rot); return p.X > a.X && p.X < b.X && p.Y > a.Y && p.Y < b.Y && p.Z > a.Z && p.Z < b.Z; });
+        int op = (int)Fireplace.OpeningShape, ch = (int)Fireplace.ChimneyShape;
+        for (int rot = 0; rot < 4; rot++)
+        {
+            var n = Fireplace.OpeningNormal(rot);
+            var front = new Vector3(0.5f, 0.4f, 0.5f) + n * 0.4f;
+            var back = new Vector3(0.5f, 0.4f, 0.5f) - n * 0.45f;
+            if (Solid(op, rot, front) || !Solid(op, rot, back) || Solid(op, rot, new Vector3(0.5f, 0.5f, 0.5f)) || Solid(op, rot, new Vector3(0.5f, 0.9f, 0.5f) - n * 0.0f)) problems.Add($"Kaminöffnung Drehung {rot}");
+            if (Solid(ch, rot, new Vector3(0.5f, 0.5f, 0.5f)) || !Solid(ch, rot, new Vector3(0.05f, 0.5f, 0.5f))) problems.Add($"Schornstein Drehung {rot}");
+        }
+        if (Fireplace.OpeningNormal(0) != new Vector3(0, 0, -1) || Fireplace.OpeningNormal(1) == Fireplace.OpeningNormal(0)) problems.Add("Öffnungsrichtung");
+        // Bauen: Öffnung + 2 Schornsteine zieht, Deckel oben verschließt; Bausatz rastet ein
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var bb = new BaseBuilder(w, 995);
+        var binv = new Inventory();
+        binv.Add("bau_ziegel_kaminoeffnung", 1); binv.Add("bau_ziegel_schornstein", 2); binv.Add("bau_ziegel_block", 1);
+        int y0 = (int)MathF.Ceiling(w.BedrockY) + 20;
+        string e1 = bb.TryPlace((70, y0, 70), BShape.Kaminoeffnung, BMat.Ziegel, 1, true, binv);
+        string e2 = bb.TryPlace((70, y0 + 1, 70), BShape.Schornstein, BMat.Ziegel, 1, false, binv);
+        string e3 = bb.TryPlace((70, y0 + 2, 70), BShape.Schornstein, BMat.Ziegel, 1, false, binv);
+        var d1 = Fireplace.Draft(bb.Recs, (70, y0, 70));
+        var st = new StationState { Kind = StationKind.Kamin, X = 70.2f, Y = y0, Z = 69.0f };
+        string note = Fireplace.Snap(bb, st);
+        var n1 = Fireplace.OpeningNormal(1);
+        bool snapped = note != null && MathF.Abs(st.X - (70.5f + n1.X * 0.08f)) < 0.01f && MathF.Abs(st.Z - (70.5f + n1.Z * 0.08f)) < 0.01f && Fireplace.OpeningAt(bb.Recs, st) != null
+                       && new Vector3(MathF.Sin(st.Yaw), 0, MathF.Cos(st.Yaw)).DistanceTo(n1) < 0.01f;
+        string e4 = bb.TryPlace((70, y0 + 3, 70), BShape.Block, BMat.Ziegel, 0, false, binv);
+        var d2 = Fireplace.Draft(bb.Recs, (70, y0, 70));
+        var far = new StationState { Kind = StationKind.Kamin, X = 80, Y = y0, Z = 80 };
+        bool farFree = Fireplace.Snap(bb, far) == null && far.X == 80;
+        var plan = Fireplace.BlockPlan(2, 3);
+        if (e1 != null || e2 != null || e3 != null || e4 != null) problems.Add($"Bauen: {e1 ?? e2 ?? e3 ?? e4}");
+        if (d1 != (2, true) || d2.draws) problems.Add($"Zug {d1} / {d2}");
+        if (!snapped) problems.Add($"Einrasten ({st.X:0.00}, {st.Z:0.00}, {note})");
+        if (!farFree) problems.Add("Einrasten ohne Öffnung");
+        if (plan.Count != 4 || plan[0].shape != BShape.Kaminoeffnung || plan.Skip(1).Any(p => p.shape != BShape.Schornstein)) problems.Add("Bauplan");
+        Check("Kamine (M2-29): Station wie Lagerfeuer, Kaminöffnung und Schornstein als Formblöcke, Einrasten, Rauchabzug, Wärme", problems.Count == 0,
+            problems.Count == 0 ? $"Kochen und Brennstoff wie Lagerfeuer; Schornstein {d1.height} m zieht, mit Deckel nicht; Bausatz rastet ein ({note})" : string.Join("; ", problems.Take(6)));
     }
 }

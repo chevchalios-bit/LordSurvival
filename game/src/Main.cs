@@ -45,6 +45,7 @@ public partial class Main : Node3D
     private (int active, int done) _smokeQuest = (-1, 0);
     private bool _dialogOpen;
     private Interactable _lookInteract;
+    private readonly Seating _seats = new();   // Sitzmöbel (Board M2-28, World/Seating.cs)
     private readonly Random _rnd = new();
     private readonly FrameStats _frames = new(1200);
     private readonly Stopwatch _simWatch = new();
@@ -1515,6 +1516,7 @@ public partial class Main : Node3D
         if (!_playing || _paused) return;
         float dt = (float)delta;
         _frames.Add(delta * 1000.0);
+        _seats.Update(_player);   // Aufstehen bei Bewegung (M2-28)
         int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
         if (_measuring && delta * 1000.0 > FrameStats.BudgetMs)
         {
@@ -1650,7 +1652,8 @@ public partial class Main : Node3D
 
     private void BeginSearch()
     {
-        int id = LookContainer(out _);
+        int id = LookContainer(out var lookAt);
+        if (_seats.Use(_player, _w, id, lookAt)) return;   // Hinsetzen/Aufstehen (M2-28)
         if (id == -2) { TakeBackpack(_lookBackpack); return; }
         if (id == -3) { Interact(_lookInteract); return; }
         if (id < 0) { if (WaterInReach()) FillBottle(); return; }
@@ -2777,7 +2780,7 @@ public partial class Main : Node3D
             if (st.Removed || st.Queue.Count == 0) continue;
             foreach (var o in Craft.Tick(st, minutes))
             {
-                var r = Craft.All.First(x => x.Out.id == o.id && x.Station == st.Kind);
+                var r = Craft.All.First(x => x.Out.id == o.id && x.Station == Craft.RecipeKind(st.Kind));
                 if (st.Kind == StationKind.Schmiede && r.Category is "Werkzeug" or "Waffen") LearnByPractice();
             }
             UpdateStationLight(i);
@@ -2858,14 +2861,14 @@ public partial class Main : Node3D
             sb.Append("Herstellen aus dem Rucksack. Läuft nebenbei weiter, auch unterwegs.\n");
         }
         sb.Append($"\nGepäck {inv.Mass:0.0}/{inv.Capacity:0} kg");
-        var cats = Craft.All.Where(r => r.Station == st.Kind && (r.Knowledge == null || _known.Contains(r.Knowledge))).Select(r => r.Category).Distinct().ToList();
+        var cats = Craft.All.Where(r => r.Station == Craft.RecipeKind(st.Kind) && (r.Knowledge == null || _known.Contains(r.Knowledge))).Select(r => r.Category).Distinct().ToList();
         if (_craftFilter != null && !cats.Contains(_craftFilter)) _craftFilter = null;
         if (cats.Count > 1)
         {
             buttons.Add(((_craftFilter == null ? "▸ " : "") + "Filter: alle", () => { _craftFilter = null; OpenCraft(idx); }));
             foreach (var c in cats) { string cc = c; buttons.Add(((_craftFilter == c ? "▸ " : "") + $"Filter: {c}", () => { _craftFilter = cc; OpenCraft(idx); })); }
         }
-        foreach (var r in Craft.All.Where(r => r.Station == st.Kind && (_craftFilter == null || r.Category == _craftFilter)))
+        foreach (var r in Craft.All.Where(r => r.Station == Craft.RecipeKind(st.Kind) && (_craftFilter == null || r.Category == _craftFilter)))
         {
             var miss = Craft.Missing(r, inv, _known, 1, st);
             var rr = r;
@@ -2951,11 +2954,12 @@ public partial class Main : Node3D
         if (!_player.Inv.Take(kit, 1)) return;
         float y = _indoors ? _player.GlobalPosition.Y : _w.Height(p.X, p.Z);
         var st = new StationState { Kind = Craft.Kits[kit], X = p.X, Y = y, Z = p.Z, Yaw = MathF.Atan2(-f.X, -f.Z) };
+        string fpNote = Fireplace.Snap(_build, st);   // Kamin rastet in eine Kaminöffnung ein (M2-29)
         _stations.Add(st);
         BuildStation(_stations.Count - 1);
         CloseDialog();
         if (st.Kind == StationKind.Schlafplatz) { _bed = _stations.Count - 1; _hud.Message("Schlafsack ausgelegt. Hier steigst du nach dem Tod wieder ein.", _now, 5); return; }
-        _hud.Message($"{Craft.StationName(st.Kind)} aufgestellt. E zum Benutzen.", _now, 4);
+        _hud.Message(fpNote ?? $"{Craft.StationName(st.Kind)} aufgestellt. E zum Benutzen.", _now, fpNote != null ? 6 : 4);
     }
 
     private void RemoveStation(int idx)
@@ -2979,7 +2983,8 @@ public partial class Main : Node3D
         _metalMat ??= new StandardMaterial3D { AlbedoColor = new Color(0.3f, 0.31f, 0.32f), Metallic = 0.7f, Roughness = 0.45f };
         var pos = new Vector3(st.X, st.Y, st.Z);
         Interactable it;
-        if (st.Kind == StationKind.Lagerfeuer)
+        if (st.Kind == StationKind.Kamin) it = Fireplace.Build(_worldRoot, _iw, st, _build);   // Kamin (M2-29)
+        else if (st.Kind == StationKind.Lagerfeuer)
         {
             it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.12f, 0), new Vector3(0.9f, 0.24f, 0.9f), _ashMat, "Lagerfeuer");
             for (int k = 0; k < 9; k++)
@@ -3034,7 +3039,7 @@ public partial class Main : Node3D
 
     private void UpdateStationLight(int idx)
     {
-        if (!_stationIt.TryGetValue(idx, out var it) || _stations[idx].Kind is not (StationKind.Lagerfeuer or StationKind.Schmiede)) return;
+        if (!_stationIt.TryGetValue(idx, out var it) || _stations[idx].Kind is not (StationKind.Lagerfeuer or StationKind.Schmiede or StationKind.Kamin)) return;
         var l = it.Pivot.GetNodeOrNull<OmniLight3D>("Glut");
         if (l != null) l.LightEnergy = _stations[idx].Queue.Count > 0 ? 1.6f : 0f;
     }

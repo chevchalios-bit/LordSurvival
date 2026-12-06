@@ -36,12 +36,16 @@ public static class Blocks
         new[] { B(0, 0.85f, 0.45f, 1, 0.95f, 0.55f), B(0.45f, 0, 0.45f, 0.55f, 0.85f, 0.55f) },   // Geländer
         new[] { B(0, 0, 0.4f, 0.12f, 1, 0.6f), B(0.88f, 0, 0.4f, 1, 1, 0.6f), B(0.12f, 0.88f, 0.4f, 0.88f, 1, 0.6f) },   // Türrahmen (Durchgang 0,76 × 0,88 je Feld; zwei Felder hoch stapeln)
         new[] { new Part(new Vector3(0, 0, 0), new Vector3(1, 0.5f, 0.5f), true), new Part(new Vector3(0, 0, 0.5f), new Vector3(1, 0.5f, 1), true, true) },   // Dachfirst
+        // Kaminöffnung (Board M2-29, World/Fireplace.cs): Herdplatte, Rückwand, Wangen, Sturz; vorne (−z) offen, oben hinter dem Sturz offen für den Rauch
+        new[] { B(0, 0, 0, 1, 0.1f, 1), B(0, 0.1f, 0.8f, 1, 1, 1), B(0, 0.1f, 0, 0.18f, 1, 0.8f), B(0.82f, 0.1f, 0, 1, 1, 0.8f), B(0.18f, 0.75f, 0, 0.82f, 1, 0.25f) },
+        // Schornstein: hohler Schacht 1 × 1 m, Wangen 0,15 m
+        new[] { B(0, 0, 0, 1, 1, 0.15f), B(0, 0, 0.85f, 1, 1, 1), B(0, 0, 0.15f, 0.15f, 1, 0.85f), B(0.85f, 0, 0.15f, 1, 1, 0.85f) },
     };
 
     /// <summary>Anteil des Materials gegenüber einem vollen Block (Kosten, Masse, Ausbeute).</summary>
-    public static readonly float[] Share = { 1f, 0.5f, 0.5f, 0.5f, 0.75f, 0.5f, 0.6f, 0.25f, 0.25f, 0.25f, 0.45f, 0.5f };
-    public static readonly string[] Keys = { "block", "boden", "wand", "halb", "treppe", "schraege", "fenster", "balken", "saeule", "gelaender", "tuer", "first" };
-    public static readonly string[] Names = { "Block", "Boden/Decke", "Wand", "Halbblock", "Treppe", "Schräge", "Fensterrahmen", "Balken", "Säule", "Geländer", "Türrahmen", "Dachfirst" };
+    public static readonly float[] Share = { 1f, 0.5f, 0.5f, 0.5f, 0.75f, 0.5f, 0.6f, 0.25f, 0.25f, 0.25f, 0.45f, 0.5f, 0.6f, 0.55f };
+    public static readonly string[] Keys = { "block", "boden", "wand", "halb", "treppe", "schraege", "fenster", "balken", "saeule", "gelaender", "tuer", "first", "kaminoeffnung", "schornstein" };
+    public static readonly string[] Names = { "Block", "Boden/Decke", "Wand", "Halbblock", "Treppe", "Schräge", "Fensterrahmen", "Balken", "Säule", "Geländer", "Türrahmen", "Dachfirst", "Kaminöffnung", "Schornstein" };
 
     /// <summary>Punkt der lokalen Zelle drehen (rot × 90° um die Hochachse, um die Zellmitte).</summary>
     public static Vector3 Rotate(Vector3 p, int rot)
