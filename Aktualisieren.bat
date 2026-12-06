@@ -21,14 +21,37 @@ if "%GODOT%"=="" (
   exit /b 1
 )
 echo [2/3] Neue Modelle und Texturen importieren (beim ersten Mal einige Minuten) ...
-"%GODOT%" --headless --path game --import
+rem Godot stuerzt beim Import neuer Schriften manchmal ab (0xC0000005, negativer Fehlercode): bis zu 3 Versuche
+set TRY=0
+:import
+set /a TRY+=1
+"%GODOT%" --headless --verbose --path game --import >"%TEMP%\ls_import.log" 2>&1
+if not "%ERRORLEVEL%"=="0" (
+  echo Import abgebrochen (Code %ERRORLEVEL%), Versuch %TRY% von 3.
+  if %TRY% LSS 3 goto import
+  echo Import ist dreimal abgestuerzt. Protokoll: %TEMP%\ls_import.log
+  pause
+  exit /b 1
+)
 echo [3/3] Code bauen und Spiel exportieren nach builds\LordSurvival.exe ...
 if not exist builds mkdir builds
-"%GODOT%" --headless --path game --export-release "Windows Desktop" "%~dp0builds\LordSurvival.exe"
-if errorlevel 1 (
-  echo Export fehlgeschlagen. Die alte .exe wird umbenannt, Spielen.bat startet dann direkt aus dem Projekt.
-  if exist builds\LordSurvival.exe move /y builds\LordSurvival.exe builds\LordSurvival_alt.exe >nul
+rem alte Exe beiseite legen, damit nie unbemerkt ein alter Stand startet
+if exist builds\LordSurvival.exe move /y builds\LordSurvival.exe builds\LordSurvival_alt.exe >nul
+set TRY=0
+:export
+set /a TRY+=1
+"%GODOT%" --headless --verbose --path game --export-release "Windows Desktop" "%~dp0builds\LordSurvival.exe" >"%TEMP%\ls_export.log" 2>&1
+if not "%ERRORLEVEL%"=="0" (
+  echo Export abgebrochen (Code %ERRORLEVEL%), Versuch %TRY% von 3.
+  if %TRY% LSS 3 goto export
 )
+if not exist builds\LordSurvival.exe (
+  echo Export fehlgeschlagen. Protokoll: %TEMP%\ls_export.log
+  echo Spielen.bat startet dann direkt aus dem Projekt. Bitte die letzten Zeilen des Protokolls an Claude schicken.
+  pause
+  exit /b 1
+)
+for %%F in (builds\LordSurvival.exe) do echo Neue Exe: %%~tF
 echo.
 git log -1 --format="Stand: %%h %%s"
 echo Fertig. Jetzt Spielen.bat starten.
