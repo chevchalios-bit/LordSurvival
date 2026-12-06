@@ -148,7 +148,7 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-1.9";
+    public const string GeneratorVersion = "ls-gen-2.0";
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
@@ -483,6 +483,7 @@ public sealed partial class WorldGen
                 _boxHouse[box] = b.HouseId;
             }
         BunkerGen.Generate(this, new Rng(SeedHash ^ 0xB0B0B0));
+        PlacePonds(new Rng(SeedHash ^ 0x7E1C4));
         PlanInteriors();
         QuestGen.Generate(this, new Rng(SeedHash ^ 0x0A0F7A));
         Trade.Place(this, new Rng(SeedHash ^ 0x7AADE));
