@@ -36,7 +36,7 @@ Alle Kapitel: Das Leistungsziel steigt von 120 auf 143 echte FPS bei 1440p. Das 
 
 10f: Prozedurale Trefferreaktion mit Ragdoll. Zombies wanken, stolpern oder fallen je nach Treffer. Dazu prozedurales Gore und Blut: Zombies verlieren je nach Treffer Körperteile, Bauch und Brust lassen sich aufreißen oder aufschießen.
 
-10e, später: Grafikoptionen Hochskalierung (FSR 2, DLSS inklusive DLSS 5), Kantenglättung, Render-Skalierung und Bildratenbegrenzung, Frame Generation nur als Extra.
+10e, später: Grafikoptionen Hochskalierung (FSR 2, DLSS inklusive DLSS 5), Kantenglättung, Render-Skalierung und Bildratenbegrenzung, G-Sync und VRR, Anzeigemodi, VSync-Arten, Bildwiederholrate, Reflex, HDR und mehrere Monitore, Frame Generation nur als Extra.
 
 12 und 12a: Die Oberfläche orientiert sich sehr stark an Undead Legacy, mit eigenen Grafiken.
 
@@ -693,6 +693,10 @@ Einblendung für Bildzeiten, CPU, GPU soweit messbar, Speicher, Warteschlangen, 
 Grafikoptionen · neu in v18 · später
 
 Erst später umsetzen, nach Absprache mit dem Auftraggeber. Das Einstellungsmenü erhält dann: Hochskalierung mit FSR 2, das Godot mitbringt, und DLSS über eine Streamline-Erweiterung, deren Aufwand vorher geprüft wird. Die DLSS-Erweiterung soll auch DLSS 5 unterstützen. Verfügbarkeit, SDK, Anbindung an Godot und Lizenz werden beim Umsetzen geprüft. Dazu Kantenglättung, Render-Skalierung und eine Bildratenbegrenzung.
+
+Anzeige und Synchronisation · neu in v18 · später
+
+Unterstützung für G-Sync und andere variable Bildwiederholraten (VRR, FreeSync). Anzeigemodus exklusives Vollbild, randloses Fenster oder Fenster. VSync aus, an, adaptiv oder Mailbox. Eine Bildratenbegrenzung knapp unter der Monitorfrequenz, damit G-Sync wirksam bleibt. Wahl von Monitor und Bildwiederholrate bei mehreren Monitoren. NVIDIA Reflex beziehungsweise ein Modus für niedrige Latenz, angebunden wie DLSS über Streamline. HDR-Ausgabe mit Helligkeitsabgleich. Machbarkeit in Godot und Treiberverhalten werden beim Umsetzen geprüft.
 
 Frame Generation · neu in v18 · später
 
