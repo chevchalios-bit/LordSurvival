@@ -5,6 +5,7 @@ using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using LordSurvival.World;
 
 namespace LordSurvival.Save;
 
@@ -71,6 +72,8 @@ public sealed class SaveData
     public List<int> BunkersPopulated = new();
     // M2: Aufträge (Kapitel 09)
     public int QuestActive = -1;
+    // M5: Händler (Bestand, Ankauf je Tag)
+    public List<TraderState> Traders = new();
     // M2-25: Straßenzustand je Abschnitt (Base64, 0..255)
     public string RoadWear;
     public int QuestStage;

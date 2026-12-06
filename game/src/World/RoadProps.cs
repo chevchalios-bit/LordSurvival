@@ -48,6 +48,7 @@ public sealed partial class WorldGen
     {
         float hw = WidthOf(RoadClass.Autobahn) / 2;
         var exits = Exits.Where(e => e.Road == ab).ToList();
+        var ramps = Roads.Where(x => x.Class == RoadClass.Rampe).ToList();
         int n = ab.Points.Count;
         for (int i = 0; i < n - 1; i++)
         {
@@ -72,7 +73,9 @@ public sealed partial class WorldGen
                     var off = side * sg;
                     // Lücke an den Anschlussstellen: dort münden Ein- und Ausfahrt
                     if (exits.Any(e => Math.Abs(e.Index - i) <= 6 && e.Side.Dot(off) > 0)) continue;
-                    RoadProps.Add(new RoadProp { Kind = PropKind.Leitplanke, Pos = m + off * (hw - 0.45f), Y = y, Dir = dir, Len = len, Pitch = pitch });
+                    var railPos = m + off * (hw - 0.45f);
+                    if (ramps.Any(rp => DistToPolyline(railPos, rp) < rp.Width / 2 + 0.8f)) continue;   // nie quer über eine Rampe
+                    RoadProps.Add(new RoadProp { Kind = PropKind.Leitplanke, Pos = railPos, Y = y, Dir = dir, Len = len, Pitch = pitch });
                 }
             }
         }

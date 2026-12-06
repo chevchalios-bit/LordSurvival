@@ -166,7 +166,7 @@ public sealed partial class WorldGen
 
     private Road BuildAutobahn(Rng r, Settlement city)
     {
-        for (int attempt = 0; attempt < 16; attempt++)
+        for (int attempt = 0; attempt < 64; attempt++)
         {
             float ang = r.Range(0, MathF.Tau);
             var dir = new Vector2(MathF.Cos(ang), MathF.Sin(ang));
@@ -181,7 +181,9 @@ public sealed partial class WorldGen
             }
             var a = Edge(-dir, off + r.Range(-200, 200));
             var b = Edge(dir, off + r.Range(-200, 200));
-            if (SettlementAt(a.X, a.Y, 150) != null || SettlementAt(b.X, b.Y, 150) != null) continue;
+            // Endpunkte frei von Orten; nach vielen Versuchen genügt ein kleinerer Abstand
+            float clear = attempt < 24 ? 150f : attempt < 48 ? 90f : 50f;
+            if (SettlementAt(a.X, a.Y, clear) != null || SettlementAt(b.X, b.Y, clear) != null) continue;
             var road = RouteRoad(a, b, RoadClass.Autobahn, r, null, null, "A " + (2 + r.Int(0, 9)) * 10);
             if (road != null) return road;
         }

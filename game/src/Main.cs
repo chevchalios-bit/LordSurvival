@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.19.0";
+    public const string Version = "M2-0.20.0";
 
     private Hud _hud;
     private WorldGen _w;
@@ -283,6 +283,14 @@ public partial class Main : Node3D
             await Shot("wald", edge.Value, 1.7f, edge.Value + new Vector2(90, 0), 0.1f);
             await Shot("wald_nah", edge.Value + new Vector2(70, 0), 1.7f, edge.Value + new Vector2(100, 8), 0.3f);
         }
+        // Handelsposten (M5): Stand mit Theke, Schild und Händler
+        if (_w.Traders.Count > 0)
+        {
+            var tr = _w.Traders.FirstOrDefault(t => _w.Settlements[t.Settlement].Type == SettlementType.Town) ?? _w.Traders[0];
+            var fwd = new Vector2(MathF.Sin(tr.Yaw), MathF.Cos(tr.Yaw));
+            var side = new Vector2(fwd.Y, -fwd.X);
+            await Shot("handel", tr.P2 + fwd * 7.5f + side * 2.5f, 1.7f, tr.P2 + fwd * 0.3f, 0.12f);
+        }
         if (OS.GetCmdlineUserArgs().Contains("--nur-gebaeude")) { GetTree().Quit(); return; }
         // 1) Autobahnbrücke von der unterquerenden Straße aus, dazu von der Seite
         if (_w.Bridges.Count > 0)
@@ -421,7 +429,15 @@ public partial class Main : Node3D
         GD.Print($"RAUCHTEST M2: Wand nach {hits} Schlägen {(wall.Alive ? "steht" : "zerstört")}, danach Einsturz {collapsed} Teile, Ort jetzt {st.Pieces.Count(pc => !pc.Alive)} zerstört, Neuaufbau läuft {st.Busy}");
 
         // e) Graben
+        // freie, flache Stelle ohne Straße, Gebäude und Bäume in Schlagrichtung suchen
         var dig = new Vector3(_spawn.X + 25, 0, _spawn.Y + 25);
+        for (int k = 0; k < 200; k++)
+        {
+            float dx = 25 + (k % 10) * 9f, dz = 25 + (k / 10) * 9f;
+            float x = _spawn.X + dx, z = _spawn.Y + dz;
+            if (_w.RoadMask(x, z) > 0.01f || _w.RoadMask(x, z - 2) > 0.01f || _w.Obstacles.Find(x, z, 5f) >= 0 || _w.Slope(x, z) > 0.3f || _w.Forest(x, z) > 0.15f || _w.SettlementAt(x, z, 5f) != null) continue;
+            dig = new Vector3(x, 0, z); break;
+        }
         dig.Y = _w.Height(dig.X, dig.Z) + 0.2f;
         await Teleport(dig);
         _player.Inv.Add("spitzhacke", 1);
@@ -532,6 +548,26 @@ public partial class Main : Node3D
             AcceptQuest(q2);
             UpdateQuest(_player.GlobalPosition);
             GD.Print($"RAUCHTEST M2: Auftrag {qb.Id} ({qb.Type}) Aushang offen {dlg}, Gut {cargo.State}, Stufe nach Aufnahme {stage}, erledigt {_quests.Done.Contains(qb.Id)}, Last {before:0.0} → {after:0.0} kg (Gut ab, Belohnung dazu), Gut abgegeben {_player.Inv.Count("auftragsgut") == 0}, zweiter Auftrag {q2.Id} ({q2.Type}) aktiv {_quests.Active == q2.Id}, Dialog zu {!_hud.Dialog.Visible}");
+            // h2) Handelsposten: Theke vorhanden, Dialog öffnet tagsüber, Kauf mit Marken, nachts geschlossen
+            if (_w.Traders.Count > 0)
+            {
+                var tr = _w.Traders[0];
+                var desk = _iw.All.FirstOrDefault(i => i.Kind == IKind.Trader && i.Tag == tr.Id);
+                double keepMin = _clock.GameMinutes;
+                _clock.GameMinutes = Math.Floor(_clock.GameMinutes / 1440) * 1440 + 10 * 60;
+                int m0 = _player.Inv.Count(Trade.Currency);
+                _player.Inv.Add(Trade.Currency, 200);
+                OpenTrader(tr.Id);
+                bool tdlg = _hud.Dialog.Visible;
+                var tst = _traders[tr.Id];
+                var cheap = tst.Stock.Where(kv => kv.Value > 0).OrderBy(kv => Trade.SellPrice(tr, kv.Key)).First().Key;
+                string err = Trade.Buy(tr, tst, _player.Inv, cheap);
+                CloseDialog();
+                _clock.GameMinutes = Math.Floor(_clock.GameMinutes / 1440) * 1440 + 22 * 60;
+                bool closed = !Trade.IsOpen(_clock.GameMinutes);
+                _clock.GameMinutes = keepMin;
+                GD.Print($"RAUCHTEST M5: {tr.Name} in {tr.Place}, Theke {desk != null}, Dialog {tdlg}, Kauf {cheap} {(err ?? "ok")}, Marken {m0 + 200} → {_player.Inv.Count(Trade.Currency)}, nachts geschlossen {closed}");
+            }
             // i) Gebäudeauftrag mit Stufe: Wächter erscheinen beim Annähern, alle besiegen → erfüllt
             var qg = _w.Quests.Where(q => q.AtBuilding && q.Type == QuestType.Raeumen && _quests.IsOpen(q)).OrderByDescending(q => q.Tier).First();
             AbandonQuest(q2);
@@ -656,6 +692,7 @@ public partial class Main : Node3D
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
         _containers.Clear(); _looted.Clear(); _discovered.Clear(); _kills = 0;
+        _traders = _w.Traders.Select(_ => new TraderState()).ToList();
         _iw = new InteractWorld(); _quests = new QuestLog(); _dialogOpen = false; _hud.HideDialog(); _hud.SetQuest(null); _structs.Clear(); _bunkersFound.Clear(); _bunkersPopulated.Clear();
         var swB = Stopwatch.StartNew();
         foreach (var s in _w.Settlements) { var st = BuildingFactory.Build(_w, s, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
@@ -678,6 +715,7 @@ public partial class Main : Node3D
 
         _hordes = new HordeDirector(_w, _w.SeedHash, _clock.TotalHours);
         _sim = new ZombieSim(_w, _hordes);
+        foreach (var t in _w.Traders) _sim.SafeZones.Add((t.P2, Trader.SafeRadius));   // Schutzgebiete der Handelsposten
         _houseDoor = new Interactable[_w.Houses.Count];
         foreach (var it in _iw.All) if (it.Kind == IKind.Door && it.Bunker < 0 && it.Tag >= 0 && it.Tag < _houseDoor.Length) _houseDoor[it.Tag] = it;
         _sim.DoorPassable = h => _houseDoor[h] == null || _houseDoor[h].State != 0;
@@ -1216,6 +1254,7 @@ public partial class Main : Node3D
         d.BunkersFound = _bunkersFound.ToList();
         d.Powered = _iw.Powered.ToList();
         d.BunkersPopulated = _bunkersPopulated.ToList();
+        d.Traders = _traders.ToList();
         d.QuestActive = _quests.Active; d.QuestStage = _quests.Stage; d.QuestAccepted = _quests.AcceptedHours; d.QuestSpawned = _quests.Spawned;
         d.QuestProgress = _quests.Progress; d.QuestVisited = _quests.Visited; d.QuestWave = _questWave;
         d.QuestsDone = _quests.Done.ToList(); d.QuestsFailed = _quests.Failed.ToList();
@@ -1410,6 +1449,7 @@ public partial class Main : Node3D
         foreach (var b in d.BunkersFound) _bunkersFound.Add(b);
         foreach (var b in d.BunkersPopulated) _bunkersPopulated.Add(b);
         SyncLocks();
+        if (d.Traders != null && d.Traders.Count == _w.Traders.Count) _traders = d.Traders.ToList();
         // Aufträge: Nummern gelten ebenfalls nur für dieselbe Generatorversion
         int nq = _w.Quests.Count;
         _quests.Active = d.QuestActive >= 0 && d.QuestActive < nq ? d.QuestActive : -1;
@@ -1506,6 +1546,7 @@ public partial class Main : Node3D
             IKind.Switch => it.State == 1 ? "Stromverteiler: Strom ein" : _player.Inv.Count("sicherung") > 0 ? "E: Sicherung einsetzen und Strom einschalten" : "Stromverteiler: Sicherung fehlt",
             IKind.SecDoor => !power ? "Sicherheitstür. Ohne Strom bewegt sie sich nicht." : it.State == 0 ? "E: Sicherheitstür öffnen" : "E: Sicherheitstür schließen",
             IKind.Note => "E: Notiz lesen",
+            IKind.Trader => Trade.IsOpen(_clock.GameMinutes) ? $"E: {it.Text} – handeln" : $"{it.Text} – geschlossen (geöffnet {Trader.OpenHour}–{Trader.CloseHour} Uhr)",
             IKind.Board => $"E: {it.Text} lesen" + (_quests.Active >= 0 && _w.Quests[_quests.Active].Settlement == it.Tag && _quests.Stage == QuestLog.Ready ? " · Auftrag abgeben" : ""),
             IKind.Cargo => _quests.Active == it.Tag ? $"E: {Cap(it.Text)} an dich nehmen" : "Ein verschnürtes Bündel mit Namensschild. Es gehört jemandem.",
             IKind.Device => it.State == 1 ? $"{Cap(it.Text)}: läuft wieder" : _quests.Active == it.Tag ? (HasNeeds(_w.Quests[it.Tag]) ? $"E: {Cap(it.Text)} reparieren" : $"{Cap(it.Text)}: es fehlen {NeedsText(_w.Quests[it.Tag])}") : $"{Cap(it.Text)}, defekt",
@@ -1563,6 +1604,10 @@ public partial class Main : Node3D
                 break;
             case IKind.Board:
                 OpenBoard(it.Tag);
+                break;
+            case IKind.Trader:
+                if (!Trade.IsOpen(_clock.GameMinutes)) { _hud.Message($"Geschlossen. Der Handelsposten öffnet um {Trader.OpenHour} Uhr.", _now, 4); return; }
+                OpenTrader(it.Tag);
                 break;
             case IKind.Cargo:
                 if (_quests.Active != it.Tag) { _hud.Message("Auf dem Schild steht ein Name. Am Aushang im Ort sucht vielleicht jemand danach.", _now, 5); return; }
@@ -1841,6 +1886,40 @@ public partial class Main : Node3D
             buttons.Add(("Schließen", CloseDialog));
         }
         _hud.ShowDialog($"Aushang · {s.Name}", body, buttons);
+        _dialogOpen = true;
+        _player.Frozen = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
+    private List<TraderState> _traders = new();
+
+    /// <summary>Handelsdialog (Kapitel 09 Handel): Kaufen aus dem Bestand, Verkaufen bis zur Ankaufsgrenze.</summary>
+    private void OpenTrader(int id, string note = null)
+    {
+        var t = _w.Traders[id];
+        var st = _traders[id];
+        Trade.Refresh(t, st, _clock.GameMinutes, _w.SeedHash);
+        var inv = _player.Inv;
+        int left = Trade.DailyLimit(t) - st.BoughtToday;
+        int nextDay = (st.Period + 1) * Trade.PeriodDays - Trade.DayOf(_clock.GameMinutes);
+        var sb = new System.Text.StringBuilder();
+        if (note != null) sb.Append(note).Append("\n\n");
+        sb.Append($"{t.Name} · {t.Place} · Stufe {t.Tier}\nDu hast {inv.Count(Trade.Currency)} Tauschmarken. Heute kauft der Händler noch für {left} Marken an. ");
+        sb.Append(nextDay <= 1 ? "Morgen kommt neue Ware." : $"Neue Ware in {nextDay} Tagen.");
+        sb.Append("\nSchutzgebiet: Im Umkreis des Postens greifen keine Befallenen an.");
+        var buttons = new List<(string, Action)>();
+        foreach (var (iid, n) in st.Stock.Where(kv => kv.Value > 0).OrderBy(kv => Trade.SellPrice(t, kv.Key)))
+        {
+            string idc = iid;
+            buttons.Add(($"Kaufen: {Inventory.Defs[iid].Name} – {Trade.SellPrice(t, iid)} Marken (noch {n})", () => { var e = Trade.Buy(t, st, inv, idc); OpenTrader(id, e == null ? $"Gekauft: {Inventory.Defs[idc].Name}." : $"Nicht möglich: {e}."); }));
+        }
+        foreach (var (iid, n) in inv.Items.Where(kv => Trade.Value.ContainsKey(kv.Key) && kv.Value > 0).OrderByDescending(kv => Trade.BuyPrice(t, kv.Key)).ToList())
+        {
+            string idc = iid;
+            buttons.Add(($"Verkaufen: {Inventory.Defs[iid].Name} – {Trade.BuyPrice(t, iid)} Marken (du hast {n})", () => { var e = Trade.Sell(t, st, inv, idc); OpenTrader(id, e == null ? $"Verkauft: {Inventory.Defs[idc].Name}." : $"Nicht möglich: {e}."); }));
+        }
+        buttons.Add(("Schließen", CloseDialog));
+        _hud.ShowDialog($"Handel · {t.Name}", sb.ToString(), buttons);
         _dialogOpen = true;
         _player.Frozen = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;

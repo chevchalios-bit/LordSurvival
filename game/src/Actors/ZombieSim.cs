@@ -53,6 +53,13 @@ public sealed class ZombieSim
     private readonly Stack<List<int>> _listPool = new();
 
     public event Action<int> OnDied;
+    /// <summary>Schutzgebiete der Handelsposten (Kapitel 09 Handel): Befallene betreten sie nicht und greifen dort nicht an.</summary>
+    public readonly List<(Vector2 c, float r)> SafeZones = new();
+    public bool InSafeZone(float x, float z, float margin = 0f)
+    {
+        foreach (var (c, r) in SafeZones) { float dx = x - c.X, dz = z - c.Y; if (dx * dx + dz * dz < (r + margin) * (r + margin)) return true; }
+        return false;
+    }
 
     public ZombieSim(WorldGen w, HordeDirector hordes)
     {
@@ -169,7 +176,18 @@ public sealed class ZombieSim
             int every = lod == 0 ? 1 : lod == 1 ? 4 : 16;
             if ((_tick + i) % every != 0) continue;
             Step(i, dt * every, lod, p, MathF.Sqrt(d2), rnd);
+            // Schutzgebiet: an den Rand zurückschieben
+            foreach (var (c, r) in SafeZones)
+            {
+                float ex = X[i] - c.X, ez = Z[i] - c.Y, e2 = ex * ex + ez * ez;
+                if (e2 >= r * r || BunkerId[i] >= 0) continue;
+                float e = MathF.Sqrt(MathF.Max(e2, 1e-4f));
+                X[i] = c.X + ex / e * r; Z[i] = c.Y + ez / e * r;
+                if (State[i] == ZState.Chase && InSafeZone(p.Pos.X, p.Pos.Z)) { State[i] = ZState.Idle; Timer[i] = 6f; }
+            }
         }
+        // im Schutzgebiet keine Treffer
+        if (SafeZones.Count > 0 && Attacks.Count > 0 && InSafeZone(p.Pos.X, p.Pos.Z)) Attacks.Clear();
     }
 
     private void Step(int i, float dt, byte lod, PlayerSense p, float dist, Random rnd)

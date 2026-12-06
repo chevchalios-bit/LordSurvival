@@ -148,7 +148,7 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-1.8";
+    public const string GeneratorVersion = "ls-gen-1.9";
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
 }
 
@@ -158,6 +158,7 @@ public sealed class WorldConfig
 /// </summary>
 public sealed partial class WorldGen
 {
+    public readonly List<Trader> Traders = new();
     public const float Cell = 2f;
     public readonly WorldConfig Cfg;
     public readonly float Half;
@@ -483,6 +484,8 @@ public sealed partial class WorldGen
         BunkerGen.Generate(this, new Rng(SeedHash ^ 0xB0B0B0));
         PlanInteriors();
         QuestGen.Generate(this, new Rng(SeedHash ^ 0x0A0F7A));
+        Trade.Place(this, new Rng(SeedHash ^ 0x7AADE));
+        Log.AppendLine("Händler: " + string.Join(", ", Traders.Select(t => $"{t.Name} ({t.Place}, Stufe {t.Tier}, Preis ×{t.PriceFactor:0.00})")));
         PlaceRoadProps(new Rng(SeedHash ^ 0x51611E));
         WriteSettlementReport();
         WriteBunkerReport();

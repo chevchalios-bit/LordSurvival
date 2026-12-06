@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using LordSurvival.Actors;
 using LordSurvival.Core;
 
 namespace LordSurvival.World;
@@ -38,6 +39,7 @@ public static class BuildingFactory
             }
         }
         foreach (var bd in w.Boards.Where(x => x.Settlement == si)) Board(st, bd, iw, s);
+        foreach (var tr in w.Traders.Where(x => x.Settlement == si)) Stall(st, tr, iw);
         // Auftragsgut in Gebäuden (Kapitel 09)
         foreach (var q in w.Quests.Where(q => q.Type == QuestType.Bergen && q.TargetSettlement == si && q.AtBuilding))
         {
@@ -51,6 +53,46 @@ public static class BuildingFactory
             dv.Tag = q.Id;
         }
         return st;
+    }
+
+    /// <summary>Handelsposten (Kapitel 09 Handel): Theke unter einem Vordach auf vier Pfosten, Kisten und Säcke, Schild, Händler dahinter.</summary>
+    private static void Stall(Structure st, Trader tr, InteractWorld iw)
+    {
+        var c = tr.Pos; float y = c.Y;
+        var f = new Vector3(MathF.Sin(tr.Yaw), 0, MathF.Cos(tr.Yaw));   // zur Straße
+        var sd = new Vector3(f.Z, 0, -f.X);
+        float yawBox = MathF.Atan2(-sd.Z, sd.X);
+        // Vordach und Pfosten
+        foreach (float a in new[] { -1f, 1f }) foreach (float b in new[] { -1f, 1f })
+            st.BoxYaw(Mat.Wood, c + sd * (a * 2.1f) + f * (b * 1.6f) + Vector3.Up * 1.25f, new Vector3(0.14f, 2.7f, 0.14f), yawBox, y - 0.1f);
+        st.BoxYaw(Mat.Roof, c + Vector3.Up * 2.66f, new Vector3(4.8f, 0.1f, 3.9f), yawBox, y, false);
+        // Rückwand mit Regal, Kisten seitlich
+        st.BoxYaw(Mat.Wood, c - f * 1.55f + Vector3.Up * 1.0f, new Vector3(4.2f, 2.0f, 0.12f), yawBox, y);
+        st.BoxYaw(Mat.Wood, c - f * 1.25f + Vector3.Up * 1.1f, new Vector3(3.6f, 0.06f, 0.45f), yawBox, y, false);
+        st.BoxYaw(Mat.Wood, c - f * 0.6f + sd * 2.6f + Vector3.Up * 0.35f, new Vector3(0.8f, 0.7f, 0.7f), yawBox + 0.2f, y);
+        st.BoxYaw(Mat.Wood, c - f * 0.2f - sd * 2.7f + Vector3.Up * 0.3f, new Vector3(0.7f, 0.6f, 0.6f), yawBox - 0.15f, y);
+        // Theke (Interaktion)
+        var it = iw.Create(st.Root, IKind.Trader, c + f * 0.6f, tr.Yaw, new Vector3(0, 0.5f, 0), new Vector3(2.6f, 1.0f, 0.7f), Art.Wood, tr.Name);
+        it.Tag = tr.Id;
+        // Schild über der Theke
+        var sign = new Node3D { Position = c + f * 1.62f + Vector3.Up * 2.25f, Rotation = new Vector3(0, tr.Yaw, 0) };
+        st.Root.AddChild(sign);
+        sign.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(2.4f, 0.5f, 0.05f), Material = Art.Wood }, VisibilityRangeEnd = 200f });
+        sign.AddChild(new Label3D { Text = "HANDEL", FontSize = 64, PixelSize = 0.0055f, Position = new Vector3(0, 0, 0.035f), Modulate = new Color(0.93f, 0.86f, 0.62f), OutlineSize = 0, Shaded = true, DoubleSided = false, VisibilityRangeEnd = 120f });
+        // Händler hinter der Theke (lebende Figur: gleiches Modell, ruhige Haltung, saubere Kleidung)
+        var npc = new MeshInstance3D { Mesh = TraderFigure(), Position = c - f * 0.45f, Rotation = new Vector3(0, tr.Yaw, 0), VisibilityRangeEnd = 160f };
+        st.Root.AddChild(npc);
+    }
+
+    private static ArrayMesh _traderMesh;
+    private static ArrayMesh TraderFigure()
+    {
+        if (_traderMesh != null) return _traderMesh;
+        _traderMesh = ZombieModel.Build();
+        var m = (ShaderMaterial)_traderMesh.SurfaceGetMaterial(0).Duplicate();
+        m.SetShaderParameter("alive", true);
+        _traderMesh.SurfaceSetMaterial(0, m);
+        return _traderMesh;
     }
 
     /// <summary>Aushang: Holztafel auf zwei Pfosten mit kleinem Dach, Zettel vorn (Kapitel 09).</summary>

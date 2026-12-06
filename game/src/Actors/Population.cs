@@ -156,6 +156,7 @@ public sealed class Population
                     float pdx = x - player.X, pdz = z - player.Z;
                     if (pdx * pdx + pdz * pdz < keepAway * keepAway) continue;
                     if (MathF.Abs(x) > _w.Half - 30 || MathF.Abs(z) > _w.Half - 30) continue;
+                    if (_sim.InSafeZone(x, z, 15f)) continue;   // Handelsposten: Schutzgebiet bleibt frei
                     if (_w.Obstacles.Inside(x, z, 0.5f))
                     {
                         // Gebäudeschläfer: fällt der Punkt in ein begehbares Haus, ruht die Figur dort drinnen

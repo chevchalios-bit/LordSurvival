@@ -3,6 +3,7 @@
 shader_type spatial;
 render_mode cull_back;
 
+uniform bool alive = false;   // lebende Figur (Händler): aufrecht, Arme hängen, saubere Kleidung, gesunde Haut
 varying vec3 mpos;
 varying flat float region;
 varying flat float variant;
@@ -31,7 +32,7 @@ void vertex() {
 	float st = floor(c.b + 0.001);
 	float atk = fract(c.b);
 	variant = c.a;
-	bool dead = st > 3.5;
+	bool dead = st > 3.5 && !alive;
 	bool chase = !dead && mod(st, 2.0) > 0.5;
 	bool sleep = !dead && mod(floor(st / 2.0), 2.0) > 0.5;
 	float fall = dead ? atk : 0.0;
@@ -39,8 +40,9 @@ void vertex() {
 	float vr = c.a * 251.0;
 	float limp = step(0.7, h1(vr + 1.0));            // Hinken: ein Bein schleift
 	float armHang = step(0.75, h1(vr + 2.0));        // ein Arm hängt schlaff
-	float headTilt = (h1(vr + 3.0) - 0.5) * 0.7;
-	float hunch = 0.1 + h1(vr + 4.0) * 0.18 + (chase ? 0.22 : 0.0);
+	float headTilt = alive ? 0.0 : (h1(vr + 3.0) - 0.5) * 0.7;
+	float hunch = alive ? 0.02 : 0.1 + h1(vr + 4.0) * 0.18 + (chase ? 0.22 : 0.0);
+	if (alive) { limp = 0.0; armHang = 0.0; }
 	float stride = (chase ? 0.62 : 0.42) * mv;
 
 	vec3 v = VERTEX, n = NORMAL;
@@ -70,19 +72,19 @@ void vertex() {
 	// Arme: Ellbogen, dann Schulter (vorgestreckt, beim Angriff ausholen)
 	if (part > 6.5) {
 		bool left = part < 8.5;
-		bool hang = (left && armHang > 0.5) || sleep || dead;
+		bool hang = (left && armHang > 0.5) || sleep || dead || alive;
 		float swing = (left ? -sw : sw) * 0.18 * mv;
-		float reach = hang ? 0.15 : (chase ? -1.45 : -1.05 - h1(vr + (left ? 5.0 : 6.0)) * 0.35);
+		float reach = alive ? -0.35 : hang ? 0.15 : (chase ? -1.45 : -1.05 - h1(vr + (left ? 5.0 : 6.0)) * 0.35);
 		float strike = atk > 0.4 ? sin((atk - 0.4) / 0.6 * 3.14159) : 0.0;
 		reach -= strike * 0.9;
-		float elbow = hang ? -0.1 : -0.25 - h1(vr + 7.0) * 0.35;
+		float elbow = alive ? -0.9 : hang ? -0.1 : -0.25 - h1(vr + 7.0) * 0.35;
 		float sway = idle * 0.12;
 		if (part == 8.0 || part == 10.0) rot(v, n, left ? EL_L : EL_R, rx(elbow));
 		float outA = (left ? -0.12 : 0.12) * (1.0 + fall * 7.0);
 		rot(v, n, left ? SH_L : SH_R, rx(reach + swing + sway - fall * 0.6) * rz(outA));
 	}
 	// Kopf
-	if (part == 2.0) rot(v, n, NECK, rz(headTilt + idle * 0.1) * rx(0.15 + sin(ph * 0.5) * 0.08 * mv + (sleep ? 0.55 : 0.0)));
+	if (part == 2.0) rot(v, n, NECK, rz(headTilt + idle * 0.1) * rx((alive ? -0.1 : 0.15) + sin(ph * 0.5) * 0.08 * mv + (sleep ? 0.55 : 0.0)));
 	// Oberkörper beugt und dreht sich mit allem darüber
 	if (part > 0.5 && part < 2.5 || part > 6.5) rot(v, n, WAIST, ry(sw * 0.12 * mv) * rx((hunch + (sleep ? 0.3 : 0.0)) * (1.0 - fall)) * rz(idle * 0.05 + sw * 0.04 * mv));
 	// Hüfte senkt sich beim Gehen, Schläfer sacken zusammen
@@ -129,16 +131,24 @@ void fragment() {
 	vec3 col = rg < 0.5 ? skin : rg < 1.5 ? shirt : rg < 2.5 ? pants : rg < 3.5 ? vec3(0.12, 0.10, 0.09) : rg < 4.5 ? hair : rg < 5.5 ? vec3(0.05, 0.02, 0.02) : coatCol * (fract(region) > 0.7 ? 0.6 : 1.0);
 	float off = fract(variant * 7.13) * 40.0;
 	float n1 = noise3(mpos * 7.0 + off), n2 = noise3(mpos * 14.0 + off * 1.7);
-	// Risse in der Kleidung zeigen Haut, Schmutz von unten, Blut an Mund, Brust und Händen
-	if ((rg > 0.5 && rg < 2.5 || rg > 5.5) && n1 * 0.7 + n2 * 0.3 > 0.74) col = skin * 0.8;
-	float dirt = smoothstep(0.6, 0.0, mpos.y) * 0.45 + n2 * 0.18;
-	col *= 1.0 - dirt * 0.6;
-	float blood = smoothstep(0.62, 0.8, noise3(mpos * 5.0 + off * 2.3)) * (rg < 2.5 ? 1.0 : 0.3);
-	blood = max(blood, rg < 0.5 && mpos.y > 1.55 && mpos.y < 1.64 && mpos.z > 0.06 ? 0.7 : 0.0);
-	col = mix(col, vec3(0.22, 0.03, 0.02), blood * 0.85);
-	// Haut fahl mit dunklen Adern
-	if (rg < 0.5) col *= 0.85 + 0.15 * smoothstep(0.3, 0.7, n2);
-	ALBEDO = col;
-	ROUGHNESS = rg < 0.5 ? 0.6 + blood * -0.3 : 0.9;
-	SPECULAR = 0.3;
+	if (alive) {
+		vec3 lskin = vec3(0.70, 0.55, 0.45);
+		vec3 lc = rg < 0.5 ? lskin : rg < 1.5 ? vec3(0.30, 0.34, 0.26) : rg < 2.5 ? vec3(0.22, 0.21, 0.19) : rg < 3.5 ? vec3(0.12, 0.09, 0.07) : rg < 4.5 ? vec3(0.22, 0.16, 0.11) : rg < 5.5 ? vec3(0.08, 0.05, 0.05) : vec3(0.36, 0.30, 0.22);
+		if (rg > 5.5 && fract(region) > 0.7) lc *= 0.6;
+		ALBEDO = lc * (0.9 + 0.1 * n2);
+		ROUGHNESS = 0.8; SPECULAR = 0.3;
+	} else {
+		// Risse in der Kleidung zeigen Haut, Schmutz von unten, Blut an Mund, Brust und Händen
+		if ((rg > 0.5 && rg < 2.5 || rg > 5.5) && n1 * 0.7 + n2 * 0.3 > 0.74) col = skin * 0.8;
+		float dirt = smoothstep(0.6, 0.0, mpos.y) * 0.45 + n2 * 0.18;
+		col *= 1.0 - dirt * 0.6;
+		float blood = smoothstep(0.62, 0.8, noise3(mpos * 5.0 + off * 2.3)) * (rg < 2.5 ? 1.0 : 0.3);
+		blood = max(blood, rg < 0.5 && mpos.y > 1.55 && mpos.y < 1.64 && mpos.z > 0.06 ? 0.7 : 0.0);
+		col = mix(col, vec3(0.22, 0.03, 0.02), blood * 0.85);
+		// Haut fahl mit dunklen Adern
+		if (rg < 0.5) col *= 0.85 + 0.15 * smoothstep(0.3, 0.7, n2);
+		ALBEDO = col;
+		ROUGHNESS = rg < 0.5 ? 0.6 + blood * -0.3 : 0.9;
+		SPECULAR = 0.3;
+	}
 }

@@ -60,6 +60,7 @@ public static class TestRunner
         Run(RoadWearTest);
         Run(UpperFloors);
         Run(ZombieModelTest);
+        Run(TraderTest);
         Run(StructuralCollapse);
         Run(DiggingAndBunkerBreach);
         Run(BunkerZombies);
@@ -492,6 +493,68 @@ public static class TestRunner
         if (RoadWear.Import(w4, "kaputt!")) problems.Add("defekte Daten angenommen");
         Check("Straßenverschleiß (M2-25): Zeit, Witterung, Klasse, Nutzung, Speichern", problems.Count == 0,
             problems.Count == 0 ? string.Format(De, "{0} Abschnitte, Asphaltpunkte zugeordnet {1}/{2}, Ø Zustand {3:0.00} → 30 Tage klar {4:0.000}, Regen {5:0.000}; Horde 200 × 17 s: +{6:0.0000}", secs.Count, mapped, paved, avg0, avgClear, avgRain, dUse) : string.Join("; ", problems.Take(6)));
+    }
+
+    private static void TraderTest()
+    {
+        // Händler (Kapitel 09 Handel): Standorte, Preise, Bestand, Ankaufsgrenze, Öffnungszeiten, Schutzgebiet, Speichern
+        var problems = new List<string>(); var parts = new List<string>();
+        foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            int towns = w.Settlements.Count(x => x.Type is SettlementType.Town or SettlementType.City);
+            if (w.Traders.Count(t => w.Settlements[t.Settlement].Type is SettlementType.Town or SettlementType.City) != towns) problems.Add($"{seed}: {w.Traders.Count} Händler für {towns} Städte");
+            foreach (var t in w.Traders)
+            {
+                if (w.Obstacles.Inside(t.Pos.X, t.Pos.Z, 2.5f)) problems.Add($"{seed}: {t.Name} steht in einem Gebäude");
+                if (w.DistanceToRoad(t.P2, out var rd) < (rd?.Width ?? 0) / 2 + 2f) problems.Add($"{seed}: {t.Name} steht auf der Straße");
+                if (MathF.Abs(w.Height(t.Pos.X, t.Pos.Z) - t.Pos.Y) > 0.3f) problems.Add($"{seed}: {t.Name} schwebt");
+                foreach (var id in Trade.Value.Keys)
+                    if (Trade.BuyPrice(t, id) >= Trade.SellPrice(t, id)) problems.Add($"{seed}: {id} Ankauf ≥ Verkauf");
+                var a = Trade.RollStock(t, 3, w.SeedHash); var b = Trade.RollStock(t, 3, w.SeedHash); var c = Trade.RollStock(t, 4, w.SeedHash);
+                if (!a.OrderBy(k => k.Key).SequenceEqual(b.OrderBy(k => k.Key))) problems.Add($"{seed}: Bestand nicht reproduzierbar");
+                if (a.OrderBy(k => k.Key).SequenceEqual(c.OrderBy(k => k.Key))) problems.Add($"{seed}: kein Bestandswechsel");
+                if (a.Keys.Any(k => !Inventory.Defs.ContainsKey(k))) problems.Add($"{seed}: unbekannte Ware");
+            }
+            parts.Add($"{seed}: {string.Join(", ", w.Traders.Select(t => $"{t.Place} St.{t.Tier}"))}");
+            if (seed != "LORD-16") continue;
+            // Handel durchspielen
+            var tr = w.Traders[0]; var st = new TraderState(); var inv = new Inventory();
+            Trade.Refresh(tr, st, 8 * 60, w.SeedHash);
+            var ware = st.Stock.Keys.OrderBy(k => Trade.SellPrice(tr, k)).First();
+            string e1 = Trade.Buy(tr, st, inv, ware);   // ohne Marken
+            inv.Add(Trade.Currency, 500);
+            int before = st.Stock[ware];
+            string e2 = Trade.Buy(tr, st, inv, ware);
+            bool bought = e1 != null && e2 == null && inv.Count(ware) == 1 && st.Stock[ware] == before - 1 && inv.Count(Trade.Currency) == 500 - Trade.SellPrice(tr, ware);
+            inv.Add("vorschlaghammer", 10);
+            int sold = 0; string last = null;
+            for (int k = 0; k < 10 && last == null; k++) { last = Trade.Sell(tr, st, inv, "vorschlaghammer"); if (last == null) sold++; }
+            bool limit = last != null && st.BoughtToday <= Trade.DailyLimit(tr) && sold > 0 && sold < 10;
+            Trade.Refresh(tr, st, 8 * 60 + 1440, w.SeedHash);
+            bool newDay = st.BoughtToday == 0 && Trade.Sell(tr, st, inv, "vorschlaghammer") == null;
+            int p0 = st.Period; Trade.Refresh(tr, st, 8 * 60 + 1440 * 3, w.SeedHash);
+            bool restock = st.Period == p0 + 1;
+            bool hours = Trade.IsOpen(8 * 60) && !Trade.IsOpen(22 * 60) && !Trade.IsOpen(3 * 60) && Trade.IsOpen(18 * 60 + 59);
+            // Speichern: Zustand übersteht JSON
+            var json = System.Text.Json.JsonSerializer.Serialize(new List<TraderState> { st }, new System.Text.Json.JsonSerializerOptions { IncludeFields = true });
+            var back = System.Text.Json.JsonSerializer.Deserialize<List<TraderState>>(json, new System.Text.Json.JsonSerializerOptions { IncludeFields = true })[0];
+            bool saved = back.Period == st.Period && back.BoughtToday == st.BoughtToday && back.Stock.Count == st.Stock.Count;
+            // Schutzgebiet: jagender Zombie kommt nicht hinein, greift den Spieler darin nicht an
+            var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8)); sim.SafeZones.Add((tr.P2, Trader.SafeRadius));
+            var rnd = new Random(5);
+            var start = tr.P2 + new Vector2(Trader.SafeRadius + 6f, 0);
+            int z = sim.Spawn(start.X, start.Y, rnd, ZState.Chase);
+            var sense = new ZombieSim.PlayerSense { Pos = new Vector3(tr.Pos.X + 3f, tr.Pos.Y + 1f, tr.Pos.Z), NoiseRadius = 40, SightRadius = 60, Valid = true };
+            float minD = float.MaxValue; int hits = 0;
+            for (int k = 0; k < 120 * 20; k++) { sim.Update(1f / 120f, sense, rnd); minD = MathF.Min(minD, new Vector2(sim.X[z], sim.Z[z]).DistanceTo(tr.P2)); hits += sim.Attacks.Count; }
+            bool zone = minD >= Trader.SafeRadius - 0.05f && hits == 0;
+            if (!(bought && limit && newDay && restock && hours && saved && zone))
+                problems.Add($"Handel: Kauf {bought} ({e1}), Ankaufsgrenze {limit} ({sold} verkauft, {last}), neuer Tag {newDay}, Bestandswechsel {restock}, Öffnungszeit {hours}, Speichern {saved}, Schutzgebiet {zone} (nächster Abstand {minD:0.0} m, Treffer {hits})");
+            else parts.Add($"Handel LORD-16: Kauf ok, {sold} Hämmer bis zur Ankaufsgrenze {Trade.DailyLimit(tr)} Marken, neuer Tag, Bestandswechsel, Öffnungszeit, Speichern, Schutzgebiet (Zombie blieb bei {minD:0.0} m, 0 Treffer)");
+        }
+        Check("Händler über 5 Seeds: Standorte, Preise, Bestand, Ankaufsgrenze, Öffnungszeit, Schutzgebiet, Speichern", problems.Count == 0,
+            problems.Count == 0 ? string.Join("; ", parts) : string.Join("; ", problems.Take(20)));
     }
 
     private static void ZombieModelTest()

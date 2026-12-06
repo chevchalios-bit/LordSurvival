@@ -75,7 +75,10 @@ public static class QuestGen
     };
 
     /// <summary>Belohnungen je Stufe 1–6: Spieler wählt eine davon (Kapitel 09: Belohnungswahl).</summary>
-    public static Reward[] RewardsFor(int tier) => Math.Clamp(tier, 1, MaxTier) switch
+    /// <summary>Jede Belohnung enthält zusätzlich Tauschmarken (Kapitel 09: später Währung), steigend mit der Stufe.</summary>
+    public static Reward[] RewardsFor(int tier) => RewardsBase(tier).Select(rw => new Reward(rw.Label, rw.Items.Append(("marken", 10 + 15 * Math.Clamp(tier, 1, MaxTier))).ToArray())).ToArray();
+
+    private static Reward[] RewardsBase(int tier) => Math.Clamp(tier, 1, MaxTier) switch
     {
         1 => new[]
         {
