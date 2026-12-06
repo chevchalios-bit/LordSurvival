@@ -88,10 +88,17 @@ public sealed class Seating
         return true;
     }
 
+    /// <summary>
+    /// Schalter (Bau-QS Runde 2): Sitzen auf den Generator-Möbeln der Häuser. Aus, solange die Hausmöbel Platzhalter-Kästen sind;
+    /// an, sobald die Fab-Sitzmöbel (Asset-Thread Gruppe 3) in den Häusern stehen. Frei gesetzte Sitzplätze (Register) gelten immer.
+    /// </summary>
+    public static bool HouseFurniture = false;
+
     /// <summary>Sucht das Sitzmöbel unter einem Treffer in den Häusern der Welt.</summary>
     public static bool FindHouseSeat(WorldGen w, Vector3 at, out Seat seat)
     {
         seat = default;
+        if (!HouseFurniture) return false;
         var p = new Vector2(at.X, at.Z);
         foreach (var b in w.Houses)
         {

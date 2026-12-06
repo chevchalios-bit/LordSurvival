@@ -2421,6 +2421,8 @@ public static class TestRunner
     private static void SeatingTest()
     {
         var problems = new List<string>();
+        bool off = !Seating.FindHouseSeat(null, Vector3.Zero, out _);   // Schalter aus: Hausmöbel sind Platzhalter
+        bool hf = Seating.HouseFurniture; Seating.HouseFurniture = true;
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         int sofas = 0, seats = 0, faced = 0, inside = 0, slotsOk = 0, others = 0, othersRefused = 0;
         foreach (var b in w.Houses)
@@ -2460,6 +2462,8 @@ public static class TestRunner
         if (!air) problems.Add("Sitzen in der Luft");
         if (!extra) problems.Add("freie Sitzplätze");
         if (!clips) problems.Add("Clipnamen/Sitzhöhen");
+        Seating.HouseFurniture = hf;
+        if (!off) problems.Add("Hausmöbel-Schalter");
         Check("Sitzmöbel (M2-28): Sitzplatz je Möbel, Blick in den Raum, Plätze auf dem Sofa, freie Sitzplätze, Animationsnamen", problems.Count == 0,
             problems.Count == 0 ? $"{seats} Sitzmöbel in {w.Houses.Count} Häusern nutzbar, {others} andere Möbel abgelehnt" : string.Join("; ", problems.Take(6)));
     }
