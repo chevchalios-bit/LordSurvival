@@ -261,3 +261,12 @@ B18 (20 Seeds, Messwert je Regel) und B20 (ls-gen-1.9/2.0 bit-gleich) nachgewies
 | QS-W3 | P1 | `biome_6_seeds.png`: Gebirgszüge als aufgesetzte Stempel mit dunklem Rand, ohne Vorberge/Erosionstäler; Bäche entspringen meist am Kartenrand statt im Gebirge (Q13 kein Abfluss vom Gebirge); Sonderbiome als runde Flecken | Erosion/Vorland, Quellen im Gebirge nach 01e „Reihenfolge der Entstehung“ |
 | QS-W4 | P2 | Keilförmige Artefakte an Kartenrändern/Ecken | beheben |
 | QS-W5 | P2 | Berg glatt ohne Fels/Grate; Umland sandgelb statt Buchenwald | Fels an Steilhängen, Startbiom erkennbar |
+
+## Stundenprüfung 6.12. 15:20 UTC (main 3331a34, offene PRs #3, #4, #6, #7, #8)
+
+| Nr | Prio | Kapitel / Zeile (v18) | Befund | Korrektur |
+|---|---|---|---|---|
+| QS-B21 | P1 | Vorspann Z. 81, 85; LIZENZEN.md | PR #6 übernimmt nach Lords Auftrag (6.12. 14:23) Waffen aus Lords 7DtD-Mods (Malorian/Rainier aus FO4-/Cyberpunk-Mods, Animationsvorlagen aus Izayo bzw. 7DtD-Grundspiel, rot markiert). v18 Z. 81/85 und LIZENZEN.md („Kein Inhalt aus 7 Days to Die … oder anderen Spielen“) widersprechen | Ausnahme in Master (Koordinator) und LIZENZEN.md festhalten; Liste aller roten Dateien |
+| QS-B22 | P2 | 04c Dreiecksbudget | Malorian 32k, Rainier 38k Dreiecke über Budget | Entscheidung Technical Artist vor Merge |
+| QS-B23 | P2 | Lizenz CC BY | Makarov-Nennung nur in LIZENZEN.md | Im Spiel unter Mitwirkende |
+| QS-A35 | P1 | 02 Spielermodell, 04a | PR #8 Bilder `waffen-W1`: Hände umgreifen Griffe nicht, Finger schweben/durchdringen, Daumen steif | Griffpose je Gegenstand (IK/Fingerkurven), Durchdringungsprüfung |
