@@ -17,7 +17,8 @@ public interface IShapeHost
     /// <summary>Herstellbar (Wissen/Station vorhanden). Unbekannte Formen werden ausgegraut.</summary>
     bool Known(BShape s, BMat m);
     /// <summary>Gemerkte Formen (Favoriten), Index = (int)BShape.</summary>
-    HashSet<int> Favorites { get; }
+    /// <summary>Gemerkte Formen nach Blocks.Key (stabil; Ids verschieben sich bei Katalogänderungen).</summary>
+    HashSet<string> Favorites { get; }
     void Choose(BShape s, BMat m);
     void Close();
 }
@@ -193,10 +194,12 @@ public partial class ShapeMenu : UiWindow
         return p;
     }
 
+    private void ToggleFav(BShape s) { var k = Blocks.Keys[(int)s]; if (!_h.Favorites.Remove(k)) _h.Favorites.Add(k); }
+
     private IEnumerable<int> CatShapes()
     {
         var c = Cats[_cat];
-        return c.name == "Gemerkt" ? Enumerable.Range(0, Blocks.Count).Where(i => _h.Favorites.Contains(i))
+        return c.name == "Gemerkt" ? Enumerable.Range(0, Blocks.Count).Where(i => _h.Favorites.Contains(Blocks.Keys[i]))
             : c.cat == null ? Enumerable.Range(0, Blocks.Count)
             : Enumerable.Range(0, Blocks.Count).Where(i => Blocks.All[i].Cat == c.cat);
     }
@@ -289,13 +292,13 @@ public partial class ShapeMenu : UiWindow
         slot.Set(null, 0);
         slot.Background = s == _shape && m == _mat ? UiStyle.AccentDark : null;
         slot.CountText = n > 0 ? n.ToString() : null;
-        if (_h.Favorites.Contains((int)s)) { slot.Caption = "★"; slot.CaptionTop = true; }
+        if (_h.Favorites.Contains(Blocks.Keys[(int)s])) { slot.Caption = "★"; slot.CaptionTop = true; }
         var d = Blocks.All[(int)s];
         slot.TooltipText = $"{d.Name} · {BaseBuilder.MatName(m)}\n{d.Cat} · {d.Group}" + ((int)s >= Blocks.LegacyCount ? $"\n{d.Units} × Formbausatz" : "") + (kn ? $"\nIm Rucksack: {n}" : "\nNoch nicht herstellbar") + "\nRechtsklick: merken";
         var ss = s; var mm = m;
         slot.Clicked = (sl, mb, _) =>
         {
-            if (mb == MouseButton.Right) { if (!_h.Favorites.Remove((int)ss)) _h.Favorites.Add((int)ss); Refresh(); return; }
+            if (mb == MouseButton.Right) { ToggleFav(ss); Refresh(); return; }
             bool again = _shape == ss && _mat == mm;
             _shape = ss; _mat = mm;
             if (again) Apply(); else Refresh();
@@ -358,7 +361,14 @@ public partial class ShapeMenu : UiWindow
             if (!string.IsNullOrEmpty(SizeText))
             {
                 var f = UiStyle.CondBold;
-                var lines = SizeText.Split('\n');
+                var parts = SizeText.Split('\t');
+                if (parts.Length > 1)   // Unterscheidung gleich großer Formen unten im Fach (Bau-QS 6.12.)
+                {
+                    var bt = new Vector2(5, Size.Y - 7);
+                    DrawStringOutline(f, bt, parts[1], HorizontalAlignment.Left, Size.X - 10, 11, 3, new Color(0, 0, 0, 0.85f));
+                    DrawString(f, bt, parts[1], HorizontalAlignment.Left, Size.X - 10, 11, UiStyle.Accent);
+                }
+                var lines = parts[0].Split('\n');
                 for (int i = 0; i < lines.Length; i++)
                 {
                     var at = new Vector2(5, 14 + i * 13);
@@ -373,6 +383,42 @@ public partial class ShapeMenu : UiWindow
     private static readonly System.Text.RegularExpressions.Regex Deg = new(@"(\d+(?:,\d+)?)\s*°(?:\s*([⅛¼⅜½⅝¾⅞]|\d+[⅛¼⅜½⅝¾⅞]?)(?=[\s,]|$))?");
     /// <summary>Feldbeschriftung: Neigung aus dem Namen (Dachplatten, Rampen), sonst Maß in Blöcken B×H×T.</summary>
     public static string SizeLabel(BShape s)
+    {
+        if (_labels == null) BuildLabels();
+        return _labels[(int)s];
+    }
+
+    private static string[] _labels;
+    /// <summary>Gleiche Grundbeschriftung in einer Kategorie (z. B. Dicke ⅛ gegen ¼, Rand gegen mittig) bekommt die unterscheidenden Wörter aus Blocks.Names als dritte Zeile (Bau-QS 6.12.).</summary>
+    private static void BuildLabels()
+    {
+        var l = new string[Blocks.Count];
+        for (int i = 0; i < l.Length; i++) l[i] = BaseLabel((BShape)i);
+        static string[] Words(string n) => n.Split(new[] { ' ', ',', '(', ')', '/' }, StringSplitOptions.RemoveEmptyEntries);
+        foreach (var g in Enumerable.Range(0, l.Length).GroupBy(i => Blocks.All[i].Cat + "|" + l[i]).Where(g => g.Count() > 1))
+        {
+            var ids = g.ToList();
+            var common = ids.Select(i => (IEnumerable<string>)Words(Blocks.Names[i])).Aggregate((a, b) => a.Intersect(b)).ToHashSet();
+            var extra = ids.ToDictionary(i => i, i =>
+            {
+                var w = string.Join(" ", Words(Blocks.Names[i]).Where(x => !common.Contains(x)));
+                return w.Length > 14 ? w[..13] + "." : w;
+            });
+            int n = 0;
+            foreach (var i in ids)
+            {
+                var e = extra[i];
+                if (e == "" || ids.Count(j => extra[j] == e) > 1) e = (e == "" ? "" : e + " ") + "V" + (++n);
+                l[i] += "\t" + e;
+            }
+        }
+        _labels = l;
+    }
+
+    /// <summary>Anzahl Felder einer Kategorie, deren Beschriftung nicht eindeutig ist (Prüfwert für die Vorschau).</summary>
+    public static int AmbiguousLabels() { if (_labels == null) BuildLabels(); return Enumerable.Range(0, Blocks.Count).GroupBy(i => Blocks.All[i].Cat + "|" + _labels[i]).Count(g => g.Count() > 1); }
+
+    private static string BaseLabel(BShape s)
     {
         var d = Blocks.All[(int)s];
         var m = Deg.Match(d.Name);
@@ -425,7 +471,7 @@ public partial class ShapeMenu : UiWindow
             case Key.Down: _mat = (BMat)(((int)_mat + 1) % 7); Refresh(); return true;
             case Key.Pageup: Page(-1); return true;
             case Key.Pagedown: Page(1); return true;
-            case Key.R: if (!_h.Favorites.Remove((int)_shape)) _h.Favorites.Add((int)_shape); Refresh(); return true;
+            case Key.R: ToggleFav(_shape); Refresh(); return true;
         }
         return false;
     }

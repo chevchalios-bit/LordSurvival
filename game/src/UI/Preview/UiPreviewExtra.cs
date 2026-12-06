@@ -41,6 +41,7 @@ public partial class UiPreview
     /// <summary>Formenmenü: je Material „Alle“ und je Kategorie ein Bild (Bau-QS 6.12.).</summary>
     private IEnumerable<(string name, Func<Control> make)> FormShots()
     {
+        GD.Print($"Formenmenü: {Blocks.Count} Formen, nicht eindeutige Feldbeschriftungen je Kategorie: {ShapeMenu.AmbiguousLabels()}");
         foreach (var m in Enum.GetValues<BMat>())
         {
             var mm = m;
@@ -137,7 +138,7 @@ public partial class UiPreview
         public BMat Mat { get; private set; } = BMat.Holz;
         public int Have(BShape s, BMat m) => m == BMat.Holz ? (int)s * 3 % 7 + (s == BShape.Treppe ? 4 : 0) : m == BMat.Blech && s < BShape.Treppe ? 2 : 0;
         public bool Known(BShape s, BMat m) => true;   // im Spiel ist jede Form mit jedem Material herstellbar (Formbausatz je Material)
-        public HashSet<int> Favorites { get; } = new() { (int)BShape.Wand, (int)BShape.Treppe };
+        public HashSet<string> Favorites { get; } = new() { Blocks.Keys[(int)BShape.Wand], Blocks.Keys[(int)BShape.Treppe] };
         public void Choose(BShape s, BMat m) { Shape = s; Mat = m; GD.Print($"Form {s} {m}"); }
         public void Close() => Owner.CloseWindow();
     }
