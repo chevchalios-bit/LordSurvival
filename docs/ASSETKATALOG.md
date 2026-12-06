@@ -45,15 +45,15 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 | Anti-Kachel-Shader-Entwurf | eigenes Werk | 🟢 | → `texturen/godot/oberflaeche.gdshader` | | übergeben an TA | TA |
 | 3 Felsen (Granit, Moosformation, Waldgruppe) | Megascans | 🟡 Fab-Standard | `_quellen\megascans\*_high.glb` → `felsen/` | 7,5k / 15,2k / 14,1k Dreiecke, 2K, konvexe Kollision | umgewandelt | WELT, TA |
 | Rotbuche (European Beech) | Megascans Megaplants | 🟡 Fab-Standard | `_quellen\megascans\tree_european_beech_01_usd.zip` | USD, noch nicht umgewandelt | roh | AS → WELT, TA |
-| 8 Test-Zombies (MakeHuman) | MPFB 2.0.18 + MakeHuman-Assets | 🟢 CC0 | `_quellen\zombies\` → `zombies/` | LOD0 <15k, LOD1 <4k, 2K, VAT 9 Clips 15 fps | eingebaut | SPIEL, VFX (Gore) |
-| Zombie Male AAB | Studio New Punch (Fab, Gratis-Test) | 🟡 Fab-Standard | `_quellen\ZombieMale_AAB\`, `_quellen\texturen\zombie_aab\` → `zombies_aab/` | Manny 162 Knochen, ~22,9k Dreiecke, 9 Clips 30 fps, 25 Gore-Körperteile | umgewandelt | AR, SPIEL, VFX |
+| 8 Test-Zombies (MakeHuman) | MPFB 2.0.18 + MakeHuman-Assets | 🟢 CC0 | `_quellen\zombies\` → `zombies/` | LOD0 <15k, LOD1 <4k, 2K, VAT 15 fps, 610 Zeilen; neu 6.12.: umfallen_1–4, liegen_1–4 | eingebaut (neue Clips umgewandelt) | SPIEL, VFX (Gore) |
+| Zombie Male AAB | Studio New Punch (Fab, Gratis-Test) | 🟡 Fab-Standard | `_quellen\ZombieMale_AAB\`, `_quellen\texturen\zombie_aab\` → `zombies_aab/` | Manny 162 Knochen, ~22,9k Dreiecke, 9 Clips 30 fps, VAT und Gore dabei (`vat/`, `gore/`), 25 Körperteile roh auf dem PC | umgewandelt | AR, SPIEL, VFX |
 | Spielermodell | MPFB + Quaternius UAL | 🟢 CC0 | → `spieler/` | 13,6k + Kopf 8k, LOD1 5,9k, 31 Clips 30 fps | umgewandelt (Rohfassung) | AR, SPIEL |
-| Händler v3 (MetaHuman + Survivor Outfit) | MetaHuman (UE), polycornStudio | 🟡 MetaHuman-/Fab-Lizenz | `_quellen\texturen\metahuman_haendler\v3\` → `metahuman_haendler/v3/` | Manny 342 Knochen, ~169k Dreiecke, 3 Clips | umgewandelt, QS-Punkte offen | AS, SPIEL, QS |
+| Händler v3 (MetaHuman + Survivor Outfit) | MetaHuman (UE), polycornStudio | 🟡 MetaHuman-/Fab-Lizenz | `_quellen\texturen\metahuman_haendler\v3\` → `metahuman_haendler/v3/` | Manny 342 Knochen, ~169k Dreiecke, 3 Clips (idle, gehen, reden); ersetzt v1 und v2 | umgewandelt, QS-Punkte offen | AS, SPIEL, QS |
 | 65 Klänge (Sonniss GDC 2026, Auswahl) | Sonniss | 🟡 Sonniss-EULA | `_quellen\sounds\` (Teile 1–5) → `sounds/` | OGG 48 kHz, mono/Loop | umgewandelt | SPIEL, UI |
 | Ego-Arme ccransh: Makarov, Remington 870, SMG/Pistole | Sketchfab (über I:\ANIMATION) | 🟡 CC BY 4.0 | `I:\ANIMATION\…` → `animation_quellen/ccransh_*/` | 60 fps, Blender-IK-Rig, benannte Clips | umgewandelt (unverändert) | AR, WD |
 | Ego-Arme bumstrum: AK, LMG, Pistole, Pumpgun, Revolver | Sketchfab (über I:\ANIMATION) | 🟡 CC BY 4.0 | `I:\ANIMATION\…` → `animation_quellen/bumstrum_*/` | 30 fps, eine Zeitleiste (Schnitt nötig) | umgewandelt (unverändert) | AR, WD |
-| First Person Rifle Animation (20 Clips, Hände m/w, Handschuhe, Gewehr, Voxel-Fassung) | Fab, xidePunk Studio | 🟡 Fab-Standard | `_quellen\animationen\fab_gratis\FirstPersonRifleAnimations\` → `animation_quellen/xidepunk_rifle/` | UE5 Manny | umgewandelt (unverändert); Griffposen daraus baut WD | AR, WD |
-| M4 FPS Weapon Animations Pack | Fab, BarcodeGames | 🟡 Fab-Standard | `_quellen\animationen\fab_gratis\m4_fps_barcodegames\` → `animation_quellen/barcodegames_m4/` | eigenes Arm-Skelett, 85 Knochen | umgewandelt (unverändert) | AR, WD |
+| First Person Rifle Animation (20 Clips, Hände m/w, Handschuhe, Gewehr, Voxel-Fassung) | Fab, xidePunk Studio | 🟡 Fab-Standard | `_quellen\animationen\fab_gratis\FirstPersonRifleAnimations\` → `animation_quellen/xidepunk_rifle/` | UE5 Manny | roh abgelegt; Umrechnung und Griffposen macht WD | WD, AR |
+| M4 FPS Weapon Animations Pack | Fab, BarcodeGames | 🟡 Fab-Standard | `_quellen\animationen\fab_gratis\m4_fps_barcodegames\` → `animation_quellen/barcodegames_m4/` | eigenes Arm-Skelett, 85 Knochen | roh abgelegt; Umrechnung macht WD | WD, AR |
 | Makarov PM, Malorian, Rainier AK | Lords 7DtD-Kits; Modell Makarov: Martin Trafas (Sketchfab) | 🟡 CC BY (Makarov) / 🔴 Malorian (Cyberpunk-Fan), Izayo-Animationen nur Timing | `I:\7 Days Mods\…` → `waffen/<key>/` + `game/assets/waffen/` (PR #6) | LOD0 ≤15k/30k, 2K | in PR #6 | WZ → WD, QS |
 
 Nicht übernommen (🔴, nur Info): iiMothMan, Pants (7DtD-Mods), Misriah (hkx), Revolvers of the Wasteland (FO4); P90 = NC.
@@ -76,6 +76,7 @@ Ablage jeweils `I:\LordSurvival\_quellen\texturen\fab_gratis\<paket>\`. Status b
 | C | Old Gas Stove and Oven, Big Old Rusted Oven, Rusty stove, Retro Kitchen Appliance Pack, Free Restaurant Kitchen Sample, Infinity Refrigerator, Vending Fridge Pack | 🟡 Fab | AS | SPIEL (Küche, Behälter) |
 | C | Old diesel generator (SKRUNDA), Electric Generator (EdwinCGStudio), Blacksmith's Forge (3DForge), Construction Site VOL. 2 (Dekogon) | 🟡 Fab | AS | SPIEL (Strom, Schmiede), WELT (Baustelle) |
 | D | Post Apocalypse Survivor Kitbash, Scrapyard Pack, Urban City Props Mini Set, Abandoned Props Free Sample, Old Abandoned Rusty Cars, Megascans „Unfinished Building“ | 🟡 Fab | AS | WELT (Wracks, POI), SPIEL |
+| – | Sketchfab CC BY Nahkampf: bumstrum Brecheisen/Messer, 1Matzh Fäuste, relloksator Rohr; Mixamo-Clips | 🟡 CC BY / Mixamo | AS | AR, WD · wartet auf Lords Login |
 | D (M3) | Doomsday Pickup Truck, Post Apocalyptic Motorcycle | 🟡 Fab | später | zurückgestellt bis M3 |
 | E | Free Thunder Sounds, Horror Ambient Pack_01, Hove Audio Vocalizations LITE + Health & Damage, Footsteps Vol. 02, Interface & Item Sounds | 🟡 Fab | AS (OGG wie Sonniss) | SPIEL (Klänge), UI (UI-Klänge) |
 | E | Musik: LAMENT Free Starter Pack, Dark Ambient „Into Insanity Vol. 2“ | 🟡 Fab | AS | SPIEL (Musik) |
@@ -93,4 +94,5 @@ Ablage jeweils `I:\LordSurvival\_quellen\texturen\fab_gratis\<paket>\`. Status b
 
 | Zeit | Neuzugang | Benachrichtigt |
 |---|---|---|
+| 6.12. 16:29 | Stand Asset-Thread: Händler v3, Zombie-Clips umfallen/liegen 1–4, AAB mit VAT/Gore, Rotbuche nicht begonnen | – (nur Katalog) |
 | 6.12. 16:45 | Katalog angelegt; Bestand und erwartete Fab-Liste erfasst | AS, UE, AR, WD, WZ, TA, VFX, WELT, SPIEL, UI, QS |
