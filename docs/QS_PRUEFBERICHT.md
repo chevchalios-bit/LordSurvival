@@ -476,3 +476,10 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - [H Audio] Horror-Atmo v2: Technik frei, P2 Naht corridor/hum, LIZENZ gesperrt (Verkäufer/Link fehlt). atmo/ Altbestand frei.
 - Kaminfeuer VFX R2 ee3fad9 Bild frei, Kamin PR #12 gesperrt → keine Endfreigabe.
 - PR #3 605e45f (UI-Klänge eingebaut) → Code-QS.
+
+### 21:31 Ober-QS
+- Widerspruch Handgelenk (Liste D 30° vs Bild-QS 50° Zweihand-Schwung) entschieden: Ruhe ≤25°, Einhand ≤30°, Zweihand-Schwung ≤50° nur mit Fotobeleg.
+- PR #8 Nahkampf R4 afb15d6 GESPERRT (Bild-QS; Rohr-Rückschritt: Rohr-Freigabe R3 aufgehoben). M fehlt.
+- Horror-Atmo v2 Lizenz: Fab „Horror Ambient Sound Effects Pack_01“, danes_dysfunction, Fab Standard → FREI (P2 Bestätigung in Lords Bibliothek). Technik frei → Einbau mit LIZENZEN-Zeile erlaubt.
+- PR #16 334f9df (AudioHub.Strike) neu → Code-QS; Endfreigabe galt d00431a.
+- PR #15 be86d27: Bau/Welt korrigiert Ziegel-OK → P1 (strengere Sicht).
