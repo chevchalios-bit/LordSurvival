@@ -1,6 +1,6 @@
 {
  "quelle_stiel": "\"knife Animated\" von bumstrum, Sketchfab, CC BY 4.0, Clip anims Bild 0, rechte Hand (links gespiegelt)",
- "quelle_faust": "\"Fists (2025) | First Person Animations\" von 1Matzh, Sketchfab, CC BY 4.0, Clip Block_Loop Bild 0",
+ "quelle_faust": "\"Fists (2025) | First Person Animations\" von 1Matzh, Sketchfab, CC BY 4.0, Clips Punch_R (rechte Hand) / Punch_L (linke Hand) Bild 12",
  "stiel_quelle": {
   "achse": [
    0.955429196357727,
@@ -29,9 +29,9 @@
     0.69628
    ],
    "normale": [
-    -0.67733,
-    0.50567,
-    0.53435
+    -0.67735,
+    0.50558,
+    0.5344
    ],
    "stiel_radius": 0.015,
    "raum": "Knochenraum hand_r (Y entlang Knochen, Meter)",
@@ -46,9 +46,13 @@
    "messung": {
     "finger": {
      "thumb": {
-      "luecke_mm": 0.22,
+      "luecke_mm": 0.09,
       "eindringen_mm": 0,
-      "kontakt_korrektur_grad": -12.0
+      "kontakt_korrektur_grad": -12.0,
+      "nachgebeugt_grad": 10,
+      "nachgebeugt_glieder": "Mittel- und Endglied",
+      "spitze_zu_mittelfinger_vorher_mm": 31.0,
+      "spitze_zu_mittelfinger_nachher_mm": 25.5
      },
      "index": {
       "luecke_mm": 0.27,
@@ -81,8 +85,8 @@
      "pinky": 8.1
     },
     "daumenspitze_zu_mittelglied_mm": {
-     "index": 15.4,
-     "middle": 31.0
+     "index": 11.6,
+     "middle": 25.5
     },
     "handgelenk_grad_clip": 0.0,
     "handgelenk_grad_quelle": 9.4
@@ -98,9 +102,9 @@
     0.45900654792785645
    ],
    "_n": [
-    0.3837380111217499,
-    -0.27761852741241455,
-    -0.8807231187820435
+    0.3838168680667877,
+    -0.27754873037338257,
+    -0.8807106614112854
    ]
   },
   "stiel_l": {
@@ -115,9 +119,9 @@
     0.69628
    ],
    "normale": [
-    0.67688,
-    0.50716,
-    0.5335
+    0.6769,
+    0.50708,
+    0.53354
    ],
    "stiel_radius": 0.015,
    "raum": "Knochenraum hand_l (Y entlang Knochen, Meter)",
@@ -133,9 +137,13 @@
    "messung": {
     "finger": {
      "thumb": {
-      "luecke_mm": 0.22,
+      "luecke_mm": 0.09,
       "eindringen_mm": 0,
-      "kontakt_korrektur_grad": 12.0
+      "kontakt_korrektur_grad": 12.0,
+      "nachgebeugt_grad": 10,
+      "nachgebeugt_glieder": "Mittel- und Endglied",
+      "spitze_zu_mittelfinger_vorher_mm": 31.1,
+      "spitze_zu_mittelfinger_nachher_mm": 25.5
      },
      "index": {
       "luecke_mm": 0.26,
@@ -168,8 +176,8 @@
      "pinky": 8.1
     },
     "daumenspitze_zu_mittelglied_mm": {
-     "index": 15.4,
-     "middle": 31.1
+     "index": 11.5,
+     "middle": 25.5
     },
     "handgelenk_grad_clip": 0.0,
     "handgelenk_grad_quelle": 9.4
@@ -185,19 +193,39 @@
     0.45900654792785645
    ],
    "_n": [
-    -0.3824196755886078,
-    -0.27878329157829285,
-    -0.8809285163879395
+    -0.3824831545352936,
+    -0.2787272036075592,
+    -0.8809187412261963
    ]
   },
   "faust_r": {
    "messung": {
-    "handgelenk_grad_clip": 0.0
+    "handgelenk_grad_clip": 0.0,
+    "daumenspitze_zu_mittelglied_mm": {
+     "index": 28.0,
+     "middle": 4.4
+    },
+    "fingerspitze_zu_handflaeche_mm": {
+     "index": 10.7,
+     "middle": 13.6,
+     "ring": 9.7,
+     "pinky": 7.0
+    }
    }
   },
   "faust_l": {
    "messung": {
-    "handgelenk_grad_clip": 0.0
+    "handgelenk_grad_clip": 0.0,
+    "daumenspitze_zu_mittelglied_mm": {
+     "index": 28.1,
+     "middle": 6.1
+    },
+    "fingerspitze_zu_handflaeche_mm": {
+     "index": 10.7,
+     "middle": 13.7,
+     "ring": 10.3,
+     "pinky": 7.0
+    }
    }
   }
  }

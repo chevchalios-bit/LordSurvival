@@ -30,8 +30,14 @@ for name, info in ber['griffe'].items():
         c[t] = dict(mitte=info['mitte'], achse=info['achse'], normale=info['normale'])
         c['stiel_durchmesser_m'] = info['stiel_radius'] * 2
     clips[name] = c
+for art in ('stiel', 'faust'):
+    c = dict(clip='ego_nahkampf_' + art, zeit=0.0, hand='beide')
+    for t in ('r', 'l'):
+        info = ber['griffe'][f'{art}_{t}']
+        if 'mitte' in info: c[t] = dict(mitte=info['mitte'], achse=info['achse'], normale=info['normale'])
+    clips[art] = c
 json.dump(dict(
-    _info='Nahkampfgriffe auf LS-Mensch (spieler.glb). Je Griff ein Clip (2 Bilder, gleiche Pose), nur Fingerknochen der genannten Hand. '
+    _info='Nahkampfgriffe auf LS-Mensch (spieler.glb). Je Griff ein Clip (2 Bilder, gleiche Pose), nur Fingerknochen; stiel_r/_l und faust_r/_l je eine Hand, stiel und faust beide Hände (für ArmRig.AddClipPose). '
           'mitte/achse/normale: Stielrahmen im Knochenraum hand_<seite> (Meter; achse = Stielachse zur Zeigefingerseite, normale = von der Handfläche zum Stiel). '
           'Format wie game/data/griffe.json "clips".',
     skelett='LS-Mensch (spieler.glb, UE4/Manny-Knochennamen)', datei='res://assets/animation/ego/ego_nahkampf.glb',

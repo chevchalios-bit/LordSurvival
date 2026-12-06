@@ -16,6 +16,7 @@ auge = bpy.data.objects['Augen'].matrix_world.translation.copy()
 def g(v): return [round(v.x, 4), round(v.z, 4), round(-v.y, 4)]
 ANS = {}
 for name, info in ber.items():
+    if name[-2] != '_': continue
     t = name[-1]; sgn = -1 if tgt.data.bones['hand_r'].head_local.x < 0 else 1
     side = sgn if t == 'r' else -sgn
     for pb in tgt.pose.bones: pb.matrix_basis = Matrix(); pb.constraints.clear() if False else None
@@ -54,7 +55,7 @@ for name, info in ber.items():
                               export_skins=False, export_animations=False, export_morph=False)
     def cam(p): return [g(p), g(hc)]
     D = 0.20
-    q = nrm.cross(ax).normalized()          # quer zu Stiel und Handflächennormale
+    q = nrm.cross(ax).normalized() * (1 if t == 'r' else -1)   # quer zu Stiel und Handflächennormale (links gespiegelt)
     kams = [('ego', [g(auge + Vector((0, -0.02, 0))), g(hc)]), ('ego_nah', [g(auge + (hc - auge) * 0.6), g(hc)])]
     kams += [(k, cam(hc + v.normalized() * D)) for k, v in (
         ('handflaeche', nrm + ax * 0.35), ('handruecken', -nrm + ax * 0.2), ('quer_fingerseite', q + ax * 0.3),

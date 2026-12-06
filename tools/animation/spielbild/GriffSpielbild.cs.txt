@@ -1,0 +1,58 @@
+using System;
+using Godot;
+using LordSurvival.Weapons;
+
+namespace LordSurvival.Render;
+
+/// <summary>Nur Vorschau (Animations-Regie): echter WeaponRig/ArmRig des Waffen-Threads an der Spielkamera-Position
+/// (Augenhöhe 1,66 m, Blick −z) in der Spiel-Vorschau-Szene des TA. Umgebung: LS_GRIFF_ITEM (faust, rohr, machete, axt …),
+/// LS_GRIFF_PHASE (leer = Ruhe, sonst Schwungphase 0–1, eingefroren).</summary>
+public partial class GriffSpielbild : Node3D
+{
+    private sealed class Ruhig : IWeaponMotion
+    {
+        public Vector3 Velocity { get; set; }
+        public bool OnFloor { get; set; } = true;
+        public bool Sprinting { get; set; }
+        public bool Crouching { get; set; }
+        public bool HandsBusy { get; set; }
+    }
+
+    private WeaponRig _rig; private float _phase = -1f; private int _n;
+    private static readonly System.Reflection.FieldInfo SwingT = typeof(WeaponRig).GetField("_swingT", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+
+    public override void _Ready()
+    {
+        string item = OS.GetEnvironment("LS_GRIFF_ITEM"); if (string.IsNullOrEmpty(item)) item = "faust";
+        var ph = OS.GetEnvironment("LS_GRIFF_PHASE");
+        if (!string.IsNullOrEmpty(ph)) _phase = float.Parse(ph, System.Globalization.CultureInfo.InvariantCulture);
+        var kopf = new Node3D { Name = "Spielkamera", Position = new Vector3(0, 1.66f, 0) };
+        AddChild(kopf);
+        _rig = new WeaponRig { Motion = new Ruhig(), ItemProvider = () => item };
+        kopf.AddChild(_rig);
+        GD.Print($"GRIFFSPIELBILD {item} Phase {_phase}");
+    }
+
+    public override void _Process(double delta)
+    {
+        _n++;
+        if (_n % 30 == 0)
+        {
+            foreach (var sk in _rig.FindChildren("*", "Skeleton3D", true, false))
+            {
+                var k = (Skeleton3D)sk;
+                foreach (var s in new[] { "r", "l" })
+                {
+                    int lo = k.FindBone("lowerarm_" + s), h = k.FindBone("hand_" + s), m = k.FindBone("middle_01_" + s);
+                    float W(Func<int, Transform3D> g) => (g(h).Origin - g(lo).Origin).AngleTo(g(m).Origin - g(h).Origin);
+                    float w = Mathf.RadToDeg(W(k.GetBoneGlobalPose) - W(k.GetBoneGlobalRest));
+                    GD.Print($"HANDGELENK {s} {w:0.0} Grad (gegen Ruhelage)");
+                }
+            }
+        }
+        if (_phase < 0 || _n < 20) return;
+        // Schwung starten und in der gewünschten Phase festhalten
+        if (!_rig.Swinging) _rig.Swing();
+        if (_rig.Swinging) SwingT.SetValue(_rig, _phase * MathF.Max(0.05f, _rig.Def.Dauer));
+    }
+}

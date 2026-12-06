@@ -8,7 +8,7 @@ jedes Fingerglieds im anatomischen Handrahmen (Handgelenk, Zeige-, Mittel-, Klei
            Einzige Anpassung: Kontakt an den 3-cm-Stiel des Spiels. Der Stiel wird an die Handfläche
            gelegt, danach wird jede Fingerkette als Ganzes um wenige Grad gebeugt/gestreckt, bis die
            Haut anliegt (Lücke 0–1 mm) ohne Eindringen. Die Grade stehen im Bericht.
-  faust_*: 1Matzh „Fists (2025)“ (CC BY 4.0), Clip Block_Loop Bild 0, beide Hände direkt.
+  faust_*: 1Matzh „Fists (2025)“ (CC BY 4.0), Schlagfaust: rechte Hand aus Punch_R, linke aus Punch_L, Bild FAUST_BILD (12).
 Aufruf: python griff_nahkampf.py -- <knife.glb> <fists.glb> <spieler.glb> <ausgabeordner>
 Ausgabe: griffe.blend (Aktionen ego_nahkampf_<griff>), griffe_bericht.json"""
 import bpy, sys, math, json, os
@@ -107,8 +107,10 @@ fists = lade(FISTS)
 def NF(s):
     return dict(punkte=dict(w=f'DEF-hand.{s}', i=f'DEF-f_index.01.{s}', m=f'DEF-f_middle.01.{s}', p=f'DEF-f_pinky.01.{s}'),
                 finger={f: [f'DEF-{"thumb" if f == "thumb" else "f_" + f}.0{i}.{s}' for i in (1, 2, 3)] for f in FINGER})
-_, FPR, FDR = quelle_punkte(fists, 'Block_Loop', 0, NF('R'))
-_, FPL, FDL = quelle_punkte(fists, 'Block_Loop', 0, NF('L'))
+# Schlagfaust (Bild-QS 6.12.: Block_Loop ist Deckungsfaust): je Hand ihr eigener Schlag, Bild der vollen Krümmung
+FAUST_BILD = int(os.environ.get('FAUST_BILD', '12'))
+_, FPR, FDR = quelle_punkte(fists, 'Punch_R', FAUST_BILD, NF('R'))
+_, FPL, FDL = quelle_punkte(fists, 'Punch_L', FAUST_BILD, NF('L'))
 for o in fists: bpy.data.objects.remove(o)
 for a_ in list(bpy.data.actions): bpy.data.actions.remove(a_)
 
@@ -261,6 +263,39 @@ def einpassen(M, t, c0, a0, Ft):
     return M, c, a, mess, abweichung
 
 
+def daumen_nach(M, t, c, a, Ft):
+    """Bild-QS P2 (6.12.): Daumen 5–10° stärker zum Mittelfinger beugen. Geprüft werden Beugung des ganzen Daumens bzw. nur
+    von Mittel- und Endglied um die Beugeachse des Glieds (Knochen-X), 5–10°, beide Richtungen. Gewählt wird die Variante, die die
+    Daumenspitze am nächsten an das Mittelglied des Mittelfingers bringt, ohne Lücke > 0,5 mm oder Eindringen > 0,05 mm am Stiel."""
+    tip_mid = lambda MM: min((lbs(MM, v, ws) - spitze(MM, 'thumb', t)).length for v, ws in PROBEN[f'middle_02_{t}'])
+    d0 = tip_mid(M); best = None
+    for ab in (1, 2):
+        glieder = kette('thumb', t)[ab:]
+        for grad in range(5, 11):
+            for sg in (1, -1):
+                M2 = dict(M)
+                for j, g in enumerate(glieder):
+                    ax_ = M2[g].to_3x3().col[0].normalized(); h = M2[g].translation.copy()
+                    T = Matrix.Translation(h) @ Matrix.Rotation(math.radians(sg * grad / len(glieder) * (1 if j == 0 else 1)), 4, ax_) @ Matrix.Translation(-h)
+                    for gg in glieder[j:]: M2[gg] = T @ M2[gg]
+                # Kontakt wiederherstellen: ganzen Daumen um die Stielachse (durch sein Grundgelenk) drehen, bis 0–0,5 mm Abstand
+                bestk = None
+                for k10 in range(-150, 151, 5):
+                    M3 = kette_drehen(M2, 'thumb', t, k10 / 10, a); dd = min(finger_d(M3, 'thumb', t, c, a))
+                    sc_ = (0 if -0.00005 <= dd <= 0.0005 else 1) + abs(k10) * 1e-4
+                    if bestk is None or sc_ < bestk[0]: bestk = (sc_, M3, k10 / 10)
+                M2 = bestk[1]
+                ds = finger_d(M2, 'thumb', t, c, a)
+                dm = tip_mid(M2)
+                if os.environ.get('DIAG'): print('DIAGD', t, ab, sg * grad, round(min(ds) * 1000, 2), round(dm * 1000, 1))
+                if min(ds) < -0.00005 or min(ds) > 0.0005: continue
+                if best is None or dm < best[0]: best = (dm, M2, sg * grad, 'ganzer Daumen' if ab == 1 else 'Mittel- und Endglied')
+    if best is None or best[0] > d0 - 0.002:
+        return M, dict(nachgebeugt_grad=0, hinweis='keine Variante ohne Lücke/Eindringen gefunden')
+    return best[1], dict(nachgebeugt_grad=best[2], nachgebeugt_glieder=best[3], spitze_zu_mittelfinger_vorher_mm=round(d0 * 1000, 1),
+                         spitze_zu_mittelfinger_nachher_mm=round(best[0] * 1000, 1))
+
+
 def basis(M, g):
     b = tgt.data.bones[g]; p = b.parent.name
     return ((M[p] @ REST_I[p] @ REST[g]).inverted() @ M[g]).to_quaternion()
@@ -271,6 +306,7 @@ def spitze(M, f, t):
 
 
 ergebnis = {}
+QUATS = {}
 GRIFFE = [('stiel_r', CP, CD, False, 'r'), ('stiel_l', CP, CD, True, 'l'),
           ('faust_r', FPR, FDR, False, 'r'), ('faust_l', FPL, FDL, False, 'l')]
 tgt.animation_data_create()
@@ -299,6 +335,10 @@ for name, P, D, sp, t in GRIFFE:
                 ds = finger_d(M, f, t, c, a)
                 mess[f] = dict(luecke_mm=round(max(0, min(ds)) * 1000, 2), eindringen_mm=round(max(0, -min(ds)) * 1000, 2), kontakt_korrektur_grad=-LOESUNG_R[2][f])
             abweichung = dict(LOESUNG_R[3], hinweis='Spiegelbild von stiel_r')
+        M, daumen_info = daumen_nach(M, t, c, a, Ft)
+        mess['thumb'].update(daumen_info)
+        ds = finger_d(M, 'thumb', t, c, a)
+        mess['thumb'].update(luecke_mm=round(max(0, min(ds)) * 1000, 2), eindringen_mm=round(max(0, -min(ds)) * 1000, 2))
         H = M[f'hand_{t}']; Hi = H.inverted()
         palm = [lbs(M, v, ws) for v, ws in PROBEN[f'hand_{t}']]
         palm_c = sum(palm, Vector()) / len(palm)
@@ -326,7 +366,12 @@ for name, P, D, sp, t in GRIFFE:
                          handgelenk_grad_clip=0.0, handgelenk_grad_quelle=round(STIEL_Q['handgelenk_grad'], 1)))
         info['_c'] = list(c); info['_a'] = list(a); info['_n'] = list(n_palm)
     else:
-        info = dict(messung=dict(handgelenk_grad_clip=0.0))
+        palm = [lbs(M, v, ws) for v, ws in PROBEN[f'hand_{t}']]
+        dt = spitze(M, 'thumb', t)
+        zm = {f: round(min((lbs(M, v, ws) - dt).length for v, ws in PROBEN[f'{f}_02_{t}']) * 1000, 1) for f in ('index', 'middle')}
+        sp_palm = {f: round(min((p - spitze(M, f, t)).length for p in palm) * 1000, 1) for f in LANG}
+        info = dict(messung=dict(handgelenk_grad_clip=0.0, daumenspitze_zu_mittelglied_mm=zm, fingerspitze_zu_handflaeche_mm=sp_palm))
+    QUATS[name] = {g: basis(M, g) for f in FINGER for g in kette(f, t)}
     act = bpy.data.actions.new('ego_nahkampf_' + name); act.use_fake_user = True
     tgt.animation_data.action = act
     for f in FINGER:
@@ -338,9 +383,18 @@ for name, P, D, sp, t in GRIFFE:
     print('GRIFF', name, json.dumps({k: v for k, v in info.items() if not k.startswith('_')}, ensure_ascii=False))
     for pb in tgt.pose.bones: pb.matrix_basis = Matrix()
 
+# beidhändige Clips (ArmRig.AddClipPose liest je Name einen Clip für beide Hände): ego_nahkampf_stiel, ego_nahkampf_faust
+for art in ('stiel', 'faust'):
+    act = bpy.data.actions.new('ego_nahkampf_' + art); act.use_fake_user = True
+    tgt.animation_data.action = act
+    for g, q in {**QUATS[art + '_r'], **QUATS[art + '_l']}.items():
+        pb = tgt.pose.bones[g]; pb.rotation_mode = 'QUATERNION'; pb.rotation_quaternion = q
+        pb.keyframe_insert('rotation_quaternion', frame=0); pb.keyframe_insert('rotation_quaternion', frame=1)
+    for pb in tgt.pose.bones: pb.matrix_basis = Matrix()
+
 json.dump(dict(
     quelle_stiel=f'"knife Animated" von bumstrum, Sketchfab, CC BY 4.0, Clip {STIEL_AKT} Bild {STIEL_BILD}, rechte Hand (links gespiegelt)',
-    quelle_faust='"Fists (2025) | First Person Animations" von 1Matzh, Sketchfab, CC BY 4.0, Clip Block_Loop Bild 0',
+    quelle_faust=f'"Fists (2025) | First Person Animations" von 1Matzh, Sketchfab, CC BY 4.0, Clips Punch_R (rechte Hand) / Punch_L (linke Hand) Bild {FAUST_BILD}',
     stiel_quelle={k: (list(v) if hasattr(v, 'x') else v) for k, v in STIEL_Q.items()},
     griffe=ergebnis), open(os.path.join(AUS, 'griffe_bericht.json'), 'w'), indent=1, ensure_ascii=False)
 tgt.animation_data.action = None
