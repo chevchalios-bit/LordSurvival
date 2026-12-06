@@ -36,7 +36,27 @@ public partial class PoiVorschau : Node3D
         var root = st.Instantiate();
         AddChild(root);
         var lot = pick.b.Lot.Size != Vector2.Zero ? pick.b.Lot : pick.b.Footprint;
-        root.Position = new Vector3(-lot.GetCenter().X, -p.Yg + 0.04f, -lot.GetCenter().Y);   // Boden knapp über der Vorschau-Ebene
+        var door = pick.b.Openings.FirstOrDefault(o => o.Door);
+        if (System.Environment.GetEnvironmentVariable("LS_POI_INNEN") == "1" && door.Door)
+        {
+            // Innenansicht: Punkt hinter der Haustür auf den Ursprung, Blick vom Ursprung nach −z geht in den Raum (Tür liegt bei +z)
+            root.Position = new Vector3(-door.Inside.X, -p.Yg + 0.04f, -door.Inside.Y);
+            var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
+            RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
+            GD.Print($"PoiVorschau innen: Tür {door.Pos} nach außen {door.Out}, Innenpunkt {door.Inside}");
+        }
+        else if (System.Environment.GetEnvironmentVariable("LS_POI_MITTE") == "1" && door.Door)
+        {
+            // Fassadenbilder: Grundrissmitte auf den Ursprung, Haustür zeigt nach +z
+            var c = pick.b.Footprint.GetCenter();
+            root.Position = new Vector3(-c.X, -p.Yg + 0.04f, -c.Y);
+            var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
+            RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
+            var sz = pick.b.Footprint.Size; bool quer = MathF.Abs(door.Out.X) > 0.5f;
+            GD.Print($"PoiVorschau Maße: breit {(quer ? sz.Y : sz.X)} tief {(quer ? sz.X : sz.Y)}");
+        }
+        else root.Position = new Vector3(-lot.GetCenter().X, -p.Yg + 0.04f, -lot.GetCenter().Y);   // Boden knapp über der Vorschau-Ebene
+        if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CallDeferred("quit");
         GD.Print($"PoiVorschau: {kind} {state} in {pick.s.Name} ({seed}), {p.Cells.Count} Blöcke, {p.Removed} durch Zustand entfernt, {p.Dropped} ohne Halt");
     }
 }
