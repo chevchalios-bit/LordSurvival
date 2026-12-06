@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace LordSurvival.World;
@@ -33,7 +34,7 @@ public static class BlockBreak
             int ax = size.X >= size.Y && size.X >= size.Z ? 0 : size.Y >= size.Z ? 1 : 2;
             float len = size[ax];
             var axis = Vector3.Zero; axis[ax] = 1;
-            bool fromMax = rng.Next(2) == 0;
+            bool fromMax = ax == 1 || rng.Next(2) == 0;   // senkrechte Teile brechen oben ab, sonst schwebt der Rest
             var dir = fromMax ? axis : -axis;          // Seite, die abbricht
             // zwei Querachsen für die Neigung der Bruchschnitte
             var t1 = Vector3.Zero; t1[(ax + 1) % 3] = 1;
@@ -77,6 +78,16 @@ public static class BlockBreak
                     tB, tB.Dot(c) + w / 2), -tB, -tB.Dot(c) + w / 2), nS, nS.Dot(at + dir * 0.015f));
                 if (s != null && s.Volume() > 1e-6f) res.Add((s, new List<(Vector3, float)> { (dir, dir.Dot(at) + ext), ((dir + tA * 0.9f).Normalized(), (dir + tA * 0.9f).Normalized().Dot(at + dir * 0.015f)) }));
             }
+        }
+        // nichts schwebt (Lord 6.12.): nur Stücke, die über Berührung mit einem Stück auf dem Zellboden der Form verbunden sind, bleiben
+        if (res.Count > 1)
+        {
+            float floor = float.MaxValue; foreach (var p in parts) floor = MathF.Min(floor, p.Min.Y);
+            var keep = new bool[res.Count]; var queue = new Queue<int>();
+            for (int i = 0; i < res.Count; i++) if (res[i].Item1.Min.Y <= floor + 0.02f) { keep[i] = true; queue.Enqueue(i); }
+            static bool Touch(BlockPoly a, BlockPoly b) => a.Min.X <= b.Max.X + 0.01f && b.Min.X <= a.Max.X + 0.01f && a.Min.Y <= b.Max.Y + 0.01f && b.Min.Y <= a.Max.Y + 0.01f && a.Min.Z <= b.Max.Z + 0.01f && b.Min.Z <= a.Max.Z + 0.01f;
+            while (queue.Count > 0) { int i = queue.Dequeue(); for (int j = 0; j < res.Count; j++) if (!keep[j] && Touch(res[i].Item1, res[j].Item1)) { keep[j] = true; queue.Enqueue(j); } }
+            if (keep.Any(k => k)) res = res.Where((_, i) => keep[i]).ToList();
         }
         if (res.Count == 0)
         {
