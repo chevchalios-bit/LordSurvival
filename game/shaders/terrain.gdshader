@@ -71,7 +71,7 @@ void lage(int i, vec2 p, float t, float fern, out vec4 alb, out vec4 nrm) {
 		const mat2 R3 = mat2(vec2(0.2588, -0.9659), vec2(0.9659, 0.2588));   // −75°
 		vec4 a3 = texture(boden_alb, vec3(R3 * (p / (scan_meter * 3.7)) + vec2(0.13, 0.52), L));
 		alb = mix(alb, mix(a3, mean, 0.35), fern * 0.55);
-		alb = mean + (alb - mean) * (1.0 - 0.45 * fern);
+		alb = mean + (alb - mean) * (1.0 - 0.6 * fern);
 	}
 	alb.rgb = max(alb.rgb, vec3(0.0)) * lage_ton[i];
 	// Normal der gedrehten Abtastung zurückdrehen
@@ -145,6 +145,9 @@ void fragment() {
 	float s_ao = 1.0;
 	float dist = length(wpos - CAMERA_POSITION_WORLD);
 	float fern_k = smoothstep(12.0, 45.0, dist);
+	// Mischwert der beiden Scan-Abtastungen wechselt schneller als eine Kachel (2,4 m): jede Wiederholung sieht anders aus
+	// (Bild-QS R2: graue Tupfen im Laub / helle Kiesel im Hochgebirge in festen Abständen)
+	float t_mix = wr(pr * 0.75 + vec2(17.0, 4.0)) * 0.75 + g_fl * 0.25;
 	float scan_m = scans_aktiv ? 1.0 - smoothstep(scan_nah, scan_fern, dist) : 0.0;
 	if (scans_aktiv) {
 		// Gewichte je Lage aus Biomen, Feldwegen und Rauschen
@@ -172,11 +175,11 @@ void fragment() {
 			if (w[i] > w[i1]) { i2 = i1; i1 = i; } else if (w[i] > w[i2]) { i2 = i; }
 		}
 		vec4 a1, n1, a2, n2;
-		lage(i1, wpos.xz, g_fl, fern_k, a1, n1);
+		lage(i1, wpos.xz, t_mix, fern_k, a1, n1);
 		float f = w[i2] / max(w[i1] + w[i2], 1e-4);
 		vec4 a = a1, n = n1;
 		if (f > 0.02) {
-			lage(i2, wpos.xz + vec2(13.7, 5.3), g_fl, fern_k, a2, n2);
+			lage(i2, wpos.xz + vec2(13.7, 5.3), t_mix, fern_k, a2, n2);
 			// Höhenblende: Laub liegt über Erde, Erde füllt die Senken
 			float hb = smoothstep(-0.12, 0.12, (n2.b + f) - (n1.b + (1.0 - f)));
 			a = mix(a1, a2, hb); n = mix(n1, n2, hb);
