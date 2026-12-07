@@ -434,7 +434,7 @@
   ],
   "A9": [
    true,
-   "Stahlregel TA 6.12.; Seite B/G ≈1,06, Anschlag ≈1,09. Kein Chrom."
+   "Stahlregel TA 6.12. (Rauheit ≥0,55, Albedo neutral sRGB ≈90): kein Chrom, nichts glüht, Kunststoff/Holz nichtmetallisch."
   ],
   "B3": [
    true,
@@ -442,7 +442,7 @@
   ],
   "B5": [
    true,
-   "Schalldämpfer einzeln montiert; feste Kimme ist Teil des Gehäuses."
+   "Jedes Anbauteil einzeln montiert gezeigt (anbau_*_gesamt/_nah)."
   ],
   "B7": [
    true,
@@ -454,7 +454,7 @@
   ],
   "S1": [
    true,
-   "Kimme um 5 mm angehoben (0,1291, Kimmenschultern statt Kerbengrund): die Kornstiftspitze steht bündig mit den Kimmenschultern, der Ringschutz liegt darüber."
+   "Kornstift im Kornschutz (selbst ergänzt) mittig in der breiten Kimme, Spitze auf Höhe der Schultern (kimme_korn_nah.png, korn_vorn_nah.png)."
   ],
   "S3": [
    true,
