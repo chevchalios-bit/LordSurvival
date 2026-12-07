@@ -52,6 +52,15 @@ float sch_zellwert(vec2 q) {
 		}
 	return wert;
 }
+// Gestaffelte Ausbruchtiefe: drei Terrassen mit steilen Kanten dazwischen (0 = Oberfläche, 1 = Grund).
+// Die Schwellen liegen eng beieinander, damit die Kante schmal bleibt und als Bruchkante liest.
+float sch_terrassen(float a, float schwelle) {
+	float d = max(a - schwelle, 0.0);
+	return 0.40 * smoothstep(0.000, 0.010, d)
+	     + 0.33 * smoothstep(0.042, 0.055, d)
+	     + 0.27 * smoothstep(0.100, 0.118, d);
+}
+
 float sch_ab_feld(vec2 q) {
 	vec2 w = vec2(sch_noise(q * 9.0 + 1.3), sch_noise(q * 9.0 + 7.9)) * 0.12;   // Zellkanten leicht gebrochen
 	return sch_noise(q * 4.0 + 9.0) * 0.3 + sch_zellwert(sch_dreh1(q) * 6.0 + w * 6.0) * 0.5 + sch_noise(sch_dreh1(q) * 11.0 + 4.0) * 0.1 + sch_noise(sch_dreh2(q) * 33.0 + 1.7) * 0.1;   // v3: noch rund → Zellanteil höher
@@ -195,7 +204,12 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		float reihe = floor(fp.y / sz.y);
 		vec2 sp = vec2(fp.x / sz.x + 0.5 * mod(reihe, 2.0), fp.y / sz.y);
 		vec2 zelle = floor(sp);
-		ab_wert = sch_noise(zelle * vec2(0.5, 0.9) * sz * 4.0 + 9.0) * 0.75 + sch_hash(zelle).x * 0.25;
+		// Bild-QS R4 P1: Die Entscheidung lief über ein Rauschen in ZELLkoordinaten mit Schrittweite 0,3 (y) bzw. 0,48 (x).
+		// Benachbarte Reihen bekamen damit fast denselben Wert → treppenförmige Rechteckbänder über ganze Steinreihen.
+		// Jetzt: Hash je Stein (keine Nachbarschaft) plus ein Schadensnest in METERN, also runde Nester statt Bänder.
+		vec2 mitte = vec2((zelle.x + 0.5 - 0.5 * mod(reihe, 2.0)) * sz.x, (zelle.y + 0.5) * sz.y);
+		float nest_z = sch_noise(mitte * 2.3 + 9.0) * 0.6 + sch_noise(sch_dreh1(mitte) * 6.1 + 3.0) * 0.4;
+		ab_wert = sch_hash(zelle + 4.0).x * 0.55 + nest_z * 0.45;
 		abpl = step(schwelle, ab_wert);
 		// Herausgebrochener Stein mit Tiefe (QS Runde 26: 10 cm, sichtbare Laibung, gebrochener Rand): Kastenparallaxe.
 		// Der Blickstrahl läuft bis zum Grund (hintere Steinlage); verlässt er vorher den Stein, trifft er die Laibung
@@ -222,8 +236,15 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 			innen = mix(hinten, hinten * 0.35, fuge_h) * 0.7 * (0.45 + 0.55 * smoothstep(0.0, 0.025, rd))
 			      * (0.6 + 0.4 * smoothstep(0.0, 0.05, sz.y - lg.y));
 		} else {
+			// Laibung: Die Körnung darf nicht aus der Wandebene abgetastet werden, sonst zieht sie mit dem Strahl in die
+			// Tiefe (Bild-QS R4 P1: „Textur in den Löchern gestreckt“). Koordinaten = längs der Kante und in die Tiefe.
+			float dep = te * tief;
+			vec2 lk = ty < tx ? vec2(ph.x, dep) : vec2(ph.y, dep);
+			float korn_l = sch_noise(lk * 150.0) * 0.55 + sch_noise(lk * 44.0 + 5.0) * 0.45;
+			vec3 laib = mix(schaden_innen, vec3(dot(schaden_innen, vec3(0.3, 0.59, 0.11))), 0.3)
+			          * (0.75 + 0.45 * mix(0.5, korn_l, nah));
 			float hell = ty < tx ? (dv.y > 0.0 ? 0.32 : 0.85) : 0.58;   // Sturz unten dunkel, Sohlbank hell, Seiten mittel
-			innen = stein_bruch * hell * (1.0 - 0.45 * te);
+			innen = laib * hell * (1.0 - 0.45 * te);
 		}
 		// Gebrochener Rand: an der Öffnung bleibt ein unregelmäßiger Rest der Steinfront stehen (frischer Bruch, heller)
 		float dl = min(min(lm.x, sz.x - lm.x), min(lm.y, sz.y - lm.y));
@@ -247,13 +268,15 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		vec2 hz = sch_hash(vec2(seg, brett * 3.0 + spur) + 11.0);
 		// Späne gehäuft (Bild v3: gleichmäßig verteilte Blätter): nur in Schadensnestern, dort dicht
 		float nest = smoothstep(0.58, 0.85, sch_noise(fp * 0.8 + 31.0) * 0.75 + sch_noise(fp * 3.7 + 5.0) * 0.25 + stufe * 0.12);
-		float an = step(hz.x, (stufe * 0.7 - 0.05) * nest);   // Holz v4: noch zu gleichmäßig über alle Bretter
+		float an = step(hz.x, (0.10 + 0.42 * stufe) * nest);   // Dichte wächst flacher, Stufe 4 bleibt lesbar
 		// Breite des Spans: asymmetrisch (eine Seite länger ausgerissen), Enden spitz, Rand zackig längs der Faser
 		vec2 hw = sch_hash(vec2(seg, brett) + 29.0);
 		float ta = pow(t, 0.45 + 1.1 * hw.x);
 		float spitz = pow(clamp(sin(ta * 3.14159), 0.0, 1.0), 0.5 + 0.9 * hz.y);
 		float zack = (sch_noise(vec2(bq.x * 140.0, brett * 7.0 + spur)) - 0.5) * 0.7 + (sch_noise(vec2(bq.x * 37.0, spur * 3.0 + brett)) - 0.5) * 0.4;
-		float halb = 0.5 * (0.35 + 0.9 * stufe) * (0.45 + 0.8 * hw.y) * spitz + zack * 0.22;
+		// Bau/Welt R45 P1: In Stufe 4 wurden die Späne breiter als ihre Spur, liefen zusammen und verschmierten.
+		// Halbe Breite jetzt hart unter 0,46 Spurbreiten gedeckelt, Zuwachs mit der Stufe deutlich flacher.
+		float halb = min((0.14 + 0.20 * stufe) * (0.55 + 0.65 * hw.y) * spitz + zack * 0.14, 0.46);
 		yl = yl + (hw.x - 0.5) * 0.4 * (1.0 - spitz);   // Spanachse nicht mittig
 		float d = halb - abs(yl - 0.5);                              // > 0 innerhalb des Spans (in Spurbreiten)
 		float fwq = fwidth(yl) + 1e-4;
@@ -265,7 +288,8 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		neig = vec2(0.0, (yl > 0.5 ? 1.0 : -1.0) * tiefe_m / (0.12 * bw / 3.0)) * an * (1.0 - rand) * step(0.0, d)
 		     * (1.0 - smoothstep(0.004, 0.015, pix));
 		if (schaden_brett < 0.0) neig = neig.yx;
-		float rille = sch_noise(vec2(bq.x * 6.0, bq.y * 260.0)) * 0.6 + sch_noise(vec2(bq.x * 2.0, bq.y * 90.0 + 5.0)) * 0.4;
+		// Faserrillen im Grund: vorher 6 Perioden/m längs → 16-cm-Streifen, die als Schmierer lasen.
+		float rille = sch_noise(vec2(bq.x * 24.0, bq.y * 300.0)) * 0.5 + sch_noise(vec2(bq.x * 72.0, bq.y * 120.0 + 5.0)) * 0.3 + sch_noise(vec2(bq.x * 7.0, bq.y * 60.0 + 2.0)) * 0.2;
 		innen = schaden_innen * (0.62 + 0.3 * rille) * (0.85 + 0.2 * hz.y);
 		innen = mix(innen, col * 0.85, 0.2 + 0.25 * hw.y);                     // Staub/Altholz-Ton, nicht frisch geleimt
 		innen *= 1.0 - 0.3 * (1.0 - rand) * an;                        // Kante im Schatten der stehenden Fasern
@@ -277,15 +301,17 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		vec2 qa = fq * sk;
 		ab_wert = sch_ab_feld(qa);
 		float fw = fwidth(ab_wert);
-		float band = 0.035;
+
 		abpl = smoothstep(schwelle - fw, schwelle + fw + 0.004, ab_wert);
-		// Höhe: steiler Rand (Band) plus sanft tieferer Grund; Gradient über zwei Nachbarwerte
+		// Höhe: gestaffelte Terrassen statt einer flachen Mulde (Bild-QS R4 P1: Abplatzer lasen sich als flache
+		// Grauflecken wie ein Tarnmuster). Jede Terrasse hat eine eigene Bruchkante; der Gradient wird an den Kanten
+		// steil, dazwischen fast null, so dass die Kante als Linie mit Schattenseite stehen bleibt.
 		const float e = 0.004;
 		float a1 = sch_ab_feld((fp + vec2(e, 0.0)) * fs * sk), a2 = sch_ab_feld((fp + vec2(0.0, e)) * fs * sk);
 		float tiefe_m = 0.012 + 0.02 * stufe;
-		float h0 = -tiefe_m * (0.6 * smoothstep(schwelle, schwelle + band, ab_wert) + 0.4 * smoothstep(schwelle, schwelle + 0.15, ab_wert));
-		float h1 = -tiefe_m * (0.6 * smoothstep(schwelle, schwelle + band, a1) + 0.4 * smoothstep(schwelle, schwelle + 0.15, a1));
-		float h2 = -tiefe_m * (0.6 * smoothstep(schwelle, schwelle + band, a2) + 0.4 * smoothstep(schwelle, schwelle + 0.15, a2));
+		float h0 = -tiefe_m * sch_terrassen(ab_wert, schwelle);
+		float h1 = -tiefe_m * sch_terrassen(a1, schwelle);
+		float h2 = -tiefe_m * sch_terrassen(a2, schwelle);
 		neig = vec2(h1 - h0, h2 - h0) / e * (1.0 - smoothstep(0.004, 0.015, pix));
 		float faser = sch_noise(fp * fz * 9.0) * 0.6 + sch_noise(fp * fz * 31.0) * 0.4;
 		float je_fleck = sch_noise(fq * 1.3 + 21.0);
@@ -300,6 +326,15 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 			float rille = sch_noise(fp * fz * 23.0 + 7.0);
 			innen *= 1.0 - 0.45 * smoothstep(0.62, 0.85, rille);
 		}
+		// Tiefenstaffelung sichtbar machen: jede Terrasse dunkler, an jeder Bruchkante eine Schattenseite
+		// (tieferliegende Seite) und eine helle Seite (frisch gebrochener Grat).
+		float ter = sch_terrassen(ab_wert, schwelle);
+		innen *= 1.0 - 0.34 * ter;
+		float hoeher = clamp((max(h1, h2) - h0) / max(tiefe_m, 1e-4), 0.0, 1.0);   // Nachbar höher → ich liege im Winkel
+		float tiefer = clamp((h0 - min(h1, h2)) / max(tiefe_m, 1e-4), 0.0, 1.0);   // Nachbar tiefer → ich bin der Grat
+		innen *= 1.0 - 0.5 * hoeher;
+		innen *= 1.0 + 0.22 * tiefer;
+		ao *= 1.0 - 0.45 * hoeher * abpl;
 		// Kontaktschatten unten im Ausbruch (weich, kein Balken)
 		ao *= 1.0 - 0.3 * abpl * (1.0 - smoothstep(schwelle, schwelle + 0.1, ab_wert));
 	}

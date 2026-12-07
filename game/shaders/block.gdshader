@@ -136,7 +136,9 @@ void probe(vec2 uv, out vec3 alb, out vec3 orm, out vec3 tn) {
 
 // Ziegel von oben (Lagerfläche): Steine 24 × 11,5 cm im Verband, 1-cm-Mörtelfugen, Mörtelreste, je Stein eigener Brand.
 // fuge = Mörtelanteil (für Rauheit). Für heile Oberseiten und waagerechte Bruchflächen.
-vec3 ziegel_lager(vec2 fp, vec3 basis, out float fuge) {
+// mh = Helligkeit des Mörtels: 1 = frischer Mörtel (heile Oberseite), klein = dunkler Fugenspalt im Bruch
+// (Bau/Welt R45 P1: auf den waagerechten Bruchplatten lasen sich die grauen Fugen als helle Streifen).
+vec3 ziegel_lager(vec2 fp, vec3 basis, float mh, out float fuge) {
 	vec2 sz = vec2(0.25, 0.125);
 	float zr = floor(fp.y / sz.y);
 	vec2 sp = vec2(fp.x / sz.x + 0.5 * mod(zr, 2.0), fp.y / sz.y);
@@ -145,8 +147,8 @@ vec3 ziegel_lager(vec2 fp, vec3 basis, out float fuge) {
 	float fw = length(fwidth(fp));
 	float f = 1.0 - smoothstep(0.004, 0.006 + fw, dfu);
 	vec3 stein = basis * (0.8 + 0.35 * hash2(floor(sp)).x) * (0.85 + 0.3 * vnoise(fp * 40.0));
-	vec3 moertel = vec3(0.20, 0.19, 0.175) * (0.8 + 0.4 * vnoise(fp * 90.0));
-	float reste = smoothstep(0.62, 0.8, vnoise(fp * 9.0 + 3.0)) * 0.7;
+	vec3 moertel = mix(vec3(0.20, 0.19, 0.175), stein * 0.45, 1.0 - mh) * (0.8 + 0.4 * vnoise(fp * 90.0)) * mix(0.35, 1.0, mh);
+	float reste = smoothstep(0.62, 0.8, vnoise(fp * 9.0 + 3.0)) * 0.7 * mh;
 	fuge = max(f, reste);
 	return mix(mix(stein, moertel, reste), moertel * 0.8, f);
 }
@@ -266,7 +268,7 @@ void fragment() {
 	if (schaden_stein.x > 0.0 && bw.y > 0.5 && n.y > 0.0 && !eigene_oberseite) {
 		// Ziegel-Oberseite (Bau/Welt B41-4: glatte rote Platte): Lagerfläche mit Steinen im Verband und Mörtelfugen
 		float fu;
-		col = ziegel_lager(fp, textureLod(albedo_tex, vec2(0.5), 11.0).rgb * 1.15 * farbe, fu);
+		col = ziegel_lager(fp, textureLod(albedo_tex, vec2(0.5), 11.0).rgb * 1.15 * farbe, 1.0, fu);
 		orm.g = mix(orm.g, 0.95, fu);
 		nw = normalize(mix(nw, n, 0.7));
 	}
@@ -308,7 +310,7 @@ void fragment() {
 			// waagerechte Bruchflächen (Oberseite abgebrochener Mauerteile): Lagerfläche mit Steinen und Mörtelbett
 			float waag = smoothstep(0.55, 0.8, abs(n.y));
 			float fu;
-			vec3 lager = ziegel_lager(wpos.xz, schaden_innen * 1.3, fu) * (1.0 - 0.3 * clamp(bruch.y, 0.0, 1.0));
+			vec3 lager = ziegel_lager(wpos.xz, schaden_innen * 1.3, 0.12, fu) * (1.0 - 0.3 * clamp(bruch.y, 0.0, 1.0));
 			col = mix(col, lager, waag);
 			vec3 zelle = floor(vec3(wpos.x / schaden_stein.x + 0.5 * mod(reihe, 2.0), reihe, wpos.z / schaden_stein.x + 0.5 * mod(reihe, 2.0)));
 			col *= 0.88 + 0.24 * sch_hash(zelle.xy + zelle.z * 7.31).x;
