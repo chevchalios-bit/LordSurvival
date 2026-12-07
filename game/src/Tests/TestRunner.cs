@@ -51,6 +51,7 @@ public static class TestRunner
         Run(DensityTargets);
         Run(SaveRotationAndRecovery);
         Run(FrameStatsMath);
+        Run(SystemBudgetCsv);
         Run(ZombieCpuBenchmark);
         Run(BunkerLayouts);
         Run(DeepComplexes);
@@ -333,6 +334,27 @@ public static class TestRunner
         var s = FrameStats.Compute(frames);
         Check("Bildzeit-Auswertung (p99, Max, Ausreißer)", Math.Abs(s.P99Ms - 6.0) < 0.01 && Math.Abs(s.MaxMs - 20) < 0.01 && s.OverBudget == 1 && !s.Reached,
             string.Format(De, "p99 {0:0.00} ms, Max {1:0.0} ms, {2} Bild über Budget, Ergebnis \"{3}\"", s.P99Ms, s.MaxMs, s.OverBudget, s.Verdict));
+    }
+
+    // Leistungsprüfer (docs/LEISTUNG.md): Budget je System, CSV-Spalten und Vorbelegung ohne Wachstum
+    private static void SystemBudgetCsv()
+    {
+        var b = new SystemBudget();
+        int cap = SystemBudget.FramesFor(600);
+        b.Clear(cap);
+        int capBefore = b.Capacity;
+        for (int k = 0; k < 1000; k++) b.Add(0.5, 0.7, 0.1, 0.02, 0.8, 0.6, k == 10 ? 9.0 : 4.5, 1.5, 2.0);
+        string head = b.CsvHeader, row = b.CsvRow(0), row10 = b.CsvRow(10);
+        string[] hc = head.Split(';'), rc = row.Split(';');
+        string table = b.ToTable();
+        bool ok = hc.Length == SystemBudget.Count && rc.Length == SystemBudget.Count && SystemBudget.Systems.Length == SystemBudget.Count
+                  && head == "ki;physik;klang;vfx;logik;render_cpu;gpu;physik_godot;alloc_kb"
+                  && row == "0.500;0.200;0.100;0.020;0.800;0.600;4.500;1.500;2.000"
+                  && row10.Split(';')[6] == "9.000" && b.CsvRow(5000) == ";;;;;;;;"
+                  && capBefore >= 600 * 300 && b.Capacity == capBefore
+                  && table.Contains("| KI (Zombie-Sim) | CPU | 1,20 | 0,500 |") && table.Contains("Info |");
+        Check("Budget je System: CSV-Spalten, Werte (Physik = Skripte − KI), Vorbelegung 600 s ohne Wachstum", ok,
+            $"Kopf {head}; Bild 0 {row}; Kapazität {capBefore} → {b.Capacity}");
     }
 
     // Kapitel 10c/13c: CPU-Zeit der Zombie-Simulation im Pflichttest-Szenario
