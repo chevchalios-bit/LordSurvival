@@ -567,3 +567,4 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - 02:02 PR #20 72c450e: Ziegel an der Schmiede (3 Lehm + 1 Holzkohle → 3 Ziegel, 45 min), Test schließt Lagerfeuer aus – entspricht Entscheidung. Endfreigabe nach Code-QS + Bau/Welt.
 - 02:04 A1 R3 (PR #10 7abdbb6, v2.1) abgegeben: halten/schuss/gehen zur Freigabe, Nachladen gesperrt R4. Entscheidung Rückstoßbild 25,6°: zulässig (Regel Liste D: Rückstoß ≤2 Bilder bis 30°). Offen Bild-QS + P1 Tonkante v2.1 (Neurender).
 - 02:05 A1 R3 GESPERRT (Bild-QS: P1 Stützhand flach/offen mit Himmel, P1 Ich-Sicht Waffe winzig hochkant ohne Visierlinie, P1 Tonkante v2.1). QS_CHECK-Haken „Daumen-vorn-Griff ok“ widerlegt → Regel: nächste A1-Abgabe nur mit Belegbild je Haken, sonst ungeprüft zurück.
+- 02:07 main e0f200f geprüft: nur 0.41 (cfcee17) + PR #15 86b98cc + PR #3 81a0782, alles endfrei. Code frei: #11 5007b20 (mit #17, GrassField gelöst), #6 960e4ab. Bild-seitig #11/#17 weiter nicht endfrei.
