@@ -246,8 +246,8 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		float seg = floor(xl), t = fract(xl);
 		vec2 hz = sch_hash(vec2(seg, brett * 3.0 + spur) + 11.0);
 		// Späne gehäuft (Bild v3: gleichmäßig verteilte Blätter): nur in Schadensnestern, dort dicht
-		float nest = smoothstep(0.4, 0.75, sch_noise(fp * 1.1 + 31.0) * 0.7 + sch_noise(fp * 3.7 + 5.0) * 0.3 + stufe * 0.25);
-		float an = step(hz.x, (stufe * 0.85 - 0.05) * nest * 1.3);
+		float nest = smoothstep(0.58, 0.85, sch_noise(fp * 0.8 + 31.0) * 0.75 + sch_noise(fp * 3.7 + 5.0) * 0.25 + stufe * 0.12);
+		float an = step(hz.x, (stufe * 0.7 - 0.05) * nest);   // Holz v4: noch zu gleichmäßig über alle Bretter
 		// Breite des Spans: asymmetrisch (eine Seite länger ausgerissen), Enden spitz, Rand zackig längs der Faser
 		vec2 hw = sch_hash(vec2(seg, brett) + 29.0);
 		float ta = pow(t, 0.45 + 1.1 * hw.x);
