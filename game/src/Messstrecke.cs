@@ -84,7 +84,10 @@ public partial class Main
                 float a = r.Range(0, MathF.Tau), d = r.Range(15f, 60f + MathF.Sqrt(_messZombies) * 2f);
                 float x = start.X + MathF.Cos(a) * d, z = start.Y + MathF.Sin(a) * d;
                 if (_w.Obstacles.Inside(x, z, 0.5f)) continue;
-                _sim.Spawn(x, z, _rnd, ZState.Chase); n++;
+                // als Blutmondgegner markieren (wie Main.SpawnBlood), sonst legt RestRegulars sie zum Nachtbeginn schlafen
+                int zi = _sim.Spawn(x, z, _rnd, ZState.Chase);
+                if (zi >= 0) { _sim.BloodMark[zi] = 1; _sim.TX[zi] = start.X; _sim.TZ[zi] = start.Y; _sim.Timer[zi] = 10f; }
+                n++;
             }
         }
         // In allen Szenen unverwundbar: ein Tod (Todesbildschirm) würde Messung und Bilder verfälschen (Stadt-Kurzlauf 7.12.)
