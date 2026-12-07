@@ -29,7 +29,7 @@ Gesperrt / in Arbeit:
 - PR #24 Aufräumen (Doku): Verschiebung wörtlich geprüft (79/79 Zeilen im Archiv); Endfreigabe nach Code-QS.
 
 Waffen – Grundwaffen endfrei: Malorian, MP9, Rainier, Makarov (P2), M4 Block II, Glock 21, M1911, AR181, SCAR-H, MG42, M249, RS2M60, benellim2, g17gen5, fn509, hkp30l, steyrhahn, starmodelb, pt9m, kar98k, mosin, winchester1873, fg42, hkump45, remington870, aa12, hksmg2, hkump378, hkmp7, m1897, s686, ppsh41.
-Offen: revolver357 (Bild frei, Maßstab offen), mp5a5, fal, m4modular, svd, p90, mossberg590 (Bild frei, Maßstab/Endfreigabe offen), MP9N (Neurender prüfen). Gesperrt: winchester1867 (Anschlagbild).
+Offen: svd (P1 Kornpfosten), makarov_pm/malorian/rainier_ak (Stahlregel-Neurender). Gesperrt: winchester1867 (Anschlagbild).
 
 Assets: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, fab_stationen Gr. 2, Schaubild Haus F3, Beton innen, VFX-Kappen R11 endfrei. Gesperrt: amboss_2 (Schatten 22 %), backofen_gross (M-26). Asset P1: Hemdzipfel im AAB-Basis-Zombie.
 
@@ -46,3 +46,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 05:12 UTC: PR #25 Trefferreaktion f506152 Code FREI (119/119, p99 0,376 ms). Endfreigabe wartet auf Bildnachweis (Liste D, Bild-QS). P2: Flinch soll Angriff unterbrechen (AttackCd); Maimed nicht gespeichert. Konflikt #8 (Player.cs, ZombieSim.cs). An Gegner-KI.
 - 7.12. 05:15 UTC: Leistungsprüfer = neue Fach-QS (Performance, docs/LEISTUNG.md PR #23 Entwurf). L1 0.41 ungültig (VSync 143 Hz), Teilwerte im Budget. LP-1 P1 GC-Gen1-Spitzen 20–29 ms alle ≈42 s (= B41-3) beim Spiel-Thread. Nachmessung ohne VSync läuft.
 - 7.12. 05:22 UTC: Waffen-Umwandlung yrgltu 162ed1b (alle 43 Waffen, Paket 3 drin, Gegenlicht quer 0,63–0,71, QS_CHECK 0 offen): Lizenzen geprüft ok (m4modular/mp5a5/fal/p90/svd/mossberg590/revolver357/mp9n ROT bzw. CC BY+ROT). Maßstab frei (M-31, M-33 erledigt). Endfreigabe je Waffe nach Bild-QS zu 162ed1b (Visier-Korrekturen neu). Makarov/Malorian/Rainier offen (Stahlregel-Neurender, Lord: Waffen niedrig priorisiert).
+- 7.12. 05:24 UTC: ENDFREIGABE Grundwaffen yrgltu 162ed1b (Bild-QS 16 frei, Maßstab frei, Lizenz geprüft; ROT nur privat, ar181 GELB): revolver357, mp5a5, fal, m4modular, p90, mossberg590, mp9, mp9n, ar181. Übrige der 16 (glock21, m1911, m249, mg42, rs2m60, scar, m4blockii) behalten Freigabe. SVD GESPERRT (P1 Kornpfosten fehlt, Bild-QS-Freigabe 00:34 zurückgenommen; war bei Ober-QS nie endfrei). An Discord.
