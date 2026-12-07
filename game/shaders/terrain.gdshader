@@ -193,7 +193,8 @@ void fragment() {
 	// Hochgebirge: anstehender Fels auch in der Ebene, als Platten zwischen dem Schotter
 	float fels_hg = bb.g * smoothstep(0.56, 0.68, g_mid * 0.7 + g_hi * 0.3);
 	float rock_m = max(smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15), fels_hg) * (1.0 - COLOR.g);
-	c = mix(c, rock, rock_m);
+	// Hochgebirge: Felsplatten dunkler als der Fels der Hänge, sonst leuchten sie zwischen grauem Schotter wie Schnee/Sand (Bild v4)
+	c = mix(c, mix(rock, rock * 0.5 * (0.8 + 0.4 * g_hi), bb.g), rock_m);
 	// Schneegrenze (Bild-QS W2h: wie mit dem Lineal): Versatz je Ort aus der Welt-Karte (Rinne tiefer, Grat höher)
 	// plus mittleres Rauschen, damit sie auch im Kleinen ausfranst
 	float snow_ort = snow_line + (biome_aktiv && schnee_versatz_m > 0.0 ? (bb.a - 0.5) * 2.0 * schnee_versatz_m : 0.0) - (g_mid - 0.5) * 12.0;
