@@ -28,6 +28,8 @@ public sealed partial class ZombieSim
     private readonly float[] _pushX = new float[Capacity], _pushZ = new float[Capacity];
     /// <summary>Blickrichtung beim Fallen: Die Figur fällt vom Treffer weg (Renderer dreht den Fall-Clip danach).</summary>
     public readonly float[] FallHeading = new float[Capacity];
+    /// <summary>1 = fällt nach vorn auf den Bauch (Treffer von hinten), 0 = rückwärts.</summary>
+    public readonly byte[] FallFwd = new byte[Capacity];
     /// <summary>Folgen von Gliedverlust: Bit 0 kriecht (Bein ab), Bit 1 einhändig (Arm ab).</summary>
     public readonly byte[] Maimed = new byte[Capacity];
     public const byte MaimCrawl = 1, MaimOneArm = 2;
@@ -115,7 +117,7 @@ public sealed partial class ZombieSim
         float along = d2.X * sh + d2.Y * ch;          // + = Schlag von hinten (schiebt nach vorn)
         float lateral = d2.X * ch - d2.Y * sh;        // + = schiebt nach rechts der Figur
         float zoneGain = zone switch { HitZone.Head or HitZone.Jaw => 1.6f, HitZone.LegL or HitZone.LegR => 0.45f, HitZone.ArmL or HitZone.ArmR => 0.7f, _ => 1f };
-        float kick = Math.Clamp(imp, 0.15f, 2.5f) * 4.2f * zoneGain;
+        float kick = Math.Clamp(imp, 0.15f, 2.5f) * 6.0f * zoneGain;
         _leanVP[i] += -along * kick;                  // Schlag von vorn (along < 0) kippt nach hinten (Pitch +)
         _leanVR[i] += lateral * kick * 0.8f + (zone == HitZone.ArmR ? -0.6f : zone == HitZone.ArmL ? 0.6f : 0f) * kick * 0.4f;
         ReactFlinches++;
@@ -148,7 +150,9 @@ public sealed partial class ZombieSim
                 // liegen 1,6–3,2 s, bei Explosion länger; wer kriecht, bleibt am Boden und kriecht danach weiter
                 ReactLen[i] = 1.6f + (float)rnd.NextDouble() * 1.6f + (w == WoundType.Explosion ? 1.5f : 0f);
                 // Fall vom Treffer weg: Fall-Clip kippt rückwärts, also blickt die Figur dem Schlag entgegen
-                FallHeading[i] = MathF.Atan2(-d2.X, -d2.Y);
+                // Treffer von hinten (along > 0): nach vorn auf den Bauch, Blick in Schlagrichtung
+                FallFwd[i] = (byte)(along > 0.3f ? 1 : 0);
+                FallHeading[i] = FallFwd[i] != 0 ? MathF.Atan2(d2.X, d2.Y) : MathF.Atan2(-d2.X, -d2.Y);
                 float push = MathF.Min(imp, 3f) * 0.8f;
                 _pushX[i] = d2.X * push; _pushZ[i] = d2.Y * push;
                 ReactFalls++;
@@ -194,7 +198,7 @@ public sealed partial class ZombieSim
     {
         React[i] = ReactKind.None; ReactT[i] = 0; ReactLen[i] = 0;
         LeanPitch[i] = LeanRoll[i] = _leanVP[i] = _leanVR[i] = 0;
-        _pushX[i] = _pushZ[i] = 0; Maimed[i] = 0; FallHeading[i] = 0;
+        _pushX[i] = _pushZ[i] = 0; Maimed[i] = 0; FallHeading[i] = 0; FallFwd[i] = 0;
     }
 
     /// <summary>Dauer des Aufstehens (s): Fall-Clip rückwärts.</summary>
@@ -217,8 +221,8 @@ public sealed partial class ZombieSim
             {
                 _leanVP[i] += (-k * LeanPitch[i] - c * _leanVP[i]) * h;
                 _leanVR[i] += (-k * LeanRoll[i] - c * _leanVR[i]) * h;
-                LeanPitch[i] = Math.Clamp(LeanPitch[i] + _leanVP[i] * h, -0.55f, 0.55f);
-                LeanRoll[i] = Math.Clamp(LeanRoll[i] + _leanVR[i] * h, -0.45f, 0.45f);
+                LeanPitch[i] = Math.Clamp(LeanPitch[i] + _leanVP[i] * h, -0.6f, 0.6f);
+                LeanRoll[i] = Math.Clamp(LeanRoll[i] + _leanVR[i] * h, -0.5f, 0.5f);
             }
             if (MathF.Abs(LeanPitch[i]) + MathF.Abs(LeanRoll[i]) + MathF.Abs(_leanVP[i]) * 0.05f + MathF.Abs(_leanVR[i]) * 0.05f < 0.002f)
             { LeanPitch[i] = LeanRoll[i] = _leanVP[i] = _leanVR[i] = 0; }

@@ -49,9 +49,9 @@ public partial class ReactVorschau : Node3D
         {
             switch (name)
             {
-                case "kopf": _sim.React[i] = ReactKind.Flinch; _sim.LeanPitch[i] = 0.32f; break;                        // Kopftreffer von vorn: schnellt zurück (Spitzenwert Test 0,27–0,32 rad)
-                case "rumpf": _sim.React[i] = ReactKind.Flinch; _sim.LeanPitch[i] = 0.12f; _sim.LeanRoll[i] = 0.22f; break;   // Rumpf schräg von links
-                case "bein": _sim.React[i] = ReactKind.Stagger; _sim.ReactT[i] = 0.25f; _sim.LeanRoll[i] = 0.30f; _sim.Moving[i] = 1.2f; break;   // knickt zur Trefferseite
+                case "kopf": _sim.React[i] = ReactKind.Flinch; _sim.ReactT[i] = 0.2f; _sim.LeanPitch[i] = 0.45f; break;                        // Kopftreffer von vorn: schnellt zurück (Spitzenwert Test 0,27–0,32 rad)
+                case "rumpf": _sim.React[i] = ReactKind.Flinch; _sim.ReactT[i] = 0.2f; _sim.LeanPitch[i] = 0.2f; _sim.LeanRoll[i] = 0.3f; break;   // Rumpf schräg von links
+                case "bein": _sim.React[i] = ReactKind.Stagger; _sim.ReactT[i] = 0.25f; _sim.LeanRoll[i] = 0.42f; _sim.Moving[i] = 1.2f; break;   // knickt zur Trefferseite
                 case "kriechen":
                     _sim.Maimed[i] = ZombieSim.MaimCrawl; _sim.Moving[i] = 0.4f; _sim.State[i] = ZState.Chase;
                     _gore[i] = VfxGore.Pack(VfxGore.WithChildren(VfxGore.ShinL), 0.35f);                                 // linker Unterschenkel ab
