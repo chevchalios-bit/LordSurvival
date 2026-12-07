@@ -53,6 +53,8 @@ public static class Fracture
         /// <summary>Holzsplitter: Fuß, Richtung (in den Ausbruch), halbe Breite, Länge, halbe Dicke, Flächennormale.</summary>
         internal readonly List<(Vector3 at, Vector3 dir, float w, float len, float t, Vector3 n)> Splinters = new();
         internal uint Seed;
+        /// <summary>Baustoff des Bruchs (Replace setzt ihn): Ziegel rastet Abbruchflächen auf Steine und Fugen.</summary>
+        public Break Kind = Break.Beton;
         public Vector3 Min, Max;
         /// <summary>Dünnstes Teil der Form (m): das Gitter wird so fein, dass mindestens gut zwei Zellen hineinpassen.</summary>
         public float MinFeature = float.MaxValue;
@@ -568,7 +570,26 @@ public static class Fracture
                     if (fallen[w]) (nb[w] ??= new List<int>()).Add(u);
                 }
             var tmp = verts.ToArray(); var pre = verts.ToArray();
-            for (int it = 0; it < 8; it++)
+            if (f.Kind == Break.Ziegel)
+            {
+                // Ziegel (Bau/Welt R44 P1 „Lehmklumpen“): Abbruch entlang Lager- und Stoßfugen, Stufen aus ganzen und halben Steinen
+                for (int i = 0; i < verts.Count; i++)
+                {
+                    if (!fallen[i]) continue;
+                    var q = verts[i];
+                    int row = (int)MathF.Round(q.Y / BrickRow);
+                    float y = row * BrickRow;
+                    int rr = (int)MathF.Floor(q.Y / BrickRow);
+                    float off = 0.5f * (((rr % 2) + 2) % 2) * BrickLen;
+                    float Joint(float u) => MathF.Round((u + off) / BrickLen) * BrickLen - off;
+                    var x = q;
+                    if (MathF.Abs(q.Y - y) < h * 0.6f) x.Y = y;
+                    if (MathF.Abs(q.X - Joint(q.X)) < h * 0.6f) x.X = Joint(q.X);
+                    if (MathF.Abs(q.Z - Joint(q.Z)) < h * 0.6f) x.Z = Joint(q.Z);
+                    if (f.ShapeSdf(x) < -1e-3f) verts[i] = x;
+                }
+            }
+            else for (int it = 0; it < 8; it++)
             {
                 for (int i = 0; i < verts.Count; i++)
                 {
@@ -578,6 +599,19 @@ public static class Fracture
                     tmp[i] = f.ShapeSdf(x) < -1e-3f ? x : verts[i];
                 }
                 for (int i = 0; i < verts.Count; i++) if (fallen[i]) verts[i] = tmp[i];
+            }
+            if (f.Kind is Break.Beton or Break.Stahlbeton)
+            {
+                // raue Betonbruchfläche statt glatter Milchglas-Fläche (Bild-QS 0.42 R2): kleine Körnung je Punkt, ±7 mm, ortsfest
+                for (int i = 0; i < verts.Count; i++)
+                {
+                    if (!fallen[i]) continue;
+                    var q = verts[i];
+                    uint hsh = (uint)((int)MathF.Round(q.X * 1000) * 73856093 ^ (int)MathF.Round(q.Y * 1000) * 19349663 ^ (int)MathF.Round(q.Z * 1000) * 83492791);
+                    hsh ^= hsh >> 13; hsh *= 0x5bd1e995; hsh ^= hsh >> 15;
+                    var jit = new Vector3((hsh & 255) / 127.5f - 1f, ((hsh >> 8) & 255) / 127.5f - 1f, ((hsh >> 16) & 255) / 127.5f - 1f) * 0.007f;
+                    if (f.ShapeSdf(q + jit) < -1e-3f) verts[i] = q + jit;
+                }
             }
             for (int pass = 0; pass < 4; pass++)
             {
@@ -692,6 +726,38 @@ public static class Fracture
                 }
                 verts[i] = x;
             }
+            // Rand der Abbruchfläche auf der heilen Außenfläche (Bild-QS 0.42 R2 P1 „Rastertreppe aus 8 gleichen Stufen“):
+            // die Umrisslinie innerhalb der Fläche glätten (nur Nachbarn am selben Rand), danach wieder auf die Ebene legen
+            {
+                var rim = new bool[verts.Count];
+                var rnb = new List<int>[verts.Count];
+                foreach (var (ta, tb, tc) in triList)
+                    foreach (var (u, w) in new[] { (ta, tb), (tb, tc), (tc, ta) })
+                    {
+                        if (fallen[u] && !fallen[w]) rim[w] = true;
+                        if (fallen[w] && !fallen[u]) rim[u] = true;
+                    }
+                for (int i = 0; i < verts.Count; i++) if (rim[i] && (f.IsBreak(verts[i]) || MathF.Abs(f.ShapeSdf(verts[i])) > 2e-3f)) rim[i] = false;
+                foreach (var (ta, tb, tc) in triList)
+                    foreach (var (u, w) in new[] { (ta, tb), (tb, tc), (tc, ta) })
+                        if (rim[u] && rim[w]) { (rnb[u] ??= new List<int>()).Add(w); (rnb[w] ??= new List<int>()).Add(u); }
+                var rt = verts.ToArray();
+                for (int it = 0; it < 6; it++)
+                {
+                    for (int i = 0; i < verts.Count; i++)
+                    {
+                        if (!rim[i] || rnb[i] == null || rnb[i].Count < 2) continue;
+                        var avg = Vector3.Zero; foreach (int j in rnb[i]) avg += verts[j];
+                        var x = verts[i].Lerp(avg / rnb[i].Count, 0.5f);
+                        // zurück auf die nächste Hüllebene
+                        float best = float.MaxValue; var bn = Vector3.Zero; float bd = 0;
+                        foreach (var (n, d, _) in planes) { float dd = MathF.Abs(n.Dot(x) - d); if (dd < best) { best = dd; bn = n; bd = d; } }
+                        x -= bn * (bn.Dot(x) - bd);
+                        rt[i] = MathF.Abs(f.ShapeSdf(x)) < 2e-3f && (x - verts[i]).Length() < h ? x : verts[i];
+                    }
+                    for (int i = 0; i < verts.Count; i++) if (rim[i]) verts[i] = rt[i];
+                }
+            }
             // Dreiecke, die durch das Einrasten umklappen oder entarten, behalten ihre ursprünglichen Punkte
             for (int pass = 0; pass < 4; pass++)
             {
@@ -739,6 +805,34 @@ public static class Fracture
         return tris;
     }
 
+    /// <summary>Kraterebenen, die fast in einer Außenfläche liegen (Bretter enden 2 mm hinter der Blockkante), um 3 cm nach außen schieben:
+    /// sonst bleibt eine Haut von 1–2 mm, die das Rechengitter als regelmäßige Sägezahnreihe zeigt (Bild-QS 0.42 R2 P1, Holz s4).</summary>
+    private static void PushCoplanar(Field f)
+    {
+        var hull = new List<(Vector3 n, float d)>();
+        foreach (var sp in f.Parts)
+        {
+            if (sp.IsBox)
+            {
+                var rot = sp.InvRot.Transposed();
+                for (int ax = 0; ax < 3; ax++)
+                {
+                    var la = ax == 0 ? Vector3.Right : ax == 1 ? Vector3.Up : Vector3.Back;
+                    float he = ax == 0 ? sp.H.X : ax == 1 ? sp.H.Y : sp.H.Z;
+                    foreach (float sg in new[] { 1f, -1f }) { var n = (rot * la * sg).Normalized(); hull.Add((n, n.Dot(sp.C) + he)); }
+                }
+            }
+            else foreach (var pl in sp.Planes) hull.Add(pl);
+        }
+        foreach (var c in f.Craters)
+        {
+            if (c.IsBox || c.Planes == null) continue;
+            for (int k = 0; k < c.Planes.Length; k++)
+                foreach (var (hn, hd) in hull)
+                    if (c.Planes[k].n.Dot(hn) > 0.999f && MathF.Abs(c.Planes[k].d - hd) < 0.012f) { c.Planes[k] = (c.Planes[k].n, hd + 0.03f); break; }
+        }
+    }
+
     /// <summary>Beschädigtes Teil komplett erzeugen (Netz statt Würfel). start = Index, ab dem das Teil im Baukasten steht.</summary>
     public static void Replace(MeshBuilder b, int start, Field f, Vector3 center, int stage, int seed, Color col, Break kind = Break.Beton)
     {
@@ -746,13 +840,16 @@ public static class Fracture
         b.U2 ??= new List<Vector2>();
         if (b.U2.Count > start) b.U2.RemoveRange(start, b.U2.Count - start);
         while (b.U2.Count < start) b.U2.Add(Vector2.Zero);
+        f.Kind = kind;
         AddCraters(f, center, stage, seed, kind);
+        PushCoplanar(f);
         // Ohne Nachbarn kann bei Stufe 4 alles abfallen (Block unsichtbar, Kollision bliebe): dann mit milderem Ausbruch neu
         while (Mesh(b, f, col) == 0 && f.Held != 0b1111 && stage > 1)
         {
             stage--;
             f.Craters.Clear(); f.Dents.Clear(); f.Splinters.Clear(); f.Grid = null; f.GridSolid = null;
             AddCraters(f, center, stage, seed, kind);
+            PushCoplanar(f);
         }
         int meshEnd = b.V.Count;
         if (kind == Break.Stahlbeton && stage >= 2) Rebar(b, f);

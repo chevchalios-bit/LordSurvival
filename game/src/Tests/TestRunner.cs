@@ -1311,7 +1311,7 @@ public static class TestRunner
     {
         // Bild-QS 0.42 (P1): frei stehender Block Stufe 4 – der Rest schwebte über dem Boden. Ohne Nachbarn (Held = 0) muss jedes
         // zusammenhängende Bruchstück bis zum Boden reichen; Splitter und Stäbe nur an stehendem Material.
-        int blocks = 0, parts = 0, floating = 0, empty = 0, fallenV = 0, onGrid = 0, spl = 0, splLoose = 0;
+        int blocks = 0, parts = 0, floating = 0, empty = 0, fallenV = 0, onGrid = 0, spl = 0, splLoose = 0, brickV = 0, onBrick = 0;
         foreach (var kind in new[] { Fracture.Break.Holz, Fracture.Break.Ziegel, Fracture.Break.Beton, Fracture.Break.Stahlbeton })
             for (int seed = 1; seed <= 12; seed++)
                 for (int stage = 3; stage <= 4; stage++)
@@ -1349,6 +1349,17 @@ public static class TestRunner
                     for (int i = 0; i < meshEnd; i++)
                     {
                         if (b.U2[i].X < 0.5f || !(f.Sdf(b.V[i]) < -0.01f)) continue;
+                        if (kind == Fracture.Break.Ziegel)
+                        {
+                            // Ziegel: Abbruch auf Lagerfugen (0,105 m) oder Stoßfugen (0,25 m, Läuferverband) statt Lehmklumpen
+                            brickV++;
+                            var q = b.V[i];
+                            int rr = (int)MathF.Floor(q.Y / Fracture.BrickRow + 1e-3f);
+                            float off = 0.5f * (((rr % 2) + 2) % 2) * Fracture.BrickLen;
+                            bool OnJ(float u) => MathF.Abs((u + off) / Fracture.BrickLen - MathF.Round((u + off) / Fracture.BrickLen)) * Fracture.BrickLen < 1e-3f;
+                            if (MathF.Abs(q.Y / Fracture.BrickRow - MathF.Round(q.Y / Fracture.BrickRow)) * Fracture.BrickRow < 1e-3f || OnJ(q.X) || OnJ(q.Z)) onBrick++;
+                            continue;
+                        }
                         fallenV++;
                         var g = (b.V[i] - f.GridO) / f.GridH;
                         int lat = (MathF.Abs(g.X - MathF.Round(g.X)) < 1e-3f ? 1 : 0) + (MathF.Abs(g.Y - MathF.Round(g.Y)) < 1e-3f ? 1 : 0) + (MathF.Abs(g.Z - MathF.Round(g.Z)) < 1e-3f ? 1 : 0);
@@ -1361,6 +1372,8 @@ public static class TestRunner
         Check("Frei stehender Block: Bruchrest steht auf dem Boden", floating == 0 && empty == 0,
             $"{blocks} Blöcke Stufe 3–4 ohne Nachbarn (Holz/Ziegel/Beton/Stahlbeton), Bruchstücke {parts}, schwebend {floating}, ganz leer {empty}");
         Check("Splitter sitzen am stehenden Holz", splLoose == 0, $"Splitter {spl}, ohne Holz daneben {splLoose}");
+        Check("Ziegel: Abbruch entlang der Fugen", brickV > 0 && onBrick * 10 >= brickV * 6,
+            $"Bruchpunkte im abgefallenen Ziegel {brickV}, auf Lager- oder Stoßfuge {onBrick} ({(brickV > 0 ? 100f * onBrick / brickV : 0):0.0} %, Ziel ≥ 60 %)");
         Check("Abbruchflächen geglättet (keine Rastertreppe)", fallenV > 0 && onGrid * 10 <= fallenV,
             $"Bruchpunkte im abgefallenen Material {fallenV}, davon noch auf Gitterkanten {onGrid} ({(fallenV > 0 ? 100f * onGrid / fallenV : 0):0.0} %, Grenze 10 %)");
     }
