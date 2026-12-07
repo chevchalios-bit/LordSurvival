@@ -29,7 +29,7 @@ Gesperrt / in Arbeit:
 - PR #24 Aufräumen (Doku): Verschiebung wörtlich geprüft (79/79 Zeilen im Archiv); Endfreigabe nach Code-QS.
 
 Waffen – Grundwaffen endfrei: Malorian, MP9, Rainier, Makarov (P2), M4 Block II, Glock 21, M1911, AR181, SCAR-H, MG42, M249, RS2M60, benellim2, g17gen5, fn509, hkp30l, steyrhahn, starmodelb, pt9m, kar98k, mosin, winchester1873, fg42, hkump45, remington870, aa12, hksmg2, hkump378, hkmp7, m1897, s686, ppsh41.
-Offen: svd (P1 Kornpfosten), makarov_pm/malorian/rainier_ak (Stahlregel-Neurender). Gesperrt: winchester1867 (Anschlagbild).
+Offen: makarov_pm/malorian/rainier_ak (Stahlregel-Neurender). Gesperrt: winchester1867 (Anschlagbild).
 
 Assets: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, fab_stationen Gr. 2, Schaubild Haus F3, Beton innen, VFX-Kappen R11 endfrei. Gesperrt: amboss_2 (Schatten 22 %), backofen_gross (M-26). Asset P1: Hemdzipfel im AAB-Basis-Zombie.
 
@@ -51,3 +51,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 05:26 UTC: PR #26 5e83a28 ENDFREIGABE (Diff zu 41fa655 selbst geprüft: nur Kommentar verschoben, testbericht raus, main 3b848aa ohne Konflikt; 9 Dateien). Merge nur 5e83a28 durch Spiel-Thread.
 - 7.12. 05:25 UTC: PR #25 Bild R1 (2b6acbf) GESPERRT (Bild-QS): P1 Liste M fehlt, Figur 20 % statt ≥60 %, Hocke springt beim Fallen, Gegenlicht fehlt. Keine Endfreigabe; neuer Code-Stand 2b6acbf braucht auch Code-QS.
 - 7.12. 05:26 UTC: main 48961c07 = Merge PR #26, Baum identisch mit 5e83a28 – geprüft OK. GD-Auflagen + UEBERGABE-P2 auf spiel-0.42 (b91ff22a, a75df560).
+- 7.12. 05:32 UTC: ENDFREIGABE svd (yrgltu 11e467c7, ROT; Kornpfosten eigenes Werk in LIZENZEN; Diff zu 162ed1bb nur SVD + konfig). Bild-QS frei, Maßstab frei. An Discord. Stand 11e467c7 komplett frei außer Makarov/Malorian/Rainier (offen) und winchester1867 (gesperrt).
