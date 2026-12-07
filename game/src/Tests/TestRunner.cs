@@ -88,6 +88,7 @@ public static partial class TestRunner
         Run(FreeStandingTest);
         Run(EdgeChamferTest);
         Run(ThinFlapTest);
+        Run(BrickJointTest);
         Run(FractureBudgetTest);
         if (System.Environment.GetEnvironmentVariable("LS_OBJ") is string objDir) BruchDump(objDir);
         Run(ShapeOwnerTest);
@@ -1451,6 +1452,36 @@ public static partial class TestRunner
         float r = flaps / (float)Math.Max(1, tris);
         Check("Bruch: keine Lappen (2 cm Material hinter jeder Bruchfläche)", r < 0.01f,
             $"{meshes} Netze (Kasten, gedreht, Wand 0,2 m, Formblöcke mit Rot4) × 4 Baustoffe, Bruchdreiecke über dickem Material {tris}, davon Platte unter 2 cm (Gegenfläche parallel) {flaps} ({r:P2}, Grenze 1 %)" + (worst != "" ? $"; erster: {worst}" : ""));
+    }
+
+    /// <summary>Bau/Welt-QS R45: Ziegel brechen an den Fugen. Anteil der Bruch-Eckpunkte, die auf keiner Fugenebene liegen
+    /// (Lagerfuge 0,105 m oder Stoßfuge 0,25 m im Läuferverband), Ziel unter 3 %.</summary>
+    private static void BrickJointTest()
+    {
+        int pts = 0, off = 0;
+        foreach (var held in new byte[] { 0b1111, 0 })
+            for (int seed = 1; seed <= 12; seed++)
+                for (int stage = 2; stage <= 4; stage++)
+                {
+                    var f = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
+                    f.Held = held;
+                    var b = new MeshBuilder();
+                    Fracture.Replace(b, 0, f, new Vector3(0, 0.5f, 0), stage, seed * 11 + stage, Colors.White, Fracture.Break.Ziegel);
+                    for (int i = 0; i < b.V.Count; i++)
+                    {
+                        if (b.U2[i].X < 0.5f) continue;
+                        var q = b.V[i];
+                        if (MathF.Abs(f.ShapeSdf(q)) > 2e-3f) continue;   // nur die Umrisslinie des Ausbruchs auf der Außenfläche (Bau/Welt R45: ganze oder halbe Steine)
+                        pts++;
+                        int rr = (int)MathF.Floor((q.Y + 1e-4f) / Fracture.BrickRow);
+                        float o = 0.5f * (((rr % 2) + 2) % 2) * Fracture.BrickLen;
+                        bool On(float v, float raster, float shift) => MathF.Abs(MathF.Round((v + shift) / raster) * raster - shift - v) < 0.004f;
+                        if (!On(q.Y, Fracture.BrickRow, 0f) && !On(q.X, Fracture.BrickLen, o) && !On(q.Z, Fracture.BrickLen, o)) off++;
+                    }
+                }
+        float r = off / (float)Math.Max(1, pts);
+        Check("Ziegel: Bruchflächen auf dem Fugenraster", r < 0.03f,
+            $"72 Ziegelblöcke Stufe 2–4 (mit und ohne Nachbarn), Eckpunkte am Ausbruchrand {pts}, nicht auf einer Fugenebene {off} ({r:P1}, Ziel unter 3 %)");
     }
 
     private static void FreeStandingTest()

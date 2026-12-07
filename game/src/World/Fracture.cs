@@ -194,7 +194,7 @@ public static class Fracture
     public static Break BreakOf(Mat m) => m switch { Mat.Wood => Break.Holz, Mat.Brick => Break.Ziegel, Mat.Steel or Mat.Roof => Break.Metall, _ => Break.Beton };
 
     // Raster wie im Blockshader (schaden_stein): Ziegelreihe 0,105 m, Stein 0,25 m, Läuferverband; Bretter 0,25 m
-    public const float BrickRow = 0.105f, BrickLen = 0.25f, Board = 1f / 6f;
+    public const float BrickRow = 2f / 19f, BrickLen = 0.25f, Board = 1f / 6f;
 
     private static Vector3 Axis(Vector3 n)
     {
@@ -764,10 +764,35 @@ public static class Fracture
                 verts[i] = x;
                 if (bc.Count >= 2) DebugBreakEdges++;
             }
+            // Ziegel (Bau/Welt-QS R45): Bruchflächen rasten auf das Fugenraster – am Rand stehen nur ganze oder halbe Steine
+            void SnapJoint(int i)
+            {
+                var q = verts[i];
+                int rr = (int)MathF.Floor((q.Y + 1e-4f) / BrickRow);
+                float off = 0.5f * (((rr % 2) + 2) % 2) * BrickLen;
+                float Joint(float v) => MathF.Round((v + off) / BrickLen) * BrickLen - off;
+                float Row(float v) => MathF.Round(v / BrickRow) * BrickRow;
+                float tol = MathF.Abs(f.ShapeSdf(q)) < 2e-3f ? h * 1.6f : h * 0.95f;   // auf der Außenfläche (Ausbruchrand) stärker rasten
+                var x = q;
+                float dy = Row(q.Y) - q.Y, dx = Joint(q.X) - q.X, dz = Joint(q.Z) - q.Z;
+                // nur quer zur Bruchfläche rasten lassen, die Tiefe bleibt
+                if (MathF.Abs(dy) < tol) x.Y += dy;
+                if (MathF.Abs(dx) < tol) x.X += dx;
+                if (MathF.Abs(dz) < tol) x.Z += dz;
+                if (x == q) return;
+                if (MathF.Abs(f.ShapeSdf(q)) < 2e-3f)
+                {
+                    // Randpunkt bleibt auf der Außenfläche: die Achse quer zur Fläche nicht verschieben
+                    if (MathF.Abs(x.X - q.X) > 1e-6f && MathF.Abs(f.ShapeSdf(new Vector3(x.X, q.Y, q.Z))) > 2e-3f) x.X = q.X;
+                    if (MathF.Abs(x.Y - q.Y) > 1e-6f && MathF.Abs(f.ShapeSdf(new Vector3(q.X, x.Y, q.Z))) > 2e-3f) x.Y = q.Y;
+                    if (MathF.Abs(x.Z - q.Z) > 1e-6f && MathF.Abs(f.ShapeSdf(new Vector3(q.X, q.Y, x.Z))) > 2e-3f) x.Z = q.Z;
+                }
+                if (x != q && f.ShapeSdf(x) < 1e-3f) verts[i] = x;
+            }
             for (int i = 0; i < verts.Count; i++)
             {
                 var q = verts[i];
-                if (f.IsBreak(q)) { SnapBreak(i); continue; }
+                if (f.IsBreak(q)) { SnapBreak(i); if (f.Kind == Break.Ziegel) SnapJoint(i); continue; }
                 cand.Clear();
                 foreach (var (n, d, pi) in planes)
                     if (MathF.Abs(n.Dot(q) - d) < h * 1.05f && f.Parts[pi].Sdf(q) > -h * 1.05f) cand.Add((n, d));
