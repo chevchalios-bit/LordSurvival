@@ -233,17 +233,20 @@ public partial class Main : Node3D
             await Shot(name, eye, eyeH, look, pitch, true);
         }
         Action pin = null;   // hält Figuren für ein Bild an Ort und Haltung fest
-        async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false, double hour = 11.5, WeatherKind? wxo = null, float wetAmt = -1f, float? floorY = null)
+        async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false, double hour = 11.5, WeatherKind? wxo = null, float wetAmt = -1f, float? floorY = null, float fov = 0f)
         {
-            if (System.Environment.GetEnvironmentVariable("LS_BILD") is { Length: > 0 } only && !only.Split(',').Any(o => name.Contains(o.Trim()))) return;   // nur bestimmte Bilder (Komma-Liste)
+            if (System.Environment.GetEnvironmentVariable("LS_BILD") is { Length: > 0 } only && !only.Split(',').Any(o => o.Trim() is var t && (t.StartsWith('=') ? name == t[1..] : name.Contains(t)))) return;   // „=name“ = genau dieses Bild   // nur bestimmte Bilder (Komma-Liste)
             _clock.GameMinutes = hour * 60; _clock.Paused = true;
             var wx = wxo ?? (wet ? WeatherKind.Regen : WeatherKind.Klar);
             _env.Weather = wx; _env.Target = wx; _env.Wetness = wetAmt >= 0 ? wetAmt : wet ? 1f : 0f; _env.NextChangeHours = 1e9;
             (_env.Cloud, _env.RainAmt, _env.FogAmt) = EnvController.Params(wx); _env.Rain.Emitting = _env.RainAmt > 0.15f;
             float gy = floorY ?? _w.Height(eye.X, eye.Y);
             await Teleport(new Vector3(eye.X, gy + 0.3f, eye.Y), YawTo(eye, look), pitch);
+            float fov0 = _player.Cam.Fov;
+            if (fov > 0) _player.Cam.Fov = fov;   // Liste M: Maßstabsbild mit FOV ≤ 50°
             for (int f = 0; f < 90; f++)
             {
+                _sim.Clear(); _player.Surv.Health = _player.Surv.HealthMax;   // Bau/Welt-QS 0.41: keine Zombies, Figur stirbt nicht während der Aufnahme
                 _player.GlobalPosition = new Vector3(eye.X, gy + eyeH - 1.66f, eye.Y); _player.ResetMotion();
                 pin?.Invoke();
                 await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -251,6 +254,7 @@ public partial class Main : Node3D
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             var img = GetViewport().GetTexture().GetImage();
             img.SavePng(Path.Combine(dir, name + ".png"));
+            _player.Cam.Fov = fov0;
             GD.Print("BILD: " + name);
         }
         // Großlandschaft (Weltplan W1): Seeufer, Flusstal, Gebirge, Luftbild; Seed über --welt=SEED
@@ -444,6 +448,13 @@ public partial class Main : Node3D
                     pc.Hp = pc.MaxHp * dmgFrac[k]; _build.St.Touch(pc.Id);
                 }
             _build.Settle();
+            // Liste M: Maßstabsfigur 1,80 m (Spielerkapsel Ø 0,64 m) links neben jeder Schadensreihe, in der Ebene der Blöcke
+            for (int m = 0; m < dmgMats.Length; m++)
+            {
+                var fig = new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.32f, Height = 1.8f }, Name = "Massstabsfigur_1_80m" };
+                fig.MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.3f, 0.3f, 0.32f), Roughness = 0.8f };   // dunkler: in der Cloud überstrahlt Hellgrau
+                AddChild(fig); fig.GlobalPosition = new Vector3(bx - 0.9f, y0 + 1f + 0.9f, dz - m * 4 + 0.5f);
+            }
             float EyeH(Vector2 e, float up) => y0 + 1f + up - _w.Height(e.X, e.Y);
             var cat = new Vector2(bx + ns, bz + mats.Length);
             var e1 = new Vector2(bx + ns, bz - 9); await Shot("bloecke_katalog", e1, EyeH(e1, 3.5f), cat, -0.42f, hour: 10.5);
@@ -465,12 +476,13 @@ public partial class Main : Node3D
                 for (int k = 1; k < dmgFrac.Length; k++)
                 {
                     var bc = new Vector2(bx + k * 2 + 0.5f, dz - m * 4 + 0.5f);
-                    var ef = bc + new Vector2(0.5f, 1.9f);
-                    await Shot($"bloecke_schaden_{mn}_s{k}", ef, EyeH(ef, 1.0f), bc, -0.3f, hour: 14);
+                    // Bau/Welt-QS 0.41: bildfüllend aus ≤ 1,5 m (1,5 m zur Blockmitte), FOV 50°
+                    var ef = bc + new Vector2(0.4f, 1.45f);
+                    await Shot($"bloecke_schaden_{mn}_s{k}", ef, EyeH(ef, 0.85f), bc, -0.22f, hour: 14, fov: 50f);
                     if (k >= 3)
                     {
-                        var eb = bc + new Vector2(-0.4f, -1.9f);
-                        await Shot($"bloecke_schaden_{mn}_s{k}_gegenlicht", eb, EyeH(eb, 0.9f), bc, -0.25f, hour: 18.2);
+                        var eb = bc + new Vector2(-0.4f, -1.45f);
+                        await Shot($"bloecke_schaden_{mn}_s{k}_gegenlicht", eb, EyeH(eb, 0.85f), bc, -0.22f, hour: 18.2, fov: 50f);
                     }
                 }
             }
