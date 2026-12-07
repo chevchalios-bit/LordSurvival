@@ -358,6 +358,10 @@ def rezepte():
     fo=next((e for e in rec.iter('research') if e.get('name')==K['item']),None)
     return out,(None if fo is None else {'station':fo.get('area'),'voraussetzung':fo.get('requires'),'zutaten':[{'name':i.get('name'),'anzahl':int(i.get('count','1'))} for i in fo.findall('ingredient')],'schaltet_frei':[u.get('name') for u in fo.findall('unlocks')]})
 rz,fo=rezepte()
+_wl=K.get('werte_weglassen',[])   # Konfig: Mod-/Rezeptnamen, die nicht ins Spiel sollen (z. B. Fantasie-Munition)
+if _wl:
+    rz={k:v for k,v in rz.items() if k not in _wl} if isinstance(rz,dict) else [r for r in rz if (r.get('name') if isinstance(r,dict) else r) not in _wl]
+    if fo: fo['schaltet_frei']=[u for u in fo['schaltet_frei'] if u not in _wl]
 
 # ---------- Anbauteile: alle item_modifier aus Lords item_modifiers.xml (Originalwerte, Steckplatz, Art)
 def anbau_werte():

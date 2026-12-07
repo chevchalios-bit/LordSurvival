@@ -244,5 +244,12 @@
   "Handle_M97Shell2_M97Shell2_Fix_m97_sh2_irradiated_M97_m97_m97sh2irradiated_Mesh__M97_ShellsBrassIrradiated.obj",
   "Handle_M97Shell2_M97Shell2_Fix_m97_sh2_energy_M97_m97_m97sh2energy_Mesh__M97_ShellsEnergy.obj",
   "Handle_M97Shell2_M97Shell2_Fix_m97_sh2_energy_M97_m97_m97sh2energy_Mesh__M97_ShellsBrassEnergy.obj"
+ ],
+ "werte_weglassen": [
+  "modM1897LoadIncendiary",
+  "modM1897LoadCryo",
+  "modM1897LoadIrradiated",
+  "modM1897LoadEnergy",
+  "modPspLoadIncendiary"
  ]
 }

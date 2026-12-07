@@ -15196,24 +15196,6 @@
     }
    ]
   },
-  "modPspLoadIncendiary": {
-   "zeit_s": 40.0,
-   "station": "lordWaffenwerkbank_1",
-   "zutaten": [
-    {
-     "name": "resourceOil",
-     "anzahl": 2
-    },
-    {
-     "name": "resourceGunPowder",
-     "anzahl": 10
-    },
-    {
-     "name": "ulmResourceNutsAndBolts",
-     "anzahl": 3
-    }
-   ]
-  },
   "gunHandgunT3James47": {
    "zeit_s": 90.0,
    "station": "lordWaffenwerkbank_3",
@@ -16423,78 +16405,6 @@
     {
      "name": "ulmResourceNutsAndBolts",
      "anzahl": 3
-    }
-   ]
-  },
-  "modM1897LoadIncendiary": {
-   "zeit_s": 40.0,
-   "station": "lordWaffenwerkbank_1",
-   "zutaten": [
-    {
-     "name": "resourceOil",
-     "anzahl": 2
-    },
-    {
-     "name": "resourceGunPowder",
-     "anzahl": 10
-    },
-    {
-     "name": "ulmResourceNutsAndBolts",
-     "anzahl": 3
-    }
-   ]
-  },
-  "modM1897LoadCryo": {
-   "zeit_s": 40.0,
-   "station": "lordWaffenwerkbank_1",
-   "zutaten": [
-    {
-     "name": "resourceSnowBall",
-     "anzahl": 4
-    },
-    {
-     "name": "resourceGunPowder",
-     "anzahl": 10
-    },
-    {
-     "name": "ulmResourceNutsAndBolts",
-     "anzahl": 3
-    }
-   ]
-  },
-  "modM1897LoadIrradiated": {
-   "zeit_s": 40.0,
-   "station": "lordWaffenwerkbank_1",
-   "zutaten": [
-    {
-     "name": "resourceScrapLead",
-     "anzahl": 10
-    },
-    {
-     "name": "resourceAcid",
-     "anzahl": 2
-    },
-    {
-     "name": "resourceGunPowder",
-     "anzahl": 10
-    }
-   ]
-  },
-  "modM1897LoadEnergy": {
-   "zeit_s": 40.0,
-   "station": "lordWaffenwerkbank_1",
-   "zutaten": [
-    {
-     "name": "resourceElectricParts",
-     "anzahl": 4
-    },
-    {
-     "name": "ulmResourceLithiumBattery",
-     "anzahl": 1
-    },
-    {
-     "name": "resourceGunPowder",
-     "anzahl": 10
     }
    ]
   },
@@ -18072,11 +17982,7 @@
    "modM1897Choke",
    "modM1897GlowSight",
    "modM1897HeatShield",
-   "modM1897LoadSlug",
-   "modM1897LoadIncendiary",
-   "modM1897LoadCryo",
-   "modM1897LoadIrradiated",
-   "modM1897LoadEnergy"
+   "modM1897LoadSlug"
   ]
  },
  "steckplaetze_modell": {
