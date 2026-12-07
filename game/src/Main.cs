@@ -1077,7 +1077,7 @@ public partial class Main : Node3D
                 // b) geduckt hindurchgehen (von +Z nach -Z)
                 await Teleport(new Vector3(c0.x + 0.5f, g0 + 0.05f, c0.z + 3.5f), 0, 0);
                 Input.ActionPress("ducken"); Input.ActionPress("vor");
-                for (int i = 0; i < 360; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                for (int i = 0; i < 720; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);   // 6 s: Ducken 1,3 m/s (R-S1) braucht für 3,9 m ≈ 3 s
                 Input.ActionRelease("vor"); Input.ActionRelease("ducken");
                 bool through = _player.GlobalPosition.Z < c0.z - 0.4f;
                 GD.Print($"RAUCHTEST Bewegung: geduckt unter Spalt {gapTop:0.00} m → durch {through}, Aufstehen unter Decke verweigert {stillCrouch}{(through && stillCrouch ? "" : " FEHLER")}");
