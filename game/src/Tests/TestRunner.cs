@@ -1203,15 +1203,19 @@ public static class TestRunner
                 for (int i = 0; i < b.V.Count; i++)
                     if (b.U2[i].Y < -0.5f) { if (f.ShapeSdf(b.V[i]) > 0.002f) outside++; }
                 int rodVerts = Fracture.DebugRebar * 24;
+                var ends = new List<(Vector3 a, Vector3 c, bool anch)>();
                 for (int r0 = b.V.Count - rodVerts; r0 < b.V.Count; r0 += 24)
                 {
-                    // Stabachse aus den Eckpunkten: Mittelpunkte der beiden Enden; ein Ende muss im Beton stecken
+                    // Stabachse: je Ende alle 12 Eckpunkte mitteln (Ringversatz hebt sich auf); ein Ende muss im stehenden Beton stecken
                     Vector3 e0 = Vector3.Zero, e1 = Vector3.Zero;
                     for (int k = 0; k < 4; k++) { e0 += b.V[r0 + k * 6] + b.V[r0 + k * 6 + 3] + b.V[r0 + k * 6 + 5]; e1 += b.V[r0 + k * 6 + 1] + b.V[r0 + k * 6 + 2] + b.V[r0 + k * 6 + 4]; }
-                    e0 /= 12f; e1 /= 12f;   // je Ende alle 12 Eckpunkte: Ringversatz hebt sich auf, Mitte exakt auf der Achse
+                    e0 /= 12f; e1 /= 12f;
                     var ax = (e1 - e0).Normalized();
-                    if (!(f.Kept(e0 - ax * 0.01f) || f.Kept(e1 + ax * 0.01f) || f.Kept(e0 + ax * 0.005f) || f.Kept(e1 - ax * 0.005f))) loose++;
+                    ends.Add((e0, e1, f.Kept(e0 - ax * 0.01f) || f.Kept(e1 + ax * 0.01f) || f.Kept(e0 + ax * 0.005f) || f.Kept(e1 - ax * 0.005f)));
                 }
+                // verbogene Enden (kurze Stücke) hängen an einem verankerten Stab
+                foreach (var e in ends)
+                    if (!e.anch && !ends.Any(o => o.anch && ((o.a - e.a).Length() < 0.01f || (o.c - e.a).Length() < 0.01f))) loose++;
                 for (int i = b.V.Count - rodVerts; i < b.V.Count; i++) if (b.U2[i].Y > -0.5f) notMarked++;
                 var fb = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
                 var bb = new MeshBuilder();

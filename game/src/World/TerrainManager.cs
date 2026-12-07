@@ -124,13 +124,17 @@ public partial class TerrainManager : Node3D
         ApplyDone();
     }
 
+    private readonly List<(float pri, int cx, int cz, int lod, bool col, bool trees)> _wanted = new(256);
+    private readonly List<(int, int)> _remove = new(64);
+    private static readonly Comparison<(float pri, int cx, int cz, int lod, bool col, bool trees)> ByPri = (a, b) => a.pri.CompareTo(b.pri);
+
     private void Scan(Vector3 p, Vector3 velocity)
     {
         // Vorladen in Bewegungsrichtung: Mittelpunkt der Anforderung 4 s voraus
         var ahead = p + new Vector3(velocity.X, 0, velocity.Z) * 4f;
         var (pcx, pcz) = ChunkOf(p);
         int r = (int)MathF.Ceiling(ViewDistance / ChunkSize);
-        var wanted = new List<(float pri, int cx, int cz, int lod, bool col, bool trees)>();
+        var wanted = _wanted; wanted.Clear();   // LP-1: Listen wiederverwenden (keine Belegung je Abtastung)
         for (int cz = pcz - r; cz <= pcz + r; cz++)
             for (int cx = pcx - r; cx <= pcx + r; cx++)
             {
@@ -148,7 +152,7 @@ public partial class TerrainManager : Node3D
                 float pri = MathF.Min(d, da) - (col && (c == null || !c.Collision) ? 10000 : 0) - (c == null ? 500 : 0);
                 wanted.Add((pri, cx, cz, lod, col, trees));
             }
-        wanted.Sort((a, b) => a.pri.CompareTo(b.pri));
+        wanted.Sort(ByPri);
         foreach (var wnt in wanted)
         {
             if (_inFlight >= MaxJobsInFlight) break;
@@ -198,7 +202,7 @@ public partial class TerrainManager : Node3D
 
     private void Unload(Vector3 p)
     {
-        var remove = new List<(int, int)>();
+        var remove = _remove; remove.Clear();
         foreach (var (k, c) in _chunks)
         {
             if (c.Pending) continue;
