@@ -65,3 +65,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 06:23 UTC: Code-QS 0.42 RebarTest (a1b2262) P1: Test prüft nur achsparallelen 1-m-Würfel; Rebar läuft in Welt-Achsen im AABB + 3 cm Überstand ohne SDF-Prüfung → Spielweg (gedrehte Teile, Formblöcke Rot4) ragt raus. Soll: Test mit gedrehten Kästen/Formblöcken, Eckpunkte gegen ShapeSdf ≤2 mm, Stäbe in Teil-Lage, Verlängerung kappen. Code-QS meldet direkt an Spiel-Thread.
 - 7.12. 06:24 UTC: PR #23 be4b5e46 ENDFREIGABE (Code-QS 120/120, Auflage Vorbelegung + Test erfüllt, mergeable clean). Merge nur be4b5e46 durch Spiel-Thread.
 - 7.12. 06:25 UTC: Leistungsprüfer P zu PR #25 (7f3677b) FREI (L1 600 s: Ø 204,6 FPS, p99 5,43 ms, KI 0,233/0,693). Endfreigabe #25 weiter offen: Bild R2 gesperrt, Code-QS für 7f3677b nötig. BOARD-Konflikt nur Doku.
+- 7.12. 06:28 UTC: main 6318bdf1 = Merge PR #23, Baum identisch mit be4b5e46 – geprüft OK.
