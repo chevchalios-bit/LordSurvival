@@ -107,3 +107,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 08:34 UTC: PR #31 1ed9aec: Laden während Nacht (ZombieRec.Rs, Test BloodMoonHordeRules Roundtrip 0 Abw.). Wartet auf Code-QS + Leistungsprüfer.
 - 7.12. 08:35 UTC: Leistungsprüfer PR #31 1ed9aec Liste P FREI (KI 400 Horde Ø 0,83/p99 1,26 ms, 0 B/Takt); Auflage AliveMax 150 bis PC-Messung. Wartet auf Code-QS.
 - 7.12. 09:36 UTC: Maßstab POI R4 (g9tovz 07132a16) Code FREI: M-37 Tür 1,00 licht, M-38 Garagentor 3×2,50, Tests. MASSSTAB 9992c503 (PR #19 endfrei, nicht gemergt).
+- 7.12. 10:36 UTC Runde: main 0d5e41f2 unverändert. Bild-QS 09:37: TA-zerstoerung-044 R5 GESPERRT (P1 Beton-Abplatzer flach/Tarnmuster, P1 Ziegel Treppenbänder); Leistung + Referenz vorhanden.
