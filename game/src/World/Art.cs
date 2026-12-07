@@ -11,6 +11,10 @@ namespace LordSurvival.World;
 public static class Art
 {
     public static ShaderMaterial Terrain;
+    /// <summary>Messschalter „Endgrafik maximal“ (LS_GRAFIK=max / --grafik-max), für Messlauf-Kopf und andere Rollen.</summary>
+    public static bool GrafikMax => LordSurvival.Env.EnvController.GrafikMax;
+    /// <summary>Wie GrafikMax, zusätzlich SDFGI (LS_GRAFIK=max+gi).</summary>
+    public static bool GrafikMaxGi => LordSurvival.Env.EnvController.GrafikMaxGi;
     public static ShaderMaterial Plaster, Brick, Wood, Roof, Concrete, Facade;
     public static StandardMaterial3D Glass, Crate, Bark, Needles, Leaves, ZombieSkin;
     /// <summary>Alle Gebäudematerialien (für Nässe aus dem Wetter).</summary>
@@ -152,11 +156,11 @@ public static class Art
         new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0.25f, Tone: 0.06f, Inner: new Color(0.55f, 0.45f, 0.33f), Fiber: new Vector2(1.6f, 0.12f), Board: -1f / 6f),   // senkrechte Bretterschalung, verwittert (QS: lange Bretter, Naturholz); rot gestrichen: Ordner holz
         new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.0f, 1.0f, 1.0f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f, Inner: new Color(0.58f, 0.59f, 0.60f), InnerMetal: 0.9f),
         // Beton-Scan ist gelbbraun (Mittel R/G/B 103/92/74): Farbfaktor zieht ihn auf neutrales Betongrau (QS: R≈G≈B ±8 %)
-        new("beton", 0.42f, 0, Cell: 1.6f, Tint: new Color(1.38f, 1.5f, 1.78f), Inner: new Color(0.47f, 0.45f, 0.41f)),
+        new("beton", 0.42f, 0, Cell: 1.6f, Tint: new Color(1.38f, 1.5f, 1.78f), Inner: new Color(0.40f, 0.40f, 0.39f)),   // Bruch grau statt beige (Bild v3)
         new("ziegel", 2.0f, 1, MirrorU: false, Tone: 0.05f, Inner: new Color(0.36f, 0.17f, 0.11f), Brick: new Vector2(0.25f, 1.583f / 19f), SizeV: 1.583f),   // Ober-QS P1 Maßstab: NF 71 mm + Fuge = 12 Reihen/m (Scan hat 19 Reihen auf 2 m → senkrecht auf 1,583 m)
         new("putz", 2.0f, 0, Cell: 0.8f, Inner: new Color(0.42f, 0.29f, 0.22f)),
         new("stahl", 1.0f, 1, MirrorU: false, Shift: 2, Dirt: 0.2f, Tone: 0.04f, Tint: new Color(2.4f, 2.4f, 2.4f), Metal: 0.5f, Inner: new Color(0.60f, 0.61f, 0.62f), InnerMetal: 0.95f),
-        new("stahlbeton", 2.0f, 1, MirrorU: false, Dirt: 0.4f, Tone: 0.04f, Panels: 2f, PanelTone: 0.07f, Inner: new Color(0.40f, 0.38f, 0.35f), Rebar: 0.2f),
+        new("stahlbeton", 2.0f, 1, MirrorU: false, Dirt: 0.4f, Tone: 0.04f, Panels: 2f, PanelTone: 0.07f, Inner: new Color(0.36f, 0.36f, 0.35f), Rebar: 0.2f),
     };
     private static readonly Material[] _blockMats = new Material[Enum.GetValues<BMat>().Length];
 

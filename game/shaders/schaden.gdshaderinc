@@ -54,7 +54,7 @@ float sch_zellwert(vec2 q) {
 }
 float sch_ab_feld(vec2 q) {
 	vec2 w = vec2(sch_noise(q * 9.0 + 1.3), sch_noise(q * 9.0 + 7.9)) * 0.12;   // Zellkanten leicht gebrochen
-	return sch_noise(q * 4.0 + 9.0) * 0.42 + sch_zellwert(sch_dreh1(q) * 7.0 + w * 7.0) * 0.33 + sch_noise(sch_dreh1(q) * 11.0 + 4.0) * 0.13 + sch_noise(sch_dreh2(q) * 33.0 + 1.7) * 0.12;
+	return sch_noise(q * 4.0 + 9.0) * 0.3 + sch_zellwert(sch_dreh1(q) * 6.0 + w * 6.0) * 0.5 + sch_noise(sch_dreh1(q) * 11.0 + 4.0) * 0.1 + sch_noise(sch_dreh2(q) * 33.0 + 1.7) * 0.1;   // v3: noch rund → Zellanteil höher
 }
 
 // Dellen in Blech/Stahl (QS Runde 26: statt aufgemalter Kringel echte Mulden über die Normale). Je Zelle 0,4 m höchstens
