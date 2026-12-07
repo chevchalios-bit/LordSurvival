@@ -94,6 +94,8 @@ public partial class Main : Node3D
     private int _quality;
     private string _lastSaveInfo = "noch keine";
     private bool _autoQuit;
+    private double _autoSeconds = 60;   // --sekunden N: Dauer des automatischen Messlaufs (10d: 600 s)
+    private readonly SystemBudget _sysBudget = new();
     private int _gc0, _gc1, _gc2, _prevUploads, _prevSpawned;
     private bool _prevSlow;
     private readonly Dictionary<string, int> _spikeCauses = new();
@@ -148,6 +150,8 @@ public partial class Main : Node3D
         {
             // automatischer Pflichttest mit Grafik: Qualität Hoch, Vollbild-Auflösung des Monitors, 60 s Messung, Ergebnis schreiben, beenden
             _autoQuit = true;
+            int si = Array.IndexOf(args, "--sekunden");
+            if (si >= 0 && si + 1 < args.Length && double.TryParse(args[si + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var sek) && sek >= 10) _autoSeconds = sek;
             _hud.QualityOpt.Selected = 0;
             DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
             StartWorld("LORD-16", null, true);
@@ -1756,7 +1760,7 @@ public partial class Main : Node3D
             if (ready || waited >= 45)
             {
                 WriteLog("messlaeufe.txt", $"Kaltstart bis Messbeginn: {waited} s (Gelände-Warteschlange {_terrain.PendingJobs}, Chunks {_terrain.LoadedChunks})\n", true);
-                StartMeasure(name);
+                StartMeasure(name, _autoQuit ? _autoSeconds : 60);
             }
             else WaitStreamingThenMeasure(name, waited + 1);
         };
@@ -1902,6 +1906,7 @@ public partial class Main : Node3D
             Bunker = inBunker?.Id ?? -1, House = house,
         }, _rnd);
         _simWatch.Stop();
+        if (SysTime.On) SysTime.KiMs += _simWatch.Elapsed.TotalMilliseconds;
         _simMs = _simMs * 0.95 + _simWatch.Elapsed.TotalMilliseconds * 0.05;
         _simMsMax = Math.Max(_simMsMax * 0.999, _simWatch.Elapsed.TotalMilliseconds);
 
@@ -1967,6 +1972,10 @@ public partial class Main : Node3D
         {
             _measure.Add(delta * 1000.0);
             _measureExtra.Add((_zr.VisibleCount, _sim.CountNear, _sim.CountChasing, (int)RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame), _prevUploads, _terrain.PendingJobs, g0 - _gcAtStart));
+            var vp = GetViewport().GetViewportRid();
+            _sysBudget.Add(SysTime.KiMs, Performance.GetMonitor(Performance.Monitor.TimePhysicsProcess) * 1000.0, SysTime.KlangMs, SysTime.VfxMs,
+                Performance.GetMonitor(Performance.Monitor.TimeProcess) * 1000.0, RenderingServer.ViewportGetMeasuredRenderTimeCpu(vp), RenderingServer.ViewportGetMeasuredRenderTimeGpu(vp));
+            SysTime.Reset();
             _measureLeft -= delta;
             if (_measureLeft <= 0) FinishMeasure();
         }
@@ -2461,21 +2470,25 @@ public partial class Main : Node3D
     {
         if (_measuring) return;
         _measuring = true; _measureLeft = seconds; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _gcAtStart = GC.CollectionCount(0);
+        _sysBudget.Clear(); SysTime.Reset(); SysTime.On = true;
+        RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
         _hud.Message($"Messlauf läuft {seconds / 60:0.#} min. Bitte normal weiterspielen oder die Szene beobachten.", _now, 5);
     }
 
     private void FinishMeasure()
     {
         _measuring = false;
+        SysTime.On = false;
+        string sysTable = _sysBudget.ToTable();
         var s = FrameStats.Compute(_measure);
         string causes = _spikeCauses.Count == 0 ? "keine" : string.Join(", ", _spikeCauses.OrderByDescending(kv => kv.Value).Select(kv => $"{kv.Key} {kv.Value}"));
         string head = $"{_measureName} · {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · Grafik {_hud.QualityOpt.GetItemText(_quality)} · " +
                       $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · Zombies aktiv {_sim.Active}, sichtbar {_zr.VisibleCount} · " +
                       $"GPU {RenderingServer.GetVideoAdapterName()} · CPU {OS.GetProcessorName()}";
         string file = Path.Combine(SaveRoot, "leistung", $"{_measureName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
-        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select(e => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0");
+        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader);
         _hud.Message($"Messlauf fertig: p99 {s.P99Ms:0.00} ms, 1-%-Low {s.OnePercentLowFps:0} FPS, Max {s.MaxMs:0.0} ms → {s.Verdict}. Datei: {file}", _now, 15);
-        WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes + "\nDatei: " + file + "\n\n", true);
+        WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes + "\nBudget je System (docs/LEISTUNG.md):\n" + sysTable + "Datei: " + file + "\n\n", true);
         if (_autoQuit)
         {
             // Ergebnis zusätzlich ins Projekt legen, damit es versioniert und übergeben wird
@@ -2485,7 +2498,8 @@ public partial class Main : Node3D
                 Directory.CreateDirectory(res);
                 File.WriteAllText(Path.Combine(res, $"pflichttest_{DateTime.Now:yyyyMMdd_HHmm}.md"),
                     "# Pflichttest 600 Zombies (Kapitel 10c/10d)\n\n" + head + "\n\n```\n" + s.ToText() + "\n```\n\nUrsachen langsamer Bilder: " + causes + "\n\n" +
-                    $"Zombie-Sim Ø {_simMs:0.000} ms, Spitze {_simMsMax:0.00} ms · Draw Calls {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)} · Chunks {_terrain.LoadedChunks}\n");
+                    $"Zombie-Sim Ø {_simMs:0.000} ms, Spitze {_simMsMax:0.00} ms · Draw Calls {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)} · Chunks {_terrain.LoadedChunks}\n\n" +
+                    "## Budget je System (docs/LEISTUNG.md)\n\n" + sysTable);
                 File.Copy(file, Path.Combine(res, Path.GetFileName(file)), true);
             }
             catch (Exception e) { GD.PushError(e.Message); }

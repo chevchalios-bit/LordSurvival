@@ -228,7 +228,9 @@ public partial class VfxSystem : Node3D
     /// <summary>Blutstrahl von außen anstoßen (z. B. Vorschau, später Fernkampf): Spritzer an der ersten getroffenen Fläche.</summary>
     public void Splash(Vector3 from, Vector3 dir, float size) => QueueRay(from, dir, size, 0);
 
-    public override void _PhysicsProcess(double delta)
+    public override void _PhysicsProcess(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); PhysicsProcessGemessen(delta); LordSurvival.Core.SysTime.Vfx(sysT0); }
+
+    private void PhysicsProcessGemessen(double delta)
     {
         var space = GetWorld3D()?.DirectSpaceState;
         if (space == null) return;
@@ -323,7 +325,9 @@ public partial class VfxSystem : Node3D
         return new Transform3D(new Basis(x, y, z), p);
     }
 
-    public override void _Process(double delta)
+    public override void _Process(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); ProcessGemessen(delta); LordSurvival.Core.SysTime.Vfx(sysT0); }
+
+    private void ProcessGemessen(double delta)
     {
         _now += delta;
         float dt = (float)delta;
