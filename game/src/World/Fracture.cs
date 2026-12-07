@@ -21,6 +21,7 @@ public static class Fracture
     [ThreadStatic] public static List<(int a, int b, int c)> DebugTris;
     public static bool Debug;
     [ThreadStatic] public static int DebugThin;
+    [ThreadStatic] public static int DebugBreakEdges;
     [ThreadStatic] public static List<List<(int r, int st, bool through)>> DebugBricks;
     /// <summary>Konvexer Körper als Ebenen (Normale nach außen, Abstand) oder als achsparalleler/gedrehter Kasten.</summary>
     internal sealed class Solid
@@ -58,7 +59,7 @@ public static class Fracture
         public float ShapeSdf(Vector3 q) { float s = float.MaxValue; foreach (var p in Parts) s = MathF.Min(s, p.Sdf(q)); return s; }
         /// <summary>Abstand zum Inneren der herausgenommenen Körper (negativ = herausgenommen).</summary>
         public float CraterSdf(Vector3 q) { float best = float.MaxValue; foreach (var c in Craters) best = MathF.Min(best, c.Sdf(q)); return best; }
-        private float Dent(Vector3 q)
+        internal float Dent(Vector3 q)
         {
             float d = 0;
             foreach (var (pc, r, a) in Dents) { float t = 1 - (q - pc).LengthSquared() / (r * r); if (t > 0) d += a * t * t; }
@@ -552,10 +553,62 @@ public static class Fracture
             }
             var cand = new List<(Vector3 n, float d)>(6);
             var orig = verts.ToArray();
+            // Bruchflächen ebenso (B41-5 Bild-QS: Treppenrand/Facetten an Lochrändern und Ausbrüchen): Punkte auf die Ebenen
+            // der Krater-Körper legen, an deren Kanten auf zwei Ebenen, an der Kante zur heilen Fläche zusätzlich auf die Hülle.
+            var cplanes = new List<(Vector3 n, float d, int ci)>();
+            for (int kc = 0; kc < f.Craters.Count; kc++)
+            {
+                var cs = f.Craters[kc];
+                if (cs.IsBox)
+                {
+                    var rot = cs.InvRot.Transposed();
+                    for (int ax = 0; ax < 3; ax++)
+                    {
+                        var la = ax == 0 ? Vector3.Right : ax == 1 ? Vector3.Up : Vector3.Back;
+                        float he = ax == 0 ? cs.H.X : ax == 1 ? cs.H.Y : cs.H.Z;
+                        foreach (float sg in new[] { 1f, -1f }) { var n = (rot * la * sg).Normalized(); cplanes.Add((n, n.Dot(cs.C) + he, kc)); }
+                    }
+                }
+                else foreach (var (n, d) in cs.Planes) cplanes.Add((n, d, kc));
+            }
+            var bc = new List<(Vector3 n, float d, bool crater)>(8);
+            void SnapBreak(int i)
+            {
+                var q = verts[i];
+                if (f.Dents.Count > 0 && f.Dent(q) > 1e-4f) return;   // Blech: in Dellen ist die Fläche gekrümmt, dort nicht auf Ebenen legen
+                bc.Clear();
+                foreach (var (n, d, kc) in cplanes)
+                {
+                    float sd = -(n.Dot(q) - d);   // Abstand nach außen aus Sicht des Kraters (Material liegt außerhalb des Kraters)
+                    if (MathF.Abs(sd) < h * 1.05f && f.Craters[kc].Sdf(q) > -h * 1.05f) bc.Add((n, d, true));
+                }
+                if (bc.Count == 0) return;
+                foreach (var (n, d, pi) in planes)
+                    if (MathF.Abs(n.Dot(q) - d) < h * 0.6f && f.Parts[pi].Sdf(q) > -h * 0.6f) bc.Add((n, d, false));
+                for (int u = bc.Count - 1; u >= 0; u--)
+                    for (int w = 0; w < bc.Count; w++)
+                        if (w != u && bc[u].n.Dot(bc[w].n) < -0.5f && MathF.Abs(bc[u].n.Dot(q) - bc[u].d) > MathF.Abs(bc[w].n.Dot(q) - bc[w].d)) { bc.RemoveAt(u); break; }
+                if (bc.Count > 3)
+                {
+                    bc.Sort((A, B) => MathF.Abs(A.n.Dot(q) - A.d).CompareTo(MathF.Abs(B.n.Dot(q) - B.d)));
+                    bc.RemoveRange(3, bc.Count - 3);
+                }
+                bool GoodB(Vector3 v) => MathF.Abs(f.Sdf(v)) < 2e-3f && (v - q).Length() < h * 1.6f;
+                var x = q;
+                for (int it = 0; it < 24; it++) foreach (var (n, d, _) in bc) x -= n * (n.Dot(x) - d);
+                if (!GoodB(x))
+                {
+                    var best = bc.OrderBy(B => MathF.Abs(B.n.Dot(q) - B.d)).First();
+                    x = q - best.n * (best.n.Dot(q) - best.d);
+                    if (!GoodB(x)) return;
+                }
+                verts[i] = x;
+                if (bc.Count >= 2) DebugBreakEdges++;
+            }
             for (int i = 0; i < verts.Count; i++)
             {
                 var q = verts[i];
-                if (f.IsBreak(q)) continue;
+                if (f.IsBreak(q)) { SnapBreak(i); continue; }
                 cand.Clear();
                 foreach (var (n, d, pi) in planes)
                     if (MathF.Abs(n.Dot(q) - d) < h * 1.05f && f.Parts[pi].Sdf(q) > -h * 1.05f) cand.Add((n, d));
