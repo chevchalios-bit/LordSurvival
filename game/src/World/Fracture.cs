@@ -115,8 +115,8 @@ public static class Fracture
     }
 
     /// <summary>Bruchverhalten je Baustoff (Vorschlag Technical Artist 6.12. 17:24, QS/Bild-QS 17:36).</summary>
-    public enum Break : byte { Holz, Ziegel, Beton, Metall }
-    public static Break BreakOf(BMat m) => m switch { BMat.Holz => Break.Holz, BMat.Ziegel => Break.Ziegel, BMat.Blech or BMat.Stahl => Break.Metall, _ => Break.Beton };
+    public enum Break : byte { Holz, Ziegel, Beton, Metall, Stahlbeton }
+    public static Break BreakOf(BMat m) => m switch { BMat.Holz => Break.Holz, BMat.Ziegel => Break.Ziegel, BMat.Blech or BMat.Stahl => Break.Metall, BMat.Stahlbeton => Break.Stahlbeton, _ => Break.Beton };
     public static Break BreakOf(Mat m) => m switch { Mat.Wood => Break.Holz, Mat.Brick => Break.Ziegel, Mat.Steel or Mat.Roof => Break.Metall, _ => Break.Beton };
 
     // Raster wie im Blockshader (schaden_stein): Ziegelreihe 0,105 m, Stein 0,25 m, Läuferverband; Bretter 0,25 m
@@ -617,5 +617,71 @@ public static class Fracture
         while (b.U2.Count < start) b.U2.Add(Vector2.Zero);
         AddCraters(f, center, stage, seed, kind);
         Mesh(b, f, col);
+        if (kind == Break.Stahlbeton && stage >= 2) Rebar(b, f);
+    }
+
+    public const float RebarCover = 0.05f, RebarStep = 0.2f, RebarHalf = 0.007f;   // Ø 14 mm, 5 cm Überdeckung, 20 cm Abstand
+    [ThreadStatic] public static int DebugRebar;
+
+    /// <summary>Bewehrung (B41-4, Bau/Welt-QS: „Bewehrung ohne Tiefe“): Stäbe im Raster 20 cm, 5 cm hinter jeder Außenfläche.
+    /// Sichtbar wird nur, was im Ausbruch frei liegt (Beton weg, Form noch da), je Stück 3 cm in den Beton hinein.
+    /// UV2 = (0, −1) markiert Stahl für den Blockshader (Technical Artist), Farbe Rost.</summary>
+    private static void Rebar(MeshBuilder b, Field f, int maxSegs = 160)
+    {
+        int segs = 0;
+        var rust = new Color(0.33f, 0.2f, 0.13f, 1f);
+        var mn = f.Min; var mx = f.Max;
+        bool Exposed(Vector3 q) => f.ShapeSdf(q) < -RebarCover * 0.5f && f.CraterSdf(q) < 0;
+        void Rod(Vector3 a, Vector3 c)
+        {
+            var dir = (c - a).Normalized();
+            var s1 = MathF.Abs(dir.Y) < 0.9f ? dir.Cross(Vector3.Up).Normalized() * RebarHalf : dir.Cross(Vector3.Right).Normalized() * RebarHalf;
+            var s2 = dir.Cross(s1).Normalized() * RebarHalf;
+            var ring = new[] { s1 + s2, s1 - s2, -s1 - s2, -s1 + s2 };
+            for (int k = 0; k < 4; k++)
+            {
+                var p0 = ring[k]; var p1 = ring[(k + 1) % 4];
+                var nn = (p0 + p1).Normalized();
+                foreach (var v in new[] { a + p0, c + p0, c + p1, a + p0, c + p1, a + p1 }) { b.V.Add(v); b.N.Add(nn); b.C.Add(rust); b.U2.Add(new Vector2(0f, -1f)); }
+            }
+            segs++;
+        }
+        // drei Richtungen, je Stablage parallel zu zwei Flächenpaaren
+        for (int axis = 0; axis < 3 && segs < maxSegs; axis++)
+        {
+            Vector3 ax = axis == 0 ? Vector3.Right : axis == 1 ? Vector3.Up : Vector3.Back;
+            Vector3 o1 = axis == 0 ? Vector3.Up : Vector3.Right, o2 = axis == 2 ? Vector3.Up : Vector3.Back;
+            float a0 = mn.Dot(ax), a1 = mx.Dot(ax);
+            foreach (float c1 in Layers(mn.Dot(o1), mx.Dot(o1)))
+                foreach (float c2 in Layers(mn.Dot(o2), mx.Dot(o2)))
+                {
+                    // nur Stäbe nahe einer Außenfläche (Bewehrungskorb), nicht im Kern
+                    bool nearFace = MathF.Abs(c1 - mn.Dot(o1) - RebarCover) < 1e-3f || MathF.Abs(mx.Dot(o1) - c1 - RebarCover) < 1e-3f
+                                 || MathF.Abs(c2 - mn.Dot(o2) - RebarCover) < 1e-3f || MathF.Abs(mx.Dot(o2) - c2 - RebarCover) < 1e-3f;
+                    if (!nearFace) continue;
+                    var basePt = o1 * c1 + o2 * c2;
+                    float run = float.NaN;
+                    for (float t = a0 + RebarCover; t <= a1 - RebarCover + 1e-4f; t += 0.025f)
+                    {
+                        bool ex = Exposed(basePt + ax * t);
+                        if (ex && float.IsNaN(run)) run = t;
+                        if ((!ex || t + 0.025f > a1 - RebarCover + 1e-4f) && !float.IsNaN(run))
+                        {
+                            float end = ex ? t : t - 0.025f;
+                            if (end - run >= 0.04f && segs < maxSegs) Rod(basePt + ax * MathF.Max(a0 + RebarCover, run - 0.03f), basePt + ax * MathF.Min(a1 - RebarCover, end + 0.03f));
+                            run = float.NaN;
+                        }
+                    }
+                }
+        }
+        DebugRebar = segs;
+    }
+
+    private static IEnumerable<float> Layers(float lo, float hi)
+    {
+        float a = lo + RebarCover, z = hi - RebarCover;
+        if (z <= a) yield break;
+        int n = Math.Max(1, (int)MathF.Round((z - a) / RebarStep));
+        for (int i = 0; i <= n; i++) yield return a + (z - a) * i / n;
     }
 }

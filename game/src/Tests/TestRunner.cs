@@ -77,6 +77,7 @@ public static class TestRunner
         Run(BlockLimitTest);
         Run(FractureMeshTest);
         Run(BrickBondTest);
+        Run(RebarTest);
         Run(TerrainInHousesTest);
         Run(EquipTest);
         Run(DamageStageTest);
@@ -1179,6 +1180,34 @@ public static class TestRunner
                 }
         }
         Check("Kein Gelände im Gebäude", above == 0, $"{w.Houses.Count} begehbare Gebäude, {pts} Messpunkte, darüber {above}" + (above > 0 ? $", max {maxOver:0.00} m ({worst})" : ""));
+    }
+
+    private static void RebarTest()
+    {
+        // B41-4 (Bau/Welt-QS Runde 37): Stahlbeton zeigt im Ausbruch echte Bewehrungsstäbe (Geometrie), Beton nicht
+        int withRebar = 0, segs = 0, outside = 0, notMarked = 0, plain = 0, fields = 0;
+        for (int seed = 1; seed <= 24; seed++)
+            for (int stage = 3; stage <= 4; stage++)
+            {
+                var f = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
+                var b = new MeshBuilder();
+                Fracture.DebugRebar = 0;
+                Fracture.Replace(b, 0, f, new Vector3(0, 0.5f, 0), stage, seed * 13 + stage, Colors.White, Fracture.Break.Stahlbeton);
+                fields++;
+                if (Fracture.DebugRebar > 0) withRebar++;
+                segs += Fracture.DebugRebar;
+                for (int i = 0; i < b.V.Count; i++)
+                    if (b.U2[i].Y < -0.5f) { if (f.ShapeSdf(b.V[i]) > 0.002f) outside++; }
+                int rodVerts = Fracture.DebugRebar * 24;
+                for (int i = b.V.Count - rodVerts; i < b.V.Count; i++) if (b.U2[i].Y > -0.5f) notMarked++;
+                var fb = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
+                var bb = new MeshBuilder();
+                Fracture.DebugRebar = 0;
+                Fracture.Replace(bb, 0, fb, new Vector3(0, 0.5f, 0), stage, seed * 13 + stage, Colors.White, Fracture.Break.Beton);
+                plain += bb.U2.Count(u => u.Y < -0.5f);
+            }
+        Check("Stahlbeton: Bewehrung im Ausbruch", withRebar * 2 >= fields && outside == 0 && notMarked == 0 && plain == 0,
+            $"{fields} Blöcke Stufe 3–4, mit Stäben {withRebar}, Stabstücke {segs}, außerhalb der Form {outside}, ohne Stahlmarke {notMarked}, Stäbe in reinem Beton {plain}");
     }
 
     private static void BrickBondTest()
