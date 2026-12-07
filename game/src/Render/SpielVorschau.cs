@@ -156,7 +156,28 @@ public partial class SpielVorschau : Node3D
                     // --stufen: jede Spalte eine Schadensstufe 0..4 (Wand 5 breit), für QS-Bilder aller Stufen in einem Bild
                     st.Pieces[id].Hp = 1000f * (_a.ContainsKey("stufen") ? new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[Math.Min(x, 4)] : hp);
                 }
-                _inhalt.AddChild(st.Instantiate());
+                var wn = st.Instantiate();
+                _inhalt.AddChild(wn);
+                // Liste P (Leistung): Dreiecke und Flächen der Wand ausgeben, damit die Kosten je Stufe belegbar sind.
+                long dr = 0; int fl = 0, mi2 = 0;
+                void Zaehl(Node n)
+                {
+                    if (n is MeshInstance3D m && m.Mesh != null)
+                    {
+                        mi2++;
+                        for (int s = 0; s < m.Mesh.GetSurfaceCount(); s++)
+                        {
+                            fl++;
+                            var ar = m.Mesh.SurfaceGetArrays(s);
+                            var idx = ar[(int)Mesh.ArrayType.Index];
+                            dr += idx.VariantType != Variant.Type.Nil ? ((int[])idx).Length / 3
+                                : ((Vector3[])ar[(int)Mesh.ArrayType.Vertex]).Length / 3;
+                        }
+                    }
+                    foreach (var c in n.GetChildren()) Zaehl(c);
+                }
+                Zaehl(wn);
+                GD.Print($"[Leistung] Wand {mname} {bw}x{bh} stufen={_a.ContainsKey("stufen")}: {dr} Dreiecke, {fl} Flächen, {mi2} Netzknoten");
             }
 
         // Innenraum aus Spielblöcken (--raum beton): 6 × 5 m, 3 m hoch, Tür und Fenster in der Südwand (+z), Kamera innen.

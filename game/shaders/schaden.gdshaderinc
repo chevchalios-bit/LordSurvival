@@ -307,11 +307,18 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		// Grauflecken wie ein Tarnmuster). Jede Terrasse hat eine eigene Bruchkante; der Gradient wird an den Kanten
 		// steil, dazwischen fast null, so dass die Kante als Linie mit Schattenseite stehen bleibt.
 		const float e = 0.004;
-		float a1 = sch_ab_feld((fp + vec2(e, 0.0)) * fs * sk), a2 = sch_ab_feld((fp + vec2(0.0, e)) * fs * sk);
 		float tiefe_m = 0.012 + 0.02 * stufe;
 		float h0 = -tiefe_m * sch_terrassen(ab_wert, schwelle);
-		float h1 = -tiefe_m * sch_terrassen(a1, schwelle);
-		float h2 = -tiefe_m * sch_terrassen(a2, schwelle);
+		float h1 = h0, h2 = h0;
+		// Leistung (Liste P): Die beiden Nachbarproben kosten je 5 Rauschwerte und 9 Zellhashes. sch_terrassen ist
+		// außerhalb des Kantenfensters konstant, dort ist der Gradient null. Über 4 mm kann sich ab_wert nicht um mehr
+		// als ~0,05 ändern, deshalb ist das Fenster mit 0,1 Rand sicher und die Ersparnis qualitätsneutral.
+		float dw = ab_wert - schwelle;
+		if (dw > -0.1 && dw < 0.22) {
+			float a1 = sch_ab_feld((fp + vec2(e, 0.0)) * fs * sk), a2 = sch_ab_feld((fp + vec2(0.0, e)) * fs * sk);
+			h1 = -tiefe_m * sch_terrassen(a1, schwelle);
+			h2 = -tiefe_m * sch_terrassen(a2, schwelle);
+		}
 		neig = vec2(h1 - h0, h2 - h0) / e * (1.0 - smoothstep(0.004, 0.015, pix));
 		float faser = sch_noise(fp * fz * 9.0) * 0.6 + sch_noise(fp * fz * 31.0) * 0.4;
 		float je_fleck = sch_noise(fq * 1.3 + 21.0);
@@ -328,7 +335,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		}
 		// Tiefenstaffelung sichtbar machen: jede Terrasse dunkler, an jeder Bruchkante eine Schattenseite
 		// (tieferliegende Seite) und eine helle Seite (frisch gebrochener Grat).
-		float ter = sch_terrassen(ab_wert, schwelle);
+		float ter = -h0 / max(tiefe_m, 1e-4);   // = sch_terrassen(ab_wert, schwelle), schon berechnet
 		innen *= 1.0 - 0.34 * ter;
 		float hoeher = clamp((max(h1, h2) - h0) / max(tiefe_m, 1e-4), 0.0, 1.0);   // Nachbar höher → ich liege im Winkel
 		float tiefer = clamp((h0 - min(h1, h2)) / max(tiefe_m, 1e-4), 0.0, 1.0);   // Nachbar tiefer → ich bin der Grat
