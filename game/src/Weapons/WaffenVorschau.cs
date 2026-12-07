@@ -71,6 +71,7 @@ public partial class WaffenVorschau : Node3D
     /// <summary>Schlüsselphasen ausholen/treffen/durchziehen: aus dem Clip (Trefferzeit) oder aus der Schwungtabelle.</summary>
     private static float[] KeyPhases(WeaponDef d)
     {
+        if (OS.GetEnvironment("LS_PHASEN") is { Length: > 0 } lp) return lp.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
         if (d.SchwungClip != null) return new[] { d.Treffer * 0.55f, d.Treffer, MathF.Min(0.9f, d.Treffer + 0.2f) };
         return WeaponRig.Swings[d.Schwung][1..4].Select(k => k.t).ToArray();
     }
@@ -82,7 +83,7 @@ public partial class WaffenVorschau : Node3D
             // Schwungphase einfrieren: zeigt, ob Hand und Waffe ohne Bewegung zusammenpassen
             _obs = new Camera3D { Fov = 40f, Near = 0.02f }; AddChild(_obs);
             float n = 0.3f;
-            foreach (var id in new[] { "rohr", "machete", "axt" })
+            foreach (var id in (OS.GetEnvironment("LS_WAFFEN") is { Length: > 0 } lw ? lw.Split(',') : new[] { "rohr", "machete", "axt" }))
                 foreach (var ph in KeyPhases(WeaponDefs.Get(id)))
                 {
                     var w = id; var p = ph;
@@ -100,7 +101,7 @@ public partial class WaffenVorschau : Node3D
                         _rig.HandGizmo.AddChild(mi2); mi2.GlobalTransform = new Transform3D(new Basis(new Quaternion(Vector3.Up, yH.Basis.Y.Normalized())), yH.Origin);
                         GD.Print($"GIZMO {w} {p} hand {_rig.HandGizmo.GlobalPosition} grip {_rig.GripR.GlobalPosition}");
                     });
-                    At(n + 1.6f, () => { GD.Print($"FEST {w} {p:0.00} links-Abstand {_rig.GripErrL * 1000f:0} mm Handgelenk R {_rig.WristR:0} L {_rig.WristL:0} Clip-Gewicht {_rig.ClipGewicht:0.00} Rest Handgelenk {_rig.ClipRestWrist * 1000f:0} mm Achse {_rig.ClipRestAchse:0.0}° links {_rig.ClipRestWristL * 1000f:0} mm Griff(Kamera) {_cam.ToLocal(_rig.GripR.GlobalPosition)} Rig {_rig.Transform.Origin} Kamera-FOV {_cam.Fov}"); Shot($"fest_{w}_{p:0.00}"); });
+                    At(n + 1.6f, () => { GD.Print($"FEST {w} {p:0.00} links-Abstand {_rig.GripErrL * 1000f:0} mm Handgelenk R {_rig.WristR:0} L {_rig.WristL:0} Clip-Gewicht {_rig.ClipGewicht:0.00} Rest Handgelenk {_rig.ClipRestWrist * 1000f:0} mm Achse {_rig.ClipRestAchse:0.0}° links {_rig.ClipRestWristL * 1000f:0} mm rechts bei {_rig.ClipSchub * 1000f:0} mm, links längs {_rig.ClipDClip * 1000f:0} quer {_rig.ClipLinksQuer * 1000f:0} mm Griff(Kamera) {_cam.ToLocal(_rig.GripR.GlobalPosition)} Rig {_rig.Transform.Origin} Kamera-FOV {_cam.Fov}"); Shot($"fest_{w}_{p:0.00}"); });
                     At(n + 1.65f, () =>
                     {
                         var t = _rig.GripR.GlobalPosition; var b = _cam.GlobalBasis;

@@ -368,7 +368,7 @@ public partial class WeaponRig : Node3D
     // ---- Ego-Schwungclips 1:1 (Animations-Regie, assets/animation/ego/ego_nahkampf_schwung.*) ----
     private sealed class SwingClip
     {
-        public Animation Anim; public float Dauer, Fps;
+        public Animation Anim; public float Dauer, Fps, Ein = 0.08f, Aus = 0.12f;
         public (int bone, int track)[] Tracks;
         public (Vector3 m, Vector3 a, Vector3 w)[] Bahn;
         public Vector3?[] WristL;   // Handgelenk links (nur beidhändig)   // Stielmitte, Stielachse, Handgelenk rechts (Kameraraum, Ursprung Auge)
@@ -376,7 +376,7 @@ public partial class WeaponRig : Node3D
     private static readonly Dictionary<string, SwingClip> _clipCache = new();
     private SwingClip CurClip => Def.SchwungClip != null && _sk != null ? GetClip(Def.SchwungClip) : null;
     /// <summary>Prüfwerte des letzten Clipbilds: Abstand Handgelenk und Winkel der Stielachse zur gelieferten Bahn.</summary>
-    public float ClipRestWrist, ClipRestAchse, ClipGewicht, ClipRestWristL = -1f;
+    public float ClipRestWrist, ClipRestAchse, ClipGewicht, ClipRestWristL = -1f, ClipSchub, ClipLinksQuer, ClipDClip;
 
     private SwingClip GetClip(string name)
     {
@@ -394,6 +394,7 @@ public partial class WeaponRig : Node3D
         if (aps.Count == 0 || aps[0] is not AnimationPlayer ap || !ap.HasAnimation(clip)) { inst.Free(); GD.PrintErr($"Clip {clip} nicht in {datei}"); return null; }
         c = new SwingClip { Anim = (Animation)ap.GetAnimation(clip).Duplicate(), Dauer = cj.GetProperty("dauer_s").GetSingle(), Fps = cj.GetProperty("fps").GetSingle() };
         inst.Free();
+        if (cj.TryGetProperty("ueberblendung_s", out var ub)) { c.Ein = ub.GetProperty("ein").GetSingle(); c.Aus = ub.GetProperty("aus").GetSingle(); }
         // nur Arme und Finger: Rumpf/Kopf/Beine bleiben weg, die Lage der Arme kommt aus der Bahn (starre Einpassung)
         var tr = new List<(int, int)>();
         for (int i = 0; i < c.Anim.GetTrackCount(); i++)
@@ -434,7 +435,7 @@ public partial class WeaponRig : Node3D
         ClipGewicht = 0f;
         if (c == null || ph < 0f || _model == null) return;
         float t = ph * c.Dauer;
-        float w = Math.Clamp(t / 0.06f, 0f, 1f) * Math.Clamp((c.Dauer - t) / 0.15f, 0f, 1f);
+        float w = Math.Clamp(t / c.Ein, 0f, 1f) * Math.Clamp((c.Dauer - t) / c.Aus, 0f, 1f);
         w = w * w * (3 - 2 * w); ClipGewicht = w;
         if (w <= 0f) return;
         // Ruhepose merken, Clippose setzen
@@ -450,6 +451,7 @@ public partial class WeaponRig : Node3D
         float fi = Math.Clamp(t * c.Fps, 0f, c.Bahn.Length - 1); int i0 = (int)fi, i1 = Math.Min(i0 + 1, c.Bahn.Length - 1); float fr = fi - i0;
         var (m0, a0, w0) = c.Bahn[i0]; var (m1, a1, w1) = c.Bahn[i1];
         var vm = Def.VmVersatz;
+        if (OS.GetEnvironment("LS_VM") is { Length: > 0 } lv) { var q = lv.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); vm = new Vector3(q[0], q[1], q[2]); }
         var bahnF = BahnFrame(m0.Lerp(m1, fr) + vm, a0.Lerp(a1, fr), w0.Lerp(w1, fr) + vm);
         var gripInHand = GripInHand();
         var rigInv = GlobalTransform.AffineInverse();
@@ -471,6 +473,7 @@ public partial class WeaponRig : Node3D
             _arms.Transform = armsClip;
             var hC = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
             var weaponClip = hC * gripInHand * markerInWeapon.AffineInverse();
+            weaponClip = new Transform3D(weaponClip.Basis, weaponClip.Origin - (hC * gripInHand).Basis.Y.Normalized() * Def.ClipGriffR);
             var lC = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.L.Hand) * GripInHand(_ik.L);
             leftInWeapon = weaponClip.AffineInverse() * lC;
         }
@@ -489,6 +492,16 @@ public partial class WeaponRig : Node3D
         var handNow = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
         var markerLLocal = _gripL != null ? _weapon.GlobalTransform.AffineInverse() * _gripL.GlobalTransform : Transform3D.Identity;
         _weapon.Transform = handNow * gripInHand * markerInWeapon.AffineInverse();
+        if (_gripL != null && Def.Haende >= 2)
+        {
+            // Prüfwerte: wo greift die Clip-Linke längs/quer zum Stiel (rechte Hand = 0, + Richtung Kopf)
+            var gripNow = handNow * gripInHand; var ax = gripNow.Basis.Y.Normalized();
+            var lNow = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.L.Hand) * GripInHand(_ik.L);
+            var dl = lNow.Origin - gripNow.Origin; ClipDClip = dl.Dot(ax); ClipLinksQuer = (dl - ax * ClipDClip).Length();
+            ClipSchub = Def.ClipGriffR;
+            // rechte Hand greift im Clip weiter oben am Stiel (Linke darunter, wie beim Holzhacken)
+            _weapon.Transform = new Transform3D(_weapon.Transform.Basis, _weapon.Transform.Origin - ax * Def.ClipGriffR * w);
+        }
         if (leftInWeapon is Transform3D liw)
         {
             // linke Hand bleibt an der Waffe: Griffpunkt zwischen Ruhegriff (Hand_L) und Clipgriff

@@ -1271,7 +1271,28 @@
      "handgelenk_grad": 10.0,
      "handgelenk_grad_netto": 2.0
     }
-   ]
+   ],
+   "phasen_s": {
+    "ruhe": 0.0,
+    "ausholen_beginn": 0.05,
+    "treffer": 0.233,
+    "durchziehen_ende": 0.25,
+    "ruecklauf_ende": 0.683,
+    "clip_ende": 0.7
+   },
+   "ueberblendung_s": {
+    "ein": 0.08,
+    "aus": 0.12,
+    "hinweis": "Vorschlag: in den Clip ab Ruhepose des WeaponRig 0,08 s überblenden, am Ende 0,12 s zurück"
+   },
+   "griff_ik": {
+    "r": [
+     0.0,
+     0.7
+    ],
+    "l": null,
+    "hinweis": "Griff-IK hält nur den Stiel in der Hand (Finger/Griffrahmen), Arme laufen 1:1 aus dem Clip; links nur beim Beidhänder"
+   }
   },
   "ego_schwung_schraeg": {
    "clip": "ego_schwung_schraeg",
@@ -2483,7 +2504,28 @@
      "handgelenk_grad": 10.0,
      "handgelenk_grad_netto": 2.0
     }
-   ]
+   ],
+   "phasen_s": {
+    "ruhe": 0.0,
+    "ausholen_beginn": 0.05,
+    "treffer": 0.233,
+    "durchziehen_ende": 0.25,
+    "ruecklauf_ende": 0.65,
+    "clip_ende": 0.667
+   },
+   "ueberblendung_s": {
+    "ein": 0.08,
+    "aus": 0.12,
+    "hinweis": "Vorschlag: in den Clip ab Ruhepose des WeaponRig 0,08 s überblenden, am Ende 0,12 s zurück"
+   },
+   "griff_ik": {
+    "r": [
+     0.0,
+     0.667
+    ],
+    "l": null,
+    "hinweis": "Griff-IK hält nur den Stiel in der Hand (Finger/Griffrahmen), Arme laufen 1:1 aus dem Clip; links nur beim Beidhänder"
+   }
   },
   "ego_schwung_beidhaendig": {
    "clip": "ego_schwung_beidhaendig",
@@ -2495,8 +2537,8 @@
    "quell_fps": 120.00047922325778,
    "fps": 60,
    "dauer_s": 0.95,
-   "treffer_s": 0.683,
-   "treffer_bild": 41,
+   "treffer_s": 0.667,
+   "treffer_bild": 40,
    "ruecklauf_ab_bild": 49,
    "handgelenk_ruhewinkel_figur_grad": {
     "r": 12.0,
@@ -2812,14 +2854,14 @@
       -0.24541
      ],
      "mitte_l": [
-      0.05526,
-      -0.53222,
-      -0.42088
+      0.05128,
+      -0.53105,
+      -0.42367
      ],
      "handgelenk_l": [
-      0.05401,
-      -0.46003,
-      -0.36708
+      0.05003,
+      -0.45887,
+      -0.36987
      ]
     },
     {
@@ -2844,14 +2886,14 @@
       -0.23682
      ],
      "mitte_l": [
-      0.0836,
-      -0.53072,
-      -0.4054
+      0.076,
+      -0.52835,
+      -0.41146
      ],
      "handgelenk_l": [
-      0.08003,
-      -0.45807,
-      -0.35234
+      0.07243,
+      -0.4557,
+      -0.35839
      ]
     },
     {
@@ -2876,14 +2918,14 @@
       -0.22485
      ],
      "mitte_l": [
-      0.12136,
-      -0.53013,
-      -0.37846
+      0.10357,
+      -0.52444,
+      -0.39507
      ],
      "handgelenk_l": [
-      0.11335,
-      -0.45707,
-      -0.32645
+      0.09556,
+      -0.45138,
+      -0.34306
      ]
     },
     {
@@ -3196,14 +3238,14 @@
       -0.13692
      ],
      "mitte_l": [
-      0.28062,
-      -0.18706,
-      -0.33071
+      0.28408,
+      -0.18919,
+      -0.31627
      ],
      "handgelenk_l": [
-      0.20336,
-      -0.15752,
-      -0.29514
+      0.20682,
+      -0.15966,
+      -0.2807
      ]
     },
     {
@@ -3228,14 +3270,14 @@
       -0.1207
      ],
      "mitte_l": [
-      0.27803,
-      -0.11956,
-      -0.32209
+      0.28449,
+      -0.12779,
+      -0.29397
      ],
      "handgelenk_l": [
-      0.19389,
-      -0.12074,
-      -0.29007
+      0.20034,
+      -0.12896,
+      -0.26195
      ]
     },
     {
@@ -3260,14 +3302,14 @@
       -0.12224
      ],
      "mitte_l": [
-      0.26091,
-      -0.05701,
-      -0.28655
+      0.2625,
+      -0.05885,
+      -0.28218
      ],
      "handgelenk_l": [
-      0.1831,
-      -0.0934,
-      -0.25956
+      0.18469,
+      -0.09524,
+      -0.25519
      ]
     },
     {
@@ -3292,14 +3334,14 @@
       -0.12072
      ],
      "mitte_l": [
-      0.22065,
-      0.00977,
-      -0.29208
+      0.23349,
+      -0.00249,
+      -0.2679
      ],
      "handgelenk_l": [
-      0.15739,
-      -0.05186,
-      -0.27457
+      0.17023,
+      -0.06412,
+      -0.25039
      ]
     },
     {
@@ -3324,14 +3366,14 @@
       -0.11822
      ],
      "mitte_l": [
-      0.18032,
-      0.06142,
-      -0.27641
+      0.1998,
+      0.0475,
+      -0.25088
      ],
      "handgelenk_l": [
-      0.1411,
-      -0.01959,
-      -0.27389
+      0.16058,
+      -0.03351,
+      -0.24836
      ]
     },
     {
@@ -3356,14 +3398,14 @@
       -0.1083
      ],
      "mitte_l": [
-      0.15253,
-      0.09751,
-      -0.26423
+      0.18289,
+      0.07942,
+      -0.22886
      ],
      "handgelenk_l": [
-      0.12481,
-      0.01188,
-      -0.26695
+      0.15516,
+      -0.0062,
+      -0.23157
      ]
     },
     {
@@ -3388,14 +3430,14 @@
       -0.097
      ],
      "mitte_l": [
-      0.12611,
-      0.12984,
-      -0.25815
+      0.15456,
+      0.11544,
+      -0.22639
      ],
      "handgelenk_l": [
-      0.10427,
-      0.04253,
-      -0.26083
+      0.13272,
+      0.02813,
+      -0.22907
      ]
     },
     {
@@ -3420,14 +3462,14 @@
       -0.08548
      ],
      "mitte_l": [
-      0.09889,
-      0.1583,
-      -0.25496
+      0.12483,
+      0.14741,
+      -0.22653
      ],
      "handgelenk_l": [
-      0.08146,
-      0.06997,
-      -0.25569
+      0.1074,
+      0.05908,
+      -0.22726
      ]
     },
     {
@@ -3452,14 +3494,14 @@
       -0.07611
      ],
      "mitte_l": [
-      0.0689,
-      0.18662,
-      -0.25532
+      0.09166,
+      0.17807,
+      -0.23014
      ],
      "handgelenk_l": [
-      0.05113,
-      0.0984,
-      -0.2522
+      0.07389,
+      0.08986,
+      -0.22702
      ]
     },
     {
@@ -3484,14 +3526,14 @@
       -0.06057
      ],
      "mitte_l": [
-      0.04233,
-      0.21126,
-      -0.25191
+      0.06164,
+      0.20462,
+      -0.22993
      ],
      "handgelenk_l": [
-      0.02319,
-      0.12356,
-      -0.24487
+      0.0425,
+      0.11692,
+      -0.22289
      ]
     },
     {
@@ -3516,14 +3558,14 @@
       -0.04851
      ],
      "mitte_l": [
-      0.01643,
-      0.22825,
-      -0.25817
+      0.03191,
+      0.2232,
+      -0.2392
      ],
      "handgelenk_l": [
-      -0.00694,
-      0.14216,
-      -0.24589
+      0.00854,
+      0.13711,
+      -0.22692
      ]
     },
     {
@@ -3548,14 +3590,14 @@
       -0.04155
      ],
      "mitte_l": [
-      -0.00787,
-      0.23923,
-      -0.26742
+      0.00415,
+      0.23557,
+      -0.25186
      ],
      "handgelenk_l": [
-      -0.03511,
-      0.15511,
-      -0.25044
+      -0.02309,
+      0.15145,
+      -0.23488
      ]
     },
     {
@@ -3580,14 +3622,14 @@
       -0.0421
      ],
      "mitte_l": [
-      -0.0017,
-      0.23611,
-      -0.23944
+      -0.00468,
+      0.23695,
+      -0.24337
      ],
      "handgelenk_l": [
-      -0.0312,
-      0.15346,
-      -0.21928
+      -0.03418,
+      0.15431,
+      -0.2232
      ]
     },
     {
@@ -3612,14 +3654,14 @@
       -0.04791
      ],
      "mitte_l": [
-      -0.05356,
-      0.23139,
-      -0.26473
+      -0.04075,
+      0.22895,
+      -0.24957
      ],
      "handgelenk_l": [
-      -0.07572,
-      0.14674,
-      -0.24348
+      -0.06291,
+      0.14431,
+      -0.22831
      ]
     },
     {
@@ -3644,14 +3686,14 @@
       -0.06687
      ],
      "mitte_l": [
-      -0.0736,
-      0.21478,
-      -0.27054
+      -0.07019,
+      0.21441,
+      -0.2669
      ],
      "handgelenk_l": [
-      -0.09009,
-      0.12948,
-      -0.24687
+      -0.08668,
+      0.12912,
+      -0.24323
      ]
     },
     {
@@ -3677,7 +3719,7 @@
      ],
      "mitte_l": [
       -0.08479,
-      0.18984,
+      0.18983,
       -0.29007
      ],
      "handgelenk_l": [
@@ -3709,7 +3751,7 @@
      ],
      "mitte_l": [
       -0.08605,
-      0.15325,
+      0.15324,
       -0.31577
      ],
      "handgelenk_l": [
@@ -3740,14 +3782,14 @@
       -0.1985
      ],
      "mitte_l": [
-      -0.07585,
-      0.10193,
-      -0.34959
+      -0.07967,
+      0.1011,
+      -0.35272
      ],
      "handgelenk_l": [
-      -0.08112,
-      0.02491,
-      -0.30325
+      -0.08494,
+      0.02408,
+      -0.30637
      ]
     },
     {
@@ -3772,14 +3814,14 @@
       -0.26913
      ],
      "mitte_l": [
-      -0.07094,
-      0.03224,
-      -0.39087
+      -0.07891,
+      0.02958,
+      -0.3963
      ],
      "handgelenk_l": [
-      -0.07164,
-      -0.0371,
-      -0.33344
+      -0.07961,
+      -0.03975,
+      -0.33886
      ]
     },
     {
@@ -3804,14 +3846,14 @@
       -0.34051
      ],
      "mitte_l": [
-      -0.05642,
-      -0.0628,
-      -0.424
+      -0.0856,
+      -0.07548,
+      -0.4386
      ],
      "handgelenk_l": [
-      -0.05308,
-      -0.11832,
-      -0.3532
+      -0.08226,
+      -0.13099,
+      -0.3678
      ]
     },
     {
@@ -3836,14 +3878,14 @@
       -0.38876
      ],
      "mitte_l": [
-      -0.04411,
-      -0.19283,
-      -0.45402
+      -0.09425,
+      -0.22121,
+      -0.4708
      ],
      "handgelenk_l": [
-      -0.04202,
-      -0.22122,
-      -0.3686
+      -0.09216,
+      -0.24959,
+      -0.38539
      ]
     },
     {
@@ -3868,14 +3910,14 @@
       -0.39766
      ],
      "mitte_l": [
-      -0.01382,
-      -0.36222,
-      -0.45849
+      -0.09261,
+      -0.41477,
+      -0.466
      ],
      "handgelenk_l": [
-      -0.01685,
-      -0.34828,
-      -0.36959
+      -0.09564,
+      -0.40082,
+      -0.37711
      ]
     },
     {
@@ -3900,14 +3942,14 @@
       -0.36677
      ],
      "mitte_l": [
-      -0.01197,
-      -0.55432,
-      -0.39404
+      -0.08693,
+      -0.59711,
+      -0.36852
      ],
      "handgelenk_l": [
-      -0.00872,
-      -0.49432,
-      -0.32699
+      -0.08368,
+      -0.53711,
+      -0.30148
      ]
     },
     {
@@ -3932,14 +3974,14 @@
       -0.28597
      ],
      "mitte_l": [
-      0.01775,
-      -0.70823,
-      -0.23891
+      -0.02198,
+      -0.73972,
+      -0.19821
      ],
      "handgelenk_l": [
-      -0.01054,
-      -0.62458,
-      -0.2213
+      -0.05026,
+      -0.65608,
+      -0.18061
      ]
     },
     {
@@ -3964,14 +4006,14 @@
       -0.21821
      ],
      "mitte_l": [
-      -0.01959,
-      -0.7124,
-      -0.15695
+      -0.03398,
+      -0.71871,
+      -0.14457
      ],
      "handgelenk_l": [
-      -0.02954,
-      -0.62399,
-      -0.14316
+      -0.04394,
+      -0.63031,
+      -0.13079
      ]
     },
     {
@@ -3996,14 +4038,14 @@
       -0.17622
      ],
      "mitte_l": [
-      -0.0323,
-      -0.69581,
-      -0.13216
+      -0.04392,
+      -0.69966,
+      -0.12348
      ],
      "handgelenk_l": [
-      -0.02983,
-      -0.60831,
-      -0.11114
+      -0.04145,
+      -0.61216,
+      -0.10247
      ]
     },
     {
@@ -4028,14 +4070,14 @@
       -0.15521
      ],
      "mitte_l": [
-      -0.04081,
-      -0.68173,
-      -0.13533
+      -0.04914,
+      -0.68401,
+      -0.13028
      ],
      "handgelenk_l": [
-      -0.03177,
-      -0.597,
-      -0.10628
+      -0.0401,
+      -0.59929,
+      -0.10124
      ]
     },
     {
@@ -4062,7 +4104,7 @@
      "mitte_l": [
       -0.05843,
       -0.67285,
-      -0.13599
+      -0.13598
      ],
      "handgelenk_l": [
       -0.0442,
@@ -4094,7 +4136,7 @@
      "mitte_l": [
       -0.06106,
       -0.6683,
-      -0.13802
+      -0.13801
      ],
      "handgelenk_l": [
       -0.04813,
@@ -4125,8 +4167,8 @@
      ],
      "mitte_l": [
       -0.06606,
-      -0.66542,
-      -0.13976
+      -0.66541,
+      -0.13975
      ],
      "handgelenk_l": [
       -0.05227,
@@ -4158,7 +4200,7 @@
      "mitte_l": [
       -0.06596,
       -0.66175,
-      -0.15084
+      -0.15082
      ],
      "handgelenk_l": [
       -0.05299,
@@ -4190,7 +4232,7 @@
      "mitte_l": [
       -0.06434,
       -0.65127,
-      -0.18057
+      -0.18055
      ],
      "handgelenk_l": [
       -0.05355,
@@ -4222,7 +4264,7 @@
      "mitte_l": [
       -0.04918,
       -0.63253,
-      -0.22646
+      -0.22644
      ],
      "handgelenk_l": [
       -0.0414,
@@ -4252,13 +4294,13 @@
       -0.21539
      ],
      "mitte_l": [
-      -0.03651,
+      -0.03652,
       -0.61062,
-      -0.27463
+      -0.27462
      ],
      "handgelenk_l": [
       -0.03198,
-      -0.5301,
+      -0.53009,
       -0.23467
      ]
     },
@@ -4286,11 +4328,11 @@
      "mitte_l": [
       -0.02729,
       -0.58675,
-      -0.32321
+      -0.3232
      ],
      "handgelenk_l": [
       -0.02611,
-      -0.50867,
+      -0.50866,
       -0.27846
      ]
     },
@@ -4316,9 +4358,9 @@
       -0.24658
      ],
      "mitte_l": [
-      -0.01363,
+      -0.01364,
       -0.56155,
-      -0.36935
+      -0.36934
      ],
      "handgelenk_l": [
       -0.01635,
@@ -4348,9 +4390,9 @@
       -0.2594
      ],
      "mitte_l": [
-      0.0007,
+      0.00069,
       -0.5385,
-      -0.40799
+      -0.40798
      ],
      "handgelenk_l": [
       -0.00655,
@@ -4380,9 +4422,9 @@
       -0.26825
      ],
      "mitte_l": [
-      0.01019,
+      0.01018,
       -0.52154,
-      -0.43532
+      -0.43531
      ],
      "handgelenk_l": [
       -0.00113,
@@ -4412,9 +4454,9 @@
       -0.27156
      ],
      "mitte_l": [
-      0.00861,
+      0.0086,
       -0.5148,
-      -0.44809
+      -0.44808
      ],
      "handgelenk_l": [
       -0.00445,
@@ -4541,54 +4583,54 @@
      "handgelenk_grad_r": 16.0,
      "reichweite_r": 0.864,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 10.7,
+     "handgelenk_grad_l": 11.4,
      "reichweite_l": 0.996,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.18,
+     "griffabstand_m": 0.185,
      "gekuerzt_mm": {
       "l": 5.7
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.214,
-     "griff_l_gesetzt_m": 0.18,
+     "griff_l_gesetzt_m": 0.185,
      "handgelenk_grad_netto_r": 4.0,
-     "handgelenk_grad_netto_l": 1.3
+     "handgelenk_grad_netto_l": 0.6
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 16.9,
      "reichweite_r": 0.848,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 9.9,
-     "reichweite_l": 0.993,
+     "handgelenk_grad_l": 11.2,
+     "reichweite_l": 0.994,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.16,
+     "griffabstand_m": 0.17,
      "gekuerzt_mm": {
       "l": 9.4
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.21,
-     "griff_l_gesetzt_m": 0.16,
+     "griff_l_gesetzt_m": 0.17,
      "handgelenk_grad_netto_r": 4.9,
-     "handgelenk_grad_netto_l": 2.1
+     "handgelenk_grad_netto_l": 0.8
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 18.2,
      "reichweite_r": 0.825,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 6.8,
-     "reichweite_l": 0.985,
+     "handgelenk_grad_l": 9.9,
+     "reichweite_l": 0.989,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.13,
+     "griffabstand_m": 0.155,
      "gekuerzt_mm": {
       "l": 9.0
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.206,
-     "griff_l_gesetzt_m": 0.13,
+     "griff_l_gesetzt_m": 0.155,
      "handgelenk_grad_netto_r": 6.2,
-     "handgelenk_grad_netto_l": 5.2
+     "handgelenk_grad_netto_l": 2.1
     },
     {
      "luecke_mm_r": 0.0,
@@ -4757,264 +4799,264 @@
      "handgelenk_grad_r": 23.1,
      "reichweite_r": 0.505,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 31.4,
-     "reichweite_l": 0.985,
+     "handgelenk_grad_l": 25.8,
+     "reichweite_l": 0.971,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.2,
+     "griffabstand_m": 0.185,
      "gekuerzt_mm": {
       "l": 24.8
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.213,
-     "griff_l_gesetzt_m": 0.2,
+     "griff_l_gesetzt_m": 0.185,
      "handgelenk_grad_netto_r": 11.1,
-     "handgelenk_grad_netto_l": 19.4
+     "handgelenk_grad_netto_l": 13.8
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 26.6,
      "reichweite_r": 0.484,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 35.2,
-     "reichweite_l": 0.98,
+     "handgelenk_grad_l": 25.7,
+     "reichweite_l": 0.951,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.23,
+     "griffabstand_m": 0.2,
      "gekuerzt_mm": {
       "l": 38.9
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.23,
-     "griff_l_gesetzt_m": 0.23,
+     "griff_l_gesetzt_m": 0.2,
      "handgelenk_grad_netto_r": 14.6,
-     "handgelenk_grad_netto_l": 23.2
+     "handgelenk_grad_netto_l": 13.7
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 29.2,
      "reichweite_r": 0.502,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 32.8,
-     "reichweite_l": 0.943,
+     "handgelenk_grad_l": 31.8,
+     "reichweite_l": 0.939,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.22,
+     "griffabstand_m": 0.215,
      "gekuerzt_mm": {
       "l": 45.5
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.244,
-     "griff_l_gesetzt_m": 0.22,
+     "griff_l_gesetzt_m": 0.215,
      "handgelenk_grad_netto_r": 17.2,
-     "handgelenk_grad_netto_l": 20.8
+     "handgelenk_grad_netto_l": 19.8
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 32.2,
      "reichweite_r": 0.523,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 46.6,
-     "reichweite_l": 0.955,
+     "handgelenk_grad_l": 41.2,
+     "reichweite_l": 0.933,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.26,
+     "griffabstand_m": 0.23,
      "gekuerzt_mm": {
       "l": 48.3
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.265,
-     "griff_l_gesetzt_m": 0.26,
+     "griff_l_gesetzt_m": 0.23,
      "handgelenk_grad_netto_r": 20.2,
-     "handgelenk_grad_netto_l": 34.6
+     "handgelenk_grad_netto_l": 29.2
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 34.7,
      "reichweite_r": 0.558,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 61.2,
-     "reichweite_l": 0.959,
+     "handgelenk_grad_l": 56.5,
+     "reichweite_l": 0.94,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.28,
+     "griffabstand_m": 0.245,
      "gekuerzt_mm": {
       "l": 56.3
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.28,
-     "griff_l_gesetzt_m": 0.28,
+     "griff_l_gesetzt_m": 0.245,
      "handgelenk_grad_netto_r": 22.7,
-     "handgelenk_grad_netto_l": 49.2
+     "handgelenk_grad_netto_l": 44.5
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 37.0,
      "reichweite_r": 0.583,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 64.3,
-     "reichweite_l": 0.958,
+     "handgelenk_grad_l": 58.7,
+     "reichweite_l": 0.934,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.29,
+     "griffabstand_m": 0.24,
      "gekuerzt_mm": {
       "l": 59.6
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.293,
-     "griff_l_gesetzt_m": 0.29,
+     "griff_l_gesetzt_m": 0.24,
      "handgelenk_grad_netto_r": 25.0,
-     "handgelenk_grad_netto_l": 52.3
+     "handgelenk_grad_netto_l": 46.7
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 39.1,
      "reichweite_r": 0.612,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 63.1,
-     "reichweite_l": 0.958,
+     "handgelenk_grad_l": 57.9,
+     "reichweite_l": 0.936,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.3,
+     "griffabstand_m": 0.255,
      "gekuerzt_mm": {
       "l": 59.1
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.303,
-     "griff_l_gesetzt_m": 0.3,
+     "griff_l_gesetzt_m": 0.255,
      "handgelenk_grad_netto_r": 27.1,
-     "handgelenk_grad_netto_l": 51.1
+     "handgelenk_grad_netto_l": 45.9
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 40.5,
      "reichweite_r": 0.646,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 60.6,
-     "reichweite_l": 0.958,
+     "handgelenk_grad_l": 55.8,
+     "reichweite_l": 0.938,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.31,
+     "griffabstand_m": 0.27,
      "gekuerzt_mm": {
       "l": 57.7
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.313,
-     "griff_l_gesetzt_m": 0.31,
+     "griff_l_gesetzt_m": 0.27,
      "handgelenk_grad_netto_r": 28.5,
-     "handgelenk_grad_netto_l": 48.6
+     "handgelenk_grad_netto_l": 43.8
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 42.6,
      "reichweite_r": 0.677,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 56.0,
-     "reichweite_l": 0.96,
+     "handgelenk_grad_l": 51.1,
+     "reichweite_l": 0.94,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.32,
+     "griffabstand_m": 0.285,
      "gekuerzt_mm": {
       "l": 51.0
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.322,
-     "griff_l_gesetzt_m": 0.32,
+     "griff_l_gesetzt_m": 0.285,
      "handgelenk_grad_netto_r": 30.6,
-     "handgelenk_grad_netto_l": 44.0
+     "handgelenk_grad_netto_l": 39.1
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 43.6,
      "reichweite_r": 0.703,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 50.8,
-     "reichweite_l": 0.96,
+     "handgelenk_grad_l": 46.1,
+     "reichweite_l": 0.941,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.33,
+     "griffabstand_m": 0.3,
      "gekuerzt_mm": {
       "l": 43.9
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.336,
-     "griff_l_gesetzt_m": 0.33,
+     "griff_l_gesetzt_m": 0.3,
      "handgelenk_grad_netto_r": 31.6,
-     "handgelenk_grad_netto_l": 38.8
+     "handgelenk_grad_netto_l": 34.1
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 43.9,
      "reichweite_r": 0.725,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 46.5,
-     "reichweite_l": 0.965,
+     "handgelenk_grad_l": 41.7,
+     "reichweite_l": 0.947,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.34,
+     "griffabstand_m": 0.315,
      "gekuerzt_mm": {
       "l": 33.9
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.344,
-     "griff_l_gesetzt_m": 0.34,
+     "griff_l_gesetzt_m": 0.315,
      "handgelenk_grad_netto_r": 31.9,
-     "handgelenk_grad_netto_l": 34.5
+     "handgelenk_grad_netto_l": 29.7
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 43.9,
      "reichweite_r": 0.745,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 43.9,
-     "reichweite_l": 0.971,
+     "handgelenk_grad_l": 39.2,
+     "reichweite_l": 0.955,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.35,
+     "griffabstand_m": 0.33,
      "gekuerzt_mm": {
       "l": 17.6
      },
      "ruecklauf": false,
      "griff_l_quelle_m": 0.351,
-     "griff_l_gesetzt_m": 0.35,
+     "griff_l_gesetzt_m": 0.33,
      "handgelenk_grad_netto_r": 31.9,
-     "handgelenk_grad_netto_l": 31.9
+     "handgelenk_grad_netto_l": 27.2
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 44.2,
      "reichweite_r": 0.761,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 31.9,
-     "reichweite_l": 0.937,
+     "handgelenk_grad_l": 32.9,
+     "reichweite_l": 0.941,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.31,
+     "griffabstand_m": 0.315,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.355,
-     "griff_l_gesetzt_m": 0.31,
+     "griff_l_gesetzt_m": 0.315,
      "handgelenk_grad_netto_r": 32.2,
-     "handgelenk_grad_netto_l": 19.9
+     "handgelenk_grad_netto_l": 20.9
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 44.1,
      "reichweite_r": 0.772,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 34.5,
-     "reichweite_l": 0.937,
+     "handgelenk_grad_l": 30.9,
+     "reichweite_l": 0.922,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.35,
+     "griffabstand_m": 0.33,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.356,
-     "griff_l_gesetzt_m": 0.35,
+     "griff_l_gesetzt_m": 0.33,
      "handgelenk_grad_netto_r": 32.1,
-     "handgelenk_grad_netto_l": 22.5
+     "handgelenk_grad_netto_l": 18.9
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 44.2,
      "reichweite_r": 0.783,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 31.4,
-     "reichweite_l": 0.915,
+     "handgelenk_grad_l": 30.6,
+     "reichweite_l": 0.912,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.35,
+     "griffabstand_m": 0.345,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.354,
-     "griff_l_gesetzt_m": 0.35,
+     "griff_l_gesetzt_m": 0.345,
      "handgelenk_grad_netto_r": 32.2,
-     "handgelenk_grad_netto_l": 19.4
+     "handgelenk_grad_netto_l": 18.6
     },
     {
      "luecke_mm_r": 0.0,
@@ -5053,160 +5095,160 @@
      "handgelenk_grad_r": 41.7,
      "reichweite_r": 0.83,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 25.2,
-     "reichweite_l": 0.88,
+     "handgelenk_grad_l": 25.7,
+     "reichweite_l": 0.883,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.32,
+     "griffabstand_m": 0.325,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.328,
-     "griff_l_gesetzt_m": 0.32,
+     "griff_l_gesetzt_m": 0.325,
      "handgelenk_grad_netto_r": 29.7,
-     "handgelenk_grad_netto_l": 13.2
+     "handgelenk_grad_netto_l": 13.7
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 39.8,
      "reichweite_r": 0.852,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 24.8,
-     "reichweite_l": 0.878,
+     "handgelenk_grad_l": 25.6,
+     "reichweite_l": 0.881,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.3,
+     "griffabstand_m": 0.31,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.303,
-     "griff_l_gesetzt_m": 0.3,
+     "griff_l_gesetzt_m": 0.31,
      "handgelenk_grad_netto_r": 27.8,
-     "handgelenk_grad_netto_l": 12.8
+     "handgelenk_grad_netto_l": 13.6
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 36.5,
      "reichweite_r": 0.87,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 22.0,
-     "reichweite_l": 0.87,
+     "handgelenk_grad_l": 23.9,
+     "reichweite_l": 0.877,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.26,
+     "griffabstand_m": 0.295,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.267,
-     "griff_l_gesetzt_m": 0.26,
+     "griff_l_gesetzt_m": 0.295,
      "handgelenk_grad_netto_r": 24.5,
-     "handgelenk_grad_netto_l": 10.0
+     "handgelenk_grad_netto_l": 11.9
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 29.5,
      "reichweite_r": 0.883,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 15.4,
-     "reichweite_l": 0.873,
+     "handgelenk_grad_l": 17.9,
+     "reichweite_l": 0.879,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.22,
+     "griffabstand_m": 0.28,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.219,
-     "griff_l_gesetzt_m": 0.22,
+     "griff_l_gesetzt_m": 0.28,
      "handgelenk_grad_netto_r": 17.5,
-     "handgelenk_grad_netto_l": 3.4
+     "handgelenk_grad_netto_l": 5.9
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 16.5,
      "reichweite_r": 0.895,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 7.7,
+     "handgelenk_grad_l": 10.1,
      "reichweite_l": 0.902,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.17,
+     "griffabstand_m": 0.265,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.171,
-     "griff_l_gesetzt_m": 0.17,
+     "griff_l_gesetzt_m": 0.265,
      "handgelenk_grad_netto_r": 4.5,
-     "handgelenk_grad_netto_l": 4.3
+     "handgelenk_grad_netto_l": 1.9
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 6.5,
      "reichweite_r": 0.934,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 2.1,
-     "reichweite_l": 0.923,
+     "handgelenk_grad_l": 4.2,
+     "reichweite_l": 0.89,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.16,
+     "griffabstand_m": 0.25,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.157,
-     "griff_l_gesetzt_m": 0.16,
+     "griff_l_gesetzt_m": 0.25,
      "handgelenk_grad_netto_r": 5.5,
-     "handgelenk_grad_netto_l": 9.9
+     "handgelenk_grad_netto_l": 7.8
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 5.8,
      "reichweite_r": 0.923,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 15.8,
-     "reichweite_l": 0.917,
+     "handgelenk_grad_l": 22.1,
+     "reichweite_l": 0.894,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.17,
+     "griffabstand_m": 0.235,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.174,
-     "griff_l_gesetzt_m": 0.17,
+     "griff_l_gesetzt_m": 0.235,
      "handgelenk_grad_netto_r": 6.2,
-     "handgelenk_grad_netto_l": 3.8
+     "handgelenk_grad_netto_l": 10.1
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 13.1,
      "reichweite_r": 0.869,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 19.6,
-     "reichweite_l": 0.827,
+     "handgelenk_grad_l": 22.0,
+     "reichweite_l": 0.816,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.2,
+     "griffabstand_m": 0.22,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.198,
-     "griff_l_gesetzt_m": 0.2,
+     "griff_l_gesetzt_m": 0.22,
      "handgelenk_grad_netto_r": 1.1,
-     "handgelenk_grad_netto_l": 7.6
+     "handgelenk_grad_netto_l": 10.0
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 16.2,
      "reichweite_r": 0.823,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 16.7,
-     "reichweite_l": 0.777,
+     "handgelenk_grad_l": 18.4,
+     "reichweite_l": 0.768,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.19,
+     "griffabstand_m": 0.205,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.191,
-     "griff_l_gesetzt_m": 0.19,
+     "griff_l_gesetzt_m": 0.205,
      "handgelenk_grad_netto_r": 4.2,
-     "handgelenk_grad_netto_l": 4.7
+     "handgelenk_grad_netto_l": 6.4
     },
     {
      "luecke_mm_r": 0.0,
      "handgelenk_grad_r": 19.1,
      "reichweite_r": 0.796,
      "luecke_mm_l": 0.0,
-     "handgelenk_grad_l": 15.2,
-     "reichweite_l": 0.756,
+     "handgelenk_grad_l": 16.3,
+     "reichweite_l": 0.75,
      "links_neben_achse_mm": 0.0,
-     "griffabstand_m": 0.18,
+     "griffabstand_m": 0.19,
      "gekuerzt_mm": {},
      "ruecklauf": false,
      "griff_l_quelle_m": 0.184,
-     "griff_l_gesetzt_m": 0.18,
+     "griff_l_gesetzt_m": 0.19,
      "handgelenk_grad_netto_r": 7.1,
-     "handgelenk_grad_netto_l": 3.2
+     "handgelenk_grad_netto_l": 4.3
     },
     {
      "luecke_mm_r": 0.0,
@@ -5327,7 +5369,7 @@
      "luecke_mm_l": 0.0,
      "handgelenk_grad_l": 28.7,
      "reichweite_l": 0.858,
-     "links_neben_achse_mm": 0.0,
+     "links_neben_achse_mm": 0.1,
      "griffabstand_m": 0.19,
      "gekuerzt_mm": {},
      "ruecklauf": true,
@@ -5359,7 +5401,7 @@
      "luecke_mm_l": 0.0,
      "handgelenk_grad_l": 15.2,
      "reichweite_l": 0.941,
-     "links_neben_achse_mm": 0.0,
+     "links_neben_achse_mm": 0.1,
      "griffabstand_m": 0.21,
      "gekuerzt_mm": {},
      "ruecklauf": true,
@@ -5375,7 +5417,7 @@
      "luecke_mm_l": 0.0,
      "handgelenk_grad_l": 5.3,
      "reichweite_l": 0.97,
-     "links_neben_achse_mm": 0.0,
+     "links_neben_achse_mm": 0.1,
      "griffabstand_m": 0.22,
      "gekuerzt_mm": {},
      "ruecklauf": true,
@@ -5391,7 +5433,7 @@
      "luecke_mm_l": 0.0,
      "handgelenk_grad_l": 0.5,
      "reichweite_l": 0.982,
-     "links_neben_achse_mm": 0.0,
+     "links_neben_achse_mm": 0.1,
      "griffabstand_m": 0.23,
      "gekuerzt_mm": {},
      "ruecklauf": true,
@@ -5400,7 +5442,33 @@
      "handgelenk_grad_netto_r": 0.5,
      "handgelenk_grad_netto_l": 11.5
     }
-   ]
+   ],
+   "treffer_quelle_s": 0.683,
+   "treffer_gerechnet": "Quelle trifft Holz am Boden (Griff 35° unter Blick, außerhalb 27,5° halbem Bildwinkel). Marke auf Bild 40 gesetzt: Griff 15° unter Blick (mit vm_versatz 0/+0,14/-0,04), Auge-Griff 0,52 m, Spitze 11,7 m/s, Axtkopf 0,35 m weiter vorn auf Brust-/Kopfhöhe.",
+   "phasen_s": {
+    "ruhe": 0.0,
+    "ausholen_beginn": 0.017,
+    "treffer": 0.667,
+    "durchziehen_ende": 0.733,
+    "ruecklauf_ende": 0.95,
+    "clip_ende": 0.95
+   },
+   "ueberblendung_s": {
+    "ein": 0.08,
+    "aus": 0.12,
+    "hinweis": "Vorschlag: in den Clip ab Ruhepose des WeaponRig 0,08 s überblenden, am Ende 0,12 s zurück"
+   },
+   "griff_ik": {
+    "r": [
+     0.0,
+     0.95
+    ],
+    "l": [
+     0.0,
+     0.95
+    ],
+    "hinweis": "Griff-IK hält nur den Stiel in der Hand (Finger/Griffrahmen), Arme laufen 1:1 aus dem Clip; links nur beim Beidhänder"
+   }
   }
  }
 }
