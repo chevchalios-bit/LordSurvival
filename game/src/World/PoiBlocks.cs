@@ -289,10 +289,10 @@ public static class PoiBlocks
     }
 
     /// <summary>Garage an einem Giebelende (Lord 7.12.: Garagen an manchen Häusern): 6 Zellen lang, 4 tief (3 m licht), bündig mit der
-    /// Hausfront, Tor 3 × 2 m zur Straßenseite, Pultdach. Liegt die Haustür am Giebel, zeigt das Tor nach außen.</summary>
+    /// Hausfront, Tor 3 × 2 m zur Straßenseite (5,75 m lichte Fahrlänge, Maßstab M-36), Pultdach. Nur an Seiten quer zur Haustür.</summary>
     private static void Garage(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, Rng r)
     {
-        if (!Wing(w, b, p, m, r, b.GarageSide, 4, new[] { 6, 5 }, true)) b.GarageSide = -1;
+        if (!Wing(w, b, p, m, r, b.GarageSide, 4, new[] { 6 }, true)) b.GarageSide = -1;   // Maßstab M-36: 6 m Fahrlänge, Tor nur zur Front
     }
 
     /// <summary>Flügel an einer Seite ohne Haustür (Giebel- oder Traufseite): Seitenwände, Außenwand, Ecken, T-Stöße an der Hauswand, Betonboden, Pultdach, Tür oder Tor, Stufe.</summary>
@@ -306,6 +306,7 @@ public static class PoiBlocks
         bool Open(int u) { var c = C(u, 0); return b.Openings.Any(o => (int)MathF.Floor(o.Pos.X) == c.x && (int)MathF.Floor(o.Pos.Y) == c.z); }
         // Garage bündig mit der Hausfront (Türseite), sonst zufällige Ecke
         bool front = garage && b.DoorSide != side && b.DoorSide != (side + 2) % 4;
+        if (garage && !front) return false;
         int frontU = b.DoorSide switch { 0 => p.Z0, 2 => p.Z1, 1 => p.X1, _ => p.X0 };
         int uC = front ? frontU : r.Chance(0.5) ? lo : hi, su = uC == lo ? 1 : -1, uJ = int.MinValue;
         foreach (int len in lens)

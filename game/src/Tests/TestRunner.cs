@@ -1279,7 +1279,14 @@ public static class TestRunner
                                 if (low < 2.2f) { problems.Add($"{id}: Veranda-Dach lichte Höhe {low:0.00} m < 2,20 m"); break; }
                             }
                             if (b.AnnexSide >= 0) annexes++;
-                            if (b.GarageSide >= 0) garages++;
+                            if (b.GarageSide >= 0)
+                            {
+                                garages++;
+                                // Maßstab M-36: 6 m entlang der Seitenwand (Tor zur Front), 4 m tief
+                                var gr = b.GarageRect.Grow(0.1f);   // Wandmitten-Rechteck samt Wandzellen: 7 × 4 Zellen außerhalb des Hauses
+                                int gin = p.Cells.Count(kv => kv.Key.y == p.Yg - 1 && gr.HasPoint(new Vector2(kv.Key.x + 0.5f, kv.Key.z + 0.5f)) && !(kv.Key.x >= p.X0 && kv.Key.x <= p.X1 && kv.Key.z >= p.Z0 && kv.Key.z <= p.Z1));   // ohne Hauswand (Kellerzugang)
+                                if (b.GarageSide == b.DoorSide || b.GarageSide == (b.DoorSide + 2) % 4 || gin < 28) problems.Add($"{id}: Garage zu kurz oder Tor nicht zur Front ({gin} Bodenzellen, Rechteck {b.GarageRect}, Haus {p.X0}..{p.X1} × {p.Z0}..{p.Z1}, Seite {b.GarageSide}, Tür {b.DoorSide}, Veranda {b.Porch}, fehlt {string.Join(" ", Enumerable.Range((int)MathF.Floor(gr.Position.X), (int)gr.Size.X + 1).SelectMany(x => Enumerable.Range((int)MathF.Floor(gr.Position.Y), (int)gr.Size.Y + 1).Select(z => (x, z))).Where(c => gr.HasPoint(new Vector2(c.x + 0.5f, c.z + 0.5f)) && !p.Cells.ContainsKey((c.x, p.Yg - 1, c.z))).Select(c => $"{c.x},{c.z}"))})");
+                            }
                             if (p.Cells.Values.Any(c => c.Shape == BShape.Schornstein)) chimneys++;
                             if (b.Openings.Any(o => !o.Door) && !p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Fenster)) problems.Add($"{id}: Fenster ohne Rahmen");
                         }

@@ -67,7 +67,8 @@ public sealed partial class WorldGen
         int Depth(int sd) => (int)MathF.Round(sd is 0 or 2 ? b.Size.Y : b.Size.X);
         bool garage = r.Chance(0.4);
         int need = garage ? 4 : 3;
-        var sides = new[] { 0, 1, 2, 3 }.Where(sd => sd != b.DoorSide && Wall(sd) >= (garage ? 6 : 5) && Depth(sd) - need >= 6 && Wall(sd) >= 6).ToArray();
+        // Garage nur quer zur Türseite: Tor zur Front, 6 m Fahrlänge (Maßstab M-36)
+        var sides = new[] { 0, 1, 2, 3 }.Where(sd => sd != b.DoorSide && (!garage || sd != (b.DoorSide + 2) % 4) && Depth(sd) - need >= 6 && Wall(sd) >= 6).ToArray();
         if (sides.Length == 0 || (!garage && !r.Chance(0.6))) return;
         int side = sides[r.Int(0, sides.Length)];
         if (garage) b.GarageSide = side; else b.AnnexSide = side;
