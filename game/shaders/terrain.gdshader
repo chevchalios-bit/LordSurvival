@@ -191,7 +191,11 @@ void fragment() {
 	float road_m = COLOR.g * (1.0 - edge_grass);
 	c = mix(c, worn, road_m);
 	// Hochgebirge: anstehender Fels auch in der Ebene, als Platten zwischen dem Schotter
-	float fels_hg = bb.g * smoothstep(0.56, 0.68, g_mid * 0.7 + g_hi * 0.3);
+	// Platten in großräumigen Feldern bündeln (Bild v5 Hochsicht: gleichmäßig gestreut wie Streusel);
+	// in der Ferne verschwimmt das Feinmuster zu ruhigen Flächen
+	float fels_feld = smoothstep(0.45, 0.75, g_lo);
+	float fels_fein = mix(g_mid * 0.7 + g_hi * 0.3, g_mid, fern_k);
+	float fels_hg = bb.g * fels_feld * smoothstep(0.52 - 0.08 * fels_feld, 0.66, fels_fein);
 	float rock_m = max(smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15), fels_hg) * (1.0 - COLOR.g);
 	// Hochgebirge: Felsplatten dunkler als der Fels der Hänge, sonst leuchten sie zwischen grauem Schotter wie Schnee/Sand (Bild v4)
 	c = mix(c, mix(rock, rock * 0.5 * (0.8 + 0.4 * g_hi), bb.g), rock_m);
