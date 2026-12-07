@@ -76,6 +76,7 @@ public static class TestRunner
         Run(SameOutlineTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
+        Run(BrickBondTest);
         Run(TerrainInHousesTest);
         Run(EquipTest);
         Run(DamageStageTest);
@@ -1178,6 +1179,39 @@ public static class TestRunner
                 }
         }
         Check("Kein Gelände im Gebäude", above == 0, $"{w.Houses.Count} begehbare Gebäude, {pts} Messpunkte, darüber {above}" + (above > 0 ? $", max {maxOver:0.00} m ({worst})" : ""));
+    }
+
+    private static void BrickBondTest()
+    {
+        // B41-4 (Bau/Welt-QS Runde 37): Ziegel kragen nicht frei aus – kein Stein bleibt auf zwei durchgebrochenen Steinen liegen
+        int fields = 0, throughN = 0, bad = 0; string first = "";
+        Fracture.Debug = true; Fracture.DebugBricks = null;
+        for (int seed = 1; seed <= 60; seed++)
+        {
+            var f = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
+            Fracture.AddCraters(f, new Vector3(0, 0.5f, 0), 4, seed * 17 + 3, Fracture.Break.Ziegel);
+            if (Fracture.DebugBricks == null) continue;
+            fields++;
+            foreach (var br in Fracture.DebugBricks) {
+            var th = new HashSet<(int, int)>(br.Where(q => q.through).Select(q => (q.r, q.st)));
+            throughN += th.Count;
+            int Stone(float uu, int r) => (int)MathF.Floor(uu / Fracture.BrickLen + 0.5f * (((r % 2) + 2) % 2));
+            foreach (var (r, st) in th)
+            {
+                float a0 = (st - 0.5f * (((r % 2) + 2) % 2)) * Fracture.BrickLen;
+                foreach (float pr in new[] { a0 + 0.01f, a0 + Fracture.BrickLen - 0.01f })
+                {
+                    int up = Stone(pr, r + 1);
+                    float b0 = (up - 0.5f * ((((r + 1) % 2) + 2) % 2)) * Fracture.BrickLen;
+                    if ((r + 1) * Fracture.BrickRow > 1f) continue;
+                    if (th.Contains((r, Stone(b0 + 0.01f, r))) && th.Contains((r, Stone(b0 + Fracture.BrickLen - 0.01f, r))) && !th.Contains((r + 1, up))) { bad++; if (first == "") first = $"Saat {seed} Reihe {r + 1} Stein {up}"; }
+                }
+            }
+            }
+            Fracture.DebugBricks = null;
+        }
+        Fracture.Debug = false;
+        Check("Ziegel im Verband: keine frei auskragenden Steine", fields > 0 && throughN > 0 && bad == 0, $"{fields} Ziegelfelder Stufe 4, durchgebrochene Steine {throughN}, frei auskragend {bad}" + (first != "" ? $", erster: {first}" : ""));
     }
 
     private static void FractureMeshTest()

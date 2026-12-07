@@ -21,6 +21,7 @@ public static class Fracture
     [ThreadStatic] public static List<(int a, int b, int c)> DebugTris;
     public static bool Debug;
     [ThreadStatic] public static int DebugThin;
+    [ThreadStatic] public static List<List<(int r, int st, bool through)>> DebugBricks;
     /// <summary>Konvexer Körper als Ebenen (Normale nach außen, Abstand) oder als achsparalleler/gedrehter Kasten.</summary>
     internal sealed class Solid
     {
@@ -195,14 +196,50 @@ public static class Fracture
                     int row = (int)MathF.Floor((pc.Y - n.Y * 0.01f) / BrickRow);
                     int Stone(float uu, int r) => (int)MathF.Floor(uu / BrickLen + 0.5f * (((r % 2) + 2) % 2));
                     var open = new List<(int r, int s)> { (row, Stone(pc.Dot(u), row)) };
+                    var bricks = new List<(int r, int st, float deep)>();
                     while (taken.Count < count && open.Count > 0)
                     {
                         int pick = (int)(Rs() * open.Count) % open.Count;
                         var (r, st) = open[pick]; open.RemoveAt(pick);
                         if (!taken.Add((r, st))) continue;
                         float off = 0.5f * (((r % 2) + 2) % 2);
+                        float su0 = (st - off) * BrickLen;
+                        bricks.Add((r, st, stage >= 4 && Rs() < 0.4f ? big : 0.12f + 0.02f * Rs()));
+                        open.Add((r, st - 1)); open.Add((r, st + 1)); open.Add((r + 1, Stone(su0 + 0.1f, r + 1))); open.Add((r - 1, Stone(su0 + 0.1f, r - 1)));
+                    }
+                    // Verband (B41-4, Bau/Welt-QS: keine frei auskragenden Ziegel): liegt ein Stein auf zwei durchgebrochenen Steinen,
+                    // fällt er mit heraus, Reihe um Reihe nach oben (bei waagerechter Fläche entfällt das)
+                    if (MathF.Abs(n.Y) < 0.5f)
+                    {
+                        var through = new HashSet<(int, int)>(bricks.Where(q => q.deep >= big).Select(q => (q.r, q.st)));
+                        for (int pass = 0; pass < 24 && through.Count > 0; pass++)
+                        {
+                            bool added = false;
+                            foreach (var (r, st) in through.ToList())
+                            {
+                                float off = 0.5f * (((r % 2) + 2) % 2);
+                                float su0 = (st - off) * BrickLen;
+                                foreach (float probe in new[] { su0 + 0.01f, su0 + BrickLen - 0.01f })
+                                {
+                                    int up = Stone(probe, r + 1);
+                                    if (through.Contains((r + 1, up))) continue;
+                                    float offU = 0.5f * ((((r + 1) % 2) + 2) % 2);
+                                    float a0 = (up - offU) * BrickLen;
+                                    // die zwei Steine darunter
+                                    int b0 = Stone(a0 + 0.01f, r), b1 = Stone(a0 + BrickLen - 0.01f, r);
+                                    if (!through.Contains((r, b0)) || !through.Contains((r, b1))) continue;
+                                    if ((r + 1) * BrickRow > f.Max.Y + 0.01f) continue;
+                                    through.Add((r + 1, up)); bricks.RemoveAll(q => q.r == r + 1 && q.st == up); bricks.Add((r + 1, up, big)); added = true;
+                                }
+                            }
+                            if (!added) break;
+                        }
+                    }
+                    if (Debug && MathF.Abs(n.Y) < 0.5f) (DebugBricks ??= new()).Add(bricks.Select(q => (q.r, q.st, q.deep >= big)).ToList());
+                    foreach (var (r, st, deep) in bricks)
+                    {
+                        float off = 0.5f * (((r % 2) + 2) % 2);
                         float su0 = (st - off) * BrickLen, su1 = su0 + BrickLen;
-                        float deep = stage >= 4 && Rs() < 0.4f ? big : 0.12f + 0.02f * Rs();
                         // Kasten in Weltachsen: u-Bereich, Reihe, Tiefe ab der Fläche
                         var lo = new Vector3(float.MinValue, r * BrickRow - 0.002f, float.MinValue); var hi = new Vector3(float.MaxValue, (r + 1) * BrickRow + 0.002f, float.MaxValue);
                         if (u.X != 0) { lo.X = su0 - 0.002f; hi.X = su1 + 0.002f; } else { lo.Z = su0 - 0.002f; hi.Z = su1 + 0.002f; }
@@ -212,7 +249,6 @@ public static class Fracture
                         else if (n.Y > 0.5f) { lo.Y = MathF.Max(lo.Y, dIn); hi.Y = dOut; } else { hi.Y = MathF.Min(hi.Y, -dIn); lo.Y = -dOut; }
                         lo = lo.Max(f.Min - Vector3.One); hi = hi.Min(f.Max + Vector3.One);
                         if (lo.X < hi.X && lo.Y < hi.Y && lo.Z < hi.Z) f.Craters.Add(Box(lo, hi));
-                        open.Add((r, st - 1)); open.Add((r, st + 1)); open.Add((r + 1, Stone(su0 + 0.1f, r + 1))); open.Add((r - 1, Stone(su0 + 0.1f, r - 1)));
                     }
                     break;
                 }
