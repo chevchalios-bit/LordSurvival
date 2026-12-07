@@ -10,6 +10,7 @@ Häuser und alle POI der Welt bestehen aus denselben Blöcken, die der Spieler h
 
 - Raster 1 m, Geschosshöhe 3 Blöcke. Gelände bleibt ein eigenes, natürlich geformtes Höhenfeld (04a), nur Bauten liegen im Raster.
 - Formen je Block (Drehung in 90°-Schritten, Spiegeln): Würfel, Platte (Boden/Decke, ¼ m), Wand (¼ m an einer Zellkante), Halbblock, Treppe, Schräge (Dach 45° und 22,5°), Dachfirst, Fensterrahmen, Türrahmen, Balken, Säule, Geländer.
+- Formenkatalog (M2-27b, 6.12.): 2.322 eigene Formen in 12 Kategorien, 48 Lagen, Formbausätze je Material, siehe `docs/BLOCKFORMEN.md`.
 - Materialstufen: Holz, Ziegel, Putzmauerwerk, Beton, Stahlbeton, Stahl, Blech. Je Stufe: Lebenspunkte, Masse, Tragfähigkeit, Werkzeugklasse und Ausbeute (siehe `World/Harvest.cs`).
 - Farbe/Texturseite je Block (Tapete, Fliese, Putzfarbe) als Variante, nicht als eigener Blocktyp.
 

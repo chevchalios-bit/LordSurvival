@@ -1310,6 +1310,8 @@ public partial class Main : Node3D
         Key("bau_rueckbau", Godot.Key.X);
         Key("bau_reparieren", Godot.Key.G);
         Key("bau_aufwerten", Godot.Key.U);
+        Key("bau_kippen", Godot.Key.H);
+        Key("bau_spiegeln", Godot.Key.N);
         Key("tagebuch", Godot.Key.J);
         Key("karte", Godot.Key.M);
         Key("bau_formen", Godot.Key.V);
@@ -1602,9 +1604,11 @@ public partial class Main : Node3D
         {
             if (e.IsActionPressed("angriff")) { PlaceBuild(); GetViewport().SetInputAsHandled(); return; }
             if (e.IsActionPressed("bau_formen")) { OpenShapeMenu(); GetViewport().SetInputAsHandled(); return; }
-            if (e.IsActionPressed("bau_form")) { _bShape = (BShape)(((int)_bShape + 1) % Blocks.Keys.Length); return; }
+            if (e.IsActionPressed("bau_form")) { _bShape = (BShape)(((int)_bShape + 1) % Blocks.Count); return; }
+            if (e.IsActionPressed("bau_kippen")) { _bRot = Blocks.NextUp(_bRot); return; }
+            if (e.IsActionPressed("bau_spiegeln")) { _bRot = Blocks.ToggleMirror(_bRot); return; }
             if (e.IsActionPressed("bau_material")) { _bMat = (BMat)(((int)_bMat + 1) % System.Enum.GetValues<BMat>().Length); return; }
-            if (e.IsActionPressed("bau_drehen")) { _bRot = (_bRot + 1) & 3; return; }
+            if (e.IsActionPressed("bau_drehen")) { _bRot = Blocks.NextYaw(_bRot); return; }
             if (e.IsActionPressed("bau_rueckbau")) { BuildAction(true); return; }
             if (e.IsActionPressed("bau_reparieren")) { BuildAction(false); return; }
             if (e.IsActionPressed("bau_aufwerten")) { UpgradeBuild(); return; }
@@ -2913,13 +2917,13 @@ public partial class Main : Node3D
         var feet = BaseBuilder.CellOf(pp + new Vector3(0, 0.2f, 0)); var head = BaseBuilder.CellOf(pp + new Vector3(0, 1.5f, 0));
         if (_bCell == feet || _bCell == head) _bWhy = "du stehst im Weg";
         else if (_build.Occupied(_bCell)) _bWhy = "hier steht schon etwas";
-        else if (_build.SpanIfPlaced(_bCell, _bMat, _bGrounded) < 0) _bWhy = $"kein Halt (höchstens {BaseBuilder.Span(_bMat)} Felder auskragend)";
+        else if (_build.SpanIfPlaced(_bCell, _bMat, _bGrounded, _bShape) < 0) _bWhy = $"kein Halt (höchstens {BaseBuilder.Span(_bMat)} Felder auskragend)";
         else _bWhy = _build.Missing(_bShape, _bMat, _player.Inv);
         _bValid = _bWhy == null;
         var rec = new BuildRec { X = _bCell.x, Y = _bCell.y, Z = _bCell.z, Shape = _bShape, Rot = _bRot };
-        if (BaseBuilder.IsShaped(_bShape))
+        if (BaseBuilder.IsShaped(_bShape, _bRot))
         {
-            int key = (int)_bShape * 4 + _bRot;
+            int key = (int)_bShape * 64 + _bRot;
             if (_ghostKey != key)
             {
                 var mb = new MeshBuilder();
@@ -2943,7 +2947,7 @@ public partial class Main : Node3D
 
     private string BuildPrompt()
     {
-        string cost = string.Join(", ", BaseBuilder.Cost(_bShape, _bMat).Select(x => $"{x.n} {Inventory.Defs[x.id].Name} ({_player.Inv.Count(x.id)})"));
+        string cost = string.Join(", ", BaseBuilder.Cost(_bShape, _bMat, _player.Inv).Select(x => $"{x.n} {Inventory.Defs[x.id].Name} ({_player.Inv.Count(x.id)})"));
         string look = "";
         int li = LookBuildRec();
         if (li >= 0)
@@ -2954,8 +2958,10 @@ public partial class Main : Node3D
             var up = BaseBuilder.UpgradeCost(lr.Mat);
             look = $" · anvisiert: {BaseBuilder.ShapeName(lr.Shape)} {BaseBuilder.MatName(lr.Mat)} {pc.Hp / pc.MaxHp * 100:0} %, Last {load:0.#}/{BaseBuilder.Capacity(lr.Mat):0} (X Rückbau, G reparieren" + (up is { } u ? $", U aufwerten: {u.n} {Inventory.Defs[u.id].Name}" : "") + ")";
         }
-        return $"Bauen: {BaseBuilder.ShapeName(_bShape)} aus {BaseBuilder.MatName(_bMat)}{(_bShape == BShape.Wand ? ((_bRot & 1) == 0 ? " ═" : " ║") : BaseBuilder.IsShaped(_bShape) ? $" {"↑→↓←"[_bRot]}" : "")} · {cost}" + (_bValid ? " · Linksklick setzen" : $" · {_bWhy}") + look;
+        return $"Bauen: {BaseBuilder.ShapeName(_bShape)} aus {BaseBuilder.MatName(_bMat)}{(_bShape == BShape.Wand ? ((_bRot & 1) == 0 ? " ═" : " ║") : BaseBuilder.IsShaped(_bShape, _bRot) ? $" {"↑→↓←"[_bRot & 3]}{LageText(_bRot)}" : "")} · {cost}" + (_bValid ? " · Linksklick setzen" : $" · {_bWhy}") + look;
     }
+
+    private static string LageText(int rot) => (((rot >> 2) & 7) switch { 1 => " kopfüber", 2 or 3 or 4 or 5 => " gekippt", _ => "" }) + (Blocks.Mirrored(rot) ? " gespiegelt" : "");
 
     private void PlaceBuild()
     {

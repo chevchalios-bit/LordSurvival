@@ -92,13 +92,19 @@ public sealed class Inventory
     {
         var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f), ("putz", "Putzmauerwerk", 7f), ("stahl", "Stahl", 12f), ("stahlbeton", "Stahlbeton", 10f) };
         foreach (var (key, name, mass) in mats)
-            for (int sh = 0; sh < LordSurvival.World.Blocks.Keys.Length; sh++)
+            for (int sh = 0; sh < LordSurvival.World.Blocks.LegacyCount; sh++)
             {
                 string id = $"bau_{key}_{LordSurvival.World.Blocks.Keys[sh]}";
                 if (Defs.ContainsKey(id)) continue;
                 string shapeName = LordSurvival.World.Blocks.Names[sh];
                 Defs[id] = new ItemDef(id, $"{shapeName} ({name})", MathF.Round(mass * LordSurvival.World.Blocks.Share[sh] * 10f) / 10f, "Bauteil, setzen mit B");
             }
+        // Formbausatz (M2-27b): ein Satz = ¼ Würfel, Form beim Setzen im Formenmenü wählen
+        foreach (var (key, name, mass) in mats)
+        {
+            string id = $"bau_{key}_satz";
+            if (!Defs.ContainsKey(id)) Defs[id] = new ItemDef(id, $"Formbausatz {name}", MathF.Round(mass * 0.25f * 10f) / 10f, $"Baustoff für alle {LordSurvival.World.Blocks.Count} Blockformen; Form beim Bauen wählen (V oder mittlere Maustaste)");
+        }
     }
 
     public static bool IsDurable(string id) => Durability.ContainsKey(id);

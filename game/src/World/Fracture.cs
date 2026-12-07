@@ -49,6 +49,8 @@ public static class Fracture
         internal readonly List<(Vector3 pc, float r, float a)> Dents = new();
         internal uint Seed;
         public Vector3 Min, Max;
+        /// <summary>Dünnstes Teil der Form (m): das Gitter wird so fein, dass mindestens gut zwei Zellen hineinpassen.</summary>
+        public float MinFeature = float.MaxValue;
         public float ShapeSdf(Vector3 q) { float s = float.MaxValue; foreach (var p in Parts) s = MathF.Min(s, p.Sdf(q)); return s; }
         /// <summary>Abstand zum Inneren der herausgenommenen Körper (negativ = herausgenommen).</summary>
         public float CraterSdf(Vector3 q) { float best = float.MaxValue; foreach (var c in Craters) best = MathF.Min(best, c.Sdf(q)); return best; }
@@ -85,27 +87,18 @@ public static class Fracture
         var mn = new Vector3(float.MaxValue, float.MaxValue, float.MaxValue); var mx = -mn;
         foreach (var p in Blocks.Shapes[shape])
         {
-            if (!p.Wedge)
+            if (p.IsBox)
             {
                 var (a, b) = Blocks.BoxWorld(p, origin, rot);
                 f.Parts.Add(new Solid { IsBox = true, C = (a + b) / 2, H = (b - a) / 2 });
                 mn = mn.Min(a); mx = mx.Max(b);
                 continue;
             }
-            var w = Blocks.WedgeWorld(p, origin, rot);
-            var cen = Vector3.Zero; foreach (var q in w) { cen += q; mn = mn.Min(q); mx = mx.Max(q); }
-            cen /= w.Length;
-            var faces = new[] { (0, 4, 5), (0, 1, 3), (2, 3, 5), (0, 2, 4), (1, 5, 3) };
-            var pl = new List<(Vector3, float)>();
-            foreach (var (i, j, k) in faces)
-            {
-                var n = (w[j] - w[i]).Cross(w[k] - w[i]).Normalized();
-                if (n.Dot(cen - w[i]) > 0) n = -n;
-                pl.Add((n, n.Dot(w[i])));
-            }
-            f.Parts.Add(new Solid { Planes = pl.ToArray() });
+            foreach (var q in Blocks.WorldPoints(p, origin, rot)) { mn = mn.Min(q); mx = mx.Max(q); }
+            f.Parts.Add(new Solid { Planes = Blocks.Planes(p, origin, rot) });
         }
         f.Min = mn; f.Max = mx;
+        f.MinFeature = shape < Blocks.Count ? Blocks.All[shape].MinThick : float.MaxValue;
         return f;
     }
 
@@ -278,6 +271,7 @@ public static class Fracture
         var size = f.Max - f.Min;
         float maxDim = MathF.Max(size.X, MathF.Max(size.Y, size.Z));
         float h = MathF.Max(1f / 12f, maxDim / 30f);
+        if (f.MinFeature < 2.2f * h) h = MathF.Max(f.MinFeature / 2.2f, 0.035f);
         var o = f.Min - new Vector3(h, h, h) * 1.5f;
         int nx = (int)MathF.Ceiling((size.X + 3 * h) / h) + 1, ny = (int)MathF.Ceiling((size.Y + 3 * h) / h) + 1, nz = (int)MathF.Ceiling((size.Z + 3 * h) / h) + 1;
         var s = new float[nx * ny * nz];
@@ -376,7 +370,8 @@ public static class Fracture
                 for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++) { int i = I(x, y, z); if (s[i] < 0 && sup[i] == 0) s[i] = h * 0.5f; }
             }
         }
-        for (int k = 0; k < s.Length; k++) if (s[k] == 0f) s[k] = 1e-6f;
+        // Werte sehr nahe 0 (Gitterpunkt liegt fast auf einer Formfläche) nach außen schieben: sonst entstehen entartete, umgeklappte Splitterdreiecke
+        for (int k = 0; k < s.Length; k++) if (MathF.Abs(s[k]) < 1e-5f) s[k] = 1e-5f;
         // Marching Tetrahedra (Kuhn-Zerlegung, an Nachbarwürfeln deckungsgleich): eindeutig, daher immer geschlossen und mannigfaltig.
         var verts = new List<Vector3>();
         var edgeV = new Dictionary<long, int>();

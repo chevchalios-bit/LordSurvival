@@ -55,7 +55,7 @@ public static class Craft
             ("stahlbeton", "Stahlbeton", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("schrott", 3), ("naegel", 2) }, 55),
         };
         foreach (var m in mats)
-            for (int sh = 0; sh < LordSurvival.World.Blocks.Keys.Length; sh++)
+            for (int sh = 0; sh < LordSurvival.World.Blocks.LegacyCount; sh++)
             {
                 if (m.key is "holz" or "blech" or "beton" && sh <= 2) continue;   // Block, Boden, Wand aus Holz/Blech/Beton stehen oben
                 float share = LordSurvival.World.Blocks.Share[sh];
@@ -63,6 +63,12 @@ public static class Craft
                 string id = $"bau_{m.key}_{LordSurvival.World.Blocks.Keys[sh]}";
                 yield return new(id, Inventory.Defs[id].Name, m.st, input, (id, 1), MathF.Round(m.minutes * MathF.Max(0.4f, share)), null, "Bauteile");
             }
+        // Formbausätze: gleicher Einsatz wie ein Block, ergibt 4 Sätze (je ¼ Würfel)
+        foreach (var m in mats)
+        {
+            string id = $"bau_{m.key}_satz";
+            yield return new(id, $"Formbausatz {m.name} (4 Stück)", m.st, m.block, (id, 4), m.minutes, null, "Bauteile");
+        }
     }
 
     private static Recipe[] BaseRecipes() => new Recipe[]
