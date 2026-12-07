@@ -21,7 +21,7 @@ Gesperrt / in Arbeit:
 - PR #17 Welt W2h: Code frei (55c8fa2), Bau frei; Bild P1 Berg wie Gips/überstrahlt (TA). Vor #11 und #18 mergen.
 - PR #11 TA: Code frei; Bild gesperrt (Zerstörung main-Stand: Holz Wachs, Treppenkanten, Blech mit Steintextur; Boden-Übergänge: Kachelmuster Ödland/Hochgebirge, Gras in Reihen). .gitignore-Konflikt: beide Blöcke behalten.
 - PR #18 POI v1 R2: Bild 7 P1, Bau P1 Ortgang stufig (dpu/dpz nutzen), Maßstabsfigur fehlt/vor Sockel, Sockel 0,45 ohne Stufe (P1). Wartet auf #17.
-- PR #8 Waffen W1 (fd2774c): Code FREI (119/119, Clip-Test da); Bild R6 fehlt → keine Endfreigabe. Konflikte mit #25 (Player.cs, ZombieSim.cs) und #26 (TestRunner.cs).
+- PR #8 Waffen W1 (1891767): Code FREI (127/127); Bild R6 fehlt → keine Endfreigabe; Merge-Auflage AttackCd aus #25. Konflikte mit #25 (Player.cs, ZombieSim.cs) und #26 (TestRunner.cs).
 - PR #14 Nahkampf: Faust R4 P1 (Daumen längs, Tunnel), Stiel-Ego facettiert; Schwung R1 P1 (offene Hand, Stiel durch Kopf, Ich-Sicht Beidhänder).
 - PR #10 A1 Makarov R3: P1 Stützhand flach/offen, Ich-Sicht winzig ohne Visierlinie; Nachladen R4 (Waffendrehung je Bild).
 - PR #12 Sitzmöbel/Kamine: Konflikt BOARD.md; nur mit VFX-Kaminfeuer.
@@ -71,3 +71,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 06:36 UTC: PR #27 f7f4c8a: GroupOf-Wörterbuch + Gewicht-Cache (3,09 µs/1.937 B → 0,50 µs/245 B je Kiste), SPIELREGELN §5 Leistung. Endfreigabe wartet auf Code-QS f7f4c8a.
 - 7.12. 06:47 UTC: spiel-0.42 d8d319f2 main eingemischt (Main.cs AllocProbe+SysTime), 130/130. Bruch R2 bilder/M2-0.42-bruch-r2 an Bau/Welt, Bild, Code-QS (Bild-QS antwortet über BILD_QS_BEFUNDE.md).
 - 7.12. 06:48 UTC: Bau/Welt Bruch R2 (d8d319f2): Stahlbeton FREI (Bau), Ziegel GESPERRT P1 (facettierter Klumpen statt Stufen je Stein), Holzsplitter P2. Bild-QS + Code-QS (RebarTest) ausstehend.
+- 7.12. 06:48 UTC: PR #8 1891767 Code FREI (127/127, Strahltest). Auflage: kommt #25 zuerst, AttackCd-Fassung aus #25. Endfreigabe weiter nach Bild R6 (+ Liste P).
