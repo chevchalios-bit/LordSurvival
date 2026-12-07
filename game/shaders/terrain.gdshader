@@ -120,7 +120,7 @@ void fragment() {
 		vec3 nadel = mix(vec3(0.080, 0.060, 0.035), vec3(0.060, 0.070, 0.035), g_fl) * (0.85 + 0.3 * g_hi);
 		vec3 brand = vec3(0.035, 0.032, 0.030) * (0.8 + 0.5 * g_hi);
 		vec3 sand = vec3(0.34, 0.28, 0.19) * (0.85 + 0.25 * g_fl);
-		vec3 alpin = mix(vec3(0.090, 0.100, 0.050), vec3(0.17, 0.16, 0.15), smoothstep(0.4, 0.8, g_fl));
+		vec3 alpin = vec3(0.105, 0.110, 0.115) * (0.85 + 0.3 * g_fl);   // Ferne = Scan-Grau (Bild v10: jenseits der Scans grün-gelb)
 		vec3 oed = mix(vec3(0.150, 0.135, 0.075), vec3(0.150, 0.115, 0.075), g_fl);
 		grass = grass * wiese + laub * ba.r + aue * ba.g + nadel * ba.b + brand * ba.a + sand * bb.r + alpin * bb.g + oed * bb.b;
 	}
@@ -187,7 +187,7 @@ void fragment() {
 		a.rgb *= mix(vec3(1.0), vec3(1.10, 0.98, 0.76), bb.b);
 		float lum = dot(a.rgb, vec3(0.3, 0.59, 0.11));
 		// Helligkeit verdichtet (Wurzel): heller Kies und dunkle Steine liegen sonst 1:4 auseinander (Bild: Schwarz-Weiß-Flecken)
-		a.rgb = mix(a.rgb, vec3(0.36 * sqrt(lum)) * vec3(0.95, 1.0, 1.06) * (0.85 + 0.3 * g_hi), bb.g);
+		a.rgb = mix(a.rgb, vec3(0.36 * sqrt(min(lum, 0.12))) * vec3(0.95, 1.0, 1.06) * (0.85 + 0.3 * g_hi), bb.g);
 		// Bergwald: Nadelstreu fehlt noch (Asset-Thread), bis dahin Waldboden dunkler und kühler statt khaki
 		a.rgb *= mix(vec3(1.0), vec3(0.72, 0.70, 0.66), ba.b);   // Schotter grau (Gneis/Granit), nicht weiß
 		// Auelehm: entsättigt grau-dunkelbraun, feucht dunkler und glatter
