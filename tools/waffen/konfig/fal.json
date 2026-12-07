@@ -464,5 +464,31 @@
  "skala": 1.0,
  "echtlaenge_m": 1.09,
  "laenge_mod_m": 1.083,
- "hinweis_skala": "Echtmass geprueft: FN FAL: 1.090 mm, Abweichung unter 1 %; Lords Modell 1083 mm, nicht skaliert."
+ "hinweis_skala": "Echtmass geprueft: FN FAL: 1.090 mm, Abweichung unter 1 %; Lords Modell 1083 mm, nicht skaliert.",
+ "drei_mass": {
+  "variante": "FN FAL Standard (7,62×51), Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Gesamt",
+    "mass": "Länge",
+    "soll": 1.09,
+    "ist": 1.083,
+    "hinweis": "FN-Angabe 1090 mm"
+   },
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Patronenlager",
+    "soll": 0.533,
+    "ist": null,
+    "hinweis": "FN-Angabe 533 mm; Magazin kein eigenes Netz, Näherung nicht möglich"
+   },
+   {
+    "name": "Gehäuse mit Magazin",
+    "mass": "Höhe",
+    "soll": null,
+    "ist": 0.219,
+    "hinweis": "keine Herstellerangabe gefunden"
+   }
+  ]
+ }
 }
