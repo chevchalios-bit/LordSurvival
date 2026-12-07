@@ -97,7 +97,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Messwerte liegen bei: Fingerlücke unter 0,5 cm, Fingerspitze zum Abzug unter 0,5 cm, Handgelenkwinkel in Grad.
 - [ ] Finger umschließen den Griff dicht, Spitzen hinter der Stielachse, kein Schweben, nichts durchdringt.
 - [ ] Daumen über Zeige- und Mittelfinger, Handgelenk in Linie mit dem Unterarm, keine Knicke über 30°.
-  - Ober-QS-Regel 21:31: Ruhe und Halten ≤25°. Nur im Schwung von Zweihand-Nahkampfwaffen sind bis 50° erlaubt, und nur mit Fotobeleg der Phase. Einhandwaffen ≤30°. Eine Waffe, die im Schwung die Hand verlässt, ist immer P1.
+  - Ober-QS-Regel 21:31: Ruhe und Halten ≤25°. Nur im Schwung von Zweihand-Nahkampfwaffen sind bis 50° erlaubt, und nur mit Fotobeleg der Phase. Einhandwaffen ≤30°. Eine Waffe, die im Schwung die Hand verlässt, ist immer P1. Rückstoß bei Schusswaffen (Ober-QS 7.12. 02:04): höchstens 2 Bilder bis ≤30° erlaubt, danach zurück auf ≤25°.
 - [ ] **Schusswaffen:** Zeigefinger immer am Abzug, beim Sichern gestreckt am Rahmen.
 - [ ] Gelenke natürlich, keine T- oder A-Pose, Füße flach am Boden (auch beim Kriechen: Hände und Knie am Boden).
 - [ ] Größe im Verhältnis zur Ich-Kamera stimmt (echte Spielkamera).
