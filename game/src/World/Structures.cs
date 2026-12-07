@@ -273,7 +273,8 @@ public sealed class Structure
                 int before = b.Count;
                 b.Box(p.C, p.S, col, p.Rot);
                 float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
-                if (stg > 0 && maxDim <= 3.2f) Fracture.Replace(b, before, Fracture.ForBox(p.C, p.S, p.Rot), p.C, stg, p.Id, col, p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat));
+                // Glas (Fensterscheibe, 10 TP) bekommt kein Bruchnetz: kein Betonkrater, die Scheibe ist beim ersten Treffer weg (Code-QS P2)
+                if (stg > 0 && maxDim <= 3.2f && p.Mat != Mat.Glass) Fracture.Replace(b, before, Fracture.ForBox(p.C, p.S, p.Rot), p.C, stg, p.Id, col, p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat));
                 if (p.Kind == PieceKind.Box && !p.Detail && stg < 3 && IsOccluder(p.S))
                 {
                     if (!res.TryGetValue((p.Group, OccluderKey), out var ob)) res[(p.Group, OccluderKey)] = ob = new MeshBuilder();
