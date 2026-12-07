@@ -585,3 +585,4 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - 04:34 main e71bbc2 geprüft: nur PR #13 047c23a (endfrei). ENDFREIGABE Nachtrag #13 4cfc382 (Fallback Ersatzkasten, Code 113/113) zum Nachmergen. .gitignore-Konflikte #11/#17: beide Blöcke behalten.
 - 05:00 main 7c847d0 = #13-Nachtrag 4cfc382 (endfrei), geprüft. Bild-QS: bunker40 frei (P2 Schlitz/Beton).
 - 05:10 Lizenz CMU Mocap 79_01 (PR #14 9a65932) ok: frei, Danksagung in LIZENZEN.md eingetragen (bei Spiel-Credits nennen). Schwung R1 Bild bei Bild-QS.
+- 05:16 PR #21 Atmo-Nähte (7e18a29) selbst gemessen: drone_corridor 2,8/p95 4,9, stadt_wind_blech 0,1/1,6, wind_gebirge 0,3/2,7 frei; drone_hum 1,8 > p95 1,7 → P1 GESPERRT (Pumpen im Takt). Lautheit −24,9…−27,1 LUFS, Spitzen ≤ −8,6 dBFS. POI v1 R2: Sockel 0,45 ohne Stufe vor Tür hochgestuft auf P1 (Schritthöhe 0,35).
