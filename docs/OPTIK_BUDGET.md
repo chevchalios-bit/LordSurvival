@@ -16,7 +16,13 @@ Die QS prüft gegen diese Tabelle. Änderungen nur durch den Technical Artist, m
 | Himmel, Nebel, Wetter | 0,5 |
 | VFX (Blut, Partikel, Decals) | 0,8 |
 | Nachbearbeitung | 0,3 |
-| Reserve | 0,7 |
+| Fallen und Geschütze (Modelle, Animation; Mündungsfeuer/Funken unter VFX) | 0,3 |
+| Reserve | 0,4 |
+
+Maßstab ab 7.12. (Lord 07:07, Leistungsprüfer): jede neue Optikstufe gegen Strecke **L8 Hordennacht** (docs/LEISTUNG.md:
+Blutmond, ≥ 100 nahe aktive Zombies, Zerstörung, Fallen, Geschütze, Licht, Nebel, Wetter, Gore, VFX, Ragdolls) planen,
+nicht gegen die Wildnis. Gemessen p99 ≤ 6,94 ms, 1-%-Low ≥ 144 FPS, längstes Bild. PC-Messungen in ExclusiveFullscreen mit
+VSync aus (Vollbild ist sonst auf den 143-Hz-Takt begrenzt). Stand 0.41: GPU Ø 4,87 / p99 5,45 ms → ≈ 1,5 ms Luft.
 
 ## PC-Messung SDFGI und AgX (6.12. ~23 Uhr, RTX 4080, 2560×1440, Stand b4aafe3)
 
