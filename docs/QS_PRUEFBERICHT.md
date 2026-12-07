@@ -583,3 +583,4 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - 04:01 ENDFREIGABE PR #13 V9b Kisten auf 047c23a (Code-QS 9997ceb 113/113 mit frischem Import; 9997ceb..047c23a nur Bildmodus in Main.cs, selbst geprüft; Bild alle 4 Zustände frei, Bau frei). P2 für 0.42: CrateModels.Get bei fehlender Textur Ersatzmodell statt NullReference (veralteter Import-Cache).
 - 04:02 PR #13 neuer Kopf 4cfc382 (Ersatzkasten-Fallback + Bildmodus): bis Code-QS-Testlauf gilt Endfreigabe nur für 047c23a.
 - 04:34 main e71bbc2 geprüft: nur PR #13 047c23a (endfrei). ENDFREIGABE Nachtrag #13 4cfc382 (Fallback Ersatzkasten, Code 113/113) zum Nachmergen. .gitignore-Konflikte #11/#17: beide Blöcke behalten.
+- 05:00 main 7c847d0 = #13-Nachtrag 4cfc382 (endfrei), geprüft. Bild-QS: bunker40 frei (P2 Schlitz/Beton).
