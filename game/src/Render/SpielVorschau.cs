@@ -225,7 +225,13 @@ public partial class SpielVorschau : Node3D
         var xf = new List<Transform3D>(); var cd = new List<Color>();
         float r = F("gras_frei", _a.ContainsKey("raum") ? 8f : 0f);   // Radius um den Ursprung ohne Gras (z. B. für Bodenobjekte)
         // Waldbiome wie im Spiel (GrassField.Density): unter dem Kronendach fällt der größte Teil des Grases weg
-        static float Wald(string b) => b is "buchenwald" or "bergwald" ? 1f : 0f;
+        // wie GrassField.Density: Dichte je Biom (Welt-PR #17) × Kronendach im Wald
+        static float Wald(string b)
+        {
+            int bi = Array.IndexOf(new[] { "buchenwald", "aue", "bergwald", "brand", "tagebau", "hochgebirge", "oedland" }, b);
+            float biom = bi >= 0 ? GrassField.BiomeDensity[bi] : 1f;
+            return 1f - biom * (1f - GrassField.ForestShade * (b is "buchenwald" or "bergwald" ? 1f : 0f));
+        }
         float wald1 = Wald(A("biom", "wiese")), wald2 = Wald(A("biom2", A("biom", "wiese")));
         float breite = F("biom_breite", 12f);
         for (float z = -42; z < 42; z += 0.42f)
@@ -234,7 +240,7 @@ public partial class SpielVorschau : Node3D
                 float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;   // wie GrassField: kein Raster
                 if (px * px + pz * pz < r * r) continue;
                 float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
-                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - GrassField.ForestShade * Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px)))) continue;
+                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px)))) continue;
                 float sc = 0.7f + (float)rng.Next() * 0.6f;
                 xf.Add(new Transform3D(new Basis(Vector3.Up, (float)rng.Next() * MathF.Tau).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc)), new Vector3(px, -0.03f, pz)));
                 cd.Add(new Color((float)rng.Next(), Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1), 0, 0));
