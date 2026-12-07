@@ -98,6 +98,11 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | 06.12. | M2-0.40.0-cp | L1 (60 s) | 242,5 | 190 | 4,31 | 52,9 (GC) | p99 erreicht, Ausreißer durch GC | betatest/M2-0.40.0-cp/BERICHT.md |
 | 07.12. 05:40 | M2-0.41.0-cp (d17001b) | L1, 3 × 600 s | 144,0 | 135–136 | 6,98 | 28,9–40,1 | **ungültig für die Freigabe:** VSync 143 Hz aktiv. GPU Ø 4,9 ms, KI Ø 0,30, Render-CPU Ø 0,70, VFX Ø 0,02 | tests\results\leistung\2026-12-07_L1 (PC) |
 | 07.12. 06:27 | M2-0.41.0-cp (1ccdf6c) | L1, 3 × 600 s, ohne VSync | 201,5–203,1 | 167–169 | 5,53–5,57 | 28,2–30,0 | **p99 erreicht** (Reserve ≈ 1,4 ms), 0 Sekunden unter 143; kein echtes Minimum wegen LP-1 (34 Bilder > 6,99 ms je Lauf). Alle Systeme im Budget: GPU Ø 4,87, KI 0,21, Logik 0,77, Render-CPU 0,66, VFX 0,02. Lauf 1 kein echter Kaltstart (nach Kurzprobe) | tests\results\leistung\2026-12-07_L1b (PC) |
+| 07.12. 07:43 | M2-0.41.0-cp (9f341e7) | L2 Stadt, 600 s | 259,4 | 173,5 | 5,34 | 31,4 | p99 erreicht, 0 s unter 143; 65 Bilder > 6,99 ms (GC) | tests\results\leistung\2026-12-07_L2-L6 (PC) |
+| 07.12. 07:54 | M2-0.41.0-cp (9f341e7) | L3 Dorf, 600 s | 422,5 | 293,2 | 2,80 | 27,8 | p99 erreicht; 62 Bilder > 6,99 ms (GC) | dto. |
+| 07.12. 08:04 | M2-0.41.0-cp (9f341e7) | L4 Wildnis, 600 s | 511,6 | 358,4 | 2,25 | 26,8 | p99 erreicht; 69 Bilder > 6,99 ms (GC) | dto. |
+| 07.12. 08:15 | M2-0.41.0-cp (9f341e7) | L5 Regen/Nebel, 600 s | 419,2 | 284,8 | 2,87 | 31,9 | p99 erreicht; 61 Bilder > 6,99 ms (GC) | dto. |
+| 07.12. 08:26 | M2-0.41.0-cp (9f341e7) | L6 Blutmond (Ø 114 nah, 45 jagend), 600 s | 350,0 | 227,5 | 3,82 | 27,8 | p99 erreicht, GPU p99 3,70, KI p99 0,41; 71 Bilder > 6,99 ms (GC) | dto. |
 
 ## Befunde
 
@@ -108,4 +113,6 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | LP-3 | Messung selbst: Godot-Monitor `TimeProcess` als „Logik“ untauglich, Klang im Spiel nicht eingebunden (0 ms) → Werkzeug korrigiert | – | Leistungsprüfer | erledigt (L1b) |
 | LP-4 | Klang läuft im Spiel noch nicht (AudioHub nur in der UI-Vorschau). Budget 0,3 ms ist ungeprüft, bis der Sound-Designer einbindet | P2 | Sound-Designer | offen |
 | LP-5 | Ursache der GC-Ruckler eingegrenzt (Speicherprofil Cloud, 7.12.): (a) Belegung je Bild aus Godot-Hüllen: `StringName` aus Text je Aufruf, `PhysicsRayQueryParameters3D.Create` je Strahl (Main.cs, ~10 Stellen), jede neue Godot-Hülle legt zusätzlich einen `WeakReference` im Disposables-Tracker an; Lambda `Effects.RemoveAll(e => …)` (Survival.cs:84), Kompass `OrderBy`/LINQ je Bild (CompassMark), `Vector2[]` per `Append`. (b) Die Pause selbst ist teuer, weil die Szene ≈ 46.000 Knoten / 85.000 Objekte hat → ≈ 170.000 GC-Handles, die jede Sammlung durchgeht. Abhilfe ohne Qualitätsverlust: StringName/Abfrage-Objekte einmal anlegen und wiederverwenden, keine LINQ/Lambdas je Bild, Knoten zusammenfassen (Server-RIDs statt Knoten für statische Teile) | P1 | Spiel-Thread | offen |
+| LP-6 | Beim Laufen durch die Welt steigt die Belegung je Bild auf p99 42–90 KB (Pflichttest im Stand: 8 KB) → GC Gen1 alle ≈ 10 s, Spitzen 17–32 ms in allen Szenen L2–L6. Vermutlich Nachladen (Gelände, Gras, Bauteile) im Hauptfaden | P1 | Spiel-Thread | offen |
+| LP-7 | Godot-Physikschritt p99 11,9 ms (Wildnis) und 12,9 ms (Blutmond), Physik-Skripte ≈ 0: prüfen, ob echte Arbeit (Spieler-Körper, Kollisionsaufbau beim Nachladen) oder Messrauschen | P2 | Leistungsprüfer | offen |
 
