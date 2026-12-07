@@ -44,13 +44,35 @@ Weitere feste Grenzen:
 | Kaltstart bis Messbeginn | wird je Lauf notiert, Ziel unter 20 s |
 | Einzelbilder über 6,99 ms | jedes wird mit Ursache ausgewiesen (Spalte „Ursachen langsamer Bilder“) |
 
+## Planbudget Hordennacht L8 (Lord 7.12. 09:13/09:14: mehr als 100 Hordenzombies erlaubt, aber Platz für alles, was noch fehlt)
+
+Die Obergrenze der Horde wird erst festgelegt, wenn jeder noch fehlende Posten als Schätzung im Budget steht. Ziel 144 FPS: 6,94 ms je Bild für CPU-Hauptfaden und GPU.
+
+| Posten | Stand | CPU ms (Schätzung) | GPU ms (Schätzung) | Grundlage |
+|---|---|---:|---:|---|
+| Zombies: KI, Wegsuche, Angriff auf Blöcke | vorhanden | 1,20 | – | gemessen 0,11–0,23 Ø bei 114–600 Figuren |
+| Zombies: Zeichnen (VAT, LOD), Schatten | vorhanden, neuer Satz (PR #28) kommt | – | 0,70 | OPTIK_BUDGET; neuer Satz LOD0 ×2,7 |
+| Sondergegner (Brecher, Spucker, Hunde usw.) | fehlt | in KI enthalten (+0,2 aus Reserve) | 0,20 | eigene Modelle, wenige Exemplare |
+| Gebäudezerstörung (Statik, Bruch, Netzaufbau, Trümmer) | teilweise | 0,50 | 0,30 | Krater-Netze 18–30 ms je Netz im Hintergrund (PERF-03) |
+| Fallen (animiert) und Geschütze (Zielsuche, Feuern) | fehlt | 0,40 | 0,30 | OPTIK_BUDGET-Zeile, Mündungsfeuer unter VFX |
+| Ragdolls (32 gleichzeitig, PHYS-01) | fehlt | 0,80 (Physik) | 0,10 | Master 04e |
+| VFX: Blut, Gore, Decals, Funken, Mündungsfeuer | vorhanden | 0,30 | 0,80 | Master 04e |
+| Endgrafik: Licht, Schatten, GI/AO, Nebel, Himmel, Post | in Arbeit (TA) | – | 3,10 | OPTIK_BUDGET (Schatten 0,9, GI/AO/SSR 0,7, Himmel/Nebel/Wetter 0,5, Gelände/Blöcke 1,2 ohne Post 0,3 → siehe dort) |
+| Gelände, Gebäude, Vegetation | vorhanden | in Render-CPU | in Endgrafik | |
+| Wetter (Regen, Gewitter, Nässe) | vorhanden | in Logik | in Endgrafik | |
+| Klang (3D, Mischung, Hall) | fehlt im Spiel | 0,30 | – | |
+| Spiel-Logik, UI, Render-CPU | vorhanden | 2,80 | – | gemessen 0,5–0,8 + 0,7 |
+| Reserve | – | 0,64 | 0,44 | |
+
+Regel für die Horde: Die Zahl der Zombies wird so gesetzt, dass die Zombie-Posten (KI 1,2 ms CPU p99 ≤ 1,8, Zeichnen 0,7 ms GPU) eingehalten werden. Gemessen wird mit `--messlauf blutmond --zombies N` (Standard 120) bei Grafik Hoch und mit Endgrafik-Last. Die Zuwächse je 100 Zombies werden gegen diese Posten gerechnet. Steht ein fehlender Posten später höher als geschätzt, sinkt die erlaubte Zahl, bis optimiert ist.
+
 ## Messwerkzeug
 
 Seit diesem Stand schreibt jeder Messlauf (F4, Umschalt+F4, `--pflichttest`) zusätzlich die Tabelle „Budget je System“
 in `messlaeufe.txt` und in `tests/results/pflichttest_*.md`. Die CSV hat je Bild die Spalten `ki;physik;klang;vfx;logik;render_cpu;gpu;physik_godot;alloc_kb`
 (`alloc_kb` = neu belegter Speicher je Bild, zeigt, wer die Speicherbereinigung auslöst).
 
-Feste Messstrecke: `godot --path game -- --messlauf stadt|dorf|wildnis|regen|blutmond --sekunden 600` (Seed LORD-16, gleicher Weg je Lauf, exklusives Vollbild ohne VSync, Ergebnis `tests/results/messlauf_<szene>_*.md`).
+Feste Messstrecke: `godot --path game -- --messlauf stadt|dorf|wildnis|regen|blutmond --sekunden 600 [--zombies N]` (Seed LORD-16, gleicher Weg je Lauf, exklusives Vollbild ohne VSync, Ergebnis `tests/results/messlauf_<szene>_*.md`).
 
 Automatischer Lauf ohne Bedienung: `godot --path game -- --pflichttest --sekunden 600` (exklusives Vollbild, **VSync aus**, Grafik Hoch, Seed LORD-16,
 250 Ortszombies im Zentrum + Horde mit 350, Messbeginn nach geladenem Gelände, danach Ende).

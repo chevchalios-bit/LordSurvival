@@ -20,6 +20,7 @@ public partial class Main
 {
     private string _messSzene;
     private MessFahrt _messFahrt;
+    private int _messZombies = 120;   // --zombies N: jagende Zombies im Blutmond (Obergrenze der Horde ermitteln)
 
     private static readonly string[] MessSzenen = { "stadt", "dorf", "wildnis", "regen", "blutmond" };
 
@@ -32,6 +33,8 @@ public partial class Main
         _autoQuit = true;
         int si = Array.IndexOf(args, "--sekunden");
         if (si >= 0 && si + 1 < args.Length && double.TryParse(args[si + 1], NumberStyles.Float, CultureInfo.InvariantCulture, out var sek) && sek >= 10) _autoSeconds = sek;
+        int zi = Array.IndexOf(args, "--zombies");
+        if (zi >= 0 && zi + 1 < args.Length && int.TryParse(args[zi + 1], out var zn) && zn >= 0) _messZombies = Math.Min(zn, 2000);
         _hud.QualityOpt.Selected = 0;
         DisplayServer.WindowSetMode(DisplayServer.WindowMode.ExclusiveFullscreen);
         DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
@@ -76,9 +79,9 @@ public partial class Main
             if (t > _clock.GameMinutes) _clock.Skip(t - _clock.GameMinutes);
             var r = new Rng(_w.SeedHash ^ 0x108);
             int n = 0;
-            for (int k = 0; k < 1200 && n < 120; k++)
+            for (int k = 0; k < _messZombies * 10 && n < _messZombies; k++)
             {
-                float a = r.Range(0, MathF.Tau), d = r.Range(15f, 60f);
+                float a = r.Range(0, MathF.Tau), d = r.Range(15f, 60f + MathF.Sqrt(_messZombies) * 2f);
                 float x = start.X + MathF.Cos(a) * d, z = start.Y + MathF.Sin(a) * d;
                 if (_w.Obstacles.Inside(x, z, 0.5f)) continue;
                 _sim.Spawn(x, z, _rnd, ZState.Chase); n++;
@@ -90,7 +93,7 @@ public partial class Main
         _messFahrt = new MessFahrt { Name = "Messfahrt", Weg = weg, Tempo = tempo, Host = this };
         AddChild(_messFahrt);
         _hud.Message($"Messstrecke {_messSzene}: Weg {weg.Count} Punkte, {WegLaenge(weg):0} m, Tempo {tempo:0.0} m/s. Messlauf startet nach dem Laden.", _now, 8);
-        WaitStreamingThenMeasure("messlauf_" + _messSzene, 0);
+        WaitStreamingThenMeasure("messlauf_" + _messSzene + (_messSzene == "blutmond" && _messZombies != 120 ? "_z" + _messZombies : ""), 0);
     }
 
     /// <summary>Wird von der Messfahrt je Bild aufgerufen: Figur auf den Weg setzen, Blick in Laufrichtung.</summary>
