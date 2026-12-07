@@ -26,6 +26,7 @@ public sealed partial class WorldGen
         {
             var r = new Rng(Rng.Mix(SeedHash, (ulong)s.Id + 0x6A5_57A7));
             if (s.Type == SettlementType.RestStop) ScatterHouses(s, r, 1, 14, 26, new[] { BuildingKind.GasStation });
+            else if (s.Type == SettlementType.Town && TownPlan31) { if (r.Chance(0.85) && !GasStationOnThroughRoad(s, r)) ScatterHouses(s, r, 1, s.Radius * 0.55f, s.Radius * 0.95f, new[] { BuildingKind.GasStation }); }   // Stadtbild: an der Durchgangsstraße
             else if (s.Type == SettlementType.Town && r.Chance(0.8)) ScatterHouses(s, r, 1, s.Radius * 0.55f, s.Radius * 0.95f, new[] { BuildingKind.GasStation });
             else if (s.Type == SettlementType.Village && r.Chance(0.25)) ScatterHouses(s, r, 1, s.Radius * 0.6f, s.Radius * 1.0f, new[] { BuildingKind.GasStation });
         }

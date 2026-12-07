@@ -42,6 +42,7 @@ public sealed partial class WorldGen
     {
         foreach (var s in Settlements)
         {
+            if (TownPlan31 && s.Type is SettlementType.Town or SettlementType.City) { PlanTownGrid31(s, r); continue; }   // Stadtbild ab ls-gen-3.1
             switch (s.Type)
             {
                 case SettlementType.Town or SettlementType.City:
@@ -133,6 +134,7 @@ public sealed partial class WorldGen
 
     private void TownLayout(Settlement s, Rng r, bool city)
     {
+        if (TownPlan31) { TownLayout31(s, r, city); return; }   // Stadtbild ab ls-gen-3.1 (TownPlan.cs)
         float pitch = city ? 60f : 46f, street = city ? 10f : 7f;
         float block = pitch - street - 2f;
         var ind = _industryDir.TryGetValue(s, out var dI) ? dI : new Vector2(1, 0);

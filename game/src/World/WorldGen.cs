@@ -29,6 +29,9 @@ public sealed class Building
     /// <summary>Grundstück inklusive Außenanlagen (Tankstelle: Vordach mit Zapfsäulen), sonst leer.</summary>
     public Rect2 Lot;
     public District District;   // Bezirk im Ort (Ortsaufbau)
+    /// <summary>Stadtbild ab ls-gen-3.1: Garage (4 × 6 m neben dem Haus, vorne bündig, siehe WorldGen.GarageRect) und Seite der Einfahrt (−1 = keine).</summary>
+    public bool Garage;
+    public int DriveSide = -1;
     public Rect2 Footprint => new(Center - Size * 0.5f, Size);
     // Öffnungen (Kapitel 10: Zombies betreten Häuser), vom Generator festgelegt
     public float DoorOffset;                  // Versatz der Tür entlang der Wand
@@ -154,10 +157,10 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-3.0";
+    public const string GeneratorVersion = "ls-gen-3.1";
     /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
     public string Generator = GeneratorVersion;
-    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0" };
+    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1" };
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
@@ -506,6 +509,7 @@ public sealed partial class WorldGen
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
         if (BlockHouses) PlanBlockPois();   // ls-gen-3.0: Gebäude im 1-m-Raster, Tankstellen, Zustände (Master v18 01d/04d)
+        if (TownPlan31) foreach (var s in Settlements) if (s.Type is not (SettlementType.Town or SettlementType.City)) VillageParcels31(s, new Rng(Rng.Mix(SeedHash, (ulong)s.Id + 0x9A7CE1)));   // Stadtbild: Grundstücke
         foreach (var s in Settlements)
             for (int bi = 0; bi < s.Buildings.Count; bi++)
             {
@@ -518,6 +522,7 @@ public sealed partial class WorldGen
                 b.HouseId = Houses.Count; Houses.Add(b);
                 _boxHouse[box] = b.HouseId;
             }
+        if (TownPlan31) { FinishTownPlan31(); WriteTownPlanReport(); }   // Stadtbild: Raster, Plätze, Zäune
         BunkerGen.Generate(this, new Rng(SeedHash ^ 0xB0B0B0));
         if (cfg.AtLeast("ls-gen-2.0")) PlacePonds(new Rng(SeedHash ^ 0x7E1C4));   // Gewässer ab ls-gen-2.0
         PlanInteriors();

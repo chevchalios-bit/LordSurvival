@@ -42,6 +42,7 @@ public static class BuildingFactory
                 }
             }
         }
+        if (w.TownPlan31) TownFactory.Fences(st, w, s);   // Stadtbild: Grundstückszäune aus Blöcken
         foreach (var bd in w.Boards.Where(x => x.Settlement == si)) Board(st, bd, iw, s);
         foreach (var tr in w.Traders.Where(x => x.Settlement == si)) Stall(st, tr, iw);
         foreach (var vm in w.Vending.Where(x => x.Settlement == si)) VendBox(st, vm, iw);
