@@ -75,3 +75,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 06:48 UTC: Bild-QS Bruch R2 GESPERRT: P1 Holz S4 Sägezahnreihe, P1 Stahlbeton S4 Rastertreppe am Bruchrand + Milchglas-Bruchfläche; P2 Holzmaserung (TA). Strengere Sicht: Stahlbeton trotz Bau-FREI gesperrt. B41-4/B41-5 offen.
 - 7.12. 06:51 UTC: Bild-QS VFX-Stumpf-MH R2 GESPERRT (formal komplett): P1 Fleisch satinglänzend ohne Fasern, P1 Hals Untersicht glatte Kuppel mit getreppter Saumkante. Backen bleibt gesperrt.
 - 7.12. 07:01 UTC: PR #27 f7f4c8a8 ENDFREIGABE (Code-QS 122/122, R-L2 0 Abw., Liste P erfüllt). Merge nur f7f4c8a8.
+- 7.12. 07:04 UTC: main 9ed7836f = Merge 6318bdf1 + PR #27 f7f4c8a8, Baum = saubere Zusammenführung (merge-tree) – geprüft OK.
