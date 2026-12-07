@@ -23,6 +23,7 @@ public sealed class Parcel
     public Rect2 Rect;
     public LotUse Use;
     public FenceKind Back = FenceKind.Maschendraht;
+    public bool OpenBack;
     public FenceKind? Front;          // null = offen zur Straße
     public bool FrontLow = true;
     public readonly List<Building> Extra = new();   // Nebengebäude im selben Grundstück (Schuppen, Scheune)
@@ -189,7 +190,7 @@ public sealed partial class WorldGen
     }
 
     private bool LotFree(Settlement s, Rect2 lot) =>
-        !Parcels.Any(p => p.Town == s && p.Rect.Grow(-0.3f).Intersects(lot)) && !Squares.Any(q => q.Town == s && q.Rect.Intersects(lot)) && !RectOnRoad(lot, 0.3f);
+        !Parcels.Any(p => p.Town == s && p.Rect.Grow(-0.05f).Intersects(lot)) && !Squares.Any(q => q.Town == s && q.Rect.Intersects(lot)) && !RectOnRoad(lot, 0.3f);
 
     private void TownLayout31(Settlement s, Rng r, bool city)
     {
@@ -331,7 +332,7 @@ public sealed partial class WorldGen
                 {
                     case District.Zentrum: ShopLot(s, r, lot, side); break;
                     case District.Gewerbe: WorkshopLot(s, r, lot, side); break;
-                    default: HomeLot(s, r, lot, side, city ? 0.32 : 0.42, false); break;
+                    default: HomeLot(s, r, lot, side, city ? 0.35 : 0.45, false); break;
                 }
             }
         }
@@ -345,8 +346,8 @@ public sealed partial class WorldGen
         if (r.Chance(0.08)) return null;   // leeres Grundstück
         float w = r.Range(8f, 12f), d = MathF.Min(r.Range(8f, 11f), lotD - 9f);
         if (d < 7f) return null;
-        bool garage = r.Chance(garageChance) && lotW >= w + 4f + 3f;
-        if (!garage) w = MathF.Min(w, lotW - 3f);
+        bool garage = r.Chance(garageChance) && lotW >= 7.5f + 4f + 2.5f;
+        w = garage ? MathF.Min(w, lotW - 4f - 2.5f) : MathF.Min(w, lotW - 3f);
         if (w < 7f) return null;
         float setback = r.Range(4f, 6.5f);
         // Einfahrtsseite: links oder rechts vom Haus (in Lot-Koordinaten a=0 ist die kleinere x- bzw. z-Seite)
@@ -362,6 +363,7 @@ public sealed partial class WorldGen
         b.Garage = garage;
         p.Front = r.Chance(village ? 0.45 : 0.35) ? null : r.Chance(0.5) ? FenceKind.Jaegerzaun : FenceKind.Lattenzaun;
         p.Back = village ? (r.Chance(0.5) ? FenceKind.Lattenzaun : FenceKind.Maschendraht) : (r.Chance(0.55) ? FenceKind.Maschendraht : FenceKind.Bretterzaun);
+        p.OpenBack = r.Chance(0.15);   // offene Gärten ohne Zaun hinten und seitlich
         // Gartenschuppen hinten im Garten
         if (r.Chance(0.3) && lotD - setback - d > 9f)
         {
@@ -458,7 +460,7 @@ public sealed partial class WorldGen
                 if (!LotFree(s, lot)) continue;
                 float cf = 1f - Math.Clamp(rel, 0, 1);
                 float h = (14f + 28f * (0.25f + 0.75f * cf)) * r.Range(0.55f, 1.1f);
-                var b = PlaceRect(s, BuildingKind.CityBlock, lot.Grow(-0.6f), MathF.Round(h / 3.1f) * 3.1f, r, rel < 0.4f ? District.Zentrum : District.Gewerbe, false, side);
+                var b = PlaceRect(s, BuildingKind.CityBlock, lot.Grow(-0.8f), MathF.Round(h / 3.1f) * 3.1f, r, rel < 0.4f ? District.Zentrum : District.Gewerbe, false, side);
                 if (b == null) continue;
                 b.Ruined = r.Chance(0.55);
                 var p = AddParcel(s, b, lot, LotUse.Laden); p.Front = null; p.Back = FenceKind.Bretterzaun;
@@ -530,7 +532,16 @@ public sealed partial class WorldGen
                 }
             bool home = b.Kind is BuildingKind.House or BuildingKind.Farmhouse;
             if (home && r.Chance(garage)) TryGarage(s, b);
+            // Nebengebäude nur dazunehmen, wenn das gemeinsame Rechteck niemanden schneidet
+            if (extra.Count > 0)
+            {
+                var all = extra.Aggregate(b.Plot, (a, o) => a.Merge(o.Plot));
+                bool clash = RectOnRoad(all, 0.3f) || Parcels.Any(p => p.Town == s && p.Rect.Grow(-0.05f).Intersects(all))
+                    || s.Buildings.Any(o => o != b && !extra.Contains(o) && o.Plot.Intersects(all));
+                if (clash) extra.Clear();
+            }
             var lot = GrowLot(s, b, extra, use == LotUse.Hof ? 22f : 12f, use == LotUse.Hof ? 10f : 4.5f, 7f);
+            if (Parcels.Any(p => p.Town == s && p.Rect.Grow(-0.05f).Intersects(lot)) || RectOnRoad(lot, 0.6f)) continue;   // kein sauberes Grundstück: Gebäude bleibt ohne Zaun
             var p = AddParcel(s, b, lot, use);
             foreach (var o in extra) { o.Lot = lot; p.Extra.Add(o); }
             if (use == LotUse.Hof) { p.Back = FenceKind.Koppelzaun; p.Front = FenceKind.Koppelzaun; p.FrontLow = false; }
@@ -546,7 +557,8 @@ public sealed partial class WorldGen
         foreach (int ds in alongX ? new[] { 1, 3 } : new[] { 0, 2 })
         {
             var g = GarageRect(b, ds);
-            if (Overlaps(s, g, 1.0f) && s.Buildings.Any(o => o != b && o.Footprint.Grow(1f).Intersects(g))) continue;
+            if (s.Buildings.Any(o => o != b && o.Plot.Grow(1f).Intersects(g))) continue;
+            if (Parcels.Any(p => p.Town == s && p.Rect.Intersects(g))) continue;
             if (RectOnRoad(g, 1.0f) || Squares.Any(q => q.Town == s && q.Rect.Intersects(g))) continue;
             b.Garage = true; b.DriveSide = ds;
             return;
@@ -556,7 +568,7 @@ public sealed partial class WorldGen
     /// <summary>Garagenplatz 4 m breit, 6 m tief neben dem Haus an der Einfahrtsseite, vorne bündig mit der Hausfront.</summary>
     public static Rect2 GarageRect(Building b, int driveSide)
     {
-        var fp = b.Footprint;
+        var fp = b.BodyPlot;
         const float gw = 4f, gd = 6f;
         float fx = b.DoorSide switch { 1 => fp.End.X - gd, 3 => fp.Position.X, _ => 0 };
         float fz = b.DoorSide switch { 2 => fp.End.Y - gd, 0 => fp.Position.Y, _ => 0 };
@@ -572,14 +584,12 @@ public sealed partial class WorldGen
     /// <summary>Grundstück um ein Gebäude wachsen lassen: vorne bis 0,5 m vor die Straße, hinten und seitlich bis Höchstmaß, nie in Nachbarn.</summary>
     private Rect2 GrowLot(Settlement s, Building b, List<Building> extra, float back, float sideMax, float frontMax)
     {
-        var lot = b.Footprint;
-        foreach (var o in extra) lot = lot.Merge(o.Footprint);
-        if (b.Garage && b.DriveSide >= 0) lot = lot.Merge(GarageRect(b, b.DriveSide));
-        lot = lot.Grow(1f);
-        var others = s.Buildings.Where(o => o != b && !extra.Contains(o)).Select(o => o.Footprint.Grow(1.5f)).ToList();
-        bool Free(Rect2 q) => !others.Any(o => o.Intersects(q)) && !RectOnRoad(q, 0.5f)
-            && !Parcels.Any(p => p.Town == s && p.Rect.Intersects(q)) && !Squares.Any(p => p.Town == s && p.Rect.Intersects(q));
-        if (!Free(lot)) return lot;
+        var lot = b.Plot;
+        foreach (var o in extra) lot = lot.Merge(o.Plot);
+        // Nachbarn halber Mindestabstand: zwei Grundstücke teilen sich den Zwischenraum
+        var others = s.Buildings.Where(o => o != b && !extra.Contains(o)).Select(o => o.Plot.Grow(0.75f)).ToList();
+        bool Free(Rect2 q) => !others.Any(o => o.Intersects(q)) && !RectOnRoad(q, 0.8f)
+            && !Parcels.Any(p => p.Town == s && p.Rect.Grow(-0.05f).Intersects(q)) && !Squares.Any(p => p.Town == s && p.Rect.Intersects(q));
         int fs = b.DoorSide, bs = (fs + 2) % 4;
         var lim = new float[4];
         lim[fs] = frontMax; lim[bs] = back; lim[(fs + 1) % 4] = sideMax; lim[(fs + 3) % 4] = sideMax;
@@ -590,15 +600,24 @@ public sealed partial class WorldGen
             for (int k = 0; k < 4; k++)
             {
                 if (grown[k] >= lim[k]) continue;
+                const float st = 0.5f;
                 var q = k switch
                 {
-                    0 => new Rect2(lot.Position.X, lot.Position.Y - 1, lot.Size.X, lot.Size.Y + 1),
-                    1 => new Rect2(lot.Position.X, lot.Position.Y, lot.Size.X + 1, lot.Size.Y),
-                    2 => new Rect2(lot.Position.X, lot.Position.Y, lot.Size.X, lot.Size.Y + 1),
-                    _ => new Rect2(lot.Position.X - 1, lot.Position.Y, lot.Size.X + 1, lot.Size.Y),
+                    0 => new Rect2(lot.Position.X, lot.Position.Y - st, lot.Size.X, lot.Size.Y + st),
+                    1 => new Rect2(lot.Position.X, lot.Position.Y, lot.Size.X + st, lot.Size.Y),
+                    2 => new Rect2(lot.Position.X, lot.Position.Y, lot.Size.X, lot.Size.Y + st),
+                    _ => new Rect2(lot.Position.X - st, lot.Position.Y, lot.Size.X + st, lot.Size.Y),
                 };
-                if (!Free(q)) { grown[k] = lim[k]; continue; }
-                lot = q; grown[k] += 1; any = true;
+                // Streifen, der dazukommt, muss frei sein (das Gebäude selbst darf nah an Nachbarn stehen)
+                var strip = k switch
+                {
+                    0 => new Rect2(lot.Position.X, lot.Position.Y - st, lot.Size.X, st),
+                    1 => new Rect2(lot.End.X, lot.Position.Y, st, lot.Size.Y),
+                    2 => new Rect2(lot.Position.X, lot.End.Y, lot.Size.X, st),
+                    _ => new Rect2(lot.Position.X - st, lot.Position.Y, st, lot.Size.Y),
+                };
+                if (!Free(strip.Grow(-0.01f))) { grown[k] = lim[k]; continue; }
+                lot = q; grown[k] += st; any = true;
             }
         }
         return lot;
@@ -620,20 +639,20 @@ public sealed partial class WorldGen
                 {
                     var q = a.Lerp(b, t / MathF.Max(l, 1e-3f));
                     float d = q.DistanceTo(s.Pos);
-                    if (d < s.Radius * 0.6f || d > s.Radius + 30f) continue;
+                    if (d < s.Radius * 0.5f || d > s.Radius + 60f) continue;
                     var tan = (b - a).Normalized();
-                    if (MathF.Abs(tan.X) > 0.38f && MathF.Abs(tan.Y) > 0.38f) continue;   // nur an achsnahen Abschnitten (Raster)
+                    if (MathF.Abs(tan.X) > 0.5f && MathF.Abs(tan.Y) > 0.5f) continue;   // Diagonale: Grundstück stünde schräg zur Straße
                     var perp = new Vector2(-tan.Y, tan.X);
                     var side = MathF.Abs(perp.X) > MathF.Abs(perp.Y) ? new Vector2(MathF.Sign(perp.X), 0) : new Vector2(0, MathF.Sign(perp.Y));
                     spots.Add((q + side * (road.Width / 2), side));
                     spots.Add((q - side * (road.Width / 2), -side));
                 }
             }
-        for (int t = 0; t < 40 && spots.Count > 0; t++)
+        for (int t = 0; t < 120 && spots.Count > 0; t++)
         {
             var (p, side) = spots[r.Int(0, spots.Count)];
             var lotSz = MathF.Abs(side.X) > 0.5f ? new Vector2(18, 24) : new Vector2(24, 18);
-            var c = p + side * ((MathF.Abs(side.X) > 0.5f ? lotSz.X : lotSz.Y) / 2 + 1.5f);
+            var c = p + side * ((MathF.Abs(side.X) > 0.5f ? lotSz.X : lotSz.Y) / 2 + 2.5f);
             var rect = new Rect2(c - lotSz / 2, lotSz);
             if (Overlaps(s, rect, 2.5f) || RectOnRoad(rect, 0.8f) || !LotFree(s, rect)) continue;
             if (HasWater && WaterDepth(c.X, c.Y) > 0.05f) continue;
@@ -662,8 +681,11 @@ public sealed partial class WorldGen
             // Gebäude (nach dem Raster) muss ganz im Grundstück liegen
             foreach (var o in p.Extra.Append(p.Building))
             {
-                var fp = o.Footprint;
-                x0 = MathF.Min(x0, fp.Position.X - 1); z0 = MathF.Min(z0, fp.Position.Y - 1); x1 = MathF.Max(x1, fp.End.X + 1); z1 = MathF.Max(z1, fp.End.Y + 1);
+                var fp = o.Plot;
+                if (fp.Position.X < x0) x0 = MathF.Floor(fp.Position.X - 0.5f) + 0.5f;
+                if (fp.Position.Y < z0) z0 = MathF.Floor(fp.Position.Y - 0.5f) + 0.5f;
+                if (fp.End.X > x1) x1 = MathF.Ceiling(fp.End.X - 0.5f) + 0.5f;
+                if (fp.End.Y > z1) z1 = MathF.Ceiling(fp.End.Y - 0.5f) + 0.5f;
             }
             p.Rect = new Rect2(x0, z0, x1 - x0, z1 - z0);
             p.Building.Lot = p.Rect;
@@ -703,9 +725,10 @@ public sealed partial class WorldGen
     private void BuildFences()
     {
         var used = new HashSet<(int, int)>();
-        var blocked = new List<Rect2>();
-        foreach (var s in Settlements) foreach (var b in s.Buildings) blocked.Add(b.Footprint.Grow(0.4f));
+        var blocked = new Buckets();
+        foreach (var s in Settlements) foreach (var b in s.Buildings) blocked.Add(b.Plot.Grow(0.4f));
         foreach (var q in Squares) blocked.Add(q.Rect);
+        var allGaps = new Buckets();
         foreach (var p in Parcels)
         {
             var b = p.Building;
@@ -731,13 +754,21 @@ public sealed partial class WorldGen
                 var fc = rect.GetCenter() + outward * ((fs is 0 or 2 ? rect.Size.Y : rect.Size.X) / 2);
                 gaps.Add(Strip(fc - outward * 1f, 2.5f));
             }
+            foreach (var gp in gaps) allGaps.Add(gp);
+        }
+        foreach (var p in Parcels)
+        {
+            var b = p.Building;
+            var rect = p.Rect;
+            int fs = b.DoorSide;
+            var outward = SideOut(fs);
             int x0 = (int)MathF.Floor(rect.Position.X), x1 = (int)MathF.Floor(rect.End.X);
             int z0 = (int)MathF.Floor(rect.Position.Y), z1 = (int)MathF.Floor(rect.End.Y);
             // Seite 0: z = z0 (Zellen x0..x1), Seite 2: z = z1, Seite 3: x = x0 (z0..z1), Seite 1: x = x1
             for (int side = 0; side < 4; side++)
             {
                 bool isFront = side == fs;
-                FenceKind? kind = isFront ? p.Front : p.Back;
+                FenceKind? kind = isFront ? p.Front : p.OpenBack ? null : p.Back;
                 if (kind == null) continue;
                 bool low = isFront && p.FrontLow;
                 bool alongX = side is 0 or 2;
@@ -750,8 +781,8 @@ public sealed partial class WorldGen
                     // Seitenzäune im Vorgarten niedrig wie die Front (bzw. offen, wenn die Front offen ist)
                     bool frontYard = !isFront && side != (fs + 2) % 4 && InFrontYard(b, cc);
                     if (frontYard && p.Front == null) continue;
-                    if (gaps.Any(gp => gp.HasPoint(cc))) continue;
-                    if (blocked.Any(bk => bk.HasPoint(cc))) continue;
+                    if (allGaps.Hit(cc)) continue;
+                    if (blocked.Hit(cc)) continue;
                     if (RectOnRoad(new Rect2(cc - new Vector2(0.5f, 0.5f), Vector2.One), 0.2f)) continue;
                     if (HasWater && WaterDepth(cc.X, cc.Y) > 0.02f) continue;
                     if (!used.Add((cx, cz))) continue;
@@ -761,9 +792,25 @@ public sealed partial class WorldGen
         }
     }
 
+    /// <summary>Rechtecke nach 16-m-Feldern, für schnelle Punktabfragen.</summary>
+    private sealed class Buckets
+    {
+        private readonly Dictionary<(int, int), List<Rect2>> _b = new();
+        public void Add(Rect2 r)
+        {
+            for (int j = (int)MathF.Floor(r.Position.Y / 16f); j <= (int)MathF.Floor(r.End.Y / 16f); j++)
+                for (int i = (int)MathF.Floor(r.Position.X / 16f); i <= (int)MathF.Floor(r.End.X / 16f); i++)
+                {
+                    if (!_b.TryGetValue((i, j), out var l)) _b[(i, j)] = l = new List<Rect2>();
+                    l.Add(r);
+                }
+        }
+        public bool Hit(Vector2 p) => _b.TryGetValue(((int)MathF.Floor(p.X / 16f), (int)MathF.Floor(p.Y / 16f)), out var l) && l.Any(r => r.HasPoint(p));
+    }
+
     private static bool InFrontYard(Building b, Vector2 c)
     {
-        var fp = b.Footprint;
+        var fp = b.BodyPlot;
         return b.DoorSide switch { 0 => c.Y < fp.Position.Y, 2 => c.Y > fp.End.Y, 3 => c.X < fp.Position.X, _ => c.X > fp.End.X };
     }
 

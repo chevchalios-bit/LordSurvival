@@ -29,10 +29,10 @@ public static partial class TestRunner
                 var ps = w.Parcels.Where(p => p.Town == s).ToList();
                 for (int i = 0; i < ps.Count; i++)
                 {
-                    for (int j = i + 1; j < ps.Count; j++) if (ps[i].Rect.Grow(-0.3f).Intersects(ps[j].Rect)) lotOverlap++;
-                    if (ps[i].Use != LotUse.Tankstelle && w.LotOnRoad(ps[i].Rect, -0.2f)) lotRoad++;
+                    for (int j = i + 1; j < ps.Count; j++) if (ps[i].Rect.Grow(-0.3f).Intersects(ps[j].Rect)) { lotOverlap++; if (lotOverlap <= 6) problems.Add($"Ü {seed} {s.Type} {ps[i].Use}/{ps[j].Use} {ps[i].Rect}×{ps[j].Rect}"); }
+                    if (ps[i].Use != LotUse.Tankstelle && w.LotOnRoad(ps[i].Rect, -0.2f)) { lotRoad++; if (lotRoad <= 4) problems.Add($"F {seed} {s.Type} {ps[i].Use} {ps[i].Rect}"); }
                     foreach (var b in ps[i].Extra.Append(ps[i].Building))
-                        if (!ps[i].Rect.Grow(0.05f).Encloses(b.Footprint)) outside++;
+                        if (!ps[i].Rect.Grow(0.05f).Encloses(b.Plot)) outside++;
                     if (ps[i].Use == LotUse.Wohnen)
                     {
                         var b = ps[i].Building;
@@ -70,7 +70,7 @@ public static partial class TestRunner
             foreach (var f in w.FenceCells)
             {
                 var c = new Vector2(f.X + 0.5f, f.Z + 0.5f);
-                if (w.Settlements.Any(s => s.Buildings.Any(b => b.Footprint.HasPoint(c)))) fenceInHouse++;
+                if (w.Settlements.Any(s => s.Buildings.Any(b => b.Plot.HasPoint(c)))) fenceInHouse++;
                 if (w.LotOnRoad(new Rect2(c - new Vector2(0.45f, 0.45f), new Vector2(0.9f, 0.9f)), 0f)) fenceOnRoad++;
             }
             foreach (var p in w.Parcels.Where(p => p.Use == LotUse.Wohnen && p.Front != null))
@@ -199,4 +199,28 @@ public static partial class TestRunner
         Fill(new Rect2(o + new Vector2(8, ext * 2 - 10), new Vector2(50, 1.5f)), new Color(0, 0, 0));
         img.SaveJpg(path, 0.85f);
     }
+}
+
+public static partial class TestRunner
+{
+    /// <summary>Prüfsumme über Gelände, Straßen und Gebäude einer Welt (für „alte Welten bleiben gleich“).</summary>
+    public static ulong TownHash(WorldGen w)
+    {
+        ulong h = w.HeightHash();
+        void Mix(float v) { unchecked { h = (h ^ (ulong)BitConverter.SingleToInt32Bits(v)) * 0x100000001B3UL; } }
+        foreach (var r in w.Roads) { Mix(r.Width); Mix((float)r.Class); foreach (var p in r.Points) { Mix(p.X); Mix(p.Y); } }
+        foreach (var s in w.Settlements)
+            foreach (var b in s.Buildings) { Mix((float)b.Kind); Mix(b.Center.X); Mix(b.Center.Y); Mix(b.Size.X); Mix(b.Size.Y); Mix(b.DoorSide); Mix((float)b.State); Mix(b.Lot.Position.X); Mix(b.Lot.Size.X); Mix(b.Porch); Mix(b.AnnexSide); }
+        return h;
+    }
+
+    private static void TownOldWorldTest()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.0" });
+        ulong h = TownHash(w);
+        GD.Print($"Hash ls-gen-3.0 LORD-16 (Orte): {h:X16}");
+        Check("Alte Welten bleiben gleich: ls-gen-3.0 (Straßen, Gebäude, Gelände) unverändert durch das Stadtbild 3.1", h == OldHash30Towns && w.Parcels.Count == 0 && w.FenceCells.Count == 0,
+            $"3.0: {h:X16} (Soll {OldHash30Towns:X16}), Grundstücke {w.Parcels.Count}, Zaunzellen {w.FenceCells.Count}");
+    }
+    const ulong OldHash30Towns = 0xE4D38ADFA8CE175FUL;   // Stand POI-Branch e954e9d
 }

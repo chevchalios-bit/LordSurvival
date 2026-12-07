@@ -57,6 +57,7 @@ public static partial class TestRunner
         Run(RoadNetwork);
         Run(TownLayouts);
         Run(TownPlanTest);
+        Run(TownOldWorldTest);
         Run(RoadFurniture);
         Run(RoadWearTest);
         Run(UpperFloors);

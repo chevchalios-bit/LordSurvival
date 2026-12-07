@@ -31,8 +31,10 @@ public sealed class Building
     /// <summary>ls-gen-3.0, gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda vor der Tür (Zellen tief, 0 = keine)
     /// und Anbau mit Pultdach an einer Giebelseite (Seite wie DoorSide, −1 = keiner). Beide liegen im ursprünglichen Bauplatz.</summary>
     public int Porch, AnnexSide = -1;
-    /// <summary>Grundfläche samt Veranda (mit Stufe) und Anbau: für den Geländeabtrag.</summary>
-    public Rect2 Plot
+    /// <summary>Grundfläche samt Veranda (mit Stufe), Anbau und – ab ls-gen-3.1 – Garage: für den Geländeabtrag.</summary>
+    public Rect2 Plot => Garage && DriveSide >= 0 ? BodyPlot.Merge(WorldGen.GarageRect(this, DriveSide)) : BodyPlot;
+    /// <summary>Grundfläche samt Veranda und Anbau, ohne Garage (die Garage liegt daneben, siehe WorldGen.GarageRect).</summary>
+    public Rect2 BodyPlot
     {
         get
         {

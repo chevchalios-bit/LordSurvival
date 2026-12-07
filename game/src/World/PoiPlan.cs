@@ -69,7 +69,8 @@ public sealed partial class WorldGen
         int lng = (int)MathF.Round(ridgeZ ? sz : sx), sht = (int)MathF.Round(ridgeZ ? sx : sz);
         if (lng - 3 <= sht || sht < 6 || !r.Chance(0.6)) return;
         int[] ends = ridgeZ ? new[] { 0, 2 } : new[] { 3, 1 };
-        var free = ends.Where(e => e != b.DoorSide).ToArray();
+        var free = ends.Where(e => e != b.DoorSide && !(b.Garage && e == b.DriveSide)).ToArray();   // Stadtbild 3.1: nicht an die Garagenseite
+        if (free.Length == 0) return;
         int side = free[r.Int(0, free.Length)];
         b.AnnexSide = side;
         Cut(b, side, 3);
