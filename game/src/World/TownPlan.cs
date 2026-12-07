@@ -357,6 +357,7 @@ public sealed partial class WorldGen
             StampSquare(q);
         }
         BuildFences();
+        PlantTownTrees31();
     }
 
     private void StampSquare(TownSquare q)

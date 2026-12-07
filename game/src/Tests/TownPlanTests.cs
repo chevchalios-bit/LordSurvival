@@ -20,12 +20,15 @@ public static partial class TestRunner
         int lotOverlap = 0, lotRoad = 0, outside = 0, fenceInHouse = 0, fenceOnRoad = 0, doorBlocked = 0, fences = 0, supermarkets = 0, parking = 0;
         var report = new System.Text.StringBuilder();
         int rounds = 0, citiesRound = 0, cities = 0, townsRound = 0, townsN = 0, parks = 0, townsPark = 0, curved = 0, lanes = 0, steep = 0, segs = 0;
-        double axisLen = 0, allLen = 0;
+        double axisLen = 0, allLen = 0; int trees = 0, treeBad = 0;
         foreach (var seed in TownSeeds)
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
             if (!w.TownPlan31) { problems.Add($"{seed}: kein ls-gen-3.1"); continue; }
             fences += w.FenceCells.Count;
+            trees += w.TownTrees.Count;
+            foreach (var t in w.TownTrees)
+                if (w.Settlements.SelectMany(x => x.Buildings).Any(b => b.Plot.Grow(0.8f).HasPoint(t.P)) || w.DistanceToRoad(t.P, out var trd) < trd.Width * 0.5f + 1f) treeBad++;
             // Natürliches Ortsbild (Lord 7.12.): Ortsstraßen geschwungen, nicht nur Achsen, folgen dem Gelände
             foreach (var rd in w.Roads.Where(x => x.Class == RoadClass.Ortsstrasse && !x.Name.StartsWith("Kreisverkehr") && x.Points.Count > 2))
             {
@@ -132,7 +135,9 @@ public static partial class TestRunner
         if (frontShare < 0.9f) problems.Add($"Wohngrundstücke an der Straße {frontShare:P0} (Soll ≥ 90 %, Front ≤ 11,5 m vom Fahrbahnrand)");
         if (gas > 0 && gasOk < gas * 0.8f) problems.Add($"Tankstellen an Durchgangsstraße {gasOk}/{gas}");
         if (church > 0 && churchOk < church * 0.8f) problems.Add($"Kirche am Markt {churchOk}/{church}");
-        string natural = "Lotprüfung " + string.Join("/", WorldGen.LotFail) + $" Ortsbild: {curvedShare:P0} der Ortsstraßen geschwungen, {axisShare:P0} achsgerade, steil {steep}/{segs}, Kreisverkehr Städte {citiesRound}/{cities}, Kleinstädte {townsRound}/{townsN}, Parks {parks} (in {townsPark}/{towns} Orten), ";
+        if (treeBad > 0) problems.Add($"{treeBad} Ortsbäume in Gebäuden oder auf der Fahrbahn");
+        if (trees < towns * 20) problems.Add($"zu wenige Ortsbäume {trees}");
+        string natural = $"Ortsbild: Ortsbäume {trees} (in Bauten/auf Fahrbahn {treeBad}), {curvedShare:P0} der Ortsstraßen geschwungen, {axisShare:P0} achsgerade, steil {steep}/{segs}, Kreisverkehr Städte {citiesRound}/{cities}, Kleinstädte {townsRound}/{townsN}, Parks {parks} (in {townsPark}/{towns} Orten), ";
         string detail = natural + $"20 Seeds: {towns} Städte (Markt {markets}, Supermarkt {supermarkets}, Parkplätze {parking}, Kirche am Markt {churchOk}/{church}), Dörfer mit Dorfplatz {dorfplatz}/{villages}, "
             + $"Wohngrundstücke {homes} (Garage {garShare:P0}, an der Straße {frontShare:P0}), Tankstelle an Durchgangsstraße {gasOk}/{gas}, Zaunzellen {fences}, "
             + $"Überlappung {lotOverlap}, auf Fahrbahn {lotRoad}, Gebäude außerhalb {outside}, Zaun im Haus {fenceInHouse}, Zaun auf Fahrbahn {fenceOnRoad}, Tür ohne Tor {doorBlocked}";

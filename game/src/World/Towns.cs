@@ -128,6 +128,15 @@ public sealed partial class WorldGen
         foreach (var p in road.Points) road.Heights.Add(Height(p.X, p.Y));
         // Ortsstraßen folgen dem (abgeflachten) Ortsgelände, nur leicht geglättet
         for (int k = 1; k < road.Heights.Count - 1; k++) road.Heights[k] = (road.Heights[k - 1] + road.Heights[k] * 2 + road.Heights[k + 1]) / 4f;
+        if (TownPlan31)   // ab 3.1 bleibt das Ortsgelände uneben: Steigung wie bei den geschwungenen Ortsstraßen begrenzen
+        {
+            float g = MaxGrade(RoadClass.Ortsstrasse) * 0.95f;
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int k = 1; k < road.Points.Count; k++) { float l = road.Points[k].DistanceTo(road.Points[k - 1]) * g; road.Heights[k] = Math.Clamp(road.Heights[k], road.Heights[k - 1] - l, road.Heights[k - 1] + l); }
+                for (int k = road.Points.Count - 2; k >= 0; k--) { float l = road.Points[k].DistanceTo(road.Points[k + 1]) * g; road.Heights[k] = Math.Clamp(road.Heights[k], road.Heights[k + 1] - l, road.Heights[k + 1] + l); }
+            }
+        }
         Roads.Add(road);
     }
 

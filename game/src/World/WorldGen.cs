@@ -905,6 +905,7 @@ public sealed partial class WorldGen
             float outer = s.Radius + blend;
             int i0 = Math.Max(0, (int)((s.Pos.X - outer + Half) / Cell)), i1 = Math.Min(N - 1, (int)((s.Pos.X + outer + Half) / Cell) + 1);
             int j0 = Math.Max(0, (int)((s.Pos.Y - outer + Half) / Cell)), j1 = Math.Min(N - 1, (int)((s.Pos.Y + outer + Half) / Cell) + 1);
+            if (TownPlan31) { StampSettlement31(s, blend); continue; }   // Stadtbild: Gelände bleibt teilweise, Ortsrand nach Umriss
             for (int j = j0; j <= j1; j++)
                 for (int i = i0; i <= i1; i++)
                 {

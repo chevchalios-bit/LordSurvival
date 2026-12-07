@@ -12,6 +12,7 @@ public sealed class Roundabout { public Settlement Town; public Vector2 Center; 
 /// <summary>Grünflächen im Ort: Park, Friedhof, Spielplatz (nicht befestigt).</summary>
 public enum GreenKind : byte { Park, Friedhof, Spielplatz }
 
+public readonly struct TownTree { public readonly Vector2 P; public readonly bool Pine; public readonly float Scale; public TownTree(Vector2 p, bool pine, float s) { P = p; Pine = pine; Scale = s; } }
 public sealed class TownGreen { public Settlement Town; public Rect2 Rect; public GreenKind Kind; }
 
 /// <summary>
@@ -23,20 +24,126 @@ public sealed partial class WorldGen
 {
     public readonly List<Roundabout> Roundabouts = new();
     public readonly List<TownGreen> Greens = new();
+    /// <summary>Bäume im Ort (ab 3.1): Parks mit Wegekreuz, Friedhofsrand, Kreisverkehrsinsel, Hausgärten. TerrainManager setzt sie je Chunk.</summary>
+    public readonly List<TownTree> TownTrees = new();
+    private Dictionary<long, List<int>> _townTreeChunks;
+    public IEnumerable<(TownTree t, int idx)> TownTreesInChunk(int cx, int cz, float chunk)
+    {
+        if (_townTreeChunks == null)
+        {
+            _townTreeChunks = new();
+            for (int k = 0; k < TownTrees.Count; k++)
+            {
+                long key = ((long)(int)MathF.Floor((TownTrees[k].P.X + Half) / chunk) << 32) | (uint)(int)MathF.Floor((TownTrees[k].P.Y + Half) / chunk);
+                if (!_townTreeChunks.TryGetValue(key, out var l)) _townTreeChunks[key] = l = new List<int>();
+                l.Add(k);
+            }
+        }
+        if (_townTreeChunks.TryGetValue(((long)cx << 32) | (uint)cz, out var list)) foreach (int k in list) yield return (TownTrees[k], k);
+    }
+
+    private void PlantTownTrees31()
+    {
+        var r = new Rng(Rng.Mix(SeedHash, 0x7EE_31));
+        var blocked = new List<Rect2>();
+        foreach (var p in Parcels) { blocked.Add(p.Building.Plot.Grow(2.5f)); foreach (var o in p.Extra) blocked.Add(o.Plot.Grow(2f)); }
+        foreach (var q in Squares) blocked.Add(q.Rect.Grow(1f));
+        bool Free(Vector2 v, float clear) => !blocked.Any(b => b.HasPoint(v)) && DistanceToRoad(v, out var rd) > (rd?.Width ?? 0) * 0.5f + clear && !Wet(v);
+        void Add(Vector2 v, bool pine, float sc) { TownTrees.Add(new TownTree(v, pine, sc)); blocked.Add(new Rect2(v - new Vector2(2.5f, 2.5f), new Vector2(5f, 5f))); }
+        foreach (var g in Greens)
+        {
+            var c = g.Rect.GetCenter();
+            if (g.Kind == GreenKind.Park)
+            {
+                // lockerer Baumbestand, Wegekreuz in der Mitte frei, einzelne Lichtungen
+                for (float x = g.Rect.Position.X + 3f; x < g.Rect.End.X - 2f; x += 7f)
+                    for (float z = g.Rect.Position.Y + 3f; z < g.Rect.End.Y - 2f; z += 7f)
+                    {
+                        var v = new Vector2(x + r.Range(-2f, 2f), z + r.Range(-2f, 2f));
+                        if (MathF.Abs(v.X - c.X) < 2.5f || MathF.Abs(v.Y - c.Y) < 2.5f || r.Chance(0.35)) continue;
+                        if (Free(v, 3f)) Add(v, r.Chance(0.2), r.Range(0.8f, 1.25f));
+                    }
+            }
+            else if (g.Kind == GreenKind.Friedhof)
+            {
+                // Bäume entlang der Friedhofsmauer innen
+                for (float a = 4f; a < g.Rect.Size.X - 3f; a += 9f)
+                    foreach (float z in new[] { g.Rect.Position.Y + 2f, g.Rect.End.Y - 2f })
+                    { var v = new Vector2(g.Rect.Position.X + a, z); if (Free(v, 3f)) Add(v, r.Chance(0.5), r.Range(0.85f, 1.15f)); }
+            }
+            else if (g.Kind == GreenKind.Spielplatz && r.Chance(0.7))
+            {
+                var v = g.Rect.Position + new Vector2(2f, 2f);
+                if (Free(v, 3f)) Add(v, false, r.Range(0.9f, 1.2f));
+            }
+        }
+        foreach (var rb in Roundabouts)
+            if (rb.Island >= 6f) TownTrees.Add(new TownTree(rb.Center, false, r.Range(0.9f, 1.15f)));
+        // Hausgärten: etwa jeder zweite Wohngarten hat einen Baum hinter dem Haus
+        foreach (var p in Parcels.Where(p => p.Use is LotUse.Wohnen or LotUse.Hof))
+        {
+            if (!r.Chance(p.Use == LotUse.Hof ? 0.7 : 0.5)) continue;
+            var inner = p.Rect.Grow(-1.6f);
+            if (inner.Size.X < 2 || inner.Size.Y < 2) continue;
+            for (int k = 0; k < 6; k++)
+            {
+                var v = inner.Position + new Vector2(r.Range(0, inner.Size.X), r.Range(0, inner.Size.Y));
+                if (Free(v, 2.5f)) { Add(v, r.Chance(0.25), r.Range(0.7f, 1.05f)); break; }
+            }
+        }
+    }
+
     /// <summary>Ortsstraßen je Ort als Linienzug (für Grundstücke entlang der Straße), inklusive Ortsdurchfahrten.</summary>
     private readonly Dictionary<Settlement, List<Road>> _townStreets = new();
     private readonly Dictionary<Settlement, Func<Vector2, bool>> _inside = new();
     private readonly List<(Settlement s, Vector2 p)> _turnArounds = new();
 
-    private Func<Vector2, bool> Outline(Settlement s, Rng r, float lim)
+    /// <summary>Umrissfaktor je Richtung (0,7–1,1): ausgefranster Ortsrand statt Kreis. Dieselben Zufallswerte wie der Straßenplan.</summary>
+    private Func<float, float> OutlineShape(Settlement s)
     {
+        var r = new Rng(Rng.Mix(SeedHash, (ulong)s.Id + 0x0F6A_31));
         float p1 = r.Range(0, MathF.Tau), p2 = r.Range(0, MathF.Tau), p3 = r.Range(0, MathF.Tau);
         float a1 = r.Range(0.05f, 0.12f), a2 = r.Range(0.04f, 0.09f), a3 = r.Range(0.02f, 0.05f);
+        return th => MathF.Min(1f, 0.86f + a1 * MathF.Sin(2 * th + p1) + a2 * MathF.Sin(3 * th + p2) + a3 * MathF.Sin(5 * th + p3));
+    }
+
+    private Func<Vector2, bool> Outline(Settlement s, Rng r, float lim)
+    {
+        for (int k = 0; k < 6; k++) r.Range(0, 1);   // gleiche Ziehungen wie OutlineShape (Reihenfolge des Straßenplans bleibt)
+        var f = OutlineShape(s);
         return p =>
         {
-            var d = p - s.Pos; float th = MathF.Atan2(d.Y, d.X);
-            return d.Length() <= lim * MathF.Min(1f, 0.86f + a1 * MathF.Sin(2 * th + p1) + a2 * MathF.Sin(3 * th + p2) + a3 * MathF.Sin(5 * th + p3));
+            var d = p - s.Pos;
+            return d.Length() <= lim * f(MathF.Atan2(d.Y, d.X));
         };
+    }
+
+    /// <summary>Ab ls-gen-3.1: Ortsgelände nur im Kern ganz eben, nach außen bleibt bis 40 % des Reliefs (Ort schmiegt sich an);
+    /// Erdboden nur innerhalb des ausgefransten Umrisses und weich auslaufend, kein Kreis mehr.</summary>
+    private void StampSettlement31(Settlement s, float blend)
+    {
+        var shape = OutlineShape(s);
+        float outer = s.Radius + blend;
+        bool town = s.Type is SettlementType.Town or SettlementType.City;
+        float keep = town ? 0.3f : 0.4f;
+        int i0 = Math.Max(0, (int)((s.Pos.X - outer + Half) / Cell)), i1 = Math.Min(N - 1, (int)((s.Pos.X + outer + Half) / Cell) + 1);
+        int j0 = Math.Max(0, (int)((s.Pos.Y - outer + Half) / Cell)), j1 = Math.Min(N - 1, (int)((s.Pos.Y + outer + Half) / Cell) + 1);
+        for (int j = j0; j <= j1; j++)
+            for (int i = i0; i <= i1; i++)
+            {
+                float x = -Half + i * Cell, z = -Half + j * Cell;
+                var v = new Vector2(x, z) - s.Pos;
+                float d = v.Length();
+                if (d > outer) continue;
+                float edge = s.Radius * shape(MathF.Atan2(v.Y, v.X));
+                float tIn = 1f - keep * Smooth(Math.Clamp((d - edge * 0.4f) / (edge * 0.6f), 0f, 1f));
+                float t = d < edge ? tIn : (1f - keep) * (1f - Smooth(Math.Clamp((d - edge) / (blend + s.Radius - edge), 0f, 1f)));
+                int k = j * N + i;
+                _h[k] = _h[k] + (s.BaseHeight - _h[k]) * t;
+                float dm = (town ? 0.55f : 0.7f) * 0.75f;
+                float fade = 1f - Smooth(Math.Clamp((d - edge * 0.75f) / (edge * 0.3f), 0f, 1f));
+                if (fade > 0) _dirt[k] = (byte)Math.Max(_dirt[k], (int)(255 * dm * (1f - d / edge * 0.5f) * fade));
+            }
     }
 
     private bool Wet(Vector2 p) => HasWater && WaterDepth(p.X, p.Y) > 0.05f;
@@ -45,6 +152,7 @@ public sealed partial class WorldGen
     private void PlanTownOrganic31(Settlement s, Rng shared)
     {
         _industryDir[s] = MainApproach(s, shared);
+        FlattenIndustrySector31(s, _industryDir[s]);
         var r = new Rng(Rng.Mix(SeedHash, (ulong)s.Id + 0x0F6A_31));
         bool city = s.Type == SettlementType.City;
         float lim = s.Radius - 6f;
@@ -202,6 +310,13 @@ public sealed partial class WorldGen
         bool atStart = rd.Points[0].DistanceTo(s.Pos) < rd.Points[^1].DistanceTo(s.Pos);
         if (atStart) { rd.Points.Reverse(); rd.Heights.Reverse(); }
         float g = MaxGrade(rd.Class) * 0.97f;
+        // im Ort dem (eingeebneten) Ortsgelände folgen, außerhalb weich in die alte Gradiente übergehen
+        for (int k = 0; k < rd.Points.Count; k++)
+        {
+            float d = rd.Points[k].DistanceTo(s.Pos);
+            float t = 1f - Smooth(Math.Clamp((d - s.Radius) / 25f, 0f, 1f));
+            if (t > 0) rd.Heights[k] += (Height(rd.Points[k].X, rd.Points[k].Y) - rd.Heights[k]) * t;
+        }
         rd.Heights[^1] = Height(rd.Points[^1].X, rd.Points[^1].Y);
         for (int k = rd.Points.Count - 2; k >= 0; k--)
         {
@@ -209,6 +324,27 @@ public sealed partial class WorldGen
             rd.Heights[k] = Math.Clamp(rd.Heights[k], rd.Heights[k + 1] - d, rd.Heights[k + 1] + d);
         }
         if (atStart) { rd.Points.Reverse(); rd.Heights.Reverse(); }
+    }
+
+    /// <summary>Gewerbe und Industrie brauchen große ebene Höfe: in Richtung der Hauptzufahrt wird das Ortsgelände ganz eben.</summary>
+    private void FlattenIndustrySector31(Settlement s, Vector2 dir)
+    {
+        float outer = s.Radius + 20f;
+        int i0 = Math.Max(0, (int)((s.Pos.X - outer + Half) / Cell)), i1 = Math.Min(N - 1, (int)((s.Pos.X + outer + Half) / Cell) + 1);
+        int j0 = Math.Max(0, (int)((s.Pos.Y - outer + Half) / Cell)), j1 = Math.Min(N - 1, (int)((s.Pos.Y + outer + Half) / Cell) + 1);
+        for (int j = j0; j <= j1; j++)
+            for (int i = i0; i <= i1; i++)
+            {
+                var v = new Vector2(-Half + i * Cell, -Half + j * Cell) - s.Pos;
+                float d = v.Length();
+                if (d > outer || d < 1f) continue;
+                float a = Smooth(Math.Clamp((v.Normalized().Dot(dir) - 0.3f) / 0.3f, 0f, 1f));
+                float rad = 1f - Smooth(Math.Clamp((d - s.Radius) / 20f, 0f, 1f));
+                float t = a * rad;
+                if (t <= 0) continue;
+                int k = j * N + i;
+                _h[k] += (s.BaseHeight - _h[k]) * t;
+            }
     }
 
     private Road AddStreetPath(Settlement s, List<Vector2> pts, float width, string kind)
@@ -227,6 +363,13 @@ public sealed partial class WorldGen
         road.Points.AddRange(p);
         foreach (var v in road.Points) road.Heights.Add(Height(v.X, v.Y));
         for (int k = 1; k < road.Heights.Count - 1; k++) road.Heights[k] = (road.Heights[k - 1] + road.Heights[k] * 2 + road.Heights[k + 1]) / 4f;
+        // Steigung auf das Maß der Ortsstraße begrenzen (vor- und rückwärts); das Gelände folgt beim Einprägen der Straße
+        float g = MaxGrade(RoadClass.Ortsstrasse) * 0.95f;
+        for (int pass = 0; pass < 2; pass++)
+        {
+            for (int k = 1; k < road.Points.Count; k++) { float l = road.Points[k].DistanceTo(road.Points[k - 1]) * g; road.Heights[k] = Math.Clamp(road.Heights[k], road.Heights[k - 1] - l, road.Heights[k - 1] + l); }
+            for (int k = road.Points.Count - 2; k >= 0; k--) { float l = road.Points[k].DistanceTo(road.Points[k + 1]) * g; road.Heights[k] = Math.Clamp(road.Heights[k], road.Heights[k + 1] - l, road.Heights[k + 1] + l); }
+        }
         Roads.Add(road);
         return road;
     }
@@ -261,22 +404,21 @@ public sealed partial class WorldGen
         return (new Rect2(pos, size), side);
     }
 
-    public static readonly int[] LotFail = new int[8];
     private bool LotUsable(Settlement s, Rect2 lot)
     {
-        if (lot.GetCenter().DistanceTo(s.Pos) > s.Radius - 3f) { LotFail[0]++; return false; }
-        if (!LotFree(s, lot)) { LotFail[1]++; return false; }
-        if (Overlaps(s, lot, 0.5f)) { LotFail[2]++; return false; }
-        if (Greens.Any(g => g.Town == s && g.Rect.Intersects(lot))) { LotFail[3]++; return false; }
-        if (Roundabouts.Any(rb => rb.Town == s && lot.Grow(rb.Radius + 4f).HasPoint(rb.Center))) { LotFail[4]++; return false; }
+        if (lot.GetCenter().DistanceTo(s.Pos) > s.Radius - 3f) return false;
+        if (!LotFree(s, lot)) return false;
+        if (Overlaps(s, lot, 0.5f)) return false;
+        if (Greens.Any(g => g.Town == s && g.Rect.Intersects(lot))) return false;
+        if (Roundabouts.Any(rb => rb.Town == s && lot.Grow(rb.Radius + 4f).HasPoint(rb.Center))) return false;
         float h0 = float.MaxValue, h1 = float.MinValue;
         foreach (var q in new[] { lot.Position, lot.End, new Vector2(lot.Position.X, lot.End.Y), new Vector2(lot.End.X, lot.Position.Y), lot.GetCenter() })
         {
-            if (Wet(q)) { LotFail[5]++; return false; }
+            if (Wet(q)) return false;
             float h = Height(q.X, q.Y); h0 = MathF.Min(h0, h); h1 = MathF.Max(h1, h);
         }
-        if (h1 - h0 >= 3.5f) { LotFail[6]++; return false; }
-        LotFail[7]++; return true;
+        if (h1 - h0 >= 3.5f) return false;
+        return true;
     }
 
     private void TownLayoutOrganic31(Settlement s, Rng r, bool city)
@@ -378,6 +520,27 @@ public sealed partial class WorldGen
                     carry = 0;
                 }
             }
+        // Kein Platz für Hallen (Hanglage): kleinere Höfe an der Hauptzufahrt nachsetzen
+        if (!s.Buildings.Any(b => b.District == District.Industrie))
+        {
+            var ind = _industryDir[s]; int placed = 0;
+            foreach (var (p, n, st) in StreetSpots(s, streets, r, 5f).Where(x => (x.p - s.Pos).Normalized().Dot(ind) > 0.45f && x.p.DistanceTo(s.Pos) > s.Radius * 0.35f)
+                         .OrderByDescending(x => (x.p - s.Pos).Normalized().Dot(ind)))
+            {
+                if (placed >= 2) break;
+                float lw = r.Range(26f, 32f), ld = r.Range(24f, 30f);
+                Rect2 lot = default; int side = 0; bool ok = false;
+                for (float back = 0; back <= 14f && !ok; back += 2f)
+                {
+                    (lot, side) = LotAt(p, n, st.Width / 2, lw, ld, back);
+                    ok = !RectOnRoad(lot, 0.3f) && LotUsable(s, lot);
+                }
+                if (!ok) continue;
+                int before = s.Buildings.Count;
+                IndustryYard(s, r, lot, side);
+                if (s.Buildings.Count > before) placed++;
+            }
+        }
         // Wendehämmer als kleine befestigte Plätze
         foreach (var (ts, p) in _turnArounds.Where(x => x.s == s))
         {

@@ -1,8 +1,8 @@
 diff --git a/game/src/Main.cs b/game/src/Main.cs
-index 94a713a0..7e3aed68 100644
+index 94a713a0..21777ac6 100644
 --- a/game/src/Main.cs
 +++ b/game/src/Main.cs
-@@ -291,6 +291,51 @@ public partial class Main : Node3D
+@@ -291,6 +291,59 @@ public partial class Main : Node3D
              }
              GetTree().Quit(); return;
          }
@@ -10,30 +10,38 @@ index 94a713a0..7e3aed68 100644
 +        if (OS.GetCmdlineUserArgs().Contains("--nur-stadtbild"))
 +        {
 +            var picks = _w.Settlements.Where(x => x.Type == SettlementType.Town).Take(1).Concat(_w.Settlements.Where(x => x.Type == SettlementType.Village && _w.Squares.Any(q => q.Town == x)).Take(1)).ToList();
++            bool aerial = !OS.GetCmdlineUserArgs().Contains("--ohne-luftbild");
++            // Maßstabsfigur 1,80 m (docs/MASSSTAB.md) in jedem Bodenbild
++            MeshInstance3D Fig(Vector2 at)
++            {
++                var mat = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.45f, 0.15f), Roughness = 0.8f };
++                var m = new MeshInstance3D { Mesh = new CapsuleMesh { Height = 1.8f, Radius = 0.23f, Material = mat }, Position = new Vector3(at.X, _w.Height(at.X, at.Y) + 0.9f, at.Y), Name = "Massstab_180" };
++                AddChild(m); return m;
++            }
 +            foreach (var s in picks)
 +            {
 +                string tag = $"stadt_{welt}_{s.Type}";
 +                var c = s.Pos;
-+                await Shot($"{tag}_luftbild", c + new Vector2(-s.Radius * 0.9f, s.Radius * 0.9f), s.Radius * 0.75f, c, -0.62f, hour: 13);
-+                await Shot($"{tag}_luftbild_steil", c + new Vector2(-30f, 40f), 150f, c, -1.25f, hour: 13);
++                if (aerial) await Shot($"{tag}_luftbild", c + new Vector2(-s.Radius * 0.9f, s.Radius * 0.9f), s.Radius * 0.75f, c, -0.62f, hour: 13);
++                if (aerial) await Shot($"{tag}_luftbild_steil", c + new Vector2(-30f, 40f), 150f, c, -1.25f, hour: 13);
 +                var sq = _w.Squares.FirstOrDefault(q => q.Town == s && q.Kind is SquareKind.Marktplatz or SquareKind.Dorfplatz);
 +                if (sq != null)
 +                {
 +                    var ch = s.Buildings.Where(b => b.Kind == BuildingKind.Church).OrderBy(b => b.Center.DistanceTo(sq.Rect.GetCenter())).FirstOrDefault();
 +                    var look = ch?.Center ?? sq.Rect.GetCenter() + new Vector2(30, 0);
 +                    var eye = sq.Rect.GetCenter() - (look - sq.Rect.GetCenter()).Normalized() * (sq.Rect.Size.X * 0.45f);
-+                    await Shot($"{tag}_platz", eye, 1.7f, look, 0.05f, hour: 10.5);
++                    var f1 = Fig(eye + (look - eye).Normalized() * 9f + new Vector2(1.5f, 0)); await Shot($"{tag}_platz", eye, 1.7f, look, 0.05f, hour: 10.5); f1.QueueFree();
 +                }
 +                var rb = _w.Roundabouts.FirstOrDefault(q => q.Town == s);
 +                if (rb != null)
 +                {
-+                    await Shot($"{tag}_kreisverkehr", rb.Center + new Vector2(28f, 22f), 14f, rb.Center, -0.42f, hour: 11);
++                    var f2 = Fig(rb.Center + new Vector2(28f, 22f).Normalized() * (rb.Radius + 6f)); await Shot($"{tag}_kreisverkehr", rb.Center + new Vector2(28f, 22f), 14f, rb.Center, -0.42f, hour: 11); f2.QueueFree();
 +                }
 +                var park = _w.Greens.Where(g => g.Town == s && g.Kind == GreenKind.Park).OrderBy(g => g.Rect.GetCenter().DistanceTo(c)).FirstOrDefault();
 +                if (park != null)
 +                {
 +                    var pc = park.Rect.GetCenter();
-+                    await Shot($"{tag}_park", pc + new Vector2(park.Rect.Size.X * 0.7f, park.Rect.Size.Y * 0.7f), 6f, pc, -0.25f, hour: 12);
++                    var f3 = Fig(pc + new Vector2(1.2f, 1.2f)); await Shot($"{tag}_park", pc + new Vector2(park.Rect.Size.X * 0.7f, park.Rect.Size.Y * 0.7f), 6f, pc, -0.25f, hour: 12); f3.QueueFree();
 +                }
 +                // Wohnstraße: Haus mit Garage und Vorgartenzaun, Blick schräg entlang der Straße
 +                var home = _w.Parcels.Where(p => p.Town == s && p.Use == LotUse.Wohnen && p.Building.GarageSide >= 0 && p.Front != null).OrderBy(p => p.Building.Center.DistanceTo(c)).FirstOrDefault()
@@ -44,9 +52,9 @@ index 94a713a0..7e3aed68 100644
 +                    var o = b.DoorSide switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
 +                    var along = new Vector2(o.Y, -o.X);
 +                    var front = home.Rect.GetCenter() + o * ((b.DoorSide is 0 or 2 ? home.Rect.Size.Y : home.Rect.Size.X) / 2 + 3f);
-+                    await Shot($"{tag}_wohnstrasse", front + along * 18f + o * 1f, 1.7f, b.Center - along * 4f, -0.02f, hour: 15);
-+                    await Shot($"{tag}_vorgarten", front + o * 1.5f, 1.7f, b.Center, -0.05f, hour: 15);
-+                    await Shot($"{tag}_garten_oben", b.Center + o * 14f + along * 10f, 9f, b.Center - o * 6f, -0.55f, hour: 15);
++                    var f4 = Fig(front + along * 6f - o * 1f); await Shot($"{tag}_wohnstrasse", front + along * 18f + o * 1f, 1.7f, b.Center - along * 4f, -0.02f, hour: 15);
++                    f4.QueueFree(); var f5 = Fig(front - o * 3.5f + along * 2.5f); await Shot($"{tag}_vorgarten", front + o * 1.5f, 1.7f, b.Center, -0.05f, hour: 15);
++                    await Shot($"{tag}_garten_oben", b.Center + o * 14f + along * 10f, 9f, b.Center - o * 6f, -0.55f, hour: 15); f5.QueueFree();
 +                }
 +            }
 +            GetTree().Quit(); return;
