@@ -60,7 +60,7 @@ void lage(int i, vec2 p, float t, float fern, out vec4 alb, out vec4 nrm) {
 	vec4 a1 = texture(boden_alb, vec3(u1, L)), a2 = texture(boden_alb, vec3(u2, L));
 	vec4 n1 = texture(boden_nrm, vec3(u1, L)), n2 = texture(boden_nrm, vec3(u2, L));
 	// Höhe entscheidet mit, welche Abtastung oben liegt (kein weiches Verschwimmen)
-	float h = clamp((n2.b - n1.b) * 2.0 + (t - 0.5) * 3.0 + 0.5, 0.0, 1.0);
+	float h = clamp((n2.b - n1.b) * 1.0 + (t - 0.5) * 3.0 + 0.5, 0.0, 1.0);   // Höhe schwächer: hohe Kiesel einer Kachel gewannen immer → Raster je 2,4 m
 	h = smoothstep(0.3, 0.7, h);
 	vec4 mean = textureLod(boden_alb, vec3(u1, L), 12.0);
 	float k = inversesqrt(h * h + (1.0 - h) * (1.0 - h));
@@ -190,7 +190,7 @@ void fragment() {
 		a.rgb *= mix(vec3(1.0), vec3(1.10, 0.98, 0.76), bb.b);
 		float lum = dot(a.rgb, vec3(0.3, 0.59, 0.11));
 		// Helligkeit verdichtet (Wurzel): heller Kies und dunkle Steine liegen sonst 1:4 auseinander (Bild: Schwarz-Weiß-Flecken)
-		a.rgb = mix(a.rgb, vec3(0.36 * sqrt(min(lum, 0.12))) * vec3(0.95, 1.0, 1.06) * (0.85 + 0.3 * g_hi), bb.g);
+		a.rgb = mix(a.rgb, vec3(0.36 * sqrt(min(lum, 0.075))) * vec3(0.95, 1.0, 1.06) * (0.85 + 0.3 * g_hi), bb.g);
 		// Bergwald: Nadelstreu fehlt noch (Asset-Thread), bis dahin Waldboden dunkler und kühler statt khaki
 		a.rgb *= mix(vec3(1.0), vec3(0.72, 0.70, 0.66), ba.b);   // Schotter grau (Gneis/Granit), nicht weiß
 		// Auelehm: entsättigt grau-dunkelbraun, feucht dunkler und glatter
