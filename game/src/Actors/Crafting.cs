@@ -16,6 +16,7 @@ public sealed class CraftJob
     public string Recipe;
     public int Count;            // noch herzustellen (inklusive laufendem Stück)
     public float Done;           // Fortschritt des laufenden Stücks in Spielminuten
+    public Dictionary<string, int> Paid;   // bezahlte Zutaten je Stück (ab Format 3); Erstattung nach dem, was wirklich bezahlt wurde
 }
 
 /// <summary>Aufgestellte Station oder die Hände des Spielers (gespeichert).</summary>
@@ -43,13 +44,13 @@ public static class Craft
     /// <summary>Blockkatalog (Board M2-27): weitere Formen je Material, Kosten nach Materialanteil der Form.</summary>
     private static IEnumerable<Recipe> BlockRecipes()
     {
-        yield return new("ziegel_brennen", "Ziegel brennen (Feldbrand)", StationKind.Lagerfeuer, new[] { ("lehm", 3) }, ("ziegel", 2), 60, null, "Werkstoffe");
+        yield return new("ziegel_brennen", "Ziegel brennen", StationKind.Schmiede, new[] { ("lehm", 3), ("holzkohle", 1) }, ("ziegel", 3), 45, null, "Werkstoffe");   // große Hitze: Schmiede statt Lagerfeuer (Ober-QS 7.12.)
         var mats = new (string key, string name, StationKind st, (string id, int n)[] block, float minutes)[]
         {
             ("holz", "Holz", StationKind.Werkbank, new[] { ("brett", 4), ("naegel", 4) }, 12),
             ("blech", "Blech", StationKind.Schmiede, new[] { ("blech", 2), ("brett", 2), ("naegel", 4) }, 20),
             ("beton", "Beton", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("naegel", 4) }, 40),
-            ("ziegel", "Ziegel", StationKind.Betonmischer, new[] { ("ziegel", 6), ("betonmischung", 1) }, 30),
+            ("ziegel", "Ziegel", StationKind.Werkbank, new[] { ("ziegel", 6), ("moertel", 1) }, 30),   // Ziegelkette: brennen am Feuer, Mörtel am Betonmischer, vermauern an der Werkbank
             ("putz", "Putzmauerwerk", StationKind.Betonmischer, new[] { ("ziegel", 6), ("lehm", 2), ("stein", 1) }, 35),
             ("stahl", "Stahl", StationKind.Schmiede, new[] { ("schrott", 6), ("blech", 2), ("holzkohle", 2) }, 45),
             ("stahlbeton", "Stahlbeton", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("schrott", 3), ("naegel", 2) }, 55),
@@ -118,6 +119,7 @@ public static class Craft
         new("sicherung", "Sicherung", StationKind.Chemie, new[] { ("schrott", 1), ("blech", 1) }, ("sicherung", 1), 30, "elektrik", "Elektrik"),
         // Betonmischer
         new("betonmischung", "Betonmischung (2)", StationKind.Betonmischer, new[] { ("zement", 1), ("stein", 2), ("wasser", 1) }, ("betonmischung", 2), 30, null, "Werkstoffe"),
+        new("moertel", "Mörtel (3)", StationKind.Betonmischer, new[] { ("zement", 1), ("stein", 1), ("wasser", 1) }, ("moertel", 3), 20, null, "Werkstoffe"),
         new("bau_beton_block", "Betonblock", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("rohr", 1) }, ("bau_beton_block", 1), 40, null, "Bauteile"),
         new("bau_beton_boden", "Betonboden", StationKind.Betonmischer, new[] { ("betonmischung", 1), ("naegel", 4) }, ("bau_beton_boden", 1), 30, null, "Bauteile"),
         new("bau_beton_wand", "Betonwand", StationKind.Betonmischer, new[] { ("betonmischung", 1), ("naegel", 4) }, ("bau_beton_wand", 1), 30, null, "Bauteile"),
@@ -184,7 +186,7 @@ public static class Craft
         }
         var last = st.Queue.LastOrDefault();
         if (last != null && last.Recipe == r.Id) last.Count += count;
-        else st.Queue.Add(new CraftJob { Recipe = r.Id, Count = count });
+        else st.Queue.Add(new CraftJob { Recipe = r.Id, Count = count, Paid = r.In.ToDictionary(x => x.id, x => x.n) });
         return null;
     }
 
@@ -193,8 +195,7 @@ public static class Craft
     {
         if (index < 0 || index >= st.Queue.Count) return;
         var job = st.Queue[index];
-        var r = Get(job.Recipe);
-        foreach (var (id, n) in r.In)
+        foreach (var (id, n) in job.Paid?.Select(kv => (kv.Key, kv.Value)) ?? Get(job.Recipe).In)
         {
             if (FromStock(st, id)) st.Stock[id] = st.Stock.GetValueOrDefault(id) + n * job.Count;
             else inv.Add(id, n * job.Count);

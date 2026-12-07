@@ -1035,10 +1035,25 @@ public static class TestRunner
         // ohne Händler: Lagerfeuer und Werkbank müssen allein aus Startquellen und Beute erreichbar sein, ohne das Startrohr zu opfern
         bool earlyFire = Craft.Get("lagerfeuer").In.All(x => startOnly.Contains(x.id));
         bool earlyBench = Craft.Get("werkbank").In.All(x => startOnly.Contains(x.id) && x.id != "rohr");
-        bool ok = missingRecipes.Count == 0 && missingStations.Count == 0 && parts.Count == 0 && earlyFire && earlyBench;
+        // Ziegelkette (Ober-QS 6.12.): Lehm + Holzkohle → Ziegel in der Schmiede (große Hitze, 7.12.), Mörtel am Betonmischer, Ziegelblock und Ziegel-Bausatz an der Werkbank (6 Ziegel + 1 Mörtel)
+        var chain = new List<string>();
+        var brennen = Craft.All.FirstOrDefault(r => r.Out.id == "ziegel");
+        if (brennen == null || brennen.Station != StationKind.Schmiede || !brennen.In.Any(x => x.id == "lehm") || brennen.In.Any(x => x.id is not ("lehm" or "holzkohle"))) chain.Add("Ziegel nicht aus Lehm in der Schmiede");
+        if (Craft.All.Any(r => r.Out.id == "ziegel" && r.Station == StationKind.Lagerfeuer)) chain.Add("Ziegel noch am Lagerfeuer brennbar");
+        var moertel = Craft.All.FirstOrDefault(r => r.Out.id == "moertel");
+        if (moertel == null || moertel.Station != StationKind.Betonmischer || !moertel.In.Any(x => x.id == "zement")) chain.Add("Mörtel nicht aus Zement am Betonmischer");
+        foreach (var id in new[] { "bau_ziegel_block", "bau_ziegel_satz" })
+        {
+            var r = Craft.All.FirstOrDefault(x => x.Out.id == id);
+            if (r == null || r.Station != StationKind.Werkbank || r.In.Length != 2 || r.In.FirstOrDefault(x => x.id == "ziegel").n != 6 || r.In.FirstOrDefault(x => x.id == "moertel").n != 1) chain.Add(id + " nicht 6 Ziegel + 1 Mörtel an der Werkbank");
+        }
+        if (Craft.All.Any(r => r.Out.id.StartsWith("bau_ziegel_") && r.Station != StationKind.Werkbank)) chain.Add("Ziegelbauteil nicht an der Werkbank");
+        if (BaseBuilder.StationName(BMat.Ziegel) != Craft.StationName(StationKind.Werkbank)) chain.Add("Hinweis nennt falsche Station für Ziegel");
+        foreach (var id in new[] { "ziegel", "moertel", "bau_ziegel_block", "bau_ziegel_satz" }) if (!have.Contains(id)) chain.Add(id + " nicht erreichbar");
+        bool ok = missingRecipes.Count == 0 && missingStations.Count == 0 && parts.Count == 0 && earlyFire && earlyBench && chain.Count == 0;
         Check("Fortschritt: jedes Rezept, jede Station und jedes Bauteil bis zu einer Startquelle zurückverfolgbar", ok,
-            ok ? $"{Craft.All.Length} Rezepte, {stations.Count} Stationen erreichbar; Lagerfeuer und Werkbank ohne Händler"
-               : $"fehlt: {string.Join(", ", missingRecipes.Concat(missingStations.Select(x => x.ToString())).Concat(parts).Take(8))}; früh Feuer {earlyFire}, Werkbank {earlyBench}");
+            ok ? $"{Craft.All.Length} Rezepte, {stations.Count} Stationen erreichbar; Lagerfeuer und Werkbank ohne Händler; Ziegelkette Lehm → Schmiede → Mörtel → Werkbank"
+               : $"fehlt: {string.Join(", ", missingRecipes.Concat(missingStations.Select(x => x.ToString())).Concat(parts).Concat(chain).Take(8))}; früh Feuer {earlyFire}, Werkbank {earlyBench}");
     }
 
     private static void MigrationTest()
@@ -1060,8 +1075,29 @@ public static class TestRunner
         var u = new SaveData { Profile = "Fremd", Seed = "X" };
         bool unknown = SaveSystem.Migrate(u, out _) == null;
         bool fresh = new SaveData().Profile == "UL";
-        bool ok = up && queue && items && again && vanilla && unknown && fresh;
-        Check("Spielprofil und Speicher-Migration v1 → v2", ok, ok ? $"{notes.Count} Änderungen, Profil UL, Vanilla gesperrt" : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh}");
+        // v2 → v3 (Ziegelkette 7.12.): alter Brennauftrag am Lagerfeuer und Ziegelblock am Betonmischer werden beim Laden abgebrochen
+        // und nach dem alten Rezept erstattet (keine Holzkohle, die nie bezahlt wurde); gültige Aufträge bleiben, neue Aufträge speichern das Bezahlte
+        var d2 = new SaveData { FormatVersion = 2, Profile = "UL", Seed = "LORD-16" };
+        var fire = new StationState { Kind = StationKind.Lagerfeuer };
+        fire.Queue.Add(new CraftJob { Recipe = "ziegel_brennen", Count = 2, Done = 30 });
+        fire.Queue.Add(new CraftJob { Recipe = "holzkohle", Count = 1 });
+        var mixer = new StationState { Kind = StationKind.Betonmischer };
+        mixer.Queue.Add(new CraftJob { Recipe = "bau_ziegel_block", Count = 1 });
+        d2.Stations.Add(fire); d2.Stations.Add(mixer);
+        var notes2 = SaveSystem.Migrate(d2, out string err2);
+        bool v3 = notes2 != null && err2 == null && d2.FormatVersion == 3 && notes2.Count == 2;
+        bool fireRefund = fire.Queue.Count == 1 && fire.Queue[0].Recipe == "holzkohle" && fire.Output.GetValueOrDefault("lehm") == 6 && !fire.Output.ContainsKey("holzkohle");
+        bool mixRefund = mixer.Queue.Count == 0 && mixer.Output.GetValueOrDefault("ziegel") == 6 && mixer.Output.GetValueOrDefault("betonmischung") == 1 && !mixer.Output.ContainsKey("moertel");
+        bool again2 = SaveSystem.Migrate(d2, out _) is { Count: 0 };
+        var smithy = new StationState { Kind = StationKind.Schmiede };
+        var inv2 = new Inventory(); inv2.Add("lehm", 3); smithy.Stock["holzkohle"] = 1;
+        string enq = Craft.Enqueue(smithy, Craft.Get("ziegel_brennen"), inv2, new HashSet<string>());
+        bool paid = enq == null && smithy.Queue.Count == 1 && smithy.Queue[0].Paid?.GetValueOrDefault("lehm") == 3 && smithy.Queue[0].Paid?.GetValueOrDefault("holzkohle") == 1;
+        Craft.Cancel(smithy, 0, inv2);
+        bool cancel = inv2.Count("lehm") == 3 && smithy.Stock.GetValueOrDefault("holzkohle") == 1;
+        bool ok = up && queue && items && again && vanilla && unknown && fresh && v3 && fireRefund && mixRefund && again2 && paid && cancel;
+        Check("Spielprofil und Speicher-Migration v1 → v2 → v3 (alte Aufträge an falscher Station beim Laden erstattet)", ok, ok ? $"{notes.Count} Änderungen v1, {notes2.Count} Aufträge v2 erstattet (6 Lehm, 6 Ziegel + 1 Betonmischung), Profil UL, Vanilla gesperrt"
+            : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh} v3 {v3} feuer {fireRefund} mischer {mixRefund} again2 {again2} bezahlt {paid} abbruch {cancel} ({err2}; {string.Join(" / ", notes2 ?? new())})");
     }
 
     private static void InfectionTest()
@@ -1593,7 +1629,7 @@ public static class TestRunner
                 else if (r.Station == StationKind.Hand) problems.Add("Bauteil von Hand: " + id);
                 else recipes++;
             }
-        if (!Craft.All.Any(r => r.Out.id == "ziegel" && r.Station == StationKind.Lagerfeuer)) problems.Add("Ziegel nicht brennbar");
+        if (!Craft.All.Any(r => r.Out.id == "ziegel" && r.Station == StationKind.Schmiede)) problems.Add("Ziegel nicht brennbar");
         // Setzen, Kollision am Teil, Speichern/Laden
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         var bb = new BaseBuilder(w, 996);
