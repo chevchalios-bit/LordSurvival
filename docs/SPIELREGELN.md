@@ -1,0 +1,94 @@
+# Spielregeln, Beute und Balance (Game Designer)
+
+Stand 7.12.2026, Rolle Game Designer. Grundlage: Masterdokument v18, Kapitel 02, 05–09, 09a, 09b.
+Jede Regel hat eine Kennung (R-…) und einen Test in `game/src/Tests/GameDesignTest.cs` (Bericht: `tests/results/testbericht_M1.md`, Zeilen „Regel R-…“).
+Alle Zahlen sind Startwerte für die Balance und werden im Beta-Test angepasst (Master 09a).
+
+## 1. Regeln
+
+| Kennung | Regel | Wo im Code | Test |
+|---|---|---|---|
+| R-H1 | Jeder handelbare Gegenstand hat einen Grundwert in Tauschmarken. Nie handelbar: Tauschmarken, Auftragsgut, Teichwasser. | `World/Traders.cs` `Trade.Value`, `Trade.NotTradable` | Regel R-H1 |
+| R-H2 | Hergestellte Gegenstände ohne festen Grundwert (Bauteile, Bausätze, Ziegel, Mörtel, Betonmischung) bekommen Zutatenwert × 1,15 je Stück. Das billigste Rezept zählt, Zerlegen zählt nicht. | `Trade` (statischer Konstruktor), `Trade.Derived` | Regel R-H2/R-H3 |
+| R-H3 | Händler kaufen Herstellbares höchstens zum Herstellwert an. Was nach Ankauf unter 1 Marke fällt, nehmen sie nicht. Zutaten kaufen, herstellen und verkaufen bringt bei keinem Händler und keinem Ruf Gewinn. | `Trade.BuyBase`, `Trade.BuyPrice`, `Trade.Sell` | Regel R-H2/R-H3 |
+| R-B1 | Die drei Belohnungen einer Auftragsstufe sind nach Grundwert gleichwertig (±15 % um ihren Mittelwert). Der Mittelwert steigt je Stufe um mindestens 30 %. Dazu kommen 10 + 15 × Stufe Tauschmarken. Niedrige Stufen enthalten ein einfaches Werkzeug (Master 09b). | `World/Quests.cs` `QuestGen.RewardsFor` | Regel R-B1 |
+| R-V2 | Abkochen ist Reinigung (Brunnen- und Teichwasser zu Trinkwasser), kein Kochgewinn. | `Actors/Crafting.cs` | – (Herstellungstest) |
+| R-V3 | Kochen am Lagerfeuer bringt 0 bis 40 % mehr Nährwert (Hunger + Durst) als die Zutaten. | `Survival.Nutrition`, Rezepte `eintopf`, `braten` | Regel R-V3 |
+| R-V4 | Warme Mahlzeit (Eintopf) macht 10 Minuten „satt“: Heilung × 1,5 (Master 02: zeitlich verteilte Nahrungseffekte). | `Survival.WellFedSeconds`, `Player.Use` | Regel R-V4 |
+| R-L1 | Beutetabellen nennen nur bekannte Gegenstände mit Grundwert (außer Tauschmarken). | `Inventory.RollLoot` | Regel R-L1 |
+
+### Nährwerte (eine Quelle: `Survival.Nutrition`)
+
+| Gegenstand | Hunger | Durst | Hinweis |
+|---|---|---|---|
+| Konserve | +35 | – | |
+| Wasserflasche | – | +40 | gibt die leere Flasche zurück |
+| Eintopf | +60 | +15 | macht satt (R-V4) |
+| Brunnenwasser | – | +30 | Ruhr 33 % |
+| Teichwasser | – | +25 | Ruhr 50 % |
+
+### Belohnungswerte je Stufe (Grundwert ohne Marken)
+
+| Stufe | Angebot 1 | Angebot 2 | Angebot 3 |
+|---|---|---|---|
+| 1 | Vorräte 66 | Verbandszeug 64 | Schaufel 69 |
+| 2 | Vorräte 146 | Arznei 153 | Grabwerkzeug 155 |
+| 3 | Vorräte 204 | Arznei 228 | Vorschlaghammer 200 |
+| 4 | Großer Vorrat 320 | Arzneikoffer 339 | Schweres Werkzeug 315 |
+| 5 | Wintervorrat 480 | Lazarettkiste 478 | Werkzeugsatz 477 |
+| 6 | Notlager 687 | Feldlazarett 678 | Bautrupp 671 |
+
+## 2. Änderungen in diesem Schritt (7.12.)
+
+1. **Händler:** 27 Gegenstände hatten keinen Grundwert, der Händler nahm z. B. Machete, Eintopf, Bauteile und Bausätze nicht an. Jetzt gelten R-H1 und R-H2. Nägel kosten 1 statt 3 Marken (10 Nägel aus 1 Schrott).
+2. **Handelsgewinn geschlossen:** Ein Vorschlaghammer kostete 44 Marken Zutaten und brachte 63 Marken beim Ankauf. Jetzt gilt R-H3 (Ankauf ≈ 23 Marken). Der Händlertest verkauft deshalb bis zu 40 statt 10 Hämmer, um die Ankaufsgrenze zu erreichen.
+3. **Belohnungen ausgeglichen:** Ab Stufe 4 war die Arznei-Wahl doppelt so viel wert wie die Vorräte (z. B. Stufe 6: 828 gegen 408), und Stufe 1 „Werkstoff“ war nur halb so viel wert. Jetzt gilt R-B1.
+4. **Kochen:** „Konserve erhitzen“ machte aus einer Konserve (35) einen Eintopf (75), das Eintopf-Rezept war dadurch sinnlos. Jetzt: Eintopf aus 2 Konserven und 1 Wasser ergibt 2 Eintöpfe (+36 %), „Konserve mit Wasser erhitzen“ ergibt 1 Eintopf (±0 %).
+5. **Satt:** Der Zustand „Satt“ war angelegt, wurde aber nie gesetzt. Jetzt setzt ihn der Eintopf (R-V4).
+
+## 3. Offene Befunde gegen das Masterdokument
+
+| Kennung | Prio | Befund | Master | Nächster Schritt |
+|---|---|---|---|---|
+| GD-01 | P1 | Beute kennt keine Gebäudezustände (gut erhalten, zerstört, völlig zerstört), keine Beutestufe getrennt von der Gegnerstufe, keine Qualitätsbereiche je Tabelle (Qualität kommt nur aus dem Kistenseed), keine Wiederauffüllung und keine Suchzeit. Räume Wohnen, Laden, Halle und Gastraum haben keine eigene Tabelle. | 06 Beute, Lord 6.12. (Zustände) | Beutetabellen als Daten mit Raum × POI-Art × Zustand, eigener Schritt |
+| GD-02 | P1 | Werte stehen im C#-Code verteilt (Inventory, Crafting, Traders, Quests, Player). | 06/08/09 „datengetrieben“ | Datendateien unter `game/data/`, Lader, Gleichheitstest |
+| GD-03 | P2 | Zustände Umweltbelastung (Hitze/Kälte) und Rückfall fehlen. | 02 Zustände | nach Wetter-Temperatur (Welt-Designer) |
+| GD-04 | P2 | Fortschritt kennt nur drei Wissenseinträge (Schmieden durch Übung, Arznei und Elektrik durch Forschungsunterlagen), keine Erfahrung, keine Stufen, kein Erfahrungsmalus beim Tod. | 07, 02 Tod | Fortschrittsplan als eigener Vorschlag an Lord |
+| GD-05 | P2 | Machete und Stahlrohr kommen in keiner Beutetabelle vor. Werkstoffe Nägel, Bretter, Blech, Holzkohle, Lehm, Zement kommen nie als Beute. | 06 Beute | mit GD-01 |
+| GD-06 | P2 | Bunker-Krankenstation (≈ 143 Marken je Kiste) ist ergiebiger als Bunker-Lager (≈ 47). Geheimraum ≈ 360. Hauskiste ≈ 24. | 06, 01b | mit GD-01 ausgleichen |
+
+## 4. Abnahmen des Game Designers (Board, Spalte „Abnahme durch“)
+
+Geprüft am 7.12. durch Lesen von Code und Zahlen gegen das Masterdokument und durch die Testberichte, nicht durch Spielen am PC. Die Spielprobe bleibt beim Beta-Tester.
+„Abgenommen“ heißt: Regeln und Zahlen passen zum Master. „Mit Auflage“ heißt: Abnahme gilt, der genannte Befund wird als eigener Punkt nachgezogen.
+
+| Board | Ergebnis | Begründung |
+|---|---|---|
+| M1-05 Versorgung, Zustände, Tod | mit Auflage GD-03, GD-04 | Gesundheit/Ausdauer aktuell und maximal getrennt, Hunger 2 Tage, Durst 1,5 Tage, Blutung, Bruch, Verstauchung, Erschöpfung, Ruhr, Infektion mit Quelle, Restzeit, Stapelregel, Behandlung. Satt jetzt wirksam (R-V4). |
+| M1-06 Ortszombies nach Dichte | abgenommen | Zielbereiche exakt nach 10a (Wildnis 5–15 … Innenstadt 200–300). |
+| M1-07 Wanderhorden | abgenommen | Klassen 40–79/80–149/150–249/250–400 mit 55/30/12/3 %, Abstand 6–24 Spielstunden nach 10b. |
+| M4-01 Herstellung und Wissen | abgenommen | Hand im Rucksack, Bauteile nur an Stationen, Schmiedebestand, Brennstoff. Kochfehler behoben (R-V3). Wissen siehe GD-04. |
+| M4-02 Bauen | abgenommen | Kosten je Material steigen Holz < Blech < Beton, Aufwerten und Rückbau stimmig. Bauteile jetzt handelbar (R-H2). |
+| M4-03 Versorgung (Infektion, Graben) | abgenommen | Infektion 0→100 % in 30 min, +8 je Biss, Antibiotika −60, ab 50 % weniger Ausdauer. |
+| M4-04 Gegenstände und Tod | mit Auflage GD-04 | Qualität 1–6 mit Faktor 0,93–1,30, Verschleiß nach Haltbarkeit, Rucksack an der Todesstelle. Erfahrungsmalus fehlt mangels Erfahrung. |
+| M5-01 Händler | abgenommen | Öffnungszeit, Schutzgebiet, Ankaufsgrenze 120 + 80 × Stufe, Bestandswechsel 3 Tage. Grundwerte vervollständigt (R-H1–R-H3). |
+| M5-02 Händlerruf und Vermittlung | abgenommen | Rufstufen 0/3/8/15/25, je Stufe 4 %, doppelte Marken bei Händleraufträgen. |
+| M5-03 Automaten | abgenommen | 40 % über Grundwert, kein Ankauf, nie aufgefüllt. |
+| M5-04 Schatzkarten, Herausforderungen | abgenommen | Karte als seltene Beute in Haus, Schlafzimmer, Keller, Bunker. |
+| M5-05 Blutmond | abgenommen | 7 ± 1 Tage, 22–4 Uhr, Budget 12 + 3 × Gruppenstufe, gleichzeitig 8 + Stufe/2 (max. 64). Feinabstimmung im Beta. |
+| M2-03 Bunkerstufen 1–3 | mit Auflage GD-06 | Räume mit eigener Beute, Pflichtfund Sicherung vor der Stromsperre. |
+| M2-04 Verborgene Zugänge | abgenommen | aus Spielsicht keine Einwände. |
+| M2-05 Hinweise | abgenommen | aus Spielsicht keine Einwände. |
+| M2-06 Stufe 3 Strom | abgenommen | Sicherung als Pflichtfund vor der Sperre (R-L1 geprüft). |
+| M2-10 Stollen | abgenommen | aus Spielsicht keine Einwände. |
+| M2-13 Aufträge am Aushang | abgenommen | Belohnungswahl jetzt gleichwertig (R-B1). |
+| M2-15 Aufträge an Gebäudearten | abgenommen | Stufen nach 09a exakt (Hütte/Wohnhaus/Raststätte 1, Hof/Scheune 2, Rest 3, Kleinstadt +1, Stadt 4, Kern 6, Ruine +1; Bunker 2/3/5/6), Wächter 3/5/8/12/18/26, Zähigkeit 1/1/1,2/1,4/1,7/2. |
+| M2-16 Weitere Auftragsvariationen | abgenommen | Eil- und Kombiaufträge nach 09b. |
+| M2-20a Innenräume Teil 2a | mit Auflage GD-01 | Küche, Schlafzimmer, Lager, Werkstatt haben eigene Beute; Wohnen, Laden, Halle, Gastraum noch nicht. |
+| M2-20b Keller, Obergeschoss | abgenommen | Kellerbeute eigene Tabelle. |
+| M2-21 Bunkerstufen 4 und 5 | mit Auflage GD-06 | Labor, Archiv, Geheimraum mit Forschungsunterlagen; Geheimraum deutlich am ergiebigsten (gewollt). |
+| M2-22 Straßennetz | abgenommen | aus Spielsicht keine Einwände. |
+| M2-23 Ortsaufbau | abgenommen | aus Spielsicht keine Einwände. |
+| M2-26 Gewässer | abgenommen | Teich 50 %, Brunnen 33 % Ruhr, Abkochen mit Kochtopf (R-V2). |
+| M2-27a Abbau | abgenommen | Holz je Werkzeug 100/60/35 %, Werkstoff je Material, höchstens 12 je Teil. |
+| M2-14, M3-01 … M3-06 | noch nichts abzunehmen | Status „geplant“. |

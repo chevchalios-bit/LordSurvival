@@ -485,7 +485,7 @@ public partial class Player : CharacterBody3D
         Inv.Add("leere_flasche", 1);
         bool pond = id == "teichwasser";
         string name = pond ? "Teichwasser" : "Brunnenwasser";
-        float gain = pond ? 25f : 30f;
+        float gain = Survival.Nutrition[id].water;
         Surv.Water = MathF.Min(100, Surv.Water + gain);
         if (GD.Randf() < (pond ? 0.5f : 0.33f)) { Surv.Add(EffectType.Dysentery, 240f, pond ? "Teichwasser" : "ungefiltertes Wasser", 1); Message?.Invoke($"{name} getrunken. Der Magen rebelliert: Ruhr."); }
         else Message?.Invoke($"{name} getrunken. Durst +{gain:0}. Abkochen am Lagerfeuer wäre sicherer.");
@@ -553,15 +553,15 @@ public partial class Player : CharacterBody3D
         switch (id)
         {
             case "eintopf":
-                if (Inv.Take("eintopf")) { Surv.Food = MathF.Min(100, Surv.Food + 60); Surv.Water = MathF.Min(100, Surv.Water + 15); Message?.Invoke("Eintopf gegessen. Hunger +60, Durst +15."); }
+                if (Inv.Take("eintopf")) { Surv.Food = MathF.Min(100, Surv.Food + Survival.Nutrition["eintopf"].food); Surv.Water = MathF.Min(100, Surv.Water + Survival.Nutrition["eintopf"].water); Surv.Add(EffectType.WellFed, Survival.WellFedSeconds, "Eintopf", 1); Message?.Invoke("Eintopf gegessen. Hunger +60, Durst +15, satt."); }
                 else Message?.Invoke("Kein Eintopf dabei.");
                 break;
             case "konserve":
-                if (Inv.Take("konserve")) { Surv.Food = MathF.Min(100, Surv.Food + 35); Message?.Invoke("Konserve gegessen. Hunger +35."); }
+                if (Inv.Take("konserve")) { Surv.Food = MathF.Min(100, Surv.Food + Survival.Nutrition["konserve"].food); Message?.Invoke("Konserve gegessen. Hunger +35."); }
                 else Message?.Invoke("Keine Konserve dabei.");
                 break;
             case "wasser":
-                if (Inv.Take("wasser")) { Inv.Add("leere_flasche", 1); Surv.Water = MathF.Min(100, Surv.Water + 40); Message?.Invoke("Wasser getrunken. Durst +40."); }
+                if (Inv.Take("wasser")) { Inv.Add("leere_flasche", 1); Surv.Water = MathF.Min(100, Surv.Water + Survival.Nutrition["wasser"].water); Message?.Invoke("Wasser getrunken. Durst +40."); }
                 else Message?.Invoke("Kein Wasser dabei.");
                 break;
             case "brunnenwasser":
