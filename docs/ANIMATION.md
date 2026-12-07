@@ -62,21 +62,20 @@ Lord 7.12. 06:58: Waffen vorerst ohne Priorität (A1 geparkt, Board ANI-A1). Jet
 
 Ausgangslage: Figur v2.1 (`lordsurvival/assets/spieler/v2_1/spieler.glb`, 1,80 m) mit 31 Quaternius-Clips (CC0, 30 fps). Im Spiel gibt es noch keinen sichtbaren Spielerkörper.
 
-Messung (Werkzeug `tools/animation/fusstempo.py`): Standfuß im Bodenkontakt, 8 Unterbilder je Bild, Ausgleichsgerade über das Kontaktfenster (Ballknochen, Schwelle 3 cm über Tiefstpunkt). Der Rest zur Geraden zeigt, wie sauber der Fuß steht.
+Messung (Werkzeug `tools/animation/fusstempo.py`): Standfuß im Bodenkontakt, 8 Unterbilder je Bild, Ausgleichsgerade über das Kontaktfenster (Schwelle 1–3 cm über Tiefstpunkt). FALLE: Blender importiert glTF mit 24 Bildern/s (Szenen-Standard). Das Werkzeug rechnet mit der Szenen-Bildrate, eine feste 30 macht alle Tempi 25 % zu hoch (so geschehen in der ersten Fassung dieser Tabelle, 7.12.).
 
-| Clip | Tempo der Vorlage | Bodenkontakt je Fuß | passt zu Spieltempo | Abspielfaktor |
-|---|---|---|---|---|
-| gehen | 1,37–1,48 m/s (Rest 5 mm) | 25 % | keins (Spiel „gehen“ 4,4 m/s) | 3,1 → unbrauchbar |
-| laufen | 7,4–7,9 m/s (Rest 11–18 mm) | nur 15 %, Fuß tippt kaum auf | Sprint 7,2 m/s | 0,96 ✓ |
-| sprinten | 10,3–11,6 m/s, Fersenknochen unruhig | 4–16 % | keins | 0,7 → wirkt zäh |
-| ducken_gehen | 0,9–1,1 m/s (Rest 5–29 mm) | 33 % | Ducken 2,2 m/s | ≈2,1 → rutscht |
+| Clip (v2.1) | entspricht UAL | Tempo der Vorlage | Bodenkontakt | Spieltempo | Abspielfaktor |
+|---|---|---|---|---|---|
+| gehen | Walk_Loop | 1,1–1,2 m/s | 25 % | – | – |
+| laufen | Jog_Fwd_Loop | ≈6,0 m/s (Kontaktmoment) | 9–15 % | gehen 4,4 m/s | ≈0,75–1,0, per Tafel festlegen |
+| sprinten | Sprint_Loop | ≈8,5–9 m/s | 4–14 % | Sprint 7,2 m/s | ≈0,8 |
+| ducken_gehen | Crouch_Fwd_Loop | 0,7–0,9 m/s | 35–50 % | Ducken (Game Design) | 1,3 m/s → 1,6 rutscht; ≤1,0 m/s → ≤1,3 ✓ |
 
 Folgerung:
-- Sprint 7,2 m/s = Clip `laufen` mit Faktor 0,96. Der Clip `sprinten` ist für das Spiel zu schnell und bleibt außen vor.
-- Für das Spieltempo 4,4 m/s gibt es keinen passenden Clip. Das ist Joggen, die Quaternius-Clips springen von 1,4 auf 7,5 m/s. Ein Jog-Clip (≈4–5 m/s) aus einer Gratisquelle fehlt.
-- Ducken: Game Design senkt das Ducktempo auf 1,3 m/s (Regel R-S1, 7.12.). Damit läuft `ducken_gehen` mit Faktor ≈1,25 (Grenze 1,3) ✓.
-- Seitwärts- und Rückwärtsclips fehlen ganz.
-- Die Füße der Laufclips stehen nur kurz am Boden. In der Ich-Sicht fällt das kaum auf, für Fremdansichten (Tafeln, später Mehrspieler) wäre Fuß-IK nötig.
+- Die Quaternius-Bibliothek (UAL 1+2 Standard, CC0, `animation_quellen/quaternius_ual/`) bringt keine neuen Fortbewegungsclips: `laufen` ist schon Jog_Fwd_Loop, `sprinten` Sprint_Loop. Seitwärts/rückwärts fehlen in der Gratisfassung.
+- Jog und Sprint haben kaum Bodenkontakt. Ihr Tempo hängt davon ab, ob man den Kontaktmoment (≈6 m/s) oder die natürliche Schrittfrequenz anpeilt. Festlegung über die Tafel und im Spiel (Ich-Sicht nach unten).
+- Ducktempo: Game Design hatte 1,3 m/s auf Basis der falschen ersten Zahl gesetzt, Korrektur ist gemeldet.
+- Seitwärts/rückwärts: aus den Vorwärtsclips ableiten (Rumpf entgegendrehen, Beine 90°/180° gedreht, Rückwärts = Clip rückwärts abgespielt mit Fuß-IK) oder Gratisquelle (Mixamo braucht ein Adobe-Konto, nur mit Lords Okay).
 
 Reihenfolge:
 1. Fortbewegung abnehmen: Tafel je Clip (8 Phasen, vorn/seitlich) und Fußrutschen ≤5 % beim Spieltempo; fehlende Richtungen (seitwärts, rückwärts) aus Gratisquellen.
