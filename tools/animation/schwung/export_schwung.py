@@ -27,7 +27,18 @@ bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_animation_mo
 alle = {}
 for bl in BLS:
     for j in glob.glob(bl.replace('.blend', '_*.json')):
-        J = json.load(open(j)); alle[J['clip']] = J
+        J = json.load(open(j))
+        v = J['spitze_m_s']; fps = J['fps']; tb = J['treffer_bild']; n = len(v)
+        an = next((i for i in range(1, n) if v[i] > 0.5), 0)
+        dz = next((i for i in range(tb + 1, n) if v[i] < 0.3 * max(v)), n - 1)
+        ende = max((i for i in range(n) if v[i] > 0.5), default=n - 1)
+        J['phasen_s'] = dict(ruhe=0.0, ausholen_beginn=round(an / fps, 3), treffer=J['treffer_s'], durchziehen_ende=round(dz / fps, 3),
+                             ruecklauf_ende=round(min(ende + 1, n - 1) / fps, 3), clip_ende=J['dauer_s'])
+        beide = 'mitte_l' in J['bahn'][0]
+        J['ueberblendung_s'] = dict(ein=0.08, aus=0.12, hinweis='Vorschlag: in den Clip ab Ruhepose des WeaponRig 0,08 s überblenden, am Ende 0,12 s zurück')
+        J['griff_ik'] = dict(r=[0.0, J['dauer_s']], l=[0.0, J['dauer_s']] if beide else None,
+                             hinweis='Griff-IK hält nur den Stiel in der Hand (Finger/Griffrahmen), Arme laufen 1:1 aus dem Clip; links nur beim Beidhänder')
+        alle[J['clip']] = J
 json.dump(dict(_info='Ego-Schwungclips Nahkampf auf LS-Mensch v2.1, 60 fps. Je Clip: dauer_s, treffer_s (Spitze am schnellsten), '
                      'bahn je Bild im Godot-Kameraraum (x rechts, y oben, -z vorn, Ursprung Auge): mitte/achse = Stielrahmen der rechten Hand, '
                      'spitze, handgelenk (beidhändig zusätzlich mitte_l/handgelenk_l). Waffe im Griffrahmen der rechten Hand wie ego_nahkampf.glb (griffe stiel_r).',

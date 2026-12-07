@@ -1271,7 +1271,28 @@
      "handgelenk_grad": 10.0,
      "handgelenk_grad_netto": 2.0
     }
-   ]
+   ],
+   "phasen_s": {
+    "ruhe": 0.0,
+    "ausholen_beginn": 0.05,
+    "treffer": 0.233,
+    "durchziehen_ende": 0.25,
+    "ruecklauf_ende": 0.683,
+    "clip_ende": 0.7
+   },
+   "ueberblendung_s": {
+    "ein": 0.08,
+    "aus": 0.12,
+    "hinweis": "Vorschlag: in den Clip ab Ruhepose des WeaponRig 0,08 s überblenden, am Ende 0,12 s zurück"
+   },
+   "griff_ik": {
+    "r": [
+     0.0,
+     0.7
+    ],
+    "l": null,
+    "hinweis": "Griff-IK hält nur den Stiel in der Hand (Finger/Griffrahmen), Arme laufen 1:1 aus dem Clip; links nur beim Beidhänder"
+   }
   },
   "ego_schwung_schraeg": {
    "clip": "ego_schwung_schraeg",
@@ -2483,7 +2504,28 @@
      "handgelenk_grad": 10.0,
      "handgelenk_grad_netto": 2.0
     }
-   ]
+   ],
+   "phasen_s": {
+    "ruhe": 0.0,
+    "ausholen_beginn": 0.05,
+    "treffer": 0.233,
+    "durchziehen_ende": 0.25,
+    "ruecklauf_ende": 0.65,
+    "clip_ende": 0.667
+   },
+   "ueberblendung_s": {
+    "ein": 0.08,
+    "aus": 0.12,
+    "hinweis": "Vorschlag: in den Clip ab Ruhepose des WeaponRig 0,08 s überblenden, am Ende 0,12 s zurück"
+   },
+   "griff_ik": {
+    "r": [
+     0.0,
+     0.667
+    ],
+    "l": null,
+    "hinweis": "Griff-IK hält nur den Stiel in der Hand (Finger/Griffrahmen), Arme laufen 1:1 aus dem Clip; links nur beim Beidhänder"
+   }
   },
   "ego_schwung_beidhaendig": {
    "clip": "ego_schwung_beidhaendig",
@@ -5400,7 +5442,31 @@
      "handgelenk_grad_netto_r": 0.5,
      "handgelenk_grad_netto_l": 11.5
     }
-   ]
+   ],
+   "phasen_s": {
+    "ruhe": 0.0,
+    "ausholen_beginn": 0.017,
+    "treffer": 0.683,
+    "durchziehen_ende": 0.733,
+    "ruecklauf_ende": 0.95,
+    "clip_ende": 0.95
+   },
+   "ueberblendung_s": {
+    "ein": 0.08,
+    "aus": 0.12,
+    "hinweis": "Vorschlag: in den Clip ab Ruhepose des WeaponRig 0,08 s überblenden, am Ende 0,12 s zurück"
+   },
+   "griff_ik": {
+    "r": [
+     0.0,
+     0.95
+    ],
+    "l": [
+     0.0,
+     0.95
+    ],
+    "hinweis": "Griff-IK hält nur den Stiel in der Hand (Finger/Griffrahmen), Arme laufen 1:1 aus dem Clip; links nur beim Beidhänder"
+   }
   }
  }
 }
