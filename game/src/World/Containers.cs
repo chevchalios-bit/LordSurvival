@@ -53,7 +53,7 @@ public sealed class Containers
         if (_loot.TryGetValue(info.Id, out var box)) return box;
         box = new Inventory();
         int q = LootQuality(info);
-        foreach (var (k, v) in Inventory.RollLoot(info.Seed, info.Table)) box.Add(k, v, q);
+        foreach (var (k, v) in Inventory.RollLoot(info.Seed, info.Table, info.State)) box.Add(k, v, q);
         _loot[info.Id] = box;
         return box;
     }

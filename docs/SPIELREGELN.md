@@ -16,6 +16,8 @@ Alle Zahlen sind Startwerte für die Balance und werden im Beta-Test angepasst (
 | R-V3 | Kochen am Lagerfeuer bringt 0 bis 40 % mehr Nährwert (Hunger + Durst) als die Zutaten. | `Survival.Nutrition`, Rezepte `eintopf`, `braten` | Regel R-V3 |
 | R-V4 | Warme Mahlzeit (Eintopf) macht 10 Minuten „satt“: Heilung × 1,5 (Master 02: zeitlich verteilte Nahrungseffekte). | `Survival.WellFedSeconds`, `Player.Use` | Regel R-V4 |
 | R-L1 | Beutetabellen nennen nur bekannte Gegenstände mit Grundwert (außer Tauschmarken). | `Inventory.RollLoot` | Regel R-L1 |
+| R-L2 | Beutetabellen stehen als Daten in `game/data/beute.json` (ins Programm eingebettet). Ohne Zustand würfelt eine Kiste genau wie die frühere Fassung im Code. | `Actors/LootData.cs` | Regel R-L2 |
+| R-L3 | Der Gebäudezustand ändert die Beute: gut erhalten (fluchtartig verlassen) +1 Wurf, weniger „nichts“, mehr Vorrat und Arznei; zerstört mehr Werkstoff, weniger Vorrat; völlig zerstört −1 Wurf, vor allem Werkstoff. Pflichtfunde bleiben immer. Heute: Häuser ohne Ruine = gut erhalten, Ruinen = zerstört, Bunker = normal; „völlig zerstört“ sobald der Generator es liefert. | `beute.json` „zustaende“, `ContainerInfo.State` | Regel R-L3 |
 
 ### Nährwerte (eine Quelle: `Survival.Nutrition`)
 
@@ -50,8 +52,8 @@ Alle Zahlen sind Startwerte für die Balance und werden im Beta-Test angepasst (
 
 | Kennung | Prio | Befund | Master | Nächster Schritt |
 |---|---|---|---|---|
-| GD-01 | P1 | Beute kennt keine Gebäudezustände (gut erhalten, zerstört, völlig zerstört), keine Beutestufe getrennt von der Gegnerstufe, keine Qualitätsbereiche je Tabelle (Qualität kommt nur aus dem Kistenseed), keine Wiederauffüllung und keine Suchzeit. Räume Wohnen, Laden, Halle und Gastraum haben keine eigene Tabelle. | 06 Beute, Lord 6.12. (Zustände) | Beutetabellen als Daten mit Raum × POI-Art × Zustand, eigener Schritt |
-| GD-02 | P1 | Werte stehen im C#-Code verteilt (Inventory, Crafting, Traders, Quests, Player). | 06/08/09 „datengetrieben“ | Datendateien unter `game/data/`, Lader, Gleichheitstest |
+| GD-01 | P1 | Teilweise erledigt: Zustände wirken (R-L2, R-L3). Offen: „völlig zerstört“ liefert der Generator noch nicht, keine Beutestufe getrennt von der Gegnerstufe, keine Qualitätsbereiche je Tabelle (Qualität kommt nur aus dem Kistenseed), keine Wiederauffüllung und keine Suchzeit. Räume Wohnen, Halle und Gastraum haben keine eigene Tabelle (Gastraum nutzt Küche). | 06 Beute, Lord 6.12. (Zustände) | Raumtabellen mit Welt-/POI-Thread abstimmen, Beutestufe |
+| GD-02 | P1 | Beute ist jetzt Daten (R-L2). Übrige Werte stehen noch im C#-Code verteilt (Inventory, Crafting, Traders, Quests, Player). | 06/08/09 „datengetrieben“ | Datendateien unter `game/data/`, Lader, Gleichheitstest |
 | GD-03 | P2 | Zustände Umweltbelastung (Hitze/Kälte) und Rückfall fehlen. | 02 Zustände | nach Wetter-Temperatur (Welt-Designer) |
 | GD-04 | P2 | Fortschritt kennt nur drei Wissenseinträge (Schmieden durch Übung, Arznei und Elektrik durch Forschungsunterlagen), keine Erfahrung, keine Stufen, kein Erfahrungsmalus beim Tod. | 07, 02 Tod | Fortschrittsplan als eigener Vorschlag an Lord |
 | GD-05 | P2 | Machete und Stahlrohr kommen in keiner Beutetabelle vor. Werkstoffe Nägel, Bretter, Blech, Holzkohle, Lehm, Zement kommen nie als Beute. | 06 Beute | mit GD-01 |
@@ -92,3 +94,14 @@ Geprüft am 7.12. durch Lesen von Code und Zahlen gegen das Masterdokument und d
 | M2-26 Gewässer | abgenommen | Teich 50 %, Brunnen 33 % Ruhr, Abkochen mit Kochtopf (R-V2). |
 | M2-27a Abbau | abgenommen | Holz je Werkzeug 100/60/35 %, Werkstoff je Material, höchstens 12 je Teil. |
 | M2-14, M3-01 … M3-06 | noch nichts abzunehmen | Status „geplant“. |
+
+## 5. Leistung (Prüfliste P)
+
+Beute wird nur beim ersten Öffnen einer Kiste gewürfelt, nie je Bild. Messung am 7.12. in der Cloud (Release, .NET 8, 200.000 Kisten über 6 Tabellen und alle Zustände):
+
+| Stand | Zeit je Kistenöffnung | Zuweisungen je Kiste |
+|---|---|---|
+| vorher (61bbb7a, Gruppe per LINQ je Eintrag und Ziehung) | 3,09 µs | 1.937 B |
+| nachher (Wörterbuch id → Gruppe, Gewichte je Tabelle und Zustand vorab, Summe einmal) | 0,50 µs | 245 B (Ergebnis-Wörterbuch und Zufallsgenerator) |
+
+Die Würfelfolge ist gleich geblieben, R-L2 vergleicht weiterhin 8.500 Kisten mit der alten Fassung. Die Beutedatei wird einmal beim ersten Zugriff geladen (eingebettete Ressource, keine Dateizugriffe im Spiel).
