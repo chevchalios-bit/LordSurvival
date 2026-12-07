@@ -5,6 +5,7 @@ import bpy, sys, os, json, math
 from mathutils import Vector, Matrix
 a = sys.argv[sys.argv.index('--') + 1:]
 bpy.ops.wm.open_mainfile(filepath=a[0]); OUT = a[1]; os.makedirs(OUT, exist_ok=True)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from naht_zu import naht_zu; naht_zu()
 ber = json.load(open(os.path.join(os.path.dirname(a[0]), 'griffe_bericht.json')))['griffe']
 tgt = bpy.data.objects['spieler']
 for o in bpy.data.objects:
@@ -35,9 +36,10 @@ for name, info in ber.items():
     if '_c' in info:
         # Stiel aus dem Clip-Rahmen (relativ zu hand_*) an die gehobene Hand hängen
         c = H @ Vector(info['mitte']); ax = (H.to_3x3() @ Vector(info['achse'])).normalized(); nrm = (H.to_3x3() @ Vector(info['normale'])).normalized()
-        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=info['stiel_radius'], depth=0.40, location=c)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=info['stiel_radius'], depth=float(os.environ.get('STIEL_VORSCHAU_LAENGE', '0.28')), location=c)
         stiel = bpy.context.active_object; stiel.rotation_euler = Vector((0, 0, 1)).rotation_difference(ax).to_euler()
         stiel.data.materials.append(holz); stiel.name = 'stiel'; bpy.ops.object.shade_smooth()
+        for _p in stiel.data.polygons: _p.use_smooth = len(_p.vertices) == 4   # Deckel flach, sonst wirkt das Ende wie ein offenes Rohr
     else:
         P = lambda n: tgt.matrix_world @ tgt.pose.bones[n].head
         Tt = lambda n: tgt.matrix_world @ tgt.pose.bones[n].tail

@@ -411,11 +411,17 @@ def faust_anlegen(M, t, Ft):
         xv = Ft.col[0].normalized()   # zur Zeigefingerseite (Daumenseite der Faust)
         if os.environ.get('DAUMEN_SEITE'):
             # Daumen-Grundglied liegt seitlich am Zeige-Mittelglied an und schließt den Tunnel der Zeigefingerkrümmung
-            ziel_i = cen(f'index_02_{t}') + xv * float(os.environ['DAUMEN_SEITE']) + yv * 0.004
+            ziel_i = cen(f'index_02_{t}') + xv * float(os.environ['DAUMEN_SEITE']) + (zv if os.environ.get('DAUMEN_SEITE_Z') else yv) * float(os.environ.get('DAUMEN_SEITE_Z', '0.004'))
         else:
             ziel_i = (cen(f'index_01_{t}') + yv * 0.012) if os.environ.get('DAUMEN_RICHTUNG', 'z') == 'y' else (cen(f'index_02_{t}') + zv * 0.017)
         e2 = float(os.environ.get('DAUMEN_E2', '0.3')) * (cen(gl[1]) - ziel_i).length * 1000; e3 = (cen(gl[2]) - ziel_m).length * 1000
-        return n * float(os.environ.get('DAUMEN_PAARGEWICHT', '2')) + e2 + 1.5 * e3, n, di, dm
+        # Endglied quer zur Faust (von der Zeigefinger- zur Kleinfingerseite), Winkelabweichung in Grad gewichtet
+        quer = 0.0
+        if os.environ.get('DAUMEN_QUER'):
+            d3 = MM[gl[2]].to_3x3().col[1].normalized()
+            quer = float(os.environ['DAUMEN_QUER']) * math.degrees(d3.angle(-xv))
+        kontakt = float(os.environ.get('DAUMEN_KONTAKT', '0')) * max(0.0, di - 1.0)
+        return n * float(os.environ.get('DAUMEN_PAARGEWICHT', '2')) + e2 + float(os.environ.get('DAUMEN_E3', '1.5')) * e3 + quer + kontakt, n, di, dm
     def setze(M0, p):
         M2 = dict(M0)
         h = M2[gl[0]].translation.copy()
@@ -446,7 +452,7 @@ def faust_anlegen(M, t, Ft):
     import random
     rnd = random.Random(7)   # feste Saat: gleiches Ergebnis bei jedem Lauf
     for _ in range(int(os.environ.get('DAUMEN_PROBEN', '2500'))):
-        q = [round(rnd.uniform(-90, 90)) for _ in range(3)] + [round(rnd.uniform(-5, 60)), round(rnd.uniform(-5, 60))]
+        q = [round(rnd.uniform(-90, 90)) for _ in range(3)] + [round(rnd.uniform(-5, 60)), round(rnd.uniform(-5, min(60.0, float(os.environ.get('DAUMEN_IP_MAX', '90')))))]
         kk = tk(setze(M, q))
         if kk[0] < best[0]: p, best = q, kk
     print('DAUMEN_GITTER', p, best, flush=True)
@@ -459,7 +465,7 @@ def faust_anlegen(M, t, Ft):
             for i in range(5):
                 for sg in (1, -1):
                     q = list(p); q[i] += sg * schritt
-                    if abs(q[i]) > 90 or (i >= 3 and q[i] < -5): continue
+                    if abs(q[i]) > 90 or (i >= 3 and q[i] < -5) or (i == 4 and q[i] > float(os.environ.get('DAUMEN_IP_MAX', '90'))): continue
                     kk = tk(setze(M, q))
                     if kk[0] < best[0] - 0.05: p, best, besser = q, kk, True
     M = setze(M, p)
