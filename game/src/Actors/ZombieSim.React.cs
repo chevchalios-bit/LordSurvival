@@ -94,7 +94,8 @@ public sealed partial class ZombieSim
     /// Trefferreaktion auslösen (nach dem Schaden, nur für lebende Figuren). dir = Schlag-/Schussrichtung in der Welt.
     /// Gibt die gewählte Reaktion zurück. Laufende Reaktionen werden nur von stärkeren abgelöst (Liegen bleibt Liegen).
     /// </summary>
-    public ReactKind Hit(int i, HitZone zone, WoundType w, float damage, Vector3 dir, Random rnd)
+    /// <remarks>wucht = Faktor je Waffe (waffen.json "wucht"), wirkt nur auf die Reaktion, nicht auf den Schaden.</remarks>
+    public ReactKind Hit(int i, HitZone zone, WoundType w, float damage, Vector3 dir, Random rnd, float wucht = 1f)
     {
         if (i < 0 || State[i] == ZState.Free) return ReactKind.None;
         bool crawlBefore = (Maimed[i] & MaimCrawl) != 0;
@@ -102,9 +103,10 @@ public sealed partial class ZombieSim
         var d2 = new Vector2(dir.X, dir.Z);
         if (d2.LengthSquared() < 1e-6f) d2 = new Vector2(MathF.Sin(Heading[i]), MathF.Cos(Heading[i])) * -1f;
         d2 = d2.Normalized();
-        float imp = Impulse(w, damage);
+        float force = damage * MathF.Max(0f, wucht);   // Wucht je Waffe skaliert nur die Reaktion
+        float imp = Impulse(w, force);
         float hpFrac = Math.Clamp(Hp[i] / 100f, 0f, 1f);
-        var kind = Decide(zone, w, damage, hpFrac, (float)rnd.NextDouble());
+        var kind = Decide(zone, w, force, hpFrac, (float)rnd.NextDouble());
         // Bein gerade verloren: fällt immer
         if (!crawlBefore && (Maimed[i] & MaimCrawl) != 0) kind = ReactKind.Down;
 
