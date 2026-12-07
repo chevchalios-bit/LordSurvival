@@ -1,6 +1,6 @@
 # QS-Prüflisten (Selbstprüfung vor Abgabe)
 
-Stand: 6.12.2026, 18:05 Uhr, ergänzt 18:08 (Bild-QS), 18:40 (H Audio), 19:15 (Abschnitt 0 QS-Aufbau), 21:10 (M Maßstab). Gilt für alle Rollen.
+Stand: 6.12.2026, 18:05 Uhr, ergänzt 18:08 (Bild-QS), 18:40 (H Audio), 19:15 (Abschnitt 0 QS-Aufbau), 21:10 (M Maßstab), 7.12. 05:56 (P Leistung). Gilt für alle Rollen.
 
 **Regel:**
 - Jede Abgabe enthält diese Liste, abgehakt als `[x]` oder mit Begründung als `[–]`.
@@ -20,6 +20,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 | Bau-/Welt-QS | „Bauen und Welt streng prüfen“ | C Blöcke und Zerstörung, E Welt, POIs, Möbel und Stationen (Form, Kollision nach Form, 04d) |
 | Code-QS | „Code und Spielablauf streng prüfen“ | G Code, PRs, Tests, Spielstände, Leistung (10d/10e, 143 FPS), Beta-Befunde |
 | Maßstab-Wächter | „Maßstab“ (Lord 6.12. 20:56) | M Maßstab nach v18 04f und docs/MASSSTAB.md |
+| Leistungsprüfer | „Bildrate am Referenz-PC messen und sichern“ (7.12.) | P Leistung, Budget je System (docs/LEISTUNG.md), Messläufe am Referenz-PC |
 
 **Ablauf**
 1. Der Lieferant gibt mit QS_CHECK.md ab. Ohne die Datei geht die Abgabe ungeprüft zurück, das gilt für jede QS gleich.
@@ -126,10 +127,19 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 
 - [ ] Kapitel und Zeile aus Master v18 im Commit genannt.
 - [ ] Tests grün, neuer Test für die neue Funktion.
-- [ ] Optimierung nur mit Beleg (10e, Z.727). Unbelegte Optimierungen standardmäßig aus.
+- [ ] Optimierung nur mit Beleg (10e, Z.727). Unbelegte Optimierungen standardmäßig aus. Seit 7.12.: jede Abgabe sucht aktiv nach qualitätsneutralen Optimierungen und belegt sie (Liste P).
 - [ ] Board-Eintrag mit Status.
 - [ ] Keine gesperrten Teile in main (QS-Status im Katalog bzw. Bericht prüfen).
 - [ ] M3 erst nach PC-Abnahme. PC-Läufe nur mit Lords Freigabe.
+
+## P. Leistung (Lord 7.12. 05:54) – Pflicht für jede Abgabe
+Lord: „weiterhin alles möglichst gut optimieren was nur geht, solange es keine Qualität kostet“ – „Immer mit maximaler Performance im Hinterkopf“. Gilt für alle Rollen und jede Arbeit (Code, Modelle, Texturen, Shader, Licht, VFX, Animation, Audio, Welt, POI, UI).
+- [ ] QS_CHECK hat einen Abschnitt „Leistung“: Was ist optimiert (LOD, Culling, Instancing/MultiMesh, Draw Calls, Atlas/Texturgröße, Shader-Varianten, Speicher, Zuweisungen pro Bild, Streaming/Laden), mit Zahlen vorher/nachher oder Begründung, warum nichts nötig ist.
+- [ ] Kosten im Budget nach docs/LEISTUNG.md bzw. OPTIK_BUDGET.md (143 echte FPS, ≈6,99 ms); Anteil des eigenen Systems genannt.
+- [ ] Keine Optimierung mit sichtbarem Qualitätsverlust: Vorher/Nachher-Spielbild bei jeder Optik-Optimierung. Polygone reduzieren bleibt letztes Mittel (Lord 6.12. 16:28).
+- [ ] Code: keine Zuweisungen pro Bild im Spielablauf (GC-Spitzen, LP-1), teure Arbeit gestaffelt oder im Hintergrund, Messwert aus dem Messlauf oder Test.
+- Gilt für Abgaben ab 7.12. 06:00 Uhr; laufende Runden liefern den Abschnitt als P2 nach.
+- Fehlt der Abschnitt „Leistung“: UNGEPRÜFT zurück. Budget überschritten ohne Freigabe des Leistungsprüfers: P1. Offensichtliche, qualitätsneutrale Optimierung ausgelassen: P2.
 
 ## M. Maßstab (Lord 6.12. 20:56, v18 04f, docs/MASSSTAB.md) – Pflicht
 Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, Figur, Waffe oder Ego-Animation.
