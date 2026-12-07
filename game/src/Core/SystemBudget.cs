@@ -33,7 +33,16 @@ public sealed class SystemBudget
 
     public SystemBudget() { for (int k = 0; k < Count; k++) _v[k] = new List<float>(16384); }
 
-    public void Clear() { foreach (var l in _v) l.Clear(); }
+    /// <summary>Leeren und Platz für den ganzen Lauf vorab belegen, damit die Listen während der Messung nicht wachsen (sonst verfälscht das alloc_kb).</summary>
+    public void Clear(int expectedFrames = 0)
+    {
+        foreach (var l in _v) { l.Clear(); if (expectedFrames > 0) l.EnsureCapacity(expectedFrames); }
+    }
+
+    /// <summary>Vorab belegte Bilder je Lauf: 300 FPS als obere Grenze (gemessen 7.12.: Ø 202, Kurzprobe 224) plus 10 % Puffer.</summary>
+    public static int FramesFor(double seconds) => (int)Math.Ceiling(seconds * 300 * 1.1) + 64;
+
+    public int Capacity => _v[0].Capacity;
 
     /// <param name="physSkriptMs">Main._PhysicsProcess mit Stoppuhr, enthält die KI.</param>
     /// <param name="logikMs">Main._Process mit Stoppuhr (eigene Messung; der Godot-Monitor TimeProcess misst das ganze Bild samt Warten und taugt dafür nicht).</param>
