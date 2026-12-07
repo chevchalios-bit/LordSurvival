@@ -301,13 +301,33 @@ print('Stützhand Lage', best[1], 'Kosten', round(best[0], 4))
 M = best[2]
 if _os.environ.get('NURSUCHE'): raise SystemExit(0)
 # Finger umgreifen: gliedweise beugen bis Kontakt (Waffe oder Schusshand), Daumen an den Rahmen
+def gelenk_straf(MM, gl):
+    """Gelenkgrenzen Finger (Bild-QS R4: Finger standen hoch): Spreizen <= 15°, nur zur Handfläche beugen, je Gelenk <= 105°."""
+    xh = (MM['index_01_l'].translation - MM['pinky_01_l'].translation).normalized()
+    yh = (MM['middle_01_l'].translation - MM['hand_l'].translation).normalized()
+    npalm = palm_n(MM).normalized() * PALM_S
+    sg = 1 if xh.cross(yh).dot(npalm) > 0 else -1
+    st = 0.0; dp = yh
+    for g in gl:
+        d = MM[g].to_3x3().col[1].normalized()
+        if g.endswith('_01_l'):
+            abd = math.degrees(math.asin(max(-1, min(1, d.dot(xh)))))
+            st += max(0.0, abs(abd) - 15) ** 2
+        nloc = xh.cross(dp).normalized() * sg
+        if d.dot(nloc) < -0.17: st += (math.degrees(math.asin(min(1, -d.dot(nloc)))) - 10) ** 2   # Überstreckung
+        ang = math.degrees(dp.angle(d))
+        st += max(0.0, ang - 105) ** 2
+        dp = d
+    return st * 0.002
+
+
 for f in ('index', 'middle', 'ring', 'pinky'):
     gl = [f'{f}_0{i}_l' for i in (1, 2, 3)]
     def k_f(MM, gl=gl, f=f):
         t = max(tiefe(bvh, MM, PR[(f, 'l')]), tiefe(rh, MM, PR[(f, 'l')]))
         d = min(abstand(bvh, MM, SPITZE[(f, 'l')]), abstand(rh, MM, SPITZE[(f, 'l')]))
         z = (spitze(MM, f + '_03_l') - FZIEL[f]).length
-        return 2000 * t + 40 * max(0.0, d - 0.0015) + 8 * z
+        return 2000 * t + 40 * max(0.0, d - 0.0015) + 8 * z + gelenk_straf(MM, gl)
     M, c = abstieg(M, gl, k_f, lambda MM, j, gl=gl: [MM[gl[j]].to_3x3().col[0]] + ([MM[gl[j]].to_3x3().col[2]] if j == 0 else []), schritte=(10, 5, 2))
     print('Finger', f, 'Kosten', round(c, 4), 'Ziel-Abstand mm', round((spitze(M, f + '_03_l') - FZIEL[f]).length * 1000, 1))
 TL = ['thumb_01_l', 'thumb_02_l', 'thumb_03_l']
@@ -328,7 +348,7 @@ for _wa in range(-75, 76, 15):
             Mc = dreh(Mb, TL, 1, Mb[TL[1]].to_3x3().col[0], c1)
             for c2 in (-20, 0, 20, 40):
                 Md = dreh(Mc, TL, 2, Mc[TL[2]].to_3x3().col[0], c2)
-                if (spitze(Md, 'thumb_03_l') - T_L).length > 0.06: continue
+                if (spitze(Md, 'thumb_03_l') - T_L).length > 0.09: continue
                 kk = k_dl(Md)
                 if kk < _best[0]: _best = (kk, Md)
 M = _best[1]
@@ -337,7 +357,7 @@ print('Daumen links Kosten', round(c, 4), 'Ziel-Abstand mm', round((spitze(M, 't
 if _os.environ.get('DEBUG'):
     print('DL ziel', fr(T_L), 'spitze', fr(spitze(M, 'thumb_03_l')), 'basis', fr(M['thumb_01_l'].translation), 'tiefe_mm',
           round(1000 * max(tiefe(bvh, M, PR[('thumb', 'l')]), tiefe(rh, M, PR[('thumb', 'l')])), 2))
-    for f in ('index', 'middle', 'ring', 'pinky'): print('LF', f, fr(spitze(M, f + '_03_l')), 'ziel', fr(FZIEL[f]))
+    for f in ('index', 'middle', 'ring', 'pinky'): print('LF', f, fr(spitze(M, f + '_03_l')), 'ziel', fr(FZIEL[f]), 'gelenk', round(gelenk_straf(M, [f'{f}_0{i}_l' for i in (1, 2, 3)]), 3))
 if _os.environ.get('NURENTWURF'): raise SystemExit(0)
 
 # Entwurf im Waffenrahmen speichern (ohne Skalierung)
