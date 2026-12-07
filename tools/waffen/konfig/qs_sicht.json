@@ -922,5 +922,47 @@
    true,
    "Gemessen im Anschlagbild: links 53 / rechts 50, Schattenseite 94 %."
   ]
+ },
+ "revolver357": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahlregel TA 6.12.: Rahmen dunkel brüniert (Seite 36/38/42, B/G 1,09), Trommel Edelstahl wie S&W 627, kein Chrom."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "3 Anbauteile einzeln montiert (Schiene oben, Rotpunkt, Lampe)."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Korn mit Goldperle mittig in der Kimme, Oberkante bündig (kimme_korn_nah.png). Kimme-Marker korrigiert: Konfigwerte sind vor Skala 0,8954."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
  }
 }

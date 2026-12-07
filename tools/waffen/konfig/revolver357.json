@@ -210,12 +210,12 @@
   ],
   "Visier_Kimme": [
    0.0,
-   0.1108,
+   0.1162,
    0.0358
   ],
   "Visier_Korn": [
    0.0,
-   0.1176,
+   0.1179,
    0.2152
   ],
   "Visier_Rotpunkt_Punkt": [
@@ -325,5 +325,31 @@
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
  "skala": 0.8954,
- "hinweis_skala": "Waffen-Designer 6.12.: Vorbild S&W 627 (.357, 8 Schuss), Bezug Trommeldurchmesser 44,5 mm; im Modell 49,7 mm -> Faktor 0,8954. GLB und pos_godot skaliert."
+ "hinweis_skala": "Waffen-Designer 6.12.: Vorbild S&W 627 (.357, 8 Schuss), Bezug Trommeldurchmesser 44,5 mm; im Modell 49,7 mm -> Faktor 0,8954. GLB und pos_godot skaliert.",
+ "drei_mass": {
+  "variante": "S&W Model 627 Performance Center 5 in, 8 Schuss (.357), Faktor 0,8954 (Trommel 44,5 mm)",
+  "baugruppen": [
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Trommelvorderseite",
+    "soll": 0.127,
+    "ist": 0.13,
+    "hinweis": "Herstellerangabe 5 in, https://smith-wesson.com/firearms/performance-center-model-627-1"
+   },
+   {
+    "name": "Gesamt",
+    "mass": "Länge",
+    "soll": 0.267,
+    "ist": 0.27,
+    "hinweis": "S&W-Angabe Gesamtlänge 10,5 in (gleiche Quelle)"
+   },
+   {
+    "name": "Rahmen mit Griff",
+    "mass": "Höhe",
+    "soll": null,
+    "ist": 0.163,
+    "hinweis": "keine Herstellerangabe gefunden; Mod-Gummigriff"
+   }
+  ]
+ }
 }
