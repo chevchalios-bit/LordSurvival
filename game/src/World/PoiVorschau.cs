@@ -37,7 +37,7 @@ public partial class PoiVorschau : Node3D
             pick = w.Settlements.OrderBy(s => s.Type == SettlementType.City ? 1 : 0).ThenBy(s => s.Id)
                 .SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
                 .Where(x => x.b.Kind == kind && x.b.State == state && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
-                .OrderByDescending(x => (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? 2 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen
+                .OrderByDescending(x => (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? 2 : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 8 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen
             if (pick.b != null) { seed = sd; break; }
         }
         if (pick.b == null) { GD.PrintErr($"PoiVorschau: kein {kind} {state}"); return; }
@@ -85,7 +85,7 @@ public partial class PoiVorschau : Node3D
             }
             var sz = pick.b.Footprint.Size; bool quer = MathF.Abs(door.Out.X) > 0.5f;
             var pl = pick.b.Plot.Size;
-            GD.Print($"PoiVorschau Maße: breit {(quer ? sz.Y : sz.X)} tief {(quer ? sz.X : sz.Y)}, mit Veranda/Anbau breit {(quer ? pl.Y : pl.X)} tief {(quer ? pl.X : pl.Y)}, Mitte versetzt {(pick.b.Plot.GetCenter() - c).Rotated(MathF.Atan2(door.Out.X, door.Out.Y))}, Veranda {pick.b.Porch}, Anbau {pick.b.AnnexSide}");
+            GD.Print($"PoiVorschau Maße: breit {(quer ? sz.Y : sz.X)} tief {(quer ? sz.X : sz.Y)}, mit Veranda/Anbau breit {(quer ? pl.Y : pl.X)} tief {(quer ? pl.X : pl.Y)}, Mitte versetzt {(pick.b.Plot.GetCenter() - c).Rotated(MathF.Atan2(door.Out.X, door.Out.Y))}, Veranda {pick.b.Porch}, Anbau {pick.b.AnnexSide}, Garage {pick.b.GarageSide}");
         }
         else root.Position = new Vector3(-lot.GetCenter().X, -p.Yg + Sockel, -lot.GetCenter().Y);   // Boden knapp über der Vorschau-Ebene
         if (p.Cells.Count > 0)
