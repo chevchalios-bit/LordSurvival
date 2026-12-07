@@ -1214,8 +1214,9 @@ public static class TestRunner
         // gültige Statik (gut erhalten ohne entfallene Zellen), Tür und Fenster offen, Boden geschlossen, alter Generator unverändert
         var problems = new List<string>();
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
-        if ((int)PoiBlocks.GableWall < 0 || (int)PoiBlocks.GableTop < 0 || (int)PoiBlocks.WallCorner < 0 || (int)PoiBlocks.RoofPlate < 0) problems.Add("Katalogformen gw_0_8_w/gwf_4_w/wv_em_4/dp_0_8_2 fehlen");
-        int houses = 0, cells = 0, maxCells = 0;
+        if (new[] { PoiBlocks.GableWall, PoiBlocks.GableTop, PoiBlocks.WallCorner, PoiBlocks.RoofPlate, PoiBlocks.WallMid, PoiBlocks.EaveOver, PoiBlocks.Gusset, PoiBlocks.CeilStrip, PoiBlocks.StepHigh, PoiBlocks.StepLow }.Any(x => (int)x < 0))
+            problems.Add("Katalogformen r_0_8_vm/gwf_4_m/wv_em_4/dp_0_8_2/q_r8_r8_m2/dpu_2/dpz_2/q_r8_r4_r2/trf_2_* fehlen");
+        int houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, frames = 0;
         foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
@@ -1242,7 +1243,7 @@ public static class TestRunner
                     foreach (var o in b.Openings)
                     {
                         var c = ((int)MathF.Floor(o.Pos.X), p.Yg + 1, (int)MathF.Floor(o.Pos.Y));
-                        if (p.Cells.ContainsKey(c)) problems.Add($"{id}: {(o.Door ? "Tür" : "Fenster")} zugesetzt");
+                        if (p.Cells.TryGetValue(c, out var oc0) && !(!o.Door && oc0.Part == PoiBlocks.Part.Fenster)) problems.Add($"{id}: {(o.Door ? "Tür" : "Fenster")} zugesetzt");
                         if (o.Door && p.Cells.ContainsKey((c.Item1, p.Yg, c.Item3))) problems.Add($"{id}: Türschwelle zugesetzt");
                         if (!b.Interior.HasPoint(o.Inside)) problems.Add($"{id}: Öffnung führt nicht hinein");
                     }
@@ -1260,9 +1261,31 @@ public static class TestRunner
                                 }
                         if (gaps > 0) problems.Add($"{id}: {gaps} Lücken in der Außenwand");
                         if (b.Kind != BuildingKind.GasStation && !p.Cells.Values.Any(c => c.Shape == BShape.Dachfirst || c.Shape == BShape.Schraege)) problems.Add($"{id}: kein Dach");
+                        // Runde 3 (Bau/Welt-QS, Ober-QS): Traufe mit Dachüberstand und Zwickeln, Wände ¼ m wie die Ecke, Treppe vor hohem Sockel
+                        if (b.Kind != BuildingKind.GasStation)
+                        {
+                            if (!p.Cells.Values.Any(c => c.Shape == PoiBlocks.EaveOver) || !p.Extra.Any(e => e.cell.Shape == PoiBlocks.Gusset)) problems.Add($"{id}: Traufe ohne dpu/dpz");
+                            if (p.Cells.Values.Any(c => c.Part is PoiBlocks.Part.Wand or PoiBlocks.Part.Giebel && c.Shape != PoiBlocks.WallMid)) problems.Add($"{id}: Außenwand nicht ¼ m mittig");
+                        }
+                        // gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda mit Vordach, Anbau, Schornstein, Sprossenfenster
+                        if (b.Kind == BuildingKind.House)
+                        {
+                            wohn++;
+                            if (b.Porch > 0) { porches++; if (!p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Vordach)) problems.Add($"{id}: Veranda ohne Dach"); }
+                            if (b.AnnexSide >= 0) annexes++;
+                            if (p.Cells.Values.Any(c => c.Shape == BShape.Schornstein)) chimneys++;
+                            if (b.Openings.Any(o => !o.Door) && !p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Fenster)) problems.Add($"{id}: Fenster ohne Rahmen");
+                        }
+                        var dr = b.Openings.FirstOrDefault(o => o.Door);
+                        if (dr.Door)
+                        {
+                            var oc = ((int)MathF.Floor(dr.Pos.X + dr.Out.X), (int)MathF.Floor(dr.Pos.Y + dr.Out.Y));
+                            float gh = MathF.Min(MathF.Min(w.Height(oc.Item1, oc.Item2), w.Height(oc.Item1 + 1, oc.Item2)), MathF.Min(w.Height(oc.Item1, oc.Item2 + 1), w.Height(oc.Item1 + 1, oc.Item2 + 1)));
+                            if (p.Yg - gh > 0.35f && !p.Cells.ContainsKey((oc.Item1, p.Yg - 1, oc.Item2))) problems.Add($"{id}: Sockel {p.Yg - gh:0.00} m vor der Tür ohne Stufe");
+                        }
                     }
                     // nur herstellbare Blöcke (QS Bau/Welt): jede Form × Material hat ein Rezept an einer Station
-                    foreach (var cell in p.Cells.Values.Concat(p.Extra.Values))
+                    foreach (var cell in p.Cells.Values.Concat(p.Extra.Select(e => e.cell)))
                         if (!Craft.All.Any(rc => rc.Id == BaseBuilder.ItemOf(cell.Shape, cell.Mat))) { problems.Add($"{id}: {BaseBuilder.ItemOf(cell.Shape, cell.Mat)} ohne Rezept"); break; }
                     // Träger kreisfrei und vorhanden
                     foreach (var c in p.Cells.Keys)
@@ -1306,9 +1329,10 @@ public static class TestRunner
                 if (b.Kind == BuildingKind.GasStation && !(b.Furniture.Any(f => f.Name == "Regal") && b.Furniture.Any(f => f.Name == "Theke"))) problems.Add($"{seed}: Tankstelle ohne Regal/Theke ({string.Join(",", b.Furniture.Select(f => f.Name))}, {b.Size.X:0}×{b.Size.Y:0})");
             }
         }
+        if (wohn > 0 && (porches < wohn * 0.3f || annexes < wohn * 0.1f || chimneys < wohn * 0.9f)) problems.Add($"Gliederung zu selten: {wohn} gut erhaltene Wohnhäuser, {porches} Veranden, {annexes} Anbauten, {chimneys} Schornsteine");
         string dist = string.Join(", ", seen.OrderBy(k => k.Key.Item1).ThenBy(k => k.Key.Item2).Select(k => $"{k.Key.Item1} {k.Key.Item2} {k.Value}"));
         Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", problems.Count == 0,
-            problems.Count == 0 ? $"{houses} Gebäude, Ø {cells / Math.Max(1, houses)} Blöcke (max. {maxCells}); {dist}" : string.Join("; ", problems.Take(12)));
+            problems.Count == 0 ? $"{houses} Gebäude, Ø {cells / Math.Max(1, houses)} Blöcke (max. {maxCells}); gut erhaltene Wohnhäuser {wohn}: {porches} Veranden, {annexes} Anbauten, {chimneys} Schornsteine; {dist}" : string.Join("; ", problems.Take(12)));
     }
 
     private static void BlockLimitTest()

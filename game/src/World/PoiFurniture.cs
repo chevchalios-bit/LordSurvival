@@ -46,11 +46,30 @@ public static class PoiFurniture
                 P(-hl + 0.04f, 0, 0.45f, 0.08f, dep, 0.9f, Mat.Wood);         // Kopfteil
                 break;
             case "Sofa":
-                P(0, 0.05f, 0.22f, len, dep - 0.1f, 0.44f, Mat.Carpet);       // Sitz
-                P(0, -hd + 0.1f, 0.45f, len, 0.2f, 0.9f, Mat.Carpet);         // Lehne
-                P(-hl + 0.1f, 0.05f, 0.33f, 0.2f, dep - 0.1f, 0.66f, Mat.Carpet);
-                P(hl - 0.1f, 0.05f, 0.33f, 0.2f, dep - 0.1f, 0.66f, Mat.Carpet);
+            {
+                // Polstersofa aus Teilen (Bild-QS R2-1: kein glatter Quader): Holzfüße, Sockelrahmen, einzelne Sitz- und Rückenkissen
+                // mit Fugen, Armlehnen mit Auflage. Sitzhöhe 0,45 m, Lehne 0,85 m (Maßstab M-06/7 Days).
+                const float arm = 0.16f, bk = 0.16f;
+                foreach (var su in new[] { -1, 1 }) foreach (var sv in new[] { -1, 1 })
+                    P(su * (hl - 0.08f), sv * (hd - 0.08f), 0.05f, 0.05f, 0.05f, 0.1f, Mat.Wood);           // Füße
+                P(0, 0, 0.18f, len, dep, 0.16f, Mat.Carpet);                                                 // Sockelrahmen
+                P(0, -hd + bk / 2, 0.55f, len, bk, 0.6f, Mat.Carpet);                                    // Rückenrahmen
+                foreach (var su in new[] { -1, 1 })
+                {
+                    P(su * (hl - arm / 2), 0.02f, 0.42f, arm, dep - 0.04f, 0.32f, Mat.Carpet);                 // Armlehne
+                    P(su * (hl - arm / 2), 0.03f, 0.6f, arm + 0.02f, dep - 0.02f, 0.04f, Mat.Wood);           // Auflage
+                }
+                float inner = len - 2 * arm;
+                int n = Math.Max(1, (int)MathF.Round(inner / 0.62f));
+                float cw = inner / n;
+                for (int k = 0; k < n; k++)
+                {
+                    float u = -inner / 2 + cw * (k + 0.5f);
+                    P(u, bk / 2 + 0.01f, 0.335f, cw - 0.025f, dep - bk - 0.04f, 0.15f, Mat.Carpet);       // Sitzkissen
+                    P(u, -hd + bk + 0.08f, 0.68f, cw - 0.03f, 0.14f, 0.42f, Mat.Carpet);                   // Rückenkissen
+                }
                 break;
+            }
             case "Regal":
                 P(-hl + 0.02f, 0, h / 2, 0.04f, dep, h, Mat.Wood); P(hl - 0.02f, 0, h / 2, 0.04f, dep, h, Mat.Wood);
                 P(0, -hd + 0.01f, h / 2, len - 0.08f, 0.02f, h, Mat.Wood);

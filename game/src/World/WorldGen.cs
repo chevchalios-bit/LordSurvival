@@ -28,6 +28,28 @@ public sealed class Building
     public PoiState State;
     /// <summary>Grundstück inklusive Außenanlagen (Tankstelle: Vordach mit Zapfsäulen), sonst leer.</summary>
     public Rect2 Lot;
+    /// <summary>ls-gen-3.0, gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda vor der Tür (Zellen tief, 0 = keine)
+    /// und Anbau mit Pultdach an einer Giebelseite (Seite wie DoorSide, −1 = keiner). Beide liegen im ursprünglichen Bauplatz.</summary>
+    public int Porch, AnnexSide = -1;
+    /// <summary>Grundfläche samt Veranda (mit Stufe) und Anbau: für den Geländeabtrag.</summary>
+    public Rect2 Plot
+    {
+        get
+        {
+            var fp = Footprint;
+            Rect2 Ext(Rect2 r, int side, float n) => side switch
+            {
+                0 => new Rect2(r.Position - new Vector2(0, n), r.Size + new Vector2(0, n)),
+                1 => new Rect2(r.Position, r.Size + new Vector2(n, 0)),
+                2 => new Rect2(r.Position, r.Size + new Vector2(0, n)),
+                3 => new Rect2(r.Position - new Vector2(n, 0), r.Size + new Vector2(n, 0)),
+                _ => r,
+            };
+            if (Porch > 0) fp = Ext(fp, DoorSide, Porch);
+            if (AnnexSide >= 0) fp = Ext(fp, AnnexSide, 3);
+            return fp;
+        }
+    }
     public District District;   // Bezirk im Ort (Ortsaufbau)
     public Rect2 Footprint => new(Center - Size * 0.5f, Size);
     // Öffnungen (Kapitel 10: Zombies betreten Häuser), vom Generator festgelegt
@@ -737,7 +759,7 @@ public sealed partial class WorldGen
         const float slope = 4f, below = 0.08f;
         foreach (var b in Houses)
         {
-            var fp = b.Footprint;
+            var fp = b.Plot;   // samt Veranda und Anbau (ls-gen-3.0)
             float floor = b.BaseY - below;
             int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - slope + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + slope + Half) / Cell));
             int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - slope + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + slope + Half) / Cell));

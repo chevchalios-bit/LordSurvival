@@ -41,6 +41,7 @@ public partial class PoiVorschau : Node3D
         }
         if (pick.b == null) { GD.PrintErr($"PoiVorschau: kein {kind} {state}"); return; }
         var st = new Structure(77, "POI", 5);
+        PoiBlocks.PreviewPlinth = Sockel;   // Außentreppe bis zur Vorschau-Ebene
         var p = PoiBlocks.Build(st, pick.b, pick.s, new List<BuildingFactory.ContainerInfo>(), w, new InteractWorld(), null,
             new Rng(Rng.Mix(w.SeedHash, (ulong)(pick.s.Id * 1000 + pick.i) + 0xB10C)));
         var root = st.Instantiate();
@@ -53,7 +54,15 @@ public partial class PoiVorschau : Node3D
             root.Position = new Vector3(-door.Inside.X, -p.Yg + Sockel, -door.Inside.Y);
             var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
             RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
-            root.AddChild(Figur(door.Inside - door.Out * 2.2f + new Vector2(-door.Out.Y, door.Out.X) * 1.0f, p.Yg));
+            // Maßstabsfigur in jedem Innenbild (Bau/Welt-QS R2): Raummitte geradeaus und je eine links und rechts
+            var perpI = new Vector2(-door.Out.Y, door.Out.X);
+            var room = pick.b.Interior.Grow(-0.45f);
+            foreach (var (d, sd) in new[] { (2.6f, 0.4f), (1.8f, 2.0f), (1.8f, -2.0f) })
+            {
+                var at = door.Inside - door.Out * d + perpI * sd;
+                at = new Vector2(Math.Clamp(at.X, room.Position.X, room.End.X), Math.Clamp(at.Y, room.Position.Y, room.End.Y));
+                root.AddChild(Figur(at, p.Yg));
+            }
             GD.Print($"PoiVorschau innen: Tür {door.Pos} nach außen {door.Out}, Innenpunkt {door.Inside}");
         }
         else if (System.Environment.GetEnvironmentVariable("LS_POI_MITTE") == "1" && door.Door)
@@ -64,6 +73,15 @@ public partial class PoiVorschau : Node3D
             var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
             RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
             root.AddChild(Figur(door.Pos + door.Out * 0.34f + new Vector2(-door.Out.Y, door.Out.X) * 1.2f, p.Yg));   // Maßstab M-34: auf dem Fußboden in der Fassadenebene neben der Tür
+            // an den übrigen Fassaden je eine Figur auf dem Gelände vor der Außenflucht (samt Anbau), damit jedes Fassadenbild eine hat
+            var plot = pick.b.Plot;
+            foreach (int side in new[] { 0, 1, 2, 3 })
+            {
+                if (side == pick.b.DoorSide) continue;
+                var o = side switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
+                var mid = plot.GetCenter() + o * ((side is 0 or 2 ? plot.Size.Y : plot.Size.X) / 2 + 0.6f) + new Vector2(-o.Y, o.X) * 1.2f;
+                root.AddChild(Figur(mid, p.Yg - Sockel));
+            }
             var sz = pick.b.Footprint.Size; bool quer = MathF.Abs(door.Out.X) > 0.5f;
             GD.Print($"PoiVorschau Maße: breit {(quer ? sz.Y : sz.X)} tief {(quer ? sz.X : sz.Y)}");
         }
@@ -71,7 +89,7 @@ public partial class PoiVorschau : Node3D
         if (p.Cells.Count > 0)
         {
             // Maße für QS_CHECK (Maßstab-Liste M): Außenmaß Rohbau ohne Sockel, Höhe Boden bis First
-            var keys = p.Cells.Where(kv => kv.Value.Part != PoiBlocks.Part.Fundament).Select(kv => kv.Key).ToList();
+            var keys = p.Cells.Where(kv => kv.Value.Part is not (PoiBlocks.Part.Fundament or PoiBlocks.Part.Dach or PoiBlocks.Part.Vordach or PoiBlocks.Part.Stuetze or PoiBlocks.Part.Insel)).Select(kv => kv.Key).ToList();
             if (keys.Count > 0)
                 GD.Print($"PoiVorschau Rohbau: Zellen x {keys.Max(k => k.x) - keys.Min(k => k.x) + 1} × z {keys.Max(k => k.z) - keys.Min(k => k.z) + 1}, Höhe {keys.Max(k => k.y) - p.Yg + 1} Zellen über Boden");
         }
