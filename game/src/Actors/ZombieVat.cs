@@ -17,6 +17,8 @@ public sealed class ZombieVatSet
     public sealed class Lod { public Mesh Mesh; public ShaderMaterial Mat; public int Vertices, Rows, Tris; public Clip[] Clips; }
     public sealed class Variant { public string Name; public Lod[] Lods = new Lod[2]; public Dictionary<string, int> ClipIndex = new(); public float WalkSpeed, ShuffleSpeed, RunSpeed; public float FallTime; public float Height = 1.75f, Norm = 1f; public readonly List<(int pose, float fall)> Poses = new(); }
     public readonly List<Variant> Variants = new();
+    /// <summary>Plätze im Shader-Feld clips[] (zombie_vat.gdshader).</summary>
+    public const int MaxClips = 32;
     public float Fps;
     public const float MinHeight = 1.40f;   // gebeugte Ruhehaltung (aufrecht etwa 1,58 m)
 
@@ -61,7 +63,8 @@ public sealed class ZombieVatSet
                     m.SetShaderParameter("vat_vertices", lod.Vertices);
                     m.SetShaderParameter("vat_fps", set.Fps);
                     var arr = new Godot.Collections.Array();
-                    for (int k = 0; k < 20; k++) arr.Add(k < lod.Clips.Length ? new Vector4(lod.Clips[k].Row, lod.Clips[k].Frames, lod.Clips[k].Loop ? 1 : 0, 0) : Vector4.Zero);
+                    if (lod.Clips.Length > MaxClips) GD.PushWarning($"VAT {v.Name}: {lod.Clips.Length} Clips, Shader fasst {MaxClips}");
+                    for (int k = 0; k < MaxClips; k++) arr.Add(k < lod.Clips.Length ? new Vector4(lod.Clips[k].Row, lod.Clips[k].Frames, lod.Clips[k].Loop ? 1 : 0, 0) : Vector4.Zero);
                     m.SetShaderParameter("clips", arr);
                     m.SetShaderParameter("albedo_tex", alb);
                     m.SetShaderParameter("normal_tex", nor);

@@ -8,7 +8,7 @@ uniform sampler2D vat_pos : filter_nearest, repeat_disable;
 uniform sampler2D vat_nrm : filter_nearest, repeat_disable;
 uniform int vat_vertices = 1;
 uniform float vat_fps = 15.0;
-uniform vec4 clips[20];   // x Startzeile, y Bildzahl, z Schleife
+uniform vec4 clips[32];   // x Startzeile, y Bildzahl, z Schleife (32 Plätze: 23 Clips der MakeHuman-Zombies mit Fall-/Aufsteh-Clips)
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap;
@@ -25,7 +25,7 @@ vec3 oct_dec(vec2 e) {
 }
 
 void vertex() {
-	int ci = clamp(int(INSTANCE_CUSTOM.r + 0.5), 0, 19);
+	int ci = clamp(int(INSTANCE_CUSTOM.r + 0.5), 0, 31);
 	vec4 c = clips[ci];
 	float frames = max(c.y, 1.0);
 	float f = max(INSTANCE_CUSTOM.g, 0.0) * vat_fps;
