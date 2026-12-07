@@ -152,6 +152,7 @@ public partial class WeaponRig : Node3D
     {
         _curId = id;
         Def = WeaponDefs.Get(id);
+        if (Def.SchwungClip != null && _sk != null) GetClip(Def.SchwungClip);   // vorladen, sonst ruckelt der erste Schlag
         _model?.QueueFree(); _model = null; _gripR = _virtR; _gripL = null;
         if (!string.IsNullOrEmpty(Def.Modell))
         {
@@ -366,14 +367,15 @@ public partial class WeaponRig : Node3D
     }
 
     // ---- Ego-Schwungclips 1:1 (Animations-Regie, assets/animation/ego/ego_nahkampf_schwung.*) ----
-    private sealed class SwingClip
+    internal sealed class SwingClip
     {
         public Animation Anim; public float Dauer, Fps, Ein = 0.08f, Aus = 0.12f;
         public (int bone, int track)[] Tracks;
         public (Vector3 m, Vector3 a, Vector3 w)[] Bahn;
         public Vector3?[] WristL;   // Handgelenk links (nur beidhändig)   // Stielmitte, Stielachse, Handgelenk rechts (Kameraraum, Ursprung Auge)
     }
-    private static readonly Dictionary<string, SwingClip> _clipCache = new();
+    // je Rig: die Spuren speichern Knochenindizes dieses Skeletts
+    private readonly Dictionary<string, SwingClip> _clipCache = new();
     private SwingClip CurClip => Def.SchwungClip != null && _sk != null ? GetClip(Def.SchwungClip) : null;
     /// <summary>Prüfwerte des letzten Clipbilds: Abstand Handgelenk und Winkel der Stielachse zur gelieferten Bahn.</summary>
     public float ClipRestWrist, ClipRestAchse, ClipGewicht, ClipRestWristL = -1f, ClipSchub, ClipLinksQuer, ClipDClip;
@@ -381,7 +383,17 @@ public partial class WeaponRig : Node3D
     private SwingClip GetClip(string name)
     {
         if (_clipCache.TryGetValue(name, out var c)) return c;
-        _clipCache[name] = null;
+        return _clipCache[name] = LoadSwingClip(name, _sk);
+    }
+
+    /// <summary>Knochen, die ein Schwungclip bewegen darf: Schlüsselbein, Arm, Hand, Finger.</summary>
+    internal static bool IsArmBone(string bn) => bn.StartsWith("clavicle") || bn.StartsWith("upperarm") || bn.StartsWith("lowerarm") || bn.StartsWith("hand_")
+        || bn.StartsWith("thumb") || bn.StartsWith("index") || bn.StartsWith("middle") || bn.StartsWith("ring") || bn.StartsWith("pinky");
+
+    /// <summary>Lädt einen Ego-Schwungclip für ein Skelett (Spurenindizes gelten nur für dieses Skelett).</summary>
+    internal static SwingClip LoadSwingClip(string name, Skeleton3D _sk)
+    {
+        SwingClip c;
         var json = FileAccess.GetFileAsString(WeaponDefs.SwingClipJson);
         if (string.IsNullOrEmpty(json)) return null;
         using var doc = System.Text.Json.JsonDocument.Parse(json);
@@ -401,8 +413,7 @@ public partial class WeaponRig : Node3D
         {
             if (c.Anim.TrackGetType(i) != Animation.TrackType.Rotation3D) continue;
             var path = c.Anim.TrackGetPath(i).ToString(); var bn = path[(path.LastIndexOf(':') + 1)..];
-            if (!(bn.StartsWith("clavicle") || bn.Contains("arm") || bn.StartsWith("hand") || bn.StartsWith("thumb") || bn.StartsWith("index")
-                  || bn.StartsWith("middle") || bn.StartsWith("ring") || bn.StartsWith("pinky"))) continue;
+            if (!IsArmBone(bn)) continue;
             int b = _sk.FindBone(bn); if (b >= 0) tr.Add((b, i));
         }
         c.Tracks = tr.ToArray();
@@ -410,7 +421,6 @@ public partial class WeaponRig : Node3D
         foreach (var f in cj.GetProperty("bahn").EnumerateArray()) bahn.Add((V(f, "mitte"), V(f, "achse"), V(f, "handgelenk")));
         c.Bahn = bahn.ToArray();
         c.WristL = cj.GetProperty("bahn").EnumerateArray().Select(f => f.TryGetProperty("handgelenk_l", out _) ? V(f, "handgelenk_l") : (Vector3?)null).ToArray();
-        _clipCache[name] = c;
         return c;
     }
 

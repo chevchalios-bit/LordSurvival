@@ -16,6 +16,8 @@ public sealed class WeaponDef
     public float Schaden = 14, Ausdauer = 6, Dauer = 0.5f, Reichweite = 2f, Wucht = 0.3f;
     /// <summary>Trefferzeitpunkt als Anteil der Schwungdauer.</summary>
     public float Treffer = 0.42f;
+    /// <summary>Zeit vom Schlagbeginn bis zur Trefferprüfung (s).</summary>
+    public float HitDelay => Dauer * Treffer;
     /// <summary>Ego-Schwungclip der Animations-Regie (1:1 abgespielt), null = Schwungtabelle.</summary>
     public string SchwungClip;
     /// <summary>Viewmodel-Versatz der Arme samt Waffe während des Clips (Kameraraum, m).</summary>

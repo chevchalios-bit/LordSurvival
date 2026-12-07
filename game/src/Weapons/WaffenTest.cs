@@ -25,6 +25,7 @@ public static class WaffenTest
         Try("Waffen: Hand-IK erreicht den Griff", IkTest);
         Try("Waffen: Waffe aus dem aktiven Gürtelplatz", BeltTest);
         Try("Waffen: Griffposen aus Animationsquellen", GripTest);
+        Try("Waffen: Ego-Schwungclips 1:1", ClipTest);
         return res;
     }
 
@@ -89,6 +90,44 @@ public static class WaffenTest
         root.Free();
         bool ok = lo > 0.018f && hi < 0.048f;   // Spielerfigur v2 (1,80 m): größere Hand, Grundglieder bis 4,8 cm
         return (ok, $"{WeaponDefs.All.Count()} Waffen mit Griffpose, Fingerglieder {lo * 100:0.0}–{hi * 100:0.0} cm von der Stielachse");
+    }
+
+    /// <summary>Jede Waffe mit Schwungclip: Clip lädt, nur Arm-/Fingerspuren (Schlüsselbein inklusive, sonst hat der Import
+    /// konstante Spuren verworfen), Bahn so lang wie der Clip, Dauer und Trefferzeit wie im json, Spieler prüft den Treffer zur Clipzeit.</summary>
+    private static (bool, string) ClipTest()
+    {
+        WeaponDefs.Load();
+        var root = GD.Load<PackedScene>(WeaponRig.ArmsScene).Instantiate<Node3D>();
+        Skeleton3D sk = null;
+        void F(Node n) { if (n is Skeleton3D s) sk = s; foreach (var c in n.GetChildren()) F(c); }
+        F(root);
+        using var doc = System.Text.Json.JsonDocument.Parse(FileAccess.GetFileAsString(WeaponDefs.SwingClipJson));
+        var clips = doc.RootElement.GetProperty("clips");
+        var errs = new List<string>(); int n = 0;
+        foreach (var d in WeaponDefs.All.Values.Where(d => d.SchwungClip != null))
+        {
+            n++;
+            var c = WeaponRig.LoadSwingClip(d.SchwungClip, sk);
+            if (c == null) { errs.Add($"{d.Id}: Clip lädt nicht"); continue; }
+            var cj = clips.GetProperty(d.SchwungClip);
+            var names = c.Tracks.Select(t => sk.GetBoneName(t.bone)).ToList();
+            if (names.Any(b => !WeaponRig.IsArmBone(b))) errs.Add($"{d.Id}: Spur an Nicht-Armknochen");
+            foreach (var b in new[] { "clavicle_l", "clavicle_r", "upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "hand_l", "hand_r" })
+                if (!names.Contains(b)) errs.Add($"{d.Id}: Spur {b} fehlt");
+            int frames = (int)MathF.Round(c.Dauer * c.Fps) + 1;
+            if (c.Bahn.Length != frames) errs.Add($"{d.Id}: Bahn {c.Bahn.Length} Bilder, Clip {frames}");
+            if (MathF.Abs((float)c.Anim.Length - c.Dauer) > 0.01f) errs.Add($"{d.Id}: Animationslänge {c.Anim.Length:0.000} statt {c.Dauer:0.000}");
+            // Abtastung: 60-fps-Clip darf beim Import nicht auf 30 fps vergröbert sein
+            // Import: nicht gröber abtasten als der Clip, konstante Spuren behalten (Godot-Standard 30 fps / entfernen verfälscht)
+            var imp = FileAccess.GetFileAsString(doc.RootElement.GetProperty("datei").GetString() + ".import");
+            var fpsLine = imp.Split('\n').FirstOrDefault(l => l.StartsWith("animation/fps="));
+            float impFps = fpsLine != null ? float.Parse(fpsLine[14..], System.Globalization.CultureInfo.InvariantCulture) : 30f;
+            if (impFps < c.Fps || !imp.Contains("animation/remove_immutable_tracks=false")) errs.Add($"{d.Id}: Import {impFps} fps bzw. konstante Spuren entfernt");
+            float du = cj.GetProperty("dauer_s").GetSingle(), tr = cj.GetProperty("treffer_s").GetSingle();
+            if (MathF.Abs(d.Dauer - du) > 1e-4f || MathF.Abs(d.HitDelay - tr) > 1e-4f) errs.Add($"{d.Id}: Dauer {d.Dauer}/{du}, Treffer {d.HitDelay:0.000}/{tr:0.000}");
+        }
+        root.Free();
+        return (n >= 6 && errs.Count == 0, errs.Count == 0 ? $"{n} Waffen mit Clip, Spuren nur Arme/Finger, Bahn = Clip, Treffer z. B. Axt {WeaponDefs.Get("axt").HitDelay:0.000} s" : string.Join("; ", errs));
     }
 
     private static (bool, string) IkTest()

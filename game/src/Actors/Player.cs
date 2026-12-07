@@ -440,7 +440,7 @@ public partial class Player : CharacterBody3D
         _attackCd = def.Dauer;
         Rig?.Swing();
         // Treffer im Moment, in dem der Schwung sichtbar trifft (Schwungablauf ca. 42 %)
-        GetTree().CreateTimer(def.Dauer * def.Treffer).Timeout += () => SwingHit(def);
+        GetTree().CreateTimer(def.HitDelay).Timeout += () => SwingHit(def);
     }
 
     private void SwingHit(Weapons.WeaponDef def)
