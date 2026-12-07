@@ -1,6 +1,6 @@
 # Roadmap LordSurvival
 
-**Stand:** 07.12.2026, 07:10 Uhr (Fallen und Geschütze ergänzt) · main = M2-0.41.0-cp (+ Klang, Kisten, Gore, Ziegel), 0.42 in Arbeit  
+**Stand:** 07.12.2026, 09:45 Uhr · main = M2-0.41.0-cp + Trefferreaktion, Beute als Daten, Leistungsmessung; 0.42 auf Branch claude/spiel-0.42  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
@@ -14,7 +14,7 @@ Die Kennungen R1–R25 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 | Prio | Gewerk | Abschnitt | Von | Bis | Sicherheit |
 |---|---|---|---|---|---|
 | – | Stand & PC | R1 0.42 + PR-Stau | 7.12. | 10.12. | sicher |
-| – | Stand & PC | R2 PC-Abnahme M1/M2 | 10.12. | 13.12. | wahrscheinlich |
+| – | Stand & PC | R2 PC-Messung (L1 bestanden), Begehung | 7.12. | 13.12. | wahrscheinlich |
 | – | Stand & PC | R2b Weihnachtsstand messen | 21.12. | 23.12. | wahrscheinlich |
 | – | Stand & PC | R2c Abnahme vor M3 | 22.2.2027 | 28.2.2027 | wahrscheinlich |
 | 1 | POIs aus Blöcken | R8 Hütte, Wohnhaus, Tankstelle | 7.12. | 12.12. | sicher |
@@ -33,7 +33,8 @@ Die Kennungen R1–R25 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 | 1 | Look der Welt | R6 Farbe | 18.12. | 23.12. | wahrscheinlich |
 | 1 | Look der Welt | R7 Wasser | 28.12. | 10.1.2027 | wahrscheinlich |
 | 2 | Zombies | R20 Tote als Ragdoll | 10.12. | 23.12. | wahrscheinlich |
-| 2 | Zombies | R21 Active Ragdoll | 4.1.2027 | 31.1.2027 | wackelig |
+| 2 | Zombies | R21a Trefferreaktion (fertig) | 7.12. | 9.12. | sicher |
+| 2 | Zombies | R21 Physik-Ragdoll für nahe (PHYS-01) | 4.1.2027 | 31.1.2027 | wackelig |
 | 2 | Zombies | R28 Zombie-Arten, Gore, KI | 11.1.2027 | 31.1.2027 | wahrscheinlich |
 | 2 | Spieler | R17 Nahkampf W1–W3 | 7.12. | 20.12. | wahrscheinlich |
 | 2 | Spieler | R26 Spielerkörper sichtbar (A3) | 14.12. | 23.12. | wackelig |
@@ -72,6 +73,7 @@ Bekannte Fehler B41-1 bis B41-5 (Leiter am Brettzugang, steife Arme bei Gefallen
 - Hängt ab von: Ober-QS-Endfreigabe je PR; der Spiel-Thread mischt nacheinander ein.
 - Zuständig: Spiel-Thread, alle QS
 - Fertig, wenn: main = 0.42 mit allen freigegebenen PRs, Tests grün.
+- Stand: 0.42 liegt auf Branch claude/spiel-0.42. Seit 05 Uhr gemergt: #23 Leistungsmessung, #25 Trefferreaktion, #26/#27 Game-Designer-Werte und Beute, #30 Ducktempo. Noch offen: #17, #11, #18, #12, #13, #14, #8, #10, #6, #19, #9. Im Plan.
 
 ### R2 PC-Abnahme: M1 und M2 werden „spielbar“ (10.–13.12., wahrscheinlich)
 
@@ -80,6 +82,7 @@ Begehung und Messung nach Kapitel 10d am Referenz-PC: 3 × 10 Minuten Teststreck
 - Hängt ab von: R1; Lord am PC (etwa 1–2 Stunden je Messrunde).
 - Zuständig: Lord, Beta, Technical Artist
 - Fertig, wenn: Messbericht mit p99 ≤ 6,99 ms und Lords Abnahme.
+- Stand: Vorgezogen: Messung L1 am PC am 7.12. 06:27 bestanden (0.41, ohne VSync, p99 5,53–5,57 ms, Reserve ≈ 1,4 ms, Ø 202 FPS, 0 s unter 143). Offen: echtes Minimum (34 Bilder > 6,99 ms je Lauf, LP-1), Begehung durch Lord, Messung auf 0.42.
 
 ## Priorität 1: Welt und POIs
 
@@ -220,6 +223,7 @@ M1-16c/PHYS-01: wanken, stolpern oder fallen je Zone, Wucht und Waffe; 32 nahe Z
 - Hängt ab von: R20, R17, PC-Messung.
 - Zuständig: Spiel-Thread, Animation
 - Fertig, wenn: Lord am PC, 600 Zombies bei 143 FPS.
+- Stand: Stufe 1 vorgezogen und am 7.12. gemergt (PR #25): Trefferreaktion für alle Zombies ohne Physik (zurückschnellen, stolpern, fallen, aufstehen, kriechen ohne Bein), 600 Zombies bei 180 Treffern/s im Budget. Bildabnahme 10f offen. Echte Physik-Ragdolls für die 32 nächsten (PHYS-01) bleiben im Januar.
 
 ### R26 Spieler: sichtbarer Körper, Bewegung, Sitzen (14.–23.12., Feinschliff 4.–24.1., wackelig)
 
@@ -254,6 +258,7 @@ Rezepte und Stationen nach Kapitel 08 vervollständigen, Vanilla-Profil spielbar
 - Hängt ab von: R12 (Beute in allen POIs), Game Designer.
 - Zuständig: Game Designer, Spiel-Thread, UI
 - Fertig, wenn: Fortschrittstest von Tag 1 bis Bunker Stufe 5 ohne Sackgasse.
+- Stand: Erste Teile schon fertig (Game Designer, 7.12.): Beute als Daten mit Gebäudezuständen, Händlerwerte, Belohnungen, Kochen, Ducktempo.
 
 ## Danach
 
@@ -283,11 +288,12 @@ Fahrphysik mit Shift (MIT), Pkw und Lkw zuerst, dann alle Klassen modular, Teile
 
 ### R29 Fallen, Geschütze und Zerstörung in der Hordennacht (1.3.–25.4., wackelig)
 
-Ganz nach dem Vorbild 7 Days to Die (Lord 7.12.): Strom aus Generator, Batterie und Solar mit Kabeln, Schaltern und Sensoren (Kapitel 11). Animierte Fallen (Stacheln, Klingen, Elektrozaun, Sprengfallen) und feuernde Geschütze mit Munition aus dem Lager, Mündungsfeuer und Klang. Zombies zerstören dabei Bauten Block für Block. Alles zählt beim Leistungsziel mit: 143 echte FPS in der Hordennacht, mit Fallen, Geschützen, Zerstörung und Trümmern.
+Ganz nach dem Vorbild 7 Days to Die (Lord 7.12.): Strom aus Generator, Batterie und Solar mit Kabeln, Schaltern und Sensoren (Kapitel 11). Animierte Fallen (Stacheln, Klingen, Elektrozaun, Sprengfallen) und feuernde Geschütze mit Munition aus dem Lager, Mündungsfeuer und Klang. Zombies zerstören dabei Bauten Block für Block. Alles zählt beim Leistungsziel mit: 144 FPS in der Hordennacht (Pflichtstrecke L8 in docs/LEISTUNG.md: p99 ≤ 6,94 ms, keine Sekunde unter 144), mit Fallen, Geschützen, Zerstörung und Trümmern.
 
 - Hängt ab von: Blutmond und Belagerung (vorhanden), Zerstörung je Block (M2-27d, PHYS-02), echte Geschosse aus R18, Herstellen und Bauen (R27b), VFX, Sound.
 - Zuständig: Spiel-Thread, Game Designer, VFX, Sound, Technical Artist
-- Fertig, wenn: Messung am PC: Hordennacht mit voller Verteidigung bei 143 FPS (p99 ≤ 6,99 ms).
+- Fertig, wenn: Messung L8 am PC: Hordennacht mit voller Verteidigung, mindestens 100 Zombies, bei 144 FPS (p99 ≤ 6,94 ms).
+- Stand: Messstrecke L8 mit Budgets für Zerstörung, Fallen und Geschütze steht schon in docs/LEISTUNG.md (7.12.).
 
 ## Läuft quer durch alles
 
