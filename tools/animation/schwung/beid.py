@@ -124,7 +124,7 @@ for s in 'rl':
     objs[s] = (zi, po, ik, cr)
 act = bpy.data.actions.new('ego_schwung_' + NAME); tr.action = act
 gd = lambda v: [round(sgn * v.x, 5), round(v.z, 5), round(v.y, 5)]
-mess = []; bahn = []
+mess = []; bahn = []; DPREV = [None]
 ARMK = ('upperarm', 'lowerarm', 'hand', 'thumb', 'index', 'middle', 'ring', 'pinky')
 for i, z in enumerate(ziele):
     for s in 'rl':
@@ -164,7 +164,31 @@ for i, z in enumerate(ziele):
     Em = z['E']['l'].lerp(Ei, float(os.environ.get('POL_HAND', '1.0')))
     objs['l'][1].location = Em + (Em - (S['l'] + Wl) / 2).normalized() * 0.3
     sc.frame_set(0); bpy.context.view_layer.update()
-    z['W']['l'] = Wl
+    def ist_l():
+        fa = (wp('hand_l') - wp('lowerarm_l')).normalized()
+        hy = ((tgt.matrix_world @ tgt.pose.bones['hand_l'].matrix).to_3x3() @ Vector((0, 1, 0))).normalized()
+        return math.degrees(fa.angle(hy)) - 12.0
+    def setz_l(Wl, Rl):
+        objs['l'][0].matrix_world = Matrix.Translation(Wl) @ Rl.to_4x4()
+        Ei = Wl - (Rl @ Vector((0, 1, 0))).normalized() * Lfl
+        Em = z['E']['l'].lerp(Ei, float(os.environ.get('POL_HAND', '1.0')))
+        objs['l'][1].location = Em + (Em - (S['l'] + Wl) / 2).normalized() * 0.3
+        sc.frame_set(0); bpy.context.view_layer.update()
+    # Handgelenk links über 47°: Griff längs des Stiels verschieben, echte IK messen (gerechnet)
+    MAXD = 0.015    # höchstens 1,5 cm Gleiten je Bild (90 cm/s)
+    if DPREV[0] is not None and abs(dl - DPREV[0]) > MAXD:
+        dl = DPREV[0] + math.copysign(MAXD, dl - DPREV[0]); Wl, Rl, rwl = links(dl); setz_l(Wl, Rl)
+    if ist_l() > 47.0:
+        best = (ist_l(), dl, Wl, Rl)
+        for k in range(0, 29):
+            d = 0.12 + k * 0.01
+            if DPREV[0] is not None and abs(d - DPREV[0]) > MAXD: continue
+            W2, R2, rw2 = links(d)
+            if rw2 > 0.99: continue
+            setz_l(W2, R2); w = ist_l()
+            if w + 3 * abs(d - d0) < best[0] + 3 * abs(best[1] - d0): best = (w, d, W2, R2)
+        _, dl, Wl, Rl = best; setz_l(Wl, Rl)
+    z['W']['l'] = Wl; DPREV[0] = dl
     vis = {pb.name: tgt.convert_space(pose_bone=pb, matrix=pb.matrix, from_space='POSE', to_space='LOCAL') for pb in tgt.pose.bones}
     e = {}
     hb = {s: tgt.matrix_world @ tgt.pose.bones['hand_' + s].matrix for s in 'rl'}
