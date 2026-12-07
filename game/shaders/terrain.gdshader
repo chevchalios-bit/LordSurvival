@@ -73,6 +73,9 @@ void lage(int i, vec2 p, float t, float fern, out vec4 alb, out vec4 nrm) {
 		alb = mix(alb, mix(a3, mean, 0.35), fern * 0.55);
 		alb = mean + (alb - mean) * (1.0 - 0.6 * fern);
 	}
+	// Einzelne helle Steine eines Scans (Kiesel, graue Steinchen im Laub) liegen in jeder Kachel an derselben Stelle und
+	// lesen sich von oben als Raster (Bild-QS R2/R3). Helle Ausreißer auf das 1,5-fache des Kachelmittels begrenzen.
+	alb.rgb = min(alb.rgb, mean.rgb * 1.5);
 	alb.rgb = max(alb.rgb, vec3(0.0)) * lage_ton[i];
 	// Normal der gedrehten Abtastung zurückdrehen
 	vec2 d1 = n1.rg * 2.0 - 1.0, d2 = transpose(R) * (n2.rg * 2.0 - 1.0);
