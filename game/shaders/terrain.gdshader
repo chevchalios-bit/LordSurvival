@@ -161,7 +161,10 @@ void fragment() {
 		// Ödland trocken und ausgeblichen, Hochgebirge grau-kühl (Biome unterscheidbar, QS Bau/Welt)
 		a.rgb *= mix(vec3(1.0), vec3(1.10, 0.98, 0.76), bb.b);
 		float lum = dot(a.rgb, vec3(0.3, 0.59, 0.11));
-		a.rgb = mix(a.rgb, vec3(lum) * vec3(0.95, 1.0, 1.06) * (0.5 + 0.25 * g_hi), bb.g);   // Schotter grau (Gneis/Granit), nicht weiß
+		// Helligkeit verdichtet (Wurzel): heller Kies und dunkle Steine liegen sonst 1:4 auseinander (Bild: Schwarz-Weiß-Flecken)
+		a.rgb = mix(a.rgb, vec3(0.36 * sqrt(lum)) * vec3(0.95, 1.0, 1.06) * (0.85 + 0.3 * g_hi), bb.g);
+		// Bergwald: Nadelstreu fehlt noch (Asset-Thread), bis dahin Waldboden dunkler und kühler statt khaki
+		a.rgb *= mix(vec3(1.0), vec3(0.72, 0.70, 0.66), ba.b);   // Schotter grau (Gneis/Granit), nicht weiß
 		// Auelehm: entsättigt grau-dunkelbraun, feucht dunkler und glatter
 		a.rgb = mix(a.rgb, vec3(lum) * vec3(1.06, 0.98, 0.86) * 0.72, ba.g * 0.65);
 		a.a = mix(a.a, a.a * 0.62, ba.g);
@@ -186,7 +189,7 @@ void fragment() {
 	float road_m = COLOR.g * (1.0 - edge_grass);
 	c = mix(c, worn, road_m);
 	// Hochgebirge: anstehender Fels auch in der Ebene, als Platten zwischen dem Schotter
-	float fels_hg = bb.g * smoothstep(0.5, 0.64, g_mid * 0.7 + g_hi * 0.3);
+	float fels_hg = bb.g * smoothstep(0.56, 0.68, g_mid * 0.7 + g_hi * 0.3);
 	float rock_m = max(smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15), fels_hg) * (1.0 - COLOR.g);
 	c = mix(c, rock, rock_m);
 	// Schneegrenze (Bild-QS W2h: wie mit dem Lineal): Versatz je Ort aus der Welt-Karte (Rinne tiefer, Grat höher)
