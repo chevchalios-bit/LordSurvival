@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using Godot;
 using LordSurvival.Core;
@@ -120,6 +121,65 @@ public partial class EnvController : Node3D
             } },
         };
         AddChild(Rain);
+        if (GrafikMax) GrafikMaxEinschalten();
+    }
+
+    /// <summary>
+    /// Messschalter „Endgrafik maximal“ (Lord 7.12. 07:10, Leistungsstrecke L8 Hordennacht): alle teuren Effekte ein, auch
+    /// solche, die erst mit späteren Optikstufen kommen (Platzhalter). LS_GRAFIK=max oder Startargument --grafik-max;
+    /// LS_GRAFIK=max+gi schaltet zusätzlich SDFGI ein. Andere Rollen (VFX, Gegner) können das Flag abfragen.
+    /// </summary>
+    public static readonly bool GrafikMax =
+        (OS.GetEnvironment("LS_GRAFIK") ?? "").StartsWith("max") || Array.IndexOf(OS.GetCmdlineUserArgs(), "--grafik-max") >= 0
+        || Array.IndexOf(OS.GetCmdlineArgs(), "--grafik-max") >= 0;
+    public static readonly bool GrafikMaxGi = (OS.GetEnvironment("LS_GRAFIK") ?? "") == "max+gi";
+    private readonly List<OmniLight3D> _maxLichter = new();
+    private float _maxLichtT;
+
+    private void GrafikMaxEinschalten()
+    {
+        GD.Print("[Grafik] LS_GRAFIK=max: Endgrafik-Last fuer Messungen (Test, ungeprueft)");
+        Env.TonemapMode = Godot.Environment.ToneMapper.Agx;
+        Env.SsrEnabled = true; Env.SsrMaxSteps = 96; Env.SsrFadeIn = 0.15f; Env.SsrFadeOut = 2f;
+        Env.SsaoEnabled = true; Env.SsilEnabled = true; Env.GlowEnabled = true;
+        Env.VolumetricFogEnabled = true;
+        RenderingServer.EnvironmentSetSsaoQuality(RenderingServer.EnvironmentSsaoQuality.Ultra, false, 0.5f, 3, 50f, 300f);
+        RenderingServer.EnvironmentSetSsilQuality(RenderingServer.EnvironmentSsilQuality.Ultra, false, 0.5f, 4, 50f, 300f);
+        RenderingServer.EnvironmentSetVolumetricFogVolumeSize(192, 128);
+        RenderingServer.EnvironmentGlowSetUseBicubicUpscale(true);
+        RenderingServer.DirectionalSoftShadowFilterSetQuality(RenderingServer.ShadowQuality.SoftHigh);
+        RenderingServer.PositionalSoftShadowFilterSetQuality(RenderingServer.ShadowQuality.SoftHigh);
+        QualityShadowDistance = 220f;
+        Sun.DirectionalShadowMaxDistance = QualityShadowDistance;
+        if (GrafikMaxGi)
+        {
+            Env.SdfgiEnabled = true;
+            Env.SdfgiCascades = 6; Env.SdfgiMinCellSize = 0.2f; Env.SdfgiUseOcclusion = true; Env.SdfgiReadSkyLight = true;
+        }
+        // Platzhalter für Feuer, Lampen, Mündungsfeuer: 16 Punktlichter mit Schatten im Umkreis der Kamera
+        for (int i = 0; i < 16; i++)
+        {
+            var l = new OmniLight3D
+            {
+                LightColor = new Color(1f, 0.62f, 0.32f), LightEnergy = 2.2f, OmniRange = 9f, ShadowEnabled = true,
+                OmniShadowMode = OmniLight3D.ShadowMode.Cube, LightVolumetricFogEnergy = 1.5f,
+            };
+            AddChild(l); _maxLichter.Add(l);
+        }
+    }
+
+    private void GrafikMaxTick(float dt, Vector3 camPos)
+    {
+        // Wetter auf das Teuerste: Gewitterregen, volle Nässe, Bodennebel
+        Weather = WeatherKind.Gewitter; Target = WeatherKind.Gewitter; Wetness = 1f;
+        _maxLichtT += dt;
+        for (int i = 0; i < _maxLichter.Count; i++)
+        {
+            float a = i * 0.3927f + _maxLichtT * 0.05f, r = 6f + (i % 4) * 6f;
+            var l = _maxLichter[i];
+            l.GlobalPosition = camPos + new Vector3(MathF.Cos(a) * r, 1.5f + (i % 3), MathF.Sin(a) * r);
+            l.LightEnergy = 2.2f * (0.8f + 0.2f * MathF.Sin(_maxLichtT * (7f + i) + i));   // Flackern wie Feuer
+        }
     }
 
     public static (float cloud, float rain, float fog) Params(WeatherKind k) => k switch
@@ -168,6 +228,7 @@ public partial class EnvController : Node3D
 
     public void Tick(float dt, WorldClock clock, Vector3 camPos, bool indoors)
     {
+        if (GrafikMax) GrafikMaxTick(dt, camPos);
         var (tc, tr, tf) = Params(Weather);
         float k = Math.Clamp(dt * 0.08f, 0, 1);
         Cloud = Mathf.Lerp(Cloud, tc, k); RainAmt = Mathf.Lerp(RainAmt, tr, k); FogAmt = Mathf.Lerp(FogAmt, tf, k);
