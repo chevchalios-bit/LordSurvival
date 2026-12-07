@@ -29,7 +29,8 @@ public static class BuildingFactory
             var b = s.Buildings[bi];
             if (b.Kind == BuildingKind.CityBlock) { CityBlock(st, b, r); continue; }
             var bunker = w.Bunkers.FirstOrDefault(x => x.Settlement == si && x.Building == bi && x.Entrance != BunkerEntrance.Well);
-            House(st, b, r, s, containers, w, iw, bunker);
+            if (w.BlockHouses && PoiBlocks.Handles(b.Kind)) PoiBlocks.Build(st, b, s, containers, w, iw, bunker, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + bi) + 0xB10C)));   // Master v18 04d: aus Blöcken
+            else House(st, b, r, s, containers, w, iw, bunker);
             // Notizen zu Anlagen in der Umgebung (Hinweis nach 01b)
             if (!notePlaced && bunker == null && b.Enterable && b.Kind is BuildingKind.House or BuildingKind.Farmhouse)
             {
@@ -41,6 +42,7 @@ public static class BuildingFactory
                 }
             }
         }
+        if (w.TownPlan31) TownFactory.Fences(st, w, s);   // Stadtbild: Grundstückszäune aus Blöcken
         foreach (var bd in w.Boards.Where(x => x.Settlement == si)) Board(st, bd, iw, s);
         foreach (var tr in w.Traders.Where(x => x.Settlement == si)) Stall(st, tr, iw);
         foreach (var vm in w.Vending.Where(x => x.Settlement == si)) VendBox(st, vm, iw);
@@ -411,7 +413,7 @@ public static class BuildingFactory
     }
 
     /// <summary>Verborgener Zugang im Haus: Teppich über Luke, Kellerregal oder lose Bretter (Kapitel 01b).</summary>
-    private static void Entrance(Structure st, Building b, Bunker bk, InteractWorld iw, Rng r, float floor)
+    internal static void Entrance(Structure st, Building b, Bunker bk, InteractWorld iw, Rng r, float floor)
     {
         var sr = bk.ShaftRect;
         var sc = new Vector3(sr.GetCenter().X, floor, sr.GetCenter().Y);

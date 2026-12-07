@@ -42,6 +42,7 @@ public sealed partial class WorldGen
     {
         foreach (var s in Settlements)
         {
+            if (TownPlan31 && s.Type is SettlementType.Town or SettlementType.City) { PlanTownOrganic31(s, r); continue; }   // Stadtbild ab ls-gen-3.1
             switch (s.Type)
             {
                 case SettlementType.Town or SettlementType.City:
@@ -78,7 +79,8 @@ public sealed partial class WorldGen
                     {
                         var d = dirs[k];
                         if (used.Count > 0 && used.Max(u => u.Dot(d)) > 0.8f) continue;
-                        AddStreet(s, s.Pos + d * 6f, s.Pos + d * s.Radius * 0.85f, 5f);
+                        if (TownPlan31) VillageLane31(s, d, r);   // Stadtbild: geschwungen nach Gelände
+                        else AddStreet(s, s.Pos + d * 6f, s.Pos + d * s.Radius * 0.85f, 5f);
                     }
                     break;
                 }
@@ -126,6 +128,15 @@ public sealed partial class WorldGen
         foreach (var p in road.Points) road.Heights.Add(Height(p.X, p.Y));
         // Ortsstraßen folgen dem (abgeflachten) Ortsgelände, nur leicht geglättet
         for (int k = 1; k < road.Heights.Count - 1; k++) road.Heights[k] = (road.Heights[k - 1] + road.Heights[k] * 2 + road.Heights[k + 1]) / 4f;
+        if (TownPlan31)   // ab 3.1 bleibt das Ortsgelände uneben: Steigung wie bei den geschwungenen Ortsstraßen begrenzen
+        {
+            float g = MaxGrade(RoadClass.Ortsstrasse) * 0.95f;
+            for (int pass = 0; pass < 2; pass++)
+            {
+                for (int k = 1; k < road.Points.Count; k++) { float l = road.Points[k].DistanceTo(road.Points[k - 1]) * g; road.Heights[k] = Math.Clamp(road.Heights[k], road.Heights[k - 1] - l, road.Heights[k - 1] + l); }
+                for (int k = road.Points.Count - 2; k >= 0; k--) { float l = road.Points[k].DistanceTo(road.Points[k + 1]) * g; road.Heights[k] = Math.Clamp(road.Heights[k], road.Heights[k + 1] - l, road.Heights[k + 1] + l); }
+            }
+        }
         Roads.Add(road);
     }
 
@@ -133,6 +144,7 @@ public sealed partial class WorldGen
 
     private void TownLayout(Settlement s, Rng r, bool city)
     {
+        if (TownPlan31) { TownLayoutOrganic31(s, r, city); return; }   // Stadtbild ab ls-gen-3.1 (TownPlan.cs)
         float pitch = city ? 60f : 46f, street = city ? 10f : 7f;
         float block = pitch - street - 2f;
         var ind = _industryDir.TryGetValue(s, out var dI) ? dI : new Vector2(1, 0);

@@ -1,0 +1,102 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using LordSurvival.Core;
+
+namespace LordSurvival.World;
+
+/// <summary>
+/// Vorschau einer POI aus Blöcken für die Spiel-Vorschau-Szene des Technical Artist (docs/VORSCHAU.md, Schalter --klasse LordSurvival.World.PoiVorschau).
+/// Auswahl über die Umgebungsvariable LS_POI = Art:Zustand[:Seed], z. B. "House:Zerstoert:LORD-16". Nimmt das erste passende Gebäude
+/// der echten Welt (Einzellagen und Dörfer zuerst), baut es mit PoiBlocks.Build und setzt den Boden auf den Ursprung.
+/// </summary>
+public partial class PoiVorschau : Node3D
+{
+    /// <summary>Boden über der Vorschau-Ebene: Fundament steht wie im Spiel als Sockel aus dem Gelände (Gras wächst nicht durch den Boden).</summary>
+    public const float Sockel = 0.45f;
+
+    /// <summary>Maßstabsfigur 1,80 m (Maßstab-Wächter, docs/MASSSTAB.md), Füße auf y (Weltraster des Gebäudes).</summary>
+    private static MeshInstance3D Figur(Vector2 at, float y)
+    {
+        var mat = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.45f, 0.15f), Roughness = 0.8f };
+        return new MeshInstance3D { Mesh = new CapsuleMesh { Height = 1.8f, Radius = 0.23f, Material = mat }, Position = new Vector3(at.X, y + 0.9f, at.Y), Name = "Massstab_180" };
+    }
+
+    public override void _Ready()
+    {
+        var spec = (System.Environment.GetEnvironmentVariable("LS_POI") ?? "House:Intakt").Split(':');
+        var kind = Enum.Parse<BuildingKind>(spec[0]);
+        var state = spec.Length > 1 ? Enum.Parse<PoiState>(spec[1]) : PoiState.Intakt;
+        string seed = spec.Length > 2 ? spec[2] : "LORD-16";
+        bool anbau = System.Environment.GetEnvironmentVariable("LS_POI_FORM") == "anbau";   // Haus mit Anbau statt Garage zeigen
+        WorldGen w = null; (Settlement s, Building b, int i) pick = default;
+        foreach (var sd in new[] { seed, "LORD-16", "E5", "F6", "G7", "H8", "K9" }.Distinct())
+        {
+            w = new WorldGen(new WorldConfig { Seed = sd });
+            var ww = w;
+            pick = w.Settlements.OrderBy(s => s.Type == SettlementType.City ? 1 : 0).ThenBy(s => s.Id)
+                .SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
+                .Where(x => x.b.Kind == kind && x.b.State == state && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
+                .OrderByDescending(x => (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? (anbau ? 8 : 2) : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 16 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen
+            if (pick.b != null) { seed = sd; break; }
+        }
+        if (pick.b == null) { GD.PrintErr($"PoiVorschau: kein {kind} {state}"); return; }
+        var st = new Structure(77, "POI", 5);
+        PoiBlocks.PreviewPlinth = Sockel;   // Außentreppe bis zur Vorschau-Ebene
+        var p = PoiBlocks.Build(st, pick.b, pick.s, new List<BuildingFactory.ContainerInfo>(), w, new InteractWorld(), null,
+            new Rng(Rng.Mix(w.SeedHash, (ulong)(pick.s.Id * 1000 + pick.i) + 0xB10C)));
+        var root = st.Instantiate();
+        AddChild(root);
+        var lot = pick.b.Lot.Size != Vector2.Zero ? pick.b.Lot : pick.b.Footprint;
+        var door = pick.b.Openings.FirstOrDefault(o => o.Door);
+        if (System.Environment.GetEnvironmentVariable("LS_POI_INNEN") == "1" && door.Door)
+        {
+            // Innenansicht: Punkt hinter der Haustür auf den Ursprung, Blick vom Ursprung nach −z geht in den Raum (Tür liegt bei +z)
+            root.Position = new Vector3(-door.Inside.X, -p.Yg + Sockel, -door.Inside.Y);
+            var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
+            RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
+            // Maßstabsfigur in jedem Innenbild (Bau/Welt-QS R2): Raummitte geradeaus und je eine links und rechts
+            var perpI = new Vector2(-door.Out.Y, door.Out.X);
+            var room = pick.b.Interior.Grow(-0.45f);
+            foreach (var (d, sd) in new[] { (2.6f, 0.4f), (1.8f, 2.0f), (1.8f, -2.0f) })
+            {
+                var at = door.Inside - door.Out * d + perpI * sd;
+                at = new Vector2(Math.Clamp(at.X, room.Position.X, room.End.X), Math.Clamp(at.Y, room.Position.Y, room.End.Y));
+                root.AddChild(Figur(at, p.Yg));
+            }
+            GD.Print($"PoiVorschau innen: Tür {door.Pos} nach außen {door.Out}, Innenpunkt {door.Inside}");
+        }
+        else if (System.Environment.GetEnvironmentVariable("LS_POI_MITTE") == "1" && door.Door)
+        {
+            // Fassadenbilder: Grundrissmitte auf den Ursprung, Haustür zeigt nach +z
+            var c = pick.b.Footprint.GetCenter();
+            root.Position = new Vector3(-c.X, -p.Yg + Sockel, -c.Y);
+            var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
+            RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
+            root.AddChild(Figur(door.Pos + door.Out * 0.34f + new Vector2(-door.Out.Y, door.Out.X) * 1.2f, p.Yg));   // Maßstab M-34: auf dem Fußboden in der Fassadenebene neben der Tür
+            // an den übrigen Fassaden je eine Figur auf dem Gelände vor der Außenflucht (samt Anbau), damit jedes Fassadenbild eine hat
+            var plot = pick.b.Plot;
+            foreach (int side in new[] { 0, 1, 2, 3 })
+            {
+                if (side == pick.b.DoorSide) continue;
+                var o = side switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
+                var mid = plot.GetCenter() + o * ((side is 0 or 2 ? plot.Size.Y : plot.Size.X) / 2 + 0.6f) + new Vector2(-o.Y, o.X) * 1.2f;
+                root.AddChild(Figur(mid, p.Yg - Sockel));
+            }
+            var sz = pick.b.Footprint.Size; bool quer = MathF.Abs(door.Out.X) > 0.5f;
+            var pl = pick.b.Plot.Size;
+            GD.Print($"PoiVorschau Maße: breit {(quer ? sz.Y : sz.X)} tief {(quer ? sz.X : sz.Y)}, mit Veranda/Anbau breit {(quer ? pl.Y : pl.X)} tief {(quer ? pl.X : pl.Y)}, Mitte versetzt {(pick.b.Plot.GetCenter() - c).Rotated(MathF.Atan2(door.Out.X, door.Out.Y))}, Veranda {pick.b.Porch}, Anbau {pick.b.AnnexSide}, Garage {pick.b.GarageSide}");
+        }
+        else root.Position = new Vector3(-lot.GetCenter().X, -p.Yg + Sockel, -lot.GetCenter().Y);   // Boden knapp über der Vorschau-Ebene
+        if (p.Cells.Count > 0)
+        {
+            // Maße für QS_CHECK (Maßstab-Liste M): Außenmaß Rohbau ohne Sockel, Höhe Boden bis First
+            var keys = p.Cells.Where(kv => kv.Value.Part is not (PoiBlocks.Part.Fundament or PoiBlocks.Part.Dach or PoiBlocks.Part.Vordach or PoiBlocks.Part.Stuetze or PoiBlocks.Part.Insel)).Select(kv => kv.Key).ToList();
+            if (keys.Count > 0)
+                GD.Print($"PoiVorschau Rohbau: Zellen x {keys.Max(k => k.x) - keys.Min(k => k.x) + 1} × z {keys.Max(k => k.z) - keys.Min(k => k.z) + 1}, Höhe {keys.Max(k => k.y) - p.Yg + 1} Zellen über Boden");
+        }
+        if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CallDeferred("quit");
+        GD.Print($"PoiVorschau: {kind} {state} in {pick.s.Name} ({seed}), {p.Cells.Count} Blöcke, {p.Removed} durch Zustand entfernt, {p.Dropped} ohne Halt");
+    }
+}

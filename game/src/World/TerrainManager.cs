@@ -303,6 +303,17 @@ public partial class TerrainManager : Node3D
             (pine ? j.Pines : j.Broads).Add(tr);
             (pine ? j.PineKeys : j.BroadKeys).Add(key);
         }
+        // Ortsbäume (Stadtplaner, ab ls-gen-3.1): Parks, Friedhof, Kreisverkehr, Gärten
+        foreach (var (tt, idx) in _w.TownTreesInChunk(j.Cx, j.Cz, ChunkSize))
+        {
+            float y = _w.Height(tt.P.X, tt.P.Y);
+            var basis = new Basis(Vector3.Up, r.Range(0, MathF.Tau)).Scaled(new Vector3(tt.Scale, tt.Scale, tt.Scale));
+            var tr = new Transform3D(basis, new Vector3(tt.P.X, y - 0.15f, tt.P.Y));
+            long key = Harvest.TreeKey(j.Cx, j.Cz, 1000 + idx);
+            if (IsFelled(key)) { j.Stumps.Add(tr); continue; }
+            (tt.Pine ? j.Pines : j.Broads).Add(tr);
+            (tt.Pine ? j.PineKeys : j.BroadKeys).Add(key);
+        }
     }
 
     private void Apply(Chunk c, Job j)
