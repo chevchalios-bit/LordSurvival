@@ -87,6 +87,12 @@ public partial class EnvController : Node3D
             Env.SdfgiEnergy = 1f; Env.SdfgiBounceFeedback = 0.5f;
         }
         if (OS.GetEnvironment("LS_AGX") == "1") Env.TonemapMode = Godot.Environment.ToneMapper.Agx;
+        // Einzelschalter (Leistungsprüfer): im Normalfall einzelne Teile abschalten, um die Kosten zu messen
+        if (Aus("ssil")) Env.SsilEnabled = false;
+        if (Aus("ssao")) Env.SsaoEnabled = false;
+        if (Aus("nebel")) Env.VolumetricFogEnabled = false;
+        if (Aus("glow")) Env.GlowEnabled = false;
+        if (Aus("ssr")) Env.SsrEnabled = false;
         WorldEnv = new WorldEnvironment { Environment = Env };
         AddChild(WorldEnv);
 
@@ -132,36 +138,61 @@ public partial class EnvController : Node3D
     public static readonly bool GrafikMax =
         (OS.GetEnvironment("LS_GRAFIK") ?? "").StartsWith("max") || Array.IndexOf(OS.GetCmdlineUserArgs(), "--grafik-max") >= 0
         || Array.IndexOf(OS.GetCmdlineArgs(), "--grafik-max") >= 0;
-    public static readonly bool GrafikMaxGi = (OS.GetEnvironment("LS_GRAFIK") ?? "") == "max+gi";
+    public static readonly bool GrafikMaxGi = (OS.GetEnvironment("LS_GRAFIK") ?? "").Contains("+gi");
+
+    /// <summary>
+    /// Einzelschalter zum Eingrenzen der Kosten (Leistungsprüfer 7.12. 08:09). Jeder Teil kann abgeschaltet werden,
+    /// im Endgrafik-Lauf wie im Normalfall: LS_GRAFIK=max,-punktlichter,-nebel oder LS_AUS=ssil,nebel.
+    /// Namen: agx, ssr, ssao, ssil, nebel (Volumennebel), glow, punktlichter, punktschatten, weichschatten,
+    /// schattenweit (220 m), gewitter, scans (Bodenscans), sdfgi.
+    /// </summary>
+    private static readonly HashSet<string> _aus = Teile();
+    private static HashSet<string> Teile()
+    {
+        var h = new HashSet<string>();
+        foreach (var q in new[] { OS.GetEnvironment("LS_GRAFIK") ?? "", OS.GetEnvironment("LS_AUS") ?? "" })
+            foreach (var t in q.Split(new[] { ',', ' ', ';' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var n = t.Trim();
+                if (n.StartsWith("-")) h.Add(n.Substring(1).ToLowerInvariant());
+                else if (q == (OS.GetEnvironment("LS_AUS") ?? "") && q.Length > 0) h.Add(n.ToLowerInvariant());
+            }
+        if (h.Count > 0) GD.Print($"[Grafik] abgeschaltet: {string.Join(", ", h)}");
+        return h;
+    }
+    /// <summary>true, wenn dieser Teil per LS_AUS bzw. LS_GRAFIK=...,-teil abgeschaltet ist.</summary>
+    public static bool Aus(string teil) => _aus.Contains(teil);
     private readonly List<OmniLight3D> _maxLichter = new();
     private float _maxLichtT;
 
     private void GrafikMaxEinschalten()
     {
         GD.Print("[Grafik] LS_GRAFIK=max: Endgrafik-Last fuer Messungen (Test, ungeprueft)");
-        Env.TonemapMode = Godot.Environment.ToneMapper.Agx;
-        Env.SsrEnabled = true; Env.SsrMaxSteps = 96; Env.SsrFadeIn = 0.15f; Env.SsrFadeOut = 2f;
-        Env.SsaoEnabled = true; Env.SsilEnabled = true; Env.GlowEnabled = true;
-        Env.VolumetricFogEnabled = true;
-        RenderingServer.EnvironmentSetSsaoQuality(RenderingServer.EnvironmentSsaoQuality.Ultra, false, 0.5f, 3, 50f, 300f);
-        RenderingServer.EnvironmentSetSsilQuality(RenderingServer.EnvironmentSsilQuality.Ultra, false, 0.5f, 4, 50f, 300f);
-        RenderingServer.EnvironmentSetVolumetricFogVolumeSize(192, 128);
-        RenderingServer.EnvironmentGlowSetUseBicubicUpscale(true);
-        RenderingServer.DirectionalSoftShadowFilterSetQuality(RenderingServer.ShadowQuality.SoftHigh);
-        RenderingServer.PositionalSoftShadowFilterSetQuality(RenderingServer.ShadowQuality.SoftHigh);
-        QualityShadowDistance = 220f;
-        Sun.DirectionalShadowMaxDistance = QualityShadowDistance;
-        if (GrafikMaxGi)
+        if (!Aus("agx")) Env.TonemapMode = Godot.Environment.ToneMapper.Agx;
+        if (!Aus("ssr")) { Env.SsrEnabled = true; Env.SsrMaxSteps = 96; Env.SsrFadeIn = 0.15f; Env.SsrFadeOut = 2f; }
+        if (!Aus("ssao")) { Env.SsaoEnabled = true; RenderingServer.EnvironmentSetSsaoQuality(RenderingServer.EnvironmentSsaoQuality.Ultra, false, 0.5f, 3, 50f, 300f); }
+        if (!Aus("ssil")) { Env.SsilEnabled = true; RenderingServer.EnvironmentSetSsilQuality(RenderingServer.EnvironmentSsilQuality.Ultra, false, 0.5f, 4, 50f, 300f); }
+        if (!Aus("glow")) { Env.GlowEnabled = true; RenderingServer.EnvironmentGlowSetUseBicubicUpscale(true); }
+        if (!Aus("nebel")) { Env.VolumetricFogEnabled = true; RenderingServer.EnvironmentSetVolumetricFogVolumeSize(192, 128); }
+        if (!Aus("weichschatten"))
+        {
+            RenderingServer.DirectionalSoftShadowFilterSetQuality(RenderingServer.ShadowQuality.SoftHigh);
+            RenderingServer.PositionalSoftShadowFilterSetQuality(RenderingServer.ShadowQuality.SoftHigh);
+        }
+        if (!Aus("schattenweit")) { QualityShadowDistance = 220f; Sun.DirectionalShadowMaxDistance = QualityShadowDistance; }
+        if (GrafikMaxGi && !Aus("sdfgi"))
         {
             Env.SdfgiEnabled = true;
             Env.SdfgiCascades = 6; Env.SdfgiMinCellSize = 0.2f; Env.SdfgiUseOcclusion = true; Env.SdfgiReadSkyLight = true;
         }
-        // Platzhalter für Feuer, Lampen, Mündungsfeuer: 16 Punktlichter mit Schatten im Umkreis der Kamera
-        for (int i = 0; i < 16; i++)
+        // Platzhalter für Feuer, Lampen, Mündungsfeuer: 16 Punktlichter mit Schatten im Umkreis der Kamera.
+        // -punktlichter lässt sie ganz weg, -punktschatten lässt sie ohne Schatten laufen (Leistungsprüfer: 96 Schattenpässe).
+        int nl = Aus("punktlichter") ? 0 : 16;
+        for (int i = 0; i < nl; i++)
         {
             var l = new OmniLight3D
             {
-                LightColor = new Color(1f, 0.62f, 0.32f), LightEnergy = 2.2f, OmniRange = 9f, ShadowEnabled = true,
+                LightColor = new Color(1f, 0.62f, 0.32f), LightEnergy = 2.2f, OmniRange = 9f, ShadowEnabled = !Aus("punktschatten"),
                 OmniShadowMode = OmniLight3D.ShadowMode.Cube, LightVolumetricFogEnergy = 1.5f,
             };
             AddChild(l); _maxLichter.Add(l);
@@ -171,7 +202,7 @@ public partial class EnvController : Node3D
     private void GrafikMaxTick(float dt, Vector3 camPos)
     {
         // Wetter auf das Teuerste: Gewitterregen, volle Nässe, Bodennebel
-        Weather = WeatherKind.Gewitter; Target = WeatherKind.Gewitter; Wetness = 1f;
+        if (!Aus("gewitter")) { Weather = WeatherKind.Gewitter; Target = WeatherKind.Gewitter; Wetness = 1f; }
         _maxLichtT += dt;
         for (int i = 0; i < _maxLichter.Count; i++)
         {

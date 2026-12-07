@@ -64,7 +64,7 @@ public static class Art
     /// </summary>
     private static void GroundScans()
     {
-        if (OS.GetEnvironment("LS_SCANS") == "0") return;
+        if (OS.GetEnvironment("LS_SCANS") == "0" || LordSurvival.Env.EnvController.Aus("scans")) return;
         var alb = GD.Load<TextureLayered>("res://assets/materials/ground/boden_albedo.webp");
         var nrm = GD.Load<TextureLayered>("res://assets/materials/ground/boden_normal.webp");
         if (alb == null || nrm == null) { GD.PushWarning("Bodenscans fehlen, Gelände ohne Scans"); return; }
