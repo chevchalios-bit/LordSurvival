@@ -78,6 +78,8 @@ Vorspann: Ausnahme für die eigenen Mod-Waffen des Auftraggebers im Privatprojek
 
 04a, 04c und 13d: Ist unklar, wie etwas aussehen soll, sucht jede Rolle selbst nach Referenzbildern aus 7 Days to Die. Das Ziel ist „in diese Richtung, nur noch realistischer“. Jede Optik-Abgabe nennt ihre Referenz (Lord 7.12.2026).
 
+04a: Optik-Ziele R1 bis R8 aus Lords 13 Referenzbildern vom 7.12.2026. Referenzbilder aus fremden Spielen bleiben projektintern.
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -392,7 +394,17 @@ Natürliche Kontraste und zurückhaltende Farbabstimmung. Blendung, Bewegungsuns
 
 Referenz 7 Days to Die · neu in v18
 
-Richtschnur für Aussehen und Stimmung ist 7 Days to Die, in Richtung mehr Realismus weitergedacht. Lords Referenzbilder liegen beim Technical Artist und in konzeptgrafiken/referenz_lord. Fehlt dort eine passende Vorlage, sucht die Rolle selbst nach Bildern oder Videos aus dem Spiel und gibt die Quelle an. Referenzen dienen nur dem Vergleich. Texturen, Modelle oder Bilder aus 7 Days werden nicht übernommen.
+Richtschnur für Aussehen und Stimmung ist 7 Days to Die, in Richtung mehr Realismus weitergedacht. Lords 13 Referenzbilder (7.12.2026) liegen projektintern in lordsurvival/referenz/optik_7days/ (LIESMICH.md), weitere in konzeptgrafiken/referenz_lord. Fehlt dort eine passende Vorlage, sucht die Rolle selbst nach Bildern oder Videos aus dem Spiel und gibt die Quelle an. Referenzen dienen nur dem Vergleich. Texturen, Modelle oder Bilder aus 7 Days werden nicht übernommen.
+
+Optik-Ziele R1 bis R8 · neu in v18
+
+Aus Lords Referenz vom 7.12.2026, Abnahme je Ziel mit Vergleichsbild durch den Technical Artist. R1 tiefstehende, warme Sonne, Gegenlicht mit Lichtschleier um die Sonne und über Dachkanten. R2 Dunst in der Ferne, Hügel und Hochhäuser heller und blauer, Volumenstrahlen bei tiefer Sonne. R3 weiche, satte Schatten mit Streuung zur Spitze, dunkle, aber nie schwarze Schattenseiten. R4 Wolkenhimmel mit Haufenwolken und Tiefe, Abendhimmel violett bis orange. R5 verwitterte Holzfassaden mit sichtbarer Maserung, abblätternder Farbe und Schindeldächern. R6 dichtes, büscheliges Gras mit Blüten (weiß, blau, rot) und trockenen Halmen. R7 Ödland und Wüste in Ocker bis Rotbraun, Felsnadeln am Horizont. R8 Stadt im Verfall: Staub in der Luft, verbranntes Grau, Schutt mit warmem Streiflicht.
+
+Realistischer als das Vorbild: kein Comic-Kontrast (AgX statt ACES, weiche Lichter, kein Überstrahlen), echte Schattenstreuung und Kontaktschatten, Materialien aus Fotoscans, Pflanzen mit Lichtdurchgang durch das Blatt, Farbabstimmung je Tageszeit.
+
+Referenzbilder aus fremden Spielen · neu in v18
+
+Sie bleiben projektintern. Sie gehen nicht an Discord, nicht in Abgaben oder Vorschaubilder und werden nicht in Dokumente eingebettet. Verweise erfolgen nur über den Pfad. Kopiert wird nichts, weder Texturen noch Modelle noch Gebäudeformen. Abgeleitet werden nur Licht-, Farb- und Stimmungsziele.
 
 04b Licht, Schatten und Atmosphäre
 

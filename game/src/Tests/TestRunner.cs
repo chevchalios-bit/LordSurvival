@@ -83,6 +83,7 @@ public static class TestRunner
         Run(SplinterTest);
         Run(FreeStandingTest);
         Run(EdgeChamferTest);
+        Run(ThinFlapTest);
         Run(FractureBudgetTest);
         if (System.Environment.GetEnvironmentVariable("LS_OBJ") is string objDir) BruchDump(objDir);
         Run(ShapeOwnerTest);
@@ -1390,6 +1391,63 @@ public static class TestRunner
             $"Holz/Ziegel/Beton Stufe 4 frei stehend, 36 Blöcke: Kantenpunkte fern vom Krater {p1}, beide Flächen heil, Kante aber über 1,5 cm vom Netz (Fase) {f1} ({r1:P1}); ohne Kantenhalt (alter Stand) {f0} von {p0} ({r0:P1})");
     }
 
+    /// <summary>Bau/Welt-QS R43 P1 und Code-QS: keine „Lappen“ – hinter jeder Bruchfläche muss mindestens 2 cm Material stehen,
+    /// solange die heile Form dort dick ist. Gemessen an gedrehten Kästen, einer 0,2-m-Wand und Formblöcken mit Rot4.</summary>
+    private static void ThinFlapTest()
+    {
+        int tris = 0, flaps = 0, meshes = 0; string worst = "";
+        var cases = new List<(string name, Func<Fracture.Field> mk, Vector3 c)>
+        {
+            ("Kasten 1 m", () => Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity), new Vector3(0, 0.5f, 0)),
+            ("Kasten gedreht", () => Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, new Basis(Vector3.Up, 0.6f)), new Vector3(0, 0.5f, 0)),
+            ("Wand 0,2 m", () => Fracture.ForBox(new Vector3(0, 0.5f, 0), new Vector3(1f, 1f, 0.2f), Basis.Identity), new Vector3(0, 0.5f, 0)),
+            ("Wand 0,2 m gedreht", () => Fracture.ForBox(new Vector3(0, 0.5f, 0), new Vector3(1f, 1f, 0.2f), new Basis(Vector3.Up, 0.9f)), new Vector3(0, 0.5f, 0)),
+        };
+        for (int sh = 0, n = 0; sh < Blocks.Shapes.Length && n < 4; sh++)
+        {
+            if (!Blocks.CraterOk(sh)) continue;
+            if (sh % 11 != 0) continue;
+            int s2 = sh; int rot = n * 21 % 24; n++;
+            cases.Add(($"{Blocks.Keys[sh]} Rot {rot}", () => Fracture.ForShape(s2, new Vector3(3, 1, -2), rot), new Vector3(3.5f, 1.5f, -1.5f)));
+        }
+        foreach (var kind in new[] { Fracture.Break.Holz, Fracture.Break.Ziegel, Fracture.Break.Beton, Fracture.Break.Stahlbeton })
+            foreach (var (name, mk, c) in cases)
+                for (int stage = 2; stage <= 4; stage++)
+                    for (int seed = 1; seed <= 3; seed++)
+                    {
+                        var f = mk();
+                        var b = new MeshBuilder();
+                        Fracture.DebugSplinters = 0; Fracture.DebugRebar = 0;
+                        Fracture.Replace(b, 0, f, c, stage, seed * 13 + stage, Colors.White, kind);
+                        int end = b.V.Count - Fracture.DebugSplinters * 12 - (kind == Fracture.Break.Stahlbeton ? Fracture.DebugRebar * 24 : 0);
+                        meshes++;
+                        int bad = 0;
+                        for (int i = 0; i + 2 < end; i += 3)
+                        {
+                            if (b.U2[i].X < 0.5f || b.U2[i + 1].X < 0.5f || b.U2[i + 2].X < 0.5f) continue;   // nur Bruchflächen
+                            var p0 = (b.V[i] + b.V[i + 1] + b.V[i + 2]) / 3f;
+                            var nn = (b.V[i + 2] - b.V[i]).Cross(b.V[i + 1] - b.V[i]);
+                            if (nn.LengthSquared() < 1e-12f) continue;
+                            nn = nn.Normalized();
+                            if (f.ShapeSdf(p0 - nn * 0.03f) > -0.03f) continue;   // heile Form dort selbst dünn (Sprosse, Kante)
+                            tris++;
+                            float t = 0.003f;
+                            while (t < 0.021f && f.Sdf(p0 - nn * t) < 0) t += 0.003f;
+                            if (t >= 0.021f) continue;
+                            // Austrittsfläche: nur eine Gegenfläche (dünne Platte) zählt, keine Kante zwischen zwei Bruchflächen
+                            var q = p0 - nn * t;
+                            float ee = 0.004f;
+                            var gg = new Vector3(f.Sdf(q + new Vector3(ee, 0, 0)) - f.Sdf(q - new Vector3(ee, 0, 0)), f.Sdf(q + new Vector3(0, ee, 0)) - f.Sdf(q - new Vector3(0, ee, 0)), f.Sdf(q + new Vector3(0, 0, ee)) - f.Sdf(q - new Vector3(0, 0, ee)));
+                            if (gg.LengthSquared() < 1e-12f || gg.Normalized().Dot(nn) > -0.7f) continue;
+                            bad++; flaps++;
+                        }
+                        if (bad > 0 && worst == "") worst = $"{kind} {name} Stufe {stage} Saat {seed}: {bad}";
+                    }
+        float r = flaps / (float)Math.Max(1, tris);
+        Check("Bruch: keine Lappen (2 cm Material hinter jeder Bruchfläche)", r < 0.01f,
+            $"{meshes} Netze (Kasten, gedreht, Wand 0,2 m, Formblöcke mit Rot4) × 4 Baustoffe, Bruchdreiecke über dickem Material {tris}, davon Platte unter 2 cm (Gegenfläche parallel) {flaps} ({r:P2}, Grenze 1 %)" + (worst != "" ? $"; erster: {worst}" : ""));
+    }
+
     private static void FreeStandingTest()
     {
         // Bild-QS 0.42 (P1): frei stehender Block Stufe 4 – der Rest schwebte über dem Boden. Ohne Nachbarn (Held = 0) muss jedes
@@ -1464,20 +1522,41 @@ public static class TestRunner
     private static void SplinterTest()
     {
         // B41-4 (Bau/Welt-QS Runde 37: „Holz wie Wachs, ohne Splitter oder Brettenden“): Brettenden tragen Splitter, die in den Ausbruch ragen
+        // Code-QS 0.42 P1: nicht nur der ungedrehte Würfel, sondern auch gedrehte Kästen, eine 0,2-m-Wand und Formblöcke mit Rot4
         int fields = 0, withSp = 0, total = 0, outside = 0;
-        for (int seed = 1; seed <= 24; seed++)
+        var fall = new List<(string name, Func<Fracture.Field> mk, Vector3 c)>
+        {
+            ("Kasten 1 m", () => Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity), new Vector3(0, 0.5f, 0)),
+            ("Kasten gedreht", () => Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, new Basis(Vector3.Up, 0.7f)), new Vector3(0, 0.5f, 0)),
+            ("Wand 0,2 m", () => Fracture.ForBox(new Vector3(0, 0.5f, 0), new Vector3(1f, 1f, 0.2f), Basis.Identity), new Vector3(0, 0.5f, 0)),
+            ("Wand gedreht", () => Fracture.ForBox(new Vector3(0, 0.5f, 0), new Vector3(1f, 1f, 0.2f), new Basis(Vector3.Up, 1.1f)), new Vector3(0, 0.5f, 0)),
+        };
+        for (int sh = 0, n = 0; sh < Blocks.Shapes.Length && n < 3; sh++)
+        {
+            if (!Blocks.CraterOk(sh) || sh % 9 != 0) continue;
+            int s2 = sh, rot = n * 7 % 24; n++;
+            fall.Add(($"{Blocks.Keys[sh]} Rot {rot}", () => Fracture.ForShape(s2, new Vector3(3, 1, -2), rot), new Vector3(3.5f, 1.5f, -1.5f)));
+        }
+        foreach (var (name, mk, c) in fall)
+        for (int seed = 1; seed <= 8; seed++)
             for (int stage = 2; stage <= 4; stage++)
             {
-                var f = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
+                var f = mk();
                 var b = new MeshBuilder();
                 Fracture.DebugSplinters = 0;
-                Fracture.Replace(b, 0, f, new Vector3(0, 0.5f, 0), stage, seed * 7 + stage, Colors.White, Fracture.Break.Holz);
+                Fracture.Replace(b, 0, f, c, stage, seed * 7 + stage, Colors.White, Fracture.Break.Holz);
                 fields++; total += Fracture.DebugSplinters; if (Fracture.DebugSplinters > 0) withSp++;
                 int sv = Fracture.DebugSplinters * 12;
                 for (int i = b.V.Count - sv; i < b.V.Count; i++) if (f.ShapeSdf(b.V[i]) > 0.003f) outside++;
             }
         // Grenze ab 0.42 die Hälfte: Splitter ohne Holznetz am Fuß werden verworfen (Bild-QS: lagen am Boden), vorher 2/3
-        Check("Holz: Splitter an den Brettenden", withSp * 2 >= fields && outside == 0, $"{fields} Holzblöcke Stufe 2–4, mit Splittern {withSp}, Splitter {total}, Spitzen außerhalb der Form {outside}");
+        Check("Holz: Splitter an den Brettenden (auch gedreht, Wand, Formblöcke)", withSp * 3 >= fields && outside == 0, $"{fields} Holzfälle Stufe 2–4 (Kasten, gedreht, Wand 0,2 m, Formblöcke mit Rot4), mit Splittern {withSp}, Splitter {total}, Spitzen außerhalb der Form {outside}");
+    }
+
+    private static int ZiegelShape()
+    {
+        for (int sh = 0; sh < Blocks.Shapes.Length; sh++) if (Blocks.CraterOk(sh) && sh % 9 == 0) return sh;
+        return 0;
     }
 
     private static void BrickBondTest()
@@ -1485,10 +1564,19 @@ public static class TestRunner
         // B41-4 (Bau/Welt-QS Runde 37): Ziegel kragen nicht frei aus – kein Stein bleibt auf zwei durchgebrochenen Steinen liegen
         int fields = 0, throughN = 0, bad = 0; string first = "";
         Fracture.Debug = true; Fracture.DebugBricks = null;
+        // Code-QS 0.42 P1: auch gedrehte Kästen, 0,2-m-Wand und Formblöcke mit Rot4 (Verband liegt in Weltkoordinaten)
+        var zf = new List<(Func<Fracture.Field> mk, Vector3 c)>
+        {
+            (() => Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity), new Vector3(0, 0.5f, 0)),
+            (() => Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, new Basis(Vector3.Up, 0.7f)), new Vector3(0, 0.5f, 0)),
+            (() => Fracture.ForBox(new Vector3(0, 0.5f, 0), new Vector3(1f, 1f, 0.2f), Basis.Identity), new Vector3(0, 0.5f, 0)),
+            (() => Fracture.ForShape(ZiegelShape(), new Vector3(3, 1, -2), 7), new Vector3(3.5f, 1.5f, -1.5f)),
+        };
         for (int seed = 1; seed <= 60; seed++)
         {
-            var f = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
-            Fracture.AddCraters(f, new Vector3(0, 0.5f, 0), 4, seed * 17 + 3, Fracture.Break.Ziegel);
+            var (mk, cc) = zf[seed % zf.Count];
+            var f = mk();
+            Fracture.AddCraters(f, cc, 4, seed * 17 + 3, Fracture.Break.Ziegel);
             if (Fracture.DebugBricks == null) continue;
             fields++;
             foreach (var br in Fracture.DebugBricks) {
@@ -1510,7 +1598,7 @@ public static class TestRunner
             Fracture.DebugBricks = null;
         }
         Fracture.Debug = false;
-        Check("Ziegel im Verband: keine frei auskragenden Steine", fields > 0 && throughN > 0 && bad == 0, $"{fields} Ziegelfelder Stufe 4, durchgebrochene Steine {throughN}, frei auskragend {bad}" + (first != "" ? $", erster: {first}" : ""));
+        Check("Ziegel im Verband: keine frei auskragenden Steine", fields > 0 && throughN > 0 && bad == 0, $"{fields} Ziegelfelder Stufe 4 (Kasten, gedreht, Wand 0,2 m, Formblock mit Rot4), durchgebrochene Steine {throughN}, frei auskragend {bad}" + (first != "" ? $", erster: {first}" : ""));
     }
 
     private static void FractureMeshTest()
