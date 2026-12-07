@@ -65,6 +65,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Einzeltür | Öffnung 1 × 2 Blöcke, **lichte Breite ≥ 0,80 m, lichte Höhe ≥ 1,875 m** (Spieler 1,80 + Luft) | POI v1: 1 × 2 Zellen ok; Türrahmen-Form „tuer“ hat in jedem Feld einen Sturz bei 0,88 m (Blocks.cs, Formliste Nr. 10); Starthaus stapelt 3 davon (Main.cs:389) | **P1 M-04** |
 | Türöffnung ½ Block | 0,50 m lichte Breite < Spielerdurchmesser 0,64 m | Formen to_4_* (PR #15) | **P2 M-05** als „nicht begehbar“ kennzeichnen |
 | Doppeltür, Tor | 2 × 2, Garagentor 3 × 3 bis 5 × 3 | – | – |
+| Garagentor Pkw (Wohnhaus) | licht ≥ 2,20 m hoch (2,20–2,50), ≥ 2,50 m breit (3 m empfohlen), Sturz als Formblock wie bei Türen (Ober-QS 7.12. 08:01). Werkstatt, Feuerwache, Lkw-Halle weiter 3 × 3 bis 5 × 3 | POI v1 r3: 3 × 2,0 | **P2 M-38** |
 | Fenster Wohnhaus | Brüstung 0,9 bis 1,0 m, Sturz 2,0 bis 2,1 m | POI v1: Brüstung 0,5 m, Öffnung 0,5 bis 2,0 m; alter Generator 1,0 / 2,1 ok | **P2 M-06** (Brüstung niedrig, Parkour-Absicht mit Lord klären) |
 | Innenwand | 0,1 bis 0,2 m | Wand-Form 0,2 m | ok |
 | Treppe | 1 Block hoch auf 1 Block Länge wie Vorbild, 3 bis 6 Stufen je Block | 3 Stufen je Block | ok |
@@ -168,7 +169,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-35 | erledigt (0adab28: Rand 2,23 m, Test je Vordachzelle ≥2,20) | POI Runde 3 (g9tovz e954e9db): Veranda-Pultdach lichte Höhe am Rand 2,00 m über dem Zugang zur Haustür (Richtwert Traufkante über Wegen/Türen ≥2,20 m, 3.2). Vorschlag: Platten außen ab 2,25 m (z. B. Plate(2,5)/(5,8) statt (0,4)/(4,8)). Anbau-Traufe 3,0 m, Geländer 0,95 m, Fenster 1,0/2,0 m ok. | POI-Designer |
 | M-36 | erledigt (7c8b59c1: immer 6 lang, Tor zur Front, 5,75 m Fahrlänge, Test) | POI-Garage (g9tovz 87935f2d/0adab28, PoiBlocks.Wing): Fahrtrichtung zu kurz für ein Auto. Tor in der Außenwand: 4 Zellen tief ≈3,25 m licht; Tor in der Hausfront mit Länge 5: ≈4,25 m licht. Soll: Einfahrtslänge ≥6 Zellen (≈5,25 m licht, Pkw 4,5–5 m, Vorbild Polizeiauto 5 Blöcke), Breite ≥3 m licht. Tor 3×2 m ok, Traufe 3,0 ok. | POI-Designer |
 | M-37 | P1 | POI v1 r3 (7c8b59c): Haustür, Anbautür lichte Breite 0,75 m zwischen ¼-Wänden (QS_CHECK Liste M). Soll ≥0,80 m (3.2). Vorschlag: Laibung je Seite ≤0,10 m oder Tür-Laibungsteil statt ¼-Wand an der Öffnung. | POI-Designer |
-| M-38 | P2 | POI-Garagentor 3 × 2,0 m; Tabelle 3.2 nennt Garagentor 3 × 3 bis 5 × 3 (Vorbild). Bei Freigabe M-36 übersehen. Soll: Tor ≥2,5 m hoch oder Ober-QS legt 2,0–2,2 m (Pkw) als zulässig fest. | POI-Designer, Ober-QS |
+| M-38 | P2 | POI-Garagentor 3 × 2,0 m; Tabelle 3.2 nennt Garagentor 3 × 3 bis 5 × 3 (Vorbild). Bei Freigabe M-36 übersehen. Soll (Ober-QS 7.12.): Pkw-Garagentor licht ≥2,20 m hoch, ≥2,50 m breit. | POI-Designer, Ober-QS |
 
 ## 6. Werkzeug
 
