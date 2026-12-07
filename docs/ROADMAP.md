@@ -1,6 +1,6 @@
 # Roadmap LordSurvival
 
-**Stand:** 07.12.2026, 05:45 Uhr (Prioritäten nach Lord 05:38) · main = M2-0.41.0-cp (+ Klang, Kisten, Gore, Ziegel), 0.42 in Arbeit  
+**Stand:** 07.12.2026, 07:10 Uhr (Fallen und Geschütze ergänzt) · main = M2-0.41.0-cp (+ Klang, Kisten, Gore, Ziegel), 0.42 in Arbeit  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
@@ -46,6 +46,9 @@ Die Kennungen R1–R25 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 | 3 | Herstellen, Überleben | R27b Herstellen, Bauen, Balance | 1.2.2027 | 28.2.2027 | wahrscheinlich |
 | 4 | Schusswaffen | R18 Schusswaffen W4–W6 | 15.2.2027 | 21.3.2027 | wackelig |
 | 4 | Schusswaffen | R19 Anbauteile, Lords Mods | 15.3.2027 | 11.4.2027 | wackelig |
+| 4 | Fallen, Geschütze | R29 Strom, animierte Fallen | 1.3.2027 | 21.3.2027 | wackelig |
+| 4 | Fallen, Geschütze | R29b Feuernde Geschütze | 22.3.2027 | 18.4.2027 | wackelig |
+| 4 | Fallen, Geschütze | R29c Hordennacht messen | 19.4.2027 | 25.4.2027 | wackelig |
 | 4 | Fahrzeuge M3 | R22 Fahrphysik, Pkw, Lkw | 1.3.2027 | 21.3.2027 | wackelig |
 | 4 | Fahrzeuge M3 | R22b Module, Teile, Schaden | 22.3.2027 | 18.4.2027 | wackelig |
 | 4 | Fahrzeuge M3 | R22c Cockpit, Schlamm | 12.4.2027 | 30.4.2027 | wackelig |
@@ -72,7 +75,7 @@ Bekannte Fehler B41-1 bis B41-5 (Leiter am Brettzugang, steife Arme bei Gefallen
 
 ### R2 PC-Abnahme: M1 und M2 werden „spielbar“ (10.–13.12., wahrscheinlich)
 
-Begehung und Messung nach Kapitel 10d am Referenz-PC: 3 × 10 Minuten Teststrecke, 600 Zombies, Ziel 143 echte FPS (6,99 ms). Danach dürfen M1 und M2 laut Master 13f „spielbar“ heißen. Weitere Messungen: Weihnachtsstand (21.–23.12.) und vor dem Start von M3 (Ende Februar).
+Begehung und Messung nach Kapitel 10d am Referenz-PC: 3 × 10 Minuten Teststrecke, 600 Zombies, Ziel 143 echte FPS (6,99 ms). Danach dürfen M1 und M2 laut Master 13f „spielbar“ heißen. Weitere Messungen: Weihnachtsstand (21.–23.12.) und vor dem Start von M3 (Ende Februar). Ab April zusätzlich die Hordennacht mit Fallen, Geschützen und Zerstörung (R29).
 
 - Hängt ab von: R1; Lord am PC (etwa 1–2 Stunden je Messrunde).
 - Zuständig: Lord, Beta, Technical Artist
@@ -278,6 +281,14 @@ Fahrphysik mit Shift (MIT), Pkw und Lkw zuerst, dann alle Klassen modular, Teile
 - Zuständig: Spiel-Thread, neue Rolle Fahrzeuge
 - Fertig, wenn: Jede Klasse fährt, Abnahme am PC.
 
+### R29 Fallen, Geschütze und Zerstörung in der Hordennacht (1.3.–25.4., wackelig)
+
+Ganz nach dem Vorbild 7 Days to Die (Lord 7.12.): Strom aus Generator, Batterie und Solar mit Kabeln, Schaltern und Sensoren (Kapitel 11). Animierte Fallen (Stacheln, Klingen, Elektrozaun, Sprengfallen) und feuernde Geschütze mit Munition aus dem Lager, Mündungsfeuer und Klang. Zombies zerstören dabei Bauten Block für Block. Alles zählt beim Leistungsziel mit: 143 echte FPS in der Hordennacht, mit Fallen, Geschützen, Zerstörung und Trümmern.
+
+- Hängt ab von: Blutmond und Belagerung (vorhanden), Zerstörung je Block (M2-27d, PHYS-02), echte Geschosse aus R18, Herstellen und Bauen (R27b), VFX, Sound.
+- Zuständig: Spiel-Thread, Game Designer, VFX, Sound, Technical Artist
+- Fertig, wenn: Messung am PC: Hordennacht mit voller Verteidigung bei 143 FPS (p99 ≤ 6,99 ms).
+
 ## Läuft quer durch alles
 
 ### R23 Sound (laufend, Schritte zuletzt, wahrscheinlich)
@@ -298,7 +309,7 @@ FSR 2 kommt mit Godot. DLSS (auch DLSS 5) über Streamline: zuerst den Aufwand p
 
 ## Reihenfolge
 
-R1 0.42 → R2 PC-Abnahme → R8–R11 POIs → R13 W3 Dörfer und Städte → R16 Untertage → R20/R21 Ragdoll → R26 Spieler → R27 Überleben und Herstellen → R2c Abnahme → R18 Schusswaffen, R22 M3
+R1 0.42 → R2 PC-Abnahme → R8–R11 POIs → R13 W3 Dörfer und Städte → R16 Untertage → R20/R21 Ragdoll → R26 Spieler → R27 Überleben und Herstellen → R2c Abnahme → R18 Schusswaffen, R22 M3, R29 Fallen und Geschütze
 
 Verzögert sich ein Schritt auf dieser Linie, rutscht alles dahinter mit.
 
