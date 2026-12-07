@@ -63,7 +63,7 @@ public partial class PoiVorschau : Node3D
             root.Position = new Vector3(-c.X, -p.Yg + Sockel, -c.Y);
             var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
             RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
-            root.AddChild(Figur(door.Pos + door.Out * 1.0f + new Vector2(-door.Out.Y, door.Out.X) * 1.2f, p.Yg - Sockel));
+            root.AddChild(Figur(door.Pos + door.Out * 0.34f + new Vector2(-door.Out.Y, door.Out.X) * 1.2f, p.Yg));   // Maßstab M-34: auf dem Fußboden in der Fassadenebene neben der Tür
             var sz = pick.b.Footprint.Size; bool quer = MathF.Abs(door.Out.X) > 0.5f;
             GD.Print($"PoiVorschau Maße: breit {(quer ? sz.Y : sz.X)} tief {(quer ? sz.X : sz.Y)}");
         }
