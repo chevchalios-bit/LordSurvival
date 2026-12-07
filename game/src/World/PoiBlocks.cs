@@ -80,6 +80,9 @@ public static class PoiBlocks
     public static BShape WallT => (BShape)Blocks.Find("wv_t_4");
     /// <summary>Dachplatte flach: Fuß/Kopf in Achteln (dp_{y0}_{y1}_2), sonst Platte.</summary>
     public static BShape Plate(int y0, int y1) { int i = Blocks.Find($"dp_{y0}_{y1}_2"); return i >= 0 ? (BShape)i : BShape.Platte; }
+    /// <summary>Pfostenkopf ¼ × ½ × ¼ m mittig, unten (Veranda, unter der Dachplatte): Katalog q_r4_m2_m2 gekippt (Lage PostTopRot).</summary>
+    public static BShape PostTop => (BShape)Blocks.Find("q_r4_m2_m2");
+    public const int PostTopRot = 4 << 2;
     /// <summary>Nur Vorschau: Sockelhöhe über der Vorschau-Ebene statt Gelände (PoiVorschau.Sockel).</summary>
     public static float? PreviewPlinth;
 
@@ -243,7 +246,7 @@ public static class PoiBlocks
     }
 
     /// <summary>Veranda vor der Haustür (Vorbild: Holzveranda mit Pultdach): Holzdielen auf Bodenhöhe, Pfosten an den Außenecken,
-    /// Geländer ringsum außer am Zugang, Pultdach aus flachen Dachplatten (lichte Höhe am Rand 2,0 m), das an Traufe bzw. Giebel anschließt.
+    /// Geländer ringsum außer am Zugang, Pultdach aus flachen Dachplatten (lichte Höhe am Rand 2,23 m, Maßstab M-35), das an Traufe bzw. Giebel anschließt.
     /// Gibt die Tiefe zurück (Zellen).</summary>
     private static int Porch(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m)
     {
@@ -270,9 +273,10 @@ public static class PoiBlocks
                 else if (k == P && u != dc) Put(p, x, p.Yg, z, BShape.Gelaender, BMat.Holz, uX ? 0 : 1, Part.Gelaender);
                 else if (k < P && (u == u0 || u == u1)) Put(p, x, p.Yg, z, BShape.Gelaender, BMat.Holz, uX ? 1 : 0, Part.Gelaender);
                 // Pultdach: steigt zur Wand, oben bündig mit der Wandkrone (Traufe 3,0 m)
-                var plate = P == 1 ? Plate(4, 8) : k == 1 ? Plate(4, 8) : Plate(0, 4);
+                // Maßstab M-35: Unterkante am Rand ≥ 2,20 m (Traufregel M-20) → Platten ab 2,5 m, Neigung 14° (2 Zellen) bzw. 27° (1 Zelle)
+                var plate = P == 1 ? Plate(4, 8) : k == 1 ? Plate(6, 8) : Plate(4, 6);
                 Put(p, x, p.Yg + 2, z, plate, m.roof, rise, Part.Vordach);
-                if (post && P == 1) p.Extra.Add(((x, p.Yg + 2, z), new Cell(BShape.Saeule, BMat.Holz, 0, Part.Stuetze)));
+                if (post) p.Extra.Add(((x, p.Yg + 2, z), new Cell(PostTop, BMat.Holz, PostTopRot, Part.Stuetze)));   // Pfostenkopf bis unter die Platte
             }
         return P;
     }

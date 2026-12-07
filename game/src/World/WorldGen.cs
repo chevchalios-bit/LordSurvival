@@ -33,6 +33,22 @@ public sealed class Building
     public int Porch, AnnexSide = -1;
     /// <summary>Garage an einem Giebelende (Seite wie DoorSide, −1 = keine; Lord 7.12.: an manchen Häusern). Stadtplaner setzt sie ab ls-gen-3.1 je Grundstück.</summary>
     public int GarageSide = -1;
+    /// <summary>Garagenfläche (ls-gen-3.0, PoiBlocks.Garage): 6 m entlang der Seitenwand GarageSide ab der Hausfront (Türseite;
+    /// liegt die Tür gegenüber, ab der Ecke mit kleinerer Koordinate), 4 m nach außen. Leer ohne Garage.</summary>
+    public Rect2 GarageRect
+    {
+        get
+        {
+            if (GarageSide < 0) return new Rect2();
+            var fp = Footprint;
+            bool uX = GarageSide is 0 or 2;
+            bool front = DoorSide != GarageSide && DoorSide != (GarageSide + 2) % 4;
+            float lo = uX ? fp.Position.X : fp.Position.Y, hi = uX ? fp.End.X : fp.End.Y;
+            float u0 = front && (DoorSide is 1 or 2) ? hi - 6 : lo;
+            float b0 = GarageSide switch { 0 => fp.Position.Y - 4, 2 => fp.End.Y, 1 => fp.End.X, _ => fp.Position.X - 4 };
+            return uX ? new Rect2(u0, b0, 6, 4) : new Rect2(b0, u0, 4, 6);
+        }
+    }
     /// <summary>Grundfläche samt Veranda (mit Stufe) und Anbau: für den Geländeabtrag.</summary>
     public Rect2 Plot
     {

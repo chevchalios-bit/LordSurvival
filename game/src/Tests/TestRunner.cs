@@ -1214,8 +1214,8 @@ public static class TestRunner
         // gültige Statik (gut erhalten ohne entfallene Zellen), Tür und Fenster offen, Boden geschlossen, alter Generator unverändert
         var problems = new List<string>();
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
-        if (new[] { PoiBlocks.GableWall, PoiBlocks.GableTop, PoiBlocks.WallCorner, PoiBlocks.RoofPlate, PoiBlocks.WallMid, PoiBlocks.EaveOver, PoiBlocks.Gusset, PoiBlocks.CeilStrip, PoiBlocks.StepHigh, PoiBlocks.StepLow }.Any(x => (int)x < 0))
-            problems.Add("Katalogformen r_0_8_vm/gwf_4_m/wv_em_4/dp_0_8_2/q_r8_r8_m2/dpu_2/dpz_2/q_r8_r4_r2/trf_2_* fehlen");
+        if (new[] { PoiBlocks.GableWall, PoiBlocks.GableTop, PoiBlocks.WallCorner, PoiBlocks.RoofPlate, PoiBlocks.WallMid, PoiBlocks.EaveOver, PoiBlocks.Gusset, PoiBlocks.CeilStrip, PoiBlocks.StepHigh, PoiBlocks.StepLow, PoiBlocks.PostTop, PoiBlocks.WindowFrame, PoiBlocks.WallT }.Any(x => (int)x < 0 || (int)x >= Blocks.All.Count))
+            problems.Add("Katalogformen r_0_8_vm/gwf_4_m/wv_em_4/dp_0_8_2/q_r8_r8_m2/dpu_2/dpz_2/q_r8_r4_r2/trf_2_*/q_r4_m2_m2/sf_k_m/wv_t_4 fehlen");
         int houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, garages = 0;
         foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
         {
@@ -1272,6 +1272,12 @@ public static class TestRunner
                         {
                             wohn++;
                             if (b.Porch > 0) { porches++; if (!p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Vordach)) problems.Add($"{id}: Veranda ohne Dach"); }
+                            // Maßstab M-35: Veranda-Dach mit Unterkante ≥ 2,20 m über dem Boden
+                            foreach (var (vk, vc) in p.Cells.Where(kv => kv.Value.Part == PoiBlocks.Part.Vordach).Select(kv => (kv.Key, kv.Value)))
+                            {
+                                float low = vk.y - p.Yg + Blocks.Shapes[(int)vc.Shape].SelectMany(q => q.P).Min(v => v.Y);
+                                if (low < 2.2f) { problems.Add($"{id}: Veranda-Dach lichte Höhe {low:0.00} m < 2,20 m"); break; }
+                            }
                             if (b.AnnexSide >= 0) annexes++;
                             if (b.GarageSide >= 0) garages++;
                             if (p.Cells.Values.Any(c => c.Shape == BShape.Schornstein)) chimneys++;
