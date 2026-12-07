@@ -83,8 +83,9 @@ public partial class Main
                 if (_w.Obstacles.Inside(x, z, 0.5f)) continue;
                 _sim.Spawn(x, z, _rnd, ZState.Chase); n++;
             }
-            _player.Surv.HealthMax = 1e9f; _player.Surv.Health = 1e9f;
         }
+        // In allen Szenen unverwundbar: ein Tod (Todesbildschirm) würde Messung und Bilder verfälschen (Stadt-Kurzlauf 7.12.)
+        _player.Surv.HealthMax = 1e9f; _player.Surv.Health = 1e9f;
 
         _messFahrt = new MessFahrt { Name = "Messfahrt", Weg = weg, Tempo = tempo, Host = this };
         AddChild(_messFahrt);
@@ -100,7 +101,7 @@ public partial class Main
         _player.GlobalPosition = new Vector3(p.X, y + 0.05f, p.Y);
         _player.ResetMotion();
         _player.SetLook(MathF.Atan2(-dir.X, -dir.Y), -0.05f);
-        if (_messSzene == "blutmond") _player.Surv.Health = _player.Surv.HealthMax;
+        _player.Surv.Health = _player.Surv.HealthMax;
     }
 
     /// <summary>
@@ -125,6 +126,14 @@ public partial class Main
         }
         catch (Exception e) { GD.PushError("Messbilder: " + e.Message); }
         GetTree().Quit(0);
+    }
+
+    /// <summary>Zusatz für den Kopf der Ergebnisdatei: Endgrafik-Last des Technical Artists (LS_GRAFIK=max[+gi] oder --grafik-max).</summary>
+    private static string MessGrafikStufe()
+    {
+        string env = OS.GetEnvironment("LS_GRAFIK") ?? "";
+        bool max = env.StartsWith("max", StringComparison.OrdinalIgnoreCase) || Array.IndexOf(OS.GetCmdlineUserArgs(), "--grafik-max") >= 0;
+        return max ? (env.Contains("gi", StringComparison.OrdinalIgnoreCase) ? " + Endgrafik-Last max+gi" : " + Endgrafik-Last max") : "";
     }
 
     /// <summary>Das Dorf mit den meisten Gebäuden (fester Seed → immer dasselbe).</summary>
