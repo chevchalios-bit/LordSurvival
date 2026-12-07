@@ -105,3 +105,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 08:32 UTC: Bild-QS: 0.42 Bruch R3 (6fa7ff5f) Holz S4 frei, Stahlbeton S4 gesperrt (Rastertreppe, Milchglas), Ziegel S4 offen. VFX-Stumpf LOD1 R5b FREI mit Auflage ≥15 m – bestätigt meine Endfreigabe.
 - 7.12. 08:34 UTC: Lord: Blutmond nur Hordenzombies, reguläre ruhen, >100 erlaubt. Gegner-KI BLUTMOND.md (PR #31) → Master-Nachtrag 10g Änderung 2 (eb9e3c42): Stufenleiter, Ruhemodus, nachts nichts Reguläres, Koop 1/0,5/0,25, Obergrenze Start 150 (L8 mit N 120/250/400/600). An Spiel-Thread + Gegner-KI. PR #31 Endfreigabe nach Code-QS + Leistungsprüfer.
 - 7.12. 08:34 UTC: PR #31 1ed9aec: Laden während Nacht (ZombieRec.Rs, Test BloodMoonHordeRules Roundtrip 0 Abw.). Wartet auf Code-QS + Leistungsprüfer.
+- 7.12. 08:35 UTC: Leistungsprüfer PR #31 1ed9aec Liste P FREI (KI 400 Horde Ø 0,83/p99 1,26 ms, 0 B/Takt); Auflage AliveMax 150 bis PC-Messung. Wartet auf Code-QS.
