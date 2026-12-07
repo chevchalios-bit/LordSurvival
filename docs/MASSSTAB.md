@@ -157,9 +157,11 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-25 | frei mit Auflage (Ober-QS 00:31) | Fab-Ambosse: Bahn amboss_1 0,70, amboss_3 0,66; Soll als Station 0,75–0,80 (Knöchelhöhe bei 1,80) → Klotz höher. amboss_2 (0,26, ohne Klotz) nur Deko/Beute. | Asset |
 | M-26 | gesperrt | Fab backofen_gross_rostig etwa doppelt zu groß (Ofenfenster 0,72 m, Faktor ≈×0,6): zurückgestellt, nicht verwenden. | Asset |
 | M-27 | P2 | Fab-Werkbänke (1,67 × 0,98 bzw. 1,12 × 0,81) belegen 2 Felder: beim Setzen beide Felder reservieren (Vorbild Werkbank 2×2×1 bzw. 2×1). | Spiel-Thread, Code |
-| M-28 | teilweise | 870 Express Faktor 0,892 (gesamt 978, Schaftlänge 342 −3,9 %, Abzug–Mündung 637 +2,4 %) und M1897 Faktor 0,881 (gesamt 997, Schaftlänge 357 +4 %, Abzug–Mündung 640 −2 %) frei nach Setzen; P2 Laufmündung 870, Quelle M1897. 870 Magpul gesperrt (kein einheitlicher Faktor; Empfehlung Express-Basis + SGA-Schaft). Patronen = Requisit. | Waffen-Helfer |
+| M-28 | teilweise (Faktoren gesetzt 9bleiu a2c2c1c) | 870 Express Faktor 0,892 (gesamt 978, Schaftlänge 342 −3,9 %, Abzug–Mündung 637 +2,4 %) und M1897 Faktor 0,881 (gesamt 997, Schaftlänge 357 +4 %, Abzug–Mündung 640 −2 %) frei nach Setzen; P2 Laufmündung 870, Quelle M1897. 870 Magpul gesperrt (kein einheitlicher Faktor; Empfehlung Express-Basis + SGA-Schaft). Patronen = Requisit. | Waffen-Helfer |
 | M-29 | erledigt / P2 | UMP45: Gehäuse+Lauf 437 mm gegen eingeklappt 450 (−2,9 %); Abweichung nur im Schaft → „Mod-Schaft kurz“, nicht skaliert; P2 Standardschaft. | Waffen-Helfer |
 | M-30 | P2 | PPSh-41 (×0,9045 → 843) und Winchester 1867 (×0,9538 → 990, vorläufig Karabiner) nur nach Gesamtlänge skaliert: zwei weitere Maße nachweisen (Lauf, Trommel-Ø bzw. Patrone .44 Henry ≈35 mm). | Waffen-Helfer |
+| M-31 | P1 | M4 Modular („Mk18 10,3″“): Upper 0,182 = 1:1, Lauf ragt aber nur ≈0,185 vor das Upper (Mk18 ≈0,235–0,24, −22 %), Handschutz MK18 0,214 statt ≈0,24. Variante 7,5″ mit drei Maßen belegen oder Lauf/Handschutz verlängern. | Waffen-Umwandlung |
+| M-32 | P2 | FAL nur Gesamtlänge belegt (Lauf 533, Höhe fehlen); MP5A5 Gesamt 0,623 zwischen eingeschoben/ausgezogen → Schaftstellung benennen. | Waffen-Umwandlung |
 
 ## 6. Werkzeug
 
