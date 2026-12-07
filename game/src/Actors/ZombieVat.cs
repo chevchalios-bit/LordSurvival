@@ -14,7 +14,7 @@ public sealed class ZombieVatSet
 {
     public const string Dir = "res://assets/zombies";
     public sealed class Clip { public string Name; public int Row, Frames; public bool Loop; public float Speed; }
-    public sealed class Lod { public Mesh Mesh; public ShaderMaterial Mat; public int Vertices, Rows, Tris; public Clip[] Clips; }
+    public sealed class Lod { public Mesh Mesh; public ShaderMaterial Mat; public int Vertices, Width, Bands = 1, Rows, Tris; public Clip[] Clips; }
     public sealed class Variant { public string Name; public Lod[] Lods = new Lod[2]; public Dictionary<string, int> ClipIndex = new(); public float WalkSpeed, ShuffleSpeed, RunSpeed; public float FallTime; public float Height = 1.75f, Norm = 1f; public readonly List<(int pose, float fall)> Poses = new(); }
     public readonly List<Variant> Variants = new();
     /// <summary>Plätze im Shader-Feld clips[] (zombie_vat.gdshader).</summary>
@@ -48,7 +48,7 @@ public sealed class ZombieVatSet
                 var le = ve.GetProperty("lod" + l);
                 var lod = new Lod
                 {
-                    Vertices = le.GetProperty("vertices").GetInt32(), Rows = le.GetProperty("rows").GetInt32(), Tris = le.GetProperty("tris").GetInt32(),
+                    Vertices = le.GetProperty("vertices").GetInt32(), Width = le.TryGetProperty("width", out var we) ? we.GetInt32() : le.GetProperty("vertices").GetInt32(), Bands = le.TryGetProperty("bands", out var be) ? be.GetInt32() : 1, Rows = le.GetProperty("rows").GetInt32(), Tris = le.GetProperty("tris").GetInt32(),
                     Mesh = GD.Load<Mesh>($"{Dir}/{v.Name}_lod{l}.res"),
                 };
                 var clips = new List<Clip>();
@@ -60,7 +60,8 @@ public sealed class ZombieVatSet
                     var m = new ShaderMaterial { Shader = shader };
                     m.SetShaderParameter("vat_pos", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_lod{l}_vpos.res")));
                     m.SetShaderParameter("vat_nrm", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_lod{l}_vnrm.res")));
-                    m.SetShaderParameter("vat_vertices", lod.Vertices);
+                    m.SetShaderParameter("vat_vertices", lod.Width);
+                    m.SetShaderParameter("vat_bands", lod.Bands);
                     m.SetShaderParameter("vat_fps", set.Fps);
                     var arr = new Godot.Collections.Array();
                     if (lod.Clips.Length > MaxClips) GD.PushWarning($"VAT {v.Name}: {lod.Clips.Length} Clips, Shader fasst {MaxClips}");

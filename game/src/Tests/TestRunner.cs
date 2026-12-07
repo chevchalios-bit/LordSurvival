@@ -2235,7 +2235,7 @@ public static partial class TestRunner
                 foreach (var u in uv2) { float c = u.X * lod.Vertices; if (MathF.Abs(c - MathF.Floor(c) - 0.5f) > 0.05f || c < 0 || c >= lod.Vertices) { problems.Add($"{v.Name} Stufe {l}: VAT-Spalte ungenau"); break; } cols.Add((int)c); }
                 if (cols.Count < lod.Vertices * 0.9f) problems.Add($"{v.Name} Stufe {l}: nur {cols.Count}/{lod.Vertices} Spalten genutzt");
                 var img = GD.Load<Image>($"{ZombieVatSet.Dir}/{v.Name}_lod{l}_vpos.res");
-                if (img.GetWidth() != lod.Vertices || img.GetHeight() != lod.Rows) problems.Add($"{v.Name} Stufe {l}: VAT {img.GetWidth()}×{img.GetHeight()}");
+                if (img.GetWidth() != lod.Width || img.GetHeight() != lod.Rows) problems.Add($"{v.Name} Stufe {l}: VAT {img.GetWidth()}×{img.GetHeight()}");
                 // Füße am Boden: Ruhehaltung (idle, Bild 0) und mitten im Gehen
                 foreach (var cn in new[] { "idle", "gehen" })
                 {
