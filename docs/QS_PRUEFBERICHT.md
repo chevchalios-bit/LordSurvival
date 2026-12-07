@@ -589,3 +589,4 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - 05:18 ENDFREIGABE PR #21 49cacfc (nur 4 OGG; drone_hum Naht 0,4 dB < p95 1,7, −24,9 LUFS, Peak −14,5). Nur Audiodateien, kein Code → Merge durch Spiel-Thread.
 - 05:25 ENDFREIGABE Grundwaffen Paket 3 (9bleiu, ROT nur privat): hkump45 (Mod-Schaft kurz), remington870 (×0,892), aa12, hksmg2 (Prototyp, Mod-Maß), hkump378 (fiktiv), hkmp7, m1897 (×0,881), s686. Bild-QS + Maßstab frei. 870 Magpul gesperrt (M-28), ppsh41 ohne QS_CHECK.
 - 05:29 main mit PR #21 49cacfc (endfrei) geprüft. 870 Magpul: Maßstab frei nach Faktor 0,892 → Endfreigabe nach neuem Maßstabsbild mit Faktor. ppsh41 Maßstab frei (P2 M-30), Bild-QS offen.
+- 05:30 ENDFREIGABE ppsh41 (ROT, Bild + Maßstab frei, P2 M-30 Trommelquelle). Entscheidung m1897 Nickel: bleibt ≈124 – Stahlregel 90 gilt für brünierten Stahl, Nickel ist eigenes Material (hell, echt). Auflage: im QS_CHECK als „vernickelt“ führen.
