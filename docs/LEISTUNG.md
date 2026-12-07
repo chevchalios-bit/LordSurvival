@@ -103,6 +103,8 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | 07.12. 08:04 | M2-0.41.0-cp (9f341e7) | L4 Wildnis, 600 s | 511,6 | 358,4 | 2,25 | 26,8 | p99 erreicht; 69 Bilder > 6,99 ms (GC) | dto. |
 | 07.12. 08:15 | M2-0.41.0-cp (9f341e7) | L5 Regen/Nebel, 600 s | 419,2 | 284,8 | 2,87 | 31,9 | p99 erreicht; 61 Bilder > 6,99 ms (GC) | dto. |
 | 07.12. 08:26 | M2-0.41.0-cp (9f341e7) | L6 Blutmond (Ø 114 nah, 45 jagend), 600 s | 350,0 | 227,5 | 3,82 | 27,8 | p99 erreicht, GPU p99 3,70, KI p99 0,41; 71 Bilder > 6,99 ms (GC) | dto. |
+| 07.12. 08:47 | 0.41 + TA grj5i0 (568ccae) | L6 Blutmond, Grafik Hoch, 600 s | 266,1 | 108,0 | 8,67 | 22,9 | **unterschritten** (3.121 Bilder > 6,99 ms, GPU p99 7,97) – Rückschritt durch grj5i0 | tests\results\leistung\2026-12-07_L6max (PC) |
+| 07.12. 08:58 | 0.41 + TA grj5i0 (568ccae) | L6 Blutmond, Endgrafik-Last max, 600 s | 66,7 | 22,9 | 40,30 | 53,0 | **unterschritten** (594 s unter 143), GPU Ø 14,9 / p99 40,2, Draw Calls 2.115 | dto. |
 
 ## Befunde
 
@@ -115,4 +117,5 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | LP-5 | Ursache der GC-Ruckler eingegrenzt (Speicherprofil Cloud, 7.12.): (a) Belegung je Bild aus Godot-Hüllen: `StringName` aus Text je Aufruf, `PhysicsRayQueryParameters3D.Create` je Strahl (Main.cs, ~10 Stellen), jede neue Godot-Hülle legt zusätzlich einen `WeakReference` im Disposables-Tracker an; Lambda `Effects.RemoveAll(e => …)` (Survival.cs:84), Kompass `OrderBy`/LINQ je Bild (CompassMark), `Vector2[]` per `Append`. (b) Die Pause selbst ist teuer, weil die Szene ≈ 46.000 Knoten / 85.000 Objekte hat → ≈ 170.000 GC-Handles, die jede Sammlung durchgeht. Abhilfe ohne Qualitätsverlust: StringName/Abfrage-Objekte einmal anlegen und wiederverwenden, keine LINQ/Lambdas je Bild, Knoten zusammenfassen (Server-RIDs statt Knoten für statische Teile) | P1 | Spiel-Thread | offen |
 | LP-6 | Beim Laufen durch die Welt steigt die Belegung je Bild auf p99 42–90 KB (Pflichttest im Stand: 8 KB) → GC Gen1 alle ≈ 10 s, Spitzen 17–32 ms in allen Szenen L2–L6. Vermutlich Nachladen (Gelände, Gras, Bauteile) im Hauptfaden | P1 | Spiel-Thread | offen |
 | LP-7 | Godot-Physikschritt p99 11,9 ms (Wildnis) und 12,9 ms (Blutmond), Physik-Skripte ≈ 0: prüfen, ob echte Arbeit (Spieler-Körper, Kollisionsaufbau beim Nachladen) oder Messrauschen | P2 | Leistungsprüfer | offen |
+| LP-8 | TA-Stand grj5i0 verschlechtert Grafik Hoch (Blutmond p99 3,82 → 8,67 ms, Kurzläufe −20–30 %); Endgrafik-Last max: GPU Ø 14,9 ms (Budget 6,99), 16 Punktlichter mit Würfelschatten verdoppeln die Draw Calls. Einzelschalter je Effekt angefragt | P1 | Technical Artist | offen |
 
