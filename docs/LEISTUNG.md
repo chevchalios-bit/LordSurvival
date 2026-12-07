@@ -50,6 +50,8 @@ Seit diesem Stand schreibt jeder Messlauf (F4, Umschalt+F4, `--pflichttest`) zus
 in `messlaeufe.txt` und in `tests/results/pflichttest_*.md`. Die CSV hat je Bild die Spalten `ki;physik;klang;vfx;logik;render_cpu;gpu;physik_godot;alloc_kb`
 (`alloc_kb` = neu belegter Speicher je Bild, zeigt, wer die Speicherbereinigung auslöst).
 
+Feste Messstrecke: `godot --path game -- --messlauf stadt|dorf|wildnis|regen|blutmond --sekunden 600` (Seed LORD-16, gleicher Weg je Lauf, exklusives Vollbild ohne VSync, Ergebnis `tests/results/messlauf_<szene>_*.md`).
+
 Automatischer Lauf ohne Bedienung: `godot --path game -- --pflichttest --sekunden 600` (exklusives Vollbild, **VSync aus**, Grafik Hoch, Seed LORD-16,
 250 Ortszombies im Zentrum + Horde mit 350, Messbeginn nach geladenem Gelände, danach Ende).
 
@@ -60,13 +62,13 @@ Hinweis: Die Systemzeiten eines Bildes stammen teils aus dem Vorbild (Reihenfolg
 | Nr | Szene (10d) | Ablauf | Stand Werkzeug |
 |---|---|---|---|
 | L1 | Begegnung 600 Zombies (Stadt und Horde) | `--pflichttest --sekunden 600`, dreimal | automatisch |
-| L2 | Innenstadt, Sprint durch Straßen | Umschalt+F4 | Kamerafahrt fehlt noch |
-| L3 | Dorf, Häuser betreten | Umschalt+F4 | Kamerafahrt fehlt noch |
-| L4 | Wildnis, Waldtal, Fernsicht | Umschalt+F4 | Kamerafahrt fehlt noch |
-| L5 | Regen mit Nebel | F9, Umschalt+F4 | Kamerafahrt fehlt noch |
-| L6 | Blutmond mit Kampf | F8, Umschalt+F4 | Kamerafahrt fehlt noch |
+| L2 | Innenstadt, Sprint durch Straßen | `--messlauf stadt` | automatisch: Ortsstraßen der Stadt, 6,5 m/s |
+| L3 | Dorf | `--messlauf dorf` | automatisch: Straßen des größten Dorfs, 4,5 m/s (Häuser betreten noch von Hand) |
+| L4 | Wildnis, Waldtal, Fernsicht | `--messlauf wildnis` | automatisch: 400 m am ortsfernsten Punkt, 4,5 m/s, Mittag klar |
+| L5 | Regen mit Nebel | `--messlauf regen` | automatisch: Dorfweg mit Regen und Nebel |
+| L6 | Blutmond mit Kampf | `--messlauf blutmond` | automatisch: Dorfweg in der Blutmondnacht, 120 jagende Zombies (Cloud-Probe: Ø 116 nah, 84 jagend), Figur unverwundbar |
 | L7 | Schnelle Fahrt über Chunkgrenzen | – | ungetestet (Fahrzeuge erst M3) |
-| **L8** | **Hordennacht (Pflicht, Lord 7.12. 07:07)**: Blutmond, mindestens 100 nahe, aktive Zombies greifen eine Basis an, volle Endoptik (Licht, Schatten, Nebel, Wetter, Gore, VFX, Ragdolls), Gebäude werden dabei zerstört, animierte Fallen arbeiten, Geschütze feuern | fester Spielstand mit Basis, Kamera am Spieler, 3 × 10 min | Szene fehlt noch (Basis, Fallen, Geschütze, Ragdolls kommen später); bis dahin Ersatz: Blutmond + F6-Horde |
+| **L8** | **Hordennacht (Pflicht, Lord 7.12. 07:07)**: Blutmond, mindestens 100 nahe, aktive Zombies greifen eine Basis an, volle Endoptik (Licht, Schatten, Nebel, Wetter, Gore, VFX, Ragdolls), Gebäude werden dabei zerstört, animierte Fallen arbeiten, Geschütze feuern | fester Spielstand mit Basis, Kamera am Spieler, 3 × 10 min | Szene fehlt noch (Basis, Fallen, Geschütze, Ragdolls kommen später); bis dahin Ersatz: `--messlauf blutmond` (L6) |
 
 **Ziel L8:** 144 FPS halten, nicht nur im Mittel: p99 ≤ 6,94 ms, 1-%-Low ≥ 144 FPS, keine Sekunde unter 144, längstes Bild ≤ 6,94 ms (echtes Minimum). Ohne Hochskalierung und ohne Frame Generation. Gemessen bei jeder Version, sobald die Szene steht; jede neue Optik- oder Gegner-Stufe muss L8 einhalten.
 

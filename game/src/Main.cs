@@ -147,7 +147,8 @@ public partial class Main : Node3D
         GetTree().AutoAcceptQuit = false;
         if (args.Contains("--smoke")) RunSmoke();
         if (args.Contains("--bilder")) RunBilder();
-        if (args.Contains("--pflichttest"))
+        if (args.Contains("--messlauf")) MessstreckeStart(args);
+        else if (args.Contains("--pflichttest"))
         {
             // automatischer Pflichttest mit Grafik: Qualität Hoch, Vollbild-Auflösung des Monitors, 60 s Messung, Ergebnis schreiben, beenden
             _autoQuit = true;
@@ -1720,6 +1721,7 @@ public partial class Main : Node3D
         _player.SetLook(yaw, pitch);
         _pop.Update(start, _clock.TotalHours, _rnd);
         if (stress) SetupStressTest();
+        else if (_messSzene != null) MessstreckeSetup();
 
         _realPlay = load?.Data?.RealPlaySeconds ?? 0;
         _sinceSave = 0;
@@ -2507,8 +2509,8 @@ public partial class Main : Node3D
             {
                 string res = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results"));
                 Directory.CreateDirectory(res);
-                File.WriteAllText(Path.Combine(res, $"pflichttest_{DateTime.Now:yyyyMMdd_HHmm}.md"),
-                    "# Pflichttest 600 Zombies (Kapitel 10c/10d)\n\n" + head + "\n\n```\n" + s.ToText() + "\n```\n\nUrsachen langsamer Bilder: " + causes + "\n\n" +
+                File.WriteAllText(Path.Combine(res, $"{(_messSzene == null ? "pflichttest" : "messlauf_" + _messSzene)}_{DateTime.Now:yyyyMMdd_HHmm}.md"),
+                    (_messSzene == null ? "# Pflichttest 600 Zombies (Kapitel 10c/10d)\n\n" : $"# Messstrecke {_messSzene} (Kapitel 10d, docs/LEISTUNG.md)\n\n") + head + "\n\n```\n" + s.ToText() + "\n```\n\nUrsachen langsamer Bilder: " + causes + "\n\n" +
                     $"Zombie-Sim Ø {_simMs:0.000} ms, Spitze {_simMsMax:0.00} ms · Draw Calls {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)} · Chunks {_terrain.LoadedChunks}\n" +
                     $"Physik: aktive Körper {Performance.GetMonitor(Performance.Monitor.Physics3DActiveObjects):0}, Kollisionspaare {Performance.GetMonitor(Performance.Monitor.Physics3DCollisionPairs):0}, Inseln {Performance.GetMonitor(Performance.Monitor.Physics3DIslandCount):0}, Knoten {Performance.GetMonitor(Performance.Monitor.ObjectNodeCount):0}, Objekte {Performance.GetMonitor(Performance.Monitor.ObjectCount):0}\n" +
                     $"Speicher: verwaltet {GC.GetTotalMemory(false) / 1048576.0:0} MB, Gen0/1/2 {GC.CollectionCount(0)}/{GC.CollectionCount(1)}/{GC.CollectionCount(2)}, statisch {Performance.GetMonitor(Performance.Monitor.MemoryStatic) / 1048576.0:0} MB\n\n" +

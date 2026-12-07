@@ -1,0 +1,199 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using Godot;
+using LordSurvival.Actors;
+using LordSurvival.Core;
+using LordSurvival.Env;
+using LordSurvival.World;
+
+namespace LordSurvival;
+
+/// <summary>
+/// Feste Messstrecke nach Master 10d (Leistungsprüfer, docs/LEISTUNG.md L2–L6, L8-Ersatz):
+/// <c>-- --messlauf stadt|dorf|wildnis|regen|blutmond [--sekunden N]</c>.
+/// Gleiche Welt (Seed LORD-16), gleicher Kameraweg je Szene, exklusives Vollbild ohne VSync, Grafik Hoch, danach Ende.
+/// Die Figur folgt einem festen Weg entlang der Ortsstraßen (bzw. quer durch die Wildnis) und schaut in Laufrichtung.
+/// </summary>
+public partial class Main
+{
+    private string _messSzene;
+    private MessFahrt _messFahrt;
+
+    private static readonly string[] MessSzenen = { "stadt", "dorf", "wildnis", "regen", "blutmond" };
+
+    private void MessstreckeStart(string[] args)
+    {
+        int i = Array.IndexOf(args, "--messlauf");
+        string szene = i >= 0 && i + 1 < args.Length ? args[i + 1].ToLowerInvariant() : "";
+        if (Array.IndexOf(MessSzenen, szene) < 0) { GD.PushError($"--messlauf: unbekannte Szene \"{szene}\" (erlaubt: {string.Join(", ", MessSzenen)})"); GetTree().Quit(2); return; }
+        _messSzene = szene;
+        _autoQuit = true;
+        int si = Array.IndexOf(args, "--sekunden");
+        if (si >= 0 && si + 1 < args.Length && double.TryParse(args[si + 1], NumberStyles.Float, CultureInfo.InvariantCulture, out var sek) && sek >= 10) _autoSeconds = sek;
+        _hud.QualityOpt.Selected = 0;
+        DisplayServer.WindowSetMode(DisplayServer.WindowMode.ExclusiveFullscreen);
+        DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
+        Engine.MaxFps = 0;
+        StartWorld("LORD-16", null, false);
+    }
+
+    /// <summary>Nach dem Weltaufbau: Weg bestimmen, Szene vorbereiten, an den Start setzen, Messung nach geladenem Gelände starten.</summary>
+    private async void MessstreckeSetup()
+    {
+        List<Vector2> weg; float tempo;
+        switch (_messSzene)
+        {
+            case "stadt": weg = OrtsWeg(_w.Settlements.First(s => s.Type == SettlementType.City), 900f); tempo = 6.5f; break;
+            case "wildnis": weg = WildnisWeg(); tempo = 4.5f; break;
+            default: weg = OrtsWeg(MessDorf(), 600f); tempo = _messSzene == "blutmond" ? 6.5f : 4.5f; break;
+        }
+        if (weg.Count < 2) { GD.PushError("Messstrecke: kein Weg gefunden"); GetTree().Quit(3); return; }
+
+        if (_messSzene == "regen")
+        {
+            _env.Weather = WeatherKind.Regen; _env.Target = WeatherKind.Regen; _env.NextChangeHours = _clock.TotalHours + 100;
+            (_env.Cloud, _env.RainAmt, _env.FogAmt) = EnvController.Params(WeatherKind.Regen);
+            _env.FogAmt = MathF.Max(_env.FogAmt, EnvController.Params(WeatherKind.Nebel).Item3); _env.Rain.Emitting = true;
+        }
+        else
+        {
+            // gleiche Bedingungen je Lauf: klar, Mittag (Blutmond setzt die Uhr unten selbst)
+            _env.Weather = WeatherKind.Klar; _env.Target = WeatherKind.Klar; _env.NextChangeHours = _clock.TotalHours + 100;
+            if (_clock.GameMinutes % 1440 < 12 * 60) _clock.Skip(12 * 60 - _clock.GameMinutes % 1440);
+        }
+
+        var start = weg[0];
+        var dir0 = (weg[1] - weg[0]).Normalized();
+        await Teleport(new Vector3(start.X, _w.Height(start.X, start.Y) + 0.05f, start.Y), MathF.Atan2(-dir0.X, -dir0.Y), -0.05f);
+
+        if (_messSzene == "blutmond")
+        {
+            // L8-Ersatz, bis Basis, Fallen, Geschütze und Ragdolls stehen: Blutmondnacht + 120 jagende Zombies nah am Spieler
+            if (_bm.NextDay < 0) BloodMoon.Tick(_bm, _w.SeedHash, _clock.GameMinutes, 0, 0, _kills, _quests.Done.Count, out _);
+            double t = BloodMoon.NightOf(_bm.NextDay).start + 30;
+            if (t > _clock.GameMinutes) _clock.Skip(t - _clock.GameMinutes);
+            var r = new Rng(_w.SeedHash ^ 0x108);
+            int n = 0;
+            for (int k = 0; k < 1200 && n < 120; k++)
+            {
+                float a = r.Range(0, MathF.Tau), d = r.Range(15f, 60f);
+                float x = start.X + MathF.Cos(a) * d, z = start.Y + MathF.Sin(a) * d;
+                if (_w.Obstacles.Inside(x, z, 0.5f)) continue;
+                _sim.Spawn(x, z, _rnd, ZState.Chase); n++;
+            }
+            _player.Surv.HealthMax = 1e9f; _player.Surv.Health = 1e9f;
+        }
+
+        _messFahrt = new MessFahrt { Name = "Messfahrt", Weg = weg, Tempo = tempo, Host = this };
+        AddChild(_messFahrt);
+        _hud.Message($"Messstrecke {_messSzene}: Weg {weg.Count} Punkte, {WegLaenge(weg):0} m, Tempo {tempo:0.0} m/s. Messlauf startet nach dem Laden.", _now, 8);
+        WaitStreamingThenMeasure("messlauf_" + _messSzene, 0);
+    }
+
+    /// <summary>Wird von der Messfahrt je Bild aufgerufen: Figur auf den Weg setzen, Blick in Laufrichtung.</summary>
+    internal void MessFahrtSetzen(Vector2 p, Vector2 dir)
+    {
+        if (!_playing || _player == null) return;
+        float y = _w.Height(p.X, p.Y);
+        _player.GlobalPosition = new Vector3(p.X, y + 0.05f, p.Y);
+        _player.ResetMotion();
+        _player.SetLook(MathF.Atan2(-dir.X, -dir.Y), -0.05f);
+        if (_messSzene == "blutmond") _player.Surv.Health = _player.Surv.HealthMax;
+    }
+
+    /// <summary>Das Dorf mit den meisten Gebäuden (fester Seed → immer dasselbe).</summary>
+    private Settlement MessDorf() =>
+        _w.Settlements.Where(s => s.Type == SettlementType.Village).OrderByDescending(s => s.Buildings.Count).ThenBy(s => s.Id).FirstOrDefault()
+        ?? _w.Settlements.Where(s => s.Type == SettlementType.Town).OrderBy(s => s.Id).First();
+
+    /// <summary>Weg entlang der Ortsstraßen: Straßenstücke im Ort aneinandergereiht, hin und zurück, mindestens <paramref name="minLaenge"/> Meter.</summary>
+    private List<Vector2> OrtsWeg(Settlement s, float minLaenge)
+    {
+        var teile = new List<List<Vector2>>();
+        foreach (var road in _w.Roads)
+        {
+            if (road.Class is RoadClass.Autobahn or RoadClass.Rampe) continue;
+            List<Vector2> cur = null;
+            foreach (var p in road.Points)
+            {
+                if (p.DistanceTo(s.Pos) <= s.Radius) { cur ??= new List<Vector2>(); cur.Add(p); }
+                else if (cur != null) { if (cur.Count >= 2) teile.Add(cur); cur = null; }
+            }
+            if (cur != null && cur.Count >= 2) teile.Add(cur);
+        }
+        var weg = new List<Vector2>();
+        foreach (var t in teile.OrderByDescending(WegLaenge).Take(6))
+        {
+            if (weg.Count > 0) { var last = weg[^1]; if (t[^1].DistanceTo(last) < t[0].DistanceTo(last)) t.Reverse(); }
+            weg.AddRange(t);
+        }
+        if (weg.Count < 2) { weg.Add(s.Pos + new Vector2(-s.Radius * 0.6f, 0)); weg.Add(s.Pos + new Vector2(s.Radius * 0.6f, 0)); }
+        return Aufteilen(weg, minLaenge);
+    }
+
+    /// <summary>Wildnis: gerade Strecke von 400 m dort, wo der Abstand zu allen Orten am größten ist (Wald, Fernsicht).</summary>
+    private List<Vector2> WildnisWeg()
+    {
+        Vector2 best = Vector2.Zero; float bestD = -1;
+        float size = _w.Cfg.Size * 0.5f;
+        for (float x = -size * 0.8f; x <= size * 0.8f; x += 128)
+            for (float z = -size * 0.8f; z <= size * 0.8f; z += 128)
+            {
+                var p = new Vector2(x, z);
+                float d = _w.Settlements.Min(s => p.DistanceTo(s.Pos) - s.Radius);
+                if (d > bestD) { bestD = d; best = p; }
+            }
+        var weg = new List<Vector2>();
+        for (int k = 0; k <= 40; k++) weg.Add(best + new Vector2(-200 + k * 10f, 0));
+        return Aufteilen(weg, 0);
+    }
+
+    private static float WegLaenge(List<Vector2> w) { float l = 0; for (int k = 1; k < w.Count; k++) l += w[k - 1].DistanceTo(w[k]); return l; }
+
+    /// <summary>Punkte alle 2 m, dann hin und zurück anhängen, bis die Mindestlänge erreicht ist.</summary>
+    private static List<Vector2> Aufteilen(List<Vector2> w, float minLaenge)
+    {
+        var o = new List<Vector2> { w[0] };
+        for (int k = 1; k < w.Count; k++)
+        {
+            float d = w[k - 1].DistanceTo(w[k]);
+            int n = Math.Max(1, (int)(d / 2f));
+            for (int j = 1; j <= n; j++) o.Add(w[k - 1].Lerp(w[k], j / (float)n));
+        }
+        var hin = new List<Vector2>(o);
+        while (WegLaenge(o) < minLaenge) { hin.Reverse(); o.AddRange(hin.Skip(1)); }
+        return o;
+    }
+}
+
+/// <summary>Bewegt die Figur gleichmäßig entlang des Messwegs (hin und zurück, endlos). Keine Speicherbelegung je Bild.</summary>
+public partial class MessFahrt : Node
+{
+    public List<Vector2> Weg;
+    public float Tempo;
+    public Main Host;
+    private int _i;
+    private float _t;
+    private int _richtung = 1;
+
+    public override void _Process(double delta)
+    {
+        if (Weg == null || Weg.Count < 2) return;
+        float rest = Tempo * (float)delta;
+        while (rest > 0)
+        {
+            int j = _i + _richtung;
+            if (j < 0 || j >= Weg.Count) { _richtung = -_richtung; continue; }
+            float seg = Weg[_i].DistanceTo(Weg[j]);
+            float frei = seg * (1 - _t);
+            if (rest < frei || seg < 1e-4f) { _t += seg < 1e-4f ? 1 : rest / seg; rest = 0; if (_t >= 1) { _i = j; _t = 0; } }
+            else { rest -= frei; _i = j; _t = 0; }
+        }
+        int n = Math.Clamp(_i + _richtung, 0, Weg.Count - 1);
+        var a = Weg[_i]; var b = Weg[n];
+        var dir = b - a; if (dir.LengthSquared() < 1e-6f) dir = new Vector2(0, 1);
+        Host.MessFahrtSetzen(a.Lerp(b, _t), dir.Normalized());
+    }
+}
