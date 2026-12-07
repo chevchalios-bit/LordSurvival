@@ -1,0 +1,29 @@
+{
+ "waffe": "s686",
+ "einheit": "Sekunden",
+ "quelle": null,
+ "raum": "Godot: Meter, Y oben, Lauf -Z, Schlitten/Verschluss fahren +Z zurueck",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": []
+  }
+ },
+ "spuren": {}
+}

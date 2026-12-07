@@ -18744,7 +18744,7 @@
  "varianten": {},
  "hinweis_anbauteile": "Lords Mod hat keine Anbauteile. Patrone = Requisit fuer das Nachladen.",
  "hinweis_marker": "Aus Querprofilen gemessen: Kimme = Kerbengrund des Buckhorn-Visiers (0,0849 bei z -0,12) + 1,7 mm, damit die Linie nach hinten frei ueber die gewoelbte Huelsenoberkante (0,0842 bei z -0,09) geht; Korn = Kornblatt-Oberkante (0,0946 bei z -0,518)",
- "fremdmarken": "Winchester (Herstellername). Vor Weitergabe pruefen.",
+ "fremdmarken": "Winchester; Wappen eines fremden Spiels (Dreieck mit Flügeln) auf dem Messinggehäuse in der Textur W67_Body (ROT, Bild-QS 6.12.: markieren oder entfernen; markiert, Textur bleibt original)",
  "lizenz": {
   "modell": "Modell aus Lords Mod (Herkunft in items.xml nicht vermerkt): ROT vorsorglich, nur privat",
   "texturen": "aus demselben Modell: ROT",

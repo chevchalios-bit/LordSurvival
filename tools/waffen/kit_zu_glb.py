@@ -70,17 +70,28 @@ def konvertiere(D,SG,N,E,basis_name,unter,pm={}):
         dd=d[...,:3]; sat_d=dd.max(-1)-dd.min(-1); sat_s=sp.max(-1)-sp.min(-1)
         holz=(sat_d>0.025)&(dd[...,0]>dd[...,2]*1.35)&(sat_s<0.015)
         ist_met=((met>=0.5)&~holz) if art_o is None else np.full(met.shape,art_o in ('metall','blank'))
+        # 'blau_ist_stahl' [Muster]: bruenierte Teile, die in Lords Textur blau gemalt sind, aber dunkle Spec haben (sonst Nichtmetall
+        # mit blauer Albedo), als Stahl behandeln -> neutral nach Stahlregel (Bild-QS 6.12.: Hebel blaeulich).
+        ist_met0=ist_met
+        if art_o is None and any(fnmatch.fnmatchcase(_mn,m_) for m_ in K.get('blau_ist_stahl',[])):
+            ist_met=ist_met|((dd[...,2]>dd[...,0]*1.25)&~holz)
         blank=(art_o=='blank')
         # QS 6.12. 19:28: bruenierter/phosphatierter Stahl dunkel und neutral (sRGB ~45-60, +-8 %), kein Chrom (Rauheit >=0,45).
         # 'blank' (Messing, Patronen, Lords Lackier-Varianten Chrom/Gold) behaelt Farbe, Rauheit >=0,28.
         rau_min_met=0.28 if blank else K.get('stahl_rau_min',0.55)
         rau_min_nm={'gummi':0.8,'stoff':0.85,'holz':0.55,'kunststoff':0.5}.get(art_o,0.55)
-        rau=np.where(ist_met,np.maximum(rau,rau_min_met),np.maximum(rau,rau_min_nm))
+        # 'messing_aus_spec' [Muster]: in Mischtexturen (Stahl + Messing in einem Material, z. B. Winchester 1867) Messing je Pixel
+        # an der gelben Spec-Farbe erkennen; diese Pixel behalten Farbe wie 'blank' und werden nicht zu Stahl neutralisiert.
+        mess=np.zeros(ist_met.shape,bool)
+        if any(fnmatch.fnmatchcase(_mn,m_) for m_ in K.get('messing_aus_spec',[])):
+            mess=ist_met&(sat_s>0.15)&(sp[...,0]>sp[...,2]*1.6)
+        rau=np.where(ist_met,np.maximum(rau,np.where(mess,0.28,rau_min_met)),np.maximum(rau,rau_min_nm))
         met=np.where(ist_met,np.clip(met,0.75,0.9),0.0)
-        if not blank and ist_met.any():
+        stahl=ist_met&~mess
+        if not blank and stahl.any():
             bl=lin(np.clip(basis,0,1)); grau=(0.2126*bl[...,0]+0.7152*bl[...,1]+0.0722*bl[...,2])
-            ziel=float(lin(np.float32(K.get('stahl_helligkeit',90)/255))); ist=float(grau[ist_met].mean())
-            f=min(1.0,ziel/max(ist,1e-6)); basis=np.where(ist_met[...,None],srgb((grau*f)[...,None].repeat(3,-1)),basis)
+            ziel=float(lin(np.float32(K.get('stahl_helligkeit',90)/255))); ist=float(grau[stahl&ist_met0].mean() if (stahl&ist_met0).any() else grau[stahl].mean())
+            f=min(1.0,ziel/max(ist,1e-6)); basis=np.where(stahl[...,None],srgb((grau*f)[...,None].repeat(3,-1)),basis)
         basis=np.where(ist_met[...,None],basis,d[...,:3])
     else:
         basis=d[...,:3]; met=np.full(alpha.shape,pm.get('metal',0.0)); rau=np.full(alpha.shape,1-pm.get('gloss',0.5))

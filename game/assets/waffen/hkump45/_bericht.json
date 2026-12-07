@@ -1,0 +1,86 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 27213,
+  "Magazin": 3700,
+  "Spannhebel": 846
+ },
+ "dreiecke_standard": 31759,
+ "dreiecke_alle": 31759,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Magazin": [
+   7e-05,
+   0.06077,
+   0.0517
+  ],
+  "Spannhebel": [
+   -0.02356,
+   0.07562,
+   -0.06372
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   -0.0003,
+   0.0456,
+   -0.1236
+  ],
+  "Abzug": [
+   0.0,
+   0.0027,
+   0.164
+  ],
+  "Hand_L": [
+   0.0,
+   0.0,
+   -0.08
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.108,
+   0.2
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.108,
+   -0.1
+  ],
+  "Hand_R": [
+   -0.00028,
+   -0.04259,
+   0.21127
+  ],
+  "Hand_L_Magazin": [
+   -8e-05,
+   -0.18625,
+   0.06887
+  ],
+  "Auswurf": [
+   -0.00835,
+   0.07562,
+   -0.06442
+  ]
+ },
+ "texturen": [
+  "hkump45_HU4_ump45_body_albedo.png",
+  "hkump45_HU4_ump45_body_orm.png",
+  "hkump45_HU4_ump45_body_normal_gl.png",
+  "hkump45_HU4_ump45_body_m10_r43_albedo.png",
+  "hkump45_HU4_ump45_body_m10_r43_orm.png",
+  "hkump45_HU4_ump45_body_m10_r43_normal_gl.png",
+  "hkump45_HU4_ump45_grip_albedo.png",
+  "hkump45_HU4_ump45_grip_orm.png",
+  "hkump45_HU4_ump45_grip_normal_gl.png",
+  "hkump45_HU4_ump45_mag_albedo.png",
+  "hkump45_HU4_ump45_mag_orm.png",
+  "hkump45_HU4_ump45_mag_normal_gl.png",
+  "hkump45_HU4_ump45_mag_m10_r30_albedo.png",
+  "hkump45_HU4_ump45_mag_m10_r30_orm.png",
+  "hkump45_HU4_ump45_mag_m10_r30_normal_gl.png"
+ ],
+ "animationen": {}
+}

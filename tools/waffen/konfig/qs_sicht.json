@@ -892,11 +892,11 @@
   ],
   "A8": [
    true,
-   "Keine Schrift im Bild."
+   "Keine Schrift. Auf dem Kolben eingeschnittene Rankenornamente (Gravur) aus Lords Textur W67_Body; auf dem Gehaeuse das fremde Spielwappen (Dreieck mit Fluegeln, ROT markiert in LIZENZ_ROT, Entscheidung Lord)."
   ],
   "A9": [
    true,
-   "Stahlregel des TA: Lauf grau matt; Messinggehäuse (Yellow Boy) messingfarben als Metall; Holz braun nichtmetallisch; kein Chrom."
+   "Gehaeuse Messing (Yellow Boy) aus der gelben Spec in Lords Textur (messing_aus_spec, vorher faelschlich zu Stahl neutralisiert); Lauf/Magazinrohr/Hebel bruenierter Stahl neutral grau (blau gemalte Teile per blau_ist_stahl); Holz braun nichtmetallisch."
   ],
   "B3": [
    true,
@@ -908,7 +908,7 @@
   ],
   "B7": [
    true,
-   "Ruhelage: Unterhebel geschlossen, Hahn in Rast."
+   "Ruhelage: Unterhebel geschlossen; Hebelzunge liegt am Kolbenhals an (aus den Netzen gemessen: Spalt 0-3 mm bei z -0,18 und -0,11, bei Drehung um den Hebelzapfen weiter zu wuerde sie in den Kolbenhals eindringen). Die grosse Schlaufe (bis 12 cm unter dem Gehaeuse) ist so modelliert (Grossschlaufenhebel), nicht offen."
   ],
   "B8": [
    true,
@@ -916,11 +916,11 @@
   ],
   "S1": [
    true,
-   "Kornblatt mittig im V des Buckhorn-Visiers; die gewölbte Hülsenoberkante liegt jetzt unter der Visierlinie (vorher verdeckte sie das Korn, Kimme um 1,3 mm angehoben)."
+   "Perlkorn mittig im V des Buckhorn-Visiers (kimme_korn_nah). Auge 16 cm hinter der Kimme ueber dem Gehaeuse vor dem Hahn (auge_abstand), vorher steckte die Kamera in der Huelse."
   ],
   "S3": [
    true,
-   "Gemessen im Anschlagbild: links 53 / rechts 50, Schattenseite 94 %."
+   "Gemessen im Anschlagbild: links 47 / rechts 57, Schattenseite 82 %."
   ]
  }
 }

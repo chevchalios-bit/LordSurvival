@@ -1,0 +1,329 @@
+{
+ "key": "m1897",
+ "name": "Winchester M1897 Trench Gun",
+ "kategorie": "Schrotflinte",
+ "name_knoten": "M1897",
+ "kit": "m1897",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunShotgunT2M1897",
+ "eigene_props_praefix": [],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Schrotflinten/m1897.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus M1897_Kit/Data/tex, sonst aus dem Bundle dekodiert (4x4 RGBA32 verlustfrei); Werte aus zz_UL_LordWaffen/Config",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'Resident Evil Village - M1897' (Nexus), ueber Lords Mod: ROT, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "waffen_tag": "modsM1897",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": []
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "knoten": {
+  "M97_m97_m97body_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "M97_m97_M97Bolt_Mesh": [
+   "Verschluss",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "M97_m97_M97Hammer_Mesh": [
+   "Hahn",
+   "Gehaeuse",
+   "hahn"
+  ],
+  "M97_m97_M97Pump_Mesh": [
+   "Vorderschaft",
+   "Gehaeuse",
+   "vorderschaft"
+  ],
+  "M97_m97_M97Carrier_Mesh": [
+   "Zubringer",
+   "Gehaeuse",
+   "zubringer"
+  ],
+  "M97_m97_M97Trig_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "M97_m97_m97heatshield_Mesh": [
+   "Hitzeschild",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97bayonet_Mesh": [
+   "Bajonett",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97choke_Mesh": [
+   "Choke",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97glowsight_Mesh": [
+   "Leuchtkorn",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97sh1buck_Mesh": [
+   "Patrone1_Schrot",
+   "Gehaeuse",
+   "patrone"
+  ],
+  "M97_m97_m97sh1slug_Mesh": [
+   "Patrone1_Flintenlaufgeschoss",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97sh1incendiary_Mesh": [
+   "Patrone1_Brand",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97sh1cryo_Mesh": [
+   "Patrone1_Kryo",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97sh1irradiated_Mesh": [
+   "Patrone1_Verstrahlt",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97sh1energy_Mesh": [
+   "Patrone1_Energie",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97sh2buck_Mesh": [
+   "Patrone2_Schrot",
+   "Gehaeuse",
+   "patrone"
+  ],
+  "M97_m97_m97sh2slug_Mesh": [
+   "Patrone2_Flintenlaufgeschoss",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97sh2incendiary_Mesh": [
+   "Patrone2_Brand",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97sh2cryo_Mesh": [
+   "Patrone2_Kryo",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97sh2irradiated_Mesh": [
+   "Patrone2_Verstrahlt",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "M97_m97_m97sh2energy_Mesh": [
+   "Patrone2_Energie",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Hitzeschild": {
+   "platz": "hitzeschild"
+  },
+  "Bajonett": {
+   "platz": "bajonett"
+  },
+  "Choke": {
+   "platz": "muendung"
+  },
+  "Leuchtkorn": {
+   "platz": "korn"
+  },
+  "Patrone1_Flintenlaufgeschoss": {
+   "platz": "ladung",
+   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone)"
+  },
+  "Patrone1_Brand": {
+   "platz": "ladung",
+   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
+  },
+  "Patrone1_Kryo": {
+   "platz": "ladung",
+   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
+  },
+  "Patrone1_Verstrahlt": {
+   "platz": "ladung",
+   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
+  },
+  "Patrone1_Energie": {
+   "platz": "ladung",
+   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
+  },
+  "Patrone2_Flintenlaufgeschoss": {
+   "platz": "ladung",
+   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone)"
+  },
+  "Patrone2_Brand": {
+   "platz": "ladung",
+   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
+  },
+  "Patrone2_Kryo": {
+   "platz": "ladung",
+   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
+  },
+  "Patrone2_Verstrahlt": {
+   "platz": "ladung",
+   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
+  },
+  "Patrone2_Energie": {
+   "platz": "ladung",
+   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
+  }
+ },
+ "mods": {
+  "modM1897Bayonet": {
+   "art": "bajonett",
+   "platz": "bajonett",
+   "knoten": [
+    "Bajonett"
+   ],
+   "wirkung": "Handhabung -5 %, Bajonett-Stich"
+  },
+  "modM1897Choke": {
+   "art": "choke",
+   "platz": "muendung",
+   "knoten": [
+    "Choke"
+   ],
+   "wirkung": "Streuung -25 %, Schadensabfall-Reichweite +20 %, Reichweite +15 %"
+  },
+  "modM1897GlowSight": {
+   "art": "korn",
+   "platz": "korn",
+   "knoten": [
+    "Leuchtkorn"
+   ],
+   "wirkung": "Streuung beim Zielen -10 %"
+  },
+  "modM1897HeatShield": {
+   "art": "hitzeschild",
+   "platz": "hitzeschild",
+   "knoten": [
+    "Hitzeschild"
+   ],
+   "wirkung": "Haltbarkeit +10 %"
+  },
+  "modM1897LoadSlug": {
+   "art": "ladung",
+   "platz": "ladung",
+   "knoten": [
+    "Patrone1_Flintenlaufgeschoss",
+    "Patrone2_Flintenlaufgeschoss"
+   ],
+   "wirkung": "Flintenlaufgeschoss: 1 statt 8 Kugeln (-87,5 %), Schaden +450 %, Streuung -80 %, Reichweite +60 %"
+  },
+  "modM1897LoadIncendiary": {
+   "art": "ladung",
+   "platz": "ladung",
+   "knoten": [
+    "Patrone1_Brand",
+    "Patrone2_Brand"
+   ],
+   "wirkung": "Brandladung (FREMDTEIL): Schaden -5 %, Brand"
+  },
+  "modM1897LoadCryo": {
+   "art": "ladung",
+   "platz": "ladung",
+   "knoten": [
+    "Patrone1_Kryo",
+    "Patrone2_Kryo"
+   ],
+   "wirkung": "Kryoladung (FREMDTEIL, unrealistisch): Schaden -10 %"
+  },
+  "modM1897LoadIrradiated": {
+   "art": "ladung",
+   "platz": "ladung",
+   "knoten": [
+    "Patrone1_Verstrahlt",
+    "Patrone2_Verstrahlt"
+   ],
+   "wirkung": "verstrahlte Ladung (FREMDTEIL, unrealistisch): Schaden -10 %"
+  },
+  "modM1897LoadEnergy": {
+   "art": "ladung",
+   "platz": "ladung",
+   "knoten": [
+    "Patrone1_Energie",
+    "Patrone2_Energie"
+   ],
+   "wirkung": "Energieladung (FREMDTEIL, unrealistisch): Schaden -10 %"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0485,
+   0.7768
+  ],
+  "Ladeklappe": [
+   0.0,
+   0.0151,
+   0.2097
+  ],
+  "Visier_Kimme": [
+   0,
+   0.066,
+   0.1
+  ],
+  "Visier_Korn": [
+   0,
+   0.0665,
+   0.76
+  ]
+ },
+ "hinweis_anbauteile": "Lords M97Parts: Bajonett, Choke, Leuchtkorn, Hitzeschild, Sonderladungen mit eigenen Huelsen (2 sichtbare Patronen). Brand/Kryo/Verstrahlt/Energie sind Fremdteile aus Fallout/Resident Evil und unrealistisch: als Fremdteil markiert, Lord entscheidet.",
+ "fremdmarken": "Winchester; Resident Evil Village (Capcom) als Modellherkunft",
+ "materialwerte": {},
+ "hinweis_marker": "Trench Gun ohne Kimme: Zielrille hinten auf dem Gehaeuse (0,065-0,072), Perlkorn vorn (0,0665), aus Hoehenprofil",
+ "skala": 1.0,
+ "echtlaenge_m": 0.997,
+ "laenge_mod_m": 1.132,
+ "hinweis_skala": "M1897 Trench Gun 20\"-Lauf ~997 mm (39,25\", Gedaechtnis), Modell 1132 mm = +13,5 %: ueber 10 %, NICHT skaliert, klaeren",
+ "drei_mass": "M1897 Trench Gun 20\"-Lauf ~997 mm (39,25\", Gedaechtnis), Modell 1132 mm = +13,5 %: ueber 10 %, NICHT skaliert, klaeren. Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen."
+}

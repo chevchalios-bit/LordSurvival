@@ -118,5 +118,14 @@
  "drei_mass": "Variante VORLÄUFIG Karabiner (Koordinator 6.12., Lord entscheidet noch): Modell 1038 mm auf ~990 mm skaliert (Faktor 0.9538). Bezugswerte aus dem Gedächtnis (Proxy sperrt Wikipedia), bitte gegenprüfen; Lauf im Modell nicht getrennt messbar.",
  "skala": 0.9538,
  "echtlaenge_m": 0.99,
- "laenge_mod_m": 1.038
+ "laenge_mod_m": 1.038,
+ "messing_aus_spec": [
+  "W67_Body"
+ ],
+ "blau_ist_stahl": [
+  "W67_Body"
+ ],
+ "hinweis_oberflaeche": "W67_Body ist eine Mischtextur: Gehaeuse Messing (gelbe Spec in Lords Textur, Yellow Boy) -> messing_aus_spec; bruenierte Teile blau gemalt mit dunkler Spec -> blau_ist_stahl (neutral nach Stahlregel). Kolben: eingeschnittene Rankenornamente (Gravur) in Lords Textur, keine Schrift.",
+ "auge_abstand": 0.16,
+ "hinweis_auge": "Kimme sitzt vorn auf dem Lauf (~25 cm vor dem Kolbenhals); Auge 16 cm dahinter ueber dem Gehaeuse vor dem Hahn, sonst steckt die Kamera in der Huelse (Bild-QS 6.12.)."
 }

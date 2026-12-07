@@ -1,0 +1,109 @@
+{
+ "key": "aa12",
+ "name": "AA-12",
+ "kategorie": "Schrotflinte",
+ "name_knoten": "AA12",
+ "kit": "aa12",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunShotgunT3AA12",
+ "eigene_props_praefix": [
+  "Auto"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Schrotflinten/aa12.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus AA12_Kit/Data/tex, sonst aus dem Bundle dekodiert (4x4 RGBA32 verlustfrei); Werte aus zz_UL_LordWaffen/Config",
+ "lizenz": {
+  "modell": "Cyberpunk-2077-Mod 'AA12' (Lords Ordner Cyper\\AA12): ROT, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": []
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "knoten": {
+  "AA12_aa12_aa12body_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "AA12_aa12_aa12mag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "AA12_aa12_aa12ch_Mesh": [
+   "Spannhebel",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "AA12_aa12_aa12sl_Mesh": [
+   "Verschlussteil",
+   "Gehaeuse",
+   "schlitten"
+  ],
+  "AA12_aa12_aa12fg_Mesh": [
+   "Vordergriff",
+   "Gehaeuse",
+   "griff"
+  ]
+ },
+ "anbau": {},
+ "mods": {},
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.048,
+   0.6528
+  ],
+  "Visier_Kimme": [
+   0,
+   0.153,
+   0.0
+  ],
+  "Visier_Korn": [
+   0,
+   0.153,
+   0.49
+  ]
+ },
+ "hinweis_anbauteile": "Lords XML: keine Anbauteil-Aufnahmen am Modell, Grundspiel-Licht/Laser/Visiere/Muendung gesperrt. Senkrechter Vordergriff fest.",
+ "fremdmarken": "MPS AA-12",
+ "materialwerte": {},
+ "hinweis_marker": "Diopter im Tragegriff hinten (Oberkante 0,1619), Kornsaeule vorn (Oberkante 0,1597); Lochmitte und Kornspitze aus Hoehenprofil geschaetzt",
+ "skala": 1.0,
+ "echtlaenge_m": 0.966,
+ "laenge_mod_m": 0.962,
+ "hinweis_skala": "AA-12 966 mm, Modell 962 mm (−0,4 %), nicht skaliert",
+ "drei_mass": "AA-12 966 mm, Modell 962 mm (−0,4 %), nicht skaliert. Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen."
+}

@@ -1,0 +1,110 @@
+{
+ "key": "hksmg2",
+ "name": "HK SMG II",
+ "kategorie": "Maschinenpistole",
+ "name_knoten": "HkSmg2",
+ "kit": "hksmg2",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunHandgunT3HkSMG2",
+ "eigene_props_praefix": [
+  "Hs2"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/SMGs/hksmg2.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus HkSMG2_Kit/Data/tex, sonst aus dem Bundle dekodiert (4x4 RGBA32 verlustfrei); Werte aus zz_UL_LordWaffen/Config",
+ "lizenz": {
+  "modell": "Cyberpunk-2077-Mod 'HK SMG PACK' (Nexus), ueber Lords Mod: ROT, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "waffen_tag": "modsHs2",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": []
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "knoten": {
+  "DKM_hs2_hs2rec_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "DKM_hs2_hs2mag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "DKM_hs2_hs2cock_Mesh": [
+   "Spannhebel",
+   "Gehaeuse",
+   "verschluss"
+  ]
+ },
+ "anbau": {},
+ "mods": {},
+ "marker_unity": {
+  "Muendung": [
+   -0.0003,
+   0.054,
+   0.0605
+  ],
+  "Abzug": [
+   0,
+   0.0027,
+   -0.164
+  ],
+  "Hand_L": [
+   0,
+   -0.06,
+   0.02
+  ],
+  "Visier_Kimme": [
+   0,
+   0.103,
+   -0.22
+  ],
+  "Visier_Korn": [
+   0,
+   0.103,
+   0.06
+  ]
+ },
+ "hinweis_anbauteile": "Lords XML: nur Grundspiel-Anbauteile (Visiere/Licht/Laser), am Modell keine eigenen Teile. Das Material HS2_mp5a5_body (678 Dreiecke) ist Teil des Gehaeusenetzes (Lord-MP5-Textur auf Kleinteilen), kein abnehmbares Teil; bleibt am Gehaeuse.",
+ "fremdmarken": "Heckler & Koch",
+ "materialwerte": {},
+ "hinweis_marker": "Diopter hinten (0,1097), Ringkorn vorn (0,1153), geschaetzt",
+ "skala": 1.0,
+ "echtlaenge_m": null,
+ "laenge_mod_m": 0.354,
+ "hinweis_skala": "HK SMG II (Prototyp): kein gesicherter Bezugswert; Modell 354 mm ohne Schulterstuetze, nicht skaliert",
+ "drei_mass": "HK SMG II (Prototyp): kein gesicherter Bezugswert; Modell 354 mm ohne Schulterstuetze, nicht skaliert. Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen."
+}

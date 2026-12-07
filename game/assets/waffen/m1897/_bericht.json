@@ -1,0 +1,193 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 9355,
+  "Verschluss": 868,
+  "Hahn": 480,
+  "Vorderschaft": 1098,
+  "Zubringer": 470,
+  "Abzugteil": 250,
+  "Hitzeschild": 14084,
+  "Bajonett": 1704,
+  "Choke": 2508,
+  "Leuchtkorn": 48,
+  "Patrone1_Schrot": 620,
+  "Patrone1_Flintenlaufgeschoss": 620,
+  "Patrone1_Brand": 620,
+  "Patrone1_Kryo": 620,
+  "Patrone1_Verstrahlt": 620,
+  "Patrone1_Energie": 620,
+  "Patrone2_Schrot": 648,
+  "Patrone2_Flintenlaufgeschoss": 648,
+  "Patrone2_Brand": 648,
+  "Patrone2_Kryo": 648,
+  "Patrone2_Verstrahlt": 648,
+  "Patrone2_Energie": 648
+ },
+ "dreiecke_standard": 13789,
+ "dreiecke_alle": 38473,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Verschluss": [
+   0.0,
+   0.04595,
+   -0.13049
+  ],
+  "Hahn": [
+   0.0,
+   0.04017,
+   -0.07283
+  ],
+  "Vorderschaft": [
+   0.0,
+   0.01702,
+   -0.39533
+  ],
+  "Zubringer": [
+   0.0,
+   0.03087,
+   -0.12906
+  ],
+  "Abzugteil": [
+   0.0,
+   0.01609,
+   -0.05297
+  ],
+  "Hitzeschild": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bajonett": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Choke": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Leuchtkorn": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone1_Schrot": [
+   0.0,
+   0.01564,
+   -0.21062
+  ],
+  "Patrone1_Flintenlaufgeschoss": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone1_Brand": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone1_Kryo": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone1_Verstrahlt": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone1_Energie": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone2_Schrot": [
+   -0.00028,
+   0.04898,
+   -0.21247
+  ],
+  "Patrone2_Flintenlaufgeschoss": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone2_Brand": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone2_Kryo": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone2_Verstrahlt": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone2_Energie": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0,
+   0.0485,
+   -0.7768
+  ],
+  "Ladeklappe": [
+   0.0,
+   0.0151,
+   -0.2097
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.066,
+   -0.1
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0665,
+   -0.76
+  ],
+  "Hand_R": [
+   -0.0,
+   -0.02004,
+   -0.00864
+  ],
+  "Hand_L": [
+   0.0,
+   -0.00087,
+   -0.23681
+  ],
+  "Auswurf": [
+   0.01161,
+   0.05248,
+   -0.12064
+  ]
+ },
+ "texturen": [
+  "m1897_M97_Frame_albedo.png",
+  "m1897_M97_Frame_orm.png",
+  "m1897_M97_Frame_normal_gl.png",
+  "m1897_M97_Bayonet_albedo.png",
+  "m1897_M97_Bayonet_orm.png",
+  "m1897_M97_Bayonet_normal_gl.png",
+  "m1897_M97_Choke_albedo.png",
+  "m1897_M97_Choke_orm.png",
+  "m1897_M97_Choke_normal_gl.png",
+  "m1897_M97_GlowSight_albedo.png",
+  "m1897_M97_GlowSight_orm.png",
+  "m1897_M97_GlowSight_normal_gl.png",
+  "m1897_M97_GlowSight_emission.png"
+ ],
+ "animationen": {}
+}

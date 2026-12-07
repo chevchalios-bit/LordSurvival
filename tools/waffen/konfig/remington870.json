@@ -1,0 +1,188 @@
+{
+ "key": "remington870",
+ "name": "Remington 870 Express",
+ "kategorie": "Schrotflinte",
+ "name_knoten": "Remington870Express",
+ "kit": "remington870",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunShotgunT2Remington870Express",
+ "eigene_props_praefix": [],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Schrotflinten/remington870.unity3d, Prefab Remington870Express) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus Remington_Kit/Data/tex, sonst aus dem Bundle dekodiert (4x4 RGBA32 verlustfrei); Werte aus zz_UL_LordWaffen/Config",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'Remington 870 Express Tactical' (Lords Kommentar in items.xml: I:\\Fallout\\..., nur privat): ROT",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "waffen_tag": "modsRem870",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": []
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "weglassen": [
+  "Handle_Bullet_Shell__REM_Magpul.obj",
+  "Handle_Pump_Pump_Fix_Remington870Magpul_Pump_Mesh__REM_Magpul.obj",
+  "Handle_Trigger_Trigger_Fix_Remington870Magpul_Trigger_Mesh__REM_Magpul.obj",
+  "Handle_Remington870Magpul_Handle_Mesh__REM_Magpul.obj",
+  "Handle_Remington870Magpul_Handle_Mesh__REM_Dot.obj",
+  "Handle_Remington870Magpul_Handle_Mesh__REM_Glass.obj",
+  "silencer_silencer_mesh__RemSilencer.obj"
+ ],
+ "knoten": {
+  "Shell": [
+   "Patrone",
+   "Gehaeuse",
+   "patrone"
+  ],
+  "Remington870Express_Pump_Mesh": [
+   "Vorderschaft",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "Remington870Express_Trigger_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "Remington870Express_Handle_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "silencer_mesh": [
+   "Schalldaempfer",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Schalldaempfer": {
+   "platz": "muendung",
+   "hinweis": "im Prefab vorhanden, aber inaktiv; Lords XML: Pump-Schrotflinten-Mods (Grundspiel) passen"
+  }
+ },
+ "mods": {
+  "modGunSoundSuppressorSilencer": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Grundspiel-Schalldaempfer (modGunSoundSuppressorSilencer, Werte aus dem Grundspiel); Modell aus der Mod"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0439,
+   0.5537
+  ],
+  "Ladeklappe": [
+   0.0,
+   0.0258,
+   -0.1389
+  ],
+  "Visier_Kimme": [
+   0,
+   0.077,
+   -0.15
+  ],
+  "Visier_Korn": [
+   0,
+   0.0761,
+   0.48
+  ]
+ },
+ "hinweis_anbauteile": "Lords XML (modsRem870): alle Grundspiel-Schrotflinten-Mods und KPYK-Griff/Handstopp passen, haben am Modell aber keine eigenen Teile ausser dem Schalldaempfer.",
+ "fremdmarken": "Remington",
+ "materialwerte": {
+  "REM_Dot": {
+   "kind": "dot",
+   "color": [
+    0.6000000238418579,
+    0.05000000074505806,
+    0.05000000074505806,
+    1.0
+   ],
+   "metal": 0.0,
+   "gloss": 0.699999988079071,
+   "emit": [
+    3.0,
+    0.12,
+    0.08
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "REM_Glass": {
+   "kind": "glass",
+   "color": [
+    0.550000011920929,
+    0.75,
+    0.8500000238418579,
+    0.18000000715255737
+   ],
+   "metal": 0.0,
+   "gloss": 0.949999988079071,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "RemSilencer": {
+   "kind": "plain",
+   "color": [
+    0.07000000029802322,
+    0.07000000029802322,
+    0.07500000298023224,
+    1.0
+   ],
+   "metal": 0.0,
+   "gloss": 0.44999998807907104,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  }
+ },
+ "hinweis_marker": "Geisterring hinten auf dem Gehaeuse (Oberkante 0,0826, Ringmitte ~0,077), Kornblatt vorn (0,0761), aus Hoehenprofil",
+ "skala": 1.0,
+ "echtlaenge_m": 0.978,
+ "laenge_mod_m": 1.096,
+ "hinweis_skala": "870 Express Tactical 18,5\" nach Gedaechtnis ~978 mm (38,5\"), Modell 1096 mm = +12 %: ueber 10 %, NICHT skaliert, Variante/Lauflaenge klaeren (Massstab-Waechter)",
+ "drei_mass": "870 Express Tactical 18,5\" nach Gedaechtnis ~978 mm (38,5\"), Modell 1096 mm = +12 %: ueber 10 %, NICHT skaliert, Variante/Lauflaenge klaeren (Massstab-Waechter). Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen."
+}

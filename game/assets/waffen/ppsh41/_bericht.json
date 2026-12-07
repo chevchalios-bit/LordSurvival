@@ -1,0 +1,155 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 42998,
+  "Verschluss": 1530,
+  "Magazinhalter": 744,
+  "Magazin_Stange": 2323,
+  "Patronen_Stange": 5904,
+  "Magazin_Trommel": 8171,
+  "Patronen_Trommel": 5987,
+  "Optik_Holo": 7080,
+  "Laser": 13409
+ },
+ "dreiecke_standard": 53499,
+ "dreiecke_alle": 88146,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Verschluss": [
+   0.01615,
+   0.05926,
+   -0.14509
+  ],
+  "Magazinhalter": [
+   0.00426,
+   0.01348,
+   -0.20674
+  ],
+  "Magazin_Stange": [
+   0.00426,
+   0.06166,
+   -0.28228
+  ],
+  "Patronen_Stange": [
+   0.00385,
+   0.05032,
+   -0.25416
+  ],
+  "Magazin_Trommel": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patronen_Trommel": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Holo": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Laser": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.00425,
+   0.06205,
+   -0.61768
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.09226,
+   -0.15377
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.09407,
+   -0.55174
+  ],
+  "Hand_R": [
+   0.00426,
+   -0.02366,
+   0.0324
+  ],
+  "Hand_L": [
+   0.0,
+   -0.0171,
+   -0.1814
+  ],
+  "Hand_L_Magazin": [
+   0.004,
+   -0.1825,
+   -0.26181
+  ],
+  "Auswurf": [
+   0.04236,
+   0.06993,
+   -0.15099
+  ]
+ },
+ "texturen": [
+  "ppsh41_PP_Barrel_albedo.png",
+  "ppsh41_PP_Barrel_orm.png",
+  "ppsh41_PP_Barrel_normal_gl.png",
+  "ppsh41_PP_Handguard_albedo.png",
+  "ppsh41_PP_Handguard_orm.png",
+  "ppsh41_PP_Handguard_normal_gl.png",
+  "ppsh41_PP_Ironsight_albedo.png",
+  "ppsh41_PP_Ironsight_orm.png",
+  "ppsh41_PP_Ironsight_normal_gl.png",
+  "ppsh41_PP_Ironsightrear_albedo.png",
+  "ppsh41_PP_Ironsightrear_orm.png",
+  "ppsh41_PP_Ironsightrear_normal_gl.png",
+  "ppsh41_PP_Magwell_albedo.png",
+  "ppsh41_PP_Magwell_orm.png",
+  "ppsh41_PP_Magwell_normal_gl.png",
+  "ppsh41_PP_Muzzle_albedo.png",
+  "ppsh41_PP_Muzzle_orm.png",
+  "ppsh41_PP_Muzzle_normal_gl.png",
+  "ppsh41_PP_Receiver_albedo.png",
+  "ppsh41_PP_Receiver_orm.png",
+  "ppsh41_PP_Receiver_normal_gl.png",
+  "ppsh41_PP_Receivercap_albedo.png",
+  "ppsh41_PP_Receivercap_orm.png",
+  "ppsh41_PP_Receivercap_normal_gl.png",
+  "ppsh41_PP_Sping_albedo.png",
+  "ppsh41_PP_Sping_orm.png",
+  "ppsh41_PP_Sping_normal_gl.png",
+  "ppsh41_PP_Stock_albedo.png",
+  "ppsh41_PP_Stock_orm.png",
+  "ppsh41_PP_Stock_normal_gl.png",
+  "ppsh41_PP_Bolt_albedo.png",
+  "ppsh41_PP_Bolt_orm.png",
+  "ppsh41_PP_Bolt_normal_gl.png",
+  "ppsh41_PP_Mag_albedo.png",
+  "ppsh41_PP_Mag_orm.png",
+  "ppsh41_PP_Mag_normal_gl.png",
+  "ppsh41_PP_Ammo_albedo.png",
+  "ppsh41_PP_Ammo_orm.png",
+  "ppsh41_PP_Ammo_normal_gl.png",
+  "ppsh41_PP_Magdrum_albedo.png",
+  "ppsh41_PP_Magdrum_orm.png",
+  "ppsh41_PP_Magdrum_normal_gl.png",
+  "ppsh41_PP_Dovetail_albedo.png",
+  "ppsh41_PP_Dovetail_orm.png",
+  "ppsh41_PP_Dovetail_normal_gl.png",
+  "ppsh41_PP_Holoz_albedo.png",
+  "ppsh41_PP_Holoz_orm.png",
+  "ppsh41_PP_Holoz_normal_gl.png",
+  "ppsh41_PP_Punkt_albedo.png",
+  "ppsh41_PP_Punkt_orm.png",
+  "ppsh41_PP_Lasermod_albedo.png",
+  "ppsh41_PP_Lasermod_orm.png",
+  "ppsh41_PP_Lasermod_normal_gl.png"
+ ],
+ "animationen": {}
+}

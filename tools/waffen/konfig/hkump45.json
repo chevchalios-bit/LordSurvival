@@ -1,0 +1,110 @@
+{
+ "key": "hkump45",
+ "name": "HK UMP45",
+ "kategorie": "Maschinenpistole",
+ "name_knoten": "HkUmp45",
+ "kit": "hkump45",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunHandgunT3HkUMP45",
+ "eigene_props_praefix": [
+  "Hu4"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/SMGs/hkump45.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus HkUMP45_Kit/Data/tex, sonst aus dem Bundle dekodiert (4x4 RGBA32 verlustfrei); Werte aus zz_UL_LordWaffen/Config",
+ "lizenz": {
+  "modell": "Cyberpunk-2077-Mod 'HK SMG PACK' (Nexus), ueber Lords Mod: ROT, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "waffen_tag": "modsHu4",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": []
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "knoten": {
+  "DKM_hu4_hu4rec_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "DKM_hu4_hu4mag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "DKM_hu4_hu4cock_Mesh": [
+   "Spannhebel",
+   "Gehaeuse",
+   "verschluss"
+  ]
+ },
+ "anbau": {},
+ "mods": {},
+ "marker_unity": {
+  "Muendung": [
+   -0.0003,
+   0.0456,
+   0.1236
+  ],
+  "Abzug": [
+   0,
+   0.0027,
+   -0.164
+  ],
+  "Hand_L": [
+   0,
+   0.0,
+   0.08
+  ],
+  "Visier_Kimme": [
+   0,
+   0.108,
+   -0.2
+  ],
+  "Visier_Korn": [
+   0,
+   0.108,
+   0.1
+  ]
+ },
+ "hinweis_anbauteile": "Lords XML: nur Grundspiel-Anbauteile (Visiere/Licht/Laser), am Modell keine eigenen Teile.",
+ "fremdmarken": "Heckler & Koch",
+ "materialwerte": {},
+ "hinweis_marker": "Diopter hinten (0,1145), Ringkorn vorn (Haube 0,119), Lochmitte/Kornspitze geschaetzt",
+ "skala": 1.0,
+ "echtlaenge_m": 0.69,
+ "laenge_mod_m": 0.642,
+ "hinweis_skala": "UMP45 Schulterstuetze ausgeklappt 690 mm, Modell 642 mm (−7 %): nicht skaliert, Variante/Schaftstellung klaeren",
+ "drei_mass": "UMP45 Schulterstuetze ausgeklappt 690 mm, Modell 642 mm (−7 %): nicht skaliert, Variante/Schaftstellung klaeren. Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen."
+}

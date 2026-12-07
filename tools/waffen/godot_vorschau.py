@@ -11,7 +11,10 @@ REPO = '/home/user/lordsurvival'; GAME = REPO + '/game'
 key = sys.argv[1]; nur = sys.argv[sys.argv.index('--nur') + 1].split(',') if '--nur' in sys.argv else ['hand', 'boden', 'lod1', 'lod2']
 WDIR = f'{GAME}/assets/waffen/{key}'; ABLAGE = f'/mnt/project-files/lordsurvival/assets/waffen/{key}/vorschau/'
 _kf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'konfig', key + '.json')
-ZUSATZ = json.load(open(_kf)).get('vorschau_zusatz_eltern', {}) if os.path.exists(_kf) else {}
+_KONF = json.load(open(_kf)) if os.path.exists(_kf) else {}
+ZUSATZ = _KONF.get('vorschau_zusatz_eltern', {})
+# 'auge_abstand' (m, nach Skala): Augenabstand hinter der Kimme, z. B. Unterhebel-/Repetierbuechsen mit Kimme vorn auf dem Lauf
+AUGE_ABSTAND = _KONF.get('auge_abstand')
 
 def glb_json(p):
     b = open(p, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; return json.loads(b[20:20 + n])
@@ -84,7 +87,7 @@ if 'hand' in nur or nur == ['visier']:
     K, C = mk.get('Visier_Kimme', np.array([0, hi[1], hi[2] * 0.5])), mk.get('Visier_Korn', np.array([0, hi[1], lo[2]]))
     # Bild-QS 6.12. 19:36: Auge genau auf der Linie Kimme-Korn (kein Versatz nach oben), Pistole mit gestrecktem Arm weiter weg
     pistole = L < 0.33   # Kurzwaffen ohne Schaft (Revolver 0,27, Malorian 0,30); MP9/MP9N (0,40) haben einen Schaft
-    d = (C - K) / np.linalg.norm(C - K); auge = K - d * (0.30 if pistole else 0.10)
+    d = (C - K) / np.linalg.norm(C - K); auge = K - d * (AUGE_ABSTAND or (0.30 if pistole else 0.10))
     # Ruhelage wie Ich-Sicht: Waffe unten rechts, Muendung nach vorn (Kamera links oberhalb und hinter der Waffe, Blick geradeaus leicht abwaerts)
     ruhe = K + (np.array([-0.11, 0.13, 0.42]) if pistole else np.array([-0.13, 0.12, 0.22 + 0.2 * min(L, 1.2)]))
     mitte_h = (lo + hi) / 2; r_ = max(L * 0.75, 0.3)
