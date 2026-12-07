@@ -136,6 +136,12 @@ void probe(vec2 uv, out vec3 alb, out vec3 orm, out vec3 tn) {
 
 void fragment() {
 	vec3 n = normalize(wnrm);
+	if (COLOR.a < 0.99 && bruch.x < 0.5) {
+		// Heile Flächen beschädigter Blöcke (Fracture, Surface Nets): Die Punkte liegen seit 0.41 auf der Blockhülle, die
+		// Feldgradient-Normalen runden aber noch ab (dunkler Rahmen 5 cm vor jeder Kante, Bild Holz main). Ebene Dreiecksnormale.
+		vec3 nf = normalize(cross(dFdy(wpos), dFdx(wpos)));
+		n = nf * sign(dot(nf, n) + 1e-4);
+	}
 	// Harte Achswahl nach der stärksten Normalenkomponente (QS A31): Auch schräge Bruchflächen gebrochener Blöcke
 	// (Structures.Batter) behalten Raster, Richtung und Maßstab der heilen Fläche, keine Doppelbilder durch Mischung.
 	// Kleiner Vorzug oben > x > z, damit 45°-Flächen nicht zwischen zwei Projektionen flackern. Nur eine Abtastung je Pixel.
@@ -304,16 +310,8 @@ void fragment() {
 		vec3 vt = vec3(dot(V, au), dot(V, av), abs(dot(V, n)));
 		vec2 neig;
 		schaden_anwenden_n(1.0 - COLOR.a, fp, vt, col, rough, ao, met, neig);
-		if (COLOR.a < 0.99) {
-			// Heile Flächen beschädigter Blöcke (Fracture, Surface Nets) haben Feldgradient-Normalen, die an den Blockkanten
-			// abrunden (QS Runde 26: Kissenkanten). Dort die ebene Dreiecksnormale nehmen, solange sie nahe an der Netz-
-			// normale liegt (gewollte Rundungen bleiben). Scan-Normal und Schadensrelief kommen oben drauf.
-			vec3 nf = normalize(cross(dFdy(wpos), dFdx(wpos)));
-			nf *= sign(dot(nf, n));
-			if (dot(nf, n) > 0.9) nw = normalize(nw - n + nf);
-			// Abplatzer und Dellen: Höhengradient in Flächenkoordinaten → Normale (Vorzeichen je Flächenseite)
-			nw = normalize(nw - (au * neig.x + av * neig.y));
-		}
+		// Abplatzer und Dellen: Höhengradient in Flächenkoordinaten → Normale
+		if (COLOR.a < 0.99) nw = normalize(nw - (au * neig.x + av * neig.y));
 	}
 	float wet = wetness * (wall ? 0.7 : 1.0);
 	col *= 1.0 - wet * 0.3 * (1.0 - met);
