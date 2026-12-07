@@ -6,7 +6,7 @@ B, GT, PH, OUT = sys.argv[1:5]
 os.makedirs(OUT, exist_ok=True)
 gt = json.load(open(GT))['clips']
 ANS = [('ich', ''), ('rechts', '_kopf'), ('links', '_kopf'), ('unten', '_kopf'), ('oben', '_kopf'), ('profil_rechts', '_kopf'), ('gegenlicht', '_kopf'), ('seite', '_kopf')]
-NAMEN = {'ich': 'Ich-Sicht (80°)', 'rechts': 'rechte Hand außen', 'links': 'linke Hand', 'unten': 'von unten', 'oben': 'von oben', 'profil_rechts': 'Profil mit Kopf', 'gegenlicht': 'Gegenlicht (Durchsicht)', 'seite': 'Seite (TA-Pflicht)'}
+NAMEN = {'ich': 'Ich-Sicht (Waffen-FOV 55°)', 'rechts': 'rechte Hand außen', 'links': 'linke Hand', 'unten': 'von unten', 'oben': 'von oben', 'profil_rechts': 'Profil mit Kopf', 'gegenlicht': 'Gegenlicht (Durchsicht)', 'seite': 'Seite (TA-Pflicht)'}
 try:
     F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 22); FK = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 18)
 except OSError:
@@ -17,7 +17,7 @@ for teil in open(PH).read().strip().split(';'):
     kurz = clip.split('_', 2)[2]; m = gt.get(kurz, {})
     t = Image.new('RGB', (W * len(ANS), 70 + len(fr) * (H + 30)), (30, 30, 32)); d = ImageDraw.Draw(t)
     kopf = (f'{clip}  |  Zeigefinger–Abzug max {m.get("zeigefinger_abzug_max_mm")} mm  |  Eindringen max {m.get("eindringen_max_mm")} mm '
-            f'({m.get("bilder_mit_eindringen")} Bilder über 2 mm)  |  Handgelenk max r {m.get("handgelenk_max_grad", {}).get("r")}° / l {m.get("handgelenk_max_grad", {}).get("l")}°')
+            f'({m.get("bilder_mit_eindringen")} Bilder über 0,5 mm)  |  Handgelenk max r {m.get("handgelenk_max_grad", {}).get("r")}° / l {m.get("handgelenk_max_grad", {}).get("l")}°')
     d.text((12, 20), kopf, fill=(235, 235, 235), font=F)
     for r, f in enumerate(fr):
         y = 70 + r * (H + 30)
