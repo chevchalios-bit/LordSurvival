@@ -1183,7 +1183,7 @@ public static class TestRunner
     private static void FractureMeshTest()
     {
         // Krater (Master v18 04d, QS-Sperre 6.12. 16:56): Netz geschlossen, einheitlich nach außen, ohne Überstand über die Hülle
-        int meshes = 0, open = 0, nonManifold = 0, inverted = 0, outside = 0, totalTris = 0, maxTris = 0, breakTris = 0, healthy = 0, rounded = 0, deepH = 0;
+        int meshes = 0, open = 0, nonManifold = 0, inverted = 0, outside = 0, totalTris = 0, maxTris = 0, breakTris = 0, healthy = 0, rounded = 0, deepH = 0, thinCells = 0; string thinWorst = "";
         Fracture.Debug = true;
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var probes = new List<(string name, Func<Fracture.Field> mk, Vector3 c)>();
@@ -1212,6 +1212,7 @@ public static class TestRunner
                         foreach (var q in new[] { a, bb, cc }) if (q.X < f.Min.X - 0.02f || q.Y < f.Min.Y - 0.02f || q.Z < f.Min.Z - 0.02f || q.X > f.Max.X + 0.02f || q.Y > f.Max.Y + 0.02f || q.Z > f.Max.Z + 0.02f) { outside++; break; }
                     }
                     for (int i = 0; i < b.U2.Count; i += 3) if (b.U2[i].X > 0.5f) breakTris++;
+                    thinCells += Fracture.DebugThin; if (Fracture.DebugThin > 0 && thinWorst == "") thinWorst = $"{name} Stufe {stage} {kind}";
                     if (kind != Fracture.Break.Metall)
                         for (int i = 0; i < b.V.Count; i++) if (b.U2[i].X < 0.5f) { healthy++; float sd0 = f.ShapeSdf(b.V[i]); if (sd0 < -0.004f) rounded++; if (sd0 < -0.06f) deepH++; }
                     bool bad = false;
@@ -1240,6 +1241,7 @@ public static class TestRunner
         bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0 && capped == 0;   // Obergrenze je beschädigtem Block (Code-QS, Stand 0.41: max 7.856)
         Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({probes.Count - 1} Formen (alle ersten, jede {kstep}. weitere mit Kratern; {Blocks.All.Count(d => !Blocks.CraterOk(d.Id))} dünne oder kleine Formen brechen stückweise ab, BlockBreakTest) + Kasten × 4 Stufen × 4 Baustoffe), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke ({maxName}), über 8.000 im Rohkrater: {overCap.Count} Formen ({string.Join(" ", overCap.Take(8))}) → im Spiel Bruchstücke, Spielweg max {gameMax} Dreiecke, über der Grenze {capped}, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
         // Ober-QS P1 „Kissenkanten“ (Bau/Welt-QS Runde 26): heile Flächen beschädigter Blöcke bleiben auf der Hülle, Kanten scharf
+        Check("Bruchnetz: keine Hornbrocken (B41-4)", thinCells == 0, $"freistehende dünne Zacken im Bruch (≤ 2 von 8 Nachbarn Material, heile Form ≥ 5): {thinCells}" + (thinWorst != "" ? $", erster: {thinWorst}" : ""));
         Check("Bruchnetz: heile Kanten scharf", rounded * 100 <= healthy * 3, $"heile Eckpunkte {healthy} (Katalog aus PR #15), davon mehr als 4 mm unter der Hülle (abgerundet) {rounded}, tiefer als 6 cm {deepH} ({100.0 * rounded / Math.Max(1, healthy):0.0} %, Grenze 3 % mit Katalog, 0.41-Grundformen 1,3 %, vor 0.41 rund 12 %)");
     }
 

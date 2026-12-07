@@ -20,6 +20,7 @@ public static class Fracture
     [ThreadStatic] public static List<Vector3> DebugVerts;
     [ThreadStatic] public static List<(int a, int b, int c)> DebugTris;
     public static bool Debug;
+    [ThreadStatic] public static int DebugThin;
     /// <summary>Konvexer Körper als Ebenen (Normale nach außen, Abstand) oder als achsparalleler/gedrehter Kasten.</summary>
     internal sealed class Solid
     {
@@ -344,7 +345,28 @@ public static class Fracture
         // Halt von unten (TA/Bau-QS 0.41: keine auskragenden oder schräg in die Luft ragenden Brocken bei Stufe 4):
         // von unten nach oben bleibt ein Punkt nur, wenn unter ihm Material ist oder ein Nachbar auf gleicher Höhe getragen wird
         // (höchstens 2 Zellen Auskragung). Punkte, die in der heilen Form ganz außen liegen, tragen die Nachbarblöcke mit.
-        if (f.Craters.Count > 0)
+        // Hornbrocken (Bau/Welt-QS 0.41, B41-4): dünne Säulen und Zacken, die im Bruch frei nach oben stehen, brechen ab.
+        // Ein Punkt fällt, wenn auf seiner Höhe höchstens 2 der 8 Nachbarn noch Material sind, die heile Form dort aber mindestens 5 hätte.
+        int ThinCount(float[] arr)
+        {
+            int n = 0;
+            for (int y = 2; y < ny - 1; y++) for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++)
+            {
+                int i = I(x, y, z);
+                if (arr[i] >= 0) continue;
+                int now = 0, orig = 0;
+                for (int dz = -1; dz <= 1; dz++) for (int dx = -1; dx <= 1; dx++)
+                {
+                    if (dx == 0 && dz == 0) continue;
+                    int j = i + dx + dz * nx * ny;
+                    if (arr[j] < 0) now++;
+                    if (f.ShapeSdf(P(x + dx, y, z + dz)) < 0) orig++;
+                }
+                if (now <= 2 && orig >= 5) { n++; if (arr == s) s[i] = h * 0.5f; }
+            }
+            return n;
+        }
+        void Support()
         {
             var sup = new byte[s.Length];   // 0 = nicht getragen, 1..3 = Abstand zur Stütze + 1
             int fy = -1;
@@ -369,6 +391,34 @@ public static class Fracture
                     }
                 for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++) { int i = I(x, y, z); if (s[i] < 0 && sup[i] == 0) s[i] = h * 0.5f; }
             }
+        }
+        // abwechselnd: Zacken weg, dann Halt prüfen (das Wegnehmen kann neue Zacken oder Überhänge freilegen)
+        if (f.Craters.Count > 0)
+            for (int round = 0; round < 4; round++)
+            {
+                int removed = 0;
+                for (int pass = 0; pass < 3; pass++) { int n = ThinCount(s); removed += n; if (n == 0) break; }
+                Support();
+                if (removed == 0 && round > 0) break;
+            }
+        if (Debug) { var chk = (float[])s.Clone(); DebugThin = f.Craters.Count > 0 ? ThinCountReadOnly(chk) : 0; }
+        int ThinCountReadOnly(float[] arr)
+        {
+            int n = 0;
+            for (int y = 2; y < ny - 1; y++) for (int z = 1; z < nz - 1; z++) for (int x = 1; x < nx - 1; x++)
+            {
+                int i = I(x, y, z);
+                if (arr[i] >= 0) continue;
+                int now = 0, orig = 0;
+                for (int dz = -1; dz <= 1; dz++) for (int dx = -1; dx <= 1; dx++)
+                {
+                    if (dx == 0 && dz == 0) continue;
+                    if (arr[i + dx + dz * nx * ny] < 0) now++;
+                    if (f.ShapeSdf(P(x + dx, y, z + dz)) < 0) orig++;
+                }
+                if (now <= 2 && orig >= 5) n++;
+            }
+            return n;
         }
         // Werte sehr nahe 0 (Gitterpunkt liegt fast auf einer Formfläche) nach außen schieben: sonst entstehen entartete, umgeklappte Splitterdreiecke
         for (int k = 0; k < s.Length; k++) if (MathF.Abs(s[k]) < 1e-5f) s[k] = 1e-5f;
