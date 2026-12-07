@@ -17,6 +17,8 @@ ZUSATZ = _KF.get('vorschau_zusatz_eltern', {})
 GLF = _KF.get('gegenlicht_faktor', 0.6)   # Abstand Gegenlicht = GLF x Laenge (Konfig, wenn die Waffe angeschnitten ist)
 # 'auge_abstand' (m, nach Skala): Augenabstand hinter der Kimme, z. B. Unterhebel-/Repetierbuechsen mit Kimme vorn auf dem Lauf
 AUGE_ABSTAND = _KF.get('auge_abstand')
+# 'anschlag_drehen' {Knoten:[x,y,z] Grad}: nur Anschlag-/Visierbild, z. B. Hahn gespannt (Bild-QS 7.12., Ruhelage bleibt in Rast)
+SPANN = ['--knoten-drehen', ';'.join(f'{n}:{",".join(str(v) for v in w)}' for n, w in _KF['anschlag_drehen'].items())] if _KF.get('anschlag_drehen') else []
 
 def glb_json(p):
     b = open(p, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; return json.loads(b[20:20 + n])
@@ -76,7 +78,7 @@ if os.path.isdir(ABLAGE):
 def zusatz(K, C, auge, d, pistole):
     """Bild-QS 6.12. 23:12 (P2): Kimme/Korn als echtes Nahbild (eigene Kamera am Auge, enge Brennweite) und
     bei Pistolen zusaetzlich Gegenlicht von der Seite (Waffe um 90 Grad gedreht, Sonne dahinter)."""
-    lauf('visier', ['--lage', 'hand', '--fov', '7' if pistole else '10'], [('kimme_korn_nah', auge + H, auge + H + d * 20)])
+    lauf('visier', ['--lage', 'hand', '--fov', '7' if pistole else '10'] + SPANN, [('kimme_korn_nah', auge + H, auge + H + d * 20)])
     if False:   # ersetzt durch gegenlicht_voll (quer, Ober-QS 7.12.)
         _alt = os.path.exists(ABLAGE + 'gegenlicht.png')
         if _alt: shutil.copy(ABLAGE + 'gegenlicht.png', '/tmp/_gl_sicher.png')
@@ -114,7 +116,10 @@ if 'hand' in nur or nur == ['visier']:
             ('durchsicht_links', mitte_h + H + np.array([-r_, 0.02, 0.0]), mitte_h + H), ('durchsicht_rechts', mitte_h + H + np.array([r_, 0.02, 0.0]), mitte_h + H),
             ('durchsicht_unten', mitte_h + H + np.array([0.08 * r_, -0.62 * r_, 0.12 * r_]), mitte_h + H)]
     if nur == ['visier']: kams = []   # nur Zusatzbilder (Aufruf: godot_vorschau.py <key> --nur visier)
-    if kams: lauf('hand', ['--lage', 'hand'], kams)
+    if kams and SPANN:
+        lauf('anschlag', ['--lage', 'hand'] + SPANN, [k_ for k_ in kams if k_[0] == 'ich_anschlag']); kams_h = [k_ for k_ in kams if k_[0] != 'ich_anschlag']
+    else: kams_h = kams
+    if kams_h: lauf('hand', ['--lage', 'hand'], kams_h)
     # Pflichtansichten der TA-Szene (Ober-QS 6.12. 19:50, docs/VORSCHAU.md): gegenlicht (Rueckseite, Sonne dahinter, leicht von unten) und seite.
     # SpielVorschau legt sie selbst an (ohne --nur-eigene), nah/mittel/fern dieses Laufs werden nicht abgelegt.
     # Bild-QS 19:10: bildfuellend -> Abstand aus der Waffenlaenge vorgeben (die Szenen-Huelle zaehlt verborgene Anbauteile mit)

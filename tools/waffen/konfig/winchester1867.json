@@ -127,5 +127,12 @@
  ],
  "hinweis_oberflaeche": "W67_Body ist eine Mischtextur: Gehaeuse Messing (gelbe Spec in Lords Textur, Yellow Boy) -> messing_aus_spec; bruenierte Teile blau gemalt mit dunkler Spec -> blau_ist_stahl (neutral nach Stahlregel). Kolben: eingeschnittene Rankenornamente (Gravur) in Lords Textur, keine Schrift.",
  "auge_abstand": 0.37,
- "hinweis_auge": "Kimme sitzt vorn auf dem Lauf; Auge 37 cm dahinter = Wange auf dem Kolbenruecken (Bild-QS 7.12.: 35-40 cm)."
+ "hinweis_auge": "Kimme sitzt vorn auf dem Lauf; Auge 37 cm dahinter = Wange auf dem Kolbenruecken (Bild-QS 7.12.: 35-40 cm). Anschlag- und Visierbild mit gespanntem Hahn (anschlag_drehen Hahn +55 Grad um den Hahnzapfen, Bild-QS 7.12.); Ruhe, Seite, Boden in Rast.",
+ "anschlag_drehen": {
+  "Hahn": [
+   55,
+   0,
+   0
+  ]
+ }
 }

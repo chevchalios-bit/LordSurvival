@@ -56,6 +56,16 @@ public partial class WaffenVorschau : Node3D
             n.Visible = sichtbar;
         }
 
+        // --knoten-drehen "Name:x,y,z;Name2:..." (Grad, zur Ruhelage addiert): z. B. Hahn im Anschlagbild gespannt (Bild-QS 7.12.)
+        if (a.TryGetValue("knoten-drehen", out var kd))
+            foreach (var eintrag in kd.Split(';', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var t = eintrag.Split(':'); var ziel = knoten.OfType<Node3D>().FirstOrDefault(x => x.Name == t[0]);
+                if (ziel == null) { GD.PrintErr($"WAFFENVORSCHAU: Knoten {t[0]} fehlt"); continue; }
+                var g = t[1].Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                ziel.RotationDegrees += new Vector3(g[0], g[1], g[2]);
+            }
+
         if (a.GetValueOrDefault("lage", "hand") == "boden")
         {
             // auf die linke Seite gelegt (Lauf -Z bleibt), Unterkante auf den Boden

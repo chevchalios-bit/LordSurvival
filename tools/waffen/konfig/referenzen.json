@@ -158,5 +158,55 @@
   "ok": false,
   "text": "Vorbild: FG 42, https://de.wikipedia.org/wiki/FG_42; Foto in der Cloud nicht ladbar. Modell 0,967 m = Original 0,975 m. Merkmale: Magazin links seitlich, Diopter auf Klappsockel, Mündungsbremse",
   "abgleich": "direkt aus fg42.unity3d (25.411 / 91.074 Dreiecke)"
+ },
+ "remington870": {
+  "ok": false,
+  "text": "Vorbild: Remington 870 Express Tactical, https://www.imfdb.org/wiki/Remington_870; remarms.com (Tactical: 18,5″, 38,5″). Foto in der Cloud nicht ladbar (Proxy sperrt Wikipedia/imfdb). Merkmale: Geisterring-Kimme, Röhrenmagazin mit Verlängerung, Pumpvorderschaft, Pistolengriff-loser Schaft. Modell 1096 mm, auf 978 mm skaliert (Maßstab M-28)",
+  "abgleich": "identisch mit remington870.unity3d, Prefab Remington870Express (26.297 Dreiecke Standard), Izayo-Arme weggelassen"
+ },
+ "remington870magpul": {
+  "ok": false,
+  "text": "Vorbild: Remington 870 Tactical Magpul, https://www.remarms.com/shotguns/tactical/model-870-tactical-magpul (18,5″, 38,5″, LOP 14″). Foto in der Cloud nicht ladbar (Proxy sperrt Wikipedia/imfdb). Merkmale: Magpul-SGA-Schaft, MOE-Vorderschaft, fest eingebautes Rotpunktvisier im Modell. Modell 1046 mm, nicht skaliert (Maßstab M-28 offen)",
+  "abgleich": "identisch mit remington870.unity3d, Prefab Remington870Magpul (9.779 Dreiecke Standard), Izayo-Arme weggelassen"
+ },
+ "m1897": {
+  "ok": false,
+  "text": "Vorbild: Winchester Model 1897 Trench Gun, https://www.imfdb.org/wiki/Winchester_Model_1897. Foto in der Cloud nicht ladbar (Proxy sperrt Wikipedia/imfdb). Merkmale: Außenhahn, Pumpvorderschaft, Hitzeschild und Bajonetthalter (Anbauteile). Modell 1132 mm, auf 997 mm skaliert (Maßstab M-28)",
+  "abgleich": "identisch mit m1897.unity3d (13.789 Dreiecke Standard, 38.473 alle Teile), Izayo-Arme weggelassen"
+ },
+ "aa12": {
+  "ok": false,
+  "text": "Vorbild: Auto Assault-12, https://www.imfdb.org/wiki/Auto_Assault-12. Foto in der Cloud nicht ladbar (Proxy sperrt Wikipedia/imfdb). Merkmale: Trommelmagazin, Tragegriff mit Diopter, fester Vordergriff. Modell 962 mm (Original 966 mm)",
+  "abgleich": "identisch mit aa12.unity3d (18.402 Dreiecke), Izayo-Arme weggelassen"
+ },
+ "s686": {
+  "ok": false,
+  "text": "Vorbild: Beretta 686 (Silver Pigeon), https://www.imfdb.org/wiki/Beretta_686. Foto in der Cloud nicht ladbar (Proxy sperrt Wikipedia/imfdb). Merkmale: Bockflinte, Laufschiene mit Perlkorn, Kipplauf. Modell 1163 mm (28″-Läufe ~1150 mm)",
+  "abgleich": "identisch mit s686.unity3d (13.334 Dreiecke), Izayo-Arme weggelassen"
+ },
+ "hkmp7": {
+  "ok": false,
+  "text": "Vorbild: Heckler & Koch MP7A2, https://www.imfdb.org/wiki/Heckler_%26_Koch_MP7. Foto in der Cloud nicht ladbar (Proxy sperrt Wikipedia/imfdb). Merkmale: Klappvisier, Klappgriff, ausziehbare Schulterstütze. Modell 610 mm (ausgezogen 638 mm)",
+  "abgleich": "identisch mit hkmp7.unity3d (35.938 Dreiecke), Izayo-Arme weggelassen"
+ },
+ "hkump45": {
+  "ok": false,
+  "text": "Vorbild: Heckler & Koch UMP45, https://www.imfdb.org/wiki/Heckler_%26_Koch_UMP. Foto in der Cloud nicht ladbar (Proxy sperrt Wikipedia/imfdb). Merkmale: Diopter, Ringkorn, Klappschaft (Mod-Schaft kurz). Modell 642 mm",
+  "abgleich": "identisch mit hkump45.unity3d (31.759 Dreiecke), Izayo-Arme weggelassen"
+ },
+ "hksmg2": {
+  "ok": false,
+  "text": "Vorbild: HK SMG II (Prototyp), https://www.imfdb.org/wiki/Heckler_%26_Koch_SMG_II. Foto in der Cloud nicht ladbar (Proxy sperrt Wikipedia/imfdb). Modell 354 mm ohne Schulterstütze, kein gesicherter Bezugswert",
+  "abgleich": "identisch mit hksmg2.unity3d (5.354 Dreiecke), Izayo-Arme weggelassen"
+ },
+ "ppsh41": {
+  "ok": false,
+  "text": "Vorbild: PPSh-41, https://www.imfdb.org/wiki/PPSh-41. Foto in der Cloud nicht ladbar (Proxy sperrt Wikipedia/imfdb). Merkmale: Laufmantel mit Kühlschlitzen, Mündungsbremse, Holzschaft, Stangen-/Trommelmagazin. Modell 932 mm, auf 843 mm skaliert",
+  "abgleich": "identisch mit ppsh41.unity3d (53.499 Dreiecke Standard, 88.146 alle Teile), Izayo-Arme weggelassen"
+ },
+ "hkump378": {
+  "ok": false,
+  "text": "Vorbild: HK UMP Prototyp 378: fiktiv (Cyberpunk-2077-Mod), kein Vorbild. Modell 712 mm",
+  "abgleich": "identisch mit hkump378.unity3d (55.722 Dreiecke), Izayo-Arme weggelassen"
  }
 }
