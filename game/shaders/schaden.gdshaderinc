@@ -38,8 +38,23 @@ vec2 sch_dreh1(vec2 q) { return vec2(0.80 * q.x - 0.60 * q.y, 0.60 * q.x + 0.80 
 vec2 sch_dreh2(vec2 q) { return vec2(0.28 * q.x - 0.96 * q.y, 0.96 * q.x + 0.28 * q.y); }
 
 // Feld der Abplatzer im gestreckten Raum: große Form, mittlere Ausbuchtungen, feine Fransen (gedreht, keine Achskanten)
+// Zufallswert der nächsten Voronoi-Zelle: gerade Zellgrenzen geben eckige Bruchstücke statt runder Käselöcher (Bild-QS R3 P1)
+float sch_zellwert(vec2 q) {
+	vec2 i = floor(q), f = fract(q);
+	float best = 9.0, wert = 0.0;
+	for (int y = -1; y <= 1; y++)
+		for (int x = -1; x <= 1; x++) {
+			vec2 o = vec2(float(x), float(y));
+			vec2 h = sch_hash(i + o);
+			vec2 r = o + h - f;
+			float d = dot(r, r);
+			if (d < best) { best = d; wert = fract(h.x * 7.31 + h.y * 3.17); }
+		}
+	return wert;
+}
 float sch_ab_feld(vec2 q) {
-	return sch_noise(q * 4.0 + 9.0) * 0.5 + sch_noise(sch_dreh1(q) * 11.0 + 4.0) * 0.3 + sch_noise(sch_dreh2(q) * 33.0 + 1.7) * 0.2;
+	vec2 w = vec2(sch_noise(q * 9.0 + 1.3), sch_noise(q * 9.0 + 7.9)) * 0.12;   // Zellkanten leicht gebrochen
+	return sch_noise(q * 4.0 + 9.0) * 0.42 + sch_zellwert(sch_dreh1(q) * 7.0 + w * 7.0) * 0.33 + sch_noise(sch_dreh1(q) * 11.0 + 4.0) * 0.13 + sch_noise(sch_dreh2(q) * 33.0 + 1.7) * 0.12;
 }
 
 // Dellen in Blech/Stahl (QS Runde 26: statt aufgemalter Kringel echte Mulden über die Normale). Je Zelle 0,4 m höchstens
@@ -204,7 +219,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 			float fb = min(min(lb.x, 1.0 - lb.x) * sz.x, min(lb.y, 1.0 - lb.y) * sz.y);
 			float fuge_h = 1.0 - smoothstep(0.003, 0.006, fb);
 			vec3 hinten = schaden_innen * (0.85 + 0.3 * sch_hash(floor(spb) + 17.0).x) * (0.8 + 0.3 * korn);
-			innen = mix(hinten, hinten * 0.35, fuge_h) * 0.5 * (0.45 + 0.55 * smoothstep(0.0, 0.025, rd))
+			innen = mix(hinten, hinten * 0.35, fuge_h) * 0.7 * (0.45 + 0.55 * smoothstep(0.0, 0.025, rd))
 			      * (0.6 + 0.4 * smoothstep(0.0, 0.05, sz.y - lg.y));
 		} else {
 			float hell = ty < tx ? (dv.y > 0.0 ? 0.32 : 0.85) : 0.58;   // Sturz unten dunkel, Sohlbank hell, Seiten mittel
@@ -216,6 +231,39 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		float rest = (1.0 - smoothstep(randb - 0.0015, randb, dl)) * nah;
 		innen = mix(innen, mix(col, stein_bruch, 0.6), rest);
 		neig = vec2(0.0);
+	} else if (schaden_brett != 0.0) {
+		// Holz (Bild-QS + Bau/Welt R3/R41: Abplatzer lasen sich als orange Wachstropfen mit Laufnasen): Splitter je Brett,
+		// längs der Faser, als schmale Späne mit spitz und zackig auslaufenden Enden; frisches Holz hell-beige, Faserlinien.
+		float bw = abs(schaden_brett);
+		vec2 bq = schaden_brett > 0.0 ? fp : fp.yx;                 // x = längs der Faser, y = quer
+		float brett = floor(bq.y / bw);
+		float yq = fract(bq.y / bw);                                 // 0..1 quer im Brett
+		float spur = floor(yq * 3.0);                                // drei Spanspuren je Brett
+		float yl = fract(yq * 3.0);
+		vec2 hs = sch_hash(vec2(brett, spur) + 3.7);
+		float L = 0.12 + 0.45 * hs.x;                                // Spanlänge
+		float xl = bq.x / L + hs.y * 7.0;
+		float seg = floor(xl), t = fract(xl);
+		vec2 hz = sch_hash(vec2(seg, brett * 3.0 + spur) + 11.0);
+		float an = step(hz.x, stufe * 0.75 - 0.08);                   // wie viele Späne fehlen: wächst mit der Stufe
+		// Breite des Spans: in der Mitte voll, zu den Enden spitz (Splitter), Rand zackig längs der Faser
+		float spitz = pow(clamp(sin(t * 3.14159), 0.0, 1.0), 0.6 + 0.8 * hz.y);
+		float zack = (sch_noise(vec2(bq.x * 55.0, brett * 7.0 + spur)) - 0.5) * 0.5;
+		float halb = 0.5 * (0.5 + 0.9 * stufe) * spitz + zack * 0.25;
+		float d = halb - abs(yl - 0.5);                              // > 0 innerhalb des Spans (in Spurbreiten)
+		float fwq = fwidth(yl) + 1e-4;
+		abpl = an * smoothstep(-fwq, fwq, d);
+		ab_wert = abpl;
+		// Tiefe: 3..8 mm, Rand steil, Grund mit Faserrillen
+		float tiefe_m = 0.003 + 0.005 * stufe;
+		float rand = smoothstep(0.0, 0.12, d);
+		neig = vec2(0.0, (yl > 0.5 ? 1.0 : -1.0) * tiefe_m / (0.12 * bw / 3.0)) * an * (1.0 - rand) * step(0.0, d)
+		     * (1.0 - smoothstep(0.004, 0.015, pix));
+		if (schaden_brett < 0.0) neig = neig.yx;
+		float rille = sch_noise(vec2(bq.x * 6.0, bq.y * 260.0)) * 0.6 + sch_noise(vec2(bq.x * 2.0, bq.y * 90.0 + 5.0)) * 0.4;
+		innen = schaden_innen * (0.78 + 0.35 * rille) * (0.9 + 0.2 * hz.y);
+		innen *= 1.0 - 0.3 * (1.0 - rand) * an;                        // Kante im Schatten der stehenden Fasern
+		ao *= 1.0 - 0.25 * abpl * (1.0 - rand);
 	} else {
 		// Ungerichtete Baustoffe (Beton, Putz, Stahlbeton) und Holz: zusammenhängende Ausbrüche mit weichem, aber
 		// scharf gefiltertem Rand (Breite nach Pixelgröße, keine Pixeltreppe), Tiefe über die Normale statt Schwarzbalken.
@@ -278,6 +326,7 @@ float schaden_anwenden(float stufe, vec2 fp, inout vec3 col, inout float rough, 
 float schaden_bruch_hoehe(vec2 fp) {
 	vec2 fs = max(schaden_faser / max(max(schaden_faser.x, schaden_faser.y), 1e-3), vec2(0.3));
 	float h = sch_noise(fp * fs * 9.0) * 0.6 + sch_noise(fp * fs * 31.0) * 0.4;
+	if (schaden_metall > 0.5) return 0.15 * sch_noise(fp * 9.0);                   // Blech: glatt, leicht verbeult
 	if (schaden_faser.x == schaden_faser.y) h += 0.25 * sch_noise(fp * 140.0);   // Bruchkorn spürbar
 	return h;
 }
@@ -303,6 +352,17 @@ void schaden_bruchflaeche(vec2 fp, float tiefe, inout vec3 col, inout float roug
 		col *= 1.0 - 0.6 * smoothstep(0.82, 0.92, sch_noise(fp * 90.0 + 11.0));            // Poren
 	}
 	rough = 0.92;
+	if (schaden_metall > 0.5) {
+		// Blech/Stahl (Bild-QS R3 P4: umgeknickte Platte trug Betonkorn): Bruchfläche = Blechrückseite bzw. Schnittkante,
+		// glatt, metallisch, mit Walzstreifen und Rostanflug in Teilflächen, kein Korn, keine Poren
+		float walz = sch_noise(fp * vec2(2.0, 60.0)) * 0.6 + sch_noise(fp * 9.0 + 4.0) * 0.4;
+		float rost = smoothstep(0.55, 0.85, sch_noise(fp * vec2(2.6, 0.8) + 41.0) * 0.7 + sch_noise(fp * 11.0) * 0.3);
+		col = mix(schaden_innen * (0.8 + 0.25 * walz), vec3(0.16, 0.08, 0.04), rost * 0.8) * (1.0 - 0.25 * tiefe);
+		rough = mix(0.42, 0.85, rost);
+		met = schaden_metall * (1.0 - 0.8 * rost);
+		ao *= 1.0 - 0.2 * tiefe;
+		return;
+	}
 	ao *= 1.0 - 0.4 * tiefe;
 	met = schaden_metall;
 	if (schaden_bewehrung > 0.0 && tiefe > 0.3) {

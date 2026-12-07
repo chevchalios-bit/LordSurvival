@@ -190,6 +190,9 @@ void fragment() {
 	// Großräumige Variation (je Gebäude und Wandabschnitt) und Verwitterung an Wänden
 	float mk = vnoise(wpos.xz * 0.06 + wpos.y * 0.02) - 0.5;
 	vec3 col = alb * farbe * (1.0 + mk * 2.0 * makro_staerke);
+	// Stahl-Scan stark aufgehellt (farbe 2,4): die hellen Schraubenköpfe im Scan wurden zu weißen Punkten im 1-m-Raster
+	// (Bild-QS R3 P1, Gegenlicht). Spitzlichter auf das 1,8-fache des Texturmittels begrenzen.
+	if (farbe.g > 1.2) col = min(col, textureLod(albedo_tex, vec2(0.5), 11.0).rgb * farbe * 1.8);
 	// Flecken: zwei Rauschlagen mit krummen Maßstäben (0,37 m und 1,7 m), unabhängig vom 1-m-Raster
 	vec2 fp = bw.y > 0.5 ? wpos.xz : (bw.x > 0.5 ? vec2(wpos.z, wpos.y) : vec2(wpos.x, wpos.y));
 	float fl = smoothstep(0.45, 0.85, vnoise(fp * 0.59 + 11.0) * 0.6 + vnoise(fp * 2.7) * 0.4);
