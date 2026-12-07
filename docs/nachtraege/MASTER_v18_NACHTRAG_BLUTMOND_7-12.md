@@ -29,7 +29,7 @@ Vorbild: 7 Days to Die (Ablauf und Einstellungen nach 7daystodie.wiki.gg „Bloo
 
 **Speichern.** Gespeichert werden die nächste Nacht, die laufende Nacht, die Gruppenstufe, das Budget, die erzeugten und getöteten Gegner, die Welle, die Ersatzspawns und die Blockschäden. Laden während der Nacht setzt die Nacht nahtlos fort.
 
-**Leistungsziel.** Eine Blutmondnacht mit mindestens 100 gleichzeitig angreifenden Gegnern an einer Basis hält 143 echte FPS bei 1440p (p99 ≤ 6,99 ms, Kapitel 10d). Dabei sind Wegsuche zur Basis, Blockangriffe, Fallen und Trefferreaktionen aktiv. Sie gehört als fester Messlauf in die Messstrecke (docs/LEISTUNG.md). Der Lastfall Obergrenze 128 wird zusätzlich dokumentiert.
+**Leistungsziel (Lord 7.12.).** Eine Hordennacht mit mindestens 100 nahen Gegnern an einer Basis hält 144 echte FPS bei 1440p mit voller Endoptik: p99 ≤ 6,94 ms, 1-%-Low ≥ 144, keine Sekunde unter 144, das längste Bild wird ausgewiesen. Dabei laufen Gebäudezerstörung, Wegsuche zur Basis, animierte Fallen, feuernde Geschütze und Trefferreaktionen. Feste Messstrecke L8 in docs/LEISTUNG.md, CPU-Budget dort mit eigenen Posten für Zerstörung (0,5 ms) und Fallen/Geschütze (0,4 ms). Der Lastfall Obergrenze 128 wird zusätzlich dokumentiert. Ob 10d insgesamt von 143 auf 144 FPS geht, entscheidet Lord.
 
 **Probe.** Erstens dieselbe Nacht allein und zu zweit, zur Halbzeit neu verbinden. Zweitens eine Basis aus Holz, Beton und Stahl: Durchbruch am schwächsten Block, keine Gegner in Wänden, Fallen und Geschütze wirken. Drittens Laden während der Nacht. Viertens 10.000 Nächte ohne Grafik für Budget, Wellen und Zusammensetzung. Fünftens ein Leistungslauf mit 100 und 128 Gegnern.
 
