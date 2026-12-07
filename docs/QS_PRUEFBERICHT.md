@@ -29,7 +29,7 @@ Gesperrt / in Arbeit:
 - PR #24 Aufräumen (Doku): Verschiebung wörtlich geprüft (79/79 Zeilen im Archiv); Endfreigabe nach Code-QS.
 
 Waffen – Grundwaffen endfrei: Malorian, MP9, Rainier, Makarov (P2), M4 Block II, Glock 21, M1911, AR181, SCAR-H, MG42, M249, RS2M60, benellim2, g17gen5, fn509, hkp30l, steyrhahn, starmodelb, pt9m, kar98k, mosin, winchester1873, fg42, hkump45, remington870, aa12, hksmg2, hkump378, hkmp7, m1897, s686, ppsh41.
-Offen: remington870magpul (Bild frei, Maßstab nach Faktor 0,892 offen), revolver357 (Bild frei, Maßstab offen), mp5a5, fal, m4modular, svd, p90, mossberg590 (Bild frei, Maßstab/Endfreigabe offen), MP9N (Neurender prüfen). Gesperrt: winchester1867 (Anschlagbild).
+Offen: revolver357 (Bild frei, Maßstab offen), mp5a5, fal, m4modular, svd, p90, mossberg590 (Bild frei, Maßstab/Endfreigabe offen), MP9N (Neurender prüfen). Gesperrt: winchester1867 (Anschlagbild).
 
 Assets: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, fab_stationen Gr. 2, Schaubild Haus F3, Beton innen, VFX-Kappen R11 endfrei. Gesperrt: amboss_2 (Schatten 22 %), backofen_gross (M-26). Asset P1: Hemdzipfel im AAB-Basis-Zombie.
 
@@ -37,3 +37,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 
 ## Verlauf ab 7.12. 05:45
 - 7.12. ~05:50 Aufräumer-Bitten erledigt: Bericht geteilt (Archiv bis 05:45), Speicherblatt Ober-QS gekürzt (2,6 KB). PR #24 Aufräumen (5ab957b, nur Doku) ENDFREIGABE: 79 UEBERGABE-Zeilen wörtlich in docs/archiv/UEBERGABE_verlauf.md, BOARD M2-11 verschoben, Master v16/v17 archiviert, README → v18; Code-QS FREI. Merge nur 5ab957b durch Spiel-Thread. P2 UEBERGABE: Speicherformat 3, „kein Klang“ streichen (an Spiel-Thread).
+- 7.12. 04:51 UTC: remington870magpul (9bleiu e0e1052) ENDFREIGABE (Bild-QS frei, Maßstab frei: Faktor 0,892, Maßstabsbild ≈0,95 m vs Soll 0,933, 0,69 Bildbreite; M-28 erledigt), an Discord. POI R3 (g9tovz e954e9db, Code) Abschnitt M frei mit P2 M-35 (Veranda-Pultdach 2,00 m licht über Hauszugang, Richtwert ≥2,20). M-34 Bilder ausstehend. PR #19 271cb2e5 weiter endfrei (nur MASSSTAB.md), Merge offen.
