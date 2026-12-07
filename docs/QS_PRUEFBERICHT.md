@@ -87,3 +87,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 07:41 UTC: PR #30 Ducktempo 1,3 m/s 007b054b ENDFREIGABE (Code-QS 123/123, Rauchtest ok, Liste P, mit Animations-Regie abgestimmt). Merge nur 007b054b.
 - 7.12. 07:54 UTC: PR #25 0d707792 MERGE-FREIGABE (technisch, ohne Bildfreigabe 10f): Auflagen 1–4 erfüllt (Code-QS 130/130, Fallback 0 Ruheposen, Bild-QS kein Rückschritt, BOARD-Vermerk). An Spiel-Thread + Gegner-KI.
 - 7.12. 07:55 UTC: main e7244472 = Merge 9ed7836f + PR #30 007b054b, Baum = saubere Zusammenführung – geprüft OK. #25 Merge-Freigabe gegeben, Merge ausstehend.
+- 7.12. 07:59 UTC: VFX-Stumpf-MH R5 Bild FREI (P2 Kontur, Halshaut), M/A/Durchsicht ok. Endfreigabe Backen GESPERRT bis Leistungsprüfer-Urteil: LOD0 37.741 / LOD1 7.889 Dreiecke vs Budget 15k/4k (Liste B/P) – gemeinsamer Körper aller 8 MH-Figuren (Masse L1/L8). Vorschlag an VFX: Lappen nur LOD0.
