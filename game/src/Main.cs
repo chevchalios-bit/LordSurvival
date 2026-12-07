@@ -809,13 +809,24 @@ public partial class Main : Node3D
                         var q = PhysicsRayQueryParameters3D.Create(o, o + d * 3f);
                         var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
                         while (r.Count > 0 && r["collider"].AsGodotObject() is CollisionObject3D co && co.HasMeta("container") && co.GetMeta("container").AsInt32() == ci.Id)
-                        { q.Exclude = new Godot.Collections.Array<Rid>(q.Exclude) { co.GetRid() }; r = GetWorld3D().DirectSpaceState.IntersectRay(q); }
+                        { if (n <= 3 && h < 0.1f) GD.Print($"KISTEN-DREHUNG {ci.Id} soll {Mathf.RadToDeg(ci.Yaw):0} ist {Mathf.RadToDeg(((Node3D)co).GlobalRotation.Y):0} basisZ {((Node3D)co).GlobalBasis.Z}"); q.Exclude = new Godot.Collections.Array<Rid>(q.Exclude) { co.GetRid() }; r = GetWorld3D().DirectSpaceState.IntersectRay(q); }
                         float dist = r.Count == 0 ? 99f : ((Vector3)r["position"] - o).Length();
                         if (dist < 1.2f) walls++;
                         if (dist < need - 0.03f) { bad++; GD.Print($"KISTEN-PRUEFUNG: Kiste {ci.Id} {ci.Look} ragt {need - dist:0.00} m in {((Node)r["collider"].AsGodotObject()).Name} bei {ci.Pos}"); goto next; }
                     }
                 next:;
             }
+            // Steckt der Kistenkörper selbst in etwas (Möbel, Wand, Zugang)? Kasten 5 cm kleiner als der Körper, 5 cm über dem Boden
+            int inside = 0;
+            var probe = new BoxShape3D { Size = new Vector3(0.9f, 0.5f, 0.57f) };
+            foreach (var ci in _containers)
+            {
+                var sq = new PhysicsShapeQueryParameters3D { Shape = probe, Transform = new Transform3D(new Basis(Vector3.Up, ci.Yaw), ci.Pos + new Vector3(0, -0.4f + 0.06f + 0.25f, 0)) };
+                foreach (var hit in GetWorld3D().DirectSpaceState.IntersectShape(sq, 8))
+                    if (hit["collider"].AsGodotObject() is CollisionObject3D co && !(co.HasMeta("container") && co.GetMeta("container").AsInt32() == ci.Id))
+                    { inside++; GD.Print($"KISTEN-PRUEFUNG: Kiste {ci.Id} ({ci.Table}) steckt in {co.Name} {co.GetParent()?.Name} bei {ci.Pos}"); break; }
+            }
+            GD.Print($"KISTEN-PRUEFUNG: {_containers.Count} Kisten, {inside} stecken in etwas");
             GD.Print($"KISTEN-PRUEFUNG: {n} offene/zerschlagene Kisten, {bad} ragen in Wand oder Möbel ({walls} Strahlen trafen innerhalb 1,2 m eine Wand oder ein Möbel)");
             GetTree().Quit(); return;
         }
@@ -826,7 +837,7 @@ public partial class Main : Node3D
             var only = System.Environment.GetEnvironmentVariable("LS_KISTEN_NUR");   // z. B. "2,3": nur offen und zerstört
             if (!string.IsNullOrEmpty(only) && !only.Split(',').Contains(li.ToString())) continue;
             bool done = false;
-            foreach (var ci in _containers.Where(c => c.Look == look && !c.Table.StartsWith("bunker")).OrderBy(c => new Vector2(c.Pos.X - sp.X, c.Pos.Z - sp.Z).Length()).Take(60))
+            foreach (var ci in _containers.Where(c => c.Look == look && c.Room.Size != Vector2.Zero)   /* nur Häuser, Bunker haben keinen Raum */.OrderBy(c => new Vector2(c.Pos.X - sp.X, c.Pos.Z - sp.Z).Length()).Take(60))
             {
                 await Teleport(ci.Pos + new Vector3(0, 1.5f, 0));
                 foreach (float dist in new[] { 3.0f, 1.7f })
@@ -881,7 +892,11 @@ public partial class Main : Node3D
                             && lh.Count == 0
                             && new Vector2(_player.GlobalPosition.X - feet.X, _player.GlobalPosition.Z - feet.Z).Length() < 0.3f;
                         if (!clear) continue;
+                        GD.Print($"KISTEN-BILD {ci.Id} {look} yaw {Mathf.RadToDeg(ci.Yaw):0} k {k} kiste {ci.Pos} figur {_player.GlobalPosition} vorn {new Vector3(MathF.Sin(ci.Yaw), 0, MathF.Cos(ci.Yaw))}");
+                        Node3D fig = dist > 2 ? KistenMassstab(ci, _player.GlobalPosition) : null;   // Liste M: 1,80-m-Kapsel und 1-m-Block neben der Kiste
+                        if (fig != null) await Frames(3);
                         await cap($"kiste_{CrateModels.FileOf(look)[11..]}_{(dist > 2 ? "raum" : "nah")}");
+                        fig?.QueueFree();
                         done = true;
                         break;
                     }
@@ -890,6 +905,32 @@ public partial class Main : Node3D
             }
             if (!done) GD.Print($"BILD: keine freie Kiste im Zustand {look}");
         }
+    }
+
+    /// <summary>
+    /// Maßstabsfigur für Kistenbilder (QS-Liste M): Spielerkapsel 1,80 m und 1-m-Block, nur sichtbar, ohne Kollision.
+    /// Steht seitlich neben der Kiste auf freiem Boden im selben Raum; null, wenn kein Platz ist.
+    /// </summary>
+    private Node3D KistenMassstab(BuildingFactory.ContainerInfo ci, Vector3 cam)
+    {
+        var view = new Vector3(ci.Pos.X - cam.X, 0, ci.Pos.Z - cam.Z).Normalized();
+        var side = new Vector3(-view.Z, 0, view.X);
+        var floorY = ci.Pos.Y - 0.4f;
+        var space = GetWorld3D().DirectSpaceState;
+        foreach (float sgn in new[] { 1f, -1f })
+        {
+            var c = new Vector3(ci.Pos.X, floorY, ci.Pos.Z) + side * sgn * 1.25f - view * 0.3f;
+            if (ci.Room.Size != Vector2.Zero && !ci.Room.Grow(-0.35f).HasPoint(new Vector2(c.X, c.Z))) continue;
+            var sq = new PhysicsShapeQueryParameters3D { Shape = new BoxShape3D { Size = new Vector3(1.95f, 1.7f, 1.05f) }, Transform = new Transform3D(Basis.LookingAt(view), c + Basis.LookingAt(view) * new Vector3(0.15f, 0.95f, 0)) };
+            if (space.IntersectShape(sq, 1).Count > 0) continue;
+            var root = new Node3D { Position = c, Basis = Basis.LookingAt(view) };
+            var grey = new StandardMaterial3D { AlbedoColor = new Color(0.62f, 0.62f, 0.6f), Roughness = 0.8f };
+            root.AddChild(new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.3f, Height = 1.8f, Material = grey }, Position = new Vector3(-0.35f, 0.9f, 0) });
+            root.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = Vector3.One, Material = new StandardMaterial3D { AlbedoColor = new Color(0.75f, 0.72f, 0.66f), Roughness = 0.9f } }, Position = new Vector3(0.45f, 0.5f, 0) });
+            AddChild(root);
+            return root;
+        }
+        return null;
     }
 
     private async Task Teleport(Vector3 p, float yaw = 0, float pitch = 0)
