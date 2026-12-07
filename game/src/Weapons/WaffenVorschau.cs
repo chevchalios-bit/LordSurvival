@@ -68,6 +68,13 @@ public partial class WaffenVorschau : Node3D
     private void At(float s, Action a) => _steps.Add((T(s), a));
     private void Shot(string name) => GetViewport().GetTexture().GetImage().SavePng(Path.Combine(_out, name + ".png"));
 
+    /// <summary>Schlüsselphasen ausholen/treffen/durchziehen: aus dem Clip (Trefferzeit) oder aus der Schwungtabelle.</summary>
+    private static float[] KeyPhases(WeaponDef d)
+    {
+        if (d.SchwungClip != null) return new[] { d.Treffer * 0.55f, d.Treffer, MathF.Min(0.9f, d.Treffer + 0.2f) };
+        return WeaponRig.Swings[d.Schwung][1..4].Select(k => k.t).ToArray();
+    }
+
     private void Plan()
     {
         if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--phase-fest") >= 0)
@@ -76,7 +83,7 @@ public partial class WaffenVorschau : Node3D
             _obs = new Camera3D { Fov = 40f, Near = 0.02f }; AddChild(_obs);
             float n = 0.3f;
             foreach (var id in new[] { "rohr", "machete", "axt" })
-                foreach (var ph in WeaponRig.Swings[WeaponDefs.Get(id).Schwung][1..4].Select(k => k.t))
+                foreach (var ph in KeyPhases(WeaponDefs.Get(id)))
                 {
                     var w = id; var p = ph;
                     At(n, () => { _item = w; _rig.DebugPhase = null; });
@@ -93,7 +100,7 @@ public partial class WaffenVorschau : Node3D
                         _rig.HandGizmo.AddChild(mi2); mi2.GlobalTransform = new Transform3D(new Basis(new Quaternion(Vector3.Up, yH.Basis.Y.Normalized())), yH.Origin);
                         GD.Print($"GIZMO {w} {p} hand {_rig.HandGizmo.GlobalPosition} grip {_rig.GripR.GlobalPosition}");
                     });
-                    At(n + 1.6f, () => { GD.Print($"FEST {w} {p:0.00} links-Abstand {_rig.GripErrL * 1000f:0} mm Handgelenk R {_rig.WristR:0} L {_rig.WristL:0}"); Shot($"fest_{w}_{p:0.00}"); });
+                    At(n + 1.6f, () => { GD.Print($"FEST {w} {p:0.00} links-Abstand {_rig.GripErrL * 1000f:0} mm Handgelenk R {_rig.WristR:0} L {_rig.WristL:0} Clip-Gewicht {_rig.ClipGewicht:0.00} Rest Handgelenk {_rig.ClipRestWrist * 1000f:0} mm Achse {_rig.ClipRestAchse:0.0}° links {_rig.ClipRestWristL * 1000f:0} mm Griff(Kamera) {_cam.ToLocal(_rig.GripR.GlobalPosition)} Rig {_rig.Transform.Origin} Kamera-FOV {_cam.Fov}"); Shot($"fest_{w}_{p:0.00}"); });
                     At(n + 1.65f, () =>
                     {
                         var t = _rig.GripR.GlobalPosition; var b = _cam.GlobalBasis;
@@ -241,10 +248,10 @@ public partial class WaffenVorschau : Node3D
             At(t + 1.0f, () => Shot($"halt_{w}"));
             At(t + 1.05f, () => _rig.Swing());
             float d = def.Dauer;
-            var keys = WeaponRig.Swings[def.Schwung];
-            At(t + 1.05f + d * keys[1].t, () => { GD.Print($"HANDGELENK {w} ausholen R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"schwung_{w}_1_ausholen"); });
-            At(t + 1.05f + d * keys[2].t - 0.04f, () => ArmRig.DebugOut = true); At(t + 1.05f + d * keys[2].t, () => { ArmRig.DebugOut = false; GD.Print($"HANDGELENK {w} treffen R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"schwung_{w}_2_treffen"); });
-            At(t + 1.05f + d * keys[3].t, () => Shot($"schwung_{w}_3_durchziehen"));
+            var keys = KeyPhases(def);
+            At(t + 1.05f + d * keys[0], () => { GD.Print($"HANDGELENK {w} ausholen R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"schwung_{w}_1_ausholen"); });
+            At(t + 1.05f + d * keys[1] - 0.04f, () => ArmRig.DebugOut = true); At(t + 1.05f + d * keys[1], () => { ArmRig.DebugOut = false; GD.Print($"HANDGELENK {w} treffen R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"schwung_{w}_2_treffen"); });
+            At(t + 1.05f + d * keys[2], () => Shot($"schwung_{w}_3_durchziehen"));
             t += 2.0f + d;
         }
         if (_nurBilder) { At(t, () => GetTree().Quit()); return; }

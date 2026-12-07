@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 
 namespace LordSurvival.Weapons;
@@ -210,6 +211,7 @@ public partial class WeaponRig : Node3D
         UpdateMotion(dt);
         ApplyPose();
         SolveArms();
+        PlayClip();
     }
 
     private void UpdateMotion(float dt)
@@ -290,7 +292,7 @@ public partial class WeaponRig : Node3D
     {
         var pos = DebugHalt ?? Def.HaltPos; var rotDeg = DebugRot ?? Def.HaltRot;
         Vector3 sp = Vector3.Zero, sr = Vector3.Zero;
-        if ((_swingT >= 0 || DebugPhase != null) && Swings.TryGetValue(Def.Schwung, out var keys))
+        if ((_swingT >= 0 || DebugPhase != null) && CurClip == null && Swings.TryGetValue(Def.Schwung, out var keys))
         {
             (sp, sr) = Sample(keys, SwingPhase);
             if (Def.Klasse == "faust" && _punchSide == 1) { sp.X = -sp.X; }
@@ -361,6 +363,154 @@ public partial class WeaponRig : Node3D
         var y = new Vector3(-st.X, st.Y, st.Z).Normalized(); var z0 = new Vector3(-fl.X, fl.Y, fl.Z);
         var z = (z0 - y * z0.Dot(y)).Normalized();
         return new Basis(y.Cross(z), y, z);
+    }
+
+    // ---- Ego-Schwungclips 1:1 (Animations-Regie, assets/animation/ego/ego_nahkampf_schwung.*) ----
+    private sealed class SwingClip
+    {
+        public Animation Anim; public float Dauer, Fps;
+        public (int bone, int track)[] Tracks;
+        public (Vector3 m, Vector3 a, Vector3 w)[] Bahn;
+        public Vector3?[] WristL;   // Handgelenk links (nur beidhändig)   // Stielmitte, Stielachse, Handgelenk rechts (Kameraraum, Ursprung Auge)
+    }
+    private static readonly Dictionary<string, SwingClip> _clipCache = new();
+    private SwingClip CurClip => Def.SchwungClip != null && _sk != null ? GetClip(Def.SchwungClip) : null;
+    /// <summary>Prüfwerte des letzten Clipbilds: Abstand Handgelenk und Winkel der Stielachse zur gelieferten Bahn.</summary>
+    public float ClipRestWrist, ClipRestAchse, ClipGewicht, ClipRestWristL = -1f;
+
+    private SwingClip GetClip(string name)
+    {
+        if (_clipCache.TryGetValue(name, out var c)) return c;
+        _clipCache[name] = null;
+        var json = FileAccess.GetFileAsString(WeaponDefs.SwingClipJson);
+        if (string.IsNullOrEmpty(json)) return null;
+        using var doc = System.Text.Json.JsonDocument.Parse(json);
+        var root = doc.RootElement;
+        if (!root.GetProperty("clips").TryGetProperty(name, out var cj)) { GD.PrintErr($"Schwungclip {name} fehlt"); return null; }
+        string datei = root.GetProperty("datei").GetString(), clip = cj.GetProperty("clip").GetString();
+        if (!ResourceLoader.Exists(datei)) { GD.PrintErr($"Schwungclip-Datei fehlt: {datei}"); return null; }
+        var inst = GD.Load<PackedScene>(datei).Instantiate();
+        var aps = inst.FindChildren("*", "AnimationPlayer", true, false);
+        if (aps.Count == 0 || aps[0] is not AnimationPlayer ap || !ap.HasAnimation(clip)) { inst.Free(); GD.PrintErr($"Clip {clip} nicht in {datei}"); return null; }
+        c = new SwingClip { Anim = (Animation)ap.GetAnimation(clip).Duplicate(), Dauer = cj.GetProperty("dauer_s").GetSingle(), Fps = cj.GetProperty("fps").GetSingle() };
+        inst.Free();
+        // nur Arme und Finger: Rumpf/Kopf/Beine bleiben weg, die Lage der Arme kommt aus der Bahn (starre Einpassung)
+        var tr = new List<(int, int)>();
+        for (int i = 0; i < c.Anim.GetTrackCount(); i++)
+        {
+            if (c.Anim.TrackGetType(i) != Animation.TrackType.Rotation3D) continue;
+            var path = c.Anim.TrackGetPath(i).ToString(); var bn = path[(path.LastIndexOf(':') + 1)..];
+            if (!(bn.StartsWith("clavicle") || bn.Contains("arm") || bn.StartsWith("hand") || bn.StartsWith("thumb") || bn.StartsWith("index")
+                  || bn.StartsWith("middle") || bn.StartsWith("ring") || bn.StartsWith("pinky"))) continue;
+            int b = _sk.FindBone(bn); if (b >= 0) tr.Add((b, i));
+        }
+        c.Tracks = tr.ToArray();
+        var bahn = new List<(Vector3, Vector3, Vector3)>();
+        foreach (var f in cj.GetProperty("bahn").EnumerateArray()) bahn.Add((V(f, "mitte"), V(f, "achse"), V(f, "handgelenk")));
+        c.Bahn = bahn.ToArray();
+        c.WristL = cj.GetProperty("bahn").EnumerateArray().Select(f => f.TryGetProperty("handgelenk_l", out _) ? V(f, "handgelenk_l") : (Vector3?)null).ToArray();
+        _clipCache[name] = c;
+        return c;
+    }
+
+    /// <summary>Rahmen aus Stielmitte, Stielachse und Handgelenk (Y Achse, Z zum Handgelenk).</summary>
+    private static Transform3D BahnFrame(Vector3 m, Vector3 a, Vector3 w)
+    {
+        var y = a.Normalized(); var z = w - m; z = (z - y * z.Dot(y)).Normalized();
+        return new Transform3D(new Basis(y.Cross(z), y, z), m);
+    }
+
+    private Transform3D _armsRest;
+    private bool _armsRestSet;
+
+    /// <summary>Spielt den Schwungclip 1:1 auf die Arme: Knochen aus dem Clip, Arme starr so eingepasst, dass Griff und
+    /// Handgelenk der rechten Hand auf der gelieferten Bahn liegen (plus vm_versatz), Waffe folgt der rechten Hand.
+    /// Ein- und Ausblenden gegen die Ruhehaltung.</summary>
+    private void PlayClip()
+    {
+        if (!_armsRestSet) { _armsRest = _arms.Transform; _armsRestSet = true; }
+        _arms.Transform = _armsRest;
+        var c = CurClip; float ph = SwingPhase;
+        ClipGewicht = 0f;
+        if (c == null || ph < 0f || _model == null) return;
+        float t = ph * c.Dauer;
+        float w = Math.Clamp(t / 0.06f, 0f, 1f) * Math.Clamp((c.Dauer - t) / 0.15f, 0f, 1f);
+        w = w * w * (3 - 2 * w); ClipGewicht = w;
+        if (w <= 0f) return;
+        // Ruhepose merken, Clippose setzen
+        var rest = new Quaternion[c.Tracks.Length];
+        for (int i = 0; i < c.Tracks.Length; i++)
+        {
+            var (b, tr) = c.Tracks[i];
+            rest[i] = _sk.GetBonePoseRotation(b);
+            _sk.SetBonePoseRotation(b, c.Anim.RotationTrackInterpolate(tr, t));
+        }
+        _sk.ForceUpdateAllBoneTransforms();
+        // Bahn zur Zeit t (lineare Mischung der Bilder)
+        float fi = Math.Clamp(t * c.Fps, 0f, c.Bahn.Length - 1); int i0 = (int)fi, i1 = Math.Min(i0 + 1, c.Bahn.Length - 1); float fr = fi - i0;
+        var (m0, a0, w0) = c.Bahn[i0]; var (m1, a1, w1) = c.Bahn[i1];
+        var vm = Def.VmVersatz;
+        var bahnF = BahnFrame(m0.Lerp(m1, fr) + vm, a0.Lerp(a1, fr), w0.Lerp(w1, fr) + vm);
+        var gripInHand = GripInHand();
+        var rigInv = GlobalTransform.AffineInverse();
+        var hand = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
+        var grip = hand * gripInHand;
+        var ourF = BahnFrame(grip.Origin, grip.Basis.Y, hand.Origin);
+        var corr = bahnF * ourF.AffineInverse();
+        var sway = new Transform3D(Basis.FromEuler(_swayRot.X + _moveRot.X), _swayPos.X + _movePos.X + _land.X);
+        var armsClip = sway * corr * _armsRest;
+        // Prüfwerte gegen die Bahn (ohne Feder)
+        var handFit = corr * hand; var gripFit = handFit * gripInHand;
+        ClipRestWrist = (handFit.Origin - (w0.Lerp(w1, fr) + vm)).Length();
+        ClipRestAchse = Mathf.RadToDeg(gripFit.Basis.Y.Normalized().AngleTo(a0.Lerp(a1, fr).Normalized()));
+        var markerInWeapon = _weapon.GlobalTransform.AffineInverse() * _gripR.GlobalTransform;
+        // Beidhändig beim Ein-/Ausblenden: Lage der linken Hand an der Waffe im reinen Clip merken
+        Transform3D? leftInWeapon = null;
+        if (w < 1f && _gripL != null)
+        {
+            _arms.Transform = armsClip;
+            var hC = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
+            var weaponClip = hC * gripInHand * markerInWeapon.AffineInverse();
+            var lC = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.L.Hand) * GripInHand(_ik.L);
+            leftInWeapon = weaponClip.AffineInverse() * lC;
+        }
+        if (w < 1f)
+        {
+            for (int i = 0; i < c.Tracks.Length; i++)
+            {
+                var (b, _) = c.Tracks[i];
+                _sk.SetBonePoseRotation(b, rest[i].Slerp(_sk.GetBonePoseRotation(b), w));
+            }
+            _arms.Transform = _armsRest.InterpolateWith(armsClip, w);
+        }
+        else _arms.Transform = armsClip;
+        _sk.ForceUpdateAllBoneTransforms();
+        // Waffe folgt der rechten Hand
+        var handNow = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
+        var markerLLocal = _gripL != null ? _weapon.GlobalTransform.AffineInverse() * _gripL.GlobalTransform : Transform3D.Identity;
+        _weapon.Transform = handNow * gripInHand * markerInWeapon.AffineInverse();
+        if (leftInWeapon is Transform3D liw)
+        {
+            // linke Hand bleibt an der Waffe: Griffpunkt zwischen Ruhegriff (Hand_L) und Clipgriff
+            var target = GlobalTransform * _weapon.Transform * markerLLocal.InterpolateWith(liw, w);
+            _ik.ExtraTwistDeg = Def.DrehungL != 0 ? Def.DrehungL : -Def.Drehung;
+            _ik.Solve(_ik.L, _sk.GlobalTransform.AffineInverse() * target, 62f, Def.Griff);
+            _ik.ExtraTwistDeg = 0f;
+            _sk.ForceUpdateAllBoneTransforms();
+        }
+        WristR = WristRWunsch = 0f;
+        ClipRestWristL = -1f;
+        if (c.WristL[i0] is Vector3 l0 && c.WristL[i1] is Vector3 l1)
+            ClipRestWristL = ((rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.L.Hand)).Origin - (l0.Lerp(l1, fr) + vm)).Length();
+    }
+
+    /// <summary>Griffrahmen der rechten Hand relativ zum Handknochen (Pose der Waffe, sonst Ruhelage).</summary>
+    private Transform3D GripInHand(ArmRig.Side d = null)
+    {
+        d ??= _ik.R;
+        d.Poses.TryGetValue(Def.Griff ?? "", out var gp);
+        var gr = gp?.GripRest ?? d.GripRest; var palm = gp?.Palm ?? d.Palm;
+        return d.GHand.AffineInverse() * new Transform3D(gr, palm);
     }
 
     private void SolveArms()

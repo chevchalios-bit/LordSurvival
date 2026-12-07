@@ -14,6 +14,12 @@ public sealed class WeaponDef
     public Vector3? GriffStiel, GriffFlaeche;
     public float Drehung, DrehungL;   // zusätzliche Unterarmdrehung in Grad (positiv = Handfläche nach unten)   // Soll-Lage der rechten Hand im Kamera-Raum: Stielachse und Handflächennormale (Handfläche → Stiel)   // Griffpose aus data/griffe.json (null = gerechnete Fingerbeugung)
     public float Schaden = 14, Ausdauer = 6, Dauer = 0.5f, Reichweite = 2f, Wucht = 0.3f;
+    /// <summary>Trefferzeitpunkt als Anteil der Schwungdauer.</summary>
+    public float Treffer = 0.42f;
+    /// <summary>Ego-Schwungclip der Animations-Regie (1:1 abgespielt), null = Schwungtabelle.</summary>
+    public string SchwungClip;
+    /// <summary>Viewmodel-Versatz der Arme samt Waffe während des Clips (Kameraraum, m).</summary>
+    public Vector3 VmVersatz;
     /// <summary>Haltelage im Kamera-Raum (Griffpunkt rechte Hand).</summary>
     public Vector3 HaltPos = new(0.2f, -0.25f, -0.36f), HaltRot;
 }
@@ -42,6 +48,13 @@ public static class WeaponDefs
             d.Haende = (int)Num(e, "haende", 1); d.Griff = e.TryGetProperty("griff", out var gr) ? gr.GetString() : null; d.Drehung = Num(e, "unterarm_drehung", 0); d.DrehungL = Num(e, "unterarm_drehung_l", 0);
             if (e.TryGetProperty("griff_lage", out var gl)) { d.GriffStiel = Vec(gl, "stiel", Vector3.Up); d.GriffFlaeche = Vec(gl, "flaeche", Vector3.Left); } d.Schaden = Num(e, "schaden", d.Schaden); d.Ausdauer = Num(e, "ausdauer", d.Ausdauer);
             d.Dauer = Num(e, "dauer", d.Dauer); d.Reichweite = Num(e, "reichweite", d.Reichweite); d.Wucht = Num(e, "wucht", d.Wucht);
+            d.Treffer = Num(e, "treffer", d.Treffer);
+            if (e.TryGetProperty("schwung_clip", out var sc) && sc.ValueKind == JsonValueKind.String)
+            {
+                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero);
+                // Dauer und Trefferzeit kommen 1:1 aus dem Clip
+                if (ClipTiming(d.SchwungClip) is (float du, float tr)) { d.Dauer = du; d.Treffer = tr / du; }
+            }
             if (e.TryGetProperty("halt", out var h))
             {
                 d.HaltPos = Vec(h, "pos", d.HaltPos);
@@ -51,6 +64,15 @@ public static class WeaponDefs
         }
         if (!res.ContainsKey("faust")) res["faust"] = new WeaponDef { Id = "faust", Name = "Fäuste" };
         _all = res;
+    }
+
+    public const string SwingClipJson = "res://assets/animation/ego/ego_nahkampf_schwung.json";
+    private static (float, float)? ClipTiming(string clip)
+    {
+        if (!FileAccess.FileExists(SwingClipJson)) return null;
+        using var doc = JsonDocument.Parse(FileAccess.GetFileAsString(SwingClipJson));
+        if (!doc.RootElement.GetProperty("clips").TryGetProperty(clip, out var c)) return null;
+        return (c.GetProperty("dauer_s").GetSingle(), c.GetProperty("treffer_s").GetSingle());
     }
 
     private static string Str(JsonElement e, string k, string def) => e.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : def;
