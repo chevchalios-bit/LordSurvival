@@ -10,7 +10,8 @@ Zuständig: Rolle **Maßstab-Wächter** (prüft jede neue Abgabe auf ihren Maßs
 2. **Die Spielfigur ist der Bezug.** Kapsel 1,80 m hoch, Augenhöhe 1,66 m. Alles, was der Spieler benutzt, hat die Maße, die ein 1,80 m großer Mensch erwartet.
 3. **Modelle sind 1 : 1 in Metern.** Kein Modell wird im Spiel ungleichmäßig gestreckt. Passt ein Modell nicht, wird ein anderes gewählt oder sauber nachgebaut. Gleichmäßiges Skalieren ist nur bis ±10 % erlaubt und wird in der Abgabe genannt.
 4. **Mechanik wie im Vorbild:** Tür 1 × 2 Blöcke, Werkbank 2 × 1 Felder Grundfläche, geduckt durch einen 1-Block-Spalt, Zombies 0,9- bis 1,2-mal so groß wie der Spieler. Formen, Modelle und Namen bleiben eigen.
-5. **Toleranz:** Richtwerte gelten ±5 %, Spannen sind Grenzen. Außerhalb davon: P1, wenn man es beim Spielen merkt (Durchgang, Sitzen, Greifen, Proportion neben dem Spieler), sonst P2.
+5. **Echtmaß-Faktor:** Ein einheitlicher Faktor für ein ganzes Modell ist nur erlaubt, wenn mindestens drei unabhängige Maße (Gesamtlänge, Höhe oder Lauf, ein Normteil wie Patrone, Magazin oder Visier) denselben Faktor ergeben (±3 %). Nur nach der Gesamtlänge skalieren ist unzulässig.
+6. **Toleranz:** Richtwerte gelten ±5 %, Spannen sind Grenzen. Außerhalb davon: P1, wenn man es beim Spielen merkt (Durchgang, Sitzen, Greifen, Proportion neben dem Spieler), sonst P2.
 
 ## 2. Vorbild-Werte (nur gelesen)
 
@@ -156,6 +157,9 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-25 | frei mit Auflage (Ober-QS 00:31) | Fab-Ambosse: Bahn amboss_1 0,70, amboss_3 0,66; Soll als Station 0,75–0,80 (Knöchelhöhe bei 1,80) → Klotz höher. amboss_2 (0,26, ohne Klotz) nur Deko/Beute. | Asset |
 | M-26 | gesperrt | Fab backofen_gross_rostig etwa doppelt zu groß (Ofenfenster 0,72 m, Faktor ≈×0,6): zurückgestellt, nicht verwenden. | Asset |
 | M-27 | P2 | Fab-Werkbänke (1,67 × 0,98 bzw. 1,12 × 0,81) belegen 2 Felder: beim Setzen beide Felder reservieren (Vorbild Werkbank 2×2×1 bzw. 2×1). | Spiel-Thread, Code |
+| M-28 | P1 | Remington 870 (1096 mm, +12 %), 870 Magpul (1046, +7 %), M1897 (1132, +13,5 %) unskaliert. Fallout-4-Modellfamilie vermutlich einheitlich ×1,10: einheitlicher Faktor nur mit drei unabhängigen Maßen (Gesamt, Höhe/Lauf, Normteil z. B. Patrone 12/70 ≈0,063–0,065 × Ø 0,021). | Waffen-Helfer |
+| M-29 | P1 | UMP45 642 mm (−7 % gegen ausgeklappt 690): Baugruppen prüfen, ggf. „Mod-Schaft“. | Waffen-Helfer |
+| M-30 | P2 | PPSh-41 (×0,9045 → 843) und Winchester 1867 (×0,9538 → 990, vorläufig Karabiner) nur nach Gesamtlänge skaliert: zwei weitere Maße nachweisen (Lauf, Trommel-Ø bzw. Patrone .44 Henry ≈35 mm). | Waffen-Helfer |
 
 ## 6. Werkzeug
 
