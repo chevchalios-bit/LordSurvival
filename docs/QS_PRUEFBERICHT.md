@@ -21,7 +21,7 @@ Gesperrt / in Arbeit:
 - PR #17 Welt W2h: Code frei (55c8fa2), Bau frei; Bild P1 Berg wie Gips/überstrahlt (TA). Vor #11 und #18 mergen.
 - PR #11 TA: Code frei; Bild gesperrt (Zerstörung main-Stand: Holz Wachs, Treppenkanten, Blech mit Steintextur; Boden-Übergänge: Kachelmuster Ödland/Hochgebirge, Gras in Reihen). .gitignore-Konflikt: beide Blöcke behalten.
 - PR #18 POI v1 R2: Bild 7 P1, Bau P1 Ortgang stufig (dpu/dpz nutzen), Maßstabsfigur fehlt/vor Sockel, Sockel 0,45 ohne Stufe (P1). Wartet auf #17.
-- PR #8 Waffen W1: Code P1 fehlender Test GetClip/ClipTiming/Treffer; Bild R6 fehlt.
+- PR #8 Waffen W1 (fd2774c): Code FREI (119/119, Clip-Test da); Bild R6 fehlt → keine Endfreigabe. Konflikte mit #25 (Player.cs, ZombieSim.cs) und #26 (TestRunner.cs).
 - PR #14 Nahkampf: Faust R4 P1 (Daumen längs, Tunnel), Stiel-Ego facettiert; Schwung R1 P1 (offene Hand, Stiel durch Kopf, Ich-Sicht Beidhänder).
 - PR #10 A1 Makarov R3: P1 Stützhand flach/offen, Ich-Sicht winzig ohne Visierlinie; Nachladen R4 (Waffendrehung je Bild).
 - PR #12 Sitzmöbel/Kamine: Konflikt BOARD.md; nur mit VFX-Kaminfeuer.
@@ -39,3 +39,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. ~05:50 Aufräumer-Bitten erledigt: Bericht geteilt (Archiv bis 05:45), Speicherblatt Ober-QS gekürzt (2,6 KB). PR #24 Aufräumen (5ab957b, nur Doku) ENDFREIGABE: 79 UEBERGABE-Zeilen wörtlich in docs/archiv/UEBERGABE_verlauf.md, BOARD M2-11 verschoben, Master v16/v17 archiviert, README → v18; Code-QS FREI. Merge nur 5ab957b durch Spiel-Thread. P2 UEBERGABE: Speicherformat 3, „kein Klang“ streichen (an Spiel-Thread).
 - 7.12. 04:51 UTC: remington870magpul (9bleiu e0e1052) ENDFREIGABE (Bild-QS frei, Maßstab frei: Faktor 0,892, Maßstabsbild ≈0,95 m vs Soll 0,933, 0,69 Bildbreite; M-28 erledigt), an Discord. POI R3 (g9tovz e954e9db, Code) Abschnitt M frei mit P2 M-35 (Veranda-Pultdach 2,00 m licht über Hauszugang, Richtwert ≥2,20). M-34 Bilder ausstehend. PR #19 271cb2e5 weiter endfrei (nur MASSSTAB.md), Merge offen.
 - 7.12. 04:54 UTC: main 3b848aa7 = Merge PR #24, Baum identisch mit endfreigegebenem 5ab957b (nur Doku, 10 Dateien) – geprüft OK. UEBERGABE-P2 (Format 3, Klang) im 0.42-Doku-Schritt.
+- 7.12. 05:00 UTC: Code-QS PR #8 fd2774c FREI (Code). Endfreigabe wartet auf Bild-QS R6. Merge-Reihenfolge beachten: #8 vs #25/#26 Konflikte.
