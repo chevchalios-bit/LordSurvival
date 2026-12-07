@@ -99,7 +99,7 @@ void fragment() {
 	// Fleckenmaske ohne Periode (R40: Leopardenmuster/Streuraster von oben, das Rauschbild wiederholt sich bei 0,09 alle 11 m):
 	// zwei gedrehte Abtastungen mit unverwandten Maßstäben gemittelt, dazu großräumige Bündelung
 	vec2 pr = mat2(vec2(0.825, 0.565), vec2(-0.565, 0.825)) * wpos.xz;
-	float fl = wr(pr * 0.55 + vec2(5.0, 9.0)) * 0.6 + wr(wpos.xz * 1.37 + vec2(9.0, 2.0)) * 0.4;
+	float fl = wr(pr * 0.17 + vec2(5.0, 9.0)) * 0.6 + wr(wpos.xz * 0.61 + vec2(9.0, 2.0)) * 0.28 + wr(pr * 2.3) * 0.12;   // Flecken 2–6 m, organisch
 	float g_fl = clamp((fl - 0.5) * 2.4 + 0.5, 0.0, 1.0);
 	float buendel = smoothstep(0.38, 0.62, wr(wpos.xz * 0.022 + vec2(71.0, 3.0)) * 0.7 + wr(pr * 0.07 + vec2(1.0, 33.0)) * 0.3);
 	vec4 ba = vec4(0.0), bb = vec4(0.0);
@@ -160,7 +160,7 @@ void fragment() {
 		w[6] = ba.g * 0.5;
 		// Hochgebirge (QS Runde 27: wie heller Strandsand): grober, kantiger Schotter mit Steinen, wenig Feinkies
 		w[5] = bb.r + bb.g * 0.3;                       // Hochgebirge: Schotter und Kies statt Wiese (QS: sah aus wie Ödland)
-		w[6] += bb.b * (0.3 + 0.45 * flecken_oed(g_fl) * buendel);  // Ödland: offene, trockene Erde in Flecken
+		w[6] += bb.b * (0.1 + 0.7 * flecken_oed(g_fl) * buendel);  // Ödland: offene, trockene Erde in Flecken
 		w[7] = ba.a + bb.g * 0.6;
 		// Feldwege und offene Erde: Erde
 		for (int i = 0; i < 8; i++) w[i] *= 1.0 - dirt_m;
