@@ -83,6 +83,7 @@ public static class TestRunner
         Run(SplinterTest);
         Run(FreeStandingTest);
         Run(FractureBudgetTest);
+        Run(ShapeOwnerTest);
         Run(TerrainInHousesTest);
         Run(EquipTest);
         Run(DamageStageTest);
@@ -2869,6 +2870,35 @@ public static class TestRunner
         }
         Check("Ortsaufbau (01a): Bezirke Zentrum/Wohnen/Industrie, Gebäude an Straßen, Türen zur Straße, keine Überlappung", problems.Count == 0,
             string.Join("; ", parts.Take(6)) + $" … ({parts.Count} Städte)" + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(8)) : ""));
+    }
+
+    // Leistungsprüfer LP-5 (b): Kollision je Teil ohne eigenen Knoten, gleiche Kästen teilen eine Form
+    private static void ShapeOwnerTest()
+    {
+        var s = new Structure(0, "Formeigner", 1);
+        var ids = new List<int>();
+        for (int k = 0; k < 40; k++) ids.Add(s.Box(Mat.Brick, new Vector3(k * 2, 1.5f, 0), new Vector3(1.5f, 3, 0.3f), 0));
+        int nc = s.Box(Mat.Wood, new Vector3(0, 5, 0), new Vector3(1, 1, 1), 0, false);
+        int roof = s.Gable(new Vector3(0, 3.2f, 0), 4f, 4f, true, 2f, 0, null);
+        if (Structure.Mats == null) Structure.InitMaterials();
+        int boxesBefore = Structure.SharedBoxCount;
+        var root = s.Instantiate();
+        int owners = s.PieceShapeCount, nodes = s.Body.GetChildCount();
+        // Treffer über den Formindex wie bei einem Strahl
+        int okHits = 0;
+        foreach (int id in new[] { ids[0], ids[17], roof })
+        {
+            uint o = s.Pieces[id].ShapeOwner;
+            int idx = s.Body.ShapeOwnerGetShapeIndex(o, 0);
+            var hit = new Godot.Collections.Dictionary { ["shape"] = idx };
+            if (s.PieceFromHit(hit) == id) okHits++;
+        }
+        s.Kill(ids[5]);
+        bool removed = s.PieceShapeCount == owners - 1 && s.Pieces[ids[5]].ShapeOwner == Piece.NoShape;
+        int newBoxes = Structure.SharedBoxCount - boxesBefore;
+        root.Free();
+        Check("Kollision ohne Knoten je Teil (LP-5 b)", owners == 41 && nodes == 0 && okHits == 3 && removed && newBoxes <= 1 && s.Pieces[nc].ShapeOwner == Piece.NoShape,
+            $"40 Wände + Dach: Form-Eigner {owners}, Knoten unter dem Körper {nodes} (vorher 41), neue Kastenformen {newBoxes} (vorher 40), Treffer richtig {okHits}/3, nach Zerstörung entfernt {removed}");
     }
 
     // Kapitel 04: Bauteile, Träger und Einsturz

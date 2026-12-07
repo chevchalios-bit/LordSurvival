@@ -30,7 +30,9 @@ public sealed class Piece
     public int Need = 1;            // so viele Träger müssen stehen
     public float FloorY;            // hier landen Trümmer
     public bool Alive = true;
-    public CollisionShape3D Shape;
+    /// <summary>Kollisions-Eigner am StaticBody3D der Struktur (kein eigener Knoten, LP-5 b: weniger Knoten und GC-Handles); NoShape = keiner.</summary>
+    public uint ShapeOwner = NoShape;
+    public const uint NoShape = uint.MaxValue;
     /// <summary>Geformter Block (Blocks.Shapes): Form und Drehung; C = Zellmitte, S = (1,1,1).</summary>
     public ushort ShapeId;
     /// <summary>Lage nach Blocks.Rotate (0–63).</summary>
@@ -144,9 +146,23 @@ public sealed class Structure
         return Root;
     }
 
+    private readonly Dictionary<uint, int> _ownerPiece = new();
+    private static readonly Dictionary<(int, int, int), BoxShape3D> _boxes = new();
+
+    /// <summary>Gemeinsame Kastenform je Größe (mm-genau), nur Haupt-Thread.</summary>
+    private static BoxShape3D SharedBox(Vector3 size)
+    {
+        var k = ((int)MathF.Round(size.X * 1000), (int)MathF.Round(size.Y * 1000), (int)MathF.Round(size.Z * 1000));
+        if (!_boxes.TryGetValue(k, out var b)) _boxes[k] = b = new BoxShape3D { Size = size };
+        return b;
+    }
+
+    /// <summary>Anzahl Form-Eigner einzelner Teile (Test LP-5 b).</summary>
+    public int PieceShapeCount => _ownerPiece.Count;
+    public static int SharedBoxCount => _boxes.Count;
+
     private void AttachShape(Piece p)
     {
-        CollisionShape3D cs;
         if (p.Kind == PieceKind.Shaped)
         {
             // Kollision nach Form, je 16-m-Abschnitt zu einem Dreiecksnetz zusammengefasst (Leistung bei vielen Blöcken)
@@ -157,11 +173,14 @@ public sealed class Structure
             if (!_batch) FlushChunks();
             return;
         }
-        if (p.Kind == PieceKind.Gable) cs = new CollisionShape3D { Shape = new ConvexPolygonShape3D { Points = GablePoints(p) } };
-        else cs = new CollisionShape3D { Shape = new BoxShape3D { Size = p.S }, Transform = new Transform3D(p.Rot, p.C) };
-        cs.SetMeta("piece", p.Id);
-        Body.AddChild(cs);
-        p.Shape = cs;
+        // Leistungsprüfer LP-5 (b): früher ein CollisionShape3D-Knoten und eine eigene BoxShape3D je Teil (≈ 38.000 Knoten).
+        // Jetzt ein Form-Eigner direkt am Körper, Kastenformen gleicher Größe geteilt.
+        Shape3D shape = p.Kind == PieceKind.Gable ? new ConvexPolygonShape3D { Points = GablePoints(p) } : SharedBox(p.S);
+        uint o = Body.CreateShapeOwner(Body);
+        Body.ShapeOwnerAddShape(o, shape);
+        if (p.Kind != PieceKind.Gable) Body.ShapeOwnerSetTransform(o, new Transform3D(p.Rot, p.C));
+        _ownerPiece[o] = p.Id;
+        p.ShapeOwner = o;
     }
 
     // ------------------------------------------------------------------ Kollision geformter Blöcke je Abschnitt
@@ -218,8 +237,8 @@ public sealed class Structure
     {
         if (Body == null || r.Count == 0) return -1;
         uint owner = Body.ShapeFindOwner(r["shape"].AsInt32());
+        if (_ownerPiece.TryGetValue(owner, out int pid)) return pid;
         if (Body.ShapeOwnerGetOwner(owner) is not Node sn) return -1;
-        if (sn.HasMeta("piece")) return sn.GetMeta("piece").AsInt32();
         if (!sn.HasMeta("chunk") || !r.ContainsKey("face_index")) return -1;
         int fi = r["face_index"].AsInt32();
         foreach (var ch in _chunks.Values)
@@ -500,7 +519,7 @@ public sealed class Structure
             q.Alive = false; q.Hp = 0; count++;
             hitGroups.Add(q.Group);
             if (q.Kind == PieceKind.Shaped && _built && _chunks.TryGetValue(ChunkKey(q), out var qc) && qc.Pieces.Remove(q.Id)) _chunkDirty.Add(ChunkKey(q));
-            if (q.Shape != null) { q.Shape.Disabled = true; q.Shape.QueueFree(); q.Shape = null; }
+            if (q.ShapeOwner != Piece.NoShape) { Body?.RemoveShapeOwner(q.ShapeOwner); _ownerPiece.Remove(q.ShapeOwner); q.ShapeOwner = Piece.NoShape; }
             if (rubble) AddRubble(q);
             OnKilled?.Invoke(q.Id);
             if (!_dependents.TryGetValue(q.Id, out var deps)) continue;
