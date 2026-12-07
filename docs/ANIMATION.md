@@ -74,7 +74,7 @@ Messung (Werkzeug `tools/animation/fusstempo.py`): Standfuß im Bodenkontakt, 8 
 Folgerung:
 - Sprint 7,2 m/s = Clip `laufen` mit Faktor 0,96. Der Clip `sprinten` ist für das Spiel zu schnell und bleibt außen vor.
 - Für das Spieltempo 4,4 m/s gibt es keinen passenden Clip. Das ist Joggen, die Quaternius-Clips springen von 1,4 auf 7,5 m/s. Ein Jog-Clip (≈4–5 m/s) aus einer Gratisquelle fehlt.
-- Ducken 2,2 m/s braucht einen schnelleren Duckgang oder ein langsameres Ducktempo im Spiel (≈1,2–1,4 m/s ergäbe Faktor ≤1,3). Das klärt die Regie mit Game Design.
+- Ducken: Game Design senkt das Ducktempo auf 1,3 m/s (Regel R-S1, 7.12.). Damit läuft `ducken_gehen` mit Faktor ≈1,25 (Grenze 1,3) ✓.
 - Seitwärts- und Rückwärtsclips fehlen ganz.
 - Die Füße der Laufclips stehen nur kurz am Boden. In der Ich-Sicht fällt das kaum auf, für Fremdansichten (Tafeln, später Mehrspieler) wäre Fuß-IK nötig.
 
