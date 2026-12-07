@@ -28,6 +28,33 @@ public static class Fracture
     {
         public bool IsBox; public Vector3 C, H; public Basis InvRot = Basis.Identity;
         public (Vector3 n, float d)[] Planes;
+        /// <summary>Umschließender Kasten (Leistung, Master v18 10e): weit entfernte Punkte ohne vollen Sdf abweisen.</summary>
+        public Vector3 BMin = new(-1e9f, -1e9f, -1e9f), BMax = new(1e9f, 1e9f, 1e9f);
+        public void Bounds()
+        {
+            if (IsBox)
+            {
+                var r = InvRot.Transposed();
+                var e = new Vector3(MathF.Abs(r.X.X) * H.X + MathF.Abs(r.Y.X) * H.Y + MathF.Abs(r.Z.X) * H.Z,
+                                    MathF.Abs(r.X.Y) * H.X + MathF.Abs(r.Y.Y) * H.Y + MathF.Abs(r.Z.Y) * H.Z,
+                                    MathF.Abs(r.X.Z) * H.X + MathF.Abs(r.Y.Z) * H.Y + MathF.Abs(r.Z.Z) * H.Z);
+                BMin = C - e; BMax = C + e;
+                return;
+            }
+            BMin = new Vector3(-1e9f, -1e9f, -1e9f); BMax = -BMin;
+            foreach (var (n, d) in Planes)   // achsparallele Ebenen begrenzen den Kasten
+            {
+                if (n.X > 0.999f) BMax.X = MathF.Min(BMax.X, d); else if (n.X < -0.999f) BMin.X = MathF.Max(BMin.X, -d);
+                else if (n.Y > 0.999f) BMax.Y = MathF.Min(BMax.Y, d); else if (n.Y < -0.999f) BMin.Y = MathF.Max(BMin.Y, -d);
+                else if (n.Z > 0.999f) BMax.Z = MathF.Min(BMax.Z, d); else if (n.Z < -0.999f) BMin.Z = MathF.Max(BMin.Z, -d);
+            }
+        }
+        /// <summary>Abstand zum umschließenden Kasten (untere Schranke für Sdf), ohne Wurzel.</summary>
+        public float BoxDist(Vector3 q)
+        {
+            float dx = MathF.Max(BMin.X - q.X, q.X - BMax.X), dy = MathF.Max(BMin.Y - q.Y, q.Y - BMax.Y), dz = MathF.Max(BMin.Z - q.Z, q.Z - BMax.Z);
+            return MathF.Max(dx, MathF.Max(dy, dz));
+        }
         public float Sdf(Vector3 q)
         {
             if (IsBox)
@@ -58,15 +85,38 @@ public static class Fracture
         public Vector3 Min, Max;
         /// <summary>Dünnstes Teil der Form (m): das Gitter wird so fein, dass mindestens gut zwei Zellen hineinpassen.</summary>
         public float MinFeature = float.MaxValue;
-        public float ShapeSdf(Vector3 q) { float s = float.MaxValue; foreach (var p in Parts) s = MathF.Min(s, p.Sdf(q)); return s; }
+        public float ShapeSdf(Vector3 q)
+        {
+            float s = float.MaxValue;
+            foreach (var p in Parts)
+            {
+                if (p.BoxDist(q) >= s) continue;
+                float v = p.Sdf(q);
+                if (v < s) s = v;
+            }
+            return s;
+        }
         /// <summary>Abstand zum Inneren der herausgenommenen Körper (negativ = herausgenommen).</summary>
-        public float CraterSdf(Vector3 q) { float best = float.MaxValue; foreach (var c in Craters) best = MathF.Min(best, c.Sdf(q)); return best; }
+        public float CraterSdf(Vector3 q)
+        {
+            float best = float.MaxValue;
+            foreach (var c in Craters)
+            {
+                float lb = c.BoxDist(q);   // Leistung: weit entfernte Krater ohne vollen Sdf (Ober-QS 7.12., Master v18 10e)
+                if (lb >= best) continue;
+                float v = c.Sdf(q);
+                if (v < best) best = v;
+            }
+            return best;
+        }
         internal float Dent(Vector3 q)
         {
             float d = 0;
             foreach (var (pc, r, a) in Dents) { float t = 1 - (q - pc).LengthSquared() / (r * r); if (t > 0) d += a * t * t; }
             return d;
         }
+        /// <summary>Umschließende Kästen aller Körper neu berechnen (vor dem Vernetzen).</summary>
+        internal void Prepare() { foreach (var p in Parts) p.Bounds(); foreach (var c in Craters) c.Bounds(); }
         public float Sdf(Vector3 q)
         {
             float s = ShapeSdf(q);
@@ -343,6 +393,7 @@ public static class Fracture
     /// <summary>Surface Nets über das Feld; schreibt Dreiecke, Normalen, Farbe und UV2 (Bruch) in den Baukasten.</summary>
     public static int Mesh(MeshBuilder b, Field f, Color col)
     {
+        f.Prepare();
         var size = f.Max - f.Min;
         float maxDim = MathF.Max(size.X, MathF.Max(size.Y, size.Z));
         float h = MathF.Max(1f / 12f, maxDim / 30f);
