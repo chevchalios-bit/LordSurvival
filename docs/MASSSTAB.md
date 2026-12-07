@@ -162,7 +162,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-30 | P2 | PPSh-41 (×0,9045 → 843) und Winchester 1867 (×0,9538 → 990, vorläufig Karabiner) nur nach Gesamtlänge skaliert: zwei weitere Maße nachweisen (Lauf, Trommel-Ø bzw. Patrone .44 Henry ≈35 mm). | Waffen-Helfer |
 | M-31 | erledigt / P2 | M4 Modular als Kurzlauf-AR geführt (Upper 0,182, Lauf vor Upper 0,185, Magazin 0,140); P2 Benennung eher 8,5″ als 7,5″ (Laufverlängerung ≈25 mm im Upper). | Waffen-Umwandlung |
 | M-32 | erledigt | FAL (Gesamt −0,6 %, Höhe 0,220, Lauf-Näherung nicht bewertet), MP5A5 „Schaft (Mod-Stellung)“. | Waffen-Umwandlung |
-| M-33 | P1 | Mossberg 590 ×0,9212 nur nach Gesamtlänge; 1,038 passt zu 20″ (1,041). Zwei weitere Maße (Schaftlänge ≈0,352, Abzug–Mündung) nachweisen, Variante klären. | Waffen-Umwandlung |
+| M-33 | erledigt / P2 | Mossberg 590 18,5″ ×0,9212: Abzug–Mündung 0,660/0,651 (+1,4 %), gesamt +3,5 %; Schaft_Standard = „Mod-Schaft (lang, LOP ≈14,9″)“ (+7,4 %), P2 Echtschaft. | Waffen-Umwandlung |
 
 ## 6. Werkzeug
 
