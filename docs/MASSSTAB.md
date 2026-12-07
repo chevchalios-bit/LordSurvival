@@ -76,8 +76,9 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 
 | Maß | Soll | Ist | Urteil |
 |---|---|---|---|
-| Arbeitshöhe Werkbank, Theke, Küchenzeile | **0,85 bis 0,95 m** | Code-Werkbank 0,90 ok; Fab werkbank_metall_abgenutzt **0,77**, werkbank_metall_rostig 0,83 | **P2 M-07** |
+| Arbeitshöhe Werkbank, Theke, Küchenzeile | **0,85 bis 0,95 m** | Code-Werkbank 0,90 ok; Fab-Werkbänke 0,85 / 0,89 | ok (M-07 erledigt) |
 | Werkbank Grundfläche | passt in 2 × 1 Felder | 1,8 × 0,8 (Main.cs Werkbank) ok; Fab 1,52 × 0,89 ok | ok |
+| Amboss als Station (Schmiede) | Ambossbahn **0,75 bis 0,80 m** (Knöchelhöhe bei 1,80 m), sonst nur Deko (Ober-QS 7.12.) | Fab amboss_1 0,70, amboss_3 0,66 | **M-25** (Klotz erhöhen) |
 | Schmiede | passt in 2 × 1 bis 2 × 2 | 1,4 × 1,0 × 1,0 | ok |
 | Chemiestation | passt in 2 × 1 bis 3 × 1 | 1,4 × 0,9 × 0,7 | ok |
 | Lagerfeuer | passt in 1 × 1 | 0,9 × 0,9 | ok |
@@ -113,7 +114,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 
 | Maß | Soll | Ist | Urteil |
 |---|---|---|---|
-| Waffen-Grundmodell | 1 : 1 zur echten Waffe, ±5 % (außerhalb P1); Echtmaß-Faktor aus mindestens drei Maßen (Gesamtlänge, Gehäusehöhe mit Magazin, Lauf), Variante benennen. Drei-Maß-Regel je Baugruppe: Lauf, Gehäuse mit Magazin und Schaft getrennt prüfen; weicht nur eine Baugruppe ab (z. B. Mod-Schaft), wird sie als eigenes Teil benannt und nicht das ganze Modell skaliert (Ober-QS 6.12., Fall SCAR) | 30 Waffen gemessen (Branch 9bleiu, ohne Anbauteile): Glock 21 0,21, Glock 17 0,20, M1911 0,22, MP9 0,40, MP5 0,62, P90 0,50, MG42 1,22, SVD 1,23, Kar98k 1,11, Mosin 1,31 m | ok |
+| Waffen-Grundmodell | Maßstabs- und Gegenlichtbild: Waffe füllt mindestens 0,6 der Bildbreite (neue Abgaben ab 7.12., Ober-QS). 1 : 1 zur echten Waffe, ±5 % (außerhalb P1); Echtmaß-Faktor aus mindestens drei Maßen (Gesamtlänge, Gehäusehöhe mit Magazin, Lauf), Variante benennen. Drei-Maß-Regel je Baugruppe: Lauf, Gehäuse mit Magazin und Schaft getrennt prüfen; weicht nur eine Baugruppe ab (z. B. Mod-Schaft), wird sie als eigenes Teil benannt und nicht das ganze Modell skaliert (Ober-QS 6.12., Fall SCAR) | 30 Waffen gemessen (Branch 9bleiu, ohne Anbauteile): Glock 21 0,21, Glock 17 0,20, M1911 0,22, MP9 0,40, MP5 0,62, P90 0,50, MG42 1,22, SVD 1,23, Kar98k 1,11, Mosin 1,31 m | ok |
 | Anbauteile | 1 : 1, sitzen am Waffenpunkt | nur einzeln prüfbar | Bild je Teil (Bild-QS) |
 | Arme Spielerfigur (Ich- und Außenansicht gleich) | Gelenkmitte Schulter–Handgelenk 0,54 bis 0,60 m (Oberarm 0,29 bis 0,33, Unterarm 0,24 bis 0,27), Hand 0,18 bis 0,205 m (Ober-QS: 0,203 bei 1,80 m zulässig); Ego-Arme nie allein strecken; Hand am Netz messen (Handgelenk bis Mittelfingerspitze), nicht am geschätzten Knochenende des Blender-Imports; Fingerglieder Grund:Mittel:End ≈ 1 : 0,6 : 0,45 | v1: Oberarm 0,252, gesamt 0,514; **v2: Oberarm 0,320, Unterarm 0,267, Hand 0,203** (assets/spieler/v2); **v2.1** gleiche Maße, Fingerglieder 46/28,5/20,6 mm, einzige Spielerfigur | ok, M-13 erledigt |
 | Abstand Auge–Griff | Pistole 0,40 bis 0,55 m, Gewehr im Anschlag 0,25 bis 0,35 m bis Wange | – | bei Abgabe messen |
@@ -136,7 +137,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-04 | P1 | Form „tuer“ (Türrahmen) hat in jedem Feld einen Sturz bei 0,88 m. Gestapelt (Starthaus, Main.cs:389) bleibt nur 0,88 m Durchgang. Soll: Türrahmen unten ohne Sturz, oben mit Sturz, lichte Höhe ≥ 1,875 m. | Block-Designer, Spiel-Thread |
 | M-05 | P2 | Türöffnungen ½ Block (to_4_*) sind 0,50 m breit und damit nicht begehbar. Im Formenmenü so kennzeichnen. | Block-Designer |
 | M-06 | P2 | POI-Fenster mit Brüstung 0,5 m wirken neben dem Spieler niedrig. Wohnhaus üblich 0,9 bis 1,0 m. | POI-Designer |
-| M-07 | P2 | Fab-Werkbank abgenutzt 0,77 m Arbeitshöhe, Soll 0,85 bis 0,95. | Asset-Verteiler |
+| M-07 | erledigt | Fab-Werkbänke jetzt 0,85 / 0,89 (×1,10 / ×1,08). | Asset-Verteiler |
 | M-08 | P2 | Fab-Sofa 0,55 m tief, Fab-Bank 0,29 m tief: zu flach zum Sitzen. | Asset-Verteiler, Sitzmöbel |
 | M-09 | erledigt (Einschränkung) | Fab-Kamin 2: 1,78 × 3,86 × 2,65, höher als ein 3-m-Geschoss → nur Deko im Freien oder in Hallen, im Katalog vermerkt (Ober-QS 6.12. 22:59). | Asset-Verteiler |
 | M-10 | P1 | Fab-Schwerlaster 3,64 m breit, Lkw höchstens 2,55 m plus Spiegel. | Asset-Verteiler |
