@@ -43,7 +43,7 @@ public static class Craft
     /// <summary>Blockkatalog (Board M2-27): weitere Formen je Material, Kosten nach Materialanteil der Form.</summary>
     private static IEnumerable<Recipe> BlockRecipes()
     {
-        yield return new("ziegel_brennen", "Ziegel brennen (Feldbrand)", StationKind.Lagerfeuer, new[] { ("lehm", 3) }, ("ziegel", 2), 60, null, "Werkstoffe");
+        yield return new("ziegel_brennen", "Ziegel brennen", StationKind.Schmiede, new[] { ("lehm", 3), ("holzkohle", 1) }, ("ziegel", 3), 45, null, "Werkstoffe");   // große Hitze: Schmiede statt Lagerfeuer (Ober-QS 7.12.)
         var mats = new (string key, string name, StationKind st, (string id, int n)[] block, float minutes)[]
         {
             ("holz", "Holz", StationKind.Werkbank, new[] { ("brett", 4), ("naegel", 4) }, 12),

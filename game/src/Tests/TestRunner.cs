@@ -1035,10 +1035,11 @@ public static class TestRunner
         // ohne Händler: Lagerfeuer und Werkbank müssen allein aus Startquellen und Beute erreichbar sein, ohne das Startrohr zu opfern
         bool earlyFire = Craft.Get("lagerfeuer").In.All(x => startOnly.Contains(x.id));
         bool earlyBench = Craft.Get("werkbank").In.All(x => startOnly.Contains(x.id) && x.id != "rohr");
-        // Ziegelkette (Ober-QS 6.12.): Lehm → Ziegel am Feuer, Mörtel am Betonmischer, Ziegelblock und Ziegel-Bausatz an der Werkbank (6 Ziegel + 1 Mörtel)
+        // Ziegelkette (Ober-QS 6.12.): Lehm + Holzkohle → Ziegel in der Schmiede (große Hitze, 7.12.), Mörtel am Betonmischer, Ziegelblock und Ziegel-Bausatz an der Werkbank (6 Ziegel + 1 Mörtel)
         var chain = new List<string>();
         var brennen = Craft.All.FirstOrDefault(r => r.Out.id == "ziegel");
-        if (brennen == null || brennen.Station != StationKind.Lagerfeuer || brennen.In.Any(x => x.id != "lehm")) chain.Add("Ziegel nicht aus Lehm am Feuer");
+        if (brennen == null || brennen.Station != StationKind.Schmiede || !brennen.In.Any(x => x.id == "lehm") || brennen.In.Any(x => x.id is not ("lehm" or "holzkohle"))) chain.Add("Ziegel nicht aus Lehm in der Schmiede");
+        if (Craft.All.Any(r => r.Out.id == "ziegel" && r.Station == StationKind.Lagerfeuer)) chain.Add("Ziegel noch am Lagerfeuer brennbar");
         var moertel = Craft.All.FirstOrDefault(r => r.Out.id == "moertel");
         if (moertel == null || moertel.Station != StationKind.Betonmischer || !moertel.In.Any(x => x.id == "zement")) chain.Add("Mörtel nicht aus Zement am Betonmischer");
         foreach (var id in new[] { "bau_ziegel_block", "bau_ziegel_satz" })
@@ -1051,7 +1052,7 @@ public static class TestRunner
         foreach (var id in new[] { "ziegel", "moertel", "bau_ziegel_block", "bau_ziegel_satz" }) if (!have.Contains(id)) chain.Add(id + " nicht erreichbar");
         bool ok = missingRecipes.Count == 0 && missingStations.Count == 0 && parts.Count == 0 && earlyFire && earlyBench && chain.Count == 0;
         Check("Fortschritt: jedes Rezept, jede Station und jedes Bauteil bis zu einer Startquelle zurückverfolgbar", ok,
-            ok ? $"{Craft.All.Length} Rezepte, {stations.Count} Stationen erreichbar; Lagerfeuer und Werkbank ohne Händler; Ziegelkette Lehm → Feuer → Mörtel → Werkbank"
+            ok ? $"{Craft.All.Length} Rezepte, {stations.Count} Stationen erreichbar; Lagerfeuer und Werkbank ohne Händler; Ziegelkette Lehm → Schmiede → Mörtel → Werkbank"
                : $"fehlt: {string.Join(", ", missingRecipes.Concat(missingStations.Select(x => x.ToString())).Concat(parts).Concat(chain).Take(8))}; früh Feuer {earlyFire}, Werkbank {earlyBench}");
     }
 
@@ -1607,7 +1608,7 @@ public static class TestRunner
                 else if (r.Station == StationKind.Hand) problems.Add("Bauteil von Hand: " + id);
                 else recipes++;
             }
-        if (!Craft.All.Any(r => r.Out.id == "ziegel" && r.Station == StationKind.Lagerfeuer)) problems.Add("Ziegel nicht brennbar");
+        if (!Craft.All.Any(r => r.Out.id == "ziegel" && r.Station == StationKind.Schmiede)) problems.Add("Ziegel nicht brennbar");
         // Setzen, Kollision am Teil, Speichern/Laden
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         var bb = new BaseBuilder(w, 996);
