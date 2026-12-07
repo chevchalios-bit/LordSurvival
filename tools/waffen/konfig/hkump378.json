@@ -1,0 +1,94 @@
+{
+ "key": "hkump378",
+ "name": "HK UMP Prototyp 378",
+ "kategorie": "Maschinenpistole",
+ "name_knoten": "HkUmp378",
+ "kit": "hkump378",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunHandgunT3HkUMP378",
+ "eigene_props_praefix": [
+  "Hu3"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/SMGs/hkump378.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus HkUMP378_Kit/Data/tex, sonst aus dem Bundle dekodiert (4x4 RGBA32 verlustfrei); Werte aus zz_UL_LordWaffen/Config",
+ "lizenz": {
+  "modell": "Cyberpunk-2077-Mod 'HK SMG PACK' (Nexus), ueber Lords Mod: ROT, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "waffen_tag": "modsHu3",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": []
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "knoten": {
+  "DKM_hu3_hu3rec_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "DKM_hu3_hu3mag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "DKM_hu3_hu3cock_Mesh": [
+   "Spannhebel",
+   "Gehaeuse",
+   "verschluss"
+  ]
+ },
+ "anbau": {},
+ "mods": {},
+ "marker_unity": {
+  "Muendung": [
+   -0.0003,
+   0.04561,
+   0.12358
+  ],
+  "Abzug": [
+   0,
+   0.0027,
+   -0.164
+  ],
+  "Hand_L": [
+   0,
+   0.0,
+   0.08
+  ]
+ },
+ "hinweis_anbauteile": "Lords XML: nur Grundspiel-Anbauteile (Visiere/Licht/Laser), am Modell keine eigenen Teile.",
+ "fremdmarken": "Heckler & Koch (fiktiver Prototyp aus Cyberpunk 2077)",
+ "materialwerte": {}
+}

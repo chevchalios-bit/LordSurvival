@@ -161,12 +161,12 @@
   ],
   "Visier_Kimme": [
    0,
-   0.0874,
+   0.0877,
    0.325
   ],
   "Visier_Korn": [
    0,
-   0.089,
+   0.0825,
    0.87
   ]
  },
@@ -184,7 +184,7 @@
  "oberflaeche": {
   "KA_Stock": "holz"
  },
- "hinweis_marker": "Kimme/Korn aus dem Hoehenprofil gemessen (Korn-Schneide, Kimmenkerbe), geschaetzt",
+ "hinweis_marker": "Kimme = Grund der V-Kerbe (0,0877, aus Nahbild nachgemessen), Korn = Spitze des Kornstifts im Kornschutz (0,0825 aus Querprofil), nicht die Ringoberkante",
  "skala": 0.9143,
  "echtlaenge_m": 1.11,
  "laenge_mod_m": 1.214,

@@ -110,7 +110,7 @@
  "skaliert": 1.0,
  "echtlaenge_m": 0.69,
  "laenge_mod_m": 0.642,
- "hinweis_skala": "UMP45 Schulterstuetze ausgeklappt 690 mm, Modell 642 mm (−7 %): nicht skaliert, Variante/Schaftstellung klaeren",
+ "hinweis_skala": "UMP45: Gehaeuse+Lauf (Muendung bis Schaftansatz) 437 mm zu 450 mm eingeklappt (−2,9 %); Mod-Schaft 205 mm statt ~240 mm, gesamt 642 zu 690 mm (−7 %). Mod-Schaft kurz, nicht skaliert",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,

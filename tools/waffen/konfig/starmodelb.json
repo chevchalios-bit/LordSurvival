@@ -50,6 +50,16 @@
    0.0003,
    0.0362,
    0.1286
+  ],
+  "Visier_Kimme": [
+   0,
+   0.0676,
+   -0.0698
+  ],
+  "Visier_Korn": [
+   0,
+   0.068,
+   0.12
   ]
  },
  "geschaetzt": [
@@ -101,7 +111,7 @@
   }
  },
  "hinweis_anbauteile": "Lords Mod hat fuer diese Waffe keine Anbauteile.",
- "hinweis_marker": "Muendungen aus Lords items.xml/item_modifiers.xml (<Praefix>Muzzle), Lampe aus dem Lampen-Mod. Hand_R, Hand_L, Auswurf, Visier_Kimme, Visier_Korn, Hand_L_Magazin, Abzug aus der Geometrie geschaetzt.",
+ "hinweis_marker": "Muendungen aus Lords items.xml/item_modifiers.xml (<Praefix>Muzzle), Lampe aus dem Lampen-Mod. Hand_R, Hand_L, Auswurf, Visier_Kimme, Visier_Korn, Hand_L_Magazin, Abzug aus der Geometrie geschaetzt. Kimme/Korn 7.12. aus Querprofil und Nahbild: Kerbengrund 0,0676 (Kerbe nur ~1,5 mm tief), Kornblatt 0,068 bei z 0,12.",
  "fremdmarken": "Star Bonifacio Echeverria (historischer Herstellername). Vor Weitergabe pruefen.",
  "lizenz": {
   "modell": "Modell 'StarModelB pistol' laut Lords items.xml; Urheber und Lizenz nicht in der Mod vermerkt -> vorsorglich ROT bis geklaert",
