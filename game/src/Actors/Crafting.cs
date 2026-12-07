@@ -16,6 +16,7 @@ public sealed class CraftJob
     public string Recipe;
     public int Count;            // noch herzustellen (inklusive laufendem Stück)
     public float Done;           // Fortschritt des laufenden Stücks in Spielminuten
+    public Dictionary<string, int> Paid;   // bezahlte Zutaten je Stück (ab Format 3); Erstattung nach dem, was wirklich bezahlt wurde
 }
 
 /// <summary>Aufgestellte Station oder die Hände des Spielers (gespeichert).</summary>
@@ -185,7 +186,7 @@ public static class Craft
         }
         var last = st.Queue.LastOrDefault();
         if (last != null && last.Recipe == r.Id) last.Count += count;
-        else st.Queue.Add(new CraftJob { Recipe = r.Id, Count = count });
+        else st.Queue.Add(new CraftJob { Recipe = r.Id, Count = count, Paid = r.In.ToDictionary(x => x.id, x => x.n) });
         return null;
     }
 
@@ -194,8 +195,7 @@ public static class Craft
     {
         if (index < 0 || index >= st.Queue.Count) return;
         var job = st.Queue[index];
-        var r = Get(job.Recipe);
-        foreach (var (id, n) in r.In)
+        foreach (var (id, n) in job.Paid?.Select(kv => (kv.Key, kv.Value)) ?? Get(job.Recipe).In)
         {
             if (FromStock(st, id)) st.Stock[id] = st.Stock.GetValueOrDefault(id) + n * job.Count;
             else inv.Add(id, n * job.Count);

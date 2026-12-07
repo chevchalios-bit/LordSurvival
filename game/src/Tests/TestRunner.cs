@@ -1075,8 +1075,29 @@ public static class TestRunner
         var u = new SaveData { Profile = "Fremd", Seed = "X" };
         bool unknown = SaveSystem.Migrate(u, out _) == null;
         bool fresh = new SaveData().Profile == "UL";
-        bool ok = up && queue && items && again && vanilla && unknown && fresh;
-        Check("Spielprofil und Speicher-Migration v1 → v2", ok, ok ? $"{notes.Count} Änderungen, Profil UL, Vanilla gesperrt" : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh}");
+        // v2 → v3 (Ziegelkette 7.12.): alter Brennauftrag am Lagerfeuer und Ziegelblock am Betonmischer werden beim Laden abgebrochen
+        // und nach dem alten Rezept erstattet (keine Holzkohle, die nie bezahlt wurde); gültige Aufträge bleiben, neue Aufträge speichern das Bezahlte
+        var d2 = new SaveData { FormatVersion = 2, Profile = "UL", Seed = "LORD-16" };
+        var fire = new StationState { Kind = StationKind.Lagerfeuer };
+        fire.Queue.Add(new CraftJob { Recipe = "ziegel_brennen", Count = 2, Done = 30 });
+        fire.Queue.Add(new CraftJob { Recipe = "holzkohle", Count = 1 });
+        var mixer = new StationState { Kind = StationKind.Betonmischer };
+        mixer.Queue.Add(new CraftJob { Recipe = "bau_ziegel_block", Count = 1 });
+        d2.Stations.Add(fire); d2.Stations.Add(mixer);
+        var notes2 = SaveSystem.Migrate(d2, out string err2);
+        bool v3 = notes2 != null && err2 == null && d2.FormatVersion == 3 && notes2.Count == 2;
+        bool fireRefund = fire.Queue.Count == 1 && fire.Queue[0].Recipe == "holzkohle" && fire.Output.GetValueOrDefault("lehm") == 6 && !fire.Output.ContainsKey("holzkohle");
+        bool mixRefund = mixer.Queue.Count == 0 && mixer.Output.GetValueOrDefault("ziegel") == 6 && mixer.Output.GetValueOrDefault("betonmischung") == 1 && !mixer.Output.ContainsKey("moertel");
+        bool again2 = SaveSystem.Migrate(d2, out _) is { Count: 0 };
+        var smithy = new StationState { Kind = StationKind.Schmiede };
+        var inv2 = new Inventory(); inv2.Add("lehm", 3); smithy.Stock["holzkohle"] = 1;
+        string enq = Craft.Enqueue(smithy, Craft.Get("ziegel_brennen"), inv2, new HashSet<string>());
+        bool paid = enq == null && smithy.Queue.Count == 1 && smithy.Queue[0].Paid?.GetValueOrDefault("lehm") == 3 && smithy.Queue[0].Paid?.GetValueOrDefault("holzkohle") == 1;
+        Craft.Cancel(smithy, 0, inv2);
+        bool cancel = inv2.Count("lehm") == 3 && smithy.Stock.GetValueOrDefault("holzkohle") == 1;
+        bool ok = up && queue && items && again && vanilla && unknown && fresh && v3 && fireRefund && mixRefund && again2 && paid && cancel;
+        Check("Spielprofil und Speicher-Migration v1 → v2 → v3 (alte Aufträge an falscher Station beim Laden erstattet)", ok, ok ? $"{notes.Count} Änderungen v1, {notes2.Count} Aufträge v2 erstattet (6 Lehm, 6 Ziegel + 1 Betonmischung), Profil UL, Vanilla gesperrt"
+            : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh} v3 {v3} feuer {fireRefund} mischer {mixRefund} again2 {again2} bezahlt {paid} abbruch {cancel} ({err2}; {string.Join(" / ", notes2 ?? new())})");
     }
 
     private static void InfectionTest()
