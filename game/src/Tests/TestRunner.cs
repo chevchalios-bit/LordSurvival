@@ -78,6 +78,7 @@ public static class TestRunner
         Run(FractureMeshTest);
         Run(BrickBondTest);
         Run(RebarTest);
+        Run(SplinterTest);
         Run(TerrainInHousesTest);
         Run(EquipTest);
         Run(DamageStageTest);
@@ -1208,6 +1209,24 @@ public static class TestRunner
             }
         Check("Stahlbeton: Bewehrung im Ausbruch", withRebar * 2 >= fields && outside == 0 && notMarked == 0 && plain == 0,
             $"{fields} Blöcke Stufe 3–4, mit Stäben {withRebar}, Stabstücke {segs}, außerhalb der Form {outside}, ohne Stahlmarke {notMarked}, Stäbe in reinem Beton {plain}");
+    }
+
+    private static void SplinterTest()
+    {
+        // B41-4 (Bau/Welt-QS Runde 37: „Holz wie Wachs, ohne Splitter oder Brettenden“): Brettenden tragen Splitter, die in den Ausbruch ragen
+        int fields = 0, withSp = 0, total = 0, outside = 0;
+        for (int seed = 1; seed <= 24; seed++)
+            for (int stage = 2; stage <= 4; stage++)
+            {
+                var f = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
+                var b = new MeshBuilder();
+                Fracture.DebugSplinters = 0;
+                Fracture.Replace(b, 0, f, new Vector3(0, 0.5f, 0), stage, seed * 7 + stage, Colors.White, Fracture.Break.Holz);
+                fields++; total += Fracture.DebugSplinters; if (Fracture.DebugSplinters > 0) withSp++;
+                int sv = Fracture.DebugSplinters * 12;
+                for (int i = b.V.Count - sv; i < b.V.Count; i++) if (f.ShapeSdf(b.V[i]) > 0.003f) outside++;
+            }
+        Check("Holz: Splitter an den Brettenden", withSp * 3 >= fields * 2 && outside == 0, $"{fields} Holzblöcke Stufe 2–4, mit Splittern {withSp}, Splitter {total}, Spitzen außerhalb der Form {outside}");
     }
 
     private static void BrickBondTest()

@@ -49,6 +49,8 @@ public static class Fracture
         internal readonly List<Solid> Craters = new();
         /// <summary>Dellen (Blech/Stahl): Mittelpunkt, Radius, Tiefe – Fläche weicht glatt nach innen.</summary>
         internal readonly List<(Vector3 pc, float r, float a)> Dents = new();
+        /// <summary>Holzsplitter: Fuß, Richtung (in den Ausbruch), halbe Breite, Länge, halbe Dicke, Flächennormale.</summary>
+        internal readonly List<(Vector3 at, Vector3 dir, float w, float len, float t, Vector3 n)> Splinters = new();
         internal uint Seed;
         public Vector3 Min, Max;
         /// <summary>Dünnstes Teil der Form (m): das Gitter wird so fein, dass mindestens gut zwei Zellen hineinpassen.</summary>
@@ -185,6 +187,20 @@ public static class Fracture
                     pl.Add((e0, e0.Dot(pc + fiber * (f0 - pc.Dot(fiber)))));
                     pl.Add((e1, e1.Dot(pc + fiber * (f1 - pc.Dot(fiber)))));
                     f.Craters.Add(Poly(pl));
+                    // Splitter an beiden Brettenden (B41-4): feine Holzspieße ragen vom stehenden Brett in den Ausbruch.
+                    // Feiner als das Rechenraster, daher als eigene Geometrie (Replace → Splinters), Lage hier ausgewürfelt.
+                    foreach (var (fe, dirF) in new[] { (f0, fiber), (f1, -fiber) })
+                    {
+                        int nsp = 2 + (int)(Rs() * 3);
+                        for (int q = 0; q < nsp; q++)
+                        {
+                            float ac = (bi + Rs() * boards) * Board;
+                            float dd = 0.02f + MathF.Min(depth, 0.06f) * (0.15f + 0.7f * Rs());
+                            var basePt = along * ac + fiber * fe + n * (face - dd) + Vector3.Zero;
+                            basePt += (pc - pc.Dot(along) * along - pc.Dot(fiber) * fiber - pc.Dot(n) * n);   // vierte Achse (keine) – Lage bleibt in Weltkoordinaten
+                            f.Splinters.Add((basePt, dirF, 0.008f + 0.014f * Rs(), 0.05f + 0.09f * Rs(), 0.006f + 0.01f * Rs(), n));
+                        }
+                    }
                     break;
                 }
                 case Break.Ziegel:
@@ -618,6 +634,33 @@ public static class Fracture
         AddCraters(f, center, stage, seed, kind);
         Mesh(b, f, col);
         if (kind == Break.Stahlbeton && stage >= 2) Rebar(b, f);
+        if (f.Splinters.Count > 0) Splinters(b, f, col);
+    }
+
+    [ThreadStatic] public static int DebugSplinters;
+
+    /// <summary>Holzsplitter als spitze Keile vom Brettende in den Ausbruch; nur wo der Fuß im stehenden Holz und die Spitze im Ausbruch liegt.</summary>
+    private static void Splinters(MeshBuilder b, Field f, Color col)
+    {
+        int n = 0;
+        foreach (var (at, dir, w, len, t, fn) in f.Splinters)
+        {
+            var side = dir.Cross(fn).Normalized();
+            var foot = at - dir * 0.02f;   // 2 cm im Holz verankert
+            var tip = at + dir * len + side * (w * 0.6f) - fn * t;   // leicht verdreht und nach innen gebogen
+            if (!(f.Sdf(foot) < 0) || !(f.CraterSdf(at + dir * len * 0.5f) < 0) || f.ShapeSdf(tip) > 0) continue;
+            var c = new[] { foot + side * w + fn * t, foot - side * w + fn * t, foot - side * w - fn * t, foot + side * w - fn * t };
+            if (c.Any(q => f.ShapeSdf(q) > 0)) continue;   // Fuß ragte aus der Außenfläche
+            for (int k = 0; k < 4; k++)
+            {
+                var p0 = c[k]; var p1 = c[(k + 1) % 4];
+                var nn = (p1 - p0).Cross(tip - p0).Normalized();
+                if (nn.Dot((p0 + p1) * 0.5f - foot) < 0) { (p0, p1) = (p1, p0); nn = -nn; }
+                foreach (var v in new[] { p0, tip, p1 }) { b.V.Add(v); b.N.Add(nn); b.C.Add(col); b.U2.Add(new Vector2(1f, 0.2f)); }
+            }
+            n++;
+        }
+        DebugSplinters = n;
     }
 
     public const float RebarCover = 0.05f, RebarStep = 0.2f, RebarHalf = 0.007f;   // Ø 14 mm, 5 cm Überdeckung, 20 cm Abstand
