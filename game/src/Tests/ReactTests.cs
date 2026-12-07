@@ -226,4 +226,59 @@ public static partial class TestRunner
             string.Format(De, "{0} aktiv, Takt Ø {1:0.000} ms, p99 {2:0.000} ms, Treffer p99 {3:0.000} ms (Budget Ø 1,2 / p99 1,8 ms); Belegung 100.000 Treffer {8} B (Messlisten des Tests {4} B), Takt {5:0} B je Takt; gleichzeitig am Boden bis {6}, in Reaktion bis {7}",
                 sim.Active, avg, p99, hp99, hitAlloc, tickAlloc / 480.0, maxDown, maxBusy, pureHit));
     }
+
+    /// <summary>
+    /// Ober-QS-Auflage 1 zu PR #25: Fehlen umfallen_lebend/aufstehen (alter VAT-Satz), greift der Ablauf wie bei Leichen auf main
+    /// (Liegeposen umfallen_k/liegen_k); jeder gewählte Clip existiert im Satz, nie Platz 0 (Ruhepose) durch einen fehlenden Namen.
+    /// </summary>
+    private static void ReactClipFallback()
+    {
+        var set = ZombieVatSet.Load(false);
+        if (set == null) { Check("Trefferreaktion Clips: fehlender Clip → alter Ablauf, keine Ruhepose (Ober-QS Auflage 1)", false, "kein VAT-Satz"); return; }
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8));
+        var rnd = new Random(3);
+        var states = new (ReactKind k, float t, byte crawl, byte fwd)[]
+        {
+            (ReactKind.Down, 0.1f, 0, 0), (ReactKind.Down, 0.6f, 0, 1), (ReactKind.Down, 1.2f, 0, 0), (ReactKind.Down, 2.6f, 0, 1), (ReactKind.Down, 2.6f, 1, 0),
+            (ReactKind.GetUp, 0.1f, 0, 0), (ReactKind.GetUp, 0.7f, 0, 1), (ReactKind.Flinch, 0.1f, 0, 0), (ReactKind.Stagger, 0.3f, 0, 0), (ReactKind.None, 0f, 1, 0),
+        };
+        int checks = 0, missing = 0, restPose = 0, oldPath = 0, oldWant = 0, newPath = 0, newWant = 0;
+        var bad = new List<string>();
+        foreach (bool fake in new[] { false, true })
+            foreach (var vd0 in set.Variants)
+            {
+                // fake = Satz mit den neuen Clips (Namen auf vorhandene Plätze gelegt), sonst der Satz wie geliefert
+                var vd = new ZombieVatSet.Variant { Name = vd0.Name, Lods = vd0.Lods, FallTime = vd0.FallTime, WalkSpeed = vd0.WalkSpeed, ShuffleSpeed = vd0.ShuffleSpeed, RunSpeed = vd0.RunSpeed };
+                foreach (var kv in vd0.ClipIndex) vd.ClipIndex[kv.Key] = kv.Value;
+                vd.Poses.AddRange(vd0.Poses);
+                bool hadOwn = vd.ClipIndex.ContainsKey("umfallen_lebend");
+                if (fake)
+                {
+                    if (hadOwn) continue;
+                    foreach (var n in new[] { "umfallen_lebend", "umfallen_lebend_vorn" }) vd.ClipIndex[n] = vd.ClipIndex["umfallen"];
+                    foreach (var n in new[] { "liegen_lebend", "liegen_lebend_vorn" }) vd.ClipIndex[n] = vd.ClipIndex["liegen"];
+                    foreach (var n in new[] { "aufstehen", "aufstehen_vorn" }) vd.ClipIndex[n] = vd.ClipIndex["umfallen"];
+                }
+                bool withNew = fake || hadOwn;
+                foreach (var st in states)
+                {
+                    sim.Clear();
+                    int i = sim.Spawn(0, 0, rnd);
+                    sim.React[i] = st.k; sim.ReactT[i] = st.t; sim.Maimed[i] = st.crawl; sim.FallFwd[i] = st.fwd; sim.FallHeading[i] = 1f;
+                    string name = ZombieAnim.Pick(false, false, 0.5f, 0f, false);
+                    ZombieAnim.React(set, vd, sim, i, ref name, out float rt);
+                    checks++;
+                    if (!vd.ClipIndex.ContainsKey(name)) { missing++; if (bad.Count < 4) bad.Add($"{vd.Name} {st.k} {st.t}: {name} fehlt"); }
+                    bool lying = st.k is ReactKind.Down or ReactKind.GetUp;
+                    if (lying && (name == "idle" || rt < 0f)) { restPose++; if (bad.Count < 4) bad.Add($"{vd.Name} {st.k} {st.t}: {name} ohne Zeit"); }
+                    if (!lying || st.crawl != 0) continue;
+                    if (withNew) { newWant++; if (name.Contains("lebend") || name.StartsWith("aufstehen")) newPath++; }
+                    else { oldWant++; if (name.StartsWith("umfallen") || name.StartsWith("liegen")) oldPath++; }
+                }
+            }
+        Check("Trefferreaktion Clips: fehlender Clip → alter Ablauf, keine Ruhepose (Ober-QS Auflage 1)", missing == 0 && restPose == 0 && oldPath == oldWant && newPath == newWant && newWant > 0,
+            string.Format(De, "{0} Prüfungen über {1} Varianten: fehlende Namen {2}, Ruhepose {3}; ohne neue Clips Liegeposen wie Leichen auf main {4}/{5}; mit neuen Clips genutzt {6}/{7}{8}",
+                checks, set.Variants.Count, missing, restPose, oldPath, oldWant, newPath, newWant, bad.Count > 0 ? "; " + string.Join(", ", bad) : ""));
+    }
 }

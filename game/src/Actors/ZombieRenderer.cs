@@ -70,11 +70,6 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         CastShadow = ShadowCastingSetting.Off;
     }
 
-    // feste Clipnamen: keine Zeichenketten je Bild (Leistungsprüfer: 0 Belegung im Takt)
-    private static readonly string[] PoseFall = { "umfallen", "umfallen_1", "umfallen_2", "umfallen_3", "umfallen_4" };
-    private static readonly string[] PoseLie = { "liegen", "liegen_1", "liegen_2", "liegen_3", "liegen_4" };
-    private static string PF(int p) => p >= 1 && p <= 4 ? PoseFall[p] : "umfallen_" + p;
-    private static string PL(int p) => p >= 1 && p <= 4 ? PoseLie[p] : "liegen_" + p;
     private static readonly string[] ClipNames = { "idle", "gehen", "schlurfen", "rennen", "angriff", "treffer", "umfallen", "liegen", "kriechen" };
 
     private void RefreshModels(Camera3D cam)
@@ -119,40 +114,8 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             bool shuffler = (tint * 7 + 3) % 10 < 3;
             float speed = _sim.Moving[i];
             string name = ZombieAnim.Pick(_sim.State[i] == ZState.Chase, _sim.Sleep[i] != 0, speed, _sim.AttackCd[i], shuffler);
-            // Trefferreaktion (10f): Fallen, Liegen, Aufstehen (Fall-Clip rückwärts), Kriechen ohne Bein, Treffer-Clip beim Stolpern
-            var rk = _sim.React[i];
-            float heading = _sim.Heading[i];
-            float rt = -1f;
-            // eigene Clips umfallen_lebend (aus dem Stand) und aufstehen nutzen, sobald der VAT-Satz sie hat; sonst umfallen vor- und rückwärts
-            // Liegelage je Figur aus den Liegeposen 1–4 (Rücken, Bauch, Seite, gekrümmt), stabil über den Platz; sonst die alte Endpose
-            string fallN = "umfallen", lieN = "liegen"; float fallT = vd.FallTime;
-            if (rk is ReactKind.Down or ReactKind.GetUp && vd.Poses.Count > 0)
-            {
-                var (pose, pt) = vd.Poses[(int)(((uint)i * 2654435761u >> 7) % (uint)vd.Poses.Count)];
-                fallN = PF(pose); lieN = PL(pose); fallT = pt;
-            }
-            if (rk == ReactKind.Down)
-            {
-                heading = _sim.FallHeading[i];
-                bool fwd = _sim.FallFwd[i] != 0 && vd.ClipIndex.ContainsKey("umfallen_lebend_vorn");
-                string ownFall = fwd ? "umfallen_lebend_vorn" : "umfallen_lebend", ownLie = fwd ? "liegen_lebend_vorn" : "liegen_lebend";
-                bool own = vd.ClipIndex.TryGetValue(ownFall, out int fk);
-                float ft = own ? vd.Lods[1].Clips[fk].Frames / _vat.Fps : fallT;
-                string lie = own && vd.ClipIndex.ContainsKey(ownLie) ? ownLie : lieN;
-                if (_sim.ReactT[i] < ft) { name = own ? ownFall : fallN; rt = _sim.ReactT[i]; }
-                else { name = (_sim.Maimed[i] & ZombieSim.MaimCrawl) != 0 && vd.ClipIndex.ContainsKey("kriechen") ? "kriechen" : lie; rt = (_sim.ReactT[i] - ft) * 0.5f; }
-            }
-            else if (rk == ReactKind.GetUp)
-            {
-                heading = _sim.FallHeading[i];
-                float u = Math.Clamp(_sim.ReactT[i] / ZombieSim.GetUpTime, 0f, 1f);
-                string asx = _sim.FallFwd[i] != 0 && vd.ClipIndex.ContainsKey("aufstehen_vorn") ? "aufstehen_vorn" : "aufstehen";
-                if (vd.ClipIndex.TryGetValue(asx, out int ak)) { name = asx; rt = u * (vd.Lods[1].Clips[ak].Frames / _vat.Fps - 0.01f); }
-                else { name = fallN; rt = fallT * (1f - u); }
-            }
-            else if (rk == ReactKind.Flinch && vd.ClipIndex.TryGetValue("treffer", out int fl) && _sim.ReactT[i] < vd.Lods[1].Clips[fl].Frames / _vat.Fps) { name = "treffer"; rt = _sim.ReactT[i]; }   // Zurückzucken: Treffer-Clip plus Neigung je Richtung
-            else if (rk == ReactKind.Stagger && vd.ClipIndex.TryGetValue("treffer", out int tk) && _sim.ReactT[i] < vd.Lods[1].Clips[tk].Frames / _vat.Fps) { name = "treffer"; rt = _sim.ReactT[i]; }
-            else if ((_sim.Maimed[i] & ZombieSim.MaimCrawl) != 0 && name != "angriff" && vd.ClipIndex.ContainsKey("kriechen")) name = "kriechen";
+            // Trefferreaktion (10f): Clip, Zeit und Blickrichtung (ZombieAnim.React, headless testbar)
+            float heading = ZombieAnim.React(_vat, vd, _sim, i, ref name, out float rt);
             int ci = _vat.ClipOf(vd, name);
             if (rt >= 0f) _ct[i] = rt;
             else if (name == "angriff") _ct[i] = 1.25f - _sim.AttackCd[i];
@@ -186,7 +149,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             if (vd.Poses.Count > 0)
             {
                 var (pose, ft) = vd.Poses[(int)(((uint)(int)(k.X * 7.31f) ^ (uint)(int)(k.Z * 3.17f) ^ k.Tint) % (uint)vd.Poses.Count)];
-                fallClip = PF(pose); lieClip = PL(pose); fallT = ft;
+                fallClip = ZombieAnim.PF(pose); lieClip = ZombieAnim.PL(pose); fallT = ft;
             }
             bool falling = k.Age < fallT;
             int ci = _vat.ClipOf(vd, falling ? fallClip : lieClip);

@@ -56,6 +56,7 @@ public static partial class TestRunner
         Run(HitReactionTest);
         Run(HitReactionMix);
         Run(HitReactionLoad);
+        Run(ReactClipFallback);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);
