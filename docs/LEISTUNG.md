@@ -22,10 +22,14 @@ solange sie ihn nicht blockieren; ihre Übergabe an den Hauptfaden zählt zu „
 | Physik-Skripte (`Main._PhysicsProcess` ohne KI) | CPU | 0,80 | 1,20 | Stoppuhr `SysTime.PhysikSkriptMs` − KI; Engine-Physik nur als Info-Spalte `physik_godot` |
 | Klang (AudioHub, AtmoAudio, WeatherAudio) | CPU | 0,30 | 0,45 | `SysTime.KlangMs` (7.12.: im Spiel noch nicht eingebunden, misst 0) |
 | VFX (Blut, Decals, Strahlen; Master 04e: 0,3 ms CPU) | CPU | 0,30 | 0,45 | `SysTime.VfxMs` |
-| Spiel-Logik (`Main._Process`) | CPU | 1,20 | 1,80 | Stoppuhr `SysTime.LogikMs`. Der Godot-Monitor `TimeProcess` misst das ganze Bild samt Warten und taugt dafür nicht (Lauf 7.12.) |
-| Render-CPU (Szene, Culling, Zeichenaufrufe) | CPU | 2,00 | 3,00 | `ViewportGetMeasuredRenderTimeCpu` |
-| Reserve CPU | CPU | 1,19 | – | – |
+| Spiel-Logik (`Main._Process`) | CPU | 1,00 | 1,50 | Stoppuhr `SysTime.LogikMs`. Der Godot-Monitor `TimeProcess` misst das ganze Bild samt Warten und taugt dafür nicht (Lauf 7.12.) |
+| Render-CPU (Szene, Culling, Zeichenaufrufe) | CPU | 1,80 | 2,70 | `ViewportGetMeasuredRenderTimeCpu` |
+| Zerstörung (Statik, Bruch, Netzübergabe an den Hauptfaden) | CPU | 0,50 | 1,50 | noch ohne Stoppuhr (kommt mit L8) |
+| Fallen und Geschütze (Zielsuche, Strahlen, Animation, Treffer) | CPU | 0,40 | 0,60 | noch ohne Stoppuhr (kommt mit den Fallen) |
+| Reserve CPU | CPU | 0,69 | – | – |
 | **GPU gesamt** (Aufteilung: docs/OPTIK_BUDGET.md, Technical Artist) | GPU | 6,99 | 6,99 | `ViewportGetMeasuredRenderTimeGpu` |
+
+Änderung 7.12. 07:10 (Lord 07:07, Hordennacht): Logik 1,2 → 1,0 und Render-CPU 2,0 → 1,8 (gemessen 0,77 bzw. 0,66), neu Zerstörung 0,5 und Fallen/Geschütze 0,4. Reserve 1,19 → 0,69. Vorschlag an den Technical Artist: 0,3 ms GPU für Fallen und Geschütze aus der GPU-Reserve (0,7). Mündungsfeuer, Funken und Einschläge zählen zu VFX.
 
 Bewertung in der Messausgabe: „im Budget“ = Ø ≤ Budget und p99 ≤ 1,5 × Budget; „Ø im Budget, Spitzen darüber“; „über Budget“.
 Die Werte gelten als Startwerte. Sie werden nach den ersten Läufen geprüft und nur vom Leistungsprüfer mit Datum geändert.
@@ -62,6 +66,9 @@ Hinweis: Die Systemzeiten eines Bildes stammen teils aus dem Vorbild (Reihenfolg
 | L5 | Regen mit Nebel | F9, Umschalt+F4 | Kamerafahrt fehlt noch |
 | L6 | Blutmond mit Kampf | F8, Umschalt+F4 | Kamerafahrt fehlt noch |
 | L7 | Schnelle Fahrt über Chunkgrenzen | – | ungetestet (Fahrzeuge erst M3) |
+| **L8** | **Hordennacht (Pflicht, Lord 7.12. 07:07)**: Blutmond, mindestens 100 nahe, aktive Zombies greifen eine Basis an, volle Endoptik (Licht, Schatten, Nebel, Wetter, Gore, VFX, Ragdolls), Gebäude werden dabei zerstört, animierte Fallen arbeiten, Geschütze feuern | fester Spielstand mit Basis, Kamera am Spieler, 3 × 10 min | Szene fehlt noch (Basis, Fallen, Geschütze, Ragdolls kommen später); bis dahin Ersatz: Blutmond + F6-Horde |
+
+**Ziel L8:** 144 FPS halten, nicht nur im Mittel: p99 ≤ 6,94 ms, 1-%-Low ≥ 144 FPS, keine Sekunde unter 144, längstes Bild ≤ 6,94 ms (echtes Minimum). Ohne Hochskalierung und ohne Frame Generation. Gemessen bei jeder Version, sobald die Szene steht; jede neue Optik- oder Gegner-Stufe muss L8 einhalten.
 
 Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 Days to Die und andere Spiele geschlossen).
 
@@ -98,4 +105,5 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | LP-2 | Hochlauf: Einzelbilder 28–40 ms bei Bild 1100–1500 und 12000–12300, 10–15 ms bei Bild ≈ 500 und ≈ 1800 (Gelände-Uploads 3, Warteschlange 3–6) | P2 | Spiel-Thread | offen |
 | LP-3 | Messung selbst: Godot-Monitor `TimeProcess` als „Logik“ untauglich, Klang im Spiel nicht eingebunden (0 ms) → Werkzeug korrigiert | – | Leistungsprüfer | erledigt (L1b) |
 | LP-4 | Klang läuft im Spiel noch nicht (AudioHub nur in der UI-Vorschau). Budget 0,3 ms ist ungeprüft, bis der Sound-Designer einbindet | P2 | Sound-Designer | offen |
+| LP-5 | Ursache der GC-Ruckler eingegrenzt (Speicherprofil Cloud, 7.12.): (a) Belegung je Bild aus Godot-Hüllen: `StringName` aus Text je Aufruf, `PhysicsRayQueryParameters3D.Create` je Strahl (Main.cs, ~10 Stellen), jede neue Godot-Hülle legt zusätzlich einen `WeakReference` im Disposables-Tracker an; Lambda `Effects.RemoveAll(e => …)` (Survival.cs:84), Kompass `OrderBy`/LINQ je Bild (CompassMark), `Vector2[]` per `Append`. (b) Die Pause selbst ist teuer, weil die Szene ≈ 46.000 Knoten / 85.000 Objekte hat → ≈ 170.000 GC-Handles, die jede Sammlung durchgeht. Abhilfe ohne Qualitätsverlust: StringName/Abfrage-Objekte einmal anlegen und wiederverwenden, keine LINQ/Lambdas je Bild, Knoten zusammenfassen (Server-RIDs statt Knoten für statische Teile) | P1 | Spiel-Thread | offen |
 
