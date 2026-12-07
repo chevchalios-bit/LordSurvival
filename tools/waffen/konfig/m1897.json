@@ -111,26 +111,6 @@
    "Gehaeuse",
    "anbau"
   ],
-  "M97_m97_m97sh1incendiary_Mesh": [
-   "Patrone1_Brand",
-   "Gehaeuse",
-   "anbau"
-  ],
-  "M97_m97_m97sh1cryo_Mesh": [
-   "Patrone1_Kryo",
-   "Gehaeuse",
-   "anbau"
-  ],
-  "M97_m97_m97sh1irradiated_Mesh": [
-   "Patrone1_Verstrahlt",
-   "Gehaeuse",
-   "anbau"
-  ],
-  "M97_m97_m97sh1energy_Mesh": [
-   "Patrone1_Energie",
-   "Gehaeuse",
-   "anbau"
-  ],
   "M97_m97_m97sh2buck_Mesh": [
    "Patrone2_Schrot",
    "Gehaeuse",
@@ -138,26 +118,6 @@
   ],
   "M97_m97_m97sh2slug_Mesh": [
    "Patrone2_Flintenlaufgeschoss",
-   "Gehaeuse",
-   "anbau"
-  ],
-  "M97_m97_m97sh2incendiary_Mesh": [
-   "Patrone2_Brand",
-   "Gehaeuse",
-   "anbau"
-  ],
-  "M97_m97_m97sh2cryo_Mesh": [
-   "Patrone2_Kryo",
-   "Gehaeuse",
-   "anbau"
-  ],
-  "M97_m97_m97sh2irradiated_Mesh": [
-   "Patrone2_Verstrahlt",
-   "Gehaeuse",
-   "anbau"
-  ],
-  "M97_m97_m97sh2energy_Mesh": [
-   "Patrone2_Energie",
    "Gehaeuse",
    "anbau"
   ]
@@ -179,41 +139,9 @@
    "platz": "ladung",
    "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone)"
   },
-  "Patrone1_Brand": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone1_Kryo": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone1_Verstrahlt": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone1_Energie": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
   "Patrone2_Flintenlaufgeschoss": {
    "platz": "ladung",
    "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone)"
-  },
-  "Patrone2_Brand": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone2_Kryo": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone2_Verstrahlt": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone2_Energie": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
   }
  },
  "mods": {
@@ -257,42 +185,6 @@
     "Patrone2_Flintenlaufgeschoss"
    ],
    "wirkung": "Flintenlaufgeschoss: 1 statt 8 Kugeln (-87,5 %), Schaden +450 %, Streuung -80 %, Reichweite +60 %"
-  },
-  "modM1897LoadIncendiary": {
-   "art": "ladung",
-   "platz": "ladung",
-   "knoten": [
-    "Patrone1_Brand",
-    "Patrone2_Brand"
-   ],
-   "wirkung": "Brandladung (FREMDTEIL): Schaden -5 %, Brand"
-  },
-  "modM1897LoadCryo": {
-   "art": "ladung",
-   "platz": "ladung",
-   "knoten": [
-    "Patrone1_Kryo",
-    "Patrone2_Kryo"
-   ],
-   "wirkung": "Kryoladung (FREMDTEIL, unrealistisch): Schaden -10 %"
-  },
-  "modM1897LoadIrradiated": {
-   "art": "ladung",
-   "platz": "ladung",
-   "knoten": [
-    "Patrone1_Verstrahlt",
-    "Patrone2_Verstrahlt"
-   ],
-   "wirkung": "verstrahlte Ladung (FREMDTEIL, unrealistisch): Schaden -10 %"
-  },
-  "modM1897LoadEnergy": {
-   "art": "ladung",
-   "platz": "ladung",
-   "knoten": [
-    "Patrone1_Energie",
-    "Patrone2_Energie"
-   ],
-   "wirkung": "Energieladung (FREMDTEIL, unrealistisch): Schaden -10 %"
   }
  },
  "marker_unity": {
@@ -317,7 +209,7 @@
    0.76
   ]
  },
- "hinweis_anbauteile": "Lords M97Parts: Bajonett, Choke, Leuchtkorn, Hitzeschild, Sonderladungen mit eigenen Huelsen (2 sichtbare Patronen). Brand/Kryo/Verstrahlt/Energie sind Fremdteile aus Fallout/Resident Evil und unrealistisch: als Fremdteil markiert, Lord entscheidet.",
+ "hinweis_anbauteile": "Lords M97Parts: Bajonett, Choke, Leuchtkorn, Hitzeschild, Flintenlaufgeschoss (2 sichtbare Huelsen). Brand/Kryo/Verstrahlt/Energie-Ladungen auf Lords Wunsch weggelassen (7.12.: nur normale Munition).",
  "fremdmarken": "Winchester; Resident Evil Village (Capcom) als Modellherkunft",
  "materialwerte": {},
  "hinweis_marker": "Trench Gun ohne Kimme: Kimme = hinteres Ende der Gehaeuseoberseite (Zielrille, 0,0672 bei z 0,12 = 0,6 mm über Gehäuserücken, damit das Perlkorn frei über dem Bogen steht), Korn = Perlkorn 0,0665; aus Querprofil 7.12.",
@@ -334,5 +226,23 @@
    0
   ]
  },
- "hinweis_auge": "Auge 26 cm (skaliert) hinter dem Gehaeuseende ueber dem Kolbenhals; Anschlag-/Visierbild mit gespanntem Hahn (+70 Grad, Hahnspitze dann 5 mm unter der Linie), sonst verdeckt der stehende Hahn die Zielrille. Ruhe, Seite, Boden in Rast."
+ "hinweis_auge": "Auge 26 cm (skaliert) hinter dem Gehaeuseende ueber dem Kolbenhals; Anschlag-/Visierbild mit gespanntem Hahn (+70 Grad, Hahnspitze dann 5 mm unter der Linie), sonst verdeckt der stehende Hahn die Zielrille. Ruhe, Seite, Boden in Rast.",
+ "weglassen": [
+  "Handle_M97Shell1_M97Shell1_Fix_m97_sh1_incendiary_M97_m97_m97sh1incendiary_Mesh__M97_ShellsIncendiary.obj",
+  "Handle_M97Shell1_M97Shell1_Fix_m97_sh1_incendiary_M97_m97_m97sh1incendiary_Mesh__M97_ShellsBrassIncendiary.obj",
+  "Handle_M97Shell1_M97Shell1_Fix_m97_sh1_cryo_M97_m97_m97sh1cryo_Mesh__M97_ShellsCryo.obj",
+  "Handle_M97Shell1_M97Shell1_Fix_m97_sh1_cryo_M97_m97_m97sh1cryo_Mesh__M97_ShellsBrassCryo.obj",
+  "Handle_M97Shell1_M97Shell1_Fix_m97_sh1_irradiated_M97_m97_m97sh1irradiated_Mesh__M97_ShellsIrradiated.obj",
+  "Handle_M97Shell1_M97Shell1_Fix_m97_sh1_irradiated_M97_m97_m97sh1irradiated_Mesh__M97_ShellsBrassIrradiated.obj",
+  "Handle_M97Shell1_M97Shell1_Fix_m97_sh1_energy_M97_m97_m97sh1energy_Mesh__M97_ShellsEnergy.obj",
+  "Handle_M97Shell1_M97Shell1_Fix_m97_sh1_energy_M97_m97_m97sh1energy_Mesh__M97_ShellsBrassEnergy.obj",
+  "Handle_M97Shell2_M97Shell2_Fix_m97_sh2_incendiary_M97_m97_m97sh2incendiary_Mesh__M97_ShellsIncendiary.obj",
+  "Handle_M97Shell2_M97Shell2_Fix_m97_sh2_incendiary_M97_m97_m97sh2incendiary_Mesh__M97_ShellsBrassIncendiary.obj",
+  "Handle_M97Shell2_M97Shell2_Fix_m97_sh2_cryo_M97_m97_m97sh2cryo_Mesh__M97_ShellsCryo.obj",
+  "Handle_M97Shell2_M97Shell2_Fix_m97_sh2_cryo_M97_m97_m97sh2cryo_Mesh__M97_ShellsBrassCryo.obj",
+  "Handle_M97Shell2_M97Shell2_Fix_m97_sh2_irradiated_M97_m97_m97sh2irradiated_Mesh__M97_ShellsIrradiated.obj",
+  "Handle_M97Shell2_M97Shell2_Fix_m97_sh2_irradiated_M97_m97_m97sh2irradiated_Mesh__M97_ShellsBrassIrradiated.obj",
+  "Handle_M97Shell2_M97Shell2_Fix_m97_sh2_energy_M97_m97_m97sh2energy_Mesh__M97_ShellsEnergy.obj",
+  "Handle_M97Shell2_M97Shell2_Fix_m97_sh2_energy_M97_m97_m97sh2energy_Mesh__M97_ShellsBrassEnergy.obj"
+ ]
 }

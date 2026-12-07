@@ -12,19 +12,11 @@
   "Leuchtkorn": 48,
   "Patrone1_Schrot": 620,
   "Patrone1_Flintenlaufgeschoss": 620,
-  "Patrone1_Brand": 620,
-  "Patrone1_Kryo": 620,
-  "Patrone1_Verstrahlt": 620,
-  "Patrone1_Energie": 620,
   "Patrone2_Schrot": 648,
-  "Patrone2_Flintenlaufgeschoss": 648,
-  "Patrone2_Brand": 648,
-  "Patrone2_Kryo": 648,
-  "Patrone2_Verstrahlt": 648,
-  "Patrone2_Energie": 648
+  "Patrone2_Flintenlaufgeschoss": 648
  },
  "dreiecke_standard": 13789,
- "dreiecke_alle": 38473,
+ "dreiecke_alle": 33401,
  "drehpunkte": {
   "Gehaeuse": [
    0.0,
@@ -86,52 +78,12 @@
    0.0,
    0.0
   ],
-  "Patrone1_Brand": [
-   0.0,
-   0.0,
-   0.0
-  ],
-  "Patrone1_Kryo": [
-   0.0,
-   0.0,
-   0.0
-  ],
-  "Patrone1_Verstrahlt": [
-   0.0,
-   0.0,
-   0.0
-  ],
-  "Patrone1_Energie": [
-   0.0,
-   0.0,
-   0.0
-  ],
   "Patrone2_Schrot": [
    -0.00025,
    0.04315,
    -0.18719
   ],
   "Patrone2_Flintenlaufgeschoss": [
-   0.0,
-   0.0,
-   0.0
-  ],
-  "Patrone2_Brand": [
-   0.0,
-   0.0,
-   0.0
-  ],
-  "Patrone2_Kryo": [
-   0.0,
-   0.0,
-   0.0
-  ],
-  "Patrone2_Verstrahlt": [
-   0.0,
-   0.0,
-   0.0
-  ],
-  "Patrone2_Energie": [
    0.0,
    0.0,
    0.0

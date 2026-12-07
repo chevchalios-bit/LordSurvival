@@ -18096,41 +18096,9 @@
    "platz": "ladung",
    "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone)"
   },
-  "Patrone1_Brand": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone1_Kryo": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone1_Verstrahlt": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone1_Energie": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
   "Patrone2_Flintenlaufgeschoss": {
    "platz": "ladung",
    "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone)"
-  },
-  "Patrone2_Brand": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone2_Kryo": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone2_Verstrahlt": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
-  },
-  "Patrone2_Energie": {
-   "platz": "ladung",
-   "hinweis": "Huelse der Sonderladung (ersetzt Schrotpatrone); FREMDTEIL (Fantasie-Munition aus Fallout/RE, unrealistisch), Lord entscheidet"
   }
  },
  "anbauteile": {
@@ -18316,159 +18284,11 @@
    ],
    "waffe_aendert": {},
    "ausloeser": []
-  },
-  "modM1897LoadIncendiary": {
-   "art": "ladung",
-   "steckplatz": "ladung",
-   "xml_steckplatz": "m97Load",
-   "modell_knoten": [
-    "Patrone1_Brand",
-    "Patrone2_Brand"
-   ],
-   "variante": null,
-   "farbe": null,
-   "wirkung": "Brandladung (FREMDTEIL): Schaden -5 %, Brand",
-   "gewicht_kg": 0.3,
-   "handelswert": 900.0,
-   "eigenschaften": {
-    "Tags": "m97Load",
-    "M97Hide": "m97_sh1_buck,m97_sh2_buck",
-    "M97Show": "m97_sh1_incendiary,m97_sh2_incendiary"
-   },
-   "effekte": [
-    {
-     "name": "EntityDamage",
-     "operation": "perc_add",
-     "wert": -0.05,
-     "einheit": "Anteil (+0,1 = +10 %)"
-    }
-   ],
-   "waffe_aendert": {},
-   "ausloeser": [
-    {
-     "trigger": "onSelfAttackedOther",
-     "action": "AddBuff",
-     "buff": "buffBurningElement"
-    },
-    {
-     "trigger": "onSelfAttackedOther",
-     "action": "ModifyCVar"
-    },
-    {
-     "trigger": "onSelfAttackedOther",
-     "action": "ModifyCVar"
-    }
-   ]
-  },
-  "modM1897LoadCryo": {
-   "art": "ladung",
-   "steckplatz": "ladung",
-   "xml_steckplatz": "m97Load",
-   "modell_knoten": [
-    "Patrone1_Kryo",
-    "Patrone2_Kryo"
-   ],
-   "variante": null,
-   "farbe": null,
-   "wirkung": "Kryoladung (FREMDTEIL, unrealistisch): Schaden -10 %",
-   "gewicht_kg": 0.3,
-   "handelswert": 900.0,
-   "eigenschaften": {
-    "Tags": "m97Load",
-    "M97Hide": "m97_sh1_buck,m97_sh2_buck",
-    "M97Show": "m97_sh1_cryo,m97_sh2_cryo"
-   },
-   "effekte": [
-    {
-     "name": "EntityDamage",
-     "operation": "perc_add",
-     "wert": -0.1,
-     "einheit": "Anteil (+0,1 = +10 %)"
-    }
-   ],
-   "waffe_aendert": {},
-   "ausloeser": [
-    {
-     "trigger": "onSelfAttackedOther",
-     "action": "AddBuff",
-     "buff": "buffM97Cryo"
-    }
-   ]
-  },
-  "modM1897LoadIrradiated": {
-   "art": "ladung",
-   "steckplatz": "ladung",
-   "xml_steckplatz": "m97Load",
-   "modell_knoten": [
-    "Patrone1_Verstrahlt",
-    "Patrone2_Verstrahlt"
-   ],
-   "variante": null,
-   "farbe": null,
-   "wirkung": "verstrahlte Ladung (FREMDTEIL, unrealistisch): Schaden -10 %",
-   "gewicht_kg": 0.3,
-   "handelswert": 900.0,
-   "eigenschaften": {
-    "Tags": "m97Load",
-    "M97Hide": "m97_sh1_buck,m97_sh2_buck",
-    "M97Show": "m97_sh1_irradiated,m97_sh2_irradiated"
-   },
-   "effekte": [
-    {
-     "name": "EntityDamage",
-     "operation": "perc_add",
-     "wert": -0.1,
-     "einheit": "Anteil (+0,1 = +10 %)"
-    }
-   ],
-   "waffe_aendert": {},
-   "ausloeser": [
-    {
-     "trigger": "onSelfAttackedOther",
-     "action": "AddBuff",
-     "buff": "buffM97Radiated"
-    }
-   ]
-  },
-  "modM1897LoadEnergy": {
-   "art": "ladung",
-   "steckplatz": "ladung",
-   "xml_steckplatz": "m97Load",
-   "modell_knoten": [
-    "Patrone1_Energie",
-    "Patrone2_Energie"
-   ],
-   "variante": null,
-   "farbe": null,
-   "wirkung": "Energieladung (FREMDTEIL, unrealistisch): Schaden -10 %",
-   "gewicht_kg": 0.3,
-   "handelswert": 900.0,
-   "eigenschaften": {
-    "Tags": "m97Load",
-    "M97Hide": "m97_sh1_buck,m97_sh2_buck",
-    "M97Show": "m97_sh1_energy,m97_sh2_energy"
-   },
-   "effekte": [
-    {
-     "name": "EntityDamage",
-     "operation": "perc_add",
-     "wert": -0.1,
-     "einheit": "Anteil (+0,1 = +10 %)"
-    }
-   ],
-   "waffe_aendert": {},
-   "ausloeser": [
-    {
-     "trigger": "onSelfAttackedOther",
-     "action": "AddBuff",
-     "buff": "buffShocked"
-    }
-   ]
   }
  },
  "grundspiel_anpassungen": {},
  "varianten": {},
- "hinweis_anbauteile": "Lords M97Parts: Bajonett, Choke, Leuchtkorn, Hitzeschild, Sonderladungen mit eigenen Huelsen (2 sichtbare Patronen). Brand/Kryo/Verstrahlt/Energie sind Fremdteile aus Fallout/Resident Evil und unrealistisch: als Fremdteil markiert, Lord entscheidet.",
+ "hinweis_anbauteile": "Lords M97Parts: Bajonett, Choke, Leuchtkorn, Hitzeschild, Flintenlaufgeschoss (2 sichtbare Huelsen). Brand/Kryo/Verstrahlt/Energie-Ladungen auf Lords Wunsch weggelassen (7.12.: nur normale Munition).",
  "hinweis_marker": "Trench Gun ohne Kimme: Kimme = hinteres Ende der Gehaeuseoberseite (Zielrille, 0,0672 bei z 0,12 = 0,6 mm über Gehäuserücken, damit das Perlkorn frei über dem Bogen steht), Korn = Perlkorn 0,0665; aus Querprofil 7.12.",
  "fremdmarken": "Winchester; Resident Evil Village (Capcom) als Modellherkunft",
  "lizenz": {
