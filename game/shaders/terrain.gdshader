@@ -200,8 +200,9 @@ void fragment() {
 		a.a = mix(a.a, max(a.a, 0.85), bb.g);
 		c = mix(c, a.rgb, scan_m);
 		s_rough = mix(s_rough, a.a, scan_m);
-		s_n = vec3(n.rg * scan_m, 1.0);
-		s_ao = mix(1.0, n.a, scan_m);
+		// Ferne: Scan-Normale und -AO abschwächen; einzelne steile Kiesel im Normalbild glänzten von oben als Raster je Kachel
+		s_n = vec3(n.rg * scan_m * (1.0 - 0.75 * fern_k), 1.0);
+		s_ao = mix(1.0, n.a, scan_m * (1.0 - 0.6 * fern_k));
 	}
 	// Asphalt: ausbleichen, Risse (Netz aus zwei Rauschlagen), Schlaglöcher (Erde, sammeln Wasser), Bewuchs aus Rändern und Rissen
 	float n_crk2 = texture(detail, wpos.xz * 0.47 + vec2(0.29, 0.41)).r;
