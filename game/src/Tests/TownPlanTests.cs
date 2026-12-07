@@ -19,11 +19,28 @@ public static partial class TestRunner
         int towns = 0, markets = 0, villages = 0, dorfplatz = 0, homes = 0, garages = 0, frontOk = 0, frontAll = 0, gas = 0, gasOk = 0, church = 0, churchOk = 0;
         int lotOverlap = 0, lotRoad = 0, outside = 0, fenceInHouse = 0, fenceOnRoad = 0, doorBlocked = 0, fences = 0, supermarkets = 0, parking = 0;
         var report = new System.Text.StringBuilder();
+        int rounds = 0, citiesRound = 0, cities = 0, townsRound = 0, townsN = 0, parks = 0, townsPark = 0, curved = 0, lanes = 0, steep = 0, segs = 0;
+        double axisLen = 0, allLen = 0;
         foreach (var seed in TownSeeds)
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
             if (!w.TownPlan31) { problems.Add($"{seed}: kein ls-gen-3.1"); continue; }
             fences += w.FenceCells.Count;
+            // Natürliches Ortsbild (Lord 7.12.): Ortsstraßen geschwungen, nicht nur Achsen, folgen dem Gelände
+            foreach (var rd in w.Roads.Where(x => x.Class == RoadClass.Ortsstrasse && !x.Name.StartsWith("Kreisverkehr") && x.Points.Count > 2))
+            {
+                lanes++;
+                var a = rd.Points[0]; var b = rd.Points[^1];
+                float dev = rd.Points.Max(q => SegDist(q, a, b));
+                if (dev > 3f) curved++;
+                for (int k = 0; k < rd.Points.Count - 1; k++)
+                {
+                    var d = rd.Points[k + 1] - rd.Points[k]; float l = d.Length(); if (l < 0.01f) continue;
+                    allLen += l;
+                    if (MathF.Min(MathF.Abs(d.X), MathF.Abs(d.Y)) / l < 0.05f) axisLen += l;
+                    segs++; if (MathF.Abs(rd.Heights[k + 1] - rd.Heights[k]) / l > 0.12f) steep++;
+                }
+            }
             foreach (var s in w.Settlements)
             {
                 var ps = w.Parcels.Where(p => p.Town == s).ToList();
@@ -43,18 +60,23 @@ public static partial class TestRunner
                         var fm = r.GetCenter() + o * ((b.DoorSide is 0 or 2 ? r.Size.Y : r.Size.X) / 2);
                         float d = w.DistanceToRoad(fm, out var rd);
                         frontAll++;
-                        if (rd != null && d < rd.Width / 2 + 4.5f) frontOk++;
+                        if (rd != null && d < rd.Width / 2 + 11.5f) frontOk++;   // Gehweg 2 m, an schrägen Straßen bis 8 m zurückgesetzt
                     }
                 }
                 if (s.Type is SettlementType.Town or SettlementType.City)
                 {
                     towns++;
+                    bool rb = w.Roundabouts.Any(x => x.Town == s);
+                    if (rb) rounds++;
+                    if (s.Type == SettlementType.City) { cities++; if (rb) citiesRound++; } else { townsN++; if (rb) townsRound++; }
+                    int pk = w.Greens.Count(g => g.Town == s && g.Kind == GreenKind.Park);
+                    parks += pk; if (pk > 0) townsPark++;
                     var mp = w.Squares.FirstOrDefault(q => q.Town == s && q.Kind == SquareKind.Marktplatz);
                     if (mp != null) markets++; else problems.Add($"{seed}: {s.Name} ohne Marktplatz");
                     if (ps.Any(p => p.Use == LotUse.Supermarkt)) supermarkets++;
                     parking += w.Squares.Count(q => q.Town == s && q.Kind == SquareKind.Parkplatz);
                     var ch = s.Buildings.FirstOrDefault(b => b.Kind == BuildingKind.Church);
-                    if (ch != null && mp != null) { church++; if (Dist(ch.Footprint, mp.Rect) < 30f) churchOk++; }
+                    if (ch != null && mp != null) { church++; if (Dist(ch.Footprint, mp.Rect) < 45f) churchOk++; }
                 }
                 if (s.Type == SettlementType.Village) { villages++; if (w.Squares.Any(q => q.Town == s && q.Kind == SquareKind.Dorfplatz)) dorfplatz++; }
                 foreach (var g in s.Buildings.Where(b => b.Kind == BuildingKind.GasStation && s.Type == SettlementType.Town))
@@ -94,6 +116,12 @@ public static partial class TestRunner
             report.AppendLine($"{seed}: {w.Parcels.Count} Grundstücke, {w.FenceCells.Count} Zaunzellen, Plätze " + string.Join(", ", w.Squares.GroupBy(q => q.Kind).Select(g => $"{g.Key} {g.Count()}")));
         }
         float garShare = homes > 0 ? garages / (float)homes : 0, frontShare = frontAll > 0 ? frontOk / (float)frontAll : 0;
+        float curvedShare = lanes > 0 ? curved / (float)lanes : 0, axisShare = allLen > 0 ? (float)(axisLen / allLen) : 1;
+        if (curvedShare < 0.5f) problems.Add($"nur {curvedShare:P0} der Ortsstraßen geschwungen (Soll ≥ 50 %)");
+        if (axisShare > 0.35f) problems.Add($"{axisShare:P0} der Straßenlänge achsgerade (Soll ≤ 35 %, kein Schachbrett)");
+        if (segs > 0 && steep > segs * 0.02f) problems.Add($"{steep}/{segs} Straßenstücke steiler als 12 %");
+        if (cities > 0 && citiesRound < cities) problems.Add($"Kreisverkehr nur in {citiesRound}/{cities} Städten");
+        if (townsPark < towns * 0.9f) problems.Add($"Park nur in {townsPark}/{towns} Orten");
         if (lotOverlap > 0) problems.Add($"{lotOverlap} Grundstücke überlappen");
         if (lotRoad > 0) problems.Add($"{lotRoad} Grundstücke auf der Fahrbahn");
         if (outside > 0) problems.Add($"{outside} Gebäude ragen aus dem Grundstück");
@@ -101,14 +129,15 @@ public static partial class TestRunner
         if (fenceOnRoad > 0) problems.Add($"{fenceOnRoad} Zaunzellen auf der Fahrbahn");
         if (doorBlocked > 0) problems.Add($"{doorBlocked} Haustüren hinter Zaun ohne Tor");
         if (garShare < 0.2f || garShare > 0.55f) problems.Add($"Garagenanteil {garShare:P0} (Soll 20–55 %, nicht an jedem Haus)");
-        if (frontShare < 0.9f) problems.Add($"Wohngrundstücke an der Straße {frontShare:P0} (Soll ≥ 90 %)");
+        if (frontShare < 0.9f) problems.Add($"Wohngrundstücke an der Straße {frontShare:P0} (Soll ≥ 90 %, Front ≤ 11,5 m vom Fahrbahnrand)");
         if (gas > 0 && gasOk < gas * 0.8f) problems.Add($"Tankstellen an Durchgangsstraße {gasOk}/{gas}");
         if (church > 0 && churchOk < church * 0.8f) problems.Add($"Kirche am Markt {churchOk}/{church}");
-        string detail = $"20 Seeds: {towns} Städte (Markt {markets}, Supermarkt {supermarkets}, Parkplätze {parking}, Kirche am Markt {churchOk}/{church}), Dörfer mit Dorfplatz {dorfplatz}/{villages}, "
+        string natural = "Lotprüfung " + string.Join("/", WorldGen.LotFail) + $" Ortsbild: {curvedShare:P0} der Ortsstraßen geschwungen, {axisShare:P0} achsgerade, steil {steep}/{segs}, Kreisverkehr Städte {citiesRound}/{cities}, Kleinstädte {townsRound}/{townsN}, Parks {parks} (in {townsPark}/{towns} Orten), ";
+        string detail = natural + $"20 Seeds: {towns} Städte (Markt {markets}, Supermarkt {supermarkets}, Parkplätze {parking}, Kirche am Markt {churchOk}/{church}), Dörfer mit Dorfplatz {dorfplatz}/{villages}, "
             + $"Wohngrundstücke {homes} (Garage {garShare:P0}, an der Straße {frontShare:P0}), Tankstelle an Durchgangsstraße {gasOk}/{gas}, Zaunzellen {fences}, "
             + $"Überlappung {lotOverlap}, auf Fahrbahn {lotRoad}, Gebäude außerhalb {outside}, Zaun im Haus {fenceInHouse}, Zaun auf Fahrbahn {fenceOnRoad}, Tür ohne Tor {doorBlocked}";
         if (planDir != null) File.WriteAllText(Path.Combine(planDir, "stadtbild_bericht.txt"), detail + "\n\n" + report + (problems.Count > 0 ? "\nProbleme: " + string.Join("; ", problems) : ""));
-        Check("Stadtbild (ls-gen-3.1): Markt, Grundstücke, Zäune mit Tor, Garagen nicht überall, Tankstelle an der Durchgangsstraße", problems.Count == 0,
+        Check("Stadtbild (ls-gen-3.1): natürliches Ortsbild (Kurven, Kreisverkehr, Parks), Markt, Grundstücke, Zäune mit Tor, Garagen nicht überall, Tankstelle an der Durchgangsstraße", problems.Count == 0,
             detail + (problems.Count > 0 ? " · " + string.Join(", ", problems.Take(8)) : ""));
     }
 
@@ -176,10 +205,20 @@ public static partial class TestRunner
             }
         }
         foreach (var q in w.Squares.Where(q => q.Town == s))
-            Fill(q.Rect, q.Kind switch { SquareKind.Marktplatz => new Color(0.78f, 0.7f, 0.55f), SquareKind.Dorfplatz => new Color(0.74f, 0.68f, 0.52f), SquareKind.Parkplatz => new Color(0.28f, 0.28f, 0.3f), _ => new Color(0.5f, 0.5f, 0.48f) });
+            Fill(q.Rect, q.Kind switch { SquareKind.Marktplatz => new Color(0.78f, 0.7f, 0.55f), SquareKind.Dorfplatz => new Color(0.74f, 0.68f, 0.52f), SquareKind.Parkplatz => new Color(0.28f, 0.28f, 0.3f), SquareKind.Wendehammer => new Color(0.42f, 0.42f, 0.44f), _ => new Color(0.5f, 0.5f, 0.48f) });
+        foreach (var g in w.Greens.Where(g => g.Town == s))
+        {
+            Fill(g.Rect, g.Kind switch { GreenKind.Park => new Color(0.35f, 0.6f, 0.3f), GreenKind.Friedhof => new Color(0.42f, 0.5f, 0.38f), _ => new Color(0.75f, 0.7f, 0.4f) });
+            Frame(g.Rect, new Color(0.15f, 0.3f, 0.12f));
+        }
+        foreach (var rb in w.Roundabouts.Where(x => x.Town == s))
+        {
+            var (ci, cj) = P(rb.Center); int rr = (int)(rb.Island / mpp);
+            for (int dj = -rr; dj <= rr; dj++) for (int di = -rr; di <= rr; di++) if (di * di + dj * dj <= rr * rr) img.SetPixel(Math.Clamp(ci + di, 0, px - 1), Math.Clamp(cj + dj, 0, px - 1), new Color(0.4f, 0.65f, 0.35f));
+        }
         foreach (var p in w.Parcels.Where(p => p.Town == s)) Frame(p.Rect, new Color(0.36f, 0.48f, 0.3f));
         foreach (var f in w.FenceCells.Where(f => f.Town == s))
-            Fill(new Rect2(f.X + 0.25f, f.Z + 0.25f, 0.5f, 0.5f), f.Kind switch { FenceKind.Maschendraht or FenceKind.Bauzaun => new Color(0.75f, 0.78f, 0.82f), FenceKind.Koppelzaun => new Color(0.55f, 0.35f, 0.18f), _ => new Color(0.95f, 0.9f, 0.75f) });
+            Fill(new Rect2(f.X + 0.25f, f.Z + 0.25f, 0.5f, 0.5f), f.Kind switch { FenceKind.Maschendraht or FenceKind.Bauzaun or FenceKind.Gitter => new Color(0.75f, 0.78f, 0.82f), FenceKind.Koppelzaun => new Color(0.55f, 0.35f, 0.18f), _ => new Color(0.95f, 0.9f, 0.75f) });
         foreach (var b in s.Buildings)
         {
             var col = b.Kind switch

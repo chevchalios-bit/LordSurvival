@@ -2643,7 +2643,7 @@ public static partial class TestRunner
                 {
                     homes++;
                     var door = b.Openings.FirstOrDefault(o => o.Door);
-                    if (door.Door && StreetDist(door.Outside) < 13f) faced++;
+                    if (door.Door && StreetDist(door.Outside) < (w.TownPlan31 ? 22f : 13f)) faced++;   // ab 3.1: geschwungene Straßen, achsparallele Häuser mit tieferem Vorgarten
                 }
                 if (homes > 0 && faced < homes * 0.85f) problems.Add($"{seed}: {t.Name} Türen zur Straße {faced}/{homes}");
                 parts.Add($"{t.Name}: Z{z} W{wo} I{ind}");

@@ -7,10 +7,10 @@ using LordSurvival.Core;
 namespace LordSurvival.World;
 
 /// <summary>Zaunarten für Grundstücke (alle aus Katalogblöcken, Master v18 04d).</summary>
-public enum FenceKind : byte { Lattenzaun, Jaegerzaun, Maschendraht, Bretterzaun, Koppelzaun, Bauzaun }
+public enum FenceKind : byte { Lattenzaun, Jaegerzaun, Maschendraht, Bretterzaun, Koppelzaun, Bauzaun, Gitter }
 
 /// <summary>Befestigte Freiflächen im Ort.</summary>
-public enum SquareKind : byte { Marktplatz, Dorfplatz, Parkplatz, Werkhof }
+public enum SquareKind : byte { Marktplatz, Dorfplatz, Parkplatz, Werkhof, Wendehammer }
 
 /// <summary>Nutzung eines Grundstücks.</summary>
 public enum LotUse : byte { Wohnen, Hof, Laden, Supermarkt, Werkstatt, Industrie, Kirche, Oeffentlich, Tankstelle }
@@ -55,129 +55,6 @@ public sealed partial class WorldGen
     public readonly List<Parcel> Parcels = new();
     public readonly List<FenceCell> FenceCells = new();
     public readonly List<TownSquare> Squares = new();
-    private readonly Dictionary<Settlement, TownGrid> _grids = new();
-
-    private sealed class TownGrid
-    {
-        public float[] Xs, Zs;           // Rasterlinien relativ zur Ortsmitte (0 ist enthalten)
-        public int Cx, Cz;               // Index der Linie 0
-        public readonly HashSet<(int, int, int, int)> Edges = new();
-        public Func<Vector2, bool> Inside;
-        public float MainW, SideW;
-        public float WidthX(int j) => j == Cz ? MainW : SideW;   // Straße entlang x auf Linie Zs[j]
-        public float WidthZ(int i) => i == Cx ? MainW : SideW;
-    }
-
-    // ------------------------------------------------------------------ Straßenraster
-
-    /// <summary>Ortsstraßen einer Kleinstadt oder Stadt: unregelmäßiges Raster, ausgefranster Rand, Sackgassen, breite Hauptachsen.</summary>
-    private void PlanTownGrid31(Settlement s, Rng shared)
-    {
-        _industryDir[s] = MainApproach(s, shared);
-        var r = new Rng(Rng.Mix(SeedHash, (ulong)s.Id + 0x57AD7_0031));
-        bool city = s.Type == SettlementType.City;
-        float pMin = city ? 50f : 40f, pMax = city ? 72f : 56f;
-        float lim = s.Radius - 6f;
-        float p1 = r.Range(0, MathF.Tau), p2 = r.Range(0, MathF.Tau), p3 = r.Range(0, MathF.Tau);
-        float a1 = r.Range(0.05f, 0.11f), a2 = r.Range(0.04f, 0.09f), a3 = r.Range(0.02f, 0.05f);
-        float Lim(Vector2 p)
-        {
-            var d = p - s.Pos; float th = MathF.Atan2(d.Y, d.X);
-            return lim * MathF.Min(1f, 0.88f + a1 * MathF.Sin(2 * th + p1) + a2 * MathF.Sin(3 * th + p2) + a3 * MathF.Sin(5 * th + p3));
-        }
-        var g = new TownGrid { MainW = city ? 10f : 8f, SideW = city ? 7f : 6f };
-        g.Inside = p => p.DistanceTo(s.Pos) <= Lim(p);
-        float[] Lines()
-        {
-            var l = new List<float> { 0 };
-            for (float x = 0; ;) { x += r.Range(pMin, pMax); if (x > lim) break; l.Add(x); }
-            for (float x = 0; ;) { x -= r.Range(pMin, pMax); if (x < -lim) break; l.Add(x); }
-            l.Sort(); return l.ToArray();
-        }
-        g.Xs = Lines(); g.Zs = Lines();
-        g.Cx = Array.IndexOf(g.Xs, 0f); g.Cz = Array.IndexOf(g.Zs, 0f);
-        Vector2 N(int i, int j) => s.Pos + new Vector2(g.Xs[i], g.Zs[j]);
-        bool Ok(Vector2 a, Vector2 b)
-        {
-            if (!g.Inside(a) || !g.Inside(b)) return false;
-            if (HasWater && (WaterDepth(a.X, a.Y) > 0.05f || WaterDepth(b.X, b.Y) > 0.05f || WaterDepth((a.X + b.X) / 2, (a.Y + b.Y) / 2) > 0.05f)) return false;
-            return MathF.Abs(Height(a.X, a.Y) - Height(b.X, b.Y)) / a.DistanceTo(b) <= 0.14f;
-        }
-        int nx = g.Xs.Length, nz = g.Zs.Length;
-        for (int j = 0; j < nz; j++)
-            for (int i = 0; i < nx; i++)
-            {
-                if (i + 1 < nx && Ok(N(i, j), N(i + 1, j))) g.Edges.Add((i, j, i + 1, j));
-                if (j + 1 < nz && Ok(N(i, j), N(i, j + 1))) g.Edges.Add((i, j, i, j + 1));
-            }
-        // Sackgassen und Lücken im Wohngebiet, ohne das Netz zu trennen; Hauptachsen bleiben
-        foreach (var e in g.Edges.OrderBy(e => e.Item1 * 131 + e.Item2 * 17 + e.Item3 * 7 + e.Item4).ToList())
-        {
-            if (e.Item2 == e.Item4 && e.Item2 == g.Cz || e.Item1 == e.Item3 && e.Item1 == g.Cx) continue;
-            var mid = (N(e.Item1, e.Item2) + N(e.Item3, e.Item4)) / 2;
-            if (mid.DistanceTo(s.Pos) < lim * 0.45f || !r.Chance(city ? 0.07 : 0.11)) continue;
-            g.Edges.Remove(e);
-            if (!Connected(g)) g.Edges.Add(e);
-        }
-        // nur das mit der Mitte verbundene Netz behalten
-        KeepCenterComponent(g);
-        // zusammenhängende Abschnitte je Linie als Straßen anlegen
-        for (int j = 0; j < nz; j++)
-            for (int i = 0; i < nx - 1;)
-            {
-                if (!g.Edges.Contains((i, j, i + 1, j))) { i++; continue; }
-                int k = i; while (k < nx - 1 && g.Edges.Contains((k, j, k + 1, j))) k++;
-                AddStreet(s, N(i, j), N(k, j), g.WidthX(j));
-                i = k;
-            }
-        for (int i = 0; i < nx; i++)
-            for (int j = 0; j < nz - 1;)
-            {
-                if (!g.Edges.Contains((i, j, i, j + 1))) { j++; continue; }
-                int k = j; while (k < nz - 1 && g.Edges.Contains((i, k, i, k + 1))) k++;
-                AddStreet(s, N(i, j), N(i, k), g.WidthZ(i));
-                j = k;
-            }
-        var ends = new List<Vector2>();
-        for (int j = 0; j < nz; j++)
-            for (int i = 0; i < nx; i++)
-            {
-                int deg = Degree(g, i, j);
-                if (deg > 0 && deg < 4) ends.Add(N(i, j));
-            }
-        if (ends.Count == 0) ends.Add(s.Pos);
-        TrimApproaches(s, lim, ends);
-        _grids[s] = g;
-    }
-
-    private static int Degree(TownGrid g, int i, int j) =>
-        (g.Edges.Contains((i, j, i + 1, j)) ? 1 : 0) + (g.Edges.Contains((i - 1, j, i, j)) ? 1 : 0) + (g.Edges.Contains((i, j, i, j + 1)) ? 1 : 0) + (g.Edges.Contains((i, j - 1, i, j)) ? 1 : 0);
-
-    private static HashSet<(int, int)> Reach(TownGrid g)
-    {
-        var seen = new HashSet<(int, int)>();
-        var q = new Queue<(int, int)>();
-        q.Enqueue((g.Cx, g.Cz)); seen.Add((g.Cx, g.Cz));
-        while (q.Count > 0)
-        {
-            var (i, j) = q.Dequeue();
-            foreach (var (a, b, ok) in new[] { (i + 1, j, g.Edges.Contains((i, j, i + 1, j))), (i - 1, j, g.Edges.Contains((i - 1, j, i, j))), (i, j + 1, g.Edges.Contains((i, j, i, j + 1))), (i, j - 1, g.Edges.Contains((i, j - 1, i, j))) })
-                if (ok && seen.Add((a, b))) q.Enqueue((a, b));
-        }
-        return seen;
-    }
-
-    private static bool Connected(TownGrid g)
-    {
-        var seen = Reach(g);
-        return g.Edges.All(e => seen.Contains((e.Item1, e.Item2)));
-    }
-
-    private static void KeepCenterComponent(TownGrid g)
-    {
-        var seen = Reach(g);
-        g.Edges.RemoveWhere(e => !seen.Contains((e.Item1, e.Item2)));
-    }
 
     // ------------------------------------------------------------------ Belegung Kleinstadt/Stadt
 
@@ -192,94 +69,7 @@ public sealed partial class WorldGen
     private bool LotFree(Settlement s, Rect2 lot) =>
         !Parcels.Any(p => p.Town == s && p.Rect.Grow(-0.05f).Intersects(lot)) && !Squares.Any(q => q.Town == s && q.Rect.Intersects(lot)) && !RectOnRoad(lot, 0.3f);
 
-    private void TownLayout31(Settlement s, Rng r, bool city)
-    {
-        var g = _grids[s];
-        var ind = _industryDir.TryGetValue(s, out var dI) ? dI : new Vector2(1, 0);
-        float lim = s.Radius - 6f;
-        var blocks = new List<(int i, int j, Rect2 rect, bool[] front, District d, float rel)>();
-        for (int i = 0; i < g.Xs.Length - 1; i++)
-            for (int j = 0; j < g.Zs.Length - 1; j++)
-            {
-                var front = new[]
-                {
-                    g.Edges.Contains((i, j, i + 1, j)),           // 0 Nord (-Z)
-                    g.Edges.Contains((i + 1, j, i + 1, j + 1)),   // 1 Ost (+X)
-                    g.Edges.Contains((i, j + 1, i + 1, j + 1)),   // 2 Süd (+Z)
-                    g.Edges.Contains((i, j, i, j + 1)),           // 3 West (-X)
-                };
-                if (!front.Any(f => f)) continue;
-                float x0 = g.Xs[i] + (front[3] ? g.WidthZ(i) / 2 + 2f : 1f), x1 = g.Xs[i + 1] - (front[1] ? g.WidthZ(i + 1) / 2 + 2f : 1f);
-                float z0 = g.Zs[j] + (front[0] ? g.WidthX(j) / 2 + 2f : 1f), z1 = g.Zs[j + 1] - (front[2] ? g.WidthX(j + 1) / 2 + 2f : 1f);
-                var rect = new Rect2(s.Pos + new Vector2(x0, z0), new Vector2(x1 - x0, z1 - z0));
-                var c = rect.GetCenter();
-                if (!g.Inside(c) || rect.Size.X < 14 || rect.Size.Y < 14) continue;
-                float rel = c.DistanceTo(s.Pos) / lim;
-                var dir = (c - s.Pos).Normalized();
-                District d = rel < (city ? 0.36f : 0.3f) ? District.Zentrum
-                    : dir.Dot(ind) > 0.55f && rel > 0.45f ? District.Industrie
-                    : rel < 0.58f && dir.Dot(ind) > 0.2f ? District.Gewerbe
-                    : District.Wohnen;
-                blocks.Add((i, j, rect, front, d, rel));
-            }
-        if (blocks.Count == 0) return;
-        // Marktplatz: Block an der Mittelkreuzung mit den meisten Straßenseiten
-        var center = blocks.Where(b => (b.i == g.Cx || b.i == g.Cx - 1) && (b.j == g.Cz || b.j == g.Cz - 1)).OrderByDescending(b => b.front.Count(f => f)).ThenBy(b => b.rect.GetCenter().DistanceTo(s.Pos)).FirstOrDefault();
-        if (center.rect.Size != Vector2.Zero)
-        {
-            var sz = new Vector2(MathF.Min(center.rect.Size.X, city ? 44f : 34f), MathF.Min(center.rect.Size.Y, city ? 44f : 34f));
-            // zur Kreuzung hin bündig, damit der Platz an den Hauptstraßen liegt
-            var corner = s.Pos;
-            var pos = new Vector2(corner.X >= center.rect.End.X - 1 ? center.rect.End.X - sz.X : center.rect.Position.X, corner.Y >= center.rect.End.Y - 1 ? center.rect.End.Y - sz.Y : center.rect.Position.Y);
-            var sq = new Rect2(pos, sz);
-            Squares.Add(new TownSquare { Town = s, Rect = sq, Kind = SquareKind.Marktplatz });
-        }
-        bool church = r.Chance(city ? 0.7 : 0.85), market = r.Chance(city ? 0.95 : 0.8);
-        // Zentrum zuerst (Kirche am Markt, Supermarkt), dann Gewerbe, Industrie, Wohnen
-        foreach (var bl in blocks.OrderBy(b => b.d == District.Zentrum ? 0 : b.d == District.Gewerbe ? 1 : b.d == District.Industrie ? 2 : 3).ThenBy(b => b.rel))
-        {
-            if (bl.i == center.i && bl.j == center.j)
-            {
-                // Rest des Marktblocks: Läden an den übrigen Straßenseiten
-                PerimeterLots(s, r, bl.rect, bl.front, District.Zentrum, city);
-                continue;
-            }
-            if (r.Chance(city ? 0.03 : 0.06) && bl.d == District.Wohnen) continue;   // Brache, Park
-            switch (bl.d)
-            {
-                case District.Zentrum:
-                    if (church && ChurchOnMarket(s, r, bl.rect, bl.front)) church = false;
-                    else if (market && Supermarket(s, r, bl.rect, bl.front)) market = false;
-                    if (city) CityBlocks31(s, r, bl.rect, bl.front, bl.rel);
-                    else PerimeterLots(s, r, bl.rect, bl.front, District.Zentrum, city);
-                    break;
-                case District.Gewerbe:
-                    if (market && Supermarket(s, r, bl.rect, bl.front)) market = false;
-                    PerimeterLots(s, r, bl.rect, bl.front, District.Gewerbe, city);
-                    break;
-                case District.Industrie:
-                    IndustryYard(s, r, bl.rect, bl.front);
-                    break;
-                default:
-                    PerimeterLots(s, r, bl.rect, bl.front, District.Wohnen, city);
-                    break;
-            }
-        }
-    }
-
     private static Vector2 SideOut(int side) => side switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
-
-    /// <summary>Rechteck an einer Blockseite: Breite entlang der Seite ab Position t, Tiefe ins Blockinnere.</summary>
-    private static Rect2 AlongSide(Rect2 blk, int side, float t, float w, float depth)
-    {
-        return side switch
-        {
-            0 => new Rect2(blk.Position.X + t, blk.Position.Y, w, depth),
-            2 => new Rect2(blk.Position.X + t, blk.End.Y - depth, w, depth),
-            3 => new Rect2(blk.Position.X, blk.Position.Y + t, depth, w),
-            _ => new Rect2(blk.End.X - depth, blk.Position.Y + t, depth, w),
-        };
-    }
 
     /// <summary>Gebäuderechteck im Grundstück: Front an der Straßenseite mit Abstand, seitlich ab Position a.</summary>
     private static Rect2 InLot(Rect2 lot, int side, float setback, float a, float w, float d)
@@ -301,41 +91,6 @@ public sealed partial class WorldGen
         b.District = d; b.DoorSide = doorSide;
         s.Buildings.Add(b);
         return b;
-    }
-
-    /// <summary>Grundstücke rund um einen Block, je Straßenseite eine Reihe (Ecken: längere Seite zuerst).</summary>
-    private void PerimeterLots(Settlement s, Rng r, Rect2 blk, bool[] front, District d, bool city)
-    {
-        var sides = Enumerable.Range(0, 4).Where(k => front[k]).OrderByDescending(k => k is 0 or 2 ? blk.Size.X : blk.Size.Y).ToList();
-        foreach (int side in sides)
-        {
-            bool alongX = side is 0 or 2;
-            float len = alongX ? blk.Size.X : blk.Size.Y, across = alongX ? blk.Size.Y : blk.Size.X;
-            bool opposite = front[(side + 2) % 4];
-            float depthMax = d switch { District.Zentrum => 22f, District.Gewerbe => 30f, _ => city ? 28f : 34f };
-            float depth = MathF.Min(depthMax, opposite ? across / 2 : across);
-            if (depth < 12f) continue;
-            for (float t = 0; t < len - 8f;)
-            {
-                float w = d switch
-                {
-                    District.Zentrum => r.Range(10f, 15f),
-                    District.Gewerbe => r.Range(20f, 28f),
-                    _ => city ? r.Range(13f, 17f) : r.Range(14f, 20f),
-                };
-                if (t + w > len) w = len - t;
-                if (len - t - w < 8f) w = len - t;   // kein Reststreifen
-                var lot = AlongSide(blk, side, t, w, depth);
-                t += w;
-                if (!LotFree(s, lot)) continue;
-                switch (d)
-                {
-                    case District.Zentrum: ShopLot(s, r, lot, side); break;
-                    case District.Gewerbe: WorkshopLot(s, r, lot, side); break;
-                    default: HomeLot(s, r, lot, side, city ? 0.35 : 0.45, false); break;
-                }
-            }
-        }
     }
 
     /// <summary>Wohngrundstück: Haus mit Vorgarten, Garten hinten, Einfahrt seitlich, Garage bei einem Teil der Häuser.</summary>
@@ -402,95 +157,6 @@ public sealed partial class WorldGen
         var p = AddParcel(s, b, lot, LotUse.Werkstatt);
         p.Front = FenceKind.Maschendraht; p.FrontLow = false; p.Back = FenceKind.Maschendraht;
         Squares.Add(new TownSquare { Town = s, Rect = InLot(lot, side, 1f, 1f, lotW - 2f, MathF.Max(4f, lotD - d - 4f)), Kind = SquareKind.Werkhof });
-    }
-
-    private bool Supermarket(Settlement s, Rng r, Rect2 blk, bool[] front)
-    {
-        int side = Enumerable.Range(0, 4).Where(k => front[k]).OrderByDescending(k => k is 0 or 2 ? blk.Size.X : blk.Size.Y).FirstOrDefault(-1);
-        if (side < 0) return false;
-        bool alongX = side is 0 or 2;
-        float len = alongX ? blk.Size.X : blk.Size.Y, across = alongX ? blk.Size.Y : blk.Size.X;
-        if (len < 34f || across < 40f) return false;
-        float w = MathF.Min(len - 4f, r.Range(26f, 36f)), d = r.Range(20f, 26f);
-        float park = MathF.Min(across - d - 2f, r.Range(16f, 22f));
-        if (park < 14f) return false;
-        var lot = AlongSide(blk, side, (len - w - 4f) / 2, w + 4f, d + park + 2f);
-        if (!LotFree(s, lot)) return false;
-        var rect = InLot(lot, side, park + 1f, 2f, w, d);
-        var b = PlaceRect(s, BuildingKind.Shop, rect, 6.2f, r, District.Zentrum, true, side);
-        if (b == null) return false;
-        var p = AddParcel(s, b, lot, LotUse.Supermarkt);
-        p.Front = null; p.Back = FenceKind.Maschendraht;
-        Squares.Add(new TownSquare { Town = s, Rect = InLot(lot, side, 0f, 0f, w + 4f, park), Kind = SquareKind.Parkplatz });
-        return true;
-    }
-
-    private bool ChurchOnMarket(Settlement s, Rng r, Rect2 blk, bool[] front)
-    {
-        var sq = Squares.FirstOrDefault(q => q.Town == s && q.Kind == SquareKind.Marktplatz);
-        if (sq == null) return false;
-        // Front zur Straßenseite, die dem Markt am nächsten liegt
-        int side = Enumerable.Range(0, 4).Where(k => front[k]).OrderBy(k => (blk.GetCenter() + SideOut(k) * 10f).DistanceTo(sq.Rect.GetCenter())).FirstOrDefault(-1);
-        if (side < 0) return false;
-        bool alongX = side is 0 or 2;
-        float len = alongX ? blk.Size.X : blk.Size.Y, across = alongX ? blk.Size.Y : blk.Size.X;
-        float w = r.Range(12f, 16f), d = r.Range(24f, 30f);
-        if (len < w + 8f || across < d + 6f) return false;
-        var lot = AlongSide(blk, side, (len - w - 8f) / 2, w + 8f, d + 6f);
-        if (!LotFree(s, lot)) return false;
-        var b = PlaceRect(s, BuildingKind.Church, InLot(lot, side, 2f, 4f, w, d), 9f, r, District.Zentrum, true, side);
-        if (b == null) return false;
-        var p = AddParcel(s, b, lot, LotUse.Kirche);
-        p.Front = null; p.Back = FenceKind.Maschendraht;
-        return true;
-    }
-
-    private void CityBlocks31(Settlement s, Rng r, Rect2 blk, bool[] front, float rel)
-    {
-        // Stadtkern: geschlossene Blockrandbebauung entlang der Straßenseiten, Innenhof frei
-        foreach (int side in Enumerable.Range(0, 4).Where(k => front[k]))
-        {
-            bool alongX = side is 0 or 2;
-            float len = alongX ? blk.Size.X : blk.Size.Y;
-            for (float t = 0; t < len - 8f;)
-            {
-                float w = MathF.Min(r.Range(12f, 20f), len - t);
-                if (len - t - w < 8f) w = len - t;
-                var lot = AlongSide(blk, side, t, w, MathF.Min(16f, (alongX ? blk.Size.Y : blk.Size.X) / 2));
-                t += w;
-                if (!LotFree(s, lot)) continue;
-                float cf = 1f - Math.Clamp(rel, 0, 1);
-                float h = (14f + 28f * (0.25f + 0.75f * cf)) * r.Range(0.55f, 1.1f);
-                var b = PlaceRect(s, BuildingKind.CityBlock, lot.Grow(-0.8f), MathF.Round(h / 3.1f) * 3.1f, r, rel < 0.4f ? District.Zentrum : District.Gewerbe, false, side);
-                if (b == null) continue;
-                b.Ruined = r.Chance(0.55);
-                var p = AddParcel(s, b, lot, LotUse.Laden); p.Front = null; p.Back = FenceKind.Bretterzaun;
-            }
-        }
-    }
-
-    private void IndustryYard(Settlement s, Rng r, Rect2 blk, bool[] front)
-    {
-        int side = Enumerable.Range(0, 4).Where(k => front[k]).OrderByDescending(k => k is 0 or 2 ? blk.Size.X : blk.Size.Y).FirstOrDefault(-1);
-        if (side < 0) return;
-        var lot = blk.Grow(-0.5f);
-        if (!LotFree(s, lot)) return;
-        bool alongX = side is 0 or 2;
-        float len = alongX ? lot.Size.X : lot.Size.Y, across = alongX ? lot.Size.Y : lot.Size.X;
-        int halls = len > 50f && r.Chance(0.5) ? 2 : 1;
-        Building first = null;
-        for (int k = 0; k < halls; k++)
-        {
-            float seg = len / halls;
-            float w = MathF.Min(seg - 6f, r.Range(16f, 26f)), d = MathF.Min(across - 14f, r.Range(12f, 18f));
-            if (w < 10f || d < 10f) continue;
-            var kind = r.Chance(0.7) ? BuildingKind.Warehouse : BuildingKind.Workshop;
-            var b = PlaceRect(s, kind, InLot(lot, side, across - d - 2f, seg * k + (seg - w) / 2, w, d), kind == BuildingKind.Warehouse ? r.Range(6.5f, 8f) : 4.6f, r, District.Industrie, true, side);
-            if (b == null) continue;
-            if (first == null) { first = b; var p = AddParcel(s, b, lot, LotUse.Industrie); p.Front = r.Chance(0.5) ? FenceKind.Bauzaun : FenceKind.Maschendraht; p.FrontLow = false; p.Back = FenceKind.Maschendraht; }
-            else { b.Lot = lot; Parcels.Last(q => q.Building == first).Extra.Add(b); }
-        }
-        if (first != null) Squares.Add(new TownSquare { Town = s, Rect = InLot(lot, side, 1f, 2f, len - 4f, MathF.Max(6f, across - 20f)), Kind = SquareKind.Werkhof });
     }
 
     // ------------------------------------------------------------------ Dörfer, Weiler, Einzellagen
@@ -748,6 +414,25 @@ public sealed partial class WorldGen
             }
             foreach (var gp in gaps) allGaps.Add(gp);
         }
+        // Friedhof: Gitterzaun ringsum, Spielplatz: niedriger Lattenzaun; je ein Tor in der Mitte der Seite zur nächsten Straße
+        foreach (var g in Greens)
+        {
+            if (g.Kind == GreenKind.Park) continue;
+            var kind = g.Kind == GreenKind.Friedhof ? FenceKind.Gitter : FenceKind.Lattenzaun;
+            var rc = g.Rect;
+            int gx0 = (int)MathF.Floor(rc.Position.X), gx1 = (int)MathF.Floor(rc.End.X), gz0 = (int)MathF.Floor(rc.Position.Y), gz1 = (int)MathF.Floor(rc.End.Y);
+            DistanceToRoad(rc.GetCenter(), out _);
+            var gate = new Rect2(rc.GetCenter() - new Vector2(2f, 2f), new Vector2(4f, 4f));
+            for (int x = gx0; x <= gx1; x++) for (int z = gz0; z <= gz1; z++)
+            {
+                if (x != gx0 && x != gx1 && z != gz0 && z != gz1) continue;
+                var cc = new Vector2(x + 0.5f, z + 0.5f);
+                bool midX = MathF.Abs(cc.X - rc.GetCenter().X) < 1.6f, midZ = MathF.Abs(cc.Y - rc.GetCenter().Y) < 1.6f;
+                if (midX || midZ) continue;   // Tore an allen vier Seiten
+                if (blocked.Hit(cc) || RectOnRoad(new Rect2(cc - new Vector2(0.5f, 0.5f), Vector2.One), 0.2f) || !used.Add((x, z))) continue;
+                FenceCells.Add(new FenceCell { Town = g.Town, X = x, Z = z, AlongZ = x == gx0 || x == gx1, Kind = kind, Low = g.Kind == GreenKind.Spielplatz, Y = Height(cc.X, cc.Y) });
+            }
+        }
         foreach (var p in Parcels)
         {
             var b = p.Building;
@@ -814,10 +499,11 @@ public sealed partial class WorldGen
         FenceKind.Bretterzaun => low ? "btz_4_m" : "btz_8_m",
         FenceKind.Koppelzaun => "kop_2_0",
         FenceKind.Bauzaun => "bz_m",
+        FenceKind.Gitter => "gi_6_m",
         _ => "md_m",
     };
 
-    public static BMat FenceMat(FenceKind k) => k is FenceKind.Maschendraht or FenceKind.Bauzaun ? BMat.Stahl : BMat.Holz;
+    public static BMat FenceMat(FenceKind k) => k is FenceKind.Maschendraht or FenceKind.Bauzaun or FenceKind.Gitter ? BMat.Stahl : BMat.Holz;
 
     /// <summary>Für Prüfungen: schneidet eine befestigte Fahrbahn das Rechteck?</summary>
     public bool LotOnRoad(Rect2 r, float margin) => RectOnRoad(r, margin);
@@ -827,6 +513,6 @@ public sealed partial class WorldGen
     {
         int homes = Parcels.Count(p => p.Use == LotUse.Wohnen), gar = Parcels.Count(p => p.Use == LotUse.Wohnen && p.Building.GarageSide >= 0);
         Log.AppendLine($"Stadtbild (ls-gen-3.1): {Parcels.Count} Grundstücke ({homes} Wohnen, {gar} mit Garage), {FenceCells.Count} Zaunzellen, Plätze: "
-            + string.Join(", ", Squares.GroupBy(q => q.Kind).Select(g => $"{g.Key} {g.Count()}")));
+            + string.Join(", ", Squares.GroupBy(q => q.Kind).Select(g => $"{g.Key} {g.Count()}")) + $", Kreisverkehre {Roundabouts.Count}, Grün: " + string.Join(", ", Greens.GroupBy(q => q.Kind).Select(g => $"{g.Key} {g.Count()}")));
     }
 }
