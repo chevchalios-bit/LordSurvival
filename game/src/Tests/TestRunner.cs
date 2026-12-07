@@ -81,6 +81,7 @@ public static class TestRunner
         Run(RebarTest);
         Run(SplinterTest);
         Run(FreeStandingTest);
+        Run(FractureBudgetTest);
         Run(TerrainInHousesTest);
         Run(EquipTest);
         Run(DamageStageTest);
@@ -1223,8 +1224,65 @@ public static class TestRunner
                 Fracture.Replace(bb, 0, fb, new Vector3(0, 0.5f, 0), stage, seed * 13 + stage, Colors.White, Fracture.Break.Beton);
                 plain += bb.U2.Count(u => u.Y < -0.5f);
             }
+        // Code-QS 0.42 P1: gedrehte Kästen, flache Wände und Formblöcke mit Rot4 – kein Stab-Eckpunkt mehr als 2 mm außerhalb
+        int rotCases = 0, rotRods = 0, rotOut = 0;
+        var cases = new List<Func<Fracture.Field>>
+        {
+            () => Fracture.ForBox(new Vector3(3, 1, 2), new Vector3(1, 1, 1), new Basis(Vector3.Up, 0.52f)),
+            () => Fracture.ForBox(new Vector3(-2, 1.5f, 4), new Vector3(2.4f, 0.3f, 1.2f), new Basis(Vector3.Up, 1.1f) * new Basis(Vector3.Back, 0.21f)),
+            () => Fracture.ForBox(new Vector3(0, 1.5f, -3), new Vector3(3f, 3f, 0.2f), Basis.Identity),
+            () => Fracture.ForBox(new Vector3(1, 1.5f, 1), new Vector3(0.2f, 3f, 2.5f), new Basis(Vector3.Up, -0.8f)),
+        };
+        for (int sh = 0; sh < Blocks.Count; sh += 7)
+        {
+            if (!Blocks.CraterOk(sh)) continue;
+            int shape = sh;
+            for (int r4 = 0; r4 < 64; r4 += 21) { int rr = r4; cases.Add(() => Fracture.ForShape(shape, new Vector3(5, 0, 5), rr)); }
+        }
+        foreach (var mk in cases)
+            for (int stage = 3; stage <= 4; stage++)
+                for (int seed = 1; seed <= 3; seed++)
+                {
+                    var f = mk();
+                    var c = (f.Min + f.Max) * 0.5f;
+                    var b = new MeshBuilder();
+                    Fracture.DebugRebar = 0;
+                    Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, Colors.White, Fracture.Break.Stahlbeton);
+                    rotCases++; rotRods += Fracture.DebugRebar;
+                    for (int i = 0; i < b.V.Count; i++) if (b.U2[i].Y < -0.5f && f.ShapeSdf(b.V[i]) > 0.002f) rotOut++;
+                }
+        Check("Stahlbeton: Stäbe in Teil-Lage, nicht außerhalb (gedreht, Wand, Formblöcke)", rotOut == 0 && rotRods > 0,
+            $"{rotCases} Netze, Stabstücke {rotRods}, Eckpunkte mehr als 2 mm außerhalb {rotOut}");
         Check("Stahlbeton: Bewehrung im Ausbruch", withRebar * 2 >= fields && outside == 0 && notMarked == 0 && plain == 0 && loose == 0,
             $"{fields} Blöcke Stufe 3–4, mit Stäben {withRebar}, Stabstücke {segs}, außerhalb der Form {outside}, ohne Stahlmarke {notMarked}, Stäbe in reinem Beton {plain}, frei in der Luft {loose}");
+    }
+
+    private static void FractureBudgetTest()
+    {
+        // Liste P (Leistung): Dreiecke je Stufe und Baustoff samt Stäben und Splittern, Bauzeit je Netz (Hintergrund-Thread), bezogen auf PERF-03
+        var sb = new System.Text.StringBuilder();
+        int worst = 0;
+        foreach (var kind in new[] { Fracture.Break.Holz, Fracture.Break.Ziegel, Fracture.Break.Beton, Fracture.Break.Stahlbeton })
+        {
+            sb.Append(kind).Append(':');
+            for (int stage = 1; stage <= 4; stage++)
+            {
+                long sum = 0; int max = 0, extra = 0; var sw = System.Diagnostics.Stopwatch.StartNew();
+                for (int seed = 1; seed <= 12; seed++)
+                {
+                    var f = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
+                    var b = new MeshBuilder();
+                    Fracture.DebugSplinters = 0; Fracture.DebugRebar = 0;
+                    Fracture.Replace(b, 0, f, new Vector3(0, 0.5f, 0), stage, seed * 5 + stage, Colors.White, kind);
+                    int t = b.V.Count / 3; sum += t; max = Math.Max(max, t);
+                    extra += Fracture.DebugSplinters * 4 + (kind == Fracture.Break.Stahlbeton && stage >= 2 ? Fracture.DebugRebar * 8 : 0);
+                }
+                worst = Math.Max(worst, max);
+                sb.Append($" S{stage} Ø {sum / 12} / max {max} (Stäbe+Splitter Ø {extra / 12}, {sw.Elapsed.TotalMilliseconds / 12:0} ms)");
+            }
+            sb.Append("; ");
+        }
+        Check("Bruch: Dreiecke je Stufe im Budget (≤ 8.000 + 1.280 Stäbe)", worst <= BlockBreak.MaxTris + 1280, sb.ToString());
     }
 
     private static void FreeStandingTest()

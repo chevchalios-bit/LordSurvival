@@ -813,7 +813,13 @@ public static class Fracture
     {
         int segs = 0;
         var rust = new Color(0.33f, 0.2f, 0.13f, 1f);
-        var mn = f.Min; var mx = f.Max;
+        // Teil-Lage (Code-QS 0.42 P1): gedrehte Kästen bekommen die Stäbe entlang ihrer eigenen Achsen; Formblöcke drehen in 90°-Schritten
+        // und liegen achsparallel, dort gilt die Hülle f.Min/f.Max. Alles unten rechnet in Teilkoordinaten, W/D bilden in die Welt ab.
+        var R = Basis.Identity; var O = Vector3.Zero; var mn = f.Min; var mx = f.Max;
+        if (f.Parts.Count == 1 && f.Parts[0].IsBox) { R = f.Parts[0].InvRot.Transposed(); O = f.Parts[0].C; mn = -f.Parts[0].H; mx = f.Parts[0].H; }
+        Vector3 W(Vector3 l) => O + R * l;
+        Vector3 D(Vector3 l) => R * l;
+        bool Inside(Vector3 q) => f.ShapeSdf(q) < -(RebarHalf * 1.5f);   // ganzer Stabquerschnitt in der Form
         bool Exposed(Vector3 q) => f.ShapeSdf(q) < -RebarCover * 0.5f && !f.Kept(q);   // Beton weg: Krater oder ohne Halt abgefallen
         void Rod(Vector3 a, Vector3 c)
         {
@@ -845,36 +851,42 @@ public static class Fracture
                     var basePt = o1 * c1 + o2 * c2;
                     // nach innen (zur Blockmitte) für jede nahe Außenfläche: freiliegende Stäbe liegen auf dem Bruch auf, kein Korb in der Luft
                     // (Bau/Welt-QS R43 P1: „Gitterkäfig vor dem Block“)
-                    var mid = (mn + mx) * 0.5f;
                     Vector3 in1 = MathF.Abs(c1 - mn.Dot(o1) - RebarCover) < 1e-3f ? o1 : MathF.Abs(mx.Dot(o1) - c1 - RebarCover) < 1e-3f ? -o1 : Vector3.Zero;
                     Vector3 in2 = MathF.Abs(c2 - mn.Dot(o2) - RebarCover) < 1e-3f ? o2 : MathF.Abs(mx.Dot(o2) - c2 - RebarCover) < 1e-3f ? -o2 : Vector3.Zero;
+                    var win1 = D(in1); var win2 = D(in2);
                     bool Backed(Vector3 q)
                     {
                         for (float k = 0.03f; k <= 0.15f; k += 0.04f)
-                            if (in1 != Vector3.Zero && f.Kept(q + in1 * k) || in2 != Vector3.Zero && f.Kept(q + in2 * k)) return true;
+                            if (in1 != Vector3.Zero && f.Kept(q + win1 * k) || in2 != Vector3.Zero && f.Kept(q + win2 * k)) return true;
                         return false;
                     }
+                    Vector3 Pt(float t) => W(basePt + ax * t);
+                    var wax = D(ax);
                     float run = float.NaN;
                     for (float t = a0 + RebarCover; t <= a1 - RebarCover + 1e-4f; t += 0.025f)
                     {
-                        bool ex = Exposed(basePt + ax * t) && Backed(basePt + ax * t);
+                        bool ex = Exposed(Pt(t)) && Backed(Pt(t));
                         if (ex && float.IsNaN(run)) run = t;
                         if ((!ex || t + 0.025f > a1 - RebarCover + 1e-4f) && !float.IsNaN(run))
                         {
                             float end = ex ? t : t - 0.025f;
                             // mindestens ein Ende steckt im Beton (Bau/Welt-QS: kein Stab frei in der Luft)
                             float t0 = MathF.Max(a0 + RebarCover, run - 0.03f), t1 = MathF.Min(a1 - RebarCover, end + 0.03f);
-                            bool anchored = f.Kept(basePt + ax * (t0 - 0.01f)) || f.Kept(basePt + ax * (t1 + 0.01f)) || f.Kept(basePt + ax * (t0 + 0.005f)) || f.Kept(basePt + ax * (t1 - 0.005f));
-                            if (end - run >= 0.04f && anchored && segs + 3 <= maxSegs)
+                            // Verlängerung in den Beton an der Hülle kappen (Formblöcke mit Schrägen)
+                            while (t0 < run && !Inside(Pt(t0))) t0 += 0.005f;
+                            while (t1 > end && !Inside(Pt(t1))) t1 -= 0.005f;
+                            bool anchored = f.Kept(Pt(t0 - 0.01f)) || f.Kept(Pt(t1 + 0.01f)) || f.Kept(Pt(t0 + 0.005f)) || f.Kept(Pt(t1 - 0.005f));
+                            bool inside = Inside(Pt(t0)) && Inside(Pt(t1)) && Inside(Pt((t0 + t1) * 0.5f));
+                            if (end - run >= 0.04f && anchored && inside && segs + 3 <= maxSegs)
                             {
-                                var pa = basePt + ax * t0; var pb = basePt + ax * t1;
+                                var pa = Pt(t0); var pb = Pt(t1);
                                 Rod(pa, pb);
                                 // freies Ende abgerissen und nach außen verbogen (QS: „verbogene oder abgerissene Enden“), nur innerhalb der Hülle
-                                var outw = -(in1 + in2).Normalized();
-                                bool k0 = f.Kept(pa - ax * 0.01f) || f.Kept(pa + ax * 0.005f), k1 = f.Kept(pb + ax * 0.01f) || f.Kept(pb - ax * 0.005f);
+                                var outw = -D((in1 + in2).Normalized());
+                                bool k0 = f.Kept(pa - wax * 0.01f) || f.Kept(pa + wax * 0.005f), k1 = f.Kept(pb + wax * 0.01f) || f.Kept(pb - wax * 0.005f);
                                 float bend = 0.035f + 0.03f * (MathF.Abs(MathF.Sin(c1 * 37.1f + c2 * 11.3f + t0 * 5.7f)));
-                                if (!k0 && f.ShapeSdf(pa - ax * bend + outw * bend * 0.6f) < -0.01f) Rod(pa, pa - ax * bend + outw * bend * 0.6f);
-                                if (!k1 && f.ShapeSdf(pb + ax * bend + outw * bend * 0.6f) < -0.01f) Rod(pb, pb + ax * bend + outw * bend * 0.6f);
+                                if (!k0 && Inside(pa - wax * bend + outw * bend * 0.6f)) Rod(pa, pa - wax * bend + outw * bend * 0.6f);
+                                if (!k1 && Inside(pb + wax * bend + outw * bend * 0.6f)) Rod(pb, pb + wax * bend + outw * bend * 0.6f);
                             }
                             run = float.NaN;
                         }
