@@ -1,6 +1,6 @@
 # QS-Prüflisten (Selbstprüfung vor Abgabe)
 
-Stand: 6.12.2026, 18:05 Uhr, ergänzt 18:08 (Bild-QS), 18:40 (H Audio), 19:15 (Abschnitt 0 QS-Aufbau), 21:10 (M Maßstab), 7.12. 05:56 (P Leistung). Gilt für alle Rollen.
+Stand: 6.12.2026, 18:05 Uhr, ergänzt 18:08 (Bild-QS), 18:40 (H Audio), 19:15 (Abschnitt 0 QS-Aufbau), 21:10 (M Maßstab), 7.12. 05:56 (P Leistung), 07:34 (A Referenz 7 Days). Gilt für alle Rollen.
 
 **Regel:**
 - Jede Abgabe enthält diese Liste, abgehakt als `[x]` oder mit Begründung als `[–]`.
@@ -55,6 +55,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Gesamtbild **und** Nahaufnahmen der kritischen Stellen.
 - [ ] Bildfüllend, nichts angeschnitten, hell genug.
 - [ ] Es gibt ein Referenzfoto, verlinkt (echte Vorlage), und wir haben es daneben verglichen.
+- [ ] **Referenz 7 Days to Die (Lord 7.12. 08:32 Berlin, Pflicht bei jeder Optik-Abgabe):** QS_CHECK nennt die Referenz (Pfad oder Link zu Lords Referenzbildern beim TA bzw. konzeptgrafiken/referenz_lord, oder selbst gesuchte 7-Days-Bilder/Videos mit Quelle). Ist unklar, wie etwas aussehen soll, sucht der Lieferant selbst nach 7-Days-Referenzen. Ziel: „in diese Richtung, nur noch realistischer“. Nur Vergleich, nichts übernehmen (keine 7-Days-Texturen/Modelle). Fehlt die Referenz: UNGEPRÜFT zurück.
 - [ ] Nichts ist zu dunkel: Schattenseiten nicht schwarz, Himmelslicht vorhanden.
 - [ ] Schattenseite hat mindestens etwa 35 % der Helligkeit der Lichtseite (gemessen).
 - [ ] Gleiche Teile zeigen in allen Ansichten dieselbe Farbe und dasselbe Material.
