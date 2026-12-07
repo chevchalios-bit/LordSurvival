@@ -133,10 +133,10 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 |---|---|---|---|
 | M-01 | P1 | Geduckt 1,15 m: Spieler passt nicht durch einen 1-Block-Spalt, im Vorbild schon. Soll ≤ 0,95 m, Augenhöhe geduckt etwa 0,80 m. | Spiel-Thread |
 | M-02 | P2 | Frauen-Zombies aufrecht 1,45 bis 1,59 m, also 0,81 bis 0,88 × Spieler. Vorbild-Untergrenze 0,90. Soll ≥ 1,62 m. | Spiel-Thread (zombies.json), Animation |
-| M-03 | P1 | Alter Hausgenerator: Geschoss 3,10 m, Tür 1,30 × 2,25, Wand 0,30, nicht im 1-m-Raster. Entfällt, sobald POIs aus Blöcken (PR #18) die alten Häuser ersetzen. | POI-Designer, Spiel-Thread |
+| M-03 | P1 (nur noch übrige Gebäudearten; Hütte/Wohnhaus/Tankstelle aus Blöcken, poi-v1-r2) | Alter Hausgenerator: Geschoss 3,10 m, Tür 1,30 × 2,25, Wand 0,30, nicht im 1-m-Raster. Entfällt, sobald POIs aus Blöcken (PR #18) die alten Häuser ersetzen. | POI-Designer, Spiel-Thread |
 | M-04 | P1 | Form „tuer“ (Türrahmen) hat in jedem Feld einen Sturz bei 0,88 m. Gestapelt (Starthaus, Main.cs:389) bleibt nur 0,88 m Durchgang. Soll: Türrahmen unten ohne Sturz, oben mit Sturz, lichte Höhe ≥ 1,875 m. | Block-Designer, Spiel-Thread |
 | M-05 | P2 | Türöffnungen ½ Block (to_4_*) sind 0,50 m breit und damit nicht begehbar. Im Formenmenü so kennzeichnen. | Block-Designer |
-| M-06 | P2 | POI-Fenster mit Brüstung 0,5 m wirken neben dem Spieler niedrig. Wohnhaus üblich 0,9 bis 1,0 m. | POI-Designer |
+| M-06 | erledigt | POI-Fenster Brüstung 1,0 / Sturz 2,0 (poi-v1-r2). | POI-Designer |
 | M-07 | erledigt | Fab-Werkbänke jetzt 0,85 / 0,89 (×1,10 / ×1,08). | Asset-Verteiler |
 | M-08 | P2 | Fab-Sofa 0,55 m tief, Fab-Bank 0,29 m tief: zu flach zum Sitzen. | Asset-Verteiler, Sitzmöbel |
 | M-09 | erledigt (Einschränkung) | Fab-Kamin 2: 1,78 × 3,86 × 2,65, höher als ein 3-m-Geschoss → nur Deko im Freien oder in Hallen, im Katalog vermerkt (Ober-QS 6.12. 22:59). | Asset-Verteiler |
@@ -164,6 +164,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-31 | erledigt / P2 | M4 Modular als Kurzlauf-AR geführt (Upper 0,182, Lauf vor Upper 0,185, Magazin 0,140); P2 Benennung eher 8,5″ als 7,5″ (Laufverlängerung ≈25 mm im Upper). | Waffen-Umwandlung |
 | M-32 | erledigt | FAL (Gesamt −0,6 %, Höhe 0,220, Lauf-Näherung nicht bewertet), MP5A5 „Schaft (Mod-Stellung)“. | Waffen-Umwandlung |
 | M-33 | erledigt / P2 | Mossberg 590 18,5″ ×0,9212: Abzug–Mündung 0,660/0,651 (+1,4 %), gesamt +3,5 %; Schaft_Standard = „Mod-Schaft (lang, LOP ≈14,9″)“ (+7,4 %), P2 Echtschaft. | Waffen-Umwandlung |
+| M-34 | P2 | POI-Fassadenbilder poi-v1-r2: Maßstabsfigur steht vor dem Sockel statt in der Fassadenebene (wirkt ≈15 % zu groß); Maße selbst ok. | POI-Designer |
 
 ## 6. Werkzeug
 
