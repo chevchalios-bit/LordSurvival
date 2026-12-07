@@ -4,6 +4,8 @@ Status: geplant · in Arbeit · in Prüfung · freigegeben · blockiert
 
 Freigabe erst, wenn alle Rollen in „Abnahme durch“ abgenommen haben (Master v17, 13e); der Controller gibt frei. Sichtbare Änderungen brauchen zusätzlich den Darstellungstest am Referenz-PC.
 
+Erledigte und überholte Aufgaben stehen in `docs/archiv/BOARD_erledigt.md`.
+
 | ID | Aufgabe | Prio | Verantwortlich | Abnahme durch (13e) | Status | Abhängigkeit | Nachweis | Nächster Schritt |
 |---|---|---|---|---|---|---|---|---|
 | M1-01 | Weltgenerator mit Seed, Siedlungen, Straßen | P1 | Programmierer Welt | Controller/QS | in Prüfung | – | Tests 1–4 bestanden | Darstellungstest am PC |
@@ -48,7 +50,6 @@ Freigabe erst, wenn alle Rollen in „Abnahme durch“ abgenommen haben (Master 
 | M2-08 | Speicherstand: Schäden, Türen, Zugänge, Strom, Grabungen | P0 | Programmierer Speichern | Controller/QS + Beta-Tester | in Prüfung | – | Rauchtest: nach Laden identisch | – |
 | M2-09 | Zombies in Bunkern (Stufe 3 „mittlere Gegnerdichte“) | P1 | Programmierer KI | Controller/QS + Beta-Tester | in Prüfung | – | Test Bunkerzombies: 15/15 Anlagen erreicht, Sperre hält 4/4 | Beta am PC: Kampf in engen Gängen |
 | M2-10 | Stollen am Hang als Zugang (Betonblock, Stahltür, Schacht) | P2 | Designer | Controller/QS + Game Designer + Beta-Tester | in Prüfung | – | Rauchtest: Tür auf, Leiter runter, im Bunker | zweiter Ausgang Stufe 2 später |
-| M2-11 | Echte Voxel-Bearbeitung statt Bauteil-Modell | P2 | Direktor | Controller/QS + Beta-Tester | überholt | Entscheidung Lord | – | aufgegangen in M2-27 Blockwelt (Lord 6.12.) |
 | M2-13 | Aufträge am Aushang (Kap. 09): Suche, Räumen, Bergen, Strom; eigene Auftraggeber und Texte; Ziel mit Richtung/Entfernung; Rückkehr, Belohnungswahl, Aufgeben = Fehlschlag; gespeichert | P1 | Designer + Autor + Programmierer | Controller/QS + Game Designer + Beta-Tester | in Prüfung | M2-03, M2-09 | Test Aufträge über 5 Seeds (79 Aushänge, 237 Aufträge), Rauchtest Bergung komplett + nach Laden gleich | Beta am PC: Texte verständlich? |
 | M2-15 | Aufträge an vielen Gebäudearten (Hütte, Wohnhaus, Hof, Scheune, Laden, Werkstatt, Kirche, Feuerwache, Raststätte, Häuserblock) mit Schwierigkeit Stufe 1–6: Wächterzahl 3/5/8/12/18/26, Zähigkeit bis ×2, Belohnungen je Stufe; neue Art Lieferung; je Aushang 2 Anlagen + 3 Gebäude + 1 Lieferung | P1 | Designer + Programmierer | Controller/QS + Game Designer + Beta-Tester | in Prüfung | M2-13 | Test über 5 Seeds: alle Stufen 1–6 vorhanden; Rauchtest Stufe 6 mit 26 Wächtern, erfüllt, nach Laden gleich | Beta am PC: Stufe 6 schaffbar? |
 | M2-16 | Weitere Auftragsvariationen (Lord 5.12.): Stellung halten gegen Wellen (60–180 s, Wellen alle 15 s, 1+Stufe Gegner), Gegend erkunden (2–3 Orte abhaken), Gerät reparieren (Wasserpumpe, Notstromaggregat, Funkkasten; Teile mitbringen, ab Stufe 3 bewacht), Eilaufträge mit Zeitlimit (Fehlschlag "Zu spät"), Kombi Stufe 6: Strom herstellen + hinter Sicherheitstür bergen; gespeichert | P1 | Designer + Programmierer | Controller/QS + Game Designer + Beta-Tester | in Prüfung | M2-15 | Tests 20/20 (632 Aufträge, 8 Arten, Eil 46, Kombi 15), Rauchtest Reparatur/Verteidigen/Laden ok | M2-0.5.0 |
