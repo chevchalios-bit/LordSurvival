@@ -1442,6 +1442,7 @@ public static class TestRunner
                             bad++; flaps++;
                         }
                         if (bad > 0 && worst == "") worst = $"{kind} {name} Stufe {stage} Saat {seed}: {bad}";
+                        if (System.Environment.GetEnvironmentVariable("LS_FLAPDBG") != null && bad > 0) GD.Print($"FLAP {kind} {name} s{stage} seed{seed} {bad}/{tris}");
                     }
         float r = flaps / (float)Math.Max(1, tris);
         Check("Bruch: keine Lappen (2 cm Material hinter jeder Bruchfläche)", r < 0.01f,
