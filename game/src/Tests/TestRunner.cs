@@ -80,6 +80,7 @@ public static class TestRunner
         Run(BrickBondTest);
         Run(RebarTest);
         Run(SplinterTest);
+        Run(FreeStandingTest);
         Run(TerrainInHousesTest);
         Run(EquipTest);
         Run(DamageStageTest);
@@ -1208,7 +1209,7 @@ public static class TestRunner
                     for (int k = 0; k < 4; k++) { e0 += b.V[r0 + k * 6] + b.V[r0 + k * 6 + 3] + b.V[r0 + k * 6 + 5]; e1 += b.V[r0 + k * 6 + 1] + b.V[r0 + k * 6 + 2] + b.V[r0 + k * 6 + 4]; }
                     e0 /= 12f; e1 /= 12f;   // je Ende alle 12 Eckpunkte: Ringversatz hebt sich auf, Mitte exakt auf der Achse
                     var ax = (e1 - e0).Normalized();
-                    if (!(f.Sdf(e0 - ax * 0.01f) < 0 || f.Sdf(e1 + ax * 0.01f) < 0 || f.Sdf(e0 + ax * 0.005f) < 0 || f.Sdf(e1 - ax * 0.005f) < 0)) loose++;
+                    if (!(f.Kept(e0 - ax * 0.01f) || f.Kept(e1 + ax * 0.01f) || f.Kept(e0 + ax * 0.005f) || f.Kept(e1 - ax * 0.005f))) loose++;
                 }
                 for (int i = b.V.Count - rodVerts; i < b.V.Count; i++) if (b.U2[i].Y > -0.5f) notMarked++;
                 var fb = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
@@ -1219,6 +1220,52 @@ public static class TestRunner
             }
         Check("Stahlbeton: Bewehrung im Ausbruch", withRebar * 2 >= fields && outside == 0 && notMarked == 0 && plain == 0 && loose == 0,
             $"{fields} Blöcke Stufe 3–4, mit Stäben {withRebar}, Stabstücke {segs}, außerhalb der Form {outside}, ohne Stahlmarke {notMarked}, Stäbe in reinem Beton {plain}, frei in der Luft {loose}");
+    }
+
+    private static void FreeStandingTest()
+    {
+        // Bild-QS 0.42 (P1): frei stehender Block Stufe 4 – der Rest schwebte über dem Boden. Ohne Nachbarn (Held = 0) muss jedes
+        // zusammenhängende Bruchstück bis zum Boden reichen; Splitter und Stäbe nur an stehendem Material.
+        int blocks = 0, parts = 0, floating = 0, empty = 0, fallenV = 0, onGrid = 0;
+        foreach (var kind in new[] { Fracture.Break.Holz, Fracture.Break.Ziegel, Fracture.Break.Beton, Fracture.Break.Stahlbeton })
+            for (int seed = 1; seed <= 12; seed++)
+                for (int stage = 3; stage <= 4; stage++)
+                {
+                    var f = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
+                    f.Held = 0;
+                    var b = new MeshBuilder();
+                    Fracture.Replace(b, 0, f, new Vector3(0, 0.5f, 0), stage, seed * 7 + stage, Colors.White, kind);
+                    blocks++;
+                    // Bruchnetz (ohne Stahl und Splitter) nach Lage verschweißen, Bauteile zählen
+                    var id = new Dictionary<(int, int, int), int>(); var par = new List<int>(); var low = new List<float>();
+                    int Find(int a) { while (par[a] != a) a = par[a] = par[par[a]]; return a; }
+                    int Key(Vector3 v) { var k = ((int)MathF.Round(v.X * 1e4f), (int)MathF.Round(v.Y * 1e4f), (int)MathF.Round(v.Z * 1e4f)); if (!id.TryGetValue(k, out int i)) { i = par.Count; id[k] = i; par.Add(i); low.Add(v.Y); } return i; }
+                    int tris = 0;
+                    for (int t = 0; t + 2 < b.V.Count; t += 3)
+                    {
+                        if (b.U2[t].Y < -0.5f || MathF.Abs(b.U2[t].Y - 0.2f) < 1e-3f) continue;
+                        tris++;
+                        int a = Find(Key(b.V[t])), c = Find(Key(b.V[t + 1])), d = Find(Key(b.V[t + 2]));
+                        foreach (int o in new[] { c, d }) { int ro = Find(o), ra = Find(a); if (ro != ra) { par[ro] = ra; low[ra] = MathF.Min(low[ra], low[ro]); } }
+                    }
+                    if (tris == 0) { empty++; continue; }
+                    // Abbruchflächen im Beton (Bild-QS „stufig wie Voxel“): Punkte dürfen nicht mehr auf den Gitterkanten liegen
+                    for (int i = 0; i < b.V.Count; i++)
+                    {
+                        if (b.U2[i].X < 0.5f || b.U2[i].Y < -0.5f || MathF.Abs(b.U2[i].Y - 0.2f) < 1e-3f || !(f.Sdf(b.V[i]) < -0.01f)) continue;
+                        fallenV++;
+                        var g = (b.V[i] - f.GridO) / f.GridH;
+                        int lat = (MathF.Abs(g.X - MathF.Round(g.X)) < 1e-3f ? 1 : 0) + (MathF.Abs(g.Y - MathF.Round(g.Y)) < 1e-3f ? 1 : 0) + (MathF.Abs(g.Z - MathF.Round(g.Z)) < 1e-3f ? 1 : 0);
+                        if (lat >= 2) onGrid++;
+                    }
+                    var roots = new HashSet<int>();
+                    for (int i = 0; i < par.Count; i++) roots.Add(Find(i));
+                    foreach (int r in roots) { parts++; if (low[r] > f.Min.Y + 1.5f * f.GridH) floating++; }
+                }
+        Check("Frei stehender Block: Bruchrest steht auf dem Boden", floating == 0 && empty == 0,
+            $"{blocks} Blöcke Stufe 3–4 ohne Nachbarn (Holz/Ziegel/Beton/Stahlbeton), Bruchstücke {parts}, schwebend {floating}, ganz leer {empty}");
+        Check("Abbruchflächen geglättet (keine Rastertreppe)", fallenV > 0 && onGrid * 10 <= fallenV,
+            $"Bruchpunkte im abgefallenen Material {fallenV}, davon noch auf Gitterkanten {onGrid} ({(fallenV > 0 ? 100f * onGrid / fallenV : 0):0.0} %, Grenze 10 %)");
     }
 
     private static void SplinterTest()

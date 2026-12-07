@@ -241,6 +241,37 @@ public sealed class Structure
         return g;
     }
 
+    /// <summary>Achsparallele Hülle eines Teils (geformte Blöcke: Zelle).</summary>
+    public static (Vector3 mn, Vector3 mx) Bounds(Piece p)
+    {
+        if (p.Kind == PieceKind.Shaped) return (p.C - Vector3.One * 0.5f, p.C + Vector3.One * 0.5f);
+        var r = p.Rot;
+        var ext = (r.Column0 * p.S.X).Abs() / 2 + (r.Column1 * p.S.Y).Abs() / 2 + (r.Column2 * p.S.Z).Abs() / 2;
+        return (p.C - ext, p.C + ext);
+    }
+
+    /// <summary>Seiten (Bit 0 −X, 1 +X, 2 −Z, 3 +Z), an denen ein stehendes Nachbarteil anliegt (Bild-QS 0.42: Bruchrest frei stehender
+    /// Blöcke schwebte, weil die Außenhaut immer als getragen galt). Nur für beschädigte Teile, daher linear über die Teile.</summary>
+    public static byte HeldSides(Piece p, IReadOnlyList<Piece> pieces)
+    {
+        const float Gap = 0.04f, Ov = 0.05f;
+        var (mn, mx) = Bounds(p);
+        byte m = 0;
+        foreach (var q in pieces)
+        {
+            if (q == p || !q.Alive || q.Kind == PieceKind.Rubble || q.Kind == PieceKind.Gable || q.Detail) continue;
+            var (qn, qx) = Bounds(q);
+            if (qn.Y > mx.Y - Ov || qx.Y < mn.Y + Ov) continue;
+            bool ovZ = qn.Z < mx.Z - Ov && qx.Z > mn.Z + Ov, ovX = qn.X < mx.X - Ov && qx.X > mn.X + Ov;
+            if (ovZ && MathF.Abs(qx.X - mn.X) < Gap) m |= 1;
+            if (ovZ && MathF.Abs(qn.X - mx.X) < Gap) m |= 2;
+            if (ovX && MathF.Abs(qx.Z - mn.Z) < Gap) m |= 4;
+            if (ovX && MathF.Abs(qn.Z - mx.Z) < Gap) m |= 8;
+            if (m == 15) break;
+        }
+        return m;
+    }
+
     private static Dictionary<(int g, int m), MeshBuilder> BuildArrays(IReadOnlyList<Piece> pieces, HashSet<int> groups)
     {
         var res = new Dictionary<(int g, int m), MeshBuilder>();
@@ -256,7 +287,7 @@ public sealed class Structure
                 int stg = DamageStage(p);
                 int before = b.Count;
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
-                if (stg > 0) BlockBreak.Damaged(b, before, p.ShapeId, p.CellOrigin, p.Rot4, p.C, stg, p.Id, StageColor(stg), p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat));   // Krater, dünne oder sehr feine Formen brechen stückweise ab (≤ 8.000 Dreiecke)
+                if (stg > 0) BlockBreak.Damaged(b, before, p.ShapeId, p.CellOrigin, p.Rot4, p.C, stg, p.Id, StageColor(stg), p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat), HeldSides(p, pieces));   // Krater, dünne oder sehr feine Formen brechen stückweise ab (≤ 8.000 Dreiecke)
             }
             else
             {
@@ -266,7 +297,12 @@ public sealed class Structure
                 int before = b.Count;
                 b.Box(p.C, p.S, col, p.Rot);
                 float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
-                if (stg > 0 && maxDim <= 3.2f) Fracture.Replace(b, before, Fracture.ForBox(p.C, p.S, p.Rot), p.C, stg, p.Id, col, p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat));
+                if (stg > 0 && maxDim <= 3.2f)
+                {
+                    var fb = Fracture.ForBox(p.C, p.S, p.Rot);
+                    fb.Held = HeldSides(p, pieces);
+                    Fracture.Replace(b, before, fb, p.C, stg, p.Id, col, p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat));
+                }
                 if (p.Kind == PieceKind.Box && !p.Detail && stg < 3 && IsOccluder(p.S))
                 {
                     if (!res.TryGetValue((p.Group, OccluderKey), out var ob)) res[(p.Group, OccluderKey)] = ob = new MeshBuilder();
