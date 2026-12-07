@@ -1216,7 +1216,7 @@ public static class TestRunner
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
         if (new[] { PoiBlocks.GableWall, PoiBlocks.GableTop, PoiBlocks.WallCorner, PoiBlocks.RoofPlate, PoiBlocks.WallMid, PoiBlocks.EaveOver, PoiBlocks.Gusset, PoiBlocks.CeilStrip, PoiBlocks.StepHigh, PoiBlocks.StepLow }.Any(x => (int)x < 0))
             problems.Add("Katalogformen r_0_8_vm/gwf_4_m/wv_em_4/dp_0_8_2/q_r8_r8_m2/dpu_2/dpz_2/q_r8_r4_r2/trf_2_* fehlen");
-        int houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, frames = 0;
+        int houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, garages = 0;
         foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
@@ -1273,6 +1273,7 @@ public static class TestRunner
                             wohn++;
                             if (b.Porch > 0) { porches++; if (!p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Vordach)) problems.Add($"{id}: Veranda ohne Dach"); }
                             if (b.AnnexSide >= 0) annexes++;
+                            if (b.GarageSide >= 0) garages++;
                             if (p.Cells.Values.Any(c => c.Shape == BShape.Schornstein)) chimneys++;
                             if (b.Openings.Any(o => !o.Door) && !p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Fenster)) problems.Add($"{id}: Fenster ohne Rahmen");
                         }
@@ -1329,10 +1330,10 @@ public static class TestRunner
                 if (b.Kind == BuildingKind.GasStation && !(b.Furniture.Any(f => f.Name == "Regal") && b.Furniture.Any(f => f.Name == "Theke"))) problems.Add($"{seed}: Tankstelle ohne Regal/Theke ({string.Join(",", b.Furniture.Select(f => f.Name))}, {b.Size.X:0}×{b.Size.Y:0})");
             }
         }
-        if (wohn > 0 && (porches < wohn * 0.3f || annexes < wohn * 0.1f || chimneys < wohn * 0.9f)) problems.Add($"Gliederung zu selten: {wohn} gut erhaltene Wohnhäuser, {porches} Veranden, {annexes} Anbauten, {chimneys} Schornsteine");
+        if (wohn > 0 && (porches < wohn * 0.3f || annexes < wohn * 0.05f || garages < wohn * 0.05f || garages > wohn * 0.6f || chimneys < wohn * 0.9f)) problems.Add($"Gliederung zu selten: {wohn} gut erhaltene Wohnhäuser, {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine");
         string dist = string.Join(", ", seen.OrderBy(k => k.Key.Item1).ThenBy(k => k.Key.Item2).Select(k => $"{k.Key.Item1} {k.Key.Item2} {k.Value}"));
         Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", problems.Count == 0,
-            problems.Count == 0 ? $"{houses} Gebäude, Ø {cells / Math.Max(1, houses)} Blöcke (max. {maxCells}); gut erhaltene Wohnhäuser {wohn}: {porches} Veranden, {annexes} Anbauten, {chimneys} Schornsteine; {dist}" : string.Join("; ", problems.Take(12)));
+            problems.Count == 0 ? $"{houses} Gebäude, Ø {cells / Math.Max(1, houses)} Blöcke (max. {maxCells}); gut erhaltene Wohnhäuser {wohn}: {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine; {dist}" : string.Join("; ", problems.Take(12)));
     }
 
     private static void BlockLimitTest()

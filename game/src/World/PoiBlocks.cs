@@ -115,6 +115,7 @@ public static class PoiBlocks
         else GableRoof(p, top, mats, b.Kind == BuildingKind.House || r.Chance(0.5));
         int porch = Porch(w, b, p, mats);
         if (b.AnnexSide >= 0) Annex(w, b, p, mats, r);
+        if (b.GarageSide >= 0) Garage(w, b, p, mats, r);
         if (b.Enterable) DoorSteps(w, b, p, mats.found, porch);
 
         // über dem Keller oder Schacht tragen die feste Kellerdecke bzw. Platte (unzerstörbar, wie bisher)
@@ -280,58 +281,86 @@ public static class PoiBlocks
     /// Längsfassade, eigene Tür außen, Pultdach steigt zum Haus. Anschluss an die Hauswand mit Wand-T-Stößen. Eine Kiste innen.</summary>
     private static void Annex(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, Rng r)
     {
-        int side = b.AnnexSide;
+        if (!Wing(w, b, p, m, r, b.AnnexSide, 3, new[] { 4, 3, 5 }, false)) b.AnnexSide = -1;
+    }
+
+    /// <summary>Garage an einem Giebelende (Lord 7.12.: Garagen an manchen Häusern): 6 Zellen lang, 4 tief (3 m licht), bündig mit der
+    /// Hausfront, Tor 3 × 2 m zur Straßenseite, Pultdach. Liegt die Haustür am Giebel, zeigt das Tor nach außen.</summary>
+    private static void Garage(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, Rng r)
+    {
+        if (!Wing(w, b, p, m, r, b.GarageSide, 4, new[] { 6, 5 }, true)) b.GarageSide = -1;
+    }
+
+    /// <summary>Flügel an einer Seite ohne Haustür (Giebel- oder Traufseite): Seitenwände, Außenwand, Ecken, T-Stöße an der Hauswand, Betonboden, Pultdach, Tür oder Tor, Stufe.</summary>
+    private static bool Wing(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, Rng r, int side, int depth, int[] lens, bool garage)
+    {
         bool uX = side is 0 or 2;                     // Giebelwand läuft entlang x
         int s = side is 1 or 2 ? 1 : -1;              // nach außen
         int bE = side switch { 0 => p.Z0, 2 => p.Z1, 1 => p.X1, _ => p.X0 };
         int lo = uX ? p.X0 : p.Z0, hi = uX ? p.X1 : p.Z1;
         (int x, int z) C(int u, int k) => uX ? (u, bE + s * k) : (bE + s * k, u);
         bool Open(int u) { var c = C(u, 0); return b.Openings.Any(o => (int)MathF.Floor(o.Pos.X) == c.x && (int)MathF.Floor(o.Pos.Y) == c.z); }
-        int uC = r.Chance(0.5) ? lo : hi, su = uC == lo ? 1 : -1, uJ = int.MinValue;
-        foreach (int len in new[] { 4, 3, 5 })
+        // Garage bündig mit der Hausfront (Türseite), sonst zufällige Ecke
+        bool front = garage && b.DoorSide != side && b.DoorSide != (side + 2) % 4;
+        int frontU = b.DoorSide switch { 0 => p.Z0, 2 => p.Z1, 1 => p.X1, _ => p.X0 };
+        int uC = front ? frontU : r.Chance(0.5) ? lo : hi, su = uC == lo ? 1 : -1, uJ = int.MinValue;
+        foreach (int len in lens)
         {
             int j = uC + su * len;
-            if (j <= lo || j >= hi || Open(j)) continue;
+            if (j < lo || j > hi || (j > lo && j < hi && Open(j))) continue;
             uJ = j; break;
         }
-        if (uJ == int.MinValue) { b.AnnexSide = -1; return; }
-        int uMin = Math.Min(uC, uJ), uMax = Math.Max(uC, uJ), uDoor = uC + su * (Math.Abs(uJ - uC) / 2);
-        int minX = uX ? uMin : Math.Min(bE + s, bE + 3 * s), maxX = uX ? uMax : Math.Max(bE + s, bE + 3 * s);
-        int minZ = uX ? Math.Min(bE + s, bE + 3 * s) : uMin, maxZ = uX ? Math.Max(bE + s, bE + 3 * s) : uMax;
+        if (uJ == int.MinValue) return false;
+        int uMin = Math.Min(uC, uJ), uMax = Math.Max(uC, uJ), uMid = uC + su * (Math.Abs(uJ - uC) / 2);
+        int minX = uX ? uMin : Math.Min(bE + s, bE + depth * s), maxX = uX ? uMax : Math.Max(bE + s, bE + depth * s);
+        int minZ = uX ? Math.Min(bE + s, bE + depth * s) : uMin, maxZ = uX ? Math.Max(bE + s, bE + depth * s) : uMax;
+        // an der Traufseite: Dachüberstand im Flügel entfällt (der Flügel schließt unter der Traufe an)
+        for (int u = uMin; u <= uMax; u++) { var c = C(u, 1); if (p.Cells.TryGetValue((c.x, p.Yg + StoreyCells - 1, c.z), out var e) && e.Part == Part.Dach) p.Cells.Remove((c.x, p.Yg + StoreyCells - 1, c.z)); }
         // Boden: Beton, Oberkante = Hausboden
         for (int u = uMin; u <= uMax; u++)
-            for (int k = 1; k <= 3; k++) { var c = C(u, k); Put(p, c.x, p.Yg - 1, c.z, BShape.Block, m.found, 0, Part.Fundament); Column(w, p, c.x, p.Yg - 1, c.z, m.found); }
+            for (int k = 1; k <= depth; k++) { var c = C(u, k); Put(p, c.x, p.Yg - 1, c.z, BShape.Block, m.found, 0, Part.Fundament); Column(w, p, c.x, p.Yg - 1, c.z, m.found); }
         int rotU = uX ? 0 : 1, rotO = uX ? 1 : 0;
+        // T-Stoß: Steg (Drehung 0 nach +z, 1 −x, 2 −z, 3 +x)
+        int Stem(int dx, int dz) => dz > 0 ? 0 : dx < 0 ? 1 : dz < 0 ? 2 : 3;
         for (int y = p.Yg; y < p.Yg + StoreyCells; y++)
         {
             int dy = y - p.Yg;
             for (int u = uMin + 1; u < uMax; u++)
             {
-                var c = C(u, 3);
-                if (u == uDoor && dy < 2) continue;      // Tür 1 × 2 Zellen, Sturz darüber
+                var c = C(u, depth);
+                if (!front && dy < 2 && (garage ? Math.Abs(u - uMid) <= 1 : u == uMid)) continue;   // Tür bzw. Tor 3 Zellen
                 Put(p, c.x, y, c.z, WallMid, m.wall, rotU, Part.Wand);
             }
             foreach (int u in new[] { uC, uJ })
-                for (int k = 1; k <= 2; k++) { var c = C(u, k); Put(p, c.x, y, c.z, WallMid, m.wall, rotO, Part.Wand); }
+                for (int k = 1; k < depth; k++)
+                {
+                    if (front && u == uC && dy < 2) continue;   // Garagentor in der Hausfront, 3 × 2 m
+                    var c = C(u, k); Put(p, c.x, y, c.z, WallMid, m.wall, rotO, Part.Wand);
+                }
             foreach (int u in new[] { uC, uJ })
             {
-                var c = C(u, 3);
+                var c = C(u, depth);
                 Put(p, c.x, y, c.z, WallCorner, m.wall, c.x == minX ? (c.z == minZ ? 0 : 3) : (c.z == minZ ? 1 : 2), Part.Ecke);
             }
-            // Anschlüsse an die Hauswand: T-Stoß (Steg zeigt in den Anbau bzw. ins Haus)
-            var j0 = C(uJ, 0);
-            Put(p, j0.x, y, j0.z, WallT, m.wall, uX ? (s > 0 ? 0 : 2) : (s > 0 ? 3 : 1), Part.Ecke);
-            var c0 = C(uC, 0);
-            Put(p, c0.x, y, c0.z, WallT, m.wall, uX ? (su > 0 ? 3 : 1) : (su > 0 ? 0 : 2), Part.Ecke);
+            // Anschlüsse an die Hauswand: innen T-Stoß mit Steg nach außen, an einer Hausecke T-Stoß mit Steg ins Haus
+            foreach (int u in new[] { uC, uJ })
+            {
+                var c = C(u, 0);
+                bool corner = u == lo || u == hi;
+                int into = u == lo ? 1 : -1;
+                int rot = corner ? (uX ? Stem(into, 0) : Stem(0, into)) : (uX ? Stem(0, s) : Stem(s, 0));
+                Put(p, c.x, y, c.z, WallT, m.wall, rot, Part.Ecke);
+            }
         }
-        // Pultdach (7°), steigt zum Haus
+        // Pultdach, steigt zum Haus (Anbau 3 Zellen 7°, Garage 4 Zellen 7°)
         int rise = RiseRot(uX ? 0 : -s, uX ? -s : 0);
         for (int u = uMin; u <= uMax; u++)
-            for (int k = 1; k <= 3; k++) { var c = C(u, k); Put(p, c.x, p.Yg + StoreyCells, c.z, Plate(3 - k, 4 - k), m.roof, rise, Part.Dach); }
-        var dc = C(uDoor, 3);
-        StepsAt(w, p, dc, uX ? (0, s) : (s, 0), m.found, 0);
-        var kc = C(uC + su, 1);
+            for (int k = 1; k <= depth; k++) { var c = C(u, k); Put(p, c.x, p.Yg + StoreyCells, c.z, Plate(depth - k, depth + 1 - k), m.roof, rise, Part.Dach); }
+        if (!front) { var dc = C(uMid, depth); StepsAt(w, p, dc, uX ? (0, s) : (s, 0), m.found, 0); }
+        else for (int k = 1; k < depth; k++) { var gc = C(uC, k); var o = uX ? (-su, 0) : (0, -su); StepsAt(w, p, gc, (o.Item1, o.Item2), m.found, 0); }
+        var kc = C(uJ - su, depth - 1);
         if (b.State != PoiState.Ruine) p.ExtraCrates.Add((new Vector3(kc.x + 0.5f, p.Yg, kc.z + 0.5f), "werkstatt"));
+        return true;
     }
 
     /// <summary>Trennwände auf Zellmitten mit einem Durchgang (1 × 2 Zellen) je Wand.</summary>

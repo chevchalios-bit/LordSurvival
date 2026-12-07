@@ -31,6 +31,8 @@ public sealed class Building
     /// <summary>ls-gen-3.0, gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda vor der Tür (Zellen tief, 0 = keine)
     /// und Anbau mit Pultdach an einer Giebelseite (Seite wie DoorSide, −1 = keiner). Beide liegen im ursprünglichen Bauplatz.</summary>
     public int Porch, AnnexSide = -1;
+    /// <summary>Garage an einem Giebelende (Seite wie DoorSide, −1 = keine; Lord 7.12.: an manchen Häusern). Stadtplaner setzt sie ab ls-gen-3.1 je Grundstück.</summary>
+    public int GarageSide = -1;
     /// <summary>Grundfläche samt Veranda (mit Stufe) und Anbau: für den Geländeabtrag.</summary>
     public Rect2 Plot
     {
@@ -47,6 +49,7 @@ public sealed class Building
             };
             if (Porch > 0) fp = Ext(fp, DoorSide, Porch);
             if (AnnexSide >= 0) fp = Ext(fp, AnnexSide, 3);
+            if (GarageSide >= 0) fp = Ext(fp, GarageSide, 4);
             return fp;
         }
     }

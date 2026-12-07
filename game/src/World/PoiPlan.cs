@@ -46,7 +46,7 @@ public sealed partial class WorldGen
     }
 
     /// <summary>Gegliederter Baukörper nach Art des Vorbilds (Lord 7.12.: „keine viereckigen Schuhkartons“, docs/POI.md):
-    /// Veranda (2 Zellen) vor der Haustür und Anbau mit Pultdach (3 Zellen) an einer Giebelseite. Beides wird vom Bauplatz abgezogen,
+    /// Veranda (2 Zellen) vor der Haustür, Garage (4 Zellen) oder Anbau mit Pultdach (3 Zellen) an einer Seite ohne Haustür. Beides wird vom Bauplatz abgezogen,
     /// das Hauptgebäude rückt also nach innen; Abstände zu Nachbarn und Straßen bleiben wie geplant.</summary>
     private static void Articulate(Building b, Rng r)
     {
@@ -62,16 +62,16 @@ public sealed partial class WorldGen
         int depth = (int)MathF.Round(doorZ ? b.Size.Y : b.Size.X);
         if (b.Kind == BuildingKind.Hut) { if (depth >= 6 && r.Chance(0.6)) { b.Porch = 1; Cut(b, b.DoorSide, 1); } return; }
         if (depth >= 8 && r.Chance(0.75)) { b.Porch = 2; Cut(b, b.DoorSide, 2); }
-        // Anbau an einem Giebelende (First liegt über der langen Seite); nur wenn der First dabei nicht kippt
-        float sx = b.Size.X, sz = b.Size.Y;
-        bool ridgeZ = sx <= sz;
-        int lng = (int)MathF.Round(ridgeZ ? sz : sx), sht = (int)MathF.Round(ridgeZ ? sx : sz);
-        if (lng - 3 <= sht || sht < 6 || !r.Chance(0.6)) return;
-        int[] ends = ridgeZ ? new[] { 0, 2 } : new[] { 3, 1 };
-        var free = ends.Where(e => e != b.DoorSide).ToArray();
-        int side = free[r.Int(0, free.Length)];
-        b.AnnexSide = side;
-        Cut(b, side, 3);
+        // Garage (nicht an jedem Haus, Lord 7.12.) oder Anbau an einer Seite ohne Haustür; Hauptbau bleibt mindestens 6 × 6 m (Möbel)
+        int Wall(int sd) => (int)MathF.Round(sd is 0 or 2 ? b.Size.X : b.Size.Y);
+        int Depth(int sd) => (int)MathF.Round(sd is 0 or 2 ? b.Size.Y : b.Size.X);
+        bool garage = r.Chance(0.4);
+        int need = garage ? 4 : 3;
+        var sides = new[] { 0, 1, 2, 3 }.Where(sd => sd != b.DoorSide && Wall(sd) >= (garage ? 6 : 5) && Depth(sd) - need >= 6 && Wall(sd) >= 6).ToArray();
+        if (sides.Length == 0 || (!garage && !r.Chance(0.6))) return;
+        int side = sides[r.Int(0, sides.Length)];
+        if (garage) b.GarageSide = side; else b.AnnexSide = side;
+        Cut(b, side, need);
     }
 
     /// <summary>Tankstelle: das Grundstück wird zu Verkaufsraum (hinten) und Vordach mit Zapfsäulen (zur Tür hin).</summary>
