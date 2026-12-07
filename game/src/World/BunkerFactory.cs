@@ -264,9 +264,11 @@ public static class BunkerFactory
         var doorPts = new List<Vector2>();
         foreach (var d in b.Doors)
             if (d.Room == ri || b.Rooms[d.Room].Parent == ri) doorPts.Add(DoorCenter(b, d).c);
+        var crateRects = new List<Rect2>();   // V9b: Betten und Regale nicht in die Kisten stellen (Bau-QS Runde 34)
         bool Blocked(Vector3 c, Vector3 size)
         {
             var rect = new Rect2(c.X - size.X / 2, c.Z - size.Z / 2, size.X, size.Z);
+            foreach (var cr in crateRects) if (cr.Intersects(rect)) return true;
             foreach (var dp in doorPts)
             {
                 float cx = Math.Clamp(dp.X, rect.Position.X, rect.End.X), cz = Math.Clamp(dp.Y, rect.Position.Y, rect.End.Y);
@@ -287,6 +289,7 @@ public static class BunkerFactory
             var p = Corner(corners[ci].Item1, corners[ci].Item2, 0.65f, 0.5f) + new Vector3(0, 0.4f, 0);
             if (nearShaft(p)) continue;
             BuildingFactory.AddCrate(st.Root, containers, w, p, TableFor(room.Type));
+            crateRects.Add(new Rect2(p.X - 0.6f, p.Z - 0.45f, 1.2f, 0.9f));
             n++;
         }
         if (ri == b.FuseRoom)
@@ -297,6 +300,7 @@ public static class BunkerFactory
                 var p = Corner(corners[ci].Item1, corners[ci].Item2, 0.65f, 0.5f) + new Vector3(0, 0.4f, 0);
                 if (nearShaft(p)) continue;
                 BuildingFactory.AddCrate(st.Root, containers, w, p, "bunker_sicherung");
+                crateRects.Add(new Rect2(p.X - 0.6f, p.Z - 0.45f, 1.2f, 0.9f));
                 placed = true;
             }
             // Pflichtfund: notfalls in der Raummitte

@@ -69,6 +69,7 @@ public static class TestRunner
         Run(CraftTest);
         Run(BuildTest);
         Run(ContainerTest);
+        Run(CrateModelTest);
         Run(BlockCatalogTest);
         Run(BlockFormsTest);
         Run(SeeThroughTest);
@@ -1656,6 +1657,66 @@ public static class TestRunner
     }
 
     // Board V9 (Master v18 Kap. 06 Beute, 08 Lagerkisten, 12a Tafel 6c): Kisten behalten ihren Inhalt, Verschieben ohne Verlust, Spielstand
+    /// <summary>
+    /// Beutekisten als Modelle (V9b, Master 01d): alle fünf Zustände laden mit Kollision nach Form (konvexe Teile), geschlossene Kiste
+    /// 1,00 × 0,66 × 0,67 m, Zustand passt zum POI (intakte POIs nie zerschlagen, Trümmer nie als Beutekiste), Deckel und lose Bretter
+    /// bleiben im Raum und schneiden keine Möbel (sonst Drehung oder kleinerer Zustand), nichts schwebt.
+    /// </summary>
+    private static void CrateModelTest()
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            var l = (CrateLook)i;
+            Check($"Kistenmodell {l}: geladen", CrateModels.Available(l), CrateModels.FileOf(l));
+            if (!CrateModels.Available(l)) continue;
+            var body = CrateModels.Build(Vector3.Zero, l, 0f);
+            int convex = body.GetChildren().OfType<CollisionShape3D>().Count(c => c.Shape is ConvexPolygonShape3D);
+            Check($"Kistenmodell {l}: Kollision nach Form", convex >= 3 && convex == CrateModels.ShapeCount(l), $"{convex} konvexe Teile");
+            body.Free();
+            var b = CrateModels.BoxOf(l);
+            Check($"Kistenmodell {l}: steht auf dem Boden", MathF.Abs(b.Position.Y) < 0.005f, $"yMin {b.Position.Y:0.000}");
+        }
+        if (CrateModels.Available(CrateLook.Intakt))
+        {
+            var b = CrateModels.BoxOf(CrateLook.Intakt);
+            Check("Kistenmodell: geschlossen 1,00 × 0,66 × 0,67 m", MathF.Abs(b.Size.X - 1f) < 0.02f && MathF.Abs(b.Size.Y - 0.66f) < 0.02f && MathF.Abs(b.Size.Z - 0.67f) < 0.02f, $"{b.Size.X:0.00} × {b.Size.Y:0.00} × {b.Size.Z:0.00}");
+        }
+        // Stellplätze wie im Generator: 0,6 m / 0,45 m von den Wänden eines 4 × 3-m-Raumes, Ecke und Wandmitte
+        var room = new Rect2(0, 0, 4, 3);
+        int fit = 0, total = 0, kept = 0;
+        foreach (var at in new[] { new Vector2(0.6f, 0.45f), new Vector2(3.4f, 2.55f), new Vector2(0.6f, 2.55f), new Vector2(3.4f, 0.45f), new Vector2(2f, 0.45f), new Vector2(0.6f, 1.5f) })
+            for (ulong seed = 0; seed < 40; seed++)
+                foreach (var want in new[] { CrateLook.Offen, CrateLook.Zerstoert })
+                {
+                    var (l, yaw) = CrateModels.Place(want, at, room, null, seed);
+                    var fp = CrateModels.Footprint(l, yaw); fp.Position += at;
+                    total++;
+                    if (room.Grow(0.03f).Encloses(fp)) fit++;
+                    if (l == want) kept++;
+                }
+        Check("Kistenstellplatz: Deckel und Bretter bleiben im Raum", fit == total, $"{fit}/{total}");
+        Check("Kistenstellplatz: Zustand meist erhalten (Drehung reicht)", kept > total / 2, $"{kept}/{total} ohne kleineren Zustand");
+        var sofa = new[] { new Rect2(1.2f, 0, 2f, 0.9f) };
+        var (sl, sy) = CrateModels.Place(CrateLook.Zerstoert, new Vector2(0.6f, 0.45f), room, sofa, 3);
+        var sf = CrateModels.Footprint(sl, sy); sf.Position += new Vector2(0.6f, 0.45f);
+        Check("Kistenstellplatz: ohne Raum (Bunker) nur geschlossen", CrateModels.Place(CrateLook.Zerstoert, Vector2.Zero, default, null, 5).look == CrateLook.Abgenutzt
+            && CrateModels.Place(CrateLook.Intakt, Vector2.Zero, default, null, 5).look == CrateLook.Intakt, "");
+        Check("Kistenstellplatz: lose Bretter nicht unter Möbeln", !sofa[0].Intersects(sf), $"{sl}, {Mathf.RadToDeg(sy):0}°");
+        bool all = CrateModels.AllLooks; CrateModels.AllLooks = false;
+        var seen = new HashSet<CrateLook>[3] { new(), new(), new() };
+        for (ulong k = 0; k < 400; k++)
+        {
+            seen[0].Add(CrateModels.LookFor(false, false, k));
+            seen[1].Add(CrateModels.LookFor(true, false, k));
+            seen[2].Add(CrateModels.LookFor(true, true, k));
+        }
+        Check("Kistenzustand: intakte POIs geschlossen oder Deckel verschoben", seen[0].SetEquals(new[] { CrateLook.Intakt, CrateLook.Abgenutzt, CrateLook.Offen }), string.Join(",", seen[0]));
+        Check("Kistenzustand: zerstörte POIs offen oder zerschlagen", seen[1].SetEquals(new[] { CrateLook.Offen, CrateLook.Zerstoert }), string.Join(",", seen[1]));
+        Check("Kistenzustand: Trümmer nie als Beutekiste", !seen[0].Concat(seen[1]).Concat(seen[2]).Contains(CrateLook.Truemmer), "");
+        Check("Kistenzustand: reproduzierbar", CrateModels.LookFor(true, false, 12345) == CrateModels.LookFor(true, false, 12345), "");
+        CrateModels.AllLooks = all;
+    }
+
     private static void ContainerTest()
     {
         var p = new List<string>();

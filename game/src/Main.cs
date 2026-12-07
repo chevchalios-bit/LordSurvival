@@ -307,6 +307,7 @@ public partial class Main : Node3D
             inv.Add("axt", 1, 3); inv.Add("keule", 1, 1);
             _player.Quick[0] = "verband"; _player.Quick[1] = "konserve"; _player.Quick[2] = "wasser";
             if (OS.GetCmdlineUserArgs().Contains("--nur-kisten")) { await KistenBilder(Cap); GetTree().Quit(); return; }   // Board V9
+            if (OS.GetCmdlineUserArgs().Contains("--nur-kistenzustand")) { await KistenZustandBilder(Cap); GetTree().Quit(); return; }   // Board V9b
             var e0 = _spawn + new Vector2(4, 4);
             await Shot("ui_hud", e0, 1.66f, e0 + new Vector2(12, -4), -0.04f, hour: 10);
             _hud.Message("Vorschau der neuen Spielanzeige.", _now, 30);
@@ -793,6 +794,210 @@ public partial class Main : Node3D
             await cap(name);
         }
         OpenContainerWindow(-1, si); await cap("ui_lagerkiste"); CloseDialog();
+    }
+
+    /// <summary>
+    /// Board V9b: je Kistenzustand die nächste Beutekiste in einem echten Haus (Ort im Spiel), Blick aus Augenhöhe von 1,7 m und 3 m,
+    /// Figur im selben Raum. Bilder kiste_&lt;zustand&gt;_nah / _raum.
+    /// </summary>
+    private async Task KistenZustandBilder(Func<string, Task> cap)
+    {
+        var sp = new Vector3(_spawn.X, 0, _spawn.Y);
+        if (System.Environment.GetEnvironmentVariable("LS_KISTEN_PRUEFUNG") == "1")
+        {
+            // Prüflauf (headless): Ragen Deckel oder lose Bretter offener/zerschlagener Kisten in eine Wand oder ein Möbel?
+            await Frames(5);
+            int n = 0, bad = 0, walls = 0;
+            foreach (var ci in _containers.Where(c => c.Look is CrateLook.Offen or CrateLook.Zerstoert))
+            {
+                var box = CrateModels.BoxOf(ci.Look);
+                var fw = new Vector3(MathF.Sin(ci.Yaw), 0, MathF.Cos(ci.Yaw));
+                var rt = new Vector3(fw.Z, 0, -fw.X);
+                n++;
+                foreach (var (d, need) in new[] { (fw, box.End.Z), (rt, box.End.X), (-fw, -box.Position.Z), (-rt, -box.Position.X) })
+                    foreach (float h in new[] { 0.05f, 0.63f })
+                    {
+                        var o = ci.Pos + new Vector3(0, h - 0.4f, 0);
+                        var q = PhysicsRayQueryParameters3D.Create(o, o + d * 3f);
+                        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+                        while (r.Count > 0 && r["collider"].AsGodotObject() is CollisionObject3D co && co.HasMeta("container") && co.GetMeta("container").AsInt32() == ci.Id)
+                        { if (n <= 3 && h < 0.1f) GD.Print($"KISTEN-DREHUNG {ci.Id} soll {Mathf.RadToDeg(ci.Yaw):0} ist {Mathf.RadToDeg(((Node3D)co).GlobalRotation.Y):0} basisZ {((Node3D)co).GlobalBasis.Z}"); q.Exclude = new Godot.Collections.Array<Rid>(q.Exclude) { co.GetRid() }; r = GetWorld3D().DirectSpaceState.IntersectRay(q); }
+                        float dist = r.Count == 0 ? 99f : ((Vector3)r["position"] - o).Length();
+                        if (dist < 1.2f) walls++;
+                        if (dist < need - 0.03f) { bad++; GD.Print($"KISTEN-PRUEFUNG: Kiste {ci.Id} {ci.Look} ragt {need - dist:0.00} m in {((Node)r["collider"].AsGodotObject()).Name} bei {ci.Pos}"); goto next; }
+                    }
+                next:;
+            }
+            // Steckt der Kistenkörper selbst in etwas (Möbel, Wand, Zugang)? Kasten 5 cm kleiner als der Körper, 5 cm über dem Boden
+            int inside = 0;
+            var probe = new BoxShape3D { Size = new Vector3(0.9f, 0.5f, 0.57f) };
+            foreach (var ci in _containers)
+            {
+                var sq = new PhysicsShapeQueryParameters3D { Shape = probe, Transform = new Transform3D(new Basis(Vector3.Up, ci.Yaw), ci.Pos + new Vector3(0, -0.4f + 0.06f + 0.25f, 0)) };
+                foreach (var hit in GetWorld3D().DirectSpaceState.IntersectShape(sq, 8))
+                    if (hit["collider"].AsGodotObject() is CollisionObject3D co && !(co.HasMeta("container") && co.GetMeta("container").AsInt32() == ci.Id))
+                    { inside++; GD.Print($"KISTEN-PRUEFUNG: Kiste {ci.Id} ({ci.Table}) steckt in {co.Name} {co.GetParent()?.Name} bei {ci.Pos}"); break; }
+            }
+            GD.Print($"KISTEN-PRUEFUNG: {_containers.Count} Kisten, {inside} stecken in etwas");
+            GD.Print($"KISTEN-PRUEFUNG: {n} offene/zerschlagene Kisten, {bad} ragen in Wand oder Möbel ({walls} Strahlen trafen innerhalb 1,2 m eine Wand oder ein Möbel)");
+            GetTree().Quit(); return;
+        }
+        bool first = true;
+        for (int li = 0; li < 4   /* Trümmer sind nie Beutekiste */; li++)
+        {
+            var look = (CrateLook)li;
+            var only = System.Environment.GetEnvironmentVariable("LS_KISTEN_NUR");   // z. B. "2,3": nur offen und zerstört
+            if (!string.IsNullOrEmpty(only) && !only.Split(',').Contains(li.ToString())) continue;
+            bool done = false;
+            foreach (var ci in _containers.Where(c => c.Look == look && c.Room.Size != Vector2.Zero   /* nur Häuser, Bunker haben keinen Raum */
+                && (look < CrateLook.Offen || c.Room.Grow(-0.3f).HasPoint(new Vector2(c.Pos.X, c.Pos.Z) + new Vector2(MathF.Sin(c.Yaw), MathF.Cos(c.Yaw)) * 2.6f)))   // offen/zerstört: Platz vor der Kiste für den Blick auf Deckel und Bretter
+                .OrderBy(c => new Vector2(c.Pos.X - sp.X, c.Pos.Z - sp.Z).Length()).Take(60))
+            {
+                await Teleport(ci.Pos + new Vector3(0, 1.5f, 0));
+                foreach (float dist in new[] { 3.0f, 1.7f })
+                {
+                    // zuerst schräg von vorn (Vorderseite +Z der Kiste, dort liegen Deckel und Bretter), dann die übrigen Richtungen
+                    foreach (int k in Enumerable.Range(0, 16).OrderBy(k => Math.Min((k + 15) % 16, 16 - (k + 15) % 16)))
+                    {
+                        float a = ci.Yaw + k * MathF.Tau / 16;
+                        var dir = new Vector3(MathF.Sin(a), 0, MathF.Cos(a));
+                        var eye = ci.Pos + dir * dist + new Vector3(0, 1.26f, 0);
+                        var q = PhysicsRayQueryParameters3D.Create(eye, ci.Pos + new Vector3(0, 0.1f, 0));
+                        q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
+                        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+                        if (r.Count == 0 || r["collider"].AsGodotObject() is not Node n || !n.HasMeta("container") || n.GetMeta("container").AsInt32() != ci.Id) continue;
+                        var down = PhysicsRayQueryParameters3D.Create(eye, eye - new Vector3(0, 2.2f, 0));
+                        down.Exclude = q.Exclude;
+                        var fl = GetWorld3D().DirectSpaceState.IntersectRay(down);
+                        if (fl.Count == 0 || MathF.Abs(((Vector3)fl["position"]).Y - (ci.Pos.Y - 0.4f)) > 0.3f) continue;
+                        var feet = new Vector3(eye.X, ci.Pos.Y - 0.4f, eye.Z);
+                        if (ci.Room.Size != Vector2.Zero && !ci.Room.Grow(-0.3f).HasPoint(new Vector2(feet.X, feet.Z))) continue;   // Figur im selben Raum wie die Kiste
+                        await Teleport(feet);
+                        double until = _now + 6.5;   // Entdeckt-/Bunker-Meldungen (5–6 s) ablaufen lassen
+                        if (first)
+                        {
+                            // Begrüßung und Messlauf-Meldung der Bilderwelt ablaufen lassen (Bild-QS: keine Meldung über der Kiste)
+                            double wEnd = _now + 15;
+                            while (!_measuring && _now < wEnd) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                            // Messlauf der Bilderwelt (1 min) ganz abwarten, auch die Ergebnis-Meldung (15 s)
+                            wEnd = _now + 90;
+                            while (_measuring && _now < wEnd) { _player.ResetMotion(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); }
+                            until = _now + 16;
+                        }
+                        first = false;
+                        while (_now < until)
+                        {
+                            _player.ResetMotion();
+                            var to = ci.Pos - (_player.GlobalPosition + new Vector3(0, 1.66f, 0));
+                            _player.SetLook(MathF.Atan2(-to.X, -to.Z), MathF.Atan2(to.Y, new Vector2(to.X, to.Z).Length()));
+                            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                        }
+                        // Figur kann aus einer Wand oder von Möbeln geschoben worden sein: nur aufnehmen, wenn die Kamera die Kiste frei sieht
+                        var cam = _player.GlobalPosition + new Vector3(0, 1.66f, 0);
+                        var chk = PhysicsRayQueryParameters3D.Create(cam, ci.Pos);
+                        chk.Exclude = q.Exclude;
+                        var hit = GetWorld3D().DirectSpaceState.IntersectRay(chk);
+                        var back = PhysicsRayQueryParameters3D.Create(ci.Pos + new Vector3(0, 0.45f, 0), cam);
+                        back.Exclude = q.Exclude;
+                        var bh = GetWorld3D().DirectSpaceState.IntersectRay(back);
+                        // auch knapp über dem Boden frei (sonst stünde die Figur draußen und sähe durchs Fenster hinein)
+                        var low = PhysicsRayQueryParameters3D.Create(ci.Pos + new Vector3(0, -0.25f, 0) + dir * 0.9f, _player.GlobalPosition + new Vector3(0, 0.15f, 0));
+                        low.Exclude = q.Exclude;
+                        var lh = GetWorld3D().DirectSpaceState.IntersectRay(low);
+                        bool clear = hit.Count > 0 && hit["collider"].AsGodotObject() is Node hn && hn.HasMeta("container") && hn.GetMeta("container").AsInt32() == ci.Id
+                            && (bh.Count == 0 || bh["collider"].AsGodotObject() is Node bn && bn.HasMeta("container"))
+                            && lh.Count == 0
+                            && new Vector2(_player.GlobalPosition.X - feet.X, _player.GlobalPosition.Z - feet.Z).Length() < 0.3f;
+                        if (!clear) continue;
+                        GD.Print($"KISTEN-BILD {ci.Id} {look} yaw {Mathf.RadToDeg(ci.Yaw):0} k {k} kiste {ci.Pos} figur {_player.GlobalPosition} vorn {new Vector3(MathF.Sin(ci.Yaw), 0, MathF.Cos(ci.Yaw))}");
+                        Node3D fig = dist > 2 ? KistenMassstab(ci, _player.GlobalPosition) : null;   // Liste M: 1,80-m-Kapsel und 1-m-Block neben der Kiste
+                        if (fig != null) await Frames(3);
+                        await cap($"kiste_{CrateModels.FileOf(look)[11..]}_{(dist > 2 ? "raum" : "nah")}");
+                        fig?.QueueFree();
+                        if (dist < 2)
+                        {
+                            // Seitenansicht auf Bodenhöhe (Bild-QS): eigene Kamera 0,45 m über dem Boden, quer zur Blickrichtung
+                            var vw = new Vector3(ci.Pos.X - _player.GlobalPosition.X, 0, ci.Pos.Z - _player.GlobalPosition.Z).Normalized();
+                            var sd = new Vector3(-vw.Z, 0, vw.X);
+                            foreach (float sg in new[] { 1f, -1f })
+                            {
+                                var camPos = new Vector3(ci.Pos.X, ci.Pos.Y + 0.05f, ci.Pos.Z) + sd * sg * 2.0f - vw * 0.4f;
+                                if (ci.Room.Size != Vector2.Zero && !ci.Room.Grow(-0.2f).HasPoint(new Vector2(camPos.X, camPos.Z))) continue;
+                                var sq2 = PhysicsRayQueryParameters3D.Create(camPos, ci.Pos + new Vector3(0, -0.1f, 0));
+                                var hr = GetWorld3D().DirectSpaceState.IntersectRay(sq2);
+                                if (hr.Count == 0 || hr["collider"].AsGodotObject() is not Node hn2 || !hn2.HasMeta("container") || hn2.GetMeta("container").AsInt32() != ci.Id) continue;
+                                var oldCam = GetViewport().GetCamera3D();
+                                var sc = new Camera3D { Fov = 60, Current = true };
+                                AddChild(sc);
+                                sc.LookAtFromPosition(camPos, ci.Pos + new Vector3(0, -0.15f, 0), Vector3.Up);
+                                await Frames(4);
+                                await cap($"kiste_{CrateModels.FileOf(look)[11..]}_boden");
+                                sc.QueueFree(); oldCam?.MakeCurrent();
+                                await Frames(2);
+                                break;
+                            }
+                        }
+                            if (dist > 2 && look >= CrateLook.Offen)
+                            {
+                                // Blick schräg von vorn auf Deckel und lose Bretter (Vorderseite +Z der Kiste), Augenhöhe 1,6 m
+                                var fwd = new Vector3(MathF.Sin(ci.Yaw), 0, MathF.Cos(ci.Yaw));
+                                var rgt = new Vector3(fwd.Z, 0, -fwd.X);
+                                foreach (var (fo, so) in new[] { (2.4f, 0.8f), (2.4f, -0.8f), (2.0f, 0f), (1.7f, 0.5f), (1.7f, -0.5f) })
+                                {
+                                    var camPos = new Vector3(ci.Pos.X, ci.Pos.Y + 1.2f, ci.Pos.Z) + fwd * fo + rgt * so;
+                                    if (!ci.Room.Grow(-0.25f).HasPoint(new Vector2(camPos.X, camPos.Z))) continue;
+                                    var rq = PhysicsRayQueryParameters3D.Create(camPos, ci.Pos + fwd * 0.2f);
+                                    rq.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
+                                    var rh = GetWorld3D().DirectSpaceState.IntersectRay(rq);
+                                    if (rh.Count > 0 && !(rh["collider"].AsGodotObject() is Node rn && rn.HasMeta("container") && rn.GetMeta("container").AsInt32() == ci.Id)) continue;
+                                    var oldCam = GetViewport().GetCamera3D();
+                                    var vc = new Camera3D { Fov = 70, Current = true };
+                                    AddChild(vc);
+                                    vc.LookAtFromPosition(camPos, ci.Pos + fwd * 0.35f + new Vector3(0, -0.3f, 0), Vector3.Up);
+                                    await Frames(4);
+                                    await cap($"kiste_{CrateModels.FileOf(look)[11..]}_vorn");
+                                    vc.QueueFree(); oldCam?.MakeCurrent();
+                                    await Frames(2);
+                                    break;
+                                }
+                            }
+                        done = true;
+                        break;
+                    }
+                }
+                if (done) break;
+            }
+            if (!done) GD.Print($"BILD: keine freie Kiste im Zustand {look}");
+        }
+    }
+
+    /// <summary>
+    /// Maßstabsfigur für Kistenbilder (QS-Liste M): Spielerkapsel 1,80 m und 1-m-Block, nur sichtbar, ohne Kollision.
+    /// Steht seitlich neben der Kiste auf freiem Boden im selben Raum; null, wenn kein Platz ist.
+    /// </summary>
+    private Node3D KistenMassstab(BuildingFactory.ContainerInfo ci, Vector3 cam)
+    {
+        var view = new Vector3(ci.Pos.X - cam.X, 0, ci.Pos.Z - cam.Z).Normalized();
+        var side = new Vector3(-view.Z, 0, view.X);
+        var floorY = ci.Pos.Y - 0.4f;
+        var space = GetWorld3D().DirectSpaceState;
+        foreach (var (sgn, off, back) in new[] { (1f, 1.55f, 0.3f), (-1f, 1.55f, 0.3f), (1f, 1.2f, 1.1f), (-1f, 1.2f, 1.1f), (1f, 0.6f, 1.4f), (-1f, 0.6f, 1.4f) })
+        {
+            var c = new Vector3(ci.Pos.X, floorY, ci.Pos.Z) + side * sgn * off - view * back;
+            if (ci.Room.Size != Vector2.Zero && !ci.Room.Grow(-0.35f).HasPoint(new Vector2(c.X, c.Z))) continue;
+            var sq = new PhysicsShapeQueryParameters3D { Shape = new BoxShape3D { Size = new Vector3(1.95f, 1.7f, 1.05f) }, Transform = new Transform3D(Basis.LookingAt(view), c + Basis.LookingAt(view) * new Vector3(0.15f, 0.95f, 0)) };
+            sq.Exclude = new Godot.Collections.Array<Rid>();
+            bool blocked = false;
+            foreach (var h in space.IntersectShape(sq, 4)) if (!(h["collider"].AsGodotObject() is Node hn && hn.HasMeta("container") && hn.GetMeta("container").AsInt32() == ci.Id)) blocked = true;
+            if (blocked) continue;   // Kiste liegt mit 1,55 m Abstand außerhalb des Prüfkastens
+            var root = new Node3D { Position = c, Basis = Basis.LookingAt(view) };
+            var grey = new StandardMaterial3D { AlbedoColor = new Color(0.62f, 0.62f, 0.6f), Roughness = 0.8f };
+            root.AddChild(new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.3f, Height = 1.8f, Material = grey }, Position = new Vector3(-0.35f, 0.9f, 0) });
+            root.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = Vector3.One, Material = new StandardMaterial3D { AlbedoColor = new Color(0.75f, 0.72f, 0.66f), Roughness = 0.9f } }, Position = new Vector3(0.45f, 0.5f, 0) });
+            AddChild(root);
+            return root;
+        }
+        return null;
     }
 
     private async Task Teleport(Vector3 p, float yaw = 0, float pitch = 0)
