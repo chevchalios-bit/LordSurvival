@@ -16,6 +16,8 @@ Alle Zahlen sind Startwerte für die Balance und werden im Beta-Test angepasst (
 | R-V3 | Kochen am Lagerfeuer bringt 0 bis 40 % mehr Nährwert (Hunger + Durst) als die Zutaten. | `Survival.Nutrition`, Rezepte `eintopf`, `braten` | Regel R-V3 |
 | R-V4 | Warme Mahlzeit (Eintopf) macht 10 Minuten „satt“: Heilung × 1,5 (Master 02: zeitlich verteilte Nahrungseffekte). | `Survival.WellFedSeconds`, `Player.Use` | Regel R-V4 |
 | R-L1 | Beutetabellen nennen nur bekannte Gegenstände mit Grundwert (außer Tauschmarken). | `Inventory.RollLoot` | Regel R-L1 |
+| R-L2 | Beutetabellen stehen als Daten in `game/data/beute.json` (ins Programm eingebettet). Ohne Zustand würfelt eine Kiste genau wie die frühere Fassung im Code. | `Actors/LootData.cs` | Regel R-L2 |
+| R-L3 | Der Gebäudezustand ändert die Beute: gut erhalten (fluchtartig verlassen) +1 Wurf, weniger „nichts“, mehr Vorrat und Arznei; zerstört mehr Werkstoff, weniger Vorrat; völlig zerstört −1 Wurf, vor allem Werkstoff. Pflichtfunde bleiben immer. Heute: Häuser ohne Ruine = gut erhalten, Ruinen = zerstört, Bunker = normal; „völlig zerstört“ sobald der Generator es liefert. | `beute.json` „zustaende“, `ContainerInfo.State` | Regel R-L3 |
 
 ### Nährwerte (eine Quelle: `Survival.Nutrition`)
 
@@ -50,8 +52,8 @@ Alle Zahlen sind Startwerte für die Balance und werden im Beta-Test angepasst (
 
 | Kennung | Prio | Befund | Master | Nächster Schritt |
 |---|---|---|---|---|
-| GD-01 | P1 | Beute kennt keine Gebäudezustände (gut erhalten, zerstört, völlig zerstört), keine Beutestufe getrennt von der Gegnerstufe, keine Qualitätsbereiche je Tabelle (Qualität kommt nur aus dem Kistenseed), keine Wiederauffüllung und keine Suchzeit. Räume Wohnen, Laden, Halle und Gastraum haben keine eigene Tabelle. | 06 Beute, Lord 6.12. (Zustände) | Beutetabellen als Daten mit Raum × POI-Art × Zustand, eigener Schritt |
-| GD-02 | P1 | Werte stehen im C#-Code verteilt (Inventory, Crafting, Traders, Quests, Player). | 06/08/09 „datengetrieben“ | Datendateien unter `game/data/`, Lader, Gleichheitstest |
+| GD-01 | P1 | Teilweise erledigt: Zustände wirken (R-L2, R-L3). Offen: „völlig zerstört“ liefert der Generator noch nicht, keine Beutestufe getrennt von der Gegnerstufe, keine Qualitätsbereiche je Tabelle (Qualität kommt nur aus dem Kistenseed), keine Wiederauffüllung und keine Suchzeit. Räume Wohnen, Halle und Gastraum haben keine eigene Tabelle (Gastraum nutzt Küche). | 06 Beute, Lord 6.12. (Zustände) | Raumtabellen mit Welt-/POI-Thread abstimmen, Beutestufe |
+| GD-02 | P1 | Beute ist jetzt Daten (R-L2). Übrige Werte stehen noch im C#-Code verteilt (Inventory, Crafting, Traders, Quests, Player). | 06/08/09 „datengetrieben“ | Datendateien unter `game/data/`, Lader, Gleichheitstest |
 | GD-03 | P2 | Zustände Umweltbelastung (Hitze/Kälte) und Rückfall fehlen. | 02 Zustände | nach Wetter-Temperatur (Welt-Designer) |
 | GD-04 | P2 | Fortschritt kennt nur drei Wissenseinträge (Schmieden durch Übung, Arznei und Elektrik durch Forschungsunterlagen), keine Erfahrung, keine Stufen, kein Erfahrungsmalus beim Tod. | 07, 02 Tod | Fortschrittsplan als eigener Vorschlag an Lord |
 | GD-05 | P2 | Machete und Stahlrohr kommen in keiner Beutetabelle vor. Werkstoffe Nägel, Bretter, Blech, Holzkohle, Lehm, Zement kommen nie als Beute. | 06 Beute | mit GD-01 |

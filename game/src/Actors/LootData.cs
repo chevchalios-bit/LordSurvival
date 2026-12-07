@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using LordSurvival.Core;
+
+namespace LordSurvival.Actors;
+
+/// <summary>Zustand des Gebäudes, aus dem eine Kiste stammt (Lord 6.12.: jede POI-Art in drei Zuständen; R-L2).</summary>
+public enum LootState { Normal, GutErhalten, Zerstoert, VoelligZerstoert }
+
+/// <summary>
+/// Beutetabellen als Daten (game/data/beute.json, als Ressource ins Programm eingebettet, damit der Export sie immer enthält).
+/// Game Designer 7.12., docs/SPIELREGELN.md R-L1–R-L3. Ohne Zustand würfelt RollLoot genau wie die alte Fassung im Code.
+/// </summary>
+public static class LootData
+{
+    public sealed class Entry { [JsonPropertyName("id")] public string Id { get; set; } [JsonPropertyName("gewicht")] public float W { get; set; } [JsonPropertyName("min")] public int Min { get; set; } [JsonPropertyName("max")] public int Max { get; set; } }
+    public sealed class Table { [JsonPropertyName("eintraege")] public List<Entry> Entries { get; set; } = new(); [JsonPropertyName("pflicht")] public Dictionary<string, int> Required { get; set; } }
+    public sealed class State
+    {
+        [JsonPropertyName("name")] public string Name { get; set; }
+        [JsonPropertyName("wuerfe_plus")] public int RollsAdd { get; set; }
+        [JsonPropertyName("nichts")] public float Nothing { get; set; }
+        [JsonPropertyName("gruppen_faktor")] public Dictionary<string, float> GroupFactor { get; set; } = new();
+    }
+    public sealed class Doc
+    {
+        [JsonPropertyName("wuerfe")] public int[] Rolls { get; set; } = { 1, 3 };
+        [JsonPropertyName("nichts")] public float Nothing { get; set; } = 20f;
+        [JsonPropertyName("gruppen")] public Dictionary<string, List<string>> Groups { get; set; } = new();
+        [JsonPropertyName("zustaende")] public Dictionary<string, State> States { get; set; } = new();
+        [JsonPropertyName("tabellen")] public Dictionary<string, Table> Tables { get; set; } = new();
+    }
+
+    private static Doc _doc;
+    public static Doc D => _doc ??= Load();
+
+    public static string StateKey(LootState s) => s switch { LootState.GutErhalten => "gut_erhalten", LootState.Zerstoert => "zerstoert", LootState.VoelligZerstoert => "voellig_zerstoert", _ => null };
+
+    private static Doc Load()
+    {
+        var asm = typeof(LootData).Assembly;
+        string name = asm.GetManifestResourceNames().First(n => n.EndsWith("beute.json", StringComparison.Ordinal));
+        using var s = asm.GetManifestResourceStream(name);
+        return JsonSerializer.Deserialize<Doc>(s, new JsonSerializerOptions { ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
+    }
+
+    public static Table TableOf(string table) => D.Tables.TryGetValue(table, out var t) ? t : D.Tables["_standard"];
+
+    /// <summary>Gruppe eines Gegenstands (vorrat, arznei, werkstoff, werkzeug, wertsachen) oder null.</summary>
+    public static string GroupOf(string id) => D.Groups.FirstOrDefault(g => g.Value.Contains(id)).Key;
+
+    public static Dictionary<string, int> Roll(ulong seed, string table, LootState state = LootState.Normal)
+    {
+        var r = new Rng(seed);
+        var t = TableOf(table);
+        var st = StateKey(state) is { } k && D.States.TryGetValue(k, out var s) ? s : null;
+        var res = new Dictionary<string, int>();
+        if (t.Required != null) foreach (var (id, n) in t.Required) res[id] = n;
+        float Weight(Entry e) => st != null && GroupOf(e.Id) is { } g && st.GroupFactor.TryGetValue(g, out var f) ? e.W * f : e.W;
+        int rolls = r.Int(D.Rolls[0], D.Rolls[1] + 1) + (st?.RollsAdd ?? 0);
+        float total = t.Entries.Sum(Weight) + (st?.Nothing ?? D.Nothing);
+        for (int k2 = 0; k2 < rolls; k2++)
+        {
+            float x = r.Range(0, total), acc = 0;
+            foreach (var e in t.Entries)
+            {
+                acc += Weight(e);
+                if (x < acc) { res[e.Id] = (res.TryGetValue(e.Id, out var c) ? c : 0) + r.Int(e.Min, e.Max + 1); break; }
+            }
+        }
+        return res;
+    }
+}
