@@ -111,8 +111,8 @@
   ],
   "Visier_Kimme": [
    0,
-   0.0942,
-   0.11
+   0.1015,
+   0.19
   ],
   "Visier_Korn": [
    0,
@@ -123,10 +123,11 @@
  "hinweis_anbauteile": "Lords XML: keine eigenen Anbauteile, keine Seiten-/Laufaufsaetze. Bockflinte: Muzzle_L = oberer Lauf, Muzzle_R = unterer Lauf (Lords dBarrel); Koordinaten im Prefab nebeneinander, siehe hinweis_marker.",
  "fremdmarken": "Beretta",
  "materialwerte": {},
- "hinweis_marker": "Flinte ohne Kimme: Laufschiene hinten (0,0942) bis Perlkorn (0,1051), aus Hoehenprofil",
+ "hinweis_marker": "Flinte ohne Kimme: Auge 2 mm ueber Schiene am Basculeende (0,1015), Korn = Perlkorn-Oberkante 0,1051; Perlkorn sitzt sichtbar auf der Schiene (7.12.).",
  "skala": 1.0,
  "echtlaenge_m": 1.15,
  "laenge_mod_m": 1.163,
  "hinweis_skala": "Beretta 686 mit 28\"-Laeufen ~1150 mm, Modell 1163 mm (+1 %), nicht skaliert",
- "drei_mass": "Beretta 686 mit 28\"-Laeufen ~1150 mm, Modell 1163 mm (+1 %), nicht skaliert. Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen."
+ "drei_mass": "Beretta 686 mit 28\"-Laeufen ~1150 mm, Modell 1163 mm (+1 %), nicht skaliert. Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen.",
+ "auge_abstand": 0.3
 }

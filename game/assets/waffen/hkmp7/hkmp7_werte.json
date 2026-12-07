@@ -18097,7 +18097,7 @@
  "grundspiel_anpassungen": {},
  "varianten": {},
  "hinweis_anbauteile": "Lords XML: nur Grundspiel-Anbauteile (Visiere/Licht/Laser), am Modell keine eigenen Teile.",
- "hinweis_marker": "Klappdiopter hinten (Oberkante 0,1109), Klappkorn vorn (0,1065), Lochmitte/Kornspitze geschaetzt",
+ "hinweis_marker": "Diopter hinten: Ring 0,092-0,111, Lochmitte 0,1015 (z -0,294); Korn: Pfostenspitze im Tunnel 0,0975 (Haube 0,1065), aus Querprofil und Nahbild 7.12.",
  "fremdmarken": "Heckler & Koch",
  "lizenz": {
   "modell": "Cyberpunk-2077-Mod 'HK SMG PACK' (Nexus), ueber Lords Mod: ROT, nur privat",

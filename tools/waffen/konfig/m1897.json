@@ -308,7 +308,7 @@
   ],
   "Visier_Kimme": [
    0,
-   0.0655,
+   0.0672,
    0.12
   ],
   "Visier_Korn": [
@@ -320,7 +320,7 @@
  "hinweis_anbauteile": "Lords M97Parts: Bajonett, Choke, Leuchtkorn, Hitzeschild, Sonderladungen mit eigenen Huelsen (2 sichtbare Patronen). Brand/Kryo/Verstrahlt/Energie sind Fremdteile aus Fallout/Resident Evil und unrealistisch: als Fremdteil markiert, Lord entscheidet.",
  "fremdmarken": "Winchester; Resident Evil Village (Capcom) als Modellherkunft",
  "materialwerte": {},
- "hinweis_marker": "Trench Gun ohne Kimme: Kimme = hinteres Ende der Gehaeuseoberseite (Zielrille, 0,0655 bei z 0,12, vor dem Hahn), Korn = Perlkorn 0,0665; aus Querprofil 7.12.",
+ "hinweis_marker": "Trench Gun ohne Kimme: Kimme = hinteres Ende der Gehaeuseoberseite (Zielrille, 0,0672 bei z 0,12 = 0,6 mm über Gehäuserücken, damit das Perlkorn frei über dem Bogen steht), Korn = Perlkorn 0,0665; aus Querprofil 7.12.",
  "skala": 0.881,
  "echtlaenge_m": 0.997,
  "laenge_mod_m": 1.132,
@@ -329,10 +329,10 @@
  "auge_abstand": 0.26,
  "anschlag_drehen": {
   "Hahn": [
-   50,
+   70,
    0,
    0
   ]
  },
- "hinweis_auge": "Auge 26 cm (skaliert) hinter dem Gehaeuseende ueber dem Kolbenhals; Anschlag-/Visierbild mit gespanntem Hahn (+50 Grad), sonst verdeckt der stehende Hahn die Zielrille. Ruhe, Seite, Boden in Rast."
+ "hinweis_auge": "Auge 26 cm (skaliert) hinter dem Gehaeuseende ueber dem Kolbenhals; Anschlag-/Visierbild mit gespanntem Hahn (+70 Grad, Hahnspitze dann 5 mm unter der Linie), sonst verdeckt der stehende Hahn die Zielrille. Ruhe, Seite, Boden in Rast."
 }

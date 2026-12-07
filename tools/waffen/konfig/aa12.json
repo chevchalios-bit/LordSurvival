@@ -88,19 +88,19 @@
   ],
   "Visier_Kimme": [
    0,
-   0.15,
+   0.155,
    0.0
   ],
   "Visier_Korn": [
    0,
-   0.148,
-   0.485
+   0.159,
+   0.476
   ]
  },
  "hinweis_anbauteile": "Lords XML: keine Anbauteil-Aufnahmen am Modell, Grundspiel-Licht/Laser/Visiere/Muendung gesperrt. Senkrechter Vordergriff fest.",
  "fremdmarken": "MPS AA-12",
  "materialwerte": {},
- "hinweis_marker": "Diopterloch im Tragegriff (Lochmitte ~0,150 aus Querprofil z 0,0), Kornspitze zwischen den Schutzohren (~0,148, Ohren 0,159); 7.12. nachgemessen",
+ "hinweis_marker": "Diopter hinten: Ring 0,1482..0,1619, Lochmitte 0,155 (Querprofil + Nahbild 7.12.); Korn: Pfostenspitze 0,159 bei z 0,476.",
  "skala": 1.0,
  "echtlaenge_m": 0.966,
  "laenge_mod_m": 0.962,

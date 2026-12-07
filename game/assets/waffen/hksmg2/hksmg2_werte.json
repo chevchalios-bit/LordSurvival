@@ -18097,7 +18097,7 @@
  "grundspiel_anpassungen": {},
  "varianten": {},
  "hinweis_anbauteile": "Lords XML: nur Grundspiel-Anbauteile (Visiere/Licht/Laser), am Modell keine eigenen Teile. Das Material HS2_mp5a5_body (678 Dreiecke) ist Teil des Gehaeusenetzes (Lord-MP5-Textur auf Kleinteilen), kein abnehmbares Teil; bleibt am Gehaeuse.",
- "hinweis_marker": "Diopter hinten (0,1097), Ringkorn vorn (0,1153), geschaetzt",
+ "hinweis_marker": "Trommeldiopter hinten: Lochmitte 0,1068 (aus kimme_korn_nah nachgemessen, 7.12.), Ringkorn vorn: Ringmitte 0,105 (Ring 0,0905..0,1153); Ring soll konzentrisch im Diopter stehen.",
  "fremdmarken": "Heckler & Koch",
  "lizenz": {
   "modell": "Cyberpunk-2077-Mod 'HK SMG PACK' (Nexus), ueber Lords Mod: ROT, nur privat",

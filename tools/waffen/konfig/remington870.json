@@ -184,5 +184,7 @@
  "echtlaenge_m": 0.978,
  "laenge_mod_m": 1.096,
  "hinweis_skala": "Massstab-Waechter 7.12. (M-28): Faktor 0,892 (978/1096); danach gesamt 978 (0 %), Schaftlaenge 342 (−3,9 %), Abzug-Muendung 637 zu 622 (+2,4 %). Laufmuendung 23,1 zu ~21 mm (P2: Korn/Schiene vermutlich mitgemessen)",
- "drei_mass": "Remington 870 Express Tactical (Bezug Remington: 18,5″-Lauf, Gesamt 38,5″ = 978 mm, Schaftlaenge 14″ = 356 mm). Modell: gesamt 1096 mm (+12,1 %), Schaftlaenge Abzug-Kolbenende 383 mm (+7,7 %), Abzug-Muendung 714 mm zu ~622 mm (+14,8 %; mit 20″-Lauf ~660 mm: +8,2 %). Laufmuendung aussen 25,9 mm hoch (12er-Lauf ~21 mm: +23 %). Patrone (Requisit) 83 mm/Ø 29 mm, Mass weicht ab. Massstab-Waechter 7.12. (M-28): Faktor 0,892 (978/1096); danach gesamt 978 (0 %), Schaftlaenge 342 (−3,9 %), Abzug-Muendung 637 zu 622 (+2,4 %). Laufmuendung 23,1 zu ~21 mm (P2: Korn/Schiene vermutlich mitgemessen)."
+ "drei_mass": "Remington 870 Express Tactical (Bezug Remington: 18,5″-Lauf, Gesamt 38,5″ = 978 mm, Schaftlaenge 14″ = 356 mm). Modell: gesamt 1096 mm (+12,1 %), Schaftlaenge Abzug-Kolbenende 383 mm (+7,7 %), Abzug-Muendung 714 mm zu ~622 mm (+14,8 %; mit 20″-Lauf ~660 mm: +8,2 %). Laufmuendung aussen 25,9 mm hoch (12er-Lauf ~21 mm: +23 %). Patrone (Requisit) 83 mm/Ø 29 mm, Mass weicht ab. Massstab-Waechter 7.12. (M-28): Faktor 0,892 (978/1096); danach gesamt 978 (0 %), Schaftlaenge 342 (−3,9 %), Abzug-Muendung 637 zu 622 (+2,4 %). Laufmuendung 23,1 zu ~21 mm (P2: Korn/Schiene vermutlich mitgemessen).",
+ "auge_abstand": 0.22,
+ "hinweis_auge": "Auge 0,22 m hinter der Geisterring-Kimme (Wangenauflage über dem Schaftrücken); bei 0,10 schnitt die Near-Plane Gehäuseende und Schaftrücken an (Bild-QS 7.12.)."
 }

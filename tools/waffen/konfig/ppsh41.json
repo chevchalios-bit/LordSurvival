@@ -84,7 +84,7 @@
   "PP_pp_ppdrumammo_Mesh": [
    "Patronen_Trommel",
    "Magazin_Trommel",
-   "anbau"
+   "patrone"
   ],
   "PP_pp_ppholo_Mesh": [
    "Optik_Holo",
@@ -105,9 +105,6 @@
   "Magazin_Trommel": {
    "platz": "magazin",
    "hinweis": "71-Schuss-Trommel, ersetzt Stangenmagazin"
-  },
-  "Patronen_Trommel": {
-   "platz": "magazin"
   },
   "Optik_Holo": {
    "platz": "visier"
@@ -151,19 +148,19 @@
   ],
   "Visier_Kimme": [
    0,
-   0.102,
+   0.1021,
    0.17
   ],
   "Visier_Korn": [
    0,
-   0.104,
+   0.0975,
    0.61
   ]
  },
  "hinweis_anbauteile": "Lords PPParts: Trommelmagazin (mit eigenen Patronen), Holo-Visier, Laser-Modul. Holo/Laser sind Fantasieteile der New-Vegas-Mod.",
  "fremdmarken": "keine Marken; Holo-Visier/Laser aus der New-Vegas-Mod",
  "materialwerte": {},
- "hinweis_marker": "Klappkimme auf dem Gehaeusedeckel (Oberkante 0,1075), Kornsaeule im Tunnel (Haube 0,1141), geschaetzt",
+ "hinweis_marker": "Kimme: Kerbengrund 0,1021 (z 0,14..0,19); Korn: Pfostenspitze 0,0975 unter der Haube (0,111..0,114), aus Querprofil 7.12.; Kornspitze sitzt bündig in der Kimmenkerbe.",
  "skala": 0.9045,
  "echtlaenge_m": 0.843,
  "laenge_mod_m": 0.932,

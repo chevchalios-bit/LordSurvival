@@ -10,7 +10,7 @@
   "Optik_Holo": 7080,
   "Laser": 13409
  },
- "dreiecke_standard": 53499,
+ "dreiecke_standard": 59486,
  "dreiecke_alle": 88146,
  "drehpunkte": {
   "Gehaeuse": [
@@ -44,9 +44,9 @@
    0.0
   ],
   "Patronen_Trommel": [
-   0.0,
-   0.0,
-   0.0
+   0.00385,
+   0.04515,
+   -0.25436
   ],
   "Optik_Holo": [
    0.0,
@@ -67,12 +67,12 @@
   ],
   "Visier_Kimme": [
    0.0,
-   0.09226,
+   0.09235,
    -0.15377
   ],
   "Visier_Korn": [
    0.0,
-   0.09407,
+   0.08819,
    -0.55174
   ],
   "Hand_R": [

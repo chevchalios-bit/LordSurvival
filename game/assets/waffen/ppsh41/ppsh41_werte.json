@@ -18103,9 +18103,6 @@
    "platz": "magazin",
    "hinweis": "71-Schuss-Trommel, ersetzt Stangenmagazin"
   },
-  "Patronen_Trommel": {
-   "platz": "magazin"
-  },
   "Optik_Holo": {
    "platz": "visier"
   },
@@ -18224,7 +18221,7 @@
  "grundspiel_anpassungen": {},
  "varianten": {},
  "hinweis_anbauteile": "Lords PPParts: Trommelmagazin (mit eigenen Patronen), Holo-Visier, Laser-Modul. Holo/Laser sind Fantasieteile der New-Vegas-Mod.",
- "hinweis_marker": "Klappkimme auf dem Gehaeusedeckel (Oberkante 0,1075), Kornsaeule im Tunnel (Haube 0,1141), geschaetzt",
+ "hinweis_marker": "Kimme: Kerbengrund 0,1021 (z 0,14..0,19); Korn: Pfostenspitze 0,0975 unter der Haube (0,111..0,114), aus Querprofil 7.12.; Kornspitze sitzt bündig in der Kimmenkerbe.",
  "fremdmarken": "keine Marken; Holo-Visier/Laser aus der New-Vegas-Mod",
  "lizenz": {
   "modell": "Fallout-New-Vegas-Mod PPHZ/PPSZ (Nexus), ueber Lords Mod: ROT, nur privat",

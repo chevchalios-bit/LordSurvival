@@ -18705,7 +18705,7 @@
  },
  "varianten": {},
  "hinweis_anbauteile": "Lords XML: keine Anbauteil-Aufnahmen am Modell, Grundspiel-Licht/Laser/Visiere/Muendung gesperrt. Senkrechter Vordergriff fest.",
- "hinweis_marker": "Diopterloch im Tragegriff (Lochmitte ~0,150 aus Querprofil z 0,0), Kornspitze zwischen den Schutzohren (~0,148, Ohren 0,159); 7.12. nachgemessen",
+ "hinweis_marker": "Diopter hinten: Ring 0,1482..0,1619, Lochmitte 0,155 (Querprofil + Nahbild 7.12.); Korn: Pfostenspitze 0,159 bei z 0,476.",
  "fremdmarken": "MPS AA-12",
  "lizenz": {
   "modell": "Cyberpunk-2077-Mod 'AA12' (Lords Ordner Cyper\\AA12): ROT, nur privat",

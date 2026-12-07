@@ -89,22 +89,23 @@
   ],
   "Visier_Kimme": [
    0,
-   0.103,
+   0.1068,
    -0.22
   ],
   "Visier_Korn": [
    0,
-   0.103,
+   0.105,
    0.06
   ]
  },
  "hinweis_anbauteile": "Lords XML: nur Grundspiel-Anbauteile (Visiere/Licht/Laser), am Modell keine eigenen Teile. Das Material HS2_mp5a5_body (678 Dreiecke) ist Teil des Gehaeusenetzes (Lord-MP5-Textur auf Kleinteilen), kein abnehmbares Teil; bleibt am Gehaeuse.",
  "fremdmarken": "Heckler & Koch",
  "materialwerte": {},
- "hinweis_marker": "Diopter hinten (0,1097), Ringkorn vorn (0,1153), geschaetzt",
+ "hinweis_marker": "Trommeldiopter hinten: Lochmitte 0,1068 (aus kimme_korn_nah nachgemessen, 7.12.), Ringkorn vorn: Ringmitte 0,105 (Ring 0,0905..0,1153); Ring soll konzentrisch im Diopter stehen.",
  "skala": 1.0,
  "echtlaenge_m": null,
  "laenge_mod_m": 0.354,
  "hinweis_skala": "HK SMG II (Prototyp): kein gesicherter Bezugswert; Modell 354 mm ohne Schulterstuetze, nicht skaliert",
- "drei_mass": "HK SMG II (Prototyp): kein gesicherter Bezugswert; Modell 354 mm ohne Schulterstuetze, nicht skaliert. Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen."
+ "drei_mass": "HK SMG II (Prototyp): kein gesicherter Bezugswert; Modell 354 mm ohne Schulterstuetze, nicht skaliert. Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen.",
+ "hinweis_kimmenfluegel": "Stirnflaechen der Kimmenschutzfluegel liegen im Originalmodell auf einem hellen Texturbereich (UV), nur aus Visiernaehe sichtbar."
 }

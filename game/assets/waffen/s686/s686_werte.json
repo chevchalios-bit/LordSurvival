@@ -18751,7 +18751,7 @@
  },
  "varianten": {},
  "hinweis_anbauteile": "Lords XML: keine eigenen Anbauteile, keine Seiten-/Laufaufsaetze. Bockflinte: Muzzle_L = oberer Lauf, Muzzle_R = unterer Lauf (Lords dBarrel); Koordinaten im Prefab nebeneinander, siehe hinweis_marker.",
- "hinweis_marker": "Flinte ohne Kimme: Laufschiene hinten (0,0942) bis Perlkorn (0,1051), aus Hoehenprofil",
+ "hinweis_marker": "Flinte ohne Kimme: Auge 2 mm ueber Schiene am Basculeende (0,1015), Korn = Perlkorn-Oberkante 0,1051; Perlkorn sitzt sichtbar auf der Schiene (7.12.).",
  "fremdmarken": "Beretta",
  "lizenz": {
   "modell": "Ready-or-Not-Mod 'S686' (Beretta 686): ROT, nur privat",
