@@ -586,3 +586,4 @@ Neu P1: konzentrische Bögen auf der Ziegelfassade (TA-T9 handel.png).
 - 05:00 main 7c847d0 = #13-Nachtrag 4cfc382 (endfrei), geprüft. Bild-QS: bunker40 frei (P2 Schlitz/Beton).
 - 05:10 Lizenz CMU Mocap 79_01 (PR #14 9a65932) ok: frei, Danksagung in LIZENZEN.md eingetragen (bei Spiel-Credits nennen). Schwung R1 Bild bei Bild-QS.
 - 05:16 PR #21 Atmo-Nähte (7e18a29) selbst gemessen: drone_corridor 2,8/p95 4,9, stadt_wind_blech 0,1/1,6, wind_gebirge 0,3/2,7 frei; drone_hum 1,8 > p95 1,7 → P1 GESPERRT (Pumpen im Takt). Lautheit −24,9…−27,1 LUFS, Spitzen ≤ −8,6 dBFS. POI v1 R2: Sockel 0,45 ohne Stufe vor Tür hochgestuft auf P1 (Schritthöhe 0,35).
+- 05:18 ENDFREIGABE PR #21 49cacfc (nur 4 OGG; drone_hum Naht 0,4 dB < p95 1,7, −24,9 LUFS, Peak −14,5). Nur Audiodateien, kein Code → Merge durch Spiel-Thread.
