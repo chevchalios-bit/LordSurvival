@@ -18824,7 +18824,7 @@
  },
  "varianten": {},
  "hinweis_anbauteile": "Lords Mod hat fuer den Kar98k keine eigenen Anbauteile. Ladestreifen und Patronen sind Requisiten fuer das Nachladen (Steckplatz requisit_nachladen), keine Anbauteile.",
- "hinweis_marker": "Kimme = Grund der V-Kerbe (0,0877, aus Nahbild nachgemessen), Korn = Spitze des Kornstifts im Kornschutz (0,0825 aus Querprofil), nicht die Ringoberkante",
+ "hinweis_marker": "Kimme = Grund der V-Kerbe (0,0877), Korn = Spitze des Kornstifts im Kornschutz (0,0886), beide aus den Nahbildern 7.12. nachgemessen (Spitze buendig im Kerbengrund)",
  "fremdmarken": "Mauser/Kar98k ist Bauartbezeichnung; Texturen ggf. mit Waffenamt-/Herstellerstempeln. Vor Weitergabe pruefen.",
  "lizenz": {
   "modell": "Fallout-4-Mod 'MW2019 Kar98K' von PanzerKaii (Nexus), ueber Lords Mod: ROT, nur privat",

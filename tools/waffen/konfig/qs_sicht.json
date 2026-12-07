@@ -244,11 +244,11 @@
   ],
   "S1": [
    true,
-   "Kimme mit Kerbe, Kornblatt mittig darin, Oberkante bündig (Bildmitte vergrößert geprüft)."
+   "kimme_korn_nah 7.12.: Kornblatt buendig in der flachen Kimme (Kerbe ~1,5 mm tief; Kimme 0,0676, Korn 0,068 aus Querprofil)."
   ],
   "S3": [
    true,
-   "Gemessen im Anschlagbild: links 55 / rechts 71, Schattenseite 78 %."
+   "Gemessen im Anschlagbild: links 55 / rechts 70, Schattenseite 79 %."
   ]
  },
  "pt9m": {
@@ -748,7 +748,7 @@
   ],
   "S1": [
    true,
-   "Kornspitze im Korntunnel mittig über der Kimmenkerbe (Bildmitte vergrößert geprüft); Kimme und Korn aus dem Profil gemessen."
+   "kimme_korn_nah 7.12.: Kornstift-Spitze steht im Grund der V-Kerbe, Kornschutz-Ring darueber (Kimme 0,0877 Kerbengrund, Korn 0,0886 Stiftspitze, aus Nahbildern nachgemessen)."
   ],
   "S3": [
    true,
@@ -916,11 +916,11 @@
   ],
   "S1": [
    true,
-   "Perlkorn mittig im V des Buckhorn-Visiers (kimme_korn_nah). Auge 16 cm hinter der Kimme ueber dem Gehaeuse vor dem Hahn (auge_abstand), vorher steckte die Kamera in der Huelse."
+   "Perlkorn mittig im Buckhorn-V (kimme_korn_nah). Auge 37 cm hinter der Kimme, Wange am Kolbenruecken (auge_abstand). Hinweis: Der Hahn in Rast ragt in Lords Modell ~5 mm ueber die Visierlinie und verdeckt im Anschlagbild die Kimme; zum Zielen wird gespannt (Hahn kippt nach hinten unten)."
   ],
   "S3": [
    true,
-   "Gemessen im Anschlagbild: links 47 / rechts 57, Schattenseite 82 %."
+   "Gemessen im Anschlagbild: links 32 / rechts 44, Schattenseite 74 %."
   ]
  }
 }
