@@ -97,6 +97,7 @@ public static class TestRunner
         Run(BiomeTest);
         Run(BiomeWorldTest);
         if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("LS_TEST"))) foreach (var (n, ok, d) in LordSurvival.Vfx.VfxTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in LordSurvival.Audio.AudioTest.Run()) Check(n, ok, d);
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
@@ -1142,7 +1143,7 @@ public static class TestRunner
     private static void FractureMeshTest()
     {
         // Krater (Master v18 04d, QS-Sperre 6.12. 16:56): Netz geschlossen, einheitlich nach außen, ohne Überstand über die Hülle
-        int meshes = 0, open = 0, nonManifold = 0, inverted = 0, outside = 0, totalTris = 0, maxTris = 0, breakTris = 0;
+        int meshes = 0, open = 0, nonManifold = 0, inverted = 0, outside = 0, totalTris = 0, maxTris = 0, breakTris = 0, healthy = 0, rounded = 0, deepH = 0;
         Fracture.Debug = true;
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var probes = new List<(string name, Func<Fracture.Field> mk, Vector3 c)>();
@@ -1170,6 +1171,8 @@ public static class TestRunner
                         foreach (var q in new[] { a, bb, cc }) if (q.X < f.Min.X - 0.02f || q.Y < f.Min.Y - 0.02f || q.Z < f.Min.Z - 0.02f || q.X > f.Max.X + 0.02f || q.Y > f.Max.Y + 0.02f || q.Z > f.Max.Z + 0.02f) { outside++; break; }
                     }
                     for (int i = 0; i < b.U2.Count; i += 3) if (b.U2[i].X > 0.5f) breakTris++;
+                    if (kind != Fracture.Break.Metall)
+                        for (int i = 0; i < b.V.Count; i++) if (b.U2[i].X < 0.5f) { healthy++; float sd0 = f.ShapeSdf(b.V[i]); if (sd0 < -0.004f) rounded++; if (sd0 < -0.06f) deepH++; }
                     bool bad = false;
                     foreach (var ((u, w), n) in edges)
                     {
@@ -1183,6 +1186,8 @@ public static class TestRunner
         Fracture.Debug = false;
         bool ok = open == 0 && nonManifold == 0 && inverted == 0 && outside == 0 && breakTris > 0;
         Check("Krater-Netz geschlossen und sauber", ok, $"{meshes} Netze ({Blocks.Shapes.Length} Formen + Kasten × 4 Stufen × 4 Baustoffe), offene Kanten {open}, mehrfach genutzte Kanten {nonManifold}, umgeklappt {inverted}, außerhalb der Hülle {outside}, Bruchdreiecke {breakTris}, Ø {totalTris / Math.Max(1, meshes)} / max {maxTris} Dreiecke, {sw.Elapsed.TotalMilliseconds / Math.Max(1, meshes):0.0} ms je Netz" + (worst != "" ? $", erster Fehler: {worst}" : ""));
+        // Ober-QS P1 „Kissenkanten“ (Bau/Welt-QS Runde 26): heile Flächen beschädigter Blöcke bleiben auf der Hülle, Kanten scharf
+        Check("Bruchnetz: heile Kanten scharf", rounded <= healthy / 50, $"heile Eckpunkte {healthy}, davon mehr als 4 mm unter der Hülle (abgerundet) {rounded}, tiefer als 6 cm {deepH} ({100.0 * rounded / Math.Max(1, healthy):0.0} %, Grenze 2 %, vor 0.41 rund 12 %)");
     }
 
     private static void BlockLimitTest()
