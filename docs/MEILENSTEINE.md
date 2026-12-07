@@ -1,5 +1,7 @@
 # Meilensteine
 
+Zeitplan mit Abhängigkeiten und Zeiträumen: siehe [ROADMAP.md](ROADMAP.md) (gepflegt vom Roadmap-Thread).
+
 | Meilenstein | Inhalt | Kapitel | Stand |
 |---|---|---|---|
 | **M1 Verlassenes Tal** | Welt aus Seed (Höhenfeld, Stadt, Kleinstädte, Dörfer, Weiler, Einzellagen, Straßen, Pfade), Spielfigur mit Parkour-Grundlagen, Versorgung und Zustände, Beute-Kisten, Ortszombies nach Dichte, Wanderhorden, Tag/Nacht, Wetter, Nebel, Nässe, Leistungsanzeige mit Messlauf, Autosave | 01, 01a, 02, 02a (Teil), 03 (Teil), 05 (Teil), 06 (Teil), 10, 10a–10e, 13b, 13c | technischer Checkpoint, wartet auf Messung am Referenz-PC |
