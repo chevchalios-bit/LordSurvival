@@ -173,6 +173,13 @@ public partial class GrassField : Node3D
         new Vector2(WertRauschen(x * 0.035f + 3.1f, z * 0.035f) - 0.5f, WertRauschen(x * 0.035f + 40.3f, z * 0.035f + 17f) - 0.5f) * 30f
         + new Vector2(WertRauschen(x * 0.11f, z * 0.11f + 7.7f) - 0.5f, WertRauschen(x * 0.11f + 23f, z * 0.11f + 51f) - 0.5f) * 9f;
 
+    /// <summary>Anteil Binsen-Horste in der Aue (gebündelt in feuchten Senken, Ober-QS R40). Platzhalter bis Binsenmodell.</summary>
+    public static float Binse(float aue, float x, float z) =>
+        aue * 0.85f * Mathf.SmoothStep(0.5f, 0.72f, WertRauschen(x * 0.15f + 61f, z * 0.15f + 2f) * 0.7f + WertRauschen(x * 0.6f, z * 0.6f + 9f) * 0.3f);
+
+    /// <summary>Binse: Grasbüschel hoch und schmal (steife, senkrechte Halme).</summary>
+    public static Basis BinsenForm(float yaw, float sc) => new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc * 0.45f, sc * 2.3f, sc * 0.45f));
+
     /// <summary>Glattes Wertrauschen 0..1 ohne Periode (Gitter gehasht).</summary>
     public static float WertRauschen(float x, float z)
     {
@@ -206,8 +213,13 @@ public partial class GrassField : Node3D
                 if (pick > dens) continue;
                 float y = _w.Height(x, z) - 0.03f;
                 var basis = new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc));
-                xf.Add(new Transform3D(basis, new Vector3(x, y, z)));
                 float dry = Math.Clamp((dryR - 0.75f) * 3f + _w.DirtMask(x, z) * 1.2f, 0, 1);
+                if (_w.Biomes != null)
+                {
+                    var bv = BiomVersatz(x, z);
+                    if (hue < Binse(_w.Biomes.Weight(x + bv.X, z + bv.Y, Biome.Aue), x, z)) { basis = BinsenForm(yaw, sc); dry = 0f; }
+                }
+                xf.Add(new Transform3D(basis, new Vector3(x, y, z)));
                 cd.Add(new Color(hue, dry, 0, 0));
             }
         var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = _mesh, InstanceCount = xf.Count };

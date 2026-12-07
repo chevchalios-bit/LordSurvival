@@ -243,9 +243,14 @@ public partial class SpielVorschau : Node3D
                 if (px * px + pz * pz < r * r) continue;
                 float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
                 if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px + Verzahnung(px, pz))))) continue;
-                float sc = 0.7f + (float)rng.Next() * 0.6f;
-                xf.Add(new Transform3D(new Basis(Vector3.Up, (float)rng.Next() * MathF.Tau).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc)), new Vector3(px, -0.03f, pz)));
-                cd.Add(new Color((float)rng.Next(), Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1), 0, 0));
+                float sc = 0.7f + (float)rng.Next() * 0.6f, yaw = (float)rng.Next() * MathF.Tau, hue = (float)rng.Next(), dry = Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1);
+                var basis = new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc));
+                // Binsen in der Aue wie im Spiel (GrassField.Binse), Aue-Gewicht aus der verzahnten Grenze
+                float sb = Mathf.SmoothStep(-breite, breite, px + Verzahnung(px, pz));
+                float aue = Mathf.Lerp(A("biom", "wiese") == "aue" ? 1f : 0f, A("biom2", A("biom", "wiese")) == "aue" ? 1f : 0f, sb);
+                if (hue < GrassField.Binse(aue, px, pz)) { basis = GrassField.BinsenForm(yaw, sc); dry = 0f; }
+                xf.Add(new Transform3D(basis, new Vector3(px, -0.03f, pz)));
+                cd.Add(new Color(hue, dry, 0, 0));
             }
         var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = GrassField.BuildClump(), InstanceCount = xf.Count };
         for (int q = 0; q < xf.Count; q++) { mm.SetInstanceTransform(q, xf[q]); mm.SetInstanceCustomData(q, cd[q]); }
