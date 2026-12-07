@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using LordSurvival.Core;
 
@@ -38,10 +39,40 @@ public sealed partial class WorldGen
                 if (b.Kind == BuildingKind.GasStation) ShapeGasStation(b);
                 SnapToGrid(b);
                 if (!PoiBlocks.Handles(b.Kind)) continue;
+                Articulate(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)));
                 b.State = RollState(s, b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x5747E)));
                 b.Ruined = b.State == PoiState.Ruine;
                 if (b.Kind is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation) b.Height = PoiBlocks.StoreyCells;   // erste Version: ein Geschoss
             }
+    }
+
+    /// <summary>Gegliederter Baukörper nach Art des Vorbilds (Lord 7.12.: „keine viereckigen Schuhkartons“, docs/POI.md):
+    /// Veranda (2 Zellen) vor der Haustür und Anbau mit Pultdach (3 Zellen) an einer Giebelseite. Beides wird vom Bauplatz abgezogen,
+    /// das Hauptgebäude rückt also nach innen; Abstände zu Nachbarn und Straßen bleiben wie geplant.</summary>
+    private static void Articulate(Building b, Rng r)
+    {
+        if (b.Kind is not (BuildingKind.House or BuildingKind.Hut)) return;
+        static void Cut(Building b, int side, int n)
+        {
+            var o = side switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
+            bool z = side is 0 or 2;
+            b.Size -= z ? new Vector2(0, n) : new Vector2(n, 0);
+            b.Center -= o * (n / 2f);
+        }
+        bool doorZ = b.DoorSide is 0 or 2;
+        int depth = (int)MathF.Round(doorZ ? b.Size.Y : b.Size.X);
+        if (b.Kind == BuildingKind.Hut) { if (depth >= 6 && r.Chance(0.6)) { b.Porch = 1; Cut(b, b.DoorSide, 1); } return; }
+        if (depth >= 8 && r.Chance(0.75)) { b.Porch = 2; Cut(b, b.DoorSide, 2); }
+        // Anbau an einem Giebelende (First liegt über der langen Seite); nur wenn der First dabei nicht kippt
+        float sx = b.Size.X, sz = b.Size.Y;
+        bool ridgeZ = sx <= sz;
+        int lng = (int)MathF.Round(ridgeZ ? sz : sx), sht = (int)MathF.Round(ridgeZ ? sx : sz);
+        if (lng - 3 <= sht || sht < 6 || !r.Chance(0.6)) return;
+        int[] ends = ridgeZ ? new[] { 0, 2 } : new[] { 3, 1 };
+        var free = ends.Where(e => e != b.DoorSide).ToArray();
+        int side = free[r.Int(0, free.Length)];
+        b.AnnexSide = side;
+        Cut(b, side, 3);
     }
 
     /// <summary>Tankstelle: das Grundstück wird zu Verkaufsraum (hinten) und Vordach mit Zapfsäulen (zur Tür hin).</summary>
