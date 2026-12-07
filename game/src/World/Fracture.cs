@@ -764,7 +764,10 @@ public static class Fracture
                         if ((!ex || t + 0.025f > a1 - RebarCover + 1e-4f) && !float.IsNaN(run))
                         {
                             float end = ex ? t : t - 0.025f;
-                            if (end - run >= 0.04f && segs < maxSegs) Rod(basePt + ax * MathF.Max(a0 + RebarCover, run - 0.03f), basePt + ax * MathF.Min(a1 - RebarCover, end + 0.03f));
+                            // mindestens ein Ende steckt im Beton (Bau/Welt-QS: kein Stab frei in der Luft)
+                            float t0 = MathF.Max(a0 + RebarCover, run - 0.03f), t1 = MathF.Min(a1 - RebarCover, end + 0.03f);
+                            bool anchored = f.Sdf(basePt + ax * (t0 - 0.01f)) < 0 || f.Sdf(basePt + ax * (t1 + 0.01f)) < 0 || f.Sdf(basePt + ax * (t0 + 0.005f)) < 0 || f.Sdf(basePt + ax * (t1 - 0.005f)) < 0;
+                            if (end - run >= 0.04f && anchored && segs < maxSegs) Rod(basePt + ax * t0, basePt + ax * t1);
                             run = float.NaN;
                         }
                     }

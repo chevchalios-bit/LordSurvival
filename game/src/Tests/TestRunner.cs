@@ -1187,7 +1187,7 @@ public static class TestRunner
     private static void RebarTest()
     {
         // B41-4 (Bau/Welt-QS Runde 37): Stahlbeton zeigt im Ausbruch echte Bewehrungsstäbe (Geometrie), Beton nicht
-        int withRebar = 0, segs = 0, outside = 0, notMarked = 0, plain = 0, fields = 0;
+        int withRebar = 0, segs = 0, outside = 0, notMarked = 0, plain = 0, fields = 0, loose = 0;
         for (int seed = 1; seed <= 24; seed++)
             for (int stage = 3; stage <= 4; stage++)
             {
@@ -1201,6 +1201,15 @@ public static class TestRunner
                 for (int i = 0; i < b.V.Count; i++)
                     if (b.U2[i].Y < -0.5f) { if (f.ShapeSdf(b.V[i]) > 0.002f) outside++; }
                 int rodVerts = Fracture.DebugRebar * 24;
+                for (int r0 = b.V.Count - rodVerts; r0 < b.V.Count; r0 += 24)
+                {
+                    // Stabachse aus den Eckpunkten: Mittelpunkte der beiden Enden; ein Ende muss im Beton stecken
+                    Vector3 e0 = Vector3.Zero, e1 = Vector3.Zero;
+                    for (int k = 0; k < 4; k++) { e0 += b.V[r0 + k * 6] + b.V[r0 + k * 6 + 3] + b.V[r0 + k * 6 + 5]; e1 += b.V[r0 + k * 6 + 1] + b.V[r0 + k * 6 + 2] + b.V[r0 + k * 6 + 4]; }
+                    e0 /= 12f; e1 /= 12f;   // je Ende alle 12 Eckpunkte: Ringversatz hebt sich auf, Mitte exakt auf der Achse
+                    var ax = (e1 - e0).Normalized();
+                    if (!(f.Sdf(e0 - ax * 0.01f) < 0 || f.Sdf(e1 + ax * 0.01f) < 0 || f.Sdf(e0 + ax * 0.005f) < 0 || f.Sdf(e1 - ax * 0.005f) < 0)) loose++;
+                }
                 for (int i = b.V.Count - rodVerts; i < b.V.Count; i++) if (b.U2[i].Y > -0.5f) notMarked++;
                 var fb = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
                 var bb = new MeshBuilder();
@@ -1208,8 +1217,8 @@ public static class TestRunner
                 Fracture.Replace(bb, 0, fb, new Vector3(0, 0.5f, 0), stage, seed * 13 + stage, Colors.White, Fracture.Break.Beton);
                 plain += bb.U2.Count(u => u.Y < -0.5f);
             }
-        Check("Stahlbeton: Bewehrung im Ausbruch", withRebar * 2 >= fields && outside == 0 && notMarked == 0 && plain == 0,
-            $"{fields} Blöcke Stufe 3–4, mit Stäben {withRebar}, Stabstücke {segs}, außerhalb der Form {outside}, ohne Stahlmarke {notMarked}, Stäbe in reinem Beton {plain}");
+        Check("Stahlbeton: Bewehrung im Ausbruch", withRebar * 2 >= fields && outside == 0 && notMarked == 0 && plain == 0 && loose == 0,
+            $"{fields} Blöcke Stufe 3–4, mit Stäben {withRebar}, Stabstücke {segs}, außerhalb der Form {outside}, ohne Stahlmarke {notMarked}, Stäbe in reinem Beton {plain}, frei in der Luft {loose}");
     }
 
     private static void SplinterTest()
