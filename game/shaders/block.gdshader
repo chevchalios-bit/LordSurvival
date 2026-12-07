@@ -134,6 +134,23 @@ void probe(vec2 uv, out vec3 alb, out vec3 orm, out vec3 tn) {
 	tn = w.x * unpack_n(textureGrad(normal_tex, u1, dx, dy)) + w.y * unpack_n(textureGrad(normal_tex, u2, dx, dy)) + w.z * unpack_n(textureGrad(normal_tex, u3, dx, dy));
 }
 
+// Ziegel von oben (Lagerfläche): Steine 24 × 11,5 cm im Verband, 1-cm-Mörtelfugen, Mörtelreste, je Stein eigener Brand.
+// fuge = Mörtelanteil (für Rauheit). Für heile Oberseiten und waagerechte Bruchflächen.
+vec3 ziegel_lager(vec2 fp, vec3 basis, out float fuge) {
+	vec2 sz = vec2(0.25, 0.125);
+	float zr = floor(fp.y / sz.y);
+	vec2 sp = vec2(fp.x / sz.x + 0.5 * mod(zr, 2.0), fp.y / sz.y);
+	vec2 l = fract(sp);
+	float dfu = min(min(l.x, 1.0 - l.x) * sz.x, min(l.y, 1.0 - l.y) * sz.y);
+	float fw = length(fwidth(fp));
+	float f = 1.0 - smoothstep(0.004, 0.006 + fw, dfu);
+	vec3 stein = basis * (0.8 + 0.35 * hash2(floor(sp)).x) * (0.85 + 0.3 * vnoise(fp * 40.0));
+	vec3 moertel = vec3(0.33, 0.32, 0.30) * (0.8 + 0.4 * vnoise(fp * 90.0));
+	float reste = smoothstep(0.62, 0.8, vnoise(fp * 9.0 + 3.0)) * 0.7;
+	fuge = max(f, reste);
+	return mix(mix(stein, moertel, reste), moertel * 0.8, f);
+}
+
 void fragment() {
 	vec3 n = normalize(wnrm);
 	if (COLOR.a < 0.99 && bruch.x < 0.5) {
@@ -244,20 +261,10 @@ void fragment() {
 		}
 	}
 	if (schaden_stein.x > 0.0 && bw.y > 0.5 && n.y > 0.0 && !eigene_oberseite) {
-		// Ziegel-Oberseite (Bau/Welt B41-4: glatte rote Platte): Lagerfläche mit Steinen 24 × 11,5 cm im Verband,
-		// 1-cm-Mörtelfugen, Mörtelreste und je Stein eigener Brand
-		vec2 sz = vec2(0.25, 0.125);
-		float zr = floor(fp.y / sz.y);
-		vec2 sp = vec2(fp.x / sz.x + 0.5 * mod(zr, 2.0), fp.y / sz.y);
-		vec2 l = fract(sp);
-		float dfu = min(min(l.x, 1.0 - l.x) * sz.x, min(l.y, 1.0 - l.y) * sz.y);
-		float fw = length(fwidth(fp));
-		float fuge = 1.0 - smoothstep(0.004, 0.006 + fw, dfu);
-		vec3 stein = textureLod(albedo_tex, vec2(0.5), 11.0).rgb * 1.15 * farbe * (0.8 + 0.35 * hash2(floor(sp)).x) * (0.85 + 0.3 * vnoise(fp * 40.0));
-		vec3 moertel = vec3(0.33, 0.32, 0.30) * (0.8 + 0.4 * vnoise(fp * 90.0));
-		float reste = smoothstep(0.62, 0.8, vnoise(fp * 9.0 + 3.0)) * 0.7;   // Mörtelreste auf den Steinen
-		col = mix(mix(stein, moertel, reste), moertel * 0.8, fuge);
-		orm.g = mix(orm.g, 0.95, max(fuge, reste));
+		// Ziegel-Oberseite (Bau/Welt B41-4: glatte rote Platte): Lagerfläche mit Steinen im Verband und Mörtelfugen
+		float fu;
+		col = ziegel_lager(fp, textureLod(albedo_tex, vec2(0.5), 11.0).rgb * 1.15 * farbe, fu);
+		orm.g = mix(orm.g, 0.95, fu);
 		nw = normalize(mix(nw, n, 0.7));
 	}
 	col *= COLOR.rgb;
@@ -295,6 +302,11 @@ void fragment() {
 			float fm = (1.0 - smoothstep(0.0015, 0.0035 + fwl, dl)) * (1.0 - smoothstep(0.35, 0.6, abs(n.y)));
 			col *= 1.0 - 0.6 * fm;
 			ao *= 1.0 - 0.4 * fm;
+			// waagerechte Bruchflächen (Oberseite abgebrochener Mauerteile): Lagerfläche mit Steinen und Mörtelbett
+			float waag = smoothstep(0.55, 0.8, abs(n.y));
+			float fu;
+			vec3 lager = ziegel_lager(wpos.xz, schaden_innen * 1.3, fu) * (1.0 - 0.3 * clamp(bruch.y, 0.0, 1.0));
+			col = mix(col, lager, waag);
 			vec3 zelle = floor(vec3(wpos.x / schaden_stein.x + 0.5 * mod(reihe, 2.0), reihe, wpos.z / schaden_stein.x + 0.5 * mod(reihe, 2.0)));
 			col *= 0.88 + 0.24 * sch_hash(zelle.xy + zelle.z * 7.31).x;
 		}
