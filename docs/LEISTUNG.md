@@ -57,12 +57,11 @@ Die Obergrenze der Horde wird erst festgelegt, wenn jeder noch fehlende Posten a
 | Fallen (animiert) und Geschütze (Zielsuche, Feuern) | fehlt | 0,40 | 0,30 | OPTIK_BUDGET-Zeile, Mündungsfeuer unter VFX |
 | Ragdolls (32 gleichzeitig, PHYS-01) | fehlt | 0,80 (Physik) | 0,10 | Master 04e |
 | VFX: Blut, Gore, Decals, Funken, Mündungsfeuer | vorhanden | 0,30 | 0,80 | Master 04e |
-| Endgrafik: Licht, Schatten, GI/AO, Nebel, Himmel, Post | in Arbeit (TA) | – | 3,10 | OPTIK_BUDGET (Schatten 0,9, GI/AO/SSR 0,7, Himmel/Nebel/Wetter 0,5, Gelände/Blöcke 1,2 ohne Post 0,3 → siehe dort) |
-| Gelände, Gebäude, Vegetation | vorhanden | in Render-CPU | in Endgrafik | |
+| Endgrafik: Gelände, Blöcke, Vegetation, Schatten, GI/AO/SSR, Himmel/Nebel/Wetter, Post | in Arbeit (TA) | – | 4,80 | OPTIK_BUDGET: 1,2 + 1,2 + 0,9 + 0,7 + 0,5 + 0,3 |
 | Wetter (Regen, Gewitter, Nässe) | vorhanden | in Logik | in Endgrafik | |
 | Klang (3D, Mischung, Hall) | fehlt im Spiel | 0,30 | – | |
 | Spiel-Logik, UI, Render-CPU | vorhanden | 2,80 | – | gemessen 0,5–0,8 + 0,7 |
-| Reserve | – | 0,64 | 0,44 | |
+| Reserve | – | 0,64 | **−0,26 (überbucht)** | GPU: Sondergegner, Zerstörung und Ragdolls stehen nicht in OPTIK_BUDGET → TA muss 0,3–0,5 ms einsparen (z. B. Vegetation, Schatten), bevor die Zombie-GPU-Zeit wachsen darf |
 
 Regel für die Horde: Die Zahl der Zombies wird so gesetzt, dass die Zombie-Posten (KI 1,2 ms CPU p99 ≤ 1,8, Zeichnen 0,7 ms GPU) eingehalten werden. Gemessen wird mit `--messlauf blutmond --zombies N` (Standard 120) bei Grafik Hoch und mit Endgrafik-Last. Die Zuwächse je 100 Zombies werden gegen diese Posten gerechnet. Steht ein fehlender Posten später höher als geschätzt, sinkt die erlaubte Zahl, bis optimiert ist.
 
