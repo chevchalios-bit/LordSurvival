@@ -103,6 +103,30 @@ public partial class Main
         if (_messSzene == "blutmond") _player.Surv.Health = _player.Surv.HealthMax;
     }
 
+    /// <summary>
+    /// Nach dem Messlauf (Lord 7.12.: Bilder von jedem Test für Discord): Leistungsanzeige an, Figur läuft weiter,
+    /// drei Spielbilder im Abstand von 2 s als JPG nach tests/results/, dann Ende. Erst nach der Messung, damit das Speichern die Werte nicht stört.
+    /// </summary>
+    private async void MessBilderUndEnde(string name)
+    {
+        try
+        {
+            _hud.PerfVisible = true;
+            string res = System.IO.Path.GetFullPath(System.IO.Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results"));
+            string stamp = DateTime.Now.ToString("yyyyMMdd_HHmm");
+            for (int k = 1; k <= 3 && DisplayServer.GetName() != "headless"; k++)
+            {
+                double until = _now + (k == 1 ? 3 : 2);
+                while (_now < until) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                var img = GetViewport().GetTexture().GetImage();
+                img.SaveJpg(System.IO.Path.Combine(res, $"{name}_{stamp}_bild{k}.jpg"), 0.85f);
+            }
+        }
+        catch (Exception e) { GD.PushError("Messbilder: " + e.Message); }
+        GetTree().Quit(0);
+    }
+
     /// <summary>Das Dorf mit den meisten Gebäuden (fester Seed → immer dasselbe).</summary>
     private Settlement MessDorf() =>
         _w.Settlements.Where(s => s.Type == SettlementType.Village).OrderByDescending(s => s.Buildings.Count).ThenBy(s => s.Id).FirstOrDefault()
