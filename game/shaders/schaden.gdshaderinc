@@ -326,7 +326,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		if (schaden_faser.x == schaden_faser.y) {
 			// Grund mit Bruchkorn, Zuschlag und Poren statt flacher Sandfläche
 			float korn = sch_noise(sch_dreh1(fp) * 140.0), grob = sch_noise(sch_dreh2(fp) * 38.0 + 3.0);
-			innen *= mix(1.0, 0.72 + 0.5 * korn, nah);
+			innen *= mix(0.86 + 0.28 * korn, 0.72 + 0.5 * korn, nah);   // Korn auch aus mittlerer Entfernung
 			innen = mix(innen, innen * vec3(1.25, 1.2, 1.1), smoothstep(0.68, 0.85, grob) * 0.7);
 			innen *= 1.0 - 0.55 * smoothstep(0.82, 0.92, sch_noise(sch_dreh1(fp) * 90.0 + 11.0)) * nah;
 		} else {
@@ -337,10 +337,11 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		// (tieferliegende Seite) und eine helle Seite (frisch gebrochener Grat).
 		float ter = -h0 / max(tiefe_m, 1e-4);   // = sch_terrassen(ab_wert, schwelle), schon berechnet
 		innen *= 1.0 - 0.34 * ter;
+		innen *= 0.9 + 0.2 * sch_noise(fq * 2.7 + ter * 13.0);   // je Terrasse ein eigener Ton, nicht eine Graufläche
 		float hoeher = clamp((max(h1, h2) - h0) / max(tiefe_m, 1e-4), 0.0, 1.0);   // Nachbar höher → ich liege im Winkel
 		float tiefer = clamp((h0 - min(h1, h2)) / max(tiefe_m, 1e-4), 0.0, 1.0);   // Nachbar tiefer → ich bin der Grat
-		innen *= 1.0 - 0.5 * hoeher;
-		innen *= 1.0 + 0.22 * tiefer;
+		innen *= 1.0 - 0.38 * hoeher;
+		innen *= 1.0 + 0.12 * tiefer;   // nur ein Hauch Grat, sonst steht eine helle Kontur um jeden Fleck
 		ao *= 1.0 - 0.45 * hoeher * abpl;
 		// Kontaktschatten unten im Ausbruch (weich, kein Balken)
 		ao *= 1.0 - 0.3 * abpl * (1.0 - smoothstep(schwelle, schwelle + 0.1, ab_wert));

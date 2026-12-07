@@ -17,7 +17,23 @@ Die QS prüft gegen diese Tabelle. Änderungen nur durch den Technical Artist, m
 | VFX (Blut, Partikel, Decals) | 0,8 |
 | Nachbearbeitung | 0,3 |
 | Fallen und Geschütze (Modelle, Animation; Mündungsfeuer/Funken unter VFX) | 0,3 |
-| Reserve | 0,4 |
+| Sondergegner (Leistungsprüfer 7.12.) | 0,2 |
+| Gebäudezerstörung (Bruchnetze, Schadensshader) | 0,3 |
+| Ragdolls | 0,1 |
+| Reserve | 0,2 |
+
+Summe 6,4 ms von 6,99. Die drei Posten vom 7.12. 08:15 (Sondergegner, Zerstörung, Ragdolls) kamen aus der Planung
+L8 des Leistungsprüfers dazu; sie zehren die Reserve von 0,4 auf 0,2 ms auf. Gegenfinanziert wird das **ohne
+Qualitätsverlust** aus diesen Posten, in dieser Reihenfolge:
+
+| Maßnahme | erwartet | Stand |
+| --- | ---: | --- |
+| Straßenteil im Geländeshader nur dort rechnen, wo Straße liegt (3 Abtastungen und ~40 ALU je Bodenpixel weniger) | 0,05–0,15 ms | **gebaut** 7.12., Messung offen |
+| Schadensshader: Nachbarproben des Ausbruchfelds nur am Kantenfenster (je 5 Rauschwerte + 9 Zellhashes) | 0,05–0,1 ms | **gebaut** 7.12., Messung offen |
+| Gras: Fernstufe früher und Horste als Büschel statt Einzelhalme (Vegetation 1,2 → 1,0) | 0,15–0,2 ms | geplant |
+| Punktlichter mit Schatten auf die 4 nächsten begrenzen, Rest im Schatten-Atlas mit kleineren Kacheln | 0,2–0,5 ms (nur L8) | geplant, nach der Einzelschaltermessung |
+| Volumennebel und SSR in halber Auflösung mit Aufwerten | 0,1–0,2 ms | geplant |
+
 
 Maßstab ab 7.12. (Lord 07:07, Leistungsprüfer): jede neue Optikstufe gegen Strecke **L8 Hordennacht** (docs/LEISTUNG.md:
 Blutmond, ≥ 100 nahe aktive Zombies, Zerstörung, Fallen, Geschütze, Licht, Nebel, Wetter, Gore, VFX, Ragdolls) planen,

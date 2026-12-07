@@ -13,6 +13,13 @@ uniform float schnee_versatz_m = 0.0;   // > 0: Alpha der Biomkarte b = Versatz 
 uniform bool biome_aktiv = false;
 uniform sampler2D biome_a : filter_linear, repeat_disable;
 uniform sampler2D biome_b : filter_linear, repeat_disable;
+// Felskarte (Welt-Designer R7, WorldGen.RockMap): R8 im 2-m-Raster, 0 = kein Fels, 255 = Wand. Für Felsnadeln
+// und Felswände, deren Form in der Geometrie liegt; der Shader färbt sie nur. Ohne Versatz abgetastet, damit
+// die Farbe genau auf der Form sitzt (die Biome tasten verzahnt ab, der Fels nicht).
+uniform bool fels_aktiv = false;
+uniform sampler2D fels_karte : filter_linear, repeat_disable;
+uniform vec2 fels_ursprung = vec2(0.0);   // eigenes 2-m-Raster, nicht das der Biomkarten
+uniform float fels_groesse = 1.0;
 uniform vec2 biome_ursprung = vec2(-1536.0);
 uniform float biome_groesse = 3072.0;
 // Optik T3: Bodenscans (Poly Haven CC0) als Texturstapel, je Lage 1024² für 2 × 2 m. boden_lagen.json nennt die Lagen:
@@ -237,9 +244,17 @@ void fragment() {
 	float fels_feld = smoothstep(0.55, 0.85, wr(wpos.xz * 0.03 + vec2(13.0, 61.0)));   // Plattenfelder ~30 m, dazwischen nur Schotter (R40: Tarnmuster)
 	float fels_fein = clamp((wr(pr * 0.17 + vec2(5.0, 9.0)) * 0.8 + wr(wpos.xz * 0.61 + vec2(9.0, 2.0)) * 0.2 - 0.5) * 2.4 + 0.5, 0.0, 1.0);   // nur grob: Feinanteil gab helle Splitter-Inseln (Punktraster Bild v11)
 	float fels_hg = bb.g * fels_feld * smoothstep(0.62 - 0.1 * fels_feld, 0.72, fels_fein);
-	float rock_m = max(smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15), fels_hg) * (1.0 - COLOR.g);
+	float fels_karte_m = 0.0;
+	if (fels_aktiv) {
+		fels_karte_m = texture(fels_karte, (wpos.xz - fels_ursprung) / fels_groesse).r;
+		// Nur an steilen Stellen voll: am Fuß einer Nadel läuft der Boden heran, oben steht blanker Fels
+		fels_karte_m *= smoothstep(0.12, 0.45, slope + (wr(wpos.xz * 0.4 + vec2(5.0, 1.0)) - 0.5) * 0.2);
+	}
+	float rock_m = max(max(smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15), fels_hg), fels_karte_m) * (1.0 - COLOR.g);
 	// Hochgebirge: Felsplatten dunkler als der Fels der Hänge, sonst leuchten sie zwischen grauem Schotter wie Schnee/Sand (Bild v4)
-	c = mix(c, mix(rock, rock * 0.5 * (0.8 + 0.4 * g_hi), bb.g), rock_m);
+	// Fels nach Welthöhe färben: unten feucht und dunkel, oben ausgebleicht; Gesimsbänder liegen in der Form
+	vec3 rock_k = rock * mix(0.72, 1.25, clamp(wpos.y / 90.0, 0.0, 1.0)) * (0.9 + 0.2 * g_fl);
+	c = mix(c, mix(mix(rock, rock_k, fels_karte_m), rock * 0.5 * (0.8 + 0.4 * g_hi), bb.g), rock_m);
 	// Schneegrenze (Bild-QS W2h: wie mit dem Lineal): Versatz je Ort aus der Welt-Karte (Rinne tiefer, Grat höher)
 	// plus mittleres Rauschen, damit sie auch im Kleinen ausfranst
 	float snow_ort = snow_line + (biome_aktiv && schnee_versatz_m > 0.0 ? (bb.a - 0.5) * 2.0 * schnee_versatz_m : 0.0) - (g_fl - 0.5) * 12.0;

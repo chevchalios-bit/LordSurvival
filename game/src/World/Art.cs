@@ -106,9 +106,19 @@ public static class Art
     }
 
     /// <param name="snowOffsetM">Wenn &gt; 0: Alpha von b ist der Versatz der Schneegrenze (0,5 = 0, 0 = −snowOffsetM, 1 = +snowOffsetM).</param>
-    public static void SetBiomes(Image a, Image b, Vector2 origin, float size, float snowOffsetM = 0f)
+    /// <param name="rockMap">R8 im 2-m-Raster (Welt-Designer R7, WorldGen.RockMap): 0 = kein Fels, 255 = Felswand.
+    /// null lässt die Felsfärbung aus. UV = (xz + Half)/Size·(N−1)/N + 0,5/N, dieselbe Lage wie biome_a/b.</param>
+    /// <param name="rockOrigin">Ursprung der Felskarte, eigenes 2-m-Raster (WorldGen.RockMapRect), NICHT das der Biomkarten.</param>
+    /// <param name="rockSize">Kantenlänge der Felskarte in m (N · 2 m).</param>
+    public static void SetBiomes(Image a, Image b, Vector2 origin, float size, float snowOffsetM = 0f,
+        Image rockMap = null, Vector2 rockOrigin = default, float rockSize = 0f)
     {
         if (Terrain == null || a == null || b == null) return;
+        bool fels = rockMap != null && rockSize > 0f;
+        Terrain.SetShaderParameter("fels_karte", fels ? ImageTexture.CreateFromImage(rockMap) : null);
+        Terrain.SetShaderParameter("fels_aktiv", fels);
+        Terrain.SetShaderParameter("fels_ursprung", rockOrigin);
+        Terrain.SetShaderParameter("fels_groesse", rockSize);
         Terrain.SetShaderParameter("biome_a", ImageTexture.CreateFromImage(a));
         Terrain.SetShaderParameter("biome_b", ImageTexture.CreateFromImage(b));
         Terrain.SetShaderParameter("biome_ursprung", origin);
