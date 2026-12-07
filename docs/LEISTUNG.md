@@ -88,12 +88,14 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | 05.12. | M1-0.1.0-cp | L1 (60 s) | 257 | 134 | 5,30 | 56 | erreicht, vorläufig (7DtD lief parallel) | Master 10d |
 | 06.12. | M2-0.40.0-cp | L1 (60 s) | 242,5 | 190 | 4,31 | 52,9 (GC) | p99 erreicht, Ausreißer durch GC | betatest/M2-0.40.0-cp/BERICHT.md |
 | 07.12. 05:40 | M2-0.41.0-cp (d17001b) | L1, 3 × 600 s | 144,0 | 135–136 | 6,98 | 28,9–40,1 | **ungültig für die Freigabe:** VSync 143 Hz aktiv. GPU Ø 4,9 ms, KI Ø 0,30, Render-CPU Ø 0,70, VFX Ø 0,02 | tests\results\leistung\2026-12-07_L1 (PC) |
+| 07.12. 06:27 | M2-0.41.0-cp (1ccdf6c) | L1, 3 × 600 s, ohne VSync | 201,5–203,1 | 167–169 | 5,53–5,57 | 28,2–30,0 | **p99 erreicht** (Reserve ≈ 1,4 ms), 0 Sekunden unter 143; kein echtes Minimum wegen LP-1 (34 Bilder > 6,99 ms je Lauf). Alle Systeme im Budget: GPU Ø 4,87, KI 0,21, Logik 0,77, Render-CPU 0,66, VFX 0,02. Lauf 1 kein echter Kaltstart (nach Kurzprobe) | tests\results\leistung\2026-12-07_L1b (PC) |
 
 ## Befunde
 
 | Nr | Befund | Prio | An | Stand |
 |---|---|---|---|---|
-| LP-1 | Speicherbereinigung Gen1 alle ≈ 42 s: Bildspitzen 20–29 ms (je Lauf ≈ 14), verletzt „Max ≤ 6,99 ms“ und GC-Grenze 3 ms. Jede Spitze fällt mit einer GC-Sammlung zusammen, alle gemessenen Systeme normal. Ursache: Speicherbelegung im laufenden Spiel; Spalte `alloc_kb` ab nächstem Lauf zeigt die Rate | P1 | Spiel-Thread, Code-QS | offen |
+| LP-1 | Speicherbereinigung Gen1 alle ≈ 34 s: Bildspitzen 20–30 ms (je Lauf 17–18), verletzt „Max ≤ 6,99 ms“ und GC-Grenze 3 ms. Jede Spitze fällt mit einer GC-Sammlung zusammen, alle anderen Systeme normal. Belegung nur ≈ 2 KB je Bild (p99 8 KB), kein Schub vor der Spitze → teuer ist die Sammlung selbst (viel überlebender/verwiesener Speicher), nicht die Menge. GC-Versuch (Gen0-Puffer, nicht nebenläufige GC) läuft | P1 | Spiel-Thread, Code-QS | offen |
 | LP-2 | Hochlauf: Einzelbilder 28–40 ms bei Bild 1100–1500 und 12000–12300, 10–15 ms bei Bild ≈ 500 und ≈ 1800 (Gelände-Uploads 3, Warteschlange 3–6) | P2 | Spiel-Thread | offen |
-| LP-3 | Messung selbst: Godot-Monitor `TimeProcess` als „Logik“ untauglich, Klang im Spiel nicht eingebunden (0 ms) → Werkzeug korrigiert | – | Leistungsprüfer | erledigt im Werkzeug, Nachmessung läuft |
+| LP-3 | Messung selbst: Godot-Monitor `TimeProcess` als „Logik“ untauglich, Klang im Spiel nicht eingebunden (0 ms) → Werkzeug korrigiert | – | Leistungsprüfer | erledigt (L1b) |
+| LP-4 | Klang läuft im Spiel noch nicht (AudioHub nur in der UI-Vorschau). Budget 0,3 ms ist ungeprüft, bis der Sound-Designer einbindet | P2 | Sound-Designer | offen |
 
