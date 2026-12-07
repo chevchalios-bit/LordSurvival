@@ -45,6 +45,8 @@ public partial class ZombieRenderer : MultiMeshInstance3D
     private float[] _ct;
     private ulong _lastUs;
     public bool UsesModels => _vat != null;
+    /// <summary>Gore-Zustand je Figur ohne VfxSystem (Vorschau); null = VfxSystem.</summary>
+    public Func<int, float> GoreOf;
     public int Variants => _vat?.Variants.Count ?? 0;
 
     public void InitModels(ZombieSim sim, ZombieVatSet set)
@@ -152,7 +154,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             float d2 = dx * dx + dz * dz;
             if (d2 > d2max) continue;
             if (d2 > 900f && (dx * cf.X + dy * cf.Y + dz * cf.Z) < -0.2f * MathF.Sqrt(d2 + dy * dy)) continue;
-            Put(tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f, i);
+            Put(tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, GoreOf?.Invoke(i) ?? LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f, i);
         }
         for (int c = 0; c < _sim.CorpseCount; c++)
         {
