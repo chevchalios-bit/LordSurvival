@@ -245,17 +245,102 @@ public partial class Main : Node3D
             var L = _w.Land; string tag = welt;
             // Gebirge: höchster Punkt, Blick aus dem Flachland
             int top = L.M / 2 * L.M + L.M / 2;
+            // höchster Punkt wie im Spiel (Großform + Feinrelief), nicht nur Großform
+            float GT(int k) { float x = -L.Half + (k % L.M) * Landscape.C, z = -L.Half + (k / L.M) * Landscape.C; return L.H[k] + L.RockDetail(x, z, L.H[k]); }
             for (int k = 0; k < L.H.Length; k++)
             {
                 float fx = (k % L.M) / (float)(L.M - 1) * 2 - 1, fz = (k / L.M) / (float)(L.M - 1) * 2 - 1;
-                if (MathF.Max(MathF.Abs(fx), MathF.Abs(fz)) < 0.78f && L.Mountain[k] > 0.3f && L.H[k] > L.H[top]) top = k;
+                if (MathF.Max(MathF.Abs(fx), MathF.Abs(fz)) < 0.78f && L.Mountain[k] > 0.3f && GT(k) > GT(top)) top = k;
             }
             var peak = new Vector2(-L.Half + (top % L.M) * Landscape.C, -L.Half + (top / L.M) * Landscape.C);
             var away = (-peak).Normalized(); if (away.LengthSquared() < 0.1f) away = new Vector2(1, 0);
-            var eyeM = peak + away * 650f;
+            // Standpunkt mit freier Sicht auf den Gipfel und ohne Bauwerke davor (QS Runde 5: Bunkerwände statt Gebirge)
+            Vector2 FreeView(Vector2 dir, Vector2 avoid = default)
+            {
+                var res = peak + dir * 650f;
+                for (int ri = 0; ri < 72; ri++)
+                {
+                    int ai = ri % 24; float dist = 650f + 250f * (ri / 24);   // 650, 900, 1150 m
+                    var e = peak + dir.Rotated((ai % 2 == 0 ? 1 : -1) * (ai / 2) * MathF.Tau / 24f) * dist;
+                    if (MathF.Abs(e.X) > _w.Half - 150 || MathF.Abs(e.Y) > _w.Half - 150 || _w.WaterDepth(e.X, e.Y) > 0) continue;
+                    if (avoid != default && (e - peak).Normalized().Dot(avoid) > 0.5f) continue;   // zweite Ansicht mindestens 60° von der ersten
+                    if (_w.SettlementAt(e.X, e.Y, 120f) != null || _w.Obstacles.Inside(e.X, e.Y, 40f)) continue;
+                    // nicht auf der Straße, keine Bäume im Vordergrund (erste 120 m der Sichtlinie)
+                    if (_w.RoadMask(e.X, e.Y) > 0.05f) continue;
+                    bool wood = false;
+                    for (float m = 0f; m <= 120f && !wood; m += 10f) { var q = e + (peak - e).Normalized() * m; wood = _w.Forest(q.X, q.Y) > 0.2f || _w.RoadMask(q.X, q.Y) > 0.05f && m < 30f; }
+                    if (wood) continue;
+                    float he = _w.Height(e.X, e.Y) + 1.7f, hp = _w.Height(peak.X, peak.Y) - 60f; bool clear = true;
+                    for (float t = 0.03f; t < 0.9f && clear; t += 0.01f) { var q = e.Lerp(peak, t); if (_w.Height(q.X, q.Y) > he + (hp - he) * t) clear = false; }
+                    if (clear) return e;
+                }
+                GD.Print("Gebirge: keine freie Sicht gefunden");
+                return res;
+            }
+            var eyeM = FreeView(away);
             await Shot($"land_{tag}_gebirge", eyeM, 1.7f, peak, 0.10f, hour: 11);
+            // zweite Blickrichtung (QS Runde 22: Gipfelform aus 2 Richtungen), etwa rechtwinklig zur ersten
+            var dir1 = (eyeM - peak).Normalized();
+            await Shot($"land_{tag}_gebirge_seite", FreeView(dir1.Rotated(MathF.Tau / 4f), dir1), 1.7f, peak, 0.10f, hour: 15);
+            // Bergfuß (Blick hinauf) und halbe Höhe (Blick über Flanke und Tal), QS-E Nahbilder
+            // Licht von der Seite bzw. von hinten: je nach Blickrichtung Vormittag oder Nachmittag (nie Gegenlicht)
+            int sideHour = away.X < 0 ? 16 : 9;
+            await Shot($"land_{tag}_bergfuss", peak + away * 380f, 1.7f, peak, 0.16f, hour: sideHour);
+            // Flanke aus etwa 200 m: Rinnen, Rippen und Felsstufen
+            await Shot($"land_{tag}_flanke", peak + away * 430f + new Vector2(away.Y, -away.X) * 120f, 14f, peak + away * 200f, 0.12f, hour: sideHour);
+            await Shot($"land_{tag}_halbehoehe", peak + away * 170f + new Vector2(away.Y, -away.X) * 60f, 1.7f, peak + away * 900f + new Vector2(away.Y, -away.X) * 300f, -0.12f, hour: 15);
             // Luftbild über dem Gebirge und den Tälern
-            await Shot($"land_{tag}_luftbild", peak + away * 650f + new Vector2(away.Y, -away.X) * 250f, 180f, peak - away * 200f, -0.42f, hour: 14);
+            await Shot($"land_{tag}_luftbild", peak + away * 1300f + new Vector2(away.Y, -away.X) * 300f, 320f, peak - away * 200f, -0.30f, hour: 14);
+            // QS-Runde 4: Bildpunkte des Luftbilds im Gelände suchen (Strahl aus der Kamera) und dort auf Augenhöhe nachsehen
+            Vector2? Hit(float px, float py)
+            {
+                var cam = GetViewport().GetCamera3D(); var o = cam.ProjectRayOrigin(new Vector2(px, py)); var d = cam.ProjectRayNormal(new Vector2(px, py));
+                for (float t = 0; t < 6000; t += 1f) { var q = o + d * t; if (q.Y <= _w.Height(q.X, q.Z)) return new Vector2(q.X, q.Z); }
+                return null;
+            }
+            var fwdL = (peak - away * 200f - (peak + away * 1300f + new Vector2(away.Y, -away.X) * 300f)).Normalized();
+            var stripe = Hit(1400, 760);
+            GD.Print($"QS4: Streifen {stripe}");
+            if (stripe is Vector2 sp)
+            {
+                // Augenhöhe 1,66 m, Licht von der Seite, Blick in Richtung des Luftbilds über die Streifen
+                await Shot($"land_{tag}_streifen_boden", sp - fwdL * 30f, 1.66f, sp + fwdL * 80f, -0.10f, hour: 14);
+                // Gegenlicht: Blick zur Sonne (Sonne steht nachmittags tief), gleiche Stelle
+                await Shot($"land_{tag}_streifen_gegenlicht", sp, 1.66f, sp + fwdL, 0f, hour: 17);
+                var sz = _env.Sun.GlobalBasis.Z; var toSun = new Vector2(sz.X, sz.Z).Normalized();
+                await Shot($"land_{tag}_streifen_gegenlicht", sp - toSun * 30f, 1.66f, sp + toSun * 80f, -0.04f, hour: 17);
+                await Shot($"land_{tag}_streifen_oben", sp - fwdL * 60f, 40f, sp, -0.55f, hour: 14);
+            }
+            // ferner Ort (QS P1 „ferne Orte schweben“): größter Ort aus 950 m, Augenhöhe, Licht von der Seite
+            var city = _w.Settlements.OrderByDescending(st => st.Buildings.Count).FirstOrDefault();
+            if (city != null)
+            {
+                var dir2 = (city.Pos.Length() > 1 ? -city.Pos.Normalized() : new Vector2(1, 0));
+                // Standpunkt mit freier Sicht: Sichtlinie aus 1,66 m Augenhöhe auf 10 m über dem Ort darf das Gelände nicht schneiden
+                bool Clear(Vector2 e)
+                {
+                    float he = _w.Height(e.X, e.Y) + 1.66f, hc = _w.Height(city.Pos.X, city.Pos.Y) + 10f;
+                    for (float t = 0.02f; t < 0.95f; t += 0.01f) { var q = e.Lerp(city.Pos, t); if (_w.Height(q.X, q.Y) > he + (hc - he) * t - 0.5f) return false; }
+                    return true;
+                }
+                for (int ai = 0; ai < 36; ai++)
+                {
+                    var dd = dir2.Rotated(ai * MathF.Tau / 36f); var e = city.Pos + dd * 950f;
+                    if (MathF.Abs(e.X) > _w.Half - 200 || MathF.Abs(e.Y) > _w.Half - 200 || _w.WaterDepth(e.X, e.Y) > 0 || !Clear(e)) continue;
+                    await Shot($"land_{tag}_ort_fern", e, 1.66f, city.Pos, -0.01f, hour: dd.X < 0 ? 16 : 9);
+                    await Shot($"land_{tag}_ort_fern_hoch", e, 60f, city.Pos, -0.06f, hour: dd.X < 0 ? 16 : 9);
+                    break;
+                }
+            }
+            // Mittelwand der Autobahn aus der Nähe (QS Runde 4: Sägezahn im Schatten an der Leitwand)
+            var abn = _w.Roads.FirstOrDefault(r => r.Class == RoadClass.Autobahn && r.Spans.Count == 0) ?? _w.Roads.FirstOrDefault(r => r.Class == RoadClass.Autobahn);
+            if (abn != null && abn.Points.Count > 20)
+            {
+                int k = abn.Points.Count / 3; var a0 = abn.Points[k]; var a1 = abn.Points[k + 4];
+                var ad = (a1 - a0).Normalized(); var aside = new Vector2(-ad.Y, ad.X);
+                await Shot($"land_{tag}_mittelwand", a0 + aside * 4f, 1.66f, a1 + aside * 1f, -0.12f, hour: sideHour);
+                await Shot($"land_{tag}_mittelwand_hoch", a0 + aside * 12f - ad * 10f, 14f, a1, -0.30f, hour: sideHour);
+            }
             // Fluss: breitester Lauf, Blick vom Ufer flussabwärts
             var riv = L.Rivers.OrderByDescending(r => r.Width.Max()).FirstOrDefault();
             if (riv != null && riv.Count > 12)
@@ -265,6 +350,8 @@ public partial class Main : Node3D
                 var rdir = (b - a).Normalized(); var side = new Vector2(-rdir.Y, rdir.X);
                 var eye = a + side * (riv.Width[k] * 0.5f + 7f) - rdir * 15f;
                 await Shot($"land_{tag}_fluss", eye, 1.8f, b, -0.08f, hour: 10);
+                // quer zum Fluss auf Augenhöhe: Böschung und Wasserspiegel unter der Aue
+                await Shot($"land_{tag}_fluss_quer", a + side * (riv.Width[k] * 0.5f + 9f), 1.7f, a - side * 30f, -0.06f, hour: 10);
             }
             // See: größter See, Blick vom Ufer über das Wasser
             var lake = L.Lakes.OrderByDescending(l => l.AreaM2).FirstOrDefault();

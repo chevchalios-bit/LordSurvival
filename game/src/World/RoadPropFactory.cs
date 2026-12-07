@@ -24,7 +24,14 @@ public static class RoadPropFactory
                     st.BoxYaw(Mat.Steel, c + Vector3.Up * 0.3f - new Vector3(p.Dir.X, 0, p.Dir.Y) * (p.Len / 2 - 0.1f), new Vector3(0.12f, 0.9f, 0.12f), yaw, p.Y - 0.3f, false);
                     break;
                 case PropKind.Mittelwand:
-                    st.BoxYaw(Mat.Concrete, c + Vector3.Up * 0.38f, new Vector3(p.Len, 0.95f, 0.55f), yaw, p.Y - 0.1f, true, p.Pitch);
+                    if (w.Land == null || w.Land.Legacy25) { st.BoxYaw(Mat.Concrete, c + Vector3.Up * 0.38f, new Vector3(p.Len, 0.95f, 0.55f), yaw, p.Y - 0.1f, true, p.Pitch); break; }
+                    // ls-gen-2.6: Betonschutzwand mit Profil (breiter Fuß, Schräge, schmaler Kopf) und Fugen je Fertigteil (QS Runde 5)
+                    {
+                        float len = MathF.Max(0.5f, p.Len - 0.06f);
+                        st.BoxYaw(Mat.Concrete, c + Vector3.Up * 0.0f, new Vector3(len, 0.5f, 0.62f), yaw, p.Y - 0.1f, true, p.Pitch);
+                        st.BoxYaw(Mat.Concrete, c + Vector3.Up * 0.38f, new Vector3(len, 0.3f, 0.44f), yaw, p.Y - 0.1f, true, p.Pitch);
+                        st.BoxYaw(Mat.Concrete, c + Vector3.Up * 0.70f, new Vector3(len, 0.36f, 0.26f), yaw, p.Y - 0.1f, true, p.Pitch);
+                    }
                     break;
                 case PropKind.Betonsperre:
                     st.BoxYaw(Mat.Concrete, c + Vector3.Up * 0.42f, new Vector3(p.Len, 1.0f, 0.65f), yaw, p.Y - 0.1f);

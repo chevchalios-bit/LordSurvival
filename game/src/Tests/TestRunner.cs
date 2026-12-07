@@ -44,6 +44,10 @@ public static class TestRunner
         Report.AppendLine("|---|---|---|");
 
         var sw = Stopwatch.StartNew();
+        Run(RoadCutTest);
+        Run(StraightStepTest);
+        Run(SnowLineTerrainTest);
+        Run(FarTownsOnHullTest);
         Run(SeedDeterminism);
         Run(SettlementReport);
         Run(HordeDistribution);
@@ -103,6 +107,128 @@ public static class TestRunner
         return _fail == 0;
     }
 
+    // ls-gen-2.5 (QS Runde 4): Straßen schneiden keine Bergsporne an (kein senkrechter Schlitz im Fels)
+    private static void RoadCutTest()
+    {
+        var lines = new List<string>(); bool ok = true;
+        foreach (var seed in new[] { "C3", "LORD-16", "B2", "E5", "F6", "K9" })
+        {
+            var ww = new WorldGen(new WorldConfig { Seed = seed });
+            float worst = 0; Vector2 wp = default;
+            foreach (var r in ww.Roads.Where(r => r.Class is RoadClass.Autobahn or RoadClass.Bundesstrasse or RoadClass.Landstrasse))
+                for (int i = 1; i < r.Points.Count - 1; i++)
+                {
+                    var dir = (r.Points[i + 1] - r.Points[i - 1]).Normalized(); var side = new Vector2(-dir.Y, dir.X);
+                    float hw = r.Width / 2 + 20f, ry = ww.Height(r.Points[i].X, r.Points[i].Y);
+                    float cut = MathF.Min(ww.Height(r.Points[i].X + side.X * hw, r.Points[i].Y + side.Y * hw), ww.Height(r.Points[i].X - side.X * hw, r.Points[i].Y - side.Y * hw)) - ry;
+                    if (cut > worst) { worst = cut; wp = r.Points[i]; }
+                }
+            lines.Add($"{seed} {worst:0} m");
+            if (worst > 35f) ok = false;
+        }
+        Check("Straßen ohne tiefe Einschnitte (beidseitig ≤ 35 m über der Fahrbahn, 20 m neben dem Rand)", ok, string.Join(", ", lines));
+    }
+    // QS Runde 4 (P1 Beta 0.40): ferne Orte schweben nicht. Die Fernhülle zeigt in der Ferne die genaue Höhe der groben
+    // Stufe; unter jedem Gebäude (Ecken und Mitte) weicht sie höchstens 0,5 m vom Gelände ab, auf dem das Gebäude steht.
+    private static void FarTownsOnHullTest()
+    {
+        var seeds = new[] { "LORD-16", "A1", "B2", "C3", "D4", "E5", "F6", "G7", "H8", "K9", "M10", "N11", "P12", "Q13", "R14", "S15", "T16", "U17", "V18", "W19" };
+        float worstAll = 0; string where = ""; int nb = 0; var bad = new List<string>(); var lines = new List<string>();
+        foreach (var seed in seeds)
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            float worst = 0;
+            foreach (var st in w.Settlements)
+                foreach (var b in st.Buildings)
+                {
+                    nb++;
+                    var f = b.Footprint;
+                    foreach (var p in new[] { f.Position, f.End, new Vector2(f.Position.X, f.End.Y), new Vector2(f.End.X, f.Position.Y), b.Center })
+                    {
+                        float gnd = w.Height(p.X, p.Y);   // > 0: Gebäude über Fernhülle bzw. mittlerer/grober Detailstufe
+                        float gap = MathF.Max(gnd - TerrainManager.FarHullExactAt(w, p.X, p.Y), MathF.Max(gnd - TerrainManager.LodHeightAt(w, 4, p.X, p.Y), gnd - TerrainManager.LodHeightAt(w, 8, p.X, p.Y)));
+                        if (gap > worst) worst = gap;
+                        if (gap > worstAll) { worstAll = gap; where = $"{seed} {st.Name} {p.X:0},{p.Y:0}"; }
+                    }
+                }
+            if (worst > 0.5f) bad.Add($"{seed} {worst:0.00} m");
+            var gaps = new List<float>();
+            foreach (var st in w.Settlements) foreach (var b in st.Buildings)
+            {
+                var f = b.Footprint; float g = -99;
+                foreach (var p in new[] { f.Position, f.End, new Vector2(f.Position.X, f.End.Y), new Vector2(f.End.X, f.Position.Y), b.Center })
+                    g = MathF.Max(g, w.Height(p.X, p.Y) - TerrainManager.FarHullExactAt(w, p.X, p.Y));
+                gaps.Add(g);
+            }
+            gaps.Sort(); if (gaps.Count > 0) lines.Add($"{seed} p99 {gaps[(int)(gaps.Count * 0.99f)]:0.00} min {gaps[0]:0.00}");
+        }
+        Check("Ferne Orte schweben nicht (Gelände unter Gebäuden höchstens 0,5 m über Fernhülle und groben Detailstufen 8/16 m, 20 Seeds)", bad.Count == 0,
+            $"{nb} Gebäude, größter Abstand nach oben {worstAll:0.00} m ({where}); je Seed 99 % / tiefstes Einsinken: " + string.Join(", ", lines) + (bad.Count > 0 ? "; zu groß: " + string.Join(", ", bad) : ""));
+    }
+    // Bild-QS W2h (P2): Schneegrenze nicht wie mit dem Lineal: Versatz (Biomkarte b, Alpha) in Rinnen tiefer, an Graten höher.
+    private static void SnowLineTerrainTest()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "C3" });
+        var (_, b, _, _) = w.BiomeMaps();
+        var L = w.Land; int n = L.M; double sumR = 0, sumG = 0; int nr = 0, ng = 0; float lo = 1, hi = 0;
+        for (int j = 3; j < n - 3; j += 2)
+            for (int i = 3; i < n - 3; i += 2)
+            {
+                if (L.Mountain[j * n + i] < 0.3f) continue;
+                float G(int a, int c) { float x = -L.Half + a * Landscape.C, z = -L.Half + c * Landscape.C; return L.H[c * n + a] + L.RockDetail(x, z, L.H[c * n + a]); }
+                float d = G(i, j) - (G(i + 3, j) + G(i - 3, j) + G(i, j + 3) + G(i, j - 3)) * 0.25f;
+                float al = b.GetPixel(i, j).A; lo = MathF.Min(lo, al); hi = MathF.Max(hi, al);
+                if (d < -6f) { sumR += al; nr++; } else if (d > 6f) { sumG += al; ng++; }
+            }
+        double r = nr > 0 ? sumR / nr : 0.5, g = ng > 0 ? sumG / ng : 0.5;
+        bool ok = nr > 50 && ng > 50 && r < 0.42 && g > 0.58 && hi - lo > 0.6f;
+        Check("Schneegrenze folgt dem Gelände (Rinne tiefer, Grat höher; Versatz ±25 m in Biomkarte b, Alpha)", ok,
+            $"C3: Rinnen Ø {(r - 0.5) * 50:0} m ({nr} Zellen), Grate Ø {(g - 0.5) * 50:+0;-0} m ({ng} Zellen), Spanne {(lo - 0.5f) * 50:0}…{(hi - 0.5f) * 50:+0} m");
+    }
+    // QS Runde 5 (Liste E, P1-Muster): keine schnurgeraden Geländestufen neben Straßen. Gesucht wird je Straßenpunkt und Seite
+    // die stärkste Knickkante im Querprofil (Neigungswechsel ≥ 0,3 auf 4 m); bleibt sie über ≥ 50 m im gleichen Abstand
+    // (± 1 m), ist das eine gerade Stufe.
+    private static void StraightStepTest()
+    {
+        var lines = new List<string>(); int total = 0;
+        foreach (var seed in new[] { "C3", "LORD-16", "B2", "E5", "F6", "K9" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            int found = 0; float longest = 0; Vector2 at = default;
+            foreach (var r in w.Roads.Where(r => r.Class <= RoadClass.Kreisstrasse && r.Class != RoadClass.Rampe && r.Spans.Count == 0))
+                foreach (float sg in new[] { -1f, 1f })
+                {
+                    float runLen = 0, lastOff = float.NaN; Vector2 runStart = default;
+                    for (int i = 1; i < r.Points.Count - 1; i++)
+                    {
+                        var dir = (r.Points[i + 1] - r.Points[i - 1]).Normalized(); var side = new Vector2(-dir.Y, dir.X) * sg;
+                        float best = 0, off = float.NaN;
+                        for (float o = r.Width / 2 + 3.5f; o < r.Width / 2 + 60f; o += 1f)   // Bankett (Fahrbahnrand bis 3 m) ist eine gewollte Kante
+                        {
+                            var q = r.Points[i] + side * o;
+                            // Kanten an einer Nachbarstraße (parallele Trasse) sind deren Bankett, nicht die Böschung dieser Straße
+                            if (w.RoadMask(q.X, q.Y) > 0.02f || w.RoadMask(q.X + side.X * 4, q.Y + side.Y * 4) > 0.02f || w.RoadMask(q.X - side.X * 4, q.Y - side.Y * 4) > 0.02f) continue;
+                            float s0 = (w.Height(q.X + side.X * 2, q.Y + side.Y * 2) - w.Height(q.X, q.Y)) / 2f;
+                            float s1 = (w.Height(q.X, q.Y) - w.Height(q.X - side.X * 2, q.Y - side.Y * 2)) / 2f;
+                            float k = MathF.Abs(s0 - s1);
+                            if (k > best) { best = k; off = o; }
+                        }
+                        float seg = r.Points[i].DistanceTo(r.Points[i - 1]);
+                        if (best >= 0.3f && !float.IsNaN(lastOff) && MathF.Abs(off - lastOff) <= 1f) { if (runLen == 0) runStart = r.Points[i - 1]; runLen += seg; }
+                        else
+                        {
+                            if (runLen >= 50f) { found++; if (runLen > longest) { longest = runLen; at = runStart; } }
+                            runLen = 0;
+                        }
+                        lastOff = best >= 0.3f ? off : float.NaN;
+                    }
+                    if (runLen >= 50f) { found++; if (runLen > longest) { longest = runLen; at = runStart; } }
+                }
+            total += found;
+            lines.Add($"{seed} {found}" + (found > 0 ? $" (längste {longest:0} m bei {at.X:0},{at.Y:0})" : ""));
+        }
+        Check("Keine geraden Geländestufen ≥ 50 m neben Straßen (6 Seeds)", total == 0, string.Join(", ", lines));
+    }
     private static void Run(Action a)
     {
         // Einzelne Tests: Umgebungsvariable LS_TEST=Name1,Name2 (nur zur Fehlersuche)
@@ -126,15 +252,16 @@ public static class TestRunner
         Check("Anderer Seed ergibt andere Welt", a.HeightHash() != c.HeightHash(), $"{c.HeightHash():X16}");
         // Straße über mehrere Chunkgrenzen: Höhen am Rand stetig
         var road = a.Roads.Where(r => r.Spans.Count == 0).OrderByDescending(r => r.Points.Count).First();   // ohne Brücken (darunter ist kein Gelände)
-        float maxJump = 0;
+        float maxJump = 0; string jumpAt = "";
         for (float t = 0; t < road.Points.Count - 1; t += 0.05f)
         {
             int k = (int)t; float f = t - k;
             var p = road.Points[k].Lerp(road.Points[k + 1], f);
             float h1 = a.Height(p.X, p.Y), h2 = a.Height(p.X + 0.5f, p.Y);
+            if (MathF.Abs(h1 - h2) > maxJump) jumpAt = $" bei {p.X:0}/{p.Y:0} ({road.Class} {road.Name}, Maske {a.RoadMask(p.X, p.Y):0.00}/{a.RoadMask(p.X + 0.5f, p.Y):0.00}, Fluss {a.RiverBankDistance(p.X, p.Y):0} m)";
             maxJump = MathF.Max(maxJump, MathF.Abs(h1 - h2));
         }
-        Check("Straßenhöhe stetig über Chunkgrenzen", maxJump < 0.6f, $"größter Sprung je 0,5 m: {maxJump:0.00} m");
+        Check("Straßenhöhe stetig über Chunkgrenzen", maxJump < 0.6f, $"größter Sprung je 0,5 m: {maxJump:0.00} m{jumpAt}");
     }
 
     // Kapitel 01a Abnahme: mehrere Seeds, Anzahl und Abstände je Siedlungstyp
@@ -736,6 +863,7 @@ public static class TestRunner
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
             var st = w.StartSettlement();
+            bool good0 = true;
             float beech = w.Biomes.Weight(st.Pos.X, st.Pos.Y, Biome.Buchenwald);
             // Wald im Tagebau/Hochgebirge praktisch null, im Bergwald dichter als im Mittel
             float mine = 0, high = 0, mountain = 0, all = 0; int nm = 0, nh = 0, nb = 0, na = 0;
@@ -748,14 +876,26 @@ public static class TestRunner
                     if (b == Biome.Hochgebirge && w.Biomes.Weight(x, z, b) > 0.9f) { high += f; nh++; }
                     if (b == Biome.Bergwald && w.Biomes.Weight(x, z, b) > 0.9f) { mountain += f; nb++; }
                 }
+            // sichtbarer Schnee (wie terrain.gdshader: Höhe ± 20 m Rauschen, nicht an Steilwänden) nur im Hochgebirge (QS W-1)
+            int snowSeen = 0, snowWrong = 0; float lowest = float.MaxValue;
+            for (float x = -w.Half * 0.85f; x < w.Half * 0.85f; x += 16f)
+                for (float z = -w.Half * 0.85f; z < w.Half * 0.85f; z += 16f)
+                {
+                    float h = w.Height(x, z);
+                    if (h + 20f < w.Biomes.SnowLine - 15f || w.Slope(x, z) > 0.65f) continue;
+                    snowSeen++; lowest = MathF.Min(lowest, h);
+                    if (h > w.Biomes.SnowLine + 30f && w.Biomes.Weight(x, z, Biome.Hochgebirge) < 0.3f) snowWrong++;   // sicher weiß (über Rauschen ±20 m und Felsdetail), aber kein Hochgebirge
+                }
+            good0 &= snowWrong <= snowSeen / 100 && (snowSeen == 0 || lowest > w.Biomes.SnowLine - 40f);
+            notes.Add($"{seed}: Schnee sichtbar {snowSeen} Punkte ab {lowest:0} m (Schneegrenze {w.Biomes.SnowLine:0} m), sicher weiß außerhalb Hochgebirge {snowWrong}");
             float avg = all / na, fm = nm > 0 ? mine / nm : 0, fh = nh > 0 ? high / nh : 0, fb = nb > 0 ? mountain / nb : avg + 0.01f;
-            bool good = beech >= 0.7f && fm < 0.05f && fh < 0.05f && fb > avg;
+            bool good = good0 && beech >= 0.7f && fm < 0.05f && fh < 0.05f && fb > avg;
             ok &= good;
             notes.Add($"{seed}: Start {st.Name} Buchenwald {beech * 100:0} %, Wald Tagebau {fm:0.00} Hochgebirge {fh:0.00} Bergwald {fb:0.00} Mittel {avg:0.00}");
         }
         var old = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.0" });
         ok &= old.Biomes == null;
-        Check("Biome (W2): Start im Buchenwald, Bewuchs je Biom, ls-gen-2.0 ohne Biome", ok, string.Join("; ", notes) + $" · ls-gen-2.0 Biome {(old.Biomes == null ? "keine" : "vorhanden")}");
+        Check("Biome (W2): Start im Buchenwald, Bewuchs je Biom, sichtbarer Schnee nur im Gebirge, ls-gen-2.0 ohne Biome", ok, string.Join("; ", notes) + $" · ls-gen-2.0 Biome {(old.Biomes == null ? "keine" : "vorhanden")}");
     }
 
     private static void LandscapeTest()
@@ -763,6 +903,7 @@ public static class TestRunner
         string[] seeds = { "LORD-16", "A1", "B2", "C3", "D4", "E5", "F6", "G7", "H8", "K9", "M10", "N11", "P12", "Q13", "R14", "S15", "T16", "U17", "V18", "W19" };
         int rise = 0, noEnd = 0, lakeNoOut = 0, bankBad = 0, bankAll = 0, rivers = 0, lakes = 0, noRiver = 0;
         float minRelief = float.MaxValue;
+        var shapeBad = new List<string>();
         foreach (var seed in seeds)
         {
             var L = new Landscape(Rng.Hash(seed + "|ls-gen-1.9|3072"), 3072);
@@ -789,17 +930,21 @@ public static class TestRunner
             float lo = float.MaxValue, hi = float.MinValue;
             foreach (float h in L.H) { lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); }
             minRelief = MathF.Min(minRelief, hi - lo);
+            foreach (var (rule, val, ok) in L.ShapeMetrics()) if (!ok) shapeBad.Add($"{seed} {rule}: {val}");
         }
+        Check("Landschaft (01e, QS-E): Formregeln je Seed (Rasterrinnen ≤ 2 %, kein Kegel, Flüsse fallen, Randkamm ohne Wand)", shapeBad.Count == 0,
+              shapeBad.Count == 0 ? "20 Seeds, alle Formregeln eingehalten" : string.Join("; ", shapeBad.Take(8)));
         Check("Landschaft (01e): Flüsse fließen nie bergauf, 20 Seeds", rise == 0, $"{rivers} Läufe, steigend {rise}");
         Check("Landschaft (01e): jeder Fluss mündet (Fluss, See oder Weltrand)", noEnd == 0, $"ohne Mündung {noEnd}");
         Check("Landschaft (01e): jeder See hat einen Abfluss", lakeNoOut == 0, $"{lakes} Seen, ohne Abfluss {lakeNoOut}");
         Check("Landschaft (01e): Wasser bleibt im Bett (Ufer nicht >1 m unter dem Spiegel)", bankBad <= bankAll * 0.03f, $"{bankBad} von {bankAll} Uferpunkten ({100f * bankBad / Math.Max(1, bankAll):0.0} %)");
         Check("Landschaft (01e): Abwechslung, jede Welt mit Flüssen und Relief", noRiver == 0 && minRelief > 250f, $"Welten ohne Fluss {noRiver}, kleinstes Relief {minRelief:0} m");
         // Orte trocken: kein Ortsmittelpunkt in See oder Fluss, keiner im Gebirgskern
-        int wet = 0, ridge = 0, total = 0;
-        foreach (var seed in new[] { "LORD-16", "E5", "K9" })
+        int wet = 0, ridge = 0, total = 0, noCity = 0;
+        foreach (var seed in new[] { "LORD-16", "E5", "K9", "D4" })
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
+            if (!w.Settlements.Any(x => x.Type == SettlementType.City)) noCity++;
             foreach (var st in w.Settlements)
             {
                 total++;
@@ -807,7 +952,7 @@ public static class TestRunner
                 if (w.Land.MountainAt(st.Pos.X, st.Pos.Y) > 0.55f) ridge++;
             }
         }
-        Check("Landschaft (01e): Orte nicht im Wasser und nicht auf Graten", wet == 0 && ridge == 0, $"{total} Orte in 3 Welten, im Wasser {wet}, im Gebirgskern {ridge}");
+        Check("Landschaft (01e): Orte nicht im Wasser und nicht auf Graten, jede Welt mit Stadt", wet == 0 && ridge == 0 && noCity == 0, $"{total} Orte in 4 Welten, im Wasser {wet}, im Gebirgskern {ridge}, ohne Stadt {noCity}");
     }
 
     // QS B20: eine neue Generatorversion verändert gespeicherte Welten nicht
@@ -815,12 +960,16 @@ public static class TestRunner
     {
         var a = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.0" });
         var b = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-1.9" });
+        var c = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.5" });
         var n = new WorldGen(new WorldConfig { Seed = "LORD-16" });
-        GD.Print($"Hash ls-gen-2.0 LORD-16: {a.HeightHash():X16} · 1.9: {b.HeightHash():X16}");
-        bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
-        Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
+        GD.Print($"Hash ls-gen-2.0 LORD-16: {a.HeightHash():X16} · 1.9: {b.HeightHash():X16} · 2.5: {c.HeightHash():X16} · neu: {n.HeightHash():X16}");
+        bool ok = a.Land == null && b.Land == null && c.Land != null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19
+                  && c.HeightHash() == OldHash25 && n.Cfg.AtLeast("ls-gen-2.6");
+        Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0/2.5 bit-gleich, neue Formen ab 2.6)", ok,
+            $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, 2.5: {c.HeightHash():X16} (Soll {OldHash25:X16}), neu {n.Cfg.Generator}");
     }
     const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
+    const ulong OldHash25 = 0x02F5917BF13C9C20UL;   // ls-gen-2.5 Stand main 0.40 (99ee9df), Code-QS 6.12.
 
     private static void WaterTest()
     {
@@ -2162,9 +2311,14 @@ public static class TestRunner
     private static void BridgeZombies()
     {
         // Lord 6.12. (PC-Bild): Zombies stauen sich unter der Brücke. Unten → über die Auffahrt auf die Platte, oben → hinunter.
-        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         // Zombies nehmen den Spieler nur bis 12 m Höhenunterschied wahr; Talbrücken (ls-gen-2.5) darüber prüft dieser Test nicht
-        var bridges = w.Bridges.Where(b => b.DeckY - b.UnderY > 3f && b.DeckY - b.UnderY < 11f && b.Unders.Count > 0).Take(4).ToList();
+        WorldGen w = null; List<Bridge> bridges = new();
+        foreach (var sd in new[] { "LORD-16", "A1", "B2", "C3" })   // erste Welt mit flacher Überführung
+        {
+            w = new WorldGen(new WorldConfig { Seed = sd });
+            bridges = w.Bridges.Where(b => b.DeckY - b.UnderY > 3f && b.DeckY - b.UnderY < 11f && b.Unders.Count > 0).Take(4).ToList();
+            if (bridges.Count > 0) break;
+        }
         if (bridges.Count == 0) { Check("Zombies über Brücken", false, "keine Brücke gefunden"); return; }
         int upOk = 0, downOk = 0; var notes = new List<string>();
         foreach (var br in bridges)
@@ -2385,10 +2539,15 @@ public static class TestRunner
         sense.House = hw.HouseId; var inner = hw.Center + new Vector2(1.5f, 0); sense.Pos = new Vector3(inner.X, hw.BaseY + 0.1f, inner.Y);
         bool woke = false;
         for (int t = 0; t < 120 * 5 && !woke; t++) { sim.Update(1f / 120f, sense, rnd); woke = sim.Sleep[zs] == 0 && sim.Attacks.Count > 0; }
-        sim.Clear();
-        var pop = new Population(w, sim);
-        var town = w.Settlements.First(x => x.Type == SettlementType.Town);
-        pop.Update(new Vector3(town.Pos.X + 400, 0, town.Pos.Y), 8, rnd);
+        // Kleinstadt mit Obergeschossen in Reichweite (ab ls-gen-2.5 liegen die Orte je nach Gelände anders)
+        Population pop = null;
+        foreach (var town in w.Settlements.Where(x => x.Type == SettlementType.Town))
+        {
+            sim.Clear();
+            pop = new Population(w, sim);
+            pop.Update(new Vector3(town.Pos.X + 400, 0, town.Pos.Y), 8, rnd);
+            if (pop.UpperSleepers > 0) break;
+        }
         int sleepers = Enumerable.Range(0, ZombieSim.Capacity).Count(i => sim.State[i] != ZState.Free && sim.Sleep[i] != 0 && sim.House[i] >= 0 && w.Houses[sim.House[i]].Interior.HasPoint(new Vector2(sim.X[i], sim.Z[i])));
         int upper = Enumerable.Range(0, ZombieSim.Capacity).Count(i => sim.State[i] != ZState.Free && sim.Sleep[i] != 0 && sim.Storey[i] == 1);
         bool upperOk = Enumerable.Range(0, ZombieSim.Capacity).Where(i => sim.State[i] != ZState.Free && sim.Sleep[i] != 0 && sim.Storey[i] == 1)

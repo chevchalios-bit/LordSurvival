@@ -16,6 +16,7 @@ public partial class TerrainManager : Node3D
     public const float ChunkSize = 64f;
     public float ViewDistance = 1100f;
     public float NearLodDistance = 300f;
+    public float Lod2Distance = 800f;   // ab hier grobe Detailstufe (16 m), gleiche Punkte wie die Fernhülle
     public float CollisionDistance = 150f;
     public float TreeDistance = 480f;
     public int MaxUploadsPerFrame = 3;
@@ -79,6 +80,206 @@ public partial class TerrainManager : Node3D
         _w = w; _terrainMat = terrainMat; _pineMesh = pine; _broadMesh = broad;
         _pineNear = new Mesh[] { TreeModels.Pine(1), TreeModels.Pine(2), TreeModels.Pine(3) };
         _broadNear = new Mesh[] { TreeModels.Broad(1), TreeModels.Broad(2), TreeModels.Broad(3) };
+        BuildFarHull();
+    }
+
+    /// <summary>Knoten der Fernhülle (ganze Welt, grob). Die Optik hängt hier ihr Fernmaterial an (Art/terrain).</summary>
+    public MeshInstance3D FarHull { get; private set; }
+
+    /// <summary>
+    /// Fernhülle: ein grobes Netz über die ganze Welt (16 m Raster, bei großen Welten gröber), damit jenseits der
+    /// Ladeweite immer Gelände steht statt grauem Nichts (QS-E Luftbild). Zwei Höhen je Punkt:
+    /// nah (wo sicher Abschnitte geladen sind) = Minimum der angrenzenden Rasterzellen − 0,35 m, also überall UNTER dem
+    /// echten Gelände und unsichtbar; fern (jenseits der feinen Detailstufen) = genaue Höhe wie die grobe Detailstufe
+    /// − 0,15 m. Dort stehen ferne Orte und Bäume auf derselben Höhe wie auf dem Gelände, nichts schwebt
+    /// (QS Runde 4: „Unterkante Fern-LOD zu Fernhülle ≤ 0,5 m“). Umgeschaltet wird beim Gehen (alle 48 m).
+    /// </summary>
+    private void BuildFarHull()
+    {
+        FarHull?.QueueFree(); FarHull = null;
+        int N = _w.N;
+        int s = HullStep(_w);
+        int n = (N - 1 + s - 1) / s;
+        _hullN = n;
+        _hullXZ = new Vector2[(n + 1) * (n + 1)];
+        _hullSafe = new float[_hullXZ.Length]; _hullExact = new float[_hullXZ.Length];
+        // Minimum je Rasterzelle (jeder 2-m-Punkt genau einmal), danach je Eckpunkt über die vier angrenzenden Zellen
+        var cellMin = new float[n * n];
+        for (int b = 0; b < n; b++)
+            for (int a = 0; a < n; a++)
+            {
+                float lo = float.MaxValue;
+                int ka = Math.Min((b + 1) * s, N - 1), ia = Math.Min((a + 1) * s, N - 1);
+                for (int gk = b * s; gk <= ka; gk++)
+                    for (int gi = a * s; gi <= ia; gi++)
+                        lo = MathF.Min(lo, _w.HeightAtIndex(gi, gk));
+                cellMin[b * n + a] = lo;
+            }
+        var exact = FarHullExactGrid(_w);
+        _hullCols = new Color[_hullXZ.Length];
+        _hullNorms = new Vector3[_hullXZ.Length];
+        for (int b = 0; b <= n; b++)
+            for (int a = 0; a <= n; a++)
+            {
+                int gi = Math.Min(a * s, N - 1), gk = Math.Min(b * s, N - 1);
+                float lo = float.MaxValue;
+                for (int cb = Math.Max(0, b - 1); cb <= Math.Min(n - 1, b); cb++)
+                    for (int ca = Math.Max(0, a - 1); ca <= Math.Min(n - 1, a); ca++)
+                        lo = MathF.Min(lo, cellMin[cb * n + ca]);
+                int v = b * (n + 1) + a;
+                _hullXZ[v] = new Vector2(-_w.Half + gi * WorldGen.Cell, -_w.Half + gk * WorldGen.Cell);
+                _hullSafe[v] = lo - 0.35f;
+                _hullExact[v] = exact[v];
+                _hullCols[v] = AvgMask(gi, gk, s / 2);
+                // Normale wie in den nahen Abschnitten (aus dem echten Höhenfeld, gemittelt über die Rasterzelle):
+                // sonst wirkt die Hülle in der Ferne dunkler/heller als das nahe Gelände (Kanten, „Rechteck“ im Luftbild)
+                int hs = Math.Max(1, s / 2);
+                float hl = _w.HeightAtIndex(gi - hs, gk), hr = _w.HeightAtIndex(gi + hs, gk);
+                float hd = _w.HeightAtIndex(gi, gk - hs), hu = _w.HeightAtIndex(gi, gk + hs);
+                _hullNorms[v] = new Vector3(hl - hr, 2f * hs * WorldGen.Cell, hd - hu).Normalized();
+            }
+        _hullIdx = new int[n * n * 6];
+        int q = 0;
+        for (int b = 0; b < n; b++)
+            for (int a = 0; a < n; a++)
+            {
+                int v0 = b * (n + 1) + a, v1 = v0 + 1, v2 = v0 + n + 1, v3 = v2 + 1;
+                _hullIdx[q++] = v0; _hullIdx[q++] = v1; _hullIdx[q++] = v2; _hullIdx[q++] = v1; _hullIdx[q++] = v3; _hullIdx[q++] = v2;
+            }
+        FarHull = new MeshInstance3D { Name = "Fernhuelle", Mesh = new ArrayMesh(), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+        AddChild(FarHull);
+        _hullAt = new Vector2(float.NaN, float.NaN);
+        RefreshHull(Vector2.Zero);
+    }
+
+    float[] _hullSafe, _hullExact; Vector2[] _hullXZ; Color[] _hullCols; Vector3[] _hullNorms; int[] _hullIdx; int _hullN;
+    Vector2 _hullAt;
+    /// <summary>Absenkung der fernen Hülle unter die genaue Höhe (gegen Flimmern mit der groben Detailstufe).</summary>
+    public const float HullExactDrop = 0.15f;
+    public static int HullStep(WorldGen w) => Math.Max(8, (int)MathF.Ceiling((w.N - 1) / 256f));
+
+    /// <summary>Ab dieser Entfernung zeigt die Hülle die genaue Höhe (dort gibt es nur noch die grobe Detailstufe oder nichts).</summary>
+    float HullExactRadius => MathF.Min(Lod2Distance + ChunkSize * 0.75f, ViewDistance - ChunkSize * 0.75f);
+
+    private void RefreshHull(Vector2 p)
+    {
+        if (FarHull == null || (!float.IsNaN(_hullAt.X) && _hullAt.DistanceTo(p) < 48f)) return;
+        _hullAt = p;
+        float r = HullExactRadius, r2 = r * r;
+        var verts = new Vector3[_hullXZ.Length];
+        for (int v = 0; v < verts.Length; v++)
+        {
+            var xz = _hullXZ[v];
+            verts[v] = new Vector3(xz.X, (xz - p).LengthSquared() > r2 ? _hullExact[v] : _hullSafe[v], xz.Y);
+        }
+        var arrays = new Godot.Collections.Array();
+        arrays.Resize((int)Mesh.ArrayType.Max);
+        arrays[(int)Mesh.ArrayType.Vertex] = verts;
+        arrays[(int)Mesh.ArrayType.Normal] = _hullNorms;
+        arrays[(int)Mesh.ArrayType.Color] = _hullCols;
+        arrays[(int)Mesh.ArrayType.Index] = _hullIdx;
+        var mesh = (ArrayMesh)FarHull.Mesh;
+        mesh.ClearSurfaces();
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
+        mesh.SurfaceSetMaterial(0, _terrainMat);
+    }
+
+    /// <summary>
+    /// Höhe der fernen Hülle an (x, z), genau wie das Netz sie zeichnet (gleiche Dreiecksteilung). Für den Test
+    /// „ferne Orte stehen auf der Hülle“.
+    /// </summary>
+    public static float FarHullExactAt(WorldGen w, float x, float z) => HullAt(FarHullExactGrid(w), w, x, z);
+
+    static float HullAt(float[] g, WorldGen w, float x, float z)
+    {
+        int s = HullStep(w), n = (w.N - 1 + s - 1) / s;
+        float fx = (x + w.Half) / (WorldGen.Cell * s), fz = (z + w.Half) / (WorldGen.Cell * s);
+        int a = Math.Clamp((int)fx, 0, n - 1), b = Math.Clamp((int)fz, 0, n - 1);
+        float u = Math.Clamp(fx - a, 0, 1), v = Math.Clamp(fz - b, 0, 1);
+        float h0 = g[b * (n + 1) + a], h1 = g[b * (n + 1) + a + 1], h2 = g[(b + 1) * (n + 1) + a], h3 = g[(b + 1) * (n + 1) + a + 1];
+        // Dreiecke (v0, v1, v2) und (v1, v3, v2): Diagonale von (a+1, b) nach (a, b+1)
+        return u + v <= 1f ? h0 + u * (h1 - h0) + v * (h2 - h0) : h3 + (1 - u) * (h2 - h3) + (1 - v) * (h1 - h3);
+    }
+
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<WorldGen, float[]> _exactGrids = new();
+    static readonly System.Runtime.CompilerServices.ConditionalWeakTable<WorldGen, Dictionary<int, Dictionary<int, float>>> _pins = new();
+
+    /// <summary>
+    /// Bauplatz-Stifte je grober Stufe (step in 2-m-Punkten): Liegt ein Bauplatz (Plateau am Hang) zwischen den groben
+    /// Rasterpunkten, sinkt die grobe Fläche darunter ab und das Haus stünde in der Ferne bis zu 6 m in der Luft
+    /// (gemessen über 20 Seeds). Die Punkte der betroffenen Rasterzelle werden auf die Bauplatzhöhe angehoben
+    /// (lieber etwas eingesunken als schwebend). Schlüssel = Index im vollen Raster, Wert = Mindesthöhe.
+    /// </summary>
+    public static Dictionary<int, float> LodPins(WorldGen w, int step)
+    {
+        lock (_pins)
+        {
+            if (!_pins.TryGetValue(w, out var byStep)) { byStep = new(); _pins.AddOrUpdate(w, byStep); }
+            if (byStep.TryGetValue(step, out var got)) return got;
+            var pins = new Dictionary<int, float>();
+            int N = w.N; float cs = WorldGen.Cell * step;
+            float V(int gi, int gk) { gi = Math.Min(gi, N - 1); gk = Math.Min(gk, N - 1); float h = w.HeightAtIndex(gi, gk); return pins.TryGetValue(gk * N + gi, out var p) ? MathF.Max(h, p) : h; }
+            foreach (var st in w.Settlements)
+                foreach (var bd in st.Buildings)
+                {
+                    var f = bd.Footprint;
+                    int nx = Math.Max(1, (int)MathF.Ceiling(f.Size.X / 4f)), nz = Math.Max(1, (int)MathF.Ceiling(f.Size.Y / 4f));
+                    for (int iz = 0; iz <= nz; iz++)
+                        for (int ix = 0; ix <= nx; ix++)
+                        {
+                            float px = f.Position.X + f.Size.X * ix / nx, pz = f.Position.Y + f.Size.Y * iz / nz;
+                            float want = w.Height(px, pz);
+                            float fx = (px + w.Half) / cs, fz = (pz + w.Half) / cs;
+                            int a = Math.Max(0, (int)fx), b = Math.Max(0, (int)fz);
+                            float u = Math.Clamp(fx - a, 0, 1), v = Math.Clamp(fz - b, 0, 1);
+                            int i0 = a * step, k0 = b * step, i1 = (a + 1) * step, k1 = (b + 1) * step;
+                            float h0 = V(i0, k0), h1 = V(i1, k0), h2 = V(i0, k1), h3 = V(i1, k1);
+                            float lod = u + v <= 1f ? h0 + u * (h1 - h0) + v * (h2 - h0) : h3 + (1 - u) * (h2 - h3) + (1 - v) * (h1 - h3);
+                            if (want - lod <= 0.1f) continue;
+                            foreach (var (gi, gk) in new[] { (i0, k0), (i1, k0), (i0, k1), (i1, k1) })
+                            {
+                                int key = Math.Min(gk, N - 1) * N + Math.Min(gi, N - 1);
+                                pins[key] = pins.TryGetValue(key, out var old) ? MathF.Max(old, want) : want;
+                            }
+                        }
+                }
+            byStep[step] = pins;
+            return pins;
+        }
+    }
+
+    /// <summary>Höhe eines Rasterpunkts in einer groben Stufe (mit Bauplatz-Stiften).</summary>
+    public static float LodHeightAtIndex(WorldGen w, int step, int gi, int gk)
+    {
+        float h = w.HeightAtIndex(gi, gk);
+        if (step <= 1) return h;
+        int N = w.N; gi = Math.Clamp(gi, 0, N - 1); gk = Math.Clamp(gk, 0, N - 1);
+        return LodPins(w, step).TryGetValue(gk * N + gi, out var p) ? MathF.Max(h, p) : h;
+    }
+
+    /// <summary>Höhe der groben Stufe an (x, z), genau wie die Abschnitte sie zeichnen (gleiche Dreiecksteilung).</summary>
+    public static float LodHeightAt(WorldGen w, int step, float x, float z)
+    {
+        float cs = WorldGen.Cell * step;
+        float fx = (x + w.Half) / cs, fz = (z + w.Half) / cs;
+        int a = Math.Max(0, (int)fx), b = Math.Max(0, (int)fz);
+        float u = Math.Clamp(fx - a, 0, 1), v = Math.Clamp(fz - b, 0, 1);
+        float h0 = LodHeightAtIndex(w, step, a * step, b * step), h1 = LodHeightAtIndex(w, step, (a + 1) * step, b * step);
+        float h2 = LodHeightAtIndex(w, step, a * step, (b + 1) * step), h3 = LodHeightAtIndex(w, step, (a + 1) * step, (b + 1) * step);
+        return u + v <= 1f ? h0 + u * (h1 - h0) + v * (h2 - h0) : h3 + (1 - u) * (h2 - h3) + (1 - v) * (h1 - h3);
+    }
+
+    /// <summary>Ferne Höhen der Hülle: Höhe der groben Stufe (mit Bauplatz-Stiften) − 0,15 m.</summary>
+    public static float[] FarHullExactGrid(WorldGen w)
+    {
+        if (_exactGrids.TryGetValue(w, out var cached)) return cached;
+        int s = HullStep(w), N = w.N, n = (N - 1 + s - 1) / s;
+        var g = new float[(n + 1) * (n + 1)];
+        for (int b = 0; b <= n; b++)
+            for (int a = 0; a <= n; a++)
+                g[b * (n + 1) + a] = LodHeightAtIndex(w, s, Math.Min(a * s, N - 1), Math.Min(b * s, N - 1)) - HullExactDrop;
+        _exactGrids.AddOrUpdate(w, g);
+        return g;
     }
 
     public void Clear()
@@ -122,6 +323,7 @@ public partial class TerrainManager : Node3D
         double t = Time.GetTicksMsec() / 1000.0;
         if (cur != _lastChunk || t - _lastScan > 0.2) { _lastChunk = cur; _lastScan = t; Scan(p, velocity); }
         ApplyDone();
+        RefreshHull(new Vector2(p.X, p.Z));
     }
 
     private void Scan(Vector3 p, Vector3 velocity)
@@ -139,7 +341,7 @@ public partial class TerrainManager : Node3D
                 float d = new Vector2(center.X - p.X, center.Z - p.Z).Length();
                 if (d > ViewDistance) continue;
                 float da = new Vector2(center.X - ahead.X, center.Z - ahead.Z).Length();
-                int lod = d < NearLodDistance ? 0 : d < 800 ? 1 : 2;
+                int lod = d < NearLodDistance ? 0 : d < Lod2Distance ? 1 : 2;
                 bool col = d < CollisionDistance;
                 bool trees = d < TreeDistance;
                 _chunks.TryGetValue((cx, cz), out var c);
@@ -208,6 +410,18 @@ public partial class TerrainManager : Node3D
         foreach (var k in remove) { Free(_chunks[k]); _chunks.Remove(k); }
     }
 
+    /// <summary>Bodenmasken (Erde, Straße, Verschleiß) gemittelt über ±r Rasterpunkte, für grobe Detailstufen.</summary>
+    private Color AvgMask(int gi, int gk, int r)
+    {
+        float d = 0, rd = 0, we = 0; int c = 0;
+        for (int dk = -r; dk <= r; dk++)
+            for (int di = -r; di <= r; di++)
+            {
+                d += _w.DirtMaskAtIndex(gi + di, gk + dk); rd += _w.RoadMaskAtIndex(gi + di, gk + dk); we += _w.WearAtIndex(gi + di, gk + dk); c++;
+            }
+        return new Color(d / c, rd / c, we / c, 1);
+    }
+
     private void BuildJob(Job j)
     {
         int step = j.Lod == 0 ? 1 : j.Lod == 1 ? 4 : 8; // Rasterpunkte (2 m)
@@ -225,11 +439,14 @@ public partial class TerrainManager : Node3D
                 int gi = i0 + a * step, gk = k0 + b * step;
                 float x = -_w.Half + gi * WorldGen.Cell, z = -_w.Half + gk * WorldGen.Cell;
                 int v = b * (n + 1) + a;
-                verts[v] = new Vector3(x, _w.HeightAtIndex(gi, gk), z);
-                float hl = _w.HeightAtIndex(gi - 1, gk), hr = _w.HeightAtIndex(gi + 1, gk);
-                float hd = _w.HeightAtIndex(gi, gk - 1), hu = _w.HeightAtIndex(gi, gk + 1);
-                norms[v] = new Vector3(hl - hr, 2f * WorldGen.Cell, hd - hu).Normalized();
-                cols[v] = new Color(_w.DirtMaskAtIndex(gi, gk), _w.RoadMaskAtIndex(gi, gk), _w.WearAtIndex(gi, gk), 1);
+                verts[v] = new Vector3(x, LodHeightAtIndex(_w, step, gi, gk), z);   // grobe Stufen mit Bauplatz-Stiften (nichts schwebt)
+                // Normale und Bodenmasken in groben Stufen über die Rasterzelle gemittelt (Vorfilter):
+                // punktweise abgetastet zerfallen Straßen in der Ferne in Striche und Flecken (QS Runde 4, Luftbild)
+                int hs = Math.Max(1, step / 2);
+                float hl = _w.HeightAtIndex(gi - hs, gk), hr = _w.HeightAtIndex(gi + hs, gk);
+                float hd = _w.HeightAtIndex(gi, gk - hs), hu = _w.HeightAtIndex(gi, gk + hs);
+                norms[v] = new Vector3(hl - hr, 2f * hs * WorldGen.Cell, hd - hu).Normalized();
+                cols[v] = step == 1 ? new Color(_w.DirtMaskAtIndex(gi, gk), _w.RoadMaskAtIndex(gi, gk), _w.WearAtIndex(gi, gk), 1) : AvgMask(gi, gk, hs);
             }
         var idx = new List<int>(n * n * 6 + skirt * 6);
         for (int b = 0; b < n; b++)
