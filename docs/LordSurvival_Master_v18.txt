@@ -76,6 +76,8 @@ Vorspann: Ausnahme für die eigenen Mod-Waffen des Auftraggebers im Privatprojek
 
 10, 10c und neu 10g: Blutmond und Hordennacht vollständig beschrieben: Rhythmus, Ablauf, Wellen nach Gruppenstufe, Zusammensetzung, Spawnregeln, Zielsuche zur Basis, Blockzerstörung durch Zombies, Fallen und Geschütze, Beute, Schwierigkeit, Koop und Leistungsziel (Lord 7.12.2026).
 
+04a, 04c und 13d: Ist unklar, wie etwas aussehen soll, sucht jede Rolle selbst nach Referenzbildern aus 7 Days to Die. Das Ziel ist „in diese Richtung, nur noch realistischer“. Jede Optik-Abgabe nennt ihre Referenz (Lord 7.12.2026).
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -388,6 +390,10 @@ Kamera und Farbe
 
 Natürliche Kontraste und zurückhaltende Farbabstimmung. Blendung, Bewegungsunschärfe, Filmkorn und Tiefenunschärfe sparsam und abschaltbar einsetzen. Die Spielansicht bleibt bei Bewegung klar.
 
+Referenz 7 Days to Die · neu in v18
+
+Richtschnur für Aussehen und Stimmung ist 7 Days to Die, in Richtung mehr Realismus weitergedacht. Lords Referenzbilder liegen beim Technical Artist und in konzeptgrafiken/referenz_lord. Fehlt dort eine passende Vorlage, sucht die Rolle selbst nach Bildern oder Videos aus dem Spiel und gibt die Quelle an. Referenzen dienen nur dem Vergleich. Texturen, Modelle oder Bilder aus 7 Days werden nicht übernommen.
+
 04b Licht, Schatten und Atmosphäre
 
 Tageslicht
@@ -435,6 +441,10 @@ Verborgener Bunker unter dem Bauernhaus zeigt oberirdische Parkourwege und unter
 Einordnung
 
 Die Bilder sind gestalterische Referenzen. Sie belegen weder fertige Spielgrafik noch gemessene Leistung. Der Realismus muss gemeinsam mit der zerstörbaren Welt, vielen Zombies und dem 143-FPS-Ziel praktisch geprüft werden.
+
+Referenz in der Abgabe · neu in v18
+
+Jede Optik-Abgabe nennt in QS_CHECK.md ihre Referenz nach 04a und zeigt den Vergleich (Prüfliste A, docs/QS_PRUEFLISTEN.md). Ohne Referenz geht die Abgabe ungeprüft zurück.
 
 Konzeptgalerie · neu in v17
 
@@ -1503,6 +1513,10 @@ Jede Abgabe liegt mit abgehaktem QS_CHECK.md nach QS_PRUEFLISTEN.md neben ihren 
 Leistung in jeder Abgabe · neu in v18
 
 Jede Abgabe enthält in QS_CHECK.md einen Abschnitt „Leistung“ nach Prüfliste P (docs/QS_PRUEFLISTEN.md). Fehlt er, geht die Abgabe ungeprüft zurück. Der Leistungsprüfer misst am Referenz-PC und gibt Budgets frei.
+
+Referenz in jeder Optik-Abgabe · neu in v18
+
+Jede Optik-Abgabe nennt in QS_CHECK.md die Referenz aus 7 Days to Die nach 04a und zeigt den Vergleich (Prüfliste A). Fehlt die Referenz, geht die Abgabe ungeprüft zurück.
 
 Versionen
 
