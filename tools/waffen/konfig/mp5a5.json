@@ -59,12 +59,12 @@
   ],
   "Visier_Kimme": [
    0.0,
-   0.109,
+   0.1115,
    -0.2153
   ],
   "Visier_Korn": [
    0.0,
-   0.115,
+   0.111,
    0.1064
   ],
   "Abzug": [
@@ -158,5 +158,6 @@
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
  "skala": 1.0,
- "hinweis_skala": "Bezug Lauf 225 mm: im Modell ca. 227 mm (Muendung bis Magazin-Oberkante vorn) -> nicht skaliert"
+ "hinweis_skala": "Bezug Lauf 225 mm: im Modell ca. 227 mm (Muendung bis Magazin-Oberkante vorn) -> nicht skaliert",
+ "gegenlicht_faktor": 0.9
 }

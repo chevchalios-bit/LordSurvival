@@ -11,7 +11,9 @@ REPO = '/home/user/lordsurvival'; GAME = REPO + '/game'
 key = sys.argv[1]; nur = sys.argv[sys.argv.index('--nur') + 1].split(',') if '--nur' in sys.argv else ['hand', 'boden', 'lod1', 'lod2']
 WDIR = f'{GAME}/assets/waffen/{key}'; ABLAGE = f'/mnt/project-files/lordsurvival/assets/waffen/{key}/vorschau/'
 _kf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'konfig', key + '.json')
-ZUSATZ = json.load(open(_kf)).get('vorschau_zusatz_eltern', {}) if os.path.exists(_kf) else {}
+_KF = json.load(open(_kf)) if os.path.exists(_kf) else {}
+ZUSATZ = _KF.get('vorschau_zusatz_eltern', {})
+GLF = _KF.get('gegenlicht_faktor', 0.6)   # Abstand Gegenlicht = GLF x Laenge (Konfig, wenn die Waffe angeschnitten ist)
 
 def glb_json(p):
     b = open(p, 'rb').read(); n = struct.unpack('<I', b[12:16])[0]; return json.loads(b[20:20 + n])
@@ -105,8 +107,11 @@ if 'hand' in nur or nur == ['visier']:
     zusatz(K, C, auge, d, pistole)
     if not kams: sys.exit(0)
     # Gegenlicht weiter weg (Helfer 22:04: Lauf ragte bei Langwaffen oben aus dem Bild), Seite bildfuellend; zwei Laeufe, je eine Ansicht uebernommen
-    lauf('pflicht_gl', ['--lage', 'hand', '--nah', f'{max(L * 0.6, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False)
+    lauf('pflicht_gl', ['--lage', 'hand', '--nah', f'{max(L * GLF, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False)
     lauf('pflicht', ['--lage', 'hand', '--nah', f'{max(L * 0.42, 0.26):.3f}'], [('seite', None, None)], eigene=False)
+
+if nur == ['gegenlicht']:   # nur das Gegenlichtbild neu (Aufruf: godot_vorschau.py <key> --nur gegenlicht)
+    lauf('pflicht_gl', ['--lage', 'hand', '--nah', f'{max(L * GLF, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False)
 
 if nur == ['massstab']:   # nur das Massstabsbild neu (Aufruf: godot_vorschau.py <key> --nur massstab)
     mitte_h = (lo + hi) / 2; _ab = max(L * 0.5, 0.15); _m = mitte_h + H + np.array([0, -0.06 * L, 0])
