@@ -134,8 +134,6 @@ void fragment() {
 
 	// Straßenzustand (M2-25) in COLOR.b: 0 intakt .. 1 zerfallen
 	float wear = COLOR.b;
-	float n_crk = texture(detail, wpos.xz * 0.21 + vec2(0.57, 0.13)).r;
-	float n_pot = texture(detail, wpos.xz * 0.17 + vec2(0.11, 0.62)).r;
 	// Feldwege: mit der Zeit wächst Gras in der Mitte und von den Rändern herein
 	float dirt_road = COLOR.r * (1.0 - COLOR.g);
 	// Erdflecken je Biom unterschiedlich (QS P2: überall dieselben schwarzen Klumpen): Wald/Aue vom Laub bedeckt, Hochgebirge ohne
@@ -210,21 +208,29 @@ void fragment() {
 		s_n = vec3(n.rg * scan_m * (1.0 - 0.75 * fern_k), 1.0);
 		s_ao = mix(1.0, n.a, scan_m * (1.0 - 0.6 * fern_k));
 	}
-	// Asphalt: ausbleichen, Risse (Netz aus zwei Rauschlagen), Schlaglöcher (Erde, sammeln Wasser), Bewuchs aus Rändern und Rissen
-	float n_crk2 = texture(detail, wpos.xz * 0.47 + vec2(0.29, 0.41)).r;
-	float cw = 0.012 + 0.035 * wear;
-	float crack = max(1.0 - smoothstep(0.0, cw, abs(n_crk - 0.5)), (1.0 - smoothstep(0.0, cw * 0.8, abs(n_crk2 - 0.5))) * smoothstep(0.4, 0.7, wear));
-	crack *= smoothstep(0.12, 0.45, wear);
-	float pothole = smoothstep(0.82 - 0.3 * wear, 0.85 - 0.3 * wear, n_pot) * smoothstep(0.3, 0.55, wear);
-	float pot_rim = smoothstep(0.77 - 0.3 * wear, 0.82 - 0.3 * wear, n_pot) * smoothstep(0.3, 0.55, wear) * (1.0 - pothole);
-	float edge_grass = smoothstep(1.0 - wear * 0.9, 1.05 - wear * 0.9, 1.0 - COLOR.g + (n_hi - 0.5) * 0.3) * smoothstep(0.3, 0.7, wear);
-	vec3 worn = asphalt * mix(1.0, 2.1, smoothstep(0.1, 0.9, wear) * (0.6 + 0.4 * n_lo));   // ausgeblichen, grauer
-	worn = mix(worn, vec3(0.012), crack);
-	worn = mix(worn, grass * 0.8, crack * smoothstep(0.55, 0.9, wear) * smoothstep(0.4, 0.7, n_hi));   // Gras in den Rissen
-	worn = mix(worn, vec3(0.02, 0.018, 0.016), pot_rim);
-	worn = mix(worn, dirt * 0.65, pothole);
-	float road_m = COLOR.g * (1.0 - edge_grass);
-	c = mix(c, worn, road_m);
+	// Leistung (Liste P): Der ganze Straßenteil samt drei Detail-Abtastungen (Risse, Schlaglöcher) läuft nur noch
+	// dort, wo überhaupt Straße liegt. Außerhalb ist road_m null, das Ergebnis also bitgleich.
+	float road_m = 0.0;
+	vec2 dwx = dFdx(wpos.xz), dwy = dFdy(wpos.xz);   // Ableitungen außerhalb des Zweigs: textureGrad statt texture
+	if (COLOR.g > 0.001) {
+		// Asphalt: ausbleichen, Risse (Netz aus zwei Rauschlagen), Schlaglöcher (Erde, sammeln Wasser), Bewuchs aus Rändern und Rissen
+		float n_crk = textureGrad(detail, wpos.xz * 0.21 + vec2(0.57, 0.13), dwx * 0.21, dwy * 0.21).r;
+		float n_pot = textureGrad(detail, wpos.xz * 0.17 + vec2(0.11, 0.62), dwx * 0.17, dwy * 0.17).r;
+		float n_crk2 = textureGrad(detail, wpos.xz * 0.47 + vec2(0.29, 0.41), dwx * 0.47, dwy * 0.47).r;
+		float cw = 0.012 + 0.035 * wear;
+		float crack = max(1.0 - smoothstep(0.0, cw, abs(n_crk - 0.5)), (1.0 - smoothstep(0.0, cw * 0.8, abs(n_crk2 - 0.5))) * smoothstep(0.4, 0.7, wear));
+		crack *= smoothstep(0.12, 0.45, wear);
+		float pothole = smoothstep(0.82 - 0.3 * wear, 0.85 - 0.3 * wear, n_pot) * smoothstep(0.3, 0.55, wear);
+		float pot_rim = smoothstep(0.77 - 0.3 * wear, 0.82 - 0.3 * wear, n_pot) * smoothstep(0.3, 0.55, wear) * (1.0 - pothole);
+		float edge_grass = smoothstep(1.0 - wear * 0.9, 1.05 - wear * 0.9, 1.0 - COLOR.g + (n_hi - 0.5) * 0.3) * smoothstep(0.3, 0.7, wear);
+		vec3 worn = asphalt * mix(1.0, 2.1, smoothstep(0.1, 0.9, wear) * (0.6 + 0.4 * n_lo));   // ausgeblichen, grauer
+		worn = mix(worn, vec3(0.012), crack);
+		worn = mix(worn, grass * 0.8, crack * smoothstep(0.55, 0.9, wear) * smoothstep(0.4, 0.7, n_hi));   // Gras in den Rissen
+		worn = mix(worn, vec3(0.02, 0.018, 0.016), pot_rim);
+		worn = mix(worn, dirt * 0.65, pothole);
+		road_m = COLOR.g * (1.0 - edge_grass);
+		c = mix(c, worn, road_m);
+	}
 	// Hochgebirge: anstehender Fels auch in der Ebene, als Platten zwischen dem Schotter
 	// Platten in großräumigen Feldern bündeln (Bild v5 Hochsicht: gleichmäßig gestreut wie Streusel);
 	// in der Ferne verschwimmt das Feinmuster zu ruhigen Flächen
