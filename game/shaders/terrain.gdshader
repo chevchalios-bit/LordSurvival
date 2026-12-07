@@ -150,14 +150,14 @@ void fragment() {
 		// Gewichte je Lage aus Biomen, Feldwegen und Rauschen
 		float w[8];
 		float trocken = smoothstep(0.55, 0.9, g_lo) * 0.5;
-		w[0] = wiese * (1.0 - trocken) + ba.g * 0.35;
+		w[0] = wiese * (1.0 - trocken) + ba.g * 0.8;   // Aue: feuchte Wiese als Grund (Bau/Welt R40: war nackter schwarzer Schlamm)
 		w[4] = wiese * trocken + bb.g * 0.35 + bb.b * 0.45 * (1.0 - flecken_oed(g_fl) * buendel);
 		float flecken = smoothstep(0.55, 0.8, g_fl);
 		w[1] = ba.r * (1.0 - 0.45 * flecken);
 		w[2] = ba.r * 0.45 * flecken + ba.b;
 		// Aue (QS Runde 27: war ziegelrot): Auelehm grau- bis dunkelbraun und feucht, Laub nur in Flecken
 		w[3] = ba.g * 0.3 * flecken;
-		w[6] = ba.g * 0.5;
+		w[6] = ba.g * 0.9 * flecken_oed(g_fl) * buendel;   // Schlamm nur in Senken/Flecken
 		// Hochgebirge (QS Runde 27: wie heller Strandsand): grober, kantiger Schotter mit Steinen, wenig Feinkies
 		w[5] = bb.r + bb.g * 0.3;                       // Hochgebirge: Schotter und Kies statt Wiese (QS: sah aus wie Ödland)
 		w[6] += bb.b * (0.1 + 0.7 * flecken_oed(g_fl) * buendel);  // Ödland: offene, trockene Erde in Flecken
@@ -191,7 +191,7 @@ void fragment() {
 		// Bergwald: Nadelstreu fehlt noch (Asset-Thread), bis dahin Waldboden dunkler und kühler statt khaki
 		a.rgb *= mix(vec3(1.0), vec3(0.72, 0.70, 0.66), ba.b);   // Schotter grau (Gneis/Granit), nicht weiß
 		// Auelehm: entsättigt grau-dunkelbraun, feucht dunkler und glatter
-		a.rgb = mix(a.rgb, vec3(lum) * vec3(1.06, 0.98, 0.86) * 0.72, ba.g * 0.65);
+		a.rgb = mix(a.rgb, vec3(lum) * vec3(1.06, 0.98, 0.86) * 0.72, ba.g * 0.65 * w[6] / max(w[6] + w[0], 1e-3));
 		a.a = mix(a.a, a.a * 0.62, ba.g);
 		// Steinscan (Lage 7) ist nass fotografiert (Rauheit bis 0,29): im Hochgebirge trocken und matt, sonst weiße Glanzflecken
 		a.a = mix(a.a, max(a.a, 0.85), bb.g);
