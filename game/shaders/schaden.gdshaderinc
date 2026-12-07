@@ -124,10 +124,11 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 			float laengs = dot(fp, dir);
 			float fw = fwidth(quer);
 			float linie = 1.0 - smoothstep(0.03, 0.03 + fw + 0.04, abs(fract(quer) - 0.5));
-			float stueck = smoothstep(0.68, 0.76, sch_noise(vec2(laengs * 5.0, floor(quer) * 0.71 + fsd * 9.0)));
+			float stueck = smoothstep(0.8, 0.86, sch_noise(vec2(laengs * 5.0, floor(quer) * 0.71 + fsd * 9.0)));
 			kratz = max(kratz, linie * stueck * clamp(0.3 / max(fw, 1e-3), 0.0, 1.0));
 		}
-		kratz *= smoothstep(0.0, 0.5, stufe) * smoothstep(0.4, 0.75, sch_noise(fp * 1.7 + 23.0) + 0.25 * mulde);
+		// sparsam (Bild Stahl: Gitter aus hellen Linien wirkte aufgemalt): nur in Teilflächen, wächst mit der Stufe
+		kratz *= smoothstep(0.1, 0.9, stufe) * smoothstep(0.55, 0.8, sch_noise(fp * 1.7 + 23.0) + 0.2 * mulde);
 		// Rost: wolkig, weiche Ränder, sammelt sich in Mulden und an Rissen
 		// Rost: senkrecht gelaufene Fahnen (Wasser läuft ab), dunkelbraun, weiche Ränder; nicht an die Mulden gebunden
 		// (Bild-QS: runde helle Flecken lasen sich wieder als Kringel)
@@ -137,7 +138,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		col = mix(col, rostfarbe, rost * 0.75);
 		met = mix(met, 0.0, rost);
 		rough = mix(rough, 0.9, rost);
-		col = mix(col, max(col * 1.3, schaden_innen), kratz * 0.6);   // blank gekratzt: heller als die Fläche
+		col = mix(col, max(col * 1.25, schaden_innen * 0.8), kratz * 0.4);   // blank gekratzt: heller als die Fläche
 		met = mix(met, 0.6, kratz);
 		rough = mix(rough, 0.5, kratz);
 		rough = min(rough + 0.12 * mulde, 1.0);              // gestauchte Mulde matter (P2: Delle überstrahlt)
