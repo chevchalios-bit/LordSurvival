@@ -86,9 +86,23 @@
    0,
    0.0,
    0.08
+  ],
+  "Visier_Kimme": [
+   0,
+   0.1015,
+   -0.21
+  ],
+  "Visier_Korn": [
+   0,
+   0.1025,
+   0.09
   ]
  },
  "hinweis_anbauteile": "Lords XML: nur Grundspiel-Anbauteile (Visiere/Licht/Laser), am Modell keine eigenen Teile.",
  "fremdmarken": "Heckler & Koch (fiktiver Prototyp aus Cyberpunk 2077)",
- "materialwerte": {}
+ "materialwerte": {},
+ "hinweis_marker": "Kimme: Kerbengrund zwischen den Kimmenohren 0,1015 (z -0,21); Korn: Pfostenspitze 0,1025 im Ringkorn (Ring oben 0,117), aus Querprofil 7.12. Vorher geschätzt 0,115 (zu hoch).",
+ "skala": 1.0,
+ "hinweis_skala": "Fiktive Waffe (UMP-Umbau „UMP 378“ aus Lords Mod), kein Vorbildmaß; Grundgehäuse wie UMP45, nicht skaliert.",
+ "drei_mass": "UMP 378: fiktiv, kein Bezugsmaß. Grundgehäuse wie UMP45 (dort 437 zu 450 mm, −2,9 %), nicht skaliert."
 }

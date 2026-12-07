@@ -18221,7 +18221,7 @@
  "grundspiel_anpassungen": {},
  "varianten": {},
  "hinweis_anbauteile": "Lords PPParts: Trommelmagazin (mit eigenen Patronen), Holo-Visier, Laser-Modul. Holo/Laser sind Fantasieteile der New-Vegas-Mod.",
- "hinweis_marker": "Kimme: Kerbengrund 0,1021 (z 0,14..0,19); Korn: Pfostenspitze 0,0975 unter der Haube (0,111..0,114), aus Querprofil 7.12.; Kornspitze sitzt bündig in der Kimmenkerbe.",
+ "hinweis_marker": "Visier im Modell 4,8 mm rechts der Laufmitte (x 0,0048). Kimme: Oberkante der Kerbe 0,104 bei z 0,165 (Kerbengrund 0,1012, Tiefe 2,8 mm; aus Nahbildern gemessen) = gestrichen Korn; Korn: Pfostenspitze 0,104 unter der Haube (Haube oben 0,1135). 7.12.",
  "fremdmarken": "keine Marken; Holo-Visier/Laser aus der New-Vegas-Mod",
  "lizenz": {
   "modell": "Fallout-New-Vegas-Mod PPHZ/PPSZ (Nexus), ueber Lords Mod: ROT, nur privat",

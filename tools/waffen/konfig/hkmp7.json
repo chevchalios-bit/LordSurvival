@@ -89,19 +89,19 @@
   ],
   "Visier_Kimme": [
    0,
-   0.1015,
+   0.1065,
    -0.294
   ],
   "Visier_Korn": [
    0,
-   0.0975,
-   -0.04
+   0.1066,
+   -0.046
   ]
  },
  "hinweis_anbauteile": "Lords XML: nur Grundspiel-Anbauteile (Visiere/Licht/Laser), am Modell keine eigenen Teile.",
  "fremdmarken": "Heckler & Koch",
  "materialwerte": {},
- "hinweis_marker": "Diopter hinten: Ring 0,092-0,111, Lochmitte 0,1015 (z -0,294); Korn: Pfostenspitze im Tunnel 0,0975 (Haube 0,1065), aus Querprofil und Nahbild 7.12.",
+ "hinweis_marker": "Diopter hinten: Loch 0,1038..0,1092, Mitte 0,1065 (z -0,30); Korn: Pfostenspitze 0,1066 bei z -0,046 (Querprofil + Nahbild 7.12.).",
  "skala": 1.0,
  "echtlaenge_m": 0.638,
  "laenge_mod_m": 0.61,
