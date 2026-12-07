@@ -1226,7 +1226,7 @@ public static class TestRunner
     {
         // Bild-QS 0.42 (P1): frei stehender Block Stufe 4 – der Rest schwebte über dem Boden. Ohne Nachbarn (Held = 0) muss jedes
         // zusammenhängende Bruchstück bis zum Boden reichen; Splitter und Stäbe nur an stehendem Material.
-        int blocks = 0, parts = 0, floating = 0, empty = 0, fallenV = 0, onGrid = 0;
+        int blocks = 0, parts = 0, floating = 0, empty = 0, fallenV = 0, onGrid = 0, spl = 0, splLoose = 0;
         foreach (var kind in new[] { Fracture.Break.Holz, Fracture.Break.Ziegel, Fracture.Break.Beton, Fracture.Break.Stahlbeton })
             for (int seed = 1; seed <= 12; seed++)
                 for (int stage = 3; stage <= 4; stage++)
@@ -1234,25 +1234,36 @@ public static class TestRunner
                     var f = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
                     f.Held = 0;
                     var b = new MeshBuilder();
+                    Fracture.DebugSplinters = 0; Fracture.DebugRebar = 0;
                     Fracture.Replace(b, 0, f, new Vector3(0, 0.5f, 0), stage, seed * 7 + stage, Colors.White, kind);
                     blocks++;
+                    int splStart = b.V.Count - Fracture.DebugSplinters * 12, meshEnd = splStart - (kind == Fracture.Break.Stahlbeton ? Fracture.DebugRebar * 24 : 0);
                     // Bruchnetz (ohne Stahl und Splitter) nach Lage verschweißen, Bauteile zählen
                     var id = new Dictionary<(int, int, int), int>(); var par = new List<int>(); var low = new List<float>();
                     int Find(int a) { while (par[a] != a) a = par[a] = par[par[a]]; return a; }
                     int Key(Vector3 v) { var k = ((int)MathF.Round(v.X * 1e4f), (int)MathF.Round(v.Y * 1e4f), (int)MathF.Round(v.Z * 1e4f)); if (!id.TryGetValue(k, out int i)) { i = par.Count; id[k] = i; par.Add(i); low.Add(v.Y); } return i; }
                     int tris = 0;
-                    for (int t = 0; t + 2 < b.V.Count; t += 3)
+                    for (int t = 0; t + 2 < meshEnd; t += 3)
                     {
-                        if (b.U2[t].Y < -0.5f || MathF.Abs(b.U2[t].Y - 0.2f) < 1e-3f) continue;
                         tris++;
                         int a = Find(Key(b.V[t])), c = Find(Key(b.V[t + 1])), d = Find(Key(b.V[t + 2]));
                         foreach (int o in new[] { c, d }) { int ro = Find(o), ra = Find(a); if (ro != ra) { par[ro] = ra; low[ra] = MathF.Min(low[ra], low[ro]); } }
                     }
                     if (tris == 0) { empty++; continue; }
-                    // Abbruchflächen im Beton (Bild-QS „stufig wie Voxel“): Punkte dürfen nicht mehr auf den Gitterkanten liegen
-                    for (int i = 0; i < b.V.Count; i++)
+                    // Splitter: Fuß (Mittel der 4 Fußecken je Keil, 12 Punkte) muss am Holznetz sitzen
+                    var mesh = new List<(Vector3, Vector3, Vector3)>();
+                    for (int i = 0; i + 2 < meshEnd; i += 3) mesh.Add((b.V[i], b.V[i + 1], b.V[i + 2]));
+                    for (int i = splStart; i + 11 < b.V.Count; i++)
                     {
-                        if (b.U2[i].X < 0.5f || b.U2[i].Y < -0.5f || MathF.Abs(b.U2[i].Y - 0.2f) < 1e-3f || !(f.Sdf(b.V[i]) < -0.01f)) continue;
+                        var foot = (b.V[i] + b.V[i + 2] + b.V[i + 5] + b.V[i + 8]) / 4f;   // je Seite p0, tip, p1: Fußpunkte bei 0 und 2 (umgedreht möglich)
+                        spl++;
+                        if (!mesh.Any(t => Fracture.TriDist(foot, t.Item1, t.Item2, t.Item3) < 0.06f)) { splLoose++; if (System.Environment.GetEnvironmentVariable("LS_SPLDBG") != null) GD.Print($"SPL {kind} s{stage} seed{seed} d={mesh.Select(t => Fracture.TriDist(foot, t.Item1, t.Item2, t.Item3)).Where(x => !float.IsNaN(x)).Min():0.000} sdf={f.Sdf(foot):0.000} shape={f.ShapeSdf(foot):0.000} foot={foot}"); }   // Fuß 2 cm im Holz, Ecken bis 2 cm daneben, Netz glättet bis 2 cm
+                        i += 11;
+                    }
+                    // Abbruchflächen im Beton (Bild-QS „stufig wie Voxel“): Punkte dürfen nicht mehr auf den Gitterkanten liegen
+                    for (int i = 0; i < meshEnd; i++)
+                    {
+                        if (b.U2[i].X < 0.5f || !(f.Sdf(b.V[i]) < -0.01f)) continue;
                         fallenV++;
                         var g = (b.V[i] - f.GridO) / f.GridH;
                         int lat = (MathF.Abs(g.X - MathF.Round(g.X)) < 1e-3f ? 1 : 0) + (MathF.Abs(g.Y - MathF.Round(g.Y)) < 1e-3f ? 1 : 0) + (MathF.Abs(g.Z - MathF.Round(g.Z)) < 1e-3f ? 1 : 0);
@@ -1264,6 +1275,7 @@ public static class TestRunner
                 }
         Check("Frei stehender Block: Bruchrest steht auf dem Boden", floating == 0 && empty == 0,
             $"{blocks} Blöcke Stufe 3–4 ohne Nachbarn (Holz/Ziegel/Beton/Stahlbeton), Bruchstücke {parts}, schwebend {floating}, ganz leer {empty}");
+        Check("Splitter sitzen am stehenden Holz", splLoose == 0, $"Splitter {spl}, ohne Holz daneben {splLoose}");
         Check("Abbruchflächen geglättet (keine Rastertreppe)", fallenV > 0 && onGrid * 10 <= fallenV,
             $"Bruchpunkte im abgefallenen Material {fallenV}, davon noch auf Gitterkanten {onGrid} ({(fallenV > 0 ? 100f * onGrid / fallenV : 0):0.0} %, Grenze 10 %)");
     }
@@ -1283,7 +1295,8 @@ public static class TestRunner
                 int sv = Fracture.DebugSplinters * 12;
                 for (int i = b.V.Count - sv; i < b.V.Count; i++) if (f.ShapeSdf(b.V[i]) > 0.003f) outside++;
             }
-        Check("Holz: Splitter an den Brettenden", withSp * 3 >= fields * 2 && outside == 0, $"{fields} Holzblöcke Stufe 2–4, mit Splittern {withSp}, Splitter {total}, Spitzen außerhalb der Form {outside}");
+        // Grenze ab 0.42 die Hälfte: Splitter ohne Holznetz am Fuß werden verworfen (Bild-QS: lagen am Boden), vorher 2/3
+        Check("Holz: Splitter an den Brettenden", withSp * 2 >= fields && outside == 0, $"{fields} Holzblöcke Stufe 2–4, mit Splittern {withSp}, Splitter {total}, Spitzen außerhalb der Form {outside}");
     }
 
     private static void BrickBondTest()

@@ -74,15 +74,20 @@ public static class Fracture
         /// <summary>Seiten mit tragendem Nachbarn (Bild-QS 0.42: Rest aus Stufe 4 schwebt): Bit 0 −X, 1 +X, 2 −Z, 3 +Z.
         /// Nur an diesen Seiten darf der Rest am Nachbarn hängen; ohne Nachbarn muss er von unten getragen sein.</summary>
         public byte Held = 0b1111;
-        internal bool[] Grid; internal Vector3 GridO; internal float GridH; internal int GX, GY, GZ;
+        internal bool[] Grid, GridSolid; internal Vector3 GridO; internal float GridH; internal int GX, GY, GZ;
         /// <summary>Bleibt der Punkt nach Halt-/Zackenprüfung stehen? (nächster Gitterpunkt nicht abgefallen; vor dem Netz: Sdf)</summary>
-        public bool Kept(Vector3 q)
+        public bool Kept(Vector3 q, bool near = false)
         {
             if (Sdf(q) >= 0) return false;
             if (Grid == null) return true;
             var g = (q - GridO) / GridH;
             int x = Math.Clamp((int)MathF.Round(g.X), 0, GX - 1), y = Math.Clamp((int)MathF.Round(g.Y), 0, GY - 1), z = Math.Clamp((int)MathF.Round(g.Z), 0, GZ - 1);
-            return !Grid[(z * GY + y) * GX + x];
+            if (Grid[(z * GY + y) * GX + x]) return false;
+            if (near) return GridSolid[(z * GY + y) * GX + x];   // Splitter: nächster Gitterpunkt ist stehendes Holz
+            // und mindestens eine Ecke der Gitterzelle steht noch (sonst liegt der Punkt in einer Haut, die nicht ins Netz kam)
+            int x0 = Math.Clamp((int)MathF.Floor(g.X), 0, GX - 2), y0 = Math.Clamp((int)MathF.Floor(g.Y), 0, GY - 2), z0 = Math.Clamp((int)MathF.Floor(g.Z), 0, GZ - 2);
+            for (int k = 0; k < 8; k++) if (GridSolid[((z0 + (k >> 2)) * GY + y0 + ((k >> 1) & 1)) * GX + x0 + (k & 1)]) return true;
+            return false;
         }
         public bool IsBreak(Vector3 q) => Craters.Count > 0 && -CraterSdf(q) >= ShapeSdf(q) + (Dents.Count > 0 ? Dent(q) : 0) - 1e-4f;
 
@@ -205,7 +210,7 @@ public static class Fracture
                     // Feiner als das Rechenraster, daher als eigene Geometrie (Replace → Splinters), Lage hier ausgewürfelt.
                     foreach (var (fe, dirF) in new[] { (f0, fiber), (f1, -fiber) })
                     {
-                        int nsp = 2 + (int)(Rs() * 3);
+                        int nsp = 3 + (int)(Rs() * 4);   // mehr Ansätze: nur die am stehenden Holz bleiben (Field.Kept)
                         for (int q = 0; q < nsp; q++)
                         {
                             float ac = (bi + Rs() * boards) * Board;
@@ -491,7 +496,7 @@ public static class Fracture
         }
         // Werte sehr nahe 0 (Gitterpunkt liegt fast auf einer Formfläche) nach außen schieben: sonst entstehen entartete, umgeklappte Splitterdreiecke
         for (int k = 0; k < s.Length; k++) if (MathF.Abs(s[k]) < 1e-5f) s[k] = 1e-5f;
-        f.Grid = new bool[s.Length]; for (int k = 0; k < s.Length; k++) f.Grid[k] = raw[k] < 0 && s[k] > 0;   // abgefallen (Halt, Zacken, dünne Reste)
+        f.Grid = new bool[s.Length]; f.GridSolid = new bool[s.Length]; for (int k = 0; k < s.Length; k++) { f.Grid[k] = raw[k] < 0 && s[k] > 0; f.GridSolid[k] = s[k] < 0; }   // abgefallen (Halt, Zacken, dünne Reste)
         f.GridO = o; f.GridH = h; f.GX = nx; f.GY = ny; f.GZ = nz;
         // Marching Tetrahedra (Kuhn-Zerlegung, an Nachbarwürfeln deckungsgleich): eindeutig, daher immer geschlossen und mannigfaltig.
         var verts = new List<Vector3>();
@@ -746,17 +751,31 @@ public static class Fracture
         while (Mesh(b, f, col) == 0 && f.Held != 0b1111 && stage > 1)
         {
             stage--;
-            f.Craters.Clear(); f.Dents.Clear(); f.Splinters.Clear(); f.Grid = null;
+            f.Craters.Clear(); f.Dents.Clear(); f.Splinters.Clear(); f.Grid = null; f.GridSolid = null;
             AddCraters(f, center, stage, seed, kind);
         }
+        int meshEnd = b.V.Count;
         if (kind == Break.Stahlbeton && stage >= 2) Rebar(b, f);
-        if (f.Splinters.Count > 0) Splinters(b, f, col);
+        if (f.Splinters.Count > 0) Splinters(b, f, col, start, meshEnd);
+    }
+
+    public static float TriDist(Vector3 p, Vector3 a, Vector3 b, Vector3 c)
+    {
+        // Abstand Punkt–Dreieck (Ericson, Real-Time Collision Detection 5.1.5)
+        Vector3 ab = b - a, ac = c - a, ap = p - a;
+        float d1 = ab.Dot(ap), d2 = ac.Dot(ap); if (d1 <= 0 && d2 <= 0) return ap.Length();
+        Vector3 bp = p - b; float d3 = ab.Dot(bp), d4 = ac.Dot(bp); if (d3 >= 0 && d4 <= d3) return bp.Length();
+        float vc = d1 * d4 - d3 * d2; if (vc <= 0 && d1 >= 0 && d3 <= 0) return (p - (a + ab * (d1 / (d1 - d3)))).Length();
+        Vector3 cp = p - c; float d5 = ab.Dot(cp), d6 = ac.Dot(cp); if (d6 >= 0 && d5 <= d6) return cp.Length();
+        float vb = d5 * d2 - d1 * d6; if (vb <= 0 && d2 >= 0 && d6 <= 0) return (p - (a + ac * (d2 / (d2 - d6)))).Length();
+        float va = d3 * d6 - d5 * d4; if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) return (p - (b + (c - b) * ((d4 - d3) / ((d4 - d3) + (d5 - d6))))).Length();
+        float den = 1f / (va + vb + vc); return (p - (a + ab * (vb * den) + ac * (vc * den))).Length();
     }
 
     [ThreadStatic] public static int DebugSplinters;
 
     /// <summary>Holzsplitter als spitze Keile vom Brettende in den Ausbruch; nur wo der Fuß im stehenden Holz und die Spitze im Ausbruch liegt.</summary>
-    private static void Splinters(MeshBuilder b, Field f, Color col)
+    private static void Splinters(MeshBuilder b, Field f, Color col, int m0, int m1)
     {
         int n = 0;
         foreach (var (at, dir, w, len, t, fn) in f.Splinters)
@@ -767,6 +786,11 @@ public static class Fracture
             if (!f.Kept(foot) || !(f.CraterSdf(at + dir * len * 0.5f) < 0) || f.ShapeSdf(tip) > 0) continue;
             var c = new[] { foot + side * w + fn * t, foot - side * w + fn * t, foot - side * w - fn * t, foot + side * w - fn * t };
             if (c.Any(q => f.ShapeSdf(q) > 0)) continue;   // Fuß ragte aus der Außenfläche
+            // Fuß muss am erzeugten Holznetz sitzen (Bild-QS 0.42: Splitter lagen ohne Holz am Boden)
+            bool near = false;
+            for (int k = m0; k + 2 < m1 && !near; k += 3)
+                if ((b.V[k] - foot).LengthSquared() < 0.09f && TriDist(foot, b.V[k], b.V[k + 1], b.V[k + 2]) < 0.04f) near = true;
+            if (!near) continue;
             for (int k = 0; k < 4; k++)
             {
                 var p0 = c[k]; var p1 = c[(k + 1) % 4];
