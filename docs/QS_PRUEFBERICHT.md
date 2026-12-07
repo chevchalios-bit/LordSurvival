@@ -52,3 +52,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 05:25 UTC: PR #25 Bild R1 (2b6acbf) GESPERRT (Bild-QS): P1 Liste M fehlt, Figur 20 % statt ≥60 %, Hocke springt beim Fallen, Gegenlicht fehlt. Keine Endfreigabe; neuer Code-Stand 2b6acbf braucht auch Code-QS.
 - 7.12. 05:26 UTC: main 48961c07 = Merge PR #26, Baum identisch mit 5e83a28 – geprüft OK. GD-Auflagen + UEBERGABE-P2 auf spiel-0.42 (b91ff22a, a75df560).
 - 7.12. 05:32 UTC: ENDFREIGABE svd (yrgltu 11e467c7, ROT; Kornpfosten eigenes Werk in LIZENZEN; Diff zu 162ed1bb nur SVD + konfig). Bild-QS frei, Maßstab frei. An Discord. Stand 11e467c7 komplett frei außer Makarov/Malorian/Rainier (offen) und winchester1867 (gesperrt).
+- 7.12. 05:35 UTC: PR #25 63e7053 Code FREI (120/120), P2 Flinch/Maimed erledigt (ZombieRec.Mm/Gm, Format gleich), Rest-P2 Rundlauf-Test Speichern→Laden. Endfreigabe weiter gesperrt bis Bild R2 (Liste M, Figur ≥60 %, Hocke-Sprung, Gegenlicht).
