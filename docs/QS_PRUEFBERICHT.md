@@ -66,3 +66,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 06:24 UTC: PR #23 be4b5e46 ENDFREIGABE (Code-QS 120/120, Auflage Vorbelegung + Test erfüllt, mergeable clean). Merge nur be4b5e46 durch Spiel-Thread.
 - 7.12. 06:25 UTC: Leistungsprüfer P zu PR #25 (7f3677b) FREI (L1 600 s: Ø 204,6 FPS, p99 5,43 ms, KI 0,233/0,693). Endfreigabe #25 weiter offen: Bild R2 gesperrt, Code-QS für 7f3677b nötig. BOARD-Konflikt nur Doku.
 - 7.12. 06:28 UTC: main 6318bdf1 = Merge PR #23, Baum identisch mit be4b5e46 – geprüft OK.
+- 7.12. 06:29 UTC: Bild-QS VFX-Stumpf-MH R1 UNGEPRÜFT (Liste P + M fehlen), vorab P1 Halsstumpf weiße Platte, Beinkappe flache Zielscheibe; Backen der 8 Figuren gesperrt. Bild-QS bis 20:27 UTC ohne Nachrichten → Befunde in qs/BILD_QS_BEFUNDE.md lesen.
