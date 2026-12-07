@@ -168,6 +168,8 @@ void fragment() {
 		// Auelehm: entsättigt grau-dunkelbraun, feucht dunkler und glatter
 		a.rgb = mix(a.rgb, vec3(lum) * vec3(1.06, 0.98, 0.86) * 0.72, ba.g * 0.65);
 		a.a = mix(a.a, a.a * 0.62, ba.g);
+		// Steinscan (Lage 7) ist nass fotografiert (Rauheit bis 0,29): im Hochgebirge trocken und matt, sonst weiße Glanzflecken
+		a.a = mix(a.a, max(a.a, 0.85), bb.g);
 		c = mix(c, a.rgb, scan_m);
 		s_rough = mix(s_rough, a.a, scan_m);
 		s_n = vec3(n.rg * scan_m, 1.0);
