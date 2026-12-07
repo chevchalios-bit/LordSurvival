@@ -15,7 +15,7 @@ public static class BuildingFactory
 {
     /// <summary>Sichtweite der Ortsgebäude: knapp unter der Geländesichtweite (Chunkmitte ≤ ViewDistance, mind. 1000 m).</summary>
     public const float TownVisibility = 940f;
-    public sealed class ContainerInfo { public int Id; public string Table; public Vector3 Pos; public ulong Seed; public CrateLook Look; public float Yaw; }
+    public sealed class ContainerInfo { public int Id; public string Table; public Vector3 Pos; public ulong Seed; public CrateLook Look; public float Yaw; public Rect2 Room; }
 
     public static Structure Build(WorldGen w, Settlement s, int structId, List<ContainerInfo> containers, InteractWorld iw)
     {
@@ -166,7 +166,7 @@ public static class BuildingFactory
         var info = new ContainerInfo { Id = containers.Count, Table = table, Pos = pos, Seed = Rng.Mix(w.SeedHash, (ulong)containers.Count + 5000) };
         containers.Add(info);
         var (look, yaw) = CrateModels.Place(CrateModels.LookFor(ruined, heavy, info.Seed), new Vector2(pos.X, pos.Z), room, blocked, info.Seed);
-        info.Look = look; info.Yaw = yaw;
+        info.Look = look; info.Yaw = yaw; info.Room = room;
         var crate = CrateModels.Build(pos - new Vector3(0, 0.4f, 0), look, yaw);
         crate.SetMeta("container", info.Id);
         parent.AddChild(crate);

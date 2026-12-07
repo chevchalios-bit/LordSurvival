@@ -795,7 +795,7 @@ public partial class Main : Node3D
         {
             // Prüflauf (headless): Ragen Deckel oder lose Bretter offener/zerschlagener Kisten in eine Wand oder ein Möbel?
             await Frames(5);
-            int n = 0, bad = 0;
+            int n = 0, bad = 0, walls = 0;
             foreach (var ci in _containers.Where(c => c.Look is CrateLook.Offen or CrateLook.Zerstoert))
             {
                 var box = CrateModels.BoxOf(ci.Look);
@@ -811,11 +811,12 @@ public partial class Main : Node3D
                         while (r.Count > 0 && r["collider"].AsGodotObject() is CollisionObject3D co && co.HasMeta("container") && co.GetMeta("container").AsInt32() == ci.Id)
                         { q.Exclude = new Godot.Collections.Array<Rid>(q.Exclude) { co.GetRid() }; r = GetWorld3D().DirectSpaceState.IntersectRay(q); }
                         float dist = r.Count == 0 ? 99f : ((Vector3)r["position"] - o).Length();
+                        if (dist < 1.2f) walls++;
                         if (dist < need - 0.03f) { bad++; GD.Print($"KISTEN-PRUEFUNG: Kiste {ci.Id} {ci.Look} ragt {need - dist:0.00} m in {((Node)r["collider"].AsGodotObject()).Name} bei {ci.Pos}"); goto next; }
                     }
                 next:;
             }
-            GD.Print($"KISTEN-PRUEFUNG: {n} offene/zerschlagene Kisten, {bad} ragen in Wand oder Möbel");
+            GD.Print($"KISTEN-PRUEFUNG: {n} offene/zerschlagene Kisten, {bad} ragen in Wand oder Möbel ({walls} Strahlen trafen innerhalb 1,2 m eine Wand oder ein Möbel)");
             GetTree().Quit(); return;
         }
         bool first = true;
@@ -845,6 +846,7 @@ public partial class Main : Node3D
                         var fl = GetWorld3D().DirectSpaceState.IntersectRay(down);
                         if (fl.Count == 0 || MathF.Abs(((Vector3)fl["position"]).Y - (ci.Pos.Y - 0.4f)) > 0.3f) continue;
                         var feet = new Vector3(eye.X, ci.Pos.Y - 0.4f, eye.Z);
+                        if (ci.Room.Size != Vector2.Zero && !ci.Room.Grow(-0.3f).HasPoint(new Vector2(feet.X, feet.Z))) continue;   // Figur im selben Raum wie die Kiste
                         await Teleport(feet);
                         double until = _now + 6.5;   // Entdeckt-/Bunker-Meldungen (5–6 s) ablaufen lassen
                         if (first)
@@ -870,8 +872,13 @@ public partial class Main : Node3D
                         var back = PhysicsRayQueryParameters3D.Create(ci.Pos + new Vector3(0, 0.45f, 0), cam);
                         back.Exclude = q.Exclude;
                         var bh = GetWorld3D().DirectSpaceState.IntersectRay(back);
+                        // auch knapp über dem Boden frei (sonst stünde die Figur draußen und sähe durchs Fenster hinein)
+                        var low = PhysicsRayQueryParameters3D.Create(ci.Pos + new Vector3(0, -0.25f, 0) + dir * 0.9f, _player.GlobalPosition + new Vector3(0, 0.15f, 0));
+                        low.Exclude = q.Exclude;
+                        var lh = GetWorld3D().DirectSpaceState.IntersectRay(low);
                         bool clear = hit.Count > 0 && hit["collider"].AsGodotObject() is Node hn && hn.HasMeta("container") && hn.GetMeta("container").AsInt32() == ci.Id
                             && (bh.Count == 0 || bh["collider"].AsGodotObject() is Node bn && bn.HasMeta("container"))
+                            && lh.Count == 0
                             && new Vector2(_player.GlobalPosition.X - feet.X, _player.GlobalPosition.Z - feet.Z).Length() < 0.3f;
                         if (!clear) continue;
                         await cap($"kiste_{CrateModels.FileOf(look)[11..]}_{(dist > 2 ? "raum" : "nah")}");
