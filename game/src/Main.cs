@@ -1083,7 +1083,7 @@ public partial class Main : Node3D
                 // b) geduckt hindurchgehen (von +Z nach -Z)
                 await Teleport(new Vector3(c0.x + 0.5f, g0 + 0.05f, c0.z + 3.5f), 0, 0);
                 Input.ActionPress("ducken"); Input.ActionPress("vor");
-                for (int i = 0; i < 360; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                for (int i = 0; i < 720; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);   // 6 s: Ducken 1,3 m/s (R-S1) braucht für 3,9 m ≈ 3 s
                 Input.ActionRelease("vor"); Input.ActionRelease("ducken");
                 bool through = _player.GlobalPosition.Z < c0.z - 0.4f;
                 GD.Print($"RAUCHTEST Bewegung: geduckt unter Spalt {gapTop:0.00} m → durch {through}, Aufstehen unter Decke verweigert {stillCrouch}{(through && stillCrouch ? "" : " FEHLER")}");
@@ -1680,6 +1680,7 @@ public partial class Main : Node3D
         {
             _worldRoot.AddChild(new LordSurvival.Vfx.VfxSystem(_sim, LordSurvival.Vfx.VfxSettings.LoadOrCreate(Path.Combine(SaveRoot, "balance"))));
             _sim.OnSpawned += zi => LordSurvival.Vfx.VfxSystem.I?.ZombieSpawned(zi);
+            _sim.LostMask = zi => LordSurvival.Vfx.VfxSystem.I?.Gore?.Mask[zi] ?? 0;   // Gliedverlust → kriechen/einhändig (10f)
         }
         _player.Message = m => _hud.Message(m, _now);
         _player.WorldHalf = _w.Half;
@@ -2358,6 +2359,7 @@ public partial class Main : Node3D
             {
                 X = _sim.X[i], Z = _sim.Z[i], H = _sim.Heading[i], Hp = _sim.Hp[i], Sp = _sim.Speed[i], S = _sim.RouteS[i], Lat = _sim.Lat[i],
                 HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Bm = _sim.BloodMark[i], Ho = _sim.House[i] + 1, Fl = _sim.Storey[i], Sl = _sim.Sleep[i],
+                Mm = _sim.Maimed[i], Gm = LordSurvival.Vfx.VfxSystem.I?.Gore?.Mask[i] ?? 0,
             });
         }
         foreach (var h in _hordes.Hordes.Values)
@@ -2458,6 +2460,8 @@ public partial class Main : Node3D
             if (z.B > 0 && z.B - 1 < _w.Bunkers.Count) _sim.PlaceInBunker(i, _w.Bunkers[z.B - 1]);
             _sim.QuestMark[i] = (byte)z.Q;
             _sim.BloodMark[i] = (byte)z.Bm;
+            _sim.Maimed[i] = (byte)z.Mm;   // Gliedverlust bleibt nach dem Laden (10f)
+            if (z.Gm != 0 && LordSurvival.Vfx.VfxSystem.I?.Gore is { } gs) gs.Mask[i] = (ushort)Math.Clamp(z.Gm, 0, LordSurvival.Vfx.VfxGore.MaxMask);
             if (z.Ho > 0 && z.Ho <= _w.Houses.Count && z.B == 0) { _sim.House[i] = (short)(z.Ho - 1); var hz = _w.Houses[z.Ho - 1]; _sim.Storey[i] = (byte)(hz.Stair != null && z.Fl == 1 ? 1 : 0); _sim.Y[i] = hz.GroundY + _sim.Storey[i] * Building.StoreyH; _sim.Sleep[i] = (byte)z.Sl; }
             if (z.Hid >= 0 && _hordes.Hordes.TryGetValue(z.Hid, out var h)) h.Alive++;
         }

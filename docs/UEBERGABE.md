@@ -19,6 +19,8 @@ Bekannte Fehler und Grenzen: Optik ist Platzhalter (Grafik M6 zurückgestellt), 
 - P1 B41-4 Zerbrechen von Blöcken: Hornbrocken in Stufe 4 (Beton/Stahlbeton), frei auskragender Ziegel, Bewehrung ohne Tiefe. Optik bleibt QS-gesperrt (Board M2-27d).
 - P2 Beton Stufe 4 bricht krümelig; Nachweis „ohne Spalt zum Nachbarblock“ in einer Wand folgt.
 
+**Gegner-KI Trefferreaktion (PR #25, technischer Merge mit Auflagen Ober-QS):** 10f Bildabnahme offen (P1 Hocke, Stumpf, Reaktionsstärke), M1-16c in Arbeit, Bild-QS R3 nach dem Backen. Fehlende Clips im alten VAT-Satz fallen auf den alten Ablauf zurück (Test ReactClipFallback, keine Ruhepose).
+
 **Noch offen aus dem Verlauf (bitte prüfen, ob erledigt):**
 - Offen: Lüftungsgeräusch, Begehung und Messung am PC, Aufträge Teil 2 (Kombination, Grabung, Händler).
 

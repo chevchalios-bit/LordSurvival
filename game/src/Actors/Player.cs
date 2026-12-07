@@ -221,7 +221,7 @@ public partial class Player : CharacterBody3D
         SetCrouch(crouchKey || _slideT > 0);
 
         if (WaterDepthAtFeet > 0.6f) _sprinting = false;
-        float speed = _crouch ? 2.2f : _sprinting ? 7.2f : 4.4f;
+        float speed = _crouch ? CrouchSpeed : _sprinting ? SprintSpeed : WalkSpeed;
         speed *= 1f - 0.55f * enc;
         if (WaterDepthAtFeet > 0.2f) speed *= MathF.Max(0.4f, 1f - (WaterDepthAtFeet - 0.2f) * 0.55f);   // Waten
         if (Surv.Has(EffectType.Sprain)) speed *= 0.8f;
@@ -434,8 +434,12 @@ public partial class Player : CharacterBody3D
         Noise(14f, 1f);
         float dmg = Craft.Damage(Inv, Held);
         var fwd = -Cam.GlobalTransform.Basis.Z;
-        int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.5f) ?? -1;
-        if (hit >= 0) Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg);   // Blut und Spritzer (Plan VFX V1)
+        int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.15f) ?? -1;
+        if (hit >= 0)
+        {
+            var zone = Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg) ?? Sim.ZoneFor(hit, Cam.GlobalPosition, fwd);   // Blut und Spritzer (Plan VFX V1)
+            Sim.Hit(hit, zone, Vfx.WoundType.Blunt, dmg, fwd, Random.Shared);   // Trefferreaktion 10f: wanken, stolpern, fallen
+        }
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
         else if (Craft.WeaponOf(Inv, Held) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");
         _camRoll = 0.04f;
@@ -547,6 +551,9 @@ public partial class Player : CharacterBody3D
         if (id == "konserve" && Inv.Count("konserve") == 0 && Inv.Count("eintopf") > 0) id = "eintopf";
         Use(id);
     }
+
+    /// <summary>Lauftempo in m/s (Game Designer R-S1, 7.12. mit Animations-Regie): Ducken 1,3 (vorher 2,2; Schleichen soll sich lohnen), Gehen 4,4, Sprint 7,2.</summary>
+    public const float CrouchSpeed = 1.3f, WalkSpeed = 4.4f, SprintSpeed = 7.2f;
 
     public void Use(string id)
     {
