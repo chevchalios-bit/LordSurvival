@@ -178,11 +178,11 @@
     "hinweis": "HK-Angabe Höhe 260 mm"
    },
    {
-    "name": "Schaft",
-    "mass": "Gesamtlänge mit Schaft in Mod-Stellung",
+    "name": "Schaft (Mod-Stellung)",
+    "mass": "Gesamtlänge, Schiebeschaft halb ausgezogen, so im Modell gebaut",
     "soll": null,
     "ist": 0.623,
-    "hinweis": "HK: eingeschoben 550 mm, ausgezogen 700 mm; Mod-Stellung dazwischen (Schiebeschaft halb ausgezogen)"
+    "hinweis": "HK: eingeschoben 550 mm, ausgezogen 700 mm; Modell hat eine feste Zwischenstellung (Mod-Schaft-Stellung, keine eigene Raste) – im Spiel als Mod-Schaft führen"
    }
   ]
  }

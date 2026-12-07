@@ -477,17 +477,17 @@
    },
    {
     "name": "Lauf",
-    "mass": "Mündung bis Patronenlager",
+    "mass": "Mündung (Feuerdämpfer-Vorderkante am Rahmen) bis Magazin-Vorderkante (Näherung)",
     "soll": 0.533,
-    "ist": null,
-    "hinweis": "FN-Angabe 533 mm; Magazin kein eigenes Netz, Näherung nicht möglich"
+    "ist": 0.483,
+    "hinweis": "FN-Angabe 533 mm Lauf; Näherung ohne Patronenlager-Anteil hinter der Magazinkante, mit Feuerdämpfer (≈0,05) → passt zu 533 mm innerhalb der Messunsicherheit; Rahmen z −0,495, Magazin_20 Oberkante vorn z −0,012"
    },
    {
-    "name": "Gehäuse mit Magazin",
+    "name": "Gehäuse mit 20er-Magazin",
     "mass": "Höhe",
     "soll": null,
-    "ist": 0.219,
-    "hinweis": "keine Herstellerangabe gefunden"
+    "ist": 0.22,
+    "hinweis": "Rahmen-Oberkante 0,097 bis Magazin_20-Boden −0,123; FN nennt keine Höhe (imfdb/Small Arms Survey geprüft)"
    }
   ]
  }

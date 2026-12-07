@@ -74,12 +74,28 @@ def zusatz(K, C, auge, d, pistole):
     """Bild-QS 6.12. 23:12 (P2): Kimme/Korn als echtes Nahbild (eigene Kamera am Auge, enge Brennweite) und
     bei Pistolen zusaetzlich Gegenlicht von der Seite (Waffe um 90 Grad gedreht, Sonne dahinter)."""
     lauf('visier', ['--lage', 'hand', '--fov', '7' if pistole else '10'], [('kimme_korn_nah', auge + H, auge + H + d * 20)])
-    if pistole:
+    if False:   # ersetzt durch gegenlicht_voll (quer, Ober-QS 7.12.)
         _alt = os.path.exists(ABLAGE + 'gegenlicht.png')
         if _alt: shutil.copy(ABLAGE + 'gegenlicht.png', '/tmp/_gl_sicher.png')
         if lauf('pflicht_gls', ['--lage', 'hand', '--drehung', '90', '--nah', f'{max(L * 0.9, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False):
             os.replace(ABLAGE + 'gegenlicht.png', ABLAGE + 'gegenlicht_seite.png')
         if _alt: shutil.move('/tmp/_gl_sicher.png', ABLAGE + 'gegenlicht.png')
+
+def _breite(f):
+    from PIL import Image
+    a = np.asarray(Image.open(f).convert('RGB')).astype(int); m = a.max(2) < 75
+    c = np.where(m.sum(0) > 2)[0]
+    return (c[-1] - c[0]) / a.shape[1] if len(c) else 0.0
+
+def gegenlicht_voll():
+    """Ober-QS 7.12.: Gegenlicht quer, Waffe fuellt >= 0,6 der Bildbreite (Ziel 0,72; Kamera in SpielVorschau --gegenlicht-quer,
+    FOV 35). Abstand je Waffe automatisch aus der Huelle, Konfig gegenlicht_abstand ueberschreibt. Ansicht von hinten: gegenlicht_hinten."""
+    ex_ = ['--lage', 'hand', '--gegenlicht-quer', '--fov', '35', '--nah', f'{max(L * GLF, 0.3):.3f}']
+    if _KF.get('gegenlicht_abstand'): ex_ += ['--gegenlicht-abstand', str(_KF['gegenlicht_abstand'])]
+    if lauf('pflicht_gl', ex_, [('gegenlicht', None, None), ('gegenlicht_hinten', None, None)], eigene=False):
+        w = _breite(ABLAGE + 'gegenlicht.png'); z = [l for l in open(f'/tmp/gv_{key}_pflicht_gl.log') if 'gegenlicht-quer' in l]
+        print(f'{key} gegenlicht: Breite {w:.2f}', flush=True)
+        open(ABLAGE + 'gegenlicht_abstand.txt', 'w').write((z[0].strip() if z else '') + f'\nWaffe fuellt {w:.2f} der Bildbreite (Ober-QS: >= 0,6)\n')
 
 H = np.array([0, 1.5, 0])
 if 'hand' in nur or nur == ['visier']:
@@ -107,11 +123,11 @@ if 'hand' in nur or nur == ['visier']:
     zusatz(K, C, auge, d, pistole)
     if not kams: sys.exit(0)
     # Gegenlicht weiter weg (Helfer 22:04: Lauf ragte bei Langwaffen oben aus dem Bild), Seite bildfuellend; zwei Laeufe, je eine Ansicht uebernommen
-    lauf('pflicht_gl', ['--lage', 'hand', '--nah', f'{max(L * GLF, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False)
+    gegenlicht_voll()
     lauf('pflicht', ['--lage', 'hand', '--nah', f'{max(L * 0.42, 0.26):.3f}'], [('seite', None, None)], eigene=False)
 
 if nur == ['gegenlicht']:   # nur das Gegenlichtbild neu (Aufruf: godot_vorschau.py <key> --nur gegenlicht)
-    lauf('pflicht_gl', ['--lage', 'hand', '--nah', f'{max(L * GLF, 0.3):.3f}'], [('gegenlicht', None, None)], eigene=False)
+    gegenlicht_voll()
 
 if nur == ['massstab']:   # nur das Massstabsbild neu (Aufruf: godot_vorschau.py <key> --nur massstab)
     mitte_h = (lo + hi) / 2; _ab = max(L * 0.5, 0.15); _m = mitte_h + H + np.array([0, -0.06 * L, 0])

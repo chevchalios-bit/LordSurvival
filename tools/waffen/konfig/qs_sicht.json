@@ -1174,5 +1174,47 @@
    true,
    "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
   ]
+ },
+ "mossberg590": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahl brüniert/grau, Holz nichtmetallisch: Seite Mittel 53/55/59 (B/G 1,07), Anschlagbild 60/63/71 (B/G 1,12, Himmelsseite ≤ 1,20) – im Band 40–70."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Alle 30 Anbauteile einzeln montiert gezeigt (anbau_*_gesamt/_nah): Schäfte, Vorderschäfte, Mündung, Lampen, Laser, Visiere sitzen am Steckplatz."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "kimme_korn_nah: Kornspitze mittig im Ghost Ring (Korn-Marker +3 mm korrigiert, 7.12.)."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
  }
 }
