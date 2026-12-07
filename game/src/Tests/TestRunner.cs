@@ -57,6 +57,8 @@ public static partial class TestRunner
         Run(HitReactionMix);
         Run(HitReactionLoad);
         Run(ReactClipFallback);
+        Run(BloodMoonHordeRules);
+        Run(BloodMoonHordeLoad);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);
@@ -634,7 +636,7 @@ public static partial class TestRunner
         if (!skip) problems.Add("verpasste Nacht");
         // einstellbare Werte (10c): JSON überschreibt Startwerte, ungültige Werte werden abgelehnt
         var keep = BloodMoon.S;
-        bool cfg = BloodMoon.Load("{ \"Interval\": 5, \"AliveMax\": 20 }") == null && BloodMoon.Interval == 5 && BloodMoon.MaxAlive(100) == 20 && BloodMoon.Budget(1) == 15;
+        bool cfg = BloodMoon.Load("{ \"Interval\": 5, \"AliveMax\": 20 }") == null && BloodMoon.Interval == 5 && BloodMoon.MaxAlive(100) == 20 && BloodMoon.Budget(1) == 12 + 16;
         cfg &= BloodMoon.Load("{ \"Interval\": 2, \"Window\": 3 }") != null && BloodMoon.Interval == 5;
         BloodMoon.S = keep;
         if (!cfg) problems.Add("Einstellungen");

@@ -1,0 +1,152 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using Godot;
+using LordSurvival.Actors;
+using LordSurvival.Core;
+using LordSurvival.Vfx;
+using LordSurvival.World;
+
+namespace LordSurvival.Tests;
+
+/// <summary>Master 10g (Lord 7.12.): Blutmond nur mit Hordenzombies, reguläre Zombies ruhen; Stufenleiter, Wellen, Gruppenstufe, Leistung.</summary>
+public static partial class TestRunner
+{
+    private static void BloodMoonHordeRules()
+    {
+        var problems = new List<string>();
+        // Stufenleiter: aufsteigend, gleichzeitig 8 bei Stufe 1, wächst, nur Hordengruppen, ab 60 endlose letzte Welle
+        var st = BloodMoon.S.Stages;
+        bool ladder = BloodMoon.MaxAlive(1) == 8 && BloodMoon.StageFor(1).Stage == 1 && BloodMoon.StageFor(99).Stage == 90 && BloodMoon.StageFor(9999).Stage == st[^1].Stage;
+        for (int k = 1; k < st.Length; k++) ladder &= st[k].Stage > st[k - 1].Stage && st[k].Waves[0].MaxAlive >= st[k - 1].Waves[0].MaxAlive;
+        bool groups = st.All(s => s.Waves.All(w => w.Group.StartsWith("horde_") && BloodMoon.S.Groups.Any(g => g.Name == w.Group)));
+        bool endless = st.All(s => s.Waves[^1].Endless == (s.Stage >= 60) && s.Waves.Take(s.Waves.Length - 1).All(w => !w.Endless));
+        if (!ladder) problems.Add("Stufenleiter");
+        if (!groups) problems.Add("Wellen mit Nicht-Hordengruppe");
+        if (!endless) problems.Add("endlose Welle");
+        // Gruppenstufe im Koop wie im Vorbild: 204, 91, 80, 60, 30, 5, 2, 1 → 279
+        int party = BloodMoon.PartyLevel(new[] { 91, 1, 204, 30, 80, 5, 60, 2 });
+        if (party != 279 || BloodMoon.PartyLevel(new[] { 40 }) != 40) problems.Add($"Gruppenstufe Koop {party}");
+
+        // Nacht durchspielen (Stufe ~30, zwei Spieler): Wellen nacheinander, gleichzeitig ≤ Welle × Spieler, Pausen, nach der letzten Welle Ruhe
+        ulong seed = 0xB10D;
+        var s0 = new BloodMoonState();
+        BloodMoon.Tick(s0, seed, 0, 0, 0, 0, 0, out _);
+        int night = s0.NextDay;
+        double t = BloodMoon.NightOf(night).start + 0.5;
+        var ev = BloodMoon.Tick(s0, seed, t, 0, 25, 160, 4, out int sp, 0.5f, 2);
+        int gl = s0.GroupLevel; var stage = BloodMoon.StageFor(gl);
+        int cap = stage.Waves[0].MaxAlive * 2;
+        bool start = ev == BloodMoon.Event.Start && s0.Players == 2 && sp == Math.Min(cap, stage.Waves[0].Num * 2);
+        int alive = sp, maxAlive = alive, pauses = 0, wavesSeen = 1, lastWave = 1; bool pauseSpawn = false;
+        var rnd = new Random(3);
+        var groupSeq = new List<string> { BloodMoon.CurrentGroup(s0).Name };
+        for (int step = 0; step < 20000 && s0.ActiveDay >= 0; step++)
+        {
+            t += 0.05;                                  // 3 Spielsekunden je Takt, Takt 0,5 s
+            alive -= Math.Min(alive, rnd.Next(0, 4));
+            bool inPause = s0.PauseLeft > 0;
+            ev = BloodMoon.Tick(s0, seed, t, alive, 25, 160, 4, out sp, 0.5f, 2);
+            if (ev == BloodMoon.Event.End) break;
+            if (inPause && s0.PauseLeft > 0 && sp > 0) pauseSpawn = true;
+            alive += sp; maxAlive = Math.Max(maxAlive, alive);
+            if (s0.Wave != lastWave) { lastWave = s0.Wave; if (s0.Wave <= stage.Waves.Length) { wavesSeen++; groupSeq.Add(BloodMoon.CurrentGroup(s0).Name); } pauses++; }
+        }
+        bool allWaves = wavesSeen == stage.Waves.Length && s0.Wave == stage.Waves.Length + 1;
+        if (!start) problems.Add($"Beginn (gespawnt {sp}, Spieler {s0.Players})");
+        if (maxAlive > Math.Min(BloodMoon.S.AliveMax, cap)) problems.Add($"gleichzeitig {maxAlive} > {cap}");
+        if (!allWaves || pauseSpawn || pauses < stage.Waves.Length - 1) problems.Add($"Wellen {wavesSeen}/{stage.Waves.Length}, Pausen {pauses}, Spawn in Pause {pauseSpawn}");
+
+        // Reguläre Zombies ruhen: kein Schritt, keine Wahrnehmung; Treffer oder Nähe weckt; nah Jagende bleiben wach; Ende weckt alle
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8));
+        var city = w.Settlements.First(x => x.Type == SettlementType.City);
+        var r = new Rng(9);
+        while (sim.Active < 400)
+        {
+            float a = r.Range(0, MathF.Tau), d = r.Range(5, city.CoreRadius);
+            float x = city.Pos.X + MathF.Cos(a) * d, z = city.Pos.Y + MathF.Sin(a) * d;
+            if (!w.Obstacles.Inside(x, z, 0.5f)) sim.Spawn(x, z, rnd, ZState.Wander);
+        }
+        var pl = new Vector3(city.Pos.X, w.Height(city.Pos.X, city.Pos.Y), city.Pos.Y);
+        int chaser = -1;
+        for (int i = 0; i < ZombieSim.Capacity && chaser < 0; i++)
+            if (sim.State[i] != ZState.Free && new Vector2(sim.X[i] - pl.X, sim.Z[i] - pl.Z).Length() is > 6f and < 20f) chaser = i;
+        if (chaser >= 0) sim.State[chaser] = ZState.Chase;
+        int rested = sim.RestRegulars(pl.X, pl.Z, 25f);
+        var sense = new ZombieSim.PlayerSense { Pos = pl, NoiseRadius = 60, SightRadius = 45, Valid = true };
+        var x0 = new float[ZombieSim.Capacity]; Array.Copy(sim.X, x0, ZombieSim.Capacity);
+        for (int k = 0; k < 120; k++) sim.Update(1f / 60f, sense, rnd);
+        int moved = 0, chasing = 0;
+        for (int i = 0; i < ZombieSim.Capacity; i++)
+        {
+            if (sim.State[i] == ZState.Free) continue;
+            if (sim.Rest[i] == 1 && MathF.Abs(sim.X[i] - x0[i]) > 1e-4f) moved++;
+            if (sim.Rest[i] == 1 && sim.State[i] == ZState.Chase) chasing++;
+        }
+        bool keptAwake = chaser < 0 || sim.Rest[chaser] == 2;
+        int target = -1;
+        for (int i = 0; i < ZombieSim.Capacity && target < 0; i++) if (sim.Rest[i] == 1) target = i;
+        sim.Hit(target, HitZone.Chest, LordSurvival.Vfx.WoundType.Blunt, 10f, new Vector3(1, 0, 0), rnd);
+        bool hitWakes = sim.Rest[target] == 2;
+        int near = -1;
+        for (int i = 0; i < ZombieSim.Capacity && near < 0; i++) if (sim.Rest[i] == 1) near = i;
+        var sense2 = sense; sense2.Pos = new Vector3(sim.X[near] + 1.5f, sim.Y[near], sim.Z[near]);
+        sim.Update(1f / 60f, sense2, rnd);
+        bool nearWakes = sim.Rest[near] == 2;
+        int restingBefore = sim.Resting;
+        sim.WakeRested();
+        bool endWakes = Enumerable.Range(0, ZombieSim.Capacity).All(i => sim.Rest[i] == 0);
+        if (rested < 350 || moved > 0 || chasing > 0) problems.Add($"Ruhe (stillgelegt {rested}, bewegt {moved}, jagen {chasing})");
+        if (!keptAwake) problems.Add("nah Jagender wurde stillgelegt");
+        if (!hitWakes || !nearWakes || !endWakes) problems.Add($"Wecken (Treffer {hitWakes}, Nähe {nearWakes}, Ende {endWakes})");
+        Check("Blutmond 10g: nur Hordenzombies (Gruppen je Stufe), Wellen mit Pause, gleichzeitig je Spieler, Koop-Gruppenstufe, reguläre ruhen", problems.Count == 0,
+            problems.Count == 0 ? string.Format(De, "Stufe {0} (2 Spieler): {1} Wellen {2}, gleichzeitig bis {3}/{4}; Koop 279; {5} von 400 Ortszombies ruhen, 0 bewegt, Treffer/Nähe/Ende wecken",
+                gl, stage.Waves.Length, string.Join("→", groupSeq), maxAlive, cap, rested) : string.Join("; ", problems));
+    }
+
+    /// <summary>KI-Kosten der Hordennacht (L8): N jagende Hordenzombies nah am Spieler plus 1.500 Ortszombies, die ruhen bzw. (vorher) normal laufen.</summary>
+    private static void BloodMoonHordeLoad()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var city = w.Settlements.First(x => x.Type == SettlementType.City);
+        var pl = new Vector3(city.Pos.X, w.Height(city.Pos.X, city.Pos.Y), city.Pos.Y);
+        var sense = new ZombieSim.PlayerSense { Pos = pl, NoiseRadius = 30, SightRadius = 25, Valid = true };
+        int[] ns = { 100, 150, 200, 300, 400 };
+        var rows = new List<string>();
+        double avg150 = 0, p99150 = 0, before150 = 0; long alloc = 0;
+        foreach (bool rest in new[] { false, true })
+            foreach (int n in ns)
+            {
+                var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8));
+                var rnd = new Random(n);
+                var r = new Rng((ulong)n);
+                while (sim.Active < 1500)
+                {
+                    float a = r.Range(0, MathF.Tau), d = r.Range(60, 900);
+                    float x = city.Pos.X + MathF.Cos(a) * d, z = city.Pos.Y + MathF.Sin(a) * d;
+                    if (MathF.Abs(x) < w.Half - 40 && MathF.Abs(z) < w.Half - 40 && !w.Obstacles.Inside(x, z, 0.5f)) sim.Spawn(x, z, rnd, ZState.Wander);
+                }
+                if (rest) sim.RestRegulars(pl.X, pl.Z, 25f);
+                for (int k = 0; k < n; k++)
+                {
+                    float a = r.Range(0, MathF.Tau), d = r.Range(BloodMoon.S.SpawnMinDistance, BloodMoon.S.SpawnMaxDistance);
+                    int i = sim.Spawn(pl.X + MathF.Cos(a) * d, pl.Z + MathF.Sin(a) * d, rnd, ZState.Chase);
+                    sim.BloodMark[i] = 1; sim.TX[i] = pl.X; sim.TZ[i] = pl.Z; sim.Timer[i] = 10f;
+                }
+                for (int t = 0; t < 90; t++) sim.Update(1f / 60f, sense, rnd);   // einschwingen, Horde rückt an
+                var times = new List<double>(400); var sw = new Stopwatch();
+                long a0 = GC.GetAllocatedBytesForCurrentThread();
+                for (int t = 0; t < 300; t++) { sw.Restart(); sim.Update(1f / 60f, sense, rnd); sw.Stop(); times.Add(sw.Elapsed.TotalMilliseconds); }
+                long al = GC.GetAllocatedBytesForCurrentThread() - a0;   // Messliste ist vorab angelegt
+                times.Sort();
+                double avg = times.Average(), p99 = times[(int)(times.Count * 0.99)];
+                rows.Add(string.Format(De, "{0} {1}: Ø {2:0.000}/p99 {3:0.000} ms, nah {4}", rest ? "Ruhe" : "vorher", n, avg, p99, sim.CountNear));
+                if (n == 150) { if (rest) { avg150 = avg; p99150 = p99; alloc = al; } else before150 = avg; }
+            }
+        // L8-Budget KI (LEISTUNG.md): Ø 1,2 ms, p99 1,8 ms bei 150 Hordenzombies (Vorschlag Obergrenze); Ruhe muss günstiger sein als vorher
+        Check("Blutmond 10g Leistung: 150 Hordenzombies + 1.500 ruhende Ortszombies im KI-Budget, Staffel 100–400", avg150 <= 1.2 && p99150 <= 1.8 && avg150 < before150,
+            string.Format(De, "150: Ø {0:0.000} ms, p99 {1:0.000} ms (vorher Ø {2:0.000}); Belegung {3} B in 300 Takten · ", avg150, p99150, before150, alloc) + string.Join(" · ", rows));
+    }
+}
