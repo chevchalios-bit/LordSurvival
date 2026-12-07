@@ -18,6 +18,8 @@ namespace LordSurvival.Vfx;
 public static class VfxFire
 {
     private static ShaderMaterial _flameMat, _flameTopMat, _smokeMat;
+    // LP-5 (Leistungsprüfer): Parameternamen einmal als StringName anlegen statt je Aufruf aus einem String umwandeln
+    private static readonly StringName PBaseY = "base_y", PTop = "top";
     private static StandardMaterial3D _sparkMat;
 
     /// <summary>Flammen, Funken und Flammenlicht über dem Glutbett, Rauch am Schornsteinkopf. Positionen im Elternraum von glut (Pivot).</summary>
@@ -36,7 +38,7 @@ public static class VfxFire
         {
             var sm = ChimneySmoke(top, new Vector2(0.34f, 0.22f));
             root.AddChild(sm);
-            sm.SetInstanceShaderParameter("base_y", sm.GlobalPosition.Y);   // Pivot steht beim Bau schon, sonst Spiel-Thread nach dem Platzieren neu setzen
+            sm.SetInstanceShaderParameter(PBaseY, sm.GlobalPosition.Y);   // Pivot steht beim Bau schon, sonst Spiel-Thread nach dem Platzieren neu setzen
         }
         return root;
     }
@@ -47,7 +49,7 @@ public static class VfxFire
     {
         var sh = GD.Load<Shader>("res://shaders/vfx_fire.gdshader");
         _flameMat ??= new ShaderMaterial { Shader = sh };
-        if (_flameTopMat == null) { _flameTopMat = new ShaderMaterial { Shader = sh }; _flameTopMat.SetShaderParameter("top", 1f); }
+        if (_flameTopMat == null) { _flameTopMat = new ShaderMaterial { Shader = sh }; _flameTopMat.SetShaderParameter(PTop, 1f); }
         var n = new Node3D { Name = "Flammen", Position = baseCenter };
         var quad = new QuadMesh { Size = new Vector2(width, height), CenterOffset = new Vector3(0, height * 0.5f - 0.03f, 0) };
         for (int k = 0; k < 3; k++)

@@ -56,6 +56,9 @@ func convert_variant(src: String, dst: String, n: String) -> Dictionary:
 		a.resize(Mesh.ARRAY_MAX)
 		for k in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_TANGENT, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_TEX_UV2, Mesh.ARRAY_INDEX]:
 			a[k] = arrays[k]
+		# VFX-Gore: Bereichsnummer je Ecke in COLOR (r = Bereich/255, 16+ Kappe, 32+ Stumpf-Kopie; g/b Schnittsaum, a Stoff/Relief),
+		# gelesen von shaders/vfx_gore.gdshaderinc. Ohne COLOR liefert Godot 1,0 → Bereich 255 = nie ausgeblendet.
+		if arrays[Mesh.ARRAY_COLOR] != null and (arrays[Mesh.ARRAY_COLOR] as PackedColorArray).size() > 0: a[Mesh.ARRAY_COLOR] = arrays[Mesh.ARRAY_COLOR]
 		# UV2-Prüfung: Spalte muss eindeutig sein (kein Genauigkeitsverlust)
 		var uv2: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
 		var worst := 0.0
