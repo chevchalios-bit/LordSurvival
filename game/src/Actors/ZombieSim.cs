@@ -287,7 +287,7 @@ public sealed partial class ZombieSim
                 else if (p.Valid && !p.Sheltered && p.House == House[i] && lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
                 {
                     speed = 0;
-                    if (AttackCd[i] <= 0)
+                    if (AttackCd[i] <= 0 && React[i] == ReactKind.None)   // Treffer unterbricht den Angriff (Code-QS P2)
                     {
                         // einhändig (Arm ab): schwächer und langsamer (10f Folgen für das Verhalten)
                         bool one = (Maimed[i] & MaimOneArm) != 0;
@@ -623,7 +623,7 @@ public sealed partial class ZombieSim
                 if (lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
                 {
                     speed = 0;
-                    if (AttackCd[i] <= 0) { bool one = (Maimed[i] & MaimOneArm) != 0; AttackCd[i] = one ? OneArmCooldown : 1.25f; Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f))); }
+                    if (AttackCd[i] <= 0 && React[i] == ReactKind.None) { bool one = (Maimed[i] & MaimOneArm) != 0; AttackCd[i] = one ? OneArmCooldown : 1.25f; Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f))); }
                 }
                 break;
             }

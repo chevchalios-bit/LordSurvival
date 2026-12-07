@@ -119,6 +119,8 @@ public sealed partial class ZombieSim
         _leanVP[i] += -along * kick;                  // Schlag von vorn (along < 0) kippt nach hinten (Pitch +)
         _leanVR[i] += lateral * kick * 0.8f + (zone == HitZone.ArmR ? -0.6f : zone == HitZone.ArmL ? 0.6f : 0f) * kick * 0.4f;
         ReactFlinches++;
+        // laufender Angriff wird unterbrochen; Restzeit unter der Clip-Schwelle, damit der Renderer keinen Angriff zeigt
+        if (AttackCd[i] > 0.2f) AttackCd[i] = 0.2f;
 
         if (React[i] == ReactKind.Down && kind != ReactKind.Down) return ReactKind.Down;   // Liegende bleiben liegen
         if (React[i] == ReactKind.GetUp && kind == ReactKind.Flinch) return ReactKind.GetUp;
@@ -182,7 +184,7 @@ public sealed partial class ZombieSim
     public void UpdateMaim(int i)
     {
         int m = LostMask?.Invoke(i) ?? 0;
-        byte f = 0;
+        byte f = Maimed[i];   // Glieder wachsen nicht nach: einmal verloren, bleibt verloren (auch nach dem Laden)
         if ((m & ((1 << VfxGore.ThighL) | (1 << VfxGore.ShinL) | (1 << VfxGore.ThighR) | (1 << VfxGore.ShinR))) != 0) f |= MaimCrawl;
         if ((m & ((1 << VfxGore.UpperArmL) | (1 << VfxGore.LowerArmL) | (1 << VfxGore.UpperArmR) | (1 << VfxGore.LowerArmR))) != 0) f |= MaimOneArm;
         Maimed[i] = f;

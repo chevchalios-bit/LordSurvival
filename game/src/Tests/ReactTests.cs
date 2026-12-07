@@ -115,6 +115,20 @@ public static partial class TestRunner
         lost = 1 << VfxGore.LowerArmR;
         sim.UpdateMaim(a);
         for (int k = 0; k < 60 * 6; k++) { sim.Update(1f / 60f, close, rnd); foreach (var at2 in sim.Attacks) { one += at2.Damage; nOne++; } sim.X[a] = at.X; sim.Z[a] = at.Y; }
+        // Gore-Maske nach dem Laden leer: Gliedverlust bleibt trotzdem (Maimed wird gespeichert, wächst nie nach)
+        lost = 0; sim.UpdateMaim(a);
+        bool kept = (sim.Maimed[a] & ZombieSim.MaimOneArm) != 0;
+        // Treffer unterbricht den Angriff: nach dem Wanken kein Schlag, solange die Reaktion läuft
+        sim.Clear();
+        int b = sim.Spawn(at.X, at.Y, rnd);
+        int blocked = 0; float reactT = 0;
+        for (int k = 0; k < 60; k++) { sim.Update(1f / 60f, close, rnd); sim.X[b] = at.X; sim.Z[b] = at.Y; }
+        sim.AttackCd[b] = 1.0f;                                   // mitten im Angriff
+        sim.Hit(b, HitZone.Chest, WoundType.Bullet, 20f, new Vector3(0, 0, -1), rnd);
+        bool cut = sim.AttackCd[b] <= 0.2f;
+        while (sim.React[b] != ReactKind.None && reactT < 2f) { sim.Update(1f / 60f, close, rnd); reactT += 1f / 60f; if (sim.React[b] != ReactKind.None) blocked += sim.Attacks.Count; sim.X[b] = at.X; sim.Z[b] = at.Y; }
+        Check("Treffer unterbricht den Angriff, Gliedverlust bleibt erhalten (Code-QS P2)", cut && blocked == 0 && reactT > 0.2f && kept,
+            string.Format(De, "Angriffssperre auf ≤ 0,2 s gekürzt: {0}, Schläge während {1:0.00} s Wanken: {2}; einhändig nach leerer Gore-Maske: {3}", cut ? "ja" : "nein", reactT, blocked, kept ? "ja" : "nein"));
         sim.LostMask = null;
         Check("Gliedverlust: ohne Bein kriechen, ohne Arm einhändig (10f)", fell && crawling && nOne > 0 && nFull > 0 && one < full * 0.6f,
             string.Format(De, "Bein ab: {0}, kriecht {1:0.00} m/s (max {2:0.00}); Arm ab: {3} Schläge {4:0} Schaden statt {5} Schläge {6:0} in 6 s",

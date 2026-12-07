@@ -20,6 +20,8 @@ public sealed class ZombieRec
     public int Fl;         // Geschoss im Haus (M2-20b)
     public int Sl;         // 1 = schläft
     public int Bm;         // 1 = Blutmondgegner
+    public int Mm;         // Gliedverlust (10f): Bit 0 kriecht, Bit 1 einhändig
+    public int Gm;         // Gore-Maske (abgetrennte Bereiche, VfxGore-Bits)
     public long Tile;
 }
 
