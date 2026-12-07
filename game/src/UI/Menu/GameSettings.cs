@@ -28,6 +28,8 @@ public sealed class GameSettings
     public int TextSize = 1;          // 90/100/125/150 %
     public bool PerfOverlay;
     public bool Subtitles = true;
+    /// <summary>Oberflächenklänge an/aus (Sound-Designer 6.12.: AudioHub.UiKlang).</summary>
+    public bool UiSounds = true;
     // Ton (0..100)
     public int VolMaster = 80, VolEffects = 100, VolMusic = 60, VolVoices = 100;
     // Steuerung
@@ -96,6 +98,8 @@ public sealed class GameSettings
         }
         int master = AudioServer.GetBusIndex("Master");
         if (master >= 0) AudioServer.SetBusVolumeDb(master, VolMaster <= 0 ? -80f : Mathf.LinearToDb(VolMaster / 100f));
+        Audio.AudioHub.ApplyVolumes(VolEffects, VolMusic, VolVoices);
+        Audio.AudioHub.UiKlang = UiSounds && !Array.Exists(OS.GetCmdlineUserArgs(), x => x == "--ohne-ui-klang");
         ApplyBindings();
     }
 

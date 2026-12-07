@@ -177,6 +177,7 @@ public partial class HudView : Control
 
     public void Message(string text, double now, float seconds = 6f)
     {
+        UiSound.Generic("meldung");
         var box = Glass(8, 0.6f);
         box.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
         var l = UiStyle.Text(text, 16, UiStyle.Ink);
@@ -219,9 +220,12 @@ public partial class HudView : Control
         }
     }
 
+    private int _activeSlot = int.MinValue;
+
     /// <summary>Aktiver Gürtelplatz wie im Vorbild (Rahmen hervorgehoben); -1 = keiner. Wahl per Mausrad/Tasten macht das Spiel.</summary>
     public void SetActiveSlot(int index)
     {
+        if (index != _activeSlot) { if (_activeSlot != int.MinValue) UiSound.Play("guertel_wechsel"); _activeSlot = index; }
         for (int k = 0; k < _quick.Count; k++)
         {
             bool on = k == index;
