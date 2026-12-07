@@ -35,7 +35,13 @@ public abstract partial class UiWindow : Control
         Resized += Fit;
     }
 
-    public override void _Ready() => Fit();
+    public override void _Ready() { UiSound.Install(this); Fit(); }
+
+    /// <summary>Klang beim Öffnen/Schließen (Ereignisliste: fenster_auf/zu; Kiste, Tagebuch eigene).</summary>
+    protected virtual (string key, string art) OpenSound => ("fenster_auf", null);
+    protected virtual (string key, string art) CloseSound => ("fenster_zu", null);
+    public override void _EnterTree() { var (k, a) = OpenSound; if (k != null) UiSound.Play(k, a); }
+    public override void _ExitTree() { var (k, a) = CloseSound; if (k != null) UiSound.Play(k, a); }
 
     private void Fit()
     {

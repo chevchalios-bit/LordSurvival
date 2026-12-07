@@ -428,6 +428,71 @@ public static class Fracture
                 }
             }
         }
+        // Scharfe Kanten (Bau/Welt-QS, Ober-QS P1 „Kissenkanten“, TA-Vorschlag): Marching Tetrahedra rundet 90°-Kanten um etwa eine Zelle ab.
+        // Heile Eckpunkte nahe der ursprünglichen Hülle auf deren Ebenen legen (1 Ebene = Fläche, 2 = Kante, 3 = Ecke), wie Sharp-Feature-Snapping bei Dual Contouring.
+        if (f.Craters.Count > 0 || f.Dents.Count > 0)
+        {
+            var planes = new List<(Vector3 n, float d, int part)>();
+            for (int pi = 0; pi < f.Parts.Count; pi++)
+            {
+                var sp = f.Parts[pi];
+                if (sp.IsBox)
+                {
+                    var rot = sp.InvRot.Transposed();
+                    for (int ax = 0; ax < 3; ax++)
+                    {
+                        var la = ax == 0 ? Vector3.Right : ax == 1 ? Vector3.Up : Vector3.Back;
+                        float he = ax == 0 ? sp.H.X : ax == 1 ? sp.H.Y : sp.H.Z;
+                        foreach (float sg in new[] { 1f, -1f }) { var n = (rot * la * sg).Normalized(); planes.Add((n, n.Dot(sp.C) + he, pi)); }
+                    }
+                }
+                else foreach (var (n, d) in sp.Planes) planes.Add((n, d, pi));
+            }
+            var cand = new List<(Vector3 n, float d)>(6);
+            var orig = verts.ToArray();
+            for (int i = 0; i < verts.Count; i++)
+            {
+                var q = verts[i];
+                if (f.IsBreak(q)) continue;
+                cand.Clear();
+                foreach (var (n, d, pi) in planes)
+                    if (MathF.Abs(n.Dot(q) - d) < h * 1.05f && f.Parts[pi].Sdf(q) > -h * 1.05f) cand.Add((n, d));
+                if (cand.Count == 0) continue;
+                // gegenüberliegende Ebenen näher als eine Zelle (Geländer, Sprossen): nur die nähere nehmen, sonst zieht das Teil zusammen
+                for (int u = cand.Count - 1; u >= 0; u--)
+                    for (int w = 0; w < cand.Count; w++)
+                        if (w != u && cand[u].n.Dot(cand[w].n) < -0.5f && MathF.Abs(cand[u].n.Dot(q) - cand[u].d) > MathF.Abs(cand[w].n.Dot(q) - cand[w].d)) { cand.RemoveAt(u); break; }
+                var x = q;
+                for (int it = 0; it < 24; it++) foreach (var (n, d) in cand) x -= n * (n.Dot(x) - d);
+                bool Good(Vector3 v) => MathF.Abs(f.ShapeSdf(v)) < 2e-3f && (v - q).Length() < h * 1.6f && f.CraterSdf(v) > 1e-4f && (f.Dents.Count == 0 || f.Sdf(v) > -1e-3f && f.Sdf(v) < 1e-3f);
+                if (!Good(x))
+                {
+                    // nur die nächste Ebene (Fläche statt Kante)
+                    var (bn, bd) = cand[0]; float best = float.MaxValue;
+                    foreach (var (n, d) in cand) { float dd = MathF.Abs(n.Dot(q) - d); if (dd < best) { best = dd; bn = n; bd = d; } }
+                    x = q - bn * (bn.Dot(q) - bd);
+                    if (!Good(x)) continue;
+                }
+                verts[i] = x;
+            }
+            // Dreiecke, die durch das Einrasten umklappen oder entarten, behalten ihre ursprünglichen Punkte
+            for (int pass = 0; pass < 4; pass++)
+            {
+                bool any = false;
+                foreach (var (ta, tb, tc) in triList)
+                {
+                    var n0 = (orig[tc] - orig[ta]).Cross(orig[tb] - orig[ta]);
+                    var n1 = (verts[tc] - verts[ta]).Cross(verts[tb] - verts[ta]);
+                    if (n1.Dot(n0) >= -1e-6f * n0.LengthSquared()) continue;   // entartet (Fase fällt auf die Kante) ist erlaubt, umgeklappt nicht
+                    foreach (var k in new[] { ta, tb, tc }) if (verts[k] != orig[k]) { verts[k] = orig[k]; any = true; }
+                }
+                if (!any) break;
+            }
+            // Sicherung: Gesamtvolumen muss positiv bleiben (dünne Teile wie Geländer), sonst ohne Einrasten
+            double v0 = 0, v1 = 0;
+            foreach (var (ta, tb, tc) in triList) { v0 += orig[ta].Dot(orig[tc].Cross(orig[tb])); v1 += verts[ta].Dot(verts[tc].Cross(verts[tb])); }
+            if (v1 <= 0.5 * v0) for (int i = 0; i < verts.Count; i++) verts[i] = orig[i];
+        }
         // Normalen aus dem Feld, Bruchmarke je Punkt
         var nrm = new Vector3[verts.Count]; var brk = new bool[verts.Count];
         float e = h * 0.5f;

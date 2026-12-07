@@ -155,8 +155,12 @@ public partial class MapWindow : Control
         off.AddThemeColorOverride("font_color", UiStyle.Ink);
     }
 
+    public override void _EnterTree() => UiSound.Play("karte_auf");
+    public override void _ExitTree() => UiSound.Play("karte_zu");
+
     public override void _Ready()
     {
+        UiSound.Install(this);
         Fit();
         _view.CenterOn(_host.PlayerPos);
         RefreshList();
@@ -177,6 +181,7 @@ public partial class MapWindow : Control
     private void AddWaypoint(Vector2 pos)
     {
         int n = _host.Waypoints.Count(p => p.Own) + 1;
+        UiSound.Play("wegpunkt_setzen");
         _host.Waypoints.Add(new MapPoint { Name = $"Wegpunkt {n}", Pos = pos, Color = new Color("8fbf8a"), Own = true });
         RefreshList();
         _view.QueueRedraw();
@@ -202,7 +207,7 @@ public partial class MapWindow : Control
             if (p.Own)
             {
                 var del = UiStyle.Btn("×", false, 14); del.CustomMinimumSize = new Vector2(26, 26); del.TooltipText = "Wegpunkt löschen";
-                del.Pressed += () => { _host.Waypoints.Remove(pp); RefreshList(); _view.QueueRedraw(); };
+                del.Pressed += () => { UiSound.Play("wegpunkt_loeschen"); _host.Waypoints.Remove(pp); RefreshList(); _view.QueueRedraw(); };
                 row.AddChild(del);
             }
             _list.AddChild(row);

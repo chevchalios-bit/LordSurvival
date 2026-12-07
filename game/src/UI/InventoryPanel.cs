@@ -108,7 +108,7 @@ public partial class InventoryPanel : PanelContainer
             int kk = k;
             var s = new Slot(Math.Min(Cell, qs)) { Tag = "quick", Index = k, CanDrag = false, Dashed = true };
             s.Accepts = d => Player.Usable.Contains(d.Id);
-            s.Dropped = d => { _host.Quick[kk] = d.Id; Refresh(); };
+            s.Dropped = d => { UiSound.Play("guertel_belegen"); _host.Quick[kk] = d.Id; Refresh(); };
             s.Clicked = (sl, mb, _) => { if (mb == MouseButton.Right) { _host.Quick[kk] = null; Refresh(); } };
             qrow.AddChild(s);
             _quick.Add(s);

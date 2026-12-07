@@ -223,7 +223,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
 
     // ------------------------------------------------------------------ Formenmenü (Tafel 7c, Baumodus)
 
-    private readonly HashSet<int> _shapeFavs = new();
+    private readonly HashSet<string> _shapeFavs = new();
     private void OpenShapeMenu() => OpenWindow(new UI.Build.ShapeMenu(this));
     BShape UI.Build.IShapeHost.Shape => _bShape;
     BMat UI.Build.IShapeHost.Mat => _bMat;
@@ -233,7 +233,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         var r = Craft.All.FirstOrDefault(x => x.Id == BaseBuilder.ItemOf(sh, m));
         return r != null && (r.Knowledge == null || _known.Contains(r.Knowledge));
     }
-    HashSet<int> UI.Build.IShapeHost.Favorites => _shapeFavs;
+    HashSet<string> UI.Build.IShapeHost.Favorites => _shapeFavs;
     void UI.Build.IShapeHost.Choose(BShape sh, BMat m) { _bShape = sh; _bMat = m; CloseDialog(); }
     void UI.Build.IShapeHost.Close() => CloseDialog();
 

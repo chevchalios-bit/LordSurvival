@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
@@ -19,7 +20,9 @@ public partial class UiPreview
 {
     private const double PreviewMinutes = 13 * 1440 + 10.5 * 60;   // Tag 14, 10:30
 
-    private List<(string name, System.Func<Control> make)> Extra() => new()
+    private List<(string name, System.Func<Control> make)> Extra() => ExtraBase().Concat(FormShots()).ToList();
+
+    private List<(string name, System.Func<Control> make)> ExtraBase() => new()
     {
         ("haendler", () => { var (t, st) = FakeTrader(); return new TradeWindow(_host, t, st, PreviewMinutes, () => GD.Print("Aufträge"), 3); }),
         ("haendler_verkauf", () => { var (t, st) = FakeTrader(); var w = new TradeWindow(_host, t, st, PreviewMinutes, null); w.Ready += () => w.SelectOwn("axt"); return w; }),
@@ -34,6 +37,24 @@ public partial class UiPreview
         ("fertigkeiten", () => new SkillsWindow(FakeSkills(true))),
         ("fertigkeiten_heute", () => new SkillsWindow(FakeSkills(false))),
     };
+
+    /// <summary>Formenmenü: je Material „Alle“ und je Kategorie ein Bild (Bau-QS 6.12.).</summary>
+    private IEnumerable<(string name, Func<Control> make)> FormShots()
+    {
+        GD.Print($"Formenmenü: {Blocks.Count} Formen, nicht eindeutige Feldbeschriftungen je Kategorie: {ShapeMenu.AmbiguousLabels()}, Notnummern V1..: {ShapeMenu.FallbackLabels()}");
+        foreach (var m in Enum.GetValues<BMat>())
+        {
+            var mm = m;
+            yield return ($"formen_alle_{m.ToString().ToLowerInvariant()}", () => { var w = new ShapeMenu(new FakeShapes { Owner = this }); w.Ready += () => w.ShowCategory(null, null, mm); return w; });
+        }
+        yield return ("formen_gruppe_traufen", () => { var w = new ShapeMenu(new FakeShapes { Owner = this }); w.Ready += () => w.ShowCategory("Dach", "Traufen und Ortgänge", BMat.Beton); return w; });
+        int k = 0;
+        foreach (var c in Blocks.Categories)
+        {
+            var cc = c; var mat = (BMat)(k++ % 4);
+            yield return ($"formen_kat_{k:00}", () => { var w = new ShapeMenu(new FakeShapes { Owner = this }); w.Ready += () => w.ShowCategory(cc, null, mat); return w; });
+        }
+    }
 
     private sealed class FakeChar : ICharacterHost
     {
@@ -117,8 +138,8 @@ public partial class UiPreview
         public BShape Shape { get; private set; } = BShape.Treppe;
         public BMat Mat { get; private set; } = BMat.Holz;
         public int Have(BShape s, BMat m) => m == BMat.Holz ? (int)s * 3 % 7 + (s == BShape.Treppe ? 4 : 0) : m == BMat.Blech && s < BShape.Treppe ? 2 : 0;
-        public bool Known(BShape s, BMat m) => m is BMat.Holz or BMat.Blech or BMat.Beton || m == BMat.Ziegel && s <= BShape.Wand;
-        public HashSet<int> Favorites { get; } = new() { (int)BShape.Wand, (int)BShape.Treppe };
+        public bool Known(BShape s, BMat m) => true;   // im Spiel ist jede Form mit jedem Material herstellbar (Formbausatz je Material)
+        public HashSet<string> Favorites { get; } = new() { Blocks.Keys[(int)BShape.Wand], Blocks.Keys[(int)BShape.Treppe] };
         public void Choose(BShape s, BMat m) { Shape = s; Mat = m; GD.Print($"Form {s} {m}"); }
         public void Close() => Owner.CloseWindow();
     }

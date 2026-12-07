@@ -204,6 +204,7 @@ public partial class SettingsWindow : DesignScreen
                 Slider("Musik", "Musik in Menü und Spiel.", 0, 100, 5, s.VolMusic, v => s.VolMusic = (int)v, v => $"{v:0} %");
                 Slider("Stimmen", "Händler, Funk, Zombies.", 0, 100, 5, s.VolVoices, v => s.VolVoices = (int)v, v => $"{v:0} %");
                 Group("Hören");
+                Seg("Oberflächenklänge", "Klänge in Rucksack, Fenstern und Menüs (Klicken, Ablegen, Öffnen).", OnOff, s.UiSounds ? 0 : 1, k => s.UiSounds = k == 0);
                 Seg("Untertitel für Geräusche", "Zeigt wichtige Geräusche als Text („Viele Schritte aus Nordost“).", OnOff, s.Subtitles ? 0 : 1, k => s.Subtitles = k == 0);
                 break;
             case 2:
@@ -236,6 +237,7 @@ public partial class SettingsWindow : DesignScreen
                 Group("Oberfläche");
                 Seg("Textgröße", "Größe aller Schriften in Fenstern und HUD (Kapitel 12: skalierbarer Text).", new[] { "90 %", "100 %", "125 %", "150 %" }, s.TextSize, k => s.TextSize = k);
                 Seg("Leistungsanzeige (F3)", "FPS, Bildzeit und Zombiezahl oben rechts.", OnOff, s.PerfOverlay ? 0 : 1, k => s.PerfOverlay = k == 0);
+                Seg("Oberflächenklänge", "Klänge in Rucksack, Fenstern und Menüs (Klicken, Ablegen, Öffnen).", OnOff, s.UiSounds ? 0 : 1, k => s.UiSounds = k == 0);
                 Seg("Untertitel für Geräusche", "Wie unter Ton.", OnOff, s.Subtitles ? 0 : 1, k => s.Subtitles = k == 0);
                 break;
             case 5:

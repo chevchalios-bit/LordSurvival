@@ -80,8 +80,50 @@ public partial class UiPreview : Node
 
         var args = OS.GetCmdlineUserArgs();
         int bi = System.Array.IndexOf(args, "--bilder");
-        if (bi >= 0) _ = Shots(bi + 1 < args.Length ? args[bi + 1] : "user://ui_bilder");
+        if (System.Array.IndexOf(args, "--klangtest") >= 0) _ = KlangTest();
+        else if (bi >= 0) _ = Shots(bi + 1 < args.Length ? args[bi + 1] : "user://ui_bilder");
         else Open(-1);
+    }
+
+    /// <summary>Bedienablauf im Rucksack mit echten Mausereignissen; mit LS_KLANG_LOG=1 erscheint jeder UI-Klang im Protokoll.</summary>
+    private async System.Threading.Tasks.Task KlangTest()
+    {
+        AddChild(new LordSurvival.Audio.AudioHub());
+        async System.Threading.Tasks.Task Frames(int n) { for (int f = 0; f < n; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); }
+        void Step(string t) => GD.Print("Klangtest: " + t);
+        void Move(Vector2 p, MouseButtonMask m = 0) => Input.ParseInputEvent(new InputEventMouseMotion { Position = p, GlobalPosition = p, ButtonMask = m });
+        void Btn(Vector2 p, bool down, bool shift = false) => Input.ParseInputEvent(new InputEventMouseButton { Position = p, GlobalPosition = p, ButtonIndex = MouseButton.Left, Pressed = down, ShiftPressed = shift, ButtonMask = down ? MouseButtonMask.Left : 0 });
+        Open(-1);
+        await Frames(10);
+        var slots = new System.Collections.Generic.List<Kit.Slot>(); var buttons = new System.Collections.Generic.List<Button>();
+        void Walk(Node n) { if (n is Kit.Slot sl && sl.IsVisibleInTree()) slots.Add(sl); if (n is Button b && b.IsVisibleInTree() && !b.Disabled) buttons.Add(b); foreach (var c in n.GetChildren()) Walk(c); }
+        Walk(_win);
+        var inv = slots.Where(sl => sl.CanDrag && sl.Id != null).ToList();
+        var empty = slots.FirstOrDefault(sl => sl.Id == null && sl.CanDrag);
+        Vector2 C(Control c) => c.GetViewport().GetScreenTransform() * c.GetGlobalRect().GetCenter();
+        Step("Maus über Fach"); Move(C(inv[0])); await Frames(3);
+        Step("hover=" + GetViewport().GuiGetHoveredControl()?.GetType().Name + " slot=" + inv[0].GetGlobalRect());
+        Step("Maus über Knopf"); var tab = buttons.First(b => b.Text.Trim() is "‹" or "›" || b.ToggleMode); Move(C(tab)); await Frames(3); Step("hover=" + GetViewport().GuiGetHoveredControl()?.GetType().Name + " meta=" + tab.HasMeta("ui_klang") + " rect=" + tab.GetGlobalRect());
+        Step("Knopf klicken: " + tab.Text.Trim()); Btn(C(tab), true); await Frames(1); Btn(C(tab), false); await Frames(3);
+        Step("Umschalt+Klick auf " + inv[1].Id); Move(C(inv[1])); await Frames(2); Btn(C(inv[1]), true, true); await Frames(1); Btn(C(inv[1]), false); await Frames(3);
+        Step("Ziehen " + inv[0].Id + (empty != null ? " auf leeres Fach" : "")); var a = C(inv[0]); var b2 = empty != null ? C(empty) : C(inv[2]);
+        Move(a); await Frames(2); Btn(a, true); await Frames(2);
+        Step("Fach noch da: " + GodotObject.IsInstanceValid(inv[0]) + " im Baum: " + inv[0].IsInsideTree());
+        for (int k = 1; k <= 8; k++) { var p0 = a.Lerp(b2, (k - 1) / 8f); var p1 = a.Lerp(b2, k / 8f); Input.ParseInputEvent(new InputEventMouseMotion { Position = p1, GlobalPosition = p1, Relative = p1 - p0, ButtonMask = MouseButtonMask.Left }); await Frames(1); }
+        Step("dragging=" + GetViewport().GuiIsDragging());
+        Step("Loslassen auf " + (empty?.Tag ?? "-")); Btn(b2, false); await Frames(3);
+        var quick = slots.FirstOrDefault(sl => sl.Tag == "quick" && sl.Id == null);
+        if (quick != null)
+        {
+            Step("Ziehen konserve in den Gürtel"); var kon = slots.First(sl => sl.Id == "konserve" && sl.Tag == "inv"); var qa = C(kon); var qb = C(quick);
+            Move(qa); await Frames(2); Btn(qa, true); await Frames(2);
+            for (int k = 1; k <= 8; k++) { var p0 = qa.Lerp(qb, (k - 1) / 8f); var p1 = qa.Lerp(qb, k / 8f); Input.ParseInputEvent(new InputEventMouseMotion { Position = p1, GlobalPosition = p1, Relative = p1 - p0, ButtonMask = MouseButtonMask.Left }); await Frames(1); }
+            Btn(qb, false); await Frames(3);
+        }
+        Step("Rechtsklick-Menü auf konserve"); _win.OpenItemMenu("konserve"); await Frames(3);
+        Step("Fenster schließen"); CloseWindow(); await Frames(5);
+        Step("fertig");
+        GetTree().Quit();
     }
 
     public void Open(int idx)
@@ -173,13 +215,14 @@ public partial class UiPreview : Node
         Control c = which switch
         {
             2 => new LordSurvival.UI.Menu.NewGameWindow(host),
-            3 or 4 => new LordSurvival.UI.Menu.SettingsWindow(host),
+            3 or 4 or 5 => new LordSurvival.UI.Menu.SettingsWindow(host),
             _ => new LordSurvival.UI.Menu.MainMenu(host),
         };
         if (c is LordSurvival.UI.Menu.DesignScreen ds) ds.Back = CloseWindow;
         _layer.AddChild(c);
         _mapWin = c;
         if (which == 4 && c is LordSurvival.UI.Menu.SettingsWindow sw) sw.ShowTab(2);
+        if (which == 5 && c is LordSurvival.UI.Menu.SettingsWindow sw2) sw2.ShowTab(1);
     }
 
     private HudView _hud;
@@ -250,6 +293,7 @@ public partial class UiPreview : Node
             ("neues_spiel", -12, null),
             ("einstellungen", -13, null),
             ("einstellungen_steuerung", -14, null),
+            ("einstellungen_klang", -15, null),
         };
         var ua = OS.GetCmdlineUserArgs();
         int ni = System.Array.IndexOf(ua, "--nur");

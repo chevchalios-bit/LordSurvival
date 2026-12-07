@@ -377,9 +377,13 @@ public partial class QuestWindow : UiWindow
         return bar;
     }
 
+    protected override (string key, string art) OpenSound => ("tagebuch_auf", null);
+    protected override (string key, string art) CloseSound => ("tagebuch_zu", null);
+
     private void Do(string err, Tab next)
     {
-        if (err != null) { ShowError(err); return; }
+        if (err != null) { UiSound.Play("fehler"); ShowError(err); return; }
+        if (next == Tab.Meine) UiSound.Play("auftrag_annehmen"); else if (next == Tab.Erledigt) UiSound.Play("auftrag_fertig");
         _tab = next; _sel = null;
         Refresh();
     }
