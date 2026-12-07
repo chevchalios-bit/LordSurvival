@@ -96,6 +96,7 @@ public partial class Main : Node3D
     private bool _autoQuit;
     private double _autoSeconds = 60;   // --sekunden N: Dauer des automatischen Messlaufs (10d: 600 s)
     private readonly SystemBudget _sysBudget = new();
+    private long _allocPrev;
     private int _gc0, _gc1, _gc2, _prevUploads, _prevSpawned;
     private bool _prevSlow;
     private readonly Dictionary<string, int> _spikeCauses = new();
@@ -153,7 +154,10 @@ public partial class Main : Node3D
             int si = Array.IndexOf(args, "--sekunden");
             if (si >= 0 && si + 1 < args.Length && double.TryParse(args[si + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var sek) && sek >= 10) _autoSeconds = sek;
             _hud.QualityOpt.Selected = 0;
-            DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
+            // Messung der echten Leistung: exklusives Vollbild ohne VSync, sonst begrenzt der Bildtakt des Monitors (Lauf 7.12.: 143 Hz)
+            DisplayServer.WindowSetMode(DisplayServer.WindowMode.ExclusiveFullscreen);
+            DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
+            Engine.MaxFps = 0;
             StartWorld("LORD-16", null, true);
         }
     }
@@ -1890,7 +1894,9 @@ public partial class Main : Node3D
         GetTree().Quit();
     }
 
-    public override void _PhysicsProcess(double delta)
+    public override void _PhysicsProcess(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); PhysicsProcessGemessen(delta); LordSurvival.Core.SysTime.PhysikSkript(sysT0); }
+
+    private void PhysicsProcessGemessen(double delta)
     {
         if (!_playing || _paused) return;
         float dt = (float)delta;
@@ -1947,7 +1953,9 @@ public partial class Main : Node3D
         if (_player.Surv.Dead) Die();
     }
 
-    public override void _Process(double delta)
+    public override void _Process(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); ProcessGemessen(delta); LordSurvival.Core.SysTime.Logik(sysT0); }
+
+    private void ProcessGemessen(double delta)
     {
         _now += delta;
         if (!_playing || _paused) return;
@@ -1973,8 +1981,11 @@ public partial class Main : Node3D
             _measure.Add(delta * 1000.0);
             _measureExtra.Add((_zr.VisibleCount, _sim.CountNear, _sim.CountChasing, (int)RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame), _prevUploads, _terrain.PendingJobs, g0 - _gcAtStart));
             var vp = GetViewport().GetViewportRid();
-            _sysBudget.Add(SysTime.KiMs, Performance.GetMonitor(Performance.Monitor.TimePhysicsProcess) * 1000.0, SysTime.KlangMs, SysTime.VfxMs,
-                Performance.GetMonitor(Performance.Monitor.TimeProcess) * 1000.0, RenderingServer.ViewportGetMeasuredRenderTimeCpu(vp), RenderingServer.ViewportGetMeasuredRenderTimeGpu(vp));
+            long alloc = GC.GetTotalAllocatedBytes(false);
+            _sysBudget.Add(SysTime.KiMs, SysTime.PhysikSkriptMs, SysTime.KlangMs, SysTime.VfxMs, SysTime.LogikMs,
+                RenderingServer.ViewportGetMeasuredRenderTimeCpu(vp), RenderingServer.ViewportGetMeasuredRenderTimeGpu(vp),
+                Performance.GetMonitor(Performance.Monitor.TimePhysicsProcess) * 1000.0, (alloc - _allocPrev) / 1024.0);
+            _allocPrev = alloc;
             SysTime.Reset();
             _measureLeft -= delta;
             if (_measureLeft <= 0) FinishMeasure();
@@ -2470,7 +2481,7 @@ public partial class Main : Node3D
     {
         if (_measuring) return;
         _measuring = true; _measureLeft = seconds; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _gcAtStart = GC.CollectionCount(0);
-        _sysBudget.Clear(); SysTime.Reset(); SysTime.On = true;
+        _sysBudget.Clear(); SysTime.Reset(); SysTime.On = true; _allocPrev = GC.GetTotalAllocatedBytes(false);
         RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
         _hud.Message($"Messlauf läuft {seconds / 60:0.#} min. Bitte normal weiterspielen oder die Szene beobachten.", _now, 5);
     }
@@ -2483,7 +2494,7 @@ public partial class Main : Node3D
         var s = FrameStats.Compute(_measure);
         string causes = _spikeCauses.Count == 0 ? "keine" : string.Join(", ", _spikeCauses.OrderByDescending(kv => kv.Value).Select(kv => $"{kv.Key} {kv.Value}"));
         string head = $"{_measureName} · {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · Grafik {_hud.QualityOpt.GetItemText(_quality)} · " +
-                      $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · Zombies aktiv {_sim.Active}, sichtbar {_zr.VisibleCount} · " +
+                      $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · VSync {DisplayServer.WindowGetVsyncMode()} · {DisplayServer.WindowGetMode()} · Zombies aktiv {_sim.Active}, sichtbar {_zr.VisibleCount} · " +
                       $"GPU {RenderingServer.GetVideoAdapterName()} · CPU {OS.GetProcessorName()}";
         string file = Path.Combine(SaveRoot, "leistung", $"{_measureName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
         FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader);

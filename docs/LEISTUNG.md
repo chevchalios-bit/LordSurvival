@@ -19,10 +19,10 @@ solange sie ihn nicht blockieren; ihre Übergabe an den Hauptfaden zählt zu „
 | System | Faden | Budget Ø | Spitze p99 | Gemessen über |
 |---|---|---:|---:|---|
 | KI (Zombie-Sim, Wegsuche, Wahrnehmung) | CPU | 1,20 | 1,80 | `SysTime.KiMs` um `ZombieSim.Update` |
-| Physik (Physikschritt ohne KI und VFX) | CPU | 0,80 | 1,20 | Godot-Monitor `TimePhysicsProcess` − KI |
-| Klang (AudioHub, AtmoAudio, WeatherAudio) | CPU | 0,30 | 0,45 | `SysTime.KlangMs` |
+| Physik-Skripte (`Main._PhysicsProcess` ohne KI) | CPU | 0,80 | 1,20 | Stoppuhr `SysTime.PhysikSkriptMs` − KI; Engine-Physik nur als Info-Spalte `physik_godot` |
+| Klang (AudioHub, AtmoAudio, WeatherAudio) | CPU | 0,30 | 0,45 | `SysTime.KlangMs` (7.12.: im Spiel noch nicht eingebunden, misst 0) |
 | VFX (Blut, Decals, Strahlen; Master 04e: 0,3 ms CPU) | CPU | 0,30 | 0,45 | `SysTime.VfxMs` |
-| Spiel-Logik und UI (übriges `_Process`) | CPU | 1,20 | 1,80 | Godot-Monitor `TimeProcess` − Klang − VFX |
+| Spiel-Logik (`Main._Process`) | CPU | 1,20 | 1,80 | Stoppuhr `SysTime.LogikMs`. Der Godot-Monitor `TimeProcess` misst das ganze Bild samt Warten und taugt dafür nicht (Lauf 7.12.) |
 | Render-CPU (Szene, Culling, Zeichenaufrufe) | CPU | 2,00 | 3,00 | `ViewportGetMeasuredRenderTimeCpu` |
 | Reserve CPU | CPU | 1,19 | – | – |
 | **GPU gesamt** (Aufteilung: docs/OPTIK_BUDGET.md, Technical Artist) | GPU | 6,99 | 6,99 | `ViewportGetMeasuredRenderTimeGpu` |
@@ -43,9 +43,10 @@ Weitere feste Grenzen:
 ## Messwerkzeug
 
 Seit diesem Stand schreibt jeder Messlauf (F4, Umschalt+F4, `--pflichttest`) zusätzlich die Tabelle „Budget je System“
-in `messlaeufe.txt` und in `tests/results/pflichttest_*.md`. Die CSV hat je Bild die Spalten `ki;physik;klang;vfx;logik;render_cpu;gpu`.
+in `messlaeufe.txt` und in `tests/results/pflichttest_*.md`. Die CSV hat je Bild die Spalten `ki;physik;klang;vfx;logik;render_cpu;gpu;physik_godot;alloc_kb`
+(`alloc_kb` = neu belegter Speicher je Bild, zeigt, wer die Speicherbereinigung auslöst).
 
-Automatischer Lauf ohne Bedienung: `godot --path game -- --pflichttest --sekunden 600` (Vollbild, Grafik Hoch, Seed LORD-16,
+Automatischer Lauf ohne Bedienung: `godot --path game -- --pflichttest --sekunden 600` (exklusives Vollbild, **VSync aus**, Grafik Hoch, Seed LORD-16,
 250 Ortszombies im Zentrum + Horde mit 350, Messbeginn nach geladenem Gelände, danach Ende).
 
 Hinweis: Die Systemzeiten eines Bildes stammen teils aus dem Vorbild (Reihenfolge der Knoten, GPU-Zeit wird nachgereicht). Für Ø und p99 ist das ohne Belang.
@@ -63,6 +64,8 @@ Hinweis: Die Systemzeiten eines Bildes stammen teils aus dem Vorbild (Reihenfolg
 | L7 | Schnelle Fahrt über Chunkgrenzen | – | ungetestet (Fahrzeuge erst M3) |
 
 Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 Days to Die und andere Spiele geschlossen).
+
+**Messregel VSync (7.12.):** Gemessen wird ohne VSync im exklusiven Vollbild. Mit VSync begrenzt der Monitor (143 Hz) auf genau 6,99 ms je Bild; dann sind Reserve und Ursache von Spitzen nicht erkennbar. Ein Lauf mit VSync zählt nicht für die Freigabe.
 
 ## Board-Punkte mit offener PC-Messung
 
@@ -84,3 +87,13 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 |---|---|---|---:|---:|---:|---:|---|---|
 | 05.12. | M1-0.1.0-cp | L1 (60 s) | 257 | 134 | 5,30 | 56 | erreicht, vorläufig (7DtD lief parallel) | Master 10d |
 | 06.12. | M2-0.40.0-cp | L1 (60 s) | 242,5 | 190 | 4,31 | 52,9 (GC) | p99 erreicht, Ausreißer durch GC | betatest/M2-0.40.0-cp/BERICHT.md |
+| 07.12. 05:40 | M2-0.41.0-cp (d17001b) | L1, 3 × 600 s | 144,0 | 135–136 | 6,98 | 28,9–40,1 | **ungültig für die Freigabe:** VSync 143 Hz aktiv. GPU Ø 4,9 ms, KI Ø 0,30, Render-CPU Ø 0,70, VFX Ø 0,02 | tests\results\leistung\2026-12-07_L1 (PC) |
+
+## Befunde
+
+| Nr | Befund | Prio | An | Stand |
+|---|---|---|---|---|
+| LP-1 | Speicherbereinigung Gen1 alle ≈ 42 s: Bildspitzen 20–29 ms (je Lauf ≈ 14), verletzt „Max ≤ 6,99 ms“ und GC-Grenze 3 ms. Jede Spitze fällt mit einer GC-Sammlung zusammen, alle gemessenen Systeme normal. Ursache: Speicherbelegung im laufenden Spiel; Spalte `alloc_kb` ab nächstem Lauf zeigt die Rate | P1 | Spiel-Thread, Code-QS | offen |
+| LP-2 | Hochlauf: Einzelbilder 28–40 ms bei Bild 1100–1500 und 12000–12300, 10–15 ms bei Bild ≈ 500 und ≈ 1800 (Gelände-Uploads 3, Warteschlange 3–6) | P2 | Spiel-Thread | offen |
+| LP-3 | Messung selbst: Godot-Monitor `TimeProcess` als „Logik“ untauglich, Klang im Spiel nicht eingebunden (0 ms) → Werkzeug korrigiert | – | Leistungsprüfer | erledigt im Werkzeug, Nachmessung läuft |
+

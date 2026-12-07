@@ -18,36 +18,40 @@ public sealed class SystemBudget
     public static readonly Sys[] Systems =
     {
         new("KI (Zombie-Sim)", "CPU", 1.20),
-        new("Physik (ohne KI/VFX)", "CPU", 0.80),
+        new("Physik-Skripte (Main, ohne KI)", "CPU", 0.80),
         new("Klang", "CPU", 0.30),
         new("VFX (CPU)", "CPU", 0.30),
-        new("Spiel-Logik und UI", "CPU", 1.20),
+        new("Spiel-Logik (Main._Process)", "CPU", 1.20),
         new("Render-CPU", "CPU", 2.00),
         new("GPU gesamt", "GPU", 6.99),
+        new("Physikschritt (Godot-Monitor, nur Info)", "CPU", 0),
+        new("Speicher neu belegt je Bild (KB)", "GC", 0),
     };
 
-    public const int Count = 7;
+    public const int Count = 9;
     private readonly List<float>[] _v = new List<float>[Count];
 
     public SystemBudget() { for (int k = 0; k < Count; k++) _v[k] = new List<float>(16384); }
 
     public void Clear() { foreach (var l in _v) l.Clear(); }
 
-    /// <param name="physMs">Physikschritt gesamt (Godot-Monitor), enthält KI und VFX-Strahlen.</param>
-    /// <param name="procMs">Process gesamt (Godot-Monitor), enthält Klang und VFX.</param>
-    public void Add(double kiMs, double physMs, double klangMs, double vfxMs, double procMs, double renderCpuMs, double gpuMs)
+    /// <param name="physSkriptMs">Main._PhysicsProcess mit Stoppuhr, enthält die KI.</param>
+    /// <param name="logikMs">Main._Process mit Stoppuhr (eigene Messung; der Godot-Monitor TimeProcess misst das ganze Bild samt Warten und taugt dafür nicht).</param>
+    /// <param name="physGodotMs">Godot-Monitor TimePhysicsProcess, nur zur Information (enthält Engine-Physik, Werte nicht bildgenau).</param>
+    public void Add(double kiMs, double physSkriptMs, double klangMs, double vfxMs, double logikMs, double renderCpuMs, double gpuMs, double physGodotMs, double allocKb)
     {
-        // VFX läuft in Process und Physics; der Anteil im Physikschritt ist klein, darum vom Process abgezogen
         _v[0].Add((float)kiMs);
-        _v[1].Add((float)Math.Max(0, physMs - kiMs));
+        _v[1].Add((float)Math.Max(0, physSkriptMs - kiMs));
         _v[2].Add((float)klangMs);
         _v[3].Add((float)vfxMs);
-        _v[4].Add((float)Math.Max(0, procMs - klangMs - vfxMs));
+        _v[4].Add((float)logikMs);
         _v[5].Add((float)renderCpuMs);
         _v[6].Add((float)gpuMs);
+        _v[7].Add((float)physGodotMs);
+        _v[8].Add((float)allocKb);
     }
 
-    public string CsvHeader => "ki;physik;klang;vfx;logik;render_cpu;gpu";
+    public string CsvHeader => "ki;physik;klang;vfx;logik;render_cpu;gpu;physik_godot;alloc_kb";
 
     public string CsvRow(int i)
     {
@@ -72,6 +76,7 @@ public sealed class SystemBudget
             Array.Sort(a);
             double avg = sum / a.Length, p99 = a[Math.Min(a.Length - 1, (int)Math.Ceiling(a.Length * 0.99) - 1)], max = a[^1];
             double b = Systems[k].BudgetMs;
+            if (b <= 0) { sb.AppendLine(string.Format(c, "| {0} | {1} | – | {2:0.000} | {3:0.000} | {4:0.00} | Info |", Systems[k].Name, Systems[k].Thread, avg, p99, max)); continue; }
             string v = avg <= b && p99 <= b * 1.5 ? "im Budget" : avg <= b ? "Ø im Budget, Spitzen darüber" : "über Budget";
             sb.AppendLine(string.Format(c, "| {0} | {1} | {2:0.00} | {3:0.000} | {4:0.000} | {5:0.00} | {6} |", Systems[k].Name, Systems[k].Thread, b, avg, p99, max, v));
         }
