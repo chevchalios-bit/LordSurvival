@@ -478,9 +478,9 @@
    {
     "name": "Lauf",
     "mass": "Mündung (Feuerdämpfer-Vorderkante am Rahmen) bis Magazin-Vorderkante (Näherung)",
-    "soll": 0.533,
+    "soll": null,
     "ist": 0.483,
-    "hinweis": "FN-Angabe 533 mm Lauf; Näherung ohne Patronenlager-Anteil hinter der Magazinkante, mit Feuerdämpfer (≈0,05) → passt zu 533 mm innerhalb der Messunsicherheit; Rahmen z −0,495, Magazin_20 Oberkante vorn z −0,012"
+    "hinweis": "Näherung, nicht bewertet (Maßstab-Wächter 7.12.): FN-Angabe 533 mm ab Patronenlager, Lager liegt hinter der Magazinkante"
    },
    {
     "name": "Gehäuse mit 20er-Magazin",

@@ -510,7 +510,7 @@
  "skala": 1.0,
  "hinweis_skala": "Kurzlauf, Vorbild Mk18 10,3 Zoll (262 mm); Modell ca. 244 mm -> 1,0, vom Waffen-Designer 6.12. bestaetigt",
  "drei_mass": {
-  "variante": "Kurzlauf-AR 7,5″ (SBR/AR-Pistole) mit 7″-Upper, Faktor 1,0 – Lösung a nach M-31 (nicht Mk18 10,3″)",
+  "variante": "Kurzlauf-AR 7,5–8,5″ (SBR/AR-Pistole) mit 7″-Upper, Faktor 1,0 – Lösung a nach M-31 (nicht Mk18 10,3″)",
   "baugruppen": [
    {
     "name": "Gehäuse-Oberteil (Upper)",
@@ -524,7 +524,7 @@
     "mass": "Gehäusefront bis Mündungsansatz",
     "soll": 0.19,
     "ist": 0.185,
-    "hinweis": "7,5″-Lauf ≈0,19 vor dem Upper (Maßstab-Wächter M-31); Mündungsaufsatz nicht mitgezählt"
+    "hinweis": "sichtbar 0,185 + ≈25 mm Laufverlängerung im Upper ≈ 0,21 m Lauf (≈8,5″); Soll 0,19 für 7,5″ (Maßstab-Wächter); Mündungsaufsatz nicht mitgezählt"
    },
    {
     "name": "Magazin",

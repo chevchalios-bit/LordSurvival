@@ -827,28 +827,28 @@
  "laenge_mod_m": 1.13,
  "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9212), Bezug Mossberg 590A1 mit 20-Zoll-Lauf und Standardschaft: 41 Zoll = 1.041 mm; Lords Mod-Modell 1130 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
  "drei_mass": {
-  "variante": "Mossberg 590 (12/76), Lauf 18,5″, Standardschaft, Ghost-Ring-Visier, Faktor 0,9212",
+  "variante": "Mossberg 590 (12/76), Lauf 18,5″, langer Mod-Schaft (LOP ≈14,9″), Ghost-Ring-Visier, Faktor 0,9212",
   "baugruppen": [
    {
+    "name": "Abzug bis Mündung",
+    "mass": "Abzugzunge (z 0,150) bis Mündung (z −0,510)",
+    "soll": 0.651,
+    "ist": 0.66,
+    "hinweis": "aus Mossberg-Angaben: 39,5″ Gesamt − 13,875″ LOP = 25,6″ (18,5″-Lauf): +1,4 %; gegen 20″ (27,1″ = 0,689) −4,2 %"
+   },
+   {
+    "name": "Schaftlänge (LOP)",
+    "mass": "Abzug bis Kolbenende, Schaft_Standard",
+    "soll": 0.352,
+    "ist": 0.378,
+    "hinweis": "Mossberg 13,875″; +7,4 % → über 5 %, NICHT skaliert: Mod-Schaft länger (≈14,9″), Variante klären (Mod-Schaft führen oder Schaft kürzen)"
+   },
+   {
     "name": "Gesamt",
-    "mass": "Länge mit Standardschaft (Mündung bis Schaftkappe)",
+    "mass": "Länge mit Schaft_Standard",
     "soll": 1.003,
     "ist": 1.038,
-    "hinweis": "Mossberg-Angabe 39,5″ (590, 18,5″); +3,5 %, innerhalb ±5 %; Mündung z −0,510, Schaft_Standard bis 0,528"
-   },
-   {
-    "name": "Gehäuse",
-    "mass": "Länge (Vorderkante bis Hinterkante, aus Höhenprofil)",
-    "soll": null,
-    "ist": 0.22,
-    "hinweis": "Höhenprofil Gehaeuse z −0,02 bis 0,20; keine belastbare Herstellerangabe"
-   },
-   {
-    "name": "Lauf vor dem Gehäuse",
-    "mass": "Gehäusefront bis Mündung (Näherung)",
-    "soll": null,
-    "ist": 0.49,
-    "hinweis": "18,5″ = 470 mm ab Stoßboden, Laufverlängerung steckt im Gehäuse (Länge unbekannt) → Soll offen; Ist eher lang, Gesamtlänge passt"
+    "hinweis": "39,5″ (18,5″); +3,5 % kommt ganz aus dem längeren Schaft; zufällig = 590 20″ (41″) −0,3 %"
    }
   ]
  }
