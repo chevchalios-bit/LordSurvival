@@ -77,29 +77,37 @@ void fragment() {
 	vec3 grass_a = vec3(0.038, 0.068, 0.020);   // sattes Wiesengrün (Boden zwischen den Büscheln ist dichte Grasnarbe)
 	vec3 grass_b = vec3(0.075, 0.095, 0.035);   // trockener, gelblicher
 	vec3 grass = mix(grass_a, grass_b, smoothstep(0.45, 0.85, g_lo) * 0.7) * (0.8 + 0.4 * g_hi);
+	// Fleckenmaske ohne Periode (R40: Leopardenmuster/Streuraster von oben, das Rauschbild wiederholt sich bei 0,09 alle 11 m):
+	// zwei gedrehte Abtastungen mit unverwandten Maßstäben gemittelt, dazu großräumige Bündelung
+	float n_f2 = texture(detail, mat2(vec2(0.825, 0.565), vec2(-0.565, 0.825)) * wpos.xz * 0.067 + vec2(0.13, 0.47)).r;
+	float g_fl = clamp(0.5 + (0.5 * (n_mid + n_f2) - 0.815) * 3.0, 0.0, 1.0);
+	float n_vlo = texture(detail, wpos.xz * 0.0037 + vec2(0.17, 0.41)).r;
+	float buendel = smoothstep(0.3, 0.75, g_lo * 0.55 + clamp((n_vlo - 0.55) / 0.53, 0.0, 1.0) * 0.45);
 	vec4 ba = vec4(0.0), bb = vec4(0.0);
 	float wiese = 1.0;
 	if (biome_aktiv) {
 		// Biomgrenzen natürlich verzahnt (Bau/Welt-QS Runde 27: Übergänge): Abtastort großräumig (±8 m) und mittel (±2,5 m)
 		// verschoben, so folgt die Grenze keinem 8-m-Zellraster und keiner Geraden, sondern greift in Zungen ineinander.
 		float n_lo2 = clamp((texture(detail, wpos.xz * 0.013 + vec2(0.53, 0.21)).r - 0.55) / 0.53, 0.0, 1.0);
-		vec2 verz = (vec2(g_lo, n_lo2) - 0.5) * 16.0 + (vec2(g_mid, g_hi) - 0.5) * 5.0;
+		// Bild-QS/Bau-Welt R40: ±2 m Saum sah aus wie ein Lineal → zusätzlich sehr großräumige Zungen (Periode ~250 m, ±13 m)
+		float n_vx = texture(detail, wpos.xz * 0.0041 + vec2(0.37, 0.11)).r, n_vz = texture(detail, wpos.zx * 0.0047 + vec2(0.71, 0.59)).r;
+		vec2 verz = (vec2(n_vx, n_vz) - 0.815) * 50.0 + (vec2(g_lo, n_lo2) - 0.5) * 18.0 + (vec2(g_mid, g_hi) - 0.5) * 5.0;
 		vec2 bu = (wpos.xz + verz - biome_ursprung) / biome_groesse;
 		ba = texture(biome_a, bu); bb = texture(biome_b, bu);
 		wiese = clamp(1.0 - dot(ba, vec4(1.0)) - dot(bb.rgb, vec3(1.0)), 0.0, 1.0);
 		// Laubboden (Buchenwald): braunes Altlaub, dazwischen Moos; Aue: sattes dunkles Grün; Bergwald: Nadelstreu;
 		// Brand: Asche/Kohle; Tagebau: Sand; Hochgebirge: karges Gras und Geröll; Ödland: trockenes Gras/Erde
-		vec3 laub = mix(vec3(0.062, 0.040, 0.022), vec3(0.095, 0.060, 0.030), g_hi) * mix(1.0, 0.7, smoothstep(0.6, 0.9, g_mid));
+		vec3 laub = mix(vec3(0.062, 0.040, 0.022), vec3(0.095, 0.060, 0.030), g_hi) * mix(1.0, 0.7, smoothstep(0.6, 0.9, g_fl));
 		laub = mix(laub, vec3(0.055, 0.075, 0.028), smoothstep(0.7, 0.95, g_lo) * 0.6);
 		vec3 aue = vec3(0.045, 0.085, 0.028) * (0.85 + 0.3 * g_hi);
-		vec3 nadel = mix(vec3(0.080, 0.060, 0.035), vec3(0.060, 0.070, 0.035), g_mid) * (0.85 + 0.3 * g_hi);
+		vec3 nadel = mix(vec3(0.080, 0.060, 0.035), vec3(0.060, 0.070, 0.035), g_fl) * (0.85 + 0.3 * g_hi);
 		vec3 brand = vec3(0.035, 0.032, 0.030) * (0.8 + 0.5 * g_hi);
-		vec3 sand = vec3(0.34, 0.28, 0.19) * (0.85 + 0.25 * g_mid);
-		vec3 alpin = mix(vec3(0.090, 0.100, 0.050), vec3(0.17, 0.16, 0.15), smoothstep(0.4, 0.8, g_mid));
-		vec3 oed = mix(vec3(0.150, 0.135, 0.075), vec3(0.150, 0.115, 0.075), g_mid);
+		vec3 sand = vec3(0.34, 0.28, 0.19) * (0.85 + 0.25 * g_fl);
+		vec3 alpin = mix(vec3(0.090, 0.100, 0.050), vec3(0.17, 0.16, 0.15), smoothstep(0.4, 0.8, g_fl));
+		vec3 oed = mix(vec3(0.150, 0.135, 0.075), vec3(0.150, 0.115, 0.075), g_fl);
 		grass = grass * wiese + laub * ba.r + aue * ba.g + nadel * ba.b + brand * ba.a + sand * bb.r + alpin * bb.g + oed * bb.b;
 	}
-	vec3 dirt = vec3(0.150, 0.115, 0.075) * (0.75 + 0.5 * g_mid);
+	vec3 dirt = vec3(0.150, 0.115, 0.075) * (0.75 + 0.5 * g_fl);
 	vec3 asphalt = vec3(0.045, 0.045, 0.047) * (0.8 + 0.4 * n_hi);
 	vec3 rock = vec3(0.17, 0.16, 0.15) * (0.65 + 0.6 * n_mid);
 	vec3 snow = vec3(0.78, 0.80, 0.84);
@@ -112,7 +120,7 @@ void fragment() {
 	float dirt_road = COLOR.r * (1.0 - COLOR.g);
 	// Erdflecken je Biom unterschiedlich (QS P2: überall dieselben schwarzen Klumpen): Wald/Aue vom Laub bedeckt, Hochgebirge ohne
 	float erd_anteil = 0.35 * (1.0 - 0.6 * ba.r - 0.5 * ba.b - 0.7 * ba.g - bb.g);
-	float dirt_m = clamp(COLOR.r + smoothstep(0.62, 0.8, g_mid) * max(erd_anteil, 0.0) * (1.0 - COLOR.g), 0.0, 1.0);   // vorher roher Rauschwert: überall 35 % Erde
+	float dirt_m = clamp(COLOR.r + smoothstep(0.62, 0.8, g_fl) * buendel * max(erd_anteil, 0.0) * (1.0 - COLOR.g), 0.0, 1.0);   // vorher roher Rauschwert: überall 35 % Erde
 	dirt_m *= 1.0 - dirt_road * smoothstep(0.35, 1.0, wear + (n_mid - 0.5) * 0.5) * 0.85;
 	vec3 c = mix(grass, dirt, dirt_m);
 	float s_rough = 0.93;
@@ -126,8 +134,8 @@ void fragment() {
 		float w[8];
 		float trocken = smoothstep(0.55, 0.9, g_lo) * 0.5;
 		w[0] = wiese * (1.0 - trocken) + ba.g * 0.35;
-		w[4] = wiese * trocken + bb.g * 0.35 + bb.b * 0.45 * (1.0 - flecken_oed(g_mid));
-		float flecken = smoothstep(0.55, 0.8, g_mid);
+		w[4] = wiese * trocken + bb.g * 0.35 + bb.b * 0.45 * (1.0 - flecken_oed(g_fl) * buendel);
+		float flecken = smoothstep(0.55, 0.8, g_fl);
 		w[1] = ba.r * (1.0 - 0.45 * flecken);
 		w[2] = ba.r * 0.45 * flecken + ba.b;
 		// Aue (QS Runde 27: war ziegelrot): Auelehm grau- bis dunkelbraun und feucht, Laub nur in Flecken
@@ -135,7 +143,7 @@ void fragment() {
 		w[6] = ba.g * 0.5;
 		// Hochgebirge (QS Runde 27: wie heller Strandsand): grober, kantiger Schotter mit Steinen, wenig Feinkies
 		w[5] = bb.r + bb.g * 0.3;                       // Hochgebirge: Schotter und Kies statt Wiese (QS: sah aus wie Ödland)
-		w[6] += bb.b * (0.3 + 0.45 * flecken_oed(g_mid));  // Ödland: offene, trockene Erde in Flecken
+		w[6] += bb.b * (0.3 + 0.45 * flecken_oed(g_fl) * buendel);  // Ödland: offene, trockene Erde in Flecken
 		w[7] = ba.a + bb.g * 0.6;
 		// Feldwege und offene Erde: Erde
 		for (int i = 0; i < 8; i++) w[i] *= 1.0 - dirt_m;
@@ -147,11 +155,11 @@ void fragment() {
 			if (w[i] > w[i1]) { i2 = i1; i1 = i; } else if (w[i] > w[i2]) { i2 = i; }
 		}
 		vec4 a1, n1, a2, n2;
-		lage(i1, wpos.xz, g_mid, fern_k, a1, n1);
+		lage(i1, wpos.xz, g_fl, fern_k, a1, n1);
 		float f = w[i2] / max(w[i1] + w[i2], 1e-4);
 		vec4 a = a1, n = n1;
 		if (f > 0.02) {
-			lage(i2, wpos.xz + vec2(13.7, 5.3), g_mid, fern_k, a2, n2);
+			lage(i2, wpos.xz + vec2(13.7, 5.3), g_fl, fern_k, a2, n2);
 			// Höhenblende: Laub liegt über Erde, Erde füllt die Senken
 			float hb = smoothstep(-0.12, 0.12, (n2.b + f) - (n1.b + (1.0 - f)));
 			a = mix(a1, a2, hb); n = mix(n1, n2, hb);
@@ -193,15 +201,15 @@ void fragment() {
 	// Hochgebirge: anstehender Fels auch in der Ebene, als Platten zwischen dem Schotter
 	// Platten in großräumigen Feldern bündeln (Bild v5 Hochsicht: gleichmäßig gestreut wie Streusel);
 	// in der Ferne verschwimmt das Feinmuster zu ruhigen Flächen
-	float fels_feld = smoothstep(0.45, 0.75, g_lo);
-	float fels_fein = mix(g_mid * 0.7 + g_hi * 0.3, g_mid, fern_k);
+	float fels_feld = buendel;
+	float fels_fein = mix(g_fl * 0.75 + g_hi * 0.25, g_fl, fern_k);
 	float fels_hg = bb.g * fels_feld * smoothstep(0.52 - 0.08 * fels_feld, 0.66, fels_fein);
 	float rock_m = max(smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15), fels_hg) * (1.0 - COLOR.g);
 	// Hochgebirge: Felsplatten dunkler als der Fels der Hänge, sonst leuchten sie zwischen grauem Schotter wie Schnee/Sand (Bild v4)
 	c = mix(c, mix(rock, rock * 0.5 * (0.8 + 0.4 * g_hi), bb.g), rock_m);
 	// Schneegrenze (Bild-QS W2h: wie mit dem Lineal): Versatz je Ort aus der Welt-Karte (Rinne tiefer, Grat höher)
 	// plus mittleres Rauschen, damit sie auch im Kleinen ausfranst
-	float snow_ort = snow_line + (biome_aktiv && schnee_versatz_m > 0.0 ? (bb.a - 0.5) * 2.0 * schnee_versatz_m : 0.0) - (g_mid - 0.5) * 12.0;
+	float snow_ort = snow_line + (biome_aktiv && schnee_versatz_m > 0.0 ? (bb.a - 0.5) * 2.0 * schnee_versatz_m : 0.0) - (g_fl - 0.5) * 12.0;
 	float snow_m = smoothstep(snow_ort - 15.0, snow_ort + 10.0, wpos.y + n_lo * 20.0) * (1.0 - smoothstep(0.45, 0.65, slope));
 	c = mix(c, snow, snow_m);
 

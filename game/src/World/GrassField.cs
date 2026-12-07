@@ -120,7 +120,7 @@ public partial class GrassField : Node3D
     private static int Lod(float d) => d < 18f ? 0 : 1;
 
     /// <summary>Grasdichte je Biom (Reihenfolge wie <see cref="Biome"/>): Buchenwald, Aue, Bergwald, Brand, Tagebau, Hochgebirge, Ödland.</summary>
-    public static readonly float[] BiomeDensity = { 1.0f, 1.0f, 0.8f, 0.05f, 0.1f, 0.3f, 0.35f };
+    public static readonly float[] BiomeDensity = { 1.0f, 1.0f, 0.8f, 0.05f, 0.1f, 0.06f, 0.35f };
 
     /// <summary>Anteil Gras, der im dichten Wald wegfällt (auch für die Spiel-Vorschau).</summary>
     public const float ForestShade = 0.85f;
@@ -154,9 +154,28 @@ public partial class GrassField : Node3D
     /// <summary>Horste: Gras wächst in lockeren Ballen mit Lücken dazwischen (0,35..1,35), Wertebereich gemittelt ≈ 1.</summary>
     public static float Horst(float x, float z)
     {
-        float a = MathF.Sin(x * 1.37f + MathF.Sin(z * 0.91f) * 1.7f) * MathF.Cos(z * 1.21f - MathF.Sin(x * 0.77f) * 1.3f);
-        float b = MathF.Sin(x * 3.1f + z * 2.3f + MathF.Sin(x * 1.9f - z * 0.7f));
-        return Math.Clamp(0.85f + 0.4f * a + 0.15f * b, 0.35f, 1.35f);
+        // Wertrauschen statt Sinusprodukt (Bau/Welt Runde 40: Sinus gab ein festes Gitter → Büschel in Reihen wie ein Acker)
+        float a = WertRauschen(x * 0.31f + 17.3f, z * 0.31f - 4.1f) * 2f - 1f;    // Ballen ~3 m
+        float b = WertRauschen(x * 0.83f - 9.7f, z * 0.83f + 31.9f) * 2f - 1f;    // Lücken ~1,2 m
+        return Math.Clamp(0.85f + 0.55f * a + 0.25f * b, 0.35f, 1.35f);
+    }
+
+    static float Hash(int x, int z)
+    {
+        uint h = (uint)x * 0x8DA6B343u ^ (uint)z * 0xD8163841u;
+        h ^= h >> 13; h *= 0x5BD1E995u; h ^= h >> 15;
+        return (h & 0xFFFFFF) / 16777215f;
+    }
+
+    /// <summary>Glattes Wertrauschen 0..1 ohne Periode (Gitter gehasht).</summary>
+    public static float WertRauschen(float x, float z)
+    {
+        int ix = (int)MathF.Floor(x), iz = (int)MathF.Floor(z);
+        float fx = x - ix, fz = z - iz;
+        fx = fx * fx * (3 - 2 * fx); fz = fz * fz * (3 - 2 * fz);
+        float v0 = Hash(ix, iz) + (Hash(ix + 1, iz) - Hash(ix, iz)) * fx;
+        float v1 = Hash(ix, iz + 1) + (Hash(ix + 1, iz + 1) - Hash(ix, iz + 1)) * fx;
+        return v0 + (v1 - v0) * fz;
     }
 
     private void Build((int, int) k, int lod)

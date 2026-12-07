@@ -226,6 +226,9 @@ public partial class SpielVorschau : Node3D
         float r = F("gras_frei", _a.ContainsKey("raum") ? 8f : 0f);   // Radius um den Ursprung ohne Gras (z. B. für Bodenobjekte)
         // Waldbiome wie im Spiel (GrassField.Density): unter dem Kronendach fällt der größte Teil des Grases weg
         // wie GrassField.Density: Dichte je Biom (Welt-PR #17) × Kronendach im Wald
+        // Grenze für das Gras gleich verzahnt wie im Geländeshader (Zungen ±8..12 m), sonst wächst es an einer Linealkante
+        static float Verzahnung(float x, float z) =>
+            (GrassField.WertRauschen(x * 0.035f + 3.1f, z * 0.035f) - 0.5f) * 26f + (GrassField.WertRauschen(x * 0.11f, z * 0.11f + 7.7f) - 0.5f) * 8f;
         static float Wald(string b)
         {
             int bi = Array.IndexOf(new[] { "buchenwald", "aue", "bergwald", "brand", "tagebau", "hochgebirge", "oedland" }, b);
@@ -240,7 +243,7 @@ public partial class SpielVorschau : Node3D
                 float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;   // wie GrassField: kein Raster
                 if (px * px + pz * pz < r * r) continue;
                 float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
-                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px)))) continue;
+                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px + Verzahnung(px, pz))))) continue;
                 float sc = 0.7f + (float)rng.Next() * 0.6f;
                 xf.Add(new Transform3D(new Basis(Vector3.Up, (float)rng.Next() * MathF.Tau).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc)), new Vector3(px, -0.03f, pz)));
                 cd.Add(new Color((float)rng.Next(), Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1), 0, 0));

@@ -145,7 +145,7 @@ vec3 ziegel_lager(vec2 fp, vec3 basis, out float fuge) {
 	float fw = length(fwidth(fp));
 	float f = 1.0 - smoothstep(0.004, 0.006 + fw, dfu);
 	vec3 stein = basis * (0.8 + 0.35 * hash2(floor(sp)).x) * (0.85 + 0.3 * vnoise(fp * 40.0));
-	vec3 moertel = vec3(0.33, 0.32, 0.30) * (0.8 + 0.4 * vnoise(fp * 90.0));
+	vec3 moertel = vec3(0.20, 0.19, 0.175) * (0.8 + 0.4 * vnoise(fp * 90.0));
 	float reste = smoothstep(0.62, 0.8, vnoise(fp * 9.0 + 3.0)) * 0.7;
 	fuge = max(f, reste);
 	return mix(mix(stein, moertel, reste), moertel * 0.8, f);
