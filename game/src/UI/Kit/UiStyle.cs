@@ -90,6 +90,24 @@ public static class UiStyle
         return tex;
     }
 
+    /// <summary>Vorschaubild einer Blockform (assets/ui/formen/&lt;Key&gt;.webp, neutral in Beton gerendert) oder null.</summary>
+    public static Texture2D FormPic(string key)
+    {
+        if (string.IsNullOrEmpty(key)) return null;
+        string id = "form:" + key;
+        if (_pics.TryGetValue(id, out var t)) return t;
+        string path = $"res://assets/ui/formen/{key}.webp";
+        Texture2D tex = null;
+        if (ResourceLoader.Exists(path)) tex = GD.Load<Texture2D>(path);
+        if (tex == null && FileAccess.FileExists(path))
+        {
+            var img = Image.LoadFromFile(path);
+            if (img != null && !img.IsEmpty()) { img.GenerateMipmaps(); tex = ImageTexture.CreateFromImage(img); }
+        }
+        _pics[id] = tex;
+        return tex;
+    }
+
     private static Texture2D _hatch;
     /// <summary>Feine Schrägstreifen der Fächer (wie im Vorbild), 32 px, gekachelt.</summary>
     public static Texture2D Hatch

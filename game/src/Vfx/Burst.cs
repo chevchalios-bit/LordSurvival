@@ -29,7 +29,7 @@ public static class BurstLayers
         // Tropfen (Blut, Wasser): längliche Billboards entlang der Flugrichtung, leicht glänzend
         DropMesh = new QuadMesh
         {
-            Size = new Vector2(0.028f, 0.1f),
+            Size = new Vector2(0.034f, 0.1f),
             Material = new StandardMaterial3D
             {
                 VertexColorUseAsAlbedo = true, AlbedoTexture = VfxTextures.Drop, Roughness = 0.25f, Metallic = 0f,
@@ -57,11 +57,11 @@ public static class BurstLayers
 /// </summary>
 public partial class Burst : Node3D
 {
-    public const double Life = 1.8;
-    public const int MaxChunks = 24, MaxPuff = 14, MaxDrops = 40, MaxSparks = 32;
+    public const double Life = 3.0;
+    public const int MaxChunks = 24, MaxPuff = 14, MaxDrops = 64, MaxSparks = 32, MaxTrickle = 18;
 
-    private readonly GpuParticles3D _chunks, _puff, _drops, _sparks;
-    private readonly ParticleProcessMaterial _mc, _mp, _md, _ms;
+    private readonly GpuParticles3D _chunks, _puff, _drops, _sparks, _trickle;
+    private readonly ParticleProcessMaterial _mc, _mp, _md, _ms, _mt;
 
     public Burst()
     {
@@ -71,6 +71,12 @@ public partial class Burst : Node3D
         _puff = Layer(MaxPuff, 1.7f, BurstLayers.PuffMesh, out _mp, false);
         _drops = Layer(MaxDrops, 1.0f, BurstLayers.DropMesh, out _md, true);
         _sparks = Layer(MaxSparks, 0.45f, BurstLayers.SparkMesh, out _ms, true);
+        // Nachtropfen aus der Wunde: über 1,6 s verteilt, fallen fast senkrecht (dickes Blut)
+        _trickle = Layer(MaxTrickle, 1.6f, BurstLayers.DropMesh, out _mt, true);
+        _trickle.Explosiveness = 0f; _trickle.Randomness = 0.6f;
+        _mt.Gravity = new Vector3(0, -9.8f, 0); _mt.DampingMin = 0.1f; _mt.DampingMax = 0.3f;
+        _mt.ParticleFlagAlignY = true; _mt.EmissionSphereRadius = 0.06f;
+        _mt.CollisionMode = ParticleProcessMaterial.CollisionModeEnum.HideOnContact;
 
         _mc.Gravity = new Vector3(0, -9.8f, 0); _mc.DampingMin = 0.5f; _mc.DampingMax = 1.5f;
         _mc.AngularVelocityMin = -720; _mc.AngularVelocityMax = 720; _mc.ScaleMin = 0.5f; _mc.ScaleMax = 1.6f;
@@ -83,8 +89,8 @@ public partial class Burst : Node3D
         _mp.AlphaCurve = Curve(0f, 1f, 1f, 0f);
         _mp.AngleMin = 0; _mp.AngleMax = 360;
 
-        _md.Gravity = new Vector3(0, -9.8f, 0); _md.DampingMin = 0.2f; _md.DampingMax = 0.6f;
-        _md.ScaleMin = 0.4f; _md.ScaleMax = 1.4f;
+        _md.Gravity = new Vector3(0, -11f, 0); _md.DampingMin = 0.6f; _md.DampingMax = 1.4f;   // zäh: bremst in der Luft, fällt schwer
+        _md.ScaleMin = 0.5f; _md.ScaleMax = 1.8f;
         _md.ParticleFlagAlignY = true;
         _md.CollisionMode = ParticleProcessMaterial.CollisionModeEnum.HideOnContact;
 
@@ -131,6 +137,9 @@ public partial class Burst : Node3D
         Fire(_puff, _mp, spec.Puff * amountScale, spec.PuffColor, spec.Speed * 0.35f, spec.Spread * 1.3f, spec.Size);
         Fire(_drops, _md, spec.Drops * amountScale, spec.DropColor, spec.Speed, spec.Spread, spec.Size);
         Fire(_sparks, _ms, spec.Sparks * amountScale, new Color(1.6f, 1.1f, 0.6f), spec.Speed * 1.3f, spec.Spread, 1f);
+        // Nachtropfen zeigen immer nach unten, unabhängig von der Ausstoßrichtung
+        _mt.Direction = (Transform.Basis.Inverse() * Vector3.Down).Normalized();
+        Fire(_trickle, _mt, spec.Trickle * amountScale, spec.DropColor, 0.4f, 12f, spec.Size);
     }
 
     private static void Fire(GpuParticles3D p, ParticleProcessMaterial m, float ratio, Color col, float speed, float spread, float size)
@@ -145,5 +154,5 @@ public partial class Burst : Node3D
         p.Emitting = true;
     }
 
-    public int Capacity => MaxChunks + MaxPuff + MaxDrops + MaxSparks;
+    public int Capacity => MaxChunks + MaxPuff + MaxDrops + MaxSparks + MaxTrickle;
 }

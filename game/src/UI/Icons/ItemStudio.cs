@@ -11,11 +11,15 @@ namespace LordSurvival.UI.Icons;
 /// Baut jeden Gegenstand aus eigenen einfachen Modellen mit Fotoscan-Materialien, nimmt ihn in Dreiviertelansicht
 /// auf und speichert ein PNG mit durchsichtigem Hintergrund nach assets/ui/items/&lt;id&gt;.png.
 /// Aufruf (Forward+, in der Cloud über lavapipe: VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json … --rendering-driver vulkan):
-/// godot --path game scenes/ui_itembilder.tscn -- --tex &lt;materialien_1k&gt; [--aus &lt;ordner&gt;] [--nur id,id]. Doppelte Auflösung, verkleinert; Blöcke mit Höhenkarte.
+/// godot --path game scenes/ui_itembilder.tscn -- --tex &lt;materialien_1k&gt; [--aus &lt;ordner&gt;] [--nur id,id] [--gross]. Doppelte Auflösung, verkleinert; Blöcke mit Höhenkarte.
 /// </summary>
 public partial class ItemStudio : Node
 {
     private const int Size = 256;
+    private bool _gross;
+    /// <summary>--formen &lt;mat&gt;: je Blockform aus dem Katalog ein Vorschaubild (assets/ui/formen/&lt;Key&gt;.png, 128 px) fürs Formenmenü.</summary>
+    private string _formen;
+    private const int FormSize = 128;   // --gross: Nahaufnahme in doppelter Größe (512 px), nicht verkleinert
     private SubViewport _vp;
     private Camera3D _cam;
     private Node3D _root;
@@ -30,17 +34,20 @@ public partial class ItemStudio : Node
         {
             if (args[i] == "--tex") _tex = args[i + 1];
             if (args[i] == "--aus") _out = args[i + 1];
+            if (args[i] == "--gross") _gross = true;
+            if (args[i] == "--formen") _formen = args[i + 1];
             if (args[i] == "--nur") foreach (var s in args[i + 1].Split(',')) nur.Add(s);
         }
-        if (_out == "") _out = ProjectSettings.GlobalizePath("res://assets/ui/items");
+        if (_out == "") _out = ProjectSettings.GlobalizePath(_formen != null ? "res://assets/ui/formen" : "res://assets/ui/items");
         Directory.CreateDirectory(_out);
 
-        _vp = new SubViewport { Size = new Vector2I(Size * 2, Size * 2), TransparentBg = true, Msaa3D = Viewport.Msaa.Msaa8X, RenderTargetUpdateMode = SubViewport.UpdateMode.Always, OwnWorld3D = true };
+        int px = _formen != null ? FormSize : Size;
+        _vp = new SubViewport { Size = new Vector2I(px * 2, px * 2), TransparentBg = true, Msaa3D = Viewport.Msaa.Msaa8X, RenderTargetUpdateMode = SubViewport.UpdateMode.Always, OwnWorld3D = true };
         AddChild(_vp);
         var env = new Godot.Environment
         {
             BackgroundMode = Godot.Environment.BGMode.ClearColor,
-            Sky = new Sky { SkyMaterial = new ProceduralSkyMaterial { SkyTopColor = new Color("6d7f99"), SkyHorizonColor = new Color("b9c2cc"), GroundBottomColor = new Color("2a2825"), GroundHorizonColor = new Color("6b655c") } },
+            Sky = new Sky { SkyMaterial = new ProceduralSkyMaterial { SkyTopColor = new Color("6d7f99"), SkyHorizonColor = new Color("b9c2cc"), GroundBottomColor = new Color("57534d"), GroundHorizonColor = new Color("9a948a") } },
             AmbientLightSource = Godot.Environment.AmbientSource.Sky,
             ReflectedLightSource = Godot.Environment.ReflectionSource.Sky,
             AmbientLightEnergy = 0.45f,
@@ -55,12 +62,14 @@ public partial class ItemStudio : Node
         _cam = new Camera3D { Projection = Camera3D.ProjectionType.Orthogonal, Near = 0.01f, Far = 50f };
         _vp.AddChild(_cam);
 
+        ApplyDetail();
         var ids = new List<string>(Models.Keys);
-        foreach (var m in Blocks.Keys) foreach (var mat in BlockMats.Keys) ids.Add($"bau_{mat}_{m}");
+        if (_formen != null) { ids.Clear(); foreach (var k in Blocks.Keys) ids.Add($"bau_{_formen}_{k}"); GD.Print($"Bildstudio: {Blocks.Count} Formen im Katalog"); }   // Form füllt das Bild (QS 6.12.), Größe steht als Zahl im Menü
+        foreach (var m in System.Linq.Enumerable.Append(System.Linq.Enumerable.Take(Blocks.Keys, Blocks.LegacyCount), "satz")) foreach (var mat in BlockMats.Keys) ids.Add($"bau_{mat}_{m}");
         int n = 0;
         foreach (var id in ids)
         {
-            if (nur.Count > 0 && !nur.Contains(id)) continue;
+            if (nur.Count > 0 && !nur.Contains(id) && !(_formen != null && nur.Contains(id[($"bau_{_formen}_").Length..]))) continue;
             _root = new Node3D();
             _vp.AddChild(_root);
             if (id.StartsWith("bau_")) BuildBlock(id); else Models[id](this);
@@ -68,8 +77,9 @@ public partial class ItemStudio : Node
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             var img = _vp.GetTexture().GetImage();
-            img.Resize(Size, Size, Image.Interpolation.Lanczos);   // doppelt aufgenommen, verkleinert: saubere Kanten wie im Vorbild
-            img.SavePng(Path.Combine(_out, id + ".png"));
+            if (!_gross && _formen == null) img.Resize(Size, Size, Image.Interpolation.Lanczos);   // doppelt aufgenommen, verkleinert: saubere Kanten wie im Vorbild
+            if (_formen != null && !_gross) img.Resize(FormSize, FormSize, Image.Interpolation.Lanczos);
+            img.SavePng(Path.Combine(_out, (_formen != null ? id[($"bau_{_formen}_").Length..] : id) + ".png"));
             _root.QueueFree();
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             n++;
@@ -120,9 +130,9 @@ public partial class ItemStudio : Node
     // ---------- Materialien ----------
 
     /// <summary>Fotoscan-Material aus materialien_1k (albedo/normal_gl/orm), dreiseitig projiziert.</summary>
-    private Material Scan(string name, float scale, Color? tint = null, float metal = 0f, float rough = -1f, bool orm = true, bool tri = true)
+    private Material Scan(string name, float scale, Color? tint = null, float metal = 0f, float rough = -1f, bool orm = true, bool tri = true, bool relief = false)
     {
-        string key = $"{name}|{scale}|{tint}|{metal}|{rough}|{orm}|{tri}";
+        string key = $"{name}|{scale}|{tint}|{metal}|{rough}|{orm}|{tri}|{relief}";
         if (_mats.TryGetValue(key, out var m0)) return m0;
         var m = new OrmMaterial3D { Uv1Triplanar = tri, Uv1Scale = Vector3.One * scale, Uv1TriplanarSharpness = 4f };
         string dir = Path.Combine(_tex, name);
@@ -132,9 +142,16 @@ public partial class ItemStudio : Node
         var nm = Tex(Path.Combine(dir, "normal_gl.jpg"));
         if (nm != null) { m.NormalEnabled = true; m.NormalTexture = nm; m.NormalScale = 1.8f; }
         var ormTex = orm ? Tex(Path.Combine(dir, "orm.jpg")) : null;
+        // manche Scans haben eine sehr dunkle AO-Karte: dann ohne ORM (sonst wird die Fläche in Forward+ schwarz)
+        if (ormTex != null && ormTex.GetImage() is { } oi)
+        {
+            float ao = 0; int n = 0;
+            for (int y = 0; y < oi.GetHeight(); y += oi.GetHeight() / 16) for (int x = 0; x < oi.GetWidth(); x += oi.GetWidth() / 16) { ao += oi.GetPixel(x, y).R; n++; }
+            if (ao / n < 0.35f) ormTex = null;
+        }
         if (orm && ormTex != null) m.OrmTexture = ormTex;
         // Blöcke mit eigenen UVs: Höhenkarte als Relief (wie die Blockbilder im Vorbild)
-        var hm = tri ? null : Tex(Path.Combine(dir, "hoehe.jpg"));
+        var hm = relief ? Tex(Path.Combine(dir, "hoehe.jpg")) : null;
         if (hm != null) { m.HeightmapEnabled = true; m.HeightmapTexture = hm; m.HeightmapScale = 7f; m.HeightmapDeepParallax = true; m.HeightmapMinLayers = 16; m.HeightmapMaxLayers = 48; }
         m.Metallic = metal;
         if (rough >= 0) m.Roughness = rough;
@@ -275,7 +292,7 @@ public partial class ItemStudio : Node
 
     private static readonly Dictionary<string, (string scan, float metal, string tint)> BlockMats = new()
     {
-        ["holz"] = ("holz_flaked_wood_planks_tg2ldb2bw", 0f, "ffffff"),
+        ["holz"] = ("holz_wooden_planks_tiynbcjbw", 0f, "ffffff"),   // braunes Brettholz (QS 6.12.: rot gestrichen las sich als Ziegel)
         ["blech"] = ("metall_dirty_corrugated_metal_sheet_vcenefcew", 0.2f, "a9aba8"),
         ["beton"] = ("beton_raw_concrete_rlmuvjp0", 0f, "ffffff"),
         ["ziegel"] = ("ziegel_rough_brick_wall_vh2pddg", 0f, "ffffff"),
@@ -303,7 +320,7 @@ public partial class ItemStudio : Node
             st.SetNormal(n); st.SetUV(uv * 0.75f); st.AddVertex(v);
         }
         st.GenerateTangents();
-        var m = Scan(scan, 1f, new Color(tint) * (mat == "stahl" ? 3.4f : 1f), mat == "stahl" ? 0.8f : metal, mat == "stahl" ? 0.4f : -1f, mat != "stahl", false);
+        var m = Scan(scan, 1f, new Color(tint) * (mat == "stahl" ? 3.4f : 1f), mat == "stahl" ? 0.8f : metal, mat == "stahl" ? 0.4f : -1f, mat != "stahl", false, true);
         Add(st.Commit(), m, Vector3.Zero, new Vector3(0, 180, 0));
     }
 
@@ -353,7 +370,7 @@ public partial class ItemStudio : Node
         ["holz"] = s =>
         {
             var bark = s.Scan("holz_dirty_wooden_planks_slxoejhp", 6f, new Color("6b5440"));
-            var cut = s.Scan("holz_wooden_planks_uexjfagn", 6f, new Color("e0b98a"));
+            var cut = s.Scan("holz_wood_planks_throbglfw", 6f, new Color("e0b98a"));
             (float x, float y)[] at = { (-0.055f, 0.05f), (0.055f, 0.05f), (0, 0.135f) };
             foreach (var (x, y) in at)
             {
@@ -473,8 +490,8 @@ public partial class ItemStudio : Node
         },
         ["brett"] = s =>
         {
-            s.Box(new Vector3(0.6f, 0.024f, 0.12f), s.Scan("holz_wooden_planks_uexjfagn", 2.5f), new Vector3(0, 0.012f, 0), new Vector3(0, 30, 0));
-            s.Box(new Vector3(0.6f, 0.024f, 0.12f), s.Scan("holz_wooden_planks_uexjfagn", 2.5f), new Vector3(0.02f, 0.036f, 0.03f), new Vector3(0, 26, 0));
+            s.Box(new Vector3(0.6f, 0.024f, 0.12f), s.Scan("holz_wood_planks_throbglfw", 2.5f, new Color("e6c8a0")), new Vector3(0, 0.012f, 0), new Vector3(0, 30, 0));
+            s.Box(new Vector3(0.6f, 0.024f, 0.12f), s.Scan("holz_wood_planks_throbglfw", 2.5f, new Color("e6c8a0")), new Vector3(0.02f, 0.036f, 0.03f), new Vector3(0, 26, 0));
         },
         ["blech"] = s => s.Box(new Vector3(0.45f, 0.012f, 0.3f), s.Scan("metall_dirty_corrugated_metal_sheet_vcenefcew", 2.5f, new Color("a9aba8"), 0.2f), new Vector3(0, 0.006f, 0), new Vector3(0, 20, 0)),
         ["holzkohle"] = s =>

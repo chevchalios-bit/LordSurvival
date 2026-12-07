@@ -123,14 +123,14 @@ public static class WaffenTest
 
     private static (bool, string) BeltTest()
     {
+        // Seit Spiel 0.41: Auswahl über Player.Held (Gürtel/„Ausrüsten“), Werte aus data/waffen.json; Spiel und WeaponRig nutzen beide Craft.WeaponOf(inv, held)
         var inv = new Actors.Inventory();
         inv.Add("rohr", 1); inv.Add("axt", 1);
         string legacy = Actors.Craft.WeaponOf(inv);
-        string held = "axt";
-        inv.HeldItem = () => held;
-        bool axe = Actors.Craft.WeaponOf(inv) == "axt" && Math.Abs(Actors.Craft.BaseDamage("axt") - WeaponDefs.Get("axt").Schaden) < 0.01f;
-        held = null;
-        bool fist = Actors.Craft.WeaponOf(inv) == null && Math.Abs(Actors.Craft.Damage(inv) - WeaponDefs.Get("faust").Schaden) < 0.01f;
-        return (legacy == "rohr" && axe && fist, $"ohne Spielfigur {legacy}, Gürtel Axt {Actors.Craft.BaseDamage("axt")}, leer = Fäuste {Actors.Craft.Damage(inv)}");
+        bool axe = Actors.Craft.WeaponOf(inv, "axt") == "axt" && Math.Abs(Actors.Craft.Damage(inv, "axt") / inv.Effect("axt") - WeaponDefs.Get("axt").Schaden) < 0.01f;
+        bool list = Actors.Craft.IsWeapon("axt") && !Actors.Craft.IsWeapon("faust") && Array.IndexOf(Actors.Craft.Weapons, "machete") > Array.IndexOf(Actors.Craft.Weapons, "keule");
+        var leer = new Actors.Inventory();
+        bool fist = Actors.Craft.WeaponOf(leer, null) == null && Math.Abs(Actors.Craft.Damage(leer, null) - WeaponDefs.Get("faust").Schaden) < 0.01f;
+        return (legacy == "rohr" && axe && list && fist, $"ohne Auswahl {legacy}, Hand Axt {Actors.Craft.BaseDamage("axt")}, Gürtelliste {Actors.Craft.Weapons.Length} Einträge, leer = Fäuste {Actors.Craft.Damage(leer, null)}");
     }
 }

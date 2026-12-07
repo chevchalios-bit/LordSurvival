@@ -139,9 +139,16 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             float d2 = dx * dx + dz * dz;
             if (d2 > 200f * 200f) continue;
             var vd = _vat.Variants[k.Tint % nv];
-            bool falling = k.Age < vd.FallTime;
-            int ci = _vat.ClipOf(vd, falling ? "umfallen" : "liegen");
-            Put(k.Tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, k.X, k.Y, k.Z, k.Heading, k.Scale * vd.Norm, ci, falling ? k.Age : (k.Age - vd.FallTime) * 0.5f, ((k.Tint * 37) & 255) / 255f, k.Gore);
+            // Liegepose je Leiche aus Lage und Farbe gewählt (stabil über Bilder), Lord-Fund 6.12.: nicht alle gleich steif
+            string fallClip = "umfallen", lieClip = "liegen"; float fallT = vd.FallTime;
+            if (vd.Poses.Count > 0)
+            {
+                var (pose, ft) = vd.Poses[(int)(((uint)(int)(k.X * 7.31f) ^ (uint)(int)(k.Z * 3.17f) ^ k.Tint) % (uint)vd.Poses.Count)];
+                fallClip = $"umfallen_{pose}"; lieClip = $"liegen_{pose}"; fallT = ft;
+            }
+            bool falling = k.Age < fallT;
+            int ci = _vat.ClipOf(vd, falling ? fallClip : lieClip);
+            Put(k.Tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, k.X, k.Y, k.Z, k.Heading, k.Scale * vd.Norm, ci, falling ? k.Age : (k.Age - fallT) * 0.5f, ((k.Tint * 37) & 255) / 255f, k.Gore);
             CorpsesDrawn++;
         }
         VisibleCount = total; FarCount = far;

@@ -17,9 +17,6 @@ public sealed class Durable
 /// <summary>Inventar mit Masse je Stapel und Tragfähigkeit (Kapitel 06, UL-Profil: Masse statt Plätze).</summary>
 public sealed class Inventory
 {
-    /// <summary>Waffen-Rolle W1: liefert die Waffe in der Hand (aktiver Gürtelplatz). Null = alte Regel "beste im Rucksack".</summary>
-    public Func<string> HeldItem;
-
     public static readonly Dictionary<string, ItemDef> Defs = new()
     {
         ["konserve"] = new("konserve", "Konserve", 0.45f, "Hunger +35"),
@@ -57,6 +54,7 @@ public sealed class Inventory
         ["chemiestation"] = new("chemiestation", "Chemiestation (Bausatz)", 12.0f, "im Rucksack aufstellen"),
         ["betonmischer"] = new("betonmischer", "Betonmischer (Bausatz)", 20.0f, "im Rucksack aufstellen"),
         ["schlafsack"] = new("schlafsack", "Schlafsack", 1.8f, "auslegen: Bettplatz für den Wiedereinstieg"),
+        ["lagerkiste"] = new("lagerkiste", "Lagerkiste (Bausatz)", 6.0f, "aufstellen: 30 Plätze zum Einlagern"),
         ["kochtopf"] = new("kochtopf", "Kochtopf", 1.2f, "Zubehör für das Lagerfeuer"),
         ["stein"] = new("stein", "Stein", 1.2f, "Rohstoff aus dem Boden (Spitzhacke)"),
         ["lehm"] = new("lehm", "Lehm", 1.0f, "Rohstoff aus dem Boden (Schaufel)"),
@@ -94,13 +92,19 @@ public sealed class Inventory
     {
         var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f), ("putz", "Putzmauerwerk", 7f), ("stahl", "Stahl", 12f), ("stahlbeton", "Stahlbeton", 10f) };
         foreach (var (key, name, mass) in mats)
-            for (int sh = 0; sh < LordSurvival.World.Blocks.Keys.Length; sh++)
+            for (int sh = 0; sh < LordSurvival.World.Blocks.LegacyCount; sh++)
             {
                 string id = $"bau_{key}_{LordSurvival.World.Blocks.Keys[sh]}";
                 if (Defs.ContainsKey(id)) continue;
                 string shapeName = LordSurvival.World.Blocks.Names[sh];
                 Defs[id] = new ItemDef(id, $"{shapeName} ({name})", MathF.Round(mass * LordSurvival.World.Blocks.Share[sh] * 10f) / 10f, "Bauteil, setzen mit B");
             }
+        // Formbausatz (M2-27b): ein Satz = ¼ Würfel, Form beim Setzen im Formenmenü wählen
+        foreach (var (key, name, mass) in mats)
+        {
+            string id = $"bau_{key}_satz";
+            if (!Defs.ContainsKey(id)) Defs[id] = new ItemDef(id, $"Formbausatz {name}", MathF.Round(mass * 0.25f * 10f) / 10f, $"Baustoff für alle {LordSurvival.World.Blocks.Count} Blockformen; Form beim Bauen wählen (V oder mittlere Maustaste)");
+        }
     }
 
     public static bool IsDurable(string id) => Durability.ContainsKey(id);

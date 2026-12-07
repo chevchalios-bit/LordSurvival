@@ -5,7 +5,7 @@ using Godot;
 
 namespace LordSurvival.Actors;
 
-public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz }
+public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste }
 
 /// <summary>Rezept (Kapitel 08): Zutaten, Station, Arbeitszeit in Spielminuten, Ergebnis, nötiges Wissen.</summary>
 public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein", string Tool = null);
@@ -55,7 +55,7 @@ public static class Craft
             ("stahlbeton", "Stahlbeton", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("schrott", 3), ("naegel", 2) }, 55),
         };
         foreach (var m in mats)
-            for (int sh = 0; sh < LordSurvival.World.Blocks.Keys.Length; sh++)
+            for (int sh = 0; sh < LordSurvival.World.Blocks.LegacyCount; sh++)
             {
                 if (m.key is "holz" or "blech" or "beton" && sh <= 2) continue;   // Block, Boden, Wand aus Holz/Blech/Beton stehen oben
                 float share = LordSurvival.World.Blocks.Share[sh];
@@ -63,6 +63,12 @@ public static class Craft
                 string id = $"bau_{m.key}_{LordSurvival.World.Blocks.Keys[sh]}";
                 yield return new(id, Inventory.Defs[id].Name, m.st, input, (id, 1), MathF.Round(m.minutes * MathF.Max(0.4f, share)), null, "Bauteile");
             }
+        // Formbausätze: gleicher Einsatz wie ein Block, ergibt 4 Sätze (je ¼ Würfel)
+        foreach (var m in mats)
+        {
+            string id = $"bau_{m.key}_satz";
+            yield return new(id, $"Formbausatz {m.name} (4 Stück)", m.st, m.block, (id, 4), m.minutes, null, "Bauteile");
+        }
     }
 
     private static Recipe[] BaseRecipes() => new Recipe[]
@@ -73,6 +79,7 @@ public static class Craft
         new("keule", "Holzkeule", StationKind.Hand, new[] { ("holz", 2) }, ("keule", 1), 15, null, "Waffen"),
         new("schlafsack", "Schlafsack", StationKind.Hand, new[] { ("stoff", 6) }, ("schlafsack", 1), 15, null, "Stationen"),
         new("lagerfeuer", "Lagerfeuer (Bausatz)", StationKind.Hand, new[] { ("holz", 4), ("stein", 3) }, ("lagerfeuer", 1), 20, null, "Stationen"),
+        new("lagerkiste", "Lagerkiste (Bausatz)", StationKind.Hand, new[] { ("holz", 8) }, ("lagerkiste", 1), 30, null, "Stationen"),   // Board V9
         new("werkbank", "Werkbank (Bausatz)", StationKind.Hand, new[] { ("holz", 10), ("schrott", 6) }, ("werkbank", 1), 60, null, "Stationen"),
         // Lagerfeuer (Holz ist zugleich Brennstoff)
         new("abkochen_teich", "Teichwasser abkochen", StationKind.Lagerfeuer, new[] { ("teichwasser", 1) }, ("wasser", 1), 25, null, "Versorgung", "kochtopf"),
@@ -121,6 +128,7 @@ public static class Craft
     {
         ["lagerfeuer"] = StationKind.Lagerfeuer, ["werkbank"] = StationKind.Werkbank, ["schmiede"] = StationKind.Schmiede,
         ["chemiestation"] = StationKind.Chemie, ["betonmischer"] = StationKind.Betonmischer, ["schlafsack"] = StationKind.Schlafplatz,
+        ["lagerkiste"] = StationKind.Lagerkiste,
     };
     public static string KitOf(StationKind k) => Kits.First(x => x.Value == k).Key;
 
@@ -145,7 +153,7 @@ public static class Craft
     };
 
     public static Recipe Get(string id) => All.First(r => r.Id == id);
-    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", _ => "Betonmischer" };
+    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", _ => "Betonmischer" };
 
     /// <summary>Fehlende Voraussetzungen als Text, null wenn herstellbar.</summary>
     public static string Missing(Recipe r, Inventory inv, HashSet<string> known, int count = 1, StationState st = null)
@@ -274,13 +282,20 @@ public static class Craft
     /// <summary>Qualität hergestellter Werkzeuge und Waffen je Station: Hand notdürftig, Werkbank einfach, Schmiede ordentlich.</summary>
     public static int QualityOf(StationKind k) => k switch { StationKind.Hand => 1, StationKind.Schmiede => 3, _ => 2 };
 
-    /// <summary>Waffe in der Hand (Waffen-Rolle W1): mit Spielfigur die Waffe im aktiven Gürtelplatz, sonst wie bisher
-    /// die beste mitgeführte Nahkampfwaffe; null = Fäuste.</summary>
-    public static string WeaponOf(Inventory inv) => inv.HeldItem != null ? inv.HeldItem()
-        : inv.Count("machete") > 0 ? "machete" : inv.Count("rohr") > 0 ? "rohr" : inv.Count("keule") > 0 ? "keule" : null;
+    /// <summary>Beste mitgeführte Nahkampfwaffe oder null (Faust).</summary>
+    public static string WeaponOf(Inventory inv) => inv.Count("machete") > 0 ? "machete" : inv.Count("rohr") > 0 ? "rohr" : inv.Count("keule") > 0 ? "keule" : null;
+    /// <summary>Waffen und Werkzeuge für die Hand aus data/waffen.json, schwächste zuerst (Gürtel v18 12a, Waffen-Rolle W1).</summary>
+    public static string[] Weapons => _weapons ??= System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(
+        System.Linq.Enumerable.OrderBy(System.Linq.Enumerable.Where(LordSurvival.Weapons.WeaponDefs.All.Values, d => d.Id != "faust" && Inventory.Defs.ContainsKey(d.Id)), d => d.Schaden), d => d.Id));
+    private static string[] _weapons;
+    /// <summary>Waffen, die man in die Hand nimmt: alle Einträge aus data/waffen.json außer den Fäusten (Waffen-Rolle W1, Gürtel v18 12a).</summary>
+    public static bool IsWeapon(string id) => id != null && id != "faust" && LordSurvival.Weapons.WeaponDefs.Has(id);
+    /// <summary>Waffe in der Hand: gewählte Waffe (aktiver Gürtelplatz oder „Ausrüsten“), sonst wie bisher die beste mitgeführte.</summary>
+    public static string WeaponOf(Inventory inv, string held) => IsWeapon(held) && inv.Count(held) > 0 ? held : WeaponOf(inv);
     /// <summary>Grundschaden aus data/waffen.json (Waffen-Rolle W1).</summary>
-    public static float BaseDamage(string w) => Weapons.WeaponDefs.Get(w ?? "faust").Schaden;
+    public static float BaseDamage(string w) => LordSurvival.Weapons.WeaponDefs.Get(w ?? "faust").Schaden;
     public static float Damage(Inventory inv) { var w = WeaponOf(inv); return BaseDamage(w) * (w == null ? 1f : inv.Effect(w)); }
+    public static float Damage(Inventory inv, string held) { var w = WeaponOf(inv, held); return BaseDamage(w) * (w == null ? 1f : inv.Effect(w)); }
 
     /// <summary>Wartung an der Werkbank (UL-Werkstatt): Zustand wieder voll. Kosten: Holz für die Keule, sonst Schrott.</summary>
     public static (string id, int n) MaintainCost(string id) => id == "keule" ? ("holz", 1) : ("schrott", id == "vorschlaghammer" ? 3 : 2);
