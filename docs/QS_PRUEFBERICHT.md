@@ -98,3 +98,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 08:02 UTC: POI R3 gesamt GESPERRT, 6 P1: Durchsicht Kiosk (Bau), leeres gut erhaltenes Haus nicht fluchtartig verlassen (Bild+Bau), schwarzes Glas, Zapfsäule schwarzer Kasten, weiße Pfostenpunkte (alter TA-Stand) (Bild), Tür 0,75 M-37 (Maßstab).
 - 7.12. 08:10 UTC: Leistungsprüfer Liste P: grj5i0/PR #11 (TA 568ccae) P1 – Blutmond Hoch p99 8,67 ms (main 3,82), 3.121 Bilder über Budget; --grafik-max Ø 66,7 FPS, p99 40,3 ms, GPU 14,9 ms (L8 weit verfehlt). Einzelschalter/Abhilfe beim TA. main L2–L6 p99 erreicht, 0 s unter 143; offen GC LP-5/6.
 - 7.12. 08:16 UTC: main 0d5e41f2 = Merge e7244472 + PR #25 0d707792 (technisch, 10f Bild offen), Baum sauber – geprüft OK.
+- 7.12. 08:16 UTC: Code-QS PR #18 7c8b59c GESPERRT (132/132): P1 nicht auf #17/2.6, Test alte Welten ohne 2.5/2.6; P2 Liste P Erzeugung +10 % (5,2 s), P2 Glas fällt auf Beton-Bruch zurück.
