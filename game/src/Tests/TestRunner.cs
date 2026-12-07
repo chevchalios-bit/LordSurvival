@@ -3053,6 +3053,16 @@ public static partial class TestRunner
         int zi = sim.Spawn(hw.Center.X, hw.Center.Y, rnd);
         sim.House[zi] = (short)hw.HouseId;
         var outside = hw.Openings.First(o => o.Door).Outside + hw.Openings.First(o => o.Door).Out * 6;
+        // Spieler auf freiem Boden vor der Tür (Hofstellen: Nachbargebäude kann näher als 6 m stehen)
+        for (float dist = 6; dist <= 16 && w.Obstacles.Inside(outside.X, outside.Y, 0.3f); dist += 0.5f)
+        {
+            var od = hw.Openings.First(o => o.Door);
+            foreach (var side in new[] { 0f, 2f, -2f, 4f, -4f, 6f, -6f, 8f, -8f })
+            {
+                var c2 = od.Outside + od.Out * dist + new Vector2(-od.Out.Y, od.Out.X) * side;
+                if (!w.Obstacles.Inside(c2.X, c2.Y, 0.3f)) { outside = c2; break; }
+            }
+        }
         sense.House = -1; sense.Pos = new Vector3(outside.X, w.Height(outside.X, outside.Y), outside.Y);
         bool left = false;
         for (int t = 0; t < 120 * 30 && !left; t++) { sim.Update(1f / 120f, sense, rnd); left = sim.House[zi] < 0 && sim.Attacks.Count > 0; }

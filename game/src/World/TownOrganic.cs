@@ -77,19 +77,20 @@ public sealed partial class WorldGen
                 if (cut > 0)
                 {
                     var dir = (rd.Points[cut - 1] - s.Pos).Normalized();
-                    rd.Points.RemoveRange(cut, rd.Points.Count - cut); rd.Heights.RemoveRange(cut, rd.Heights.Count - cut);
                     var q = s.Pos + dir * ringR;
+                    rd.Points.RemoveRange(cut, rd.Points.Count - cut); rd.Heights.RemoveRange(cut, rd.Heights.Count - cut);
                     rd.Points.Add(q); rd.Heights.Add(Height(q.X, q.Y));
                 }
                 if (atStart) { rd.Points.Reverse(); rd.Heights.Reverse(); }
                 streets.Add(rd);
             }
+            foreach (var rd in approaches) GradeIntoTown(rd, s);
             var ring = new List<Vector2>();
             for (int k = 0; k <= 28; k++) { float a = k / 28f * MathF.Tau; ring.Add(s.Pos + new Vector2(MathF.Cos(a), MathF.Sin(a)) * ringR); }
             streets.Add(AddStreetPath(s, ring, 7f, "Kreisverkehr"));
             Roundabouts.Add(new Roundabout { Town = s, Center = s.Pos, Radius = ringR, Island = ringR - 5f });
         }
-        else streets.AddRange(approaches);
+        else { streets.AddRange(approaches); foreach (var rd in approaches) GradeIntoTown(rd, s); }
         // Seitenstraßen in Generationen: von bestehenden Straßen abzweigen, dem Gelände folgen
         float spacing = city ? 76f : 70f;   // zwei Grundstückstiefen plus Straße
         for (int gen = 0; gen < (city ? 4 : 3); gen++)
@@ -193,6 +194,21 @@ public sealed partial class WorldGen
                 if (q.DistanceTo(p) < bd) { bd = q.DistanceTo(p); best = q; }
             }
         return best;
+    }
+
+    /// <summary>Wie TrimApproaches (bis 3.0): Ortsende auf Geländehöhe, Steigung rückwärts auf das Klassenmaß begrenzen.</summary>
+    private void GradeIntoTown(Road rd, Settlement s)
+    {
+        bool atStart = rd.Points[0].DistanceTo(s.Pos) < rd.Points[^1].DistanceTo(s.Pos);
+        if (atStart) { rd.Points.Reverse(); rd.Heights.Reverse(); }
+        float g = MaxGrade(rd.Class) * 0.97f;
+        rd.Heights[^1] = Height(rd.Points[^1].X, rd.Points[^1].Y);
+        for (int k = rd.Points.Count - 2; k >= 0; k--)
+        {
+            float d = rd.Points[k].DistanceTo(rd.Points[k + 1]) * g;
+            rd.Heights[k] = Math.Clamp(rd.Heights[k], rd.Heights[k + 1] - d, rd.Heights[k + 1] + d);
+        }
+        if (atStart) { rd.Points.Reverse(); rd.Heights.Reverse(); }
     }
 
     private Road AddStreetPath(Settlement s, List<Vector2> pts, float width, string kind)
@@ -428,6 +444,8 @@ public sealed partial class WorldGen
         var inside = (Func<Vector2, bool>)(p => p.DistanceTo(s.Pos) < s.Radius * 0.92f);
         var near = Roads.Where(rd => rd.Points.Any(q => q.DistanceTo(s.Pos) < s.Radius)).ToList();
         var path = Trace(s, s.Pos + dir * 6f, dir, s.Radius * 0.85f, near, inside, r, 0.7f, 0);
-        if (path.Count > 3) AddStreetPath(s, path, 5f, "Dorfstraße");
+        float len = 0; for (int k = 1; k < path.Count; k++) len += path[k].DistanceTo(path[k - 1]);
+        if (path.Count > 3 && len > s.Radius * 0.5f) AddStreetPath(s, path, 5f, "Dorfstraße");
+        else AddStreet(s, s.Pos + dir * 6f, s.Pos + dir * s.Radius * 0.85f, 5f);   // Gelände lässt keinen Bogen zu: gerade wie bisher
     }
 }
