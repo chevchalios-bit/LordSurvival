@@ -25,9 +25,16 @@ for act in sorted(clips, key=lambda x: x.name):
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', export_animation_mode='NLA_TRACKS', export_anim_slide_to_zero=True,
                           export_force_sampling=True, export_frame_step=1, export_optimize_animation_size=False, export_materials='NONE')
 alle = {}
+# Gerechnet (gekennzeichnet): Treffermarke früher, wenn der schnellste Punkt der Quelle für Spielgegner zu tief liegt
+TREFFER_GESETZT = {'ego_schwung_beidhaendig': (40, 'Quelle trifft Holz am Boden (Griff 35° unter Blick, außerhalb 27,5° halbem Bildwinkel). '
+                   'Marke auf Bild 40 gesetzt: Griff 15° unter Blick (mit vm_versatz 0/+0,14/-0,04), Auge-Griff 0,52 m, Spitze 11,7 m/s, Axtkopf 0,35 m weiter vorn auf Brust-/Kopfhöhe.')}
 for bl in BLS:
     for j in glob.glob(bl.replace('.blend', '_*.json')):
         J = json.load(open(j))
+        if J['clip'] in TREFFER_GESETZT:
+            nb, grund = TREFFER_GESETZT[J['clip']]
+            J['treffer_quelle_s'] = J['treffer_s']; J['treffer_bild'] = nb; J['treffer_s'] = round(nb / J['fps'], 3)
+            J['treffer_gerechnet'] = grund
         v = J['spitze_m_s']; fps = J['fps']; tb = J['treffer_bild']; n = len(v)
         an = next((i for i in range(1, n) if v[i] > 0.5), 0)
         dz = next((i for i in range(tb + 1, n) if v[i] < 0.3 * max(v)), n - 1)

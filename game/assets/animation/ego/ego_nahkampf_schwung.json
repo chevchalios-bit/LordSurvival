@@ -2537,8 +2537,8 @@
    "quell_fps": 120.00047922325778,
    "fps": 60,
    "dauer_s": 0.95,
-   "treffer_s": 0.683,
-   "treffer_bild": 41,
+   "treffer_s": 0.667,
+   "treffer_bild": 40,
    "ruecklauf_ab_bild": 49,
    "handgelenk_ruhewinkel_figur_grad": {
     "r": 12.0,
@@ -5443,10 +5443,12 @@
      "handgelenk_grad_netto_l": 11.5
     }
    ],
+   "treffer_quelle_s": 0.683,
+   "treffer_gerechnet": "Quelle trifft Holz am Boden (Griff 35° unter Blick, außerhalb 27,5° halbem Bildwinkel). Marke auf Bild 40 gesetzt: Griff 15° unter Blick (mit vm_versatz 0/+0,14/-0,04), Auge-Griff 0,52 m, Spitze 11,7 m/s, Axtkopf 0,35 m weiter vorn auf Brust-/Kopfhöhe.",
    "phasen_s": {
     "ruhe": 0.0,
     "ausholen_beginn": 0.017,
-    "treffer": 0.683,
+    "treffer": 0.667,
     "durchziehen_ende": 0.733,
     "ruecklauf_ende": 0.95,
     "clip_ende": 0.95
