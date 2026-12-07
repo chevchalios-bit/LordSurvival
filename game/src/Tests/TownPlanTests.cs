@@ -36,7 +36,7 @@ public static partial class TestRunner
                     if (ps[i].Use == LotUse.Wohnen)
                     {
                         var b = ps[i].Building;
-                        homes++; if (b.Garage) garages++;
+                        homes++; if (b.GarageSide >= 0) garages++;
                         // Front des Grundstücks an der Straße
                         var o = b.DoorSide switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
                         var r = ps[i].Rect;
@@ -191,7 +191,7 @@ public static partial class TestRunner
             };
             Fill(b.Footprint, col);
             Frame(b.Footprint, new Color(0.1f, 0.1f, 0.1f));
-            if (b.Garage && b.DriveSide >= 0) { var g = WorldGen.GarageRect(b, b.DriveSide); Fill(g, new Color(0.35f, 0.35f, 0.35f)); Frame(g, new Color(0.1f, 0.1f, 0.1f)); }
+            if (b.GarageSide >= 0) { var g = b.GarageRect; Fill(g, new Color(0.35f, 0.35f, 0.35f)); Frame(g, new Color(0.1f, 0.1f, 0.1f)); }
             var door = b.Openings.FirstOrDefault(x => x.Door);
             if (door.Door) Fill(new Rect2(door.Pos - new Vector2(0.75f, 0.75f), new Vector2(1.5f, 1.5f)), new Color(1f, 0.95f, 0.2f));
         }
@@ -222,5 +222,5 @@ public static partial class TestRunner
         Check("Alte Welten bleiben gleich: ls-gen-3.0 (Straßen, Gebäude, Gelände) unverändert durch das Stadtbild 3.1", h == OldHash30Towns && w.Parcels.Count == 0 && w.FenceCells.Count == 0,
             $"3.0: {h:X16} (Soll {OldHash30Towns:X16}), Grundstücke {w.Parcels.Count}, Zaunzellen {w.FenceCells.Count}");
     }
-    const ulong OldHash30Towns = 0xE4D38ADFA8CE175FUL;   // Stand POI-Branch e954e9d
+    const ulong OldHash30Towns = 0xE9EC79D48C3CFE92UL;   // Stand POI-Branch 0adab28 (Garagen in 3.0)
 }

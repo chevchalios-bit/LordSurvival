@@ -47,7 +47,7 @@ public sealed class TownSquare
 /// Stadtbild (Stadtplaner, ab ls-gen-3.1): Ortsgrundriss nach Gelände statt Kreisraster, Viertel mit sinnvoller Nachbarschaft
 /// (Markt mit Kirche im Zentrum, Supermarkt mit Parkplatz, Werkstätten und Tankstelle an der Durchgangsstraße, Gewerbe an der
 /// Hauptzufahrt, Höfe am Rand), Grundstücke mit Garten, Zaun, Einfahrt und – nicht überall – Garage.
-/// Gebäudeformen baut der POI-Designer im Grundstück (Building.Lot, DriveSide, Garage). Ältere Generatorversionen bleiben unverändert.
+/// Gebäudeformen baut der POI-Designer im Grundstück (Building.Lot, GarageSide). Ältere Generatorversionen bleiben unverändert.
 /// </summary>
 public sealed partial class WorldGen
 {
@@ -353,14 +353,15 @@ public sealed partial class WorldGen
         // Einfahrtsseite: links oder rechts vom Haus (in Lot-Koordinaten a=0 ist die kleinere x- bzw. z-Seite)
         bool driveLow = r.Chance(0.5);
         float gw = garage ? 4f : 0f;
-        float a = garage ? (driveLow ? 1f + gw : (lotW - w - gw - 1f) / 2) : (lotW - w) / 2;
-        if (garage && !driveLow) a = lotW - 1f - gw - w;
-        var rect = InLot(lot, side, setback, a, w, d);
+        if (garage) d = MathF.Max(d, MathF.Min(9f, lotD - 9f));
+        if (garage && d < 8f) { garage = false; gw = 0; }
+        // Garage liegt im Bauplatz (PoiPlan.Articulate schneidet sie an GarageSide ab, PoiBlocks.Garage baut sie, vorne bündig)
+        float a = garage ? (driveLow ? 1f : lotW - 1f - gw - w) : (lotW - w) / 2;
+        var rect = InLot(lot, side, setback, a, w + gw, d);
         var b = PlaceRect(s, BuildingKind.House, rect, r.Chance(0.45) ? 6.2f : 3.3f, r, District.Wohnen, true, side);
         if (b == null) return null;
         var p = AddParcel(s, b, lot, LotUse.Wohnen);
-        b.DriveSide = alongX ? (driveLow ? 3 : 1) : (driveLow ? 0 : 2);
-        b.Garage = garage;
+        if (garage) b.GarageSide = alongX ? (driveLow ? 3 : 1) : (driveLow ? 0 : 2);
         p.Front = r.Chance(village ? 0.45 : 0.35) ? null : r.Chance(0.5) ? FenceKind.Jaegerzaun : FenceKind.Lattenzaun;
         p.Back = village ? (r.Chance(0.5) ? FenceKind.Lattenzaun : FenceKind.Maschendraht) : (r.Chance(0.55) ? FenceKind.Maschendraht : FenceKind.Bretterzaun);
         p.OpenBack = r.Chance(0.15);   // offene Gärten ohne Zaun hinten und seitlich
@@ -508,7 +509,6 @@ public sealed partial class WorldGen
                 break;
             }
         }
-        double garage = s.Type switch { SettlementType.Village => 0.3, SettlementType.Hamlet => 0.2, _ => 0.15 };
         for (int bi = 0; bi < s.Buildings.Count; bi++)
         {
             var b = s.Buildings[bi];
@@ -531,7 +531,6 @@ public sealed partial class WorldGen
                     else break;
                 }
             bool home = b.Kind is BuildingKind.House or BuildingKind.Farmhouse;
-            if (home && r.Chance(garage)) TryGarage(s, b);
             // Nebengebäude nur dazunehmen, wenn das gemeinsame Rechteck niemanden schneidet
             if (extra.Count > 0)
             {
@@ -551,34 +550,27 @@ public sealed partial class WorldGen
         }
     }
 
-    private void TryGarage(Settlement s, Building b)
+    /// <summary>Garagen außerhalb der Städte (vor PlanBlockPois): an einer Seitenwand neben der Front, nicht zur Straße und nicht an jedem Haus.</summary>
+    private void PlanGarages31()
     {
-        bool alongX = b.DoorSide is 0 or 2;
-        foreach (int ds in alongX ? new[] { 1, 3 } : new[] { 0, 2 })
+        foreach (var s in Settlements)
         {
-            var g = GarageRect(b, ds);
-            if (s.Buildings.Any(o => o != b && o.Plot.Grow(1f).Intersects(g))) continue;
-            if (Parcels.Any(p => p.Town == s && p.Rect.Intersects(g))) continue;
-            if (RectOnRoad(g, 1.0f) || Squares.Any(q => q.Town == s && q.Rect.Intersects(g))) continue;
-            b.Garage = true; b.DriveSide = ds;
-            return;
+            if (s.Type is SettlementType.Town or SettlementType.City) continue;
+            var r = new Rng(Rng.Mix(SeedHash, (ulong)s.Id + 0x6A7A6E));
+            double chance = s.Type switch { SettlementType.Village => 0.32, SettlementType.Hamlet => 0.22, _ => 0.15 };
+            foreach (var b in s.Buildings)
+            {
+                if (b.Kind is not (BuildingKind.House or BuildingKind.Farmhouse) || !r.Chance(chance)) continue;
+                bool alongX = b.DoorSide is 0 or 2;
+                foreach (int gs in r.Chance(0.5) ? (alongX ? new[] { 1, 3 } : new[] { 0, 2 }) : (alongX ? new[] { 3, 1 } : new[] { 2, 0 }))
+                {
+                    var o = SideOut(gs);
+                    var probe = new Rect2(b.Center + o * ((gs is 1 or 3 ? b.Size.X : b.Size.Y) / 2 + 2f) - new Vector2(2, 2), new Vector2(4, 4));
+                    if (RectOnRoad(probe, 0.5f)) continue;   // Garagentor nie direkt zur Fahrbahn der Seite
+                    b.GarageSide = gs; break;
+                }
+            }
         }
-    }
-
-    /// <summary>Garagenplatz 4 m breit, 6 m tief neben dem Haus an der Einfahrtsseite, vorne bündig mit der Hausfront.</summary>
-    public static Rect2 GarageRect(Building b, int driveSide)
-    {
-        var fp = b.BodyPlot;
-        const float gw = 4f, gd = 6f;
-        float fx = b.DoorSide switch { 1 => fp.End.X - gd, 3 => fp.Position.X, _ => 0 };
-        float fz = b.DoorSide switch { 2 => fp.End.Y - gd, 0 => fp.Position.Y, _ => 0 };
-        return driveSide switch
-        {
-            1 => new Rect2(fp.End.X, fz, gw, gd),
-            3 => new Rect2(fp.Position.X - gw, fz, gw, gd),
-            2 => new Rect2(fx, fp.End.Y, gd, gw),
-            _ => new Rect2(fx, fp.Position.Y - gw, gd, gw),
-        };
     }
 
     /// <summary>Grundstück um ein Gebäude wachsen lassen: vorne bis 0,5 m vor die Straße, hinten und seitlich bis Höchstmaß, nie in Nachbarn.</summary>
@@ -717,7 +709,7 @@ public sealed partial class WorldGen
                 // Rand weich: äußerste Stützpunkte halb angleichen, innen eben
                 bool edge = i == i0 || i == i1 || j == j0 || j == j1;
                 _h[k] = edge ? (_h[k] + q.Y) / 2 : q.Y;
-                _road[k] = (byte)(edge ? Math.Max((int)_road[k], 160) : 255);
+                _road[k] = (byte)Math.Max((int)_road[k], edge ? 160 : 250);   // Pflaster: knapp unter Fahrbahn-Asphalt (ohne Verschleißabschnitt)
             }
     }
 
@@ -742,9 +734,9 @@ public sealed partial class WorldGen
             var across = new Vector2(MathF.Abs(outward.Y), MathF.Abs(outward.X));
             Rect2 Strip(Vector2 c, float hw) => new Rect2(c - across * hw, Vector2.Zero).Expand(c + across * hw + outward * 40f);
             gaps.Add(Strip(doorPos, 1.0f));
-            if (b.Garage && b.DriveSide >= 0)
+            if (b.GarageSide >= 0)
             {
-                var g = GarageRect(b, b.DriveSide);
+                var g = b.GarageRect;
                 var gc = g.GetCenter();
                 gaps.Add(Strip(gc, 2.2f));
             }
@@ -810,7 +802,7 @@ public sealed partial class WorldGen
 
     private static bool InFrontYard(Building b, Vector2 c)
     {
-        var fp = b.BodyPlot;
+        var fp = b.Plot;
         return b.DoorSide switch { 0 => c.Y < fp.Position.Y, 2 => c.Y > fp.End.Y, 3 => c.X < fp.Position.X, _ => c.X > fp.End.X };
     }
 
@@ -833,7 +825,7 @@ public sealed partial class WorldGen
     /// <summary>Bericht für das Generatorprotokoll.</summary>
     private void WriteTownPlanReport()
     {
-        int homes = Parcels.Count(p => p.Use == LotUse.Wohnen), gar = Parcels.Count(p => p.Use == LotUse.Wohnen && p.Building.Garage);
+        int homes = Parcels.Count(p => p.Use == LotUse.Wohnen), gar = Parcels.Count(p => p.Use == LotUse.Wohnen && p.Building.GarageSide >= 0);
         Log.AppendLine($"Stadtbild (ls-gen-3.1): {Parcels.Count} Grundstücke ({homes} Wohnen, {gar} mit Garage), {FenceCells.Count} Zaunzellen, Plätze: "
             + string.Join(", ", Squares.GroupBy(q => q.Kind).Select(g => $"{g.Key} {g.Count()}")));
     }

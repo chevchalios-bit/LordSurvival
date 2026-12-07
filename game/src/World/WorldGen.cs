@@ -31,10 +31,26 @@ public sealed class Building
     /// <summary>ls-gen-3.0, gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda vor der Tür (Zellen tief, 0 = keine)
     /// und Anbau mit Pultdach an einer Giebelseite (Seite wie DoorSide, −1 = keiner). Beide liegen im ursprünglichen Bauplatz.</summary>
     public int Porch, AnnexSide = -1;
-    /// <summary>Grundfläche samt Veranda (mit Stufe), Anbau und – ab ls-gen-3.1 – Garage: für den Geländeabtrag.</summary>
-    public Rect2 Plot => Garage && DriveSide >= 0 ? BodyPlot.Merge(WorldGen.GarageRect(this, DriveSide)) : BodyPlot;
-    /// <summary>Grundfläche samt Veranda und Anbau, ohne Garage (die Garage liegt daneben, siehe WorldGen.GarageRect).</summary>
-    public Rect2 BodyPlot
+    /// <summary>Garage an einem Giebelende (Seite wie DoorSide, −1 = keine; Lord 7.12.: an manchen Häusern). Stadtplaner setzt sie ab ls-gen-3.1 je Grundstück.</summary>
+    public int GarageSide = -1;
+    /// <summary>Garagenfläche (ls-gen-3.0, PoiBlocks.Garage): 6 m entlang der Seitenwand GarageSide ab der Hausfront (Türseite;
+    /// liegt die Tür gegenüber, ab der Ecke mit kleinerer Koordinate), 4 m nach außen. Leer ohne Garage.</summary>
+    public Rect2 GarageRect
+    {
+        get
+        {
+            if (GarageSide < 0) return new Rect2();
+            var fp = Footprint;
+            bool uX = GarageSide is 0 or 2;
+            bool front = DoorSide != GarageSide && DoorSide != (GarageSide + 2) % 4;
+            float lo = uX ? fp.Position.X : fp.Position.Y, hi = uX ? fp.End.X : fp.End.Y;
+            float u0 = front && (DoorSide is 1 or 2) ? hi - 6 : lo;
+            float b0 = GarageSide switch { 0 => fp.Position.Y - 4, 2 => fp.End.Y, 1 => fp.End.X, _ => fp.Position.X - 4 };
+            return uX ? new Rect2(u0, b0, 6, 4) : new Rect2(b0, u0, 4, 6);
+        }
+    }
+    /// <summary>Grundfläche samt Veranda (mit Stufe) und Anbau: für den Geländeabtrag.</summary>
+    public Rect2 Plot
     {
         get
         {
@@ -49,13 +65,11 @@ public sealed class Building
             };
             if (Porch > 0) fp = Ext(fp, DoorSide, Porch);
             if (AnnexSide >= 0) fp = Ext(fp, AnnexSide, 3);
+            if (GarageSide >= 0) fp = Ext(fp, GarageSide, 4);
             return fp;
         }
     }
     public District District;   // Bezirk im Ort (Ortsaufbau)
-    /// <summary>Stadtbild ab ls-gen-3.1: Garage (4 × 6 m neben dem Haus, vorne bündig, siehe WorldGen.GarageRect) und Seite der Einfahrt (−1 = keine).</summary>
-    public bool Garage;
-    public int DriveSide = -1;
     public Rect2 Footprint => new(Center - Size * 0.5f, Size);
     // Öffnungen (Kapitel 10: Zombies betreten Häuser), vom Generator festgelegt
     public float DoorOffset;                  // Versatz der Tür entlang der Wand
@@ -532,6 +546,7 @@ public sealed partial class WorldGen
         BuildBridges();
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
+        if (TownPlan31) PlanGarages31();   // Stadtbild: Garagen in Dörfern und Einzellagen (Städte: TownLayout31)
         if (BlockHouses) PlanBlockPois();   // ls-gen-3.0: Gebäude im 1-m-Raster, Tankstellen, Zustände (Master v18 01d/04d)
         if (TownPlan31) foreach (var s in Settlements) if (s.Type is not (SettlementType.Town or SettlementType.City)) VillageParcels31(s, new Rng(Rng.Mix(SeedHash, (ulong)s.Id + 0x9A7CE1)));   // Stadtbild: Grundstücke
         foreach (var s in Settlements)

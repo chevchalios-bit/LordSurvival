@@ -39,7 +39,7 @@ public sealed partial class WorldGen
                 if (b.Kind == BuildingKind.GasStation) ShapeGasStation(b);
                 SnapToGrid(b);
                 if (!PoiBlocks.Handles(b.Kind)) continue;
-                Articulate(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)));
+                Articulate(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)), TownPlan31);
                 b.State = RollState(s, b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x5747E)));
                 b.Ruined = b.State == PoiState.Ruine;
                 if (b.Kind is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation) b.Height = PoiBlocks.StoreyCells;   // erste Version: ein Geschoss
@@ -47,9 +47,9 @@ public sealed partial class WorldGen
     }
 
     /// <summary>Gegliederter Baukörper nach Art des Vorbilds (Lord 7.12.: „keine viereckigen Schuhkartons“, docs/POI.md):
-    /// Veranda (2 Zellen) vor der Haustür und Anbau mit Pultdach (3 Zellen) an einer Giebelseite. Beides wird vom Bauplatz abgezogen,
+    /// Veranda (2 Zellen) vor der Haustür, Garage (4 Zellen) oder Anbau mit Pultdach (3 Zellen) an einer Seite ohne Haustür. Beides wird vom Bauplatz abgezogen,
     /// das Hauptgebäude rückt also nach innen; Abstände zu Nachbarn und Straßen bleiben wie geplant.</summary>
-    private static void Articulate(Building b, Rng r)
+    private static void Articulate(Building b, Rng r, bool planned = false)
     {
         if (b.Kind is not (BuildingKind.House or BuildingKind.Hut)) return;
         static void Cut(Building b, int side, int n)
@@ -63,17 +63,23 @@ public sealed partial class WorldGen
         int depth = (int)MathF.Round(doorZ ? b.Size.Y : b.Size.X);
         if (b.Kind == BuildingKind.Hut) { if (depth >= 6 && r.Chance(0.6)) { b.Porch = 1; Cut(b, b.DoorSide, 1); } return; }
         if (depth >= 8 && r.Chance(0.75)) { b.Porch = 2; Cut(b, b.DoorSide, 2); }
-        // Anbau an einem Giebelende (First liegt über der langen Seite); nur wenn der First dabei nicht kippt
-        float sx = b.Size.X, sz = b.Size.Y;
-        bool ridgeZ = sx <= sz;
-        int lng = (int)MathF.Round(ridgeZ ? sz : sx), sht = (int)MathF.Round(ridgeZ ? sx : sz);
-        if (lng - 3 <= sht || sht < 6 || !r.Chance(0.6)) return;
-        int[] ends = ridgeZ ? new[] { 0, 2 } : new[] { 3, 1 };
-        var free = ends.Where(e => e != b.DoorSide && !(b.Garage && e == b.DriveSide)).ToArray();   // Stadtbild 3.1: nicht an die Garagenseite
-        if (free.Length == 0) return;
-        int side = free[r.Int(0, free.Length)];
-        b.AnnexSide = side;
-        Cut(b, side, 3);
+        // Garage (nicht an jedem Haus, Lord 7.12.) oder Anbau an einer Seite ohne Haustür; Hauptbau bleibt mindestens 6 × 6 m (Möbel)
+        int Wall(int sd) => (int)MathF.Round(sd is 0 or 2 ? b.Size.X : b.Size.Y);
+        int Depth(int sd) => (int)MathF.Round(sd is 0 or 2 ? b.Size.Y : b.Size.X);
+        bool garage = r.Chance(0.4);
+        if (planned) garage = b.GarageSide >= 0;   // ab ls-gen-3.1 vergibt der Stadtplaner die Garage je Grundstück
+        if (garage && b.GarageSide >= 0)
+        {
+            int gs = b.GarageSide; b.GarageSide = -1;
+            if (gs != b.DoorSide && Wall(gs) >= 6 && Depth(gs) - 4 >= 6) { b.GarageSide = gs; Cut(b, gs, 4); }
+            return;
+        }
+        int need = garage ? 4 : 3;
+        var sides = new[] { 0, 1, 2, 3 }.Where(sd => sd != b.DoorSide && Wall(sd) >= (garage ? 6 : 5) && Depth(sd) - need >= 6 && Wall(sd) >= 6).ToArray();
+        if (sides.Length == 0 || (!garage && !r.Chance(0.6))) return;
+        int side = sides[r.Int(0, sides.Length)];
+        if (garage) b.GarageSide = side; else b.AnnexSide = side;
+        Cut(b, side, need);
     }
 
     /// <summary>Tankstelle: das Grundstück wird zu Verkaufsraum (hinten) und Vordach mit Zapfsäulen (zur Tür hin).</summary>

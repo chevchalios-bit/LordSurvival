@@ -291,6 +291,40 @@ public partial class Main : Node3D
             }
             GetTree().Quit(); return;
         }
+        // Stadtbild (Stadtplaner, ls-gen-3.1): je Stadt und Dorf Luftbild, Markt, Wohnstraße mit Zäunen und Garagen
+        if (OS.GetCmdlineUserArgs().Contains("--nur-stadtbild"))
+        {
+            var picks = _w.Settlements.Where(x => x.Type == SettlementType.Town).Take(1).Concat(_w.Settlements.Where(x => x.Type == SettlementType.Village && _w.Squares.Any(q => q.Town == x)).Take(1)).ToList();
+            foreach (var s in picks)
+            {
+                string tag = $"stadt_{welt}_{s.Type}";
+                var c = s.Pos;
+                await Shot($"{tag}_luftbild", c + new Vector2(-s.Radius * 0.9f, s.Radius * 0.9f), s.Radius * 0.75f, c, -0.62f, hour: 13);
+                await Shot($"{tag}_luftbild_steil", c + new Vector2(-30f, 40f), 150f, c, -1.25f, hour: 13);
+                var sq = _w.Squares.FirstOrDefault(q => q.Town == s && q.Kind is SquareKind.Marktplatz or SquareKind.Dorfplatz);
+                if (sq != null)
+                {
+                    var ch = s.Buildings.Where(b => b.Kind == BuildingKind.Church).OrderBy(b => b.Center.DistanceTo(sq.Rect.GetCenter())).FirstOrDefault();
+                    var look = ch?.Center ?? sq.Rect.GetCenter() + new Vector2(30, 0);
+                    var eye = sq.Rect.GetCenter() - (look - sq.Rect.GetCenter()).Normalized() * (sq.Rect.Size.X * 0.45f);
+                    await Shot($"{tag}_platz", eye, 1.7f, look, 0.05f, hour: 10.5);
+                }
+                // Wohnstraße: Haus mit Garage und Vorgartenzaun, Blick schräg entlang der Straße
+                var home = _w.Parcels.Where(p => p.Town == s && p.Use == LotUse.Wohnen && p.Building.GarageSide >= 0 && p.Front != null).OrderBy(p => p.Building.Center.DistanceTo(c)).FirstOrDefault()
+                    ?? _w.Parcels.Where(p => p.Town == s && p.Use == LotUse.Wohnen).OrderBy(p => p.Building.Center.DistanceTo(c)).FirstOrDefault();
+                if (home != null)
+                {
+                    var b = home.Building;
+                    var o = b.DoorSide switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
+                    var along = new Vector2(o.Y, -o.X);
+                    var front = home.Rect.GetCenter() + o * ((b.DoorSide is 0 or 2 ? home.Rect.Size.Y : home.Rect.Size.X) / 2 + 3f);
+                    await Shot($"{tag}_wohnstrasse", front + along * 18f + o * 1f, 1.7f, b.Center - along * 4f, -0.02f, hour: 15);
+                    await Shot($"{tag}_vorgarten", front + o * 1.5f, 1.7f, b.Center, -0.05f, hour: 15);
+                    await Shot($"{tag}_garten_oben", b.Center + o * 14f + along * 10f, 9f, b.Center - o * 6f, -0.55f, hour: 15);
+                }
+            }
+            GetTree().Quit(); return;
+        }
         // Neue Oberfläche im Spiel (UI-PR #3, Master v18 12a): Spielanzeige, Rucksack, Werkbank, Karte, Pausenmenü
         if (OS.GetCmdlineUserArgs().Contains("--nur-ui"))
         {

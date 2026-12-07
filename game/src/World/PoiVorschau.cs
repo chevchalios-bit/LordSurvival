@@ -29,6 +29,7 @@ public partial class PoiVorschau : Node3D
         var kind = Enum.Parse<BuildingKind>(spec[0]);
         var state = spec.Length > 1 ? Enum.Parse<PoiState>(spec[1]) : PoiState.Intakt;
         string seed = spec.Length > 2 ? spec[2] : "LORD-16";
+        bool anbau = System.Environment.GetEnvironmentVariable("LS_POI_FORM") == "anbau";   // Haus mit Anbau statt Garage zeigen
         WorldGen w = null; (Settlement s, Building b, int i) pick = default;
         foreach (var sd in new[] { seed, "LORD-16", "E5", "F6", "G7", "H8", "K9" }.Distinct())
         {
@@ -36,7 +37,8 @@ public partial class PoiVorschau : Node3D
             var ww = w;
             pick = w.Settlements.OrderBy(s => s.Type == SettlementType.City ? 1 : 0).ThenBy(s => s.Id)
                 .SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
-                .FirstOrDefault(x => x.b.Kind == kind && x.b.State == state && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i));
+                .Where(x => x.b.Kind == kind && x.b.State == state && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
+                .OrderByDescending(x => (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? (anbau ? 8 : 2) : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 16 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen
             if (pick.b != null) { seed = sd; break; }
         }
         if (pick.b == null) { GD.PrintErr($"PoiVorschau: kein {kind} {state}"); return; }
@@ -83,7 +85,8 @@ public partial class PoiVorschau : Node3D
                 root.AddChild(Figur(mid, p.Yg - Sockel));
             }
             var sz = pick.b.Footprint.Size; bool quer = MathF.Abs(door.Out.X) > 0.5f;
-            GD.Print($"PoiVorschau Maße: breit {(quer ? sz.Y : sz.X)} tief {(quer ? sz.X : sz.Y)}");
+            var pl = pick.b.Plot.Size;
+            GD.Print($"PoiVorschau Maße: breit {(quer ? sz.Y : sz.X)} tief {(quer ? sz.X : sz.Y)}, mit Veranda/Anbau breit {(quer ? pl.Y : pl.X)} tief {(quer ? pl.X : pl.Y)}, Mitte versetzt {(pick.b.Plot.GetCenter() - c).Rotated(MathF.Atan2(door.Out.X, door.Out.Y))}, Veranda {pick.b.Porch}, Anbau {pick.b.AnnexSide}, Garage {pick.b.GarageSide}");
         }
         else root.Position = new Vector3(-lot.GetCenter().X, -p.Yg + Sockel, -lot.GetCenter().Y);   // Boden knapp über der Vorschau-Ebene
         if (p.Cells.Count > 0)
