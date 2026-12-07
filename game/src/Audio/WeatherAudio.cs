@@ -88,7 +88,9 @@ public partial class WeatherAudio : Node
         return (float)(u < near * 0.4 ? 300 + u * 1500 : u < near ? 1000 + u * 3000 : 3000 + u * 6000);
     }
 
-    public override void _Process(double delta)
+    public override void _Process(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); ProcessGemessen(delta); LordSurvival.Core.SysTime.Klang(sysT0); }
+
+    private void ProcessGemessen(double delta)
     {
         _time += delta;
         if (_bedKeys.Count < Outdoor.Length + Inside.Length)
