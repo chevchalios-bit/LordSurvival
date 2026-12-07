@@ -164,9 +164,11 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-31 | erledigt / P2 | M4 Modular als Kurzlauf-AR geführt (Upper 0,182, Lauf vor Upper 0,185, Magazin 0,140); P2 Benennung eher 8,5″ als 7,5″ (Laufverlängerung ≈25 mm im Upper). | Waffen-Umwandlung |
 | M-32 | erledigt | FAL (Gesamt −0,6 %, Höhe 0,220, Lauf-Näherung nicht bewertet), MP5A5 „Schaft (Mod-Stellung)“. | Waffen-Umwandlung |
 | M-33 | erledigt / P2 | Mossberg 590 18,5″ ×0,9212: Abzug–Mündung 0,660/0,651 (+1,4 %), gesamt +3,5 %; Schaft_Standard = „Mod-Schaft (lang, LOP ≈14,9″)“ (+7,4 %), P2 Echtschaft. | Waffen-Umwandlung |
-| M-34 | P2 | POI-Fassadenbilder poi-v1-r2: Maßstabsfigur steht vor dem Sockel statt in der Fassadenebene (wirkt ≈15 % zu groß); Maße selbst ok. | POI-Designer |
+| M-34 | erledigt (poi-v1-r3, Stand 7c8b59c: Figur an der Tür in der Fassadenebene) | POI-Fassadenbilder poi-v1-r2: Maßstabsfigur steht vor dem Sockel statt in der Fassadenebene (wirkt ≈15 % zu groß); Maße selbst ok. | POI-Designer |
 | M-35 | erledigt (0adab28: Rand 2,23 m, Test je Vordachzelle ≥2,20) | POI Runde 3 (g9tovz e954e9db): Veranda-Pultdach lichte Höhe am Rand 2,00 m über dem Zugang zur Haustür (Richtwert Traufkante über Wegen/Türen ≥2,20 m, 3.2). Vorschlag: Platten außen ab 2,25 m (z. B. Plate(2,5)/(5,8) statt (0,4)/(4,8)). Anbau-Traufe 3,0 m, Geländer 0,95 m, Fenster 1,0/2,0 m ok. | POI-Designer |
 | M-36 | erledigt (7c8b59c1: immer 6 lang, Tor zur Front, 5,75 m Fahrlänge, Test) | POI-Garage (g9tovz 87935f2d/0adab28, PoiBlocks.Wing): Fahrtrichtung zu kurz für ein Auto. Tor in der Außenwand: 4 Zellen tief ≈3,25 m licht; Tor in der Hausfront mit Länge 5: ≈4,25 m licht. Soll: Einfahrtslänge ≥6 Zellen (≈5,25 m licht, Pkw 4,5–5 m, Vorbild Polizeiauto 5 Blöcke), Breite ≥3 m licht. Tor 3×2 m ok, Traufe 3,0 ok. | POI-Designer |
+| M-37 | P1 | POI v1 r3 (7c8b59c): Haustür, Anbautür lichte Breite 0,75 m zwischen ¼-Wänden (QS_CHECK Liste M). Soll ≥0,80 m (3.2). Vorschlag: Laibung je Seite ≤0,10 m oder Tür-Laibungsteil statt ¼-Wand an der Öffnung. | POI-Designer |
+| M-38 | P2 | POI-Garagentor 3 × 2,0 m; Tabelle 3.2 nennt Garagentor 3 × 3 bis 5 × 3 (Vorbild). Bei Freigabe M-36 übersehen. Soll: Tor ≥2,5 m hoch oder Ober-QS legt 2,0–2,2 m (Pkw) als zulässig fest. | POI-Designer, Ober-QS |
 
 ## 6. Werkzeug
 
