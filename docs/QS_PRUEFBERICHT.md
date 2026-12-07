@@ -36,3 +36,4 @@ Assets: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, fab_stati
 Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchgeometrie, B41-5 Bruch-Optik s4 (Beton/Holz/Blech), PERF-03 29,8 ms, M-27 Werkbank 2 Felder, UEBERGABE nachziehen (Speicherformat 3 seit #20, Klang vorhanden). Bruch-Geometrie 0.42 gesperrt (schwebender Holzbrocken, Voxelstufen Stahlbeton, Renderer muss Forward+ sein).
 
 ## Verlauf ab 7.12. 05:45
+- 7.12. ~05:50 Aufräumer-Bitten erledigt: Bericht geteilt (Archiv bis 05:45), Speicherblatt Ober-QS gekürzt (2,6 KB). PR #24 Aufräumen (5ab957b, nur Doku) ENDFREIGABE: 79 UEBERGABE-Zeilen wörtlich in docs/archiv/UEBERGABE_verlauf.md, BOARD M2-11 verschoben, Master v16/v17 archiviert, README → v18; Code-QS FREI. Merge nur 5ab957b durch Spiel-Thread. P2 UEBERGABE: Speicherformat 3, „kein Klang“ streichen (an Spiel-Thread).
