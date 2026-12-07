@@ -114,7 +114,7 @@ public static class Vending
                     var m = new VendingMachine
                     {
                         Id = w.Vending.Count, Settlement = si, Kind = kind,
-                        Pos = new Vector3(p.X, MathF.Max(w.Height(p.X, p.Y), b.BaseY), p.Y), Yaw = MathF.Atan2(dd.X, dd.Y),
+                        Pos = new Vector3(p.X, w.TownPlan31 && b.BaseY - w.Height(p.X, p.Y) > 0.5f ? w.Height(p.X, p.Y) : MathF.Max(w.Height(p.X, p.Y), b.BaseY), p.Y),   // ab 3.1 am Hang: steht vor dem Sockel auf dem Gelände Yaw = MathF.Atan2(dd.X, dd.Y),
                     };
                     m.Initial = Roll(kind, r);
                     w.Vending.Add(m);
