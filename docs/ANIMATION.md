@@ -55,3 +55,26 @@ Innen-Test: 7 Strahlen, Mehrheit 4 (offene Teilnetze der Waffe zählen sonst fal
 - Kamerawackeln der Vorlage ist nicht übernommen, das macht WeaponRig.
 - Rechtes Handgelenk bleibt gerade (höchstens 12°), indem die ganze Waffe samt Händen je Bild leicht verschoben wird: `waffen_versatz_godot_je_bild` in `ego_makarov_clips.json` (Kameraraum Godot, Meter).
 - Linkes Handgelenk beim Nachladen bis 56° (Handballen drückt das Magazin ein, Hand am Verschluss); Ellbogen-Schwenk bringt dort nichts, Bewertung durch QS.
+
+## A3 Spielerkörper (Stand 7.12., Plan)
+
+Lord 7.12. 06:58: Waffen vorerst ohne Priorität (A1 geparkt, Board ANI-A1). Jetzt kommen Zombies, Spieler und Nahkampf dran.
+
+Ausgangslage: Figur v2.1 (`lordsurvival/assets/spieler/v2_1/spieler.glb`, 1,80 m) mit 31 Quaternius-Clips (CC0, 30 fps). Im Spiel gibt es noch keinen sichtbaren Spielerkörper.
+
+Erste Messung: Fußtempo im Bodenkontakt (Werkzeug `fuss.py`, Ballknochen, Median). Das ist vorläufig, die Abnahme läuft mit Tafeln.
+
+| Clip | Fußtempo der Vorlage | Spieltempo | Abspielfaktor (Spiel ÷ Vorlage) |
+|---|---|---|---|
+| gehen | ≈1,4 m/s | 4,4 m/s (gehen) | 3,1, zu schnell: Füße würden rutschen |
+| laufen | Messung unsicher (nur 3 Kontaktbilder) | 4,4 m/s | erst mit Tafel klären |
+| sprinten | nicht messbar (2 Kontaktbilder) | 7,2 m/s | erst mit Tafel klären |
+| ducken_gehen | ≈0,9–1,2 m/s | 2,2 m/s | ≈2, zu schnell |
+
+Folgerung: Das Spieltempo „gehen“ mit 4,4 m/s ist eher Joggen. Der Körperclip für 4,4 m/s ist deshalb `laufen`, nicht `gehen`. Für Ducken braucht es entweder einen schnelleren Duckgang-Clip oder einen Abspielfaktor bis höchstens 1,3 (sonst rutschen die Füße sichtbar, Grenze ≤5 %).
+
+Reihenfolge:
+1. Fortbewegung abnehmen: Tafel je Clip (8 Phasen, vorn/seitlich) und Fußrutschen ≤5 % beim Spieltempo; fehlende Richtungen (seitwärts, rückwärts) aus Gratisquellen.
+2. Ich-Körper: Kopf aus, Schatten an. Oberkörper ab `spine_02` folgt der Ego-Pose, Beine dem Bewegungsclip. Blick nach unten zeigt Beine und Füße ohne Loch im Hals oder Kragen (Durchsicht-Prüfung).
+3. Sitzen (Stuhl/Sessel/Sofa/Bank/Hocker) nach `World/Seating.cs`.
+4. Übergabe an den Spiel-Thread: Clipnamen, Tempo-Tabelle, Überblendzeiten.
