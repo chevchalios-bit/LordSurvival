@@ -1,0 +1,221 @@
+{
+ "alle_ok": false,
+ "clips": {
+  "halten": {
+   "ok": true,
+   "gelenk_ueber20_bilder": {},
+   "handgelenk_max_grad": {
+    "r": 10,
+    "l": 19
+   },
+   "zeigefinger_abzug_max_mm": 0.5,
+   "eindringen_max_mm": 0,
+   "bilder_mit_eindringen": 0,
+   "beispiele": [],
+   "alle": []
+  },
+  "nachladen_schnell": {
+   "ok": false,
+   "gelenk_ueber20_bilder": {
+    "l": [
+     60,
+     74,
+     133
+    ]
+   },
+   "handgelenk_max_grad": {
+    "r": 18,
+    "l": 45
+   },
+   "zeigefinger_abzug_max_mm": 1.0,
+   "eindringen_max_mm": 0.6,
+   "bilder_mit_eindringen": 7,
+   "beispiele": [
+    [
+     69,
+     "hand_l",
+     0.6
+    ],
+    [
+     70,
+     "hand_l",
+     0.6
+    ],
+    [
+     71,
+     "hand_l",
+     0.5
+    ],
+    [
+     76,
+     "hand_l",
+     0.5
+    ],
+    [
+     87,
+     "ring_02_l",
+     0.5
+    ],
+    [
+     99,
+     "pinky_02_l",
+     0.5
+    ],
+    [
+     100,
+     "pinky_03_l",
+     0.6
+    ]
+   ],
+   "alle": [
+    [
+     69,
+     "hand_l",
+     0.6
+    ],
+    [
+     70,
+     "hand_l",
+     0.6
+    ],
+    [
+     71,
+     "hand_l",
+     0.5
+    ],
+    [
+     76,
+     "hand_l",
+     0.5
+    ],
+    [
+     87,
+     "ring_02_l",
+     0.5
+    ],
+    [
+     99,
+     "pinky_02_l",
+     0.5
+    ],
+    [
+     100,
+     "pinky_03_l",
+     0.6
+    ]
+   ]
+  },
+  "nachladen_leer": {
+   "ok": false,
+   "gelenk_ueber20_bilder": {
+    "r": [
+     18,
+     30,
+     162
+    ],
+    "l": [
+     92,
+     74,
+     173
+    ]
+   },
+   "handgelenk_max_grad": {
+    "r": 21,
+    "l": 45
+   },
+   "zeigefinger_abzug_max_mm": 1.0,
+   "eindringen_max_mm": 0.6,
+   "bilder_mit_eindringen": 6,
+   "beispiele": [
+    [
+     69,
+     "hand_l",
+     0.6
+    ],
+    [
+     70,
+     "hand_l",
+     0.6
+    ],
+    [
+     71,
+     "hand_l",
+     0.5
+    ],
+    [
+     76,
+     "hand_l",
+     0.5
+    ],
+    [
+     128,
+     "ring_02_r",
+     0.5
+    ],
+    [
+     139,
+     "index_03_l",
+     0.5
+    ]
+   ],
+   "alle": [
+    [
+     69,
+     "hand_l",
+     0.6
+    ],
+    [
+     70,
+     "hand_l",
+     0.6
+    ],
+    [
+     71,
+     "hand_l",
+     0.5
+    ],
+    [
+     76,
+     "hand_l",
+     0.5
+    ],
+    [
+     128,
+     "ring_02_r",
+     0.5
+    ],
+    [
+     139,
+     "index_03_l",
+     0.5
+    ]
+   ]
+  },
+  "schuss": {
+   "ok": true,
+   "gelenk_ueber20_bilder": {},
+   "handgelenk_max_grad": {
+    "r": 18,
+    "l": 19
+   },
+   "zeigefinger_abzug_max_mm": 0.8,
+   "eindringen_max_mm": 0,
+   "bilder_mit_eindringen": 0,
+   "beispiele": [],
+   "alle": []
+  },
+  "gehen": {
+   "ok": true,
+   "gelenk_ueber20_bilder": {},
+   "handgelenk_max_grad": {
+    "r": 11,
+    "l": 19
+   },
+   "zeigefinger_abzug_max_mm": 0.5,
+   "eindringen_max_mm": 0,
+   "bilder_mit_eindringen": 0,
+   "beispiele": [],
+   "alle": []
+  }
+ }
+}
