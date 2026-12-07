@@ -77,10 +77,10 @@
  "zielen": {
   "zoom_fov": null
  },
- "skaliert": 1.0,
+ "skaliert": 0.892,
  "echtlaenge_m": 0.978,
  "laenge_mod_m": 1.096,
- "hinweis_skala": "870 Express Tactical 18,5\" nach Gedaechtnis ~978 mm (38,5\"), Modell 1096 mm = +12 %: ueber 10 %, NICHT skaliert, Variante/Lauflaenge klaeren (Massstab-Waechter)",
+ "hinweis_skala": "Massstab-Waechter 7.12. (M-28): Faktor 0,892 (978/1096); danach gesamt 978 (0 %), Schaftlaenge 342 (−3,9 %), Abzug-Muendung 637 zu 622 (+2,4 %). Laufmuendung 23,1 zu ~21 mm (P2: Korn/Schiene vermutlich mitgemessen)",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,
@@ -18096,9 +18096,9 @@
      "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
      "pos": "-0.0010,-0.0083,0.5174",
      "pos_godot": [
-      -0.001,
-      -0.0083,
-      -0.5174
+      -0.00089,
+      -0.0074,
+      -0.46152
      ]
     },
     {
@@ -18108,9 +18108,9 @@
      "pos": "-0.0010,-0.0083,0.5174",
      "active": "false",
      "pos_godot": [
-      -0.001,
-      -0.0083,
-      -0.5174
+      -0.00089,
+      -0.0074,
+      -0.46152
      ]
     }
    ]

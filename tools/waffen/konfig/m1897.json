@@ -321,9 +321,9 @@
  "fremdmarken": "Winchester; Resident Evil Village (Capcom) als Modellherkunft",
  "materialwerte": {},
  "hinweis_marker": "Trench Gun ohne Kimme: Zielrille hinten auf dem Gehaeuse (0,065-0,072), Perlkorn vorn (0,0665), aus Hoehenprofil",
- "skala": 1.0,
+ "skala": 0.881,
  "echtlaenge_m": 0.997,
  "laenge_mod_m": 1.132,
- "hinweis_skala": "M1897 Trench Gun 20\"-Lauf ~997 mm (39,25\", Gedaechtnis), Modell 1132 mm = +13,5 %: ueber 10 %, NICHT skaliert, klaeren",
- "drei_mass": "M1897 Trench Gun 20\"-Lauf ~997 mm (39,25\", Gedaechtnis), Modell 1132 mm = +13,5 %: ueber 10 %, NICHT skaliert, klaeren. Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen."
+ "hinweis_skala": "Massstab-Waechter 7.12. (M-28): Faktor 0,881 (997/1132); danach gesamt 997, Schaftlaenge 357 (+4 %), Abzug-Muendung 640 zu ~654 (−2 %). P2: Bezug aus dem Gedaechtnis, Quelle nachreichen",
+ "drei_mass": "Winchester M1897 Trench Gun (Bezug aus dem Gedaechtnis: 20″-Lauf, gesamt ~997 mm, Schaftlaenge ~13,5″ = 343 mm). Modell: gesamt 1132 mm (+13,5 %), Schaftlaenge Abzug-Kolbenende 405 mm (+18 %), Abzug-Muendung 727 mm zu ~654 mm (+11 %). Patronen (Requisit) 50,5/54,6 mm, Ø 18,6/20,8 mm, Mass weicht ab. Massstab-Waechter 7.12. (M-28): Faktor 0,881 (997/1132); danach gesamt 997, Schaftlaenge 357 (+4 %), Abzug-Muendung 640 zu ~654 (−2 %). P2: Bezug aus dem Gedaechtnis, Quelle nachreichen."
 }

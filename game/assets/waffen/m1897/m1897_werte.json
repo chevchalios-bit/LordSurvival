@@ -79,10 +79,10 @@
  "zielen": {
   "zoom_fov": "55"
  },
- "skaliert": 1.0,
+ "skaliert": 0.881,
  "echtlaenge_m": 0.997,
  "laenge_mod_m": 1.132,
- "hinweis_skala": "M1897 Trench Gun 20\"-Lauf ~997 mm (39,25\", Gedaechtnis), Modell 1132 mm = +13,5 %: ueber 10 %, NICHT skaliert, klaeren",
+ "hinweis_skala": "Massstab-Waechter 7.12. (M-28): Faktor 0,881 (997/1132); danach gesamt 997, Schaftlaenge 357 (+4 %), Abzug-Muendung 640 zu ~654 (−2 %). P2: Bezug aus dem Gedaechtnis, Quelle nachreichen",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,

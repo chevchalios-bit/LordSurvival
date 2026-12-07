@@ -180,9 +180,9 @@
   }
  },
  "hinweis_marker": "Geisterring hinten auf dem Gehaeuse (Oberkante 0,0826, Ringmitte ~0,077), Kornblatt vorn (0,0761), aus Hoehenprofil",
- "skala": 1.0,
+ "skala": 0.892,
  "echtlaenge_m": 0.978,
  "laenge_mod_m": 1.096,
- "hinweis_skala": "870 Express Tactical 18,5\" nach Gedaechtnis ~978 mm (38,5\"), Modell 1096 mm = +12 %: ueber 10 %, NICHT skaliert, Variante/Lauflaenge klaeren (Massstab-Waechter)",
- "drei_mass": "870 Express Tactical 18,5\" nach Gedaechtnis ~978 mm (38,5\"), Modell 1096 mm = +12 %: ueber 10 %, NICHT skaliert, Variante/Lauflaenge klaeren (Massstab-Waechter). Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen."
+ "hinweis_skala": "Massstab-Waechter 7.12. (M-28): Faktor 0,892 (978/1096); danach gesamt 978 (0 %), Schaftlaenge 342 (−3,9 %), Abzug-Muendung 637 zu 622 (+2,4 %). Laufmuendung 23,1 zu ~21 mm (P2: Korn/Schiene vermutlich mitgemessen)",
+ "drei_mass": "Remington 870 Express Tactical (Bezug Remington: 18,5″-Lauf, Gesamt 38,5″ = 978 mm, Schaftlaenge 14″ = 356 mm). Modell: gesamt 1096 mm (+12,1 %), Schaftlaenge Abzug-Kolbenende 383 mm (+7,7 %), Abzug-Muendung 714 mm zu ~622 mm (+14,8 %; mit 20″-Lauf ~660 mm: +8,2 %). Laufmuendung aussen 25,9 mm hoch (12er-Lauf ~21 mm: +23 %). Patrone (Requisit) 83 mm/Ø 29 mm, Mass weicht ab. Massstab-Waechter 7.12. (M-28): Faktor 0,892 (978/1096); danach gesamt 978 (0 %), Schaftlaenge 342 (−3,9 %), Abzug-Muendung 637 zu 622 (+2,4 %). Laufmuendung 23,1 zu ~21 mm (P2: Korn/Schiene vermutlich mitgemessen)."
 }
