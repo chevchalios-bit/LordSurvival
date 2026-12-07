@@ -38,6 +38,14 @@ public sealed class Survival
 
     public bool Dead => Health <= 0;
 
+    /// <summary>Nährwert beim Verzehr (Hunger, Durst) – eine Quelle für Benutzen und Balance-Test (R-V3).</summary>
+    public static readonly Dictionary<string, (float food, float water)> Nutrition = new()
+    {
+        ["konserve"] = (35, 0), ["wasser"] = (0, 40), ["eintopf"] = (60, 15), ["brunnenwasser"] = (0, 30), ["teichwasser"] = (0, 25),
+    };
+    /// <summary>„Satt“ nach warmer Mahlzeit (Kapitel 02: zeitlich verteilte Nahrungseffekte, R-V4): 10 min Echtzeit, Heilung ×1,5.</summary>
+    public const float WellFedSeconds = 600f, WellFedRegen = 1.5f;
+
     public bool Has(EffectType t) => Effects.Exists(e => e.Type == t);
     public float InfectionLevel => Effects.Find(e => e.Type == EffectType.Infection)?.Level ?? 0f;
     /// <summary>Infektion schreitet fort: 0 → 100 in etwa 30 Minuten Echtzeit; ab 100 kostet sie Gesundheit.</summary>
@@ -124,7 +132,7 @@ public sealed class Survival
         }
 
         bool fed = Food > 50 && Water > 50 && !Has(EffectType.Bleeding) && InfectionLevel < 50;
-        if (fed && Health < HealthMax) Health = MathF.Min(HealthMax, Health + 0.18f * dt);
+        if (fed && Health < HealthMax) Health = MathF.Min(HealthMax, Health + 0.18f * (Has(EffectType.WellFed) ? WellFedRegen : 1f) * dt);
     }
 
     public static string Name(EffectType t) => t switch
