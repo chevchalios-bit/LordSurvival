@@ -134,7 +134,7 @@ public partial class SpielVorschau : Node3D
             foreach (var f in gk)
             {
                 var xz = f.Split(',').Select(q => float.Parse(q, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
-                var grau = new StandardMaterial3D { AlbedoColor = new Color(0.46f, 0.46f, 0.46f), Roughness = 1f, MetallicSpecular = 0.5f   // sRGB 0,46 = 18 % linear };
+                var grau = new StandardMaterial3D { AlbedoColor = new Color(0.46f, 0.46f, 0.46f), Roughness = 1f, MetallicSpecular = 0.5f };   // sRGB 0,46 = 18 % linear
                 var gn = new Node3D { Position = new Vector3(xz[0], 0, xz[1]) };
                 gn.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.2f, 0.02f, 1.2f) }, Position = new Vector3(0, 0.01f, 0), MaterialOverride = grau });
                 gn.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.3f, 0.3f, 0.3f) }, Position = new Vector3(0, 0.17f, 0), MaterialOverride = grau });
