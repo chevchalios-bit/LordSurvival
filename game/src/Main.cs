@@ -94,6 +94,9 @@ public partial class Main : Node3D
     private int _quality;
     private string _lastSaveInfo = "noch keine";
     private bool _autoQuit;
+    private double _autoSeconds = 60;   // --sekunden N: Dauer des automatischen Messlaufs (10d: 600 s)
+    private readonly SystemBudget _sysBudget = new();
+    private long _allocPrev;
     private int _gc0, _gc1, _gc2, _prevUploads, _prevSpawned;
     private bool _prevSlow;
     private readonly Dictionary<string, int> _spikeCauses = new();
@@ -148,8 +151,13 @@ public partial class Main : Node3D
         {
             // automatischer Pflichttest mit Grafik: Qualität Hoch, Vollbild-Auflösung des Monitors, 60 s Messung, Ergebnis schreiben, beenden
             _autoQuit = true;
+            int si = Array.IndexOf(args, "--sekunden");
+            if (si >= 0 && si + 1 < args.Length && double.TryParse(args[si + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var sek) && sek >= 10) _autoSeconds = sek;
             _hud.QualityOpt.Selected = 0;
-            DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
+            // Messung der echten Leistung: exklusives Vollbild ohne VSync, sonst begrenzt der Bildtakt des Monitors (Lauf 7.12.: 143 Hz)
+            DisplayServer.WindowSetMode(DisplayServer.WindowMode.ExclusiveFullscreen);
+            DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
+            Engine.MaxFps = 0;
             StartWorld("LORD-16", null, true);
         }
     }
@@ -1069,7 +1077,7 @@ public partial class Main : Node3D
                 // b) geduckt hindurchgehen (von +Z nach -Z)
                 await Teleport(new Vector3(c0.x + 0.5f, g0 + 0.05f, c0.z + 3.5f), 0, 0);
                 Input.ActionPress("ducken"); Input.ActionPress("vor");
-                for (int i = 0; i < 360; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                for (int i = 0; i < 720; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);   // 6 s: Ducken 1,3 m/s (R-S1) braucht für 3,9 m ≈ 3 s
                 Input.ActionRelease("vor"); Input.ActionRelease("ducken");
                 bool through = _player.GlobalPosition.Z < c0.z - 0.4f;
                 GD.Print($"RAUCHTEST Bewegung: geduckt unter Spalt {gapTop:0.00} m → durch {through}, Aufstehen unter Decke verweigert {stillCrouch}{(through && stillCrouch ? "" : " FEHLER")}");
@@ -1666,6 +1674,7 @@ public partial class Main : Node3D
         {
             _worldRoot.AddChild(new LordSurvival.Vfx.VfxSystem(_sim, LordSurvival.Vfx.VfxSettings.LoadOrCreate(Path.Combine(SaveRoot, "balance"))));
             _sim.OnSpawned += zi => LordSurvival.Vfx.VfxSystem.I?.ZombieSpawned(zi);
+            _sim.LostMask = zi => LordSurvival.Vfx.VfxSystem.I?.Gore?.Mask[zi] ?? 0;   // Gliedverlust → kriechen/einhändig (10f)
         }
         _player.Message = m => _hud.Message(m, _now);
         _player.WorldHalf = _w.Half;
@@ -1756,7 +1765,7 @@ public partial class Main : Node3D
             if (ready || waited >= 45)
             {
                 WriteLog("messlaeufe.txt", $"Kaltstart bis Messbeginn: {waited} s (Gelände-Warteschlange {_terrain.PendingJobs}, Chunks {_terrain.LoadedChunks})\n", true);
-                StartMeasure(name);
+                StartMeasure(name, _autoQuit ? _autoSeconds : 60);
             }
             else WaitStreamingThenMeasure(name, waited + 1);
         };
@@ -1886,7 +1895,9 @@ public partial class Main : Node3D
         GetTree().Quit();
     }
 
-    public override void _PhysicsProcess(double delta)
+    public override void _PhysicsProcess(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); PhysicsProcessGemessen(delta); LordSurvival.Core.SysTime.PhysikSkript(sysT0); }
+
+    private void PhysicsProcessGemessen(double delta)
     {
         if (!_playing || _paused) return;
         float dt = (float)delta;
@@ -1902,6 +1913,7 @@ public partial class Main : Node3D
             Bunker = inBunker?.Id ?? -1, House = house,
         }, _rnd);
         _simWatch.Stop();
+        if (SysTime.On) SysTime.KiMs += _simWatch.Elapsed.TotalMilliseconds;
         _simMs = _simMs * 0.95 + _simWatch.Elapsed.TotalMilliseconds * 0.05;
         _simMsMax = Math.Max(_simMsMax * 0.999, _simWatch.Elapsed.TotalMilliseconds);
 
@@ -1942,7 +1954,9 @@ public partial class Main : Node3D
         if (_player.Surv.Dead) Die();
     }
 
-    public override void _Process(double delta)
+    public override void _Process(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); ProcessGemessen(delta); LordSurvival.Core.SysTime.Logik(sysT0); }
+
+    private void ProcessGemessen(double delta)
     {
         _now += delta;
         if (!_playing || _paused) return;
@@ -1967,6 +1981,13 @@ public partial class Main : Node3D
         {
             _measure.Add(delta * 1000.0);
             _measureExtra.Add((_zr.VisibleCount, _sim.CountNear, _sim.CountChasing, (int)RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame), _prevUploads, _terrain.PendingJobs, g0 - _gcAtStart));
+            var vp = GetViewport().GetViewportRid();
+            long alloc = GC.GetTotalAllocatedBytes(false);
+            _sysBudget.Add(SysTime.KiMs, SysTime.PhysikSkriptMs, SysTime.KlangMs, SysTime.VfxMs, SysTime.LogikMs,
+                RenderingServer.ViewportGetMeasuredRenderTimeCpu(vp), RenderingServer.ViewportGetMeasuredRenderTimeGpu(vp),
+                Performance.GetMonitor(Performance.Monitor.TimePhysicsProcess) * 1000.0, (alloc - _allocPrev) / 1024.0);
+            _allocPrev = alloc;
+            SysTime.Reset();
             _measureLeft -= delta;
             if (_measureLeft <= 0) FinishMeasure();
         }
@@ -2305,6 +2326,7 @@ public partial class Main : Node3D
             {
                 X = _sim.X[i], Z = _sim.Z[i], H = _sim.Heading[i], Hp = _sim.Hp[i], Sp = _sim.Speed[i], S = _sim.RouteS[i], Lat = _sim.Lat[i],
                 HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Bm = _sim.BloodMark[i], Ho = _sim.House[i] + 1, Fl = _sim.Storey[i], Sl = _sim.Sleep[i],
+                Mm = _sim.Maimed[i], Gm = LordSurvival.Vfx.VfxSystem.I?.Gore?.Mask[i] ?? 0,
             });
         }
         foreach (var h in _hordes.Hordes.Values)
@@ -2405,6 +2427,8 @@ public partial class Main : Node3D
             if (z.B > 0 && z.B - 1 < _w.Bunkers.Count) _sim.PlaceInBunker(i, _w.Bunkers[z.B - 1]);
             _sim.QuestMark[i] = (byte)z.Q;
             _sim.BloodMark[i] = (byte)z.Bm;
+            _sim.Maimed[i] = (byte)z.Mm;   // Gliedverlust bleibt nach dem Laden (10f)
+            if (z.Gm != 0 && LordSurvival.Vfx.VfxSystem.I?.Gore is { } gs) gs.Mask[i] = (ushort)Math.Clamp(z.Gm, 0, LordSurvival.Vfx.VfxGore.MaxMask);
             if (z.Ho > 0 && z.Ho <= _w.Houses.Count && z.B == 0) { _sim.House[i] = (short)(z.Ho - 1); var hz = _w.Houses[z.Ho - 1]; _sim.Storey[i] = (byte)(hz.Stair != null && z.Fl == 1 ? 1 : 0); _sim.Y[i] = hz.GroundY + _sim.Storey[i] * Building.StoreyH; _sim.Sleep[i] = (byte)z.Sl; }
             if (z.Hid >= 0 && _hordes.Hordes.TryGetValue(z.Hid, out var h)) h.Alive++;
         }
@@ -2461,21 +2485,25 @@ public partial class Main : Node3D
     {
         if (_measuring) return;
         _measuring = true; _measureLeft = seconds; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _gcAtStart = GC.CollectionCount(0);
+        int cap = SystemBudget.FramesFor(seconds); _sysBudget.Clear(cap); _measure.EnsureCapacity(cap); _measureExtra.EnsureCapacity(cap); SysTime.Reset(); SysTime.On = true; _allocPrev = GC.GetTotalAllocatedBytes(false);
+        RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
         _hud.Message($"Messlauf läuft {seconds / 60:0.#} min. Bitte normal weiterspielen oder die Szene beobachten.", _now, 5);
     }
 
     private void FinishMeasure()
     {
         _measuring = false;
+        SysTime.On = false;
+        string sysTable = _sysBudget.ToTable();
         var s = FrameStats.Compute(_measure);
         string causes = _spikeCauses.Count == 0 ? "keine" : string.Join(", ", _spikeCauses.OrderByDescending(kv => kv.Value).Select(kv => $"{kv.Key} {kv.Value}"));
         string head = $"{_measureName} · {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · Grafik {_hud.QualityOpt.GetItemText(_quality)} · " +
-                      $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · Zombies aktiv {_sim.Active}, sichtbar {_zr.VisibleCount} · " +
+                      $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · VSync {DisplayServer.WindowGetVsyncMode()} · {DisplayServer.WindowGetMode()} · Zombies aktiv {_sim.Active}, sichtbar {_zr.VisibleCount} · " +
                       $"GPU {RenderingServer.GetVideoAdapterName()} · CPU {OS.GetProcessorName()}";
         string file = Path.Combine(SaveRoot, "leistung", $"{_measureName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
-        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select(e => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0");
+        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader);
         _hud.Message($"Messlauf fertig: p99 {s.P99Ms:0.00} ms, 1-%-Low {s.OnePercentLowFps:0} FPS, Max {s.MaxMs:0.0} ms → {s.Verdict}. Datei: {file}", _now, 15);
-        WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes + "\nDatei: " + file + "\n\n", true);
+        WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes + "\nBudget je System (docs/LEISTUNG.md):\n" + sysTable + "Datei: " + file + "\n\n", true);
         if (_autoQuit)
         {
             // Ergebnis zusätzlich ins Projekt legen, damit es versioniert und übergeben wird
@@ -2485,7 +2513,10 @@ public partial class Main : Node3D
                 Directory.CreateDirectory(res);
                 File.WriteAllText(Path.Combine(res, $"pflichttest_{DateTime.Now:yyyyMMdd_HHmm}.md"),
                     "# Pflichttest 600 Zombies (Kapitel 10c/10d)\n\n" + head + "\n\n```\n" + s.ToText() + "\n```\n\nUrsachen langsamer Bilder: " + causes + "\n\n" +
-                    $"Zombie-Sim Ø {_simMs:0.000} ms, Spitze {_simMsMax:0.00} ms · Draw Calls {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)} · Chunks {_terrain.LoadedChunks}\n");
+                    $"Zombie-Sim Ø {_simMs:0.000} ms, Spitze {_simMsMax:0.00} ms · Draw Calls {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)} · Chunks {_terrain.LoadedChunks}\n" +
+                    $"Physik: aktive Körper {Performance.GetMonitor(Performance.Monitor.Physics3DActiveObjects):0}, Kollisionspaare {Performance.GetMonitor(Performance.Monitor.Physics3DCollisionPairs):0}, Inseln {Performance.GetMonitor(Performance.Monitor.Physics3DIslandCount):0}, Knoten {Performance.GetMonitor(Performance.Monitor.ObjectNodeCount):0}, Objekte {Performance.GetMonitor(Performance.Monitor.ObjectCount):0}\n" +
+                    $"Speicher: verwaltet {GC.GetTotalMemory(false) / 1048576.0:0} MB, Gen0/1/2 {GC.CollectionCount(0)}/{GC.CollectionCount(1)}/{GC.CollectionCount(2)}, statisch {Performance.GetMonitor(Performance.Monitor.MemoryStatic) / 1048576.0:0} MB\n\n" +
+                    "## Budget je System (docs/LEISTUNG.md)\n\n" + sysTable);
                 File.Copy(file, Path.Combine(res, Path.GetFileName(file)), true);
             }
             catch (Exception e) { GD.PushError(e.Message); }

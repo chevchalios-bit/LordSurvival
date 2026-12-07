@@ -1,0 +1,109 @@
+# Leistung: Budget je System, Messplan und Stand (Leistungsprüfer)
+
+Rolle seit 7.12.2026: Leistungsprüfer (Fach-QS unter der Ober-QS). Misst jede Version am Referenz-PC nach Master v18 Kapitel 10d/10e
+und gibt die Board-Abnahmen „Performance“ frei. Der Technical Artist misst nur eigene Optik-Änderungen, die Code-QS testet in der Cloud ohne GPU,
+der Betatester spielt. Befunde gehen an den zuständigen Thread und an die Ober-QS.
+
+**Ziel (10d):** 143 echte FPS bei 2560 × 1440, Grafik „Hoch“, ohne Hochskalierung und ohne Frame Generation. Bildbudget 6,99 ms.
+Bewertet wird die gemessene Bildfolge: p99 ≤ 6,99 ms = **erreicht**. Ein **echtes Minimum von 143 FPS** gilt nur, wenn auch das längste Einzelbild ≤ 6,99 ms ist.
+
+**Referenz-PC:** i5-13600KF, RTX 4080, 32 GB, 144-Hz-Monitor. Windows-Version, Treiber und Fremdlast werden je Lauf notiert.
+
+Polygone werden nur als allerletztes Mittel und nur ohne sichtbaren Qualitätsverlust reduziert (Lord 6.12.). Vorher kommen LOD, Culling, Instancing, Sichtweiten und Verteilung auf Hintergrundfäden.
+
+## Budget je System (ms je Bild, Referenz-PC, 1440p)
+
+CPU-Hauptfaden und GPU arbeiten parallel. Beide haben deshalb je 6,99 ms. Hintergrundfäden (Generierung, Netzaufbau, Speichern) zählen nicht zum Hauptfaden,
+solange sie ihn nicht blockieren; ihre Übergabe an den Hauptfaden zählt zu „Spiel-Logik“.
+
+| System | Faden | Budget Ø | Spitze p99 | Gemessen über |
+|---|---|---:|---:|---|
+| KI (Zombie-Sim, Wegsuche, Wahrnehmung) | CPU | 1,20 | 1,80 | `SysTime.KiMs` um `ZombieSim.Update` |
+| Physik-Skripte (`Main._PhysicsProcess` ohne KI) | CPU | 0,80 | 1,20 | Stoppuhr `SysTime.PhysikSkriptMs` − KI; Engine-Physik nur als Info-Spalte `physik_godot` |
+| Klang (AudioHub, AtmoAudio, WeatherAudio) | CPU | 0,30 | 0,45 | `SysTime.KlangMs` (7.12.: im Spiel noch nicht eingebunden, misst 0) |
+| VFX (Blut, Decals, Strahlen; Master 04e: 0,3 ms CPU) | CPU | 0,30 | 0,45 | `SysTime.VfxMs` |
+| Spiel-Logik (`Main._Process`) | CPU | 1,00 | 1,50 | Stoppuhr `SysTime.LogikMs`. Der Godot-Monitor `TimeProcess` misst das ganze Bild samt Warten und taugt dafür nicht (Lauf 7.12.) |
+| Render-CPU (Szene, Culling, Zeichenaufrufe) | CPU | 1,80 | 2,70 | `ViewportGetMeasuredRenderTimeCpu` |
+| Zerstörung (Statik, Bruch, Netzübergabe an den Hauptfaden) | CPU | 0,50 | 1,50 | noch ohne Stoppuhr (kommt mit L8) |
+| Fallen und Geschütze (Zielsuche, Strahlen, Animation, Treffer) | CPU | 0,40 | 0,60 | noch ohne Stoppuhr (kommt mit den Fallen) |
+| Reserve CPU | CPU | 0,69 | – | – |
+| **GPU gesamt** (Aufteilung: docs/OPTIK_BUDGET.md, Technical Artist) | GPU | 6,99 | 6,99 | `ViewportGetMeasuredRenderTimeGpu` |
+
+Änderung 7.12. 07:10 (Lord 07:07, Hordennacht): Logik 1,2 → 1,0 und Render-CPU 2,0 → 1,8 (gemessen 0,77 bzw. 0,66), neu Zerstörung 0,5 und Fallen/Geschütze 0,4. Reserve 1,19 → 0,69. Vorschlag an den Technical Artist: 0,3 ms GPU für Fallen und Geschütze aus der GPU-Reserve (0,7). Mündungsfeuer, Funken und Einschläge zählen zu VFX.
+
+Bewertung in der Messausgabe: „im Budget“ = Ø ≤ Budget und p99 ≤ 1,5 × Budget; „Ø im Budget, Spitzen darüber“; „über Budget“.
+Die Werte gelten als Startwerte. Sie werden nach den ersten Läufen geprüft und nur vom Leistungsprüfer mit Datum geändert.
+
+Weitere feste Grenzen:
+
+| Punkt | Grenze |
+|---|---|
+| Speicherbereinigung (GC) | keine Pause über 3 ms im Messlauf, keine Gen2-Sammlung während eines Laufs |
+| Gelände-Uploads | höchstens 1,0 ms Hauptfaden je Bild |
+| Zeichenaufrufe | höchstens 1500 je Bild (OPTIK_BUDGET.md) |
+| Kaltstart bis Messbeginn | wird je Lauf notiert, Ziel unter 20 s |
+| Einzelbilder über 6,99 ms | jedes wird mit Ursache ausgewiesen (Spalte „Ursachen langsamer Bilder“) |
+
+## Messwerkzeug
+
+Seit diesem Stand schreibt jeder Messlauf (F4, Umschalt+F4, `--pflichttest`) zusätzlich die Tabelle „Budget je System“
+in `messlaeufe.txt` und in `tests/results/pflichttest_*.md`. Die CSV hat je Bild die Spalten `ki;physik;klang;vfx;logik;render_cpu;gpu;physik_godot;alloc_kb`
+(`alloc_kb` = neu belegter Speicher je Bild, zeigt, wer die Speicherbereinigung auslöst).
+
+Automatischer Lauf ohne Bedienung: `godot --path game -- --pflichttest --sekunden 600` (exklusives Vollbild, **VSync aus**, Grafik Hoch, Seed LORD-16,
+250 Ortszombies im Zentrum + Horde mit 350, Messbeginn nach geladenem Gelände, danach Ende).
+
+Hinweis: Die Systemzeiten eines Bildes stammen teils aus dem Vorbild (Reihenfolge der Knoten, GPU-Zeit wird nachgereicht). Für Ø und p99 ist das ohne Belang.
+
+## Feste Messstrecke je Version
+
+| Nr | Szene (10d) | Ablauf | Stand Werkzeug |
+|---|---|---|---|
+| L1 | Begegnung 600 Zombies (Stadt und Horde) | `--pflichttest --sekunden 600`, dreimal | automatisch |
+| L2 | Innenstadt, Sprint durch Straßen | Umschalt+F4 | Kamerafahrt fehlt noch |
+| L3 | Dorf, Häuser betreten | Umschalt+F4 | Kamerafahrt fehlt noch |
+| L4 | Wildnis, Waldtal, Fernsicht | Umschalt+F4 | Kamerafahrt fehlt noch |
+| L5 | Regen mit Nebel | F9, Umschalt+F4 | Kamerafahrt fehlt noch |
+| L6 | Blutmond mit Kampf | F8, Umschalt+F4 | Kamerafahrt fehlt noch |
+| L7 | Schnelle Fahrt über Chunkgrenzen | – | ungetestet (Fahrzeuge erst M3) |
+| **L8** | **Hordennacht (Pflicht, Lord 7.12. 07:07)**: Blutmond, mindestens 100 nahe, aktive Zombies greifen eine Basis an, volle Endoptik (Licht, Schatten, Nebel, Wetter, Gore, VFX, Ragdolls), Gebäude werden dabei zerstört, animierte Fallen arbeiten, Geschütze feuern | fester Spielstand mit Basis, Kamera am Spieler, 3 × 10 min | Szene fehlt noch (Basis, Fallen, Geschütze, Ragdolls kommen später); bis dahin Ersatz: Blutmond + F6-Horde |
+
+**Ziel L8:** 144 FPS halten, nicht nur im Mittel: p99 ≤ 6,94 ms, 1-%-Low ≥ 144 FPS, keine Sekunde unter 144, längstes Bild ≤ 6,94 ms (echtes Minimum). Ohne Hochskalierung und ohne Frame Generation. Gemessen bei jeder Version, sobald die Szene steht; jede neue Optik- oder Gegner-Stufe muss L8 einhalten.
+
+Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 Days to Die und andere Spiele geschlossen).
+
+**Messregel VSync (7.12.):** Gemessen wird ohne VSync im exklusiven Vollbild. Mit VSync begrenzt der Monitor (143 Hz) auf genau 6,99 ms je Bild; dann sind Reserve und Ursache von Spitzen nicht erkennbar. Ein Lauf mit VSync zählt nicht für die Freigabe.
+
+## Board-Punkte mit offener PC-Messung
+
+| Board | Was gemessen wird | Szene |
+|---|---|---|
+| M1-16, M1-16b | Zombiemodelle und VAT mit 600 Zombies | L1 |
+| M6-01 | Gebäudematerialien | L2, L3 |
+| M6-02 | Bäume | L4 |
+| M6-03 | Himmel und Nebel | L4, L5 |
+| M6-04 | Gras | L4 |
+| M2-01 | Ruckler beim Einschlagen von Bauteilen | L3 mit Vorschlaghammer |
+| M2-07 | Geländeaufbau nach Grabung | eigener Lauf (Graben, Umschalt+F4) |
+| M2-27d, PERF-03 | Krater-Netze, Zerstörungsstufen | eigener Lauf (Wand zerlegen) |
+| PHYS-01 | 32 gleichzeitige Ragdolls | wenn umgesetzt |
+
+## Stand
+
+| Datum | Version | Szene | Ø FPS | 1-%-Low | p99 ms | Max ms | Ergebnis | Quelle |
+|---|---|---|---:|---:|---:|---:|---|---|
+| 05.12. | M1-0.1.0-cp | L1 (60 s) | 257 | 134 | 5,30 | 56 | erreicht, vorläufig (7DtD lief parallel) | Master 10d |
+| 06.12. | M2-0.40.0-cp | L1 (60 s) | 242,5 | 190 | 4,31 | 52,9 (GC) | p99 erreicht, Ausreißer durch GC | betatest/M2-0.40.0-cp/BERICHT.md |
+| 07.12. 05:40 | M2-0.41.0-cp (d17001b) | L1, 3 × 600 s | 144,0 | 135–136 | 6,98 | 28,9–40,1 | **ungültig für die Freigabe:** VSync 143 Hz aktiv. GPU Ø 4,9 ms, KI Ø 0,30, Render-CPU Ø 0,70, VFX Ø 0,02 | tests\results\leistung\2026-12-07_L1 (PC) |
+| 07.12. 06:27 | M2-0.41.0-cp (1ccdf6c) | L1, 3 × 600 s, ohne VSync | 201,5–203,1 | 167–169 | 5,53–5,57 | 28,2–30,0 | **p99 erreicht** (Reserve ≈ 1,4 ms), 0 Sekunden unter 143; kein echtes Minimum wegen LP-1 (34 Bilder > 6,99 ms je Lauf). Alle Systeme im Budget: GPU Ø 4,87, KI 0,21, Logik 0,77, Render-CPU 0,66, VFX 0,02. Lauf 1 kein echter Kaltstart (nach Kurzprobe) | tests\results\leistung\2026-12-07_L1b (PC) |
+
+## Befunde
+
+| Nr | Befund | Prio | An | Stand |
+|---|---|---|---|---|
+| LP-1 | Speicherbereinigung Gen1 alle ≈ 34 s: Bildspitzen 20–30 ms (je Lauf 17–18), verletzt „Max ≤ 6,99 ms“ und GC-Grenze 3 ms. Jede Spitze fällt mit einer GC-Sammlung zusammen, alle anderen Systeme normal. Belegung nur ≈ 2 KB je Bild (p99 8 KB), kein Schub vor der Spitze → teuer ist die Sammlung selbst (viel überlebender/verwiesener Speicher), nicht die Menge. GC-Versuch (Gen0-Puffer, nicht nebenläufige GC) läuft | P1 | Spiel-Thread, Code-QS | offen |
+| LP-2 | Hochlauf: Einzelbilder 28–40 ms bei Bild 1100–1500 und 12000–12300, 10–15 ms bei Bild ≈ 500 und ≈ 1800 (Gelände-Uploads 3, Warteschlange 3–6) | P2 | Spiel-Thread | offen |
+| LP-3 | Messung selbst: Godot-Monitor `TimeProcess` als „Logik“ untauglich, Klang im Spiel nicht eingebunden (0 ms) → Werkzeug korrigiert | – | Leistungsprüfer | erledigt (L1b) |
+| LP-4 | Klang läuft im Spiel noch nicht (AudioHub nur in der UI-Vorschau). Budget 0,3 ms ist ungeprüft, bis der Sound-Designer einbindet | P2 | Sound-Designer | offen |
+| LP-5 | Ursache der GC-Ruckler eingegrenzt (Speicherprofil Cloud, 7.12.): (a) Belegung je Bild aus Godot-Hüllen: `StringName` aus Text je Aufruf, `PhysicsRayQueryParameters3D.Create` je Strahl (Main.cs, ~10 Stellen), jede neue Godot-Hülle legt zusätzlich einen `WeakReference` im Disposables-Tracker an; Lambda `Effects.RemoveAll(e => …)` (Survival.cs:84), Kompass `OrderBy`/LINQ je Bild (CompassMark), `Vector2[]` per `Append`. (b) Die Pause selbst ist teuer, weil die Szene ≈ 46.000 Knoten / 85.000 Objekte hat → ≈ 170.000 GC-Handles, die jede Sammlung durchgeht. Abhilfe ohne Qualitätsverlust: StringName/Abfrage-Objekte einmal anlegen und wiederverwenden, keine LINQ/Lambdas je Bild, Knoten zusammenfassen (Server-RIDs statt Knoten für statische Teile) | P1 | Spiel-Thread | offen |
+

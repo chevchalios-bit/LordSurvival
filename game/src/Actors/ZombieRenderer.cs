@@ -45,6 +45,8 @@ public partial class ZombieRenderer : MultiMeshInstance3D
     private float[] _ct;
     private ulong _lastUs;
     public bool UsesModels => _vat != null;
+    /// <summary>Gore-Zustand je Figur ohne VfxSystem (Vorschau); null = VfxSystem.</summary>
+    public Func<int, float> GoreOf;
     public int Variants => _vat?.Variants.Count ?? 0;
 
     public void InitModels(ZombieSim sim, ZombieVatSet set)
@@ -84,13 +86,13 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         for (int k = 0; k < _vbox.Length; k++) { var b = _vbox[k]; b[0] = b[1] = b[2] = float.MaxValue; b[3] = b[4] = b[5] = float.MinValue; }
         int total = 0, far = 0; CorpsesDrawn = 0;
 
-        void Put(int v, int l, float x, float y, float z, float heading, float scale, int clip, float t, float tint, float gore = 0f)
+        void Put(int v, int l, float x, float y, float z, float heading, float scale, int clip, float t, float tint, float gore = 0f, int lean = -1)
         {
             int slot = v * 2 + l;
             ref float[] tb = ref _vbuf[slot];
             int n = _vn[slot];
             if ((n + 1) * 16 > tb.Length) Array.Resize(ref tb, tb.Length * 2);
-            var basis = new Basis(Vector3.Up, heading).Scaled(new Vector3(scale, scale, scale));
+            var basis = (lean >= 0 ? _sim.PoseBasis(lean, heading) : new Basis(Vector3.Up, heading)).Scaled(new Vector3(scale, scale, scale));
             int o = n * 16;
             tb[o + 0] = basis.X.X; tb[o + 1] = basis.Y.X; tb[o + 2] = basis.Z.X; tb[o + 3] = x;
             tb[o + 4] = basis.X.Y; tb[o + 5] = basis.Y.Y; tb[o + 6] = basis.Z.Y; tb[o + 7] = y;
@@ -112,8 +114,11 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             bool shuffler = (tint * 7 + 3) % 10 < 3;
             float speed = _sim.Moving[i];
             string name = ZombieAnim.Pick(_sim.State[i] == ZState.Chase, _sim.Sleep[i] != 0, speed, _sim.AttackCd[i], shuffler);
+            // Trefferreaktion (10f): Clip, Zeit und Blickrichtung (ZombieAnim.React, headless testbar)
+            float heading = ZombieAnim.React(_vat, vd, _sim, i, ref name, out float rt);
             int ci = _vat.ClipOf(vd, name);
-            if (name == "angriff") _ct[i] = 1.25f - _sim.AttackCd[i];
+            if (rt >= 0f) _ct[i] = rt;
+            else if (name == "angriff") _ct[i] = 1.25f - _sim.AttackCd[i];
             else
             {
                 if (_clip[i] != ci)
@@ -129,7 +134,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             float d2 = dx * dx + dz * dz;
             if (d2 > d2max) continue;
             if (d2 > 900f && (dx * cf.X + dy * cf.Y + dz * cf.Z) < -0.2f * MathF.Sqrt(d2 + dy * dy)) continue;
-            Put(tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, zx, zy, zz, _sim.Heading[i], _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f);
+            Put(tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, GoreOf?.Invoke(i) ?? LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f, i);
         }
         for (int c = 0; c < _sim.CorpseCount; c++)
         {
@@ -144,7 +149,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             if (vd.Poses.Count > 0)
             {
                 var (pose, ft) = vd.Poses[(int)(((uint)(int)(k.X * 7.31f) ^ (uint)(int)(k.Z * 3.17f) ^ k.Tint) % (uint)vd.Poses.Count)];
-                fallClip = $"umfallen_{pose}"; lieClip = $"liegen_{pose}"; fallT = ft;
+                fallClip = ZombieAnim.PF(pose); lieClip = ZombieAnim.PL(pose); fallT = ft;
             }
             bool falling = k.Age < fallT;
             int ci = _vat.ClipOf(vd, falling ? fallClip : lieClip);
@@ -199,7 +204,9 @@ public partial class ZombieRenderer : MultiMeshInstance3D
 
             // Haltung und Gang entstehen im Shader (zombie.gdshader); hier nur Richtung, Größe und Zustand
             float s = _sim.Scale[i];
-            var basis = new Basis(Vector3.Up, _sim.Heading[i]).Scaled(new Vector3(s, s, s));
+            var rk = _sim.React[i];
+            float hd = rk is ReactKind.Down or ReactKind.GetUp ? _sim.FallHeading[i] : _sim.Heading[i];
+            var basis = _sim.PoseBasis(i, hd).Scaled(new Vector3(s, s, s));
             bool far = d2 > NearDistance * NearDistance;
             ref float[] tb = ref far ? ref _fbuf : ref _buf;
             int slot = far ? nf : n;
@@ -217,6 +224,9 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             float atk = Math.Clamp(_sim.AttackCd[i] / 1.25f, 0f, 0.99f);
             tb[o + 12] = _sim.Anim[i] % AnimWrap; tb[o + 13] = MathF.Min(1f, _sim.Moving[i]);
             tb[o + 14] = flags + atk; tb[o + 15] = _sim.Tint[i] / 255f;
+            // Fallen/Aufstehen: Zustand 4 mit Fallphase (Aufstehen = Phase rückwärts)
+            if (rk == ReactKind.Down) { tb[o + 12] = 0; tb[o + 13] = 0; tb[o + 14] = 4f + Math.Clamp(_sim.ReactT[i] / 0.9f, 0f, 0.99f); }
+            else if (rk == ReactKind.GetUp) { tb[o + 12] = 0; tb[o + 13] = 0; tb[o + 14] = 4f + Math.Clamp(1f - _sim.ReactT[i] / ZombieSim.GetUpTime, 0f, 0.99f); }
             if (far) nf++; else n++;
         }
         // Gefallene: liegen am Boden, Umfallen im Shader (Zustand 4, Bruchteil = Fallphase)

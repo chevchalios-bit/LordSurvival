@@ -192,6 +192,9 @@ public static class WaffenTest
         bool list = Actors.Craft.IsWeapon("axt") && !Actors.Craft.IsWeapon("faust") && Array.IndexOf(Actors.Craft.Weapons, "machete") > Array.IndexOf(Actors.Craft.Weapons, "keule");
         var leer = new Actors.Inventory();
         bool fist = Actors.Craft.WeaponOf(leer, null) == null && Math.Abs(Actors.Craft.Damage(leer, null) - WeaponDefs.Get("faust").Schaden) < 0.01f;
+        // Beta M2-0.41: aktive Axt wurde zur Faust, weil IsWeapon sie nicht kannte → jede Waffe aus waffen.json muss als Gürtelwaffe gelten
+        var fehlt = WeaponDefs.All.Keys.Where(k => k != "faust").Where(k => { var iv = new Actors.Inventory(); iv.Add(k, 1); return !Actors.Craft.IsWeapon(k) || Actors.Craft.WeaponOf(iv, k) != k; }).ToList();
+        if (fehlt.Count > 0) return (false, "nicht als Waffe in der Hand: " + string.Join(", ", fehlt));
         return (legacy == "rohr" && axe && list && fist, $"ohne Auswahl {legacy}, Hand Axt {Actors.Craft.BaseDamage("axt")}, Gürtelliste {Actors.Craft.Weapons.Length} Einträge, leer = Fäuste {Actors.Craft.Damage(leer, null)}");
     }
 }

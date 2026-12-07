@@ -18,7 +18,7 @@ namespace LordSurvival.Tests;
 /// ersetzen keine Grafikmessung und keinen Test des fertigen Spiels.
 /// Aufruf: Godot --headless --path game -- --test
 /// </summary>
-public static class TestRunner
+public static partial class TestRunner
 {
     private static readonly StringBuilder Report = new();
     private static int _pass, _fail;
@@ -51,7 +51,12 @@ public static class TestRunner
         Run(DensityTargets);
         Run(SaveRotationAndRecovery);
         Run(FrameStatsMath);
+        Run(SystemBudgetCsv);
         Run(ZombieCpuBenchmark);
+        Run(HitReactionTest);
+        Run(HitReactionMix);
+        Run(HitReactionLoad);
+        Run(ReactClipFallback);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);
@@ -329,6 +334,27 @@ public static class TestRunner
         var s = FrameStats.Compute(frames);
         Check("Bildzeit-Auswertung (p99, Max, Ausreißer)", Math.Abs(s.P99Ms - 6.0) < 0.01 && Math.Abs(s.MaxMs - 20) < 0.01 && s.OverBudget == 1 && !s.Reached,
             string.Format(De, "p99 {0:0.00} ms, Max {1:0.0} ms, {2} Bild über Budget, Ergebnis \"{3}\"", s.P99Ms, s.MaxMs, s.OverBudget, s.Verdict));
+    }
+
+    // Leistungsprüfer (docs/LEISTUNG.md): Budget je System, CSV-Spalten und Vorbelegung ohne Wachstum
+    private static void SystemBudgetCsv()
+    {
+        var b = new SystemBudget();
+        int cap = SystemBudget.FramesFor(600);
+        b.Clear(cap);
+        int capBefore = b.Capacity;
+        for (int k = 0; k < 1000; k++) b.Add(0.5, 0.7, 0.1, 0.02, 0.8, 0.6, k == 10 ? 9.0 : 4.5, 1.5, 2.0);
+        string head = b.CsvHeader, row = b.CsvRow(0), row10 = b.CsvRow(10);
+        string[] hc = head.Split(';'), rc = row.Split(';');
+        string table = b.ToTable();
+        bool ok = hc.Length == SystemBudget.Count && rc.Length == SystemBudget.Count && SystemBudget.Systems.Length == SystemBudget.Count
+                  && head == "ki;physik;klang;vfx;logik;render_cpu;gpu;physik_godot;alloc_kb"
+                  && row == "0.500;0.200;0.100;0.020;0.800;0.600;4.500;1.500;2.000"
+                  && row10.Split(';')[6] == "9.000" && b.CsvRow(5000) == ";;;;;;;;"
+                  && capBefore >= 600 * 300 && b.Capacity == capBefore
+                  && table.Contains("| KI (Zombie-Sim) | CPU | 1,20 | 0,500 |") && table.Contains("Info |");
+        Check("Budget je System: CSV-Spalten, Werte (Physik = Skripte − KI), Vorbelegung 600 s ohne Wachstum", ok,
+            $"Kopf {head}; Bild 0 {row}; Kapazität {capBefore} → {b.Capacity}");
     }
 
     // Kapitel 10c/13c: CPU-Zeit der Zombie-Simulation im Pflichttest-Szenario
@@ -2211,7 +2237,7 @@ public static class TestRunner
                 foreach (var u in uv2) { float c = u.X * lod.Vertices; if (MathF.Abs(c - MathF.Floor(c) - 0.5f) > 0.05f || c < 0 || c >= lod.Vertices) { problems.Add($"{v.Name} Stufe {l}: VAT-Spalte ungenau"); break; } cols.Add((int)c); }
                 if (cols.Count < lod.Vertices * 0.9f) problems.Add($"{v.Name} Stufe {l}: nur {cols.Count}/{lod.Vertices} Spalten genutzt");
                 var img = GD.Load<Image>($"{ZombieVatSet.Dir}/{v.Name}_lod{l}_vpos.res");
-                if (img.GetWidth() != lod.Vertices || img.GetHeight() != lod.Rows) problems.Add($"{v.Name} Stufe {l}: VAT {img.GetWidth()}×{img.GetHeight()}");
+                if (img.GetWidth() != lod.Width || img.GetHeight() != lod.Rows) problems.Add($"{v.Name} Stufe {l}: VAT {img.GetWidth()}×{img.GetHeight()}");
                 // Füße am Boden: Ruhehaltung (idle, Bild 0) und mitten im Gehen
                 foreach (var cn in new[] { "idle", "gehen" })
                 {
