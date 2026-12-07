@@ -70,6 +70,11 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         CastShadow = ShadowCastingSetting.Off;
     }
 
+    // feste Clipnamen: keine Zeichenketten je Bild (Leistungsprüfer: 0 Belegung im Takt)
+    private static readonly string[] PoseFall = { "umfallen", "umfallen_1", "umfallen_2", "umfallen_3", "umfallen_4" };
+    private static readonly string[] PoseLie = { "liegen", "liegen_1", "liegen_2", "liegen_3", "liegen_4" };
+    private static string PF(int p) => p >= 1 && p <= 4 ? PoseFall[p] : "umfallen_" + p;
+    private static string PL(int p) => p >= 1 && p <= 4 ? PoseLie[p] : "liegen_" + p;
     private static readonly string[] ClipNames = { "idle", "gehen", "schlurfen", "rennen", "angriff", "treffer", "umfallen", "liegen", "kriechen" };
 
     private void RefreshModels(Camera3D cam)
@@ -124,16 +129,17 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             if (rk is ReactKind.Down or ReactKind.GetUp && vd.Poses.Count > 0)
             {
                 var (pose, pt) = vd.Poses[(int)(((uint)i * 2654435761u >> 7) % (uint)vd.Poses.Count)];
-                fallN = $"umfallen_{pose}"; lieN = $"liegen_{pose}"; fallT = pt;
+                fallN = PF(pose); lieN = PL(pose); fallT = pt;
             }
             if (rk == ReactKind.Down)
             {
                 heading = _sim.FallHeading[i];
-                string sfx = _sim.FallFwd[i] != 0 && vd.ClipIndex.ContainsKey("umfallen_lebend_vorn") ? "_vorn" : "";
-                bool own = vd.ClipIndex.TryGetValue("umfallen_lebend" + sfx, out int fk);
+                bool fwd = _sim.FallFwd[i] != 0 && vd.ClipIndex.ContainsKey("umfallen_lebend_vorn");
+                string ownFall = fwd ? "umfallen_lebend_vorn" : "umfallen_lebend", ownLie = fwd ? "liegen_lebend_vorn" : "liegen_lebend";
+                bool own = vd.ClipIndex.TryGetValue(ownFall, out int fk);
                 float ft = own ? vd.Lods[1].Clips[fk].Frames / _vat.Fps : fallT;
-                string lie = own && vd.ClipIndex.ContainsKey("liegen_lebend" + sfx) ? "liegen_lebend" + sfx : lieN;
-                if (_sim.ReactT[i] < ft) { name = own ? "umfallen_lebend" + sfx : fallN; rt = _sim.ReactT[i]; }
+                string lie = own && vd.ClipIndex.ContainsKey(ownLie) ? ownLie : lieN;
+                if (_sim.ReactT[i] < ft) { name = own ? ownFall : fallN; rt = _sim.ReactT[i]; }
                 else { name = (_sim.Maimed[i] & ZombieSim.MaimCrawl) != 0 && vd.ClipIndex.ContainsKey("kriechen") ? "kriechen" : lie; rt = (_sim.ReactT[i] - ft) * 0.5f; }
             }
             else if (rk == ReactKind.GetUp)
@@ -180,7 +186,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             if (vd.Poses.Count > 0)
             {
                 var (pose, ft) = vd.Poses[(int)(((uint)(int)(k.X * 7.31f) ^ (uint)(int)(k.Z * 3.17f) ^ k.Tint) % (uint)vd.Poses.Count)];
-                fallClip = $"umfallen_{pose}"; lieClip = $"liegen_{pose}"; fallT = ft;
+                fallClip = PF(pose); lieClip = PL(pose); fallT = ft;
             }
             bool falling = k.Age < fallT;
             int ci = _vat.ClipOf(vd, falling ? fallClip : lieClip);

@@ -187,8 +187,10 @@ public static partial class TestRunner
         int maxDown = 0, maxBusy = 0;
         var zones = Enum.GetValues<HitZone>();
         var wts = Enum.GetValues<WoundType>();
+        long hitAlloc = 0, tickAlloc = 0;
         for (int t = 0; t < 600; t++)
         {
+            long a0 = GC.GetAllocatedBytesForCurrentThread();
             // je Takt 3 Treffer an nahen Figuren (180/s, Feuergefecht mit Schrot und Explosionen), ohne Tod
             sw.Restart();
             for (int h = 0; h < 3; h++)
@@ -199,17 +201,29 @@ public static partial class TestRunner
                 sim.Hit(i, zones[rnd.Next(zones.Length)], wts[rnd.Next(wts.Length)], 20f + (float)rnd.NextDouble() * 60f, new Vector3((float)rnd.NextDouble() - 0.5f, 0, (float)rnd.NextDouble() - 0.5f), rnd);
             }
             sw.Stop(); hitTimes.Add(sw.Elapsed.TotalMilliseconds);
+            long a1 = GC.GetAllocatedBytesForCurrentThread();
             sw.Restart();
             sim.Update(1f / 60f, sense, rnd);
-            sw.Stop(); times.Add(sw.Elapsed.TotalMilliseconds);
+            sw.Stop();
+            long a2 = GC.GetAllocatedBytesForCurrentThread();
+            if (t >= 120) { hitAlloc += a1 - a0; tickAlloc += a2 - a1; }   // erst nach dem Einschwingen (JIT-Stufen belegen einmalig)
+            times.Add(sw.Elapsed.TotalMilliseconds);
             int down = 0, busy = 0;
             for (int i = 0; i < ZombieSim.Capacity; i++) { if (sim.State[i] == ZState.Free) continue; if (sim.React[i] is ReactKind.Down or ReactKind.GetUp) down++; if (sim.React[i] != ReactKind.None) busy++; }
             maxDown = Math.Max(maxDown, down); maxBusy = Math.Max(maxBusy, busy);
         }
+        // Belegung von Sim.Hit allein: 100.000 Treffer an einer Figur
+        int probe = 0; while (sim.State[probe] == ZState.Free) probe++;
+        var pdir = new Vector3(0.3f, 0, -0.9f);
+        for (int k = 0; k < 2000; k++) sim.Hit(probe, zones[k % zones.Length], wts[k % wts.Length], 30f, pdir, rnd);
+        long b0 = GC.GetAllocatedBytesForCurrentThread();
+        for (int k = 0; k < 100000; k++) sim.Hit(probe, zones[k % zones.Length], wts[k % wts.Length], 30f, pdir, rnd);
+        long pureHit = GC.GetAllocatedBytesForCurrentThread() - b0;
         times.Sort(); hitTimes.Sort();
         double avg = times.Average(), p99 = times[(int)(times.Count * 0.99)], hp99 = hitTimes[(int)(hitTimes.Count * 0.99)];
-        Check("Trefferreaktionen bei 600 Zombies, 180 Treffer/s, CPU je Takt", p99 + hp99 < FrameStats.BudgetMs / 4 && maxDown > 20,
-            string.Format(De, "{0} aktiv, Takt Ø {1:0.000} ms, p99 {2:0.000} ms, Treffer p99 {3:0.000} ms; gleichzeitig am Boden bis {4}, in Reaktion bis {5}; Budget {6:0.00} ms",
-                sim.Active, avg, p99, hp99, maxDown, maxBusy, FrameStats.BudgetMs / 4));
+        // Budget KI nach LEISTUNG.md L8 (Lord 7.12. 07:07): Ø 1,2 ms, p99 1,8 ms je Bild; Treffer ohne Speicherbelegung (GC-Ruckler LP-1/LP-5)
+        Check("Trefferreaktionen bei 600 Zombies, 180 Treffer/s, CPU und Speicher je Takt", avg + hitTimes.Average() <= 1.2 && p99 + hp99 <= 1.8 && pureHit == 0 && maxDown > 20,
+            string.Format(De, "{0} aktiv, Takt Ø {1:0.000} ms, p99 {2:0.000} ms, Treffer p99 {3:0.000} ms (Budget Ø 1,2 / p99 1,8 ms); Belegung 100.000 Treffer {8} B (Messlisten des Tests {4} B), Takt {5:0} B je Takt; gleichzeitig am Boden bis {6}, in Reaktion bis {7}",
+                sim.Active, avg, p99, hp99, hitAlloc, tickAlloc / 480.0, maxDown, maxBusy, pureHit));
     }
 }
