@@ -103,6 +103,7 @@ public static class TestRunner
         Run(BiomeWorldTest);
         if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("LS_TEST"))) foreach (var (n, ok, d) in LordSurvival.Vfx.VfxTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in LordSurvival.Audio.AudioTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);   // Regeln des Game Designers (docs/SPIELREGELN.md)
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
@@ -2154,10 +2155,10 @@ public static class TestRunner
             int before = st.Stock[ware];
             string e2 = Trade.Buy(tr, st, inv, ware);
             bool bought = e1 != null && e2 == null && inv.Count(ware) == 1 && st.Stock[ware] == before - 1 && inv.Count(Trade.Currency) == 500 - Trade.SellPrice(tr, ware);
-            inv.Add("vorschlaghammer", 10);
+            inv.Add("vorschlaghammer", 40);   // Ankauf höchstens Herstellwert (R-H3): ein Hammer bringt ~20 Marken
             int sold = 0; string last = null;
-            for (int k = 0; k < 10 && last == null; k++) { last = Trade.Sell(tr, st, inv, "vorschlaghammer"); if (last == null) sold++; }
-            bool limit = last != null && st.BoughtToday <= Trade.DailyLimit(tr) && sold > 0 && sold < 10;
+            for (int k = 0; k < 40 && last == null; k++) { last = Trade.Sell(tr, st, inv, "vorschlaghammer"); if (last == null) sold++; }
+            bool limit = last != null && st.BoughtToday <= Trade.DailyLimit(tr) && sold > 0 && sold < 40;
             Trade.Refresh(tr, st, 8 * 60 + 1440, w.SeedHash);
             bool newDay = st.BoughtToday == 0 && Trade.Sell(tr, st, inv, "vorschlaghammer") == null;
             int p0 = st.Period; Trade.Refresh(tr, st, 8 * 60 + 1440 * 3, w.SeedHash);

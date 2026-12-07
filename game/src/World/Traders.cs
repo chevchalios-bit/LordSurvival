@@ -46,8 +46,39 @@ public static class Trade
         ["konserve"] = 12, ["wasser"] = 10, ["brunnenwasser"] = 3, ["verband"] = 14, ["schiene"] = 22, ["stoff"] = 4,
         ["schrott"] = 5, ["holz"] = 3, ["rohr"] = 18, ["vorschlaghammer"] = 140, ["spitzhacke"] = 95, ["schaufel"] = 60, ["axt"] = 80,
         ["sicherung"] = 40, ["antibiotika"] = 75, ["forschungsakte"] = 160, ["laborbesteck"] = 70,
-        ["stein"] = 2, ["lehm"] = 2, ["naegel"] = 3, ["brett"] = 4, ["holzkohle"] = 4, ["blech"] = 12, ["kochtopf"] = 35, ["zement"] = 10,
+        ["stein"] = 2, ["lehm"] = 2, ["naegel"] = 1, ["brett"] = 4, ["holzkohle"] = 4, ["blech"] = 12, ["kochtopf"] = 35, ["zement"] = 10,
+        // Game Designer 7.12. (docs/SPIELREGELN.md R-H1): jeder handelbare Gegenstand hat einen Grundwert
+        ["machete"] = 45, ["keule"] = 8, ["eintopf"] = 18, ["leere_flasche"] = 2, ["schatzkarte"] = 25,
     };
+
+    /// <summary>Nie handelbar: Währung selbst und Auftragsgut (gehört dem Auftraggeber).</summary>
+    public static readonly HashSet<string> NotTradable = new() { "marken", "auftragsgut", "teichwasser" };   // Teichwasser: wertlos, nur abkochen
+    /// <summary>Aufschlag für Arbeit auf den Zutatenwert bei hergestellten Gegenständen ohne festen Grundwert.</summary>
+    public const float CraftMarkup = 1.15f;
+
+    /// <summary>
+    /// Hergestellte Gegenstände ohne festen Grundwert (Bauteile, Bausätze, Ziegel, Mörtel, Betonmischung) bekommen ihren Wert
+    /// aus dem Rezept: Summe der Zutatenwerte × 1,15 je Stück, mindestens 1 (R-H2). Billigstes Rezept zählt.
+    /// </summary>
+    static Trade()
+    {
+        for (int pass = 0; pass < 4; pass++)
+            foreach (var r in Craft.All)
+            {
+                string id = r.Out.id;
+                if (NotTradable.Contains(id) || Value.ContainsKey(id) && pass == 0 || r.Station == StationKind.Werkbank && r.Category == "Wiederverwertung") continue;
+                if (!r.In.All(x => Value.ContainsKey(x.id))) continue;
+                int v = Math.Max(1, (int)MathF.Round(r.In.Sum(x => Value[x.id] * x.n) * CraftMarkup / Math.Max(1, r.Out.n)));
+                if (!Value.TryGetValue(id, out int old) || (Derived.Contains(id) && v < old)) { Value[id] = v; Derived.Add(id); }
+                if (!CraftValue.TryGetValue(id, out int cv) || v < cv) CraftValue[id] = v;
+            }
+    }
+    /// <summary>Herstellwert (Zutaten × 1,15) je herstellbarem Gegenstand, billigstes Rezept.</summary>
+    public static readonly Dictionary<string, int> CraftValue = new();
+    /// <summary>Ankaufsgrundlage (R-H3): Händler kaufen Herstellbares höchstens zum Herstellwert an, sonst lohnt Herstellen und Verkaufen.</summary>
+    public static int BuyBase(string id) => CraftValue.TryGetValue(id, out int cv) ? Math.Min(cv, Value[id]) : Value[id];
+    /// <summary>Gegenstände, deren Grundwert aus dem Rezept stammt.</summary>
+    public static readonly HashSet<string> Derived = new();
 
     /// <summary>Händlerruf: Stufen 0–4 ab 0/3/8/15/25 Punkten. Jede Stufe macht 4 % billiger und zahlt 4 % mehr; ab Stufe 2 Ware der nächsten Händlerstufe.</summary>
     public static readonly int[] RepSteps = { 0, 3, 8, 15, 25 };
@@ -55,7 +86,8 @@ public static class Trade
     public static string RepName(int lvl) => lvl switch { 0 => "unbekannt", 1 => "bekannt", 2 => "geschätzt", 3 => "vertraut", _ => "Stammkunde" };
     public const int VolumePerRep = 150;
     public static int SellPrice(Trader t, string id, int lvl = 0) => Math.Max(1, (int)MathF.Round(Value[id] * t.PriceFactor * (1f - 0.04f * lvl)));
-    public static int BuyPrice(Trader t, string id, int lvl = 0) => Math.Max(1, (int)MathF.Round(Value[id] * 0.35f / t.PriceFactor * (1f + 0.04f * lvl)));
+    /// <summary>Ankaufspreis; 0 = zu wenig wert, der Händler nimmt es nicht (R-H3, z. B. einzelne Nägel).</summary>
+    public static int BuyPrice(Trader t, string id, int lvl = 0) => Math.Max(0, (int)MathF.Round(BuyBase(id) * 0.35f / t.PriceFactor * (1f + 0.04f * lvl)));
     /// <summary>Umsatz zählt zum Ruf: je 150 Marken ein Punkt.</summary>
     public static void AddVolume(TraderState st, int marken)
     {
@@ -109,6 +141,7 @@ public static class Trade
         if (!Value.ContainsKey(id)) return "nimmt der Händler nicht";
         if (inv.Count(id) <= 0) return "nicht im Gepäck";
         int price = BuyPrice(t, id, RepLevel(st.Rep));
+        if (price <= 0) return "zu wenig wert, nimmt der Händler nicht";
         if (st.BoughtToday + price > DailyLimit(t)) return "für heute kauft der Händler nichts mehr an";
         inv.Take(id, 1); inv.Add(Currency, price);
         AddVolume(st, price);
