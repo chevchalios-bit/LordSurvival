@@ -245,11 +245,16 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		float xl = bq.x / L + hs.y * 7.0;
 		float seg = floor(xl), t = fract(xl);
 		vec2 hz = sch_hash(vec2(seg, brett * 3.0 + spur) + 11.0);
-		float an = step(hz.x, stufe * 0.75 - 0.08);                   // wie viele Späne fehlen: wächst mit der Stufe
-		// Breite des Spans: in der Mitte voll, zu den Enden spitz (Splitter), Rand zackig längs der Faser
-		float spitz = pow(clamp(sin(t * 3.14159), 0.0, 1.0), 0.6 + 0.8 * hz.y);
-		float zack = (sch_noise(vec2(bq.x * 55.0, brett * 7.0 + spur)) - 0.5) * 0.5;
-		float halb = 0.5 * (0.5 + 0.9 * stufe) * spitz + zack * 0.25;
+		// Späne gehäuft (Bild v3: gleichmäßig verteilte Blätter): nur in Schadensnestern, dort dicht
+		float nest = smoothstep(0.4, 0.75, sch_noise(fp * 1.1 + 31.0) * 0.7 + sch_noise(fp * 3.7 + 5.0) * 0.3 + stufe * 0.25);
+		float an = step(hz.x, (stufe * 0.85 - 0.05) * nest * 1.3);
+		// Breite des Spans: asymmetrisch (eine Seite länger ausgerissen), Enden spitz, Rand zackig längs der Faser
+		vec2 hw = sch_hash(vec2(seg, brett) + 29.0);
+		float ta = pow(t, 0.45 + 1.1 * hw.x);
+		float spitz = pow(clamp(sin(ta * 3.14159), 0.0, 1.0), 0.5 + 0.9 * hz.y);
+		float zack = (sch_noise(vec2(bq.x * 140.0, brett * 7.0 + spur)) - 0.5) * 0.7 + (sch_noise(vec2(bq.x * 37.0, spur * 3.0 + brett)) - 0.5) * 0.4;
+		float halb = 0.5 * (0.35 + 0.9 * stufe) * (0.45 + 0.8 * hw.y) * spitz + zack * 0.22;
+		yl = yl + (hw.x - 0.5) * 0.4 * (1.0 - spitz);   // Spanachse nicht mittig
 		float d = halb - abs(yl - 0.5);                              // > 0 innerhalb des Spans (in Spurbreiten)
 		float fwq = fwidth(yl) + 1e-4;
 		abpl = an * smoothstep(-fwq, fwq, d);
@@ -261,7 +266,8 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		     * (1.0 - smoothstep(0.004, 0.015, pix));
 		if (schaden_brett < 0.0) neig = neig.yx;
 		float rille = sch_noise(vec2(bq.x * 6.0, bq.y * 260.0)) * 0.6 + sch_noise(vec2(bq.x * 2.0, bq.y * 90.0 + 5.0)) * 0.4;
-		innen = schaden_innen * (0.78 + 0.35 * rille) * (0.9 + 0.2 * hz.y);
+		innen = schaden_innen * (0.62 + 0.3 * rille) * (0.85 + 0.2 * hz.y);
+		innen = mix(innen, col * 0.85, 0.2 + 0.25 * hw.y);                     // Staub/Altholz-Ton, nicht frisch geleimt
 		innen *= 1.0 - 0.3 * (1.0 - rand) * an;                        // Kante im Schatten der stehenden Fasern
 		ao *= 1.0 - 0.25 * abpl * (1.0 - rand);
 	} else {
