@@ -76,3 +76,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 06:51 UTC: Bild-QS VFX-Stumpf-MH R2 GESPERRT (formal komplett): P1 Fleisch satinglänzend ohne Fasern, P1 Hals Untersicht glatte Kuppel mit getreppter Saumkante. Backen bleibt gesperrt.
 - 7.12. 07:01 UTC: PR #27 f7f4c8a8 ENDFREIGABE (Code-QS 122/122, R-L2 0 Abw., Liste P erfüllt). Merge nur f7f4c8a8.
 - 7.12. 07:04 UTC: main 9ed7836f = Merge 6318bdf1 + PR #27 f7f4c8a8, Baum = saubere Zusammenführung (merge-tree) – geprüft OK.
+- 7.12. 07:12 UTC: Bild-QS VFX-Stumpf-MH R3 GESPERRT, nur noch P1 Hals-Untersicht Ei-Kuppel mit Treppenfacetten (zerrissener Rand in Geometrie nötig); danach Backen aus Bildsicht frei (Endfreigabe Ober-QS bleibt nötig).
