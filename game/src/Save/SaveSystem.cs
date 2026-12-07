@@ -21,6 +21,7 @@ public sealed class ZombieRec
     public int Sl;         // 1 = schläft
     public int Bm;         // 1 = Blutmondgegner
     public int Mm;         // Gliedverlust (10f): Bit 0 kriecht, Bit 1 einhändig
+    public int Rs;         // Ruhemodus Blutmond (10g): 1 ruht, 2 in dieser Nacht wach
     public int Gm;         // Gore-Maske (abgetrennte Bereiche, VfxGore-Bits)
     public long Tile;
 }

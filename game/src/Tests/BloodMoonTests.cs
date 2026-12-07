@@ -5,6 +5,7 @@ using System.Linq;
 using Godot;
 using LordSurvival.Actors;
 using LordSurvival.Core;
+using LordSurvival.Save;
 using LordSurvival.Vfx;
 using LordSurvival.World;
 
@@ -95,14 +96,25 @@ public static partial class TestRunner
         var sense2 = sense; sense2.Pos = new Vector3(sim.X[near] + 1.5f, sim.Y[near], sim.Z[near]);
         sim.Update(1f / 60f, sense2, rnd);
         bool nearWakes = sim.Rest[near] == 2;
-        int restingBefore = sim.Resting;
+        // Laden mitten in der Nacht (Ober-QS 10g Änderung 2): ruhend und wach bleiben erhalten, RestRegulars legt Geweckte nicht wieder still
+        var recs = new List<ZombieRec>();
+        for (int i = 0; i < ZombieSim.Capacity; i++) if (sim.State[i] != ZState.Free) recs.Add(new ZombieRec { X = sim.X[i], Z = sim.Z[i], St = (int)ZState.Idle, Hid = -1, Rs = sim.Rest[i] });
+        var json = System.Text.Json.JsonSerializer.Serialize(recs, new System.Text.Json.JsonSerializerOptions { IncludeFields = true });
+        var back = System.Text.Json.JsonSerializer.Deserialize<List<ZombieRec>>(json, new System.Text.Json.JsonSerializerOptions { IncludeFields = true });
+        var sim2 = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8));
+        int awakeSaved = recs.Count(z => z.Rs == 2), restSaved = recs.Count(z => z.Rs == 1), loadBad = 0;
+        var idx = new List<int>();
+        foreach (var z in back) { int i = sim2.Spawn(z.X, z.Z, rnd, (ZState)z.St, z.Hid); sim2.Rest[i] = (byte)z.Rs; idx.Add(i); }
+        sim2.RestRegulars(pl.X, pl.Z, 25f);
+        for (int k = 0; k < idx.Count; k++) if (sim2.Rest[idx[k]] != recs[k].Rs) loadBad++;
+        if (awakeSaved < 2 || restSaved < 300 || loadBad > 0) problems.Add($"Laden in der Nacht (wach {awakeSaved}, ruhend {restSaved}, abweichend {loadBad})");
         sim.WakeRested();
         bool endWakes = Enumerable.Range(0, ZombieSim.Capacity).All(i => sim.Rest[i] == 0);
         if (rested < 350 || moved > 0 || chasing > 0) problems.Add($"Ruhe (stillgelegt {rested}, bewegt {moved}, jagen {chasing})");
         if (!keptAwake) problems.Add("nah Jagender wurde stillgelegt");
         if (!hitWakes || !nearWakes || !endWakes) problems.Add($"Wecken (Treffer {hitWakes}, Nähe {nearWakes}, Ende {endWakes})");
         Check("Blutmond 10g: nur Hordenzombies (Gruppen je Stufe), Wellen mit Pause, gleichzeitig je Spieler, Koop-Gruppenstufe, reguläre ruhen", problems.Count == 0,
-            problems.Count == 0 ? string.Format(De, "Stufe {0} (2 Spieler): {1} Wellen {2}, gleichzeitig bis {3}/{4}; Koop 279; {5} von 400 Ortszombies ruhen, 0 bewegt, Treffer/Nähe/Ende wecken",
+            problems.Count == 0 ? string.Format(De, "Stufe {0} (2 Spieler): {1} Wellen {2}, gleichzeitig bis {3}/{4}; Koop 279; {5} von 400 Ortszombies ruhen, 0 bewegt, Treffer/Nähe/Ende wecken, Laden erhält ruhend/wach",
                 gl, stage.Waves.Length, string.Join("→", groupSeq), maxAlive, cap, rested) : string.Join("; ", problems));
     }
 
