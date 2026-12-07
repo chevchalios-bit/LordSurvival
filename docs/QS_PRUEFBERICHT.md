@@ -70,3 +70,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 06:35 UTC: PR #27 Beute als Daten 61bbb7a Code FREI (121/121, R-L2 0 Abweichungen). Endfreigabe nach GroupOf-Wörterbuch/Weight-Cache (Lord-Dauerregel Leistung, LP-5) + Abschnitt Leistung; an Game Designer.
 - 7.12. 06:36 UTC: PR #27 f7f4c8a: GroupOf-Wörterbuch + Gewicht-Cache (3,09 µs/1.937 B → 0,50 µs/245 B je Kiste), SPIELREGELN §5 Leistung. Endfreigabe wartet auf Code-QS f7f4c8a.
 - 7.12. 06:47 UTC: spiel-0.42 d8d319f2 main eingemischt (Main.cs AllocProbe+SysTime), 130/130. Bruch R2 bilder/M2-0.42-bruch-r2 an Bau/Welt, Bild, Code-QS (Bild-QS antwortet über BILD_QS_BEFUNDE.md).
+- 7.12. 06:48 UTC: Bau/Welt Bruch R2 (d8d319f2): Stahlbeton FREI (Bau), Ziegel GESPERRT P1 (facettierter Klumpen statt Stufen je Stein), Holzsplitter P2. Bild-QS + Code-QS (RebarTest) ausstehend.
