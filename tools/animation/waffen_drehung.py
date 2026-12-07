@@ -66,7 +66,10 @@ for clip, c in BER['clips'].items():
         rest.append(round(r.length * 1000, 2))
         # nach der Drehung um den Handursprung bleibt der Drehpunkt der Waffe um r neben der Hand: nur die Waffe verschieben
         vs.append([round(r.x, 5), round(r.z, 5), round(-r.y, 5)])
-    aus['clips'][clip] = dict(waffen_drehung_godot_je_bild=qs, waffen_versatz_in_hand_godot_je_bild=vs, max_grad=round(maxw, 2), rest_drehpunkt_mm_max=max(rest))
+    sprung_g = max([math.degrees(Quaternion((a[3], a[0], a[1], a[2])).rotation_difference(Quaternion((b[3], b[0], b[1], b[2]))).angle) for a, b in zip(qs, qs[1:])] or [0])
+    sprung_mm = max([math.dist(a, b) * 1000 for a, b in zip(vs, vs[1:])] or [0])
+    print(clip, 'größter Sprung Hand-Waffe von Bild zu Bild', round(sprung_g, 2), 'Grad', round(sprung_mm, 2), 'mm')
+    aus['clips'][clip] = dict(sprung_grad_max=round(sprung_g, 2), sprung_mm_max=round(sprung_mm, 2), waffen_drehung_godot_je_bild=qs, waffen_versatz_in_hand_godot_je_bild=vs, max_grad=round(maxw, 2), rest_drehpunkt_mm_max=max(rest))
     print(clip, 'max Drehung', round(maxw, 2), 'Grad, Restversatz Drehpunkt max', max(rest), 'mm')
 json.dump(aus, open(BL.replace('.blend', '_drehung.json'), 'w'), indent=1)
 print('OK')

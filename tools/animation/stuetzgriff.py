@@ -156,6 +156,7 @@ tgt.animation_data.action = bpy.data.actions['ego_makarov_halten']
 setze_bild('ego_makarov_halten', 10)
 bvh = waffe_bvh()
 M = {pb.name: TW @ pb.matrix for pb in tgt.pose.bones}
+M_ORIG_HL = M['hand_l'].copy()   # Stützhand der Vorlage im Entwurfsbild (Bezug für das Mischgewicht)
 B, UP, FW, LI = gun_rahmen()
 mitte = B.translation
 # 'links' zeigt zur Seite, auf der der rechte Daumen liegt (Waffenlinks bei Rechtshändern)
@@ -319,8 +320,8 @@ def k_dl(MM):
 # Rastersuche Daumen links (Abstieg allein bleibt über dem Schlitten hängen): Grundglied zwei Achsen, Beugung Mittel-/Endglied
 _best = (k_dl(M), M)
 _ax0 = M[TL[0]].to_3x3().col[0].copy(); _az0 = M[TL[0]].to_3x3().col[2].copy()
-for a in range(-75, 76, 15):
-    Ma = dreh(M, TL, 0, _ax0, a)
+for _wa in range(-75, 76, 15):
+    Ma = dreh(M, TL, 0, _ax0, _wa)
     for b in range(-75, 76, 15):
         Mb = dreh(Ma, TL, 0, _az0, b)
         for c1 in (-30, 0, 20, 40):
@@ -346,6 +347,7 @@ def mag_rel():
     return Bm.inverted() @ (src.matrix_world @ src.pose.bones['Mag'].head)
 MAG0 = mag_rel()
 ENTWURF = dict(hand_l=Bi @ M['hand_l'])
+REF_HL = Bi @ M_ORIG_HL
 for g in UNTER['hand_l'][1:]: ENTWURF[g] = M['hand_l'].inverted() @ M[g]
 for g in TR: ENTWURF[g] = M['hand_r'].inverted() @ M[g]
 json.dump({k: [list(r) for r in v] for k, v in ENTWURF.items()}, open(a[1].replace('.blend', '_stuetzgriff.json'), 'w'))
@@ -388,7 +390,8 @@ for clip, k in KEY.items():
         setze_bild('ego_makarov_' + clip, f)
         Mf = {pb.name: TW @ pb.matrix for pb in tgt.pose.bones}
         B, _, _, _ = gun_rahmen(); Bn = Matrix.LocRotScale(B.translation, B.to_quaternion(), None)
-        ziel = Bn @ ENTWURF['hand_l']
+        # Gewicht: wie nah ist die Vorlagen-Stützhand ihrer eigenen Haltelage (nicht dem neuen Entwurf, der weit davon liegen darf)
+        ziel = Bn @ REF_HL
         d = (Mf['hand_l'].translation - ziel.translation).length
         w = min(1.0, max(0.0, (FERN - d) / (FERN - NAH))); w = w * w * (3 - 2 * w)
         if (mag_rel() - MAG0).length * 0.825 > 0.004: w = 0.0   # Magazin nicht eingesetzt: Hand arbeitet am Magazin

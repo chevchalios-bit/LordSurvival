@@ -13,7 +13,7 @@ gun = bpy.data.objects['Makarov_base']; body = bpy.data.objects['spieler_Koerper
 KEY = {'halten': 'MK_Idle', 'nachladen_schnell': 'MK_ReloadFast', 'nachladen_leer': 'MK_ReloadFull', 'schuss': 'MK_Shot', 'gehen': 'MK_walk'}
 import os
 if os.environ.get('CLIPS'): KEY = {k: v for k, v in KEY.items() if k in os.environ['CLIPS'].split(',')}
-GRENZE = 0.0004
+GRENZE = float(os.environ.get("GRENZE", "0.0003"))
 DIRS = [Vector(d).normalized() for d in ((1, 0.013, 0.021), (-0.017, 1, 0.011), (0.012, -0.019, 1), (-1, 0.31, -0.27), (0.29, -1, 0.33), (-0.23, 0.37, -1), (0.57, 0.61, -0.55))]
 TW = tgt.matrix_world; BW = body.matrix_world
 names = {g.index: g.name for g in body.vertex_groups}
@@ -63,7 +63,7 @@ def tiefe(bvh, M, kette):
         for n, w in ws:
             p += (M[n] @ (REST_I[n] @ v)) * w
         loc, nor, idx, dist = bvh.find_nearest(p, 0.03)
-        if loc is not None and dist > t and dist > 0.0005 and innen(bvh, p):
+        if loc is not None and dist > t and dist > GRENZE * 0.5 and innen(bvh, p):
             t = dist
     return t
 

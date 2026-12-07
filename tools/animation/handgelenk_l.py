@@ -73,7 +73,8 @@ def swing(a, b):
     return a.normalized().rotation_difference(b.normalized()).to_matrix().to_4x4()
 
 
-for a in [x for x in bpy.data.actions if x.name.startswith('ego_')]:
+_NUR = os.environ.get('CLIPS', '')
+for a in [x for x in bpy.data.actions if x.name.startswith('ego_') and (not _NUR or x.name.split('_', 2)[2] in _NUR.split(','))]:
     t.animation_data.action = a
     if a.slots: t.animation_data.action_slot = a.slots[0]
     f0, f1 = map(int, a.frame_range)
@@ -83,7 +84,7 @@ for a in [x for x in bpy.data.actions if x.name.startswith('ego_')]:
         p = punkte(); st, se = rel(*winkel(p[2], p[1], *p[3:])); vor.append((st, se))
         best = (kosten(st, se, 0, 0), 0, 0)
         if abs(se) > SEIT_MAX or abs(st) > STRECK_MAX:
-            for an in range(-40, 41, 2):
+            for an in range(-56, 57, 2):
                 for aq in range(-30, 31, 3):
                     st2, se2 = bewerten(*p, an, aq)[:2]
                     c = kosten(st2, se2, an, aq)

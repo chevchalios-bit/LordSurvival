@@ -16,6 +16,7 @@ gun = bpy.data.objects['Makarov_base']; body = bpy.data.objects['spieler_Koerper
 KEY = {'halten': 'MK_Idle', 'nachladen_schnell': 'MK_ReloadFast', 'nachladen_leer': 'MK_ReloadFull', 'schuss': 'MK_Shot', 'gehen': 'MK_walk'}
 if os.environ.get('CLIPS'): KEY = {k: v for k, v in KEY.items() if k in os.environ['CLIPS'].split(',')}
 GRENZE = 0.0003
+TOL = float(os.environ.get('TOL', '0.00045'))   # unter der QS-Grenze 0,5 mm: Bild nicht nachbessern (sonst rutscht die Hand am Griff)
 DIRS = [Vector(d).normalized() for d in ((1, 0.013, 0.021), (-0.017, 1, 0.011), (0.012, -0.019, 1), (-1, 0.31, -0.27), (0.29, -1, 0.33), (-0.23, 0.37, -1), (0.57, 0.61, -0.55))]
 TW = tgt.matrix_world; BW = body.matrix_world
 names = {g.index: g.name for g in body.vertex_groups}
@@ -255,7 +256,7 @@ for clip, k in KEY.items():
         kand.sort(key=lambda x: x[0])
         c0, d0, par = kand[0]
         schritte = 0
-        while d0 > 0 and schritte < 30:
+        while d0 > TOL and schritte < 30:
             bb = None
             for j in range(10):
                 for st in ((0.25, 0.5, 1) if j < 6 else (1, 2, 4)):
@@ -267,7 +268,7 @@ for clip, k in KEY.items():
                         if bb is None or k < bb[0]: bb = (k, d, p2)
             if bb is None or bb[1] >= d0 - 1e-6 and bb[1] > 0: break
             par = bb[2]; d0 = bb[1]; schritte += 1
-        if d0 > 0:   # Griffwechsel der Vorlage (Magazin, Schlitten): breitere Suche um die gemeinsame Lage
+        if d0 > TOL:   # Griffwechsel der Vorlage (Magazin, Schlitten): breitere Suche um die gemeinsame Lage
             random.seed(f)
             for _ in range(250):
                 p2 = [GEM[j] + random.uniform(-1, 1) * w for j, w in enumerate((8, 6, 6, 8, 8, 8, 25, 25, 20, 20))]
@@ -276,7 +277,7 @@ for clip, k in KEY.items():
                 d = tiefe(bvh, M2, nah) + max(0.0, kuppe(tb, M2) - KMAX) * 0.2 + daumen_straf(M2)
                 if d + rg(p2) < d0 + rg(par): par, d0 = p2, d
             for _ in range(30):
-                if d0 <= 0: break
+                if d0 <= TOL: break
                 bb = None
                 for j in range(10):
                     for st in ((0.5, 1, 2) if j < 6 else (2, 4, 8)):
@@ -293,19 +294,23 @@ for clip, k in KEY.items():
     # glätten (5 Bilder, nur Bilder mit Bedarf ziehen mit), dann nachprüfen
     fs = sorted(PAR)
     glatt = {}
+    # Abweichung von der gemeinsamen Lage: Hüllkurve (größter Betrag ±4 Bilder), dann Mittel ±8 Bilder -> sanfte Rampen statt Sprünge
+    dl = {f: [PAR[f][j] - GEM[j] for j in range(10)] for f in fs}
+    HB, MB = int(os.environ.get('HUELLE', '4')), int(os.environ.get('MITTEL', '8'))
+    hull = {f: [max((dl[g][j] for g in fs if abs(g - f) <= HB), key=abs) for j in range(10)] for f in fs}
     for f in fs:
-        nb = [PAR[g] for g in fs if abs(g - f) <= 2]
-        glatt[f] = [sum(p[j] for p in nb) / len(nb) for j in range(10)]
+        nb = [hull[g] for g in fs if abs(g - f) <= MB]
+        glatt[f] = [GEM[j] + sum(p[j] for p in nb) / len(nb) for j in range(10)]
     keys = {}; rest_max = 0; kup_max = 0
     for f in fs:
         bvh, tb, M, nah, zent = bild_lage(f, cn)
         wahl = None
-        for par in (glatt[f], PAR[f]):
+        for par in ((glatt[f],) if os.environ.get('NUR_GLATT') else (glatt[f], PAR[f])):   # NUR_GLATT: nie auf die ungeglättete Lage springen
             M2 = pose(M, par, zent) if any(par) else M
             if M2 is None: continue
             d = tiefe(bvh, M2, nah); kp = kuppe(tb, M2)
             if wahl is None or d < wahl[0] - 1e-6: wahl = (d, M2, kp)
-            if d <= 0: break
+            if d <= TOL: break
         d, M2, kp = wahl
         if M2 is not M:
             M2 = zeigefinger_an_abzug(bvh, tb, M2); kp = kuppe(tb, M2); d = tiefe(bvh, M2, nah)
