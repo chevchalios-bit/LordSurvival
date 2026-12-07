@@ -93,7 +93,7 @@
   ],
   "Visier_Kimme": [
    0.0,
-   0.1291,
+   0.1281,
    -0.077
   ],
   "Visier_Korn": [
@@ -204,5 +204,8 @@
     "hinweis": "„Designschaft (Mod)“, fester Schaft statt AR-18-Klappschaft, nicht skaliert"
    }
   ]
- }
+ },
+ "selbst_ergaenzt": [
+  "Kornstift 1,85 × 1,9 mm im sechseckigen Kornschutz (y 0,1165–0,1218, z 0,2457), weil der Mod-Kornschutz innen leer ist (Bild-QS 7.12. P2). Erzeugt mit tools/waffen/kornstift.py vor kit_zu_glb (nach bundle_zu_kit erneut ausführen); Teil des Gehäuses, Material AR181_Scope."
+ ]
 }

@@ -736,7 +736,7 @@
   ],
   "Visier_Korn": [
    0.0,
-   0.0768,
+   0.0798,
    0.5215
   ],
   "Abzug": [
@@ -825,5 +825,31 @@
  "skala": 0.9212,
  "echtlaenge_m": 1.041,
  "laenge_mod_m": 1.13,
- "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9212), Bezug Mossberg 590A1 mit 20-Zoll-Lauf und Standardschaft: 41 Zoll = 1.041 mm; Lords Mod-Modell 1130 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9212), Bezug Mossberg 590A1 mit 20-Zoll-Lauf und Standardschaft: 41 Zoll = 1.041 mm; Lords Mod-Modell 1130 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
+ "drei_mass": {
+  "variante": "Mossberg 590 (12/76), Lauf 18,5″, Faktor 0,9212 (belegt über Abzug–Mündung +1,4 %), Schaft_Standard = Mod-Schaft (lang, LOP ≈14,9″)",
+  "baugruppen": [
+   {
+    "name": "Abzug bis Mündung",
+    "mass": "Abzugzunge (z 0,150) bis Mündung (z −0,510)",
+    "soll": 0.651,
+    "ist": 0.66,
+    "hinweis": "aus Mossberg-Angaben: 39,5″ Gesamt − 13,875″ LOP = 25,6″ (18,5″-Lauf): +1,4 %; gegen 20″ (27,1″ = 0,689) −4,2 %"
+   },
+   {
+    "name": "Schaftlänge (LOP), Mod-Schaft (lang, LOP ≈14,9″)",
+    "mass": "Abzug bis Kolbenende, Schaft_Standard",
+    "soll": 0.352,
+    "ist": 0.378,
+    "hinweis": "Mossberg 13,875″; +7,4 %: Schaft_Standard als Mod-Schaft geführt, nicht gekürzt (Maßstab-Wächter 7.12., M-33 erledigt); P2: Schaft in Echtlänge später"
+   },
+   {
+    "name": "Gesamt",
+    "mass": "Länge mit Schaft_Standard",
+    "soll": 1.003,
+    "ist": 1.038,
+    "hinweis": "39,5″ (18,5″); +3,5 % kommt ganz aus dem längeren Schaft; zufällig = 590 20″ (41″) −0,3 %"
+   }
+  ]
+ }
 }

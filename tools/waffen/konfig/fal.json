@@ -360,7 +360,7 @@
   ],
   "Visier_Korn": [
    0.0,
-   0.0912,
+   0.0976,
    0.31
   ],
   "Abzug": [
@@ -464,5 +464,31 @@
  "skala": 1.0,
  "echtlaenge_m": 1.09,
  "laenge_mod_m": 1.083,
- "hinweis_skala": "Echtmass geprueft: FN FAL: 1.090 mm, Abweichung unter 1 %; Lords Modell 1083 mm, nicht skaliert."
+ "hinweis_skala": "Echtmass geprueft: FN FAL: 1.090 mm, Abweichung unter 1 %; Lords Modell 1083 mm, nicht skaliert.",
+ "drei_mass": {
+  "variante": "FN FAL Standard (7,62×51), Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Gesamt",
+    "mass": "Länge",
+    "soll": 1.09,
+    "ist": 1.083,
+    "hinweis": "FN-Angabe 1090 mm"
+   },
+   {
+    "name": "Lauf",
+    "mass": "Mündung (Feuerdämpfer-Vorderkante am Rahmen) bis Magazin-Vorderkante (Näherung)",
+    "soll": null,
+    "ist": 0.483,
+    "hinweis": "Näherung, nicht bewertet (Maßstab-Wächter 7.12.): FN-Angabe 533 mm ab Patronenlager, Lager liegt hinter der Magazinkante"
+   },
+   {
+    "name": "Gehäuse mit 20er-Magazin",
+    "mass": "Höhe",
+    "soll": null,
+    "ist": 0.22,
+    "hinweis": "Rahmen-Oberkante 0,097 bis Magazin_20-Boden −0,123; FN nennt keine Höhe (imfdb/Small Arms Survey geprüft)"
+   }
+  ]
+ }
 }

@@ -434,7 +434,7 @@
   ],
   "A9": [
    true,
-   "Stahlregel TA 6.12.; Seite B/G ≈1,06, Anschlag ≈1,09. Kein Chrom."
+   "Stahlregel TA 6.12. (Rauheit ≥0,55, Albedo neutral sRGB ≈90): kein Chrom, nichts glüht, Kunststoff/Holz nichtmetallisch."
   ],
   "B3": [
    true,
@@ -442,7 +442,7 @@
   ],
   "B5": [
    true,
-   "Schalldämpfer einzeln montiert; feste Kimme ist Teil des Gehäuses."
+   "Jedes Anbauteil einzeln montiert gezeigt (anbau_*_gesamt/_nah)."
   ],
   "B7": [
    true,
@@ -454,7 +454,7 @@
   ],
   "S1": [
    true,
-   "Kimme um 5 mm angehoben (0,1291, Kimmenschultern statt Kerbengrund): die Kornstiftspitze steht bündig mit den Kimmenschultern, der Ringschutz liegt darüber."
+   "Kornstift im Kornschutz (selbst ergänzt) mittig in der breiten Kimme, Spitze auf Höhe der Schultern (kimme_korn_nah.png, korn_vorn_nah.png)."
   ],
   "S3": [
    true,
@@ -921,6 +921,300 @@
   "S3": [
    true,
    "Gemessen im Anschlagbild: links 32 / rechts 44, Schattenseite 74 %."
+  ]
+ },
+ "revolver357": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahlregel TA 6.12.: Rahmen dunkel brüniert (Seite 36/38/42, B/G 1,09), Trommel Edelstahl wie S&W 627, kein Chrom."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "3 Anbauteile einzeln montiert (Schiene oben, Rotpunkt, Lampe)."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Korn mit Goldperle mittig in der Kimme, Oberkante bündig (kimme_korn_nah.png). Kimme-Marker korrigiert: Konfigwerte sind vor Skala 0,8954."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
+ },
+ "mp5a5": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahlregel TA 6.12.: Gehäuse schwarz brüniert (Seite 35/37/40, B/G 1,08), kein Chrom."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Jedes Anbauteil einzeln montiert gezeigt (anbau_*_gesamt/_nah)."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Kornspitze mittig im Diopter (kimme_korn_nah.png, Marker korrigiert)."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
+ },
+ "p90": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Gehäuse schwarzer Kunststoff, daher dunkel (Seite 28/30/32, B/G 1,08); nichtmetallisch."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Jedes Anbauteil einzeln montiert gezeigt (anbau_*_gesamt/_nah)."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Notvisier: Kornspitze mittig im Ring (kimme_korn_nah.png, Marker korrigiert)."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
+ },
+ "fal": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahlregel TA 6.12. (Seite 46/48/51, B/G 1,07), kein Chrom."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Jedes Anbauteil einzeln montiert gezeigt (anbau_*_gesamt/_nah)."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Kornspitze mittig im Diopter (kimme_korn_nah.png, Marker korrigiert)."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
+ },
+ "m4modular": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahlregel TA 6.12. (Seite 58/60/64, B/G 1,06; Anschlag B/G 1,15 Himmelsseite ≤1,20)."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Jedes Anbauteil einzeln montiert gezeigt (anbau_*_gesamt/_nah)."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Kornspitze mittig im Diopter (kimme_korn_nah.png, Marker korrigiert)."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
+ },
+ "svd": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahl schwarz brüniert, Holz nichtmetallisch (Seite 30/31/33, B/G 1,07): Schattenseite, Lichtseite im Anschlagbild 35/37/40."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Jedes Anbauteil einzeln montiert gezeigt (anbau_*_gesamt/_nah)."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "Korn im Kornschutz mittig in der Kimme, Spitze auf Schulterhöhe (kimme_korn_nah.png)."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
+  ]
+ },
+ "mossberg590": {
+  "A4": [
+   true,
+   "Nah-, Anbau-, Ich-, Gegenlicht- und Seitenbilder füllen das Bild; fern/mittel absichtlich klein (LOD-Abstand 4/15/40 m)."
+  ],
+  "A6": [
+   true,
+   "Schattenseiten dunkelgrau, nicht schwarz; Kanten und Teile lesbar."
+  ],
+  "A8": [
+   true,
+   "Keine Schrift im Bild außer Dateiname im Kontaktbogen."
+  ],
+  "A9": [
+   true,
+   "Stahl brüniert/grau, Holz nichtmetallisch: Seite Mittel 53/55/59 (B/G 1,07), Anschlagbild 60/63/71 (B/G 1,12, Himmelsseite ≤ 1,20) – im Band 40–70."
+  ],
+  "B3": [
+   true,
+   "Keine Löcher oder Restflächen in nah/anbau; LOD2 aus 40 m geschlossen."
+  ],
+  "B5": [
+   true,
+   "Alle 30 Anbauteile einzeln montiert gezeigt (anbau_*_gesamt/_nah): Schäfte, Vorderschäfte, Mündung, Lampen, Laser, Visiere sitzen am Steckplatz."
+  ],
+  "B7": [
+   true,
+   "Ruhelage: Waffe unten rechts, Mündung vorn."
+  ],
+  "B8": [
+   true,
+   "Gegenlicht, Seite, Durchsicht links/rechts/unten angesehen: kein Himmel durch Material."
+  ],
+  "S1": [
+   true,
+   "kimme_korn_nah: Kornspitze mittig im Ghost Ring (Korn-Marker +3 mm korrigiert, 7.12.)."
+  ],
+  "S3": [
+   true,
+   "Schattenseite im Anschlagbild dunkelgrau, nicht schwarz (über 35 % der Lichtseite)."
   ]
  }
 }

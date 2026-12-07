@@ -59,12 +59,12 @@
   ],
   "Visier_Kimme": [
    0.0,
-   0.109,
+   0.1115,
    -0.2153
   ],
   "Visier_Korn": [
    0.0,
-   0.115,
+   0.111,
    0.1064
   ],
   "Abzug": [
@@ -158,5 +158,32 @@
   "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
  },
  "skala": 1.0,
- "hinweis_skala": "Bezug Lauf 225 mm: im Modell ca. 227 mm (Muendung bis Magazin-Oberkante vorn) -> nicht skaliert"
+ "hinweis_skala": "Bezug Lauf 225 mm: im Modell ca. 227 mm (Muendung bis Magazin-Oberkante vorn) -> nicht skaliert",
+ "gegenlicht_faktor": 0.9,
+ "drei_mass": {
+  "variante": "HK MP5A5 (9×19), Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Magazin-Vorderkante (Näherung)",
+    "soll": 0.225,
+    "ist": 0.227,
+    "hinweis": "HK-Angabe 225 mm (imfdb/HK-Datenblatt)"
+   },
+   {
+    "name": "Gehäuse mit 30er-Magazin",
+    "mass": "Höhe",
+    "soll": 0.26,
+    "ist": 0.262,
+    "hinweis": "HK-Angabe Höhe 260 mm"
+   },
+   {
+    "name": "Schaft (Mod-Stellung)",
+    "mass": "Gesamtlänge, Schiebeschaft halb ausgezogen, so im Modell gebaut",
+    "soll": null,
+    "ist": 0.623,
+    "hinweis": "HK: eingeschoben 550 mm, ausgezogen 700 mm; Modell hat eine feste Zwischenstellung (Mod-Schaft-Stellung, keine eigene Raste) – im Spiel als Mod-Schaft führen"
+   }
+  ]
+ }
 }

@@ -517,12 +517,12 @@
   ],
   "Visier_Korn": [
    0.0,
-   0.13504,
+   0.1328,
    -0.06134
   ],
   "Visier_Kimme": [
    0.0,
-   0.128,
+   0.1326,
    -0.183
   ],
   "Abzug": [
@@ -1008,5 +1008,31 @@
  "skala": 0.9671,
  "echtlaenge_m": 0.5,
  "laenge_mod_m": 0.517,
- "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9671), Bezug FN P90: 500 mm; Lords Mod-Modell 517 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9671), Bezug FN P90: 500 mm; Lords Mod-Modell 517 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
+ "drei_mass": {
+  "variante": "FN P90 (5,7×28), Faktor 0,9671",
+  "baugruppen": [
+   {
+    "name": "Gesamt",
+    "mass": "Länge",
+    "soll": 0.5,
+    "ist": 0.5,
+    "hinweis": "FN-Angabe 500 mm"
+   },
+   {
+    "name": "Gehäuse",
+    "mass": "Höhe",
+    "soll": 0.21,
+    "ist": 0.211,
+    "hinweis": "FN-Angabe 210 mm"
+   },
+   {
+    "name": "Gehäuse",
+    "mass": "Breite",
+    "soll": 0.055,
+    "ist": 0.052,
+    "hinweis": "FN-Angabe 55 mm; Lauf (263 mm) außen nicht messbar (Magazin liegt oben, Lauf im Gehäuse)"
+   }
+  ]
+ }
 }

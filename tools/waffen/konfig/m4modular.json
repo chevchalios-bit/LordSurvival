@@ -398,12 +398,12 @@
   ],
   "Visier_Kimme": [
    0.0,
-   0.08862,
+   0.0849,
    -0.14134
   ],
   "Visier_Korn": [
    0.0,
-   0.088,
+   0.0847,
    0.11314
   ],
   "Abzug": [
@@ -508,5 +508,38 @@
  },
  "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
  "skala": 1.0,
- "hinweis_skala": "Kurzlauf, Vorbild Mk18 10,3 Zoll (262 mm); Modell ca. 244 mm -> 1,0, vom Waffen-Designer 6.12. bestaetigt"
+ "hinweis_skala": "Kurzlauf, Vorbild Mk18 10,3 Zoll (262 mm); Modell ca. 244 mm -> 1,0, vom Waffen-Designer 6.12. bestaetigt",
+ "drei_mass": {
+  "variante": "Kurzlauf-AR 7,5–8,5″ (SBR/AR-Pistole) mit 7″-Upper, Faktor 1,0 – Lösung a nach M-31 (nicht Mk18 10,3″)",
+  "baugruppen": [
+   {
+    "name": "Gehäuse-Oberteil (Upper)",
+    "mass": "Länge",
+    "soll": 0.178,
+    "ist": 0.182,
+    "hinweis": "AR-Upper 7″ = 178 mm; gemessen Gehaeuse z 0,025–0,207"
+   },
+   {
+    "name": "Lauf vor dem Upper",
+    "mass": "Gehäusefront bis Mündungsansatz",
+    "soll": 0.19,
+    "ist": 0.185,
+    "hinweis": "sichtbar 0,185 + ≈25 mm Laufverlängerung im Upper ≈ 0,21 m Lauf (≈8,5″); Soll 0,19 für 7,5″ (Maßstab-Wächter); Mündungsaufsatz nicht mitgezählt"
+   },
+   {
+    "name": "Magazin",
+    "mass": "Höhe (Schacht-Oberkante bis Boden)",
+    "soll": null,
+    "ist": 0.14,
+    "hinweis": "Bezug M4 Block II (frei) 0,152; 30er STANAG gekrümmt, senkrechte Projektion; Herstellerwert nicht gefunden"
+   },
+   {
+    "name": "Gesamt",
+    "mass": "Länge mit Mod-Schaft",
+    "soll": null,
+    "ist": 0.565,
+    "hinweis": "Mod-Schaft (Designschaft) kürzer als Serienschaft; Handschutz_MK18 0,214 deckt bei 7,5″ den Mündungsansatz 12 mm ab (Mod-Teil, P2)"
+   }
+  ]
+ }
 }

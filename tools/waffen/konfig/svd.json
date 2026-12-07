@@ -316,5 +316,39 @@
  "skala": 1.0,
  "echtlaenge_m": 1.225,
  "laenge_mod_m": 1.225,
- "hinweis_skala": "Echtmass geprueft: SWD: 1.225 mm; Lords Modell 1225 mm, nicht skaliert."
+ "hinweis_skala": "Echtmass geprueft: SWD: 1.225 mm; Lords Modell 1225 mm, nicht skaliert.",
+ "drei_mass": {
+  "variante": "SWD Dragunow (7,62×54R), Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Gesamt",
+    "mass": "Länge",
+    "soll": 1.225,
+    "ist": 1.225,
+    "hinweis": "Herstellerangabe 1225 mm"
+   },
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Magazin-Vorderkante (Näherung)",
+    "soll": 0.62,
+    "ist": 0.654,
+    "hinweis": "Angabe 620 mm; Näherung schließt Mündungsfeuerdämpfer ein (+5,5 % aus Messweg, nicht skaliert)"
+   },
+   {
+    "name": "Gehäuse mit Magazin",
+    "mass": "Höhe ohne Zielfernrohr",
+    "soll": null,
+    "ist": 0.182,
+    "hinweis": "keine Herstellerangabe ohne Optik"
+   }
+  ]
+ },
+ "vorschau_zusatz_eltern": {
+  "Zielfernrohr_PSO1": [
+   "Seitenmontage"
+  ],
+  "Visier_Rotpunkt": [
+   "Seitenmontage"
+  ]
+ }
 }
