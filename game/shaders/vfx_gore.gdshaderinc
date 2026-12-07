@@ -4,7 +4,8 @@
 //   vertex():   am Ende  GORE_VERTEX
 //   fragment(): nach ALBEDO/ROUGHNESS/SPECULAR  GORE_FRAGMENT
 // INSTANCE_CUSTOM.a = VfxGore.Pack(maske, blut): ganzzahliger Teil Bitmaske der 12 Bereiche, Nachkomma Blutmenge 0–0,99.
-// Bereichsnummer je Dreieck (ab V3) in COLOR.r * 255: 0–11 Körperbereich, 16–25 Stumpfkappe des Bereichs (n - 16), 255 = keiner.
+// Bereichsnummer je Dreieck (ab V3) in COLOR.r * 255: 0–11 Körperbereich, 16–25 Stumpfkappe des Bereichs (n - 16),
+// 32–43 Stumpfform der Schulter/Hüfte für Bereich n - 32 (nur sichtbar, wenn er ab ist; R12), 255 = keiner.
 
 uniform bool gore_regions = true;           // Modelle ohne Vertexfarbe liefern COLOR.r = 1 (255) und bleiben unberührt
 uniform vec3 gore_blood_wet = vec3(0.032, 0.0018, 0.0015);   // linear, dunkles altes Blut
@@ -43,6 +44,11 @@ vec4 gore_vertex(float packed, inout vec3 vtx, vec4 col) {
 		if (region < 12) {
 			// Körperbereich verschwindet, wenn er abgetrennt ist
 			if (((mask >> region) & 1) == 1) vtx = vec3(0.0, -1000.0, 0.0);
+		} else if (region >= 32 && region < 44) {
+			// R12: Stumpfform des Elternbereichs (Schulter/Hüfte mit Stumpfgewichten), nur wenn das Kind ab ist;
+			// das Original liegt im Kindbereich und verschwindet dann. Heile Zombies behalten die unveränderte Form.
+			int r = region - 32;
+			if (((mask >> r) & 1) == 0) vtx = vec3(0.0, -1000.0, 0.0);
 		} else if (region >= 16 && region < 28) {
 			// Stumpfkappe r+16 nur zeigen, wenn r ab ist und sein Elternbereich nicht (sonst hängt sie in der Luft)
 			int r = region - 16;
