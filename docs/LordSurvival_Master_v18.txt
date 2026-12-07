@@ -80,6 +80,8 @@ Vorspann: Ausnahme für die eigenen Mod-Waffen des Auftraggebers im Privatprojek
 
 04a: Optik-Ziele R1 bis R8 aus Lords 13 Referenzbildern vom 7.12.2026. Referenzbilder aus fremden Spielen bleiben projektintern.
 
+01d und 04d: Häuser und POIs orientieren sich viel stärker an 7 Days to Die, ohne zu kopieren. Es gibt keine viereckigen Schuhkartons. Gefordert sind gegliederte Baukörper mit Anbauten, Veranda, Erkern, Dachüberständen, Gauben, Schornstein und Fenstern mit Rahmen und Glas (Lord 7.12.2026).
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -209,6 +211,14 @@ Diese fünf Stufen sind ein eigener Entwurf für LordSurvival. Häufigkeit, Grö
 Grundsatz
 
 Jeder Ort mit Spielwert ist ein POI aus Blöcken nach 04d: Wohnhäuser, Bauernhöfe, Scheunen, Werkstätten, Supermarkt, Tankstelle, Büro, Schule, Kirche, Feuerwache, Raststätte, Hochhausblock und weitere Arten. Jede Art besteht aus Vorlagen mit Zugängen, alternativen Wegen, Schläfergruppen, Endraum und Beute nach Kapitel 09. Aufbau und Spielgefühl orientieren sich stark an 7 Days to Die. Grundrisse, Namen und Ausstattung sind eigene Entwürfe.
+
+Gestaltungsregeln · neu in v18
+
+Jede POI-Vorlage hat einen gegliederten Baukörper. Ein Grundriss ist nie nur ein Kasten. Er bekommt Veranda oder Vordach, Anbau, Erker oder eine L- bzw. T-Form, mit versetzten Bauteilen. Die Dächer sind vielfältig: Giebel-, Walm-, Pult- und Flachdach mit Gauben und verschnittenen Dächern bei L- und T-Grundrissen. Dazu kommen Dachüberstand an Traufe und Ortgang sowie ein Schornstein. Fenster haben Rahmen und Glas, je nach Zustand gesprungen oder vernagelt, und teils Fensterläden. Ein Sockel und ein Gesims gliedern die Fassade, Türen haben eine Stufe vor dem Sockel. Manche Häuser haben eine Garage (Einfahrt nach 04f mit lichter Fahrlänge ab 5,25 m), Zaun oder Gartenmauer und ein Obergeschoss. Fassaden aus verwitterter Holzverschalung mit sichtbarer Maserung, abblätternder Farbe und Schindeldächern folgen dem Optik-Ziel R5 aus 04a.
+
+Alle Teile bestehen aus herstellbaren Blöcken nach 01d und 04d, es gibt keine fertigen Hausmodelle. Vorbild sind die Häuser aus 7 Days to Die. Übernommen werden nur Gliederung und Stimmung, keine Formen, Grundrisse oder Texturen.
+
+Jede POI-Abgabe zeigt je Gebäudeart mindestens drei Varianten aus verschiedenen Seeds. Keine davon darf ein ungegliederter Quader sein (Bau- und Welt-QS). Dazu kommen die Referenz nach Prüfliste A und der Maßstab nach Liste M.
 
 Drei Zustände
 
