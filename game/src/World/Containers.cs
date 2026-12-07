@@ -362,9 +362,12 @@ public static class CrateModels
         if (_cache.TryGetValue(l, out var m)) return m;
         m = new Model();
         string path = Dir + File[(int)l] + ".glb";
-        if (ResourceLoader.Exists(path))
+        var scene = ResourceLoader.Exists(path) ? GD.Load<PackedScene>(path) : null;
+        var root = scene?.Instantiate<Node3D>();
+        if (root == null)
+            GD.PushWarning($"Kistenmodell {path} nicht ladbar (Import veraltet? godot --headless --import) – Ersatzkasten.");
+        else
         {
-            var root = GD.Load<PackedScene>(path).Instantiate<Node3D>();
             foreach (var n in root.FindChildren("*", "", true, false))
             {
                 if (n is MeshInstance3D mi && m.Mesh == null) { m.Mesh = mi.Mesh; m.Box = Rel(root, mi) * mi.Mesh.GetAabb(); }
