@@ -308,8 +308,8 @@
   ],
   "Visier_Kimme": [
    0,
-   0.066,
-   0.1
+   0.0655,
+   0.12
   ],
   "Visier_Korn": [
    0,
@@ -320,10 +320,19 @@
  "hinweis_anbauteile": "Lords M97Parts: Bajonett, Choke, Leuchtkorn, Hitzeschild, Sonderladungen mit eigenen Huelsen (2 sichtbare Patronen). Brand/Kryo/Verstrahlt/Energie sind Fremdteile aus Fallout/Resident Evil und unrealistisch: als Fremdteil markiert, Lord entscheidet.",
  "fremdmarken": "Winchester; Resident Evil Village (Capcom) als Modellherkunft",
  "materialwerte": {},
- "hinweis_marker": "Trench Gun ohne Kimme: Zielrille hinten auf dem Gehaeuse (0,065-0,072), Perlkorn vorn (0,0665), aus Hoehenprofil",
+ "hinweis_marker": "Trench Gun ohne Kimme: Kimme = hinteres Ende der Gehaeuseoberseite (Zielrille, 0,0655 bei z 0,12, vor dem Hahn), Korn = Perlkorn 0,0665; aus Querprofil 7.12.",
  "skala": 0.881,
  "echtlaenge_m": 0.997,
  "laenge_mod_m": 1.132,
  "hinweis_skala": "Massstab-Waechter 7.12. (M-28): Faktor 0,881 (997/1132); danach gesamt 997, Schaftlaenge 357 (+4 %), Abzug-Muendung 640 zu ~654 (−2 %). P2: Bezug aus dem Gedaechtnis, Quelle nachreichen",
- "drei_mass": "Winchester M1897 Trench Gun (Bezug aus dem Gedaechtnis: 20″-Lauf, gesamt ~997 mm, Schaftlaenge ~13,5″ = 343 mm). Modell: gesamt 1132 mm (+13,5 %), Schaftlaenge Abzug-Kolbenende 405 mm (+18 %), Abzug-Muendung 727 mm zu ~654 mm (+11 %). Patronen (Requisit) 50,5/54,6 mm, Ø 18,6/20,8 mm, Mass weicht ab. Massstab-Waechter 7.12. (M-28): Faktor 0,881 (997/1132); danach gesamt 997, Schaftlaenge 357 (+4 %), Abzug-Muendung 640 zu ~654 (−2 %). P2: Bezug aus dem Gedaechtnis, Quelle nachreichen."
+ "drei_mass": "Winchester M1897 Trench Gun (Bezug aus dem Gedaechtnis: 20″-Lauf, gesamt ~997 mm, Schaftlaenge ~13,5″ = 343 mm). Modell: gesamt 1132 mm (+13,5 %), Schaftlaenge Abzug-Kolbenende 405 mm (+18 %), Abzug-Muendung 727 mm zu ~654 mm (+11 %). Patronen (Requisit) 50,5/54,6 mm, Ø 18,6/20,8 mm, Mass weicht ab. Massstab-Waechter 7.12. (M-28): Faktor 0,881 (997/1132); danach gesamt 997, Schaftlaenge 357 (+4 %), Abzug-Muendung 640 zu ~654 (−2 %). P2: Bezug aus dem Gedaechtnis, Quelle nachreichen.",
+ "auge_abstand": 0.26,
+ "anschlag_drehen": {
+  "Hahn": [
+   50,
+   0,
+   0
+  ]
+ },
+ "hinweis_auge": "Auge 26 cm (skaliert) hinter dem Gehaeuseende ueber dem Kolbenhals; Anschlag-/Visierbild mit gespanntem Hahn (+50 Grad), sonst verdeckt der stehende Hahn die Zielrille. Ruhe, Seite, Boden in Rast."
 }

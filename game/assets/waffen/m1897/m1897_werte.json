@@ -18469,7 +18469,7 @@
  "grundspiel_anpassungen": {},
  "varianten": {},
  "hinweis_anbauteile": "Lords M97Parts: Bajonett, Choke, Leuchtkorn, Hitzeschild, Sonderladungen mit eigenen Huelsen (2 sichtbare Patronen). Brand/Kryo/Verstrahlt/Energie sind Fremdteile aus Fallout/Resident Evil und unrealistisch: als Fremdteil markiert, Lord entscheidet.",
- "hinweis_marker": "Trench Gun ohne Kimme: Zielrille hinten auf dem Gehaeuse (0,065-0,072), Perlkorn vorn (0,0665), aus Hoehenprofil",
+ "hinweis_marker": "Trench Gun ohne Kimme: Kimme = hinteres Ende der Gehaeuseoberseite (Zielrille, 0,0655 bei z 0,12, vor dem Hahn), Korn = Perlkorn 0,0665; aus Querprofil 7.12.",
  "fremdmarken": "Winchester; Resident Evil Village (Capcom) als Modellherkunft",
  "lizenz": {
   "modell": "Fallout-4-Mod 'Resident Evil Village - M1897' (Nexus), ueber Lords Mod: ROT, nur privat",
