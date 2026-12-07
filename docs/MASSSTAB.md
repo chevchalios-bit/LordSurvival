@@ -165,6 +165,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-32 | erledigt | FAL (Gesamt −0,6 %, Höhe 0,220, Lauf-Näherung nicht bewertet), MP5A5 „Schaft (Mod-Stellung)“. | Waffen-Umwandlung |
 | M-33 | erledigt / P2 | Mossberg 590 18,5″ ×0,9212: Abzug–Mündung 0,660/0,651 (+1,4 %), gesamt +3,5 %; Schaft_Standard = „Mod-Schaft (lang, LOP ≈14,9″)“ (+7,4 %), P2 Echtschaft. | Waffen-Umwandlung |
 | M-34 | P2 | POI-Fassadenbilder poi-v1-r2: Maßstabsfigur steht vor dem Sockel statt in der Fassadenebene (wirkt ≈15 % zu groß); Maße selbst ok. | POI-Designer |
+| M-35 | P2 | POI Runde 3 (g9tovz e954e9db): Veranda-Pultdach lichte Höhe am Rand 2,00 m über dem Zugang zur Haustür (Richtwert Traufkante über Wegen/Türen ≥2,20 m, 3.2). Vorschlag: Platten außen ab 2,25 m (z. B. Plate(2,5)/(5,8) statt (0,4)/(4,8)). Anbau-Traufe 3,0 m, Geländer 0,95 m, Fenster 1,0/2,0 m ok. | POI-Designer |
 
 ## 6. Werkzeug
 
