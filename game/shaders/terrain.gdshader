@@ -184,7 +184,7 @@ void fragment() {
 		if (f > 0.02) {
 			lage(i2, wpos.xz + vec2(13.7, 5.3), t_mix, fern_k, a2, n2);
 			// Höhenblende: Laub liegt über Erde, Erde füllt die Senken
-			float hb = smoothstep(-0.12, 0.12, (n2.b + f) - (n1.b + (1.0 - f)));
+			float hb = smoothstep(-0.12, 0.12, 0.4 * (n2.b - n1.b) + 2.0 * f - 1.0);   // Höhe nur noch schwach (Bild-QS: graue Steine der Waldbodenlage je Kachel als Tupfen)
 			// Hochgebirge: Kieslage (hell) stach mit ihren Steinspitzen durch die Steinlage, je Kachel an derselben Stelle
 			// (Punktraster von oben, Bild-QS R3). Dort weich nach Anteil mischen statt nach Höhe.
 			hb = mix(hb, f, bb.g * 0.85);
