@@ -116,8 +116,22 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             var rk = _sim.React[i];
             float heading = _sim.Heading[i];
             float rt = -1f;
-            if (rk == ReactKind.Down) { heading = _sim.FallHeading[i]; if (_sim.ReactT[i] < vd.FallTime) { name = "umfallen"; rt = _sim.ReactT[i]; } else { name = (_sim.Maimed[i] & ZombieSim.MaimCrawl) != 0 && vd.ClipIndex.ContainsKey("kriechen") ? "kriechen" : "liegen"; rt = (_sim.ReactT[i] - vd.FallTime) * 0.5f; } }
-            else if (rk == ReactKind.GetUp) { heading = _sim.FallHeading[i]; name = "umfallen"; rt = vd.FallTime * Math.Clamp(1f - _sim.ReactT[i] / ZombieSim.GetUpTime, 0f, 1f); }
+            // eigene Clips umfallen_lebend (aus dem Stand) und aufstehen nutzen, sobald der VAT-Satz sie hat; sonst umfallen vor- und rückwärts
+            if (rk == ReactKind.Down)
+            {
+                heading = _sim.FallHeading[i];
+                bool own = vd.ClipIndex.TryGetValue("umfallen_lebend", out int fk);
+                float ft = own ? vd.Lods[1].Clips[fk].Frames / _vat.Fps : vd.FallTime;
+                if (_sim.ReactT[i] < ft) { name = own ? "umfallen_lebend" : "umfallen"; rt = _sim.ReactT[i]; }
+                else { name = (_sim.Maimed[i] & ZombieSim.MaimCrawl) != 0 && vd.ClipIndex.ContainsKey("kriechen") ? "kriechen" : "liegen"; rt = (_sim.ReactT[i] - ft) * 0.5f; }
+            }
+            else if (rk == ReactKind.GetUp)
+            {
+                heading = _sim.FallHeading[i];
+                float u = Math.Clamp(_sim.ReactT[i] / ZombieSim.GetUpTime, 0f, 1f);
+                if (vd.ClipIndex.TryGetValue("aufstehen", out int ak)) { name = "aufstehen"; rt = u * (vd.Lods[1].Clips[ak].Frames / _vat.Fps - 0.01f); }
+                else { name = "umfallen"; rt = vd.FallTime * (1f - u); }
+            }
             else if (rk == ReactKind.Stagger && vd.ClipIndex.TryGetValue("treffer", out int tk) && _sim.ReactT[i] < vd.Lods[1].Clips[tk].Frames / _vat.Fps) { name = "treffer"; rt = _sim.ReactT[i]; }
             else if ((_sim.Maimed[i] & ZombieSim.MaimCrawl) != 0 && name != "angriff" && vd.ClipIndex.ContainsKey("kriechen")) name = "kriechen";
             int ci = _vat.ClipOf(vd, name);
