@@ -26,6 +26,7 @@ public static class WaffenTest
         Try("Waffen: Waffe aus dem aktiven Gürtelplatz", BeltTest);
         Try("Waffen: Griffposen aus Animationsquellen", GripTest);
         Try("Waffen: Ego-Schwungclips 1:1", ClipTest);
+        Try("Waffen: Nahkampf-Treffer auf dem Strahl", HitRayTest);
         return res;
     }
 
@@ -128,6 +129,27 @@ public static class WaffenTest
         }
         root.Free();
         return (n >= 6 && errs.Count == 0, errs.Count == 0 ? $"{n} Waffen mit Clip, Spuren nur Arme/Finger, Bahn = Clip, Treffer z. B. Axt {WeaponDefs.Get("axt").HitDelay:0.000} s" : string.Join("; ", errs));
+    }
+
+    /// <summary>ZombieSim.HitRay (W2): trifft den nächsten Zombie auf dem Strahl, überspringt skip, nur nahe Zombies (Lod 0),
+    /// nichts jenseits der Reichweite oder neben dem Strahl.</summary>
+    private static (bool, string) HitRayTest()
+    {
+        var w = new World.WorldGen(new World.WorldConfig { Seed = "LORD-16" });
+        var sim = new Actors.ZombieSim(w, new Actors.HordeDirector(w, w.SeedHash, 8));
+        var rnd = new Random(3);
+        float x0 = 0, z0 = 0;
+        int Sp(float dz, float dx = 0) { int i = sim.Spawn(x0 + dx, z0 - dz, rnd); sim.Lod[i] = 0; sim.Scale[i] = 1f; return i; }
+        int a = Sp(1.2f), b = Sp(2.0f), side = Sp(1.5f, 0.9f), far = Sp(3.5f), lod = Sp(0.8f);
+        sim.Lod[lod] = 1;
+        var o = new Vector3(x0, sim.Y[a] + 1.5f, z0); var dir = new Vector3(0, 0, -1);
+        int h1 = sim.HitRay(o, dir, 2.5f, 0.05f, out float d1);
+        int h2 = sim.HitRay(o, dir, 2.5f, 0.05f, out _, a);
+        int h3 = sim.HitRay(o, dir, 2.5f, 0.05f, out _, a) == b ? sim.HitRay(o, dir, 1.5f, 0.05f, out _, a) : -2;
+        int hSide = sim.HitRay(o, new Vector3(0.9f, 0, -1.5f).Normalized(), 2.5f, 0.05f, out _);
+        int hUp = sim.HitRay(o + new Vector3(0, 2.5f, 0), dir, 2.5f, 0.05f, out _);
+        bool ok = h1 == a && d1 > 0.7f && d1 < 1.2f && h2 == b && h3 == -1 && hSide == side && hUp == -1 && far >= 0;
+        return (ok, $"erster {(h1 == a ? "vorderer" : h1.ToString())} bei {d1:0.00} m, mit skip {(h2 == b ? "zweiter" : h2.ToString())}, Reichweite 1,5 m ohne Treffer {h3 == -1}, seitlich {(hSide == side ? "getroffen" : hSide.ToString())}, über den Köpfen {(hUp == -1 ? "nichts" : hUp.ToString())}, Lod>0 übersprungen");
     }
 
     private static (bool, string) IkTest()

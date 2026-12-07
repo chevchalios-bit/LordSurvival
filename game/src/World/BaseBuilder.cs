@@ -59,7 +59,7 @@ public sealed class BaseBuilder
     public static int Span(BMat m) => m switch { BMat.Holz => 3, BMat.Blech => 5, BMat.Ziegel => 2, BMat.Putz => 2, BMat.Stahl => 6, BMat.Stahlbeton => 5, _ => 4 };
     public static float MaxHp(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 3f, BMat.Ziegel => 3.5f, BMat.Putz => 3.2f, BMat.Stahl => 8f, BMat.Stahlbeton => 7f, _ => 5f }) * (s == BShape.Block ? 300f : Blocks.Share[(int)s] >= 0.75f ? 300f : 200f) * (Blocks.Share[(int)s] <= 0.25f ? 0.6f : 1f);
     public static Mat PieceMat(BMat m) => m switch { BMat.Holz => Mat.Wood, BMat.Blech or BMat.Stahl => Mat.Steel, BMat.Ziegel => Mat.Brick, BMat.Putz => Mat.Plaster, _ => Mat.Concrete };
-    public static string StationName(BMat m) => m switch { BMat.Holz => "Werkbank", BMat.Blech or BMat.Stahl => "Schmiede", _ => "Betonmischer" };
+    public static string StationName(BMat m) => m switch { BMat.Holz or BMat.Ziegel => "Werkbank", BMat.Blech or BMat.Stahl => "Schmiede", _ => "Betonmischer" };
 
     /// <summary>Bauteile werden vorher an Stationen hergestellt (Kapitel 08): Holz an der Werkbank, Blech an der Schmiede, Beton am Betonmischer.</summary>
     public static string ItemOf(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}" : KitOf(m);

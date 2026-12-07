@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.IO;
 using Godot;
@@ -25,6 +26,7 @@ public partial class VfxVorschau : Node3D
     {
         _out = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "bilder", "vfx"));
         Directory.CreateDirectory(_out);
+        if (OS.GetEnvironment("VFX_TEST") != "") { foreach (var (n, ok, d) in VfxTest.Run()) GD.Print($"TEST {(ok ? "OK  " : "FEHL")} {n}: {d}"); GetTree().Quit(); return; }
         GetWindow().Size = new Vector2I(1600, 900);
 
         var env = new WorldEnvironment
@@ -39,6 +41,7 @@ public partial class VfxVorschau : Node3D
         };
         AddChild(env);
         AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-48, -35, 0), LightEnergy = 1.6f, ShadowEnabled = true, LightColor = new Color(1f, 0.95f, 0.86f) });
+        AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-20, 150, 0), LightEnergy = 0.35f, ShadowEnabled = false, LightColor = new Color(0.8f, 0.86f, 1f) });   // Gegenlicht/Aufhellung
 
         // Boden (Erde) und Wand (Putz), Holzbalken, Betonblock, Blechplatte
         Box(new Vector3(0, -0.5f, 0), new Vector3(30, 1, 30), new Color(0.36f, 0.31f, 0.24f), 0.95f, 0, Surface.Earth);
@@ -51,7 +54,7 @@ public partial class VfxVorschau : Node3D
         Box(new Vector3(0.4f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.55f, 0.28f, 0.2f), 0.9f);
         Box(new Vector3(2.2f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.05f), new Color(0.45f, 0.47f, 0.5f), 0.4f, 0.8f);
 
-        _vfx = new VfxSystem(null, new VfxSettings { ParticleCollision = true });
+        _vfx = new VfxSystem(null, new VfxSettings { ParticleCollision = true, PlaceholderParts = true });
         AddChild(_vfx);
 
         _zombie = MakeZombie(new Vector3(0, 0, -1.6f));
@@ -77,6 +80,15 @@ public partial class VfxVorschau : Node3D
             () => { BloodRow(); Look(new Vector3(0.75f, 1.3f, 5.2f), new Vector3(0.75f, 0.95f, 2.6f)); _wait = 4; Shot("07_blut_am_koerper"); },
             () => { if (!GoreRow()) { _step++; return; } Look(new Vector3(0.3f, 1.4f, -3.6f), new Vector3(0.0f, 1.0f, -6.2f)); _wait = 4; Shot("08_gore_bereiche"); },
             () => { Look(new Vector3(0.75f, 1.55f, -4.9f), new Vector3(0.0f, 1.35f, -6.2f)); _wait = 4; Shot("09_gore_stumpf_nah"); },
+            // QS: Nahaufnahmen 1600×900 – Halsstumpf, Armstumpf, Schrägansicht (Bildpunkte aus 09 auf die Figur zurückgerechnet)
+            // QS F2: Nahaufnahmen 1600×900 direkt auf die Gelenke der Figuren (Skelett), Blick entlang der Schnittrichtung
+            () => { StumpCam(1, "neck_01", "head", 0.42f, 0.0f, 1.3f); _wait = 4; Shot("09c_stumpf_hals_nah"); },
+            () => { StumpCam(2, "upperarm_r", "lowerarm_r", 0.55f, 0.9f, 0.6f); _wait = 4; Shot("09d_stumpf_arm_nah"); },
+            () => { StumpCam(1, "neck_01", "head", 0.5f, 0.0f, 0.6f); _wait = 4; Shot("09e_stumpf_schraeg"); },
+            () => { AlongCam(2, "thigh_r", "calf_r", 0.6f, 0.3f); _wait = 4; Shot("09f_stumpf_bein_nah"); },
+            () => { AlongCam(1, "lowerarm_l", "hand_l", 0.35f, 0.5f); _wait = 4; Shot("09g_stumpf_unterarm_nah"); _cam.Fov = 60; },
+            () => { Look(new Vector3(-2.4f, 1.9f, 6.4f), new Vector3(-5.0f, 0.3f, 2.8f)); GoreFlug(); _wait = 12; Shot("11a_gore_teile_flug"); },
+            () => { _wait = 60 * 5; Shot("11b_gore_teile_liegen"); GD.Print($"Teile {_vfx.PartsSpawned} aktiv {_vfx.ActiveParts} Lachen {_vfx.PartPools}"); },
             () => GetTree().Quit(),
         };
     }
@@ -131,7 +143,40 @@ public partial class VfxVorschau : Node3D
         }
     }
 
-    private void Look(Vector3 from, Vector3 to) { _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); }
+    private void Look(Vector3 from, Vector3 to) { _cam.Fov = 60; _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); }
+
+    private readonly List<Node3D> _goreFigs = new();
+    /// <summary>Kamera vor einen Stumpf: Gelenk (Knochenkopf) als Ziel, Blick aus Richtung des abgetrennten Teils, leicht seitlich.</summary>
+    private void StumpCam(int fig, string bone, string next, float dist, float side, float up = 0.15f)
+    {
+        // Figuren stehen bei z = -6,2 und schauen zur Kamera (+z); "side" = nach außen (von der Körpermitte weg), "up" = Höhe
+        if (fig >= _goreFigs.Count || FindSkel(_goreFigs[fig]) is not { } sk) return;
+        int b = sk.FindBone(bone);
+        if (b < 0) return;
+        var h = sk.GlobalTransform * sk.GetBoneGlobalPose(b).Origin;
+        float sx = Mathf.Abs(h.X - _goreFigs[fig].GlobalPosition.X) < 0.03f ? 0f : Mathf.Sign(h.X - _goreFigs[fig].GlobalPosition.X);
+        var off = new Vector3(sx * side, up, 1f - Mathf.Abs(side) * 0.5f).Normalized() * dist;
+        Zoom(h + off, h, 30f);
+    }
+    /// <summary>Kamera entlang der Gliedrichtung (vom abgetrennten Teil her) auf den Stumpf, leicht von vorn.</summary>
+    private void AlongCam(int fig, string bone, string next, float dist, float front)
+    {
+        if (fig >= _goreFigs.Count || FindSkel(_goreFigs[fig]) is not { } sk) return;
+        int b = sk.FindBone(bone), nb = sk.FindBone(next);
+        if (b < 0 || nb < 0) return;
+        var h = sk.GlobalTransform * sk.GetBoneGlobalPose(b).Origin;
+        var t = sk.GlobalTransform * sk.GetBoneGlobalPose(nb).Origin;
+        var d = (t - h).Normalized();
+        Zoom(h + (d + new Vector3(0, 0, front)).Normalized() * dist, h, 32f);
+    }
+
+    private static Skeleton3D FindSkel(Node n)
+    {
+        if (n is Skeleton3D s) return s;
+        foreach (var c in n.GetChildren()) if (FindSkel(c) is { } r) return r;
+        return null;
+    }
+    private void Zoom(Vector3 from, Vector3 to, float fov) { _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); _cam.Fov = fov; }
 
     private string _pending;
     private void Shot(string name) => _pending = name;
@@ -173,8 +218,8 @@ public partial class VfxVorschau : Node3D
         const string fa = "res://assets/vfx/_test/gore_vat_test.glb";
         string f = ResourceLoader.Exists(fa) ? fa : "res://assets/vfx/_test/gore_koerper_bereiche.glb";
         if (!ResourceLoader.Exists(f)) return false;
-        string[] clips = { "gehen", "angriff", "schlurfen" };
-        float[] at = { 0.45f, 0.5f, 0.8f };
+        string[] clips = { "gehen", "angriff", "kriechen" };   // Figur 3 ohne Bein kriecht (VfxGore.MustCrawl): Stümpfe liegen waagerecht im Licht
+        float[] at = { 0.45f, 0.5f, 0.5f };
         var scene = GD.Load<PackedScene>(f);
         var shader = GD.Load<Shader>("res://assets/vfx/_test/gore_test.gdshader");
         int[] masks =
@@ -189,6 +234,7 @@ public partial class VfxVorschau : Node3D
             var n = scene.Instantiate<Node3D>();
             AddChild(n);
             n.Position = new Vector3(-1.1f + k * 1.1f, 0, -6.2f);
+            _goreFigs.Add(n);
             ApplyGore(n, shader, VfxGore.Pack(masks[k], blood[k]));
             HideLod1(n);
             if (FindPlayer(n) is { } ap && ap.HasAnimation(clips[k]))
@@ -199,6 +245,17 @@ public partial class VfxVorschau : Node3D
             }
         }
         return true;
+    }
+
+    /// <summary>V3: Kopf, Arm und Bein fliegen nach Treffern von rechts davon, dazu Brocken aus dem Bauch.</summary>
+    private void GoreFlug()
+    {
+        var feet = new Vector3(-3.4f, 0, 3.4f);
+        var dir = new Vector3(-1, 0.1f, -0.3f).Normalized();
+        _vfx.SpawnPart(VfxGore.Head, feet, 0.4f, 1f, dir, 0.9f);
+        _vfx.SpawnPart(VfxGore.UpperArmR, feet, 0.4f, 1f, dir, 0.7f);
+        _vfx.SpawnPart(VfxGore.ShinL, feet + new Vector3(0.6f, 0, 0), 0.4f, 1f, dir, 0.6f);
+        _vfx.SpawnGibs(feet + new Vector3(0, 1.0f, 0), dir, 6, 0.8f);
     }
 
     private static AnimationPlayer FindPlayer(Node n)
@@ -222,6 +279,10 @@ public partial class VfxVorschau : Node3D
                 var src = mi.GetActiveMaterial(s) as BaseMaterial3D;
                 var m = new ShaderMaterial { Shader = shader };
                 m.SetShaderParameter("tex", src?.AlbedoTexture);
+                // volle PBR-Daten des Modells (Lord: Vorschau wirkte flach) – Normalkarte und AO/Rauheit/Metall
+                if (src?.NormalTexture != null) { m.SetShaderParameter("nrm", src.NormalTexture); m.SetShaderParameter("has_nrm", true); }
+                var ormTex = (src as OrmMaterial3D)?.OrmTexture ?? src?.RoughnessTexture ?? src?.AOTexture;
+                if (ormTex != null) { m.SetShaderParameter("orm", ormTex); m.SetShaderParameter("has_orm", true); }
                 m.SetShaderParameter("packed", packed);
                 mi.SetSurfaceOverrideMaterial(s, m);
             }

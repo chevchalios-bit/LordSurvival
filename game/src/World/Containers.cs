@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using LordSurvival.Actors;
+using LordSurvival.Core;
 using LordSurvival.UI.Kit;
 using LordSurvival.UI.Loot;
 
@@ -274,4 +275,160 @@ public sealed class Containers
 public partial class LagerkisteVorschau : Node3D
 {
     public override void _Ready() => Containers.BuildStorage(new InteractWorld(), this, Vector3.Zero, 0.4f);
+}
+
+/// <summary>Zustand einer Beutekiste (fab_kisten v2, Master v18 01d): passt zum Zustand des POI.</summary>
+public enum CrateLook : byte { Intakt, Abgenutzt, Offen, Zerstoert, Truemmer }
+
+/// <summary>
+/// Beutekisten als echte Modelle (Board V9b, Master v18 01d Zustände, 06 Beute): Bretterkiste des Asset-Threads (fab_kisten v2,
+/// Megascans-Holz wie holz_natur) in fünf Zuständen, gebaut im Maß 1,00 × 0,66 × 0,67 m (ein Feld, nicht skaliert).
+/// Intakte POIs (fluchtartig verlassen) zeigen geschlossene, saubere oder abgenutzte Kisten, ab und zu eine mit verschobenem Deckel;
+/// zerstörte offene oder zerschlagene, völlig zerstörte (Stadtkern) zerschlagene. Trümmer sind leer und nur Deko, nie Beutekiste.
+/// Kollision nach Form aus den konvexen Teilen der glb (Körper, Kufen, Wände, Deckel); lose Bretter am Boden haben keine.
+/// Deckel und lose Bretter ragen über den Kasten hinaus: Drehung und notfalls ein kleinerer Zustand werden so gewählt,
+/// dass alles im Raum bleibt und kein Möbel schneidet.
+/// </summary>
+public static class CrateModels
+{
+    public const string Dir = "res://assets/models/kisten/";
+    private static readonly string[] File = { "kiste_holz_intakt", "kiste_holz_abgenutzt", "kiste_holz_offen", "kiste_holz_zerstoert", "kiste_holz_truemmer" };
+    public static string FileOf(CrateLook l) => File[(int)l];
+
+    private sealed class Model { public Mesh Mesh; public readonly List<(Shape3D shape, Transform3D at)> Shapes = new(); public Aabb Box; }
+    private static readonly Dictionary<CrateLook, Model> _cache = new();
+
+    /// <summary>Nur für Bilder (LS_KISTEN_ALLE=1): alle Beute-Zustände gemischt, weil die Welt noch keine zerstörten Häuser mit Innenraum hat.</summary>
+    public static bool AllLooks = System.Environment.GetEnvironmentVariable("LS_KISTEN_ALLE") == "1";
+
+    /// <summary>Zustand aus POI-Zustand und Kisten-Seed, reproduzierbar (Master 01d: Zustand aus Seed und Ort).</summary>
+    public static CrateLook LookFor(bool ruined, bool heavy, ulong seed)
+    {
+        double u = (Rng.Mix(seed, 0xC4A7E) >> 11) * (1.0 / (1UL << 53));
+        if (AllLooks) return (CrateLook)(int)(u * 4);
+        // intakt, fluchtartig verlassen: meist geschlossen, etwa jede siebte Kiste mit verschobenem Deckel (hastig durchwühlt)
+        if (!ruined) return u < 0.15 ? CrateLook.Offen : heavy || u >= 0.55 ? CrateLook.Abgenutzt : CrateLook.Intakt;
+        if (heavy) return u < 0.8 ? CrateLook.Zerstoert : CrateLook.Offen;
+        return u < 0.45 ? CrateLook.Offen : CrateLook.Zerstoert;
+    }
+
+    /// <summary>Nächstkleinerer Zustand, wenn Deckel oder Bretter keinen Platz haben.</summary>
+    public static CrateLook Smaller(CrateLook l) => l switch
+    {
+        CrateLook.Truemmer => CrateLook.Zerstoert,
+        CrateLook.Zerstoert => CrateLook.Offen,
+        _ => CrateLook.Abgenutzt,
+    };
+
+    /// <summary>Grundriss (X/Z) relativ zur Stellplatzmitte nach Drehung um yaw.</summary>
+    public static Rect2 Footprint(CrateLook l, float yaw)
+    {
+        var b = new Transform3D(new Basis(Vector3.Up, yaw), Vector3.Zero) * BoxOf(l);
+        return new Rect2(b.Position.X, b.Position.Z, b.Size.X, b.Size.Z);
+    }
+
+    /// <summary>
+    /// Zustand und Drehung für einen Stellplatz: room = begehbare Fläche des Raumes (Größe 0 = keine Prüfung, z. B. Bunker),
+    /// blocked = Möbel-Grundrisse. Probiert die vier rechten Winkel (Beginn nach Seed), dann den nächstkleineren Zustand.
+    /// Toleranz 3 cm für die Deckelkante an der Wand; zerschlagene Kisten brauchen ihren vollen Platz mit 4 cm Rand.
+    /// </summary>
+    public static (CrateLook look, float yaw) Place(CrateLook want, Vector2 at, Rect2 room, IEnumerable<Rect2> blocked, ulong seed)
+    {
+        int start = (int)(Rng.Mix(seed, 0x7A3) % 4);
+        // ohne Raumangabe (Bunker, Sonderfälle) nur geschlossene Kisten: Deckel und Bretter könnten sonst in eine Wand ragen
+        if (room.Size == Vector2.Zero) return (want == CrateLook.Intakt ? CrateLook.Intakt : CrateLook.Abgenutzt, (start & 1) == 0 ? 0f : MathF.PI);
+        for (var l = want; ; l = Smaller(l))
+        {
+            // zerschlagen/Trümmer (LIESMICH fab_kisten v2): Platzbedarf mit Rand 1,5 × 1,5 m, ohne Toleranz an der Wand
+            bool loose = l >= CrateLook.Zerstoert;
+            var area = loose ? room : room.Grow(0.03f);
+            for (int k = 0; k < 4; k++)
+            {
+                float yaw = ((start + k) % 4) * MathF.PI / 2;
+                var fp = Footprint(l, yaw);
+                fp.Position += at;
+                if (loose) fp = fp.Grow(0.04f);
+                if (!area.Encloses(fp)) continue;
+                bool hit = false;
+                if (blocked != null) foreach (var r in blocked) if (r.Intersects(fp)) { hit = true; break; }
+                if (!hit) return (l, yaw);
+            }
+            if (l == CrateLook.Abgenutzt || l == CrateLook.Intakt) return (l, (start & 1) == 0 ? 0f : MathF.PI);   // geschlossene Kiste: Stellplatz ist dafür geplant
+        }
+    }
+
+    private static Model Get(CrateLook l)
+    {
+        if (_cache.TryGetValue(l, out var m)) return m;
+        m = new Model();
+        string path = Dir + File[(int)l] + ".glb";
+        var scene = ResourceLoader.Exists(path) ? GD.Load<PackedScene>(path) : null;
+        var root = scene?.Instantiate<Node3D>();
+        if (root == null)
+            GD.PushWarning($"Kistenmodell {path} nicht ladbar (Import veraltet? godot --headless --import) – Ersatzkasten.");
+        else
+        {
+            foreach (var n in root.FindChildren("*", "", true, false))
+            {
+                if (n is MeshInstance3D mi && m.Mesh == null) { m.Mesh = mi.Mesh; m.Box = Rel(root, mi) * mi.Mesh.GetAabb(); }
+                if (n is CollisionShape3D cs && cs.Shape != null) m.Shapes.Add((cs.Shape, Rel(root, cs)));
+            }
+            root.Free();
+        }
+        _cache[l] = m;
+        return m;
+    }
+
+    /// <summary>Lage eines Knotens relativ zur Szenenwurzel (die Szene hängt nicht im Baum).</summary>
+    private static Transform3D Rel(Node3D root, Node3D n)
+    {
+        var t = Transform3D.Identity;
+        for (Node c = n; c != null && c != root; c = c.GetParent()) if (c is Node3D c3) t = c3.Transform * t;
+        return t;
+    }
+
+    public static bool Available(CrateLook l) => Get(l).Mesh != null;
+    public static int ShapeCount(CrateLook l) => Get(l).Shapes.Count;
+    /// <summary>Hüllquader des Sichtnetzes (Kiste plus Deckel/Bretter), vor der Drehung.</summary>
+    public static Aabb BoxOf(CrateLook l) => Get(l).Mesh != null ? Get(l).Box : new Aabb(new Vector3(-0.5f, 0, -0.35f), new Vector3(1.0f, 0.8f, 0.7f));
+
+    /// <summary>
+    /// Kiste aufstellen: floor = Bodenpunkt in der Stellplatzmitte. Liefert den Körper (Kollisionsschicht 1|2) ohne Elternknoten;
+    /// fehlt das Modell, bleibt es beim Kasten 1,0 × 0,8 × 0,7 m mit Holzscan.
+    /// </summary>
+    public static StaticBody3D Build(Vector3 floor, CrateLook l, float yaw)
+    {
+        var m = Get(l);
+        var body = new StaticBody3D { Position = floor, Rotation = new Vector3(0, yaw, 0), CollisionLayer = 1 | 2 };
+        if (m.Mesh == null || m.Shapes.Count == 0)
+        {
+            var size = new Vector3(1.0f, 0.8f, 0.7f);
+            body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = size }, Position = new Vector3(0, 0.4f, 0) });
+            body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = size, Material = Containers.CrateWood }, Position = new Vector3(0, 0.4f, 0), VisibilityRangeEnd = 160f });
+            return body;
+        }
+        foreach (var (shape, at) in m.Shapes) body.AddChild(new CollisionShape3D { Shape = shape, Transform = at });
+        body.AddChild(new MeshInstance3D { Mesh = m.Mesh, VisibilityRangeEnd = 160f });
+        return body;
+    }
+}
+
+/// <summary>Vorschau für die TA-Spielvorschau: alle fünf Zustände nebeneinander, Abstand 2,2 m (von links intakt bis verlassen_c).</summary>
+public partial class BeutekistenVorschau : Node3D
+{
+    public override void _Ready()
+    {
+        for (int i = 0; i < 5; i++)
+            AddChild(CrateModels.Build(new Vector3((i - 2) * 2.2f, 0, 0), (CrateLook)i, 0f));
+    }
+}
+
+/// <summary>Vorschau einer einzelnen Kiste; Zustand per Umgebungsvariable LS_KISTE (0–4).</summary>
+public partial class BeutekisteVorschau : Node3D
+{
+    public override void _Ready()
+    {
+        int i = int.TryParse(System.Environment.GetEnvironmentVariable("LS_KISTE"), out var v) ? Math.Clamp(v, 0, 4) : 0;
+        AddChild(CrateModels.Build(Vector3.Zero, (CrateLook)i, 0f));
+    }
 }
