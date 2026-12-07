@@ -10,7 +10,7 @@ Zuständig: Rolle **Maßstab-Wächter** (prüft jede neue Abgabe auf ihren Maßs
 2. **Die Spielfigur ist der Bezug.** Kapsel 1,80 m hoch, Augenhöhe 1,66 m. Alles, was der Spieler benutzt, hat die Maße, die ein 1,80 m großer Mensch erwartet.
 3. **Modelle sind 1 : 1 in Metern.** Kein Modell wird im Spiel ungleichmäßig gestreckt. Passt ein Modell nicht, wird ein anderes gewählt oder sauber nachgebaut. Gleichmäßiges Skalieren ist nur bis ±10 % erlaubt und wird in der Abgabe genannt.
 4. **Mechanik wie im Vorbild:** Tür 1 × 2 Blöcke, Werkbank 2 × 1 Felder Grundfläche, geduckt durch einen 1-Block-Spalt, Zombies 0,9- bis 1,2-mal so groß wie der Spieler. Formen, Modelle und Namen bleiben eigen.
-5. **Echtmaß-Faktor:** Ein einheitlicher Faktor für ein ganzes Modell ist nur erlaubt, wenn mindestens drei unabhängige Maße (Gesamtlänge, Höhe oder Lauf, ein Normteil wie Patrone, Magazin oder Visier) denselben Faktor ergeben; Prüfmaßstab: nach dem Skalieren liegen alle Pflichtmaße innerhalb ±5 %. Nur nach der Gesamtlänge skalieren ist unzulässig.
+5. **Echtmaß-Faktor:** Der Faktor wird aus drei unabhängigen Maßen bestimmt (Gesamtlänge, Höhe oder Lauf, ein Normteil wie Patrone, Magazin oder Visier) und gilt für die ganze Waffe bzw. das ganze Modell. Danach müssen alle Pflichtmaße innerhalb ±5 % liegen. Fällt eine einzelne Baugruppe trotzdem heraus, wird sie als Mod-Teil benannt und nicht für sich nachskaliert. Nur nach der Gesamtlänge skalieren ist unzulässig (Ober-QS 7.12.).
 6. **Toleranz:** Richtwerte gelten ±5 %, Spannen sind Grenzen. Außerhalb davon: P1, wenn man es beim Spielen merkt (Durchgang, Sitzen, Greifen, Proportion neben dem Spieler), sonst P2.
 
 ## 2. Vorbild-Werte (nur gelesen)
