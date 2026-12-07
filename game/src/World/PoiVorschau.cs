@@ -29,6 +29,7 @@ public partial class PoiVorschau : Node3D
         var kind = Enum.Parse<BuildingKind>(spec[0]);
         var state = spec.Length > 1 ? Enum.Parse<PoiState>(spec[1]) : PoiState.Intakt;
         string seed = spec.Length > 2 ? spec[2] : "LORD-16";
+        bool anbau = System.Environment.GetEnvironmentVariable("LS_POI_FORM") == "anbau";   // Haus mit Anbau statt Garage zeigen
         WorldGen w = null; (Settlement s, Building b, int i) pick = default;
         foreach (var sd in new[] { seed, "LORD-16", "E5", "F6", "G7", "H8", "K9" }.Distinct())
         {
@@ -37,7 +38,7 @@ public partial class PoiVorschau : Node3D
             pick = w.Settlements.OrderBy(s => s.Type == SettlementType.City ? 1 : 0).ThenBy(s => s.Id)
                 .SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
                 .Where(x => x.b.Kind == kind && x.b.State == state && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
-                .OrderByDescending(x => (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? 2 : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 8 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen
+                .OrderByDescending(x => (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? (anbau ? 8 : 2) : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 16 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen
             if (pick.b != null) { seed = sd; break; }
         }
         if (pick.b == null) { GD.PrintErr($"PoiVorschau: kein {kind} {state}"); return; }
