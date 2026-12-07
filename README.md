@@ -1,6 +1,6 @@
 # LordSurvival
 
-Eigenständiges Survival-Spiel nach dem Masterdokument v16 (docs/LordSurvival_Master_v16.docx). Engine: Godot 4.7 .NET mit C#.
+Eigenständiges Survival-Spiel nach dem Masterdokument v18 (docs/LordSurvival_Master_v18.docx; ältere Fassungen in docs/archiv/). Engine: Godot 4.7 .NET mit C#.
 
 ## Ordner (Kapitel 13a)
 

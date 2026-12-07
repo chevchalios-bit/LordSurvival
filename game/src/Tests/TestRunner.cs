@@ -51,6 +51,7 @@ public static partial class TestRunner
         Run(DensityTargets);
         Run(SaveRotationAndRecovery);
         Run(FrameStatsMath);
+        Run(SystemBudgetCsv);
         Run(ZombieCpuBenchmark);
         Run(HitReactionTest);
         Run(HitReactionMix);
@@ -106,6 +107,7 @@ public static partial class TestRunner
         Run(BiomeWorldTest);
         if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("LS_TEST"))) foreach (var (n, ok, d) in LordSurvival.Vfx.VfxTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in LordSurvival.Audio.AudioTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);   // Regeln des Game Designers (docs/SPIELREGELN.md)
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
@@ -330,6 +332,27 @@ public static partial class TestRunner
         var s = FrameStats.Compute(frames);
         Check("Bildzeit-Auswertung (p99, Max, Ausreißer)", Math.Abs(s.P99Ms - 6.0) < 0.01 && Math.Abs(s.MaxMs - 20) < 0.01 && s.OverBudget == 1 && !s.Reached,
             string.Format(De, "p99 {0:0.00} ms, Max {1:0.0} ms, {2} Bild über Budget, Ergebnis \"{3}\"", s.P99Ms, s.MaxMs, s.OverBudget, s.Verdict));
+    }
+
+    // Leistungsprüfer (docs/LEISTUNG.md): Budget je System, CSV-Spalten und Vorbelegung ohne Wachstum
+    private static void SystemBudgetCsv()
+    {
+        var b = new SystemBudget();
+        int cap = SystemBudget.FramesFor(600);
+        b.Clear(cap);
+        int capBefore = b.Capacity;
+        for (int k = 0; k < 1000; k++) b.Add(0.5, 0.7, 0.1, 0.02, 0.8, 0.6, k == 10 ? 9.0 : 4.5, 1.5, 2.0);
+        string head = b.CsvHeader, row = b.CsvRow(0), row10 = b.CsvRow(10);
+        string[] hc = head.Split(';'), rc = row.Split(';');
+        string table = b.ToTable();
+        bool ok = hc.Length == SystemBudget.Count && rc.Length == SystemBudget.Count && SystemBudget.Systems.Length == SystemBudget.Count
+                  && head == "ki;physik;klang;vfx;logik;render_cpu;gpu;physik_godot;alloc_kb"
+                  && row == "0.500;0.200;0.100;0.020;0.800;0.600;4.500;1.500;2.000"
+                  && row10.Split(';')[6] == "9.000" && b.CsvRow(5000) == ";;;;;;;;"
+                  && capBefore >= 600 * 300 && b.Capacity == capBefore
+                  && table.Contains("| KI (Zombie-Sim) | CPU | 1,20 | 0,500 |") && table.Contains("Info |");
+        Check("Budget je System: CSV-Spalten, Werte (Physik = Skripte − KI), Vorbelegung 600 s ohne Wachstum", ok,
+            $"Kopf {head}; Bild 0 {row}; Kapazität {capBefore} → {b.Capacity}");
     }
 
     // Kapitel 10c/13c: CPU-Zeit der Zombie-Simulation im Pflichttest-Szenario
@@ -2157,10 +2180,10 @@ public static partial class TestRunner
             int before = st.Stock[ware];
             string e2 = Trade.Buy(tr, st, inv, ware);
             bool bought = e1 != null && e2 == null && inv.Count(ware) == 1 && st.Stock[ware] == before - 1 && inv.Count(Trade.Currency) == 500 - Trade.SellPrice(tr, ware);
-            inv.Add("vorschlaghammer", 10);
+            inv.Add("vorschlaghammer", 40);   // Ankauf höchstens Herstellwert (R-H3): ein Hammer bringt ~20 Marken
             int sold = 0; string last = null;
-            for (int k = 0; k < 10 && last == null; k++) { last = Trade.Sell(tr, st, inv, "vorschlaghammer"); if (last == null) sold++; }
-            bool limit = last != null && st.BoughtToday <= Trade.DailyLimit(tr) && sold > 0 && sold < 10;
+            for (int k = 0; k < 40 && last == null; k++) { last = Trade.Sell(tr, st, inv, "vorschlaghammer"); if (last == null) sold++; }
+            bool limit = last != null && st.BoughtToday <= Trade.DailyLimit(tr) && sold > 0 && sold < 40;
             Trade.Refresh(tr, st, 8 * 60 + 1440, w.SeedHash);
             bool newDay = st.BoughtToday == 0 && Trade.Sell(tr, st, inv, "vorschlaghammer") == null;
             int p0 = st.Period; Trade.Refresh(tr, st, 8 * 60 + 1440 * 3, w.SeedHash);

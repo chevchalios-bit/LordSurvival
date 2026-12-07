@@ -85,9 +85,9 @@ public static class Craft
         // Lagerfeuer (Holz ist zugleich Brennstoff)
         new("abkochen_teich", "Teichwasser abkochen", StationKind.Lagerfeuer, new[] { ("teichwasser", 1) }, ("wasser", 1), 25, null, "Versorgung", "kochtopf"),
         new("abkochen", "Wasser abkochen", StationKind.Lagerfeuer, new[] { ("brunnenwasser", 1) }, ("wasser", 1), 20, null, "Versorgung", "kochtopf"),
-        new("eintopf", "Eintopf", StationKind.Lagerfeuer, new[] { ("konserve", 2), ("wasser", 1) }, ("eintopf", 1), 30, null, "Versorgung", "kochtopf"),
+        new("eintopf", "Eintopf (2)", StationKind.Lagerfeuer, new[] { ("konserve", 2), ("wasser", 1) }, ("eintopf", 2), 30, null, "Versorgung", "kochtopf"),   // Kochen lohnt sich: +36 % Nährwert (R-V3)
         new("holzkohle", "Holzkohle", StationKind.Lagerfeuer, new[] { ("holz", 3) }, ("holzkohle", 2), 45, null, "Brennstoffe"),
-        new("braten", "Konserve erhitzen", StationKind.Lagerfeuer, new[] { ("konserve", 1) }, ("eintopf", 1), 25, null, "Versorgung", "kochtopf"),
+        new("braten", "Konserve mit Wasser erhitzen", StationKind.Lagerfeuer, new[] { ("konserve", 1), ("wasser", 1) }, ("eintopf", 1), 20, null, "Versorgung", "kochtopf"),   // vorher 1 Konserve → Eintopf: aus 35 wurden 75 Nährwert (R-V3)
         // Werkbank: Holzbearbeitung, Holzbauteile, Stationen, Wiederverwertung
         new("brett", "Bretter (4)", StationKind.Werkbank, new[] { ("holz", 2) }, ("brett", 4), 10, null, "Werkstoffe"),
         new("bau_holz_block", "Holzblock", StationKind.Werkbank, new[] { ("brett", 4), ("naegel", 4) }, ("bau_holz_block", 1), 12, null, "Bauteile"),
