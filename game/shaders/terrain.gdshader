@@ -222,7 +222,7 @@ void fragment() {
 	// Platten in großräumigen Feldern bündeln (Bild v5 Hochsicht: gleichmäßig gestreut wie Streusel);
 	// in der Ferne verschwimmt das Feinmuster zu ruhigen Flächen
 	float fels_feld = smoothstep(0.55, 0.85, wr(wpos.xz * 0.03 + vec2(13.0, 61.0)));   // Plattenfelder ~30 m, dazwischen nur Schotter (R40: Tarnmuster)
-	float fels_fein = mix(g_fl * 0.75 + g_hi * 0.25, g_fl, fern_k);
+	float fels_fein = clamp((wr(pr * 0.17 + vec2(5.0, 9.0)) * 0.8 + wr(wpos.xz * 0.61 + vec2(9.0, 2.0)) * 0.2 - 0.5) * 2.4 + 0.5, 0.0, 1.0);   // nur grob: Feinanteil gab helle Splitter-Inseln (Punktraster Bild v11)
 	float fels_hg = bb.g * fels_feld * smoothstep(0.62 - 0.1 * fels_feld, 0.72, fels_fein);
 	float rock_m = max(smoothstep(0.32, 0.5, slope + (n_mid - 0.5) * 0.15), fels_hg) * (1.0 - COLOR.g);
 	// Hochgebirge: Felsplatten dunkler als der Fels der Hänge, sonst leuchten sie zwischen grauem Schotter wie Schnee/Sand (Bild v4)
