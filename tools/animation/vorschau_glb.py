@@ -137,11 +137,11 @@ for part in SPEC.split(';'):
             if o.type == 'MESH' and not o.hide_render and o.visible_get():
                 o.select_set(True)
         bpy.ops.export_scene.gltf(filepath=os.path.join(OUTD, name + '.glb'), use_selection=True, export_apply=True,
-                                  export_skins=False, export_animations=False, export_morph=False, export_yup=True)
+                                  export_skins=False, export_animations=False, export_current_frame=True, export_morph=False, export_yup=True)
         # Seitenansicht mit Kopf (Ich-Sicht ohne Kopf, wie im Spiel)
         kopf = bpy.data.objects['spieler_Kopf']; kopf.hide_render = False; kopf.select_set(True)
         bpy.ops.export_scene.gltf(filepath=os.path.join(OUTD, name + '_kopf.glb'), use_selection=True, export_apply=True,
-                                  export_skins=False, export_animations=False, export_morph=False, export_yup=True)
+                                  export_skins=False, export_animations=False, export_current_frame=True, export_morph=False, export_yup=True)
         kopf.hide_render = True
         au = g(eye)
         def a3(p, d): return [round(p[i] + d[i], 4) for i in range(3)]

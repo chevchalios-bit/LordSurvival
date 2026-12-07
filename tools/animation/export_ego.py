@@ -12,6 +12,8 @@ src = bpy.data.objects['Rig']; tgt = bpy.data.objects['spieler']
 FPS = sc.render.fps
 bericht = json.load(open(BL.replace('.blend', '_bericht.json')))
 quelle = json.load(open(INFO))
+import os
+DR = json.load(open(BL.replace('.blend', '_drehung.json'))) if os.path.exists(BL.replace('.blend', '_drehung.json')) else None
 KEY = {'grundpose': 'DefaultPose', 'halten': 'MK_Idle', 'nachladen_schnell': 'MK_ReloadFast', 'nachladen_leer': 'MK_ReloadFull', 'schuss': 'MK_Shot', 'gehen': 'MK_walk'}
 ego = [x for x in bpy.data.actions if x.name.startswith('ego_')]
 
@@ -40,6 +42,9 @@ for act in ego:
     clips[act.name] = dict(bilder=b['bilder'], sekunden=b['sekunden'], schleife=kurz in ('halten', 'gehen'), ereignisse=ev,
                            quelle=s.name.split('|')[-1],
                            waffen_versatz_godot_je_bild=[[round(v[0], 4), round(v[2], 4), round(-v[1], 4)] for v in b['waffen_versatz_je_bild']])
+    if DR and act.name in DR['clips']:
+        clips[act.name]['waffen_drehung_godot_je_bild'] = DR['clips'][act.name]['waffen_drehung_godot_je_bild']
+        clips[act.name]['waffen_versatz_in_hand_godot_je_bild'] = DR['clips'][act.name]['waffen_versatz_in_hand_godot_je_bild']
     print(act.name, ev)
 
 # Szene aufräumen: nur Spieler + Ego-Clips
@@ -66,6 +71,7 @@ json.dump(dict(
     nur_knochen='upperarm/lowerarm/hand und Finger beider Seiten; Schlüsselbein, Rumpf, Kopf in Ruhe',
     waffe='Waffenteile (Body, Slide, Mag, Hammer, Trig) bewegen sich in der Quelle ccransh_makarov_pm.glb mit gleicher Zeitbasis; Versatz Quelle->Spieler-Augen: ' + str([round(v, 4) for v in bericht['versatz_kamera']]),
     waffen_versatz='Je Bild zusätzlicher Versatz der ganzen Waffe (samt Händen) in Metern im Kameraraum von Godot (x rechts, y oben, -z vorn), damit das rechte Handgelenk gerade bleibt (höchstens 12°). Auf die Waffenlage zum gleichen Bild addieren.',
+    waffen_drehung='Je Bild Einheitsquaternion (x, y, z, w) im Kameraraum von Godot: Drehung der Waffe gegenüber der Lage „folgt der Hand“ (Bezug halten Bild 1), Drehpunkt Marker Hand_R, Hemisphäre stetig. Reihenfolge: Drehung um Hand_R, dann waffen_versatz_in_hand (nur Waffe, m, Kameraraum), dann waffen_versatz (Waffe samt Händen), dann IK-Griffe.',
     hinweis_nachladen='Griff zur Magazintasche: Quelle greift hinter die Kamera, hier umgeleitet zur Gürteltasche vorn links an der Hüfte',
     quelle=quelle['nennung'], lizenz=quelle['lizenz'], clips=clips), open(OUT.replace('.glb', '_clips.json'), 'w'), indent=1, ensure_ascii=False)
 print('OK', OUT)

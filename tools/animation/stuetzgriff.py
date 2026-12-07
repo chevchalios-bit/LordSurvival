@@ -212,7 +212,8 @@ def linke_hand(par):
     Km = mitte + LI * seit + FW * vorn + UP * hoch
     radial = (UP * math.cos(math.radians(kipp)) + FW * math.sin(math.radians(kipp))).normalized()
     lang = (FW * 0.95 - LI * 0.0 + UP * 0.0)
-    lang = (Matrix.Rotation(math.radians(neig), 3, LI) @ lang).normalized()
+    # neig: Gieren der Hand um die Radialachse (Unterarm kommt von links hinten, Finger zeigen nach vorn rechts)
+    lang = (Matrix.Rotation(math.radians(neig), 3, radial) @ lang).normalized()
     lang = (lang - radial * lang.dot(radial)).normalized()
     Wl = Km - lang * L_hm
     Ki = Km + radial * span * 0.45; Kp = Km - radial * span * 0.55
@@ -251,44 +252,92 @@ def lfinger(MM):
     return MM
 
 
+# Zielpunkte der Fingerkuppen links: gebeugt über die Finger der Schusshand, vorn rechts unter dem Bügel (Bild-QS R3)
+FZIEL = {'index': M['middle_02_r'].translation - LI * 0.010 + FW * 0.006,
+         'middle': M['ring_02_r'].translation - LI * 0.010 + FW * 0.006,
+         'ring': M['pinky_02_r'].translation - LI * 0.010 + FW * 0.006,
+         'pinky': M['pinky_02_r'].translation - LI * 0.008 - UP * 0.018 + FW * 0.004}
+
+
+def fr(v):
+    d = v - mitte
+    return tuple(round(d.dot(a) * 1000) for a in (FW, LI, UP))
+if _os.environ.get('DEBUG'):
+    for g in ('index_01_r', 'middle_01_r', 'middle_02_r', 'ring_02_r', 'pinky_02_r', 'middle_03_r', 'hand_r'):
+        print('RAHMEN', g, fr(M[g].translation))
+    for f in FZIEL: print('FZIEL', f, fr(FZIEL[f]))
+
+
 def k_hand(MM):
     t = tiefe(bvh, MM, PR[('hand', 'l')]) + tiefe(rh, MM, PR[('hand', 'l')])
     d = min(abstand(bvh, MM, PR[('hand', 'l')]), abstand(rh, MM, PR[('hand', 'l')]))
-    return 2000 * t + 30 * d
+    # Reichweite: Fingergrundgelenk höchstens ~4,5 cm vom Ziel der Kuppe (Finger können sich darum legen)
+    r = sum(max(0.0, (MM[f + '_01_l'].translation - FZIEL[f]).length - 0.045) for f in FZIEL)
+    # Handfläche liegt an (Mitte der Mittelhand nahe an Waffe oder Schusshand)
+    pm = MM['hand_l'].translation.lerp(MM['middle_01_l'].translation, 0.6)
+    pd = min(bvh.find_nearest(pm, 0.3)[3] or 0.3, rh.find_nearest(pm, 0.3)[3] or 0.3)
+    return 2000 * t + 30 * d + 10 * r + 10 * max(0.0, pd - 0.022)
 
 
+ALLE = []
 # Grobsuche Handlage (Handballen an die linke Griffschale)
 best = None
-for vorn in (0.015, 0.025, 0.035):
-    for seit in (0.030, 0.038, 0.046):
+for vorn in (0.015, 0.025, 0.035, 0.045, 0.055):
+    for seit in (0.018, 0.024, 0.030, 0.038, 0.046):
         for hoch in (0.0, 0.01, 0.02):
             for kipp in (-20, 0, 20):
                 for neig in (-30, -15, 0, 15, 30):
                     MM = lfinger(linke_hand((vorn, seit, hoch, kipp, neig)))
                     if palm_n(MM).dot(-LI) * PALM_S < 0.7: continue
                     c = k_hand(MM)
+                    if _os.environ.get('DEBUG'): ALLE.append((c, (vorn, seit, hoch, kipp, neig), fr(MM['middle_01_l'].translation), fr(MM['hand_l'].translation)))
                     if best is None or c < best[0]: best = (c, (vorn, seit, hoch, kipp, neig), MM)
 if _os.environ.get('LAGE'):   # feste Lage (z. B. bewährte Lage aus Figur v1), Suche nur als Vergleich
     par = tuple(float(x) for x in _os.environ['LAGE'].split(','))
     MM = lfinger(linke_hand(par)); best = (k_hand(MM), par, MM)
+for x in sorted(ALLE)[:8]: print('KAND', x)
 print('Stützhand Lage', best[1], 'Kosten', round(best[0], 4))
 M = best[2]
+if _os.environ.get('NURSUCHE'): raise SystemExit(0)
 # Finger umgreifen: gliedweise beugen bis Kontakt (Waffe oder Schusshand), Daumen an den Rahmen
 for f in ('index', 'middle', 'ring', 'pinky'):
     gl = [f'{f}_0{i}_l' for i in (1, 2, 3)]
     def k_f(MM, gl=gl, f=f):
         t = max(tiefe(bvh, MM, PR[(f, 'l')]), tiefe(rh, MM, PR[(f, 'l')]))
         d = min(abstand(bvh, MM, SPITZE[(f, 'l')]), abstand(rh, MM, SPITZE[(f, 'l')]))
-        return 2000 * t + 40 * max(0.0, d - 0.0015)
+        z = (spitze(MM, f + '_03_l') - FZIEL[f]).length
+        return 2000 * t + 40 * max(0.0, d - 0.0015) + 8 * z
     M, c = abstieg(M, gl, k_f, lambda MM, j, gl=gl: [MM[gl[j]].to_3x3().col[0]] + ([MM[gl[j]].to_3x3().col[2]] if j == 0 else []), schritte=(10, 5, 2))
-    print('Finger', f, 'Kosten', round(c, 4))
+    print('Finger', f, 'Kosten', round(c, 4), 'Ziel-Abstand mm', round((spitze(M, f + '_03_l') - FZIEL[f]).length * 1000, 1))
 TL = ['thumb_01_l', 'thumb_02_l', 'thumb_03_l']
 def k_dl(MM):
     t = max(tiefe(bvh, MM, PR[('thumb', 'l')]), tiefe(rh, MM, PR[('thumb', 'l')]))
     d = min(abstand(bvh, MM, SPITZE[('thumb', 'l')]), abstand(rh, MM, SPITZE[('thumb', 'l')]))
-    return 2000 * t + 40 * max(0.0, d - 0.0015) + 10 * (spitze(MM, 'thumb_03_l') - T_L).length
-M, c = abstieg(M, TL, k_dl, lambda MM, j: [MM[TL[j]].to_3x3().col[0]] + ([MM[TL[j]].to_3x3().col[2]] if j == 0 else []))
+    sp = spitze(MM, 'thumb_03_l')
+    seite = max(0.0, 0.015 - (sp - mitte).dot(LI))   # Daumen bleibt auf der linken Waffenseite (nicht um die Front herum)
+    return 2000 * t + 40 * max(0.0, d - 0.0015) + 10 * (sp - T_L).length + 60 * seite
+# Rastersuche Daumen links (Abstieg allein bleibt über dem Schlitten hängen): Grundglied zwei Achsen, Beugung Mittel-/Endglied
+_best = (k_dl(M), M)
+_ax0 = M[TL[0]].to_3x3().col[0].copy(); _az0 = M[TL[0]].to_3x3().col[2].copy()
+for a in range(-75, 76, 15):
+    Ma = dreh(M, TL, 0, _ax0, a)
+    for b in range(-75, 76, 15):
+        Mb = dreh(Ma, TL, 0, _az0, b)
+        for c1 in (-30, 0, 20, 40):
+            Mc = dreh(Mb, TL, 1, Mb[TL[1]].to_3x3().col[0], c1)
+            for c2 in (-20, 0, 20, 40):
+                Md = dreh(Mc, TL, 2, Mc[TL[2]].to_3x3().col[0], c2)
+                if (spitze(Md, 'thumb_03_l') - T_L).length > 0.06: continue
+                kk = k_dl(Md)
+                if kk < _best[0]: _best = (kk, Md)
+M = _best[1]
+M, c = abstieg(M, TL, k_dl, lambda MM, j: [MM[TL[j]].to_3x3().col[0]] + ([MM[TL[j]].to_3x3().col[2]] if j == 0 else []), schritte=(8, 4, 2, 1))
 print('Daumen links Kosten', round(c, 4), 'Ziel-Abstand mm', round((spitze(M, 'thumb_03_l') - T_L).length * 1000, 1))
+if _os.environ.get('DEBUG'):
+    print('DL ziel', fr(T_L), 'spitze', fr(spitze(M, 'thumb_03_l')), 'basis', fr(M['thumb_01_l'].translation), 'tiefe_mm',
+          round(1000 * max(tiefe(bvh, M, PR[('thumb', 'l')]), tiefe(rh, M, PR[('thumb', 'l')])), 2))
+    for f in ('index', 'middle', 'ring', 'pinky'): print('LF', f, fr(spitze(M, f + '_03_l')), 'ziel', fr(FZIEL[f]))
+if _os.environ.get('NURENTWURF'): raise SystemExit(0)
 
 # Entwurf im Waffenrahmen speichern (ohne Skalierung)
 Bn = Matrix.LocRotScale(B.translation, B.to_quaternion(), None); Bi = Bn.inverted()

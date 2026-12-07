@@ -35,7 +35,7 @@ print(' '.join(f'--kamera {n}:{f(p)}:{f(z)}' for n,p,z in k))
 PY
 )
   EXTRA=""; INH="$N.glb"; FOV=80; case "$N" in *_kopf) EXTRA="--nur-eigene";; *) EXTRA="--nur-eigene --ohne-gegenlicht"; INH="$N.tscn"; FOV=${FOV_ICH:-55};; esac   # Ich-Sicht mit Waffen-FOV (vertikal)   # Ich-Sicht-Modell ohne Kopf: nur Spielkamera
-  VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json timeout 600 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver vulkan --path "$GAME" res://assets/materials/spiel_vorschau.tscn -- \
+  VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json timeout 1800 xvfb-run -a -s "-screen 0 1600x900x24" godot --rendering-driver vulkan --path "$GAME" res://assets/materials/spiel_vorschau.tscn -- \
     --inhalt "res://assets/animation/_vorschau/$INH" --name "$N" --fov $FOV --boden gelaende --gras_frei 2 $KAMS $EXTRA --aus "$AUS/$N" > "$AUS/$N.log" 2>&1
   echo "BILD $N $(ls "$AUS/$N" | wc -l)"
 done

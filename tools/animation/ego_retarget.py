@@ -54,7 +54,8 @@ SKAL = float(_os.environ.get('SKAL', '1.0'))
 GIER = math.radians(float(_os.environ.get('GIER', '0')))
 src_root.scale = (SKAL, SKAL, SKAL)
 src_root.rotation_mode = 'XYZ'
-src_root.rotation_euler = (src_root.rotation_euler[0], src_root.rotation_euler[1], src_root.rotation_euler[2] + GIER)
+NICK = math.radians(float(_os.environ.get('NICK', '0')))   # negativ = Mündung hoch (Lauf waagerecht bei -14,3)
+src_root.rotation_euler = (src_root.rotation_euler[0] + NICK, src_root.rotation_euler[1], src_root.rotation_euler[2] + GIER)
 bpy.context.view_layer.update()
 aug = bpy.data.objects['Augen']
 eye = aug.matrix_world.translation.copy()
@@ -604,5 +605,5 @@ for a in src_actions:
 
 tgt.animation_data.action = None
 src.animation_data.action = None
-json.dump(dict(fps=FPS, skal=SKAL, gier_grad=math.degrees(GIER), versatz_kamera=list(T + EXTRA), zeige_ziel=list(ZEIGE_ZIEL), clips=report), open(OUT.replace('.blend', '_bericht.json'), 'w'), indent=1, ensure_ascii=False)
+json.dump(dict(fps=FPS, skal=SKAL, gier_grad=math.degrees(GIER), nick_grad=math.degrees(NICK), versatz_kamera=list(T + EXTRA), zeige_ziel=list(ZEIGE_ZIEL), clips=report), open(OUT.replace('.blend', '_bericht.json'), 'w'), indent=1, ensure_ascii=False)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)

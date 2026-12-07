@@ -162,6 +162,19 @@ def pose(M, par, zent):
     return M2
 
 
+def daumen_straf(M2):
+    # rechter Daumen liegt links am Rahmen an, steht nicht ab (Glieder höchstens 24 mm links der Waffenmitte)
+    o, li = RAHMEN['o'], RAHMEN['li']
+    up, fw = RAHMEN['up'], RAHMEN['fw']
+    seit = max(0.0, max((M2[g].translation - o).dot(li) for g in ('thumb_02_r', 'thumb_03_r')) - 0.024)
+    # Daumenspitze vorn links am Rahmen unter dem Schlitten, nicht nach oben/hinten
+    tip = M2['thumb_03_r'] @ Vector((0, tgt.data.bones['thumb_03_r'].length, 0))
+    ziel = o + fw * 0.010 + li * 0.020 + up * 0.050
+    weg = max(0.0, (tip - ziel).length - 0.015)
+    hoch = max(0.0, max((M2[g].translation - o).dot(up) for g in ('thumb_02_r', 'thumb_03_r')) - 0.062)
+    return (seit + weg + hoch) * 0.05
+
+
 def reg(p2):
     return sum(abs(x) for x in p2[:3]) * 0.00001 + sum(abs(x) for x in p2[3:6]) * 0.00002 + sum(abs(x) for x in p2[6:]) * 0.000005
 
@@ -178,7 +191,7 @@ def bild_lage(f, clip):
     B = src.matrix_world @ src.pose.bones['Body'].matrix; R = B.to_3x3().normalized()
     up = R.col[1].normalized(); fw = R.col[2].normalized(); fw = (fw - up * fw.dot(up)).normalized(); li = up.cross(fw)
     if li.x > 0: li = -li
-    RAHMEN.update(fw=fw, li=li, up=up)
+    RAHMEN.update(fw=fw, li=li, up=up, o=B.translation.copy())
     nah = [i for i, (v, ws) in enumerate(PROBE) if (bvh.find_nearest(lbs(M, v, ws), 0.025)[0] is not None)]
     zent = (M['hand_r'].translation + M['middle_01_r'].translation) * 0.5
     return bvh, tb, M, nah, zent
@@ -206,7 +219,7 @@ for clip, k in KEY.items():
         for f, (bvh, tb, M, nah, zent) in DATEN.items():
             M2 = pose(M, p2, zent)
             if M2 is None: return 9.0
-            t = max(t, tiefe(bvh, M2, nah) + max(0.0, kuppe(tb, M2) - KMAX) * 0.2)
+            t = max(t, tiefe(bvh, M2, nah) + max(0.0, kuppe(tb, M2) - KMAX) * 0.2 + daumen_straf(M2))
         return t
     rgs = lambda p2: reg([x - y for x, y in zip(p2, START)]) * 0.01
     best = (gesamt(START) + rgs(START), START)
@@ -238,7 +251,7 @@ for clip, k in KEY.items():
         for st0 in (list(GEM), list(letzte)):
             M2 = pose(M, st0, zent)
             if M2 is not None:
-                d = tiefe(bvh, M2, nah) + max(0.0, kuppe(tb, M2) - KMAX) * 0.2; kand.append((d + rg(st0), d, st0))
+                d = tiefe(bvh, M2, nah) + max(0.0, kuppe(tb, M2) - KMAX) * 0.2 + daumen_straf(M2); kand.append((d + rg(st0), d, st0))
         kand.sort(key=lambda x: x[0])
         c0, d0, par = kand[0]
         schritte = 0
@@ -250,7 +263,7 @@ for clip, k in KEY.items():
                         p2 = list(par); p2[j] += sg * st
                         M2 = pose(M, p2, zent)
                         if M2 is None: continue
-                        d = tiefe(bvh, M2, nah) + max(0.0, kuppe(tb, M2) - KMAX) * 0.2; k = d + rg(p2)
+                        d = tiefe(bvh, M2, nah) + max(0.0, kuppe(tb, M2) - KMAX) * 0.2 + daumen_straf(M2); k = d + rg(p2)
                         if bb is None or k < bb[0]: bb = (k, d, p2)
             if bb is None or bb[1] >= d0 - 1e-6 and bb[1] > 0: break
             par = bb[2]; d0 = bb[1]; schritte += 1
@@ -260,7 +273,7 @@ for clip, k in KEY.items():
                 p2 = [GEM[j] + random.uniform(-1, 1) * w for j, w in enumerate((8, 6, 6, 8, 8, 8, 25, 25, 20, 20))]
                 M2 = pose(M, p2, zent)
                 if M2 is None: continue
-                d = tiefe(bvh, M2, nah) + max(0.0, kuppe(tb, M2) - KMAX) * 0.2
+                d = tiefe(bvh, M2, nah) + max(0.0, kuppe(tb, M2) - KMAX) * 0.2 + daumen_straf(M2)
                 if d + rg(p2) < d0 + rg(par): par, d0 = p2, d
             for _ in range(30):
                 if d0 <= 0: break
@@ -271,7 +284,7 @@ for clip, k in KEY.items():
                             p2 = list(par); p2[j] += sg * st
                             M2 = pose(M, p2, zent)
                             if M2 is None: continue
-                            d = tiefe(bvh, M2, nah) + max(0.0, kuppe(tb, M2) - KMAX) * 0.2; k = d + rg(p2)
+                            d = tiefe(bvh, M2, nah) + max(0.0, kuppe(tb, M2) - KMAX) * 0.2 + daumen_straf(M2); k = d + rg(p2)
                             if bb is None or k < bb[0]: bb = (k, d, p2)
                 if bb is None or bb[1] >= d0 - 1e-6: break
                 par = bb[2]; d0 = bb[1]
