@@ -434,8 +434,12 @@ public partial class Player : CharacterBody3D
         Noise(14f, 1f);
         float dmg = Craft.Damage(Inv, Held);
         var fwd = -Cam.GlobalTransform.Basis.Z;
-        int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.5f) ?? -1;
-        if (hit >= 0) Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg);   // Blut und Spritzer (Plan VFX V1)
+        int hit = Sim?.HitCone(Cam.GlobalPosition, fwd, 2.4f, 0.55f, dmg, 0.15f) ?? -1;
+        if (hit >= 0)
+        {
+            var zone = Vfx.VfxSystem.I?.ZombieHit(hit, Cam.GlobalPosition, fwd, dmg) ?? Sim.ZoneFor(hit, Cam.GlobalPosition, fwd);   // Blut und Spritzer (Plan VFX V1)
+            Sim.Hit(hit, zone, Vfx.WoundType.Blunt, dmg, fwd, Random.Shared);   // Trefferreaktion 10f: wanken, stolpern, fallen
+        }
         if (hit < 0) OnSwing?.Invoke(Cam.GlobalPosition, fwd);
         else if (Craft.WeaponOf(Inv, Held) is { } w && Inv.Wear(w)) Message?.Invoke($"{Inventory.Defs[w].Name} ist zerbrochen.");
         _camRoll = 0.04f;
