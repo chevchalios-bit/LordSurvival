@@ -62,16 +62,21 @@ Lord 7.12. 06:58: Waffen vorerst ohne Priorität (A1 geparkt, Board ANI-A1). Jet
 
 Ausgangslage: Figur v2.1 (`lordsurvival/assets/spieler/v2_1/spieler.glb`, 1,80 m) mit 31 Quaternius-Clips (CC0, 30 fps). Im Spiel gibt es noch keinen sichtbaren Spielerkörper.
 
-Erste Messung: Fußtempo im Bodenkontakt (Werkzeug `fuss.py`, Ballknochen, Median). Das ist vorläufig, die Abnahme läuft mit Tafeln.
+Messung (Werkzeug `tools/animation/fusstempo.py`): Standfuß im Bodenkontakt, 8 Unterbilder je Bild, Ausgleichsgerade über das Kontaktfenster (Ballknochen, Schwelle 3 cm über Tiefstpunkt). Der Rest zur Geraden zeigt, wie sauber der Fuß steht.
 
-| Clip | Fußtempo der Vorlage | Spieltempo | Abspielfaktor (Spiel ÷ Vorlage) |
-|---|---|---|---|
-| gehen | ≈1,4 m/s | 4,4 m/s (gehen) | 3,1, zu schnell: Füße würden rutschen |
-| laufen | Messung unsicher (nur 3 Kontaktbilder) | 4,4 m/s | erst mit Tafel klären |
-| sprinten | nicht messbar (2 Kontaktbilder) | 7,2 m/s | erst mit Tafel klären |
-| ducken_gehen | ≈0,9–1,2 m/s | 2,2 m/s | ≈2, zu schnell |
+| Clip | Tempo der Vorlage | Bodenkontakt je Fuß | passt zu Spieltempo | Abspielfaktor |
+|---|---|---|---|---|
+| gehen | 1,37–1,48 m/s (Rest 5 mm) | 25 % | keins (Spiel „gehen“ 4,4 m/s) | 3,1 → unbrauchbar |
+| laufen | 7,4–7,9 m/s (Rest 11–18 mm) | nur 15 %, Fuß tippt kaum auf | Sprint 7,2 m/s | 0,96 ✓ |
+| sprinten | 10,3–11,6 m/s, Fersenknochen unruhig | 4–16 % | keins | 0,7 → wirkt zäh |
+| ducken_gehen | 0,9–1,1 m/s (Rest 5–29 mm) | 33 % | Ducken 2,2 m/s | ≈2,1 → rutscht |
 
-Folgerung: Das Spieltempo „gehen“ mit 4,4 m/s ist eher Joggen. Der Körperclip für 4,4 m/s ist deshalb `laufen`, nicht `gehen`. Für Ducken braucht es entweder einen schnelleren Duckgang-Clip oder einen Abspielfaktor bis höchstens 1,3 (sonst rutschen die Füße sichtbar, Grenze ≤5 %).
+Folgerung:
+- Sprint 7,2 m/s = Clip `laufen` mit Faktor 0,96. Der Clip `sprinten` ist für das Spiel zu schnell und bleibt außen vor.
+- Für das Spieltempo 4,4 m/s gibt es keinen passenden Clip. Das ist Joggen, die Quaternius-Clips springen von 1,4 auf 7,5 m/s. Ein Jog-Clip (≈4–5 m/s) aus einer Gratisquelle fehlt.
+- Ducken 2,2 m/s braucht einen schnelleren Duckgang oder ein langsameres Ducktempo im Spiel (≈1,2–1,4 m/s ergäbe Faktor ≤1,3). Das klärt die Regie mit Game Design.
+- Seitwärts- und Rückwärtsclips fehlen ganz.
+- Die Füße der Laufclips stehen nur kurz am Boden. In der Ich-Sicht fällt das kaum auf, für Fremdansichten (Tafeln, später Mehrspieler) wäre Fuß-IK nötig.
 
 Reihenfolge:
 1. Fortbewegung abnehmen: Tafel je Clip (8 Phasen, vorn/seitlich) und Fußrutschen ≤5 % beim Spieltempo; fehlende Richtungen (seitwärts, rückwärts) aus Gratisquellen.
