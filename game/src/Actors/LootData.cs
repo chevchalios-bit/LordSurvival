@@ -50,8 +50,33 @@ public static class LootData
 
     public static Table TableOf(string table) => D.Tables.TryGetValue(table, out var t) ? t : D.Tables["_standard"];
 
-    /// <summary>Gruppe eines Gegenstands (vorrat, arznei, werkstoff, werkzeug, wertsachen) oder null.</summary>
-    public static string GroupOf(string id) => D.Groups.FirstOrDefault(g => g.Value.Contains(id)).Key;
+    private static Dictionary<string, string> _groupOf;
+    /// <summary>Gruppe eines Gegenstands (vorrat, arznei, werkstoff, werkzeug, wertsachen) oder null; Wörterbuch einmal beim ersten Zugriff.</summary>
+    public static string GroupOf(string id)
+    {
+        if (_groupOf == null)
+        {
+            var m = new Dictionary<string, string>();
+            foreach (var (g, ids) in D.Groups) foreach (var i in ids) m.TryAdd(i, g);
+            _groupOf = m;
+        }
+        return _groupOf.TryGetValue(id, out var gr) ? gr : null;
+    }
+
+    /// <summary>Gewichte je Eintrag und Gesamtgewicht (mit „nichts“) je Tabelle und Zustand, einmal gerechnet (Code-QS P2, Liste P).</summary>
+    private static readonly Dictionary<(Table, LootState), (float[] w, float total)> _weights = new();
+    private static (float[] w, float total) WeightsOf(Table t, LootState state)
+    {
+        lock (_weights)
+        {
+            if (_weights.TryGetValue((t, state), out var c)) return c;
+            var st = StateKey(state) is { } k && D.States.TryGetValue(k, out var s) ? s : null;
+            var w = t.Entries.Select(e => st != null && GroupOf(e.Id) is { } g && st.GroupFactor.TryGetValue(g, out var f) ? e.W * f : e.W).ToArray();
+            c = (w, w.Sum() + (st?.Nothing ?? D.Nothing));
+            _weights[(t, state)] = c;
+            return c;
+        }
+    }
 
     public static Dictionary<string, int> Roll(ulong seed, string table, LootState state = LootState.Normal)
     {
@@ -60,16 +85,15 @@ public static class LootData
         var st = StateKey(state) is { } k && D.States.TryGetValue(k, out var s) ? s : null;
         var res = new Dictionary<string, int>();
         if (t.Required != null) foreach (var (id, n) in t.Required) res[id] = n;
-        float Weight(Entry e) => st != null && GroupOf(e.Id) is { } g && st.GroupFactor.TryGetValue(g, out var f) ? e.W * f : e.W;
+        var (w, total) = WeightsOf(t, state);
         int rolls = r.Int(D.Rolls[0], D.Rolls[1] + 1) + (st?.RollsAdd ?? 0);
-        float total = t.Entries.Sum(Weight) + (st?.Nothing ?? D.Nothing);
         for (int k2 = 0; k2 < rolls; k2++)
         {
             float x = r.Range(0, total), acc = 0;
-            foreach (var e in t.Entries)
+            for (int i = 0; i < w.Length; i++)
             {
-                acc += Weight(e);
-                if (x < acc) { res[e.Id] = (res.TryGetValue(e.Id, out var c) ? c : 0) + r.Int(e.Min, e.Max + 1); break; }
+                acc += w[i];
+                if (x < acc) { var e = t.Entries[i]; res[e.Id] = (res.TryGetValue(e.Id, out var c) ? c : 0) + r.Int(e.Min, e.Max + 1); break; }
             }
         }
         return res;

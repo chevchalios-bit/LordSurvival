@@ -94,3 +94,14 @@ Geprüft am 7.12. durch Lesen von Code und Zahlen gegen das Masterdokument und d
 | M2-26 Gewässer | abgenommen | Teich 50 %, Brunnen 33 % Ruhr, Abkochen mit Kochtopf (R-V2). |
 | M2-27a Abbau | abgenommen | Holz je Werkzeug 100/60/35 %, Werkstoff je Material, höchstens 12 je Teil. |
 | M2-14, M3-01 … M3-06 | noch nichts abzunehmen | Status „geplant“. |
+
+## 5. Leistung (Prüfliste P)
+
+Beute wird nur beim ersten Öffnen einer Kiste gewürfelt, nie je Bild. Messung am 7.12. in der Cloud (Release, .NET 8, 200.000 Kisten über 6 Tabellen und alle Zustände):
+
+| Stand | Zeit je Kistenöffnung | Zuweisungen je Kiste |
+|---|---|---|
+| vorher (61bbb7a, Gruppe per LINQ je Eintrag und Ziehung) | 3,09 µs | 1.937 B |
+| nachher (Wörterbuch id → Gruppe, Gewichte je Tabelle und Zustand vorab, Summe einmal) | 0,50 µs | 245 B (Ergebnis-Wörterbuch und Zufallsgenerator) |
+
+Die Würfelfolge ist gleich geblieben, R-L2 vergleicht weiterhin 8.500 Kisten mit der alten Fassung. Die Beutedatei wird einmal beim ersten Zugriff geladen (eingebettete Ressource, keine Dateizugriffe im Spiel).
