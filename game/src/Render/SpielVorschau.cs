@@ -226,9 +226,8 @@ public partial class SpielVorschau : Node3D
         float r = F("gras_frei", _a.ContainsKey("raum") ? 8f : 0f);   // Radius um den Ursprung ohne Gras (z. B. für Bodenobjekte)
         // Waldbiome wie im Spiel (GrassField.Density): unter dem Kronendach fällt der größte Teil des Grases weg
         // wie GrassField.Density: Dichte je Biom (Welt-PR #17) × Kronendach im Wald
-        // Grenze für das Gras gleich verzahnt wie im Geländeshader (Zungen ±8..12 m), sonst wächst es an einer Linealkante
-        static float Verzahnung(float x, float z) =>
-            (GrassField.WertRauschen(x * 0.035f + 3.1f, z * 0.035f) - 0.5f) * 26f + (GrassField.WertRauschen(x * 0.11f, z * 0.11f + 7.7f) - 0.5f) * 8f;
+        // Grenze für das Gras gleich verzahnt wie im Geländeshader (GrassField.BiomVersatz), sonst wächst es an einer Linealkante
+        static float Verzahnung(float x, float z) => GrassField.BiomVersatz(x, z).X;
         static float Wald(string b)
         {
             int bi = Array.IndexOf(new[] { "buchenwald", "aue", "bergwald", "brand", "tagebau", "hochgebirge", "oedland" }, b);

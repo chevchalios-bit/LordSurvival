@@ -143,7 +143,8 @@ public partial class GrassField : Node3D
             // Weltplan W2: Dichte je Biom (mit der Optik abgestimmt), weich nach Biomgewichten gemischt; statt der festen
             // 140-m-Grenze (gerade Grasbänder an den Flanken) dünnt das Gras zur Schneegrenze hin aus
             float g = 0, sum = 0;
-            for (int b = 0; b < BiomeDensity.Length; b++) { float wt = bm.Weight(x, z, (Biome)b); g += wt * BiomeDensity[b]; sum += wt; }
+            var v = BiomVersatz(x, z);   // gleiche Verzahnung wie der Geländeshader (terrain.gdshader biom_versatz)
+            for (int b = 0; b < BiomeDensity.Length; b++) { float wt = bm.Weight(x + v.X, z + v.Y, (Biome)b); g += wt * BiomeDensity[b]; sum += wt; }
             if (sum > 1e-4f) f *= g / sum;
             float h = w.Height(x, z), t = Math.Clamp((bm.SnowLine + 10f - h) / 90f, 0f, 1f);
             f *= t * t * (3 - 2 * t);
@@ -166,6 +167,11 @@ public partial class GrassField : Node3D
         h ^= h >> 13; h *= 0x5BD1E995u; h ^= h >> 15;
         return (h & 0xFFFFFF) / 16777215f;
     }
+
+    /// <summary>Verschiebung der Biomgrenzen in m (Zungen bis ±19 m), bitgleich zu biom_versatz in terrain.gdshader.</summary>
+    public static Vector2 BiomVersatz(float x, float z) =>
+        new Vector2(WertRauschen(x * 0.035f + 3.1f, z * 0.035f) - 0.5f, WertRauschen(x * 0.035f + 40.3f, z * 0.035f + 17f) - 0.5f) * 30f
+        + new Vector2(WertRauschen(x * 0.11f, z * 0.11f + 7.7f) - 0.5f, WertRauschen(x * 0.11f + 23f, z * 0.11f + 51f) - 0.5f) * 9f;
 
     /// <summary>Glattes Wertrauschen 0..1 ohne Periode (Gitter gehasht).</summary>
     public static float WertRauschen(float x, float z)

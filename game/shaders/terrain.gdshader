@@ -31,6 +31,25 @@ varying vec3 wnrm;
 
 float flecken_oed(float n) { return smoothstep(0.45, 0.7, n); }
 
+// Wertrauschen mit Gitter-Hash, bitgleich zu GrassField.WertRauschen (C#), damit Gras und Boden dieselbe Biomgrenze sehen
+float wr_hash(vec2 g) {
+	uint h = uint(int(g.x)) * 0x8DA6B343u ^ uint(int(g.y)) * 0xD8163841u;
+	h ^= h >> 13u; h *= 0x5BD1E995u; h ^= h >> 15u;
+	return float(h & 0xFFFFFFu) / 16777215.0;
+}
+float wr(vec2 p) {
+	vec2 i = floor(p), f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float v0 = mix(wr_hash(i), wr_hash(i + vec2(1.0, 0.0)), f.x);
+	float v1 = mix(wr_hash(i + vec2(0.0, 1.0)), wr_hash(i + vec2(1.0, 1.0)), f.x);
+	return mix(v0, v1, f.y);
+}
+// Biomgrenzen-Verzahnung in m, gleiche Formel wie GrassField.BiomVersatz
+vec2 biom_versatz(vec2 p) {
+	return vec2(wr(p * 0.035 + vec2(3.1, 0.0)) - 0.5, wr(p * 0.035 + vec2(40.3, 17.0)) - 0.5) * 30.0
+	     + vec2(wr(p * 0.11 + vec2(0.0, 7.7)) - 0.5, wr(p * 0.11 + vec2(23.0, 51.0)) - 0.5) * 9.0;
+}
+
 // Eine Lage mit Kachelbruch: zweite Abtastung gedreht und versetzt, Überblendung per Rauschen mit Kontrasterhalt.
 // Ergebnis: Farbe (rgb) + Rauheit (a), Normal xy + Höhe + AO.
 void lage(int i, vec2 p, float t, float fern, out vec4 alb, out vec4 nrm) {
@@ -79,19 +98,17 @@ void fragment() {
 	vec3 grass = mix(grass_a, grass_b, smoothstep(0.45, 0.85, g_lo) * 0.7) * (0.8 + 0.4 * g_hi);
 	// Fleckenmaske ohne Periode (R40: Leopardenmuster/Streuraster von oben, das Rauschbild wiederholt sich bei 0,09 alle 11 m):
 	// zwei gedrehte Abtastungen mit unverwandten Maßstäben gemittelt, dazu großräumige Bündelung
-	float n_f2 = texture(detail, mat2(vec2(0.825, 0.565), vec2(-0.565, 0.825)) * wpos.xz * 0.067 + vec2(0.13, 0.47)).r;
-	float g_fl = clamp(0.5 + (0.5 * (n_mid + n_f2) - 0.815) * 3.0, 0.0, 1.0);
-	float n_vlo = texture(detail, wpos.xz * 0.0037 + vec2(0.17, 0.41)).r;
-	float buendel = smoothstep(0.3, 0.75, g_lo * 0.55 + clamp((n_vlo - 0.55) / 0.53, 0.0, 1.0) * 0.45);
+	vec2 pr = mat2(vec2(0.825, 0.565), vec2(-0.565, 0.825)) * wpos.xz;
+	float fl = wr(pr * 0.55 + vec2(5.0, 9.0)) * 0.6 + wr(wpos.xz * 1.37 + vec2(9.0, 2.0)) * 0.4;
+	float g_fl = clamp((fl - 0.5) * 2.4 + 0.5, 0.0, 1.0);
+	float buendel = smoothstep(0.38, 0.62, wr(wpos.xz * 0.022 + vec2(71.0, 3.0)) * 0.7 + wr(pr * 0.07 + vec2(1.0, 33.0)) * 0.3);
 	vec4 ba = vec4(0.0), bb = vec4(0.0);
 	float wiese = 1.0;
 	if (biome_aktiv) {
 		// Biomgrenzen natürlich verzahnt (Bau/Welt-QS Runde 27: Übergänge): Abtastort großräumig (±8 m) und mittel (±2,5 m)
 		// verschoben, so folgt die Grenze keinem 8-m-Zellraster und keiner Geraden, sondern greift in Zungen ineinander.
-		float n_lo2 = clamp((texture(detail, wpos.xz * 0.013 + vec2(0.53, 0.21)).r - 0.55) / 0.53, 0.0, 1.0);
 		// Bild-QS/Bau-Welt R40: ±2 m Saum sah aus wie ein Lineal → zusätzlich sehr großräumige Zungen (Periode ~250 m, ±13 m)
-		float n_vx = texture(detail, wpos.xz * 0.0041 + vec2(0.37, 0.11)).r, n_vz = texture(detail, wpos.zx * 0.0047 + vec2(0.71, 0.59)).r;
-		vec2 verz = (vec2(n_vx, n_vz) - 0.815) * 50.0 + (vec2(g_lo, n_lo2) - 0.5) * 18.0 + (vec2(g_mid, g_hi) - 0.5) * 5.0;
+		vec2 verz = biom_versatz(wpos.xz) + (vec2(g_mid, g_hi) - 0.5) * 4.0;   // ±19 m Zungen, feiner Saum
 		vec2 bu = (wpos.xz + verz - biome_ursprung) / biome_groesse;
 		ba = texture(biome_a, bu); bb = texture(biome_b, bu);
 		wiese = clamp(1.0 - dot(ba, vec4(1.0)) - dot(bb.rgb, vec3(1.0)), 0.0, 1.0);
