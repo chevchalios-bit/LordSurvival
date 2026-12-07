@@ -73,3 +73,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 06:48 UTC: Bau/Welt Bruch R2 (d8d319f2): Stahlbeton FREI (Bau), Ziegel GESPERRT P1 (facettierter Klumpen statt Stufen je Stein), Holzsplitter P2. Bild-QS + Code-QS (RebarTest) ausstehend.
 - 7.12. 06:48 UTC: PR #8 1891767 Code FREI (127/127, Strahltest). Auflage: kommt #25 zuerst, AttackCd-Fassung aus #25. Endfreigabe weiter nach Bild R6 (+ Liste P).
 - 7.12. 06:48 UTC: Bild-QS Bruch R2 GESPERRT: P1 Holz S4 Sägezahnreihe, P1 Stahlbeton S4 Rastertreppe am Bruchrand + Milchglas-Bruchfläche; P2 Holzmaserung (TA). Strengere Sicht: Stahlbeton trotz Bau-FREI gesperrt. B41-4/B41-5 offen.
+- 7.12. 06:51 UTC: Bild-QS VFX-Stumpf-MH R2 GESPERRT (formal komplett): P1 Fleisch satinglänzend ohne Fasern, P1 Hals Untersicht glatte Kuppel mit getreppter Saumkante. Backen bleibt gesperrt.
