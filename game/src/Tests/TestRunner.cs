@@ -82,7 +82,9 @@ public static class TestRunner
         Run(RebarTest);
         Run(SplinterTest);
         Run(FreeStandingTest);
+        Run(EdgeChamferTest);
         Run(FractureBudgetTest);
+        if (System.Environment.GetEnvironmentVariable("LS_OBJ") is string objDir) BruchDump(objDir);
         Run(ShapeOwnerTest);
         Run(TerrainInHousesTest);
         Run(EquipTest);
@@ -1306,6 +1308,86 @@ public static class TestRunner
             sb.Append("; ");
         }
         Check("Bruch: Dreiecke je Stufe im Budget (≤ 8.000 + 1.280 Stäbe)", worst <= BlockBreak.MaxTris + 1280, sb.ToString());
+    }
+
+    /// <summary>Fehlersuche: Bruchnetze als OBJ (LS_OBJ=Ordner, LS_OBJ_ART=Holz…, LS_OBJ_HELD=0..15). Kein Test.</summary>
+    private static void BruchDump(string dir)
+    {
+        System.IO.Directory.CreateDirectory(dir);
+        var kind = Enum.Parse<Fracture.Break>(System.Environment.GetEnvironmentVariable("LS_OBJ_ART") ?? "Holz");
+        byte held = byte.Parse(System.Environment.GetEnvironmentVariable("LS_OBJ_HELD") ?? "0");
+        for (int seed = 1; seed <= 8; seed++)
+        {
+            var f = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
+            f.Held = held;
+            var b = new MeshBuilder();
+            Fracture.Replace(b, 0, f, new Vector3(0, 0.5f, 0), 4, seed, Colors.White, kind);
+            var sb = new System.Text.StringBuilder();
+            foreach (var v in b.V) sb.Append($"v {v.X:0.#####} {v.Y:0.#####} {v.Z:0.#####}\n");
+            for (int i = 0; i + 2 < b.V.Count; i += 3) sb.Append($"f {i + 1} {i + 2} {i + 3} {(b.U2[i].X > 0.5f ? 1 : 0)}\n");
+            System.IO.File.WriteAllText($"{dir}/{kind}_{seed}.obj", sb.ToString());
+            var cs = new System.Text.StringBuilder();
+            foreach (var c in f.Craters) { cs.Append(c.IsBox ? $"BOX C={c.C} H={c.H}" : "POLY"); if (c.Planes != null) foreach (var (n, d) in c.Planes) cs.Append($" | {n.X:0.###} {n.Y:0.###} {n.Z:0.###} {d:0.####}"); cs.Append('\n'); }
+            System.IO.File.WriteAllText($"{dir}/{kind}_{seed}.txt", cs.ToString());
+        }
+    }
+
+    private static void EdgeChamferTest()
+    {
+        // Bild-QS 0.42 R2 P1 (Holz s4 „regelmäßiger Sägezahn an der Außenkante“): heile Außenkanten neben einem Ausbruch dürfen nicht
+        // als Gitterfase abfallen. Gezählt: Netzpunkte auf genau einer Außenfläche, die weniger als eine halbe Zelle neben einer
+        // Abtastpunkte auf den 12 Kanten des Blocks, fern von jedem Krater: beide angrenzenden Flächen 10 cm neben der Kante heil
+        // (Netz ≤ 1 cm), die Kante selbst aber mehr als 1,5 cm vom Netz = Kante als Fase abgeschnitten.
+        (int pts, int fase) Count()
+        {
+            int pts = 0, fase = 0;
+            var edges = new List<(Vector3 e0, Vector3 e1, Vector3 n1, Vector3 n2)>();
+            foreach (float a1 in new[] { -0.5f, 0.5f }) foreach (float a2 in new[] { -0.5f, 0.5f })
+            {
+                edges.Add((new Vector3(a1, 0, a2), new Vector3(a1, 1, a2), Vector3.Right * MathF.Sign(a1), Vector3.Back * MathF.Sign(a2)));
+                edges.Add((new Vector3(-0.5f, a1 + 0.5f, a2), new Vector3(0.5f, a1 + 0.5f, a2), Vector3.Up * MathF.Sign(a1), Vector3.Back * MathF.Sign(a2)));
+                edges.Add((new Vector3(a2, a1 + 0.5f, -0.5f), new Vector3(a2, a1 + 0.5f, 0.5f), Vector3.Up * MathF.Sign(a1), Vector3.Right * MathF.Sign(a2)));
+            }
+            foreach (var kind in new[] { Fracture.Break.Holz, Fracture.Break.Ziegel, Fracture.Break.Beton })
+                for (int seed = 1; seed <= 12; seed++)
+                {
+                    var f = Fracture.ForBox(new Vector3(0, 0.5f, 0), Vector3.One, Basis.Identity);
+                    f.Held = 0;
+                    var b = new MeshBuilder();
+                    Fracture.DebugSplinters = 0; Fracture.DebugRebar = 0;
+                    Fracture.Replace(b, 0, f, new Vector3(0, 0.5f, 0), 4, seed, Colors.White, kind);
+                    int end = b.V.Count - Fracture.DebugSplinters * 12 - Fracture.DebugRebar * 24;
+                    float Dist(Vector3 q)
+                    {
+                        float best = float.MaxValue;
+                        for (int t = 0; t + 2 < end; t += 3)
+                        {
+                            var c = (b.V[t] + b.V[t + 1] + b.V[t + 2]) / 3f;
+                            if ((c - q).LengthSquared() > 0.04f) continue;
+                            float dd = Fracture.TriDist(q, b.V[t], b.V[t + 1], b.V[t + 2]);
+                            if (dd < best) best = dd;
+                        }
+                        return best;
+                    }
+                    foreach (var (e0, e1, n1, n2) in edges)
+                        for (int k = 3; k < 22; k++)
+                        {
+                            var q = e0.Lerp(e1, k / 24f);
+                            if (f.CraterSdf(q) < 0.25f) continue;
+                            if (Dist(q - n1 * 0.1f) > 0.01f || Dist(q - n2 * 0.1f) > 0.01f) continue;   // eine Fläche selbst gebrochen
+                            pts++;
+                            if (Dist(q) > 0.015f) { fase++; if (System.Environment.GetEnvironmentVariable("LS_KDBG") != null && !Fracture.NoEdgeKeep) GD.Print($"FASE {kind} {seed} {q} d={Dist(q):0.000}"); }
+                        }
+                }
+            return (pts, fase);
+        }
+        var (p1, f1) = Count();
+        Fracture.NoEdgeKeep = true;
+        var (p0, f0) = Count();
+        Fracture.NoEdgeKeep = false;
+        float r1 = f1 / (float)Math.Max(1, p1), r0 = f0 / (float)Math.Max(1, p0);
+        Check("Bruch: heile Außenkanten bleiben stehen (kein Gittersägezahn)", r1 < 0.01f && f1 * 3 < Math.Max(3, f0),
+            $"Holz/Ziegel/Beton Stufe 4 frei stehend, 36 Blöcke: Kantenpunkte fern vom Krater {p1}, beide Flächen heil, Kante aber über 1,5 cm vom Netz (Fase) {f1} ({r1:P1}); ohne Kantenhalt (alter Stand) {f0} von {p0} ({r0:P1})");
     }
 
     private static void FreeStandingTest()

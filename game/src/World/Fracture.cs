@@ -138,6 +138,7 @@ public static class Fracture
     }
 
     /// <summary>Bruchverhalten je Baustoff (Vorschlag Technical Artist 6.12. 17:24, QS/Bild-QS 17:36).</summary>
+    internal static bool NoEdgeKeep;   // nur Test: alter Stand zum Vergleich
     public enum Break : byte { Holz, Ziegel, Beton, Metall, Stahlbeton }
     public static Break BreakOf(BMat m) => m switch { BMat.Holz => Break.Holz, BMat.Ziegel => Break.Ziegel, BMat.Blech or BMat.Stahl => Break.Metall, BMat.Stahlbeton => Break.Stahlbeton, _ => Break.Beton };
     public static Break BreakOf(Mat m) => m switch { Mat.Wood => Break.Holz, Mat.Brick => Break.Ziegel, Mat.Steel or Mat.Roof => Break.Metall, _ => Break.Beton };
@@ -407,13 +408,24 @@ public static class Fracture
                 int best = 0;
                 for (int k = 1; k < sizes.Count; k++) if (grounded[k] && (best == 0 || sizes[k] > sizes[best])) best = k;
                 if (best == 0 || sizes[best] * 8 < sizes.Max()) { best = 1; for (int k = 2; k < sizes.Count; k++) if (sizes[k] > sizes[best]) best = k; }
+                var drop = new bool[s.Length]; var edge = new bool[s.Length];
                 for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
                 {
                     int i = I(x, y, z);
                     if (s[i] >= 0) continue;
                     bool keep = lab[i] == best || lab[i - 1] == best || lab[i + 1] == best || lab[i - nx] == best || lab[i + nx] == best || lab[i - nx * ny] == best || lab[i + nx * ny] == best;
-                    if (!keep) s[i] = h * 0.5f;
+                    if (!keep) drop[i] = true;
                 }
+                // Außenkanten und Ecken der heilen Form liegen zwei Zellen (diagonal) vom Kern: dort einen Schritt weiter halten,
+                // sonst fällt die Kantenreihe ab und das Gitter zeigt eine Fase als Sägezahn (Bild-QS 0.42 R2 P1, Holz s4)
+                for (int z = 1; z < nz - 1; z++) for (int y = 1; y < ny - 1; y++) for (int x = 1; x < nx - 1; x++)
+                {
+                    int i = I(x, y, z);
+                    if (!drop[i] || s0[i] < -h * 1.2f) continue;
+                    foreach (int j in new[] { i - 1, i + 1, i - nx * ny, i + nx * ny, i - nx, i + nx })
+                        if (s[j] < 0 && !drop[j] && s0[j] >= -h * 1.2f) { edge[i] = true; break; }
+                }
+                for (int i = 0; i < s.Length; i++) if (drop[i] && (!edge[i] || NoEdgeKeep)) s[i] = h * 0.5f;
             }
         }
         // Halt von unten (TA/Bau-QS 0.41: keine auskragenden oder schräg in die Luft ragenden Brocken bei Stufe 4):
