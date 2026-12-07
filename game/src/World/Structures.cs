@@ -51,15 +51,22 @@ public sealed class Piece
 public sealed class Structure
 {
     public static Material[] Mats;
-    public static StandardMaterial3D Steel, Carpet;
+    public static StandardMaterial3D Steel, Carpet, Glass;
 
     public static void InitMaterials()
     {
         Steel = new StandardMaterial3D { AlbedoColor = new Color(0.27f, 0.29f, 0.30f), Metallic = 0.6f, Roughness = 0.55f };
         Carpet = new StandardMaterial3D { AlbedoColor = new Color(0.36f, 0.14f, 0.11f), Roughness = 1f };
+        // Fensterglas durchsichtig (Bild-QS R3 P1: Art.Glass ist deckend schwarz und liest sich wie ein Loch): leicht grünlich getönt,
+        // glatt mit voller Spiegelung (Himmel/Umgebung), beidseitig; von innen sieht man den Himmel, von außen Spiegelung und das Innere
+        Glass = new StandardMaterial3D
+        {
+            Transparency = BaseMaterial3D.TransparencyEnum.Alpha, AlbedoColor = new Color(0.60f, 0.68f, 0.68f, 0.18f),
+            Roughness = 0.04f, Metallic = 0f, MetallicSpecular = 1f, CullMode = BaseMaterial3D.CullModeEnum.Disabled,
+        };
         // Gebäude nutzen dieselben Fotoscan-Materialien wie die Baublöcke (Lord: Gebäude aus denselben Blöcken, Optik aus einem Guss;
         // QS/Lord 6.12.: Rechenmuster der Fassade zu künstlich). Dach und Hochhausfassade bleiben vorerst beim Gebäudeshader.
-        Mats = new Material[] { Art.BlockMaterial(BMat.Putz), Art.BlockMaterial(BMat.Ziegel), Art.BlockMaterial(BMat.Holz), Art.Roof, Art.BlockMaterial(BMat.Beton), Art.Facade, Steel, Carpet, Art.Glass };   // Glas: Fensterscheiben der POIs (docs/POI.md)
+        Mats = new Material[] { Art.BlockMaterial(BMat.Putz), Art.BlockMaterial(BMat.Ziegel), Art.BlockMaterial(BMat.Holz), Art.Roof, Art.BlockMaterial(BMat.Beton), Art.Facade, Steel, Carpet, Glass };   // Glas: Fensterscheiben der POIs (docs/POI.md)
     }
 
     /// <summary>Netz-Schlüssel: grobes Material (0..) oder Baukasten-Baustoff (100 + BMat).</summary>

@@ -78,6 +78,11 @@ public static class PoiBlocks
     /// <summary>Sprossenfenster mittig (Rahmen 0,375–0,625 wie die Außenwand), Holz; Scheibe als Glas-Teil.</summary>
     public static BShape WindowFrame => (BShape)Blocks.Find("sf_k_m");
     public static BShape WallT => (BShape)Blocks.Find("wv_t_4");
+    /// <summary>Torsturz: halbe Wand ¼ m mittig, kopfüber (obere Hälfte der Zelle).</summary>
+    public static BShape Lintel => (BShape)Blocks.Find("q_r8_r4_m2");
+    public static int LintelRot(int r) => (1 << 2) | (r & 3);
+    /// <summary>Verandageländer mit durchlaufendem Handlauf (1,0 m, 5 Stäbe, mittig) statt Einzelpfosten (Bau/Welt R3 P2 „Stehtische“).</summary>
+    public static BShape Railing => (BShape)Blocks.Find("gl_5_8_m");
     /// <summary>Dachplatte flach: Fuß/Kopf in Achteln (dp_{y0}_{y1}_2), sonst Platte.</summary>
     public static BShape Plate(int y0, int y1) { int i = Blocks.Find($"dp_{y0}_{y1}_2"); return i >= 0 ? (BShape)i : BShape.Platte; }
     /// <summary>Pfostenkopf ¼ × ½ × ¼ m mittig, unten (Veranda, unter der Dachplatte): Katalog q_r4_m2_m2 gekippt (Lage PostTopRot).</summary>
@@ -119,13 +124,14 @@ public static class PoiBlocks
         int porch = Porch(w, b, p, mats);
         if (b.AnnexSide >= 0) Annex(w, b, p, mats, r);
         if (b.GarageSide >= 0) Garage(w, b, p, mats, r);
-        if (b.Enterable) DoorSteps(w, b, p, mats.found, porch);
+        if (b.Enterable) DoorSteps(w, b, p, mats.wall == BMat.Holz || porch > 0 ? BMat.Holz : mats.found, mats.found, porch);   // Bild-QS R3 P2: Holzstufen an Holzhaus und Veranda
 
         // über dem Keller oder Schacht tragen die feste Kellerdecke bzw. Platte (unzerstörbar, wie bisher)
         if (p.HasShaft)
             foreach (var k in p.Cells.Keys.Where(k => k.y == p.Yg && p.ShaftCells.HasPoint(new Vector2(k.x + 0.5f, k.z + 0.5f))).ToList()) p.Ground.Add(k);
         p.KeepFurniture.AddRange(Enumerable.Range(0, b.Furniture.Count));
         p.KeepCrates.AddRange(Enumerable.Range(0, b.Crates.Count));
+        DiningSet(b, p, new Rng(Rng.Mix((ulong)b.HouseId + 7, 0x7AB1E)));
         ApplyState(b, p, r);
         Settle(p);
         return p;
@@ -209,14 +215,14 @@ public static class PoiBlocks
     /// <summary>Außentreppe vor der Haustür (Ober-QS: Sockel ohne Stufe): flache Treppenteile (2 Stufen je 0,5 m Steigung, 0,25 m Stufe)
     /// vom Boden bis zum Gelände, darunter Fundament bis ins Gelände. Entfällt, wo schon Fundament liegt (Tankstellen-Vorplatz).
     /// skip = Zellen vor der Tür, die schon begehbar auf Bodenhöhe liegen (Veranda).</summary>
-    private static void DoorSteps(WorldGen w, Building b, Plan p, BMat m, int skip)
+    private static void DoorSteps(WorldGen w, Building b, Plan p, BMat m, BMat found, int skip)
     {
         var door = b.Openings.FirstOrDefault(o => o.Door);
         if (!door.Door) return;
-        StepsAt(w, p, ((int)MathF.Floor(door.Pos.X), (int)MathF.Floor(door.Pos.Y)), ((int)MathF.Round(door.Out.X), (int)MathF.Round(door.Out.Y)), m, skip);
+        StepsAt(w, p, ((int)MathF.Floor(door.Pos.X), (int)MathF.Floor(door.Pos.Y)), ((int)MathF.Round(door.Out.X), (int)MathF.Round(door.Out.Y)), m, skip, found);
     }
 
-    private static void StepsAt(WorldGen w, Plan p, (int x, int z) d, (int x, int z) o, BMat m, int skip)
+    private static void StepsAt(WorldGen w, Plan p, (int x, int z) d, (int x, int z) o, BMat m, int skip, BMat? found = null)
     {
         int rot = RiseRot(-o.x, -o.z);   // Treppe steigt zur Tür hin
         for (int k = 0; k < 4; k++)
@@ -229,7 +235,7 @@ public static class PoiBlocks
             int y = p.Yg - 1 - k / 2;
             if (p.Cells.ContainsKey((x, y, z))) break;
             Put(p, x, y, z, k % 2 == 0 ? StepHigh : StepLow, m, rot, Part.Fundament);
-            Column(w, p, x, y, z, m);
+            Column(w, p, x, y, z, found ?? m);
         }
     }
 
@@ -270,8 +276,8 @@ public static class PoiBlocks
                     Put(p, x, p.Yg, z, BShape.Saeule, BMat.Holz, 0, Part.Stuetze);
                     Put(p, x, p.Yg + 1, z, BShape.Saeule, BMat.Holz, 0, Part.Stuetze);
                 }
-                else if (k == P && u != dc) Put(p, x, p.Yg, z, BShape.Gelaender, BMat.Holz, uX ? 0 : 1, Part.Gelaender);
-                else if (k < P && (u == u0 || u == u1)) Put(p, x, p.Yg, z, BShape.Gelaender, BMat.Holz, uX ? 1 : 0, Part.Gelaender);
+                else if (k == P && u != dc) Put(p, x, p.Yg, z, Railing, BMat.Holz, uX ? 0 : 1, Part.Gelaender);
+                else if (k < P && (u == u0 || u == u1)) Put(p, x, p.Yg, z, Railing, BMat.Holz, uX ? 1 : 0, Part.Gelaender);
                 // Pultdach: steigt zur Wand, oben bündig mit der Wandkrone (Traufe 3,0 m)
                 // Maßstab M-35: Unterkante am Rand ≥ 2,20 m (Traufregel M-20) → Platten ab 2,5 m, Neigung 14° (2 Zellen) bzw. 27° (1 Zelle)
                 var plate = P == 1 ? Plate(4, 8) : k == 1 ? Plate(6, 8) : Plate(4, 6);
@@ -339,8 +345,11 @@ public static class PoiBlocks
             foreach (int u in new[] { uC, uJ })
                 for (int k = 1; k < depth; k++)
                 {
-                    if (front && u == uC && dy < 2) continue;   // Garagentor in der Hausfront, 3 × 2 m
-                    var c = C(u, k); Put(p, c.x, y, c.z, WallMid, m.wall, rotO, Part.Wand);
+                    if (front && u == uC && dy < 2) continue;   // Garagentor in der Hausfront, 3 m breit
+                    var c = C(u, k);
+                    // Maßstab M-38 (MASSSTAB 3.2): Pkw-Tor ≥ 2,20 m licht → Sturz als halbe Wand oben (lichte Höhe 2,50 m)
+                    if (front && u == uC && dy == 2) { Put(p, c.x, y, c.z, Lintel, m.wall, LintelRot(rotO), Part.Wand); continue; }
+                    Put(p, c.x, y, c.z, WallMid, m.wall, rotO, Part.Wand);
                 }
             foreach (int u in new[] { uC, uJ })
             {
@@ -536,12 +545,15 @@ public static class PoiBlocks
         void P(float u, float v, float y0, float su, float sv, float sy, Mat m)
             => res.Add((at + (acrossX ? new Vector3(v, y0 + sy / 2, u) : new Vector3(u, y0 + sy / 2, v)), acrossX ? new Vector3(sv, sy, su) : new Vector3(su, sy, sv), m));
         P(0, 0, 0, 0.62f, 0.42f, 0.1f, Mat.Concrete);            // Sockel
-        P(0, 0, 0.1f, 0.52f, 0.32f, 0.85f, Mat.Facade);          // Gehäuse
-        P(0, 0, 0.95f, 0.46f, 0.28f, 0.4f, Mat.Steel);           // Anzeigeband
+        // Bild-QS R3 P1: Front las sich als schwarzer Kasten → helles Gehäuse (Putz), nur Anzeigefeld und Schläuche dunkel
+        P(0, 0, 0.1f, 0.52f, 0.32f, 0.85f, Mat.Plaster);         // Gehäuse
+        P(0, 0, 0.95f, 0.46f, 0.28f, 0.4f, Mat.Plaster);         // Anzeigeband
         foreach (int sv in new[] { -1, 1 })
         {
-            P(0, sv * 0.145f, 1.02f, 0.36f, 0.02f, 0.26f, Mat.Roof);               // Anzeige
-            P(0, sv * 0.17f, 0.35f, 0.4f, 0.02f, 0.35f, Mat.Steel);              // Wartungsklappe
+            P(0, sv * 0.16f, 1.06f, 0.30f, 0.02f, 0.16f, Mat.Roof);                // Anzeige (Zählwerk)
+            P(0, sv * 0.1475f, 1.0f, 0.38f, 0.015f, 0.3f, Mat.Steel);            // Anzeigerahmen
+            P(0, sv * 0.165f, 0.35f, 0.4f, 0.02f, 0.35f, Mat.Plaster);           // Wartungsklappe (vorstehend)
+            P(0, sv * 0.18f, 0.5f, 0.12f, 0.02f, 0.03f, Mat.Steel);              // Griff
             foreach (int su in new[] { -1, 1 })
             {
                 P(su * 0.2f, sv * 0.2f, 0.92f, 0.08f, 0.08f, 0.16f, Mat.Steel);    // Halterung mit Zapfpistole
@@ -601,6 +613,118 @@ public static class PoiBlocks
         p.Rubble.Add((c.x, c.z, (BShape)id, r.Int(0, 4), m));
     }
 
+    /// <summary>Freie Bodenfläche im Erdgeschoss: ganz in einem Raum, keine Wandzelle, kein Möbel, keine Kiste, kein Requisit,
+    /// Tür-Innenpunkt und Innentürdurchgänge bleiben frei (Durchgang 1,4 m).</summary>
+    private static bool FreeFloor(Building b, Plan p, Rect2 q)
+    {
+        bool inRoom = false;
+        for (int k = 0; k < b.RoomCount && !inRoom; k++) inRoom = b.RoomRect(k).Grow(0.01f).Encloses(q);
+        if (!inRoom) return false;
+        for (int x = (int)MathF.Floor(q.Position.X); x < (int)MathF.Ceiling(q.End.X); x++)
+            for (int z = (int)MathF.Floor(q.Position.Y); z < (int)MathF.Ceiling(q.End.Y); z++)
+            {
+                if (p.Cells.TryGetValue((x, p.Yg, z), out var cell) && cell.Part is Part.Wand or Part.Ecke or Part.Innenwand or Part.Fensterbank) return false;
+                for (int k = 0; k < b.Cuts.Length; k++)
+                {
+                    int cut = (int)MathF.Floor(b.Cuts[k]), door = (int)MathF.Floor(b.InnerDoor[k]);
+                    int a = b.CutX ? x : z, c = b.CutX ? z : x;
+                    if (Math.Abs(a - cut) <= 1 && c == door) return false;
+                }
+            }
+        foreach (var f in b.Furniture) if (f.Rect.Grow(0.15f).Intersects(q)) return false;
+        foreach (var (pos, _) in b.Crates) if (new Rect2(pos - new Vector2(0.6f, 0.6f), new Vector2(1.2f, 1.2f)).Intersects(q)) return false;
+        foreach (var (pos, _) in p.ExtraCrates) if (new Rect2(new Vector2(pos.X, pos.Z) - new Vector2(0.6f, 0.6f), new Vector2(1.2f, 1.2f)).Intersects(q)) return false;
+        foreach (var o in b.Openings.Where(o => o.Door)) if (new Rect2(o.Inside - new Vector2(0.7f, 0.7f), new Vector2(1.4f, 1.4f)).Intersects(q)) return false;
+        if (p.HasShaft && p.HoleRect.Grow(0.4f).Intersects(q)) return false;   // Kellerdecke ist begehbar, nur die Öffnung frei halten
+        foreach (var (c, sz, _, _) in p.Props) if (new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)).Grow(0.05f).Intersects(q)) return false;
+        return true;
+    }
+
+    /// <summary>Freien Platz der Größe sz suchen (Mitte), zuerst im größten Raum.</summary>
+    private static Vector2? FindFloor(Building b, Plan p, Vector2 sz, Rng r, int tries = 40)
+    {
+        var rooms = Enumerable.Range(0, b.RoomCount).OrderByDescending(k => b.RoomRect(k).Area).ToList();
+        for (int t = 0; t < tries; t++)
+        {
+            var room = b.RoomRect(rooms[t * rooms.Count / tries]);
+            float mx = room.Size.X - sz.X, mz = room.Size.Y - sz.Y;
+            if (mx < 0 || mz < 0) continue;
+            var c = room.Position + sz / 2 + new Vector2((float)r.Next() * mx, (float)r.Next() * mz);
+            if (FreeFloor(b, p, new Rect2(c - sz / 2, sz))) return c;
+        }
+        return null;
+    }
+
+    /// <summary>Wohnhaus und Hütte: Esstisch mit Stühlen, wo der Generator keinen Tisch gestellt hat (Bau/Welt + Bild-QS R3: Haus innen leer).
+    /// Gut erhalten: gedeckt, ein Stuhl zurückgeschoben (fluchtartig verlassen). Zerstört: ohne Gedeck, ein Stuhl fehlt.</summary>
+    private static void DiningSet(Building b, Plan p, Rng r)
+    {
+        if (!b.Enterable || b.Kind is not (BuildingKind.House or BuildingKind.Hut) || p.State == PoiState.Ruine) return;
+        if (b.Furniture.Any(f => f.Name == "Tisch")) return;
+        bool alongX = r.Chance(0.5);
+        var tbl = alongX ? new Vector2(1.2f, 0.8f) : new Vector2(0.8f, 1.2f);
+        var area = tbl + (alongX ? new Vector2(0, 1.3f) : new Vector2(1.3f, 0));   // Stühle an den Längsseiten
+        if (FindFloor(b, p, area, r) is not Vector2 c) return;
+        var rect = new Rect2(c - tbl / 2, tbl);
+        foreach (var (pc, sz, m) in PoiFurniture.Parts(new Furniture(rect, 0.75f, "Tisch"), b.Interior, p.Yg, false)) p.Props.Add((pc, sz, "Tisch", m));
+        var side = alongX ? new Vector2(0, 1) : new Vector2(1, 0);
+        var along = alongX ? new Vector2(1, 0) : new Vector2(0, 1);
+        int i = 0;
+        foreach (int sd in new[] { -1, 1 })
+            foreach (float u in new[] { -0.3f, 0.3f })
+            {
+                i++;
+                if (p.State == PoiState.Zerstoert && i == 2) continue;
+                bool pushed = p.State == PoiState.Intakt && i == 3;   // zurückgeschoben
+                var at = c + along * u + side * sd * (0.55f + (pushed ? 0.3f : 0f));
+                foreach (var (pc, sz, m) in PoiFurniture.Chair(new Vector3(at.X, p.Yg, at.Y), -side * sd)) p.Props.Add((pc, sz, "Stuhl", m));
+            }
+        if (p.State != PoiState.Intakt) return;
+        // Gedeck: Teller, Becher, Flasche, ein Topf in der Mitte
+        float top = p.Yg + 0.75f;
+        foreach (int sd in new[] { -1, 1 })
+            foreach (float u in new[] { -0.3f, 0.3f })
+            {
+                var at = c + along * u + side * sd * 0.22f;
+                p.Props.Add((new Vector3(at.X, top + 0.01f, at.Y), new Vector3(0.22f, 0.02f, 0.22f), "Teller", Mat.Plaster));
+                var cup = at + along * 0.15f - side * sd * 0.08f;
+                if (r.Chance(0.6)) p.Props.Add((new Vector3(cup.X, top + 0.05f, cup.Y), new Vector3(0.07f, 0.1f, 0.07f), "Becher", Mat.Plaster));
+            }
+        p.Props.Add((new Vector3(c.X, top + 0.08f, c.Y), new Vector3(0.24f, 0.16f, 0.24f), "Topf", Mat.Steel));
+        var bt = c + along * 0.45f;
+        p.Props.Add((new Vector3(bt.X, top + 0.14f, bt.Y), new Vector3(0.08f, 0.28f, 0.08f), "Flasche", Mat.Glass));
+    }
+
+    /// <summary>Fluchtartig verlassen (Lord, Bau/Welt + Bild-QS R3): Kleidung und Papiere am Boden, geöffnete Tasche mit verstreutem Inhalt.</summary>
+    private static void Clutter(Building b, Plan p, Rng r)
+    {
+        int clothes = r.Int(3, 6), papers = r.Int(4, 9);
+        Mat[] cloth = { Mat.Carpet, Mat.Plaster, Mat.Steel };
+        for (int i = 0; i < clothes; i++)
+        {
+            bool ax = r.Chance(0.5);
+            var sz = ax ? new Vector2(r.Range(0.35f, 0.6f), r.Range(0.25f, 0.45f)) : new Vector2(r.Range(0.25f, 0.45f), r.Range(0.35f, 0.6f));
+            if (FindFloor(b, p, sz, r, 20) is not Vector2 c) continue;
+            var m = cloth[r.Int(0, cloth.Length)];
+            p.Props.Add((new Vector3(c.X, p.Yg + 0.015f, c.Y), new Vector3(sz.X, 0.03f, sz.Y), "Kleidung", m));
+            if (r.Chance(0.5)) p.Props.Add((new Vector3(c.X + sz.X * 0.15f, p.Yg + 0.04f, c.Y - sz.Y * 0.1f), new Vector3(sz.X * 0.6f, 0.025f, sz.Y * 0.5f), "Kleidung", m));   // zusammengeschoben
+        }
+        for (int i = 0; i < papers; i++)
+        {
+            bool ax = r.Chance(0.5);
+            var sz = ax ? new Vector2(0.3f, 0.21f) : new Vector2(0.21f, 0.3f);
+            if (FindFloor(b, p, sz, r, 15) is not Vector2 c) continue;
+            p.Props.Add((new Vector3(c.X, p.Yg + 0.003f, c.Y), new Vector3(sz.X, 0.004f, sz.Y), "Papier", Mat.Plaster));
+        }
+        // offene Reisetasche, Inhalt daneben verstreut
+        if (FindFloor(b, p, new Vector2(1.0f, 0.8f), r, 20) is Vector2 bc)
+        {
+            foreach (var (c, sz, m) in LuggageParts(new Vector3(bc.X - 0.2f, p.Yg, bc.Y), false, false)) if (c.Y < p.Yg + 0.29f) p.Props.Add((c, sz, "Tasche", m));   // ohne Deckel
+            p.Props.Add((new Vector3(bc.X + 0.3f, p.Yg + 0.015f, bc.Y + 0.2f), new Vector3(0.35f, 0.03f, 0.3f), "Kleidung", Mat.Carpet));
+            p.Props.Add((new Vector3(bc.X + 0.25f, p.Yg + 0.05f, bc.Y - 0.2f), new Vector3(0.2f, 0.1f, 0.14f), "Dose", Mat.Steel));
+        }
+    }
+
     private static BMat WallMat(Plan p) => p.Cells.Values.Where(v => v.Part == Part.Wand).Select(v => v.Mat).DefaultIfEmpty(BMat.Putz).First();
 
     private static void ApplyState(Building b, Plan p, Rng r)
@@ -625,6 +749,7 @@ public static class PoiBlocks
                         var ch = room.Position + new Vector2((float)r2.Next() * room.Size.X, (float)r2.Next() * room.Size.Y);
                         foreach (var (c, sz, _) in PoiFurniture.FallenChair(new Vector3(ch.X, p.Yg, ch.Y))) p.Props.Add((c, sz, "Stuhl", Mat.Wood));
                     }
+                    Clutter(b, p, r2);
                 }
                 break;
             case PoiState.Zerstoert:

@@ -96,7 +96,29 @@ public partial class PoiVorschau : Node3D
             if (keys.Count > 0)
                 GD.Print($"PoiVorschau Rohbau: Zellen x {keys.Max(k => k.x) - keys.Min(k => k.x) + 1} × z {keys.Max(k => k.z) - keys.Min(k => k.z) + 1}, Höhe {keys.Max(k => k.y) - p.Yg + 1} Zellen über Boden");
         }
-        if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CallDeferred("quit");
+        // Liste P (Bau/Welt-QS): Draw Calls (Flächen je Netz), Dreiecke, Instanzen je Gebäude – nach dem ersten Bild, wenn alle Netze stehen
+        GetTree().CreateTimer(0.3).Timeout += () =>
+        {
+            int meshes = 0, surf = 0, multi = 0, inst = 0, mmSurf = 0; long tris = 0, mmTris = 0;
+            void Walk(Node n)
+            {
+                if (n.Name.ToString().StartsWith("Massstab")) return;
+                if (n is MeshInstance3D mi && mi.Mesh != null && mi.Visible)
+                {
+                    meshes++; surf += mi.Mesh.GetSurfaceCount();
+                    tris += mi.Mesh.GetFaces().Length / 3;
+                }
+                if (n is MultiMeshInstance3D mm && mm.Multimesh?.Mesh != null)
+                {
+                    multi++; inst += mm.Multimesh.InstanceCount; mmSurf += mm.Multimesh.Mesh.GetSurfaceCount();
+                    mmTris += (long)mm.Multimesh.Mesh.GetFaces().Length / 3 * mm.Multimesh.InstanceCount;
+                }
+                foreach (var c in n.GetChildren()) Walk(c);
+            }
+            Walk(root);
+            GD.Print($"PoiVorschau Liste P: {meshes} Netze mit {surf} Flächen (Draw Calls ohne Instanzen), {tris} Dreiecke; Instanzen: {multi} MultiMesh mit {inst} Stück, {mmSurf} Draw Calls, {mmTris} Dreiecke");
+        };
+        if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CreateTimer(0.6).Timeout += () => GetTree().Quit();
         GD.Print($"PoiVorschau: {kind} {state} in {pick.s.Name} ({seed}), {p.Cells.Count} Blöcke, {p.Removed} durch Zustand entfernt, {p.Dropped} ohne Halt");
     }
 }
