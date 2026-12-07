@@ -192,7 +192,9 @@ public partial class EnvController : Node3D
         {
             var l = new OmniLight3D
             {
-                LightColor = new Color(1f, 0.62f, 0.32f), LightEnergy = 2.2f, OmniRange = 9f, ShadowEnabled = !Aus("punktschatten"),
+                LightColor = new Color(1f, 0.62f, 0.32f), LightEnergy = 2.2f, OmniRange = 9f,
+                // Messung 7.12.: 16 Würfelschatten = −17,5 ms. Nur die 4 nächsten (Ring 6 m) werfen Schatten, wie im Spiel geplant.
+                ShadowEnabled = !Aus("punktschatten") && (i % 4 == 0 || Aus("schattenbegrenzung")),
                 OmniShadowMode = OmniLight3D.ShadowMode.Cube, LightVolumetricFogEnergy = 1.5f,
             };
             AddChild(l); _maxLichter.Add(l);

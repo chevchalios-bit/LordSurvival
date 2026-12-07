@@ -40,6 +40,15 @@ Blutmond, ≥ 100 nahe aktive Zombies, Zerstörung, Fallen, Geschütze, Licht, N
 nicht gegen die Wildnis. Gemessen p99 ≤ 6,94 ms, 1-%-Low ≥ 144 FPS, längstes Bild. PC-Messungen in ExclusiveFullscreen mit
 VSync aus (Vollbild ist sonst auf den 143-Hz-Takt begrenzt). Stand 0.41: GPU Ø 4,87 / p99 5,45 ms → ≈ 1,5 ms Luft.
 
+## PC-Messung Einzeleffekte (7.12., Leistungsprüfer, Blutmond 180 s, 82d031a)
+
+Grafik Hoch: GPU Ø 4,61 ms. Ohne SSIL −0,25, ohne Volumennebel −0,02, ohne Bodenscans −0,48 ms.
+Endgrafik-Last (16 Punktlichter mit Würfelschatten): GPU Ø 24,5 ms. Ohne Punktschatten −17,5 ms, ohne Punktlichter −17,9 ms,
+ohne SSR −0,26, ohne SSIL −0,62, ohne Nebel −0,06 ms. **Fast die ganze Last sind die Würfelschatten.**
+Regel daraus: höchstens 4 Punktlichter mit Schatten (die nächsten), der Rest ohne Schatten. Im Messschalter umgesetzt
+(LS_GRAFIK=max,-schattenbegrenzung schaltet wieder alle 16 ein). Größte Posten im Normalfall für die L8-Einsparung:
+Bodenscans 0,48 ms, SSIL 0,25 ms.
+
 ## PC-Messung SDFGI und AgX (6.12. ~23 Uhr, RTX 4080, 2560×1440, Stand b4aafe3)
 
 | Ansicht | GPU Standard | + SDFGI | + AgX | beide |
