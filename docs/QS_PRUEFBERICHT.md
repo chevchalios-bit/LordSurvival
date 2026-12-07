@@ -41,3 +41,4 @@ Für 0.42 (Spiel-Thread): B41-1 Leiter, B41-2 Liegepose, B41-3 GC, B41-4 Bruchge
 - 7.12. 04:54 UTC: main 3b848aa7 = Merge PR #24, Baum identisch mit endfreigegebenem 5ab957b (nur Doku, 10 Dateien) – geprüft OK. UEBERGABE-P2 (Format 3, Klang) im 0.42-Doku-Schritt.
 - 7.12. 05:00 UTC: Code-QS PR #8 fd2774c FREI (Code). Endfreigabe wartet auf Bild-QS R6. Merge-Reihenfolge beachten: #8 vs #25/#26 Konflikte.
 - 7.12. 05:06 UTC: Bau/Welt TA-Bodenübergänge R2 (bilder/TA-boden-uebergaenge-2) GESPERRT: P1 Punktraster Hochgebirgs-Schotter (Hochsicht); P2 Aue Pfützen/Binsen, Beleg echte Weltgrenze. PR #11 bleibt ohne Endfreigabe.
+- 7.12. 05:07 UTC: Bild-QS TA-Biomübergänge R2: Wald↔Wiese, Aue↔Wiese, Wiese↔Ödland frei, Hochgebirge P1 (Punktraster). Ober-QS: strengere Sicht (Bau/Welt sperrt die Abgabe) → keine Teil-Endfreigabe, Endfreigabe gesamt nach Hochgebirge-Fix; Aue-P2 mitliefern.
