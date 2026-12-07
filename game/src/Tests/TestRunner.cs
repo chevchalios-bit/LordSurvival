@@ -18,7 +18,7 @@ namespace LordSurvival.Tests;
 /// ersetzen keine Grafikmessung und keinen Test des fertigen Spiels.
 /// Aufruf: Godot --headless --path game -- --test
 /// </summary>
-public static class TestRunner
+public static partial class TestRunner
 {
     private static readonly StringBuilder Report = new();
     private static int _pass, _fail;
@@ -52,6 +52,9 @@ public static class TestRunner
         Run(SaveRotationAndRecovery);
         Run(FrameStatsMath);
         Run(ZombieCpuBenchmark);
+        Run(HitReactionTest);
+        Run(HitReactionMix);
+        Run(HitReactionLoad);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);

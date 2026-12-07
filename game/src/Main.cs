@@ -1666,6 +1666,7 @@ public partial class Main : Node3D
         {
             _worldRoot.AddChild(new LordSurvival.Vfx.VfxSystem(_sim, LordSurvival.Vfx.VfxSettings.LoadOrCreate(Path.Combine(SaveRoot, "balance"))));
             _sim.OnSpawned += zi => LordSurvival.Vfx.VfxSystem.I?.ZombieSpawned(zi);
+            _sim.LostMask = zi => LordSurvival.Vfx.VfxSystem.I?.Gore?.Mask[zi] ?? 0;   // Gliedverlust → kriechen/einhändig (10f)
         }
         _player.Message = m => _hud.Message(m, _now);
         _player.WorldHalf = _w.Half;
