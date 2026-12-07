@@ -221,7 +221,7 @@ public partial class Player : CharacterBody3D
         SetCrouch(crouchKey || _slideT > 0);
 
         if (WaterDepthAtFeet > 0.6f) _sprinting = false;
-        float speed = _crouch ? 2.2f : _sprinting ? 7.2f : 4.4f;
+        float speed = _crouch ? CrouchSpeed : _sprinting ? SprintSpeed : WalkSpeed;
         speed *= 1f - 0.55f * enc;
         if (WaterDepthAtFeet > 0.2f) speed *= MathF.Max(0.4f, 1f - (WaterDepthAtFeet - 0.2f) * 0.55f);   // Waten
         if (Surv.Has(EffectType.Sprain)) speed *= 0.8f;
@@ -547,6 +547,9 @@ public partial class Player : CharacterBody3D
         if (id == "konserve" && Inv.Count("konserve") == 0 && Inv.Count("eintopf") > 0) id = "eintopf";
         Use(id);
     }
+
+    /// <summary>Lauftempo in m/s (Game Designer R-S1, 7.12. mit Animations-Regie): Ducken 1,3 (vorher 2,2; Schleichen soll sich lohnen), Gehen 4,4, Sprint 7,2.</summary>
+    public const float CrouchSpeed = 1.3f, WalkSpeed = 4.4f, SprintSpeed = 7.2f;
 
     public void Use(string id)
     {

@@ -18,6 +18,7 @@ Alle Zahlen sind Startwerte für die Balance und werden im Beta-Test angepasst (
 | R-L1 | Beutetabellen nennen nur bekannte Gegenstände mit Grundwert (außer Tauschmarken). | `Inventory.RollLoot` | Regel R-L1 |
 | R-L2 | Beutetabellen stehen als Daten in `game/data/beute.json` (ins Programm eingebettet). Ohne Zustand würfelt eine Kiste genau wie die frühere Fassung im Code. | `Actors/LootData.cs` | Regel R-L2 |
 | R-L3 | Der Gebäudezustand ändert die Beute: gut erhalten (fluchtartig verlassen) +1 Wurf, weniger „nichts“, mehr Vorrat und Arznei; zerstört mehr Werkstoff, weniger Vorrat; völlig zerstört −1 Wurf, vor allem Werkstoff. Pflichtfunde bleiben immer. Heute: Häuser ohne Ruine = gut erhalten, Ruinen = zerstört, Bunker = normal; „völlig zerstört“ sobald der Generator es liefert. | `beute.json` „zustaende“, `ContainerInfo.State` | Regel R-L3 |
+| R-S1 | Lauftempo: Ducken 1,3 m/s (vorher 2,2), Gehen 4,4 m/s, Sprint 7,2 m/s. Schleichen ist deutlich langsamer und damit eine echte Entscheidung. Mit der Animations-Regie abgestimmt: Der Duckclip läuft bis zu einem schnelleren Clip mit Faktor 1,6. | `Player.CrouchSpeed`, `WalkSpeed`, `SprintSpeed` | Regel R-S1 |
 
 ### Nährwerte (eine Quelle: `Survival.Nutrition`)
 

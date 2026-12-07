@@ -29,6 +29,7 @@ public static class GameDesignTest
         Try("Regel R-V3: Kochen bringt 0–40 % mehr Nährwert (Abkochen ist Reinigung, R-V2)", CookingBalance);
         Try("Regel R-V4: Eintopf macht satt, satt heilt schneller", WellFed);
         Try("Regel R-L1: Beutetabellen nennen nur bekannte, bewertete Gegenstände", LootKnown);
+        Try("Regel R-S1: Lauftempo Ducken < Gehen < Sprint, Ducken 1,3 m/s", () => (Player.CrouchSpeed == 1.3f && Player.CrouchSpeed < Player.WalkSpeed && Player.WalkSpeed < Player.SprintSpeed, $"Ducken {Player.CrouchSpeed} · Gehen {Player.WalkSpeed} · Sprint {Player.SprintSpeed} m/s"));
         Try("Regel R-L2: Beute aus game/data/beute.json würfelt wie die alte Fassung im Code", LootSameAsLegacy);
         Try("Regel R-L3: Gebäudezustand ändert die Beute (gut erhalten > zerstört > völlig zerstört)", LootStates);
         return res;
