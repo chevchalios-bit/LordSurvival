@@ -13,7 +13,7 @@ public enum ZState : byte { Free = 0, Idle, Wander, Chase, Investigate, Horde }
 /// Nahe Figuren werden jedes Tick einzeln berechnet, mittlere gestaffelt, ferne vereinfacht.
 /// Läuft ohne Szene, damit Leistung und Verhalten headless messbar sind.
 /// </summary>
-public sealed class ZombieSim
+public sealed partial class ZombieSim
 {
     public const int Capacity = 6000;
     public const float NearDist = 70f, MidDist = 220f;
@@ -94,6 +94,7 @@ public sealed class ZombieSim
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
         HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
         PX[i] = X[i]; PY[i] = Y[i]; PZ[i] = Z[i];
+        ResetReact(i);
         Active++;
         OnSpawned?.Invoke(i);
         return i;
@@ -217,6 +218,15 @@ public sealed class ZombieSim
     {
         if (AttackCd[i] > 0) AttackCd[i] -= dt;
         Timer[i] -= dt;
+        // Trefferreaktion (10f): Stolpern, Liegen und Aufstehen binden die Figur
+        if (ReactStep(i, dt, lod))
+        {
+            if (BunkerId[i] >= 0) return;
+            if (House[i] >= 0) { ClampInHouse(_w.Houses[House[i]], ref X[i], ref Z[i]); return; }
+            if (lod < 2) _w.Obstacles.PushOut(ref X[i], ref Z[i], 0.35f, Y[i], out _);
+            Y[i] = GroundY(i, Y[i]);
+            return;
+        }
         if (BunkerId[i] >= 0) { BunkerStep(i, dt, lod, p, dist, rnd); return; }
 
         // Blutmond: kennt immer die Position des Spielers
@@ -277,7 +287,13 @@ public sealed class ZombieSim
                 else if (p.Valid && !p.Sheltered && p.House == House[i] && lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
                 {
                     speed = 0;
-                    if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; Attacks.Add(new Attack(i, 7f + (float)rnd.NextDouble() * 4f)); }
+                    if (AttackCd[i] <= 0 && React[i] == ReactKind.None)   // Treffer unterbricht den Angriff (Code-QS P2)
+                    {
+                        // einhändig (Arm ab): schwächer und langsamer (10f Folgen für das Verhalten)
+                        bool one = (Maimed[i] & MaimOneArm) != 0;
+                        AttackCd[i] = one ? OneArmCooldown : 1.25f;
+                        Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f)));
+                    }
                 }
                 break;
             case ZState.Horde:
@@ -301,6 +317,9 @@ public sealed class ZombieSim
             }
         }
 
+        // Gliedverlust und Trefferreaktion bremsen: ohne Bein kriechen, beim Zurückschnellen kurz zögern
+        if ((Maimed[i] & MaimCrawl) != 0) speed = MathF.Min(speed, CrawlSpeed);
+        if (React[i] == ReactKind.Flinch) speed *= 0.45f;
         // Häuser: über Tür oder Fenster hinein und hinaus (Kapitel 10)
         float gx = TX[i], gz = TZ[i];
         bool stairMove = false;
@@ -604,7 +623,7 @@ public sealed class ZombieSim
                 if (lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
                 {
                     speed = 0;
-                    if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; Attacks.Add(new Attack(i, 7f + (float)rnd.NextDouble() * 4f)); }
+                    if (AttackCd[i] <= 0 && React[i] == ReactKind.None) { bool one = (Maimed[i] & MaimOneArm) != 0; AttackCd[i] = one ? OneArmCooldown : 1.25f; Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f))); }
                 }
                 break;
             }
@@ -719,7 +738,6 @@ public sealed class ZombieSim
             if (Sleep[best] != 0) { Sleep[best] = 0; Woken++; }
             X[best] += f.X * knock; Z[best] += f.Y * knock;
             State[best] = ZState.Chase; Timer[best] = 12f; TX[best] = origin.X; TZ[best] = origin.Z;
-            AttackCd[best] = MathF.Max(AttackCd[best], 0.6f);
             if (Hp[best] <= 0) Kill(best);
         }
         return best;
