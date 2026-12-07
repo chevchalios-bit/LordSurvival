@@ -12,6 +12,21 @@ public enum WeatherKind { Klar, Bewoelkt, Regen, Nebel, Gewitter }
 /// </summary>
 public partial class EnvController : Node3D
 {
+    // LP-5 (Leistung): Parameternamen einmal als StringName anlegen statt je Bild neu umzuwandeln (GC-Ruckler)
+    private static class SP
+    {
+        public static readonly StringName cloud_cover = "cloud_cover";
+        public static readonly StringName daylight = "daylight";
+        public static readonly StringName energy = "energy";
+        public static readonly StringName ground_color = "ground_color";
+        public static readonly StringName horizon_color = "horizon_color";
+        public static readonly StringName rain = "rain";
+        public static readonly StringName sun_tint = "sun_tint";
+        public static readonly StringName top_color = "top_color";
+        public static readonly StringName wetness = "wetness";
+        public static readonly StringName wind_strength = "wind_strength";
+    }
+
     public WorldEnvironment WorldEnv;
     public Godot.Environment Env;
     public DirectionalLight3D Sun;
@@ -161,10 +176,10 @@ public partial class EnvController : Node3D
         // Nässe: Regen durchfeuchtet, Sonne und Wind trocknen (Kapitel 11b)
         if (RainAmt > 0.2f) Wetness = MathF.Min(1, Wetness + dt * 0.004f * RainAmt * (float)clock.GameMinutesPerRealSecond);
         else Wetness = MathF.Max(0, Wetness - dt * 0.0012f * (0.3f + Daylight) * (float)clock.GameMinutesPerRealSecond);
-        TerrainMat?.SetShaderParameter("wetness", Wetness);
-        foreach (var m in LordSurvival.World.Art.Weathered) m.SetShaderParameter("wetness", Wetness);
-        GrassMat?.SetShaderParameter("wetness", Wetness);
-        GrassMat?.SetShaderParameter("wind_strength", 0.6f + 1.4f * Cloud + 1.5f * (Weather == WeatherKind.Gewitter ? 1f : 0f));
+        TerrainMat?.SetShaderParameter(SP.wetness, Wetness);
+        foreach (var m in LordSurvival.World.Art.Weathered) m.SetShaderParameter(SP.wetness, Wetness);
+        GrassMat?.SetShaderParameter(SP.wetness, Wetness);
+        GrassMat?.SetShaderParameter(SP.wind_strength, 0.6f + 1.4f * Cloud + 1.5f * (Weather == WeatherKind.Gewitter ? 1f : 0f));
 
         // Sonne
         float elev = clock.SunElevation, az = clock.SunAzimuth;
@@ -198,14 +213,14 @@ public partial class EnvController : Node3D
         if (_skyT <= 0)
         {
             _skyT = 0.5f;
-            SkyMat.SetShaderParameter("top_color", night.Lerp(top, day));
-            SkyMat.SetShaderParameter("horizon_color", night.Lerp(hor, day));
-            SkyMat.SetShaderParameter("ground_color", night.Lerp(hor.Darkened(0.2f), day));   // Bodenreflexion als Umgebungslicht von unten (vorher 0.55: Schattenseiten zu dunkel)
-            SkyMat.SetShaderParameter("sun_tint", sunCol);
-            SkyMat.SetShaderParameter("cloud_cover", Cloud);
-            SkyMat.SetShaderParameter("rain", RainAmt);
-            SkyMat.SetShaderParameter("daylight", day);
-            SkyMat.SetShaderParameter("energy", 0.35f + 0.65f * day + 0.4f * BloodTint * (1 - day));
+            SkyMat.SetShaderParameter(SP.top_color, night.Lerp(top, day));
+            SkyMat.SetShaderParameter(SP.horizon_color, night.Lerp(hor, day));
+            SkyMat.SetShaderParameter(SP.ground_color, night.Lerp(hor.Darkened(0.2f), day));   // Bodenreflexion als Umgebungslicht von unten (vorher 0.55: Schattenseiten zu dunkel)
+            SkyMat.SetShaderParameter(SP.sun_tint, sunCol);
+            SkyMat.SetShaderParameter(SP.cloud_cover, Cloud);
+            SkyMat.SetShaderParameter(SP.rain, RainAmt);
+            SkyMat.SetShaderParameter(SP.daylight, day);
+            SkyMat.SetShaderParameter(SP.energy, 0.35f + 0.65f * day + 0.4f * BloodTint * (1 - day));
         }
 
         // Nebel mit räumlicher Tiefe (volumetrisch) + Fernnebel
