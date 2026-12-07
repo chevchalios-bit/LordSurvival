@@ -92,7 +92,7 @@ void fragment() {
 
 	// Die Rauschtextur liegt bei 0,55–1,08 (nicht 0–1): erst auf 0–1 bringen. Vorher stand überall das trockene Gras_b,
 	// der Boden wirkte sandgelb (QS W5, Lords Regel Vorschau = Spiel).
-	float g_lo = clamp((n_lo - 0.55) / 0.53, 0.0, 1.0), g_mid = clamp((n_mid - 0.55) / 0.53, 0.0, 1.0), g_hi = clamp((n_hi - 0.55) / 0.53, 0.0, 1.0);
+	float g_lo = clamp((n_lo - 0.55) / 0.53, 0.0, 1.0), g_mid = clamp((n_mid - 0.55) / 0.53, 0.0, 1.0), g_hi = clamp((wr(vec2(0.8 * wpos.x - 0.6 * wpos.z, 0.6 * wpos.x + 0.8 * wpos.z) * 0.55 + vec2(3.0, 8.0)) * 0.65 + wr(wpos.xz * 1.7 + vec2(41.0, 5.0)) * 0.35 - 0.5) * 2.2 + 0.5, 0.0, 1.0);   // vorher Rauschtextur ×0,55: Periode 1,8 m = Punktraster von oben
 	vec3 grass_a = vec3(0.038, 0.068, 0.020);   // sattes Wiesengrün (Boden zwischen den Büscheln ist dichte Grasnarbe)
 	vec3 grass_b = vec3(0.075, 0.095, 0.035);   // trockener, gelblicher
 	vec3 grass = mix(grass_a, grass_b, smoothstep(0.45, 0.85, g_lo) * 0.7) * (0.8 + 0.4 * g_hi);
