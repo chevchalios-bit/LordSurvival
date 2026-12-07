@@ -117,7 +117,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Anbauteile | 1 : 1, sitzen am Waffenpunkt | nur einzeln prüfbar | Bild je Teil (Bild-QS) |
 | Arme Spielerfigur (Ich- und Außenansicht gleich) | Gelenkmitte Schulter–Handgelenk 0,54 bis 0,60 m (Oberarm 0,29 bis 0,33, Unterarm 0,24 bis 0,27), Hand 0,18 bis 0,205 m (Ober-QS: 0,203 bei 1,80 m zulässig); Ego-Arme nie allein strecken; Hand am Netz messen (Handgelenk bis Mittelfingerspitze), nicht am geschätzten Knochenende des Blender-Imports; Fingerglieder Grund:Mittel:End ≈ 1 : 0,6 : 0,45 | v1: Oberarm 0,252, gesamt 0,514; **v2: Oberarm 0,320, Unterarm 0,267, Hand 0,203** (assets/spieler/v2); **v2.1** gleiche Maße, Fingerglieder 46/28,5/20,6 mm, einzige Spielerfigur | ok, M-13 erledigt |
 | Abstand Auge–Griff | Pistole 0,40 bis 0,55 m, Gewehr im Anschlag 0,25 bis 0,35 m bis Wange | – | bei Abgabe messen |
-| Sichtfeld | 80° Standard (70 bis 100° wählbar); ein einziges Viewmodel-Sichtfeld für alle Ego-Waffen (Wert folgt), Waffe darf nicht verkleinert werden | 80° (Player.cs:62) | ok |
+| Sichtfeld | 80° Standard (70 bis 100° wählbar); ein einziges Viewmodel-Sichtfeld für alle Ego-Waffen: **55° senkrecht** (WeaponRig vm_fov, Animations-Regie und Waffen-Thread vereinbart, A1 Runde 3), Waffe darf nicht verkleinert werden | 80° (Player.cs:62) | ok |
 
 ## 4. Prüfablauf
 
@@ -160,8 +160,9 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-28 | teilweise (Faktoren gesetzt 9bleiu a2c2c1c) | 870 Express Faktor 0,892 (gesamt 978, Schaftlänge 342 −3,9 %, Abzug–Mündung 637 +2,4 %) und M1897 Faktor 0,881 (gesamt 997, Schaftlänge 357 +4 %, Abzug–Mündung 640 −2 %) frei nach Setzen; P2 Laufmündung 870, Quelle M1897. 870 Magpul gesperrt (kein einheitlicher Faktor; Empfehlung Express-Basis + SGA-Schaft). Patronen = Requisit. | Waffen-Helfer |
 | M-29 | erledigt / P2 | UMP45: Gehäuse+Lauf 437 mm gegen eingeklappt 450 (−2,9 %); Abweichung nur im Schaft → „Mod-Schaft kurz“, nicht skaliert; P2 Standardschaft. | Waffen-Helfer |
 | M-30 | P2 | PPSh-41 (×0,9045 → 843) und Winchester 1867 (×0,9538 → 990, vorläufig Karabiner) nur nach Gesamtlänge skaliert: zwei weitere Maße nachweisen (Lauf, Trommel-Ø bzw. Patrone .44 Henry ≈35 mm). | Waffen-Helfer |
-| M-31 | P1 | M4 Modular („Mk18 10,3″“): Upper 0,182 = 1:1, Lauf ragt aber nur ≈0,185 vor das Upper (Mk18 ≈0,235–0,24, −22 %), Handschutz MK18 0,214 statt ≈0,24. Variante 7,5″ mit drei Maßen belegen oder Lauf/Handschutz verlängern. | Waffen-Umwandlung |
-| M-32 | P2 | FAL nur Gesamtlänge belegt (Lauf 533, Höhe fehlen); MP5A5 Gesamt 0,623 zwischen eingeschoben/ausgezogen → Schaftstellung benennen. | Waffen-Umwandlung |
+| M-31 | erledigt / P2 | M4 Modular als Kurzlauf-AR geführt (Upper 0,182, Lauf vor Upper 0,185, Magazin 0,140); P2 Benennung eher 8,5″ als 7,5″ (Laufverlängerung ≈25 mm im Upper). | Waffen-Umwandlung |
+| M-32 | erledigt | FAL (Gesamt −0,6 %, Höhe 0,220, Lauf-Näherung nicht bewertet), MP5A5 „Schaft (Mod-Stellung)“. | Waffen-Umwandlung |
+| M-33 | P1 | Mossberg 590 ×0,9212 nur nach Gesamtlänge; 1,038 passt zu 20″ (1,041). Zwei weitere Maße (Schaftlänge ≈0,352, Abzug–Mündung) nachweisen, Variante klären. | Waffen-Umwandlung |
 
 ## 6. Werkzeug
 
