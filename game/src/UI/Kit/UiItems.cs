@@ -16,7 +16,7 @@ public static class UiItems
         ["marken"] = "muenze", ["keule"] = "keule", ["machete"] = "messer", ["naegel"] = "nagel", ["brett"] = "brett", ["blech"] = "blech",
         ["holzkohle"] = "kohle", ["eintopf"] = "eintopf", ["lagerfeuer"] = "feuer", ["werkbank"] = "werkbank", ["schmiede"] = "amboss",
         ["chemiestation"] = "kolben", ["betonmischer"] = "mischer", ["schlafsack"] = "schlafsack", ["kochtopf"] = "topf", ["stein"] = "stein",
-        ["lehm"] = "stein", ["zement"] = "sack", ["betonmischung"] = "sack", ["ziegel"] = "ziegel",
+        ["lehm"] = "stein", ["zement"] = "sack", ["betonmischung"] = "sack", ["moertel"] = "sack", ["ziegel"] = "ziegel",
     };
 
     public static string Icon(string id) => id == null ? null : id.StartsWith("bau_") ? "block" : IconOf.GetValueOrDefault(id, "paket");
@@ -32,7 +32,7 @@ public static class UiItems
         {
             "verband" or "schiene" or "antibiotika" => "Arznei",
             "konserve" or "eintopf" or "wasser" or "brunnenwasser" or "teichwasser" => "Nahrung",
-            "holz" or "stoff" or "schrott" or "stein" or "lehm" or "brett" or "blech" or "naegel" or "zement" or "betonmischung" or "ziegel" or "holzkohle" or "laborbesteck" => "Rohstoff",
+            "holz" or "stoff" or "schrott" or "stein" or "lehm" or "brett" or "blech" or "naegel" or "zement" or "betonmischung" or "moertel" or "ziegel" or "holzkohle" or "laborbesteck" => "Rohstoff",
             "kochtopf" => "Zubehör",
             _ => "Sonstiges",
         };

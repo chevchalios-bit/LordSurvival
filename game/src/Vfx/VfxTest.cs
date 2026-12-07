@@ -24,6 +24,8 @@ public static class VfxTest
         Try("VFX Ringpuffer-Obergrenzen", RingTest);
         Try("VFX Pools unter Dauerfeuer", PoolTest);
         Try("VFX Einstellungen vfx.json", SettingsTest);
+        Try("VFX Gore V3 Abtrennen und Platzhalter", SeverV3Test);
+        Try("VFX Blut trocknet (matte Glanzkarten)", DryTest);
         return res;
     }
 
@@ -113,5 +115,30 @@ public static class VfxTest
         var bad = VfxSettings.FromJson("kein json", out var err3);
         bool ok = err == null && s.MaxBursts == 256 && s.Gore == 2 && s.Quality == 0 && err2 == null && back.MaxDecals == 256 && err3 != null && bad.MaxBursts == 96;
         return (ok, $"Werte werden begrenzt (MaxBursts {s.MaxBursts}, Gore {s.Gore}), Kommentare erlaubt, kaputte Datei → Startwerte");
+    }
+
+    /// <summary>Master v18 10f (Z.41): Klinge mit voller Wucht trennt ab, Gore 1 nie; Oberarm nimmt Unterarm mit; Platzhalter aus.</summary>
+    private static (bool, string) SeverV3Test()
+    {
+        int blade = VfxGore.SeverRegion(HitZone.ArmL, WoundType.Blade, 200f, 0f, 0f, 0.01f, 2);
+        int reduced = VfxGore.SeverRegion(HitZone.ArmL, WoundType.Blade, 200f, 0f, 0f, 0.01f, 1);
+        int weak = VfxGore.SeverRegion(HitZone.Head, WoundType.Blunt, 5f, 1f, 0f, 0.5f, 2);
+        int lower = VfxGore.SeverRegion(HitZone.LegR, WoundType.Explosion, 200f, 0f, 1f, 0.01f, 2);
+        int arm = VfxGore.WithChildren(VfxGore.UpperArmL);
+        var cfg = new VfxSettings(); cfg.Clamp();
+        bool ok = blade == VfxGore.UpperArmL && reduced == -1 && weak == -1 && lower == VfxGore.ShinR
+                  && arm == ((1 << VfxGore.UpperArmL) | (1 << VfxGore.LowerArmL)) && !cfg.PlaceholderParts && cfg.MaxGoreParts == 48
+                  && VfxGore.MustCrawl(1 << VfxGore.ShinR) && !VfxGore.MustCrawl(1 << VfxGore.Head);
+        return (ok, $"Klinge→{blade}, Gore1→{reduced}, schwach→{weak}, Explosion unten→{lower}, Platzhalter {(cfg.PlaceholderParts ? "an" : "aus")}, Teile {cfg.MaxGoreParts}");
+    }
+
+    /// <summary>Jede nasse Glanzkarte hat eine matte Fassung gleicher Form (Antrocknen).</summary>
+    private static (bool, string) DryTest()
+    {
+        VfxTextures.Init();
+        int n = VfxTextures.DryOrm.Count;
+        bool all = VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodPoolOrm) && VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodSplatOrm[0])
+                   && VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodRunOrm[0]) && VfxTextures.DryOrm.ContainsKey(VfxTextures.BloodDripOrm[0]);
+        return (all && n >= 17, $"{n} matte Karten");
     }
 }

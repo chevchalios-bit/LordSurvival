@@ -56,6 +56,7 @@ public sealed class SaveData
     public Dictionary<string, int> Inventory = new();
     public Dictionary<string, List<float[]>> Durables;   // Werkzeuge/Waffen: je Stück [Qualität, Zustand]
     public List<int> LootedContainers = new();
+    public List<ContainerRec> Containers;   // Inhalt geöffneter Kisten und Lagerkisten (Board V9)
     public List<ZombieRec> Zombies = new();
     public List<HordeRec> Hordes = new();
     public int NextHordeId;
@@ -90,6 +91,7 @@ public sealed class SaveData
     public List<string> Known = new();
     public int CraftedTools;
     public string[] Quick;
+    public string Equipped;   // 0.41: Waffe/Werkzeug in der Hand (Rechtsklick „Ausrüsten“)
     public int Bed = -1;   // Station (Schlafplatz) für den Wiedereinstieg, -1 = am Hof
     public int MapSerial;
     public List<string> ChallengesDone = new();
@@ -115,7 +117,7 @@ public sealed class SaveData
 public sealed class SaveSystem
 {
     /// <summary>2 = M2-0.27: Profil „UL“, Stationen mit Bestand, Bauteile aus Stationen, Schnellleiste.</summary>
-    public const int FormatVersion = 2;
+    public const int FormatVersion = 3;
     /// <summary>Spielprofile: UL (Regeln nach Undead-Legacy-Vorbild, Standard) und Vanilla (Grundspiel, noch nicht spielbar).</summary>
     public const string DefaultProfile = "UL";
     public static readonly string[] Profiles = { "UL", "Vanilla" };
@@ -148,10 +150,41 @@ public sealed class SaveSystem
             foreach (var id in d.Inventory.Keys.Where(k => !Inventory.Defs.ContainsKey(k)).ToList()) { d.Inventory.Remove(id); notes.Add($"unbekannter Gegenstand {id} entfernt"); }
             d.FormatVersion = 2;
         }
+        // bei jedem Laden: Aufträge, deren Rezept es an dieser Station nicht mehr gibt (z. B. Ziegel brennen am Lagerfeuer bis 7.12.,
+        // Ziegelbauteile am Betonmischer), abbrechen und das wirklich Bezahlte in die Ausgabe der Station legen
+        foreach (var st in d.Stations.Append(d.Hand).Where(x => x != null))
+        {
+            st.Stock ??= new(); st.Output ??= new(); st.Queue ??= new();
+            for (int k = st.Queue.Count - 1; k >= 0; k--)
+            {
+                var job = st.Queue[k];
+                if (Craft.All.Any(x => x.Id == job.Recipe && x.Station == st.Kind)) continue;
+                foreach (var (id, n) in PaidPerPiece(job)) st.Output[id] = st.Output.GetValueOrDefault(id) + n * job.Count;
+                st.Queue.RemoveAt(k);
+                notes.Add($"Auftrag {job.Recipe} an {st.Kind} abgebrochen und erstattet (Rezept jetzt an anderer Station)");
+            }
+        }
+        if (d.FormatVersion < 3) d.FormatVersion = 3;
         if (!Profiles.Contains(d.Profile)) { error = $"unbekanntes Spielprofil {d.Profile}"; return null; }
         if (!PlayableProfiles.Contains(d.Profile)) { error = $"Spielprofil {d.Profile} ist in dieser Version noch nicht spielbar"; return null; }
         return notes;
     }
+    /// <summary>Zutaten je Stück, die für einen gespeicherten Auftrag bezahlt wurden. Aufträge vor Format 3 tragen das nicht mit,
+    /// dann gilt das Rezept, das zu ihrer Zeit galt (Ziegelkette 7.12.), sonst das heutige.</summary>
+    public static IEnumerable<(string id, int n)> PaidPerPiece(CraftJob job)
+    {
+        if (job.Paid != null) return job.Paid.Select(kv => (kv.Key, kv.Value));
+        if (job.Recipe == "ziegel_brennen") return new[] { ("lehm", 3) };
+        if (job.Recipe == "bau_ziegel_satz") return new[] { ("ziegel", 6), ("betonmischung", 1) };
+        if (job.Recipe != null && job.Recipe.StartsWith("bau_ziegel_") && LordSurvival.World.Blocks.Find(job.Recipe["bau_ziegel_".Length..]) is int sh && sh >= 0)
+        {
+            float share = LordSurvival.World.Blocks.Share[sh];
+            return new[] { ("ziegel", Math.Max(1, (int)MathF.Ceiling(6 * share))), ("betonmischung", Math.Max(1, (int)MathF.Ceiling(1 * share))) };
+        }
+        var r = Craft.All.FirstOrDefault(x => x.Id == job.Recipe);
+        return r != null ? r.In : Array.Empty<(string, int)>();
+    }
+
     public int KeepGenerations = 10;
     public readonly string Dir;
 

@@ -16,6 +16,9 @@ public sealed class ContainerData
     public int Slots = 18;
     /// <summary>Eigene Lagerkiste des Spielers (Umbenennen, Aufheben) statt gefundener Beutekiste.</summary>
     public bool Own;
+    /// <summary>Klangart der Kiste (holz/metall). Leer: aus dem Titel geraten (Schrank, Blech, Spind … = metall).</summary>
+    public string Material;
+    public string SoundArt => Material ?? (System.Text.RegularExpressions.Regex.IsMatch(Title ?? "", "(?i)schrank|blech|metall|kühl|tresor|safe|spind|werkzeug|kasten|briefkasten|automat") ? "metall" : "holz");
     /// <summary>Zusatzzeilen unter dem Raster (Ort, Durchsucht, Neu gefüllt …), Farbe optional.</summary>
     public List<(string name, string value, Color? color)> Facts = new();
     /// <summary>Nach jeder Änderung (Kiste als durchsucht markieren, speichern).</summary>
@@ -58,10 +61,15 @@ public partial class ContainerWindow : UiWindow
         {
             Selected = e => { _sel = null; ShowInvItem(e); RefreshBox(); },
             Quick = e => { Store(e, e.Count); return true; },
+            MenuActions = e => ItemMenu.For(host, e, n => { if (n != null) host.Message(n); RefreshAll(); }, () => { _sel = null; ShowInvItem(e); RefreshBox(); },
+                new List<InfoAction> { new($"In die Kiste ({e.Count})", "Umschalt", () => Store(e, e.Count), true), e.Count > 1 ? new("1 in die Kiste", "", () => Store(e, 1)) : null, null }.Where(a => a != null).Append(null)),
             ExternalDrop = d => { if (d.From?.Tag == "box") Take(EntryOf(d.From), d.Count); },
         };
         Body.AddChild(_inv);
     }
+
+    protected override (string key, string art) OpenSound => ("kiste_auf", _c.SoundArt);
+    protected override (string key, string art) CloseSound => ("kiste_zu", _c.SoundArt);
 
     public override void _Ready()
     {
@@ -182,6 +190,7 @@ public partial class ContainerWindow : UiWindow
     {
         if (e == null) return;
         int m = UiMove.Transfer(_c.Box, _host.Inv, e.Id, n, e.Dur);
+        if (m > 0) UiSound.Item("gegenstand_verschieben", e.Id); else UiSound.Play("fehler");
         if (m > 0) _c.Changed?.Invoke();
         if (_c.Box.Count(e.Id) <= 0 && _sel?.Id == e.Id) _sel = InventoryPanel.Entries(_c.Box).FirstOrDefault();
         RefreshAll();
@@ -192,8 +201,8 @@ public partial class ContainerWindow : UiWindow
     {
         if (e == null) return;
         int m = UiMove.Transfer(_host.Inv, _c.Box, e.Id, n, e.Dur, _c.Slots);
-        if (m == 0) _host.Message("Die Kiste ist voll.");
-        else _c.Changed?.Invoke();
+        if (m == 0) { UiSound.Play("fehler"); _host.Message("Die Kiste ist voll."); }
+        else { UiSound.Item("gegenstand_verschieben", e.Id); _c.Changed?.Invoke(); }
         if (_host.Inv.Count(e.Id) <= 0) _inv.Current = null;
         RefreshAll();
         if (_inv.Current != null) ShowInvItem(_inv.Current); else ShowSelection();
@@ -202,6 +211,7 @@ public partial class ContainerWindow : UiWindow
     private void TakeAll()
     {
         int m = UiMove.TransferAll(_c.Box, _host.Inv);
+        UiSound.Play(m > 0 ? "gegenstand_verschieben" : "fehler");
         if (m > 0) { _c.Changed?.Invoke(); _host.Message($"{m} Teile eingesteckt."); }
         _sel = null;
         RefreshAll();
