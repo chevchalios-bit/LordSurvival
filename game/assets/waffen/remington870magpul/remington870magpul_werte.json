@@ -77,10 +77,10 @@
  "zielen": {
   "zoom_fov": null
  },
- "skaliert": 1.0,
+ "skaliert": 0.892,
  "echtlaenge_m": 0.978,
  "laenge_mod_m": 1.046,
- "hinweis_skala": "870 mit Magpul-Schaft ~ 960-980 mm (Gedaechtnis), Modell 1046 mm = +7 %: nicht skaliert (>5 %), Variante klaeren",
+ "hinweis_skala": "Maßstab M-28 (7.12.): Faktor 0,892 wie 870 Express (gleicher Vorderteil, Abzug–Mündung 714 mm). Danach Abzug–Mündung 637 zu 622 mm (+2,4 %), gesamt 933 zu 978 mm (−4,6 %). SGA-Schaft 296 mm unter Verstellbereich 318–368 mm: „SGA-Schaft kurz (Mod)“, nicht nachskaliert.",
  "rezepte": {
   "gunHandgunT2Revolver357": {
    "zeit_s": 90.0,
@@ -18096,9 +18096,9 @@
      "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
      "pos": "-0.0010,-0.0083,0.5174",
      "pos_godot": [
-      -0.001,
-      -0.0083,
-      -0.5174
+      -0.00089,
+      -0.0074,
+      -0.46152
      ]
     },
     {
@@ -18108,9 +18108,9 @@
      "pos": "-0.0010,-0.0083,0.5174",
      "active": "false",
      "pos_godot": [
-      -0.001,
-      -0.0083,
-      -0.5174
+      -0.00089,
+      -0.0074,
+      -0.46152
      ]
     }
    ]

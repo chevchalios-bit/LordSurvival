@@ -178,11 +178,11 @@
   }
  },
  "hinweis_marker": "Fest eingebautes Rotpunktvisier im Gehaeusenetz (REM_Dot bei z -0,0536, y 0,0793): Visierlinie durch den Punkt parallel zur Laufachse, Korn-Marker ist ein gedachter Punkt auf dieser Linie (die Laufperle 0,0553 liegt tiefer)",
- "skala": 1.0,
+ "skala": 0.892,
  "echtlaenge_m": 0.978,
  "laenge_mod_m": 1.046,
- "hinweis_skala": "Remington 870 Tactical Magpul (Bezug remarms.com: 18,5″-Lauf, gesamt 38,5″ = 978 mm, Schaftlaenge 14″, SGA-Schaft verstellbar 12,5-14,5″); nicht skaliert (M-28 offen)",
- "drei_mass": "Remington 870 Tactical Magpul (Bezug remarms.com: 18,5″-Lauf, gesamt 38,5″ = 978 mm, Schaftlaenge 14″, SGA-Schaft verstellbar 12,5-14,5″). Modell: gesamt 1046 mm (+7,0 %), Schaftlaenge 332 mm (−6,7 % zu 14″, im Bereich 12,5-14,5″), Abzug-Muendung 714 mm zu ~622 mm (+14,8 %). Laufmuendung 22 x 22 mm (12er-Lauf ~21 mm: +5 %). Patrone (Requisit) 84 mm, Mass weicht ab. Lauf/Vorderteil zu lang, Schaft passt -> NICHT skaliert, gesperrt (M-28). Bitte gegenpruefen.",
+ "hinweis_skala": "Maßstab M-28 (7.12.): Faktor 0,892 wie 870 Express (gleicher Vorderteil, Abzug–Mündung 714 mm). Danach Abzug–Mündung 637 zu 622 mm (+2,4 %), gesamt 933 zu 978 mm (−4,6 %). SGA-Schaft 296 mm unter Verstellbereich 318–368 mm: „SGA-Schaft kurz (Mod)“, nicht nachskaliert.",
+ "drei_mass": "Maßstab M-28 (7.12.): Faktor 0,892 wie 870 Express (gleicher Vorderteil, Abzug–Mündung 714 mm). Danach Abzug–Mündung 637 zu 622 mm (+2,4 %), gesamt 933 zu 978 mm (−4,6 %). SGA-Schaft 296 mm unter Verstellbereich 318–368 mm: „SGA-Schaft kurz (Mod)“, nicht nachskaliert. Mündung außen 19,6 statt 21 mm (P2, kein verlässliches Hüllmaß).",
  "auge_abstand": 0.22,
  "hinweis_auge": "Rotpunktvisier: Auge 22 cm hinter dem Leuchtpunkt, Wange auf dem Schaft (bei 10 cm lag das Auge direkt ueber der Huelse, Near-Plane schnitt das Gehaeuse auf und zeigte die rote Patrone darin)."
 }
