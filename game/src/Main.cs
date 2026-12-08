@@ -187,6 +187,20 @@ public partial class Main : Node3D
         if (SmokeLineFails(line)) { _smokeFails++; _smokeFailLines.Add(line); }
     }
 
+    /// <summary>Freie, flache Stelle ohne Straße, Gebäude, Hindernis und Wald nahe dem Start (Rauchtest).</summary>
+    private Vector3 SmokeFreeSpot()
+    {
+        var p = new Vector3(_spawn.X + 25, 0, _spawn.Y + 25);
+        for (int k = 0; k < 400; k++)
+        {
+            float x = _spawn.X + 25 + (k % 20) * 9f, z = _spawn.Y + 25 + (k / 20) * 9f;
+            if (_w.RoadMask(x, z) > 0.01f || _w.Obstacles.Find(x, z, 8f) >= 0 || _w.Slope(x, z) > 0.25f || _w.Forest(x, z) > 0.15f || _w.SettlementAt(x, z, 12f) != null) continue;
+            p = new Vector3(x, 0, z); break;
+        }
+        p.Y = _w.Height(p.X, p.Z) + 0.2f;
+        return p;
+    }
+
     private async void RunSmoke()
     {
         _smokeLog = new SmokeLogger(); OS.AddLogger(_smokeLog);   // G-Rauch: auch Ausnahmen aus _Process anderer Knoten zählen
@@ -194,6 +208,7 @@ public partial class Main : Node3D
         catch (Exception e)
         {
             SmokeLine("RAUCHTEST Ausnahme: " + e.GetType().Name + ": " + e.Message);
+            GD.Print("RAUCHTEST Stapel: " + e.StackTrace);   // Fundstelle für Code-QS
             SmokeEnd();
         }
     }
@@ -1308,11 +1323,24 @@ public partial class Main : Node3D
         // d) Wand einschlagen, dann Decke ohne Träger
         var st = _structs[bk.Settlement];
         var house = _w.Settlements[bk.Settlement].Buildings[bk.Building];
-        var wall = st.Pieces.First(pc => pc.Alive && pc.Kind == PieceKind.Box && pc.Collide && !pc.Indestructible && pc.S.Y > 2.5f && pc.Mat != Mat.Concrete
-                                          && new Vector2(pc.C.X, pc.C.Z).DistanceTo(house.Center) < house.Size.Length() / 2 + 1);
+        // ab ls-gen-3.0 bestehen Häuser aus Blöcken (Shaped/Box je Zelle, ~1 m hoch) statt geschosshoher Wandkästen (Code-QS 8.12. P1)
+        float wallH = 2.5f;
+        Piece wall = null;
+        foreach (float h in new[] { 2.5f, 0.9f })
+        {
+            wall = st.Pieces.Where(pc => pc.Alive && (pc.Kind == PieceKind.Box || pc.Kind == PieceKind.Shaped) && pc.Collide && !pc.Indestructible && pc.S.Y > h && pc.Mat != Mat.Concrete
+                                          && pc.C.Y - pc.S.Y / 2 < bk.TopY + 0.5f && pc.S.X * pc.S.Z < 2.5f
+                                          && pc.C.Y - pc.S.Y / 2 > _w.Height(pc.C.X, pc.C.Z) + 0.2f && pc.C.Y < _w.Height(pc.C.X, pc.C.Z) + 2.2f   // über Gelände, in Schlaghöhe
+                                          && new Vector2(pc.C.X, pc.C.Z).DistanceTo(house.Center) < house.Size.Length() / 2 + 1)
+                .OrderByDescending(pc => new Vector2(pc.C.X, pc.C.Z).DistanceSquaredTo(house.Center)).FirstOrDefault();   // Außenwand
+            if (wall != null) { wallH = h; break; }
+        }
+        if (wall == null) { SmokeLine("RAUCHTEST M2: Wand einschlagen FEHLT (keine zerstörbare Wand am Haus gefunden)"); goto Graben; }
+        GD.Print($"RAUCHTEST Info Wand: Art {wall.Kind}, Stoff {wall.Mat}, Mitte {wall.C}, Größe {wall.S}, Hp {wall.Hp}, Hausmitte {house.Center}");
         var hc = new Vector3(house.Center.X, 0, house.Center.Y);
         var nrm = new Vector3(wall.C.X - hc.X, 0, wall.C.Z - hc.Z);
-        nrm = wall.S.X < wall.S.Z ? new Vector3(MathF.Sign(nrm.X), 0, 0) : new Vector3(0, 0, MathF.Sign(nrm.Z));
+        bool alongX = MathF.Abs(wall.S.X - wall.S.Z) < 0.01f ? MathF.Abs(nrm.X) > MathF.Abs(nrm.Z) : wall.S.X < wall.S.Z;   // Block 1×1: Seite nach der größeren Abweichung von der Hausmitte
+        nrm = alongX ? new Vector3(MathF.Sign(nrm.X), 0, 0) : new Vector3(0, 0, MathF.Sign(nrm.Z));
         var stand = new Vector3(wall.C.X, 0, wall.C.Z) + nrm * 1.6f;
         stand.Y = _w.Height(stand.X, stand.Z) + 0.2f;
         await Teleport(stand);
@@ -1321,8 +1349,19 @@ public partial class Main : Node3D
         while (wall.Alive && hits < 400)   // Vorbild-Werte: Ziegelwand 1.200 / Vorschlaghammer ≈ 16 je Schlag
         {
             var cam = _player.Cam.GlobalPosition;
-            var target = new Vector3(wall.C.X, MathF.Min(cam.Y, wall.C.Y + wall.S.Y / 2 - 0.2f), wall.C.Z);
+            var target = wall.S.Y < 1.5f ? wall.C : new Vector3(wall.C.X, MathF.Min(cam.Y, wall.C.Y + wall.S.Y / 2 - 0.2f), wall.C.Z);
             _player.Surv.Stamina = 100;
+            if (hits == 0)
+            {
+                var rw = Ray(cam, cam + (target - cam).Normalized() * 2.6f);
+                string what = "nichts";
+                if (rw.Count > 0 && rw["collider"].AsGodotObject() is Node cn)
+                {
+                    int pid0 = cn.HasMeta("structure") && cn.GetMeta("structure").AsInt32() == bk.Settlement ? st.PieceFromHit(rw) : -2;
+                    what = $"{cn.Name} bei {(Vector3)rw["position"]}, Teil {pid0} (Wand {wall.Id})";
+                }
+                GD.Print($"RAUCHTEST Info Wand-Strahl: Kamera {cam}, Ziel {target}, trifft {what}");
+            }
             HandleSwing(cam, (target - cam).Normalized());
             hits++;
         }
@@ -1330,12 +1369,13 @@ public partial class Main : Node3D
         int deadBefore = st.Pieces.Count(pc => !pc.Alive);
         int collapsed = 0;
         foreach (var pc in st.Pieces.ToList())
-            if (pc.Alive && !pc.Indestructible && pc.Kind == PieceKind.Box && pc.Supports.Length == 1 && pc.S.Y > 2.5f && new Vector2(pc.C.X, pc.C.Z).DistanceTo(house.Center) < house.Size.Length() / 2 + 0.5f)
+            if (pc.Alive && !pc.Indestructible && (pc.Kind == PieceKind.Box || pc.Kind == PieceKind.Shaped) && pc.Supports.Length == 1 && pc.S.Y > wallH && new Vector2(pc.C.X, pc.C.Z).DistanceTo(house.Center) < house.Size.Length() / 2 + 0.5f)
                 collapsed += st.Kill(pc.Id);
         st.RequestRebuild();
         await Frames(20);
-        SmokeLine($"RAUCHTEST M2: Wand nach {hits} Schlägen {(wall.Alive ? "steht" : "zerstört")}, danach Einsturz {collapsed} Teile, Ort jetzt {st.Pieces.Count(pc => !pc.Alive)} zerstört, Neuaufbau läuft {st.Busy}");
+        SmokeLine($"RAUCHTEST M2: Wand nach {hits} Schlägen {(wall.Alive ? "steht FEHLER" : "zerstört")}, danach Einsturz {collapsed} Teile, Ort jetzt {st.Pieces.Count(pc => !pc.Alive)} zerstört, Neuaufbau läuft {st.Busy}");
 
+    Graben:
         // e) Graben
         // freie, flache Stelle ohne Straße, Gebäude und Bäume in Schlagrichtung suchen
         var dig = new Vector3(_spawn.X + 25, 0, _spawn.Y + 25);
@@ -1538,6 +1578,8 @@ public partial class Main : Node3D
                 // h6) Herstellung: Handarbeit, Werkbank aufstellen, Bretter herstellen, Ausgabe nehmen
                 {
                     var inv = _player.Inv;
+                    // ab ls-gen-3.0 stehen um den Händler Blockhäuser: Stationen auf freier, flacher Fläche aufstellen (Code-QS 8.12. P1)
+                    await Teleport(SmokeFreeSpot());
                     inv.Add("stoff", 2); inv.Add("holz", 12); inv.Add("schrott", 6);
                     int vb0 = inv.Count("verband");
                     OpenInventory(); bool hdlg = _hud.Dialog.Visible; OpenCraft(-1); hdlg &= _hud.Dialog.Visible;
@@ -1548,6 +1590,7 @@ public partial class Main : Node3D
                     PlaceStation("werkbank");
                     int wi = _stations.Count - 1;
                     bool placed = wi >= 0 && _stationIt.ContainsKey(wi) && inv.Count("werkbank") == 0;
+                    if (!placed) { SmokeLine($"RAUCHTEST M4: Werkbank aufstellen FEHLT bei {_player.GlobalPosition}"); goto Bauen; }
                     Interact(_stationIt[wi]);
                     bool wdlg = _hud.Dialog.Visible || _window is CraftWindow;
                     CloseDialog();
@@ -1582,6 +1625,7 @@ public partial class Main : Node3D
                     SmokeLine($"RAUCHTEST M4: Rucksack + Reiter Herstellen {hdlg}, Verband {vb0} → {inv.Count("verband")}, Bausatz {kit}, Werkbank aufgestellt {placed}, Dialog {wdlg}, Bretter {(ce ?? "ok")} Ausgabe {out0}, Gepäck {br0} → {inv.Count("brett")}");
                     _smokeStations = _stations.Count(x => !x.Removed);
                 }
+            Bauen:
                 // h7) Bauen: Baumodus, Blockturm mit Kragarm, Stütze einschlagen, Einsturz, wieder aufbauen
                 {
                     var inv = _player.Inv;
