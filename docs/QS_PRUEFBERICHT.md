@@ -69,3 +69,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 22:10 Berlin: Discord Bürolampe 367 gesendet. Nächste Nr. 368.
 - 8.12. 22:51 Berlin: TA-innen-musterhaus R3 Bild-QS frei (Efeu 2b0d7656). Ober-QS hebt P2 'Triebspitzen stehen gerade wie Pflanzstäbe' auf P1 (Nachtrag P: authentisch/stimmig, sichtbar unnatürlich). Für Endfreigabe zusätzlich: Liste P (Material-/Shaderkosten), Code-QS, Einbau-Branch nennen.
 - 8.12. 23:01 Berlin: TA innen Efeu-Fix 093cd082 (grj5i0 be0e8779..093cd082), Neurender r3c. Liste P nur geschätzt → Auflage: Messung in der Cloud (Forward+) im Musterhaus-Einbau vor dessen Endfreigabe, kein PC-Lauf nötig. Wartet Bild-QS r3c + Code-QS.
+- 8.12. 23:01 Berlin: Code-QS: TA-Musterhaus-Materialien (grj5i0 093cd082) GESPERRT – P1 Konflikte mit main 7b222aad (alte Basis, eigener PR neu auf main); P1 4 neue BMat ohne Vorbild-Haltbarkeit (#37) + VorbildHpTest.
