@@ -257,6 +257,7 @@ public static class WaffenTest
         return (count && flow, $"leer→{Ballistik.ReloadCount(0, 8, 20)}, halb voll 5→+{Ballistik.ReloadCount(5, 8, 20)}, Vorrat 3→+3, voll→0; 11 Patronen nach 3×(nachladen, 5 Schuss): Magazin {imMag}, Vorrat {inv.Count(d.Munition)}");
     }
 
+    internal static string PerfNote = "";
     private static (bool, string) MakarovRigTest()
     {
         var tree = Engine.GetMainLoop() as SceneTree;
@@ -275,6 +276,8 @@ public static class WaffenTest
             var slide = Find(rig, "Schlitten");
             if (rig.Def.Id != "makarov_pm" || slide == null) return (false, $"Waffe {rig.Def.Id}, Schlitten {(slide == null ? "fehlt" : "da")}");
             var rest = slide.Position;
+            var lang = Find(rig, "Magazin_Lang");
+            if (lang != null && lang.IsVisibleInTree()) return (false, "langes Magazin (Anbauteil) sichtbar");
             rig.Fire(false); Run(0.03f); float back1 = (slide.Position - rest).Length(); Run(0.2f); float after1 = (slide.Position - rest).Length();
             rig.Fire(true); Run(0.3f); float locked = (slide.Position - rest).Length();
             rig.Reload(WeaponDefs.Get("makarov_pm").Nachladen, true);
@@ -282,8 +285,14 @@ public static class WaffenTest
             float afterReload = (slide.Position - rest).Length();
             float gap2 = rig.TriggerGap;
             rig.Aim = 1f; Run(0.5f); float sight = rig.SightOffset(), gapAim = rig.TriggerGap; rig.Aim = 0f; Run(0.3f);
+            // Liste P: Kosten je Bild (Arme, Abzugsfinger, Waffenteile) und Zuweisungen je Bild
+            Run(0.2f);
+            long b0 = GC.GetAllocatedBytesForCurrentThread(); var swp = Stopwatch.StartNew();
+            for (int f = 0; f < 300; f++) rig._Process(1f / 60f);
+            double usF = swp.Elapsed.TotalMilliseconds * 1000.0 / 300; long bytesF = (GC.GetAllocatedBytesForCurrentThread() - b0) / 300;
+            PerfNote = $"Makarov-Rig {usF:0} µs/Bild (Debug-Build ohne Grafik), {bytesF} B/Bild";
             bool ok = gap >= 0 && gap < 0.015f && back1 > 0.005f && after1 < 0.001f && locked > 0.025f && mid && !rig.Reloading && afterReload < 0.001f && gap2 < 0.015f && sight >= 0 && sight < 0.005f && gapAim < 0.015f;
-            return (ok, $"Zeigefinger–Abzug {gap * 1000:0.0} mm (nach Nachladen {gap2 * 1000:0.0} mm), Schlitten Schuss {back1 * 1000:0} mm → {after1 * 1000:0.0} mm, letzter Schuss bleibt offen {locked * 1000:0} mm, Nachladen läuft {mid}, danach Schlitten vorn {afterReload * 1000:0.0} mm, Zielen: Kimme/Korn {sight * 1000:0.0} mm neben der Blickachse, Abzug {gapAim * 1000:0.0} mm");
+            return (ok, $"Zeigefinger–Abzug {gap * 1000:0.0} mm (nach Nachladen {gap2 * 1000:0.0} mm), Schlitten Schuss {back1 * 1000:0} mm → {after1 * 1000:0.0} mm, letzter Schuss bleibt offen {locked * 1000:0} mm, Nachladen läuft {mid}, danach Schlitten vorn {afterReload * 1000:0.0} mm, Zielen: Kimme/Korn {sight * 1000:0.0} mm neben der Blickachse, Abzug {gapAim * 1000:0.0} mm; {PerfNote}");
         }
         finally { cam.Free(); }
     }

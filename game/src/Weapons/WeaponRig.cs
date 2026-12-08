@@ -280,6 +280,7 @@ public partial class WeaponRig : Node3D
                 if (_gripL != null && Def.RahmenL is (Vector3 ls, Vector3 lf)) _gripL = FrameNode(_gripL, ls, lf, "Griff_L");
                 _slide = FindNode(_model, "Schlitten"); _mag = FindNode(_model, "Magazin"); _trigger = FindNode(_model, "Abzug"); _muzzle = FindNode(_model, "Muendung"); _kimme = FindNode(_model, "Visier_Kimme"); _korn = FindNode(_model, "Visier_Korn");
                 var magL = FindNode(_model, "Hand_L_Magazin");
+                if (FindNode(_model, "Magazin_Lang") is { } ml) ml.Visible = false;   // Anbauteil (W7); Grundgerüst = Standardmagazin 8 Schuss, bündig
                 if (_slide != null) _slideRest = _slide.Transform;
                 if (_mag != null) { _magRest = _mag.Transform; if (magL != null) _magHand = _mag.Transform.AffineInverse() * magL.Transform; }
             }
@@ -673,23 +674,24 @@ public partial class WeaponRig : Node3D
     }
 
     /// <summary>Zeigefinger am Abzug: Waffe so weit (höchstens 3 cm) verschieben, dass der Abzug an der Zeigefingerkuppe liegt.</summary>
+    private int _ti1 = -2, _ti2, _ti3;   // Zeigefingerknochen (einmal gesucht: FindBone mit Zeichenkette kostet pro Bild Zuweisungen)
+    private Vector3 Pad(Transform3D g)
+    {
+        _sk.ForceUpdateAllBoneTransforms();
+        var p2 = g * _sk.GetBoneGlobalPose(_ti2).Origin; var p3 = g * _sk.GetBoneGlobalPose(_ti3).Origin;
+        return p3 + (p3 - p2).Normalized() * 0.012f;    // Fingerkuppe: Mitte des Endglieds (~2,4 cm)
+    }
     private void AlignTrigger()
     {
-        int i1 = _sk.FindBone("index_01_r"), i2 = _sk.FindBone("index_02_r"), i3 = _sk.FindBone("index_03_r");
+        if (_ti1 == -2) { _ti1 = _sk.FindBone("index_01_r"); _ti2 = _sk.FindBone("index_02_r"); _ti3 = _sk.FindBone("index_03_r"); }
+        int i1 = _ti1, i2 = _ti2, i3 = _ti3;
         if (i1 < 0 || i2 < 0 || i3 < 0) return;
         var g = _sk.GlobalTransform;
-        Vector3 Pad()
-        {
-            _sk.ForceUpdateAllBoneTransforms();
-            var p2 = g * _sk.GetBoneGlobalPose(i2).Origin; var p3 = g * _sk.GetBoneGlobalPose(i3).Origin;
-            return p3 + (p3 - p2).Normalized() * 0.012f;    // Fingerkuppe: Mitte des Endglieds (~2,4 cm)
-        }
         // Zeigefinger aus dem Stielgriff lösen: Mittel- und Endglied halb gestreckt, Grundglied zielt auf den Abzug
-        foreach (var b in new[] { i2, i3 })
-            _sk.SetBonePoseRotation(b, _sk.GetBonePoseRotation(b).Slerp(_sk.GetBoneRest(b).Basis.GetRotationQuaternion(), TriggerStreck));
+        for (int k = 0; k < 2; k++) { int b = k == 0 ? i2 : i3; _sk.SetBonePoseRotation(b, _sk.GetBonePoseRotation(b).Slerp(_sk.GetBoneRest(b).Basis.GetRotationQuaternion(), TriggerStreck)); }
         for (int it = 0; it < 2; it++)
         {
-            var pad = Pad();
+            var pad = Pad(g);
             var root = g * _sk.GetBoneGlobalPose(i1).Origin;
             var parentG = g * _sk.GetBoneGlobalPose(_sk.GetBoneParent(i1));
             var from = (parentG.Basis.Inverse() * (pad - root)).Normalized(); var to = (parentG.Basis.Inverse() * (_trigger.GlobalPosition - root)).Normalized();
@@ -697,9 +699,9 @@ public partial class WeaponRig : Node3D
             var q = new Quaternion(from.Cross(to).Normalized(), Math.Min(from.AngleTo(to), Mathf.DegToRad(35f)));
             _sk.SetBonePoseRotation(i1, (q * _sk.GetBonePoseRotation(i1)).Normalized());
         }
-        var d = Pad() - _trigger.GlobalPosition;
+        var d = Pad(g) - _trigger.GlobalPosition;
         _weapon.GlobalPosition += d.LimitLength(0.03f);
-        TriggerGap = (Pad() - _trigger.GlobalPosition).Length();
+        TriggerGap = (Pad(g) - _trigger.GlobalPosition).Length();
     }
     /// <summary>Wie weit Mittel- und Endglied des Zeigefingers zur Ruhelage gestreckt werden (0 = Stielgriff, 1 = gestreckt).</summary>
     public float TriggerStreck = 0.5f;

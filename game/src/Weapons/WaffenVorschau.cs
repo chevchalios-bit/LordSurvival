@@ -123,6 +123,27 @@ public partial class WaffenVorschau : Node3D
             var mat = new StandardMaterial3D { AlbedoColor = new Color(0.75f, 0.72f, 0.66f), Roughness = 0.9f };
             AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = Vector3.One }, Position = new Vector3(-1.2f, 0.5f, 0f), MaterialOverride = mat });
             AddChild(new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.22f, Height = 1.8f }, Position = new Vector3(-0.3f, 0.9f, 0f), MaterialOverride = mat });
+            if (OS.GetEnvironment("LS_WAFFEN") is { Length: > 0 } lwf && WeaponDefs.Get(lwf.Split(',')[0]) is { Fern: true } fd)
+            {
+                // Schusswaffe: reine Seitenansicht (Kamera senkrecht zur Laufachse), 20-cm-Latte mit Zentimeterteilung, Ecke des 1-m-Blocks
+                foreach (var ch in GetChildren()) if (ch is MeshInstance3D cm && cm.Mesh is CapsuleMesh) cm.Visible = false;
+                var g = GD.Load<PackedScene>(fd.Modell).Instantiate<Node3D>(); AddChild(g);
+                foreach (var n in g.FindChildren("Magazin_Lang", "", true, false)) ((Node3D)n).Visible = false;
+                g.RotationDegrees = new Vector3(0, 90, 0);
+                var bb = new Aabb(); bool f0 = true;
+                foreach (var mi in g.FindChildren("*", "MeshInstance3D", true, false)) { if (!((Node3D)mi).IsVisibleInTree()) continue; var w = ((Node3D)mi).GlobalTransform * ((MeshInstance3D)mi).GetAabb(); bb = f0 ? w : bb.Merge(w); f0 = false; }
+                g.Position += new Vector3(-bb.Position.X, 1.0f + 0.03f - bb.Position.Y, -bb.GetCenter().Z);
+                GD.Print($"MASSSTAB {fd.Id} Länge {bb.Size.X:0.000} Höhe {bb.Size.Y:0.000} Breite {bb.Size.Z:0.000} m (ohne Anbauteile)");
+                var dunkel = new StandardMaterial3D { AlbedoColor = new Color(0.1f, 0.1f, 0.1f) }; var hell = new StandardMaterial3D { AlbedoColor = new Color(0.95f, 0.95f, 0.9f) };
+                for (int ci = 0; ci < 20; ci++)
+                    AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, ci % 5 == 4 ? 0.012f : 0.008f, 0.004f) }, Position = new Vector3(ci * 0.01f + 0.005f, 1.0f + 0.012f, 0.05f), MaterialOverride = ci % 2 == 0 ? dunkel : hell });
+                foreach (var ch in GetChildren()) if (ch is MeshInstance3D bm2 && bm2.Mesh is BoxMesh { Size.X: 1f }) bm2.Position = new Vector3(-0.5f - 0.03f, 0.5f, 0f);
+                var mc = new Camera3D { Projection = Camera3D.ProjectionType.Orthogonal, KeepAspect = Camera3D.KeepAspectEnum.Width, Size = 0.36f, Position = new Vector3(0.10f, 1.08f, 2f) };
+                AddChild(mc); mc.Current = true;   // eigene Kamera: die Vorschau-Kamera wird jedes Bild bewegt
+                At(1.0f, () => Shot($"masstab_{fd.Id}"));
+                At(1.2f, () => GetTree().Quit());
+                return;
+            }
             float x = 0.4f;
             foreach (var id in new[] { "rohr", "machete", "axt", "keule", "vorschlaghammer", "spitzhacke", "schaufel" })
             {

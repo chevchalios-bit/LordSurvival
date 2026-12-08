@@ -49,6 +49,8 @@ public static class Trade
         ["stein"] = 2, ["lehm"] = 2, ["naegel"] = 1, ["brett"] = 4, ["holzkohle"] = 4, ["blech"] = 12, ["kochtopf"] = 35, ["zement"] = 10,
         // Game Designer 7.12. (docs/SPIELREGELN.md R-H1): jeder handelbare Gegenstand hat einen Grundwert
         ["machete"] = 45, ["keule"] = 8, ["eintopf"] = 18, ["leere_flasche"] = 2, ["schatzkarte"] = 25,
+        // Waffen-Designer 8.12. (Grundgerüst Makarov, Vorschlag zur Abnahme durch den Game Designer): Pistole über Vorschlaghammer, Patrone 2 Marken
+        ["makarov_pm"] = 180, ["munition_9x18"] = 2,
     };
 
     /// <summary>Nie handelbar: Währung selbst und Auftragsgut (gehört dem Auftraggeber).</summary>
