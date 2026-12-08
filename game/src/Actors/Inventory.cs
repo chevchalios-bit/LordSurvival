@@ -78,7 +78,8 @@ public sealed class Inventory
     public readonly Dictionary<string, int> Items = new();
     public float Capacity = 32f;
 
-    public float Mass => Items.Sum(kv => Defs[kv.Key].Mass * kv.Value);
+    // B41-3: ohne LINQ (Sum mit Lambda legte je Aufruf einen Enumerator an; Encumbrance läuft beim Bewegen)
+    public float Mass { get { float m = 0; foreach (var kv in Items) m += Defs[kv.Key].Mass * kv.Value; return m; } }
 
     /// <summary>0 bis 1: wie stark die Last die Bewegung bremst.</summary>
     public float Encumbrance => Math.Clamp((Mass - Capacity) / (Capacity * 0.5f), 0f, 1f);

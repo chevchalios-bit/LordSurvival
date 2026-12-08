@@ -132,6 +132,51 @@ public static class Craft
         ["chemiestation"] = StationKind.Chemie, ["betonmischer"] = StationKind.Betonmischer, ["schlafsack"] = StationKind.Schlafplatz,
         ["lagerkiste"] = StationKind.Lagerkiste, ["ballistiktisch"] = StationKind.Ballistik,
     };
+    /// <summary>Grundfläche in Bau-Feldern (Breite × Tiefe, ungedreht). Werkbank 2 × 1 wie im Vorbild (Maßstab M-27, docs/MASSSTAB.md, B41-7).</summary>
+    public static (int w, int d) Footprint(StationKind k) => k switch
+    {
+        StationKind.Werkbank or StationKind.Schmiede or StationKind.Chemie or StationKind.Ballistik or StationKind.Betonmischer => (2, 1),
+        StationKind.Schlafplatz => (1, 2),
+        _ => (1, 1),
+    };
+
+    /// <summary>Feldraster der Station: Drehung auf 90° gerastert, Mitte so verschoben, dass die Grundfläche genau auf Feldern liegt.
+    /// x0/z0 = erstes Feld, nx/nz = Anzahl, cy = Feldhöhe; cx/cz/yaw = gerastete Lage.</summary>
+    public static void StationGrid(StationKind k, float x, float y, float z, float yaw, out int x0, out int cy, out int z0, out int nx, out int nz, out float cx, out float cz, out float snapYaw)
+    {
+        int q = (int)MathF.Round(yaw / (MathF.PI / 2f));
+        snapYaw = q * (MathF.PI / 2f);
+        var (w, d) = Footprint(k);
+        bool swap = (q & 1) != 0;
+        nx = swap ? d : w; nz = swap ? w : d;
+        x0 = (int)MathF.Round(x - nx / 2f); z0 = (int)MathF.Round(z - nz / 2f);
+        cx = x0 + nx / 2f; cz = z0 + nz / 2f;
+        cy = (int)MathF.Floor(y + 0.01f);
+    }
+
+    /// <summary>Belegt die Station dieses Feld? (ohne Listen, für die Bauprüfung)</summary>
+    public static bool StationCovers(StationState st, (int x, int y, int z) c)
+    {
+        if (st.Removed) return false;
+        StationGrid(st.Kind, st.X, st.Y, st.Z, st.Yaw, out int x0, out int cy, out int z0, out int nx, out int nz, out _, out _, out _);
+        return c.y == cy && c.x >= x0 && c.x < x0 + nx && c.z >= z0 && c.z < z0 + nz;
+    }
+
+    /// <summary>Passt die Station hierher? Alle Felder der Grundfläche frei von Blöcken und anderen Stationen.</summary>
+    public static bool StationFits(StationKind k, float x, float y, float z, float yaw, List<StationState> others, Func<(int x, int y, int z), bool> blocked,
+        out float cx, out float cz, out float snapYaw)
+    {
+        StationGrid(k, x, y, z, yaw, out int x0, out int cy, out int z0, out int nx, out int nz, out cx, out cz, out snapYaw);
+        for (int i = 0; i < nx; i++)
+            for (int j = 0; j < nz; j++)
+            {
+                var c = (x0 + i, cy, z0 + j);
+                if (blocked != null && blocked(c)) return false;
+                foreach (var o in others) if (StationCovers(o, c)) return false;
+            }
+        return true;
+    }
+
     public static string KitOf(StationKind k) => Kits.First(x => x.Value == k).Key;
 
     /// <summary>Was die Schmiede in ihren Bestand aufnimmt (Kapitel 08: Schmiede mit internem Materialbestand).</summary>
