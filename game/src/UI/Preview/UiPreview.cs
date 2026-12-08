@@ -237,7 +237,7 @@ public partial class UiPreview : Node
         Control c = which switch
         {
             2 => new LordSurvival.UI.Menu.NewGameWindow(host),
-            3 or 4 or 5 => new LordSurvival.UI.Menu.SettingsWindow(host),
+            3 or 4 or 5 or 6 => new LordSurvival.UI.Menu.SettingsWindow(host),
             _ => new LordSurvival.UI.Menu.MainMenu(host),
         };
         if (c is LordSurvival.UI.Menu.DesignScreen ds) ds.Back = CloseWindow;
@@ -245,6 +245,7 @@ public partial class UiPreview : Node
         _mapWin = c;
         if (which == 4 && c is LordSurvival.UI.Menu.SettingsWindow sw) sw.ShowTab(2);
         if (which == 5 && c is LordSurvival.UI.Menu.SettingsWindow sw2) sw2.ShowTab(1);
+        if (which == 6 && c is LordSurvival.UI.Menu.SettingsWindow sw3) sw3.ShowTab(5);
     }
 
     private HudView _hud;
@@ -316,6 +317,7 @@ public partial class UiPreview : Node
             ("einstellungen", -13, null),
             ("einstellungen_steuerung", -14, null),
             ("einstellungen_klang", -15, null),
+            ("einstellungen_spiel", -16, null),
         };
         var ua = OS.GetCmdlineUserArgs();
         int ni = System.Array.IndexOf(ua, "--nur");
