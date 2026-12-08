@@ -380,6 +380,24 @@ public static partial class TestRunner
     private static void ZombieCpuBenchmark()
     {
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        // Robust gegen Rauschen auf geteilten Rechnern (Ober-QS 8.12.: main darf nicht zufällig rot werden):
+        // gleiches Szenario dreimal frisch aufbauen, Urteil über den Median der drei p99-Werte.
+        var runs = new List<(double avg, double p99, double max, ZombieSim sim)>();
+        for (int run = 0; run < 3; run++)
+        {
+            GC.Collect(); GC.WaitForPendingFinalizers();
+            runs.Add(ZombieCpuLauf(w));
+        }
+        var bySpeed = runs.OrderBy(x => x.p99).ToList();
+        var mid = bySpeed[1];
+        // Budget-Anteil: höchstens ein Viertel des Bildbudgets (v18 10d: 6,99 ms) für die Simulation
+        Check("Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick (Median aus 3 Läufen)", mid.p99 < FrameStats.BudgetMs / 4,
+            string.Format(De, "Ø {0:0.000} ms, p99 {1:0.000} ms (Läufe {7}), Max {2:0.000} ms; nah {3}, mittel {4}, fern {5}, jagend {6}", mid.avg, mid.p99, mid.max,
+                mid.sim.CountNear, mid.sim.CountMid, mid.sim.CountFar, mid.sim.CountChasing, string.Join(" / ", runs.Select(x => x.p99.ToString("0.000", De)))));
+    }
+
+    private static (double avg, double p99, double max, ZombieSim sim) ZombieCpuLauf(WorldGen w)
+    {
         var hd = new HordeDirector(w, w.SeedHash, 8);
         var sim = new ZombieSim(w, hd);
         var rnd = new Random(7);
@@ -395,7 +413,7 @@ public static partial class TestRunner
         // zusätzlich Hintergrundbevölkerung wie im Spiel (Wildnis, Dörfer) bis 1.500 aktive Figuren
         while (sim.Active < 1500) sim.Spawn(r.Range(-1300, 1300), r.Range(-1300, 1300), rnd);
         var player = new Vector3(city.Pos.X + 60, w.Height(city.Pos.X + 60, city.Pos.Y), city.Pos.Y);
-        var times = new List<double>();
+        var times = new List<double>(600);
         var sw = new Stopwatch();
         // zehn Sekunden Simulation bei 60 Hz, Spieler läuft durch die Menge und ist laut (Sprint)
         for (int t = 0; t < 600; t++)
@@ -407,10 +425,7 @@ public static partial class TestRunner
             times.Add(sw.Elapsed.TotalMilliseconds);
         }
         times.Sort();
-        double avg = times.Average(), p99 = times[(int)(times.Count * 0.99)], max = times[^1];
-        // Budget-Anteil: höchstens ein Viertel des Bildbudgets (v18 10d: 6,99 ms) für die Simulation
-        Check("Zombie-Simulation 1.500 aktiv (600 im Stadtkern-Szenario), CPU je Tick", p99 < FrameStats.BudgetMs / 4,
-            string.Format(De, "Ø {0:0.000} ms, p99 {1:0.000} ms, Max {2:0.000} ms; nah {3}, mittel {4}, fern {5}, jagend {6}", avg, p99, max, sim.CountNear, sim.CountMid, sim.CountFar, sim.CountChasing));
+        return (times.Average(), times[(int)(times.Count * 0.99)], times[^1], sim);
     }
 
     // Kapitel 01b/01c: Bunkerstufen 1–3 über mehrere Seeds
