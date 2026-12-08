@@ -88,6 +88,14 @@ public static partial class TestRunner
                             if (p.Leaves.Count == 0 || p.Leaves.Any(l => !l.open)) problems.Add($"{id}: Türblätter fehlen oder zu (fluchtartig verlassen = offen)");
                             if (!p.ExtraCrates.Any(c => c.table == info.EndTabelle)) problems.Add($"{id}: Endraum ohne {info.EndTabelle}");
                             if (!p.Props.Any(pr => pr.name is "Papier" or "Akte" or "Kleidung" or "Stuhl")) problems.Add($"{id}: keine Fluchtspuren");
+                            // Daten für die Gegner-KI: Planung im Generator = Bau, Geschosshöhen, Räume, Treppen
+                            var bp = Grossbau.Probebau(w, kind, st, nr);
+                            PoiBlocks.PlanKinds[kind](w, null, bp, new Rng(1));
+                            var gd = bp.Gross;
+                            int nRooms = info.Raeume.Count(q => q.raum.Art is not ("Treppe" or "Turm"));
+                            if (gd == null || gd.Rooms.Count != nRooms || gd.StoreyY.Length != info.Geschosse) problems.Add($"{id}: Großbau-Daten fehlen oder weichen ab ({gd?.Rooms.Count} von {nRooms} Räumen)");
+                            else if (Math.Abs(gd.StoreyY[0] - p.Yg) > 0.01f) problems.Add($"{id}: StoreyY[0] {gd.StoreyY[0]} ≠ Fußboden {p.Yg}");
+                            else if (gd.Links.Count(l => !l.Ladder) < 1) problems.Add($"{id}: keine Treppe in den Daten");
                             leaves += p.Leaves.Count; crates += p.ExtraCrates.Count; endRooms += info.Raeume.Count(r => r.raum.End);
                         }
                         else

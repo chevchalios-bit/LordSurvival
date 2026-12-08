@@ -18,14 +18,74 @@ namespace LordSurvival.World;
 public static class Grossbau
 {
     /// <summary>Anmeldung (Poi/Arten.cs): je Art ein Entwurf über diesen Baukasten, Planung im Generator (Höhe) und Öffnungen (Haupteingang).</summary>
-    internal static void Police(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Polizeiwache.Entwurf(b, p, r), r);
-    internal static void PolicePlan(WorldGen w, Settlement s, Building b, Rng r) => b.Height = PoiBlocks.StoreyCells * Polizeiwache.Grundform(b).geschosse;
+    /// <summary>Zufallsstrom des Entwurfs allein aus dem Bauplatz: Planung im Generator (Daten für die Gegner-KI) und Bau sehen denselben Grundriss.</summary>
+    public static Rng EntwurfRng(Building b, ulong art) => new Rng(Rng.Mix((ulong)(long)MathF.Round(b.Center.X * 2) * 0x9E3779B1UL ^ (ulong)(long)MathF.Round(b.Center.Y * 2), art));
+
+    internal static void Police(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Polizeiwache.Entwurf(b, p, EntwurfRng(b, 0x9011)), r);
+    internal static void PolicePlan(WorldGen w, Settlement s, Building b, Rng r)
+    {
+        b.Height = PoiBlocks.StoreyCells * Polizeiwache.Grundform(b).geschosse;
+        b.Gross = Daten(b, Polizeiwache.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x9011)));
+    }
     internal static void PoliceOpenings(Building b, Rng r) => Polizeiwache.Oeffnungen(b);
-    internal static void FireStation(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Feuerwache.Entwurf(b, p, r), r);
-    internal static void FireStationPlan(WorldGen w, Settlement s, Building b, Rng r) => b.Height = PoiBlocks.StoreyCells * Feuerwache.Hoehe;
+    internal static void FireStation(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Feuerwache.Entwurf(b, p, EntwurfRng(b, 0xF1E)), r);
+    internal static void FireStationPlan(WorldGen w, Settlement s, Building b, Rng r)
+    {
+        b.Height = PoiBlocks.StoreyCells * Feuerwache.Hoehe;
+        b.Gross = Daten(b, Feuerwache.Entwurf(b, NewPlan(b), EntwurfRng(b, 0xF1E)));
+    }
     internal static void FireStationOpenings(Building b, Rng r) => Feuerwache.Oeffnungen(b);
-    internal static void School(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Schule.Entwurf(b, p, r), r);
-    internal static void SchoolPlan(WorldGen w, Settlement s, Building b, Rng r) => b.Height = PoiBlocks.StoreyCells * Schule.Grundform(b).geschosse;
+    internal static void School(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Schule.Entwurf(b, p, EntwurfRng(b, 0x5C4)), r);
+    internal static void SchoolPlan(WorldGen w, Settlement s, Building b, Rng r)
+    {
+        b.Height = PoiBlocks.StoreyCells * Schule.Grundform(b).geschosse;
+        b.Gross = Daten(b, Schule.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x5C4)));
+    }
+
+    /// <summary>Daten für Schläfer und Wege (Gegner-KI 8.12.): Fußbodenhöhe je Geschoss, Räume (begehbares Innenmaß), Treppenläufe und Leiterschächte.</summary>
+    public static GrossbauDaten Daten(Building b, Bau bau)
+    {
+        var p = NewPlan(b);
+        var L = new Lage(p, b.DoorSide);
+        var d = new GrossbauDaten { StoreyY = Enumerable.Range(0, bau.Geschosse).Select(s => (float)(p.Yg + PoiBlocks.StoreyCells * s)).ToArray() };
+        foreach (var raum in bau.Raeume)
+        {
+            if (raum.Art is "Treppe" or "Turm") continue;
+            var a = L.Zelle(raum.I0, raum.J0); var e = L.Zelle(raum.I1, raum.J1);
+            int x0 = Math.Min(a.x, e.x), x1 = Math.Max(a.x, e.x), z0 = Math.Min(a.z, e.z), z1 = Math.Max(a.z, e.z);
+            d.Rooms.Add(new SleepRoom { Rect = new Rect2(x0 - 0.375f, z0 - 0.375f, x1 - x0 + 1.75f, z1 - z0 + 1.75f), Storey = (byte)raum.S, Art = Kind(raum.Art), Name = raum.Art, Endraum = raum.End });
+        }
+        foreach (var t in bau.Treppen)
+        {
+            var dv = L.Richtung(t.Di, t.Dj); var de = L.Richtung(t.Ei, t.Ej);
+            var a0 = L.Zelle(t.I, t.J);
+            Vector2 At(int col, int v) => new(a0.x + de.x * col + dv.x * v + 0.5f, a0.z + de.z * col + dv.z * v + 0.5f);
+            for (int s = t.S0; s < t.S1; s++)
+            {
+                int k = s - t.S0, col = k % 2 == 0 ? 0 : 2;
+                var c0 = At(0, 0); var c1 = At(2, 4);
+                var rect = new Rect2(MathF.Min(c0.X, c1.X) - 0.5f, MathF.Min(c0.Y, c1.Y) - 0.5f, MathF.Abs(c1.X - c0.X) + 1, MathF.Abs(c1.Y - c0.Y) + 1);
+                d.Links.Add(new StoreyLink { Foot = At(col, k % 2 == 0 ? 0 : 4), Exit = At(col, k % 2 == 0 ? 4 : 0), Rect = rect, Lower = (byte)s, Ladder = false });
+            }
+        }
+        foreach (var (i, j, s0, s1) in bau.Schaechte)
+        {
+            var q = L.Zelle(i, j);
+            for (int s = s0; s < s1; s++)
+                d.Links.Add(new StoreyLink { Foot = new Vector2(q.x + 0.5f, q.z + 0.5f), Exit = new Vector2(q.x + 0.5f, q.z + 0.5f), Rect = new Rect2(q.x, q.z, 1, 1), Lower = (byte)s, Ladder = true });
+        }
+        return d;
+    }
+
+    private static RoomKind Kind(string art) => art switch
+    {
+        "Kueche" => RoomKind.Kueche,
+        "Schlafsaal" or "Zelle" => RoomKind.Schlafen,
+        "Lager" or "Archiv" or "Waffen" => RoomKind.Lager,
+        "Geraete" or "Labor" => RoomKind.Werkstatt,
+        "Halle" or "Turnhalle" or "Aula" => RoomKind.Halle,
+        _ => RoomKind.Wohnen,
+    };
     internal static void SchoolOpenings(Building b, Rng r) => Schule.Oeffnungen(b);
 
     /// <summary>Prüfdaten des letzten Entwurfs (Test, Vorschau): Grundfläche, Außen-/Innenwände je Geschoss, Öffnungen, Treppenpodeste, Räume.</summary>
@@ -122,7 +182,7 @@ public static class Grossbau
         /// <summary>Luftraum (Turnhalle, Halle mit doppelter Höhe): Zellen i0..i1, j0..j1 im Geschoss s haben keinen Boden (keine Decke darunter).</summary>
         public readonly List<(int i0, int j0, int i1, int j1, int s)> Luftraum = new();
         /// <summary>Bauform (Variante) für Vorschau/Test und Beutetabelle des Endraums (Kapitel 09).</summary>
-        public int Form; public string EndTabelle = "waffenschrank";
+        public int Form; public string EndTabelle = "waffenschrank", BueroTabelle = "polizei";
 
         public void Fluegelrect(int i0, int j0, int i1, int j1, int s0, int s1) => Fluegel.Add((Math.Min(i0, i1), Math.Min(j0, j1), Math.Max(i0, i1), Math.Max(j0, j1), s0, s1));
         public bool In(int i, int j, int s) => Fluegel.Any(f => s >= f.s0 && s < f.s1 && i >= f.i0 && i <= f.i1 && j >= f.j0 && j <= f.j1);
@@ -190,6 +250,7 @@ public static class Grossbau
 
     public static void Realize(WorldGen w, Building b, PoiBlocks.Plan p, Bau bau, Rng r)
     {
+        b.Gross ??= Daten(b, bau);
         p.Door = false;           // Türen über Plan.Leaves
         p.OwnState = true;        // Zustände über alle Geschosse hier, keine Generator-Möbel im Rechteckgrundriss
         var c = new Ctx { W = w, B = b, P = p, Bau = bau, L = new Lage(p, b.DoorSide), R = r, S = bau.Geschosse };
@@ -759,7 +820,7 @@ public static class Grossbau
                 case "Wache":
                     Moebel("Theke", 1f, 0.7f, 1.05f, 3); Moebel("Tisch", 1f, 0.8f, 0.75f, 2); Moebel("Schrank", 1f, 0.5f, 1.9f, 1); Kiste("polizei"); break;
                 case "Buero":
-                    Moebel("Tisch", 1f, 0.8f, 0.75f, 2); Moebel("Schrank", 1f, 0.5f, 1.9f, 2); Moebel("Regal", 1f, 0.4f, 1.8f, 1); if (r.Chance(0.5)) Kiste("polizei"); break;
+                    Moebel("Tisch", 1f, 0.8f, 0.75f, 2); Moebel("Schrank", 1f, 0.5f, 1.9f, 2); Moebel("Regal", 1f, 0.4f, 1.8f, 1); if (r.Chance(0.5)) Kiste(c.Bau.BueroTabelle); break;
                 case "Zelle":
                     Moebel("Bett", 1f, 0.9f, 0.45f, 1); break;
                 case "Waffen":
@@ -771,15 +832,15 @@ public static class Grossbau
                 case "Halle":
                     Moebel("Werkbank", 1f, 0.8f, 0.9f, 2); Moebel("Regal", 1f, 0.4f, 1.8f, 2); Kiste("werkstatt"); break;
                 case "Klasse":
-                    Moebel("Tisch", 1f, 0.6f, 0.75f, 8); Moebel("Schrank", 1f, 0.5f, 1.9f, 1); Moebel("Regal", 1f, 0.4f, 1.8f, 1); if (r.Chance(0.3)) Kiste("lager"); break;
+                    Moebel("Tisch", 1f, 0.6f, 0.75f, 8); Moebel("Schrank", 1f, 0.5f, 1.9f, 1); Moebel("Regal", 1f, 0.4f, 1.8f, 1); if (r.Chance(0.5)) Kiste("schule"); break;
                 case "Labor":
-                    Moebel("Werkbank", 1f, 0.8f, 0.9f, 4); Moebel("Schrank", 1f, 0.5f, 1.9f, 2); Kiste("bunker_labor"); break;
+                    Moebel("Werkbank", 1f, 0.8f, 0.9f, 4); Moebel("Schrank", 1f, 0.5f, 1.9f, 2); if (!raum.End) Kiste("schule_labor"); break;
                 case "Turnhalle":
                     Moebel("Bank", 1f, 0.4f, 0.45f, 6); Moebel("Regal", 1f, 0.4f, 1.8f, 2); Kiste("lager"); break;
                 case "Aula":
                     Moebel("Bank", 1f, 0.4f, 0.45f, 8); Moebel("Tisch", 1f, 0.8f, 0.75f, 2); break;
                 case "Schlafsaal":
-                    Moebel("Bett", 1f, 0.9f, 0.45f, 6); Moebel("Spinde", 1f, 0.5f, 1.9f, 2); break;
+                    Moebel("Bett", 1f, 0.9f, 0.45f, 6); Moebel("Spinde", 1f, 0.5f, 1.9f, 2); if (c.Bau.EndTabelle == "feuerwehr") Kiste("feuerwehr"); break;
                 case "Aufenthalt":
                     Moebel("Tisch", 1f, 0.8f, 0.75f, 3); Moebel("Regal", 1f, 0.4f, 1.8f, 1); Moebel("Bank", 1f, 0.4f, 0.45f, 2); break;
                 case "Geraete":
@@ -914,3 +975,17 @@ public static class Grossbau
         }
     }
 }
+
+/// <summary>Großbau-Daten im Building (Gegner-KI 8.12.): absolute Fußbodenhöhe je Geschoss, Räume, Verbindungen zwischen Geschossen.</summary>
+public sealed class GrossbauDaten
+{
+    public float[] StoreyY;
+    public readonly List<SleepRoom> Rooms = new();
+    public readonly List<StoreyLink> Links = new();
+}
+
+/// <summary>Raum eines Großbaus: begehbares Innenmaß ohne Wände (Weltkoordinaten x, z), Geschoss, Art, Endraum.</summary>
+public struct SleepRoom { public Rect2 Rect; public byte Storey; public RoomKind Art; public string Name; public bool Endraum; }
+
+/// <summary>Treppenlauf oder Leiterschacht von Geschoss Lower nach Lower + 1: Antritt unten, Austritt oben, Grundriss des Laufs/Schachts.</summary>
+public struct StoreyLink { public Vector2 Foot, Exit; public Rect2 Rect; public byte Lower; public bool Ladder; }

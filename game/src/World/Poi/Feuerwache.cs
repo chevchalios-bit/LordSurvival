@@ -45,7 +45,7 @@ public static class Feuerwache
         var L = new Grossbau.Lage(p, b.DoorSide);
         int W = L.W, D = L.D;
         var (form, hallLeft, hw) = Grundform(b);
-        var bau = new Grossbau.Bau { W = W, D = D, Form = form, EndTabelle = "bunker_kranken" };
+        var bau = new Grossbau.Bau { W = W, D = D, Form = form, EndTabelle = "feuerwehr", BueroTabelle = "feuerwehr" };
         bool ziegel = r.Chance(0.65);                            // klassisch Klinker, sonst Putz
         bau.Wand = ziegel ? BMat.Ziegel : BMat.Putz;
         bau.Attika = ziegel ? BMat.Ziegel : BMat.Beton;
