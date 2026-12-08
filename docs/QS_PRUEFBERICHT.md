@@ -16,7 +16,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
 ## Offen (Stand 8.12. 10:00 Berlin)
-**main 18b0eb4e** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7, #40 cb8b6828, #42 3deb3d6b, #36 28409fb0, LP-11 7d4522a7, Magazinstand 53079351, cd74d865, 74dc432b, #43 8470d754, #44 ad405fe8 Squash, B42-8, Nachtrag N 62f04735, BOARD LP-12/13/M-42, B41 63e93bbd, Tore cd2dfd47, LP-13 436d3d32, #46 6d97fcf2, #44 3a9d1c16, LP-14).
+**main 51d4dc98** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7, #40 cb8b6828, #42 3deb3d6b, #36 28409fb0, LP-11 7d4522a7, Magazinstand 53079351, cd74d865, 74dc432b, #43 8470d754, #44 ad405fe8 Squash, B42-8, Nachtrag N 62f04735, BOARD LP-12/13/M-42, B41 63e93bbd, Tore cd2dfd47, LP-13 436d3d32, #46 6d97fcf2, #44 3a9d1c16, LP-14).
 
 - PR #8 (bee9eb48) und #41 (e3b7bfb7) ENDFREI 8.12. 11:45, Reihenfolge #8 → #41; #36/35cb6836 danach.
 - PR #37 (63b1a7db) ENDFREI 8.12. 11:33; Auflage GameDesignTest R-Z1–R-Z3.
@@ -46,3 +46,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 19:23 Berlin: main 18b0eb4e (#52 = 29413f44) per merge-tree geprüft, OK. Kette 18b0eb4e → #18 → #54 konfliktfrei. Spiel-Thread lokal 51d4dc98 (#18+#54), Push-Karte bei Lord.
 - 8.12. 19:24 Berlin: Fenster-Pool claude/fenster-pool 233a1e5b (Spiel-Thread): Vorwärmen im Ladeablauf, Rucksack wiederverwendet. Cloud: Kiste erstes Öffnen 10,2 ms (vorher 16,5), Rucksack 11 ms/+0 Knoten (vorher 35,8 ms/+269). Freigabe offen: Code-QS + PC-Release-Nachweis ≤13,99 ms (Nachtlauf Leistungsprüfer).
 - 8.12. 19:24 Berlin: Discord gesendet: R4d 321–330 (1 Nachricht), Bauernhof R1 331–358 (3 Nachrichten), alle ohne Fehler. Nächste freie Nummer 359.
+- 8.12. 19:27 Berlin: main 51d4dc98 geprüft (66370444 = #18 43e567bc, 51d4dc98 = #54 39084e1e), merge-tree OK. Ab jetzt sparsam (Lord 17:15, nach #18-Merge).
