@@ -71,8 +71,14 @@ public static class GameDesignTest
         // alter Spielstand mit Auftrag „braten“ in der Warteschlange: Zutaten kommen zurück, nichts stürzt ab
         var st = new StationState { Kind = StationKind.Lagerfeuer };
         st.Queue.Add(new CraftJob { Recipe = "braten", Count = 2, Paid = new() { ["konserve"] = 1, ["wasser"] = 1 } });
-        Craft.Tick(st, 5f);
-        bool refund = st.Queue.Count == 0 && st.Output.GetValueOrDefault("konserve") == 2 && st.Output.GetValueOrDefault("wasser") == 2;
+        st.Queue.Add(new CraftJob { Recipe = "eintopf", Count = 1, Paid = new() { ["konserve"] = 2, ["wasser"] = 1 } });
+        st.Queue.Insert(0, new CraftJob { Recipe = "braten", Count = 1, Paid = new() { ["konserve"] = 1 } });
+        int purged = Craft.PurgeRemoved(st);   // beim Laden: vor jedem Fenster
+        bool refund = purged == 2 && st.Queue.Count == 1 && st.Queue[0].Recipe == "eintopf" && st.Output.GetValueOrDefault("konserve") == 3 && st.Output.GetValueOrDefault("wasser") == 2;
+        var hand = new StationState { Kind = StationKind.Hand }; var inv = new Inventory();
+        hand.Queue.Add(new CraftJob { Recipe = "braten", Count = 1, Paid = new() { ["konserve"] = 1 } });
+        Craft.Tick(hand, 5f, inv);
+        refund &= hand.Queue.Count == 0 && inv.Count("konserve") == 1;
         bool ok = bandage && fire && boil && noCan && refund;
         return (ok, $"Verband {bandage}, Lagerfeuer aus der Hand {fire}, Abkochen mit Kochtopf {boil}, kein Dosen-Erwärmen {noCan}, alter Auftrag erstattet {refund}");
     }

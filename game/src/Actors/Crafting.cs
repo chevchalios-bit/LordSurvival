@@ -204,6 +204,23 @@ public static class Craft
         st.Queue.RemoveAt(index);
     }
 
+    /// <summary>Aufträge mit Rezepten, die es nicht mehr gibt (z. B. „braten“, R-C1), entfernen: bezahlte Zutaten in die Ausgabe bzw. ins Gepäck.
+    /// Beim Laden und vor jedem Fortschritt, damit Fenster und HUD nur bekannte Rezepte sehen. Gibt die Zahl entfernter Aufträge zurück.</summary>
+    public static int PurgeRemoved(StationState st, Inventory handInv = null)
+    {
+        int n0 = st.Queue.Count;
+        for (int k = st.Queue.Count - 1; k >= 0; k--)
+        {
+            var job = st.Queue[k];
+            if (Find(job.Recipe) != null) continue;
+            foreach (var (id, n) in job.Paid ?? new Dictionary<string, int>())
+                if (st.Kind == StationKind.Hand && handInv != null) handInv.Add(id, n * job.Count);
+                else st.Output[id] = st.Output.GetValueOrDefault(id) + n * job.Count;
+            st.Queue.RemoveAt(k);
+        }
+        return n0 - st.Queue.Count;
+    }
+
     /// <summary>Fortschritt in Spielminuten. Hand: Ergebnis direkt ins Gepäck. Gibt fertige Stücke zurück.</summary>
     public static List<(string id, int n)> Tick(StationState st, float minutes, Inventory handInv = null)
     {
@@ -211,17 +228,9 @@ public static class Craft
         int guard = 0;
         while (minutes > 0 && st.Queue.Count > 0 && guard++ < 100)
         {
+            if (PurgeRemoved(st, handInv) > 0 && st.Queue.Count == 0) break;
             var job = st.Queue[0];
-            var r = Find(job.Recipe);
-            if (r == null)
-            {
-                // Rezept gibt es nicht mehr (z. B. „braten“, R-C1): bezahlte Zutaten zurück in die Ausgabe bzw. ins Gepäck, Auftrag weg
-                foreach (var (id, n) in job.Paid ?? new Dictionary<string, int>())
-                    if (st.Kind == StationKind.Hand && handInv != null) handInv.Add(id, n * job.Count);
-                    else st.Output[id] = st.Output.GetValueOrDefault(id) + n * job.Count;
-                st.Queue.RemoveAt(0);
-                continue;
-            }
+            var r = Get(job.Recipe);
             if (st.Kind != StationKind.Hand && !st.Output.ContainsKey(r.Out.id) && st.Output.Count >= StationState.OutputSlots) break;   // Ausgabe voll
             if (r.Tool != null && st.Stock.GetValueOrDefault(r.Tool) <= 0) break;                                                      // Zubehör entnommen
             float avail = minutes;

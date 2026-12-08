@@ -2587,6 +2587,7 @@ public partial class Main : Node3D
         foreach (var it in _stationIt.Values) if (GodotObject.IsInstanceValid(it.Pivot)) it.Pivot.QueueFree();
         _stationIt.Clear();
         _stations = d.Stations?.ToList() ?? new();
+        Craft.PurgeRemoved(_hand, _player.Inv); foreach (var st0 in _stations) Craft.PurgeRemoved(st0);   // R-C1: entfernte Rezepte (z. B. „braten“) erstatten
         _bed = d.Bed >= 0 && d.Bed < _stations.Count && !_stations[d.Bed].Removed && _stations[d.Bed].Kind == StationKind.Schlafplatz ? d.Bed : -1;
         for (int i = 0; i < _stations.Count; i++) if (!_stations[i].Removed) BuildStation(i);
         if (d.SpawnX != 0 || d.SpawnZ != 0) _spawn = new Vector2(d.SpawnX, d.SpawnZ);
@@ -3504,7 +3505,7 @@ public partial class Main : Node3D
             sb.Append("In Arbeit:\n");
             for (int k = 0; k < st.Queue.Count; k++)
             {
-                var j = st.Queue[k]; var r = Craft.Get(j.Recipe);
+                var j = st.Queue[k]; var r = Craft.Find(j.Recipe); if (r == null) continue;
                 sb.Append($"{k + 1}. {r.Name} × {j.Count}" + (k == 0 ? $" ({j.Done / r.Minutes * 100:0} %)" : "") + "\n");
                 int kk = k;
                 buttons.Add(($"Abbrechen: {r.Name} × {j.Count} (Zutaten zurück)", () => { Craft.Cancel(st, kk, inv); OpenCraft(idx, "Abgebrochen, Zutaten zurück im Gepäck."); }));
@@ -3599,7 +3600,7 @@ public partial class Main : Node3D
             sb.Append($"{n} × {d.Name} · {d.Mass * n:0.0} kg · {d.Use}{dur}\n");
         }
         if (inv.Items.Count == 0) sb.Append("Der Rucksack ist leer.\n");
-        if (_hand.Queue.Count > 0) sb.Append($"\nIn Arbeit: {string.Join(", ", _hand.Queue.Select(j => $"{Craft.Get(j.Recipe).Name} × {j.Count}"))}");
+        if (_hand.Queue.Count > 0) sb.Append($"\nIn Arbeit: {string.Join(", ", _hand.Queue.Where(j => Craft.Find(j.Recipe) != null).Select(j => $"{Craft.Find(j.Recipe).Name} × {j.Count}"))}");
         var buttons = new List<(string, Action)> { ("▸ Reiter: Rucksack", () => OpenInventory()), ("Reiter: Herstellen", () => OpenCraft(-1)) };
         sb.Append("\nSchnellleiste: " + string.Join(" · ", _player.Quick.Select((q, k) => $"{k + 1} {(q == null ? "leer" : Inventory.Defs[q].Name)}")));
         foreach (var uid in Player.Usable)
