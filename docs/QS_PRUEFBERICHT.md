@@ -59,3 +59,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 12:12 Berlin: ENDFREIGABE LP-11 Sicherung ohne Ruckler genau 7d4522a7 (Code-QS 171/171, Leistung frei, Master-Abgleich 10d/10e/13b; konfliktfrei mit main). P3: Test Abbruch mitten im Schreiben. #42 27090f5b nicht nötig (3deb3d6b schon auf main).
 - 8.12. 12:15 Berlin: main 67043e3b = merge-tree(a35a50d5, 7d4522a7) OK. claude/sicherung-abbruch cd74d865 (SaveAbortTest, nur Test + 3 .uid) wartet Code-QS.
 - 8.12. 12:16 Berlin: PR #43 Waffen-Designer (8470d754, HitRay überspringt abgeschaltete Zombies, Nachtrag I, 180/180): wartet Code-QS.
+- 8.12. 12:20 Berlin: Maßstab: POI-Garagenrampe 0750e80d FREI, P2 M-41 (0,5 m auf 1 m ≈27°, für Fahrzeuge über 2 Zellen strecken). Teil #18, Bilder R4 ausstehend.
