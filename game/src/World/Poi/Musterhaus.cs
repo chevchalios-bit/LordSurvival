@@ -59,6 +59,14 @@ internal static class Musterhaus
 
         // Sockel und Böden: Ziegelsockel, innen Holzdielen
         Foundation(w, p, p.X0, p.Z0, p.X1, p.Z1, PlinthMat, BMat.Holz);
+        // Dielen bis an die Wand: der Sockel unter den Außenwänden steht innen 0,4 m vor, darüber ein Dielenstreifen
+        {
+            float y = p.Yg + 0.012f, ix0 = p.X0 + 0.6f, ix1 = p.X1 + 0.4f, iz0 = p.Z0 + 0.6f, iz1 = p.Z1 + 0.4f;
+            foreach (var (c, sz) in new[] {
+                (new Vector3(ix0 + 0.2f, y, (iz0 + iz1) / 2), new Vector3(0.4f, 0.024f, iz1 - iz0)), (new Vector3(ix1 - 0.2f, y, (iz0 + iz1) / 2), new Vector3(0.4f, 0.024f, iz1 - iz0)),
+                (new Vector3((ix0 + ix1) / 2, y, iz0 + 0.2f), new Vector3(ix1 - ix0 - 0.8f, 0.024f, 0.4f)), (new Vector3((ix0 + ix1) / 2, y, iz1 - 0.2f), new Vector3(ix1 - ix0 - 0.8f, 0.024f, 0.4f)) })
+                p.Litter.Add((c, sz, "Dielenrand", Mat.Wood));
+        }
 
         // Außenwände beider Geschosse, Holz (verwitterte Bretter); Fenster 1 × 1 über 1 m Brüstung, Türen 1 × 2
         var doors = b.Openings.Where(o => o.Door).Select(o => ((int)MathF.Floor(o.Pos.X), (int)MathF.Floor(o.Pos.Y))).ToHashSet();
@@ -177,7 +185,7 @@ internal static class Musterhaus
         Lit(0.95f, fl + 0.9f, 6.4f, new Vector3(0.25f, 0.15f, 0.25f), "Ablage", Mat.Wood);
         Lit(2.0f, fl, 9.0f, new Vector3(0.3f, 0.01f, 0.22f), "Papier", Mat.Plaster);
         Lit(3.0f, fl, 8.8f, new Vector3(0.08f, 0.26f, 0.08f), "Flasche", Mat.Glass);
-        Prop(2.9f, fl + 2.3f, 7.25f, new Vector3(0.4f, 0.4f, 0.4f), "Lampe", Mat.Plaster);
+        Prop(2.9f, fl + 2.35f, 7.25f, new Vector3(0.42f, 0.22f, 0.42f), "Lampe", Mat.Steel); Lit(2.9f, fl + 2.57f, 7.25f, new Vector3(0.02f, 0.43f, 0.02f), "Lampenkabel", Mat.Steel);
 
         // Flur (vorn rechts): Kommode, Bild, kleiner Teppich, Garderobe
         Furn(p, "Kommode", R(4.6f, 6.9f, 5.05f, 8.0f), 0.85f, Wd, fl);
@@ -196,20 +204,20 @@ internal static class Musterhaus
         Prop(3.5f, fu + 1.6f, 0.75f, new Vector3(0.6f, 0.5f, 0.03f), "Bilderrahmen", Mat.Wood);
         Lit(5.6f, fu, 2.2f, new Vector3(0.5f, 0.04f, 0.4f), "Lumpen", Mat.Carpet);
         Lit(6.2f, fu, 3.1f, new Vector3(0.6f, 0.4f, 0.45f), "Kiste", Mat.Wood);
-        Prop(3.5f, fu + 2.3f, 2.5f, new Vector3(0.4f, 0.4f, 0.4f), "Lampe", Mat.Plaster);
+        Prop(3.5f, fu + 2.35f, 2.5f, new Vector3(0.42f, 0.22f, 0.42f), "Lampe", Mat.Steel); Lit(3.5f, fu + 2.57f, 2.5f, new Vector3(0.02f, 0.43f, 0.02f), "Lampenkabel", Mat.Steel);
 
         // Bad (vorn links oben): Wanne, WC, Waschtisch, Spiegel
         Prop(1.6f, fu, 9.2f, new Vector3(1.7f, 0.55f, 0.75f), "Badewanne", Mat.Plaster);
         Prop(3.8f, fu, 6.2f, new Vector3(0.4f, 0.45f, 0.6f), "WC", Mat.Plaster);
         Furn(p, "Kommode", R(0.65f, 5.8f, 1.2f, 6.7f), 0.85f, Wd, fu, "Waschtisch");
         Prop(0.68f, fu + 1.5f, 6.25f, new Vector3(0.03f, 0.6f, 0.5f), "Spiegel", Mat.Glass);
-        Prop(2.4f, fu + 2.3f, 7.5f, new Vector3(0.3f, 0.3f, 0.3f), "Lampe", Mat.Plaster);
+        Prop(2.4f, fu + 2.35f, 7.5f, new Vector3(0.42f, 0.22f, 0.42f), "Lampe", Mat.Steel); Lit(2.4f, fu + 2.57f, 7.5f, new Vector3(0.02f, 0.43f, 0.02f), "Lampenkabel", Mat.Steel);
 
         // Flur oben: Lampe; Schläfer (R28)
-        Prop(5.5f, fu + 2.3f, 7.8f, new Vector3(0.3f, 0.3f, 0.3f), "Lampe", Mat.Plaster);
+        Prop(5.5f, fu + 2.35f, 7.8f, new Vector3(0.42f, 0.22f, 0.42f), "Lampe", Mat.Steel); Lit(5.5f, fu + 2.57f, 7.8f, new Vector3(0.02f, 0.43f, 0.02f), "Lampenkabel", Mat.Steel);
         p.Sleepers.Add((new Vector3(X0 + 6.0f, fl, Z0 + 3.0f), ""));
         p.Sleepers.Add((new Vector3(X0 + 5.6f, fu, Z0 + 2.4f), ""));
-        p.ExtraCrates.Add((new Vector3(X0 + 6.2f, fl + 0.2f, Z0 + 9.4f), "haus"));
+        p.ExtraCrates.Add((new Vector3(X0 + 1.0f, fu, Z0 + 4.5f), "haus"));   // Truhe im Schlafzimmer (nicht vor der Haustür)
     }
 
     // ------------------------------------------------------------------ Grundstück (S1–S3, S11)
@@ -288,9 +296,6 @@ internal static class Musterhaus
         // Bewuchs-Anker: Hecke am Sockel vorn, Büsche an den Ecken, Efeu an der Westwand, Moos auf dem Vordach
         foreach (var (x, z, nx, nz) in new[] { (-0.5f, 2f, -1f, 0f), (W + 0.5f, 8f, 1f, 0f), (1f, D + 2.6f, 0f, 1f), (W - 0.5f, -0.6f, 0f, -1f) })
             p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), "busch_sockel"));
-        // Hofbäume (7D-Vorbild: alter Laubbaum vor dem Haus, einer im Garten)
-        p.Deko.Add((new Vector3(X0 + 10.0f, u.Ground(X0 + 10.0f, Z0 + 14.5f), Z0 + 14.5f), new Vector2(0, 1), "baum_laub"));
-        p.Deko.Add((new Vector3(X0 - 2.5f, u.Ground(X0 - 2.5f, Z0 - 4.0f), Z0 - 4.0f), new Vector2(0, 1), "baum_laub"));
         p.Deko.Add((new Vector3(X0 + 0.4f, u.Ground(X0 - 0.3f, Z0 + 2.2f), Z0 + 2.2f), new Vector2(-1, 0), "efeu_wand"));
         p.Deko.Add((new Vector3(X0 + 6.5f, u.Ground(X0 + 6.5f, Z0 - 0.3f), Z0 + 0.4f), new Vector2(0, -1), "efeu_wand"));
     }
