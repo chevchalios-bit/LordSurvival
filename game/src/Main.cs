@@ -148,7 +148,8 @@ public partial class Main : Node3D
         GetTree().AutoAcceptQuit = false;
         if (args.Contains("--smoke")) RunSmoke();
         if (args.Contains("--bilder")) RunBilder();
-        if (args.Contains("--pflichttest"))
+        if (args.Contains("--messlauf")) MessstreckeStart(args);
+        else if (args.Contains("--pflichttest"))
         {
             // automatischer Pflichttest mit Grafik: Qualität Hoch, Vollbild-Auflösung des Monitors, 60 s Messung, Ergebnis schreiben, beenden
             _autoQuit = true;
@@ -1814,6 +1815,7 @@ public partial class Main : Node3D
         _player.SetLook(yaw, pitch);
         _pop.Update(start, _clock.TotalHours, _rnd);
         if (stress) SetupStressTest();
+        else if (_messSzene != null) MessstreckeSetup();
 
         _realPlay = load?.Data?.RealPlaySeconds ?? 0;
         _sinceSave = 0;
@@ -2631,12 +2633,13 @@ public partial class Main : Node3D
         string sysTable = _sysBudget.ToTable();
         var s = FrameStats.Compute(_measure);
         string causes = _spikeCauses.Count == 0 ? "keine" : string.Join(", ", _spikeCauses.OrderByDescending(kv => kv.Value).Select(kv => $"{kv.Key} {kv.Value}"));
-        string head = $"{_measureName} · {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · Grafik {_hud.QualityOpt.GetItemText(_quality)} · " +
-                      $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · VSync {DisplayServer.WindowGetVsyncMode()} · {DisplayServer.WindowGetMode()} · Zombies aktiv {_sim.Active}, sichtbar {_zr.VisibleCount} · " +
+        string head = $"{_measureName} · {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · Grafik {_hud.QualityOpt.GetItemText(_quality)}{MessGrafikStufe()} · " +
+                      $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · VSync {DisplayServer.WindowGetVsyncMode()} · {DisplayServer.WindowGetMode()} · Zombies aktiv {_sim.Active} (Blutmond {MessBlutCount()}, ruhend {_sim.Resting}, nah {_sim.CountNear}, jagend {_sim.CountChasing}), sichtbar {_zr.VisibleCount} · Blutmondnacht {(_bm.ActiveDay >= 0 ? "aktiv" : "AUS")} · " +
                       $"GPU {RenderingServer.GetVideoAdapterName()} · CPU {OS.GetProcessorName()}";
         string file = Path.Combine(SaveRoot, "leistung", $"{_measureName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
         FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader);
-        _hud.Message($"Messlauf fertig: p99 {s.P99Ms:0.00} ms, 1-%-Low {s.OnePercentLowFps:0} FPS, Max {s.MaxMs:0.0} ms → {s.Verdict}. Datei: {file}", _now, 15);
+        // bei automatischen Läufen keine Meldung: sie läge sonst mitten in den Messbildern für Discord
+        if (!_autoQuit) _hud.Message($"Messlauf fertig: p99 {s.P99Ms:0.00} ms, 1-%-Low {s.OnePercentLowFps:0} FPS, Max {s.MaxMs:0.0} ms → {s.Verdict}. Datei: {file}", _now, 15);
         WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes + "\nBudget je System (docs/LEISTUNG.md):\n" + sysTable + alloc + "Datei: " + file + "\n\n", true);
         if (_autoQuit)
         {
@@ -2645,8 +2648,8 @@ public partial class Main : Node3D
             {
                 string res = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results"));
                 Directory.CreateDirectory(res);
-                File.WriteAllText(Path.Combine(res, $"pflichttest_{DateTime.Now:yyyyMMdd_HHmm}.md"),
-                    "# Pflichttest 600 Zombies (Kapitel 10c/10d)\n\n" + head + "\n\n```\n" + s.ToText() + "\n```\n\nUrsachen langsamer Bilder: " + causes + "\n\n" +
+                File.WriteAllText(Path.Combine(res, $"{(_messSzene == null ? "pflichttest" : "messlauf_" + _messSzene)}_{DateTime.Now:yyyyMMdd_HHmm}.md"),
+                    (_messSzene == null ? "# Pflichttest 600 Zombies (Kapitel 10c/10d)\n\n" : $"# Messstrecke {_messSzene} (Kapitel 10d, docs/LEISTUNG.md)\n\n") + head + "\n\n```\n" + s.ToText() + "\n```\n\nUrsachen langsamer Bilder: " + causes + "\n\n" +
                     $"Zombie-Sim Ø {_simMs:0.000} ms, Spitze {_simMsMax:0.00} ms · Draw Calls {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)} · Chunks {_terrain.LoadedChunks}\n" +
                     $"Physik: aktive Körper {Performance.GetMonitor(Performance.Monitor.Physics3DActiveObjects):0}, Kollisionspaare {Performance.GetMonitor(Performance.Monitor.Physics3DCollisionPairs):0}, Inseln {Performance.GetMonitor(Performance.Monitor.Physics3DIslandCount):0}, Knoten {Performance.GetMonitor(Performance.Monitor.ObjectNodeCount):0}, Objekte {Performance.GetMonitor(Performance.Monitor.ObjectCount):0}\n" +
                     $"Speicher: verwaltet {GC.GetTotalMemory(false) / 1048576.0:0} MB, Gen0/1/2 {GC.CollectionCount(0)}/{GC.CollectionCount(1)}/{GC.CollectionCount(2)}, statisch {Performance.GetMonitor(Performance.Monitor.MemoryStatic) / 1048576.0:0} MB\n\n" +
@@ -2654,7 +2657,7 @@ public partial class Main : Node3D
                 File.Copy(file, Path.Combine(res, Path.GetFileName(file)), true);
             }
             catch (Exception e) { GD.PushError(e.Message); }
-            GetTree().Quit(0);
+            MessBilderUndEnde(_messSzene == null ? "pflichttest" : "messlauf_" + _messSzene);
         }
     }
 
