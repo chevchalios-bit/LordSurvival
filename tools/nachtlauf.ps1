@@ -1,0 +1,58 @@
+﻿# Nachtlauf L11 (docs/LEISTUNG.md, docs/TESTWERKZEUGE.md): Bot spielt die Testwelt mehrere Spieltage inkl. Hordennacht,
+# misst FPS/p99/Ruckler je Spieltag und legt morgens tests\results\nachtlauf\<Datum>\NACHTLAUF.md + KURZ.txt ab.
+#   powershell -ExecutionPolicy Bypass -File tools\nachtlauf.ps1 [-Tage 3] [-Tagesminuten 20] [-Aktualisieren] [-Discord]
+# -Aktualisieren: vorher git pull (nur vorspulen) und dotnet build. -Discord: Kurzfassung als „[Nachtlauf – ungeprüft]“ an Discord.
+# Der Lauf nutzt einen eigenen Datenordner (_nachtlauf_daten), damit Lords Spielstände und „Weiterspielen“ unberührt bleiben.
+# Während des Laufs fragt dieses Skript NICHTS ab (keine Get-Process-Schleife: Messstörung LP-13), es wartet nur auf das Ende.
+param([int]$Tage = 3, [double]$Tagesminuten = 20, [switch]$Aktualisieren, [switch]$Discord)
+$ErrorActionPreference = 'Stop'
+$wurzel = Split-Path -Parent $PSScriptRoot
+Set-Location $wurzel
+$protokoll = Join-Path $wurzel 'tests\results\nachtlauf\nachtlauf_skript.log'
+New-Item -ItemType Directory -Force -Path (Split-Path $protokoll) | Out-Null
+function Log($t) { $z = "{0} {1}" -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $t; Add-Content -Path $protokoll -Value $z; Write-Output $z }
+
+$godot = Get-ChildItem -Path (Join-Path $wurzel 'tools\godot') -Recurse -Filter 'Godot_v4.7.2-stable_mono_win64_console.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+if (-not $godot) { $godot = Get-ChildItem -Path (Join-Path $wurzel 'tools\godot') -Recurse -Filter 'Godot_v4.7.2-stable_mono_win64.exe' -ErrorAction SilentlyContinue | Select-Object -First 1 }
+if (-not $godot) { Log 'FEHLER: Godot in tools\godot nicht gefunden.'; exit 1 }
+
+if ($Aktualisieren) {
+    Log 'git pull --ff-only ...'
+    & git pull --ff-only 2>&1 | ForEach-Object { Log $_ }
+    Log 'dotnet build ...'
+    Push-Location (Join-Path $wurzel 'game'); & dotnet build -c Debug 2>&1 | Select-Object -Last 3 | ForEach-Object { Log $_ }; Pop-Location
+}
+
+$daten = Join-Path $wurzel '_nachtlauf_daten'
+New-Item -ItemType Directory -Force -Path $daten | Out-Null
+$version = (& powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'aktualisieren_hilfe.ps1') -Version)
+$vorher = Get-ChildItem (Join-Path $wurzel 'tests\results\nachtlauf') -Directory -ErrorAction SilentlyContinue | ForEach-Object { $_.FullName }
+$grenzeMin = [int]($Tage * $Tagesminuten * 1.5 + 20)
+Log "Start Nachtlauf $version, $Tage Tage à $Tagesminuten min, Abbruch nach $grenzeMin min"
+$alt = $env:APPDATA; $env:APPDATA = $daten
+try {
+    $p = Start-Process -FilePath $godot.FullName -ArgumentList @('--path', "`"$(Join-Path $wurzel 'game')`"", '--', '--nachtlauf', '--tage', $Tage, '--tagesminuten', $Tagesminuten.ToString([Globalization.CultureInfo]::InvariantCulture)) -PassThru -WindowStyle Normal
+    $fertig = $p.WaitForExit($grenzeMin * 60 * 1000)
+    if (-not $fertig) { $p.Kill(); $code = 'HÄNGT (abgebrochen nach ' + $grenzeMin + ' min)' } else { $code = $p.ExitCode }
+} finally { $env:APPDATA = $alt }
+
+$ordner = Get-ChildItem (Join-Path $wurzel 'tests\results\nachtlauf') -Directory | Where-Object { $vorher -notcontains $_.FullName } | Sort-Object Name -Descending | Select-Object -First 1
+$bericht = if ($ordner) { Join-Path $ordner.FullName 'NACHTLAUF.md' } else { $null }
+$sauber = $bericht -and (Test-Path $bericht) -and (Select-String -Path $bericht -Pattern 'Stand: ENDE' -Quiet)
+$ergebnis = if ($code -eq 0 -and $sauber) { 'OK' } elseif ($code -eq 2 -and $sauber) { 'FEHLERBERICHTE' } else { 'ABSTURZ' }
+if ($ergebnis -eq 'ABSTURZ') {
+    $neueste = Get-ChildItem (Join-Path $wurzel 'fehlerberichte') -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 5 | ForEach-Object { '- ' + $_.Name }
+    $zusatz = "`n## ABSTURZ`n`nDas Spiel endete mit Code $code, bevor der Lauf fertig war. Neueste Fehlerberichte:`n" + ($neueste -join "`n") + "`n"
+    if ($bericht -and (Test-Path $bericht)) { Add-Content -Path $bericht -Value $zusatz -Encoding UTF8 }
+    else { $ordner = New-Item -ItemType Directory -Force -Path (Join-Path $wurzel ("tests\results\nachtlauf\{0}_absturz" -f (Get-Date -Format 'yyyy-MM-dd_HHmm'))); $bericht = Join-Path $ordner.FullName 'NACHTLAUF.md'; Set-Content -Path $bericht -Value ("# Nachtlauf $version`n" + $zusatz) -Encoding UTF8 }
+}
+
+# Kurzfassung (eine Zeile je Phase) für den Morgen und für Discord
+$phasen = if (Test-Path $bericht) { Select-String -Path $bericht -Pattern '^\| (tag\d+|hordennacht) \|' | ForEach-Object { $s = $_.Line.Split('|'); "{0}: Ø {1} FPS, p99 {2} ms, max {3} ms, {4}" -f $s[1].Trim(), $s[3].Trim(), $s[4].Trim(), $s[6].Trim(), $s[9].Trim() } } else { @() }
+$fehlerZeile = if (Test-Path $bericht) { (Select-String -Path $bericht -Pattern '^- Fehlerberichte:' | Select-Object -First 1).Line } else { '' }
+$botZeile = if (Test-Path $bericht) { (Select-String -Path $bericht -Pattern '^- Bot:' | Select-Object -First 1).Line } else { '' }
+$kurz = "[Nachtlauf – ungeprüft] $version, $(Get-Date -Format 'dd.MM. HH:mm'): $ergebnis`n" + ($phasen -join "`n") + "`n$fehlerZeile`n$botZeile"
+Set-Content -Path (Join-Path (Split-Path $bericht) 'KURZ.txt') -Value $kurz -Encoding UTF8
+Log "Ende: $ergebnis (Code $code), Bericht $bericht"
+if ($Discord) { & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'discord_text.ps1') -Text $kurz -Name 'LordSurvival Nachtlauf' | ForEach-Object { Log $_ } }
+exit 0

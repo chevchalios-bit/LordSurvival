@@ -521,6 +521,16 @@
    "standard": true,
    "vorbild": "7DtD BiomeProgression",
    "eingebaut": false
+  },
+  {
+   "schluessel": "debug_menue",
+   "name": "Debug-Menü (F10) und Fehlerbericht (F12)",
+   "kategorie": "Allgemein",
+   "typ": "schalter",
+   "standard": true,
+   "vorbild": "7DtD Debug-Menü/Creative-Menü (nur für Tests)",
+   "eingebaut": false,
+   "hinweis": "Standard AN, solange das Grundgerüst entsteht (Lord 8.12.). Heute über die Projekteinstellung lordsurvival/debug/menue (project.godot) abschaltbar; für ein Release auf AUS stellen. Automatische Fehlerberichte laufen unabhängig davon (aus nur mit LS_FEHLERBERICHTE=aus)."
   }
  ],
  "grafik": {
