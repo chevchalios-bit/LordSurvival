@@ -128,6 +128,14 @@ public sealed class SaveSystem
     public static readonly string[] Profiles = { "UL", "Vanilla" };
     public static readonly string[] PlayableProfiles = { "UL" };
 
+    /// <summary>Zustand aus Format ≤ 3 anteilig auf den neuen Höchstwert umrechnen (Haltbarkeit nach Vorbild). Ohne alten Höchstwert oder ohne HpLegacy unverändert.</summary>
+    public static float LegacyHp(float hp, float oldMax, float newMax, bool legacy) => !legacy || oldMax <= 0f || newMax <= 0f ? hp : MathF.Min(newMax, hp / oldMax * newMax);
+    /// <summary>Weltbauteil (PieceHp): alter Höchstwert nach Werkstoff.</summary>
+    public static float LegacyPieceHp(float hp, Mat m, float maxHp, bool legacy) => LegacyHp(hp, Structure.OldHpFor(m), maxHp, legacy);
+    /// <summary>Objekt (InteractHp): alter Höchstwert nach Art; Bunkertür hatte 1.200.</summary>
+    public static float LegacyInteractHp(float hp, IKind k, bool bunkerDoor, float maxHp, bool legacy)
+        => LegacyHp(hp, bunkerDoor ? BunkerFactory.OldBunkerDoorHp : InteractWorld.OldHpFor(k), maxHp, legacy);
+
     /// <summary>Geprüfte Migration älterer Stände auf das aktuelle Format. Gibt eine Liste der Änderungen zurück, null bei Fehler.</summary>
     public static List<string> Migrate(SaveData d, out string error)
     {

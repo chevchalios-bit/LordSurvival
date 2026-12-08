@@ -1995,6 +1995,18 @@ public static partial class TestRunner
         if (notes == null || err != null || d.FormatVersion != 4 || !d.HpLegacy) problems.Add($"Migration v3 → v4: {err}");
         if (MathF.Abs(d.Builds[0].Hp - 300f) > 0.5f || MathF.Abs(d.Builds[1].Hp - 5000f) > 0.5f || MathF.Abs(d.Builds[2].Hp - 5250f) > 0.5f)
             problems.Add($"Anteile nicht erhalten: {d.Builds[0].Hp:0}/{d.Builds[1].Hp:0}/{d.Builds[2].Hp:0}");
+        // Umrechnung beim Anwenden (Code-QS P1): Weltbauteil Ziegel, Holztür, Bunkertür je 60 %/100 %/25 %; ohne HpLegacy unverändert; alter Höchstwert 0 → unverändert (P2)
+        foreach (float f in new[] { 0.6f, 1f, 0.25f })
+        {
+            float brick = SaveSystem.LegacyPieceHp(Structure.OldHpFor(Mat.Brick) * f, Mat.Brick, Structure.HpFor(Mat.Brick), true);
+            float door = SaveSystem.LegacyInteractHp(InteractWorld.OldHpFor(IKind.Door) * f, IKind.Door, false, InteractWorld.HpFor(IKind.Door), true);
+            float bunker = SaveSystem.LegacyInteractHp(BunkerFactory.OldBunkerDoorHp * f, IKind.Door, true, BunkerFactory.BunkerDoorHp, true);
+            if (MathF.Abs(brick - Structure.HpFor(Mat.Brick) * f) > 0.5f || MathF.Abs(door - InteractWorld.HpFor(IKind.Door) * f) > 0.5f || MathF.Abs(bunker - BunkerFactory.BunkerDoorHp * f) > 0.5f)
+                problems.Add($"Anwenden {f:P0}: Ziegel {brick:0}, Holztür {door:0}, Bunkertür {bunker:0}");
+        }
+        if (SaveSystem.LegacyPieceHp(123f, Mat.Brick, Structure.HpFor(Mat.Brick), false) != 123f || SaveSystem.LegacyInteractHp(77f, IKind.Door, true, BunkerFactory.BunkerDoorHp, false) != 77f)
+            problems.Add("ohne HpLegacy verändert");
+        if (SaveSystem.LegacyInteractHp(5f, IKind.Switch, false, 100f, true) != 5f || SaveSystem.LegacyHp(5f, 0f, 100f, true) != 5f) problems.Add("alter Höchstwert 0 nicht abgefangen");
         var d4 = new SaveData { Profile = "UL", Seed = "X" };
         if (SaveSystem.Migrate(d4, out _) is not { Count: 0 } || d4.HpLegacy) problems.Add("neuer Stand wird umgerechnet");
         Check("Haltbarkeit und Blockschaden nach Vorbild (Lord 8.12.): Baustoffe, Öffnungsblöcke, Weltbauteile, Objekte, Zeiten bis zum Bruch ±20 %, alte Stände anteilig", problems.Count == 0,
