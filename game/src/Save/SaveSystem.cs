@@ -55,7 +55,7 @@ public sealed class SaveData
     public double NextWeatherHours;
     public float PX, PY, PZ, Yaw, Pitch;
     public float Health, Stamina, Food, Water;
-    public List<(int type, float rem, int stacks, string src)> Effects = new();
+    public List<(int type, float rem, int stacks, string src, float level)> Effects = new();   // level: Infektionsfortschritt (Code-QS 8.12. P1-2), alte Stände ohne Feld = 0
     public Dictionary<string, int> Inventory = new();
     public Dictionary<string, List<float[]>> Durables;   // Werkzeuge/Waffen: je Stück [Qualität, Zustand]
     public Dictionary<string, int> Rounds;   // Patronen im Magazin je Schusswaffe (W1 Makarov, Player.Rounds)
