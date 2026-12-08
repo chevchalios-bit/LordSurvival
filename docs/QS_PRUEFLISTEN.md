@@ -171,6 +171,8 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
 
 - G-Wirkung (8.12., nach Makarov ohne Schaden): Jede Waffe und jedes Werkzeug braucht einen Wirkungstest über den echten Spielweg (Eingabe → Treffer → Hp sinkt → Kill bei genug Treffern; Fernkampf und Nahkampf). Gilt auch für neue Gegner, Fallen und Geschütze. Ohne diesen Test keine ENDFREIGABE; Trefferreaktion allein zählt nicht.
 
+- G-Rauch (8.12.): Rauchtest-Ausgaben mit FEHLT, FEHLER, FAIL oder Ausnahme gelten als rot; der Rauchtest muss sie selbst als Fehlschlag werten (kein Lesen per Auge). Anlass: „Schlafplatz FEHLT“ seit B41-7 unbemerkt.
+
 ## H. Audio (Klang, Musik)
 - [ ] Lizenz: Paket, Verkäufer, Fab-Link und Lizenz in LIZENZEN.md. Keine KI-Stimmen ohne Rechte, keine Markennamen in Sprachaufnahmen.
 - [ ] Technische Tabelle je Datei (ffprobe plus ffmpeg ebur128): Abtastrate, Kanäle, Länge, integrierte Lautheit (LUFS), True Peak. Peak höchstens −1 dBTP, kein Clipping.
