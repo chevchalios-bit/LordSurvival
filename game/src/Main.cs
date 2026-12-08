@@ -3326,12 +3326,15 @@ public partial class Main : Node3D
     }
 
     /// <summary>Eigenes Bauteil unter dem Fadenkreuz (Index in BaseBuilder.Recs) oder -1.</summary>
-    private int LookBuildRec()
+    private int LookBuildRec() => LookBuildRec(out _);
+
+    private int LookBuildRec(out int pid)
     {
+        pid = -1;
         var r = RayFromCam(5f);
         if (r.Count == 0 || r["collider"].AsGodotObject() is not StaticBody3D body || !body.HasMeta("structure")) return -1;
         if (body.GetMeta("structure").AsInt32() != _build.St.Id) return -1;
-        int pid = _build.St.PieceFromHit(r);
+        pid = _build.St.PieceFromHit(r);
         return pid < 0 ? -1 : _build.RecOfPiece(pid);
     }
 
@@ -3434,9 +3437,9 @@ public partial class Main : Node3D
     /// <summary>M2-27h: E auf eine eigene Tür, Luke oder ein Tor öffnet/schließt (nur bei Interaktion gerechnet).</summary>
     private bool ToggleOwnDoor()
     {
-        int li = LookBuildRec();
+        int li = LookBuildRec(out int hitPiece);
         if (li < 0 || _build.Recs[li].Door == null) return false;
-        var e = _build.ToggleDoor(li);
+        var e = _build.ToggleDoor(li, hitPiece);
         _hud.Message(e ?? (_build.Recs[li].Open ? "Geöffnet." : "Geschlossen."), _now, 1.5f);
         if (e == null) _player.Noise(6f, 0.3f);
         return true;
