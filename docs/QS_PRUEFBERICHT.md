@@ -16,7 +16,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
 ## Offen (Stand 8.12. 10:00 Berlin)
-**main 67043e3b** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7, #40 cb8b6828, #42 3deb3d6b, #36 28409fb0, LP-11 7d4522a7).
+**main 09d5ef07** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7, #40 cb8b6828, #42 3deb3d6b, #36 28409fb0, LP-11 7d4522a7, Magazinstand 53079351, cd74d865, 74dc432b, #43 8470d754, #44 ad405fe8 Squash, B42-8).
 
 - PR #8 (bee9eb48) und #41 (e3b7bfb7) ENDFREI 8.12. 11:45, Reihenfolge #8 → #41; #36/35cb6836 danach.
 - PR #37 (63b1a7db) ENDFREI 8.12. 11:33; Auflage GameDesignTest R-Z1–R-Z3.
@@ -69,3 +69,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 13:05 Berlin: Bau/Welt R48: TA Ziegel-Shader R6 fachlich FREI; Bruchgeometrie (Spiel, R44) GESPERRT (facettierte Schollen, schwebende Lappen S4) – deckt sich mit Ober-QS P1-1/P1-2. P2 Bild „nah“ aus ~9 m, Fugenkarte 90 %.
 - 8.12. 14:05 Berlin: Bau/Welt R49: TA R5 Holz fachlich FREI (P2 Lochränder, frisches Holz flach); Beton GESPERRT (P1 flache Tarnflecken ohne Tiefe). Entscheidung Ober-QS: Oberflächenausbrüche Beton per Fracture beim Spiel-Thread, BOARD nach Grundgerüst (mit R6-Ziegel-P1). Zerstörung gesamt erst endfrei, wenn alle drei Baustoffe frei. #18 R4: nur QS_CHECK, Bilder fehlen.
 - 8.12. 14:08 Berlin: Lokale Kette bis c7232dc4 vorab geprüft (dd9f95d1/53079351, 6a2d2d3b/cd74d865, af256019/74dc432b, ac3a5e1b/8470d754 je merge-tree OK; c7232dc4 Squash-Baum = merge-tree(ac3a5e1b, ad405fe8) OK). ENDFREIGABE BOARD B42-8 genau 09d5ef07 (nur docs/BOARD.md, Endoptik-P1 nach Grundgerüst).
+- 8.12. 14:21 Berlin: main 09d5ef07 (Fast-Forward von 67043e3b) = genau die vorab geprüfte Kette dd9f95d1 → c7232dc4 → 09d5ef07, OK.
