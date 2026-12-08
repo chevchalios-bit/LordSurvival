@@ -162,13 +162,13 @@ public static class BuildingFactory
     /// Beutekiste auf den Stellplatz (pos = Mitte des alten 0,8-m-Kastens, also Boden + 0,4 m). Zustand nach POI (CrateModels.LookFor);
     /// room/blocked: Raumfläche und Möbel, damit Deckel und lose Bretter im Raum bleiben (ohne room: geschlossene Kiste, z. B. Bunker).
     /// </summary>
-    public static void AddCrate(Node parent, List<ContainerInfo> containers, WorldGen w, Vector3 pos, string table, bool ruined = false, bool heavy = false, Rect2 room = default, IEnumerable<Rect2> blocked = null, int placeTier = 0)
+    public static void AddCrate(Node parent, List<ContainerInfo> containers, WorldGen w, Vector3 pos, string table, bool ruined = false, bool heavy = false, Rect2 room = default, IEnumerable<Rect2> blocked = null, int placeTier = 0, List<(CrateLook look, Transform3D t)> batch = null)
     {
         var info = new ContainerInfo { Id = containers.Count, PlaceTier = placeTier, Table = table, Pos = pos, Seed = Rng.Mix(w.SeedHash, (ulong)containers.Count + 5000), State = ruined ? Actors.LootState.Zerstoert : room.Size.X > 0 ? Actors.LootState.GutErhalten : Actors.LootState.Normal };   // R-L3: Bunker (ohne Raum) bleiben Normal
         containers.Add(info);
         var (look, yaw) = CrateModels.Place(CrateModels.LookFor(ruined, heavy, info.Seed), new Vector2(pos.X, pos.Z), room, blocked, info.Seed);
         info.Look = look; info.Yaw = yaw; info.Room = room;
-        var crate = CrateModels.Build(pos - new Vector3(0, 0.4f, 0), look, yaw);
+        var crate = CrateModels.Build(pos - new Vector3(0, 0.4f, 0), look, yaw, batch);
         crate.SetMeta("container", info.Id);
         parent.AddChild(crate);
     }
