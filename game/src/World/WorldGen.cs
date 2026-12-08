@@ -829,7 +829,39 @@ public sealed partial class WorldGen
                 }
             // Zufahrt vor dem Garagentor bündig mit dem Garagenboden (Ober-QS R4c: Betonkante höchstens Bordsteinhöhe 0,20 m)
             if (blocky && b.GarageSide >= 0 && b.GarageRect.Size != Vector2.Zero) PadApron(b);
+            // Nachtrag R (Lord 8.12. 20:26): vor jeder Tür Gelände anschütten, damit die Treppe auf dem Boden ankommt
+            if (blocky) foreach (var o in b.Openings.Where(o => o.Door)) PadDoor(b, o);
         }
+    }
+
+    private void PadDoor(Building b, Opening o)
+    {
+        var plot = b.Plot;
+        // Fläche 2 m breit, 3 m tief vor der Tür, außerhalb von Veranda/Anbau
+        var c = o.Pos + o.Out * 0.5f;
+        while (plot.Grow(-0.01f).HasPoint(c)) c += o.Out;
+        var e = c + o.Out * 3f;
+        var perp = new Vector2(-o.Out.Y, o.Out.X);
+        var a0 = c - perp; var a1 = e + perp;
+        var ap = new Rect2(MathF.Min(a0.X, a1.X), MathF.Min(a0.Y, a1.Y), MathF.Abs(a1.X - a0.X), MathF.Abs(a1.Y - a0.Y));
+        float pad = b.BaseY - 0.5f;
+        const float mg = 10f;
+        int i0 = Math.Max(0, (int)MathF.Floor((ap.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((ap.End.X + mg + Half) / Cell));
+        int j0 = Math.Max(0, (int)MathF.Floor((ap.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((ap.End.Y + mg + Half) / Cell));
+        for (int j = j0; j <= j1; j++)
+            for (int i = i0; i <= i1; i++)
+            {
+                float x = -Half + i * Cell, z = -Half + j * Cell;
+                if (plot.HasPoint(new Vector2(x, z))) continue;
+                float dx = MathF.Max(0, MathF.Max(ap.Position.X - x, x - ap.End.X)), dz = MathF.Max(0, MathF.Max(ap.Position.Y - z, z - ap.End.Y));
+                float d = MathF.Sqrt(dx * dx + dz * dz);
+                float run = d * 0.5f;
+                int k = j * N + i;
+                if (_h[k] >= pad - run) continue;                   // nur anschütten
+                float nh = pad - run;   // Steilkante: Anschüttung so hoch wie nötig (Böschung 1:2 bis 10 m), Lord: „am Hang Gelände anpassen“
+                if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
+                _h[k] = nh;
+            }
     }
 
     private void PadApron(Building b)

@@ -2012,6 +2012,7 @@ public static partial class TestRunner
         var missing = new[] { "r_0_8_vm", "r_0_7_vm", "gwf_4_m", "wv_em_4", "dp_0_8_2", "q_r8_r8_m2", "dpu_2", "dpz_2", "q_r8_r4_r2", "trf_2_4", "trf_2_0", "q_r4_m2_m2", "sf_k_m", "wv_t_4", "q_r8_r4_m2", "gl_5_8_m", "q_r8_r8_r5", "q_r8_r5_r5" }.Where(k => Blocks.Find(k) < 0).ToList();
         if (missing.Count > 0) { Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", false, "Katalogformen fehlen: " + string.Join(", ", missing)); return; }
         var slabKinds = new Dictionary<string, int>(); int slabs = 0, houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, garages = 0, tables = 0, wohnIntakt = 0;
+        float stairDrop = 0, stairGap = 0; int stairBad = 0; var stairList = new List<(float, string)>();
         foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
@@ -2030,6 +2031,10 @@ public static partial class TestRunner
                     if (MathF.Abs(b.GroundY - MathF.Round(b.GroundY)) > 0.001f) problems.Add($"{id}: Boden nicht im Raster ({b.GroundY})");
                     if (b.State == PoiState.Intakt && (p.Dropped > 0 || p.Removed > 0)) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}{d.c}"))}; Yg {p.Yg}, Bunker {bunker?.Entrance}, flach {p.Flat}, quer {p.RidgeAcross}, {p.X0},{p.Z0}–{p.X1},{p.Z1}; Nachbarn {string.Join(" ", p.DroppedCells.Take(1).SelectMany(d => new[] { (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0) }.Select(o => p.Cells.TryGetValue((d.c.x + o.Item1, d.c.y + o.Item2, d.c.z + o.Item3), out var nc) ? $"{nc.Part}/{nc.Shape}" : "-")))}), {p.Removed} entfernt");
                     if (b.State != PoiState.Intakt && p.Removed == 0) problems.Add($"{id}: Zustand ohne Wirkung");
+                    // Nachtrag R (Lord 8.12. 20:26): Treppe reicht bis auf den Boden (Laufende ≤ 0,55 m = eine Stufe, Spalt unter Stufen ≤ 2 cm)
+                    var (stDrop, stGap) = PoiBlocks.StairCheck(w, p);
+                    stairDrop = MathF.Max(stairDrop, stDrop); stairGap = MathF.Max(stairGap, stGap);
+                    if (stDrop > 0.7f || stGap > 0.02f) { stairBad++; stairList.Add((MathF.Max(stDrop, stGap), $"{id}: Treppe endet über dem Boden (Ende {stDrop:0.00} m, Spalt {stGap:0.00} m, Yg {p.Yg}, Tür {b.DoorSide}, {p.X0},{p.Z0}, Stufen {string.Join(" ", p.Cells.Where(kv => kv.Value.Shape == PoiBlocks.StepHigh).Take(6).Select(kv => kv.Key))})")); }
                     var slab = PoiBlocks.FreeSlabEdges(w, p);
                     if (slab.Count > 0) { slabs++; foreach (var sl in slab) slabKinds[System.Text.RegularExpressions.Regex.Replace(sl, @" bei .*", "")] = slabKinds.GetValueOrDefault(System.Text.RegularExpressions.Regex.Replace(sl, @" bei .*", "")) + 1; if (slabs <= 3) problems.Add($"{id}: freie Plattenkante ({slab.Count}×, z. B. {slab[0]})"); }
                     // Boden: Fundament unter jeder Innenzelle (außer Bunkeröffnung)
@@ -2169,12 +2174,14 @@ public static partial class TestRunner
                 if (b.Kind == BuildingKind.GasStation && !(b.Furniture.Any(f => f.Name == "Regal") && b.Furniture.Any(f => f.Name == "Theke"))) problems.Add($"{seed}: Tankstelle ohne Regal/Theke ({string.Join(",", b.Furniture.Select(f => f.Name))}, {b.Size.X:0}×{b.Size.Y:0})");
             }
         }
+        foreach (var t in stairList.OrderByDescending(t => t.Item1).Take(3)) problems.Add(t.Item2);
+        if (stairBad > 0) problems.Add($"Treppen enden über dem Boden in {stairBad} Gebäuden (Ende max. {stairDrop:0.00} m, Spalt max. {stairGap:0.00} m)");
         if (slabs > 0) problems.Add($"freie Betonkanten in {slabs} Gebäuden: {string.Join(", ", slabKinds.Select(kv => kv.Key + " ×" + kv.Value))}");
         if (wohn > 0 && (porches < wohn * 0.3f || annexes < wohn * 0.05f || garages < wohn * 0.05f || garages > wohn * 0.6f || chimneys < wohn * 0.9f)) problems.Add($"Gliederung zu selten: {wohn} gut erhaltene Wohnhäuser, {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine");
         if (wohnIntakt > 0 && tables < wohnIntakt * 0.8f) problems.Add($"Esstisch zu selten: {tables} von {wohnIntakt} gut erhaltenen Wohnhäusern");
         string dist = string.Join(", ", seen.OrderBy(k => k.Key.Item1).ThenBy(k => k.Key.Item2).Select(k => $"{k.Key.Item1} {k.Key.Item2} {k.Value}"));
         Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", problems.Count == 0,
-            problems.Count == 0 ? $"{houses} Gebäude, Ø {cells / Math.Max(1, houses)} Blöcke (max. {maxCells}); gut erhaltene Wohnhäuser {wohn}: {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine, Tisch {tables}/{wohnIntakt}; {dist}" : string.Join("; ", problems.Take(12)));
+            problems.Count == 0 ? $"{houses} Gebäude, Ø {cells / Math.Max(1, houses)} Blöcke (max. {maxCells}); gut erhaltene Wohnhäuser {wohn}: {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine, Tisch {tables}/{wohnIntakt}; Treppen: Laufende max. {stairDrop:0.00} m, Spalt max. {stairGap:0.00} m; {dist}" : string.Join("; ", problems.Take(12)));
     }
 
     private static void BlockLimitTest()

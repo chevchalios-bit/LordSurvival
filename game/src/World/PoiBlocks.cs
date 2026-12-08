@@ -260,7 +260,9 @@ public static partial class PoiBlocks
                 int bottom = Math.Clamp((int)MathF.Floor(hmin) - 1, p.Yg - 7, p.Yg - 1);
                 bool inside = x > x0 && x < x1 && z > z0 && z < z1;
                 // oberste Lage innen = Fußboden (Wohnhaus/Hütte Holzdielen), sonst Beton
-                for (int y = bottom; y <= p.Yg - 1; y++) Put(p, x, y, z, BShape.Block, inside && y == p.Yg - 1 ? floor : m, 0, Part.Fundament);
+                // Nachtrag R: sichtbarer Sockel außen gemauert (am Hang keine Betonwand)
+                var edge = !inside && m == BMat.Beton && w.Cfg.AtLeast("ls-gen-3.0") ? PlinthMat : m;
+                for (int y = bottom; y <= p.Yg - 1; y++) Put(p, x, y, z, BShape.Block, inside && y == p.Yg - 1 ? floor : inside ? m : edge, 0, Part.Fundament);
                 p.Ground.Add((x, bottom, z));
             }
     }
@@ -380,10 +382,36 @@ public static partial class PoiBlocks
 
     internal static void StepsAt(WorldGen w, Plan p, (int x, int z) d, (int x, int z) o, BMat m, int skip, BMat? found = null)
     {
-        int rot = RiseRot(-o.x, -o.z);   // Treppe steigt zur Tür hin
-        for (int k = 0; k < 4; k++)
+        // Nachtrag R (Lord 8.12. 20:26/20:27): Treppe reicht bis auf den Boden, liegt an, Unterbau gemauert bis ins Gelände.
+        // Bis 2 Zellen (1 m) gerade aus der Tür; tiefer: gemauertes Podest vor der Tür und Lauf an der Wand entlang (steht nicht ab).
+        BMat under = found is BMat fm && fm != BMat.Beton ? fm : PlinthMat;
+        float Ground(int x, int z) => PreviewPlinth is float pp ? p.Yg - pp
+            : MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
+        int fx = d.x + o.x * (1 + skip), fz = d.z + o.z * (1 + skip);
+        bool turn = p.Yg - Ground(fx, fz) > 1.15f && !p.Cells.ContainsKey((fx, p.Yg - 1, fz));
+        if (!turn)
         {
-            int x = d.x + o.x * (k + 1 + skip), z = d.z + o.z * (k + 1 + skip);
+            Run(w, p, (fx, fz), o, m, under, 0, 12);
+            return;
+        }
+        // Podest (eine Zelle, gemauert, Oberkante Fußboden), dann Lauf seitlich entlang der Fassade zur tieferen Seite
+        Put(p, fx, p.Yg - 1, fz, BShape.Block, under, 0, Part.Fundament);
+        Column(w, p, fx, p.Yg - 1, fz, under, 16);
+        var sides = new[] { (o.z, -o.x), (-o.z, o.x) }
+            .Where(q => !p.Cells.ContainsKey((fx + q.Item1, p.Yg - 1, fz + q.Item2)))
+            .OrderBy(q => Ground(fx + q.Item1 * 3, fz + q.Item2 * 3)).ToList();
+        if (sides.Count == 0) return;
+        var qd = sides[0];
+        Run(w, p, (fx + qd.Item1, fz + qd.Item2), qd, m, under, 0, 12);
+    }
+
+    /// <summary>Treppenlauf ab Zelle s in Richtung o (steigt zurück zu s − o), je Zelle 0,5 m, bis die Stufe im Gelände ankommt; Unterbau bis ins Gelände.</summary>
+    static void Run(WorldGen w, Plan p, (int x, int z) s, (int x, int z) o, BMat m, BMat under, int k0, int max)
+    {
+        int rot = RiseRot(-o.x, -o.z);
+        for (int k = k0; k < max; k++)
+        {
+            int x = s.x + o.x * k, z = s.z + o.z * k;
             float hmin = MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
             float ground = PreviewPlinth is float pp ? p.Yg - pp : hmin;
             float top = p.Yg - 0.5f * k;
@@ -391,18 +419,40 @@ public static partial class PoiBlocks
             int y = p.Yg - 1 - k / 2;
             if (p.Cells.ContainsKey((x, y, z))) break;
             Put(p, x, y, z, k % 2 == 0 ? StepHigh : StepLow, m, rot, Part.Fundament);
-            Column(w, p, x, y, z, found ?? m);
+            Column(w, p, x, y, z, under, 16);
         }
+    }
+
+    /// <summary>Test Nachtrag R: größter Abstand zwischen unterster Stufe (Oberkante) und Gelände dahinter sowie größter Spalt unter Stufen (m).</summary>
+    public static (float endDrop, float gap) StairCheck(WorldGen w, Plan p)
+    {
+        float endDrop = 0, gap = 0;
+        var steps = p.Cells.Where(kv => kv.Value.Shape == StepHigh || kv.Value.Shape == StepLow).ToList();
+        foreach (var (c, cell) in steps)
+        {
+            float hmin = MathF.Min(MathF.Min(w.Height(c.x, c.z), w.Height(c.x + 1, c.z)), MathF.Min(w.Height(c.x, c.z + 1), w.Height(c.x + 1, c.z + 1)));
+            // Unterbau: unterste Zelle der Säule unter der Stufe
+            int y = c.y - 1; while (p.Cells.ContainsKey((c.x, y, c.z))) y--;
+            gap = MathF.Max(gap, (y + 1) - hmin);
+            // Laufende: Nachbar in Laufrichtung (weg vom Haus) ohne Stufe → Oberkante dieser Stufe über Gelände dort
+            var dir = (cell.Rot & 3) switch { 0 => (0, -1), 1 => (1, 0), 2 => (0, 1), _ => (-1, 0) };   // fällt entgegen der Steigrichtung
+            var n = (c.x + dir.Item1, c.z + dir.Item2);
+            if (steps.Any(t => t.Key.x == n.Item1 && t.Key.z == n.Item2)) continue;
+            float top = c.y + (cell.Shape == StepHigh ? 1f : 0.5f);
+            float hn = MathF.Min(MathF.Min(w.Height(n.Item1, n.Item2), w.Height(n.Item1 + 1, n.Item2)), MathF.Min(w.Height(n.Item1, n.Item2 + 1), w.Height(n.Item1 + 1, n.Item2 + 1)));
+            endDrop = MathF.Max(endDrop, top - hn);
+        }
+        return (endDrop, gap);
     }
 
     /// <summary>Drehung für Schräge, Dachplatte, Treppe: steigt bei 0 nach +z, 1 nach −x, 2 nach −z, 3 nach +x.</summary>
     internal static int RiseRot(int dx, int dz) => dz > 0 ? 0 : dx < 0 ? 1 : dz < 0 ? 2 : 3;
 
     /// <summary>Fundament unter einer Zelle bis ins Gelände (Oberkante = Unterkante von y).</summary>
-    internal static void Column(WorldGen w, Plan p, int x, int y, int z, BMat m)
+    internal static void Column(WorldGen w, Plan p, int x, int y, int z, BMat m, int depth = 6)
     {
         float hmin = MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
-        int bottom = Math.Clamp((int)MathF.Floor(hmin) - 1, y - 6, y);
+        int bottom = Math.Clamp((int)MathF.Floor(hmin) - 1, y - depth, y);
         for (int yy = bottom; yy < y; yy++) Put(p, x, yy, z, BShape.Block, m, 0, Part.Fundament);
         p.Ground.Add((x, bottom, z));
     }
