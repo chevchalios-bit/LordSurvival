@@ -1,11 +1,11 @@
 # Roadmap LordSurvival
 
-**Stand:** 07.12.2026, 09:45 Uhr · main = M2-0.41.0-cp + Trefferreaktion, Beute als Daten, Leistungsmessung; 0.42 auf Branch claude/spiel-0.42  
+**Stand:** 08.12.2026, 07:10 Uhr (Grundgerüst zuerst, Lord 7.12.) · main = M2-0.41.0-cp + Trefferreaktion, Beute als Daten, Leistungsmessung; 0.42 auf Branch claude/spiel-0.42  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
 
-Lords Reihenfolge (7.12.): 1. Welt und POIs, 2. Zombies und Spieler, 3. Herstellen und Überleben. Bis Weihnachten: Buchenwald mit neuem Look, Dörfer mit Häusern, Höfen und ersten Läden aus Blöcken in drei Zuständen, Tote als Ragdoll, sichtbarer Spielerkörper und neuer Nahkampf, am PC gemessen. Januar: Städte, Untertage, Active Ragdoll. Februar: Herstellen und Überleben. Schusswaffen und Fahrzeuge kommen danach.
+Zuerst nur das Grundgerüst, die spielbare Grundschleife (Lord 7.12.): Welt mit einfachen Häusern zum Plündern, Spieler mit Laufen, Nahkampf, einer Schusswaffe, Inventar und Gürtel, Zombies mit Hordennacht, Beute, Craften und Blockbau, Hunger, Durst, Tod und Neustart, Speichern und flüssige Leistung. Bis das steht, pausieren Endgrafik, Gore-Feinschliff, Zerstörungsoptik, Sound, weitere Gebäudearten, Waffenvielfalt und die QS-Bildrunden. Danach gilt Lords Reihenfolge: Welt und POIs, Zombies und Spieler, Herstellen und Überleben.
 
 Die Kennungen R1–R25 gelten nur hier; die Aufgaben dahinter stehen mit Board-Nummern in `docs/BOARD.md`. Sicherheit: **sicher** = läuft schon und hängt an nichts Offenem, **wahrscheinlich** = hängt an QS-Runden oder einem anderen Thread, **wackelig** = hängt an mehreren Unbekannten (Assets, PC-Messung, Vorgänger).
 
@@ -13,49 +13,54 @@ Die Kennungen R1–R25 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 
 | Prio | Gewerk | Abschnitt | Von | Bis | Sicherheit |
 |---|---|---|---|---|---|
-| – | Stand & PC | R1 0.42 + PR-Stau | 7.12. | 10.12. | sicher |
-| – | Stand & PC | R2 PC-Messung (L1 bestanden), Begehung | 7.12. | 13.12. | wahrscheinlich |
+| – | Grundgerüst | G1 Welt, Häuser plündern | 7.12. | 9.12. | sicher |
+| – | Grundgerüst | G2 Spieler + eine Schusswaffe | 8.12. | 12.12. | wahrscheinlich |
+| – | Grundgerüst | G3 Zombies, Hordennacht | 8.12. | 11.12. | sicher |
+| – | Grundgerüst | G4 Beute, Craften, Blockbau | 7.12. | 9.12. | sicher |
+| – | Grundgerüst | G5 Überleben, Tod, Neustart | 7.12. | 9.12. | sicher |
+| – | Grundgerüst | G6 Speichern, Leistung, PC-Abnahme | 9.12. | 14.12. | wahrscheinlich |
+| – | Stand & PC | R1 0.42 Fehler, nötige PRs | 7.12. | 11.12. | sicher |
 | – | Stand & PC | R2b Weihnachtsstand messen | 21.12. | 23.12. | wahrscheinlich |
 | – | Stand & PC | R2c Abnahme vor M3 | 22.2.2027 | 28.2.2027 | wahrscheinlich |
-| 1 | POIs aus Blöcken | R8 Hütte, Wohnhaus, Tankstelle | 7.12. | 12.12. | sicher |
-| 1 | POIs aus Blöcken | R9 Hof, Scheune, Schuppen | 12.12. | 21.12. | wahrscheinlich |
-| 1 | POIs aus Blöcken | R10 Laden, Supermarkt, Werkstatt | 17.12. | 30.12. | wahrscheinlich |
-| 1 | POIs aus Blöcken | R11 Feuerwache, Kirche, Schule, Büro | 28.12. | 10.1.2027 | wahrscheinlich |
-| 1 | POIs aus Blöcken | R12 Stadt + Biom-POIs | 11.1.2027 | 31.1.2027 | wackelig |
-| 1 | Welt | R13 W3 Dörfer | 14.12. | 23.12. | wahrscheinlich |
-| 1 | Welt | R13b W3 Städte, Stadtbild | 11.1.2027 | 31.1.2027 | wahrscheinlich |
-| 1 | Welt | R14 W5 Stürme | 28.12. | 10.1.2027 | wahrscheinlich |
-| 1 | Welt | R15 W6 Beute je Biom | 11.1.2027 | 24.1.2027 | wahrscheinlich |
-| 1 | Welt | R16 W7 Untertage | 18.1.2027 | 14.2.2027 | wackelig |
-| 1 | Look der Welt | R3 Boden + Licht | 7.12. | 13.12. | sicher |
-| 1 | Look der Welt | R4 Himmel, Wetter, Nebel | 12.12. | 20.12. | wahrscheinlich |
-| 1 | Look der Welt | R5 Echte Buchen | 14.12. | 22.12. | wackelig |
-| 1 | Look der Welt | R6 Farbe | 18.12. | 23.12. | wahrscheinlich |
-| 1 | Look der Welt | R7 Wasser | 28.12. | 10.1.2027 | wahrscheinlich |
-| 2 | Zombies | R20 Tote als Ragdoll | 10.12. | 23.12. | wahrscheinlich |
-| 2 | Zombies | R21a Trefferreaktion (fertig) | 7.12. | 9.12. | sicher |
-| 2 | Zombies | R21 Physik-Ragdoll für nahe (PHYS-01) | 4.1.2027 | 31.1.2027 | wackelig |
-| 2 | Zombies | R28 Zombie-Arten, Gore, KI | 11.1.2027 | 31.1.2027 | wahrscheinlich |
-| 2 | Spieler | R17 Nahkampf W1–W3 | 7.12. | 20.12. | wahrscheinlich |
-| 2 | Spieler | R26 Spielerkörper sichtbar (A3) | 14.12. | 23.12. | wackelig |
-| 2 | Spieler | R26b Bewegung, Sitzen, Parkour-Abnahme | 4.1.2027 | 24.1.2027 | wahrscheinlich |
-| 2 | Animation | A1 Schwünge, Makarov | 7.12. | 14.12. | sicher |
-| 2 | Animation | A4 Zombie-Skelett | 14.12. | 23.12. | wahrscheinlich |
-| 2 | Animation | A3 Spielerkörper | 14.12. | 23.12. | wahrscheinlich |
-| 2 | Animation | A6 Tiere | 1.3.2027 | 21.3.2027 | wackelig |
-| 3 | Herstellen, Überleben | R27 Überleben: Wasser, Nahrung, Kälte | 25.1.2027 | 14.2.2027 | wahrscheinlich |
-| 3 | Herstellen, Überleben | R27b Herstellen, Bauen, Balance | 1.2.2027 | 28.2.2027 | wahrscheinlich |
-| 4 | Schusswaffen | R18 Schusswaffen W4–W6 | 15.2.2027 | 21.3.2027 | wackelig |
-| 4 | Schusswaffen | R19 Anbauteile, Lords Mods | 15.3.2027 | 11.4.2027 | wackelig |
-| 4 | Fallen, Geschütze | R29 Strom, animierte Fallen | 1.3.2027 | 21.3.2027 | wackelig |
-| 4 | Fallen, Geschütze | R29b Feuernde Geschütze | 22.3.2027 | 18.4.2027 | wackelig |
-| 4 | Fallen, Geschütze | R29c Hordennacht messen | 19.4.2027 | 25.4.2027 | wackelig |
-| 4 | Fahrzeuge M3 | R22 Fahrphysik, Pkw, Lkw | 1.3.2027 | 21.3.2027 | wackelig |
-| 4 | Fahrzeuge M3 | R22b Module, Teile, Schaden | 22.3.2027 | 18.4.2027 | wackelig |
-| 4 | Fahrzeuge M3 | R22c Cockpit, Schlamm | 12.4.2027 | 30.4.2027 | wackelig |
-| – | Sound | R23 Atmo, Wetter, Drones | 7.12. | 23.12. | sicher |
-| – | Sound | R23b Zombies, Spieler, Waffen, Fahrzeuge | 4.1.2027 | 31.3.2027 | wahrscheinlich |
-| – | Sound | R23c Schritte (zuletzt) | 19.4.2027 | 30.4.2027 | wackelig |
+| 1 | POIs aus Blöcken | R8 Hütte, Wohnhaus, Tankstelle | 14.12. | 19.12. | sicher |
+| 1 | POIs aus Blöcken | R9 Hof, Scheune, Schuppen | 19.12. | 28.12. | wahrscheinlich |
+| 1 | POIs aus Blöcken | R10 Laden, Supermarkt, Werkstatt | 24.12. | 6.1.2027 | wahrscheinlich |
+| 1 | POIs aus Blöcken | R11 Feuerwache, Kirche, Schule, Büro | 4.1.2027 | 17.1.2027 | wahrscheinlich |
+| 1 | POIs aus Blöcken | R12 Stadt + Biom-POIs | 18.1.2027 | 7.2.2027 | wackelig |
+| 1 | Welt | R13 W3 Dörfer | 21.12. | 30.12. | wahrscheinlich |
+| 1 | Welt | R13b W3 Städte, Stadtbild | 18.1.2027 | 7.2.2027 | wahrscheinlich |
+| 1 | Welt | R14 W5 Stürme | 4.1.2027 | 17.1.2027 | wahrscheinlich |
+| 1 | Welt | R15 W6 Beute je Biom | 18.1.2027 | 31.1.2027 | wahrscheinlich |
+| 1 | Welt | R16 W7 Untertage | 25.1.2027 | 21.2.2027 | wackelig |
+| 1 | Look der Welt | R3 Boden + Licht | 14.12. | 20.12. | sicher |
+| 1 | Look der Welt | R4 Himmel, Wetter, Nebel | 19.12. | 27.12. | wahrscheinlich |
+| 1 | Look der Welt | R5 Echte Buchen | 21.12. | 29.12. | wackelig |
+| 1 | Look der Welt | R6 Farbe | 25.12. | 30.12. | wahrscheinlich |
+| 1 | Look der Welt | R7 Wasser | 4.1.2027 | 17.1.2027 | wahrscheinlich |
+| 2 | Zombies | R20 Tote als Ragdoll | 17.12. | 30.12. | wahrscheinlich |
+| 2 | Zombies | R21a Trefferreaktion (fertig) | 14.12. | 16.12. | sicher |
+| 2 | Zombies | R21 Physik-Ragdoll für nahe (PHYS-01) | 11.1.2027 | 7.2.2027 | wackelig |
+| 2 | Zombies | R28 Zombie-Arten, Gore, KI | 18.1.2027 | 7.2.2027 | wahrscheinlich |
+| 2 | Spieler | R17 Nahkampf W1–W3 | 14.12. | 27.12. | wahrscheinlich |
+| 2 | Spieler | R26 Spielerkörper sichtbar (A3) | 21.12. | 30.12. | wackelig |
+| 2 | Spieler | R26b Bewegung, Sitzen, Parkour-Abnahme | 11.1.2027 | 31.1.2027 | wahrscheinlich |
+| 2 | Animation | A1 Schwünge, Makarov | 14.12. | 21.12. | sicher |
+| 2 | Animation | A4 Zombie-Skelett | 21.12. | 30.12. | wahrscheinlich |
+| 2 | Animation | A3 Spielerkörper | 21.12. | 30.12. | wahrscheinlich |
+| 2 | Animation | A6 Tiere | 8.3.2027 | 28.3.2027 | wackelig |
+| 3 | Herstellen, Überleben | R27 Überleben: Wasser, Nahrung, Kälte | 1.2.2027 | 21.2.2027 | wahrscheinlich |
+| 3 | Herstellen, Überleben | R27b Herstellen, Bauen, Balance | 8.2.2027 | 7.3.2027 | wahrscheinlich |
+| 4 | Schusswaffen | R18 Schusswaffen W4–W6 | 22.2.2027 | 28.3.2027 | wackelig |
+| 4 | Schusswaffen | R19 Anbauteile, Lords Mods | 22.3.2027 | 18.4.2027 | wackelig |
+| 4 | Fallen, Geschütze | R29 Strom, animierte Fallen | 8.3.2027 | 28.3.2027 | wackelig |
+| 4 | Fallen, Geschütze | R29b Feuernde Geschütze | 29.3.2027 | 25.4.2027 | wackelig |
+| 4 | Fallen, Geschütze | R29c Hordennacht messen | 26.4.2027 | 2.5.2027 | wackelig |
+| 4 | Fahrzeuge M3 | R22 Fahrphysik, Pkw, Lkw | 8.3.2027 | 28.3.2027 | wackelig |
+| 4 | Fahrzeuge M3 | R22b Module, Teile, Schaden | 29.3.2027 | 25.4.2027 | wackelig |
+| 4 | Fahrzeuge M3 | R22c Cockpit, Schlamm | 19.4.2027 | 7.5.2027 | wackelig |
+| – | Sound | R23 pausiert bis Grundgerüst | 14.12. | 30.12. | sicher |
+| – | Sound | R23b Zombies, Spieler, Waffen, Fahrzeuge | 11.1.2027 | 7.4.2027 | wahrscheinlich |
+| – | Sound | R23c Schritte (zuletzt) | 26.4.2027 | 7.5.2027 | wackelig |
 | – | Leistung, Optionen | R24 143 FPS halten (laufend) | 7.12. | 30.4.2027 | sicher |
 | – | Leistung, Optionen | R25 FSR + DLSS-Prüfung | 11.1.2027 | 24.1.2027 | wahrscheinlich |
 | – | Leistung, Optionen | R25b DLSS, Frame Gen | 15.3.2027 | 11.4.2027 | wackelig |
@@ -64,25 +69,72 @@ Die Kennungen R1–R25 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 
 Lord 7.12.: 1. Welt und POIs, 2. Zombies und Spieler, 3. Herstellen und Überleben. Schusswaffen und Fahrzeuge danach.
 
-## Grundlage: stabiler Stand und PC-Abnahme
+## Zuerst: Grundgerüst (spielbare Grundschleife)
 
-### R1 Stand 0.42 stabil, PR-Stau abbauen (7.–10.12., sicher)
+### G1 Welt mit einfachen Häusern zum Plündern (7.–14.12., sicher)
 
-Bekannte Fehler B41-1 bis B41-5 (Leiter am Brettzugang, steife Arme bei Gefallenen, Hornbrocken beim Zerbrechen, Gürteltasten). Offene PRs in der Ober-QS-Reihenfolge: #17 Welt 2.6, #11 Optik, #18 POI v1, #12 Kamine (mit VFX-Feuer), #8 Waffen W1, #14 Nahkampfgriffe, #10 Animation A1, #6 Lords Waffen, #19 Maßstab, #9 Asset-Katalog.
+Generator mit Orten, Straßen und Häusern mit Innenräumen, Kisten und Beute als Daten (auf main).
+
+- Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
+- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
+- Stand: Steht. Fehlt: Nichts Pflicht. Häuser aus Blöcken (PR #18/#32) gehören zur Zeit danach.
+
+### G2 Spieler: Laufen, Nahkampf, eine Schusswaffe, Inventar, Gürtel (7.–14.12., wahrscheinlich)
+
+Laufen, Ducken, Klettern, Nahkampf, Rucksack und Gürtel mit 10 Plätzen stehen.
+
+- Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
+- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
+- Stand: Fast. Fehlt: Eine Schusswaffe fehlt ganz (Makarov liegt nur in PR #6/#8/#10): einfach einbauen mit Schuss, Magazin, Nachladen, Munition als Beute, ohne Bildrunde. Waffe sichtbar in der Hand (PR #8).
+
+### G3 Zombies jagen, greifen an, sterben; Hordennacht (7.–14.12., sicher)
+
+Jagd, Angriff, Häuser betreten, Trefferreaktion (PR #25), Tod mit Liegeposen, Blutmond mit Belagerung.
+
+- Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
+- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
+- Stand: Steht. Fehlt: PR #31 (Blutmond nur Hordenzombies) einmischen; Fehler B41-2 steife Arme.
+
+### G4 Beute, einfaches Craften, Blockbau (7.–14.12., sicher)
+
+38 Rezepte an 6 Stationen, Blockkatalog mit Formen, Bauen mit Statik, Beute nach Gebäudeart.
+
+- Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
+- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
+- Stand: Steht. Fehlt: Nichts Pflicht.
+
+### G5 Hunger, Durst, Gesundheit, Tod und Neustart (7.–14.12., sicher)
+
+Versorgung, Infektion, Todesbildschirm mit Wiedereinstieg am Schlafsack, Rucksack beim Tod.
+
+- Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
+- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
+- Stand: Steht. Fehlt: Nur die Abnahme am PC.
+
+### G6 Speichern, Laden, flüssige Leistung (7.–14.12., wahrscheinlich)
+
+Autosave mit 10 Generationen, Spielstand-Treue im Rauchtest, PC-Messung L1 bestanden (p99 5,55 ms).
+
+- Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
+- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
+- Stand: Fast. Fehlt: 0.42-Fehler (Leiter, Gürteltasten, B41) auf main, Messung L8 Hordennacht, echtes Minimum (34 Ausreißer je Lauf), Lords Begehung.
+
+## Grundlage: stabiler Stand
+
+### R1 Stand 0.42 stabil, PR-Stau abbauen (7.–11.12., sicher)
+
+Nur noch, was das Grundgerüst braucht: Fehler B41-1 bis B41-5, PR #8 (Waffe in der Hand), PR #31 (Blutmond). Andere PRs warten bis nach dem Grundgerüst.
 
 - Hängt ab von: Ober-QS-Endfreigabe je PR; der Spiel-Thread mischt nacheinander ein.
 - Zuständig: Spiel-Thread, alle QS
 - Fertig, wenn: main = 0.42 mit allen freigegebenen PRs, Tests grün.
 - Stand: 0.42 liegt auf Branch claude/spiel-0.42. Seit 05 Uhr gemergt: #23 Leistungsmessung, #25 Trefferreaktion, #26/#27 Game-Designer-Werte und Beute, #30 Ducktempo. Noch offen: #17, #11, #18, #12, #13, #14, #8, #10, #6, #19, #9. Im Plan.
-
-### R2 PC-Abnahme: M1 und M2 werden „spielbar“ (10.–13.12., wahrscheinlich)
-
-Begehung und Messung nach Kapitel 10d am Referenz-PC: 3 × 10 Minuten Teststrecke, 600 Zombies, Ziel 143 echte FPS (6,99 ms). Danach dürfen M1 und M2 laut Master 13f „spielbar“ heißen. Weitere Messungen: Weihnachtsstand (21.–23.12.) und vor dem Start von M3 (Ende Februar). Ab April zusätzlich die Hordennacht mit Fallen, Geschützen und Zerstörung (R29).
-
-- Hängt ab von: R1; Lord am PC (etwa 1–2 Stunden je Messrunde).
-- Zuständig: Lord, Beta, Technical Artist
-- Fertig, wenn: Messbericht mit p99 ≤ 6,99 ms und Lords Abnahme.
-- Stand: Vorgezogen: Messung L1 am PC am 7.12. 06:27 bestanden (0.41, ohne VSync, p99 5,53–5,57 ms, Reserve ≈ 1,4 ms, Ø 202 FPS, 0 s unter 143). Offen: echtes Minimum (34 Bilder > 6,99 ms je Lauf, LP-1), Begehung durch Lord, Messung auf 0.42.
 
 ## Priorität 1: Welt und POIs
 
@@ -93,6 +145,7 @@ TA-Fahrplan T3/T4: Bodenscans mit Biomgrenzen (Nadelstreu, rissige Erde und Wald
 - Hängt ab von: Asset-Thread liefert fehlende Megascans; PC-Messung für GPU-Kosten.
 - Zuständig: Technical Artist
 - Fertig, wenn: Bild-QS und Ober-QS frei, GPU-Budget je Bereich eingehalten.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R4 Look 2: Himmel, Wetter, Nebel (12.–20.12., wahrscheinlich)
 
@@ -101,6 +154,7 @@ T5 mit Welt W4: Großwetterlage je Biom, Wolken und Niederschlag nach Biom, Nebe
 - Hängt ab von: R3; Welt-Designer liefert Wetter je Biom (W4).
 - Zuständig: Technical Artist, Welt-Designer
 - Fertig, wenn: Vergleichsbilder je Wetterlage frei, Messung am PC.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R5 Look 3: echte Buchen und Wald (14.–22.12., wackelig)
 
@@ -109,6 +163,7 @@ T6: Buchen als echte Modelle (Buchenwald-Referenz aus Master 04c), Laubbäume 8�
 - Hängt ab von: Asset-Thread findet passende Gratis-Buchenmodelle; Maßstab-Wächter; LOD aus PERF-02.
 - Zuständig: Technical Artist, Asset-Thread
 - Fertig, wenn: Waldbilder frei, Vegetation ≤ 1,2 ms GPU.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R6 Look 4: Farbe und Nachbearbeitung (18.–23.12., wahrscheinlich)
 
@@ -117,6 +172,7 @@ Farbabstimmung auf die Referenzbilder, AgX, Belichtung und Kontrast; nach Boden,
 - Hängt ab von: R3, R4, R5.
 - Zuständig: Technical Artist
 - Fertig, wenn: Lord nimmt den Look am PC ab.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R7 Look 5: Wasser (28.12.–10.1., wahrscheinlich)
 
@@ -125,6 +181,7 @@ T7: bewegtes Wasser mit Wellen und Kaustik, Strömung aus den Flüssen, Reaktion
 - Hängt ab von: Flussdaten aus Welt W1/W2 (vorhanden), VFX für Spritzer.
 - Zuständig: Technical Artist, VFX
 - Fertig, wenn: Bilder frei, Messung am PC.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R8 POIs 1: Hütte, Wohnhaus, Tankstelle (7.–12.12., sicher)
 
@@ -133,6 +190,7 @@ Runde 3 nach Lords Vorgabe vom 7.12.: keine Schuhkartons, sondern gegliederte Gr
 - Hängt ab von: Blockformen (fertig), Dachziegel M2-27g, Maßstab-Wächter.
 - Zuständig: POI-Designer
 - Fertig, wenn: Bau-/Welt-QS, Bild-QS und Ober-QS frei, PR #18 gemergt.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R9 POIs 2: Wohnhaus groß, Bauernhof, Scheune, Schuppen (12.–21.12., wahrscheinlich)
 
@@ -141,6 +199,7 @@ Mit Innenräumen, Möbeln, Kisten und Deko auf Tischen, Fensterbänken und Regal
 - Hängt ab von: R8; Fab-Möbel nach Maßstab; Deko-Ablage (Spiel-Thread).
 - Zuständig: POI-Designer
 - Fertig, wenn: Alle vier Arten in drei Zuständen frei.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R10 POIs 3: Laden, Supermarkt, Werkstatt, Raststätte (17.–30.12., wahrscheinlich)
 
@@ -149,6 +208,7 @@ Gewerbe-POIs mit Regalen und Beute nach Art. Vorgezogen (Lord: Welt und POIs zue
 - Hängt ab von: R9.
 - Zuständig: POI-Designer
 - Fertig, wenn: Frei in drei Zuständen.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R11 POIs 4: Feuerwache, Kirche, Schule, Büro (28.12.–10.1., wahrscheinlich)
 
@@ -157,6 +217,7 @@ Gewerbe-POIs mit Regalen und Beute nach Art. Vorgezogen (Lord: Welt und POIs zue
 - Hängt ab von: R10.
 - Zuständig: POI-Designer
 - Fertig, wenn: Frei in drei Zuständen.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R12 POIs 5 und 6: Stadt und Biom-POIs (11.–31.1., wackelig)
 
@@ -165,6 +226,7 @@ Hochhäuser, Geschäftszeilen, Industrie; besondere Orte je Biom (Tagebau, Brand
 - Hängt ab von: R11; Leistung in der Innenstadt (HLOD, Culling).
 - Zuständig: POI-Designer, Technical Artist
 - Fertig, wenn: Innenstadt läuft mit 143 FPS.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R13 Welt W3: Orte und Stadtbild (14.–23.12. Dörfer, 11.–31.1. Städte, wahrscheinlich)
 
@@ -173,6 +235,7 @@ Generator ls-gen-3.0 setzt die POIs aus Blöcken statt des alten Hausgenerators 
 - Hängt ab von: R8/R9 für Dörfer, R12 für Städte; PR #17 (ls-gen-2.6) gemergt.
 - Zuständig: Welt-Designer, Stadtplaner, POI-Designer
 - Fertig, wenn: 20-Seed-Prüfung ohne Brüche, Bau-/Welt-QS frei.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R14 Welt W4 und W5: Wetter je Biom, Gefahren, Stürme (W4 mit R4, W5 28.12.–10.1., wahrscheinlich)
 
@@ -181,6 +244,7 @@ Wetter je Biom (Daten für den Look), danach Gefahren und Stürme ab W5.
 - Hängt ab von: R4.
 - Zuständig: Welt-Designer
 - Fertig, wenn: Bilder und 20-Seed-Prüfung frei.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R15 Welt W6: Beute, Zombies und Klang je Biom (11.–24.1., wahrscheinlich)
 
@@ -189,6 +253,7 @@ Beutetabellen, Zombie-Arten und Atmo je Biom.
 - Hängt ab von: R13, R20.
 - Zuständig: Welt-Designer, Sound
 - Fertig, wenn: Frei durch QS.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R16 Welt W7: Untertage (Höhlen, Minen, U-Bahn) (18.1.–14.2., wackelig)
 
@@ -197,6 +262,7 @@ Gemeinsame Belegungskarte, damit sich Höhlen, Minen, U-Bahn, Bunker, Keller und
 - Hängt ab von: R13 Städte (Lage der Linien), Block-Limit (fertig).
 - Zuständig: Welt-Designer, POI-Designer
 - Fertig, wenn: 0 Überschneidungen in 20 Seeds.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ## Priorität 2: Zombies und Spieler
 
@@ -207,6 +273,7 @@ Waffe und Ego-Arme in der Hand (PR #8), Schwünge 1:1 aus den Ego-Clips, Powersc
 - Hängt ab von: Bild-QS Runde 6; Beidhänder-Clip zu tief und Faust-Clips (Animation); VFX-Trefferzonen.
 - Zuständig: Waffen-Designer, Animation
 - Fertig, wenn: Lord spielt Nahkampf am PC.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R20 Zombies 1: Tote als Ragdoll (10.–23.12., wahrscheinlich)
 
@@ -215,6 +282,7 @@ Natürliche Liegeposen (B41-2, M1-16d), gemeinsames Skelett LS-Mensch (A4), Tote
 - Hängt ab von: A4 Zombie-Skelett; R17 Trefferzonen.
 - Zuständig: Spiel-Thread, Animation, VFX
 - Fertig, wenn: Bilder frei, Messung mit 600 Zombies.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R21 Zombies 2: Active Ragdoll (4.–31.1., wackelig)
 
@@ -223,7 +291,7 @@ M1-16c/PHYS-01: wanken, stolpern oder fallen je Zone, Wucht und Waffe; 32 nahe Z
 - Hängt ab von: R20, R17, PC-Messung.
 - Zuständig: Spiel-Thread, Animation
 - Fertig, wenn: Lord am PC, 600 Zombies bei 143 FPS.
-- Stand: Stufe 1 vorgezogen und am 7.12. gemergt (PR #25): Trefferreaktion für alle Zombies ohne Physik (zurückschnellen, stolpern, fallen, aufstehen, kriechen ohne Bein), 600 Zombies bei 180 Treffern/s im Budget. Bildabnahme 10f offen. Echte Physik-Ragdolls für die 32 nächsten (PHYS-01) bleiben im Januar.
+- Stand: Stufe 1 vorgezogen und am 7.12. gemergt (PR #25): Trefferreaktion für alle Zombies ohne Physik (zurückschnellen, stolpern, fallen, aufstehen, kriechen ohne Bein), 600 Zombies bei 180 Treffern/s im Budget. Bildabnahme 10f offen. Echte Physik-Ragdolls für die 32 nächsten (PHYS-01) bleiben im Januar. Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R26 Spieler: sichtbarer Körper, Bewegung, Sitzen (14.–23.12., Feinschliff 4.–24.1., wackelig)
 
@@ -232,6 +300,7 @@ Spielerfigur v2.1 als sichtbarer Körper in der Ich-Perspektive (A3), Schatten, 
 - Hängt ab von: Animation A3, Maßstab-Wächter, PR #12 Sitzmöbel.
 - Zuständig: Animation, Spiel-Thread
 - Fertig, wenn: Lord spielt am PC, Körper ohne Durchsicht.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R28 Zombies 3: Arten, Gore, Verhalten (11.–31.1., wahrscheinlich)
 
@@ -240,6 +309,7 @@ Mehr Zombie-Arten aus echten Modellen (AAB, Varianten über Texturen und Körper
 - Hängt ab von: R20, R21, Welt W6 (Zombies je Biom).
 - Zuständig: Spiel-Thread, Asset-Thread, VFX
 - Fertig, wenn: 600 Zombies bei 143 FPS, Bild-QS frei.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ## Priorität 3: Herstellen und Überleben
 
@@ -250,6 +320,7 @@ Regen als Wasserquelle (Regentonne), Kochen und Nahrung, Temperatur und Kälte j
 - Hängt ab von: Welt W4/W5 (Wetter, Temperatur), PR #12 Kamine, Game Designer (Werte).
 - Zuständig: Game Designer, Spiel-Thread
 - Fertig, wenn: Beta und Lord spielen einen Tag-und-Nacht-Zyklus ohne Lücke.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R27b Herstellen, Bauen, Balance (1.–28.2., wahrscheinlich)
 
@@ -258,7 +329,7 @@ Rezepte und Stationen nach Kapitel 08 vervollständigen, Vanilla-Profil spielbar
 - Hängt ab von: R12 (Beute in allen POIs), Game Designer.
 - Zuständig: Game Designer, Spiel-Thread, UI
 - Fertig, wenn: Fortschrittstest von Tag 1 bis Bunker Stufe 5 ohne Sackgasse.
-- Stand: Erste Teile schon fertig (Game Designer, 7.12.): Beute als Daten mit Gebäudezuständen, Händlerwerte, Belohnungen, Kochen, Ducktempo.
+- Stand: Erste Teile schon fertig (Game Designer, 7.12.): Beute als Daten mit Gebäudezuständen, Händlerwerte, Belohnungen, Kochen, Ducktempo. Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ## Danach
 
@@ -269,6 +340,7 @@ Echte Geschosse (Flugzeit, Fall, Durchschlag), Makarov zuerst, dann Revolver, Sc
 - Hängt ab von: A1 Makarov (PR #10), R17, A3 Spielerkörper, Sound, VFX. Nach Lords Reihenfolge erst nach Herstellen und Überleben.
 - Zuständig: Waffen-Designer, Animation, Sound, VFX
 - Fertig, wenn: Fünf Waffen frei, Budget 0,15 ms CPU / 0,2 ms GPU.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R19 Anbauteile und Lords 7DtD-Waffen (15.3.–11.4., wackelig)
 
@@ -277,6 +349,7 @@ W7/W8: Anbauteile mit echtem Zweck, Haltbarkeit, Ladehemmung, Feuermodus; Übern
 - Hängt ab von: R18; Waffen-Umwandlung.
 - Zuständig: Waffen-Designer, Zulieferer
 - Fertig, wenn: Je Waffe Bildfreigabe.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R22 Fahrzeuge M3 (ab 1.3., bis Ende April, wackelig)
 
@@ -285,6 +358,7 @@ Fahrphysik mit Shift (MIT), Pkw und Lkw zuerst, dann alle Klassen modular, Teile
 - Hängt ab von: Laut Master 13f erst nach spielbarer Abnahme von Welt, Gebäuden und Zombies (R2c Ende Februar); nach Lords Reihenfolge auch nach Herstellen und Überleben.
 - Zuständig: Spiel-Thread, neue Rolle Fahrzeuge
 - Fertig, wenn: Jede Klasse fährt, Abnahme am PC.
+- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ### R29 Fallen, Geschütze und Zerstörung in der Hordennacht (1.3.–25.4., wackelig)
 
@@ -293,7 +367,7 @@ Ganz nach dem Vorbild 7 Days to Die (Lord 7.12.): Strom aus Generator, Batterie 
 - Hängt ab von: Blutmond und Belagerung (vorhanden), Zerstörung je Block (M2-27d, PHYS-02), echte Geschosse aus R18, Herstellen und Bauen (R27b), VFX, Sound.
 - Zuständig: Spiel-Thread, Game Designer, VFX, Sound, Technical Artist
 - Fertig, wenn: Messung L8 am PC: Hordennacht mit voller Verteidigung, mindestens 100 Zombies, bei 144 FPS (p99 ≤ 6,94 ms).
-- Stand: Messstrecke L8 mit Budgets für Zerstörung, Fallen und Geschütze steht schon in docs/LEISTUNG.md (7.12.).
+- Stand: Messstrecke L8 mit Budgets für Zerstörung, Fallen und Geschütze steht schon in docs/LEISTUNG.md (7.12.). Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
 ## Läuft quer durch alles
 
@@ -315,7 +389,7 @@ FSR 2 kommt mit Godot. DLSS (auch DLSS 5) über Streamline: zuerst den Aufwand p
 
 ## Reihenfolge
 
-R1 0.42 → R2 PC-Abnahme → R8–R11 POIs → R13 W3 Dörfer und Städte → R16 Untertage → R20/R21 Ragdoll → R26 Spieler → R27 Überleben und Herstellen → R2c Abnahme → R18 Schusswaffen, R22 M3, R29 Fallen und Geschütze
+G1–G6 Grundgerüst → PC-Abnahme Grundschleife → Welt und POIs → Zombies und Spieler → Herstellen und Überleben → Schusswaffen-Vielfalt, M3, Fallen und Geschütze
 
 Verzögert sich ein Schritt auf dieser Linie, rutscht alles dahinter mit.
 
