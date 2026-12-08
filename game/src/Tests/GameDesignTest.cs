@@ -383,7 +383,7 @@ public static class GameDesignTest
         var g = GameRules.D.Graphics;
         bool basic = g.Groups.Length == 8 && g.Presets.Contains(g.Default) && g.Source == "docs/GRAFIKOPTIONEN.md";
         string file = System.IO.Path.Combine(Godot.ProjectSettings.GlobalizePath("res://"), "..", g.Source ?? "");
-        if (!System.IO.File.Exists(file)) return (basic, $"{g.Groups.Length} Gruppen, Standard {g.Default}; {g.Source} liegt nicht neben dem Spiel (Export), Abgleich übersprungen");
+        if (!System.IO.File.Exists(file)) return (basic, $"OFFEN: GRAFIKOPTIONEN.md fehlt ({g.Source} noch nicht auf main, Abgleich der {g.Groups.Length} Gruppen nicht möglich). Sobald die Datei auf main liegt, wird das ein Fehler (Ober-QS P2).");
         var heads = System.IO.File.ReadAllLines(file).Where(l => l.StartsWith("## ")).Select(l => l[3..].TrimStart('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ' ')).ToHashSet();
         var missing = g.Groups.Where(x => !heads.Contains(x)).ToList();
         return (basic && missing.Count == 0, missing.Count == 0 ? $"{g.Groups.Length} Gruppen wie in {g.Source}, Standard {g.Default}" : "fehlt in GRAFIKOPTIONEN.md: " + string.Join(", ", missing));
