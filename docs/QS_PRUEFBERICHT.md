@@ -65,3 +65,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 22:00 Berlin: **ENDFREIGABE Ober-QS schrank_gross** (Bau/Welt R58e Deckel 0,00 cm, Bild/Maßstab frei, Fab-Standard). Musterhaus 3c: 5 von 6 endfrei (tischlampe gesperrt). Discord 365–366.
 - 8.12. 22:00 Berlin: Discord Schrank/Hängeleuchte 365–366 gesendet. Nächste Nr. 367.
 - 8.12. 22:10 Berlin: tischlampe_buero (Ersatz) Maßstab FREI (0,49×0,57×0,18). Stil Ober-QS: als Schreibtisch-/Wohnzimmerlampe ok, im Schlafzimmer auf Nachttisch P2 (Nachtrag P authentisch). Wartet Bild-QS + Bau/Welt.
+- 8.12. 22:10 Berlin: **ENDFREIGABE Ober-QS tischlampe_buero** (Maßstab/Bild/Bau-Welt R58f frei, Fab-Standard). Stil: Schreibtisch/Wohn-/Arbeitszimmer, Nachttisch Schlafzimmer = P2. Musterhaus 3c komplett (6/6). Discord 367.
