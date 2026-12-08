@@ -15,11 +15,32 @@ float vn(vec2 p) {
 	return mix(mix(h2(i).x, h2(i + vec2(1, 0)).x, f.x), mix(h2(i + vec2(0, 1)).x, h2(i + vec2(1, 1)).x, f.x), f.y);
 }
 
-// Abstand (m) zum nächsten Trieb: Triebe alle 0,35 m, leicht gewunden (gleiche Formel wie die sichtbaren Ranken)
-float trieb_abstand(vec2 p) {
-	float x = p.x + sin(p.y * 2.3 + floor(p.x / 0.35) * 2.0) * 0.07 + (vn(vec2(p.y * 1.5, floor(p.x / 0.35))) - 0.5) * 0.12;
-	return abs(fract(x / 0.35) - 0.5) * 0.35;
+// Nächster Trieb (Ober-QS 8.12.: keine geraden Pflanzstäbe): Triebe alle ~0,35 m, gewunden, je Trieb eigene Länge; das freie Ende
+// über dem Bewuchs biegt sich unter dem Eigengewicht zur Seite und hängt über (Bogen quadratisch, bis 0,16 m), dazu je Trieb ein
+// seitlicher Abzweig. Rückgabe: x = Abstand in m, y = 1 wo der Trieb existiert.
+vec2 trieb(vec2 p) {
+	float id = floor(p.x / 0.35);
+	vec2 hid = h2(vec2(id, 71.0));
+	float rand_o = 0.25 + 0.5 * vn(vec2((id + 0.5) * 0.35 * 1.3, 3.0));
+	float spitze = (rand_o + 0.12) * groesse.y - (0.08 + 0.3 * hid.x);           // Spitze über der Bewuchskante, je Trieb verschieden
+	float frei = max(spitze + 0.3 - p.y, 0.0);                                    // Länge des freien Endes oberhalb
+	float seite = hid.y < 0.5 ? -1.0 : 1.0;
+	float bogen = seite * min(frei * frei * 2.6, 0.2);          // kurzes, stark überhängendes Ende
+	float x = p.x - bogen + sin(p.y * 2.3 + id * 2.0) * 0.05 + (vn(vec2(p.y * 1.5, id)) - 0.5) * 0.08;
+	float d = abs(x - (id + 0.5) * 0.35);
+	float da = step(spitze, p.y);
+	// Abzweig: kurzer, schräg nach oben-außen laufender Seitentrieb, beginnt 0,2–0,5 m unter der Spitze, 0,15–0,3 m lang
+	float ab_y0 = spitze + 0.2 + 0.3 * hid.x;
+	float t = ab_y0 - p.y;                                                         // > 0 oberhalb des Ansatzes
+	float ab_len = 0.15 + 0.15 * hid.y;
+	float ab_x = (id + 0.5) * 0.35 - seite * (t * 0.7 + t * t * 0.6);
+	float d2 = abs(p.x - ab_x) * 0.8;
+	float ab_da = step(0.0, t) * step(t, ab_len);
+	float dd = mix(1.0, d, da);
+	dd = min(dd, mix(1.0, d2, ab_da));
+	return vec2(dd, max(da, ab_da));
 }
+float trieb_abstand(vec2 p) { return trieb(p).x; }
 
 // Wuchsform 0..1 an einer Stelle in m (y nach unten): von unten dicht, oben ausgefranst; seitlich ausgefranst
 float wuchs(vec2 p) {
@@ -52,9 +73,10 @@ void fragment() {
 			// Bild-QS R2: keine frei schwebenden Blätter. Wo der Bewuchs licht wird (oben, Ränder), nur noch Blätter am Trieb.
 			vec2 pc = (c + 0.5 - float(k) * vec2(0.37, 0.53)) * 0.055;
 			float lose = 1.0 - smoothstep(0.15, 0.4, deck);
-			float am_trieb = 1.0 - smoothstep(0.03, 0.07, trieb_abstand(pc));
-			if (h.x > deck * (1.0 + 0.25 * float(k)) * mix(1.0, am_trieb * 1.6, lose)) continue;
-			if (wuchs(pc) < 0.08) continue;                      // Entscheidung auch am Blattort (Zelle), nicht nur am Pixel: kein Blatt über dem Bewuchs
+			float am_trieb = 1.0 - smoothstep(0.025, 0.05, trieb_abstand(pc));
+			// über dem Bewuchs: nur an freien Trieben einzelne Blätter (vordere Lage, ~30 %)
+			if (h.x > max(deck * (1.0 + 0.25 * float(k)) * mix(1.0, am_trieb * 1.6, lose), am_trieb * 0.3 * step(float(k), 0.5))) continue;
+			if (wuchs(pc) < 0.08 && am_trieb < 0.5) continue;                      // Entscheidung auch am Blattort (Zelle), nicht nur am Pixel: kein Blatt über dem Bewuchs
 			vec2 f = q - c - 0.5 - (h2(c + 5.0) - 0.5) * 0.7;
 			float w = (h.y - 0.5) * 2.2 + 3.14159;               // Spitze überwiegend nach unten
 			vec2 r = mat2(vec2(cos(w), sin(w)), vec2(-sin(w), cos(w))) * f;
@@ -81,7 +103,7 @@ void fragment() {
 		}
 	}
 	// Ranken: dünne, leicht gewundene Stängel von unten
-	float ranke = (1.0 - smoothstep(0.004, 0.008, trieb_abstand(p))) * step(0.05, form);
+	float ranke = (1.0 - smoothstep(0.004, 0.008, trieb_abstand(p))) * step(0.02, form + 0.3 * step(0.5, trieb(p).y) * smoothstep(0.0, 0.15, min(UV.x, 1.0 - UV.x)));
 	if (a < 0.5 && ranke > 0.5) { a = 1.0; farbe = vec3(0.06, 0.045, 0.03); }
 	if (a < 0.5) discard;
 	ALBEDO = farbe;
