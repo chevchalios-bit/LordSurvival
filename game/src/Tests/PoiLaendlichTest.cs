@@ -87,7 +87,7 @@ public static class PoiLaendlichTest
                     foreach (var o in b.Openings.Where(o => o.Door))
                         if (litter.Any(q => q.name != "Stroh" && new Vector2(q.c.X, q.c.Z).DistanceTo(o.Outside) < 0.9f)) { problems.Add($"{id}: Streugut vor Tür/Tor"); break; }
                     // Grundplatten (gemeinsame Prüfung #18 f366f48): keine Betonfläche auf Bodenhöhe mit freier Kante > 0,55 m über Gelände
-                    var slabs = PoiBlocks.FreeSlabEdges(w, p);
+                    var slabs = PoiBlocks.FreeSlabEdges(w, p, 0.20f);   // Ober-QS 17:10: Beton-Grenze 0,20 m
                     if (slabs.Count > 0) problems.Add($"{id}: Grundplatte {string.Join(" ", slabs.Take(2))}");
                     // Torflügel (Katalog-Tore, PR #47) ragen in keinen Block
                     foreach (var q in p.Props.Where(q => q.name == "Torfluegel"))
