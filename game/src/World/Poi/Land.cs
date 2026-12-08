@@ -25,7 +25,7 @@ internal static class LandBau
     }
 
     /// <summary>Stabile Variante je Gebäude (aus der Lage, unabhängig vom Zufallsstrom): 0 .. n-1.</summary>
-    public static int Variant(Building b, int n, ulong salt = 0) => (int)(Rng.Mix((ulong)(long)MathF.Round(b.Center.X * 2) * 0x9E37 + (ulong)(long)MathF.Round(b.Center.Y * 2), 0xFA21 + salt) % (ulong)n);
+    public static int Variant(Building b, int n, ulong salt = 0) => b.Style >= 0 ? b.Style % n : (int)(Rng.Mix((ulong)(long)MathF.Round(b.Center.X * 2) * 0x9E37 + (ulong)(long)MathF.Round(b.Center.Y * 2), 0xFA21 + salt) % (ulong)n);
 
     /// <summary>Örtlicher Rahmen einer Seite: u läuft entlang der Wand dieser Seite (0 .. Wu), v von ihr nach innen (0 .. Wv).</summary>
     public readonly struct Frame

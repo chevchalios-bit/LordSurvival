@@ -16,6 +16,7 @@ internal static class Schuppen
     internal static void Plan(WorldGen w, Settlement s, Building b, Rng r)
     {
         b.Height = StoreyCells + 3;
+        b.Style = LandBau.Variant(b, 3);   // vor dem Zuschnitt festhalten (Mitte verschiebt sich)
         bool doorZ = b.DoorSide is 0 or 2;
         float depth = doorZ ? b.Size.Y : b.Size.X;
         if (LandBau.Variant(b, 3) == 2 && depth >= 6) { b.Porch = 1; LandBau.Cut(b, b.DoorSide, 1); }
@@ -57,7 +58,7 @@ internal static class Schuppen
         int porch = b.Porch > 0 ? Porch(w, b, p, m) : 0;
         if (b.Enterable)
         {
-            if (v == 1) { int u0 = Math.Max(1, (f.Wu - 1) / 2); LandBau.GateRamp(w, p, f, u0, 2, BMat.Beton); }
+            if (v == 1) { int u0 = Math.Max(1, (f.Wu - 1) / 2); LandBau.GateRamp(w, p, f, u0, 2, BMat.Ziegel); }
             else DoorSteps(w, b, p, BMat.Holz, m.found, porch);
         }
         if (p.State == PoiState.Ruine) return;

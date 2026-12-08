@@ -13,7 +13,7 @@ namespace LordSurvival.World;
 /// </summary>
 internal static class Unterstand
 {
-    internal static void Plan(WorldGen w, Settlement s, Building b, Rng r) => b.Height = StoreyCells + 3;
+    internal static void Plan(WorldGen w, Settlement s, Building b, Rng r) { b.Height = StoreyCells + 3; b.Style = LandBau.Variant(b, 3); }
 
     /// <summary>Keine Tür (offen); Räume keine.</summary>
     internal static void Openings(Building b, Rng r) { b.Openings.Clear(); b.Cuts = Array.Empty<float>(); b.InnerDoor = Array.Empty<float>(); }

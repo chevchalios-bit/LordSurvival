@@ -18,6 +18,7 @@ internal static class Stall
     internal static void Plan(WorldGen w, Settlement s, Building b, Rng r)
     {
         b.Height = StoreyCells + 4;
+        b.Style = LandBau.Variant(b, 3);   // vor dem Zuschnitt festhalten (Mitte verschiebt sich)
         // Tür in die Längsseite (Futtergang)
         bool doorZ = b.DoorSide is 0 or 2;
         float wall = doorZ ? b.Size.X : b.Size.Y, depth = doorZ ? b.Size.Y : b.Size.X;
@@ -103,10 +104,10 @@ internal static class Stall
             if (v == 1) Annex(w, b, p, m, r);
             else Scheune.LeanTo(w, b, p, b.AnnexSide, 3, false);
         }
-        if (b.Enterable) DoorSteps(w, b, p, BMat.Beton, m.found, 0);
+        if (b.Enterable) DoorSteps(w, b, p, BMat.Ziegel, m.found, 0);
         var gf = new LandBau.Frame(p, (b.DoorSide + 3) % 4);
         int gu = Enumerable.Range(0, gf.Wu + 1).FirstOrDefault(u => gf.At(u, 0) == f.At(0, 1) || gf.At(u, 0) == f.At(0, 2));
-        LandBau.GateRamp(w, p, gf, gu, 2, BMat.Beton);
+        LandBau.GateRamp(w, p, gf, gu, 2, BMat.Ziegel);
 
         if (p.State == PoiState.Ruine) return;
         var rr = new Rng(Rng.Mix((ulong)b.HouseId + 13, 0x57A11));

@@ -18,6 +18,7 @@ internal static class Bauernhaus
     internal static void Plan(WorldGen w, Settlement s, Building b, Rng r)
     {
         b.Height = StoreyCells + 1 + 5;
+        b.Style = LandBau.Variant(b, 3);   // vor dem Zuschnitt festhalten (Mitte verschiebt sich)
         int v = LandBau.Variant(b, 3);
         bool doorZ = b.DoorSide is 0 or 2;
         int depth = (int)MathF.Round(doorZ ? b.Size.Y : b.Size.X);

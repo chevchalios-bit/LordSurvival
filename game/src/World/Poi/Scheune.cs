@@ -24,6 +24,7 @@ internal static class Scheune
     internal static void Plan(WorldGen w, Settlement s, Building b, Rng r)
     {
         b.Height = WallCells + 5;
+        b.Style = LandBau.Variant(b, 3);   // vor dem Zuschnitt festhalten (Mitte verschiebt sich)
         int v = LandBau.Variant(b, 3);
         // Remise an einer Seite ohne Tor (Variante 1 und 2), nur wo die Scheune danach mindestens 10 × 10 m bleibt
         if (v == 0) return;
@@ -114,9 +115,9 @@ internal static class Scheune
         }
 
         if (b.AnnexSide >= 0) LeanTo(w, b, p, b.AnnexSide, 3, v == 2);
-        if (b.Enterable) DoorSteps(w, b, p, BMat.Beton, m.found, 0);
-        LandBau.GateRamp(w, p, f, u0, gw, BMat.Beton);
-        if (back is LandBau.Frame bf) { var (bu, bw) = Gate(bf); LandBau.GateRamp(w, p, bf, bu, bw, BMat.Beton); }
+        if (b.Enterable) DoorSteps(w, b, p, BMat.Ziegel, m.found, 0);
+        LandBau.GateRamp(w, p, f, u0, gw, BMat.Ziegel);
+        if (back is LandBau.Frame bf) { var (bu, bw) = Gate(bf); LandBau.GateRamp(w, p, bf, bu, bw, BMat.Ziegel); }
 
         if (p.State == PoiState.Ruine) return;
         // Heu und Stroh: Ballenstapel auf den Heuböden, ein Stapel in der Tenne, Wagen, Werkzeug
@@ -147,7 +148,7 @@ internal static class Scheune
     }
 
     /// <summary>Remise mit Pultdach an der Seite side (depth Zellen nach außen): Pfosten vorn alle 3 m, Pultdach (7°) steigt zur Wand,
-    /// Unterkante außen 3,0 m (≥ 2,20 m, Maßstab M-35). closed = Stirnseiten zu, sonst offen. Betonboden auf Bodenhöhe.</summary>
+    /// Unterkante außen 3,0 m (≥ 2,20 m, Maßstab M-35). closed = Stirnseiten zu, sonst offen. Boden = Gelände.</summary>
     internal static void LeanTo(WorldGen w, Building b, PoiBlocks.Plan p, int side, int depth, bool closed)
     {
         var f = new LandBau.Frame(p, side);
@@ -157,12 +158,13 @@ internal static class Scheune
             for (int k = 1; k <= depth; k++)
             {
                 var c = f.At(u, 0); int x = c.x + o.x * k, z = c.z + o.z * k;
-                Put(p, x, p.Yg - 1, z, BShape.Block, BMat.Beton, 0, Part.Fundament);
-                Column(w, p, x, p.Yg - 1, z, BMat.Ziegel);
                 Put(p, x, p.Yg + 3, z, Plate(depth - k, depth + 1 - k), BMat.Holz, rise, Part.Vordach);
                 bool end = u == 0 || u == f.Wu;
-                if (k == depth && (end || u % 3 == 0)) LandBau.Post(p, x, z, p.Yg, 3);
-                else if (closed && end && k < depth)
+                // Boden der Remise ist das Gelände (keine Platte, Nachtrag H); Pfosten und Stirnwände stehen auf Ziegelpfeilern bis ins Gelände
+                bool post = k == depth && (end || u % 3 == 0), wall = closed && end && k < depth;
+                if (post || wall) { Put(p, x, p.Yg - 1, z, BShape.Block, BMat.Ziegel, 0, Part.Fundament); Column(w, p, x, p.Yg - 1, z, BMat.Ziegel); }
+                if (post) LandBau.Post(p, x, z, p.Yg, 3);
+                else if (wall)
                     for (int y = p.Yg; y < p.Yg + 3; y++) Put(p, x, y, z, WallMid, BMat.Holz, f.WallRot(false), Part.Wand);
             }
         // Brennholz an der Scheunenwand unter der Remise
