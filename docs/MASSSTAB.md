@@ -25,6 +25,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Einzeltür (Haus, Innen, Metall, Tresor) | 1 × 2 × 1 Blöcke | blocks.xml |
 | Doppeltür, Schiebetür | 2 × 2 × 1 | blocks.xml |
 | Garagentor | 3 × 3, 4 × 3, 5 × 3; Rolltor bis 7 × 4 | blocks.xml |
+| Weitere Öffnungen | Luke (Holz, Eisen, Kanaldeckel) 1 × 1; Kellertür doppelt 2 × 2 liegend; Zauntor doppelt 5 × 3; Großes Holztor 5 × 5; Containertür 3 × 3; Rolltor 3 × 3, 5 × 4, 7 × 4 | blocks.xml (gezählt 8.12.) |
 | Werkbank, Schmiede | 2 × 2 × 1 | blocks.xml |
 | Chemiestation | 3 × 2 × 1 | blocks.xml |
 | Lagerfeuer, Kiste, Holzkiste | 1 × 1 × 1 | blocks.xml |
@@ -65,7 +66,8 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Einzeltür | Öffnung 1 × 2 Blöcke, **lichte Breite ≥ 0,80 m, lichte Höhe ≥ 1,875 m** (Spieler 1,80 + Luft) | POI v1: 1 × 2 Zellen ok; Türrahmen-Form „tuer“ hat in jedem Feld einen Sturz bei 0,88 m (Blocks.cs, Formliste Nr. 10); Starthaus stapelt 3 davon (Main.cs:389) | **P1 M-04** |
 | Türöffnung ½ Block | 0,50 m lichte Breite < Spielerdurchmesser 0,64 m | Formen to_4_* (PR #15) | **P2 M-05** als „nicht begehbar“ kennzeichnen |
 | Doppeltür, Tor | 2 × 2, Garagentor 3 × 3 bis 5 × 3 | – | – |
-| Garagentor Pkw (Wohnhaus) | licht ≥ 2,20 m hoch (2,20–2,50), ≥ 2,50 m breit (3 m empfohlen), Sturz als Formblock wie bei Türen (Ober-QS 7.12. 08:01). Werkstatt, Feuerwache, Lkw-Halle weiter 3 × 3 bis 5 × 3 | POI 07132a16: 3 × 2,50 | ok |
+| Öffnungen allgemein (Lord 8.12. 07:05) | **Jede Öffnung in ganzen Blöcken wie im Vorbild:** Tür 1 × 2, Doppeltür 2 × 2, Fenster 1 × 1 (Brüstung 1, Sturz 2), Luke 1 × 1, Garagentor 3 × 3 bis 5 × 3, Rolltor 3 × 3 bis 7 × 4. Kein Teilblock-Sturz, keine halben Öffnungen als Durchgang (to_4 nur Deko, M-05). Lichte Maße ergeben sich aus dem Block (Tür 1,00 × 2,00). | POI R4: Tür/Fenster ok | – |
+| Garagentor Pkw (Wohnhaus) | **3 × 3 Blöcke wie Vorbild** (Lord 8.12. ersetzt Ober-QS 7.12. „2,20–2,50 mit Sturz“). Werkstatt, Feuerwache, Lkw-Halle 4 × 3 bis 5 × 3 | POI 07132a16: 3 × 2,50 mit Sturz | **P1 M-39** |
 | Fenster Wohnhaus | Brüstung 0,9 bis 1,0 m, Sturz 2,0 bis 2,1 m | POI v1: Brüstung 0,5 m, Öffnung 0,5 bis 2,0 m; alter Generator 1,0 / 2,1 ok | **P2 M-06** (Brüstung niedrig, Parkour-Absicht mit Lord klären) |
 | Innenwand | 0,1 bis 0,2 m | Wand-Form 0,2 m | ok |
 | Treppe | 1 Block hoch auf 1 Block Länge wie Vorbild, 3 bis 6 Stufen je Block | 3 Stufen je Block | ok |
@@ -170,6 +172,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-36 | erledigt (7c8b59c1: immer 6 lang, Tor zur Front, 5,75 m Fahrlänge, Test) | POI-Garage (g9tovz 87935f2d/0adab28, PoiBlocks.Wing): Fahrtrichtung zu kurz für ein Auto. Tor in der Außenwand: 4 Zellen tief ≈3,25 m licht; Tor in der Hausfront mit Länge 5: ≈4,25 m licht. Soll: Einfahrtslänge ≥6 Zellen (≈5,25 m licht, Pkw 4,5–5 m, Vorbild Polizeiauto 5 Blöcke), Breite ≥3 m licht. Tor 3×2 m ok, Traufe 3,0 ok. | POI-Designer |
 | M-37 | erledigt (g9tovz 07132a16: Laibung volle Wandteile, Öffnung 1,00 m, mit Türblatt 0,91 m, Test) | POI v1 r3 (7c8b59c): Haustür, Anbautür lichte Breite 0,75 m zwischen ¼-Wänden (QS_CHECK Liste M). Soll ≥0,80 m (3.2). Vorschlag: Laibung je Seite ≤0,10 m oder Tür-Laibungsteil statt ¼-Wand an der Öffnung. | POI-Designer |
 | M-38 | erledigt (07132a16: Tor 3 × 2,50 m, Sturz, Test) | POI-Garagentor 3 × 2,0 m; Tabelle 3.2 nennt Garagentor 3 × 3 bis 5 × 3 (Vorbild). Bei Freigabe M-36 übersehen. Soll (Ober-QS 7.12.): Pkw-Garagentor licht ≥2,20 m hoch, ≥2,50 m breit. | POI-Designer, Ober-QS |
+| M-39 | P1 | Garagentor (g9tovz 07132a16): 3 × 2,50 m mit Sturz q_r8_r4_m2. Lord 8.12.: Öffnungen in ganzen Blöcken wie 7 Days → Tor 3 × 3 Blöcke ohne Sturz (Garagenwand mindestens 3 hoch, Traufe dann über 3,0). | POI-Designer |
 
 ## 6. Werkzeug
 
