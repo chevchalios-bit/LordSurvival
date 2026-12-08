@@ -16,7 +16,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
 ## Offen (Stand 8.12. 10:00 Berlin)
-**main 1191ec4f** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13). Endfrei, Push wartet auf Lord: master-812c 4097d224 (M, 04c, Option 64/150).
+**main 43edbda0** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d). Endfrei, Push wartet auf Lord: master-812c 4097d224 (04c, Option 64/150; Merge lokal 72f09cf3).
 
 - PR #8 Waffen W1 (0b9b8edd): Makarov R3 frei (Bild-QS + Ober-QS), Faust/Rohr/Machete frei; P1 Axt „Treffen“ (Blatt nicht im Bild). Danach Code-QS + Bündel mit #36/35cb6836.
 - PR #37 Haltbarkeit/Schaden nach Vorbild (2db0670a): Ober-QS + Game Designer frei; Code-QS P1 (Test HpLegacy-Umrechnung), P2 Division durch 0.
@@ -36,3 +36,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 11:13 Berlin: Lord korrigiert Höchstwert 200 → 150. Nachtrag L angepasst; #40 erfüllt P1-3 damit (Standard 64, Stufen bis 150).
 - 8.12. 11:15 Berlin: UI-PR #41 (418a9aa, Reglergrenzen + Infotafel): bei Bild-QS (Fassung 2 ui/einstellungen/hordenzahl) und Code-QS. #40 Kopf 08f6aa8 Standard muss Index 8 (64) sein.
 - 8.12. 11:17 Berlin: ENDFREIGABE master-812c 4097d224 (enthält 5f3e199f 04c Buchenwald nur Wald/Vegetation, Zielbild 04a; 10g/12 Option 64/150 nach Nachtrag L 4927cdde; txt+docx geprüft). Ersetzt 12a5a48d als zu mergenden Stand. abschalten-812 gestoppt.
+- 8.12. 11:20 Berlin: main 43edbda0 geprüft: 751d86c2 = merge-tree(1191ec4f, 56730413) OK, 43edbda0 = merge-tree(751d86c2, 12a5a48d) OK, keine fremden Commits.
