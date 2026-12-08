@@ -129,7 +129,7 @@ internal static class Werkstatt
                 break;
         }
         // Vordach (Blech) über Bürotür und -fenster
-        if (info.Form != 2)
+        if (info.Form == 0)   // Satteldach: der Dachüberstand deckt die Bürotür schon
         {
             int oa = Math.Max(Lo(g, F) + 1, info.OfficeDoor - 1), oe = Math.Min(Hi(g, F) - 1, info.OfficeDoor + 1);
             Awning(g, F, oa, oe);
@@ -137,7 +137,7 @@ internal static class Werkstatt
         // Schild über dem (ersten) Tor auf dem Sturz
         var (g0, gw0) = info.Gates[0];
         var (gl, glw) = info.Gates[^1];
-        Sign(g, F, g0, gl + glw - 1, Mat.Facade, Mat.Plaster, g.Top - 0.5f);
+        Sign(g, F, g0, gl + glw - 1, Mat.Facade, Mat.Plaster, info.Form == 1 ? g.Yg + g.GateH + 0.42f : g.Top - 0.5f);   // Satteldach: unter dem Überstand
         Steps(g);
         Leaves(g);
         Wreck(g);

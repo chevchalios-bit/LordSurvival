@@ -128,7 +128,7 @@ internal static class Laden
             case 1:
                 // Satteldach (First über der langen Seite: Giebel zur Straße bei tiefen Läden), Schild über der Tür
                 PoiBlocks.GableRoof(p, g.Top, g.Mats, art == Art.Dorfladen && lr.Chance(0.5));
-                Sign(g, F, door - 1, door + 1, SignBoard(art), Mat.Plaster);
+                Sign(g, F, door - 1, door + 1, SignBoard(art), Mat.Plaster, g.Yg + 2.55f);   // über der Tür, unter dem Dachüberstand sichtbar
                 break;
             default:
                 // Flachdach mit Attika, Vordach auf Stahlstützen über die ganze Front (2 Zellen), Schild auf dem Vordach

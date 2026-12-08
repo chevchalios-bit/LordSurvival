@@ -129,6 +129,10 @@ public static partial class TestRunner
                     // keine Grundplatte: Betonfläche mit freier Kante höchstens 0,55 m über dem Gelände (POI-Designer f366f48)
                     var slabs = PoiBlocks.FreeSlabEdges(w, p);
                     if (slabs.Count > 0) problems.Add($"{id}: Grundplatte {slabs.Count}× ({string.Join(" ", slabs.Take(2))})");
+                    // Schläfer (R28): mindestens einer, Art gesetzt, auf freiem Boden innen
+                    if (p.Sleepers.Count == 0 || b.ZombieArt.Length == 0) problems.Add($"{id}: keine Schläfer/Zombie-Art");
+                    foreach (var (sp, _) in p.Sleepers)
+                        if (!b.Interior.HasPoint(new Vector2(sp.X, sp.Z)) || p.Cells.ContainsKey(((int)MathF.Floor(sp.X), p.Yg, (int)MathF.Floor(sp.Z)))) { problems.Add($"{id}: Schläfer nicht auf freiem Boden bei {sp}"); break; }
                     // nichts schwebt: jeder Gegenstand über 0,3 m hat einen Block unter oder neben sich (Regal, Tresen, Wand, Säule …)
                     foreach (var (pc, psz, pname, _) in p.Props)
                         if (!Gewerbe.Held(p, pc, psz)) { problems.Add($"{id}: {pname} schwebt bei {pc.X:0.0},{pc.Y - psz.Y / 2:0.0},{pc.Z:0.0}"); break; }

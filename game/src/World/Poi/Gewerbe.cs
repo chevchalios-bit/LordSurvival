@@ -676,7 +676,7 @@ internal static class Gewerbe
         p.KeepCrates.AddRange(Enumerable.Range(0, b.Crates.Count));
         PoiBlocks.ApplyState(b, p, r);
         PoiBlocks.Settle(p);
-        // keine Grundplatte (Nachtrag H, gemeinsame Prüfung FreeSlabEdges): Betonkanten auf Bodenhöhe, die mehr als 0,5 m über dem Gelände
+        // keine Grundplatte (Nachtrag H, gemeinsame Prüfung FreeSlabEdges): Betonkanten auf Bodenhöhe, die mehr als 0,2 m (Bordstein) über dem Gelände
         // stehen (Vorplatz, Rampe, Parkplatz, Sockelrand am Hang), werden gemauerte Stützkante (PlinthMat) wie bei den Wohnhäusern
         foreach (var k in p.Cells.Keys.Where(k => k.y == p.Yg - 1).OrderBy(k => k).ToList())
         {
@@ -686,10 +686,11 @@ internal static class Gewerbe
             {
                 if (p.Cells.ContainsKey((k.x + dx, k.y, k.z + dz))) continue;
                 if (k.x + dx > p.X0 && k.x + dx < p.X1 && k.z + dz > p.Z0 && k.z + dz < p.Z1) continue;
-                if (p.Yg - w.Height(k.x + 0.5f + dx * 0.6f, k.z + 0.5f + dz * 0.6f) <= 0.5f) continue;
+                if (p.Yg - w.Height(k.x + 0.5f + dx * 0.6f, k.z + 0.5f + dz * 0.6f) <= 0.18f) continue;
                 c.Mat = PoiBlocks.PlinthMat; p.Cells[k] = c; break;
             }
         }
+        Sleepers(b, p, r);
         for (int i = 0; i < p.Props.Count; i++)
         {
             var (c, sz, name, m) = p.Props[i];
@@ -700,6 +701,31 @@ internal static class Gewerbe
             else if (sz.Z < sz.Y) flat = new Vector3(sz.X, sz.Z, sz.Y);
             float gy = b.Footprint.HasPoint(new Vector2(c.X, c.Z)) ? p.Yg : MathF.Max(w.Height(c.X, c.Z), p.Yg - 0.12f);
             p.Props[i] = (new Vector3(c.X, gy + flat.Y / 2 + 0.01f, c.Z), flat, name, m);
+        }
+    }
+
+    /// <summary>Schläferplätze (Roadmap R28): je etwa 40 m² ein Platz auf freiem Boden innen (Ruine weniger); der erste ist das Personal
+    /// der Art (Building.ZombieArt), die übrigen Kundschaft. Werkstatt nur Mechaniker.</summary>
+    static void Sleepers(Building b, PoiBlocks.Plan p, Rng r)
+    {
+        (string staff, string guest) = b.Kind switch
+        {
+            BuildingKind.Workshop => ("mechaniker", "mechaniker"),
+            BuildingKind.RestStop => ("kellner", "reisender"),
+            _ => ("verkaeufer", "kunde"),
+        };
+        b.ZombieArt = staff;
+        var lr = new Rng(Rng.Mix((ulong)(uint)(b.Center.X * 31 + b.Center.Y * 17), 0x51EE9));
+        int n = Math.Clamp((int)(b.Size.X * b.Size.Y / 40f), 1, 6);
+        if (b.State == PoiState.Ruine) n = Math.Max(1, n / 2);
+        var free = new List<(int x, int z)>();
+        for (int x = p.X0 + 1; x < p.X1; x++)
+            for (int z = p.Z0 + 1; z < p.Z1; z++)
+                if (!p.Cells.ContainsKey((x, p.Yg, z)) && !p.Cells.ContainsKey((x, p.Yg + 1, z)) && p.Cells.ContainsKey((x, p.Yg - 1, z))) free.Add((x, z));
+        for (int i = 0; i < n && free.Count > 0; i++)
+        {
+            int k = lr.Int(0, free.Count); var c = free[k]; free.RemoveAt(k);
+            p.Sleepers.Add((new Vector3(c.x + 0.5f, p.Yg, c.z + 0.5f), i == 0 ? staff : guest));
         }
     }
 
