@@ -55,7 +55,8 @@
    ],
    "einheit": "%",
    "vorbild": "7DtD XPMultiplier",
-   "eingebaut": false
+   "eingebaut": true,
+   "wirkt_auf": "Progression.Scaled (Zombies, Aufträge)"
   },
   {
    "schluessel": "tageslaenge",

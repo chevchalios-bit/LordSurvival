@@ -37,7 +37,48 @@ public static class GameDesignTest
         Try("Regel R-E1: Einstellungsliste gültig (Schlüssel eindeutig, Standard im Bereich)", SettingsValid);
         Try("Regel R-E1: Standardwerte ändern nichts am bisherigen Spiel", SettingsDefaultsIdentity);
         Try("Regel R-E1: geänderte Einstellungen wirken (Beute, Hunger, Durst, Zombietempo, Uhr, Blutmond)", SettingsTakeEffect);
+        Try("Regel R-X1: Erfahrungskurve wie Undead Legacy (18.473 × 1,0405 je Stufe, Deckel ab 60, 1 Skillpunkt je Stufe)", XpCurve);
+        Try("Regel R-X2: Erfahrungsquellen (Zombie 500, Aufträge steigend, Einstellung Erfahrung wirkt, Spielstand)", XpSourcesRule);
+        Try("Regel R-X3: Beutestufe aus Stufe, Biom und Ort wie Undead Legacy", LootStageRule);
         return res;
+    }
+
+    private static (bool, string) XpCurve()
+    {
+        long a = Progression.XpToNext(1), b = Progression.XpToNext(2), c60 = Progression.XpToNext(60), c200 = Progression.XpToNext(200);
+        var p = new PlayerXp(); int ups = p.Add((int)(a + b + 5));
+        bool ok = a == 18473 && b == 19221 && c60 == c200 && c60 > 150000 && c60 < 200000 && ups == 2 && p.Level == 3 && p.Xp == 5 && p.SkillPoints == 2;
+        int kills = (int)Math.Ceiling(a / (double)Progression.KillXp(false));
+        return (ok, $"Stufe 1→2 {a}, 2→3 {b}, ab 60 {c60}; {kills} Zombies bis Stufe 2; Aufstieg 2 Stufen → {p.Level}, Rest {p.Xp}, Punkte {p.SkillPoints}");
+    }
+
+    private static (bool, string) XpSourcesRule()
+    {
+        try
+        {
+            GameSettings.ResetAll();
+            var q = Enumerable.Range(1, 6).Select(Progression.QuestXp).ToArray();
+            bool rising = q.Zip(q.Skip(1), (x, y) => y > x).All(v => v);
+            int k = Progression.KillXp(false);
+            GameSettings.Set("erfahrung_faktor", 200); int k2 = Progression.KillXp(false);
+            GameSettings.ResetAll();
+            var p = new PlayerXp(); p.Add(30000);
+            var o = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+            var back = System.Text.Json.JsonSerializer.Deserialize<PlayerXp>(System.Text.Json.JsonSerializer.Serialize(p, o), o);
+            bool save = back.Level == p.Level && back.Xp == p.Xp && back.SkillPoints == p.SkillPoints;
+            bool ok = k == 500 && k2 == 1000 && rising && q[0] == 1000 && save;
+            return (ok, $"Zombie {k} (200 %: {k2}), Aufträge {string.Join("/", q)}, Spielstand Stufe {back.Level} Rest {back.Xp} ok={save}");
+        }
+        finally { GameSettings.ResetAll(); }
+    }
+
+    private static (bool, string) LootStageRule()
+    {
+        int forest = Progression.LootStage(10, Biome.Buchenwald), burnt = Progression.LootStage(10, Biome.Brandgebiet), mine = Progression.LootStage(10, Biome.Tagebau);
+        int snow = Progression.LootStage(10, Biome.Hochgebirge), waste = Progression.LootStage(10, Biome.Oedland);
+        int t5 = Progression.LootStage(10, Biome.Buchenwald, 5), start = Progression.LootStage(1, Biome.Buchenwald);
+        bool ok = start == 1 && forest == 10 && burnt == 20 && mine == 30 && snow == 40 && waste == 50 && t5 == 27 && waste > snow;
+        return (ok, $"Stufe 10: Wald {forest}, Brand {burnt}, Tagebau {mine}, Hochgebirge {snow}, Ödland {waste}; Wald Ort-Stufe 5: {t5}; Start {start}");
     }
 
     private static (bool, string) AllTradable()
@@ -205,7 +246,7 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor" };
 
     private static (bool, string) SettingsValid()
     {

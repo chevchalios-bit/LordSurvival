@@ -22,7 +22,10 @@ Alle Zahlen sind Startwerte für die Balance und werden im Beta-Test angepasst (
 | R-W1 | Woher Waffen kommen (Makarov, 8.12.): Patronen 9×18 in etwa 3–12 % der Kisten (Haus, Schlafzimmer, Keller, Laden, Bunker), die Makarov in 0,2–1,5 % (Schlafzimmer, Bunkerlager, Geheimraum). Händler ab Stufe 2: Patronen 10–30 (70 %), Makarov 15 %, ab Stufe 3 35 %. Zustände: gut erhalten ×1,2, zerstört ×0,7, völlig zerstört ×0,4. | `beute.json` Gruppe „waffen“, `Trade.RollStock` | Regel R-W1/R-W3 |
 | R-W2 | Schusswaffen entstehen aus Teilen (Lord 8.12., ausdrücklich Einzelteile statt des UL-Teilesatzes). Teile je Waffenklasse in `game/data/waffenteile.json`: Pistolenrahmen 35, Schlitten 40, Lauf 40, Magazin 20, Schlagbolzen und Federsatz 8 Marken. Der Federsatz ist für alle Schusswaffen gemeinsam und wie in UL nur als Fund oder beim Händler zu haben. Die Makarov wird am **Ballistiktisch** montiert (Teile + 6 Nägel, 45 min, Wissen „Pistolenbau“), Herstellwert 171 ≤ Grundwert 180 (R-H3). Teile liegen in Werkstatt und Bunker, das Magazin auch im Schlafzimmer, beim Händler ab Stufe 2. Die Tabellen „polizei“ und „waffenschrank“ sind vorbereitet. | `Actors/WeaponParts.cs`, `beute.json`, `Trade.RollStock` | Regel R-W2 |
 | R-W3 | Rezepte nach Undead Legacy 2.7 (Lord 8.12. 09:00, Dauerregel). Der Ballistiktisch ist eine eigene Station (Bausatz an der Werkbank, Wissen „Grundlagen Schusswaffen“). Patronen (10) = 10 Geschossspitzen + 10 Schießpulver + 10 Hülsen am Ballistiktisch. Schießpulver (5) = 2 Holzkohle + 1 Salpeter + 1 Schwefel an der Chemiestation (Wissen „Schießpulver“). Spitzen (10) bzw. Hülsen (10) = 2 Blei- bzw. Messingschrott + 1 Holzkohle an der Schmiede. Patrone 5 Marken. Abweichung von UL: kein Schmelzofen mit Barren und kein Kohlepulver, solange es diese Stationen nicht gibt. Freischaltung über Forschungsunterlagen statt UL-Forschungsbaum. | `waffenteile.json`, `StationKind.Ballistik` | Regel R-W1/R-W3 |
-| R-E1 | Spieleinstellungen stehen als Daten in `game/data/spieleinstellungen.json` (Schlüssel, Name, Kategorie, Typ, Standard, Bereich, Vorbild, eingebaut). Standard = heutiges Spiel bzw. Vorbild 7DtD/UL. Spielerwerte in `user://spieleinstellungen.json`, nur geänderte Schlüssel, auf den Bereich begrenzt. Eingebaut sind 10 von 36: Tageslänge, Blutmond-Abstand/-Fenster/-Warnung/-Gegnerzahl, Zombietempo Tag/Nacht, Beutemenge, Hunger, Durst. Die übrigen kommen mit ihrem System. Grafik und Tasten: UI-/TA-Thread. | `Core/GameSettings.cs`, `Main.LoadSettings` | Regel R-E1 (3 Tests) |
+| R-E1 | Spieleinstellungen stehen als Daten in `game/data/spieleinstellungen.json` (Schlüssel, Name, Kategorie, Typ, Standard, Bereich, Vorbild, eingebaut). Standard = heutiges Spiel bzw. Vorbild 7DtD/UL. Spielerwerte in `user://spieleinstellungen.json`, nur geänderte Schlüssel, auf den Bereich begrenzt. Eingebaut sind 11 von 36: Erfahrung, Tageslänge, Blutmond-Abstand/-Fenster/-Warnung/-Gegnerzahl, Zombietempo Tag/Nacht, Beutemenge, Hunger, Durst. Die übrigen kommen mit ihrem System. Grafik und Tasten: UI-/TA-Thread. | `Core/GameSettings.cs`, `Main.LoadSettings` | Regel R-E1 (3 Tests) |
+| R-X1 | Erfahrung und Stufen wie Undead Legacy (progression.xml): Stufe 1→2 braucht 18.473 Erfahrung, jede Stufe × 1,0405, ab Stufe 60 gleichbleibend (≈ 192.000), höchstens Stufe 300, 1 Skillpunkt je Stufe. Alte Spielstände ohne Erfahrung bekommen sie aus den Kills nachgerechnet. | `data/fortschritt.json`, `Actors/Progression.cs` (`PlayerXp`), `SaveData.Xp` | Regel R-X1 |
+| R-X2 | Erfahrungsquellen: Zombie 500 (UL/Vanilla „normal“, ≈ 37 Kills bis Stufe 2), Blutmondzombie 500 (Master 10c: normale Erfahrung), Aufträge nach Stufe 1.000/2.500/5.000/7.500/10.000/15.000 (UL quests.xml 1.000–20.000). Alles × Einstellung „Erfahrung“. Herstellen, Abbau, Reparatur und Heilen folgen mit den UL-Tätigkeitsskills. | `Progression.KillXp`, `QuestXp`, `Main.GainXp` | Regel R-X2 |
+| R-X3 | Beutestufe (getrennt von der Gegnerstufe, Master 06): Stufe × (1 + Biom-% + Ort-%) + Biom-Plus + Ort-Plus. Biom wie UL: Buchenwald/Aue/Bergwald 0, Brandgebiet +5/+50 %, Tagebau +10/+100 %, Hochgebirge +15/+150 %, Ödland +20/+200 %. Ort-Stufe 1–5: +3…+15 und +5…+25 %. Die Beutetabellen nutzen sie, sobald Einträge Stufen haben (nächster Schritt). | `Progression.LootStage` | Regel R-X3 |
 
 ### Nährwerte (eine Quelle: `Survival.Nutrition`)
 
@@ -114,3 +117,25 @@ Die Würfelfolge ist gleich geblieben, R-L2 vergleicht weiterhin 8.500 Kisten mi
 ### R-E1 Einstellungen (8.12.)
 
 Heiße Pfade (Zombie-Jagdtempo je Bild, Hunger/Durst je Schritt, Beute je Fund) lesen nur fünf vorab gerechnete statische Faktoren: eine Multiplikation mehr, keine Wörterbuchsuche, keine Zuweisung. Bei Beutemenge 100 % wird kein zusätzlicher Wurf gemacht, die Würfelfolge bleibt gleich. Die Datei wird einmal beim Start gelesen.
+
+### R-X1–R-X3 Erfahrung (8.12.)
+
+Erfahrung wird nur bei einem Kill oder einer Auftragsabgabe gutgeschrieben, nie je Bild. Die Erfahrungskurve wird einmal als Tabelle mit 301 Einträgen gerechnet (2,4 KB), danach ist jeder Aufstieg ein Feldzugriff ohne Zuweisung.
+
+## 6. Abgleich mit Undead Legacy (Lord 8.12.: Beute, Erfahrung, Skills, Fortschritt wie UL)
+
+Gelesen in UL 2.7 auf Lords PC (nur lesend): progression.xml, Custom/loot_templates.xml, loot_groups.xml, loot_containers.xml, qualityinfo.xml, entityclasses.xml, quests.xml, Custom/recipes_skills.xml, recipes_research.xml.
+
+| Bereich | UL | Bei uns | Stand |
+|---|---|---|---|
+| Erfahrung, Stufen | 18.473 × 1,0405, Deckel 60, max. 300, 1 Punkt je Stufe | gleich (R-X1) | übernommen |
+| Erfahrung je Zombie | normal 500, Feral 800+, Radiated 1.100+ | 500 für alle (nur eine Art) | übernommen, Sonderarten mit der Gegner-KI |
+| Beutestufe | Spielerstufe + Biom + POI-Stufe + Skill/Bücher | Formel da (R-X3), Spielerbonus fehlt | teilweise |
+| Beuteaufbau | verschachtelte Gruppen, Wahrscheinlichkeitsvorlagen (5–100 %), Tier 1–6 nach Beutestufe, Qualität 1–90 | flache Tabelle, 1–3 Würfe, „nichts“-Gewicht, kein Tier, keine Qualität | **Abweichung**, nächster Schritt |
+| Kistenarten | eigene Liste je Kiste (Küchenschrank, Kühlschrank, Arzneischrank, Werkzeugkiste, Müll 1–2, Waffentresor Q+1 …) | Tabellen je Raum/POI | **Abweichung**, Umbau mit Beuteaufbau |
+| Zustände | kaputte Varianten mit eigenen Listen (meist Müll) | Zustand ändert Gruppenfaktoren (R-L3) | ähnlich |
+| Zombie-Beutel | 10 % je Kill (Boss 40 %) | prüfen | offen |
+| Skills | Tätigkeitsskills (31, je 100 Stufen, Learn by Doing), Skillbaum 630 Knoten mit Punkten | Skillpunkte werden gesammelt, noch keine Verwendung | **Abweichung**, nach Grundgerüst |
+| Wissen | Bücher (19 Reihen), Forschung an 3 Stationsstufen mit Forschungspunkten | Lesen einer Forschungsakte schaltet ein Wissen frei | **Abweichung**, nach Grundgerüst |
+| Beutemenge/Respawn | Spieloptionen von 7DtD | Einstellungen R-E1 | übernommen |
+| Waffen aus Teilen | ein Pistolenteilesatz | Einzelteile | Ausnahme auf Lords Wunsch (8.12. 08:55) |

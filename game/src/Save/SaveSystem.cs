@@ -66,6 +66,7 @@ public sealed class SaveData
     public double NextHordeHours;
     public List<TileRec> Tiles = new();
     public int Kills;
+    public PlayerXp Xp;              // R-X1 Erfahrung/Stufe (fehlt in alten Ständen → aus Kills nachgerechnet)
     public BloodMoonState BloodMoon;
     public List<BackpackRec> Backpacks = new();
     public string WeatherTarget;
