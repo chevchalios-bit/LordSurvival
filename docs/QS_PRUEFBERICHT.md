@@ -16,9 +16,9 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
 ## Offen (Stand 8.12. 10:00 Berlin)
-**main 42d4394d** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d).
+**main 15a39899** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db).
 
-- PR #8 Waffen W1 (0b9b8edd): Makarov R3 frei (Bild-QS + Ober-QS), Faust/Rohr/Machete frei; P1 Axt „Treffen“ (Blatt nicht im Bild). Danach Code-QS + Bündel mit #36/35cb6836.
+- PR #8 (bee9eb48) und #41 (e3b7bfb7) ENDFREI 8.12. 11:45, Reihenfolge #8 → #41; #36/35cb6836 danach.
 - PR #37 (63b1a7db) ENDFREI 8.12. 11:33; Auflage GameDesignTest R-Z1–R-Z3.
 - PR #40 Gegner-KI (cb8b6828): fachlich frei, wartet Code-QS-Volllauf.
 - PR #38 (56730413) und #39 (21e94206) ENDFREI 8.12. 11:10 Berlin; #38 zuerst, #39 Kopf 5b69b57d endfrei (Delta leer).
@@ -49,3 +49,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 11:37 Berlin: LP-11 Sicherung ohne Ruckler (Spiel-Thread, claude/sicherung-lp11 7d4522a7): Leistung FREI (L9 PC Max 18,09 → 11,07 ms, R ruckelfrei, Gen1 weg). Wartet Code-QS + QS_CHECK 0a. PR #42 Messfahrt Wasser/Vergleichsbild (0017b983): wartet Code-QS.
 - 8.12. 11:39 Berlin: Game Designer qjafv4 8964b083 (G4 1/2/5, Beute nach UL 19 Kistenarten, 173/173, QS_CHECK game_design/QS_CHECK_R-E1_R-X_M4-10.md): wartet Code-QS. P1: Einstellungsliste Hordenzombies Standard 150 → 64 (Lord 09:09).
 - 8.12. 11:40 Berlin: qjafv4 28409fb0: P1 Standard 64 behoben (nur Datendatei, GameDesignTest 26/26). Wartet Code-QS.
+- 8.12. 11:45 Berlin: main 15a39899 = merge-tree(42d4394d, 63b1a7db) OK. ENDFREIGABE PR #8 Waffen W1 genau bee9eb48 (Makarov R3, Faust/Rohr/Machete, Axt; Bild-QS + Ober-QS frei, Code-QS 169/169 im gemeinsamen Lauf #8+#41, Leistung Rig <0,12 ms 0 B) und PR #41 UI genau e3b7bfb7 (Reglergrenzen, Maus-Info, SpacingSpace 1). Discord: Makarov-R3- und Nahkampf-Bilder gemeldet. P2 offen laut Einträgen 11:25/11:26 und Makarov 09:25.
