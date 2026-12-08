@@ -228,9 +228,10 @@ public static partial class TestRunner
         var city = w.Settlements.First(x => x.Type == SettlementType.City);
         var pl = new Vector3(city.Pos.X, w.Height(city.Pos.X, city.Pos.Y), city.Pos.Y);
         var sense = new ZombieSim.PlayerSense { Pos = pl, NoiseRadius = 30, SightRadius = 25, Valid = true };
-        const int M = 5;
+        const int M = 3;
         var row = new string[M]; double[] p99 = new double[M], mx = new double[M]; int[] cell = new int[M], overlap = new int[M];
-        float[] cells = { 2f, 1f, 1f, 1f, 1f }; int[] caps = { 0, 0, 24, 24, 16 }; float[] push = { 0.5f, 0.5f, 0.75f, 1f, 1f };   // Zeile 0 = vorher (2 m, alle, Schub 0,5), Zeile 3 = Spiel (1 m, Grenze 24, Schub 1)
+        // Zeile 0 = Gedränge vor #46 (2 m, alle Nachbarn, Schub 0,5), Zeile 1 = #46 (Schub 1), Zeile 2 = Spiel seit LP-14 (Schub 0,75)
+        float[] cells = { 2f, 1f, 1f }; int[] caps = { 0, 24, 24 }; float[] push = { 0.5f, 1f, 0.75f };
         for (int mode = 0; mode < M; mode++)
         {
             var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8)) { SepCap = caps[mode], HashCell = cells[mode], SepPush = push[mode] };
@@ -256,9 +257,43 @@ public static partial class TestRunner
             row[mode] = string.Format(De, "{0}: Ø {1:0.000}, p99 {2:0.000}, p99,9 {3:0.000}, Max {4:0.000} ms, größte Zelle {5}, nah {6}, Überlappungen < 0,3 m {7}",
                 $"Zelle {cells[mode]} m, Grenze {caps[mode]}, Schub {push[mode]}", times.Average(), p99[mode], times[(int)(times.Count * 0.999)], mx[mode], cell[mode], near.Count, overlap[mode]);
         }
-        // Spiel = Zeile 3 (1 m, Grenze 24, Schub 1). Cloud-CPU ist etwa 3× langsamer als der Referenz-PC: Maßstab ist der Gewinn gegen vorher (Zeile 0),
-        // die Überlappungen dürfen nicht steigen. Das absolute Budget misst der Leistungsprüfer am PC.
-        bool ok = p99[3] <= p99[0] * 0.7 && overlap[3] <= overlap[0];   // Ober-QS P1-1: keine Qualitätseinbuße
+        // Spiel = Zeile 2. Cloud-CPU ist etwa 3× langsamer als der Referenz-PC: Maßstab ist der Gewinn gegen vorher (Zeile 0).
+        // Sperrklinke Überlappungen (Ober-QS P1-1 zu #46, LP-14): nie mehr als vorher und nie über 169 (Stand vor #46).
+        bool ok = p99[2] <= p99[0] * 0.7 && overlap[2] <= overlap[0] && overlap[2] <= 169;
         Check("Blutmond: 600 Jäger im Pulk ohne KI-Spitzen (Gedränge mit Nachbargrenze)", ok, string.Join(" · ", row));
+    }
+
+    /// <summary>LP-14: PushOut sucht nur noch in den Zellen, die der Kreis berührt. Ergebnis muss dem Suchen in allen Zellen im Umkreis gleichen.</summary>
+    private static void ObstaclePushOutCells()
+    {
+        var g = new StaticGrid(16f); var all = new StaticGrid(16f) { PushMargin = 40f }; var r = new Rng(14);
+        for (int k = 0; k < 400; k++)
+        {
+            float x = r.Range(-100, 100), z = r.Range(-100, 100), w = r.Range(0.2f, k % 20 == 0 ? 14f : 4f), d = r.Range(0.2f, 4f);
+            float y0 = r.Range(-1f, 1f), y1 = r.Range(2f, 4f);
+            g.Add(new Rect2(x, z, w, d), y0, y1); all.Add(new Rect2(x, z, w, d), y0, y1);
+        }
+        int missed = 0, differ = 0, moved = 0, n = 20000; const float rad = 0.35f;
+        for (int k = 0; k < n; k++)
+        {
+            float x = r.Range(-110, 110), z = r.Range(-110, 110), y = r.Range(-1f, 1.5f);
+            // Erwartung ohne Raster: berührt der Kreis irgendeine Box in Körperhöhe?
+            bool touch = false;
+            foreach (var b in g.Boxes)
+            {
+                if (y + 1.6f < b.Y0 || y > b.Y1 - 0.3f) continue;
+                float px = Math.Clamp(x, b.X0, b.X1), pz = Math.Clamp(z, b.Z0, b.Z1);
+                if ((x - px) * (x - px) + (z - pz) * (z - pz) < rad * rad) { touch = true; break; }
+            }
+            float nx = x, nz = z, ax = x, az = z;
+            bool m = g.PushOut(ref nx, ref nz, rad, y, out int hit);
+            all.PushOut(ref ax, ref az, rad, y, out _);
+            if (m) moved++;
+            if (touch != m || (m && hit < 0)) missed++;
+            // gleiche Endlage wie mit allen Zellen (Reihenfolge kann bei doppelt eingetragenen Boxen minimal abweichen)
+            if (MathF.Abs(nx - ax) > 0.02f || MathF.Abs(nz - az) > 0.02f) differ++;
+        }
+        Check("Hindernisse: Herausschieben prüft nur berührte Zellen und übersieht keine Box (LP-14)", missed == 0 && differ <= n / 1000 && moved > 500,
+            $"{n} Kreise, verschoben {moved}, übersehen {missed}, Endlage anders als mit allen Zellen {differ}");
     }
 }
