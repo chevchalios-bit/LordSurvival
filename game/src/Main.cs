@@ -2011,7 +2011,7 @@ public partial class Main : Node3D
         int house = inBunker != null ? -1 : _w.HouseAt(p.X, p.Y, p.Z);
         _sim.Update(dt, new ZombieSim.PlayerSense
         {
-            Pos = p, NoiseRadius = _player.NoiseRadius, SightRadius = _player.SightRadius(_env.Daylight), Valid = !_player.Surv.Dead,
+            Pos = p, NoiseRadius = _player.NoiseRadius, SightRadius = _player.SightRadius(_env.Daylight), Valid = !_player.Surv.Dead && !MessVergleich,
             Sheltered = inBunker != null || (house < 0 && _w.Obstacles.Inside(p.X, p.Z, -0.2f)),
             Bunker = inBunker?.Id ?? -1, House = house,
         }, _rnd);
