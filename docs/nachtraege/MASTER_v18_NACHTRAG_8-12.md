@@ -14,7 +14,7 @@ Trefferpunkte aller Baustoffe, Öffnungsblöcke, Weltbauteile und Objekte aus ma
 ## D. Horde: übrige Zombies ruhen, vereinfachte KI (Lord 7.12./8.12.; Kapitel 10g)
 In der Blutmondnacht sind nur Hordenzombies aktiv, reguläre ruhen (Ruhemodus im Spielstand). Obergrenze aktive Horde AliveMax 150, mehr erst nach Leistungsnachweis L8 mit Endgrafik (LP-9). Hordenzombies kennen die Position des Spielers ohne Wahrnehmung; ab 12 m planen sie jeden zweiten Takt neu, nah, im Haus und auf Treppen volle KI. Verhalten sichtbar gleich (Test). Siehe auch NACHTRAG_BLUTMOND_2_7-12.md (Stufenleiter, Ruhemodus, Änderung 3).
 
-## E. Rezepte nach Undead Legacy (Lord 8.12. 09:00: „Rezepte etc sollten sich an undead legacy orientieren....ausser es ist anders gewünscht“; Kapitel 08, 12a)
+## E. Rezepte nach Undead Legacy (siehe auch K) (Lord 8.12. 09:00: „Rezepte etc sollten sich an undead legacy orientieren....ausser es ist anders gewünscht“; Kapitel 08, 12a)
 Rezepte, Stationen, Zutaten, Herstellzeiten und Freischaltung orientieren sich an Undead Legacy (Vorbild: Lords Mods/UndeadLegacy/Config, ul.subquake.com), mit eigenen Namen und Texten. Abweichung nur auf Lords Wunsch. Abgabe: Rezeptliste mit Vorbild-Zuordnung je Rezept, Abnahme Game Designer.
 
 ## F. Schusswaffen aus Einzelteilen (Lord 8.12. 08:55: „Waffenteilen......bolzen und Feder, Pistolen Gehäuse und Magazin und Schlitten als Rezept zb.....so in der Art bei allen Schusswaffen“; Kapitel 07, 08)
@@ -27,4 +27,15 @@ Wetterzustände, Übergänge, Häufigkeiten je Biom, Wind, Niederschlag, Nebel, 
 Gebäude sitzen wie im Vorbild direkt im Gelände: Fundament/Sockel folgt dem Gelände bzw. das Gelände wird an das Gebäude angeglichen; keine sichtbare Grundplatte oder Betonplatte unter Häusern. Gilt für alle Gebäudearten. Prüfung gegen referenz/optik_7days (intern, nichts kopieren).
 
 ## I. Hordennacht: alle anderen Zombies abgeschaltet (Lord 8.12. 09:31; Kapitel 10g)
-„In den Hordennächten … alle anderen Zombies abschalten … man verteidigt seine Base und lootet nicht.“ Bestätigt D: In der Blutmondnacht sind nur Hordenzombies aktiv, alle übrigen sind abgeschaltet (kein Takt, nicht gezeichnet); nach der Nacht wieder wie zuvor.
+„In den Hordennächten … alle anderen Zombies abschalten … man verteidigt seine Base und lootet nicht.“ Bestätigt D: In der Blutmondnacht sind nur Hordenzombies aktiv, alle übrigen sind vollständig abgeschaltet (kein Takt, nicht gezeichnet, nicht treffbar, kein Wecken, keine Ausnahme); die Weckregel aus NACHTRAG_BLUTMOND_2 (Treffer/Nähe < 3 m) entfällt für die Nacht. Um 4 Uhr alle wieder an ihrem Platz.
+
+## J. Keine Nachladeruckler und Freezes, Vorladen beim Weltstart (Lord 8.12. 09:40/09:41; Kapitel 10d, 10e)
+Keine Nachladeruckler oder Freezes, vor allem in der Hordennacht. Prüfregel R in jedem Messlauf L1–L10: p99,9 ≤ 8,33 ms, kein Bild über 13,99 ms (Ruckler, P1), keins über 33,3 ms (Freeze, P1). Neue Läufe L9 Durchquerung (3,6 km mit Sicherung) und L10 Hordenstart. Beim Weltstart wird vorgeladen (Shader/Pipelines, Zombie-Pool, Texturen, Abschnitte); kalt/warm wird gemessen. L8 (längstes Bild ≤ 6,94 ms) bleibt strenger. Umsetzung PR #39.
+
+## K. Undead Legacy als allgemeines Vorbild der Spielmechanik (Lord 8.12. 09:00, 09:44, 09:45; Kapitel 05–09, 11, 12a)
+„Rezepte etc sollten sich an undead legacy orientieren“, „Das selbe gilt für loot, exp etc, skills und alles … wie es undead legacy vorgibt ähnlich verhält“, „Sonstiges was undead legacy vorgibt sollte so ähnlich umgesetzt werden, außer ich möchte etwas anders.“
+Rezepte, Beute, Erfahrung, Stufen, Skills/Perks, Bücher/Freischaltung, Händler, Stationen und sonstige Mechanik orientieren sich ähnlich an Undead Legacy (Quelle nur lesen: Lords Mods/UndeadLegacy/Config, ul.subquake.com; eigene Namen, Texte, Grafiken). Vorrang: 1. ausdrücklicher Wunsch von Lord, 2. Undead Legacy, 3. 7 Days (Grundspiel), 4. übrige Master-Festlegungen. Steht eine Master-Stelle, die nicht auf Lords ausdrücklichem Wunsch beruht, gegen UL, gilt UL; der Lieferant meldet den Fall im Master-Abgleich, die Ober-QS trägt die Änderung als Nachtrag ein. Jede Mechanik-Abgabe nennt die UL-Entsprechung (Datei/Eintrag) oder „kein UL-Vorbild“.
+
+## L. Alles einstellbar, Hordenzombies je Spieler als Option (Lord 8.12. 09:43; Kapitel 10g, 12, 13)
+„Horden Zombies sollten wie beim Original eine Einstellung in den Optionen bekommen, wie viele pro Spieler erscheinen.“ „Generell sollte alles erdenklich mögliche einstellbar sein.“
+Spielregeln werden als Einstellungen angeboten (Welt-/Spieloptionen wie im Vorbild, z. B. Blutmond-Häufigkeit und -Gegner je Spieler, Beutemenge, Erfahrung, Schwierigkeit, Tageslänge, Zombie-Tempo, Gegnerzahl). Hordenzombies je Spieler: Option wie im Vorbild; die Leistungsgrenze (AliveMax, 10g) bleibt als Deckel und wird in der Option angezeigt. Neue Werte kommen als Daten mit Standard aus dem Vorbild, nie fest im Code.
