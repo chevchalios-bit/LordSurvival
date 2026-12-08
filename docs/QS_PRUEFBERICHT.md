@@ -62,3 +62,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 12:20 Berlin: Maßstab: POI-Garagenrampe 0750e80d FREI, P2 M-41 (0,5 m auf 1 m ≈27°, für Fahrzeuge über 2 Zellen strecken). Teil #18, Bilder R4 ausstehend.
 - 8.12. 12:25 Berlin: ENDFREIGABE Magazinstand claude/magazinstand genau 53079351 (Code-QS 181/181, 13b, konfliktfrei mit main 67043e3b). P2: beim Laden Patronen auf Magazingröße begrenzen. #18 0750e80d add/add-Konflikt BloodMoonTests.cs.uid (POI löst).
 - 8.12. 12:27 Berlin: claude/magazin-grenze 74dc432b (P2 Patronen 0..Magazin, RoundsSaveTest, 3 .uid) wartet Code-QS. Achtung: cd74d865 bringt dieselben 3 .uid mit, beim Merge auf gleichen Inhalt prüfen.
+- 8.12. 12:32 Berlin: PR #44 Game Designer (R-Z1–3, R-X1 Altstand-Test, Grafikteil Einstellungsliste → docs/GRAFIKOPTIONEN.md, 186/186) wartet Code-QS. Squash gewünscht: Prüfung dann über Baum-Gleichheit (Squash-Baum = merge-tree(main, freigegebener Kopf)).
