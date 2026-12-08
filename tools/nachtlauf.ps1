@@ -8,6 +8,7 @@
 # Sparregel: Hat sich der Stand (git HEAD) seit dem letzten fertigen Lauf nicht geändert, wird übersprungen (-Immer erzwingt den Lauf).
 param([int]$Tage = 3, [double]$Tagesminuten = 20, [switch]$Aktualisieren, [switch]$Discord, [switch]$Immer)
 $ErrorActionPreference = 'Stop'
+$pullWarnung = ''
 $wurzel = Split-Path -Parent $PSScriptRoot
 Set-Location $wurzel
 $protokoll = Join-Path $wurzel 'tests\results\nachtlauf\nachtlauf_skript.log'
@@ -25,7 +26,7 @@ if ($Aktualisieren) {
     & git pull --ff-only 2>&1 | ForEach-Object { Log "$_" }
     $pullCode = $LASTEXITCODE
     $ErrorActionPreference = 'Stop'
-    if ($pullCode -ne 0) { Log "WARNUNG: git pull fehlgeschlagen (Code $pullCode), der Lauf nutzt den vorhandenen Stand." }
+    if ($pullCode -ne 0) { $pullWarnung = "WARNUNG: git pull fehlgeschlagen (Code $pullCode), getestet wurde der vorhandene (ggf. alte) Stand."; Log $pullWarnung }
 }
 
 $standDatei = Join-Path $wurzel 'tests\results\nachtlauf\letzter_stand.txt'
@@ -81,7 +82,7 @@ if ($ergebnis -eq 'ABSTURZ') {
 $phasen = if (Test-Path $bericht) { Select-String -Path $bericht -Pattern '^\| (tag\d+|hordennacht) \|' | ForEach-Object { $s = $_.Line.Split('|'); "{0}: Ø {1} FPS, p99 {2} ms, max {3} ms, {4}" -f $s[1].Trim(), $s[3].Trim(), $s[4].Trim(), $s[6].Trim(), $s[9].Trim() } } else { @() }
 $fehlerZeile = if (Test-Path $bericht) { (Select-String -Path $bericht -Pattern '^- Fehlerberichte:' | Select-Object -First 1).Line } else { '' }
 $botZeile = if (Test-Path $bericht) { (Select-String -Path $bericht -Pattern '^- Bot:' | Select-Object -First 1).Line } else { '' }
-$kurz = "[Nachtlauf – ungeprüft] $version, $(Get-Date -Format 'dd.MM. HH:mm'): $ergebnis`n" + ($phasen -join "`n") + "`n$fehlerZeile`n$botZeile"
+$kurz = "[Nachtlauf – ungeprüft] $version, $(Get-Date -Format 'dd.MM. HH:mm'): $ergebnis`n" + ($phasen -join "`n") + "`n$fehlerZeile`n$botZeile" + $(if ($pullWarnung) { "`n$pullWarnung" } else { '' })
 Set-Content -Path (Join-Path (Split-Path $bericht) 'KURZ.txt') -Value $kurz -Encoding UTF8
 Log "Ende: $ergebnis (Code $code), Bericht $bericht"
 if ($stand) { Set-Content -Path $standDatei -Value $stand.Trim() -Encoding ASCII }
