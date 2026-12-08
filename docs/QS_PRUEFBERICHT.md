@@ -79,3 +79,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 20:56 Berlin: **ENDFREIGABE Ober-QS Patch BloodMoonHordeLoad_abwechselnd** (qs/Gegner-KI-BlutmondTest/, nur BloodMoonTests.cs): Grenzen unverändert (Ø ≤1,2, p99 ≤1,8, einfach < vorher, 0 B), nur Messung abwechselnd/Median 5×100 gegen Cloud-Rauschen – keine Aufweichung. Code-QS frei, 2× grün auf 8c2ad9d3.
 - 8.12. 20:58 Berlin: Bild-QS TA-innen-musterhaus (be0e8779) GESPERRT: P1 Tapete Icon-Raster, Efeu Punkteklecks, Wasserflecken Propellerform; Vertäfelung frei; Raumbild fehlt.
 - 8.12. 21:04 Berlin: main 7b222aad geprüft: 2f38e13b #64 = 853ed53e OK, b66f5ad1 Rauch-Fix = f364b399 OK, 7b222aad Patch zeilengleich mit freigegebenem Patch. P1 Rauchtest main behoben.
+- 8.12. 21:08 Berlin: Möbel 3c kommode_1/couchtisch_1: Bild-QS FREI (P2 Lack zu gepflegt, Kontaktschatten TA), Bau/Welt R58 UNGEPRÜFT (Debugbild, p95, Abstellfläche, LOD fehlen) → keine Endfreigabe.
