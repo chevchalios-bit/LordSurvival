@@ -113,6 +113,7 @@ public static partial class TestRunner
         Run(SkirtTest);
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
+        Run(SettingsDefaultsTest);
         Run(StationFootprintTest);
         Run(MigrationTest);
         Run(ProgressionTest);
@@ -1369,6 +1370,17 @@ public static partial class TestRunner
         bool modelFits = 1.8f <= w && 0.8f <= d;   // Code-Werkbank 1,8 × 0,8 m (Main.BuildStation) passt in die Felder
         Check("Werkbank belegt 2 × 1 Felder (B41-7)", fit && n == 2 && other && !second && !blocked && rx == 1 && rz == 2 && MathF.Abs(ry - MathF.PI / 2) < 1e-4f && modelFits,
             $"Felder {n}, Mitte ({cx:0.0}, {cz:0.0}) Drehung {yaw:0.00}, Feuer daneben abgewiesen {!second}, Block im Weg abgewiesen {!blocked}, gedreht {rx} × {rz}");
+    }
+
+    private static void SettingsDefaultsTest()
+    {
+        // Ober-QS 8.12. P2: ältere Einstellungsdatei ohne neue Schlüssel lädt still mit Standardwerten
+        var cf = new ConfigFile();
+        cf.SetValue("einstellungen", "UiSounds", false);
+        var a = LordSurvival.UI.Menu.GameSettings.LoadFrom(cf);
+        var d = new LordSurvival.UI.Menu.GameSettings();
+        Check("Einstellungen: fehlende Schlüssel behalten Standard", a.HordePerPlayer == d.HordePerPlayer && d.HordePerPlayer == 8 && !a.UiSounds,
+            $"HordePerPlayer {a.HordePerPlayer} (Standard {d.HordePerPlayer}), UiSounds gelesen {a.UiSounds}");
     }
 
     private static void BeltSelectTest()
