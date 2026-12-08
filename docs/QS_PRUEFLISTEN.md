@@ -46,6 +46,10 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - Platzhalter dürfen rein, wenn sie im Board und im Katalog „Platzhalter“ heißen. Ihr Material darf trotzdem nicht wie Plastik oder ohne Struktur aussehen.
 - Rote Lizenzteile nur privat und in LIZENZ_ROT.txt. Fehlt Herkunft, ist die Abgabe gesperrt.
 
+## 0a. Master-Abgleich (Lord 8.12. 09:33) – Pflicht für jede Abgabe
+- [ ] QS_CHECK hat den Abschnitt „Master-Abgleich“: je Änderung die Master-Stelle (Kapitel, z. B. 04d) oder der Nachtrag (docs/nachtraege/…), und „entspricht“ oder „Abweichung auf Lords Wunsch vom …“.
+- Fehlt der Abschnitt: UNGEPRÜFT zurück. Abweichung ohne Lords Wunsch: P1. Lords neuer Wunsch ohne Nachtrag: P1 an Ober-QS (Nachtrag am selben Tag).
+
 ## A. Jede Vorschau (Lord 17:57)
 
 - [ ] **DURCHSICHT/LÖCHER (Lord 6.12. 19:33, Pflicht bei JEDEM Modell und Bild):** Bild gezielt absuchen, ob dort Himmel, Boden oder Hintergrund durchscheint, wo Körper, Kleidung, Wand oder Teil sein müsste. Besonders prüfen: Ärmel- und Hosenöffnungen, Stümpfe, Schnittkanten, Kragen, Fugen, Blockränder, Fenster und Türen. Pflichtbilder: Gegenlicht, Rückseite und schräg von unten in die Öffnungen. Die TA-Vorschau-Szene (6479f17, docs/VORSCHAU.md) rendert dafür „gegenlicht“ und „seite“ automatisch. Fehlen diese Bilder, ist das P1, jede Durchsicht ebenfalls P1. **Ausnahme (Ober-QS 21:36):** Gewollte Öffnungen, die das echte Vorbild genauso hat (Kühllöcher, Gitter, Lochbleche, Fenster), sind keine Durchsicht. Dafür müssen die Ränder sichtbare Wandstärke haben und von beiden Seiten geschlossen sein, dahinterliegende Teile müssen vorhanden sein, und ein Foto des Vorbilds muss beiliegen.
