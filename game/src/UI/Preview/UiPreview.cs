@@ -245,7 +245,11 @@ public partial class UiPreview : Node
         _mapWin = c;
         if (which == 4 && c is LordSurvival.UI.Menu.SettingsWindow sw) sw.ShowTab(2);
         if (which == 5 && c is LordSurvival.UI.Menu.SettingsWindow sw2) sw2.ShowTab(1);
-        if (which == 6 && c is LordSurvival.UI.Menu.SettingsWindow sw3) sw3.ShowTab(5);
+        if (which == 6 && c is LordSurvival.UI.Menu.SettingsWindow sw3)
+        {
+            sw3.ShowTab(5);   // Reiter „Spiel“; erster Regler bekommt den Fokus, damit die Infotafel seine Zeile erklärt
+            Callable.From(() => { foreach (var n in sw3.FindChildren("*", "HSlider", true, false)) { ((Control)n).GrabFocus(); break; } }).CallDeferred();
+        }
     }
 
     private HudView _hud;
