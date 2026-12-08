@@ -75,7 +75,7 @@ public static class Craft
     private static Recipe[] BaseRecipes() => new Recipe[]
     {
         // Handarbeit (im Rucksack)
-        new("verband", "Verband", StationKind.Hand, new[] { ("stoff", 2) }, ("verband", 1), 6, null, "Arznei"),
+        new("verband", "Verband", StationKind.Hand, new[] { ("stoff", 2) }, ("verband", 1), 5, null, "Arznei"),   // UL medicalBandage: 2 Stoff, 5 s
         new("schiene", "Schiene", StationKind.Hand, new[] { ("holz", 1), ("stoff", 1) }, ("schiene", 1), 10, null, "Arznei"),
         new("keule", "Holzkeule", StationKind.Hand, new[] { ("holz", 2) }, ("keule", 1), 15, null, "Waffen"),
         new("schlafsack", "Schlafsack", StationKind.Hand, new[] { ("stoff", 6) }, ("schlafsack", 1), 15, null, "Stationen"),
@@ -87,7 +87,7 @@ public static class Craft
         new("abkochen", "Wasser abkochen", StationKind.Lagerfeuer, new[] { ("brunnenwasser", 1) }, ("wasser", 1), 20, null, "Versorgung", "kochtopf"),
         new("eintopf", "Eintopf (2)", StationKind.Lagerfeuer, new[] { ("konserve", 2), ("wasser", 1) }, ("eintopf", 2), 30, null, "Versorgung", "kochtopf"),   // Kochen lohnt sich: +36 % Nährwert (R-V3)
         new("holzkohle", "Holzkohle", StationKind.Lagerfeuer, new[] { ("holz", 3) }, ("holzkohle", 2), 45, null, "Brennstoffe"),
-        new("braten", "Konserve mit Wasser erhitzen", StationKind.Lagerfeuer, new[] { ("konserve", 1), ("wasser", 1) }, ("eintopf", 1), 20, null, "Versorgung", "kochtopf"),   // vorher 1 Konserve → Eintopf: aus 35 wurden 75 Nährwert (R-V3)
+        // „braten“ (Konserve erhitzen) entfernt: UL hat kein Rezept zum Erwärmen von Dosen (recipes.xml), Konserven werden direkt gegessen (8.12., R-C1)
         // Werkbank: Holzbearbeitung, Holzbauteile, Stationen, Wiederverwertung
         new("brett", "Bretter (4)", StationKind.Werkbank, new[] { ("holz", 2) }, ("brett", 4), 10, null, "Werkstoffe"),
         new("bau_holz_block", "Holzblock", StationKind.Werkbank, new[] { ("brett", 4), ("naegel", 4) }, ("bau_holz_block", 1), 12, null, "Bauteile"),
@@ -200,6 +200,7 @@ public static class Craft
     };
 
     public static Recipe Get(string id) => All.First(r => r.Id == id);
+    public static Recipe Find(string id) => All.FirstOrDefault(r => r.Id == id);
     public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", StationKind.Ballistik => "Ballistiktisch", _ => "Betonmischer" };
 
     /// <summary>Fehlende Voraussetzungen als Text, null wenn herstellbar.</summary>
@@ -240,12 +241,29 @@ public static class Craft
     {
         if (index < 0 || index >= st.Queue.Count) return;
         var job = st.Queue[index];
-        foreach (var (id, n) in job.Paid?.Select(kv => (kv.Key, kv.Value)) ?? Get(job.Recipe).In)
+        foreach (var (id, n) in job.Paid?.Select(kv => (kv.Key, kv.Value)) ?? Find(job.Recipe)?.In ?? Array.Empty<(string, int)>())
         {
             if (FromStock(st, id)) st.Stock[id] = st.Stock.GetValueOrDefault(id) + n * job.Count;
             else inv.Add(id, n * job.Count);
         }
         st.Queue.RemoveAt(index);
+    }
+
+    /// <summary>Aufträge mit Rezepten, die es nicht mehr gibt (z. B. „braten“, R-C1), entfernen: bezahlte Zutaten in die Ausgabe bzw. ins Gepäck.
+    /// Beim Laden und vor jedem Fortschritt, damit Fenster und HUD nur bekannte Rezepte sehen. Gibt die Zahl entfernter Aufträge zurück.</summary>
+    public static int PurgeRemoved(StationState st, Inventory handInv = null)
+    {
+        int n0 = st.Queue.Count;
+        for (int k = st.Queue.Count - 1; k >= 0; k--)
+        {
+            var job = st.Queue[k];
+            if (Find(job.Recipe) != null) continue;
+            foreach (var (id, n) in job.Paid ?? new Dictionary<string, int>())
+                if (st.Kind == StationKind.Hand && handInv != null) handInv.Add(id, n * job.Count);
+                else st.Output[id] = st.Output.GetValueOrDefault(id) + n * job.Count;
+            st.Queue.RemoveAt(k);
+        }
+        return n0 - st.Queue.Count;
     }
 
     /// <summary>Fortschritt in Spielminuten. Hand: Ergebnis direkt ins Gepäck. Gibt fertige Stücke zurück.</summary>
@@ -255,6 +273,7 @@ public static class Craft
         int guard = 0;
         while (minutes > 0 && st.Queue.Count > 0 && guard++ < 100)
         {
+            if (PurgeRemoved(st, handInv) > 0 && st.Queue.Count == 0) break;
             var job = st.Queue[0];
             var r = Get(job.Recipe);
             if (st.Kind != StationKind.Hand && !st.Output.ContainsKey(r.Out.id) && st.Output.Count >= StationState.OutputSlots) break;   // Ausgabe voll

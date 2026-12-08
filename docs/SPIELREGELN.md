@@ -13,7 +13,7 @@ Alle Zahlen sind Startwerte für die Balance und werden im Beta-Test angepasst (
 | R-H3 | Händler kaufen Herstellbares höchstens zum Herstellwert an. Was nach Ankauf unter 1 Marke fällt, nehmen sie nicht. Zutaten kaufen, herstellen und verkaufen bringt bei keinem Händler und keinem Ruf Gewinn. | `Trade.BuyBase`, `Trade.BuyPrice`, `Trade.Sell` | Regel R-H2/R-H3 |
 | R-B1 | Die drei Belohnungen einer Auftragsstufe sind nach Grundwert gleichwertig (±15 % um ihren Mittelwert). Der Mittelwert steigt je Stufe um mindestens 30 %. Dazu kommen 10 + 15 × Stufe Tauschmarken. Niedrige Stufen enthalten ein einfaches Werkzeug (Master 09b). | `World/Quests.cs` `QuestGen.RewardsFor` | Regel R-B1 |
 | R-V2 | Abkochen ist Reinigung (Brunnen- und Teichwasser zu Trinkwasser), kein Kochgewinn. | `Actors/Crafting.cs` | – (Herstellungstest) |
-| R-V3 | Kochen am Lagerfeuer bringt 0 bis 40 % mehr Nährwert (Hunger + Durst) als die Zutaten. | `Survival.Nutrition`, Rezepte `eintopf`, `braten` | Regel R-V3 |
+| R-V3 | Kochen am Lagerfeuer bringt 0 bis 40 % mehr Nährwert (Hunger + Durst) als die Zutaten. | `Survival.Nutrition`, Rezept `eintopf` | Regel R-V3 |
 | R-V4 | Warme Mahlzeit (Eintopf) macht 10 Minuten „satt“: Heilung × 1,5 (Master 02: zeitlich verteilte Nahrungseffekte). | `Survival.WellFedSeconds`, `Player.Use` | Regel R-V4 |
 | R-L1 | Beutetabellen nennen nur bekannte Gegenstände mit Grundwert (außer Tauschmarken). | `Inventory.RollLoot` | Regel R-L1 |
 | R-L2 | Beute steht als Daten in `game/data/beute.json` (eingebettet), aufgebaut wie Undead Legacy (Ober-QS M4-10): Raum des Generators → Kistenart → Teile mit Wahrscheinlichkeitsvorlage (UL force_prob: sehr selten 5 %, selten 20 %, eher selten 35 %, mittel 50 %, eher oft 63 %, oft 75 %, sicher 100 %) → Beutegruppen (gewichtete Ziehung, verschachtelt) → Gegenstand. Jede Kistenart nennt ihre UL-Entsprechung. Gleicher Samen = gleiche Kiste. | `Actors/LootData.cs` | Regel R-L2 |
@@ -31,6 +31,7 @@ Alle Zahlen sind Startwerte für die Balance und werden im Beta-Test angepasst (
 | R-Z1 | Abbauzeiten wie im Vorbild 7 Days (PR #37, Lord 8.12. 08:06), höchstens ±20 % Abweichung: Axt/Holzblock 10,2 s, Vorschlaghammer/Beton 171 s, Spitzhacke/Beton 111 s, Schlagwaffe/Ziegel 155 s. Das passende Werkzeug ist schneller. | `Harvest.BlockDamage`, `BaseBuilder.MatHp` | Regel R-Z1 |
 | R-Z2 | Belagerung in der Blutmondnacht, 4 Zombies an einem Block (8 Schaden je 1,25 s): Holz 15–30 s, Beton 2,5–4,3 min, Stahl 5–8,7 min. | `ZombieSim.BlockDamage`, `BlockHitSec` | Regel R-Z2 |
 | R-Z3 | Haltbarkeit steigt mit dem Baustoff (Holz < Blech < Ziegel < Beton < Stahl), auch je Tauschmarke. Ein Reparaturteil stellt 50 % her und ist je Trefferpunkt günstiger als ein neuer Block. | `BaseBuilder.MatHp`, `Cost`, `RepairItem`, `Repair` | Regel R-Z3 |
+| R-C1 | Grundrezepte nach Undead Legacy, im Grundgerüst vereinfacht (Abschnitt 7): Verband 2 Stoff, Hand, 5 s (UL medicalBandage). Lagerfeuer aus der Hand. Abkochen nur mit Kochtopf. Dosen erwärmen gibt es nicht (UL hat kein Rezept), Konserven isst man direkt. Steht ein entferntes Rezept noch in einer gespeicherten Warteschlange, kommen die bezahlten Zutaten zurück. | `Actors/Crafting.cs`, `Craft.Tick` | Regel R-C1 |
 
 ### Nährwerte (eine Quelle: `Survival.Nutrition`)
 
@@ -155,3 +156,26 @@ Gewürfelt wird nur beim ersten Öffnen einer Kiste und beim Tod eines Zombies (
 | nachher (Raum → Kistenart → Teile → Gruppen) | 0,83–1,07 µs | 232 B |
 
 Der tiefere Aufbau kostet etwa 0,1 µs je Kiste mehr und spart 19 B. Beim Öffnen einer Kiste ist das nicht messbar.
+
+## 7. Abgleich Herstellen mit Undead Legacy (8.12.)
+
+Gelesen auf Lords PC (nur lesend): recipes.xml (ersetzt alle Vanilla-Rezepte), Custom/recipes_research.xml, recipes_upgrades.xml, blocks_terrain.xml, recipes_recycler.xml. UL hat über 900 Rezepte mit vielen Zwischenstoffen. Im Grundgerüst gilt die vereinfachte Fassung: UL-Struktur und UL-Werte, wo wir die Stoffe schon haben. Die volle Kette kommt danach (BOARD M4-13 bis M4-16).
+
+Maßstab: Unsere Werkstoffe sind gröber gestückelt als UL. 1 Schrott entspricht etwa 10 UL-ScrapIron, 1 Holz etwa einem UL-Lumber oder 5 Ästen. Mengen werden deshalb nach Verhältnis übernommen, nicht nach Stückzahl.
+
+| Bereich | UL | Bei uns | Stand |
+|---|---|---|---|
+| Verband | Hand, 2 Stoff, 5 s | gleich | übernommen |
+| Schiene | Hand, 2 Stoff, 4 Äste, 1 Klebeband | Hand, 1 Holz, 1 Stoff | ähnlich; Äste/Klebeband mit M4-13 |
+| Lagerfeuer | Hand, 15 Steine, 10 Äste | Hand, 3 Stein, 4 Holz | ähnlich (Maßstab) |
+| Abkochen | Lagerfeuer mit Kochtopf | gleich | übernommen |
+| Kochen | Eintöpfe mit Kochtopf, meist per Forschung | Eintopf aus Konserven, Kochtopf | ähnlich; Dosen-Erwärmen entfernt |
+| Holzkohle | Brennofen, 2 Feuerholz, Forschung | Lagerfeuer, 3 Holz | Abweichung bis Brennofen (M4-14) |
+| Erste Station | Zimmerei aus der Hand (Holz, Äste, Harz, Schrott) | Werkbank aus der Hand (Holz, Schrott) | ähnlich |
+| Esse/Schmiede | an der Kunsthandwerksbank, mit Barren, Forschung | an der Werkbank aus Stein, Schrott, Brett | Abweichung bis M4-14 |
+| Chemie, Betonmischer | Forschung, Werkstoffe aus der Esse; Mischer ungebaut nur als Fund | Bausatz an der Werkbank | Abweichung bis M4-14 |
+| Werkzeuge | Start: Steinaxt/-hacke/-schaufel aus der Hand; dann Schrotteisen (Hand), Eisen (Esse, Forschung) | Axt, Hacke, Schaufel, Hammer an der Schmiede | **Abweichung**, Steinwerkzeuge M4-13 |
+| Nägel | Zimmerei 1 Schrott → 1, Esse 1 Barren → 20 | Schmiede 1 Schrott → 10 | ähnlich (Maßstab) |
+| Bauen | Rahmen per Hammer ausbauen: Holz → Bruchstein → Ziegel → Beton → Stahl, je 5 Einheiten; direkte Rezepte per Forschung | Bauteile je Baustoff an Stationen | **Abweichung**, Ausbau per Hammer M4-15 |
+| Verschrotten | Werkzeuge nur im Recycler (Strom, Forschung) | Zerlegen an der Werkbank | Abweichung bis M4-16 |
+| Freischaltung | Forschung an Forschungsstation 1–3 | Übung (Schmieden), Forschungsakten | siehe M4-12 |
