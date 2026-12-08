@@ -72,6 +72,16 @@ Vorspann: Ausnahme für die eigenen Mod-Waffen des Auftraggebers im Privatprojek
 
 13c, 13d und 13e: QS mit Ober-QS und Fach-QS, Endfreigabe vor main, keine Bilder oder Klänge an den Auftraggeber ohne Freigabe, Pflichtprüfung auf Durchsicht und Löcher. Der PC des Auftraggebers ist für Tests freigegeben. Rollenliste ergänzt.
 
+10e, 13d und 13e: Maximale Leistung ist Dauerregel für alle Rollen. Jede Arbeit wird mit maximaler Performance im Hinterkopf gemacht, und alles wird optimiert, was ohne Qualitätsverlust möglich ist (Lord 7.12.2026).
+
+10, 10c und neu 10g: Blutmond und Hordennacht vollständig beschrieben: Rhythmus, Ablauf, Wellen nach Gruppenstufe, Zusammensetzung, Spawnregeln, Zielsuche zur Basis, Blockzerstörung durch Zombies, Fallen und Geschütze, Beute, Schwierigkeit, Koop und Leistungsziel (Lord 7.12.2026).
+
+04a, 04c und 13d: Ist unklar, wie etwas aussehen soll, sucht jede Rolle selbst nach Referenzbildern aus 7 Days to Die. Das Ziel ist „in diese Richtung, nur noch realistischer“. Jede Optik-Abgabe nennt ihre Referenz (Lord 7.12.2026).
+
+04a: Optik-Ziele R1 bis R8 aus Lords 13 Referenzbildern vom 7.12.2026. Referenzbilder aus fremden Spielen bleiben projektintern.
+
+01d und 04d: Häuser und POIs orientieren sich viel stärker an 7 Days to Die, ohne zu kopieren. Es gibt keine viereckigen Schuhkartons. Gefordert sind gegliederte Baukörper mit Anbauten, Veranda, Erkern, Dachüberständen, Gauben, Schornstein und Fenstern mit Rahmen und Glas (Lord 7.12.2026).
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -201,6 +211,14 @@ Diese fünf Stufen sind ein eigener Entwurf für LordSurvival. Häufigkeit, Grö
 Grundsatz
 
 Jeder Ort mit Spielwert ist ein POI aus Blöcken nach 04d: Wohnhäuser, Bauernhöfe, Scheunen, Werkstätten, Supermarkt, Tankstelle, Büro, Schule, Kirche, Feuerwache, Raststätte, Hochhausblock und weitere Arten. Jede Art besteht aus Vorlagen mit Zugängen, alternativen Wegen, Schläfergruppen, Endraum und Beute nach Kapitel 09. Aufbau und Spielgefühl orientieren sich stark an 7 Days to Die. Grundrisse, Namen und Ausstattung sind eigene Entwürfe.
+
+Gestaltungsregeln · neu in v18
+
+Jede POI-Vorlage hat einen gegliederten Baukörper. Ein Grundriss ist nie nur ein Kasten. Er bekommt Veranda oder Vordach, Anbau, Erker oder eine L- bzw. T-Form, mit versetzten Bauteilen. Die Dächer sind vielfältig: Giebel-, Walm-, Pult- und Flachdach mit Gauben und verschnittenen Dächern bei L- und T-Grundrissen. Dazu kommen Dachüberstand an Traufe und Ortgang sowie ein Schornstein. Fenster haben Rahmen und Glas, je nach Zustand gesprungen oder vernagelt, und teils Fensterläden. Ein Sockel und ein Gesims gliedern die Fassade, Türen haben eine Stufe vor dem Sockel. Manche Häuser haben eine Garage (Einfahrt nach 04f mit lichter Fahrlänge ab 5,25 m), Zaun oder Gartenmauer und ein Obergeschoss. Fassaden aus verwitterter Holzverschalung mit sichtbarer Maserung, abblätternder Farbe und Schindeldächern folgen dem Optik-Ziel R5 aus 04a.
+
+Alle Teile bestehen aus herstellbaren Blöcken nach 01d und 04d, es gibt keine fertigen Hausmodelle. Vorbild sind die Häuser aus 7 Days to Die. Übernommen werden nur Gliederung und Stimmung, keine Formen, Grundrisse oder Texturen.
+
+Jede POI-Abgabe zeigt je Gebäudeart mindestens drei Varianten aus verschiedenen Seeds. Keine davon darf ein ungegliederter Quader sein (Bau- und Welt-QS). Dazu kommen die Referenz nach Prüfliste A und der Maßstab nach Liste M.
 
 Drei Zustände
 
@@ -384,6 +402,20 @@ Kamera und Farbe
 
 Natürliche Kontraste und zurückhaltende Farbabstimmung. Blendung, Bewegungsunschärfe, Filmkorn und Tiefenunschärfe sparsam und abschaltbar einsetzen. Die Spielansicht bleibt bei Bewegung klar.
 
+Referenz 7 Days to Die · neu in v18
+
+Richtschnur für Aussehen und Stimmung ist 7 Days to Die, in Richtung mehr Realismus weitergedacht. Lords 13 Referenzbilder (7.12.2026) liegen projektintern in lordsurvival/referenz/optik_7days/ (LIESMICH.md), weitere in konzeptgrafiken/referenz_lord. Fehlt dort eine passende Vorlage, sucht die Rolle selbst nach Bildern oder Videos aus dem Spiel und gibt die Quelle an. Referenzen dienen nur dem Vergleich. Texturen, Modelle oder Bilder aus 7 Days werden nicht übernommen.
+
+Optik-Ziele R1 bis R8 · neu in v18
+
+Aus Lords Referenz vom 7.12.2026, Abnahme je Ziel mit Vergleichsbild durch den Technical Artist. R1 tiefstehende, warme Sonne, Gegenlicht mit Lichtschleier um die Sonne und über Dachkanten. R2 Dunst in der Ferne, Hügel und Hochhäuser heller und blauer, Volumenstrahlen bei tiefer Sonne. R3 weiche, satte Schatten mit Streuung zur Spitze, dunkle, aber nie schwarze Schattenseiten. R4 Wolkenhimmel mit Haufenwolken und Tiefe, Abendhimmel violett bis orange. R5 verwitterte Holzfassaden mit sichtbarer Maserung, abblätternder Farbe und Schindeldächern. R6 dichtes, büscheliges Gras mit Blüten (weiß, blau, rot) und trockenen Halmen. R7 Ödland und Wüste in Ocker bis Rotbraun, Felsnadeln am Horizont. R8 Stadt im Verfall: Staub in der Luft, verbranntes Grau, Schutt mit warmem Streiflicht.
+
+Realistischer als das Vorbild: kein Comic-Kontrast (AgX statt ACES, weiche Lichter, kein Überstrahlen), echte Schattenstreuung und Kontaktschatten, Materialien aus Fotoscans, Pflanzen mit Lichtdurchgang durch das Blatt, Farbabstimmung je Tageszeit.
+
+Referenzbilder aus fremden Spielen · neu in v18
+
+Sie bleiben projektintern. Sie gehen nicht an Discord, nicht in Abgaben oder Vorschaubilder und werden nicht in Dokumente eingebettet. Verweise erfolgen nur über den Pfad. Kopiert wird nichts, weder Texturen noch Modelle noch Gebäudeformen. Abgeleitet werden nur Licht-, Farb- und Stimmungsziele.
+
 04b Licht, Schatten und Atmosphäre
 
 Tageslicht
@@ -431,6 +463,10 @@ Verborgener Bunker unter dem Bauernhaus zeigt oberirdische Parkourwege und unter
 Einordnung
 
 Die Bilder sind gestalterische Referenzen. Sie belegen weder fertige Spielgrafik noch gemessene Leistung. Der Realismus muss gemeinsam mit der zerstörbaren Welt, vielen Zombies und dem 143-FPS-Ziel praktisch geprüft werden.
+
+Referenz in der Abgabe · neu in v18
+
+Jede Optik-Abgabe nennt in QS_CHECK.md ihre Referenz nach 04a und zeigt den Vergleich (Prüfliste A, docs/QS_PRUEFLISTEN.md). Ohne Referenz geht die Abgabe ungeprüft zurück.
 
 Konzeptgalerie · neu in v17
 
@@ -898,6 +934,10 @@ Optimierungen ohne Qualitätsverlust · neu in v18
 
 Alle Optimierungen, die Bildrate bringen, ohne sichtbar Qualität zu kosten, werden genutzt: Detailstufen (LOD), Verdeckungs-Culling, Bündeln von Zeichenaufrufen, Impostors für ferne Objekte sowie Multithreading von Simulation und Aufbau. Jede Optimierung wird mit Vergleichsbildern und derselben Messstrecke nach 10d belegt.
 
+Dauerregel Leistung · neu in v18
+
+Bei jeder Arbeit, ob Code, Modell, Textur, Shader, Licht, VFX, Animation, Klang, Welt, POI oder Oberfläche, wird die Leistung von Anfang an mitgedacht. Alles, was ohne sichtbaren oder hörbaren Qualitätsverlust schneller, kleiner oder sparsamer geht, wird umgesetzt, etwa LOD, Culling, Instancing, weniger Draw Calls, Atlanten, passende Texturgrößen, wenige Shader-Varianten, keine Speicherzuweisungen pro Bild und gestaffelte Berechnung. Polygone werden weiterhin nur als letztes Mittel reduziert. Qualität hat Vorrang: Eine Optimierung, die man im Spiel sieht, wird nicht übernommen. Ziel bleiben 143 echte FPS bei 1440p, das Budget je System steht in docs/LEISTUNG.md.
+
 Grafikoptionen · neu in v18 · später
 
 Erst später umsetzen, nach Absprache mit dem Auftraggeber. Das Einstellungsmenü erhält dann: Hochskalierung mit FSR 2, das Godot mitbringt, und DLSS über eine Streamline-Erweiterung, deren Aufwand vorher geprüft wird. Die DLSS-Erweiterung soll auch DLSS 5 unterstützen. Verfügbarkeit, SDK, Anbindung an Godot und Lizenz werden beim Umsetzen geprüft. Dazu Kantenglättung, Render-Skalierung und eine Bildratenbegrenzung.
@@ -955,6 +995,64 @@ Volle Ragdoll-Physik nur für nahe Zombies, Startwert 32 gleichzeitig. Weiter en
 Abnahme
 
 Denselben Zombie an Kopf, Rumpf und Bein treffen: Die drei Reaktionen unterscheiden sich sichtbar. Mit verschiedenen Waffen Arm, Bein, Bauch und Brust treffen: Teile gehen ab oder reißen auf, das Verhalten ändert sich passend, Blut landet an Boden und Wand. Bei einer Horde von 600 Zombies mehrere gleichzeitig umwerfen und zerlegen und die Bildzeiten messen.
+
+10g Blutmond und Hordennacht · neu in v18
+
+Rhythmus
+
+Standard alle 7 Tage, Zufallsfenster ±1 Tag. Der Abstand wird ab der letzten Nacht gezählt und ist deterministisch aus Seed und Tag. Häufigkeit (0 = aus, 1–30 Tage) und Fenster (0–3) sind im Menü „Neues Spiel“ einstellbar. Tod, Laden, spätes Beitreten und Zeitsprung lösen die Nacht weder doppelt aus noch holen sie sie nach.
+
+Ablauf
+
+Tag der Nacht: die Tageszahl in der Oberfläche wird ab 8 Uhr rot. Um 18 Uhr kommen Donner und Wetterumschwung, der Himmel färbt sich langsam rot. Um 21 Uhr ist der Himmel tiefrot, Sturm und Nebel. Um 22 Uhr setzt ein richtungsloser Schrei ein, und die erste Welle beginnt. Die Nacht endet um 4 Uhr. Danach wird der Himmel klar, übrige Blutmondzombies werden normale Zombies mit Wahrnehmung nach 10, und eingesetztes Wetter klingt aus. Warnzeit, Beginn und Ende sind einstellbar. Klang nach 12 (Horden-Bus, Schrei, Donner, Wind), Licht nach 04a (rotes Mond- und Himmelslicht, Lesbarkeit der Nacht bleibt erhalten).
+
+Stärke und Wellen
+
+Die Gruppenstufe wird beim Beginn festgelegt, aus überlebten Tagen, Kills und Aufträgen. Im Koop gilt die Stufe der Gruppe vor Ort. Jede Nacht hat ein Gesamtbudget und läuft in Wellen. Die nächste Welle beginnt, wenn die laufende auf einen einstellbaren Anteil geschrumpft ist. Die Wellen sind endlich: Wer die letzte Welle räumt, hat Ruhe bis 4 Uhr. Wahlweise gibt es eine endlose letzte Welle. Getrennt geführt werden: Budget der Nacht, gleichzeitig lebende Gegner je Spieler und eine harte Obergrenze für die ganze Welt (Startwerte: Budget 12 + 3 × Stufe bis 400, gleichzeitig 8 + Stufe/2 je Spieler, Obergrenze 64, einstellbar bis mindestens 128). Natürliche Zombies zählen zur Obergrenze. Zähigkeit steigt mit der Stufe.
+
+Zusammensetzung
+
+Gegnergruppen je Stufenband als Daten. Früh Schlurfer und Hunde, später mehr Läufer, Wilde (Feral), Verstrahlte (gestärkt), Sondergegner (Spucker, Schreier, Bomber, Schwergewicht) und Flieger (Geier). Feste Anteile je Band, keine reine Zufallsliste. Sondergegner höchstens mit einstellbarem Anteil je Welle.
+
+Spawnregeln
+
+Erste Welle und Nachschub erscheinen außerhalb der Sicht, 38–60 m vom Ziel entfernt, auf begehbarem Gelände im Freien. Sie erscheinen nicht in geschlossenen Räumen, nicht in Wasser, nicht in Schutzgebieten der Händler und nicht in fremden Grundstücksschutzzonen. Abgehängte Gegner werden ab 140 m näher neu gesetzt, ohne doppelt zu zählen. Im Koop werden die Gegner je Spieler beziehungsweise je Spielergruppe verteilt. Spieler weit auseinander bekommen getrennte Wellen.
+
+Zielsuche zur Basis
+
+Blutmondgegner kennen die Position jedes Spielers, unabhängig von Lautstärke, Wänden oder Tiefe. Die Wegsuche bewertet Blöcke nach Haltbarkeit (Weg des geringsten Widerstands). Wenn kein Laufweg existiert, wählen die Gegner den schwächsten Durchbruch und greifen dort Blöcke an. Sie klettern, springen und stapeln sich nicht durch Wände. Gegner, die nicht vorankommen, wechseln das Ziel auf den nächsten Block oder das nächste Bauteil. Kein Durchqueren geschlossener Wände.
+
+Blockzerstörung
+
+Zombies beschädigen Blöcke, Türen, Luken, Fenster und Bauteile nach Material (Haltbarkeit aus 04d). Schaden zeigt sich in den vier Stufen aus 04d. Bauteile verlieren den Halt nach der Statik aus 04. Graben durch Erde und Fels ist langsamer als durch Holz. Sondergegner (Bomber, Schwergewicht, Spucker) verursachen Flächenschaden an Blöcken. Alle Schäden werden gespeichert und im Koop vom Server verwaltet.
+
+Fallen und Geschütze
+
+Verteidigung aus 08 und Strom aus Kapitel „Strom“: Holz- und Eisenstacheln, Stacheldraht, Klingenfalle, Elektrozaun, Pfeilfalle, Flammenfalle, Selbstschussanlagen (Schrot, Automatik) und Minen. Sie nutzen sich ab, brauchen Strom bzw. Munition, und Gegner können sie angreifen. Gegner meiden bekannte Fallen nicht vollständig. Freund-Feind-Regeln im Koop nach Weltregel.
+
+Beute und Erfahrung
+
+Blutmondgegner geben normale Erfahrung, Sondergegner mehr. Beutebeutel fallen in der Nacht seltener als am Tag (Schutz vor Beute-Farmen), Wahrscheinlichkeit und Qualität nach Gruppenstufe. Die Werte stehen als Daten bei der Beute (beute.json).
+
+Schwierigkeit
+
+Eigene Einstellungen: Häufigkeit, Fenster, Warnzeit, Gegner je Spieler, Obergrenze, Tempo der Blutmondgegner (gehen bis rennen), Zähigkeit. Voreinstellungen je Schwierigkeitsgrad. Wer stirbt, steigt wieder ein, ohne die Nacht neu zu starten.
+
+Speichern
+
+Gespeichert werden die nächste Nacht, die laufende Nacht, die Gruppenstufe, das Budget, die erzeugten und getöteten Gegner, die Welle, die Ersatzspawns und die Blockschäden. Laden während der Nacht setzt die Nacht nahtlos fort.
+
+Leistungsziel (Lord 7.12.)
+
+Eine Hordennacht mit mindestens 100 nahen Gegnern an einer Basis hält 144 echte FPS bei 1440p mit voller Endoptik: p99 ≤ 6,94 ms, 1-%-Low ≥ 144, keine Sekunde unter 144, das längste Bild wird ausgewiesen. Dabei laufen Gebäudezerstörung, Wegsuche zur Basis, animierte Fallen, feuernde Geschütze und Trefferreaktionen. Feste Messstrecke L8 in docs/LEISTUNG.md, CPU-Budget dort mit eigenen Posten für Zerstörung (0,5 ms) und Fallen/Geschütze (0,4 ms). Der Lastfall Obergrenze 128 wird zusätzlich dokumentiert. Ob 10d insgesamt von 143 auf 144 FPS geht, entscheidet Lord.
+
+Probe
+
+Erstens dieselbe Nacht allein und zu zweit, zur Halbzeit neu verbinden. Zweitens eine Basis aus Holz, Beton und Stahl: Durchbruch am schwächsten Block, keine Gegner in Wänden, Fallen und Geschütze wirken. Drittens Laden während der Nacht. Viertens 10.000 Nächte ohne Grafik für Budget, Wellen und Zusammensetzung. Fünftens ein Leistungslauf mit 100 und 128 Gegnern.
+
+Stand Code (7.12.)
+
+BloodMoon.cs hat Rhythmus, Warnung, Budget, Wellen, Gruppenstufe, Ersatzspawns, Speichern und Kenntnis der Spielerposition. Es fehlen Blockzerstörung durch Zombies und Wegsuche nach Haltbarkeit, Fallen und Geschütze, die Zusammensetzung je Stufenband, Sondergegner, roter Himmel und Schrei, die Beuteregel der Nacht und der Leistungslauf mit 100 Gegnern.
 
 11 Elektrik und Fahrzeuge
 
@@ -1433,6 +1531,14 @@ Die QS ist gestuft. Die Ober-QS überwacht die Einhaltung dieser Arbeitsmappe, s
 Abgaben · neu in v18
 
 Jede Abgabe liegt mit abgehaktem QS_CHECK.md nach QS_PRUEFLISTEN.md neben ihren Bildern, sonst geht sie ungeprüft zurück. Pflicht ist die Prüfung auf Durchsicht und Löcher: im Gegenlicht, von hinten und mit Blick in Öffnungen. Jede Durchsicht ist P1. Bilder, Animationen und Klänge gehen nie direkt an den Auftraggeber, sondern nur über die Ober-QS nach Endfreigabe.
+
+Leistung in jeder Abgabe · neu in v18
+
+Jede Abgabe enthält in QS_CHECK.md einen Abschnitt „Leistung“ nach Prüfliste P (docs/QS_PRUEFLISTEN.md). Fehlt er, geht die Abgabe ungeprüft zurück. Der Leistungsprüfer misst am Referenz-PC und gibt Budgets frei.
+
+Referenz in jeder Optik-Abgabe · neu in v18
+
+Jede Optik-Abgabe nennt in QS_CHECK.md die Referenz aus 7 Days to Die nach 04a und zeigt den Vergleich (Prüfliste A). Fehlt die Referenz, geht die Abgabe ungeprüft zurück.
 
 Versionen
 
