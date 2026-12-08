@@ -167,6 +167,7 @@ public static partial class PoiBlocks
 
         KindDesign design = null;
         bool own = !Handles(b.Kind) && w.Cfg.AtLeast("ls-gen-3.1") && Kinds.TryGetValue(b.Kind, out design);
+        if (Musterhaus.Target == b) { own = true; design = Musterhaus.Design; }   // Vorschau: Musterhaus (Lord 8.12. 19:21)
         if (own) design!(w, b, p, r);
         else
         {

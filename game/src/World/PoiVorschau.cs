@@ -63,7 +63,8 @@ public partial class PoiVorschau : Node3D
     public override void _Ready()
     {
         var spec = (System.Environment.GetEnvironmentVariable("LS_POI") ?? "House:Intakt").Split(':');
-        var kind = Enum.Parse<BuildingKind>(spec[0]);
+        bool muster = spec[0] == "Muster";   // Musterhaus (Poi/Musterhaus.cs): ein Wohnhaus der Welt wird umgebaut
+        var kind = muster ? BuildingKind.House : Enum.Parse<BuildingKind>(spec[0]);
         var state = spec.Length > 1 ? Enum.Parse<PoiState>(spec[1]) : PoiState.Intakt;
         string seed = spec.Length > 2 ? spec[2] : "LORD-16";
         bool anbau = System.Environment.GetEnvironmentVariable("LS_POI_FORM") == "anbau";
@@ -126,6 +127,7 @@ public partial class PoiVorschau : Node3D
         }
         if (hang && best.w != null) { (w, pick, seed) = best; GD.Print($"PoiVorschau Hang: Gefälle {bestSlope:0.00} m über den Grundriss"); }
         if (pick.b == null) { GD.PrintErr($"PoiVorschau: kein {kind} {state}"); return; }
+        if (muster) Musterhaus.Prepare(pick.b);
         var st = new Structure(77, "POI", 5);
         PoiBlocks.PreviewPlinth = hang ? null : Sockel;   // Außentreppe bis zur Vorschau-Ebene (am Hang bis zum echten Gelände)
         var p = PoiBlocks.Build(st, pick.b, pick.s, new List<BuildingFactory.ContainerInfo>(), w, new InteractWorld(), null,
