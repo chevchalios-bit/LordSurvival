@@ -1200,12 +1200,12 @@ public static partial class PoiBlocks
                 mod.Position = pos; mod.Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y), 0); mod.Name = file;
                 foreach (var g in mod.FindChildren("*", "GeometryInstance3D", true, false)) ((GeometryInstance3D)g).VisibilityRangeEnd = 40f;   // Innenleben ab 40 m aus (Liste P)
                 st.Root.AddChild(mod);
-                float ly = file switch { "haengeleuchte" => -0.38f, "stehlampe_holz" => 1.45f, "tischlampe" => 0.14f, _ => float.NaN };
+                float ly = file switch { "haengeleuchte" => -0.38f, "stehlampe_holz" => 1.45f, "tischlampe" or "tischlampe_buero" => 0.45f, _ => float.NaN };
                 if (!float.IsNaN(ly))
                     st.Root.AddChild(new OmniLight3D
                     {
-                        Position = pos + new Vector3(0, ly, 0), LightColor = new Color(1f, 0.78f, 0.52f), LightEnergy = p.State == PoiState.Intakt ? (file == "tischlampe" ? 0.4f : 0.9f) : 0f,
-                        OmniRange = file == "tischlampe" ? 2.5f : 4.5f, ShadowEnabled = false, DistanceFadeEnabled = true, DistanceFadeBegin = 25f, DistanceFadeLength = 5f, Name = "Lampe",
+                        Position = pos + new Vector3(0, ly, 0), LightColor = new Color(1f, 0.78f, 0.52f), LightEnergy = p.State == PoiState.Intakt ? (file.StartsWith("tischlampe") ? 0.4f : 0.9f) : 0f,
+                        OmniRange = file.StartsWith("tischlampe") ? 2.5f : 4.5f, ShadowEnabled = false, DistanceFadeEnabled = true, DistanceFadeBegin = 25f, DistanceFadeLength = 5f, Name = "Lampe",
                     });
                 continue;
             }

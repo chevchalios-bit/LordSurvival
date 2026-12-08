@@ -182,6 +182,11 @@ internal static class Musterhaus
         if (!M("stehlampe_holz", 1.2f, fl, 1.2f, new Vector2(0.7f, 0.7f))) Prop(1.2f, fl, 1.2f, new Vector3(0.35f, 1.6f, 0.35f), "Lampe", Mat.Wood);
         Lit(3.6f, fl + 0.45f, 2.5f, new Vector3(0.25f, 0.2f, 0.2f), "Ablage", Mat.Wood);
         Lit(2.4f, fl, 2.0f, new Vector3(0.3f, 0.01f, 0.22f), "Papier", Mat.Plaster);
+        // Schreibecke an der Ostwand: Tisch, Stuhl, Bürolampe (Ober-QS: Bürolampe nur auf Schreibtisch im Wohn-/Arbeitszimmer)
+        Furn(p, "Tisch", R(7.65f, 3.2f, 8.35f, 4.4f), 0.75f, E, fl, "Schreibtisch");
+        foreach (var (c, sz, m) in PoiFurniture.Chair(new Vector3(X0 + 7.2f, fl, Z0 + 3.8f), new Vector2(1f, 0.15f).Normalized())) p.Props.Add((c, sz, "Stuhl", m));
+        M("tischlampe_buero", 8.05f, fl + 0.75f, 3.5f, new Vector2(-1f, 0.3f).Normalized());
+        Lit(7.95f, fl + 0.75f, 4.0f, new Vector3(0.3f, 0.01f, 0.22f), "Papier", Mat.Plaster);
 
         // Küche/Essen (vorn links, x 0.65–4.4, z 5.6–9.65): Zeile an der linken Wand, Oberschränke, Herd, Esstisch mit Stühlen
         Furn(p, "Küchenzeile", R(0.65f, 5.7f, 1.25f, 8.6f), 0.9f, Wd, fl);
