@@ -3576,6 +3576,14 @@ public partial class Main : Node3D
             it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.16f, BottomRadius = 0.16f, Height = 0.75f, Material = Art.Wood }, Position = new Vector3(0, 0.16f, -0.8f), Rotation = new Vector3(0, 0, MathF.PI / 2) });
         }
         else if (st.Kind == StationKind.Lagerkiste) it = Containers.BuildStorage(_iw, _worldRoot, pos, st.Yaw);
+        else if (st.Kind == StationKind.Ballistik)
+        {
+            // Ballistiktisch (UL-Station für Waffen und Munition, R-W3): Platzhalter bis zum Modell, Metallplatte mit Schraubstock und Ladepresse
+            it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.45f, 0), new Vector3(1.6f, 0.9f, 0.75f), _metalMat, "Ballistiktisch");
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.65f, 0.05f, 0.8f), Material = _metalMat }, Position = new Vector3(0, 0.93f, 0) });
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.2f, 0.16f, 0.14f), Material = _metalMat }, Position = new Vector3(-0.6f, 1.04f, 0.2f) });
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.05f, BottomRadius = 0.08f, Height = 0.45f, Material = _metalMat }, Position = new Vector3(0.55f, 1.18f, -0.1f) });
+        }
         else if (st.Kind == StationKind.Betonmischer)
         {
             it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.3f, 0), new Vector3(1.2f, 0.6f, 0.9f), _metalMat, "Betonmischer");

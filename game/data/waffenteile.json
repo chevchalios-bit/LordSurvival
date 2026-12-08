@@ -1,14 +1,31 @@
 {
- "_info": "Waffenteile und Montage-Rezepte (Game Designer R-W2, Lord 8.12. 08:55: Schusswaffen aus Teilen wie Bolzen und Feder, Gehäuse, Magazin, Schlitten; für alle Schusswaffen). Teile je Waffenklasse (pistole, später gewehr, schrotflinte …), Federsatz gemeinsam für alle. Werte in Tauschmarken (R-H1), Masse in kg. Herstellwert der Waffe (Teile × 1,15) liegt nie über ihrem Grundwert (R-H3).",
+ "_info": "Schusswaffen, Waffenteile und Munitionskette als Daten (Game Designer R-W2/R-W3). Lord 8.12.: Waffen aus Teilen (Bolzen und Feder, Gehäuse, Magazin, Schlitten) für alle Schusswaffen; Rezepte nach Undead Legacy 2.7, außer Lord wünscht anders. Nach UL: Bau am Ballistiktisch (Bausatz an der Werkbank), Munition = Geschossspitze + Schießpulver + Patronenhülse am Ballistiktisch, Pulver an der Chemiestation, Spitzen und Hülsen an der Schmiede, Federn nicht herstellbar (nur Beute/Händler), Freischaltung über Wissen (UL: Forschungsbaum). Abweichungen: Einzelteile statt UL-Teilesatz (Lords Wunsch); Spitzen/Hülsen direkt aus Blei-/Messingschrott, solange es keinen Schmelzofen mit Barren gibt. Werte in Tauschmarken (R-H1), Masse in kg.",
+ "wissen": {
+  "schusswaffen":  { "name": "Grundlagen Schusswaffen", "quelle": "Forschungsunterlagen lesen" },
+  "pistolenbau":   { "name": "Pistolenbau",             "quelle": "Forschungsunterlagen lesen" },
+  "schiesspulver": { "name": "Schießpulver",            "quelle": "Forschungsunterlagen lesen" }
+ },
  "teile": [
-  { "id": "teil_pistole_rahmen",   "name": "Pistolenrahmen (Gehäuse)", "masse": 0.25, "wert": 35, "nutzung": "Waffenteil: Griffstück mit Abzug, für Pistolen" },
-  { "id": "teil_pistole_schlitten","name": "Pistolenschlitten",        "masse": 0.22, "wert": 40, "nutzung": "Waffenteil: Verschluss mit Visier, für Pistolen" },
-  { "id": "teil_pistole_lauf",     "name": "Pistolenlauf",             "masse": 0.12, "wert": 45, "nutzung": "Waffenteil: Lauf, für Pistolen" },
-  { "id": "teil_pistole_magazin",  "name": "Pistolenmagazin",          "masse": 0.09, "wert": 20, "nutzung": "Waffenteil: Magazin, für Pistolen" },
-  { "id": "teil_federsatz",        "name": "Schlagbolzen und Federsatz","masse": 0.04, "nutzung": "Waffenteil für alle Schusswaffen; an der Werkbank aus Schrott" }
+  { "id": "teil_pistole_rahmen",    "name": "Pistolenrahmen (Gehäuse)",   "masse": 0.25, "wert": 35, "nutzung": "Waffenteil: Griffstück mit Abzug, für Pistolen" },
+  { "id": "teil_pistole_schlitten", "name": "Pistolenschlitten",          "masse": 0.22, "wert": 40, "nutzung": "Waffenteil: Verschluss mit Visier, für Pistolen" },
+  { "id": "teil_pistole_lauf",      "name": "Pistolenlauf",               "masse": 0.12, "wert": 40, "nutzung": "Waffenteil: Lauf, für Pistolen" },
+  { "id": "teil_pistole_magazin",   "name": "Pistolenmagazin",            "masse": 0.09, "wert": 20, "nutzung": "Waffenteil: Magazin, für Pistolen" },
+  { "id": "teil_federsatz",         "name": "Schlagbolzen und Federsatz", "masse": 0.04, "wert": 8,  "nutzung": "Waffenteil für alle Schusswaffen; nur Fund oder Händler" },
+  { "id": "geschossspitze",         "name": "Geschossspitzen",            "masse": 0.005,"wert": 1,  "nutzung": "Munitionsteil aus Blei" },
+  { "id": "patronenhuelse",         "name": "Patronenhülsen",             "masse": 0.004,"wert": 1,  "nutzung": "Munitionsteil aus Messing" },
+  { "id": "schiesspulver",          "name": "Schießpulver",               "masse": 0.01, "wert": 2,  "nutzung": "Treibladung für Munition" },
+  { "id": "bleischrott",            "name": "Bleischrott",                "masse": 0.3,  "wert": 2,  "nutzung": "Werkstoff für Geschossspitzen" },
+  { "id": "messingschrott",         "name": "Messingschrott",             "masse": 0.2,  "wert": 2,  "nutzung": "Werkstoff für Patronenhülsen" },
+  { "id": "salpeter",               "name": "Salpeter",                   "masse": 0.2,  "wert": 3,  "nutzung": "Rohstoff für Schießpulver" },
+  { "id": "schwefel",               "name": "Schwefel",                   "masse": 0.2,  "wert": 3,  "nutzung": "Rohstoff für Schießpulver" },
+  { "id": "ballistiktisch",         "name": "Ballistiktisch (Bausatz)",   "masse": 16.0, "nutzung": "im Rucksack aufstellen: Waffen und Munition herstellen", "station": "Ballistik" }
  ],
  "rezepte": [
-  { "id": "teil_federsatz", "name": "Schlagbolzen und Federsatz", "station": "Werkbank", "ein": { "schrott": 1 }, "aus": ["teil_federsatz", 1], "minuten": 10, "kategorie": "Waffenteile" },
-  { "id": "makarov_pm", "name": "Makarov PM (montieren)", "station": "Werkbank", "ein": { "teil_pistole_rahmen": 1, "teil_pistole_schlitten": 1, "teil_pistole_lauf": 1, "teil_pistole_magazin": 1, "teil_federsatz": 1, "schrott": 2 }, "aus": ["makarov_pm", 1], "minuten": 45, "kategorie": "Waffen" }
+  { "id": "ballistiktisch", "name": "Ballistiktisch (Bausatz)", "station": "Werkbank", "ein": { "brett": 10, "schrott": 20, "blech": 2, "naegel": 20 }, "aus": ["ballistiktisch", 1], "minuten": 60, "wissen": "schusswaffen", "kategorie": "Stationen" },
+  { "id": "geschossspitze", "name": "Geschossspitzen (10)", "station": "Schmiede", "ein": { "bleischrott": 2, "holzkohle": 1 }, "aus": ["geschossspitze", 10], "minuten": 5, "wissen": "schusswaffen", "kategorie": "Munitionsteile" },
+  { "id": "patronenhuelse", "name": "Patronenhülsen (10)", "station": "Schmiede", "ein": { "messingschrott": 2, "holzkohle": 1 }, "aus": ["patronenhuelse", 10], "minuten": 5, "wissen": "schusswaffen", "kategorie": "Munitionsteile" },
+  { "id": "schiesspulver", "name": "Schießpulver (5)", "station": "Chemie", "ein": { "holzkohle": 2, "salpeter": 1, "schwefel": 1 }, "aus": ["schiesspulver", 5], "minuten": 5, "wissen": "schiesspulver", "kategorie": "Munitionsteile" },
+  { "id": "munition_9x18", "name": "Patronen 9×18 mm (10)", "station": "Ballistik", "ein": { "geschossspitze": 10, "schiesspulver": 10, "patronenhuelse": 10 }, "aus": ["munition_9x18", 10], "minuten": 3, "wissen": "schusswaffen", "kategorie": "Munition" },
+  { "id": "makarov_pm", "name": "Makarov PM (montieren)", "station": "Ballistik", "ein": { "teil_pistole_rahmen": 1, "teil_pistole_schlitten": 1, "teil_pistole_lauf": 1, "teil_pistole_magazin": 1, "teil_federsatz": 1, "naegel": 6 }, "aus": ["makarov_pm", 1], "minuten": 45, "wissen": "pistolenbau", "kategorie": "Waffen" }
  ]
 }
