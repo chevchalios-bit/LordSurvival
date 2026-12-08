@@ -104,6 +104,8 @@ Vorspann, 13d und 14: Master-Treue. Alle Rollen halten sich an das Masterdokumen
 
 10g, 12 und 13: Alles Mögliche wird einstellbar, als Daten mit Standard aus dem Vorbild. Hordenzombies je Spieler sind eine Option wie im Original, die Obergrenze AliveMax wird dort angezeigt (Lord 8.12.2026).
 
+04a und 04b: Verbindliches Optik-Zielbild zielbild_01_dorf_abend (projektintern) mit den Zielen Z1 bis Z8, ergänzt die 7-Days-Referenz R1 bis R8. Umsetzung nach dem Grundgerüst (Lord 8.12.2026).
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -445,6 +447,10 @@ Realistischer als das Vorbild: kein Comic-Kontrast (AgX statt ACES, weiche Licht
 Referenzbilder aus fremden Spielen · neu in v18
 
 Sie bleiben projektintern. Sie gehen nicht an Discord, nicht in Abgaben oder Vorschaubilder und werden nicht in Dokumente eingebettet. Verweise erfolgen nur über den Pfad. Kopiert wird nichts, weder Texturen noch Modelle noch Gebäudeformen. Abgeleitet werden nur Licht-, Farb- und Stimmungsziele.
+
+Optik-Zielbild (Lord 8.12.)
+
+Verbindlich ist das Zielbild referenz/optik_ziel/zielbild_01_dorf_abend.jpg (KI-Bild, projektintern). Lord: „Das kommt dem sehr nahe, wie ich mir das vorstelle.“ Ziele Z1 bis Z8: warmes Abendlicht mit kühlen Schatten, Wolkenhimmel, gedeckte Farbpalette, verwittertes Holz, Putz über Ziegel, rissiger Asphalt und ein Ortsbild mit Zäunen, Masten und Autos. Das Zielbild ergänzt die 7-Days-Referenz R1 bis R8. Es gibt Stimmung und Richtung vor, keine Maße oder Formen. Häuser bleiben aus Blöcken, der Maßstab richtet sich nach 04f. Umsetzung nach dem Grundgerüst. Gilt auch für 04b.
 
 04b Licht, Schatten und Atmosphäre
 
