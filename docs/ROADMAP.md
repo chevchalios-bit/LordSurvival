@@ -1,6 +1,6 @@
 # Roadmap LordSurvival
 
-**Stand:** 08.12.2026, 07:10 Uhr (Grundgerüst zuerst, Lord 7.12.) · main = M2-0.41.0-cp + Trefferreaktion, Beute als Daten, Leistungsmessung; 0.42 auf Branch claude/spiel-0.42  
+**Stand:** 08.12.2026, 08:35 Uhr · main = c3b16f19 (0.42-Fehler, PR #31 Blutmond, PR #33 Türen und Tore)  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
@@ -96,7 +96,7 @@ Jagd, Angriff, Häuser betreten, Trefferreaktion (PR #25), Tod mit Liegeposen, B
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
 - Zuständig: Spiel-Thread, Code-QS, Lord am PC
 - Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
-- Stand: Steht. Fehlt: PR #31 (Blutmond nur Hordenzombies) einmischen; Fehler B41-2 steife Arme.
+- Stand: Steht. PR #31 (Blutmond nur Hordenzombies) und die 0.42-Fehler sind auf main (c3b16f19). Fehlt nur die Abnahme am PC.
 
 ### G4 Beute, einfaches Craften, Blockbau (7.–14.12., sicher)
 
@@ -105,7 +105,7 @@ Jagd, Angriff, Häuser betreten, Trefferreaktion (PR #25), Tod mit Liegeposen, B
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
 - Zuständig: Spiel-Thread, Code-QS, Lord am PC
 - Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
-- Stand: Steht. Fehlt: Nichts Pflicht.
+- Stand: Steht. Neu auf main: Türen und Tore aus ganzen Blöcken (PR #33). Fehlt: nichts Pflicht.
 
 ### G5 Hunger, Durst, Gesundheit, Tod und Neustart (7.–14.12., sicher)
 
@@ -123,7 +123,7 @@ Autosave mit 10 Generationen, Spielstand-Treue im Rauchtest, PC-Messung L1 besta
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
 - Zuständig: Spiel-Thread, Code-QS, Lord am PC
 - Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden). Pflicht Hordennacht (Lord 7.12.): Messstrecke L8 mit 144 echten FPS bei mindestens 100 Zombies, p99 ≤ 6,94 ms.
-- Stand: Fast. Fehlt: 0.42-Fehler (Leiter, Gürteltasten, B41) auf main, Messung L8 Hordennacht, echtes Minimum (34 Ausreißer je Lauf), Lords Begehung.
+- Stand: Fast. 0.42-Fehler sind auf main (c3b16f19). L8-Ersatz mit 150 Jägern erreicht (p99 4,35 ms, 1-%-Low 223, 0 s unter 143). Offen sind das echte Minimum (Maximum 19,7 ms statt höchstens 6,94 ms) und die volle L8-Szene mit Basis, Zerstörung, Fallen, Geschützen, Ragdolls und Endgrafik. AliveMax bleibt 150. Dazu Lords Begehung.
 
 ## Grundlage: stabiler Stand
 
@@ -134,7 +134,7 @@ Nur noch, was das Grundgerüst braucht: Fehler B41-1 bis B41-5, PR #8 (Waffe in 
 - Hängt ab von: Ober-QS-Endfreigabe je PR; der Spiel-Thread mischt nacheinander ein.
 - Zuständig: Spiel-Thread, alle QS
 - Fertig, wenn: main = 0.42 mit allen freigegebenen PRs, Tests grün.
-- Stand: 0.42 liegt auf Branch claude/spiel-0.42. Seit 05 Uhr gemergt: #23 Leistungsmessung, #25 Trefferreaktion, #26/#27 Game-Designer-Werte und Beute, #30 Ducktempo. Noch offen: #17, #11, #18, #12, #13, #14, #8, #10, #6, #19, #9. Im Plan.
+- Stand: 0.42-Fehler, PR #31 und PR #33 auf main (c3b16f19). Offen fürs Grundgerüst: PR #8 (Waffe in der Hand).
 
 ## Priorität 1: Welt und POIs
 
