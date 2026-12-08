@@ -106,6 +106,10 @@ Vorspann, 13d und 14: Master-Treue. Alle Rollen halten sich an das Masterdokumen
 
 04a und 04b: Verbindliches Optik-Zielbild zielbild_01_dorf_abend (projektintern) mit den Zielen Z1 bis Z8, ergänzt die 7-Days-Referenz R1 bis R8. Umsetzung nach dem Grundgerüst (Lord 8.12.2026).
 
+08, 12a und 13d: Herstellen bleibt im Grundgerüst vereinfacht nach Undead Legacy, die volle UL-Herstellkette folgt danach (BOARD M4-13 bis M4-16). Gewollte Abweichung auf Lords Wunsch (Lord 8.12.2026).
+
+04d und 04f: Ländliche Öffnungsblöcke Scheunentor 4 × 3 und 5 × 3, Schiebetor 4 × 3, Hoftor 3 × 1 und 4 × 1, geteilte Stalltür 1 × 2. Bruchstein folgt nach dem Grundgerüst (Lord 8.12.2026).
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -596,6 +600,8 @@ Ein Wohnhaus aus Blöcken Stück für Stück abbauen und mit selbst hergestellte
 
 Blöcke und Öffnungen richten sich nach 7 Days: Tür 1 × 2, Doppeltür 2 × 2, Fenster 1 × 1 (Brüstung 1, Sturz 2), Luke 1 × 1, Pkw-Garagentor 3 × 3, Werkstatt- und Lkw-Tor 4 × 3 bis 5 × 3, Rolltor 3 × 3 bis 7 × 4. Es gibt keinen Teilblock-Sturz und keine halbe Öffnung als Durchgang. Maße nach docs/MASSSTAB.md 3.2 (04f).
 
+Ländliche Öffnungsblöcke (Lord 8.12., 15:09): Scheunentor 4 × 3 und 5 × 3 mit Flügeln nach außen, Schiebetor 4 × 3 außen vor der Wand, Hoftor 3 × 1 und 4 × 1 als Lattentor im 1-m-Zaun, Stalltür 1 × 2 mit getrenntem Ober- und Unterteil. Der Aufschlagbereich vor der Wand bleibt frei. Der Baustoff Bruchstein folgt nach dem Grundgerüst.
+
 Haltbarkeit und Schaden nach Vorbild (Lord 8.12.)
 
 Die Trefferpunkte aller Baustoffe, Öffnungsblöcke, Weltbauteile und Objekte richten sich nach dem Vorbild 7 Days, ebenso der Blockschaden von Werkzeugen, Waffen, Zombies und Sprengstoff. Beide Seiten werden immer zusammen eingestellt. Abbau- und Durchbruchzeiten liegen höchstens 20 % neben dem Vorbild (Test). Die Balance nimmt der Game Designer ab. Gilt auch für 08 und 10g.
@@ -755,6 +761,10 @@ Auftrag bei voller Ausgabe unterbrechen, Station entladen und Server neu starten
 Rezepte nach Undead Legacy (Lord 8.12.)
 
 Rezepte, Stationen, Zutaten, Herstellzeiten und Freischaltung orientieren sich an Undead Legacy, mit eigenen Namen und Texten. Abweichungen gibt es nur auf Lords Wunsch. Jede Abgabe enthält eine Rezeptliste mit der Vorbild-Zuordnung je Rezept, die der Game Designer abnimmt.
+
+Herstellen im Grundgerüst vereinfacht (Lord 8.12.)
+
+Lord hat am 8.12. um 15:01 entschieden: „Vereinfacht jetzt, voll danach“. Im Grundgerüst bleiben die vorhandenen Stationen und wenige Grundstoffe. Werte und Rezepte folgen Undead Legacy, wo sie passen (R-C1, SPIELREGELN Abschnitt 7). Die volle UL-Herstellkette folgt nach dem Grundgerüst: Äste, Seil, Steinwerkzeuge, Zimmerei, Brennofen, Ausbau per Hammer und Recycler (BOARD M4-13 bis M4-16). Bis dahin ist die Vereinfachung eine gewollte Abweichung auf Lords Wunsch und kein Verstoß gegen die Regeln K und E. Gilt für 08, 12a und 13d.
 
 Schusswaffen aus Einzelteilen (Lord 8.12.)
 
