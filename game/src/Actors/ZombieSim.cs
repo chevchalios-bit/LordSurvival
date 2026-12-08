@@ -13,7 +13,7 @@ public enum ZState : byte { Free = 0, Idle, Wander, Chase, Investigate, Horde }
 /// Nahe Figuren werden jedes Tick einzeln berechnet, mittlere gestaffelt, ferne vereinfacht.
 /// Läuft ohne Szene, damit Leistung und Verhalten headless messbar sind.
 /// </summary>
-public sealed class ZombieSim
+public sealed partial class ZombieSim
 {
     public const int Capacity = 6000;
     public const float NearDist = 70f, MidDist = 220f;
@@ -47,6 +47,11 @@ public sealed class ZombieSim
     public readonly byte[] Sleep = new byte[Capacity];         // 1 = Gebäudeschläfer (Kapitel 09/10a): ruht, hört schlechter, wacht bei Nähe/Lärm/Treffer
     public int Woken;               // aufgewachte Schläfer seit Start (Messung)
     public readonly byte[] BloodMark = new byte[Capacity];   // 1 = Blutmondgegner: kennt die Position des Spielers
+    /// <summary>Ruhemodus in der Blutmondnacht (10g): 0 = normal, 1 = ruht (kein Takt), 2 = in dieser Nacht wach (wird nicht wieder stillgelegt).</summary>
+    public readonly byte[] Rest = new byte[Capacity];
+    public int Resting;             // ruhende Figuren im letzten Takt (Messung)
+    /// <summary>Ruhende wachen auf, wenn der Spieler so nah kommt (m) oder sie getroffen werden.</summary>
+    public const float RestWakeDist = 3f;
     public readonly byte[] QuestMark = new byte[Capacity];   // 1 = gehört zum aktiven Auftrag   // -1 = an der Oberfläche
     private readonly short[] _bRoom = new short[Capacity];    // zuletzt sicher erkannter Raum (Türdurchgänge sind mehrdeutig)
     public readonly long[] Tile = new long[Capacity];
@@ -76,6 +81,23 @@ public sealed class ZombieSim
         return false;
     }
 
+    /// <summary>10g: reguläre Zombies (ohne Blutmondmarke) stilllegen; wer schon jagt und näher als keep ist, bleibt wach (2). Gibt neu Stillgelegte zurück.</summary>
+    public int RestRegulars(float px, float pz, float keep)
+    {
+        float k2 = keep * keep; int n = 0;
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] == ZState.Free || BloodMark[i] != 0 || Rest[i] != 0) continue;
+            float dx = X[i] - px, dz = Z[i] - pz;
+            if (State[i] == ZState.Chase && dx * dx + dz * dz < k2) { Rest[i] = 2; continue; }
+            Rest[i] = 1; Moving[i] = 0; n++;
+        }
+        return n;
+    }
+
+    /// <summary>Ende der Nacht: alle Ruhenden übernehmen wieder ihren alten Zustand.</summary>
+    public void WakeRested() { for (int i = 0; i < Capacity; i++) Rest[i] = 0; }
+
     public ZombieSim(WorldGen w, HordeDirector hordes)
     {
         _w = w; _hordes = hordes;
@@ -92,8 +114,9 @@ public sealed class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
         PX[i] = X[i]; PY[i] = Y[i]; PZ[i] = Z[i];
+        ResetReact(i);
         Active++;
         OnSpawned?.Invoke(i);
         return i;
@@ -185,7 +208,7 @@ public sealed class ZombieSim
         Attacks.Clear();
         DoorHits.Clear();
         BuildHits.Clear();
-        CountNear = CountMid = CountFar = CountChasing = 0;
+        CountNear = CountMid = CountFar = CountChasing = 0; Resting = 0;
         BuildHash(p.Pos);
         for (int i = 0; i < Capacity; i++)
         {
@@ -195,6 +218,12 @@ public sealed class ZombieSim
             byte lod = d2 < NearDist * NearDist ? (byte)0 : d2 < MidDist * MidDist ? (byte)1 : (byte)2;
             Lod[i] = lod;
             if (lod == 0) CountNear++; else if (lod == 1) CountMid++; else CountFar++;
+            if (Rest[i] == 1)
+            {
+                // Ruhemodus (10g): kein Takt, keine Wahrnehmung; nur ganz nah wacht die Figur auf
+                if (lod != 0 || d2 > RestWakeDist * RestWakeDist || !p.Valid) { Moving[i] = 0; Resting++; continue; }
+                Rest[i] = 2;
+            }
             if (State[i] == ZState.Chase) CountChasing++;
             int every = lod == 0 ? 1 : lod == 1 ? 4 : 16;
             if ((_tick + i) % every != 0) continue;
@@ -217,6 +246,15 @@ public sealed class ZombieSim
     {
         if (AttackCd[i] > 0) AttackCd[i] -= dt;
         Timer[i] -= dt;
+        // Trefferreaktion (10f): Stolpern, Liegen und Aufstehen binden die Figur
+        if (ReactStep(i, dt, lod))
+        {
+            if (BunkerId[i] >= 0) return;
+            if (House[i] >= 0) { ClampInHouse(_w.Houses[House[i]], ref X[i], ref Z[i]); return; }
+            if (lod < 2) _w.Obstacles.PushOut(ref X[i], ref Z[i], 0.35f, Y[i], out _);
+            Y[i] = GroundY(i, Y[i]);
+            return;
+        }
         if (BunkerId[i] >= 0) { BunkerStep(i, dt, lod, p, dist, rnd); return; }
 
         // Blutmond: kennt immer die Position des Spielers
@@ -277,7 +315,13 @@ public sealed class ZombieSim
                 else if (p.Valid && !p.Sheltered && p.House == House[i] && lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
                 {
                     speed = 0;
-                    if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; Attacks.Add(new Attack(i, 7f + (float)rnd.NextDouble() * 4f)); }
+                    if (AttackCd[i] <= 0 && React[i] == ReactKind.None)   // Treffer unterbricht den Angriff (Code-QS P2)
+                    {
+                        // einhändig (Arm ab): schwächer und langsamer (10f Folgen für das Verhalten)
+                        bool one = (Maimed[i] & MaimOneArm) != 0;
+                        AttackCd[i] = one ? OneArmCooldown : 1.25f;
+                        Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f)));
+                    }
                 }
                 break;
             case ZState.Horde:
@@ -301,6 +345,9 @@ public sealed class ZombieSim
             }
         }
 
+        // Gliedverlust und Trefferreaktion bremsen: ohne Bein kriechen, beim Zurückschnellen kurz zögern
+        if ((Maimed[i] & MaimCrawl) != 0) speed = MathF.Min(speed, CrawlSpeed);
+        if (React[i] == ReactKind.Flinch) speed *= 0.45f;
         // Häuser: über Tür oder Fenster hinein und hinaus (Kapitel 10)
         float gx = TX[i], gz = TZ[i];
         bool stairMove = false;
@@ -604,7 +651,7 @@ public sealed class ZombieSim
                 if (lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
                 {
                     speed = 0;
-                    if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; Attacks.Add(new Attack(i, 7f + (float)rnd.NextDouble() * 4f)); }
+                    if (AttackCd[i] <= 0 && React[i] == ReactKind.None) { bool one = (Maimed[i] & MaimOneArm) != 0; AttackCd[i] = one ? OneArmCooldown : 1.25f; Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f))); }
                 }
                 break;
             }
@@ -719,7 +766,6 @@ public sealed class ZombieSim
             if (Sleep[best] != 0) { Sleep[best] = 0; Woken++; }
             X[best] += f.X * knock; Z[best] += f.Y * knock;
             State[best] = ZState.Chase; Timer[best] = 12f; TX[best] = origin.X; TZ[best] = origin.Z;
-            AttackCd[best] = MathF.Max(AttackCd[best], 0.6f);
             if (Hp[best] <= 0) Kill(best);
         }
         return best;

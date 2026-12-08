@@ -167,7 +167,7 @@ public static class Art
         new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.0f, 1.0f, 1.0f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f, Inner: new Color(0.58f, 0.59f, 0.60f), InnerMetal: 0.9f),
         // Beton-Scan ist gelbbraun (Mittel R/G/B 103/92/74): Farbfaktor zieht ihn auf neutrales Betongrau (QS: R≈G≈B ±8 %)
         new("beton", 0.42f, 0, Cell: 1.6f, Tint: new Color(1.38f, 1.5f, 1.78f), Inner: new Color(0.40f, 0.40f, 0.39f)),   // Bruch grau statt beige (Bild v3)
-        new("ziegel", 2.0f, 1, MirrorU: false, Tone: 0.05f, Inner: new Color(0.36f, 0.17f, 0.11f), Brick: new Vector2(0.25f, 1.583f / 19f), SizeV: 1.583f),   // Ober-QS P1 Maßstab: NF 71 mm + Fuge = 12 Reihen/m (Scan hat 19 Reihen auf 2 m → senkrecht auf 1,583 m)
+        new("ziegel", 2.0f, 1, MirrorU: false, Tone: 0.05f, Inner: new Color(0.36f, 0.17f, 0.11f), Brick: new Vector2(Fracture.BrickLen, 1.583f / 19f), SizeV: 1.583f),   // NF 12 Reihen/m wie die Textur (Fracture.BrickRow 2/19 noch ungestaucht, Spiel-Thread), ohne Putz-Oberseite
         new("putz", 2.0f, 0, Cell: 0.8f, Inner: new Color(0.42f, 0.29f, 0.22f)),
         new("stahl", 1.0f, 1, MirrorU: false, Shift: 2, Dirt: 0.2f, Tone: 0.04f, Tint: new Color(2.4f, 2.4f, 2.4f), Metal: 0.5f, Inner: new Color(0.60f, 0.61f, 0.62f), InnerMetal: 0.95f),
         new("stahlbeton", 2.0f, 1, MirrorU: false, Dirt: 0.4f, Tone: 0.04f, Panels: 2f, PanelTone: 0.07f, Inner: new Color(0.36f, 0.36f, 0.35f), Rebar: 0.2f),

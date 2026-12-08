@@ -76,7 +76,8 @@ public static class QuestGen
         ("wasser", 4, "Unser Brunnen ist verdorben. Wir brauchen sauberes Wasser."),
     };
 
-    /// <summary>Belohnungen je Stufe 1–6: Spieler wählt eine davon (Kapitel 09: Belohnungswahl).</summary>
+    /// <summary>Belohnungen je Stufe 1–6: Spieler wählt eine davon (Kapitel 09: Belohnungswahl). Die drei Angebote einer Stufe sind nach
+    /// Händler-Grundwert gleichwertig (±15 %), der Wert steigt je Stufe um etwa die Hälfte (Game Designer 7.12., docs/SPIELREGELN.md R-B1).</summary>
     /// <summary>Jede Belohnung enthält zusätzlich Tauschmarken (Kapitel 09: später Währung), steigend mit der Stufe.</summary>
     public static Reward[] RewardsFor(int tier) => RewardsBase(tier).Select(rw => new Reward(rw.Label, rw.Items.Append(("marken", 10 + 15 * Math.Clamp(tier, 1, MaxTier))).ToArray())).ToArray();
 
@@ -86,37 +87,37 @@ public static class QuestGen
         {
             new Reward("Vorräte", new[] { ("konserve", 3), ("wasser", 3) }),
             new Reward("Verbandszeug", new[] { ("verband", 3), ("schiene", 1) }),
-            new Reward("Werkstoff", new[] { ("holz", 6), ("schrott", 3) }),
+            new Reward("Schaufel", new[] { ("schaufel", 1), ("holz", 3) }),
         },
         2 => new[]
         {
-            new Reward("Vorräte", new[] { ("konserve", 5), ("wasser", 5) }),
+            new Reward("Vorräte", new[] { ("konserve", 6), ("wasser", 6), ("verband", 1) }),
             new Reward("Arznei", new[] { ("verband", 4), ("antibiotika", 1), ("schiene", 1) }),
             new Reward("Grabwerkzeug", new[] { ("spitzhacke", 1), ("schaufel", 1) }),
         },
         3 => new[]
         {
-            new Reward("Vorräte", new[] { ("konserve", 6), ("wasser", 6), ("verband", 2) }),
+            new Reward("Vorräte", new[] { ("konserve", 8), ("wasser", 8), ("verband", 2) }),
             new Reward("Arznei", new[] { ("antibiotika", 2), ("verband", 4), ("schiene", 1) }),
-            new Reward("Vorschlaghammer", new[] { ("vorschlaghammer", 1), ("schrott", 4) }),
+            new Reward("Vorschlaghammer", new[] { ("vorschlaghammer", 1), ("schrott", 8), ("naegel", 20) }),
         },
         4 => new[]
         {
-            new Reward("Großer Vorrat", new[] { ("konserve", 8), ("wasser", 8) }),
+            new Reward("Großer Vorrat", new[] { ("konserve", 12), ("wasser", 12), ("verband", 4) }),
             new Reward("Arzneikoffer", new[] { ("antibiotika", 3), ("verband", 5), ("schiene", 2) }),
-            new Reward("Schweres Werkzeug", new[] { ("vorschlaghammer", 1), ("spitzhacke", 1) }),
+            new Reward("Schweres Werkzeug", new[] { ("vorschlaghammer", 1), ("spitzhacke", 1), ("axt", 1) }),
         },
         5 => new[]
         {
-            new Reward("Wintervorrat", new[] { ("konserve", 12), ("wasser", 12) }),
-            new Reward("Lazarettkiste", new[] { ("antibiotika", 5), ("verband", 8), ("schiene", 3) }),
-            new Reward("Werkzeugsatz", new[] { ("vorschlaghammer", 1), ("spitzhacke", 1), ("schaufel", 1), ("schrott", 6) }),
+            new Reward("Wintervorrat", new[] { ("konserve", 18), ("wasser", 18), ("verband", 6) }),
+            new Reward("Lazarettkiste", new[] { ("antibiotika", 4), ("verband", 8), ("schiene", 3) }),
+            new Reward("Werkzeugsatz", new[] { ("vorschlaghammer", 1), ("spitzhacke", 1), ("schaufel", 1), ("axt", 1), ("schrott", 6), ("blech", 6) }),
         },
         _ => new[]
         {
-            new Reward("Notlager", new[] { ("konserve", 16), ("wasser", 16), ("verband", 4) }),
-            new Reward("Feldlazarett", new[] { ("antibiotika", 8), ("verband", 10), ("schiene", 4) }),
-            new Reward("Bautrupp", new[] { ("vorschlaghammer", 2), ("spitzhacke", 1), ("schaufel", 1), ("holz", 12), ("schrott", 10) }),
+            new Reward("Notlager", new[] { ("konserve", 24), ("wasser", 24), ("verband", 6), ("antibiotika", 1) }),
+            new Reward("Feldlazarett", new[] { ("antibiotika", 6), ("verband", 10), ("schiene", 4) }),
+            new Reward("Bautrupp", new[] { ("vorschlaghammer", 2), ("spitzhacke", 1), ("schaufel", 1), ("axt", 1), ("holz", 12), ("schrott", 10), ("naegel", 30), ("brett", 10) }),
         },
     };
 

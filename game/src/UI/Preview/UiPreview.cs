@@ -80,9 +80,31 @@ public partial class UiPreview : Node
 
         var args = OS.GetCmdlineUserArgs();
         int bi = System.Array.IndexOf(args, "--bilder");
-        if (System.Array.IndexOf(args, "--klangtest") >= 0) _ = KlangTest();
+        if (System.Array.IndexOf(args, "--hudmessung") >= 0) _ = HudMessung();
+        else if (System.Array.IndexOf(args, "--klangtest") >= 0) _ = KlangTest();
         else if (bi >= 0) _ = Shots(bi + 1 < args.Length ? args[bi + 1] : "user://ui_bilder");
         else Open(-1);
+    }
+
+    /// <summary>LP-5: Speicher je HUD-Takt (SetMarkers + UpdateHud wie in Main alle 0,1 s) und je gezeichnetem Bild, nach 60 Takten Anlauf.</summary>
+    private async System.Threading.Tasks.Task HudMessung()
+    {
+        ShowHud();
+        var marks = new[] { new CompassMark("Basis", 300, 1200, new Color("9cc2a0")), new CompassMark("Auftrag", 40, 340, new Color("e3c56a")), new CompassMark("Horde", 2, 600, new Color("e08a5c")), new CompassMark("Händler", 8, 1500, new Color("6fa3b8")), new CompassMark("Händler", 200, 1000, new Color("6fa3b8")), new CompassMark("Schlafplatz", 160, 300, new Color("9cc2a0")) };
+        long upd = 0, draw = 0; int n = 0;
+        for (int i = 0; i < 360; i++)
+        {
+            _fake.Rotation = new Vector3(0, i * 0.02f, 0);   // Kompass dreht sich, Beschriftungen wandern
+            long a = System.GC.GetAllocatedBytesForCurrentThread();
+            _hud.SetMarkers(marks);
+            _hud.UpdateHud(i * 0.1, 0.1f, _fake, "Tag 7 · 21:40 · Regen", "Brandau · Wohngebiet", "", "Blutmond in 3 Tagen", "E  Küchenschrank durchsuchen", 0.4f);
+            long b = System.GC.GetAllocatedBytesForCurrentThread();
+            await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+            long c = System.GC.GetAllocatedBytesForCurrentThread();
+            if (i >= 60) { upd += b - a; draw += c - b; n++; }
+        }
+        GD.Print($"HUD-Messung: {n} Takte, SetMarkers+UpdateHud {upd / n} B je Takt, Zeichnen/Bild {draw / n} B je Takt");
+        GetTree().Quit();
     }
 
     /// <summary>Bedienablauf im Rucksack mit echten Mausereignissen; mit LS_KLANG_LOG=1 erscheint jeder UI-Klang im Protokoll.</summary>

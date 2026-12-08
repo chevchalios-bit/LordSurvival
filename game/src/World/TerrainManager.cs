@@ -326,13 +326,17 @@ public partial class TerrainManager : Node3D
         RefreshHull(new Vector2(p.X, p.Z));
     }
 
+    private readonly List<(float pri, int cx, int cz, int lod, bool col, bool trees)> _wanted = new(256);
+    private readonly List<(int, int)> _remove = new(64);
+    private static readonly Comparison<(float pri, int cx, int cz, int lod, bool col, bool trees)> ByPri = (a, b) => a.pri.CompareTo(b.pri);
+
     private void Scan(Vector3 p, Vector3 velocity)
     {
         // Vorladen in Bewegungsrichtung: Mittelpunkt der Anforderung 4 s voraus
         var ahead = p + new Vector3(velocity.X, 0, velocity.Z) * 4f;
         var (pcx, pcz) = ChunkOf(p);
         int r = (int)MathF.Ceiling(ViewDistance / ChunkSize);
-        var wanted = new List<(float pri, int cx, int cz, int lod, bool col, bool trees)>();
+        var wanted = _wanted; wanted.Clear();   // LP-1: Listen wiederverwenden (keine Belegung je Abtastung)
         for (int cz = pcz - r; cz <= pcz + r; cz++)
             for (int cx = pcx - r; cx <= pcx + r; cx++)
             {
@@ -350,7 +354,7 @@ public partial class TerrainManager : Node3D
                 float pri = MathF.Min(d, da) - (col && (c == null || !c.Collision) ? 10000 : 0) - (c == null ? 500 : 0);
                 wanted.Add((pri, cx, cz, lod, col, trees));
             }
-        wanted.Sort((a, b) => a.pri.CompareTo(b.pri));
+        wanted.Sort(ByPri);
         foreach (var wnt in wanted)
         {
             if (_inFlight >= MaxJobsInFlight) break;
@@ -400,7 +404,7 @@ public partial class TerrainManager : Node3D
 
     private void Unload(Vector3 p)
     {
-        var remove = new List<(int, int)>();
+        var remove = _remove; remove.Clear();
         foreach (var (k, c) in _chunks)
         {
             if (c.Pending) continue;
@@ -421,6 +425,10 @@ public partial class TerrainManager : Node3D
             }
         return new Color(d / c, rd / c, we / c, 1);
     }
+    /// <summary>Schürzentiefe: 6 m plus Höhenspanne entlang der Kante (Risse zwischen Detailstufen).</summary>
+    public static float SkirtDepth(float span) => 6f + span;
+    /// <summary>Fenster in Rasterpunkten, das ein Feld der gröbsten Stufe (8 Punkte) abdeckt.</summary>
+    public static int SkirtWin(int step) => Math.Max(1, 8 / step);
 
     private void BuildJob(Job j)
     {
@@ -468,7 +476,12 @@ public partial class TerrainManager : Node3D
             for (int t = 0; t <= n; t++)
             {
                 int e = edge(t);
-                verts[sv] = verts[e] - new Vector3(0, 6f, 0); norms[sv] = norms[e]; cols[sv] = cols[e]; sv++;
+                // Tiefe nach Höhenspanne im Fenster der gröbsten Stufe (16 m): an steilen Bergen
+                // weicht die grobe Nachbarkante weit mehr als 6 m ab (Betatest: Himmel durch den Berg).
+                float lo = verts[e].Y, hi = lo;
+                for (int q = Math.Max(0, t - SkirtWin(step)); q <= Math.Min(n, t + SkirtWin(step)); q++)
+                { float y = verts[edge(q)].Y; if (y < lo) lo = y; if (y > hi) hi = y; }
+                verts[sv] = verts[e] - new Vector3(0, SkirtDepth(hi - lo), 0); norms[sv] = norms[e]; cols[sv] = cols[e]; sv++;
             }
             for (int t = 0; t < n; t++)
             {
@@ -543,7 +556,7 @@ public partial class TerrainManager : Node3D
         if (j.Collision && j.Faces != null)
         {
             c.Body = new StaticBody3D();
-            c.Body.SetMeta("terrain", true);
+            c.Body.SetMeta(LordSurvival.Core.SN.S("terrain"), true);
             var shape = new ConcavePolygonShape3D();
             shape.SetFaces(j.Faces);
             c.Body.AddChild(new CollisionShape3D { Shape = shape });
@@ -554,7 +567,7 @@ public partial class TerrainManager : Node3D
             if (j.Stumps != null)
                 foreach (var t in j.Stumps)
                 {
-                    var cs = new CollisionShape3D { Shape = new CylinderShape3D { Radius = 0.3f * t.Basis.Scale.X, Height = 0.9f } };
+                    var cs = new CollisionShape3D { Shape = Trunk(0.3f * t.Basis.Scale.X, 0.9f) };
                     cs.Position = t.Origin + new Vector3(0, 0.45f, 0);
                     c.Body.AddChild(cs);
                 }
@@ -580,13 +593,22 @@ public partial class TerrainManager : Node3D
         }
     }
 
+    // LP-6: Stammformen je Halbmesser (1 cm) und Höhe teilen statt je Baum neu anlegen (nur im Hauptfaden benutzt)
+    private static readonly Dictionary<(int, int), CylinderShape3D> _trunks = new();
+    private static CylinderShape3D Trunk(float radius, float height)
+    {
+        var k = ((int)MathF.Round(radius * 100f), (int)MathF.Round(height * 100f));
+        if (!_trunks.TryGetValue(k, out var sh)) _trunks[k] = sh = new CylinderShape3D { Radius = k.Item1 / 100f, Height = k.Item2 / 100f };
+        return sh;
+    }
+
     private static void AddTrunk(StaticBody3D body, Transform3D t, long key, bool pine)
     {
-        var cs = new CollisionShape3D { Shape = new CylinderShape3D { Radius = 0.25f * t.Basis.Scale.X, Height = 6f } };
+        var cs = new CollisionShape3D { Shape = Trunk(0.25f * t.Basis.Scale.X, 6f) };
         cs.Position = t.Origin + new Vector3(0, 3f, 0);
-        cs.SetMeta("tree", key);
-        cs.SetMeta("tree_scale", t.Basis.Scale.X);
-        cs.SetMeta("tree_pine", pine);
+        cs.SetMeta(LordSurvival.Core.SN.S("tree"), key);
+        cs.SetMeta(LordSurvival.Core.SN.S("tree_scale"), t.Basis.Scale.X);
+        cs.SetMeta(LordSurvival.Core.SN.S("tree_pine"), pine);
         body.AddChild(cs);
     }
 

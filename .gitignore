@@ -15,3 +15,8 @@ _quellen/
 # Bauausgaben Werkzeuge
 tools/*/obj/
 tools/*/bin/
+# aus den Kisten-glb beim Import entpackte Texturen (entstehen bei godot --import neu)
+game/assets/models/kisten/*.png
+game/assets/models/kisten/*.png.import
+game/assets/models/kisten/*.jpg
+game/assets/models/kisten/*.jpg.import

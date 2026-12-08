@@ -191,14 +191,16 @@ public partial class GrassField : Node3D
         return v0 + (v1 - v0) * fz;
     }
 
+    private readonly List<Transform3D> _xf = new(4096);
+    private readonly List<Color> _cd = new(4096);
+
     private void Build((int, int) k, int lod)
     {
         float x0 = k.Item1 * CellSize, z0 = k.Item2 * CellSize;
         float sp = lod == 0 ? Spacing : Spacing * 1.45f;
         int n = (int)(CellSize / sp);
         var rng = new Rng(_w.SeedHash ^ (ulong)(k.Item1 * 73856093) ^ (ulong)(k.Item2 * 19349663) ^ 0x6A55);
-        var xf = new List<Transform3D>(n * n);
-        var cd = new List<Color>(n * n);
+        var xf = _xf; var cd = _cd; xf.Clear(); cd.Clear();   // LP-6: Listen wiederverwenden (vorher bis ~80 KB je neuer Zelle im Hauptfaden)
         for (int j = 0; j < n; j++)
             for (int i = 0; i < n; i++)
             {
