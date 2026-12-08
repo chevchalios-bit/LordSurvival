@@ -198,7 +198,7 @@ public static partial class TestRunner
             res[mode] = (got.Count > 0 ? got.Average(i => arrive[i]) : 999, got.Count, attacks, inside, sim.BloodFastSteps);
         }
         var (a0, n0, k0, in0, _) = res[0]; var (a1, n1, k1, in1, f1) = res[1];
-        bool ok = n1 >= n0 - 2 && Math.Abs(a1 - a0) <= Math.Max(1.0, a0 * 0.1) && k1 >= k0 * 0.8 && in1 <= in0 + 20 && f1 > 0;
+        bool ok = n1 >= n0 - 2 && Math.Abs(a1 - a0) <= Math.Max(1.0, a0 * 0.1) && k1 >= k0 * 0.8 && in1 <= in0 && f1 > 0;
         Check("Blutmond: vereinfachte Horden-KI verhält sich wie die volle (Ankunft, Angriffe, Hindernisse)", ok,
             string.Format(De, "voll: {0} von 80 angekommen nach Ø {1:0.0} s, {2} Angriffe, in Hindernis {3}; einfach: {4} nach Ø {5:0.0} s, {6} Angriffe, in Hindernis {7}, vereinfachte Takte {8}",
                 n0, a0, k0, in0, n1, a1, k1, in1, f1));
