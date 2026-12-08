@@ -102,7 +102,7 @@ Vorspann, 13d und 14: Master-Treue. Alle Rollen halten sich an das Masterdokumen
 
 05 bis 09, 11, 12a und 13d: Undead Legacy ist das allgemeine Vorbild der Spielmechanik. Rangfolge: Lords ausdrücklicher Wunsch, dann Undead Legacy, dann 7 Days, dann das übrige Master (Lord 8.12.2026).
 
-10g, 12 und 13: Alles Mögliche wird einstellbar, als Daten mit Standard aus dem Vorbild. Hordenzombies je Spieler sind eine Option wie im Original, die Obergrenze AliveMax wird dort angezeigt (Lord 8.12.2026).
+10g, 12 und 13: Alles Mögliche wird einstellbar, als Daten mit Standard aus dem Vorbild. Hordenzombies je Spieler sind eine Option wie im Original (Standard 64, höchstens 150), die Obergrenze AliveMax wird dort angezeigt (Lord 8.12.2026).
 
 04a und 04b: Verbindliches Optik-Zielbild zielbild_01_dorf_abend (projektintern) mit den Zielen Z1 bis Z8, ergänzt die 7-Days-Referenz R1 bis R8. Umsetzung nach dem Grundgerüst (Lord 8.12.2026).
 
@@ -1096,7 +1096,7 @@ Schwierigkeit
 
 Eigene Einstellungen: Häufigkeit, Fenster, Warnzeit, Gegner je Spieler, Obergrenze, Tempo der Blutmondgegner (gehen bis rennen), Zähigkeit. Voreinstellungen je Schwierigkeitsgrad. Wer stirbt, steigt wieder ein, ohne die Nacht neu zu starten.
 
-Hordenzombies je Spieler sind eine Option in den Welt- und Spieloptionen, wie im Vorbild (Lord 8.12.). Die Leistungsgrenze AliveMax bleibt als Deckel und wird bei der Option angezeigt.
+Hordenzombies je Spieler sind eine Option in den Welt- und Spieloptionen, wie im Vorbild (Lord 8.12.). Die Leistungsgrenze AliveMax bleibt als Deckel und wird bei der Option angezeigt. Standard 64, Höchstwert 150, Stufen 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128 und 150. Gleichzeitig gilt das Kleinste aus Wellenwert × Spieler, Einstellung × Spieler und AliveMax (150). Der Standard weicht auf Lords Wunsch vom Vorbild ab (Lord 8.12.).
 
 Speichern
 
