@@ -21,7 +21,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - PR #8 Waffen W1 (0b9b8edd): Makarov R3 frei (Bild-QS + Ober-QS), Faust/Rohr/Machete frei; P1 Axt „Treffen“ (Blatt nicht im Bild). Danach Code-QS + Bündel mit #36/35cb6836.
 - PR #37 Haltbarkeit/Schaden nach Vorbild (2db0670a): Ober-QS + Game Designer frei; Code-QS P1 (Test HpLegacy-Umrechnung), P2 Division durch 0.
 - PR #40 Gegner-KI (236ecf60): GESPERRT (25-m-Ausnahme, Standard 64/Max 150 nach Lord, dann erfüllt, QS_CHECK 0a fehlt). Gilt als einzige Umsetzung (Koordinator 09:07 UTC), abschalten-812 und R-E1-Option entfallen.
-- PR #38 (56730413) und #39 (21e94206) ENDFREI 8.12. 11:10 Berlin; #38 zuerst, #39 nach Konfliktlösung (TestRunner, LEISTUNG.md) neu prüfen (Code-QS + Ober-QS, nur Konfliktdelta).
+- PR #38 (56730413) und #39 (21e94206) ENDFREI 8.12. 11:10 Berlin; #38 zuerst, #39 Kopf 5b69b57d endfrei (Delta leer).
 - claude/abschalten-812 (Nachtrag I Code): Volllauf läuft.
 - Game-Designer-Patch R-E1/R-X (Option Hordenzombies je Spieler): wartet auf #36. BOARD M4-10 (P1 Beute nach UL), M4-11/12 (P2).
 - PR #18 POI: zuerst vor #17 (3.0 danach eingefroren); Endfreigabe nach 0a, Code/Bau-Welt/Maßstab, Bilder ohne Grundplatte (H).
@@ -37,3 +37,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 11:15 Berlin: UI-PR #41 (418a9aa, Reglergrenzen + Infotafel): bei Bild-QS (Fassung 2 ui/einstellungen/hordenzahl) und Code-QS. #40 Kopf 08f6aa8 Standard muss Index 8 (64) sein.
 - 8.12. 11:17 Berlin: ENDFREIGABE master-812c 4097d224 (enthält 5f3e199f 04c Buchenwald nur Wald/Vegetation, Zielbild 04a; 10g/12 Option 64/150 nach Nachtrag L 4927cdde; txt+docx geprüft). Ersetzt 12a5a48d als zu mergenden Stand. abschalten-812 gestoppt.
 - 8.12. 11:20 Berlin: main 43edbda0 geprüft: 751d86c2 = merge-tree(1191ec4f, 56730413) OK, 43edbda0 = merge-tree(751d86c2, 12a5a48d) OK, keine fremden Commits.
+- 8.12. 11:22 Berlin: ENDFREIGABE PR #39 Kopf 5b69b57d. Baum c88471c0 = merge-tree(21e94206, main 43edbda0), also ohne eigenes Konfliktdelta. RucklerGrenzen, ZombieCpuBenchmark und MessstreckeWege grün (Leistungsprüfer).
