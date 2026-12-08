@@ -28,6 +28,8 @@ public partial class WeaponRig : Node3D
     public const string ArmsScene = "res://assets/waffen/arme/spieler_arme.glb";
     /// <summary>Pfad der Arme; Tests setzen einen fehlenden Pfad, um den Betrieb ohne Arme zu prüfen (LP-12).</summary>
     internal static string ArmsPath = ArmsScene;
+    static bool _armeFehlerGemeldet;
+    internal static bool ArmeFehlerGemeldet => _armeFehlerGemeldet;
     public const string VmShader = "res://assets/waffen/viewmodel.gdshader";
 
     /// <summary>Liefert die Gegenstands-Id der Waffe in der Hand (null = Fäuste).</summary>
@@ -92,7 +94,12 @@ public partial class WeaponRig : Node3D
         _restL.Basis = Basis.FromEuler(new Vector3(0, 0, Mathf.DegToRad(-90)));
         _shader ??= GD.Load<Shader>(VmShader);
         var ps = ResourceLoader.Exists(ArmsPath) ? GD.Load<PackedScene>(ArmsPath) : null;
-        if (ps == null) GD.PushWarning($"WeaponRig: Arme fehlen ({ArmsPath}), Waffe ohne Arme (Assets importieren: godot --headless --import)");
+        if (ps == null && !_armeFehlerGemeldet)
+        {
+            // Ober-QS 8.12.: nicht still schlucken, einmal sichtbar melden
+            _armeFehlerGemeldet = true;
+            GD.PushError($"FEHLER: Arme nicht geladen ({ArmsPath}). Waffe ohne Arme, Assets importieren: godot --headless --import");
+        }
         if (ps != null)
         {
             _arms = ps.Instantiate<Node3D>();

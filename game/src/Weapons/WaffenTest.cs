@@ -372,7 +372,8 @@ public static class WaffenTest
                 rig._Process(1f / 60f);
             }
             long per = (GC.GetAllocatedBytesForCurrentThread() - b0) / 600;
-            return (per < 64, $"600 Bilder ohne Arme (Rohr mit Schwung, Wechsel zur Axt): keine Ausnahme, {per} B je Bild (Wechsel lädt das Modell einmal)");
+            bool gemeldet = WeaponRig.ArmeFehlerGemeldet;
+            return (per < 64 && gemeldet, $"600 Bilder ohne Arme (Rohr mit Schwung, Wechsel zur Axt): keine Ausnahme, {per} B je Bild (Wechsel lädt das Modell einmal), Fehlermeldung einmal sichtbar: {gemeldet}");
         }
         catch (Exception e) { return (false, "Ausnahme ohne Arme: " + e.Message); }
         finally { WeaponRig.ArmsPath = alt; cam.Free(); }
