@@ -23,6 +23,7 @@ public static class AudioTest
         Try("Klang: Blitzhelligkeit nach Entfernung", Flash);
         Try("Klang: Atmo je Biom, Tag/Nacht, Regen, drinnen", Atmo);
         Try("Klang: Grundgerüst Zombie/Treffer/Tür je ≥8 Varianten", Grund);
+        Try("Klang: Ereignisschlüssel ohne Belegung", KeysAlloc);
         return res;
     }
 
@@ -59,6 +60,19 @@ public static class AudioTest
         }
         bool names = AudioHub.DoorKey(true, false) == "tuer_metall_zu" && AudioHub.ShotKey("makarov") == "schuss_makarov" && AudioHub.ZombieKey(ZombieLaut.Tod) == "zombie_tod";
         return (fehlt.Count == 0 && names, fehlt.Count == 0 ? $"{keys.Count} Schlüssel je ≥8 Dateien" : "zu wenig: " + string.Join(", ", fehlt));
+    }
+
+    static (bool, string) KeysAlloc()
+    {
+        AudioHub.ShotKey("makarov"); var bank = new SoundBank(); bank.Pick("zombie_tod");   // Aufwärmen
+        long a0 = GC.GetAllocatedBytesForCurrentThread(); int n = 0;
+        for (int i = 0; i < 10000; i++)
+        {
+            n += AudioHub.ZombieKey((ZombieLaut)(i & 3)).Length + AudioHub.DoorKey((i & 1) == 0, (i & 2) == 0).Length + AudioHub.ShotKey("makarov").Length;
+            if (bank.Pick(AudioHub.ZombieKey(ZombieLaut.Tod)) != null) n++;
+        }
+        long b = GC.GetAllocatedBytesForCurrentThread() - a0;
+        return (b == 0 && n > 0, $"10.000 × Zombie/Tür/Schuss-Schlüssel + Pick: {b} B");
     }
 
     static (bool, string) Flash()
