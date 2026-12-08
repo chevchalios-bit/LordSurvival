@@ -707,7 +707,76 @@ public static class Grossbau
             if (raum.End && raum.Art != "Waffen") Kiste("waffenschrank");
             if (p.State == PoiState.Intakt && raum.Art != "Treppe") Flucht(c, r, x0, z0, x1, z1, s, used);
         }
+        Streugut(c, used);
         Tueren(c);
+    }
+
+    /// <summary>Dichte von Müll und Streugut (Lord 8.12. 14:38, Zielbilder Z36/Z37): später aus WorldGen.DecayMap() (G-Kanal), bis dahin fester Wert je Zustand.</summary>
+    public static float StreuDichte(PoiState st) => st switch { PoiState.Ruine => 0.9f, PoiState.Zerstoert => 0.75f, _ => 0.5f };
+
+    /// <summary>Müll und Streugut (Zielbilder Z36/Z37): drinnen Papier, Kartons, Dosen, Flaschen, Laub vor Türen und in Ecken; draußen im Bauplatz um das Gebäude
+    /// Müllsäcke, Kartons, Reifen, Flaschen, Laubflecken. Kleinkram ohne Kollision, Wege (Türen, Treppen, Stufen) bleiben frei.</summary>
+    private static void Streugut(Ctx c, HashSet<(int, int, int)> used)
+    {
+        var p = c.P;
+        var r = new Rng(Rng.Mix((ulong)c.B.HouseId + 23, 0x57AE0));
+        float g = StreuDichte(p.State);
+        void Stueck(Vector2 at, float y, bool draussen)
+        {
+            int k = r.Int(0, draussen ? 7 : 6);
+            float yaw = r.Range(0f, 1f);
+            Vector3 sz; string name; Mat m; float lift;
+            switch (k)
+            {
+                case 0: sz = new Vector3(0.3f, 0.004f, 0.21f); name = "Papier"; m = Mat.Plaster; lift = 0.003f; break;
+                case 1: sz = new Vector3(r.Range(0.3f, 0.5f), r.Range(0.2f, 0.35f), r.Range(0.25f, 0.4f)); name = "Karton"; m = Mat.Wood; lift = sz.Y / 2; break;
+                case 2: sz = new Vector3(0.07f, 0.07f, 0.12f); name = "Dose"; m = Mat.Steel; lift = 0.035f; break;
+                case 3: sz = new Vector3(0.08f, 0.08f, 0.26f); name = "Flasche"; m = Mat.Glass; lift = 0.04f; break;
+                case 4: sz = new Vector3(r.Range(0.5f, 1.1f), 0.02f, r.Range(0.4f, 0.9f)); name = "Laub"; m = Mat.Carpet; lift = 0.01f; break;
+                case 5: sz = new Vector3(0.5f, 0.45f, 0.45f); name = "Muellsack"; m = Mat.Roof; lift = 0.22f; break;
+                default: sz = new Vector3(0.65f, 0.2f, 0.65f); name = "Reifen"; m = Mat.Roof; lift = 0.1f; break;
+            }
+            if (yaw > 0.5f) sz = new Vector3(sz.Z, sz.Y, sz.X);
+            p.Props.Add((new Vector3(at.X, y + lift, at.Y), sz, name, m));
+        }
+        // drinnen: je Raum nach Fläche
+        foreach (var (rect, s, raum) in c.Raeume)
+        {
+            var a = c.L.Zelle(raum.I0, raum.J0); var e = c.L.Zelle(raum.I1, raum.J1);
+            int x0 = Math.Min(a.x, e.x), x1 = Math.Max(a.x, e.x), z0 = Math.Min(a.z, e.z), z1 = Math.Max(a.z, e.z);
+            int n = (int)MathF.Round((x1 - x0 + 1) * (z1 - z0 + 1) * 0.12f * g);
+            for (int k = 0; k < n; k++)
+            {
+                int x = r.Int(x0, x1 + 1), z = r.Int(z0, z1 + 1);
+                if (!FloorOk(c, x, z, s) || used.Contains((x, z, s))) continue;
+                Stueck(new Vector2(x + r.Range(0.2f, 0.8f), z + r.Range(0.2f, 0.8f)), c.Y(s), false);
+            }
+        }
+        // draußen: Ring bis 4 m um das Erdgeschoss, nur im Bauplatz, nicht vor Türen/Toren, Stufen und Podest
+        var fp = c.Fp[0];
+        var ring = new List<(int x, int z)>();
+        foreach (var (x, z) in fp)
+            for (int dx = -4; dx <= 4; dx++)
+                for (int dz = -4; dz <= 4; dz++)
+                {
+                    var q = (x + dx, z + dz);
+                    if (fp.Contains(q) || p.Cells.ContainsKey((q.Item1, p.Yg - 1, q.Item2))) continue;
+                    if (c.B.Lot.Size != Vector2.Zero && !c.B.Lot.HasPoint(new Vector2(q.Item1 + 0.5f, q.Item2 + 0.5f))) continue;
+                    ring.Add(q);
+                }
+        ring = ring.Distinct().OrderBy(k => k).ToList();
+        var frei = new HashSet<(int, int)>();
+        foreach (var ((x, z, s), op) in c.Ops)
+            if (s == 0 && op is Op.Tuer or Op.Doppeltuer or Op.Tor or Op.Durchgang)
+                for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) frei.Add((x + dx, z + dz));
+        int nOut = (int)MathF.Round(ring.Count * 0.06f * g);
+        for (int k = 0; k < nOut && ring.Count > 0; k++)
+        {
+            var (x, z) = ring[r.Int(0, ring.Count)];
+            if (frei.Contains((x, z))) continue;
+            var at = new Vector2(x + r.Range(0.2f, 0.8f), z + r.Range(0.2f, 0.8f));
+            Stueck(at, PoiBlocks.PreviewPlinth is float pp ? p.Yg - pp : c.W.Height(at.X, at.Y), true);
+        }
     }
 
     /// <summary>Fluchtartig verlassen: Papiere, Akten und Kleidung am Boden, umgekippter Stuhl, Tasche.</summary>
