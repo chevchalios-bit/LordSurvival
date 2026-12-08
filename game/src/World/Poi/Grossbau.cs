@@ -137,13 +137,20 @@ public static class Grossbau
     private static RoomKind Kind(string art) => art switch
     {
         "Kueche" => RoomKind.Kueche,
-        "Schlafsaal" or "Zelle" => RoomKind.Schlafen,
+        "Schlafsaal" or "Zelle" or "Krankenzimmer" => RoomKind.Schlafen,
         "Lager" or "Archiv" or "Waffen" => RoomKind.Lager,
         "Geraete" or "Labor" => RoomKind.Werkstatt,
         "Halle" or "Turnhalle" or "Aula" => RoomKind.Halle,
         _ => RoomKind.Wohnen,
     };
     internal static void SchoolOpenings(Building b, Rng r) => Schule.Oeffnungen(b);
+    internal static void Hospital(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Krankenhaus.Entwurf(b, p, EntwurfRng(b, 0x4B4)), r);
+    internal static void HospitalPlan(WorldGen w, Settlement s, Building b, Rng r)
+    {
+        b.Height = PoiBlocks.StoreyCells * Krankenhaus.Grundform(b).geschosse;
+        b.Gross = Daten(b, Krankenhaus.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x4B4)));
+    }
+    internal static void HospitalOpenings(Building b, Rng r) => Krankenhaus.Oeffnungen(b);
 
     /// <summary>Prüfdaten des letzten Entwurfs (Test, Vorschau): Grundfläche, Außen-/Innenwände je Geschoss, Öffnungen, Treppenpodeste, Räume.</summary>
     public sealed class Info
@@ -167,6 +174,7 @@ public static class Grossbau
         var sizes = kind switch
         {
             BuildingKind.Police => new[] { new Vector2(24, 22), new Vector2(29, 15), new Vector2(26, 22), new Vector2(22, 14), new Vector2(30, 24), new Vector2(16, 13), new Vector2(20, 16) },
+            BuildingKind.Hospital => new[] { new Vector2(32, 24), new Vector2(40, 22), new Vector2(45, 30), new Vector2(30, 18), new Vector2(36, 28) },
             BuildingKind.School => new[] { new Vector2(30, 15), new Vector2(36, 18), new Vector2(26, 16), new Vector2(40, 20), new Vector2(32, 19) },
             BuildingKind.FireStation => new[] { new Vector2(16, 14), new Vector2(20, 18), new Vector2(18, 16), new Vector2(20, 14), new Vector2(17, 17) },
             _ => new[] { new Vector2(20, 16) },
@@ -996,6 +1004,18 @@ public static class Grossbau
                     Moebel("Regal", 1f, 0.4f, 1.8f, 4); Moebel("Werkbank", 1f, 0.8f, 0.9f, 1); Kiste("werkstatt"); break;
                 case "Lager":
                     Moebel("Regal", 1f, 0.4f, 1.8f, 3); Kiste("lager"); break;
+                case "Krankenzimmer":
+                    Moebel("Bett", 1f, 0.9f, 0.55f, 2 + r.Int(0, 2)); Moebel("Schrank", 1f, 0.5f, 1.9f, 1); Moebel("Tisch", 0.6f, 0.6f, 0.75f, 1); break;
+                case "Station":
+                    Moebel("Theke", 1f, 0.7f, 1.05f, 2); Moebel("Schrank", 1f, 0.5f, 1.9f, 2); Moebel("Tisch", 1f, 0.8f, 0.75f, 1); if (r.Chance(0.5)) Kiste("krankenhaus_apotheke"); break;
+                case "Apotheke":
+                    Moebel("Regal", 1f, 0.4f, 1.8f, 5); Moebel("Theke", 1f, 0.7f, 1.05f, 1); Kiste("krankenhaus_apotheke"); break;
+                case "OP":
+                    Moebel("Werkbank", 1f, 0.8f, 0.9f, 1); Moebel("Schrank", 1f, 0.5f, 1.9f, 3); break;
+                case "Behandlung":
+                    Moebel("Bett", 1f, 0.9f, 0.7f, 1); Moebel("Schrank", 1f, 0.5f, 1.9f, 2); Moebel("Tisch", 1f, 0.8f, 0.75f, 1); if (r.Chance(0.4)) Kiste("krankenhaus"); break;
+                case "Notaufnahme":
+                    Moebel("Bank", 1f, 0.4f, 0.45f, 4); Moebel("Theke", 1f, 0.7f, 1.05f, 1); Moebel("Bett", 1f, 0.9f, 0.7f, 2); break;
                 case "Kueche":
                     Moebel("Küchenzeile", 1f, 0.6f, 0.9f, 3); Moebel("Tisch", 1f, 0.8f, 0.75f, 1); Kiste("kueche"); break;
             }
