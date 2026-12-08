@@ -333,10 +333,11 @@ public partial class WeaponRig : Node3D
         ApplyPose();
         SolveArms();
         PlayClip();
+        PlayHold();
         if (Aim > 0.5f && _kimme != null && _korn != null)
         {
             var inv = GlobalTransform.AffineInverse(); Vector3 k = inv * _kimme.GlobalPosition, c = inv * _korn.GlobalPosition;
-            _aimCorr = (_aimCorr - new Vector3((k.X + c.X) * 0.5f, (k.Y + c.Y) * 0.5f, 0f) * 0.7f).LimitLength(0.06f);
+            _aimCorr = (_aimCorr - new Vector3((k.X + c.X) * 0.5f, (k.Y + c.Y) * 0.5f, 0f) * 0.7f).LimitLength(0.15f);
         }
     }
 
@@ -561,6 +562,103 @@ public partial class WeaponRig : Node3D
         return c;
     }
 
+    // ---- Ego-Haltclips der Regie (Schusswaffen) 1:1: Arme und Finger aus dem Clip, Kamera am Augenmarker, Waffe folgt der rechten Hand ----
+    internal sealed class HoldAnim { public Animation Anim; public (int bone, int track)[] Tracks; public Vector3[] Versatz; public float Dauer; }
+    private readonly Dictionary<string, HoldAnim> _holdCache = new();
+    /// <summary>Augen relativ zum Kopfknochen (Spielerfigur v2.1, Knoten „Augen“).</summary>
+    private static readonly Vector3 AugenImKopf = new(0f, 0.04252f, 0.09335f);
+    /// <summary>Hüfthaltung: der Clip „halten“ steht im Anschlag (Visierlinie); an der Hüfte tiefer, rechts und näher.</summary>
+    public static readonly Vector3 HueftVersatz = new(0.05f, -0.11f, 0.06f);
+    public bool HoldAktiv { get; private set; }
+    private int _headBone = -2;
+    private WeaponDef _holdDef; private HoldAnim _holdH, _holdS;
+
+    private HoldAnim GetHold(string datei, string json, string name)
+    {
+        string key = datei + "|" + name;
+        if (_holdCache.TryGetValue(key, out var h)) return h;
+        h = null;
+        if (ResourceLoader.Exists(datei))
+        {
+            var inst = GD.Load<PackedScene>(datei).Instantiate();
+            var aps = inst.FindChildren("*", "AnimationPlayer", true, false);
+            if (aps.Count > 0 && aps[0] is AnimationPlayer ap && ap.HasAnimation(name))
+            {
+                h = new HoldAnim { Anim = (Animation)ap.GetAnimation(name).Duplicate() };
+                h.Dauer = (float)h.Anim.Length;
+                var tr = new List<(int, int)>();
+                for (int i = 0; i < h.Anim.GetTrackCount(); i++)
+                {
+                    if (h.Anim.TrackGetType(i) != Animation.TrackType.Rotation3D) continue;
+                    var path = h.Anim.TrackGetPath(i).ToString(); var bn = path[(path.LastIndexOf(':') + 1)..];
+                    if (!IsArmBone(bn)) continue;
+                    int b = _sk.FindBone(bn); if (b >= 0) tr.Add((b, i));
+                }
+                h.Tracks = tr.ToArray();
+            }
+            inst.Free();
+            var js = FileAccess.GetFileAsString(json);
+            if (h != null && !string.IsNullOrEmpty(js))
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(js);
+                if (doc.RootElement.GetProperty("clips").TryGetProperty(name, out var cj))
+                {
+                    if (cj.TryGetProperty("sekunden", out var sek)) h.Dauer = sek.GetSingle();
+                    if (cj.TryGetProperty("waffen_versatz_godot_je_bild", out var vv))
+                        h.Versatz = vv.EnumerateArray().Select(a => new Vector3(a[0].GetSingle(), a[1].GetSingle(), a[2].GetSingle())).ToArray();
+                }
+            }
+        }
+        if (h == null) GD.PrintErr($"Haltclip {name} fehlt in {datei}");
+        _holdCache[key] = h;
+        return h;
+    }
+
+    private void PlayHold()
+    {
+        HoldAktiv = false;
+        if (Def.HalteDatei == null || _sk == null || _model == null || Reloading || _curId != Def.Id) return;
+        // Clips je Waffe merken: der Schlüssel aus Zeichenketten kostet sonst Zuweisungen pro Bild
+        if (!ReferenceEquals(_holdDef, Def)) { _holdDef = Def; _holdH = GetHold(Def.HalteDatei, Def.HalteJson, Def.HalteClip); _holdS = Def.SchussClip != null ? GetHold(Def.HalteDatei, Def.HalteJson, Def.SchussClip) : null; }
+        var hold = _holdH;
+        if (hold == null) return;
+        var shot = _fireT >= 0f ? _holdS : null;
+        var h = shot != null && _fireT < shot.Dauer ? shot : hold;
+        float t = h == shot ? _fireT : _time % h.Dauer;
+        for (int i = 0; i < h.Tracks.Length; i++) { var (b, tr) = h.Tracks[i]; _sk.SetBonePoseRotation(b, h.Anim.RotationTrackInterpolate(tr, t)); }
+        _sk.ForceUpdateAllBoneTransforms();
+        // Arme so legen, dass der Augenmarker auf der Kamera sitzt (Modell schaut +Z, Kamera -Z: 180° um Y)
+        if (_headBone == -2) _headBone = _sk.FindBone("head");
+        if (_headBone < 0) return;
+        var eyeG = _sk.GlobalTransform * (_sk.GetBoneGlobalPose(_headBone) * AugenImKopf);
+        var eye = new Transform3D(_sk.GlobalBasis.Orthonormalized(), eyeG);
+        Vector3 vers = Vector3.Zero;
+        if (h.Versatz is { Length: > 0 } va) vers = va[Math.Clamp((int)(t * 60f), 0, va.Length - 1)];
+        var off = vers + HueftVersatz * (1f - Aim) + _aimCorr * Aim + _swayPos.X + _movePos.X + _land.X + _kickPos.X * 0.05f;
+        var want = GlobalTransform * new Transform3D(Basis.FromEuler(_swayRot.X + _moveRot.X + _kickRot.X * 0.05f) * new Basis(Vector3.Up, Mathf.Pi), off);
+        var e = 1f - _equip; e *= e;
+        want = want.Translated(GlobalBasis * new Vector3(0.03f, -0.32f, 0.05f) * e);
+        _arms.GlobalTransform = want * eye.AffineInverse() * _arms.GlobalTransform;
+        _sk.ForceUpdateAllBoneTransforms();
+        // Waffe folgt der rechten Hand (Griffmarker in der Handfläche), Zeigefinger an den Abzug
+        var rigInv = GlobalTransform.AffineInverse();
+        var handNow = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
+        var markerInWeapon = _weapon.GlobalTransform.AffineInverse() * _gripR.GlobalTransform;
+        var gripPt = (handNow * GripInHand()).Origin;
+        // Lage: Lauf entlang der Blickachse (der Clip steht in der Visierlinie), Griffpunkt in der Handfläche
+        var wb = _weapon.Basis;
+        if (_kimme != null && _korn != null)
+        {
+            var inv = _weapon.GlobalTransform.AffineInverse();
+            Vector3 k = inv * _kimme.GlobalPosition, c = inv * _korn.GlobalPosition;
+            wb = Basis.FromEuler(_swayRot.X + _moveRot.X + _kickRot.X * 0.05f) * new Basis(new Quaternion((c - k).Normalized(), Vector3.Forward));
+        }
+        _weapon.Transform = new Transform3D(wb, gripPt - wb * markerInWeapon.Origin);
+        if (_trigger != null) AlignTrigger();
+        _sk.ForceUpdateAllBoneTransforms();
+        HoldAktiv = true;
+    }
+
     /// <summary>Rahmen aus Stielmitte, Stielachse und Handgelenk (Y Achse, Z zum Handgelenk).</summary>
     private static Transform3D BahnFrame(Vector3 m, Vector3 a, Vector3 w)
     {
@@ -569,6 +667,7 @@ public partial class WeaponRig : Node3D
     }
 
     private Transform3D _armsRest;
+    private Quaternion[] _clipRest = new Quaternion[64];
     private bool _armsRestSet;
 
     /// <summary>Spielt den Schwungclip 1:1 auf die Arme: Knochen aus dem Clip, Arme starr so eingepasst, dass Griff und
@@ -586,7 +685,8 @@ public partial class WeaponRig : Node3D
         w = w * w * (3 - 2 * w); ClipGewicht = w;
         if (w <= 0f) return;
         // Ruhepose merken, Clippose setzen
-        var rest = new Quaternion[c.Tracks.Length];
+        if (_clipRest.Length < c.Tracks.Length) _clipRest = new Quaternion[c.Tracks.Length];
+        var rest = _clipRest;   // wiederverwendet: keine Zuweisung pro Bild im Schwung
         for (int i = 0; i < c.Tracks.Length; i++)
         {
             var (b, tr) = c.Tracks[i];

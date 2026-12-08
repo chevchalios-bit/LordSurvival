@@ -20,6 +20,8 @@ public sealed class WeaponDef
     public float HitDelay => Dauer * Treffer;
     /// <summary>Ego-Schwungclip der Animations-Regie (1:1 abgespielt), null = Schwungtabelle.</summary>
     public string SchwungClip;
+    /// <summary>Ego-Haltclips der Animations-Regie (Schusswaffen, 1:1): glb, json mit Waffenversatz je Bild, Clipnamen.</summary>
+    public string HalteDatei, HalteJson, HalteClip, SchussClip;
     /// <summary>Viewmodel-Versatz der Arme samt Waffe während des Clips (Kameraraum, m).</summary>
     public Vector3 VmVersatz;
     /// <summary>Beidhändige Clips: Griffstelle der rechten Hand längs des Stiels ab Marker Hand_R (m, Richtung Kopf).</summary>
@@ -65,6 +67,11 @@ public static class WeaponDefs
             {
                 if (gr2.TryGetProperty("r", out var rr)) d.RahmenR = (Vec(rr, "stiel", Vector3.Up), Vec(rr, "flaeche", Vector3.Left));
                 if (gr2.TryGetProperty("l", out var ll)) d.RahmenL = (Vec(ll, "stiel", Vector3.Up), Vec(ll, "flaeche", Vector3.Right));
+            }
+            if (e.TryGetProperty("halte_clip", out var hc) && hc.ValueKind == JsonValueKind.Object)
+            {
+                d.HalteDatei = hc.GetProperty("datei").GetString(); d.HalteJson = hc.GetProperty("json").GetString();
+                d.HalteClip = hc.GetProperty("halten").GetString(); d.SchussClip = hc.TryGetProperty("schuss", out var hs) ? hs.GetString() : null;
             }
             if (e.TryGetProperty("kick", out var kk) && kk.GetArrayLength() == 2) d.Kick = new Vector2(kk[0].GetSingle(), kk[1].GetSingle());
             if (e.TryGetProperty("schwung_clip", out var sc) && sc.ValueKind == JsonValueKind.String)

@@ -272,7 +272,7 @@ public static class WaffenTest
         {
             void Run(float s) { for (float t = 0; t < s; t += 1f / 60f) rig._Process(1f / 60f); }
             Run(1.2f);
-            float gap = rig.TriggerGap;
+            float gap = rig.TriggerGap; bool holdOn = rig.HoldAktiv;   // Ego-Haltclip der Regie 1:1 aktiv
             var slide = Find(rig, "Schlitten");
             if (rig.Def.Id != "makarov_pm" || slide == null) return (false, $"Waffe {rig.Def.Id}, Schlitten {(slide == null ? "fehlt" : "da")}");
             var rest = slide.Position;
@@ -291,8 +291,8 @@ public static class WaffenTest
             for (int f = 0; f < 300; f++) rig._Process(1f / 60f);
             double usF = swp.Elapsed.TotalMilliseconds * 1000.0 / 300; long bytesF = (GC.GetAllocatedBytesForCurrentThread() - b0) / 300;
             PerfNote = $"Makarov-Rig {usF:0} µs/Bild (Debug-Build ohne Grafik), {bytesF} B/Bild";
-            bool ok = gap >= 0 && gap < 0.015f && back1 > 0.005f && after1 < 0.001f && locked > 0.025f && mid && !rig.Reloading && afterReload < 0.001f && gap2 < 0.015f && sight >= 0 && sight < 0.005f && gapAim < 0.015f;
-            return (ok, $"Zeigefinger–Abzug {gap * 1000:0.0} mm (nach Nachladen {gap2 * 1000:0.0} mm), Schlitten Schuss {back1 * 1000:0} mm → {after1 * 1000:0.0} mm, letzter Schuss bleibt offen {locked * 1000:0} mm, Nachladen läuft {mid}, danach Schlitten vorn {afterReload * 1000:0.0} mm, Zielen: Kimme/Korn {sight * 1000:0.0} mm neben der Blickachse, Abzug {gapAim * 1000:0.0} mm; {PerfNote}");
+            bool ok = holdOn && gap >= 0 && gap < 0.015f && back1 > 0.005f && after1 < 0.001f && locked > 0.025f && mid && !rig.Reloading && afterReload < 0.001f && gap2 < 0.015f && sight >= 0 && sight < 0.005f && gapAim < 0.015f;
+            return (ok, $"Haltclip {(holdOn ? "aktiv" : "FEHLT")}, Zeigefinger–Abzug {gap * 1000:0.0} mm (nach Nachladen {gap2 * 1000:0.0} mm), Schlitten Schuss {back1 * 1000:0} mm → {after1 * 1000:0.0} mm, letzter Schuss bleibt offen {locked * 1000:0} mm, Nachladen läuft {mid}, danach Schlitten vorn {afterReload * 1000:0.0} mm, Zielen: Kimme/Korn {sight * 1000:0.0} mm neben der Blickachse, Abzug {gapAim * 1000:0.0} mm; {PerfNote}");
         }
         finally { cam.Free(); }
     }
