@@ -1065,9 +1065,15 @@ public static partial class PoiBlocks
         {
             int id = st.Box(mat, c, sz, floor, true);
             st.Pieces[id].Detail = true;
+            st.Pieces[id].Innen = !name.StartsWith("Tor") && b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Innenleben ab 40 m aus, Außenrequisiten (Zapfsäulen, Streugut) bis 90 m
             w.Obstacles.Add(new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)), c.Y - sz.Y / 2, c.Y + sz.Y / 2);
         }
-        foreach (var (c, sz, _, mat) in p.Litter) st.Pieces[st.Box(mat, c, sz, floor, false)].Detail = true;
+        foreach (var (c, sz, _, mat) in p.Litter)
+        {
+            int lid = st.Box(mat, c, sz, floor, false);
+            st.Pieces[lid].Detail = true;
+            st.Pieces[lid].Innen = b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Kleinkram drinnen ab 40 m aus, draußen bis 90 m
+        }
         // Türblatt (1 × 2 Zellen), Angel an der linken Laibung
         var door = b.Openings.FirstOrDefault(o => o.Door);
         if (b.Enterable && p.Door && door.Door)
@@ -1103,6 +1109,7 @@ public static partial class PoiBlocks
             {
                 int fid = st.Box(mat, c, sz, floor, true);
                 st.Pieces[fid].Detail = true;
+                st.Pieces[fid].Innen = true;
             }
         }
         if (bunker != null) BuildingFactory.Entrance(st, b, bunker, iw, r, floor);

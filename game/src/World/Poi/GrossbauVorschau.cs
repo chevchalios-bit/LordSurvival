@@ -86,7 +86,7 @@ public partial class GrossbauVorschau : Node3D
         int bw = (fp0.Max(k => k.x) - fp0.Min(k => k.x)), bd = (fp0.Max(k => k.z) - fp0.Min(k => k.z));
         bool quer = MathF.Abs(o.X) > 0.5f;
         int top = p.Cells.Where(kv => kv.Value.Part != PoiBlocks.Part.Fundament).Select(kv => kv.Key.y).DefaultIfEmpty(p.Yg).Max() - p.Yg + 1;
-        GD.Print($"GrossbauVorschau Maße: {kind} {PoiBlocks.VariantOf(b)} breit {(quer ? bd : bw)} m tief {(quer ? bw : bd)} m (Wandmitten), außen +0,25 m, Höhe {top} m über Fußboden, {info.Geschosse} Geschosse à 3 m, Tür 1 × 2, Doppeltür 2 × 2, Tor 3 × 3");
+        GD.Print($"GrossbauVorschau Maße: {kind} {PoiBlocks.VariantOf(b)} breit {(quer ? bd : bw)} m tief {(quer ? bw : bd)} m (Wandmitten), außen +0,25 m, Höhe {top} m über Fußboden, {info.Geschosse} Geschosse à 3 m, Tür 1 × 2, Doppeltür 2 × 2, Tor 3 × 3 bzw. 4 × 4 / 5 × 4 (Feuerwache)");
         GetTree().CreateTimer(0.3).Timeout += () =>
         {
             int meshes = 0, surf = 0, multi = 0, inst = 0, mmSurf = 0; long tris = 0, mmTris = 0;
@@ -102,9 +102,44 @@ public partial class GrossbauVorschau : Node3D
                 foreach (var c in n.GetChildren()) Walk(c);
             }
             Walk(root);
+            GD.Print($"GrossbauVorschau Liste P Stufen: {ListePStufen.Text(root)}");
             GD.Print($"GrossbauVorschau Liste P: {meshes} Netze mit {surf} Flächen (Draw Calls ohne Instanzen), {tris} Dreiecke; Instanzen: {multi} MultiMesh mit {inst} Stück, {mmSurf} Draw Calls, {mmTris} Dreiecke");
         };
         if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CreateTimer(0.6).Timeout += () => GetTree().Quit();
         GD.Print($"GrossbauVorschau: {kind} {state} Nr {nr} ({PoiBlocks.VariantOf(b)}), {p.Cells.Count} Blöcke, {p.Removed} durch Zustand entfernt, {p.Dropped} ohne Halt, {p.Leaves.Count} Türblätter, {p.ExtraCrates.Count} Kisten, {p.Props.Count} Requisiten");
+    }
+}
+
+/// <summary>Liste P je Entfernungsstufe (Leistungsprüfer 8.12.): Draw Calls und Dreiecke je Stufe aus VisibilityRangeEnd der Netze, dazu die Schattenwerfer.
+/// Nah &lt; 40 m, mittel 40–150 m, fern &gt; 150 m; ohne Maßstabsfigur.</summary>
+public static class ListePStufen
+{
+    public static string Text(Node root)
+    {
+        var st = new (float d, string n)[] { (20f, "nah"), (60f, "mittel"), (200f, "fern") };
+        var dc = new int[3]; var tr = new long[3]; var sdc = new int[3]; var str = new long[3];
+        void Walk(Node n)
+        {
+            if (n.Name.ToString().StartsWith("Massstab")) return;
+            if (n is GeometryInstance3D gi && gi.Visible)
+            {
+                Mesh mesh = gi is MeshInstance3D mi ? mi.Mesh : gi is MultiMeshInstance3D mm ? mm.Multimesh?.Mesh : null;
+                int count = gi is MultiMeshInstance3D m2 ? m2.Multimesh.InstanceCount : 1;
+                if (mesh != null && count > 0)
+                {
+                    long t = (long)mesh.GetFaces().Length / 3 * count;
+                    for (int i = 0; i < 3; i++)
+                    {
+                        if (gi.VisibilityRangeEnd > 0 && st[i].d > gi.VisibilityRangeEnd) continue;
+                        if (gi.VisibilityRangeBegin > 0 && st[i].d < gi.VisibilityRangeBegin) continue;
+                        dc[i] += mesh.GetSurfaceCount(); tr[i] += t;
+                        if (gi.CastShadow != GeometryInstance3D.ShadowCastingSetting.Off) { sdc[i] += mesh.GetSurfaceCount(); str[i] += t; }
+                    }
+                }
+            }
+            foreach (var c in n.GetChildren()) Walk(c);
+        }
+        Walk(root);
+        return string.Join("; ", Enumerable.Range(0, 3).Select(i => $"{st[i].n} {dc[i]} Draw Calls / {tr[i]} Dreiecke (Schatten {sdc[i]} / {str[i]})"));
     }
 }
