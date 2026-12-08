@@ -33,8 +33,13 @@ uniform vec3 lage_ton[8];                  // Farbabgleich je Lage (linear, mal 
 uniform float scan_nah = 70.0;             // bis hier volle Scanschärfe, danach Übergang in die Fernfarbe
 uniform float scan_fern = 160.0;
 
+uniform float baum_weite = 0.0;            // Walddach (Bau/Welt P1 8.12.): Bäume enden hier (TerrainManager.TreeDistance), 0 = aus
+uniform vec2 baum_mitte = vec2(0.0);       // Mittelpunkt der Baumabschnitte (Spielerposition beim Abtasten)
+uniform float krone_hoehe = 14.0;          // Höhe des Walddachs über dem Boden in m
+
 varying vec3 wpos;
 varying vec3 wnrm;
+varying float krone;
 
 float flecken_oed(float n) { return smoothstep(0.45, 0.7, n); }
 
@@ -92,6 +97,18 @@ void lage(int i, vec2 p, float t, float fern, out vec4 alb, out vec4 nrm) {
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	// Walddach jenseits der Baumweite: Wald endete sonst als Kreis um den Spieler (sichtbar von Kuppen, Türmen, Dächern).
+	// Kronendichte kommt als 1 − COLOR.a (Standard 1 = kein Wald). Angehoben erst hinter dem letzten Baumabschnitt
+	// (halbe Abschnittsdiagonale 46 m), eingefärbt schon davor, dort liegt es als dunkler Waldboden unter echten Bäumen.
+	krone = 0.0;
+	if (baum_weite > 0.0) {
+		float kr = 1.0 - COLOR.a;
+		float d = distance(wpos.xz, baum_mitte);
+		float hoch = kr * krone_hoehe * smoothstep(baum_weite + 46.0, baum_weite + 110.0, d);
+		VERTEX.y += hoch;
+		wpos.y += hoch;
+		krone = kr * smoothstep(baum_weite - 60.0, baum_weite + 46.0, d);
+	}
 }
 
 void fragment() {
@@ -278,7 +295,7 @@ void fragment() {
 	SPECULAR = mix(0.2, 0.35, max(road_m, max(rock_m, snow_m))) + 0.15 * wet * (0.3 + 0.7 * max(road_m, puddle));
 	if (scans_aktiv) {
 		// Gelände hat keine Tangenten: Scan-Normal in Weltkoordinaten aufsetzen (u = +x, v = +z)
-		float nd = mix(1.0, 0.2, puddle) * (1.0 - snow_m * 0.8) * (1.0 - road_m) * (1.0 - rock_m * (1.0 - 0.7 * bb.g));
+		float nd = (1.0 - krone) * mix(1.0, 0.2, puddle) * (1.0 - snow_m * 0.8) * (1.0 - road_m) * (1.0 - rock_m * (1.0 - 0.7 * bb.g));
 		vec3 wn = normalize(wnrm + vec3(s_n.x, 0.0, s_n.y) * nd);
 		NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
 		// Scan-AO steht für Hohlräume unter Blattgröße: dunkelt Sonne und Himmelslicht gleich ab. Mit 0,3 nur im Schatten
@@ -287,6 +304,17 @@ void fragment() {
 		AO_LIGHT_AFFECT = 1.0;
 	} else {
 		NORMAL_MAP = texture(detail_normal, wpos.xz * 0.35).rgb;
-		NORMAL_MAP_DEPTH = mix(0.9, 0.2, puddle) * (1.0 - snow_m * 0.6);
+		NORMAL_MAP_DEPTH = mix(0.9, 0.2, puddle) * (1.0 - snow_m * 0.6) * (1.0 - krone);
+	}
+	if (krone > 0.001) {
+		// Kronen 4–9 m mit dunklen Lücken, Nadelwald oben dunkler und blauer, Laubwald heller
+		vec2 kq = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * wpos.xz;
+		float kn = wr(kq * 0.16 + vec2(13.0, 7.0)) * 0.6 + wr(wpos.xz * 0.43 + vec2(2.0, 31.0)) * 0.4;
+		float nadel = smoothstep(100.0, 120.0, wpos.y);
+		vec3 kc = mix(vec3(0.034, 0.052, 0.020), vec3(0.018, 0.030, 0.020), nadel) * (0.75 + 0.5 * wr(wpos.xz * 0.05 + vec2(5.0, 1.0)));
+		kc = mix(kc * 0.35, kc, smoothstep(0.32, 0.6, kn));
+		ALBEDO = mix(ALBEDO, kc, krone);
+		ROUGHNESS = mix(ROUGHNESS, 0.85, krone);
+		SPECULAR = mix(SPECULAR, 0.2, krone);
 	}
 }

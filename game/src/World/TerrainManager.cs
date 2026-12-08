@@ -24,6 +24,7 @@ public partial class TerrainManager : Node3D
 
     private WorldGen _w;
     private Material _terrainMat;
+    private static readonly StringName SpBaumMitte = "baum_mitte", SpBaumWeite = "baum_weite";
     private Mesh _pineMesh, _broadMesh;
     private Mesh[] _pineNear, _broadNear;   // M6: eigene Baummodelle für die nahen Abschnitte, je drei Formen
 
@@ -137,6 +138,34 @@ public partial class TerrainManager : Node3D
                 float hl = _w.HeightAtIndex(gi - hs, gk), hr = _w.HeightAtIndex(gi + hs, gk);
                 float hd = _w.HeightAtIndex(gi, gk - hs), hu = _w.HeightAtIndex(gi, gk + hs);
                 _hullNorms[v] = new Vector3(hl - hr, 2f * hs * WorldGen.Cell, hd - hu).Normalized();
+            }
+        // Walddach der Hülle: vorsichtig (Minimum über Eckpunkt, Nachbarn und Zellmitten), damit die unter den nahen
+        // Abschnitten liegende Hülle nie durch das feinere, über Straßen und Lichtungen abgesenkte Walddach sticht.
+        var kv = new float[_hullXZ.Length];
+        var kc = new float[n * n];
+        for (int v = 0; v < kv.Length; v++) kv[v] = Krone(_hullXZ[v].X, _hullXZ[v].Y, _hullCols[v]);
+        float cs = s * WorldGen.Cell;
+        for (int b = 0; b < n; b++)
+            for (int a = 0; a < n; a++)
+            {
+                float x = -_w.Half + (a + 0.5f) * cs, z = -_w.Half + (b + 0.5f) * cs;
+                kc[b * n + a] = Krone(x, z, AvgMask(Math.Min(a * s + s / 2, N - 1), Math.Min(b * s + s / 2, N - 1), s / 2));
+            }
+        for (int b = 0; b <= n; b++)
+            for (int a = 0; a <= n; a++)
+            {
+                float k = 1f;
+                for (int db = -1; db <= 1; db++)
+                    for (int da = -1; da <= 1; da++)
+                    {
+                        int bb = b + db, aa = a + da;
+                        if (bb < 0 || aa < 0 || bb > n || aa > n) continue;
+                        k = MathF.Min(k, kv[bb * (n + 1) + aa]);
+                    }
+                for (int cb = Math.Max(0, b - 1); cb <= Math.Min(n - 1, b); cb++)
+                    for (int ca = Math.Max(0, a - 1); ca <= Math.Min(n - 1, a); ca++)
+                        k = MathF.Min(k, kc[cb * n + ca]);
+                _hullCols[b * (n + 1) + a].A = 1f - k;
             }
         _hullIdx = new int[n * n * 6];
         int q = 0;
@@ -332,6 +361,12 @@ public partial class TerrainManager : Node3D
 
     private void Scan(Vector3 p, Vector3 velocity)
     {
+        // Walddach: Mitte der Baumabschnitte und Baumweite an den Geländeshader
+        if (_terrainMat is ShaderMaterial tm)
+        {
+            tm.SetShaderParameter(SpBaumMitte, new Vector2(p.X, p.Z));
+            tm.SetShaderParameter(SpBaumWeite, LordSurvival.Env.EnvController.Aus("walddach") ? 0f : TreeDistance);
+        }
         // Vorladen in Bewegungsrichtung: Mittelpunkt der Anforderung 4 s voraus
         var ahead = p + new Vector3(velocity.X, 0, velocity.Z) * 4f;
         var (pcx, pcz) = ChunkOf(p);
@@ -425,6 +460,15 @@ public partial class TerrainManager : Node3D
             }
         return new Color(d / c, rd / c, we / c, 1);
     }
+    /// <summary>Kronendichte 0–1 für das Walddach jenseits der Baumweite: dieselben Ausschlüsse wie die Baumplatzierung.</summary>
+    private float Krone(float x, float z, Color mask)
+    {
+        if (mask.G > 0.02f || mask.R > 0.08f) return 0f;
+        float y = _w.Height(x, z);
+        if (y > 175f || _w.Slope(x, z) > 0.75f) return 0f;
+        if (_w.SettlementAt(x, z, 10f) != null) return 0f;
+        return Math.Clamp((_w.Forest(x, z) * 0.85f - 0.08f) * 1.6f, 0f, 1f);
+    }
     /// <summary>Schürzentiefe: 6 m plus Höhenspanne entlang der Kante (Risse zwischen Detailstufen).</summary>
     public static float SkirtDepth(float span) => 6f + span;
     /// <summary>Fenster in Rasterpunkten, das ein Feld der gröbsten Stufe (8 Punkte) abdeckt.</summary>
@@ -455,6 +499,8 @@ public partial class TerrainManager : Node3D
                 float hd = _w.HeightAtIndex(gi, gk - hs), hu = _w.HeightAtIndex(gi, gk + hs);
                 norms[v] = new Vector3(hl - hr, 2f * hs * WorldGen.Cell, hd - hu).Normalized();
                 cols[v] = step == 1 ? new Color(_w.DirtMaskAtIndex(gi, gk), _w.RoadMaskAtIndex(gi, gk), _w.WearAtIndex(gi, gk), 1) : AvgMask(gi, gk, hs);
+                // Walddach (Alpha = 1 − Kronendichte) nur für grobe Stufen: die volle Stufe liegt immer innerhalb der Baumweite
+                if (step > 1) cols[v].A = 1f - Krone(x, z, cols[v]);
             }
         var idx = new List<int>(n * n * 6 + skirt * 6);
         for (int b = 0; b < n; b++)
