@@ -1617,6 +1617,7 @@ public partial class Main : Node3D
         Key("bau_form", Godot.Key.Q);
         Key("bau_material", Godot.Key.T);
         Key("bau_drehen", Godot.Key.R);
+        Key("nachladen", Godot.Key.R);   // Schusswaffe nachladen (außerhalb des Baumodus)
         Key("bau_rueckbau", Godot.Key.X);
         Key("bau_reparieren", Godot.Key.G);
         Key("bau_aufwerten", Godot.Key.U);

@@ -808,6 +808,36 @@ public sealed partial class ZombieSim
         return best;
     }
 
+    /// <summary>
+    /// Waffen-Rolle W2: Strahl gegen Zombie-Körper (stehende Kapsel, Höhe 1,8 m × Größe, Radius 0,3 m × Größe + pad).
+    /// Liefert die nächste Figur auf dem Strahl bis range oder -1. skip = schon getroffene Figur dieses Schwungs auslassen.
+    /// Bis zu den genauen Trefferkapseln (W3) eine schnelle Näherung, nur für nahe Figuren (Lod 0).
+    /// </summary>
+    public int HitRay(Vector3 o, Vector3 dir, float range, float pad, out float dist, int skip = -1)
+    {
+        int best = -1; dist = range;
+        var d2 = new Vector2(dir.X, dir.Z); float dl2 = d2.LengthSquared();
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] == ZState.Free || Lod[i] != 0 || i == skip) continue;
+            float sc = Scale[i] <= 0 ? 1f : Scale[i];
+            float r = 0.3f * sc + pad;
+            float px = X[i] - o.X, pz = Z[i] - o.Z;
+            if (px * px + pz * pz > (range + r) * (range + r)) continue;
+            // nächster Punkt des Strahls zur senkrechten Achse (in der Ebene)
+            float t = dl2 > 1e-6f ? (px * d2.X + pz * d2.Y) / dl2 : 0f;
+            t = Math.Clamp(t, 0f, range);
+            float cx = o.X + dir.X * t - X[i], cz = o.Z + dir.Z * t - Z[i];
+            if (cx * cx + cz * cz > r * r) continue;
+            float y = o.Y + dir.Y * t;
+            if (y < Y[i] - 0.05f || y > Y[i] + 1.8f * sc + 0.1f) continue;
+            // Eintrittsabstand ungefähr: t minus Eindringtiefe
+            float tin = MathF.Max(0f, t - MathF.Sqrt(MathF.Max(0f, r * r - cx * cx - cz * cz)) / MathF.Max(0.2f, MathF.Sqrt(dl2)));
+            if (tin < dist) { dist = tin; best = i; }
+        }
+        return best;
+    }
+
     /// <summary>Ein Geräusch lockt Zombies im Umkreis an (Kapitel 10, anlockende Aktivitäten).</summary>
     public void Noise(Vector3 at, float radius)
     {
