@@ -90,6 +90,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] (Bau/Welt, 19:20) Blockformen mit Zähltabelle gegen das Vorbild: Formen × Materialien, Stand gegen Ziel „mindestens 7DtD“.
 - [ ] (Bau/Welt) Offene Kanten = 0 über alle Formen, alle 48 Lagen und die Zerstörungsstufen 0–4 (Test plus Bild).
 - [ ] (Bau/Welt) Kollision nach Form mit Test: Abweichung ≤ 2 cm, dazu ein Debug-Bild mit eingeblendeter Kollision. Konvexe Hülle bei Tischen und Möbeln mit Hohlraum = P1.
+- [ ] (Bau/Welt, Lord 8.12. 07:05) Formenkatalog deckt alle Vorbild-Öffnungen als ganze Blöcke ab (Tür, Doppeltür, Fenster, Luke, Garagen- und Rolltor, Maße Liste M); POIs setzen Öffnungen nur aus diesen Formen.
 - [ ] (Bau/Welt) POIs: 3 Zustände (intakt-verlassen, zerstört, völlig zerstört) je innen und außen, Statik hält, nur herstellbare Blöcke.
 
 ## D. Animationen und Figuren (Lord 15:25, 15:33)
@@ -151,6 +152,7 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
   - Ober-QS 22:26: Der Echtmaß-Faktor wird aus mindestens drei Maßen bestimmt (Gesamtlänge, Höhe mit Magazin, Lauflänge), und die Modellvariante wird genannt. Weicht ein Maß um mehr als 5 % ab, wird die Variante geklärt statt skaliert. Eine Waffe außerhalb von ±5 % ist P1, weil sie im Spiel in der Hand sichtbar ist.
 - [ ] Türen lichte Breite ≥0,80 m und lichte Höhe ≥1,875 m, Fensterbrüstung 0,9–1,0 m, Arbeitshöhe 0,85–0,95 m, Sitzhöhe 0,42–0,48 m, Geschoss 3 Blöcke.
 - [ ] Figuren: Zombies 0,9–1,2 × Spieler, Spieler geduckt ≤0,95 m.
+- [ ] (Lord 8.12. 07:05) Blöcke und Öffnungen nach 7 Days, MASSSTAB 3.2: jede Öffnung aus ganzen Blöcken – Tür 1 × 2, Doppeltür 2 × 2, Fenster 1 × 1 (Brüstung 1, Sturz 2), Luke 1 × 1, Garagentor Pkw 3 × 3, Werkstatt/Lkw 4 × 3 bis 5 × 3, Rolltor 3 × 3 bis 7 × 4. Kein Teilblock-Sturz, keine halbe Öffnung als Durchgang (to_4 nur Deko). Abweichung an Tür/Tor/Fenster = P1, weil im Spiel sichtbar.
 - Fehlt die Maßangabe oder die Figur: UNGEPRÜFT zurück. Abweichung außerhalb der Soll-Spanne: P1, wenn man sie im Spiel sieht (Tür, Sitz, Werkbank, Figur), sonst P2.
 
 ## H. Audio (Klang, Musik)

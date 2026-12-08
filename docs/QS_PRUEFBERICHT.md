@@ -10,7 +10,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Waffen 1:1; Faktor aus 3 unabhängigen Maßen, danach alle Pflichtmaße ±5 %; abweichende Baugruppe als Mod-Teil benennen, nie einzeln skalieren. Anbauteile nur mit Einzelbild. ROT-Lizenz = nur privat, markiert.
 - Animation: kein Finger durch die Waffe, Zeigefinger am Abzug; Handgelenk Ruhe/Halten ≤25°, Einhand ≤30°, Zweihand-Schwung ≤50° mit Foto, Rückstoß ≤2 Bilder bis 30°. Eine Spielerfigur: v2.1.
 - Merge: PR-Stand nur mit Endfreigabe auf genau diesem Commit; jeder main-Merge wird geprüft. Bekannte P1 ohne Rückschritt dürfen in die nächste Version, wenn in BOARD + UEBERGABE.
-- Entscheidungen 7.12.: Ziegel brennt die Schmiede (kein Brennofen ohne Lord); Amboss als Station Bahn 0,75–0,80 m; Werkbänke 2 Felder; Nickel ≠ Stahlregel (m1897 „vernickelt“); Fremdwappen W1867 als ROT zulässig; Sockel ohne Stufe vor Tür >0,35 m = P1; Pkw-Garagentor licht ≥2,20 × ≥2,50 m; Ziegelbruch auf Fugenraster der Textur.
+- Entscheidungen 7.12.: Ziegel brennt die Schmiede (kein Brennofen ohne Lord); Amboss als Station Bahn 0,75–0,80 m; Werkbänke 2 Felder; Nickel ≠ Stahlregel (m1897 „vernickelt“); Fremdwappen W1867 als ROT zulässig; Sockel ohne Stufe vor Tür >0,35 m = P1; Pkw-Garagentor 3 × 3 Blöcke (Lord 8.12. 07:05, ersetzt „≥2,20 × ≥2,50“); Ziegelbruch auf Fugenraster der Textur.
 - Lord 7.12.: Dauerregel Leistung (Liste P), Referenz 7 Days je Optik-Abgabe (Liste A, Ziele R1–R8, Fremdspielbilder nur intern, nie Discord); Blutmond nur Hordenzombies, reguläre ruhen. Übergang: Folgerunden, vor der Regel begonnen → fehlende P/Referenz = P2. Master-Nachträge (Leistung, 10g, 10g Änd. 2, Referenz/R1–R8, POI-Gestaltung) in docs/nachtraege/, Einbau v18 durch Spiel-Thread auf spiel-0.42.
 
 ## Offen (Stand 7.12. 13:50 Berlin)
@@ -40,3 +40,7 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 - Grundgerüst zuerst (Lord 7.12. 14:27). Jede Änderung am Grundgerüst prüft die Ober-QS weiter voll gegen Master v18 (Listen G, M, P; Bildrunden Endoptik pausiert).
 - main unverändert 0d5e41f2. Seit 7.12. 15:42 UTC keine neuen Commits in offenen PRs außer #22.
 - PR #22 Roadmap (6cdcf54d, nur Doku): P2 – G1–G6 „Fertig, wenn“ ohne Ober-QS-Endfreigabe je PR; G6 nennt die L8-Pflicht (144 FPS, ≥100 Zombies, Lord 7.12.) nicht ausdrücklich; G2-Schusswaffe ohne Bildrunde ist ok, aber Liste G/M (Zeigefinger am Abzug, Maßstab) bleibt Pflicht. An Roadmap gemeldet.
+
+### 8.12. 07:10 Berlin – Lord: Blöcke und Öffnungen nach 7 Days
+- Maßstab trug die Regel in MASSSTAB 3.2 ein (e56b3af1). Ober-QS übernimmt sie in Liste M und C. Meine Garagenregel vom 7.12. ist damit ersetzt. Neuer Befund P1 M-39: Das POI-Garagentor (07132a16) misst 3 × 2,50 mit Sturz, Soll sind 3 × 3 Blöcke. Der Befund liegt beim POI-Designer (POI pausiert bis Grundgerüst).
+- Roadmap PR #22: alle drei P2-Punkte erledigt (750e8a17), geprüft.
