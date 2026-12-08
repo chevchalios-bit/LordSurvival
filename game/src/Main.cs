@@ -1209,7 +1209,7 @@ public partial class Main : Node3D
         await Teleport(stand);
         _player.Inv.Add("vorschlaghammer", 1);
         int hits = 0;
-        while (wall.Alive && hits < 30)
+        while (wall.Alive && hits < 400)   // Vorbild-Werte: Ziegelwand 1.200 / Vorschlaghammer ≈ 16 je Schlag
         {
             var cam = _player.Cam.GlobalPosition;
             var target = new Vector3(wall.C.X, MathF.Min(cam.Y, wall.C.Y + wall.S.Y / 2 - 0.2f), wall.C.Z);
@@ -2725,12 +2725,19 @@ public partial class Main : Node3D
             if (e.Length < 3 || e[0] < 0 || e[0] >= _structs.Count) continue;
             var st = _structs[e[0]];
             if (e[1] < 0 || e[1] >= st.Pieces.Count) continue;
-            if (e[2] == 0) st.Kill(e[1]); else st.Pieces[e[1]].Hp = e[2] / 10f;
+            var lp = st.Pieces[e[1]];
+            if (e[2] == 0) st.Kill(e[1]);
+            else lp.Hp = SaveSystem.LegacyPieceHp(e[2] / 10f, lp.Mat, lp.MaxHp, d.HpLegacy);   // Format ≤ 3: anteilig auf Vorbild-Werte
             touched.Add(st);
         }
         foreach (var st in touched) st.RebuildNow();
         foreach (var b in d.Powered) _iw.PowerOn(b);
-        foreach (var (id, hp) in d.InteractHp) if (id >= 0 && id < _iw.All.Count) _iw.All[id].Hp = hp;
+        foreach (var (id, hp) in d.InteractHp)
+        {
+            if (id < 0 || id >= _iw.All.Count) continue;
+            var it = _iw.All[id];
+            it.Hp = SaveSystem.LegacyInteractHp(hp, it.Kind, it.Kind == IKind.Door && it.Bunker >= 0 && it.MaxHp == BunkerFactory.BunkerDoorHp, it.MaxHp, d.HpLegacy);   // Format ≤ 3: anteilig
+        }
         foreach (var (id, state) in d.InteractStates) if (id >= 0 && id < _iw.All.Count) _iw.SetState(_iw.All[id], state);
         foreach (var b in d.BunkersFound) _bunkersFound.Add(b);
         foreach (var b in d.BunkersPopulated) _bunkersPopulated.Add(b);
@@ -2750,17 +2757,27 @@ public partial class Main : Node3D
     }
 
     /// <summary>Werkzeug für ein Bauteil: Holz am besten mit der Axt, Mauerwerk und Beton mit Vorschlaghammer oder Spitzhacke (Werkzeugklasse, Kapitel 05).</summary>
-    private string StructureTool(Mat? m = null)
+    /// <summary>Werkstoffklasse eines Objekts (Türen/Bretter/Luken/Regale Holz, Gitter/Sicherheitstür Metall).</summary>
+    private static Harvest.ToolClass ClassOf(IKind k) => k is IKind.Grate or IKind.SecDoor ? Harvest.ToolClass.Metal : Harvest.ToolClass.Wood;
+
+    private string StructureTool(Mat? m = null) => StructureTool(m is Mat mm ? Harvest.ClassFor(mm) : Harvest.ToolClass.Wood);
+
+    /// <summary>Bestes vorhandenes Werkzeug nach Vorbild-Schaden je Sekunde (Axt für Holz, Spitzhacke für Stein und Metall).</summary>
+    private string StructureTool(Harvest.ToolClass c)
     {
         var inv = _player.Inv;
-        if (m is Mat.Wood or Mat.Roof or Mat.Carpet && inv.Count("axt") > 0) return "axt";
-        return inv.Count("vorschlaghammer") > 0 ? "vorschlaghammer" : inv.Count("spitzhacke") > 0 ? "spitzhacke" : inv.Count("axt") > 0 ? "axt" : inv.Count("rohr") > 0 ? "rohr" : null;
+        string best = null; float bd = Harvest.BlockDamage(null, c);
+        foreach (var t in Harvest.BlockTools) if (inv.Count(t) > 0 && Harvest.BlockDamage(t, c) > bd) { best = t; bd = Harvest.BlockDamage(t, c); }
+        return best;
     }
 
-    private float StructureDamage(Mat? m = null)
+    private float StructureDamage(Mat? m = null) => StructureDamage(m is Mat mm ? Harvest.ClassFor(mm) : Harvest.ToolClass.Wood);
+
+    /// <summary>Blockschaden je Schlag nach Vorbild (Harvest.BlockDamage), mal Werkzeugqualität.</summary>
+    private float StructureDamage(Harvest.ToolClass c)
     {
-        var t = StructureTool(m);
-        float d = t switch { "vorschlaghammer" => 70f, "spitzhacke" => 30f, "axt" => m is Mat.Wood or Mat.Roof or Mat.Carpet ? 60f : 15f, "rohr" => 12f, _ => 5f };
+        var t = StructureTool(c);
+        float d = Harvest.BlockDamage(t, c);
         if (t != null) { d *= _player.Inv.Effect(t); WearTool(t); }
         return d;
     }
@@ -2866,7 +2883,7 @@ public partial class Main : Node3D
             var it = _iw.All[col.GetMeta("interact").AsInt32()];
             if (it.MaxHp <= 0) return;
             LordSurvival.Vfx.VfxSystem.I?.Harvest(at, (Vector3)r["normal"], dir, LordSurvival.Vfx.Surface.Wood, 0.6f);
-            if (_iw.Damage(it, StructureDamage(), out float fr)) { _player.Noise(25f, 1f); _hud.Message("Eingeschlagen. Der Weg ist frei.", _now, 3); OnOpened(it); SyncLocks(); }
+            if (_iw.Damage(it, StructureDamage(ClassOf(it.Kind)), out float fr)) { _player.Noise(25f, 1f); _hud.Message("Eingeschlagen. Der Weg ist frei.", _now, 3); OnOpened(it); SyncLocks(); }
             else _hud.Message($"{KindName(it.Kind)}: {fr * 100:0} %", _now, 1.5f);
             return;
         }

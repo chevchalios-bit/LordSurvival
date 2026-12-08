@@ -199,6 +199,8 @@ public sealed partial class ZombieSim
     public readonly List<DoorHit> DoorHits = new();
     /// <summary>Schläge gegen eigene Bauten (Hindernis-Box, Zombie, Schaden).</summary>
     public readonly List<(int box, int zombie, float dmg)> BuildHits = new();
+    /// <summary>Blockschaden je Schlag nach Vorbild (Lord 8.12.): meleeHandZombie01 DamageBlock 8, Takt 1,25 s zwischen AttackTimeoutDay 1,5 s und Night 1,1 s.</summary>
+    public const float BlockDamage = 8f, BlockHitSec = 1.25f;
     /// <summary>Gehört diese Hindernis-Box zu einem eigenen Bauteil? (von Main gesetzt)</summary>
     public Func<int, bool> IsBuildBox;
     public int Climbs;              // Fensterdurchstiege seit Start (Messung)
@@ -448,8 +450,8 @@ public sealed partial class ZombieSim
                 && IsBuildBox != null && IsBuildBox(box) && AttackCd[i] <= 0)
             {
                 // eigene Bauten im Weg: einschlagen (Kapitel 04/10)
-                AttackCd[i] = 1.25f;
-                BuildHits.Add((box, i, 8f + Hp[i] * 0.02f));
+                AttackCd[i] = BlockHitSec;
+                BuildHits.Add((box, i, BlockDamage));
             }
             Y[i] = GroundY(i, Y[i]);
         }
@@ -482,7 +484,7 @@ public sealed partial class ZombieSim
         if (op.Door)
         {
             if (DoorPassable?.Invoke(h) ?? true) { Pass(i, to, leaving ? -1 : h); return true; }
-            if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; DoorHits.Add(new DoorHit(h, i, 8f + Hp[i] * 0.02f)); }
+            if (AttackCd[i] <= 0) { AttackCd[i] = BlockHitSec; DoorHits.Add(new DoorHit(h, i, BlockDamage)); }
             Heading[i] = MathF.Atan2(-op.Out.X * (leaving ? -1 : 1), -op.Out.Y * (leaving ? -1 : 1));
             return false;
         }
