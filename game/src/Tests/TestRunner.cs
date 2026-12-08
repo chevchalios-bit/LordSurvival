@@ -900,7 +900,7 @@ public static partial class TestRunner
         bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
         Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
     }
-    const ulong Hash30 = 0x9C2B9B474E3A6034UL;   // ls-gen-3.0 LORD-16, neu eingefroren 8.12. nach Varianten (Ober-QS R4 P1), endgültig mit Merge von #18
+    const ulong Hash30 = 0xF7DF5C1166EE5A8DUL;   // ls-gen-3.0 LORD-16, neu eingefroren 8.12. nach Varianten (Ober-QS R4 P1), endgültig mit Merge von #18
     const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
 
     private static void WaterTest()

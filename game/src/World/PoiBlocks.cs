@@ -676,6 +676,7 @@ public static partial class PoiBlocks
     }
 
     /// <summary>Koffer oder Reisetasche aus Teilen (fluchtartig verlassen): Schale, Mittelnaht, Griff, Füße bzw. Tasche mit Riemen.</summary>
+    // Bild-QS R4 P2: Koffer nicht mehr rote Kästen (Dachmaterial), sondern Stoffbezug mit Stahlrahmen, Tasche mit Lederriemen
     public static List<(Vector3 c, Vector3 s, Mat m)> LuggageParts(Vector3 at, bool suitcase, bool turned)
     {
         var res = new List<(Vector3, Vector3, Mat)>();
@@ -684,20 +685,20 @@ public static partial class PoiBlocks
         if (suitcase)
         {
             // liegender Hartschalenkoffer 0,7 × 0,45 × 0,25 m
-            P(0, 0, 0.03f, 0.7f, 0.45f, 0.11f, Mat.Roof);
+            P(0, 0, 0.03f, 0.7f, 0.45f, 0.11f, Mat.Carpet);
             P(0, 0, 0.14f, 0.71f, 0.46f, 0.02f, Mat.Steel);   // Naht mit Rahmen
-            P(0, 0, 0.16f, 0.7f, 0.45f, 0.1f, Mat.Roof);
+            P(0, 0, 0.16f, 0.7f, 0.45f, 0.1f, Mat.Carpet);
             P(0.36f, 0, 0.1f, 0.025f, 0.16f, 0.03f, Mat.Steel); // Griff an der Schmalseite
             foreach (int sx in new[] { -1, 1 }) foreach (int sz in new[] { -1, 1 }) P(sx * 0.3f, sz * 0.18f, 0, 0.05f, 0.05f, 0.03f, Mat.Steel);
         }
         else
         {
             // Reisetasche 0,5 × 0,3 × 0,3 m mit Bodenleiste und Tragriemen
-            P(0, 0, 0, 0.5f, 0.3f, 0.04f, Mat.Roof);
+            P(0, 0, 0, 0.5f, 0.3f, 0.04f, Mat.Carpet);
             P(0, 0, 0.04f, 0.5f, 0.3f, 0.24f, Mat.Carpet);
             P(0, 0, 0.28f, 0.44f, 0.24f, 0.03f, Mat.Carpet);
-            foreach (int sx in new[] { -1, 1 }) P(sx * 0.1f, 0, 0.31f, 0.03f, 0.2f, 0.06f, Mat.Roof);
-            P(0, 0, 0.34f, 0.23f, 0.03f, 0.03f, Mat.Roof);
+            foreach (int sx in new[] { -1, 1 }) P(sx * 0.1f, 0, 0.31f, 0.03f, 0.2f, 0.06f, Mat.Wood);
+            P(0, 0, 0.34f, 0.23f, 0.03f, 0.03f, Mat.Wood);
         }
         return res;
     }
