@@ -882,6 +882,21 @@ public partial class WeaponRig : Node3D
     /// der Stieloberfläche), und die Richtung Stielachse → Klinge (Mitte Klinge_A/B) im Kameraraum (z > 0 = zum Auge).</summary>
     /// <summary>Bild-QS 8.12. 17:20: Kosinus Handflächennormale (Handfläche → Stiel, griffe.json "normale" im hand_r-Raum) zur Richtung Hand → Auge.
     /// &gt; 0: man sieht die Handfläche/der Stiel liegt vor den Fingern; &lt; 0: Handrücken zur Kamera, Finger laufen vorn um den Stiel.</summary>
+    /// <summary>Bild-QS 8.12. 17:35 (Liste D): 3D-Winkel Unterarm (Elternknochen → hand_r) zu Mittelhand (hand_r → middle_01_r) in Grad;
+    /// zusätzlich Beugung/Streckung und Seitneigung (Anteile in Handflächennormale bzw. quer).</summary>
+    internal (float gesamt, float beuge, float seit) HandgelenkWinkel()
+    {
+        if (_sk == null || _ik == null) return (0, 0, 0);
+        int hb = _ik.R.Hand, pb = _sk.GetBoneParent(hb), mb = _sk.FindBone("middle_01_r");
+        if (pb < 0 || mb < 0) return (0, 0, 0);
+        var h = _sk.GetBoneGlobalPose(hb); var u = (h.Origin - _sk.GetBoneGlobalPose(pb).Origin).Normalized();
+        var m = (_sk.GetBoneGlobalPose(mb).Origin - h.Origin).Normalized();
+        var n = (h.Basis * new Vector3(-0.67735f, 0.50558f, 0.5344f)); n = (n - u * n.Dot(u)).Normalized(); var q = u.Cross(n).Normalized();
+        float g = Mathf.RadToDeg(u.AngleTo(m));
+        float beuge = Mathf.RadToDeg(MathF.Atan2(m.Dot(n), m.Dot(u))), seit = Mathf.RadToDeg(MathF.Atan2(m.Dot(q), m.Dot(u)));
+        return (g, beuge, seit);
+    }
+
     internal float HandflaecheZurKamera(Camera3D cam)
     {
         if (_sk == null || _ik == null) return 0f;
@@ -932,7 +947,7 @@ public partial class WeaponRig : Node3D
         var ka = _model != null ? FindNode(_model, "Klinge_A") : null; var kb = _model != null ? FindNode(_model, "Klinge_B") : null;
         Vector3? kl = null;
         if (ka != null && kb != null) { var m = (ka.GlobalPosition + kb.GlobalPosition) * 0.5f; var q = o + y * (m - o).Dot(y); kl = cam.GlobalBasis.Inverse() * (m - q).Normalized(); }
-        sb.Append($"Stiel {sMin * 1000f:0}..{sMax * 1000f:0} mm; Handfläche→Kamera {HandflaecheZurKamera(cam):0.00}; ");
+        sb.Append($"Stiel {sMin * 1000f:0}..{sMax * 1000f:0} mm; Handfläche→Kamera {HandflaecheZurKamera(cam):0.00}; Handgelenk {HandgelenkWinkel().gesamt:0.0}° (Beugung {HandgelenkWinkel().beuge:0.0}°, seitlich {HandgelenkWinkel().seit:0.0}°); ");
         return (verdeckt, sb.ToString(), kl);
     }
 

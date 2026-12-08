@@ -439,9 +439,9 @@ public static class WaffenTest
         for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
         float tr = WeaponDefs.Get(id).Treffer;
         var axes = new[] { new Vector3(0, 0, 1), new Vector3(0, 1, 0), new Vector3(1, 0, 0), new Vector3(1, 1, 0).Normalized(), new Vector3(1, -1, 0).Normalized(), new Vector3(0, 1, 1).Normalized(), new Vector3(0, 1, -1).Normalized(), new Vector3(1, 0, 1).Normalized(), new Vector3(1, 0, -1).Normalized() };
-        foreach (var dreh in new[] { 0f, -30f, -60f, -90f, -120f, -150f, 30f, 60f, 90f })
+        foreach (var dreh in new[] { 0f, -20f, -40f, -60f, -80f, -100f, -120f, 20f, 40f })
             foreach (var ax in axes)
-                foreach (var g in new[] { -70f, -45f, -25f, 0f, 25f, 45f, 70f })
+                foreach (var g in new[] { -40f, -30f, -20f, -10f, 0f, 10f, 20f, 30f, 40f })
                 {
                     if (g == 0f && ax != axes[0]) continue;
                     WeaponRig.SucheDreh = dreh; WeaponRig.SucheKipp = new[] { ax.X, ax.Y, ax.Z, g };
@@ -449,11 +449,11 @@ public static class WaffenTest
                     var (v, _, _) = rig.SichtWerte(cam);
                     var st = cam.GlobalBasis.Inverse() * rig.GripR.GlobalBasis.Y.Normalized();
                     var gp = cam.ToLocal(rig.GripR.GlobalPosition);
-                    float hf = rig.HandflaecheZurKamera(cam);
+                    float hf = rig.HandflaecheZurKamera(cam); float hg = rig.HandgelenkWinkel().gesamt;
                     rig.DebugPhase = 0f; for (int i = 0; i < 3; i++) rig._Process(1f / 60f);
-                    float hf0 = rig.HandflaecheZurKamera(cam); var gp0 = cam.ToLocal(rig.GripR.GlobalPosition); var st0 = cam.GlobalBasis.Inverse() * rig.GripR.GlobalBasis.Y.Normalized();
+                    float hf0 = rig.HandflaecheZurKamera(cam); float hg0 = rig.HandgelenkWinkel().gesamt; var gp0 = cam.ToLocal(rig.GripR.GlobalPosition); var st0 = cam.GlobalBasis.Inverse() * rig.GripR.GlobalBasis.Y.Normalized();
                     rig.DebugPhase = tr; for (int i = 0; i < 3; i++) rig._Process(1f / 60f);
-                    GD.Print($"SUCHE {id} dreh {dreh} achse {ax.X:0.0},{ax.Y:0.0},{ax.Z:0.0} grad {g} hf {hf:0.00} hf0 {hf0:0.00} griff0 {gp0.X:0.00},{gp0.Y:0.00},{gp0.Z:0.00} stiel0 {st0.X:0.00},{st0.Y:0.00},{st0.Z:0.00} verdeckt {v} stiel {st.X:0.00},{st.Y:0.00},{st.Z:0.00} griff {gp.X:0.00},{gp.Y:0.00},{gp.Z:0.00}");
+                    GD.Print($"SUCHE {id} dreh {dreh} achse {ax.X:0.0},{ax.Y:0.0},{ax.Z:0.0} grad {g} hf {hf:0.00} hf0 {hf0:0.00} hg {hg:0} hg0 {hg0:0} griff0 {gp0.X:0.00},{gp0.Y:0.00},{gp0.Z:0.00} stiel0 {st0.X:0.00},{st0.Y:0.00},{st0.Z:0.00} verdeckt {v} stiel {st.X:0.00},{st.Y:0.00},{st.Z:0.00} griff {gp.X:0.00},{gp.Y:0.00},{gp.Z:0.00}");
                 }
         WeaponRig.SucheDreh = null; WeaponRig.SucheKipp = null; cam.Free();
     }
