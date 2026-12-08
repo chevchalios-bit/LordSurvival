@@ -126,6 +126,11 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | 07.12. 08:26 | M2-0.41.0-cp (9f341e7) | L6 Blutmond (Ø 114 nah, 45 jagend), 600 s | 350,0 | 227,5 | 3,82 | 27,8 | p99 erreicht, GPU p99 3,70, KI p99 0,41; 71 Bilder > 6,99 ms (GC) | dto. |
 | 07.12. 08:47 | 0.41 + TA grj5i0 (568ccae) | L6 Blutmond, Grafik Hoch, 600 s | 266,1 | 108,0 | 8,67 | 22,9 | **unterschritten** (3.121 Bilder > 6,99 ms, GPU p99 7,97) – Rückschritt durch grj5i0 | tests\results\leistung\2026-12-07_L6max (PC) |
 | 07.12. 08:58 | 0.41 + TA grj5i0 (568ccae) | L6 Blutmond, Endgrafik-Last max, 600 s | 66,7 | 22,9 | 40,30 | 53,0 | **unterschritten** (594 s unter 143), GPU Ø 14,9 / p99 40,2, Draw Calls 2.115 | dto. |
+| 07.12. 09:18 | 0.41 + TA 82d031a | Kosten je Effekt, Blutmond 180 s | – | – | – | – | GPU Ø: Hoch 3,49; ohne SSIL −0,30, ohne Scans −0,47, ohne Nebel −0,01. Max 12,32; ohne Punktschatten −6,79 (p99 −17,5), ohne Punktlichter −7,08, ohne SSIL −1,09, ohne Nebel −0,68, ohne SSR −0,18 | tests\results\leistung\2026-12-07_Effekte (PC) |
+| 08.12. 08:20 | 0.42 (90b8df0a) | L8-Ersatz Blutmond, 150 Jäger, 600 s | 351,0 | 223,1 | 4,35 | 19,7 | erreicht, 0 s unter 143, GC-Spitzen weg (alloc Ø 1,3 KB), GPU p99 4,29, KI p99 0,44 | tests\results\leistung\2026-12-08_L8 (PC) |
+| 08.12. | 0.42 (90b8df0a) | Blutmond 250 Jäger, 180 s | 309,7 | 175,0 | 5,62 | 9,4 | erreicht, 0 s unter 143, GPU p99 5,56, KI p99 0,70 | dto. |
+| 08.12. | 0.42 (90b8df0a) | Blutmond 400 Jäger, 180 s | 268,8 | 133,3 | 7,36 | 11,3 | **unterschritten** (14 s unter 143), GPU p99 7,31 | dto. |
+| 08.12. | 0.42 (90b8df0a) | Blutmond 600 Jäger, 180 s | 235,0 | 102,1 | 9,61 | 13,8 | **unterschritten** (63 s unter 143), GPU p99 9,56, KI p99 2,44 | dto. |
 
 ## Befunde
 
@@ -139,4 +144,5 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | LP-6 | Beim Laufen durch die Welt steigt die Belegung je Bild auf p99 42–90 KB (Pflichttest im Stand: 8 KB) → GC Gen1 alle ≈ 10 s, Spitzen 17–32 ms in allen Szenen L2–L6. Vermutlich Nachladen (Gelände, Gras, Bauteile) im Hauptfaden | P1 | Spiel-Thread | offen |
 | LP-7 | Godot-Physikschritt p99 11,9 ms (Wildnis) und 12,9 ms (Blutmond), Physik-Skripte ≈ 0: prüfen, ob echte Arbeit (Spieler-Körper, Kollisionsaufbau beim Nachladen) oder Messrauschen | P2 | Leistungsprüfer | offen |
 | LP-8 | TA-Stand grj5i0 verschlechtert Grafik Hoch (Blutmond p99 3,82 → 8,67 ms, Kurzläufe −20–30 %); Endgrafik-Last max: GPU Ø 14,9 ms (Budget 6,99), 16 Punktlichter mit Würfelschatten verdoppeln die Draw Calls. Einzelschalter je Effekt angefragt | P1 | Technical Artist | offen |
+| LP-9 | Horden-Obergrenze 0.42, Grafik Hoch: bis 250 Jäger hält jede Sekunde 143+, ab 400 nicht (GPU p99 +≈1,1 ms je 100 Jäger, KI ab 600 über p99 1,8). Vorläufig AliveMax 250. Endgültig erst mit Endgrafik-Last (TA) und neuem Zombie-Satz, weil die GPU im Planbudget überbucht ist. Hebel ohne Qualitätsverlust: Schatten ferner Zombies (LOD2) aus, frühere LOD-Grenze im Gedränge | P2 | Gegner-KI, TA | offen |
 

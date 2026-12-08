@@ -106,6 +106,8 @@ public partial class Main
         float y = _w.Height(p.X, p.Y);
         _player.GlobalPosition = new Vector3(p.X, y + 0.05f, p.Y);
         _player.ResetMotion();
+        // Blutmond: die Jäger folgen von hinten → rückwärts gehen und zur Horde schauen (Messbilder sollen die Horde zeigen)
+        if (_messSzene == "blutmond") dir = -dir;
         _player.SetLook(MathF.Atan2(-dir.X, -dir.Y), -0.05f);
         _player.Surv.Health = _player.Surv.HealthMax;
     }
