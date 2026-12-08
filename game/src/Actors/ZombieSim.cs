@@ -108,6 +108,7 @@ public sealed partial class ZombieSim
     {
         _w = w; _hordes = hordes;
         for (int i = Capacity - 1; i >= 0; i--) _free.Push(i);
+        for (int h = 0; h < w.Houses.Count; h++) if (IsGross(w.Houses[h])) EnsureNav(h);   // Großbau-Wegfelder beim Laden statt mitten im Spiel
     }
 
     public int Spawn(float x, float z, Random rnd, ZState st = ZState.Idle, int horde = -1, long tile = long.MinValue)
@@ -120,7 +121,7 @@ public sealed partial class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; _gs[i] = -1; _wd[i] = -1; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; _gs[i] = -1; _wd[i] = -1; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1; _link[i] = -1;
         PX[i] = X[i]; PY[i] = Y[i]; PZ[i] = Z[i];
         ResetReact(i);
         Active++;
@@ -254,7 +255,7 @@ public sealed partial class ZombieSim
         if (ReactStep(i, dt, lod))
         {
             if (BunkerId[i] >= 0) return;
-            if (House[i] >= 0) { ClampInHouse(_w.Houses[House[i]], ref X[i], ref Z[i]); return; }
+            if (House[i] >= 0) { if (_stairT[i] < 0) KeepInHouse(i); return; }
             if (lod < 2) _w.Obstacles.PushOut(ref X[i], ref Z[i], 0.35f, Y[i], out _);
             Y[i] = GroundY(i, Y[i]);
             return;
@@ -372,7 +373,12 @@ public sealed partial class ZombieSim
                 var hb0 = _w.Houses[House[i]];
                 wantStorey = State[i] == ZState.Chase && p.Valid && p.House == House[i] ? (p.Pos.Y > hb0.GroundY + 1.5f ? 1 : 0) : Storey[i];
             }
-            if (House[i] >= 0 && _w.Houses[House[i]].Stair != null && (_stairT[i] >= 0 || wantStorey != Storey[i]))
+            if (House[i] >= 0 && IsGross(_w.Houses[House[i]]))
+            {
+                stairMove = GrossGoal(i, want, p, ref speed, dt, ref gx, ref gz);   // Großbau: Laufraster und Treppen je Geschoss
+                if (stairMove) return;
+            }
+            else if (House[i] >= 0 && _w.Houses[House[i]].Stair != null && (_stairT[i] >= 0 || wantStorey != Storey[i]))
             {
                 stairMove = StairGoal(_w.Houses[House[i]], i, wantStorey, speed, dt, ref gx, ref gz);
             }
@@ -435,13 +441,7 @@ public sealed partial class ZombieSim
         else Moving[i] = 0;
 
         if (lod == 0) Separate(i);
-        if (House[i] >= 0)
-        {
-            var hb = _w.Houses[House[i]];
-            ClampInHouse(hb, ref X[i], ref Z[i]);
-            if (hb.Stair != null) AvoidStair(hb, Storey[i], ref X[i], ref Z[i]);
-            Y[i] = hb.GroundY + Storey[i] * Building.StoreyH;
-        }
+        if (House[i] >= 0) KeepInHouse(i);
         else
         {
             if (lod < 2 && _w.Obstacles.PushOut(ref X[i], ref Z[i], 0.35f, Y[i], out int box) && State[i] == ZState.Chase && dist > 1.2f
@@ -589,7 +589,7 @@ public sealed partial class ZombieSim
 
     private void Pass(int i, Vector2 to, int house)
     {
-        X[i] = to.X; Z[i] = to.Y; House[i] = (short)house; _climb[i] = 0; Storey[i] = 0; _stairT[i] = -1;
+        X[i] = to.X; Z[i] = to.Y; House[i] = (short)house; _climb[i] = 0; Storey[i] = 0; _stairT[i] = -1; _link[i] = -1;
         if (house < 0) Y[i] = _w.Height(to.X, to.Y);
     }
 
@@ -801,7 +801,7 @@ public sealed partial class ZombieSim
             {
                 int qq = q + off; if (qq >= n) qq -= n;
                 int j = _gItems[s0 + qq];
-                if (j == i || BunkerId[j] != BunkerId[i]) continue;
+                if (j == i || BunkerId[j] != BunkerId[i] || Storey[j] != Storey[i]) continue;   // andere Geschosse drängen nicht (Großbauten)
                 seen++;
                 float dx = X[i] - X[j], dz = Z[i] - Z[j], d2 = dx * dx + dz * dz;
                 if (d2 < 0.36f && d2 > 1e-6f)

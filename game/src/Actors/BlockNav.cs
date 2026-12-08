@@ -17,7 +17,7 @@ public sealed class BlockNav
     public readonly byte[] Walk;
     private readonly ushort[] _dist;
     private readonly int[] _bucketHead, _next;   // Dial-Warteschlange (Kosten klein und ganzzahlig)
-    private readonly int[] _linkFrom, _linkTo, _linkCost; private readonly bool[] _linkLadder;
+    private readonly int[] _linkFrom, _linkTo, _linkCost, _linkTag; private readonly bool[] _linkLadder;
     private int _links;
     private readonly bool[] _isLinkEnd;   // Zelle ist Antritt/Austritt: nur dort die Kanten prüfen
     public int TargetCell { get; private set; } = -1;
@@ -30,19 +30,20 @@ public sealed class BlockNav
         _next = new int[w * d * s];
         _isLinkEnd = new bool[w * d * s];
         _bucketHead = new int[LinkCostMax + 2];
-        _linkFrom = new int[maxLinks]; _linkTo = new int[maxLinks]; _linkCost = new int[maxLinks]; _linkLadder = new bool[maxLinks];
+        _linkFrom = new int[maxLinks]; _linkTo = new int[maxLinks]; _linkCost = new int[maxLinks]; _linkLadder = new bool[maxLinks]; _linkTag = new int[maxLinks];
         Array.Fill(_dist, Far);
     }
 
     private const int LinkCostMax = 16;
 
     /// <summary>Treppe oder Schacht: Antritt (Geschoss lower) ↔ Austritt (lower + 1), Kosten in Zellen.</summary>
-    public void AddLink(Vector2 foot, Vector2 exit, int lower, int cost, bool ladder)
+    public bool AddLink(Vector2 foot, Vector2 exit, int lower, int cost, bool ladder, int tag = -1)
     {
         int a = Cell(foot.X, foot.Y, lower), b = Cell(exit.X, exit.Y, lower + 1);
-        if (a < 0 || b < 0 || _links >= _linkFrom.Length) return;
-        _linkFrom[_links] = a; _linkTo[_links] = b; _linkCost[_links] = Math.Clamp(cost, 1, LinkCostMax); _linkLadder[_links] = ladder; _links++;
+        if (a < 0 || b < 0 || _links >= _linkFrom.Length) return false;
+        _linkFrom[_links] = a; _linkTo[_links] = b; _linkCost[_links] = Math.Clamp(cost, 1, LinkCostMax); _linkLadder[_links] = ladder; _linkTag[_links] = tag; _links++;
         _isLinkEnd[a] = _isLinkEnd[b] = true;
+        return true;
     }
 
     public bool LaddersUsable;   // Leitern kommen später (Gegner-KI 8.12.): bis dahin keine Kante
@@ -63,15 +64,36 @@ public sealed class BlockNav
     {
         int t = Cell(tx, tz, ts);
         if (t == TargetCell) return;
+        Begin();
         TargetCell = t;
+        AddSource(t);
+        Flood();
+    }
+
+    /// <summary>Mehrere Ziele (z. B. alle Ausgänge): Begin, AddSource je Ziel, Flood.</summary>
+    public void Begin()
+    {
+        TargetCell = -1;
         Array.Fill(_dist, Far);
-        if (!Passable(t)) return;
+        Array.Fill(_bucketHead, -1);
+        _pending = 0;
+    }
+
+    public void AddSource(int c)
+    {
+        if (!Passable(c) || _dist[c] == 0) return;
+        _dist[c] = 0; Push(c, 0, _bucketHead.Length); _pending++;
+    }
+
+    private int _pending;
+
+    public void Flood()
+    {
+        if (_pending == 0) return;
         Builds++;
         // Dial: Eimer je Kostenrest (Ring), Kanten kosten 1 oder die Treppenlänge
         int ring = _bucketHead.Length;
-        Array.Fill(_bucketHead, -1);
-        _dist[t] = 0; Push(t, 0, ring);
-        int pending = 1, cur = 0;
+        int pending = _pending, cur = 0;
         while (pending > 0)
         {
             int slot = cur % ring;
@@ -92,6 +114,7 @@ public sealed class BlockNav
                 else if (_linkTo[k] == c) Relax(_linkFrom[k], cur + _linkCost[k], ring, ref pending);
             }
         }
+        _pending = 0;
     }
 
     private void Relax(int n, int nd, int ring, ref int pending)
@@ -161,6 +184,7 @@ public sealed class BlockNav
     public int LinkCount => _links;
     public (int from, int to) LinkCells(int k) => (_linkFrom[k], _linkTo[k]);
     public bool LinkIsLadder(int k) => _linkLadder[k];
+    public int LinkTag(int k) => _linkTag[k];
 
     public Vector2 Center(int c)
     {
