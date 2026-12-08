@@ -1,0 +1,179 @@
+{
+ "key": "hkp30l",
+ "name": "HK P30L",
+ "kategorie": "Pistole",
+ "name_knoten": "HKP30L",
+ "kit": "hkp30l",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunHandgunT2HKP30L",
+ "eigene_props_praefix": [
+  "Hp"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Pistolen/hkp30l.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus HKP30L_Kit/Data/tex (Rest 4x4 RGBA32 verlustfrei aus dem Bundle); Werte aus zz_UL_LordWaffen/Config",
+ "knoten": {
+  "HK_hk_hkframe_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "HK_hk_hkslide_Mesh": [
+   "Schlitten",
+   "Gehaeuse",
+   "schlitten"
+  ],
+  "HK_hk_hkslideparts_Mesh": [
+   "Schlitten",
+   "Gehaeuse",
+   "schlitten"
+  ],
+  "HK_hk_Trigger_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "HK_hk_hkmag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "HK_hk_hksupp_Mesh": [
+   "Schalldaempfer",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Schalldaempfer": {
+   "platz": "muendung"
+  }
+ },
+ "mods": {
+  "modHKP30LSuppressor": {
+   "wirkung": "Osprey-Schalldaempfer: leiser Schuss (eigener gedaempfter Klang), Schaden -10 % (ohne Perk Urban Combat), Reichweite und Abfall-Reichweite -20 % (Marker Muendung_Schalldaempfer)",
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ]
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0003,
+   0.0438,
+   0.0946
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0003,
+   0.0438,
+   0.2699
+  ]
+ },
+ "geschaetzt": [
+  "Hand_R",
+  "Hand_L",
+  "Auswurf",
+  "Visier_Kimme",
+  "Visier_Korn",
+  "Hand_L_Magazin",
+  "Abzug"
+ ],
+ "clips": {
+  "datei": "clips/kick.json",
+  "quelle": "Schlitten-Rueckstoss aus Lords HpKickTime 0,12 s erzeugt, Weg geschaetzt 0,03 m (Lords SlideBack 0,09 gilt im Izayo-Rig-Raum); Izayo-Clips (ROT) nicht uebernommen",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Slide": "Schlitten"
+  },
+  "abbild": {
+   "Kick": "schuss"
+  },
+  "ohne_drehung": [
+   "Schlitten"
+  ]
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Schlitten zurueck und vor in 0,12 s; nach dem letzten Schuss bleibt der Schlitten hinten (Fanghebel, wie Lords Mod)"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Magazinwechsel (Marker Hand_L_Magazin); Vorlage in Lords Mod = Izayo-Clips (ROT), neu animieren"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Steckplaetze und Werte wie Lords Mod (je Platz ein Teil). Grundspiel-Anbauteile sind laut Lords Tags gesperrt (noVanLight, noSilencer, noReflex, noScopes, noVanMuzzleBrake, noVanBarrelExt, noVanMag).",
+ "hinweis_marker": "Muendungen aus Lords items.xml/item_modifiers.xml (<Praefix>Muzzle), Lampe aus dem Lampen-Mod. Hand_R, Hand_L, Auswurf, Visier_Kimme, Visier_Korn, Hand_L_Magazin, Abzug aus der Geometrie geschaetzt.",
+ "fremdmarken": "Heckler & Koch (Name/Logo am Schlitten/Griff moeglich); Schalldaempfer (Osprey) mit weissem Herstellerlogo in der Textur. Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Modell 'HKP30L pistol' laut Lords items.xml; Urheber und Lizenz nicht in der Mod vermerkt -> vorsorglich ROT bis geklaert",
+  "texturen": "aus demselben Modell: vorsorglich ROT",
+  "animationen": "Izayo-Clips der Mod (ROT) nicht uebernommen; Schlitten-Rueckstoss aus Lords Werten erzeugt",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)",
+  "sounds": "aus dem Fallout-4-Mod Combined Arms: ROT (nicht uebernommen)"
+ },
+ "materialwerte": {
+  "HK_Brass": {
+   "kind": "metal",
+   "color": [
+    0.8,
+    0.6196,
+    0.3412,
+    1.0
+   ],
+   "metal": 1.0,
+   "gloss": 0.7200000286102295,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "HK_Copper": {
+   "kind": "metal",
+   "color": [
+    0.7804,
+    0.4706,
+    0.3294,
+    1.0
+   ],
+   "metal": 1.0,
+   "gloss": 0.699999988079071,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  }
+ },
+ "waffen_tag": "modsHKP30L",
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec.",
+ "skala": 0.8848,
+ "echtlaenge_m": 0.192,
+ "laenge_mod_m": 0.217,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8848), Bezug HK P30L: 192 mm (7,56 Zoll); Lords Mod-Modell 217 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
+ "drei_mass": "Variante HK P30L (4,45-Zoll-Lauf). Länge 192 mm zu 192 mm, Höhe 138 mm zu 137 mm (+0,7 %). Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
+}

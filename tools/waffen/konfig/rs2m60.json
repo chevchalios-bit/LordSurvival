@@ -1,0 +1,313 @@
+{
+ "key": "rs2m60",
+ "name": "RS2 M60",
+ "kategorie": "Maschinengewehr",
+ "name_knoten": "RS2M60",
+ "kit": "rs2m60",
+ "quelle_art": "bundle",
+ "quelle_bundle": "zz_UL_LordWaffen/Resources/MGs/rs2m60.unity3d (Lords fertige Mod); Texturen verlustfrei aus RS2M60_Kit/Data/tex",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunMGT3RS2M60",
+ "waffen_tag": "modsRS2M60",
+ "eigene_props_praefix": [
+  "Aussen",
+  "RS2"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (rs2m60.unity3d); M60-Modell aus einer Fallout-4-Mod (RS2-M60, Nexus, nur privat); Schalldaempfer = 7DtD-Grundspiel-M60",
+ "materialwerte": {
+  "RS2M60_Silencer": {
+   "kind": "metal",
+   "metal": 0.55,
+   "gloss": 0.35
+  }
+ },
+ "oberflaeche": {
+  "RS2M60_Box": "stoff",
+  "RS2M60_Ammo": "metall"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Gurtkasten = Stofftasche, Gurt Metall, Rest automatisch (Holz ueber farbige Diffuse).",
+ "knoten": {
+  "RS2M60_Body": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "RS2M60_Cover": [
+   "Deckel",
+   "Gehaeuse",
+   "teil"
+  ],
+  "Charging_Handle": [
+   "Spannhebel",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "Ammo_Box": [
+   "Gurtkasten",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "Bipod_Close": [
+   "Zweibein",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "silencer_mesh": [
+   "Schalldaempfer",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "BulletLink0": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "BulletLink1": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "BulletLink2": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "BulletLink3": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "BulletLink4": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "BulletLink5": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "BulletLink7": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "BulletLink8": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "BulletLink9": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "BulletLink10": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "template/WeaponMetalTemplate_Wet.bgsm": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ]
+ },
+ "drehpunkt": {
+  "Deckel": [
+   0.0,
+   0.0909,
+   -0.0467
+  ],
+  "Spannhebel": [
+   0.021,
+   0.0325,
+   -0.0557
+  ],
+  "Gurtkasten": [
+   -0.0892,
+   0.0,
+   -0.0956
+  ],
+  "Gurt": [
+   -0.0892,
+   0.0,
+   -0.0956
+  ]
+ },
+ "anbau": {
+  "Zweibein": {
+   "platz": "unten",
+   "hinweis": "Eigenes M60-Zweibein (modGunRS2M60Bipod, Handle/mod_bipod), eingeklappt"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung",
+   "hinweis": "Grundspiel-Schalldaempfer (modGunSoundSuppressorSilencer), Ton m60_s_fire",
+   "gesperrt": "QS 6.12.: Grundspiel-Schalldaempfer mit 4x4-Farbflaeche, formlos und fast schwarz - gesperrt, Ersatz noetig (bleibt wegen Lords Regel 'alle Anbauteile' im Modell)",
+   "qs_gesperrt": true
+  }
+ },
+ "mods": {
+  "modGunRS2M60Bipod": {
+   "art": "zweibein",
+   "platz": "unten",
+   "knoten": [
+    "Zweibein"
+   ],
+   "wirkung": "Eigenes Zweibein (SetTransformActive Handle/mod_bipod); Grundspiel-Zweibein gesperrt (noVanBipod)"
+  },
+  "modGunSoundSuppressorSilencer": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Grundspiel-Schalldaempfer als eingebautes Modell, Ton m60_s_fire"
+  },
+  "modGunLaserSight": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Grundspiel-Laser links (Marker Seitenmontage_Laser), liegend (SideRotation 0,0,-90)"
+  },
+  "modGunFlashlight": {
+   "art": "lampe",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Grundspiel-Lampe links (Marker Seitenmontage_Lampe), liegend"
+  },
+  "modGunBipod": {
+   "art": "zweibein",
+   "platz": "unten",
+   "knoten": [
+    "Zweibein"
+   ],
+   "wirkung": "Grundspiel-Zweibein: gesperrt (noVanBipod), stattdessen modGunRS2M60Bipod"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0722,
+   0.6282
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0,
+   0.072,
+   0.792
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.1515,
+   -0.02
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.1521,
+   0.5205
+  ],
+  "Visierpunkt_Reflex": [
+   0.0,
+   0.128,
+   -0.1681
+  ],
+  "Visierpunkt_Zielfernrohr": [
+   0.0,
+   0.1344,
+   -0.2958
+  ],
+  "Seitenmontage_Laser": [
+   -0.0386,
+   0.0382,
+   0.3735
+  ],
+  "Seitenmontage_Lampe": [
+   -0.0386,
+   0.0382,
+   0.3519
+  ],
+  "Spannhebel_Griff": [
+   0.062,
+   0.042,
+   -0.04
+  ],
+  "Hand_L": [
+   0.0,
+   0.0,
+   0.24
+  ],
+  "Abzug": [
+   0.0,
+   -0.01,
+   -0.11
+  ],
+  "Auswurf": [
+   0.03,
+   0.06,
+   -0.08
+  ]
+ },
+ "geschaetzt": [
+  "Abzug",
+  "Auswurf",
+  "Spannhebel_Griff",
+  "Hand_L"
+ ],
+ "clips": {
+  "datei": "clips/m60_clips.json",
+  "quelle": "7DtD-Grundspiel-M60-Nachladen (TFP), gleiche Knoten wie Lords RS2-M60-Prefab: ROT, nur Timing-Vorlage. Lords Mod nutzt Izayo-M60-Clips (ROT, nicht uebernommen)",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Ammo": "Gurtkasten",
+   "Handle/Lock": "Spannhebel",
+   "Handle/Cover": "Deckel"
+  },
+  "abbild": {
+   "RS2M60Reload": "nachladen"
+  }
+ },
+ "ablaeufe": {
+  "nachladen": {
+   "dauer": 5.0,
+   "ereignisse": [],
+   "hinweis": "Reload_time 5,0 s laut items.xml (Laenge der Grundspiel-M60-Nachladeanimation)"
+  },
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Gurt laeuft beim Schiessen durch (RS2M60Feed.dll) - neu bauen"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile mit Steckplatz und Werten. Laser/Lampe sind Grundspiel-Teile an den Seitenmontage-Markern (Werte aus Lords item_modifiers.xml-Ergaenzung).",
+ "hinweis_marker": "Muendung, Reflex-/Zielfernrohrpunkt aus Lords Prefab, Seitenmontagen aus item_modifiers.xml (SideOffset), Kimme (Mitte der Kimmenoeffnung) und Korn (Spitze) aus der Geometrie gemessen; Abzug, Auswurf, Spannhebelgriff, Hand_L geschaetzt.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod (RS2-M60, Nexus, Urheber laut Mod): ROT, nur privat",
+  "texturen": "aus derselben Mod: ROT",
+  "schalldaempfer": "7DtD-Grundspiel M60 (TFP): ROT",
+  "animationen": "7DtD-Grundspiel M60 (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "fremdmarken": "Keine Herstellerschriftzuege bekannt (im Bild pruefen)",
+ "skala": 1.0,
+ "echtlaenge_m": 1.105,
+ "laenge_mod_m": 1.103,
+ "hinweis_skala": "Echtmass geprueft: M60: 1.105 mm; Lords Modell 1103 mm, nicht skaliert."
+}

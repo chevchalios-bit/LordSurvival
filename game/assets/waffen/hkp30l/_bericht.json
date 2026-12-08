@@ -1,0 +1,91 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 38792,
+  "Schlitten": 24904,
+  "Abzugteil": 3152,
+  "Magazin": 4680,
+  "Schalldaempfer": 1204
+ },
+ "dreiecke_standard": 71528,
+ "dreiecke_alle": 72732,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schlitten": [
+   0.0003,
+   0.04131,
+   0.00979
+  ],
+  "Abzugteil": [
+   0.0,
+   0.02035,
+   0.01168
+  ],
+  "Magazin": [
+   0.0003,
+   0.0426,
+   0.06429
+  ],
+  "Schalldaempfer": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.00027,
+   0.03875,
+   -0.0837
+  ],
+  "Muendung_Schalldaempfer": [
+   0.00027,
+   0.03875,
+   -0.23881
+  ],
+  "Hand_R": [
+   0.00029,
+   -0.02592,
+   0.0589
+  ],
+  "Hand_L": [
+   -0.02448,
+   -0.033,
+   0.04828
+  ],
+  "Hand_L_Magazin": [
+   -0.00095,
+   -0.07368,
+   0.07003
+  ],
+  "Auswurf": [
+   0.01357,
+   0.04781,
+   -0.01021
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.06286,
+   0.08861
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0648,
+   -0.07051
+  ]
+ },
+ "texturen": [
+  "hkp30l_HK_Pistol_albedo.png",
+  "hkp30l_HK_Pistol_orm.png",
+  "hkp30l_HK_Pistol_normal_gl.png",
+  "hkp30l_HK_Osprey_albedo.png",
+  "hkp30l_HK_Osprey_orm.png",
+  "hkp30l_HK_Osprey_normal_gl.png"
+ ],
+ "animationen": {
+  "schuss": 0.12
+ }
+}

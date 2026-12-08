@@ -1,0 +1,145 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 9355,
+  "Verschluss": 868,
+  "Hahn": 480,
+  "Vorderschaft": 1098,
+  "Zubringer": 470,
+  "Abzugteil": 250,
+  "Hitzeschild": 14084,
+  "Bajonett": 1704,
+  "Choke": 2508,
+  "Leuchtkorn": 48,
+  "Patrone1_Schrot": 620,
+  "Patrone1_Flintenlaufgeschoss": 620,
+  "Patrone2_Schrot": 648,
+  "Patrone2_Flintenlaufgeschoss": 648
+ },
+ "dreiecke_standard": 13789,
+ "dreiecke_alle": 33401,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Verschluss": [
+   0.0,
+   0.04048,
+   -0.11496
+  ],
+  "Hahn": [
+   0.0,
+   0.03539,
+   -0.06416
+  ],
+  "Vorderschaft": [
+   0.0,
+   0.01499,
+   -0.34829
+  ],
+  "Zubringer": [
+   0.0,
+   0.0272,
+   -0.1137
+  ],
+  "Abzugteil": [
+   0.0,
+   0.01418,
+   -0.04667
+  ],
+  "Hitzeschild": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bajonett": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Choke": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Leuchtkorn": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone1_Schrot": [
+   0.0,
+   0.01378,
+   -0.18556
+  ],
+  "Patrone1_Flintenlaufgeschoss": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Patrone2_Schrot": [
+   -0.00025,
+   0.04315,
+   -0.18719
+  ],
+  "Patrone2_Flintenlaufgeschoss": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0,
+   0.04273,
+   -0.68436
+  ],
+  "Ladeklappe": [
+   0.0,
+   0.0133,
+   -0.18475
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.0592,
+   -0.10572
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.05859,
+   -0.66956
+  ],
+  "Hand_R": [
+   -0.0,
+   -0.01766,
+   -0.00761
+  ],
+  "Hand_L": [
+   0.0,
+   -0.00077,
+   -0.20863
+  ],
+  "Auswurf": [
+   0.01023,
+   0.04623,
+   -0.10628
+  ]
+ },
+ "texturen": [
+  "m1897_M97_Frame_albedo.png",
+  "m1897_M97_Frame_orm.png",
+  "m1897_M97_Frame_normal_gl.png",
+  "m1897_M97_Bayonet_albedo.png",
+  "m1897_M97_Bayonet_orm.png",
+  "m1897_M97_Bayonet_normal_gl.png",
+  "m1897_M97_Choke_albedo.png",
+  "m1897_M97_Choke_orm.png",
+  "m1897_M97_Choke_normal_gl.png",
+  "m1897_M97_GlowSight_albedo.png",
+  "m1897_M97_GlowSight_orm.png",
+  "m1897_M97_GlowSight_normal_gl.png",
+  "m1897_M97_GlowSight_emission.png"
+ ],
+ "animationen": {}
+}

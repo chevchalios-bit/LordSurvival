@@ -1,0 +1,545 @@
+{
+ "key": "m4modular",
+ "name": "M4 Modular",
+ "kategorie": "Gewehr",
+ "name_knoten": "M4Modular",
+ "kit": "M4Modular_Kit",
+ "parts_json": "Data/m4m/parts.json",
+ "parts_dir": "Data/m4m/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_M4Modular/Config",
+ "pack_json": "Data/pack.json",
+ "item": "gunMGT2M4Modular",
+ "eigene_props_praefix": [
+  "M4m",
+  "M4M"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords M4Modular_Kit (7DtD-Mod); Modell Sketchfab 'Free M4 Modular Kit Gun' (Ordner MODS\\free-m4-modular-kit-gun, model.dae + PBR-Texturen; Urheber/Lizenz im Kit nicht vermerkt)",
+ "knoten": {
+  "m4m_recv": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "m4m_ch": [
+   "Ladehebel",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "m4m_trg_std": [
+   "Abzugzunge_Standard",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_trg_flat": [
+   "Abzugzunge_Flach",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_hg_keymod": [
+   "Handschutz_Keymod",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_hg_classic": [
+   "Handschutz_Klassisch",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_hg_dmr": [
+   "Handschutz_DMR",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_hg_mk18": [
+   "Handschutz_MK18",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_st_classic": [
+   "Schaft_Klassisch",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_st_dmr": [
+   "Schaft_DMR",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_st_lightv": [
+   "Schaft_LightV",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_st_tube": [
+   "Schaft_Rohr",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_gr_default": [
+   "Griff_Standard",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_gr_elvi": [
+   "Griff_Elvi",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_gr_holes": [
+   "Griff_Loch",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_fg_vert": [
+   "Vordergriff_Vertikal",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "m4m_fg_angled": [
+   "Vordergriff_Angewinkelt",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "Clip": [
+   "Magazinschacht",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "m4m_mag_default": [
+   "Magazin",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "m4m_mag_large": [
+   "Magazin_Gross",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "m4m_mag_light": [
+   "Magazin_Leicht",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "m4m_mz": [
+   "Muendungstraeger",
+   "Gehaeuse",
+   "teil"
+  ],
+  "m4m_mz_fh": [
+   "Muendungsfeuerdaempfer",
+   "Muendungstraeger",
+   "anbau"
+  ],
+  "m4m_mz_brake": [
+   "Muendungsbremse",
+   "Muendungstraeger",
+   "anbau"
+  ],
+  "m4m_mz_supp": [
+   "Schalldaempfer",
+   "Muendungstraeger",
+   "anbau"
+  ],
+  "m4m_mz_mono": [
+   "Schalldaempfer_Mono",
+   "Muendungstraeger",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Magazinschacht": [
+   0.0,
+   0.02145,
+   -0.065
+  ],
+  "Muendungstraeger": [
+   0.0,
+   0.03577,
+   0.15828
+  ]
+ },
+ "anbau": {
+  "Abzugzunge_Standard": {
+   "platz": "abzug",
+   "standard": true
+  },
+  "Abzugzunge_Flach": {
+   "platz": "abzug"
+  },
+  "Handschutz_Keymod": {
+   "platz": "handschutz",
+   "standard": true,
+   "hinweis": "Laufversatz 0 m"
+  },
+  "Handschutz_Klassisch": {
+   "platz": "handschutz",
+   "hinweis": "ohne Schiene: sperrt Vordergriffe; Muendungstraeger +0,04144 m nach vorn"
+  },
+  "Handschutz_DMR": {
+   "platz": "handschutz",
+   "hinweis": "Muendungstraeger +0,14884 m nach vorn"
+  },
+  "Handschutz_MK18": {
+   "platz": "handschutz",
+   "hinweis": "Muendungstraeger +0,01397 m nach vorn"
+  },
+  "Schaft_Klassisch": {
+   "platz": "schaft",
+   "standard": true
+  },
+  "Schaft_DMR": {
+   "platz": "schaft"
+  },
+  "Schaft_LightV": {
+   "platz": "schaft"
+  },
+  "Schaft_Rohr": {
+   "platz": "schaft"
+  },
+  "Griff_Standard": {
+   "platz": "griff",
+   "standard": true
+  },
+  "Griff_Elvi": {
+   "platz": "griff"
+  },
+  "Griff_Loch": {
+   "platz": "griff"
+  },
+  "Vordergriff_Vertikal": {
+   "platz": "vordergriff",
+   "hinweis": "nur mit Schienen-Handschutz (nicht Klassisch)"
+  },
+  "Vordergriff_Angewinkelt": {
+   "platz": "vordergriff",
+   "hinweis": "nur mit Schienen-Handschutz (nicht Klassisch)"
+  },
+  "Magazin": {
+   "platz": "magazin",
+   "standard": true,
+   "hinweis": "30 Schuss"
+  },
+  "Magazin_Gross": {
+   "platz": "magazin",
+   "hinweis": "40 Schuss"
+  },
+  "Magazin_Leicht": {
+   "platz": "magazin",
+   "hinweis": "30 Schuss, schneller nachladen"
+  },
+  "Muendungsfeuerdaempfer": {
+   "platz": "muendung",
+   "standard": true
+  },
+  "Muendungsbremse": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_Mono": {
+   "platz": "muendung"
+  }
+ },
+ "mods": {
+  "modM4ModularHgClassic": {
+   "art": "handschutz",
+   "platz": "handschutz",
+   "knoten": [
+    "Handschutz_Klassisch"
+   ],
+   "wirkung": "Klassischer Handschutz, laengerer Lauf: Schaden +4 %, Reichweite +10 %, Handhabung -2 %; ohne Schiene, sperrt Vordergriffe"
+  },
+  "modM4ModularHgMK18": {
+   "art": "handschutz",
+   "platz": "handschutz",
+   "knoten": [
+    "Handschutz_MK18"
+   ],
+   "wirkung": "MK18-Handschutz: Streuung im Anschlag -4 %, Schaden +2 %, Handhabung -1 %"
+  },
+  "modM4ModularHgDMR": {
+   "art": "handschutz",
+   "platz": "handschutz",
+   "knoten": [
+    "Handschutz_DMR"
+   ],
+   "wirkung": "DMR-Handschutz, langer Lauf: Schaden +10 %, Reichweite +30 %, Streuung im Anschlag -15 %, Handhabung -8 %"
+  },
+  "modM4ModularStockDMR": {
+   "art": "schaft",
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_DMR"
+   ],
+   "wirkung": "DMR-Schaft: Rueckstoss -10 %, Streuung im Anschlag -5 %, Handhabung -5 %"
+  },
+  "modM4ModularStockLightV": {
+   "art": "schaft",
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_LightV"
+   ],
+   "wirkung": "Leichtschaft: Rueckstoss +5 %, Handhabung +5 %"
+  },
+  "modM4ModularStockTube": {
+   "art": "schaft",
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Rohr"
+   ],
+   "wirkung": "Rohrschaft: Rueckstoss +25 %, Handhabung +10 %, Streuung im Anschlag +15 %"
+  },
+  "modM4ModularGripElvi": {
+   "art": "griff",
+   "platz": "griff",
+   "knoten": [
+    "Griff_Elvi"
+   ],
+   "wirkung": "Griff Elvi: Handhabung +3 %"
+  },
+  "modM4ModularGripHoles": {
+   "art": "griff",
+   "platz": "griff",
+   "knoten": [
+    "Griff_Loch"
+   ],
+   "wirkung": "Lochgriff: seitlicher Rueckstoss -5 %"
+  },
+  "modM4ModularForegripVert": {
+   "art": "vordergriff",
+   "platz": "vordergriff",
+   "knoten": [
+    "Vordergriff_Vertikal"
+   ],
+   "wirkung": "Vertikaler Vordergriff: Rueckstoss -12 %, Handhabung +4 %, Marker Hand_L_Vordergriff_Vertikal"
+  },
+  "modM4ModularForegripAngled": {
+   "art": "vordergriff",
+   "platz": "vordergriff",
+   "knoten": [
+    "Vordergriff_Angewinkelt"
+   ],
+   "wirkung": "Angewinkelter Vordergriff: senkrechter Rueckstoss -6 %, Handhabung +6 %, Marker Hand_L_Vordergriff_Angewinkelt"
+  },
+  "modM4ModularMagLarge": {
+   "art": "magazin_gross",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_Gross"
+   ],
+   "wirkung": "Grosses Magazin: +10 Schuss (40), Nachladen -10 %, Handhabung -3 %"
+  },
+  "modM4ModularMagLight": {
+   "art": "magazin_leicht",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_Leicht"
+   ],
+   "wirkung": "Leichtmagazin: Nachladen +10 % schneller"
+  },
+  "modM4ModularMuzzleBrake": {
+   "art": "muendungsbremse",
+   "platz": "muendung",
+   "knoten": [
+    "Muendungsbremse"
+   ],
+   "wirkung": "Muendungsbremse: Rueckstoss -15 %, Marker Muendung_Muendungsbremse"
+  },
+  "modM4ModularSuppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Schalldaempfer: leiser (gedaempfter Schuss-Ton), Schaden -10 %, Reichweite -20 %, Marker Muendung_Schalldaempfer"
+  },
+  "modM4ModularSuppressorMono": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_Mono"
+   ],
+   "wirkung": "Monocore-Schalldaempfer: leiser, Schaden -5 %, Reichweite -20 %, Handhabung -4 %, Marker Muendung_Schalldaempfer_Mono"
+  },
+  "modM4ModularTriggerFlat": {
+   "art": "abzug",
+   "platz": "abzug",
+   "knoten": [
+    "Abzugzunge_Flach"
+   ],
+   "wirkung": "Flachabzug: Kadenz +5 %, Streuung im Anschlag -3 %"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.03577,
+   0.19833
+  ],
+  "Muendung_Muendungsbremse": [
+   0.0,
+   0.03577,
+   0.19347
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0,
+   0.03577,
+   0.24769
+  ],
+  "Muendung_Schalldaempfer_Mono": [
+   0.0,
+   0.03577,
+   0.29206
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.0849,
+   -0.14134
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0847,
+   0.11314
+  ],
+  "Abzug": [
+   0.0,
+   -0.015,
+   -0.13
+  ],
+  "Spannhebel": [
+   0.0,
+   0.0533,
+   -0.19
+  ],
+  "Hand_R": [
+   0.0,
+   -0.035,
+   -0.178
+  ],
+  "Hand_L": [
+   0.0,
+   0.012,
+   0.04
+  ],
+  "Hand_L_Vordergriff_Vertikal": [
+   0.0,
+   -0.03,
+   0.011
+  ],
+  "Hand_L_Vordergriff_Angewinkelt": [
+   0.0,
+   -0.006,
+   0.1
+  ],
+  "Auswurf": [
+   0.02,
+   0.06,
+   -0.09
+  ],
+  "Hand_L_Magazin": [
+   0.0,
+   -0.11854,
+   -0.06481
+  ]
+ },
+ "geschaetzt": [
+  "Spannhebel",
+  "Hand_R",
+  "Hand_L",
+  "Hand_L_Vordergriff_Vertikal",
+  "Hand_L_Vordergriff_Angewinkelt",
+  "Auswurf"
+ ],
+ "clips": {
+  "datei": "Data/clips/tar_clips.json",
+  "quelle": "7DtD-Grundspiel Tactical-AR-Clips (TFP) aus Lords Kit: ROT, nur Timing-Vorlage (Lords Mod nutzt inzwischen Izayo-M4-Clips, ebenfalls ROT, nicht uebernommen)",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Action": "Ladehebel",
+   "Handle/Clip": "Magazinschacht"
+  },
+  "abbild": {
+   "MA5DReload": "nachladen",
+   "MA5DFire": "schuss"
+  },
+  "ohne_drehung": [
+   "Ladehebel"
+  ]
+ },
+ "ablaeufe": {
+  "durchladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Ladehebel hinten oben (Marker Spannhebel) ca. 44 mm zurueck und loslassen; kein Verschluss-Netz im Modell, Staubschutzklappe starr"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Je Steckplatz genau ein Teil. Muendungsteile haengen am Knoten Muendungstraeger; ihre Lage gilt fuer den Keymod-Handschutz. Mit anderem Handschutz den Muendungstraeger um den Laufversatz nach vorn (-Z) schieben (Klassisch 0,04144 m, MK18 0,01397 m, DMR 0,14884 m), Muendungsmarker ebenso. Klassischer Handschutz hat keine Schiene und sperrt die Vordergriffe. Keine Visiere (Lords Mod: smallTopAttachments fehlt), Zielen ueber Kimme/Korn des Gehaeuses.",
+ "hinweis_marker": "Muendung/Kimme/Korn/Abzug aus Lords refs.json (gerechnet aus Laufachse und Laufspitzen). Hand_R, Hand_L, Vordergriff-Haende, Auswurf, Spannhebel geschaetzt.",
+ "fremdmarken": "Keine Herstellerschriftzuege bekannt; Teilenamen MK18/Keymod/Elvi sind Bauart-Bezeichnungen. Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Sketchfab 'Free M4 Modular Kit Gun' (Urheber/Lizenz im Kit nicht vermerkt): ROT vorsorglich bis geklaert, nur privat",
+  "texturen": "aus demselben Sketchfab-Paket (PBR, von Lord nach Spec/Gloss gewandelt): ROT vorsorglich",
+  "animationen": "7DtD-Grundspiel Tactical AR (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN), Werte von Lords M4 Block II"
+ },
+ "oberflaeche": {
+  "MM_StockTube": "metall",
+  "MM_Grip*": "kunststoff",
+  "MM_Fg*": "kunststoff",
+  "MM_Stock*": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
+ "skala": 1.0,
+ "hinweis_skala": "Kurzlauf, Vorbild Mk18 10,3 Zoll (262 mm); Modell ca. 244 mm -> 1,0, vom Waffen-Designer 6.12. bestaetigt",
+ "drei_mass": {
+  "variante": "Kurzlauf-AR 7,5–8,5″ (SBR/AR-Pistole) mit 7″-Upper, Faktor 1,0 – Lösung a nach M-31 (nicht Mk18 10,3″)",
+  "baugruppen": [
+   {
+    "name": "Gehäuse-Oberteil (Upper)",
+    "mass": "Länge",
+    "soll": 0.178,
+    "ist": 0.182,
+    "hinweis": "AR-Upper 7″ = 178 mm; gemessen Gehaeuse z 0,025–0,207"
+   },
+   {
+    "name": "Lauf vor dem Upper",
+    "mass": "Gehäusefront bis Mündungsansatz",
+    "soll": 0.19,
+    "ist": 0.185,
+    "hinweis": "sichtbar 0,185 + ≈25 mm Laufverlängerung im Upper ≈ 0,21 m Lauf (≈8,5″); Soll 0,19 für 7,5″ (Maßstab-Wächter); Mündungsaufsatz nicht mitgezählt"
+   },
+   {
+    "name": "Magazin",
+    "mass": "Höhe (Schacht-Oberkante bis Boden)",
+    "soll": null,
+    "ist": 0.14,
+    "hinweis": "Bezug M4 Block II (frei) 0,152; 30er STANAG gekrümmt, senkrechte Projektion; Herstellerwert nicht gefunden"
+   },
+   {
+    "name": "Gesamt",
+    "mass": "Länge mit Mod-Schaft",
+    "soll": null,
+    "ist": 0.565,
+    "hinweis": "Mod-Schaft (Designschaft) kürzer als Serienschaft; Handschutz_MK18 0,214 deckt bei 7,5″ den Mündungsansatz 12 mm ab (Mod-Teil, P2)"
+   }
+  ]
+ }
+}

@@ -1,0 +1,133 @@
+{
+ "key": "s686",
+ "name": "Beretta S686",
+ "kategorie": "Schrotflinte",
+ "name_knoten": "S686",
+ "kit": "s686",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunShotgunT3S686",
+ "eigene_props_praefix": [],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Schrotflinten/s686.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus S686_Kit/Data/tex, sonst aus dem Bundle dekodiert (4x4 RGBA32 verlustfrei); Werte aus zz_UL_LordWaffen/Config",
+ "lizenz": {
+  "modell": "Ready-or-Not-Mod 'S686' (Beretta 686): ROT, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": []
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "knoten": {
+  "S686_Handle_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "S686_Barrel_Mesh": [
+   "Laeufe",
+   "Gehaeuse",
+   "lauf"
+  ],
+  "S686_Shell_L_Mesh": [
+   "Patrone_Oben",
+   "Laeufe",
+   "patrone"
+  ],
+  "S686_Shell_R_Mesh": [
+   "Patrone_Unten",
+   "Laeufe",
+   "patrone"
+  ],
+  "S686_Latch_Mesh": [
+   "Oeffnungshebel",
+   "Gehaeuse",
+   "hebel"
+  ],
+  "S686_TriggerFront_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ]
+ },
+ "anbau": {},
+ "mods": {},
+ "marker_unity": {
+  "Muendung": [
+   -0.0168,
+   0.0637,
+   0.4084
+  ],
+  "Muendung_Unten": [
+   0.0168,
+   0.0637,
+   0.4084
+  ],
+  "Ladeklappe": [
+   0.0,
+   0.0628,
+   0.1813
+  ],
+  "Abzug": [
+   0,
+   0.03,
+   0.1044
+  ],
+  "Hand_L": [
+   0,
+   0.02,
+   0.3
+  ],
+  "Visier_Kimme": [
+   0,
+   0.1015,
+   0.19
+  ],
+  "Visier_Korn": [
+   0,
+   0.1051,
+   0.89
+  ]
+ },
+ "hinweis_anbauteile": "Lords XML: keine eigenen Anbauteile, keine Seiten-/Laufaufsaetze. Bockflinte: Muzzle_L = oberer Lauf, Muzzle_R = unterer Lauf (Lords dBarrel); Koordinaten im Prefab nebeneinander, siehe hinweis_marker.",
+ "fremdmarken": "Beretta",
+ "materialwerte": {},
+ "hinweis_marker": "Flinte ohne Kimme: Auge 2 mm ueber Schiene am Basculeende (0,1015), Korn = Perlkorn-Oberkante 0,1051; Perlkorn sitzt sichtbar auf der Schiene (7.12.).",
+ "skala": 1.0,
+ "echtlaenge_m": 1.15,
+ "laenge_mod_m": 1.163,
+ "hinweis_skala": "Beretta 686 mit 28\"-Laeufen ~1150 mm, Modell 1163 mm (+1 %), nicht skaliert",
+ "drei_mass": "Beretta 686 mit 28\"-Laeufen ~1150 mm, Modell 1163 mm (+1 %), nicht skaliert. Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen.",
+ "auge_abstand": 0.3
+}

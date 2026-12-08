@@ -1,0 +1,500 @@
+{
+ "key": "m1911",
+ "name": "Colt M1911",
+ "kategorie": "Pistole",
+ "name_knoten": "M1911",
+ "kit": "Pistolen_Kit",
+ "parts_json": "Data/m1911/parts.json",
+ "parts_dir": "Data/m1911/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_M1911_M9A1/Config",
+ "pack_json": "Data/pack.json",
+ "item": "gunHandgunT2M1911",
+ "eigene_props_praefix": [
+  "Pist"
+ ],
+ "max_textur": 4096,
+ "bildformat": "png",
+ "quelle": "Lords Pistolen_Kit (7DtD-Mod); Modell, Texturen, Klaenge aus der Fallout-4-Mod 'Combined Arms' (M1911nv)",
+ "materialart": {
+  "PI_Glass": "glass"
+ },
+ "knoten": {
+  "Handle": [
+   "Rahmen",
+   null,
+   "rahmen"
+  ],
+  "m19_frame": [
+   "Rahmen_Schwarz",
+   "Rahmen",
+   "rahmen"
+  ],
+  "m19_skin_silver_f": [
+   "Rahmen_Silber",
+   "Rahmen",
+   "anbau"
+  ],
+  "Trigger": [
+   "Abzugteil",
+   "Rahmen",
+   "abzug"
+  ],
+  "Hammer": [
+   "Hahn",
+   "Rahmen",
+   "hahn"
+  ],
+  "Slide": [
+   "Schlitten",
+   null,
+   "schlitten"
+  ],
+  "m19_slide": [
+   "Schlitten_Schwarz",
+   "Schlitten",
+   "anbau"
+  ],
+  "m19_skin_silver_s": [
+   "Schlitten_Silber",
+   "Schlitten",
+   "anbau"
+  ],
+  "m19_night": [
+   "Nachtvisier",
+   "Schlitten",
+   "anbau"
+  ],
+  "m19_delta": [
+   "Visier_DeltaPoint",
+   "Schlitten",
+   "anbau"
+  ],
+  "m19_kobra": [
+   "Visier_Kobra",
+   "Rahmen",
+   "anbau"
+  ],
+  "m19_t1": [
+   "Visier_MicroT1",
+   "Rahmen",
+   "anbau"
+  ],
+  "m19_vortex": [
+   "Visier_Vortex",
+   "Rahmen",
+   "anbau"
+  ],
+  "m19_comp": [
+   "Kompensator",
+   "Schlitten",
+   "anbau"
+  ],
+  "m19_hcomp": [
+   "Kompensator_Schwer",
+   "Schlitten",
+   "anbau"
+  ],
+  "m19_supp": [
+   "Schalldaempfer",
+   "Schlitten",
+   "anbau"
+  ],
+  "m19_suppc": [
+   "Schalldaempfer_Verdeckt",
+   "Schlitten",
+   "anbau"
+  ],
+  "m19_oil": [
+   "Schalldaempfer_Oelfilter",
+   "Schlitten",
+   "anbau"
+  ],
+  "m19_bhsupp": [
+   "Schalldaempfer_SmokeStack",
+   "Schlitten",
+   "anbau"
+  ],
+  "Clip": [
+   "Magazinschacht",
+   null,
+   "magazin"
+  ],
+  "m19_mag": [
+   "Magazin",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "m19_mag_ext": [
+   "Magazin_Verlaengert",
+   "Magazinschacht",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Magazinschacht": [
+   0.0,
+   0.0305,
+   -0.0637
+  ]
+ },
+ "anbau": {
+  "Rahmen_Schwarz": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Rahmen_Silber": {
+   "platz": "farbe",
+   "hinweis": "mit Schlitten_Silber zusammen (modM1911SkinSilver)"
+  },
+  "Schlitten_Schwarz": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Schlitten_Silber": {
+   "platz": "farbe"
+  },
+  "Nachtvisier": {
+   "platz": "visier"
+  },
+  "Visier_DeltaPoint": {
+   "platz": "visier"
+  },
+  "Visier_Kobra": {
+   "platz": "visier",
+   "hinweis": "auf Montageschiene am Rahmen (steht still beim Schuss)"
+  },
+  "Visier_MicroT1": {
+   "platz": "visier",
+   "hinweis": "auf Montageschiene am Rahmen"
+  },
+  "Visier_Vortex": {
+   "platz": "visier",
+   "hinweis": "auf Montageschiene am Rahmen"
+  },
+  "Kompensator": {
+   "platz": "muendung"
+  },
+  "Kompensator_Schwer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_Verdeckt": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_Oelfilter": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_SmokeStack": {
+   "platz": "muendung"
+  },
+  "Magazin": {
+   "platz": "magazin",
+   "standard": true
+  },
+  "Magazin_Verlaengert": {
+   "platz": "magazin"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0,
+   0.05758,
+   0.13135
+  ],
+  "Muendung_Kompensator": [
+   0,
+   0.05758,
+   0.14936
+  ],
+  "Muendung_Kompensator_Schwer": [
+   0,
+   0.05758,
+   0.16452
+  ],
+  "Muendung_Schalldaempfer": [
+   0,
+   0.05758,
+   0.29651
+  ],
+  "Muendung_Schalldaempfer_Verdeckt": [
+   0,
+   0.05758,
+   0.26877
+  ],
+  "Muendung_Schalldaempfer_Oelfilter": [
+   0,
+   0.05758,
+   0.27592
+  ],
+  "Muendung_Schalldaempfer_SmokeStack": [
+   0,
+   0.05758,
+   0.34547
+  ],
+  "Visier_Korn": [
+   0,
+   0.07083,
+   0.12586
+  ],
+  "Visier_Kimme": [
+   0,
+   0.0715,
+   -0.075
+  ],
+  "Visier_DeltaPoint_Punkt": [
+   9e-05,
+   0.07998,
+   -0.02681
+  ],
+  "Visier_Kobra_Punkt": [
+   0.00013,
+   0.11855,
+   0.09101
+  ],
+  "Visier_MicroT1_Punkt": [
+   0.00018,
+   0.09022,
+   0.0385
+  ],
+  "Visier_Vortex_Punkt": [
+   0.00022,
+   0.09417,
+   0.02491
+  ],
+  "Abzug": [
+   0.00034,
+   0.0101,
+   -0.0132
+  ],
+  "Hand_L_Magazin": [
+   0.00015,
+   -0.09325,
+   -0.05792
+  ],
+  "Auswurf": [
+   0.011,
+   0.062,
+   0.03
+  ]
+ },
+ "geschaetzt": [
+  "Visier_Kimme",
+  "Auswurf"
+ ],
+ "clips": {
+  "datei": "Data/clips/de_clips.json",
+  "quelle": "Lords Pistolen_Kit de_clips.json (7DtD-Pistolen-Ableitung): ROT, nur Timing-Vorlage",
+  "skala": 0.769,
+  "weg": {
+   "Schlitten": [
+    "+",
+    0.035
+   ]
+  },
+  "knoten": {
+   "Handle/Slide": "Schlitten",
+   "Handle/Clip": "Magazinschacht",
+   "Handle/Trigger": "Abzugteil",
+   "Handle/Hammer": "Hahn"
+  },
+  "abbild": {
+   "MALFire": "schuss",
+   "MALReloadA": "nachladen_kurz",
+   "MALReloadB": "nachladen_lang",
+   "MALReloadFP": "nachladen_ego"
+  }
+ },
+ "ablaeufe": {
+  "schuss": {},
+  "nachladen_kurz": {
+   "hinweis": "Clip A der Vorlage (0,3 s)"
+  },
+  "nachladen_lang": {
+   "hinweis": "Clip B der Vorlage"
+  },
+  "nachladen_ego": {
+   "hinweis": "Ego-Fassung der Vorlage"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "nicht in der Vorlage; Izayo-USP45-Clips im Kit (glock21_izayo_clips.json) nur als Timing-Idee, ROT"
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "nicht in der Vorlage"
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "mods": {
+  "modM1911Night": {
+   "art": "visier_nacht",
+   "platz": "visier",
+   "knoten": [
+    "Nachtvisier"
+   ],
+   "wirkung": "Nachtvisier (gruene Leuchtpunkte), im Dunkeln besser zielen, etwas genauer"
+  },
+  "modM1911DeltaPoint": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_DeltaPoint"
+   ],
+   "wirkung": "DeltaPoint Pro auf dem Schlitten (Marker Visier_DeltaPoint_Punkt), genauer beim Zielen"
+  },
+  "modM1911Kobra": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Kobra"
+   ],
+   "wirkung": "Kobra-Reflexvisier auf Schiene (Marker Visier_Kobra_Punkt), genauer beim Zielen"
+  },
+  "modM1911MicroT1": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_MicroT1"
+   ],
+   "wirkung": "Aimpoint Micro T-1 auf Schiene (Marker Visier_MicroT1_Punkt), genauer beim Zielen"
+  },
+  "modM1911Vortex": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Vortex"
+   ],
+   "wirkung": "Vortex-Rotpunkt auf Schiene (Marker Visier_Vortex_Punkt), genauer beim Zielen"
+  },
+  "modM1911Comp": {
+   "art": "kompensator",
+   "platz": "muendung",
+   "knoten": [
+    "Kompensator"
+   ],
+   "wirkung": "Kompensator: 15 % weniger Hochschlag"
+  },
+  "modM1911HeavyComp": {
+   "art": "kompensator",
+   "platz": "muendung",
+   "knoten": [
+    "Kompensator_Schwer"
+   ],
+   "wirkung": "Schwerer Kompensator: 25 % weniger Hochschlag, minimal traeger"
+  },
+  "modM1911Suppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Langer Schalldaempfer (MK23-Stil): leiser, etwas weniger Schaden und Reichweite"
+  },
+  "modM1911SuppCovert": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_Verdeckt"
+   ],
+   "wirkung": "Verdeckter Schalldaempfer: leiser, etwas weniger Schaden und Reichweite"
+  },
+  "modM1911OilFilter": {
+   "art": "schalldaempfer_behelf",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_Oelfilter"
+   ],
+   "wirkung": "Behelfs-Schalldaempfer aus Oelfilter: leiser, weniger Schaden/Reichweite, deutlich traeger (passt zum Survival-Thema)"
+  },
+  "modM1911SuppSmokeStack": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_SmokeStack"
+   ],
+   "wirkung": "SmokeStack-Schalldaempfer: leiser, etwas weniger Schaden und Reichweite"
+  },
+  "modM1911MagExt": {
+   "art": "magazin_gross",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_Verlaengert"
+   ],
+   "wirkung": "Verlaengertes Magazin: +3 Patronen"
+  },
+  "modM1911SkinSilver": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Rahmen_Silber",
+    "Schlitten_Silber"
+   ],
+   "wirkung": "Rahmen und Schlitten Edelstahl, nur Optik"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Werte = Lords Original. Je Steckplatz ein Teil. Die Variante M1911 10mm (mit Lampe) ist hier nicht enthalten.",
+ "fremdmarken": "Fallout-Mod-Texturen koennen Hersteller-Gravuren tragen: privat ok, vor Weitergabe pruefen",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'Combined Arms' (M1911nv): ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod (Anbauteile z. T. aus 'HeavyReconPack'): ROT",
+  "animationen": "Vorlage aus Lords Kit (7DtD-Pistolen-Ableitung): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "mods_nur_konfig": true,
+ "leuchtkarten_verkleinern": {
+  "PI_GlowGreen": 0.0025
+ },
+ "skala": 0.8745,
+ "echtlaenge_m": 0.216,
+ "laenge_mod_m": 0.247,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8745), Bezug Colt M1911 Government (5-Zoll-Lauf): 216 mm; Lords Mod-Modell 247 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
+ "drei_mass": {
+  "variante": "Colt M1911 Government (.45 ACP) mit Mod-Teilen, Faktor 1,0 (nicht skaliert)",
+  "baugruppen": [
+   {
+    "name": "Grundgehäuse (Rahmen + Schlitten)",
+    "mass": "Länge",
+    "soll": 0.216,
+    "ist": 0.216,
+    "hinweis": "Government-Maß"
+   },
+   {
+    "name": "Lauf mit Kompensator-Ansatz (Mod)",
+    "mass": "Mündung bis Patronenlager (Näherung)",
+    "soll": 0.127,
+    "ist": 0.135,
+    "hinweis": "Mod-Teil: ragt 2–4 mm vor den Schlitten, daher +6,3 %; Maßstab-Wächter: nicht skalieren"
+   },
+   {
+    "name": "Griffstück mit Magazin, ohne Nachtvisier",
+    "mass": "Höhe",
+    "soll": 0.14,
+    "ist": 0.146,
+    "hinweis": "Griffschalen (Mod) dicker/länger; innerhalb 5 %"
+   },
+   {
+    "name": "Nachtvisier (Mod)",
+    "mass": "Höhe gesamt mit Nachtvisier",
+    "soll": 0.14,
+    "ist": 0.151,
+    "hinweis": "Mod-Teil, +7,9 % nur durch das höhere Visier"
+   },
+   {
+    "name": "Griffschalen (Mod)",
+    "mass": "Form",
+    "soll": null,
+    "ist": null,
+    "hinweis": "Mod-Teil, eigene Form, kein Originalmaß"
+   }
+  ]
+ }
+}

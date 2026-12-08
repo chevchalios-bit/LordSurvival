@@ -1,0 +1,106 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 4720,
+  "Laeufe": 6878,
+  "Patrone_Oben": 576,
+  "Patrone_Unten": 576,
+  "Oeffnungshebel": 432,
+  "Abzugteil": 152
+ },
+ "dreiecke_standard": 13334,
+ "dreiecke_alle": 13334,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Laeufe": [
+   -3e-05,
+   0.07062,
+   -0.51926
+  ],
+  "Patrone_Oben": [
+   0.0,
+   0.085,
+   -0.18193
+  ],
+  "Patrone_Unten": [
+   0.0,
+   0.0606,
+   -0.18193
+  ],
+  "Oeffnungshebel": [
+   -2e-05,
+   0.09039,
+   -0.10827
+  ],
+  "Abzugteil": [
+   0.0,
+   0.04198,
+   -0.09058
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   -0.0168,
+   0.0637,
+   -0.4084
+  ],
+  "Muendung_Unten": [
+   0.0168,
+   0.0637,
+   -0.4084
+  ],
+  "Ladeklappe": [
+   0.0,
+   0.0628,
+   -0.1813
+  ],
+  "Abzug": [
+   0.0,
+   0.03,
+   -0.1044
+  ],
+  "Hand_L": [
+   0.0,
+   0.02,
+   -0.3
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.1015,
+   -0.19
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.1051,
+   -0.89
+  ],
+  "Hand_R": [
+   -2e-05,
+   0.02456,
+   -0.05787
+  ],
+  "Auswurf": [
+   0.01882,
+   0.05369,
+   -0.10126
+  ]
+ },
+ "texturen": [
+  "s686_S686_Dulo_albedo.png",
+  "s686_S686_Dulo_orm.png",
+  "s686_S686_Dulo_normal_gl.png",
+  "s686_S686_Mech_albedo.png",
+  "s686_S686_Mech_orm.png",
+  "s686_S686_Mech_normal_gl.png",
+  "s686_S686_Brass_albedo.png",
+  "s686_S686_Brass_orm.png",
+  "s686_S686_Brass_normal_gl.png",
+  "s686_S686_Plastic_albedo.png",
+  "s686_S686_Plastic_orm.png",
+  "s686_S686_Plastic_normal_gl.png"
+ ],
+ "animationen": {}
+}

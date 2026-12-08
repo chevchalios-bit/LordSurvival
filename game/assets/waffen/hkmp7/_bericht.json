@@ -1,0 +1,83 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 27601,
+  "Magazin": 7645,
+  "Spannhebel": 692
+ },
+ "dreiecke_standard": 35938,
+ "dreiecke_alle": 35938,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Magazin": [
+   -0.0,
+   0.00885,
+   0.19894
+  ],
+  "Spannhebel": [
+   -0.0,
+   0.06015,
+   0.3051
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0,
+   0.0238,
+   -0.0273
+  ],
+  "Abzug": [
+   0.0,
+   -0.033,
+   0.152
+  ],
+  "Hand_L": [
+   0.0,
+   -0.06,
+   0.05
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.1065,
+   0.294
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.1066,
+   0.046
+  ],
+  "Hand_R": [
+   0.0,
+   -0.08639,
+   0.20677
+  ],
+  "Hand_L_Magazin": [
+   -0.00092,
+   -0.19172,
+   0.20983
+  ],
+  "Auswurf": [
+   0.01868,
+   0.05955,
+   0.34946
+  ]
+ },
+ "texturen": [
+  "hkmp7_HM7_mp7_body_albedo.png",
+  "hkmp7_HM7_mp7_body_orm.png",
+  "hkmp7_HM7_mp7_body_normal_gl.png",
+  "hkmp7_HM7_mp7_grip_albedo.png",
+  "hkmp7_HM7_mp7_grip_orm.png",
+  "hkmp7_HM7_mp7_grip_normal_gl.png",
+  "hkmp7_HM7_mp7_mag_albedo.png",
+  "hkmp7_HM7_mp7_mag_orm.png",
+  "hkmp7_HM7_mp7_mag_normal_gl.png",
+  "hkmp7_HM7_mp7_mag_m10_r30_albedo.png",
+  "hkmp7_HM7_mp7_mag_m10_r30_orm.png",
+  "hkmp7_HM7_mp7_mag_m10_r30_normal_gl.png"
+ ],
+ "animationen": {}
+}

@@ -1,0 +1,80 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 4601,
+  "Magazin": 661,
+  "Spannhebel": 92
+ },
+ "dreiecke_standard": 5354,
+ "dreiecke_alle": 5354,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Magazin": [
+   5e-05,
+   0.05269,
+   0.06882
+  ],
+  "Spannhebel": [
+   -0.00032,
+   0.09471,
+   -0.00474
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   -0.0003,
+   0.054,
+   -0.0605
+  ],
+  "Abzug": [
+   0.0,
+   0.0027,
+   0.164
+  ],
+  "Hand_L": [
+   0.0,
+   -0.06,
+   -0.02
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.1068,
+   0.22
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.105,
+   -0.06
+  ],
+  "Hand_R": [
+   -0.00034,
+   -0.03256,
+   0.21409
+  ],
+  "Hand_L_Magazin": [
+   0.00085,
+   -0.13513,
+   0.08888
+  ],
+  "Auswurf": [
+   0.0087,
+   0.0944,
+   -0.00474
+  ]
+ },
+ "texturen": [
+  "hksmg2_HS2_mp5a5_body_albedo.png",
+  "hksmg2_HS2_mp5a5_body_orm.png",
+  "hksmg2_HS2_mp5a5_body_normal_gl.png",
+  "hksmg2_HS2_smg2_body_albedo.png",
+  "hksmg2_HS2_smg2_body_orm.png",
+  "hksmg2_HS2_smg2_body_normal_gl.png",
+  "hksmg2_HS2_smg2_body_m10_r30_albedo.png",
+  "hksmg2_HS2_smg2_body_m10_r30_orm.png",
+  "hksmg2_HS2_smg2_body_m10_r30_normal_gl.png"
+ ],
+ "animationen": {}
+}

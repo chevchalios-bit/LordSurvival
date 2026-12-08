@@ -1,0 +1,242 @@
+{
+ "key": "pt9m",
+ "name": "PT-9M",
+ "kategorie": "Pistole",
+ "name_knoten": "PT9M",
+ "kit": "pt9m",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunHandgunT2PT9M",
+ "eigene_props_praefix": [
+  "Pt9m"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/Pistolen/pt9m.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus PT9M_Kit/Data/tex (Rest 4x4 RGBA32 verlustfrei aus dem Bundle); Werte aus zz_UL_LordWaffen/Config",
+ "knoten": {
+  "PT9M_pt9m_pt9mframe_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "PT9M_pt9m_pt9mframefix_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "PT9M_pt9m_pt9mslide_Mesh": [
+   "Schlitten",
+   "Gehaeuse",
+   "schlitten"
+  ],
+  "PT9M_pt9m_pt9mslidefix_Mesh": [
+   "Schlitten",
+   "Gehaeuse",
+   "schlitten"
+  ],
+  "PT9M_pt9m_pt9mtrig_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "PT9M_pt9m_pt9mmag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "PT9M_pt9m_pt9mframes2_Mesh": [
+   "Gehaeuse_Skin2",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "PT9M_pt9m_pt9mslides2_Mesh": [
+   "Schlitten_Skin2",
+   "Schlitten",
+   "anbau"
+  ],
+  "PT9M_pt9m_pt9mtrigs2_Mesh": [
+   "Abzug_Skin2",
+   "Abzugteil",
+   "anbau"
+  ],
+  "PT9M_pt9m_pt9mmags2_Mesh": [
+   "Magazin_Skin2",
+   "Magazin",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Gehaeuse_Skin2": {
+   "platz": "lackierung",
+   "hinweis": "ersetzt das Netz von Gehaeuse (ohne Leuchtpunkte/Decals)"
+  },
+  "Schlitten_Skin2": {
+   "platz": "lackierung",
+   "hinweis": "ersetzt das Netz von Schlitten (ohne Leuchtpunkte/Decals)"
+  },
+  "Abzug_Skin2": {
+   "platz": "lackierung",
+   "hinweis": "ersetzt Abzugteil"
+  },
+  "Magazin_Skin2": {
+   "platz": "lackierung",
+   "hinweis": "ersetzt Magazin"
+  }
+ },
+ "mods": {
+  "modPT9MSkin02": {
+   "art": "lackierung",
+   "platz": "lackierung",
+   "knoten": [
+    "Gehaeuse_Skin2",
+    "Schlitten_Skin2",
+    "Abzug_Skin2",
+    "Magazin_Skin2"
+   ],
+   "wirkung": "Kosmetik (Farbstoff-Platz): Skin 02, blendet die vier Grundnetze aus und die Skin-2-Netze ein; keine Wertaenderung"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0468,
+   0.17
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.069,
+   -0.06
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0737,
+   0.114
+  ],
+  "Visierpunkt_Rotpunkt": [
+   0.0,
+   0.0766,
+   -0.0442
+  ]
+ },
+ "geschaetzt": [
+  "Hand_R",
+  "Hand_L",
+  "Auswurf",
+  "Hand_L_Magazin",
+  "Abzug"
+ ],
+ "clips": {
+  "datei": "clips/kick.json",
+  "quelle": "Schlitten-Rueckstoss aus Lords Pt9mKickTime 0,12 s erzeugt, Weg aus Pt9mSlideBack; Izayo-Clips (ROT) nicht uebernommen",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Slide": "Schlitten"
+  },
+  "abbild": {
+   "Kick": "schuss"
+  },
+  "ohne_drehung": [
+   "Schlitten"
+  ]
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Schlitten zurueck und vor in 0,12 s; nach dem letzten Schuss bleibt der Schlitten hinten (Fanghebel, wie Lords Mod)"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Magazinwechsel (Marker Hand_L_Magazin); Vorlage in Lords Mod = Izayo-Clips (ROT), neu animieren"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Steckplaetze und Werte wie Lords Mod (je Platz ein Teil). Grundspiel-Anbauteile sind laut Lords Tags gesperrt (noVanLight, noSilencer, noReflex, noScopes, noVanMuzzleBrake, noVanBarrelExt, noVanMag).",
+ "hinweis_marker": "Muendungen aus Lords items.xml/item_modifiers.xml (<Praefix>Muzzle), Lampe aus dem Lampen-Mod. Hand_R, Hand_L, Auswurf, Visier_Kimme, Visier_Korn, Hand_L_Magazin, Abzug aus der Geometrie geschaetzt. Kimme/Korn aus dem Hoehenprofil des Schlittens; fest eingebautes Mini-Reflexvisier auf dem Schlitten (Leuchtpunkt + Glas im Netz Schlitten), Zielpunkt Marker Visierpunkt_Rotpunkt = Mitte des Leuchtpunkts.",
+ "fremdmarken": "keine bekannt (PT-9M = Bauart-Bezeichnung). Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Unity-Asset 'NZ PT-9M Pistol' laut Lords items.xml (Unity Asset Store, Lizenz erlaubt keine Weitergabe der Quelldateien) -> ROT, nur privat",
+  "texturen": "aus demselben Unity-Asset: ROT, nur privat",
+  "animationen": "Izayo-Clips der Mod (ROT) nicht uebernommen; Schlitten-Rueckstoss aus Lords Werten erzeugt",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)",
+  "sounds": "aus dem Fallout-4-Mod Combined Arms: ROT (nicht uebernommen)"
+ },
+ "materialwerte": {
+  "PT9M_Dot": {
+   "kind": "dot",
+   "color": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "metal": 0.0,
+   "gloss": 0.20000000298023224,
+   "emit": [
+    2.6,
+    0.15,
+    0.1
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  },
+  "PT9M_Glass": {
+   "kind": "glass",
+   "color": [
+    0.451,
+    0.549,
+    0.6,
+    0.1412
+   ],
+   "metal": 0.0,
+   "gloss": 0.949999988079071,
+   "emit": [
+    0,
+    0,
+    0
+   ],
+   "quelle": "Unity-Material der Mod (Einfarbig, 4x4-Textur x _Color, _Metallic/_Glossiness, _EmissionColor)"
+  }
+ },
+ "waffen_tag": "modsPT9M",
+ "vorschau_zusatz_eltern": {
+  "Gehaeuse_Skin2": [
+   "Schlitten_Skin2",
+   "Abzug_Skin2",
+   "Magazin_Skin2"
+  ],
+  "Schlitten_Skin2": [
+   "Gehaeuse_Skin2",
+   "Abzug_Skin2",
+   "Magazin_Skin2"
+  ],
+  "Abzug_Skin2": [
+   "Gehaeuse_Skin2",
+   "Schlitten_Skin2",
+   "Magazin_Skin2"
+  ],
+  "Magazin_Skin2": [
+   "Gehaeuse_Skin2",
+   "Schlitten_Skin2",
+   "Abzug_Skin2"
+  ]
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Sammelmaterialien (ein Atlas fuer Metall und Kunststoff) automatisch ueber Spec/Gloss, Holz ueber farbige Diffuse + graue Spec.",
+ "hinweis_skala": "Vorbild (NZ PT-9M) ohne gesichertes Echtmass, Lords Mod-Mass unveraendert",
+ "drei_mass": "Kein gesichertes Vorbild (NZ PT-9M, Fantasie-/Asset-Waffe): nicht skaliert, Lords Mod-Maß (L 264, H 168 mm). Bezugswerte = Herstellerangaben/Wikipedia-Infobox (in der Cloud nicht abrufbar, Proxy), bitte gegenprüfen. Lauf ist im Modell kein eigenes Netz (Gehäuse/Schlitten in einem Stück), daher nicht getrennt messbar."
+}

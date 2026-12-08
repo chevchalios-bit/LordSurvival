@@ -1,0 +1,95 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 10553,
+  "Schlitten": 6531,
+  "Abzugteil": 250,
+  "Hahn": 1024,
+  "Magazin": 2466
+ },
+ "dreiecke_standard": 20824,
+ "dreiecke_alle": 20824,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schlitten": [
+   0.0003,
+   0.04314,
+   -0.0209
+  ],
+  "Abzugteil": [
+   0.0,
+   0.02011,
+   0.01182
+  ],
+  "Hahn": [
+   0.0,
+   0.02334,
+   0.07363
+  ],
+  "Magazin": [
+   0.00024,
+   0.03451,
+   0.04994
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.00027,
+   0.03243,
+   -0.1152
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.06056,
+   0.06253
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.06091,
+   -0.1075
+  ],
+  "Hand_R": [
+   0.00048,
+   -0.01669,
+   0.0591
+  ],
+  "Hand_L": [
+   -0.0246,
+   -0.02386,
+   0.04836
+  ],
+  "Hand_L_Magazin": [
+   0.0003,
+   -0.07241,
+   0.04665
+  ],
+  "Auswurf": [
+   0.01024,
+   0.04707,
+   -0.01067
+  ]
+ },
+ "texturen": [
+  "starmodelb_SB_Frame_albedo.png",
+  "starmodelb_SB_Frame_orm.png",
+  "starmodelb_SB_Frame_normal_gl.png",
+  "starmodelb_SB_GripPad_albedo.png",
+  "starmodelb_SB_GripPad_orm.png",
+  "starmodelb_SB_GripPad_normal_gl.png",
+  "starmodelb_SB_HSSS_albedo.png",
+  "starmodelb_SB_HSSS_orm.png",
+  "starmodelb_SB_HSSS_normal_gl.png",
+  "starmodelb_SB_Slide_albedo.png",
+  "starmodelb_SB_Slide_orm.png",
+  "starmodelb_SB_Slide_normal_gl.png",
+  "starmodelb_SB_Mag_albedo.png",
+  "starmodelb_SB_Mag_orm.png",
+  "starmodelb_SB_Mag_normal_gl.png"
+ ],
+ "animationen": {
+  "schuss": 0.12
+ }
+}

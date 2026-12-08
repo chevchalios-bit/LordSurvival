@@ -1,0 +1,354 @@
+{
+ "key": "svd",
+ "name": "SVD Dragunov",
+ "kategorie": "Scharfschuetzengewehr",
+ "name_knoten": "SVD",
+ "kit": "SVD_Kit",
+ "parts_json": "Data/svd/parts.json",
+ "parts_dir": "Data/svd/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_SVD/Config",
+ "pack_json": "Data/pack.json",
+ "item": "gunRifleT3SVDDragunov",
+ "eigene_props_praefix": [
+  "Svd",
+  "SVD",
+  "Aussen"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords SVD_Kit (7DtD-Mod); Modell Sketchfab 'SVD Dragunov' (laut Lords items.xml; Urheber/Lizenz im Kit nicht vermerkt)",
+ "materialart": {
+  "SV_Glass": "glass"
+ },
+ "knoten": {
+  "svd_recv": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "svd_barrel": [
+   "Lauf",
+   "Gehaeuse",
+   "teil"
+  ],
+  "Trigger": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "svd_bolt": [
+   "Spannhebel_Teil",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "svd_hg": [
+   "Handschutz_Holz",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "svd_hg_poly": [
+   "Handschutz_Polymer",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "svd_stock": [
+   "Schaft_Holz",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "svd_stock_poly": [
+   "Schaft_Polymer",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "Clip": [
+   "Magazinschacht",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "svd_mag": [
+   "Magazin",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "svd_mag20": [
+   "Magazin_20",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "svd_mount": [
+   "Seitenmontage",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "svd_pso": [
+   "Zielfernrohr_PSO1",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "svd_rd": [
+   "Visier_Rotpunkt",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "svd_supp": [
+   "Schalldaempfer",
+   "Lauf",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Magazinschacht": [
+   0.0,
+   0.04172,
+   0.143
+  ],
+  "Lauf": [
+   -0.001,
+   0.04856,
+   0.2
+  ]
+ },
+ "anbau": {
+  "Handschutz_Holz": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Handschutz_Polymer": {
+   "platz": "farbe",
+   "hinweis": "Polymer-Satz (modSVDSkinPolymer) zusammen mit Schaft_Polymer"
+  },
+  "Schaft_Holz": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Schaft_Polymer": {
+   "platz": "farbe",
+   "hinweis": "Polymer-Satz (modSVDSkinPolymer)"
+  },
+  "Magazin": {
+   "platz": "magazin",
+   "standard": true,
+   "hinweis": "10 Schuss"
+  },
+  "Magazin_20": {
+   "platz": "magazin",
+   "hinweis": "20 Schuss"
+  },
+  "Seitenmontage": {
+   "platz": "montage",
+   "hinweis": "Seitenschienen-Montage links; wird mit PSO-1 oder Rotpunkt eingeblendet"
+  },
+  "Zielfernrohr_PSO1": {
+   "platz": "visier",
+   "hinweis": "braucht Seitenmontage"
+  },
+  "Visier_Rotpunkt": {
+   "platz": "visier",
+   "hinweis": "braucht Seitenmontage"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  }
+ },
+ "mods": {
+  "modSVDScopePSO1": {
+   "art": "zielfernrohr",
+   "platz": "visier",
+   "knoten": [
+    "Seitenmontage",
+    "Zielfernrohr_PSO1"
+   ],
+   "wirkung": "Zielfernrohr PSO-1 auf Seitenmontage: Streuung im Anschlag -30 %, Handhabung -6 %; Augpunkt Marker Zielfernrohr_PSO1_Punkt"
+  },
+  "modSVDRedDot": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Seitenmontage",
+    "Visier_Rotpunkt"
+   ],
+   "wirkung": "Rotpunktvisier auf Seitenmontage: Streuung im Anschlag -10 %; Marker Visier_Rotpunkt_Punkt"
+  },
+  "modSVDSuppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Schalldaempfer: leiser (gedaempfter Schuss-Ton svd_fire_s), Schaden -10 %, Reichweite -20 %, Handhabung -5 %; Marker Muendung_Schalldaempfer"
+  },
+  "modSVDMag20": {
+   "art": "magazin_gross",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_20"
+   ],
+   "wirkung": "20er-Magazin: +10 Schuss, Handhabung -5 %, Nachladen -6 %"
+  },
+  "modSVDSkinPolymer": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Handschutz_Polymer",
+    "Schaft_Polymer"
+   ],
+   "wirkung": "Polymer-Handschutz und -Schaft statt Holz, nur Optik"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   -0.001,
+   0.04856,
+   0.84579
+  ],
+  "Muendung_Schalldaempfer": [
+   -0.001,
+   0.04856,
+   1.03079
+  ],
+  "Visier_Korn": [
+   -0.001,
+   0.0906,
+   0.75254
+  ],
+  "Visier_Kimme": [
+   -0.001,
+   0.09089,
+   0.21341
+  ],
+  "Abzug": [
+   3e-05,
+   -0.0056,
+   -0.0051
+  ],
+  "Hand_L_Magazin": [
+   0.0,
+   -0.08765,
+   0.14307
+  ],
+  "Zielfernrohr_PSO1_Punkt": [
+   3e-05,
+   0.11483,
+   -0.09816
+  ],
+  "Visier_Rotpunkt_Punkt": [
+   -0.0159,
+   0.14177,
+   0.1035
+  ],
+  "Spannhebel": [
+   0.02787,
+   0.04963,
+   0.2032
+  ],
+  "Hand_L": [
+   0.0,
+   0.01665,
+   0.36164
+  ],
+  "Hand_R": [
+   0.0,
+   -0.045,
+   -0.06
+  ],
+  "Auswurf": [
+   0.021,
+   0.065,
+   0.15
+  ]
+ },
+ "geschaetzt": [
+  "Hand_R",
+  "Auswurf"
+ ],
+ "clips": {
+  "datei": "Data/clips/sn_clips.json",
+  "quelle": "7DtD-Grundspiel Scharfschuetzengewehr-Nachladen (TFP) aus Lords Kit: ROT, nur Timing-Vorlage (Lords Mod nutzt Izayo-SVD-Clips, ebenfalls ROT, nicht uebernommen)",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Clip": "Magazinschacht"
+  },
+  "abbild": {
+   "Reload": "nachladen"
+  }
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Lords SvdKick: Verschluss (Spannhebel_Teil) 0,06 m zurueck in 0,15 s"
+  },
+  "durchladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Lords SvdCharge 0,10/0,55 s; Spannhebel rechts (Marker Spannhebel) zurueckziehen und loslassen"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. PSO-1 und Rotpunkt sitzen auf der Seitenmontage (beide Mods blenden sie ein). Polymer-Satz ersetzt Holz-Handschutz und -Schaft. Lords Tags erlauben ausserdem Grundspiel-Seitenteile (Lampe/Laser), keine Fremdvisiere/-magazine.",
+ "hinweis_marker": "Muendung, Kimme, Korn, Abzug, Magazinboden, Augpunkt PSO-1, Rotpunkt, Spannhebelknopf, Handschutz aus Lords refs.json; Hand_R und Auswurf geschaetzt.",
+ "fremdmarken": "Keine Herstellerschriftzuege bekannt (PSO-1-Beschriftung moeglich). Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Sketchfab 'SVD Dragunov' (Urheber/Lizenz im Kit nicht vermerkt): ROT vorsorglich bis geklaert, nur privat",
+  "texturen": "aus demselben Paket: ROT vorsorglich",
+  "animationen": "7DtD-Grundspiel (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "oberflaeche": {
+  "SV_Poly": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
+ "skala": 1.0,
+ "echtlaenge_m": 1.225,
+ "laenge_mod_m": 1.225,
+ "hinweis_skala": "Echtmass geprueft: SWD: 1.225 mm; Lords Modell 1225 mm, nicht skaliert.",
+ "drei_mass": {
+  "variante": "SWD Dragunow (7,62×54R), Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Gesamt",
+    "mass": "Länge",
+    "soll": 1.225,
+    "ist": 1.225,
+    "hinweis": "Herstellerangabe 1225 mm"
+   },
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Magazin-Vorderkante (Näherung)",
+    "soll": 0.62,
+    "ist": 0.654,
+    "hinweis": "Angabe 620 mm; Näherung schließt Mündungsfeuerdämpfer ein (+5,5 % aus Messweg, nicht skaliert)"
+   },
+   {
+    "name": "Gehäuse mit Magazin",
+    "mass": "Höhe ohne Zielfernrohr",
+    "soll": null,
+    "ist": 0.182,
+    "hinweis": "keine Herstellerangabe ohne Optik"
+   }
+  ]
+ },
+ "vorschau_zusatz_eltern": {
+  "Zielfernrohr_PSO1": [
+   "Seitenmontage"
+  ],
+  "Visier_Rotpunkt": [
+   "Seitenmontage"
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "waffe": "mosin",
+ "einheit": "Sekunden",
+ "quelle": null,
+ "raum": "Godot: Meter, Y oben, Lauf -Z, Schlitten/Verschluss fahren +Z zurueck",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Repetierer: Kammerstengel hoch, zurueck, vor, runter"
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "spuren": {}
+}

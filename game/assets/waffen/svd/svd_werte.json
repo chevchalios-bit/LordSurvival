@@ -1,0 +1,569 @@
+{
+ "waffe": "svd",
+ "name": "SVD Dragunov",
+ "kategorie": "Scharfschuetzengewehr",
+ "quelle_item": "gunRifleT3SVDDragunov (SVD_Kit, items.xml)",
+ "munition": "ammo762mmBulletBall,ammo762mmBulletHP,ammo762mmBulletAP",
+ "originalwerte": {
+  "EntityDamage": {
+   "wert": 125.0,
+   "einheit": "Trefferpunkte je Treffer"
+  },
+  "RoundsPerMinute": {
+   "wert": 110.0,
+   "einheit": "Schuss/min"
+  },
+  "MagazineSize": {
+   "wert": 10.0,
+   "einheit": "Patronen"
+  },
+  "DegradationMax": {
+   "wert": 500.0,
+   "einheit": "Haltbarkeit (Punkte)"
+  },
+  "BlockDamage": {
+   "wert": 5.0,
+   "einheit": "Blockschaden je Treffer"
+  },
+  "MaxRange": {
+   "wert": 150.0,
+   "einheit": "Meter"
+  },
+  "DamageFalloffRange": {
+   "wert": 75.0,
+   "einheit": "Meter"
+  },
+  "BurstRoundCount": {
+   "wert": 1.0,
+   "einheit": "Schuss je Abzug"
+  },
+  "ReloadSpeedMultiplier": {
+   "wert": 1.0,
+   "einheit": "Faktor"
+  },
+  "WeaponHandling": {
+   "wert": 0.7,
+   "einheit": "Faktor"
+  },
+  "SpreadDegreesVertical": {
+   "wert": 6.0,
+   "einheit": "Grad"
+  },
+  "SpreadDegreesHorizontal": {
+   "wert": 6.0,
+   "einheit": "Grad"
+  },
+  "SpreadMultiplierAiming": {
+   "wert": 0.07,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierCrouching": {
+   "wert": 0.5,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierWalking": {
+   "wert": 1.5,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierRunning": {
+   "wert": 2.0,
+   "einheit": "Faktor"
+  },
+  "IncrementalSpreadMultiplier": {
+   "wert": 4.0,
+   "einheit": "Faktor je Schuss"
+  },
+  "KickDegreesVerticalMin": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "KickDegreesVerticalMax": {
+   "wert": 3.0,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMin": {
+   "wert": -0.25,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMax": {
+   "wert": 0.25,
+   "einheit": "Grad"
+  },
+  "DegradationPerUse": {
+   "wert": 1.0,
+   "einheit": "Punkte je Schuss"
+  }
+ },
+ "sonstiges": {
+  "EconomicValue": "3800",
+  "CarryWeight": "4.3",
+  "RepairTools": "ulmResourceAdvancedRepairKit",
+  "HoldType": "77"
+ },
+ "eigene_eigenschaften": {
+  "AussenFolger": "SvdAnker;SvdAnker3P;Magazine_GROUPgun;Clip=SvdClipZiel,svd_bolt=SvdBoltZiel",
+  "SvdMuzzle": "-0.0010,0.0486,0.8458",
+  "SvdKick": "svd_bolt,0.06,0.15",
+  "SvdCharge": "0.10,0.55",
+  "SvdSounds": "svd_boltback,svd_boltforward"
+ },
+ "zielen": {
+  "zoom_fov": "50"
+ },
+ "skaliert": 1.0,
+ "echtlaenge_m": 1.225,
+ "laenge_mod_m": 1.225,
+ "hinweis_skala": "Echtmass geprueft: SWD: 1.225 mm; Lords Modell 1225 mm, nicht skaliert.",
+ "rezepte": {
+  "gunRifleT3SVDDragunov": {
+   "zeit_s": 120.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunRifleT1HuntingRifleParts",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 18
+    },
+    {
+     "name": "resourceWood",
+     "anzahl": 6
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 20
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modSVDScopePSO1": {
+   "zeit_s": 50.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modSVDRedDot": {
+   "zeit_s": 50.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 3
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 3
+    }
+   ]
+  },
+  "modSVDSuppressor": {
+   "zeit_s": 50.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 10
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modSVDMag20": {
+   "zeit_s": 50.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 7
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 3
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modSVDSkinPolymer": {
+   "zeit_s": 50.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 15
+    },
+    {
+     "name": "resourcePaint",
+     "anzahl": 5
+    }
+   ]
+  }
+ },
+ "forschung": {
+  "station": "ulmStationResearch_3",
+  "voraussetzung": "gunRifleT3SniperRifle",
+  "zutaten": [
+   {
+    "name": "ulmResourceResearchGuns",
+    "anzahl": 450
+   },
+   {
+    "name": "gunRifleT1HuntingRifleParts",
+    "anzahl": 4
+   },
+   {
+    "name": "resourceForgedSteel",
+    "anzahl": 12
+   }
+  ],
+  "schaltet_frei": [
+   "gunRifleT3SVDDragunov",
+   "modSVDScopePSO1",
+   "modSVDRedDot",
+   "modSVDSuppressor",
+   "modSVDMag20",
+   "modSVDSkinPolymer"
+  ]
+ },
+ "steckplaetze_modell": {
+  "Handschutz_Holz": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Handschutz_Polymer": {
+   "platz": "farbe",
+   "hinweis": "Polymer-Satz (modSVDSkinPolymer) zusammen mit Schaft_Polymer"
+  },
+  "Schaft_Holz": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Schaft_Polymer": {
+   "platz": "farbe",
+   "hinweis": "Polymer-Satz (modSVDSkinPolymer)"
+  },
+  "Magazin": {
+   "platz": "magazin",
+   "standard": true,
+   "hinweis": "10 Schuss"
+  },
+  "Magazin_20": {
+   "platz": "magazin",
+   "hinweis": "20 Schuss"
+  },
+  "Seitenmontage": {
+   "platz": "montage",
+   "hinweis": "Seitenschienen-Montage links; wird mit PSO-1 oder Rotpunkt eingeblendet"
+  },
+  "Zielfernrohr_PSO1": {
+   "platz": "visier",
+   "hinweis": "braucht Seitenmontage"
+  },
+  "Visier_Rotpunkt": {
+   "platz": "visier",
+   "hinweis": "braucht Seitenmontage"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  }
+ },
+ "anbauteile": {
+  "modSVDScopePSO1": {
+   "art": "zielfernrohr",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Seitenmontage",
+    "Zielfernrohr_PSO1"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Zielfernrohr PSO-1 auf Seitenmontage: Streuung im Anschlag -30 %, Handhabung -6 %; Augpunkt Marker Zielfernrohr_PSO1_Punkt",
+   "gewicht_kg": 0.6,
+   "handelswert": 1400.0,
+   "eigenschaften": {
+    "SvdShow": "svd_mount,svd_pso"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.3,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Zoom_max_out": "14",
+    "Zoom_max_in": "14",
+    "Zoom_overlay": "@:Other/Items/Weapons/HUD/sniper_zoom_overlay.tga",
+    "SightsCameraOffset": "-0.0115,0.0092,0.1208",
+    "ScopeCameraOffset": "-0.0115,0.0092,0.1208",
+    "ScopeCameraRotation": "0,0,0"
+   },
+   "ausloeser": []
+  },
+  "modSVDRedDot": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Seitenmontage",
+    "Visier_Rotpunkt"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Rotpunktvisier auf Seitenmontage: Streuung im Anschlag -10 %; Marker Visier_Rotpunkt_Punkt",
+   "gewicht_kg": 0.4,
+   "handelswert": 550.0,
+   "eigenschaften": {
+    "SvdShow": "svd_mount,svd_rd"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Zoom_max_out": "45",
+    "Zoom_max_in": "45",
+    "Zoom_overlay": "",
+    "SightsCameraOffset": "-0.0268,-0.0208,0.1208",
+    "ScopeCameraOffset": "-0.0268,-0.0208,0.1208",
+    "ScopeCameraRotation": "0,0,0"
+   },
+   "ausloeser": []
+  },
+  "modSVDSuppressor": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Schalldaempfer"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Schalldaempfer: leiser (gedaempfter Schuss-Ton svd_fire_s), Schaden -10 %, Reichweite -20 %, Handhabung -5 %; Marker Muendung_Schalldaempfer",
+   "gewicht_kg": 0.7,
+   "handelswert": 900.0,
+   "eigenschaften": {
+    "SvdShow": "svd_supp",
+    "SvdMuzzle": "-0.0010,0.0486,1.0308"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "svd_fire_s",
+    "Sound_loop": "svd_fire_s",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modSVDMag20": {
+   "art": "magazin_gross",
+   "steckplatz": "magazin",
+   "xml_steckplatz": "magazine",
+   "modell_knoten": [
+    "Magazin_20"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "20er-Magazin: +10 Schuss, Handhabung -5 %, Nachladen -6 %",
+   "gewicht_kg": 0.3,
+   "handelswert": 500.0,
+   "eigenschaften": {
+    "SvdShow": "svd_mag20",
+    "SvdHide": "svd_mag"
+   },
+   "effekte": [
+    {
+     "name": "MagazineSize",
+     "operation": "base_add",
+     "wert": 10.0,
+     "einheit": "Patronen"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "ReloadSpeedMultiplier",
+     "operation": "perc_add",
+     "wert": -0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modSVDSkinPolymer": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Handschutz_Polymer",
+    "Schaft_Polymer"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Polymer-Handschutz und -Schaft statt Holz, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 350.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "SvdShow": "svd_hg_poly,svd_stock_poly",
+    "SvdHide": "svd_hg,svd_stock"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  }
+ },
+ "grundspiel_anpassungen": {
+  "modGunLaserSight": {
+   "waffe_aendert": {
+    "SideOffset": "-0.0264,0.0491,0.4000",
+    "SideRotation": "0,0,-90",
+    "SideScale": "1,1,1"
+   },
+   "hinweis": null
+  },
+  "modGunFlashlight": {
+   "waffe_aendert": {
+    "SideOffset": "-0.0264,0.0491,0.4000",
+    "SideRotation": "0,0,-90",
+    "SideScale": "1,1,1"
+   },
+   "hinweis": null,
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "-0.0263,0.0481,0.5136",
+     "pos_godot": [
+      -0.0263,
+      0.0481,
+      -0.5136
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "-0.0263,0.0481,0.5136",
+     "active": "false",
+     "pos_godot": [
+      -0.0263,
+      0.0481,
+      -0.5136
+     ]
+    }
+   ]
+  }
+ },
+ "varianten": {},
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. PSO-1 und Rotpunkt sitzen auf der Seitenmontage (beide Mods blenden sie ein). Polymer-Satz ersetzt Holz-Handschutz und -Schaft. Lords Tags erlauben ausserdem Grundspiel-Seitenteile (Lampe/Laser), keine Fremdvisiere/-magazine.",
+ "hinweis_marker": "Muendung, Kimme, Korn, Abzug, Magazinboden, Augpunkt PSO-1, Rotpunkt, Spannhebelknopf, Handschutz aus Lords refs.json; Hand_R und Auswurf geschaetzt.",
+ "fremdmarken": "Keine Herstellerschriftzuege bekannt (PSO-1-Beschriftung moeglich). Vor Weitergabe pruefen.",
+ "lizenz": {
+  "modell": "Sketchfab 'SVD Dragunov' (Urheber/Lizenz im Kit nicht vermerkt): ROT vorsorglich bis geklaert, nur privat",
+  "texturen": "aus demselben Paket: ROT vorsorglich",
+  "animationen": "7DtD-Grundspiel (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ }
+}

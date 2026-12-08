@@ -1,0 +1,1038 @@
+{
+ "key": "p90",
+ "name": "FN P90",
+ "kategorie": "Maschinenpistole",
+ "name_knoten": "P90",
+ "kit": "P90_Kit",
+ "parts_json": "Data/p90/parts.json",
+ "parts_dir": "Data/p90/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_FNP90/Config",
+ "pack_json": "Data/pack.json",
+ "item": "gunHandgunT3FNP90",
+ "eigene_props_praefix": [
+  "P90"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords P90_Kit (7DtD-Mod); Modell, Texturen, Klaenge aus der Fallout-4-Mod 'Combined Arms Expansion Pack' (P90nv), laut Lords items.xml nur privat",
+ "knoten": {
+  "Handle": [
+   "Rahmen",
+   null,
+   "rahmen"
+  ],
+  "p90_body": [
+   "Gehaeuse_Standard",
+   "Rahmen",
+   "rahmen"
+  ],
+  "Trigger": [
+   "Abzugteil",
+   "Rahmen",
+   "abzug"
+  ],
+  "ChargeHandle": [
+   "Spannschieber",
+   "Rahmen",
+   "verschluss"
+  ],
+  "p90_mag": [
+   "Magazin",
+   "Rahmen",
+   "magazin"
+  ],
+  "p90_mag>P9Follow": [
+   "Zubringer",
+   "Magazin",
+   "teil"
+  ],
+  "p90_fh": [
+   "Muendungsfeuerdaempfer",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_irons": [
+   "Visier_Kimme_Korn",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_uh1": [
+   "Visier_UH1",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_pk06": [
+   "Visier_PK06",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_okp7": [
+   "Visier_OKP7",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_supp": [
+   "Schalldaempfer",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_supph": [
+   "Schalldaempfer_Schwer",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_hera": [
+   "Muendungsbremse_Hera",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_pws": [
+   "Muendungsbremse_PWS",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_cartouche": [
+   "Gehaeuse_Cartouche",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_olive": [
+   "Gehaeuse_Oliv",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_spray": [
+   "Gehaeuse_Spray",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_sweden": [
+   "Gehaeuse_Schweden",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_woodland": [
+   "Gehaeuse_Woodland",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_eventhorizon": [
+   "Gehaeuse_EventHorizon",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_hallowed": [
+   "Gehaeuse_Hallowed",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_snakehead": [
+   "Gehaeuse_SnakeHead",
+   "Rahmen",
+   "anbau"
+  ],
+  "p90_skin_uni": [
+   "Gehaeuse_Uni",
+   "Rahmen",
+   "anbau"
+  ],
+  "P9Rnd_00": [
+   "Patrone_00",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_01": [
+   "Patrone_01",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_02": [
+   "Patrone_02",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_03": [
+   "Patrone_03",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_04": [
+   "Patrone_04",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_05": [
+   "Patrone_05",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_06": [
+   "Patrone_06",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_07": [
+   "Patrone_07",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_08": [
+   "Patrone_08",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_09": [
+   "Patrone_09",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_10": [
+   "Patrone_10",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_11": [
+   "Patrone_11",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_12": [
+   "Patrone_12",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_13": [
+   "Patrone_13",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_14": [
+   "Patrone_14",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_15": [
+   "Patrone_15",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_16": [
+   "Patrone_16",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_17": [
+   "Patrone_17",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_18": [
+   "Patrone_18",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_19": [
+   "Patrone_19",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_20": [
+   "Patrone_20",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_21": [
+   "Patrone_21",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_22": [
+   "Patrone_22",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_23": [
+   "Patrone_23",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_24": [
+   "Patrone_24",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_25": [
+   "Patrone_25",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_26": [
+   "Patrone_26",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_27": [
+   "Patrone_27",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_28": [
+   "Patrone_28",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_29": [
+   "Patrone_29",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_30": [
+   "Patrone_30",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_31": [
+   "Patrone_31",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_32": [
+   "Patrone_32",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_33": [
+   "Patrone_33",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_34": [
+   "Patrone_34",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_35": [
+   "Patrone_35",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_36": [
+   "Patrone_36",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_37": [
+   "Patrone_37",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_38": [
+   "Patrone_38",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_39": [
+   "Patrone_39",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_40": [
+   "Patrone_40",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_41": [
+   "Patrone_41",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_42": [
+   "Patrone_42",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_43": [
+   "Patrone_43",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_44": [
+   "Patrone_44",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_45": [
+   "Patrone_45",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_46": [
+   "Patrone_46",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_47": [
+   "Patrone_47",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_48": [
+   "Patrone_48",
+   "Magazin",
+   "teil"
+  ],
+  "P9Rnd_49": [
+   "Patrone_49",
+   "Magazin",
+   "teil"
+  ]
+ },
+ "drehpunkt": {
+  "Magazin": [
+   7e-05,
+   0.0496,
+   -0.31118
+  ],
+  "Spannschieber": [
+   0.0,
+   0.016,
+   -0.11
+  ]
+ },
+ "anbau": {
+  "Gehaeuse_Standard": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Muendungsfeuerdaempfer": {
+   "platz": "muendung",
+   "standard": true,
+   "hinweis": "wird von jedem Muendungsteil ersetzt"
+  },
+  "Visier_Kimme_Korn": {
+   "platz": "visier",
+   "standard": true,
+   "hinweis": "Notvisier im Visiergehaeuse; wird ausgeblendet, wenn ein Visier eingebaut ist"
+  },
+  "Visier_UH1": {
+   "platz": "visier"
+  },
+  "Visier_PK06": {
+   "platz": "visier"
+  },
+  "Visier_OKP7": {
+   "platz": "visier"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_Schwer": {
+   "platz": "muendung"
+  },
+  "Muendungsbremse_Hera": {
+   "platz": "muendung"
+  },
+  "Muendungsbremse_PWS": {
+   "platz": "muendung"
+  },
+  "Gehaeuse_Cartouche": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Oliv": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Spray": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Schweden": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Woodland": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_EventHorizon": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Hallowed": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_SnakeHead": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Uni": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.02019,
+   0.02034
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0,
+   0.02019,
+   0.23541
+  ],
+  "Muendung_Schalldaempfer_Schwer": [
+   0.0,
+   0.02019,
+   0.32707
+  ],
+  "Muendung_Hera": [
+   0.0,
+   0.02019,
+   0.08712
+  ],
+  "Muendung_PWS": [
+   0.0,
+   0.02019,
+   0.07554
+  ],
+  "Visier_UH1_Punkt": [
+   3e-05,
+   0.14257,
+   -0.08352
+  ],
+  "Visier_PK06_Punkt": [
+   -8e-05,
+   0.12528,
+   -0.1359
+  ],
+  "Visier_OKP7_Punkt": [
+   -0.0019,
+   0.12197,
+   -0.08286
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.1328,
+   -0.06134
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.1326,
+   -0.183
+  ],
+  "Abzug": [
+   -0.00012,
+   -0.00944,
+   -0.14528
+  ],
+  "Hand_L_Magazin": [
+   7e-05,
+   0.0593,
+   -0.20857
+  ],
+  "Seite_Anbau": [
+   -0.045,
+   0.0705,
+   -0.125
+  ],
+  "Lichtpunkt_Seite": [
+   -0.0449,
+   0.0695,
+   -0.0114
+  ]
+ },
+ "geschaetzt": [
+  "Visier_Kimme"
+ ],
+ "handschutz_z": [
+  -0.17,
+  -0.06
+ ],
+ "clips": {
+  "datei": "Data/clips/smg_clips.json",
+  "quelle": "7DtD-Grundspiel SMG-Nachladen (TFP), aus Lords Kit: ROT, nur Timing-Vorlage",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Bolt": "Spannschieber",
+   "Handle/Clip": "Magazin"
+  },
+  "abbild": {
+   "Reload": "nachladen"
+  },
+  "ohne_drehung": [
+   "Spannschieber",
+   "Magazin"
+  ]
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "hinweis": "Vorlage Vanilla-SMG (TFP). Echte P90: Magazin liegt oben, wird hinten angehoben und nach hinten oben entnommen; Lords Mod hat dafuer eigene Arme/IK (P90Arms.cs, P90ReloadData.cs, nicht uebernommen)"
+  },
+  "durchladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Spannschieber unten seitlich (beidseitig) nach hinten"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. 16 eigene Anbauteile (3 Visiere, 4 Muendungsteile, 9 Lackierungen) mit Lords Werten. Dazu Grundspiel-Laser und -Lampe links am Visiergehaeuse (Marker Seite_Anbau, Licht ab Lichtpunkt_Seite, liegend -90 Grad). Grundspiel-Muendungsbremse, Laufverlaengerung, Magazin und Schaft sind gesperrt.",
+ "hinweis_marker": "Muendung_* je Muendungsteil (Lords P90Muzzle). Visier_*_Punkt = Leuchtpunkt. Kimme geschaetzt (Ring hinten im Visiergehaeuse).",
+ "fremdmarken": "FN-Herstellermarke moeglich; Modell aus Fallout-4-Mod. Privat ok, vor Weitergabe ersetzen.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'Combined Arms Expansion Pack' (P90nv): ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "7DtD-Grundspiel SMG (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "mods": {
+  "modP90SightUH1": {
+   "art": "visier_holo",
+   "platz": "visier",
+   "knoten": [
+    "Visier_UH1"
+   ],
+   "wirkung": "Holosun-UH1-Holovisier, Notvisier aus, genauer beim Zielen (Marker Visier_UH1_Punkt)"
+  },
+  "modP90SightPK06": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_PK06"
+   ],
+   "wirkung": "PK-06-Rotpunkt, Notvisier aus (Marker Visier_PK06_Punkt)"
+  },
+  "modP90SightOKP7": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_OKP7"
+   ],
+   "wirkung": "OKP-7-Rotpunkt, Notvisier aus (Marker Visier_OKP7_Punkt)"
+  },
+  "modP90Suppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Schalldaempfer: leiser (eigene gedaempfte Schussklaenge p90_fire_s_*), weniger Schaden ohne Perk, kuerzere Reichweite (Marker Muendung_Schalldaempfer)"
+  },
+  "modP90SuppressorHeavy": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_Schwer"
+   ],
+   "wirkung": "Schwerer Schalldaempfer mit DTK-2: leiser, weniger Rueckstoss, etwas traeger (Marker Muendung_Schalldaempfer_Schwer)"
+  },
+  "modP90BrakeHera": {
+   "art": "muendungsbremse",
+   "platz": "muendung",
+   "knoten": [
+    "Muendungsbremse_Hera"
+   ],
+   "wirkung": "Muendungsbremse: weniger senkrechter Rueckstoss (Marker Muendung_Hera)"
+  },
+  "modP90BrakePWS": {
+   "art": "muendungsbremse",
+   "platz": "muendung",
+   "knoten": [
+    "Muendungsbremse_PWS"
+   ],
+   "wirkung": "Muendungsbremse: weniger Rueckstoss senkrecht und seitlich (Marker Muendung_PWS)"
+  },
+  "modP90SkinCartouche": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Cartouche"
+   ],
+   "wirkung": "Lackierung Cartouche, nur Optik"
+  },
+  "modP90SkinOlive": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Oliv"
+   ],
+   "wirkung": "Lackierung Oliv, nur Optik"
+  },
+  "modP90SkinSpray": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Spray"
+   ],
+   "wirkung": "Lackierung Spray, nur Optik"
+  },
+  "modP90SkinSweden": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Schweden"
+   ],
+   "wirkung": "Lackierung Schweden, nur Optik"
+  },
+  "modP90SkinWoodland": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Woodland"
+   ],
+   "wirkung": "Lackierung Woodland, nur Optik"
+  },
+  "modP90SkinEventHorizon": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_EventHorizon"
+   ],
+   "wirkung": "Lackierung EventHorizon, nur Optik"
+  },
+  "modP90SkinHallowed": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Hallowed"
+   ],
+   "wirkung": "Lackierung Hallowed, nur Optik"
+  },
+  "modP90SkinSnakeHead": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_SnakeHead"
+   ],
+   "wirkung": "Lackierung SnakeHead, nur Optik"
+  },
+  "modP90SkinUni": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Gehaeuse_Uni"
+   ],
+   "wirkung": "Lackierung Uni, nur Optik"
+  },
+  "modGunLaserSight": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Grundspiel-Laser links am Visiergehaeuse (Marker Seite_Anbau, liegend)"
+  },
+  "modGunFlashlight": {
+   "art": "lampe",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Grundspiel-Lampe links am Visiergehaeuse, Licht ab Marker Lichtpunkt_Seite"
+  }
+ },
+ "zusatz_teile": [
+  {
+   "file": "bundle_P9Rnd_00.obj",
+   "node": "P9Rnd_00",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_01.obj",
+   "node": "P9Rnd_01",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_02.obj",
+   "node": "P9Rnd_02",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_03.obj",
+   "node": "P9Rnd_03",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_04.obj",
+   "node": "P9Rnd_04",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_05.obj",
+   "node": "P9Rnd_05",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_06.obj",
+   "node": "P9Rnd_06",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_07.obj",
+   "node": "P9Rnd_07",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_08.obj",
+   "node": "P9Rnd_08",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_09.obj",
+   "node": "P9Rnd_09",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_10.obj",
+   "node": "P9Rnd_10",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_11.obj",
+   "node": "P9Rnd_11",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_12.obj",
+   "node": "P9Rnd_12",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_13.obj",
+   "node": "P9Rnd_13",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_14.obj",
+   "node": "P9Rnd_14",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_15.obj",
+   "node": "P9Rnd_15",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_16.obj",
+   "node": "P9Rnd_16",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_17.obj",
+   "node": "P9Rnd_17",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_18.obj",
+   "node": "P9Rnd_18",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_19.obj",
+   "node": "P9Rnd_19",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_20.obj",
+   "node": "P9Rnd_20",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_21.obj",
+   "node": "P9Rnd_21",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_22.obj",
+   "node": "P9Rnd_22",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_23.obj",
+   "node": "P9Rnd_23",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_24.obj",
+   "node": "P9Rnd_24",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_25.obj",
+   "node": "P9Rnd_25",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_26.obj",
+   "node": "P9Rnd_26",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_27.obj",
+   "node": "P9Rnd_27",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_28.obj",
+   "node": "P9Rnd_28",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_29.obj",
+   "node": "P9Rnd_29",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_30.obj",
+   "node": "P9Rnd_30",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_31.obj",
+   "node": "P9Rnd_31",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_32.obj",
+   "node": "P9Rnd_32",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_33.obj",
+   "node": "P9Rnd_33",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_34.obj",
+   "node": "P9Rnd_34",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_35.obj",
+   "node": "P9Rnd_35",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_36.obj",
+   "node": "P9Rnd_36",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_37.obj",
+   "node": "P9Rnd_37",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_38.obj",
+   "node": "P9Rnd_38",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_39.obj",
+   "node": "P9Rnd_39",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_40.obj",
+   "node": "P9Rnd_40",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_41.obj",
+   "node": "P9Rnd_41",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_42.obj",
+   "node": "P9Rnd_42",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_43.obj",
+   "node": "P9Rnd_43",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_44.obj",
+   "node": "P9Rnd_44",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_45.obj",
+   "node": "P9Rnd_45",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_46.obj",
+   "node": "P9Rnd_46",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_47.obj",
+   "node": "P9Rnd_47",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_48.obj",
+   "node": "P9Rnd_48",
+   "material": "P9_Rnd"
+  },
+  {
+   "file": "bundle_P9Rnd_49.obj",
+   "node": "P9Rnd_49",
+   "material": "P9_Rnd"
+  }
+ ],
+ "hinweis_abgleich": "6.12. Abgleich mit Lords fertiger Mod (p90.unity3d): dort sitzen 50 einzelne Patronen im durchsichtigen Magazin (P9Rnd_00..49, je 406 Dreiecke), im Kit fehlten sie -> aus dem Bundle uebernommen als Patrone_00..49 unter dem Magazin (einzeln ausblendbar fuer den Fuellstand).",
+ "oberflaeche": {
+  "P9_Body*": "kunststoff",
+  "P9_Mag*": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
+ "skala": 0.9671,
+ "echtlaenge_m": 0.5,
+ "laenge_mod_m": 0.517,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9671), Bezug FN P90: 500 mm; Lords Mod-Modell 517 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
+ "drei_mass": {
+  "variante": "FN P90 (5,7×28), Faktor 0,9671",
+  "baugruppen": [
+   {
+    "name": "Gesamt",
+    "mass": "Länge",
+    "soll": 0.5,
+    "ist": 0.5,
+    "hinweis": "FN-Angabe 500 mm"
+   },
+   {
+    "name": "Gehäuse",
+    "mass": "Höhe",
+    "soll": 0.21,
+    "ist": 0.211,
+    "hinweis": "FN-Angabe 210 mm"
+   },
+   {
+    "name": "Gehäuse",
+    "mass": "Breite",
+    "soll": 0.055,
+    "ist": 0.052,
+    "hinweis": "FN-Angabe 55 mm; Lauf (263 mm) außen nicht messbar (Magazin liegt oben, Lauf im Gehäuse)"
+   }
+  ]
+ }
+}

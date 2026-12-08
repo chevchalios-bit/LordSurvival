@@ -1,0 +1,372 @@
+{
+ "key": "glock21",
+ "name": "Glock 21",
+ "kategorie": "Pistole",
+ "name_knoten": "Glock21",
+ "kit": "Glock21_Kit",
+ "parts_json": "Data/glk/parts.json",
+ "parts_dir": "Data/glk/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_Glock21/Config",
+ "pack_json": "Data/pack.json",
+ "item": "gunHandgunT2Glock21",
+ "eigene_props_praefix": [
+  "Glk"
+ ],
+ "max_textur": 4096,
+ "bildformat": "png",
+ "quelle": "Lords Glock21_Kit (7DtD-Mod); Modell laut Lords items.xml: Sketchfab 'Glock 21 custom' (Urheber/Lizenz noch nicht geklaert)",
+ "materialart": {
+  "GL_Glass": "glass"
+ },
+ "knoten": {
+  "glk_frame_parts": [
+   "Rahmen",
+   null,
+   "rahmen"
+  ],
+  "glk_frame": [
+   "Griffstueck_Schwarz",
+   "Rahmen",
+   "rahmen"
+  ],
+  "glk_skin_fde_f": [
+   "Griffstueck_FDE",
+   "Rahmen",
+   "anbau"
+  ],
+  "glk_skin_od_f": [
+   "Griffstueck_Oliv",
+   "Rahmen",
+   "anbau"
+  ],
+  "Trigger": [
+   "Abzugteil",
+   "Rahmen",
+   "abzug"
+  ],
+  "Slide": [
+   "Schlitten",
+   null,
+   "schlitten"
+  ],
+  "glk_slide": [
+   "Schlitten_Schwarz",
+   "Schlitten",
+   "anbau"
+  ],
+  "glk_skin_silver_s": [
+   "Schlitten_Edelstahl",
+   "Schlitten",
+   "anbau"
+  ],
+  "glk_slide_parts": [
+   "Schlitten_Teile",
+   "Schlitten",
+   "teil"
+  ],
+  "glk_night": [
+   "Nachtvisier",
+   "Schlitten",
+   "anbau"
+  ],
+  "glk_delta": [
+   "Visier_DeltaPoint",
+   "Schlitten",
+   "anbau"
+  ],
+  "glk_supp": [
+   "Schalldaempfer",
+   "Schlitten",
+   "anbau"
+  ],
+  "glk_bhsupp": [
+   "Schalldaempfer_SmokeStack",
+   "Schlitten",
+   "anbau"
+  ],
+  "Clip": [
+   "Magazinschacht",
+   null,
+   "magazin"
+  ],
+  "glk_mag": [
+   "Magazin",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "glk_mag_ext": [
+   "Magazin_Verlaengert",
+   "Magazinschacht",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Magazinschacht": [
+   0.0,
+   0.02826,
+   -0.0687
+  ]
+ },
+ "anbau": {
+  "Griffstueck_Schwarz": {
+   "platz": "farbe_rahmen",
+   "standard": true
+  },
+  "Griffstueck_FDE": {
+   "platz": "farbe_rahmen",
+   "hinweis": "ersetzt Griffstueck_Schwarz"
+  },
+  "Griffstueck_Oliv": {
+   "platz": "farbe_rahmen",
+   "hinweis": "ersetzt Griffstueck_Schwarz"
+  },
+  "Schlitten_Schwarz": {
+   "platz": "farbe_schlitten",
+   "standard": true
+  },
+  "Schlitten_Edelstahl": {
+   "platz": "farbe_schlitten",
+   "hinweis": "ersetzt Schlitten_Schwarz"
+  },
+  "Nachtvisier": {
+   "platz": "visier",
+   "hinweis": "Leuchtpunkte auf Kimme und Korn, Visier bleibt sonst gleich"
+  },
+  "Visier_DeltaPoint": {
+   "platz": "visier"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_SmokeStack": {
+   "platz": "muendung"
+  },
+  "Magazin": {
+   "platz": "magazin",
+   "standard": true
+  },
+  "Magazin_Verlaengert": {
+   "platz": "magazin"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0003,
+   0.05221,
+   0.10984
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0003,
+   0.05221,
+   0.28515
+  ],
+  "Muendung_Schalldaempfer_SmokeStack": [
+   0.0003,
+   0.05221,
+   0.33585
+  ],
+  "Visier_Kimme": [
+   0.0003,
+   0.07007,
+   -0.08461
+  ],
+  "Visier_Korn": [
+   0.0003,
+   0.0684,
+   0.0943
+  ],
+  "Visier_DeltaPoint_Punkt": [
+   0.00013,
+   0.07331,
+   -0.04515
+  ],
+  "Abzug": [
+   0.00034,
+   0.0101,
+   -0.0132
+  ],
+  "Schiene_Unten": [
+   0.0,
+   0.0258,
+   0.075
+  ],
+  "Hand_L_Magazin": [
+   0.0,
+   -0.0888,
+   -0.1074
+  ],
+  "Auswurf": [
+   0.015,
+   0.062,
+   0.03
+  ]
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L_Magazin"
+ ],
+ "clips": {
+  "datei": "Data/clips/de_clips.json",
+  "quelle": "Lords Glock21_Kit de_clips.json (wie Malorian, vermutlich aus 7DtD-Grundspiel-Pistolen abgeleitet): ROT, nur Timing-Vorlage",
+  "skala": 0.769,
+  "weg": {
+   "Schlitten": [
+    "+",
+    0.04
+   ]
+  },
+  "knoten": {
+   "Handle/Slide": "Schlitten",
+   "Handle/Clip": "Magazinschacht",
+   "Handle/Trigger": "Abzugteil"
+  },
+  "abbild": {
+   "MALFire": "schuss",
+   "MALReloadA": "nachladen_kurz",
+   "MALReloadB": "nachladen_lang",
+   "MALReloadFP": "nachladen_ego"
+  }
+ },
+ "ablaeufe": {
+  "schuss": {},
+  "nachladen_kurz": {
+   "hinweis": "Clip A der Vorlage (0,3 s)"
+  },
+  "nachladen_lang": {
+   "hinweis": "Clip B der Vorlage"
+  },
+  "nachladen_ego": {
+   "hinweis": "Ego-Fassung der Vorlage"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "nicht in der Vorlage; Izayo-USP45-Clips im Kit (glock21_izayo_clips.json) nur als Timing-Idee, ROT"
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "nicht in der Vorlage"
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "mods": {
+  "modGlock21Night": {
+   "art": "visier_nacht",
+   "platz": "visier",
+   "knoten": [
+    "Nachtvisier"
+   ],
+   "wirkung": "Tritium-Nachtvisier: gruen leuchtende Punkte auf Kimme und Korn, im Dunkeln besser zielen, etwas genauer"
+  },
+  "modGlock21DeltaPoint": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_DeltaPoint"
+   ],
+   "wirkung": "Leupold DeltaPoint Pro Rotpunkt auf dem Schlitten (Marker Visier_DeltaPoint_Punkt), genauer beim Zielen; faehrt mit dem Schlitten"
+  },
+  "modGlock21Suppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Osprey-Schalldaempfer: leiser (eigener gedaempfter Klang), etwas weniger Schaden und Reichweite (Marker Muendung_Schalldaempfer)"
+  },
+  "modGlock21SuppSmokeStack": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_SmokeStack"
+   ],
+   "wirkung": "Langer SmokeStack-Schalldaempfer: leiser, weniger Schaden/Reichweite, etwas traeger (Marker Muendung_Schalldaempfer_SmokeStack)"
+  },
+  "modGlock21MagExt": {
+   "art": "magazin_gross",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_Verlaengert"
+   ],
+   "wirkung": "Verlaengertes Magazin: +13 Patronen (26 statt 13), etwas traeger, langsamer nachladen"
+  },
+  "modGlock21SkinFDE": {
+   "art": "farbe",
+   "platz": "farbe_rahmen",
+   "knoten": [
+    "Griffstueck_FDE"
+   ],
+   "wirkung": "Rahmen sandfarben (FDE), nur Optik"
+  },
+  "modGlock21SkinOD": {
+   "art": "farbe",
+   "platz": "farbe_rahmen",
+   "knoten": [
+    "Griffstueck_Oliv"
+   ],
+   "wirkung": "Rahmen olivgruen, nur Optik"
+  },
+  "modGlock21SkinSilver": {
+   "art": "farbe",
+   "platz": "farbe_schlitten",
+   "knoten": [
+    "Schlitten_Edelstahl"
+   ],
+   "wirkung": "Schlitten Edelstahl, nur Optik"
+  },
+  "modGunLaserSight": {
+   "wirkung": "Normaler Laser (Grundspiel-Anbauteil) unter dem Rahmen vor dem Abzugsbuegel (Marker Schiene_Unten), kein eigenes Modell im Kit"
+  },
+  "modGunFlashlight": {
+   "wirkung": "Normale Waffenlampe (Grundspiel-Anbauteil) unter dem Rahmen (Marker Schiene_Unten), Lichtkegel vorn, kein eigenes Modell im Kit"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Werte = Lords Original. Je Steckplatz ein Teil. Laser/Lampe sind Grundspiel-Teile ohne eigenes Modell (Platz Marker Schiene_Unten).",
+ "lizenz": {
+  "modell": "Sketchfab 'Glock 21 custom' laut Lords items.xml; Urheber und Lizenz nicht im Kit vermerkt -> vorsorglich ROT bis geklaert",
+  "texturen": "aus demselben Modell: vorsorglich ROT",
+  "animationen": "Vorlage aus Lords Kit (7DtD-Pistolen-Ableitung): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "fremdmarken": "Rahmen/Schlitten koennen Glock-Schriftzug tragen (Herstellermarke): privat ok, vor Weitergabe pruefen/entfernen",
+ "oberflaeche": {
+  "GL_Frame*": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
+ "skala": 0.8927,
+ "echtlaenge_m": 0.208,
+ "laenge_mod_m": 0.233,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.8927), Bezug Glock 21: 208 mm Gesamtlaenge; Lords Mod-Modell 233 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
+ "drei_mass": {
+  "variante": "Glock 21 (.45 ACP), Faktor 0,8927",
+  "baugruppen": [
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Patronenlager (Näherung)",
+    "soll": 0.117,
+    "ist": 0.12,
+    "hinweis": "Glock-Herstellerangabe 117 mm"
+   },
+   {
+    "name": "Gesamt",
+    "mass": "Länge",
+    "soll": 0.205,
+    "ist": 0.208,
+    "hinweis": "Ist aus dem Modell (Standardausstattung)"
+   },
+   {
+    "name": "Griffstück mit Magazin",
+    "mass": "Höhe",
+    "soll": 0.139,
+    "ist": 0.142,
+    "hinweis": "Ist aus dem Modell (Standardausstattung)"
+   }
+  ]
+ }
+}

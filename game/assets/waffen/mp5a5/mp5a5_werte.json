@@ -1,0 +1,179 @@
+{
+ "waffe": "mp5a5",
+ "name": "HK MP5A5",
+ "kategorie": "Maschinenpistole",
+ "quelle_item": "gunHandgunT3HkMP5A5 (HkMP5A5_Kit, items.xml)",
+ "munition": "ammo9mmBulletBall,ammo9mmBulletHP,ammo9mmBulletAP",
+ "originalwerte": {
+  "EntityDamage": {
+   "wert": 26.0,
+   "einheit": "Trefferpunkte je Treffer"
+  },
+  "RoundsPerMinute": {
+   "wert": 800.0,
+   "einheit": "Schuss/min"
+  },
+  "MagazineSize": {
+   "wert": 30.0,
+   "einheit": "Patronen"
+  },
+  "DegradationMax": {
+   "wert": 700.0,
+   "einheit": "Haltbarkeit (Punkte)"
+  },
+  "BlockDamage": {
+   "wert": 1.0,
+   "einheit": "Blockschaden je Treffer"
+  },
+  "MaxRange": {
+   "wert": 65.0,
+   "einheit": "Meter"
+  },
+  "DamageFalloffRange": {
+   "wert": 30.0,
+   "einheit": "Meter"
+  },
+  "BurstRoundCount": {
+   "wert": 1000.0,
+   "einheit": "Schuss je Abzug"
+  },
+  "ReloadSpeedMultiplier": {
+   "wert": 1.0,
+   "einheit": "Faktor"
+  },
+  "WeaponHandling": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "SpreadDegreesVertical": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadDegreesHorizontal": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadMultiplierAiming": {
+   "wert": 0.35,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierCrouching": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierWalking": {
+   "wert": 1.5,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierRunning": {
+   "wert": 2.2,
+   "einheit": "Faktor"
+  },
+  "IncrementalSpreadMultiplier": {
+   "wert": 3.0,
+   "einheit": "Faktor je Schuss"
+  },
+  "KickDegreesVerticalMin": {
+   "wert": 0.4,
+   "einheit": "Grad"
+  },
+  "KickDegreesVerticalMax": {
+   "wert": 0.8,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMin": {
+   "wert": -0.4,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMax": {
+   "wert": 0.4,
+   "einheit": "Grad"
+  },
+  "DegradationPerUse": {
+   "wert": 1.0,
+   "einheit": "Punkte je Schuss"
+  }
+ },
+ "sonstiges": {
+  "EconomicValue": "2100",
+  "CarryWeight": "2.9",
+  "RepairTools": "resourceRepairKit",
+  "HoldType": "6"
+ },
+ "eigene_eigenschaften": {
+  "AussenFolger": "Ha5Anker;Ha5Anker3P;Magazinegroup;Action=Ha5ActionZiel,Clip=Ha5ClipZiel",
+  "Ha5Muzzle": "-0.0003,0.0558,0.1199",
+  "Ha5ChargeHand": "-0.0199,0.0895,0.0437"
+ },
+ "zielen": {
+  "zoom_fov": "55"
+ },
+ "skaliert": 1.0,
+ "echtlaenge_m": null,
+ "laenge_mod_m": null,
+ "hinweis_skala": "Bezug Lauf 225 mm: im Modell ca. 227 mm (Muendung bis Magazin-Oberkante vorn) -> nicht skaliert",
+ "rezepte": {
+  "gunHandgunT3HkMP5A5": {
+   "zeit_s": 90.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunHandgunT1PistolParts",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 14
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 20
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 8
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  }
+ },
+ "forschung": {
+  "station": "ulmStationResearch_3",
+  "voraussetzung": "researchSubMachineGuns",
+  "zutaten": [
+   {
+    "name": "ulmResourceResearchGuns",
+    "anzahl": 450
+   },
+   {
+    "name": "gunHandgunT1PistolParts",
+    "anzahl": 6
+   },
+   {
+    "name": "resourceForgedSteel",
+    "anzahl": 14
+   }
+  ],
+  "schaltet_frei": []
+ },
+ "steckplaetze_modell": {},
+ "anbauteile": {},
+ "grundspiel_anpassungen": {},
+ "varianten": {},
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Lords MP5A5 hat keine eigenen Anbauteile; erlaubt sind laut Tags nur Grundspiel-Seitenteile (Lampe/Laser, Marker Seite_Anbau) und Lauf-Anbauteile ausser Schalldaempfer/Muendungsbremse/Laufverlaengerung; keine Visiere, kein Fremdmagazin, kein Schaft.",
+ "hinweis_marker": "Kimme = Mitte Lochkimme (Trommel hinten), Korn = Ringkorn vorn, beide aus der Geometrie geschaetzt. Lords Zielwerte: ScopeCameraOffset 0.0007,-0.0125,0.0045, Neigung -2,4 Grad. Hand_L = Mitte des Vordergriffs (Lords Mod: linke Faust am Vordergriff).",
+ "fremdmarken": "Modell aus Cyberpunk-2077-Mod (Fremd-IP); HK-Beschriftung moeglich. Privat ok, vor Weitergabe ersetzen.",
+ "lizenz": {
+  "modell": "Cyberpunk-2077-Mod 'HK SMG PACK' (Nexus): ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "7DtD-Grundspiel SMG (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ }
+}

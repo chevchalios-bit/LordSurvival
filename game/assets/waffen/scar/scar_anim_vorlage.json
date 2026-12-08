@@ -1,0 +1,32 @@
+{
+ "waffe": "scar",
+ "einheit": "Sekunden",
+ "quelle": null,
+ "raum": "Godot: Meter, Y oben, Lauf -Z, Schlitten/Verschluss fahren +Z zurueck",
+ "ablaeufe": {
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Reload_time vom Grundspiel-Tactical-AR geerbt; Ladehebel schnappt beim Nachladen (ScrKick)"
+  },
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "ScrKick: Spanngriff je Schuss zurueck und vor"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "spuren": {}
+}

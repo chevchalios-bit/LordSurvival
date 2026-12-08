@@ -1,0 +1,375 @@
+{
+ "key": "scar",
+ "name": "FN SCAR-H",
+ "kategorie": "Sturmgewehr",
+ "name_knoten": "SCAR",
+ "kit": "scar",
+ "quelle_art": "bundle",
+ "quelle_bundle": "zz_UL_LordWaffen/Resources/Gewehre/scar.unity3d (Lords fertige Mod); Texturen verlustfrei aus SCAR_Kit/Data/tex",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunMGT2SCAR",
+ "waffen_tag": "modsSCAR",
+ "eigene_props_praefix": [
+  "Aussen",
+  "Scr"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (scar.unity3d); Modell Sketchfab 'fn-scar' (Lizenz laut items.xml 'nur privat')",
+ "materialart": {
+  "SC_Glass": "glass",
+  "SC_Dot": "dot"
+ },
+ "materialwerte": {
+  "SC_Glass": {
+   "kind": "glass",
+   "color": [
+    0.55,
+    0.62,
+    0.66,
+    0.18
+   ]
+  },
+  "SC_Dot": {
+   "kind": "dot",
+   "emit": [
+    1.0,
+    0.1,
+    0.06
+   ]
+  }
+ },
+ "oberflaeche": {
+  "SC_Grip": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Vordergriff Kunststoff, Rest automatisch.",
+ "knoten": {
+  "SCR_scr_scrrecv_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "SCR_scr_Trigger_Mesh": [
+   "Abzugteil",
+   "Gehaeuse",
+   "abzug"
+  ],
+  "SCR_scr_scrchk_Mesh": [
+   "Spanngriff",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "SCR_scr_scrmag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "SCR_scr_scrironup_Mesh": [
+   "Visier_Hochgeklappt",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SCR_scr_scrirondn_Mesh": [
+   "Visier_Abgeklappt",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SCR_scr_scrmaglong_Mesh": [
+   "Magazin_Lang",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SCR_scr_scrmzstd_Mesh": [
+   "Muendung_Standard",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SCR_scr_scrgrip_Mesh": [
+   "Vordergriff",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SCR_scr_screotech_Mesh": [
+   "Visier_EOTech",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SCR_scr_scrmzcomp_Mesh": [
+   "Kompensator",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SCR_scr_scrmzbrake_Mesh": [
+   "Muendungsbremse",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SCR_scr_scrmzsupp_Mesh": [
+   "Schalldaempfer",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Spanngriff": [
+   0.0,
+   0.0966,
+   -0.2093
+  ],
+  "Magazin": [
+   0.0,
+   0.0,
+   -0.0452
+  ]
+ },
+ "anbau": {
+  "Visier_Hochgeklappt": {
+   "platz": "kimme_korn",
+   "standard": true,
+   "hinweis": "Klappvisier hochgeklappt (Standard); mit EOTech abgeklappt"
+  },
+  "Visier_Abgeklappt": {
+   "platz": "kimme_korn",
+   "hinweis": "Klappvisier abgeklappt, erscheint mit modSCAREOTech"
+  },
+  "Magazin_Lang": {
+   "platz": "magazin",
+   "hinweis": "Langes Magazin (modSCARMagLong), ersetzt das Standardmagazin"
+  },
+  "Muendung_Standard": {
+   "platz": "muendung",
+   "standard": true,
+   "hinweis": "Serien-Feuerdaempfer"
+  },
+  "Vordergriff": {
+   "platz": "unten",
+   "hinweis": "Vordergriff (modSCARForegrip), linke Hand an Marker Hand_L_Vordergriff"
+  },
+  "Visier_EOTech": {
+   "platz": "oben",
+   "hinweis": "EOTech-Holosight (modSCAREOTech), klappt das Eisenvisier ab"
+  },
+  "Kompensator": {
+   "platz": "muendung",
+   "hinweis": "Kompensator (modSCARComp), ersetzt Feuerdaempfer"
+  },
+  "Muendungsbremse": {
+   "platz": "muendung",
+   "hinweis": "Muendungsbremse (modSCARBrake), ersetzt Feuerdaempfer"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung",
+   "hinweis": "Schalldaempfer (modSCARSuppressor), ersetzt Feuerdaempfer, Ton scr_fire_s_shot"
+  }
+ },
+ "mods": {
+  "modSCAREOTech": {
+   "art": "visier",
+   "platz": "oben",
+   "knoten": [
+    "Visier_EOTech",
+    "Visier_Abgeklappt"
+   ],
+   "wirkung": "ScrShow scr_eotech+scr_iron_dn, ScrHide scr_iron_up"
+  },
+  "modSCARForegrip": {
+   "art": "griff",
+   "platz": "unten",
+   "knoten": [
+    "Vordergriff"
+   ],
+   "wirkung": "Linke Hand an den Vordergriff (ScrGripPoint)"
+  },
+  "modSCARMagLong": {
+   "art": "magazin",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_Lang"
+   ],
+   "wirkung": "ersetzt scr_mag"
+  },
+  "modSCARComp": {
+   "art": "muendung",
+   "platz": "muendung",
+   "knoten": [
+    "Kompensator"
+   ],
+   "wirkung": "Muendung -> Marker Muendung_Kompensator"
+  },
+  "modSCARBrake": {
+   "art": "muendung",
+   "platz": "muendung",
+   "knoten": [
+    "Muendungsbremse"
+   ],
+   "wirkung": "Muendung -> Marker Muendung_Muendungsbremse"
+  },
+  "modSCARSuppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Muendung -> Marker Muendung_Schalldaempfer"
+  },
+  "modGunLaserSight": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Grundspiel-Laser (Tag sideAttachments); Lords Mod setzt keine eigene SideOffset -> Grundspiel-Lage, Marker fehlt"
+  },
+  "modGunFlashlight": {
+   "art": "lampe",
+   "platz": "seite",
+   "knoten": [],
+   "wirkung": "Grundspiel-Lampe (Tag sideAttachments); Grundspiel-Lage, Marker fehlt"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   -0.005,
+   0.0515,
+   0.4086
+  ],
+  "Muendung_Kompensator": [
+   -0.005,
+   0.0518,
+   0.4586
+  ],
+  "Muendung_Muendungsbremse": [
+   -0.005,
+   0.0517,
+   0.4486
+  ],
+  "Muendung_Schalldaempfer": [
+   -0.005,
+   0.0524,
+   0.5986
+  ],
+  "Visier_Kimme": [
+   -0.0075,
+   0.1278,
+   -0.2
+  ],
+  "Visier_Korn": [
+   -0.0072,
+   0.127,
+   0.168
+  ],
+  "Visierpunkt_Reflex": [
+   -0.0077,
+   0.1291,
+   -0.1204
+  ],
+  "Montage_Oben": [
+   0.0,
+   0.0997,
+   -0.1164
+  ],
+  "Hand_L": [
+   -0.0258,
+   -0.0271,
+   0.0205
+  ],
+  "Hand_L_Vordergriff": [
+   -0.0229,
+   -0.0157,
+   0.0836
+  ],
+  "Hand_L_Magazin": [
+   0.0,
+   -0.1407,
+   -0.0619
+  ],
+  "Magazinloesehebel": [
+   -0.0192,
+   0.0286,
+   -0.1613
+  ],
+  "Spannhebel_Griff": [
+   -0.045,
+   0.073,
+   0.03
+  ],
+  "Abzug": [
+   -0.0036,
+   -0.008,
+   -0.128
+  ],
+  "Auswurf": [
+   0.02,
+   0.07,
+   -0.12
+  ]
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_L_Vordergriff"
+ ],
+ "ablaeufe": {
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Reload_time vom Grundspiel-Tactical-AR geerbt; Ladehebel schnappt beim Nachladen (ScrKick)"
+  },
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "ScrKick: Spanngriff je Schuss zurueck und vor"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile mit Steckplatz und Werten. Grundspiel-Visiere/Schalldaempfer/Muendung/Magazine/Schaft gesperrt (noScopes, noSilencer, noVan*), eigene Teile per ScrShow/ScrHide (SCARExtras.dll).",
+ "hinweis_marker": "Muendungen (ScrMuzzle je Mod), Magazinboden (ScrMagRef), Hand_L (ScrGripPoint, Lords Schaetzwert), Montage/Magazinloesehebel aus dem Prefab; Kimme = Mitte Diopterloch, Korn = Kornspitze, EOTech-Mitte aus der Geometrie. Auswurf geschaetzt. Bild-QS 21:25: Kimme = Mitte Diopterloch 0,1278, Korn = Spitze des Kornstifts im Ringschutz 0,127 (0,134 war die Oberkante des Ringschutzes).",
+ "lizenz": {
+  "modell": "Sketchfab 'fn-scar' (Urheber/Lizenz nicht geprueft, Lord: nur privat): GELB",
+  "texturen": "aus demselben Modell: GELB",
+  "animationen": "keine uebernommen (Izayo-SCAR-H-Clips ROT, nicht uebernommen)",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "fremdmarken": "FN SCAR, EOTech (Namen)",
+ "skala": 1.0,
+ "hinweis_skala": "Variante FN SCAR-H (Mk17) 16 Zoll, Faktor 1,0 (Ober-QS und Maßstab-Wächter 6.12. 21:57). Maße je Baugruppe: Lauf (Mündung bis Patronenlager) ca. 0,41 m, Soll 0,406 m (+1 %); Gehäuse mit 20er-Magazin passt; Schaft = „kurzer Schaft (Mod)“, dadurch Gesamtlänge eingeschoben 0,822 m statt ca. 0,89 m. P2: Standardschaft in Echtlänge nachliefern.",
+ "drei_mass": {
+  "variante": "FN SCAR-H (Mk17) 16″, Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Patronenlager",
+    "soll": 0.406,
+    "ist": 0.41,
+    "hinweis": "16″"
+   },
+   {
+    "name": "Gehäuse mit Magazin",
+    "mass": "Höhe mit 20er-Magazin",
+    "soll": null,
+    "ist": 0.274,
+    "hinweis": "kein gesichertes Sollmaß verfügbar"
+   },
+   {
+    "name": "Schaft",
+    "mass": "Gesamtlänge eingeschoben",
+    "soll": 0.89,
+    "ist": 0.822,
+    "hinweis": "„kurzer Schaft (Mod)“, P2 Standardschaft in Echtlänge"
+   }
+  ]
+ }
+}

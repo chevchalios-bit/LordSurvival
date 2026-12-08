@@ -1,0 +1,661 @@
+{
+ "key": "m249",
+ "name": "M249",
+ "kategorie": "Maschinengewehr",
+ "name_knoten": "M249",
+ "kit": "m249",
+ "quelle_art": "bundle",
+ "quelle_bundle": "zz_UL_LordWaffen/Resources/MGs/m249.unity3d (Lords fertige Mod); Texturen verlustfrei aus M249_Kit/Data/tex",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunMGT3M249",
+ "waffen_tag": "modsM249",
+ "eigene_props_praefix": [
+  "Aussen",
+  "Saw"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (m249.unity3d); Modell, Texturen, Toene aus der Fallout-4-Mod 'Combined Arms NV' (nur privat)",
+ "materialart": {
+  "SW_Glass": "glass",
+  "SW_Dot": "dot"
+ },
+ "materialwerte": {
+  "SW_Glass": {
+   "kind": "glass",
+   "color": [
+    0.55,
+    0.62,
+    0.66,
+    0.18
+   ]
+  },
+  "SW_Dot": {
+   "kind": "dot",
+   "emit": [
+    1.0,
+    0.1,
+    0.06
+   ]
+  }
+ },
+ "oberflaeche": {
+  "SW_Stock*": "kunststoff",
+  "SW_Box": "stoff",
+  "SW_Brass": "metall",
+  "SW_Casing": "metall",
+  "SW_Bullet*": "metall",
+  "SW_Link": "metall"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Schaefte Kunststoff, 100er-Tasche Stoff (Combined-Arms-Softpouch), Munition/Gurt Metall; Rest automatisch.",
+ "knoten": {
+  "SAW_m249_sawrecv_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "SAW_m249_sawgrip_Mesh": [
+   "Griff",
+   "Gehaeuse",
+   "teil"
+  ],
+  "SAW_m249_sawlinksout_Mesh": [
+   "Gurtglieder_Auswurf",
+   "Gehaeuse",
+   "teil"
+  ],
+  "SAW_m249_sawbolt_Mesh": [
+   "Verschluss",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "SAW_m249_Lock_Mesh": [
+   "Spannhebel",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "SAW_m249_sawcover_Mesh": [
+   "Deckel",
+   "Gehaeuse",
+   "teil"
+  ],
+  "SAW_m249_sawbox100_Mesh": [
+   "Gurtkasten",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "SAW_m249_sawb00_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb01_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb02_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb03_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb04_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb05_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb06_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb07_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb08_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb09_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb10_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb11_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb12_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb13_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb14_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawb15_Mesh": [
+   "Gurt",
+   "Gurtkasten",
+   "teil"
+  ],
+  "SAW_m249_sawbox200_Mesh": [
+   "Gurtkasten_200",
+   "Gurtkasten",
+   "anbau"
+  ],
+  "SAW_m249_sawstanag_Mesh": [
+   "Magazin_STANAG",
+   "Gurtkasten",
+   "anbau"
+  ],
+  "SAW_m249_sawseotech_Mesh": [
+   "Visier_EOTech",
+   "Deckel",
+   "anbau"
+  ],
+  "SAW_m249_sawskobra_Mesh": [
+   "Visier_Kobra",
+   "Deckel",
+   "anbau"
+  ],
+  "SAW_m249_sawst1_Mesh": [
+   "Visier_MicroT1",
+   "Deckel",
+   "anbau"
+  ],
+  "SAW_m249_sawsbarska_Mesh": [
+   "Visier_Barska",
+   "Deckel",
+   "anbau"
+  ],
+  "SAW_m249_sawmzstd_Mesh": [
+   "Muendung_Standard",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawmzheavy_Mesh": [
+   "Muendungsbremse",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawmzcovert_Mesh": [
+   "Schalldaempfer_Covert",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawmzlight_Mesh": [
+   "Schalldaempfer_Leicht",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawmztac_Mesh": [
+   "Schalldaempfer_Taktisch",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawststd_Mesh": [
+   "Schaft_Standard",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawstcombat_Mesh": [
+   "Schaft_Kampf",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawstheavy_Mesh": [
+   "Schaft_Schwer",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawstlight_Mesh": [
+   "Schaft_Leicht",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawstmodern_Mesh": [
+   "Schaft_Modern",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawstskel_Mesh": [
+   "Schaft_Skelett",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawbipod_Mesh": [
+   "Zweibein",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawlight_Mesh": [
+   "Lampe",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawlaser_Mesh": [
+   "Laser",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "SAW_m249_sawcombo_Mesh": [
+   "Laser_Lampe",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Deckel": [
+   0.0,
+   0.1533,
+   0.0499
+  ],
+  "Spannhebel": [
+   0.021,
+   0.0325,
+   -0.0557
+  ],
+  "Gurtkasten": [
+   -0.0892,
+   0.0,
+   -0.0956
+  ],
+  "Gurt": [
+   -0.0892,
+   0.0,
+   -0.0956
+  ]
+ },
+ "anbau": {
+  "Gurtkasten_200": {
+   "platz": "magazin",
+   "hinweis": "200er-Gurtkasten (modM249Box200), ersetzt den 100er"
+  },
+  "Magazin_STANAG": {
+   "platz": "magazin",
+   "hinweis": "STANAG-Magazin (modM249Stanag), ersetzt Kasten und Gurt"
+  },
+  "Visier_EOTech": {
+   "platz": "oben",
+   "hinweis": "EOTech-Holosight (modM249EOTech), sitzt auf dem Zufuehrdeckel und klappt mit"
+  },
+  "Visier_Kobra": {
+   "platz": "oben",
+   "hinweis": "Kobra-Rotpunkt (modM249Kobra), sitzt auf dem Zufuehrdeckel und klappt mit"
+  },
+  "Visier_MicroT1": {
+   "platz": "oben",
+   "hinweis": "Micro-T1 mit Montage (modM249MicroT1), sitzt auf dem Zufuehrdeckel und klappt mit"
+  },
+  "Visier_Barska": {
+   "platz": "oben",
+   "hinweis": "Barska-Rotpunkt (modM249Barska), sitzt auf dem Zufuehrdeckel und klappt mit"
+  },
+  "Muendung_Standard": {
+   "platz": "muendung",
+   "hinweis": "Serien-Feuerdaempfer (Standard)",
+   "standard": true
+  },
+  "Muendungsbremse": {
+   "platz": "muendung",
+   "hinweis": "Muendungsbremse (modM249MuzzleBrake), wird auf den Feuerdaempfer gesetzt"
+  },
+  "Schalldaempfer_Covert": {
+   "platz": "muendung",
+   "hinweis": "Schalldaempfer mit Huelle (modM249SuppCovert), ersetzt Feuerdaempfer"
+  },
+  "Schalldaempfer_Leicht": {
+   "platz": "muendung",
+   "hinweis": "Leichter Schalldaempfer (modM249SuppLight), ersetzt Feuerdaempfer"
+  },
+  "Schalldaempfer_Taktisch": {
+   "platz": "muendung",
+   "hinweis": "Taktischer Schalldaempfer (modM249SuppTactical), ersetzt Feuerdaempfer"
+  },
+  "Schaft_Standard": {
+   "platz": "schaft",
+   "hinweis": "Serienschaft (Standard)",
+   "standard": true
+  },
+  "Schaft_Kampf": {
+   "platz": "schaft",
+   "hinweis": "Schaft modM249StockCombat, ersetzt Serienschaft"
+  },
+  "Schaft_Schwer": {
+   "platz": "schaft",
+   "hinweis": "Schaft modM249StockHeavy, ersetzt Serienschaft"
+  },
+  "Schaft_Leicht": {
+   "platz": "schaft",
+   "hinweis": "Schaft modM249StockLight (Rohrschaft), ersetzt Serienschaft"
+  },
+  "Schaft_Modern": {
+   "platz": "schaft",
+   "hinweis": "Schaft modM249StockModern (mit Adapter), ersetzt Serienschaft"
+  },
+  "Schaft_Skelett": {
+   "platz": "schaft",
+   "hinweis": "Schaft modM249StockSkel, ersetzt Serienschaft"
+  },
+  "Zweibein": {
+   "platz": "unten",
+   "hinweis": "Zweibein (modM249Bipod), eingeklappt"
+  },
+  "Lampe": {
+   "platz": "seite",
+   "hinweis": "Waffenlampe rechts (modM249Light), Licht an Marker Lichtpunkt_Lampe"
+  },
+  "Laser": {
+   "platz": "seite",
+   "hinweis": "Laser rechts (modM249Laser), Strahl ab Marker Laserpunkt"
+  },
+  "Laser_Lampe": {
+   "platz": "seite",
+   "hinweis": "Laser-Lampen-Kombi rechts (modM249LaserLight), Marker Lichtpunkt_Kombi/Laserpunkt_Kombi"
+  }
+ },
+ "mods": {
+  "modM249EOTech": {
+   "platz": "oben",
+   "knoten": [
+    "Visier_EOTech"
+   ],
+   "art": "oben"
+  },
+  "modM249Kobra": {
+   "platz": "oben",
+   "knoten": [
+    "Visier_Kobra"
+   ],
+   "art": "oben"
+  },
+  "modM249MicroT1": {
+   "platz": "oben",
+   "knoten": [
+    "Visier_MicroT1"
+   ],
+   "art": "oben"
+  },
+  "modM249Barska": {
+   "platz": "oben",
+   "knoten": [
+    "Visier_Barska"
+   ],
+   "art": "oben"
+  },
+  "modM249MuzzleBrake": {
+   "platz": "muendung",
+   "knoten": [
+    "Muendungsbremse"
+   ],
+   "art": "muendung"
+  },
+  "modM249SuppCovert": {
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_Covert"
+   ],
+   "art": "muendung"
+  },
+  "modM249SuppLight": {
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_Leicht"
+   ],
+   "art": "muendung"
+  },
+  "modM249SuppTactical": {
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer_Taktisch"
+   ],
+   "art": "muendung"
+  },
+  "modM249Box200": {
+   "platz": "magazin",
+   "knoten": [
+    "Gurtkasten_200"
+   ],
+   "art": "magazin"
+  },
+  "modM249Stanag": {
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_STANAG"
+   ],
+   "wirkung": "Blendet Kasten und Gurtglieder b00-b09 aus (SawHide), kein Gurt (SawNoBelt)",
+   "art": "magazin"
+  },
+  "modM249StockCombat": {
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Kampf"
+   ],
+   "art": "schaft"
+  },
+  "modM249StockHeavy": {
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Schwer"
+   ],
+   "art": "schaft"
+  },
+  "modM249StockLight": {
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Leicht"
+   ],
+   "art": "schaft"
+  },
+  "modM249StockModern": {
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Modern"
+   ],
+   "art": "schaft"
+  },
+  "modM249StockSkel": {
+   "platz": "schaft",
+   "knoten": [
+    "Schaft_Skelett"
+   ],
+   "art": "schaft"
+  },
+  "modM249Bipod": {
+   "platz": "unten",
+   "knoten": [
+    "Zweibein"
+   ],
+   "art": "unten"
+  },
+  "modM249Light": {
+   "platz": "seite",
+   "knoten": [
+    "Lampe"
+   ],
+   "art": "seite"
+  },
+  "modM249Laser": {
+   "platz": "seite",
+   "knoten": [
+    "Laser"
+   ],
+   "art": "seite"
+  },
+  "modM249LaserLight": {
+   "platz": "seite",
+   "knoten": [
+    "Laser_Lampe"
+   ],
+   "art": "seite"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0884,
+   0.6149
+  ],
+  "Muendung_Muendungsbremse": [
+   0.0,
+   0.0884,
+   0.6635
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0,
+   0.0884,
+   0.7887
+  ],
+  "Muendung_Schalldaempfer_Taktisch": [
+   0.0,
+   0.0884,
+   0.8265
+  ],
+  "Visierpunkt_Reflex": [
+   0.0,
+   0.128,
+   -0.1681
+  ],
+  "Visierpunkt_Zielfernrohr": [
+   0.0,
+   0.1344,
+   -0.2958
+  ],
+  "Lichtpunkt_Lampe": [
+   0.0572,
+   0.0699,
+   0.273
+  ],
+  "Laserpunkt": [
+   0.0427,
+   0.0832,
+   0.2881
+  ],
+  "Lichtpunkt_Kombi": [
+   0.0408,
+   0.0592,
+   0.2401
+  ],
+  "Laserpunkt_Kombi": [
+   0.0269,
+   0.0471,
+   0.2528
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.1435,
+   -0.2025
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.1546,
+   0.3507
+  ],
+  "Spannhebel_Griff": [
+   0.075,
+   0.087,
+   0.03
+  ],
+  "Abzug": [
+   0.0,
+   0.0,
+   -0.088
+  ],
+  "Hand_L": [
+   0.0,
+   0.0,
+   0.2
+  ],
+  "Auswurf": [
+   0.0,
+   0.015,
+   -0.01
+  ]
+ },
+ "geschaetzt": [
+  "Abzug",
+  "Auswurf",
+  "Spannhebel_Griff",
+  "Hand_L"
+ ],
+ "clips": {
+  "datei": "clips/m60_clips.json",
+  "quelle": "7DtD-Grundspiel-M60-Nachladen (TFP), gleiche Knoten Handle/Ammo, Lock, Cover wie Lords M249-Prefab: ROT, nur Timing-Vorlage. Lords Mod nutzt Izayo-M249-Clips (Muskel-Clips, ROT, nicht uebernommen)",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Ammo": "Gurtkasten",
+   "Handle/Lock": "Spannhebel",
+   "Handle/Cover": "Deckel"
+  },
+  "abbild": {
+   "RS2M60Reload": "nachladen"
+  }
+ },
+ "ablaeufe": {
+  "nachladen": {
+   "dauer": 5.0,
+   "ereignisse": [],
+   "hinweis": "Reload_time 5,0 s laut items.xml; Toene in Reihenfolge SawSounds: Deckel auf, Kasten raus, Kasten rein, Gurt einlegen, Deckel zu, Spannhebel zurueck, Spannhebel vor"
+  },
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "SawKick: Verschluss je Schuss 0,035 s / 0,065 m"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile mit Steckplatz und Werten. Grundspiel-Visiere/Schalldaempfer/Magazine sind an der M249 gesperrt (noScopes, noSilencer, noVan*); eigene Saw-Teile per SawShow/SawHide (M249Extras.dll).",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'Combined Arms NV' (Nexus): ROT, nur privat",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "7DtD-Grundspiel M60 (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "fremdmarken": "EOTech, Kobra, Aimpoint Micro T1, Barska als Visiernamen (Modelle aus Combined Arms)",
+ "hinweis_marker": "Muendungen (SawMuzzle je Mod), Reflex-/Zielfernrohrpunkt, Licht-/Laserpunkte aus Lords Prefab/items.xml. Kimme = Mitte der Lochkimme auf dem Deckel, Korn = Kornspitze, aus der Geometrie gemessen (Kimme sitzt auf dem Deckel). Abzug, Auswurf (unten), Spannhebelgriff (rechts), Hand_L geschaetzt.",
+ "skala": 0.9311,
+ "echtlaenge_m": 1.041,
+ "laenge_mod_m": 1.118,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9311), Bezug M249 mit festem Kolben: 1.041 mm; Lords Mod-Modell 1118 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert."
+}

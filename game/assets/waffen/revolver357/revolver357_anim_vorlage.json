@@ -1,0 +1,54 @@
+{
+ "waffe": "revolver357",
+ "einheit": "Sekunden",
+ "quelle": null,
+ "raum": "Godot: Meter, Y oben, Lauf -Z, Schlitten/Verschluss fahren +Z zurueck",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Hahn faellt, Trommel dreht 45 Grad je Schuss (8 Kammern), Huelse bleibt in der Trommel"
+  },
+  "spannen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Double/Single Action: Abzug/Hahn spannen dreht die Trommel um 45 Grad"
+  },
+  "nachladen_einzeln": {
+   "dauer": null,
+   "ereignisse": [
+    {
+     "t": null,
+     "ereignis": "kran_offen"
+    },
+    {
+     "t": null,
+     "ereignis": "huelsen_raus"
+    },
+    {
+     "t": null,
+     "ereignis": "patrone_ein (je Patrone 0,85 s in Lords Mod)"
+    },
+    {
+     "t": null,
+     "ereignis": "kran_zu"
+    }
+   ],
+   "hinweis": "Lords Mod: Kran schwenkt (Knoten Kran, Achse parallel zum Lauf), Auswerferstern schiebt leere Huelsen raus, linke Hand laedt je Patrone 0,85 s, Feuertaste bricht ab; Teilfuellung bleibt. Kammer k liegt bei 90+45*k Grad; geladen = Huelse_k+Geschoss_k sichtbar, abgeschossen = nur Huelse_k, leer = nichts"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "neu bauen"
+  }
+ },
+ "spuren": {}
+}

@@ -225,8 +225,26 @@ public partial class SpielVorschau : Node3D
         if (!_a.ContainsKey("ohne-gegenlicht"))
         {
             var seite = new Vector3(dir.Z, 0, -dir.X);
-            _shots.Add(("gegenlicht", c - dir * nah + new Vector3(0, -MathF.Min(r * 0.2f, 0.3f), 0), c + new Vector3(0, r * 0.15f, 0)));
+            _shots.Add((_a.ContainsKey("gegenlicht-quer") ? "gegenlicht_hinten" : "gegenlicht", c - dir * nah + new Vector3(0, -MathF.Min(r * 0.2f, 0.3f), 0), c + new Vector3(0, r * 0.15f, 0)));
             _shots.Add(("seite", c + seite * nah, c));
+        }
+        // --gegenlicht-quer (Ober-QS 7.12.): Gegenlicht quer zur Längsachse des Inhalts, Objekt füllt ~72 % der Bildbreite.
+        // Kamera auf der sonnenabgewandten Seite der längsten waagerechten Achse, leicht von unten; --gegenlicht-fuellung überschreibt 0,72.
+        if (_a.ContainsKey("gegenlicht-quer"))
+        {
+            // nur sichtbare Teile (ausgeblendete Anbauteile zählen nicht zur Hülle)
+            Aabb? sb = null;
+            foreach (var vi in Alle<VisualInstance3D>(_inhalt))
+                if (vi.IsVisibleInTree()) { var b2 = vi.GlobalTransform * vi.GetAabb(); sb = sb is Aabb s2 ? s2.Merge(b2) : b2; }
+            bx = sb ?? bx; c = bx.GetCenter();
+            bool langZ = bx.Size.Z >= bx.Size.X;
+            float laenge = langZ ? bx.Size.Z : bx.Size.X;
+            var achse = langZ ? new Vector3(MathF.Sign(sd.X) == 0 ? 1 : MathF.Sign(sd.X), 0, 0) : new Vector3(0, 0, MathF.Sign(sd.Z) == 0 ? 1 : MathF.Sign(sd.Z));
+            float hfov = 2f * MathF.Atan(MathF.Tan(Mathf.DegToRad(_cam.Fov * 0.5f)) * 16f / 9f);
+            float fuell = F("gegenlicht-fuellung", 0.72f);
+            float d = F("gegenlicht-abstand", (laenge * 0.5f) / (MathF.Tan(hfov * 0.5f) * fuell) + (langZ ? bx.Size.X : bx.Size.Z) * 0.5f);
+            _shots.Add(("gegenlicht", c - achse * d + new Vector3(0, -d * 0.12f, 0), c));
+            GD.Print($"VORSCHAU gegenlicht-quer: Sonne {sd}, Achse {achse}, Abstand {d:0.000} m, Fuellung {fuell:0.00}");
         }
         // eigene Kameras: --kamera name:px,py,pz:zx,zy,zz (mehrfach), z. B. Ich-Sicht. --nur-eigene lässt nah/mittel/fern weg
         if (_a.ContainsKey("nur-eigene")) _shots.Clear();

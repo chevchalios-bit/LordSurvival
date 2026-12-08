@@ -1,0 +1,84 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 19569,
+  "Patrone": 856,
+  "Vorderschaft": 5080,
+  "Abzugteil": 792,
+  "Schalldaempfer": 1212
+ },
+ "dreiecke_standard": 26297,
+ "dreiecke_alle": 27509,
+ "drehpunkte": {
+  "Patrone": [
+   -4e-05,
+   0.023,
+   0.1239
+  ],
+  "Vorderschaft": [
+   0.0,
+   0.00694,
+   -0.13381
+  ],
+  "Abzugteil": [
+   0.0,
+   0.00786,
+   0.14504
+  ],
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Schalldaempfer": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0,
+   0.03916,
+   -0.4939
+  ],
+  "Ladeklappe": [
+   0.0,
+   0.02301,
+   0.1239
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.06868,
+   0.1338
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.06788,
+   -0.42816
+  ],
+  "Hand_R": [
+   -0.00083,
+   -0.00884,
+   0.20489
+  ],
+  "Hand_L": [
+   0.0,
+   0.02573,
+   -0.02131
+  ],
+  "Auswurf": [
+   0.02655,
+   0.00494,
+   -0.17554
+  ]
+ },
+ "texturen": [
+  "remington870_REM_Express_albedo.png",
+  "remington870_REM_Express_orm.png",
+  "remington870_REM_Express_normal_gl.png",
+  "remington870_REM_Shell_albedo.png",
+  "remington870_REM_Shell_orm.png",
+  "remington870_REM_Shell_normal_gl.png"
+ ],
+ "animationen": {}
+}

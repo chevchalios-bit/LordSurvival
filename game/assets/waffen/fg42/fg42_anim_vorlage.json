@@ -1,0 +1,101 @@
+{
+ "waffe": "fg42",
+ "einheit": "Sekunden",
+ "quelle": "Verschluss-Rueckstoss aus Lords FgKick (Action_Fix, 0,05 m, 0,07 s) erzeugt, Verlauf wie Glock-Kick; Izayo-Clips (ROT) nicht uebernommen",
+ "raum": "Godot: Meter, Y oben, Lauf -Z, Schlitten/Verschluss fahren +Z zurueck",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": 0.07,
+   "ereignisse": [
+    {
+     "t": 0.02,
+     "ereignis": "verschluss_hinten"
+    },
+    {
+     "t": 0.07,
+     "ereignis": "verschluss_vorn"
+    },
+    {
+     "t": 0.07,
+     "ereignis": "ende"
+    }
+   ],
+   "hinweis": "Spannhebel je Schuss 0,05 m in 0,07 s (FgKick)",
+   "glb_animation": "schuss",
+   "ereignisse_aus_kurven": true
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "spuren": {
+  "schuss": {
+   "zeit_s": [
+    0.0,
+    0.01,
+    0.02,
+    0.03,
+    0.04,
+    0.05,
+    0.06,
+    0.07
+   ],
+   "Spannhebel_pos": [
+    [
+     0.02043,
+     0.0435,
+     0.08354
+    ],
+    [
+     0.02043,
+     0.0435,
+     0.12419
+    ],
+    [
+     0.02043,
+     0.0435,
+     0.13354
+    ],
+    [
+     0.02043,
+     0.0435,
+     0.11849
+    ],
+    [
+     0.02043,
+     0.0435,
+     0.10494
+    ],
+    [
+     0.02043,
+     0.0435,
+     0.09404
+    ],
+    [
+     0.02043,
+     0.0435,
+     0.08674
+    ],
+    [
+     0.02043,
+     0.0435,
+     0.08354
+    ]
+   ]
+  }
+ }
+}

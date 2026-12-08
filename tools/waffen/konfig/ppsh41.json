@@ -1,0 +1,169 @@
+{
+ "key": "ppsh41",
+ "name": "PPSh-41",
+ "kategorie": "Maschinenpistole",
+ "name_knoten": "PPSh41",
+ "kit": "ppsh41",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunHandgunT2PPSh41",
+ "eigene_props_praefix": [],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/SMGs/ppsh41.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus PPSh_Kit/Data/tex, sonst aus dem Bundle dekodiert (4x4 RGBA32 verlustfrei); Werte aus zz_UL_LordWaffen/Config",
+ "lizenz": {
+  "modell": "Fallout-New-Vegas-Mod PPHZ/PPSZ (Nexus), ueber Lords Mod: ROT, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "waffen_tag": "modsPPSh41",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": []
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "knoten": {
+  "PP_pp_ppbody_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "PP_pp_PPBolt_Mesh": [
+   "Verschluss",
+   "Gehaeuse",
+   "verschluss"
+  ],
+  "PP_pp_PPRelease_Mesh": [
+   "Magazinhalter",
+   "Gehaeuse",
+   "hebel"
+  ],
+  "PP_pp_ppstick_Mesh": [
+   "Magazin_Stange",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "PP_pp_ppstickammo_Mesh": [
+   "Patronen_Stange",
+   "Magazin_Stange",
+   "patrone"
+  ],
+  "PP_pp_ppdrum_Mesh": [
+   "Magazin_Trommel",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "PP_pp_ppdrumammo_Mesh": [
+   "Patronen_Trommel",
+   "Magazin_Trommel",
+   "patrone"
+  ],
+  "PP_pp_ppholo_Mesh": [
+   "Optik_Holo",
+   "Gehaeuse",
+   "anbau"
+  ],
+  "PP_pp_pplaser_Mesh": [
+   "Laser",
+   "Gehaeuse",
+   "anbau"
+  ]
+ },
+ "anbau": {
+  "Magazin_Stange": {
+   "platz": "magazin",
+   "standard": true
+  },
+  "Magazin_Trommel": {
+   "platz": "magazin",
+   "hinweis": "71-Schuss-Trommel, ersetzt Stangenmagazin"
+  },
+  "Optik_Holo": {
+   "platz": "visier"
+  },
+  "Laser": {
+   "platz": "seite"
+  }
+ },
+ "mods": {
+  "modPPSh41Trommel": {
+   "art": "magazin",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_Trommel",
+    "Patronen_Trommel"
+   ],
+   "wirkung": "Magazin +36 (35 -> 71), Nachladen -10 %, Handhabung -8 %; ersetzt Stangenmagazin"
+  },
+  "modPPSh41Holo": {
+   "art": "visier",
+   "platz": "visier",
+   "knoten": [
+    "Optik_Holo"
+   ],
+   "wirkung": "Streuung beim Zielen -10 %"
+  },
+  "modPPSh41Laser": {
+   "art": "laser",
+   "platz": "seite",
+   "knoten": [
+    "Laser"
+   ],
+   "wirkung": "Streuung -15 %"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0047,
+   0.0686,
+   0.6829
+  ],
+  "Visier_Kimme": [
+   0.0048,
+   0.104,
+   0.165
+  ],
+  "Visier_Korn": [
+   0.0048,
+   0.104,
+   0.6
+  ]
+ },
+ "hinweis_anbauteile": "Lords PPParts: Trommelmagazin (mit eigenen Patronen), Holo-Visier, Laser-Modul. Holo/Laser sind Fantasieteile der New-Vegas-Mod.",
+ "fremdmarken": "keine Marken; Holo-Visier/Laser aus der New-Vegas-Mod",
+ "materialwerte": {},
+ "hinweis_marker": "Visier im Modell 4,8 mm rechts der Laufmitte (x 0,0048). Kimme: Oberkante der Kerbe 0,104 bei z 0,165 (Kerbengrund 0,1012, Tiefe 2,8 mm; aus Nahbildern gemessen) = gestrichen Korn; Korn: Pfostenspitze 0,104 unter der Haube (Haube oben 0,1135). 7.12.",
+ "skala": 0.9045,
+ "echtlaenge_m": 0.843,
+ "laenge_mod_m": 0.932,
+ "hinweis_skala": "PPSh-41 843 mm (Herstellerangabe/IMFDB), Modell 932 mm = Faktor 1,106 (wie die uebrigen Mod-Modelle ~1,105 zu gross) -> skaliert 0,9045 (−9,6 %, innerhalb ±10 %)",
+ "drei_mass": "PPSh-41 843 mm (Herstellerangabe/IMFDB), Modell 932 mm = Faktor 1,106 (wie die uebrigen Mod-Modelle ~1,105 zu gross) -> skaliert 0,9045 (−9,6 %, innerhalb ±10 %). Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen."
+}

@@ -1,0 +1,100 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 10783,
+  "Verschluss": 4840,
+  "Abzugteil": 212,
+  "Ladestreifen": 2704,
+  "Seitenmontage": 14112,
+  "Optik_PSO1": 17806,
+  "Optik_Rotpunkt": 2304,
+  "Bajonett": 244
+ },
+ "dreiecke_standard": 15835,
+ "dreiecke_alle": 53005,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Verschluss": [
+   0.02179,
+   0.0629,
+   -0.06139
+  ],
+  "Abzugteil": [
+   0.0,
+   0.00855,
+   0.0051
+  ],
+  "Ladestreifen": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Seitenmontage": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_PSO1": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Optik_Rotpunkt": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bajonett": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0,
+   0.061,
+   -0.945
+  ],
+  "Hand_R": [
+   3e-05,
+   -0.00798,
+   0.03118
+  ],
+  "Hand_L": [
+   0.0,
+   0.00778,
+   -0.20902
+  ],
+  "Auswurf": [
+   0.05325,
+   0.06149,
+   -0.05585
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.07768,
+   -0.30355
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.08106,
+   -0.90174
+  ]
+ },
+ "texturen": [
+  "mosin_MO_Main_albedo.png",
+  "mosin_MO_Main_orm.png",
+  "mosin_MO_Main_normal_gl.png",
+  "mosin_MO_Scope_albedo.png",
+  "mosin_MO_Scope_orm.png",
+  "mosin_MO_Scope_normal_gl.png",
+  "mosin_MO_RedDot_albedo.png",
+  "mosin_MO_RedDot_orm.png",
+  "mosin_MO_RedDot_normal_gl.png"
+ ],
+ "animationen": {}
+}

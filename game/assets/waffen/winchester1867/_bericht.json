@@ -1,0 +1,73 @@
+{
+ "dreiecke": {
+  "Gehaeuse": 18086,
+  "Unterhebel": 2608,
+  "Hahn": 2688,
+  "Patrone": 348
+ },
+ "dreiecke_standard": 23382,
+ "dreiecke_alle": 23730,
+ "drehpunkte": {
+  "Gehaeuse": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Unterhebel": [
+   6e-05,
+   -0.04994,
+   0.10898
+  ],
+  "Hahn": [
+   0.0,
+   0.04697,
+   0.08717
+  ],
+  "Patrone": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "marker": {
+  "Muendung": [
+   0.0,
+   0.0763,
+   -0.56637
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.0826,
+   -0.11446
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.09004,
+   -0.49407
+  ],
+  "Hand_R": [
+   0.00031,
+   -0.00979,
+   0.06929
+  ],
+  "Hand_L": [
+   0.0,
+   0.0387,
+   -0.174
+  ],
+  "Auswurf": [
+   0.0195,
+   0.03416,
+   -0.05647
+  ]
+ },
+ "texturen": [
+  "winchester1867_W67_Body_albedo.png",
+  "winchester1867_W67_Body_orm.png",
+  "winchester1867_W67_Body_normal_gl.png",
+  "winchester1867_W73_Leather_albedo.png",
+  "winchester1867_W73_Leather_orm.png",
+  "winchester1867_W73_Leather_normal_gl.png"
+ ],
+ "animationen": {}
+}

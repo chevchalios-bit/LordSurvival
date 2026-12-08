@@ -1,0 +1,1077 @@
+{
+ "waffe": "p90",
+ "name": "FN P90",
+ "kategorie": "Maschinenpistole",
+ "quelle_item": "gunHandgunT3FNP90 (P90_Kit, items.xml)",
+ "munition": null,
+ "originalwerte": {
+  "EntityDamage": {
+   "wert": 26.0,
+   "einheit": "Trefferpunkte je Treffer"
+  },
+  "RoundsPerMinute": {
+   "wert": 900.0,
+   "einheit": "Schuss/min"
+  },
+  "MagazineSize": {
+   "wert": 50.0,
+   "einheit": "Patronen"
+  },
+  "DegradationMax": {
+   "wert": 700.0,
+   "einheit": "Haltbarkeit (Punkte)"
+  },
+  "BlockDamage": {
+   "wert": 1.0,
+   "einheit": "Blockschaden je Treffer"
+  },
+  "MaxRange": {
+   "wert": 65.0,
+   "einheit": "Meter"
+  },
+  "DamageFalloffRange": {
+   "wert": 30.0,
+   "einheit": "Meter"
+  },
+  "BurstRoundCount": {
+   "wert": 1000.0,
+   "einheit": "Schuss je Abzug"
+  },
+  "ReloadSpeedMultiplier": {
+   "wert": 1.25,
+   "einheit": "Faktor"
+  },
+  "WeaponHandling": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "SpreadDegreesVertical": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadDegreesHorizontal": {
+   "wert": 1.5,
+   "einheit": "Grad"
+  },
+  "SpreadMultiplierAiming": {
+   "wert": 0.35,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierCrouching": {
+   "wert": 0.8,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierWalking": {
+   "wert": 1.5,
+   "einheit": "Faktor"
+  },
+  "SpreadMultiplierRunning": {
+   "wert": 2.2,
+   "einheit": "Faktor"
+  },
+  "IncrementalSpreadMultiplier": {
+   "wert": 3.0,
+   "einheit": "Faktor je Schuss"
+  },
+  "KickDegreesVerticalMin": {
+   "wert": 0.4,
+   "einheit": "Grad"
+  },
+  "KickDegreesVerticalMax": {
+   "wert": 0.8,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMin": {
+   "wert": -0.4,
+   "einheit": "Grad"
+  },
+  "KickDegreesHorizontalMax": {
+   "wert": 0.4,
+   "einheit": "Grad"
+  },
+  "DegradationPerUse": {
+   "wert": 1.0,
+   "einheit": "Punkte je Schuss"
+  }
+ },
+ "sonstiges": {
+  "EconomicValue": "2600",
+  "CarryWeight": "2.6",
+  "RepairTools": "resourceRepairKit",
+  "HoldType": "6"
+ },
+ "eigene_eigenschaften": {
+  "P90Muzzle": "0.0000,0.0202,0.0203",
+  "P90MagTop": "true",
+  "P90GripRear": "0,-0.025,-0.196",
+  "P90CamClear": "0.22",
+  "P90ReloadTilt": "25,10, -0.04,0.03,0",
+  "P90Kick": "ChargeHandle,0.02,0.07"
+ },
+ "zielen": {
+  "zoom_fov": "55"
+ },
+ "skaliert": 0.9671,
+ "echtlaenge_m": 0.5,
+ "laenge_mod_m": 0.517,
+ "hinweis_skala": "Waffen-Designer 6.12.: auf Echtmass skaliert (Faktor 0.9671), Bezug FN P90: 500 mm; Lords Mod-Modell 517 mm. GLB (Netze, Drehpunkte, Marker, Animationswege) und pos_godot-Werte sind skaliert.",
+ "rezepte": {
+  "gunHandgunT3FNP90": {
+   "zeit_s": 100.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "gunHandgunT1PistolParts",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 12
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 24
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 18
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modP90SightUH1": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modP90SightPK06": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modP90SightOKP7": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 6
+    },
+    {
+     "name": "resourceElectricParts",
+     "anzahl": 4
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 2
+    },
+    {
+     "name": "resourceGlue",
+     "anzahl": 1
+    },
+    {
+     "name": "ulmResourceGlass",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modP90Suppressor": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modP90SuppressorHeavy": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 8
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    },
+    {
+     "name": "resourceSpring",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modP90BrakeHera": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 6
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modP90BrakePWS": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourceForgedSteel",
+     "anzahl": 6
+    },
+    {
+     "name": "ulmResourceNutsAndBolts",
+     "anzahl": 4
+    },
+    {
+     "name": "resourceOil",
+     "anzahl": 1
+    }
+   ]
+  },
+  "modP90SkinCartouche": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modP90SkinOlive": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modP90SkinSpray": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modP90SkinSweden": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modP90SkinWoodland": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modP90SkinEventHorizon": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modP90SkinHallowed": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modP90SkinSnakeHead": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  },
+  "modP90SkinUni": {
+   "zeit_s": 45.0,
+   "station": "ulmStationBallistics_2",
+   "zutaten": [
+    {
+     "name": "resourcePaint",
+     "anzahl": 10
+    },
+    {
+     "name": "resourceScrapPolymers",
+     "anzahl": 2
+    }
+   ]
+  }
+ },
+ "forschung": {
+  "station": "ulmStationResearch_3",
+  "voraussetzung": "researchSubMachineGuns",
+  "zutaten": [
+   {
+    "name": "ulmResourceResearchGuns",
+    "anzahl": 500
+   },
+   {
+    "name": "gunHandgunT1PistolParts",
+    "anzahl": 6
+   },
+   {
+    "name": "resourceForgedSteel",
+    "anzahl": 15
+   },
+   {
+    "name": "resourceScrapPolymers",
+    "anzahl": 15
+   }
+  ],
+  "schaltet_frei": []
+ },
+ "steckplaetze_modell": {
+  "Gehaeuse_Standard": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Muendungsfeuerdaempfer": {
+   "platz": "muendung",
+   "standard": true,
+   "hinweis": "wird von jedem Muendungsteil ersetzt"
+  },
+  "Visier_Kimme_Korn": {
+   "platz": "visier",
+   "standard": true,
+   "hinweis": "Notvisier im Visiergehaeuse; wird ausgeblendet, wenn ein Visier eingebaut ist"
+  },
+  "Visier_UH1": {
+   "platz": "visier"
+  },
+  "Visier_PK06": {
+   "platz": "visier"
+  },
+  "Visier_OKP7": {
+   "platz": "visier"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Schalldaempfer_Schwer": {
+   "platz": "muendung"
+  },
+  "Muendungsbremse_Hera": {
+   "platz": "muendung"
+  },
+  "Muendungsbremse_PWS": {
+   "platz": "muendung"
+  },
+  "Gehaeuse_Cartouche": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Oliv": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Spray": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Schweden": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Woodland": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_EventHorizon": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Hallowed": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_SnakeHead": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  },
+  "Gehaeuse_Uni": {
+   "platz": "farbe",
+   "hinweis": "ersetzt Gehaeuse_Standard"
+  }
+ },
+ "anbauteile": {
+  "modP90SightUH1": {
+   "art": "visier_holo",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_UH1"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Holosun-UH1-Holovisier, Notvisier aus, genauer beim Zielen (Marker Visier_UH1_Punkt)",
+   "gewicht_kg": 0.2,
+   "handelswert": 550.0,
+   "eigenschaften": {
+    "P90Show": "p90_uh1",
+    "P90Hide": "p90_irons"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.08,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50",
+    "ScopeCameraOffset": "0.0000,-0.0100,0.0000",
+    "ScopeCameraRotation": "0,0,0"
+   },
+   "ausloeser": []
+  },
+  "modP90SightPK06": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_PK06"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "PK-06-Rotpunkt, Notvisier aus (Marker Visier_PK06_Punkt)",
+   "gewicht_kg": 0.2,
+   "handelswert": 450.0,
+   "eigenschaften": {
+    "P90Show": "p90_pk06",
+    "P90Hide": "p90_irons"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.06,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50",
+    "ScopeCameraOffset": "0.0000,0.0073,0.0000",
+    "ScopeCameraRotation": "0,0,0"
+   },
+   "ausloeser": []
+  },
+  "modP90SightOKP7": {
+   "art": "visier_rotpunkt",
+   "steckplatz": "visier",
+   "xml_steckplatz": "scope",
+   "modell_knoten": [
+    "Visier_OKP7"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "OKP-7-Rotpunkt, Notvisier aus (Marker Visier_OKP7_Punkt)",
+   "gewicht_kg": 0.2,
+   "handelswert": 500.0,
+   "eigenschaften": {
+    "P90Show": "p90_okp7",
+    "P90Hide": "p90_irons"
+   },
+   "effekte": [
+    {
+     "name": "SpreadMultiplierAiming",
+     "operation": "perc_add",
+     "wert": -0.07,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Zoom_max_out": "50",
+    "Zoom_max_in": "50",
+    "ScopeCameraOffset": "0.0020,0.0106,0.0000",
+    "ScopeCameraRotation": "0,0,0"
+   },
+   "ausloeser": []
+  },
+  "modP90Suppressor": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Schalldaempfer"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Schalldaempfer: leiser (eigene gedaempfte Schussklaenge p90_fire_s_*), weniger Schaden ohne Perk, kuerzere Reichweite (Marker Muendung_Schalldaempfer)",
+   "gewicht_kg": 0.3,
+   "handelswert": 600.0,
+   "eigenschaften": {
+    "P90Show": "p90_supp",
+    "P90Hide": "p90_fh",
+    "P90Muzzle": "0.0000,0.0202,0.2354"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "p90_fire_s",
+    "Sound_loop": "p90_fire_s",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modP90SuppressorHeavy": {
+   "art": "schalldaempfer",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Schalldaempfer_Schwer"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Schwerer Schalldaempfer mit DTK-2: leiser, weniger Rueckstoss, etwas traeger (Marker Muendung_Schalldaempfer_Schwer)",
+   "gewicht_kg": 0.45,
+   "handelswert": 750.0,
+   "eigenschaften": {
+    "P90Show": "p90_supph",
+    "P90Hide": "p90_fh",
+    "P90Muzzle": "0.0000,0.0202,0.3271"
+   },
+   "effekte": [
+    {
+     "name": "EntityDamage",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)",
+     "bedingung": {
+      "name": "ProgressionLevel",
+      "progression_name": "perkUrbanCombatComplete",
+      "operation": "LT",
+      "value": "1"
+     }
+    },
+    {
+     "name": "DamageFalloffRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "MaxRange",
+     "operation": "perc_add",
+     "wert": -0.2,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "WeaponHandling",
+     "operation": "perc_add",
+     "wert": -0.05,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {
+    "Sound_start": "p90_fire_s",
+    "Sound_loop": "p90_fire_s",
+    "Sound_end": "silencefiller"
+   },
+   "ausloeser": []
+  },
+  "modP90BrakeHera": {
+   "art": "muendungsbremse",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Muendungsbremse_Hera"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Muendungsbremse: weniger senkrechter Rueckstoss (Marker Muendung_Hera)",
+   "gewicht_kg": 0.2,
+   "handelswert": 350.0,
+   "eigenschaften": {
+    "P90Show": "p90_hera",
+    "P90Hide": "p90_fh",
+    "P90Muzzle": "0.0000,0.0202,0.0871"
+   },
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modP90BrakePWS": {
+   "art": "muendungsbremse",
+   "steckplatz": "muendung",
+   "xml_steckplatz": "barrelAttachment",
+   "modell_knoten": [
+    "Muendungsbremse_PWS"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Muendungsbremse: weniger Rueckstoss senkrecht und seitlich (Marker Muendung_PWS)",
+   "gewicht_kg": 0.2,
+   "handelswert": 350.0,
+   "eigenschaften": {
+    "P90Show": "p90_pws",
+    "P90Hide": "p90_fh",
+    "P90Muzzle": "0.0000,0.0202,0.0755"
+   },
+   "effekte": [
+    {
+     "name": "KickDegreesVerticalMin",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesVerticalMax",
+     "operation": "perc_add",
+     "wert": -0.1,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMin",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    },
+    {
+     "name": "KickDegreesHorizontalMax",
+     "operation": "perc_add",
+     "wert": -0.15,
+     "einheit": "Anteil (+0,1 = +10 %)"
+    }
+   ],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modP90SkinCartouche": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Gehaeuse_Cartouche"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Lackierung Cartouche, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "P90Show": "p90_skin_cartouche",
+    "P90Hide": "p90_body"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modP90SkinOlive": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Gehaeuse_Oliv"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Lackierung Oliv, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "P90Show": "p90_skin_olive",
+    "P90Hide": "p90_body"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modP90SkinSpray": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Gehaeuse_Spray"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Lackierung Spray, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "P90Show": "p90_skin_spray",
+    "P90Hide": "p90_body"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modP90SkinSweden": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Gehaeuse_Schweden"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Lackierung Schweden, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "P90Show": "p90_skin_sweden",
+    "P90Hide": "p90_body"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modP90SkinWoodland": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Gehaeuse_Woodland"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Lackierung Woodland, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "P90Show": "p90_skin_woodland",
+    "P90Hide": "p90_body"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modP90SkinEventHorizon": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Gehaeuse_EventHorizon"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Lackierung EventHorizon, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "P90Show": "p90_skin_eventhorizon",
+    "P90Hide": "p90_body"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modP90SkinHallowed": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Gehaeuse_Hallowed"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Lackierung Hallowed, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "P90Show": "p90_skin_hallowed",
+    "P90Hide": "p90_body"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modP90SkinSnakeHead": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Gehaeuse_SnakeHead"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Lackierung SnakeHead, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "P90Show": "p90_skin_snakehead",
+    "P90Hide": "p90_body"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  },
+  "modP90SkinUni": {
+   "art": "farbe",
+   "steckplatz": "farbe",
+   "xml_steckplatz": "dye",
+   "modell_knoten": [
+    "Gehaeuse_Uni"
+   ],
+   "variante": null,
+   "farbe": null,
+   "wirkung": "Lackierung Uni, nur Optik",
+   "gewicht_kg": 0.05,
+   "handelswert": 300.0,
+   "eigenschaften": {
+    "Group": "Mods,DyeMods",
+    "Material": "Mpaint",
+    "P90Show": "p90_skin_uni",
+    "P90Hide": "p90_body"
+   },
+   "effekte": [],
+   "waffe_aendert": {},
+   "ausloeser": []
+  }
+ },
+ "grundspiel_anpassungen": {
+  "modGunLaserSight": {
+   "waffe_aendert": {
+    "SideOffset": "-0.0450,0.0705,-0.1250",
+    "SideRotation": "0,0,-90",
+    "SideScale": "1,1,1"
+   },
+   "hinweis": "Grundspiel-Laser links am Visiergehaeuse (Marker Seite_Anbau, liegend)"
+  },
+  "modGunFlashlight": {
+   "waffe_aendert": {
+    "SideOffset": "-0.0450,0.0705,-0.1250",
+    "SideRotation": "0,0,-90",
+    "SideScale": "1,1,1"
+   },
+   "hinweis": "Grundspiel-Lampe links am Visiergehaeuse, Licht ab Marker Lichtpunkt_Seite",
+   "ausloeser": [
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightSource",
+     "pos": "-0.0449,0.0695,-0.0114",
+     "pos_godot": [
+      -0.04342,
+      0.06721,
+      0.01102
+     ]
+    },
+    {
+     "trigger": "onSelfHoldingItemCreated",
+     "action": "ULM_AddPrefabToHeldItem,UndeadLegacy",
+     "prefab": "#Mods/UndeadLegacy/Resources/Subquake_Items.ulm?WeaponLightBeam",
+     "pos": "-0.0449,0.0695,-0.0114",
+     "active": "false",
+     "pos_godot": [
+      -0.04342,
+      0.06721,
+      0.01102
+     ]
+    }
+   ]
+  }
+ },
+ "varianten": {},
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. 16 eigene Anbauteile (3 Visiere, 4 Muendungsteile, 9 Lackierungen) mit Lords Werten. Dazu Grundspiel-Laser und -Lampe links am Visiergehaeuse (Marker Seite_Anbau, Licht ab Lichtpunkt_Seite, liegend -90 Grad). Grundspiel-Muendungsbremse, Laufverlaengerung, Magazin und Schaft sind gesperrt.",
+ "hinweis_marker": "Muendung_* je Muendungsteil (Lords P90Muzzle). Visier_*_Punkt = Leuchtpunkt. Kimme geschaetzt (Ring hinten im Visiergehaeuse).",
+ "fremdmarken": "FN-Herstellermarke moeglich; Modell aus Fallout-4-Mod. Privat ok, vor Weitergabe ersetzen.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'Combined Arms Expansion Pack' (P90nv): ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "7DtD-Grundspiel SMG (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ }
+}

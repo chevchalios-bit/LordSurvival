@@ -1,0 +1,494 @@
+{
+ "key": "fal",
+ "name": "FN FAL",
+ "kategorie": "Gewehr",
+ "name_knoten": "FAL",
+ "kit": "FAL_Kit",
+ "parts_json": "Data/parts.json",
+ "parts_dir": "Data/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_FNFAL/Config",
+ "item": "gunMGT2FNFAL",
+ "eigene_props_praefix": [
+  "FAL",
+  "Fal"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords FAL_Kit (7DtD-Mod); Modell aus dem Fallout-4-Teilesatz 'FN FAL + Unicorn Update' (laut Lords items.xml)",
+ "materialart": {
+  "SIGHT_Glass": "glass",
+  "RET_Reflex": "cutout",
+  "RET_Holo": "cutout",
+  "RET_Dot": "cutout"
+ },
+ "materialwerte": {
+  "FAL_Attach": {
+   "color": [
+    0.08,
+    0.08,
+    0.08,
+    1
+   ],
+   "metal": 0.6,
+   "gloss": 0.45
+  },
+  "SIGHT_Glass": {
+   "color": [
+    0.35,
+    0.45,
+    0.45,
+    0.16
+   ]
+  },
+  "RET_Reflex": {
+   "emit": [
+    1.0,
+    0.1,
+    0.05
+   ]
+  },
+  "RET_Holo": {
+   "emit": [
+    1.0,
+    0.1,
+    0.05
+   ]
+  },
+  "RET_Dot": {
+   "emit": [
+    1.0,
+    0.1,
+    0.05
+   ]
+  }
+ },
+ "knoten": {
+  "Handle": [
+   "Rahmen",
+   null,
+   "rahmen"
+  ],
+  "Action": [
+   "Spannhebel_Teil",
+   "Rahmen",
+   "verschluss"
+  ],
+  "Clip": [
+   "Magazinschacht",
+   "Rahmen",
+   "magazin"
+  ],
+  "Mag20": [
+   "Magazin_20",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "Mag30": [
+   "Magazin_30",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "Mag60": [
+   "Magazin_60",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "MagRainbow": [
+   "Magazin_Regenbogen",
+   "Magazinschacht",
+   "anbau"
+  ],
+  "HG_Std": [
+   "Handschutz_Standard",
+   "Rahmen",
+   "anbau"
+  ],
+  "HG_Uni": [
+   "Handschutz_Einhorn",
+   "Rahmen",
+   "anbau"
+  ],
+  "Uni_Horn": [
+   "Einhorn_Horn",
+   "Handschutz_Einhorn",
+   "anbau"
+  ],
+  "Brake": [
+   "Muendungsbremse",
+   "Rahmen",
+   "anbau"
+  ],
+  "fal_silencer": [
+   "Schalldaempfer",
+   "Rahmen",
+   "anbau"
+  ],
+  "fal_bipod": [
+   "Zweibein",
+   "Rahmen",
+   "anbau"
+  ],
+  "fal_flashlight": [
+   "Lampe",
+   "Rahmen",
+   "anbau"
+  ],
+  "fal_laser": [
+   "Laser",
+   "Rahmen",
+   "anbau"
+  ],
+  "fal_sight_reflex": [
+   "Visier_Reflex",
+   "Rahmen",
+   "anbau"
+  ],
+  "fal_sight_reflex_ret": [
+   "Visier_Reflex",
+   "Rahmen",
+   "anbau"
+  ],
+  "fal_sight_holo": [
+   "Visier_Holo",
+   "Rahmen",
+   "anbau"
+  ],
+  "fal_sight_holo_ret": [
+   "Visier_Holo",
+   "Rahmen",
+   "anbau"
+  ],
+  "fal_sight_dot": [
+   "Visier_Punkt",
+   "Rahmen",
+   "anbau"
+  ],
+  "fal_sight_dot_ret": [
+   "Visier_Punkt",
+   "Rahmen",
+   "anbau"
+  ]
+ },
+ "drehpunkt": {
+  "Magazinschacht": [
+   0.0,
+   0.04,
+   -0.033
+  ]
+ },
+ "anbau": {
+  "Magazin_20": {
+   "platz": "magazin",
+   "standard": true
+  },
+  "Magazin_30": {
+   "platz": "magazin"
+  },
+  "Magazin_60": {
+   "platz": "magazin",
+   "hinweis": "Trommel-/Doppelmagazin"
+  },
+  "Magazin_Regenbogen": {
+   "platz": "farbe",
+   "hinweis": "gehoert zum Einhorn-Satz (modGunFALUnicorn)"
+  },
+  "Handschutz_Standard": {
+   "platz": "farbe",
+   "standard": true
+  },
+  "Handschutz_Einhorn": {
+   "platz": "farbe",
+   "hinweis": "Einhorn-Satz, ersetzt Handschutz_Standard"
+  },
+  "Einhorn_Horn": {
+   "platz": "farbe",
+   "hinweis": "Einhorn-Satz"
+  },
+  "Muendungsbremse": {
+   "platz": "muendung",
+   "standard": true,
+   "hinweis": "wird vom Schalldaempfer ersetzt"
+  },
+  "Schalldaempfer": {
+   "platz": "muendung"
+  },
+  "Zweibein": {
+   "platz": "zweibein"
+  },
+  "Lampe": {
+   "platz": "lampe"
+  },
+  "Laser": {
+   "platz": "laser"
+  },
+  "Visier_Reflex": {
+   "platz": "visier"
+  },
+  "Visier_Holo": {
+   "platz": "visier"
+  },
+  "Visier_Punkt": {
+   "platz": "visier"
+  }
+ },
+ "mods": {
+  "modGunFALUnicorn": {
+   "art": "farbe",
+   "platz": "farbe",
+   "knoten": [
+    "Handschutz_Einhorn",
+    "Einhorn_Horn",
+    "Magazin_Regenbogen"
+   ],
+   "wirkung": "Einhorn-Satz (Handschutz mit Kopf und Horn, Regenbogen-Magazin), nur Optik; Zuordnung Regenbogen-Magazin aus dem Kit geschlossen"
+  },
+  "modGunFALSightReflex": {
+   "art": "visier_reflex",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Reflex"
+   ],
+   "wirkung": "Reflexvisier, schneller im Anschlag (Handhabung +30 %), Marker Visier_Reflex_Punkt"
+  },
+  "modGunFALSightHolo": {
+   "art": "visier_holo",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Holo"
+   ],
+   "wirkung": "Holovisier, Handhabung +30 %, Marker Visier_Holo_Punkt"
+  },
+  "modGunFALSightDot": {
+   "art": "visier_rotpunkt",
+   "platz": "visier",
+   "knoten": [
+    "Visier_Punkt"
+   ],
+   "wirkung": "Rotpunktvisier, Handhabung +30 %, Marker Visier_Punkt_Punkt"
+  },
+  "modGunFALSuppressor": {
+   "art": "schalldaempfer",
+   "platz": "muendung",
+   "knoten": [
+    "Schalldaempfer"
+   ],
+   "wirkung": "Schalldaempfer: leiser (fal_fire_s), weniger Schaden/Reichweite (Marker Muendung_Schalldaempfer)"
+  },
+  "modGunFALLight": {
+   "art": "lampe",
+   "platz": "lampe",
+   "knoten": [
+    "Lampe"
+   ],
+   "wirkung": "Waffenlampe links (500 Ladungen), Licht ab Marker Lichtpunkt_Lampe"
+  },
+  "modGunFALLaser": {
+   "art": "laser",
+   "platz": "laser",
+   "knoten": [
+    "Laser"
+   ],
+   "wirkung": "Laser rechts, genauer aus der Huefte, Strahl ab Marker Laserpunkt"
+  },
+  "modGunFALBipod": {
+   "art": "zweibein",
+   "platz": "zweibein",
+   "knoten": [
+    "Zweibein"
+   ],
+   "wirkung": "Zweibein: ruhiger beim Zielen, etwas traeger; Bonus beim Aufstuetzen"
+  },
+  "modGunFALMag30": {
+   "art": "magazin_gross",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_30"
+   ],
+   "wirkung": "30er-Magazin: +10 Patronen"
+  },
+  "modGunFALMag60": {
+   "art": "magazin_gross",
+   "platz": "magazin",
+   "knoten": [
+    "Magazin_60"
+   ],
+   "wirkung": "60er-Magazin: +40 Patronen, 25 % langsamer nachladen"
+  }
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.043,
+   0.55089
+  ],
+  "Muendung_Schalldaempfer": [
+   0.0,
+   0.043,
+   0.66887
+  ],
+  "Lichtpunkt_Lampe": [
+   -0.0427,
+   0.0425,
+   0.383
+  ],
+  "Laserpunkt": [
+   0.0365,
+   0.0637,
+   0.3356
+  ],
+  "Visier_Reflex_Punkt": [
+   0.0,
+   0.1046,
+   -0.15
+  ],
+  "Visier_Holo_Punkt": [
+   0.0001,
+   0.1267,
+   -0.071
+  ],
+  "Visier_Punkt_Punkt": [
+   -0.0002,
+   0.1068,
+   -0.076
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.093,
+   -0.25
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.0976,
+   0.31
+  ],
+  "Abzug": [
+   0.0,
+   -0.008,
+   -0.125
+  ],
+  "Hand_R": [
+   0.0,
+   -0.05,
+   -0.205
+  ],
+  "Hand_L": [
+   0.0,
+   0.02,
+   0.2
+  ],
+  "Hand_L_Magazin": [
+   0.0,
+   -0.123,
+   -0.032
+  ],
+  "Auswurf": [
+   0.022,
+   0.06,
+   -0.05
+  ]
+ },
+ "geschaetzt": [
+  "Visier_Kimme",
+  "Visier_Korn",
+  "Abzug",
+  "Hand_R",
+  "Hand_L",
+  "Auswurf"
+ ],
+ "handschutz_z": [
+  -0.42,
+  -0.22
+ ],
+ "clips": {
+  "datei": "Data/fal_clips.json",
+  "quelle": "Lords FAL_Kit fal_clips.json (vom 7DtD-Grundspiel Tactical AR abgeleitet): ROT, nur Timing-Vorlage",
+  "skala": 1.0,
+  "knoten": {
+   "Handle/Action": "Spannhebel_Teil",
+   "Handle/Clip": "Magazinschacht"
+  },
+  "abbild": {
+   "FALReload": "nachladen",
+   "FALFire": "schuss"
+  },
+  "ohne_drehung": [
+   "Spannhebel_Teil"
+  ]
+ },
+ "ablaeufe": {
+  "schuss": {},
+  "nachladen": {
+   "hinweis": "Vorlage aus Lords Kit; Lords Mod nutzt in der Ego-Ansicht Izayo-FAL-Arme (fal_izayo_clips.json, ROT, nicht uebernommen)"
+  },
+  "durchladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Spannhebel links vorn am Gehaeuse"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  },
+  "lampe_schalten": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Lords Mod: Griff zur Lampe beim Ein-/Ausschalten (FALExtras.dll, Dauer/Kippen in items.xml)"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. 10 eigene Anbauteile mit Lords Werten (3 Visiere, Schalldaempfer, Lampe, Laser, Zweibein, 30er/60er-Magazin, Einhorn-Satz). Je Steckplatz ein Teil; nur ein Visier.",
+ "hinweis_marker": "Visier_*_Punkt aus Lords refs.json (Visierlinie). Kimme/Korn aus der Geometrie geschaetzt.",
+ "fremdmarken": "Modell aus Fallout-4-Mod; FN-Marke moeglich. Privat ok, vor Weitergabe ersetzen.",
+ "lizenz": {
+  "modell": "Fallout-4-Mod 'FN FAL + Unicorn Update': ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "Vorlage aus Lords Kit (7DtD-Grundspiel-Ableitung): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "oberflaeche": {
+  "FAL_Grip": "kunststoff",
+  "FAL_Stock": "kunststoff",
+  "FAL_Handguard": "kunststoff"
+ },
+ "hinweis_oberflaeche": "TA-Materialregel 6.12.: Werkstoff je Material, weil die Spec-Karten Metall/Kunststoff nicht trennen. Nicht gelistete Materialien: automatisch (Spec/Gloss, Holz ueber farbige Diffuse + graue Spec).",
+ "skala": 1.0,
+ "echtlaenge_m": 1.09,
+ "laenge_mod_m": 1.083,
+ "hinweis_skala": "Echtmass geprueft: FN FAL: 1.090 mm, Abweichung unter 1 %; Lords Modell 1083 mm, nicht skaliert.",
+ "drei_mass": {
+  "variante": "FN FAL Standard (7,62×51), Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Gesamt",
+    "mass": "Länge",
+    "soll": 1.09,
+    "ist": 1.083,
+    "hinweis": "FN-Angabe 1090 mm"
+   },
+   {
+    "name": "Lauf",
+    "mass": "Mündung (Feuerdämpfer-Vorderkante am Rahmen) bis Magazin-Vorderkante (Näherung)",
+    "soll": null,
+    "ist": 0.483,
+    "hinweis": "Näherung, nicht bewertet (Maßstab-Wächter 7.12.): FN-Angabe 533 mm ab Patronenlager, Lager liegt hinter der Magazinkante"
+   },
+   {
+    "name": "Gehäuse mit 20er-Magazin",
+    "mass": "Höhe",
+    "soll": null,
+    "ist": 0.22,
+    "hinweis": "Rahmen-Oberkante 0,097 bis Magazin_20-Boden −0,123; FN nennt keine Höhe (imfdb/Small Arms Survey geprüft)"
+   }
+  ]
+ }
+}

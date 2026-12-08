@@ -1,0 +1,32 @@
+{
+ "waffe": "m4blockii",
+ "einheit": "Sekunden",
+ "quelle": null,
+ "raum": "Godot: Meter, Y oben, Lauf -Z, Schlitten/Verschluss fahren +Z zurueck",
+ "ablaeufe": {
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Reload_time vom Grundspiel-Tactical-AR geerbt; M4bReloadHand .13/.3"
+  },
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Verschluss je Schuss (M4Extras.dll)"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Taste Waffe inspizieren - neu bauen"
+  }
+ },
+ "spuren": {}
+}

@@ -1,0 +1,110 @@
+{
+ "key": "hkmp7",
+ "name": "HK MP7A2",
+ "kategorie": "Maschinenpistole",
+ "name_knoten": "HkMp7",
+ "kit": "hkmp7",
+ "parts_json": "parts.json",
+ "parts_dir": "parts",
+ "tex_dir": "tex",
+ "xml_dir": "Config",
+ "item": "gunHandgunT3HkMP7A2",
+ "eigene_props_praefix": [
+  "Hm7"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "mods_nur_konfig": true,
+ "quelle": "Lords fertige 7DtD-Mod zz_UL_LordWaffen (Resources/SMGs/hkmp7.unity3d) ueber bundle_zu_kit.py; Texturen = Lords unkomprimierte PNGs aus HkMP7A2_Kit/Data/tex, sonst aus dem Bundle dekodiert (4x4 RGBA32 verlustfrei); Werte aus zz_UL_LordWaffen/Config",
+ "lizenz": {
+  "modell": "Cyberpunk-2077-Mod 'HK SMG PACK' (Nexus), ueber Lords Mod: ROT, nur privat",
+  "texturen": "aus demselben Modell: ROT",
+  "animationen": "Izayo-Muskelclips der Mod (ROT) nicht uebernommen",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "waffen_tag": "modsHm7",
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "nachladen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": []
+  }
+ },
+ "geschaetzt": [
+  "Auswurf",
+  "Hand_L",
+  "Hand_R",
+  "Visier_Kimme",
+  "Visier_Korn"
+ ],
+ "knoten": {
+  "DKM_hm7_hm7rec_Mesh": [
+   "Gehaeuse",
+   null,
+   "rahmen"
+  ],
+  "DKM_hm7_hm7mag_Mesh": [
+   "Magazin",
+   "Gehaeuse",
+   "magazin"
+  ],
+  "DKM_hm7_hm7cock_Mesh": [
+   "Spannhebel",
+   "Gehaeuse",
+   "verschluss"
+  ]
+ },
+ "anbau": {},
+ "mods": {},
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0238,
+   0.0273
+  ],
+  "Abzug": [
+   0,
+   -0.033,
+   -0.152
+  ],
+  "Hand_L": [
+   0,
+   -0.06,
+   -0.05
+  ],
+  "Visier_Kimme": [
+   0,
+   0.1065,
+   -0.294
+  ],
+  "Visier_Korn": [
+   0,
+   0.1066,
+   -0.046
+  ]
+ },
+ "hinweis_anbauteile": "Lords XML: nur Grundspiel-Anbauteile (Visiere/Licht/Laser), am Modell keine eigenen Teile.",
+ "fremdmarken": "Heckler & Koch",
+ "materialwerte": {},
+ "hinweis_marker": "Diopter hinten: Loch 0,1038..0,1092, Mitte 0,1065 (z -0,30); Korn: Pfostenspitze 0,1066 bei z -0,046 (Querprofil + Nahbild 7.12.).",
+ "skala": 1.0,
+ "echtlaenge_m": 0.638,
+ "laenge_mod_m": 0.61,
+ "hinweis_skala": "MP7A2 Schulterstuetze ausgezogen 638 mm, Modell 610 mm (−4,4 %), nicht skaliert",
+ "drei_mass": "MP7A2 Schulterstuetze ausgezogen 638 mm, Modell 610 mm (−4,4 %), nicht skaliert. Bezugswerte aus dem Gedaechtnis bzw. IMFDB (Wikipedia per Proxy gesperrt), bitte gegenpruefen."
+}

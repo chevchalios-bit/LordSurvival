@@ -1,0 +1,189 @@
+{
+ "key": "mp5a5",
+ "name": "HK MP5A5",
+ "kategorie": "Maschinenpistole",
+ "name_knoten": "MP5A5",
+ "kit": "HkMP5A5_Kit",
+ "parts_json": "Data/ha5/parts.json",
+ "parts_dir": "Data/ha5/parts",
+ "tex_dir": "Data/tex",
+ "xml_dir": "Mod/zz_UL_HkMP5A5/Config",
+ "pack_json": "Data/pack.json",
+ "item": "gunHandgunT3HkMP5A5",
+ "eigene_props_praefix": [
+  "Ha5",
+  "Aussen"
+ ],
+ "max_textur": 8192,
+ "bildformat": "png",
+ "quelle": "Lords HkMP5A5_Kit (7DtD-Mod); Modell aus der Cyberpunk-2077-Mod 'HK SMG PACK' (laut Lords NOTIZEN_HA5.md, nur privat)",
+ "knoten": {
+  "ha5_rec": [
+   "Rahmen",
+   null,
+   "rahmen"
+  ],
+  "ha5_cock": [
+   "Spannschieber",
+   "Rahmen",
+   "verschluss"
+  ],
+  "Clip": [
+   "Magazinschacht",
+   "Rahmen",
+   "magazin"
+  ],
+  "ha5_mag": [
+   "Magazin",
+   "Magazinschacht",
+   "teil"
+  ]
+ },
+ "drehpunkt": {
+  "Magazinschacht": [
+   0.0,
+   0.053989,
+   -0.060469
+  ],
+  "Spannschieber": [
+   -0.019913,
+   0.08946,
+   0.043668
+  ]
+ },
+ "marker_unity": {
+  "Muendung": [
+   0.0,
+   0.0572,
+   0.1555
+  ],
+  "Visier_Kimme": [
+   0.0,
+   0.1115,
+   -0.2153
+  ],
+  "Visier_Korn": [
+   0.0,
+   0.111,
+   0.1064
+  ],
+  "Abzug": [
+   0.0,
+   -0.012,
+   -0.17
+  ],
+  "Spannhebel": [
+   -0.0275,
+   0.0895,
+   0.0437
+  ],
+  "Auswurf": [
+   0.028,
+   0.075,
+   -0.035
+  ],
+  "Seite_Anbau": [
+   0.03,
+   0.06,
+   0.05
+  ],
+  "Hand_L": [
+   0.0,
+   0.0,
+   0.0224
+  ]
+ },
+ "geschaetzt": [
+  "Visier_Kimme",
+  "Visier_Korn",
+  "Abzug",
+  "Auswurf",
+  "Seite_Anbau",
+  "Spannhebel"
+ ],
+ "handschutz_z": [
+  -0.26,
+  -0.14
+ ],
+ "clips": {
+  "datei": "Data/clips/smg_clips.json",
+  "quelle": "7DtD-Grundspiel SMG-Nachladen (TFP), aus Lords Kit: ROT, nur Timing-Vorlage",
+  "skala": 0.928,
+  "knoten": {
+   "Handle/Bolt": "Spannschieber",
+   "Handle/Clip": "Magazinschacht"
+  },
+  "abbild": {
+   "Reload": "nachladen"
+  },
+  "ohne_drehung": [
+   "Spannschieber"
+  ]
+ },
+ "ablaeufe": {
+  "schuss": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "keine Schuss-Kurve im Kit; Rollenverschluss innen, Spannhebel bleibt stehen"
+  },
+  "nachladen": {
+   "hinweis": "Vorlage Vanilla-SMG (TFP); Lords Mod nutzt Izayo-MP5K-Arme mit HK-Schlag auf den Spannhebel vorn links (ha5_izayo_clips.json, ROT, nicht uebernommen)"
+  },
+  "durchladen": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "Spannhebel vorn links (Marker Spannhebel) nach hinten ziehen und einrasten, HK-Schlag loest ihn"
+  },
+  "ziehen": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "wegstecken": {
+   "dauer": null,
+   "ereignisse": []
+  },
+  "inspizieren": {
+   "dauer": null,
+   "ereignisse": [],
+   "hinweis": "LordInspect.cs - neu bauen"
+  }
+ },
+ "hinweis_anbauteile": "Lord 6.12.: Alle Anbauteile sollen spaeter ihren Zweck erfuellen. Lords MP5A5 hat keine eigenen Anbauteile; erlaubt sind laut Tags nur Grundspiel-Seitenteile (Lampe/Laser, Marker Seite_Anbau) und Lauf-Anbauteile ausser Schalldaempfer/Muendungsbremse/Laufverlaengerung; keine Visiere, kein Fremdmagazin, kein Schaft.",
+ "hinweis_marker": "Kimme = Mitte Lochkimme (Trommel hinten), Korn = Ringkorn vorn, beide aus der Geometrie geschaetzt. Lords Zielwerte: ScopeCameraOffset 0.0007,-0.0125,0.0045, Neigung -2,4 Grad. Hand_L = Mitte des Vordergriffs (Lords Mod: linke Faust am Vordergriff).",
+ "fremdmarken": "Modell aus Cyberpunk-2077-Mod (Fremd-IP); HK-Beschriftung moeglich. Privat ok, vor Weitergabe ersetzen.",
+ "lizenz": {
+  "modell": "Cyberpunk-2077-Mod 'HK SMG PACK' (Nexus): ROT, nur privat, vor jeder Weitergabe ersetzen",
+  "texturen": "aus derselben Mod: ROT",
+  "animationen": "7DtD-Grundspiel SMG (TFP): ROT, nur Timing",
+  "werte_rezepte": "Lords eigene Mod-Werte (GRUEN)"
+ },
+ "skala": 1.0,
+ "hinweis_skala": "Bezug Lauf 225 mm: im Modell ca. 227 mm (Muendung bis Magazin-Oberkante vorn) -> nicht skaliert",
+ "gegenlicht_faktor": 0.9,
+ "drei_mass": {
+  "variante": "HK MP5A5 (9×19), Faktor 1,0",
+  "baugruppen": [
+   {
+    "name": "Lauf",
+    "mass": "Mündung bis Magazin-Vorderkante (Näherung)",
+    "soll": 0.225,
+    "ist": 0.227,
+    "hinweis": "HK-Angabe 225 mm (imfdb/HK-Datenblatt)"
+   },
+   {
+    "name": "Gehäuse mit 30er-Magazin",
+    "mass": "Höhe",
+    "soll": 0.26,
+    "ist": 0.262,
+    "hinweis": "HK-Angabe Höhe 260 mm"
+   },
+   {
+    "name": "Schaft (Mod-Stellung)",
+    "mass": "Gesamtlänge, Schiebeschaft halb ausgezogen, so im Modell gebaut",
+    "soll": null,
+    "ist": 0.623,
+    "hinweis": "HK: eingeschoben 550 mm, ausgezogen 700 mm; Modell hat eine feste Zwischenstellung (Mod-Schaft-Stellung, keine eigene Raste) – im Spiel als Mod-Schaft führen"
+   }
+  ]
+ }
+}
