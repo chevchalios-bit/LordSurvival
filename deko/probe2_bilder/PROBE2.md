@@ -22,41 +22,41 @@ Stand 08.12.2026. Privatprojekt, nur Gratis-Quellen (Poly Haven / ambientCG CC0,
 | fass_stahl_alt | mittel | 0.59×0.88×0.59 | 244 | 158 | 1 | 1.4 | 3.1 | 0.0 | bestanden | – |
 | reifen_alt | mittel | 0.60×0.60×0.17 | 1940 | 776 | 7 | 1.9 | 4.0 | 0.0 | bestanden | – |
 | felge_rost | mittel | 0.41×0.41×0.15 | 1940 | 1260 | 8 | 2.0 | 2.5 | – | bestanden | – |
-| muelltonne_rost | mittel | 0.65×0.91×0.55 | 1940 | 775 | 11 | 1.6 | 4.3 | – | bestanden | ohne Kollision: Griffe |
+| muelltonne_rost | mittel | 0.65×0.91×0.55 | 1940 | 775 | 6 | 1.2 | 4.0 | – | bestanden | ohne Kollision: Griffe |
 | muellsack | mittel | 0.53×0.57×0.46 | 1940 | 776 | 3 | 1.9 | 4.2 | – | bestanden | – |
 | karton | mittel | 0.39×0.34×0.52 | 1940 | 776 | 3 | 1.7 | 2.5 | 0.8 | bestanden | – |
 | holzkiste_alt | gross | 1.24×0.82×0.84 | 552 | 468 | 5 | 2.0 | 4.1 | 0.0 | bestanden (Entscheidung QS: p95 = 2,00 cm) | – |
 | koffer | mittel | 0.69×0.57×0.24 | 1939 | 775 | 1 | 0.7 | 2.5 | 0.1 | bestanden | – |
 | gummistiefel | mittel | 0.09×0.37×0.27 | 1940 | 776 | 2 | 1.5 | 4.3 | 0.0 | bestanden | – |
-| flasche_gruen | mittel | 0.08×0.32×0.08 | 1938 | 775 | 1 | 0.7 | 2.2 | 0.3 | bestanden | – |
-| flasche_klar | mittel | 0.08×0.31×0.08 | 1940 | 775 | 1 | 0.8 | 0.9 | 0.4 | bestanden | – |
+| flasche_gruen | mittel | 0.08×0.32×0.08 | 1938 | 775 | 1 | 0.7 | 2.4 | – | bestanden | – |
+| flasche_klar | mittel | 0.08×0.31×0.08 | 1940 | 775 | 1 | 0.9 | 1.0 | – | bestanden | – |
 | ast_trocken | gross | 0.32×0.34×1.30 | 5933 | 2373 | 6 | 1.6 | 2.1 | – | bestanden | ohne Kollision: Zweige unter 3 cm |
 | stein_klein | klein | 0.07×0.03×0.14 | 484 | 192 | 0 | – | – | – | keine (< 30 cm) | – |
 | ziegelschutt | gross | 1.73×0.09×1.60 | 5740 | 2295 | 2 | 1.6 | 2.8 | – | bestanden | – |
 | blech_rost | mittel | 0.79×0.25×0.32 | 1940 | 904 | 1 | 1.7 | 3.9 | – | bestanden | – |
 | rohr_kunststoff | mittel | 0.92×0.11×0.13 | 1940 | 776 | 1 | 1.4 | 4.7 | 0.8 | bestanden | – |
 | kabeltrommel | mittel | 0.65×0.28×0.65 | 624 | 404 | 7 | 1.8 | 3.1 | – | bestanden | – |
-| farbeimer | mittel | 0.41×0.36×0.44 | 1732 | 1125 | 1 | 1.6 | 2.9 | 0.7 | bestanden | ohne Kollision: Bügel |
+| farbeimer | mittel | 0.41×0.36×0.44 | 1732 | 1125 | 1 | 1.8 | 3.1 | – | bestanden | ohne Kollision: Bügel |
 | schubkarre | gross | 1.85×0.84×0.76 | 3960 | 1584 | 22 | 1.8 | 4.2 | – | bestanden | ohne Kollision: Schrauben/Nieten < 6 cm |
 
 ## Messtabelle B – Eigenbau-Teile Probe 2 (Punkte 1–22) (52 bestanden, 0 nicht bestanden, 13 nur Raycast, 16 ohne Kollision, 0 fehlen)
 | Teil | Klasse | B×H×T m | LOD0 Δ | LOD1 Δ | Hüllen | p95 cm | max cm | Abstellfl. cm | Ergebnis | Grund / Hinweis |
 |---|---|---|---|---|---|---|---|---|---|---|
-| scherbe_klar_1 | klein | 0.09×0.02×0.06 | 136 | – | 0 | – | – | – | keine (< 30 cm) | Glasfläche eigenes Material 'glas' (#b8c2bf, roughness 0.08, opak) für Fake-Glas-Shader |
-| scherbe_klar_2 | klein | 0.15×0.03×0.22 | 256 | – | 0 | – | – | – | keine (< 30 cm) | Glasfläche eigenes Material 'glas' (#b8c2bf, roughness 0.08, opak) für Fake-Glas-Shader |
-| scherbe_gruen_1 | klein | 0.09×0.01×0.08 | 136 | – | 0 | – | – | – | keine (< 30 cm) | Glasfläche eigenes Material 'glas' (#4a6b3a, roughness 0.08, opak) für Fake-Glas-Shader |
-| scherbe_braun_1 | klein | 0.05×0.01×0.07 | 176 | – | 0 | – | – | – | keine (< 30 cm) | Glasfläche eigenes Material 'glas' (#5a3a1e, roughness 0.08, opak) für Fake-Glas-Shader |
-| scherbenhaufen_fenster | mittel | 0.60×0.07×0.53 | 1144 | 456 | 1 | 2.0 | 2.6 | – | bestanden | – |
-| scherbenhaufen_flasche | mittel | 0.45×0.04×0.32 | 1940 | 776 | 1 | 1.6 | 1.8 | – | bestanden | – |
-| bierflasche_stehend | klein | 0.07×0.26×0.07 | 485 | 193 | 1 | – | – | – | raycastonly (aufhebbar) | Glasfläche eigenes Material 'glas' (#5a3a1e, roughness 0.08, opak) für Fake-Glas-Shader |
-| bierflasche_liegend | klein | 0.26×0.07×0.09 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | Glasfläche eigenes Material 'glas' (#5a3a1e, roughness 0.08, opak) für Fake-Glas-Shader |
+| scherbe_klar_1 | klein | 0.07×0.02×0.08 | 256 | – | 0 | – | – | – | keine (< 30 cm) | ganzes Teil Glas: gebackenes Material 'glas' (Fläche dunkel, Bruchkante heller, Staub unten) für Fake-Glas-Shader |
+| scherbe_klar_2 | klein | 0.14×0.04×0.10 | 176 | – | 0 | – | – | – | keine (< 30 cm) | ganzes Teil Glas: gebackenes Material 'glas' (Fläche dunkel, Bruchkante heller, Staub unten) für Fake-Glas-Shader |
+| scherbe_gruen_1 | klein | 0.05×0.02×0.09 | 216 | – | 0 | – | – | – | keine (< 30 cm) | ganzes Teil Glas: gebackenes Material 'glas' (Fläche dunkel, Bruchkante heller, Staub unten) für Fake-Glas-Shader |
+| scherbe_braun_1 | klein | 0.04×0.02×0.08 | 136 | – | 0 | – | – | – | keine (< 30 cm) | ganzes Teil Glas: gebackenes Material 'glas' (Fläche dunkel, Bruchkante heller, Staub unten) für Fake-Glas-Shader |
+| scherbenhaufen_fenster | mittel | 0.64×0.06×0.53 | 464 | 184 | 1 | 1.9 | 2.3 | – | bestanden | – |
+| scherbenhaufen_flasche | mittel | 0.32×0.08×0.33 | 1432 | 572 | 2 | 1.3 | 1.8 | – | bestanden | – |
+| bierflasche_stehend | klein | 0.07×0.26×0.07 | 485 | 193 | 1 | – | – | – | raycastonly (aufhebbar) | Glasfläche eigenes Material 'glas' (#3d2814, roughness 0.08, opak) für Fake-Glas-Shader |
+| bierflasche_liegend | klein | 0.26×0.07×0.09 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | Glasfläche eigenes Material 'glas' (#3d2814, roughness 0.08, opak) für Fake-Glas-Shader |
 | bierflasche_zerbrochen | mittel | 0.37×0.14×0.34 | 1940 | 775 | 2 | 1.3 | 3.0 | – | bestanden | – |
-| wodkaflasche_stehend | klein | 0.07×0.27×0.07 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | Glasfläche eigenes Material 'glas' (#b8c2bf, roughness 0.08, opak) für Fake-Glas-Shader |
-| wodkaflasche_liegend | klein | 0.14×0.07×0.27 | 485 | 194 | 1 | – | – | – | raycastonly (aufhebbar) | Glasfläche eigenes Material 'glas' (#b8c2bf, roughness 0.08, opak) für Fake-Glas-Shader |
-| wodkaflasche_zerbrochen | klein | 0.20×0.15×0.17 | 484 | 193 | 0 | – | – | – | keine (< 30 cm) | Glasfläche eigenes Material 'glas' (#b8c2bf, roughness 0.08, opak) für Fake-Glas-Shader |
+| wodkaflasche_stehend | klein | 0.07×0.27×0.07 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | Glasfläche eigenes Material 'glas' (#8f9893, roughness 0.08, opak) für Fake-Glas-Shader |
+| wodkaflasche_liegend | klein | 0.14×0.07×0.27 | 485 | 194 | 1 | – | – | – | raycastonly (aufhebbar) | Glasfläche eigenes Material 'glas' (#8f9893, roughness 0.08, opak) für Fake-Glas-Shader |
+| wodkaflasche_zerbrochen | klein | 0.20×0.15×0.17 | 484 | 193 | 0 | – | – | – | keine (< 30 cm) | Glasfläche eigenes Material 'glas' (#8f9893, roughness 0.08, opak) für Fake-Glas-Shader |
 | dose_heil | klein | 0.07×0.12×0.07 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | – |
 | dose_eingedrueckt | klein | 0.08×0.07×0.12 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | – |
-| dose_platt | klein | 0.08×0.02×0.08 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | – |
+| dose_platt | klein | 0.08×0.02×0.07 | 484 | 193 | 1 | – | – | – | raycastonly (aufhebbar) | – |
 | tuete_zerknuellt | klein | 0.26×0.13×0.18 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | – |
 | tuete_halbvoll | mittel | 0.35×0.33×0.20 | 1940 | 776 | 1 | 0.7 | 1.2 | – | bestanden | – |
 | tuete_zerrissen | mittel | 0.50×0.02×0.40 | 1940 | 776 | 1 | 0.8 | 1.0 | – | bestanden | – |
@@ -65,23 +65,23 @@ Stand 08.12.2026. Privatprojekt, nur Gratis-Quellen (Poly Haven / ambientCG CC0,
 | zeitungsstapel | mittel | 0.34×0.12×0.44 | 1938 | 774 | 1 | 1.6 | 4.5 | – | bestanden | – |
 | zeitung_offen | mittel | 0.60×0.03×0.42 | 1938 | 774 | 1 | 0.5 | 0.8 | – | bestanden | – |
 | karton_platt | mittel | 1.00×0.06×0.60 | 1940 | 776 | 1 | 2.0 | 2.5 | – | bestanden | – |
-| ziegel_halb | klein | 0.16×0.07×0.16 | 484 | 192 | 0 | – | – | – | keine (< 30 cm) | – |
-| ziegel_ecke | klein | 0.11×0.07×0.13 | 484 | 192 | 0 | – | – | – | keine (< 30 cm) | – |
-| ziegel_dreiviertel | klein | 0.20×0.07×0.22 | 484 | 192 | 0 | – | – | – | keine (< 30 cm) | – |
-| ziegel_splitter | klein | 0.11×0.05×0.10 | 484 | 192 | 0 | – | – | – | keine (< 30 cm) | – |
-| ziegel_moertel | klein | 0.17×0.07×0.16 | 485 | 193 | 0 | – | – | – | keine (< 30 cm) | – |
-| ziegel_ganz_bestossen | klein | 0.21×0.07×0.20 | 484 | 192 | 0 | – | – | – | keine (< 30 cm) | – |
-| ziegelhaufen_klein | mittel | 0.73×0.37×0.60 | 1939 | 775 | 8 | 1.9 | 3.6 | – | bestanden | – |
-| ziegelhaufen_gross | mittel | 1.10×0.44×0.91 | 1938 | 774 | 9 | 1.7 | 5.0 | – | bestanden | – |
+| ziegel_halb | klein | 0.14×0.07×0.14 | 484 | 192 | 0 | – | – | – | keine (< 30 cm) | – |
+| ziegel_ecke | klein | 0.15×0.07×0.11 | 484 | 192 | 0 | – | – | – | keine (< 30 cm) | – |
+| ziegel_dreiviertel | klein | 0.18×0.07×0.20 | 485 | 193 | 0 | – | – | – | keine (< 30 cm) | – |
+| ziegel_splitter | klein | 0.10×0.07×0.10 | 484 | 192 | 0 | – | – | – | keine (< 30 cm) | – |
+| ziegel_moertel | klein | 0.15×0.07×0.15 | 484 | 192 | 0 | – | – | – | keine (< 30 cm) | – |
+| ziegel_ganz_bestossen | klein | 0.25×0.07×0.13 | 484 | 192 | 0 | – | – | – | keine (< 30 cm) | – |
+| ziegelhaufen_klein | mittel | 0.67×0.43×0.59 | 1939 | 775 | 9 | 1.8 | 3.5 | – | bestanden | – |
+| ziegelhaufen_gross | mittel | 1.07×0.45×0.90 | 1940 | 775 | 11 | 1.4 | 5.0 | – | bestanden | – |
 | europalette | gross | 1.20×0.16×0.81 | 5820 | 2328 | 4 | 1.9 | 4.7 | 0.8 | bestanden | – |
 | palettenstapel | gross | 1.26×0.45×0.84 | 5820 | 2328 | 11 | 1.9 | 4.7 | 0.9 | bestanden | – |
-| laub_30 | mittel | 0.45×0.20×0.41 | 390 | 156 | 1 | 0.5 | 1.1 | – | bestanden | ohne Kollision: Blattkarten |
-| laub_80 | mittel | 0.96×0.33×0.85 | 1158 | 463 | 1 | 1.6 | 2.9 | – | bestanden | ohne Kollision: Blattkarten |
-| laub_150 | gross | 1.70×0.46×1.46 | 2990 | 1196 | 3 | 1.9 | 3.8 | – | bestanden | ohne Kollision: Blattkarten |
+| laub_30 | mittel | 0.42×0.22×0.40 | 390 | 156 | 1 | 0.5 | 1.1 | – | bestanden | ohne Kollision: Blattkarten |
+| laub_80 | mittel | 0.99×0.33×0.85 | 1158 | 463 | 1 | 1.6 | 2.9 | – | bestanden | ohne Kollision: Blattkarten |
+| laub_150 | gross | 1.71×0.48×1.45 | 2990 | 1196 | 3 | 1.9 | 3.7 | – | bestanden | ohne Kollision: Blattkarten |
 | kegel_stehend | mittel | 0.32×0.50×0.32 | 1940 | 776 | 4 | 1.6 | 3.2 | – | bestanden | – |
 | kegel_liegend | mittel | 0.45×0.31×0.52 | 1940 | 776 | 4 | 1.6 | 3.3 | – | bestanden | – |
 | jacke | gross | 1.42×0.08×0.78 | 5820 | 2328 | 2 | 1.5 | 2.5 | – | bestanden | – |
-| hose | mittel | 0.57×0.04×1.00 | 1940 | 776 | 1 | 1.3 | 1.8 | – | bestanden | – |
+| hose | mittel | 0.51×0.04×1.02 | 1940 | 776 | 1 | 1.3 | 2.1 | – | bestanden | – |
 | schuh | klein | 0.20×0.11×0.22 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | – |
 | muetze | klein | 0.21×0.09×0.20 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | – |
 | fass_rotweiss | mittel | 0.61×0.88×0.61 | 1940 | 776 | 1 | 1.5 | 1.9 | 0.7 | bestanden | – |
@@ -142,6 +142,17 @@ Nach Sichtung der Spielbilder (Schritt 7). Kontrolle per Blender-Bild je Teil (`
 - **Z4 gedeckte Palette:** Das blaue Fass ist **fass_stahl_alt** (Fab-Stahlfass). Es ist jetzt verblasst und entsättigt, mit Schmutz im unteren Viertel. **kegel_stehend/_liegend**: Orange verblichen, Streifen grauer, Schmutz unten stärker. **muellsack**, **muellsack_prall**, **muellsack_eingesunken**: Roughness mindestens 0,50 (vorher 0,21–0,42).
 - **kistenpalette, gewehrkiste, gewehrkiste_offen:** Jedes Brett zeigt genau eine Planke der Holztextur, mit Maserung längs und zufälligem Versatz je Brett. Damit gibt es kein Raster und keine sichtbare Wiederholung mehr. Bei den Griffleisten der Gewehrkiste fehlte das Material (weiß), das ist behoben.
 - **Werkzeug:** `umwandeln.py` hat einen neuen Job-Schalter `verwittern` (entsättigen, abdunkeln, verblassen, Schmutz unten, Roughness-Untergrenze vor dem Bake).
+
+## Nacharbeit 2c (Glas, Dose, Stein, Ziegel, Hose, Laub, Mütze)
+Nach den Cloud-Spielbildern von fadd701 (Schritt 8). Kontrolle per Blender-Bild je Teil, keine Godot-Renders auf dem PC.
+- **Glasscherben** (scherbe_*, scherbenhaufen_*): Das Glas ist jetzt dunkel, grün #2f4426, braun #3d2814, klar #8f9893. Die Scherben sind 4 mm dick, die Bruchkante ist ein eigener, hellerer Rand, unten liegt Staub und Erde. Sie liegen verkantet (Einzelscherben 9–20°). In den Haufen liegen weniger, dafür größere Scherben (2,5–11 cm, vorher 1,2–11 cm bei mehr als doppelter Anzahl). Das ganze Teil wird gebacken; das Material heißt weiter `glas` (für den späteren Fake-Glas-Shader). **Flaschen** (bier*, wodka*, flasche_gruen/klar) behalten die flache Glasfläche `glas`, jetzt in denselben gedeckten Farben.
+- **dose_heil / _eingedrueckt / _platt:** Deckel, Lasche, Bördelrand und Boden sind Alu (metallic 1, roughness 0,35, leicht verschmutzt). Der Lack ist gedeckt, zweifarbig und ausgeblichen: Rot, Grün, Blau, nicht mehr Rosa.
+- **stein_klein** (Poly Haven): Er ist jetzt grau-braun entsättigt, Roughness ≥ 0,85, also nicht mehr kunststoffglatt. Die Roughness-Karte der Quelle kam beim Bake als konstant 0,5 an, das war die Glätte. Die Normal-Map hat Detail (Streuung 0,13).
+- **ziegel_* / ziegelhaufen_*:** neues Ziegelmaterial. Poren kommen aus der Scan-Normal-Map und einem feinen Bump. Jeder Stein hat einen eigenen Farbton zwischen rot-braun und orange, dazu Brandflecken und Staub. Bruchflächen sind ein eigenes Material, heller und rauer. Die Mörtelreste bleiben grau-weiß.
+- **hose:** Sie ist neu gebaut als ein zusammenhängendes Stück (Bund und zwei Beine, verschmolzen) und flach liegend. Stoffdicke etwa 4 cm sichtbar, Querfalten an Knie und Knöchel, das linke Bein ist am Knie zurückgeschlagen. Jeansblau verblichen mit Schmutz. Maße 1,02 m lang × 0,51 m breit.
+- **laub_30 / _80 / _150:** Der Blatt-Atlas ist gedeckter: weniger Sättigung, Ocker und Braun statt Gelb. Ein Drittel der Blätter sind dunkle Feuchtblätter; sie liegen bevorzugt im unteren Teil des Haufens. Der Boden darunter ist dunkler.
+- **muetze:** gedecktes Marine-Grau statt Blau.
+- **Fehler in der Pipeline behoben (Ursache für den schwarzen Dosendeckel):** Der Farb-Bake (Cycles, Diffuse-Farbe) lieferte für metallische Flächen Schwarz. Jetzt wird Metallic für den Farb-Bake auf 0 gesetzt und erst danach als eigene Karte gebacken. Die Dosen sind neu gebacken, dazu die Probe-1-Teile mit Metallflächen (muelltonne_rost, schubkarre, farbeimer, koffer, fass_stahl_alt). Ihre Metallflächen sind jetzt hell statt schwarz; die Kollisionswerte sind unverändert bestanden.
 
 ## Bilder
 - Vergleichsbögen `probe2_p1_vergleich_*.jpg` und `probe2_eigen_vergleich_*.jpg`: Hochpoly | LOD0 | LOD1 | Kollision (grün, bzw. Raycast-Form) aus 1,5 m | Hochpoly/LOD0/LOD1 aus 8 m, roter 1,80-m-Balken bei mittel/groß.
