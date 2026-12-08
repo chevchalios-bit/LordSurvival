@@ -305,7 +305,7 @@ public sealed partial class ZombieSim
                 if (Timer[i] <= 0 || Arrived(i, 1.5f)) { State[i] = HordeId[i] >= 0 ? ZState.Horde : ZState.Idle; Timer[i] = 6f; HomeX[i] = X[i]; HomeZ[i] = Z[i]; }
                 break;
             case ZState.Chase:
-                speed = Speed[i] * (p.SightRadius < 25f ? 3.6f : 3.0f); // nachts schneller
+                speed = Speed[i] * (p.SightRadius < 25f ? 3.6f * GameSettings.ZombieSpeedNight : 3.0f * GameSettings.ZombieSpeedDay); // nachts schneller; R-E1 einstellbar
                 if (Timer[i] <= 0)
                 {
                     // Spur verloren: Horde-Mitglieder kehren zum Zug zurück

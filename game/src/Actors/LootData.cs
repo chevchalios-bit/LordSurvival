@@ -93,9 +93,19 @@ public static class LootData
             for (int i = 0; i < w.Length; i++)
             {
                 acc += w[i];
-                if (x < acc) { var e = t.Entries[i]; res[e.Id] = (res.TryGetValue(e.Id, out var c) ? c : 0) + r.Int(e.Min, e.Max + 1); break; }
+                if (x < acc) { var e = t.Entries[i]; res[e.Id] = (res.TryGetValue(e.Id, out var c) ? c : 0) + Amount(r.Int(e.Min, e.Max + 1), r); break; }
             }
         }
         return res;
+    }
+
+    /// <summary>Beutemenge (R-E1, 7DtD „LootAbundance“): Stückzahl × Faktor, Rest zufällig gerundet, mindestens 1. Bei 100 % unverändert und ohne zusätzlichen Wurf.</summary>
+    private static int Amount(int n, Rng r)
+    {
+        float f = GameSettings.LootAmount;
+        if (f == 1f) return n;
+        float x = n * f; int k = (int)x;
+        if (r.Range(0, 1) < x - k) k++;
+        return Math.Max(1, k);
     }
 }

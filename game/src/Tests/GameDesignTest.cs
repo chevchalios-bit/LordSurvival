@@ -34,6 +34,9 @@ public static class GameDesignTest
         Try("Regel R-W2: Makarov aus Teilen am Ballistiktisch, Teile findbar und handelbar, Montage ohne Handelsgewinn", WeaponPartsRule);
         Try("Regel R-L2: Beutedatei vollständig, gültig und reproduzierbar", LootDataValid);
         Try("Regel R-L3: Gebäudezustand ändert die Beute (gut erhalten > zerstört > völlig zerstört)", LootStates);
+        Try("Regel R-E1: Einstellungsliste gültig (Schlüssel eindeutig, Standard im Bereich)", SettingsValid);
+        Try("Regel R-E1: Standardwerte ändern nichts am bisherigen Spiel", SettingsDefaultsIdentity);
+        Try("Regel R-E1: geänderte Einstellungen wirken (Beute, Hunger, Durst, Zombietempo, Uhr, Blutmond)", SettingsTakeEffect);
         return res;
     }
 
@@ -200,5 +203,65 @@ public static class GameDesignTest
         bool futureTables = LootData.D.Tables.ContainsKey("polizei") && LootData.D.Tables.ContainsKey("waffenschrank");
         bool ok = recipe && defs && loot && spring && fair && futureTables;
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
+    }
+
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor" };
+
+    private static (bool, string) SettingsValid()
+    {
+        var all = GameSettings.D.Settings; var bad = new List<string>();
+        foreach (var g in all.GroupBy(d => d.Key).Where(g => g.Count() > 1)) bad.Add("doppelt " + g.Key);
+        foreach (var d in all)
+        {
+            if (string.IsNullOrEmpty(d.Name) || string.IsNullOrEmpty(d.Category)) bad.Add("ohne Name/Kategorie " + d.Key);
+            float v = GameSettings.DefaultOf(d);
+            if (d.Range is { Length: 2 } && (v < d.Range[0] || v > d.Range[1] || d.Range[0] >= d.Range[1])) bad.Add($"{d.Key} {v} außerhalb {d.Range[0]}–{d.Range[1]}");
+            if (d.Type == "auswahl" && (d.Options == null || d.Options.Length < 2)) bad.Add("Auswahl ohne Optionen " + d.Key);
+        }
+        var wired = all.Where(d => d.Wired).Select(d => d.Key).OrderBy(k => k).ToArray();
+        if (!wired.SequenceEqual(WiredKeys.OrderBy(k => k))) bad.Add("eingebaut: " + string.Join(",", wired));
+        return (bad.Count == 0 && all.Count >= 30, bad.Count == 0 ? $"{all.Count} Einstellungen, {wired.Length} eingebaut" : string.Join("; ", bad.Take(6)));
+    }
+
+    private static (bool, string) SettingsDefaultsIdentity()
+    {
+        GameSettings.ResetAll();
+        var bm = new BloodMoonSettings(); var clock = new WorldClock();
+        GameSettings.Apply(clock, bm);
+        var bad = new List<string>();
+        void Eq(string k, float code) { if (GameSettings.Get(k) != code) bad.Add($"{k} {GameSettings.Get(k)}≠{code}"); }
+        Eq("tageslaenge", (float)clock.RealMinutesPerDay); Eq("blutmond_intervall", bm.Interval); Eq("blutmond_fenster", bm.Window);
+        Eq("blutmond_warnung", bm.WarnHour); Eq("blutmond_gegner_max", bm.AliveMax);
+        Eq("tageslaenge", 60f); Eq("blutmond_intervall", 7); Eq("blutmond_gegner_max", 150);
+        if (GameSettings.ZombieSpeedDay != 1f || GameSettings.ZombieSpeedNight != 1f || GameSettings.LootAmount != 1f || GameSettings.HungerRate != 1f || GameSettings.ThirstRate != 1f) bad.Add("Faktor ≠ 1");
+        return (bad.Count == 0, bad.Count == 0 ? "Uhr 60 min/Tag, Blutmond alle 7±1 Tage ab 18 Uhr Warnung, 150 Gegner, alle Faktoren 100 %" : string.Join("; ", bad));
+    }
+
+    private static int LootSum(int n) { int sum = 0; for (ulong s = 1; s <= (ulong)n; s++) foreach (var c in Inventory.RollLoot(s * 104729UL, "_standard").Values) sum += c; return sum; }
+
+    private static (bool, string) SettingsTakeEffect()
+    {
+        try
+        {
+            GameSettings.ResetAll();
+            int baseLoot = LootSum(3000);
+            GameSettings.Set("beute_menge", 200); int dbl = LootSum(3000);
+            float lootRatio = dbl / (float)baseLoot;
+            GameSettings.Set("hunger_faktor", 0); GameSettings.Set("durst_faktor", 200);
+            var sv = new Survival(); float f0 = sv.Food, w0 = sv.Water; sv.Tick(1f, false, 60);
+            var sv1 = new Survival(); GameSettings.Set("durst_faktor", 100); sv1.Tick(1f, false, 60);
+            bool hungerOk = sv.Food == f0 && MathF.Abs((w0 - sv.Water) - 2f * (w0 - sv1.Water)) < 1e-3f;
+            GameSettings.Set("zombie_tempo_nacht", 150);
+            bool zOk = GameSettings.ZombieSpeedNight == 1.5f && GameSettings.ZombieSpeedDay == 1f;
+            float clamped = GameSettings.Set("tageslaenge", 1000);
+            GameSettings.Set("blutmond_intervall", 14); GameSettings.Set("blutmond_gegner_max", 64);
+            var clock = new WorldClock(); var bm = new BloodMoonSettings(); GameSettings.Apply(clock, bm);
+            bool applyOk = clamped == 240f && clock.RealMinutesPerDay == 240 && bm.Interval == 14 && bm.AliveMax == 64 && bm.Window == 1;
+            bool saveOk = GameSettings.SaveUser().Contains("blutmond_intervall") && !GameSettings.SaveUser().Contains("blutmond_fenster");
+            GameSettings.ResetAll(); bool loadOk = GameSettings.LoadUser("{\"beute_menge\": 50, \"gibt_es_nicht\": 3}") == null && GameSettings.LootAmount == 0.5f;
+            bool ok = lootRatio > 1.8f && lootRatio < 2.2f && hungerOk && zOk && applyOk && saveOk && loadOk;
+            return (ok, $"Beute ×{lootRatio:0.00} bei 200 %, Hunger 0 % ok={hungerOk}, Durst 200 % doppelt, Zombies nachts 150 % ok={zOk}, Tageslänge 1000→{clamped}, Uhr/Blutmond übernommen={applyOk}, Datei nur Geändertes={saveOk}, Laden={loadOk}");
+        }
+        finally { GameSettings.ResetAll(); }
     }
 }

@@ -119,6 +119,7 @@ public partial class Main : Node3D
         // Kapitel 10d: keine blockierenden Gen2-Sammlungen im laufenden Spiel; volle Bereinigung nur bei Ladepausen
         if (!args.Contains("--test")) System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
         LoadBalance(args.Contains("--test"));
+        LoadSettings(args.Contains("--test"));
         if (args.Contains("--test"))
         {
             string outDir = ProjectSettings.GlobalizePath("res://").TrimEnd('/', '\\');
@@ -1622,6 +1623,18 @@ public partial class Main : Node3D
             else if (BloodMoon.Load(File.ReadAllText(f)) is { } err) GD.PushWarning($"blutmond.json nicht übernommen ({err}), Startwerte gelten.");
         }
         catch (Exception e) { GD.PushWarning("Balancewerte: " + e.Message); }
+    }
+    /// <summary>Spieleinstellungen (R-E1): user://spieleinstellungen.json, nur geänderte Schlüssel; Tests immer mit Standard.</summary>
+    private void LoadSettings(bool test)
+    {
+        if (test) return;
+        try
+        {
+            string f = Path.Combine(SaveRoot, "spieleinstellungen.json");
+            if (File.Exists(f) && GameSettings.LoadUser(File.ReadAllText(f)) is { } err) GD.PushWarning($"spieleinstellungen.json nicht übernommen ({err}), Standard gilt.");
+            GameSettings.Apply(_clock, BloodMoon.S);
+        }
+        catch (Exception e) { GD.PushWarning("Spieleinstellungen: " + e.Message); }
     }
     private string LastWorldFile => Path.Combine(SaveRoot, "letzte_welt.txt");
 
