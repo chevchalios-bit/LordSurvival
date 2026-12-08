@@ -75,11 +75,11 @@ internal static class Musterhaus
         LandBau.EdgeStrips(p, Up, BMat.Holz);
 
         // Innenwände Erdgeschoss: z = 5 quer (Türen x 2 Küche→Wohnen, x 6 Flur→Wohnen), x = 4 längs vorn (Tür z 6 Küche↔Flur)
-        InnerLine(p, Y, true, 5, 1, W - 1, new[] { 2, 6 }, BMat.Putz);
-        InnerLine(p, Y, false, 4, 6, D - 1, new[] { 6 }, BMat.Putz);
+        InnerLine(p, Y, true, 5, 1, W - 1, new[] { 2, 6 }, BMat.Tapete);
+        InnerLine(p, Y, false, 4, 6, D - 1, new[] { 6 }, BMat.Vertaefelung);
         // Obergeschoss: z = 5 quer (Tür x 6 Flur→Schlafzimmer), x = 4 längs vorn (Tür z 6 Flur→Bad)
-        InnerLine(p, Up, true, 5, 1, W - 1, new[] { 6 }, BMat.Putz);
-        InnerLine(p, Up, false, 4, 6, D - 1, new[] { 6 }, BMat.Putz);
+        InnerLine(p, Up, true, 5, 1, W - 1, new[] { 6 }, BMat.Tapete);
+        InnerLine(p, Up, false, 4, 6, D - 1, new[] { 6 }, BMat.Tapete);
         foreach (var (lx, lz, y, alongX) in new[] { (2, 5, Y, true), (6, 5, Y, true), (4, 6, Y, false), (6, 5, Up, true), (4, 6, Up, false) })
         {
             var (x, z) = L(lx, lz);
@@ -256,11 +256,11 @@ internal static class Musterhaus
         // Einfahrt links: Kies, Mülltonnen an der Hauswand, Anker für ein Autowrack
         for (float z = fz1 + 0.4f; z > 1f; z -= 1.0f)
             for (float x = -3f; x < -0.4f; x += 1.0f)
-                if (((int)(z * 7 + x * 3)) % 5 != 0) Lit(x + 0.5f, z, new Vector3(0.95f, 0.02f, 0.95f), "Kies", Mat.Concrete);
+                if (((int)(z * 7 + x * 3)) % 3 == 0) Lit(x + 0.5f, z, new Vector3(0.9f, 0.015f, 0.9f), "Kies", Mat.Roof);
         Prop(-0.5f, 8.3f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
         Prop(-0.5f, 7.4f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
         Lit(-1.2f, 7.9f, new Vector3(0.5f, 0.45f, 0.45f), "Muellsack", Mat.Carpet);
-        p.Deko.Add((new Vector3(X0 - 2f, u.Ground(X0 - 2f, Z0 + 12f), Z0 + 12f), new Vector2(0, 1), "wrack_pkw"));
+        p.Deko.Add((new Vector3(X0 - 1.8f, u.Ground(X0 - 1.8f, Z0 + D + 2.5f), Z0 + D + 2.5f), new Vector2(0, 1), "wrack_pkw"));
 
         // Garten hinten: Wäscheleine, Holzstapel am Schornstein, Hackklotz, Schuppen in der Ecke, Fass, Reifen
         foreach (float x in new[] { 1.0f, 6.0f }) Prop(x, -6.0f, new Vector3(0.08f, 2.1f, 0.08f), "Waeschepfahl", Mat.Steel);
@@ -287,7 +287,8 @@ internal static class Musterhaus
         // Bewuchs-Anker: Hecke am Sockel vorn, Büsche an den Ecken, Efeu an der Westwand, Moos auf dem Vordach
         foreach (var (x, z, nx, nz) in new[] { (-0.5f, 2f, -1f, 0f), (W + 0.5f, 8f, 1f, 0f), (1f, D + 2.6f, 0f, 1f), (W - 0.5f, -0.6f, 0f, -1f) })
             p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), "busch_sockel"));
-        p.Deko.Add((new Vector3(X0 - 0.15f, p.Yg, Z0 + 5f), new Vector2(-1, 0), "efeu_wand"));
+        p.Deko.Add((new Vector3(X0 + 0.4f, u.Ground(X0 - 0.3f, Z0 + 2.2f), Z0 + 2.2f), new Vector2(-1, 0), "efeu_wand"));
+        p.Deko.Add((new Vector3(X0 + 6.5f, u.Ground(X0 + 6.5f, Z0 - 0.3f), Z0 + 0.4f), new Vector2(0, -1), "efeu_wand"));
     }
 
     /// <summary>Gartenschuppen 3 × 3 Zellen aus Holz mit Pultdach und offener Tür.</summary>
@@ -309,7 +310,7 @@ internal static class Musterhaus
                     if (ex && ez) { Put(p, x, y, z, WallCorner, BMat.Holz, x == x0 ? (z == z0 ? 0 : 3) : (z == z0 ? 1 : 2), Part.Ecke); continue; }
                     Put(p, x, y, z, WallMid, BMat.Holz, ez ? 0 : 1, Part.Wand);
                 }
-                Put(p, x, y0 + 2, z, Plate(2, 6), BMat.Blech, RiseRot(0, 1), Part.Dach);
+                Put(p, x, y0 + 2, z, BShape.Platte, BMat.Blech, 0, Part.Dach);
             }
     }
 

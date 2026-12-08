@@ -1092,6 +1092,21 @@ public static partial class PoiBlocks
 
     /// <summary>Teile in die Orts-Structure schreiben: Blöcke als geformte Teile (Kollision je 16-m-Abschnitt), Träger nach Statik,
     /// Möbel, Behälter, Tür, Requisiten und Trümmer.</summary>
+    /// <summary>Wrack ohne eigene Rost-Textur: Lack stumpf, dunkler und bräunlich (bis TA-Rostmaterial kommt).</summary>
+    static void Verwittern(Node n)
+    {
+        if (n is MeshInstance3D mi && mi.Mesh != null)
+            for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
+                if ((mi.GetSurfaceOverrideMaterial(s) ?? mi.Mesh.SurfaceGetMaterial(s)) is BaseMaterial3D m)
+                {
+                    var d = (BaseMaterial3D)m.Duplicate();
+                    d.AlbedoColor = d.AlbedoColor * new Color(0.52f, 0.45f, 0.38f);
+                    d.Roughness = 0.92f; d.Metallic *= 0.4f;
+                    mi.SetSurfaceOverrideMaterial(s, d);
+                }
+        foreach (var c in n.GetChildren()) Verwittern(c);
+    }
+
     public static Plan Build(Structure st, Building b, Settlement s, List<BuildingFactory.ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker, Rng r)
     {
         var p = Design(w, b, bunker, r);
@@ -1175,10 +1190,22 @@ public static partial class PoiBlocks
         // Deko-Anker mit vorhandenem Modell zeichnen (Fahrzeugwracks; Bewuchs folgt vom TA/Welt)
         foreach (var (pos, dir, set) in p.Deko)
         {
+            if (set == "efeu_wand")
+            {
+                // TA-Efeumatte (Art.Efeu): Ebene XY, Vorderseite +Z, 4 cm vor der Wand, Unterkante auf dem Boden
+                var ivy = Art.Efeu(new Vector2(2f, 3.2f), 0.8f, true);
+                float yaw = MathF.Atan2(dir.X, dir.Y);
+                ivy.Rotation = new Vector3(0, yaw, 0);
+                ivy.Position = pos + new Vector3(dir.X, 0, dir.Y) * 0.04f + new Vector3(0, 1.6f, 0);
+                ivy.Name = "Efeu";
+                st.Root.AddChild(ivy);
+                continue;
+            }
             string path = set switch { "wrack_pkw" => "res://assets/fahrzeuge/fahrzeug_gelaendewagen.glb", _ => null };
             if (path == null || !ResourceLoader.Exists(path)) continue;
             var car = GD.Load<PackedScene>(path).Instantiate<Node3D>();
             car.Position = pos; car.Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y) + 0.25f, 0); car.Name = "Wrack";
+            Verwittern(car);
             st.Root.AddChild(car);
         }
         // Lampen (S17, Ober-QS-Auflage Liste P): warmes Licht nur nah, ohne Schatten, aus ab 30 m
