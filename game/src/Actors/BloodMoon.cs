@@ -67,8 +67,7 @@ public sealed class BloodMoonSettings
     public float PartyFalloff = 0.5f;   // Gruppenstufe im Koop: höchster Spieler ×1, zweiter ×0,5, dritter ×0,25 …
     public float ToughnessMaxBonus = 1f; public int ToughnessFullLevel = 40;
     public float SpawnMinDistance = 38f, SpawnMaxDistance = 60f;
-    public bool RestRegulars = true;    // reguläre Zombies ruhen in der Nacht (Lord 7.12.)
-    public float RestKeepDistance = 25f;   // wer zu Beginn schon jagt und so nah ist, bleibt wach
+    public bool RestRegulars = true;    // reguläre Zombies sind in der Nacht abgeschaltet, ohne Ausnahme (Lord 7./8.12., Master 10g Nachtrag I)
     public HordeGroup[] Groups = BloodMoon.DefaultGroups();
     public HordeStage[] Stages = BloodMoon.DefaultStages();
 }
@@ -78,6 +77,11 @@ public static class BloodMoon
     public const int EndlessNum = 999;
     private static readonly int[] GroupFrom = { 0, 15, 40, 80 };   // vor S: S baut die Leiter daraus
     public static BloodMoonSettings S = new();
+    /// <summary>Spieleinstellung „Hordenzombies je Spieler“ (wie Blood Moon Enemy Count im Vorbild, Lord 8.12.): höchstens so viele gleichzeitig je Spieler,
+    /// zusätzlich zur Stufenleiter und zur Weltobergrenze AliveMax. Standard 64, höchstens 150 (Lord 8.12. 09:09, Nachtrag L).</summary>
+    public static int EnemyCount = 64;
+    public static readonly int[] EnemyCountSteps = { 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 150 };
+    private static int PerPlayer(int waveAlive) => Math.Min(waveAlive, Math.Max(1, EnemyCount));
     public static int Interval => S.Interval;
     public static int Window => S.Window;
     public static int WarnHour => S.WarnHour;
@@ -196,7 +200,7 @@ public static class BloodMoon
     {
         int m = 0;
         foreach (var w in StageFor(gl).Waves) m = Math.Max(m, w.MaxAlive);
-        return Math.Min(S.AliveMax, m * Math.Max(1, players));
+        return Math.Min(S.AliveMax, PerPlayer(m) * Math.Max(1, players));
     }
     public static int WaveSize(int gl) => MaxAlive(gl);
     /// <summary>Zähigkeit nach Gruppenstufe.</summary>
@@ -270,7 +274,7 @@ public static class BloodMoon
         if (s.Wave > waves.Length) return Event.None;            // alle Wellen erledigt: Ruhe bis zum Morgen
         if (s.PauseLeft > 0) { s.PauseLeft -= dtSec; if (s.PauseLeft > 0) return Event.None; s.WaveStart = gameMinutes; }
         var w = waves[s.Wave - 1];
-        int cap = Math.Min(S.AliveMax, w.MaxAlive * s.Players);
+        int cap = Math.Min(S.AliveMax, PerPlayer(w.MaxAlive) * s.Players);
         bool allOut = !w.Endless && s.WaveSpawned >= w.Num * s.Players;
         bool timeUp = gameMinutes - s.WaveStart >= w.Hours * 60.0;
         if ((allOut && alive <= (int)(cap * S.WaveNextFraction)) || timeUp)
@@ -289,7 +293,7 @@ public static class BloodMoon
         var waves = StageFor(s.GroupLevel).Waves;
         if (s.Wave < 1 || s.Wave > waves.Length || s.PauseLeft > 0) return 0;
         var w = waves[s.Wave - 1];
-        int cap = Math.Min(S.AliveMax, w.MaxAlive * s.Players);
+        int cap = Math.Min(S.AliveMax, PerPlayer(w.MaxAlive) * s.Players);
         int left = w.Endless ? int.MaxValue : w.Num * s.Players - s.WaveSpawned;
         return Math.Max(0, Math.Min(cap - alive, left));
     }
