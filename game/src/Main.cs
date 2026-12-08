@@ -152,6 +152,7 @@ public partial class Main : Node3D
         RefreshMenu();
         ShowMenu(true);
         GetTree().AutoAcceptQuit = false;
+        TestwerkzeugeStart(args);   // Fehlerwache, Ladezeiten, Debug-Menü, --testwelt/--nachtlauf/--ladezeit (src/Testwerkzeuge/)
         if (args.Contains("--smoke")) RunSmoke();
         if (args.Contains("--bilder")) RunBilder();
         if (args.Contains("--messlauf")) MessstreckeStart(args);
@@ -1687,7 +1688,7 @@ public partial class Main : Node3D
         _hud.BtnResume.Visible = _playing;
         _hud.BtnSave.Visible = _playing;
         _hud.BtnContinue.Disabled = !File.Exists(LastWorldFile);
-        _hud.MenuInfo.Text = $"Version {Version} · Meilenstein 1 · Verlassenes Tal vor der Ruinenstadt\nLetzte Sicherung: {_lastSaveInfo}";
+        _hud.MenuInfo.Text = $"Version {Version} · Meilenstein 1 · Verlassenes Tal vor der Ruinenstadt\nLetzte Sicherung: {_lastSaveInfo}" + AenderungenMenueText();
     }
 
     // ------------------------------------------------------------------ Weltaufbau
@@ -1844,6 +1845,7 @@ public partial class Main : Node3D
         _pop.Update(start, _clock.TotalHours, _rnd);
         if (stress) SetupStressTest();
         else if (_messSzene != null) MessstreckeSetup();
+        else if (_testweltStartOffen && load == null) { _testweltStartOffen = false; TestweltSetup(); }
 
         _realPlay = load?.Data?.RealPlaySeconds ?? 0;
         _sinceSave = 0;
@@ -2093,7 +2095,7 @@ public partial class Main : Node3D
         LordSurvival.Core.AllocProbe.Frame();
         _frames.Add(delta * 1000.0);
         int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
-        if (_measuring) _frameFlags = RucklerFlags(g0, g1, g2);
+        if (_measuring || _wacheAn) _frameFlags = RucklerFlags(g0, g1, g2);   // auch für automatische Fehlerberichte (Ruckler-Merkmale)
         if (_measuring && delta * 1000.0 > FrameStats.BudgetMs)
         {
             // Ursache des langsamen Bildes zuordnen (Zustand des vorherigen Bildes)
@@ -2697,11 +2699,12 @@ public partial class Main : Node3D
                       $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · VSync {DisplayServer.WindowGetVsyncMode()} · {DisplayServer.WindowGetMode()} · Zombies aktiv {_sim.Active} (Blutmond {MessBlutCount()}, ruhend {_sim.Resting}, nah {_sim.CountNear}, jagend {_sim.CountChasing}), sichtbar {_zr.VisibleCount} · Blutmondnacht {(_bm.ActiveDay >= 0 ? "aktiv" : "AUS")} · " +
                       $"GPU {RenderingServer.GetVideoAdapterName()} · CPU {OS.GetProcessorName()}";
         string file = Path.Combine(SaveRoot, "leistung", $"{_measureName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
-        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)};{(i < _measureFlags.Count ? RucklerText(_measureFlags[i]) : "")}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader + ";ursachen");
+        if (!_nachtlaufAn) FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)};{(i < _measureFlags.Count ? RucklerText(_measureFlags[i]) : "")}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader + ";ursachen");
         WriteLog("messlaeufe.txt", $"{_measureName}: {s.RucklerText}\nLängste Bilder: {LaengsteBilder(_measure, _measureFlags, 10)}\n", true);
         // bei automatischen Läufen keine Meldung: sie läge sonst mitten in den Messbildern für Discord
         if (!_autoQuit) _hud.Message($"Messlauf fertig: p99 {s.P99Ms:0.00} ms, 1-%-Low {s.OnePercentLowFps:0} FPS, Max {s.MaxMs:0.0} ms → {s.Verdict}. Datei: {file}", _now, 15);
         WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes + "\nBudget je System (docs/LEISTUNG.md):\n" + sysTable + alloc + "Datei: " + file + "\n\n", true);
+        if (_nachtlaufAn) { NachtlaufMessungFertig(s, head, causes); return; }   // Nachtlauf L11: nächste Phase statt Bilder und Ende
         if (_autoQuit)
         {
             // Ergebnis zusätzlich ins Projekt legen, damit es versioniert und übergeben wird
