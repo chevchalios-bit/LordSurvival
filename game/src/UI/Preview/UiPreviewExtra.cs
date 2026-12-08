@@ -47,6 +47,8 @@ public partial class UiPreview
             var mm = m;
             yield return ($"formen_alle_{m.ToString().ToLowerInvariant()}", () => { var w = new ShapeMenu(new FakeShapes { Owner = this }); w.Ready += () => w.ShowCategory(null, null, mm); return w; });
         }
+        yield return ("formen_tueren", () => { var w = new ShapeMenu(new FakeShapes { Owner = this }); w.Ready += () => w.ShowCategory(ShapeMenu.DoorCat, ShapeMenu.DoorGroup, BMat.Holz); return w; });
+        yield return ("formen_tueren_glas", () => { var w = new ShapeMenu(new FakeShapes { Owner = this }); w.Ready += () => { w.ShowCategory(ShapeMenu.DoorCat, ShapeMenu.DoorGroup, BMat.Holz); w.PickDoor("glas_1x1"); }; return w; });
         yield return ("formen_gruppe_traufen", () => { var w = new ShapeMenu(new FakeShapes { Owner = this }); w.Ready += () => w.ShowCategory("Dach", "Traufen und Ortgänge", BMat.Beton); return w; });
         int k = 0;
         foreach (var c in Blocks.Categories)
@@ -139,6 +141,16 @@ public partial class UiPreview
         public BMat Mat { get; private set; } = BMat.Holz;
         public int Have(BShape s, BMat m) => m == BMat.Holz ? (int)s * 3 % 7 + (s == BShape.Treppe ? 4 : 0) : m == BMat.Blech && s < BShape.Treppe ? 2 : 0;
         public bool Known(BShape s, BMat m) => true;   // im Spiel ist jede Form mit jedem Material herstellbar (Formbausatz je Material)
+        // wie BuildDoors.All (PR #33), nur für die Vorschau
+        public IReadOnlyList<ShapeDoor> Doors { get; } = new[]
+        {
+            new ShapeDoor("tuer_1x2", "Tür 1 × 2", 1, 2, 4, true), new ShapeDoor("doppeltuer_2x2", "Doppeltür 2 × 2", 2, 2, 8, true),
+            new ShapeDoor("luke_1x1", "Luke 1 × 1 (liegend)", 1, 1, 2, true), new ShapeDoor("glas_1x1", "Glasblock 1 × 1", 1, 1, 1, false),
+            new ShapeDoor("garagentor_3x3", "Garagentor 3 × 3", 3, 3, 12, true),
+        };
+        public bool DoorMatOk(string key, BMat m) => key == "glas_1x1" ? m == BMat.Holz : m is BMat.Holz or BMat.Blech or BMat.Stahl;
+        public int DoorHave(string key, BMat m) => key == "tuer_1x2" && m == BMat.Holz ? 2 : 0;
+        public void ChooseDoor(string key, BMat m) => Owner.CloseWindow();
         public HashSet<string> Favorites { get; } = new() { Blocks.Keys[(int)BShape.Wand], Blocks.Keys[(int)BShape.Treppe] };
         public void Choose(BShape s, BMat m) { Shape = s; Mat = m; GD.Print($"Form {s} {m}"); }
         public void Close() => Owner.CloseWindow();

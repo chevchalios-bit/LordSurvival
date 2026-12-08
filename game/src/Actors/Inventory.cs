@@ -60,6 +60,7 @@ public sealed class Inventory
         ["lehm"] = new("lehm", "Lehm", 1.0f, "Rohstoff aus dem Boden (Schaufel)"),
         ["zement"] = new("zement", "Zement", 2.0f, "Werkstoff für Beton"),
         ["betonmischung"] = new("betonmischung", "Betonmischung", 2.5f, "Werkstoff für Betonbauteile"),
+        ["moertel"] = new("moertel", "Mörtel", 2.0f, "Werkstoff: Zementmörtel zum Vermauern von Ziegeln"),
         ["bau_holz_block"] = new("bau_holz_block", "Holzblock", 4.0f, "Bauteil, setzen mit B"),
         ["bau_holz_boden"] = new("bau_holz_boden", "Holzboden", 1.6f, "Bauteil, setzen mit B"),
         ["bau_holz_wand"] = new("bau_holz_wand", "Holzwand", 1.6f, "Bauteil, setzen mit B"),
@@ -190,42 +191,6 @@ public sealed class Inventory
     public static readonly string[] LootTables = { "haus", "scheune", "laden", "bunker_vorrat", "bunker_technik", "bunker_kranken", "bunker_lager", "keller",
         "bunker_labor", "bunker_archiv", "bunker_geheim", "bunker_sicherung", "kueche", "schlafzimmer", "lager", "werkstatt" };
 
-    public static Dictionary<string, int> RollLoot(ulong seed, string table)
-    {
-        var r = new Rng(seed);
-        var res = new Dictionary<string, int>();
-        (string id, float w, int min, int max)[] entries = table switch
-        {
-            "haus" => new[] { ("leere_flasche", 10f, 1, 2), ("schatzkarte", 2f, 1, 1), ("marken", 8f, 2, 8), ("konserve", 25f, 1, 2), ("wasser", 22f, 1, 2), ("verband", 10f, 1, 2), ("stoff", 20f, 1, 3), ("schrott", 15f, 1, 2), ("holz", 10f, 1, 3), ("schiene", 3f, 1, 1) },
-            "scheune" => new[] { ("axt", 6f, 1, 1), ("holz", 35f, 2, 5), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 10f, 1, 1), ("wasser", 8f, 1, 1), ("schaufel", 5f, 1, 1), ("spitzhacke", 3f, 1, 1), ("stein", 12f, 1, 4) },
-            "laden" => new[] { ("marken", 15f, 4, 15), ("konserve", 40f, 1, 4), ("wasser", 35f, 1, 3), ("verband", 10f, 1, 2) },
-            "bunker_vorrat" => new[] { ("konserve", 40f, 2, 5), ("wasser", 40f, 2, 4), ("verband", 10f, 1, 3), ("schaufel", 4f, 1, 1) },
-            "bunker_technik" => new[] { ("schrott", 30f, 1, 4), ("sicherung", 8f, 1, 1), ("vorschlaghammer", 6f, 1, 1), ("spitzhacke", 6f, 1, 1), ("stoff", 10f, 1, 2) },
-            "bunker_kranken" => new[] { ("verband", 35f, 2, 5), ("schiene", 20f, 1, 2), ("antibiotika", 25f, 1, 3), ("wasser", 10f, 1, 2) },
-            "bunker_lager" => new[] { ("schatzkarte", 5f, 1, 1), ("marken", 10f, 5, 20), ("konserve", 25f, 1, 3), ("wasser", 20f, 1, 3), ("stoff", 15f, 1, 3), ("schrott", 15f, 1, 3), ("spitzhacke", 4f, 1, 1), ("vorschlaghammer", 4f, 1, 1) },
-            "keller" => new[] { ("schatzkarte", 4f, 1, 1), ("konserve", 35f, 1, 4), ("brunnenwasser", 20f, 1, 3), ("holz", 20f, 1, 3), ("schrott", 15f, 1, 2), ("schaufel", 5f, 1, 1), ("stoff", 10f, 1, 2) },
-            "bunker_labor" => new[] { ("antibiotika", 25f, 1, 3), ("verband", 20f, 1, 4), ("laborbesteck", 20f, 1, 2), ("forschungsakte", 8f, 1, 1), ("schrott", 15f, 1, 2) },
-            "bunker_archiv" => new[] { ("forschungsakte", 25f, 1, 2), ("stoff", 20f, 1, 3), ("sicherung", 10f, 1, 1), ("schrott", 10f, 1, 2) },
-            "bunker_geheim" => new[] { ("schatzkarte", 12f, 1, 1), ("marken", 20f, 20, 60), ("forschungsakte", 45f, 1, 3), ("antibiotika", 30f, 2, 4), ("vorschlaghammer", 10f, 1, 1), ("laborbesteck", 20f, 1, 2), ("konserve", 20f, 2, 5) },
-            "bunker_sicherung" => new[] { ("schrott", 30f, 1, 2), ("stoff", 20f, 1, 2) },
-            "kueche" => new[] { ("leere_flasche", 15f, 1, 3), ("kochtopf", 6f, 1, 1), ("konserve", 40f, 1, 3), ("wasser", 30f, 1, 3), ("stoff", 10f, 1, 1), ("schrott", 8f, 1, 1) },
-            "schlafzimmer" => new[] { ("schatzkarte", 3f, 1, 1), ("marken", 10f, 2, 10), ("stoff", 35f, 1, 3), ("verband", 20f, 1, 2), ("schiene", 6f, 1, 1), ("antibiotika", 4f, 1, 1), ("wasser", 10f, 1, 1) },
-            "lager" => new[] { ("stein", 10f, 1, 3), ("holz", 25f, 1, 4), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 12f, 1, 2), ("wasser", 10f, 1, 2), ("schaufel", 3f, 1, 1) },
-            "werkstatt" => new[] { ("axt", 5f, 1, 1), ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1), ("spitzhacke", 5f, 1, 1), ("vorschlaghammer", 5f, 1, 1), ("schaufel", 6f, 1, 1) },
-            _ => new[] { ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1) },
-        };
-        if (table == "bunker_sicherung") res["sicherung"] = 1;   // Pflichtfund vor der Stromsperre (01b)
-        int rolls = r.Int(1, 4);
-        float total = entries.Sum(e => e.w) + 20f; // 20 = nichts
-        for (int k = 0; k < rolls; k++)
-        {
-            float x = r.Range(0, total), acc = 0;
-            foreach (var e in entries)
-            {
-                acc += e.w;
-                if (x < acc) { res[e.id] = (res.TryGetValue(e.id, out var c) ? c : 0) + r.Int(e.min, e.max + 1); break; }
-            }
-        }
-        return res;
-    }
+    /// <summary>Beute einer Kiste aus game/data/beute.json (R-L1–R-L3); Zustand des Gebäudes ändert Würfe und Gewichte.</summary>
+    public static Dictionary<string, int> RollLoot(ulong seed, string table, LootState state = LootState.Normal) => LootData.Roll(seed, table, state);
 }

@@ -21,7 +21,22 @@ public interface IShapeHost
     HashSet<string> Favorites { get; }
     void Choose(BShape s, BMat m);
     void Close();
+
+    // Öffnungsblöcke (M2-27h, Block-Designer 8.12.: BuildDoors.All, keine Katalogformen). Standard: keine, damit alte Hosts weiter bauen.
+    /// <summary>Baubare Türen, Luken, Glasblöcke und Tore (aus BuildDoors.All).</summary>
+    IReadOnlyList<ShapeDoor> Doors => Array.Empty<ShapeDoor>();
+    /// <summary>Gewählter Öffnungsblock oder null (dann gilt Shape).</summary>
+    string Door => null;
+    /// <summary>Material erlaubt (BaseBuilder.DoorMatOk: Holz/Blech/Stahl, Glasblock nur Holz).</summary>
+    bool DoorMatOk(string key, BMat m) => true;
+    bool DoorKnown(string key, BMat m) => DoorMatOk(key, m);
+    int DoorHave(string key, BMat m) => 0;
+    /// <summary>Wählt den Öffnungsblock (Main.ChooseDoor). Zurück zu Formen über Choose.</summary>
+    void ChooseDoor(string key, BMat m) { }
 }
+
+/// <summary>Öffnungsblock fürs Formenmenü: belegt W × H ganze Zellen, kostet Units Formbausätze.</summary>
+public sealed record ShapeDoor(string Key, string Name, int W, int H, int Units, bool Opens);
 
 /// <summary>
 /// Formenmenü nach Tafel 7c (Lord 6.12. 11:50), Aufbau wie windowShapeSelector im Vorbild: links Kategorien,
@@ -69,10 +84,16 @@ public partial class ShapeMenu : UiWindow
     private HFlowContainer _mats;
     private VBoxContainer _stats;
     private readonly List<(Slot slot, BShape s, BMat m)> _cells = new();
+    /// <summary>Eigene Gruppe für Öffnungsblöcke in „Fenster und Türen“.</summary>
+    public const string DoorGroup = "Türen und Tore", DoorCat = "Fenster und Türen";
+    private string _door;   // gewählter Öffnungsblock (null = Form)
+    private bool InDoors => _group == DoorGroup && _find.Length == 0;
+    private ShapeDoor DoorDef(string key) { foreach (var d in _h.Doors) if (d.Key == key) return d; return null; }
 
     public ShapeMenu(IShapeHost h) : base(h.Close)
     {
-        _h = h; _shape = h.Shape; _mat = h.Mat;
+        _h = h; _shape = h.Shape; _mat = h.Mat; _door = h.Door;
+        if (_door != null) { _cat = Math.Max(0, Array.FindIndex(Cats, c => c.cat == DoorCat)); _group = DoorGroup; }
         CloseKeys = new[] { Key.Tab };
         BuildFrame("block", "Form wählen");
         Body.AddChild(BuildGrid());
@@ -148,10 +169,14 @@ public partial class ShapeMenu : UiWindow
     {
         _cat = cat == null ? 0 : Math.Max(0, Array.FindIndex(Cats, c => c.cat == cat));
         _group = group; _mat = mat; _page = 0;
+        if (InDoors) { _door = _h.Doors.Count > 0 ? _h.Doors[0].Key : null; Refresh(); return; }
         var first = ShownShapes().FirstOrDefault();
-        _shape = first;
+        _shape = first; _door = null;
         Refresh();
     }
+
+    /// <summary>Für die Vorschau: Öffnungsblock wählen.</summary>
+    public void PickDoor(string key) { _door = key; if (!_h.DoorMatOk(key, _mat)) _mat = FirstDoorMat(key); Refresh(); }
 
     private void Page(int d)
     {
@@ -229,6 +254,8 @@ public partial class ShapeMenu : UiWindow
             _groups.AddChild(GroupBtn(null, "Alle", CatShapes().Count()));
             foreach (var g in groups) _groups.AddChild(GroupBtn(g, g, CatShapes().Count(i => Blocks.All[i].Group == g)));
         }
+        if (Cats[_cat].cat == DoorCat && _find.Length == 0 && _h.Doors.Count > 0) { _groups.Visible = true; _groups.AddChild(GroupBtn(DoorGroup, DoorGroup, _h.Doors.Count)); }
+        if (InDoors) { RefreshDoors(); return; }
         int pages = Math.Max(1, (shapes.Count + PerPage - 1) / PerPage);
         if (_page >= pages) _page = pages - 1;
         // Seite: Abschnitt je Gruppe mit Überschrift (wie die Familien im Vorbild nebeneinander)
@@ -260,6 +287,93 @@ public partial class ShapeMenu : UiWindow
         _total.Text = $"{pages} {(pages == 1 ? "Seite" : "Seiten")} · {shapes.Count}";
         _count.Text = $"{shapes.Count} Formen · {known} herstellbar";
         ShowSide();
+    }
+
+    /// <summary>Öffnungsblöcke als eigenes Raster (eine Seite), Material nach DoorMatOk.</summary>
+    private void RefreshDoors()
+    {
+        if (_door == null && _h.Doors.Count > 0) { _door = _h.Doors[0].Key; if (!_h.DoorMatOk(_door, _mat)) _mat = FirstDoorMat(_door); }
+        ClearChildren(_list);
+        _cells.Clear();
+        var grid = new GridContainer { Columns = Cols };
+        grid.AddThemeConstantOverride("h_separation", 4); grid.AddThemeConstantOverride("v_separation", 4);
+        _list.AddChild(grid);
+        int known = 0;
+        foreach (var d in _h.Doors)
+        {
+            if (_h.DoorKnown(d.Key, _mat)) known++;
+            grid.AddChild(DoorCell(d));
+        }
+        _pageLabel.Text = "1";
+        _total.Text = $"1 Seite · {_h.Doors.Count}";
+        _count.Text = $"{_h.Doors.Count} Öffnungsblöcke · {known} in {BaseBuilder.MatName(_mat)} herstellbar";
+        ShowDoorSide();
+    }
+
+    private ShapeCell DoorCell(ShapeDoor d)
+    {
+        bool ok = _h.DoorMatOk(d.Key, _mat), kn = ok && _h.DoorKnown(d.Key, _mat);
+        int n = ok ? _h.DoorHave(d.Key, _mat) : 0;
+        var tint = MatColors[(int)_mat].Lerp(UiStyle.Ink, 0.55f);
+        var pic = UiStyle.FormPic("oeffnung_" + d.Key);   // Menübilder folgen nach QS-Freigabe (Block-Designer 8.12.)
+        var slot = new ShapeCell(Cell)
+        {
+            CanDrag = false, Dim = !kn, Selected = d.Key == _door, Tex = pic ?? UiStyle.Icon(d.Opens ? "form_tuer" : "form_fenster"), Pic = pic != null,
+            Tint = kn ? (pic != null ? Colors.White.Lerp(MatColors[(int)_mat], 0.5f) * 1.15f : tint) : new Color(tint, 0.35f),
+            SizeText = $"{d.W}×{d.H}\t{DoorShort(d)}",
+        };
+        slot.Set(null, 0);
+        slot.Background = d.Key == _door ? UiStyle.AccentDark : null;
+        slot.CountText = n > 0 ? n.ToString() : null;
+        slot.TooltipText = $"{d.Name} · {BaseBuilder.MatName(_mat)}\n{DoorCat} · {DoorGroup}\n{d.Units} × Formbausatz" + (!ok ? "\nIn diesem Material nicht baubar" : kn ? $"\nIm Rucksack: {n}" : "\nNoch nicht herstellbar");
+        var key = d.Key;
+        slot.Clicked = (sl, mb, _) =>
+        {
+            if (mb == MouseButton.Right) return;
+            bool again = _door == key;
+            _door = key;
+            if (!_h.DoorMatOk(key, _mat)) _mat = FirstDoorMat(key);
+            if (again) Apply(); else Refresh();
+        };
+        return slot;
+    }
+
+    private static string DoorShort(ShapeDoor d) => d.Name.Split(' ')[0];
+
+    private BMat FirstDoorMat(string key) { foreach (var m in Enum.GetValues<BMat>()) if (_h.DoorMatOk(key, m)) return m; return _mat; }
+
+    private void ShowDoorSide()
+    {
+        var d = DoorDef(_door);
+        SetChips(("Gewählt", d?.Name ?? "–", null), ("Im Rucksack", d == null ? "0" : _h.DoorHave(d.Key, _mat).ToString(), d != null && _h.DoorHave(d.Key, _mat) > 0 ? UiStyle.Good : UiStyle.Bad));
+        _name.Text = (d?.Name ?? "Öffnungsblock wählen").ToUpperInvariant();
+        _name.AutowrapMode = TextServer.AutowrapMode.WordSmart;
+        var pic = d == null ? null : UiStyle.FormPic("oeffnung_" + d.Key);
+        _preview.Texture = pic ?? UiStyle.Icon(d?.Opens == false ? "form_fenster" : "form_tuer");
+        _preview.Modulate = pic != null ? Colors.White.Lerp(MatColors[(int)_mat], 0.5f) * 1.15f : MatColors[(int)_mat].Lerp(UiStyle.Ink, 0.55f);
+        ClearChildren(_mats);
+        foreach (var m in Enum.GetValues<BMat>())
+        {
+            var b = UiStyle.Btn(BaseBuilder.MatName(m), false, 14);
+            bool on = m == _mat;
+            b.AddThemeStyleboxOverride("normal", UiStyle.Box(on ? UiStyle.AccentDark : UiStyle.SlotBg, on ? UiStyle.Accent : UiStyle.PanelBorder, 1, 2, 6));
+            b.Icon = MatSwatch(m);
+            b.Disabled = d == null || !_h.DoorMatOk(d.Key, m);
+            if (b.Disabled && d != null) b.TooltipText = d.Opens ? $"{d.Name} gibt es aus Holz, Blech oder Stahl" : "Glasblock nur mit Holzrahmen";
+            var mm = m;
+            b.Pressed += () => { _mat = mm; Refresh(); };
+            _mats.AddChild(b);
+        }
+        ClearChildren(_stats);
+        if (d == null) return;
+        int have = _h.DoorHave(d.Key, _mat);
+        _stats.AddChild(Row("Gruppe", $"{DoorCat} · {DoorGroup}", null, "block"));
+        _stats.AddChild(Row("Größe", $"{d.W} × {d.H} Blöcke", null, "stapel"));
+        _stats.AddChild(Row("Kosten", $"{d.Units} × Formbausatz {BaseBuilder.MatName(_mat)}", null, "werk"));
+        _stats.AddChild(Row("Öffnen", d.Opens ? "E öffnet und schließt" : "fest verglast", null, "auf"));
+        _stats.AddChild(Row("Material", d.Opens ? "Holz, Blech oder Stahl" : "nur Holz (Rahmen)", null, "schild"));
+        _stats.AddChild(Row("Hergestellt an", BaseBuilder.StationName(_mat), null, "werk"));
+        _stats.AddChild(Row("Im Rucksack", have.ToString(), have > 0 ? UiStyle.Good : UiStyle.Bad, "rucksack"));
     }
 
     private Button GroupBtn(string g, string text, int n)
@@ -299,8 +413,8 @@ public partial class ShapeMenu : UiWindow
         slot.Clicked = (sl, mb, _) =>
         {
             if (mb == MouseButton.Right) { ToggleFav(ss); Refresh(); return; }
-            bool again = _shape == ss && _mat == mm;
-            _shape = ss; _mat = mm;
+            bool again = _shape == ss && _mat == mm && _door == null;
+            _shape = ss; _mat = mm; _door = null;
             if (again) Apply(); else Refresh();
         };
         _cells.Add((slot, s, m));
@@ -477,6 +591,14 @@ public partial class ShapeMenu : UiWindow
 
     private void Apply()
     {
+        if (_door != null && InDoors)
+        {
+            if (!_h.DoorKnown(_door, _mat)) { UiSound.Play("fehler"); return; }
+            UiSound.Play("formenmenue_wahl");
+            _h.ChooseDoor(_door, _mat);
+            Close();
+            return;
+        }
         if (!_h.Known(_shape, _mat)) { UiSound.Play("fehler"); return; }
         UiSound.Play("formenmenue_wahl");
         _h.Choose(_shape, _mat);
@@ -485,6 +607,13 @@ public partial class ShapeMenu : UiWindow
 
     protected override bool OnKey(InputEventKey k)
     {
+        if (InDoors)
+        {
+            if (k.Keycode is Key.Enter or Key.KpEnter) { Apply(); return true; }
+            var ds = _h.Doors; int di = 0; for (int q = 0; q < ds.Count; q++) if (ds[q].Key == _door) di = q;
+            if (ds.Count > 0 && k.Keycode is Key.Left or Key.Right) { di = (di + (k.Keycode == Key.Right ? 1 : ds.Count - 1)) % ds.Count; _door = ds[di].Key; if (!_h.DoorMatOk(_door, _mat)) _mat = FirstDoorMat(_door); Refresh(); return true; }
+            return false;
+        }
         var shapes = ShownShapes().ToList();
         int si = Math.Max(0, shapes.IndexOf(_shape));
         switch (k.Keycode)

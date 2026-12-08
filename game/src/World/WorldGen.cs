@@ -1099,6 +1099,25 @@ public sealed class StaticGrid
 
     public void SetOn(int id, bool on) { var b = Boxes[id]; b.On = on; Boxes[id] = b; }
 
+    /// <summary>Box an neue Stelle legen, gleiche Kennung (Türblatt, M2-27h): aus alten Zellen austragen, in neue eintragen.</summary>
+    public void Move(int id, Rect2 r, float y0, float y1)
+    {
+        var b = Boxes[id];
+        Cells(b.X0, b.Z0, b.X1, b.Z1, (k) => { if (_cells.TryGetValue(k, out var l)) l.Remove(id); });
+        Boxes[id] = new Box { X0 = r.Position.X, Z0 = r.Position.Y, X1 = r.End.X, Z1 = r.End.Y, Y0 = y0, Y1 = y1, On = b.On };
+        Cells(r.Position.X, r.Position.Y, r.End.X, r.End.Y, (k) => { if (!_cells.TryGetValue(k, out var l)) _cells[k] = l = new List<int>(); l.Add(id); });
+    }
+
+    private void Cells(float ax, float az, float bx, float bz, Action<long> f)
+    {
+        int x0 = (int)MathF.Floor(ax / _cell), x1 = (int)MathF.Floor(bx / _cell);
+        int z0 = (int)MathF.Floor(az / _cell), z1 = (int)MathF.Floor(bz / _cell);
+        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) f(Key(x, z));
+    }
+
+    /// <summary>Summe aller Einträge in den Zellenlisten (Test: Türen wachsen beim Öffnen nicht).</summary>
+    public int CellEntries { get { int n = 0; foreach (var l in _cells.Values) n += l.Count; return n; } }
+
     public int Add(Rect2 r, float y0, float y1)
     {
         int id = Boxes.Count;

@@ -38,15 +38,25 @@ public sealed class Survival
 
     public bool Dead => Health <= 0;
 
-    public bool Has(EffectType t) => Effects.Exists(e => e.Type == t);
-    public float InfectionLevel => Effects.Find(e => e.Type == EffectType.Infection)?.Level ?? 0f;
+    /// <summary>Nährwert beim Verzehr (Hunger, Durst) – eine Quelle für Benutzen und Balance-Test (R-V3).</summary>
+    public static readonly Dictionary<string, (float food, float water)> Nutrition = new()
+    {
+        ["konserve"] = (35, 0), ["wasser"] = (0, 40), ["eintopf"] = (60, 15), ["brunnenwasser"] = (0, 30), ["teichwasser"] = (0, 25),
+    };
+    /// <summary>„Satt“ nach warmer Mahlzeit (Kapitel 02: zeitlich verteilte Nahrungseffekte, R-V4): 10 min Echtzeit, Heilung ×1,5.</summary>
+    public const float WellFedSeconds = 600f, WellFedRegen = 1.5f;
+
+    // LP-5: Schleifen statt Lambdas mit eingefangenem Typ (je Aufruf eine Belegung)
+    private Effect Get(EffectType t) { for (int i = 0; i < Effects.Count; i++) if (Effects[i].Type == t) return Effects[i]; return null; }
+    public bool Has(EffectType t) => Get(t) != null;
+    public float InfectionLevel => Get(EffectType.Infection)?.Level ?? 0f;
     /// <summary>Infektion schreitet fort: 0 → 100 in etwa 30 Minuten Echtzeit; ab 100 kostet sie Gesundheit.</summary>
     public const float InfectionRate = 100f / 1800f;
 
     /// <summary>Biss: Infektion beginnen oder verschlimmern (+8).</summary>
     public void Infect(string source)
     {
-        var e = Effects.Find(x => x.Type == EffectType.Infection);
+        var e = Get(EffectType.Infection);
         if (e == null) Effects.Add(new Effect { Type = EffectType.Infection, Remaining = -1, Source = source, Level = 1f });
         else { e.Level = MathF.Min(100f, e.Level + 8f); e.Source = source; }
     }
@@ -54,7 +64,7 @@ public sealed class Survival
     /// <summary>Antibiotika: senkt die Infektion um 60; unter 0 ist sie ausgeheilt. Gibt false zurück, wenn keine besteht.</summary>
     public bool TreatInfection(float amount = 60f)
     {
-        var e = Effects.Find(x => x.Type == EffectType.Infection);
+        var e = Get(EffectType.Infection);
         if (e == null) return false;
         e.Level -= amount;
         if (e.Level <= 0) Effects.Remove(e);
@@ -63,7 +73,7 @@ public sealed class Survival
 
     public void Add(EffectType t, float seconds, string source, int maxStacks = 3)
     {
-        var e = Effects.Find(x => x.Type == t);
+        var e = Get(t);
         if (e == null) Effects.Add(new Effect { Type = t, Remaining = seconds, Source = source });
         else
         {
@@ -73,7 +83,7 @@ public sealed class Survival
         }
     }
 
-    public void Remove(EffectType t) => Effects.RemoveAll(e => e.Type == t);
+    public void Remove(EffectType t) { for (int i = Effects.Count - 1; i >= 0; i--) if (Effects[i].Type == t) Effects.RemoveAt(i); }
 
     public bool UseStamina(float amount)
     {
@@ -82,12 +92,17 @@ public sealed class Survival
         return true;
     }
 
-    public void Damage(float amount) => Health = MathF.Max(0, Health - amount);
+    /// <summary>Schutzzeit nach dem Wiedereinstieg in Sekunden (Code-QS 0.42 P1, Betatest: im Blutmond sofort wieder tot). Kein Schaden, solange &gt; 0.</summary>
+    public float Protect;
+    public const float RespawnProtect = 8f;
+
+    public void Damage(float amount) { if (Protect > 0f) return; Health = MathF.Max(0, Health - amount); }
 
     /// <param name="sprinting">Sprinten verbraucht Ausdauer und Wasser</param>
     /// <param name="gameMinutes">vergangene Spielminuten in diesem Schritt</param>
     public void Tick(float dt, bool sprinting, double gameMinutes)
     {
+        if (Protect > 0f) Protect = MathF.Max(0f, Protect - dt);
         // Hunger und Durst laufen über die Weltuhr: voll -> leer in ca. 2 bzw. 1,5 Spieltagen
         float foodRate = 100f / (2.0f * 1440f), waterRate = 100f / (1.5f * 1440f);
         if (Has(EffectType.Dysentery)) waterRate *= 3f;
@@ -124,7 +139,7 @@ public sealed class Survival
         }
 
         bool fed = Food > 50 && Water > 50 && !Has(EffectType.Bleeding) && InfectionLevel < 50;
-        if (fed && Health < HealthMax) Health = MathF.Min(HealthMax, Health + 0.18f * dt);
+        if (fed && Health < HealthMax) Health = MathF.Min(HealthMax, Health + 0.18f * (Has(EffectType.WellFed) ? WellFedRegen : 1f) * dt);
     }
 
     public static string Name(EffectType t) => t switch

@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.41.0-cp";
+    public const string Version = "M2-0.42.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
@@ -71,6 +71,7 @@ public partial class Main : Node3D
     private BaseBuilder _build;
     private bool _buildMode;
     private BShape _bShape = BShape.Block;
+    private string _bDoor;   // Öffnungsblock (BuildDoors, M2-27h) statt Form; null = Form aus dem Katalog
     private BMat _bMat = BMat.Holz;
     private int _bRot;
     private MeshInstance3D _ghost;
@@ -94,6 +95,9 @@ public partial class Main : Node3D
     private int _quality;
     private string _lastSaveInfo = "noch keine";
     private bool _autoQuit;
+    private double _autoSeconds = 60;   // --sekunden N: Dauer des automatischen Messlaufs (10d: 600 s)
+    private readonly SystemBudget _sysBudget = new();
+    private long _allocPrev;
     private int _gc0, _gc1, _gc2, _prevUploads, _prevSpawned;
     private bool _prevSlow;
     private readonly Dictionary<string, int> _spikeCauses = new();
@@ -148,8 +152,13 @@ public partial class Main : Node3D
         {
             // automatischer Pflichttest mit Grafik: Qualität Hoch, Vollbild-Auflösung des Monitors, 60 s Messung, Ergebnis schreiben, beenden
             _autoQuit = true;
+            int si = Array.IndexOf(args, "--sekunden");
+            if (si >= 0 && si + 1 < args.Length && double.TryParse(args[si + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var sek) && sek >= 10) _autoSeconds = sek;
             _hud.QualityOpt.Selected = 0;
-            DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
+            // Messung der echten Leistung: exklusives Vollbild ohne VSync, sonst begrenzt der Bildtakt des Monitors (Lauf 7.12.: 143 Hz)
+            DisplayServer.WindowSetMode(DisplayServer.WindowMode.ExclusiveFullscreen);
+            DisplayServer.WindowSetVsyncMode(DisplayServer.VSyncMode.Disabled);
+            Engine.MaxFps = 0;
             StartWorld("LORD-16", null, true);
         }
     }
@@ -160,6 +169,24 @@ public partial class Main : Node3D
         GD.Print("RAUCHTEST: Start");
         StartWorld("LORD-16", null, true);
         while (!_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "belegung")
+        {
+            // LP-6 (Leistungsprüfer): Belegung je Bild beim Laufen durch die Welt (Nachladen von Gelände, Gras, Bauteilen)
+            for (int f = 0; f < 60; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            LordSurvival.Core.AllocProbe.Start();
+            Input.ActionPress("vor"); Input.ActionPress("sprinten");
+            var walk = System.Diagnostics.Stopwatch.StartNew();
+            for (int f = 0; f < 2400; f++)
+            {
+                if (f % 300 == 0) _player.SetLook(_player.Yaw + 0.6f, 0f);   // Bogen, damit neue Chunks kommen
+                _player.Surv.Stamina = 100;
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            }
+            Input.ActionRelease("vor"); Input.ActionRelease("sprinten");
+            LordSurvival.Core.AllocProbe.Stop();
+            GD.Print($"RAUCHTEST Belegung beim Laufen ({walk.Elapsed.TotalSeconds:0} s, Spieler {_player.GlobalPosition}):\n" + LordSurvival.Core.AllocProbe.Report());
+            GetTree().Quit(); return;
+        }
         for (int f = 0; f < 600; f++)
         {
             if (f == 120) Input.ActionPress("vor");
@@ -170,6 +197,8 @@ public partial class Main : Node3D
             await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         }
         Input.ActionRelease("vor");
+        var ladder = await SmokeLadder();
+        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "leiter") { GetTree().Quit(); return; }
         await SmokeVault();
         if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "vault") { GetTree().Quit(); return; }
         await SmokeM2();
@@ -181,7 +210,7 @@ public partial class Main : Node3D
             for (int f = 0; f < 150; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
             int bz = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0);
             _smokeBlood = (_bm.ActiveDay, bz);
-            GD.Print($"RAUCHTEST M5 Blutmond: Tag {_bm.ActiveDay + 1} {_clock.Format()}, Gruppenstufe {_bm.GroupLevel}, Budget {_bm.Budget}, Welle {_bm.Wave}, erzeugt {_bm.Spawned}, aktiv {bz} (höchstens {BloodMoon.MaxAlive(_bm.GroupLevel)}), Himmel rot {_env.BloodTint:0.00}");
+            GD.Print($"RAUCHTEST M5 Blutmond: Tag {_bm.ActiveDay + 1} {_clock.Format()}, Gruppenstufe {_bm.GroupLevel}, Budget {_bm.Budget}, Welle {_bm.Wave}, erzeugt {_bm.Spawned}, aktiv {bz} (höchstens {BloodMoon.MaxAlive(_bm.GroupLevel)}), ruhend {_sim.Resting} (stillgelegt {_bm.Rested}), Himmel rot {_env.BloodTint:0.00}");
         }
         GD.Print($"RAUCHTEST: {_sim.Active} Zombies, nah {_sim.CountNear}, Horden {_hordes.Hordes.Count}, Chunks {_terrain.LoadedChunks}, Spieler {_player.GlobalPosition}, Gesundheit {_player.Surv.Health:0}, Sim {_simMs:0.000} ms");
         var snap = Snapshot();
@@ -233,17 +262,20 @@ public partial class Main : Node3D
             await Shot(name, eye, eyeH, look, pitch, true);
         }
         Action pin = null;   // hält Figuren für ein Bild an Ort und Haltung fest
-        async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false, double hour = 11.5, WeatherKind? wxo = null, float wetAmt = -1f, float? floorY = null)
+        async Task Shot(string name, Vector2 eye, float eyeH, Vector2 look, float pitch, bool wet = false, double hour = 11.5, WeatherKind? wxo = null, float wetAmt = -1f, float? floorY = null, float fov = 0f)
         {
-            if (System.Environment.GetEnvironmentVariable("LS_BILD") is { Length: > 0 } only && !only.Split(',').Any(o => name.Contains(o.Trim()))) return;   // nur bestimmte Bilder (Komma-Liste)
+            if (System.Environment.GetEnvironmentVariable("LS_BILD") is { Length: > 0 } only && !only.Split(',').Any(o => o.Trim() is var t && (t.StartsWith('=') ? name == t[1..] : name.Contains(t)))) return;   // „=name“ = genau dieses Bild   // nur bestimmte Bilder (Komma-Liste)
             _clock.GameMinutes = hour * 60; _clock.Paused = true;
             var wx = wxo ?? (wet ? WeatherKind.Regen : WeatherKind.Klar);
             _env.Weather = wx; _env.Target = wx; _env.Wetness = wetAmt >= 0 ? wetAmt : wet ? 1f : 0f; _env.NextChangeHours = 1e9;
             (_env.Cloud, _env.RainAmt, _env.FogAmt) = EnvController.Params(wx); _env.Rain.Emitting = _env.RainAmt > 0.15f;
             float gy = floorY ?? _w.Height(eye.X, eye.Y);
             await Teleport(new Vector3(eye.X, gy + 0.3f, eye.Y), YawTo(eye, look), pitch);
+            float fov0 = _player.Cam.Fov;
+            if (fov > 0) _player.Cam.Fov = fov;   // Liste M: Maßstabsbild mit FOV ≤ 50°
             for (int f = 0; f < 90; f++)
             {
+                _sim.Clear(); _player.Surv.Health = _player.Surv.HealthMax;   // Bau/Welt-QS 0.41: keine Zombies, Figur stirbt nicht während der Aufnahme
                 _player.GlobalPosition = new Vector3(eye.X, gy + eyeH - 1.66f, eye.Y); _player.ResetMotion();
                 pin?.Invoke();
                 await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -251,6 +283,7 @@ public partial class Main : Node3D
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             var img = GetViewport().GetTexture().GetImage();
             img.SavePng(Path.Combine(dir, name + ".png"));
+            _player.Cam.Fov = fov0;
             GD.Print("BILD: " + name);
         }
         // Großlandschaft (Weltplan W1): Seeufer, Flusstal, Gebirge, Luftbild; Seed über --welt=SEED
@@ -307,6 +340,7 @@ public partial class Main : Node3D
             inv.Add("axt", 1, 3); inv.Add("keule", 1, 1);
             _player.Quick[0] = "verband"; _player.Quick[1] = "konserve"; _player.Quick[2] = "wasser";
             if (OS.GetCmdlineUserArgs().Contains("--nur-kisten")) { await KistenBilder(Cap); GetTree().Quit(); return; }   // Board V9
+            if (OS.GetCmdlineUserArgs().Contains("--nur-kistenzustand")) { await KistenZustandBilder(Cap); GetTree().Quit(); return; }   // Board V9b
             var e0 = _spawn + new Vector2(4, 4);
             await Shot("ui_hud", e0, 1.66f, e0 + new Vector2(12, -4), -0.04f, hour: 10);
             _hud.Message("Vorschau der neuen Spielanzeige.", _now, 30);
@@ -444,6 +478,13 @@ public partial class Main : Node3D
                     pc.Hp = pc.MaxHp * dmgFrac[k]; _build.St.Touch(pc.Id);
                 }
             _build.Settle();
+            // Liste M: Maßstabsfigur 1,80 m (Spielerkapsel Ø 0,64 m) links neben jeder Schadensreihe, in der Ebene der Blöcke
+            for (int m = 0; m < dmgMats.Length; m++)
+            {
+                var fig = new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.32f, Height = 1.8f }, Name = "Massstabsfigur_1_80m" };
+                fig.MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.3f, 0.3f, 0.32f), Roughness = 0.8f };   // dunkler: in der Cloud überstrahlt Hellgrau
+                AddChild(fig); fig.GlobalPosition = new Vector3(bx - 0.9f, y0 + 1f + 0.9f, dz - m * 4 + 0.5f);
+            }
             float EyeH(Vector2 e, float up) => y0 + 1f + up - _w.Height(e.X, e.Y);
             var cat = new Vector2(bx + ns, bz + mats.Length);
             var e1 = new Vector2(bx + ns, bz - 9); await Shot("bloecke_katalog", e1, EyeH(e1, 3.5f), cat, -0.42f, hour: 10.5);
@@ -465,12 +506,13 @@ public partial class Main : Node3D
                 for (int k = 1; k < dmgFrac.Length; k++)
                 {
                     var bc = new Vector2(bx + k * 2 + 0.5f, dz - m * 4 + 0.5f);
-                    var ef = bc + new Vector2(0.5f, 1.9f);
-                    await Shot($"bloecke_schaden_{mn}_s{k}", ef, EyeH(ef, 1.0f), bc, -0.3f, hour: 14);
+                    // Bau/Welt-QS 0.41: bildfüllend aus ≤ 1,5 m (1,5 m zur Blockmitte), FOV 50°
+                    var ef = bc + new Vector2(0.4f, 1.45f);
+                    await Shot($"bloecke_schaden_{mn}_s{k}", ef, EyeH(ef, 0.85f), bc, -0.22f, hour: 14, fov: 50f);
                     if (k >= 3)
                     {
-                        var eb = bc + new Vector2(-0.4f, -1.9f);
-                        await Shot($"bloecke_schaden_{mn}_s{k}_gegenlicht", eb, EyeH(eb, 0.9f), bc, -0.25f, hour: 18.2);
+                        var eb = bc + new Vector2(-0.4f, -1.45f);
+                        await Shot($"bloecke_schaden_{mn}_s{k}_gegenlicht", eb, EyeH(eb, 0.85f), bc, -0.22f, hour: 18.2, fov: 50f);
                     }
                 }
             }
@@ -740,12 +782,10 @@ public partial class Main : Node3D
                 float a = k * MathF.Tau / 8;
                 var dir = new Vector3(MathF.Sin(a), 0, MathF.Cos(a));
                 var eye = ci.Pos + dir * 1.7f + new Vector3(0, 1.26f, 0);
-                var q = PhysicsRayQueryParameters3D.Create(eye, ci.Pos + new Vector3(0, 0.2f, 0));
-                q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
-                var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+                var r = Ray(eye, ci.Pos + new Vector3(0, 0.2f, 0));
                 if (r.Count == 0 || r["collider"].AsGodotObject() is not Node n || !n.HasMeta("container") || n.GetMeta("container").AsInt32() != ci.Id) continue;
                 var down = PhysicsRayQueryParameters3D.Create(eye, eye - new Vector3(0, 2.2f, 0));
-                down.Exclude = q.Exclude;
+                down.Exclude = RayExclude;
                 var fl = GetWorld3D().DirectSpaceState.IntersectRay(down);
                 if (fl.Count == 0 || MathF.Abs(((Vector3)fl["position"]).Y - (ci.Pos.Y - 0.4f)) > 0.3f) continue;   // Boden im selben Raum
                 var feet = new Vector3(eye.X, ci.Pos.Y - 0.4f, eye.Z);
@@ -795,6 +835,206 @@ public partial class Main : Node3D
         OpenContainerWindow(-1, si); await cap("ui_lagerkiste"); CloseDialog();
     }
 
+    /// <summary>
+    /// Board V9b: je Kistenzustand die nächste Beutekiste in einem echten Haus (Ort im Spiel), Blick aus Augenhöhe von 1,7 m und 3 m,
+    /// Figur im selben Raum. Bilder kiste_&lt;zustand&gt;_nah / _raum.
+    /// </summary>
+    private async Task KistenZustandBilder(Func<string, Task> cap)
+    {
+        var sp = new Vector3(_spawn.X, 0, _spawn.Y);
+        if (System.Environment.GetEnvironmentVariable("LS_KISTEN_PRUEFUNG") == "1")
+        {
+            // Prüflauf (headless): Ragen Deckel oder lose Bretter offener/zerschlagener Kisten in eine Wand oder ein Möbel?
+            await Frames(5);
+            int n = 0, bad = 0, walls = 0;
+            foreach (var ci in _containers.Where(c => c.Look is CrateLook.Offen or CrateLook.Zerstoert))
+            {
+                var box = CrateModels.BoxOf(ci.Look);
+                var fw = new Vector3(MathF.Sin(ci.Yaw), 0, MathF.Cos(ci.Yaw));
+                var rt = new Vector3(fw.Z, 0, -fw.X);
+                n++;
+                foreach (var (d, need) in new[] { (fw, box.End.Z), (rt, box.End.X), (-fw, -box.Position.Z), (-rt, -box.Position.X) })
+                    foreach (float h in new[] { 0.05f, 0.63f })
+                    {
+                        var o = ci.Pos + new Vector3(0, h - 0.4f, 0);
+                        var q = PhysicsRayQueryParameters3D.Create(o, o + d * 3f);
+                        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+                        while (r.Count > 0 && r["collider"].AsGodotObject() is CollisionObject3D co && co.HasMeta("container") && co.GetMeta("container").AsInt32() == ci.Id)
+                        { if (n <= 3 && h < 0.1f) GD.Print($"KISTEN-DREHUNG {ci.Id} soll {Mathf.RadToDeg(ci.Yaw):0} ist {Mathf.RadToDeg(((Node3D)co).GlobalRotation.Y):0} basisZ {((Node3D)co).GlobalBasis.Z}"); q.Exclude = new Godot.Collections.Array<Rid>(q.Exclude) { co.GetRid() }; r = GetWorld3D().DirectSpaceState.IntersectRay(q); }
+                        float dist = r.Count == 0 ? 99f : ((Vector3)r["position"] - o).Length();
+                        if (dist < 1.2f) walls++;
+                        if (dist < need - 0.03f) { bad++; GD.Print($"KISTEN-PRUEFUNG: Kiste {ci.Id} {ci.Look} ragt {need - dist:0.00} m in {((Node)r["collider"].AsGodotObject()).Name} bei {ci.Pos}"); goto next; }
+                    }
+                next:;
+            }
+            // Steckt der Kistenkörper selbst in etwas (Möbel, Wand, Zugang)? Kasten 5 cm kleiner als der Körper, 5 cm über dem Boden
+            int inside = 0;
+            var probe = new BoxShape3D { Size = new Vector3(0.9f, 0.5f, 0.57f) };
+            foreach (var ci in _containers)
+            {
+                var sq = new PhysicsShapeQueryParameters3D { Shape = probe, Transform = new Transform3D(new Basis(Vector3.Up, ci.Yaw), ci.Pos + new Vector3(0, -0.4f + 0.06f + 0.25f, 0)) };
+                foreach (var hit in GetWorld3D().DirectSpaceState.IntersectShape(sq, 8))
+                    if (hit["collider"].AsGodotObject() is CollisionObject3D co && !(co.HasMeta("container") && co.GetMeta("container").AsInt32() == ci.Id))
+                    { inside++; GD.Print($"KISTEN-PRUEFUNG: Kiste {ci.Id} ({ci.Table}) steckt in {co.Name} {co.GetParent()?.Name} bei {ci.Pos}"); break; }
+            }
+            GD.Print($"KISTEN-PRUEFUNG: {_containers.Count} Kisten, {inside} stecken in etwas");
+            GD.Print($"KISTEN-PRUEFUNG: {n} offene/zerschlagene Kisten, {bad} ragen in Wand oder Möbel ({walls} Strahlen trafen innerhalb 1,2 m eine Wand oder ein Möbel)");
+            GetTree().Quit(); return;
+        }
+        bool first = true;
+        for (int li = 0; li < 4   /* Trümmer sind nie Beutekiste */; li++)
+        {
+            var look = (CrateLook)li;
+            var only = System.Environment.GetEnvironmentVariable("LS_KISTEN_NUR");   // z. B. "2,3": nur offen und zerstört
+            if (!string.IsNullOrEmpty(only) && !only.Split(',').Contains(li.ToString())) continue;
+            bool done = false;
+            foreach (var ci in _containers.Where(c => c.Look == look && c.Room.Size != Vector2.Zero   /* nur Häuser, Bunker haben keinen Raum */
+                && (look < CrateLook.Offen || c.Room.Grow(-0.3f).HasPoint(new Vector2(c.Pos.X, c.Pos.Z) + new Vector2(MathF.Sin(c.Yaw), MathF.Cos(c.Yaw)) * 2.6f)))   // offen/zerstört: Platz vor der Kiste für den Blick auf Deckel und Bretter
+                .OrderBy(c => new Vector2(c.Pos.X - sp.X, c.Pos.Z - sp.Z).Length()).Take(60))
+            {
+                await Teleport(ci.Pos + new Vector3(0, 1.5f, 0));
+                foreach (float dist in new[] { 3.0f, 1.7f })
+                {
+                    // zuerst schräg von vorn (Vorderseite +Z der Kiste, dort liegen Deckel und Bretter), dann die übrigen Richtungen
+                    foreach (int k in Enumerable.Range(0, 16).OrderBy(k => Math.Min((k + 15) % 16, 16 - (k + 15) % 16)))
+                    {
+                        float a = ci.Yaw + k * MathF.Tau / 16;
+                        var dir = new Vector3(MathF.Sin(a), 0, MathF.Cos(a));
+                        var eye = ci.Pos + dir * dist + new Vector3(0, 1.26f, 0);
+                        var r = Ray(eye, ci.Pos + new Vector3(0, 0.1f, 0));
+                        if (r.Count == 0 || r["collider"].AsGodotObject() is not Node n || !n.HasMeta("container") || n.GetMeta("container").AsInt32() != ci.Id) continue;
+                        var down = PhysicsRayQueryParameters3D.Create(eye, eye - new Vector3(0, 2.2f, 0));
+                        down.Exclude = RayExclude;
+                        var fl = GetWorld3D().DirectSpaceState.IntersectRay(down);
+                        if (fl.Count == 0 || MathF.Abs(((Vector3)fl["position"]).Y - (ci.Pos.Y - 0.4f)) > 0.3f) continue;
+                        var feet = new Vector3(eye.X, ci.Pos.Y - 0.4f, eye.Z);
+                        if (ci.Room.Size != Vector2.Zero && !ci.Room.Grow(-0.3f).HasPoint(new Vector2(feet.X, feet.Z))) continue;   // Figur im selben Raum wie die Kiste
+                        await Teleport(feet);
+                        double until = _now + 6.5;   // Entdeckt-/Bunker-Meldungen (5–6 s) ablaufen lassen
+                        if (first)
+                        {
+                            // Begrüßung und Messlauf-Meldung der Bilderwelt ablaufen lassen (Bild-QS: keine Meldung über der Kiste)
+                            double wEnd = _now + 15;
+                            while (!_measuring && _now < wEnd) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                            // Messlauf der Bilderwelt (1 min) ganz abwarten, auch die Ergebnis-Meldung (15 s)
+                            wEnd = _now + 90;
+                            while (_measuring && _now < wEnd) { _player.ResetMotion(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); }
+                            until = _now + 16;
+                        }
+                        first = false;
+                        while (_now < until)
+                        {
+                            _player.ResetMotion();
+                            var to = ci.Pos - (_player.GlobalPosition + new Vector3(0, 1.66f, 0));
+                            _player.SetLook(MathF.Atan2(-to.X, -to.Z), MathF.Atan2(to.Y, new Vector2(to.X, to.Z).Length()));
+                            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                        }
+                        // Figur kann aus einer Wand oder von Möbeln geschoben worden sein: nur aufnehmen, wenn die Kamera die Kiste frei sieht
+                        var cam = _player.GlobalPosition + new Vector3(0, 1.66f, 0);
+                        var chk = PhysicsRayQueryParameters3D.Create(cam, ci.Pos);
+                        chk.Exclude = RayExclude;
+                        var hit = GetWorld3D().DirectSpaceState.IntersectRay(chk);
+                        var back = PhysicsRayQueryParameters3D.Create(ci.Pos + new Vector3(0, 0.45f, 0), cam);
+                        back.Exclude = RayExclude;
+                        var bh = GetWorld3D().DirectSpaceState.IntersectRay(back);
+                        // auch knapp über dem Boden frei (sonst stünde die Figur draußen und sähe durchs Fenster hinein)
+                        var low = PhysicsRayQueryParameters3D.Create(ci.Pos + new Vector3(0, -0.25f, 0) + dir * 0.9f, _player.GlobalPosition + new Vector3(0, 0.15f, 0));
+                        low.Exclude = RayExclude;
+                        var lh = GetWorld3D().DirectSpaceState.IntersectRay(low);
+                        bool clear = hit.Count > 0 && hit["collider"].AsGodotObject() is Node hn && hn.HasMeta("container") && hn.GetMeta("container").AsInt32() == ci.Id
+                            && (bh.Count == 0 || bh["collider"].AsGodotObject() is Node bn && bn.HasMeta("container"))
+                            && lh.Count == 0
+                            && new Vector2(_player.GlobalPosition.X - feet.X, _player.GlobalPosition.Z - feet.Z).Length() < 0.3f;
+                        if (!clear) continue;
+                        GD.Print($"KISTEN-BILD {ci.Id} {look} yaw {Mathf.RadToDeg(ci.Yaw):0} k {k} kiste {ci.Pos} figur {_player.GlobalPosition} vorn {new Vector3(MathF.Sin(ci.Yaw), 0, MathF.Cos(ci.Yaw))}");
+                        Node3D fig = dist > 2 ? KistenMassstab(ci, _player.GlobalPosition) : null;   // Liste M: 1,80-m-Kapsel und 1-m-Block neben der Kiste
+                        if (fig != null) await Frames(3);
+                        await cap($"kiste_{CrateModels.FileOf(look)[11..]}_{(dist > 2 ? "raum" : "nah")}");
+                        fig?.QueueFree();
+                        if (dist < 2)
+                        {
+                            // Seitenansicht auf Bodenhöhe (Bild-QS): eigene Kamera 0,45 m über dem Boden, quer zur Blickrichtung
+                            var vw = new Vector3(ci.Pos.X - _player.GlobalPosition.X, 0, ci.Pos.Z - _player.GlobalPosition.Z).Normalized();
+                            var sd = new Vector3(-vw.Z, 0, vw.X);
+                            foreach (float sg in new[] { 1f, -1f })
+                            {
+                                var camPos = new Vector3(ci.Pos.X, ci.Pos.Y + 0.05f, ci.Pos.Z) + sd * sg * 2.0f - vw * 0.4f;
+                                if (ci.Room.Size != Vector2.Zero && !ci.Room.Grow(-0.2f).HasPoint(new Vector2(camPos.X, camPos.Z))) continue;
+                                var sq2 = PhysicsRayQueryParameters3D.Create(camPos, ci.Pos + new Vector3(0, -0.1f, 0));
+                                var hr = GetWorld3D().DirectSpaceState.IntersectRay(sq2);
+                                if (hr.Count == 0 || hr["collider"].AsGodotObject() is not Node hn2 || !hn2.HasMeta("container") || hn2.GetMeta("container").AsInt32() != ci.Id) continue;
+                                var oldCam = GetViewport().GetCamera3D();
+                                var sc = new Camera3D { Fov = 60, Current = true };
+                                AddChild(sc);
+                                sc.LookAtFromPosition(camPos, ci.Pos + new Vector3(0, -0.15f, 0), Vector3.Up);
+                                await Frames(4);
+                                await cap($"kiste_{CrateModels.FileOf(look)[11..]}_boden");
+                                sc.QueueFree(); oldCam?.MakeCurrent();
+                                await Frames(2);
+                                break;
+                            }
+                        }
+                            if (dist > 2 && look >= CrateLook.Offen)
+                            {
+                                // Blick schräg von vorn auf Deckel und lose Bretter (Vorderseite +Z der Kiste), Augenhöhe 1,6 m
+                                var fwd = new Vector3(MathF.Sin(ci.Yaw), 0, MathF.Cos(ci.Yaw));
+                                var rgt = new Vector3(fwd.Z, 0, -fwd.X);
+                                foreach (var (fo, so) in new[] { (2.4f, 0.8f), (2.4f, -0.8f), (2.0f, 0f), (1.7f, 0.5f), (1.7f, -0.5f) })
+                                {
+                                    var camPos = new Vector3(ci.Pos.X, ci.Pos.Y + 1.2f, ci.Pos.Z) + fwd * fo + rgt * so;
+                                    if (!ci.Room.Grow(-0.25f).HasPoint(new Vector2(camPos.X, camPos.Z))) continue;
+                                    var rh = Ray(camPos, ci.Pos + fwd * 0.2f);
+                                    if (rh.Count > 0 && !(rh["collider"].AsGodotObject() is Node rn && rn.HasMeta("container") && rn.GetMeta("container").AsInt32() == ci.Id)) continue;
+                                    var oldCam = GetViewport().GetCamera3D();
+                                    var vc = new Camera3D { Fov = 70, Current = true };
+                                    AddChild(vc);
+                                    vc.LookAtFromPosition(camPos, ci.Pos + fwd * 0.35f + new Vector3(0, -0.3f, 0), Vector3.Up);
+                                    await Frames(4);
+                                    await cap($"kiste_{CrateModels.FileOf(look)[11..]}_vorn");
+                                    vc.QueueFree(); oldCam?.MakeCurrent();
+                                    await Frames(2);
+                                    break;
+                                }
+                            }
+                        done = true;
+                        break;
+                    }
+                }
+                if (done) break;
+            }
+            if (!done) GD.Print($"BILD: keine freie Kiste im Zustand {look}");
+        }
+    }
+
+    /// <summary>
+    /// Maßstabsfigur für Kistenbilder (QS-Liste M): Spielerkapsel 1,80 m und 1-m-Block, nur sichtbar, ohne Kollision.
+    /// Steht seitlich neben der Kiste auf freiem Boden im selben Raum; null, wenn kein Platz ist.
+    /// </summary>
+    private Node3D KistenMassstab(BuildingFactory.ContainerInfo ci, Vector3 cam)
+    {
+        var view = new Vector3(ci.Pos.X - cam.X, 0, ci.Pos.Z - cam.Z).Normalized();
+        var side = new Vector3(-view.Z, 0, view.X);
+        var floorY = ci.Pos.Y - 0.4f;
+        var space = GetWorld3D().DirectSpaceState;
+        foreach (var (sgn, off, back) in new[] { (1f, 1.55f, 0.3f), (-1f, 1.55f, 0.3f), (1f, 1.2f, 1.1f), (-1f, 1.2f, 1.1f), (1f, 0.6f, 1.4f), (-1f, 0.6f, 1.4f) })
+        {
+            var c = new Vector3(ci.Pos.X, floorY, ci.Pos.Z) + side * sgn * off - view * back;
+            if (ci.Room.Size != Vector2.Zero && !ci.Room.Grow(-0.35f).HasPoint(new Vector2(c.X, c.Z))) continue;
+            var sq = new PhysicsShapeQueryParameters3D { Shape = new BoxShape3D { Size = new Vector3(1.95f, 1.7f, 1.05f) }, Transform = new Transform3D(Basis.LookingAt(view), c + Basis.LookingAt(view) * new Vector3(0.15f, 0.95f, 0)) };
+            sq.Exclude = new Godot.Collections.Array<Rid>();
+            bool blocked = false;
+            foreach (var h in space.IntersectShape(sq, 4)) if (!(h["collider"].AsGodotObject() is Node hn && hn.HasMeta("container") && hn.GetMeta("container").AsInt32() == ci.Id)) blocked = true;
+            if (blocked) continue;   // Kiste liegt mit 1,55 m Abstand außerhalb des Prüfkastens
+            var root = new Node3D { Position = c, Basis = Basis.LookingAt(view) };
+            var grey = new StandardMaterial3D { AlbedoColor = new Color(0.62f, 0.62f, 0.6f), Roughness = 0.8f };
+            root.AddChild(new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.3f, Height = 1.8f, Material = grey }, Position = new Vector3(-0.35f, 0.9f, 0) });
+            root.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = Vector3.One, Material = new StandardMaterial3D { AlbedoColor = new Color(0.75f, 0.72f, 0.66f), Roughness = 0.9f } }, Position = new Vector3(0.45f, 0.5f, 0) });
+            AddChild(root);
+            return root;
+        }
+        return null;
+    }
+
     private async Task Teleport(Vector3 p, float yaw = 0, float pitch = 0)
     {
         _terrain.LoadBlocking(p, 120f);
@@ -805,6 +1045,58 @@ public partial class Main : Node3D
 
     /// <summary>M2-Rauchtest: Bunkerzugang, Leiter, Zerstörung mit Statik, Graben, Strom, Speicherstand.</summary>
     /// <summary>Beta P1-1 (0.40): Sprint gegen 1-m-Block → oben (Master v18 02 Bewegung/Parkour). Zwei Fälle: ebener Block, halb eingesunkener Block.</summary>
+    /// <summary>B41-1 (Betatest P1, Bunker 13): von oben mit „vor“ und Blick nach unten auf die Leiter steigen, je Zugangsart.</summary>
+    private async Task<List<string>> SmokeLadder()
+    {
+        var res = new List<string>();
+        var kinds = new[] { BunkerEntrance.Boards, BunkerEntrance.Carpet, BunkerEntrance.Cellar };
+        foreach (var kind in kinds)
+        {
+            var bk = _w.Bunkers.FirstOrDefault(b => b.Entrance == kind && b.Tier >= 1 && b.Tier <= 3) ?? _w.Bunkers.FirstOrDefault(b => b.Entrance == kind);
+            if (bk == null) continue;
+            foreach (var it in _iw.All.Where(i => i.Bunker == bk.Id && i.Kind is IKind.Carpet or IKind.Hatch or IKind.Boards or IKind.Grate).ToList()) _iw.SetState(it, 1);
+            var c3 = new Vector3(bk.Shaft.X, bk.TopY, bk.Shaft.Y);
+            var space = GetWorld3D().DirectSpaceState;
+            // was liegt über der Schachtmitte?
+            var mid = space.IntersectRay(PhysicsRayQueryParameters3D.Create(c3 + Vector3.Up * 1.2f, c3 + Vector3.Down * 1.0f));
+            string midHit = mid.Count == 0 ? "frei" : $"{((Vector3)mid["position"]).Y - bk.TopY:+0.00;-0.00} m ({((Node)mid["collider"]).Name}{(((Node)mid["collider"]).HasMeta("interact") ? $" Objekt {_iw.All[(int)((Node)mid["collider"]).GetMeta("interact")].Kind} Zustand {_iw.All[(int)((Node)mid["collider"]).GetMeta("interact")].State}" : (((Node)mid["collider"]).HasMeta("structure") ? " Bauwerk" : ""))})";
+            Vector3 start = default; bool ok = false;
+            foreach (var d in new[] { Vector3.Back, Vector3.Left, Vector3.Right, Vector3.Forward })   // Luken klappen nach -Z auf: von dort zuletzt
+            {
+                var p = c3 + d * 2.0f;
+                var r = space.IntersectRay(PhysicsRayQueryParameters3D.Create(p + Vector3.Up * 1.5f, p + Vector3.Down * 1.5f));
+                if (r.Count == 0 || MathF.Abs(((Vector3)r["position"]).Y - bk.TopY) > 1.2f) continue;
+                start = (Vector3)r["position"] + Vector3.Up * 0.05f; ok = true; break;
+            }
+            if (!ok) { res.Add($"{kind}: kein Standpunkt"); continue; }
+            var to = c3 - start;
+            for (int f = 0; f < 10; f++) { _player.GlobalPosition = start; _player.ResetMotion(); _player.SetLook(MathF.Atan2(-to.X, -to.Z), -0.9f); await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
+            bool on = false; float minD = 99f;
+            Input.ActionPress("vor");
+            for (int f = 0; f < 720; f++)
+            {
+                await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                on |= _player.OnLadder;
+                minD = MathF.Min(minD, new Vector2(_player.GlobalPosition.X - bk.Shaft.X, _player.GlobalPosition.Z - bk.Shaft.Y).Length());
+                if (_player.GlobalPosition.Y < bk.FloorY + 0.4f && _player.IsOnFloor()) break;
+            }
+            Input.ActionRelease("vor");
+            bool down = _player.GlobalPosition.Y < bk.FloorY + 0.4f;
+            {
+                // was trägt die Figur am Ende? (Strahl unter den Füßen)
+                var pp = _player.GlobalPosition;
+                var hb = space.IntersectRay(PhysicsRayQueryParameters3D.Create(pp + Vector3.Up * 0.5f, pp + Vector3.Down * 0.5f, 0xFFFFFFFF, new Godot.Collections.Array<Rid> { _player.GetRid() }));
+                if (hb.Count > 0) { var n = (Node)hb["collider"]; midHit += $"; unter der Figur {((Vector3)hb["position"]).Y - bk.TopY:+0.00;-0.00} m {n.Name}{(n.HasMeta("interact") ? $" Objekt {_iw.All[(int)n.GetMeta("interact")].Kind} Zustand {_iw.All[(int)n.GetMeta("interact")].State}" : "")} {n.GetParent()?.Name}"; }
+                else midHit += "; unter der Figur nichts";
+                midHit += $"; Figur bei {pp.X - bk.Shaft.X:0.00}/{pp.Z - bk.Shaft.Y:0.00}, Schacht {bk.ShaftRect.Size.X:0.00} m";
+            }
+            res.Add($"{kind} (Bunker {bk.Id}): {(down ? "unten angekommen" : "NICHT unten")}, auf Leiter {on}, kleinster Abstand Schachtmitte {minD:0.0} m, über Schachtmitte {midHit}, Höhe {_player.GlobalPosition.Y - bk.FloorY:0.0} m");
+        }
+        foreach (var l in res) GD.Print("RAUCHTEST Leiter " + l);
+        if (res.Any(l => !l.Contains("unten angekommen"))) GD.PrintErr("RAUCHTEST FEHLER Leiter: Einstieg von oben scheitert (B41-1)");
+        return res;
+    }
+
     private async Task SmokeVault()
     {
         _player.Inv.Add("bau_holz_block", 4);
@@ -864,7 +1156,7 @@ public partial class Main : Node3D
                 // b) geduckt hindurchgehen (von +Z nach -Z)
                 await Teleport(new Vector3(c0.x + 0.5f, g0 + 0.05f, c0.z + 3.5f), 0, 0);
                 Input.ActionPress("ducken"); Input.ActionPress("vor");
-                for (int i = 0; i < 360; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                for (int i = 0; i < 720; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);   // 6 s: Ducken 1,3 m/s (R-S1) braucht für 3,9 m ≈ 3 s
                 Input.ActionRelease("vor"); Input.ActionRelease("ducken");
                 bool through = _player.GlobalPosition.Z < c0.z - 0.4f;
                 GD.Print($"RAUCHTEST Bewegung: geduckt unter Spalt {gapTop:0.00} m → durch {through}, Aufstehen unter Decke verweigert {stillCrouch}{(through && stillCrouch ? "" : " FEHLER")}");
@@ -897,22 +1189,7 @@ public partial class Main : Node3D
         Input.ActionRelease("vor");
         await Frames(30);
         GD.Print($"RAUCHTEST M2: Leiter von {bk.FloorY:0.0} bis {maxY:0.0} (Hausboden {bk.TopY:0.0}), jetzt {_player.GlobalPosition.Y:0.0}, auf Leiter {_player.OnLadder}");
-        // c2) Leiter runter (Blick nach unten + vor) und unten weglaufen (Lord 6.12.: schwer runter, unten schwer los)
-        {
-            await Teleport(new Vector3(bk.Shaft.X, bk.TopY + 0.3f, bk.Shaft.Y + 0.1f), MathF.PI, -0.6f);
-            Input.ActionPress("vor");
-            int fDown = -1;
-            for (int f = 0; f < 600 && fDown < 0; f++) { await Frames(1); if (_player.GlobalPosition.Y < bk.FloorY + 0.45f) fDown = f; }
-            Input.ActionRelease("vor");
-            await Frames(10);
-            var at0 = _player.GlobalPosition;
-            Input.ActionPress("zurueck");
-            await Frames(90);
-            Input.ActionRelease("zurueck");
-            await Frames(10);
-            float away = new Vector2(_player.GlobalPosition.X - at0.X, _player.GlobalPosition.Z - at0.Z).Length();
-            GD.Print($"RAUCHTEST M2: Leiter runter in {(fDown < 0 ? "nicht unten" : $"{fDown / 60f:0.0} s")} ({bk.TopY - bk.FloorY:0.0} m), unten weggelaufen {away:0.0} m, auf Leiter {_player.OnLadder}");
-        }
+        // c2) Leiter runter: ersetzt durch SmokeLadder (Boards/Carpet/Cellar von oben, B41-1)
 
         // d) Wand einschlagen, dann Decke ohne Träger
         var st = _structs[bk.Settlement];
@@ -1212,6 +1489,34 @@ public partial class Main : Node3D
                     GD.Print($"RAUCHTEST M4: Bauen Prompt „{bpr[..Math.Min(40, bpr.Length)]}…“, Setzen {(e0 ?? "ok")}/{(e1 ?? "ok")}/{(e2 ?? "ok")}, Teile {built}, Stütze zerstört {res.Destroyed}, eingestürzt {fell}, neu {(e3 ?? "ok")}, jetzt {_build.Alive}");
                     _smokeBuilds = _build.Alive;
                 }
+                // h7b) Tür wählen, setzen, öffnen (M2-27h, Ober-QS P1-2): Weg über das Formenmenü (IShapeHost wie ShapeMenu.Apply), Vorschau, Setzen, E
+                {
+                    var inv = _player.Inv;
+                    inv.Add("bau_holz_satz", 4);
+                    OpenShapeMenu();
+                    var host = (UI.Build.IShapeHost)this;
+                    int listed = host.Doors.Count;
+                    bool known = host.DoorKnown("tuer_1x2", BMat.Holz);
+                    host.ChooseDoor("tuer_1x2", BMat.Holz);
+                    CloseDialog();
+                    SetBuildMode(true);
+                    UpdateBuildTarget();
+                    string dpr = BuildPrompt();
+                    var pp = _player.GlobalPosition;
+                    var c0 = BaseBuilder.CellOf(new Vector3(pp.X - 3f, _w.Height(pp.X - 3f, pp.Z) + 0.3f, pp.Z + 2f));
+                    string pe = _build.TryPlaceDoor(c0, _bDoor ?? "?", _bMat, 0, GroundedAt(c0), inv);
+                    int di = _build.Recs.FindLastIndex(r => r.Door == "tuer_1x2");
+                    int boxes = _w.Obstacles.Boxes.Count, pieces = _build.St.Pieces.Count;
+                    string t1 = di >= 0 ? _build.ToggleDoor(di) : "nicht gesetzt";
+                    bool opened = di >= 0 && _build.Recs[di].Open;
+                    string t2 = di >= 0 ? _build.ToggleDoor(di) : "nicht gesetzt";
+                    bool same = _w.Obstacles.Boxes.Count == boxes && _build.St.Pieces.Count == pieces;
+                    SetBuildMode(false);
+                    _bDoor = null;
+                    bool ok = listed == BuildDoors.All.Length && known && dpr.Contains("Tür") && pe == null && t1 == null && opened && t2 == null && !_build.Recs[di].Open && same;
+                    GD.Print($"RAUCHTEST M4 Tür: Menü {listed} Öffnungsblöcke, bekannt {known}, Prompt „{dpr[..Math.Min(48, dpr.Length)]}…“, Setzen {pe ?? "ok"}, öffnen {t1 ?? "ok"} → offen {opened}, schließen {t2 ?? "ok"}, Teile/Hindernisse gleich {same}{(ok ? "" : " FEHLER")}");
+                    _smokeBuilds = _build.Alive;
+                }
                 // h8) Blockkatalog: geformte Blöcke, Kollision je 16-m-Abschnitt, Treffer findet das Teil, nach Zerstören frei
                 {
                     var pp = _player.GlobalPosition;
@@ -1461,6 +1766,7 @@ public partial class Main : Node3D
         {
             _worldRoot.AddChild(new LordSurvival.Vfx.VfxSystem(_sim, LordSurvival.Vfx.VfxSettings.LoadOrCreate(Path.Combine(SaveRoot, "balance"))));
             _sim.OnSpawned += zi => LordSurvival.Vfx.VfxSystem.I?.ZombieSpawned(zi);
+            _sim.LostMask = zi => LordSurvival.Vfx.VfxSystem.I?.Gore?.Mask[zi] ?? 0;   // Gliedverlust → kriechen/einhändig (10f)
         }
         _player.Message = m => _hud.Message(m, _now);
         _player.WorldHalf = _w.Half;
@@ -1468,6 +1774,7 @@ public partial class Main : Node3D
         _player.WaterLevel = (x, z) => _w.WaterLevelAt(x, z);
         _player.OnSwing = HandleSwing;
         _player.OnLadderAt = _iw.OnLadder;
+        _player.LadderBoxAt = _iw.LadderBoxAt;
         _player.InCavity = p => _w.BunkerAt(p) != null;
         _player.OnHit = () => { _hud.Hurt(0.35f); if (_dialogOpen) CloseDialog(); };
 
@@ -1551,7 +1858,7 @@ public partial class Main : Node3D
             if (ready || waited >= 45)
             {
                 WriteLog("messlaeufe.txt", $"Kaltstart bis Messbeginn: {waited} s (Gelände-Warteschlange {_terrain.PendingJobs}, Chunks {_terrain.LoadedChunks})\n", true);
-                StartMeasure(name);
+                StartMeasure(name, _autoQuit ? _autoSeconds : 60);
             }
             else WaitStreamingThenMeasure(name, waited + 1);
         };
@@ -1588,35 +1895,36 @@ public partial class Main : Node3D
             return;
         }
         if (!_playing) return;
+        if (e is InputEventMouseMotion) return;   // LP-5: Mausbewegung löst keine Aktion aus, spart die Prüfkette je Bewegungsereignis
         if (DeathOpen) return;
-        if (e.IsActionPressed("menue") && _dialogOpen) { CloseDialog(); GetViewport().SetInputAsHandled(); return; }
-        if (e.IsActionPressed("menue")) { SetPaused(!_paused); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("menue")) && _dialogOpen) { CloseDialog(); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("menue"))) { SetPaused(!_paused); GetViewport().SetInputAsHandled(); return; }
         if (_paused) return;
         if (_dialogOpen)
         {
-            if (e.IsActionPressed("interagieren") || e.IsActionPressed("menue") || e.IsActionPressed("rucksack") || (e.IsActionPressed("karte") && _window is UI.Map.MapWindow)) { CloseDialog(); GetViewport().SetInputAsHandled(); }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("interagieren")) || e.IsActionPressed(LordSurvival.Core.SN.S("menue")) || e.IsActionPressed(LordSurvival.Core.SN.S("rucksack")) || (e.IsActionPressed(LordSurvival.Core.SN.S("karte")) && _window is UI.Map.MapWindow)) { CloseDialog(); GetViewport().SetInputAsHandled(); }
             return;
         }
         if (e is InputEventMouseButton mb && mb.Pressed && Input.MouseMode != Input.MouseModeEnum.Captured) Input.MouseMode = Input.MouseModeEnum.Captured;
-        if (e.IsActionPressed("lampe")) _player.ToggleLamp();
-        if (e.IsActionPressed("bauen") && !_dialogOpen) { SetBuildMode(!_buildMode); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("lampe"))) _player.ToggleLamp();
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("bauen")) && !_dialogOpen) { SetBuildMode(!_buildMode); GetViewport().SetInputAsHandled(); return; }
         if (_buildMode && !_dialogOpen)
         {
-            if (e.IsActionPressed("angriff")) { PlaceBuild(); GetViewport().SetInputAsHandled(); return; }
-            if (e.IsActionPressed("bau_formen")) { OpenShapeMenu(); GetViewport().SetInputAsHandled(); return; }
-            if (e.IsActionPressed("bau_form")) { _bShape = (BShape)(((int)_bShape + 1) % Blocks.Count); return; }
-            if (e.IsActionPressed("bau_kippen")) { _bRot = Blocks.NextUp(_bRot); return; }
-            if (e.IsActionPressed("bau_spiegeln")) { _bRot = Blocks.ToggleMirror(_bRot); return; }
-            if (e.IsActionPressed("bau_material")) { _bMat = (BMat)(((int)_bMat + 1) % System.Enum.GetValues<BMat>().Length); return; }
-            if (e.IsActionPressed("bau_drehen")) { _bRot = Blocks.NextYaw(_bRot); return; }
-            if (e.IsActionPressed("bau_rueckbau")) { BuildAction(true); return; }
-            if (e.IsActionPressed("bau_reparieren")) { BuildAction(false); return; }
-            if (e.IsActionPressed("bau_aufwerten")) { UpgradeBuild(); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("angriff"))) { PlaceBuild(); GetViewport().SetInputAsHandled(); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_formen"))) { OpenShapeMenu(); GetViewport().SetInputAsHandled(); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_form"))) { _bDoor = null; _bShape = (BShape)(((int)_bShape + 1) % Blocks.Count); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_kippen"))) { _bRot = Blocks.NextUp(_bRot); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_spiegeln"))) { _bRot = Blocks.ToggleMirror(_bRot); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_material"))) { _bMat = (BMat)(((int)_bMat + 1) % System.Enum.GetValues<BMat>().Length); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_drehen"))) { _bRot = Blocks.NextYaw(_bRot); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_rueckbau"))) { BuildAction(true); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_reparieren"))) { BuildAction(false); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_aufwerten"))) { UpgradeBuild(); return; }
         }
-        if (e.IsActionPressed("rucksack") && !_dialogOpen) { OpenCraftWindow(-1); GetViewport().SetInputAsHandled(); return; }
-        if (e.IsActionPressed("karte") && !_dialogOpen) { OpenMap(); GetViewport().SetInputAsHandled(); return; }
-        if (e.IsActionPressed("tagebuch") && !_dialogOpen) { OpenJournalWindow(); GetViewport().SetInputAsHandled(); return; }
-        for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed("slot" + sl)) { _player.ActiveSlot = sl - 1; string qs = _player.Quick[sl - 1]; _hud.Message($"Gürtel {sl % 10}: {(qs == null ? "leer" : Inventory.Defs[qs].Name + " · rechte Maustaste benutzt")}", _now, 1.2f); }   // QS-A34: Tasten wählen nur
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("rucksack")) && !_dialogOpen) { OpenCraftWindow(-1); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("karte")) && !_dialogOpen) { OpenMap(); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("tagebuch")) && !_dialogOpen) { OpenJournalWindow(); GetViewport().SetInputAsHandled(); return; }
+        for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed(LordSurvival.Core.SN.Slot[sl])) { _player.ActiveSlot = sl - 1; string qs = _player.Quick[sl - 1]; _hud.Message($"Gürtel {sl % 10}: {(qs == null ? "leer" : Inventory.Defs[qs].Name + " · rechte Maustaste benutzt")}", _now, 1.2f); }   // QS-A34: Tasten wählen nur
         // Mausrad wählt den aktiven Gürtelplatz, rechte Maustaste benutzt ihn (QS-V5, 12a)
         if (!_buildMode && e is InputEventMouseButton wb && wb.Pressed && wb.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown)
         {
@@ -1626,18 +1934,19 @@ public partial class Main : Node3D
             _hud.Message($"Gürtel {(_player.ActiveSlot + 1) % 10}: {(q == null ? "leer" : Inventory.Defs[q].Name + $" ({_player.Inv.Count(q)})")}", _now, 1.2f);
             GetViewport().SetInputAsHandled(); return;
         }
-        if (e.IsActionPressed("guertel_benutzen")) { _player.Consume(_player.ActiveSlot + 1); GetViewport().SetInputAsHandled(); return; }
-        if (e.IsActionPressed("leistung")) _hud.PerfVisible = !_hud.PerfVisible;
-        if (e.IsActionPressed("messlauf")) { if (Input.IsKeyPressed(Godot.Key.Shift)) StartMeasure("teststrecke_10min", 600); else StartMeasure("messlauf"); }
-        if (e.IsActionPressed("interagieren")) BeginSearch();
-        if (e.IsActionPressed("debug_horde"))
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("guertel_benutzen"))) { _player.Consume(_player.ActiveSlot + 1); GetViewport().SetInputAsHandled(); return; }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("leistung"))) _hud.PerfVisible = !_hud.PerfVisible;
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("messlauf"))) { if (Input.IsKeyPressed(Godot.Key.Shift)) StartMeasure("teststrecke_10min", 600); else StartMeasure("messlauf"); }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("interagieren")) && ToggleOwnDoor()) { GetViewport().SetInputAsHandled(); return; }   // M2-27h
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("interagieren"))) BeginSearch();
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("debug_horde")))
         {
             HordeDirector.SampleEvent(new Rng((ulong)_rnd.NextInt64()), out int cls, out int size, out _);
             var h = _hordes.Spawn(cls, size, _clock.TotalHours, new Vector2(_player.GlobalPosition.X, _player.GlobalPosition.Z), _sim, _rnd);
             _hud.Message($"Debug: Horde {h.Id} mit {h.Size} Mitgliedern gestartet (Klasse {cls + 1}).", _now);
         }
-        if (e.IsActionPressed("debug_zeit")) { _clock.Skip(60); _hud.Message("Debug: +1 Spielstunde.", _now, 3); }
-        if (e.IsActionPressed("debug_blutmond") && _bm.ActiveDay < 0)
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("debug_zeit"))) { _clock.Skip(60); _hud.Message("Debug: +1 Spielstunde.", _now, 3); }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("debug_blutmond")) && _bm.ActiveDay < 0)
         {
             // Messszene „Blutmond“ (10d): zur nächsten Blutmondnacht springen
             if (_bm.NextDay < 0) BloodMoon.Tick(_bm, _w.SeedHash, _clock.GameMinutes, 0, 0, _kills, _quests.Done.Count, out _);
@@ -1645,7 +1954,7 @@ public partial class Main : Node3D
             if (t > _clock.GameMinutes) _clock.Skip(t - _clock.GameMinutes);
             _hud.Message("Debug: Sprung zur Blutmondnacht.", _now, 3);
         }
-        if (e.IsActionPressed("debug_wetter"))
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("debug_wetter")))
         {
             // Messszene „Regen mit Nebel“ (10d): Regen mit dichtem Nebel für eine Spielstunde halten
             _env.Weather = WeatherKind.Regen; _env.Target = WeatherKind.Regen; _env.NextChangeHours = _clock.TotalHours + 1;
@@ -1681,10 +1990,13 @@ public partial class Main : Node3D
         GetTree().Quit();
     }
 
-    public override void _PhysicsProcess(double delta)
+    public override void _PhysicsProcess(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); PhysicsProcessGemessen(delta); LordSurvival.Core.SysTime.PhysikSkript(sysT0); }
+
+    private void PhysicsProcessGemessen(double delta)
     {
         if (!_playing || _paused) return;
         float dt = (float)delta;
+        LordSurvival.Core.AllocProbe.Begin();
         Wind.Tick(dt, _env.Weather);
         var p = _player.GlobalPosition;
         _simWatch.Restart();
@@ -1697,8 +2009,10 @@ public partial class Main : Node3D
             Bunker = inBunker?.Id ?? -1, House = house,
         }, _rnd);
         _simWatch.Stop();
+        if (SysTime.On) SysTime.KiMs += _simWatch.Elapsed.TotalMilliseconds;
         _simMs = _simMs * 0.95 + _simWatch.Elapsed.TotalMilliseconds * 0.05;
         _simMsMax = Math.Max(_simMsMax * 0.999, _simWatch.Elapsed.TotalMilliseconds);
+        LordSurvival.Core.AllocProbe.Mark(1, "Zombie-Simulation (Physiktakt)");
 
         foreach (var dh in _sim.DoorHits)
         {
@@ -1735,13 +2049,18 @@ public partial class Main : Node3D
         }
         _player.Surv.Tick(dt, _player.Sprinting, dt * _clock.GameMinutesPerRealSecond);
         if (_player.Surv.Dead) Die();
+        LordSurvival.Core.AllocProbe.Mark(2, "Treffer, Türen, Blutmond, Überleben (Physiktakt)");
     }
 
-    public override void _Process(double delta)
+    public override void _Process(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); ProcessGemessen(delta); LordSurvival.Core.SysTime.Logik(sysT0); }
+
+    private void ProcessGemessen(double delta)
     {
         _now += delta;
         if (!_playing || _paused) return;
         float dt = (float)delta;
+        LordSurvival.Core.AllocProbe.Begin();
+        LordSurvival.Core.AllocProbe.Frame();
         _frames.Add(delta * 1000.0);
         int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
         if (_measuring && delta * 1000.0 > FrameStats.BudgetMs)
@@ -1762,29 +2081,44 @@ public partial class Main : Node3D
         {
             _measure.Add(delta * 1000.0);
             _measureExtra.Add((_zr.VisibleCount, _sim.CountNear, _sim.CountChasing, (int)RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame), _prevUploads, _terrain.PendingJobs, g0 - _gcAtStart));
+            var vp = GetViewport().GetViewportRid();
+            long alloc = GC.GetTotalAllocatedBytes(false);
+            _sysBudget.Add(SysTime.KiMs, SysTime.PhysikSkriptMs, SysTime.KlangMs, SysTime.VfxMs, SysTime.LogikMs,
+                RenderingServer.ViewportGetMeasuredRenderTimeCpu(vp), RenderingServer.ViewportGetMeasuredRenderTimeGpu(vp),
+                Performance.GetMonitor(Performance.Monitor.TimePhysicsProcess) * 1000.0, (alloc - _allocPrev) / 1024.0);
+            _allocPrev = alloc;
+            SysTime.Reset();
             _measureLeft -= delta;
             if (_measureLeft <= 0) FinishMeasure();
         }
         _realPlay += delta; _sinceSave += delta;
         _clock.Advance(delta);
         if (!_clock.Paused) TickCrafting((float)(delta * _clock.GameMinutesPerRealSecond));
+        LordSurvival.Core.AllocProbe.Mark(3, "Messung, Uhr, Herstellung");
 
         var p = _player.GlobalPosition;
         var cam = _player.Cam;
         _tIndoor -= dt;
         if (_tIndoor <= 0) { _tIndoor = 0.1f; _indoors = Indoors(cam.GlobalPosition); }
         bool indoors = _indoors;
+        LordSurvival.Core.AllocProbe.Mark(4, "Innen-Prüfung (Strahl)");
         _env.Tick(dt, _clock, cam.GlobalPosition, indoors);
+        LordSurvival.Core.AllocProbe.Mark(5, "Umgebung (EnvController.Tick)");
         _terrain.UpdateAround(p, _player.Velocity);
+        LordSurvival.Core.AllocProbe.Mark(6, "Gelände (UpdateAround)");
         _grass.UpdateAround(p);
+        LordSurvival.Core.AllocProbe.Mark(7, "Gras (UpdateAround)");
         _zr.Refresh(cam);
+        LordSurvival.Core.AllocProbe.Mark(8, "Zombie-Darstellung (Refresh)");
 
         _tSlow -= dt;
         if (_tSlow <= 0)
         {
             _tSlow = 1f;
             _prevSlow = true;
-            _prevSpawned = _pop.Update(p, _clock.TotalHours, _rnd);
+            // 10g: in der Blutmondnacht keine neuen Ortszombies und keine Wanderhorden, nur Hordenzombies
+            bool bmNight = _bm.ActiveDay >= 0;
+            _prevSpawned = bmNight ? 0 : _pop.Update(p, _clock.TotalHours, _rnd);
             UpdateRoadWear();
             PopulateBunkers(p);
             UpdateQuest(p);
@@ -1794,13 +2128,14 @@ public partial class Main : Node3D
             var bkHere = _w.BunkerAt(p);
             if (bkHere != null && _bunkersFound.Add(bkHere.Id))
                 _hud.Message(bkHere.Tier == 0 ? "Keller" : $"Bunker entdeckt: Stufe {bkHere.Tier} · {bkHere.TierName} ({bkHere.Rooms.Count(r => !r.Corridor)} Räume)", _now, bkHere.Tier == 0 ? 3 : 7);
-            var h = _hordes.Update(_clock.TotalHours, p, _sim, _rnd);
+            var h = bmNight ? null : _hordes.Update(_clock.TotalHours, p, _sim, _rnd);
             if (h != null) GD.Print($"Horde {h.Id}: {h.Size} Mitglieder, Route {h.Length:0} m");
-            WaterMesh.Mat?.SetShaderParameter("rain", _env.RainAmt);
+            WaterMesh.Mat?.SetShaderParameter(LordSurvival.Core.SN.S("rain"), _env.RainAmt);
             var wmsg = _env.UpdateWeather(_clock.TotalHours);
             if (wmsg != null) _hud.Message(wmsg, _now, 7);
             UpdatePlace(p);
         }
+        LordSurvival.Core.AllocProbe.Mark(9, "Sekundentakt (Bevölkerung, Aufträge, Horden, Wetter)");
         _tAnnounce -= dt;
         if (_tAnnounce <= 0)
         {
@@ -1809,12 +2144,16 @@ public partial class Main : Node3D
             if (msg != null) _hud.Message(msg, _now, 9);
         }
 
+        LordSurvival.Core.AllocProbe.Mark(10, "Hordenansage");
         foreach (var st in _structs) if (st.Poll()) break;   // höchstens ein Netz-Upload je Bild
+        LordSurvival.Core.AllocProbe.Mark(11, "Gebäudenetze (Poll)");
         _tLook -= dt;
         if (_tLook <= 0 || _searchId >= 0) { _tLook = 0.1f; _prompt = UpdateSearch(_searchId >= 0 ? dt : 0.1f); }
         string prompt = _prompt;
         if (_buildMode) { UpdateBuildTarget(); prompt = BuildPrompt(); }
+        LordSurvival.Core.AllocProbe.Mark(12, "Suche/Blickziel, Baumodus");
         { int fell = _build.Settle(); if (fell > 0) { _player.Noise(40f, 1.5f); _hud.Message(_build.LastOverload >= 0 ? $"Überlastet! {fell} Bauteile brechen ein." : $"Ohne Halt stürzen {fell} Bauteile ein!", _now, 4); _build.LastOverload = -1; } }
+        LordSurvival.Core.AllocProbe.Mark(13, "Bauten (Settle)");
         _tHud -= dt;
         if (_tHud <= 0)
         {
@@ -1829,17 +2168,29 @@ public partial class Main : Node3D
             _player.AutoBelt();
             _hud.UpdateHud(_now, 0.1f, _player, $"{_clock.Format()} · {weather}{bmTxt}", _place, compass, _env.WarningText, prompt, _searchId >= 0 ? _searchT / SearchTime : 0);
         }
+        LordSurvival.Core.AllocProbe.Mark(14, "HUD-Text, Kompass, Gürtel (alle 0,1 s)");
         _tPerf -= dt;
         if (_tPerf <= 0) { _tPerf = 0.25f; UpdatePerf(); }
+        LordSurvival.Core.AllocProbe.Mark(15, "Leistungsanzeige (alle 0,25 s)");
 
         if (_sinceSave >= 300) SaveNow(false);
     }
 
+    private PhysicsRayQueryParameters3D _rq;
+    private Godot.Collections.Array<Rid> _rqEx;
+    private Godot.Collections.Array<Rid> RayExclude { get { if (_rq == null) Ray(Vector3.Zero, Vector3.Zero); return _rqEx; } }
+
+    /// <summary>Strahl ohne den Spieler; eine wiederverwendete Abfrage statt PhysicsRayQueryParameters3D.Create je Strahl (LP-5).</summary>
+    private Godot.Collections.Dictionary Ray(Vector3 from, Vector3 to)
+    {
+        if (_rq == null) { _rq = new PhysicsRayQueryParameters3D(); _rqEx = new Godot.Collections.Array<Rid> { _player.GetRid() }; _rq.Exclude = _rqEx; }
+        _rq.From = from; _rq.To = to;
+        return GetWorld3D().DirectSpaceState.IntersectRay(_rq);
+    }
+
     private bool Indoors(Vector3 cam)
     {
-        var q = PhysicsRayQueryParameters3D.Create(cam, cam + Vector3.Up * 12f);
-        q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
-        return GetWorld3D().DirectSpaceState.IntersectRay(q).Count > 0;
+        return Ray(cam, cam + Vector3.Up * 12f).Count > 0;
     }
 
     private void UpdatePlace(Vector3 p)
@@ -1865,9 +2216,7 @@ public partial class Main : Node3D
         at = default;
         var cam = _player.Cam;
         var from = cam.GlobalPosition;
-        var q = PhysicsRayQueryParameters3D.Create(from, from - cam.GlobalTransform.Basis.Z * 2.6f);
-        q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
-        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+        var r = Ray(from, from - cam.GlobalTransform.Basis.Z * 2.6f);
         if (r.Count == 0) return -1;
         var col = r["collider"].AsGodotObject() as Node;
         at = (Vector3)r["position"];
@@ -1978,6 +2327,8 @@ public partial class Main : Node3D
     private void UpdateBloodMoon(Vector3 p)
     {
         int alive = 0;
+        // 10g: reguläre Zombies ruhen in der Blutmondnacht (auch später erzeugte, z. B. Bunker); wer schon nah jagt, bleibt wach
+        if (_bm.ActiveDay >= 0 && BloodMoon.S.RestRegulars) _sim.RestRegulars(p.X, p.Z, BloodMoon.S.RestKeepDistance);
         for (int i = 0; i < ZombieSim.Capacity; i++)
         {
             if (_sim.State[i] == ZState.Free || _sim.BloodMark[i] == 0) continue;
@@ -1989,8 +2340,9 @@ public partial class Main : Node3D
         switch (ev)
         {
             case BloodMoon.Event.Warn: _hud.Message("Der Mond geht heute blutrot auf. Ab 22 Uhr kommen sie von allen Seiten. Verschanze dich!", _now, 10); break;
-            case BloodMoon.Event.Start: _hud.Message($"Blutmond! Welle 1 · Gruppenstufe {_bm.GroupLevel}. Halte bis 4 Uhr durch.", _now, 8); _player.Noise(200f, 3f); break;
+            case BloodMoon.Event.Start: if (BloodMoon.S.RestRegulars) _bm.Rested = _sim.RestRegulars(p.X, p.Z, BloodMoon.S.RestKeepDistance); _hud.Message($"Blutmond! Welle 1 · Gruppenstufe {_bm.GroupLevel}. Halte bis 4 Uhr durch.", _now, 8); _player.Noise(200f, 3f); break;
             case BloodMoon.Event.End:
+                _sim.WakeRested();   // Ruhende übernehmen wieder
                 for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0) { _sim.BloodMark[i] = 0; _sim.State[i] = ZState.Idle; _sim.HomeX[i] = _sim.X[i]; _sim.HomeZ[i] = _sim.Z[i]; }
                 _hud.Message($"Der Morgen graut. Der Blutmond ist vorbei: {_bm.Killed} erledigt. Nächster in etwa {BloodMoon.Interval} Tagen.", _now, 8);
                 break;
@@ -2003,7 +2355,8 @@ public partial class Main : Node3D
 
     private void SpawnBlood(Vector3 p, int n)
     {
-        float tough = BloodMoon.Toughness(_bm.GroupLevel);
+        var grp = BloodMoon.CurrentGroup(_bm);
+        float tough = BloodMoon.Toughness(_bm.GroupLevel) * grp.HpMul;
         for (int k = 0; k < n; k++)
         {
             float x = p.X, z = p.Z;
@@ -2017,6 +2370,7 @@ public partial class Main : Node3D
             if (i < 0) return;
             _sim.BloodMark[i] = 1;
             _sim.Hp[i] *= tough;
+            _sim.Speed[i] *= grp.SpeedMul * (_rnd.NextDouble() < grp.SprintShare ? 1.35f : 1f);
             _sim.TX[i] = p.X; _sim.TZ[i] = p.Z; _sim.Timer[i] = 10f;
         }
     }
@@ -2028,6 +2382,7 @@ public partial class Main : Node3D
         var s = _player.Surv;
         s.Health = 60; s.Stamina = 60; s.Food = MathF.Max(s.Food, 40); s.Water = MathF.Max(s.Water, 40);
         s.Effects.Clear();
+        s.Protect = Survival.RespawnProtect;   // Schutzzeit wie im Vorbild, sonst im Blutmond sofort wieder tot (Code-QS P1, Master v18 10g)
         var target = new Vector3(_spawn.X, _w.Height(_spawn.X, _spawn.Y) + 0.5f, _spawn.Y);
         if (atBed && _bed >= 0)
         {
@@ -2100,6 +2455,7 @@ public partial class Main : Node3D
             {
                 X = _sim.X[i], Z = _sim.Z[i], H = _sim.Heading[i], Hp = _sim.Hp[i], Sp = _sim.Speed[i], S = _sim.RouteS[i], Lat = _sim.Lat[i],
                 HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Bm = _sim.BloodMark[i], Ho = _sim.House[i] + 1, Fl = _sim.Storey[i], Sl = _sim.Sleep[i],
+                Mm = _sim.Maimed[i], Rs = _sim.Rest[i], Gm = LordSurvival.Vfx.VfxSystem.I?.Gore?.Mask[i] ?? 0,
             });
         }
         foreach (var h in _hordes.Hordes.Values)
@@ -2200,6 +2556,9 @@ public partial class Main : Node3D
             if (z.B > 0 && z.B - 1 < _w.Bunkers.Count) _sim.PlaceInBunker(i, _w.Bunkers[z.B - 1]);
             _sim.QuestMark[i] = (byte)z.Q;
             _sim.BloodMark[i] = (byte)z.Bm;
+            _sim.Maimed[i] = (byte)z.Mm;   // Gliedverlust bleibt nach dem Laden (10f)
+            _sim.Rest[i] = (byte)z.Rs;     // Ruhende ruhen weiter, Geweckte bleiben wach (10g)
+            if (z.Gm != 0 && LordSurvival.Vfx.VfxSystem.I?.Gore is { } gs) gs.Mask[i] = (ushort)Math.Clamp(z.Gm, 0, LordSurvival.Vfx.VfxGore.MaxMask);
             if (z.Ho > 0 && z.Ho <= _w.Houses.Count && z.B == 0) { _sim.House[i] = (short)(z.Ho - 1); var hz = _w.Houses[z.Ho - 1]; _sim.Storey[i] = (byte)(hz.Stair != null && z.Fl == 1 ? 1 : 0); _sim.Y[i] = hz.GroundY + _sim.Storey[i] * Building.StoreyH; _sim.Sleep[i] = (byte)z.Sl; }
             if (z.Hid >= 0 && _hordes.Hordes.TryGetValue(z.Hid, out var h)) h.Alive++;
         }
@@ -2255,22 +2614,30 @@ public partial class Main : Node3D
     private void StartMeasure(string name, double seconds = 60)
     {
         if (_measuring) return;
+        LordSurvival.Core.AllocProbe.Start();
         _measuring = true; _measureLeft = seconds; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _gcAtStart = GC.CollectionCount(0);
+        int cap = SystemBudget.FramesFor(seconds); _sysBudget.Clear(cap); _measure.EnsureCapacity(cap); _measureExtra.EnsureCapacity(cap); SysTime.Reset(); SysTime.On = true; _allocPrev = GC.GetTotalAllocatedBytes(false);
+        RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
         _hud.Message($"Messlauf läuft {seconds / 60:0.#} min. Bitte normal weiterspielen oder die Szene beobachten.", _now, 5);
     }
 
     private void FinishMeasure()
     {
         _measuring = false;
+        LordSurvival.Core.AllocProbe.Stop();
+        string alloc = LordSurvival.Core.AllocProbe.Report();
+        GD.Print(alloc);
+        SysTime.On = false;
+        string sysTable = _sysBudget.ToTable();
         var s = FrameStats.Compute(_measure);
         string causes = _spikeCauses.Count == 0 ? "keine" : string.Join(", ", _spikeCauses.OrderByDescending(kv => kv.Value).Select(kv => $"{kv.Key} {kv.Value}"));
         string head = $"{_measureName} · {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · Grafik {_hud.QualityOpt.GetItemText(_quality)} · " +
-                      $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · Zombies aktiv {_sim.Active}, sichtbar {_zr.VisibleCount} · " +
+                      $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · VSync {DisplayServer.WindowGetVsyncMode()} · {DisplayServer.WindowGetMode()} · Zombies aktiv {_sim.Active}, sichtbar {_zr.VisibleCount} · " +
                       $"GPU {RenderingServer.GetVideoAdapterName()} · CPU {OS.GetProcessorName()}";
         string file = Path.Combine(SaveRoot, "leistung", $"{_measureName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
-        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select(e => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0");
+        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader);
         _hud.Message($"Messlauf fertig: p99 {s.P99Ms:0.00} ms, 1-%-Low {s.OnePercentLowFps:0} FPS, Max {s.MaxMs:0.0} ms → {s.Verdict}. Datei: {file}", _now, 15);
-        WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes + "\nDatei: " + file + "\n\n", true);
+        WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes + "\nBudget je System (docs/LEISTUNG.md):\n" + sysTable + alloc + "Datei: " + file + "\n\n", true);
         if (_autoQuit)
         {
             // Ergebnis zusätzlich ins Projekt legen, damit es versioniert und übergeben wird
@@ -2280,7 +2647,10 @@ public partial class Main : Node3D
                 Directory.CreateDirectory(res);
                 File.WriteAllText(Path.Combine(res, $"pflichttest_{DateTime.Now:yyyyMMdd_HHmm}.md"),
                     "# Pflichttest 600 Zombies (Kapitel 10c/10d)\n\n" + head + "\n\n```\n" + s.ToText() + "\n```\n\nUrsachen langsamer Bilder: " + causes + "\n\n" +
-                    $"Zombie-Sim Ø {_simMs:0.000} ms, Spitze {_simMsMax:0.00} ms · Draw Calls {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)} · Chunks {_terrain.LoadedChunks}\n");
+                    $"Zombie-Sim Ø {_simMs:0.000} ms, Spitze {_simMsMax:0.00} ms · Draw Calls {RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame)} · Chunks {_terrain.LoadedChunks}\n" +
+                    $"Physik: aktive Körper {Performance.GetMonitor(Performance.Monitor.Physics3DActiveObjects):0}, Kollisionspaare {Performance.GetMonitor(Performance.Monitor.Physics3DCollisionPairs):0}, Inseln {Performance.GetMonitor(Performance.Monitor.Physics3DIslandCount):0}, Knoten {Performance.GetMonitor(Performance.Monitor.ObjectNodeCount):0}, Objekte {Performance.GetMonitor(Performance.Monitor.ObjectCount):0}\n" +
+                    $"Speicher: verwaltet {GC.GetTotalMemory(false) / 1048576.0:0} MB, Gen0/1/2 {GC.CollectionCount(0)}/{GC.CollectionCount(1)}/{GC.CollectionCount(2)}, statisch {Performance.GetMonitor(Performance.Monitor.MemoryStatic) / 1048576.0:0} MB\n\n" +
+                    "## Budget je System (docs/LEISTUNG.md)\n\n" + sysTable + "\n## Speicherbelegung je Abschnitt (LP-1/LP-5)\n\n```\n" + alloc + "```\n");
                 File.Copy(file, Path.Combine(res, Path.GetFileName(file)), true);
             }
             catch (Exception e) { GD.PushError(e.Message); }
@@ -2442,15 +2812,13 @@ public partial class Main : Node3D
 
     private static string MatName(Mat m) => m switch
     {
-        Mat.Wood => "Holz", Mat.Brick => "Mauerwerk", Mat.Plaster => "Putzwand", Mat.Concrete => "Beton", Mat.Roof => "Dach", Mat.Steel => "Stahl", _ => "Bauteil",
+        Mat.Wood => "Holz", Mat.Brick => "Mauerwerk", Mat.Plaster => "Putzwand", Mat.Concrete => "Beton", Mat.Roof => "Dach", Mat.Steel => "Stahl", Mat.Glass => "Glas", _ => "Bauteil",
     };
 
     /// <summary>Schlag ohne Zombietreffer: Bauteil, Tür/Regal/Luke oder Gelände (Graben).</summary>
     private void HandleSwing(Vector3 from, Vector3 dir)
     {
-        var q = PhysicsRayQueryParameters3D.Create(from, from + dir * 2.6f);
-        q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
-        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+        var r = Ray(from, from + dir * 2.6f);
         if (r.Count == 0) return;
         var col = r["collider"].AsGodotObject() as Node;
         var at = (Vector3)r["position"];
@@ -2877,9 +3245,7 @@ public partial class Main : Node3D
     {
         var cam = _player.Cam;
         var from = cam.GlobalPosition;
-        var q = PhysicsRayQueryParameters3D.Create(from, from - cam.GlobalTransform.Basis.Z * len);
-        q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
-        return GetWorld3D().DirectSpaceState.IntersectRay(q);
+        return Ray(from, from - cam.GlobalTransform.Basis.Z * len);
     }
 
     /// <summary>Eigenes Bauteil unter dem Fadenkreuz (Index in BaseBuilder.Recs) oder -1.</summary>
@@ -2898,9 +3264,7 @@ public partial class Main : Node3D
         float h = _w.Height(cx, cz);
         if (h >= by - 0.6f && h <= by + 0.95f) return true;
         // auf einem Gebäude der Welt (Boden, Mauer, Dach)
-        var q = PhysicsRayQueryParameters3D.Create(new Vector3(cx, by + 0.05f, cz), new Vector3(cx, by - 0.6f, cz));
-        q.Exclude = new Godot.Collections.Array<Rid> { _player.GetRid() };
-        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
+        var r = Ray(new Vector3(cx, by + 0.05f, cz), new Vector3(cx, by - 0.6f, cz));
         return r.Count > 0 && r["collider"].AsGodotObject() is Node n && n.HasMeta("structure") && n.GetMeta("structure").AsInt32() != _build.St.Id;
     }
 
@@ -2915,6 +3279,20 @@ public partial class Main : Node3D
         _bWhy = null;
         var pp = _player.GlobalPosition;
         var feet = BaseBuilder.CellOf(pp + new Vector3(0, 0.2f, 0)); var head = BaseBuilder.CellOf(pp + new Vector3(0, 1.5f, 0));
+        if (_bDoor != null && BuildDoors.Find(_bDoor) is { } bd)
+        {
+            // ohne Zuteilung je Bild (Ober-QS P2-2): Zellbereich rechnerisch statt Liste
+            var (clo, chi) = BuildDoors.Bounds(bd, _bCell, _bRot & 3);
+            _bWhy = BuildDoors.Covers(bd, _bCell, _bRot & 3, feet) || BuildDoors.Covers(bd, _bCell, _bRot & 3, head) ? "du stehst im Weg" : _build.CanPlaceDoor(_bCell, _bDoor, _bMat, _bRot & 3, _bGrounded, _player.Inv);
+            _bValid = _bWhy == null;
+            if (_ghostKey != -1) { _ghost.Mesh = new BoxMesh(); _ghostKey = -1; }
+            var lo = new Vector3(clo.x, clo.y, clo.z) * BaseBuilder.Cell;
+            var hi = new Vector3(chi.x, chi.y, chi.z) * BaseBuilder.Cell;
+            ((BoxMesh)_ghost.Mesh).Size = (hi - lo) * 1.02f;
+            _ghost.GlobalPosition = (lo + hi) / 2;
+            _ghost.MaterialOverride = _bValid ? _ghostOk : _ghostBad;
+            return;
+        }
         if (_bCell == feet || _bCell == head) _bWhy = "du stehst im Weg";
         else if (_build.Occupied(_bCell)) _bWhy = "hier steht schon etwas";
         else if (_build.SpanIfPlaced(_bCell, _bMat, _bGrounded, _bShape) < 0) _bWhy = $"kein Halt (höchstens {BaseBuilder.Span(_bMat)} Felder auskragend)";
@@ -2948,6 +3326,7 @@ public partial class Main : Node3D
     private string BuildPrompt()
     {
         string cost = string.Join(", ", BaseBuilder.Cost(_bShape, _bMat, _player.Inv).Select(x => $"{x.n} {Inventory.Defs[x.id].Name} ({_player.Inv.Count(x.id)})"));
+        if (BuildDoors.Find(_bDoor) is { } cd) cost = $"{cd.Units} {Inventory.Defs[BaseBuilder.KitOf(_bMat)].Name} ({_player.Inv.Count(BaseBuilder.KitOf(_bMat))})";
         string look = "";
         int li = LookBuildRec();
         if (li >= 0)
@@ -2956,8 +3335,11 @@ public partial class Main : Node3D
             var lr = _build.Recs[li];
             float load = _build.Loads().GetValueOrDefault(li);
             var up = BaseBuilder.UpgradeCost(lr.Mat);
+            if (BuildDoors.Find(lr.Door) is { } ld) { look = $" · anvisiert: {ld.Name} {BaseBuilder.MatName(lr.Mat)} {pc.Hp / pc.MaxHp * 100:0} % (E {(lr.Open ? "schließen" : "öffnen")}, X Rückbau, G reparieren)"; }
+            else
             look = $" · anvisiert: {BaseBuilder.ShapeName(lr.Shape)} {BaseBuilder.MatName(lr.Mat)} {pc.Hp / pc.MaxHp * 100:0} %, Last {load:0.#}/{BaseBuilder.Capacity(lr.Mat):0} (X Rückbau, G reparieren" + (up is { } u ? $", U aufwerten: {u.n} {Inventory.Defs[u.id].Name}" : "") + ")";
         }
+        if (BuildDoors.Find(_bDoor) is { } pd) return $"Bauen: {pd.Name} aus {BaseBuilder.MatName(_bMat)} {"↑→↓←"[_bRot & 3]} · {cost}" + (_bValid ? " · Linksklick setzen" : $" · {_bWhy}") + look;
         return $"Bauen: {BaseBuilder.ShapeName(_bShape)} aus {BaseBuilder.MatName(_bMat)}{(_bShape == BShape.Wand ? ((_bRot & 1) == 0 ? " ═" : " ║") : BaseBuilder.IsShaped(_bShape, _bRot) ? $" {"↑→↓←"[_bRot & 3]}{LageText(_bRot)}" : "")} · {cost}" + (_bValid ? " · Linksklick setzen" : $" · {_bWhy}") + look;
     }
 
@@ -2967,10 +3349,24 @@ public partial class Main : Node3D
     {
         UpdateBuildTarget();
         if (!_bValid) { _hud.Message($"Nicht möglich: {_bWhy}.", _now, 2); return; }
-        var e = _build.TryPlace(_bCell, _bShape, _bMat, _bRot, _bGrounded, _player.Inv);
+        var e = _bDoor != null ? _build.TryPlaceDoor(_bCell, _bDoor, _bMat, _bRot & 3, _bGrounded, _player.Inv) : _build.TryPlace(_bCell, _bShape, _bMat, _bRot, _bGrounded, _player.Inv);
         if (e != null) { _hud.Message($"Nicht möglich: {e}.", _now, 2); return; }
         _player.Noise(12f, 0.5f);
     }
+
+    /// <summary>M2-27h: E auf eine eigene Tür, Luke oder ein Tor öffnet/schließt (nur bei Interaktion gerechnet).</summary>
+    private bool ToggleOwnDoor()
+    {
+        int li = LookBuildRec();
+        if (li < 0 || _build.Recs[li].Door == null) return false;
+        var e = _build.ToggleDoor(li);
+        _hud.Message(e ?? (_build.Recs[li].Open ? "Geöffnet." : "Geschlossen."), _now, 1.5f);
+        if (e == null) _player.Noise(6f, 0.3f);
+        return true;
+    }
+
+    /// <summary>Öffnungsblock zum Bauen wählen (Formenmenü, M2-27h); null = zurück zur Form.</summary>
+    public void ChooseDoor(string key, BMat m) { _bDoor = BuildDoors.Find(key)?.Key; _bMat = m; _ghostKey = -2; }
 
     private void BuildAction(bool dismantle)
     {
