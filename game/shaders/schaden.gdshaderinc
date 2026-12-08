@@ -56,9 +56,10 @@ float sch_zellwert(vec2 q) {
 // Die Schwellen liegen eng beieinander, damit die Kante schmal bleibt und als Bruchkante liest.
 float sch_terrassen(float a, float schwelle) {
 	float d = max(a - schwelle, 0.0);
-	return 0.40 * smoothstep(0.000, 0.010, d)
-	     + 0.33 * smoothstep(0.042, 0.055, d)
-	     + 0.27 * smoothstep(0.100, 0.118, d);
+	// Bild-QS R5: drei gleich steile Stufen lasen sich als eingeprägte Linien. Jetzt nur der Außenrand steil, innen
+	// sanft abfallend zum Grund.
+	return 0.55 * smoothstep(0.000, 0.010, d)
+	     + 0.45 * smoothstep(0.02, 0.16, d);
 }
 
 float sch_ab_feld(vec2 q) {
@@ -210,7 +211,13 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		vec2 mitte = vec2((zelle.x + 0.5 - 0.5 * mod(reihe, 2.0)) * sz.x, (zelle.y + 0.5) * sz.y);
 		float nest_z = sch_noise(mitte * 2.3 + 9.0) * 0.6 + sch_noise(sch_dreh1(mitte) * 6.1 + 3.0) * 0.4;
 		ab_wert = sch_hash(zelle + 4.0).x * 0.55 + nest_z * 0.45;
-		abpl = step(schwelle, ab_wert);
+		// Bild-QS R5 P1: Nebeneinanderliegende Steine einer Reihe fielen gemeinsam aus und bildeten dunkle Bänder, durch
+		// den Halbsteinversatz treppenförmig. Ein Stein fällt jetzt nur, wenn er in seiner Reihe stärker beschädigt ist als
+		// beide Nachbarn (bis Stufe 3), erst in Stufe 4 dürfen zwei nebeneinander fehlen.
+		float nl = sch_hash(zelle + vec2(-1.0, 0.0) + 4.0).x * 0.55 + nest_z * 0.45;
+		float nr = sch_hash(zelle + vec2(1.0, 0.0) + 4.0).x * 0.55 + nest_z * 0.45;
+		float einzeln = (ab_wert >= nl && ab_wert >= nr) || stufe > 0.9 ? 1.0 : 0.0;
+		abpl = step(schwelle, ab_wert) * einzeln;
 		// Herausgebrochener Stein mit Tiefe (QS Runde 26: 10 cm, sichtbare Laibung, gebrochener Rand): Kastenparallaxe.
 		// Der Blickstrahl läuft bis zum Grund (hintere Steinlage); verlässt er vorher den Stein, trifft er die Laibung
 		// (oben dunkel, unten hell, seitlich mittel), je tiefer desto dunkler.
@@ -233,7 +240,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 			float fb = min(min(lb.x, 1.0 - lb.x) * sz.x, min(lb.y, 1.0 - lb.y) * sz.y);
 			float fuge_h = 1.0 - smoothstep(0.003, 0.006, fb);
 			vec3 hinten = schaden_innen * (0.85 + 0.3 * sch_hash(floor(spb) + 17.0).x) * (0.8 + 0.3 * korn);
-			innen = mix(hinten, hinten * 0.35, fuge_h) * 0.7 * (0.45 + 0.55 * smoothstep(0.0, 0.025, rd))
+			innen = mix(hinten, hinten * 0.35, fuge_h) * 0.85 * (0.6 + 0.4 * smoothstep(0.0, 0.025, rd))
 			      * (0.6 + 0.4 * smoothstep(0.0, 0.05, sz.y - lg.y));
 		} else {
 			// Laibung: Die Körnung darf nicht aus der Wandebene abgetastet werden, sonst zieht sie mit dem Strahl in die
@@ -243,7 +250,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 			float korn_l = sch_noise(lk * 150.0) * 0.55 + sch_noise(lk * 44.0 + 5.0) * 0.45;
 			vec3 laib = mix(schaden_innen, vec3(dot(schaden_innen, vec3(0.3, 0.59, 0.11))), 0.3)
 			          * (0.75 + 0.45 * mix(0.5, korn_l, nah));
-			float hell = ty < tx ? (dv.y > 0.0 ? 0.32 : 0.85) : 0.58;   // Sturz unten dunkel, Sohlbank hell, Seiten mittel
+			float hell = ty < tx ? (dv.y > 0.0 ? 0.45 : 0.9) : 0.65;   // Sturz unten dunkel, Sohlbank hell, Seiten mittel
 			innen = laib * hell * (1.0 - 0.45 * te);
 		}
 		// Gebrochener Rand: an der Öffnung bleibt ein unregelmäßiger Rest der Steinfront stehen (frischer Bruch, heller)
@@ -300,6 +307,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		float sk = fs.x * fs.y > 0.9 ? 0.55 : 1.0;
 		vec2 qa = fq * sk;
 		ab_wert = sch_ab_feld(qa);
+		ab_wert += (sch_noise(sch_dreh2(fq) * 38.0 + 5.0) - 0.5) * 0.05;   // gezackter Rand statt runder Puzzleränder (Bild-QS R5)
 		float fw = fwidth(ab_wert);
 
 		abpl = smoothstep(schwelle - fw, schwelle + fw + 0.004, ab_wert);
@@ -336,13 +344,23 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		// Tiefenstaffelung sichtbar machen: jede Terrasse dunkler, an jeder Bruchkante eine Schattenseite
 		// (tieferliegende Seite) und eine helle Seite (frisch gebrochener Grat).
 		float ter = -h0 / max(tiefe_m, 1e-4);   // = sch_terrassen(ab_wert, schwelle), schon berechnet
-		innen *= 1.0 - 0.34 * ter;
-		innen *= 0.9 + 0.2 * sch_noise(fq * 2.7 + ter * 13.0);   // je Terrasse ein eigener Ton, nicht eine Graufläche
+		innen *= 1.0 - 0.22 * ter;
+		innen *= 0.9 + 0.2 * sch_noise(fq * 2.7 + 13.0);
 		float hoeher = clamp((max(h1, h2) - h0) / max(tiefe_m, 1e-4), 0.0, 1.0);   // Nachbar höher → ich liege im Winkel
-		float tiefer = clamp((h0 - min(h1, h2)) / max(tiefe_m, 1e-4), 0.0, 1.0);   // Nachbar tiefer → ich bin der Grat
-		innen *= 1.0 - 0.38 * hoeher;
-		innen *= 1.0 + 0.12 * tiefer;   // nur ein Hauch Grat, sonst steht eine helle Kontur um jeden Fleck
-		ao *= 1.0 - 0.45 * hoeher * abpl;
+		innen *= 1.0 - 0.3 * hoeher;
+		ao *= 1.0 - 0.35 * hoeher * abpl;
+		// Echte Tiefe (Bild-QS R5 P1): Parallax mit einer Probe. Der Blickstrahl trifft den Grund erst bei fp + dv; liegt
+		// dieser Punkt außerhalb des Ausbruchs, verdeckt die Höhlungswand den Grund und man sieht die Wand im Schatten.
+		// So wandert die dunkle Wand mit dem Blickwinkel und liest als Tiefe statt als aufgemalter Fleck.
+		if (abpl > 0.0) {
+			float tiefe_p = tiefe_m * (0.7 + 0.8 * ter) * 1.4;
+			vec2 dvp = -vt.xy / max(vt.z, 0.25) * tiefe_p;
+			float a_off = sch_ab_feld((fp + dvp) * fs * sk) + (sch_noise(sch_dreh2((fp + dvp) * fs * sk) * 38.0 + 5.0) - 0.5) * 0.05;
+			float wand = 1.0 - smoothstep(schwelle - 0.015, schwelle + 0.015, a_off);
+			vec3 wandf = schaden_innen * (0.5 + 0.35 * sch_noise(vec2(dot(fp, vec2(0.7, 0.7)) * 60.0, ter * 40.0)));
+			innen = mix(innen, wandf * 0.62, wand);
+			ao *= 1.0 - 0.35 * wand * abpl;
+		}
 		// Kontaktschatten unten im Ausbruch (weich, kein Balken)
 		ao *= 1.0 - 0.3 * abpl * (1.0 - smoothstep(schwelle, schwelle + 0.1, ab_wert));
 	}
