@@ -328,6 +328,7 @@ public partial class Main : Node3D
                     if (cdn >= 200) res3.Add("FEHLER zu viele Knoten");
                 }
                 SmokeLine("RAUCHTEST Rucksackfenster: " + string.Join(", ", res3));
+                GD.Print($"RAUCHTEST Info Vorwärmen im Ladeablauf: {UI.Kit.UiWarm.Textures} Bilder/Symbole, {WarmMs:0.0} ms");
             }
             {
                 // Code-QS 8.12. P2-1/P2-2: Tod wird sofort gesichert (leerer Rucksack, Rucksack in der Welt, Figur tot); Wiedereinstieg mit Schutzzeit

@@ -96,6 +96,8 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         OpenWindow(_bagWin);
     }
     private CraftWindow _bagWin;
+    /// <summary>Ladezeit des Vorwärmens (Rauchtest-Ausgabe).</summary>
+    private double WarmMs;
     private void DropPooledWindows()
     {
         if (_window != null && (_window == _bagWin || _window == _boxWin)) { _window = null; _dialogOpen = false; }
@@ -131,6 +133,9 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     /// <summary>Kistenfenster vorab bauen (beim Weltstart), damit auch das erste Öffnen nichts anlegt.</summary>
     private void PrebuildWindows()
     {
+        var swWarm = System.Diagnostics.Stopwatch.StartNew();
+        _uiLayer.AddChild(new UI.Kit.UiWarm());   // alle Gegenstandsbilder, Symbole und Schriftglyphen vorab (Leistungsprüfer PC-Lauf 18:31)
+        WarmMs = swWarm.Elapsed.TotalMilliseconds;
         if (_boxWin == null)
         {
             // Ober-QS 8.12.: im Ladeablauf mit gefüllten Plätzen vorwärmen (Symbole, Glyphen, Shader), nicht leer
