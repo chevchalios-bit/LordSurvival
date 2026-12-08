@@ -1,8 +1,8 @@
 diff --git a/game/src/Main.cs b/game/src/Main.cs
-index b143e966..eb996b1e 100644
+index b143e966..66c2e7b5 100644
 --- a/game/src/Main.cs
 +++ b/game/src/Main.cs
-@@ -337,6 +337,76 @@ public partial class Main : Node3D
+@@ -337,6 +337,84 @@ public partial class Main : Node3D
              }
              GetTree().Quit(); return;
          }
@@ -37,7 +37,15 @@ index b143e966..eb996b1e 100644
 +                var rb = _w.Roundabouts.FirstOrDefault(q => q.Town == s);
 +                if (rb != null)
 +                {
-+                    var f2 = Fig(rb.Center + new Vector2(28f, 22f).Normalized() * (rb.Radius + 6f)); await Shot($"{tag}_kreisverkehr", rb.Center + new Vector2(28f, 22f), 14f, rb.Center, -0.42f, hour: 11); f2.QueueFree();
++                    // Kamerapunkt nicht über einem Gebäude (Bau/Welt R51: Dach im Vordergrund)
++                    var off = new Vector2(28f, 22f);
++                    for (int k = 0; k < 12; k++)
++                    {
++                        var cand = new Vector2(28f, 22f).Rotated(k * MathF.Tau / 12);
++                        var ep = rb.Center + cand;
++                        if (!_w.Settlements.Any(t => t.Buildings.Any(b => b.Plot.Grow(6f).HasPoint(ep) || b.Plot.Grow(1f).Intersects(new Rect2(ep, Vector2.Zero).Expand(rb.Center))))) { off = cand; break; }
++                    }
++                    var f2 = Fig(rb.Center + off.Normalized() * (rb.Radius + 6f)); await Shot($"{tag}_kreisverkehr", rb.Center + off, 14f, rb.Center, -0.42f, hour: 11); f2.QueueFree();
 +                }
 +                var park = _w.Greens.Where(g => g.Town == s && g.Kind == GreenKind.Park).OrderBy(g => g.Rect.GetCenter().DistanceTo(c)).FirstOrDefault();
 +                if (park != null)
@@ -67,7 +75,7 @@ index b143e966..eb996b1e 100644
 +                    var f6 = Fig(sm.Center + o * 20f); await Shot($"{tag}_supermarkt", eye, 2.5f, sm.Center, -0.05f, hour: 11); f6.QueueFree();
 +                }
 +                var wr = _w.RoadProps.Where(p => p.Kind == PropKind.Wrack && p.Pos.DistanceTo(c) < s.Radius + 160f)
-+                    .Where(p => { var e = p.Pos + new Vector2(9f, 7f); return !_w.Settlements.Any(t => t.Buildings.Any(b => b.Plot.Grow(3f).HasPoint(e) || b.Plot.Grow(1f).Intersects(new Rect2(p.Pos, Vector2.Zero).Expand(e)))) && !_w.Squares.Any(q => q.Rect.Grow(2f).HasPoint(e)); })
++                    .Where(p => { var e = p.Pos + new Vector2(9f, 7f); return !_w.Settlements.Any(t => t.Buildings.Any(b => b.Plot.Grow(3f).HasPoint(e) || b.Plot.Grow(1f).Intersects(new Rect2(p.Pos, Vector2.Zero).Expand(e)))) && !_w.Squares.Any(q => q.Rect.Grow(2f).HasPoint(e)) && !_w.Traders.Any(t => new Vector2(t.Pos.X, t.Pos.Z).DistanceTo(e) < 10f || new Vector2(t.Pos.X, t.Pos.Z).DistanceTo(p.Pos) < 10f); })
 +                    .OrderBy(p => p.Pos.DistanceTo(c)).FirstOrDefault();
 +                if (wr != null)
 +                {
