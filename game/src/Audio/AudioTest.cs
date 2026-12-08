@@ -22,6 +22,7 @@ public static class AudioTest
         Try("Klang: Varianten ohne Wiederholung, fehlender Schlüssel still", Bank);
         Try("Klang: Blitzhelligkeit nach Entfernung", Flash);
         Try("Klang: Atmo je Biom, Tag/Nacht, Regen, drinnen", Atmo);
+        Try("Klang: Grundgerüst Zombie/Treffer/Tür je ≥8 Varianten", Grund);
         return res;
     }
 
@@ -42,6 +43,22 @@ public static class AudioTest
         bool inside = t["raum_keller_loop"] > 0.99f && t["raum_haus_loop"] == 0f && MathF.Abs(inDb + 18f) < 0.5f;
         bool ok = dayBirds && nightBugs && deadBurn && rainBirds < 0.2f && inside;
         return (ok, $"Tag Vögel, Nacht Insekten, Brand ohne Leben, Regen Vögel {rainBirds:0.00}, Keller innen Außen {inDb:0.0} dB");
+    }
+
+    static (bool, string) Grund()
+    {
+        var keys = new List<(string ordner, string key)>();
+        foreach (ZombieLaut l in Enum.GetValues(typeof(ZombieLaut))) keys.Add(("zombies", AudioHub.ZombieKey(l)));
+        keys.Add(("waffen", "nahkampf_treffer"));
+        foreach (bool m in new[] { false, true }) foreach (bool o in new[] { false, true }) keys.Add(("welt", AudioHub.DoorKey(m, o)));
+        var fehlt = new List<string>();
+        foreach (var (ordner, key) in keys)
+        {
+            int n = 0; while (ResourceLoader.Exists($"{SoundBank.Root}{ordner}/{key}_{n + 1:00}.ogg")) n++;
+            if (n < 8) fehlt.Add($"{key} {n}");
+        }
+        bool names = AudioHub.DoorKey(true, false) == "tuer_metall_zu" && AudioHub.ShotKey("makarov") == "schuss_makarov" && AudioHub.ZombieKey(ZombieLaut.Tod) == "zombie_tod";
+        return (fehlt.Count == 0 && names, fehlt.Count == 0 ? $"{keys.Count} Schlüssel je ≥8 Dateien" : "zu wenig: " + string.Join(", ", fehlt));
     }
 
     static (bool, string) Flash()
