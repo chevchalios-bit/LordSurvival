@@ -71,6 +71,7 @@ public partial class PoiVorschau : Node3D
         bool hang = System.Environment.GetEnvironmentVariable("LS_POI_HANG") == "1";
         int nr = int.TryParse(System.Environment.GetEnvironmentVariable("LS_POI_NR"), out int nv) ? nv : -1;   // Haus mit Anbau statt Garage zeigen
         WorldGen w = null; (Settlement s, Building b, int i) pick = default;
+        float bestSlope = -1; (WorldGen w, (Settlement s, Building b, int i) pick, string sd) best = default;
         // angemeldete Arten der Bau-Threads gibt es erst ab ls-gen-3.1; LS_POI_VAR wählt eine Variante (PoiBlocks.VariantOf, z. B. „Baeckerei“)
         string gen = PoiBlocks.Kinds.ContainsKey(kind) ? "ls-gen-3.1" : WorldConfig.GeneratorVersion;
         string want = System.Environment.GetEnvironmentVariable("LS_POI_VAR") ?? "";
@@ -82,7 +83,7 @@ public partial class PoiVorschau : Node3D
             pick = w.Settlements.OrderBy(s => s.Type == SettlementType.City ? 1 : 0).ThenBy(s => s.Id)
                 .SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
                 .Where(x => x.b.Kind == kind && x.b.State == state && Want(x.b) && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
-                .OrderByDescending(x => hang ? Slope(ww, x.b) : (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? (anbau ? 8 : 2) : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 16 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen (Hang: steilste Lage)
+                .OrderByDescending(x => hang ? (x.b.Kind == BuildingKind.House && Style(ww, x.s, x.b, x.i).Contains("|flach") ? -1f : Slope(ww, x.b)) : (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? (anbau ? 8 : 2) : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 16 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen (Hang: steilste Lage)
             if (nr >= 0)
             {
                 // Varianten (Bild-QS R4 P1-2): je Nummer eine andere Bauform (Veranda, Anbau, Garage, Grundfläche)
@@ -96,10 +97,26 @@ public partial class PoiVorschau : Node3D
                 forms = forms.Select((f, k) => (f, k)).OrderBy(t => forms.Take(t.k).Count(o => Roof(o.Key.Item5) == Roof(t.f.Key.Item5))).ThenBy(t => t.k).Select(t => t.f).ToList();
                 var rest = groups.Except(forms).ToList();
                 var order = forms.Concat(rest).ToList();
-                if (order.Count > 0) pick = order[nr % order.Count].First();
+                // Wohnhaus: je Nummer eine feste Kombination aus Dachform und Flügel, damit Varianten aus verschiedenen Seeds nie gleich aussehen (Bau/Welt R52 P2)
+                if (kind == BuildingKind.House)
+                {
+                    var wantForm = new[] { ("laengs", 'G'), ("quer", 'G'), ("flach", '-'), ("laengs", 'A'), ("quer", 'A') }[nr % 5];
+                    var hit = order.FirstOrDefault(g => Roof(g.Key.Item5) == wantForm.Item1 && (wantForm.Item2 == '-' || (wantForm.Item2 == 'G' ? g.Key.Item3 : g.Key.Item2)));
+                    if (hit != null) order.Insert(0, hit);
+                }
+                int idx = kind == BuildingKind.House && order.Count > 0 && Roof(order[0].Key.Item5) == new[] { "laengs", "quer", "flach", "laengs", "quer" }[nr % 5] ? 0 : nr;
+                if (order.Count > 0) pick = order[idx % order.Count].First();
+            }
+            // Hang: steilste Lage über alle Seeds (Ober-QS R4c: Hütten-Hangbild war fast eben)
+            if (hang && pick.b != null)
+            {
+                float sl = Slope(w, pick.b);
+                if (sl > bestSlope) { bestSlope = sl; best = (w, pick, sd); }
+                continue;
             }
             if (pick.b != null) { seed = sd; break; }
         }
+        if (hang && best.w != null) { (w, pick, seed) = best; GD.Print($"PoiVorschau Hang: Gefälle {bestSlope:0.00} m über den Grundriss"); }
         if (pick.b == null) { GD.PrintErr($"PoiVorschau: kein {kind} {state}"); return; }
         var st = new Structure(77, "POI", 5);
         PoiBlocks.PreviewPlinth = hang ? null : Sockel;   // Außentreppe bis zur Vorschau-Ebene (am Hang bis zum echten Gelände)
@@ -176,6 +193,7 @@ public partial class PoiVorschau : Node3D
                 foreach (var c in n.GetChildren()) Walk(c);
             }
             Walk(root);
+            GD.Print($"PoiVorschau Liste P Stufen: {ListePStufen.Text(root)}");
             GD.Print($"PoiVorschau Liste P: {meshes} Netze mit {surf} Flächen (Draw Calls ohne Instanzen), {tris} Dreiecke; Instanzen: {multi} MultiMesh mit {inst} Stück, {mmSurf} Draw Calls, {mmTris} Dreiecke");
         };
         if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CreateTimer(0.6).Timeout += () => GetTree().Quit();

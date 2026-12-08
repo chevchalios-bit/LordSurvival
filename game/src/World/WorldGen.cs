@@ -12,9 +12,10 @@ public enum SettlementType { City, Town, Village, Hamlet, Farm, Hut, ForestHouse
 
 public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
 
+/// <summary>Gebäudearten. Reihenfolge = Zahlwert (Spielstand, Weltdaten): nur hinten anhängen, nie umsortieren.
+/// Ab Supermarket die Arten der POI-Bau-Threads (ls-gen-3.1), verbindlich festgelegt vom POI-Designer 8.12. (Stadtplaner-Reihenfolge, dann Bauer 1).</summary>
 public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation,
-    /// <summary>Ab ls-gen-3.1 (Stadtplaner verteilt sie innerorts, Bau-Threads bauen sie aus Blöcken); Reihenfolge wie Stadtplaner-Branch gs9sol, Großbauten außerorts (Welt) danach.</summary>
-    Supermarket, Police, School, Hospital, Prison, MilitaryBase, BunkerTop }
+    Supermarket, Police, School, Hospital, Prison, MilitaryBase, BunkerTop, Stable, Shelter }
 
 public sealed class Building
 {
@@ -34,6 +35,9 @@ public sealed class Building
     public GrossbauDaten Gross;
     /// <summary>ls-gen-3.0, gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda vor der Tür (Zellen tief, 0 = keine)
     /// und Anbau mit Pultdach an einer Giebelseite (Seite wie DoorSide, −1 = keiner). Beide liegen im ursprünglichen Bauplatz.</summary>
+    /// <summary>Zombie-Art passend zur POI-Art (Roadmap R28, nach dem Grundgerüst): z. B. „polizist“, „feuerwehr“, „arzt“, „patient“, „soldat“, „bauer“,
+    /// „arbeiter“, „camper“; leer = Allerweltszombie. Setzt der Entwurf der Art (PlanKinds), Spawn baut die Gegner-KI.</summary>
+    public string ZombieArt = "";
     public int Porch, AnnexSide = -1;
     /// <summary>Garage an einem Giebelende (Seite wie DoorSide, −1 = keine; Lord 7.12.: an manchen Häusern). Stadtplaner setzt sie ab ls-gen-3.1 je Grundstück.</summary>
     public int GarageSide = -1;
@@ -580,6 +584,8 @@ public sealed partial class WorldGen
         WriteSettlementReport();
         WriteBunkerReport();
         PadBuildings();
+        // Gelände um Block-Häuser ist jetzt eingeebnet/angeschüttet: Händler auf die neue Höhe setzen (Code-QS #18: Handelsposten schwebte)
+        if (BlockHouses) foreach (var t in Traders) t.Pos = new Vector3(t.Pos.X, Height(t.Pos.X, t.Pos.Z), t.Pos.Z);
         Log.AppendLine($"Aufträge (Kapitel 09): {Boards.Count} Aushänge, {Quests.Count} Aufträge · " + string.Join(", ", Quests.GroupBy(q => q.Type).Select(g => $"{g.Key} {g.Count()}")));
     }
 
@@ -790,6 +796,9 @@ public sealed partial class WorldGen
             var fp = b.Plot;   // samt Veranda und Anbau (ls-gen-3.0)
             float floor = b.BaseY - below;
             bool blocky = PoiBlocks.Handles(this, b.Kind);
+            // Tankstelle: ganzer Vorplatz bündig mit dem Beton (Bau/Welt-QS R4: Vorplatzkante stand als Platte über dem Gras)
+            bool yard = blocky && b.Kind == BuildingKind.GasStation && b.Lot.Size != Vector2.Zero;
+            if (yard) fp = b.Lot.Merge(fp);
             float mg = blocky ? 8f : slope;   // Aufschüttung braucht mehr Rand für die Böschung
             int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + mg + Half) / Cell));
             int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + mg + Half) / Cell));
@@ -806,7 +815,7 @@ public sealed partial class WorldGen
                     {
                         // ls-gen-3.0 (Lord 8.12.: keine „Grundplatten“, wie 7 Days): Gelände läuft bis an den Sockel heran.
                         // Abtrag und Aufschüttung auf 0,3 m unter Fußboden, außen Böschung 1:2 zurück zum alten Gelände
-                        float pad = b.BaseY - 0.3f, run = MathF.Max(0, d - Cell) * 0.5f;
+                        float pad = yard ? b.BaseY : b.BaseY - 0.3f, run = MathF.Max(0, d - Cell) * 0.5f;
                         float cut = pad + run, fill = pad - run;
                         float nh = _h[k] > cut ? cut : _h[k] < fill ? MathF.Min(fill, _h[k] + 1.5f) : _h[k];   // Aufschüttung höchstens 1,5 m (Hang: höherer Sockel wie im Vorbild; Straßen/Brücken unberührt)
                         if (nh == _h[k]) continue;
@@ -818,7 +827,38 @@ public sealed partial class WorldGen
                     if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
                     _h[k] = lim;
                 }
+            // Zufahrt vor dem Garagentor bündig mit dem Garagenboden (Ober-QS R4c: Betonkante höchstens Bordsteinhöhe 0,20 m)
+            if (blocky && b.GarageSide >= 0 && b.GarageRect.Size != Vector2.Zero) PadApron(b);
         }
+    }
+
+    private void PadApron(Building b)
+    {
+        var g = b.GarageRect;
+        var n = b.DoorSide switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
+        const float deep = 2.5f;
+        var ap = n.X != 0
+            ? new Rect2(n.X > 0 ? g.End.X : g.Position.X - deep, g.Position.Y, deep, g.Size.Y)
+            : new Rect2(g.Position.X, n.Y > 0 ? g.End.Y : g.Position.Y - deep, g.Size.X, deep);
+        ap = ap.Merge(g);
+        float pad = b.BaseY;   // nie über BaseY (TerrainInHousesTest: kein Gelände im Gebäude)
+        const float mg = 8f;
+        int i0 = Math.Max(0, (int)MathF.Floor((ap.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((ap.End.X + mg + Half) / Cell));
+        int j0 = Math.Max(0, (int)MathF.Floor((ap.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((ap.End.Y + mg + Half) / Cell));
+        for (int j = j0; j <= j1; j++)
+            for (int i = i0; i <= i1; i++)
+            {
+                float x = -Half + i * Cell, z = -Half + j * Cell;
+                float dx = MathF.Max(0, MathF.Max(ap.Position.X - x, x - ap.End.X)), dz = MathF.Max(0, MathF.Max(ap.Position.Y - z, z - ap.End.Y));
+                float d = MathF.Sqrt(dx * dx + dz * dz);
+                float run = MathF.Max(0, d - Cell) * 0.5f;
+                int k = j * N + i;
+                // nur anschütten (Abtrag hat der Hausdurchgang schon gemacht), höchstens 1,5 m
+                if (_h[k] >= pad - run) continue;
+                float nh = MathF.Min(pad - run, _h[k] + 1.5f);
+                if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
+                _h[k] = nh;
+            }
     }
 
     /// <summary>Hash über das fertige Gelände (nach dem Abtrag unter Häusern; Code-QS 0.41).</summary>
