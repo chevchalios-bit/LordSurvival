@@ -106,6 +106,7 @@ public static partial class TestRunner
         Run(InfectionTest);
         Run(RespawnProtectTest);
         Run(NewerSaveTest);
+        Run(SaveAllocTest);
         Run(LyingPoseTest);
         Run(SkirtTest);
         Run(MigrationTest);
@@ -1215,6 +1216,34 @@ public static partial class TestRunner
         int minShare = used.Min();
         Check("Zombies: vier Liegeposen je Figur, gestreut (B41-2)", variants > 0 && full == variants && minShare >= 60,
             $"{full}/{variants} Figuren mit umfallen/liegen 1–4{(miss != "" ? $", fehlt bei {miss}" : "")}; 400 Leichen: Posen {string.Join("/", used)}");
+    }
+
+    private static void SaveAllocTest()
+    {
+        // LP-11 (Leistungsprüfer 8.12., Prüfregel R, Master v18 10e): eine Sicherung belegt unter 1 MB statt ~14 MB (Megabyte-Strings → Gen1-Ruckler).
+        // Dateiformat unverändert: neuer Stand lädt über Verify, alter Stand (Umschlag als String) lädt weiter.
+        string root = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ls_lp11_" + System.Environment.ProcessId);
+        var store = new SaveSystem(root, "LP11");
+        var d = new SaveData { Profile = SaveSystem.DefaultProfile, Seed = "LORD-16", Health = 80 };
+        var rr = new Random(3);
+        for (int i = 0; i < 2400; i++) d.Zombies.Add(new ZombieRec { X = (float)rr.NextDouble() * 3000, Z = (float)rr.NextDouble() * 3000, Hp = 100, St = 1, Hid = -1, Tile = i, Tint = i % 7 });
+        for (int i = 0; i < 3000; i++) d.Builds.Add(new BuildRec { X = i, Y = 2, Z = 3, Key = Blocks.Keys[i % Blocks.Keys.Length], Mat = BMat.Holz, Hp = 10 });
+        store.Write(d, false);   // Puffer wachsen einmal
+        long a0 = GC.GetAllocatedBytesForCurrentThread();
+        string file = store.Write(d, false);
+        long alloc = GC.GetAllocatedBytesForCurrentThread() - a0;
+        long size = new System.IO.FileInfo(file).Length;
+        bool okNew = store.Verify(file, out var back, out var err1) && back.Zombies.Count == 2400 && back.Builds.Count == 3000 && back.Health == 80;
+        // alter Weg: Umschlag mit Payload-String (so schrieb das Spiel bis 0.42)
+        var o = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+        string payload = System.Text.Json.JsonSerializer.Serialize(d, o);
+        string env = System.Text.Json.JsonSerializer.Serialize(new { V = SaveSystem.FormatVersion, Created = d.CreatedUtc, Sha256 = SaveSystem.Hash(payload), Seq = 99L, Payload = payload }, o);
+        string oldFile = System.IO.Path.Combine(store.Dir, "auto_000099.json");
+        System.IO.File.WriteAllText(oldFile, env);
+        bool okOld = store.Verify(oldFile, out var back2, out var err2) && back2.Zombies.Count == 2400;
+        try { System.IO.Directory.Delete(root, true); } catch { }
+        Check("Sicherung ohne große Belegung (LP-11), Format unverändert", alloc < 1_000_000 && okNew && okOld,
+            $"2.400 Zombies + 3.000 Bauteile, Datei {size / 1024} KB, Belegung {alloc / 1024} KB (Ziel < 1.000 KB, vorher ≈ 3 × Dateigröße), neu lesbar {okNew} {err1}, alt lesbar {okOld} {err2}");
     }
 
     private static void NewerSaveTest()

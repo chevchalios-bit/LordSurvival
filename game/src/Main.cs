@@ -220,11 +220,17 @@ public partial class Main : Node3D
             GD.Print($"RAUCHTEST M5 Blutmond: Tag {_bm.ActiveDay + 1} {_clock.Format()}, Gruppenstufe {_bm.GroupLevel}, Budget {_bm.Budget}, Welle {_bm.Wave}, erzeugt {_bm.Spawned}, aktiv {bz} (höchstens {BloodMoon.MaxAlive(_bm.GroupLevel)}), ruhend {_sim.Resting} (stillgelegt {_bm.Rested}), Himmel rot {_env.BloodTint:0.00}");
         }
         GD.Print($"RAUCHTEST: {_sim.Active} Zombies, nah {_sim.CountNear}, Horden {_hordes.Hordes.Count}, Chunks {_terrain.LoadedChunks}, Spieler {_player.GlobalPosition}, Gesundheit {_player.Surv.Health:0}, Sim {_simMs:0.000} ms");
+        _saves.Write(Snapshot(), true);   // Puffer einmal wachsen lassen, dann messen (LP-11)
+        long sa0 = GC.GetAllocatedBytesForCurrentThread();
         var snap = Snapshot();
+        long sa1 = GC.GetAllocatedBytesForCurrentThread();
         var savedStates = new Dictionary<int, int>(snap.InteractStates);
         _smokeStates = savedStates.Count;   // Code-QS 0.41: Zählung im Moment des Speicherns (vorher am Ende von M2, danach konnten Blutmond-Zombies noch Türen öffnen)
+        long sa2 = GC.GetAllocatedBytesForCurrentThread();
         var file = _saves.Write(snap, true);
+        long sa3 = GC.GetAllocatedBytesForCurrentThread();
         GD.Print("RAUCHTEST: gespeichert " + file);
+        GD.Print($"RAUCHTEST Sicherung (LP-11): Abbild {(sa1 - sa0) / 1024} KB, Schreiben {(sa3 - sa2) / 1024} KB, Datei {new FileInfo(file).Length / 1024} KB, Zombies {snap.Zombies.Count}");
         var res = _saves.LoadNewest();
         int zBefore = _sim.Active;
         StartWorld(res.Data.Seed, res, false);
@@ -2285,7 +2291,7 @@ public partial class Main : Node3D
         if (look == -2) return "E: Rucksack aufnehmen";
         if (look == -3) return Prompt(_lookInteract);
         if (look >= 0) return _boxes.Prompt(look, _looted.Contains(look));
-        if (WaterInReach()) return _player.Inv.Count("leere_flasche") > 0 ? $"E: Flasche füllen (Teichwasser, {_player.Inv.Count("leere_flasche")} leer)" : "Teich · zum Schöpfen fehlt eine leere Flasche";
+        if (WaterInReach()) return _player.Inv.Count("leere_flasche") > 0 ? $"E: Flasche füllen (Teichwasser, {_player.Inv.Count("leere_flasche")} leer)" : "Wasser · zum Schöpfen fehlt eine leere Flasche";
         return null;
     }
 
