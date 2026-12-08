@@ -1063,7 +1063,7 @@ public static partial class TestRunner
             for (int per = 0; per < 40; per++) foreach (var id in Trade.RollStock(new Trader { Id = tier, Tier = tier, PriceFactor = 1f }, per, 77, 4).Keys) have.Add(id);
         var stations = new HashSet<StationKind> { StationKind.Hand };
         var known = new HashSet<string>();
-        if (have.Contains("forschungsakte")) { known.Add("arznei"); known.Add("elektrik"); }
+        if (have.Contains("forschungsakte")) foreach (var k in Craft.Knowledge.Keys) if (k != "schmieden") known.Add(k);   // Lesen lehrt jedes Wissen außer Übung
         bool changed = true;
         while (changed)
         {

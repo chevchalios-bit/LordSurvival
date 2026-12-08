@@ -5,7 +5,7 @@ using Godot;
 
 namespace LordSurvival.Actors;
 
-public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste }
+public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste, Ballistik }   // Ballistik: Ballistiktisch für Waffen und Munition (UL, R-W3); immer hinten anhängen (Spielstand)
 
 /// <summary>Rezept (Kapitel 08): Zutaten, Station, Arbeitszeit in Spielminuten, Ergebnis, nötiges Wissen.</summary>
 public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein", string Tool = null);
@@ -39,7 +39,7 @@ public sealed class StationState
 /// </summary>
 public static class Craft
 {
-    public static readonly Recipe[] All = BaseRecipes().Concat(BlockRecipes()).ToArray();
+    public static readonly Recipe[] All = BaseRecipes().Concat(BlockRecipes()).Concat(WeaponParts.Recipes).ToArray();   // Waffenteile/Montage aus Daten (R-W2)
 
     /// <summary>Blockkatalog (Board M2-27): weitere Formen je Material, Kosten nach Materialanteil der Form.</summary>
     private static IEnumerable<Recipe> BlockRecipes()
@@ -130,7 +130,7 @@ public static class Craft
     {
         ["lagerfeuer"] = StationKind.Lagerfeuer, ["werkbank"] = StationKind.Werkbank, ["schmiede"] = StationKind.Schmiede,
         ["chemiestation"] = StationKind.Chemie, ["betonmischer"] = StationKind.Betonmischer, ["schlafsack"] = StationKind.Schlafplatz,
-        ["lagerkiste"] = StationKind.Lagerkiste,
+        ["lagerkiste"] = StationKind.Lagerkiste, ["ballistiktisch"] = StationKind.Ballistik,
     };
     public static string KitOf(StationKind k) => Kits.First(x => x.Value == k).Key;
 
@@ -147,7 +147,7 @@ public static class Craft
     public static float FuelMinutes(StationState st) => st.Burn + Fuel.Sum(f => st.Stock.GetValueOrDefault(f.Key) * f.Value);
 
     /// <summary>Wissen (Kapitel 07): Name und Quelle. Gelernt durch Lesen von Forschungsunterlagen (verbraucht) oder Übung.</summary>
-    public static readonly Dictionary<string, (string name, string source)> Knowledge = new()
+    public static readonly Dictionary<string, (string name, string source)> Knowledge = new Dictionary<string, (string, string)>(WeaponParts.Knowledge)
     {
         ["schmieden"] = ("Schmieden", "nach 5 hergestellten Werkzeugen oder Waffen an der Werkbank"),
         ["arznei"] = ("Arznei herstellen", "Forschungsunterlagen lesen"),
@@ -155,7 +155,7 @@ public static class Craft
     };
 
     public static Recipe Get(string id) => All.First(r => r.Id == id);
-    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", _ => "Betonmischer" };
+    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", StationKind.Ballistik => "Ballistiktisch", _ => "Betonmischer" };
 
     /// <summary>Fehlende Voraussetzungen als Text, null wenn herstellbar.</summary>
     public static string Missing(Recipe r, Inventory inv, HashSet<string> known, int count = 1, StationState st = null)
