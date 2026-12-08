@@ -579,6 +579,7 @@ public sealed partial class WorldGen
         WriteSettlementReport();
         WriteBunkerReport();
         PadBuildings();
+        if (TownPlan31) PlacePowerLines31(new Rng(SeedHash ^ 0x57A0_31));   // Strommasten mit Freileitungen (Lord Z01/Z19), nach dem Abtrag: Masten stehen auf dem fertigen Gelände
         Log.AppendLine($"Aufträge (Kapitel 09): {Boards.Count} Aushänge, {Quests.Count} Aufträge · " + string.Join(", ", Quests.GroupBy(q => q.Type).Select(g => $"{g.Key} {g.Count()}")));
     }
 

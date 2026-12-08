@@ -12,6 +12,20 @@ public static class RoadPropFactory
     public static Structure Build(WorldGen w, int structId)
     {
         var st = new Structure(structId, "Strassenausstattung", Rng.Mix(w.SeedHash, 0x51611E)) { VisibilityEnd = 650f };
+        // Freileitungen: Durchhang als Parabel aus 6 Stücken, 3 cm Draht, ohne Kollision
+        foreach (var (a, b, sag) in w.PowerWires)
+        {
+            const int seg = 6;
+            Vector3 P(float u) => a.Lerp(b, u) - Vector3.Up * (4f * sag * u * (1f - u));
+            for (int k = 0; k < seg; k++)
+            {
+                var q0 = P(k / (float)seg); var q1 = P((k + 1) / (float)seg);
+                var d = q1 - q0; var h = new Vector2(d.X, d.Z); float hl = h.Length();
+                if (hl < 1e-3f) continue;
+                float len = d.Length();
+                st.BoxYaw(Mat.Steel, (q0 + q1) / 2, new Vector3(len + 0.02f, 0.03f, 0.03f), YawOf(h / hl), MathF.Min(q0.Y, q1.Y) - 0.1f, false, MathF.Atan2(d.Y, hl));
+            }
+        }
         foreach (var p in w.RoadProps)
         {
             var c = new Vector3(p.Pos.X, p.Y, p.Pos.Y);
@@ -29,6 +43,18 @@ public static class RoadPropFactory
                 case PropKind.Betonsperre:
                     st.BoxYaw(Mat.Concrete, c + Vector3.Up * 0.42f, new Vector3(p.Len, 1.0f, 0.65f), yaw, p.Y - 0.1f);
                     break;
+                case PropKind.Strommast:
+                {
+                    // Holzmast 0,26 m mit Querträger quer zur Straße und drei Isolatoren (Lord Z01/Z19)
+                    float lean = p.Pitch;
+                    st.BoxYaw(Mat.Wood, c + Vector3.Up * (p.Len / 2 - 0.4f), new Vector3(0.26f, p.Len + 0.8f, 0.26f), yaw, p.Y - 0.8f, true, lean);
+                    float crossYaw = YawOf(perp);
+                    var top = c + Vector3.Up * (p.Len - 0.15f) + new Vector3(p.Dir.X, 0, p.Dir.Y) * (lean * (p.Len - 0.15f));
+                    st.BoxYaw(Mat.Wood, top, new Vector3(1.9f, 0.12f, 0.12f), crossYaw, p.Y, false);
+                    foreach (float o in new[] { -0.7f, 0f, 0.7f })
+                        st.BoxYaw(Mat.Concrete, top + new Vector3(perp.X, 0, perp.Y) * o + Vector3.Up * 0.12f, new Vector3(0.07f, 0.14f, 0.07f), 0f, p.Y, false);
+                    break;
+                }
                 case PropKind.Wrack:
                     if (p.Text is "Bus" or "Lkw" or "Kleinbus" or "Lieferwagen" or "Traktor" or "Pritschenwagen")
                     {

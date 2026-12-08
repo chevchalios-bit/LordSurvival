@@ -1,8 +1,8 @@
 diff --git a/game/src/Main.cs b/game/src/Main.cs
-index 94a713a0..21777ac6 100644
+index b143e966..eb996b1e 100644
 --- a/game/src/Main.cs
 +++ b/game/src/Main.cs
-@@ -291,6 +291,59 @@ public partial class Main : Node3D
+@@ -337,6 +337,76 @@ public partial class Main : Node3D
              }
              GetTree().Quit(); return;
          }
@@ -11,6 +11,7 @@ index 94a713a0..21777ac6 100644
 +        {
 +            var picks = _w.Settlements.Where(x => x.Type == SettlementType.Town).Take(1).Concat(_w.Settlements.Where(x => x.Type == SettlementType.Village && _w.Squares.Any(q => q.Town == x)).Take(1)).ToList();
 +            bool aerial = !OS.GetCmdlineUserArgs().Contains("--ohne-luftbild");
++            if (OS.GetCmdlineUserArgs().Contains("--nur-dorf")) picks = picks.Where(x => x.Type == SettlementType.Village).ToList();
 +            // Maßstabsfigur 1,80 m (docs/MASSSTAB.md) in jedem Bodenbild
 +            MeshInstance3D Fig(Vector2 at)
 +            {
@@ -24,6 +25,7 @@ index 94a713a0..21777ac6 100644
 +                var c = s.Pos;
 +                if (aerial) await Shot($"{tag}_luftbild", c + new Vector2(-s.Radius * 0.9f, s.Radius * 0.9f), s.Radius * 0.75f, c, -0.62f, hour: 13);
 +                if (aerial) await Shot($"{tag}_luftbild_steil", c + new Vector2(-30f, 40f), 150f, c, -1.25f, hour: 13);
++                if (OS.GetCmdlineUserArgs().Contains("--nur-luftbild")) continue;
 +                var sq = _w.Squares.FirstOrDefault(q => q.Town == s && q.Kind is SquareKind.Marktplatz or SquareKind.Dorfplatz);
 +                if (sq != null)
 +                {
@@ -55,6 +57,21 @@ index 94a713a0..21777ac6 100644
 +                    var f4 = Fig(front + along * 6f - o * 1f); await Shot($"{tag}_wohnstrasse", front + along * 18f + o * 1f, 1.7f, b.Center - along * 4f, -0.02f, hour: 15);
 +                    f4.QueueFree(); var f5 = Fig(front - o * 3.5f + along * 2.5f); await Shot($"{tag}_vorgarten", front + o * 1.5f, 1.7f, b.Center, -0.05f, hour: 15);
 +                    await Shot($"{tag}_garten_oben", b.Center + o * 14f + along * 10f, 9f, b.Center - o * 6f, -0.55f, hour: 15); f5.QueueFree();
++                }
++                // Großbau (Supermarkt mit Parkplatz) und Wrack an der Ortsstraße
++                var sm = s.Buildings.FirstOrDefault(b => b.Kind == BuildingKind.Supermarket);
++                if (sm != null)
++                {
++                    var o = sm.LotAccess switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
++                    var eye = sm.Center + o * 34f + new Vector2(o.Y, -o.X) * 10f;
++                    var f6 = Fig(sm.Center + o * 20f); await Shot($"{tag}_supermarkt", eye, 2.5f, sm.Center, -0.05f, hour: 11); f6.QueueFree();
++                }
++                var wr = _w.RoadProps.Where(p => p.Kind == PropKind.Wrack && p.Pos.DistanceTo(c) < s.Radius + 160f)
++                    .Where(p => { var e = p.Pos + new Vector2(9f, 7f); return !_w.Settlements.Any(t => t.Buildings.Any(b => b.Plot.Grow(3f).HasPoint(e) || b.Plot.Grow(1f).Intersects(new Rect2(p.Pos, Vector2.Zero).Expand(e)))) && !_w.Squares.Any(q => q.Rect.Grow(2f).HasPoint(e)); })
++                    .OrderBy(p => p.Pos.DistanceTo(c)).FirstOrDefault();
++                if (wr != null)
++                {
++                    var f7 = Fig(wr.Pos + new Vector2(2.5f, 1.5f)); await Shot($"{tag}_wrack", wr.Pos + new Vector2(9f, 7f), 1.7f, wr.Pos, -0.08f, hour: 14); f7.QueueFree();
 +                }
 +            }
 +            GetTree().Quit(); return;

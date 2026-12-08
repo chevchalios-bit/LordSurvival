@@ -304,7 +304,7 @@ public partial class TerrainManager : Node3D
             float pick = (float)r.Next();
             if (pick > forest * 0.85f + 0.012f) continue;
             if (_w.RoadMask(x, z) > 0.02f || _w.DirtMask(x, z) > 0.08f) continue;
-            if (_w.SettlementAt(x, z, 10f) != null) continue;
+            if (_w.TreeCleared(x, z)) continue;
             if (_w.Slope(x, z) > 0.75f) continue;
             float y = _w.Height(x, z);
             if (y > 175f) continue;

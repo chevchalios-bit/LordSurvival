@@ -391,6 +391,36 @@ public sealed partial class WorldGen
         foreach (var s in Settlements) foreach (var b in s.Buildings) blocked.Add(b.Plot.Grow(0.4f));
         foreach (var q in Squares) blocked.Add(q.Rect);
         var allGaps = new Buckets();
+        // Straßenstücke nach 16-m-Feldern (gleiches Ergebnis wie RectOnRoad, aber ohne alle Straßen je Zaunzelle abzusuchen)
+        var segs = new Dictionary<(int, int), List<(Vector2 a, Vector2 b, float pad)>>();
+        foreach (var road in Roads)
+        {
+            if (road.Unpaved) continue;
+            float pad = road.Width / 2 + 0.2f, ex = pad + 1f;
+            for (int k = 0; k < road.Points.Count - 1; k++)
+            {
+                var a = road.Points[k]; var e = road.Points[k + 1];
+                for (int j = (int)MathF.Floor((MathF.Min(a.Y, e.Y) - ex) / 16f); j <= (int)MathF.Floor((MathF.Max(a.Y, e.Y) + ex) / 16f); j++)
+                    for (int i = (int)MathF.Floor((MathF.Min(a.X, e.X) - ex) / 16f); i <= (int)MathF.Floor((MathF.Max(a.X, e.X) + ex) / 16f); i++)
+                    {
+                        if (!segs.TryGetValue((i, j), out var l)) segs[(i, j)] = l = new();
+                        l.Add((a, e, pad));
+                    }
+            }
+        }
+        bool CellOnRoad(Vector2 cc)
+        {
+            if (!segs.TryGetValue(((int)MathF.Floor(cc.X / 16f), (int)MathF.Floor(cc.Y / 16f)), out var l)) return false;
+            var rect = new Rect2(cc - new Vector2(0.5f, 0.5f), Vector2.One);
+            foreach (var (a, b, pad) in l)
+            {
+                var g = rect.Grow(pad);
+                if (MathF.Max(a.X, b.X) < g.Position.X || MathF.Min(a.X, b.X) > g.End.X || MathF.Max(a.Y, b.Y) < g.Position.Y || MathF.Min(a.Y, b.Y) > g.End.Y) continue;
+                int n = Math.Max(1, (int)(a.DistanceTo(b) / 1.0f));
+                for (int t = 0; t <= n; t++) if (g.HasPoint(a.Lerp(b, t / (float)n))) return true;
+            }
+            return false;
+        }
         foreach (var p in Parcels)
         {
             var b = p.Building;
@@ -433,7 +463,7 @@ public sealed partial class WorldGen
                 var cc = new Vector2(x + 0.5f, z + 0.5f);
                 bool midX = MathF.Abs(cc.X - rc.GetCenter().X) < 1.6f, midZ = MathF.Abs(cc.Y - rc.GetCenter().Y) < 1.6f;
                 if (midX || midZ) continue;   // Tore an allen vier Seiten
-                if (blocked.Hit(cc) || RectOnRoad(new Rect2(cc - new Vector2(0.5f, 0.5f), Vector2.One), 0.2f) || !used.Add((x, z))) continue;
+                if (blocked.Hit(cc) || CellOnRoad(cc) || !used.Add((x, z))) continue;
                 FenceCells.Add(new FenceCell { Town = g.Town, X = x, Z = z, AlongZ = x == gx0 || x == gx1, Kind = kind, Low = g.Kind == GreenKind.Spielplatz, Y = Height(cc.X, cc.Y) });
             }
         }
@@ -464,7 +494,7 @@ public sealed partial class WorldGen
                     if (frontYard && p.Front == null) continue;
                     if (allGaps.Hit(cc)) continue;
                     if (blocked.Hit(cc)) continue;
-                    if (RectOnRoad(new Rect2(cc - new Vector2(0.5f, 0.5f), Vector2.One), 0.2f)) continue;
+                    if (CellOnRoad(cc)) continue;
                     if (HasWater && WaterDepth(cc.X, cc.Y) > 0.02f) continue;
                     if (!used.Add((cx, cz))) continue;
                     FenceCells.Add(new FenceCell { Town = p.Town, X = cx, Z = cz, AlongZ = !alongX, Kind = frontYard ? (p.Front ?? kind.Value) : kind.Value, Low = low || frontYard && p.FrontLow, Y = Height(cc.X, cc.Y) });

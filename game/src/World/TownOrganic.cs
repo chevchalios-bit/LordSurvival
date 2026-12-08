@@ -108,6 +108,42 @@ public sealed partial class WorldGen
         return th => MathF.Min(1f, 0.86f + a1 * MathF.Sin(2 * th + p1) + a2 * MathF.Sin(3 * th + p2) + a3 * MathF.Sin(5 * th + p3));
     }
 
+    /// <summary>Ab ls-gen-3.1 (Bau/Welt R51 P1 „Kreisring“): Wald endet nicht als Kreis um den Ort, sondern entlang des ausgefransten
+    /// Umrisses mit gezacktem, lichter werdendem Saum. Vor 3.1 bleibt die alte Kreisgrenze (Radius + 10 m).</summary>
+    public bool TreeCleared(float x, float z)
+    {
+        if (!TownPlan31) return SettlementAt(x, z, 10f) != null;
+        var shapes = _treeShapes.Value;
+        var p = new Vector2(x, z);
+        for (int i = 0; i < Settlements.Count; i++)
+        {
+            var s = Settlements[i];
+            var v = p - s.Pos; float d = v.Length();
+            if (d > s.Radius + 40f) continue;
+            float th = MathF.Atan2(v.Y, v.X);
+            // gezackter Saum: Zufallswert je 6°-Sektor, linear zwischen den Sektoren (± 14 m)
+            float sec = (th + MathF.PI) / MathF.Tau * 60f; int a = (int)sec; float fr = sec - a;
+            float j0 = Hash01(s.Id, a % 60), j1 = Hash01(s.Id, (a + 1) % 60);
+            // kräftige Ausbuchtungen (2–3 Lappen): Wald reicht stellenweise bis an die Grundstücke heran, anderswo weite Felder
+            float p1 = Hash01(s.Id, 101) * MathF.Tau, p2 = Hash01(s.Id, 102) * MathF.Tau, p3 = Hash01(s.Id, 103) * MathF.Tau;
+            float lobes = Math.Clamp(0.82f + 0.22f * MathF.Sin(2 * th + p1) + 0.14f * MathF.Sin(3 * th + p2) + 0.08f * MathF.Sin(7 * th + p3), 0.5f, 1.15f);
+            float edge = s.Radius * MathF.Min(lobes, shapes[i](th) + 0.15f) + (j0 + (j1 - j0) * fr - 0.5f) * 36f;
+            if (d < s.Radius * 0.4f || d < edge - 12f) return true;
+            // Saum: Bäume dünnen zum Ort hin aus
+            float keep = Math.Clamp((d - edge + 12f) / 26f, 0f, 1f);
+            if (keep < 1f && Hash01(BitConverter.SingleToInt32Bits(x), BitConverter.SingleToInt32Bits(z)) > keep) return true;
+            // nie in Gebäuden, Grundstücken oder auf dem Ortsboden (auch Höfe außerhalb des Umrisses)
+            if (s.Buildings.Any(b => b.Plot.Grow(3f).HasPoint(p))) return true;
+            if (Parcels.Any(q => q.Town == s && q.Rect.HasPoint(p))) return true;
+        }
+        return false;
+    }
+
+    private Lazy<Func<float, float>[]> _treeShapes => _treeShapesF ??= new Lazy<Func<float, float>[]>(() => Settlements.Select(OutlineShape).ToArray(), true);
+    private Lazy<Func<float, float>[]> _treeShapesF;
+
+    private float Hash01(int a, int b) => (float)(Rng.Mix(SeedHash ^ 0x7EE_31, (ulong)(uint)a * 0x9E3779B1UL + (uint)b) % 100000UL) / 100000f;
+
     private Func<Vector2, bool> Outline(Settlement s, Rng r, float lim)
     {
         for (int k = 0; k < 6; k++) r.Range(0, 1);   // gleiche Ziehungen wie OutlineShape (Reihenfolge des Straßenplans bleibt)
@@ -596,6 +632,90 @@ public sealed partial class WorldGen
                 }
             }
         return null;
+    }
+
+    /// <summary>Lord 8.12. (Zielbilder Z01, Z19): Holzmasten mit durchhängenden Freileitungen entlang der Straßen in Orten und
+    /// bis 120 m davor, je Straße auf einer Seite, alle 36–44 m; Hausanschlüsse von den Masten zu nahen Häusern.</summary>
+    public const float PoleHeight = 7.8f;
+    private void PlacePowerLines31(Rng r)
+    {
+        var houses = Settlements.SelectMany(t => t.Buildings).ToList();
+        var used = new List<Vector2>();
+        bool Clear(Vector3 a, Vector3 b, float sag, Building skip = null)
+        {
+            for (float u = 0.05f; u <= 0.95f; u += 0.05f)
+            {
+                var q = a.Lerp(b, u) - Vector3.Up * (4f * sag * u * (1f - u));
+                if (houses.Any(h => h != skip && h.Footprint.Grow(0.3f).HasPoint(new Vector2(q.X, q.Z)) && q.Y < h.BaseY + h.Height + 1.5f)) return false;
+            }
+            return true;
+        }
+        foreach (var rd in Roads.Where(x => x.Class is not (RoadClass.Autobahn or RoadClass.Rampe or RoadClass.Pfad or RoadClass.Umgehung) && !x.Name.StartsWith("Kreisverkehr")))
+        {
+            float sideSgn = r.Chance(0.5) ? 1f : -1f;
+            float off = rd.Width / 2 + 1.6f;
+            var run = new List<(Vector3 top, Vector2 dir)>();
+            void Flush()
+            {
+                for (int k = 0; k + 1 < run.Count; k++)
+                {
+                    var (a, da) = run[k]; var (b, _) = run[k + 1];
+                    if (new Vector2(a.X - b.X, a.Z - b.Z).Length() > 60f || !Clear(a, b, 0.7f)) continue;
+                    var pa = new Vector3(-da.Y, 0, da.X);
+                    foreach (float o in new[] { -0.7f, 0f, 0.7f })
+                    {
+                        var oa = pa * o;
+                        PowerWires.Add((a + oa, b + oa, 0.45f + 0.25f * MathF.Abs(o)));
+                    }
+                }
+                run.Clear();
+            }
+            float carry = r.Range(5f, 20f);
+            for (int k = 0; k < rd.Points.Count - 1; k++)
+            {
+                var a = rd.Points[k]; var b = rd.Points[k + 1];
+                float l = a.DistanceTo(b);
+                if (l < 0.01f) continue;
+                var dir = (b - a) / l; var n = new Vector2(-dir.Y, dir.X) * sideSgn;
+                float t = carry;
+                for (; t < l; t += r.Range(36f, 44f))
+                {
+                    var c = a.Lerp(b, t / l);
+                    var near = Settlements.Where(x => x.Type is SettlementType.Village or SettlementType.Town or SettlementType.City or SettlementType.Hamlet)
+                        .FirstOrDefault(x => x.Pos.DistanceTo(c) < x.Radius + 120f);
+                    if (near == null) { Flush(); continue; }
+                    Vector2? spot = null;
+                    foreach (float shift in new[] { 0f, 4f, -4f, 8f, -8f })
+                    {
+                        var q = c + dir * shift + n * off;
+                        if (RoadMask(q.X, q.Y) > 0.02f || Wet(q)) continue;
+                        if (houses.Any(h => h.Plot.Grow(1.2f).HasPoint(q))) continue;
+                        if (Squares.Any(sq => sq.Rect.Grow(0.5f).HasPoint(q))) continue;
+                        if (RoadProps.Any(p0 => p0.Kind == PropKind.Wrack && p0.Pos.DistanceTo(q) < p0.Len / 2 + 2f)) continue;
+                        if (used.Any(u => u.DistanceTo(q) < 12f)) continue;
+                        spot = q; break;
+                    }
+                    if (spot is not Vector2 sp) { Flush(); continue; }
+                    used.Add(sp);
+                    float y = Height(sp.X, sp.Y);
+                    // leichte Schieflage (verlassen, Z19), Querträger quer zur Straße
+                    RoadProps.Add(new RoadProp { Kind = PropKind.Strommast, Pos = sp, Y = y, Dir = dir, Len = PoleHeight, Pitch = r.Range(-0.04f, 0.04f) });
+                    run.Add((new Vector3(sp.X, y + PoleHeight - 0.25f, sp.Y), dir));
+                    // Hausanschluss: nächstes Wohnhaus/Laden in 6–22 m
+                    var hb = houses.Where(h => h.Kind is BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Shop or BuildingKind.Workshop)
+                        .Select(h => (h, d: h.Footprint.GetCenter().DistanceTo(sp))).Where(x => x.d < 22f).OrderBy(x => x.d).FirstOrDefault();
+                    if (hb.h != null && r.Chance(0.7))
+                    {
+                        var fp = hb.h.Footprint;
+                        var hit = new Vector2(Math.Clamp(sp.X, fp.Position.X, fp.End.X), Math.Clamp(sp.Y, fp.Position.Y, fp.End.Y));
+                        var wa = new Vector3(sp.X, y + PoleHeight - 1.1f, sp.Y); var wb = new Vector3(hit.X, hb.h.BaseY + 3.6f, hit.Y);
+                        if (hit.DistanceTo(sp) > 4f && Clear(wa, wa.Lerp(wb, 0.9f), 0.35f, hb.h)) PowerWires.Add((new Vector3(sp.X, y + PoleHeight - 1.1f, sp.Y), new Vector3(hit.X, hb.h.BaseY + 3.6f, hit.Y), 0.35f));
+                    }
+                }
+                carry = t - l;
+            }
+            Flush();
+        }
     }
 
     /// <summary>Lord Z16 (Zielbilder 05/06): mehrere Wracks je 100 m Straße in Orten und an den Ausfallstraßen, am Rand, halb auf dem

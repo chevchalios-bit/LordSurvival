@@ -7,7 +7,7 @@ using LordSurvival.Core;
 namespace LordSurvival.World;
 
 /// <summary>Straßenausstattung (Kapitel 01a): Leitplanken, Mittelwand, Trümmersperren an den Autobahnenden, Orts- und Ausfahrtschilder.</summary>
-public enum PropKind : byte { Leitplanke, Mittelwand, Betonsperre, Wrack, Ortsschild, Ausfahrtschild, Wegweiser }
+public enum PropKind : byte { Leitplanke, Mittelwand, Betonsperre, Wrack, Ortsschild, Ausfahrtschild, Wegweiser, Strommast }
 
 public sealed class RoadProp
 {
@@ -32,6 +32,8 @@ public sealed class AutobahnExit
 public sealed partial class WorldGen
 {
     public readonly List<RoadProp> RoadProps = new();
+    /// <summary>Ab ls-gen-3.1 (Lord Z01/Z19): Freileitungen zwischen Strommasten und zu den Häusern, je Draht Anfang und Ende.</summary>
+    public readonly List<(Vector3 a, Vector3 b, float sag)> PowerWires = new();
     public const float RailPiece = 6.25f;
 
     private void PlaceRoadProps(Rng r)
