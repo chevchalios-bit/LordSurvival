@@ -63,6 +63,7 @@ public static partial class TestRunner
         Run(BloodMoonHordeRules);
         Run(BloodMoonHordeLoad);
         Run(BloodSimpleBehaviour);
+        Run(BloodCrowdSpikes);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);
@@ -112,6 +113,8 @@ public static partial class TestRunner
         Run(LyingPoseTest);
         Run(SkirtTest);
         Run(RoundsSaveTest);
+        Run(BeltSelectTest);
+        Run(StationFootprintTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -1349,6 +1352,44 @@ public static partial class TestRunner
         Check("Zerstörungsstufen je Block: 75/50/25/10 %, Farbe und Alpha je Stufe, Wechsel gemeldet", problems.Count == 0, problems.Count == 0 ? "5 Zustände, 4 Wechsel" : string.Join("; ", problems));
     }
 
+    private static void StationFootprintTest()
+    {
+        // B41-7 / Maßstab M-27: Werkbank belegt genau 2 × 1 Felder, gedreht 1 × 2; Blöcke und zweite Station dort abgewiesen
+        var list = new List<StationState>();
+        bool fit = Craft.StationFits(StationKind.Werkbank, 10.3f, 4.2f, 20.7f, 0.2f, list, null, out float cx, out float cz, out float yaw);
+        var wb = new StationState { Kind = StationKind.Werkbank, X = cx, Y = 4.2f, Z = cz, Yaw = yaw };
+        list.Add(wb);
+        int n = 0;
+        for (int x = 7; x < 14; x++) for (int z = 17; z < 24; z++) if (Craft.StationCovers(wb, (x, 4, z))) n++;
+        bool other = Craft.StationCovers(wb, ((int)MathF.Floor(cx - 0.5f), 4, (int)MathF.Floor(cz))) && Craft.StationCovers(wb, ((int)MathF.Floor(cx + 0.5f), 4, (int)MathF.Floor(cz)));
+        bool second = Craft.StationFits(StationKind.Lagerfeuer, cx + 0.4f, 4.2f, cz, 0, list, null, out _, out _, out _);
+        bool blocked = Craft.StationFits(StationKind.Werkbank, 30f, 4.2f, 30f, 0, list, c => c.x == 30 && c.y == 4, out _, out _, out _);
+        var rot = new StationState { Kind = StationKind.Werkbank, X = 40, Y = 0, Z = 40, Yaw = MathF.PI / 2 * 1.1f };
+        Craft.StationGrid(rot.Kind, rot.X, rot.Y, rot.Z, rot.Yaw, out _, out _, out _, out int rx, out int rz, out _, out _, out float ry);
+        var (w, d) = Craft.Footprint(StationKind.Werkbank);
+        bool modelFits = 1.8f <= w && 0.8f <= d;   // Code-Werkbank 1,8 × 0,8 m (Main.BuildStation) passt in die Felder
+        Check("Werkbank belegt 2 × 1 Felder (B41-7)", fit && n == 2 && other && !second && !blocked && rx == 1 && rz == 2 && MathF.Abs(ry - MathF.PI / 2) < 1e-4f && modelFits,
+            $"Felder {n}, Mitte ({cx:0.0}, {cz:0.0}) Drehung {yaw:0.00}, Feuer daneben abgewiesen {!second}, Block im Weg abgewiesen {!blocked}, gedreht {rx} × {rz}");
+    }
+
+    private static void BeltSelectTest()
+    {
+        // B41-6 / QS-A34: Gürteltasten wählen nur, nichts wird gegessen, getrunken oder angelegt
+        var pl = new Player(); pl.Message = _ => { };
+        pl.Inv.Add("konserve", 2); pl.Inv.Add("wasser", 1); pl.Inv.Add("verband", 3);
+        float hunger = pl.Surv.Food, durst = pl.Surv.Water;
+        string a = pl.SelectSlot(1), b = pl.SelectSlot(3); int act = pl.ActiveSlot;
+        string zehn = pl.SelectSlot(10), aus = pl.SelectSlot(11);
+        bool kept = pl.Inv.Count("konserve") == 2 && pl.Inv.Count("wasser") == 1 && pl.Inv.Count("verband") == 3 && pl.Surv.Food == hunger && pl.Surv.Water == durst;
+        float enc = pl.Inv.Encumbrance; long a0 = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 1000; i++) enc += pl.Inv.Encumbrance;
+        long encAlloc = GC.GetAllocatedBytesForCurrentThread() - a0;
+        Check("Traglast ohne Speicherbelegung (B41-3)", encAlloc == 0 && MathF.Abs(pl.Inv.Mass - (2 * Inventory.Defs["konserve"].Mass + Inventory.Defs["wasser"].Mass + 3 * Inventory.Defs["verband"].Mass)) < 1e-3f,
+            $"1000 × Encumbrance: {encAlloc} B, Masse {pl.Inv.Mass:0.00} kg");
+        Check("Gürteltasten wählen nur (B41-6)", a == "konserve" && b == "verband" && act == 2 && zehn == null && pl.ActiveSlot == 9 && aus == null && kept,
+            $"1→{a}, 3→{b} (Platz {act + 1}), 0→{zehn ?? "leer"} (Platz {pl.ActiveSlot + 1}), 11 ignoriert; Vorrat unverändert {kept}");
+    }
+
     private static void EquipTest()
     {
         // Code-QS 0.41: Ausrüsten → speichern → laden ergibt dieselbe Waffe; abgelegt → beste mitgeführte Waffe
@@ -2120,6 +2161,23 @@ public static partial class TestRunner
             return false;
         }
         int Rec(string k) => bb.Recs.FindLastIndex(r => r.Door == k && r.Alive);
+        // Vorschau ohne Zuteilung: FrontBounds = Schwenkzellen geschlossen, für jede Lage und Art (P2-2)
+        foreach (var fd in BuildDoors.All)
+            for (int rr = 0; rr < 4; rr++)
+            {
+                var (flo, fhi) = BuildDoors.FrontBounds(fd, (10, 20, 30), rr);
+                var fs = new HashSet<(int, int, int)>();
+                for (int x = flo.x; x < fhi.x; x++) for (int y = flo.y; y < fhi.y; y++) for (int z = flo.z; z < fhi.z; z++) fs.Add((x, y, z));
+                if (!fs.SetEquals(BuildDoors.SwingCells(fd, (10, 20, 30), rr, 0))) problems.Add($"{fd.Key} Lage {rr}: Vorschau-Reihe ≠ Schwenkzellen geschlossen");
+            }
+        {
+            var sd = BuildDoors.Find("schiebetor_4x3");
+            string pe = bb.CanPlaceDoor((300, y0, 300), sd.Key, BMat.Holz, 1, true, inv);
+            long al0 = System.GC.GetAllocatedBytesForCurrentThread();
+            for (int q = 0; q < 100; q++) bb.CanPlaceDoor((300, y0, 300), sd.Key, BMat.Holz, q & 3, true, inv);
+            long al = System.GC.GetAllocatedBytesForCurrentThread() - al0;
+            if (al > 0) problems.Add($"Vorschau Schiebetor belegt {al} B in 100 Aufrufen ({pe ?? "frei"})");
+        }
         // Scheunentor 4×3: zu sperrt, Block vor der Wand verhindert das Öffnen, offen frei, Bauen im Schwenkbereich verweigert
         string e0 = bb.TryPlaceDoor((60, y0, 60), "scheunentor_4x3", BMat.Holz, 0, true, inv);
         int barn = Rec("scheunentor_4x3");

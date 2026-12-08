@@ -42,7 +42,13 @@ public static class BuildDoors
     /// <summary>Zustand als Bitmaske je Blatt: Stalltür Bit 0 Unterteil, Bit 1 Oberteil; sonst 0 = zu, 3 = offen.</summary>
     public static int Mask(DoorDef d, bool open, int halves) => d.Motion == DoorMotion.Stalltuer ? halves & 3 : open ? 3 : 0;
 
-    public static DoorDef Find(string key) => key == null ? null : All.FirstOrDefault(d => d.Key == key);
+    /// <summary>Ohne Zuteilung (Vorschau je Bild, P2-2): Schleife statt LINQ mit Abschluss.</summary>
+    public static DoorDef Find(string key)
+    {
+        if (key == null) return null;
+        foreach (var d in All) if (d.Key == key) return d;
+        return null;
+    }
     public static bool Opens(DoorDef d) => d.Motion != DoorMotion.Fest;
 
     /// <summary>Blattquader in lokalen Koordinaten (Ankerzelle = Ursprung).</summary>
@@ -143,6 +149,16 @@ public static class BuildDoors
     public static ((int x, int y, int z) lo, (int x, int y, int z) hi) Bounds(DoorDef d, (int x, int y, int z) a, int rot)
     {
         var (mn, mx) = RotBox((Vector3.Zero, new Vector3(d.W, d.Motion == DoorMotion.Luke ? 1 : d.H, 1)), rot);
+        int R(float v) => (int)MathF.Round(v);
+        return ((a.x + R(mn.X), a.y + R(mn.Y), a.z + R(mn.Z)), (a.x + R(mx.X), a.y + R(mx.Y), a.z + R(mx.Z)));
+    }
+
+    /// <summary>Zellreihe vor der Wand, die ein geschlossenes Schiebetor braucht (lokal z −1 … 0), ohne Zuteilung (Vorschau je Bild, P2-2).
+    /// Leer (lo == hi) für alle anderen Arten: geschlossene Flügeltore liegen in den eigenen Zellen.</summary>
+    public static ((int x, int y, int z) lo, (int x, int y, int z) hi) FrontBounds(DoorDef d, (int x, int y, int z) a, int rot)
+    {
+        if (d.Motion != DoorMotion.Schiebetor) return (a, a);
+        var (mn, mx) = RotBox((new Vector3(0, 0, -1), new Vector3(d.W, d.H, 0)), rot);
         int R(float v) => (int)MathF.Round(v);
         return ((a.x + R(mn.X), a.y + R(mn.Y), a.z + R(mn.Z)), (a.x + R(mx.X), a.y + R(mx.Y), a.z + R(mx.Z)));
     }

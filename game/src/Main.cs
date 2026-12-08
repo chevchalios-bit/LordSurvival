@@ -1113,6 +1113,7 @@ public partial class Main : Node3D
     private async Task SmokeVault()
     {
         _player.Inv.Add("bau_holz_block", 4);
+        Player.MeasureLedge = true; Player.LedgeAllocBytes = 0; Player.LedgeCalls = 0;   // B41-3: Kantenprüfung ohne Speicherbelegung
         foreach (var (want, sprint) in new[] { (1.0f, true), (0.35f, true), (0.35f, false) })
         {
             // ebene Stelle nahe dem Start, an der die Blockoberkante want über dem Boden liegt
@@ -1140,6 +1141,8 @@ public partial class Main : Node3D
             bool ok = climbed && yMax - y0 >= want * 0.7f;   // Code-QS 0.41: Kletterbewegung UND tatsächlich oben
             GD.Print($"RAUCHTEST Bewegung: {(sprint ? "Sprint" : "Gehen")} gegen Block {want:0.00} m hoch → überwunden {ok} (Kletterbewegung {climbed}, Höhe +{yMax - y0:0.00} m){(ok ? "" : " FEHLER")}");
         }
+        Player.MeasureLedge = false;
+        GD.Print($"RAUCHTEST Kantenprüfung (B41-3): {Player.LedgeCalls} Aufrufe, {Player.LedgeAllocBytes} B belegt{(Player.LedgeCalls > 0 && Player.LedgeAllocBytes <= 0 ? "" : " FEHLER")}");
         // Code-QS 0.41 / Maßstab M-01: geduckt unter einem 1-m-Spalt durch, Aufstehen unter der Decke verweigert
         {
             _player.Inv.Add("bau_holz_block", 6);
@@ -1744,7 +1747,7 @@ public partial class Main : Node3D
         foreach (var bk in _w.Bunkers) { var st = BunkerFactory.Build(_w, bk, _structs.Count, _containers, _iw); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         for (int bi = 0; bi < _w.Bridges.Count; bi++) { var st = BridgeFactory.Build(_w, _w.Bridges[bi], _structs.Count, bi); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); }
         { var st = RoadPropFactory.Build(_w, _structs.Count); _structs.Add(st); _worldRoot.AddChild(st.Instantiate()); RoadPropFactory.AddSignFaces(_w, _worldRoot); }
-        _build = new BaseBuilder(_w, _structs.Count) { GroundProbe = GroundedAt }; _structs.Add(_build.St); _worldRoot.AddChild(_build.St.Instantiate());
+        _build = new BaseBuilder(_w, _structs.Count) { GroundProbe = GroundedAt, Reserved = StationAt }; _structs.Add(_build.St); _worldRoot.AddChild(_build.St.Instantiate());
         _buildMode = false; _ghost = null;
         GD.Print($"Gebäude und Bunker: {_structs.Sum(x => x.Pieces.Count)} Bauteile, {_iw.All.Count} bewegliche Objekte, {_w.Bunkers.Count} Bunker, {swB.ElapsedMilliseconds} ms");
 
@@ -1951,7 +1954,7 @@ public partial class Main : Node3D
         if (e.IsActionPressed(LordSurvival.Core.SN.S("rucksack")) && !_dialogOpen) { OpenCraftWindow(-1); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("karte")) && !_dialogOpen) { OpenMap(); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("tagebuch")) && !_dialogOpen) { OpenJournalWindow(); GetViewport().SetInputAsHandled(); return; }
-        for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed(LordSurvival.Core.SN.Slot[sl])) { _player.ActiveSlot = sl - 1; string qs = _player.Quick[sl - 1]; _hud.Message($"Gürtel {sl % 10}: {(qs == null ? "leer" : Inventory.Defs[qs].Name + " · rechte Maustaste benutzt")}", _now, 1.2f); }   // QS-A34: Tasten wählen nur
+        for (int sl = 1; sl <= Player.QuickSlots; sl++) if (e.IsActionPressed(LordSurvival.Core.SN.Slot[sl])) { string qs = _player.SelectSlot(sl); _hud.Message($"Gürtel {sl % 10}: {(qs == null ? "leer" : Inventory.Defs[qs].Name + " · rechte Maustaste benutzt")}", _now, 1.2f); }   // QS-A34: Tasten wählen nur
         // Mausrad wählt den aktiven Gürtelplatz, rechte Maustaste benutzt ihn (QS-V5, 12a)
         if (!_buildMode && e is InputEventMouseButton wb && wb.Pressed && wb.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown)
         {
@@ -2587,6 +2590,7 @@ public partial class Main : Node3D
         foreach (var it in _stationIt.Values) if (GodotObject.IsInstanceValid(it.Pivot)) it.Pivot.QueueFree();
         _stationIt.Clear();
         _stations = d.Stations?.ToList() ?? new();
+        Craft.PurgeRemoved(_hand, _player.Inv); foreach (var st0 in _stations) Craft.PurgeRemoved(st0);   // R-C1: entfernte Rezepte (z. B. „braten“) erstatten
         _bed = d.Bed >= 0 && d.Bed < _stations.Count && !_stations[d.Bed].Removed && _stations[d.Bed].Kind == StationKind.Schlafplatz ? d.Bed : -1;
         for (int i = 0; i < _stations.Count; i++) if (!_stations[i].Removed) BuildStation(i);
         if (d.SpawnX != 0 || d.SpawnZ != 0) _spawn = new Vector2(d.SpawnX, d.SpawnZ);
@@ -3509,7 +3513,7 @@ public partial class Main : Node3D
             sb.Append("In Arbeit:\n");
             for (int k = 0; k < st.Queue.Count; k++)
             {
-                var j = st.Queue[k]; var r = Craft.Get(j.Recipe);
+                var j = st.Queue[k]; var r = Craft.Find(j.Recipe); if (r == null) continue;
                 sb.Append($"{k + 1}. {r.Name} × {j.Count}" + (k == 0 ? $" ({j.Done / r.Minutes * 100:0} %)" : "") + "\n");
                 int kk = k;
                 buttons.Add(($"Abbrechen: {r.Name} × {j.Count} (Zutaten zurück)", () => { Craft.Cancel(st, kk, inv); OpenCraft(idx, "Abgebrochen, Zutaten zurück im Gepäck."); }));
@@ -3604,7 +3608,7 @@ public partial class Main : Node3D
             sb.Append($"{n} × {d.Name} · {d.Mass * n:0.0} kg · {d.Use}{dur}\n");
         }
         if (inv.Items.Count == 0) sb.Append("Der Rucksack ist leer.\n");
-        if (_hand.Queue.Count > 0) sb.Append($"\nIn Arbeit: {string.Join(", ", _hand.Queue.Select(j => $"{Craft.Get(j.Recipe).Name} × {j.Count}"))}");
+        if (_hand.Queue.Count > 0) sb.Append($"\nIn Arbeit: {string.Join(", ", _hand.Queue.Where(j => Craft.Find(j.Recipe) != null).Select(j => $"{Craft.Find(j.Recipe).Name} × {j.Count}"))}");
         var buttons = new List<(string, Action)> { ("▸ Reiter: Rucksack", () => OpenInventory()), ("Reiter: Herstellen", () => OpenCraft(-1)) };
         sb.Append("\nSchnellleiste: " + string.Join(" · ", _player.Quick.Select((q, k) => $"{k + 1} {(q == null ? "leer" : Inventory.Defs[q].Name)}")));
         foreach (var uid in Player.Usable)
@@ -3644,15 +3648,25 @@ public partial class Main : Node3D
         _dialogOpen = true; _player.Frozen = true; Input.MouseMode = Input.MouseModeEnum.Visible;
     }
 
+    /// <summary>Belegt eine aufgestellte Station dieses Bau-Feld? (B41-7)</summary>
+    private bool StationAt((int x, int y, int z) c)
+    {
+        foreach (var st in _stations) if (Craft.StationCovers(st, c)) return true;
+        return false;
+    }
+
     private void PlaceStation(string kit)
     {
         var cam = _player.Cam;
         var f = -cam.GlobalTransform.Basis.Z; f.Y = 0; f = f.Normalized();
         var p = _player.GlobalPosition + f * 1.8f;
         if (_w.Obstacles.Inside(p.X, p.Z, 0.6f) && !_indoors) { OpenInventory("Hier ist kein Platz zum Aufstellen."); return; }
-        if (!_player.Inv.Take(kit, 1)) return;
         float y = _indoors ? _player.GlobalPosition.Y : _w.Height(p.X, p.Z);
-        var st = new StationState { Kind = Craft.Kits[kit], X = p.X, Y = y, Z = p.Z, Yaw = MathF.Atan2(-f.X, -f.Z) };
+        // B41-7 / Maßstab M-27: Stationen stehen auf dem Feldraster und belegen ihre Grundfläche (Werkbank 2 × 1)
+        if (!Craft.StationFits(Craft.Kits[kit], p.X, y, p.Z, MathF.Atan2(-f.X, -f.Z), _stations, _build.Occupied, out float sx, out float sz, out float syaw))
+        { OpenInventory("Hier ist kein Platz zum Aufstellen."); return; }
+        if (!_player.Inv.Take(kit, 1)) return;
+        var st = new StationState { Kind = Craft.Kits[kit], X = sx, Y = y, Z = sz, Yaw = syaw };
         _stations.Add(st);
         BuildStation(_stations.Count - 1);
         CloseDialog();

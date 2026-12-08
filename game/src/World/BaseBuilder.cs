@@ -78,7 +78,9 @@ public sealed class BaseBuilder
     /// <summary>Bauteile werden vorher an Stationen hergestellt (Kapitel 08): Holz an der Werkbank, Blech an der Schmiede, Beton am Betonmischer.</summary>
     public static string ItemOf(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}" : KitOf(m);
     /// <summary>Formbausatz je Material (M2-27b, wie im Vorbild): ein Satz = ¼ Würfel; die Form wird erst beim Setzen gewählt.</summary>
-    public static string KitOf(BMat m) => $"bau_{m.ToString().ToLowerInvariant()}_satz";
+    // einmal gebildet: KitOf läuft in der Bauvorschau je Bild (P2-2, ohne Zuteilung)
+    private static readonly string[] _kitIds = Enum.GetValues<BMat>().Select(m => $"bau_{m.ToString().ToLowerInvariant()}_satz").ToArray();
+    public static string KitOf(BMat m) => (uint)m < (uint)_kitIds.Length ? _kitIds[(int)m] : $"bau_{m.ToString().ToLowerInvariant()}_satz";
     public static int KitUnits(BShape s) => Blocks.All[(int)s].Units;
     public static (string id, int n)[] Cost(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? new[] { (ItemOf(s, m), 1) } : new[] { (KitOf(m), KitUnits(s)) };
     /// <summary>Kosten mit Bestand: alte Formen nehmen ihr eigenes Bauteil, sonst Formbausätze.</summary>
@@ -183,6 +185,8 @@ public sealed class BaseBuilder
     private readonly List<Vector3> _probe = new();
     /// <summary>Prüft, ob eine Zelle auf Gelände oder einem Gebäude der Welt steht (von Main gesetzt).</summary>
     public Func<(int x, int y, int z), bool> GroundProbe;
+    /// <summary>Felder, die eine aufgestellte Station belegt (B41-7): dort wird kein Block gesetzt.</summary>
+    public Func<(int x, int y, int z), bool> Reserved;
 
     /// <summary>Würde ein neues Teil an dieser Zelle halten? Gibt die Spannweite oder -1 zurück.</summary>
     public int SpanIfPlaced((int x, int y, int z) c, BMat m, bool grounded, BShape s = BShape.Block)
@@ -211,7 +215,7 @@ public sealed class BaseBuilder
     /// <summary>Setzen. Prüft Platz, Material und Halt; bucht das Material.</summary>
     public string TryPlace((int x, int y, int z) c, BShape s, BMat m, int rot, bool grounded, Inventory inv)
     {
-        if (_cell.ContainsKey(c)) return "hier steht schon etwas";
+        if (_cell.ContainsKey(c) || Reserved?.Invoke(c) == true) return "hier steht schon etwas";
         if (_swing.ContainsKey(c)) return "hier schlägt ein Tor auf";
         if ((c.y + 1) * Cell > _w.BuildMaxY) return $"zu hoch zum Bauen (Baugrenze {_w.BuildMaxY:0} m)";
         if (c.y * Cell < _w.BedrockY) return "Grundgestein";
@@ -363,9 +367,10 @@ public sealed class BaseBuilder
         // ohne Zuteilung (wird in der Vorschau je Bild gerufen, Ober-QS P2-2)
         var (lo, hi) = BuildDoors.Bounds(d, a, rot);
         for (int x = lo.x; x < hi.x; x++) for (int y = lo.y; y < hi.y; y++) for (int z = lo.z; z < hi.z; z++)
-            if (_cell.ContainsKey((x, y, z)) || _swing.ContainsKey((x, y, z))) return "hier steht schon etwas";
-        if (BuildDoors.Outside(d))
-            foreach (var c in BuildDoors.SwingCells(d, a, rot, 0)) if (_cell.ContainsKey(c) || _swing.ContainsKey(c)) return "vor der Wand ist kein Platz für das Tor";
+            if (_cell.ContainsKey((x, y, z)) || _swing.ContainsKey((x, y, z)) || Reserved?.Invoke((x, y, z)) == true) return "hier steht schon etwas";
+        var (flo, fhi) = BuildDoors.FrontBounds(d, a, rot);   // Schiebetor: Reihe vor der Wand frei (ohne Zuteilung)
+        for (int x = flo.x; x < fhi.x; x++) for (int y = flo.y; y < fhi.y; y++) for (int z = flo.z; z < fhi.z; z++)
+            if (_cell.ContainsKey((x, y, z)) || _swing.ContainsKey((x, y, z)) || Reserved?.Invoke((x, y, z)) == true) return "vor der Wand ist kein Platz für das Tor";
         if (hi.y * Cell > _w.BuildMaxY) return $"zu hoch zum Bauen (Baugrenze {_w.BuildMaxY:0} m)";
         if (lo.y * Cell < _w.BedrockY) return "Grundgestein";
         string kit = KitOf(m);
@@ -399,7 +404,7 @@ public sealed class BaseBuilder
         int mask = BuildDoors.Mask(d, open, halves);
         var swing = BuildDoors.SwingCells(d, a, r.Rot, mask);
         foreach (var c in swing)
-            if (_cell.ContainsKey(c) || (_swing.TryGetValue(c, out int o) && o != idx)) return $"{d.Name} stößt an – vor der Wand muss Platz sein";
+            if (_cell.ContainsKey(c) || Reserved?.Invoke(c) == true || (_swing.TryGetValue(c, out int o) && o != idx)) return $"{d.Name} stößt an – vor der Wand muss Platz sein";
         SyncDoorHp(idx);
         r.Open = open; r.Halves = halves;
         SetSwing(idx, swing);
