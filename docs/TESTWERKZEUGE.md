@@ -48,6 +48,8 @@ Grenzen: Ladephase und die ersten 10 s nach Weltstart ausgenommen; Ruckler/Freez
 - Bericht `tests/results/nachtlauf/<Datum>/NACHTLAUF.md` (nach jeder Phase fortgeschrieben), Code 0 = sauber, 2 = mit Fehlerberichten.
 - PC: `tools\nachtlauf.ps1 [-Tage 3] [-Tagesminuten 20] [-Aktualisieren] [-Discord]` mit eigenem Datenordner `_nachtlauf_daten`
   (Lords Spielstände bleiben unberührt), erkennt Absturz/Hänger, schreibt `KURZ.txt`, schickt mit `-Discord` „[Nachtlauf – ungeprüft] …“.
+  Gespielt wird der Release-Export `builds\LordSurvival.exe` (Ober-QS P-Release, Debug-Werte nur Vorabhinweise); neu exportiert,
+  wenn der Stand neu ist oder die Datei fehlt (`builds\nachtlauf_export_stand.txt`).
   Jede Nacht: `tools\nachtlauf_einrichten.ps1` (geplante Aufgabe, Standard 3 Uhr, weckt den PC).
   Sparregel: Ist der Stand (git HEAD nach dem Pull) derselbe wie beim letzten fertigen Lauf (`tests\results\nachtlauf\letzter_stand.txt`),
   überspringt das Skript den Lauf; `-Immer` erzwingt ihn.
