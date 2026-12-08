@@ -67,3 +67,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 22:10 Berlin: tischlampe_buero (Ersatz) Maßstab FREI (0,49×0,57×0,18). Stil Ober-QS: als Schreibtisch-/Wohnzimmerlampe ok, im Schlafzimmer auf Nachttisch P2 (Nachtrag P authentisch). Wartet Bild-QS + Bau/Welt.
 - 8.12. 22:10 Berlin: **ENDFREIGABE Ober-QS tischlampe_buero** (Maßstab/Bild/Bau-Welt R58f frei, Fab-Standard). Stil: Schreibtisch/Wohn-/Arbeitszimmer, Nachttisch Schlafzimmer = P2. Musterhaus 3c komplett (6/6). Discord 367.
 - 8.12. 22:10 Berlin: Discord Bürolampe 367 gesendet. Nächste Nr. 368.
+- 8.12. 22:51 Berlin: TA-innen-musterhaus R3 Bild-QS frei (Efeu 2b0d7656). Ober-QS hebt P2 'Triebspitzen stehen gerade wie Pflanzstäbe' auf P1 (Nachtrag P: authentisch/stimmig, sichtbar unnatürlich). Für Endfreigabe zusätzlich: Liste P (Material-/Shaderkosten), Code-QS, Einbau-Branch nennen.
