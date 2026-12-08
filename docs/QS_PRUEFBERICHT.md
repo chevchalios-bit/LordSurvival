@@ -66,3 +66,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 20:14 Berlin: Bild-QS POI-Bauer 2 R2 Probe (69dcbba8) GESPERRT: S12 steril; P1 Diner-Parkplatz rotbraune Flecken statt Asphalt mit Flicken.
 - 8.12. 20:24 Berlin: Maßstab 19:23Z: M-44 erledigt (gs9sol bbfee27a, Leiter ≥5,0 m Fahrbahn/≥3,5 m Gelände, Test). Bauer 2 r1/r2 Maßstab frei (Geschosshöhen 4/4/5/3 in MASSSTAB 3.2, f9731cd0 ohne PR) – bleibt wegen Bild-QS S12 gesperrt.
 - 8.12. 20:27 Berlin: Lord 20:26 Treppen bis auf den Boden → Nachtrag R + Prüfliste S-Treppe (P1, auch Hang/alle Zustände). An Bau/Welt, Bild-QS, Maßstab, POI-Designer.
+- 8.12. 20:27 Berlin: Lord 20:27 Treppen nicht abstehend/unnatürlich → Nachtrag R ergänzt (anliegend, Unterbau bis Boden, Schrittmaß 59–65 cm, Hang über Podest/Sockel).

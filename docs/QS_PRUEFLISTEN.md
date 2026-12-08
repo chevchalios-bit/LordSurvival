@@ -180,7 +180,7 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
 - Bau/Welt misst S1–S11 im Spielbild und Code, Bild-QS beurteilt S12 (Vergleichsbild neben 7-Days-Ref + Zielbild, „bewohnt-verlassen?“).
 - Fehlender Punkt ohne Begründung = P1. Wirkt das Bild trotz erfüllter Zahlen steril = P1 (Bild-QS, Lords Urteil zählt).
 
-- S-Treppe (Lord 8.12. 20:26, Nachtrag R): jede Treppe endet auf dem Boden (Spalt ≤ 2 cm, auch am Hang und in jedem Zustand); Code-Test je Art + Seitenbild auf Bodenhöhe; Verstoß = P1.
+- S-Treppe (Lord 8.12. 20:26/20:27, Nachtrag R): jede Treppe endet auf dem Boden (Spalt ≤ 2 cm, auch am Hang und in jedem Zustand), liegt an Wand/Veranda/Sockel an, Unterbau bis Boden, Schrittmaß 59–65 cm, ragt nicht unnatürlich ab (Hang: Podest/Sockel); Code-Test je Art + Seitenbild auf Bodenhöhe; Verstoß = P1.
 
 ## H. Audio (Klang, Musik)
 - [ ] Lizenz: Paket, Verkäufer, Fab-Link und Lizenz in LIZENZEN.md. Keine KI-Stimmen ohne Rechte, keine Markennamen in Sprachaufnahmen.
