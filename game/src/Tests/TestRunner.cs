@@ -1295,6 +1295,9 @@ public static partial class TestRunner
         var old = System.Text.Json.JsonSerializer.Deserialize<SaveData>("{\"Seed\":\"LORD-16\"}", o);
         int r = back?.Rounds != null && back.Rounds.TryGetValue("makarov_pm", out var v) ? v : -1;
         Check("Magazinstand wird gespeichert", r == 5 && old != null && old.Rounds == null, $"makarov_pm {r} von 5, alter Stand ohne Feld {(old?.Rounds == null ? "leer" : "falsch")}");
+        int mag = LordSurvival.Weapons.WeaponDefs.Get("makarov_pm").Magazin;
+        int zuViel = LordSurvival.Weapons.Ballistik.SavedRounds(99, mag), neg = LordSurvival.Weapons.Ballistik.SavedRounds(-3, mag), ok = LordSurvival.Weapons.Ballistik.SavedRounds(5, mag);
+        Check("Magazinstand beim Laden begrenzt", mag == 8 && zuViel == 8 && neg == 0 && ok == 5, $"Magazin {mag}: 99→{zuViel}, -3→{neg}, 5→{ok}");
     }
 
     private static void RespawnProtectTest()

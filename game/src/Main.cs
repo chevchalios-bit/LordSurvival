@@ -2557,7 +2557,13 @@ public partial class Main : Node3D
         foreach (var (k, v) in d.Inventory) if (Inventory.Defs.ContainsKey(k)) _player.Inv.Add(k, v);
         _player.Inv.LoadDurables(d.Durables);
         _player.Rounds.Clear();
-        if (d.Rounds != null) foreach (var kv in d.Rounds) if (kv.Value > 0) _player.Rounds[kv.Key] = kv.Value;
+        if (d.Rounds != null) foreach (var kv in d.Rounds)
+        {
+            // Nur bekannte Schusswaffen, höchstens ein volles Magazin
+            if (!LordSurvival.Weapons.WeaponDefs.All.TryGetValue(kv.Key, out var wd) || !wd.Fern) continue;
+            int n = LordSurvival.Weapons.Ballistik.SavedRounds(kv.Value, wd.Magazin);
+            if (n > 0) _player.Rounds[kv.Key] = n;
+        }
         foreach (var id in d.LootedContainers) _looted.Add(id);
         _boxes.Import(d.Containers, _looted);
         ApplyWorldChanges(d);
