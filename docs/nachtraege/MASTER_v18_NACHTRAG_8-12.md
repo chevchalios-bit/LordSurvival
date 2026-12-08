@@ -39,3 +39,6 @@ Rezepte, Beute, Erfahrung, Stufen, Skills/Perks, Bücher/Freischaltung, Händler
 ## L. Alles einstellbar, Hordenzombies je Spieler als Option (Lord 8.12. 09:43; Kapitel 10g, 12, 13)
 „Horden Zombies sollten wie beim Original eine Einstellung in den Optionen bekommen, wie viele pro Spieler erscheinen.“ „Generell sollte alles erdenklich mögliche einstellbar sein.“
 Spielregeln werden als Einstellungen angeboten (Welt-/Spieloptionen wie im Vorbild, z. B. Blutmond-Häufigkeit und -Gegner je Spieler, Beutemenge, Erfahrung, Schwierigkeit, Tageslänge, Zombie-Tempo, Gegnerzahl). Hordenzombies je Spieler: Option wie im Vorbild; die Leistungsgrenze (AliveMax, 10g) bleibt als Deckel und wird in der Option angezeigt. Neue Werte kommen als Daten mit Standard aus dem Vorbild, nie fest im Code.
+
+## M. Verbindliches Optik-Zielbild (Lord 8.12. 09:51 laut TA: „Das kommt dem sehr nahe, wie ich mir das vorstelle“; Kapitel 04a, 04b)
+referenz/optik_ziel/zielbild_01_dorf_abend.jpg (KI-Bild, projektintern) mit Zielen Z1–Z8 (Abendlicht warm/kühle Schatten, Wolkenhimmel, gedeckte Palette, verwittertes Holz, Putz über Ziegel, rissiger Asphalt, Ortsbild mit Zäunen/Masten/Autos). Ergänzt die 7-Days-Referenz R1–R8. Gibt Stimmung und Richtung vor, keine Maße oder Formen; Häuser bleiben aus Blöcken, Maßstab nach MASSSTAB. Umsetzung nach dem Grundgerüst.

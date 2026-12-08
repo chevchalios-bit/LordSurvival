@@ -70,6 +70,8 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Keine englischen Texte im Bild (Schilder werden deutsch und eigen).
 - [ ] Optik aus einem Guss: Farben nach docs/OPTIK_BUDGET.md, kein Neon, Türkis oder Glühen ohne Grund.
 
+- [ ] (Lord 8.12. 09:51) Optik-Zielbild referenz/optik_ziel/zielbild_01_dorf_abend.jpg mit Zielen Z1–Z8 (LIESMICH daneben) ergänzt R1–R8: QS_CHECK jeder Optik-Abgabe nennt die betroffenen Z-/R-Ziele und den Abgleich. Nur Stimmung/Richtung, keine Maße (MASSSTAB gilt), projektintern (nur Pfad nennen, nie einbetten, nie Discord). Pflicht für Optik-Abgaben ab Ende Grundgerüst.
+
 ## B. Modelle und Assets
 
 - [ ] Netz geschlossen: keine fehlenden Innenflächen unter abgerissener Kleidung oder an Stümpfen, keine einseitigen Flächen, durch die man von hinten hindurchsieht (Backface-Test: Bild mit Rückseiten-Culling an).
