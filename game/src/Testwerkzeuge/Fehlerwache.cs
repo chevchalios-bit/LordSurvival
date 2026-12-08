@@ -325,6 +325,17 @@ public partial class Main
             sb.Append($"## Bildzeiten (letzte {gueltig.Count} Bilder)\n\n```\n{s.ToText()}\n```\n\nLängste Bilder: {LaengsteBilder(ms, fl, 5)}\n\n");
             sb.Append("Verlauf (ms): ").Append(string.Join(" ", ms.Skip(WacheRingBilder - 60).Where(x => x > 0).Select(x => x.ToString("0.0", CultureInfo.InvariantCulture)))).Append("\n\n");
         }
+        if (_measuring && _measureHauptCpu.Count > 0)
+        {
+            // Leistungsprüfer 8.12.: Hauptfaden-CPU (haupt_cpu) und Bot-Ereignisse der letzten gemessenen Bilder (neuestes zuletzt)
+            int n = _measureHauptCpu.Count, von = Math.Max(0, n - 8);
+            sb.Append("haupt_cpu der letzten Messbilder (ms): ").Append(string.Join(" ", Enumerable.Range(von, n - von).Select(i => _measureHauptCpu[i].ToString("0.00", CultureInfo.InvariantCulture)))).Append("\n\n");
+        }
+        if (_nachtlaufAn && _nlEreignisse.Count > 0)
+        {
+            int n = _nlEreignisse.Count; var ev = Enumerable.Range(Math.Max(0, n - 600), Math.Min(600, n)).Where(i => _nlEreignisse[i] != 0).Select(i => $"{NachtlaufEreignisText(i)} vor {n - 1 - i} Bildern").ToList();
+            sb.Append("Nachtlauf-Bot: offenes Fenster ").Append(_nlFensterTakte >= 0 ? (_nlFensterRucksack ? "Rucksack" : "Kiste") : "keins").Append(" · Ereignisse der letzten 600 Bilder: ").Append(ev.Count > 0 ? string.Join(", ", ev) : "keine").Append("\n\n");
+        }
         if (_measuring) sb.Append("## Speicherbelegung je Bild (AllocProbe)\n\n```\n").Append(AllocProbe.Report()).Append("```\n\n");
         if (_wacheGleiche.Count > 0)
             sb.Append("## Bisherige Fehler dieser Sitzung (Anzahl)\n\n").Append(string.Join("\n", _wacheGleiche.OrderByDescending(kv => kv.Value).Take(15).Select(kv => $"- {kv.Value}× {Kurz(kv.Key, 160)}"))).Append("\n\n");
