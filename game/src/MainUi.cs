@@ -234,7 +234,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         return r != null && (r.Knowledge == null || _known.Contains(r.Knowledge));
     }
     HashSet<string> UI.Build.IShapeHost.Favorites => _shapeFavs;
-    void UI.Build.IShapeHost.Choose(BShape sh, BMat m) { _bShape = sh; _bMat = m; CloseDialog(); }
+    void UI.Build.IShapeHost.Choose(BShape sh, BMat m) { _bDoor = null; _bShape = sh; _bMat = m; CloseDialog(); }
     void UI.Build.IShapeHost.Close() => CloseDialog();
 
     // ------------------------------------------------------------------ IUiHost
