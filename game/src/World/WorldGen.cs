@@ -788,6 +788,9 @@ public sealed partial class WorldGen
             var fp = b.Plot;   // samt Veranda und Anbau (ls-gen-3.0)
             float floor = b.BaseY - below;
             bool blocky = PoiBlocks.Handles(this, b.Kind);
+            // Tankstelle: ganzer Vorplatz bündig mit dem Beton (Bau/Welt-QS R4: Vorplatzkante stand als Platte über dem Gras)
+            bool yard = blocky && b.Kind == BuildingKind.GasStation && b.Lot.Size != Vector2.Zero;
+            if (yard) fp = b.Lot.Merge(fp);
             float mg = blocky ? 8f : slope;   // Aufschüttung braucht mehr Rand für die Böschung
             int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + mg + Half) / Cell));
             int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + mg + Half) / Cell));
@@ -804,7 +807,7 @@ public sealed partial class WorldGen
                     {
                         // ls-gen-3.0 (Lord 8.12.: keine „Grundplatten“, wie 7 Days): Gelände läuft bis an den Sockel heran.
                         // Abtrag und Aufschüttung auf 0,3 m unter Fußboden, außen Böschung 1:2 zurück zum alten Gelände
-                        float pad = b.BaseY - 0.3f, run = MathF.Max(0, d - Cell) * 0.5f;
+                        float pad = yard ? b.BaseY + 0.05f : b.BaseY - 0.3f, run = MathF.Max(0, d - Cell) * 0.5f;
                         float cut = pad + run, fill = pad - run;
                         float nh = _h[k] > cut ? cut : _h[k] < fill ? MathF.Min(fill, _h[k] + 1.5f) : _h[k];   // Aufschüttung höchstens 1,5 m (Hang: höherer Sockel wie im Vorbild; Straßen/Brücken unberührt)
                         if (nh == _h[k]) continue;
