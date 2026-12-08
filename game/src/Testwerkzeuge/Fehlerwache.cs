@@ -173,7 +173,9 @@ public partial class Main
         if (++_wachePosTakt >= 30)
         {
             _wachePosTakt = 0;
-            try { File.WriteAllText(_laeuftDatei + ".pos", string.Format(CultureInfo.InvariantCulture, "Position {0:0.0} {1:0.0} {2:0.0} · {3} · Blutmond {4} · Zombies {5}\n", p.X, p.Y, p.Z, _clock.Format(), _bm.ActiveDay >= 0 ? "aktiv" : "aus", _sim?.Active ?? 0)); } catch { }
+            string posText = string.Format(CultureInfo.InvariantCulture, "Position {0:0.0} {1:0.0} {2:0.0} · {3} · Blutmond {4} · Zombies {5}\n", p.X, p.Y, p.Z, _clock.Format(), _bm.ActiveDay >= 0 ? "aktiv" : "aus", _sim?.Active ?? 0);
+            string posDatei = _laeuftDatei + ".pos";
+            System.Threading.Tasks.Task.Run(() => { try { File.WriteAllText(posDatei, posText); } catch { } });   // P3 Code-QS: nicht im Hauptfaden schreiben
         }
         if (!float.IsFinite(p.X) || !float.IsFinite(p.Y) || !float.IsFinite(p.Z)) { Zustand("position_ungueltig", "Die Position der Figur ist ungültig (NaN/unendlich)"); return; }
         if (MathF.Abs(p.X) > _w.Half + 64 || MathF.Abs(p.Z) > _w.Half + 64) Zustand("ausserhalb", $"Die Figur ist außerhalb der Welt ({p.X:0}, {p.Z:0}, Weltrand ±{_w.Half:0} m)");
