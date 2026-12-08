@@ -1,0 +1,14 @@
+{
+ "_info": "Waffenteile und Montage-Rezepte (Game Designer R-W2, Lord 8.12. 08:55: Schusswaffen aus Teilen wie Bolzen und Feder, Gehäuse, Magazin, Schlitten; für alle Schusswaffen). Teile je Waffenklasse (pistole, später gewehr, schrotflinte …), Federsatz gemeinsam für alle. Werte in Tauschmarken (R-H1), Masse in kg. Herstellwert der Waffe (Teile × 1,15) liegt nie über ihrem Grundwert (R-H3).",
+ "teile": [
+  { "id": "teil_pistole_rahmen",   "name": "Pistolenrahmen (Gehäuse)", "masse": 0.25, "wert": 35, "nutzung": "Waffenteil: Griffstück mit Abzug, für Pistolen" },
+  { "id": "teil_pistole_schlitten","name": "Pistolenschlitten",        "masse": 0.22, "wert": 40, "nutzung": "Waffenteil: Verschluss mit Visier, für Pistolen" },
+  { "id": "teil_pistole_lauf",     "name": "Pistolenlauf",             "masse": 0.12, "wert": 45, "nutzung": "Waffenteil: Lauf, für Pistolen" },
+  { "id": "teil_pistole_magazin",  "name": "Pistolenmagazin",          "masse": 0.09, "wert": 20, "nutzung": "Waffenteil: Magazin, für Pistolen" },
+  { "id": "teil_federsatz",        "name": "Schlagbolzen und Federsatz","masse": 0.04, "nutzung": "Waffenteil für alle Schusswaffen; an der Werkbank aus Schrott" }
+ ],
+ "rezepte": [
+  { "id": "teil_federsatz", "name": "Schlagbolzen und Federsatz", "station": "Werkbank", "ein": { "schrott": 1 }, "aus": ["teil_federsatz", 1], "minuten": 10, "kategorie": "Waffenteile" },
+  { "id": "makarov_pm", "name": "Makarov PM (montieren)", "station": "Werkbank", "ein": { "teil_pistole_rahmen": 1, "teil_pistole_schlitten": 1, "teil_pistole_lauf": 1, "teil_pistole_magazin": 1, "teil_federsatz": 1, "schrott": 2 }, "aus": ["makarov_pm", 1], "minuten": 45, "kategorie": "Waffen" }
+ ]
+}

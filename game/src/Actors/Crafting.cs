@@ -39,7 +39,7 @@ public sealed class StationState
 /// </summary>
 public static class Craft
 {
-    public static readonly Recipe[] All = BaseRecipes().Concat(BlockRecipes()).ToArray();
+    public static readonly Recipe[] All = BaseRecipes().Concat(BlockRecipes()).Concat(WeaponParts.Recipes).ToArray();   // Waffenteile/Montage aus Daten (R-W2)
 
     /// <summary>Blockkatalog (Board M2-27): weitere Formen je Material, Kosten nach Materialanteil der Form.</summary>
     private static IEnumerable<Recipe> BlockRecipes()

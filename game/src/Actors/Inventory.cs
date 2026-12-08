@@ -93,6 +93,7 @@ public sealed class Inventory
     /// <summary>Blockkatalog (Board M2-27): Bauteile aller Formen je Material als Gegenstände.</summary>
     static Inventory()
     {
+        WeaponParts.AddDefs(Defs);   // Waffenteile aus game/data/waffenteile.json (R-W2)
         var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f), ("putz", "Putzmauerwerk", 7f), ("stahl", "Stahl", 12f), ("stahlbeton", "Stahlbeton", 10f) };
         foreach (var (key, name, mass) in mats)
             for (int sh = 0; sh < LordSurvival.World.Blocks.LegacyCount; sh++)

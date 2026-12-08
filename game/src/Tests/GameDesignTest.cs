@@ -31,6 +31,7 @@ public static class GameDesignTest
         Try("Regel R-L1: Beutetabellen nennen nur bekannte, bewertete Gegenstände", LootKnown);
         Try("Regel R-S1: Lauftempo Ducken < Gehen < Sprint, Ducken 1,3 m/s", () => (Player.CrouchSpeed == 1.3f && Player.CrouchSpeed < Player.WalkSpeed && Player.WalkSpeed < Player.SprintSpeed, $"Ducken {Player.CrouchSpeed} · Gehen {Player.WalkSpeed} · Sprint {Player.SprintSpeed} m/s"));
         Try("Regel R-W1: Patronen findbar, Makarov selten, beides beim Händler und Patronen herstellbar", WeaponSources);
+        Try("Regel R-W2: Makarov aus Teilen montierbar, Teile findbar und handelbar, Montage ohne Handelsgewinn", WeaponPartsRule);
         Try("Regel R-L2: Beutedatei vollständig, gültig und reproduzierbar", LootDataValid);
         Try("Regel R-L3: Gebäudezustand ändert die Beute (gut erhalten > zerstört > völlig zerstört)", LootStates);
         return res;
@@ -178,5 +179,23 @@ public static class GameDesignTest
         // selten: Patronen in 3–12 % der Kisten, Pistole in 0,2–1,5 % der Kisten
         bool ok = ammoPct is >= 3f and <= 12f && pistolPct is >= 0.2f and <= 1.5f && trader && craft;
         return (ok, $"Patronen in {ammoPct:0.0} % der Kisten (Ø {(ammoBoxes > 0 ? ammo / (float)ammoBoxes : 0):0.0}), Makarov {pistolPct:0.00} %, Händler ab Stufe 2 {trader}, Rezept Chemie mit Wissen {craft}");
+    }
+
+    private static (bool, string) WeaponPartsRule()
+    {
+        var rec = Craft.All.FirstOrDefault(r => r.Out.id == "makarov_pm");
+        string[] need = { "teil_pistole_rahmen", "teil_pistole_schlitten", "teil_pistole_lauf", "teil_pistole_magazin", "teil_federsatz" };
+        bool recipe = rec != null && rec.Station == StationKind.Werkbank && need.All(n => rec.In.Any(x => x.id == n));
+        bool defs = need.All(n => Inventory.Defs.ContainsKey(n) && Trade.Value.ContainsKey(n));
+        var found = new HashSet<string>();
+        foreach (var table in Inventory.LootTables)
+            for (ulong s = 1; s <= 600; s++) foreach (var id in Inventory.RollLoot(Rng.Mix(s, 53), table).Keys) found.Add(id);
+        bool loot = need.All(found.Contains);
+        bool spring = Craft.All.Any(r => r.Out.id == "teil_federsatz" && r.Station == StationKind.Werkbank && r.In.All(x => x.id == "schrott"));
+        int craftValue = Trade.CraftValue.GetValueOrDefault("makarov_pm"), value = Trade.Value["makarov_pm"];
+        bool fair = craftValue > 0 && craftValue <= value && craftValue >= value * 0.8f;
+        bool futureTables = LootData.D.Tables.ContainsKey("polizei") && LootData.D.Tables.ContainsKey("waffenschrank");
+        bool ok = recipe && defs && loot && spring && fair && futureTables;
+        return (ok, $"Rezept Werkbank {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz aus Schrott {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 }

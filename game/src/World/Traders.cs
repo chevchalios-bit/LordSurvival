@@ -64,6 +64,7 @@ public static class Trade
     /// </summary>
     static Trade()
     {
+        WeaponParts.AddValues(Value);   // Grundwerte der Waffenteile (R-W2)
         for (int pass = 0; pass < 4; pass++)
             foreach (var r in Craft.All)
             {
@@ -116,6 +117,7 @@ public static class Trade
         if (tier == 1) { Add("schaufel", 1, 1, 0.35); Add("antibiotika", 1, 1, 0.3); }
         // Waffen (R-W1, 8.12.): Patronen ab Stufe 2, Makarov selten ab Stufe 2, häufiger ab 3
         if (tier >= 2) { Add("munition_9x18", 10, 30, 0.7); Add("makarov_pm", 1, 1, tier >= 3 ? 0.35 : 0.15); }
+        if (tier >= 2) { Add("teil_pistole_rahmen", 1, 1, 0.25); Add("teil_pistole_schlitten", 1, 1, 0.25); Add("teil_pistole_lauf", 1, 1, 0.2); Add("teil_pistole_magazin", 1, 2, 0.35); Add("teil_federsatz", 1, 3, 0.5); }   // R-W2
         return s;
     }
 
