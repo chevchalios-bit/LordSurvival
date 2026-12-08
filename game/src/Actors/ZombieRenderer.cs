@@ -13,6 +13,12 @@ public partial class ZombieRenderer : MultiMeshInstance3D
     // bis hier volles Modell, dahinter die einfache Stufe. Messschalter LS_ZOMBIE_LOD0=<m> (Leistungsprüfer 8.12.)
     public float NearDistance = float.TryParse(OS.GetEnvironment("LS_ZOMBIE_LOD0"), System.Globalization.NumberStyles.Float,
         System.Globalization.CultureInfo.InvariantCulture, out var nd) && nd > 0f ? nd : 45f;
+    // Schatten nur für die nächsten N Zombies (Leistungsprüfer 8.12.: Zombie-Schatten = ~3 ms p99 bei 400 Jägern).
+    // LS_ZOMBIE_SCHATTEN_N=<n> (Standard 24), LS_AUS=zombieschatten = keiner. Diese N laufen als eigene Nur-Schatten-Instanzen
+    // mit dem vollen Modell, alle sichtbaren Stufen werfen selbst keinen Schatten mehr.
+    public static readonly int SchattenN = LordSurvival.Env.EnvController.Aus("zombieschatten") ? 0
+        : int.TryParse(OS.GetEnvironment("LS_ZOMBIE_SCHATTEN_N"), out var sn) && sn >= 0 ? sn : 24;
+    private float[] _d2s = new float[1024];
     // Messschalter LS_AUS=zombieschatten: Zombies werfen keine Schatten
     private static ShadowCastingSetting ZSchatten => LordSurvival.Env.EnvController.Aus("zombieschatten") ? ShadowCastingSetting.Off : ShadowCastingSetting.On;
     public int FarCount { get; private set; }
@@ -55,19 +61,22 @@ public partial class ZombieRenderer : MultiMeshInstance3D
 
     public void InitModels(ZombieSim sim, ZombieVatSet set)
     {
+        GD.Print($"[Zombies] LOD0 bis {NearDistance:0.#} m, Schatten für die nächsten {SchattenN} (LS_ZOMBIE_LOD0, LS_ZOMBIE_SCHATTEN_N, LS_AUS=zombieschatten)");
         _sim = sim; _vat = set;
         int nv = set.Variants.Count;
-        _vmm = new MultiMeshInstance3D[nv, 2];
-        _vbuf = new float[nv * 2][]; _vsend = new float[nv * 2][]; _vn = new int[nv * 2]; _vbox = new float[nv * 2][];
+        _vmm = new MultiMeshInstance3D[nv, 3];
+        _vbuf = new float[nv * 3][]; _vsend = new float[nv * 3][]; _vn = new int[nv * 3]; _vbox = new float[nv * 3][];
         for (int v = 0; v < nv; v++)
-            for (int l = 0; l < 2; l++)
+            for (int l = 0; l < 3; l++)
             {
-                var mm = MakeMulti(set.Variants[v].Lods[l].Mesh); mm.InstanceCount = 256;
-                var mi = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = set.Variants[v].Lods[l].Mat, CastShadow = ZSchatten, TopLevel = true, Name = $"Z_{set.Variants[v].Name}_{l}", Layers = LordSurvival.Vfx.VfxSystem.LayerFigures, PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off };
+                int lm = l == 2 ? 0 : l;   // Stufe 2 = Nur-Schatten der nächsten N, volles Modell
+                var mm = MakeMulti(set.Variants[v].Lods[lm].Mesh); mm.InstanceCount = l == 2 ? 64 : 256;
+                var mi = new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = set.Variants[v].Lods[lm].Mat,
+                    CastShadow = l == 2 ? ShadowCastingSetting.ShadowsOnly : ShadowCastingSetting.Off, TopLevel = true, Name = $"Z_{set.Variants[v].Name}_{l}", Layers = LordSurvival.Vfx.VfxSystem.LayerFigures, PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off };
                 AddChild(mi);
                 _vmm[v, l] = mi;
-                _vbuf[v * 2 + l] = new float[256 * 16];
-                _vbox[v * 2 + l] = new float[6];
+                _vbuf[v * 3 + l] = new float[256 * 16];
+                _vbox[v * 3 + l] = new float[6];
             }
         _clip = new sbyte[ZombieSim.Capacity]; _ct = new float[ZombieSim.Capacity];
         Array.Fill(_clip, (sbyte)-1);
@@ -89,10 +98,25 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         Array.Clear(_vn);
         for (int k = 0; k < _vbox.Length; k++) { var b = _vbox[k]; b[0] = b[1] = b[2] = float.MaxValue; b[3] = b[4] = b[5] = float.MinValue; }
         int total = 0, far = 0; CorpsesDrawn = 0;
+        // Schwelle für die nächsten N: Abstände aller aktiven Zombies sammeln, N-ten kleinsten Wert nehmen (ohne Zuweisung)
+        float schattenD2 = -1f;
+        if (SchattenN > 0)
+        {
+            int m = 0;
+            for (int i = 0; i < ZombieSim.Capacity; i++)
+            {
+                if (_sim.State[i] == ZState.Free) continue;
+                _sim.Lerped(i, frac, out float sx, out _, out float sz);
+                if (m == _d2s.Length) Array.Resize(ref _d2s, m * 2);
+                _d2s[m++] = (sx - cp.X) * (sx - cp.X) + (sz - cp.Z) * (sz - cp.Z);
+            }
+            if (m > 0) { Array.Sort(_d2s, 0, m); schattenD2 = _d2s[Math.Min(SchattenN, m) - 1]; }
+        }
+        int schattenZahl = 0;
 
         void Put(int v, int l, float x, float y, float z, float heading, float scale, int clip, float t, float tint, float gore = 0f, int lean = -1)
         {
-            int slot = v * 2 + l;
+            int slot = v * 3 + l;
             ref float[] tb = ref _vbuf[slot];
             int n = _vn[slot];
             if ((n + 1) * 16 > tb.Length) Array.Resize(ref tb, tb.Length * 2);
@@ -106,7 +130,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             var b = _vbox[slot];
             b[0] = MathF.Min(b[0], x); b[1] = MathF.Min(b[1], y); b[2] = MathF.Min(b[2], z);
             b[3] = MathF.Max(b[3], x); b[4] = MathF.Max(b[4], y); b[5] = MathF.Max(b[5], z);
-            total++; if (l == 1) far++;
+            if (l < 2) { total++; if (l == 1) far++; }
         }
 
         for (int i = 0; i < ZombieSim.Capacity; i++)
@@ -138,7 +162,13 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             float d2 = dx * dx + dz * dz;
             if (d2 > d2max) continue;
             if (d2 > 900f && (dx * cf.X + dy * cf.Y + dz * cf.Z) < -0.2f * MathF.Sqrt(d2 + dy * dy)) continue;
-            Put(tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, GoreOf?.Invoke(i) ?? LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f, i);
+            float gz = GoreOf?.Invoke(i) ?? LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f;
+            Put(tint % nv, d2 > NearDistance * NearDistance ? 1 : 0, zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, gz, i);
+            if (d2 <= schattenD2 && schattenZahl < SchattenN)
+            {
+                schattenZahl++;
+                Put(tint % nv, 2, zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, gz, i);
+            }
         }
         for (int c = 0; c < _sim.CorpseCount; c++)
         {
@@ -162,9 +192,9 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         }
         VisibleCount = total; FarCount = far;
         for (int v = 0; v < nv; v++)
-            for (int l = 0; l < 2; l++)
+            for (int l = 0; l < 3; l++)
             {
-                int slot = v * 2 + l;
+                int slot = v * 3 + l;
                 var mm = _vmm[v, l];
                 Upload(mm.Multimesh, _vbuf[slot], ref _vsend[slot], _vn[slot]);
                 var b = _vbox[slot];
@@ -174,6 +204,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
 
     public void Init(ZombieSim sim, Mesh mesh, Mesh farMesh = null)
     {
+        GD.Print($"[Zombies] einfache Stufe: LOD0 bis {NearDistance:0.#} m, Schatten {(SchattenN > 0 ? "an" : "aus")} (ohne VAT kein Schatten-N)");
         _sim = sim;
         Multimesh = MakeMulti(mesh);
         _buf = new float[2048 * 16];
