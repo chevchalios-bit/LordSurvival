@@ -193,8 +193,8 @@ public partial class Main
 
     // Ruckler-Merkmale je Bild (Bitmaske, ohne Belegung). Gilt für den Zustand des vorigen Bildes, dessen Dauer jetzt gemessen wird.
     private const int RF_Gc0 = 1, RF_Gc1 = 2, RF_Gc2 = 4, RF_Upload = 8, RF_Bevoelkerung = 16, RF_Takt = 32, RF_Speichern = 64,
-        RF_Shader = 128, RF_Physik = 256, RF_Knoten = 512, RF_Horde = 1024, RF_Gpu = 2048, RF_Wartet = 4096;
-    private static readonly string[] RfNamen = { "gc0", "gc1", "gc2", "upload", "bevoelkerung", "takt", "speichern", "shader", "physik", "knoten", "horde", "gpu", "wartet" };
+        RF_Shader = 128, RF_Physik = 256, RF_Knoten = 512, RF_Horde = 1024, RF_Gpu = 2048, RF_Wartet = 4096, RF_Laden = 8192;
+    private static readonly string[] RfNamen = { "gc0", "gc1", "gc2", "upload", "bevoelkerung", "takt", "speichern", "shader", "physik", "knoten", "horde", "gpu", "wartet", "laden" };
     private int _frameFlags;
     private double _cpuPrev = -1;
     /// <summary>CPU-Zeit des Hauptfadens im vorigen Bild (ms), −1 = unbekannt. Spalte haupt_cpu.</summary>
@@ -205,6 +205,7 @@ public partial class Main
     private long _wandPrev;
     /// <summary>Erstes Messbild wird verworfen (Anlauf, LP-13 PC-Lauf O: immer 25–26 ms).</summary>
     private bool _messAnlauf;
+    private double _resPrev;
 
     private int RucklerFlags(int g0, int g1, int g2, double frameMs = 0)
     {
@@ -224,6 +225,10 @@ public partial class Main
         if (Math.Abs(nodes - _nodesPrev) >= 200 && _nodesPrev > 0) f |= RF_Knoten;
         _nodesPrev = nodes;
         if (_prevBlood > 0) f |= RF_Horde;
+        // LP-13: neue Ressourcen im Bild = synchrones Laden (Platte, Import) im Hauptfaden
+        double res = Performance.GetMonitor(Performance.Monitor.ObjectResourceCount);
+        if (_resPrev > 0 && res - _resPrev >= 3) f |= RF_Laden;
+        _resPrev = res;
         // LP-13: Bild lang, Hauptfaden aber kaum gerechnet → gewartet oder verdrängt (Windows, Treiber, Sperre)
         double cpu = ThreadCpu.Ms();
         long jetzt = System.Diagnostics.Stopwatch.GetTimestamp();
