@@ -40,3 +40,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 20:15 Berlin: Leistungsprüfer Liste P Kistenfenster FREI (Cloud 16,5 ms, +55 Knoten); neuer P1 Rucksack-/Herstellfenster 35,8 ms (+269 Knoten). Ober-QS: Kistenfenster-ENDFREIGABE erst mit PC-Release-Nachweis erstes Öffnen ≤13,99 ms (Cloud-Wert reicht nicht), darf mit dem Rucksackfenster gebündelt kommen.
 - 8.12. 20:20 Berlin: #18 Kopf 43e567bc: Delta zu 036391d nur PoiVorschau.cs (+8, Vorschau-Auswahl) – selbst geprüft. Hütte V2 = F6 (First längs, Vordach am Giebel) statt K9. Wartet Bild-QS/Bau-Welt auf V2 + Code-QS-Ergebnis 036391d.
 - 8.12. 20:21 Berlin: Bau/Welt R56b #18 43e567b FREI (Hütte V2 F6 eigene Form, 3 Formen). P2 nach Merge. Wartet Bild-QS V2 + Code-QS.
+- 8.12. 20:22 Berlin: Bild-QS 18:25 Hütte V2 FREI → R4d Bildsicht komplett FREI. #18 43e567bc wartet nur Code-QS (Lauf auf 036391d gilt, Delta nur Vorschau).
