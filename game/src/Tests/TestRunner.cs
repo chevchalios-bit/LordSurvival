@@ -1795,8 +1795,8 @@ public static partial class TestRunner
         // gültige Statik (gut erhalten ohne entfallene Zellen), Tür und Fenster offen, Boden geschlossen, alter Generator unverändert
         var problems = new List<string>();
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
-        if (new[] { PoiBlocks.GableWall, PoiBlocks.GableTop, PoiBlocks.WallCorner, PoiBlocks.RoofPlate, PoiBlocks.WallMid, PoiBlocks.EaveOver, PoiBlocks.Gusset, PoiBlocks.CeilStrip, PoiBlocks.StepHigh, PoiBlocks.StepLow, PoiBlocks.PostTop, PoiBlocks.WindowFrame, PoiBlocks.WallT, PoiBlocks.Lintel, PoiBlocks.Railing }.Any(x => (int)x < 0 || (int)x >= Blocks.All.Count))
-            problems.Add("Katalogformen r_0_8_vm/gwf_4_m/wv_em_4/dp_0_8_2/q_r8_r8_m2/dpu_2/dpz_2/q_r8_r4_r2/trf_2_*/q_r4_m2_m2/sf_k_m/wv_t_4 fehlen");
+        var missing = new[] { "r_0_8_vm", "gwf_4_m", "wv_em_4", "dp_0_8_2", "q_r8_r8_m2", "dpu_2", "dpz_2", "q_r8_r4_r2", "trf_2_4", "trf_2_0", "q_r4_m2_m2", "sf_k_m", "wv_t_4", "q_r8_r4_m2", "gl_5_8_m", "q_r8_r8_r5" }.Where(k => Blocks.Find(k) < 0).ToList();
+        if (missing.Count > 0) { Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", false, "Katalogformen fehlen: " + string.Join(", ", missing)); return; }
         int houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, garages = 0, tables = 0, wohnIntakt = 0;
         foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
         {

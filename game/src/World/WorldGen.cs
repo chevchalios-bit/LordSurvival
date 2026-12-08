@@ -780,8 +780,10 @@ public sealed partial class WorldGen
         {
             var fp = b.Plot;   // samt Veranda und Anbau (ls-gen-3.0)
             float floor = b.BaseY - below;
-            int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - slope + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + slope + Half) / Cell));
-            int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - slope + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + slope + Half) / Cell));
+            bool blocky = BlockHouses && PoiBlocks.Handles(b.Kind);
+            float mg = blocky ? 8f : slope;   // Aufschüttung braucht mehr Rand für die Böschung
+            int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + mg + Half) / Cell));
+            int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + mg + Half) / Cell));
             for (int j = j0; j <= j1; j++)
                 for (int i = i0; i <= i1; i++)
                 {
@@ -791,6 +793,18 @@ public sealed partial class WorldGen
                     // Innen und bis eine Zelle außerhalb ganz auf Bodenhöhe, danach Böschung bis zum alten Gelände
                     float lim = d <= Cell ? floor : floor + (d - Cell) / slope * 3f;
                     int k = j * N + i;
+                    if (blocky)
+                    {
+                        // ls-gen-3.0 (Lord 8.12.: keine „Grundplatten“, wie 7 Days): Gelände läuft bis an den Sockel heran.
+                        // Abtrag und Aufschüttung auf 0,3 m unter Fußboden, außen Böschung 1:2 zurück zum alten Gelände
+                        float pad = b.BaseY - 0.3f, run = MathF.Max(0, d - Cell) * 0.5f;
+                        float cut = pad + run, fill = pad - run;
+                        float nh = _h[k] > cut ? cut : _h[k] < fill ? MathF.Min(fill, _h[k] + 1.5f) : _h[k];   // Aufschüttung höchstens 1,5 m (Hang: höherer Sockel wie im Vorbild; Straßen/Brücken unberührt)
+                        if (nh == _h[k]) continue;
+                        if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
+                        _h[k] = nh;
+                        continue;
+                    }
                     if (_h[k] <= lim) continue;
                     if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
                     _h[k] = lim;

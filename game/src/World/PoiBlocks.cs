@@ -78,6 +78,8 @@ public static class PoiBlocks
     /// <summary>Sprossenfenster mittig (Rahmen 0,375–0,625 wie die Außenwand), Holz; Scheibe als Glas-Teil.</summary>
     public static BShape WindowFrame => (BShape)Blocks.Find("sf_k_m");
     public static BShape WallT => (BShape)Blocks.Find("wv_t_4");
+    /// <summary>Sockel bündig: Block bis 0,625 m (Außenseite der Wand auf Zellmitte) bzw. Ecke in beide Richtungen.</summary>
+    public static BShape PlinthEdge => (BShape)Blocks.Find("q_r8_r8_r5");
     /// <summary>Torsturz: halbe Wand ¼ m mittig, kopfüber (obere Hälfte der Zelle).</summary>
     public static BShape Lintel => (BShape)Blocks.Find("q_r8_r4_m2");
     public static int LintelRot(int r) => (1 << 2) | (r & 3);
@@ -126,6 +128,8 @@ public static class PoiBlocks
         if (b.GarageSide >= 0) Garage(w, b, p, mats, r);
         if (b.Enterable) DoorSteps(w, b, p, mats.wall == BMat.Holz || porch > 0 ? BMat.Holz : mats.found, mats.found, porch);   // Bild-QS R3 P2: Holzstufen an Holzhaus und Veranda
 
+        TrimPlinth(p);
+
         // über dem Keller oder Schacht tragen die feste Kellerdecke bzw. Platte (unzerstörbar, wie bisher)
         if (p.HasShaft)
             foreach (var k in p.Cells.Keys.Where(k => k.y == p.Yg && p.ShaftCells.HasPoint(new Vector2(k.x + 0.5f, k.z + 0.5f))).ToList()) p.Ground.Add(k);
@@ -172,6 +176,29 @@ public static class PoiBlocks
                 for (int y = bottom; y <= p.Yg - 1; y++) Put(p, x, y, z, BShape.Block, inside && y == p.Yg - 1 ? floor : m, 0, Part.Fundament);
                 p.Ground.Add((x, bottom, z));
             }
+    }
+
+    /// <summary>Sockel bündig mit der Fassade (Lord 8.12.: keine umlaufende „Grundplatte“, wie 7 Days): Fundamentblöcke unter Außenwänden
+    /// werden zur freien Seite auf 0,625 m gekürzt (Wand auf Zellmitte, Außenseite bei 0,625 m), Ecken zur z-Seite.
+    /// Wo außen etwas anschließt (Veranda, Stufe, Anbauboden), bleibt der volle Block.</summary>
+    private static void TrimPlinth(Plan p)
+    {
+        var cols = p.Cells.Where(kv => kv.Key.y == p.Yg && kv.Value.Part is Part.Wand or Part.Ecke or Part.Fensterbank).Select(kv => (kv.Key.x, kv.Key.z)).ToHashSet();
+        foreach (var (k, cell) in p.Cells.Where(kv => kv.Value.Part == Part.Fundament && kv.Value.Shape == BShape.Block && kv.Key.y < p.Yg).Select(kv => (kv.Key, kv.Value)).ToList())
+        {
+            if (!cols.Contains((k.x, k.z))) continue;
+            bool Free(int dx, int dz) => !p.Cells.ContainsKey((k.x + dx, k.y, k.z + dz));
+            bool e = Free(1, 0), wv = Free(-1, 0), so = Free(0, 1), no = Free(0, -1);
+            int n = (e ? 1 : 0) + (wv ? 1 : 0) + (so ? 1 : 0) + (no ? 1 : 0);
+            if (n == 1)
+            {
+                // Grundform hält z 0..0,625 (frei nach −z wird gekürzt, wenn gedreht): rot 0 frei +z, 1 frei −x, 2 frei −z, 3 frei +x
+                int rot = so ? 0 : wv ? 1 : no ? 2 : 3;
+                p.Cells[k] = new Cell(PlinthEdge, cell.Mat, rot, Part.Fundament);
+            }
+            else if (n == 2 && (e || wv) && (so || no))
+                p.Cells[k] = new Cell(PlinthEdge, cell.Mat, so ? 0 : 2, Part.Fundament);   // Ecke: Eckform q_r5_r8_r5 gibt es nicht (Duplikat), daher nur zur z-Seite gekürzt
+        }
     }
 
     private static bool IsOpening(Building b, int x, int z, bool door)
