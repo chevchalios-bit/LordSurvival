@@ -47,7 +47,7 @@ public sealed partial class ZombieSim
     public readonly byte[] Sleep = new byte[Capacity];         // 1 = Gebäudeschläfer (Kapitel 09/10a): ruht, hört schlechter, wacht bei Nähe/Lärm/Treffer
     public int Woken;               // aufgewachte Schläfer seit Start (Messung)
     public readonly byte[] BloodMark = new byte[Capacity];   // 1 = Blutmondgegner: kennt die Position des Spielers
-    /// <summary>Ruhemodus in der Blutmondnacht (10g): 0 = normal, 1 = ruht (kein Takt), 2 = in dieser Nacht wach (wird nicht wieder stillgelegt).</summary>
+    /// <summary>Hordennacht (10g): 0 = normal, 1 = abgeschaltet (kein Takt, nicht gezeichnet, nicht treffbar, hört nichts), 2 = reserviert (früher: nah jagend wach, gestrichen nach Master 10g Nachtrag I). Der alte Zustand bleibt erhalten und kehrt um 4 Uhr zurück.</summary>
     public readonly byte[] Rest = new byte[Capacity];
     public int Resting;             // ruhende Figuren im letzten Takt (Messung)
     /// <summary>Vereinfachte KI für Hordenzombies (Lord 8.12.): ab BloodThinkNear m denken sie nur jeden zweiten Takt
@@ -56,8 +56,8 @@ public sealed partial class ZombieSim
     public const float BloodThinkNear = 12f;
     public int BloodFastSteps;      // vereinfachte Takte seit Start (Messung)
     private readonly float[] _gx = new float[Capacity], _gz = new float[Capacity], _gs = new float[Capacity];
-    /// <summary>Ruhende wachen auf, wenn der Spieler so nah kommt (m) oder sie getroffen werden.</summary>
-    public const float RestWakeDist = 3f;
+    /// <summary>In der Hordennacht abgeschaltet (Rest 1): weder simuliert noch gezeichnet, nicht treffbar (10g, Lord 8.12.).</summary>
+    public bool Off(int i) => Rest[i] == 1;
     public readonly byte[] QuestMark = new byte[Capacity];   // 1 = gehört zum aktiven Auftrag   // -1 = an der Oberfläche
     private readonly short[] _bRoom = new short[Capacity];    // zuletzt sicher erkannter Raum (Türdurchgänge sind mehrdeutig)
     public readonly long[] Tile = new long[Capacity];
@@ -87,15 +87,13 @@ public sealed partial class ZombieSim
         return false;
     }
 
-    /// <summary>10g: reguläre Zombies (ohne Blutmondmarke) stilllegen; wer schon jagt und näher als keep ist, bleibt wach (2). Gibt neu Stillgelegte zurück.</summary>
-    public int RestRegulars(float px, float pz, float keep)
+    /// <summary>10g Nachtrag I: alle regulären Zombies (ohne Blutmondmarke) abschalten, ohne Ausnahme, auch nah jagende. Gibt neu Abgeschaltete zurück.</summary>
+    public int RestRegulars()
     {
-        float k2 = keep * keep; int n = 0;
+        int n = 0;
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] == ZState.Free || BloodMark[i] != 0 || Rest[i] != 0) continue;
-            float dx = X[i] - px, dz = Z[i] - pz;
-            if (State[i] == ZState.Chase && dx * dx + dz * dz < k2) { Rest[i] = 2; continue; }
+            if (State[i] == ZState.Free || BloodMark[i] != 0 || Rest[i] == 1) continue;
             Rest[i] = 1; Moving[i] = 0; n++;
         }
         return n;
@@ -199,6 +197,8 @@ public sealed partial class ZombieSim
     public readonly List<DoorHit> DoorHits = new();
     /// <summary>Schläge gegen eigene Bauten (Hindernis-Box, Zombie, Schaden).</summary>
     public readonly List<(int box, int zombie, float dmg)> BuildHits = new();
+    /// <summary>Blockschaden je Schlag nach Vorbild (Lord 8.12.): meleeHandZombie01 DamageBlock 8, Takt 1,25 s zwischen AttackTimeoutDay 1,5 s und Night 1,1 s.</summary>
+    public const float BlockDamage = 8f, BlockHitSec = 1.25f;
     /// <summary>Gehört diese Hindernis-Box zu einem eigenen Bauteil? (von Main gesetzt)</summary>
     public Func<int, bool> IsBuildBox;
     public int Climbs;              // Fensterdurchstiege seit Start (Messung)
@@ -223,13 +223,8 @@ public sealed partial class ZombieSim
             float d2 = dx * dx + dz * dz;
             byte lod = d2 < NearDist * NearDist ? (byte)0 : d2 < MidDist * MidDist ? (byte)1 : (byte)2;
             Lod[i] = lod;
+            if (Rest[i] == 1) { Moving[i] = 0; Resting++; continue; }   // Hordennacht: abgeschaltet (10g)
             if (lod == 0) CountNear++; else if (lod == 1) CountMid++; else CountFar++;
-            if (Rest[i] == 1)
-            {
-                // Ruhemodus (10g): kein Takt, keine Wahrnehmung; nur ganz nah wacht die Figur auf
-                if (lod != 0 || d2 > RestWakeDist * RestWakeDist || !p.Valid) { Moving[i] = 0; Resting++; continue; }
-                Rest[i] = 2;
-            }
             if (State[i] == ZState.Chase) CountChasing++;
             int every = lod == 0 ? 1 : lod == 1 ? 4 : 16;
             if ((_tick + i) % every != 0) continue;
@@ -318,7 +313,7 @@ public sealed partial class ZombieSim
                 if (Timer[i] <= 0 || Arrived(i, 1.5f)) { State[i] = HordeId[i] >= 0 ? ZState.Horde : ZState.Idle; Timer[i] = 6f; HomeX[i] = X[i]; HomeZ[i] = Z[i]; }
                 break;
             case ZState.Chase:
-                speed = Speed[i] * (p.SightRadius < 25f ? 3.6f : 3.0f); // nachts schneller
+                speed = Speed[i] * (p.SightRadius < 25f ? 3.6f * GameRules.ZombieSpeedNight : 3.0f * GameRules.ZombieSpeedDay); // nachts schneller; R-E1 einstellbar
                 if (Timer[i] <= 0)
                 {
                     // Spur verloren: Horde-Mitglieder kehren zum Zug zurück
@@ -448,8 +443,8 @@ public sealed partial class ZombieSim
                 && IsBuildBox != null && IsBuildBox(box) && AttackCd[i] <= 0)
             {
                 // eigene Bauten im Weg: einschlagen (Kapitel 04/10)
-                AttackCd[i] = 1.25f;
-                BuildHits.Add((box, i, 8f + Hp[i] * 0.02f));
+                AttackCd[i] = BlockHitSec;
+                BuildHits.Add((box, i, BlockDamage));
             }
             Y[i] = GroundY(i, Y[i]);
         }
@@ -482,7 +477,7 @@ public sealed partial class ZombieSim
         if (op.Door)
         {
             if (DoorPassable?.Invoke(h) ?? true) { Pass(i, to, leaving ? -1 : h); return true; }
-            if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; DoorHits.Add(new DoorHit(h, i, 8f + Hp[i] * 0.02f)); }
+            if (AttackCd[i] <= 0) { AttackCd[i] = BlockHitSec; DoorHits.Add(new DoorHit(h, i, BlockDamage)); }
             Heading[i] = MathF.Atan2(-op.Out.X * (leaving ? -1 : 1), -op.Out.Y * (leaving ? -1 : 1));
             return false;
         }
@@ -751,7 +746,7 @@ public sealed partial class ZombieSim
         float r2 = (NearDist + 5) * (NearDist + 5);
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] == ZState.Free) continue;
+            if (State[i] == ZState.Free || Rest[i] == 1) continue;
             float dx = X[i] - center.X, dz = Z[i] - center.Z;
             if (dx * dx + dz * dz > r2) continue;
             long k = HKey((int)MathF.Floor(X[i] / HashCell), (int)MathF.Floor(Z[i] / HashCell));
@@ -787,7 +782,7 @@ public sealed partial class ZombieSim
         var f = new Vector2(forward.X, forward.Z).Normalized();
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] == ZState.Free || Lod[i] != 0) continue;
+            if (State[i] == ZState.Free || Lod[i] != 0 || Rest[i] == 1) continue;
             float dx = X[i] - origin.X, dz = Z[i] - origin.Z;
             float d = MathF.Sqrt(dx * dx + dz * dz);
             if (d > bestD || d < 0.01f) continue;
@@ -806,13 +801,43 @@ public sealed partial class ZombieSim
         return best;
     }
 
+    /// <summary>
+    /// Waffen-Rolle W2: Strahl gegen Zombie-Körper (stehende Kapsel, Höhe 1,8 m × Größe, Radius 0,3 m × Größe + pad).
+    /// Liefert die nächste Figur auf dem Strahl bis range oder -1. skip = schon getroffene Figur dieses Schwungs auslassen.
+    /// Bis zu den genauen Trefferkapseln (W3) eine schnelle Näherung, nur für nahe Figuren (Lod 0).
+    /// </summary>
+    public int HitRay(Vector3 o, Vector3 dir, float range, float pad, out float dist, int skip = -1)
+    {
+        int best = -1; dist = range;
+        var d2 = new Vector2(dir.X, dir.Z); float dl2 = d2.LengthSquared();
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] == ZState.Free || Lod[i] != 0 || i == skip) continue;
+            float sc = Scale[i] <= 0 ? 1f : Scale[i];
+            float r = 0.3f * sc + pad;
+            float px = X[i] - o.X, pz = Z[i] - o.Z;
+            if (px * px + pz * pz > (range + r) * (range + r)) continue;
+            // nächster Punkt des Strahls zur senkrechten Achse (in der Ebene)
+            float t = dl2 > 1e-6f ? (px * d2.X + pz * d2.Y) / dl2 : 0f;
+            t = Math.Clamp(t, 0f, range);
+            float cx = o.X + dir.X * t - X[i], cz = o.Z + dir.Z * t - Z[i];
+            if (cx * cx + cz * cz > r * r) continue;
+            float y = o.Y + dir.Y * t;
+            if (y < Y[i] - 0.05f || y > Y[i] + 1.8f * sc + 0.1f) continue;
+            // Eintrittsabstand ungefähr: t minus Eindringtiefe
+            float tin = MathF.Max(0f, t - MathF.Sqrt(MathF.Max(0f, r * r - cx * cx - cz * cz)) / MathF.Max(0.2f, MathF.Sqrt(dl2)));
+            if (tin < dist) { dist = tin; best = i; }
+        }
+        return best;
+    }
+
     /// <summary>Ein Geräusch lockt Zombies im Umkreis an (Kapitel 10, anlockende Aktivitäten).</summary>
     public void Noise(Vector3 at, float radius)
     {
         float r2 = radius * radius;
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] is ZState.Free or ZState.Chase || BunkerId[i] >= 0) continue;
+            if (State[i] is ZState.Free or ZState.Chase || BunkerId[i] >= 0 || Rest[i] == 1) continue;
             float dx = X[i] - at.X, dz = Z[i] - at.Z;
             if (dx * dx + dz * dz > r2) continue;
             if (Sleep[i] != 0) { if (dx * dx + dz * dz > r2 * 0.25f) continue; Sleep[i] = 0; Woken++; }

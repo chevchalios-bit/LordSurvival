@@ -13,7 +13,7 @@ public static partial class TestRunner
     {
         var a = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         var b = new WorldGen(new WorldConfig { Seed = "LORD-16" });
-        var mins = new Dictionary<string, float> { ["stadt"] = 900, ["dorf"] = 600, ["wildnis"] = 400, ["regen"] = 600, ["blutmond"] = 600 };
+        var mins = new Dictionary<string, float> { ["stadt"] = 900, ["dorf"] = 600, ["wildnis"] = 400, ["regen"] = 600, ["blutmond"] = 600, ["durchquerung"] = 1000, ["hordenstart"] = 600 };
         var parts = new List<string>();
         bool ok = true;
         foreach (var (szene, min) in mins)
@@ -56,5 +56,18 @@ public static partial class TestRunner
         Check("Messstrecke: MessFahrt 600 Bilder ohne Belegung, kein Hänger bei Weg ohne Länge",
             belegt == 0 && aufrufe == 600 && bewegt && null0 == null && standAufrufe == 0,
             $"belegt {belegt} B, {aufrufe} Aufrufe, Weg ohne Länge → {(null0 == null ? "abgewiesen" : "ANGENOMMEN")}, Stillstand {standAufrufe} Aufrufe");
+    }
+
+    private static void RucklerGrenzen()
+    {
+        var glatt = new List<double>(); for (int k = 0; k < 3000; k++) glatt.Add(5.0);
+        var ruck = new List<double>(glatt) { [100] = 15.0, [2000] = 40.0 };
+        var a = LordSurvival.Core.FrameStats.Compute(glatt);
+        var b = LordSurvival.Core.FrameStats.Compute(ruck);
+        string t = Main.RucklerText(8 | 128 | 1024);
+        bool ok = a.RucklerFrei && a.Ruckler == 0 && !b.RucklerFrei && b.Ruckler == 2 && b.Freezes == 1 && t == "upload+shader+horde"
+                  && b.ToText().Contains("FREEZE") && a.ToText().Contains("ruckelfrei");
+        Check("Ruckler-Prüfung R: p99,9 ≤ 8,33 ms, kein Bild über 13,99 ms, Freeze ab 33,3 ms; Ursachen-Merkmale", ok,
+            $"{b.RucklerText}; Merkmale {t}");
     }
 }

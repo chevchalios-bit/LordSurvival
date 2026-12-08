@@ -40,7 +40,9 @@ public static class UiStyle
     private static Color Mix(int q) => new Color("27333b").Lerp(QualityFg[q], 0.34f);
 
     private static Font _body, _bodyBold, _cond, _condBold;
-    public static Font Body => _body ??= LoadFont("Barlow-Regular.ttf");
+    // Barlow Regular: „j“ und „(“ ragen links weit in das Leerzeichen, bei 14–15 px wirkt es dann verschluckt
+    // („150(Leistungsgrenze)“, Bild-QS P2 8.12.) → Leerzeichen 1 px breiter.
+    public static Font Body => _body ??= new FontVariation { BaseFont = LoadFont("Barlow-Regular.ttf"), SpacingSpace = 1 };
     public static Font BodyBold => _bodyBold ??= LoadFont("Barlow-SemiBold.ttf");
     public static Font Cond => _cond ??= LoadFont("BarlowCondensed-SemiBold.ttf");
     public static Font CondBold => _condBold ??= LoadFont("BarlowCondensed-Bold.ttf");

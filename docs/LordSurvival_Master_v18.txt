@@ -98,6 +98,14 @@ Vorspann, 13d und 14: Master-Treue. Alle Rollen halten sich an das Masterdokumen
 
 10g: In der Blutmondnacht sind nur Hordenzombies aktiv, alle übrigen sind abgeschaltet. Stufenleiter wie im Vorbild, Ruhemodus, Obergrenze mit Startwert 150 nach Messung L8, vereinfachte Horden-KI (Lord 7.12. und 8.12.2026).
 
+10d und 10e: Keine Nachladeruckler und keine Freezes. Prüfregel R in jedem Messlauf (p99,9 ≤ 8,33 ms, kein Bild über 13,99 ms, keins über 33,3 ms), neue Läufe L9 Durchquerung und L10 Hordenstart, Vorladen beim Weltstart (Lord 8.12.2026).
+
+05 bis 09, 11, 12a und 13d: Undead Legacy ist das allgemeine Vorbild der Spielmechanik. Rangfolge: Lords ausdrücklicher Wunsch, dann Undead Legacy, dann 7 Days, dann das übrige Master (Lord 8.12.2026).
+
+10g, 12 und 13: Alles Mögliche wird einstellbar, als Daten mit Standard aus dem Vorbild. Hordenzombies je Spieler sind eine Option wie im Original (Standard 64, höchstens 150), die Obergrenze AliveMax wird dort angezeigt (Lord 8.12.2026).
+
+04a und 04b: Verbindliches Optik-Zielbild zielbild_01_dorf_abend (projektintern) mit den Zielen Z1 bis Z8, ergänzt die 7-Days-Referenz R1 bis R8. Umsetzung nach dem Grundgerüst (Lord 8.12.2026).
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -440,6 +448,10 @@ Referenzbilder aus fremden Spielen · neu in v18
 
 Sie bleiben projektintern. Sie gehen nicht an Discord, nicht in Abgaben oder Vorschaubilder und werden nicht in Dokumente eingebettet. Verweise erfolgen nur über den Pfad. Kopiert wird nichts, weder Texturen noch Modelle noch Gebäudeformen. Abgeleitet werden nur Licht-, Farb- und Stimmungsziele.
 
+Optik-Zielbild (Lord 8.12.)
+
+Verbindlich ist das Zielbild referenz/optik_ziel/zielbild_01_dorf_abend.jpg (KI-Bild, projektintern). Lord: „Das kommt dem sehr nahe, wie ich mir das vorstelle.“ Ziele Z1 bis Z8: warmes Abendlicht mit kühlen Schatten, Wolkenhimmel, gedeckte Farbpalette, verwittertes Holz, Putz über Ziegel, rissiger Asphalt und ein Ortsbild mit Zäunen, Masten und Autos. Das Zielbild ergänzt die 7-Days-Referenz R1 bis R8. Es gibt Stimmung und Richtung vor, keine Maße oder Formen. Häuser bleiben aus Blöcken, der Maßstab richtet sich nach 04f. Umsetzung nach dem Grundgerüst. Gilt auch für 04b.
+
 04b Licht, Schatten und Atmosphäre
 
 Tageslicht
@@ -502,7 +514,7 @@ Die Tafeln zeigen Aufbau, Maßstab und Stimmung mit vereinfachten Formen. Sie si
 
 Referenzbilder Buchenwald · neu in v18
 
-Sechs Referenzbilder eines dichten Buchenwalds im Fotoscan-Look sind das verbindliche Zielbild für Grafik und Atmosphäre. Sie liegen in den Projektdateien unter lordsurvival/konzeptgrafiken/referenz_lord.
+Sechs Referenzbilder eines dichten Buchenwalds im Fotoscan-Look sind verbindlich für Wald und Vegetation. Gesamtstimmung und Ortsbild richten sich nach dem Optik-Zielbild in 04a (Ober-QS 8.12., damit es keine zwei gleichrangigen Zielbilder gibt). Sie liegen in den Projektdateien unter lordsurvival/konzeptgrafiken/referenz_lord.
 
 Asset-Quellen · neu in v18
 
@@ -994,6 +1006,10 @@ Frame Generation · neu in v18 · später
 
 Frame Generation gibt es nur als zusätzliche Option. Die Pflicht von 143 echten Bildern pro Sekunde nach 10d gilt immer ohne Zwischenbilder und ohne Hochskalierung. Jede Option wird getrennt gemessen und in der Leistungsanzeige ausgewiesen.
 
+Keine Nachladeruckler und Freezes (Lord 8.12.)
+
+Es gibt keine Nachladeruckler und keine Freezes, vor allem nicht in der Hordennacht. Prüfregel R gilt in jedem Messlauf L1 bis L10: p99,9 ≤ 8,33 ms, kein Bild über 13,99 ms (Ruckler, P1) und keins über 33,3 ms (Freeze, P1). Neu sind die Läufe L9 Durchquerung (3,6 km mit Sicherung) und L10 Hordenstart. Beim Weltstart wird vorgeladen: Shader und Pipelines, Zombie-Pool, Texturen und Abschnitte. Kalter und warmer Start werden gemessen. L8 bleibt strenger (längstes Bild ≤ 6,94 ms). Gilt auch für 10d.
+
 10f Trefferreaktionen, Ragdoll, Gore und Blut · neu in v18
 
 Grundsatz
@@ -1079,6 +1095,8 @@ Blutmondgegner geben normale Erfahrung, Sondergegner mehr. Beutebeutel fallen in
 Schwierigkeit
 
 Eigene Einstellungen: Häufigkeit, Fenster, Warnzeit, Gegner je Spieler, Obergrenze, Tempo der Blutmondgegner (gehen bis rennen), Zähigkeit. Voreinstellungen je Schwierigkeitsgrad. Wer stirbt, steigt wieder ein, ohne die Nacht neu zu starten.
+
+Hordenzombies je Spieler sind eine Option in den Welt- und Spieloptionen, wie im Vorbild (Lord 8.12.). Die Leistungsgrenze AliveMax bleibt als Deckel und wird bei der Option angezeigt. Standard 64, Höchstwert 150, Stufen 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128 und 150. Gleichzeitig gilt das Kleinste aus Wellenwert × Spieler, Einstellung × Spieler und AliveMax (150). Der Standard weicht auf Lords Wunsch vom Vorbild ab (Lord 8.12.).
 
 Speichern
 
@@ -1446,6 +1464,10 @@ Probe
 
 Mit Controller und vergrößerter deutscher Oberfläche einen Auftrag teilen, Zutaten prüfen und eine Belohnung wählen. Alle Schritte auch ohne Ton nachvollziehen.
 
+Alles einstellbar (Lord 8.12.)
+
+Spielregeln werden als Einstellungen angeboten, als Welt- und Spieloptionen wie im Vorbild, zum Beispiel Blutmond-Häufigkeit und Gegner je Spieler, Beutemenge, Erfahrung, Schwierigkeit, Tageslänge, Zombie-Tempo und Gegnerzahl. Neue Werte kommen als Daten mit dem Standard aus dem Vorbild und stehen nie fest im Code. Gilt auch für 10g und 13.
+
 12a Oberfläche nach Vorbild Undead Legacy · neu in v18
 
 Grundsatz
@@ -1609,6 +1631,10 @@ Planen, umsetzen, prüfen, integrieren und dokumentieren bilden einen fortlaufen
 Master-Treue (Lord 8.12.)
 
 Alle Rollen halten sich an das Masterdokument. Abweichungen gibt es nur auf ausdrücklichen Wunsch von Lord. Ein solcher Wunsch wird am selben Tag als Nachtrag festgehalten und in dieses Dokument eingetragen. Jede Abgabe nennt im QS_CHECK den Abschnitt „Master-Abgleich“ mit dem Kapitel je Änderung. Ohne diesen Abschnitt ist eine Abgabe ungeprüft. Die Ober-QS gibt nur frei, was einer Stelle dieses Dokuments oder einem Nachtrag entspricht.
+
+Undead Legacy als Vorbild der Spielmechanik (Lord 8.12.)
+
+Rezepte, Beute, Erfahrung, Stufen, Skills und Perks, Bücher und Freischaltung, Händler, Stationen und die sonstige Mechanik orientieren sich ähnlich an Undead Legacy. Die Quelle wird nur gelesen (Lords Mods/UndeadLegacy/Config, ul.subquake.com), Namen, Texte und Grafiken sind eigen. Rangfolge: 1. ausdrücklicher Wunsch von Lord, 2. Undead Legacy, 3. 7 Days (Grundspiel), 4. übrige Festlegungen dieses Dokuments. Steht eine Stelle dieses Dokuments, die nicht auf Lords ausdrücklichem Wunsch beruht, gegen Undead Legacy, gilt Undead Legacy. Der Lieferant meldet den Fall im Master-Abgleich, die Ober-QS trägt die Änderung als Nachtrag ein. Jede Mechanik-Abgabe nennt die Entsprechung in Undead Legacy (Datei und Eintrag) oder „kein UL-Vorbild“. Gilt für 05 bis 09, 11 und 12a.
 
 13e Studiorollen und Abnahme je Rolle · neu in v17
 
