@@ -3,12 +3,16 @@ python stiel_eng.py -- spieler_arme.glb ego_nahkampf.glb aus.glb mitte_r achse_r
 Finger index..pinky: Beugung der Glieder 01 (d1) und 02+03 (d2) um ihre eigene Beugeachse nachgezogen, Gittersuche:
 jede Haut des Fingers >= R+0,3 mm von der Stielachse, Ziel Mittel-/Endglied R+1 mm. Daumen: Glied 03 nachgezogen.
 Links gespiegelt (lokal w,x,-y,-z). Ersetzt die Fingerkanäle in ego_nahkampf_stiel / _stiel_r / _stiel_l."""
-import bpy, sys, json
+import bpy, sys, json, math
 from mathutils import Vector, Quaternion
 a=sys.argv[sys.argv.index('--')+1:]
 ARME, POSE, AUS = a[0], a[1], a[2]
 MI=Vector(map(float,a[3].split(','))); AX=Vector(map(float,a[4].split(','))); R=float(a[5])
-ZIEL=R+0.001; MIN=R+0.0003
+import os
+ELL=[float(x) for x in os.environ['ELL'].split(',')] if os.environ.get('ELL') else [R,R]   # Halbachsen längs Handflächennormale, quer
+NEU=os.environ.get('NEU')   # neuer Clipname statt Ersetzen (z. B. ego_nahkampf_stielflach)
+NO=Vector((-0.67735,0.50558,0.5344))
+ZIEL=0.001; MIN=0.0003
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.context.scene.render.fps=60
 bpy.ops.import_scene.gltf(filepath=ARME)
 A=[o for o in bpy.data.objects if o.type=='ARMATURE'][0]; M=[o for o in bpy.data.objects if o.type=='MESH' and o.find_armature()==A][0]
@@ -32,20 +36,17 @@ def achse(q):
 def messen(bones):
     dg=bpy.context.evaluated_depsgraph_get(); ev=M.evaluated_get(dg).to_mesh()
     Mw=A.matrix_world@A.pose.bones['hand_r'].matrix; m=Mw@MI; ax=(Mw.to_3x3()@AX).normalized(); W=M.matrix_world
+    nn=(Mw.to_3x3()@NO); nn=(nn-ax*nn.dot(ax)).normalized(); bq=ax.cross(nn)
+    def gap(i):
+        p=W@ev.vertices[i].co-m; p=p-ax*p.dot(ax); r=max(p.length,1e-6); c=p.dot(nn)/r; s_=p.dot(bq)/r
+        A_,B_=ELL; return r-A_*B_/math.sqrt((B_*c)**2+(A_*s_)**2)
     out={}
-    for b in bones:
-        r=9
-        for i in grp.get(b,[]):
-            p=W@ev.vertices[i].co-m; r=min(r,(p-ax*p.dot(ax)).length)
-        out[b]=r
-    hand=9
-    for i in grp['hand_r']:
-        p=W@ev.vertices[i].co-m; hand=min(hand,(p-ax*p.dot(ax)).length)
-    out['hand_r']=hand; return out
+    for b in list(bones)+['hand_r']:
+        out[b]=min((gap(i) for i in grp.get(b,[])),default=9)
+    return out
 def setz(b,d):
     q=basis[b]; ax=achse(q); ang=q.to_axis_angle()[1]
     A.pose.bones[b].rotation_quaternion=Quaternion(ax,ang+d)
-import math
 neu={}; bericht={}
 vor=messen([f'{f}_{k}_r' for f in ('thumb','index','middle','ring','pinky') for k in ('01','02','03')])
 for f in ('index','middle','ring','pinky'):
@@ -68,6 +69,7 @@ for d in range(0,41,2):
     if best is None or c<best[0]: best=(c,d,r)
 setz(b,math.radians(best[1])); bericht['thumb']=dict(d3=best[1],mm={k:round(v*1000,1) for k,v in best[2].items()})
 nach=messen(list(vor))
+print('ELL',ELL,'(Werte = Lücke Haut-Griff in mm)')
 print('VORHER', {k:round(v*1000,1) for k,v in vor.items()})
 print('NACHHER', {k:round(v*1000,1) for k,v in nach.items()})
 print('BERICHT', json.dumps(bericht))
@@ -88,11 +90,15 @@ def ersetze(x,bone,q):
         if fc.data_path==f'pose.bones["{bone}"].rotation_quaternion':
             for kp in fc.keyframe_points: kp.co[1]=q[fc.array_index]; kp.handle_left[1]=kp.handle_right[1]=q[fc.array_index]
             fc.update()
-for x in bpy.data.actions:
-    if not x.name.startswith('ego_nahkampf_stiel'): continue
+ziel={}
+for suf in ('','_r','_l'):
+    x=bpy.data.actions['ego_nahkampf_stiel'+suf]
+    if NEU: x=x.copy(); x.name=NEU+suf
+    ziel[suf]=x
+for suf,x in ziel.items():
     for b,q in neu.items():
-        if x.name in ('ego_nahkampf_stiel','ego_nahkampf_stiel_r'): ersetze(x,b,q)
-        if x.name in ('ego_nahkampf_stiel','ego_nahkampf_stiel_l'): ersetze(x,b[:-2]+'_l',Quaternion((q.w,q.x,-q.y,-q.z)))
+        if suf in ('','_r'): ersetze(x,b,q)
+        if suf in ('','_l'): ersetze(x,b[:-2]+'_l',Quaternion((q.w,q.x,-q.y,-q.z)))
 for x in bpy.data.actions: x.use_fake_user=True
 for o in list(bpy.data.objects):
     if o.type=='EMPTY': bpy.data.objects.remove(o)
