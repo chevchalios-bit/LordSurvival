@@ -12,7 +12,9 @@ public enum SettlementType { City, Town, Village, Hamlet, Farm, Hut, ForestHouse
 
 public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
 
-public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation, Police, Prison, Hospital, School, MilitaryBase, BunkerTop }   // ab Police: Großbauten (POI-Bauer 3, ls-gen-3.1, mit Welt-Designer 8.12. abgestimmt)
+public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation,
+    /// <summary>Ab ls-gen-3.1 (Stadtplaner verteilt sie innerorts, Bau-Threads bauen sie aus Blöcken); Reihenfolge wie Stadtplaner-Branch gs9sol, Großbauten außerorts (Welt) danach.</summary>
+    Supermarket, Police, School, Hospital, Prison, MilitaryBase, BunkerTop }
 
 public sealed class Building
 {

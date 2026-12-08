@@ -41,7 +41,7 @@ public static class Grossbau
     {
         var sizes = kind switch
         {
-            BuildingKind.Police => new[] { new Vector2(24, 22), new Vector2(29, 15), new Vector2(26, 22), new Vector2(22, 14), new Vector2(30, 24) },
+            BuildingKind.Police => new[] { new Vector2(24, 22), new Vector2(29, 15), new Vector2(26, 22), new Vector2(22, 14), new Vector2(30, 24), new Vector2(16, 13), new Vector2(20, 16) },
             _ => new[] { new Vector2(20, 16) },
         };
         var size = sizes[nr % sizes.Length];
@@ -293,7 +293,6 @@ public static class Grossbau
                 if (nb.Any(k => c.Innen[s].Contains(k))) continue;
                 var side = alongX ? new[] { (x - 1, z), (x + 1, z) } : new[] { (x, z - 1), (x, z + 1) };
                 if (side.Any(k => c.Ops.TryGetValue((k.Item1, k.Item2, s), out var o) && o != Op.KeinFenster && o != Op.Fenster)) continue;
-                if (side.Any(k => c.Innen[s].Any(q => Math.Abs(q.x - k.Item1) + Math.Abs(q.z - k.Item2) == 1 && !ex.Contains(q)))) continue;
                 int u = alongX ? x : z;
                 if (((u % c.Bau.FensterJe) + c.Bau.FensterJe) % c.Bau.FensterJe != c.Bau.FensterVersatz % c.Bau.FensterJe) continue;
                 c.Ops[(x, z, s)] = Op.Fenster;
@@ -405,7 +404,7 @@ public static class Grossbau
                 {
                     // Wandzelle in der Deckenlage: Platte als Zusatzteil schließt die Fuge zwischen Wand und Decke; außen läuft sie als Geschossgesims um
                     if (wall.Part is PoiBlocks.Part.Wand or PoiBlocks.Part.Ecke or PoiBlocks.Part.Innenwand)
-                        p.Extra.Add(((x, y, z), new PoiBlocks.Cell(BShape.Platte, c.Bau.Decke, SlabRot, PoiBlocks.Part.Decke)));
+                        p.Extra.Add(((x, y, z), new PoiBlocks.Cell(BShape.Platte, c.Aussen[s].Contains((x, z)) ? c.Bau.Attika : c.Bau.Decke, SlabRot, PoiBlocks.Part.Decke)));
                     continue;
                 }
                 if (c.Aussen[s].Contains((x, z))) continue;   // Toröffnung: lichte Höhe 3 m
@@ -735,6 +734,9 @@ public static class Grossbau
     }
 
     /// <summary>Türblätter (1 × 2 Zellen) in Türöffnungen, Doppeltüren zweiflügelig; gut erhalten stehen sie offen (fluchtartig verlassen), zerstört fehlt die Hälfte, Ruine keine.</summary>
+    private static bool Flur(Ctx c, (int x, int z) k, int s)
+        => c.Raeume.Any(q => q.s == s && q.raum.Art is "Flur" or "Treppe" or "Halle" && q.rect.HasPoint(new Vector2(k.x + 0.5f, k.z + 0.5f)));
+
     private static void Tueren(Ctx c)
     {
         var p = c.P;
@@ -748,7 +750,12 @@ public static class Grossbau
             if (!p.Cells.ContainsKey((x, y + 2, z)) || !p.Cells.ContainsKey((x, y - 1, z))) continue;
             if (p.State == PoiState.Zerstoert && r.Chance(0.5)) continue;
             bool wallX = p.Cells.ContainsKey((x - 1, y + 2, z)) && p.Cells.ContainsKey((x + 1, y + 2, z)) || c.Aussen[s].Contains((x - 1, z)) || c.Innen[s].Contains((x - 1, z)) || c.Ops.ContainsKey((x - 1, z, s)) || c.Ops.ContainsKey((x + 1, z, s));
+            // Blatt schlägt nach innen auf (PoiBlocks.Build: outDir zeigt zur Seite, von der aus man eintritt): Außentür nach außen, Innentür zum Flur
+            var n1 = wallX ? (x, z - 1) : (x - 1, z); var n2 = wallX ? (x, z + 1) : (x + 1, z);
             var outDir = wallX ? new Vector2(0, 1) : new Vector2(1, 0);
+            bool f1 = c.Fp[s].Contains(n1), f2 = c.Fp[s].Contains(n2);
+            if (f1 != f2) outDir = f1 ? -outDir : outDir;
+            else if (Flur(c, n1, s) != Flur(c, n2, s)) outDir = Flur(c, n1, s) ? -outDir : outDir;
             p.Leaves.Add((new Vector2(x + 0.5f, z + 0.5f), outDir, y, p.State == PoiState.Intakt || r.Chance(0.3)));
         }
     }
