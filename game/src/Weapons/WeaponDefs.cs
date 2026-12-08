@@ -24,6 +24,8 @@ public sealed class WeaponDef
     public string HalteDatei, HalteJson, HalteClip, SchussClip;
     /// <summary>Viewmodel-Versatz der Arme samt Waffe während des Clips (Kameraraum, m).</summary>
     public Vector3 VmVersatz;
+    /// <summary>Nicken der ganzen Schwungbahn um das Auge (Grad, + = höher): Ausholen weiter aus dem Bild, Durchziehen im Bild.</summary>
+    public float VmNicken;
     /// <summary>Beidhändige Clips: Griffstelle der rechten Hand längs des Stiels ab Marker Hand_R (m, Richtung Kopf).</summary>
     public float ClipGriffR;
     // ---- Schusswaffen (klasse "pistole"/"gewehr") ----
@@ -76,7 +78,7 @@ public static class WeaponDefs
             if (e.TryGetProperty("kick", out var kk) && kk.GetArrayLength() == 2) d.Kick = new Vector2(kk[0].GetSingle(), kk[1].GetSingle());
             if (e.TryGetProperty("schwung_clip", out var sc) && sc.ValueKind == JsonValueKind.String)
             {
-                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.ClipGriffR = Num(e, "clip_griff_r", 0f);
+                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.VmNicken = Num(e, "vm_nicken", 0f); d.ClipGriffR = Num(e, "clip_griff_r", 0f);
                 // Dauer und Trefferzeit kommen 1:1 aus dem Clip
                 if (ClipTiming(d.SchwungClip) is (float du, float tr)) { d.Dauer = du; d.Treffer = tr / du; }
             }

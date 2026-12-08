@@ -18,7 +18,7 @@ public static class WaffenTest
         void Try(string name, Func<(bool, string)> f)
         {
             try { var (ok, d) = f(); res.Add((name, ok, d)); }
-            catch (Exception e) { res.Add((name, false, "Ausnahme: " + e.Message.Replace("|", "/"))); }
+            catch (Exception e) { GD.Print("STACK " + e); res.Add((name, false, "Ausnahme: " + e.Message.Replace("|", "/"))); }
         }
         Try("Waffen: Werte aus waffen.json", DefsTest);
         Try("Waffen: Modelle mit Griffmarkern", ModelTest);
@@ -31,6 +31,7 @@ public static class WaffenTest
         Try("Waffen: Ballistik (Abfall, Streuung, Kadenz)", BallistikTest);
         Try("Waffen: Magazin und Nachladen", NachladenTest);
         Try("Waffen: Makarov in der Hand (Abzugsfinger, Schlitten, Nachladen)", MakarovRigTest);
+        Try("Waffen: Nahkampf Leistung je Bild und Axt im Bild", NahkampfLeistungTest);
         return res;
     }
 
@@ -293,6 +294,50 @@ public static class WaffenTest
             PerfNote = $"Makarov-Rig {usF:0} µs/Bild (Debug-Build ohne Grafik), {bytesF} B/Bild";
             bool ok = holdOn && gap >= 0 && gap < 0.015f && back1 > 0.005f && after1 < 0.001f && locked > 0.025f && mid && !rig.Reloading && afterReload < 0.001f && gap2 < 0.015f && sight >= 0 && sight < 0.005f && gapAim < 0.015f;
             return (ok, $"Haltclip {(holdOn ? "aktiv" : "FEHLT")}, Zeigefinger–Abzug {gap * 1000:0.0} mm (nach Nachladen {gap2 * 1000:0.0} mm), Schlitten Schuss {back1 * 1000:0} mm → {after1 * 1000:0.0} mm, letzter Schuss bleibt offen {locked * 1000:0} mm, Nachladen läuft {mid}, danach Schlitten vorn {afterReload * 1000:0.0} mm, Zielen: Kimme/Korn {sight * 1000:0.0} mm neben der Blickachse, Abzug {gapAim * 1000:0.0} mm; {PerfNote}");
+        }
+        finally { cam.Free(); }
+    }
+
+    internal static string PerfNoteNah = "";
+    /// <summary>Liste P: Kosten der Arme je Bild in Ruhe und im Schwung (Clip 1:1) für Faust/Rohr/Axt/Machete,
+    /// dazu Ober-QS-P1: Axt beim Durchziehen sichtbar (Griff im Sichtkegel), beim Ausholen nicht vor dem Auge.</summary>
+    private static (bool, string) NahkampfLeistungTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "NahTestKamera", Position = new Vector3(0, 1.62f, 0), Fov = 75f };
+        host.AddChild(cam);
+        string id = "faust";
+        var rig = new WeaponRig { ItemProvider = () => id };
+        cam.AddChild(rig);
+        try
+        {
+            void Run(int n) { for (int i = 0; i < n; i++) rig._Process(1f / 60f); }
+            var sb = new System.Text.StringBuilder(); bool ok = true; double maxUs = 0; long maxB = 0;
+            foreach (var w in new[] { "faust", "rohr", "axt", "machete" })
+            {
+                id = w; rig.DebugPhase = null; Run(30);
+                long b0 = GC.GetAllocatedBytesForCurrentThread(); var sw = Stopwatch.StartNew();
+                Run(120);
+                double usR = sw.Elapsed.TotalMilliseconds * 1000.0 / 120; long bR = (GC.GetAllocatedBytesForCurrentThread() - b0) / 120;
+                Run(2); b0 = GC.GetAllocatedBytesForCurrentThread(); sw.Restart();
+                for (int i = 0; i < 120; i++) { rig.DebugPhase = i / 120f; rig._Process(1f / 60f); }
+                double usS = sw.Elapsed.TotalMilliseconds * 1000.0 / 120; long bS = (GC.GetAllocatedBytesForCurrentThread() - b0) / 120;
+                maxUs = Math.Max(maxUs, Math.Max(usR, usS)); maxB = Math.Max(maxB, Math.Max(bR, bS));
+                sb.Append($"{w} Ruhe {usR:0} µs/{bR} B, Schwung {usS:0} µs/{bS} B; ");
+            }
+            // Axt: Griff beim Durchziehen im Bild, beim Ausholen nicht dicht vor dem Auge
+            id = "axt"; rig.DebugPhase = null; Run(10);
+            var d = WeaponDefs.Get("axt"); float tr = d.Treffer;
+            rig.DebugPhase = tr * 0.55f; Run(2); var pA = cam.ToLocal(rig.GripR.GlobalPosition);
+            rig.DebugPhase = MathF.Min(0.9f, tr + 0.2f); Run(2); var pD = cam.ToLocal(rig.GripR.GlobalPosition);
+            float halb = Mathf.DegToRad(cam.Fov * 0.5f);
+            bool durchImBild = pD.Z < 0 && -pD.Y < -pD.Z * MathF.Tan(halb) && pD.Length() < 1.2f;
+            bool ausholFrei = pA.Y > -pA.Z * MathF.Tan(halb) || pA.Z > 0;   // Griff über dem Bildrand oder hinter der Kamera
+            ok = durchImBild && ausholFrei;
+            PerfNoteNah = $"{sb}max {maxUs:0} µs/Bild, {maxB} B/Bild (Debug-Build ohne Grafik)";
+            return (ok, $"Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen Griff {pD} ({(durchImBild ? "im Bild" : "AUS DEM BILD")}); {PerfNoteNah}");
         }
         finally { cam.Free(); }
     }

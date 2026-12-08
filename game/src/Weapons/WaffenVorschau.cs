@@ -85,7 +85,7 @@ public partial class WaffenVorschau : Node3D
             _obs = new Camera3D { Fov = 40f, Near = 0.02f }; AddChild(_obs);
             float n = 0.3f;
             foreach (var id in (OS.GetEnvironment("LS_WAFFEN") is { Length: > 0 } lw ? lw.Split(',') : new[] { "rohr", "machete", "axt" }))
-                foreach (var ph in KeyPhases(WeaponDefs.Get(id)))
+                foreach (var ph in (OS.GetEnvironment("LS_RUHE") == "1" ? new[] { -1f } : Array.Empty<float>()).Concat(KeyPhases(WeaponDefs.Get(id))))
                 {
                     var w = id; var p = ph;
                     At(n, () => { _item = w; _rig.DebugPhase = null; });

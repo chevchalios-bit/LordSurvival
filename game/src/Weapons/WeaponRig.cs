@@ -699,6 +699,10 @@ public partial class WeaponRig : Node3D
     }
 
     private Transform3D _armsRest;
+    // Prüfhilfen der Vorschau (LS_VM "x,y,z", LS_VM_NICK Grad): einmal gelesen, nicht pro Bild
+    private static readonly Vector3? VmTest = OS.GetEnvironment("LS_VM") is { Length: > 0 } lv ? ParseVec(lv) : null;
+    private static readonly float? VmNickTest = OS.GetEnvironment("LS_VM_NICK") is { Length: > 0 } ln ? float.Parse(ln, System.Globalization.CultureInfo.InvariantCulture) : null;
+    private static Vector3 ParseVec(string v) { var q = v.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); return new Vector3(q[0], q[1], q[2]); }
     private Quaternion[] _clipRest = new Quaternion[64];
     private bool _armsRestSet;
 
@@ -729,9 +733,11 @@ public partial class WeaponRig : Node3D
         // Bahn zur Zeit t (lineare Mischung der Bilder)
         float fi = Math.Clamp(t * c.Fps, 0f, c.Bahn.Length - 1); int i0 = (int)fi, i1 = Math.Min(i0 + 1, c.Bahn.Length - 1); float fr = fi - i0;
         var (m0, a0, w0) = c.Bahn[i0]; var (m1, a1, w1) = c.Bahn[i1];
-        var vm = Def.VmVersatz;
-        if (OS.GetEnvironment("LS_VM") is { Length: > 0 } lv) { var q = lv.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); vm = new Vector3(q[0], q[1], q[2]); }
+        var vm = VmTest ?? Def.VmVersatz;
         var bahnF = BahnFrame(m0.Lerp(m1, fr) + vm, a0.Lerp(a1, fr), w0.Lerp(w1, fr) + vm);
+        float nick = VmNickTest ?? Def.VmNicken;
+        var nickB = nick != 0f ? new Basis(Vector3.Right, Mathf.DegToRad(nick)) : Basis.Identity;
+        if (nick != 0f) bahnF = new Transform3D(nickB, Vector3.Zero) * bahnF;
         var gripInHand = GripInHand();
         var rigInv = GlobalTransform.AffineInverse();
         var hand = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
@@ -742,8 +748,8 @@ public partial class WeaponRig : Node3D
         var armsClip = sway * corr * _armsRest;
         // Prüfwerte gegen die Bahn (ohne Feder)
         var handFit = corr * hand; var gripFit = handFit * gripInHand;
-        ClipRestWrist = (handFit.Origin - (w0.Lerp(w1, fr) + vm)).Length();
-        ClipRestAchse = Mathf.RadToDeg(gripFit.Basis.Y.Normalized().AngleTo(a0.Lerp(a1, fr).Normalized()));
+        ClipRestWrist = (handFit.Origin - nickB * (w0.Lerp(w1, fr) + vm)).Length();
+        ClipRestAchse = Mathf.RadToDeg(gripFit.Basis.Y.Normalized().AngleTo(nickB * a0.Lerp(a1, fr).Normalized()));
         var markerInWeapon = _weapon.GlobalTransform.AffineInverse() * _gripR.GlobalTransform;
         // Beidhändig beim Ein-/Ausblenden: Lage der linken Hand an der Waffe im reinen Clip merken
         Transform3D? leftInWeapon = null;
@@ -761,7 +767,7 @@ public partial class WeaponRig : Node3D
             for (int i = 0; i < c.Tracks.Length; i++)
             {
                 var (b, _) = c.Tracks[i];
-                _sk.SetBonePoseRotation(b, rest[i].Slerp(_sk.GetBonePoseRotation(b), w));
+                _sk.SetBonePoseRotation(b, rest[i].Normalized().Slerp(_sk.GetBonePoseRotation(b).Normalized(), w));
             }
             _arms.Transform = _armsRest.InterpolateWith(armsClip, w);
         }
@@ -793,7 +799,7 @@ public partial class WeaponRig : Node3D
         WristR = WristRWunsch = 0f;
         ClipRestWristL = -1f;
         if (c.WristL[i0] is Vector3 l0 && c.WristL[i1] is Vector3 l1)
-            ClipRestWristL = ((rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.L.Hand)).Origin - (l0.Lerp(l1, fr) + vm)).Length();
+            ClipRestWristL = ((rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.L.Hand)).Origin - nickB * (l0.Lerp(l1, fr) + vm)).Length();
     }
 
     /// <summary>Griffrahmen der rechten Hand relativ zum Handknochen (Pose der Waffe, sonst Ruhelage).</summary>
@@ -820,7 +826,7 @@ public partial class WeaponRig : Node3D
         if (i1 < 0 || i2 < 0 || i3 < 0) return;
         var g = _sk.GlobalTransform;
         // Zeigefinger aus dem Stielgriff lösen: Mittel- und Endglied halb gestreckt, Grundglied zielt auf den Abzug
-        for (int k = 0; k < 2; k++) { int b = k == 0 ? i2 : i3; _sk.SetBonePoseRotation(b, _sk.GetBonePoseRotation(b).Slerp(_sk.GetBoneRest(b).Basis.GetRotationQuaternion(), TriggerStreck)); }
+        for (int k = 0; k < 2; k++) { int b = k == 0 ? i2 : i3; _sk.SetBonePoseRotation(b, _sk.GetBonePoseRotation(b).Normalized().Slerp(_sk.GetBoneRest(b).Basis.GetRotationQuaternion().Normalized(), TriggerStreck)); }
         for (int it = 0; it < 2; it++)
         {
             var pad = Pad(g);
