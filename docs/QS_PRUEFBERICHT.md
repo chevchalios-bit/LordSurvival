@@ -58,3 +58,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 21:24 Berlin: Kisten-/Rucksackfenster 8b84973c (qs/kistenfenster/): Cloud Rucksack 0,3 ms (vorher 36), Kiste wieder 0,6–0,9 ms (vorher 40). Weiter gesperrt bis PC-Release (Leistungsprüfer nach 23 Uhr, ≤13,99 ms auch ERSTES Öffnen) + Code-QS-Delta.
 - 8.12. 21:36 Berlin: **ENDFREIGABE Ober-QS Möbel 3c kommode_1 + couchtisch_1** (Asset, noch nicht verbaut): Bild-QS, Maßstab, Bau/Welt R58b frei; Fab-Standardlizenz gratis ok; Liste P 1 DC, Kollision ≤1000 Dreiecke, LOD per Import + Sichtende 40 m (beim Einbau messen). P2 Lack gepflegt, Tisch 0,26 m. Discord 362–363.
 - 8.12. 21:37 Berlin: Discord Möbel 362–363 gesendet. Nächste Nr. 364.
+- 8.12. 21:48 Berlin: **ENDFREIGABE Ober-QS stehlampe_holz** (Bild/Maßstab/Bau-Welt frei, Fab-Standard). schrank_gross GESPERRT (Bau/Welt P1 C-b Deckfläche 1,13 cm > 1 cm; Bild-QS frei, P2 glänzend). Discord 364.
