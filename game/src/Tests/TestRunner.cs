@@ -2236,6 +2236,12 @@ public static partial class TestRunner
             foreach (var r in bb.Export()) bb2.Add(r);
             var s2 = bb2.Recs.FirstOrDefault(r => r.Door == "stalltuer_1x2");
             if (s2 == null || s2.Halves != bb.Recs[stall].Halves || (barn >= 0 && bb2.Swing((60, y0, 59)) != bb.Recs[barn].Open)) problems.Add($"Spielstand: Stalltür {s2?.Halves} statt {bb.Recs[stall].Halves}, Scheunentor-Schwenkbereich");
+            // alter Stand ohne Halves (Feld fehlt → 0): Stalltür lädt zu, andere Tore behalten Open, Halves wird 0
+            var bb3 = new BaseBuilder(w, 989);
+            int os = bb3.Add(new BuildRec { X = 200, Y = y0, Z = 200, Door = "stalltuer_1x2", Mat = BMat.Holz, Open = true, Hp = 0 });
+            int ob = bb3.Add(new BuildRec { X = 210, Y = y0, Z = 200, Door = "scheunentor_4x3", Mat = BMat.Holz, Open = true, Halves = 3, Hp = 0 });
+            if (bb3.Recs[os].Open || bb3.Recs[os].Halves != 0 || !bb3.Recs[ob].Open || bb3.Recs[ob].Halves != 0 || !bb3.Swing((210, y0, 199)))
+                problems.Add("alter Spielstand ohne Halves lädt falsch");
         }
         // alle neuen Blöcke: Kosten, Haltbarkeit, Formenmenü-Liste
         foreach (var k in new[] { "scheunentor_4x3", "scheunentor_5x3", "schiebetor_4x3", "hoftor_3x1", "hoftor_4x1", "stalltuer_1x2" })
