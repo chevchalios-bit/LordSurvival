@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Godot;
 using LordSurvival.Core;
 
 namespace LordSurvival.World;
@@ -19,6 +20,36 @@ public static class Polizeiwache
     /// <summary>Zuletzt gewählte Bauform (Vorschau, Test): 0 L, 1 Halle seitlich, 2 T, 3 nur Haupttrakt.</summary>
     [ThreadStatic] public static int Form;
 
+    /// <summary>Bauform aus dem Bauplatz, unabhängig vom Zufallsstrom des Entwurfs (Generator, Vorschau und Entwurf sehen dieselbe):
+    /// 0 L mit Halle hinten, 1 Halle seitlich, 2 T mit Zellentrakt (3 Geschosse), 3 nur Haupttrakt.</summary>
+    public static (int form, bool hallLeft, int geschosse, int wm, int hw1) Grundform(Building b)
+    {
+        var L = new Grossbau.Lage(b);
+        int W = L.W, D = L.D;
+        var r = new Rng(Rng.Mix((ulong)(long)MathF.Round(b.Center.X * 2) * 0x9E3779B1UL ^ (ulong)(long)MathF.Round(b.Center.Y * 2), 0x9011CE));
+        var forms = new List<int>();
+        if (W >= 20 && D >= Tiefe + 8) forms.Add(0);
+        if (W >= 20 && D >= Tiefe) forms.Add(1);
+        if (W >= 22 && D >= Tiefe + 8) forms.Add(2);
+        int form = forms.Count > 0 ? forms[r.Int(0, forms.Count)] : 3;
+        bool hallLeft = r.Chance(0.5);
+        int hw1 = W >= 26 ? 11 : 7;                            // Halle seitlich: 2 Tore oder 1 Tor
+        int wm = form == 1 ? W - hw1 : W;                      // Haupttrakt i 0..Wm
+        return (form, hallLeft, form == 2 ? 3 : 2, wm, hw1);
+    }
+
+    public static readonly string[] FormName = { "L Halle hinten", "Halle seitlich", "T Zellentrakt", "Haupttrakt" };
+
+    /// <summary>Haupteingang für den Generator (KindOpenings): Doppeltür mittig in der Front, zwei Türzellen.</summary>
+    public static void Oeffnungen(Building b)
+    {
+        var (_, _, _, wm, _) = Grundform(b);
+        var L = new Grossbau.Lage(b);
+        int ic = wm / 2 - 1;
+        b.Openings.Add(new Opening(L.Mitte(ic, 0), L.Aussen, true));
+        b.Openings.Add(new Opening(L.Mitte(ic + 1, 0), L.Aussen, true));
+    }
+
     public static Grossbau.Bau Entwurf(Building b, PoiBlocks.Plan p, Rng r)
     {
         var L = new Grossbau.Lage(p, b.DoorSide);
@@ -28,17 +59,8 @@ public static class Polizeiwache
         int m = r.Int(0, 3);
         bau.Wand = m switch { 0 => BMat.Ziegel, 1 => BMat.Putz, _ => BMat.Beton };
         bau.Attika = m == 0 ? BMat.Ziegel : BMat.Beton;
-        // Bauform nach Bauplatz und Zufall
-        var forms = new List<int>();
-        if (W >= 20 && D >= Tiefe + 8) forms.Add(0);
-        if (W >= 20 && D >= Tiefe) forms.Add(1);
-        if (W >= 22 && D >= Tiefe + 8) forms.Add(2);
-        int form = forms.Count > 0 ? forms[r.Int(0, forms.Count)] : 3;
-        int S = form == 2 ? 3 : 2;
-        bool hallLeft = r.Chance(0.5);
+        var (form, hallLeft, S, Wm, hw1) = Grundform(b);
         Form = form;
-        int hw1 = W >= 26 ? 11 : 7;                            // Halle seitlich: 2 Tore oder 1 Tor
-        int Wm = form == 1 ? W - hw1 : W;                      // Haupttrakt i 0..Wm
         int Dm = Math.Min(Tiefe, D);
         bau.Fluegelrect(0, 0, Wm, Dm, 0, S);
 

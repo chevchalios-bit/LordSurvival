@@ -17,8 +17,10 @@ namespace LordSurvival.World;
 /// </summary>
 public static class Grossbau
 {
-    /// <summary>Anmeldung (Poi/Arten.cs): je Art ein Entwurf über diesen Baukasten.</summary>
+    /// <summary>Anmeldung (Poi/Arten.cs): je Art ein Entwurf über diesen Baukasten, Planung im Generator (Höhe) und Öffnungen (Haupteingang).</summary>
     internal static void Police(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Polizeiwache.Entwurf(b, p, r), r);
+    internal static void PolicePlan(WorldGen w, Settlement s, Building b, Rng r) => b.Height = PoiBlocks.StoreyCells * Polizeiwache.Grundform(b).geschosse;
+    internal static void PoliceOpenings(Building b, Rng r) => Polizeiwache.Oeffnungen(b);
 
     /// <summary>Prüfdaten des letzten Entwurfs (Test, Vorschau): Grundfläche, Außen-/Innenwände je Geschoss, Öffnungen, Treppenpodeste, Räume.</summary>
     public sealed class Info
@@ -46,7 +48,7 @@ public static class Grossbau
         int side = nr % 4;
         if (side is 1 or 3) size = new Vector2(size.Y, size.X);
         var s0 = w.Settlements.OrderBy(s => s.Type == SettlementType.Town ? 0 : 1).ThenBy(s => s.Id).First();
-        var c = new Vector2(MathF.Round(s0.Pos.X) + 0.5f + (nr % 5) * 64, MathF.Round(s0.Pos.Y) + 0.5f + 96);
+        var c = new Vector2(MathF.Round(s0.Pos.X) + 0.5f + (nr % 5) * 64, MathF.Round(s0.Pos.Y) + 0.5f + 96 + (nr / 5) * 41);
         var b = new Building { Kind = kind, Center = c, Size = size, DoorSide = side, Enterable = true, State = state, HouseId = 900000 + nr };
         float hmax = float.MinValue;
         for (float fx = 0; fx <= 1.001f; fx += 0.25f)
@@ -129,6 +131,16 @@ public static class Grossbau
     {
         public readonly int X0, Z0, X1, Z1, Side;
         public Lage(PoiBlocks.Plan p, int side) { X0 = p.X0; Z0 = p.Z0; X1 = p.X1; Z1 = p.Z1; Side = side; }
+        /// <summary>Lage aus dem Bauplatz (wie PoiBlocks.Design: Ecken auf Zellmitten).</summary>
+        public Lage(Building b)
+        {
+            var fp = b.Footprint;
+            X0 = (int)MathF.Round(fp.Position.X - 0.5f); Z0 = (int)MathF.Round(fp.Position.Y - 0.5f);
+            X1 = X0 + (int)MathF.Round(b.Size.X); Z1 = Z0 + (int)MathF.Round(b.Size.Y); Side = b.DoorSide;
+        }
+        /// <summary>Mitte einer Zelle in Weltkoordinaten (x, z).</summary>
+        public Vector2 Mitte(int i, int j) { var c = Zelle(i, j); return new Vector2(c.x + 0.5f, c.z + 0.5f); }
+        public Vector2 Aussen { get { var d = Richtung(0, -1); return new Vector2(d.x, d.z); } }
         public int W => Side is 0 or 2 ? X1 - X0 : Z1 - Z0;
         public int D => Side is 0 or 2 ? Z1 - Z0 : X1 - X0;
         public (int x, int z) Zelle(int i, int j) => Side switch

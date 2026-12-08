@@ -24,7 +24,7 @@ public static partial class TestRunner
         try
         {
             foreach (var kind in new[] { BuildingKind.Police })
-                for (int nr = 0; nr < 8; nr++)
+                for (int nr = 0; nr < 12; nr++)
                     foreach (var st in new[] { PoiState.Intakt, PoiState.Zerstoert, PoiState.Ruine })
                     {
                         var b = Grossbau.Probebau(w, kind, st, nr);

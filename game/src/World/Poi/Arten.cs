@@ -17,5 +17,8 @@ public static partial class PoiBlocks
     static partial void RegisterKinds()
     {
         Kinds[BuildingKind.Police] = Grossbau.Police;   // POI-Bauer 3 (Großbauten)
+        PlanKinds[BuildingKind.Police] = Grossbau.PolicePlan;
+        KindOpenings[BuildingKind.Police] = Grossbau.PoliceOpenings;
+        Variants[BuildingKind.Police] = b => Polizeiwache.FormName[Polizeiwache.Grundform(b).form];
     }
 }
