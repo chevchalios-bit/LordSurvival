@@ -1960,8 +1960,31 @@ public static partial class TestRunner
         foreach (var (m, hp) in world) if (Structure.HpFor(m) != hp) problems.Add($"Welt {m}: {Structure.HpFor(m)} statt {hp}");
         (IKind k, float hp)[] objs = { (IKind.Door, 250), (IKind.Boards, 225), (IKind.Hatch, 750), (IKind.Grate, 2500), (IKind.Shelf, 200), (IKind.SecDoor, 15000) };
         foreach (var (k, hp) in objs) if (InteractWorld.HpFor(k) != hp) problems.Add($"Objekt {k}: {InteractWorld.HpFor(k)} statt {hp}");
-        // Treffer bis zum Bruch wie im Vorbild: Holzblock mit Vorschlaghammer (70) 8 Schläge, Betonblock 72, Zombie (8–14) am Holzblock 36–63
-        int hitsWood = (int)MathF.Ceiling(BaseBuilder.MatHp(BMat.Holz) / 70f), hitsConc = (int)MathF.Ceiling(BaseBuilder.MatHp(BMat.Beton) / 70f);
+        // Zeiten bis zum Bruch wie im Vorbild (Ober-QS 8.12.: ±20 %): Spielzeit = Schläge × Spieltakt, Vorbild = Treffer × 60/APM
+        var times = new List<string>();
+        void Time(string what, float hp, string tool, Harvest.ToolClass c)
+        {
+            float game = MathF.Ceiling(hp / Harvest.BlockDamage(tool, c)) * Harvest.SwingSec;
+            var (vd, apm) = Harvest.VorbildTool(tool);
+            float vor = MathF.Ceiling(hp / (vd * Harvest.VorbildMod(tool, c))) * 60f / apm;
+            times.Add($"{what} {game:0.#}/{vor:0.#} s");
+            if (MathF.Abs(game / vor - 1f) > 0.2f) problems.Add($"{what}: Spiel {game:0.0} s, Vorbild {vor:0.0} s");
+        }
+        Time("Axt Holzblock", BaseBuilder.MatHp(BMat.Holz), "axt", Harvest.ToolClass.Wood);
+        Time("Vorschlaghammer Betonblock", BaseBuilder.MatHp(BMat.Beton), "vorschlaghammer", Harvest.ToolClass.Stone);
+        Time("Spitzhacke Betonblock", BaseBuilder.MatHp(BMat.Beton), "spitzhacke", Harvest.ToolClass.Stone);
+        Time("Hand Holzblock", BaseBuilder.MatHp(BMat.Holz), null, Harvest.ToolClass.Wood);
+        Time("Rohr Ziegelwand", Structure.HpFor(Mat.Brick), "rohr", Harvest.ToolClass.Stone);
+        // Zombie an Holztür (Welt 250, eigene 1.000): Vorbild 8 je Schlag, Takt Tag 1,5 s / Nacht 1,1 s
+        foreach (var (what, hp) in new[] { ("Zombie Haustür", InteractWorld.HpFor(IKind.Door)), ("Zombie Holztür 1×2", BaseBuilder.DoorHp(BuildDoors.Find("tuer_1x2"), BMat.Holz)) })
+        {
+            float hits = MathF.Ceiling(hp / ZombieSim.BlockDamage), game = hits * ZombieSim.BlockHitSec, day = MathF.Ceiling(hp / 8f) * 1.5f, night = MathF.Ceiling(hp / 8f) * 1.1f;
+            times.Add($"{what} {game:0}/{night:0}–{day:0} s");
+            if (game < night * 0.8f || game > day * 1.2f) problems.Add($"{what}: Spiel {game:0} s, Vorbild {night:0}–{day:0} s");
+        }
+        // bestes Werkzeug je Werkstoff wie im Vorbild: Axt für Holz, Spitzhacke für Stein und Metall
+        string Best(Harvest.ToolClass c) => Harvest.BlockTools.OrderByDescending(t => Harvest.BlockDamage(t, c)).First();
+        if (Best(Harvest.ToolClass.Wood) != "axt" || Best(Harvest.ToolClass.Stone) != "spitzhacke" || Best(Harvest.ToolClass.Metal) != "spitzhacke")   // Vorbild: Spitzhacke ohne Metall-Abzug, Vorschlaghammer nur 34 Schläge/min problems.Add($"bestes Werkzeug Holz {Best(Harvest.ToolClass.Wood)}, Stein {Best(Harvest.ToolClass.Stone)}, Metall {Best(Harvest.ToolClass.Metal)}");
         // Umrechnung v3 → v4: Zustandsanteil bleibt
         var d = new SaveData { FormatVersion = 3, Profile = "UL", Seed = "LORD-16" };
         d.Builds.Add(new BuildRec { Shape = BShape.Block, Mat = BMat.Holz, Hp = BaseBuilder.OldMaxHp(BShape.Block, BMat.Holz) * 0.6f });
@@ -1973,8 +1996,8 @@ public static partial class TestRunner
             problems.Add($"Anteile nicht erhalten: {d.Builds[0].Hp:0}/{d.Builds[1].Hp:0}/{d.Builds[2].Hp:0}");
         var d4 = new SaveData { Profile = "UL", Seed = "X" };
         if (SaveSystem.Migrate(d4, out _) is not { Count: 0 } || d4.HpLegacy) problems.Add("neuer Stand wird umgerechnet");
-        Check("Haltbarkeit nach Vorbild (Lord 8.12.): Baustoffe, Öffnungsblöcke, Weltbauteile, Objekte, alte Stände anteilig", problems.Count == 0,
-            problems.Count == 0 ? $"Holz 500 … Stahl 10.000 für alle {Blocks.Count} Formen; Vorschlaghammer: Holzblock {hitsWood}, Betonblock {hitsConc} Schläge; v3 → v4 60 %/100 %/25 % erhalten" : string.Join("; ", problems.Take(8)));
+        Check("Haltbarkeit und Blockschaden nach Vorbild (Lord 8.12.): Baustoffe, Öffnungsblöcke, Weltbauteile, Objekte, Zeiten bis zum Bruch ±20 %, alte Stände anteilig", problems.Count == 0,
+            problems.Count == 0 ? $"Holz 500 … Stahl 10.000 für alle {Blocks.Count} Formen; Spiel/Vorbild: {string.Join(", ", times)}; v3 → v4 60 %/100 %/25 % erhalten" : string.Join("; ", problems.Take(8)));
     }
 
     private static void DoorBlocksTest()
