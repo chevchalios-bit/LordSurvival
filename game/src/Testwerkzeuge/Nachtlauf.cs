@@ -40,6 +40,13 @@ public partial class Main
     private Vector3 _nlLetztePos;
     private float _nlPruefUhr, _nlSchlagPause;
     private static MethodInfo _nlAngriff, _nlAllesNehmen;
+    // Ereignisse je gemessenem Bild (Leistungsprüfer 8.12.: Spalte „ereignis“, Sprünge getrennt ausweisen)
+    private const int NlKisteAuf = 1, NlKisteZu = 2, NlTeleport = 4, NlNachtsprung = 8, NlSicherung = 16;
+    private static readonly string[] NlEreignisNamen = { "kiste_auf", "kiste_zu", "teleport", "nachtsprung", "sicherung" };
+    private int _nlEreignis;
+    private readonly List<byte> _nlEreignisse = new();
+    /// <summary>Bilder bis so lange nach Teleport/Nachtsprung zählen als „Nachladen nach Sprung“, nicht ins p99/p99,9.</summary>
+    private const double NlSprungFensterMs = 500;
 
     private void NachtlaufStart(string[] args)
     {
@@ -94,19 +101,55 @@ public partial class Main
         _nlPhase++;
         if (_nlPhase >= _nlPhasen.Count) { NachtlaufEnde(); return; }
         var (name, spielMin) = _nlPhasen[_nlPhase];
-        if (name.EndsWith("hordennacht")) HordennachtJetzt();
+        bool nacht = name.EndsWith("hordennacht");
+        if (nacht) HordennachtJetzt();
         double sek = spielMin / _clock.GameMinutesPerRealSecond;
         GD.Print($"NACHTLAUF: Phase {name}, {spielMin / 60:0.#} Spielstunden = {sek / 60:0.#} min");
+        _nlEreignisse.Clear(); _nlEreignisse.Capacity = Math.Max(_nlEreignisse.Capacity, SystemBudget.FramesFor(sek));
         StartMeasure(name, sek);
+        if (nacht) _nlEreignis |= NlNachtsprung;
     }
 
-    /// <summary>Aus FinishMeasure (statt Bilder und Beenden): Ergebnis der Phase festhalten, Bericht fortschreiben, nächste Phase.</summary>
-    private void NachtlaufMessungFertig(FrameStats.Summary s, string kopf, string ursachen)
+    /// <summary>Je gemessenem Bild aus ProcessGemessen: Ereignis des Bots (seit dem letzten Bild) festhalten. Keine Belegung (Liste vorab groß).</summary>
+    private void NachtlaufEreignisBild()
+    {
+        int e = _nlEreignis | (_saving ? NlSicherung : 0);
+        _nlEreignisse.Add((byte)e);
+        _nlEreignis = 0;
+    }
+
+    private string NachtlaufEreignisText(int i)
+    {
+        if (i < 0 || i >= _nlEreignisse.Count || _nlEreignisse[i] == 0) return "";
+        int e = _nlEreignisse[i];
+        return string.Join("+", Enumerable.Range(0, NlEreignisNamen.Length).Where(k => (e & (1 << k)) != 0).Select(k => NlEreignisNamen[k]));
+    }
+
+    /// <summary>Aus FinishMeasure (statt Bilder und Beenden): Ergebnis der Phase festhalten, Bericht fortschreiben, nächste Phase.
+    /// Bilder bis 0,5 s nach Teleport/Nachtsprung gehen nicht ins Urteil (Nachladen nach Sprung, getrennt ausgewiesen); Kistenfenster zählen mit.</summary>
+    private void NachtlaufMessungFertig(FrameStats.Summary sAlle, string kopf, string ursachen)
     {
         var c = CultureInfo.GetCultureInfo("de-DE");
+        var gewertet = new List<double>(_measure.Count);
+        int sprungBilder = 0; double sprungMax = 0, rest = 0;
+        for (int i = 0; i < _measure.Count; i++)
+        {
+            if (i < _nlEreignisse.Count && (_nlEreignisse[i] & (NlTeleport | NlNachtsprung)) != 0) rest = NlSprungFensterMs;
+            if (rest > 0) { sprungBilder++; sprungMax = Math.Max(sprungMax, _measure[i]); rest -= _measure[i]; continue; }
+            gewertet.Add(_measure[i]);
+        }
+        var s = FrameStats.Compute(gewertet);
+        string sprung = string.Format(c, "Nachladen nach Sprung: Max {0:0.0} ms ({1} Bilder bis {2:0} ms nach Teleport/Nachtsprung, nicht im Urteil)", sprungMax, sprungBilder, NlSprungFensterMs);
+        // längste Bilder mit Merkmalen und Ereignis dieses und des vorigen Bildes
+        double t0 = 0; var zeit = new double[_measure.Count];
+        for (int i = 0; i < _measure.Count; i++) { t0 += _measure[i]; zeit[i] = t0 / 1000.0; }
+        string laengste = string.Join(", ", Enumerable.Range(0, _measure.Count).OrderByDescending(i => _measure[i]).Take(10).OrderBy(i => i).Select(i =>
+            string.Format(c, "{0:0.00} ms @ {1:0.0} s [{2}] Ereignis {3}/vorher {4}", _measure[i], zeit[i], i < _measureFlags.Count && RucklerText(_measureFlags[i]) is { Length: > 0 } rf ? rf : "ohne",
+                NachtlaufEreignisText(i) is { Length: > 0 } e1 ? e1 : "–", NachtlaufEreignisText(i - 1) is { Length: > 0 } e0 ? e0 : "–")));
+        WriteLog("messlaeufe.txt", $"{_measureName} (gewertet ohne Sprünge): {s.RucklerText}\n{sprung}\nLängste Bilder mit Ereignis: {laengste}\n\n", true);
         _nlErgebnisse.Add(string.Format(c, "| {0} | {1:0.0} | {2:0.0} | {3:0.00} | {4:0.00} | {5:0.0} | {6} | {7} | {8} | {9} |",
             _measureName.Replace("nachtlauf_", ""), s.Seconds / 60, s.AvgFps, s.P99Ms, s.P999Ms, s.MaxMs, s.Ruckler, s.Freezes, s.RucklerFrei ? "ruckelfrei" : (s.Freezes > 0 ? "FREEZE" : "RUCKLER"), ursachen));
-        _nlDetails.Append($"### {_measureName}\n\n{kopf}\n\n```\n{s.ToText()}\n```\n\nLängste Bilder: {LaengsteBilder(_measure, _measureFlags, 10)}\n\n");
+        _nlDetails.Append($"### {_measureName}\n\n{kopf}\n\nGewertet (ohne Nachladen nach Sprung):\n\n```\n{s.ToText()}\n```\n\n{sprung}\n\nAlle Bilder: p99 {sAlle.P99Ms.ToString("0.00", c)} ms, p99,9 {sAlle.P999Ms.ToString("0.00", c)} ms, Max {sAlle.MaxMs.ToString("0.0", c)} ms\n\nLängste Bilder (mit Ereignis dieses/vorigen Bildes): {laengste}\n\n");
         NachtlaufBericht(false);
         NachtlaufNaechstePhase();
     }
@@ -140,6 +183,7 @@ public partial class Main
         int berichte = WacheArten.Values.Sum();
         sb.Append($"- Fehlerberichte: {(berichte == 0 ? "keine" : string.Join(", ", WacheArten.Select(kv => $"{kv.Key} {kv.Value}")))}\n\n");
         sb.Append(string.Format(c, "## Phasen (Prüfregel R: p99,9 ≤ {0:0.00} ms, kein Bild über {1:0.00} ms)\n\n", FrameStats.P999LimitMs, FrameStats.RucklerMs));
+        sb.Append("Gewertet ohne Bilder bis 0,5 s nach Teleport/Nachtsprung (stehen je Phase als „Nachladen nach Sprung“ unten); Kistenfenster zählen mit. CSV mit Spalten haupt_cpu und ereignis unter user://leistung/.\n\n");
         sb.Append("| Phase | min | Ø FPS | p99 ms | p99,9 ms | Max ms | Ruckler | Freezes | R | Ursachen |\n|---|---|---|---|---|---|---|---|---|---|\n");
         foreach (var z in _nlErgebnisse) sb.Append(z).Append('\n');
         if (WacheOrdner.Count > 0) sb.Append("\n## Fehlerberichte (Ordner fehlerberichte/)\n\n").Append(string.Join("\n", WacheOrdner.Select(o => "- " + o))).Append('\n');
@@ -185,7 +229,7 @@ public partial class Main
         {
             // geöffnetes Behälterfenster: einen Moment offen lassen (UI-Pfad mitprüfen), alles nehmen, schließen
             if (--_nlFensterTakte == 30 && _window is UI.Loot.ContainerWindow cw) _nlAllesNehmen?.Invoke(cw, null);
-            if (_nlFensterTakte <= 0) { _nlFensterTakte = -1; if (_window != null) CloseDialog(); }
+            if (_nlFensterTakte <= 0) { _nlFensterTakte = -1; if (_window != null) { CloseDialog(); _nlEreignis |= NlKisteZu; } }
             NlLoslassen();
             return;
         }
@@ -221,7 +265,7 @@ public partial class Main
         {
             NlLoslassen();
             _player.SetLook(MathF.Atan2(-zu.X, -zu.Y), -0.3f);
-            if (!_looted.Contains(ziel)) { _looted.Add(ziel); _nlKisten++; OpenContainerWindow(ziel); _nlFensterTakte = 60; }
+            if (!_looted.Contains(ziel)) { _looted.Add(ziel); _nlKisten++; OpenContainerWindow(ziel); _nlEreignis |= NlKisteAuf; _nlFensterTakte = 60; }
             _nlZiel++; _nlHaengt = 0;
             return;
         }
@@ -243,7 +287,7 @@ public partial class Main
                     _nlFeststecken++;
                     if (_nlFest.Count < 25) _nlFest.Add(string.Format(CultureInfo.InvariantCulture, "{0:0.0}, {1:0.0} (auf dem Weg zur Kiste {2}, {3:0} m entfernt)", p.X, p.Z, ziel, dist));
                     var neu = new Vector3(zp.X, _w.Height(zp.X, zp.Z) + 0.3f, zp.Z);
-                    _player.GlobalPosition = neu; _player.ResetMotion();
+                    _player.GlobalPosition = neu; _player.ResetMotion(); _nlEreignis |= NlTeleport;
                     _nlHaengt = 0; _nlZiel++;
                 }
             }

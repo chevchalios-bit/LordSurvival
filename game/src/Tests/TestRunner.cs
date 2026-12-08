@@ -59,6 +59,7 @@ public static partial class TestRunner
         Run(AenderungsprotokollDa);
         Run(SpielstandSicherungKopie);
         Run(RucklerGrenzen);
+        Run(HauptfadenCpu);
         Run(ZombieCpuBenchmark);
         Run(HitReactionTest);
         Run(HitReactionMix);
