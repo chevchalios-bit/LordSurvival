@@ -22,7 +22,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - GESPERRT: Kisten-/Rucksackfenster (PC-Release 9–14 ms CPU, P1 R); R4d Treppen nach Nachtrag R (POI-Designer, 5ba44a47 in Arbeit, 4 Steilkanten-Häuser); POI-Bauer 2 R1/R2 (S12 steril, Parkplatz); TA-innen-musterhaus (Tapete/Efeu/Flecken); Möbel bett_einzel/nachttisch (Maßstab).
 - Wartet: POI-Bauer 3 R2/#57, #59 Wanduhr, Deko Probe 2 (Fab-Lizenz, Bild-QS), Möbel 3c (Bau/Welt R58 Nachweise), Walddach 2b00231f (Bilder), Stadtbild R3, Ruckler tag1 (Bisect), PC-Messläufe ohne Fremdlast.
 - Neue Regeln heute abend: Nachtrag P + Liste S1–S18 (nicht steril, Innenräume, keine Kopie), Q (Griffe nur vorläufig), R (Treppen bis Boden, nicht abstehend; Schrittmaß nur P2). Rauchtest Pflicht bei Welt/POI.
-- Discord: zuletzt Nr. 367, nächste 368.
+- Discord: zuletzt Nr. 372, nächste 373.
 
 ## Verlauf ab 8.12. 22:00 Berlin (davor: docs/archiv/QS_PRUEFBERICHT_8-12-2100_bis_2200.md, docs/archiv/QS_PRUEFBERICHT_8-12-2000_bis_2100.md, docs/archiv/QS_PRUEFBERICHT_8-12-1900_bis_2000.md, docs/archiv/QS_PRUEFBERICHT_8-12-1740_bis_1900.md, docs/archiv/QS_PRUEFBERICHT_8-12-1500_bis_1740.md, docs/archiv/QS_PRUEFBERICHT_8-12-1000_bis_1500.md)
 
@@ -63,3 +63,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 23:58 Berlin: **ENDFREIGABE Ober-QS Möbel 3d tisch_2 (nur Konsole) + tisch_3 (nur Arbeitstisch)** – Maßstab/Bild/Bau-Welt frei, Fab-Standard. Dunkles Holz 20–34 % Schattenflanke nach Kunststoff-Regel (Kanten lesbar) angenommen. regal_1 wartet Bau/Welt (Fachböden). Discord 368–369 (Versand mit regal_1 gebündelt, falls binnen 1 h).
 - 9.12. 00:18 Berlin: **ENDFREIGABE Ober-QS regal_1** (Bau/Welt R60b, Bild, Maßstab frei; P2 untere Ablage 1,1° echt). regal_3 + schreibtisch_1 GESPERRT (Abstellflächen >1 cm). Entscheidung Ober-QS: Kollisionsbudget bleibt 1.000 Dreiecke, Lösung = flache Deckelebenen. regal_2/tellerregal: Maßstab + Bau/Welt frei, Bild-QS offen. Discord 368–370.
 - 9.12. 00:19 Berlin: **ENDFREIGABE Ober-QS regal_2 + tellerregal** (Bild/Maßstab/Bau-Welt frei; P2 Wandmontage im Musterhausbild nachweisen). regal_3 bleibt gesperrt (Bau/Welt Deckel). Discord 368–372.
+- 9.12. 00:19 Berlin: Discord Möbel 3d 368–372 gesendet. Nächste Nr. 373.
