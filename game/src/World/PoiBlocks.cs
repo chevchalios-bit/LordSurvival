@@ -1190,13 +1190,18 @@ public static partial class PoiBlocks
         // Deko-Anker mit vorhandenem Modell zeichnen (Fahrzeugwracks; Bewuchs folgt vom TA/Welt)
         foreach (var (pos, dir, set) in p.Deko)
         {
+            if (set == "baum_laub")
+            {
+                st.Root.AddChild(new MeshInstance3D { Mesh = TreeModels.Broad((int)(SeedOf(pos) % 997)), Position = pos, Rotation = new Vector3(0, (SeedOf(pos) % 628) / 100f, 0), Name = "Hofbaum" });
+                continue;
+            }
             if (set == "efeu_wand")
             {
                 // TA-Efeumatte (Art.Efeu): Ebene XY, Vorderseite +Z, 4 cm vor der Wand, Unterkante auf dem Boden
-                var ivy = Art.Efeu(new Vector2(2f, 3.2f), 0.8f, true);
+                var ivy = Art.Efeu(new Vector2(2.6f, 4.4f), 1.0f, true);
                 float yaw = MathF.Atan2(dir.X, dir.Y);
                 ivy.Rotation = new Vector3(0, yaw, 0);
-                ivy.Position = pos + new Vector3(dir.X, 0, dir.Y) * 0.04f + new Vector3(0, 1.6f, 0);
+                ivy.Position = pos + new Vector3(dir.X, 0, dir.Y) * 0.04f + new Vector3(0, 2.2f, 0);
                 ivy.Name = "Efeu";
                 st.Root.AddChild(ivy);
                 continue;
@@ -1221,7 +1226,7 @@ public static partial class PoiBlocks
             if (DekoModelle.Place(st.Root, lname, c - new Vector3(0, sz.Y / 2, 0), YawOf(c, sz, lname), SeedOf(c)) != null) continue;
             int lid = st.Box(mat, c, sz, floor, false);
             st.Pieces[lid].Detail = true;
-            st.Pieces[lid].Innen = b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Kleinkram drinnen ab 40 m aus, draußen bis 90 m
+            st.Pieces[lid].Innen = lname != "Zierleiste" && b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Kleinkram drinnen ab 40 m aus, draußen bis 90 m
         }
         // Türblätter eines POIs: ein Bild (MultiMesh), je Tür nur Drehpunkt und Kollision (Leistungsprüfer 8.12.)
         var tuerBild = InteractWorld.NewBatch(st.Root, new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood);

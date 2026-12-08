@@ -66,6 +66,7 @@ internal static class Musterhaus
         var winU = UpperWindows.Select(t => L(t.x, t.z)).ToHashSet();
         OuterWalls(p, Y, BMat.Holz, doors, winG);
         OuterWalls(p, Up, BMat.Holz, new HashSet<(int, int)>(), winU);
+        Trim(p, doors);
 
         // Geschossdecke (Holzbalkendecke), Treppenloch über dem Treppenlauf
         var stairHole = new HashSet<(int, int)> { L(7, 7), L(7, 8), L(7, 9) };
@@ -253,14 +254,14 @@ internal static class Musterhaus
         for (float z = fz1 + 0.2f; z > D + 3.4f; z -= 0.75f)
             Lit(gate + 0.5f + (z % 1.5f < 0.75f ? 0.06f : -0.06f), z, new Vector3(0.55f, 0.05f, 0.5f), "Trittplatte", Mat.Brick);
 
-        // Einfahrt links: Kies, Mülltonnen an der Hauswand, Anker für ein Autowrack
+        // Einfahrt links: Kies, Mülltonnen an der Hauswand
         for (float z = fz1 + 0.4f; z > 1f; z -= 1.0f)
             for (float x = -3f; x < -0.4f; x += 1.0f)
                 if (((int)(z * 7 + x * 3)) % 3 == 0) Lit(x + 0.5f, z, new Vector3(0.9f, 0.015f, 0.9f), "Kies", Mat.Roof);
         Prop(-0.5f, 8.3f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
         Prop(-0.5f, 7.4f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
         Lit(-1.2f, 7.9f, new Vector3(0.5f, 0.45f, 0.45f), "Muellsack", Mat.Carpet);
-        p.Deko.Add((new Vector3(X0 - 1.8f, u.Ground(X0 - 1.8f, Z0 + D + 2.5f), Z0 + D + 2.5f), new Vector2(0, 1), "wrack_pkw"));
+        // Autowrack: Anker folgt, sobald ein verrostetes Modell frei ist (Geländewagen-Modell wirkt neu)
 
         // Garten hinten: Wäscheleine, Holzstapel am Schornstein, Hackklotz, Schuppen in der Ecke, Fass, Reifen
         foreach (float x in new[] { 1.0f, 6.0f }) Prop(x, -6.0f, new Vector3(0.08f, 2.1f, 0.08f), "Waeschepfahl", Mat.Steel);
@@ -287,8 +288,39 @@ internal static class Musterhaus
         // Bewuchs-Anker: Hecke am Sockel vorn, Büsche an den Ecken, Efeu an der Westwand, Moos auf dem Vordach
         foreach (var (x, z, nx, nz) in new[] { (-0.5f, 2f, -1f, 0f), (W + 0.5f, 8f, 1f, 0f), (1f, D + 2.6f, 0f, 1f), (W - 0.5f, -0.6f, 0f, -1f) })
             p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), "busch_sockel"));
+        // Hofbäume (7D-Vorbild: alter Laubbaum vor dem Haus, einer im Garten)
+        p.Deko.Add((new Vector3(X0 + 10.0f, u.Ground(X0 + 10.0f, Z0 + 14.5f), Z0 + 14.5f), new Vector2(0, 1), "baum_laub"));
+        p.Deko.Add((new Vector3(X0 - 2.5f, u.Ground(X0 - 2.5f, Z0 - 4.0f), Z0 - 4.0f), new Vector2(0, 1), "baum_laub"));
         p.Deko.Add((new Vector3(X0 + 0.4f, u.Ground(X0 - 0.3f, Z0 + 2.2f), Z0 + 2.2f), new Vector2(-1, 0), "efeu_wand"));
         p.Deko.Add((new Vector3(X0 + 6.5f, u.Ground(X0 + 6.5f, Z0 - 0.3f), Z0 + 0.4f), new Vector2(0, -1), "efeu_wand"));
+    }
+
+    /// <summary>Weiß gestrichene Zierleisten (7D-Vorbild Holzhaus): Eckbretter, Fenster- und Türbekleidung außen, Fensterbank.</summary>
+    static void Trim(Plan p, HashSet<(int, int)> doors)
+    {
+        const string N = "Zierleiste";
+        float fx0 = p.X0 + 0.4f, fx1 = p.X1 + 0.6f, fz0 = p.Z0 + 0.4f, fz1 = p.Z1 + 0.6f;
+        void Add(Vector3 c, Vector3 s) => p.Litter.Add((c, s, N, Mat.Plaster));
+        // Öffnung auf einer Außenwand: Zelle (x, z), Unterkante y, Höhe h
+        void Casing(int x, int z, float y, float h, bool sill)
+        {
+            bool ez = z == p.Z0 || z == p.Z1;
+            float face = ez ? (z == p.Z0 ? fz0 : fz1) : (x == p.X0 ? fx0 : fx1);
+            float o = (ez ? (z == p.Z0 ? -1 : 1) : (x == p.X0 ? -1 : 1)) * 0.025f;
+            float m = ez ? x + 0.5f : z + 0.5f;
+            Vector3 P(float along, float yy, float off) => ez ? new Vector3(along, yy, face + off) : new Vector3(face + off, yy, along);
+            Vector3 S(float along, float hh, float d) => ez ? new Vector3(along, hh, d) : new Vector3(d, hh, along);
+            Add(P(m, y + h + 0.06f, o), S(1.3f, 0.12f, 0.05f));
+            Add(P(m - 0.57f, y + h / 2, o), S(0.1f, h, 0.05f));
+            Add(P(m + 0.57f, y + h / 2, o), S(0.1f, h, 0.05f));
+            if (sill) Add(P(m, y - 0.03f, o * 2.4f), S(1.3f, 0.06f, 0.12f));
+        }
+        foreach (var ((x, y, z), c) in p.Cells.ToList())
+            if (c.Part == Part.Fenster && (x == p.X0 || x == p.X1 || z == p.Z0 || z == p.Z1)) Casing(x, z, y, 1f, true);
+        foreach (var (x, z) in doors) Casing(x, z, p.Yg, 2f, false);
+        float h0 = p.Yg - 0.1f, h1 = p.Yg + 2 * StoreyCells;
+        foreach (var (cx, cz, ox, oz) in new[] { (fx0, fz0, -1, -1), (fx1, fz0, 1, -1), (fx0, fz1, -1, 1), (fx1, fz1, 1, 1) })
+            Add(new Vector3(cx + ox * 0.04f, (h0 + h1) / 2, cz + oz * 0.04f), new Vector3(0.2f, h1 - h0, 0.2f));
     }
 
     /// <summary>Gartenschuppen 3 × 3 Zellen aus Holz mit Pultdach und offener Tür.</summary>
