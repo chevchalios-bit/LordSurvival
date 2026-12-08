@@ -15,3 +15,6 @@ Ersetzt bzw. ergänzt die genannten Unterabschnitte von 10g (Nachtrag vom 7.12.,
 **10g „Leistungsziel“ (ergänzt):** L8 misst zusätzlich mit N = 120, 250, 400 und 600 Hordenzombies. Die Leiter wird bis zur höchsten gemessenen Zahl angehoben, die 144 FPS hält. Die KI allein trägt mit Ruhemodus etwa 400 (Cloud-Messung PR #31), die Grenze setzt die GPU.
 
 **Probe (ergänzt):** In einer Stadt mit vielen Ortszombies: Mit Nachtbeginn steht die Ortsbevölkerung still, und es entstehen keine neuen regulären Gegner. Ein Treffer oder Nähe unter 3 m weckt. Um 4 Uhr laufen alle weiter, ohne Sprung und ohne doppelte Figuren. Laden während der Nacht erhält ruhende und wache Zustände.
+
+## Änderung 3 (Lord 8.12., Ober-QS 08:30): vereinfachte Horden-KI
+Hordenzombies kennen die Position des Spielers ohne Wahrnehmung (Geräusch, Sicht entfallen). Ab 12 m Abstand planen sie nur jeden zweiten Takt neu und laufen dazwischen zum gemerkten Ziel. Nah am Spieler, in Häusern und auf Treppen gilt immer die volle KI. Pflicht: Das Verhalten bleibt sichtbar gleich (Ankunft, Angriffe, kein Eindringen in Hindernisse > 15 cm, Test BloodSimpleBehaviour), und der Leistungsgewinn wird belegt (PR #34: −27 % KI-Zeit, 0 B je Takt).

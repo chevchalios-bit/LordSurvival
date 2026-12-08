@@ -64,3 +64,6 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 - 08:06 Berlin: main 0c6f941e = Merge 0d5e41f2 + 0339c91e, merge-tree-Baum 73bb4952 gleich → Merge geprüft, ok.
 
 ### 8.12. 08:20 Berlin – PR #33 Neufassung 0dc09e07: Ober-QS frei (P1/P2 behoben, Torgriff gleiche Teilezahl), Maßstab M frei, wartet auf Code-QS. PR #8 Nahkampf 83d028dd: Code frei 138/138; Endfreigabe nach schmaler Grundgerüst-Abnahme (main 0c6f941e einmischen, Liste P, Ich-Sicht-Bild je Gegenstand 4 Phasen). P1 aus runde6_zwischenstand: Axt linke Hand offen (Ruhe), Riss am Handgelenk, Fäuste zerknautscht/verzerrt. Bild-QS-Thread steht auf „fehlgeschlagen“ → Ober-QS prüft Grundgerüst-Bilder selbst.
+
+### 8.12. 08:30 Berlin – PR #34 vereinfachte Horden-KI (8e6640bd): Ober-QS frei, Endfreigabe nach Code-QS
+- Passt zu 10g („kennen die Position jedes Spielers“, kein Durchqueren von Wänden): Schnelltakt nur ≥12 m, lod 0, nicht im Haus/auf Treppe; Test prüft Eindringen je Takt. Leistungsprüfer frei (Liste P), PC-Nachmessung 400/600 nach Merge. Master-Text als Änderung 3 in NACHTRAG_BLUTMOND_2.
