@@ -61,6 +61,7 @@ public static partial class PoiBlocks
         /// <summary>Schutt aus Katalogformen (ru_s_* Schutthaufen, ru_b_* abgeschlagene Blöcke) auf dem Boden, je Zelle höchstens einer.</summary>
         public readonly List<(int x, int z, BShape s, int rot, BMat m)> Rubble = new();
         public readonly List<(Vector3 c, Vector3 s, string name, Mat m)> Props = new();   // Koffer, Zapfsäulen … aus Teilen
+        public readonly List<(Vector3 c, Vector3 s, string name, Mat m)> Litter = new();  // Kleinkram (Papier, Dosen, Bretter …): ohne Kollision und ohne Hindernis
         public readonly List<int> KeepFurniture = new(), KeepCrates = new();
         public bool Door = true;
         /// <summary>Angemeldete Art regelt Zustand und Einrichtung selbst (mehrgeschossig): nach design() entfallen Generator-Möbel/-Kisten
@@ -1031,6 +1032,7 @@ public static partial class PoiBlocks
             st.Pieces[id].Detail = true;
             w.Obstacles.Add(new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)), c.Y - sz.Y / 2, c.Y + sz.Y / 2);
         }
+        foreach (var (c, sz, _, mat) in p.Litter) st.Pieces[st.Box(mat, c, sz, floor, false)].Detail = true;
         // Türblatt (1 × 2 Zellen), Angel an der linken Laibung
         var door = b.Openings.FirstOrDefault(o => o.Door);
         if (b.Enterable && p.Door && door.Door)

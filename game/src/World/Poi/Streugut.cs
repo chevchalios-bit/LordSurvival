@@ -51,7 +51,7 @@ internal static class Streugut
             var q = new Rect2(c - half, half * 2);
             foreach (var o in others) if (o.Size.X > 0 && o.Intersects(q)) return false;
             if (yard.Size.X > 0 && !yard.Encloses(q)) return false;
-            foreach (var (pc, sz, _, _) in p.Props) if (new Rect2(new Vector2(pc.X - sz.X / 2, pc.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)).Grow(0.1f).Intersects(q)) return false;
+            foreach (var (pc, sz, _, _) in p.Props.Concat(p.Litter)) if (new Rect2(new Vector2(pc.X - sz.X / 2, pc.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)).Grow(0.1f).Intersects(q)) return false;
             return true;
         }
         float Ground(Vector2 c, Vector2 half)
@@ -61,7 +61,8 @@ internal static class Streugut
             foreach (var (dx, dz) in new[] { (-1, -1), (1, -1), (-1, 1), (1, 1) }) { s += w.Height(c.X + dx * half.X, c.Y + dz * half.Y); n++; }
             return s / n - 0.02f;   // leicht eingesunken
         }
-        void Put(Vector2 c, float y, Vector3 sz, string name, Mat m) => p.Props.Add((new Vector3(c.X, y + sz.Y / 2, c.Y), sz, name, m));
+        // Fässer und Säcke mit Kollision (Props), Kleinkram ohne (Plan.Litter)
+        void Put(Vector2 c, float y, Vector3 sz, string name, Mat m) => (name is "Fass" or "Sack" ? p.Props : p.Litter).Add((new Vector3(c.X, y + sz.Y / 2, c.Y), sz, name, m));
 
         // draußen: Plätze an den Wänden, 0,6–2,2 m vor der Wand
         var outside = new List<(Vector2 c, (int x, int z) n)>();
@@ -121,7 +122,7 @@ internal static class Streugut
             if (NearOpening(c, 1.6f)) continue;
             var half = new Vector2(0.3f, 0.3f);
             bool along = r.Chance(0.5);
-            if (p.Props.Any(pr => MathF.Abs(pr.c.X - c.X) < pr.s.X / 2 + 0.3f && MathF.Abs(pr.c.Z - c.Y) < pr.s.Z / 2 + 0.3f)) continue;
+            if (p.Props.Concat(p.Litter).Any(pr => MathF.Abs(pr.c.X - c.X) < pr.s.X / 2 + 0.3f && MathF.Abs(pr.c.Z - c.Y) < pr.s.Z / 2 + 0.3f)) continue;
             switch (r.Int(0, farm ? 5 : 4))
             {
                 case 0: Put(c, p.Yg, new Vector3(r.Range(0.2f, 0.32f), 0.004f, r.Range(0.25f, 0.4f)), "Papier", Mat.Plaster); break;

@@ -81,7 +81,7 @@ public static class PoiLaendlichTest
                         if (!o.Door && p.State == PoiState.Intakt && !p.Cells.ContainsKey(c)) problems.Add($"{id}: Fenster ohne Rahmen");
                     }
                     // Streugut (Lord 14:38, W3_ueberwuchert): vorhanden, nie vor Türen/Toren, nicht in Bauteilen
-                    var litter = p.Props.Where(q => q.name is "Fass" or "Blech" or "Eimer" or "Kanister" or "Sack" or "Brett" or "Papier" or "Dose" or "Stroh").ToList();
+                    var litter = p.Props.Concat(p.Litter).Where(q => q.name is "Fass" or "Blech" or "Eimer" or "Kanister" or "Sack" or "Brett" or "Papier" or "Dose" or "Stroh").ToList();
                     litterN += litter.Count; litterB++;
                     if (litter.Count == 0) problems.Add($"{id}: ohne Streugut");
                     foreach (var o in b.Openings.Where(o => o.Door))
