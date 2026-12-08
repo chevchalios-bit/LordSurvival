@@ -171,7 +171,50 @@ public partial class Main : Node3D
     }
 
     /// <summary>Rauchtest ohne Fenster: Welt aufbauen, Pflichttest-Szene simulieren, speichern, neu laden, beenden.</summary>
+    // G-Rauch (Ober-QS 8.12.): Zeilen mit FEHLT, FEHLER, FAIL oder einer Ausnahme zählen als Fehlschlag, Rauchtest endet dann mit Code 1
+    private int _smokeFails;
+    private readonly List<string> _smokeFailLines = new();
+    private static readonly string[] SmokeFailWords = { "FEHLT", "FEHLER", "FAIL", "Exception", "Ausnahme" };
+    /// <summary>Regel G-Rauch: zählt diese Rauchtest-Zeile als Fehlschlag?</summary>
+    public static bool SmokeLineFails(string line) { foreach (var w in SmokeFailWords) if (line.Contains(w, StringComparison.Ordinal)) return true; return false; }
+    private void SmokeLine(string line)
+    {
+        GD.Print(line);
+        if (SmokeLineFails(line)) { _smokeFails++; _smokeFailLines.Add(line); }
+    }
+
     private async void RunSmoke()
+    {
+        _smokeLog = new SmokeLogger(); OS.AddLogger(_smokeLog);   // G-Rauch: auch Ausnahmen aus _Process anderer Knoten zählen
+        try { await RunSmokeInner(); }
+        catch (Exception e)
+        {
+            SmokeLine("RAUCHTEST Ausnahme: " + e.GetType().Name + ": " + e.Message);
+            SmokeEnd();
+        }
+    }
+
+    private SmokeLogger _smokeLog;
+    private void SmokeEnd()
+    {
+        if (_smokeLog != null)
+        {
+            OS.RemoveLogger(_smokeLog);
+            if (_smokeLog.Errors > 0)
+            {
+                _smokeFails += _smokeLog.Errors;
+                _smokeFailLines.Add($"Motor meldete {_smokeLog.Errors} Fehler/Ausnahmen, erste: " + string.Join(" | ", _smokeLog.First));
+            }
+            // Ober-QS 8.12.: fehlende Importdateien zählen nur in der Cloud nicht; auf dem PC (Import vollständig) sind sie ein echter Fehler
+            bool strict = SmokeLogger.StrictEnvironment(OS.GetName(), System.Environment.GetEnvironmentVariable("LS_RAUCH_STRENG"));
+            if (strict && _smokeLog.Environment > 0) { _smokeFails += _smokeLog.Environment; _smokeFailLines.Add($"{_smokeLog.Environment} fehlende Importdateien (streng: {OS.GetName()})"); }
+            GD.Print($"RAUCHTEST Motorfehler: {_smokeLog.Errors}, fehlende Importdateien {_smokeLog.Environment} ({(strict ? "streng, zählt" : "Cloud, zählt nicht")})");
+        }
+        GD.Print(_smokeFails == 0 ? "RAUCHTEST: Ende · alles ok" : $"RAUCHTEST: Ende · {_smokeFails} FEHLSCHLÄGE:\n  " + string.Join("\n  ", _smokeFailLines));
+        GetTree().Quit(_smokeFails == 0 ? 0 : 1);
+    }
+
+    private async Task RunSmokeInner()
     {
         GD.Print("RAUCHTEST: Start");
         StartWorld("LORD-16", null, true);
@@ -191,8 +234,8 @@ public partial class Main : Node3D
             }
             Input.ActionRelease("vor"); Input.ActionRelease("sprinten");
             LordSurvival.Core.AllocProbe.Stop();
-            GD.Print($"RAUCHTEST Belegung beim Laufen ({walk.Elapsed.TotalSeconds:0} s, Spieler {_player.GlobalPosition}):\n" + LordSurvival.Core.AllocProbe.Report());
-            GetTree().Quit(); return;
+            SmokeLine($"RAUCHTEST Belegung beim Laufen ({walk.Elapsed.TotalSeconds:0} s, Spieler {_player.GlobalPosition}):\n" + LordSurvival.Core.AllocProbe.Report());
+            SmokeEnd(); return;
         }
         for (int f = 0; f < 600; f++)
         {
@@ -205,9 +248,9 @@ public partial class Main : Node3D
         }
         Input.ActionRelease("vor");
         var ladder = await SmokeLadder();
-        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "leiter") { GetTree().Quit(); return; }
+        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "leiter") { SmokeEnd(); return; }
         await SmokeVault();
-        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "vault") { GetTree().Quit(); return; }
+        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "vault") { SmokeEnd(); return; }
         await SmokeM2();
         // Blutmond: zur nächsten Nacht springen, Wellen erscheinen, Speichern mitten in der Nacht
         {
@@ -217,9 +260,9 @@ public partial class Main : Node3D
             for (int f = 0; f < 150; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
             int bz = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0);
             _smokeBlood = (_bm.ActiveDay, bz);
-            GD.Print($"RAUCHTEST M5 Blutmond: Tag {_bm.ActiveDay + 1} {_clock.Format()}, Gruppenstufe {_bm.GroupLevel}, Budget {_bm.Budget}, Welle {_bm.Wave}, erzeugt {_bm.Spawned}, aktiv {bz} (höchstens {BloodMoon.MaxAlive(_bm.GroupLevel)}), ruhend {_sim.Resting} (stillgelegt {_bm.Rested}), Himmel rot {_env.BloodTint:0.00}");
+            SmokeLine($"RAUCHTEST M5 Blutmond: Tag {_bm.ActiveDay + 1} {_clock.Format()}, Gruppenstufe {_bm.GroupLevel}, Budget {_bm.Budget}, Welle {_bm.Wave}, erzeugt {_bm.Spawned}, aktiv {bz} (höchstens {BloodMoon.MaxAlive(_bm.GroupLevel)}), ruhend {_sim.Resting} (stillgelegt {_bm.Rested}), Himmel rot {_env.BloodTint:0.00}");
         }
-        GD.Print($"RAUCHTEST: {_sim.Active} Zombies, nah {_sim.CountNear}, Horden {_hordes.Hordes.Count}, Chunks {_terrain.LoadedChunks}, Spieler {_player.GlobalPosition}, Gesundheit {_player.Surv.Health:0}, Sim {_simMs:0.000} ms");
+        SmokeLine($"RAUCHTEST: {_sim.Active} Zombies, nah {_sim.CountNear}, Horden {_hordes.Hordes.Count}, Chunks {_terrain.LoadedChunks}, Spieler {_player.GlobalPosition}, Gesundheit {_player.Surv.Health:0}, Sim {_simMs:0.000} ms");
         _saves.Write(Snapshot(), true);   // Puffer einmal wachsen lassen, dann messen (LP-11)
         long sa0 = GC.GetAllocatedBytesForCurrentThread();
         var snap = Snapshot();
@@ -229,8 +272,8 @@ public partial class Main : Node3D
         long sa2 = GC.GetAllocatedBytesForCurrentThread();
         var file = _saves.Write(snap, true);
         long sa3 = GC.GetAllocatedBytesForCurrentThread();
-        GD.Print("RAUCHTEST: gespeichert " + file);
-        GD.Print($"RAUCHTEST Sicherung (LP-11): Abbild {(sa1 - sa0) / 1024} KB, Schreiben {(sa3 - sa2) / 1024} KB, Datei {new FileInfo(file).Length / 1024} KB, Zombies {snap.Zombies.Count}");
+        SmokeLine("RAUCHTEST: gespeichert " + file);
+        SmokeLine($"RAUCHTEST Sicherung (LP-11): Abbild {(sa1 - sa0) / 1024} KB, Schreiben {(sa3 - sa2) / 1024} KB, Datei {new FileInfo(file).Length / 1024} KB, Zombies {snap.Zombies.Count}");
         var res = _saves.LoadNewest();
         int zBefore = _sim.Active;
         StartWorld(res.Data.Seed, res, false);
@@ -240,16 +283,30 @@ public partial class Main : Node3D
             var diff = _iw.All.Where(i => (savedStates.TryGetValue(i.Id, out var v) ? v : 0) != i.State)
                 .Select(i => $"{i.Kind}#{i.Id} {(savedStates.TryGetValue(i.Id, out var v) ? v : 0)}→{i.State}").ToList();
             _smokeStatesLoaded = _iw.All.Count(i => i.State != 0);
-            GD.Print($"RAUCHTEST Spielstand-Treue: Zustände direkt nach Laden {_smokeStatesLoaded} (gespeichert {savedStates.Count}), Abweichungen {diff.Count}{(diff.Count > 0 ? " FEHLER: " + string.Join(", ", diff.Take(8)) : "")}");
+            SmokeLine($"RAUCHTEST Spielstand-Treue: Zustände direkt nach Laden {_smokeStatesLoaded} (gespeichert {savedStates.Count}), Abweichungen {diff.Count}{(diff.Count > 0 ? " FEHLER: " + string.Join(", ", diff.Take(8)) : "")}");
         }
         for (int f = 0; f < 30; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
-        GD.Print($"RAUCHTEST: geladen, Zombies vorher {zBefore}, nachher {_sim.Active}, Spieler {_player.GlobalPosition}");
-        GD.Print($"RAUCHTEST M4 nach Laden: Stationen {_stations.Count(x => !x.Removed)} (vorher {_smokeStations}), Objekte {_stationIt.Count}, Bauteile {_build.Alive} (vorher {_smokeBuilds})");
-        GD.Print($"RAUCHTEST M2 nach Laden: Zustände {_smokeStatesLoaded} (gespeichert {_smokeStates}, 30 Takte später {_iw.All.Count(i => i.State != 0)}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
-        GD.Print($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done}), Fortschritt {_quests.Progress:0} s");
-        GD.Print($"RAUCHTEST M5 Blutmond nach Laden: Nacht {_bm.ActiveDay} (vorher {_smokeBlood.day}), Blutmondgegner {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0)} (vorher {_smokeBlood.n}), kein Neustart {_bm.Wave >= 1 && _bm.ActiveDay == _smokeBlood.day}");
-        GD.Print("RAUCHTEST: Ende");
-        GetTree().Quit(0);
+        SmokeLine($"RAUCHTEST: geladen, Zombies vorher {zBefore}, nachher {_sim.Active}, Spieler {_player.GlobalPosition}");
+        SmokeLine($"RAUCHTEST M4 nach Laden: Stationen {_stations.Count(x => !x.Removed)} (vorher {_smokeStations}), Objekte {_stationIt.Count}, Bauteile {_build.Alive} (vorher {_smokeBuilds})");
+        SmokeLine($"RAUCHTEST M2 nach Laden: Zustände {_smokeStatesLoaded} (gespeichert {_smokeStates}, 30 Takte später {_iw.All.Count(i => i.State != 0)}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
+        SmokeLine($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done}), Fortschritt {_quests.Progress:0} s");
+        SmokeLine($"RAUCHTEST M5 Blutmond nach Laden: Nacht {_bm.ActiveDay} (vorher {_smokeBlood.day}), Blutmondgegner {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0)} (vorher {_smokeBlood.n}), kein Neustart {_bm.Wave >= 1 && _bm.ActiveDay == _smokeBlood.day}");
+            {
+                // Code-QS 8.12. P2-1/P2-2: Tod wird sofort gesichert (leerer Rucksack, Rucksack in der Welt, Figur tot); Wiedereinstieg mit Schutzzeit
+                _player.Inv.Add("verband", 1); int bp0 = _backpacks.Count;
+                _player.Surv.Health = 0; Die();
+                try { _saveTask?.Wait(8000); } catch (Exception) { }
+                var dd = _saves.LoadNewest()?.Data;
+                bool saved = dd != null && dd.Health <= 0 && (dd.Inventory == null || dd.Inventory.Count == 0) && dd.Backpacks.Count == bp0 + 1;
+                // P2-2: Todesstand laden → Wiedereinstieg über den echten Ladeweg (CallDeferred Respawn)
+                var dres = _saves.LoadNewest();
+                StartWorld(dres.Data.Seed, dres, false);
+                while (_busy || !_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                for (int f = 0; f < 5; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                bool back = !_player.Surv.Dead && _player.Surv.Health >= 60 && _player.Surv.Protect > 0 && !DeathOpen;
+                SmokeLine($"RAUCHTEST Tod: sofort gesichert {saved} (HP {dd?.Health:0}, Rucksäcke {dd?.Backpacks.Count} vorher {bp0}), Wiedereinstieg {back}{(saved && back ? "" : " FEHLER")}");
+            }
+        SmokeEnd();
     }
 
     private int _smokeStatesLoaded;
@@ -1105,7 +1162,7 @@ public partial class Main : Node3D
             }
             res.Add($"{kind} (Bunker {bk.Id}): {(down ? "unten angekommen" : "NICHT unten")}, auf Leiter {on}, kleinster Abstand Schachtmitte {minD:0.0} m, über Schachtmitte {midHit}, Höhe {_player.GlobalPosition.Y - bk.FloorY:0.0} m");
         }
-        foreach (var l in res) GD.Print("RAUCHTEST Leiter " + l);
+        foreach (var l in res) SmokeLine("RAUCHTEST Leiter " + l);
         if (res.Any(l => !l.Contains("unten angekommen"))) GD.PrintErr("RAUCHTEST FEHLER Leiter: Einstieg von oben scheitert (B41-1)");
         return res;
     }
@@ -1131,7 +1188,7 @@ public partial class Main : Node3D
                 feet = new Vector3(cell.x + 0.5f, 0, cell.z + 0.5f + (sprint ? 6f : 2.5f));   // Gehen (2,2 m/s) erreicht den Block in 2 s nur aus 2,5 m feet.Y = _w.Height(feet.X, feet.Z) + 0.1f;
                 found = true;
             }
-            if (!found) { GD.Print($"RAUCHTEST Bewegung: kein Platz für Block {want:0.00} m"); continue; }
+            if (!found) { SmokeLine($"RAUCHTEST Bewegung: kein Platz für Block {want:0.00} m"); continue; }
             await Teleport(feet, 0, 0);
             for (int i = 0; i < 60 && !_player.IsOnFloor(); i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);   // Code-QS: erst landen, dann Ausgangshöhe messen
             float y0 = _player.GlobalPosition.Y, yMax = y0; bool climbed = false;
@@ -1139,10 +1196,10 @@ public partial class Main : Node3D
             for (int i = 0; i < (sprint ? 240 : 360); i++) { await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); yMax = MathF.Max(yMax, _player.GlobalPosition.Y); climbed |= _player.Climbing; }
             Input.ActionRelease("vor"); Input.ActionRelease("sprinten");
             bool ok = climbed && yMax - y0 >= want * 0.7f;   // Code-QS 0.41: Kletterbewegung UND tatsächlich oben
-            GD.Print($"RAUCHTEST Bewegung: {(sprint ? "Sprint" : "Gehen")} gegen Block {want:0.00} m hoch → überwunden {ok} (Kletterbewegung {climbed}, Höhe +{yMax - y0:0.00} m){(ok ? "" : " FEHLER")}");
+            SmokeLine($"RAUCHTEST Bewegung: {(sprint ? "Sprint" : "Gehen")} gegen Block {want:0.00} m hoch → überwunden {ok} (Kletterbewegung {climbed}, Höhe +{yMax - y0:0.00} m){(ok ? "" : " FEHLER")}");
         }
         Player.MeasureLedge = false;
-        GD.Print($"RAUCHTEST Kantenprüfung (B41-3): {Player.LedgeCalls} Aufrufe, {Player.LedgeAllocBytes} B belegt{(Player.LedgeCalls > 0 && Player.LedgeAllocBytes <= 0 ? "" : " FEHLER")}");
+        SmokeLine($"RAUCHTEST Kantenprüfung (B41-3): {Player.LedgeCalls} Aufrufe, {Player.LedgeAllocBytes} B belegt{(Player.LedgeCalls > 0 && Player.LedgeAllocBytes <= 0 ? "" : " FEHLER")}");
         // Code-QS 0.41 / Maßstab M-01: geduckt unter einem 1-m-Spalt durch, Aufstehen unter der Decke verweigert
         {
             _player.Inv.Add("bau_holz_block", 6);
@@ -1175,9 +1232,9 @@ public partial class Main : Node3D
                 for (int i = 0; i < 720; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);   // 6 s: Ducken 1,3 m/s (R-S1) braucht für 3,9 m ≈ 3 s
                 Input.ActionRelease("vor"); Input.ActionRelease("ducken");
                 bool through = _player.GlobalPosition.Z < c0.z - 0.4f;
-                GD.Print($"RAUCHTEST Bewegung: geduckt unter Spalt {gapTop:0.00} m → durch {through}, Aufstehen unter Decke verweigert {stillCrouch}{(through && stillCrouch ? "" : " FEHLER")}");
+                SmokeLine($"RAUCHTEST Bewegung: geduckt unter Spalt {gapTop:0.00} m → durch {through}, Aufstehen unter Decke verweigert {stillCrouch}{(through && stillCrouch ? "" : " FEHLER")}");
             }
-            if (!done) GD.Print("RAUCHTEST Bewegung: kein ebener Platz für den Spalt-Test");
+            if (!done) SmokeLine("RAUCHTEST Bewegung: kein ebener Platz für den Spalt-Test");
         }
     }
 
@@ -1188,7 +1245,7 @@ public partial class Main : Node3D
         var carpet = _iw.All.First(i => i.Bunker == bk.Id && i.Kind == IKind.Carpet);
         var hatch = _iw.All.First(i => i.Bunker == bk.Id && i.Kind == IKind.Hatch);
         Interact(carpet); Interact(hatch);
-        GD.Print($"RAUCHTEST M2: Bunker {bk.Id} Stufe {bk.Tier}, Teppich {carpet.State}, Luke {hatch.State}, entdeckt {_bunkersFound.Contains(bk.Id)}");
+        SmokeLine($"RAUCHTEST M2: Bunker {bk.Id} Stufe {bk.Tier}, Teppich {carpet.State}, Luke {hatch.State}, entdeckt {_bunkersFound.Contains(bk.Id)}");
         // b) im Raum stehen: Boden trägt, keine Rettung an die Oberfläche
         var r0 = bk.WorldRect(bk.Rooms[0]);
         var inRoom = new Vector3(r0.GetCenter().X, bk.FloorY + 0.3f, r0.GetCenter().Y);
@@ -1196,7 +1253,7 @@ public partial class Main : Node3D
         await Teleport(inRoom);
         await Frames(90);
         float yRoom = _player.GlobalPosition.Y;
-        GD.Print($"RAUCHTEST M2: im Bunker Y {yRoom:0.00} (Boden {bk.FloorY:0.00}), im Bunker erkannt {_w.BunkerAt(_player.GlobalPosition) != null}, geschützt {_player.InCavity(_player.GlobalPosition)}");
+        SmokeLine($"RAUCHTEST M2: im Bunker Y {yRoom:0.00} (Boden {bk.FloorY:0.00}), im Bunker erkannt {_w.BunkerAt(_player.GlobalPosition) != null}, geschützt {_player.InCavity(_player.GlobalPosition)}");
         // c) Leiter hoch
         await Teleport(new Vector3(bk.Shaft.X, bk.FloorY + 0.1f, bk.Shaft.Y + 0.1f), MathF.PI, 0.2f);
         Input.ActionPress("vor");
@@ -1204,7 +1261,7 @@ public partial class Main : Node3D
         for (int f = 0; f < 480; f++) { await Frames(1); maxY = MathF.Max(maxY, _player.GlobalPosition.Y); }
         Input.ActionRelease("vor");
         await Frames(30);
-        GD.Print($"RAUCHTEST M2: Leiter von {bk.FloorY:0.0} bis {maxY:0.0} (Hausboden {bk.TopY:0.0}), jetzt {_player.GlobalPosition.Y:0.0}, auf Leiter {_player.OnLadder}");
+        SmokeLine($"RAUCHTEST M2: Leiter von {bk.FloorY:0.0} bis {maxY:0.0} (Hausboden {bk.TopY:0.0}), jetzt {_player.GlobalPosition.Y:0.0}, auf Leiter {_player.OnLadder}");
         // c2) Leiter runter: ersetzt durch SmokeLadder (Boards/Carpet/Cellar von oben, B41-1)
 
         // d) Wand einschlagen, dann Decke ohne Träger
@@ -1236,7 +1293,7 @@ public partial class Main : Node3D
                 collapsed += st.Kill(pc.Id);
         st.RequestRebuild();
         await Frames(20);
-        GD.Print($"RAUCHTEST M2: Wand nach {hits} Schlägen {(wall.Alive ? "steht" : "zerstört")}, danach Einsturz {collapsed} Teile, Ort jetzt {st.Pieces.Count(pc => !pc.Alive)} zerstört, Neuaufbau läuft {st.Busy}");
+        SmokeLine($"RAUCHTEST M2: Wand nach {hits} Schlägen {(wall.Alive ? "steht" : "zerstört")}, danach Einsturz {collapsed} Teile, Ort jetzt {st.Pieces.Count(pc => !pc.Alive)} zerstört, Neuaufbau läuft {st.Busy}");
 
         // e) Graben
         // freie, flache Stelle ohne Straße, Gebäude und Bäume in Schlagrichtung suchen
@@ -1259,7 +1316,7 @@ public partial class Main : Node3D
             await Frames(3);
         }
         await Frames(60);
-        GD.Print($"RAUCHTEST M2: Grabungen {_w.Edits.Count}, Spieler Y {_player.GlobalPosition.Y:0.00}, Boden {_w.Height(_player.GlobalPosition.X, _player.GlobalPosition.Z):0.00}");
+        SmokeLine($"RAUCHTEST M2: Grabungen {_w.Edits.Count}, Spieler Y {_player.GlobalPosition.Y:0.00}, Boden {_w.Height(_player.GlobalPosition.X, _player.GlobalPosition.Z):0.00}");
 
         // f) Strom in Stufe 3
         var b3 = _w.Bunkers.FirstOrDefault(b => b.LockedRoom >= 0);
@@ -1271,7 +1328,7 @@ public partial class Main : Node3D
             Interact(sw); int sw0 = sw.State;
             _player.Inv.Add("sicherung", 1);
             Interact(sw); Interact(sd);
-            GD.Print($"RAUCHTEST M2: Stufe 3 Tür ohne Strom {sd0}, Schalter ohne Sicherung {sw0}, mit Sicherung {sw.State}, Strom {_iw.Powered.Contains(b3.Id)}, Tür {sd.State}, Lichter {(_iw.BunkerLights.TryGetValue(b3.Id, out var l) ? l.Count(x => x.Visible) : 0)}");
+            SmokeLine($"RAUCHTEST M2: Stufe 3 Tür ohne Strom {sd0}, Schalter ohne Sicherung {sw0}, mit Sicherung {sw.State}, Strom {_iw.Powered.Contains(b3.Id)}, Tür {sd.State}, Lichter {(_iw.BunkerLights.TryGetValue(b3.Id, out var l) ? l.Count(x => x.Visible) : 0)}");
         }
         // g) Stollenmund: Tür auf, in den Block, Leiter runter
         var bp = _w.Bunkers.FirstOrDefault(b => b.Entrance == BunkerEntrance.Portal);
@@ -1285,7 +1342,7 @@ public partial class Main : Node3D
             await Frames(400);
             Input.ActionRelease("vor");
             await Frames(30);
-            GD.Print($"RAUCHTEST M2: Stollen {bp.Id} Stufe {bp.Tier}, Tür {pd.State}, Spieler Y {_player.GlobalPosition.Y:0.0} (Boden Anlage {bp.FloorY:0.0}, Block {bp.TopY:0.0}), im Bunker {_w.BunkerAt(_player.GlobalPosition) != null}");
+            SmokeLine($"RAUCHTEST M2: Stollen {bp.Id} Stufe {bp.Tier}, Tür {pd.State}, Spieler Y {_player.GlobalPosition.Y:0.0} (Boden Anlage {bp.FloorY:0.0}, Block {bp.TopY:0.0}), im Bunker {_w.BunkerAt(_player.GlobalPosition) != null}");
         }
         // g2) Tiefenkomplex (Stufe 5): über den inneren Leiterschacht eine Ebene tiefer
         var deep = _w.Bunkers.Where(b => b.Tier == 5 && b.Entrance == BunkerEntrance.Inner).OrderByDescending(b => b.Level).FirstOrDefault();
@@ -1299,7 +1356,7 @@ public partial class Main : Node3D
             Input.ActionRelease("vor");
             await Frames(30);
             var here = _w.BunkerAt(_player.GlobalPosition);
-            GD.Print($"RAUCHTEST M2: Tiefenkomplex {deep.Complex}, von Ebene {up.Level + 1} ({up.FloorY:0.0}) nach {deep.TierName} ({deep.FloorY:0.0}): Spieler Y {_player.GlobalPosition.Y:0.0}, erkannt {(here == null ? "nein" : here.TierName)}, Leiter oben {ladder}");
+            SmokeLine($"RAUCHTEST M2: Tiefenkomplex {deep.Complex}, von Ebene {up.Level + 1} ({up.FloorY:0.0}) nach {deep.TierName} ({deep.FloorY:0.0}): Spieler Y {_player.GlobalPosition.Y:0.0}, erkannt {(here == null ? "nein" : here.TierName)}, Leiter oben {ladder}");
         }
         // g4) Obergeschoss (M2-20b): im zweigeschossigen Haus die Treppe hinauf
         var two = _w.Houses.Where(h => h.Stair != null).OrderBy(h => h.Center.Length()).FirstOrDefault();
@@ -1315,7 +1372,7 @@ public partial class Main : Node3D
             Input.ActionRelease("vor");
             await Frames(30);
             float yUp = _player.GlobalPosition.Y;
-            GD.Print($"RAUCHTEST M2: Obergeschoss Haus {two.HouseId}, Treppe {sr.Run:0.0} m, Spieler Y {yUp:0.00} (Erdgeschoss {two.GroundY:0.00}, oben {two.UpperY:0.00}), oben angekommen {yUp > two.UpperY - 0.3f}, im Haus {_w.HouseAt(_player.GlobalPosition.X, _player.GlobalPosition.Y, _player.GlobalPosition.Z) == two.HouseId}");
+            SmokeLine($"RAUCHTEST M2: Obergeschoss Haus {two.HouseId}, Treppe {sr.Run:0.0} m, Spieler Y {yUp:0.00} (Erdgeschoss {two.GroundY:0.00}, oben {two.UpperY:0.00}), oben angekommen {yUp > two.UpperY - 0.3f}, im Haus {_w.HouseAt(_player.GlobalPosition.X, _player.GlobalPosition.Y, _player.GlobalPosition.Z) == two.HouseId}");
         }
         // g3) Autobahnbrücke: auf der Autobahn über die Platte gehen
         if (_w.Bridges.Count > 0)
@@ -1334,7 +1391,7 @@ public partial class Main : Node3D
                 if (along > br.Length / 2 + 4f) break;
             }
             Input.ActionRelease("vor");
-            GD.Print($"RAUCHTEST M2: Brücke 0 von {_w.Bridges.Count}, Autobahn {br.DeckY:0.0} über {br.Under?.Name} {br.UnderY:0.0}, Spieler auf der Platte Y {minY:0.0}–{maxBY:0.0}, Mitte erreicht {mid}");
+            SmokeLine($"RAUCHTEST M2: Brücke 0 von {_w.Bridges.Count}, Autobahn {br.DeckY:0.0} über {br.Under?.Name} {br.UnderY:0.0}, Spieler auf der Platte Y {minY:0.0}–{maxBY:0.0}, Mitte erreicht {mid}");
         }
         // h) Auftrag: Aushang lesen, Bergung annehmen, Gut holen, abgeben, Belohnung wählen; zweiten Auftrag offen lassen
         var qb = _w.Quests.FirstOrDefault(q => q.Type == QuestType.Bergen);
@@ -1344,7 +1401,7 @@ public partial class Main : Node3D
             Interact(board);
             bool dlg = _window is UI.Quests.QuestWindow;
             var qv = ViewOf(qb, 0);
-            GD.Print($"RAUCHTEST UI: Auftragsfenster {dlg}, Angebot {qv.Title} Stufe {qv.Tier} {qv.Kind}, Ziele {qv.Goals.Count}, Belohnungen {qv.Rewards.Count}, {qv.Meters:0} m {qv.Dir}");
+            SmokeLine($"RAUCHTEST UI: Auftragsfenster {dlg}, Angebot {qv.Title} Stufe {qv.Tier} {qv.Kind}, Ziele {qv.Goals.Count}, Belohnungen {qv.Rewards.Count}, {qv.Meters:0} m {qv.Dir}");
             AcceptQuest(qb);
             var cargo = _iw.All.First(i => i.Kind == IKind.Cargo && i.Tag == qb.Id);
             await Teleport(cargo.Pivot.GlobalPosition + new Vector3(0, 0.3f, 1.2f));
@@ -1359,7 +1416,7 @@ public partial class Main : Node3D
             var q2 = _w.Quests.First(q => q.Settlement != qb.Settlement && _quests.IsOpen(q));
             AcceptQuest(q2);
             UpdateQuest(_player.GlobalPosition);
-            GD.Print($"RAUCHTEST M2: Auftrag {qb.Id} ({qb.Type}) Aushang offen {dlg}, Gut {cargo.State}, Stufe nach Aufnahme {stage}, erledigt {_quests.Done.Contains(qb.Id)}, Last {before:0.0} → {after:0.0} kg (Gut ab, Belohnung dazu), Gut abgegeben {_player.Inv.Count("auftragsgut") == 0}, zweiter Auftrag {q2.Id} ({q2.Type}) aktiv {_quests.Active == q2.Id}, Dialog zu {!_hud.Dialog.Visible && _window == null}");
+            SmokeLine($"RAUCHTEST M2: Auftrag {qb.Id} ({qb.Type}) Aushang offen {dlg}, Gut {cargo.State}, Stufe nach Aufnahme {stage}, erledigt {_quests.Done.Contains(qb.Id)}, Last {before:0.0} → {after:0.0} kg (Gut ab, Belohnung dazu), Gut abgegeben {_player.Inv.Count("auftragsgut") == 0}, zweiter Auftrag {q2.Id} ({q2.Type}) aktiv {_quests.Active == q2.Id}, Dialog zu {!_hud.Dialog.Visible && _window == null}");
             // h2) Handelsposten: Theke vorhanden, Dialog öffnet tagsüber, Kauf mit Marken, nachts geschlossen
             if (_w.Traders.Count > 0)
             {
@@ -1378,7 +1435,7 @@ public partial class Main : Node3D
                 _clock.GameMinutes = Math.Floor(_clock.GameMinutes / 1440) * 1440 + 22 * 60;
                 bool closed = !Trade.IsOpen(_clock.GameMinutes);
                 _clock.GameMinutes = keepMin;
-                GD.Print($"RAUCHTEST M5: {tr.Name} in {tr.Place}, Theke {desk != null}, Dialog {tdlg}, Kauf {cheap} {(err ?? "ok")}, Marken {m0 + 200} → {_player.Inv.Count(Trade.Currency)}, nachts geschlossen {closed}");
+                SmokeLine($"RAUCHTEST M5: {tr.Name} in {tr.Place}, Theke {desk != null}, Dialog {tdlg}, Kauf {cheap} {(err ?? "ok")}, Marken {m0 + 200} → {_player.Inv.Count(Trade.Currency)}, nachts geschlossen {closed}");
                 // h3) Händlervermittlung: Auftrag beim Händler annehmen, abgeben, Ruf steigt
                 var tq = _w.Quests.FirstOrDefault(q => q.Trader == tr.Id && q.Type == QuestType.Raeumen && q.MinRepLevel == 0 && _quests.IsOpen(q));
                 if (tq != null)
@@ -1395,7 +1452,7 @@ public partial class Main : Node3D
                     int rep0 = _traders[tr.Id].Rep, mk0 = _player.Inv.Count(Trade.Currency);
                     OpenTraderQuests(tr.Id);
                     CompleteQuest(tq, tq.Rewards[0]);
-                    GD.Print($"RAUCHTEST M5: Händlerauftrag {tq.Id} Stufe {tq.Tier} Dialog {qdlg}, angenommen {acc}, erledigt {_quests.Done.Contains(tq.Id)}, Ruf {rep0} → {_traders[tr.Id].Rep}, Marken {mk0} → {_player.Inv.Count(Trade.Currency)}");
+                    SmokeLine($"RAUCHTEST M5: Händlerauftrag {tq.Id} Stufe {tq.Tier} Dialog {qdlg}, angenommen {acc}, erledigt {_quests.Done.Contains(tq.Id)}, Ruf {rep0} → {_traders[tr.Id].Rep}, Marken {mk0} → {_player.Inv.Count(Trade.Currency)}");
                     _clock.GameMinutes = keepMin;
                     _quests.Active = keepActive; _quests.Stage = keepStage;
                 }
@@ -1410,7 +1467,7 @@ public partial class Main : Node3D
                     var ware = vst.Stock.First(kv => kv.Value > 0).Key;
                     int vk0 = _player.Inv.Count(ware);
                     string ve = Vending.Buy(vst, _player.Inv, ware);
-                    GD.Print($"RAUCHTEST M5: Automat {_w.Vending[0].Kind} Dialog {vdlg}, Kauf {ware} {(ve ?? "ok")}, {vk0} → {_player.Inv.Count(ware)}, Automaten {_w.Vending.Count}");
+                    SmokeLine($"RAUCHTEST M5: Automat {_w.Vending[0].Kind} Dialog {vdlg}, Kauf {ware} {(ve ?? "ok")}, {vk0} → {_player.Inv.Count(ware)}, Automaten {_w.Vending.Count}");
                 }
                 // h5) Schatzkarte lesen, hingehen, graben; Tagebuch öffnen
                 {
@@ -1434,7 +1491,7 @@ public partial class Main : Node3D
                     OpenJournal();
                     bool jdlg = _hud.Dialog.Visible;
                     CloseDialog();
-                    GD.Print($"RAUCHTEST M5: Schatzkarte {(tm == null ? "unlesbar" : tm.Hint)}, Steinhaufen {marked}, ausgegraben {found} nach {stabs} Stichen, Tagebuch {jdlg}, Herausforderungen {_challengesDone.Count}");
+                    SmokeLine($"RAUCHTEST M5: Schatzkarte {(tm == null ? "unlesbar" : tm.Hint)}, Steinhaufen {marked}, ausgegraben {found} nach {stabs} Stichen, Tagebuch {jdlg}, Herausforderungen {_challengesDone.Count}");
                     await Teleport(here);
                 }
                 // h6) Herstellung: Handarbeit, Werkbank aufstellen, Bretter herstellen, Ausgabe nehmen
@@ -1466,20 +1523,22 @@ public partial class Main : Node3D
                     Craft.Collect(_stations[wi], inv);
                     int blk = inv.Count("bau_holz_block");
                     inv.Add("schmiede", 1); inv.Add("schrott", 6); inv.Add("holzkohle", 2);
+                    _player.GlobalPosition += new Vector3(3f, 0, 0);   // B41-7: Stationen belegen ihre Felder, nicht übereinander aufstellen
                     PlaceStation("schmiede");
                     int si = _stations.Count - 1;
                     int dep = Craft.Deposit(_stations[si], inv, "schrott") + Craft.Deposit(_stations[si], inv, "holzkohle");
                     OpenCraft(si); bool sdlg = _hud.Dialog.Visible && _hud.Dialog.Visible; CloseDialog();
+                    _player.GlobalPosition += new Vector3(3f, 0, 0);   // B41-7: Stationen belegen ihre Felder, nicht übereinander aufstellen
                     inv.Add("schlafsack", 1); PlaceStation("schlafsack");
-                    GD.Print($"RAUCHTEST M4: Schlafplatz {(_bed == _stations.Count - 1 ? "als Wiedereinstieg gesetzt" : "FEHLT")}, Knopf am Todesbild {(_bed >= 0)}");
+                    SmokeLine($"RAUCHTEST M4: Schlafplatz {(_bed == _stations.Count - 1 ? "als Wiedereinstieg gesetzt" : "FEHLT FEHLER")}, Knopf am Todesbild {(_bed >= 0)}");
                     OpenCraftWindow(-1); bool uiw = _window is CraftWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog();
                     OpenCraftWindow(si); bool uis = _window is CraftWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog();
                     bool uit = false;
                     if (_w.Traders.Count > 0) { OpenTradeWindow(0); uit = _window is UI.Trade.TradeWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog(); }
-                    GD.Print($"RAUCHTEST UI: Händlerfenster {uit}");
-                    GD.Print($"RAUCHTEST UI: Rucksackfenster {uiw}, Stationsfenster {uis}, geschlossen {_window == null && !_dialogOpen}, Kompassmarken {CompassMarks().Count}, Kartenpunkte {MapPoints().Count}");
-                    GD.Print($"RAUCHTEST M4: Holzblock an Werkbank {(cb ?? "ok")} → {blk}, Schmiede {_stations[si].Kind} Bestand {dep}, Dialog {sdlg}");
-                    GD.Print($"RAUCHTEST M4: Rucksack + Reiter Herstellen {hdlg}, Verband {vb0} → {inv.Count("verband")}, Bausatz {kit}, Werkbank aufgestellt {placed}, Dialog {wdlg}, Bretter {(ce ?? "ok")} Ausgabe {out0}, Gepäck {br0} → {inv.Count("brett")}");
+                    SmokeLine($"RAUCHTEST UI: Händlerfenster {uit}");
+                    SmokeLine($"RAUCHTEST UI: Rucksackfenster {uiw}, Stationsfenster {uis}, geschlossen {_window == null && !_dialogOpen}, Kompassmarken {CompassMarks().Count}, Kartenpunkte {MapPoints().Count}");
+                    SmokeLine($"RAUCHTEST M4: Holzblock an Werkbank {(cb ?? "ok")} → {blk}, Schmiede {_stations[si].Kind} Bestand {dep}, Dialog {sdlg}");
+                    SmokeLine($"RAUCHTEST M4: Rucksack + Reiter Herstellen {hdlg}, Verband {vb0} → {inv.Count("verband")}, Bausatz {kit}, Werkbank aufgestellt {placed}, Dialog {wdlg}, Bretter {(ce ?? "ok")} Ausgabe {out0}, Gepäck {br0} → {inv.Count("brett")}");
                     _smokeStations = _stations.Count(x => !x.Removed);
                 }
                 // h7) Bauen: Baumodus, Blockturm mit Kragarm, Stütze einschlagen, Einsturz, wieder aufbauen
@@ -1500,9 +1559,9 @@ public partial class Main : Node3D
                     string e3 = _build.TryPlace(c0, BShape.Block, BMat.Holz, 0, GroundedAt(c0), inv);
                     string up = _build.Upgrade(_build.Recs.Count - 1, inv);
                     _build.Settle();
-                    GD.Print($"RAUCHTEST M4: Aufwerten {(up ?? "ok")} → {BaseBuilder.MatName(_build.Recs[^1].Mat)}, Halt nach Graben-Markierung {_build.Recs[^1].Grounded}");
+                    SmokeLine($"RAUCHTEST M4: Aufwerten {(up ?? "ok")} → {BaseBuilder.MatName(_build.Recs[^1].Mat)}, Halt nach Graben-Markierung {_build.Recs[^1].Grounded}");
                     SetBuildMode(false);
-                    GD.Print($"RAUCHTEST M4: Bauen Prompt „{bpr[..Math.Min(40, bpr.Length)]}…“, Setzen {(e0 ?? "ok")}/{(e1 ?? "ok")}/{(e2 ?? "ok")}, Teile {built}, Stütze zerstört {res.Destroyed}, eingestürzt {fell}, neu {(e3 ?? "ok")}, jetzt {_build.Alive}");
+                    SmokeLine($"RAUCHTEST M4: Bauen Prompt „{bpr[..Math.Min(40, bpr.Length)]}…“, Setzen {(e0 ?? "ok")}/{(e1 ?? "ok")}/{(e2 ?? "ok")}, Teile {built}, Stütze zerstört {res.Destroyed}, eingestürzt {fell}, neu {(e3 ?? "ok")}, jetzt {_build.Alive}");
                     _smokeBuilds = _build.Alive;
                 }
                 // h7b) Tür wählen, setzen, öffnen (M2-27h, Ober-QS P1-2): Weg über das Formenmenü (IShapeHost wie ShapeMenu.Apply), Vorschau, Setzen, E
@@ -1530,7 +1589,7 @@ public partial class Main : Node3D
                     SetBuildMode(false);
                     _bDoor = null;
                     bool ok = listed == BuildDoors.All.Length && known && dpr.Contains("Tür") && pe == null && t1 == null && opened && t2 == null && !_build.Recs[di].Open && same;
-                    GD.Print($"RAUCHTEST M4 Tür: Menü {listed} Öffnungsblöcke, bekannt {known}, Prompt „{dpr[..Math.Min(48, dpr.Length)]}…“, Setzen {pe ?? "ok"}, öffnen {t1 ?? "ok"} → offen {opened}, schließen {t2 ?? "ok"}, Teile/Hindernisse gleich {same}{(ok ? "" : " FEHLER")}");
+                    SmokeLine($"RAUCHTEST M4 Tür: Menü {listed} Öffnungsblöcke, bekannt {known}, Prompt „{dpr[..Math.Min(48, dpr.Length)]}…“, Setzen {pe ?? "ok"}, öffnen {t1 ?? "ok"} → offen {opened}, schließen {t2 ?? "ok"}, Teile/Hindernisse gleich {same}{(ok ? "" : " FEHLER")}");
                     _smokeBuilds = _build.Alive;
                 }
                 // h8) Blockkatalog: geformte Blöcke, Kollision je 16-m-Abschnitt, Treffer findet das Teil, nach Zerstören frei
@@ -1556,7 +1615,7 @@ public partial class Main : Node3D
                     await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
                     var h2 = Down();
                     bool freed = h2.Count == 0 || h2["collider"].AsGodotObject() != _build.St.Body || _build.St.PieceFromHit(h2) != pid0;
-                    GD.Print($"RAUCHTEST Blockwelt: 64 Formblöcke in {addMs:0} ms, Abschnitte {_build.St.ChunkCount}, Treffer Teil {hitPid == pid0} (Höhe {hitY:0.00}), nach Zerstören frei {freed}");
+                    SmokeLine($"RAUCHTEST Blockwelt: 64 Formblöcke in {addMs:0} ms, Abschnitte {_build.St.ChunkCount}, Treffer Teil {hitPid == pid0} (Höhe {hitY:0.00}), nach Zerstören frei {freed}");
                     for (int k = first + 1; k < _build.Recs.Count; k++) if (_build.Recs[k].Alive) _build.St.Kill(_build.PieceOfRec(k), false);
                     _build.Settle();
                 }
@@ -1572,7 +1631,7 @@ public partial class Main : Node3D
             float hp = Enumerable.Range(0, ZombieSim.Capacity).Where(i => _sim.State[i] != ZState.Free && _sim.QuestMark[i] != 0).Select(i => _sim.Hp[i]).DefaultIfEmpty(0).Max();
             for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.QuestMark[i] != 0) _sim.Kill(i);
             UpdateQuest(_player.GlobalPosition);
-            GD.Print($"RAUCHTEST M2: Gebäudeauftrag {qg.Id} Stufe {qg.Tier} ({qg.Place}), Wächter {guards}/{qg.Count}, Lebenspunkte {hp:0}, nach Besiegen Stufe {_quests.Stage} (2 = erfüllt), zweiter Auftrag gescheitert {_quests.Failed.Contains(q2.Id)}");
+            SmokeLine($"RAUCHTEST M2: Gebäudeauftrag {qg.Id} Stufe {qg.Tier} ({qg.Place}), Wächter {guards}/{qg.Count}, Lebenspunkte {hp:0}, nach Besiegen Stufe {_quests.Stage} (2 = erfüllt), zweiter Auftrag gescheitert {_quests.Failed.Contains(q2.Id)}");
             // j) Reparatur: Teile mitbringen, Gerät instand setzen → erfüllt; Verteidigen: Zeit am Ziel, Wellen kommen
             CompleteQuest(qg, qg.Rewards[0]);
             var qr = _w.Quests.FirstOrDefault(q => q.Type == QuestType.Reparieren && _quests.IsOpen(q));
@@ -1585,7 +1644,7 @@ public partial class Main : Node3D
                 string pr = Prompt(dev);
                 Interact(dev);
                 UpdateQuest(_player.GlobalPosition);
-                GD.Print($"RAUCHTEST M2: Reparatur {qr.Id} Stufe {qr.Tier} ({qr.Device}), Hinweis „{pr}“, Gerät {dev.State}, Stufe {_quests.Stage} (2 = erfüllt)");
+                SmokeLine($"RAUCHTEST M2: Reparatur {qr.Id} Stufe {qr.Tier} ({qr.Device}), Hinweis „{pr}“, Gerät {dev.State}, Stufe {_quests.Stage} (2 = erfüllt)");
                 CompleteQuest(qr, qr.Rewards[1]);
             }
             var qd = _w.Quests.FirstOrDefault(q => q.Type == QuestType.Verteidigen && _quests.IsOpen(q));
@@ -1595,7 +1654,7 @@ public partial class Main : Node3D
                 await Teleport(new Vector3(qd.TargetPos.X + 4, _w.Height(qd.TargetPos.X + 4, qd.TargetPos.Y + 4) + 0.5f, qd.TargetPos.Y + 4));
                 for (int k = 0; k < 31; k++) UpdateQuest(_player.GlobalPosition);
                 int wave = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.QuestMark[i] != 0);
-                GD.Print($"RAUCHTEST M2: Verteidigen {qd.Id} Stufe {qd.Tier}, Fortschritt {_quests.Progress:0}/{qd.Hold:0} s, Angreifer {wave} (3 Wellen à {1 + qd.Tier} erwartet)");
+                SmokeLine($"RAUCHTEST M2: Verteidigen {qd.Id} Stufe {qd.Tier}, Fortschritt {_quests.Progress:0}/{qd.Hold:0} s, Angreifer {wave} (3 Wellen à {1 + qd.Tier} erwartet)");
             }
             _smokeQuest = (_quests.Active, _quests.Done.Count);
         }
@@ -1603,7 +1662,7 @@ public partial class Main : Node3D
         _smokeDead = _structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive));
         _smokeEdits = _w.Edits.Count;
         _smokeBz = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0);
-        GD.Print($"RAUCHTEST M2: Bunkerzombies {_smokeBz} in {_bunkersPopulated.Count} Anlagen, Treffer auf Spieler im Bunker möglich: {_player.Surv.Health:0} Gesundheit");
+        SmokeLine($"RAUCHTEST M2: Bunkerzombies {_smokeBz} in {_bunkersPopulated.Count} Anlagen, Treffer auf Spieler im Bunker möglich: {_player.Surv.Health:0} Gesundheit");
         await Teleport(new Vector3(_spawn.X, _w.Height(_spawn.X, _spawn.Y) + 0.3f, _spawn.Y));
     }
 
@@ -1823,7 +1882,7 @@ public partial class Main : Node3D
             start = new Vector3(load.Data.PX, load.Data.PY + 0.2f, load.Data.PZ);
             yaw = load.Data.Yaw; pitch = load.Data.Pitch;
             if (load.UsedFallback) _hud.Message($"Ein neuerer Stand war beschädigt ({string.Join("; ", load.Defective)}). Geladen wurde der Stand vom {DateTime.Parse(load.Data.CreatedUtc).ToLocalTime():dd.MM. HH:mm:ss}. Fortschritt seitdem kann fehlen.", _now, 15);
-            if (_player.Surv.Dead) { _player.Surv.Health = 1; CallDeferred(nameof(Respawn)); }
+            if (_player.Surv.Dead) CallDeferred(nameof(Respawn), true);   // Code-QS 8.12. P2-2: Argument fehlte → kein Wiedereinstieg
         }
         _player.AutoBelt(true);   // Waffe in den Gürtel und in die Hand (Lord-Fund 18:07)
         if (stress)
@@ -2338,6 +2397,9 @@ public partial class Main : Node3D
             PlaceBackpack(_player.GlobalPosition, new Dictionary<string, int>(_player.Inv.Items), _player.Inv.ExportDurables());
             _player.Inv.Items.Clear(); _player.Inv.Inst.Clear();
         }
+        // Code-QS 8.12. P2-1: Tod sofort sichern (leerer Rucksack, Rucksack an der Todesstelle, Figur tot → beim Laden Wiedereinstieg),
+        // sonst bringt Beenden am Todesbild den Stand vor dem Tod zurück
+        SaveNow(false, afterDeath: true);
     }
 
     /// <summary>Beutestufe an einer Stelle (R-X3, wie UL): Spielerstufe, Biom und Ort-Stufe.</summary>
@@ -2431,10 +2493,7 @@ public partial class Main : Node3D
     {
         _hud.Death.Visible = false;
         _deathScreen?.QueueFree(); _deathScreen = null;
-        var s = _player.Surv;
-        s.Health = 60; s.Stamina = 60; s.Food = MathF.Max(s.Food, 40); s.Water = MathF.Max(s.Water, 40);
-        s.Effects.Clear();
-        s.Protect = Survival.RespawnProtect;   // Schutzzeit wie im Vorbild, sonst im Blutmond sofort wieder tot (Code-QS P1, Master v18 10g)
+        _player.Surv.ApplyRespawn();   // Schutzzeit wie im Vorbild, sonst im Blutmond sofort wieder tot (Code-QS P1, Master v18 10g)
         var target = new Vector3(_spawn.X, _w.Height(_spawn.X, _spawn.Y) + 0.5f, _spawn.Y);
         if (atBed && _bed >= 0)
         {
@@ -2498,7 +2557,7 @@ public partial class Main : Node3D
             Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
-        foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source));
+        foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source, e.Level));
         for (int i = 0; i < ZombieSim.Capacity; i++)
         {
             if (_sim.State[i] == ZState.Free) continue;
@@ -2555,7 +2614,7 @@ public partial class Main : Node3D
         var s = _player.Surv;
         s.Health = d.Health; s.Stamina = d.Stamina; s.Food = d.Food; s.Water = d.Water;
         s.Effects.Clear();
-        foreach (var e in d.Effects) s.Effects.Add(new Effect { Type = (EffectType)e.type, Remaining = e.rem, Stacks = e.stacks, Source = e.src });
+        foreach (var e in d.Effects) s.Effects.Add(new Effect { Type = (EffectType)e.type, Remaining = e.rem, Stacks = e.stacks, Source = e.src, Level = e.level });
         _player.Inv.Items.Clear();
         foreach (var (k, v) in d.Inventory) if (Inventory.Defs.ContainsKey(k)) _player.Inv.Add(k, v);
         _player.Inv.LoadDurables(d.Durables);
@@ -2637,9 +2696,11 @@ public partial class Main : Node3D
     private bool _saving;
     private Task _saveTask;
 
-    private void SaveNow(bool manual)
+    private void SaveNow(bool manual, bool afterDeath = false)
     {
-        if (_saving || !_playing || _player.Surv.Dead || DeathOpen) return;
+        if (!_playing) return;
+        if (afterDeath) { try { _saveTask?.Wait(5000); } catch (Exception) { } _saving = false; }
+        else if (_saving || _player.Surv.Dead || DeathOpen) return;
         _sinceSave = 0;
         var sw = Stopwatch.StartNew();
         SaveData snap;
@@ -3438,9 +3499,14 @@ public partial class Main : Node3D
     /// <summary>M2-27h: E auf eine eigene Tür, Luke oder ein Tor öffnet/schließt (nur bei Interaktion gerechnet).</summary>
     private bool ToggleOwnDoor()
     {
-        int li = LookBuildRec();
+        // Strahl hier statt über LookBuildRec: die Stalltür braucht das getroffene Teil (Hälfte).
+        // Kein neues Mitglied in Main – jedes weitere Feld/jede Methode kostet im Belegungs-Rauchtest ~0,8 KB/Bild (P-Ganz, 8.12.).
+        var ray = RayFromCam(5f);
+        if (ray.Count == 0 || ray["collider"].AsGodotObject() is not StaticBody3D body || !body.HasMeta("structure") || body.GetMeta("structure").AsInt32() != _build.St.Id) return false;
+        int hitPiece = _build.St.PieceFromHit(ray);
+        int li = hitPiece < 0 ? -1 : _build.RecOfPiece(hitPiece);
         if (li < 0 || _build.Recs[li].Door == null) return false;
-        var e = _build.ToggleDoor(li);
+        var e = _build.ToggleDoor(li, hitPiece);
         _hud.Message(e ?? (_build.Recs[li].Open ? "Geöffnet." : "Geschlossen."), _now, 1.5f);
         if (e == null) _player.Noise(6f, 0.3f);
         return true;

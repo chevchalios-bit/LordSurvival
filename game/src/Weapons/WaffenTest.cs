@@ -35,6 +35,7 @@ public static class WaffenTest
         if (System.Environment.GetEnvironmentVariable("LS_GRIFF_SUCHE") is { Length: > 0 } gs) GriffSuche(gs);
         Try("Waffen: Griff in der Ich-Sicht (Finger nicht hinter dem Stiel, Schneide in Schlagrichtung)", GriffSichtTest);
         Try("Waffen: Makarov-Schuss zieht Lebenspunkte ab und tötet nach N Treffern", SchussToetetTest);
+        Try("Waffen: Wegstecken (Hände belegt) lässt keine Verweise auf das freigegebene Modell", WegsteckenTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;
     }
@@ -482,28 +483,81 @@ public static class WaffenTest
         rig.DebugLageStiel = null; rig.DebugLageFlaeche = null; cam.Free();
     }
 
-    /// <summary>Beta P1 8.12.: Fernkampf machte keinen Schaden (nur Trefferreaktion). Prüft Sim.Damage mit Makarov-Schaden auf 5 m
-    /// (Weg von Player.Shoot): lebt nach N−1 Treffern, tot nach N; Nahkampf (HitCone) tötet weiterhin über denselben Weg.</summary>
+    /// <summary>Beta P1 8.12. (Code-QS: über den echten Spielweg): Spieler mit Makarov im Gürtel, Zombie 5 m vor der Kamera,
+    /// Player-Angriff N-mal: Lebenspunkte sinken je Schuss, nach N Schüssen tot, Magazin −N. Nahkampf genauso über Player.SwingHit.</summary>
     private static (bool, string) SchussToetetTest()
     {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
         var w = new World.WorldGen(new World.WorldConfig { Seed = "LORD-16" });
         var sim = new Actors.ZombieSim(w, new Actors.HordeDirector(w, w.SeedHash, 8));
         var rnd = new Random(5);
-        var def = WeaponDefs.Get("makarov_pm");
-        float dmg = Ballistik.Damage(def, 5f);
-        int z = sim.Spawn(0f, -5f, rnd); sim.Lod[z] = 0; sim.Scale[z] = 1f;
-        float hp0 = sim.Hp[z]; int n = (int)MathF.Ceiling(hp0 / dmg);
-        var o = new Vector3(0, sim.Y[z] + 1.5f, 0); var dir = new Vector3(0, 0, -1);
-        int getroffen = sim.HitRay(o, dir, 20f, 0f, out _);
-        bool lebtVorher = true;
-        for (int k = 0; k < n - 1; k++) { sim.Damage(z, dmg, o); lebtVorher &= sim.State[z] != Actors.ZState.Free; }
-        bool chase = sim.State[z] == Actors.ZState.Chase;
-        bool tot = sim.Damage(z, dmg, o) && sim.State[z] == Actors.ZState.Free;
-        // Nahkampf über HitCone: gleicher Schadensweg
-        int m = sim.Spawn(0f, -1.2f, rnd); sim.Lod[m] = 0; sim.Scale[m] = 1f; sim.Hp[m] = 10f;
-        int hc = sim.HitCone(new Vector3(0, sim.Y[m] + 1f, 0), dir, 2.4f, 0.55f, 34f, 0.15f);
-        bool nahTot = hc == m && sim.State[m] == Actors.ZState.Free;
-        bool ok = getroffen == z && n >= 2 && lebtVorher && chase && tot && nahTot;
-        return (ok, $"Makarov {dmg:0.#} Schaden auf 5 m, {hp0:0} Lebenspunkte: lebt nach {n - 1} Treffern {lebtVorher} (jagt den Schützen {chase}), tot nach {n} {tot}; Nahkampf über HitCone tötet {nahTot}. Trefferzonen-Faktoren (Kopf) gibt es noch nicht, Kopf = Körper");
+        var pl = new Actors.Player { Name = "SchussTestSpieler" }; pl.Message = _ => { };
+        host.AddChild(pl);
+        try
+        {
+            pl.Sim = sim; pl.Frozen = true;
+            int z = sim.Spawn(0f, -5f, rnd); sim.Lod[z] = 0; sim.Scale[z] = 1f;
+            pl.GlobalPosition = new Vector3(0f, sim.Y[z], 0f); pl.SetLook(0f, 0f);
+            pl.Cam.GlobalPosition = new Vector3(0f, sim.Y[z] + 1.3f, 0f);
+            pl.Inv.Add("makarov_pm", 1); pl.Quick[pl.ActiveSlot] = "makarov_pm"; pl.Rounds["makarov_pm"] = 8;
+            var def = WeaponDefs.Get("makarov_pm");
+            float hp0 = sim.Hp[z]; float dmg = Ballistik.Damage(def, 5f); int n = (int)MathF.Ceiling(hp0 / dmg);
+            var verlauf = new System.Text.StringBuilder(); bool sinkt = true; float prev = hp0; int schuesse = 0;
+            for (int k = 0; k < n + 4 && sim.State[z] != Actors.ZState.Free; k++)
+            {
+                pl.SetLook(0f, 0f); pl.AttackForTest(zielen: true); schuesse++;   // gezielt, Rückstoß je Schuss ausgeglichen (wie der Spieler): nur der Schadensweg wird geprüft
+                if (sim.State[z] != Actors.ZState.Free) { sinkt &= sim.Hp[z] < prev; prev = sim.Hp[z]; verlauf.Append($"{sim.Hp[z]:0} "); }
+            }
+            bool tot = sim.State[z] == Actors.ZState.Free;
+            int magazin = pl.RoundsOf("makarov_pm");
+            // Nahkampf über Player.SwingHit (Rohr), Zombie 1,2 m vor der Kamera
+            pl.Quick[pl.ActiveSlot] = "rohr";
+            int m = sim.Spawn(0f, -1.2f, rnd); sim.Lod[m] = 0; sim.Scale[m] = 1f; float hpM = sim.Hp[m];
+            pl.SwingHitForTest(); float hpM1 = sim.State[m] == Actors.ZState.Free ? 0f : sim.Hp[m];
+            int nah = 1; while (sim.State[m] != Actors.ZState.Free && nah < 10) { pl.SwingHitForTest(); nah++; }
+            bool nahOk = hpM1 < hpM && sim.State[m] == Actors.ZState.Free;
+            bool ok = n >= 2 && tot && schuesse == n && sinkt && magazin == 8 - n && nahOk;
+            return (ok, $"Makarov {dmg:0.#} Schaden auf 5 m, {hp0:0} Lebenspunkte: Verlauf {verlauf}→ tot nach {schuesse} Schüssen (Soll {n}) {tot}, Magazin {magazin}/8; Rohr über SwingHit {hpM:0}→{hpM1:0}, tot nach {nah} Schlägen {nahOk}. Trefferzonen-Faktoren (Kopf) gibt es noch nicht, Kopf = Körper");
+        }
+        finally { host.RemoveChild(pl); pl.Free(); }
+    }
+
+    private sealed class BusyMotion : IWeaponMotion
+    {
+        public bool Busy;
+        public Vector3 Velocity => Vector3.Zero; public bool OnFloor => true; public bool Sprinting => false; public bool Crouching => false; public bool HandsBusy => Busy;
+    }
+
+    /// <summary>Fehlerwache 8.12. (ObjectDisposedException in ApplyPose): Waffe in der Hand, Hände belegt → Modell wird freigegeben;
+    /// danach darf kein Griffmarker mehr im freigegebenen Modell hängen, und das Rig läuft über echte Bilder weiter (Freigabe wirksam).</summary>
+    private static (bool, string) WegsteckenTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "WegsteckKamera" }; host.AddChild(cam);
+        var mot = new BusyMotion();
+        string id = "makarov_pm";
+        var rig = new WeaponRig { ItemProvider = () => id, Motion = mot };
+        cam.AddChild(rig);
+        try
+        {
+            static bool InFreed(Node n) { for (var p = n; p != null; p = p.GetParent()) if (p.IsQueuedForDeletion()) return true; return false; }
+            var sb = new System.Text.StringBuilder(); bool ok = true;
+            foreach (var w in new[] { "makarov_pm", "axt", "rohr" })
+            {
+                id = w; mot.Busy = false; for (int i = 0; i < 40; i++) rig._Process(1f / 60f);
+                var alt = rig.GripR;
+                mot.Busy = true; for (int i = 0; i < 40; i++) rig._Process(1f / 60f);
+                bool sauber = rig.GripR != alt && !InFreed(rig.GripR) && (rig.GripL == null || !InFreed(rig.GripL));
+                mot.Busy = false; for (int i = 0; i < 40; i++) rig._Process(1f / 60f);
+                ok &= sauber; sb.Append($"{w}: Marker nach Wegstecken {(sauber ? "zurückgesetzt" : "HÄNGT AM FREIGEGEBENEN MODELL")}; ");
+            }
+            return (ok, sb.ToString());
+        }
+        catch (Exception e) { return (false, "Ausnahme: " + e.Message); }
+        finally { cam.Free(); }
     }
 }

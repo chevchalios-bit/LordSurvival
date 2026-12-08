@@ -556,6 +556,10 @@ public partial class Player : CharacterBody3D
         if (n > 0 && Inv.Take(def.Munition, n)) Rounds[_reloadId] = RoundsOf(_reloadId) + n;
     }
 
+    /// <summary>Tests (Code-QS 8.12.): Angriff über den echten Spielweg auslösen, ohne Abklingzeit; Nahkampftreffer sofort statt per Zeitgeber.</summary>
+    internal void AttackForTest(bool zielen = false) { _attackCd = 0f; _reloadLeft = -1f; if (zielen) Aim = 1f; Attack(); }
+    internal void SwingHitForTest() => SwingHit(Weapons.WeaponDefs.Get(Craft.WeaponOf(Inv, Held) ?? "faust"));
+
     private void Attack()
     {
         if (_attackCd > 0 || BuildMode) return;

@@ -22,6 +22,8 @@ public static class AudioTest
         Try("Klang: Varianten ohne Wiederholung, fehlender Schlüssel still", Bank);
         Try("Klang: Blitzhelligkeit nach Entfernung", Flash);
         Try("Klang: Atmo je Biom, Tag/Nacht, Regen, drinnen", Atmo);
+        Try("Klang: Grundgerüst Zombie/Treffer/Tür je ≥8 Varianten", Grund);
+        Try("Klang: Ereignisschlüssel ohne Belegung", KeysAlloc);
         return res;
     }
 
@@ -42,6 +44,41 @@ public static class AudioTest
         bool inside = t["raum_keller_loop"] > 0.99f && t["raum_haus_loop"] == 0f && MathF.Abs(inDb + 18f) < 0.5f;
         bool ok = dayBirds && nightBugs && deadBurn && rainBirds < 0.2f && inside;
         return (ok, $"Tag Vögel, Nacht Insekten, Brand ohne Leben, Regen Vögel {rainBirds:0.00}, Keller innen Außen {inDb:0.0} dB");
+    }
+
+    static (bool, string) Grund()
+    {
+        var keys = new List<(string ordner, string key)>();
+        foreach (ZombieLaut l in Enum.GetValues(typeof(ZombieLaut))) keys.Add(("zombies", AudioHub.ZombieKey(l)));
+        keys.Add(("waffen", "nahkampf_treffer")); keys.Add(("waffen", "schuss_makarov_pm"));
+        foreach (bool m in new[] { false, true }) foreach (bool o in new[] { false, true }) keys.Add(("welt", AudioHub.DoorKey(m, o)));
+        var fehlt = new List<string>();
+        foreach (var (ordner, key) in keys)
+        {
+            int n = 0; while (ResourceLoader.Exists($"{SoundBank.Root}{ordner}/{key}_{n + 1:00}.ogg")) n++;
+            if (n < 8) fehlt.Add($"{key} {n}");
+        }
+        // Handhabung Makarov (aus Lords Mods, je Ereignis mindestens 1 Datei, allgemein waffe_*)
+        foreach (var e in new[] { WaffenKlang.Leer, WaffenKlang.MagazinRaus, WaffenKlang.MagazinRein, WaffenKlang.VerschlussZurueck, WaffenKlang.VerschlussVor, WaffenKlang.ZielenRein, WaffenKlang.ZielenRaus })
+            if (!ResourceLoader.Exists($"{SoundBank.Root}waffen/makarov_pm_{e}_01.ogg")) fehlt.Add("makarov_pm_" + e);
+        foreach (var e in new[] { WaffenKlang.Ziehen, WaffenKlang.Wegstecken, WaffenKlang.BewegungLeicht, WaffenKlang.BewegungSchwer })
+            if (!ResourceLoader.Exists($"{SoundBank.Root}waffen/waffe_{e}_01.ogg")) fehlt.Add("waffe_" + e);
+        if (!ResourceLoader.Exists($"{SoundBank.Root}waffen/schuss_makarov_pm_fern_01.ogg")) fehlt.Add("schuss_makarov_pm_fern");
+        bool names = AudioHub.DoorKey(true, false) == "tuer_metall_zu" && AudioHub.ShotKey("makarov_pm") == "schuss_makarov_pm" && AudioHub.ZombieKey(ZombieLaut.Tod) == "zombie_tod";
+        return (fehlt.Count == 0 && names, fehlt.Count == 0 ? $"{keys.Count} Schlüssel je ≥8 Dateien" : "zu wenig: " + string.Join(", ", fehlt));
+    }
+
+    static (bool, string) KeysAlloc()
+    {
+        AudioHub.ShotKey("makarov_pm"); AudioHub.ShotFarKey("makarov_pm"); AudioHub.HandlingKey("makarov_pm", WaffenKlang.MagazinRein); var bank = new SoundBank(); bank.Pick("zombie_tod");   // Aufwärmen
+        long a0 = GC.GetAllocatedBytesForCurrentThread(); int n = 0;
+        for (int i = 0; i < 10000; i++)
+        {
+            n += AudioHub.ZombieKey((ZombieLaut)(i & 3)).Length + AudioHub.DoorKey((i & 1) == 0, (i & 2) == 0).Length + AudioHub.ShotKey("makarov_pm").Length + AudioHub.ShotFarKey("makarov_pm").Length + AudioHub.HandlingKey("makarov_pm", WaffenKlang.MagazinRein).Length;
+            if (bank.Pick(AudioHub.ZombieKey(ZombieLaut.Tod)) != null) n++;
+        }
+        long b = GC.GetAllocatedBytesForCurrentThread() - a0;
+        return (b == 0 && n > 0, $"10.000 × Zombie/Tür/Schuss-Schlüssel + Pick: {b} B");
     }
 
     static (bool, string) Flash()

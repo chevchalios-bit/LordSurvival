@@ -110,6 +110,8 @@ Vorspann, 13d und 14: Master-Treue. Alle Rollen halten sich an das Masterdokumen
 
 04d und 04f: Ländliche Öffnungsblöcke Scheunentor 4 × 3 und 5 × 3, Schiebetor 4 × 3, Hoftor 3 × 1 und 4 × 1, geteilte Stalltür 1 × 2. Bruchstein folgt nach dem Grundgerüst (Lord 8.12.2026).
 
+03 und 12: Alle Waffenklänge kommen aus Lords eigenen 7-Days- und Undead-Legacy-Mods (rote Lizenz, privat zulässig, markiert). Varianten je Ereignis wie im Mod, gewollte Abweichung von KLANGREGELN auf Lords Wunsch (Lord 8.12.2026).
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -1465,6 +1467,10 @@ Egoansicht, sichtbare Ausrüstung, Bewegungsübergänge, räumliche Schritte, Ma
 Klang · neu in v18
 
 Alle Klänge sind einheitlich und realistisch: trocken aufgenommen, mit Lautheit nach der Wirklichkeit statt gleich normiert, Hall je Ort, dumpf durch Entfernung und Verdeckung, mindestens acht Varianten je häufigem Klang und nahtlose Schleifen. Gruppen-Busse und Pegelplan stehen in KLANGREGELN.md. Ambiente hat Vorrang vor Musik. Verantwortlich ist der Sound-Designer, die Technik prüft die Ober-QS, den Höreindruck beurteilt der Auftraggeber.
+
+Waffenklänge aus Lords Mods (Lord 8.12.)
+
+Alle Waffenklänge stammen aus Lords eigenen Mods für 7 Days und Undead Legacy. Dazu gehören Schuss nah, fern und mit Dämpfer, Leerklick, Nachladen in Teilen, Verschluss, Feuerwahl, Zielen, Ziehen und Wegstecken sowie die Waffenbewegung beim Laufen. Die Mods wurden nur gelesen, der Katalog liegt in I:\LordSurvival\_quellen\sounds\waffen_mods\katalog.csv. Die Lizenz ist rot und im Privatprojekt zulässig, markiert in docs/LIZENZEN.md und waffen/LIZENZ_ROT.txt. Die Zahl der Varianten je Ereignis folgt dem Mod (Handhabung 1 bis 4 Clips). Das ist eine gewollte Abweichung von der Variantenregel der KLANGREGELN auf Lords Wunsch. Pegel, True Peak und Stimmenbegrenzung nach KLANGREGELN gelten weiter. Spieler-Schritte kommen ganz zum Schluss. Eingebaut wird je Waffe mit ihrer Umwandlung. Gilt für 03 und 12.
 
 Betrieb
 
