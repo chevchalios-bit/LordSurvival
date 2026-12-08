@@ -17,7 +17,7 @@ internal static class Raststaette
 {
     public const int Storey = 3;
     public static int FormOf(Building b) => Seeded(b, 0x5A57).Int(0, 3);
-    public static string FormName(int f) => f switch { 0 => "Satteldach", 1 => "Vordach", _ => "Schaufassade" };
+    public static string FormName(int f) => f switch { 0 => "Satteldach", 1 => "Diner", _ => "Schaufassade" };
 
     /// <summary>Generator (PlanKinds): Gebäude 14–18 × 9–11 m mit der Front zur nächsten Straße, Grundstück (Lot) mit Parkplatz davor;
     /// der Parkplatz wird kürzer, wo er Nachbarn oder Straße berühren würde. Boden über dem höchsten Punkt von Gebäude und Parkplatz.</summary>
@@ -120,7 +120,7 @@ internal static class Raststaette
         var lr = Seeded(b, 0x5A5A);
         int F = b.DoorSide, B = (F + 2) % 4;
         int lo = Lo(g, F), hi = Hi(g, F), D = Depth(g, F);
-        g.Wall = info.Form == 0 ? (lr.Chance(0.5) ? BMat.Holz : BMat.Putz) : lr.Chance(0.5) ? BMat.Putz : BMat.Ziegel;
+        g.Wall = info.Form switch { 0 => lr.Chance(0.5) ? BMat.Holz : BMat.Putz, 1 => BMat.Blech, _ => lr.Chance(0.5) ? BMat.Putz : BMat.Ziegel };   // 1 = Diner in Blechbau (Zielbild Z52)
         g.Corner = g.Wall; g.Inner = BMat.Putz; g.Found = BMat.Beton; g.Floor = BMat.Beton;
         g.Roof = info.Form == 0 ? BMat.Holz : BMat.Beton;
         g.Ceil = BMat.Stahlbeton;
@@ -134,13 +134,19 @@ internal static class Raststaette
                 PoiBlocks.GableRoof(p, g.Top, g.Mats, true);
                 Columns(g, g.Ceil);
                 Canopy(g, F, info.Door - 2, info.Door + 2, 2);
-                Sign(g, F, info.Gu0 + 1, info.Gu1 - 1, Mat.Facade, Mat.Plaster, g.Top - 0.45f);
+                Sign(g, F, info.Gu0 + 1, info.Gu1 - 1, Mat.Facade, Mat.Plaster, g.Yg + 2.55f);   // unter dem Dachüberstand sichtbar
                 break;
             case 1:
                 FlatRoof(g, F, 0);
                 Columns(g, g.Ceil);
                 Canopy(g, F, lo, hi, 2);
-                Sign(g, F, info.Gu0, info.Gu1, Mat.Facade, Mat.Plaster, g.Top + 0.6f);
+                // Diner: Dachschild auf Stahlgerüst über dem Gastraum (zwei Stützen auf der Attika, Querstreben)
+                {
+                    var c0 = WallCell(g, F, info.Gu0 + 1); var c1 = WallCell(g, F, info.Gu1 - 1);
+                    foreach (var c in new[] { c0, c1 })
+                        for (int y = g.Top + 1; y <= g.Top + 2; y++) PoiBlocks.Put(p, c.x, y, c.z, BShape.Saeule, BMat.Stahl, 0, PoiBlocks.Part.Stuetze);
+                    Sign(g, F, info.Gu0 + 1, info.Gu1 - 1, Mat.Facade, Mat.Plaster, g.Top + 2.3f);
+                }
                 break;
             default:
                 FlatRoof(g, F, 1);
@@ -186,13 +192,23 @@ internal static class Raststaette
                 cells.Add((x, z));
             }
         if (cells.Count == 0) return;
+        // Flickstellen und Risse im Belag (dunkler Asphalt-Baustoff fehlt noch: beim TA angefragt, Bild-QS R1 P2); Gras in Rissen über Deko-Anker (S8/Z34)
+        {
+            var lr = Seeded(g.B, 0xA5F7);
+            foreach (var (x, z) in cells)
+            {
+                if (lr.Chance(0.06)) g.P.Litter.Add((new Vector3(x + 0.5f + lr.Range(-0.3f, 0.3f), g.Yg + 0.005f, z + 0.5f + lr.Range(-0.3f, 0.3f)), new Vector3(lr.Range(0.4f, 1.2f), 0.004f, lr.Range(0.3f, 0.9f)), "Flicken", Mat.Concrete));
+                if (lr.Chance(0.12)) g.P.Litter.Add((new Vector3(x + 0.5f, g.Yg + 0.005f, z + 0.5f), lr.Chance(0.5) ? new Vector3(lr.Range(0.6f, 1.0f), 0.004f, 0.03f) : new Vector3(0.03f, 0.004f, lr.Range(0.6f, 1.0f)), "Riss", Mat.Steel));
+                if (lr.Chance(g.Intakt ? 0.06 : 0.14)) g.P.Deko.Add((new Vector3(x + 0.5f, g.Yg, z + 0.5f), Vector2.Up, "gras_riss"));
+            }
+        }
         // Stellplätze: Linien quer zur Front alle 2,5 m in der äußeren Reihe (Fahrgasse am Gebäude)
         var o = OutV(F); bool ax = AlongX(F);
         int far = cells.Max(c => ax ? c.z * Out(F).z : c.x * Out(F).x);
         int depth = cells.Select(c => ax ? c.z : c.x).Distinct().Count();
         float uLo = (ax ? lx0 : lz0) + 1, uHi = (ax ? lx1 : lz1);
         float rowOut = (ax ? (Out(F).z > 0 ? lz1 + 1 : lz0) : (Out(F).x > 0 ? lx1 + 1 : lx0));   // äußere Kante
-        float y = g.Yg + 0.003f;
+        float y = g.Yg + 0.008f;
         if (depth >= 5)
             for (float u = uLo; u <= uHi; u += 2.5f)
             {

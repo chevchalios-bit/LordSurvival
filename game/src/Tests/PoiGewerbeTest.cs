@@ -148,7 +148,7 @@ public static partial class TestRunner
                     }
                     // nichts schwebt: jeder Gegenstand über 0,3 m hat einen Block unter oder neben sich (Regal, Tresen, Wand, Säule …)
                     foreach (var (pc, psz, pname, _) in p.Props)
-                        if (!Gewerbe.Held(p, pc, psz)) { problems.Add($"{id}: {pname} schwebt bei {pc.X:0.0},{pc.Y - psz.Y / 2:0.0},{pc.Z:0.0}"); break; }
+                        if (!Gewerbe.Held(p, pc, psz, pname)) { problems.Add($"{id}: {pname} schwebt bei {pc.X:0.0},{pc.Y - psz.Y / 2:0.0},{pc.Z:0.0}"); break; }
                     foreach (var c in p.Cells.Keys)
                         if (!p.Ground.Contains(c) && PoiBlocks.SupportsOf(p, c).Count == 0) { problems.Add($"{id}: Zelle {c} ohne Träger"); break; }
                     if (problems.Count > 16) break;

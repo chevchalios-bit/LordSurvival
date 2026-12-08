@@ -694,7 +694,7 @@ internal static class Gewerbe
         for (int i = 0; i < p.Props.Count; i++)
         {
             var (c, sz, name, m) = p.Props[i];
-            if (Held(p, c, sz)) continue;
+            if (Held(p, c, sz, name)) continue;
             // flach hinlegen: kleinste Abmessung wird die Höhe
             var flat = sz;
             if (sz.X < sz.Y && sz.X <= sz.Z) flat = new Vector3(sz.Y, sz.X, sz.Z);
@@ -730,7 +730,7 @@ internal static class Gewerbe
     }
 
     /// <summary>Gegenstand liegt am Boden (unter 0,3 m) oder berührt einen Block unter oder neben sich (über seine ganze Grundfläche + 1 Zelle).</summary>
-    internal static bool Held(PoiBlocks.Plan p, Vector3 c, Vector3 sz)
+    internal static bool Held(PoiBlocks.Plan p, Vector3 c, Vector3 sz, string name = "")
     {
         float bot = c.Y - sz.Y / 2;
         if (bot < p.Yg + 0.3f) return true;
@@ -747,6 +747,10 @@ internal static class Gewerbe
             for (int x = x0 + 1; x <= x1 - 1; x++)
                 for (int z = z0 + 1; z <= z1 - 1; z++)
                     if (p.Cells.ContainsKey((x, yt, z))) return true;
+        // Lampenschirm am Kabel: Decke höchstens 1,5 m darüber
+        if (name == "Lampe")
+            for (int y = yt; y <= (int)MathF.Floor(c.Y + sz.Y / 2 + 1.5f); y++)
+                if (p.Cells.ContainsKey(((int)MathF.Floor(c.X), y, (int)MathF.Floor(c.Z)))) return true;
         return false;
     }
 
