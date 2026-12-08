@@ -95,6 +95,48 @@ internal static class LandBau
         }
     }
 
+    /// <summary>
+    /// Flügel eines Katalog-Tors (BuildDoors, z. B. scheunentor_4x3, doppeltuer_2x2) in der Öffnung u0 … u0+w der Seite f, als Quader am Plan.
+    /// Gut erhalten offen (fluchtartig verlassen), zerstört ein Flügel offen und einer abgerissen am Boden, Ruine ohne Flügel.
+    /// Die Angeln liegen an der Wandaußenfläche (Wand q_r8_r8_m2 mittig in der Zelle).
+    /// </summary>
+    public static void GateLeaves(Plan p, Frame f, int u0, int w, string key, int? yBase = null)
+    {
+        var d = BuildDoors.Find(key);
+        if (d == null || p.State == PoiState.Ruine) return;
+        int yb = yBase ?? p.Yg;
+        var cells = new HashSet<(int, int, int)>();
+        for (int u = u0; u < u0 + w; u++) { var c = f.At(u, 0); for (int y = yb; y < yb + d.H; y++) cells.Add((c.x, y, c.z)); }
+        var o = f.Out;
+        int rot = o.z < 0 ? 0 : o.x > 0 ? 1 : o.z > 0 ? 2 : 3;   // lokal −z = außen
+        (int x, int y, int z)? anchor = null;
+        foreach (var (cx, cy, cz) in cells)
+            if (cy == yb && BuildDoors.Cells(d, (cx, cy, cz), rot).ToHashSet().SetEquals(cells)) { anchor = (cx, cy, cz); break; }
+        if (anchor is not { } a) return;
+        var shift = new Vector3(-o.x, 0, -o.z) * (0.5f - 0.125f);   // von der Zellkante an die Wandaußenfläche
+        var boxes = BuildDoors.WorldLeaves(d, a, rot, 3).ToList();
+        for (int i = 0; i < boxes.Count; i++)
+        {
+            var (mn, mx) = boxes[i];
+            mn += shift; mx += shift;
+            if (p.State == PoiState.Zerstoert && i == boxes.Count - 1)
+            {
+                // abgerissener Flügel liegt flach vor dem Tor
+                var size = mx - mn; float len = MathF.Max(size.X, size.Z), hgt = size.Y;
+                var c0 = (mn + mx) / 2;
+                var at = new Vector3(c0.X, yb + d.Thick / 2 + 0.02f, c0.Z) + new Vector3(o.x, 0, o.z) * (hgt / 2 - len / 2);
+                var sz = o.x != 0 ? new Vector3(hgt, d.Thick, len) : new Vector3(len, d.Thick, hgt);
+                bool blocked = false;
+                for (int x = (int)MathF.Floor(at.X - sz.X / 2 + 0.02f); x <= (int)MathF.Floor(at.X + sz.X / 2 - 0.02f); x++)
+                    for (int z = (int)MathF.Floor(at.Z - sz.Z / 2 + 0.02f); z <= (int)MathF.Floor(at.Z + sz.Z / 2 - 0.02f); z++)
+                        if (p.Cells.TryGetValue((x, yb, z), out var bc) && bc.Part != Part.Fundament) blocked = true;
+                if (!blocked) p.Props.Add((at, sz, "Torfluegel", Mat.Wood));
+                continue;
+            }
+            p.Props.Add(((mn + mx) / 2, mx - mn, "Torfluegel", Mat.Wood));
+        }
+    }
+
     /// <summary>Holzleiter (Katalog lt_h) in einer Zelle, an der Fläche zur Richtung d, von y0 für n Lagen.</summary>
     public static void Ladder(Plan p, int x, int z, int y0, int n, (int x, int z) d)
     {

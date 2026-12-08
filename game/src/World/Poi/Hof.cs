@@ -87,6 +87,9 @@ internal static class Hof
                 Cell(c.x, c.z, (BShape)(side == 0 ? latten : koppel), sf.WallRot(true), 1);
             }
         }
+        // Hoftor (Katalog hoftor_4x1, PR #47): Flügel offen nach außen auf dem Geländeniveau der Tormitte
+        var gm = f.At(g0 + GateW / 2, 0);
+        LandBau.GateLeaves(p, f, g0, GateW, "hoftor_4x1", (int)MathF.Ceiling(Ground(gm.x, gm.z) - 0.25f));
     }
 }
 

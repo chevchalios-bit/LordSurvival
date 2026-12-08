@@ -86,6 +86,17 @@ public static class PoiLaendlichTest
                     if (litter.Count == 0) problems.Add($"{id}: ohne Streugut");
                     foreach (var o in b.Openings.Where(o => o.Door))
                         if (litter.Any(q => q.name != "Stroh" && new Vector2(q.c.X, q.c.Z).DistanceTo(o.Outside) < 0.9f)) { problems.Add($"{id}: Streugut vor Tür/Tor"); break; }
+                    // Torflügel (Katalog-Tore, PR #47) ragen in keinen Block
+                    foreach (var q in p.Props.Where(q => q.name == "Torfluegel"))
+                    {
+                        var mn = q.c - q.s / 2 + Vector3.One * 0.02f; var mx = q.c + q.s / 2 - Vector3.One * 0.02f;
+                        bool hit = false;
+                        for (int x = (int)MathF.Floor(mn.X); x <= (int)MathF.Floor(mx.X) && !hit; x++)
+                            for (int y = (int)MathF.Floor(mn.Y); y <= (int)MathF.Floor(mx.Y) && !hit; y++)
+                                for (int z = (int)MathF.Floor(mn.Z); z <= (int)MathF.Floor(mx.Z) && !hit; z++)
+                                    if (p.Cells.TryGetValue((x, y, z), out var hc) && hc.Part is not (PoiBlocks.Part.Fundament or PoiBlocks.Part.Vordach or PoiBlocks.Part.Dach)) hit = true;
+                        if (hit) { problems.Add($"{id}: Torflügel im Block"); break; }
+                    }
                     if (p.State != PoiState.Intakt) continue;
                     // Hülle: nur Öffnungen (Türen, Tore, Fenster) offen; der Unterstand ist vorn offen
                     if (b.Kind != BuildingKind.Shelter)
@@ -111,6 +122,7 @@ public static class PoiLaendlichTest
                             if (!p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Stuetze)) problems.Add($"{id}: Scheune ohne Ständer/Leiter");
                             if (!p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Decke)) problems.Add($"{id}: Scheune ohne Heuboden");
                             if (b.Openings.Count(o => o.Door) < 2) problems.Add($"{id}: Scheune ohne Tor");
+                            if (p.Props.Count(q => q.name == "Torfluegel") < 2) problems.Add($"{id}: Scheunentor ohne Flügel");
                             break;
                         case BuildingKind.Stable:
                             if (p.Cells.Values.Count(c => c.Part == PoiBlocks.Part.Gelaender) < 4) problems.Add($"{id}: Stall ohne Boxen");

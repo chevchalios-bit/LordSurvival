@@ -117,7 +117,8 @@ internal static class Scheune
         if (b.AnnexSide >= 0) LeanTo(w, b, p, b.AnnexSide, 3, v == 2);
         if (b.Enterable) DoorSteps(w, b, p, BMat.Ziegel, m.found, 0);
         LandBau.GateRamp(w, p, f, u0, gw, BMat.Holz);
-        if (back is LandBau.Frame bf) { var (bu, bw) = Gate(bf); LandBau.GateRamp(w, p, bf, bu, bw, BMat.Holz); }
+        LandBau.GateLeaves(p, f, u0, gw, gw >= 5 ? "scheunentor_5x3" : "scheunentor_4x3");
+        if (back is LandBau.Frame bf) { var (bu, bw) = Gate(bf); LandBau.GateRamp(w, p, bf, bu, bw, BMat.Holz); LandBau.GateLeaves(p, bf, bu, bw, bw >= 5 ? "scheunentor_5x3" : "scheunentor_4x3"); }
 
         if (p.State == PoiState.Ruine) return;
         // Heu und Stroh: Ballenstapel auf den Heuböden, ein Stapel in der Tenne, Wagen, Werkzeug
