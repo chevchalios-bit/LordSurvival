@@ -159,7 +159,7 @@ public static partial class PoiBlocks
             int shortSide = Math.Min(p.X1 - p.X0, p.Z1 - p.Z0), longSide = Math.Max(p.X1 - p.X0, p.Z1 - p.Z0);
             if (b.Kind is BuildingKind.House or BuildingKind.Hut)
             {
-                p.Flat = b.Kind == BuildingKind.House && mats.wall == BMat.Putz && (b.Porch > 0 || b.AnnexSide >= 0 || b.GarageSide >= 0) && vr.Chance(0.2);   // nur gegliedert, nie als Kasten
+                p.Flat = b.Kind == BuildingKind.House && mats.wall == BMat.Putz && (b.Porch > 0 || b.AnnexSide >= 0 || b.GarageSide >= 0) && vr.Chance(0.12);   // nur gegliedert, nie als Kasten
                 p.RidgeAcross = !p.Flat && longSide > shortSide && longSide <= 11 && vr.Chance(0.4);
                 p.PorchFull = vr.Chance(0.45);
                 // First quer: die Decke liegt dann auf den Traufwänden der Schmalseiten auf und muss die halbe Langseite überspannen
@@ -172,7 +172,7 @@ public static partial class PoiBlocks
             if (b.Enterable) InnerWalls(b, p, mats.inner);
             int top = p.Yg + StoreyCells;
             if (b.Kind == BuildingKind.GasStation) { FlatRoof(p, top, mats); Canopy(w, b, p, r); }
-            else if (p.Flat) { FlatRoof(p, top, mats); FlatChimney(p, top); }
+            else if (p.Flat) { FlatRoof(p, top, mats, mats.wall); FlatChimney(p, top); }   // Attika in Wandfarbe (Bild: Holzrand wirkte wie Kiste)
             else GableRoof(p, top, mats, b.Kind == BuildingKind.House || r.Chance(0.5));
             int porch = Porch(w, b, p, mats);
             if (b.AnnexSide >= 0) Annex(w, b, p, mats, r);
@@ -575,13 +575,13 @@ public static partial class PoiBlocks
     }
 
     /// <summary>Flachdach: Decke als Platte, ringsum eine Attika aus vollen Blöcken.</summary>
-    internal static void FlatRoof(Plan p, int y0, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m)
+    internal static void FlatRoof(Plan p, int y0, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, BMat? parapet = null)
     {
         for (int x = p.X0; x <= p.X1; x++)
             for (int z = p.Z0; z <= p.Z1; z++)
             {
                 bool edge = x == p.X0 || x == p.X1 || z == p.Z0 || z == p.Z1;
-                if (edge) Put(p, x, y0, z, BShape.Block, m.roof, 0, Part.Dach);
+                if (edge) Put(p, x, y0, z, BShape.Block, parapet ?? m.roof, 0, Part.Dach);
                 else Put(p, x, y0, z, BShape.Platte, m.ceiling, 0, Part.Decke);
             }
     }
