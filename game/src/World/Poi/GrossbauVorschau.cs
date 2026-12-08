@@ -81,12 +81,25 @@ public partial class GrossbauVorschau : Node3D
             foreach (var (pos, n) in new[] { (new Vector2(x0 - 1.2f, (z0 + z1) / 2f), 0), (new Vector2(x1 + 2.2f, (z0 + z1) / 2f + 1), 1), (new Vector2((x0 + x1) / 2f, z0 - 1.2f), 2), (new Vector2((x0 + x1) / 2f + 1, z1 + 2.2f), 3) })
                 if ((pos - mid).Dot(o) < (Math.Abs(o.X) > 0.5f ? (x1 - x0) : (z1 - z0)) * 0.45f) root.AddChild(Figur(pos, p.Yg - PoiVorschau.Sockel));
         }
+        // Maßstab M-43: 1,80-m-Figur in der Torebene (Mitte der ersten Torgruppe im Erdgeschoss)
+        if (System.Environment.GetEnvironmentVariable("LS_GB_TORFIGUR") == "1")
+        {
+            var tore = info.Ops.Where(kv => kv.Key.s == 0 && kv.Value == Grossbau.Op.Tor).Select(kv => kv.Key).OrderBy(k => k.x).ThenBy(k => k.z).ToList();
+            if (tore.Count > 0)
+            {
+                var t0 = tore[0];
+                var grp = tore.Where(k => Math.Abs(k.x - t0.x) + Math.Abs(k.z - t0.z) <= 5 && (k.x == t0.x || k.z == t0.z)).ToList();
+                var tm = new Vector2((float)grp.Average(k => k.x) + 0.5f, (float)grp.Average(k => k.z) + 0.5f);
+                root.AddChild(Figur(tm, p.Yg));
+                GD.Print($"GrossbauVorschau Torfigur: Tor {grp.Count} × {(info.Ops.ContainsKey((t0.x, t0.z, 1)) && info.Ops[(t0.x, t0.z, 1)] == Grossbau.Op.TorOben ? 4 : 3)} m, Figur 1,80 m in der Torebene");
+            }
+        }
         // Liste M und Liste P für QS_CHECK
         var fp0 = info.Fp[0];
         int bw = (fp0.Max(k => k.x) - fp0.Min(k => k.x)), bd = (fp0.Max(k => k.z) - fp0.Min(k => k.z));
         bool quer = MathF.Abs(o.X) > 0.5f;
         int top = p.Cells.Where(kv => kv.Value.Part != PoiBlocks.Part.Fundament).Select(kv => kv.Key.y).DefaultIfEmpty(p.Yg).Max() - p.Yg + 1;
-        GD.Print($"GrossbauVorschau Maße: {kind} {PoiBlocks.VariantOf(b)} breit {(quer ? bd : bw)} m tief {(quer ? bw : bd)} m (Wandmitten), außen +0,25 m, Höhe {top} m über Fußboden, {info.Geschosse} Geschosse à 3 m, Tür 1 × 2, Doppeltür 2 × 2, Tor 3 × 3");
+        GD.Print($"GrossbauVorschau Maße: {kind} {PoiBlocks.VariantOf(b)} breit {(quer ? bd : bw)} m tief {(quer ? bw : bd)} m (Wandmitten), außen +0,25 m, Höhe {top} m über Fußboden, {info.Geschosse} Geschosse à 3 m, Tür 1 × 2, Doppeltür 2 × 2, Tor 3 × 3 bzw. 4 × 4 / 5 × 4 (Feuerwache)");
         GetTree().CreateTimer(0.3).Timeout += () =>
         {
             int meshes = 0, surf = 0, multi = 0, inst = 0, mmSurf = 0; long tris = 0, mmTris = 0;
@@ -102,6 +115,7 @@ public partial class GrossbauVorschau : Node3D
                 foreach (var c in n.GetChildren()) Walk(c);
             }
             Walk(root);
+            GD.Print($"GrossbauVorschau Liste P Stufen: {ListePStufen.Text(root)}");
             GD.Print($"GrossbauVorschau Liste P: {meshes} Netze mit {surf} Flächen (Draw Calls ohne Instanzen), {tris} Dreiecke; Instanzen: {multi} MultiMesh mit {inst} Stück, {mmSurf} Draw Calls, {mmTris} Dreiecke");
         };
         if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CreateTimer(0.6).Timeout += () => GetTree().Quit();

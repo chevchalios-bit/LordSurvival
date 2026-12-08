@@ -12,7 +12,7 @@ public static partial class TestRunner
 {
     private static void PoiGrossbauTest()
     {
-        const string name = "Großbauten aus Blöcken (Polizeiwache, Feuerwache, Schule, 3 Zustände, Bauformen, begehbar, Statik)";
+        const string name = "Großbauten aus Blöcken (Polizeiwache, Feuerwache, Schule, Krankenhaus, Gefängnis, Militär, Bunker-Oberbau, 3 Zustände, Bauformen, begehbar, Statik)";
         var keys = new[] { "wv_x_4", "wv_t_4", "wv_em_4", "q_r8_r8_m2", "lk_1_6", "lt_hm", "lt_s", "gi_8_m", "sf_k_m", "gl_5_8_m", "trf_2_4", "trf_2_0", "ru_s_1", "ru_b_1" };
         var missing = keys.Where(k => Blocks.Find(k) < 0).ToList();
         if (missing.Count > 0) { Check(name, false, "Katalogformen fehlen: " + string.Join(", ", missing)); return; }
@@ -23,7 +23,7 @@ public static partial class TestRunner
         PoiBlocks.PreviewPlinth = 0.3f;
         try
         {
-            foreach (var kind in new[] { BuildingKind.Police, BuildingKind.FireStation, BuildingKind.School })
+            foreach (var kind in new[] { BuildingKind.Police, BuildingKind.FireStation, BuildingKind.School, BuildingKind.Hospital, BuildingKind.Prison, BuildingKind.MilitaryBase, BuildingKind.BunkerTop })
                 for (int nr = 0; nr < 12; nr++)
                     foreach (var st in new[] { PoiState.Intakt, PoiState.Zerstoert, PoiState.Ruine })
                     {
@@ -42,7 +42,8 @@ public static partial class TestRunner
                             fs.Add(info.Form);
                             storeys = Math.Max(storeys, info.Geschosse);
                             if (p.Dropped > 0 || p.Removed > 0) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}({d.c.x - p.X0},{d.c.y - p.Yg},{d.c.z - p.Z0})"))}, Seite {b.DoorSide}, {p.X1 - p.X0}×{p.Z1 - p.Z0}), {p.Removed} entfernt");
-                            if (info.Geschosse < 2) problems.Add($"{id}: nur {info.Geschosse} Geschoss");
+                            bool klein = kind == BuildingKind.BunkerTop;   // Bunker-Oberbau: auch eingeschossig, nur Leiter
+                            if (info.Geschosse < (klein ? 1 : 2)) problems.Add($"{id}: nur {info.Geschosse} Geschoss");
                             // kein Quader: Grundfläche kleiner als ihr Hüllrechteck oder Geschosse unterschiedlich groß
                             var f0 = info.Fp[0];
                             int bx = f0.Max(k => k.x) - f0.Min(k => k.x) + 1, bz = f0.Max(k => k.z) - f0.Min(k => k.z) + 1;
@@ -87,6 +88,10 @@ public static partial class TestRunner
                                 if (!any) problems.Add($"{id}: Raum {raum.Art} G{s} nicht erreichbar");
                             }
                             if (!p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Fenster)) problems.Add($"{id}: keine Fenster");
+                            if (p.Sleepers.Count < info.Geschosse) problems.Add($"{id}: nur {p.Sleepers.Count} Schläferplätze");
+                            if (kind != BuildingKind.School && string.IsNullOrEmpty(b.ZombieArt)) problems.Add($"{id}: Zombie-Art fehlt");
+                            var kanten = PoiBlocks.FreeSlabEdges(w, p);
+                            if (kanten.Count > 0) problems.Add($"{id}: {kanten.Count} freie Betonkanten über Gelände ({kanten[0]})");
                             if (p.Leaves.Count == 0 || p.Leaves.Any(l => !l.open)) problems.Add($"{id}: Türblätter fehlen oder zu (fluchtartig verlassen = offen)");
                             if (!p.ExtraCrates.Any(c => c.table == info.EndTabelle)) problems.Add($"{id}: Endraum ohne {info.EndTabelle}");
                             if (!p.Props.Any(pr => pr.name is "Papier" or "Akte" or "Kleidung" or "Stuhl")) problems.Add($"{id}: keine Fluchtspuren");
@@ -97,7 +102,7 @@ public static partial class TestRunner
                             int nRooms = info.Raeume.Count(q => q.raum.Art is not ("Treppe" or "Turm"));
                             if (gd == null || gd.Rooms.Count != nRooms || gd.StoreyY.Length != info.Geschosse) problems.Add($"{id}: Großbau-Daten fehlen oder weichen ab ({gd?.Rooms.Count} von {nRooms} Räumen)");
                             else if (Math.Abs(gd.StoreyY[0] - p.Yg) > 0.01f) problems.Add($"{id}: StoreyY[0] {gd.StoreyY[0]} ≠ Fußboden {p.Yg}");
-                            else if (gd.Links.Count(l => !l.Ladder) < 1) problems.Add($"{id}: keine Treppe in den Daten");
+                            else if (!klein && gd.Links.Count(l => !l.Ladder) < 1) problems.Add($"{id}: keine Treppe in den Daten");
                             else if (gd.Walk == null || gd.Walk.Length != info.Geschosse * gd.W * gd.D) problems.Add($"{id}: Laufraster fehlt");
                             else
                             {
@@ -109,7 +114,7 @@ public static partial class TestRunner
                                 {
                                     int n1 = 0, n3 = 0;
                                     for (int q = 0; q < gd.W * gd.D; q++) { var v = gd.Walk[s * gd.W * gd.D + q]; if (v == GrossbauDaten.Boden) n1++; if (v == GrossbauDaten.Treppe) n3++; }
-                                    if (n1 == 0 || n3 == 0) problems.Add($"{id}: Laufraster G{s}: {n1} Boden, {n3} Treppe");
+                                    if (n1 == 0 || (n3 == 0 && !(klein && info.Geschosse == 1))) problems.Add($"{id}: Laufraster G{s}: {n1} Boden, {n3} Treppe");
                                     int falsch = info.Aussen[s].Count(k => !info.Ops.ContainsKey((k.x, k.z, s)) && At(k.x, k.z, s) != GrossbauDaten.Fest);
                                     if (falsch > 0) problems.Add($"{id}: Laufraster G{s}: {falsch} Außenwandzellen nicht fest");
                                 }
@@ -138,7 +143,8 @@ public static partial class TestRunner
     {
         bool Pass(int x, int z, int s)
         {
-            if (s < 0 || s >= info.Geschosse || !info.Fp[s].Contains((x, z))) return false;
+            if (s < 0 || s >= info.Geschosse) return false;
+            if (!info.Fp[s].Contains((x, z)) && !(s == 0 && x > p.X0 && x < p.X1 - 1 && z > p.Z0 && z < p.Z1 - 1)) return false;   // Erdgeschoss: auch über den Hof (Gefängnis, Türme)
             int y = p.Yg + 3 * s;
             foreach (int yy in new[] { y, y + 1 })
                 if (p.Cells.TryGetValue((x, yy, z), out var c) && c.Part is PoiBlocks.Part.Wand or PoiBlocks.Part.Ecke or PoiBlocks.Part.Innenwand or PoiBlocks.Part.Fensterbank or PoiBlocks.Part.Fenster or PoiBlocks.Part.Gelaender && c.Shape != (BShape)Blocks.Find("lt_hm")) return false;
@@ -162,5 +168,38 @@ public static partial class TestRunner
             }
         }
         return seen;
+    }
+
+    /// <summary>Leistungsprüfer 8.12.: Polizei 0 nah unter 60 Draw Calls (Türblätter und Kisten als Instanzen); Tür umschalten legt keinen Knoten an, 0 B.</summary>
+    private static void PoiGrossbauLeistungTest()
+    {
+        const string name = "Großbauten: Draw Calls nah, Türen als Instanzen ohne Belegung";
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.1" });
+        var b = Grossbau.Probebau(w, BuildingKind.Police, PoiState.Intakt, 0);
+        var st = new Structure(77, "POI", 5);
+        var iw = new InteractWorld();
+        PoiBlocks.Build(st, b, w.Settlements[0], new List<BuildingFactory.ContainerInfo>(), w, iw, null, new Rng(Rng.Mix(w.SeedHash, 0xB10C)));
+        if (Structure.Mats == null) Structure.InitMaterials();
+        var root = st.Instantiate();
+        var (dc, tr, _, _) = ListePStufen.Zaehlen(root);
+        var problems = new List<string>();
+        if (dc[0] >= 60) problems.Add($"nah {dc[0]} Draw Calls (Soll < 60)");
+        var doors = iw.All.Where(i => i.Kind == IKind.Door).ToList();
+        if (doors.Count == 0 || doors.Any(d => d.Batch == null)) problems.Add("Türblätter nicht als Instanzen");
+        int nodes = 0; void Cnt(Node n) { nodes++; foreach (var c in n.GetChildren()) Cnt(c); }
+        Cnt(root); int before = nodes;
+        foreach (var d in doors) { iw.SetState(d, 1 - d.State); iw.SetState(d, 1 - d.State); }   // Aufwärmen
+        long a0 = System.GC.GetAllocatedBytesForCurrentThread();
+        for (int k = 0; k < 50; k++) foreach (var d in doors) iw.SetState(d, 1 - d.State);
+        long bytes = System.GC.GetAllocatedBytesForCurrentThread() - a0;
+        nodes = 0; Cnt(root);
+        if (nodes != before) problems.Add($"Umschalten legt Knoten an ({before} → {nodes})");
+        if (bytes > 0) problems.Add($"Umschalten belegt {bytes} B");
+        var mmT = doors.Count > 0 && doors[0].Batch != null ? doors[0].Batch.Node.Multimesh.GetInstanceTransform(doors[0].Inst) : default;
+        var soll = doors.Count > 0 ? doors[0].Pivot.Transform * doors[0].Body.Transform : default;
+        if (doors.Count > 0 && DisplayServer.GetName() != "headless" && !mmT.IsEqualApprox(soll))   // ohne Grafik speichert die Dummy-MultiMesh keine Transforms
+            problems.Add("Instanzbild folgt dem Türblatt nicht");
+        root.Free();
+        Check(name, problems.Count == 0, problems.Count == 0 ? $"Polizei 0 nah {dc[0]} Draw Calls / {tr[0]} Dreiecke, mittel {dc[1]}, fern {dc[2]}; {doors.Count} Türen, je 50 × umgeschaltet, {bytes} B, Knoten gleich" : string.Join("; ", problems));
     }
 }

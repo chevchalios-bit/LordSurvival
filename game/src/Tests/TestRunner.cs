@@ -98,6 +98,7 @@ public static partial class TestRunner
         Run(FractureMeshTest);
         Run(PoiBlocksTest);
         Run(PoiGrossbauTest);   // POI-Bauer 3 (Großbauten)
+        Run(PoiGrossbauLeistungTest);   // Leistungsprüfer 8.12.: Draw Calls nah, Türen als Instanzen
         Run(BrickBondTest);
         Run(RebarTest);
         Run(SplinterTest);

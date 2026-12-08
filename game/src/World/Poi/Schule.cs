@@ -56,7 +56,7 @@ public static class Schule
         var L = new Grossbau.Lage(p, b.DoorSide);
         int W = L.W, D = L.D;
         var (form, hallLeft, S, F) = Grundform(b);
-        var bau = new Grossbau.Bau { W = W, D = D, Form = form, EndTabelle = "schule_labor", BueroTabelle = "schule" };
+        var bau = new Grossbau.Bau { ZombieArt = "", W = W, D = D, Form = form, EndTabelle = "schule_labor", BueroTabelle = "schule" };
         bool ziegel = r.Chance(0.6);
         bau.Wand = ziegel ? BMat.Ziegel : BMat.Putz;
         bau.Attika = ziegel ? BMat.Ziegel : BMat.Beton;
