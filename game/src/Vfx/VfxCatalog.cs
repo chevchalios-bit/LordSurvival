@@ -30,6 +30,7 @@ public static class VfxCatalog
         Mat.Plaster => Surface.Plaster,
         Mat.Steel => Surface.Metal,
         Mat.Carpet => Surface.Foliage,
+        Mat.Glass => Surface.Glass,   // Glasblock M2-27h (Ober-QS P2-3)
         _ => Surface.Stone,
     };
 

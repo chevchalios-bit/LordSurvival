@@ -71,6 +71,7 @@ public partial class Main : Node3D
     private BaseBuilder _build;
     private bool _buildMode;
     private BShape _bShape = BShape.Block;
+    private string _bDoor;   // Öffnungsblock (BuildDoors, M2-27h) statt Form; null = Form aus dem Katalog
     private BMat _bMat = BMat.Holz;
     private int _bRot;
     private MeshInstance3D _ghost;
@@ -1488,6 +1489,34 @@ public partial class Main : Node3D
                     GD.Print($"RAUCHTEST M4: Bauen Prompt „{bpr[..Math.Min(40, bpr.Length)]}…“, Setzen {(e0 ?? "ok")}/{(e1 ?? "ok")}/{(e2 ?? "ok")}, Teile {built}, Stütze zerstört {res.Destroyed}, eingestürzt {fell}, neu {(e3 ?? "ok")}, jetzt {_build.Alive}");
                     _smokeBuilds = _build.Alive;
                 }
+                // h7b) Tür wählen, setzen, öffnen (M2-27h, Ober-QS P1-2): Weg über das Formenmenü (IShapeHost wie ShapeMenu.Apply), Vorschau, Setzen, E
+                {
+                    var inv = _player.Inv;
+                    inv.Add("bau_holz_satz", 4);
+                    OpenShapeMenu();
+                    var host = (UI.Build.IShapeHost)this;
+                    int listed = host.Doors.Count;
+                    bool known = host.DoorKnown("tuer_1x2", BMat.Holz);
+                    host.ChooseDoor("tuer_1x2", BMat.Holz);
+                    CloseDialog();
+                    SetBuildMode(true);
+                    UpdateBuildTarget();
+                    string dpr = BuildPrompt();
+                    var pp = _player.GlobalPosition;
+                    var c0 = BaseBuilder.CellOf(new Vector3(pp.X - 3f, _w.Height(pp.X - 3f, pp.Z) + 0.3f, pp.Z + 2f));
+                    string pe = _build.TryPlaceDoor(c0, _bDoor ?? "?", _bMat, 0, GroundedAt(c0), inv);
+                    int di = _build.Recs.FindLastIndex(r => r.Door == "tuer_1x2");
+                    int boxes = _w.Obstacles.Boxes.Count, pieces = _build.St.Pieces.Count;
+                    string t1 = di >= 0 ? _build.ToggleDoor(di) : "nicht gesetzt";
+                    bool opened = di >= 0 && _build.Recs[di].Open;
+                    string t2 = di >= 0 ? _build.ToggleDoor(di) : "nicht gesetzt";
+                    bool same = _w.Obstacles.Boxes.Count == boxes && _build.St.Pieces.Count == pieces;
+                    SetBuildMode(false);
+                    _bDoor = null;
+                    bool ok = listed == BuildDoors.All.Length && known && dpr.Contains("Tür") && pe == null && t1 == null && opened && t2 == null && !_build.Recs[di].Open && same;
+                    GD.Print($"RAUCHTEST M4 Tür: Menü {listed} Öffnungsblöcke, bekannt {known}, Prompt „{dpr[..Math.Min(48, dpr.Length)]}…“, Setzen {pe ?? "ok"}, öffnen {t1 ?? "ok"} → offen {opened}, schließen {t2 ?? "ok"}, Teile/Hindernisse gleich {same}{(ok ? "" : " FEHLER")}");
+                    _smokeBuilds = _build.Alive;
+                }
                 // h8) Blockkatalog: geformte Blöcke, Kollision je 16-m-Abschnitt, Treffer findet das Teil, nach Zerstören frei
                 {
                     var pp = _player.GlobalPosition;
@@ -1883,7 +1912,7 @@ public partial class Main : Node3D
         {
             if (e.IsActionPressed(LordSurvival.Core.SN.S("angriff"))) { PlaceBuild(); GetViewport().SetInputAsHandled(); return; }
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_formen"))) { OpenShapeMenu(); GetViewport().SetInputAsHandled(); return; }
-            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_form"))) { _bShape = (BShape)(((int)_bShape + 1) % Blocks.Count); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_form"))) { _bDoor = null; _bShape = (BShape)(((int)_bShape + 1) % Blocks.Count); return; }
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_kippen"))) { _bRot = Blocks.NextUp(_bRot); return; }
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_spiegeln"))) { _bRot = Blocks.ToggleMirror(_bRot); return; }
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_material"))) { _bMat = (BMat)(((int)_bMat + 1) % System.Enum.GetValues<BMat>().Length); return; }
@@ -1908,6 +1937,7 @@ public partial class Main : Node3D
         if (e.IsActionPressed(LordSurvival.Core.SN.S("guertel_benutzen"))) { _player.Consume(_player.ActiveSlot + 1); GetViewport().SetInputAsHandled(); return; }
         if (e.IsActionPressed(LordSurvival.Core.SN.S("leistung"))) _hud.PerfVisible = !_hud.PerfVisible;
         if (e.IsActionPressed(LordSurvival.Core.SN.S("messlauf"))) { if (Input.IsKeyPressed(Godot.Key.Shift)) StartMeasure("teststrecke_10min", 600); else StartMeasure("messlauf"); }
+        if (e.IsActionPressed(LordSurvival.Core.SN.S("interagieren")) && ToggleOwnDoor()) { GetViewport().SetInputAsHandled(); return; }   // M2-27h
         if (e.IsActionPressed(LordSurvival.Core.SN.S("interagieren"))) BeginSearch();
         if (e.IsActionPressed(LordSurvival.Core.SN.S("debug_horde")))
         {
@@ -2782,7 +2812,7 @@ public partial class Main : Node3D
 
     private static string MatName(Mat m) => m switch
     {
-        Mat.Wood => "Holz", Mat.Brick => "Mauerwerk", Mat.Plaster => "Putzwand", Mat.Concrete => "Beton", Mat.Roof => "Dach", Mat.Steel => "Stahl", _ => "Bauteil",
+        Mat.Wood => "Holz", Mat.Brick => "Mauerwerk", Mat.Plaster => "Putzwand", Mat.Concrete => "Beton", Mat.Roof => "Dach", Mat.Steel => "Stahl", Mat.Glass => "Glas", _ => "Bauteil",
     };
 
     /// <summary>Schlag ohne Zombietreffer: Bauteil, Tür/Regal/Luke oder Gelände (Graben).</summary>
@@ -3249,6 +3279,20 @@ public partial class Main : Node3D
         _bWhy = null;
         var pp = _player.GlobalPosition;
         var feet = BaseBuilder.CellOf(pp + new Vector3(0, 0.2f, 0)); var head = BaseBuilder.CellOf(pp + new Vector3(0, 1.5f, 0));
+        if (_bDoor != null && BuildDoors.Find(_bDoor) is { } bd)
+        {
+            // ohne Zuteilung je Bild (Ober-QS P2-2): Zellbereich rechnerisch statt Liste
+            var (clo, chi) = BuildDoors.Bounds(bd, _bCell, _bRot & 3);
+            _bWhy = BuildDoors.Covers(bd, _bCell, _bRot & 3, feet) || BuildDoors.Covers(bd, _bCell, _bRot & 3, head) ? "du stehst im Weg" : _build.CanPlaceDoor(_bCell, _bDoor, _bMat, _bRot & 3, _bGrounded, _player.Inv);
+            _bValid = _bWhy == null;
+            if (_ghostKey != -1) { _ghost.Mesh = new BoxMesh(); _ghostKey = -1; }
+            var lo = new Vector3(clo.x, clo.y, clo.z) * BaseBuilder.Cell;
+            var hi = new Vector3(chi.x, chi.y, chi.z) * BaseBuilder.Cell;
+            ((BoxMesh)_ghost.Mesh).Size = (hi - lo) * 1.02f;
+            _ghost.GlobalPosition = (lo + hi) / 2;
+            _ghost.MaterialOverride = _bValid ? _ghostOk : _ghostBad;
+            return;
+        }
         if (_bCell == feet || _bCell == head) _bWhy = "du stehst im Weg";
         else if (_build.Occupied(_bCell)) _bWhy = "hier steht schon etwas";
         else if (_build.SpanIfPlaced(_bCell, _bMat, _bGrounded, _bShape) < 0) _bWhy = $"kein Halt (höchstens {BaseBuilder.Span(_bMat)} Felder auskragend)";
@@ -3282,6 +3326,7 @@ public partial class Main : Node3D
     private string BuildPrompt()
     {
         string cost = string.Join(", ", BaseBuilder.Cost(_bShape, _bMat, _player.Inv).Select(x => $"{x.n} {Inventory.Defs[x.id].Name} ({_player.Inv.Count(x.id)})"));
+        if (BuildDoors.Find(_bDoor) is { } cd) cost = $"{cd.Units} {Inventory.Defs[BaseBuilder.KitOf(_bMat)].Name} ({_player.Inv.Count(BaseBuilder.KitOf(_bMat))})";
         string look = "";
         int li = LookBuildRec();
         if (li >= 0)
@@ -3290,8 +3335,11 @@ public partial class Main : Node3D
             var lr = _build.Recs[li];
             float load = _build.Loads().GetValueOrDefault(li);
             var up = BaseBuilder.UpgradeCost(lr.Mat);
+            if (BuildDoors.Find(lr.Door) is { } ld) { look = $" · anvisiert: {ld.Name} {BaseBuilder.MatName(lr.Mat)} {pc.Hp / pc.MaxHp * 100:0} % (E {(lr.Open ? "schließen" : "öffnen")}, X Rückbau, G reparieren)"; }
+            else
             look = $" · anvisiert: {BaseBuilder.ShapeName(lr.Shape)} {BaseBuilder.MatName(lr.Mat)} {pc.Hp / pc.MaxHp * 100:0} %, Last {load:0.#}/{BaseBuilder.Capacity(lr.Mat):0} (X Rückbau, G reparieren" + (up is { } u ? $", U aufwerten: {u.n} {Inventory.Defs[u.id].Name}" : "") + ")";
         }
+        if (BuildDoors.Find(_bDoor) is { } pd) return $"Bauen: {pd.Name} aus {BaseBuilder.MatName(_bMat)} {"↑→↓←"[_bRot & 3]} · {cost}" + (_bValid ? " · Linksklick setzen" : $" · {_bWhy}") + look;
         return $"Bauen: {BaseBuilder.ShapeName(_bShape)} aus {BaseBuilder.MatName(_bMat)}{(_bShape == BShape.Wand ? ((_bRot & 1) == 0 ? " ═" : " ║") : BaseBuilder.IsShaped(_bShape, _bRot) ? $" {"↑→↓←"[_bRot & 3]}{LageText(_bRot)}" : "")} · {cost}" + (_bValid ? " · Linksklick setzen" : $" · {_bWhy}") + look;
     }
 
@@ -3301,10 +3349,24 @@ public partial class Main : Node3D
     {
         UpdateBuildTarget();
         if (!_bValid) { _hud.Message($"Nicht möglich: {_bWhy}.", _now, 2); return; }
-        var e = _build.TryPlace(_bCell, _bShape, _bMat, _bRot, _bGrounded, _player.Inv);
+        var e = _bDoor != null ? _build.TryPlaceDoor(_bCell, _bDoor, _bMat, _bRot & 3, _bGrounded, _player.Inv) : _build.TryPlace(_bCell, _bShape, _bMat, _bRot, _bGrounded, _player.Inv);
         if (e != null) { _hud.Message($"Nicht möglich: {e}.", _now, 2); return; }
         _player.Noise(12f, 0.5f);
     }
+
+    /// <summary>M2-27h: E auf eine eigene Tür, Luke oder ein Tor öffnet/schließt (nur bei Interaktion gerechnet).</summary>
+    private bool ToggleOwnDoor()
+    {
+        int li = LookBuildRec();
+        if (li < 0 || _build.Recs[li].Door == null) return false;
+        var e = _build.ToggleDoor(li);
+        _hud.Message(e ?? (_build.Recs[li].Open ? "Geöffnet." : "Geschlossen."), _now, 1.5f);
+        if (e == null) _player.Noise(6f, 0.3f);
+        return true;
+    }
+
+    /// <summary>Öffnungsblock zum Bauen wählen (Formenmenü, M2-27h); null = zurück zur Form.</summary>
+    public void ChooseDoor(string key, BMat m) { _bDoor = BuildDoors.Find(key)?.Key; _bMat = m; _ghostKey = -2; }
 
     private void BuildAction(bool dismantle)
     {

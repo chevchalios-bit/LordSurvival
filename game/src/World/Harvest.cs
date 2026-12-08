@@ -27,7 +27,7 @@ public static class Harvest
     public static ToolClass ClassFor(Mat m) => m switch
     {
         Mat.Wood or Mat.Roof or Mat.Carpet => ToolClass.Wood,
-        Mat.Plaster or Mat.Brick or Mat.Concrete => ToolClass.Stone,
+        Mat.Plaster or Mat.Brick or Mat.Concrete or Mat.Glass => ToolClass.Stone,   // Glas: stumpfe Schläge (M2-27h)
         Mat.Steel => ToolClass.Metal,
         _ => ToolClass.None,
     };

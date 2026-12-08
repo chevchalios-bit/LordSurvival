@@ -82,6 +82,7 @@ public static partial class TestRunner
         Run(SeeThroughTest);
         Run(BlockBreakTest);
         Run(SameOutlineTest);
+        Run(DoorBlocksTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
         Run(BrickBondTest);
@@ -1941,6 +1942,137 @@ public static partial class TestRunner
         Check($"Blockvielfalt: {n} Formen (Vorbild 2.247), geschlossen, 48 Lagen, Kollision je Teil, keine Dubletten, Formbausätze, Spielstand über Schlüssel",
             problems.Count == 0 && n >= 2247,
             (problems.Count == 0 ? "" : string.Join("; ", problems.Take(12)) + " · ") + $"{cats}; {parts} Teile, Ø {tris / (float)n:0} Dreiecke je Form, höchstens {maxTris} ({maxName}); verworfene Dubletten {Blocks.Duplicates}; Kollision weicht höchstens {colDev * 100:0.00} cm vom Sichtnetz ab (alle Formen × 48 Lagen); Kaltstart Katalog {Blocks.BuildMs} ms (statischer Konstruktor mit Dubletten-Abgleich), Formdaten ≈ {Blocks.MemoryBytes() / 1024} KB");
+    }
+
+    private static void DoorBlocksTest()
+    {
+        // M2-27h (Lord 8.12., MASSSTAB 3.2 Liste M): Öffnungen aus ganzen Blöcken. Maße, Kollision zu/offen, Halt, Spielstand, Rückbau.
+        var problems = new List<string>();
+        var info = new List<string>();
+        const float eps = 1e-4f;
+        foreach (var d in BuildDoors.All)
+        {
+            int rows = d.Motion == DoorMotion.Luke ? 1 : d.H;
+            foreach (bool open in new[] { false, true })
+                foreach (var (mn, mx) in BuildDoors.Leaves(d, open))
+                {
+                    if (mn.X < -eps || mn.Y < -eps || mn.Z < -eps || mx.X > d.W + eps || mx.Y > rows + eps || mx.Z > 1 + eps) problems.Add($"{d.Key} {(open ? "offen" : "zu")}: Blatt ragt aus den eigenen Zellen");
+                    float th = MathF.Min(mx.X - mn.X, MathF.Min(mx.Y - mn.Y, mx.Z - mn.Z));
+                    bool thOk = d.Motion switch { DoorMotion.Fest => th >= 0.01f - eps && th <= 0.02f + eps, DoorMotion.Sektionaltor => th <= 0.10f + eps && th >= 0.04f, _ => th >= 0.04f - eps && th <= 0.06f + eps };
+                    if (!thOk) problems.Add($"{d.Key}: Blattstärke {th:0.000} m");
+                }
+            // geschlossen: Blatt füllt die Blockfläche (Fuge ≤ 2 cm je Seite)
+            var cl = BuildDoors.Leaves(d, false);
+            float area = cl.Sum(b => d.Motion == DoorMotion.Luke ? (b.max.X - b.min.X) * (b.max.Z - b.min.Z) : (b.max.X - b.min.X) * (b.max.Y - b.min.Y));
+            float need = d.Motion == DoorMotion.Luke ? (d.W - 0.04f) * 0.96f : (d.W - 0.04f) * (rows - 0.04f);
+            if (area < need - eps) problems.Add($"{d.Key}: Blatt deckt {area:0.00} m² statt ≥ {need:0.00}");
+            if (d.Motion == DoorMotion.Fest && MathF.Abs((cl[0].min.Z + cl[0].max.Z) / 2 - 0.5f) > eps) problems.Add("Glas nicht mittig");
+            if (BuildDoors.Opens(d))
+            {
+                // offen: lichte Breite je Türblock ≥ 0,80 m und Höhe ≥ 1,875 m (Luke: lichte Fläche ≥ 0,80 × 0,80)
+                var op = BuildDoors.Leaves(d, true);
+                float free = d.W - op.Where(b => b.max.Y - b.min.Y > 0.5f).Sum(b => b.max.X - b.min.X);
+                float freeH = d.Motion == DoorMotion.Sektionaltor ? op.Min(b => b.min.Y) : rows;
+                if (d.Motion == DoorMotion.Luke) { free = 1 - op[0].max.Z; freeH = 1; }
+                if (free < 0.80f * (d.Motion == DoorMotion.Luke ? 1 : d.W) - eps || (d.Motion != DoorMotion.Luke && freeH < 1.875f - eps)) problems.Add($"{d.Key}: offen lichte {free:0.00} × {freeH:0.00} m");
+                info.Add($"{d.Key} lichte {free:0.00}×{(d.Motion == DoorMotion.Luke ? free : freeH):0.00}");
+                foreach (var (hn, hx) in BuildDoors.Handles(d, false)) if (hn.Y < 1.0f - 0.016f || hx.Y > 1.05f + 0.016f) problems.Add($"{d.Key}: Klinke auf {(hn.Y + hx.Y) / 2:0.00} m");
+            }
+            // alle 4 Lagen: Zellen eindeutig, Blätter in den eigenen Zellen
+            for (int rot = 0; rot < 4; rot++)
+            {
+                var cells = BuildDoors.Cells(d, (10, 5, 10), rot).ToList();
+                if (cells.Distinct().Count() != d.W * rows) problems.Add($"{d.Key} Lage {rot}: Zellen doppelt");
+                foreach (bool open in new[] { false, true })
+                    foreach (var (mn, mx) in BuildDoors.WorldLeaves(d, (10, 5, 10), rot, open))
+                    {
+                        var mid = (mn + mx) / 2;
+                        var c = ((int)MathF.Floor(mid.X), (int)MathF.Floor(mid.Y), (int)MathF.Floor(mid.Z));
+                        if (!cells.Contains(c) && !(d.W > 1 || rows > 1)) problems.Add($"{d.Key} Lage {rot}: Blatt außerhalb");
+                        foreach (var corner in new[] { mn, mx })
+                            if (!cells.Any(q => corner.X >= q.Item1 - eps && corner.X <= q.Item1 + 1 + eps && corner.Y >= q.Item2 - eps && corner.Y <= q.Item2 + 1 + eps && corner.Z >= q.Item3 - eps && corner.Z <= q.Item3 + 1 + eps))
+                                problems.Add($"{d.Key} Lage {rot}: Blattecke außerhalb der Zellen");
+                    }
+            }
+        }
+        // Setzen in eine Ziegelwand, Kollision zu/offen, Halt, Speichern, Rückbau
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var bb = new BaseBuilder(w, 994);
+        var inv = new Inventory();
+        inv.Add("bau_holz_satz", 40); inv.Add("bau_blech_satz", 20); inv.Add("bau_ziegel_satz", 40);
+        int y0 = 120;
+        string e0 = bb.TryPlaceDoor((40, y0, 40), "tuer_1x2", BMat.Holz, 0, true, inv);
+        string e1 = bb.TryPlaceDoor((42, y0, 40), "garagentor_3x3", BMat.Blech, 0, true, inv);
+        string e2 = bb.TryPlaceDoor((40, y0 + 1, 40), "glas_1x1", BMat.Holz, 0, false, inv);   // Zelle der Tür ist belegt
+        string e3 = bb.TryPlaceDoor((50, y0 + 6, 50), "luke_1x1", BMat.Holz, 0, false, inv);  // ohne Halt
+        if (e0 != null || e1 != null) problems.Add($"Setzen: {e0} / {e1}");
+        if (e2 == null) problems.Add("Glasblock in belegte Zelle gesetzt");
+        if (e3 == null) problems.Add("Luke ohne Halt gesetzt");
+        if (inv.Count("bau_holz_satz") != 36 || inv.Count("bau_blech_satz") != 8) problems.Add($"Kosten: Holz {inv.Count("bau_holz_satz")}, Blech {inv.Count("bau_blech_satz")}");
+        if (!bb.Occupied((40, y0 + 1, 40)) || !bb.Occupied((44, y0 + 2, 40)) || bb.Occupied((40, y0 + 2, 40))) problems.Add("Zellen der Öffnungsblöcke falsch belegt");
+        // Durchgang: Kreis r = 0,3 auf dem Weg durch die Tür (x Mitte, z −0,5 … 1,5)
+        bool Blocks(float x)
+        {
+            for (float z = 39.5f; z <= 41.5f; z += 0.05f) { float px = x, pz = z; if (w.Obstacles.PushOut(ref px, ref pz, 0.3f, y0 + 0.1f, out int hit) && bb.RecOfBox(hit) >= 0) return true; }
+            return false;
+        }
+        int door = bb.Recs.FindIndex(r => r.Door == "tuer_1x2");
+        if (!Blocks(40.5f)) problems.Add("geschlossene Tür lässt durch");
+        string t1 = bb.ToggleDoor(door);
+        if (t1 != null || !bb.Recs[door].Open || Blocks(40.5f)) problems.Add($"offene Tür sperrt den Durchgang ({t1})");
+        var gate = bb.Recs.FindIndex(r => r.Door == "garagentor_3x3");
+        bool gClosed = Blocks(43.5f);
+        bb.ToggleDoor(gate);
+        if (!gClosed || Blocks(43.5f)) problems.Add("Garagentor: Kollision zu/offen falsch");
+        // Ober-QS P1-1: 1.000 × öffnen/schließen formt um statt neu anzulegen – Teile, Hindernisse und Zellenlisten bleiben konstant
+        {
+            int nBox = w.Obstacles.Boxes.Count, nPc = bb.St.Pieces.Count, nCell = w.Obstacles.CellEntries;
+            for (int i = 0; i < 1000; i++) { bb.ToggleDoor(gate); bb.ToggleDoor(door); }
+            if (w.Obstacles.Boxes.Count != nBox || bb.St.Pieces.Count != nPc || w.Obstacles.CellEntries != nCell)
+                problems.Add($"1.000 × Umschalten wächst: Hindernisse {nBox}→{w.Obstacles.Boxes.Count}, Teile {nPc}→{bb.St.Pieces.Count}, Zelleinträge {nCell}→{w.Obstacles.CellEntries}");
+            if (Blocks(40.5f) || Blocks(43.5f) || !bb.Recs[door].Open || !bb.Recs[gate].Open) problems.Add("nach 1.000 × Umschalten Kollision falsch");
+            info.Add($"1.000× umschalten: {nBox} Hindernisse, {nPc} Teile, {nCell} Zelleinträge konstant");
+            // Kontrolle: alle Teile des Tors liegen nach dem Umschalten in der offenen Lage
+            var want = BuildDoors.WorldLeaves(BuildDoors.Find("garagentor_3x3"), (42, y0, 40), 0, true).Concat(BuildDoors.WorldHandles(BuildDoors.Find("garagentor_3x3"), (42, y0, 40), 0, true)).ToList();
+            var gp = bb.DoorParts(gate);
+            if (gp.Count != want.Count) problems.Add($"Tor: {gp.Count} Teile statt {want.Count}");
+            else for (int i = 0; i < gp.Count; i++) if ((bb.St.Pieces[gp[i]].C - (want[i].min + want[i].max) / 2).Length() > 1e-3f) problems.Add("Tor: Teil nicht in offener Lage");
+        }
+        // Kollision = Blattquader, nie die ganze Zelle
+        foreach (int pid in bb.DoorParts(door))
+        {
+            var pc = bb.St.Pieces[pid];
+            if (pc.S.X > 0.99f && pc.S.Z > 0.99f) problems.Add("Kollision füllt die ganze Zelle");
+        }
+        // Spielstand: Zustand bleibt, alte Stände (ohne Door) laden unverändert
+        var recs = bb.Export();
+        var bb2 = new BaseBuilder(w, 993);
+        foreach (var r in recs) bb2.Add(r);
+        var dr = bb2.Recs.FirstOrDefault(r => r.Door == "tuer_1x2");
+        if (dr == null || !dr.Open || !bb2.Occupied((40, y0 + 1, 40)) || bb2.DoorParts(bb2.Recs.IndexOf(dr)).Count != bb.DoorParts(door).Count) problems.Add("Speichern/Laden der Tür falsch");
+        var old = new BuildRec { X = 60, Y = y0, Z = 60, Shape = BShape.Block, Mat = BMat.Holz, Grounded = true, Hp = 300, Key = "block" };
+        int oi = bb2.Add(old);
+        if (bb2.Recs[oi].Door != null || bb2.Recs[oi].Open || bb2.PieceOfRec(oi) < 0) problems.Add("alter Block lädt anders");
+        // Glas öffnet nicht; Rückbau gibt die Bausätze zurück; Zerstören eines Blatts entfernt den ganzen Block
+        bb.TryPlaceDoor((46, y0, 40), "glas_1x1", BMat.Holz, 0, true, inv);
+        int gi = bb.Recs.FindIndex(r => r.Door == "glas_1x1");
+        if (gi < 0 || bb.ToggleDoor(gi) == null || bb.St.Pieces[bb.PieceOfRec(gi)].Mat != Mat.Glass) problems.Add("Glasblock falsch");
+        int before = inv.Count("bau_holz_satz");
+        if (!bb.Dismantle(door, inv) || inv.Count("bau_holz_satz") != before + 4 || bb.Occupied((40, y0, 40))) problems.Add("Rückbau Tür falsch");
+        bb.TryPlaceDoor((48, y0, 40), "doppeltuer_2x2", BMat.Holz, 0, true, inv);
+        int dd = bb.Recs.FindIndex(r => r.Door == "doppeltuer_2x2");
+        var leaves = bb.DoorParts(dd).ToList();
+        // Ober-QS P2-1: gemeinsame Haltbarkeit – Schaden am rechten Blatt heilt beim Umschalten nicht und landet im Spielstand
+        bb.St.Pieces[leaves[1]].Hp = 50f;
+        bb.ToggleDoor(dd); bb.ToggleDoor(dd);
+        float shared = bb.DoorHpOf(dd);
+        var dex = bb.Export().FirstOrDefault(r => r.Door == "doppeltuer_2x2");
+        if (MathF.Abs(shared - 50f) > 0.01f || leaves.Any(p => MathF.Abs(bb.St.Pieces[p].Hp - 50f) > 0.01f) || dex == null || MathF.Abs(dex.Hp - 50f) > 0.01f)
+            problems.Add($"Haltbarkeit nicht gemeinsam: {shared:0} / gespeichert {dex?.Hp:0}");
+        bb.St.Kill(leaves[1], true);
+        if (bb.Recs[dd].Alive || bb.Occupied((49, y0 + 1, 40)) || leaves.Any(p => bb.St.Pieces[p].Hp > 0 && p != leaves[1])) problems.Add("zerstörtes Blatt lässt Reste stehen");
+        Check("Türen und Tore aus ganzen Blöcken (M2-27h): Maße, Kollision zu/offen, Halt, Spielstand, Rückbau", problems.Count == 0,
+            problems.Count == 0 ? $"{BuildDoors.All.Length} Öffnungsblöcke × 4 Lagen; {string.Join(", ", info)}" : string.Join("; ", problems.Distinct().Take(8)));
     }
 
     private static void BlockBreakTest()
