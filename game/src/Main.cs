@@ -17,7 +17,7 @@ namespace LordSurvival;
 /// <summary>Hauptprogramm: Spielablauf, Weltaufbau, Speichern, Leistungsmessung.</summary>
 public partial class Main : Node3D
 {
-    public const string Version = "M2-0.41.0-cp";
+    public const string Version = "M2-0.42.0-cp";
 
     private Hud _hud;
     private WorldGen _w;
