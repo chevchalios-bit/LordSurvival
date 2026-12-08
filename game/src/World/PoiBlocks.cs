@@ -26,6 +26,16 @@ public static partial class PoiBlocks
     public delegate void KindDesign(WorldGen w, Building b, Plan p, Rng r);
     /// <summary>Angemeldete Arten (Poi/Arten.cs). Leer = Verhalten wie ls-gen-3.0.</summary>
     public static readonly Dictionary<BuildingKind, KindDesign> Kinds = new();
+    /// <summary>Planung je angemeldeter Art im Generator (PlanBlockPois, nach SnapToGrid) statt Articulate und Geschosshöhe:
+    /// setzt Height, Veranda, Anbau … Ohne Eintrag gilt Articulate wie beim Wohnhaus.</summary>
+    public delegate void KindPlan(WorldGen w, Settlement s, Building b, Rng r);
+    public static readonly Dictionary<BuildingKind, KindPlan> PlanKinds = new();
+    /// <summary>Öffnungen und Raumteilung je angemeldeter Art statt PlanOpeningsGrid und PlanPartitions: Openings (erste Tür = Türblatt 1 × 2,
+    /// Tore als weitere Türen), Cuts/InnerDoor. Ohne Eintrag gelten PlanOpeningsGrid und PlanPartitions.</summary>
+    public delegate void KindOpener(Building b, Rng r);
+    public static readonly Dictionary<BuildingKind, KindOpener> KindOpenings = new();
+    /// <summary>Eigene Öffnungen und Räume für diese Art (nur ab ls-gen-3.1).</summary>
+    public static bool OwnOpenings(WorldGen w, BuildingKind k) => Handles(w, k) && !Handles(k) && KindOpenings.ContainsKey(k);
     static PoiBlocks() { RegisterKinds(); }
     static partial void RegisterKinds();
 
@@ -53,6 +63,12 @@ public static partial class PoiBlocks
         public readonly List<(Vector3 c, Vector3 s, string name, Mat m)> Props = new();   // Koffer, Zapfsäulen … aus Teilen
         public readonly List<int> KeepFurniture = new(), KeepCrates = new();
         public bool Door = true;
+        /// <summary>Angemeldete Art regelt Zustand und Einrichtung selbst (mehrgeschossig): nach design() entfallen Generator-Möbel/-Kisten
+        /// (b.Furniture, b.Crates) und ApplyState; TrimPlinth und Settle laufen weiter.</summary>
+        public bool OwnState;
+        /// <summary>Weitere Türblätter 1 × 2 Zellen (Innentüren, Hintertüren, Doppeltür = zwei Einträge): Mitte der Türzelle, Normale der Wand,
+        /// Fußbodenhöhe, offen (fluchtartig verlassen). Build legt sie wie die Haustür an (Angel links, Tag = HouseId).</summary>
+        public readonly List<(Vector2 pos, Vector2 outDir, float y, bool open)> Leaves = new();
         public Rect2 ShaftCells, HoleRect;    // Zellen ohne Fundament über einem Bunkerschacht und die Öffnung darin
         public bool HasShaft;
         public float ShaftSlabBottom;
@@ -60,6 +76,9 @@ public static partial class PoiBlocks
         public int Dropped;                   // ohne Halt entfallen
         public readonly List<((int x, int y, int z) c, Part part)> DroppedCells = new();
         public PoiState State;
+        /// <summary>Gestaltungsvarianten (Ober-QS R4 P1: Generator streut zu wenig): First quer statt längs (Giebel zur Langseite),
+        /// Veranda über die ganze Fassade, Flachdach mit Attika (Putzbungalow).</summary>
+        public bool RidgeAcross, PorchFull, Flat;
         /// <summary>Zusätzliche Kisten (Anbau), Tisch der Beutetabelle.</summary>
         public readonly List<(Vector3 pos, string table)> ExtraCrates = new();
     }
@@ -135,11 +154,25 @@ public static partial class PoiBlocks
         else
         {
             var mats = Materials(b, r);
+            // Varianten aus eigenem Strom, damit Zustand und Möbel je Haus gleich bleiben
+            var vr = new Rng(Rng.Mix((ulong)b.HouseId + 11, 0x5A71A));
+            int shortSide = Math.Min(p.X1 - p.X0, p.Z1 - p.Z0), longSide = Math.Max(p.X1 - p.X0, p.Z1 - p.Z0);
+            if (b.Kind is BuildingKind.House or BuildingKind.Hut)
+            {
+                p.Flat = b.Kind == BuildingKind.House && mats.wall == BMat.Putz && (b.Porch > 0 || b.AnnexSide >= 0 || b.GarageSide >= 0) && vr.Chance(0.2);   // nur gegliedert, nie als Kasten
+                p.RidgeAcross = !p.Flat && longSide > shortSide && longSide <= 11 && vr.Chance(0.4);
+                p.PorchFull = vr.Chance(0.45);
+                // First quer: die Decke liegt dann auf den Traufwänden der Schmalseiten auf und muss die halbe Langseite überspannen
+                int half = (int)MathF.Ceiling((longSide - 1) / 2f);
+                if ((p.RidgeAcross || p.Flat) && half > BaseBuilder.Span(mats.ceiling))
+                    mats.ceiling = half <= BaseBuilder.Span(BMat.Beton) ? BMat.Beton : half <= BaseBuilder.Span(BMat.Stahlbeton) ? BMat.Stahlbeton : BMat.Stahl;
+            }
             Foundation(w, p, p.X0, p.Z0, p.X1, p.Z1, mats.found, mats.floor);
             Walls(b, p, mats);
             if (b.Enterable) InnerWalls(b, p, mats.inner);
             int top = p.Yg + StoreyCells;
             if (b.Kind == BuildingKind.GasStation) { FlatRoof(p, top, mats); Canopy(w, b, p, r); }
+            else if (p.Flat) { FlatRoof(p, top, mats); FlatChimney(p, top); }
             else GableRoof(p, top, mats, b.Kind == BuildingKind.House || r.Chance(0.5));
             int porch = Porch(w, b, p, mats);
             if (b.AnnexSide >= 0) Annex(w, b, p, mats, r);
@@ -152,10 +185,13 @@ public static partial class PoiBlocks
         // über dem Keller oder Schacht tragen die feste Kellerdecke bzw. Platte (unzerstörbar, wie bisher)
         if (p.HasShaft)
             foreach (var k in p.Cells.Keys.Where(k => k.y == p.Yg && p.ShaftCells.HasPoint(new Vector2(k.x + 0.5f, k.z + 0.5f))).ToList()) p.Ground.Add(k);
-        p.KeepFurniture.AddRange(Enumerable.Range(0, b.Furniture.Count));
-        p.KeepCrates.AddRange(Enumerable.Range(0, b.Crates.Count));
-        if (!own) DiningSet(b, p, new Rng(Rng.Mix((ulong)b.HouseId + 7, 0x7AB1E)));
-        ApplyState(b, p, r);
+        if (!p.OwnState)
+        {
+            p.KeepFurniture.AddRange(Enumerable.Range(0, b.Furniture.Count));
+            p.KeepCrates.AddRange(Enumerable.Range(0, b.Crates.Count));
+            if (!own) DiningSet(b, p, new Rng(Rng.Mix((ulong)b.HouseId + 7, 0x7AB1E)));
+            ApplyState(b, p, r);
+        }
         Settle(p);
         return p;
     }
@@ -312,7 +348,7 @@ public static partial class PoiBlocks
         int dx = (int)MathF.Floor(door.Pos.X), dz = (int)MathF.Floor(door.Pos.Y);
         bool uX = oz != 0;   // Veranda läuft entlang x
         int lo = uX ? p.X0 : p.Z0, hi = uX ? p.X1 : p.Z1, dc = uX ? dx : dz;
-        int u0 = Math.Max(lo, dc - 2), u1 = Math.Min(hi, dc + 2), P = b.Porch;
+        int u0 = p.PorchFull ? lo : Math.Max(lo, dc - 2), u1 = p.PorchFull ? hi : Math.Min(hi, dc + 2), P = b.Porch;   // Vorbild: Veranda über die ganze Fassade
         int rise = RiseRot(-ox, -oz);
         for (int k = 1; k <= P; k++)
             for (int u = u0; u <= u1; u++)
@@ -320,7 +356,7 @@ public static partial class PoiBlocks
                 int x = uX ? u : dx + ox * k, z = uX ? dz + oz * k : u;
                 Put(p, x, p.Yg - 1, z, BShape.Block, BMat.Holz, 0, Part.Fundament);   // Dielen
                 Column(w, p, x, p.Yg - 1, z, m.found);
-                bool post = k == P && (u == u0 || u == u1);
+                bool post = k == P && (u == u0 || u == u1 || (u1 - u0 > 6 && (u - u0) % 4 == 0 && u1 - u >= 2 && Math.Abs(u - dc) >= 1));
                 if (post)
                 {
                     Put(p, x, p.Yg, z, BShape.Saeule, BMat.Holz, 0, Part.Stuetze);
@@ -463,7 +499,7 @@ public static partial class PoiBlocks
     {
         for (int x = p.X0 + 1; x < p.X1; x++)
             for (int z = p.Z0 + 1; z < p.Z1; z++) Put(p, x, y0, z, BShape.Platte, m.ceiling, 0, Part.Decke);
-        bool ridgeZ = (p.X1 - p.X0) <= (p.Z1 - p.Z0);   // First über der langen Seite
+        bool ridgeZ = RidgeZ(p);
         int a0 = ridgeZ ? p.X0 : p.Z0, a1 = ridgeZ ? p.X1 : p.Z1;   // quer zum First
         int b0 = ridgeZ ? p.Z0 : p.X0, b1 = ridgeZ ? p.Z1 : p.X1;   // längs des Firsts
         (int, int, int) K(int a, int y, int bb) => ridgeZ ? (a, y, bb) : (bb, y, a);
@@ -519,12 +555,23 @@ public static partial class PoiBlocks
     /// <summary>Schornstein aus Ziegel (Katalog „schornstein“) über dem First nahe einer Giebelwand, mit Abdeckplatte.</summary>
     internal static void Chimney(Plan p, int y0)
     {
-        bool ridgeZ = (p.X1 - p.X0) <= (p.Z1 - p.Z0);
+        bool ridgeZ = RidgeZ(p);
         int a0 = ridgeZ ? p.X0 : p.Z0, a1 = ridgeZ ? p.X1 : p.Z1, b0 = ridgeZ ? p.Z0 : p.X0;
         int am = (a0 + a1) / 2, top = y0 + (a1 - a0) / 2;
         for (int y = y0 + 1; y <= top + 1; y++) { var k = ridgeZ ? (am, y, b0 + 1) : (b0 + 1, y, am); Put(p, k.Item1, k.Item2, k.Item3, BShape.Schornstein, BMat.Ziegel, 0, Part.Dach); }
         var c = ridgeZ ? (am, top + 2, b0 + 1) : (b0 + 1, top + 2, am);
         Put(p, c.Item1, c.Item2, c.Item3, BShape.Platte, BMat.Beton, 0, Part.Dach);
+    }
+
+    /// <summary>First über der langen Seite, bei RidgeAcross quer dazu (Giebel zur Langseite).</summary>
+    internal static bool RidgeZ(Plan p) => ((p.X1 - p.X0) <= (p.Z1 - p.Z0)) ^ p.RidgeAcross;
+
+    /// <summary>Schornstein auf dem Flachdach: zwei Zellen über der Decke nahe einer Ecke, mit Abdeckplatte.</summary>
+    internal static void FlatChimney(Plan p, int y0)
+    {
+        int x = p.X0 + 2, z = p.Z1 - 2;
+        for (int y = y0 + 1; y <= y0 + 2; y++) Put(p, x, y, z, BShape.Schornstein, BMat.Ziegel, 0, Part.Dach);
+        Put(p, x, y0 + 3, z, BShape.Platte, BMat.Beton, 0, Part.Dach);
     }
 
     /// <summary>Flachdach: Decke als Platte, ringsum eine Attika aus vollen Blöcken.</summary>
@@ -984,6 +1031,17 @@ public static partial class PoiBlocks
             leaf.OpenYaw = side is 0 or 3 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;
             // fluchtartig verlassen: Haustür steht offen (Ausgangszustand, siehe Interactable.Initial)
             if (p.State == PoiState.Intakt) { leaf.Initial = 1; iw.SetState(leaf, 1); }
+        }
+        // weitere Türblätter der angemeldeten Arten (Plan.Leaves)
+        foreach (var (lpos, lout, ly, lopen) in p.Leaves)
+        {
+            bool alongX = MathF.Abs(lout.Y) > 0.5f;
+            var axis = alongX ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1);
+            var hinge = new Vector3(lpos.X, ly + (2.0f - 0.05f) / 2, lpos.Y) - axis * (1.0f / 2 - 0.03f);
+            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((1.0f - 0.06f) / 2, 0, 0), new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood);
+            leaf.Tag = b.HouseId;
+            leaf.OpenYaw = lout.X + lout.Y < 0 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;   // wie die Haustür: öffnet nach innen
+            if (lopen) { leaf.Initial = 1; iw.SetState(leaf, 1); }
         }
         // Behälter und Möbel (vom Generator geplant), je nach Zustand ausgedünnt
         foreach (int i in p.KeepCrates) { var (pos, table) = b.Crates[i]; BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(pos.X, floor + 0.4f, pos.Y), table); }
