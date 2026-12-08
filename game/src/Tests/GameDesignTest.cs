@@ -37,10 +37,14 @@ public static class GameDesignTest
         Try("Regel R-L4: Kistenarten und Zombie-Beutel wie Undead Legacy", LootKindsRule);
         Try("Regel R-L5: Tier und Qualität nach Beutestufe wie Undead Legacy", LootStageRule2);
         Try("Regel R-E1: Einstellungsliste gültig (Schlüssel eindeutig, Standard im Bereich)", SettingsValid);
+        Try("Regel R-E1: Grafikteil verweist auf GRAFIKOPTIONEN.md und nennt alle Gruppen", SettingsGraphics);
         Try("Regel R-E1: Standardwerte ändern nichts am bisherigen Spiel", SettingsDefaultsIdentity);
         Try("Regel R-E1: geänderte Einstellungen wirken (Beute, Hunger, Durst, Zombietempo, Uhr, Blutmond)", SettingsTakeEffect);
         Try("Regel R-X1: Erfahrungskurve wie Undead Legacy (18.473 × 1,0405 je Stufe, Deckel ab 60, 1 Skillpunkt je Stufe)", XpCurve);
         Try("Regel R-X2: Erfahrungsquellen (Zombie 500, Aufträge steigend, Einstellung Erfahrung wirkt, Spielstand)", XpSourcesRule);
+        Try("Regel R-Z1: Abbauzeiten wie im Vorbild (±20 %)", BreakTimes);
+        Try("Regel R-Z2: Belagerung in der Blutmondnacht (Holz Sekunden, Beton Minuten, Stahl länger)", SiegeWindows);
+        Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
         Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
         Try("Regel R-X3: Beutestufe aus Stufe, Biom und Ort wie Undead Legacy", LootStageRule);
         return res;
@@ -53,6 +57,50 @@ public static class GameDesignTest
         bool ok = a == 18473 && b == 19221 && c60 == c200 && c60 > 150000 && c60 < 200000 && ups == 2 && p.Level == 3 && p.Xp == 5 && p.SkillPoints == 2;
         int kills = (int)Math.Ceiling(a / (double)Progression.KillXp(false));
         return (ok, $"Stufe 1→2 {a}, 2→3 {b}, ab 60 {c60}; {kills} Zombies bis Stufe 2; Aufstieg 2 Stufen → {p.Level}, Rest {p.Xp}, Punkte {p.SkillPoints}");
+    }
+
+    private static Harvest.ToolClass ClassOfMat(BMat m) => m switch { BMat.Holz => Harvest.ToolClass.Wood, BMat.Blech or BMat.Stahl => Harvest.ToolClass.Metal, _ => Harvest.ToolClass.Stone };
+    /// <summary>Sekunden bis zum Bruch eines Blocks mit einem Werkzeug (Spiel: Schaden je Schlag im Spieltakt).</summary>
+    private static float BreakSec(string tool, BMat m) => BaseBuilder.MatHp(m) / Harvest.BlockDamage(tool, ClassOfMat(m)) * Harvest.SwingSec;
+
+    private static (bool, string) BreakTimes()
+    {
+        // Vorbild 7 Days (items.xml/materials.xml, PR #37): Axt/Holzblock 10,2 s, Vorschlaghammer/Beton 171 s, Spitzhacke/Beton 111 s, Rohr (Schlagwaffe)/Ziegel 155 s
+        var cases = new (string tool, BMat m, float vorbild)[] { ("axt", BMat.Holz, 10.2f), ("vorschlaghammer", BMat.Beton, 171f), ("spitzhacke", BMat.Beton, 111f), ("rohr", BMat.Ziegel, 155f) };
+        var parts = new List<string>(); bool ok = true;
+        foreach (var (t, m, v) in cases) { float s = BreakSec(t, m); if (MathF.Abs(s / v - 1f) > 0.2f) ok = false; parts.Add($"{t}/{m} {s:0.0} s (Vorbild {v:0.#})"); }
+        // Werkzeugwahl: Axt für Holz schneller als Spitzhacke, Spitzhacke für Stein schneller als Axt
+        bool tools = BreakSec("axt", BMat.Holz) < BreakSec("spitzhacke", BMat.Holz) && BreakSec("spitzhacke", BMat.Beton) < BreakSec("axt", BMat.Beton);
+        return (ok && tools, string.Join(", ", parts) + $"; passendes Werkzeug schneller: {tools}");
+    }
+
+    private static (bool, string) SiegeWindows()
+    {
+        // Blutmond: Gruppe von 4 Zombies an einem Block; Fenster nach Game-Designer-Abnahme PR #37
+        float dps = 4f * ZombieSim.BlockDamage / ZombieSim.BlockHitSec;
+        float holz = BaseBuilder.MatHp(BMat.Holz) / dps, beton = BaseBuilder.MatHp(BMat.Beton) / dps, stahl = BaseBuilder.MatHp(BMat.Stahl) / dps;
+        bool ok = holz is >= 15f and <= 30f && beton is >= 150f and <= 260f && stahl is >= 300f and <= 520f;
+        return (ok, $"4 Zombies ({dps:0.0} Schaden/s): Holz {holz:0} s, Beton {beton / 60f:0.0} min, Stahl {stahl / 60f:0.0} min");
+    }
+
+    private static (bool, string) HpCost()
+    {
+        var mats = new[] { BMat.Holz, BMat.Blech, BMat.Ziegel, BMat.Beton, BMat.Stahl };
+        float Val(BMat m) => BaseBuilder.Cost(BShape.Block, m).Sum(c => Trade.Value.GetValueOrDefault(c.id) * c.n);
+        var bad = new List<string>(); var parts = new List<string>();
+        for (int i = 0; i < mats.Length; i++)
+        {
+            float v = Val(mats[i]), hp = BaseBuilder.MatHp(mats[i]); parts.Add($"{mats[i]} {hp:0}/{v:0} = {hp / Math.Max(1f, v):0} HP je Marke");
+            if (v <= 0) bad.Add($"{mats[i]} ohne Wert");
+            if (i > 0 && (hp < BaseBuilder.MatHp(mats[i - 1]) || hp / v < BaseBuilder.MatHp(mats[i - 1]) / Val(mats[i - 1]))) bad.Add($"{mats[i]} nicht über {mats[i - 1]}");
+        }
+        // Reparatur: ein Reparaturteil stellt 50 % her und kostet weniger je HP als ein neuer Block
+        foreach (var m in mats.Append(BMat.Putz).Append(BMat.Stahlbeton))
+        {
+            float rep = Trade.Value.GetValueOrDefault(BaseBuilder.RepairItem(m)), perHpRep = rep / (0.5f * BaseBuilder.MatHp(m)), perHpNew = Val(m) / BaseBuilder.MatHp(m);
+            if (rep <= 0 || perHpRep > perHpNew) bad.Add($"Reparatur {m} teurer als Neubau");
+        }
+        return (bad.Count == 0, string.Join(", ", parts) + (bad.Count == 0 ? "; Reparatur je HP günstiger als Neubau" : "; " + string.Join("; ", bad)));
     }
 
     private static (bool, string) XpLegacy()
@@ -328,6 +376,17 @@ public static class GameDesignTest
         var wired = all.Where(d => d.Wired).Select(d => d.Key).OrderBy(k => k).ToArray();
         if (!wired.SequenceEqual(WiredKeys.OrderBy(k => k))) bad.Add("eingebaut: " + string.Join(",", wired));
         return (bad.Count == 0 && all.Count >= 30, bad.Count == 0 ? $"{all.Count} Einstellungen, {wired.Length} eingebaut" : string.Join("; ", bad.Take(6)));
+    }
+
+    private static (bool, string) SettingsGraphics()
+    {
+        var g = GameRules.D.Graphics;
+        bool basic = g.Groups.Length == 8 && g.Presets.Contains(g.Default) && g.Source == "docs/GRAFIKOPTIONEN.md";
+        string file = System.IO.Path.Combine(Godot.ProjectSettings.GlobalizePath("res://"), "..", g.Source ?? "");
+        if (!System.IO.File.Exists(file)) return (basic, $"{g.Groups.Length} Gruppen, Standard {g.Default}; {g.Source} liegt nicht neben dem Spiel (Export), Abgleich übersprungen");
+        var heads = System.IO.File.ReadAllLines(file).Where(l => l.StartsWith("## ")).Select(l => l[3..].TrimStart('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ' ')).ToHashSet();
+        var missing = g.Groups.Where(x => !heads.Contains(x)).ToList();
+        return (basic && missing.Count == 0, missing.Count == 0 ? $"{g.Groups.Length} Gruppen wie in {g.Source}, Standard {g.Default}" : "fehlt in GRAFIKOPTIONEN.md: " + string.Join(", ", missing));
     }
 
     private static (bool, string) SettingsDefaultsIdentity()
