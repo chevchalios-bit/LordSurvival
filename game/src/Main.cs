@@ -169,6 +169,24 @@ public partial class Main : Node3D
         GD.Print("RAUCHTEST: Start");
         StartWorld("LORD-16", null, true);
         while (!_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "belegung")
+        {
+            // LP-6 (Leistungsprüfer): Belegung je Bild beim Laufen durch die Welt (Nachladen von Gelände, Gras, Bauteilen)
+            for (int f = 0; f < 60; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            LordSurvival.Core.AllocProbe.Start();
+            Input.ActionPress("vor"); Input.ActionPress("sprinten");
+            var walk = System.Diagnostics.Stopwatch.StartNew();
+            for (int f = 0; f < 2400; f++)
+            {
+                if (f % 300 == 0) _player.SetLook(_player.Yaw + 0.6f, 0f);   // Bogen, damit neue Chunks kommen
+                _player.Surv.Stamina = 100;
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            }
+            Input.ActionRelease("vor"); Input.ActionRelease("sprinten");
+            LordSurvival.Core.AllocProbe.Stop();
+            GD.Print($"RAUCHTEST Belegung beim Laufen ({walk.Elapsed.TotalSeconds:0} s, Spieler {_player.GlobalPosition}):\n" + LordSurvival.Core.AllocProbe.Report());
+            GetTree().Quit(); return;
+        }
         for (int f = 0; f < 600; f++)
         {
             if (f == 120) Input.ActionPress("vor");
@@ -179,6 +197,8 @@ public partial class Main : Node3D
             await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         }
         Input.ActionRelease("vor");
+        var ladder = await SmokeLadder();
+        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "leiter") { GetTree().Quit(); return; }
         await SmokeVault();
         if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "vault") { GetTree().Quit(); return; }
         await SmokeM2();
@@ -190,7 +210,7 @@ public partial class Main : Node3D
             for (int f = 0; f < 150; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
             int bz = Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0);
             _smokeBlood = (_bm.ActiveDay, bz);
-            GD.Print($"RAUCHTEST M5 Blutmond: Tag {_bm.ActiveDay + 1} {_clock.Format()}, Gruppenstufe {_bm.GroupLevel}, Budget {_bm.Budget}, Welle {_bm.Wave}, erzeugt {_bm.Spawned}, aktiv {bz} (höchstens {BloodMoon.MaxAlive(_bm.GroupLevel)}), Himmel rot {_env.BloodTint:0.00}");
+            GD.Print($"RAUCHTEST M5 Blutmond: Tag {_bm.ActiveDay + 1} {_clock.Format()}, Gruppenstufe {_bm.GroupLevel}, Budget {_bm.Budget}, Welle {_bm.Wave}, erzeugt {_bm.Spawned}, aktiv {bz} (höchstens {BloodMoon.MaxAlive(_bm.GroupLevel)}), ruhend {_sim.Resting} (stillgelegt {_bm.Rested}), Himmel rot {_env.BloodTint:0.00}");
         }
         GD.Print($"RAUCHTEST: {_sim.Active} Zombies, nah {_sim.CountNear}, Horden {_hordes.Hordes.Count}, Chunks {_terrain.LoadedChunks}, Spieler {_player.GlobalPosition}, Gesundheit {_player.Surv.Health:0}, Sim {_simMs:0.000} ms");
         var snap = Snapshot();
@@ -1025,6 +1045,58 @@ public partial class Main : Node3D
 
     /// <summary>M2-Rauchtest: Bunkerzugang, Leiter, Zerstörung mit Statik, Graben, Strom, Speicherstand.</summary>
     /// <summary>Beta P1-1 (0.40): Sprint gegen 1-m-Block → oben (Master v18 02 Bewegung/Parkour). Zwei Fälle: ebener Block, halb eingesunkener Block.</summary>
+    /// <summary>B41-1 (Betatest P1, Bunker 13): von oben mit „vor“ und Blick nach unten auf die Leiter steigen, je Zugangsart.</summary>
+    private async Task<List<string>> SmokeLadder()
+    {
+        var res = new List<string>();
+        var kinds = new[] { BunkerEntrance.Boards, BunkerEntrance.Carpet, BunkerEntrance.Cellar };
+        foreach (var kind in kinds)
+        {
+            var bk = _w.Bunkers.FirstOrDefault(b => b.Entrance == kind && b.Tier >= 1 && b.Tier <= 3) ?? _w.Bunkers.FirstOrDefault(b => b.Entrance == kind);
+            if (bk == null) continue;
+            foreach (var it in _iw.All.Where(i => i.Bunker == bk.Id && i.Kind is IKind.Carpet or IKind.Hatch or IKind.Boards or IKind.Grate).ToList()) _iw.SetState(it, 1);
+            var c3 = new Vector3(bk.Shaft.X, bk.TopY, bk.Shaft.Y);
+            var space = GetWorld3D().DirectSpaceState;
+            // was liegt über der Schachtmitte?
+            var mid = space.IntersectRay(PhysicsRayQueryParameters3D.Create(c3 + Vector3.Up * 1.2f, c3 + Vector3.Down * 1.0f));
+            string midHit = mid.Count == 0 ? "frei" : $"{((Vector3)mid["position"]).Y - bk.TopY:+0.00;-0.00} m ({((Node)mid["collider"]).Name}{(((Node)mid["collider"]).HasMeta("interact") ? $" Objekt {_iw.All[(int)((Node)mid["collider"]).GetMeta("interact")].Kind} Zustand {_iw.All[(int)((Node)mid["collider"]).GetMeta("interact")].State}" : (((Node)mid["collider"]).HasMeta("structure") ? " Bauwerk" : ""))})";
+            Vector3 start = default; bool ok = false;
+            foreach (var d in new[] { Vector3.Back, Vector3.Left, Vector3.Right, Vector3.Forward })   // Luken klappen nach -Z auf: von dort zuletzt
+            {
+                var p = c3 + d * 2.0f;
+                var r = space.IntersectRay(PhysicsRayQueryParameters3D.Create(p + Vector3.Up * 1.5f, p + Vector3.Down * 1.5f));
+                if (r.Count == 0 || MathF.Abs(((Vector3)r["position"]).Y - bk.TopY) > 1.2f) continue;
+                start = (Vector3)r["position"] + Vector3.Up * 0.05f; ok = true; break;
+            }
+            if (!ok) { res.Add($"{kind}: kein Standpunkt"); continue; }
+            var to = c3 - start;
+            for (int f = 0; f < 10; f++) { _player.GlobalPosition = start; _player.ResetMotion(); _player.SetLook(MathF.Atan2(-to.X, -to.Z), -0.9f); await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
+            bool on = false; float minD = 99f;
+            Input.ActionPress("vor");
+            for (int f = 0; f < 720; f++)
+            {
+                await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                on |= _player.OnLadder;
+                minD = MathF.Min(minD, new Vector2(_player.GlobalPosition.X - bk.Shaft.X, _player.GlobalPosition.Z - bk.Shaft.Y).Length());
+                if (_player.GlobalPosition.Y < bk.FloorY + 0.4f && _player.IsOnFloor()) break;
+            }
+            Input.ActionRelease("vor");
+            bool down = _player.GlobalPosition.Y < bk.FloorY + 0.4f;
+            {
+                // was trägt die Figur am Ende? (Strahl unter den Füßen)
+                var pp = _player.GlobalPosition;
+                var hb = space.IntersectRay(PhysicsRayQueryParameters3D.Create(pp + Vector3.Up * 0.5f, pp + Vector3.Down * 0.5f, 0xFFFFFFFF, new Godot.Collections.Array<Rid> { _player.GetRid() }));
+                if (hb.Count > 0) { var n = (Node)hb["collider"]; midHit += $"; unter der Figur {((Vector3)hb["position"]).Y - bk.TopY:+0.00;-0.00} m {n.Name}{(n.HasMeta("interact") ? $" Objekt {_iw.All[(int)n.GetMeta("interact")].Kind} Zustand {_iw.All[(int)n.GetMeta("interact")].State}" : "")} {n.GetParent()?.Name}"; }
+                else midHit += "; unter der Figur nichts";
+                midHit += $"; Figur bei {pp.X - bk.Shaft.X:0.00}/{pp.Z - bk.Shaft.Y:0.00}, Schacht {bk.ShaftRect.Size.X:0.00} m";
+            }
+            res.Add($"{kind} (Bunker {bk.Id}): {(down ? "unten angekommen" : "NICHT unten")}, auf Leiter {on}, kleinster Abstand Schachtmitte {minD:0.0} m, über Schachtmitte {midHit}, Höhe {_player.GlobalPosition.Y - bk.FloorY:0.0} m");
+        }
+        foreach (var l in res) GD.Print("RAUCHTEST Leiter " + l);
+        if (res.Any(l => !l.Contains("unten angekommen"))) GD.PrintErr("RAUCHTEST FEHLER Leiter: Einstieg von oben scheitert (B41-1)");
+        return res;
+    }
+
     private async Task SmokeVault()
     {
         _player.Inv.Add("bau_holz_block", 4);
@@ -1117,22 +1189,7 @@ public partial class Main : Node3D
         Input.ActionRelease("vor");
         await Frames(30);
         GD.Print($"RAUCHTEST M2: Leiter von {bk.FloorY:0.0} bis {maxY:0.0} (Hausboden {bk.TopY:0.0}), jetzt {_player.GlobalPosition.Y:0.0}, auf Leiter {_player.OnLadder}");
-        // c2) Leiter runter (Blick nach unten + vor) und unten weglaufen (Lord 6.12.: schwer runter, unten schwer los)
-        {
-            await Teleport(new Vector3(bk.Shaft.X, bk.TopY + 0.3f, bk.Shaft.Y + 0.1f), MathF.PI, -0.6f);
-            Input.ActionPress("vor");
-            int fDown = -1;
-            for (int f = 0; f < 600 && fDown < 0; f++) { await Frames(1); if (_player.GlobalPosition.Y < bk.FloorY + 0.45f) fDown = f; }
-            Input.ActionRelease("vor");
-            await Frames(10);
-            var at0 = _player.GlobalPosition;
-            Input.ActionPress("zurueck");
-            await Frames(90);
-            Input.ActionRelease("zurueck");
-            await Frames(10);
-            float away = new Vector2(_player.GlobalPosition.X - at0.X, _player.GlobalPosition.Z - at0.Z).Length();
-            GD.Print($"RAUCHTEST M2: Leiter runter in {(fDown < 0 ? "nicht unten" : $"{fDown / 60f:0.0} s")} ({bk.TopY - bk.FloorY:0.0} m), unten weggelaufen {away:0.0} m, auf Leiter {_player.OnLadder}");
-        }
+        // c2) Leiter runter: ersetzt durch SmokeLadder (Boards/Carpet/Cellar von oben, B41-1)
 
         // d) Wand einschlagen, dann Decke ohne Träger
         var st = _structs[bk.Settlement];
@@ -1717,6 +1774,7 @@ public partial class Main : Node3D
         _player.WaterLevel = (x, z) => _w.WaterLevelAt(x, z);
         _player.OnSwing = HandleSwing;
         _player.OnLadderAt = _iw.OnLadder;
+        _player.LadderBoxAt = _iw.LadderBoxAt;
         _player.InCavity = p => _w.BunkerAt(p) != null;
         _player.OnHit = () => { _hud.Hurt(0.35f); if (_dialogOpen) CloseDialog(); };
 
@@ -2058,7 +2116,9 @@ public partial class Main : Node3D
         {
             _tSlow = 1f;
             _prevSlow = true;
-            _prevSpawned = _pop.Update(p, _clock.TotalHours, _rnd);
+            // 10g: in der Blutmondnacht keine neuen Ortszombies und keine Wanderhorden, nur Hordenzombies
+            bool bmNight = _bm.ActiveDay >= 0;
+            _prevSpawned = bmNight ? 0 : _pop.Update(p, _clock.TotalHours, _rnd);
             UpdateRoadWear();
             PopulateBunkers(p);
             UpdateQuest(p);
@@ -2068,7 +2128,7 @@ public partial class Main : Node3D
             var bkHere = _w.BunkerAt(p);
             if (bkHere != null && _bunkersFound.Add(bkHere.Id))
                 _hud.Message(bkHere.Tier == 0 ? "Keller" : $"Bunker entdeckt: Stufe {bkHere.Tier} · {bkHere.TierName} ({bkHere.Rooms.Count(r => !r.Corridor)} Räume)", _now, bkHere.Tier == 0 ? 3 : 7);
-            var h = _hordes.Update(_clock.TotalHours, p, _sim, _rnd);
+            var h = bmNight ? null : _hordes.Update(_clock.TotalHours, p, _sim, _rnd);
             if (h != null) GD.Print($"Horde {h.Id}: {h.Size} Mitglieder, Route {h.Length:0} m");
             WaterMesh.Mat?.SetShaderParameter(LordSurvival.Core.SN.S("rain"), _env.RainAmt);
             var wmsg = _env.UpdateWeather(_clock.TotalHours);
@@ -2267,6 +2327,8 @@ public partial class Main : Node3D
     private void UpdateBloodMoon(Vector3 p)
     {
         int alive = 0;
+        // 10g: reguläre Zombies ruhen in der Blutmondnacht (auch später erzeugte, z. B. Bunker); wer schon nah jagt, bleibt wach
+        if (_bm.ActiveDay >= 0 && BloodMoon.S.RestRegulars) _sim.RestRegulars(p.X, p.Z, BloodMoon.S.RestKeepDistance);
         for (int i = 0; i < ZombieSim.Capacity; i++)
         {
             if (_sim.State[i] == ZState.Free || _sim.BloodMark[i] == 0) continue;
@@ -2278,8 +2340,9 @@ public partial class Main : Node3D
         switch (ev)
         {
             case BloodMoon.Event.Warn: _hud.Message("Der Mond geht heute blutrot auf. Ab 22 Uhr kommen sie von allen Seiten. Verschanze dich!", _now, 10); break;
-            case BloodMoon.Event.Start: _hud.Message($"Blutmond! Welle 1 · Gruppenstufe {_bm.GroupLevel}. Halte bis 4 Uhr durch.", _now, 8); _player.Noise(200f, 3f); break;
+            case BloodMoon.Event.Start: if (BloodMoon.S.RestRegulars) _bm.Rested = _sim.RestRegulars(p.X, p.Z, BloodMoon.S.RestKeepDistance); _hud.Message($"Blutmond! Welle 1 · Gruppenstufe {_bm.GroupLevel}. Halte bis 4 Uhr durch.", _now, 8); _player.Noise(200f, 3f); break;
             case BloodMoon.Event.End:
+                _sim.WakeRested();   // Ruhende übernehmen wieder
                 for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0) { _sim.BloodMark[i] = 0; _sim.State[i] = ZState.Idle; _sim.HomeX[i] = _sim.X[i]; _sim.HomeZ[i] = _sim.Z[i]; }
                 _hud.Message($"Der Morgen graut. Der Blutmond ist vorbei: {_bm.Killed} erledigt. Nächster in etwa {BloodMoon.Interval} Tagen.", _now, 8);
                 break;
@@ -2292,7 +2355,8 @@ public partial class Main : Node3D
 
     private void SpawnBlood(Vector3 p, int n)
     {
-        float tough = BloodMoon.Toughness(_bm.GroupLevel);
+        var grp = BloodMoon.CurrentGroup(_bm);
+        float tough = BloodMoon.Toughness(_bm.GroupLevel) * grp.HpMul;
         for (int k = 0; k < n; k++)
         {
             float x = p.X, z = p.Z;
@@ -2306,6 +2370,7 @@ public partial class Main : Node3D
             if (i < 0) return;
             _sim.BloodMark[i] = 1;
             _sim.Hp[i] *= tough;
+            _sim.Speed[i] *= grp.SpeedMul * (_rnd.NextDouble() < grp.SprintShare ? 1.35f : 1f);
             _sim.TX[i] = p.X; _sim.TZ[i] = p.Z; _sim.Timer[i] = 10f;
         }
     }
@@ -2317,6 +2382,7 @@ public partial class Main : Node3D
         var s = _player.Surv;
         s.Health = 60; s.Stamina = 60; s.Food = MathF.Max(s.Food, 40); s.Water = MathF.Max(s.Water, 40);
         s.Effects.Clear();
+        s.Protect = Survival.RespawnProtect;   // Schutzzeit wie im Vorbild, sonst im Blutmond sofort wieder tot (Code-QS P1, Master v18 10g)
         var target = new Vector3(_spawn.X, _w.Height(_spawn.X, _spawn.Y) + 0.5f, _spawn.Y);
         if (atBed && _bed >= 0)
         {
@@ -2389,7 +2455,7 @@ public partial class Main : Node3D
             {
                 X = _sim.X[i], Z = _sim.Z[i], H = _sim.Heading[i], Hp = _sim.Hp[i], Sp = _sim.Speed[i], S = _sim.RouteS[i], Lat = _sim.Lat[i],
                 HX = _sim.HomeX[i], HZ = _sim.HomeZ[i], Sc = _sim.Scale[i], St = (int)st, Hid = _sim.HordeId[i], Tint = _sim.Tint[i], Tile = _sim.Tile[i], B = _sim.BunkerId[i] + 1, Q = _sim.QuestMark[i], Bm = _sim.BloodMark[i], Ho = _sim.House[i] + 1, Fl = _sim.Storey[i], Sl = _sim.Sleep[i],
-                Mm = _sim.Maimed[i], Gm = LordSurvival.Vfx.VfxSystem.I?.Gore?.Mask[i] ?? 0,
+                Mm = _sim.Maimed[i], Rs = _sim.Rest[i], Gm = LordSurvival.Vfx.VfxSystem.I?.Gore?.Mask[i] ?? 0,
             });
         }
         foreach (var h in _hordes.Hordes.Values)
@@ -2491,6 +2557,7 @@ public partial class Main : Node3D
             _sim.QuestMark[i] = (byte)z.Q;
             _sim.BloodMark[i] = (byte)z.Bm;
             _sim.Maimed[i] = (byte)z.Mm;   // Gliedverlust bleibt nach dem Laden (10f)
+            _sim.Rest[i] = (byte)z.Rs;     // Ruhende ruhen weiter, Geweckte bleiben wach (10g)
             if (z.Gm != 0 && LordSurvival.Vfx.VfxSystem.I?.Gore is { } gs) gs.Mask[i] = (ushort)Math.Clamp(z.Gm, 0, LordSurvival.Vfx.VfxGore.MaxMask);
             if (z.Ho > 0 && z.Ho <= _w.Houses.Count && z.B == 0) { _sim.House[i] = (short)(z.Ho - 1); var hz = _w.Houses[z.Ho - 1]; _sim.Storey[i] = (byte)(hz.Stair != null && z.Fl == 1 ? 1 : 0); _sim.Y[i] = hz.GroundY + _sim.Storey[i] * Building.StoreyH; _sim.Sleep[i] = (byte)z.Sl; }
             if (z.Hid >= 0 && _hordes.Hordes.TryGetValue(z.Hid, out var h)) h.Alive++;

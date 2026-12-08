@@ -76,6 +76,14 @@ public sealed class InteractWorld
         if (BunkerLights.TryGetValue(bunker, out var l)) foreach (var x in l) x.Visible = true;
     }
 
+    /// <summary>Leiterschacht an diesem Punkt (für den Einstieg von oben: zur Schachtmitte ziehen), sonst null.</summary>
+    public Aabb? LadderBoxAt(Vector3 p)
+    {
+        foreach (var (box, top, gate) in Ladders)
+            if (box.HasPoint(p) && (p.Y < top - 0.6f || gate == null || gate.State != 0)) return box;
+        return null;
+    }
+
     public bool OnLadder(Vector3 p)
     {
         // oben nur, wenn der Zugang offen ist (sonst schwebt man über geschlossener Luke)

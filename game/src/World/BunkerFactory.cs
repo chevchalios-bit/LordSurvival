@@ -69,7 +69,7 @@ public static class BunkerFactory
         Ladder(st, sr, y0, sy1);
         Interactable gate = null;
         foreach (var it in iw.All) if (it.Bunker == b.Id && it.Kind is IKind.Hatch or IKind.Boards or IKind.Grate) gate = it;
-        iw.Ladders.Add((new Aabb(new Vector3(sr.Position.X + 0.05f, y0 - 0.2f, sr.Position.Y + 0.05f), new Vector3(sr.Size.X - 0.1f, sy1 + 0.9f - (y0 - 0.2f), sr.Size.Y - 0.1f)), sy1, gate));
+        iw.Ladders.Add((new Aabb(new Vector3(sr.Position.X + 0.05f, y0 - 0.2f, sr.Position.Y + 0.05f), new Vector3(sr.Size.X - 0.1f, sy1 + 1.3f - (y0 - 0.2f), sr.Size.Y - 0.1f)), sy1, gate));   // bis 1,3 m über die Oberkante: wer oben über dem offenen Schacht steht, greift die Leiter (B41-1)
 
         // Einrichtung
         var lights = new List<Light3D>();

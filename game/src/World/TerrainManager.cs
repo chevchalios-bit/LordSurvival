@@ -212,6 +212,11 @@ public partial class TerrainManager : Node3D
         foreach (var k in remove) { Free(_chunks[k]); _chunks.Remove(k); }
     }
 
+    /// <summary>Schürzentiefe: 6 m plus Höhenspanne entlang der Kante (Risse zwischen Detailstufen).</summary>
+    public static float SkirtDepth(float span) => 6f + span;
+    /// <summary>Fenster in Rasterpunkten, das ein Feld der gröbsten Stufe (8 Punkte) abdeckt.</summary>
+    public static int SkirtWin(int step) => Math.Max(1, 8 / step);
+
     private void BuildJob(Job j)
     {
         int step = j.Lod == 0 ? 1 : j.Lod == 1 ? 4 : 8; // Rasterpunkte (2 m)
@@ -255,7 +260,12 @@ public partial class TerrainManager : Node3D
             for (int t = 0; t <= n; t++)
             {
                 int e = edge(t);
-                verts[sv] = verts[e] - new Vector3(0, 6f, 0); norms[sv] = norms[e]; cols[sv] = cols[e]; sv++;
+                // Tiefe nach Höhenspanne im Fenster der gröbsten Stufe (16 m): an steilen Bergen
+                // weicht die grobe Nachbarkante weit mehr als 6 m ab (Betatest: Himmel durch den Berg).
+                float lo = verts[e].Y, hi = lo;
+                for (int q = Math.Max(0, t - SkirtWin(step)); q <= Math.Min(n, t + SkirtWin(step)); q++)
+                { float y = verts[edge(q)].Y; if (y < lo) lo = y; if (y > hi) hi = y; }
+                verts[sv] = verts[e] - new Vector3(0, SkirtDepth(hi - lo), 0); norms[sv] = norms[e]; cols[sv] = cols[e]; sv++;
             }
             for (int t = 0; t < n; t++)
             {
@@ -330,7 +340,7 @@ public partial class TerrainManager : Node3D
         if (j.Collision && j.Faces != null)
         {
             c.Body = new StaticBody3D();
-            c.Body.SetMeta("terrain", true);
+            c.Body.SetMeta(LordSurvival.Core.SN.S("terrain"), true);
             var shape = new ConcavePolygonShape3D();
             shape.SetFaces(j.Faces);
             c.Body.AddChild(new CollisionShape3D { Shape = shape });
@@ -341,7 +351,7 @@ public partial class TerrainManager : Node3D
             if (j.Stumps != null)
                 foreach (var t in j.Stumps)
                 {
-                    var cs = new CollisionShape3D { Shape = new CylinderShape3D { Radius = 0.3f * t.Basis.Scale.X, Height = 0.9f } };
+                    var cs = new CollisionShape3D { Shape = Trunk(0.3f * t.Basis.Scale.X, 0.9f) };
                     cs.Position = t.Origin + new Vector3(0, 0.45f, 0);
                     c.Body.AddChild(cs);
                 }
@@ -367,13 +377,22 @@ public partial class TerrainManager : Node3D
         }
     }
 
+    // LP-6: Stammformen je Halbmesser (1 cm) und Höhe teilen statt je Baum neu anlegen (nur im Hauptfaden benutzt)
+    private static readonly Dictionary<(int, int), CylinderShape3D> _trunks = new();
+    private static CylinderShape3D Trunk(float radius, float height)
+    {
+        var k = ((int)MathF.Round(radius * 100f), (int)MathF.Round(height * 100f));
+        if (!_trunks.TryGetValue(k, out var sh)) _trunks[k] = sh = new CylinderShape3D { Radius = k.Item1 / 100f, Height = k.Item2 / 100f };
+        return sh;
+    }
+
     private static void AddTrunk(StaticBody3D body, Transform3D t, long key, bool pine)
     {
-        var cs = new CollisionShape3D { Shape = new CylinderShape3D { Radius = 0.25f * t.Basis.Scale.X, Height = 6f } };
+        var cs = new CollisionShape3D { Shape = Trunk(0.25f * t.Basis.Scale.X, 6f) };
         cs.Position = t.Origin + new Vector3(0, 3f, 0);
-        cs.SetMeta("tree", key);
-        cs.SetMeta("tree_scale", t.Basis.Scale.X);
-        cs.SetMeta("tree_pine", pine);
+        cs.SetMeta(LordSurvival.Core.SN.S("tree"), key);
+        cs.SetMeta(LordSurvival.Core.SN.S("tree_scale"), t.Basis.Scale.X);
+        cs.SetMeta(LordSurvival.Core.SN.S("tree_pine"), pine);
         body.AddChild(cs);
     }
 

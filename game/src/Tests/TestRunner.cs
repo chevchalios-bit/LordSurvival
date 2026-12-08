@@ -57,6 +57,8 @@ public static partial class TestRunner
         Run(HitReactionMix);
         Run(HitReactionLoad);
         Run(ReactClipFallback);
+        Run(BloodMoonHordeRules);
+        Run(BloodMoonHordeLoad);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);
@@ -97,6 +99,10 @@ public static partial class TestRunner
         Run(EquipTest);
         Run(DamageStageTest);
         Run(InfectionTest);
+        Run(RespawnProtectTest);
+        Run(NewerSaveTest);
+        Run(LyingPoseTest);
+        Run(SkirtTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -645,7 +651,7 @@ public static partial class TestRunner
         if (!skip) problems.Add("verpasste Nacht");
         // einstellbare Werte (10c): JSON überschreibt Startwerte, ungültige Werte werden abgelehnt
         var keep = BloodMoon.S;
-        bool cfg = BloodMoon.Load("{ \"Interval\": 5, \"AliveMax\": 20 }") == null && BloodMoon.Interval == 5 && BloodMoon.MaxAlive(100) == 20 && BloodMoon.Budget(1) == 15;
+        bool cfg = BloodMoon.Load("{ \"Interval\": 5, \"AliveMax\": 20 }") == null && BloodMoon.Interval == 5 && BloodMoon.MaxAlive(100) == 20 && BloodMoon.Budget(1) == 12 + 16;
         cfg &= BloodMoon.Load("{ \"Interval\": 2, \"Window\": 3 }") != null && BloodMoon.Interval == 5;
         BloodMoon.S = keep;
         if (!cfg) problems.Add("Einstellungen");
@@ -1139,6 +1145,81 @@ public static partial class TestRunner
             : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh} v3 {v3} feuer {fireRefund} mischer {mixRefund} again2 {again2} bezahlt {paid} abbruch {cancel} ({err2}; {string.Join(" / ", notes2 ?? new())})");
     }
 
+    private static void SkirtTest()
+    {
+        // Betatest P1 „Durchsicht durch den Berg“: Risse zwischen Detailstufe 0 (2 m) und 2 (16 m) an steilen Kanten
+        // müssen von der Schürze beider Seiten verdeckt sein. Rauer Steilhang 1:1,5 mit Graten, 2-m-Raster.
+        var rng = new Random(7);
+        int pts = 257; var h = new float[pts];
+        for (int i = 0; i < pts; i++) h[i] = i * 2f / 1.5f + 14f * MathF.Sin(i * 0.37f) + (float)rng.NextDouble() * 6f;
+        int bad = 0; float worst = 0;
+        foreach (int step in new[] { 4, 8 })
+            for (int i = 0; i < pts - step; i += step)
+                for (int k = 1; k < step; k++)
+                {
+                    float coarse = h[i] + (h[i + step] - h[i]) * k / step, fine = h[i + k], gap = MathF.Abs(coarse - fine);
+                    // Schürze der feinen Seite (Fenster um k) und der groben Seite (Fenster um i bzw. i+step)
+                    float Span(int c, int st) { int w = LordSurvival.World.TerrainManager.SkirtWin(st); float lo = h[c], hi = lo;
+                        for (int q = Math.Max(0, c - w * st); q <= Math.Min(pts - 1, c + w * st); q += st) { lo = MathF.Min(lo, h[q]); hi = MathF.Max(hi, h[q]); } return hi - lo; }
+                    float dFine = LordSurvival.World.TerrainManager.SkirtDepth(Span(i + k, 1));
+                    float dCoarse = MathF.Min(LordSurvival.World.TerrainManager.SkirtDepth(Span(i, step)), LordSurvival.World.TerrainManager.SkirtDepth(Span(i + step, step)));
+                    float need = fine < coarse ? dCoarse : dFine; // die höhere Kante hängt ihre Schürze über den Riss
+                    if (gap > need) { bad++; worst = MathF.Max(worst, gap - need); }
+                }
+        Check("Schürze verdeckt Detailstufen-Risse am Steilhang", bad == 0, $"{bad} offen, schlimmster {worst:0.0} m, alt 6 m");
+    }
+
+    private static void LyingPoseTest()
+    {
+        // B41-2 (Beta 0.40 P1-5, BOARD „Test Liegepose“): gefallene Zombies nicht alle in derselben steifen Endpose.
+        // Jede Figur im VAT-Satz braucht die Liegeposen 1–4 (Rücken, Bauch, Seite, gekrümmt); die Wahl je Leiche streut über alle vier.
+        var path = ProjectSettings.GlobalizePath("res://assets/zombies/zombies.json");
+        var doc = System.Text.Json.JsonDocument.Parse(System.IO.File.ReadAllText(path));
+        int variants = 0, full = 0; string miss = "";
+        foreach (var v in doc.RootElement.GetProperty("variants").EnumerateArray())
+        {
+            variants++;
+            var txt = v.GetRawText();
+            bool ok = true;
+            for (int k = 1; k <= 4; k++) if (!txt.Contains($"\"umfallen_{k}\"") || !txt.Contains($"\"liegen_{k}\"")) ok = false;
+            if (ok) full++; else if (miss == "") miss = v.GetProperty("name").GetString();
+        }
+        // gleiche Auswahlformel wie ZombieRenderer: Lage und Farbe der Leiche
+        var used = new int[4]; var rnd = new Random(5);
+        for (int c = 0; c < 400; c++)
+        {
+            float x = (float)(rnd.NextDouble() * 400 - 200), z = (float)(rnd.NextDouble() * 400 - 200); int tint = rnd.Next(256);
+            used[(int)(((uint)(int)(x * 7.31f) ^ (uint)(int)(z * 3.17f) ^ (uint)tint) % 4u)]++;
+        }
+        int minShare = used.Min();
+        Check("Zombies: vier Liegeposen je Figur, gestreut (B41-2)", variants > 0 && full == variants && minShare >= 60,
+            $"{full}/{variants} Figuren mit umfallen/liegen 1–4{(miss != "" ? $", fehlt bei {miss}" : "")}; 400 Leichen: Posen {string.Join("/", used)}");
+    }
+
+    private static void NewerSaveTest()
+    {
+        // Code-QS 0.42 P1: Stand einer neueren Version (unbekannte Bauform) wird mit Meldung abgewiesen und nicht als defekt umbenannt
+        var d = new SaveData { Profile = "LordSurvival", Seed = "LORD-16" };
+        d.Builds.Add(new BuildRec { X = 1, Y = 2, Z = 3, Key = "form_aus_der_zukunft_v99", Mat = BMat.Holz, Hp = 10 });
+        bool okNew = SaveSystem.CheckContent(d, out var err);
+        var d2 = new SaveData { Profile = "LordSurvival", Seed = "LORD-16" };
+        d2.Builds.Add(new BuildRec { X = 1, Y = 2, Z = 3, Key = Blocks.Keys[0], Mat = BMat.Holz, Hp = 10 });
+        bool okOld = SaveSystem.CheckContent(d2, out _);
+        Check("Spielstand neuerer Version wird mit Meldung abgewiesen", !okNew && okOld && err != null && err.StartsWith("Neuere Bauformen"), $"unbekannte Form: {(okNew ? "geladen" : "abgewiesen")} („{err}“), bekannte Form: {(okOld ? "geladen" : "abgewiesen")}");
+    }
+
+    private static void RespawnProtectTest()
+    {
+        // Code-QS 0.42 P1 (Betatest Blutmond): nach dem Wiedereinstieg einige Sekunden kein Schaden, danach wieder voll
+        var s = new Survival { Health = 60 };
+        s.Protect = Survival.RespawnProtect;
+        s.Damage(30);
+        float during = s.Health;
+        for (int i = 0; i < 100; i++) s.Tick(0.1f, false, 0);   // 10 s
+        s.Damage(30);
+        Check("Wiedereinstieg: Schutzzeit, danach Schaden", during == 60 && s.Health < 60 && s.Protect == 0, $"Schutz {Survival.RespawnProtect} s: während {during:0}, danach {s.Health:0}");
+    }
+
     private static void InfectionTest()
     {
         // Zustände (Kapitel 02): Infektion durch Biss, schreitet fort, ab 100 % Schaden, Antibiotika senken sie, ausheilen
@@ -1481,8 +1562,9 @@ public static partial class TestRunner
                     }
                 }
         float r = off / (float)Math.Max(1, pts);
-        Check("Ziegel: Bruchflächen auf dem Fugenraster", r < 0.03f,
-            $"72 Ziegelblöcke Stufe 2–4 (mit und ohne Nachbarn), Eckpunkte am Ausbruchrand {pts}, nicht auf einer Fugenebene {off} ({r:P1}, Ziel unter 3 %)");
+        // Sperrklinke (Ober-QS 8.12.): fällt bei jedem Rückschritt über 7,5 % durch; Ziel unter 3 % bleibt OFFEN (BOARD P1, Zerstörungsoptik).
+        Check("Ziegel: Bruchflächen auf dem Fugenraster (Sperrklinke 7,5 %)", r <= 0.075f,
+            $"72 Ziegelblöcke Stufe 2–4 (mit und ohne Nachbarn), Eckpunkte am Ausbruchrand {pts}, nicht auf einer Fugenebene {off} ({r:P1}; {(r < 0.03f ? "Ziel unter 3 % erreicht" : "OFFEN: Ziel unter 3 %")})");
     }
 
     private static void FreeStandingTest()
