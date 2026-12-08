@@ -89,9 +89,9 @@ internal static class LandBau
             if (p.Yg - ground <= 0.6f)
             {
                 Put(p, rx, p.Yg - 1, rz, Plate(4, 8), m, RiseRot(-o.x, -o.z), Part.Fundament);
-                Column(w, p, rx, p.Yg - 1, rz, m);
+                Column(w, p, rx, p.Yg - 1, rz, BMat.Ziegel);   // Bohlenrampe auf Ziegelunterbau
             }
-            else StepsAt(w, p, c, o, m, 0);
+            else StepsAt(w, p, c, o, m, 0, BMat.Ziegel);
         }
     }
 

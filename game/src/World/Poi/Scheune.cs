@@ -66,7 +66,7 @@ internal static class Scheune
         int v = LandBau.Variant(b, 3);
         var f = new LandBau.Frame(p, b.DoorSide);
         var m = LandBau.Wood;
-        Foundation(w, p, p.X0, p.Z0, p.X1, p.Z1, m.found, m.floor);   // Tenne Beton, Unterbau Ziegel (Bruchstein folgt)
+        Foundation(w, p, p.X0, p.Z0, p.X1, p.Z1, m.found, BMat.Holz);   // Tenne Bohlen, Unterbau Ziegel (Bruchstein folgt)
         Walls(b, p, m);
         LandBau.Ring(p, p.Yg + 3, m.wall);
         int brick = v == 1 ? 0 : v == 2 ? 2 : 1;
@@ -116,8 +116,8 @@ internal static class Scheune
 
         if (b.AnnexSide >= 0) LeanTo(w, b, p, b.AnnexSide, 3, v == 2);
         if (b.Enterable) DoorSteps(w, b, p, BMat.Ziegel, m.found, 0);
-        LandBau.GateRamp(w, p, f, u0, gw, BMat.Ziegel);
-        if (back is LandBau.Frame bf) { var (bu, bw) = Gate(bf); LandBau.GateRamp(w, p, bf, bu, bw, BMat.Ziegel); }
+        LandBau.GateRamp(w, p, f, u0, gw, BMat.Holz);
+        if (back is LandBau.Frame bf) { var (bu, bw) = Gate(bf); LandBau.GateRamp(w, p, bf, bu, bw, BMat.Holz); }
 
         if (p.State == PoiState.Ruine) return;
         // Heu und Stroh: Ballenstapel auf den Heuböden, ein Stapel in der Tenne, Wagen, Werkzeug

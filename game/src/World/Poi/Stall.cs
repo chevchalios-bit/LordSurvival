@@ -107,7 +107,7 @@ internal static class Stall
         if (b.Enterable) DoorSteps(w, b, p, BMat.Ziegel, m.found, 0);
         var gf = new LandBau.Frame(p, (b.DoorSide + 3) % 4);
         int gu = Enumerable.Range(0, gf.Wu + 1).FirstOrDefault(u => gf.At(u, 0) == f.At(0, 1) || gf.At(u, 0) == f.At(0, 2));
-        LandBau.GateRamp(w, p, gf, gu, 2, BMat.Ziegel);
+        LandBau.GateRamp(w, p, gf, gu, 2, BMat.Holz);
 
         if (p.State == PoiState.Ruine) return;
         var rr = new Rng(Rng.Mix((ulong)b.HouseId + 13, 0x57A11));

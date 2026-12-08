@@ -58,7 +58,7 @@ internal static class Schuppen
         int porch = b.Porch > 0 ? Porch(w, b, p, m) : 0;
         if (b.Enterable)
         {
-            if (v == 1) { int u0 = Math.Max(1, (f.Wu - 1) / 2); LandBau.GateRamp(w, p, f, u0, 2, BMat.Ziegel); }
+            if (v == 1) { int u0 = Math.Max(1, (f.Wu - 1) / 2); LandBau.GateRamp(w, p, f, u0, 2, BMat.Holz); }
             else DoorSteps(w, b, p, BMat.Holz, m.found, porch);
         }
         if (p.State == PoiState.Ruine) return;

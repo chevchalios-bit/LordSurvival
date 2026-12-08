@@ -48,7 +48,7 @@ public static class PoiLaendlichTest
         var problems = new List<string>();
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
         var variants = new Dictionary<BuildingKind, HashSet<int>>();
-        int n = 0, maxCells = 0; long cells = 0;
+        int n = 0, maxCells = 0, litterB = 0; long cells = 0, litterN = 0;
         var lintel = PoiBlocks.Lintel;
         foreach (var w in worlds)
             foreach (var s in w.Settlements)
@@ -80,6 +80,12 @@ public static class PoiLaendlichTest
                         if (!b.Interior.HasPoint(o.Inside)) problems.Add($"{id}: Öffnung führt nicht hinein");
                         if (!o.Door && p.State == PoiState.Intakt && !p.Cells.ContainsKey(c)) problems.Add($"{id}: Fenster ohne Rahmen");
                     }
+                    // Streugut (Lord 14:38, W3_ueberwuchert): vorhanden, nie vor Türen/Toren, nicht in Bauteilen
+                    var litter = p.Props.Where(q => q.name is "Fass" or "Blech" or "Eimer" or "Kanister" or "Sack" or "Brett" or "Papier" or "Dose" or "Stroh").ToList();
+                    litterN += litter.Count; litterB++;
+                    if (litter.Count == 0) problems.Add($"{id}: ohne Streugut");
+                    foreach (var o in b.Openings.Where(o => o.Door))
+                        if (litter.Any(q => q.name != "Stroh" && new Vector2(q.c.X, q.c.Z).DistanceTo(o.Outside) < 0.9f)) { problems.Add($"{id}: Streugut vor Tür/Tor"); break; }
                     if (p.State != PoiState.Intakt) continue;
                     // Hülle: nur Öffnungen (Türen, Tore, Fenster) offen; der Unterstand ist vorn offen
                     if (b.Kind != BuildingKind.Shelter)
@@ -130,7 +136,7 @@ public static class PoiLaendlichTest
                 if (seen.GetValueOrDefault((k, st)) == 0) problems.Add($"{k} {st} kommt in keiner Welt vor");
             if (variants.GetValueOrDefault(k)?.Count is not >= 3) problems.Add($"{k}: nur {variants.GetValueOrDefault(k)?.Count ?? 0} Varianten");
         }
-        string detail = $"{n} Gebäude, Ø {(n > 0 ? cells / n : 0)} Blöcke (max. {maxCells}); " + string.Join(", ", seen.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key.Item1} {kv.Key.Item2} {kv.Value}"));
+        string detail = $"{n} Gebäude, Ø {(n > 0 ? cells / n : 0)} Blöcke (max. {maxCells}), Ø {(litterB > 0 ? (float)litterN / litterB : 0):0.0} Streugut-Teile; " + string.Join(", ", seen.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key.Item1} {kv.Key.Item2} {kv.Value}"));
         return (problems.Count == 0, problems.Count == 0 ? detail : string.Join("; ", problems.Take(12)) + $" ({problems.Count} Befunde) · " + detail);
     }
 
