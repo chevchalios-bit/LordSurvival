@@ -139,6 +139,7 @@ public static class Grossbau
         "Kueche" => RoomKind.Kueche,
         "Schlafsaal" or "Zelle" or "Krankenzimmer" => RoomKind.Schlafen,
         "Lager" or "Archiv" or "Waffen" => RoomKind.Lager,
+        "Haftflur" or "Galerie" => RoomKind.Halle,
         "Geraete" or "Labor" => RoomKind.Werkstatt,
         "Halle" or "Turnhalle" or "Aula" => RoomKind.Halle,
         _ => RoomKind.Wohnen,
@@ -151,6 +152,13 @@ public static class Grossbau
         b.Gross = Daten(b, Krankenhaus.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x4B4)));
     }
     internal static void HospitalOpenings(Building b, Rng r) => Krankenhaus.Oeffnungen(b);
+    internal static void Prison(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Gefaengnis.Entwurf(b, p, EntwurfRng(b, 0x6EF)), r);
+    internal static void PrisonPlan(WorldGen w, Settlement s, Building b, Rng r)
+    {
+        b.Height = PoiBlocks.StoreyCells * Gefaengnis.Grundform(b).geschosse;
+        b.Gross = Daten(b, Gefaengnis.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x6EF)));
+    }
+    internal static void PrisonOpenings(Building b, Rng r) => Gefaengnis.Oeffnungen(b);
 
     /// <summary>Prüfdaten des letzten Entwurfs (Test, Vorschau): Grundfläche, Außen-/Innenwände je Geschoss, Öffnungen, Treppenpodeste, Räume.</summary>
     public sealed class Info
@@ -174,6 +182,7 @@ public static class Grossbau
         var sizes = kind switch
         {
             BuildingKind.Police => new[] { new Vector2(24, 22), new Vector2(29, 15), new Vector2(26, 22), new Vector2(22, 14), new Vector2(30, 24), new Vector2(16, 13), new Vector2(20, 16) },
+            BuildingKind.Prison => new[] { new Vector2(40, 36), new Vector2(48, 40), new Vector2(56, 44), new Vector2(36, 34), new Vector2(60, 50) },
             BuildingKind.Hospital => new[] { new Vector2(32, 24), new Vector2(40, 22), new Vector2(45, 30), new Vector2(30, 18), new Vector2(36, 28) },
             BuildingKind.School => new[] { new Vector2(30, 15), new Vector2(36, 18), new Vector2(26, 16), new Vector2(40, 20), new Vector2(32, 19) },
             BuildingKind.FireStation => new[] { new Vector2(16, 14), new Vector2(20, 18), new Vector2(18, 16), new Vector2(20, 14), new Vector2(17, 17) },
@@ -246,6 +255,9 @@ public static class Grossbau
         public int Geschosse => Fluegel.Count == 0 ? 1 : Fluegel.Max(f => f.s1);
         /// <summary>Leiterschacht im Gebäude: Holzleiter durch die Decken der Geschosse s0 bis s1 − 1 (Turm, Hochbehälter), oberstes Geschoss über Dachluken.</summary>
         public readonly List<(int i, int j, int s0, int s1)> Schaechte = new();
+        /// <summary>Umfassungsmauer (Gefängnis, Militär): Rand des Rechtecks i0..i1, j0..j1, Höhe in Zellen, oben Gitter; Lücken (Tor) und Zellen im Gebäude frei.</summary>
+        public (int i0, int j0, int i1, int j1, int h)? Mauer;
+        public readonly HashSet<(int i, int j)> MauerTor = new();
         /// <summary>Luftraum (Turnhalle, Halle mit doppelter Höhe): Zellen i0..i1, j0..j1 im Geschoss s haben keinen Boden (keine Decke darunter).</summary>
         public readonly List<(int i0, int j0, int i1, int j1, int s)> Luftraum = new();
         /// <summary>Bauform (Variante) für Vorschau/Test und Beutetabelle des Endraums (Kapitel 09).</summary>
@@ -328,6 +340,7 @@ public static class Grossbau
         Decken(c);
         Dach(c);
         Vordaecher(c);
+        Mauern(c);
         Eingaenge(c);
         Leitern(c);
         PoiBlocks.TrimPlinth(p);
@@ -688,6 +701,34 @@ public static class Grossbau
                     if (j == -depth && (i == i0 || i == i1))
                         for (int y = p.Yg; y < p.Yg + 2; y++) Put(p, q.x, y, q.z, BShape.Saeule, BMat.Stahl, 0, PoiBlocks.Part.Stuetze);
                 }
+    }
+
+    /// <summary>Umfassungsmauer aus Beton (Wand ¼ m mittig, Ecken nach Nachbarschaft), auf gemauertem Sockel bis ins Gelände, oben ein Stahlgitter (Übersteigschutz).</summary>
+    private static void Mauern(Ctx c)
+    {
+        if (c.Bau.Mauer is not { } m) return;
+        var p = c.P;
+        var ring = new HashSet<(int, int)>();
+        for (int i = m.i0; i <= m.i1; i++)
+            for (int j = m.j0; j <= m.j1; j++)
+            {
+                if (i != m.i0 && i != m.i1 && j != m.j0 && j != m.j1) continue;
+                if (c.Bau.MauerTor.Contains((i, j))) continue;
+                var q = c.L.Zelle(i, j);
+                if (c.Fp[0].Contains(q)) continue;
+                ring.Add(q);
+            }
+        // Anschluss an Gebäudewände (Turm in der Mauerecke) zählt als Nachbar
+        bool N(int x, int z) => ring.Contains((x, z)) || c.Aussen[0].Contains((x, z));
+        foreach (var (x, z) in ring.OrderBy(k => k))
+        {
+            Put(p, x, p.Yg - 1, z, BShape.Block, PoiBlocks.PlinthMat, 0, PoiBlocks.Part.Fundament);
+            Column(c, x, p.Yg - 1, z, PoiBlocks.PlinthMat);
+            var (shape, rot) = WallShape(N(x, z - 1), N(x + 1, z), N(x, z + 1), N(x - 1, z));
+            for (int y = p.Yg; y < p.Yg + m.h; y++) Put(p, x, y, z, shape, BMat.Beton, rot, PoiBlocks.Part.Wand);
+            bool alongX = N(x - 1, z) || N(x + 1, z);
+            Put(p, x, p.Yg + m.h, z, Key("gi_8_m"), BMat.Stahl, alongX ? 0 : 1, PoiBlocks.Part.Gelaender);
+        }
     }
 
     /// <summary>Stufen vor jeder Außentür und jedem Tor bis zum Gelände (wie PoiBlocks.DoorSteps: flache Treppe, 0,25 m Stufe); vor Toren eine flache Rampe.</summary>
