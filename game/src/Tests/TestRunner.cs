@@ -59,6 +59,7 @@ public static partial class TestRunner
         Run(ReactClipFallback);
         Run(BloodMoonHordeRules);
         Run(BloodMoonHordeLoad);
+        Run(BloodSimpleBehaviour);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);
