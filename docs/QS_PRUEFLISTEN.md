@@ -48,6 +48,8 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 
 ## 0a. Master-Abgleich (Lord 8.12. 09:33) – Pflicht für jede Abgabe
 - [ ] QS_CHECK hat den Abschnitt „Master-Abgleich“: je Änderung die Master-Stelle (Kapitel, z. B. 04d) oder der Nachtrag (docs/nachtraege/…), und „entspricht“ oder „Abweichung auf Lords Wunsch vom …“.
+- [ ] (Nachtrag K) Mechanik-Abgaben nennen die Undead-Legacy-Entsprechung (Datei/Eintrag) oder „kein UL-Vorbild“; Abweichung von UL ohne Lords Wunsch = P1.
+- [ ] (Nachtrag L) Neue Spielregel-Werte sind Daten mit Standard aus dem Vorbild und als Option einstellbar, wo das Vorbild es erlaubt; fest im Code = P2, fehlende Option für Hordenzombies je Spieler = P1.
 - Fehlt der Abschnitt: UNGEPRÜFT zurück. Abweichung ohne Lords Wunsch: P1. Lords neuer Wunsch ohne Nachtrag: P1 an Ober-QS (Nachtrag am selben Tag).
 
 ## A. Jede Vorschau (Lord 17:57)
