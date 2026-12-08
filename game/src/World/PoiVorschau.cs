@@ -132,6 +132,8 @@ public partial class PoiVorschau : Node3D
         PoiBlocks.PreviewPlinth = hang ? null : Sockel;   // Außentreppe bis zur Vorschau-Ebene (am Hang bis zum echten Gelände)
         var p = PoiBlocks.Build(st, pick.b, pick.s, new List<BuildingFactory.ContainerInfo>(), w, new InteractWorld(), null,
             new Rng(Rng.Mix(w.SeedHash, (ulong)(pick.s.Id * 1000 + pick.i) + 0xB10C)));
+        var (sEnd, sGap) = PoiBlocks.StairCheck(w, p);
+        GD.Print($"PoiVorschau Treppen (Nachtrag R): Laufende über Gelände max {sEnd:0.00} m, Spalt unter Unterbau max {sGap:0.00} m");
         var root = st.Instantiate();
         if (hang) root.AddChild(Gelaende(w, pick.b.Plot.Grow(16f)));
         AddChild(root);
