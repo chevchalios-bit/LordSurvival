@@ -20,6 +20,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 
 - PR #8 Waffen W1 (0b9b8edd): Makarov R3 frei (Bild-QS + Ober-QS), Faust/Rohr/Machete frei; P1 Axt „Treffen“ (Blatt nicht im Bild). Danach Code-QS + Bündel mit #36/35cb6836.
 - PR #37 Haltbarkeit/Schaden nach Vorbild (2db0670a): Ober-QS + Game Designer frei; Code-QS P1 (Test HpLegacy-Umrechnung), P2 Division durch 0.
+- PR #40 Gegner-KI (236ecf60): GESPERRT (25-m-Ausnahme, Doppelarbeit, Standard 64 → 150, QS_CHECK 0a fehlt).
 - PR #38 (56730413) und #39 (21e94206) ENDFREI 8.12. 11:10 Berlin; #38 zuerst, #39 nach Konfliktlösung (TestRunner, LEISTUNG.md) neu prüfen (Code-QS + Ober-QS, nur Konfliktdelta).
 - claude/abschalten-812 (Nachtrag I Code): Volllauf läuft.
 - Game-Designer-Patch R-E1/R-X (Option Hordenzombies je Spieler): wartet auf #36. BOARD M4-10 (P1 Beute nach UL), M4-11/12 (P2).
@@ -30,3 +31,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 ## Verlauf ab 8.12. 10:00 Berlin
 
 - 8.12. 11:10 Berlin: main 1191ec4f = merge-tree(1b5f520d, c98e5a13) Baum e922dee0, OK. ENDFREIGABE PR #38 LP-10 Median aus 3 (56730413; Code-QS frei, 10d/10e, BOARD LP-10 behoben) und PR #39 Prüfregel R, L9/L10 (21e94206; Code-QS frei 5c71a853 157/157; Delta 21e94206 selbst geprüft: LS_MESSBILD=ohne_fps blendet nur die FPS-Anzeige in Messbildern aus, ohne Variable unverändert). Reihenfolge #38 → #39; der durch die Konfliktlösung entstehende #39-Kopf braucht neue Freigabe.
+- 8.12. 11:15 Berlin: PR #40 Gegner-KI (236ecf60) GESPERRT. P1 25-m-Ausnahme widerspricht 10g/Nachtrag I. P1 Doppelarbeit mit abschalten-812 (Spiel-Thread) und R-E1 (Game Designer), nur eine Umsetzung je Punkt. P1 Option-Standard 64 → 150 (10g-Stufenleiter unverändert, Prüfliste L). QS_CHECK mit 0a fehlt.
