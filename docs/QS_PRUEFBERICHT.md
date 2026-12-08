@@ -70,3 +70,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 00:36 Berlin: **ENDFREIGABE Ober-QS waschtisch nur als Kommode/Flurmöbel** (Bild/Maßstab/Bau-Welt R60c frei). Als Bad-Waschtisch ohne Becken P1. Waschkommode mit Schüssel+Krug (Deko) zulässig für Schlafzimmer/alte Häuser; ein Bad braucht weiterhin Waschbecken/WC. Discord 373.
 - 9.12. 00:37 Berlin: Discord Waschtisch/Kommode 373 gesendet. Nächste Nr. 374.
 - 9.12. 00:59 Berlin: **ENDFREIGABE Ober-QS hocker** (nur am Arbeitstisch; Bild/Maßstab/Bau-Welt frei). beistelltisch: Maßstab+Bau/Welt frei, Bild-QS offen. kamin_1 (Bestand im Musterhaus) GESPERRT P1 Kollision 1.727 > 1.000 Dreiecke (Bau/Welt), AS baut neu. Discord 374 vorbereitet (Versand gebündelt).
+- 9.12. 00:59 Berlin: **ENDFREIGABE Ober-QS beistelltisch** (nur Flurtisch; alle Fach-QS frei). Discord 375 vorbereitet.
