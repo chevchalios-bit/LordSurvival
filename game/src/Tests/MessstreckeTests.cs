@@ -70,4 +70,20 @@ public static partial class TestRunner
         Check("Ruckler-Prüfung R: p99,9 ≤ 8,33 ms, kein Bild über 13,99 ms, Freeze ab 33,3 ms; Ursachen-Merkmale", ok,
             $"{b.RucklerText}; Merkmale {t}");
     }
+
+    private static void HauptfadenCpu()
+    {
+        var sw = new System.Diagnostics.Stopwatch();
+        double a = LordSurvival.Core.ThreadCpu.Ms();
+        long vor = GC.GetAllocatedBytesForCurrentThread();
+        double x = 0; sw.Start();
+        while (sw.ElapsedMilliseconds < 30) x += Math.Sqrt(x + 1);
+        double b = LordSurvival.Core.ThreadCpu.Ms();
+        for (int k = 0; k < 1000; k++) LordSurvival.Core.ThreadCpu.Ms();
+        long belegt = GC.GetAllocatedBytesForCurrentThread() - vor;
+        double d = b - a;
+        bool ok = a >= 0 && d >= 15 && d <= 200 && belegt == 0 && Main.RucklerText(4096) == "wartet" && x > 0;
+        Check("Hauptfaden-CPU-Zeit (LP-13: wartet/verdrängt erkennen), ohne Belegung", ok,
+            string.Format(De, "30 ms Rechnen → {0:0.0} ms CPU, 1000 Abfragen {1} B", d, belegt));
+    }
 }
