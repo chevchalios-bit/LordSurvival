@@ -200,7 +200,7 @@ internal static class Musterhaus
         Haenge(2.9f, fl + 3.0f, 7.25f);
 
         // zwei Erdgeschossfenster von außen vernagelt (S: bewohnt-verlassen, ref_02)
-        Lit(-0.44f, fl + 1.0f, 7.5f, new Vector3(0.03f, 1.0f, 1.1f), "Brett vernagelt", Mat.Wood);
+        Lit(0.35f, fl + 1.0f, 7.5f, new Vector3(0.03f, 1.0f, 1.1f), "Brett vernagelt", Mat.Wood);
         Lit(W + 0.64f, fl + 1.0f, 2.5f, new Vector3(0.03f, 1.0f, 1.1f), "Brett vernagelt", Mat.Wood);
         // Flur (vorn rechts): Kommode, Bild, kleiner Teppich, Garderobe
         if (!M("kommode_1", 4.84f, fl, 7.45f, E)) Furn(p, "Kommode", R(4.6f, 6.9f, 5.05f, 8.0f), 0.85f, Wd, fl);
