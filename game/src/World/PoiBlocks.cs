@@ -1190,6 +1190,22 @@ public static partial class PoiBlocks
         // Deko-Anker mit vorhandenem Modell zeichnen (Fahrzeugwracks; Bewuchs folgt vom TA/Welt)
         foreach (var (pos, dir, set) in p.Deko)
         {
+            if (set.StartsWith("m:"))
+            {
+                // Möbelmodell (Asset-Thread): Ursprung unten mittig (Hängeleuchte am Deckenpunkt), Vorderseite +Z; Kollision steckt im Modell
+                string file = set[2..];
+                var mod = GD.Load<PackedScene>($"res://assets/moebel_muster/{file}.glb").Instantiate<Node3D>();
+                mod.Position = pos; mod.Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y), 0); mod.Name = file;
+                st.Root.AddChild(mod);
+                float ly = file switch { "haengeleuchte" => -0.38f, "stehlampe_holz" => 1.45f, "tischlampe" => 0.14f, _ => float.NaN };
+                if (!float.IsNaN(ly))
+                    st.Root.AddChild(new OmniLight3D
+                    {
+                        Position = pos + new Vector3(0, ly, 0), LightColor = new Color(1f, 0.78f, 0.52f), LightEnergy = p.State == PoiState.Intakt ? (file == "tischlampe" ? 0.4f : 0.9f) : 0f,
+                        OmniRange = file == "tischlampe" ? 2.5f : 4.5f, ShadowEnabled = false, DistanceFadeEnabled = true, DistanceFadeBegin = 25f, DistanceFadeLength = 5f, Name = "Lampe",
+                    });
+                continue;
+            }
             if (set == "baum_laub")
             {
                 st.Root.AddChild(new MeshInstance3D { Mesh = TreeModels.Broad((int)(SeedOf(pos) % 997)), Position = pos, Rotation = new Vector3(0, (SeedOf(pos) % 628) / 100f, 0), Name = "Hofbaum" });

@@ -151,6 +151,18 @@ internal static class Musterhaus
         void Prop(float x, float y, float z, Vector3 sz, string name, Mat m) => p.Props.Add((new Vector3(X0 + x, y + sz.Y / 2, Z0 + z), sz, name, m));
         void Lit(float x, float y, float z, Vector3 sz, string name, Mat m) => p.Litter.Add((new Vector3(X0 + x, y + sz.Y / 2, Z0 + z), sz, name, m));
         var N = new Vector2(0, -1); var S = new Vector2(0, 1); var Wd = new Vector2(-1, 0); var E = new Vector2(1, 0);
+        // Echte Möbelmodelle (Asset-Thread, game/assets/moebel_muster/), sonst Kasten aus Teilen; front = Blickrichtung der Vorderseite
+        bool M(string file, float x, float y, float z, Vector2 front)
+        {
+            if (!ResourceLoader.Exists($"res://assets/moebel_muster/{file}.glb")) return false;
+            p.Deko.Add((new Vector3(X0 + x, y, Z0 + z), front, "m:" + file));
+            return true;
+        }
+        void Haenge(float x, float ceil, float z)
+        {
+            if (M("haengeleuchte", x, ceil, z, S)) return;
+            Prop(x, ceil - 0.65f, z, new Vector3(0.42f, 0.22f, 0.42f), "Lampe", Mat.Steel); Lit(x, ceil - 0.43f, z, new Vector3(0.02f, 0.43f, 0.02f), "Lampenkabel", Mat.Steel);
+        }
 
         // Wohnzimmer (hinten, x 0.65–8.35, z 0.65–5.4): Kamin am Giebel, Sofa davor, Sessel, Couchtisch, Teppich, Regal, Bilder, Pflanzen, Lampen
         Prop(4.0f, fl, 0.95f, new Vector3(1.6f, 1.2f, 0.6f), "Kamin", Mat.Brick);
@@ -158,7 +170,7 @@ internal static class Musterhaus
         Lit(4.0f, fl + 1.2f, 1.0f, new Vector3(1.7f, 0.06f, 0.7f), "Kaminsims", Mat.Wood);
         Furn(p, "Sofa", R(2.9f, 3.6f, 5.1f, 4.5f), 0.85f, S, fl);
         Furn(p, "Sofa", R(1.0f, 1.8f, 1.9f, 2.7f), 0.85f, Wd, fl, "Sessel");
-        Furn(p, "Tisch", R(3.4f, 2.2f, 4.6f, 2.8f), 0.45f, S, fl, "Couchtisch");
+        if (!M("couchtisch_1", 4.0f, fl, 2.5f, S)) Furn(p, "Tisch", R(3.4f, 2.2f, 4.6f, 2.8f), 0.45f, S, fl, "Couchtisch");
         Lit(4.0f, fl, 2.6f, new Vector3(3.0f, 0.02f, 2.0f), "Teppich", Mat.Carpet);
         Furn(p, "Regal", R(7.95f, 1.4f, 8.35f, 2.8f), 1.9f, E, fl);
         Lit(8.1f, fl + 1.02f, 1.9f, new Vector3(0.3f, 0.2f, 0.25f), "Ablage", Mat.Wood);
@@ -167,7 +179,7 @@ internal static class Musterhaus
         Prop(6.5f, fl + 1.5f, 5.3f, new Vector3(0.6f, 0.5f, 0.03f), "Bilderrahmen", Mat.Wood);
         Lit(1.1f, fl, 4.9f, new Vector3(0.5f, 0.8f, 0.5f), "Topfpflanze", Mat.Wood);
         Lit(7.6f, fl, 4.9f, new Vector3(0.5f, 0.8f, 0.5f), "Topfpflanze", Mat.Wood);
-        Prop(1.2f, fl, 1.2f, new Vector3(0.35f, 1.6f, 0.35f), "Lampe", Mat.Wood);
+        if (!M("stehlampe_holz", 1.2f, fl, 1.2f, new Vector2(0.7f, 0.7f))) Prop(1.2f, fl, 1.2f, new Vector3(0.35f, 1.6f, 0.35f), "Lampe", Mat.Wood);
         Lit(3.6f, fl + 0.45f, 2.5f, new Vector3(0.25f, 0.2f, 0.2f), "Ablage", Mat.Wood);
         Lit(2.4f, fl, 2.0f, new Vector3(0.3f, 0.01f, 0.22f), "Papier", Mat.Plaster);
 
@@ -185,10 +197,10 @@ internal static class Musterhaus
         Lit(0.95f, fl + 0.9f, 6.4f, new Vector3(0.25f, 0.15f, 0.25f), "Ablage", Mat.Wood);
         Lit(2.0f, fl, 9.0f, new Vector3(0.3f, 0.01f, 0.22f), "Papier", Mat.Plaster);
         Lit(3.0f, fl, 8.8f, new Vector3(0.08f, 0.26f, 0.08f), "Flasche", Mat.Glass);
-        Prop(2.9f, fl + 2.35f, 7.25f, new Vector3(0.42f, 0.22f, 0.42f), "Lampe", Mat.Steel); Lit(2.9f, fl + 2.57f, 7.25f, new Vector3(0.02f, 0.43f, 0.02f), "Lampenkabel", Mat.Steel);
+        Haenge(2.9f, fl + 3.0f, 7.25f);
 
         // Flur (vorn rechts): Kommode, Bild, kleiner Teppich, Garderobe
-        Furn(p, "Kommode", R(4.6f, 6.9f, 5.05f, 8.0f), 0.85f, Wd, fl);
+        if (!M("kommode_1", 4.84f, fl, 7.45f, E)) Furn(p, "Kommode", R(4.6f, 6.9f, 5.05f, 8.0f), 0.85f, Wd, fl);
         Lit(4.85f, fl + 0.85f, 7.2f, new Vector3(0.3f, 0.3f, 0.3f), "Laterne", Mat.Steel);
         Prop(4.45f, fl + 1.5f, 7.5f, new Vector3(0.03f, 0.5f, 0.4f), "Bilderrahmen", Mat.Wood);
         Lit(6.0f, fl, 8.6f, new Vector3(1.0f, 0.02f, 1.6f), "Teppich", Mat.Carpet);
@@ -196,28 +208,29 @@ internal static class Musterhaus
         // Obergeschoss Schlafzimmer (hinten): Bett am Giebel, Nachttische, Schrank, Teppich, Bilder, Kleidung am Boden
         Furn(p, "Bett", R(2.8f, 0.65f, 4.2f, 2.65f), 0.5f, N, fu);
         Furn(p, "Kommode", R(2.25f, 0.65f, 2.7f, 1.05f), 0.55f, N, fu, "Nachttisch");
+        M("tischlampe", 2.47f, fu + 0.55f, 0.85f, S);
         Furn(p, "Kommode", R(4.3f, 0.65f, 4.75f, 1.05f), 0.55f, N, fu, "Nachttisch");
         Lit(2.45f, fu + 0.55f, 0.85f, new Vector3(0.3f, 0.3f, 0.3f), "Laterne", Mat.Steel);
-        Furn(p, "Schrank", R(7.7f, 2.0f, 8.35f, 3.6f), 2.0f, E, fu);
-        Furn(p, "Kommode", R(0.65f, 3.0f, 1.15f, 4.3f), 0.9f, Wd, fu);
+        if (!M("schrank_gross", 8.05f, fu, 2.8f, Wd)) Furn(p, "Schrank", R(7.7f, 2.0f, 8.35f, 3.6f), 2.0f, E, fu);
+        if (!M("kommode_1", 0.89f, fu, 3.65f, E)) Furn(p, "Kommode", R(0.65f, 3.0f, 1.15f, 4.3f), 0.9f, Wd, fu);
         Lit(3.5f, fu, 3.3f, new Vector3(2.4f, 0.02f, 1.6f), "Teppich", Mat.Carpet);
         Prop(3.5f, fu + 1.6f, 0.75f, new Vector3(0.6f, 0.5f, 0.03f), "Bilderrahmen", Mat.Wood);
         Lit(5.6f, fu, 2.2f, new Vector3(0.5f, 0.04f, 0.4f), "Lumpen", Mat.Carpet);
         Lit(6.2f, fu, 3.1f, new Vector3(0.6f, 0.4f, 0.45f), "Kiste", Mat.Wood);
-        Prop(3.5f, fu + 2.35f, 2.5f, new Vector3(0.42f, 0.22f, 0.42f), "Lampe", Mat.Steel); Lit(3.5f, fu + 2.57f, 2.5f, new Vector3(0.02f, 0.43f, 0.02f), "Lampenkabel", Mat.Steel);
+        Haenge(3.5f, fu + 2.8f, 2.5f);
 
         // Bad (vorn links oben): Wanne, WC, Waschtisch, Spiegel
         Prop(1.6f, fu, 9.2f, new Vector3(1.7f, 0.55f, 0.75f), "Badewanne", Mat.Plaster);
         Prop(3.8f, fu, 6.2f, new Vector3(0.4f, 0.45f, 0.6f), "WC", Mat.Plaster);
         Furn(p, "Kommode", R(0.65f, 5.8f, 1.2f, 6.7f), 0.85f, Wd, fu, "Waschtisch");
         Prop(0.68f, fu + 1.5f, 6.25f, new Vector3(0.03f, 0.6f, 0.5f), "Spiegel", Mat.Glass);
-        Prop(2.4f, fu + 2.35f, 7.5f, new Vector3(0.42f, 0.22f, 0.42f), "Lampe", Mat.Steel); Lit(2.4f, fu + 2.57f, 7.5f, new Vector3(0.02f, 0.43f, 0.02f), "Lampenkabel", Mat.Steel);
+        Haenge(2.4f, fu + 2.8f, 7.5f);
 
         // Flur oben: Lampe; Schläfer (R28)
-        Prop(5.5f, fu + 2.35f, 7.8f, new Vector3(0.42f, 0.22f, 0.42f), "Lampe", Mat.Steel); Lit(5.5f, fu + 2.57f, 7.8f, new Vector3(0.02f, 0.43f, 0.02f), "Lampenkabel", Mat.Steel);
+        Haenge(5.5f, fu + 2.8f, 7.8f);
         p.Sleepers.Add((new Vector3(X0 + 6.0f, fl, Z0 + 3.0f), ""));
         p.Sleepers.Add((new Vector3(X0 + 5.6f, fu, Z0 + 2.4f), ""));
-        p.ExtraCrates.Add((new Vector3(X0 + 1.0f, fu, Z0 + 4.5f), "haus"));   // Truhe im Schlafzimmer (nicht vor der Haustür)
+        p.ExtraCrates.Add((new Vector3(X0 + 2.3f, fu, Z0 + 4.4f), "haus"));   // Truhe im Schlafzimmer (nicht vor der Haustür)
     }
 
     // ------------------------------------------------------------------ Grundstück (S1–S3, S11)
