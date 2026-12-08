@@ -74,7 +74,10 @@ public static class BuildDoors
                 if (open) { l.Add(Q(t, t + 0.06f, 0.8f, 0.92f)); l.Add(Q(W - t - 0.06f, W - t, 0.8f, 0.92f)); }
                 else { l.Add(Q(W / 2 - 0.2f, W / 2 - 0.08f, t, t + 0.06f)); l.Add(Q(W / 2 + 0.08f, W / 2 + 0.2f, t, t + 0.06f)); }
                 break;
-            case DoorMotion.Sektionaltor: if (!open) l.Add(Q(W / 2 - 0.15f, W / 2 + 0.15f, t, t + 0.05f)); break;
+            case DoorMotion.Sektionaltor:
+                // offen hängt der Griff unter der Vorderkante des hochgefahrenen Tors: gleiche Teilezahl in beiden Lagen (Umformen statt Neuanlegen)
+                l.Add(open ? (new Vector3(W / 2 - 0.15f, d.H - t - 0.05f, 0.85f), new Vector3(W / 2 + 0.15f, d.H - t, 0.95f)) : Q(W / 2 - 0.15f, W / 2 + 0.15f, t, t + 0.05f));
+                break;
         }
         return l;
     }
@@ -92,6 +95,20 @@ public static class BuildDoors
     {
         var a = Rot(b.min, rot); var c = Rot(b.max, rot);
         return (new Vector3(MathF.Min(a.X, c.X), MathF.Min(a.Y, c.Y), MathF.Min(a.Z, c.Z)), new Vector3(MathF.Max(a.X, c.X), MathF.Max(a.Y, c.Y), MathF.Max(a.Z, c.Z)));
+    }
+
+    /// <summary>Belegter Zellbereich ohne Zuteilung (Vorschau je Bild, P2-2): untere Ecke einschließlich, obere ausschließlich.</summary>
+    public static ((int x, int y, int z) lo, (int x, int y, int z) hi) Bounds(DoorDef d, (int x, int y, int z) a, int rot)
+    {
+        var (mn, mx) = RotBox((Vector3.Zero, new Vector3(d.W, d.Motion == DoorMotion.Luke ? 1 : d.H, 1)), rot);
+        int R(float v) => (int)MathF.Round(v);
+        return ((a.x + R(mn.X), a.y + R(mn.Y), a.z + R(mn.Z)), (a.x + R(mx.X), a.y + R(mx.Y), a.z + R(mx.Z)));
+    }
+
+    public static bool Covers(DoorDef d, (int x, int y, int z) a, int rot, (int x, int y, int z) c)
+    {
+        var (lo, hi) = Bounds(d, a, rot);
+        return c.x >= lo.x && c.x < hi.x && c.y >= lo.y && c.y < hi.y && c.z >= lo.z && c.z < hi.z;
     }
 
     /// <summary>Alle belegten Zellen (Ankerzelle zuerst).</summary>

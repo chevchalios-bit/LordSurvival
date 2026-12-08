@@ -1942,6 +1942,20 @@ public static partial class TestRunner
         bool gClosed = Blocks(43.5f);
         bb.ToggleDoor(gate);
         if (!gClosed || Blocks(43.5f)) problems.Add("Garagentor: Kollision zu/offen falsch");
+        // Ober-QS P1-1: 1.000 × öffnen/schließen formt um statt neu anzulegen – Teile, Hindernisse und Zellenlisten bleiben konstant
+        {
+            int nBox = w.Obstacles.Boxes.Count, nPc = bb.St.Pieces.Count, nCell = w.Obstacles.CellEntries;
+            for (int i = 0; i < 1000; i++) { bb.ToggleDoor(gate); bb.ToggleDoor(door); }
+            if (w.Obstacles.Boxes.Count != nBox || bb.St.Pieces.Count != nPc || w.Obstacles.CellEntries != nCell)
+                problems.Add($"1.000 × Umschalten wächst: Hindernisse {nBox}→{w.Obstacles.Boxes.Count}, Teile {nPc}→{bb.St.Pieces.Count}, Zelleinträge {nCell}→{w.Obstacles.CellEntries}");
+            if (Blocks(40.5f) || Blocks(43.5f) || !bb.Recs[door].Open || !bb.Recs[gate].Open) problems.Add("nach 1.000 × Umschalten Kollision falsch");
+            info.Add($"1.000× umschalten: {nBox} Hindernisse, {nPc} Teile, {nCell} Zelleinträge konstant");
+            // Kontrolle: alle Teile des Tors liegen nach dem Umschalten in der offenen Lage
+            var want = BuildDoors.WorldLeaves(BuildDoors.Find("garagentor_3x3"), (42, y0, 40), 0, true).Concat(BuildDoors.WorldHandles(BuildDoors.Find("garagentor_3x3"), (42, y0, 40), 0, true)).ToList();
+            var gp = bb.DoorParts(gate);
+            if (gp.Count != want.Count) problems.Add($"Tor: {gp.Count} Teile statt {want.Count}");
+            else for (int i = 0; i < gp.Count; i++) if ((bb.St.Pieces[gp[i]].C - (want[i].min + want[i].max) / 2).Length() > 1e-3f) problems.Add("Tor: Teil nicht in offener Lage");
+        }
         // Kollision = Blattquader, nie die ganze Zelle
         foreach (int pid in bb.DoorParts(door))
         {
@@ -1966,6 +1980,13 @@ public static partial class TestRunner
         bb.TryPlaceDoor((48, y0, 40), "doppeltuer_2x2", BMat.Holz, 0, true, inv);
         int dd = bb.Recs.FindIndex(r => r.Door == "doppeltuer_2x2");
         var leaves = bb.DoorParts(dd).ToList();
+        // Ober-QS P2-1: gemeinsame Haltbarkeit – Schaden am rechten Blatt heilt beim Umschalten nicht und landet im Spielstand
+        bb.St.Pieces[leaves[1]].Hp = 50f;
+        bb.ToggleDoor(dd); bb.ToggleDoor(dd);
+        float shared = bb.DoorHpOf(dd);
+        var dex = bb.Export().FirstOrDefault(r => r.Door == "doppeltuer_2x2");
+        if (MathF.Abs(shared - 50f) > 0.01f || leaves.Any(p => MathF.Abs(bb.St.Pieces[p].Hp - 50f) > 0.01f) || dex == null || MathF.Abs(dex.Hp - 50f) > 0.01f)
+            problems.Add($"Haltbarkeit nicht gemeinsam: {shared:0} / gespeichert {dex?.Hp:0}");
         bb.St.Kill(leaves[1], true);
         if (bb.Recs[dd].Alive || bb.Occupied((49, y0 + 1, 40)) || leaves.Any(p => bb.St.Pieces[p].Hp > 0 && p != leaves[1])) problems.Add("zerstörtes Blatt lässt Reste stehen");
         Check("Türen und Tore aus ganzen Blöcken (M2-27h): Maße, Kollision zu/offen, Halt, Spielstand, Rückbau", problems.Count == 0,

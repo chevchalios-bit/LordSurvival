@@ -1432,6 +1432,34 @@ public partial class Main : Node3D
                     GD.Print($"RAUCHTEST M4: Bauen Prompt „{bpr[..Math.Min(40, bpr.Length)]}…“, Setzen {(e0 ?? "ok")}/{(e1 ?? "ok")}/{(e2 ?? "ok")}, Teile {built}, Stütze zerstört {res.Destroyed}, eingestürzt {fell}, neu {(e3 ?? "ok")}, jetzt {_build.Alive}");
                     _smokeBuilds = _build.Alive;
                 }
+                // h7b) Tür wählen, setzen, öffnen (M2-27h, Ober-QS P1-2): Weg über das Formenmenü (IShapeHost wie ShapeMenu.Apply), Vorschau, Setzen, E
+                {
+                    var inv = _player.Inv;
+                    inv.Add("bau_holz_satz", 4);
+                    OpenShapeMenu();
+                    var host = (UI.Build.IShapeHost)this;
+                    int listed = host.Doors.Count;
+                    bool known = host.DoorKnown("tuer_1x2", BMat.Holz);
+                    host.ChooseDoor("tuer_1x2", BMat.Holz);
+                    CloseDialog();
+                    SetBuildMode(true);
+                    UpdateBuildTarget();
+                    string dpr = BuildPrompt();
+                    var pp = _player.GlobalPosition;
+                    var c0 = BaseBuilder.CellOf(new Vector3(pp.X - 3f, _w.Height(pp.X - 3f, pp.Z) + 0.3f, pp.Z + 2f));
+                    string pe = _build.TryPlaceDoor(c0, _bDoor ?? "?", _bMat, 0, GroundedAt(c0), inv);
+                    int di = _build.Recs.FindLastIndex(r => r.Door == "tuer_1x2");
+                    int boxes = _w.Obstacles.Boxes.Count, pieces = _build.St.Pieces.Count;
+                    string t1 = di >= 0 ? _build.ToggleDoor(di) : "nicht gesetzt";
+                    bool opened = di >= 0 && _build.Recs[di].Open;
+                    string t2 = di >= 0 ? _build.ToggleDoor(di) : "nicht gesetzt";
+                    bool same = _w.Obstacles.Boxes.Count == boxes && _build.St.Pieces.Count == pieces;
+                    SetBuildMode(false);
+                    _bDoor = null;
+                    bool ok = listed == BuildDoors.All.Length && known && dpr.Contains("Tür") && pe == null && t1 == null && opened && t2 == null && !_build.Recs[di].Open && same;
+                    GD.Print($"RAUCHTEST M4 Tür: Menü {listed} Öffnungsblöcke, bekannt {known}, Prompt „{dpr[..Math.Min(48, dpr.Length)]}…“, Setzen {pe ?? "ok"}, öffnen {t1 ?? "ok"} → offen {opened}, schließen {t2 ?? "ok"}, Teile/Hindernisse gleich {same}{(ok ? "" : " FEHLER")}");
+                    _smokeBuilds = _build.Alive;
+                }
                 // h8) Blockkatalog: geformte Blöcke, Kollision je 16-m-Abschnitt, Treffer findet das Teil, nach Zerstören frei
                 {
                     var pp = _player.GlobalPosition;
@@ -2717,7 +2745,7 @@ public partial class Main : Node3D
 
     private static string MatName(Mat m) => m switch
     {
-        Mat.Wood => "Holz", Mat.Brick => "Mauerwerk", Mat.Plaster => "Putzwand", Mat.Concrete => "Beton", Mat.Roof => "Dach", Mat.Steel => "Stahl", _ => "Bauteil",
+        Mat.Wood => "Holz", Mat.Brick => "Mauerwerk", Mat.Plaster => "Putzwand", Mat.Concrete => "Beton", Mat.Roof => "Dach", Mat.Steel => "Stahl", Mat.Glass => "Glas", _ => "Bauteil",
     };
 
     /// <summary>Schlag ohne Zombietreffer: Bauteil, Tür/Regal/Luke oder Gelände (Graben).</summary>
@@ -3186,12 +3214,13 @@ public partial class Main : Node3D
         var feet = BaseBuilder.CellOf(pp + new Vector3(0, 0.2f, 0)); var head = BaseBuilder.CellOf(pp + new Vector3(0, 1.5f, 0));
         if (_bDoor != null && BuildDoors.Find(_bDoor) is { } bd)
         {
-            var cells = BuildDoors.Cells(bd, _bCell, _bRot & 3).ToList();
-            _bWhy = cells.Contains(feet) || cells.Contains(head) ? "du stehst im Weg" : _build.CanPlaceDoor(_bCell, _bDoor, _bMat, _bRot & 3, _bGrounded, _player.Inv);
+            // ohne Zuteilung je Bild (Ober-QS P2-2): Zellbereich rechnerisch statt Liste
+            var (clo, chi) = BuildDoors.Bounds(bd, _bCell, _bRot & 3);
+            _bWhy = BuildDoors.Covers(bd, _bCell, _bRot & 3, feet) || BuildDoors.Covers(bd, _bCell, _bRot & 3, head) ? "du stehst im Weg" : _build.CanPlaceDoor(_bCell, _bDoor, _bMat, _bRot & 3, _bGrounded, _player.Inv);
             _bValid = _bWhy == null;
             if (_ghostKey != -1) { _ghost.Mesh = new BoxMesh(); _ghostKey = -1; }
-            var lo = new Vector3(cells.Min(c => c.x), cells.Min(c => c.y), cells.Min(c => c.z)) * BaseBuilder.Cell;
-            var hi = new Vector3(cells.Max(c => c.x) + 1, cells.Max(c => c.y) + 1, cells.Max(c => c.z) + 1) * BaseBuilder.Cell;
+            var lo = new Vector3(clo.x, clo.y, clo.z) * BaseBuilder.Cell;
+            var hi = new Vector3(chi.x, chi.y, chi.z) * BaseBuilder.Cell;
             ((BoxMesh)_ghost.Mesh).Size = (hi - lo) * 1.02f;
             _ghost.GlobalPosition = (lo + hi) / 2;
             _ghost.MaterialOverride = _bValid ? _ghostOk : _ghostBad;

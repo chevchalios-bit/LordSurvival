@@ -331,28 +331,63 @@ public sealed class BaseBuilder
         var d = BuildDoors.Find(key);
         if (d == null) return "unbekannter Öffnungsblock";
         if (!DoorMatOk(d, m)) return d.Motion == DoorMotion.Fest ? "Glasblock nur mit Holzrahmen-Bausatz" : $"{d.Name} gibt es aus Holz, Blech oder Stahl";
-        var cells = BuildDoors.Cells(d, a, rot).ToList();
-        if (cells.Any(c => _cell.ContainsKey(c))) return "hier steht schon etwas";
-        if (cells.Any(c => (c.y + 1) * Cell > _w.BuildMaxY)) return $"zu hoch zum Bauen (Baugrenze {_w.BuildMaxY:0} m)";
-        if (cells.Any(c => c.y * Cell < _w.BedrockY)) return "Grundgestein";
+        // ohne Zuteilung (wird in der Vorschau je Bild gerufen, Ober-QS P2-2)
+        var (lo, hi) = BuildDoors.Bounds(d, a, rot);
+        for (int x = lo.x; x < hi.x; x++) for (int y = lo.y; y < hi.y; y++) for (int z = lo.z; z < hi.z; z++)
+            if (_cell.ContainsKey((x, y, z))) return "hier steht schon etwas";
+        if (hi.y * Cell > _w.BuildMaxY) return $"zu hoch zum Bauen (Baugrenze {_w.BuildMaxY:0} m)";
+        if (lo.y * Cell < _w.BedrockY) return "Grundgestein";
         string kit = KitOf(m);
         if (inv.Count(kit) < d.Units) return $"{d.Units} × {Inventory.Defs[kit].Name} nötig, {inv.Count(kit)} dabei (herstellen an der {StationName(m)})";
-        if (!grounded && cells.All(c => SpanIfPlaced(c, m, false) < 0)) return $"kein Halt (höchstens {Span(m)} Felder frei auskragend, {MatName(m)})";
+        if (!grounded)
+        {
+            bool held = false;
+            for (int x = lo.x; x < hi.x && !held; x++) for (int y = lo.y; y < hi.y && !held; y++) for (int z = lo.z; z < hi.z && !held; z++)
+                held = SpanIfPlaced((x, y, z), m, false) >= 0;
+            if (!held) return $"kein Halt (höchstens {Span(m)} Felder frei auskragend, {MatName(m)})";
+        }
         return null;
     }
 
-    /// <summary>Öffnen/Schließen: nur bei Interaktion, baut Blatt und Hindernis im neuen Zustand neu (keine Arbeit je Bild).</summary>
+    /// <summary>Öffnen/Schließen: nur bei Interaktion. Formt die vorhandenen Teile und Hindernisse um (Ober-QS P1-1: keine neuen Einträge, Liste bleibt konstant).</summary>
     public string ToggleDoor(int idx)
     {
         var r = Recs[idx];
         if (!r.Alive || BuildDoors.Find(r.Door) is not { } d) return "kein Öffnungsblock";
         if (!BuildDoors.Opens(d)) return $"{d.Name} lässt sich nicht öffnen";
-        float hp = St.Pieces[_piece[idx]].Hp;
-        if (_doorBoxes.Remove(idx, out var boxes)) foreach (int b in boxes) _w.Obstacles.SetOn(b, false);
-        if (_doorPieces.Remove(idx, out var parts)) foreach (int pid in parts) { _rec.Remove(pid); St.Kill(pid, false); }
+        if (!_doorPieces.TryGetValue(idx, out var parts) || !_doorBoxes.TryGetValue(idx, out var boxes)) return "kein Öffnungsblock";
+        SyncDoorHp(idx);
         r.Open = !r.Open;
-        BuildDoorParts(idx, r, d, hp);
+        var a = (r.X, r.Y, r.Z);
+        int i = 0, bi = 0;
+        foreach (var (mn, mx) in BuildDoors.WorldLeaves(d, a, r.Rot, r.Open))
+        {
+            if (i < parts.Count) St.Reshape(parts[i], (mn + mx) / 2, mx - mn);
+            if (bi < boxes.Count) _w.Obstacles.Move(boxes[bi], new Rect2(new Vector2(mn.X, mn.Z), new Vector2(mx.X - mn.X, mx.Z - mn.Z)), mn.Y, mx.Y);
+            i++; bi++;
+        }
+        foreach (var (mn, mx) in BuildDoors.WorldHandles(d, a, r.Rot, r.Open))
+        {
+            if (i < parts.Count) St.Reshape(parts[i], (mn + mx) / 2, mx - mn);
+            i++;
+        }
         return null;
+    }
+
+    /// <summary>Gemeinsame Haltbarkeit aller Teile eines Öffnungsblocks (Ober-QS P2-1): der schwächste Teil zählt für alle.</summary>
+    public float DoorHpOf(int idx)
+    {
+        if (!_doorPieces.TryGetValue(idx, out var parts)) return _piece.TryGetValue(idx, out int p) ? St.Pieces[p].Hp : 0;
+        float hp = float.MaxValue;
+        foreach (int pid in parts) if (St.Pieces[pid].Alive) hp = MathF.Min(hp, St.Pieces[pid].Hp);
+        return hp == float.MaxValue ? 0 : hp;
+    }
+
+    private void SyncDoorHp(int idx)
+    {
+        if (!_doorPieces.TryGetValue(idx, out var parts)) return;
+        float hp = DoorHpOf(idx);
+        foreach (int pid in parts) if (St.Pieces[pid].Alive) St.Pieces[pid].Hp = hp;
     }
 
     /// <summary>Statik neu bewerten: Bodenkontakt neu prüfen, alles ohne Halt stürzt ein, überlastete Stützen brechen.
@@ -395,6 +430,7 @@ public sealed class BaseBuilder
     {
         var r = Recs[idx];
         if (!r.Alive) return false;
+        SyncDoorHp(idx);
         var pc = St.Pieces[_piece[idx]];
         bool whole = pc.Hp >= pc.MaxHp * 0.5f;
         if (BuildDoors.Find(r.Door) is { } dd)
@@ -434,8 +470,9 @@ public sealed class BaseBuilder
     public string Repair(int idx, Inventory inv)
     {
         var r = Recs[idx];
-        var pc = St.Pieces[_piece[idx]];
         if (!r.Alive) return "nicht mehr da";
+        SyncDoorHp(idx);
+        var pc = St.Pieces[_piece[idx]];
         if (pc.Hp >= pc.MaxHp) return "unbeschädigt";
         string mat = RepairItem(r.Mat);
         if (!inv.Take(mat, 1)) return $"fehlt: 1 × {Inventory.Defs[mat].Name}";
@@ -448,7 +485,7 @@ public sealed class BaseBuilder
     /// <summary>Zustand für den Spielstand übernehmen.</summary>
     public List<BuildRec> Export()
     {
-        foreach (var (idx, pid) in _piece) if (Recs[idx].Alive) Recs[idx].Hp = St.Pieces[pid].Hp;
+        foreach (var (idx, pid) in _piece) if (Recs[idx].Alive) Recs[idx].Hp = _doorPieces.ContainsKey(idx) ? DoorHpOf(idx) : St.Pieces[pid].Hp;
         return Recs.Where(r => r.Alive).ToList();
     }
 }

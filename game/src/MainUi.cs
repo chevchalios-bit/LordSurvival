@@ -237,6 +237,22 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     void UI.Build.IShapeHost.Choose(BShape sh, BMat m) { _bDoor = null; _bShape = sh; _bMat = m; CloseDialog(); }
     void UI.Build.IShapeHost.Close() => CloseDialog();
 
+    // Öffnungsblöcke im Formenmenü (M2-27h, Ober-QS P1-2: Türwahl im Spiel erreichbar)
+    private static readonly IReadOnlyList<UI.Build.ShapeDoor> _shapeDoors =
+        BuildDoors.All.Select(d => new UI.Build.ShapeDoor(d.Key, d.Name, d.W, d.H, d.Units, BuildDoors.Opens(d))).ToArray();
+    IReadOnlyList<UI.Build.ShapeDoor> UI.Build.IShapeHost.Doors => _shapeDoors;
+    string UI.Build.IShapeHost.Door => _bDoor;
+    bool UI.Build.IShapeHost.DoorMatOk(string key, BMat m) => BuildDoors.Find(key) is { } d && BaseBuilder.DoorMatOk(d, m);
+    bool UI.Build.IShapeHost.DoorKnown(string key, BMat m)
+    {
+        if (BuildDoors.Find(key) is not { } d || !BaseBuilder.DoorMatOk(d, m)) return false;
+        var r = Craft.All.FirstOrDefault(x => x.Id == BaseBuilder.KitOf(m));   // Formbausatz des Materials herstellbar
+        return r != null && (r.Knowledge == null || _known.Contains(r.Knowledge));
+    }
+    /// <summary>Wie viele dieser Öffnungsblöcke die Formbausätze im Rucksack ergeben.</summary>
+    int UI.Build.IShapeHost.DoorHave(string key, BMat m) => BuildDoors.Find(key) is { } d ? _player.Inv.Count(BaseBuilder.KitOf(m)) / d.Units : 0;
+    void UI.Build.IShapeHost.ChooseDoor(string key, BMat m) => ChooseDoor(key, m);
+
     // ------------------------------------------------------------------ IUiHost
 
     Inventory IUiHost.Inv => _player.Inv;

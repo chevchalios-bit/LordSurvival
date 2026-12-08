@@ -500,6 +500,21 @@ public sealed class Structure
         return id;
     }
 
+    /// <summary>Kastenteil an Ort und Stelle umformen (Türblatt öffnen/schließen, M2-27h): gleiches Teil, gleicher Form-Eigner, keine neuen Einträge.</summary>
+    public void Reshape(int id, Vector3 c, Vector3 s)
+    {
+        var p = Pieces[id];
+        if (!p.Alive || p.Kind != PieceKind.Box) return;
+        p.C = c; p.S = s;
+        if (_built && p.ShapeOwner != Piece.NoShape && Body != null)
+        {
+            Body.ShapeOwnerClearShapes(p.ShapeOwner);
+            Body.ShapeOwnerAddShape(p.ShapeOwner, SharedBox(s));
+            Body.ShapeOwnerSetTransform(p.ShapeOwner, new Transform3D(p.Rot, c));
+        }
+        Touch(id);
+    }
+
     /// <summary>Netz einer Gruppe neu aufbauen (z. B. nach Reparatur, damit die Abdunklung stimmt).</summary>
     public void Touch(int id) { if (_built && id >= 0 && id < Pieces.Count) { _dirty.Add(Pieces[id].Group); if (_task == null) StartRebuild(); } }
 
