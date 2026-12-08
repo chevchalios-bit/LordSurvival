@@ -178,6 +178,8 @@ public partial class Main : Node3D
             await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
         }
         Input.ActionRelease("vor");
+        var ladder = await SmokeLadder();
+        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "leiter") { GetTree().Quit(); return; }
         await SmokeVault();
         if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "vault") { GetTree().Quit(); return; }
         await SmokeM2();
@@ -1024,6 +1026,58 @@ public partial class Main : Node3D
 
     /// <summary>M2-Rauchtest: Bunkerzugang, Leiter, Zerstörung mit Statik, Graben, Strom, Speicherstand.</summary>
     /// <summary>Beta P1-1 (0.40): Sprint gegen 1-m-Block → oben (Master v18 02 Bewegung/Parkour). Zwei Fälle: ebener Block, halb eingesunkener Block.</summary>
+    /// <summary>B41-1 (Betatest P1, Bunker 13): von oben mit „vor“ und Blick nach unten auf die Leiter steigen, je Zugangsart.</summary>
+    private async Task<List<string>> SmokeLadder()
+    {
+        var res = new List<string>();
+        var kinds = new[] { BunkerEntrance.Boards, BunkerEntrance.Carpet, BunkerEntrance.Cellar };
+        foreach (var kind in kinds)
+        {
+            var bk = _w.Bunkers.FirstOrDefault(b => b.Entrance == kind && b.Tier >= 1 && b.Tier <= 3) ?? _w.Bunkers.FirstOrDefault(b => b.Entrance == kind);
+            if (bk == null) continue;
+            foreach (var it in _iw.All.Where(i => i.Bunker == bk.Id && i.Kind is IKind.Carpet or IKind.Hatch or IKind.Boards or IKind.Grate).ToList()) _iw.SetState(it, 1);
+            var c3 = new Vector3(bk.Shaft.X, bk.TopY, bk.Shaft.Y);
+            var space = GetWorld3D().DirectSpaceState;
+            // was liegt über der Schachtmitte?
+            var mid = space.IntersectRay(PhysicsRayQueryParameters3D.Create(c3 + Vector3.Up * 1.2f, c3 + Vector3.Down * 1.0f));
+            string midHit = mid.Count == 0 ? "frei" : $"{((Vector3)mid["position"]).Y - bk.TopY:+0.00;-0.00} m ({((Node)mid["collider"]).Name}{(((Node)mid["collider"]).HasMeta("interact") ? $" Objekt {_iw.All[(int)((Node)mid["collider"]).GetMeta("interact")].Kind} Zustand {_iw.All[(int)((Node)mid["collider"]).GetMeta("interact")].State}" : (((Node)mid["collider"]).HasMeta("structure") ? " Bauwerk" : ""))})";
+            Vector3 start = default; bool ok = false;
+            foreach (var d in new[] { Vector3.Back, Vector3.Left, Vector3.Right, Vector3.Forward })   // Luken klappen nach -Z auf: von dort zuletzt
+            {
+                var p = c3 + d * 2.0f;
+                var r = space.IntersectRay(PhysicsRayQueryParameters3D.Create(p + Vector3.Up * 1.5f, p + Vector3.Down * 1.5f));
+                if (r.Count == 0 || MathF.Abs(((Vector3)r["position"]).Y - bk.TopY) > 1.2f) continue;
+                start = (Vector3)r["position"] + Vector3.Up * 0.05f; ok = true; break;
+            }
+            if (!ok) { res.Add($"{kind}: kein Standpunkt"); continue; }
+            var to = c3 - start;
+            for (int f = 0; f < 10; f++) { _player.GlobalPosition = start; _player.ResetMotion(); _player.SetLook(MathF.Atan2(-to.X, -to.Z), -0.9f); await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); }
+            bool on = false; float minD = 99f;
+            Input.ActionPress("vor");
+            for (int f = 0; f < 720; f++)
+            {
+                await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+                on |= _player.OnLadder;
+                minD = MathF.Min(minD, new Vector2(_player.GlobalPosition.X - bk.Shaft.X, _player.GlobalPosition.Z - bk.Shaft.Y).Length());
+                if (_player.GlobalPosition.Y < bk.FloorY + 0.4f && _player.IsOnFloor()) break;
+            }
+            Input.ActionRelease("vor");
+            bool down = _player.GlobalPosition.Y < bk.FloorY + 0.4f;
+            {
+                // was trägt die Figur am Ende? (Strahl unter den Füßen)
+                var pp = _player.GlobalPosition;
+                var hb = space.IntersectRay(PhysicsRayQueryParameters3D.Create(pp + Vector3.Up * 0.5f, pp + Vector3.Down * 0.5f, 0xFFFFFFFF, new Godot.Collections.Array<Rid> { _player.GetRid() }));
+                if (hb.Count > 0) { var n = (Node)hb["collider"]; midHit += $"; unter der Figur {((Vector3)hb["position"]).Y - bk.TopY:+0.00;-0.00} m {n.Name}{(n.HasMeta("interact") ? $" Objekt {_iw.All[(int)n.GetMeta("interact")].Kind} Zustand {_iw.All[(int)n.GetMeta("interact")].State}" : "")} {n.GetParent()?.Name}"; }
+                else midHit += "; unter der Figur nichts";
+                midHit += $"; Figur bei {pp.X - bk.Shaft.X:0.00}/{pp.Z - bk.Shaft.Y:0.00}, Schacht {bk.ShaftRect.Size.X:0.00} m";
+            }
+            res.Add($"{kind} (Bunker {bk.Id}): {(down ? "unten angekommen" : "NICHT unten")}, auf Leiter {on}, kleinster Abstand Schachtmitte {minD:0.0} m, über Schachtmitte {midHit}, Höhe {_player.GlobalPosition.Y - bk.FloorY:0.0} m");
+        }
+        foreach (var l in res) GD.Print("RAUCHTEST Leiter " + l);
+        if (res.Any(l => !l.Contains("unten angekommen"))) GD.PrintErr("RAUCHTEST FEHLER Leiter: Einstieg von oben scheitert (B41-1)");
+        return res;
+    }
+
     private async Task SmokeVault()
     {
         _player.Inv.Add("bau_holz_block", 4);
@@ -1688,6 +1742,7 @@ public partial class Main : Node3D
         _player.WaterLevel = (x, z) => _w.WaterLevelAt(x, z);
         _player.OnSwing = HandleSwing;
         _player.OnLadderAt = _iw.OnLadder;
+        _player.LadderBoxAt = _iw.LadderBoxAt;
         _player.InCavity = p => _w.BunkerAt(p) != null;
         _player.OnHit = () => { _hud.Hurt(0.35f); if (_dialogOpen) CloseDialog(); };
 

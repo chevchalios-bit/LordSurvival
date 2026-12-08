@@ -29,6 +29,8 @@ public partial class Player : CharacterBody3D
     public Action<Vector3, Vector3> OnSwing;
     /// <summary>Leiterbereich an der Position der Hüfte.</summary>
     public Func<Vector3, bool> OnLadderAt;
+    /// <summary>Leiterschacht am Punkt (Einstieg von oben, B41-1).</summary>
+    public Func<Vector3, Aabb?> LadderBoxAt;
     /// <summary>Unter der Oberfläche, aber in einem Hohlraum (Bunker): keine Rettung auf die Oberfläche.</summary>
     public Func<Vector3, bool> InCavity;
     public bool OnLadder { get; private set; }
@@ -165,6 +167,21 @@ public partial class Player : CharacterBody3D
             // unten angekommen: Weglaufen löst die Leiter (kein Festkleben)
             // am Boden klettert Vorwärts nur, wenn man auf die Leiterwand zuläuft oder nach oben schaut
             if (ladFloor && climb > 0.05f && (fwd <= 0.05f || (_pitch < 0.15f && !TestMove(GlobalTransform, -flat * 0.35f)))) climb = 0f;
+            // Einstieg von oben (B41-1, Betatest Bunker 13): steht man am Schachtrand und will hinab, zur Schachtmitte ziehen statt loslassen
+            var lbox = LadderBoxAt?.Invoke(GlobalPosition + new Vector3(0, 0.9f, 0));
+            bool topEntry = ladFloor && climb < -0.05f && lbox is Aabb lb0 && GlobalPosition.Y > lb0.End.Y - 2.2f;
+            if (topEntry)
+            {
+                var lb = lbox.Value; var mid = lb.GetCenter();
+                var toMid = new Vector3(mid.X - GlobalPosition.X, 0, mid.Z - GlobalPosition.Z);
+                var pull = toMid.LengthSquared() > 0.0004f ? toMid.Normalized() * MathF.Min(1.8f, toMid.Length() * 6f) : Vector3.Zero;
+                Velocity = pull + Vector3.Down * 1.2f;
+                MoveAndSlide();
+                _wasOnFloor = true; _prevVy = 0; _sprinting = false;
+                SetCrouch(false);
+                KeepInWorld();
+                return;
+            }
             if (ladFloor && climb <= 0.05f && (MathF.Abs(input.X) > 0.1f || MathF.Abs(input.Y) > 0.1f) && !slide)
             {
                 _ladderLock = 0.35f; OnLadder = false;
