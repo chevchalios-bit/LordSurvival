@@ -27,7 +27,12 @@ internal static class Stall
         doorZ = b.DoorSide is 0 or 2;
         wall = doorZ ? b.Size.X : b.Size.Y; depth = doorZ ? b.Size.Y : b.Size.X;
         if (v == 1 && wall - 3 >= 9) { b.AnnexSide = (b.DoorSide + 1) % 4; LandBau.Cut(b, b.AnnexSide, 3); }
-        if (v == 2 && depth - 3 >= 6) { b.AnnexSide = (b.DoorSide + 2) % 4; LandBau.Cut(b, b.AnnexSide, 3); }
+        if (v == 2)
+        {
+            // Remise hinten; ist der Stall dafür zu flach, an den Giebel gegenüber der Doppeltür
+            if (depth - 3 >= 6) { b.AnnexSide = (b.DoorSide + 2) % 4; LandBau.Cut(b, b.AnnexSide, 3); }
+            else if (wall - 3 >= 8) { b.AnnexSide = (b.DoorSide + 1) % 4; LandBau.Cut(b, b.AnnexSide, 3); }
+        }
     }
 
     /// <summary>Boxenreihe: Frontlinie v = Wv − 3 (Boxen 2 Zellen tief), Ständer alle 3 m.</summary>
