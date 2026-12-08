@@ -88,7 +88,9 @@ public partial class AtmoAudio : Node
         AddChild(p); _beds[key] = p; _gain[key] = 0f; _target[key] = 0f; _bedKeys.Add(key);
     }
 
-    public override void _Process(double delta)
+    public override void _Process(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); ProcessGemessen(delta); LordSurvival.Core.SysTime.Klang(sysT0); }
+
+    private void ProcessGemessen(double delta)
     {
         if (_bank == null) return;
         if (_bedKeys.Count < Keys.Length) foreach (var k in Keys) MakeBed(k);

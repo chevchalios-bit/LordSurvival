@@ -12,7 +12,9 @@ public enum SettlementType { City, Town, Village, Hamlet, Farm, Hut, ForestHouse
 
 public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
 
-public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation }
+public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation,
+    /// <summary>Ab ls-gen-3.1 (Stadtplaner verteilt sie innerorts, Bau-Threads bauen sie aus Blöcken).</summary>
+    Supermarket, Police, School, Hospital }
 
 public sealed class Building
 {
@@ -28,6 +30,8 @@ public sealed class Building
     public PoiState State;
     /// <summary>Grundstück inklusive Außenanlagen (Tankstelle: Vordach mit Zapfsäulen), sonst leer.</summary>
     public Rect2 Lot;
+    /// <summary>Ab ls-gen-3.1: Zufahrtsseite des Grundstücks zur Straße (Seite wie DoorSide, −1 = keine Vorgabe). Einfahrt, Tor und Hofzufahrt liegen hier.</summary>
+    public int LotAccess = -1;
     /// <summary>ls-gen-3.0, gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda vor der Tür (Zellen tief, 0 = keine)
     /// und Anbau mit Pultdach an einer Giebelseite (Seite wie DoorSide, −1 = keiner). Beide liegen im ursprünglichen Bauplatz.</summary>
     public int Porch, AnnexSide = -1;
@@ -198,7 +202,7 @@ public sealed class WorldConfig
     public const string GeneratorVersion = "ls-gen-3.1";
     /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
     public string Generator = GeneratorVersion;
-    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1" };
+    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1" };   // 3.1: Stadtbild (Stadtplaner) und weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds)
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
@@ -251,7 +255,7 @@ public sealed partial class WorldGen
             if (!withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.RestStop)
             {
                 PlanPartitions(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x1A7E)));
-                if (BlockHouses && PoiBlocks.Handles(b.Kind)) SnapPartitions(b);
+                if (PoiBlocks.Handles(this, b.Kind)) SnapPartitions(b);
                 // Kellerluke darf nicht unter einer Trennwand oder im Durchgang liegen
                 if (bunkerHere != null && b.Cuts.Length > 0)
                 {
@@ -265,8 +269,8 @@ public sealed partial class WorldGen
                     if (hit) { b.Cuts = Array.Empty<float>(); b.InnerDoor = Array.Empty<float>(); }
                 }
             }
-            if (bunkerHere == null && !withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse && b.Height >= 6f && !(BlockHouses && PoiBlocks.Handles(b.Kind))) PlanStair(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x57A1)));
-            Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)), BlockHouses && PoiBlocks.Handles(b.Kind));
+            if (bunkerHere == null && !withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse && b.Height >= 6f && !(PoiBlocks.Handles(this, b.Kind))) PlanStair(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x57A1)));
+            Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)), PoiBlocks.Handles(this, b.Kind));
         }
     }
 
@@ -555,7 +559,7 @@ public sealed partial class WorldGen
                 var b = s.Buildings[bi];
                 int box = Obstacles.Add(b.Footprint, b.BaseY - 2f, b.BaseY + b.Height + 0.4f);
                 if (b.Kind == BuildingKind.CityBlock) continue;
-                if (BlockHouses && PoiBlocks.Handles(b.Kind)) PlanOpeningsGrid(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
+                if (PoiBlocks.Handles(this, b.Kind)) PlanOpeningsGrid(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
                 else PlanOpenings(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
                 if (!b.Enterable) continue;
                 b.HouseId = Houses.Count; Houses.Add(b);
@@ -783,8 +787,10 @@ public sealed partial class WorldGen
         {
             var fp = b.Plot;   // samt Veranda und Anbau (ls-gen-3.0)
             float floor = b.BaseY - below;
-            int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - slope + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + slope + Half) / Cell));
-            int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - slope + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + slope + Half) / Cell));
+            bool blocky = PoiBlocks.Handles(this, b.Kind);
+            float mg = blocky ? 8f : slope;   // Aufschüttung braucht mehr Rand für die Böschung
+            int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + mg + Half) / Cell));
+            int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + mg + Half) / Cell));
             for (int j = j0; j <= j1; j++)
                 for (int i = i0; i <= i1; i++)
                 {
@@ -794,6 +800,18 @@ public sealed partial class WorldGen
                     // Innen und bis eine Zelle außerhalb ganz auf Bodenhöhe, danach Böschung bis zum alten Gelände
                     float lim = d <= Cell ? floor : floor + (d - Cell) / slope * 3f;
                     int k = j * N + i;
+                    if (blocky)
+                    {
+                        // ls-gen-3.0 (Lord 8.12.: keine „Grundplatten“, wie 7 Days): Gelände läuft bis an den Sockel heran.
+                        // Abtrag und Aufschüttung auf 0,3 m unter Fußboden, außen Böschung 1:2 zurück zum alten Gelände
+                        float pad = b.BaseY - 0.3f, run = MathF.Max(0, d - Cell) * 0.5f;
+                        float cut = pad + run, fill = pad - run;
+                        float nh = _h[k] > cut ? cut : _h[k] < fill ? MathF.Min(fill, _h[k] + 1.5f) : _h[k];   // Aufschüttung höchstens 1,5 m (Hang: höherer Sockel wie im Vorbild; Straßen/Brücken unberührt)
+                        if (nh == _h[k]) continue;
+                        if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
+                        _h[k] = nh;
+                        continue;
+                    }
                     if (_h[k] <= lim) continue;
                     if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
                     _h[k] = lim;
@@ -1102,6 +1120,25 @@ public sealed class StaticGrid
     private long Key(int x, int z) => ((long)x << 32) ^ (uint)z;
 
     public void SetOn(int id, bool on) { var b = Boxes[id]; b.On = on; Boxes[id] = b; }
+
+    /// <summary>Box an neue Stelle legen, gleiche Kennung (Türblatt, M2-27h): aus alten Zellen austragen, in neue eintragen.</summary>
+    public void Move(int id, Rect2 r, float y0, float y1)
+    {
+        var b = Boxes[id];
+        Cells(b.X0, b.Z0, b.X1, b.Z1, (k) => { if (_cells.TryGetValue(k, out var l)) l.Remove(id); });
+        Boxes[id] = new Box { X0 = r.Position.X, Z0 = r.Position.Y, X1 = r.End.X, Z1 = r.End.Y, Y0 = y0, Y1 = y1, On = b.On };
+        Cells(r.Position.X, r.Position.Y, r.End.X, r.End.Y, (k) => { if (!_cells.TryGetValue(k, out var l)) _cells[k] = l = new List<int>(); l.Add(id); });
+    }
+
+    private void Cells(float ax, float az, float bx, float bz, Action<long> f)
+    {
+        int x0 = (int)MathF.Floor(ax / _cell), x1 = (int)MathF.Floor(bx / _cell);
+        int z0 = (int)MathF.Floor(az / _cell), z1 = (int)MathF.Floor(bz / _cell);
+        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) f(Key(x, z));
+    }
+
+    /// <summary>Summe aller Einträge in den Zellenlisten (Test: Türen wachsen beim Öffnen nicht).</summary>
+    public int CellEntries { get { int n = 0; foreach (var l in _cells.Values) n += l.Count; return n; } }
 
     public int Add(Rect2 r, float y0, float y1)
     {

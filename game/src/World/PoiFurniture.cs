@@ -99,6 +99,21 @@ public static class PoiFurniture
         return res;
     }
 
+    /// <summary>Stehender Stuhl (Sitz 0,45 m, Lehne bis 0,92 m); face = Blickrichtung des Sitzenden (Achse), die Lehne steht gegenüber.</summary>
+    public static List<(Vector3 c, Vector3 s, Mat m)> Chair(Vector3 at, Vector2 face)
+    {
+        var res = new List<(Vector3, Vector3, Mat)>();
+        bool fx = MathF.Abs(face.X) > 0.5f;
+        Vector3 S(float a, float b, float h) => fx ? new Vector3(b, h, a) : new Vector3(a, h, b);   // a quer, b in Blickrichtung
+        Vector3 O(float a, float b, float y) => at + (fx ? new Vector3(b * MathF.Sign(face.X), y, a) : new Vector3(a, y, b * MathF.Sign(face.Y)));
+        res.Add((O(0, 0, 0.45f), S(0.42f, 0.42f, 0.04f), Mat.Wood));                                   // Sitz
+        foreach (var a in new[] { -0.18f, 0.18f }) foreach (var b in new[] { -0.18f, 0.18f })
+            res.Add((O(a, b, 0.215f), S(0.04f, 0.04f, 0.43f), Mat.Wood));                              // Beine
+        foreach (var a in new[] { -0.18f, 0.18f }) res.Add((O(a, -0.19f, 0.695f), S(0.04f, 0.04f, 0.45f), Mat.Wood));   // Lehnenholme
+        res.Add((O(0, -0.19f, 0.86f), S(0.40f, 0.03f, 0.10f), Mat.Wood));                              // Lehnbrett
+        return res;
+    }
+
     /// <summary>Umgekippter Stuhl (liegt auf der Lehne): Sitz senkrecht, Beine waagerecht.</summary>
     public static List<(Vector3 c, Vector3 s, Mat m)> FallenChair(Vector3 at)
     {

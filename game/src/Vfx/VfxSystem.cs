@@ -13,6 +13,14 @@ namespace LordSurvival.Vfx;
 /// </summary>
 public partial class VfxSystem : Node3D
 {
+    // Eine Strahl-Abfrage für alle VFX-Strahlen (Code-QS P2): kein neues Query-Objekt je Treffer/Tropfen.
+    // Nur im Hauptthread benutzt (IntersectRay läuft synchron), daher teilbar.
+    private static readonly PhysicsRayQueryParameters3D _ray = new() { CollideWithAreas = false };
+    internal static PhysicsRayQueryParameters3D Ray(Vector3 from, Vector3 to, uint mask)
+    {
+        _ray.From = from; _ray.To = to; _ray.CollisionMask = mask; return _ray;
+    }
+
     public static VfxSystem I { get; private set; }
 
     /// <summary>Renderebenen: Figuren auf Ebene 2, Gras/Laub/Halme auf Ebene 3 bekommen keine Decals.</summary>
@@ -83,6 +91,8 @@ public partial class VfxSystem : Node3D
             _pools[i].TextureNormal = main ? VfxTextures.BloodPoolNormal : VfxTextures.BloodTongueNormal;
             _pools[i].TextureOrm = main ? VfxTextures.BloodPoolOrm : VfxTextures.BloodTongueOrm;
         }
+        BuildParts();
+        BuildDrying();
         if (Cfg.ParticleCollision)
         {
             // eine Höhenfeld-Kollision, die der Kamera folgt: Splitter und Tropfen bleiben auf dem Boden liegen
@@ -167,6 +177,7 @@ public partial class VfxSystem : Node3D
                 else if (k == 1) QueueRay(at, (dir * 0.5f + Vector3.Down * 0.8f + jitter).Normalized(), 0.3f + strength * 0.45f, 0);
                 else QueueRay(at, (dir * 0.35f + Vector3.Down + jitter * 1.4f).Normalized(), 0.1f + (float)_rng.Next() * 0.18f, 0);
             }
+            TrySever(zi, zone, w, damage, height, at, dir, strength);   // V3: Glied ab oder Rumpf aufgerissen
         }
         return zone;
     }
@@ -217,18 +228,20 @@ public partial class VfxSystem : Node3D
     /// <summary>Blutstrahl von außen anstoßen (z. B. Vorschau, später Fernkampf): Spritzer an der ersten getroffenen Fläche.</summary>
     public void Splash(Vector3 from, Vector3 dir, float size) => QueueRay(from, dir, size, 0);
 
-    public override void _PhysicsProcess(double delta)
+    public override void _PhysicsProcess(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); PhysicsProcessGemessen(delta); LordSurvival.Core.SysTime.Vfx(sysT0); }
+
+    private void PhysicsProcessGemessen(double delta)
     {
         var space = GetWorld3D()?.DirectSpaceState;
         if (space == null) return;
         int budget = Cfg.RaysPerStep;
         FlowStep(space, (float)delta, ref budget);
+        PartStep((float)delta);
         while (_jobCount > 0 && budget-- > 0)
         {
             var j = _jobs[_jobHead]; _jobHead = (_jobHead + 1) % _jobs.Length; _jobCount--;
             float len = j.Kind == 1 ? 3f : 3.2f;
-            var q = PhysicsRayQueryParameters3D.Create(j.From, j.From + j.Dir * len);
-            q.CollideWithAreas = false;
+            var q = Ray(j.From, j.From + j.Dir * len, RayMask);
             var r = space.IntersectRay(q);
             RaysCast++;
             if (r.Count == 0) continue;
@@ -285,6 +298,7 @@ public partial class VfxSystem : Node3D
             if (down.LengthSquared() > 0.01f) dir = (dir * 0.4f + down.Normalized() * 0.6f).Normalized();
             _poolDir[i] = dir;
             float soak = Absorb(surf);
+            d.TextureOrm = k == 0 ? VfxTextures.BloodPoolOrm : VfxTextures.BloodTongueOrm;   // Platz kann vorher auf saugendem Boden ohne Glanzkarte gelegen haben
             ApplySurfaceLook(d, surf);
             if (k == 0) { _poolDelay[i] = 0f; _poolTau[i] = 14f; _poolTarget[i] = size * (1f - 0.45f * soak); d.Transform = AlignTo(p, n, dir); }
             else if (!tongues || soak > 0.6f) { _poolTarget[i] = 0f; d.Visible = false; continue; }   // saugender Boden: keine Ausläufer
@@ -295,8 +309,7 @@ public partial class VfxSystem : Node3D
             }
             _poolAge[i] = 0f;
             d.Size = new Vector3(0.05f, 0.12f, 0.05f);
-            d.Modulate = Colors.White;
-            d.Visible = false;
+            d.Visible = false;   // Modulate kommt aus ApplySurfaceLook (vorher hier mit Weiß überschrieben → Lachen rosa)
         }
         DecalsPlaced++;
         if (tongues) CheckPoolEdge(p, n, size, surf, slot);
@@ -312,7 +325,9 @@ public partial class VfxSystem : Node3D
         return new Transform3D(new Basis(x, y, z), p);
     }
 
-    public override void _Process(double delta)
+    public override void _Process(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); ProcessGemessen(delta); LordSurvival.Core.SysTime.Vfx(sysT0); }
+
+    private void ProcessGemessen(double delta)
     {
         _now += delta;
         float dt = (float)delta;
@@ -339,6 +354,7 @@ public partial class VfxSystem : Node3D
             }
             d.Visible = true;
         }
+        DryStep(48);
         // Spritzer nach Ablauf ausblenden
         if (Cfg.DecalLife > 0)
             for (int i = 0; i < _decals.Length; i++)

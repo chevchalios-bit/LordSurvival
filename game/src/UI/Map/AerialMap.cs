@@ -190,7 +190,7 @@ public static class AerialMap
                     for (float yy = fp.Position.Y + sh * 0.5f; yy <= fp.End.Y + sh; yy += mpp * 0.7f)
                         for (float xx = fp.Position.X + sh * 0.5f; xx <= fp.End.X + sh; xx += mpp * 0.7f)
                             Put((int)Px(xx), (int)Px(yy), new Color(0.05f, 0.06f, 0.04f), 0.45f);
-                bool flat = b.Kind is BuildingKind.Shop or BuildingKind.Workshop or BuildingKind.Warehouse or BuildingKind.FireStation or BuildingKind.CityBlock or BuildingKind.RestStop;
+                bool flat = b.Kind is BuildingKind.Shop or BuildingKind.Workshop or BuildingKind.Warehouse or BuildingKind.FireStation or BuildingKind.CityBlock or BuildingKind.RestStop or BuildingKind.Supermarket or BuildingKind.Police or BuildingKind.School or BuildingKind.Hospital;
                 int seed = (int)(b.Center.X * 7 + b.Center.Y * 13);
                 Color roof = schematic
                     ? b.District switch { District.Gewerbe or District.Industrie => new Color(0.62f, 0.58f, 0.66f), District.Zentrum => new Color(0.80f, 0.55f, 0.50f), _ => new Color(0.82f, 0.68f, 0.58f) }

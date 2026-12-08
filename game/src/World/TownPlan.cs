@@ -10,7 +10,7 @@ namespace LordSurvival.World;
 public enum FenceKind : byte { Lattenzaun, Jaegerzaun, Maschendraht, Bretterzaun, Koppelzaun, Bauzaun, Gitter }
 
 /// <summary>Befestigte Freiflächen im Ort.</summary>
-public enum SquareKind : byte { Marktplatz, Dorfplatz, Parkplatz, Werkhof, Wendehammer }
+public enum SquareKind : byte { Marktplatz, Dorfplatz, Parkplatz, Werkhof, Wendehammer, Schulhof, Anlieferung }
 
 /// <summary>Nutzung eines Grundstücks.</summary>
 public enum LotUse : byte { Wohnen, Hof, Laden, Supermarkt, Werkstatt, Industrie, Kirche, Oeffentlich, Tankstelle }
@@ -61,6 +61,7 @@ public sealed partial class WorldGen
     private Parcel AddParcel(Settlement s, Building b, Rect2 lot, LotUse use)
     {
         b.Lot = lot;
+        if (b.LotAccess < 0) b.LotAccess = b.DoorSide;
         var p = new Parcel { Town = s, Building = b, Rect = lot, Use = use };
         Parcels.Add(p);
         return p;
@@ -135,6 +136,7 @@ public sealed partial class WorldGen
         bool alongX = side is 0 or 2;
         float lotW = alongX ? lot.Size.X : lot.Size.Y, lotD = alongX ? lot.Size.Y : lot.Size.X;
         float w = lotW - r.Range(0.8f, 2f), d = MathF.Min(r.Range(10f, 14f), lotD - 2f);
+        if (TownPlan31) { w = Math.Clamp(MathF.Round(w), 8f, 12f); d = MathF.Round(d); }   // Welt 8.12.: Laden 8–12 × 10–14 m
         var rect = InLot(lot, side, 0.5f, (lotW - w) / 2, w, d);
         var kind = r.Chance(0.8) ? BuildingKind.Shop : BuildingKind.Workshop;
         float h = r.Chance(0.5) ? 6.2f : 9.3f;
@@ -149,6 +151,7 @@ public sealed partial class WorldGen
         bool alongX = side is 0 or 2;
         float lotW = alongX ? lot.Size.X : lot.Size.Y, lotD = alongX ? lot.Size.Y : lot.Size.X;
         float w = MathF.Min(lotW - 6f, r.Range(10f, 14f)), d = MathF.Min(lotD - 8f, r.Range(10f, 14f));
+        if (TownPlan31) { w = MathF.Round(MathF.Min(lotW - 4f, r.Range(10f, 15f))); d = MathF.Round(MathF.Min(lotD - 8f, r.Range(10f, 14f))); if (w < 10f || d < 10f) return; }   // Welt 8.12.: 10–15 × 10–14 m, ≥ 6 m Vorhof
         if (w < 8f || d < 8f) return;
         // Werkstatt hinten, Hof mit Stellplätzen zur Straße
         var rect = InLot(lot, side, lotD - d - 1.5f, r.Chance(0.5) ? 1.5f : lotW - w - 1.5f, w, d);

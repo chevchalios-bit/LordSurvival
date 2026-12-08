@@ -13,10 +13,21 @@ namespace LordSurvival.World;
 /// entfällt schon beim Erzeugen; jedes Teil trägt seine Träger (Structure.Supports), Einsturz läuft über die Orts-Structure.
 /// Design() ist reine Rechnung ohne Szene (Tests), Build() legt die Teile an.
 /// </summary>
-public static class PoiBlocks
+public static partial class PoiBlocks
 {
     public const int StoreyCells = 3;
+    /// <summary>Grundarten von ls-gen-3.0 (Hütte, Wohnhaus, Tankstelle).</summary>
     public static bool Handles(BuildingKind k) => k is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation;
+    /// <summary>Baut diese Welt die Art aus Blöcken? Grundarten ab ls-gen-3.0, angemeldete Arten (Kinds) erst ab ls-gen-3.1, damit 3.0-Welten gleich bleiben.</summary>
+    public static bool Handles(WorldGen w, BuildingKind k) => w.BlockHouses && (Handles(k) || w.Cfg.AtLeast("ls-gen-3.1") && Kinds.ContainsKey(k));
+
+    /// <summary>Entwurf einer weiteren Gebäudeart (Bau-Threads, lordsurvival/poi/BAUANLEITUNG.md): füllt den Plan mit Fundament, Wänden,
+    /// Dach … über die internen Bausteine. Sockel (TrimPlinth), Zustand (ApplyState) und Statik (Settle) laufen danach hier.</summary>
+    public delegate void KindDesign(WorldGen w, Building b, Plan p, Rng r);
+    /// <summary>Angemeldete Arten (Poi/Arten.cs). Leer = Verhalten wie ls-gen-3.0.</summary>
+    public static readonly Dictionary<BuildingKind, KindDesign> Kinds = new();
+    static PoiBlocks() { RegisterKinds(); }
+    static partial void RegisterKinds();
 
     public struct Cell
     {
@@ -53,7 +64,7 @@ public static class PoiBlocks
         public readonly List<(Vector3 pos, string table)> ExtraCrates = new();
     }
 
-    private static bool IsRafter(BShape s) => BaseBuilder.IsRafter(new BuildRec { Shape = s });
+    internal static bool IsRafter(BShape s) => BaseBuilder.IsRafter(new BuildRec { Shape = s });
     /// <summary>Giebelwand 45° in Wandstärke (steigt bei Drehung 0 nach +x, dünn in z) und Giebelspitze unter dem First (Formenkatalog M2-27b).</summary>
     /// <summary>Wandecke mittig (Katalog wv_em_4, Schenkel nach +x und +z, Drehung wie Blocks.Rotate).</summary>
     public static BShape WallCorner => (BShape)Blocks.Find("wv_em_4");
@@ -78,6 +89,16 @@ public static class PoiBlocks
     /// <summary>Sprossenfenster mittig (Rahmen 0,375–0,625 wie die Außenwand), Holz; Scheibe als Glas-Teil.</summary>
     public static BShape WindowFrame => (BShape)Blocks.Find("sf_k_m");
     public static BShape WallT => (BShape)Blocks.Find("wv_t_4");
+    /// <summary>Sockel bündig: Block bis 0,625 m (Außenseite der Wand auf Zellmitte) bzw. Ecke in beide Richtungen.</summary>
+    public static BShape PlinthEdge => (BShape)Blocks.Find("q_r8_r8_r5");
+    public static BShape PlinthCorner => (BShape)Blocks.Find("q_r8_r5_r5");
+    /// <summary>Sockel aus Ziegel wie in Lords Vorbildern (Ober-QS R4: heller Betonstreifen wirkte wie Platte).</summary>
+    public const BMat PlinthMat = BMat.Ziegel;
+    /// <summary>Torsturz: halbe Wand ¼ m mittig, kopfüber (obere Hälfte der Zelle).</summary>
+    public static BShape Lintel => (BShape)Blocks.Find("q_r8_r4_m2");
+    public static int LintelRot(int r) => (1 << 2) | (r & 3);
+    /// <summary>Verandageländer mit durchlaufendem Handlauf (1,0 m, 5 Stäbe, mittig) statt Einzelpfosten (Bau/Welt R3 P2 „Stehtische“).</summary>
+    public static BShape Railing => (BShape)Blocks.Find("gl_5_8_m");
     /// <summary>Dachplatte flach: Fuß/Kopf in Achteln (dp_{y0}_{y1}_2), sonst Platte.</summary>
     public static BShape Plate(int y0, int y1) { int i = Blocks.Find($"dp_{y0}_{y1}_2"); return i >= 0 ? (BShape)i : BShape.Platte; }
     /// <summary>Pfostenkopf ¼ × ½ × ¼ m mittig, unten (Veranda, unter der Dachplatte): Katalog q_r4_m2_m2 gekippt (Lage PostTopRot).</summary>
@@ -97,8 +118,6 @@ public static class PoiBlocks
         p.X0 = (int)MathF.Round(fp.Position.X - 0.5f); p.Z0 = (int)MathF.Round(fp.Position.Y - 0.5f);
         p.X1 = p.X0 + (int)MathF.Round(b.Size.X); p.Z1 = p.Z0 + (int)MathF.Round(b.Size.Y);
         p.Yg = (int)MathF.Round(b.GroundY);
-        var mats = Materials(b, r);
-
         // Bunkerzugang im Haus: dort kein Fundament, sondern eine Platte mit Öffnung (wie bisher)
         if (bunker != null)
         {
@@ -110,28 +129,38 @@ public static class PoiBlocks
             p.ShaftSlabBottom = bunker.Entrance == BunkerEntrance.Cellar ? b.BaseY - 0.3f : p.Yg - 1f;
         }
 
-        Foundation(w, p, p.X0, p.Z0, p.X1, p.Z1, mats.found, mats.floor);
-        Walls(b, p, mats);
-        if (b.Enterable) InnerWalls(b, p, mats.inner);
-        int top = p.Yg + StoreyCells;
-        if (b.Kind == BuildingKind.GasStation) { FlatRoof(p, top, mats); Canopy(w, b, p, r); }
-        else GableRoof(p, top, mats, b.Kind == BuildingKind.House || r.Chance(0.5));
-        int porch = Porch(w, b, p, mats);
-        if (b.AnnexSide >= 0) Annex(w, b, p, mats, r);
-        if (b.GarageSide >= 0) Garage(w, b, p, mats, r);
-        if (b.Enterable) DoorSteps(w, b, p, mats.found, porch);
+        KindDesign design = null;
+        bool own = !Handles(b.Kind) && w.Cfg.AtLeast("ls-gen-3.1") && Kinds.TryGetValue(b.Kind, out design);
+        if (own) design!(w, b, p, r);
+        else
+        {
+            var mats = Materials(b, r);
+            Foundation(w, p, p.X0, p.Z0, p.X1, p.Z1, mats.found, mats.floor);
+            Walls(b, p, mats);
+            if (b.Enterable) InnerWalls(b, p, mats.inner);
+            int top = p.Yg + StoreyCells;
+            if (b.Kind == BuildingKind.GasStation) { FlatRoof(p, top, mats); Canopy(w, b, p, r); }
+            else GableRoof(p, top, mats, b.Kind == BuildingKind.House || r.Chance(0.5));
+            int porch = Porch(w, b, p, mats);
+            if (b.AnnexSide >= 0) Annex(w, b, p, mats, r);
+            if (b.GarageSide >= 0) Garage(w, b, p, mats, r);
+            if (b.Enterable) DoorSteps(w, b, p, mats.wall == BMat.Holz || porch > 0 ? BMat.Holz : mats.found, mats.found, porch);   // Bild-QS R3 P2: Holzstufen an Holzhaus und Veranda
+        }
+
+        TrimPlinth(p);
 
         // über dem Keller oder Schacht tragen die feste Kellerdecke bzw. Platte (unzerstörbar, wie bisher)
         if (p.HasShaft)
             foreach (var k in p.Cells.Keys.Where(k => k.y == p.Yg && p.ShaftCells.HasPoint(new Vector2(k.x + 0.5f, k.z + 0.5f))).ToList()) p.Ground.Add(k);
         p.KeepFurniture.AddRange(Enumerable.Range(0, b.Furniture.Count));
         p.KeepCrates.AddRange(Enumerable.Range(0, b.Crates.Count));
+        if (!own) DiningSet(b, p, new Rng(Rng.Mix((ulong)b.HouseId + 7, 0x7AB1E)));
         ApplyState(b, p, r);
         Settle(p);
         return p;
     }
 
-    private static (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) Materials(Building b, Rng r)
+    internal static (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) Materials(Building b, Rng r)
     {
         int halfSpan = (int)MathF.Ceiling((MathF.Min(b.Size.X, b.Size.Y) - 1) / 2f);
         // Decke: das Material muss die halbe Raumbreite überspannen (gleiche Regel wie beim Spieler); Innenwände helfen zusätzlich
@@ -150,10 +179,10 @@ public static class PoiBlocks
         }
     }
 
-    private static void Put(Plan p, int x, int y, int z, BShape s, BMat m, int rot, Part part) => p.Cells[(x, y, z)] = new Cell(s, m, rot, part);
+    internal static void Put(Plan p, int x, int y, int z, BShape s, BMat m, int rot, Part part) => p.Cells[(x, y, z)] = new Cell(s, m, rot, part);
 
     /// <summary>Fundament: unter dem ganzen Grundriss eine Lage Blöcke (Oberkante = Boden), am Hang bis ins Gelände verlängert.</summary>
-    private static void Foundation(WorldGen w, Plan p, int x0, int z0, int x1, int z1, BMat m, BMat floor)
+    internal static void Foundation(WorldGen w, Plan p, int x0, int z0, int x1, int z1, BMat m, BMat floor)
     {
         for (int x = x0; x <= x1; x++)
             for (int z = z0; z <= z1; z++)
@@ -168,7 +197,34 @@ public static class PoiBlocks
             }
     }
 
-    private static bool IsOpening(Building b, int x, int z, bool door)
+    /// <summary>Sockel bündig mit der Fassade (Lord 8.12.: keine umlaufende „Grundplatte“, wie 7 Days): Fundamentblöcke unter Außenwänden
+    /// werden zur freien Seite auf 0,625 m gekürzt (Wand auf Zellmitte, Außenseite bei 0,625 m), Ecken in beide Richtungen.
+    /// Wo außen etwas anschließt (Veranda, Stufe, Anbauboden), bleibt der volle Block.</summary>
+    internal static void TrimPlinth(Plan p)
+    {
+        var cols = p.Cells.Where(kv => kv.Key.y == p.Yg && kv.Value.Part is Part.Wand or Part.Ecke or Part.Fensterbank).Select(kv => (kv.Key.x, kv.Key.z)).ToHashSet();
+        foreach (var (k, cell) in p.Cells.Where(kv => kv.Value.Part == Part.Fundament && kv.Value.Shape == BShape.Block && kv.Key.y < p.Yg).Select(kv => (kv.Key, kv.Value)).ToList())
+        {
+            if (!cols.Contains((k.x, k.z))) continue;
+            bool Free(int dx, int dz) => !p.Cells.ContainsKey((k.x + dx, k.y, k.z + dz));
+            bool e = Free(1, 0), wv = Free(-1, 0), so = Free(0, 1), no = Free(0, -1);
+            int n = (e ? 1 : 0) + (wv ? 1 : 0) + (so ? 1 : 0) + (no ? 1 : 0);
+            if (n == 1)
+            {
+                // Grundform hält z 0..0,625 (frei nach −z wird gekürzt, wenn gedreht): rot 0 frei +z, 1 frei −x, 2 frei −z, 3 frei +x
+                int rot = so ? 0 : wv ? 1 : no ? 2 : 3;
+                p.Cells[k] = new Cell(PlinthEdge, PlinthMat, rot, Part.Fundament);
+            }
+            else if (n == 2 && (e || wv) && (so || no))
+            {
+                // Ecke bündig in beide Richtungen (Bau/Welt + Ober-QS R4 P1): q_r5_r8_r5 ist als Duplikat entfallen → q_r8_r5_r5 mit Oberseite nach −x (Lage 16)
+                int yaw = wv && so ? 0 : wv && no ? 1 : e && no ? 2 : 3;
+                p.Cells[k] = new Cell(PlinthCorner, PlinthMat, (4 << 2) | yaw, Part.Fundament);
+            }
+        }
+    }
+
+    internal static bool IsOpening(Building b, int x, int z, bool door)
     {
         var c = new Vector2(x + 0.5f, z + 0.5f);
         foreach (var o in b.Openings) if (o.Door == door && o.Pos.DistanceTo(c) < 0.3f) return true;
@@ -176,7 +232,7 @@ public static class PoiBlocks
     }
 
     /// <summary>Außenwände: Ecken als Wandecke (wv_em_4), dazwischen Wandblöcke auf der Zellmitte; Tür 1 × 2 Zellen, Fenster 1 × 1 Zelle über 1,0 m Brüstung mit Sturz.</summary>
-    private static void Walls(Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m)
+    internal static void Walls(Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m)
     {
         for (int y = p.Yg; y < p.Yg + StoreyCells; y++)
         {
@@ -209,14 +265,14 @@ public static class PoiBlocks
     /// <summary>Außentreppe vor der Haustür (Ober-QS: Sockel ohne Stufe): flache Treppenteile (2 Stufen je 0,5 m Steigung, 0,25 m Stufe)
     /// vom Boden bis zum Gelände, darunter Fundament bis ins Gelände. Entfällt, wo schon Fundament liegt (Tankstellen-Vorplatz).
     /// skip = Zellen vor der Tür, die schon begehbar auf Bodenhöhe liegen (Veranda).</summary>
-    private static void DoorSteps(WorldGen w, Building b, Plan p, BMat m, int skip)
+    internal static void DoorSteps(WorldGen w, Building b, Plan p, BMat m, BMat found, int skip)
     {
         var door = b.Openings.FirstOrDefault(o => o.Door);
         if (!door.Door) return;
-        StepsAt(w, p, ((int)MathF.Floor(door.Pos.X), (int)MathF.Floor(door.Pos.Y)), ((int)MathF.Round(door.Out.X), (int)MathF.Round(door.Out.Y)), m, skip);
+        StepsAt(w, p, ((int)MathF.Floor(door.Pos.X), (int)MathF.Floor(door.Pos.Y)), ((int)MathF.Round(door.Out.X), (int)MathF.Round(door.Out.Y)), m, skip, found);
     }
 
-    private static void StepsAt(WorldGen w, Plan p, (int x, int z) d, (int x, int z) o, BMat m, int skip)
+    internal static void StepsAt(WorldGen w, Plan p, (int x, int z) d, (int x, int z) o, BMat m, int skip, BMat? found = null)
     {
         int rot = RiseRot(-o.x, -o.z);   // Treppe steigt zur Tür hin
         for (int k = 0; k < 4; k++)
@@ -229,15 +285,15 @@ public static class PoiBlocks
             int y = p.Yg - 1 - k / 2;
             if (p.Cells.ContainsKey((x, y, z))) break;
             Put(p, x, y, z, k % 2 == 0 ? StepHigh : StepLow, m, rot, Part.Fundament);
-            Column(w, p, x, y, z, m);
+            Column(w, p, x, y, z, found ?? m);
         }
     }
 
     /// <summary>Drehung für Schräge, Dachplatte, Treppe: steigt bei 0 nach +z, 1 nach −x, 2 nach −z, 3 nach +x.</summary>
-    private static int RiseRot(int dx, int dz) => dz > 0 ? 0 : dx < 0 ? 1 : dz < 0 ? 2 : 3;
+    internal static int RiseRot(int dx, int dz) => dz > 0 ? 0 : dx < 0 ? 1 : dz < 0 ? 2 : 3;
 
     /// <summary>Fundament unter einer Zelle bis ins Gelände (Oberkante = Unterkante von y).</summary>
-    private static void Column(WorldGen w, Plan p, int x, int y, int z, BMat m)
+    internal static void Column(WorldGen w, Plan p, int x, int y, int z, BMat m)
     {
         float hmin = MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
         int bottom = Math.Clamp((int)MathF.Floor(hmin) - 1, y - 6, y);
@@ -248,7 +304,7 @@ public static class PoiBlocks
     /// <summary>Veranda vor der Haustür (Vorbild: Holzveranda mit Pultdach): Holzdielen auf Bodenhöhe, Pfosten an den Außenecken,
     /// Geländer ringsum außer am Zugang, Pultdach aus flachen Dachplatten (lichte Höhe am Rand 2,23 m, Maßstab M-35), das an Traufe bzw. Giebel anschließt.
     /// Gibt die Tiefe zurück (Zellen).</summary>
-    private static int Porch(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m)
+    internal static int Porch(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m)
     {
         var door = b.Openings.FirstOrDefault(o => o.Door);
         if (b.Porch <= 0 || !door.Door) return 0;
@@ -270,8 +326,8 @@ public static class PoiBlocks
                     Put(p, x, p.Yg, z, BShape.Saeule, BMat.Holz, 0, Part.Stuetze);
                     Put(p, x, p.Yg + 1, z, BShape.Saeule, BMat.Holz, 0, Part.Stuetze);
                 }
-                else if (k == P && u != dc) Put(p, x, p.Yg, z, BShape.Gelaender, BMat.Holz, uX ? 0 : 1, Part.Gelaender);
-                else if (k < P && (u == u0 || u == u1)) Put(p, x, p.Yg, z, BShape.Gelaender, BMat.Holz, uX ? 1 : 0, Part.Gelaender);
+                else if (k == P && u != dc) Put(p, x, p.Yg, z, Railing, BMat.Holz, uX ? 0 : 1, Part.Gelaender);
+                else if (k < P && (u == u0 || u == u1)) Put(p, x, p.Yg, z, Railing, BMat.Holz, uX ? 1 : 0, Part.Gelaender);
                 // Pultdach: steigt zur Wand, oben bündig mit der Wandkrone (Traufe 3,0 m)
                 // Maßstab M-35: Unterkante am Rand ≥ 2,20 m (Traufregel M-20) → Platten ab 2,5 m, Neigung 14° (2 Zellen) bzw. 27° (1 Zelle)
                 var plate = P == 1 ? Plate(4, 8) : k == 1 ? Plate(6, 8) : Plate(4, 6);
@@ -283,20 +339,20 @@ public static class PoiBlocks
 
     /// <summary>Anbau mit Pultdach an einem Giebelende (Schuppen/Abstellraum, Vorbild 7 Days): 4 Zellen breit, 3 tief, bündig mit einer
     /// Längsfassade, eigene Tür außen, Pultdach steigt zum Haus. Anschluss an die Hauswand mit Wand-T-Stößen. Eine Kiste innen.</summary>
-    private static void Annex(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, Rng r)
+    internal static void Annex(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, Rng r)
     {
         if (!Wing(w, b, p, m, r, b.AnnexSide, 3, new[] { 4, 3, 5 }, false)) b.AnnexSide = -1;
     }
 
     /// <summary>Garage an einem Giebelende (Lord 7.12.: Garagen an manchen Häusern): 6 Zellen lang, 4 tief (3 m licht), bündig mit der
-    /// Hausfront, Tor 3 × 2 m zur Straßenseite, Pultdach. Liegt die Haustür am Giebel, zeigt das Tor nach außen.</summary>
-    private static void Garage(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, Rng r)
+    /// Hausfront, Tor 3 × 2 m zur Straßenseite (5,75 m lichte Fahrlänge, Maßstab M-36), Pultdach. Nur an Seiten quer zur Haustür.</summary>
+    internal static void Garage(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, Rng r)
     {
-        if (!Wing(w, b, p, m, r, b.GarageSide, 4, new[] { 6, 5 }, true)) b.GarageSide = -1;
+        if (!Wing(w, b, p, m, r, b.GarageSide, 4, new[] { 6 }, true)) b.GarageSide = -1;   // Maßstab M-36: 6 m Fahrlänge, Tor nur zur Front
     }
 
     /// <summary>Flügel an einer Seite ohne Haustür (Giebel- oder Traufseite): Seitenwände, Außenwand, Ecken, T-Stöße an der Hauswand, Betonboden, Pultdach, Tür oder Tor, Stufe.</summary>
-    private static bool Wing(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, Rng r, int side, int depth, int[] lens, bool garage)
+    internal static bool Wing(WorldGen w, Building b, Plan p, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, Rng r, int side, int depth, int[] lens, bool garage)
     {
         bool uX = side is 0 or 2;                     // Giebelwand läuft entlang x
         int s = side is 1 or 2 ? 1 : -1;              // nach außen
@@ -306,6 +362,7 @@ public static class PoiBlocks
         bool Open(int u) { var c = C(u, 0); return b.Openings.Any(o => (int)MathF.Floor(o.Pos.X) == c.x && (int)MathF.Floor(o.Pos.Y) == c.z); }
         // Garage bündig mit der Hausfront (Türseite), sonst zufällige Ecke
         bool front = garage && b.DoorSide != side && b.DoorSide != (side + 2) % 4;
+        if (garage && !front) return false;
         int frontU = b.DoorSide switch { 0 => p.Z0, 2 => p.Z1, 1 => p.X1, _ => p.X0 };
         int uC = front ? frontU : r.Chance(0.5) ? lo : hi, su = uC == lo ? 1 : -1, uJ = int.MinValue;
         foreach (int len in lens)
@@ -332,14 +389,16 @@ public static class PoiBlocks
             for (int u = uMin + 1; u < uMax; u++)
             {
                 var c = C(u, depth);
-                if (!front && dy < 2 && (garage ? Math.Abs(u - uMid) <= 1 : u == uMid)) continue;   // Tür bzw. Tor 3 Zellen
+                if (!front && (garage ? dy < 3 && Math.Abs(u - uMid) <= 1 : dy < 2 && u == uMid)) continue;   // Tür bzw. Tor 3 Zellen
                 Put(p, c.x, y, c.z, WallMid, m.wall, rotU, Part.Wand);
             }
             foreach (int u in new[] { uC, uJ })
                 for (int k = 1; k < depth; k++)
                 {
-                    if (front && u == uC && dy < 2) continue;   // Garagentor in der Hausfront, 3 × 2 m
-                    var c = C(u, k); Put(p, c.x, y, c.z, WallMid, m.wall, rotO, Part.Wand);
+                    // Garagentor in der Hausfront 3 × 3 ganze Blöcke ohne Sturz (Lord 8.12.: Öffnungen wie 7 Days, Maßstab M-39); Pultdach liegt darüber ab 3,0 m
+                    if (front && u == uC) continue;
+                    var c = C(u, k);
+                    Put(p, c.x, y, c.z, WallMid, m.wall, rotO, Part.Wand);
                 }
             foreach (int u in new[] { uC, uJ })
             {
@@ -361,14 +420,27 @@ public static class PoiBlocks
         for (int u = uMin; u <= uMax; u++)
             for (int k = 1; k <= depth; k++) { var c = C(u, k); Put(p, c.x, p.Yg + StoreyCells, c.z, Plate(depth - k, depth + 1 - k), m.roof, rise, Part.Dach); }
         if (!front) { var dc = C(uMid, depth); StepsAt(w, p, dc, uX ? (0, s) : (s, 0), m.found, 0); }
-        else for (int k = 1; k < depth; k++) { var gc = C(uC, k); var o = uX ? (-su, 0) : (0, -su); StepsAt(w, p, gc, (o.Item1, o.Item2), m.found, 0); }
+        else for (int k = 1; k < depth; k++)
+        {
+            // Garagentor: flache Einfahrtsrampe statt Stufen, wo das Gelände knapp unter dem Boden liegt (Nachtrag H: kein Plattenrand vor dem Tor)
+            var gc = C(uC, k); var o = uX ? (-su, 0) : (0, -su);
+            int rx = gc.x + o.Item1, rz = gc.z + o.Item2;
+            float hmin = MathF.Min(MathF.Min(w.Height(rx, rz), w.Height(rx + 1, rz)), MathF.Min(w.Height(rx, rz + 1), w.Height(rx + 1, rz + 1)));
+            float ground = PreviewPlinth is float pp ? p.Yg - pp : hmin;
+            if (p.Yg - ground <= 0.5f && !p.Cells.ContainsKey((rx, p.Yg - 1, rz)))
+            {
+                Put(p, rx, p.Yg - 1, rz, Plate(4, 8), m.found, RiseRot(-o.Item1, -o.Item2), Part.Fundament);
+                Column(w, p, rx, p.Yg - 1, rz, m.found);
+            }
+            else StepsAt(w, p, gc, (o.Item1, o.Item2), m.found, 0);
+        }
         var kc = C(uJ - su, depth - 1);
         if (b.State != PoiState.Ruine) p.ExtraCrates.Add((new Vector3(kc.x + 0.5f, p.Yg, kc.z + 0.5f), "werkstatt"));
         return true;
     }
 
     /// <summary>Trennwände auf Zellmitten mit einem Durchgang (1 × 2 Zellen) je Wand.</summary>
-    private static void InnerWalls(Building b, Plan p, BMat m)
+    internal static void InnerWalls(Building b, Plan p, BMat m)
     {
         for (int k = 0; k < b.Cuts.Length; k++)
         {
@@ -387,7 +459,7 @@ public static class PoiBlocks
     /// Traufe = Dachplatte über der Wand + Dachüberstand dpu (halbe Zelle, Stirnbrett) davor, Ortgang = Dachplatten über den Giebelwänden
     /// (0,375 m Überstand). Unter jedem Zellübergang ein Zwickel dpz, damit die Untersicht glatt durchläuft (keine Treppenstufen).
     /// Giebel aus Viertelwänden mittig, darunter die Decke.</summary>
-    private static void GableRoof(Plan p, int y0, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, bool chimney)
+    internal static void GableRoof(Plan p, int y0, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m, bool chimney)
     {
         for (int x = p.X0 + 1; x < p.X1; x++)
             for (int z = p.Z0 + 1; z < p.Z1; z++) Put(p, x, y0, z, BShape.Platte, m.ceiling, 0, Part.Decke);
@@ -445,7 +517,7 @@ public static class PoiBlocks
     }
 
     /// <summary>Schornstein aus Ziegel (Katalog „schornstein“) über dem First nahe einer Giebelwand, mit Abdeckplatte.</summary>
-    private static void Chimney(Plan p, int y0)
+    internal static void Chimney(Plan p, int y0)
     {
         bool ridgeZ = (p.X1 - p.X0) <= (p.Z1 - p.Z0);
         int a0 = ridgeZ ? p.X0 : p.Z0, a1 = ridgeZ ? p.X1 : p.Z1, b0 = ridgeZ ? p.Z0 : p.X0;
@@ -456,7 +528,7 @@ public static class PoiBlocks
     }
 
     /// <summary>Flachdach: Decke als Platte, ringsum eine Attika aus vollen Blöcken.</summary>
-    private static void FlatRoof(Plan p, int y0, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m)
+    internal static void FlatRoof(Plan p, int y0, (BMat wall, BMat corner, BMat inner, BMat ceiling, BMat roof, BMat found, BMat floor) m)
     {
         for (int x = p.X0; x <= p.X1; x++)
             for (int z = p.Z0; z <= p.Z1; z++)
@@ -468,7 +540,7 @@ public static class PoiBlocks
     }
 
     /// <summary>Tankstelle: Vorplatz aus Beton, Vordach aus Blech auf Stahlstützen (4 m lichte Höhe), Zapfinseln mit Zapfsäulen.</summary>
-    private static void Canopy(WorldGen w, Building b, Plan p, Rng r)
+    internal static void Canopy(WorldGen w, Building b, Plan p, Rng r)
     {
         if (b.Lot.Size == Vector2.Zero) return;
         int lx0 = (int)MathF.Round(b.Lot.Position.X - 0.5f), lz0 = (int)MathF.Round(b.Lot.Position.Y - 0.5f);
@@ -535,12 +607,15 @@ public static class PoiBlocks
         void P(float u, float v, float y0, float su, float sv, float sy, Mat m)
             => res.Add((at + (acrossX ? new Vector3(v, y0 + sy / 2, u) : new Vector3(u, y0 + sy / 2, v)), acrossX ? new Vector3(sv, sy, su) : new Vector3(su, sy, sv), m));
         P(0, 0, 0, 0.62f, 0.42f, 0.1f, Mat.Concrete);            // Sockel
-        P(0, 0, 0.1f, 0.52f, 0.32f, 0.85f, Mat.Facade);          // Gehäuse
-        P(0, 0, 0.95f, 0.46f, 0.28f, 0.4f, Mat.Steel);           // Anzeigeband
+        // Bild-QS R3 P1: Front las sich als schwarzer Kasten → helles Gehäuse (Putz), nur Anzeigefeld und Schläuche dunkel
+        P(0, 0, 0.1f, 0.52f, 0.32f, 0.85f, Mat.Plaster);         // Gehäuse
+        P(0, 0, 0.95f, 0.46f, 0.28f, 0.4f, Mat.Plaster);         // Anzeigeband
         foreach (int sv in new[] { -1, 1 })
         {
-            P(0, sv * 0.145f, 1.02f, 0.36f, 0.02f, 0.26f, Mat.Roof);               // Anzeige
-            P(0, sv * 0.17f, 0.35f, 0.4f, 0.02f, 0.35f, Mat.Steel);              // Wartungsklappe
+            P(0, sv * 0.16f, 1.06f, 0.30f, 0.02f, 0.16f, Mat.Roof);                // Anzeige (Zählwerk)
+            P(0, sv * 0.1475f, 1.0f, 0.38f, 0.015f, 0.3f, Mat.Steel);            // Anzeigerahmen
+            P(0, sv * 0.165f, 0.35f, 0.4f, 0.02f, 0.35f, Mat.Plaster);           // Wartungsklappe (vorstehend)
+            P(0, sv * 0.18f, 0.5f, 0.12f, 0.02f, 0.03f, Mat.Steel);              // Griff
             foreach (int su in new[] { -1, 1 })
             {
                 P(su * 0.2f, sv * 0.2f, 0.92f, 0.08f, 0.08f, 0.16f, Mat.Steel);    // Halterung mit Zapfpistole
@@ -582,9 +657,9 @@ public static class PoiBlocks
 
     // ------------------------------------------------------------------ Zustände
 
-    private static bool Above(Part part) => part is Part.Wand or Part.Ecke or Part.Fensterbank or Part.Fenster or Part.Innenwand or Part.Decke or Part.Dach or Part.Giebel or Part.Vordach or Part.Stuetze or Part.Gelaender;
+    internal static bool Above(Part part) => part is Part.Wand or Part.Ecke or Part.Fensterbank or Part.Fenster or Part.Innenwand or Part.Decke or Part.Dach or Part.Giebel or Part.Vordach or Part.Stuetze or Part.Gelaender;
 
-    private static void Remove(Plan p, (int x, int y, int z) c, Rng r, float rubble)
+    internal static void Remove(Plan p, (int x, int y, int z) c, Rng r, float rubble)
     {
         if (!p.Cells.TryGetValue(c, out var cell)) return;
         p.Cells.Remove(c);
@@ -592,7 +667,7 @@ public static class PoiBlocks
         if (r.Chance(rubble)) AddRubble(p, c, r, cell.Part is Part.Decke or Part.Fundament ? WallMat(p) : cell.Mat);   // Bild-QS: kein heller Betonschutt aus der Decke
     }
 
-    private static void AddRubble(Plan p, (int x, int y, int z) c, Rng r, BMat m)
+    internal static void AddRubble(Plan p, (int x, int y, int z) c, Rng r, BMat m)
     {
         var key = r.Chance(0.7) ? $"ru_s_{r.Int(1, 13)}" : $"ru_b_{r.Int(1, 7)}";
         int id = Blocks.Find(key);
@@ -600,9 +675,121 @@ public static class PoiBlocks
         p.Rubble.Add((c.x, c.z, (BShape)id, r.Int(0, 4), m));
     }
 
-    private static BMat WallMat(Plan p) => p.Cells.Values.Where(v => v.Part == Part.Wand).Select(v => v.Mat).DefaultIfEmpty(BMat.Putz).First();
+    /// <summary>Freie Bodenfläche im Erdgeschoss: ganz in einem Raum, keine Wandzelle, kein Möbel, keine Kiste, kein Requisit,
+    /// Tür-Innenpunkt und Innentürdurchgänge bleiben frei (Durchgang 1,4 m).</summary>
+    internal static bool FreeFloor(Building b, Plan p, Rect2 q)
+    {
+        bool inRoom = false;
+        for (int k = 0; k < b.RoomCount && !inRoom; k++) inRoom = b.RoomRect(k).Grow(0.01f).Encloses(q);
+        if (!inRoom) return false;
+        for (int x = (int)MathF.Floor(q.Position.X); x < (int)MathF.Ceiling(q.End.X); x++)
+            for (int z = (int)MathF.Floor(q.Position.Y); z < (int)MathF.Ceiling(q.End.Y); z++)
+            {
+                if (p.Cells.TryGetValue((x, p.Yg, z), out var cell) && cell.Part is Part.Wand or Part.Ecke or Part.Innenwand or Part.Fensterbank) return false;
+                for (int k = 0; k < b.Cuts.Length; k++)
+                {
+                    int cut = (int)MathF.Floor(b.Cuts[k]), door = (int)MathF.Floor(b.InnerDoor[k]);
+                    int a = b.CutX ? x : z, c = b.CutX ? z : x;
+                    if (Math.Abs(a - cut) <= 1 && c == door) return false;
+                }
+            }
+        foreach (var f in b.Furniture) if (f.Rect.Grow(0.15f).Intersects(q)) return false;
+        foreach (var (pos, _) in b.Crates) if (new Rect2(pos - new Vector2(0.6f, 0.6f), new Vector2(1.2f, 1.2f)).Intersects(q)) return false;
+        foreach (var (pos, _) in p.ExtraCrates) if (new Rect2(new Vector2(pos.X, pos.Z) - new Vector2(0.6f, 0.6f), new Vector2(1.2f, 1.2f)).Intersects(q)) return false;
+        foreach (var o in b.Openings.Where(o => o.Door)) if (new Rect2(o.Inside - new Vector2(0.7f, 0.7f), new Vector2(1.4f, 1.4f)).Intersects(q)) return false;
+        if (p.HasShaft && p.HoleRect.Grow(0.4f).Intersects(q)) return false;   // Kellerdecke ist begehbar, nur die Öffnung frei halten
+        foreach (var (c, sz, _, _) in p.Props) if (new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)).Grow(0.05f).Intersects(q)) return false;
+        return true;
+    }
 
-    private static void ApplyState(Building b, Plan p, Rng r)
+    /// <summary>Freien Platz der Größe sz suchen (Mitte), zuerst im größten Raum.</summary>
+    internal static Vector2? FindFloor(Building b, Plan p, Vector2 sz, Rng r, int tries = 40)
+    {
+        var rooms = Enumerable.Range(0, b.RoomCount).OrderByDescending(k => b.RoomRect(k).Area).ToList();
+        for (int t = 0; t < tries; t++)
+        {
+            var room = b.RoomRect(rooms[t * rooms.Count / tries]);
+            float mx = room.Size.X - sz.X, mz = room.Size.Y - sz.Y;
+            if (mx < 0 || mz < 0) continue;
+            var c = room.Position + sz / 2 + new Vector2((float)r.Next() * mx, (float)r.Next() * mz);
+            if (FreeFloor(b, p, new Rect2(c - sz / 2, sz))) return c;
+        }
+        return null;
+    }
+
+    /// <summary>Wohnhaus und Hütte: Esstisch mit Stühlen, wo der Generator keinen Tisch gestellt hat (Bau/Welt + Bild-QS R3: Haus innen leer).
+    /// Gut erhalten: gedeckt, ein Stuhl zurückgeschoben (fluchtartig verlassen). Zerstört: ohne Gedeck, ein Stuhl fehlt.</summary>
+    internal static void DiningSet(Building b, Plan p, Rng r)
+    {
+        if (!b.Enterable || b.Kind is not (BuildingKind.House or BuildingKind.Hut) || p.State == PoiState.Ruine) return;
+        if (b.Furniture.Any(f => f.Name == "Tisch")) return;
+        bool alongX = r.Chance(0.5);
+        var tbl = alongX ? new Vector2(1.2f, 0.8f) : new Vector2(0.8f, 1.2f);
+        var area = tbl + (alongX ? new Vector2(0, 1.3f) : new Vector2(1.3f, 0));   // Stühle an den Längsseiten
+        if (FindFloor(b, p, area, r) is not Vector2 c) return;
+        var rect = new Rect2(c - tbl / 2, tbl);
+        foreach (var (pc, sz, m) in PoiFurniture.Parts(new Furniture(rect, 0.75f, "Tisch"), b.Interior, p.Yg, false)) p.Props.Add((pc, sz, "Tisch", m));
+        var side = alongX ? new Vector2(0, 1) : new Vector2(1, 0);
+        var along = alongX ? new Vector2(1, 0) : new Vector2(0, 1);
+        int i = 0;
+        foreach (int sd in new[] { -1, 1 })
+            foreach (float u in new[] { -0.3f, 0.3f })
+            {
+                i++;
+                if (p.State == PoiState.Zerstoert && i == 2) continue;
+                bool pushed = p.State == PoiState.Intakt && i == 3;   // zurückgeschoben
+                var at = c + along * u + side * sd * (0.55f + (pushed ? 0.3f : 0f));
+                foreach (var (pc, sz, m) in PoiFurniture.Chair(new Vector3(at.X, p.Yg, at.Y), -side * sd)) p.Props.Add((pc, sz, "Stuhl", m));
+            }
+        if (p.State != PoiState.Intakt) return;
+        // Gedeck: Teller, Becher, Flasche, ein Topf in der Mitte
+        float top = p.Yg + 0.75f;
+        foreach (int sd in new[] { -1, 1 })
+            foreach (float u in new[] { -0.3f, 0.3f })
+            {
+                var at = c + along * u + side * sd * 0.22f;
+                p.Props.Add((new Vector3(at.X, top + 0.01f, at.Y), new Vector3(0.22f, 0.02f, 0.22f), "Teller", Mat.Plaster));
+                var cup = at + along * 0.15f - side * sd * 0.08f;
+                if (r.Chance(0.6)) p.Props.Add((new Vector3(cup.X, top + 0.05f, cup.Y), new Vector3(0.07f, 0.1f, 0.07f), "Becher", Mat.Plaster));
+            }
+        p.Props.Add((new Vector3(c.X, top + 0.08f, c.Y), new Vector3(0.24f, 0.16f, 0.24f), "Topf", Mat.Steel));
+        var bt = c + along * 0.45f;
+        p.Props.Add((new Vector3(bt.X, top + 0.14f, bt.Y), new Vector3(0.08f, 0.28f, 0.08f), "Flasche", Mat.Glass));
+    }
+
+    /// <summary>Fluchtartig verlassen (Lord, Bau/Welt + Bild-QS R3): Kleidung und Papiere am Boden, geöffnete Tasche mit verstreutem Inhalt.</summary>
+    internal static void Clutter(Building b, Plan p, Rng r)
+    {
+        int clothes = r.Int(3, 6), papers = r.Int(4, 9);
+        Mat[] cloth = { Mat.Carpet, Mat.Plaster, Mat.Steel };
+        for (int i = 0; i < clothes; i++)
+        {
+            bool ax = r.Chance(0.5);
+            var sz = ax ? new Vector2(r.Range(0.35f, 0.6f), r.Range(0.25f, 0.45f)) : new Vector2(r.Range(0.25f, 0.45f), r.Range(0.35f, 0.6f));
+            if (FindFloor(b, p, sz, r, 20) is not Vector2 c) continue;
+            var m = cloth[r.Int(0, cloth.Length)];
+            p.Props.Add((new Vector3(c.X, p.Yg + 0.015f, c.Y), new Vector3(sz.X, 0.03f, sz.Y), "Kleidung", m));
+            if (r.Chance(0.5)) p.Props.Add((new Vector3(c.X + sz.X * 0.15f, p.Yg + 0.04f, c.Y - sz.Y * 0.1f), new Vector3(sz.X * 0.6f, 0.025f, sz.Y * 0.5f), "Kleidung", m));   // zusammengeschoben
+        }
+        for (int i = 0; i < papers; i++)
+        {
+            bool ax = r.Chance(0.5);
+            var sz = ax ? new Vector2(0.3f, 0.21f) : new Vector2(0.21f, 0.3f);
+            if (FindFloor(b, p, sz, r, 15) is not Vector2 c) continue;
+            p.Props.Add((new Vector3(c.X, p.Yg + 0.003f, c.Y), new Vector3(sz.X, 0.004f, sz.Y), "Papier", Mat.Plaster));
+        }
+        // offene Reisetasche, Inhalt daneben verstreut
+        if (FindFloor(b, p, new Vector2(1.0f, 0.8f), r, 20) is Vector2 bc)
+        {
+            foreach (var (c, sz, m) in LuggageParts(new Vector3(bc.X - 0.2f, p.Yg, bc.Y), false, false)) if (c.Y < p.Yg + 0.29f) p.Props.Add((c, sz, "Tasche", m));   // ohne Deckel
+            p.Props.Add((new Vector3(bc.X + 0.3f, p.Yg + 0.015f, bc.Y + 0.2f), new Vector3(0.35f, 0.03f, 0.3f), "Kleidung", Mat.Carpet));
+            p.Props.Add((new Vector3(bc.X + 0.25f, p.Yg + 0.05f, bc.Y - 0.2f), new Vector3(0.2f, 0.1f, 0.14f), "Dose", Mat.Steel));
+        }
+    }
+
+    internal static BMat WallMat(Plan p) => p.Cells.Values.Where(v => v.Part == Part.Wand).Select(v => v.Mat).DefaultIfEmpty(BMat.Putz).First();
+
+    internal static void ApplyState(Building b, Plan p, Rng r)
     {
         var r2 = new Rng(Rng.Mix(r.NextU(), 0x57A7E));
         switch (p.State)
@@ -624,6 +811,7 @@ public static class PoiBlocks
                         var ch = room.Position + new Vector2((float)r2.Next() * room.Size.X, (float)r2.Next() * room.Size.Y);
                         foreach (var (c, sz, _) in PoiFurniture.FallenChair(new Vector3(ch.X, p.Yg, ch.Y))) p.Props.Add((c, sz, "Stuhl", Mat.Wood));
                     }
+                    Clutter(b, p, r2);
                 }
                 break;
             case PoiState.Zerstoert:

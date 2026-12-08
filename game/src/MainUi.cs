@@ -100,7 +100,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         {
             var info = _containers[loot];
             bool fresh = !_boxes.HasLoot(loot);
-            c = _boxes.LootData(info, _w, null);
+            c = _boxes.LootData(info, _w, null, LootStageAt(info.Pos, info.PlaceTier));
             if (fresh) { _player.Noise(5f, 0.5f); if (c.Box.Items.Count == 0) _hud.Message("Nichts Brauchbares.", _now, 3); }
         }
         OpenWindow(new UI.Loot.ContainerWindow(this, c));
@@ -124,6 +124,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     private void ApplyGameSettings(GameSettings s)
     {
         _hud.QualityOpt.Selected = Math.Clamp(s.Quality, 0, 2);
+        BloodMoon.EnemyCount = BloodMoon.EnemyCountSteps[Math.Clamp(s.HordePerPlayer, 0, BloodMoon.EnemyCountSteps.Length - 1)];   // 10g Einstellung
         if (_hud.View != null) { _hud.View.UiScale = s.TextScale; _hud.View.PerfVisible = s.PerfOverlay; }
         _hud.PerfVisible = s.PerfOverlay;
         if (_player != null)
@@ -234,8 +235,24 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         return r != null && (r.Knowledge == null || _known.Contains(r.Knowledge));
     }
     HashSet<string> UI.Build.IShapeHost.Favorites => _shapeFavs;
-    void UI.Build.IShapeHost.Choose(BShape sh, BMat m) { _bShape = sh; _bMat = m; CloseDialog(); }
+    void UI.Build.IShapeHost.Choose(BShape sh, BMat m) { _bDoor = null; _bShape = sh; _bMat = m; CloseDialog(); }
     void UI.Build.IShapeHost.Close() => CloseDialog();
+
+    // Öffnungsblöcke im Formenmenü (M2-27h, Ober-QS P1-2: Türwahl im Spiel erreichbar)
+    private static readonly IReadOnlyList<UI.Build.ShapeDoor> _shapeDoors =
+        BuildDoors.All.Select(d => new UI.Build.ShapeDoor(d.Key, d.Name, d.W, d.H, d.Units, BuildDoors.Opens(d))).ToArray();
+    IReadOnlyList<UI.Build.ShapeDoor> UI.Build.IShapeHost.Doors => _shapeDoors;
+    string UI.Build.IShapeHost.Door => _bDoor;
+    bool UI.Build.IShapeHost.DoorMatOk(string key, BMat m) => BuildDoors.Find(key) is { } d && BaseBuilder.DoorMatOk(d, m);
+    bool UI.Build.IShapeHost.DoorKnown(string key, BMat m)
+    {
+        if (BuildDoors.Find(key) is not { } d || !BaseBuilder.DoorMatOk(d, m)) return false;
+        var r = Craft.All.FirstOrDefault(x => x.Id == BaseBuilder.KitOf(m));   // Formbausatz des Materials herstellbar
+        return r != null && (r.Knowledge == null || _known.Contains(r.Knowledge));
+    }
+    /// <summary>Wie viele dieser Öffnungsblöcke die Formbausätze im Rucksack ergeben.</summary>
+    int UI.Build.IShapeHost.DoorHave(string key, BMat m) => BuildDoors.Find(key) is { } d ? _player.Inv.Count(BaseBuilder.KitOf(m)) / d.Units : 0;
+    void UI.Build.IShapeHost.ChooseDoor(string key, BMat m) => ChooseDoor(key, m);
 
     // ------------------------------------------------------------------ IUiHost
 

@@ -13,7 +13,7 @@ public enum ZState : byte { Free = 0, Idle, Wander, Chase, Investigate, Horde }
 /// Nahe Figuren werden jedes Tick einzeln berechnet, mittlere gestaffelt, ferne vereinfacht.
 /// Läuft ohne Szene, damit Leistung und Verhalten headless messbar sind.
 /// </summary>
-public sealed class ZombieSim
+public sealed partial class ZombieSim
 {
     public const int Capacity = 6000;
     public const float NearDist = 70f, MidDist = 220f;
@@ -47,6 +47,17 @@ public sealed class ZombieSim
     public readonly byte[] Sleep = new byte[Capacity];         // 1 = Gebäudeschläfer (Kapitel 09/10a): ruht, hört schlechter, wacht bei Nähe/Lärm/Treffer
     public int Woken;               // aufgewachte Schläfer seit Start (Messung)
     public readonly byte[] BloodMark = new byte[Capacity];   // 1 = Blutmondgegner: kennt die Position des Spielers
+    /// <summary>Hordennacht (10g): 0 = normal, 1 = abgeschaltet (kein Takt, nicht gezeichnet, nicht treffbar, hört nichts), 2 = reserviert (früher: nah jagend wach, gestrichen nach Master 10g Nachtrag I). Der alte Zustand bleibt erhalten und kehrt um 4 Uhr zurück.</summary>
+    public readonly byte[] Rest = new byte[Capacity];
+    public int Resting;             // ruhende Figuren im letzten Takt (Messung)
+    /// <summary>Vereinfachte KI für Hordenzombies (Lord 8.12.): ab BloodThinkNear m denken sie nur jeden zweiten Takt
+    /// (Wahrnehmung, Häuser, Brücken, Wasser, Hindernisse); dazwischen laufen sie zum gemerkten Ziel weiter.</summary>
+    public bool BloodSimple = true;
+    public const float BloodThinkNear = 12f;
+    public int BloodFastSteps;      // vereinfachte Takte seit Start (Messung)
+    private readonly float[] _gx = new float[Capacity], _gz = new float[Capacity], _gs = new float[Capacity];
+    /// <summary>In der Hordennacht abgeschaltet (Rest 1): weder simuliert noch gezeichnet, nicht treffbar (10g, Lord 8.12.).</summary>
+    public bool Off(int i) => Rest[i] == 1;
     public readonly byte[] QuestMark = new byte[Capacity];   // 1 = gehört zum aktiven Auftrag   // -1 = an der Oberfläche
     private readonly short[] _bRoom = new short[Capacity];    // zuletzt sicher erkannter Raum (Türdurchgänge sind mehrdeutig)
     public readonly long[] Tile = new long[Capacity];
@@ -76,6 +87,21 @@ public sealed class ZombieSim
         return false;
     }
 
+    /// <summary>10g Nachtrag I: alle regulären Zombies (ohne Blutmondmarke) abschalten, ohne Ausnahme, auch nah jagende. Gibt neu Abgeschaltete zurück.</summary>
+    public int RestRegulars()
+    {
+        int n = 0;
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] == ZState.Free || BloodMark[i] != 0 || Rest[i] == 1) continue;
+            Rest[i] = 1; Moving[i] = 0; n++;
+        }
+        return n;
+    }
+
+    /// <summary>Ende der Nacht: alle Ruhenden übernehmen wieder ihren alten Zustand.</summary>
+    public void WakeRested() { for (int i = 0; i < Capacity; i++) Rest[i] = 0; }
+
     public ZombieSim(WorldGen w, HordeDirector hordes)
     {
         _w = w; _hordes = hordes;
@@ -92,8 +118,9 @@ public sealed class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; _gs[i] = -1; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
         PX[i] = X[i]; PY[i] = Y[i]; PZ[i] = Z[i];
+        ResetReact(i);
         Active++;
         OnSpawned?.Invoke(i);
         return i;
@@ -170,6 +197,8 @@ public sealed class ZombieSim
     public readonly List<DoorHit> DoorHits = new();
     /// <summary>Schläge gegen eigene Bauten (Hindernis-Box, Zombie, Schaden).</summary>
     public readonly List<(int box, int zombie, float dmg)> BuildHits = new();
+    /// <summary>Blockschaden je Schlag nach Vorbild (Lord 8.12.): meleeHandZombie01 DamageBlock 8, Takt 1,25 s zwischen AttackTimeoutDay 1,5 s und Night 1,1 s.</summary>
+    public const float BlockDamage = 8f, BlockHitSec = 1.25f;
     /// <summary>Gehört diese Hindernis-Box zu einem eigenen Bauteil? (von Main gesetzt)</summary>
     public Func<int, bool> IsBuildBox;
     public int Climbs;              // Fensterdurchstiege seit Start (Messung)
@@ -185,7 +214,7 @@ public sealed class ZombieSim
         Attacks.Clear();
         DoorHits.Clear();
         BuildHits.Clear();
-        CountNear = CountMid = CountFar = CountChasing = 0;
+        CountNear = CountMid = CountFar = CountChasing = 0; Resting = 0;
         BuildHash(p.Pos);
         for (int i = 0; i < Capacity; i++)
         {
@@ -194,6 +223,7 @@ public sealed class ZombieSim
             float d2 = dx * dx + dz * dz;
             byte lod = d2 < NearDist * NearDist ? (byte)0 : d2 < MidDist * MidDist ? (byte)1 : (byte)2;
             Lod[i] = lod;
+            if (Rest[i] == 1) { Moving[i] = 0; Resting++; continue; }   // Hordennacht: abgeschaltet (10g)
             if (lod == 0) CountNear++; else if (lod == 1) CountMid++; else CountFar++;
             if (State[i] == ZState.Chase) CountChasing++;
             int every = lod == 0 ? 1 : lod == 1 ? 4 : 16;
@@ -217,15 +247,31 @@ public sealed class ZombieSim
     {
         if (AttackCd[i] > 0) AttackCd[i] -= dt;
         Timer[i] -= dt;
+        // Trefferreaktion (10f): Stolpern, Liegen und Aufstehen binden die Figur
+        if (ReactStep(i, dt, lod))
+        {
+            if (BunkerId[i] >= 0) return;
+            if (House[i] >= 0) { ClampInHouse(_w.Houses[House[i]], ref X[i], ref Z[i]); return; }
+            if (lod < 2) _w.Obstacles.PushOut(ref X[i], ref Z[i], 0.35f, Y[i], out _);
+            Y[i] = GroundY(i, Y[i]);
+            return;
+        }
         if (BunkerId[i] >= 0) { BunkerStep(i, dt, lod, p, dist, rnd); return; }
 
         // Blutmond: kennt immer die Position des Spielers
-        if (BloodMark[i] != 0 && p.Valid && Sleep[i] == 0)
+        bool blood = BloodMark[i] != 0 && p.Valid && Sleep[i] == 0;
+        if (blood)
         {
             State[i] = ZState.Chase; TX[i] = p.Pos.X; TZ[i] = p.Pos.Z; Timer[i] = MathF.Max(Timer[i], 6f);
+            // vereinfachte KI: jeden zweiten Takt nur zum gemerkten Ziel weiterlaufen
+            if (BloodSimple && lod == 0 && dist > BloodThinkNear && House[i] < 0 && _stairT[i] < 0 && _gs[i] >= 0 && ((_tick + i) & 1) != 0)
+            {
+                BloodFast(i, dt);
+                return;
+            }
         }
-        // Wahrnehmung: Geräusch, Sicht, letzte bekannte Position (Kapitel 10)
-        if (p.Valid && lod < 2 && MathF.Abs(p.Pos.Y - Y[i]) < 12f)
+        // Wahrnehmung: Geräusch, Sicht, letzte bekannte Position (Kapitel 10); Hordenzombies brauchen sie nicht
+        if (!blood && p.Valid && lod < 2 && MathF.Abs(p.Pos.Y - Y[i]) < 12f)
         {
             bool same = p.House == House[i];
             if (Sleep[i] != 0)
@@ -267,7 +313,7 @@ public sealed class ZombieSim
                 if (Timer[i] <= 0 || Arrived(i, 1.5f)) { State[i] = HordeId[i] >= 0 ? ZState.Horde : ZState.Idle; Timer[i] = 6f; HomeX[i] = X[i]; HomeZ[i] = Z[i]; }
                 break;
             case ZState.Chase:
-                speed = Speed[i] * (p.SightRadius < 25f ? 3.6f : 3.0f); // nachts schneller
+                speed = Speed[i] * (p.SightRadius < 25f ? 3.6f * GameRules.ZombieSpeedNight : 3.0f * GameRules.ZombieSpeedDay); // nachts schneller; R-E1 einstellbar
                 if (Timer[i] <= 0)
                 {
                     // Spur verloren: Horde-Mitglieder kehren zum Zug zurück
@@ -277,7 +323,13 @@ public sealed class ZombieSim
                 else if (p.Valid && !p.Sheltered && p.House == House[i] && lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
                 {
                     speed = 0;
-                    if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; Attacks.Add(new Attack(i, 7f + (float)rnd.NextDouble() * 4f)); }
+                    if (AttackCd[i] <= 0 && React[i] == ReactKind.None)   // Treffer unterbricht den Angriff (Code-QS P2)
+                    {
+                        // einhändig (Arm ab): schwächer und langsamer (10f Folgen für das Verhalten)
+                        bool one = (Maimed[i] & MaimOneArm) != 0;
+                        AttackCd[i] = one ? OneArmCooldown : 1.25f;
+                        Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f)));
+                    }
                 }
                 break;
             case ZState.Horde:
@@ -301,6 +353,9 @@ public sealed class ZombieSim
             }
         }
 
+        // Gliedverlust und Trefferreaktion bremsen: ohne Bein kriechen, beim Zurückschnellen kurz zögern
+        if ((Maimed[i] & MaimCrawl) != 0) speed = MathF.Min(speed, CrawlSpeed);
+        if (React[i] == ReactKind.Flinch) speed *= 0.45f;
         // Häuser: über Tür oder Fenster hinein und hinaus (Kapitel 10)
         float gx = TX[i], gz = TZ[i];
         bool stairMove = false;
@@ -358,6 +413,7 @@ public sealed class ZombieSim
             if (wd > 0.3f) speed *= MathF.Max(0.3f, 1f - (wd - 0.3f) * 0.6f);
         }
         if (speed > 0 && House[i] >= 0) RoomGoal(_w.Houses[House[i]], i, ref gx, ref gz);
+        _gx[i] = gx; _gz[i] = gz; _gs[i] = speed;
         if (speed > 0)
         {
             float dx = gx - X[i], dz = gz - Z[i];
@@ -387,8 +443,8 @@ public sealed class ZombieSim
                 && IsBuildBox != null && IsBuildBox(box) && AttackCd[i] <= 0)
             {
                 // eigene Bauten im Weg: einschlagen (Kapitel 04/10)
-                AttackCd[i] = 1.25f;
-                BuildHits.Add((box, i, 8f + Hp[i] * 0.02f));
+                AttackCd[i] = BlockHitSec;
+                BuildHits.Add((box, i, BlockDamage));
             }
             Y[i] = GroundY(i, Y[i]);
         }
@@ -421,7 +477,7 @@ public sealed class ZombieSim
         if (op.Door)
         {
             if (DoorPassable?.Invoke(h) ?? true) { Pass(i, to, leaving ? -1 : h); return true; }
-            if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; DoorHits.Add(new DoorHit(h, i, 8f + Hp[i] * 0.02f)); }
+            if (AttackCd[i] <= 0) { AttackCd[i] = BlockHitSec; DoorHits.Add(new DoorHit(h, i, BlockDamage)); }
             Heading[i] = MathF.Atan2(-op.Out.X * (leaving ? -1 : 1), -op.Out.Y * (leaving ? -1 : 1));
             return false;
         }
@@ -604,7 +660,7 @@ public sealed class ZombieSim
                 if (lod == 0 && dist < 1.35f && MathF.Abs(p.Pos.Y - Y[i]) < 1.8f)
                 {
                     speed = 0;
-                    if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; Attacks.Add(new Attack(i, 7f + (float)rnd.NextDouble() * 4f)); }
+                    if (AttackCd[i] <= 0 && React[i] == ReactKind.None) { bool one = (Maimed[i] & MaimOneArm) != 0; AttackCd[i] = one ? OneArmCooldown : 1.25f; Attacks.Add(new Attack(i, (7f + (float)rnd.NextDouble() * 4f) * (one ? OneArmDamage : 1f))); }
                 }
                 break;
             }
@@ -662,6 +718,27 @@ public sealed class ZombieSim
     private const float HashCell = 2f;
     private static long HKey(int x, int z) => ((long)x << 32) ^ (uint)z;
 
+    /// <summary>Vereinfachter Takt eines Hordenzombies: zum gemerkten Ziel laufen, Abstand halten, Boden folgen.</summary>
+    private void BloodFast(int i, float dt)
+    {
+        BloodFastSteps++;
+        float spd = _gs[i];
+        if ((Maimed[i] & MaimCrawl) != 0) spd = MathF.Min(spd, CrawlSpeed);
+        if (React[i] == ReactKind.Flinch) spd *= 0.45f;
+        float dx = _gx[i] - X[i], dz = _gz[i] - Z[i], d = MathF.Sqrt(dx * dx + dz * dz);
+        if (spd > 0 && d > 0.05f)
+        {
+            float step = MathF.Min(d, spd * dt);
+            X[i] += dx / d * step; Z[i] += dz / d * step;
+            Heading[i] = LerpAngle(Heading[i], MathF.Atan2(dx, dz), MathF.Min(1f, dt * 6f));
+            Moving[i] = spd;
+        }
+        else Moving[i] = 0;
+        Separate(i);
+        Y[i] = GroundY(i, Y[i]);
+        Anim[i] += dt * (0.5f + Moving[i] * 2.4f);
+    }
+
     private void BuildHash(Vector3 center)
     {
         foreach (var l in _hash.Values) { l.Clear(); _listPool.Push(l); }
@@ -669,7 +746,7 @@ public sealed class ZombieSim
         float r2 = (NearDist + 5) * (NearDist + 5);
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] == ZState.Free) continue;
+            if (State[i] == ZState.Free || Rest[i] == 1) continue;
             float dx = X[i] - center.X, dz = Z[i] - center.Z;
             if (dx * dx + dz * dz > r2) continue;
             long k = HKey((int)MathF.Floor(X[i] / HashCell), (int)MathF.Floor(Z[i] / HashCell));
@@ -705,7 +782,7 @@ public sealed class ZombieSim
         var f = new Vector2(forward.X, forward.Z).Normalized();
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] == ZState.Free || Lod[i] != 0) continue;
+            if (State[i] == ZState.Free || Lod[i] != 0 || Rest[i] == 1) continue;
             float dx = X[i] - origin.X, dz = Z[i] - origin.Z;
             float d = MathF.Sqrt(dx * dx + dz * dz);
             if (d > bestD || d < 0.01f) continue;
@@ -719,8 +796,37 @@ public sealed class ZombieSim
             if (Sleep[best] != 0) { Sleep[best] = 0; Woken++; }
             X[best] += f.X * knock; Z[best] += f.Y * knock;
             State[best] = ZState.Chase; Timer[best] = 12f; TX[best] = origin.X; TZ[best] = origin.Z;
-            AttackCd[best] = MathF.Max(AttackCd[best], 0.6f);
             if (Hp[best] <= 0) Kill(best);
+        }
+        return best;
+    }
+
+    /// <summary>
+    /// Waffen-Rolle W2: Strahl gegen Zombie-Körper (stehende Kapsel, Höhe 1,8 m × Größe, Radius 0,3 m × Größe + pad).
+    /// Liefert die nächste Figur auf dem Strahl bis range oder -1. skip = schon getroffene Figur dieses Schwungs auslassen.
+    /// Bis zu den genauen Trefferkapseln (W3) eine schnelle Näherung, nur für nahe Figuren (Lod 0).
+    /// </summary>
+    public int HitRay(Vector3 o, Vector3 dir, float range, float pad, out float dist, int skip = -1)
+    {
+        int best = -1; dist = range;
+        var d2 = new Vector2(dir.X, dir.Z); float dl2 = d2.LengthSquared();
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] == ZState.Free || Lod[i] != 0 || Rest[i] == 1 || i == skip) continue;   // 10g: abgeschaltete Figuren sind nicht treffbar (wie HitCone)
+            float sc = Scale[i] <= 0 ? 1f : Scale[i];
+            float r = 0.3f * sc + pad;
+            float px = X[i] - o.X, pz = Z[i] - o.Z;
+            if (px * px + pz * pz > (range + r) * (range + r)) continue;
+            // nächster Punkt des Strahls zur senkrechten Achse (in der Ebene)
+            float t = dl2 > 1e-6f ? (px * d2.X + pz * d2.Y) / dl2 : 0f;
+            t = Math.Clamp(t, 0f, range);
+            float cx = o.X + dir.X * t - X[i], cz = o.Z + dir.Z * t - Z[i];
+            if (cx * cx + cz * cz > r * r) continue;
+            float y = o.Y + dir.Y * t;
+            if (y < Y[i] - 0.05f || y > Y[i] + 1.8f * sc + 0.1f) continue;
+            // Eintrittsabstand ungefähr: t minus Eindringtiefe
+            float tin = MathF.Max(0f, t - MathF.Sqrt(MathF.Max(0f, r * r - cx * cx - cz * cz)) / MathF.Max(0.2f, MathF.Sqrt(dl2)));
+            if (tin < dist) { dist = tin; best = i; }
         }
         return best;
     }
@@ -731,7 +837,7 @@ public sealed class ZombieSim
         float r2 = radius * radius;
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] is ZState.Free or ZState.Chase || BunkerId[i] >= 0) continue;
+            if (State[i] is ZState.Free or ZState.Chase || BunkerId[i] >= 0 || Rest[i] == 1) continue;
             float dx = X[i] - at.X, dz = Z[i] - at.Z;
             if (dx * dx + dz * dz > r2) continue;
             if (Sleep[i] != 0) { if (dx * dx + dz * dz > r2 * 0.25f) continue; Sleep[i] = 0; Woken++; }

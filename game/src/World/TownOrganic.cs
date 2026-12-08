@@ -48,6 +48,7 @@ public sealed partial class WorldGen
         var blocked = new List<Rect2>();
         foreach (var p in Parcels) { blocked.Add(p.Building.Plot.Grow(2.5f)); foreach (var o in p.Extra) blocked.Add(o.Plot.Grow(2f)); }
         foreach (var q in Squares) blocked.Add(q.Rect.Grow(1f));
+        foreach (var st in Settlements) if (st.Type is not SettlementType.Farm) foreach (var b in st.Buildings) blocked.Add(b.Plot.Grow(2f));
         bool Free(Vector2 v, float clear) => !blocked.Any(b => b.HasPoint(v)) && DistanceToRoad(v, out var rd) > (rd?.Width ?? 0) * 0.5f + clear && !Wet(v);
         void Add(Vector2 v, bool pine, float sc) { TownTrees.Add(new TownTree(v, pine, sc)); blocked.Add(new Rect2(v - new Vector2(2.5f, 2.5f), new Vector2(5f, 5f))); }
         foreach (var g in Greens)
@@ -467,18 +468,15 @@ public sealed partial class WorldGen
             // Friedhof hinter oder neben der Kirche
             PlaceGreens(s, r, streets, GreenKind.Friedhof, 1, new Vector2(30, 24), 0f, 0.9f, lot.GetCenter());
         }
-        foreach (var (p, n, st) in StreetSpots(s, streets, r, 6f).Where(x => x.st.Name.StartsWith("Haupt") || x.st.Class != RoadClass.Ortsstrasse).OrderBy(x => MathF.Abs(x.p.DistanceTo(s.Pos) - s.Radius * 0.35f)))
-        {
-            if (!market2) break;
-            float w = r.Range(26f, 34f), d = r.Range(20f, 24f), park = r.Range(16f, 20f);
-            var (lot, side) = LotAt(p, n, st.Width / 2, w + 4f, d + park + 2f);
-            if (!LotUsable(s, lot)) continue;
-            var b = PlaceRect(s, BuildingKind.Shop, InLot(lot, side, park + 1f, 2f, w, d), 6.2f, r, District.Zentrum, true, side);
-            if (b == null) continue;
-            var pc = AddParcel(s, b, lot, LotUse.Supermarkt); pc.Front = null; pc.Back = FenceKind.Maschendraht;
-            Squares.Add(new TownSquare { Town = s, Rect = InLot(lot, side, 0f, 0f, w + 4f, park), Kind = SquareKind.Parkplatz });
-            market2 = false;
-        }
+        // 3b) Supermarkt und öffentliche Großbauten (Welt 8.12.): Maße für die Bau-Threads, Lot mit Zufahrtsseite zur Straße
+        _ = market2;
+        int nMarkets = city ? (r.Chance(0.5) ? 2 : 1) : 1;
+        for (int k = 0; k < nMarkets; k++) PlaceCivic(s, r, streets, Civics[BuildingKind.Supermarket]);
+        PlaceCivic(s, r, streets, Civics[BuildingKind.FireStation]);
+        PlaceCivic(s, r, streets, Civics[BuildingKind.Police]);
+        int nSchools = city && r.Chance(0.5) ? 2 : 1;
+        for (int k = 0; k < nSchools; k++) PlaceCivic(s, r, streets, Civics[BuildingKind.School]);
+        if (city) PlaceCivic(s, r, streets, Civics[BuildingKind.Hospital]);
         // 4) Grundstücke entlang aller Straßen, beidseitig, Art nach Bezirk
         foreach (var st in streets)
             foreach (int sgn in new[] { 1, -1 })
@@ -547,6 +545,57 @@ public sealed partial class WorldGen
             var q = new Rect2(p - new Vector2(9, 9), new Vector2(18, 18));
             if (!Overlaps(s, q, 0.5f) && !Parcels.Any(pc => pc.Town == s && pc.Rect.Intersects(q))) Squares.Add(new TownSquare { Town = s, Rect = q, Kind = SquareKind.Wendehammer });
         }
+    }
+
+    /// <summary>Maße der Großbauten im Ort (B entlang der Straße × T, je in m), Vorfläche zur Straße und Hof hinten.</summary>
+    public sealed record CivicSpec(BuildingKind Kind, float WMin, float WMax, float DMin, float DMax, float Front, float Back, float Height,
+        SquareKind? FrontSq, SquareKind? BackSq, float Rel, bool Main, LotUse Use, District District, FenceKind? Fence);
+
+    public static readonly Dictionary<BuildingKind, CivicSpec> Civics = new()
+    {
+        // Supermarkt: Halle 25–40 × 20–30, Parkplatz mit 2–4 Reihen vorn (je Reihe 5 m Stellplatz, Fahrgasse 6 m), Anlieferung hinten
+        [BuildingKind.Supermarket] = new(BuildingKind.Supermarket, 25, 40, 20, 30, 17, 8, 6.2f, SquareKind.Parkplatz, SquareKind.Anlieferung, 0.4f, true, LotUse.Supermarkt, District.Zentrum, FenceKind.Maschendraht),
+        // Feuerwache 16–20 × 14–18 mit 10 m Ausfahrt vorn
+        [BuildingKind.FireStation] = new(BuildingKind.FireStation, 16, 20, 14, 18, 10, 3, 7.4f, SquareKind.Werkhof, null, 0.35f, true, LotUse.Oeffentlich, District.Zentrum, FenceKind.Maschendraht),
+        // Polizei 14–20 × 12–16 mit Stellplätzen vorn und Hof hinten
+        [BuildingKind.Police] = new(BuildingKind.Police, 14, 20, 12, 16, 8, 6, 6.2f, SquareKind.Parkplatz, SquareKind.Werkhof, 0.3f, true, LotUse.Oeffentlich, District.Zentrum, FenceKind.Gitter),
+        // Schule 25–40 × 15–20 mit Schulhof hinten (später Sportplatz)
+        [BuildingKind.School] = new(BuildingKind.School, 25, 40, 15, 20, 4, 20, 6.2f, null, SquareKind.Schulhof, 0.55f, false, LotUse.Oeffentlich, District.Wohnen, FenceKind.Gitter),
+        // Krankenhaus 30–45 × 20–30, drei Geschosse, Parkplatz vorn, Anlieferung hinten
+        [BuildingKind.Hospital] = new(BuildingKind.Hospital, 30, 45, 20, 30, 14, 8, 9.3f, SquareKind.Parkplatz, SquareKind.Anlieferung, 0.5f, true, LotUse.Oeffentlich, District.Zentrum, FenceKind.Gitter),
+    };
+
+    /// <summary>Großbau an einer Straße: erst Hauptstraßen, dann alle; große Maße zuerst, bei Hanglage kleiner bis zum Mindestmaß.</summary>
+    private Building PlaceCivic(Settlement s, Rng r, List<Road> streets, CivicSpec c)
+    {
+        float w0 = MathF.Round(r.Range(c.WMin, c.WMax)), d0 = MathF.Round(r.Range(c.DMin, c.DMax));
+        float front = c.Kind == BuildingKind.Supermarket ? new[] { 17f, 22f, 28f }[r.Int(0, 3)] : c.Front;   // 2, 3 oder 4 Parkreihen
+        foreach (bool mainOnly in c.Main ? new[] { true, false } : new[] { false })
+            foreach (float shrink in new[] { 1f, 0.8f, 0f })
+            {
+                float w = MathF.Round(c.WMin + (w0 - c.WMin) * shrink), d = MathF.Round(c.DMin + (d0 - c.DMin) * shrink);
+                float fr = shrink == 0f && c.Kind == BuildingKind.Supermarket ? 17f : front;
+                var spots = StreetSpots(s, streets, r, 6f).Where(x => !mainOnly || x.st.Name.StartsWith("Haupt") || x.st.Class != RoadClass.Ortsstrasse)
+                    .Where(x => !s.Buildings.Any(o => o.Kind == c.Kind && o.Center.DistanceTo(x.p) < s.Radius * 0.6f))
+                    .OrderBy(x => MathF.Abs(x.p.DistanceTo(s.Pos) - s.Radius * c.Rel));
+                foreach (var (p, n, st) in spots)
+                {
+                    Rect2 lot = default; int side = 0; bool ok = false;
+                    for (float back = 0; back <= 10f && !ok; back += 2f)
+                    {
+                        (lot, side) = LotAt(p, n, st.Width / 2, w + 4f, fr + d + c.Back + 1f, back);
+                        ok = !RectOnRoad(lot, 0.3f) && LotUsable(s, lot);
+                    }
+                    if (!ok) continue;
+                    var b = PlaceRect(s, c.Kind, InLot(lot, side, fr, 2f, w, d), c.Height, r, c.District, true, side);
+                    if (b == null) continue;
+                    var pc = AddParcel(s, b, lot, c.Use); pc.Front = null; pc.Back = c.Fence ?? FenceKind.Maschendraht;
+                    if (c.FrontSq is SquareKind fq) Squares.Add(new TownSquare { Town = s, Rect = InLot(lot, side, 0f, 0f, w + 4f, fr - 1f), Kind = fq });
+                    if (c.BackSq is SquareKind bq) Squares.Add(new TownSquare { Town = s, Rect = InLot(lot, side, fr + d + 1.5f, 1f, w + 2f, c.Back - 2f), Kind = bq });
+                    return b;
+                }
+            }
+        return null;
     }
 
     private IEnumerable<(Vector2 p, Vector2 n, Road st)> StreetSpots(Settlement s, List<Road> streets, Rng r, float step)

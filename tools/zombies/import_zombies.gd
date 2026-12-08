@@ -47,6 +47,9 @@ func convert_variant(src: String, dst: String, n: String) -> Dictionary:
 		if mi == null: printerr("LOD fehlt ", n, lod); return {}
 		var meta: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(src.path_join("%s_LOD%d_vat.json" % [n, lod])))
 		var verts: int = int(meta["vertices"])
+		# Bänder (Format wie AAB): Breite W = ceil(Punkte / Bänder), Zeile = Bild × Bänder + Band; ohne "bands" 1 Band, W = Punkte
+		var bands: int = int(meta.get("bands", 1))
+		var vw: int = int(meta.get("width", verts))
 		var mesh: Mesh = mi.mesh
 		var arrays := mesh.surface_get_arrays(0)
 		var a := []
@@ -57,7 +60,7 @@ func convert_variant(src: String, dst: String, n: String) -> Dictionary:
 		var uv2: PackedVector2Array = a[Mesh.ARRAY_TEX_UV2]
 		var worst := 0.0
 		for u in uv2:
-			var c := u.x * verts
+			var c := u.x * vw
 			worst = max(worst, abs(c - (floor(c) + 0.5)))
 		var am := ArrayMesh.new()
 		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, 0)
@@ -71,33 +74,35 @@ func convert_variant(src: String, dst: String, n: String) -> Dictionary:
 		var clips := []
 		for c in meta["animations"]: rows += int(ceil(float(c["frames"]) / step))
 		var w := pos.get_width()
-		var pd := PackedByteArray(); pd.resize(w * rows * 6)
-		var nd := PackedByteArray(); nd.resize(w * rows * 2)
+		var pd := PackedByteArray(); pd.resize(w * rows * bands * 6)
+		var nd := PackedByteArray(); nd.resize(w * rows * bands * 2)
 		var r := 0
 		for c in meta["animations"]:
 			var fr := int(ceil(float(c["frames"]) / step))
 			var spd := 0.0
-			if lod == 1: spd = clip_speed(pos, int(c["row"]), int(c["frames"]), float(meta["fps"]), w)
+			if lod == 1: spd = clip_speed(pos, int(c["row"]), int(c["frames"]), float(meta["fps"]), w, bands)
 			clips.append({"name": c["name"], "row": r, "frames": fr, "loop": c["loop"], "speed": spd})
 			if lod == 1: speeds[c["name"]] = snappedf(spd, 0.01)
 			for f in fr:
-				var srcRow: int = int(c["row"]) + min(f * step, int(c["frames"]) - 1)
-				for x in w:
-					var p := pos.get_pixel(x, srcRow)
-					var q := nrm.get_pixel(x, srcRow)
-					var o := ((r + f) * w + x)
-					pd.encode_half(o * 6, p.r); pd.encode_half(o * 6 + 2, p.g); pd.encode_half(o * 6 + 4, p.b)
-					var e := oct(Vector3(q.r, q.g, q.b).normalized())
-					nd[o * 2] = clampi(int(round((e.x * 0.5 + 0.5) * 255.0)), 0, 255)
-					nd[o * 2 + 1] = clampi(int(round((e.y * 0.5 + 0.5) * 255.0)), 0, 255)
+				for b in bands:
+					var srcRow: int = (int(c["row"]) + min(f * step, int(c["frames"]) - 1)) * bands + b
+					for x in w:
+						var p := pos.get_pixel(x, srcRow)
+						var q := nrm.get_pixel(x, srcRow)
+						var o := (((r + f) * bands + b) * w + x)
+						pd.encode_half(o * 6, p.r); pd.encode_half(o * 6 + 2, p.g); pd.encode_half(o * 6 + 4, p.b)
+						var e := oct(Vector3(q.r, q.g, q.b).normalized())
+						nd[o * 2] = clampi(int(round((e.x * 0.5 + 0.5) * 255.0)), 0, 255)
+						nd[o * 2 + 1] = clampi(int(round((e.y * 0.5 + 0.5) * 255.0)), 0, 255)
 			r += fr
-		ResourceSaver.save(Image.create_from_data(w, rows, false, Image.FORMAT_RGBH, pd), dst.path_join("%s_lod%d_vpos.res" % [n, lod]), ResourceSaver.FLAG_COMPRESS)
-		ResourceSaver.save(Image.create_from_data(w, rows, false, Image.FORMAT_RG8, nd), dst.path_join("%s_lod%d_vnrm.res" % [n, lod]), ResourceSaver.FLAG_COMPRESS)
+		ResourceSaver.save(Image.create_from_data(w, rows * bands, false, Image.FORMAT_RGBH, pd), dst.path_join("%s_lod%d_vpos.res" % [n, lod]), ResourceSaver.FLAG_COMPRESS)
+		ResourceSaver.save(Image.create_from_data(w, rows * bands, false, Image.FORMAT_RG8, nd), dst.path_join("%s_lod%d_vnrm.res" % [n, lod]), ResourceSaver.FLAG_COMPRESS)
 		if lod == 1:
 			var hi := -1e9
-			for x in range(0, w, 2): hi = max(hi, pos.get_pixel(x, int(meta["animations"][0]["row"])).g)
+			for b in bands:
+				for x in range(0, w, 2): hi = max(hi, pos.get_pixel(x, int(meta["animations"][0]["row"]) * bands + b).g)
 			out["height"] = snappedf(hi, 0.01)
-		out["lod%d" % lod] = {"vertices": verts, "rows": rows, "tris": a[Mesh.ARRAY_INDEX].size() / 3, "uv2_error": snappedf(worst, 0.001), "clips": clips}
+		out["lod%d" % lod] = {"vertices": verts, "width": vw, "bands": bands, "rows": rows * bands, "tris": a[Mesh.ARRAY_INDEX].size() / 3, "uv2_error": snappedf(worst, 0.001), "clips": clips}
 	out["speeds"] = speeds
 	# Texturen: GPU-komprimiert mit Mipmaps
 	var alb := Image.load_from_file(src.path_join(n + "_albedo.png"))
@@ -113,19 +118,21 @@ func convert_variant(src: String, dst: String, n: String) -> Dictionary:
 	return out
 
 # Laufgeschwindigkeit eines Clips: Standfuß (tiefste Ecken) gleitet in der Animation mit Laufgeschwindigkeit nach hinten.
-func clip_speed(pos: Image, row0: int, frames: int, fps: float, w: int) -> float:
+func clip_speed(pos: Image, row0: int, frames: int, fps: float, w: int, bands: int = 1) -> float:
 	var sum := 0.0
 	var cnt := 0
 	for f in frames - 1:
 		var lo := 1e9
-		for x in range(0, w, 3): lo = min(lo, pos.get_pixel(x, row0 + f).g)
+		for b in bands:
+			for x in range(0, w, 3): lo = min(lo, pos.get_pixel(x, (row0 + f) * bands + b).g)
 		var dz := 0.0
 		var k := 0
-		for x in range(0, w, 3):
-			var p := pos.get_pixel(x, row0 + f)
-			if p.g < lo + 0.03:
-				dz += pos.get_pixel(x, row0 + f + 1).b - p.b
-				k += 1
+		for b in bands:
+			for x in range(0, w, 3):
+				var p := pos.get_pixel(x, (row0 + f) * bands + b)
+				if p.g < lo + 0.03:
+					dz += pos.get_pixel(x, (row0 + f + 1) * bands + b).b - p.b
+					k += 1
 		if k > 0:
 			sum += -dz / k * fps
 			cnt += 1

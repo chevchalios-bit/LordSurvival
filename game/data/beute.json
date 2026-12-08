@@ -1,0 +1,1503 @@
+{
+ "_info": "Beute nach Undead Legacy 2.7 (Lord 8.12.: Beute wie UL; Ober-QS M4-10). Aufbau wie UL Custom/loot_containers.xml, loot_groups.xml, loot_templates.xml: Raum (Tabelle des Generators) → Kistenart (Küchenschrank, Kühlschrank, Arzneischrank, Werkzeugkiste, Müll, Waffentresor …) → Teile mit Wahrscheinlichkeitsvorlage (UL force_prob) → Beutegruppen (gewichtete Ziehung, verschachtelt). Einträge mit 'tier' werden mit der Tier-Kurve nach Beutestufe gewichtet (UL Tier1–6). Qualität nach Beutestufe (UL qualBaseTemplate, Tresore +1). Zustände: Gruppen-Faktoren je Gegenstandsart und Faktor auf die Teil-Wahrscheinlichkeit (R-L3). Game Designer R-L1–R-L5, R-W1.",
+ "version": 2,
+ "gruppen": {
+  "vorrat": [
+   "konserve",
+   "wasser",
+   "brunnenwasser",
+   "eintopf",
+   "leere_flasche"
+  ],
+  "arznei": [
+   "verband",
+   "schiene",
+   "antibiotika"
+  ],
+  "werkstoff": [
+   "holz",
+   "schrott",
+   "stoff",
+   "stein",
+   "lehm",
+   "naegel",
+   "brett",
+   "blech",
+   "bleischrott",
+   "messingschrott",
+   "salpeter",
+   "schwefel"
+  ],
+  "werkzeug": [
+   "axt",
+   "schaufel",
+   "spitzhacke",
+   "vorschlaghammer",
+   "rohr",
+   "machete",
+   "kochtopf"
+  ],
+  "wertsachen": [
+   "marken",
+   "schatzkarte",
+   "forschungsakte",
+   "laborbesteck",
+   "sicherung"
+  ],
+  "waffen": [
+   "makarov_pm",
+   "munition_9x18",
+   "teil_pistole_rahmen",
+   "teil_pistole_schlitten",
+   "teil_pistole_lauf",
+   "teil_pistole_magazin",
+   "teil_federsatz",
+   "geschossspitze",
+   "patronenhuelse",
+   "schiesspulver"
+  ]
+ },
+ "zustaende": {
+  "gut_erhalten": {
+   "name": "gut erhalten, fluchtartig verlassen",
+   "teil_faktor": 1.3,
+   "gruppen_faktor": {
+    "vorrat": 1.4,
+    "arznei": 1.3,
+    "wertsachen": 1.2,
+    "werkstoff": 0.8,
+    "waffen": 1.2
+   }
+  },
+  "zerstoert": {
+   "name": "zerstört",
+   "teil_faktor": 0.9,
+   "gruppen_faktor": {
+    "vorrat": 0.8,
+    "werkstoff": 1.4,
+    "werkzeug": 1.1,
+    "waffen": 0.7
+   }
+  },
+  "voellig_zerstoert": {
+   "name": "völlig zerstört",
+   "teil_faktor": 0.6,
+   "gruppen_faktor": {
+    "vorrat": 0.4,
+    "arznei": 0.5,
+    "wertsachen": 0.6,
+    "werkstoff": 2.0,
+    "waffen": 0.4
+   }
+  }
+ },
+ "vorlagen": {
+  "_info": "UL lootprobtemplates",
+  "sehr_selten": 5,
+  "selten": 20,
+  "eher_selten": 35,
+  "mittel": 50,
+  "eher_oft": 63,
+  "oft": 75,
+  "sicher": 100
+ },
+ "tier_kurven": {
+  "_info": "UL lootprobtemplates Tier1–6: Punkte [Beutestufe, %], dazwischen linear; vor dem ersten Punkt 0 (Tier 1: erster Wert)",
+  "1": [
+   [
+    0,
+    10
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    20,
+    100
+   ],
+   [
+    60,
+    100
+   ],
+   [
+    61,
+    5
+   ]
+  ],
+  "2": [
+   [
+    9,
+    0
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    30,
+    60
+   ],
+   [
+    50,
+    100
+   ],
+   [
+    100,
+    100
+   ],
+   [
+    101,
+    10
+   ]
+  ],
+  "3": [
+   [
+    48,
+    0
+   ],
+   [
+    49,
+    6
+   ],
+   [
+    70,
+    60
+   ],
+   [
+    90,
+    100
+   ],
+   [
+    140,
+    100
+   ],
+   [
+    141,
+    15
+   ]
+  ],
+  "4": [
+   [
+    88,
+    0
+   ],
+   [
+    89,
+    8
+   ],
+   [
+    110,
+    60
+   ],
+   [
+    130,
+    100
+   ]
+  ],
+  "5": [
+   [
+    128,
+    0
+   ],
+   [
+    129,
+    10
+   ],
+   [
+    150,
+    60
+   ],
+   [
+    170,
+    100
+   ]
+  ],
+  "6": [
+   [
+    168,
+    0
+   ],
+   [
+    169,
+    15
+   ],
+   [
+    190,
+    60
+   ],
+   [
+    210,
+    100
+   ]
+  ]
+ },
+ "qualitaet": {
+  "_info": "UL qualBaseTemplate: Obergrenze 20 + 10 je 10 Beutestufen (bis 90), Untergrenze steigt mit der Beutestufe; UL-Qualität 1–90 → unsere Stufen 1–6 (je 15). Tresore +1 Stufe (UL qualPlus1Template).",
+  "grenze_start": 20,
+  "grenze_je_10": 10,
+  "grenze_max": 90,
+  "untergrenze_je_stufe": 0.4,
+  "untergrenze_anteil_max": 0.6,
+  "je_stufe": 15
+ },
+ "beutegruppen": {
+  "vorrat_haeufig": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "konserve",
+     "gewicht": 40,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "wasser",
+     "gewicht": 25,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "leere_flasche",
+     "gewicht": 20,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "brunnenwasser",
+     "gewicht": 10,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "vorrat_mittel": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "konserve",
+     "gewicht": 50,
+     "min": 2,
+     "max": 3
+    },
+    {
+     "id": "wasser",
+     "gewicht": 40,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "id": "eintopf",
+     "gewicht": 8,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "vorrat_selten": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "eintopf",
+     "gewicht": 30,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "konserve",
+     "gewicht": 40,
+     "min": 3,
+     "max": 5
+    },
+    {
+     "id": "wasser",
+     "gewicht": 30,
+     "min": 3,
+     "max": 4
+    }
+   ]
+  },
+  "getraenke": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "wasser",
+     "gewicht": 70,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "brunnenwasser",
+     "gewicht": 30,
+     "min": 1,
+     "max": 2
+    }
+   ]
+  },
+  "kochzubehoer": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "kochtopf",
+     "gewicht": 30,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "leere_flasche",
+     "gewicht": 70,
+     "min": 1,
+     "max": 3
+    }
+   ]
+  },
+  "arznei_haeufig": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "verband",
+     "gewicht": 75,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "schiene",
+     "gewicht": 25,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "arznei_mittel": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "verband",
+     "gewicht": 50,
+     "min": 2,
+     "max": 4
+    },
+    {
+     "id": "schiene",
+     "gewicht": 50,
+     "min": 1,
+     "max": 2
+    }
+   ]
+  },
+  "arznei_selten": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "antibiotika",
+     "gewicht": 100,
+     "min": 1,
+     "max": 2
+    }
+   ]
+  },
+  "werkstoff": {
+   "anzahl": [
+    1,
+    2
+   ],
+   "eintraege": [
+    {
+     "id": "schrott",
+     "gewicht": 35,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "id": "holz",
+     "gewicht": 25,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "id": "stoff",
+     "gewicht": 25,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "id": "stein",
+     "gewicht": 10,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "id": "naegel",
+     "gewicht": 5,
+     "min": 2,
+     "max": 6
+    }
+   ]
+  },
+  "werkstoff_bau": {
+   "anzahl": [
+    1,
+    2
+   ],
+   "eintraege": [
+    {
+     "id": "holz",
+     "gewicht": 35,
+     "min": 2,
+     "max": 5
+    },
+    {
+     "id": "stein",
+     "gewicht": 25,
+     "min": 1,
+     "max": 4
+    },
+    {
+     "id": "brett",
+     "gewicht": 15,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "id": "naegel",
+     "gewicht": 15,
+     "min": 3,
+     "max": 8
+    },
+    {
+     "id": "blech",
+     "gewicht": 10,
+     "min": 1,
+     "max": 2
+    }
+   ]
+  },
+  "textil": {
+   "anzahl": [
+    1,
+    2
+   ],
+   "eintraege": [
+    {
+     "id": "stoff",
+     "gewicht": 100,
+     "min": 1,
+     "max": 3
+    }
+   ]
+  },
+  "werkzeug_basis": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "schaufel",
+     "gewicht": 30,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "axt",
+     "gewicht": 25,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "spitzhacke",
+     "gewicht": 20,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "machete",
+     "gewicht": 10,
+     "min": 1,
+     "max": 1,
+     "tier": 1
+    },
+    {
+     "id": "kochtopf",
+     "gewicht": 15,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "werkzeug_schwer": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "vorschlaghammer",
+     "gewicht": 50,
+     "min": 1,
+     "max": 1,
+     "tier": 1
+    },
+    {
+     "id": "spitzhacke",
+     "gewicht": 50,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "muell_1": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "schrott",
+     "gewicht": 45,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "stoff",
+     "gewicht": 30,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "leere_flasche",
+     "gewicht": 25,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "muell_2": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "bleischrott",
+     "gewicht": 35,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "id": "messingschrott",
+     "gewicht": 35,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "id": "naegel",
+     "gewicht": 30,
+     "min": 1,
+     "max": 4
+    }
+   ]
+  },
+  "muell_3": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "sicherung",
+     "gewicht": 40,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "schatzkarte",
+     "gewicht": 30,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "forschungsakte",
+     "gewicht": 30,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "wertsachen": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "marken",
+     "gewicht": 80,
+     "min": 2,
+     "max": 10
+    },
+    {
+     "id": "schatzkarte",
+     "gewicht": 20,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "wertsachen_viel": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "marken",
+     "gewicht": 80,
+     "min": 15,
+     "max": 50
+    },
+    {
+     "id": "schatzkarte",
+     "gewicht": 20,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "papier": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "forschungsakte",
+     "gewicht": 60,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "stoff",
+     "gewicht": 40,
+     "min": 1,
+     "max": 3
+    }
+   ]
+  },
+  "labor": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "laborbesteck",
+     "gewicht": 45,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "antibiotika",
+     "gewicht": 35,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "forschungsakte",
+     "gewicht": 20,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  },
+  "technik": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "sicherung",
+     "gewicht": 30,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "schrott",
+     "gewicht": 50,
+     "min": 1,
+     "max": 4
+    },
+    {
+     "id": "blech",
+     "gewicht": 20,
+     "min": 1,
+     "max": 2
+    }
+   ]
+  },
+  "chemie_roh": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "salpeter",
+     "gewicht": 55,
+     "min": 1,
+     "max": 3
+    },
+    {
+     "id": "schwefel",
+     "gewicht": 45,
+     "min": 1,
+     "max": 3
+    }
+   ]
+  },
+  "munition": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "munition_9x18",
+     "gewicht": 100,
+     "min": 4,
+     "max": 12
+    }
+   ]
+  },
+  "munition_viel": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "munition_9x18",
+     "gewicht": 100,
+     "min": 10,
+     "max": 24
+    }
+   ]
+  },
+  "munitionsteile": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "geschossspitze",
+     "gewicht": 35,
+     "min": 3,
+     "max": 12
+    },
+    {
+     "id": "patronenhuelse",
+     "gewicht": 35,
+     "min": 3,
+     "max": 12
+    },
+    {
+     "id": "schiesspulver",
+     "gewicht": 30,
+     "min": 2,
+     "max": 10
+    }
+   ]
+  },
+  "waffenteile": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "teil_pistole_rahmen",
+     "gewicht": 20,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "teil_pistole_schlitten",
+     "gewicht": 20,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "teil_pistole_lauf",
+     "gewicht": 20,
+     "min": 1,
+     "max": 1
+    },
+    {
+     "id": "teil_pistole_magazin",
+     "gewicht": 25,
+     "min": 1,
+     "max": 2
+    },
+    {
+     "id": "teil_federsatz",
+     "gewicht": 15,
+     "min": 1,
+     "max": 3
+    }
+   ]
+  },
+  "waffen": {
+   "anzahl": [
+    1,
+    1
+   ],
+   "eintraege": [
+    {
+     "id": "makarov_pm",
+     "gewicht": 100,
+     "min": 1,
+     "max": 1
+    }
+   ]
+  }
+ },
+ "kisten": {
+  "_info": "Kistenarten wie UL loot_containers.xml: teile = [Beutegruppe, Vorlage oder %], anzahl = Durchgänge, qualitaet_plus wie UL qualPlus1Template",
+  "kuechenschrank": {
+   "name": "Küchenschrank",
+   "ul": "cupboard",
+   "teile": [
+    [
+     "vorrat_haeufig",
+     "oft"
+    ],
+    [
+     "getraenke",
+     "selten"
+    ],
+    [
+     "vorrat_selten",
+     "sehr_selten"
+    ],
+    [
+     "kochzubehoer",
+     "selten"
+    ],
+    [
+     "munition",
+     "sehr_selten"
+    ]
+   ]
+  },
+  "kuehlschrank": {
+   "name": "Kühlschrank",
+   "ul": "fridge",
+   "teile": [
+    [
+     "vorrat_haeufig",
+     "oft"
+    ],
+    [
+     "vorrat_mittel",
+     "selten"
+    ],
+    [
+     "vorrat_selten",
+     "sehr_selten"
+    ]
+   ]
+  },
+  "arzneischrank": {
+   "name": "Arzneischrank",
+   "ul": "medicineCabinet",
+   "teile": [
+    [
+     "arznei_haeufig",
+     "sicher"
+    ],
+    [
+     "arznei_mittel",
+     "selten"
+    ],
+    [
+     "arznei_selten",
+     "sehr_selten"
+    ]
+   ]
+  },
+  "werkzeugkiste": {
+   "name": "Werkzeugkiste",
+   "ul": "toolBox",
+   "teile": [
+    [
+     "werkstoff",
+     "oft"
+    ],
+    [
+     "werkzeug_basis",
+     "eher_selten"
+    ],
+    [
+     "muell_2",
+     "selten"
+    ],
+    [
+     "waffenteile",
+     "sehr_selten"
+    ],
+    [
+     "munitionsteile",
+     "sehr_selten"
+    ],
+    [
+     "werkzeug_schwer",
+     "sehr_selten"
+    ]
+   ]
+  },
+  "muell": {
+   "name": "Mülltonne",
+   "ul": "garbage/trash (Junk01–03)",
+   "anzahl": [
+    1,
+    2
+   ],
+   "teile": [
+    [
+     "muell_1",
+     "sicher"
+    ],
+    [
+     "muell_2",
+     "selten"
+    ],
+    [
+     "muell_3",
+     "sehr_selten"
+    ]
+   ]
+  },
+  "kleiderschrank": {
+   "name": "Kleiderschrank",
+   "ul": "wardrobe/dresser",
+   "teile": [
+    [
+     "textil",
+     "oft"
+    ],
+    [
+     "wertsachen",
+     "selten"
+    ],
+    [
+     "arznei_haeufig",
+     "selten"
+    ],
+    [
+     "munition",
+     "sehr_selten"
+    ],
+    [
+     "munitionsteile",
+     "sehr_selten"
+    ],
+    [
+     "waffen",
+     1
+    ]
+   ]
+  },
+  "nachttisch": {
+   "name": "Nachttisch",
+   "ul": "endTable",
+   "teile": [
+    [
+     "wertsachen",
+     "eher_selten"
+    ],
+    [
+     "arznei_haeufig",
+     "selten"
+    ],
+    [
+     "getraenke",
+     "selten"
+    ],
+    [
+     "munition",
+     "sehr_selten"
+    ],
+    [
+     "waffenteile",
+     3
+    ],
+    [
+     "arznei_selten",
+     4
+    ]
+   ]
+  },
+  "regal": {
+   "name": "Regal",
+   "ul": "shelves/cardboardBox",
+   "teile": [
+    [
+     "werkstoff",
+     "oft"
+    ],
+    [
+     "vorrat_haeufig",
+     "selten"
+    ],
+    [
+     "getraenke",
+     "sehr_selten"
+    ],
+    [
+     "werkzeug_basis",
+     "sehr_selten"
+    ],
+    [
+     "muell_2",
+     "sehr_selten"
+    ]
+   ]
+  },
+  "vorratsregal": {
+   "name": "Vorratsregal",
+   "ul": "storeShelf/pantry",
+   "teile": [
+    [
+     "vorrat_mittel",
+     "sicher"
+    ],
+    [
+     "getraenke",
+     "eher_selten"
+    ],
+    [
+     "vorrat_selten",
+     "selten"
+    ]
+   ]
+  },
+  "ladenregal": {
+   "name": "Ladenregal",
+   "ul": "storeShelfFood",
+   "teile": [
+    [
+     "vorrat_mittel",
+     "sicher"
+    ],
+    [
+     "vorrat_haeufig",
+     "eher_oft"
+    ],
+    [
+     "arznei_haeufig",
+     "selten"
+    ],
+    [
+     "munition",
+     "sehr_selten"
+    ]
+   ]
+  },
+  "kasse": {
+   "name": "Kasse",
+   "ul": "cashRegister (1–5)",
+   "teile": [
+    [
+     "wertsachen",
+     "sicher"
+    ],
+    [
+     "wertsachen",
+     "eher_selten"
+    ]
+   ]
+  },
+  "scheunenkiste": {
+   "name": "Scheunenkiste",
+   "ul": "woodenCrate/hayBale",
+   "teile": [
+    [
+     "werkstoff_bau",
+     "oft"
+    ],
+    [
+     "werkzeug_basis",
+     "selten"
+    ],
+    [
+     "chemie_roh",
+     "selten"
+    ],
+    [
+     "vorrat_haeufig",
+     "selten"
+    ]
+   ]
+  },
+  "technik": {
+   "name": "Technikschrank",
+   "ul": "electricBox/toolBox",
+   "teile": [
+    [
+     "technik",
+     "sicher"
+    ],
+    [
+     "werkstoff",
+     "selten"
+    ],
+    [
+     "werkzeug_schwer",
+     "selten"
+    ],
+    [
+     "munition",
+     "selten"
+    ],
+    [
+     "waffenteile",
+     "selten"
+    ],
+    [
+     "munitionsteile",
+     "selten"
+    ],
+    [
+     "muell_2",
+     "selten"
+    ]
+   ]
+  },
+  "laborschrank": {
+   "name": "Laborschrank",
+   "ul": "labCabinet",
+   "teile": [
+    [
+     "labor",
+     "sicher"
+    ],
+    [
+     "arznei_mittel",
+     "eher_selten"
+    ],
+    [
+     "chemie_roh",
+     "selten"
+    ],
+    [
+     "munitionsteile",
+     "sehr_selten"
+    ]
+   ]
+  },
+  "aktenschrank": {
+   "name": "Aktenschrank",
+   "ul": "filingCabinet",
+   "teile": [
+    [
+     "papier",
+     "sicher"
+    ],
+    [
+     "technik",
+     "selten"
+    ],
+    [
+     "muell_3",
+     "selten"
+    ]
+   ]
+  },
+  "kleiner_tresor": {
+   "name": "Kleiner Tresor",
+   "ul": "smallSafes (Q+1)",
+   "qualitaet_plus": 1,
+   "teile": [
+    [
+     "wertsachen_viel",
+     "oft"
+    ],
+    [
+     "waffen",
+     "selten"
+    ],
+    [
+     "munition_viel",
+     "eher_oft"
+    ],
+    [
+     "papier",
+     "eher_selten"
+    ]
+   ]
+  },
+  "waffentresor": {
+   "name": "Waffentresor",
+   "ul": "gunSafe (Q+1)",
+   "qualitaet_plus": 1,
+   "teile": [
+    [
+     "waffen",
+     "sicher"
+    ],
+    [
+     "waffenteile",
+     "oft"
+    ],
+    [
+     "waffenteile",
+     "mittel"
+    ],
+    [
+     "munition_viel",
+     "oft"
+    ],
+    [
+     "munitionsteile",
+     "eher_selten"
+    ]
+   ]
+  },
+  "polizeiwagen": {
+   "name": "Polizeiwagen",
+   "ul": "policeCar",
+   "teile": [
+    [
+     "munition",
+     "eher_selten"
+    ],
+    [
+     "waffenteile",
+     "eher_selten"
+    ],
+    [
+     "arznei_haeufig",
+     "eher_oft"
+    ],
+    [
+     "waffen",
+     "selten"
+    ],
+    [
+     "munitionsteile",
+     "selten"
+    ]
+   ]
+  },
+  "zombie_beutel": {
+   "name": "Beutel",
+   "ul": "zPackReg (Fallchance 10 %, Boss 40 %)",
+   "teile": [
+    [
+     "munition",
+     "sicher"
+    ],
+    [
+     "vorrat_haeufig",
+     "eher_oft"
+    ],
+    [
+     "getraenke",
+     "eher_oft"
+    ],
+    [
+     "muell_1",
+     "eher_oft"
+    ],
+    [
+     "arznei_haeufig",
+     "mittel"
+    ],
+    [
+     "waffenteile",
+     "selten"
+    ],
+    [
+     "werkzeug_basis",
+     "selten"
+    ],
+    [
+     "wertsachen",
+     "selten"
+    ],
+    [
+     "muell_3",
+     "sehr_selten"
+    ]
+   ]
+  }
+ },
+ "zombie_beutel": {
+  "_info": "UL entityclasses.xml: Fallchance 0,1 (Vanilla 0,04), Boss 0,4. Master 10c: in der Blutmondnacht seltener.",
+  "chance": 0.1,
+  "chance_boss": 0.4,
+  "chance_blutmond": 0.03
+ },
+ "tabellen": {
+  "haus": {
+   "kisten": {
+    "kuechenschrank": 3,
+    "kleiderschrank": 3,
+    "regal": 2,
+    "muell": 2,
+    "arzneischrank": 1,
+    "nachttisch": 1
+   }
+  },
+  "kueche": {
+   "kisten": {
+    "kuechenschrank": 6,
+    "kuehlschrank": 4
+   }
+  },
+  "schlafzimmer": {
+   "kisten": {
+    "kleiderschrank": 5,
+    "nachttisch": 4,
+    "arzneischrank": 1,
+    "kleiner_tresor": 0.3
+   }
+  },
+  "scheune": {
+   "kisten": {
+    "scheunenkiste": 5,
+    "werkzeugkiste": 2,
+    "muell": 1
+   }
+  },
+  "laden": {
+   "kisten": {
+    "ladenregal": 7,
+    "kasse": 3
+   }
+  },
+  "keller": {
+   "kisten": {
+    "vorratsregal": 4,
+    "regal": 4,
+    "werkzeugkiste": 2,
+    "muell": 1
+   }
+  },
+  "lager": {
+   "kisten": {
+    "regal": 6,
+    "werkzeugkiste": 2,
+    "scheunenkiste": 1,
+    "muell": 2
+   }
+  },
+  "werkstatt": {
+   "kisten": {
+    "werkzeugkiste": 7,
+    "muell": 2,
+    "regal": 1
+   }
+  },
+  "bunker_vorrat": {
+   "kisten": {
+    "vorratsregal": 8,
+    "arzneischrank": 1
+   }
+  },
+  "bunker_technik": {
+   "kisten": {
+    "technik": 6,
+    "werkzeugkiste": 4
+   }
+  },
+  "bunker_kranken": {
+   "kisten": {
+    "arzneischrank": 1
+   }
+  },
+  "bunker_lager": {
+   "kisten": {
+    "regal": 5,
+    "vorratsregal": 3,
+    "waffentresor": 0.3,
+    "kleiner_tresor": 1
+   }
+  },
+  "bunker_labor": {
+   "kisten": {
+    "laborschrank": 1
+   }
+  },
+  "bunker_archiv": {
+   "kisten": {
+    "aktenschrank": 1
+   }
+  },
+  "bunker_geheim": {
+   "kisten": {
+    "kleiner_tresor": 4,
+    "laborschrank": 3,
+    "aktenschrank": 2,
+    "waffentresor": 0.4
+   }
+  },
+  "bunker_sicherung": {
+   "kisten": {
+    "technik": 1
+   },
+   "pflicht": {
+    "sicherung": 1
+   }
+  },
+  "polizei": {
+   "kisten": {
+    "polizeiwagen": 1
+   }
+  },
+  "waffenschrank": {
+   "kisten": {
+    "waffentresor": 1
+   },
+   "pflicht": {
+    "munition_9x18": 8
+   }
+  },
+  "zombie_beutel": {
+   "kisten": {
+    "zombie_beutel": 1
+   }
+  },
+  "_standard": {
+   "kisten": {
+    "regal": 1
+   }
+  }
+ }
+}

@@ -20,7 +20,8 @@ public static partial class TestRunner
         int lotOverlap = 0, lotRoad = 0, outside = 0, fenceInHouse = 0, fenceOnRoad = 0, doorBlocked = 0, fences = 0, supermarkets = 0, parking = 0;
         var report = new System.Text.StringBuilder();
         int rounds = 0, citiesRound = 0, cities = 0, townsRound = 0, townsN = 0, parks = 0, townsPark = 0, curved = 0, lanes = 0, steep = 0, segs = 0;
-        double axisLen = 0, allLen = 0; int trees = 0, treeBad = 0;
+        double axisLen = 0, allLen = 0;
+        var civicOk = new Dictionary<BuildingKind, int>(); var civicMiss = new List<string>(); int civicBad = 0; int trees = 0, treeBad = 0;
         foreach (var seed in TownSeeds)
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
@@ -76,7 +77,21 @@ public static partial class TestRunner
                     parks += pk; if (pk > 0) townsPark++;
                     var mp = w.Squares.FirstOrDefault(q => q.Town == s && q.Kind == SquareKind.Marktplatz);
                     if (mp != null) markets++; else problems.Add($"{seed}: {s.Name} ohne Marktplatz");
-                    if (ps.Any(p => p.Use == LotUse.Supermarkt)) supermarkets++;
+                    int sm = s.Buildings.Count(b => b.Kind == BuildingKind.Supermarket);
+                    if (sm >= 1 && sm <= (s.Type == SettlementType.City ? 2 : 1)) supermarkets++;
+                    else if (civicMiss.Count < 8) civicMiss.Add($"{seed}: {s.Name} Supermärkte {sm}");
+                    foreach (var k in new[] { BuildingKind.FireStation, BuildingKind.Police, BuildingKind.School })
+                        if (s.Buildings.Any(b => b.Kind == k)) civicOk[k] = civicOk.GetValueOrDefault(k) + 1;
+                    if (s.Type == SettlementType.City && s.Buildings.Any(b => b.Kind == BuildingKind.Hospital)) civicOk[BuildingKind.Hospital] = civicOk.GetValueOrDefault(BuildingKind.Hospital) + 1;
+                    // Maße nach Welt 8.12. und Zufahrtsseite für die Bau-Threads
+                    foreach (var b in s.Buildings.Where(b => WorldGen.Civics.ContainsKey(b.Kind) && b.Kind != BuildingKind.FireStation || b.Kind == BuildingKind.FireStation && b.Lot.Size != Vector2.Zero))
+                    {
+                        var c = WorldGen.Civics[b.Kind];
+                        bool alongX = b.DoorSide is 0 or 2;
+                        float bw = alongX ? b.Size.X : b.Size.Y, bd = alongX ? b.Size.Y : b.Size.X;
+                        if (bw < c.WMin - 0.6f || bw > c.WMax + 0.6f || bd < c.DMin - 0.6f || bd > c.DMax + 0.6f || b.LotAccess < 0 || !b.Lot.Grow(0.05f).Encloses(b.Footprint))
+                        { civicBad++; if (civicMiss.Count < 8) civicMiss.Add($"{seed}: {b.Kind} {bw:0}×{bd:0}"); }
+                    }
                     parking += w.Squares.Count(q => q.Town == s && q.Kind == SquareKind.Parkplatz);
                     var ch = s.Buildings.FirstOrDefault(b => b.Kind == BuildingKind.Church);
                     if (ch != null && mp != null) { church++; if (Dist(ch.Footprint, mp.Rect) < 45f) churchOk++; }
@@ -135,9 +150,14 @@ public static partial class TestRunner
         if (frontShare < 0.9f) problems.Add($"Wohngrundstücke an der Straße {frontShare:P0} (Soll ≥ 90 %, Front ≤ 11,5 m vom Fahrbahnrand)");
         if (gas > 0 && gasOk < gas * 0.8f) problems.Add($"Tankstellen an Durchgangsstraße {gasOk}/{gas}");
         if (church > 0 && churchOk < church * 0.8f) problems.Add($"Kirche am Markt {churchOk}/{church}");
+        if (supermarkets < towns) problems.Add($"Supermarkt je Ort {supermarkets}/{towns}: " + string.Join(", ", civicMiss));
+        foreach (var k in new[] { BuildingKind.FireStation, BuildingKind.Police, BuildingKind.School })
+            if (civicOk.GetValueOrDefault(k) < towns * 0.9f) problems.Add($"{k} in {civicOk.GetValueOrDefault(k)}/{towns} Orten");
+        if (civicOk.GetValueOrDefault(BuildingKind.Hospital) < cities * 0.9f) problems.Add($"Krankenhaus in {civicOk.GetValueOrDefault(BuildingKind.Hospital)}/{cities} Städten");
+        if (civicBad > 0) problems.Add($"{civicBad} Großbauten außerhalb der Maße/ohne Lot: " + string.Join(", ", civicMiss));
         if (treeBad > 0) problems.Add($"{treeBad} Ortsbäume in Gebäuden oder auf der Fahrbahn");
         if (trees < towns * 20) problems.Add($"zu wenige Ortsbäume {trees}");
-        string natural = $"Ortsbild: Ortsbäume {trees} (in Bauten/auf Fahrbahn {treeBad}), {curvedShare:P0} der Ortsstraßen geschwungen, {axisShare:P0} achsgerade, steil {steep}/{segs}, Kreisverkehr Städte {citiesRound}/{cities}, Kleinstädte {townsRound}/{townsN}, Parks {parks} (in {townsPark}/{towns} Orten), ";
+        string natural = $"Großbauten: Supermarkt {supermarkets}/{towns}, Feuerwache {civicOk.GetValueOrDefault(BuildingKind.FireStation)}, Polizei {civicOk.GetValueOrDefault(BuildingKind.Police)}, Schule {civicOk.GetValueOrDefault(BuildingKind.School)} (je von {towns}), Krankenhaus {civicOk.GetValueOrDefault(BuildingKind.Hospital)}/{cities}; Ortsbild: Ortsbäume {trees} (in Bauten/auf Fahrbahn {treeBad}), {curvedShare:P0} der Ortsstraßen geschwungen, {axisShare:P0} achsgerade, steil {steep}/{segs}, Kreisverkehr Städte {citiesRound}/{cities}, Kleinstädte {townsRound}/{townsN}, Parks {parks} (in {townsPark}/{towns} Orten), ";
         string detail = natural + $"20 Seeds: {towns} Städte (Markt {markets}, Supermarkt {supermarkets}, Parkplätze {parking}, Kirche am Markt {churchOk}/{church}), Dörfer mit Dorfplatz {dorfplatz}/{villages}, "
             + $"Wohngrundstücke {homes} (Garage {garShare:P0}, an der Straße {frontShare:P0}), Tankstelle an Durchgangsstraße {gasOk}/{gas}, Zaunzellen {fences}, "
             + $"Überlappung {lotOverlap}, auf Fahrbahn {lotRoad}, Gebäude außerhalb {outside}, Zaun im Haus {fenceInHouse}, Zaun auf Fahrbahn {fenceOnRoad}, Tür ohne Tor {doorBlocked}";
@@ -266,5 +286,5 @@ public static partial class TestRunner
         Check("Alte Welten bleiben gleich: ls-gen-3.0 (Straßen, Gebäude, Gelände) unverändert durch das Stadtbild 3.1", h == OldHash30Towns && w.Parcels.Count == 0 && w.FenceCells.Count == 0,
             $"3.0: {h:X16} (Soll {OldHash30Towns:X16}), Grundstücke {w.Parcels.Count}, Zaunzellen {w.FenceCells.Count}");
     }
-    const ulong OldHash30Towns = 0xE9EC79D48C3CFE92UL;   // Stand POI-Branch 0adab28 (Garagen in 3.0)
+    const ulong OldHash30Towns = 0x67A1D88F97CE3E92UL;   // Stand POI-Branch 86467f30 (Tankstelle streut, R4b), dort gegengerechnet
 }

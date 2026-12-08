@@ -14,9 +14,37 @@ namespace LordSurvival.World;
 public partial class PoiVorschau : Node3D
 {
     /// <summary>Boden über der Vorschau-Ebene: Fundament steht wie im Spiel als Sockel aus dem Gelände (Gras wächst nicht durch den Boden).</summary>
-    public const float Sockel = 0.45f;
+    public const float Sockel = 0.3f;   // wie das Gelände im Spiel (PadBuildings ls-gen-3.0: Fußboden −0,3 m, Nachtrag H)
 
     /// <summary>Maßstabsfigur 1,80 m (Maßstab-Wächter, docs/MASSSTAB.md), Füße auf y (Weltraster des Gebäudes).</summary>
+    /// <summary>Höhenunterschied des Geländes auf einem Ring 6 m um das Grundstück (Hanglage).</summary>
+    private static float Slope(WorldGen w, Building b)
+    {
+        var r = b.Plot.Grow(6f); float lo = float.MaxValue, hi = float.MinValue;
+        for (int i = 0; i <= 8; i++)
+            foreach (var q in new[] { new Vector2(r.Position.X + r.Size.X * i / 8, r.Position.Y), new Vector2(r.Position.X + r.Size.X * i / 8, r.End.Y), new Vector2(r.Position.X, r.Position.Y + r.Size.Y * i / 8), new Vector2(r.End.X, r.Position.Y + r.Size.Y * i / 8) })
+            { float h = w.Height(q.X, q.Y); lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); }
+        return hi - lo > 6f ? 0f : hi - lo;   // Steilhänge ohne Haus-Bauplatz auslassen
+    }
+
+    /// <summary>Gelände der Welt (nach PadBuildings) als Netz in Weltkoordinaten, 0,5-m-Raster, Geländematerial des Spiels.</summary>
+    private static MeshInstance3D Gelaende(WorldGen w, Rect2 r)
+    {
+        var stt = new SurfaceTool(); stt.Begin(Mesh.PrimitiveType.Triangles);
+        const float d = 0.5f;
+        int nx = (int)(r.Size.X / d), nz = (int)(r.Size.Y / d);
+        Vector3 V(int i, int k) { float x = r.Position.X + i * d, z = r.Position.Y + k * d; return new Vector3(x, w.Height(x, z), z); }
+        for (int i = 0; i < nx; i++)
+            for (int k = 0; k < nz; k++)
+            {
+                var a = V(i, k); var b = V(i + 1, k); var c = V(i, k + 1); var e = V(i + 1, k + 1);
+                foreach (var v in new[] { a, b, c, b, e, c }) { stt.SetUV(new Vector2(v.X, v.Z) * 0.25f); stt.AddVertex(v); }
+            }
+        stt.GenerateNormals();
+        var mat = new StandardMaterial3D { AlbedoColor = new Color(0.33f, 0.38f, 0.22f), Roughness = 0.95f };
+        return new MeshInstance3D { Mesh = stt.Commit(), MaterialOverride = (Material)Art.Terrain ?? mat, Name = "Gelaende" };
+    }
+
     private static MeshInstance3D Figur(Vector2 at, float y)
     {
         var mat = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.45f, 0.15f), Roughness = 0.8f };
@@ -29,7 +57,10 @@ public partial class PoiVorschau : Node3D
         var kind = Enum.Parse<BuildingKind>(spec[0]);
         var state = spec.Length > 1 ? Enum.Parse<PoiState>(spec[1]) : PoiState.Intakt;
         string seed = spec.Length > 2 ? spec[2] : "LORD-16";
-        bool anbau = System.Environment.GetEnvironmentVariable("LS_POI_FORM") == "anbau";   // Haus mit Anbau statt Garage zeigen
+        bool anbau = System.Environment.GetEnvironmentVariable("LS_POI_FORM") == "anbau";
+        // Ober-QS 8.12. (Nachtrag H am Hang): echtes Gelände der Welt um das Gebäude statt Vorschau-Ebene, steilste Lage wählen
+        bool hang = System.Environment.GetEnvironmentVariable("LS_POI_HANG") == "1";
+        int nr = int.TryParse(System.Environment.GetEnvironmentVariable("LS_POI_NR"), out int nv) ? nv : -1;   // Haus mit Anbau statt Garage zeigen
         WorldGen w = null; (Settlement s, Building b, int i) pick = default;
         foreach (var sd in new[] { seed, "LORD-16", "E5", "F6", "G7", "H8", "K9" }.Distinct())
         {
@@ -38,15 +69,29 @@ public partial class PoiVorschau : Node3D
             pick = w.Settlements.OrderBy(s => s.Type == SettlementType.City ? 1 : 0).ThenBy(s => s.Id)
                 .SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
                 .Where(x => x.b.Kind == kind && x.b.State == state && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
-                .OrderByDescending(x => (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? (anbau ? 8 : 2) : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 16 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen
+                .OrderByDescending(x => hang ? Slope(ww, x.b) : (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? (anbau ? 8 : 2) : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 16 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen (Hang: steilste Lage)
+            if (nr >= 0)
+            {
+                // Varianten (Bild-QS R4 P1-2): je Nummer eine andere Bauform (Veranda, Anbau, Garage, Grundfläche)
+                var groups = w.Settlements.SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
+                    .Where(x => x.b.Kind == kind && x.b.State == state && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
+                    .GroupBy(x => (x.b.Porch > 0, x.b.AnnexSide >= 0, x.b.GarageSide >= 0, (int)MathF.Round(x.b.Size.X * x.b.Size.Y)))
+                    .OrderByDescending(g => (g.Key.Item1 ? 1 : 0) + (g.Key.Item2 ? 1 : 0) + (g.Key.Item3 ? 1 : 0)).ThenByDescending(g => g.Key.Item1).ThenByDescending(g => g.Key.Item3).ThenByDescending(g => g.Key.Item4).ToList();
+                // je Nummer eine andere Gliederung (Veranda/Anbau/Garage), gegliederte zuerst; erst wenn keine neue Gliederung übrig ist, andere Grundfläche
+                var forms = groups.GroupBy(g => (g.Key.Item1, g.Key.Item2, g.Key.Item3)).Select(f => f.First()).ToList();
+                var rest = groups.Except(forms).ToList();
+                var order = forms.Concat(rest).ToList();
+                if (order.Count > 0) pick = order[nr % order.Count].First();
+            }
             if (pick.b != null) { seed = sd; break; }
         }
         if (pick.b == null) { GD.PrintErr($"PoiVorschau: kein {kind} {state}"); return; }
         var st = new Structure(77, "POI", 5);
-        PoiBlocks.PreviewPlinth = Sockel;   // Außentreppe bis zur Vorschau-Ebene
+        PoiBlocks.PreviewPlinth = hang ? null : Sockel;   // Außentreppe bis zur Vorschau-Ebene (am Hang bis zum echten Gelände)
         var p = PoiBlocks.Build(st, pick.b, pick.s, new List<BuildingFactory.ContainerInfo>(), w, new InteractWorld(), null,
             new Rng(Rng.Mix(w.SeedHash, (ulong)(pick.s.Id * 1000 + pick.i) + 0xB10C)));
         var root = st.Instantiate();
+        if (hang) root.AddChild(Gelaende(w, pick.b.Plot.Grow(16f)));
         AddChild(root);
         var lot = pick.b.Lot.Size != Vector2.Zero ? pick.b.Lot : pick.b.Footprint;
         var door = pick.b.Openings.FirstOrDefault(o => o.Door);
@@ -96,7 +141,29 @@ public partial class PoiVorschau : Node3D
             if (keys.Count > 0)
                 GD.Print($"PoiVorschau Rohbau: Zellen x {keys.Max(k => k.x) - keys.Min(k => k.x) + 1} × z {keys.Max(k => k.z) - keys.Min(k => k.z) + 1}, Höhe {keys.Max(k => k.y) - p.Yg + 1} Zellen über Boden");
         }
-        if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CallDeferred("quit");
+        // Liste P (Bau/Welt-QS): Draw Calls (Flächen je Netz), Dreiecke, Instanzen je Gebäude – nach dem ersten Bild, wenn alle Netze stehen
+        GetTree().CreateTimer(0.3).Timeout += () =>
+        {
+            int meshes = 0, surf = 0, multi = 0, inst = 0, mmSurf = 0; long tris = 0, mmTris = 0;
+            void Walk(Node n)
+            {
+                if (n.Name.ToString().StartsWith("Massstab")) return;
+                if (n is MeshInstance3D mi && mi.Mesh != null && mi.Visible)
+                {
+                    meshes++; surf += mi.Mesh.GetSurfaceCount();
+                    tris += mi.Mesh.GetFaces().Length / 3;
+                }
+                if (n is MultiMeshInstance3D mm && mm.Multimesh?.Mesh != null)
+                {
+                    multi++; inst += mm.Multimesh.InstanceCount; mmSurf += mm.Multimesh.Mesh.GetSurfaceCount();
+                    mmTris += (long)mm.Multimesh.Mesh.GetFaces().Length / 3 * mm.Multimesh.InstanceCount;
+                }
+                foreach (var c in n.GetChildren()) Walk(c);
+            }
+            Walk(root);
+            GD.Print($"PoiVorschau Liste P: {meshes} Netze mit {surf} Flächen (Draw Calls ohne Instanzen), {tris} Dreiecke; Instanzen: {multi} MultiMesh mit {inst} Stück, {mmSurf} Draw Calls, {mmTris} Dreiecke");
+        };
+        if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CreateTimer(0.6).Timeout += () => GetTree().Quit();
         GD.Print($"PoiVorschau: {kind} {state} in {pick.s.Name} ({seed}), {p.Cells.Count} Blöcke, {p.Removed} durch Zustand entfernt, {p.Dropped} ohne Halt");
     }
 }

@@ -5,7 +5,7 @@ using Godot;
 
 namespace LordSurvival.Actors;
 
-public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste }
+public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste, Ballistik }   // Ballistik: Ballistiktisch für Waffen und Munition (UL, R-W3); immer hinten anhängen (Spielstand)
 
 /// <summary>Rezept (Kapitel 08): Zutaten, Station, Arbeitszeit in Spielminuten, Ergebnis, nötiges Wissen.</summary>
 public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein", string Tool = null);
@@ -16,6 +16,7 @@ public sealed class CraftJob
     public string Recipe;
     public int Count;            // noch herzustellen (inklusive laufendem Stück)
     public float Done;           // Fortschritt des laufenden Stücks in Spielminuten
+    public Dictionary<string, int> Paid;   // bezahlte Zutaten je Stück (ab Format 3); Erstattung nach dem, was wirklich bezahlt wurde
 }
 
 /// <summary>Aufgestellte Station oder die Hände des Spielers (gespeichert).</summary>
@@ -38,18 +39,18 @@ public sealed class StationState
 /// </summary>
 public static class Craft
 {
-    public static readonly Recipe[] All = BaseRecipes().Concat(BlockRecipes()).ToArray();
+    public static readonly Recipe[] All = BaseRecipes().Concat(BlockRecipes()).Concat(WeaponParts.Recipes).ToArray();   // Waffenteile/Montage aus Daten (R-W2)
 
     /// <summary>Blockkatalog (Board M2-27): weitere Formen je Material, Kosten nach Materialanteil der Form.</summary>
     private static IEnumerable<Recipe> BlockRecipes()
     {
-        yield return new("ziegel_brennen", "Ziegel brennen (Feldbrand)", StationKind.Lagerfeuer, new[] { ("lehm", 3) }, ("ziegel", 2), 60, null, "Werkstoffe");
+        yield return new("ziegel_brennen", "Ziegel brennen", StationKind.Schmiede, new[] { ("lehm", 3), ("holzkohle", 1) }, ("ziegel", 3), 45, null, "Werkstoffe");   // große Hitze: Schmiede statt Lagerfeuer (Ober-QS 7.12.)
         var mats = new (string key, string name, StationKind st, (string id, int n)[] block, float minutes)[]
         {
             ("holz", "Holz", StationKind.Werkbank, new[] { ("brett", 4), ("naegel", 4) }, 12),
             ("blech", "Blech", StationKind.Schmiede, new[] { ("blech", 2), ("brett", 2), ("naegel", 4) }, 20),
             ("beton", "Beton", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("naegel", 4) }, 40),
-            ("ziegel", "Ziegel", StationKind.Betonmischer, new[] { ("ziegel", 6), ("betonmischung", 1) }, 30),
+            ("ziegel", "Ziegel", StationKind.Werkbank, new[] { ("ziegel", 6), ("moertel", 1) }, 30),   // Ziegelkette: brennen am Feuer, Mörtel am Betonmischer, vermauern an der Werkbank
             ("putz", "Putzmauerwerk", StationKind.Betonmischer, new[] { ("ziegel", 6), ("lehm", 2), ("stein", 1) }, 35),
             ("stahl", "Stahl", StationKind.Schmiede, new[] { ("schrott", 6), ("blech", 2), ("holzkohle", 2) }, 45),
             ("stahlbeton", "Stahlbeton", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("schrott", 3), ("naegel", 2) }, 55),
@@ -84,9 +85,9 @@ public static class Craft
         // Lagerfeuer (Holz ist zugleich Brennstoff)
         new("abkochen_teich", "Teichwasser abkochen", StationKind.Lagerfeuer, new[] { ("teichwasser", 1) }, ("wasser", 1), 25, null, "Versorgung", "kochtopf"),
         new("abkochen", "Wasser abkochen", StationKind.Lagerfeuer, new[] { ("brunnenwasser", 1) }, ("wasser", 1), 20, null, "Versorgung", "kochtopf"),
-        new("eintopf", "Eintopf", StationKind.Lagerfeuer, new[] { ("konserve", 2), ("wasser", 1) }, ("eintopf", 1), 30, null, "Versorgung", "kochtopf"),
+        new("eintopf", "Eintopf (2)", StationKind.Lagerfeuer, new[] { ("konserve", 2), ("wasser", 1) }, ("eintopf", 2), 30, null, "Versorgung", "kochtopf"),   // Kochen lohnt sich: +36 % Nährwert (R-V3)
         new("holzkohle", "Holzkohle", StationKind.Lagerfeuer, new[] { ("holz", 3) }, ("holzkohle", 2), 45, null, "Brennstoffe"),
-        new("braten", "Konserve erhitzen", StationKind.Lagerfeuer, new[] { ("konserve", 1) }, ("eintopf", 1), 25, null, "Versorgung", "kochtopf"),
+        new("braten", "Konserve mit Wasser erhitzen", StationKind.Lagerfeuer, new[] { ("konserve", 1), ("wasser", 1) }, ("eintopf", 1), 20, null, "Versorgung", "kochtopf"),   // vorher 1 Konserve → Eintopf: aus 35 wurden 75 Nährwert (R-V3)
         // Werkbank: Holzbearbeitung, Holzbauteile, Stationen, Wiederverwertung
         new("brett", "Bretter (4)", StationKind.Werkbank, new[] { ("holz", 2) }, ("brett", 4), 10, null, "Werkstoffe"),
         new("bau_holz_block", "Holzblock", StationKind.Werkbank, new[] { ("brett", 4), ("naegel", 4) }, ("bau_holz_block", 1), 12, null, "Bauteile"),
@@ -118,6 +119,7 @@ public static class Craft
         new("sicherung", "Sicherung", StationKind.Chemie, new[] { ("schrott", 1), ("blech", 1) }, ("sicherung", 1), 30, "elektrik", "Elektrik"),
         // Betonmischer
         new("betonmischung", "Betonmischung (2)", StationKind.Betonmischer, new[] { ("zement", 1), ("stein", 2), ("wasser", 1) }, ("betonmischung", 2), 30, null, "Werkstoffe"),
+        new("moertel", "Mörtel (3)", StationKind.Betonmischer, new[] { ("zement", 1), ("stein", 1), ("wasser", 1) }, ("moertel", 3), 20, null, "Werkstoffe"),
         new("bau_beton_block", "Betonblock", StationKind.Betonmischer, new[] { ("betonmischung", 2), ("rohr", 1) }, ("bau_beton_block", 1), 40, null, "Bauteile"),
         new("bau_beton_boden", "Betonboden", StationKind.Betonmischer, new[] { ("betonmischung", 1), ("naegel", 4) }, ("bau_beton_boden", 1), 30, null, "Bauteile"),
         new("bau_beton_wand", "Betonwand", StationKind.Betonmischer, new[] { ("betonmischung", 1), ("naegel", 4) }, ("bau_beton_wand", 1), 30, null, "Bauteile"),
@@ -128,7 +130,7 @@ public static class Craft
     {
         ["lagerfeuer"] = StationKind.Lagerfeuer, ["werkbank"] = StationKind.Werkbank, ["schmiede"] = StationKind.Schmiede,
         ["chemiestation"] = StationKind.Chemie, ["betonmischer"] = StationKind.Betonmischer, ["schlafsack"] = StationKind.Schlafplatz,
-        ["lagerkiste"] = StationKind.Lagerkiste,
+        ["lagerkiste"] = StationKind.Lagerkiste, ["ballistiktisch"] = StationKind.Ballistik,
     };
     public static string KitOf(StationKind k) => Kits.First(x => x.Value == k).Key;
 
@@ -145,7 +147,7 @@ public static class Craft
     public static float FuelMinutes(StationState st) => st.Burn + Fuel.Sum(f => st.Stock.GetValueOrDefault(f.Key) * f.Value);
 
     /// <summary>Wissen (Kapitel 07): Name und Quelle. Gelernt durch Lesen von Forschungsunterlagen (verbraucht) oder Übung.</summary>
-    public static readonly Dictionary<string, (string name, string source)> Knowledge = new()
+    public static readonly Dictionary<string, (string name, string source)> Knowledge = new Dictionary<string, (string, string)>(WeaponParts.Knowledge)
     {
         ["schmieden"] = ("Schmieden", "nach 5 hergestellten Werkzeugen oder Waffen an der Werkbank"),
         ["arznei"] = ("Arznei herstellen", "Forschungsunterlagen lesen"),
@@ -153,7 +155,7 @@ public static class Craft
     };
 
     public static Recipe Get(string id) => All.First(r => r.Id == id);
-    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", _ => "Betonmischer" };
+    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", StationKind.Ballistik => "Ballistiktisch", _ => "Betonmischer" };
 
     /// <summary>Fehlende Voraussetzungen als Text, null wenn herstellbar.</summary>
     public static string Missing(Recipe r, Inventory inv, HashSet<string> known, int count = 1, StationState st = null)
@@ -184,7 +186,7 @@ public static class Craft
         }
         var last = st.Queue.LastOrDefault();
         if (last != null && last.Recipe == r.Id) last.Count += count;
-        else st.Queue.Add(new CraftJob { Recipe = r.Id, Count = count });
+        else st.Queue.Add(new CraftJob { Recipe = r.Id, Count = count, Paid = r.In.ToDictionary(x => x.id, x => x.n) });
         return null;
     }
 
@@ -193,8 +195,7 @@ public static class Craft
     {
         if (index < 0 || index >= st.Queue.Count) return;
         var job = st.Queue[index];
-        var r = Get(job.Recipe);
-        foreach (var (id, n) in r.In)
+        foreach (var (id, n) in job.Paid?.Select(kv => (kv.Key, kv.Value)) ?? Get(job.Recipe).In)
         {
             if (FromStock(st, id)) st.Stock[id] = st.Stock.GetValueOrDefault(id) + n * job.Count;
             else inv.Add(id, n * job.Count);
@@ -284,12 +285,16 @@ public static class Craft
 
     /// <summary>Beste mitgeführte Nahkampfwaffe oder null (Faust).</summary>
     public static string WeaponOf(Inventory inv) => inv.Count("machete") > 0 ? "machete" : inv.Count("rohr") > 0 ? "rohr" : inv.Count("keule") > 0 ? "keule" : null;
-    /// <summary>Nahkampfwaffen, die man in die Hand nimmt (Gürtel, Master v18 12a; Lord-Fund 6.12. 18:07).</summary>
-    public static readonly string[] Weapons = { "keule", "rohr", "machete" };
-    public static bool IsWeapon(string id) => id != null && Array.IndexOf(Weapons, id) >= 0;
+    /// <summary>Waffen und Werkzeuge für die Hand aus data/waffen.json, schwächste zuerst (Gürtel v18 12a, Waffen-Rolle W1).</summary>
+    public static string[] Weapons => _weapons ??= System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Select(
+        System.Linq.Enumerable.OrderBy(System.Linq.Enumerable.Where(LordSurvival.Weapons.WeaponDefs.All.Values, d => d.Id != "faust" && Inventory.Defs.ContainsKey(d.Id)), d => d.Schaden), d => d.Id));
+    private static string[] _weapons;
+    /// <summary>Waffen, die man in die Hand nimmt: alle Einträge aus data/waffen.json außer den Fäusten (Waffen-Rolle W1, Gürtel v18 12a).</summary>
+    public static bool IsWeapon(string id) => id != null && id != "faust" && LordSurvival.Weapons.WeaponDefs.Has(id);
     /// <summary>Waffe in der Hand: gewählte Waffe (aktiver Gürtelplatz oder „Ausrüsten“), sonst wie bisher die beste mitgeführte.</summary>
     public static string WeaponOf(Inventory inv, string held) => IsWeapon(held) && inv.Count(held) > 0 ? held : WeaponOf(inv);
-    public static float BaseDamage(string w) => w switch { "machete" => 42f, "rohr" => 34f, "keule" => 22f, _ => 14f };
+    /// <summary>Grundschaden aus data/waffen.json (Waffen-Rolle W1).</summary>
+    public static float BaseDamage(string w) => LordSurvival.Weapons.WeaponDefs.Get(w ?? "faust").Schaden;
     public static float Damage(Inventory inv) { var w = WeaponOf(inv); return BaseDamage(w) * (w == null ? 1f : inv.Effect(w)); }
     public static float Damage(Inventory inv, string held) { var w = WeaponOf(inv, held); return BaseDamage(w) * (w == null ? 1f : inv.Effect(w)); }
 
