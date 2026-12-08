@@ -43,6 +43,7 @@ public partial class CraftWindow : Control
     private readonly List<(string id, Durable d)> _repairs = new();
     private Button _takeAll, _remove, _withdraw;
     private readonly Dictionary<Side, Button> _sideBtns = new();
+    private readonly List<string> _catNames = new();
 
     public CraftWindow(IUiHost host, int idx)
     {
@@ -66,12 +67,49 @@ public partial class CraftWindow : Control
     public override void _Ready()
     {
         UiSound.Install(this);
-        UiSound.Play(Hand ? "rucksack_auf" : "fenster_auf");
+        if (!_hiddenKeep) UiSound.Play(Hand ? "rucksack_auf" : "fenster_auf");
+        Fill();
+    }
+
+    private void Fill()
+    {
         (_qLeft, _outSum, _frontOut) = (QueueLeft(), OutSum(), FrontOut());
         Fit();
         RefreshAll();
         ShowFirst();
-        _inv.FirstSlot?.CallDeferred(Control.MethodName.GrabFocus);
+        if (!_hiddenKeep) _inv.FirstSlot?.CallDeferred(Control.MethodName.GrabFocus);
+    }
+
+    // Wiederverwendung (Leistungsprüfer 8.12. P1, Rucksack wird oft geöffnet): Fenster bleibt im Baum, wird nur aus- und
+    // eingeblendet und neu gefüllt. Gilt nur für den Rucksack (idx -1); Stationsfenster werden weiter je Station gebaut.
+    private bool _hiddenKeep;
+    public bool Pooled => Hand;
+    public void HideKeep()
+    {
+        if (_hiddenKeep) return;
+        _hiddenKeep = true; Visible = false;
+        UiSound.Play(Hand ? "rucksack_zu" : "fenster_zu");
+    }
+    public void Reopen()
+    {
+        _hiddenKeep = false; Visible = true;
+        UiSound.Play(Hand ? "rucksack_auf" : "fenster_auf");
+        _find = ""; _page = 0; _sel = null; _item = null; _repair = null; _amount = 1; _note = null;
+        Fill();
+        _inv.Refresh();
+    }
+    /// <summary>Im Ladeablauf vorwärmen: einhängen, zwei Bilder fast durchsichtig zeichnen (Glyphen, Symbole, Shader), dann ausblenden.</summary>
+    public async void WarmUp(Node parent)
+    {
+        _hiddenKeep = true;
+        var m = Modulate;
+        Modulate = new Color(m.R, m.G, m.B, 0.01f);
+        MouseFilter = MouseFilterEnum.Ignore;
+        parent.AddChild(this);
+        var tree = GetTree();
+        for (int i = 0; i < 2; i++) await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
+        Modulate = m; MouseFilter = MouseFilterEnum.Stop;
+        if (_hiddenKeep) Visible = false;
     }
 
     /// <summary>Entwurfsgröße 1600 × 900, gleichmäßig skaliert und mittig.</summary>
@@ -357,19 +395,32 @@ public partial class CraftWindow : Control
     private void RefreshAll()
     {
         foreach (var (s, b) in _sideBtns) UiStyle.SetActive(b, s == _side);
-        foreach (var c in _cats.GetChildren()) { _cats.RemoveChild(c); c.QueueFree(); }
         if (_side == Side.Herstellen)
         {
             var cats = Categories();
             if (!cats.Contains(_cat)) _cat = "Alle";
-            foreach (var c in cats)
+            // gleiche Kategorien wie zuletzt: Knöpfe behalten, nur den aktiven umschalten (kein Neuaufbau beim Wiederöffnen)
+            bool same = _catNames.Count == cats.Count && _cats.GetChildCount() == cats.Count;
+            for (int i = 0; same && i < cats.Count; i++) same = _catNames[i] == cats[i];
+            if (same)
             {
-                string cc = c;
-                var b = UiStyle.IconBtn(c == "Alle" ? "alle" : UiItems.CategoryIcon(c), c, 46, c == _cat);
-                b.Pressed += () => { _cat = cc; _page = 0; RefreshAll(); };
-                _cats.AddChild(b);
+                for (int i = 0; i < cats.Count; i++) UiStyle.SetActive((Button)_cats.GetChild(i), cats[i] == _cat);
+            }
+            else
+            {
+                foreach (var c in _cats.GetChildren()) { _cats.RemoveChild(c); c.QueueFree(); }
+                _catNames.Clear();
+                foreach (var c in cats)
+                {
+                    string cc = c;
+                    var b = UiStyle.IconBtn(c == "Alle" ? "alle" : UiItems.CategoryIcon(c), c, 46, c == _cat);
+                    b.Pressed += () => { _cat = cc; _page = 0; RefreshAll(); };
+                    _cats.AddChild(b);
+                    _catNames.Add(c);
+                }
             }
         }
+        else if (_cats.GetChildCount() > 0) { foreach (var c in _cats.GetChildren()) { _cats.RemoveChild(c); c.QueueFree(); } _catNames.Clear(); }
         RefreshSlots();
     }
 
@@ -723,6 +774,7 @@ public partial class CraftWindow : Control
 
     public override void _Process(double delta)
     {
+        if (_hiddenKeep) return;
         _tick += (float)delta;
         if (_tick < 0.25f) return;
         _tick = 0;
@@ -739,12 +791,13 @@ public partial class CraftWindow : Control
     private int OutSum() => _st.Output.Values.Sum();
     private string FrontOut() => _st.Queue.Count > 0 ? Craft.Get(_st.Queue[0].Recipe)?.Out.id : null;
 
-    public override void _ExitTree() => UiSound.Play(Hand ? "rucksack_zu" : "fenster_zu");
+    public override void _ExitTree() { if (!_hiddenKeep) UiSound.Play(Hand ? "rucksack_zu" : "fenster_zu"); }
 
     private static void Press(Button b) { if (b != null && !b.Disabled) b.EmitSignal(BaseButton.SignalName.Pressed); }
 
     public override void _Input(InputEvent e)
     {
+        if (_hiddenKeep) return;
         if (e is InputEventKey k && k.Pressed && !k.Echo)
         {
             bool typing = GetViewport().GuiGetFocusOwner() is LineEdit;

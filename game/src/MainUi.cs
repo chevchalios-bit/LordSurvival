@@ -71,6 +71,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         if (_dialogOpen) CloseDialog();
         _window = c;
         if (c.GetParent() == _uiLayer && c is UI.Kit.UiWindow kw) { _uiLayer.MoveChild(c, -1); kw.Reopen(); }   // wiederverwendetes Fenster
+        else if (c.GetParent() == _uiLayer && c is CraftWindow cw) { _uiLayer.MoveChild(c, -1); cw.Reopen(); }
         else _uiLayer.AddChild(c);
         if (_hud.View != null) _hud.View.Visible = false;   // QS-A28: keine Meldungen durch das Fenster
         _dialogOpen = true;
@@ -81,13 +82,26 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     private void CloseWindow()
     {
         if (_window != null && _window == _boxWin) _boxWin.HideKeep();   // wiederverwendbar: ausblenden, nicht freigeben
+        else if (_window != null && _window == _bagWin) _bagWin.HideKeep();
         else _window?.QueueFree();
         _window = null;
         if (_hud.View != null) _hud.View.Visible = true;
     }
 
     /// <summary>Rucksack mit Reiter Herstellen (idx -1) oder Station (Kapitel 08) im Fenster nach Tafel 1/2.</summary>
-    private void OpenCraftWindow(int idx) => OpenWindow(new CraftWindow(this, idx));
+    private void OpenCraftWindow(int idx)
+    {
+        if (idx >= 0) { OpenWindow(new CraftWindow(this, idx)); return; }
+        _bagWin ??= new CraftWindow(this, -1);   // Rucksack: ein Fenster, nur neu gefüllt (Leistungsprüfer 8.12. P1)
+        OpenWindow(_bagWin);
+    }
+    private CraftWindow _bagWin;
+    private void DropPooledWindows()
+    {
+        if (_window != null && (_window == _bagWin || _window == _boxWin)) { _window = null; _dialogOpen = false; }
+        _bagWin?.QueueFree(); _bagWin = null;
+        _boxWin?.QueueFree(); _boxWin = null;
+    }
 
     /// <summary>
     /// Behälterfenster nach Tafel 6c (Board V9): Beutekiste in der Welt (<paramref name="loot"/> ≥ 0, nach dem Durchsuchen)
@@ -117,9 +131,16 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     /// <summary>Kistenfenster vorab bauen (beim Weltstart), damit auch das erste Öffnen nichts anlegt.</summary>
     private void PrebuildWindows()
     {
-        if (_boxWin != null) return;
-        _boxWin = new UI.Loot.ContainerWindow(this, new UI.Loot.ContainerData());
-        _boxWin.AttachHidden(_uiLayer);
+        if (_boxWin == null)
+        {
+            // Ober-QS 8.12.: im Ladeablauf mit gefüllten Plätzen vorwärmen (Symbole, Glyphen, Shader), nicht leer
+            var warm = new UI.Loot.ContainerData { Title = "Kiste" };
+            int n = 0;
+            foreach (var id in Inventory.Defs.Keys) { warm.Box.Add(id, 1); if (++n >= 12) break; }
+            _boxWin = new UI.Loot.ContainerWindow(this, warm);
+            _boxWin.WarmUp(_uiLayer);
+        }
+        if (_bagWin == null) { _bagWin = new CraftWindow(this, -1); _bagWin.WarmUp(_uiLayer); }
     }
 
     private void OpenMap()

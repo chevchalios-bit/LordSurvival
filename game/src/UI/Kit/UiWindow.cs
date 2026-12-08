@@ -53,6 +53,23 @@ public abstract partial class UiWindow : Control
     protected virtual void OnReopen() { }
     /// <summary>Vorab unsichtbar einhängen (Weltstart), damit auch das erste Öffnen nur einblendet. Ohne Klang.</summary>
     public void AttachHidden(Node parent) { _hiddenKeep = true; Visible = false; parent.AddChild(this); }
+    /// <summary>
+    /// Im Ladeablauf vorwärmen (Ober-QS 8.12.): einhängen, einmal füllen und zwei Bilder fast durchsichtig zeichnen,
+    /// damit Layout, Schriftglyphen, Symboltexturen und Shader vor dem ersten echten Öffnen bereitliegen. Danach ausgeblendet.
+    /// Eingaben nimmt das Fenster in dieser Zeit nicht an (gilt als versteckt).
+    /// </summary>
+    public async void WarmUp(Node parent)
+    {
+        _hiddenKeep = true;
+        var m = Modulate;
+        Modulate = new Color(m.R, m.G, m.B, 0.01f);   // < 0,007 würde Godot gar nicht zeichnen
+        MouseFilter = MouseFilterEnum.Ignore;
+        parent.AddChild(this);   // _Ready füllt einmal
+        var tree = GetTree();
+        for (int i = 0; i < 2; i++) await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
+        Modulate = m; MouseFilter = MouseFilterEnum.Stop;
+        if (_hiddenKeep) Visible = false;   // wurde inzwischen echt geöffnet: sichtbar lassen
+    }
 
     private void Fit()
     {

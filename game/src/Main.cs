@@ -314,13 +314,19 @@ public partial class Main : Node3D
                     if (dn >= 200) res2.Add("FEHLER zu viele Knoten");
                 }
                 SmokeLine("RAUCHTEST Kistenfenster: " + string.Join(", ", res2));
-                // Zum Vergleich (noch ohne Wiederverwendung): Rucksack/Herstellen-Fenster
-                long m0 = NodesTotal();
-                var sw2 = Stopwatch.StartNew(); OpenCraftWindow(-1); double cms = sw2.Elapsed.TotalMilliseconds;
-                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                long cdn = NodesTotal() - m0;
-                CloseDialog(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                GD.Print($"RAUCHTEST Info Rucksackfenster (noch Neuaufbau): {cms:0.00} ms +{cdn} Knoten");
+                // Leistungsprüfer 8.12. P1: Rucksackfenster ebenso wiederverwendet (vorab im Ladeablauf vorgewärmt)
+                var res3 = new List<string>();
+                for (int k = 0; k < 3; k++)
+                {
+                    long m0 = NodesTotal();
+                    var sw2 = Stopwatch.StartNew(); OpenCraftWindow(-1); double cms = sw2.Elapsed.TotalMilliseconds;
+                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    long cdn = NodesTotal() - m0;
+                    CloseDialog(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    res3.Add($"{cms:0.00} ms +{cdn} Knoten (Fenster {CountNodes(_bagWin)})");
+                    if (cdn >= 200) res3.Add("FEHLER zu viele Knoten");
+                }
+                SmokeLine("RAUCHTEST Rucksackfenster: " + string.Join(", ", res3));
             }
             {
                 // Code-QS 8.12. P2-1/P2-2: Tod wird sofort gesichert (leerer Rucksack, Rucksack in der Welt, Figur tot); Wiedereinstieg mit Schutzzeit
@@ -1829,6 +1835,7 @@ public partial class Main : Node3D
         _containers.Clear(); _looted.Clear(); _boxes.Clear(); _discovered.Clear(); _kills = 0; _xp = new PlayerXp(); _bm = new BloodMoonState();
         _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _hand = new StationState { Kind = StationKind.Hand }; _stations = new(); _stationIt.Clear(); _known = new(); _craftedTools = 0; _bed = -1;
+        DropPooledWindows();   // Rucksackfenster hält die Hand-Station der alten Welt; PrebuildWindows baut neu
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
         _vend = _w.Vending.Select(Vending.NewState).ToList();
         _iw = new InteractWorld(); _quests = new QuestLog(); _dialogOpen = false; _hud.HideDialog(); _hud.SetQuest(null); _structs.Clear(); _bunkersFound.Clear(); _bunkersPopulated.Clear();
