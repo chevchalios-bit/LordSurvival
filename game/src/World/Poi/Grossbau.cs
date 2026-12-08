@@ -24,6 +24,9 @@ public static class Grossbau
     internal static void FireStation(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Feuerwache.Entwurf(b, p, r), r);
     internal static void FireStationPlan(WorldGen w, Settlement s, Building b, Rng r) => b.Height = PoiBlocks.StoreyCells * Feuerwache.Hoehe;
     internal static void FireStationOpenings(Building b, Rng r) => Feuerwache.Oeffnungen(b);
+    internal static void School(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Schule.Entwurf(b, p, r), r);
+    internal static void SchoolPlan(WorldGen w, Settlement s, Building b, Rng r) => b.Height = PoiBlocks.StoreyCells * Schule.Grundform(b).geschosse;
+    internal static void SchoolOpenings(Building b, Rng r) => Schule.Oeffnungen(b);
 
     /// <summary>Prüfdaten des letzten Entwurfs (Test, Vorschau): Grundfläche, Außen-/Innenwände je Geschoss, Öffnungen, Treppenpodeste, Räume.</summary>
     public sealed class Info
@@ -47,6 +50,7 @@ public static class Grossbau
         var sizes = kind switch
         {
             BuildingKind.Police => new[] { new Vector2(24, 22), new Vector2(29, 15), new Vector2(26, 22), new Vector2(22, 14), new Vector2(30, 24), new Vector2(16, 13), new Vector2(20, 16) },
+            BuildingKind.School => new[] { new Vector2(30, 15), new Vector2(36, 18), new Vector2(26, 16), new Vector2(40, 20), new Vector2(32, 19) },
             BuildingKind.FireStation => new[] { new Vector2(16, 14), new Vector2(20, 18), new Vector2(18, 16), new Vector2(20, 14), new Vector2(17, 17) },
             _ => new[] { new Vector2(20, 16) },
         };
@@ -115,6 +119,8 @@ public static class Grossbau
         public int Geschosse => Fluegel.Count == 0 ? 1 : Fluegel.Max(f => f.s1);
         /// <summary>Leiterschacht im Gebäude: Holzleiter durch die Decken der Geschosse s0 bis s1 − 1 (Turm, Hochbehälter), oberstes Geschoss über Dachluken.</summary>
         public readonly List<(int i, int j, int s0, int s1)> Schaechte = new();
+        /// <summary>Luftraum (Turnhalle, Halle mit doppelter Höhe): Zellen i0..i1, j0..j1 im Geschoss s haben keinen Boden (keine Decke darunter).</summary>
+        public readonly List<(int i0, int j0, int i1, int j1, int s)> Luftraum = new();
         /// <summary>Bauform (Variante) für Vorschau/Test und Beutetabelle des Endraums (Kapitel 09).</summary>
         public int Form; public string EndTabelle = "waffenschrank";
 
@@ -174,7 +180,8 @@ public static class Grossbau
         public readonly List<HashSet<(int x, int z)>> Innen = new();        // Innenwandzellen je Geschoss
         public readonly Dictionary<(int x, int z, int s), Op> Ops = new();
         public readonly HashSet<(int x, int y, int z)> Treppe = new();      // Laufzellen und Treppenlöcher (keine Decke, kein Kram)
-        public readonly HashSet<(int x, int z, int s)> Frei = new();         // Tür-Innenpunkte, Podeste: frei halten
+        public readonly HashSet<(int x, int z, int s)> Frei = new();
+        public readonly HashSet<(int x, int z, int s)> Luft = new();         // Luftraum: kein Boden in diesem Geschoss         // Tür-Innenpunkte, Podeste: frei halten
         public readonly List<(Rect2 rect, int s, Raum raum)> Raeume = new();
         public readonly List<(int x, int y, int z, BMat m)> Schutt = new();
         public readonly List<((int x, int z, int s), (int x, int z, int s))> Laeufe = new();
@@ -230,6 +237,9 @@ public static class Grossbau
             c.Innen.Add(inn);
         }
         foreach (var (k, op) in c.Bau.Ops) { var z = c.L.Zelle(k.i, k.j); c.Ops[(z.x, z.z, k.s)] = op; }
+        foreach (var (i0, j0, i1, j1, s) in c.Bau.Luftraum)
+            for (int i = Math.Min(i0, i1); i <= Math.Max(i0, i1); i++)
+                for (int j = Math.Min(j0, j1); j <= Math.Max(j0, j1); j++) { var z = c.L.Zelle(i, j); c.Luft.Add((z.x, z.z, s)); }
         // Treppenloch: liegt sein geschlossenes Ende in einer Wandlinie (Podest in der Flurwand), bleibt dort im Geschoss darüber die Wand stehen
         foreach (var t in c.Bau.Treppen)
             for (int s = t.S0; s < t.S1; s++)
@@ -425,7 +435,7 @@ public static class Grossbau
             int y = c.Y(s) + 2;
             foreach (var (x, z) in c.Fp[s].OrderBy(k => k))
             {
-                if (c.Treppe.Contains((x, y, z))) continue;
+                if (c.Treppe.Contains((x, y, z)) || c.Luft.Contains((x, z, s + 1))) continue;
                 if (p.Cells.TryGetValue((x, y, z), out var wall))
                 {
                     // Wandzelle in der Deckenlage: Platte als Zusatzteil schließt die Fuge zwischen Wand und Decke; außen läuft sie als Geschossgesims um
@@ -760,6 +770,14 @@ public static class Grossbau
                     Moebel("Regal", 1f, 0.4f, 1.8f, 5); Kiste("polizei"); break;
                 case "Halle":
                     Moebel("Werkbank", 1f, 0.8f, 0.9f, 2); Moebel("Regal", 1f, 0.4f, 1.8f, 2); Kiste("werkstatt"); break;
+                case "Klasse":
+                    Moebel("Tisch", 1f, 0.6f, 0.75f, 8); Moebel("Schrank", 1f, 0.5f, 1.9f, 1); Moebel("Regal", 1f, 0.4f, 1.8f, 1); if (r.Chance(0.3)) Kiste("lager"); break;
+                case "Labor":
+                    Moebel("Werkbank", 1f, 0.8f, 0.9f, 4); Moebel("Schrank", 1f, 0.5f, 1.9f, 2); Kiste("bunker_labor"); break;
+                case "Turnhalle":
+                    Moebel("Bank", 1f, 0.4f, 0.45f, 6); Moebel("Regal", 1f, 0.4f, 1.8f, 2); Kiste("lager"); break;
+                case "Aula":
+                    Moebel("Bank", 1f, 0.4f, 0.45f, 8); Moebel("Tisch", 1f, 0.8f, 0.75f, 2); break;
                 case "Schlafsaal":
                     Moebel("Bett", 1f, 0.9f, 0.45f, 6); Moebel("Spinde", 1f, 0.5f, 1.9f, 2); break;
                 case "Aufenthalt":
