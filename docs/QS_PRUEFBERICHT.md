@@ -16,7 +16,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
 ## Offen (Stand 8.12. 10:00 Berlin)
-**main 15a39899** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db).
+**main 41442c65** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7).
 
 - PR #8 (bee9eb48) und #41 (e3b7bfb7) ENDFREI 8.12. 11:45, Reihenfolge #8 → #41; #36/35cb6836 danach.
 - PR #37 (63b1a7db) ENDFREI 8.12. 11:33; Auflage GameDesignTest R-Z1–R-Z3.
@@ -51,3 +51,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 11:40 Berlin: qjafv4 28409fb0: P1 Standard 64 behoben (nur Datendatei, GameDesignTest 26/26). Wartet Code-QS.
 - 8.12. 11:45 Berlin: main 15a39899 = merge-tree(42d4394d, 63b1a7db) OK. ENDFREIGABE PR #8 Waffen W1 genau bee9eb48 (Makarov R3, Faust/Rohr/Machete, Axt; Bild-QS + Ober-QS frei, Code-QS 169/169 im gemeinsamen Lauf #8+#41, Leistung Rig <0,12 ms 0 B) und PR #41 UI genau e3b7bfb7 (Reglergrenzen, Maus-Info, SpacingSpace 1). Discord: Makarov-R3- und Nahkampf-Bilder gemeldet. P2 offen laut Einträgen 11:25/11:26 und Makarov 09:25.
 - 8.12. 11:50 Berlin: Discord gesendet (Ober-QS selbst, Stapel 1045): Makarov 311–315 (ID 1579793815433117739), Nahkampf 316–319 (1579793829446295574), UI-Regler 320 (1579793839714214019).
+- 8.12. 11:55 Berlin: main 41442c65 geprüft: f08ab116 = merge-tree(15a39899, bee9eb48) OK, 41442c65 = merge-tree(f08ab116, e3b7bfb7) OK. Nächster Stand: claude/makarov-herkunft 638611d7 (#36 28409fb0 + Magazin 35cb6836) folgt mit QS_CHECK.
