@@ -1,6 +1,6 @@
 # Roadmap LordSurvival
 
-**Stand:** 08.12.2026, 16:35 Uhr · main mit Makarov (#8, #36), Hordennacht-KI (#34, #40, #46), Herstellen nach UL (#44), Haltbarkeit (#37), Türen (#33)  
+**Stand:** 08.12.2026, 18:30 Uhr · main mit Makarov (#8, #36), Hordennacht-KI (#34, #40, #46), Herstellen nach UL (#44), Haltbarkeit (#37), Türen (#33)  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
@@ -41,7 +41,7 @@ Die Kennungen R1–R25 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 | 2 | Zombies | R20 Tote als Ragdoll | 17.12. | 30.12. | wahrscheinlich |
 | 2 | Zombies | R21a Trefferreaktion (fertig) | 14.12. | 16.12. | sicher |
 | 2 | Zombies | R21 Physik-Ragdoll für nahe (PHYS-01) | 11.1.2027 | 7.2.2027 | wackelig |
-| 2 | Zombies | R28 Zombie-Arten, Gore, KI | 18.1.2027 | 7.2.2027 | wahrscheinlich |
+| 2 | Zombies | R28 Zombie-Arten je Ort, Gore, KI | 18.1.2027 | 7.2.2027 | wahrscheinlich |
 | 2 | Spieler | R17 Nahkampf W1–W3 | 14.12. | 27.12. | wahrscheinlich |
 | 2 | Spieler | R26 Spielerkörper sichtbar (A3) | 21.12. | 30.12. | wackelig |
 | 2 | Spieler | R26b Bewegung, Sitzen, Parkour-Abnahme | 11.1.2027 | 31.1.2027 | wahrscheinlich |
@@ -312,14 +312,14 @@ Spielerfigur v2.1 als sichtbarer Körper in der Ich-Perspektive (A3), Schatten, 
 - Fertig, wenn: Lord spielt am PC, Körper ohne Durchsicht.
 - Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
 
-### R28 Zombies 3: Arten, Gore, Verhalten (11.–31.1., wahrscheinlich)
+### R28 Zombies 3: Arten passend zu Gebäuden und Orten, Gore, Verhalten (11.–31.1., wahrscheinlich)
 
-Mehr Zombie-Arten aus echten Modellen (AAB, Varianten über Texturen und Körperteile), Kriechende, Gore je Treffer, Verhalten in Häusern und Bunkern.
+Zombie-Varianten passend zu POI-Art und Ort (Lord 8.12.): Polizisten an der Wache, Feuerwehrleute, Ärzte und Patienten im Krankenhaus, Soldaten am Militär, Bauern am Hof, Arbeiter im Steinbruch, Camper am Campingplatz. Spawn-Zuordnung je POI-Art und Ort (Gegner-KI + POI-Designer), Modelle aus echten Vorlagen (AAB, Varianten über Kleidung, Texturen und Körperteile). Dazu Kriechende, Gore je Treffer, Verhalten in Häusern und Bunkern.
 
-- Hängt ab von: R20, R21, Welt W6 (Zombies je Biom).
-- Zuständig: Spiel-Thread, Asset-Thread, VFX
+- Hängt ab von: Grundgerüst; R20/R21; POI-Arten aus R9–R12; Welt W6 (Zombies je Biom); passende Kleidungs-Assets.
+- Zuständig: Gegner-KI, POI-Designer, Asset-Thread, VFX
 - Fertig, wenn: 600 Zombies bei 143 FPS, Bild-QS frei.
-- Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
+- Stand: Vorgemerkt (Lord 8.12.), Umsetzung nach dem Grundgerüst. Gegner-KI und POI-Designer sehen die Spawn-Zuordnung je POI-Art vor.
 
 ## Priorität 3: Herstellen und Überleben
 
