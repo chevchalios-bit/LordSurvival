@@ -332,6 +332,9 @@ internal static class Musterhaus
             Add(P(m - 0.57f, y + h / 2, o), S(0.1f, h, 0.05f));
             Add(P(m + 0.57f, y + h / 2, o), S(0.1f, h, 0.05f));
             if (sill) Add(P(m, y - 0.03f, o * 2.4f), S(1.3f, 0.06f, 0.12f));
+            if (sill)   // Fensterläden (ref_06): dunkel, je Seite 0,42 m, leicht schief bei einem von dreien
+                foreach (int sd in new[] { -1, 1 })
+                    p.Litter.Add((P(m + sd * 0.84f, y + h / 2 - ((x * 7 + z * 3 + sd) % 3 == 0 ? 0.04f : 0f), o * 1.6f), S(0.42f, h * 1.02f, 0.035f), "Fensterladen", Mat.Roof));
         }
         foreach (var ((x, y, z), c) in p.Cells.ToList())
             if (c.Part == Part.Fenster && (x == p.X0 || x == p.X1 || z == p.Z0 || z == p.Z1)) Casing(x, z, y, 1f, true);

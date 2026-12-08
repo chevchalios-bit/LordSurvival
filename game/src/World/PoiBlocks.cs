@@ -1243,7 +1243,7 @@ public static partial class PoiBlocks
             if (DekoModelle.Place(st.Root, lname, c - new Vector3(0, sz.Y / 2, 0), YawOf(c, sz, lname), SeedOf(c)) != null) continue;
             int lid = st.Box(mat, c, sz, floor, false);
             st.Pieces[lid].Detail = true;
-            st.Pieces[lid].Innen = lname != "Zierleiste" && b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Kleinkram drinnen ab 40 m aus, draußen bis 90 m
+            st.Pieces[lid].Innen = lname is not ("Zierleiste" or "Fensterladen") && b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Kleinkram drinnen ab 40 m aus, draußen bis 90 m
         }
         // Türblätter eines POIs: ein Bild (MultiMesh), je Tür nur Drehpunkt und Kollision (Leistungsprüfer 8.12.)
         var tuerBild = InteractWorld.NewBatch(st.Root, new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood);
