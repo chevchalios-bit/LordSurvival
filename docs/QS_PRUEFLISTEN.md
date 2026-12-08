@@ -172,6 +172,7 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
 - G-Wirkung (8.12., nach Makarov ohne Schaden): Jede Waffe und jedes Werkzeug braucht einen Wirkungstest über den echten Spielweg (Eingabe → Treffer → Hp sinkt → Kill bei genug Treffern; Fernkampf und Nahkampf). Gilt auch für neue Gegner, Fallen und Geschütze. Ohne diesen Test keine ENDFREIGABE; Trefferreaktion allein zählt nicht.
 
 - G-Rauch (8.12.): Rauchtest-Ausgaben mit FEHLT, FEHLER, FAIL oder Ausnahme gelten als rot; der Rauchtest muss sie selbst als Fehlschlag werten (kein Lesen per Auge). Anlass: „Schlafplatz FEHLT“ seit B41-7 unbemerkt.
+  Ergänzung 8.12. 19:05: Engine-Ausnahmen/-Fehler aus allen Knoten zählen rot. Fehlende Importdateien (Cloud ohne Import) zählen getrennt als „Umgebung“ und werden ausgegeben, aber nur dort nicht rot, wo der Import fehlen darf; im Lauf auf Lords PC (Import vorhanden) zählt „Umgebung“ rot.
 
 ## H. Audio (Klang, Musik)
 - [ ] Lizenz: Paket, Verkäufer, Fab-Link und Lizenz in LIZENZEN.md. Keine KI-Stimmen ohne Rechte, keine Markennamen in Sprachaufnahmen.
