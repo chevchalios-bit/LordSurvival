@@ -1,6 +1,6 @@
 # Roadmap LordSurvival
 
-**Stand:** 08.12.2026, 08:35 Uhr · main = c3b16f19 (0.42-Fehler, PR #31 Blutmond, PR #33 Türen und Tore)  
+**Stand:** 08.12.2026, 16:35 Uhr (Grundgerüst-Abnahmeliste) · main mit Makarov (#8, #36), Hordennacht-KI (#34, #40, #46), Herstellen nach UL (#44), Haltbarkeit (#37), Türen (#33)  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
@@ -15,9 +15,9 @@ Die Kennungen R1–R25 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 |---|---|---|---|---|---|
 | – | Grundgerüst | G1 Welt, Häuser plündern | 7.12. | 9.12. | sicher |
 | – | Grundgerüst | G2 Spieler + eine Schusswaffe | 8.12. | 12.12. | wahrscheinlich |
-| – | Grundgerüst | G3 Zombies, Hordennacht | 8.12. | 11.12. | sicher |
+| – | Grundgerüst | G3 Zombies, Hordennacht | 8.12. | 11.12. | wahrscheinlich |
 | – | Grundgerüst | G4 Beute, Craften, Blockbau | 7.12. | 9.12. | sicher |
-| – | Grundgerüst | G5 Überleben, Tod, Neustart | 7.12. | 9.12. | sicher |
+| – | Grundgerüst | G5 Überleben, Tod, Neustart prüfen | 8.12. | 11.12. | wahrscheinlich |
 | – | Grundgerüst | G6 Speichern, Leistung, PC-Abnahme | 9.12. | 14.12. | wahrscheinlich |
 | – | Stand & PC | R1 0.42 Fehler, nötige PRs | 7.12. | 11.12. | sicher |
 | – | Stand & PC | R2b Weihnachtsstand messen | 21.12. | 23.12. | wahrscheinlich |
@@ -76,54 +76,54 @@ Lord 7.12.: 1. Welt und POIs, 2. Zombies und Spieler, 3. Herstellen und Überleb
 Generator mit Orten, Straßen und Häusern mit Innenräumen, Kisten und Beute als Daten (auf main).
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
-- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Zuständig: Beta-Tester
 - Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
-- Stand: Steht. Fehlt: Nichts Pflicht. Häuser aus Blöcken (PR #18/#32) gehören zur Zeit danach.
+- Stand: Steht auf main: Orte, Straßen, Häuser mit Räumen, Kisten, Beute nach Undead Legacy (#36). Fehlt nur der Durchlauf beim Beta-Test. Häuser aus Blöcken (#18/#32) und weitere Läden (#48) gehören zur Zeit danach.
 
 ### G2 Spieler: Laufen, Nahkampf, eine Schusswaffe, Inventar, Gürtel (7.–14.12., wahrscheinlich)
 
 Laufen, Ducken, Klettern, Nahkampf, Rucksack und Gürtel mit 10 Plätzen stehen.
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
-- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Zuständig: Waffen-Designer und Spiel-Thread (LP-12), Beta-Tester
 - Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
-- Stand: Fast. Fehlt: Eine Schusswaffe fehlt ganz (Makarov liegt nur in PR #6/#8/#10): einfach einbauen mit Schuss, Magazin, Nachladen, Munition als Beute, ohne Bildrunde. Waffe sichtbar in der Hand (PR #8). Ohne Bildrunde (pausiert), aber Liste G/M bleibt Pflicht: Maßstab und Zeigefinger am Abzug.
+- Stand: Fast. Steht: Laufen, Ducken (1,3 m/s), Klettern, Nahkampf, Makarov mit Munition und Magazin im Spielstand (#8, #36), Inventar, Gürtel 1–0 nur wählen (B41-6). Fehlt: LP-12, seit PR #8 belegt jedes Bild 36,7 KB statt 0,6 KB (Ruckler); bis dahin keine Freigabe mit Waffen-Code (PR #45). Leiter am Brettzugang (B41-1) braucht noch den Beta-Test. Liste G/M bleibt Pflicht.
 
-### G3 Zombies jagen, greifen an, sterben; Hordennacht (7.–14.12., sicher)
+### G3 Zombies jagen, greifen an, sterben; Hordennacht (7.–14.12., wahrscheinlich)
 
 Jagd, Angriff, Häuser betreten, Trefferreaktion (PR #25), Tod mit Liegeposen, Blutmond mit Belagerung.
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
-- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Zuständig: Spiel-Thread und Leistungsprüfer (LP-14), Sound-Designer, Beta-Tester
 - Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
-- Stand: Steht. PR #31 (Blutmond nur Hordenzombies) und die 0.42-Fehler sind auf main (c3b16f19). Fehlt nur die Abnahme am PC.
+- Stand: Fast. Steht: Jagd, Angriff, Häuser betreten, Trefferreaktion (#25), Hordennacht mit eigener KI und abgeschalteten Ortszombies (#34, #40), Spitzen bei 600 Jägern geglättet (#46). Fehlt: LP-14, die KI im Pulk liegt bei p99 2,15 ms statt höchstens 1,75 ms (PR #49 offen). Liegeposen (B41-2) im Beta-Test ansehen. Einfache Klänge für Zombie, Treffer, Schuss und Tür (Lord 8.12.).
 
 ### G4 Beute, einfaches Craften, Blockbau (7.–14.12., sicher)
 
 38 Rezepte an 6 Stationen, Blockkatalog mit Formen, Bauen mit Statik, Beute nach Gebäudeart.
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
-- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Zuständig: Beta-Tester
 - Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
-- Stand: Steht. Neu auf main: Türen und Tore aus ganzen Blöcken (PR #33). Fehlt: nichts Pflicht.
+- Stand: Steht auf main: Beute nach UL (#36), Herstellen vereinfacht nach UL (#44), Haltbarkeit und Blockschaden nach dem Vorbild (#37), Türen und Tore aus Blöcken (#33), Werkbänke auf zwei Feldern (B41-7). Fehlt: nichts Pflicht. Die volle Herstellkette (M4-13 bis M4-16) kommt nach dem Grundgerüst.
 
-### G5 Hunger, Durst, Gesundheit, Tod und Neustart (7.–14.12., sicher)
+### G5 Hunger, Durst, Gesundheit, Tod und Neustart (7.–14.12., wahrscheinlich)
 
 Versorgung, Infektion, Todesbildschirm mit Wiedereinstieg am Schlafsack, Rucksack beim Tod.
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
-- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Zuständig: Beta-Tester, Code-QS, Game Designer
 - Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
-- Stand: Steht. Fehlt: Nur die Abnahme am PC.
+- Stand: Code steht seit M1/M2 mit Tests (Versorgung, Infektion, Todesbildschirm, Wiedereinstieg am Schlafsack). Zuletzt kaum geprüft, deshalb fehlt eine gezielte Prüfung: verhungern, verdursten, sterben, neu starten, laden (Lord 8.12., Punkt 5).
 
 ### G6 Speichern, Laden, flüssige Leistung (7.–14.12., wahrscheinlich)
 
 Autosave mit 10 Generationen, Spielstand-Treue im Rauchtest, PC-Messung L1 bestanden (p99 5,55 ms).
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
-- Zuständig: Spiel-Thread, Code-QS, Lord am PC
+- Zuständig: Spiel-Thread, Leistungsprüfer, Lord (später)
 - Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden). Pflicht Hordennacht (Lord 7.12.): Messstrecke L8 mit 144 echten FPS bei mindestens 100 Zombies, p99 ≤ 6,94 ms.
-- Stand: Fast. 0.42-Fehler sind auf main (c3b16f19). L8-Ersatz mit 150 Jägern erreicht (p99 4,35 ms, 1-%-Low 223, 0 s unter 143). Offen sind das echte Minimum (Maximum 19,7 ms statt höchstens 6,94 ms) und die volle L8-Szene mit Basis, Zerstörung, Fallen, Geschützen, Ragdolls und Endgrafik. AliveMax bleibt 150. Dazu Lords Begehung.
+- Stand: Fast. Steht: Autosave mit 10 Generationen, Abbruch mitten im Schreiben geprüft (SaveAbortTest), L1 bestanden, L8-Ersatz mit 150 Jägern erreicht (p99 4,35 ms). Fehlt: LP-12 und LP-14 (siehe G2/G3), das echte Minimum (Maximum 19,7 ms statt höchstens 6,94 ms) und die volle L8-Szene. Lords eigener Test am PC wartet (Lord 8.12.).
 
 ## Grundlage: stabiler Stand
 
@@ -134,7 +134,7 @@ Nur noch, was das Grundgerüst braucht: Fehler B41-1 bis B41-5, PR #8 (Waffe in 
 - Hängt ab von: Ober-QS-Endfreigabe je PR; der Spiel-Thread mischt nacheinander ein.
 - Zuständig: Spiel-Thread, alle QS
 - Fertig, wenn: main = 0.42 mit allen freigegebenen PRs, Tests grün.
-- Stand: 0.42-Fehler, PR #31 und PR #33 auf main (c3b16f19). Offen fürs Grundgerüst: PR #8 (Waffe in der Hand).
+- Stand: Für das Grundgerüst ist alles Nötige auf main. Offen: #45 (LP-12), #49 (LP-14).
 
 ## Priorität 1: Welt und POIs
 
