@@ -22,7 +22,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - GESPERRT: Kisten-/Rucksackfenster (PC-Release 9–14 ms CPU, P1 R); R4d Treppen nach Nachtrag R (POI-Designer, 5ba44a47 in Arbeit, 4 Steilkanten-Häuser); POI-Bauer 2 R1/R2 (S12 steril, Parkplatz); TA-innen-musterhaus (Tapete/Efeu/Flecken); Möbel bett_einzel/nachttisch (Maßstab).
 - Wartet: POI-Bauer 3 R2/#57, #59 Wanduhr, Deko Probe 2 (Fab-Lizenz, Bild-QS), Möbel 3c (Bau/Welt R58 Nachweise), Walddach 2b00231f (Bilder), Stadtbild R3, Ruckler tag1 (Bisect), PC-Messläufe ohne Fremdlast.
 - Neue Regeln heute abend: Nachtrag P + Liste S1–S18 (nicht steril, Innenräume, keine Kopie), Q (Griffe nur vorläufig), R (Treppen bis Boden, nicht abstehend; Schrittmaß nur P2). Rauchtest Pflicht bei Welt/POI.
-- Discord: zuletzt Nr. 372, nächste 373.
+- Discord: zuletzt Nr. 373, nächste 374.
 
 ## Verlauf ab 8.12. 22:00 Berlin (davor: docs/archiv/QS_PRUEFBERICHT_8-12-2100_bis_2200.md, docs/archiv/QS_PRUEFBERICHT_8-12-2000_bis_2100.md, docs/archiv/QS_PRUEFBERICHT_8-12-1900_bis_2000.md, docs/archiv/QS_PRUEFBERICHT_8-12-1740_bis_1900.md, docs/archiv/QS_PRUEFBERICHT_8-12-1500_bis_1740.md, docs/archiv/QS_PRUEFBERICHT_8-12-1000_bis_1500.md)
 
@@ -68,3 +68,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 00:30 Berlin: Musterhaus R1b: Maßstab FREI (Steigung 0,15, Spalt 0, alle Seeds); Bau/Welt R59b GESPERRT 1 P1 (Bodenstufe Fensterwand OG-Schlafzimmer), Treppen-Querbild laut Bau/Welt vorhanden → mein Bild-Nachtrag erledigt, falls Bild-QS zustimmt. Hash bestätigt. Wartet Bild-QS.
 - 9.12. 00:30 Berlin: Musterhaus R1b GESPERRT: Bild-QS S12 außen (Baum/hohe Sträucher, Wildwuchs, Schmutz, Laub fehlen); Ober-QS hebt Innentreppe (ohne Wange/Geländer, Zickzack-Kistenunterseite) auf P1 nach Nachtrag R/Lord 20:27; Bau/Welt P1 Bodenstufe OG. Nicht an Lord.
 - 9.12. 00:36 Berlin: **ENDFREIGABE Ober-QS waschtisch nur als Kommode/Flurmöbel** (Bild/Maßstab/Bau-Welt R60c frei). Als Bad-Waschtisch ohne Becken P1. Waschkommode mit Schüssel+Krug (Deko) zulässig für Schlafzimmer/alte Häuser; ein Bad braucht weiterhin Waschbecken/WC. Discord 373.
+- 9.12. 00:37 Berlin: Discord Waschtisch/Kommode 373 gesendet. Nächste Nr. 374.
