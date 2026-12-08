@@ -224,6 +224,45 @@
     ]
    }
   },
+  "stielflach": {
+   "datei": "res://assets/animation/ego/ego_nahkampf.glb",
+   "clip": "ego_nahkampf_stielflach",
+   "zeit": 0.0,
+   "r": {
+    "mitte": [
+     -0.04354,
+     0.07728,
+     0.01013
+    ],
+    "achse": [
+     0.6919,
+     0.191,
+     0.69628
+    ],
+    "normale": [
+     -0.67735,
+     0.50558,
+     0.5344
+    ]
+   },
+   "l": {
+    "mitte": [
+     0.04354,
+     0.07728,
+     0.01013
+    ],
+    "achse": [
+     -0.6919,
+     0.191,
+     0.69628
+    ],
+    "normale": [
+     0.6769,
+     0.50708,
+     0.53354
+    ]
+   }
+  },
   "faust": {
    "datei": "res://assets/animation/ego/ego_nahkampf.glb",
    "clip": "ego_nahkampf_faust",
