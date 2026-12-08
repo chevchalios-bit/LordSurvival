@@ -47,3 +47,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 19:24 Berlin: Fenster-Pool claude/fenster-pool 233a1e5b (Spiel-Thread): Vorwärmen im Ladeablauf, Rucksack wiederverwendet. Cloud: Kiste erstes Öffnen 10,2 ms (vorher 16,5), Rucksack 11 ms/+0 Knoten (vorher 35,8 ms/+269). Freigabe offen: Code-QS + PC-Release-Nachweis ≤13,99 ms (Nachtlauf Leistungsprüfer).
 - 8.12. 19:24 Berlin: Discord gesendet: R4d 321–330 (1 Nachricht), Bauernhof R1 331–358 (3 Nachrichten), alle ohne Fehler. Nächste freie Nummer 359.
 - 8.12. 19:27 Berlin: main 51d4dc98 geprüft (66370444 = #18 43e567bc, 51d4dc98 = #54 39084e1e), merge-tree OK. Ab jetzt sparsam (Lord 17:15, nach #18-Merge).
+- 8.12. 19:29 Berlin: Lord 19:27: Häuser/POIs „immer noch sehr steril“ → Nachtrag P + Prüfliste S (S1–S12, docs/GEGEN_STERIL.md vom POI-Designer), ab nächster POI-Runde Pflicht, nur ls-gen-3.1. An Bau/Welt + Bild-QS.
