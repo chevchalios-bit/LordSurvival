@@ -205,7 +205,10 @@ public partial class Main : Node3D
                 _smokeFails += _smokeLog.Errors;
                 _smokeFailLines.Add($"Motor meldete {_smokeLog.Errors} Fehler/Ausnahmen, erste: " + string.Join(" | ", _smokeLog.First));
             }
-            GD.Print($"RAUCHTEST Motorfehler: {_smokeLog.Errors}, fehlende Importdateien (Umgebung, zählt nicht) {_smokeLog.Environment}");
+            // Ober-QS 8.12.: fehlende Importdateien zählen nur in der Cloud nicht; auf dem PC (Import vollständig) sind sie ein echter Fehler
+            bool strict = SmokeLogger.StrictEnvironment(OS.GetName(), System.Environment.GetEnvironmentVariable("LS_RAUCH_STRENG"));
+            if (strict && _smokeLog.Environment > 0) { _smokeFails += _smokeLog.Environment; _smokeFailLines.Add($"{_smokeLog.Environment} fehlende Importdateien (streng: {OS.GetName()})"); }
+            GD.Print($"RAUCHTEST Motorfehler: {_smokeLog.Errors}, fehlende Importdateien {_smokeLog.Environment} ({(strict ? "streng, zählt" : "Cloud, zählt nicht")})");
         }
         GD.Print(_smokeFails == 0 ? "RAUCHTEST: Ende · alles ok" : $"RAUCHTEST: Ende · {_smokeFails} FEHLSCHLÄGE:\n  " + string.Join("\n  ", _smokeFailLines));
         GetTree().Quit(_smokeFails == 0 ? 0 : 1);

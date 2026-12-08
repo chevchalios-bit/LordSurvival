@@ -1399,7 +1399,8 @@ public static partial class TestRunner
         GD.PushError("Unable to open file: res://.godot/imported/test.ctex (absichtlich)");
         GD.PushWarning("G-Rauch-Test Warnung (absichtlich)");
         OS.RemoveLogger(lg);
-        bool motor = lg.Errors == 1 && lg.Environment == 1 && SmokeLogger.Classify("x", "", 0) == 1 && SmokeLogger.Classify("", "System.NullReferenceException", 1) == 1;
+        bool motor = lg.Errors == 1 && lg.Environment == 1 && SmokeLogger.Classify("x", "", 0) == 1 && SmokeLogger.Classify("", "System.NullReferenceException", 1) == 1
+            && SmokeLogger.StrictEnvironment("Windows", null) && !SmokeLogger.StrictEnvironment("Linux", null) && SmokeLogger.StrictEnvironment("Linux", "1") && !SmokeLogger.StrictEnvironment("Windows", "0");
         Check("Rauchtest zählt Motorfehler und Ausnahmen (G-Rauch)", motor, $"Fehler {lg.Errors} (1), Umgebung {lg.Environment} (1)");
     }
 

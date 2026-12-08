@@ -27,6 +27,9 @@ public partial class SmokeLogger : Logger
         return 1;
     }
 
+    /// <summary>Zählen fehlende Importdateien als Fehlschlag? Windows (Lords PC) ja, sonst nein; LS_RAUCH_STRENG=1/0 übersteuert.</summary>
+    public static bool StrictEnvironment(string osName, string env) => env == "1" || (env != "0" && osName == "Windows");
+
     public override void _LogError(string function, string file, int line, string code, string rationale, bool editorNotify, int errorType, Godot.Collections.Array<ScriptBacktrace> scriptBacktraces)
     {
         int c = Classify(code, rationale, errorType);
