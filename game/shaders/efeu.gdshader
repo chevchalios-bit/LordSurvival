@@ -32,7 +32,7 @@ void fragment() {
 	// Wuchsform: von unten dicht, oben ausgefranst; seitlich ausgefranst (kein gerader Rand)
 	float rand_o = 0.25 + 0.5 * vn(vec2(p.x * 1.3, 3.0));
 	float form = smoothstep(rand_o, rand_o + 0.35, UV.y) * smoothstep(0.0, 0.3, UV.x + (vn(vec2(p.y * 2.5, 1.0)) - 0.5) * 0.25) * smoothstep(0.0, 0.3, 1.0 - UV.x + (vn(vec2(p.y * 2.5, 7.0)) - 0.5) * 0.25);
-	float deck = dichte * form * (0.75 + 0.5 * vn(p * 1.7));
+	float deck = dichte * form * (0.75 + 0.5 * vn(p * 1.7)) * step(0.06, form);   // kein Blatt ohne Trieb (Bild-QS R2)
 	// Blätter (Bild-QS: Punktklecks): drei Lagen, hinten dunkler (Eigenschatten), Blatt dreilappig wie Efeu, 6–9 cm groß.
 	// Blätter größer als die Zelle (3×3-Nachbarsuche), damit sie sich überlappen und eine geschlossene Decke bilden.
 	float a = 0.0; vec3 farbe = vec3(0.0); vec2 kipp = vec2(0.0);
