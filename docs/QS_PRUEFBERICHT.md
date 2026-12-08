@@ -53,3 +53,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 21:16 Berlin: **ENDFREIGABE Ober-QS #65 (dfb26d55)** – Code-QS frei, nur Skript, konfliktfrei; P2 pull-Warnung in KURZ.txt.
 - 8.12. 21:17 Berlin: #65 neuer Kopf 42008876 (+3 Zeilen pull-Warnung in KURZ/Discord, gelesen, ok). Freigabe dfb26d55 ersetzt: ENDFREIGABE gilt für 42008876, sobald Code-QS das Delta frei meldet.
 - 8.12. 21:17 Berlin: **ENDFREIGABE Ober-QS #65 (42008876)** – Code-QS Delta frei; P3 Überspringen nach gescheitertem Pull ohne KURZ-Warnung (später).
+- 8.12. 21:18 Berlin: #65 42008876 ENDFREIGABE ZURÜCKGEZOGEN: Merge ändert zusätzlich tests/results/testbericht_M1.md (−61) + karte_LORD-16.png (Beifang, vom Spiel-Thread gefunden). Eigenes Versäumnis: nur Diff-Kopf gelesen, nicht --stat gegen merge-tree. Regel ab jetzt: vor jeder Endfreigabe 'git diff --stat main merge-tree(main,Kopf)' vollständig. Neuer Kopf mit Rücksetzung → erneut prüfen.
