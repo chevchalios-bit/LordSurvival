@@ -21,6 +21,13 @@ float trieb_abstand(vec2 p) {
 	return abs(fract(x / 0.35) - 0.5) * 0.35;
 }
 
+// Wuchsform 0..1 an einer Stelle in m (y nach unten): von unten dicht, oben ausgefranst; seitlich ausgefranst
+float wuchs(vec2 p) {
+	vec2 uv = p / groesse;
+	float rand_o = 0.25 + 0.5 * vn(vec2(p.x * 1.3, 3.0));
+	return smoothstep(rand_o, rand_o + 0.35, uv.y) * smoothstep(0.0, 0.3, uv.x + (vn(vec2(p.y * 2.5, 1.0)) - 0.5) * 0.25) * smoothstep(0.0, 0.3, 1.0 - uv.x + (vn(vec2(p.y * 2.5, 7.0)) - 0.5) * 0.25);
+}
+
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float t = TIME * 1.3 + wpos.x * 0.7 + wpos.z * 0.5;
@@ -30,8 +37,7 @@ void vertex() {
 void fragment() {
 	vec2 p = UV * groesse;                       // m, y nach unten
 	// Wuchsform: von unten dicht, oben ausgefranst; seitlich ausgefranst (kein gerader Rand)
-	float rand_o = 0.25 + 0.5 * vn(vec2(p.x * 1.3, 3.0));
-	float form = smoothstep(rand_o, rand_o + 0.35, UV.y) * smoothstep(0.0, 0.3, UV.x + (vn(vec2(p.y * 2.5, 1.0)) - 0.5) * 0.25) * smoothstep(0.0, 0.3, 1.0 - UV.x + (vn(vec2(p.y * 2.5, 7.0)) - 0.5) * 0.25);
+	float form = wuchs(p);
 	float deck = dichte * form * (0.75 + 0.5 * vn(p * 1.7)) * step(0.06, form);   // kein Blatt ohne Trieb (Bild-QS R2)
 	// Blätter (Bild-QS: Punktklecks): drei Lagen, hinten dunkler (Eigenschatten), Blatt dreilappig wie Efeu, 6–9 cm groß.
 	// Blätter größer als die Zelle (3×3-Nachbarsuche), damit sie sich überlappen und eine geschlossene Decke bilden.
@@ -48,6 +54,7 @@ void fragment() {
 			float lose = 1.0 - smoothstep(0.15, 0.4, deck);
 			float am_trieb = 1.0 - smoothstep(0.03, 0.07, trieb_abstand(pc));
 			if (h.x > deck * (1.0 + 0.25 * float(k)) * mix(1.0, am_trieb * 1.6, lose)) continue;
+			if (wuchs(pc) < 0.08) continue;                      // Entscheidung auch am Blattort (Zelle), nicht nur am Pixel: kein Blatt über dem Bewuchs
 			vec2 f = q - c - 0.5 - (h2(c + 5.0) - 0.5) * 0.7;
 			float w = (h.y - 0.5) * 2.2 + 3.14159;               // Spitze überwiegend nach unten
 			vec2 r = mat2(vec2(cos(w), sin(w)), vec2(-sin(w), cos(w))) * f;
