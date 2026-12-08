@@ -732,7 +732,7 @@ public static partial class PoiBlocks
         for (int x = (int)MathF.Floor(q.Position.X); x < (int)MathF.Ceiling(q.End.X); x++)
             for (int z = (int)MathF.Floor(q.Position.Y); z < (int)MathF.Ceiling(q.End.Y); z++)
             {
-                if (p.Cells.TryGetValue((x, p.Yg, z), out var cell) && cell.Part is Part.Wand or Part.Ecke or Part.Innenwand or Part.Fensterbank) return false;
+                if (p.Cells.TryGetValue((x, p.Yg, z), out var cell) && cell.Part is Part.Wand or Part.Ecke or Part.Innenwand or Part.Fensterbank or Part.Insel) return false;   // Insel: Einbauten der Bau-Threads (Regal, Tresen); 3.0-Häuser haben innen keine
                 for (int k = 0; k < b.Cuts.Length; k++)
                 {
                     int cut = (int)MathF.Floor(b.Cuts[k]), door = (int)MathF.Floor(b.InnerDoor[k]);
