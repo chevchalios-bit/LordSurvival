@@ -10,7 +10,7 @@ P1 vom Leistungsprüfer (Nachtlauf 8.12. 17:10): Kiste öffnen kostet 20–63 ms
 - ContainerWindow: Rebind(ContainerData) bindet eine andere Kiste, ApplyButtons, Fill bei Reopen.
 - InfoPanel: Abschnitte werden gepuffert (Kopf, Aktionen, Werte, Text, Fuß). Nur Stepper und Kosten bleiben dynamisch.
 - MainUi: _boxWin wird wiederverwendet. PrebuildWindows() baut es vor dem ersten Spielbild versteckt auf.
-- Test: Rauchtest-Zeile „Kistenfenster“ misst das erste Öffnen und zweimal Wiederöffnen (Zeit und Knotenzuwachs). Die Zeile sagt FEHLER bei > 13,99 ms beim Wiederöffnen.
+- Test: Rauchtest-Zeile „Kistenfenster“ misst das erste Öffnen und zweimal Wiederöffnen (Zeit und Knotenzuwachs). Die Zeile sagt FEHLER bei ≥ 200 neuen Knoten je Öffnen (Knoten sind in der Cloud stabil, ms nur Richtwert; die ms-Grenze prüft der Leistungsprüfer am PC im Release-Nachtlauf).
 - Rauchtest auf f6526819 + Branch: „Motorfehler: 0“, „alles ok“, exit 0.
 
 ## M Maßstab
