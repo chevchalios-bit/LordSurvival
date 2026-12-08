@@ -213,6 +213,8 @@ internal static class Musterhaus
             if (!M(cz < 7 ? "stuhl_holz_alt" : "stuhl_holz_weiss", cx, fl, cz, new Vector2(fx, fz)))
                 foreach (var (c, sz, m) in PoiFurniture.Chair(new Vector3(X0 + cx, fl, Z0 + cz), new Vector2(fx, fz))) p.Props.Add((c, sz, "Stuhl", m));
         foreach (var (c, sz, m) in PoiFurniture.FallenChair(new Vector3(X0 + 3.9f, fl, Z0 + 7.6f))) p.Props.Add((c, sz, "Stuhl", m));
+        // Tellerregal (Verteiler: Rückseite −Z an der Wand, Unterkante 1,2–1,5 m): Innenwand zum Flur, Ecke an der Front, Unterkante 1,45 m
+        M("tellerregal", 4.335f, fl + 1.45f, 9.0f, new Vector2(-1f, 0f));
         Lit(2.6f, fl + 0.75f, 7.2f, new Vector3(0.25f, 0.05f, 0.25f), "Ablage", Mat.Wood);
         Lit(3.2f, fl + 0.75f, 7.3f, new Vector3(0.25f, 0.05f, 0.25f), "Ablage", Mat.Wood);
         Lit(0.95f, fl + 0.9f, 6.4f, new Vector3(0.25f, 0.15f, 0.25f), "Ablage", Mat.Wood);
