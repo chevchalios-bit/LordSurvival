@@ -467,7 +467,8 @@ public partial class TerrainManager : Node3D
         float y = _w.Height(x, z);
         if (y > 175f || _w.Slope(x, z) > 0.75f) return 0f;
         if (_w.SettlementAt(x, z, 10f) != null) return 0f;
-        return Math.Clamp((_w.Forest(x, z) * 0.85f - 0.08f) * 1.6f, 0f, 1f);
+        // Aus der Ferne decken Bäume mehr als ihre Kronenfläche (Seitenansicht): Deckung kräftiger als die reine Stammdichte
+        return Math.Clamp((_w.Forest(x, z) * 0.85f - 0.03f) * 2.4f, 0f, 1f);
     }
     /// <summary>Schürzentiefe: 6 m plus Höhenspanne entlang der Kante (Risse zwischen Detailstufen).</summary>
     public static float SkirtDepth(float span) => 6f + span;
