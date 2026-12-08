@@ -329,6 +329,8 @@ public static class Grossbau
         Schutt(c);
         Einrichtung(c);
         PoiBlocks.Settle(p);
+        for (int seite = 0; seite < 4; seite++)
+            p.Fassaden.Add(new PoiBlocks.Fassade { Seite = seite, Mat = bau.Wand, Achse = bau.FensterJe, Versatz = bau.FensterVersatz, Bruestung = 1f, Sturz = 2f, GeschossHoehe = PoiBlocks.StoreyCells, Geschosse = c.S });
         Letzte = new Info { Form = bau.Form, EndTabelle = bau.EndTabelle, Geschosse = c.S, Fp = c.Fp, Aussen = c.Aussen, Innen = c.Innen, Ops = c.Ops, Raeume = c.Raeume, Frei = c.Frei, Laeufe = c.Laeufe };
     }
 

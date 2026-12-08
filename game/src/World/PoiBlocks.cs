@@ -47,6 +47,13 @@ public static partial class PoiBlocks
     }
 
     /// <summary>Bauteilgruppe (für Zustände und Prüfungen).</summary>
+    /// <summary>Eine Außenseite für das Fassaden-LOD: Seite 0 −z, 1 +x, 2 +z, 3 −x (Weltachsen); Fensterachsen im Abstand Achse m ab Versatz m
+    /// (gezählt ab der Weltzelle 0 entlang der Seite), Brüstung und Sturz über dem Fußboden jedes Geschosses, Geschosshöhe, Anzahl Geschosse.</summary>
+    public struct Fassade
+    {
+        public int Seite; public BMat Mat; public float Achse, Versatz, Bruestung, Sturz, GeschossHoehe; public int Geschosse;
+    }
+
     public enum Part : byte { Fundament, Wand, Ecke, Fensterbank, Innenwand, Decke, Dach, Giebel, Vordach, Stuetze, Insel, Fenster, Gelaender }
 
     public sealed class Plan
@@ -63,6 +70,9 @@ public static partial class PoiBlocks
         public readonly List<(Vector3 c, Vector3 s, string name, Mat m)> Props = new();   // Koffer, Zapfsäulen … aus Teilen
         public readonly List<(Vector3 c, Vector3 s, string name, Mat m)> Litter = new();  // Kleinkram (Papier, Dosen, Bretter …): ohne Kollision und ohne Hindernis
         public readonly List<int> KeepFurniture = new(), KeepCrates = new();
+        /// <summary>Fassadendaten für das Fassaden-LOD (TA T9, 8.12.): je Außenseite Baustoff und Fensterraster; Zustand steht in State.
+        /// Leer = Bauart füllt es noch nicht (TA liest dann aus Cells).</summary>
+        public readonly List<Fassade> Fassaden = new();
         public bool Door = true;
         /// <summary>Angemeldete Art regelt Zustand und Einrichtung selbst (mehrgeschossig): nach design() entfallen Generator-Möbel/-Kisten
         /// (b.Furniture, b.Crates) und ApplyState; TrimPlinth und Settle laufen weiter.</summary>
