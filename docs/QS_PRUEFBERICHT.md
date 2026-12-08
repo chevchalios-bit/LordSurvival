@@ -19,7 +19,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 **main 42d4394d** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d).
 
 - PR #8 Waffen W1 (0b9b8edd): Makarov R3 frei (Bild-QS + Ober-QS), Faust/Rohr/Machete frei; P1 Axt „Treffen“ (Blatt nicht im Bild). Danach Code-QS + Bündel mit #36/35cb6836.
-- PR #37 Haltbarkeit/Schaden nach Vorbild (63b1a7db): Code-QS frei, wartet Game Designer R-Z1–R-Z3.
+- PR #37 (63b1a7db) ENDFREI 8.12. 11:33; Auflage GameDesignTest R-Z1–R-Z3.
 - PR #40 Gegner-KI (236ecf60): GESPERRT (25-m-Ausnahme, Standard 64/Max 150 nach Lord, dann erfüllt, QS_CHECK 0a fehlt). Gilt als einzige Umsetzung (Koordinator 09:07 UTC), abschalten-812 und R-E1-Option entfallen.
 - PR #38 (56730413) und #39 (21e94206) ENDFREI 8.12. 11:10 Berlin; #38 zuerst, #39 Kopf 5b69b57d endfrei (Delta leer).
 - claude/abschalten-812 (Nachtrag I Code): Volllauf läuft.
@@ -44,3 +44,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 11:28 Berlin: Leistungsprüfer: #40 P FREI (PC, Hoch, mit grj5i0 N24: Blutmond 400 p99 5,51/Max 8,87; 600 p99 6,44/Max 10,66; Hordenstart 400 p99 5,45; R ruckelfrei). AliveMax bleibt 150 (Planbudget ohne Zerstörung/Fallen/Geschütze). N24 Schatten P frei mit Auflage Bildvergleich. LP-11 P1 (Autosicherung 14 MB → Gen1 18–21 ms) beim Spiel-Thread; Shader-Vorladen ohne Wirkung.
 - 8.12. 11:30 Berlin: UI #41 e3b7bfb Bild-QS FREI; Wortrisse nur bei verkleinerter Oberfläche unter 1080p (schrift_vergleich.png, 1080p/1440p sauber, selbst gesehen) → P2 UI „Schrift unter 1080p“. Textprüfbilder künftig 2560×1440. Wartet Code-QS.
 - 8.12. 11:31 Berlin: PR #37 63b1a7db Code-QS FREI 157/157 (LegacyHp getestet). Wartet Game Designer R-Z1–R-Z3, dann ENDFREIGABE.
+- 8.12. 11:33 Berlin: ENDFREIGABE PR #37 Haltbarkeit/Blockschaden nach Vorbild, genau 63b1a7db (Code-QS 157/157, Game Designer R-Z1–R-Z3 abgenommen, Nachtrag C beide Seiten, merge-tree mit main 42d4394d konfliktfrei). Auflage: GameDesignTest R-Z1–R-Z3 nach Merge (Game Designer).
