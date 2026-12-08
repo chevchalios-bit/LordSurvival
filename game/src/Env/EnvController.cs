@@ -148,10 +148,10 @@ public partial class EnvController : Node3D
         // Nässe: Regen durchfeuchtet, Sonne und Wind trocknen (Kapitel 11b)
         if (RainAmt > 0.2f) Wetness = MathF.Min(1, Wetness + dt * 0.004f * RainAmt * (float)clock.GameMinutesPerRealSecond);
         else Wetness = MathF.Max(0, Wetness - dt * 0.0012f * (0.3f + Daylight) * (float)clock.GameMinutesPerRealSecond);
-        TerrainMat?.SetShaderParameter("wetness", Wetness);
-        foreach (var m in LordSurvival.World.Art.Weathered) m.SetShaderParameter("wetness", Wetness);
-        GrassMat?.SetShaderParameter("wetness", Wetness);
-        GrassMat?.SetShaderParameter("wind_strength", 0.6f + 1.4f * Cloud + 1.5f * (Weather == WeatherKind.Gewitter ? 1f : 0f));
+        TerrainMat?.SetShaderParameter(LordSurvival.Core.SN.S("wetness"), Wetness);
+        foreach (var m in LordSurvival.World.Art.Weathered) m.SetShaderParameter(LordSurvival.Core.SN.S("wetness"), Wetness);
+        GrassMat?.SetShaderParameter(LordSurvival.Core.SN.S("wetness"), Wetness);
+        GrassMat?.SetShaderParameter(LordSurvival.Core.SN.S("wind_strength"), 0.6f + 1.4f * Cloud + 1.5f * (Weather == WeatherKind.Gewitter ? 1f : 0f));
 
         // Sonne
         float elev = clock.SunElevation, az = clock.SunAzimuth;
@@ -185,14 +185,14 @@ public partial class EnvController : Node3D
         if (_skyT <= 0)
         {
             _skyT = 0.5f;
-            SkyMat.SetShaderParameter("top_color", night.Lerp(top, day));
-            SkyMat.SetShaderParameter("horizon_color", night.Lerp(hor, day));
-            SkyMat.SetShaderParameter("ground_color", night.Lerp(hor.Darkened(0.2f), day));   // Bodenreflexion als Umgebungslicht von unten (vorher 0.55: Schattenseiten zu dunkel)
-            SkyMat.SetShaderParameter("sun_tint", sunCol);
-            SkyMat.SetShaderParameter("cloud_cover", Cloud);
-            SkyMat.SetShaderParameter("rain", RainAmt);
-            SkyMat.SetShaderParameter("daylight", day);
-            SkyMat.SetShaderParameter("energy", 0.35f + 0.65f * day + 0.4f * BloodTint * (1 - day));
+            SkyMat.SetShaderParameter(LordSurvival.Core.SN.S("top_color"), night.Lerp(top, day));
+            SkyMat.SetShaderParameter(LordSurvival.Core.SN.S("horizon_color"), night.Lerp(hor, day));
+            SkyMat.SetShaderParameter(LordSurvival.Core.SN.S("ground_color"), night.Lerp(hor.Darkened(0.2f), day));   // Bodenreflexion als Umgebungslicht von unten (vorher 0.55: Schattenseiten zu dunkel)
+            SkyMat.SetShaderParameter(LordSurvival.Core.SN.S("sun_tint"), sunCol);
+            SkyMat.SetShaderParameter(LordSurvival.Core.SN.S("cloud_cover"), Cloud);
+            SkyMat.SetShaderParameter(LordSurvival.Core.SN.S("rain"), RainAmt);
+            SkyMat.SetShaderParameter(LordSurvival.Core.SN.S("daylight"), day);
+            SkyMat.SetShaderParameter(LordSurvival.Core.SN.S("energy"), 0.35f + 0.65f * day + 0.4f * BloodTint * (1 - day));
         }
 
         // Nebel mit räumlicher Tiefe (volumetrisch) + Fernnebel
