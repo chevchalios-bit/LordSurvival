@@ -60,3 +60,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 19:51 Berlin: Discord #58 Griffe 359–361 gesendet (1 Nachricht, ohne Fehler). Nächste freie Nummer 362.
 - 8.12. 19:52 Berlin: Lord 19:52 zu Griffen #58: „erstmal ok, für später absolut inakzeptabel“ → Nachtrag Q (Griffe nur Grundgerüst-Stand, Finale nur mit Lords ausdrücklicher Abnahme). An Regie + Waffen-Designer.
 - 8.12. 19:52 Berlin: Bild-QS: POI-Bauer 2 R1 GESPERRT (P1 S12 steril: Kästen auf Rasen, weiße Fassaden; R2 arbeitet Liste S ab). Ober-QS schließt sich an.
+- 8.12. 19:57 Berlin: Deko Probe 2 (102 Teile, bilder/deko/probe2) eingegangen, nur Optik, Einbau nach Grundgerüst. Fachprüfung Bau/Welt + Bild-QS. Ober-QS Lizenz: Poly Haven CC0 ok; Fab/Megascans-Teile je Teil Lizenzart (Fab Standard/UE-only) in json + docs/LIZENZEN.md nachweisen, UE-only = rot markieren (Privatprojekt zulässig). Niedrige Priorität (sparsam).
