@@ -127,11 +127,12 @@ public static partial class TestRunner
         var sense = new ZombieSim.PlayerSense { Pos = pl, NoiseRadius = 30, SightRadius = 25, Valid = true };
         int[] ns = { 100, 150, 200, 300, 400 };
         var rows = new List<string>();
-        double avg150 = 0, p99150 = 0, before150 = 0; long alloc = 0;
-        foreach (bool rest in new[] { false, true })
+        double avg150 = 0, p99150 = 0, before150 = 0, full150 = 0; long alloc = 0;
+        foreach (int mode in new[] { 0, 1, 2 })   // 0 vorher, 1 Ruhemodus, 2 Ruhemodus + vereinfachte Horden-KI
             foreach (int n in ns)
             {
-                var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8));
+                bool rest = mode >= 1;
+                var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8)) { BloodSimple = mode == 2 };
                 var rnd = new Random(n);
                 var r = new Rng((ulong)n);
                 while (sim.Active < 1500)
@@ -154,11 +155,52 @@ public static partial class TestRunner
                 long al = GC.GetAllocatedBytesForCurrentThread() - a0;   // Messliste ist vorab angelegt
                 times.Sort();
                 double avg = times.Average(), p99 = times[(int)(times.Count * 0.99)];
-                rows.Add(string.Format(De, "{0} {1}: Ø {2:0.000}/p99 {3:0.000} ms, nah {4}", rest ? "Ruhe" : "vorher", n, avg, p99, sim.CountNear));
-                if (n == 150) { if (rest) { avg150 = avg; p99150 = p99; alloc = al; } else before150 = avg; }
+                rows.Add(string.Format(De, "{0} {1}: Ø {2:0.000}/p99 {3:0.000} ms, nah {4}", mode == 0 ? "vorher" : mode == 1 ? "Ruhe" : "einfach", n, avg, p99, sim.CountNear));
+                if (n == 150) { if (mode == 2) { avg150 = avg; p99150 = p99; alloc = al; } else if (mode == 1) full150 = avg; else before150 = avg; }
             }
         // L8-Budget KI (LEISTUNG.md): Ø 1,2 ms, p99 1,8 ms bei 150 Hordenzombies (Vorschlag Obergrenze); Ruhe muss günstiger sein als vorher
-        Check("Blutmond 10g Leistung: 150 Hordenzombies + 1.500 ruhende Ortszombies im KI-Budget, Staffel 100–400", avg150 <= 1.2 && p99150 <= 1.8 && avg150 < before150,
-            string.Format(De, "150: Ø {0:0.000} ms, p99 {1:0.000} ms (vorher Ø {2:0.000}); Belegung {3} B in 300 Takten · ", avg150, p99150, before150, alloc) + string.Join(" · ", rows));
+        Check("Blutmond 10g Leistung: 150 Hordenzombies + 1.500 ruhende Ortszombies im KI-Budget, Staffel 100–400", avg150 <= 1.2 && p99150 <= 1.8 && avg150 < before150 && alloc == 0,
+            string.Format(De, "150 (Ruhe + einfache Horden-KI): Ø {0:0.000} ms, p99 {1:0.000} ms (nur Ruhe Ø {4:0.000}, vorher Ø {2:0.000}); Belegung {3} B in 300 Takten · ", avg150, p99150, before150, alloc, full150) + string.Join(" · ", rows));
+    }
+
+    /// <summary>Lord 8.12.: vereinfachte Horden-KI darf das Verhalten nicht sichtbar ändern: gleiche Ankunft am Spieler, Angriffe, kein Durchlaufen von Hindernissen.</summary>
+    private static void BloodSimpleBehaviour()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var city = w.Settlements.First(x => x.Type == SettlementType.City);
+        var pl = new Vector3(city.Pos.X, w.Height(city.Pos.X, city.Pos.Y), city.Pos.Y);
+        var sense = new ZombieSim.PlayerSense { Pos = pl, NoiseRadius = 30, SightRadius = 25, Valid = true };
+        var res = new (double meanArrive, int arrived, int attacks, int inside, int fast)[2];
+        for (int mode = 0; mode < 2; mode++)
+        {
+            var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8)) { BloodSimple = mode == 1 };
+            var rnd = new Random(21); var r = new Rng(21);
+            var ids = new List<int>();
+            while (ids.Count < 80)
+            {
+                float a = r.Range(0, MathF.Tau), d = r.Range(38, 60);
+                float x = pl.X + MathF.Cos(a) * d, z = pl.Z + MathF.Sin(a) * d;
+                if (w.Obstacles.Inside(x, z, 0.5f)) continue;
+                int i = sim.Spawn(x, z, rnd, ZState.Chase); sim.BloodMark[i] = 1; ids.Add(i);
+            }
+            var arrive = new double[ZombieSim.Capacity]; int attacks = 0, inside = 0;
+            for (int t = 0; t < 60 * 40; t++)
+            {
+                sim.Update(1f / 60f, sense, rnd);
+                attacks += sim.Attacks.Count;
+                foreach (int i in ids)
+                {
+                    if (arrive[i] == 0 && new Vector2(sim.X[i] - pl.X, sim.Z[i] - pl.Z).Length() < 3f) arrive[i] = t / 60.0;
+                    if (sim.House[i] < 0 && w.Obstacles.Inside(sim.X[i], sim.Z[i], -0.15f)) inside++;
+                }
+            }
+            var got = ids.Where(i => arrive[i] > 0).ToList();
+            res[mode] = (got.Count > 0 ? got.Average(i => arrive[i]) : 999, got.Count, attacks, inside, sim.BloodFastSteps);
+        }
+        var (a0, n0, k0, in0, _) = res[0]; var (a1, n1, k1, in1, f1) = res[1];
+        bool ok = n1 >= n0 - 2 && Math.Abs(a1 - a0) <= Math.Max(1.0, a0 * 0.1) && k1 >= k0 * 0.8 && in1 <= in0 + 20 && f1 > 0;
+        Check("Blutmond: vereinfachte Horden-KI verhält sich wie die volle (Ankunft, Angriffe, Hindernisse)", ok,
+            string.Format(De, "voll: {0} von 80 angekommen nach Ø {1:0.0} s, {2} Angriffe, in Hindernis {3}; einfach: {4} nach Ø {5:0.0} s, {6} Angriffe, in Hindernis {7}, vereinfachte Takte {8}",
+                n0, a0, k0, in0, n1, a1, k1, in1, f1));
     }
 }
