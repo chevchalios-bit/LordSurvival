@@ -176,14 +176,16 @@ void fragment() {
 	if (tapete > 0.0 && wall) {
 		// Tapete (Musterhaus 8.12., Zielbilder Z44/S13–S18): Muster je Raum über eine Zelle 5 m, ein Stück in den Raum
 		// hinein abgetastet (beide Seiten einer Zwischenwand dürfen verschieden sein). Bahnen 0,53 m mit Stoß, Rapport versetzt.
-		vec2 raum = floor((wpos.xz + n.xz * 0.6) / 5.0);
-		vec2 hr = hash2(raum + floor(wpos.y / 3.0) * 7.0 + 91.0);
+		// POI 8.12.: keine Höhenstufe mehr (Geschossfuß liegt nicht bei y = 0, Muster sprang innerhalb einer Wand) und grobe
+		// 16-m-Zelle, damit eine Wandfläche fast immer ein Muster hat. Echte Wahl je Raum kommt mit CUSTOM0.g (Belag je Fläche).
+		vec2 raum = floor((wpos.xz + n.xz * 0.6 + 7.3) / 16.0);
+		vec2 hr = hash2(raum + 91.0);
 		int art = int(hr.x * 4.0);
 		float u = fp.x, v = fp.y;
 		float bahn = floor(u / 0.53);
 		float vb = v + hash2(vec2(bahn, 5.0)).x * 0.04;            // Bahnen leicht verschoben geklebt
 		vec3 grund_t[4] = vec3[](vec3(0.30, 0.24, 0.15), vec3(0.17, 0.20, 0.15), vec3(0.28, 0.20, 0.16), vec3(0.20, 0.21, 0.24));   // linear, gedeckt (Altbau 60er–80er)
-		vec3 druck_t[4] = vec3[](vec3(0.14, 0.10, 0.06), vec3(0.08, 0.11, 0.07), vec3(0.40, 0.31, 0.24), vec3(0.09, 0.10, 0.14));
+		vec3 druck_t[4] = vec3[](vec3(0.14, 0.10, 0.06), vec3(0.08, 0.11, 0.07), vec3(0.34, 0.26, 0.20), vec3(0.09, 0.10, 0.14));   // Damast nur wenig heller
 		vec3 grund = grund_t[art], druck = druck_t[art];
 		float m = 0.0;
 		float fw = max(length(fwidth(fp)), 1e-4);
@@ -200,15 +202,17 @@ void fragment() {
 			float punkt = 1.0 - smoothstep(0.07, 0.1 + fw * 8.0, length(c * vec2(0.16, 0.2)) * 2.5);
 			m = max(linie * 0.6, punkt);
 		} else if (art == 2) {
-			// Medaillon (Damast-ähnlich): versetzte Ellipsen mit Ring, Rapport 0,26 × 0,34 m
-			vec2 q = vec2(u / 0.26, vb / 0.34);
+			// Damast (Bild-QS: keine harten Kreis-Icons): weiche, längliche Ornamente nur wenig heller als der Grund (Glanzdruck),
+			// je Rapport leicht versetzt und ungleich gedruckt
+			// POI 8.12.: kleiner (Rapport 0,13 × 0,18 m statt 0,26 × 0,36)
+			vec2 q = vec2(u / 0.13, vb / 0.18);
 			q.x += 0.5 * mod(floor(q.y), 2.0);
-			vec2 c = (fract(q) - 0.5) * vec2(0.26, 0.34);
-			float r = length(c * vec2(1.0, 0.75));
-			float ring = 1.0 - smoothstep(0.004, 0.009 + fw, abs(r - 0.075));
-			float kern = 1.0 - smoothstep(0.03, 0.036 + fw, length(c * vec2(1.6, 0.9)));
-			float blatt = (1.0 - smoothstep(0.004, 0.01 + fw, abs(abs(c.x) - 0.6 * abs(c.y) - 0.02))) * step(r, 0.07);
-			m = max(max(ring, kern), blatt * 0.8);
+			vec2 id = floor(q);
+			vec2 c = (fract(q) - 0.5 + (hash2(id + 3.0) - 0.5) * 0.03) * vec2(0.26, 0.36);
+			float tropfen = length(c * vec2(1.0, 0.55) + vec2(0.0, 0.012 * sign(c.y))) ;
+			float orn = 1.0 - smoothstep(0.045, 0.07 + fw, tropfen);
+			float ranke = (1.0 - smoothstep(0.003, 0.012 + fw, abs(abs(c.x) - 0.05 - 0.04 * sin(c.y * 30.0)))) * step(abs(c.y), 0.16);
+			m = max(orn * 0.55, ranke * 0.4) * (0.75 + 0.5 * vnoise(fp * 9.0));
 		} else {
 			// Raufaser/uni: nur Körnung
 			m = 0.0;
@@ -221,12 +225,20 @@ void fragment() {
 		// Alterung: verblasst/vergilbt, von oben Wasserflecken mit braunem Rand, Bahnstöße dunkel und leicht offen
 		float alter = 0.5 + 0.5 * vnoise(fp * 0.4 + 3.0);
 		tp = mix(tp, vec3(dot(tp, vec3(0.3, 0.59, 0.11))) * vec3(1.08, 1.0, 0.82), 0.35 * alter);
-		float wf = vnoise(vec2(u * 0.6, v * 0.45) + 17.0) * 0.7 + vnoise(fp * 2.3) * 0.3;
+		// Wasserflecken laufen von der Decke herab (Geschosskante alle 3 m): nur an einzelnen Stellen der Wand, unterschiedlich
+		// lang, unterer Rand ausgefranst (Bild-QS: keine freien Kleckse/„Propeller“)
 		float oben = smoothstep(0.2, 0.9, fract(v / 3.0));
-		float fleck = smoothstep(0.70, 0.78, wf + oben * 0.12);
-		float fleck_rand = fleck * (1.0 - smoothstep(0.78, 0.81, wf + oben * 0.12));
-		tp = mix(tp, tp * vec3(0.82, 0.74, 0.58), fleck * 0.6);
-		tp *= 1.0 - 0.35 * fleck_rand;
+		float quelle = smoothstep(0.55, 0.75, vnoise(vec2(u * 0.9, floor(v / 3.0) * 3.1) + 17.0));
+		float lang = (0.25 + 0.6 * vnoise(vec2(u * 2.2, 4.0))) * quelle;
+		float wf = fract(v / 3.0) - (1.0 - lang) + (vnoise(fp * vec2(3.0, 5.0)) - 0.5) * 0.12 + (vnoise(fp * 13.0) - 0.5) * 0.03;
+		float fleck = smoothstep(0.0, 0.015, wf) * step(0.01, quelle);
+		float fleck_rand = fleck * (1.0 - smoothstep(0.015, 0.045, wf));
+		// Wasserflecken braun-gelb (Bild-QS: grau wirkte wie Schattenwurf), Rand als dunklere Ablagerungslinie
+		float lum = dot(tp, vec3(0.3, 0.59, 0.11));
+		// innen zur Decke hin stärker, unten nur Rand; zweiter, schwächerer Wasserrand weiter oben (Trocknen in Schüben)
+		float ring2 = 1.0 - smoothstep(0.004, 0.02, abs(wf - 0.07 - 0.03 * vnoise(fp * 4.0)));
+		tp = mix(tp, vec3(lum) * vec3(1.12, 0.93, 0.62) + vec3(0.012, 0.008, 0.0), fleck * (0.25 + 0.4 * smoothstep(0.0, 0.35, wf)));
+		tp = mix(tp, vec3(lum) * vec3(0.78, 0.58, 0.34), max(fleck_rand * 0.65, ring2 * fleck * 0.35));
 		float st = min(fract(u / 0.53), 1.0 - fract(u / 0.53)) * 0.53;
 		float stoss = 1.0 - smoothstep(0.0006, 0.0018 + fw, st);
 		tp *= 1.0 - 0.3 * stoss;
