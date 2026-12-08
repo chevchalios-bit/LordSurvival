@@ -129,7 +129,32 @@ public partial class SpielVorschau : Node3D
                     int id = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)bm, C = new Vector3(x - bw / 2f + 0.5f, y + 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
                     st.Pieces[id].Hp = 1000f * hp;
                 }
-                _inhalt.AddChild(st.Instantiate());
+                // --dach <bmat>: Pultdach aus Schrägen über der Wand (3 Reihen, 45°, Neigung zur Kamera +z, 1 m Überstand), für Dachmaterialien
+                if (_a.TryGetValue("dach", out var dl) && Enum.TryParse<BMat>(dl[^1], true, out var dm))
+                    for (int x = 0; x < bw; x++) for (int k = 0; k < 3; k++)
+                        st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Schraege, Rot4 = 2, Mat = Mat.Wood, Block = (sbyte)dm, C = new Vector3(x - bw / 2f + 0.5f, bh + k + 0.5f, 1.5f - k), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
+                var wn = st.Instantiate();
+                _inhalt.AddChild(wn);
+                // Liste P (Leistung): Dreiecke und Flächen der Wand ausgeben, damit die Kosten je Stufe belegbar sind.
+                long dr = 0; int fl = 0, mi2 = 0;
+                void Zaehl(Node n)
+                {
+                    if (n is MeshInstance3D m && m.Mesh != null)
+                    {
+                        mi2++;
+                        for (int s = 0; s < m.Mesh.GetSurfaceCount(); s++)
+                        {
+                            fl++;
+                            var ar = m.Mesh.SurfaceGetArrays(s);
+                            var idx = ar[(int)Mesh.ArrayType.Index];
+                            dr += idx.VariantType != Variant.Type.Nil ? ((int[])idx).Length / 3
+                                : ((Vector3[])ar[(int)Mesh.ArrayType.Vertex]).Length / 3;
+                        }
+                    }
+                    foreach (var c in n.GetChildren()) Zaehl(c);
+                }
+                Zaehl(wn);
+                GD.Print($"[Leistung] Wand {mname} {bw}x{bh} stufen={_a.ContainsKey("stufen")}: {dr} Dreiecke, {fl} Flächen, {mi2} Netzknoten");
             }
 
         // Innenraum aus Spielblöcken (--raum beton): 6 × 5 m, 3 m hoch, Tür und Fenster in der Südwand (+z), Kamera innen.

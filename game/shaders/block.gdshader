@@ -42,6 +42,8 @@ uniform float metall = 0.0;                // Scans ohne Metallkarte: Metallante
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
 uniform float tapete = 0.0;                // > 0: Tapete auf dem Putz-Scan (Muster je Raum, verblasst, Flecken, abgelöste Bahnen)
 uniform float glanz = 1.0;                 // Faktor auf die Rauheit (< 1 = lasiert/lackiert)
+uniform float stuelp = 0.0;                // > 0: gestrichene Stülpschalung an Wänden (Brett 0,18 m, Farbe je Haus, abblätternd auf graues Holz)
+uniform float schindel = 0.0;              // > 0: Bitumenschindeln (Reihen waagerecht über die Dachneigung, Lappen versetzt, Moos)
 
 #include "res://shaders/schaden.gdshaderinc"
 
@@ -240,8 +242,8 @@ void fragment() {
 		tp = mix(tp, vec3(lum) * vec3(1.12, 0.93, 0.62) + vec3(0.012, 0.008, 0.0), fleck * (0.25 + 0.4 * smoothstep(0.0, 0.35, wf)));
 		tp = mix(tp, vec3(lum) * vec3(0.78, 0.58, 0.34), max(fleck_rand * 0.65, ring2 * fleck * 0.35));
 		float st = min(fract(u / 0.53), 1.0 - fract(u / 0.53)) * 0.53;
-		float stoss = 1.0 - smoothstep(0.0006, 0.0018 + fw, st);
-		tp *= 1.0 - 0.3 * stoss;
+		float stoss = 1.0 - smoothstep(0.0012, 0.0035 + fw, st);
+		tp *= 1.0 - 0.35 * stoss;
 		// abgelöste Stellen: an Stößen und unter Wasserflecken, darunter der Putz (Scan), Kante hell (Papierrand)
 		float los = vnoise(fp * vec2(4.0, 3.0) + bahn * 3.7) * 0.7 + vnoise(fp * 11.0) * 0.3;   // isotrop: Fetzen statt Längsrisse
 		float naht = (1.0 - smoothstep(0.0, 0.05, st)) * step(0.6, hash2(vec2(bahn, floor(v / 0.8))).x);   // nur einzelne Stöße lösen sich
@@ -252,6 +254,90 @@ void fragment() {
 		col = mix(col, tp * 1.25, kante * 0.7);
 		orm.g = mix(0.72, orm.g, ab);                                // Papier matt, Putz wie Scan
 		nw = normalize(mix(nw, n, 0.8 * (1.0 - ab)));               // Papier glatt, Putzrelief nur in den Fehlstellen
+	}
+	if (stuelp > 0.0 && wall) {
+		// Stülpschalung (POI Musterhaus 8.12., 7-Days-Vorbild ref_02/ref_06, Zielbild Z5/Z38): waagerechte, überlappende Bretter 0,18 m,
+		// jedes unten dicker (Fläche leicht nach unten gekippt), Schattenkante unter der Überlappung, Stöße alle 2,4–4,8 m versetzt.
+		// Farbe je Haus (16-m-Zelle) verblasst, blättert in Fetzen ab, darunter graues, längs gemasertes Holz.
+		float u = fp.x, v = fp.y;
+		float hb = 0.18;
+		float reihe = floor(v / hb), t = fract(v / hb);
+		float fw = max(length(fwidth(fp)), 1e-4);
+		vec2 hh = hash2(floor((wpos.xz + n.xz * -0.6 + 7.3) / 16.0) + 37.0);
+		vec3 farb_t[4] = vec3[](vec3(0.30, 0.36, 0.30), vec3(0.36, 0.44, 0.50), vec3(0.48, 0.48, 0.45), vec3(0.50, 0.42, 0.26));   // graugrün, blassblau, weiß, ocker (linear, verblasst)
+		vec3 lack = farb_t[int(hh.x * 4.0)];
+		float stl = 2.4 + 2.4 * hash2(vec2(reihe, 3.0)).x;
+		float sx = u + hash2(vec2(reihe, 9.0)).y * stl;
+		float brett = floor(sx / stl);
+		float st = min(fract(sx / stl), 1.0 - fract(sx / stl)) * stl;
+		vec2 hbr = hash2(vec2(brett, reihe) + 13.0);
+		// Holz darunter: grau, Maserung längs
+		float mas = vnoise(vec2(sx * 1.3, v * 60.0 + hbr.x * 9.0)) * 0.6 + vnoise(vec2(sx * 6.0, v * 140.0)) * 0.4;
+		vec3 holz = vec3(0.19, 0.18, 0.16) * (0.65 + 0.7 * mas) * (0.85 + 0.3 * hbr.y);   // silbergrau verwittert
+		// Lack: ausgebleicht nach oben/Sonne, je Brett leicht anders, kreidig
+		vec3 lk = lack * (0.9 + 0.15 * hbr.x) * (0.92 + 0.1 * vnoise(fp * vec2(0.8, 3.0)));
+		lk = mix(lk, vec3(dot(lk, vec3(0.33))) * 1.08, 0.25 * vnoise(fp * 0.5 + 5.0));
+		// Abblättern: Fetzen längs der Bretter, an Unterkanten und Stößen mehr; Rand der Fehlstelle hell (aufgestellte Farbe)
+		float bl = vnoise(vec2(sx * 1.6, v * 14.0) + hbr * 7.0) * 0.5 + vnoise(fp * vec2(7.0, 30.0)) * 0.3 + vnoise(fp * vec2(25.0, 70.0)) * 0.2;   // Fetzen längs der Bretter
+		float rand_n = (1.0 - smoothstep(0.0, 0.25, t)) * 0.12 + (1.0 - smoothstep(0.0, 0.12, st)) * 0.15;
+		float flaeche = vnoise(fp * vec2(0.35, 0.6) + hh * 13.0);           // großflächig: manche Wandteile stark verwittert
+		float ab_w = bl + rand_n + (flaeche - 0.5) * 0.5;
+		float ab = smoothstep(0.72, 0.735, ab_w) * stuelp;
+		float kante = ab * (1.0 - smoothstep(0.735, 0.76, ab_w));
+		col = mix(lk, holz, ab);
+		col = mix(col, lk * 1.15, kante * 0.6);
+		// Schattenkante: direkt unter jeder Überlappung (oberes Ende des Bretts) dunkel, Fuge selbst sehr dunkel
+		float ueber = smoothstep(0.80, 1.0, t);
+		col *= 1.0 - 0.45 * ueber * ueber;
+		float fuge = 1.0 - smoothstep(0.0, 0.004 + fw * 1.5, (1.0 - t) * hb);
+		col *= 1.0 - 0.6 * fuge;
+		col *= 1.0 - 0.5 * (1.0 - smoothstep(0.001, 0.004 + fw, st));
+		// Brett unten dicker: Fläche nach unten gekippt, Unterkante stumpf
+		vec3 up = vec3(0.0, 1.0, 0.0);
+		nw = normalize(n - up * 0.10 + up * 0.6 * (1.0 - smoothstep(0.0, 0.08, t)) * 0.3);
+		orm.g = mix(0.62, 0.85, ab);
+		orm.r = 1.0 - 0.3 * ueber;                                          // Scan-AO (senkrechte Bretter) nicht durchscheinen lassen
+		float ferne = smoothstep(0.006, 0.02, fw);                          // fern: keine Fugenlinien flimmern lassen
+		col = mix(col, mix(lk, holz, 0.25) * 0.85, ferne * 0.7);
+	}
+	if (schindel > 0.0 && n.y > 0.15) {
+		// Bitumenschindeln (POI Musterhaus 8.12., ref_02/ref_06, Zielbild Z7 Moosdächer): Reihen waagerecht (gleiche Höhe), Reihenabstand
+		// 0,14 m längs der Neigung, Lappen 0,33 m, je Reihe halb versetzt, Schlitze dunkel, untere Lappenkante als Stufe mit Schatten.
+		vec2 dn = length(n.xz) > 0.05 ? normalize(n.xz) : vec2(0.0, 1.0);
+		float sn = max(length(n.xz), 0.25);
+		float lv = wpos.y / sn - dot(wpos.xz, dn) * (length(n.xz) > 0.05 ? 0.0 : 1.0);   // Weg längs der Neigung (flach: z)
+		float la = dot(wpos.xz, vec2(-dn.y, dn.x));
+		float rh = 0.14;
+		float r = floor(lv / rh), t = fract(lv / rh);                       // t = 0 Unterkante der Reihe
+		float ux = la / 0.33 + 0.5 * mod(r, 2.0) + hash2(vec2(r, 1.0)).x * 0.15;
+		float lp = floor(ux), lu = fract(ux);
+		float fw = max(fwidth(lv) + fwidth(la), 1e-4);
+		vec2 hl = hash2(vec2(lp, r) + 51.0);
+		float korn = vnoise(vec2(la, lv) * 90.0) * 0.6 + vnoise(vec2(la, lv) * 23.0) * 0.4;
+		vec3 sch = vec3(0.030, 0.031, 0.032) * (0.8 + 0.45 * hl.x) * (0.85 + 0.3 * korn);
+		sch = mix(sch, vec3(0.045, 0.040, 0.034), step(0.85, hl.y));      // einzelne ersetzte/ausgebleichte Lappen
+		float schlitz = 1.0 - smoothstep(0.0, 0.006 + fw * 0.33, min(lu, 1.0 - lu) * 0.33) ;
+		schlitz *= step(t, 0.55);                                           // Schlitz nur im sichtbaren unteren Teil
+		float unter = smoothstep(0.0, 0.05, t) * (1.0 - smoothstep(0.05, 0.25, t));   // Lappenkante fängt Licht
+		float oberkante = smoothstep(0.75, 1.0, t);                         // Schatten der nächsten Reihe
+		float kante_u = 1.0 - smoothstep(0.0, 0.006 + fw, t * rh);           // Unterkante der Lappen: dunkle Stufe
+		sch *= 1.0 - 0.6 * schlitz;
+		sch *= 1.0 - 0.5 * oberkante * oberkante;
+		sch *= 1.0 + 0.35 * unter;                                          // Kante fängt Licht
+		sch *= 1.0 - 0.7 * kante_u;
+		// Moos: in Polstern, an Schlitzen und Unterkanten, auf der kühlen Seite mehr; Flechten als helle Punkte
+		float ms = vnoise(vec2(la, lv) * 0.9 + 3.0) * 0.55 + vnoise(vec2(la, lv) * 4.0) * 0.3 + vnoise(vec2(la, lv) * 15.0) * 0.15;
+		float moos = smoothstep(0.60, 0.78, ms + schlitz * 0.12 + (1.0 - t) * 0.06 - dn.y * 0.05) * schindel;
+		vec3 mfarbe = mix(vec3(0.030, 0.042, 0.012), vec3(0.070, 0.072, 0.030), vnoise(vec2(la, lv) * 7.0));   // gedeckt, nicht neon
+		float flechte = step(0.93, vnoise(vec2(la, lv) * 38.0)) * 0.35;
+		col = mix(sch, vec3(0.12, 0.12, 0.10), flechte * (1.0 - moos));
+		col = mix(col, mfarbe * (0.8 + 0.4 * korn), moos);
+		vec3 hang = normalize(vec3(dn.x, 0.0, dn.y));
+		nw = normalize(n + hang * (0.12 * (1.0 - t)) );                    // Lappen liegt schräg: unten dicker
+		orm.g = mix(0.78, 0.95, moos);
+		orm.r = 1.0;
+		float ferne = smoothstep(0.006, 0.02, fw);
+		col = mix(col, mix(vec3(0.032), mfarbe, moos) , ferne * 0.6);
 	}
 	if (wall && schmutz > 0.0) {
 		float along = abs(n.x) > abs(n.z) ? wpos.z : wpos.x;

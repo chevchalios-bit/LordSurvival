@@ -15,6 +15,12 @@ float vn(vec2 p) {
 	return mix(mix(h2(i).x, h2(i + vec2(1, 0)).x, f.x), mix(h2(i + vec2(0, 1)).x, h2(i + vec2(1, 1)).x, f.x), f.y);
 }
 
+// Abstand (m) zum nächsten Trieb: Triebe alle 0,35 m, leicht gewunden (gleiche Formel wie die sichtbaren Ranken)
+float trieb_abstand(vec2 p) {
+	float x = p.x + sin(p.y * 2.3 + floor(p.x / 0.35) * 2.0) * 0.07 + (vn(vec2(p.y * 1.5, floor(p.x / 0.35))) - 0.5) * 0.12;
+	return abs(fract(x / 0.35) - 0.5) * 0.35;
+}
+
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	float t = TIME * 1.3 + wpos.x * 0.7 + wpos.z * 0.5;
@@ -37,7 +43,11 @@ void fragment() {
 		for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
 			vec2 c = c0 + vec2(float(i), float(j));
 			vec2 h = h2(c + float(k) * 17.0);
-			if (h.x > deck * (1.0 + 0.25 * float(k))) continue;
+			// Bild-QS R2: keine frei schwebenden Blätter. Wo der Bewuchs licht wird (oben, Ränder), nur noch Blätter am Trieb.
+			vec2 pc = (c + 0.5 - float(k) * vec2(0.37, 0.53)) * 0.055;
+			float lose = 1.0 - smoothstep(0.15, 0.4, deck);
+			float am_trieb = 1.0 - smoothstep(0.03, 0.07, trieb_abstand(pc));
+			if (h.x > deck * (1.0 + 0.25 * float(k)) * mix(1.0, am_trieb * 1.6, lose)) continue;
 			vec2 f = q - c - 0.5 - (h2(c + 5.0) - 0.5) * 0.7;
 			float w = (h.y - 0.5) * 2.2 + 3.14159;               // Spitze überwiegend nach unten
 			vec2 r = mat2(vec2(cos(w), sin(w)), vec2(-sin(w), cos(w))) * f;
@@ -64,8 +74,7 @@ void fragment() {
 		}
 	}
 	// Ranken: dünne, leicht gewundene Stängel von unten
-	float x = p.x + sin(p.y * 2.3 + floor(p.x / 0.35) * 2.0) * 0.07 + (vn(vec2(p.y * 1.5, floor(p.x / 0.35))) - 0.5) * 0.12;
-	float ranke = (1.0 - smoothstep(0.004, 0.008, abs(fract(x / 0.35) - 0.5) * 0.35)) * form;
+	float ranke = (1.0 - smoothstep(0.004, 0.008, trieb_abstand(p))) * step(0.05, form);
 	if (a < 0.5 && ranke > 0.5) { a = 1.0; farbe = vec3(0.06, 0.045, 0.03); }
 	if (a < 0.5) discard;
 	ALBEDO = farbe;
