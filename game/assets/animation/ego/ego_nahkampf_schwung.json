@@ -2577,23 +2577,23 @@
     15.83,
     18.31,
     20.86,
-    8.52,
-    6.12,
-    3.69,
-    1.23,
-    0.25,
-    0.69,
-    1.05,
-    1.34,
-    1.54,
-    1.65,
-    1.69,
-    1.65,
-    1.53,
-    1.33,
-    1.05,
-    0.69,
-    0.25
+    0.85,
+    0.61,
+    0.36,
+    0.12,
+    0.05,
+    0.14,
+    0.21,
+    0.26,
+    0.3,
+    0.33,
+    0.34,
+    0.33,
+    0.31,
+    0.26,
+    0.21,
+    0.14,
+    0.05
    ],
    "raum": "Kameraraum Godot (x rechts, y oben, -z vorn), Meter, Ursprung Auge; achse/mitte = Stielrahmen rechte Hand; spitze = 0,35 m längs Stiel über der rechten Hand",
    "bahn": [
@@ -3912,513 +3912,513 @@
     {
      "mitte": [
       0.1,
-      -0.27629,
-      -0.41722
+      -0.20764,
+      -0.42025
      ],
      "achse": [
       -0.25,
-      0.31968,
-      -0.91395
+      0.4828,
+      -0.83929
      ],
      "spitze": [
       0.0125,
-      -0.16441,
-      -0.73711
+      -0.03866,
+      -0.714
      ],
      "handgelenk": [
       0.04361,
-      -0.21074,
-      -0.39223
+      -0.14782,
+      -0.38359
      ],
      "mitte_l": [
       0.1475,
-      -0.33703,
-      -0.24357
+      -0.29937,
+      -0.26078
      ],
      "handgelenk_l": [
       0.0582,
-      -0.34498,
-      -0.23528
+      -0.30871,
+      -0.25409
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.33009,
-      -0.40814
+      -0.2131,
+      -0.42035
      ],
      "achse": [
       -0.25,
-      0.18211,
-      -0.95097
+      0.47039,
+      -0.84631
      ],
      "spitze": [
       0.0125,
-      -0.26635,
-      -0.74098
+      -0.04846,
+      -0.71656
      ],
      "handgelenk": [
       0.04361,
-      -0.26158,
-      -0.39303
+      -0.15275,
+      -0.38458
      ],
      "mitte_l": [
       0.1475,
-      -0.36469,
-      -0.22746
+      -0.30247,
+      -0.25955
      ],
      "handgelenk_l": [
       0.0582,
-      -0.37134,
-      -0.21808
+      -0.31171,
+      -0.25273
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.36178,
-      -0.39989
+      -0.21637,
+      -0.42039
      ],
      "achse": [
       -0.25,
-      0.09748,
-      -0.96333
+      0.46289,
+      -0.85043
      ],
      "spitze": [
       0.0125,
-      -0.32766,
-      -0.73706
+      -0.05436,
+      -0.71804
      ],
      "handgelenk": [
       0.04361,
-      -0.2922,
-      -0.39089
+      -0.15571,
+      -0.38515
      ],
      "mitte_l": [
       0.1475,
-      -0.3803,
-      -0.21686
+      -0.30432,
+      -0.2588
      ],
      "handgelenk_l": [
       0.0582,
-      -0.38609,
-      -0.20694
+      -0.3135,
+      -0.2519
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.37222,
-      -0.39669
+      -0.21746,
+      -0.42039
      ],
      "achse": [
       -0.25,
-      0.06907,
-      -0.96578
+      0.46039,
+      -0.85179
      ],
      "spitze": [
       0.0125,
-      -0.34804,
-      -0.73471
+      -0.05633,
+      -0.71852
      ],
      "handgelenk": [
       0.04361,
-      -0.3024,
-      -0.38974
+      -0.15669,
+      -0.38533
      ],
      "mitte_l": [
       0.1475,
-      -0.38534,
-      -0.21319
+      -0.30494,
+      -0.25855
      ],
      "handgelenk_l": [
       0.0582,
-      -0.39084,
-      -0.2031
+      -0.3141,
+      -0.25162
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.37011,
-      -0.39735
+      -0.2179,
+      -0.4204
      ],
      "achse": [
       -0.25,
-      0.07482,
-      -0.96535
+      0.45937,
+      -0.85234
      ],
      "spitze": [
       0.0125,
-      -0.34393,
-      -0.73523
+      -0.05712,
+      -0.71871
      ],
      "handgelenk": [
       0.04361,
-      -0.30034,
-      -0.38999
+      -0.15709,
+      -0.38541
      ],
      "mitte_l": [
       0.1475,
-      -0.38433,
-      -0.21394
+      -0.30518,
+      -0.25845
      ],
      "handgelenk_l": [
       0.0582,
-      -0.38988,
-      -0.20388
+      -0.31434,
+      -0.25151
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.36424,
-      -0.39916
+      -0.21913,
+      -0.4204
      ],
      "achse": [
       -0.25,
-      0.09081,
-      -0.96398
+      0.45655,
+      -0.85385
      ],
      "spitze": [
       0.0125,
-      -0.33246,
-      -0.73655
+      -0.05934,
+      -0.71925
      ],
      "handgelenk": [
       0.04361,
-      -0.2946,
-      -0.39064
+      -0.15821,
+      -0.38561
      ],
      "mitte_l": [
       0.1475,
-      -0.3815,
-      -0.216
+      -0.30588,
+      -0.25817
      ],
      "handgelenk_l": [
       0.0582,
-      -0.38722,
-      -0.20604
+      -0.315,
+      -0.25119
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.35525,
-      -0.40177
+      -0.221,
+      -0.4204
      ],
      "achse": [
       -0.25,
-      0.11512,
-      -0.96138
+      0.45223,
+      -0.85615
      ],
      "spitze": [
       0.0125,
-      -0.31496,
-      -0.73826
+      -0.06272,
+      -0.72005
      ],
      "handgelenk": [
       0.04361,
-      -0.28585,
-      -0.3915
+      -0.1599,
+      -0.38592
      ],
      "mitte_l": [
       0.1475,
-      -0.37713,
-      -0.21911
+      -0.30693,
+      -0.25773
      ],
      "handgelenk_l": [
       0.0582,
-      -0.3831,
-      -0.2093
+      -0.31602,
+      -0.25071
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.34379,
-      -0.40485
+      -0.22338,
+      -0.42039
      ],
      "achse": [
       -0.25,
-      0.14583,
-      -0.9572
+      0.44674,
+      -0.85903
      ],
      "spitze": [
       0.0125,
-      -0.29275,
-      -0.73987
+      -0.06702,
+      -0.72105
      ],
      "handgelenk": [
       0.04361,
-      -0.27476,
-      -0.39235
+      -0.16206,
+      -0.3863
      ],
      "mitte_l": [
       0.1475,
-      -0.3715,
-      -0.22298
+      -0.30826,
+      -0.25717
      ],
      "handgelenk_l": [
       0.0582,
-      -0.37778,
-      -0.21336
+      -0.31731,
+      -0.25009
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.33052,
-      -0.40804
+      -0.22611,
+      -0.42036
      ],
      "achse": [
       -0.25,
-      0.18099,
-      -0.95118
+      0.44039,
+      -0.8623
      ],
      "spitze": [
       0.0125,
-      -0.26717,
-      -0.74096
+      -0.07197,
+      -0.72217
      ],
      "handgelenk": [
       0.04361,
-      -0.26199,
-      -0.39302
+      -0.16454,
+      -0.38673
      ],
      "mitte_l": [
       0.1475,
-      -0.36491,
-      -0.22732
+      -0.30978,
+      -0.25653
      ],
      "handgelenk_l": [
       0.0582,
-      -0.37154,
-      -0.21794
+      -0.31878,
+      -0.24938
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.31611,
-      -0.41108
+      -0.22905,
+      -0.42032
      ],
      "achse": [
       -0.25,
-      0.21863,
-      -0.94324
+      0.43353,
+      -0.86577
      ],
      "spitze": [
       0.0125,
-      -0.23959,
-      -0.74122
+      -0.07732,
+      -0.72334
      ],
      "handgelenk": [
       0.04361,
-      -0.24823,
-      -0.39335
+      -0.16722,
+      -0.38717
      ],
      "mitte_l": [
       0.1475,
-      -0.35765,
-      -0.23187
+      -0.31142,
+      -0.25582
      ],
      "handgelenk_l": [
       0.0582,
-      -0.36465,
-      -0.22276
+      -0.32036,
+      -0.24861
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.30126,
-      -0.41376
+      -0.23207,
+      -0.42025
      ],
      "achse": [
       -0.25,
-      0.25683,
-      -0.93356
+      0.42647,
+      -0.86927
      ],
      "spitze": [
       0.0125,
-      -0.21137,
-      -0.7405
+      -0.08281,
+      -0.7245
      ],
      "handgelenk": [
       0.04361,
-      -0.23416,
-      -0.39327
+      -0.16997,
+      -0.38761
      ],
      "mitte_l": [
       0.1475,
-      -0.35006,
-      -0.23638
+      -0.3131,
+      -0.25509
      ],
      "handgelenk_l": [
       0.0582,
-      -0.35742,
-      -0.22756
+      -0.32198,
+      -0.2478
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.28669,
-      -0.41594
+      -0.23501,
+      -0.42017
      ],
      "achse": [
       -0.25,
-      0.29371,
-      -0.92262
+      0.41954,
+      -0.87263
      ],
      "spitze": [
       0.0125,
-      -0.1839,
-      -0.73885
+      -0.08817,
+      -0.72559
      ],
      "handgelenk": [
       0.04361,
-      -0.22046,
-      -0.3928
+      -0.17266,
+      -0.38803
      ],
      "mitte_l": [
       0.1475,
-      -0.3425,
-      -0.24064
+      -0.31473,
+      -0.25437
      ],
      "handgelenk_l": [
       0.0582,
-      -0.35021,
-      -0.23212
+      -0.32355,
+      -0.24702
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.27314,
-      -0.41757
+      -0.23774,
+      -0.42009
      ],
      "achse": [
       -0.25,
-      0.32749,
-      -0.91118
+      0.4131,
+      -0.8757
      ],
      "spitze": [
       0.0125,
-      -0.15852,
-      -0.73648
+      -0.09316,
+      -0.72658
      ],
      "handgelenk": [
       0.04361,
-      -0.2078,
-      -0.39201
+      -0.17515,
+      -0.3884
      ],
      "mitte_l": [
       0.1475,
-      -0.33536,
-      -0.24445
+      -0.31623,
+      -0.2537
      ],
      "handgelenk_l": [
       0.0582,
-      -0.34338,
-      -0.23622
+      -0.325,
+      -0.24628
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.26132,
-      -0.41869
+      -0.24012,
+      -0.42
      ],
      "achse": [
       -0.25,
-      0.35649,
-      -0.90023
+      0.40749,
+      -0.87832
      ],
      "spitze": [
       0.0125,
-      -0.13655,
-      -0.73377
+      -0.09749,
+      -0.72741
      ],
      "handgelenk": [
       0.04361,
-      -0.19684,
-      -0.39106
+      -0.17732,
+      -0.38871
      ],
      "mitte_l": [
       0.1475,
-      -0.32906,
-      -0.24765
+      -0.31754,
+      -0.25311
      ],
      "handgelenk_l": [
       0.0582,
-      -0.33734,
-      -0.23968
+      -0.32626,
+      -0.24563
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.25199,
-      -0.41938
+      -0.24199,
+      -0.41992
      ],
      "achse": [
       -0.25,
-      0.37911,
-      -0.89094
+      0.40305,
+      -0.88037
      ],
      "spitze": [
       0.0125,
-      -0.1193,
-      -0.73121
+      -0.10092,
+      -0.72805
      ],
      "handgelenk": [
       0.04361,
-      -0.18822,
-      -0.39012
+      -0.17903,
+      -0.38895
      ],
      "mitte_l": [
       0.1475,
-      -0.32402,
-      -0.2501
+      -0.31857,
+      -0.25265
      ],
      "handgelenk_l": [
       0.0582,
-      -0.3325,
-      -0.24234
+      -0.32725,
+      -0.24512
      ]
     },
     {
      "mitte": [
       0.1,
-      -0.24586,
-      -0.41973
+      -0.24321,
+      -0.41986
      ],
      "achse": [
       -0.25,
-      0.39382,
-      -0.88454
+      0.40013,
+      -0.8817
      ],
      "spitze": [
       0.0125,
-      -0.10802,
-      -0.72932
+      -0.10317,
+      -0.72846
      ],
      "handgelenk": [
       0.04361,
-      -0.18258,
-      -0.38942
+      -0.18016,
+      -0.3891
      ],
      "mitte_l": [
       0.1475,
-      -0.32068,
-      -0.25167
+      -0.31924,
+      -0.25234
      ],
      "handgelenk_l": [
       0.0582,
-      -0.32929,
-      -0.24406
+      -0.32789,
+      -0.24479
      ]
     },
     {
@@ -4454,7 +4454,7 @@
      ]
     }
    ],
-   "treffer_gerechnet": "Treffer Bild 40: Griff rechts (0,10, -0,20, -0,42) vom Auge, Axtkopf 0,40 m vor dem Griff auf der Blicklinie. Rechte Handfläche in Schlagrichtung, Handrücken zur Kamera; linke Hand 0,19 m tiefer. Ausgelegt für vm_versatz [0,0,0], vm_kurve [[0,0,0]], clip_unterarm 0, clip_griff_r 0.",
+   "treffer_gerechnet": "Treffer Bild 40: Griff rechts (0,10, -0,20, -0,42) vom Auge, Axtkopf 0,40 m vor dem Griff auf der Blicklinie. Rechte Handfläche in Schlagrichtung, Handrücken zur Kamera; linke Hand 0,19 m tiefer. Ausgelegt für vm_versatz [0,0,0], vm_kurve [[0,0,0]], clip_unterarm 0, clip_griff_r 0. Durchziehen flach (TH_DURCH −2°), damit die rechte Hand bis 0,85 im Ich-Bild bleibt (Bild-QS P2 8.12.).",
    "phasen_s": {
     "ruhe": 0.0,
     "ausholen_beginn": 0.0,
@@ -4484,7 +4484,7 @@
     "gerechnet": true,
     "modus": "frontal",
     "th_aus": 115.0,
-    "th_durch": -20.0,
+    "th_durch": -2.0,
     "knick": 0.35,
     "bilder_aus_durch_rueck": [
      30,
@@ -5253,289 +5253,289 @@
       "bild": 41,
       "w": 1.0,
       "quelle_grad_r": 96.9,
-      "verdrehung_grad_r": 198.9,
-      "handgelenk_grad_r": 50.4,
+      "verdrehung_grad_r": 202.3,
+      "handgelenk_grad_r": 49.2,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 8.7,
-      "rest_unterarm_hand_grad_r": 153.7,
+      "pron_grad_r": 11.4,
+      "rest_unterarm_hand_grad_r": 156.2,
       "quelle_grad_l": 82.7,
-      "verdrehung_grad_l": 193.8,
-      "handgelenk_grad_l": 19.3,
+      "verdrehung_grad_l": 202.8,
+      "handgelenk_grad_l": 17.7,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 16.4,
-      "rest_unterarm_hand_grad_l": 144.6
+      "pron_grad_l": 25.4,
+      "rest_unterarm_hand_grad_l": 151.5
      },
      {
       "bild": 42,
       "w": 1.0,
       "quelle_grad_r": 114.2,
-      "verdrehung_grad_r": 196.3,
-      "handgelenk_grad_r": 51.2,
+      "verdrehung_grad_r": 202.0,
+      "handgelenk_grad_r": 49.3,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 6.7,
-      "rest_unterarm_hand_grad_r": 151.7,
+      "pron_grad_r": 11.2,
+      "rest_unterarm_hand_grad_r": 156.0,
       "quelle_grad_l": 83.5,
-      "verdrehung_grad_l": 186.7,
-      "handgelenk_grad_l": 20.4,
+      "verdrehung_grad_l": 202.1,
+      "handgelenk_grad_l": 17.8,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 9.5,
-      "rest_unterarm_hand_grad_l": 139.2
+      "pron_grad_l": 24.7,
+      "rest_unterarm_hand_grad_l": 150.9
      },
      {
       "bild": 43,
       "w": 1.0,
       "quelle_grad_r": 123.5,
-      "verdrehung_grad_r": 194.7,
-      "handgelenk_grad_r": 51.7,
+      "verdrehung_grad_r": 201.8,
+      "handgelenk_grad_r": 49.4,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 5.5,
-      "rest_unterarm_hand_grad_r": 150.6,
+      "pron_grad_r": 11.0,
+      "rest_unterarm_hand_grad_r": 155.8,
       "quelle_grad_l": 113.2,
-      "verdrehung_grad_l": 182.6,
-      "handgelenk_grad_l": 20.9,
+      "verdrehung_grad_l": 201.8,
+      "handgelenk_grad_l": 17.9,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 5.6,
-      "rest_unterarm_hand_grad_l": 136.2
+      "pron_grad_l": 24.3,
+      "rest_unterarm_hand_grad_l": 150.7
      },
      {
       "bild": 44,
       "w": 1.0,
       "quelle_grad_r": 113.3,
-      "verdrehung_grad_r": 194.2,
-      "handgelenk_grad_r": 51.9,
+      "verdrehung_grad_r": 201.7,
+      "handgelenk_grad_r": 49.4,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 5.1,
-      "rest_unterarm_hand_grad_r": 150.2,
+      "pron_grad_r": 10.9,
+      "rest_unterarm_hand_grad_r": 155.7,
       "quelle_grad_l": 109.1,
-      "verdrehung_grad_l": 181.3,
-      "handgelenk_grad_l": 21.0,
+      "verdrehung_grad_l": 201.7,
+      "handgelenk_grad_l": 18.0,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 4.4,
-      "rest_unterarm_hand_grad_l": 135.2
+      "pron_grad_l": 24.3,
+      "rest_unterarm_hand_grad_l": 150.6
      },
      {
       "bild": 45,
       "w": 1.0,
       "quelle_grad_r": 106.3,
-      "verdrehung_grad_r": 194.2,
-      "handgelenk_grad_r": 51.8,
+      "verdrehung_grad_r": 201.7,
+      "handgelenk_grad_r": 49.4,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 5.1,
-      "rest_unterarm_hand_grad_r": 150.2,
+      "pron_grad_r": 10.8,
+      "rest_unterarm_hand_grad_r": 155.7,
       "quelle_grad_l": 108.8,
-      "verdrehung_grad_l": 181.6,
-      "handgelenk_grad_l": 21.0,
+      "verdrehung_grad_l": 201.7,
+      "handgelenk_grad_l": 18.0,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 4.7,
-      "rest_unterarm_hand_grad_l": 135.4
+      "pron_grad_l": 24.2,
+      "rest_unterarm_hand_grad_l": 150.6
      },
      {
       "bild": 46,
       "w": 1.0,
       "quelle_grad_r": 108.7,
-      "verdrehung_grad_r": 194.5,
-      "handgelenk_grad_r": 51.8,
+      "verdrehung_grad_r": 201.6,
+      "handgelenk_grad_r": 49.4,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 5.3,
-      "rest_unterarm_hand_grad_r": 150.4,
+      "pron_grad_r": 10.8,
+      "rest_unterarm_hand_grad_r": 155.7,
       "quelle_grad_l": 111.7,
-      "verdrehung_grad_l": 182.4,
-      "handgelenk_grad_l": 20.9,
+      "verdrehung_grad_l": 201.6,
+      "handgelenk_grad_l": 18.0,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 5.4,
-      "rest_unterarm_hand_grad_l": 136.0
+      "pron_grad_l": 24.1,
+      "rest_unterarm_hand_grad_l": 150.5
      },
      {
       "bild": 47,
       "w": 1.0,
       "quelle_grad_r": 111.4,
-      "verdrehung_grad_r": 195.0,
-      "handgelenk_grad_r": 51.6,
+      "verdrehung_grad_r": 201.5,
+      "handgelenk_grad_r": 49.4,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 5.7,
-      "rest_unterarm_hand_grad_r": 150.8,
+      "pron_grad_r": 10.7,
+      "rest_unterarm_hand_grad_r": 155.6,
       "quelle_grad_l": 112.7,
-      "verdrehung_grad_l": 183.6,
-      "handgelenk_grad_l": 20.8,
+      "verdrehung_grad_l": 201.3,
+      "handgelenk_grad_l": 18.1,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 6.6,
-      "rest_unterarm_hand_grad_l": 136.9
+      "pron_grad_l": 23.9,
+      "rest_unterarm_hand_grad_l": 150.3
      },
      {
       "bild": 48,
       "w": 1.0,
       "quelle_grad_r": 110.3,
-      "verdrehung_grad_r": 195.5,
-      "handgelenk_grad_r": 51.4,
+      "verdrehung_grad_r": 201.4,
+      "handgelenk_grad_r": 49.5,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 6.1,
-      "rest_unterarm_hand_grad_r": 151.2,
+      "pron_grad_r": 10.6,
+      "rest_unterarm_hand_grad_r": 155.5,
       "quelle_grad_l": 112.6,
-      "verdrehung_grad_l": 185.1,
-      "handgelenk_grad_l": 20.6,
+      "verdrehung_grad_l": 201.0,
+      "handgelenk_grad_l": 18.1,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 8.0,
-      "rest_unterarm_hand_grad_l": 138.1
+      "pron_grad_l": 23.6,
+      "rest_unterarm_hand_grad_l": 150.1
      },
      {
       "bild": 49,
       "w": 1.0,
       "quelle_grad_r": 109.1,
-      "verdrehung_grad_r": 196.2,
-      "handgelenk_grad_r": 51.2,
+      "verdrehung_grad_r": 201.3,
+      "handgelenk_grad_r": 49.5,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 6.5,
-      "rest_unterarm_hand_grad_r": 151.6,
+      "pron_grad_r": 10.5,
+      "rest_unterarm_hand_grad_r": 155.4,
       "quelle_grad_l": 114.1,
-      "verdrehung_grad_l": 186.9,
-      "handgelenk_grad_l": 20.4,
+      "verdrehung_grad_l": 200.6,
+      "handgelenk_grad_l": 18.2,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 9.7,
-      "rest_unterarm_hand_grad_l": 139.4
+      "pron_grad_l": 23.2,
+      "rest_unterarm_hand_grad_l": 149.8
      },
      {
       "bild": 50,
       "w": 1.0,
       "quelle_grad_r": 105.1,
-      "verdrehung_grad_r": 196.9,
-      "handgelenk_grad_r": 51.0,
+      "verdrehung_grad_r": 201.1,
+      "handgelenk_grad_r": 49.6,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 7.0,
-      "rest_unterarm_hand_grad_r": 152.2,
+      "pron_grad_r": 10.4,
+      "rest_unterarm_hand_grad_r": 155.3,
       "quelle_grad_l": 118.8,
-      "verdrehung_grad_l": 188.8,
-      "handgelenk_grad_l": 20.1,
+      "verdrehung_grad_l": 200.2,
+      "handgelenk_grad_l": 18.3,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 11.5,
-      "rest_unterarm_hand_grad_l": 140.8
+      "pron_grad_l": 22.8,
+      "rest_unterarm_hand_grad_l": 149.5
      },
      {
       "bild": 51,
       "w": 1.0,
       "quelle_grad_r": 98.1,
-      "verdrehung_grad_r": 197.6,
-      "handgelenk_grad_r": 50.8,
+      "verdrehung_grad_r": 201.0,
+      "handgelenk_grad_r": 49.6,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 7.6,
-      "rest_unterarm_hand_grad_r": 152.7,
+      "pron_grad_r": 10.3,
+      "rest_unterarm_hand_grad_r": 155.2,
       "quelle_grad_l": 130.3,
-      "verdrehung_grad_l": 190.7,
-      "handgelenk_grad_l": 19.9,
+      "verdrehung_grad_l": 199.8,
+      "handgelenk_grad_l": 18.3,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 13.4,
-      "rest_unterarm_hand_grad_l": 142.3
+      "pron_grad_l": 22.3,
+      "rest_unterarm_hand_grad_l": 149.2
      },
      {
       "bild": 52,
       "w": 1.0,
       "quelle_grad_r": 89.2,
-      "verdrehung_grad_r": 198.3,
-      "handgelenk_grad_r": 50.5,
+      "verdrehung_grad_r": 200.8,
+      "handgelenk_grad_r": 49.7,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 8.1,
-      "rest_unterarm_hand_grad_r": 153.2,
+      "pron_grad_r": 10.1,
+      "rest_unterarm_hand_grad_r": 155.1,
       "quelle_grad_l": 146.4,
-      "verdrehung_grad_l": 192.5,
-      "handgelenk_grad_l": 19.6,
+      "verdrehung_grad_l": 199.3,
+      "handgelenk_grad_l": 18.4,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 15.2,
-      "rest_unterarm_hand_grad_l": 143.7
+      "pron_grad_l": 21.9,
+      "rest_unterarm_hand_grad_l": 148.8
      },
      {
       "bild": 53,
       "w": 1.0,
       "quelle_grad_r": 81.4,
-      "verdrehung_grad_r": 199.0,
-      "handgelenk_grad_r": 50.3,
+      "verdrehung_grad_r": 200.7,
+      "handgelenk_grad_r": 49.7,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 8.7,
-      "rest_unterarm_hand_grad_r": 153.7,
+      "pron_grad_r": 10.0,
+      "rest_unterarm_hand_grad_r": 155.0,
       "quelle_grad_l": 175.7,
-      "verdrehung_grad_l": 194.3,
-      "handgelenk_grad_l": 19.3,
+      "verdrehung_grad_l": 198.9,
+      "handgelenk_grad_l": 18.5,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 16.9,
-      "rest_unterarm_hand_grad_l": 145.0
+      "pron_grad_l": 21.5,
+      "rest_unterarm_hand_grad_l": 148.5
      },
      {
       "bild": 54,
       "w": 1.0,
       "quelle_grad_r": 76.5,
-      "verdrehung_grad_r": 199.5,
-      "handgelenk_grad_r": 50.1,
+      "verdrehung_grad_r": 200.6,
+      "handgelenk_grad_r": 49.8,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 9.1,
-      "rest_unterarm_hand_grad_r": 154.1,
+      "pron_grad_r": 10.0,
+      "rest_unterarm_hand_grad_r": 154.9,
       "quelle_grad_l": -90.8,
-      "verdrehung_grad_l": -164.2,
-      "handgelenk_grad_l": 19.0,
+      "verdrehung_grad_l": -161.5,
+      "handgelenk_grad_l": 18.5,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 18.3,
-      "rest_unterarm_hand_grad_l": -121.8
+      "pron_grad_l": 21.1,
+      "rest_unterarm_hand_grad_l": -119.8
      },
      {
       "bild": 55,
       "w": 1.0,
       "quelle_grad_r": 74.2,
-      "verdrehung_grad_r": 200.0,
-      "handgelenk_grad_r": 50.0,
+      "verdrehung_grad_r": 200.5,
+      "handgelenk_grad_r": 49.8,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 9.5,
-      "rest_unterarm_hand_grad_r": 154.5,
+      "pron_grad_r": 9.9,
+      "rest_unterarm_hand_grad_r": 154.9,
       "quelle_grad_l": -34.5,
-      "verdrehung_grad_l": -163.1,
-      "handgelenk_grad_l": 18.8,
+      "verdrehung_grad_l": -161.7,
+      "handgelenk_grad_l": 18.6,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 19.5,
-      "rest_unterarm_hand_grad_l": -121.0
+      "pron_grad_l": 20.8,
+      "rest_unterarm_hand_grad_l": -120.0
      },
      {
       "bild": 56,
       "w": 1.0,
       "quelle_grad_r": 73.4,
-      "verdrehung_grad_r": 200.3,
-      "handgelenk_grad_r": 49.9,
+      "verdrehung_grad_r": 200.5,
+      "handgelenk_grad_r": 49.8,
       "luecke_mm_r": 0.0,
       "dreh_abw_grad_r": 0.0,
-      "pron_grad_r": 9.8,
-      "rest_unterarm_hand_grad_r": 154.7,
+      "pron_grad_r": 9.9,
+      "rest_unterarm_hand_grad_r": 154.8,
       "quelle_grad_l": -17.1,
-      "verdrehung_grad_l": -162.3,
-      "handgelenk_grad_l": 18.7,
+      "verdrehung_grad_l": -161.9,
+      "handgelenk_grad_l": 18.6,
       "luecke_mm_l": 0.0,
       "dreh_abw_grad_l": 0.0,
-      "pron_grad_l": 20.3,
-      "rest_unterarm_hand_grad_l": -120.4
+      "pron_grad_l": 20.6,
+      "rest_unterarm_hand_grad_l": -120.2
      },
      {
       "bild": 57,
