@@ -2569,7 +2569,7 @@ public partial class Main : Node3D
         ApplyWorldChanges(d);
         RoadWear.Import(_w, d.RoadWear);
         _kills = d.Kills;
-        if (d.Xp != null) _xp = d.Xp; else { _xp = new PlayerXp(); _xp.Add(d.Kills * Progression.KillXp(false)); }
+        _xp = d.Xp ?? PlayerXp.FromLegacy(d.Kills);
         _bm = d.BloodMoon ?? new BloodMoonState();
         _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial;
         _challengesDone = new HashSet<string>(d.ChallengesDone ?? new());
