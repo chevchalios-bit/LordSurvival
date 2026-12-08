@@ -74,7 +74,64 @@ public static class Grossbau
             for (int s = s0; s < s1; s++)
                 d.Links.Add(new StoreyLink { Foot = new Vector2(q.x + 0.5f, q.z + 0.5f), Exit = new Vector2(q.x + 0.5f, q.z + 0.5f), Rect = new Rect2(q.x, q.z, 1, 1), Lower = (byte)s, Ladder = true });
         }
+        Laufraster(d, new Ctx { B = b, P = p, Bau = bau, L = L, S = bau.Geschosse });
         return d;
+    }
+
+    /// <summary>Laufraster je Geschoss (Gegner-KI 8.12.): Zellen des Grundrisses als Byte, ohne Welt aus dem Entwurf (Grundfläche, Wände,
+    /// Öffnungen, Luftraum, Treppen, Schächte). Gilt für den Bauplan (gut erhalten); Löcher der Zustände zeigt die Statik der Blöcke selbst.</summary>
+    private static void Laufraster(GrossbauDaten d, Ctx c)
+    {
+        Grundflaeche(c);
+        var all = c.Fp.SelectMany(f => f).ToList();
+        if (all.Count == 0) return;
+        d.X0 = all.Min(k => k.x); d.Z0 = all.Min(k => k.z);
+        d.W = all.Max(k => k.x) - d.X0 + 1; d.D = all.Max(k => k.z) - d.Z0 + 1;
+        d.Walk = new byte[c.S * d.W * d.D];
+        int Ix(int x, int z, int s) => s * d.W * d.D + (z - d.Z0) * d.W + (x - d.X0);
+        for (int s = 0; s < c.S; s++)
+            foreach (var (x, z) in c.Fp[s])
+            {
+                bool wand = c.Aussen[s].Contains((x, z)) || c.Innen[s].Contains((x, z));
+                byte v = 1;
+                if (wand)
+                {
+                    bool offen = c.Ops.TryGetValue((x, z, s), out var o) && o is Op.Tuer or Op.Doppeltuer or Op.Durchgang or Op.Gittertuer or Op.Tor;
+                    v = offen ? GrossbauDaten.Durchgang : GrossbauDaten.Fest;
+                    if (offen && o is not Op.Durchgang) d.Doors.Add((x, z, s));
+                }
+                else if (c.Luft.Contains((x, z, s))) v = GrossbauDaten.KeinBoden;
+                d.Walk[Ix(x, z, s)] = v;
+            }
+        void Set(int x, int z, int s, byte v, bool ueberWand)
+        {
+            if (s < 0 || s >= c.S || !c.Fp[s].Contains((x, z))) return;
+            if (!ueberWand && d.Walk[Ix(x, z, s)] is GrossbauDaten.Fest or GrossbauDaten.Durchgang) return;
+            d.Walk[Ix(x, z, s)] = v;
+        }
+        foreach (var t in c.Bau.Treppen)
+        {
+            var dv = c.L.Richtung(t.Di, t.Dj); var de = c.L.Richtung(t.Ei, t.Ej);
+            var a0 = c.L.Zelle(t.I, t.J);
+            (int x, int z) At(int col, int v) => (a0.x + de.x * col + dv.x * v, a0.z + de.z * col + dv.z * v);
+            for (int s = t.S0; s < t.S1; s++)
+            {
+                int k = s - t.S0, col = k % 2 == 0 ? 0 : 2;
+                foreach (int v in new[] { 0, 4 }) foreach (int cc in new[] { 0, 1, 2 }) { var q = At(cc, v); Set(q.x, q.z, s, GrossbauDaten.Treppe, false); Set(q.x, q.z, s + 1, GrossbauDaten.Treppe, false); }
+            }
+            for (int s = t.S0; s < t.S1; s++)
+            {
+                int k = s - t.S0, col = k % 2 == 0 ? 0 : 2;
+                for (int v = 1; v <= 3; v++) { var q = At(col, v); Set(q.x, q.z, s, GrossbauDaten.Treppe, true); }
+                // über dem Lauf fehlt im Geschoss darüber der Boden (Treppenloch), außer dort läuft schon der nächste Lauf
+                for (int v = 1; v <= 3; v++) { var q = At(col, v); if (s + 1 < c.S && d.Walk[Ix(q.x, q.z, s + 1)] != GrossbauDaten.Treppe) Set(q.x, q.z, s + 1, GrossbauDaten.KeinBoden, true); }
+            }
+        }
+        foreach (var (i, j, s0, s1) in c.Bau.Schaechte)
+        {
+            var q = c.L.Zelle(i, j);
+            for (int s = s0; s <= s1; s++) Set(q.x, q.z, s, GrossbauDaten.Treppe, true);
+        }
     }
 
     private static RoomKind Kind(string art) => art switch
@@ -1068,7 +1125,14 @@ public static class Grossbau
 /// <summary>Großbau-Daten im Building (Gegner-KI 8.12.): absolute Fußbodenhöhe je Geschoss, Räume, Verbindungen zwischen Geschossen.</summary>
 public sealed class GrossbauDaten
 {
+    /// <summary>Werte im Laufraster: fest (Wand, Fenster, außerhalb), Boden, Durchgang/Tür in einer Wand, Treppe/Podest/Leiterschacht, kein Boden (Luftraum, Treppenloch).</summary>
+    public const byte Fest = 0, Boden = 1, Durchgang = 2, Treppe = 3, KeinBoden = 4;
     public float[] StoreyY;
+    /// <summary>Laufraster: Ursprung (Weltzelle X0, Z0), Breite W (x), Tiefe D (z); Walk[s·W·D + (z − Z0)·W + (x − X0)].</summary>
+    public int X0, Z0, W, D;
+    public byte[] Walk;
+    /// <summary>Türen und Tore (Weltzelle x, z, Geschoss s), ohne offene Durchgänge.</summary>
+    public readonly List<(int x, int z, int s)> Doors = new();
     public readonly List<SleepRoom> Rooms = new();
     public readonly List<StoreyLink> Links = new();
 }

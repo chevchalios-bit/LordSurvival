@@ -98,6 +98,22 @@ public static partial class TestRunner
                             if (gd == null || gd.Rooms.Count != nRooms || gd.StoreyY.Length != info.Geschosse) problems.Add($"{id}: Großbau-Daten fehlen oder weichen ab ({gd?.Rooms.Count} von {nRooms} Räumen)");
                             else if (Math.Abs(gd.StoreyY[0] - p.Yg) > 0.01f) problems.Add($"{id}: StoreyY[0] {gd.StoreyY[0]} ≠ Fußboden {p.Yg}");
                             else if (gd.Links.Count(l => !l.Ladder) < 1) problems.Add($"{id}: keine Treppe in den Daten");
+                            else if (gd.Walk == null || gd.Walk.Length != info.Geschosse * gd.W * gd.D) problems.Add($"{id}: Laufraster fehlt");
+                            else
+                            {
+                                // Laufraster passt zum Bau: Haupttür = Tür, jedes Geschoss hat Boden und Treppe, Außenwände ohne Öffnung fest
+                                var dt = start;
+                                byte At(int x, int z, int s) => x < gd.X0 || z < gd.Z0 || x >= gd.X0 + gd.W || z >= gd.Z0 + gd.D ? (byte)255 : gd.Walk[s * gd.W * gd.D + (z - gd.Z0) * gd.W + (x - gd.X0)];
+                                if (At(dt.x, dt.z, 0) != GrossbauDaten.Durchgang || !gd.Doors.Contains(dt)) problems.Add($"{id}: Laufraster: Haupttür {dt} nicht als Tür");
+                                for (int s = 0; s < info.Geschosse; s++)
+                                {
+                                    int n1 = 0, n3 = 0;
+                                    for (int q = 0; q < gd.W * gd.D; q++) { var v = gd.Walk[s * gd.W * gd.D + q]; if (v == GrossbauDaten.Boden) n1++; if (v == GrossbauDaten.Treppe) n3++; }
+                                    if (n1 == 0 || n3 == 0) problems.Add($"{id}: Laufraster G{s}: {n1} Boden, {n3} Treppe");
+                                    int falsch = info.Aussen[s].Count(k => !info.Ops.ContainsKey((k.x, k.z, s)) && At(k.x, k.z, s) != GrossbauDaten.Fest);
+                                    if (falsch > 0) problems.Add($"{id}: Laufraster G{s}: {falsch} Außenwandzellen nicht fest");
+                                }
+                            }
                             leaves += p.Leaves.Count; crates += p.ExtraCrates.Count; endRooms += info.Raeume.Count(r => r.raum.End);
                         }
                         else
