@@ -413,12 +413,14 @@ public static class WaffenTest
             foreach (var w in new[] { "rohr", "keule", "machete", "axt", "vorschlaghammer", "spitzhacke" })
             {
                 id = w; rig.DebugPhase = null; for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
-                var (vRuhe, tRuhe, _) = rig.SichtWerte(cam);
+                var (vRuhe, tRuhe, _) = rig.SichtWerte(cam); float hfRuhe = rig.HandflaecheZurKamera(cam);
                 rig.DebugPhase = WeaponDefs.Get(w).Treffer; for (int i = 0; i < 30; i++) rig._Process(1f / 60f);
                 var (verdeckt, text, kl) = rig.SichtWerte(cam);
                 bool zweihand = WeaponDefs.Get(w).Haende >= 2;
                 // Beidhänder: Regie-Clip (Bild-QS frei 15:45), höchstens ein Mittelglied knapp hinter dem Stiel
-                bool okW = verdeckt <= (zweihand ? 1 : 0) && (!zweihand || kl is Vector3 k && k.Z < -0.3f && k.Y < 0f);
+                // Bild-QS 8.12. 17:20: Einhänder zeigen in Ruhe und Treffen den Handrücken (Handfläche von der Kamera weg)
+                float hfTreffer = rig.HandflaecheZurKamera(cam);
+                bool okW = (zweihand || (hfRuhe < 0f && hfTreffer < 0f)) && verdeckt <= (zweihand ? 1 : 0) && (!zweihand || kl is Vector3 k && k.Z < -0.3f && k.Y < 0f);
                 ok &= okW;
                 sb.Append($"{w}: Ruhe {tRuhe}| Treffer {text}" + (zweihand ? $"Schneide {kl?.X:0.00},{kl?.Y:0.00},{kl?.Z:0.00}; " : ""));
             }
@@ -437,9 +439,9 @@ public static class WaffenTest
         for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
         float tr = WeaponDefs.Get(id).Treffer;
         var axes = new[] { new Vector3(0, 0, 1), new Vector3(0, 1, 0), new Vector3(1, 0, 0), new Vector3(1, 1, 0).Normalized(), new Vector3(1, -1, 0).Normalized(), new Vector3(0, 1, 1).Normalized(), new Vector3(0, 1, -1).Normalized(), new Vector3(1, 0, 1).Normalized(), new Vector3(1, 0, -1).Normalized() };
-        foreach (var dreh in new[] { 0f, -30f, -60f, -90f, -120f, 30f, 60f })
+        foreach (var dreh in new[] { 0f, -30f, -60f, -90f, -120f, -150f, 30f, 60f, 90f })
             foreach (var ax in axes)
-                foreach (var g in new[] { -45f, -25f, 0f, 25f, 45f })
+                foreach (var g in new[] { -70f, -45f, -25f, 0f, 25f, 45f, 70f })
                 {
                     if (g == 0f && ax != axes[0]) continue;
                     WeaponRig.SucheDreh = dreh; WeaponRig.SucheKipp = new[] { ax.X, ax.Y, ax.Z, g };
@@ -447,7 +449,11 @@ public static class WaffenTest
                     var (v, _, _) = rig.SichtWerte(cam);
                     var st = cam.GlobalBasis.Inverse() * rig.GripR.GlobalBasis.Y.Normalized();
                     var gp = cam.ToLocal(rig.GripR.GlobalPosition);
-                    GD.Print($"SUCHE {id} dreh {dreh} achse {ax.X:0.0},{ax.Y:0.0},{ax.Z:0.0} grad {g} verdeckt {v} stiel {st.X:0.00},{st.Y:0.00},{st.Z:0.00} griff {gp.X:0.00},{gp.Y:0.00},{gp.Z:0.00}");
+                    float hf = rig.HandflaecheZurKamera(cam);
+                    rig.DebugPhase = 0f; for (int i = 0; i < 3; i++) rig._Process(1f / 60f);
+                    float hf0 = rig.HandflaecheZurKamera(cam); var gp0 = cam.ToLocal(rig.GripR.GlobalPosition); var st0 = cam.GlobalBasis.Inverse() * rig.GripR.GlobalBasis.Y.Normalized();
+                    rig.DebugPhase = tr; for (int i = 0; i < 3; i++) rig._Process(1f / 60f);
+                    GD.Print($"SUCHE {id} dreh {dreh} achse {ax.X:0.0},{ax.Y:0.0},{ax.Z:0.0} grad {g} hf {hf:0.00} hf0 {hf0:0.00} griff0 {gp0.X:0.00},{gp0.Y:0.00},{gp0.Z:0.00} stiel0 {st0.X:0.00},{st0.Y:0.00},{st0.Z:0.00} verdeckt {v} stiel {st.X:0.00},{st.Y:0.00},{st.Z:0.00} griff {gp.X:0.00},{gp.Y:0.00},{gp.Z:0.00}");
                 }
         WeaponRig.SucheDreh = null; WeaponRig.SucheKipp = null; cam.Free();
     }

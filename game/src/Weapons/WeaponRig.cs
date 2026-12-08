@@ -880,6 +880,16 @@ public partial class WeaponRig : Node3D
     /// <summary>Prüfwerte Ich-Sicht (Bild-QS P1 8.12.): wie viele Fingermittelglieder (Zeige- bis Kleinfinger) aus der Kamera
     /// hinter dem Stiel verdeckt liegen (Sehstrahl zum Gelenk trifft den Stiel, und die Fingeroberseite liegt hinter
     /// der Stieloberfläche), und die Richtung Stielachse → Klinge (Mitte Klinge_A/B) im Kameraraum (z > 0 = zum Auge).</summary>
+    /// <summary>Bild-QS 8.12. 17:20: Kosinus Handflächennormale (Handfläche → Stiel, griffe.json "normale" im hand_r-Raum) zur Richtung Hand → Auge.
+    /// &gt; 0: man sieht die Handfläche/der Stiel liegt vor den Fingern; &lt; 0: Handrücken zur Kamera, Finger laufen vorn um den Stiel.</summary>
+    internal float HandflaecheZurKamera(Camera3D cam)
+    {
+        if (_sk == null || _ik == null) return 0f;
+        var h = _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
+        var n = (h.Basis * new Vector3(-0.67735f, 0.50558f, 0.5344f)).Normalized();
+        return n.Dot((cam.GlobalPosition - h.Origin).Normalized());
+    }
+
     internal (int verdeckt, string text, Vector3? klinge) SichtWerte(Camera3D cam, float stielRadius = 0.017f)
     {
         var o = GripR.GlobalPosition; var y = GripR.GlobalBasis.Y.Normalized(); var c = cam.GlobalPosition;
@@ -922,7 +932,7 @@ public partial class WeaponRig : Node3D
         var ka = _model != null ? FindNode(_model, "Klinge_A") : null; var kb = _model != null ? FindNode(_model, "Klinge_B") : null;
         Vector3? kl = null;
         if (ka != null && kb != null) { var m = (ka.GlobalPosition + kb.GlobalPosition) * 0.5f; var q = o + y * (m - o).Dot(y); kl = cam.GlobalBasis.Inverse() * (m - q).Normalized(); }
-        sb.Append($"Stiel {sMin * 1000f:0}..{sMax * 1000f:0} mm; ");
+        sb.Append($"Stiel {sMin * 1000f:0}..{sMax * 1000f:0} mm; Handfläche→Kamera {HandflaecheZurKamera(cam):0.00}; ");
         return (verdeckt, sb.ToString(), kl);
     }
 
