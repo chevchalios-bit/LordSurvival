@@ -357,9 +357,38 @@ internal static class Musterhaus
         // Veranda: Bank, Stuhl, Laterne
         foreach (var (c, sz, m) in PoiFurniture.Chair(new Vector3(X0 + 2.0f, p.Yg, Z0 + D + 1.3f), new Vector2(0.3f, 1f).Normalized() * 1f)) p.Props.Add((c, sz, "Stuhl", m));
         Prop(7.3f, D + 1.0f, new Vector3(1.6f, 0.5f, 0.45f), "Bank", Mat.Wood, p.Yg - u.Low(new Rect2(V(6.5f, D + 0.8f), new Vector2(1.6f, 0.45f))));
-        // Bewuchs-Anker: Hecke am Sockel vorn, Büsche an den Ecken, Efeu an der Westwand, Moos auf dem Vordach
-        foreach (var (x, z, nx, nz) in new[] { (-0.5f, 2f, -1f, 0f), (W + 0.5f, 8f, 1f, 0f), (1f, D + 2.6f, 0f, 1f), (W - 0.5f, -0.6f, 0f, -1f) })
-            p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), "busch_sockel"));
+        // Bewuchs (TA Art.Busch/Unkraut/ErdFleck, Liste S6/S8): Büsche am Sockel, Unkraut am Zaun und in Ecken, ausgetretene Erde auf Laufwegen.
+        // Set-Name "art:breite:hoehe" bzw. "erde:laenge:breite"; Saat aus der Position (PoiBlocks), Richtung = Drehung.
+        void Bew(string art, float x, float z, float a, float h, float nx = 0f, float nz = 1f)
+            => p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), FormattableString.Invariant($"{art}:{a:0.00}:{h:0.00}")));
+        // Büsche: Westwand (neben der Einfahrt nur hinten), Rückwand, Ostwand, Verandaecken; nie vor Tür, Fenstermitte frei genug
+        foreach (var (x, z, a, h) in new[] { (-0.55f, 0.6f, 1.3f, 1.2f), (-0.5f, 2.4f, 0.9f, 0.8f), (-0.6f, 4.3f, 1.1f, 1.0f),
+                                             (1.2f, -0.6f, 1.0f, 0.9f), (3.4f, -0.55f, 1.4f, 1.1f), (W + 0.55f, 1.0f, 1.2f, 1.3f),
+                                             (W + 0.5f, 5.2f, 0.8f, 0.7f), (W + 0.6f, 8.6f, 1.5f, 1.2f), (0.4f, D + 2.5f, 1.1f, 0.9f), (W - 0.5f, D + 2.5f, 1.3f, 1.1f) })
+            Bew("busch", x, z, a, h);
+        // Unkraut: an allen Zaunseiten innen (Tor und Einfahrt frei), Hausecken, Schuppen, Fass, Treppenwangen
+        var rnd = new Rng(Rng.Mix(0x5EEDB0, (ulong)(p.X0 * 73856093 ^ p.Z0 * 19349663)));
+        for (float t = fx0 + 1.4f; t < fx1 - 0.4f; t += 1.1f + (float)rnd.Next() * 0.9f)
+        {
+            Bew("unkraut", t, fz0 + 1.3f, 0.6f + (float)rnd.Next() * 0.4f, 0.5f + (float)rnd.Next() * 0.5f);
+            if ((t < gate - 0.6f || t > gate + 1.6f) && (t < -3.4f || t > -0.4f)) Bew("unkraut", t, fz1 + 0.7f, 0.6f + (float)rnd.Next() * 0.4f, 0.5f + (float)rnd.Next() * 0.4f);
+        }
+        for (float t = fz0 + 1.6f; t < fz1; t += 1.2f + (float)rnd.Next() * 1.0f)
+        {
+            Bew("unkraut", fx0 + 1.3f, t, 0.6f + (float)rnd.Next() * 0.4f, 0.5f + (float)rnd.Next() * 0.5f, 1f, 0f);
+            if (t < 1.8f || t > 4.2f) Bew("unkraut", fx1 + 0.7f, t, 0.6f + (float)rnd.Next() * 0.4f, 0.5f + (float)rnd.Next() * 0.5f, 1f, 0f);
+        }
+        foreach (var (x, z) in new[] { (-0.3f, -0.4f), (W + 0.3f, -0.3f), (W + 0.3f, D + 0.4f), (9.2f, -7.0f), (7.0f, -3.7f), (10.2f, -7.9f), (-2.2f, -6.6f), (gate - 0.2f, D + 2.9f), (gate + 1.2f, D + 2.9f) })
+            Bew("unkraut", x, z, 0.7f, 0.8f);
+        // Ausgetretene Erde: Fahrspuren der Einfahrt, Trampelpfad zum Schuppen, Fleck am Tor und vor der Verandatreppe
+        for (float z = fz1 - 1.0f; z > 2.0f; z -= 3.0f)
+        {
+            Bew("erde", -2.6f, z, 3.1f, 0.55f, 1f, 0f);
+            Bew("erde", -1.2f, z, 3.1f, 0.55f, 1f, 0f);
+        }
+        Bew("erde", 7.0f, -2.6f, 3.4f, 0.9f, 0.45f, -0.9f);
+        Bew("erde", gate + 0.5f, fz1 - 0.3f, 1.6f, 1.4f);
+        Bew("erde", gate + 0.5f, D + 3.2f, 1.2f, 1.6f, 1f, 0f);
         p.Deko.Add((new Vector3(X0 + 0.4f, u.Ground(X0 - 0.3f, Z0 + 2.2f), Z0 + 2.2f), new Vector2(-1, 0), "efeu_wand"));
         p.Deko.Add((new Vector3(X0 + 6.5f, u.Ground(X0 + 6.5f, Z0 - 0.3f), Z0 + 0.4f), new Vector2(0, -1), "efeu_wand"));
     }

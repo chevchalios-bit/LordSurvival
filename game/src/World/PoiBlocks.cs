@@ -1215,6 +1215,18 @@ public static partial class PoiBlocks
                 st.Root.AddChild(new MeshInstance3D { Mesh = TreeModels.Broad((int)(SeedOf(pos) % 997)), Position = pos, Rotation = new Vector3(0, (SeedOf(pos) % 628) / 100f, 0), Name = "Hofbaum" });
                 continue;
             }
+            if (set.StartsWith("busch:") || set.StartsWith("unkraut:") || set.StartsWith("erde:"))
+            {
+                // TA-Bewuchs (Art.Busch/Unkraut: Kreuzquads, Fuß im Ursprung; Art.ErdFleck: Decal länge × breite, Länge entlang dir)
+                var a = set.Split(':');
+                var gr = new Vector2(float.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture), float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture));
+                int sd = (int)(SeedOf(pos) % 100003);
+                Node3D n = a[0] switch { "busch" => Art.Busch(gr, sd), "unkraut" => Art.Unkraut(gr, sd), _ => Art.ErdFleck(gr, sd) };
+                float yaw = MathF.Atan2(dir.X, dir.Y) + (a[0] == "erde" ? 0f : (sd % 628) / 100f);
+                n.Position = pos; n.Rotation = new Vector3(0, yaw, 0); n.Name = a[0];
+                st.Root.AddChild(n);
+                continue;
+            }
             if (set == "efeu_wand")
             {
                 // TA-Efeumatte (Art.Efeu): Ebene XY, Vorderseite +Z, 4 cm vor der Wand, Unterkante auf dem Boden

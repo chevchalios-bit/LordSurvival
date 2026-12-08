@@ -116,6 +116,17 @@ public partial class SpielVorschau : Node3D
                 ivy.Position = new Vector3(float.Parse(c[0], System.Globalization.CultureInfo.InvariantCulture), float.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture), float.Parse(c[2], System.Globalization.CultureInfo.InvariantCulture));
                 AddChild(ivy);
             }
+        // --busch / --unkraut x,z,breite,hoehe[,saat] und --erde x,z,laenge,breite[,saat]: Bewuchs-Bausteine (Art.Busch/Unkraut/ErdFleck) auf dem Boden
+        foreach (var art in new[] { "busch", "unkraut", "erde" })
+            if (_a.TryGetValue(art, out var bw2))
+                foreach (var e in bw2)
+                {
+                    var c = Array.ConvertAll(e.Split(','), t => float.Parse(t, System.Globalization.CultureInfo.InvariantCulture));
+                    int saat = c.Length > 4 ? (int)c[4] : 1;
+                    Node3D n = art switch { "busch" => Art.Busch(new Vector2(c[2], c[3]), saat), "unkraut" => Art.Unkraut(new Vector2(c[2], c[3]), saat), _ => Art.ErdFleck(new Vector2(c[2], c[3]), saat) };
+                    n.Position = new Vector3(c[0], 0f, c[1]);
+                    AddChild(n);
+                }
         if (_a.TryGetValue("bloecke", out var bl))
             foreach (var mname in bl)
             {
