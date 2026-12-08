@@ -115,6 +115,7 @@ public static partial class TestRunner
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
         Run(SettingsDefaultsTest);
+        Run(SmokeRuleTest);
         Run(SurvivalRatesTest);
         Run(SurvivalSaveTest);
         Run(StationFootprintTest);
@@ -1384,6 +1385,14 @@ public static partial class TestRunner
         var d = new LordSurvival.UI.Menu.GameSettings();
         Check("Einstellungen: fehlende Schlüssel behalten Standard", a.HordePerPlayer == d.HordePerPlayer && d.HordePerPlayer == 8 && !a.UiSounds,
             $"HordePerPlayer {a.HordePerPlayer} (Standard {d.HordePerPlayer}), UiSounds gelesen {a.UiSounds}");
+    }
+
+    private static void SmokeRuleTest()
+    {
+        // G-Rauch (Ober-QS 8.12.): FEHLT/FEHLER/FAIL/Ausnahme zählen als Fehlschlag, normale Zeilen nicht
+        bool a = Main.SmokeLineFails("RAUCHTEST M4: Schlafplatz FEHLT FEHLER") && Main.SmokeLineFails("RAUCHTEST x FAIL") && Main.SmokeLineFails("RAUCHTEST Ausnahme: NullReferenceException");
+        bool b = !Main.SmokeLineFails("RAUCHTEST M4: Schlafplatz als Wiedereinstieg gesetzt, Knopf am Todesbild True") && !Main.SmokeLineFails("RAUCHTEST Tod: sofort gesichert True");
+        Check("Rauchtest wertet Fehlzeilen als Fehlschlag (G-Rauch)", a && b, $"Fehlzeilen erkannt {a}, gute Zeilen frei {b}");
     }
 
     private static void SurvivalRatesTest()
