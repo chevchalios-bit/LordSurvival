@@ -238,12 +238,16 @@ public static class Art
                 float dx = (u - 0.5f) * 2f, dy = (w - 0.5f) * 2f;
                 float rr = MathF.Sqrt(dx * dx + dy * dy);
                 float fb = N(u * 4f + o1, w * 4f + o2) * 0.55f + N(u * 11f + o2, w * 11f + o1) * 0.3f + N(u * 29f, w * 29f) * 0.15f;
-                float al = Mathf.Clamp((0.95f - rr + (fb - 0.5f) * 0.7f) / 0.18f, 0f, 1f);
+                // Bild-QS: keine Kekse. Umriss mit Gebietsverzerrung und grobem Rauschen, weicher, fleckiger Rand (Grasbüschel stehen hinein)
+                float wx = (N(u * 2.5f + o2, w * 2.5f) - 0.5f) * 0.7f, wy = (N(u * 2.5f, w * 2.5f + o1) - 0.5f) * 0.7f;
+                float rr2 = MathF.Sqrt((dx + wx) * (dx + wx) + (dy + wy) * (dy + wy));
+                float fl = N(u * 9f + o1, w * 9f + o2);
+                float al = Mathf.Clamp((1.0f - rr2 + (fb - 0.5f) * 1.1f) / 0.4f, 0f, 1f) * Mathf.Clamp(0.65f + fl * 1.2f - rr2 * 0.35f, 0f, 1f);
                 float ton = N(u * 7f + 3f, w * 7f + o1) * 0.6f + N(u * 40f, w * 40f) * 0.4f;
                 var c = new Color(0.34f, 0.29f, 0.23f).Lerp(new Color(0.22f, 0.19f, 0.15f), ton);   // graubraun, nicht rot
                 if (N(u * 90f + o1, w * 90f) > 0.82f) c = c.Lerp(new Color(0.50f, 0.47f, 0.42f), 0.7f);       // Kiesel
                 if (N(u * 60f, w * 60f + o2) > 0.86f && rr > 0.5f) c = c.Lerp(new Color(0.20f, 0.24f, 0.10f), 0.6f);   // Grasreste am Rand
-                c.A = al * al * 0.9f;
+                c.A = al * 0.95f;
                 img.SetPixel(x, y, c);
             }
         img.GenerateMipmaps();
