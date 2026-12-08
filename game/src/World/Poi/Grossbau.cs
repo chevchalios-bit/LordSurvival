@@ -672,8 +672,8 @@ public static class Grossbau
                 for (int j = -depth; j <= -1; j++)
                 {
                     var q = c.L.Zelle(i, j);
-                    Put(p, q.x, p.Yg - 1, q.z, BShape.Block, c.Bau.Fund, 0, PoiBlocks.Part.Fundament);   // Podest
-                    Column(c, q.x, p.Yg - 1, q.z, c.Bau.Fund);
+                    Put(p, q.x, p.Yg - 1, q.z, BShape.Block, PoiBlocks.PlinthMat, 0, PoiBlocks.Part.Fundament);   // Podest gemauert (FreeSlabEdges)
+                    Column(c, q.x, p.Yg - 1, q.z, PoiBlocks.PlinthMat);
                     Put(p, q.x, p.Yg + 2, q.z, BShape.Platte, BMat.Stahlbeton, SlabRot, PoiBlocks.Part.Vordach);
                     if (j == -depth && (i == i0 || i == i1))
                         for (int y = p.Yg; y < p.Yg + 2; y++) Put(p, q.x, y, q.z, BShape.Saeule, BMat.Stahl, 0, PoiBlocks.Part.Stuetze);
@@ -711,8 +711,8 @@ public static class Grossbau
             if (top - Boden(c, x, z) < 0.15f) break;
             int y = p.Yg - 1 - k / 2;
             if (p.Cells.ContainsKey((x, y, z))) break;
-            Put(p, x, y, z, k % 2 == 0 ? PoiBlocks.StepHigh : PoiBlocks.StepLow, c.Bau.Fund, rot, PoiBlocks.Part.Fundament);
-            Column(c, x, y, z, c.Bau.Fund);
+            Put(p, x, y, z, k % 2 == 0 ? PoiBlocks.StepHigh : PoiBlocks.StepLow, PoiBlocks.PlinthMat, rot, PoiBlocks.Part.Fundament);
+            Column(c, x, y, z, PoiBlocks.PlinthMat);
         }
     }
 
@@ -720,8 +720,8 @@ public static class Grossbau
     {
         var p = c.P;
         if (p.Yg - Boden(c, x, z) < 0.15f || p.Cells.ContainsKey((x, p.Yg - 1, z))) return;
-        Put(p, x, p.Yg - 1, z, PoiBlocks.Plate(4, 8), c.Bau.Fund, Rise(-o.x, -o.z), PoiBlocks.Part.Fundament);
-        Column(c, x, p.Yg - 1, z, c.Bau.Fund);
+        Put(p, x, p.Yg - 1, z, PoiBlocks.Plate(4, 8), PoiBlocks.PlinthMat, Rise(-o.x, -o.z), PoiBlocks.Part.Fundament);   // Rampe auf gemauertem Sockel
+        Column(c, x, p.Yg - 1, z, PoiBlocks.PlinthMat);
     }
 
     /// <summary>Außenleiter (Steigeisen) an der Fassade vom Gelände bis über die Attika: alternativer Weg aufs Dach (Kapitel 09).</summary>
@@ -1030,7 +1030,9 @@ public static class Grossbau
                 default: sz = new Vector3(0.65f, 0.2f, 0.65f); name = "Reifen"; m = Mat.Roof; lift = 0.1f; break;
             }
             if (yaw > 0.5f) sz = new Vector3(sz.Z, sz.Y, sz.X);
-            p.Props.Add((new Vector3(at.X, y + lift, at.Y), sz, name, m));
+            // Kleinkram ohne Kollision (Plan.Litter, POI-Designer 8.12.), Kartons, Säcke und Reifen als Hindernis
+            if (name is "Papier" or "Dose" or "Flasche" or "Laub") p.Litter.Add((new Vector3(at.X, y + lift, at.Y), sz, name, m));
+            else p.Props.Add((new Vector3(at.X, y + lift, at.Y), sz, name, m));
         }
         // drinnen: je Raum nach Fläche
         foreach (var (rect, s, raum) in c.Raeume)
