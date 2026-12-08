@@ -353,7 +353,7 @@ public partial class Main : Node3D
                     double cfm = await SmokeWorstFrame(4);
                     long cdn = NodesTotal() - m0;
                     CloseDialog(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                    res3.Add($"{cms:0.00} ms (Liste {CraftWindow.FillListMs:0.0}/Info {CraftWindow.FillInfoMs:0.0}/Rucksack {CraftWindow.FillInvMs:0.0}, schlechtestes Bild danach {cfm:0.0}) +{cdn} Knoten (Fenster {CountNodes(_bagWin)})");
+                    res3.Add($"{cms:0.00} ms (Liste {CraftWindow.FillListMs:0.0}/Info {CraftWindow.FillInfoMs:0.0}/Rucksack {CraftWindow.FillInvMs:0.0} · Kategorien {CraftWindow.ProfCats:0.0}/Plätze {CraftWindow.ProfList:0.0}/Rest {CraftWindow.ProfRest:0.0}, schlechtestes Bild danach {cfm:0.0}) +{cdn} Knoten (Fenster {CountNodes(_bagWin)})");
                     if (cdn >= 200) res3.Add("FEHLER zu viele Knoten");
                 }
                 SmokeLine("RAUCHTEST Rucksackfenster: " + string.Join(", ", res3));

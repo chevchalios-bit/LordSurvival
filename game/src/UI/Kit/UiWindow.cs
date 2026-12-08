@@ -145,10 +145,29 @@ public abstract partial class UiWindow : Control
     protected void SetTitle(string t) { if (_title != null) _title.Text = t.ToUpperInvariant(); }
 
     /// <summary>Kennzahlen rechts im Kopf neu setzen.</summary>
+    private readonly System.Collections.Generic.List<(Control box, Label la, Label lb)> _chips = new();
     protected void SetChips(params (string label, string value, Color? color)[] chips)
     {
+        // gleiche Anzahl und nur Chips im Kopf: Texte tauschen statt neu bauen (Kistenfenster bei jedem Auffrischen, Leistungsprüfer 8.12.)
+        if (_chips.Count == chips.Length && _headRight.GetChildCount() == chips.Length)
+        {
+            for (int i = 0; i < chips.Length; i++)
+            {
+                var (_, la, lb) = _chips[i];
+                if (la.Text != chips[i].label) la.Text = chips[i].label;
+                if (lb.Text != chips[i].value) lb.Text = chips[i].value;
+                lb.AddThemeColorOverride("font_color", chips[i].color ?? UiStyle.Gold);
+            }
+            return;
+        }
         foreach (var c in _headRight.GetChildren()) { _headRight.RemoveChild(c); c.QueueFree(); }
-        foreach (var (l, v, col) in chips) _headRight.AddChild(Chip(l, v, col));
+        _chips.Clear();
+        foreach (var (l, v, col) in chips)
+        {
+            var box = Chip(l, v, col);
+            _headRight.AddChild(box);
+            _chips.Add((box, (Label)box.GetChild(0).GetChild(0), (Label)box.GetChild(1).GetChild(0)));
+        }
     }
 
     protected void AddHeadControl(Control c) => _headRight.AddChild(c);

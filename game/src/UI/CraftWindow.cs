@@ -118,7 +118,7 @@ public partial class CraftWindow : Control
         FillInfoMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f;
         await ToSignal(tree, SceneTree.SignalName.ProcessFrame); if (my != _openSerial) return;
         t0 = System.Diagnostics.Stopwatch.GetTimestamp();
-        _inv.Refresh();
+        // Rucksackseite hat RefreshSlots im ersten Schritt schon gesetzt (nur bei geändertem Stand)
         FillInvMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f;
         _hiddenKeep = false; Position = Vector2.Zero;
         _inv.FirstSlot?.CallDeferred(Control.MethodName.GrabFocus);
@@ -400,9 +400,42 @@ public partial class CraftWindow : Control
     private bool Known(Recipe r) => r.Knowledge == null || _host.Known.Contains(r.Knowledge);
 
     /// <summary>Rezepte der Liste: an Stationen die eigenen, im Rucksack alle (fremde mit Stationshinweis, wie im Vorbild).</summary>
-    private IEnumerable<Recipe> Recipes() => Craft.All
-        .Where(r => Hand ? r.Station != StationKind.Schlafplatz : r.Station == _st.Kind)
-        .OrderBy(r => r.Station == _st.Kind ? 0 : 1).ThenBy(r => Known(r) ? 0 : 1);
+    // Rezeptreihenfolge zwischengespeichert, neu nur wenn sich das Wissen ändert (vorher LINQ-Sortierung je Auffrischen, 4×/s)
+    private readonly List<Recipe> _recipes = new();
+    private int _recipesKnown = -1;
+    private List<Recipe> Recipes()
+    {
+        if (_recipesKnown == _host.Known.Count && _recipes.Count > 0) return _recipes;
+        _recipesKnown = _host.Known.Count;
+        _recipes.Clear();
+        _recipes.AddRange(Craft.All
+            .Where(r => Hand ? r.Station != StationKind.Schlafplatz : r.Station == _st.Kind)
+            .OrderBy(r => r.Station == _st.Kind ? 0 : 1).ThenBy(r => Known(r) ? 0 : 1));
+        return _recipes;
+    }
+    private static Dictionary<StationKind, string> _kitBadge;
+    private static string KitBadge(StationKind k)
+    {
+        if (_kitBadge == null)
+        {
+            _kitBadge = new();
+            foreach (var kv in Craft.Kits) if (!_kitBadge.ContainsKey(kv.Value)) _kitBadge[kv.Value] = UiItems.Icon(kv.Key);
+        }
+        return _kitBadge.GetValueOrDefault(k) ?? "werk";
+    }
+    /// <summary>Billige Kennung des Rucksack- und Stationsstands: ändert sie sich nicht, bleiben Plätze und Infotafel unberührt.</summary>
+    private long StateSig()
+    {
+        long h = 17;
+        foreach (var kv in Inv.Items) h = h * 31 + (kv.Key.GetHashCode() ^ (kv.Value * 7919));
+        foreach (var kv in Inv.Inst) { h = h * 31 + kv.Value.Count; foreach (var d in kv.Value) h = h * 31 + d.Q * 1009 + (int)(d.Cond * 1000); }
+        foreach (var kv in _st.Stock) h = h * 31 + (kv.Key.GetHashCode() ^ kv.Value);
+        h = h * 31 + _host.Known.Count;
+        return h;
+    }
+    private Recipe[] _slotRecipe = Array.Empty<Recipe>();
+    private long[] _slotSig = Array.Empty<long>();
+    private bool[] _slotSel = Array.Empty<bool>();
 
     private List<string> Categories() => new[] { "Alle" }.Concat(Recipes().Select(r => r.Category).Distinct()).ToList();
 
@@ -411,15 +444,14 @@ public partial class CraftWindow : Control
     private int MaxCraft(Recipe r)
     {
         if (r.Station != _st.Kind || !Known(r)) return 1;
-        int max = 0;
-        while (max < 99 && Craft.Missing(r, Inv, _host.Known, max + 1, _st) == null) max++;
-        return max;
+        return Craft.MaxCount(r, Inv, _host.Known, _st);
     }
 
     // ───────────────────────── Auffrischen ─────────────────────────
 
     private void RefreshAll()
     {
+        _profT0 = System.Diagnostics.Stopwatch.GetTimestamp();
         foreach (var (s, b) in _sideBtns) UiStyle.SetActive(b, s == _side);
         if (_side == Side.Herstellen)
         {
@@ -447,18 +479,24 @@ public partial class CraftWindow : Control
             }
         }
         else if (_cats.GetChildCount() > 0) { foreach (var c in _cats.GetChildren()) { _cats.RemoveChild(c); c.QueueFree(); } _catNames.Clear(); }
+        long tc = System.Diagnostics.Stopwatch.GetTimestamp();
         RefreshSlots();
+        ProfCats = (tc - _profT0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
     }
+    private long _profT0;
+    public static double ProfCats, ProfList, ProfRest;
 
     private void RefreshSlots()
     {
+        long p0 = System.Diagnostics.Stopwatch.GetTimestamp(); long p1 = p0;
         if (_st.Removed) { _host.Close(); return; }
         var inv = Inv;
         _shown.Clear(); _repairs.Clear();
         if (_side == Side.Herstellen)
         {
-            _shown.AddRange(Recipes().Where(r => (_cat == "Alle" || r.Category == _cat)
-                && (_find.Length == 0 || r.Name.Contains(_find, StringComparison.CurrentCultureIgnoreCase))));
+            foreach (var r in Recipes())
+                if ((_cat == "Alle" || r.Category == _cat) && (_find.Length == 0 || r.Name.Contains(_find, StringComparison.CurrentCultureIgnoreCase)))
+                    _shown.Add(r);
             _listHead.Text = $"HERSTELLEN · {Craft.StationName(_st.Kind).ToUpperInvariant()} · {_shown.Count} REZEPTE";
         }
         else
@@ -481,9 +519,20 @@ public partial class CraftWindow : Control
             _recipeSlots.Add(s);
         }
         while (_recipeSlots.Count > need) { var s = _recipeSlots[^1]; _recipeSlots.RemoveAt(_recipeSlots.Count - 1); s.QueueFree(); }
+        if (_slotRecipe.Length != _recipeSlots.Count) { _slotRecipe = new Recipe[_recipeSlots.Count]; _slotSig = new long[_recipeSlots.Count]; _slotSel = new bool[_recipeSlots.Count]; for (int k = 0; k < _slotSig.Length; k++) _slotSig[k] = long.MinValue; }
+        long sig = StateSig();
         for (int k = 0; k < _recipeSlots.Count; k++)
         {
             var s = _recipeSlots[k];
+            if (_side == Side.Herstellen)
+            {
+                // nur geänderte Plätze anfassen (gleiches Rezept, gleicher Stand, gleiche Auswahl → nichts setzen)
+                var rk = off + k < _shown.Count ? _shown[off + k] : null;
+                bool sel = rk != null && rk == _sel;
+                if (_slotSig[k] == sig && _slotRecipe[k] == rk && _slotSel[k] == sel && s.Index == off + k) continue;
+                _slotSig[k] = sig; _slotRecipe[k] = rk; _slotSel[k] = sel;
+            }
+            else _slotSig[k] = long.MinValue;
             s.Index = off + k;
             s.Locked = s.Dim = s.Selected = false; s.Caption = null; s.Badge = null; s.CountText = null; s.Background = null; s.CaptionTop = true; s.CaptionColor = UiStyle.Gold;
             if (_side == Side.Herstellen)
@@ -495,7 +544,7 @@ public partial class CraftWindow : Control
                 s.Set(r.Out.id, r.Out.n, Inventory.IsDurable(r.Out.id) ? Craft.QualityOf(r.Station) : 0);
                 s.Locked = !known;
                 s.Dim = !can;
-                if (!here) s.Badge = UiItems.Icon(Craft.Kits.FirstOrDefault(x => x.Value == r.Station).Key) ?? "werk";
+                if (!here) s.Badge = KitBadge(r.Station);
                 else if (r.Tool != null) s.Badge = "topf";
                 s.Selected = r == _sel;
                 s.TooltipText = r.Name + (!known ? " (Wissen fehlt)" : !here ? $" ({Craft.StationName(r.Station)})" : can ? "" : " (Zutaten fehlen)");
@@ -512,6 +561,8 @@ public partial class CraftWindow : Control
             }
         }
 
+        p1 = System.Diagnostics.Stopwatch.GetTimestamp();
+        ProfList = (p1 - p0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
         for (int k = 0; k < _queue.Count; k++)
         {
             var s = _queue[k];
@@ -562,8 +613,13 @@ public partial class CraftWindow : Control
             _withdraw.Disabled = _st.Stock.Count == 0;
         }
         _noteLabel.Text = _note ?? WaitReason() ?? "";
-        _inv.Refresh();
+        // Rucksackseite nur bei geändertem Stand neu setzen (vorher bei jedem Auffrischen, 4×/s und doppelt beim Öffnen)
+        long isig = sig * 31 + (_item?.GetHashCode() ?? 0) * 17 + (_inv.Current?.GetHashCode() ?? 0);
+        if (isig != _invSig) { _invSig = isig; _inv.Refresh(); }
+        ProfRest = (System.Diagnostics.Stopwatch.GetTimestamp() - p1) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
     }
+    private long _invSig = long.MinValue;
+
 
     private string WaitReason()
     {
@@ -586,17 +642,27 @@ public partial class CraftWindow : Control
         ShowSelection();
     }
 
+    private (Side side, Recipe sel, InvEntry item, Durable rep, int amount, long sig) _infoKey;
     private void ShowSelection()
+    {
+        // Infotafel nur neu setzen, wenn sich Auswahl oder Stand geändert hat (Leistungsprüfer 8.12. 20:11)
+        var key = (_side, _sel, _item, _repair, _amount, StateSig());
+        if (key == _infoKey) { RefreshSlots(); return; }
+        ShowSelectionCore();
+        _infoKey = key;
+        RefreshSlots();
+    }
+    private void ShowSelectionCore()
     {
         if (_side == Side.Reparieren) { if (_repair != null) ShowRepair(); else _info.Empty("Nichts zu reparieren. Werkzeuge und Waffen nutzen sich ab und werden hier mit Schrott oder Holz instand gesetzt."); }
         else if (_sel != null) ShowRecipe();
         else if (_item != null) ShowItem();
         else _info.Empty("Rezept oder Gegenstand wählen.");
-        RefreshSlots();
     }
 
     private void ShowRecipe()
     {
+        _infoKey = default;
         var r = _sel;
         var inv = Inv;
         bool known = Known(r), here = r.Station == _st.Kind;
@@ -636,6 +702,7 @@ public partial class CraftWindow : Control
 
     private void ShowItem()
     {
+        _infoKey = default;
         var e = _item;
         var inv = Inv;
         if (e == null || inv.Count(e.Id) <= 0) { _item = null; _info.Empty("Rezept oder Gegenstand wählen."); return; }
@@ -666,6 +733,7 @@ public partial class CraftWindow : Control
 
     private void ShowRepair()
     {
+        _infoKey = default;
         var d = _repair; var id = _repairId;
         var inv = Inv;
         if (d == null || !inv.Inst.TryGetValue(id, out var l) || !l.Contains(d)) { _repair = null; _info.Empty("Stück wählen."); return; }

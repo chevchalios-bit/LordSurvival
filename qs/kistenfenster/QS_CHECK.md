@@ -39,3 +39,18 @@ Offen P2: Kiste Wiederöffnen noch +16/−3 Knoten (Ziel 0).
 - Rauchtest misst Abschnitte und das schlechteste der 4 Bilder danach, dazu die Grundlinie ohne Fenster.
 - Cloud: Grundlinie 7,0 ms; Kiste wieder 3,5–4,2 ms im Öffnungsbild, Bilder danach 6,3–6,5 (= Grundlinie); Rucksack 6,5–6,8 ms, Bilder danach 10,7–11,4.
 - Größte Posten Rucksack: Rezeptliste ~6 ms, Infotafel ~5 ms (Cloud). Nächster Schritt, falls der PC-Lauf nicht reicht: Rezeptliste ohne LINQ und nur geänderte Plätze setzen.
+
+## Nachtrag 8.12. 20:50 (Leistungsprüfer 20:11: Liste ohne LINQ, nur geänderte Plätze, Info nur bei neuer Auswahl)
+- CraftWindow: Rezeptreihenfolge zwischengespeichert (neu nur bei geändertem Wissen), Filter ohne LINQ, Plätze nur bei geändertem Rezept/Stand/Auswahl (StateSig), Kit-Symbol aus statischer Tabelle.
+- Infotafel nur bei geänderter Auswahl, Menge oder Stand. MaxCraft über Craft.MaxCount (Verdoppeln/Halbieren, ≤ 14 statt bis zu 99 Prüfungen), Test CraftMaxCountTest (42 Fälle gleich der alten Zählschleife).
+- Rucksackseite im Herstellfenster nur bei geändertem Stand (vorher bei jedem Auffrischen, 4× je Sekunde und doppelt beim Öffnen).
+- UiStyle.SetActive merkt den Zustand je Knopf (vorher 5 neue StyleBoxen und Theme-Neuberechnung je Aufruf, Hauptposten 3–5 ms).
+- UiWindow.SetChips und Kisten-Infozeilen tauschen nur Texte (P2 +16 Knoten beim Wiederöffnen behoben, jetzt +3/−3 durch Tooltip/Fokus).
+
+| Cloud, Rauchtest | vorher (Stand 20:00) | nachher |
+|---|---|---|
+| Grundlinie (schlechtestes von 4 Bildern) | 7,0 ms | 6,3–7,3 ms |
+| Kiste Wiederöffnen, Öffnungsbild | 3,5–4,2 ms | 0,6–0,9 ms |
+| Kiste, Bilder danach | 6,3–6,5 ms | 7,2–8,0 ms (Grundlinie) |
+| Rucksack Öffnen | 6,5–6,8 ms | 0,24–0,38 ms |
+| Rucksack, Bilder danach | 10,7–11,4 ms | 7,1–7,4 ms (Grundlinie) |

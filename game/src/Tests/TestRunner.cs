@@ -126,6 +126,7 @@ public static partial class TestRunner
         Run(SurvivalRatesTest);
         Run(SurvivalSaveTest);
         Run(StationFootprintTest);
+        Run(CraftMaxCountTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -1383,6 +1384,29 @@ public static partial class TestRunner
         bool modelFits = 1.8f <= w && 0.8f <= d;   // Code-Werkbank 1,8 × 0,8 m (Main.BuildStation) passt in die Felder
         Check("Werkbank belegt 2 × 1 Felder (B41-7)", fit && n == 2 && other && !second && !blocked && rx == 1 && rz == 2 && MathF.Abs(ry - MathF.PI / 2) < 1e-4f && modelFits,
             $"Felder {n}, Mitte ({cx:0.0}, {cz:0.0}) Drehung {yaw:0.00}, Feuer daneben abgewiesen {!second}, Block im Weg abgewiesen {!blocked}, gedreht {rx} × {rz}");
+    }
+
+    private static void CraftMaxCountTest()
+    {
+        // Leistungsprüfer 8.12.: MaxCount (Verdoppeln/Halbieren) liefert dasselbe wie die alte Zählschleife bis 99
+        var known = new HashSet<string>(Craft.Knowledge.Keys);
+        var hand = new StationState { Kind = StationKind.Hand };
+        int checkedN = 0, bad = 0; string first = null;
+        foreach (int amount in new[] { 0, 1, 3, 7, 40, 500 })
+        {
+            var inv = new Inventory();
+            foreach (var id in new[] { "stoff", "holz", "schrott", "stein", "nagel", "naegel", "faser", "kohle" }) if (Inventory.Defs.ContainsKey(id)) inv.Add(id, amount);
+            foreach (var r in Craft.All)
+            {
+                if (r.Station != StationKind.Hand) continue;
+                int lin = 0;
+                while (lin < 99 && Craft.Missing(r, inv, known, lin + 1, hand) == null) lin++;
+                int bin = Craft.MaxCount(r, inv, known, hand);
+                checkedN++;
+                if (lin != bin) { bad++; first ??= $"{r.Id} bei {amount}: Schleife {lin}, MaxCount {bin}"; }
+            }
+        }
+        Check("Herstellen: größte Anzahl per Halbieren wie Zählschleife", bad == 0 && checkedN > 20, $"{checkedN} Fälle, abweichend {bad}{(first != null ? " · " + first : "")}");
     }
 
     private static void SettingsDefaultsTest()

@@ -52,6 +52,7 @@ public partial class ContainerWindow : UiWindow
     private Label _count;
     private InvEntry _sel;      // gewähltes Fach der Kiste
     private VBoxContainer _facts;
+    private readonly List<(Control row, Label name, Label value)> _factRows = new();
 
     public ContainerWindow(IUiHost host, ContainerData c) : base(host.Close)
     {
@@ -221,8 +222,25 @@ public partial class ContainerWindow : UiWindow
         }
         _count.Text = $"{_entries.Count} / {_c.Slots} Plätze";
         SetChips(("Plätze", $"{_entries.Count} / {_c.Slots}", _entries.Count >= _c.Slots ? UiStyle.Bad : null), ("Last", $"{UiStyle.Kg(_host.Inv.Mass)} / {_host.Inv.Capacity:0} kg", _host.Inv.Mass > _host.Inv.Capacity ? UiStyle.Bad : UiStyle.Ink));
-        ClearChildren(_facts);
-        foreach (var (n, val, col) in _c.Facts) _facts.AddChild(Row(n, val, col));
+        // Zeilen wiederverwenden (vorher je Auffrischen neu gebaut: +16 Knoten beim Wiederöffnen, Leistungsprüfer P2)
+        while (_factRows.Count < _c.Facts.Count)
+        {
+            var r = Row("", "");
+            _facts.AddChild(r);
+            var hb = r.GetChild(0);
+            _factRows.Add((r, (Label)hb.GetChild(0), (Label)hb.GetChild(1)));
+        }
+        for (int i = 0; i < _factRows.Count; i++)
+        {
+            var (r, ln, lv) = _factRows[i];
+            bool on = i < _c.Facts.Count;
+            r.Visible = on;
+            if (!on) continue;
+            var (n, val, col) = _c.Facts[i];
+            if (ln.Text != n) ln.Text = n;
+            if (lv.Text != val) lv.Text = val;
+            lv.AddThemeColorOverride("font_color", col ?? UiStyle.Ink);
+        }
     }
 
     private InvEntry EntryOf(Slot s) => s != null && s.Index < _entries.Count ? _entries[s.Index] : null;
