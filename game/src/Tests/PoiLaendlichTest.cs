@@ -48,7 +48,7 @@ public static class PoiLaendlichTest
         var problems = new List<string>();
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
         var variants = new Dictionary<BuildingKind, HashSet<int>>();
-        int n = 0, maxCells = 0, litterB = 0; long cells = 0, litterN = 0;
+        int n = 0, maxCells = 0, litterB = 0, s1Min = int.MaxValue; long cells = 0, litterN = 0;
         var lintel = PoiBlocks.Lintel;
         foreach (var w in worlds)
             foreach (var s in w.Settlements)
@@ -86,6 +86,14 @@ public static class PoiLaendlichTest
                     if (litter.Count == 0) problems.Add($"{id}: ohne Streugut");
                     foreach (var o in b.Openings.Where(o => o.Door))
                         if (litter.Any(q => q.name != "Stroh" && new Vector2(q.c.X, q.c.Z).DistanceTo(o.Outside) < 0.9f)) { problems.Add($"{id}: Streugut vor Tür/Tor"); break; }
+                    // Liste S1 (GEGEN_STERIL.md): Umfeldring 0–5 m belegt
+                    {
+                        var ring = b.Footprint.Grow(5f);
+                        int outN = p.Props.Concat(p.Litter).Count(q => !b.Footprint.HasPoint(new Vector2(q.c.X, q.c.Z)) && ring.HasPoint(new Vector2(q.c.X, q.c.Z)));
+                        int need = b.State switch { PoiState.Intakt => 8, PoiState.Zerstoert => 12, _ => 15 };
+                        s1Min = Math.Min(s1Min, outN);
+                        if (outN < need) problems.Add($"{id}: Umfeld nur {outN} Teile (S1 ≥ {need})");
+                    }
                     // Schläfer (Roadmap R28): Zombie-Art „bauer“, mindestens ein Platz
                     if (b.ZombieArt != "bauer" || p.Sleepers.Count == 0) problems.Add($"{id}: ohne Schläfer/Zombie-Art ({b.ZombieArt}, {p.Sleepers.Count})");
                     // Grundplatten (gemeinsame Prüfung #18 f366f48): keine Betonfläche auf Bodenhöhe mit freier Kante > 0,55 m über Gelände
@@ -153,7 +161,7 @@ public static class PoiLaendlichTest
                 if (seen.GetValueOrDefault((k, st)) == 0) problems.Add($"{k} {st} kommt in keiner Welt vor");
             if (variants.GetValueOrDefault(k)?.Count is not >= 3) problems.Add($"{k}: nur {variants.GetValueOrDefault(k)?.Count ?? 0} Varianten");
         }
-        string detail = $"{n} Gebäude, Ø {(n > 0 ? cells / n : 0)} Blöcke (max. {maxCells}), Ø {(litterB > 0 ? (float)litterN / litterB : 0):0.0} Streugut-Teile; " + string.Join(", ", seen.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key.Item1} {kv.Key.Item2} {kv.Value}"));
+        string detail = $"{n} Gebäude, Ø {(n > 0 ? cells / n : 0)} Blöcke (max. {maxCells}), Ø {(litterB > 0 ? (float)litterN / litterB : 0):0.0} Streugut-Teile, Umfeld min. {s1Min}; " + string.Join(", ", seen.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key.Item1} {kv.Key.Item2} {kv.Value}"));
         return (problems.Count == 0, problems.Count == 0 ? detail : string.Join("; ", problems.Take(12)) + $" ({problems.Count} Befunde) · " + detail);
     }
 
