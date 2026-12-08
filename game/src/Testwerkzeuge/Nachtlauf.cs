@@ -133,6 +133,7 @@ public partial class Main
         sb.Append($"- Testwelt Seed {TestweltSeed} · {_nlTage} Spieltage à {_nlTagesMinuten:0.#} min · Hordennacht am letzten Tag 22–4 Uhr\n");
         sb.Append($"- System: CPU {OS.GetProcessorName()} · GPU {RenderingServer.GetVideoAdapterName()} · {DisplayServer.GetName()}{(DisplayServer.GetName() == "headless" ? " (ohne Bild: FPS nicht aussagekräftig, nur Stabilität)" : "")}\n");
         sb.Append($"- Laufzeit {(DateTime.Now - _nlStart).TotalMinutes:0} min · Ladezeit: {_nlLadezeit}\n");
+        sb.Append($"- Kosten der Fehlerwache: {WacheKostenText()}\n");
         sb.Append($"- Bot: {_kills - _nlKillsStart} Zombies erledigt, {_nlSchlaege} Schläge, {_nlKisten} Kisten durchsucht, {_nlFeststecken}× festgesteckt, {_nlTode} Tode\n");
         sb.Append(string.Format(c, "- Speicher am Ende: verwaltet {0:0} MB · Godot statisch Spitze {1:0} MB · GC 0/1/2 {2}/{3}/{4}\n",
             GC.GetTotalMemory(false) / 1048576.0, OS.GetStaticMemoryPeakUsage() / 1048576.0, GC.CollectionCount(0), GC.CollectionCount(1), GC.CollectionCount(2)));
@@ -173,10 +174,11 @@ public partial class Main
     /// <summary>Bot je Physiktakt: kämpfen, sonst zur nächsten Kiste laufen und durchsuchen; Feststecken erkennen.</summary>
     private void NachtlaufPhysik(double delta)
     {
-        if (!_nlBereit || !_playing || _busy || _player == null) return;
+        if (!_playing || _busy || _player == null) return;
+        if (_player.Surv.Dead) { _nlTode++; Respawn(false); _player.Surv.HealthMax = 1e9f; _player.Surv.Health = 1e9f; return; }
+        if (!_nlBereit) return;
         float dt = (float)delta;
         _nlTakt++;
-        if (_player.Surv.Dead) { _nlTode++; Respawn(false); _player.Surv.HealthMax = 1e9f; _player.Surv.Health = 1e9f; return; }
         _player.Surv.Health = _player.Surv.HealthMax; _player.Surv.Food = 90; _player.Surv.Water = 90; _player.Surv.Stamina = _player.Surv.StaminaMax;
 
         if (_nlFensterTakte >= 0)

@@ -44,6 +44,10 @@ public partial class Main
     private long _wacheBelegtVor, _wacheBelegtBild;
     private float _unterGrundSek;
     private int _wachePosTakt;
+    /// <summary>Kosten je Bild (Ober-QS P1-2): Wache selbst und RucklerFlags (in ProcessGemessen), Stopwatch-Takte.</summary>
+    internal long WacheRfTicks, WacheTicks, WacheBilder;
+    /// <summary>Nach einem Bericht (Text bauen, Bild anstoßen) 2 s keine Ruckler/Freezes werten: der Bericht soll sich nicht selbst melden.</summary>
+    private double _wacheRuheBis;
     private readonly HashSet<string> _zustandGemeldet = new();
     private string _berichtOrdner, _laeuftDatei;
     /// <summary>Berichte dieser Sitzung (für den Nachtlauf-Bericht): Art → Anzahl, und die Ordnernamen.</summary>
@@ -85,6 +89,7 @@ public partial class Main
     /// <summary>Sauberes Ende (Knoten verlässt den Baum beim Beenden): Merkdatei weg. Bei Absturz bleibt sie und meldet sich beim nächsten Start.</summary>
     internal void WacheEnde()
     {
+        if (WacheBilder > 0) GD.Print("FEHLERWACHE Kosten: " + WacheKostenText());
         try { if (_laeuftDatei != null) { File.Delete(_laeuftDatei); File.Delete(_laeuftDatei + ".pos"); } } catch { }
         if (_logger != null) { OS.RemoveLogger(_logger); _logger = null; }
     }
@@ -99,6 +104,17 @@ public partial class Main
     /// <summary>Je Bild (Werkzeug-Knoten, nach Main._Process): Bildzeit, Ruckler, Logger-Eingang, Zustand je Sekunde. Nur Zahlen, keine Belegung.</summary>
     private void WacheTick(double delta)
     {
+        long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        WacheTickInnen(delta);
+        WacheTicks += System.Diagnostics.Stopwatch.GetTimestamp() - t0; WacheBilder++;
+    }
+
+    internal string WacheKostenText() => WacheBilder == 0 ? "keine Bilder" : string.Format(CultureInfo.GetCultureInfo("de-DE"),
+        "Wache Ø {0:0.0} µs/Bild, RucklerFlags Ø {1:0.0} µs/Bild über {2} Bilder",
+        WacheTicks * 1e6 / System.Diagnostics.Stopwatch.Frequency / WacheBilder, WacheRfTicks * 1e6 / System.Diagnostics.Stopwatch.Frequency / WacheBilder, WacheBilder);
+
+    private void WacheTickInnen(double delta)
+    {
         if (_logger != null && !_logger.Eingang.IsEmpty) WacheLogEingang();
         bool imSpiel = _playing && !_busy && !_paused;
         if (!imSpiel) { _wacheSeitStart = 0; return; }
@@ -112,7 +128,7 @@ public partial class Main
         if (!_wacheAn || _wacheSeitStart < 10) { _wacheMittel = ms; return; }   // Ladephase und Weltaufbau ausgenommen (Leistungsprüfer 8.12.)
 
         // Ruckler/Freeze nur, wenn das Spiel sonst flüssig läuft: in der Cloud (3–20 FPS) oder ohne Fenster wäre jedes Bild ein „Freeze“
-        bool flüssig = _wacheMittel < FrameStats.RucklerMs && DisplayServer.GetName() != "headless";
+        bool flüssig = _wacheMittel < FrameStats.RucklerMs && DisplayServer.GetName() != "headless" && _now >= _wacheRuheBis;
         if (flüssig && ms > FrameStats.RucklerMs)
         {
             _rucklerGesamt++;
@@ -216,24 +232,57 @@ public partial class Main
         string text;
         try { text = BerichtText(art, titel, details); }
         catch (Exception e) { text = $"# {titel}\n\n{details}\n\n(Kontext nicht lesbar: {e.Message})\n"; }
-        Image img = null;
-        try
-        {
-            if (bild && DisplayServer.GetName() != "headless" && _playing) img = GetViewport().GetTexture().GetImage();
-        }
-        catch { img = null; }
+        bool mitBild = bild && DisplayServer.GetName() != "headless" && _playing && BildAsync(Path.Combine(ordner, "bild.jpg"));
         Task.Run(() =>
         {
             try
             {
                 Directory.CreateDirectory(ordner);
-                File.WriteAllText(Path.Combine(ordner, "bericht.md"), text + (img != null ? "\n![Bild](bild.jpg)\n" : ""));
-                img?.SaveJpg(Path.Combine(ordner, "bild.jpg"), 0.85f);
+                File.WriteAllText(Path.Combine(ordner, "bericht.md"), text + (mitBild ? "\n![Bild](bild.jpg)\n" : ""));
             }
             catch { }
         });
+        _wacheRuheBis = _now + 2;
         GD.Print($"FEHLERBERICHT {art}: {titel} → {ordner}");
         if (_hud != null && _playing && art is "manuell") _hud.Message($"Fehlerbericht gespeichert: {ordner}", _now, 5);
+    }
+
+    /// <summary>
+    /// Bild ohne Anhalten (Ober-QS P1-1): Viewport-Textur über RenderingDevice.TextureGetDataAsync zurücklesen, ein paar Bilder später
+    /// kommt der Rückruf, das JPG entsteht im Hintergrund. Kein synchrones GetImage im Spiel (das wartet auf die GPU = möglicher Freeze).
+    /// Ohne RenderingDevice (Compatibility) oder bei unbekanntem Format: kein Bild.
+    /// </summary>
+    private bool BildAsync(string datei)
+    {
+        try
+        {
+            var rd = RenderingServer.GetRenderingDevice();
+            if (rd == null) return false;
+            var tex = RenderingServer.TextureGetRdTexture(GetViewport().GetTexture().GetRid(), false);
+            if (!tex.IsValid) return false;
+            var f = rd.TextureGetFormat(tex);
+            Image.Format bildFormat;
+            switch (f.Format)
+            {
+                case RenderingDevice.DataFormat.R8G8B8A8Unorm: case RenderingDevice.DataFormat.R8G8B8A8Srgb: bildFormat = Image.Format.Rgba8; break;
+                case RenderingDevice.DataFormat.R16G16B16A16Sfloat: bildFormat = Image.Format.Rgbah; break;
+                default: GD.Print($"FEHLERBERICHT: Bildformat {f.Format} nicht unterstützt, Bericht ohne Bild"); return false;
+            }
+            int w = (int)f.Width, h = (int)f.Height;
+            rd.TextureGetDataAsync(tex, 0, Callable.From<byte[]>(daten => Task.Run(() =>
+            {
+                try
+                {
+                    var img = Image.CreateFromData(w, h, false, bildFormat, daten);
+                    if (bildFormat != Image.Format.Rgba8) { img.LinearToSrgb(); img.Convert(Image.Format.Rgba8); }
+                    Directory.CreateDirectory(Path.GetDirectoryName(datei));
+                    img.SaveJpg(datei, 0.85f);
+                }
+                catch { }
+            })));
+            return true;
+        }
+        catch { return false; }
     }
 
     private string BerichtText(string art, string titel, string details)

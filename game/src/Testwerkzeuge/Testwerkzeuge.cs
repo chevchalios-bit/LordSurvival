@@ -206,6 +206,6 @@ public partial class Main
     {
         if (_nachtlaufAn) NachtlaufPhysik(delta);
         if (_testweltHordeNach > 0) TestweltHordeTick(delta);
-        if (DebugUnverwundbar && _player != null) _player.Surv.Protect = 1f;
+        if ((DebugUnverwundbar || _nachtlaufAn) && _player != null) _player.Surv.Protect = 1f;   // Nachtlauf: schon ab Weltstart (Cloud-Lauf 8.12.: Tod vor Phasenbeginn)
     }
 }

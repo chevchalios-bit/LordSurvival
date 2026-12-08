@@ -2095,7 +2095,7 @@ public partial class Main : Node3D
         LordSurvival.Core.AllocProbe.Frame();
         _frames.Add(delta * 1000.0);
         int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
-        if (_measuring || _wacheAn) _frameFlags = RucklerFlags(g0, g1, g2);   // auch für automatische Fehlerberichte (Ruckler-Merkmale)
+        if (_measuring || _wacheAn) { long rfT0 = Stopwatch.GetTimestamp(); _frameFlags = RucklerFlags(g0, g1, g2); WacheRfTicks += Stopwatch.GetTimestamp() - rfT0; }   // auch für automatische Fehlerberichte (Ruckler-Merkmale), Kosten gemessen (Ober-QS P1-2)
         if (_measuring && delta * 1000.0 > FrameStats.BudgetMs)
         {
             // Ursache des langsamen Bildes zuordnen (Zustand des vorherigen Bildes)

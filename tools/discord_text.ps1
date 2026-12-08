@@ -1,11 +1,14 @@
 ﻿# Schickt eine reine Textnachricht (ohne Bild) an den Discord-Kanal LordSurvival.
 #   powershell -ExecutionPolicy Bypass -File tools\discord_text.ps1 -Text "Nachricht" [-Name "LordSurvival Nachtlauf"]
+#   Trockenlauf: vorher `$env:LS_DISCORD_TROCKEN = '1'`
 # Die Webhook-URL steht nur in <Projekt>\_geheim\discord_webhook.txt (nie im Repo). Fehlt sie, passiert nichts (Code 3).
 param(
     [Parameter(Mandatory = $true)][string]$Text,
     [string]$Name = 'LordSurvival'
 )
 $ErrorActionPreference = 'Stop'
+# Trockenlauf (Tests): LS_DISCORD_TROCKEN=1 zeigt nur, was gesendet würde, und endet mit Code 4 (zählt nicht als gesendet)
+if ($env:LS_DISCORD_TROCKEN -eq '1') { Write-Output "TROCKENLAUF, nicht gesendet ($Name):"; Write-Output $Text; exit 4 }
 $wurzel = Split-Path -Parent $PSScriptRoot
 $geheim = Join-Path $wurzel '_geheim\discord_webhook.txt'
 if (-not (Test-Path $geheim)) { Write-Output "Kein Discord-Webhook eingerichtet ($geheim), nichts gesendet."; exit 3 }
