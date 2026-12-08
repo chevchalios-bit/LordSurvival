@@ -119,6 +119,43 @@ public sealed class Population
     public int UpperSleepers;
     public int Sleepers;
 
+    public int GrossSleepers;   // Schläfer in Großbauten (Test, Messung)
+
+    /// <summary>Schläfer in einem Großbau (POI-Bauer 3): Raum nach Fläche gewählt, Punkt auf einer Bodenzelle des Laufrasters, Höhe des Geschosses.</summary>
+    private bool GrossSleeper(Building hb, int h, Rng r, Random rnd, long key, TileState st, ref int made)
+    {
+        var g = hb.Gross;
+        float total = 0;
+        foreach (var room in g.Rooms) total += room.Rect.Area;
+        for (int t = 0; t < 8; t++)
+        {
+            float pick = r.Range(0, total);
+            var rm = g.Rooms[0];
+            foreach (var room in g.Rooms) { rm = room; pick -= room.Rect.Area; if (pick <= 0) break; }
+            if (rm.Storey >= g.StoreyY.Length) continue;
+            float x = r.Range(rm.Rect.Position.X, rm.Rect.End.X), z = r.Range(rm.Rect.Position.Y, rm.Rect.End.Y);
+            int cx = (int)MathF.Floor(x) - g.X0, cz = (int)MathF.Floor(z) - g.Z0;
+            if ((uint)cx >= (uint)g.W || (uint)cz >= (uint)g.D) continue;
+            if (g.Walk[(rm.Storey * g.D + cz) * g.W + cx] != GrossbauDaten.Boden) continue;
+            x = g.X0 + cx + 0.5f + r.Range(-0.2f, 0.2f); z = g.Z0 + cz + 0.5f + r.Range(-0.2f, 0.2f);   // Zellmitte: nie halb in der Wand
+            int si = _sim.Spawn(x, z, rnd, ZState.Idle, -1, key);
+            if (si < 0) return false;
+            _sim.House[si] = (short)h; _sim.Sleep[si] = 1; _sim.Storey[si] = rm.Storey; _sim.Y[si] = g.StoreyY[rm.Storey];
+            if (rm.Storey > 0) UpperSleepers++;
+            st.Alive++; made++; Sleepers++; GrossSleepers++;
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>Test/Vorschau: n Schläfer direkt in Großbau h setzen (gleicher Weg wie beim Bevölkern).</summary>
+    public int SleepInGross(int h, int n, ulong seed, Random rnd)
+    {
+        var r = new Rng(seed); var st = new TileState(); int made = 0;
+        for (int k = 0; k < n * 3 && made < n; k++) GrossSleeper(_w.Houses[h], h, r, rnd, long.MinValue, st, ref made);
+        return made;
+    }
+
     private int HouseAtGround(float x, float z)
     {
         int box = _w.Obstacles.Find(x, z, -0.8f);
@@ -164,6 +201,12 @@ public sealed class Population
                         int h = _w.Obstacles.Inside(x, z, -0.8f) ? HouseAtGround(x, z) : -1;
                         if (h < 0 || r.Next() > SleeperChance) continue;
                         var hb = _w.Houses[h];
+                        if (hb.Gross is { Walk: not null } && hb.Gross.Rooms.Count > 0)
+                        {
+                            // Großbau: Raum aus den Bauer-Daten, alle Geschosse, nur auf Bodenzellen (nie Treppe, Loch, Wand)
+                            if (!GrossSleeper(hb, h, r, rnd, key, st, ref made)) continue;
+                            break;
+                        }
                         var ir = hb.RoomRect(hb.RoomOf(new Vector2(x, z))).Grow(-0.5f);
                         x = Math.Clamp(x, ir.Position.X, ir.End.X); z = Math.Clamp(z, ir.Position.Y, ir.End.Y);
                         // zweigeschossige Häuser: jeder zweite Schläfer liegt oben (nie im Treppenloch)

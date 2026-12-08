@@ -78,7 +78,8 @@ public sealed class Inventory
     public readonly Dictionary<string, int> Items = new();
     public float Capacity = 32f;
 
-    public float Mass => Items.Sum(kv => Defs[kv.Key].Mass * kv.Value);
+    // B41-3: ohne LINQ (Sum mit Lambda legte je Aufruf einen Enumerator an; Encumbrance läuft beim Bewegen)
+    public float Mass { get { float m = 0; foreach (var kv in Items) m += Defs[kv.Key].Mass * kv.Value; return m; } }
 
     /// <summary>0 bis 1: wie stark die Last die Bewegung bremst.</summary>
     public float Encumbrance => Math.Clamp((Mass - Capacity) / (Capacity * 0.5f), 0f, 1f);
@@ -192,7 +193,8 @@ public sealed class Inventory
     public Dictionary<string, List<float[]>> ExportDurables() => Inst.ToDictionary(kv => kv.Key, kv => kv.Value.Select(x => new[] { (float)x.Q, x.Cond }).ToList());
 
     public static readonly string[] LootTables = { "haus", "scheune", "laden", "bunker_vorrat", "bunker_technik", "bunker_kranken", "bunker_lager", "keller",
-        "bunker_labor", "bunker_archiv", "bunker_geheim", "bunker_sicherung", "kueche", "schlafzimmer", "lager", "werkstatt" };
+        "bunker_labor", "bunker_archiv", "bunker_geheim", "bunker_sicherung", "kueche", "schlafzimmer", "lager", "werkstatt",
+        "apotheke", "baeckerei", "supermarkt", "autowerkstatt" };   // Gewerbe (POI-Bauer 2, ls-gen-3.1)
 
     /// <summary>Beute einer Kiste aus game/data/beute.json (R-L1–R-L3); Zustand des Gebäudes ändert Würfe und Gewichte.</summary>
     public static Dictionary<string, int> RollLoot(ulong seed, string table, LootState state = LootState.Normal, int lootStage = 1) => LootData.Roll(seed, table, state, lootStage);

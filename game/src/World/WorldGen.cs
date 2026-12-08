@@ -1164,13 +1164,18 @@ public sealed class StaticGrid
     public bool PushOut(ref float x, ref float z, float r) => PushOut(ref x, ref z, r, float.NaN, out _);
 
     /// <summary>Wie PushOut, aber nur Boxen in Körperhöhe (y = Füße; NaN = alle) und mit der zuletzt berührten Box.</summary>
-    public bool PushOut(ref float x, ref float z, float r, float y, out int hit)
+    public bool PushOut(ref float x, ref float z, float r, float y, out int hit, int depth = 0)
     {
         hit = -1;
-        int cx = (int)MathF.Floor(x / _cell), cz = (int)MathF.Floor(z / _cell);
+        // nur die Zellen, die der Kreis samt Spielraum berührt (Zelle 16 m: meist 1 statt 9 Nachschläge, LP-14).
+        // Jede Box steht in allen Zellen, die sie überdeckt; der Spielraum deckt mehrere Schübe je Aufruf ab.
+        float mg = r + PushMargin;
+        int x0 = (int)MathF.Floor((x - mg) / _cell), x1 = (int)MathF.Floor((x + mg) / _cell);
+        int z0 = (int)MathF.Floor((z - mg) / _cell), z1 = (int)MathF.Floor((z + mg) / _cell);
+        float sx = x, sz = z;
         bool moved = false;
-        for (int gx = cx - 1; gx <= cx + 1; gx++)
-            for (int gz = cz - 1; gz <= cz + 1; gz++)
+        for (int gx = x0; gx <= x1; gx++)
+            for (int gz = z0; gz <= z1; gz++)
             {
                 if (!_cells.TryGetValue(Key(gx, gz), out var l)) continue;
                 foreach (int id in l)
@@ -1195,8 +1200,17 @@ public sealed class StaticGrid
                     moved = true; hit = id;
                 }
             }
+        // weit aus einer Box gesprungen (Kreismitte lag innen): am neuen Ort noch einmal prüfen
+        if (moved && (MathF.Abs(x - sx) > PushMargin || MathF.Abs(z - sz) > PushMargin) && depth == 0)
+        {
+            PushOut(ref x, ref z, r, y, out int h2, 1);
+            if (h2 >= 0) hit = h2;
+        }
         return moved;
     }
+
+    /// <summary>Spielraum um den Kreis für die Zellwahl in PushOut (m). Test: großer Wert = alle Zellen im Umkreis als Vergleich.</summary>
+    public float PushMargin = 1f;
 
     /// <summary>Erste Box an dieser Stelle (Index), sonst -1.</summary>
     public int Find(float x, float z, float margin = 0)
