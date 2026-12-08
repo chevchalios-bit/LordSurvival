@@ -274,7 +274,7 @@ internal static class Musterhaus
             }
         }
         // Torpfosten und schief hängendes Tor (Requisit)
-        Prop(gate + 0.5f, fz1 + 0.5f + 0.6f, new Vector3(0.9f, 1.0f, 0.06f), "Gartentor", Mat.Wood);
+        Prop(gate + 0.06f, fz1 + 0.5f + 0.5f, new Vector3(0.06f, 1.0f, 0.9f), "Gartentor", Mat.Wood);   // Tor steht offen nach außen, Angel am linken Pfosten
         // Briefkasten am Tor
         Prop(gate - 0.6f, fz1 + 1.1f, new Vector3(0.09f, 1.1f, 0.09f), "Briefkastenpfosten", Mat.Wood);
         Prop(gate - 0.6f, fz1 + 1.1f, new Vector3(0.22f, 0.25f, 0.45f), "Briefkasten", Mat.Steel, 1.05f);
