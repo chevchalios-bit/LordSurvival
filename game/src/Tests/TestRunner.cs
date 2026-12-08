@@ -1384,6 +1384,8 @@ public static partial class TestRunner
         var d = new LordSurvival.UI.Menu.GameSettings();
         Check("Einstellungen: fehlende Schlüssel behalten Standard", a.HordePerPlayer == d.HordePerPlayer && d.HordePerPlayer == 8 && !a.UiSounds,
             $"HordePerPlayer {a.HordePerPlayer} (Standard {d.HordePerPlayer}), UiSounds gelesen {a.UiSounds}");
+    }
+
     private static void SurvivalRatesTest()
     {
         // Code-QS 8.12. P3: Hunger/Durst-Raten (voll → leer in 2 bzw. 1,5 Spieltagen), Verhungern/Verdursten, Wiedereinstiegswerte
