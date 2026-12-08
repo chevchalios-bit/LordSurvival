@@ -98,6 +98,7 @@ public static partial class TestRunner
         Run(InfectionTest);
         Run(RespawnProtectTest);
         Run(NewerSaveTest);
+        Run(LyingPoseTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -1138,6 +1139,33 @@ public static partial class TestRunner
         bool ok = up && queue && items && again && vanilla && unknown && fresh && v3 && fireRefund && mixRefund && again2 && paid && cancel;
         Check("Spielprofil und Speicher-Migration v1 → v2 → v3 (alte Aufträge an falscher Station beim Laden erstattet)", ok, ok ? $"{notes.Count} Änderungen v1, {notes2.Count} Aufträge v2 erstattet (6 Lehm, 6 Ziegel + 1 Betonmischung), Profil UL, Vanilla gesperrt"
             : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh} v3 {v3} feuer {fireRefund} mischer {mixRefund} again2 {again2} bezahlt {paid} abbruch {cancel} ({err2}; {string.Join(" / ", notes2 ?? new())})");
+    }
+
+    private static void LyingPoseTest()
+    {
+        // B41-2 (Beta 0.40 P1-5, BOARD „Test Liegepose“): gefallene Zombies nicht alle in derselben steifen Endpose.
+        // Jede Figur im VAT-Satz braucht die Liegeposen 1–4 (Rücken, Bauch, Seite, gekrümmt); die Wahl je Leiche streut über alle vier.
+        var path = ProjectSettings.GlobalizePath("res://assets/zombies/zombies.json");
+        var doc = System.Text.Json.JsonDocument.Parse(System.IO.File.ReadAllText(path));
+        int variants = 0, full = 0; string miss = "";
+        foreach (var v in doc.RootElement.GetProperty("variants").EnumerateArray())
+        {
+            variants++;
+            var txt = v.GetRawText();
+            bool ok = true;
+            for (int k = 1; k <= 4; k++) if (!txt.Contains($"\"umfallen_{k}\"") || !txt.Contains($"\"liegen_{k}\"")) ok = false;
+            if (ok) full++; else if (miss == "") miss = v.GetProperty("name").GetString();
+        }
+        // gleiche Auswahlformel wie ZombieRenderer: Lage und Farbe der Leiche
+        var used = new int[4]; var rnd = new Random(5);
+        for (int c = 0; c < 400; c++)
+        {
+            float x = (float)(rnd.NextDouble() * 400 - 200), z = (float)(rnd.NextDouble() * 400 - 200); int tint = rnd.Next(256);
+            used[(int)(((uint)(int)(x * 7.31f) ^ (uint)(int)(z * 3.17f) ^ (uint)tint) % 4u)]++;
+        }
+        int minShare = used.Min();
+        Check("Zombies: vier Liegeposen je Figur, gestreut (B41-2)", variants > 0 && full == variants && minShare >= 60,
+            $"{full}/{variants} Figuren mit umfallen/liegen 1–4{(miss != "" ? $", fehlt bei {miss}" : "")}; 400 Leichen: Posen {string.Join("/", used)}");
     }
 
     private static void NewerSaveTest()
