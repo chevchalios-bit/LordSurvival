@@ -108,6 +108,8 @@ Vorspann, 13d und 14: Master-Treue. Alle Rollen halten sich an das Masterdokumen
 
 08, 12a und 13d: Herstellen bleibt im Grundgerüst vereinfacht nach Undead Legacy, die volle UL-Herstellkette folgt danach (BOARD M4-13 bis M4-16). Gewollte Abweichung auf Lords Wunsch (Lord 8.12.2026).
 
+04d und 04f: Ländliche Öffnungsblöcke Scheunentor 4 × 3 und 5 × 3, Schiebetor 4 × 3, Hoftor 3 × 1 und 4 × 1, geteilte Stalltür 1 × 2. Bruchstein folgt nach dem Grundgerüst (Lord 8.12.2026).
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -597,6 +599,8 @@ Ein Wohnhaus aus Blöcken Stück für Stück abbauen und mit selbst hergestellte
 Öffnungen aus ganzen Blöcken (Lord 8.12.)
 
 Blöcke und Öffnungen richten sich nach 7 Days: Tür 1 × 2, Doppeltür 2 × 2, Fenster 1 × 1 (Brüstung 1, Sturz 2), Luke 1 × 1, Pkw-Garagentor 3 × 3, Werkstatt- und Lkw-Tor 4 × 3 bis 5 × 3, Rolltor 3 × 3 bis 7 × 4. Es gibt keinen Teilblock-Sturz und keine halbe Öffnung als Durchgang. Maße nach docs/MASSSTAB.md 3.2 (04f).
+
+Ländliche Öffnungsblöcke (Lord 8.12., 15:09): Scheunentor 4 × 3 und 5 × 3 mit Flügeln nach außen, Schiebetor 4 × 3 außen vor der Wand, Hoftor 3 × 1 und 4 × 1 als Lattentor im 1-m-Zaun, Stalltür 1 × 2 mit getrenntem Ober- und Unterteil. Der Aufschlagbereich vor der Wand bleibt frei. Der Baustoff Bruchstein folgt nach dem Grundgerüst.
 
 Haltbarkeit und Schaden nach Vorbild (Lord 8.12.)
 

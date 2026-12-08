@@ -8,6 +8,8 @@ Alle Rollen halten sich an das Masterdokument. Abweichungen gibt es nur auf ausd
 ## B. Öffnungen aus ganzen Blöcken (Lord 8.12. 07:05; Kapitel 04d, 04f)
 Blöcke und Öffnungen richten sich nach 7 Days: Tür 1 × 2, Doppeltür 2 × 2, Fenster 1 × 1 (Brüstung 1, Sturz 2), Luke 1 × 1, Pkw-Garagentor 3 × 3, Werkstatt/Lkw 4 × 3 bis 5 × 3, Rolltor 3 × 3 bis 7 × 4. Kein Teilblock-Sturz, keine halbe Öffnung als Durchgang. Maße: docs/MASSSTAB.md 3.2. Umgesetzt: PR #33 (Tür, Doppeltür, Luke, Glasblock, Garagentor 3 × 3); übrige Größen M-40.
 
+Ergänzung Lord 8.12. 15:09 (Karte Block-Designer, „Tore jetzt, Bruchstein später“): ländliche Öffnungsblöcke Scheunentor 4×3/5×3 (Flügel nach außen), Schiebetor 4×3 (außen vor der Wand), Hoftor 3×1/4×1 (Lattentor im 1-m-Zaun), Stalltür 1×2 (Ober-/Unterteil getrennt). Aufschlagbereich vor der Wand bleibt frei. Baustoff Bruchstein nach dem Grundgerüst.
+
 ## C. Haltbarkeit und Schaden nach 7 Days (Lord 8.12. 08:06; Kapitel 04d, 08, 10g)
 Trefferpunkte aller Baustoffe, Öffnungsblöcke, Weltbauteile und Objekte aus materials.xml/blocks.xml des Vorbilds; Werkzeug-, Waffen-, Zombie- und Sprengstoff-Blockschaden aus items.xml/entityclasses.xml. Beide Seiten immer zusammen. Abbau- und Durchbruchzeiten ±20 % am Vorbild (Test). Balance-Abnahme Game Designer (R-Z1 bis R-Z3). PR #37; Sprengstoff/Waffen: BOARD M2-27j.
 
