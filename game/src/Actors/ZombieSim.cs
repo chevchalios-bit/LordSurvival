@@ -73,8 +73,10 @@ public sealed partial class ZombieSim
     public int CountNear, CountMid, CountFar, CountChasing;
 
     // Spatial Hash für Abstand untereinander (nur nahe Figuren)
-    private readonly Dictionary<long, List<int>> _hash = new();
-    private readonly Stack<List<int>> _listPool = new();
+    // Gedränge-Raster als festes Feld um den Spieler (LP-14): Zählsortierung statt Wörterbuch mit Listen
+    private int[] _gStart = Array.Empty<int>(), _gCount = Array.Empty<int>();
+    private readonly int[] _gItems = new int[Capacity], _gCell = new int[Capacity];
+    private int _gOx, _gOz, _gW;
 
     public event Action<int> OnDied;
     /// <summary>Platz neu belegt (Effekte zurücksetzen, VFX V1).</summary>
@@ -118,7 +120,7 @@ public sealed partial class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; _gs[i] = -1; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; _gs[i] = -1; _wd[i] = -1; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
         PX[i] = X[i]; PY[i] = Y[i]; PZ[i] = Z[i];
         ResetReact(i);
         Active++;
@@ -194,9 +196,9 @@ public sealed partial class ZombieSim
     /// <summary>Ist die Tür dieses Hauses offen oder zerstört? Ohne Angabe gelten Türen als offen.</summary>
     public Func<int, bool> DoorPassable;
     public readonly struct DoorHit { public readonly int House, Zombie; public readonly float Damage; public DoorHit(int h, int z, float d) { House = h; Zombie = z; Damage = d; } }
-    public readonly List<DoorHit> DoorHits = new();
+    public readonly List<DoorHit> DoorHits = new(64);   // vorab angelegt: kein Wachsen mitten in der Hordennacht (LP-14)
     /// <summary>Schläge gegen eigene Bauten (Hindernis-Box, Zombie, Schaden).</summary>
-    public readonly List<(int box, int zombie, float dmg)> BuildHits = new();
+    public readonly List<(int box, int zombie, float dmg)> BuildHits = new(64);
     /// <summary>Blockschaden je Schlag nach Vorbild (Lord 8.12.): meleeHandZombie01 DamageBlock 8, Takt 1,25 s zwischen AttackTimeoutDay 1,5 s und Night 1,1 s.</summary>
     public const float BlockDamage = 8f, BlockHitSec = 1.25f;
     /// <summary>Gehört diese Hindernis-Box zu einem eigenen Bauteil? (von Main gesetzt)</summary>
@@ -204,7 +206,7 @@ public sealed partial class ZombieSim
     public int Climbs;              // Fensterdurchstiege seit Start (Messung)
 
     public readonly struct Attack { public readonly int Zombie; public readonly float Damage; public Attack(int z, float d) { Zombie = z; Damage = d; } }
-    public readonly List<Attack> Attacks = new();
+    public readonly List<Attack> Attacks = new(64);
 
     public void Update(float dt, PlayerSense p, Random rnd)
     {
@@ -215,6 +217,7 @@ public sealed partial class ZombieSim
         DoorHits.Clear();
         BuildHits.Clear();
         CountNear = CountMid = CountFar = CountChasing = 0; Resting = 0;
+        _pDeck = _w.Bridges.Count > 0 && p.Valid ? _w.DeckAt(p.Pos.X, p.Pos.Z) : null;
         BuildHash(p.Pos);
         for (int i = 0; i < Capacity; i++)
         {
@@ -380,7 +383,7 @@ public sealed partial class ZombieSim
         // Brücken: wer unten steht, läuft über die Auffahrt hinauf, wer oben steht, über die Auffahrt hinunter
         if (speed > 0 && House[i] < 0 && State[i] == ZState.Chase && p.Valid && p.Bunker < 0 && _w.Bridges.Count > 0)
         {
-            var pb = _w.DeckAt(p.Pos.X, p.Pos.Z);
+            var pb = _pDeck;   // einmal je Takt (P2 8.12.)
             bool playerUp = pb != null && p.Pos.Y > pb.DeckY - 1.2f;
             var me = new Vector2(X[i], Z[i]);
             if (playerUp) _deckLeg[i] = 0;
@@ -409,7 +412,9 @@ public sealed partial class ZombieSim
         // Wasser bremst (Gewässer, Kapitel 10b/11b): ab knietief langsamer, im tiefen Wasser stark
         if (speed > 0 && lod < 2 && House[i] < 0 && _w.HasWater)
         {
-            float wd = _w.WaterDepth(X[i], Z[i]);
+            // Wassertiefe nur jeden vierten Takt je Figur neu (P2 8.12.: im Pulk teuer, ändert sich kaum)
+            if (((_tick + i) & 3) == 0 || _wd[i] < 0) _wd[i] = _w.WaterDepth(X[i], Z[i]);
+            float wd = _wd[i];
             if (wd > 0.3f) speed *= MathF.Max(0.3f, 1f - (wd - 0.3f) * 0.6f);
         }
         if (speed > 0 && House[i] >= 0) RoomGoal(_w.Houses[House[i]], i, ref gx, ref gz);
@@ -715,8 +720,7 @@ public sealed partial class ZombieSim
         return a + d * t;
     }
 
-    private const float HashCell = 2f;
-    private static long HKey(int x, int z) => ((long)x << 32) ^ (uint)z;
+    public float HashCell = 1f;   // Rasterzelle Gedränge (m): 1 m statt 2 m, weniger Kandidaten im Pulk (P2 8.12.)
 
     /// <summary>Vereinfachter Takt eines Hordenzombies: zum gemerkten Ziel laufen, Abstand halten, Boden folgen.</summary>
     private void BloodFast(int i, float dt)
@@ -741,38 +745,72 @@ public sealed partial class ZombieSim
 
     private void BuildHash(Vector3 center)
     {
-        foreach (var l in _hash.Values) { l.Clear(); _listPool.Push(l); }
-        _hash.Clear();
-        float r2 = (NearDist + 5) * (NearDist + 5);
+        MaxCell = 0;
+        float reach = NearDist + 5;
+        int rad = (int)MathF.Ceiling(reach / HashCell) + 1, w = 2 * rad + 1;
+        if (w != _gW) { _gW = w; _gCount = new int[w * w]; _gStart = new int[w * w + 1]; }   // nur bei anderer Zellgröße (Test)
+        _gOx = (int)MathF.Floor(center.X / HashCell) - rad; _gOz = (int)MathF.Floor(center.Z / HashCell) - rad;
+        Array.Clear(_gCount);
+        float r2 = reach * reach;
         for (int i = 0; i < Capacity; i++)
         {
+            _gCell[i] = -1;
             if (State[i] == ZState.Free || Rest[i] == 1) continue;
             float dx = X[i] - center.X, dz = Z[i] - center.Z;
             if (dx * dx + dz * dz > r2) continue;
-            long k = HKey((int)MathF.Floor(X[i] / HashCell), (int)MathF.Floor(Z[i] / HashCell));
-            if (!_hash.TryGetValue(k, out var l)) { l = _listPool.Count > 0 ? _listPool.Pop() : new List<int>(8); _hash[k] = l; }
-            l.Add(i);
+            int gx = (int)MathF.Floor(X[i] / HashCell) - _gOx, gz = (int)MathF.Floor(Z[i] / HashCell) - _gOz;
+            if ((uint)gx >= (uint)w || (uint)gz >= (uint)w) continue;
+            int c = gx * w + gz;
+            _gCell[i] = c;
+            if (++_gCount[c] > MaxCell) MaxCell = _gCount[c];
+        }
+        // Zählsortierung: Enden aufsummieren, dann rückwärts einsortieren → je Zelle aufsteigende Nummer wie vorher
+        int sum = 0;
+        for (int c = 0; c < _gCount.Length; c++) { sum += _gCount[c]; _gStart[c] = sum; }
+        _gStart[_gCount.Length] = sum;
+        for (int i = Capacity - 1; i >= 0; i--)
+        {
+            int c = _gCell[i];
+            if (c >= 0) _gItems[--_gStart[c]] = i;
         }
     }
 
+    /// <summary>Gedränge (P2 Leistungsprüfer 8.12.): höchstens so viele Nachbarn je Figur und Takt prüfen; 0 = alle.
+    /// Ohne Grenze wächst die Abstandsprüfung im dichten Pulk am Spieler quadratisch (Spitzen bis 4,7 ms bei 600 Jägern).</summary>
+    public int SepCap = 24;
+    public float SepPush = 0.75f;  // Anteil der Überlappung, der je Prüfung aufgelöst wird (LP-14: 0,75, Überlappungen 96 statt 169 vor #46; Ober-QS 8.12.)
+    private Bridge _pDeck;
+    private readonly float[] _wd = new float[Capacity];
+    public int MaxCell;             // größte Rasterzelle im letzten Takt (Messung)
+
     private void Separate(int i)
     {
-        int cx = (int)MathF.Floor(X[i] / HashCell), cz = (int)MathF.Floor(Z[i] / HashCell);
-        for (int gx = cx - 1; gx <= cx + 1; gx++)
-            for (int gz = cz - 1; gz <= cz + 1; gz++)
+        int cx = (int)MathF.Floor(X[i] / HashCell) - _gOx, cz = (int)MathF.Floor(Z[i] / HashCell) - _gOz;
+        int seen = 0, cap = SepCap > 0 ? SepCap : int.MaxValue, w = _gW;
+        // eigene Zelle zuerst, dann die Nachbarzellen; Startplatz wechselt je Figur und Takt, damit die Grenze niemanden dauerhaft übersieht
+        int rot = (i + _tick) % 8;
+        for (int c = 0; c < 9 && seen < cap; c++)
+        {
+            int cc = c == 0 ? 4 : (c - 1 + rot) % 8, cell = cc >= 4 && c != 0 ? cc + 1 : cc;
+            int gx = cx - 1 + cell / 3, gz = cz - 1 + cell % 3;
+            if ((uint)gx >= (uint)w || (uint)gz >= (uint)w) continue;
+            int k = gx * w + gz, s0 = _gStart[k], n = _gStart[k + 1] - s0;
+            if (n == 0) continue;
+            int off = (i * 7 + _tick) % n;
+            for (int q = 0; q < n && seen < cap; q++)
             {
-                if (!_hash.TryGetValue(HKey(gx, gz), out var l)) continue;
-                foreach (int j in l)
+                int qq = q + off; if (qq >= n) qq -= n;
+                int j = _gItems[s0 + qq];
+                if (j == i || BunkerId[j] != BunkerId[i]) continue;
+                seen++;
+                float dx = X[i] - X[j], dz = Z[i] - Z[j], d2 = dx * dx + dz * dz;
+                if (d2 < 0.36f && d2 > 1e-6f)
                 {
-                    if (j == i || BunkerId[j] != BunkerId[i]) continue;
-                    float dx = X[i] - X[j], dz = Z[i] - Z[j], d2 = dx * dx + dz * dz;
-                    if (d2 < 0.36f && d2 > 1e-6f)
-                    {
-                        float d = MathF.Sqrt(d2), push = (0.6f - d) * 0.5f;
-                        X[i] += dx / d * push; Z[i] += dz / d * push;
-                    }
+                    float d = MathF.Sqrt(d2), push = (0.6f - d) * SepPush;
+                    X[i] += dx / d * push; Z[i] += dz / d * push;
                 }
             }
+        }
     }
 
     /// <summary>Nahkampftreffer im Kegel vor dem Spieler. Gibt die getroffene Figur zurück oder -1.</summary>
