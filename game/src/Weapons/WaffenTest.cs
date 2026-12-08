@@ -33,7 +33,7 @@ public static class WaffenTest
         Try("Waffen: Makarov in der Hand (Abzugsfinger, Schlitten, Nachladen)", MakarovRigTest);
         Try("Waffen: Nahkampf Leistung je Bild und Axt im Bild", NahkampfLeistungTest);
         if (System.Environment.GetEnvironmentVariable("LS_GRIFF_SUCHE") is { Length: > 0 } gs) GriffSuche(gs);
-        Try("Waffen: Griff in der Ich-Sicht (Handrücken zum Auge, Schneide in Schlagrichtung)", GriffSichtTest);
+        Try("Waffen: Griff in der Ich-Sicht (Finger nicht hinter dem Stiel, Schneide in Schlagrichtung)", GriffSichtTest);
         Try("Waffen: Makarov-Schuss zieht Lebenspunkte ab und tötet nach N Treffern", SchussToetetTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;

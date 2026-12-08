@@ -777,6 +777,10 @@ public partial class WeaponRig : Node3D
         var nickB = nick != 0f || gier != 0f ? new Basis(Vector3.Up, Mathf.DegToRad(gier)) * new Basis(Vector3.Right, Mathf.DegToRad(nick)) : Basis.Identity;
         if (nick != 0f || gier != 0f) bahnF = new Transform3D(nickB, Vector3.Zero) * bahnF;
         var gripInHand = GripInHand();
+        // Bild-QS P1 8.12.: Stielachse in die Mitte der Fingerkrümmung legen (vorher lag der Stiel ~1,5 cm zu weit außen,
+        // die Mittelglieder 38–40 mm von der Achse statt ~25 mm, der Stiel lag in der Ich-Sicht über den Fingern)
+        if (_griffMitteId != Def.Id) { _griffMitteId = Def.Id; _griffMitte = GriffMitte(gripInHand); }
+        if (!GriffMitteAus) gripInHand = new Transform3D(gripInHand.Basis, gripInHand.Origin + _griffMitte);
         var rigInv = GlobalTransform.AffineInverse();
         var hand = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
         var grip = hand * gripInHand;
@@ -894,6 +898,42 @@ public partial class WeaponRig : Node3D
         Vector3? kl = null;
         if (ka != null && kb != null) { var m = (ka.GlobalPosition + kb.GlobalPosition) * 0.5f; var q = o + y * (m - o).Dot(y); kl = cam.GlobalBasis.Inverse() * (m - q).Normalized(); }
         return (verdeckt, sb.ToString(), kl);
+    }
+
+    private string _griffMitteId; private Vector3 _griffMitte;
+    private static readonly bool GriffMitteAus = OS.GetEnvironment("LS_GRIFF_MITTE") == "0";
+    /// <summary>Griff-Mitte: Kreisausgleich der Fingergelenke (Zeige-, Mittel-, Ringfinger) in der Ebene senkrecht zum Stiel,
+    /// im Raum des Handknochens. Liefert den Versatz Griffpunkt → Kreismitte (senkrecht zur Stielachse), höchstens 3 cm.</summary>
+    internal float GriffMitteMm => _griffMitte.Length() * 1000f;
+    private Vector3 GriffMitte(Transform3D gripInHand)
+    {
+        if (Def.Griff == null || Def.Griff.StartsWith("faust") || _sk == null || Def.Haende >= 2) return Vector3.Zero;   // Beidhänder: Regie-Clip rahmt den Griff selbst
+        var hInv = _sk.GetBoneGlobalPose(_ik.R.Hand).AffineInverse();
+        var y = gripInHand.Basis.Y.Normalized(); var o = gripInHand.Origin;
+        var u = gripInHand.Basis.X.Normalized(); u = (u - y * u.Dot(y)).Normalized(); var v = y.Cross(u);
+        // Kåsa-Kreisausgleich: x² + y² + D x + E y + F = 0
+        double sxx = 0, sxy = 0, syy = 0, sx = 0, sy = 0, n = 0, sxz = 0, syz = 0, sz = 0;
+        foreach (var f in new[] { "index", "middle", "ring" })
+            for (int k = 1; k <= 3; k++)
+            {
+                int b = _sk.FindBone($"{f}_0{k}_r"); if (b < 0) continue;
+                var p = hInv * _sk.GetBoneGlobalPose(b).Origin - o;
+                double px = p.Dot(u), py = p.Dot(v), pz = px * px + py * py;
+                sxx += px * px; sxy += px * py; syy += py * py; sx += px; sy += py; n++; sxz += px * pz; syz += py * pz; sz += pz;
+            }
+        if (n < 4) return Vector3.Zero;
+        // Normalgleichungen [sxx sxy sx; sxy syy sy; sx sy n] [D E F] = -[sxz syz sz]
+        var m = new double[3, 4] { { sxx, sxy, sx, -sxz }, { sxy, syy, sy, -syz }, { sx, sy, n, -sz } };
+        for (int c = 0; c < 3; c++)
+        {
+            int piv = c; for (int r = c + 1; r < 3; r++) if (Math.Abs(m[r, c]) > Math.Abs(m[piv, c])) piv = r;
+            for (int k = 0; k < 4; k++) (m[c, k], m[piv, k]) = (m[piv, k], m[c, k]);
+            if (Math.Abs(m[c, c]) < 1e-12) return Vector3.Zero;
+            for (int r = 0; r < 3; r++) { if (r == c) continue; double fct = m[r, c] / m[c, c]; for (int k = c; k < 4; k++) m[r, k] -= fct * m[c, k]; }
+        }
+        double D = m[0, 3] / m[0, 0], E = m[1, 3] / m[1, 1];
+        var off = u * (float)(-D / 2) + v * (float)(-E / 2);
+        return off.Length() > 0.03f ? off.Normalized() * 0.03f : off;
     }
 
     /// <summary>Prüfhilfe LS_FINGER_CLIP=1: Finger wie vorher aus dem Schwungclip.</summary>
