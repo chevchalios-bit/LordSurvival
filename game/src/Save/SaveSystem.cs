@@ -223,24 +223,53 @@ public sealed class SaveSystem
         lock (WriteLock) return WriteLocked(data, manual, freeSpace);
     }
 
+    // LP-11 (Prüfregel R, Master v18 10e): Sicherung ohne Megabyte-Strings. Nutzdaten als UTF-8 in einen wiederverwendeten Puffer,
+    // Prüfsumme über diese Bytes (gleich SHA-256 des alten Payload-Strings), Umschlag direkt in die Datei. Das Dateiformat bleibt gleich.
+    private static readonly System.Buffers.ArrayBufferWriter<byte> PayloadBuf = new(1 << 20);
+    private static byte[] _readBuf = Array.Empty<byte>(), _checkBuf = Array.Empty<byte>();
+    private static readonly byte[] HashBytes = new byte[32];
+    private static readonly char[] HashHex = new char[64];
+    private static readonly System.Buffers.ArrayBufferWriter<byte> EnvBuf = new(1 << 20);
+    private static Utf8JsonWriter _payloadWriter, _envWriter;
+    private static readonly System.Text.Encodings.Web.JavaScriptEncoder EnvEncoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping;
+
     private string WriteLocked(SaveData data, bool manual, Func<long> freeSpace)
     {
         data.CreatedUtc = DateTime.UtcNow.ToString("o");
-        string payload = JsonSerializer.Serialize(data, Opts);
+        PayloadBuf.Clear();
+        if (_payloadWriter == null) _payloadWriter = new Utf8JsonWriter(PayloadBuf, new JsonWriterOptions { Encoder = Opts.Encoder, Indented = false });
+        else _payloadWriter.Reset(PayloadBuf);
+        JsonSerializer.Serialize(_payloadWriter, data, Opts);
+        _payloadWriter.Flush();
+        var payload = PayloadBuf.WrittenSpan;
+        SHA256.HashData(payload, HashBytes);
+        for (int i = 0; i < 32; i++) { int b = HashBytes[i]; HashHex[2 * i] = "0123456789ABCDEF"[b >> 4]; HashHex[2 * i + 1] = "0123456789ABCDEF"[b & 15]; }
         long seq = NextSeq();
-        var env = new Envelope { V = FormatVersion, Created = data.CreatedUtc, Sha256 = Hash(payload), Seq = seq, Payload = payload };
-        string text = JsonSerializer.Serialize(env, Opts);
 
-        long need = Encoding.UTF8.GetByteCount(text) * 2L + 1024 * 1024;
+        long need = payload.Length * 4L + 1024 * 1024;   // Umschlag maskiert Anführungszeichen; vorher Textlänge × 2
         long free = freeSpace?.Invoke() ?? FreeBytes();
         if (free >= 0 && free < need) throw new IOException($"Zu wenig Speicherplatz: {free / 1024} KB frei, {need / 1024} KB nötig. Letzter gültiger Stand bleibt erhalten.");
 
         string name = (manual ? "manuell_" : "auto_") + seq.ToString("D6") + ".json";
         string tmp = Path.Combine(Dir, name + ".tmp");
         string final = Path.Combine(Dir, name);
-        File.WriteAllText(tmp, text);
-        // erst nach erfolgreicher Prüfung gültig machen
-        if (!Verify(tmp, out _, out string err)) { File.Delete(tmp); throw new IOException("Prüfung des neuen Stands fehlgeschlagen: " + err); }
+        EnvBuf.Clear();
+        if (_envWriter == null) _envWriter = new Utf8JsonWriter(EnvBuf, new JsonWriterOptions { Encoder = EnvEncoder, Indented = false });
+        else _envWriter.Reset(EnvBuf);
+        {
+            var w = _envWriter;
+            w.WriteStartObject();
+            w.WriteNumber("V", FormatVersion);
+            w.WriteString("Created", data.CreatedUtc);
+            w.WriteString("Sha256", HashHex);
+            w.WriteNumber("Seq", seq);
+            w.WriteString("Payload", payload);   // UTF-8 direkt, ohne String dazwischen
+            w.WriteEndObject();
+            w.Flush();
+        }
+        using (var fs = new FileStream(tmp, FileMode.Create, FileAccess.Write, FileShare.None, 1 << 16)) fs.Write(EnvBuf.WrittenSpan);
+        // erst nach erfolgreicher Prüfung gültig machen: Datei zurücklesen, Nutzdaten byte-genau und Prüfsumme vergleichen
+        if (!VerifyWritten(tmp, payload, out string err)) { File.Delete(tmp); throw new IOException("Prüfung des neuen Stands fehlgeschlagen: " + err); }
         // Virenscanner unter Windows können die Datei kurz sperren: wenige Wiederholungen
         for (int attempt = 0; ; attempt++)
         {
@@ -249,6 +278,40 @@ public sealed class SaveSystem
         }
         if (!manual) Prune();
         return final;
+    }
+
+    /// <summary>Prüft einen frisch geschriebenen Stand ohne neue Objekte: Umschlag lesen, Nutzdaten entpacken, mit dem Geschriebenen
+    /// und der Prüfsumme vergleichen. Dass die Nutzdaten lesbar sind, folgt aus der Byte-Gleichheit mit der Serialisierung.</summary>
+    private static bool VerifyWritten(string file, ReadOnlySpan<byte> expect, out string error)
+    {
+        error = null;
+        int len;
+        using (var fs = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read, 1 << 16))
+        {
+            if (fs.Length > int.MaxValue) { error = "zu groß"; return false; }
+            len = (int)fs.Length;
+            if (_readBuf.Length < len) _readBuf = new byte[Math.Max(len, _readBuf.Length * 3 / 2)];
+            int got = 0; while (got < len) { int n = fs.Read(_readBuf, got, len - got); if (n <= 0) break; got += n; }
+            if (got != len) { error = "unvollständig gelesen"; return false; }
+        }
+        var r = new Utf8JsonReader(new ReadOnlySpan<byte>(_readBuf, 0, len));
+        bool payloadOk = false, hashOk = false;
+        while (r.Read())
+        {
+            if (r.TokenType != JsonTokenType.PropertyName || r.CurrentDepth != 1) continue;
+            if (r.ValueTextEquals("Payload"u8))
+            {
+                r.Read();
+                int max = r.HasValueSequence ? (int)r.ValueSequence.Length : r.ValueSpan.Length;
+                if (_checkBuf.Length < max) _checkBuf = new byte[Math.Max(max, _checkBuf.Length * 3 / 2)];
+                int n = r.CopyString(_checkBuf);
+                payloadOk = new ReadOnlySpan<byte>(_checkBuf, 0, n).SequenceEqual(expect);
+            }
+            else if (r.ValueTextEquals("Sha256"u8)) { r.Read(); hashOk = r.ValueTextEquals(HashHex); }
+        }
+        if (!payloadOk) error = "Nutzdaten weichen ab";
+        else if (!hashOk) error = "Prüfsumme stimmt nicht";
+        return payloadOk && hashOk;
     }
 
     private long NextSeq()
