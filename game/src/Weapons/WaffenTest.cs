@@ -34,6 +34,7 @@ public static class WaffenTest
         Try("Waffen: Nahkampf Leistung je Bild und Axt im Bild", NahkampfLeistungTest);
         if (System.Environment.GetEnvironmentVariable("LS_GRIFF_SUCHE") is { Length: > 0 } gs) GriffSuche(gs);
         Try("Waffen: Griff in der Ich-Sicht (Handrücken zum Auge, Schneide in Schlagrichtung)", GriffSichtTest);
+        Try("Waffen: Makarov-Schuss zieht Lebenspunkte ab und tötet nach N Treffern", SchussToetetTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;
     }
@@ -444,5 +445,30 @@ public static class WaffenTest
                     GD.Print($"SUCHE {id} dreh {dreh} achse {ax.X:0.0},{ax.Y:0.0},{ax.Z:0.0} grad {g} verdeckt {v} stiel {st.X:0.00},{st.Y:0.00},{st.Z:0.00} griff {gp.X:0.00},{gp.Y:0.00},{gp.Z:0.00}");
                 }
         WeaponRig.SucheDreh = null; WeaponRig.SucheKipp = null; cam.Free();
+    }
+
+    /// <summary>Beta P1 8.12.: Fernkampf machte keinen Schaden (nur Trefferreaktion). Prüft Sim.Damage mit Makarov-Schaden auf 5 m
+    /// (Weg von Player.Shoot): lebt nach N−1 Treffern, tot nach N; Nahkampf (HitCone) tötet weiterhin über denselben Weg.</summary>
+    private static (bool, string) SchussToetetTest()
+    {
+        var w = new World.WorldGen(new World.WorldConfig { Seed = "LORD-16" });
+        var sim = new Actors.ZombieSim(w, new Actors.HordeDirector(w, w.SeedHash, 8));
+        var rnd = new Random(5);
+        var def = WeaponDefs.Get("makarov_pm");
+        float dmg = Ballistik.Damage(def, 5f);
+        int z = sim.Spawn(0f, -5f, rnd); sim.Lod[z] = 0; sim.Scale[z] = 1f;
+        float hp0 = sim.Hp[z]; int n = (int)MathF.Ceiling(hp0 / dmg);
+        var o = new Vector3(0, sim.Y[z] + 1.5f, 0); var dir = new Vector3(0, 0, -1);
+        int getroffen = sim.HitRay(o, dir, 20f, 0f, out _);
+        bool lebtVorher = true;
+        for (int k = 0; k < n - 1; k++) { sim.Damage(z, dmg, o); lebtVorher &= sim.State[z] != Actors.ZState.Free; }
+        bool chase = sim.State[z] == Actors.ZState.Chase;
+        bool tot = sim.Damage(z, dmg, o) && sim.State[z] == Actors.ZState.Free;
+        // Nahkampf über HitCone: gleicher Schadensweg
+        int m = sim.Spawn(0f, -1.2f, rnd); sim.Lod[m] = 0; sim.Scale[m] = 1f; sim.Hp[m] = 10f;
+        int hc = sim.HitCone(new Vector3(0, sim.Y[m] + 1f, 0), dir, 2.4f, 0.55f, 34f, 0.15f);
+        bool nahTot = hc == m && sim.State[m] == Actors.ZState.Free;
+        bool ok = getroffen == z && n >= 2 && lebtVorher && chase && tot && nahTot;
+        return (ok, $"Makarov {dmg:0.#} Schaden auf 5 m, {hp0:0} Lebenspunkte: lebt nach {n - 1} Treffern {lebtVorher} (jagt den Schützen {chase}), tot nach {n} {tot}; Nahkampf über HitCone tötet {nahTot}. Trefferzonen-Faktoren (Kopf) gibt es noch nicht, Kopf = Körper");
     }
 }
