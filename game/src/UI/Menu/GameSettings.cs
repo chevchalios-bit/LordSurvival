@@ -118,7 +118,7 @@ public sealed class GameSettings
     {
         ("vor", "Vorwärts"), ("zurueck", "Rückwärts"), ("links", "Links"), ("rechts", "Rechts"), ("springen", "Springen / Hochziehen"),
         ("sprinten", "Sprinten"), ("ducken", "Ducken / Rutschen"), ("interagieren", "Benutzen / Durchsuchen"), ("lampe", "Lampe"),
-        ("rucksack", "Rucksack / Herstellen"), ("karte", "Karte"), ("tagebuch", "Tagebuch"), ("bauen", "Bauen"), ("bau_form", "Bauen: Form"),
+        ("nachladen", "Nachladen"), ("rucksack", "Rucksack / Herstellen"), ("karte", "Karte"), ("tagebuch", "Tagebuch"), ("bauen", "Bauen"), ("bau_form", "Bauen: Form"),
         ("bau_material", "Bauen: Material"), ("bau_drehen", "Bauen: Drehen"), ("bau_rueckbau", "Bauen: Rückbau"), ("bau_reparieren", "Bauen: Reparieren"),
         ("bau_aufwerten", "Bauen: Aufwerten"), ("bau_kippen", "Bauen: Kippen"), ("bau_spiegeln", "Bauen: Spiegeln"), ("leistung", "Leistungsanzeige"),
     };
@@ -127,7 +127,7 @@ public sealed class GameSettings
     public static readonly Dictionary<string, Key> Defaults = new()
     {
         ["vor"] = Key.W, ["zurueck"] = Key.S, ["links"] = Key.A, ["rechts"] = Key.D, ["springen"] = Key.Space, ["sprinten"] = Key.Shift,
-        ["ducken"] = Key.C, ["interagieren"] = Key.E, ["lampe"] = Key.F, ["rucksack"] = Key.Tab, ["karte"] = Key.M, ["tagebuch"] = Key.J,
+        ["ducken"] = Key.C, ["interagieren"] = Key.E, ["lampe"] = Key.F, ["nachladen"] = Key.R, ["rucksack"] = Key.Tab, ["karte"] = Key.M, ["tagebuch"] = Key.J,
         ["bauen"] = Key.B, ["bau_form"] = Key.Q, ["bau_material"] = Key.T, ["bau_drehen"] = Key.R, ["bau_rueckbau"] = Key.X,
         ["bau_reparieren"] = Key.G, ["bau_aufwerten"] = Key.U, ["bau_kippen"] = Key.H, ["bau_spiegeln"] = Key.N, ["leistung"] = Key.F3,
     };
