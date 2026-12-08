@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.IO;
 using Godot;
@@ -25,6 +26,7 @@ public partial class VfxVorschau : Node3D
     {
         _out = Path.GetFullPath(Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results", "bilder", "vfx"));
         Directory.CreateDirectory(_out);
+        if (OS.GetEnvironment("VFX_TEST") != "") { foreach (var (n, ok, d) in VfxTest.Run()) GD.Print($"TEST {(ok ? "OK  " : "FEHL")} {n}: {d}"); GetTree().Quit(); return; }
         GetWindow().Size = new Vector2I(1600, 900);
 
         var env = new WorldEnvironment
@@ -39,16 +41,20 @@ public partial class VfxVorschau : Node3D
         };
         AddChild(env);
         AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-48, -35, 0), LightEnergy = 1.6f, ShadowEnabled = true, LightColor = new Color(1f, 0.95f, 0.86f) });
+        AddChild(new DirectionalLight3D { RotationDegrees = new Vector3(-20, 150, 0), LightEnergy = 0.35f, ShadowEnabled = false, LightColor = new Color(0.8f, 0.86f, 1f) });   // Gegenlicht/Aufhellung
 
         // Boden (Erde) und Wand (Putz), Holzbalken, Betonblock, Blechplatte
-        Box(new Vector3(0, -0.5f, 0), new Vector3(30, 1, 30), new Color(0.36f, 0.31f, 0.24f), 0.95f);
-        Box(new Vector3(0, 1.5f, -3f), new Vector3(8, 3, 0.25f), new Color(0.82f, 0.80f, 0.75f), 0.9f);
-        Box(new Vector3(-3.2f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.58f, 0.44f, 0.28f), 0.8f);
+        Box(new Vector3(0, -0.5f, 0), new Vector3(30, 1, 30), new Color(0.36f, 0.31f, 0.24f), 0.95f, 0, Surface.Earth);
+        // Blut-Physik: Betonplatte als Boden vor der Wand, Metallkiste mit Kante, schräges Blech
+        Box(new Vector3(4.5f, 0.02f, -2f), new Vector3(3f, 0.04f, 2.2f), new Color(0.55f, 0.55f, 0.53f), 0.8f, 0, Surface.Concrete);
+        Box(new Vector3(4.0f, 0.45f, -1.5f), new Vector3(0.9f, 0.9f, 0.7f), new Color(0.35f, 0.38f, 0.4f), 0.45f, 0.7f, Surface.Metal);
+        Box(new Vector3(1.5f, 1.5f, -3f), new Vector3(11, 3, 0.25f), new Color(0.82f, 0.80f, 0.75f), 0.9f, 0, Surface.Plaster);
+        Box(new Vector3(-3.2f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.58f, 0.44f, 0.28f), 0.8f, 0, Surface.Wood);
         Box(new Vector3(-1.4f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.6f, 0.6f, 0.58f), 0.95f);
         Box(new Vector3(0.4f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.3f), new Color(0.55f, 0.28f, 0.2f), 0.9f);
         Box(new Vector3(2.2f, 0.5f, 1.2f), new Vector3(1.2f, 1f, 0.05f), new Color(0.45f, 0.47f, 0.5f), 0.4f, 0.8f);
 
-        _vfx = new VfxSystem(null, new VfxSettings { ParticleCollision = true });
+        _vfx = new VfxSystem(null, new VfxSettings { ParticleCollision = true, PlaceholderParts = true });
         AddChild(_vfx);
 
         _zombie = MakeZombie(new Vector3(0, 0, -1.6f));
@@ -57,15 +63,32 @@ public partial class VfxVorschau : Node3D
 
         _steps = new Action[]
         {
-            () => { Look(new Vector3(2.2f, 1.6f, 0.4f), new Vector3(-0.3f, 1.2f, -2f)); Hit(new Vector3(0, 1.35f, -1.6f), 0.7f); _wait = 7; Shot("01_treffer_blut_flug"); },
+            () => { if (OS.GetEnvironment("NUR_PHYSIK") != "") _step = 9; if (OS.GetEnvironment("NUR_GORE") != "") _step = 13; },
+            () => { Look(new Vector3(2.2f, 1.6f, 0.4f), new Vector3(-0.3f, 1.2f, -2f)); Hit(new Vector3(0, 1.35f, -1.6f), 0.8f); _wait = 9; Shot("01_treffer_blut_flug"); },
+            () => { _wait = 30; Shot("01b_nachtropfen"); },
             () => { Hit(new Vector3(0.1f, 1.5f, -1.6f), 1f); Hit(new Vector3(-0.1f, 1.1f, -1.6f), 0.8f); _wait = 90; Shot("02_spritzer_wand_boden"); },
-            () => { if (_zombie != null) _zombie.Visible = false; Halme(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(-1.4f, 0, -0.9f), 0.8f); Look(new Vector3(0.2f, 2.6f, 1.6f), new Vector3(0, 0, -1.2f)); _wait = 60 * 14; Shot("03_blutlache"); },
+            () => { if (_zombie != null) _zombie.Visible = false; Halme(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(0.6f, 0, -0.4f)); _vfx.ZombieDeath(new Vector3(-1.4f, 0, -0.9f), 0.8f); Look(new Vector3(0.2f, 2.6f, 1.6f), new Vector3(0, 0, -1.2f)); _wait = 60 * 3; Shot("03a_lache_3s"); },
+            () => { _wait = 60 * 9; Shot("03b_lache_12s"); },
+            () => { _wait = 60 * 28; Shot("03_blutlache"); },
             () => { Look(new Vector3(-0.5f, 1.4f, 3.6f), new Vector3(-0.5f, 0.6f, 1.2f)); Abbau(); _wait = 6; Shot("04_abbau_splitter_staub"); },
             () => { Abbau(); _wait = 25; Shot("05_abbau_nach_0_4s"); },
             () => { Look(new Vector3(-1.6f, 1.6f, 4f), new Vector3(-1.4f, 0.6f, 1.2f)); _vfx.Break(new Vector3(-1.4f, 0.6f, 1.3f), Surface.Concrete, 1.4f); _vfx.Break(new Vector3(-3.2f, 0.6f, 1.3f), Surface.Wood, 1.2f); _wait = 10; Shot("06_bauteil_bricht"); },
+            () => { Look(new Vector3(3.2f, 1.7f, 1.4f), new Vector3(4.3f, 0.7f, -2.4f)); PhysikTreffer(); _wait = 60 * 4; Shot("10a_blut_physik_4s"); },
+            () => { _wait = 60 * 16; Shot("10b_blut_physik_20s"); },
+            () => { _wait = 60 * 25; Shot("10c_blut_physik_45s"); },
+            () => { _vfx.DebugDump(new Vector3(4.0f, 0.45f, -1.15f), 0.8f); GD.Print("WAND"); _vfx.DebugDump(new Vector3(4.5f, 1.0f, -2.87f), 1.2f); GD.Print($"started {_vfx.RivuletsStarted} steps {_vfx.RivuletSteps} riv {_vfx.ActiveRivulets} drips {_vfx.Drips} dripPools {_vfx.DripPools} rays {_vfx.RaysCast}"); if (OS.GetEnvironment("NUR_PHYSIK") != "") GetTree().Quit(); },
             () => { BloodRow(); Look(new Vector3(0.75f, 1.3f, 5.2f), new Vector3(0.75f, 0.95f, 2.6f)); _wait = 4; Shot("07_blut_am_koerper"); },
             () => { if (!GoreRow()) { _step++; return; } Look(new Vector3(0.3f, 1.4f, -3.6f), new Vector3(0.0f, 1.0f, -6.2f)); _wait = 4; Shot("08_gore_bereiche"); },
             () => { Look(new Vector3(0.75f, 1.55f, -4.9f), new Vector3(0.0f, 1.35f, -6.2f)); _wait = 4; Shot("09_gore_stumpf_nah"); },
+            // QS: Nahaufnahmen 1600×900 – Halsstumpf, Armstumpf, Schrägansicht (Bildpunkte aus 09 auf die Figur zurückgerechnet)
+            // QS F2: Nahaufnahmen 1600×900 direkt auf die Gelenke der Figuren (Skelett), Blick entlang der Schnittrichtung
+            () => { StumpCam(1, "neck_01", "head", 0.42f, 0.0f, 1.3f); _wait = 4; Shot("09c_stumpf_hals_nah"); },
+            () => { StumpCam(2, "upperarm_r", "lowerarm_r", 0.55f, 0.9f, 0.6f); _wait = 4; Shot("09d_stumpf_arm_nah"); },
+            () => { StumpCam(1, "neck_01", "head", 0.5f, 0.0f, 0.6f); _wait = 4; Shot("09e_stumpf_schraeg"); },
+            () => { AlongCam(2, "thigh_r", "calf_r", 0.6f, 0.3f); _wait = 4; Shot("09f_stumpf_bein_nah"); },
+            () => { AlongCam(1, "lowerarm_l", "hand_l", 0.35f, 0.5f); _wait = 4; Shot("09g_stumpf_unterarm_nah"); _cam.Fov = 60; },
+            () => { Look(new Vector3(-2.4f, 1.9f, 6.4f), new Vector3(-5.0f, 0.3f, 2.8f)); GoreFlug(); _wait = 12; Shot("11a_gore_teile_flug"); },
+            () => { _wait = 60 * 5; Shot("11b_gore_teile_liegen"); GD.Print($"Teile {_vfx.PartsSpawned} aktiv {_vfx.ActiveParts} Lachen {_vfx.PartPools}"); },
             () => GetTree().Quit(),
         };
     }
@@ -75,18 +98,27 @@ public partial class VfxVorschau : Node3D
         var from = _cam.GlobalPosition;
         var dir = (at - from).Normalized();
         _vfx.Impact(at, -dir, dir, Surface.Flesh, s);
-        for (int k = 0; k < 4; k++)
+        var r = new Core.Rng((ulong)(at.Y * 1000));
+        for (int k = 0; k < 6; k++)
         {
-            var d = k == 0 ? dir : (dir * 0.5f + Vector3.Down * 0.8f + new Vector3(k * 0.2f - 0.3f, 0, 0)).Normalized();
-            QueueSplat(at, d, 0.4f + s * 0.6f);
+            var jitter = new Vector3(r.Range(-0.5f, 0.5f), r.Range(-0.7f, 0.3f), r.Range(-0.5f, 0.5f)) * 0.7f;
+            if (k == 0) QueueSplat(at, dir, 0.4f + s * 0.7f);
+            else if (k == 1) QueueSplat(at, (dir * 0.5f + Vector3.Down * 0.8f + jitter).Normalized(), 0.3f + s * 0.45f);
+            else QueueSplat(at, (dir * 0.35f + Vector3.Down + jitter * 1.4f).Normalized(), r.Range(0.1f, 0.28f));
         }
     }
 
-    private void QueueSplat(Vector3 from, Vector3 dir, float size)
+    private void QueueSplat(Vector3 from, Vector3 dir, float size) => _vfx.Splash(from, dir, size);
+
+    /// <summary>Treffer an der Wand und auf der Metallkiste: Läufe an der Wand, Lache am Wandfuß, Abtropfen an der Kistenkante.</summary>
+    private void PhysikTreffer()
     {
-        var q = PhysicsRayQueryParameters3D.Create(from, from + dir * 3.2f);
-        var r = GetWorld3D().DirectSpaceState.IntersectRay(q);
-        if (r.Count > 0) _vfx.PlaceSplat((Vector3)r["position"], (Vector3)r["normal"], dir, size);
+        var src = new Vector3(4.6f, 1.4f, -1.9f);
+        for (int k = 0; k < 5; k++) _vfx.Splash(src, (new Vector3(-0.1f + k * 0.08f, 0.05f, -1f)).Normalized(), 0.55f + k * 0.05f);
+        // dicke Lache oben auf der Kiste nahe der Kante (Kante zur Kamera hin)
+        _vfx.Splash(new Vector3(4.15f, 1.6f, -1.3f), Vector3.Down, 0.5f);
+        _vfx.ZombieDeath(new Vector3(4.15f, 0.9f, -1.3f), 0.45f);
+        Hit(src + new Vector3(0, 0, -0.4f), 1f);
     }
 
     private void Abbau()
@@ -111,7 +143,40 @@ public partial class VfxVorschau : Node3D
         }
     }
 
-    private void Look(Vector3 from, Vector3 to) { _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); }
+    private void Look(Vector3 from, Vector3 to) { _cam.Fov = 60; _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); }
+
+    private readonly List<Node3D> _goreFigs = new();
+    /// <summary>Kamera vor einen Stumpf: Gelenk (Knochenkopf) als Ziel, Blick aus Richtung des abgetrennten Teils, leicht seitlich.</summary>
+    private void StumpCam(int fig, string bone, string next, float dist, float side, float up = 0.15f)
+    {
+        // Figuren stehen bei z = -6,2 und schauen zur Kamera (+z); "side" = nach außen (von der Körpermitte weg), "up" = Höhe
+        if (fig >= _goreFigs.Count || FindSkel(_goreFigs[fig]) is not { } sk) return;
+        int b = sk.FindBone(bone);
+        if (b < 0) return;
+        var h = sk.GlobalTransform * sk.GetBoneGlobalPose(b).Origin;
+        float sx = Mathf.Abs(h.X - _goreFigs[fig].GlobalPosition.X) < 0.03f ? 0f : Mathf.Sign(h.X - _goreFigs[fig].GlobalPosition.X);
+        var off = new Vector3(sx * side, up, 1f - Mathf.Abs(side) * 0.5f).Normalized() * dist;
+        Zoom(h + off, h, 30f);
+    }
+    /// <summary>Kamera entlang der Gliedrichtung (vom abgetrennten Teil her) auf den Stumpf, leicht von vorn.</summary>
+    private void AlongCam(int fig, string bone, string next, float dist, float front)
+    {
+        if (fig >= _goreFigs.Count || FindSkel(_goreFigs[fig]) is not { } sk) return;
+        int b = sk.FindBone(bone), nb = sk.FindBone(next);
+        if (b < 0 || nb < 0) return;
+        var h = sk.GlobalTransform * sk.GetBoneGlobalPose(b).Origin;
+        var t = sk.GlobalTransform * sk.GetBoneGlobalPose(nb).Origin;
+        var d = (t - h).Normalized();
+        Zoom(h + (d + new Vector3(0, 0, front)).Normalized() * dist, h, 32f);
+    }
+
+    private static Skeleton3D FindSkel(Node n)
+    {
+        if (n is Skeleton3D s) return s;
+        foreach (var c in n.GetChildren()) if (FindSkel(c) is { } r) return r;
+        return null;
+    }
+    private void Zoom(Vector3 from, Vector3 to, float fov) { _cam.GlobalPosition = from; _cam.LookAt(to, Vector3.Up); _cam.Fov = fov; }
 
     private string _pending;
     private void Shot(string name) => _pending = name;
@@ -133,12 +198,14 @@ public partial class VfxVorschau : Node3D
         if (_step < _steps.Length) _steps[_step]();
     }
 
-    private void Box(Vector3 c, Vector3 s, Color col, float rough, float metal = 0)
+    private StaticBody3D Box(Vector3 c, Vector3 s, Color col, float rough, float metal = 0, Surface surf = Surface.Concrete)
     {
         var body = new StaticBody3D { Position = c };
+        body.SetMeta("vfx_surface", (int)surf);
         body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = s } });
         body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = s, Material = new StandardMaterial3D { AlbedoColor = col, Roughness = rough, Metallic = metal } } });
         AddChild(body);
+        return body;
     }
 
     /// <summary>
@@ -147,8 +214,12 @@ public partial class VfxVorschau : Node3D
     /// </summary>
     private bool GoreRow()
     {
-        const string f = "res://assets/vfx/_test/gore_koerper_bereiche.glb";
+        // QS A33: lieber die animierte Fassung (Skelett + Clips) in Lauf-/Angriffshaltung statt A-Pose
+        const string fa = "res://assets/vfx/_test/gore_vat_test.glb";
+        string f = ResourceLoader.Exists(fa) ? fa : "res://assets/vfx/_test/gore_koerper_bereiche.glb";
         if (!ResourceLoader.Exists(f)) return false;
+        string[] clips = { "gehen", "angriff", "kriechen" };   // Figur 3 ohne Bein kriecht (VfxGore.MustCrawl): Stümpfe liegen waagerecht im Licht
+        float[] at = { 0.45f, 0.5f, 0.5f };
         var scene = GD.Load<PackedScene>(f);
         var shader = GD.Load<Shader>("res://assets/vfx/_test/gore_test.gdshader");
         int[] masks =
@@ -163,9 +234,41 @@ public partial class VfxVorschau : Node3D
             var n = scene.Instantiate<Node3D>();
             AddChild(n);
             n.Position = new Vector3(-1.1f + k * 1.1f, 0, -6.2f);
+            _goreFigs.Add(n);
             ApplyGore(n, shader, VfxGore.Pack(masks[k], blood[k]));
+            HideLod1(n);
+            if (FindPlayer(n) is { } ap && ap.HasAnimation(clips[k]))
+            {
+                ap.Play(clips[k]);
+                ap.Seek(ap.GetAnimation(clips[k]).Length * at[k], true);
+                ap.Pause();
+            }
         }
         return true;
+    }
+
+    /// <summary>V3: Kopf, Arm und Bein fliegen nach Treffern von rechts davon, dazu Brocken aus dem Bauch.</summary>
+    private void GoreFlug()
+    {
+        var feet = new Vector3(-3.4f, 0, 3.4f);
+        var dir = new Vector3(-1, 0.1f, -0.3f).Normalized();
+        _vfx.SpawnPart(VfxGore.Head, feet, 0.4f, 1f, dir, 0.9f);
+        _vfx.SpawnPart(VfxGore.UpperArmR, feet, 0.4f, 1f, dir, 0.7f);
+        _vfx.SpawnPart(VfxGore.ShinL, feet + new Vector3(0.6f, 0, 0), 0.4f, 1f, dir, 0.6f);
+        _vfx.SpawnGibs(feet + new Vector3(0, 1.0f, 0), dir, 6, 0.8f);
+    }
+
+    private static AnimationPlayer FindPlayer(Node n)
+    {
+        if (n is AnimationPlayer ap) return ap;
+        foreach (var c in n.GetChildren()) if (FindPlayer(c) is { } r) return r;
+        return null;
+    }
+
+    private static void HideLod1(Node n)
+    {
+        if (n is MeshInstance3D mi && (mi.Name.ToString().Contains("LOD1") || (mi.Mesh?.ResourceName ?? "").Contains("LOD1") || mi.Name.ToString().EndsWith("001"))) mi.Visible = false;
+        foreach (var c in n.GetChildren()) HideLod1(c);
     }
 
     private static void ApplyGore(Node n, Shader shader, float packed)
@@ -176,6 +279,10 @@ public partial class VfxVorschau : Node3D
                 var src = mi.GetActiveMaterial(s) as BaseMaterial3D;
                 var m = new ShaderMaterial { Shader = shader };
                 m.SetShaderParameter("tex", src?.AlbedoTexture);
+                // volle PBR-Daten des Modells (Lord: Vorschau wirkte flach) – Normalkarte und AO/Rauheit/Metall
+                if (src?.NormalTexture != null) { m.SetShaderParameter("nrm", src.NormalTexture); m.SetShaderParameter("has_nrm", true); }
+                var ormTex = (src as OrmMaterial3D)?.OrmTexture ?? src?.RoughnessTexture ?? src?.AOTexture;
+                if (ormTex != null) { m.SetShaderParameter("orm", ormTex); m.SetShaderParameter("has_orm", true); }
                 m.SetShaderParameter("packed", packed);
                 mi.SetSurfaceOverrideMaterial(s, m);
             }

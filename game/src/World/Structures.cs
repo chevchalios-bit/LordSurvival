@@ -7,7 +7,7 @@ using LordSurvival.Core;
 
 namespace LordSurvival.World;
 
-public enum Mat : byte { Plaster, Brick, Wood, Roof, Concrete, Facade, Steel, Carpet }
+public enum Mat : byte { Plaster, Brick, Wood, Roof, Concrete, Facade, Steel, Carpet, Glass }
 
 public enum PieceKind : byte { Box, Gable, Rubble, Shaped }
 
@@ -30,11 +30,17 @@ public sealed class Piece
     public int Need = 1;            // so viele Träger müssen stehen
     public float FloorY;            // hier landen Trümmer
     public bool Alive = true;
-    public CollisionShape3D Shape;
+    /// <summary>Kollisions-Eigner am StaticBody3D der Struktur (kein eigener Knoten, LP-5 b: weniger Knoten und GC-Handles); NoShape = keiner.</summary>
+    public uint ShapeOwner = NoShape;
+    public const uint NoShape = uint.MaxValue;
     /// <summary>Geformter Block (Blocks.Shapes): Form und Drehung; C = Zellmitte, S = (1,1,1).</summary>
-    public byte ShapeId, Rot4;
+    public ushort ShapeId;
+    /// <summary>Lage nach Blocks.Rotate (0–63).</summary>
+    public byte Rot4;
     /// <summary>Baustoff aus dem Blockbaukasten (BMat) oder -1. Bestimmt das Material über Art.BlockMaterial.</summary>
     public sbyte Block = -1;
+    /// <summary>Innenausstattung (Möbel): eigenes Netz je Gruppe mit kurzer Sichtweite (Optik T9), sonst wie ein Bauteil.</summary>
+    public bool Detail;
     public List<CollisionShape3D> Extra;
     public Vector3 CellOrigin => C - new Vector3(0.5f, 0.5f, 0.5f);
 }
@@ -47,22 +53,33 @@ public sealed class Piece
 public sealed class Structure
 {
     public static Material[] Mats;
-    public static StandardMaterial3D Steel, Carpet;
+    public static StandardMaterial3D Steel, Carpet, GlassPane;
 
     public static void InitMaterials()
     {
         Steel = new StandardMaterial3D { AlbedoColor = new Color(0.27f, 0.29f, 0.30f), Metallic = 0.6f, Roughness = 0.55f };
         Carpet = new StandardMaterial3D { AlbedoColor = new Color(0.36f, 0.14f, 0.11f), Roughness = 1f };
-        Mats = new Material[] { Art.Plaster, Art.Brick, Art.Wood, Art.Roof, Art.Concrete, Art.Facade, Steel, Carpet };
+        // Glasblock (M2-27h): durchsichtige Scheibe, leicht grünlich, glatt
+        GlassPane = new StandardMaterial3D { AlbedoColor = new Color(0.62f, 0.72f, 0.70f, 0.28f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha, Roughness = 0.04f, Metallic = 0.1f, CullMode = BaseMaterial3D.CullModeEnum.Disabled };
+        // Gebäude nutzen dieselben Fotoscan-Materialien wie die Baublöcke (Lord: Gebäude aus denselben Blöcken, Optik aus einem Guss;
+        // QS/Lord 6.12.: Rechenmuster der Fassade zu künstlich). Dach und Hochhausfassade bleiben vorerst beim Gebäudeshader.
+        Mats = new Material[] { Art.BlockMaterial(BMat.Putz), Art.BlockMaterial(BMat.Ziegel), Art.BlockMaterial(BMat.Holz), Art.Roof, Art.BlockMaterial(BMat.Beton), Art.Facade, Steel, Carpet, GlassPane };
     }
 
     /// <summary>Netz-Schlüssel: grobes Material (0..) oder Baukasten-Baustoff (100 + BMat).</summary>
     public static int MatKey(Piece p) => p.Block >= 0 ? 100 + p.Block : (int)p.Mat;
     public static Material MatFor(int key) => key >= 100 ? Art.BlockMaterial((BMat)(key - 100)) : Mats[key];
 
+    /// <summary>Haltbarkeit der Weltbauteile nach Vorbild (materials.xml, Lord 8.12.): Holz 225 (Mwood_regular), Dach 200 (Mwood), Putz 500 (Mstone),
+    /// Ziegel 1.200 (Mbrick), Beton 2.500 (Mconcrete), Fassade 1.200 (Mbrick), Stahl 7.000 (Msteel), Teppich 5 (Mcloth), Glas 1 (Mglass).</summary>
     public static float HpFor(Mat m) => m switch
     {
-        Mat.Wood => 150, Mat.Roof => 200, Mat.Plaster => 260, Mat.Brick => 340, Mat.Concrete => 600, Mat.Steel => 2500, Mat.Carpet => 20, _ => 1000,
+        Mat.Wood => 225, Mat.Roof => 200, Mat.Plaster => 500, Mat.Brick => 1200, Mat.Concrete => 2500, Mat.Facade => 1200, Mat.Steel => 7000, Mat.Carpet => 5, Mat.Glass => 1, _ => 1000,
+    };
+    /// <summary>Werte bis Spielstand-Format 3 (Umrechnung alter Stände).</summary>
+    public static float OldHpFor(Mat m) => m switch
+    {
+        Mat.Wood => 150, Mat.Roof => 200, Mat.Plaster => 260, Mat.Brick => 340, Mat.Concrete => 600, Mat.Steel => 2500, Mat.Carpet => 20, Mat.Glass => 40, _ => 1000,
     };
 
     public int Id;
@@ -138,9 +155,23 @@ public sealed class Structure
         return Root;
     }
 
+    private readonly Dictionary<uint, int> _ownerPiece = new();
+    private static readonly Dictionary<(int, int, int), BoxShape3D> _boxes = new();
+
+    /// <summary>Gemeinsame Kastenform je Größe (mm-genau), nur Haupt-Thread.</summary>
+    private static BoxShape3D SharedBox(Vector3 size)
+    {
+        var k = ((int)MathF.Round(size.X * 1000), (int)MathF.Round(size.Y * 1000), (int)MathF.Round(size.Z * 1000));
+        if (!_boxes.TryGetValue(k, out var b)) _boxes[k] = b = new BoxShape3D { Size = size };
+        return b;
+    }
+
+    /// <summary>Anzahl Form-Eigner einzelner Teile (Test LP-5 b).</summary>
+    public int PieceShapeCount => _ownerPiece.Count;
+    public static int SharedBoxCount => _boxes.Count;
+
     private void AttachShape(Piece p)
     {
-        CollisionShape3D cs;
         if (p.Kind == PieceKind.Shaped)
         {
             // Kollision nach Form, je 16-m-Abschnitt zu einem Dreiecksnetz zusammengefasst (Leistung bei vielen Blöcken)
@@ -151,11 +182,14 @@ public sealed class Structure
             if (!_batch) FlushChunks();
             return;
         }
-        if (p.Kind == PieceKind.Gable) cs = new CollisionShape3D { Shape = new ConvexPolygonShape3D { Points = GablePoints(p) } };
-        else cs = new CollisionShape3D { Shape = new BoxShape3D { Size = p.S }, Transform = new Transform3D(p.Rot, p.C) };
-        cs.SetMeta("piece", p.Id);
-        Body.AddChild(cs);
-        p.Shape = cs;
+        // Leistungsprüfer LP-5 (b): früher ein CollisionShape3D-Knoten und eine eigene BoxShape3D je Teil (≈ 38.000 Knoten).
+        // Jetzt ein Form-Eigner direkt am Körper, Kastenformen gleicher Größe geteilt.
+        Shape3D shape = p.Kind == PieceKind.Gable ? new ConvexPolygonShape3D { Points = GablePoints(p) } : SharedBox(p.S);
+        uint o = Body.CreateShapeOwner(Body);
+        Body.ShapeOwnerAddShape(o, shape);
+        if (p.Kind != PieceKind.Gable) Body.ShapeOwnerSetTransform(o, new Transform3D(p.Rot, p.C));
+        _ownerPiece[o] = p.Id;
+        p.ShapeOwner = o;
     }
 
     // ------------------------------------------------------------------ Kollision geformter Blöcke je Abschnitt
@@ -212,8 +246,8 @@ public sealed class Structure
     {
         if (Body == null || r.Count == 0) return -1;
         uint owner = Body.ShapeFindOwner(r["shape"].AsInt32());
+        if (_ownerPiece.TryGetValue(owner, out int pid)) return pid;
         if (Body.ShapeOwnerGetOwner(owner) is not Node sn) return -1;
-        if (sn.HasMeta("piece")) return sn.GetMeta("piece").AsInt32();
         if (!sn.HasMeta("chunk") || !r.ContainsKey("face_index")) return -1;
         int fi = r["face_index"].AsInt32();
         foreach (var ch in _chunks.Values)
@@ -235,6 +269,37 @@ public sealed class Structure
         return g;
     }
 
+    /// <summary>Achsparallele Hülle eines Teils (geformte Blöcke: Zelle).</summary>
+    public static (Vector3 mn, Vector3 mx) Bounds(Piece p)
+    {
+        if (p.Kind == PieceKind.Shaped) return (p.C - Vector3.One * 0.5f, p.C + Vector3.One * 0.5f);
+        var r = p.Rot;
+        var ext = (r.Column0 * p.S.X).Abs() / 2 + (r.Column1 * p.S.Y).Abs() / 2 + (r.Column2 * p.S.Z).Abs() / 2;
+        return (p.C - ext, p.C + ext);
+    }
+
+    /// <summary>Seiten (Bit 0 −X, 1 +X, 2 −Z, 3 +Z), an denen ein stehendes Nachbarteil anliegt (Bild-QS 0.42: Bruchrest frei stehender
+    /// Blöcke schwebte, weil die Außenhaut immer als getragen galt). Nur für beschädigte Teile, daher linear über die Teile.</summary>
+    public static byte HeldSides(Piece p, IReadOnlyList<Piece> pieces)
+    {
+        const float Gap = 0.04f, Ov = 0.05f;
+        var (mn, mx) = Bounds(p);
+        byte m = 0;
+        foreach (var q in pieces)
+        {
+            if (q == p || !q.Alive || q.Kind == PieceKind.Rubble || q.Kind == PieceKind.Gable || q.Detail) continue;
+            var (qn, qx) = Bounds(q);
+            if (qn.Y > mx.Y - Ov || qx.Y < mn.Y + Ov) continue;
+            bool ovZ = qn.Z < mx.Z - Ov && qx.Z > mn.Z + Ov, ovX = qn.X < mx.X - Ov && qx.X > mn.X + Ov;
+            if (ovZ && MathF.Abs(qx.X - mn.X) < Gap) m |= 1;
+            if (ovZ && MathF.Abs(qn.X - mx.X) < Gap) m |= 2;
+            if (ovX && MathF.Abs(qx.Z - mn.Z) < Gap) m |= 4;
+            if (ovX && MathF.Abs(qn.Z - mx.Z) < Gap) m |= 8;
+            if (m == 15) break;
+        }
+        return m;
+    }
+
     private static Dictionary<(int g, int m), MeshBuilder> BuildArrays(IReadOnlyList<Piece> pieces, HashSet<int> groups)
     {
         var res = new Dictionary<(int g, int m), MeshBuilder>();
@@ -242,7 +307,7 @@ public sealed class Structure
         foreach (var p in pieces)
         {
             if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
-            var key = (p.Group, MatKey(p));
+            var key = (p.Group, MatKey(p) + (p.Detail ? DetailKey : 0));
             if (!res.TryGetValue(key, out var b)) res[key] = b = new MeshBuilder();
             if (p.Kind == PieceKind.Gable) GableMesh(b, p, white);
             else if (p.Kind == PieceKind.Shaped)
@@ -250,7 +315,7 @@ public sealed class Structure
                 int stg = DamageStage(p);
                 int before = b.Count;
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
-                if (stg > 0) Batter(b, before, p.C, stg, p.Id, 1f, 1f);
+                if (stg > 0) BlockBreak.Damaged(b, before, p.ShapeId, p.CellOrigin, p.Rot4, p.C, stg, p.Id, StageColor(stg), p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat), HeldSides(p, pieces));   // Krater, dünne oder sehr feine Formen brechen stückweise ab (≤ 8.000 Dreiecke)
             }
             else
             {
@@ -260,10 +325,58 @@ public sealed class Structure
                 int before = b.Count;
                 b.Box(p.C, p.S, col, p.Rot);
                 float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
-                if (stg > 0 && maxDim <= 3.2f) Batter(b, before, p.C, stg, p.Id, minDim, maxDim);
+                if (stg > 0 && maxDim <= 3.2f)
+                {
+                    var fb = Fracture.ForBox(p.C, p.S, p.Rot);
+                    fb.Held = HeldSides(p, pieces);
+                    Fracture.Replace(b, before, fb, p.C, stg, p.Id, col, p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat));
+                }
+                if (p.Kind == PieceKind.Box && !p.Detail && stg < 3 && IsOccluder(p.S))
+                {
+                    if (!res.TryGetValue((p.Group, OccluderKey), out var ob)) res[(p.Group, OccluderKey)] = ob = new MeshBuilder();
+                    ob.Box(p.C, OccluderSize(p.S), col, p.Rot);
+                }
             }
         }
         return res;
+    }
+
+    // ------------------------------------------------------------------ Verdeckungs-Culling (Optik T9)
+    // Große feste Kästen (Wände, Decken, Böden, Bunkerwände) werden je Gruppe zu einem ArrayOccluder3D zusammengefasst.
+    // Godot rastert sie auf der CPU und blendet alles aus, was dahinter liegt (Möbel, Zombies, Gras, Bäume, andere Häuser).
+    // Leicht eingezogen, damit ein Teil sich nicht selbst verdeckt; Fensteröffnungen bleiben offen, weil sie eigene Teile sind.
+    // Stark beschädigte Teile (Stufe 3–4, Abplatzer und Durchblicke) und Trümmer verdecken nicht.
+    private const int OccluderKey = -1;
+    // Möbel und andere Innenausstattung: eigenes Netz (Schlüssel + 1000) mit Sichtweite DetailEnd; von außen ab da nicht mehr erkennbar.
+    private const int DetailKey = 1000;
+    public const float DetailEnd = 90f;
+    private static bool IsOccluder(Vector3 s)
+    {
+        float a = s.X, b = s.Y, c = s.Z;
+        if (a < b) (a, b) = (b, a);
+        if (b < c) (b, c) = (c, b);
+        if (a < b) (a, b) = (b, a);
+        return a >= 1.6f && b >= 0.8f;   // größte Seite ≥ 1,6 m, zweitgrößte ≥ 0,8 m (Pfeiler zwischen Fenstern)
+    }
+    private static Vector3 OccluderSize(Vector3 s)
+    {
+        static float In(float d) => MathF.Max(d - MathF.Min(0.12f, d * 0.3f), 0.02f);
+        return new Vector3(In(s.X), In(s.Y), In(s.Z));
+    }
+    private readonly Dictionary<int, OccluderInstance3D> _groupOccluders = new();
+
+    private void UploadOccluder(int g, MeshBuilder b)
+    {
+        if (!_groupOccluders.TryGetValue(g, out var oi))
+        {
+            oi = new OccluderInstance3D { Occluder = new ArrayOccluder3D() };
+            Root.AddChild(oi);
+            _groupOccluders[g] = oi;
+        }
+        var idx = new int[b.Count];
+        for (int i = 0; i < idx.Length; i++) idx[i] = i;
+        ((ArrayOccluder3D)oi.Occluder).SetArrays(b.V.ToArray(), idx);
+        oi.Visible = true;
     }
 
     private void Upload(Dictionary<(int g, int m), MeshBuilder> mb, HashSet<int> groups)
@@ -271,20 +384,24 @@ public sealed class Structure
         // Gruppen ohne neue Daten ausblenden
         foreach (var (key, mi) in _groupMeshes)
             if ((groups == null || groups.Contains(key.g)) && !mb.ContainsKey(key)) mi.Visible = false;
+        foreach (var (g, oi) in _groupOccluders)
+            if ((groups == null || groups.Contains(g)) && !mb.ContainsKey((g, OccluderKey))) oi.Visible = false;
         foreach (var (key, b) in mb)
         {
             if (b.Count == 0) continue;
+            if (key.m == OccluderKey) { UploadOccluder(key.g, b); continue; }
             if (!_groupMeshes.TryGetValue(key, out var mi))
             {
                 mi = new MeshInstance3D
                 {
                     CastShadow = CastShadow ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
-                    VisibilityRangeEnd = VisibilityEnd,
+                    VisibilityRangeEnd = key.m >= DetailKey ? (VisibilityEnd > 0 ? MathF.Min(VisibilityEnd, DetailEnd) : DetailEnd) : VisibilityEnd,
+                    VisibilityRangeEndMargin = key.m >= DetailKey ? 6f : 0f,
                 };
                 Root.AddChild(mi);
                 _groupMeshes[key] = mi;
             }
-            mi.Mesh = b.Commit(MatFor(key.m));
+            mi.Mesh = b.Commit(MatFor(key.m % DetailKey));
             mi.Visible = true;
         }
     }
@@ -349,7 +466,7 @@ public sealed class Structure
         foreach (float t in StageAt) if (f <= t) s++;
         return s;
     }
-    private static readonly float[] StageShade = { 1f, 0.92f, 0.82f, 0.7f, 0.58f };
+    private static readonly float[] StageShade = { 1f, 0.96f, 0.92f, 0.87f, 0.82f };   // Optik: Schaden zeigt der Shader, hier nur leichte Verschmutzung (QS A31: Stufe 4 war fast schwarz)
     /// <summary>Helligkeit je Stufe in RGB, 1 - Stufe/4 in Alpha (1 = heil; Einhängepunkt für Risse und Abplatzer im Material, Technical Artist).</summary>
     public static Color StageColor(int stage) { float k = StageShade[Math.Clamp(stage, 0, Stages)]; return new Color(k, k, k, 1f - stage / (float)Stages); }
 
@@ -357,52 +474,13 @@ public sealed class Structure
     /// Formblock sichtbar ramponieren: Dreiecke zweimal unterteilen, Eckpunkte nach Lage verrauschen und zur Mitte drücken,
     /// Flächennormalen neu. Gleiche Lage ergibt gleiche Verschiebung, das Netz bleibt geschlossen. Kollision bleibt die Form.
     /// </summary>
-    private static void Batter(MeshBuilder b, int start, Vector3 center, int stage, int seed, float minDim, float maxDim)
-    {
-        float amp = MathF.Min(stage switch { 1 => 0.03f, 2 => 0.05f, 3 => 0.075f, _ => 0.1f }, minDim * 0.22f);
-        float half = maxDim * 0.5f;
-        var v = b.V.GetRange(start, b.Count - start);
-        var c = b.C.GetRange(start, b.Count - start);
-        b.V.RemoveRange(start, b.Count - start); b.N.RemoveRange(start, b.N.Count - start); b.C.RemoveRange(start, b.C.Count - start);
-        Vector3 J(Vector3 q)
-        {
-            int hx = (int)MathF.Round(q.X * 64), hy = (int)MathF.Round(q.Y * 64), hz = (int)MathF.Round(q.Z * 64);
-            uint h = (uint)(hx * 73856093 ^ hy * 19349663 ^ hz * 83492791 ^ seed * 2654435761u);
-            float R() { h ^= h << 13; h ^= h >> 17; h ^= h << 5; return (h & 0xFFFF) / 32767.5f - 1f; }
-            var rnd = new Vector3(R(), R(), R());
-            var inward = (center - q);
-            float d = inward.Length();
-            // Kanten und Ecken (weit von der Mitte) platzen stärker ab
-            float edge = Math.Clamp((d - 1.0f * half) / (0.6f * half), 0, 1);
-            // Flächen bleiben fast eben, Kanten und Ecken brechen aus
-            return q + rnd * amp * (0.15f + 0.45f * edge) + (d > 1e-4f ? inward / d : Vector3.Zero) * amp * (0.05f + 1.4f * edge) * (0.4f + 0.6f * MathF.Abs(R()));
-        }
-        void Emit(Vector3 x, Vector3 y, Vector3 z, Color col)
-        {
-            x = J(x); y = J(y); z = J(z);
-            var n = (z - x).Cross(y - x);
-            n = n.LengthSquared() > 1e-10f ? n.Normalized() : Vector3.Up;
-            b.V.Add(x); b.V.Add(y); b.V.Add(z);
-            b.N.Add(n); b.N.Add(n); b.N.Add(n);
-            b.C.Add(col); b.C.Add(col); b.C.Add(col);
-        }
-        void Sub(Vector3 x, Vector3 y, Vector3 z, Color col, int lvl)
-        {
-            if (lvl == 0) { Emit(x, y, z, col); return; }
-            Vector3 xy = (x + y) / 2, yz = (y + z) / 2, zx = (z + x) / 2;
-            Sub(x, xy, zx, col, lvl - 1); Sub(xy, y, yz, col, lvl - 1); Sub(zx, yz, z, col, lvl - 1); Sub(xy, yz, zx, col, lvl - 1);
-        }
-        int lvl = (stage >= 3 ? 2 : 1) + (maxDim > 1.6f ? 1 : 0);
-        for (int i = 0; i + 2 < v.Count; i += 3) Sub(v[i], v[i + 1], v[i + 2], c[i], lvl);
-    }
-
     public DamageResult Damage(int id, float dmg)
     {
         if (id < 0 || id >= Pieces.Count) return default;
         var p = Pieces[id];
         if (!p.Alive) return default;
         if (p.Indestructible || p.Kind == PieceKind.Rubble) return new DamageResult(true, false, 0, 1, true);
-        if (p.Mat == Mat.Wood) dmg *= 1.3f;
+        // kein pauschaler Holz-Aufschlag mehr (früher ×1,3): Werkstoff-Abzüge je Werkzeug kommen aus dem Vorbild (Harvest.VorbildMod), Lord 8.12.
         int st0 = DamageStage(p);
         p.Hp -= dmg;
         if (p.Hp > 0)
@@ -429,6 +507,21 @@ public sealed class Structure
         return id;
     }
 
+    /// <summary>Kastenteil an Ort und Stelle umformen (Türblatt öffnen/schließen, M2-27h): gleiches Teil, gleicher Form-Eigner, keine neuen Einträge.</summary>
+    public void Reshape(int id, Vector3 c, Vector3 s)
+    {
+        var p = Pieces[id];
+        if (!p.Alive || p.Kind != PieceKind.Box) return;
+        p.C = c; p.S = s;
+        if (_built && p.ShapeOwner != Piece.NoShape && Body != null)
+        {
+            Body.ShapeOwnerClearShapes(p.ShapeOwner);
+            Body.ShapeOwnerAddShape(p.ShapeOwner, SharedBox(s));
+            Body.ShapeOwnerSetTransform(p.ShapeOwner, new Transform3D(p.Rot, c));
+        }
+        Touch(id);
+    }
+
     /// <summary>Netz einer Gruppe neu aufbauen (z. B. nach Reparatur, damit die Abdunklung stimmt).</summary>
     public void Touch(int id) { if (_built && id >= 0 && id < Pieces.Count) { _dirty.Add(Pieces[id].Group); if (_task == null) StartRebuild(); } }
 
@@ -450,7 +543,7 @@ public sealed class Structure
             q.Alive = false; q.Hp = 0; count++;
             hitGroups.Add(q.Group);
             if (q.Kind == PieceKind.Shaped && _built && _chunks.TryGetValue(ChunkKey(q), out var qc) && qc.Pieces.Remove(q.Id)) _chunkDirty.Add(ChunkKey(q));
-            if (q.Shape != null) { q.Shape.Disabled = true; q.Shape.QueueFree(); q.Shape = null; }
+            if (q.ShapeOwner != Piece.NoShape) { Body?.RemoveShapeOwner(q.ShapeOwner); _ownerPiece.Remove(q.ShapeOwner); q.ShapeOwner = Piece.NoShape; }
             if (rubble) AddRubble(q);
             OnKilled?.Invoke(q.Id);
             if (!_dependents.TryGetValue(q.Id, out var deps)) continue;

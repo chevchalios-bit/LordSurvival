@@ -22,10 +22,23 @@ public static class MapImage
                 float shade = Math.Clamp(0.75f - (hx + hz) * 0.9f / mpp, 0.35f, 1.1f);
                 float f = w.Forest(x, z);
                 var c = new Color(0.55f, 0.62f, 0.42f).Lerp(new Color(0.24f, 0.36f, 0.22f), Math.Clamp(f, 0, 1));
-                if (h > 150) c = c.Lerp(new Color(0.55f, 0.52f, 0.48f), Math.Clamp((h - 150) / 80f, 0, 1));
+                if (w.Land == null) { if (h > 150) c = c.Lerp(new Color(0.55f, 0.52f, 0.48f), Math.Clamp((h - 150) / 80f, 0, 1)); }
+                else
+                {
+                    // Großlandschaft: Fels ab etwa 230 m, Schnee ab der Schneegrenze; Biome (W2) als Bodenton
+                    var B = w.Biomes;
+                    c = c.Lerp(new Color(0.48f, 0.56f, 0.46f), B.Weight(x, z, Biome.Aue) * 0.7f);
+                    c = c.Lerp(new Color(0.30f, 0.25f, 0.21f), B.Weight(x, z, Biome.Brandgebiet));
+                    c = c.Lerp(new Color(0.80f, 0.70f, 0.47f), B.Weight(x, z, Biome.Tagebau));
+                    c = c.Lerp(new Color(0.59f, 0.55f, 0.37f), B.Weight(x, z, Biome.Oedland));
+                    c = c.Lerp(new Color(0.55f, 0.52f, 0.48f), Math.Clamp((h - 230) / 90f, 0, 1) * (1f - B.Weight(x, z, Biome.Buchenwald)));
+                    c = c.Lerp(new Color(0.93f, 0.94f, 0.97f), Math.Clamp((h - B.SnowLine) / 60f, 0, 1));
+                }
                 float dirt = w.DirtMask(x, z);
                 c = c.Lerp(new Color(0.55f, 0.47f, 0.35f), dirt * 0.6f);
-                img.SetPixel(i, j, new Color(c.R * shade, c.G * shade, c.B * shade));
+                var px2 = new Color(c.R * shade, c.G * shade, c.B * shade);
+                if (w.HasWater && w.WaterDepth(x, z) > 0.05f) px2 = new Color(0.27f, 0.45f, 0.66f);
+                img.SetPixel(i, j, px2);
             }
         void Dot(Vector2 p, float rad, Color c)
         {

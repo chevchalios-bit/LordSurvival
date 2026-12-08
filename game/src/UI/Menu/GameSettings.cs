@@ -17,6 +17,7 @@ public sealed class GameSettings
     // Grafik und Effekte
     public int Quality;               // 0 Hoch (Referenz), 1 Mittel, 2 Niedrig – wie bisher im Menü
     public int Fov = 80;
+    public int HordePerPlayer = 8;    // Index in BloodMoon.EnemyCountSteps (8 = 64, Lord 8.12.; höchstens 150), wie Blood Moon Enemy Count
     public int Gore;                  // 0 voll, 1 reduziert, 2 aus
     public int Effects = 2;           // 0 niedrig … 3 ultra
     public bool ScreenBlood = true;
@@ -28,6 +29,8 @@ public sealed class GameSettings
     public int TextSize = 1;          // 90/100/125/150 %
     public bool PerfOverlay;
     public bool Subtitles = true;
+    /// <summary>Oberflächenklänge an/aus (Sound-Designer 6.12.: AudioHub.UiKlang).</summary>
+    public bool UiSounds = true;
     // Ton (0..100)
     public int VolMaster = 80, VolEffects = 100, VolMusic = 60, VolVoices = 100;
     // Steuerung
@@ -96,6 +99,8 @@ public sealed class GameSettings
         }
         int master = AudioServer.GetBusIndex("Master");
         if (master >= 0) AudioServer.SetBusVolumeDb(master, VolMaster <= 0 ? -80f : Mathf.LinearToDb(VolMaster / 100f));
+        Audio.AudioHub.ApplyVolumes(VolEffects, VolMusic, VolVoices);
+        Audio.AudioHub.UiKlang = UiSounds && !Array.Exists(OS.GetCmdlineUserArgs(), x => x == "--ohne-ui-klang");
         ApplyBindings();
     }
 
@@ -114,18 +119,18 @@ public sealed class GameSettings
     {
         ("vor", "Vorwärts"), ("zurueck", "Rückwärts"), ("links", "Links"), ("rechts", "Rechts"), ("springen", "Springen / Hochziehen"),
         ("sprinten", "Sprinten"), ("ducken", "Ducken / Rutschen"), ("interagieren", "Benutzen / Durchsuchen"), ("lampe", "Lampe"),
-        ("rucksack", "Rucksack / Herstellen"), ("karte", "Karte"), ("tagebuch", "Tagebuch"), ("bauen", "Bauen"), ("bau_form", "Bauen: Form"),
+        ("nachladen", "Nachladen"), ("rucksack", "Rucksack / Herstellen"), ("karte", "Karte"), ("tagebuch", "Tagebuch"), ("bauen", "Bauen"), ("bau_form", "Bauen: Form"),
         ("bau_material", "Bauen: Material"), ("bau_drehen", "Bauen: Drehen"), ("bau_rueckbau", "Bauen: Rückbau"), ("bau_reparieren", "Bauen: Reparieren"),
-        ("bau_aufwerten", "Bauen: Aufwerten"), ("leistung", "Leistungsanzeige"),
+        ("bau_aufwerten", "Bauen: Aufwerten"), ("bau_kippen", "Bauen: Kippen"), ("bau_spiegeln", "Bauen: Spiegeln"), ("leistung", "Leistungsanzeige"),
     };
 
     /// <summary>Grundbelegung wie Main.RegisterInput (für Anzeige, solange eine Aktion noch nicht registriert ist).</summary>
     public static readonly Dictionary<string, Key> Defaults = new()
     {
         ["vor"] = Key.W, ["zurueck"] = Key.S, ["links"] = Key.A, ["rechts"] = Key.D, ["springen"] = Key.Space, ["sprinten"] = Key.Shift,
-        ["ducken"] = Key.C, ["interagieren"] = Key.E, ["lampe"] = Key.F, ["rucksack"] = Key.Tab, ["karte"] = Key.M, ["tagebuch"] = Key.J,
+        ["ducken"] = Key.C, ["interagieren"] = Key.E, ["lampe"] = Key.F, ["nachladen"] = Key.R, ["rucksack"] = Key.Tab, ["karte"] = Key.M, ["tagebuch"] = Key.J,
         ["bauen"] = Key.B, ["bau_form"] = Key.Q, ["bau_material"] = Key.T, ["bau_drehen"] = Key.R, ["bau_rueckbau"] = Key.X,
-        ["bau_reparieren"] = Key.G, ["bau_aufwerten"] = Key.U, ["leistung"] = Key.F3,
+        ["bau_reparieren"] = Key.G, ["bau_aufwerten"] = Key.U, ["bau_kippen"] = Key.H, ["bau_spiegeln"] = Key.N, ["leistung"] = Key.F3,
     };
 
     public static string KeyName(string action)

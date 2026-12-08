@@ -38,6 +38,7 @@ public partial class HudView : Control
     private readonly List<Slot> _quick = new();
     private readonly List<(Control c, double until)> _msgList = new();
     private string _questText, _effectKey;
+    private int _effectHash;
 
     public HudView()
     {
@@ -177,6 +178,7 @@ public partial class HudView : Control
 
     public void Message(string text, double now, float seconds = 6f)
     {
+        UiSound.Generic("meldung");
         var box = Glass(8, 0.6f);
         box.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
         var l = UiStyle.Text(text, 16, UiStyle.Ink);
@@ -219,9 +221,12 @@ public partial class HudView : Control
         }
     }
 
+    private int _activeSlot = int.MinValue;
+
     /// <summary>Aktiver Gürtelplatz wie im Vorbild (Rahmen hervorgehoben); -1 = keiner. Wahl per Mausrad/Tasten macht das Spiel.</summary>
     public void SetActiveSlot(int index)
     {
+        if (index != _activeSlot) { if (_activeSlot != int.MinValue) UiSound.Play("guertel_wechsel"); _activeSlot = index; }
         for (int k = 0; k < _quick.Count; k++)
         {
             bool on = k == index;
@@ -236,51 +241,80 @@ public partial class HudView : Control
     public void SetPerf(string text) { _perf.Text = text ?? ""; _perfBox.Visible = PerfVisible && !string.IsNullOrEmpty(text); }
 
     /// <summary>Markierungen auf dem Kompass (vom Spiel, z. B. Auftrag, Basis, gehörte Horde).</summary>
-    public void SetMarkers(IList<CompassMark> marks) => _compass.Marks = marks?.ToList() ?? new();
+    /// <summary>Markierungen übernehmen: Liste wird wiederverwendet (LP-5, kein neuer Speicher je Takt).</summary>
+    public void SetMarkers(IList<CompassMark> marks) => _compass.SetMarks(marks);
 
     public void UpdateHud(double now, float dt, Player p, string clock, string place, string compass, string warn, string prompt, float search)
     {
         for (int k = _msgList.Count - 1; k >= 0; k--)
             if (_msgList[k].until < now) { _msgList[k].c.QueueFree(); _msgList.RemoveAt(k); }
         _hurt.Color = new Color(0.45f, 0, 0, MathF.Max(0, _hurt.Color.A - dt * 0.6f));
-        _clock.Text = clock ?? ""; _place.Text = place ?? "";
-        _compass.Heading = ((-p.Yaw) * 180f / MathF.PI % 360 + 360) % 360;
-        _compass.QueueRedraw();
-        _warn.Text = warn ?? ""; _warn.Visible = !string.IsNullOrEmpty(warn);
-        _prompt.Text = prompt ?? "";
-        _search.Visible = search > 0; _search.Value = search;
+        SetText(_clock, clock); SetText(_place, place);
+        float heading = ((-p.Yaw) * 180f / MathF.PI % 360 + 360) % 360;
+        if (MathF.Abs(heading - _compass.Heading) > 0.05f || _compass.Dirty) { _compass.Heading = heading; _compass.Dirty = false; _compass.QueueRedraw(); }
+        SetText(_warn, warn); _warn.Visible = !string.IsNullOrEmpty(warn);
+        SetText(_prompt, prompt);
+        _search.Visible = search > 0; if (search > 0) _search.Value = search;
 
         var s = p.Surv;
-        _hp.Set(s.Health, s.HealthMax, 100, $"{s.Health:0} / {s.HealthMax:0}");
-        _st.Set(s.Stamina, s.StaminaMax, s.StaminaMaxBase, $"{s.Stamina:0} / {s.StaminaMax:0}");
-        _food.Set(s.Food, 100, 100, $"{s.Food:0}", s.Food < 20);
-        _water.Set(s.Water, 100, 100, $"{s.Water:0}", s.Water < 20);
+        // Text nur neu bauen, wenn sich die gezeigte Zahl ändert (LP-5)
+        _hp.SetPair(s.Health, s.HealthMax, 100);
+        _st.SetPair(s.Stamina, s.StaminaMax, s.StaminaMaxBase);
+        _food.SetOne(s.Food, 100, 100, s.Food < 20);
+        _water.SetOne(s.Water, 100, 100, s.Water < 20);
         var inv = p.Inv;
-        _load.Set(inv.Mass, inv.Capacity, inv.Capacity, $"{UiStyle.Num(inv.Mass, "0.0")} / {inv.Capacity:0} kg", inv.Mass > inv.Capacity);
+        _load.SetLoad(inv.Mass, inv.Capacity);
 
         UpdateEffects(p);
 
         for (int k = 0; k < _quick.Count; k++)
         {
             var id = k < p.Quick.Length ? p.Quick[k] : null;
-            _quick[k].Set(id, id == null ? 0 : inv.Count(id));
-            _quick[k].CountText = id != null && inv.Count(id) <= 1 ? inv.Count(id).ToString() : null;
-            _quick[k].Dim = id != null && inv.Count(id) == 0;
+            int n = id == null ? 0 : inv.Count(id);
+            var q = _quick[k];
+            if (ReferenceEquals(q.Id, id) && q.Count == n) continue;   // unverändert: kein neuer Tooltip/Text
+            q.Set(id, n);
+            q.CountText = id != null && n <= 1 ? (n == 1 ? "1" : "0") : null;
+            q.Dim = id != null && n == 0;
         }
 
-        var w = Craft.WeaponOf(inv);
+        var w = Craft.WeaponOf(inv, p.Held);
         var best = w == null ? null : inv.Best(w);
-        _weaponIcon.Texture = w == null ? UiStyle.Icon("person") : UiStyle.ItemPic(w) ?? UiStyle.Icon(UiItems.Icon(w));
-        _weaponIcon.Modulate = best != null ? UiStyle.QualityFg[Math.Clamp(best.Q, 0, 6)] : UiStyle.Dim;
-        _weaponName.Text = w == null ? "Fäuste" : UiItems.Name(w);
-        _weaponInfo.Text = best == null ? $"Schaden {Craft.Damage(inv):0}" : $"{Inventory.QualityName(best.Q)} · Zustand {best.Cond * 100:0} % · Schaden {Craft.Damage(inv):0}";
-        _weaponInfo.AddThemeColorOverride("font_color", best != null && best.Cond < 0.25f ? UiStyle.Bad : UiStyle.Dim);
+        int dmg = (int)MathF.Round(Craft.Damage(inv, p.Held)), cond = best == null ? -1 : (int)MathF.Round(best.Cond * 100), ql = best?.Q ?? -1;
+        if (!ReferenceEquals(w, _wId) || dmg != _wDmg || cond != _wCond || ql != _wQ || _wId == "")
+        {
+            _wId = w; _wDmg = dmg; _wCond = cond; _wQ = ql;
+            _weaponIcon.Texture = w == null ? UiStyle.Icon("person") : UiStyle.ItemPic(w) ?? UiStyle.Icon(UiItems.Icon(w));
+            _weaponIcon.Modulate = best != null ? UiStyle.QualityFg[Math.Clamp(best.Q, 0, 6)] : UiStyle.Dim;
+            _weaponName.Text = w == null ? "Fäuste" : UiItems.Name(w);
+            _weaponInfo.Text = best == null ? $"Schaden {dmg}" : $"{Inventory.QualityName(best.Q)} · Zustand {cond} % · Schaden {dmg}";
+            _weaponInfo.AddThemeColorOverride("font_color", best != null && best.Cond < 0.25f ? UiStyle.Bad : UiStyle.Dim);
+        }
     }
+
+    private string _wId = "";
+    private int _wDmg = -1, _wCond = -2, _wQ = -2;
+
+    /// <summary>Label-Text nur bei Änderung setzen (LP-5).</summary>
+    private void SetText(Label l, string t)
+    {
+        t ??= "";
+        if (_shown.TryGetValue(l, out var old) && string.Equals(old, t, StringComparison.Ordinal)) return;   // l.Text lesen würde selbst Speicher anlegen
+        _shown[l] = t; l.Text = t;
+    }
+    private readonly Dictionary<Label, string> _shown = new();
 
     /// <summary>Zustandsquadrate: Symbol im Quadrat, links Name und Restzeit bzw. Behandlung.</summary>
     private void UpdateEffects(Player p)
     {
         var s = p.Surv;
+        // Schlüssel ohne Speicher: nur bei Änderung (Art, Stapel, Sekunde, Stufe, Schwimmen, Atem) neu bauen (LP-5)
+        var hc = new HashCode();
+        foreach (var e in s.Effects) { hc.Add((int)e.Type); hc.Add(e.Stacks); hc.Add((int)e.Remaining); hc.Add((int)e.Level); }
+        hc.Add(p.Swimming); hc.Add(p.Breath < Player.BreathMax - 0.05f ? (int)p.Breath : -1);
+        int h = hc.ToHashCode();
+        if (h == _effectHash && _effectKey != null) return;
+        _effectHash = h;
         var rows = new List<(string icon, string name, string time, Color c)>();
         foreach (var e in s.Effects)
         {
@@ -340,7 +374,44 @@ public partial class SlantBar : Control
         QueueRedraw();
     }
 
-    private static Vector2[] Para(float x0, float x1, float h, float slant) => new[] { new Vector2(x0 + slant, 0), new Vector2(x1 + slant, 0), new Vector2(x1, h), new Vector2(x0, h) };
+    // LP-5: Text nur neu bauen und neu zeichnen, wenn sich die gezeigte Zahl ändert
+    private int _k1 = int.MinValue, _k2 = int.MinValue, _k3 = int.MinValue;
+    private bool Changed(int a, int b, int c, bool alarm)
+    {
+        if (a == _k1 && b == _k2 && c == _k3 && alarm == _alarm) return false;
+        _k1 = a; _k2 = b; _k3 = c; return true;
+    }
+    /// <summary>„aktuell / max“ (Gesundheit, Ausdauer).</summary>
+    public void SetPair(float cur, float max, float cap)
+    {
+        int a = (int)MathF.Round(cur), b = (int)MathF.Round(max);
+        if (!Changed(a, b, (int)MathF.Round(cap * 10), false)) return;
+        Set(cur, max, cap, $"{a} / {b}");
+    }
+    /// <summary>Einzelwert (Nahrung, Wasser).</summary>
+    public void SetOne(float cur, float max, float cap, bool alarm)
+    {
+        int a = (int)MathF.Round(cur);
+        if (!Changed(a, (int)max, (int)cap, alarm)) return;
+        Set(cur, max, cap, a.ToString(), alarm);
+    }
+    /// <summary>Traglast „x,y / z kg“.</summary>
+    public void SetLoad(float mass, float capacity)
+    {
+        int a = (int)MathF.Round(mass * 10), b = (int)MathF.Round(capacity);
+        bool alarm = mass > capacity;
+        if (!Changed(a, b, 0, alarm)) return;
+        Set(mass, capacity, capacity, $"{UiStyle.Num(mass, "0.0")} / {b} kg", alarm);
+    }
+
+    private static readonly Color Locked = new Color("4a1a14") * new Color(1, 1, 1, 0.9f);
+    private static readonly Color Back = new(0.10f, 0.135f, 0.155f, 0.75f);
+    private readonly Vector2[] _poly = new Vector2[4], _line = new Vector2[5];
+    private Vector2[] Para(float x0, float x1, float h, float slant, float dx)
+    {
+        _poly[0] = new Vector2(x0 + slant + dx, 0); _poly[1] = new Vector2(x1 + slant + dx, 0); _poly[2] = new Vector2(x1 + dx, h); _poly[3] = new Vector2(x0 + dx, h);
+        return _poly;
+    }
 
     public override void _Draw()
     {
@@ -351,12 +422,15 @@ public partial class SlantBar : Control
             float pad = h * 0.18f;
             DrawTextureRect(tex, new Rect2(pad, pad, h - 2 * pad, h - 2 * pad), false, _alarm ? UiStyle.Bad : _color.Lightened(0.25f));
         }
-        DrawColoredPolygon(Shift(Para(0, w, h, sl), ix), new Color(0.10f, 0.135f, 0.155f, 0.75f));
+        DrawColoredPolygon(Para(0, w, h, sl, ix), Back);
         float fMax = w * Math.Clamp(_max / _cap, 0, 1);
-        if (fMax < w) DrawColoredPolygon(Shift(Para(fMax, w, h, sl), ix), new Color("4a1a14") * new Color(1, 1, 1, 0.9f));
+        if (fMax < w) DrawColoredPolygon(Para(fMax, w, h, sl, ix), Locked);
         float f = w * Math.Clamp(_cur / _cap, 0, 1);
-        if (f > 0.5f) DrawColoredPolygon(Shift(Para(0, f, h, sl), ix), _alarm ? UiStyle.Bad : _color);
-        DrawPolyline(Close(Shift(Para(0, w, h, sl), ix)), new Color(0, 0, 0, 0.6f), 1);
+        if (f > 0.5f) DrawColoredPolygon(Para(0, f, h, sl, ix), _alarm ? UiStyle.Bad : _color);
+        var pl = Para(0, w, h, sl, ix);
+        for (int i = 0; i < 4; i++) _line[i] = pl[i];
+        _line[4] = pl[0];
+        DrawPolyline(_line, new Color(0, 0, 0, 0.6f), 1);
         int fs = (int)MathF.Max(11, h * 0.62f);
         var font = UiStyle.BodyBold;
         float y = h / 2 + fs * 0.36f;
@@ -364,18 +438,71 @@ public partial class SlantBar : Control
         DrawString(font, new Vector2(ix + sl, y), _text, HorizontalAlignment.Right, w - 6, fs, UiStyle.Ink);
     }
 
-    private static Vector2[] Shift(Vector2[] p, float dx) { for (int i = 0; i < p.Length; i++) p[i].X += dx; return p; }
-    private static Vector2[] Close(Vector2[] p) => p.Append(p[0]).ToArray();
 }
 
 /// <summary>Kompassband: ±90° sichtbar, Himmelsrichtungen, Striche alle 15°, Markierungen mit Entfernung.</summary>
 public partial class CompassTape : Control
 {
     public float Heading;
-    public List<CompassMark> Marks = new();
+    /// <summary>Neu zeichnen nötig (Markierungen geändert).</summary>
+    public bool Dirty = true;
+    /// <summary>Markierungen, wiederverwendet (LP-5: kein neuer Speicher je Takt oder Bild).</summary>
+    public readonly List<CompassMark> Marks = new();
     private static readonly string[] Dir = { "N", "NO", "O", "SO", "S", "SW", "W", "NW" };
+    private static readonly string[] Deg = BuildDeg();
+    private static string[] BuildDeg() { var a = new string[360]; for (int i = 0; i < 360; i++) a[i] = i.ToString("000") + "°"; return a; }
+
+    // Zeichenpuffer und Beschriftungscache je Platz
+    private readonly List<int> _order = new();
+    private readonly List<(float a, float b)> _placed = new();
+    private readonly List<(int i, float x)> _inView = new();
+    private readonly Vector2[] _tri = new Vector2[3], _dia = new Vector2[4];
+    private string[] _lbl = new string[8];
+    private string[] _lblName = new string[8];
+    private int[] _lblDist = new int[8];
+    private float[] _lblW = new float[8];
 
     public CompassTape() { MouseFilter = MouseFilterEnum.Ignore; }
+
+    /// <summary>Übernimmt die Markierungen in die feste Liste und sortiert nach Entfernung (Einfügesortierung, ohne LINQ).</summary>
+    public void SetMarks(IList<CompassMark> marks)
+    {
+        bool same = marks != null && marks.Count == Marks.Count;
+        if (same) for (int k = 0; k < Marks.Count; k++) if (!Marks[k].Equals(marks[k])) { same = false; break; }
+        if (same) return;
+        Marks.Clear();
+        if (marks != null) for (int k = 0; k < marks.Count; k++) Marks.Add(marks[k]);
+        _order.Clear();
+        for (int k = 0; k < Marks.Count; k++)
+        {
+            int at = _order.Count;
+            while (at > 0 && Marks[_order[at - 1]].Meters > Marks[k].Meters) at--;
+            _order.Insert(at, k);
+        }
+        if (_lbl.Length < Marks.Count) { int n = Math.Max(Marks.Count, _lbl.Length * 2); Array.Resize(ref _lbl, n); Array.Resize(ref _lblName, n); Array.Resize(ref _lblDist, n); Array.Resize(ref _lblW, n); }
+        Dirty = true;
+    }
+
+    /// <summary>Beschriftung „Name 340 m“ / „Name 1,2 km“: nur neu gebaut, wenn sich Name oder gezeigte Zahl ändern.</summary>
+    private string Label(int i, out float w)
+    {
+        var m = Marks[i];
+        int d = m.Meters >= 1000 ? -(int)MathF.Round(m.Meters / 100f) : (int)MathF.Round(m.Meters);   // km auf 0,1 genau, sonst m
+        if (_lbl[i] == null || d != _lblDist[i] || !ReferenceEquals(_lblName[i], m.Label))
+        {
+            string t = m.Meters >= 1000 ? $"{UiStyle.Num(m.Meters / 1000f, "0.0")} km" : $"{d} m";
+            _lbl[i] = $"{m.Label} {t}"; _lblName[i] = m.Label; _lblDist[i] = d;
+            _lblW[i] = UiStyle.Body.GetStringSize(_lbl[i], HorizontalAlignment.Left, -1, 11).X;
+        }
+        w = _lblW[i];
+        return _lbl[i];
+    }
+
+    private bool Free(float a0, float b0)
+    {
+        for (int k = 0; k < _placed.Count; k++) if (a0 < _placed[k].b && b0 > _placed[k].a) return false;
+        return true;
+    }
 
     public override void _Draw()
     {
@@ -391,49 +518,51 @@ public partial class CompassTape : Control
             bool major = d % 45 == 0;
             DrawLine(new Vector2(x, 2), new Vector2(x, major ? 10 : 6), major ? UiStyle.Dim : UiStyle.Faint * new Color(1, 1, 1, 0.6f));
             if (major)
-            {
-                string t = Dir[d / 45];
-                DrawString(UiStyle.CondBold, new Vector2(x - 30, 27), t, HorizontalAlignment.Center, 60, d % 90 == 0 ? 17 : 14, d == 0 ? UiStyle.Accent : UiStyle.Dim);
-            }
+                DrawString(UiStyle.CondBold, new Vector2(x - 30, 27), Dir[d / 45], HorizontalAlignment.Center, 60, d % 90 == 0 ? 17 : 14, d == 0 ? UiStyle.Accent : UiStyle.Dim);
         }
         // Markierungen: außerhalb des Sichtfelds als Pfeil am Rand; Beschriftungen bleiben im Band und überlappen nicht
         // (wer keinen Platz hat, zeigt nur die Raute, die nächste Markierung hat Vorrang).
-        var placed = new List<(float a, float b)> { (cx - 26, cx + 26) };   // Gradzahl unten in der Mitte
+        _placed.Clear(); _inView.Clear();
+        _placed.Add((cx - 26, cx + 26));   // Gradzahl unten in der Mitte
         int leftN = 0, rightN = 0;
-        var inView = new List<(CompassMark m, float x)>();
-        foreach (var m in Marks.OrderBy(m => m.Meters))
+        for (int o = 0; o < _order.Count; o++)
         {
+            int i = _order[o];
+            var m = Marks[i];
             float rel = Rel(m.BearingDeg);
             if (MathF.Abs(rel) > 86)
             {
                 int n = rel < 0 ? leftN++ : rightN++;
                 float ex = rel < 0 ? 8 + n * 10 : Size.X - 8 - n * 10;
                 float d = rel < 0 ? -1 : 1;
-                DrawColoredPolygon(new[] { new Vector2(ex + 4 * d, 38), new Vector2(ex - 3 * d, 33), new Vector2(ex - 3 * d, 43) }, m.Color);
-                placed.Add((ex - 6, ex + 6));
+                _tri[0] = new Vector2(ex + 4 * d, 38); _tri[1] = new Vector2(ex - 3 * d, 33); _tri[2] = new Vector2(ex - 3 * d, 43);
+                DrawColoredPolygon(_tri, m.Color);
+                _placed.Add((ex - 6, ex + 6));
                 continue;
             }
             float x = cx + rel * pxPerDeg;
-            DrawColoredPolygon(new[] { new Vector2(x, 33), new Vector2(x + 5, 38), new Vector2(x, 43), new Vector2(x - 5, 38) }, m.Color);
-            placed.Add((x - 5, x + 5));
-            inView.Add((m, x));
+            _dia[0] = new Vector2(x, 33); _dia[1] = new Vector2(x + 5, 38); _dia[2] = new Vector2(x, 43); _dia[3] = new Vector2(x - 5, 38);
+            DrawColoredPolygon(_dia, m.Color);
+            _placed.Add((x - 5, x + 5));
+            _inView.Add((i, x));
         }
-        foreach (var (m, x) in inView)
+        for (int v = 0; v < _inView.Count; v++)
         {
-            string t = m.Meters >= 1000 ? $"{UiStyle.Num(m.Meters / 1000f, "0.0")} km" : $"{m.Meters:0} m";
-            string label = $"{m.Label} {t}";
-            float w = UiStyle.Body.GetStringSize(label, HorizontalAlignment.Left, -1, 11).X;
-            foreach (float lx in new[] { x + 8, x - 8 - w })
+            var (i, x) = _inView[v];
+            string label = Label(i, out float w);
+            for (int side = 0; side < 2; side++)
             {
+                float lx = side == 0 ? x + 8 : x - 8 - w;
                 float a0 = lx - 1, b0 = lx + w + 1;
-                if (lx < 4 || lx + w > Size.X - 4 || placed.Any(p => a0 < p.b && b0 > p.a)) continue;
-                placed.Add((a0, b0));
-                DrawString(UiStyle.Body, new Vector2(lx, 43), label, HorizontalAlignment.Left, -1, 11, m.Color);
+                if (lx < 4 || lx + w > Size.X - 4 || !Free(a0, b0)) continue;
+                _placed.Add((a0, b0));
+                DrawString(UiStyle.Body, new Vector2(lx, 43), label, HorizontalAlignment.Left, -1, 11, Marks[i].Color);
                 break;
             }
         }
-        DrawColoredPolygon(new[] { new Vector2(cx - 6, Size.Y), new Vector2(cx + 6, Size.Y), new Vector2(cx, Size.Y - 8) }, UiStyle.Ink);
-        DrawString(UiStyle.BodyBold, new Vector2(cx - 30, Size.Y - 10), $"{Heading:000}°", HorizontalAlignment.Center, 60, 11, UiStyle.Faint);
+        _tri[0] = new Vector2(cx - 6, Size.Y); _tri[1] = new Vector2(cx + 6, Size.Y); _tri[2] = new Vector2(cx, Size.Y - 8);
+        DrawColoredPolygon(_tri, UiStyle.Ink);
+        DrawString(UiStyle.BodyBold, new Vector2(cx - 30, Size.Y - 10), Deg[(int)MathF.Round(Heading) % 360], HorizontalAlignment.Center, 60, 11, UiStyle.Faint);
     }
 
     private float Rel(float deg) { float d = deg - Heading; d = (d % 360 + 540) % 360 - 180; return d; }

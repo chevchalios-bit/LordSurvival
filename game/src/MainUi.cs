@@ -20,7 +20,7 @@ namespace LordSurvival;
 /// Spielanzeige (HudView), Karte (MapWindow), Hauptmenü und Einstellungen (MainMenu, GameSettings).
 /// Die Fenster sprechen nur über IUiHost, IMapHost und IMenuHost mit dem Spiel.
 /// </summary>
-public partial class Main : IUiHost, IMapHost, IMenuHost
+public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHost, UI.Build.IShapeHost
 {
     private CanvasLayer _uiLayer;
     private Control _window;          // offenes Fenster (Rucksack, Station, Karte)
@@ -87,6 +87,25 @@ public partial class Main : IUiHost, IMapHost, IMenuHost
     /// <summary>Rucksack mit Reiter Herstellen (idx -1) oder Station (Kapitel 08) im Fenster nach Tafel 1/2.</summary>
     private void OpenCraftWindow(int idx) => OpenWindow(new CraftWindow(this, idx));
 
+    /// <summary>
+    /// Behälterfenster nach Tafel 6c (Board V9): Beutekiste in der Welt (<paramref name="loot"/> ≥ 0, nach dem Durchsuchen)
+    /// oder eigene Lagerkiste (<paramref name="station"/> ≥ 0). Inhalte hält World/Containers.cs, sie gehen in den Spielstand.
+    /// </summary>
+    private void OpenContainerWindow(int loot, int station = -1)
+    {
+        UI.Loot.ContainerData c;
+        if (station >= 0)
+            c = _boxes.StorageData(station, _stations[station], _w, null, () => RemoveStation(station));
+        else
+        {
+            var info = _containers[loot];
+            bool fresh = !_boxes.HasLoot(loot);
+            c = _boxes.LootData(info, _w, null, LootStageAt(info.Pos, info.PlaceTier));
+            if (fresh) { _player.Noise(5f, 0.5f); if (c.Box.Items.Count == 0) _hud.Message("Nichts Brauchbares.", _now, 3); }
+        }
+        OpenWindow(new UI.Loot.ContainerWindow(this, c));
+    }
+
     private void OpenMap()
     {
         if (_aerial == null && _aerialTask is { IsCompleted: true }) _aerial = _aerialTask.Result;
@@ -105,6 +124,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost
     private void ApplyGameSettings(GameSettings s)
     {
         _hud.QualityOpt.Selected = Math.Clamp(s.Quality, 0, 2);
+        BloodMoon.EnemyCount = BloodMoon.EnemyCountSteps[Math.Clamp(s.HordePerPlayer, 0, BloodMoon.EnemyCountSteps.Length - 1)];   // 10g Einstellung
         if (_hud.View != null) { _hud.View.UiScale = s.TextScale; _hud.View.PerfVisible = s.PerfOverlay; }
         _hud.PerfVisible = s.PerfOverlay;
         if (_player != null)
@@ -117,6 +137,123 @@ public partial class Main : IUiHost, IMapHost, IMenuHost
         if (_playing && _quality != Math.Clamp(s.Quality, 0, 2)) { _quality = Math.Clamp(s.Quality, 0, 2); ApplyQuality(); }
     }
 
+    // ------------------------------------------------------------------ Händler und Tod (Tafeln 6a, 7b)
+
+    private UI.Death.DeathScreen _deathScreen;
+    private bool DeathOpen => _deathScreen != null || _hud.Death.Visible;
+
+    private void OpenTradeWindow(int id)
+    {
+        var t = _w.Traders[id];
+        var st = _traders[id];
+        Trade.Refresh(t, st, _clock.GameMinutes, _w.SeedHash);
+        int openQ = _w.Quests.Count(q => q.Trader == id && _quests.IsOpen(q));
+        OpenWindow(new UI.Trade.TradeWindow(this, t, st, _clock.GameMinutes, () => OpenTraderQuests(id), openQ));
+    }
+
+    private void ShowDeathScreen()
+    {
+        var d = new UI.Death.DeathInfo
+        {
+            When = _clock.Format(),
+            Cause = _player.Surv.Effects.Any(e => e.Type == EffectType.Infection && e.Level >= 100) ? "Die Infektion hat gewonnen." : "Von den Befallenen überrannt.",
+        };
+        d.Facts.Add(("Besiegt", _kills.ToString(), null));
+        d.Facts.Add(("Rucksack", _player.Inv.Items.Count > 0 ? "liegt an der Todesstelle" : "leer", null));
+        d.Facts.Add(("Wiedereinstieg", "mit 60 Gesundheit, Wirkungen geheilt", null));
+        var opts = new List<UI.Death.RespawnOption>
+        {
+            new("Schlafsack", "am eigenen Schlafplatz aufwachen", () => Respawn(true), _bed >= 0, "Kein Schlafsack ausgelegt"),
+            new("Startpunkt", "am Hof, an dem alles begann", () => Respawn(false)),
+            new("Zufälliger Ort", "irgendwo im Tal", null, false, "kommt später"),
+            new("Koop", "bei einem Mitspieler", null, false, "nur im Koop, später"),
+        };
+        _deathScreen = new UI.Death.DeathScreen(d, opts, ReturnToTitle);
+        _uiLayer.AddChild(_deathScreen);
+    }
+
+    /// <summary>Vom Todesbildschirm ins Hauptmenü: am Startpunkt wiederbeleben, sichern, Welt schließen.</summary>
+    private void ReturnToTitle()
+    {
+        Respawn(false);
+        SaveNow(false);
+        try { _saveTask?.Wait(5000); } catch (Exception e) { GD.PushWarning("Sicherung vor dem Hauptmenü: " + e.Message); }
+        TearDown();
+        _hud.Show(false);
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+        ShowMenu(true);
+    }
+
+    // ------------------------------------------------------------------ Tagebuch (Tafel 6e)
+
+    private readonly HashSet<string> _journalRead = new();
+
+    private void OpenJournalWindow() => OpenWindow(new UI.Journal.JournalWindow(this));
+
+    IReadOnlyList<UI.Journal.JournalEntry> UI.Journal.IJournalHost.Entries
+    {
+        get
+        {
+            var res = new List<UI.Journal.JournalEntry>();
+            UI.Journal.JournalEntry E(string g, string t, string text) { var e = new UI.Journal.JournalEntry { Group = g, Title = t, Text = text }; e.Unread = !_journalRead.Contains(g + "|" + t); res.Add(e); return e; }
+            var a = E("Erste Schritte", "Überleben", "Behalte Gesundheit, Ausdauer, Hunger und Durst im Blick. Konserven und abgekochtes Wasser helfen, Verbände stoppen Blutungen.");
+            a.Keys.Add(("Tab", "Rucksack und Herstellen")); a.Keys.Add(("1–0", "Gürtelplatz wählen")); a.Keys.Add(("Rechte Maustaste", "Gürtelplatz benutzen"));
+            var b = E("Erste Schritte", "Bauen", "Bauteile stellst du an Stationen her. Im Baumodus setzt du sie im 1-m-Raster; ohne Halt stürzen sie ein.");
+            b.Keys.Add(("B", "Baumodus")); b.Keys.Add(("Q", "Form")); b.Keys.Add(("T", "Material")); b.Keys.Add(("R", "Drehen"));
+            var c = E("Erste Schritte", "Orientierung", "Die Karte zeigt das Tal als Luftbild. Mit Rechtsklick setzt du Wegpunkte, sie erscheinen auch im Kompass.");
+            c.Keys.Add(("M", "Karte")); c.Keys.Add(("J", "Tagebuch"));
+            foreach (var k in _known)
+                if (Craft.Knowledge.TryGetValue(k, out var kn)) E("Wissen", kn.name, $"Gelernt. Quelle: {kn.source}.");
+            foreach (var m in _maps)
+            {
+                var e = E("Schatzkarten", m.Found ? $"Ausgegraben (Stufe {m.Tier})" : $"Schatzkarte Stufe {m.Tier}", m.Hint ?? "");
+                e.Done = m.Found; e.Tag = m.Found ? "erledigt" : "offen"; if (!m.Found) e.MapPos = m.Spot;
+            }
+            foreach (var ch in Challenges.All)
+            {
+                bool done = _challengesDone.Contains(ch.Id);
+                var e = E("Herausforderungen", ch.Title, $"{ch.Target} {Challenges.StatName(ch.Stat)}. Belohnung {ch.Reward} Marken.");
+                e.Have = Math.Min(ChallengeStat(ch.Stat), ch.Target); e.Need = ch.Target; e.Done = done; e.Tag = $"{e.Have} / {e.Need}";
+            }
+            return res;
+        }
+    }
+    void UI.Journal.IJournalHost.MarkRead(UI.Journal.JournalEntry e) => _journalRead.Add(e.Group + "|" + e.Title);
+    void UI.Journal.IJournalHost.ShowOnMap(Vector2 pos) { CloseDialog(); OpenMap(); }
+    void UI.Journal.IJournalHost.Close() => CloseDialog();
+
+    // ------------------------------------------------------------------ Formenmenü (Tafel 7c, Baumodus)
+
+    private readonly HashSet<string> _shapeFavs = new();
+    private void OpenShapeMenu() => OpenWindow(new UI.Build.ShapeMenu(this));
+    BShape UI.Build.IShapeHost.Shape => _bShape;
+    BMat UI.Build.IShapeHost.Mat => _bMat;
+    int UI.Build.IShapeHost.Have(BShape sh, BMat m) => _player.Inv.Count(BaseBuilder.ItemOf(sh, m));
+    bool UI.Build.IShapeHost.Known(BShape sh, BMat m)
+    {
+        var r = Craft.All.FirstOrDefault(x => x.Id == BaseBuilder.ItemOf(sh, m));
+        return r != null && (r.Knowledge == null || _known.Contains(r.Knowledge));
+    }
+    HashSet<string> UI.Build.IShapeHost.Favorites => _shapeFavs;
+    void UI.Build.IShapeHost.Choose(BShape sh, BMat m) { _bDoor = null; _bShape = sh; _bMat = m; CloseDialog(); }
+    void UI.Build.IShapeHost.Close() => CloseDialog();
+
+    // Öffnungsblöcke im Formenmenü (M2-27h, Ober-QS P1-2: Türwahl im Spiel erreichbar)
+    private static readonly IReadOnlyList<UI.Build.ShapeDoor> _shapeDoors =
+        BuildDoors.All.Select(d => new UI.Build.ShapeDoor(d.Key, d.Name, d.W, d.H, d.Units, BuildDoors.Opens(d))).ToArray();
+    IReadOnlyList<UI.Build.ShapeDoor> UI.Build.IShapeHost.Doors => _shapeDoors;
+    string UI.Build.IShapeHost.Door => _bDoor;
+    bool UI.Build.IShapeHost.DoorMatOk(string key, BMat m) => BuildDoors.Find(key) is { } d && BaseBuilder.DoorMatOk(d, m);
+    bool UI.Build.IShapeHost.DoorKnown(string key, BMat m)
+    {
+        if (BuildDoors.Find(key) is not { } d || !BaseBuilder.DoorMatOk(d, m)) return false;
+        var r = Craft.All.FirstOrDefault(x => x.Id == BaseBuilder.KitOf(m));   // Formbausatz des Materials herstellbar
+        return r != null && (r.Knowledge == null || _known.Contains(r.Knowledge));
+    }
+    /// <summary>Wie viele dieser Öffnungsblöcke die Formbausätze im Rucksack ergeben.</summary>
+    int UI.Build.IShapeHost.DoorHave(string key, BMat m) => BuildDoors.Find(key) is { } d ? _player.Inv.Count(BaseBuilder.KitOf(m)) / d.Units : 0;
+    void UI.Build.IShapeHost.ChooseDoor(string key, BMat m) => ChooseDoor(key, m);
+
     // ------------------------------------------------------------------ IUiHost
 
     Inventory IUiHost.Inv => _player.Inv;
@@ -125,6 +262,10 @@ public partial class Main : IUiHost, IMapHost, IMenuHost
     StationState IUiHost.StationOf(int idx) => StationOf(idx);
     int IUiHost.NearbyStorage(int idx) => 0;
     void IUiHost.Use(string id) => _player.Use(id);
+    // 0.41 Rechtsklick „Ausrüsten“ (UI-PR #3, Master v18 12a): Hand = aktiver Gürtelplatz, sonst Player.Equipped
+    string IUiHost.Equipped => _player.Held;
+    bool IUiHost.CanEquip(string id) => Craft.IsWeapon(id) && _player.Inv.Count(id) > 0;
+    void IUiHost.Equip(string id) => _player.Equip(id);
     void IUiHost.Place(string kit) => PlaceStation(kit);
     void IUiHost.Read(string id)
     {
@@ -260,5 +401,128 @@ public partial class Main : IUiHost, IMapHost, IMenuHost
         }
         catch (Exception e) { GD.PushWarning("Spielstände lesen: " + e.Message); }
         return res.OrderByDescending(x => x.t).Select(x => x.s).ToList();
+    }
+}
+
+/// <summary>Auftragsfenster (Tafel 6d) für einen Aushang (Siedlung) oder einen Händler (Master 09a/09b).</summary>
+public partial class Main
+{
+    private void OpenQuestWindow(int settlement, int trader)
+    {
+        if (_quests.Active >= 0) _quests.Evaluate(_w.Quests[_quests.Active], FactsFor(_w.Quests[_quests.Active]));
+        CloseDialog();
+        OpenWindow(new UI.Quests.QuestWindow(new QuestCtx(this, settlement, trader)));
+        _dialogOpen = true;
+        _player.Frozen = true;
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+    }
+
+    private static readonly Dictionary<QuestType, string> QuestKinds = new()
+    {
+        [QuestType.Suche] = "Suche", [QuestType.Raeumen] = "Räumen", [QuestType.Bergen] = "Bergung", [QuestType.Strom] = "Strom",
+        [QuestType.Liefern] = "Lieferung", [QuestType.Verteidigen] = "Verteidigung", [QuestType.Erkunden] = "Erkundung", [QuestType.Reparieren] = "Reparatur",
+    };
+
+    private sealed class QuestCtx : UI.Quests.IQuestHost
+    {
+        private readonly Main _m; private readonly int _si, _tr;
+        public QuestCtx(Main m, int si, int tr) { _m = m; _si = si; _tr = tr; }
+        private bool Mine_(QuestDef q) => _tr >= 0 ? q.Trader == _tr : q.Trader < 0 && q.Settlement == _si;
+        private int Lvl => _tr >= 0 ? Trade.RepLevel(_m._traders[_tr].Rep) : 0;
+
+        public string BoardTitle => _tr >= 0 ? $"Aufträge · {_m._w.Traders[_tr].Name}" : $"Aushang · {_m._w.Settlements[_si].Name}";
+        public string Reputation => _tr >= 0 ? Trade.RepName(Lvl) : "";
+        public IReadOnlyList<UI.Quests.QuestView> Offers => _m._w.Quests.Where(q => Mine_(q) && _m._quests.IsOpen(q)).OrderBy(q => q.Tier).Select(q => _m.ViewOf(q, Lvl)).ToList();
+        public IReadOnlyList<UI.Quests.QuestView> Mine => _m._quests.Active >= 0 ? new List<UI.Quests.QuestView> { _m.ViewOf(_m._w.Quests[_m._quests.Active], Lvl, Mine_(_m._w.Quests[_m._quests.Active])) } : new();
+        public IReadOnlyList<UI.Quests.QuestView> Finished => _m._w.Quests.Where(q => Mine_(q) && (_m._quests.Done.Contains(q.Id) || _m._quests.Failed.Contains(q.Id))).Select(q => _m.ViewOf(q, Lvl)).ToList();
+        public int MaxActive => 1;
+        public Image Aerial { get { if (_m._aerial == null && _m._aerialTask is { IsCompleted: true }) _m._aerial = _m._aerialTask.Result; return _m._aerial; } }
+        public float WorldHalf => _m._w.Half;
+
+        public string Accept(int id)
+        {
+            var q = _m._w.Quests[id];
+            if (_m._quests.Active >= 0) return "Erst den laufenden Auftrag erledigen oder aufgeben.";
+            if (!Mine_(q) || !_m._quests.IsOpen(q)) return "Dieser Auftrag ist nicht mehr zu haben.";
+            if (_tr >= 0 && Lvl < q.MinRepLevel) return $"Erst ab Ruf „{Trade.RepName(q.MinRepLevel)}“.";
+            _m.AcceptQuest(q, false);
+            return null;
+        }
+        public string Abandon(int id)
+        {
+            if (_m._quests.Active != id) return "Kein laufender Auftrag.";
+            _m.AbandonQuest(_m._w.Quests[id]);
+            return null;
+        }
+        public string TurnIn(int id, int reward)
+        {
+            var q = _m._w.Quests[id];
+            if (_m._quests.Active != id) return "Kein laufender Auftrag.";
+            if (!Mine_(q)) return $"Abgabe nur bei {_m.ReturnPlace(q)}.";
+            _m._quests.Evaluate(q, _m.FactsFor(q));
+            if (_m._quests.Stage != QuestLog.Ready) return "Noch nicht alle Ziele erfüllt.";
+            return _m.CompleteQuest(q, q.Rewards[Math.Clamp(reward, 0, q.Rewards.Length - 1)], false);
+        }
+        public void ShowOnMap(Vector2 pos) { _m.CloseDialog(); _m.OpenMap(); }
+        public void Close() => _m.CloseDialog();
+    }
+
+    /// <summary>Spielstand eines Auftrags als Ansicht für das Fenster (Ziele, Belohnungen, Entfernung).</summary>
+    private UI.Quests.QuestView ViewOf(QuestDef q, int lvl, bool here = true)
+    {
+        bool act = _quests.Active == q.Id, ready = act && _quests.Stage == QuestLog.Ready;
+        var me = new Vector2(_player.GlobalPosition.X, _player.GlobalPosition.Z);
+        string dir = QuestGen.Direction(me, q.TargetPos, out float dist);
+        var tl = TimeLeft(q);
+        var v = new UI.Quests.QuestView
+        {
+            Id = q.Id, Tier = q.Tier, TierName = QuestGen.TierNames[Math.Clamp(q.Tier, 0, QuestGen.MaxTier)],
+            Kind = QuestKinds.GetValueOrDefault(q.Type, q.Type.ToString()) + (q.Combo ? " mit Strom" : ""),
+            Title = q.Title, Giver = q.Giver, Place = q.Place ?? "", Text = ready ? q.DoneText : q.Text,
+            Meters = dist, Dir = dir, Vague = q.Type == QuestType.Suche,
+            TimeLimit = tl == null ? "keins" : act ? $"noch {tl}" : tl,
+            Enemies = q.AtBuilding && q.Count > 0 ? $"{q.Count} Befallene" : q.Type == QuestType.Verteidigen ? "Wellen" : q.Bunker >= 0 ? "Anlage befallen" : "unbekannt",
+            Locked = q.Trader >= 0 && lvl < q.MinRepLevel && !act,
+            LockText = q.Trader >= 0 ? $"Erst ab Ruf „{Trade.RepName(q.MinRepLevel)}“" : "",
+            Target = q.TargetPos, Start = ReturnPos(q), Ready = ready && here,
+        };
+        if (_quests.Done.Contains(q.Id)) v.Note = _quests.Chosen.TryGetValue(q.Id, out var c) ? $"Erledigt · Belohnung: {c}" : "Erledigt";
+        else if (_quests.Failed.Contains(q.Id)) v.Note = "Gescheitert";
+        else if (ready && !here) v.Note = $"Abgabe bei {ReturnPlace(q)}";
+        else if (act && _quests.Stage == QuestLog.Carried) v.Note = "Auftragsgut im Rucksack an der Todesstelle";
+        foreach (var r in q.Rewards) v.Rewards.Add(new UI.Quests.QuestRewardView(r.Label, r.Items));
+        v.Goals.AddRange(GoalsOf(q, act));
+        return v;
+    }
+
+    private List<UI.Quests.QuestGoal> GoalsOf(QuestDef q, bool act)
+    {
+        var g = new List<UI.Quests.QuestGoal>();
+        bool ready = act && _quests.Stage == QuestLog.Ready;
+        QuestFacts f = act ? FactsFor(q) : default;
+        int S(bool done) => ready || (act && done) ? 1 : 0;
+        if (q.Combo) g.Add(new("Strom der Anlage herstellen", "", S(f.Powered)));
+        switch (q.Type)
+        {
+            case QuestType.Suche: g.Add(new("Zugang im Suchgebiet finden", "", S(f.Found))); break;
+            case QuestType.Raeumen when q.AtBuilding:
+                g.Add(new($"Zu {QuestGen.KindName(_w.Settlements[q.TargetSettlement].Buildings[q.TargetBuilding].Kind)} gehen", "", S(_quests.Spawned)));
+                g.Add(new("Befallene ausschalten", act && _quests.Spawned ? $"{q.Count - f.Alive} / {q.Count}" : $"0 / {q.Count}", S(_quests.Spawned && f.Alive == 0)));
+                break;
+            case QuestType.Raeumen: g.Add(new("Anlage aufsuchen", "", S(f.Populated))); g.Add(new("Anlage räumen", act && f.Populated ? $"noch {f.Alive}" : "", S(f.Populated && f.Alive == 0))); break;
+            case QuestType.Bergen: g.Add(new($"{q.Cargo} finden", "", S(f.Carrying))); break;
+            case QuestType.Strom: g.Add(new("Strom wiederherstellen", "", S(f.Powered))); break;
+            case QuestType.Liefern: g.Add(new($"{Inventory.Defs[q.Item].Name} sammeln", $"{Math.Min(_player.Inv.Count(q.Item), q.Count)} / {q.Count}", S(f.HasItems))); break;
+            case QuestType.Verteidigen: g.Add(new($"Stellung bei {q.Place} halten (25 m)", act ? $"{_quests.Progress:0} / {q.Hold:0} s" : $"{q.Hold:0} s", S(false))); break;
+            case QuestType.Erkunden:
+                for (int k = 0; k < q.Waypoints.Length; k++) g.Add(new($"{_w.Settlements[q.Waypoints[k]].Name} erkunden", "", S((_quests.Visited & (1 << k)) != 0)));
+                break;
+            case QuestType.Reparieren:
+                if (q.Needs != null) g.Add(new("Teile besorgen: " + string.Join(", ", q.Needs.Select(x => $"{x.n} × {Inventory.Defs[x.id].Name}")), "", S(HasNeeds(q))));
+                g.Add(new($"{q.Device} reparieren", "", S(f.Repaired)));
+                break;
+        }
+        g.Add(new(q.Trader >= 0 ? $"Zurück zu {_w.Traders[q.Trader].Name}" : $"Zurück zum Aushang in {_w.Settlements[q.Settlement].Name}", "", ready ? 0 : 2));
+        return g;
     }
 }

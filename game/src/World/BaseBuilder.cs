@@ -6,7 +6,8 @@ using LordSurvival.Actors;
 
 namespace LordSurvival.World;
 
-public enum BShape : byte { Block, Platte, Wand, Halbblock, Treppe, Schraege, Fenster, Balken, Saeule, Gelaender, Tuerrahmen, Dachfirst }
+/// <summary>Blockform: 0–13 feste Namen, alle weiteren Werte sind Kennungen aus dem Blockkatalog (World.Blocks, BlockFamilies).</summary>
+public enum BShape : ushort { Block, Platte, Wand, Halbblock, Treppe, Schraege, Fenster, Balken, Saeule, Gelaender, Tuerrahmen, Dachfirst, Kaminoeffnung, Schornstein }
 public enum BMat : byte { Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton }
 
 /// <summary>Eigenes Bauteil (gespeichert): Rasterzelle 1 m, Form, Material, Drehung, Zustand.</summary>
@@ -15,10 +16,17 @@ public sealed class BuildRec
     public int X, Y, Z;
     public BShape Shape;
     public BMat Mat;
-    public int Rot;              // Wand: 0 quer zu Z (verläuft in X), 1 quer zu X
+    public int Rot;              // Lage (Blocks.Rotate): Bit 0–1 Drehung, 2–4 Oberseite, 5 gespiegelt. Wand: 0 quer zu Z, 1 quer zu X
+    /// <summary>Formschlüssel im Spielstand (Blocks.Keys): findet Katalogformen auch, wenn sich Kennungen verschieben.</summary>
+    public string Key;
+    /// <summary>Mit Formbausätzen gesetzt (Rückbau gibt Sätze zurück).</summary>
+    public bool Kit;
     public float Hp;
     public bool Grounded;        // steht auf Gelände oder einem Gebäude der Welt
     public bool Alive = true;
+    /// <summary>Öffnungsblock (BuildDoors-Schlüssel, M2-27h) oder null. X/Y/Z ist dann die Ankerzelle, belegt sind W × H Zellen.</summary>
+    public string Door;
+    public bool Open;
 }
 
 /// <summary>
@@ -38,6 +46,8 @@ public sealed class BaseBuilder
     private readonly Dictionary<int, int> _piece = new();     // Rec → Piece
     private readonly Dictionary<int, int> _rec = new();       // Piece → Rec
     private readonly Dictionary<int, int> _box = new();       // Rec → Hindernis
+    private readonly Dictionary<int, List<int>> _doorPieces = new();   // Öffnungsblock: alle Teile (Blätter, Griffe)
+    private readonly Dictionary<int, List<int>> _doorBoxes = new();    // Öffnungsblock: Hindernisse je Blatt
     private bool _dirty;
     public int LastCollapse;
     public int LastOverload = -1;
@@ -52,20 +62,34 @@ public sealed class BaseBuilder
     public static string ShapeName(BShape s) => Blocks.Names[(int)s];
     public static string MatName(BMat m) => m switch { BMat.Holz => "Holz", BMat.Blech => "Blech", BMat.Ziegel => "Ziegel", BMat.Putz => "Putzmauerwerk", BMat.Stahl => "Stahl", BMat.Stahlbeton => "Stahlbeton", _ => "Beton" };
     public static int Span(BMat m) => m switch { BMat.Holz => 3, BMat.Blech => 5, BMat.Ziegel => 2, BMat.Putz => 2, BMat.Stahl => 6, BMat.Stahlbeton => 5, _ => 4 };
-    public static float MaxHp(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 3f, BMat.Ziegel => 3.5f, BMat.Putz => 3.2f, BMat.Stahl => 8f, BMat.Stahlbeton => 7f, _ => 5f }) * (s == BShape.Block ? 300f : Blocks.Share[(int)s] >= 0.75f ? 300f : 200f) * (Blocks.Share[(int)s] <= 0.25f ? 0.6f : 1f);
+    /// <summary>Haltbarkeit (Trefferpunkte) je Baustoff, abgeleitet aus dem Vorbild (Lord 8.12.: materials.xml *_shapes): Holz 500 (Mwood_shapes),
+    /// Blech 1.000 (Mmetal_shapes), Ziegel 1.200 (Mbrick_shapes), Putz 500 (Mstone_shapes), Beton 5.000 (Mconcrete_shapes),
+    /// Stahlbeton 5.000 (MrConcrete_shapes), Stahl 10.000 (Msteel_shapes). Wie im Vorbild gilt der Wert für jede Form des Baustoffs.</summary>
+    public static float MatHp(BMat m) => m switch { BMat.Holz => 500f, BMat.Blech => 1000f, BMat.Ziegel => 1200f, BMat.Putz => 500f, BMat.Beton => 5000f, BMat.Stahlbeton => 5000f, BMat.Stahl => 10000f, _ => 500f };
+    public static float MaxHp(BShape s, BMat m) => MatHp(m);
+    /// <summary>Werte bis Spielstand-Format 3 (nur für die Umrechnung alter Stände).</summary>
+    public static float OldMaxHp(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 3f, BMat.Ziegel => 3.5f, BMat.Putz => 3.2f, BMat.Stahl => 8f, BMat.Stahlbeton => 7f, _ => 5f }) * ((int)s >= Blocks.Count ? 300f : s == BShape.Block ? 300f : Blocks.Share[(int)s] >= 0.75f ? 300f : 200f) * ((int)s < Blocks.Count && Blocks.Share[(int)s] <= 0.25f ? 0.6f : 1f);
     public static Mat PieceMat(BMat m) => m switch { BMat.Holz => Mat.Wood, BMat.Blech or BMat.Stahl => Mat.Steel, BMat.Ziegel => Mat.Brick, BMat.Putz => Mat.Plaster, _ => Mat.Concrete };
-    public static string StationName(BMat m) => m switch { BMat.Holz => "Werkbank", BMat.Blech or BMat.Stahl => "Schmiede", _ => "Betonmischer" };
+    public static string StationName(BMat m) => m switch { BMat.Holz or BMat.Ziegel => "Werkbank", BMat.Blech or BMat.Stahl => "Schmiede", _ => "Betonmischer" };
 
     /// <summary>Bauteile werden vorher an Stationen hergestellt (Kapitel 08): Holz an der Werkbank, Blech an der Schmiede, Beton am Betonmischer.</summary>
-    public static string ItemOf(BShape s, BMat m) => $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}";
-    public static (string id, int n)[] Cost(BShape s, BMat m) => new[] { (ItemOf(s, m), 1) };
+    public static string ItemOf(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}" : KitOf(m);
+    /// <summary>Formbausatz je Material (M2-27b, wie im Vorbild): ein Satz = ¼ Würfel; die Form wird erst beim Setzen gewählt.</summary>
+    public static string KitOf(BMat m) => $"bau_{m.ToString().ToLowerInvariant()}_satz";
+    public static int KitUnits(BShape s) => Blocks.All[(int)s].Units;
+    public static (string id, int n)[] Cost(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? new[] { (ItemOf(s, m), 1) } : new[] { (KitOf(m), KitUnits(s)) };
+    /// <summary>Kosten mit Bestand: alte Formen nehmen ihr eigenes Bauteil, sonst Formbausätze.</summary>
+    public static (string id, int n)[] Cost(BShape s, BMat m, Inventory inv) => (int)s < Blocks.LegacyCount && inv.Count(ItemOf(s, m)) > 0 ? new[] { (ItemOf(s, m), 1) } : new[] { (KitOf(m), KitUnits(s)) };
     public static string RepairItem(BMat m) => m switch { BMat.Holz => "brett", BMat.Blech or BMat.Stahl => "blech", BMat.Ziegel => "ziegel", BMat.Putz => "lehm", _ => "betonmischung" };
     /// <summary>Geformte Blöcke (ab Halbblock) nutzen den Blockkatalog mit Kollision nach Form; Block, Boden, Wand bleiben Kästen.</summary>
     public static bool IsShaped(BShape s) => (int)s >= (int)BShape.Halbblock;
+    /// <summary>Gekippte oder gespiegelte Platten und Wände laufen ebenfalls über den Katalog.</summary>
+    public static bool IsShaped(BShape s, int rot) => IsShaped(s) || (rot & ~3) != 0;
 
     public static (Vector3 c, Vector3 s) Geometry(BuildRec r)
     {
         var c = new Vector3((r.X + 0.5f) * Cell, r.Y * Cell, (r.Z + 0.5f) * Cell);
+        if ((r.Rot & ~3) != 0) return GeoShaped(r);
         return r.Shape switch
         {
             BShape.Block => (c + new Vector3(0, 0.5f, 0), new Vector3(1, 1, 1)),
@@ -92,6 +116,9 @@ public sealed class BaseBuilder
     /// <summary>Spannweite je lebendem Teil (0 = steht auf dem Boden), int.MaxValue = ohne Halt.</summary>
     public Dictionary<int, int> Spans() => Solve(out _, out _);
 
+    /// <summary>Trägt wie ein Sparren (schräg ohne Spannweitenverlust): alle Formen der Kategorie Dach.</summary>
+    public static bool IsRafter(BuildRec r) => r.Shape is BShape.Schraege or BShape.Dachfirst || ((int)r.Shape < Blocks.Count && Blocks.All[(int)r.Shape].Cat == "Dach");
+
     /// <summary>Halt suchen (kürzester Weg zur Stütze); liefert auch den tragenden Nachbarn und die Reihenfolge (Stütze zuerst).</summary>
     private Dictionary<int, int> Solve(out Dictionary<int, int> parent, out List<int> order)
     {
@@ -106,6 +133,7 @@ public sealed class BaseBuilder
             ord.Add(i);
             int d = pr.Item1;
             var r = Recs[i];
+            if (r.Door != null) continue;   // Türen und Tore tragen nichts
             void Relax((int, int, int) c, int nd)
             {
                 if (!_cell.TryGetValue(c, out int j) || !Recs[j].Alive) return;
@@ -114,6 +142,9 @@ public sealed class BaseBuilder
                 dist[j] = nd; par[j] = i; pq.Enqueue(j, (nd, Recs[j].Y));
             }
             Relax((r.X, r.Y + 1, r.Z), d);          // nach oben ohne Verlust
+            // Sparren-Regel: Dachformen (Schrägen, First, Dachplatten, Giebelwände) tragen schräg von der Zelle darunter ohne Verlust
+            foreach (var c in new[] { (r.X + 1, r.Y + 1, r.Z), (r.X - 1, r.Y + 1, r.Z), (r.X, r.Y + 1, r.Z + 1), (r.X, r.Y + 1, r.Z - 1) })
+                if (_cell.TryGetValue(c, out int rj) && IsRafter(Recs[rj])) Relax(c, d);
             Relax((r.X + 1, r.Y, r.Z), d + 1);
             Relax((r.X - 1, r.Y, r.Z), d + 1);
             Relax((r.X, r.Y, r.Z + 1), d + 1);
@@ -137,7 +168,7 @@ public sealed class BaseBuilder
         for (int k = ord.Count - 1; k >= 0; k--)
         {
             int i = ord[k];
-            if (par.TryGetValue(i, out int p)) load[p] += load[i] + Mass(Recs[i].Shape, Recs[i].Mat);
+            if (par.TryGetValue(i, out int p)) load[p] += load[i] + (Recs[i].Door != null ? 0.3f * Mass(BShape.Block, Recs[i].Mat) : Mass(Recs[i].Shape, Recs[i].Mat));
         }
         return load;
     }
@@ -147,9 +178,11 @@ public sealed class BaseBuilder
     private readonly List<Vector3> _probe = new();
     /// <summary>Prüft, ob eine Zelle auf Gelände oder einem Gebäude der Welt steht (von Main gesetzt).</summary>
     public Func<(int x, int y, int z), bool> GroundProbe;
+    /// <summary>Felder, die eine aufgestellte Station belegt (B41-7): dort wird kein Block gesetzt.</summary>
+    public Func<(int x, int y, int z), bool> Reserved;
 
     /// <summary>Würde ein neues Teil an dieser Zelle halten? Gibt die Spannweite oder -1 zurück.</summary>
-    public int SpanIfPlaced((int x, int y, int z) c, BMat m, bool grounded)
+    public int SpanIfPlaced((int x, int y, int z) c, BMat m, bool grounded, BShape s = BShape.Block)
     {
         if (grounded) return 0;
         var sp = Spans();
@@ -157,25 +190,33 @@ public sealed class BaseBuilder
         void N((int, int, int) n, int add) { if (_cell.TryGetValue(n, out int j) && sp.TryGetValue(j, out int d)) best = Math.Min(best, d + add); }
         N((c.x, c.y - 1, c.z), 0);
         N((c.x + 1, c.y, c.z), 1); N((c.x - 1, c.y, c.z), 1); N((c.x, c.y, c.z + 1), 1); N((c.x, c.y, c.z - 1), 1);
+        if (IsRafter(new BuildRec { Shape = s }))
+        { N((c.x + 1, c.y - 1, c.z), 0); N((c.x - 1, c.y - 1, c.z), 0); N((c.x, c.y - 1, c.z + 1), 0); N((c.x, c.y - 1, c.z - 1), 0); }
         return best <= Span(m) ? best : -1;
     }
 
     public string Missing(BShape s, BMat m, Inventory inv)
     {
         string id = ItemOf(s, m);
-        if (inv.Count(id) > 0) return null;
-        return $"kein {Inventory.Defs[id].Name} im Rucksack (herstellen an der {StationName(m)})";
+        if ((int)s < Blocks.LegacyCount && inv.Count(id) > 0) return null;
+        string kit = KitOf(m); int need = KitUnits(s);
+        if (inv.Count(kit) >= need) return null;
+        if ((int)s < Blocks.LegacyCount) return $"kein {Inventory.Defs[id].Name} und keine {need} × {Inventory.Defs[kit].Name} im Rucksack (herstellen an der {StationName(m)})";
+        return $"{need} × {Inventory.Defs[kit].Name} nötig, {inv.Count(kit)} dabei (herstellen an der {StationName(m)})";
     }
 
     /// <summary>Setzen. Prüft Platz, Material und Halt; bucht das Material.</summary>
     public string TryPlace((int x, int y, int z) c, BShape s, BMat m, int rot, bool grounded, Inventory inv)
     {
-        if (_cell.ContainsKey(c)) return "hier steht schon etwas";
+        if (_cell.ContainsKey(c) || Reserved?.Invoke(c) == true) return "hier steht schon etwas";
+        if ((c.y + 1) * Cell > _w.BuildMaxY) return $"zu hoch zum Bauen (Baugrenze {_w.BuildMaxY:0} m)";
+        if (c.y * Cell < _w.BedrockY) return "Grundgestein";
         var miss = Missing(s, m, inv);
         if (miss != null) return miss;
-        if (SpanIfPlaced(c, m, grounded) < 0) return $"kein Halt (höchstens {Span(m)} Felder frei auskragend, {MatName(m)})";
-        foreach (var (id, n) in Cost(s, m)) inv.Take(id, n);
-        Add(new BuildRec { X = c.x, Y = c.y, Z = c.z, Shape = s, Mat = m, Rot = rot, Grounded = grounded, Hp = MaxHp(s, m) });
+        if (SpanIfPlaced(c, m, grounded, s) < 0) return $"kein Halt (höchstens {Span(m)} Felder frei auskragend, {MatName(m)})";
+        var paid = Cost(s, m, inv);
+        foreach (var (id, n) in paid) inv.Take(id, n);
+        Add(new BuildRec { X = c.x, Y = c.y, Z = c.z, Shape = s, Mat = m, Rot = rot, Grounded = grounded, Hp = MaxHp(s, m), Key = Blocks.Keys[(int)s], Kit = paid[0].id == KitOf(m) });
         _dirty = true;   // Traglast neu rechnen
         return null;
     }
@@ -184,11 +225,21 @@ public sealed class BaseBuilder
     public int Add(BuildRec r)
     {
         int idx = Recs.Count;
+        if (r.Door != null) return AddDoor(r, idx);
+        // Spielstand: Katalogformen über den Schlüssel finden (Kennungen können sich mit neuen Familien verschieben)
+        if (r.Key != null)
+        {
+            int k = Blocks.Find(r.Key);
+            if (k >= 0) r.Shape = (BShape)k;
+            else { GD.PushWarning($"Bauen: unbekannter Formschlüssel „{r.Key}“ bei {r.X},{r.Y},{r.Z} – als Block geladen (Beta P2-9)"); r.Shape = BShape.Block; r.Key = Blocks.Keys[0]; }
+        }
+        if ((int)r.Shape >= Blocks.Count) r.Shape = BShape.Block;
+        r.Key ??= Blocks.Keys[(int)r.Shape];
         Recs.Add(r);
         if (!r.Alive) return idx;
         var (c, s) = Geometry(r);
-        var piece = IsShaped(r.Shape)
-            ? new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)r.Shape, Rot4 = (byte)(r.Rot & 3), Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = new Vector3((r.X + 0.5f) * Cell, (r.Y + 0.5f) * Cell, (r.Z + 0.5f) * Cell), S = Vector3.One, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) }
+        var piece = IsShaped(r.Shape, r.Rot)
+            ? new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)r.Shape, Rot4 = (byte)(r.Rot & 63), Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = new Vector3((r.X + 0.5f) * Cell, (r.Y + 0.5f) * Cell, (r.Z + 0.5f) * Cell), S = Vector3.One, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) }
             : new Piece { Kind = PieceKind.Box, Mat = PieceMat(r.Mat), Block = (sbyte)r.Mat, C = c, S = s, FloorY = r.Y * Cell, MaxHp = MaxHp(r.Shape, r.Mat) };
         int pid = St.AddLive(piece);
         St.Pieces[pid].Hp = Math.Clamp(r.Hp, 1, MaxHp(r.Shape, r.Mat));
@@ -208,9 +259,153 @@ public sealed class BaseBuilder
         var r = Recs[idx];
         if (!r.Alive) return;
         r.Alive = false; r.Hp = 0;
-        _cell.Remove((r.X, r.Y, r.Z));
+        if (BuildDoors.Find(r.Door) is { } dd)
+        {
+            foreach (var c in BuildDoors.Cells(dd, (r.X, r.Y, r.Z), r.Rot)) _cell.Remove(c);
+            RemoveDoorParts(idx, pid);
+        }
+        else _cell.Remove((r.X, r.Y, r.Z));
         if (_box.Remove(idx, out int b)) _w.Obstacles.SetOn(b, false);
         _dirty = true;
+    }
+
+    // ------------------------------------------------------------------ Öffnungsblöcke (M2-27h)
+
+    /// <summary>Haltbarkeit der Öffnungsblöcke nach Vorbild (blocks.xml, Lord 8.12.): Holztür/-doppeltür 1.000 (oldWoodDoor), Holzluke 750 (woodHatch),
+    /// Holz-Garagentor 3×3 2.000; Blech = Eisen: Tür/Doppeltür 5.000 (ironDoor), Luke 3.000 (ironHatch), Garagentor 10.000 (ironGarageDoor);
+    /// Stahl: Tür/Doppeltür 15.000 (vaultDoor01), Luke 21.000 (vaultHatch01), Garagentor 30.000 (steelGarageDoor3x3); Glas 1 (Mglass, bricht beim ersten Treffer).</summary>
+    public static float DoorHp(DoorDef d, BMat m) => d.Motion switch
+    {
+        DoorMotion.Fest => 1f,
+        DoorMotion.Luke => m switch { BMat.Blech => 3000f, BMat.Stahl => 21000f, _ => 750f },
+        DoorMotion.Sektionaltor => m switch { BMat.Blech => 10000f, BMat.Stahl => 30000f, _ => 2000f },
+        _ => m switch { BMat.Blech => 5000f, BMat.Stahl => 15000f, _ => 1000f },
+    };
+    public static float OldDoorHp(DoorDef d, BMat m) => d.Motion == DoorMotion.Fest ? 60f : (m switch { BMat.Holz => 1f, BMat.Blech => 2.5f, BMat.Stahl => 6f, _ => 3f }) * 250f * MathF.Sqrt(d.W * d.H / 2f);
+    public static bool DoorMatOk(DoorDef d, BMat m) => d.Motion == DoorMotion.Fest ? m == BMat.Holz : m is BMat.Holz or BMat.Blech or BMat.Stahl;
+
+    private int AddDoor(BuildRec r, int idx)
+    {
+        var d = BuildDoors.Find(r.Door);
+        if (d == null) { GD.PushWarning($"Bauen: unbekannter Öffnungsblock „{r.Door}“ bei {r.X},{r.Y},{r.Z} – übersprungen"); r.Alive = false; Recs.Add(r); return idx; }
+        r.Shape = BShape.Block; r.Key = null;
+        Recs.Add(r);
+        if (!r.Alive) return idx;
+        foreach (var c in BuildDoors.Cells(d, (r.X, r.Y, r.Z), r.Rot)) _cell[c] = idx;
+        BuildDoorParts(idx, r, d, Math.Clamp(r.Hp <= 0 ? DoorHp(d, r.Mat) : r.Hp, 1, DoorHp(d, r.Mat)));
+        return idx;
+    }
+
+    /// <summary>Teile und Hindernisse für den aktuellen Zustand (zu/offen) anlegen. Kollision = Blattquader, nie die ganze Zelle.</summary>
+    private void BuildDoorParts(int idx, BuildRec r, DoorDef d, float hp)
+    {
+        var parts = new List<int>(); var boxes = new List<int>();
+        var a = (r.X, r.Y, r.Z);
+        bool glass = d.Motion == DoorMotion.Fest;
+        foreach (var (mn, mx) in BuildDoors.WorldLeaves(d, a, r.Rot, r.Open))
+        {
+            var c = (mn + mx) / 2; var sz = mx - mn;
+            int pid = St.AddLive(new Piece { Kind = PieceKind.Box, Mat = glass ? Mat.Glass : PieceMat(r.Mat), Block = glass ? (sbyte)-1 : (sbyte)r.Mat, C = c, S = sz, FloorY = r.Y * Cell, MaxHp = DoorHp(d, r.Mat) });
+            St.Pieces[pid].Hp = hp;
+            parts.Add(pid); _rec[pid] = idx;
+            int bx = _w.Obstacles.Add(new Rect2(new Vector2(mn.X, mn.Z), new Vector2(sz.X, sz.Z)), mn.Y, mx.Y);
+            boxes.Add(bx); _boxRec[bx] = idx;
+        }
+        foreach (var (mn, mx) in BuildDoors.WorldHandles(d, a, r.Rot, r.Open))
+        {
+            int pid = St.AddLive(new Piece { Kind = PieceKind.Box, Mat = Mat.Steel, Block = -1, C = (mn + mx) / 2, S = mx - mn, FloorY = r.Y * Cell, MaxHp = DoorHp(d, r.Mat) });
+            St.Pieces[pid].Hp = hp;
+            parts.Add(pid); _rec[pid] = idx;
+        }
+        _piece[idx] = parts[0];
+        _doorPieces[idx] = parts; _doorBoxes[idx] = boxes;
+    }
+
+    private void RemoveDoorParts(int idx, int killed)
+    {
+        if (_doorBoxes.Remove(idx, out var boxes)) foreach (int b in boxes) _w.Obstacles.SetOn(b, false);
+        if (_doorPieces.Remove(idx, out var parts))
+            foreach (int pid in parts) { _rec.Remove(pid); if (pid != killed && St.Pieces[pid].Hp > 0) St.Kill(pid, false); }
+    }
+
+    /// <summary>Teile eines Öffnungsblocks (Blätter, Griffe), für Tests und Vorschau.</summary>
+    public IReadOnlyList<int> DoorParts(int idx) => _doorPieces.TryGetValue(idx, out var l) ? l : Array.Empty<int>();
+
+    /// <summary>Öffnungsblock setzen: alle Zellen frei, Halt an einer der Zellen, Formbausätze des Materials.</summary>
+    public string TryPlaceDoor((int x, int y, int z) a, string key, BMat m, int rot, bool grounded, Inventory inv)
+    {
+        var why = CanPlaceDoor(a, key, m, rot, grounded, inv);
+        if (why != null) return why;
+        var d = BuildDoors.Find(key);
+        inv.Take(KitOf(m), d.Units);
+        Add(new BuildRec { X = a.x, Y = a.y, Z = a.z, Door = key, Mat = m, Rot = rot & 3, Grounded = grounded, Hp = DoorHp(d, m), Kit = true });
+        _dirty = true;
+        return null;
+    }
+
+    /// <summary>Prüfen ohne zu buchen (Vorschau beim Bauen).</summary>
+    public string CanPlaceDoor((int x, int y, int z) a, string key, BMat m, int rot, bool grounded, Inventory inv)
+    {
+        var d = BuildDoors.Find(key);
+        if (d == null) return "unbekannter Öffnungsblock";
+        if (!DoorMatOk(d, m)) return d.Motion == DoorMotion.Fest ? "Glasblock nur mit Holzrahmen-Bausatz" : $"{d.Name} gibt es aus Holz, Blech oder Stahl";
+        // ohne Zuteilung (wird in der Vorschau je Bild gerufen, Ober-QS P2-2)
+        var (lo, hi) = BuildDoors.Bounds(d, a, rot);
+        for (int x = lo.x; x < hi.x; x++) for (int y = lo.y; y < hi.y; y++) for (int z = lo.z; z < hi.z; z++)
+            if (_cell.ContainsKey((x, y, z)) || Reserved?.Invoke((x, y, z)) == true) return "hier steht schon etwas";
+        if (hi.y * Cell > _w.BuildMaxY) return $"zu hoch zum Bauen (Baugrenze {_w.BuildMaxY:0} m)";
+        if (lo.y * Cell < _w.BedrockY) return "Grundgestein";
+        string kit = KitOf(m);
+        if (inv.Count(kit) < d.Units) return $"{d.Units} × {Inventory.Defs[kit].Name} nötig, {inv.Count(kit)} dabei (herstellen an der {StationName(m)})";
+        if (!grounded)
+        {
+            bool held = false;
+            for (int x = lo.x; x < hi.x && !held; x++) for (int y = lo.y; y < hi.y && !held; y++) for (int z = lo.z; z < hi.z && !held; z++)
+                held = SpanIfPlaced((x, y, z), m, false) >= 0;
+            if (!held) return $"kein Halt (höchstens {Span(m)} Felder frei auskragend, {MatName(m)})";
+        }
+        return null;
+    }
+
+    /// <summary>Öffnen/Schließen: nur bei Interaktion. Formt die vorhandenen Teile und Hindernisse um (Ober-QS P1-1: keine neuen Einträge, Liste bleibt konstant).</summary>
+    public string ToggleDoor(int idx)
+    {
+        var r = Recs[idx];
+        if (!r.Alive || BuildDoors.Find(r.Door) is not { } d) return "kein Öffnungsblock";
+        if (!BuildDoors.Opens(d)) return $"{d.Name} lässt sich nicht öffnen";
+        if (!_doorPieces.TryGetValue(idx, out var parts) || !_doorBoxes.TryGetValue(idx, out var boxes)) return "kein Öffnungsblock";
+        SyncDoorHp(idx);
+        r.Open = !r.Open;
+        var a = (r.X, r.Y, r.Z);
+        int i = 0, bi = 0;
+        foreach (var (mn, mx) in BuildDoors.WorldLeaves(d, a, r.Rot, r.Open))
+        {
+            if (i < parts.Count) St.Reshape(parts[i], (mn + mx) / 2, mx - mn);
+            if (bi < boxes.Count) _w.Obstacles.Move(boxes[bi], new Rect2(new Vector2(mn.X, mn.Z), new Vector2(mx.X - mn.X, mx.Z - mn.Z)), mn.Y, mx.Y);
+            i++; bi++;
+        }
+        foreach (var (mn, mx) in BuildDoors.WorldHandles(d, a, r.Rot, r.Open))
+        {
+            if (i < parts.Count) St.Reshape(parts[i], (mn + mx) / 2, mx - mn);
+            i++;
+        }
+        return null;
+    }
+
+    /// <summary>Gemeinsame Haltbarkeit aller Teile eines Öffnungsblocks (Ober-QS P2-1): der schwächste Teil zählt für alle.</summary>
+    public float DoorHpOf(int idx)
+    {
+        if (!_doorPieces.TryGetValue(idx, out var parts)) return _piece.TryGetValue(idx, out int p) ? St.Pieces[p].Hp : 0;
+        float hp = float.MaxValue;
+        foreach (int pid in parts) if (St.Pieces[pid].Alive) hp = MathF.Min(hp, St.Pieces[pid].Hp);
+        return hp == float.MaxValue ? 0 : hp;
+    }
+
+    private void SyncDoorHp(int idx)
+    {
+        if (!_doorPieces.TryGetValue(idx, out var parts)) return;
+        float hp = DoorHpOf(idx);
+        foreach (int pid in parts) if (St.Pieces[pid].Alive) St.Pieces[pid].Hp = hp;
     }
 
     /// <summary>Statik neu bewerten: Bodenkontakt neu prüfen, alles ohne Halt stürzt ein, überlastete Stützen brechen.
@@ -253,9 +448,18 @@ public sealed class BaseBuilder
     {
         var r = Recs[idx];
         if (!r.Alive) return false;
+        SyncDoorHp(idx);
         var pc = St.Pieces[_piece[idx]];
         bool whole = pc.Hp >= pc.MaxHp * 0.5f;
-        if (whole) inv.Add(ItemOf(r.Shape, r.Mat), 1); else inv.Add(RepairItem(r.Mat), 1);
+        if (BuildDoors.Find(r.Door) is { } dd)
+        {
+            inv.Add(whole ? KitOf(r.Mat) : RepairItem(r.Mat), whole ? dd.Units : 1);
+            St.Kill(_piece[idx], false);
+            return whole;
+        }
+        if (whole && r.Kit) inv.Add(KitOf(r.Mat), KitUnits(r.Shape));
+        else if (whole) inv.Add(ItemOf(r.Shape, r.Mat), (int)r.Shape < Blocks.LegacyCount ? 1 : KitUnits(r.Shape));
+        else inv.Add(RepairItem(r.Mat), 1);
         St.Kill(_piece[idx], false);
         return whole;
     }
@@ -267,6 +471,7 @@ public sealed class BaseBuilder
     {
         var r = Recs[idx];
         if (!r.Alive) return "nicht mehr da";
+        if (r.Door != null) return "Türen und Tore lassen sich nicht aufwerten";
         if (UpgradeCost(r.Mat) is not { } cost) return r.Mat == BMat.Beton ? "Beton ist die höchste Stufe" : $"{MatName(r.Mat)} lässt sich nicht aufwerten";
         if (inv.Count(cost.id) < cost.n) return $"fehlt: {cost.n} × {Inventory.Defs[cost.id].Name} ({inv.Count(cost.id)} dabei)";
         inv.Take(cost.id, cost.n);
@@ -274,7 +479,7 @@ public sealed class BaseBuilder
         float frac = pc.Hp / pc.MaxHp;
         var nm = (BMat)((int)r.Mat + 1);
         St.Kill(_piece[idx], false);
-        Add(new BuildRec { X = r.X, Y = r.Y, Z = r.Z, Shape = r.Shape, Mat = nm, Rot = r.Rot, Grounded = r.Grounded, Hp = MaxHp(r.Shape, nm) * MathF.Max(frac, 0.5f) });
+        Add(new BuildRec { X = r.X, Y = r.Y, Z = r.Z, Shape = r.Shape, Key = r.Key, Kit = r.Kit, Mat = nm, Rot = r.Rot, Grounded = r.Grounded, Hp = MaxHp(r.Shape, nm) * MathF.Max(frac, 0.5f) });
         _dirty = true;
         return null;
     }
@@ -283,20 +488,22 @@ public sealed class BaseBuilder
     public string Repair(int idx, Inventory inv)
     {
         var r = Recs[idx];
-        var pc = St.Pieces[_piece[idx]];
         if (!r.Alive) return "nicht mehr da";
+        SyncDoorHp(idx);
+        var pc = St.Pieces[_piece[idx]];
         if (pc.Hp >= pc.MaxHp) return "unbeschädigt";
         string mat = RepairItem(r.Mat);
         if (!inv.Take(mat, 1)) return $"fehlt: 1 × {Inventory.Defs[mat].Name}";
         pc.Hp = MathF.Min(pc.MaxHp, pc.Hp + pc.MaxHp * 0.5f);
         St.Touch(pc.Id);
+        foreach (int pid in DoorParts(idx)) if (pid != pc.Id && St.Pieces[pid].Hp > 0) { St.Pieces[pid].Hp = pc.Hp; St.Touch(pid); }
         return null;
     }
 
     /// <summary>Zustand für den Spielstand übernehmen.</summary>
     public List<BuildRec> Export()
     {
-        foreach (var (idx, pid) in _piece) if (Recs[idx].Alive) Recs[idx].Hp = St.Pieces[pid].Hp;
+        foreach (var (idx, pid) in _piece) if (Recs[idx].Alive) Recs[idx].Hp = _doorPieces.ContainsKey(idx) ? DoorHpOf(idx) : St.Pieces[pid].Hp;
         return Recs.Where(r => r.Alive).ToList();
     }
 }

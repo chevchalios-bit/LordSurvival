@@ -6,9 +6,10 @@ render_mode cull_disabled, depth_draw_opaque, diffuse_burley, specular_schlick_g
 
 uniform sampler2D vat_pos : filter_nearest, repeat_disable;
 uniform sampler2D vat_nrm : filter_nearest, repeat_disable;
-uniform int vat_vertices = 1;
+uniform int vat_vertices = 1;   // Spaltenbreite W (bei Bändern ceil(Punkte / Bänder))
+uniform int vat_bands = 1;      // Bänder je Bild (Format wie AAB): Zeile = Bild × Bänder + Band, Band in UV2.y
 uniform float vat_fps = 15.0;
-uniform vec4 clips[12];   // x Startzeile, y Bildzahl, z Schleife
+uniform vec4 clips[32];   // x Startzeile, y Bildzahl, z Schleife (32 Plätze: 23 Clips der MakeHuman-Zombies mit Fall-/Aufsteh-Clips)
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap;
@@ -25,7 +26,7 @@ vec3 oct_dec(vec2 e) {
 }
 
 void vertex() {
-	int ci = clamp(int(INSTANCE_CUSTOM.r + 0.5), 0, 11);
+	int ci = clamp(int(INSTANCE_CUSTOM.r + 0.5), 0, 31);
 	vec4 c = clips[ci];
 	float frames = max(c.y, 1.0);
 	float f = max(INSTANCE_CUSTOM.g, 0.0) * vat_fps;
@@ -35,7 +36,8 @@ void vertex() {
 	int f1 = loop ? int(mod(float(f0 + 1), frames)) : min(f0 + 1, int(frames) - 1);
 	float t = fr - float(f0);
 	int col = clamp(int(UV2.x * float(vat_vertices)), 0, vat_vertices - 1);
-	int r0 = int(c.x) + f0, r1 = int(c.x) + f1;
+	int band = clamp(int(UV2.y + 0.5), 0, vat_bands - 1);
+	int r0 = (int(c.x) + f0) * vat_bands + band, r1 = (int(c.x) + f1) * vat_bands + band;
 	VERTEX = mix(texelFetch(vat_pos, ivec2(col, r0), 0).rgb, texelFetch(vat_pos, ivec2(col, r1), 0).rgb, t);
 	vec3 n = normalize(mix(oct_dec(texelFetch(vat_nrm, ivec2(col, r0), 0).rg), oct_dec(texelFetch(vat_nrm, ivec2(col, r1), 0).rg), t));
 	// Tangente der Ruhehaltung grob mitdrehen (Normale ändert sich, Tangente senkrecht dazu halten)

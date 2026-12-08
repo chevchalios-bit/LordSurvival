@@ -38,6 +38,8 @@ public partial class InventoryPanel : PanelContainer
     public Func<InvEntry, bool> Quick;
     /// <summary>Ablage aus einem fremden Fach (Stationsausgabe, Bestand).</summary>
     public Action<SlotDrag> ExternalDrop;
+    /// <summary>Befehle fürs Rechtsklick-Menü (Lord 6.12.); null = Rechtsklick wirkt wie Umschalt+Klick.</summary>
+    public Func<InvEntry, List<InfoAction>> MenuActions;
     public InvEntry Current;
 
     public InventoryPanel(IUiHost host)
@@ -106,7 +108,7 @@ public partial class InventoryPanel : PanelContainer
             int kk = k;
             var s = new Slot(Math.Min(Cell, qs)) { Tag = "quick", Index = k, CanDrag = false, Dashed = true };
             s.Accepts = d => Player.Usable.Contains(d.Id);
-            s.Dropped = d => { _host.Quick[kk] = d.Id; Refresh(); };
+            s.Dropped = d => { UiSound.Play("guertel_belegen"); _host.Quick[kk] = d.Id; Refresh(); };
             s.Clicked = (sl, mb, _) => { if (mb == MouseButton.Right) { _host.Quick[kk] = null; Refresh(); } };
             qrow.AddChild(s);
             _quick.Add(s);
@@ -209,6 +211,11 @@ public partial class InventoryPanel : PanelContainer
     {
         var e = s.Index < _entries.Count ? _entries[s.Index] : null;
         if (e == null) return;
+        if (mb == MouseButton.Right && MenuActions != null)
+        {
+            ShowMenu(s, e, s.GetGlobalMousePosition());
+            return;
+        }
         if (mb == MouseButton.Right || shift) { if (Quick?.Invoke(e) == true) return; }
         Current = e;
         Selected?.Invoke(e);
@@ -224,6 +231,25 @@ public partial class InventoryPanel : PanelContainer
         int at = te == null ? Order.Count : Order.IndexOf(te.Id);
         Order.Insert(at < 0 ? Order.Count : at, d.Id);
         Refresh();
+    }
+
+    private void ShowMenu(Slot s, InvEntry e, Vector2 at)
+    {
+        Current = e;
+        Selected?.Invoke(e);
+        Refresh();
+        int q = e.Dur?.Q ?? 0;
+        ContextMenu.Show(s, at, UiItems.Name(e.Id), UiItems.Group(e.Id) + (q > 0 ? " · " + Inventory.QualityName(q) : "") + (e.Count > 1 ? $" · {e.Count} Stück" : ""), q, MenuActions(e));
+    }
+
+    /// <summary>Menü am Fach eines Gegenstands öffnen (Controller: Taste für „Menü“, Vorschau).</summary>
+    public bool OpenMenu(string id)
+    {
+        int i = _entries.FindIndex(x => x.Id == id);
+        if (i < 0 || i >= _slots.Count || MenuActions == null) return false;
+        var s = _slots[i];
+        ShowMenu(s, _entries[i], s.GetGlobalTransform() * (s.Size * 0.6f));
+        return true;
     }
 
     /// <summary>Erstes Fach für die Fokussteuerung mit Tastatur/Controller.</summary>
