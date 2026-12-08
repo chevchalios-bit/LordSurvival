@@ -330,7 +330,7 @@ public partial class TerrainManager : Node3D
         if (j.Collision && j.Faces != null)
         {
             c.Body = new StaticBody3D();
-            c.Body.SetMeta("terrain", true);
+            c.Body.SetMeta(LordSurvival.Core.SN.S("terrain"), true);
             var shape = new ConcavePolygonShape3D();
             shape.SetFaces(j.Faces);
             c.Body.AddChild(new CollisionShape3D { Shape = shape });
@@ -341,7 +341,7 @@ public partial class TerrainManager : Node3D
             if (j.Stumps != null)
                 foreach (var t in j.Stumps)
                 {
-                    var cs = new CollisionShape3D { Shape = new CylinderShape3D { Radius = 0.3f * t.Basis.Scale.X, Height = 0.9f } };
+                    var cs = new CollisionShape3D { Shape = Trunk(0.3f * t.Basis.Scale.X, 0.9f) };
                     cs.Position = t.Origin + new Vector3(0, 0.45f, 0);
                     c.Body.AddChild(cs);
                 }
@@ -367,13 +367,22 @@ public partial class TerrainManager : Node3D
         }
     }
 
+    // LP-6: Stammformen je Halbmesser (1 cm) und Höhe teilen statt je Baum neu anlegen (nur im Hauptfaden benutzt)
+    private static readonly Dictionary<(int, int), CylinderShape3D> _trunks = new();
+    private static CylinderShape3D Trunk(float radius, float height)
+    {
+        var k = ((int)MathF.Round(radius * 100f), (int)MathF.Round(height * 100f));
+        if (!_trunks.TryGetValue(k, out var sh)) _trunks[k] = sh = new CylinderShape3D { Radius = k.Item1 / 100f, Height = k.Item2 / 100f };
+        return sh;
+    }
+
     private static void AddTrunk(StaticBody3D body, Transform3D t, long key, bool pine)
     {
-        var cs = new CollisionShape3D { Shape = new CylinderShape3D { Radius = 0.25f * t.Basis.Scale.X, Height = 6f } };
+        var cs = new CollisionShape3D { Shape = Trunk(0.25f * t.Basis.Scale.X, 6f) };
         cs.Position = t.Origin + new Vector3(0, 3f, 0);
-        cs.SetMeta("tree", key);
-        cs.SetMeta("tree_scale", t.Basis.Scale.X);
-        cs.SetMeta("tree_pine", pine);
+        cs.SetMeta(LordSurvival.Core.SN.S("tree"), key);
+        cs.SetMeta(LordSurvival.Core.SN.S("tree_scale"), t.Basis.Scale.X);
+        cs.SetMeta(LordSurvival.Core.SN.S("tree_pine"), pine);
         body.AddChild(cs);
     }
 

@@ -168,6 +168,24 @@ public partial class Main : Node3D
         GD.Print("RAUCHTEST: Start");
         StartWorld("LORD-16", null, true);
         while (!_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "belegung")
+        {
+            // LP-6 (Leistungsprüfer): Belegung je Bild beim Laufen durch die Welt (Nachladen von Gelände, Gras, Bauteilen)
+            for (int f = 0; f < 60; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            LordSurvival.Core.AllocProbe.Start();
+            Input.ActionPress("vor"); Input.ActionPress("sprinten");
+            var walk = System.Diagnostics.Stopwatch.StartNew();
+            for (int f = 0; f < 2400; f++)
+            {
+                if (f % 300 == 0) _player.SetLook(_player.Yaw + 0.6f, 0f);   // Bogen, damit neue Chunks kommen
+                _player.Surv.Stamina = 100;
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            }
+            Input.ActionRelease("vor"); Input.ActionRelease("sprinten");
+            LordSurvival.Core.AllocProbe.Stop();
+            GD.Print($"RAUCHTEST Belegung beim Laufen ({walk.Elapsed.TotalSeconds:0} s, Spieler {_player.GlobalPosition}):\n" + LordSurvival.Core.AllocProbe.Report());
+            GetTree().Quit(); return;
+        }
         for (int f = 0; f < 600; f++)
         {
             if (f == 120) Input.ActionPress("vor");
