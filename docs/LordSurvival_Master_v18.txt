@@ -514,7 +514,7 @@ Die Tafeln zeigen Aufbau, Maßstab und Stimmung mit vereinfachten Formen. Sie si
 
 Referenzbilder Buchenwald · neu in v18
 
-Sechs Referenzbilder eines dichten Buchenwalds im Fotoscan-Look sind das verbindliche Zielbild für Grafik und Atmosphäre. Sie liegen in den Projektdateien unter lordsurvival/konzeptgrafiken/referenz_lord.
+Sechs Referenzbilder eines dichten Buchenwalds im Fotoscan-Look sind verbindlich für Wald und Vegetation. Gesamtstimmung und Ortsbild richten sich nach dem Optik-Zielbild in 04a (Ober-QS 8.12., damit es keine zwei gleichrangigen Zielbilder gibt). Sie liegen in den Projektdateien unter lordsurvival/konzeptgrafiken/referenz_lord.
 
 Asset-Quellen · neu in v18
 
