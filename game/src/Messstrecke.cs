@@ -116,7 +116,8 @@ public partial class Main
     {
         try
         {
-            _hud.PerfVisible = true;
+            // LS_MESSBILD=ohne_fps: Vergleichsbilder für die Bild-QS ohne Leistungsanzeige (TA 8.12.)
+            _hud.PerfVisible = !string.Equals(OS.GetEnvironment("LS_MESSBILD"), "ohne_fps", StringComparison.OrdinalIgnoreCase);
             string res = System.IO.Path.GetFullPath(System.IO.Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results"));
             string stamp = DateTime.Now.ToString("yyyyMMdd_HHmm");
             for (int k = 1; k <= 3 && DisplayServer.GetName() != "headless"; k++)
