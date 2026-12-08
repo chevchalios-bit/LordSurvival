@@ -4,7 +4,8 @@
 # -Aktualisieren: vorher git pull (nur vorspulen) und dotnet build. -Discord: Kurzfassung als „[Nachtlauf – ungeprüft]“ an Discord.
 # Der Lauf nutzt einen eigenen Datenordner (_nachtlauf_daten), damit Lords Spielstände und „Weiterspielen“ unberührt bleiben.
 # Während des Laufs fragt dieses Skript NICHTS ab (keine Get-Process-Schleife: Messstörung LP-13), es wartet nur auf das Ende.
-param([int]$Tage = 3, [double]$Tagesminuten = 20, [switch]$Aktualisieren, [switch]$Discord)
+# Sparregel: Hat sich der Stand (git HEAD) seit dem letzten fertigen Lauf nicht geändert, wird übersprungen (-Immer erzwingt den Lauf).
+param([int]$Tage = 3, [double]$Tagesminuten = 20, [switch]$Aktualisieren, [switch]$Discord, [switch]$Immer)
 $ErrorActionPreference = 'Stop'
 $wurzel = Split-Path -Parent $PSScriptRoot
 Set-Location $wurzel
@@ -21,6 +22,13 @@ if ($Aktualisieren) {
     & git pull --ff-only 2>&1 | ForEach-Object { Log $_ }
     Log 'dotnet build ...'
     Push-Location (Join-Path $wurzel 'game'); & dotnet build -c Debug 2>&1 | Select-Object -Last 3 | ForEach-Object { Log $_ }; Pop-Location
+}
+
+$standDatei = Join-Path $wurzel 'tests\results\nachtlauf\letzter_stand.txt'
+$stand = ((& git rev-parse HEAD 2>$null) | Select-Object -First 1)
+if (-not $Immer -and $stand -and (Test-Path $standDatei) -and ((Get-Content $standDatei -Raw).Trim() -eq $stand.Trim())) {
+    Log "Übersprungen: Stand $stand wurde schon getestet (kein neuer main-Stand)."
+    exit 0
 }
 
 $daten = Join-Path $wurzel '_nachtlauf_daten'
@@ -54,5 +62,6 @@ $botZeile = if (Test-Path $bericht) { (Select-String -Path $bericht -Pattern '^-
 $kurz = "[Nachtlauf – ungeprüft] $version, $(Get-Date -Format 'dd.MM. HH:mm'): $ergebnis`n" + ($phasen -join "`n") + "`n$fehlerZeile`n$botZeile"
 Set-Content -Path (Join-Path (Split-Path $bericht) 'KURZ.txt') -Value $kurz -Encoding UTF8
 Log "Ende: $ergebnis (Code $code), Bericht $bericht"
+if ($stand) { Set-Content -Path $standDatei -Value $stand.Trim() -Encoding ASCII }
 if ($Discord) { & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'discord_text.ps1') -Text $kurz -Name 'LordSurvival Nachtlauf' | ForEach-Object { Log $_ } }
 exit 0

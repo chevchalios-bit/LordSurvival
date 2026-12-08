@@ -47,6 +47,8 @@ Grenzen: Ladephase und die ersten 10 s nach Weltstart ausgenommen; Ruckler/Freez
 - PC: `tools\nachtlauf.ps1 [-Tage 3] [-Tagesminuten 20] [-Aktualisieren] [-Discord]` mit eigenem Datenordner `_nachtlauf_daten`
   (Lords Spielstände bleiben unberührt), erkennt Absturz/Hänger, schreibt `KURZ.txt`, schickt mit `-Discord` „[Nachtlauf – ungeprüft] …“.
   Jede Nacht: `tools\nachtlauf_einrichten.ps1` (geplante Aufgabe, Standard 3 Uhr, weckt den PC).
+  Sparregel: Ist der Stand (git HEAD nach dem Pull) derselbe wie beim letzten fertigen Lauf (`tests\results\nachtlauf\letzter_stand.txt`),
+  überspringt das Skript den Lauf; `-Immer` erzwingt ihn.
 - Cloud: `tools/nachtlauf.sh [TAGE] [MIN]` (ohne Grafik: nur Stabilität und Fehler, FPS nicht aussagekräftig).
 
 ## 4. Ladezeiten (L12)
