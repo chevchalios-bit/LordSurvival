@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace LordSurvival.World;
 
 /// <summary>
@@ -7,6 +10,10 @@ namespace LordSurvival.World;
 /// </summary>
 public static partial class PoiBlocks
 {
+    /// <summary>Variante einer angemeldeten Art für Vorschau und Prüfung (z. B. „Baeckerei Satteldach“), leer bei Grundarten.</summary>
+    public static readonly Dictionary<BuildingKind, Func<Building, string>> Variants = new();
+    public static string VariantOf(Building b) => Variants.TryGetValue(b.Kind, out var f) ? f(b) : "";
+
     static partial void RegisterKinds()
     {
         Kinds[BuildingKind.Police] = Grossbau.Police;   // POI-Bauer 3 (Großbauten)
