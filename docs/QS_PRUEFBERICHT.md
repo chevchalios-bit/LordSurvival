@@ -88,3 +88,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 16:42 Berlin: ENDFREIGABE claude/board-lp12 genau 7e6dee2f (auf master-n 62f04735; nur BOARD LP-12, LP-13, M-42; konfliktfrei mit grundgeruest-b41).
 - 8.12. 16:43 Berlin: main 7e6dee2f (FF von 09d5ef07 über 62f04735) = freigegebene Stände, OK.
 - 8.12. 16:45 Berlin: #46 6d97fcf2: P1 erledigt (Überlappungen 102 < 169, Sperrklinke; 12 m bleibt). Fachlich frei; wartet Code-QS, PC-Bestätigung LP, P-Ganz-Angabe.
+- 8.12. 16:48 Berlin: #46 P-Ganz: ganzes Spiel 9,2 → 8,8 KB/Bild (Cloud, Rauchtest 1.600 Bilder), Haupt-Thread 3,6 KB, Sim 0. Kein Anstieg. Wartet Code-QS + PC-LP.
