@@ -85,12 +85,20 @@ public partial class ContainerWindow : UiWindow
 
     protected override void OnReopen() { if (_readyDone) Fill(); }   // wiederverwendet: beim Einblenden nur füllen
 
+    public static double FillBoxMs, FillInvMs, FillInfoMs;
     private void Fill()
     {
         _sel = null; _inv.Current = null;
-        RefreshAll();
+        long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        RefreshBox();
+        long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
+        _inv.Refresh();
+        long t2 = System.Diagnostics.Stopwatch.GetTimestamp();
         _sel = _entries.FirstOrDefault();
         ShowSelection();
+        long t3 = System.Diagnostics.Stopwatch.GetTimestamp();
+        double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        (FillBoxMs, FillInvMs, FillInfoMs) = ((t1 - t0) * f, (t2 - t1) * f, (t3 - t2) * f);   // Rauchtest-Abschnitte (Leistungsprüfer 19:29)
         (_slots.FirstOrDefault() as Control)?.CallDeferred(Control.MethodName.GrabFocus);
     }
 

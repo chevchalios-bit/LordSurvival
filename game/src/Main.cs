@@ -307,11 +307,13 @@ public partial class Main : Node3D
                     var sw = Stopwatch.StartNew();
                     OpenContainerWindow(ci);
                     double ms = sw.Elapsed.TotalMilliseconds;
+                    sw.Restart();
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    double fms = sw.Elapsed.TotalMilliseconds;
                     long dn = NodesTotal() - n0;
                     CloseDialog();
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                    res2.Add($"{(k == 0 ? "erstes" : "wieder")} {ms:0.00} ms +{dn} Knoten (Fenster {CountNodes(_boxWin)})");
+                    res2.Add($"{(k == 0 ? "erstes" : "wieder")} {ms:0.00} ms (Kiste {UI.Loot.ContainerWindow.FillBoxMs:0.0}/Rucksack {UI.Loot.ContainerWindow.FillInvMs:0.0}/Info {UI.Loot.ContainerWindow.FillInfoMs:0.0}, Bild danach {fms:0.0}) +{dn} Knoten (Fenster {CountNodes(_boxWin)})");
                     if (dn >= 200) res2.Add("FEHLER zu viele Knoten");
                 }
                 SmokeLine("RAUCHTEST Kistenfenster: " + string.Join(", ", res2));
@@ -324,7 +326,7 @@ public partial class Main : Node3D
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                     long cdn = NodesTotal() - m0;
                     CloseDialog(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                    res3.Add($"{cms:0.00} ms +{cdn} Knoten (Fenster {CountNodes(_bagWin)})");
+                    res3.Add($"{cms:0.00} ms (Liste {CraftWindow.FillListMs:0.0}/Info {CraftWindow.FillInfoMs:0.0}/Rucksack {CraftWindow.FillInvMs:0.0}) +{cdn} Knoten (Fenster {CountNodes(_bagWin)})");
                     if (cdn >= 200) res3.Add("FEHLER zu viele Knoten");
                 }
                 SmokeLine("RAUCHTEST Rucksackfenster: " + string.Join(", ", res3));

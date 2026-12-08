@@ -71,12 +71,18 @@ public partial class CraftWindow : Control
         Fill();
     }
 
+    public static double FillListMs, FillInfoMs, FillInvMs;
     private void Fill()
     {
         (_qLeft, _outSum, _frontOut) = (QueueLeft(), OutSum(), FrontOut());
         Fit();
+        long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
         RefreshAll();
+        long t1 = System.Diagnostics.Stopwatch.GetTimestamp();
         ShowFirst();
+        long t2 = System.Diagnostics.Stopwatch.GetTimestamp();
+        double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        (FillListMs, FillInfoMs) = ((t1 - t0) * f, (t2 - t1) * f);
         if (!_hiddenKeep) _inv.FirstSlot?.CallDeferred(Control.MethodName.GrabFocus);
     }
 
@@ -96,7 +102,9 @@ public partial class CraftWindow : Control
         UiSound.Play(Hand ? "rucksack_auf" : "fenster_auf");
         _find = ""; _page = 0; _sel = null; _item = null; _repair = null; _amount = 1; _note = null;
         Fill();
+        long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
         _inv.Refresh();
+        FillInvMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
     }
     /// <summary>Im Ladeablauf vorwärmen: einhängen, zwei Bilder fast durchsichtig zeichnen (Glyphen, Symbole, Shader), dann ausblenden.</summary>
     public async void WarmUp(Node parent)
