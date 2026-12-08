@@ -67,3 +67,6 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 
 ### 8.12. 08:30 Berlin – PR #34 vereinfachte Horden-KI (8e6640bd): Ober-QS frei, Endfreigabe nach Code-QS
 - Passt zu 10g („kennen die Position jedes Spielers“, kein Durchqueren von Wänden): Schnelltakt nur ≥12 m, lod 0, nicht im Haus/auf Treppe; Test prüft Eindringen je Takt. Leistungsprüfer frei (Liste P), PC-Nachmessung 400/600 nach Merge. Master-Text als Änderung 3 in NACHTRAG_BLUTMOND_2.
+
+### 8.12. 08:35 Berlin – PR #33 Nachtrag 2aa8c5f0 Haltbarkeit nach Vorbild: GESPERRT (P1 Balance)
+- Nur HP auf Vorbildwerte (Lord 8.12. 08:06), Schaden (Werkzeug, Zombie, Waffe, Sprengung) alt → Abbau/Durchbruch 3–4× länger. Soll: eigener PR mit beiden Seiten aus dem Vorbild, Zeittest ±20 %, Game-Designer-Abnahme. #33 Endfreigabe nur auf reinem Türstand (0dc09e07).
