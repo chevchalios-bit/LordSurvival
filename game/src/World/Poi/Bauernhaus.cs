@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using System.Linq;
 using Godot;
@@ -41,7 +42,7 @@ internal static class Bauernhaus
         BMat upper = v == 1 ? BMat.Putz : BMat.Holz;
         // Dachbodenboden: eine Zelle Reserve für die Luke (gleiche Spannweitenregel wie beim Spieler)
         int halfSpan = (int)MathF.Ceiling((MathF.Min(b.Size.X, b.Size.Y) - 1) / 2f) + 1;
-        BMat ceil = new[] { BMat.Holz, BMat.Beton, BMat.Stahlbeton, BMat.Stahl }.First(c => halfSpan <= BaseBuilder.Span(c) || c == BMat.Stahl);
+        BMat ceil = BMat.Holz;   // Holzbalkendecke (Bild-QS 16:20: Beton wirkte fremd); wo die Spannweite nicht reicht, tragen Holzständer (Ceilposts)
         mats = (ground, ground, mats.inner, ceil, BMat.Holz, BMat.Ziegel, BMat.Holz);
         Foundation(w, p, p.X0, p.Z0, p.X1, p.Z1, mats.found, mats.floor);
         Walls(b, p, mats);
@@ -73,8 +74,46 @@ internal static class Bauernhaus
         if (b.AnnexSide >= 0) Annex(w, b, p, mats, r);
         if (b.Enterable) DoorSteps(w, b, p, BMat.Holz, mats.found, porch);
         Attic(b, p, knee, new Rng(Rng.Mix((ulong)b.HouseId + 23, 0xDAC4)));
+        CeilPosts(b, p, knee, new[] { BMat.Beton, BMat.Stahlbeton, BMat.Stahl }.First(c => halfSpan <= BaseBuilder.Span(c) || c == BMat.Stahl));
         DiningSet(b, p, new Rng(Rng.Mix((ulong)b.HouseId + 7, 0x7AB1E)));
         if (b.YardGate >= 0) Hof.Fence(w, b, p);
+    }
+
+    /// <summary>Holzständer unter der Dachbodendecke, wo die Holzspannweite nicht reicht (Probe mit Settle auf einer Kopie), nie vor Öffnungen.</summary>
+    private static void CeilPosts(Building b, PoiBlocks.Plan p, int knee, BMat fallback)
+    {
+        var keep = new HashSet<(int, int)>();
+        foreach (var o in b.Openings) { keep.Add(((int)MathF.Floor(o.Pos.X), (int)MathF.Floor(o.Pos.Y))); keep.Add(((int)MathF.Floor(o.Inside.X), (int)MathF.Floor(o.Inside.Y))); }
+        for (int it = 0; it < 8; it++)
+        {
+            var q = new PoiBlocks.Plan { State = p.State };
+            foreach (var kv in p.Cells) q.Cells[kv.Key] = kv.Value;
+            foreach (var g in p.Ground) q.Ground.Add(g);
+            Settle(q);
+            var drop = q.DroppedCells.Where(d => d.part == Part.Decke && d.c.y == knee).Select(d => d.c).ToList();
+            if (drop.Count == 0) return;
+            // Ständer unter der Mitte der nicht getragenen Fläche, auf der nächsten freien Zelle
+            float mx = (float)drop.Average(d => d.x), mz = (float)drop.Average(d => d.z);
+            bool placed = false;
+            foreach (var c in drop.OrderBy(d => (d.x - mx) * (d.x - mx) + (d.z - mz) * (d.z - mz)))
+            {
+                if (keep.Contains((c.x, c.z))) continue;
+                // Boden darunter: oberste Zelle unter der Decke (Fundament des Hauses oder des Anbaus)
+                int y0 = knee - 1;
+                while (y0 >= p.Yg - 3 && !p.Cells.ContainsKey((c.x, y0, c.z))) y0--;
+                if (y0 < p.Yg - 3 || p.Cells[(c.x, y0, c.z)].Part != Part.Fundament) continue;
+                LandBau.Post(p, c.x, c.z, y0 + 1, knee - y0 - 1);
+                placed = true; break;
+            }
+            if (!placed)
+            {
+                // kein Stand für einen Ständer (z. B. über dem Kellerabgang): Decke wie bisher aus tragfähigerem Stoff
+                foreach (var k in p.Cells.Where(kv => kv.Key.y == knee && kv.Value.Part == Part.Decke).Select(kv => kv.Key).ToList())
+                { var cl = p.Cells[k]; cl.Mat = fallback; p.Cells[k] = cl; }
+                for (int i = 0; i < p.Extra.Count; i++) if (p.Extra[i].c.y == knee) { var e = p.Extra[i]; e.cell.Mat = fallback; p.Extra[i] = e; }
+                return;
+            }
+        }
     }
 
     /// <summary>Zweiter Schornstein am anderen Giebel (wie PoiBlocks.Chimney).</summary>
