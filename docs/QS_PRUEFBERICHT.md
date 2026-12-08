@@ -20,7 +20,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 
 - PR #8 Waffen W1 (0b9b8edd): Makarov R3 frei (Bild-QS + Ober-QS), Faust/Rohr/Machete frei; P1 Axt „Treffen“ (Blatt nicht im Bild). Danach Code-QS + Bündel mit #36/35cb6836.
 - PR #37 Haltbarkeit/Schaden nach Vorbild (2db0670a): Ober-QS + Game Designer frei; Code-QS P1 (Test HpLegacy-Umrechnung), P2 Division durch 0.
-- PR #40 Gegner-KI (236ecf60): GESPERRT (25-m-Ausnahme, Doppelarbeit, Standard 64 → 150, QS_CHECK 0a fehlt).
+- PR #40 Gegner-KI (236ecf60): GESPERRT (25-m-Ausnahme, Standard 64 → 150, QS_CHECK 0a fehlt). Gilt als einzige Umsetzung (Koordinator 09:07 UTC), abschalten-812 und R-E1-Option entfallen.
 - PR #38 (56730413) und #39 (21e94206) ENDFREI 8.12. 11:10 Berlin; #38 zuerst, #39 nach Konfliktlösung (TestRunner, LEISTUNG.md) neu prüfen (Code-QS + Ober-QS, nur Konfliktdelta).
 - claude/abschalten-812 (Nachtrag I Code): Volllauf läuft.
 - Game-Designer-Patch R-E1/R-X (Option Hordenzombies je Spieler): wartet auf #36. BOARD M4-10 (P1 Beute nach UL), M4-11/12 (P2).
