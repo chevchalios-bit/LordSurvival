@@ -1632,8 +1632,8 @@ public partial class Main : Node3D
         try
         {
             string f = Path.Combine(SaveRoot, "spieleinstellungen.json");
-            if (File.Exists(f) && GameSettings.LoadUser(File.ReadAllText(f)) is { } err) GD.PushWarning($"spieleinstellungen.json nicht übernommen ({err}), Standard gilt.");
-            GameSettings.Apply(_clock, BloodMoon.S);
+            if (File.Exists(f) && GameRules.LoadUser(File.ReadAllText(f)) is { } err) GD.PushWarning($"spieleinstellungen.json nicht übernommen ({err}), Standard gilt.");
+            GameRules.Apply(_clock, BloodMoon.S);
         }
         catch (Exception e) { GD.PushWarning("Spieleinstellungen: " + e.Message); }
     }
@@ -1736,7 +1736,7 @@ public partial class Main : Node3D
         _houseDoor = new Interactable[_w.Houses.Count];
         foreach (var it in _iw.All) if (it.Kind == IKind.Door && it.Bunker < 0 && it.Tag >= 0 && it.Tag < _houseDoor.Length) _houseDoor[it.Tag] = it;
         _sim.DoorPassable = h => _houseDoor[h] == null || _houseDoor[h].State != 0;
-        _sim.OnDied += i => { _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); };
+        _sim.OnDied += i => { _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); DropZombieBag(i); };
         _sim.IsBuildBox = box => _build != null && _build.RecOfBox(box) >= 0;
         _pop = new Population(_w, _sim) { Density = density };
         _zr = new ZombieRenderer();
@@ -2268,7 +2268,7 @@ public partial class Main : Node3D
 
     // ------------------------------------------------------------------ Tod
 
-    private sealed class Backpack { public StaticBody3D Body; public Dictionary<string, int> Items; public Dictionary<string, List<float[]>> Durables; }
+    private sealed class Backpack { public StaticBody3D Body; public Dictionary<string, int> Items; public Dictionary<string, List<float[]>> Durables; public bool Bag; }
     private readonly List<Backpack> _backpacks = new();
 
     private void Die()
@@ -2288,14 +2288,28 @@ public partial class Main : Node3D
         }
     }
 
-    private void PlaceBackpack(Vector3 pos, Dictionary<string, int> items, Dictionary<string, List<float[]>> dur = null)
+    /// <summary>Beutestufe an einer Stelle (R-X3, wie UL): Spielerstufe, Biom und Ort-Stufe.</summary>
+    private int LootStageAt(Vector3 pos, int placeTier) => Progression.LootStage(_xp.Level, _w.Biomes?.At(pos.X, pos.Z) ?? Biome.Buchenwald, placeTier);
+
+    /// <summary>Zombie-Beutel (R-L4, UL zPackReg): 10 % je Kill, in der Blutmondnacht seltener (Master 10c); Inhalt nach Beutestufe.</summary>
+    private void DropZombieBag(int i)
+    {
+        ulong seed = Rng.Mix(_w.SeedHash, (ulong)_kills * 7919UL + 0xBA6);
+        if (!LootData.BagDrops(seed, _sim.BloodMark[i] != 0)) return;
+        var pos = new Vector3(_sim.X[i], _sim.Y[i], _sim.Z[i]);
+        var items = Inventory.RollLoot(seed, "zombie_beutel", LootState.Normal, LootStageAt(pos, 0));
+        if (items.Count > 0) PlaceBackpack(pos, items, null, true);
+    }
+
+    private void PlaceBackpack(Vector3 pos, Dictionary<string, int> items, Dictionary<string, List<float[]>> dur = null, bool bag = false)
     {
         var body = new StaticBody3D { Position = pos + new Vector3(0, 0.25f, 0) };
         body.SetMeta("backpack", _backpacks.Count);
         body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.6f, 0.5f, 0.4f) } });
-        body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.6f, 0.5f, 0.4f), Material = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.18f, 0.08f), EmissionEnabled = true, Emission = new Color(0.25f, 0.05f, 0f) } } });
+        if (bag) body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.4f, 0.3f, 0.3f), Material = new StandardMaterial3D { AlbedoColor = new Color(0.30f, 0.27f, 0.18f) } }, Position = new Vector3(0, -0.1f, 0) });   // Platzhalter Beutel (Modell: Asset-Thread)
+        else body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.6f, 0.5f, 0.4f), Material = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.18f, 0.08f), EmissionEnabled = true, Emission = new Color(0.25f, 0.05f, 0f) } } });
         _worldRoot.AddChild(body);
-        _backpacks.Add(new Backpack { Body = body, Items = items, Durables = dur });
+        _backpacks.Add(new Backpack { Body = body, Items = items, Durables = dur, Bag = bag });
     }
 
     private void TakeBackpack(Node body)
@@ -2303,7 +2317,7 @@ public partial class Main : Node3D
         var bp = _backpacks.Find(b => b.Body == body);
         if (bp == null) return;
         _player.Inv.AddAll(bp.Items.Where(kv => Inventory.Defs.ContainsKey(kv.Key)).ToDictionary(kv => kv.Key, kv => kv.Value), bp.Durables);
-        _hud.Message($"Rucksack aufgenommen. Last jetzt {_player.Inv.Mass:0.0} kg.", _now, 4);
+        _hud.Message($"{(bp.Bag ? "Beutel" : "Rucksack")} aufgenommen. Last jetzt {_player.Inv.Mass:0.0} kg.", _now, 4);
         _backpacks.Remove(bp);
         bp.Body.QueueFree();
     }

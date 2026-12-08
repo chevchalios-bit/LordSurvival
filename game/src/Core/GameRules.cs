@@ -14,7 +14,7 @@ namespace LordSurvival.Core;
 /// und das Spiel verhält sich genau wie vorher (Test R-E1).
 /// Heiße Pfade lesen nur die vorab gerechneten Faktoren unten (keine Wörterbuchsuche je Bild).
 /// </summary>
-public static class GameSettings
+public static class GameRules
 {
     public sealed class Def
     {
@@ -34,11 +34,11 @@ public static class GameSettings
     private static readonly Dictionary<string, float> _values = new();
 
     // Vorab gerechnete Faktoren für heiße Pfade (1 = Standard).
-    public static float ZombieSpeedDay = 1f, ZombieSpeedNight = 1f, LootAmount = 1f, HungerRate = 1f, ThirstRate = 1f, HordePerPlayer = 1f;
+    public static float ZombieSpeedDay = 1f, ZombieSpeedNight = 1f, LootAmount = 1f, HungerRate = 1f, ThirstRate = 1f;
 
     private static Doc Load()
     {
-        var asm = typeof(GameSettings).Assembly;
+        var asm = typeof(GameRules).Assembly;
         string name = asm.GetManifestResourceNames().First(n => n.EndsWith("spieleinstellungen.json", StringComparison.Ordinal));
         using var s = asm.GetManifestResourceStream(name);
         return JsonSerializer.Deserialize<Doc>(s, new JsonSerializerOptions { ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
@@ -100,7 +100,6 @@ public static class GameSettings
         LootAmount = Get("beute_menge") / 100f;
         HungerRate = Get("hunger_faktor") / 100f;
         ThirstRate = Get("durst_faktor") / 100f;
-        HordePerPlayer = Get("hordenzombies_je_spieler") / 100f;
     }
 
     /// <summary>Überträgt geänderte Werte auf Uhr und Blutmond (Standardwerte lassen alles, wie es ist).</summary>

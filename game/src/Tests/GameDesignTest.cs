@@ -32,8 +32,10 @@ public static class GameDesignTest
         Try("Regel R-S1: Lauftempo Ducken < Gehen < Sprint, Ducken 1,3 m/s", () => (Player.CrouchSpeed == 1.3f && Player.CrouchSpeed < Player.WalkSpeed && Player.WalkSpeed < Player.SprintSpeed, $"Ducken {Player.CrouchSpeed} · Gehen {Player.WalkSpeed} · Sprint {Player.SprintSpeed} m/s"));
         Try("Regel R-W1/R-W3: Patronen findbar, Makarov selten, Händler, Munitionskette nach Undead Legacy", WeaponSources);
         Try("Regel R-W2: Makarov aus Teilen am Ballistiktisch, Teile findbar und handelbar, Montage ohne Handelsgewinn", WeaponPartsRule);
-        Try("Regel R-L2: Beutedatei vollständig, gültig und reproduzierbar", LootDataValid);
+        Try("Regel R-L2: Beutedatei nach UL-Aufbau vollständig, gültig und reproduzierbar", LootDataValid);
         Try("Regel R-L3: Gebäudezustand ändert die Beute (gut erhalten > zerstört > völlig zerstört)", LootStates);
+        Try("Regel R-L4: Kistenarten und Zombie-Beutel wie Undead Legacy", LootKindsRule);
+        Try("Regel R-L5: Tier und Qualität nach Beutestufe wie Undead Legacy", LootStageRule2);
         Try("Regel R-E1: Einstellungsliste gültig (Schlüssel eindeutig, Standard im Bereich)", SettingsValid);
         Try("Regel R-E1: Standardwerte ändern nichts am bisherigen Spiel", SettingsDefaultsIdentity);
         Try("Regel R-E1: geänderte Einstellungen wirken (Beute, Hunger, Durst, Zombietempo, Uhr, Blutmond)", SettingsTakeEffect);
@@ -56,12 +58,12 @@ public static class GameDesignTest
     {
         try
         {
-            GameSettings.ResetAll();
+            GameRules.ResetAll();
             var q = Enumerable.Range(1, 6).Select(Progression.QuestXp).ToArray();
             bool rising = q.Zip(q.Skip(1), (x, y) => y > x).All(v => v);
             int k = Progression.KillXp(false);
-            GameSettings.Set("erfahrung_faktor", 200); int k2 = Progression.KillXp(false);
-            GameSettings.ResetAll();
+            GameRules.Set("erfahrung_faktor", 200); int k2 = Progression.KillXp(false);
+            GameRules.ResetAll();
             var p = new PlayerXp(); p.Add(30000);
             var o = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
             var back = System.Text.Json.JsonSerializer.Deserialize<PlayerXp>(System.Text.Json.JsonSerializer.Serialize(p, o), o);
@@ -69,7 +71,7 @@ public static class GameDesignTest
             bool ok = k == 500 && k2 == 1000 && rising && q[0] == 1000 && save;
             return (ok, $"Zombie {k} (200 %: {k2}), Aufträge {string.Join("/", q)}, Spielstand Stufe {back.Level} Rest {back.Xp} ok={save}");
         }
-        finally { GameSettings.ResetAll(); }
+        finally { GameRules.ResetAll(); }
     }
 
     private static (bool, string) LootStageRule()
@@ -164,22 +166,69 @@ public static class GameDesignTest
 
     private static (bool, string) LootDataValid()
     {
-        // Seit 8.12. weicht die Datei bewusst von der alten Code-Fassung ab (Waffen, R-W1); der Umzugsnachweis (0 Abweichungen auf 8.500 Kisten) steht in PR #27.
-        var bad = new List<string>();
-        foreach (var table in Inventory.LootTables)
-            if (!LootData.D.Tables.ContainsKey(table)) bad.Add("fehlt " + table);
-        foreach (var (name, t) in LootData.D.Tables)
-            foreach (var e in t.Entries)
-                if (e.W <= 0 || e.Min < 1 || e.Max < e.Min || !Inventory.Defs.ContainsKey(e.Id)) bad.Add($"{name}:{e.Id}");
+        // Aufbau wie UL (8.12., M4-10): Raum → Kistenart → Teile mit Vorlage → Beutegruppen (verschachtelt) → Gegenstand.
+        var bad = new List<string>(); var D = LootData.D;
+        foreach (var table in Inventory.LootTables.Append("zombie_beutel").Append("polizei").Append("waffenschrank"))
+            if (!D.Tables.ContainsKey(table)) bad.Add("fehlt " + table);
+        foreach (var (name, t) in D.Tables)
+        {
+            if (t.Kinds.Count == 0) bad.Add($"{name}: keine Kistenart");
+            foreach (var (k, w) in t.Kinds) if (w <= 0 || !D.Kinds.ContainsKey(k)) bad.Add($"{name}:{k}");
+        }
+        foreach (var (name, k) in D.Kinds)
+        {
+            if (string.IsNullOrEmpty(k.Name) || string.IsNullOrEmpty(k.Ul)) bad.Add($"{name}: Name/UL-Entsprechung fehlt");
+            foreach (var (g, c) in k.Parts) if (!D.LootGroups.ContainsKey(g) || float.IsNaN(c) || c <= 0 || c > 1) bad.Add($"{name}:{g} ({c})");
+        }
+        foreach (var (name, g) in D.LootGroups)
+            foreach (var e in g.Entries)
+                if (e.W <= 0 || e.Min < 1 || e.Max < e.Min || (e.Id == null) == (e.Group == null) || e.Id != null && !Inventory.Defs.ContainsKey(e.Id) || e.Group != null && !D.LootGroups.ContainsKey(e.Group) || e.Tier < 0 || e.Tier > 6)
+                    bad.Add($"{name}:{e.Id ?? e.Group}");
+        var used = D.Kinds.Values.SelectMany(k => k.Parts.Select(p => p.group)).Concat(D.LootGroups.Values.SelectMany(g => g.Entries.Where(e => e.Group != null).Select(e => e.Group))).ToHashSet();
+        foreach (var g in D.LootGroups.Keys) if (!used.Contains(g)) bad.Add("unbenutzt " + g);
         int diff = 0, n = 0;
         foreach (var table in Inventory.LootTables)
             for (ulong s = 1; s <= 300; s++)
             {
                 ulong seed = Rng.Mix(s, (ulong)table.Length); n++;
-                var a = Inventory.RollLoot(seed, table); var b = Inventory.RollLoot(seed, table);
+                var a = Inventory.RollLoot(seed, table, LootState.Normal, 25); var b = Inventory.RollLoot(seed, table, LootState.Normal, 25);
                 if (a.Count != b.Count || a.Any(kv => b.GetValueOrDefault(kv.Key) != kv.Value)) diff++;
             }
-        return (bad.Count == 0 && diff == 0, bad.Count == 0 ? $"{LootData.D.Tables.Count} Tabellen gültig, {n} Kisten doppelt gewürfelt, {diff} abweichend" : string.Join(", ", bad.Take(8)));
+        return (bad.Count == 0 && diff == 0, bad.Count == 0 ? $"{D.Tables.Count} Räume, {D.Kinds.Count} Kistenarten, {D.LootGroups.Count} Beutegruppen gültig; {n} Kisten doppelt gewürfelt, {diff} abweichend" : string.Join(", ", bad.Take(8)));
+    }
+
+    private static (bool, string) LootKindsRule()
+    {
+        // R-L4: Kistenarten wie UL. Küchenschrank vor allem Vorrat, Arzneischrank immer Arznei, Mülltonne immer etwas, Waffentresor immer eine Waffe;
+        // Zombie-Beutel 10 % je Kill, Blutmond seltener, immer Munition.
+        static float Share(string kindTable, Func<Dictionary<string, int>, bool> f, int n = 2000)
+        { int k = 0; for (ulong s = 1; s <= (ulong)n; s++) if (f(LootData.Roll(Rng.Mix(s, 0x51), kindTable, LootState.Normal, 10))) k++; return 100f * k / n; }
+        float med = Share("bunker_kranken", l => l.ContainsKey("verband") || l.ContainsKey("schiene") || l.ContainsKey("antibiotika"));
+        float safe = Share("waffenschrank", l => l.ContainsKey("makarov_pm"));
+        float bagAmmo = Share("zombie_beutel", l => l.ContainsKey("munition_9x18"));
+        int drops = 0, dropsBm = 0; for (ulong s = 0; s < 20000; s++) { if (LootData.BagDrops(s * 31 + 1, false)) drops++; if (LootData.BagDrops(s * 31 + 1, true)) dropsBm++; }
+        float pd = drops / 200f, pbm = dropsBm / 200f;
+        var kinds = new Dictionary<string, int>(); for (ulong s = 1; s <= 3000; s++) { var k = LootData.KindOf(s * 977, "kueche"); kinds[k] = kinds.GetValueOrDefault(k) + 1; }
+        bool kitchen = kinds.Keys.OrderBy(x => x).SequenceEqual(new[] { "kuechenschrank", "kuehlschrank" }) && kinds["kuechenschrank"] > kinds["kuehlschrank"];
+        bool q1 = Enumerable.Range(1, 300).All(s => LootData.Quality((ulong)s * 13, "waffenschrank", 1) >= 2);
+        bool ok = med == 100f && safe == 100f && bagAmmo == 100f && pd is > 9f and < 11f && pbm < pd && kitchen && q1;
+        return (ok, $"Arzneischrank mit Arznei {med:0} %, Waffentresor mit Waffe {safe:0} % (Qualität +1: {q1}), Zombie-Beutel {pd:0.0} % (Blutmond {pbm:0.0} %) mit Munition {bagAmmo:0} %, Küche {string.Join("/", kinds.Select(kv => kv.Key + " " + kv.Value))}");
+    }
+
+    private static (bool, string) LootStageRule2()
+    {
+        // R-L5: Tier-Kurven und Qualität nach Beutestufe wie UL
+        bool tiers = LootData.TierFactor(1, 0) == 0.1f && MathF.Abs(LootData.TierFactor(1, 20) - 1f) < 1e-4f && LootData.TierFactor(1, 70) == 0.05f
+            && LootData.TierFactor(2, 5) == 0f && LootData.TierFactor(2, 10) > 0f && LootData.TierFactor(3, 40) == 0f && LootData.TierFactor(0, 0) == 1f;
+        static float AvgQ(int ls) { float sum = 0; for (ulong s = 1; s <= 2000; s++) sum += LootData.Quality(s * 7 + 3, "werkstatt", ls); return sum / 2000f; }
+        static int MinQ(int ls) { int m = 6; for (ulong s = 1; s <= 2000; s++) m = Math.Min(m, LootData.Quality(s * 7 + 3, "werkstatt", ls)); return m; }
+        static int MaxQ(int ls) { int m = 1; for (ulong s = 1; s <= 2000; s++) m = Math.Max(m, LootData.Quality(s * 7 + 3, "werkstatt", ls)); return m; }
+        float a1 = AvgQ(1), a30 = AvgQ(30), a150 = AvgQ(150);
+        bool qual = MaxQ(1) <= 2 && a1 < a30 && a30 < a150 && MinQ(150) >= 3 && MaxQ(150) == 6;
+        static int Count(string id, int ls) { int n = 0; for (ulong s = 1; s <= 3000; s++) n += LootData.Roll(Rng.Mix(s, 9), "bunker_technik", LootState.Normal, ls).GetValueOrDefault(id); return n; }
+        int h1 = Count("vorschlaghammer", 1), h20 = Count("vorschlaghammer", 20);
+        bool ok = tiers && qual && h20 > 3 * h1;
+        return (ok, $"Tier-Kurven ok={tiers}; Qualität Ø Beutestufe 1/30/150: {a1:0.00}/{a30:0.00}/{a150:0.00} (höchstens {MaxQ(1)} bei 1, mindestens {MinQ(150)} bei 150); Vorschlaghammer (Tier 1) Beutestufe 1: {h1}, 20: {h20}");
     }
 
     private static float LootValue(string table, LootState st)
@@ -246,16 +295,16 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "hordenzombies_je_spieler" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor" };
 
     private static (bool, string) SettingsValid()
     {
-        var all = GameSettings.D.Settings; var bad = new List<string>();
+        var all = GameRules.D.Settings; var bad = new List<string>();
         foreach (var g in all.GroupBy(d => d.Key).Where(g => g.Count() > 1)) bad.Add("doppelt " + g.Key);
         foreach (var d in all)
         {
             if (string.IsNullOrEmpty(d.Name) || string.IsNullOrEmpty(d.Category)) bad.Add("ohne Name/Kategorie " + d.Key);
-            float v = GameSettings.DefaultOf(d);
+            float v = GameRules.DefaultOf(d);
             if (d.Range is { Length: 2 } && (v < d.Range[0] || v > d.Range[1] || d.Range[0] >= d.Range[1])) bad.Add($"{d.Key} {v} außerhalb {d.Range[0]}–{d.Range[1]}");
             if (d.Type == "auswahl" && (d.Options == null || d.Options.Length < 2)) bad.Add("Auswahl ohne Optionen " + d.Key);
         }
@@ -266,15 +315,15 @@ public static class GameDesignTest
 
     private static (bool, string) SettingsDefaultsIdentity()
     {
-        GameSettings.ResetAll();
+        GameRules.ResetAll();
         var bm = new BloodMoonSettings(); var clock = new WorldClock();
-        GameSettings.Apply(clock, bm);
+        GameRules.Apply(clock, bm);
         var bad = new List<string>();
-        void Eq(string k, float code) { if (GameSettings.Get(k) != code) bad.Add($"{k} {GameSettings.Get(k)}≠{code}"); }
+        void Eq(string k, float code) { if (GameRules.Get(k) != code) bad.Add($"{k} {GameRules.Get(k)}≠{code}"); }
         Eq("tageslaenge", (float)clock.RealMinutesPerDay); Eq("blutmond_intervall", bm.Interval); Eq("blutmond_fenster", bm.Window);
         Eq("blutmond_warnung", bm.WarnHour); Eq("blutmond_gegner_max", bm.AliveMax);
         Eq("tageslaenge", 60f); Eq("blutmond_intervall", 7); Eq("blutmond_gegner_max", 150);
-        if (GameSettings.ZombieSpeedDay != 1f || GameSettings.ZombieSpeedNight != 1f || GameSettings.LootAmount != 1f || GameSettings.HordePerPlayer != 1f || GameSettings.HungerRate != 1f || GameSettings.ThirstRate != 1f) bad.Add("Faktor ≠ 1");
+        if (GameRules.ZombieSpeedDay != 1f || GameRules.ZombieSpeedNight != 1f || GameRules.LootAmount != 1f || GameRules.HungerRate != 1f || GameRules.ThirstRate != 1f) bad.Add("Faktor ≠ 1");
         return (bad.Count == 0, bad.Count == 0 ? "Uhr 60 min/Tag, Blutmond alle 7±1 Tage ab 18 Uhr Warnung, 150 Gegner, alle Faktoren 100 %" : string.Join("; ", bad));
     }
 
@@ -284,28 +333,25 @@ public static class GameDesignTest
     {
         try
         {
-            GameSettings.ResetAll();
+            GameRules.ResetAll();
             int baseLoot = LootSum(3000);
-            GameSettings.Set("beute_menge", 200); int dbl = LootSum(3000);
+            GameRules.Set("beute_menge", 200); int dbl = LootSum(3000);
             float lootRatio = dbl / (float)baseLoot;
-            GameSettings.Set("hunger_faktor", 0); GameSettings.Set("durst_faktor", 200);
+            GameRules.Set("hunger_faktor", 0); GameRules.Set("durst_faktor", 200);
             var sv = new Survival(); float f0 = sv.Food, w0 = sv.Water; sv.Tick(1f, false, 60);
-            var sv1 = new Survival(); GameSettings.Set("durst_faktor", 100); sv1.Tick(1f, false, 60);
+            var sv1 = new Survival(); GameRules.Set("durst_faktor", 100); sv1.Tick(1f, false, 60);
             bool hungerOk = sv.Food == f0 && MathF.Abs((w0 - sv.Water) - 2f * (w0 - sv1.Water)) < 1e-3f;
-            GameSettings.Set("zombie_tempo_nacht", 150);
-            bool zOk = GameSettings.ZombieSpeedNight == 1.5f && GameSettings.ZombieSpeedDay == 1f;
-            int h0 = BloodMoon.MaxAlive(40, 1); GameSettings.Set("hordenzombies_je_spieler", 200); int h2 = BloodMoon.MaxAlive(40, 1), hCap = BloodMoon.MaxAlive(40, 8);
-            bool hOk = h2 == Math.Min(BloodMoon.S.AliveMax, 2 * h0) && hCap == BloodMoon.S.AliveMax && BloodMoon.Pp(BloodMoon.EndlessNum) == BloodMoon.EndlessNum;
-            zOk &= hOk;
-            float clamped = GameSettings.Set("tageslaenge", 1000);
-            GameSettings.Set("blutmond_intervall", 14); GameSettings.Set("blutmond_gegner_max", 64);
-            var clock = new WorldClock(); var bm = new BloodMoonSettings(); GameSettings.Apply(clock, bm);
+            GameRules.Set("zombie_tempo_nacht", 150);
+            bool zOk = GameRules.ZombieSpeedNight == 1.5f && GameRules.ZombieSpeedDay == 1f;
+            float clamped = GameRules.Set("tageslaenge", 1000);
+            GameRules.Set("blutmond_intervall", 14); GameRules.Set("blutmond_gegner_max", 64);
+            var clock = new WorldClock(); var bm = new BloodMoonSettings(); GameRules.Apply(clock, bm);
             bool applyOk = clamped == 240f && clock.RealMinutesPerDay == 240 && bm.Interval == 14 && bm.AliveMax == 64 && bm.Window == 1;
-            bool saveOk = GameSettings.SaveUser().Contains("blutmond_intervall") && !GameSettings.SaveUser().Contains("blutmond_fenster");
-            GameSettings.ResetAll(); bool loadOk = GameSettings.LoadUser("{\"beute_menge\": 50, \"gibt_es_nicht\": 3}") == null && GameSettings.LootAmount == 0.5f;
+            bool saveOk = GameRules.SaveUser().Contains("blutmond_intervall") && !GameRules.SaveUser().Contains("blutmond_fenster");
+            GameRules.ResetAll(); bool loadOk = GameRules.LoadUser("{\"beute_menge\": 50, \"gibt_es_nicht\": 3}") == null && GameRules.LootAmount == 0.5f;
             bool ok = lootRatio > 1.8f && lootRatio < 2.2f && hungerOk && zOk && applyOk && saveOk && loadOk;
-            return (ok, $"Beute ×{lootRatio:0.00} bei 200 %, Hunger 0 % ok={hungerOk}, Durst 200 % doppelt, Zombies nachts 150 % und Horde je Spieler 200 % ({h0}→{h2}, 8 Spieler gedeckelt {hCap}) ok={zOk}, Tageslänge 1000→{clamped}, Uhr/Blutmond übernommen={applyOk}, Datei nur Geändertes={saveOk}, Laden={loadOk}");
+            return (ok, $"Beute ×{lootRatio:0.00} bei 200 %, Hunger 0 % ok={hungerOk}, Durst 200 % doppelt, Zombies nachts 150 % ok={zOk}, Tageslänge 1000→{clamped}, Uhr/Blutmond übernommen={applyOk}, Datei nur Geändertes={saveOk}, Laden={loadOk}");
         }
-        finally { GameSettings.ResetAll(); }
+        finally { GameRules.ResetAll(); }
     }
 }

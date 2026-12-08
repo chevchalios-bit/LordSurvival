@@ -62,7 +62,7 @@ public static class Progression
     }
 
     /// <summary>Erfahrung einer Quelle mit Einstellung „erfahrung_faktor“ (R-E1).</summary>
-    public static int Scaled(int xp) => (int)MathF.Round(xp * GameSettings.Get("erfahrung_faktor") / 100f);
+    public static int Scaled(int xp) => (int)MathF.Round(xp * GameRules.Get("erfahrung_faktor") / 100f);
     public static int KillXp(bool bloodMoon) => Scaled(bloodMoon ? D.Xp.ZombieBloodMoon : D.Xp.Zombie);
     public static int QuestXp(int tier) { var a = D.Xp.QuestByTier; return Scaled(a[Math.Clamp(tier, 1, a.Length) - 1]); }
 

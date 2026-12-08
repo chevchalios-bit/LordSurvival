@@ -195,5 +195,5 @@ public sealed class Inventory
         "bunker_labor", "bunker_archiv", "bunker_geheim", "bunker_sicherung", "kueche", "schlafzimmer", "lager", "werkstatt" };
 
     /// <summary>Beute einer Kiste aus game/data/beute.json (R-L1–R-L3); Zustand des Gebäudes ändert Würfe und Gewichte.</summary>
-    public static Dictionary<string, int> RollLoot(ulong seed, string table, LootState state = LootState.Normal) => LootData.Roll(seed, table, state);
+    public static Dictionary<string, int> RollLoot(ulong seed, string table, LootState state = LootState.Normal, int lootStage = 1) => LootData.Roll(seed, table, state, lootStage);
 }

@@ -188,16 +188,14 @@ public static class BloodMoon
     public static int Budget(int gl, int players = 1)
     {
         int b = 0;
-        foreach (var w in StageFor(gl).Waves) b += w.Endless ? Pp(w.MaxAlive) * Math.Max(1, players) : Pp(w.Num) * Math.Max(1, players);
+        foreach (var w in StageFor(gl).Waves) b += w.Endless ? w.MaxAlive * Math.Max(1, players) : w.Num * Math.Max(1, players);
         return b;
     }
-    /// <summary>Hordenzombies je Spieler (Einstellung R-E1, 7DtD „Blood Moon Count“): Anzahl × Faktor, mindestens 1; Endloswellen bleiben endlos. Deckel bleibt AliveMax.</summary>
-    public static int Pp(int n) { float f = LordSurvival.Core.GameSettings.HordePerPlayer; return f == 1f || n >= EndlessNum ? n : Math.Max(1, (int)MathF.Round(n * f)); }
     /// <summary>Höchstens gleichzeitig aktive Hordenzombies (10c/10g: Blutmond getrennt budgetiert, Weltobergrenze AliveMax).</summary>
     public static int MaxAlive(int gl, int players = 1)
     {
         int m = 0;
-        foreach (var w in StageFor(gl).Waves) m = Math.Max(m, Pp(w.MaxAlive));
+        foreach (var w in StageFor(gl).Waves) m = Math.Max(m, w.MaxAlive);
         return Math.Min(S.AliveMax, m * Math.Max(1, players));
     }
     public static int WaveSize(int gl) => MaxAlive(gl);
@@ -272,8 +270,8 @@ public static class BloodMoon
         if (s.Wave > waves.Length) return Event.None;            // alle Wellen erledigt: Ruhe bis zum Morgen
         if (s.PauseLeft > 0) { s.PauseLeft -= dtSec; if (s.PauseLeft > 0) return Event.None; s.WaveStart = gameMinutes; }
         var w = waves[s.Wave - 1];
-        int cap = Math.Min(S.AliveMax, Pp(w.MaxAlive) * s.Players);
-        bool allOut = !w.Endless && s.WaveSpawned >= Pp(w.Num) * s.Players;
+        int cap = Math.Min(S.AliveMax, w.MaxAlive * s.Players);
+        bool allOut = !w.Endless && s.WaveSpawned >= w.Num * s.Players;
         bool timeUp = gameMinutes - s.WaveStart >= w.Hours * 60.0;
         if ((allOut && alive <= (int)(cap * S.WaveNextFraction)) || timeUp)
         {
@@ -291,8 +289,8 @@ public static class BloodMoon
         var waves = StageFor(s.GroupLevel).Waves;
         if (s.Wave < 1 || s.Wave > waves.Length || s.PauseLeft > 0) return 0;
         var w = waves[s.Wave - 1];
-        int cap = Math.Min(S.AliveMax, Pp(w.MaxAlive) * s.Players);
-        int left = w.Endless ? int.MaxValue : Pp(w.Num) * s.Players - s.WaveSpawned;
+        int cap = Math.Min(S.AliveMax, w.MaxAlive * s.Players);
+        int left = w.Endless ? int.MaxValue : w.Num * s.Players - s.WaveSpawned;
         return Math.Max(0, Math.Min(cap - alive, left));
     }
 
