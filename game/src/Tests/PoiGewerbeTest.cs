@@ -143,6 +143,8 @@ public static partial class TestRunner
                         if (!p.Deko.Any(d => d.set == "busch_sockel")) problems.Add($"{id}: S8 kein Busch am Sockel");
                         if (b.State != PoiState.Ruine && !p.Props.Any(t => t.name == "Regal umgekippt")) problems.Add($"{id}: S10 kein umgekipptes Regal");
                         if (!p.Litter.Any(t => t.name == "Putzschaden")) problems.Add($"{id}: S10 kein Putzschaden");
+                        if (!p.Props.Concat(p.Litter).Any(t => t.name.StartsWith("Lampe"))) problems.Add($"{id}: S17 keine Lampe");
+                        if (!p.Litter.Any(t => t.name is "Teppich" or "Fliesen" or "Fußmatte")) problems.Add($"{id}: S16 kein Bodenbelag");
                     }
                     // nichts schwebt: jeder Gegenstand über 0,3 m hat einen Block unter oder neben sich (Regal, Tresen, Wand, Säule …)
                     foreach (var (pc, psz, pname, _) in p.Props)

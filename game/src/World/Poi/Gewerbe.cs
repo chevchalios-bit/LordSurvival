@@ -741,6 +741,12 @@ internal static class Gewerbe
             for (int z = z0; z <= z1; z++)
                 for (int y = y0; y <= y1; y++)
                     if (p.Cells.ContainsKey((x, y, z))) return true;
+        // hängt an der Decke (Lampe, Kabel): Oberkante berührt eine Zelle darüber
+        int yt = (int)MathF.Floor(c.Y + sz.Y / 2 + 0.05f);
+        if (c.Y + sz.Y / 2 + 0.05f - yt < 0.1f)
+            for (int x = x0 + 1; x <= x1 - 1; x++)
+                for (int z = z0 + 1; z <= z1 - 1; z++)
+                    if (p.Cells.ContainsKey((x, yt, z))) return true;
         return false;
     }
 
@@ -769,6 +775,67 @@ internal static class Gewerbe
         Toppled(g);
         PlasterDamage(g);
         TiltSign(g);
+        Dress(g);
+    }
+
+    /// <summary>S15–S17 innen (Lord-Bilder 8.12.: Dielen, Teppiche, Ziegel und Vertäfelung, Lampen): je Raum Hängelampen (zerstört teils am Boden),
+    /// Fliesen in Küche und WC, Läufer/Teppich in Verkaufs- und Gastraum, Holzvertäfelung unten an Putzwänden (zweiter Wandbelag).</summary>
+    static void Dress(Bau g)
+    {
+        var b = g.B; var lr = Seeded(b, 0xD7E5);
+        float ceil = g.Top;   // Unterkante der Decke
+        for (int k = 0; k < b.RoomCount; k++)
+        {
+            var rr = b.RoomRect(k).Grow(-0.35f);
+            if (rr.Size.X < 1f || rr.Size.Y < 1f) continue;
+            var kind = k < b.RoomKinds.Length ? b.RoomKinds[k] : RoomKind.Laden;
+            // Lampen im Raster ~5 m
+            int nx = Math.Max(1, (int)MathF.Round(rr.Size.X / 5f)), nz = Math.Max(1, (int)MathF.Round(rr.Size.Y / 5f));
+            for (int i = 0; i < nx; i++)
+                for (int j = 0; j < nz; j++)
+                {
+                    var at = rr.Position + new Vector2(rr.Size.X * (i + 0.5f) / nx, rr.Size.Y * (j + 0.5f) / nz);
+                    if (!g.Intakt && lr.Chance(0.35))
+                    {
+                        g.P.Litter.Add((new Vector3(at.X + lr.Range(-0.5f, 0.5f), g.Yg + 0.12f, at.Y + lr.Range(-0.5f, 0.5f)), new Vector3(0.45f, 0.24f, 0.45f), "Lampe am Boden", Mat.Steel));
+                        continue;
+                    }
+                    if (g.P.Cells.ContainsKey(((int)MathF.Floor(at.X), g.Top - 1, (int)MathF.Floor(at.Y)))) continue;
+                    float hang = kind is RoomKind.Halle or RoomKind.Werkstatt ? 1.2f : 0.6f;
+                    g.P.Props.Add((new Vector3(at.X, ceil - hang / 2, at.Y), new Vector3(0.03f, hang, 0.03f), "Lampe", Mat.Steel));
+                    g.P.Props.Add((new Vector3(at.X, ceil - hang - 0.1f, at.Y), kind is RoomKind.Halle or RoomKind.Werkstatt ? new Vector3(1.2f, 0.12f, 0.25f) : new Vector3(0.45f, 0.22f, 0.45f), "Lampe", Mat.Steel));
+                    g.P.Props.Add((new Vector3(at.X, ceil - hang - 0.22f, at.Y), new Vector3(0.3f, 0.03f, 0.3f), "Lampe", Mat.Glass));
+                }
+            // Boden: Fliesen in Küche und WC (Raststätte: Lager = WC), sonst Läufer/Teppich in Verkaufs- und Gasträumen
+            if (kind == RoomKind.Kueche || kind == RoomKind.Lager && b.Kind == BuildingKind.RestStop)
+                g.P.Litter.Add((new Vector3(rr.GetCenter().X, g.Yg + 0.006f, rr.GetCenter().Y), new Vector3(rr.Size.X + 0.6f, 0.012f, rr.Size.Y + 0.6f), "Fliesen", Mat.Plaster));
+            else if (kind is RoomKind.Laden or RoomKind.Gastraum && b.Kind != BuildingKind.Supermarket)
+            {
+                var rug = new Vector2(MathF.Min(3f, rr.Size.X * 0.6f), MathF.Min(2f, rr.Size.Y * 0.6f));
+                var at = rr.GetCenter() + new Vector2(lr.Range(-0.5f, 0.5f), lr.Range(-0.5f, 0.5f));
+                g.P.Litter.Add((new Vector3(at.X, g.Yg + 0.008f, at.Y), new Vector3(rug.X, 0.015f, rug.Y), "Teppich", Mat.Carpet));
+            }
+        }
+        // Eingangsmatte innen hinter jeder Tür
+        foreach (var o in b.Openings.Where(o => o.Door))
+            g.P.Litter.Add((new Vector3(o.Inside.X, g.Yg + 0.008f, o.Inside.Y), MathF.Abs(o.Out.Y) > 0.5f ? new Vector3(1.0f, 0.015f, 0.6f) : new Vector3(0.6f, 0.015f, 1.0f), "Fußmatte", Mat.Carpet));
+        // zweiter Wandbelag: Holzvertäfelung 1,0 m hoch an Putz-/Betonwänden innen (nicht in Halle/Lager/Werkstatt)
+        if (g.Wall is BMat.Ziegel || b.Kind is BuildingKind.Supermarket or BuildingKind.Workshop) return;
+        for (int side = 0; side < 4; side++)
+        {
+            var o = OutV(side);
+            int u0 = Lo(g, side) + 1, u1 = Hi(g, side) - 1;
+            for (int u = u0; u <= u1; u++)
+            {
+                var c = WallCell(g, side, u);
+                var inner = new Vector2(c.x + 0.5f, c.z + 0.5f) - o;
+                if (b.RoomCount > 0 && RoomAt(g, (int)MathF.Floor(inner.X), (int)MathF.Floor(inner.Y)) is int ri && ri < b.RoomKinds.Length && b.RoomKinds[ri] is RoomKind.Lager or RoomKind.Kueche) continue;
+                if (Get(g, side, u) is Op.Tuer or Op.Tor) continue;
+                var at = new Vector2(c.x + 0.5f, c.z + 0.5f) - o * 0.14f;
+                var sz = AlongX(side) ? new Vector3(1.0f, 0.95f, 0.02f) : new Vector3(0.02f, 0.95f, 1.0f);
+                g.P.Litter.Add((new Vector3(at.X, g.Yg + 0.5f, at.Y), sz, "Vertäfelung", Mat.Wood));
+            }
+        }
     }
 
     /// <summary>S11/S1: Lieferanteneingang – 2–3 Mülltonnen (ab zerstört eine umgekippt), Müllsäcke, Palettenstapel, Kartons, neben der Hintertür.</summary>
