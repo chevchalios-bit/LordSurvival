@@ -22,7 +22,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - GESPERRT: Kisten-/Rucksackfenster (PC-Release 9–14 ms CPU, P1 R); R4d Treppen nach Nachtrag R (POI-Designer, 5ba44a47 in Arbeit, 4 Steilkanten-Häuser); POI-Bauer 2 R1/R2 (S12 steril, Parkplatz); TA-innen-musterhaus (Tapete/Efeu/Flecken); Möbel bett_einzel/nachttisch (Maßstab).
 - Wartet: POI-Bauer 3 R2/#57, #59 Wanduhr, Deko Probe 2 (Fab-Lizenz, Bild-QS), Möbel 3c (Bau/Welt R58 Nachweise), Walddach 2b00231f (Bilder), Stadtbild R3, Ruckler tag1 (Bisect), PC-Messläufe ohne Fremdlast.
 - Neue Regeln heute abend: Nachtrag P + Liste S1–S18 (nicht steril, Innenräume, keine Kopie), Q (Griffe nur vorläufig), R (Treppen bis Boden, nicht abstehend; Schrittmaß nur P2). Rauchtest Pflicht bei Welt/POI.
-- Discord: zuletzt Nr. 366, nächste 367.
+- Discord: zuletzt Nr. 367, nächste 368.
 
 ## Verlauf ab 8.12. 21:00 Berlin (davor: docs/archiv/QS_PRUEFBERICHT_8-12-2000_bis_2100.md, docs/archiv/QS_PRUEFBERICHT_8-12-1900_bis_2000.md, docs/archiv/QS_PRUEFBERICHT_8-12-1740_bis_1900.md, docs/archiv/QS_PRUEFBERICHT_8-12-1500_bis_1740.md, docs/archiv/QS_PRUEFBERICHT_8-12-1000_bis_1500.md)
 
@@ -66,3 +66,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 22:00 Berlin: Discord Schrank/Hängeleuchte 365–366 gesendet. Nächste Nr. 367.
 - 8.12. 22:10 Berlin: tischlampe_buero (Ersatz) Maßstab FREI (0,49×0,57×0,18). Stil Ober-QS: als Schreibtisch-/Wohnzimmerlampe ok, im Schlafzimmer auf Nachttisch P2 (Nachtrag P authentisch). Wartet Bild-QS + Bau/Welt.
 - 8.12. 22:10 Berlin: **ENDFREIGABE Ober-QS tischlampe_buero** (Maßstab/Bild/Bau-Welt R58f frei, Fab-Standard). Stil: Schreibtisch/Wohn-/Arbeitszimmer, Nachttisch Schlafzimmer = P2. Musterhaus 3c komplett (6/6). Discord 367.
+- 8.12. 22:10 Berlin: Discord Bürolampe 367 gesendet. Nächste Nr. 368.
