@@ -79,3 +79,4 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 - PR #29 Messstrecke bf50bbb9: Ober-QS frei, Auflage LP-9-Text (AliveMax 150), Endfreigabe nach Code-QS.
 - 08:42 Berlin: ENDFREIGABE 79476d47 (nur Versionsanzeige M2-0.42.0-cp). G6 nicht erfüllt: L8-Ersatz 150 erreicht, aber Max 19,7 ms > 6,94 (echtes Minimum) und volle L8-Szene fehlt. PR #29 neuer Kopf 134d5968 (LP-9-Text ok; neue Messkamera rückwärts → Code-QS).
 - 08:43 Berlin: ENDFREIGABE PR #34 bei 8e6640bd (Code-QS FREI 153/153; P2 Testtoleranz Hindernis +20 → 0).
+- 08:44 Berlin: main c3b16f19 (79476d47) und 041d5cd0 (8e6640bd) per merge-tree geprüft, ok.
