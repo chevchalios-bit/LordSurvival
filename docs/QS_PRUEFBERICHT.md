@@ -80,3 +80,8 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 - 08:42 Berlin: ENDFREIGABE 79476d47 (nur Versionsanzeige M2-0.42.0-cp). G6 nicht erfüllt: L8-Ersatz 150 erreicht, aber Max 19,7 ms > 6,94 (echtes Minimum) und volle L8-Szene fehlt. PR #29 neuer Kopf 134d5968 (LP-9-Text ok; neue Messkamera rückwärts → Code-QS).
 - 08:43 Berlin: ENDFREIGABE PR #34 bei 8e6640bd (Code-QS FREI 153/153; P2 Testtoleranz Hindernis +20 → 0).
 - 08:44 Berlin: main c3b16f19 (79476d47) und 041d5cd0 (8e6640bd) per merge-tree geprüft, ok.
+
+### 8.12. 09:00 Berlin – PR #8 e4bac27c (Makarov + Nahkampf, Grundgerüst-Abnahme): GESPERRT
+- Suite 163/163, main 0.42 eingemischt, M-Maße ±5 % ok, P (80 µs, 0 B) ok.
+- P1 Makarov Ich-Sicht (2_zielen_ego): Hände verformt/flach mit Spitzen und Strichen an den Handgelenken, Arme kommen waagrecht von den Bildrändern (T-Haltung), Griff nicht umschlossen. 1_huefte_ego: beide Hände offen links/rechts der Waffe (Klatschhaltung), keine Schusshand um den Griff, Zeigefinger am Abzug in der Ich-Sicht nicht erkennbar. Seite (2_zielen_innen): Schusshand sitzt zu tief, oberer Griff frei; Zackennaht am Handgelenk.
+- Nahkampf: eigene P1 des Lieferanten (Axt Ausholen/Durchziehen), Zackennaht offen, Leistung Nahkampf fehlt.
