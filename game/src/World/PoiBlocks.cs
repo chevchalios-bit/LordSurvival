@@ -47,6 +47,13 @@ public static partial class PoiBlocks
     }
 
     /// <summary>Bauteilgruppe (für Zustände und Prüfungen).</summary>
+    /// <summary>Eine Außenseite für das Fassaden-LOD: Seite 0 −z, 1 +x, 2 +z, 3 −x (Weltachsen); Fensterachsen im Abstand Achse m ab Versatz m
+    /// (gezählt ab der Weltzelle 0 entlang der Seite), Brüstung und Sturz über dem Fußboden jedes Geschosses, Geschosshöhe, Anzahl Geschosse.</summary>
+    public struct Fassade
+    {
+        public int Seite; public BMat Mat; public float Achse, Versatz, Bruestung, Sturz, GeschossHoehe; public int Geschosse;
+    }
+
     public enum Part : byte { Fundament, Wand, Ecke, Fensterbank, Innenwand, Decke, Dach, Giebel, Vordach, Stuetze, Insel, Fenster, Gelaender }
 
     public sealed class Plan
@@ -63,6 +70,9 @@ public static partial class PoiBlocks
         public readonly List<(Vector3 c, Vector3 s, string name, Mat m)> Props = new();   // Koffer, Zapfsäulen … aus Teilen
         public readonly List<(Vector3 c, Vector3 s, string name, Mat m)> Litter = new();  // Kleinkram (Papier, Dosen, Bretter …): ohne Kollision und ohne Hindernis
         public readonly List<int> KeepFurniture = new(), KeepCrates = new();
+        /// <summary>Fassadendaten für das Fassaden-LOD (TA T9, 8.12.): je Außenseite Baustoff und Fensterraster; Zustand steht in State.
+        /// Leer = Bauart füllt es noch nicht (TA liest dann aus Cells).</summary>
+        public readonly List<Fassade> Fassaden = new();
         public bool Door = true;
         /// <summary>Angemeldete Art regelt Zustand und Einrichtung selbst (mehrgeschossig): nach design() entfallen Generator-Möbel/-Kisten
         /// (b.Furniture, b.Crates) und ApplyState; TrimPlinth und Settle laufen weiter.</summary>
@@ -82,6 +92,8 @@ public static partial class PoiBlocks
         public bool RidgeAcross, PorchFull, Flat;
         /// <summary>Zusätzliche Kisten (Anbau), Tisch der Beutetabelle.</summary>
         public readonly List<(Vector3 pos, string table)> ExtraCrates = new();
+        /// <summary>Schläferplätze (Roadmap R28): Position und Zombie-Art (leer = Building.ZombieArt). Spawn baut die Gegner-KI.</summary>
+        public readonly List<(Vector3 pos, string art)> Sleepers = new();
     }
 
     internal static bool IsRafter(BShape s) => BaseBuilder.IsRafter(new BuildRec { Shape = s });
@@ -282,7 +294,7 @@ public static partial class PoiBlocks
     /// <summary>Gemeinsame Prüfung „keine Grundplatte“ (Lord 8.12., Nachtrag H; Ober-QS R4c): Betonflächen auf Bodenhöhe (Vorplatz, Boden,
     /// Rampe) dürfen nicht mit freier Kante höher als <paramref name="max"/> über dem Gelände stehen. Gemauerte Sockel, Stufen und Pfeiler
     /// (PlinthMat) gelten als Stützmauer und sind erlaubt. Liefert je Verstoß einen Text; für alle Bau-Threads im eigenen Test aufrufen.</summary>
-    public static List<string> FreeSlabEdges(WorldGen w, Plan p, float max = 0.55f)
+    public static List<string> FreeSlabEdges(WorldGen w, Plan p, float max = 0.20f)
     {
         var bad = new List<string>();
         foreach (var (k, c) in p.Cells)
@@ -291,7 +303,7 @@ public static partial class PoiBlocks
             foreach (var (dx, dz) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
             {
                 if (p.Cells.ContainsKey((k.x + dx, k.y, k.z + dz))) continue;
-                if (k.x + dx > p.X0 && k.x + dx < p.X1 && k.z + dz > p.Z0 && k.z + dz < p.Z1) continue;   // Innenseite (Keller), von außen nicht sichtbar
+                if (k.x + dx >= p.X0 && k.x + dx <= p.X1 && k.z + dz >= p.Z0 && k.z + dz <= p.Z1) continue;   // zum Grundriss hin (Keller-/Schachtöffnung unter der Wand), von außen nicht sichtbar
                 float ex = k.x + 0.5f + dx * 0.6f, ez = k.z + 0.5f + dz * 0.6f;
                 float drop = p.Yg - w.Height(ex, ez);
                 if (drop > max) { bad.Add($"Kante {c.Mat}/{c.Shape} bei {k.x},{k.z} nach {dx},{dz} {drop:0.00} m über Gelände, darüber {(p.Cells.TryGetValue((k.x, k.y + 1, k.z), out var up) ? up.Part.ToString() : "-")}, Grundriss {p.X0},{p.Z0}–{p.X1},{p.Z1}, Nachbarn {string.Join("", new[] { (1, 0), (-1, 0), (0, 1), (0, -1) }.Select(o => p.Cells.TryGetValue((k.x + o.Item1, k.y, k.z + o.Item2), out var nb) ? nb.Part.ToString()[0] : '.'))}, unten {(p.Cells.TryGetValue((k.x, k.y - 1, k.z), out var dn) ? dn.Shape.ToString() : "-")}"); break; }
@@ -503,7 +515,7 @@ public static partial class PoiBlocks
             int rx = gc.x + o.Item1, rz = gc.z + o.Item2;
             float hmin = MathF.Min(MathF.Min(w.Height(rx, rz), w.Height(rx + 1, rz)), MathF.Min(w.Height(rx, rz + 1), w.Height(rx + 1, rz + 1)));
             float ground = PreviewPlinth is float pp ? p.Yg - pp : hmin;
-            if (p.Yg - ground <= 0.5f && !p.Cells.ContainsKey((rx, p.Yg - 1, rz)))
+            if (p.Yg - ground <= 0.2f && !p.Cells.ContainsKey((rx, p.Yg - 1, rz)))   // Rampe nur fast bündig (Ober-QS: Betonkante ≤ 0,20 m), sonst gemauerte Stufen
             {
                 Put(p, rx, p.Yg - 1, rz, Plate(4, 8), m.found, RiseRot(-o.Item1, -o.Item2), Part.Fundament);
                 Column(w, p, rx, p.Yg - 1, rz, m.found);
@@ -1045,7 +1057,10 @@ public static partial class PoiBlocks
             var size = (cell.Rot & 1) == 0 ? new Vector3(0.76f, 0.76f, 0.012f) : new Vector3(0.012f, 0.76f, 0.76f);
             st.Box(Mat.Glass, CellCenter(c), size, floor, true, new[] { ids[c] });
         }
-        foreach (var (pos, table) in p.ExtraCrates) BuildingFactory.AddCrate(st.Root, containers, w, pos + new Vector3(0, 0.4f, 0), table);
+        // Kisten als Instanzen je Modell (Leistungsprüfer 8.12.): drinnen 40 m ohne Schatten, draußen 160 m
+        var kistenInnen = new List<(CrateLook, Transform3D)>(); var kistenAussen = new List<(CrateLook, Transform3D)>();
+        foreach (var (pos, table) in p.ExtraCrates)
+            BuildingFactory.AddCrate(st.Root, containers, w, pos + new Vector3(0, 0.4f, 0), table, batch: b.Footprint.Grow(0.3f).HasPoint(new Vector2(pos.X, pos.Z)) ? kistenInnen : kistenAussen);
         // Bunkerzugang: Platte mit Öffnung wie bisher (Keller: dünne Platte über dem Kellerraum)
         if (p.HasShaft)
             st.SlabWithHole(Mat.Concrete, p.ShaftCells, p.ShaftSlabBottom, floor, p.HoleRect, floor, null, 1, true);
@@ -1065,9 +1080,17 @@ public static partial class PoiBlocks
         {
             int id = st.Box(mat, c, sz, floor, true);
             st.Pieces[id].Detail = true;
+            st.Pieces[id].Innen = !name.StartsWith("Tor") && b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Innenleben ab 40 m aus, Außenrequisiten (Zapfsäulen, Streugut) bis 90 m
             w.Obstacles.Add(new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)), c.Y - sz.Y / 2, c.Y + sz.Y / 2);
         }
-        foreach (var (c, sz, _, mat) in p.Litter) st.Pieces[st.Box(mat, c, sz, floor, false)].Detail = true;
+        foreach (var (c, sz, _, mat) in p.Litter)
+        {
+            int lid = st.Box(mat, c, sz, floor, false);
+            st.Pieces[lid].Detail = true;
+            st.Pieces[lid].Innen = b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Kleinkram drinnen ab 40 m aus, draußen bis 90 m
+        }
+        // Türblätter eines POIs: ein Bild (MultiMesh), je Tür nur Drehpunkt und Kollision (Leistungsprüfer 8.12.)
+        var tuerBild = InteractWorld.NewBatch(st.Root, new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood);
         // Türblatt (1 × 2 Zellen), Angel an der linken Laibung
         var door = b.Openings.FirstOrDefault(o => o.Door);
         if (b.Enterable && p.Door && door.Door)
@@ -1076,7 +1099,7 @@ public static partial class PoiBlocks
             var axis = alongX ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1);
             const float dw = 1.0f, dh = 2.0f;
             var hinge = new Vector3(door.Pos.X, floor + (dh - 0.05f) / 2, door.Pos.Y) - axis * (dw / 2 - 0.03f);
-            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((dw - 0.06f) / 2, 0, 0), new Vector3(dw - 0.08f, dh - 0.08f, 0.06f), Art.Wood);
+            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((dw - 0.06f) / 2, 0, 0), new Vector3(dw - 0.08f, dh - 0.08f, 0.06f), Art.Wood, batch: tuerBild);
             leaf.Tag = b.HouseId;
             int side = b.DoorSide;
             leaf.OpenYaw = side is 0 or 3 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;
@@ -1089,13 +1112,16 @@ public static partial class PoiBlocks
             bool alongX = MathF.Abs(lout.Y) > 0.5f;
             var axis = alongX ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1);
             var hinge = new Vector3(lpos.X, ly + (2.0f - 0.05f) / 2, lpos.Y) - axis * (1.0f / 2 - 0.03f);
-            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((1.0f - 0.06f) / 2, 0, 0), new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood);
+            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((1.0f - 0.06f) / 2, 0, 0), new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood, batch: tuerBild);
             leaf.Tag = b.HouseId;
             leaf.OpenYaw = lout.X + lout.Y < 0 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;   // wie die Haustür: öffnet nach innen
             if (lopen) { leaf.Initial = 1; iw.SetState(leaf, 1); }
         }
         // Behälter und Möbel (vom Generator geplant), je nach Zustand ausgedünnt
-        foreach (int i in p.KeepCrates) { var (pos, table) = b.Crates[i]; BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(pos.X, floor + 0.4f, pos.Y), table); }
+        iw.Seal(tuerBild);
+        foreach (int i in p.KeepCrates) { var (pos, table) = b.Crates[i]; BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(pos.X, floor + 0.4f, pos.Y), table, batch: kistenInnen); }
+        KistenInstanzen.Add(st.Root, kistenInnen, true);
+        KistenInstanzen.Add(st.Root, kistenAussen, false);
         foreach (int i in p.KeepFurniture)
         {
             // Möbel aus Teilen, jedes Teil mit eigener Kollision (Kollision nach Form); gut erhalten: Schranktüren offen
@@ -1103,6 +1129,7 @@ public static partial class PoiBlocks
             {
                 int fid = st.Box(mat, c, sz, floor, true);
                 st.Pieces[fid].Detail = true;
+                st.Pieces[fid].Innen = true;
             }
         }
         if (bunker != null) BuildingFactory.Entrance(st, b, bunker, iw, r, floor);

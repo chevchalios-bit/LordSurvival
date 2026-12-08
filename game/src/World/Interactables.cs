@@ -24,6 +24,19 @@ public sealed class Interactable
     public bool HideWhenOpen;
     /// <summary>Zustand ab Werk (offene Haustür in gut erhaltenen POIs). Gespeichert wird nur, was davon abweicht.</summary>
     public int Initial;
+    /// <summary>Bild aus einer gemeinsamen MultiMesh statt eigenem Netz (Leistungsprüfer 8.12.: Türblätter je POI ein Draw Call); Inst = Instanznummer.</summary>
+    public InstBatch Batch; public int Inst;
+    /// <summary>Kollision des Körpers (zwischengespeichert: Umschalten ohne Belegung).</summary>
+    public CollisionShape3D Shape;
+}
+
+/// <summary>Gemeinsames Bild gleicher beweglicher Kästen (Türblätter eines POIs): eine MultiMesh unter dem Eltern-Knoten der Drehpunkte.
+/// Umschalten setzt nur die Instanz-Transform (kein Knoten, keine Belegung).</summary>
+public sealed class InstBatch
+{
+    public MultiMeshInstance3D Node;
+    public readonly List<Interactable> Items = new();
+    public bool Sealed;
 }
 
 /// <summary>Verwaltet alle beweglichen Objekte einer Welt, Stromzustand der Anlagen und Leiterbereiche.</summary>
@@ -46,20 +59,42 @@ public sealed class InteractWorld
     };
 
     /// <summary>Kasten mit Kollision; Drehpunkt an <paramref name="pivot"/>, Körper um <paramref name="bodyOffset"/> versetzt.</summary>
-    public Interactable Create(Node parent, IKind kind, Vector3 pivot, float yaw, Vector3 bodyOffset, Vector3 size, Material mat, string text = null, int bunker = -1)
+    public Interactable Create(Node parent, IKind kind, Vector3 pivot, float yaw, Vector3 bodyOffset, Vector3 size, Material mat, string text = null, int bunker = -1, InstBatch batch = null)
     {
         var it = new Interactable { Id = All.Count, Kind = kind, Text = text, Bunker = bunker, BasePos = pivot, BaseYaw = yaw };
         it.MaxHp = it.Hp = HpFor(kind);
         it.Pivot = new Node3D { Position = pivot, Rotation = new Vector3(0, yaw, 0) };
         it.Body = new StaticBody3D { Position = bodyOffset };
         it.Body.SetMeta("interact", it.Id);
-        it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = size } });
-        it.Body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = size, Material = mat }, VisibilityRangeEnd = 110f, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        it.Shape = new CollisionShape3D { Shape = new BoxShape3D { Size = size } };
+        it.Body.AddChild(it.Shape);
+        if (batch != null) { it.Batch = batch; it.Inst = batch.Items.Count; batch.Items.Add(it); }
+        else it.Body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = size, Material = mat }, VisibilityRangeEnd = 110f, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
         it.Pivot.AddChild(it.Body);
         parent.AddChild(it.Pivot);
         All.Add(it);
         return it;
     }
+
+    /// <summary>Neue Instanzgruppe gleicher Kästen (Größe, Material) unter <paramref name="parent"/>; nach dem letzten Create mit <see cref="Seal"/> abschließen.</summary>
+    public static InstBatch NewBatch(Node parent, Vector3 size, Material mat, float visibilityEnd = 110f)
+    {
+        var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = new BoxMesh { Size = size, Material = mat } };
+        var node = new MultiMeshInstance3D { Multimesh = mm, VisibilityRangeEnd = visibilityEnd, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+        parent.AddChild(node);
+        return new InstBatch { Node = node };
+    }
+
+    /// <summary>Instanzzahl festlegen und alle Bilder setzen (einmal nach dem Bau).</summary>
+    public void Seal(InstBatch b)
+    {
+        if (b.Items.Count == 0) { b.Node.QueueFree(); b.Sealed = true; return; }
+        b.Node.Multimesh.InstanceCount = b.Items.Count;
+        b.Sealed = true;
+        foreach (var it in b.Items) Apply(it);
+    }
+
+    private static readonly StringName DisabledName = "disabled";
 
     public void SetState(Interactable it, int state)
     {
@@ -71,10 +106,13 @@ public sealed class InteractWorld
     {
         bool gone = it.State == Interactable.Destroyed || (it.State == 1 && it.HideWhenOpen);
         it.Pivot.Visible = !gone;
-        foreach (var c in it.Body.GetChildren()) if (c is CollisionShape3D cs) cs.SetDeferred("disabled", gone);
+        if (it.Shape != null && it.Body.GetChildCount() == 1) it.Shape.SetDeferred(DisabledName, gone);   // nur die eigene Kollision: ohne Knotenliste, ohne Belegung
+        else foreach (var c in it.Body.GetChildren()) if (c is CollisionShape3D cs) cs.SetDeferred(DisabledName, gone);
         bool open = it.State == 1;
         it.Pivot.Position = it.BasePos + (open ? it.OpenOffset : Vector3.Zero);
         it.Pivot.Rotation = new Vector3(it.Kind == IKind.Hatch && open ? -1.75f : 0, it.BaseYaw + (open ? it.OpenYaw : 0), 0);
+        if (it.Batch is { Sealed: true } bt)
+            bt.Node.Multimesh.SetInstanceTransform(it.Inst, gone ? new Transform3D(new Basis(Vector3.Zero, Vector3.Zero, Vector3.Zero), it.Pivot.Position) : it.Pivot.Transform * it.Body.Transform);
         if (it.Kind == IKind.Switch && it.State == 1 && it.Bunker >= 0) PowerOn(it.Bunker);
     }
 

@@ -194,6 +194,7 @@ public partial class PoiVorschau : Node3D
                 foreach (var c in n.GetChildren()) Walk(c);
             }
             Walk(root);
+            GD.Print($"PoiVorschau Liste P Stufen: {ListePStufen.Text(root)}");
             GD.Print($"PoiVorschau Liste P: {meshes} Netze mit {surf} Flächen (Draw Calls ohne Instanzen), {tris} Dreiecke; Instanzen: {multi} MultiMesh mit {inst} Stück, {mmSurf} Draw Calls, {mmTris} Dreiecke");
         };
         if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CreateTimer(0.6).Timeout += () => GetTree().Quit();
