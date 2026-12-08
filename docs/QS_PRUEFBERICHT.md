@@ -54,3 +54,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 19:37 Berlin: Lord 19:36 „ohne sie komplett zu kopieren“ → Nachtrag P präzisiert (sehr stark an 7 Days, keine 1:1-Kopie; erkennbare Kopie = P1).
 - 8.12. 19:37 Berlin: #62 neuer Kopf 60e6af4b (enthält #61 20f91a4c + Nachtlauf über Release-Export, P-Release). Wartet auf Code-QS; Merge dann einmal.
 - 8.12. 19:37 Berlin: #60 LOD-Normalen (f3173d59): Bau/Welt R55c FREI (Vorher/Nachher gleiche Kamera, Sägezahn weg; Liste P ok). P2 Waffe im Bild; P2 Fernkap senkrechte Wand (vorbestehend, Welt). Wartet auf Code-QS.
+- 8.12. 19:47 Berlin: Lord 19:46 Innenraum-Referenzen → Liste S13–S18 (Innen) in Nachtrag P + Prüfliste S. Lampenlicht Liste P (nah, schattenlos, Abstandsabschaltung). Tapete/Vertäfelung an Block-Designer + TA.

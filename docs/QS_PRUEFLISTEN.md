@@ -176,7 +176,7 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
   Ergänzung 8.12. 19:05: Engine-Ausnahmen/-Fehler aus allen Knoten zählen rot. Fehlende Importdateien (Cloud ohne Import) zählen getrennt als „Umgebung“ und werden ausgegeben, aber nur dort nicht rot, wo der Import fehlen darf; im Lauf auf Lords PC (Import vorhanden) zählt „Umgebung“ rot.
 
 ## S. Gegen sterile Gebäude (Lord 8.12. 19:27, Nachtrag P) – Pflicht für jede POI-Abgabe ab ls-gen-3.1
-- S1–S12 nach docs/GEGEN_STERIL.md im QS_CHECK abhaken, je Punkt Messwert (Teilezahl Umfeldring, Zaunanteil, Baustoffe, Fensteranteile …).
+- S1–S18 (S13–S18 Innenräume, Lord 19:46) nach docs/GEGEN_STERIL.md im QS_CHECK abhaken, je Punkt Messwert (Teilezahl Umfeldring, Zaunanteil, Baustoffe, Fensteranteile …).
 - Bau/Welt misst S1–S11 im Spielbild und Code, Bild-QS beurteilt S12 (Vergleichsbild neben 7-Days-Ref + Zielbild, „bewohnt-verlassen?“).
 - Fehlender Punkt ohne Begründung = P1. Wirkt das Bild trotz erfüllter Zahlen steril = P1 (Bild-QS, Lords Urteil zählt).
 

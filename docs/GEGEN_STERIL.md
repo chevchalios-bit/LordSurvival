@@ -36,3 +36,18 @@ Streugut und Bewuchs als Instanzen (MultiMesh wie Türblätter/Kisten), ohne Sch
 - Bauer 1–3: S1–S12 für ihre Arten mit diesen Bausteinen; fehlt ein Baustein, Vorschlag an mich (wie bisher).
 - Welt/TA (angefragt): Anstrich-Varianten, Moos/Efeu-Material, Gras bis an die Wand.
 - Generator: alles nur ab ls-gen-3.1 (3.0 eingefroren).
+
+## Innenräume (Lord 8.12. 18:46, 16 weitere 7-Days-Bilder in referenz/optik_7days/lord_8-12/, nur intern)
+Was die Bilder zeigen: Jeder Raum ist **voll eingerichtet** und hat eine **Raumart**. Warme Lichtinseln (Tisch-/Stehlampe, Deckenleuchte, Laterne) statt gleichmäßig hell. Wände mischen Ziegel, Tapete (gemustert, rot/orange), Holzvertäfelung mit Sockelleiste, Putz. Holzdielen mit großem Teppich unter der Sitzgruppe. Decke mit Balken oder abgehängter Kassette. Pflanzen, Bilder, Fernseher, Kamin als Mittelpunkt. Außen: gemauerter Schornsteinkasten an der Giebelwand, Gauben, Hecke am Sockel, Holzzaun, Laterne, Hofschild an der Einfahrt.
+
+| Nr | Regel | Mindestmaß |
+|---|---|---|
+| S13 | Raumart je Raum | Wohnhaus ≥ 3 Raumarten (Wohnen, Küche/Essen, Schlafen; ab 2 Geschossen Bad, Kinderzimmer, Keller/Lager). Kein Raum leer oder nur mit Kiste |
+| S14 | Möblierung je Raumart | Wohnen: Sofa + Sessel, Couchtisch, Teppich, Lampe, TV/Regal, Pflanze, Bild. Küche: Zeile ≥ 3 m (Unter-/Oberschränke, Herd, Spüle, Kühlschrank), Esstisch mit ≥ 3 Stühlen. Schlafen: Bett, Nachttisch mit Lampe, Schrank, Teppich. Lager/Bunker: Regale, Kisten, Stockbetten, Werkzeugkiste, Laterne |
+| S15 | Wandbeläge | je Haus ≥ 2 Innenwand-Beläge (Ziegel, Tapete, Vertäfelung, Putz); Nachbarräume nicht gleich; Sockelleiste/Vertäfelung unten wo Tapete |
+| S16 | Boden | Holzdielen, Fliesen in Küche/Bad, Teppichboden im Büro/Schlafraum; je Wohnraum ≥ 1 großer Teppich (≥ 2×3 m) |
+| S17 | Licht | je Raum ≥ 1 Lampe als Requisit mit warmem Licht (Lichtquelle nur nah, Leistung!), Fensterlicht als Streifen auf dem Boden; Zerstört: Lampen umgekippt/aus |
+| S18 | Verfall innen | Intakt = fluchtartig verlassen (Decke halb vom Sofa, offene Schubladen, Teller auf dem Tisch); Zerstört/Ruine zusätzlich umgekippte Möbel, Putzschäden, Schutt, Blutspur, Bretter vor Fenstern innen |
+
+Anlehnen, nicht kopieren: keine Raumaufteilung, Fassade oder Einrichtung 1:1 aus einem Vorbild-POI nachstellen (Kopie = P1, steril = P1).
+Wer: Raumarten und Belegung bauen POI-Designer (Wohnhaus/Hütte) und die Bauer für ihre Arten; Möbel-/Lampen-/Pflanzen-/Bild-Modelle Deko-Thread und Asset-Verteiler; Wandbeläge (Tapete, Vertäfelung) als Blockmaterial Block-Designer/TA.
