@@ -1130,8 +1130,25 @@ public static class Grossbau
                     Moebel("Bank", 1f, 0.4f, 0.45f, 4); Moebel("Theke", 1f, 0.7f, 1.05f, 1); Moebel("Bett", 1f, 0.9f, 0.7f, 2); break;
                 case "Kueche":
                     Moebel("Küchenzeile", 1f, 0.6f, 0.9f, 3); Moebel("Tisch", 1f, 0.8f, 0.75f, 1); Kiste("kueche"); break;
+                case "Eingang":   // S14: Empfang mit Theke, Wartebänke, Kübelpflanzen, Getränkeautomat
+                    Moebel("Theke", 1f, 0.7f, 1.05f, 2); Moebel("Bank", 1f, 0.4f, 0.45f, 3); Moebel("Pflanze", 0.5f, 0.5f, 0.9f, 2); Moebel("Automat", 0.9f, 0.7f, 1.8f, 1); break;
+                case "Flur":
+                    Moebel("Bank", 1f, 0.4f, 0.45f, 1); Moebel("Pflanze", 0.5f, 0.5f, 0.9f, 1);
+                    if (c.B.Kind == BuildingKind.School) Moebel("Spinde", 1f, 0.5f, 1.9f, 4);
+                    break;
+                case "Funk":
+                    if (raum.End) Kiste(c.Bau.EndTabelle);   // Endraum zuerst: der kleine Funkraum ist sonst voll
+                    Moebel("Tisch", 1f, 0.8f, 0.75f, 1); Moebel("Regal", 1f, 0.4f, 1.8f, 1); break;
+                case "Schachthalle" or "Windfang" or "Turm":
+                    Moebel("Regal", 1f, 0.4f, 1.8f, 2); Moebel("Bett", 1f, 0.9f, 0.45f, 1); break;
             }
-            if (raum.End && raum.Art != "Waffen") Kiste(c.Bau.EndTabelle);
+            // S14: kein Raum nur mit Kiste – ab 12 m² ein Schrank/Regal und eine Pflanze bzw. ein Papierkorb zusätzlich
+            if ((x1 - x0 + 1) * (z1 - z0 + 1) >= 12 && !raum.End && raum.Art is not ("Treppe" or "Halle" or "Flur" or "Zelle" or "Haftflur" or "Galerie"))
+            {
+                Moebel(r.Chance(0.5) ? "Schrank" : "Regal", 1f, 0.5f, 1.9f, 1);
+                Moebel(r.Chance(0.5) ? "Pflanze" : "Papierkorb", 0.4f, 0.4f, r.Chance(0.5) ? 0.9f : 0.4f, 1);
+            }
+            if (raum.End && raum.Art is not ("Waffen" or "Funk")) Kiste(c.Bau.EndTabelle);
             if (p.State == PoiState.Intakt && raum.Art != "Treppe") Flucht(c, r, x0, z0, x1, z1, s, used);
         }
         Streugut(c, used);
