@@ -830,13 +830,23 @@ public sealed partial class ZombieSim
         }
         if (best >= 0)
         {
-            Hp[best] -= damage;
-            if (Sleep[best] != 0) { Sleep[best] = 0; Woken++; }
             X[best] += f.X * knock; Z[best] += f.Y * knock;
-            State[best] = ZState.Chase; Timer[best] = 12f; TX[best] = origin.X; TZ[best] = origin.Z;
-            if (Hp[best] <= 0) Kill(best);
+            Damage(best, damage, origin);
         }
         return best;
+    }
+
+    /// <summary>Schaden an Figur i (Nahkampf und Schuss): Lebenspunkte abziehen, wecken, auf den Angreifer hetzen, bei Hp ≤ 0 töten.
+    /// Liefert true, wenn die Figur dabei gestorben ist.</summary>
+    public bool Damage(int i, float damage, Vector3 from)
+    {
+        if (i < 0 || i >= Capacity || State[i] == ZState.Free) return false;
+        Hp[i] -= damage;
+        if (Sleep[i] != 0) { Sleep[i] = 0; Woken++; }
+        State[i] = ZState.Chase; Timer[i] = 12f; TX[i] = from.X; TZ[i] = from.Z;
+        if (Hp[i] > 0) return false;
+        Kill(i);
+        return true;
     }
 
     /// <summary>
