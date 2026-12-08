@@ -152,8 +152,8 @@
    "name": "Hordenzombies je Spieler",
    "kategorie": "Blutmond",
    "typ": "auswahl",
-   "standard": "150",
-   "vorbild": "7DtD „Blood Moon Enemy Count“; Deckel blutmond_gegner_max",
+   "standard": "64",
+   "vorbild": "7DtD „Blood Moon Enemy Count“; Lord 8.12. 09:09: Standard 64, höchstens 150 (Nachtrag L); Deckel blutmond_gegner_max",
    "eingebaut": false,
    "wirkt_auf": "liefert die Gegner-KI in PR #40 (UI/Menu GameSettings.HordePerPlayer, BloodMoon.EnemyCountSteps); hier nur gelistet",
    "optionen": [
