@@ -12,7 +12,9 @@ public enum SettlementType { City, Town, Village, Hamlet, Farm, Hut, ForestHouse
 
 public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
 
-public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse }
+public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation,
+    /// <summary>Ab ls-gen-3.1 (Stadtplaner verteilt sie innerorts, Bau-Threads bauen sie aus Blöcken); Reihenfolge wie Stadtplaner-Branch gs9sol, Großbauten außerorts (Welt) danach.</summary>
+    Supermarket, Police, School, Hospital, Prison, MilitaryBase, BunkerTop }
 
 public sealed class Building
 {
@@ -24,6 +26,57 @@ public sealed class Building
     public int DoorSide;      // 0=Nord(-Z) 1=Ost(+X) 2=Süd(+Z) 3=West(-X)
     public bool Enterable;    // Häuser mit Innenraum; Stadtblöcke sind massiv
     public bool Ruined;
+    /// <summary>Zustand nach Master v18 01d (ab ls-gen-3.0): gut erhalten/fluchtartig verlassen, zerstört, völlig zerstört.</summary>
+    public PoiState State;
+    /// <summary>Grundstück inklusive Außenanlagen (Tankstelle: Vordach mit Zapfsäulen), sonst leer.</summary>
+    public Rect2 Lot;
+    /// <summary>Großbauten (POI-Bauer 3, ab ls-gen-3.1): Geschosshöhen, Räume und Treppen/Leitern für Schläfer und Wege (Gegner-KI), sonst null.</summary>
+    public GrossbauDaten Gross;
+    /// <summary>ls-gen-3.0, gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda vor der Tür (Zellen tief, 0 = keine)
+    /// und Anbau mit Pultdach an einer Giebelseite (Seite wie DoorSide, −1 = keiner). Beide liegen im ursprünglichen Bauplatz.</summary>
+    public int Porch, AnnexSide = -1;
+    /// <summary>Garage an einem Giebelende (Seite wie DoorSide, −1 = keine; Lord 7.12.: an manchen Häusern). Stadtplaner setzt sie ab ls-gen-3.1 je Grundstück.</summary>
+    public int GarageSide = -1;
+    /// <summary>Hof als Gruppe (ab ls-gen-3.1, Poi/Hof.cs): Hof-Lot aller Gebäude des Hofs und Seite der Zufahrt mit dem Hoftor
+    /// (Seite wie DoorSide, −1 = kein Hof). Zaun, Tor und Stützmauern baut der Plan des Bauernhauses.</summary>
+    public Rect2 Yard;
+    public int YardGate = -1;
+    /// <summary>Garagenfläche (ls-gen-3.0, PoiBlocks.Garage): 6 m entlang der Seitenwand GarageSide ab der Hausfront (Türseite;
+    /// liegt die Tür gegenüber, ab der Ecke mit kleinerer Koordinate), 4 m nach außen. Leer ohne Garage.</summary>
+    public Rect2 GarageRect
+    {
+        get
+        {
+            if (GarageSide < 0) return new Rect2();
+            var fp = Footprint;
+            bool uX = GarageSide is 0 or 2;
+            bool front = DoorSide != GarageSide && DoorSide != (GarageSide + 2) % 4;
+            float lo = uX ? fp.Position.X : fp.Position.Y, hi = uX ? fp.End.X : fp.End.Y;
+            float u0 = front && (DoorSide is 1 or 2) ? hi - 6 : lo;
+            float b0 = GarageSide switch { 0 => fp.Position.Y - 4, 2 => fp.End.Y, 1 => fp.End.X, _ => fp.Position.X - 4 };
+            return uX ? new Rect2(u0, b0, 6, 4) : new Rect2(b0, u0, 4, 6);
+        }
+    }
+    /// <summary>Grundfläche samt Veranda (mit Stufe) und Anbau: für den Geländeabtrag.</summary>
+    public Rect2 Plot
+    {
+        get
+        {
+            var fp = Footprint;
+            Rect2 Ext(Rect2 r, int side, float n) => side switch
+            {
+                0 => new Rect2(r.Position - new Vector2(0, n), r.Size + new Vector2(0, n)),
+                1 => new Rect2(r.Position, r.Size + new Vector2(n, 0)),
+                2 => new Rect2(r.Position, r.Size + new Vector2(0, n)),
+                3 => new Rect2(r.Position - new Vector2(n, 0), r.Size + new Vector2(n, 0)),
+                _ => r,
+            };
+            if (Porch > 0) fp = Ext(fp, DoorSide, Porch);
+            if (AnnexSide >= 0) fp = Ext(fp, AnnexSide, 3);
+            if (GarageSide >= 0) fp = Ext(fp, GarageSide, 4);
+            return fp;
+        }
+    }
     public District District;   // Bezirk im Ort (Ortsaufbau)
     public Rect2 Footprint => new(Center - Size * 0.5f, Size);
     // Öffnungen (Kapitel 10: Zombies betreten Häuser), vom Generator festgelegt
@@ -150,10 +203,10 @@ public sealed class WorldConfig
 {
     public string Seed = "LORD-16";
     public int Size = 3072;              // Kantenlänge in Metern
-    public const string GeneratorVersion = "ls-gen-2.5";
+    public const string GeneratorVersion = "ls-gen-3.0";
     /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
     public string Generator = GeneratorVersion;
-    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5" };
+    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1" };   // 3.1: weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds); GeneratorVersion bleibt 3.0, bis sie fertig sind
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
@@ -203,9 +256,10 @@ public sealed partial class WorldGen
         foreach (var b in Houses)
         {
             var bunkerHere = Bunkers.FirstOrDefault(bk => bk.Settlement >= 0 && bk.Building >= 0 && Settlements[bk.Settlement].Buildings[bk.Building] == b);
-            if (!withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.RestStop)
+            if (!withBunker.Contains(b) && !PoiBlocks.OwnOpenings(this, b.Kind) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.RestStop)
             {
                 PlanPartitions(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x1A7E)));
+                if (PoiBlocks.Handles(this, b.Kind)) SnapPartitions(b);
                 // Kellerluke darf nicht unter einer Trennwand oder im Durchgang liegen
                 if (bunkerHere != null && b.Cuts.Length > 0)
                 {
@@ -219,8 +273,8 @@ public sealed partial class WorldGen
                     if (hit) { b.Cuts = Array.Empty<float>(); b.InnerDoor = Array.Empty<float>(); }
                 }
             }
-            if (bunkerHere == null && !withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse && b.Height >= 6f) PlanStair(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x57A1)));
-            Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)));
+            if (bunkerHere == null && !withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse && b.Height >= 6f && !(PoiBlocks.Handles(this, b.Kind))) PlanStair(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x57A1)));
+            Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)), PoiBlocks.Handles(this, b.Kind));
         }
     }
 
@@ -304,7 +358,7 @@ public sealed partial class WorldGen
     }
 
     /// <summary>Zimmerarten, Möbel an den Wänden und Behälter je Raum (frei bleiben Öffnungen, Durchgänge und Bunkerzugang).</summary>
-    private static void Furnish(Building b, Bunker bk, Rng r)
+    private static void Furnish(Building b, Bunker bk, Rng r, bool grid = false)
     {
         int n = b.RoomCount;
         b.RoomKinds = new RoomKind[n];
@@ -315,11 +369,13 @@ public sealed partial class WorldGen
                 BuildingKind.Workshop => k == 0 ? RoomKind.Werkstatt : RoomKind.Lager,
                 BuildingKind.FireStation => k == 0 ? RoomKind.Halle : RoomKind.Lager,
                 BuildingKind.RestStop => k == 0 ? RoomKind.Gastraum : RoomKind.Kueche,
-                BuildingKind.Shop => RoomKind.Laden,
+                BuildingKind.Shop or BuildingKind.GasStation => RoomKind.Laden,
                 _ => RoomKind.Lager,
             };
         var keep = new List<Rect2>();
-        foreach (var o in b.Openings) keep.Add(new Rect2(o.Inside - new Vector2(1.1f, 1.1f), new Vector2(2.2f, 2.2f)));
+        // Blockhäuser (ls-gen-3.0): Fenster mit 1,0-m-Brüstung halten nur ihre Laibung frei, Türen wie bisher 2,2 m
+        foreach (var o in b.Openings)
+            keep.Add(grid && !o.Door ? new Rect2(o.Inside - new Vector2(0.6f, 0.6f), new Vector2(1.2f, 1.2f)) : new Rect2(o.Inside - new Vector2(1.1f, 1.1f), new Vector2(2.2f, 2.2f)));
         for (int k = 0; k < b.Cuts.Length; k++)
         {
             var d = b.CutX ? new Vector2(b.Cuts[k], b.InnerDoor[k]) : new Vector2(b.InnerDoor[k], b.Cuts[k]);
@@ -391,9 +447,12 @@ public sealed partial class WorldGen
                 RoomKind.Gastraum => new[] { ("Theke", 2.4f, 0.7f, 1.0f), ("Tisch", 1.2f, 0.8f, 0.75f) },
                 _ => new[] { ("Regal", 2.0f, 0.5f, 1.8f), ("Regal", 1.6f, 0.5f, 1.8f) },
             };
+            // Blockhäuser: Ladentheke zuerst (sonst belegen die Regale den Platz)
+            if (grid && b.RoomKinds[k] == RoomKind.Laden) cat = cat.OrderBy(x => x.name == "Theke" ? 0 : 1).ToArray();
             foreach (var (name, l, d, h) in cat)
             {
-                for (int t = 0; t < 10; t++)
+                bool placed = false;
+                for (int t = 0; t < (grid ? 30 : 10); t++)
                 {
                     int side = r.Int(0, 4);
                     bool alongX = side is 0 or 2;
@@ -411,7 +470,21 @@ public sealed partial class WorldGen
                     var size = alongX ? new Vector2(l, d) : new Vector2(d, l);
                     var q = new Rect2(c - size / 2, size);
                     if (!Free(q.Grow(0.25f))) continue;
-                    keep.Add(q.Grow(0.25f)); b.Furniture.Add(new Furniture(q, h, name));
+                    keep.Add(q.Grow(0.25f)); b.Furniture.Add(new Furniture(q, h, name)); placed = true;
+                    break;
+                }
+                // Blockhäuser: was an keiner Wand Platz findet und frei stehen kann (Tisch, Theke, Sofa, Werkbank, Ladenregal), steht im Raum; Gang 0,7 m zur Wand, 0,6 m zwischen Möbeln
+                if (placed || !grid || !(name is "Tisch" or "Theke" or "Sofa" or "Werkbank" || name == "Regal" && b.RoomKinds[k] == RoomKind.Laden)) continue;
+                for (int t = 0; t < 30; t++)
+                {
+                    bool alongX = r.Chance(0.5);
+                    var size = alongX ? new Vector2(l, d) : new Vector2(d, l);
+                    float mx = room.Size.X / 2 - size.X / 2 - 0.7f, mz = room.Size.Y / 2 - size.Y / 2 - 0.7f;
+                    if (mx < 0 || mz < 0) continue;
+                    var c = room.GetCenter() + new Vector2(r.Range(-mx, mx), r.Range(-mz, mz));
+                    var q = new Rect2(c - size / 2, size);
+                    if (!Free(q.Grow(0.3f))) continue;
+                    keep.Add(q.Grow(0.3f)); b.Furniture.Add(new Furniture(q, h, name));
                     break;
                 }
             }
@@ -481,13 +554,16 @@ public sealed partial class WorldGen
         BuildBridges();
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
+        if (BlockHouses) PlanBlockPois();   // ls-gen-3.0: Gebäude im 1-m-Raster, Tankstellen, Zustände (Master v18 01d/04d)
         foreach (var s in Settlements)
             for (int bi = 0; bi < s.Buildings.Count; bi++)
             {
                 var b = s.Buildings[bi];
                 int box = Obstacles.Add(b.Footprint, b.BaseY - 2f, b.BaseY + b.Height + 0.4f);
                 if (b.Kind == BuildingKind.CityBlock) continue;
-                PlanOpenings(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
+                if (PoiBlocks.OwnOpenings(this, b.Kind)) PoiBlocks.KindOpenings[b.Kind](b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
+                else if (PoiBlocks.Handles(this, b.Kind)) PlanOpeningsGrid(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
+                else PlanOpenings(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
                 if (!b.Enterable) continue;
                 b.HouseId = Houses.Count; Houses.Add(b);
                 _boxHouse[box] = b.HouseId;
@@ -711,10 +787,12 @@ public sealed partial class WorldGen
         const float slope = 4f, below = 0.08f;
         foreach (var b in Houses)
         {
-            var fp = b.Footprint;
+            var fp = b.Plot;   // samt Veranda und Anbau (ls-gen-3.0)
             float floor = b.BaseY - below;
-            int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - slope + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + slope + Half) / Cell));
-            int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - slope + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + slope + Half) / Cell));
+            bool blocky = PoiBlocks.Handles(this, b.Kind);
+            float mg = blocky ? 8f : slope;   // Aufschüttung braucht mehr Rand für die Böschung
+            int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + mg + Half) / Cell));
+            int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + mg + Half) / Cell));
             for (int j = j0; j <= j1; j++)
                 for (int i = i0; i <= i1; i++)
                 {
@@ -724,6 +802,18 @@ public sealed partial class WorldGen
                     // Innen und bis eine Zelle außerhalb ganz auf Bodenhöhe, danach Böschung bis zum alten Gelände
                     float lim = d <= Cell ? floor : floor + (d - Cell) / slope * 3f;
                     int k = j * N + i;
+                    if (blocky)
+                    {
+                        // ls-gen-3.0 (Lord 8.12.: keine „Grundplatten“, wie 7 Days): Gelände läuft bis an den Sockel heran.
+                        // Abtrag und Aufschüttung auf 0,3 m unter Fußboden, außen Böschung 1:2 zurück zum alten Gelände
+                        float pad = b.BaseY - 0.3f, run = MathF.Max(0, d - Cell) * 0.5f;
+                        float cut = pad + run, fill = pad - run;
+                        float nh = _h[k] > cut ? cut : _h[k] < fill ? MathF.Min(fill, _h[k] + 1.5f) : _h[k];   // Aufschüttung höchstens 1,5 m (Hang: höherer Sockel wie im Vorbild; Straßen/Brücken unberührt)
+                        if (nh == _h[k]) continue;
+                        if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
+                        _h[k] = nh;
+                        continue;
+                    }
                     if (_h[k] <= lim) continue;
                     if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
                     _h[k] = lim;
@@ -914,6 +1004,7 @@ public sealed partial class WorldGen
                 BuildingKind.Shed => new Vector2(r.Range(4, 6), r.Range(3.5f, 5)),
                 BuildingKind.Workshop or BuildingKind.FireStation => new Vector2(r.Range(11, 15), r.Range(9, 12)),
                 BuildingKind.Hut => new Vector2(5.5f, 4.5f),
+                BuildingKind.GasStation => new Vector2(14, 14),
                 _ => new Vector2(r.Range(7.5f, 11.5f), r.Range(7.5f, 11f)),
             };
             if (r.Chance(0.5)) size = new Vector2(size.Y, size.X);
@@ -947,6 +1038,7 @@ public sealed partial class WorldGen
                 ScatterHouses(s, r, 1, 0, 6, new[] { BuildingKind.Farmhouse });
                 ScatterHouses(s, r, 1, 10, s.Radius * 0.8f, new[] { BuildingKind.Barn });
                 ScatterHouses(s, r, r.Int(1, 3), 8, s.Radius * 0.9f, new[] { BuildingKind.Shed });
+                if (Cfg.AtLeast("ls-gen-3.1")) LayoutFarm(s);   // Hof als Gruppe im Hof-Lot (Poi/Hof.cs); gemeinsamer Zufallsstrom wie bisher verbraucht
                 break;
             case SettlementType.Hut:
                 ScatterHouses(s, r, 1, 0, 3, new[] { BuildingKind.Hut });

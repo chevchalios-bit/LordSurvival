@@ -325,7 +325,8 @@ public sealed class Structure
                 int before = b.Count;
                 b.Box(p.C, p.S, col, p.Rot);
                 float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
-                if (stg > 0 && maxDim <= 3.2f)
+                // Glas (Fensterscheibe) bekommt kein Bruchnetz: kein Betonkrater, die Scheibe ist beim Zerstören weg (Code-QS P2)
+                if (stg > 0 && maxDim <= 3.2f && p.Mat != Mat.Glass)
                 {
                     var fb = Fracture.ForBox(p.C, p.S, p.Rot);
                     fb.Held = HeldSides(p, pieces);
