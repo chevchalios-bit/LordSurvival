@@ -165,6 +165,10 @@ public partial class SpielVorschau : Node3D
                     // --stufen: jede Spalte eine Schadensstufe 0..4 (Wand 5 breit), für QS-Bilder aller Stufen in einem Bild
                     st.Pieces[id].Hp = 1000f * (_a.ContainsKey("stufen") ? new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[Math.Min(x, 4)] : hp);
                 }
+                // --dach <bmat>: Pultdach aus Schrägen über der Wand (3 Reihen, 45°, Neigung zur Kamera +z, 1 m Überstand), für Dachmaterialien
+                if (_a.TryGetValue("dach", out var dl) && Enum.TryParse<BMat>(dl[^1], true, out var dm))
+                    for (int x = 0; x < bw; x++) for (int k = 0; k < 3; k++)
+                        st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Schraege, Rot4 = 2, Mat = Mat.Wood, Block = (sbyte)dm, C = new Vector3(x - bw / 2f + 0.5f, bh + k + 0.5f, 1.5f - k), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
                 var wn = st.Instantiate();
                 _inhalt.AddChild(wn);
                 // Liste P (Leistung): Dreiecke und Flächen der Wand ausgeben, damit die Kosten je Stufe belegbar sind.

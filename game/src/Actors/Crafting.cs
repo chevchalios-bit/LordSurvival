@@ -57,6 +57,8 @@ public static class Craft
             // Innenwände (Musterhaus 8.12., vorläufige Werte bis Game Designer): wie Putzmauerwerk plus Stoff als Tapete, Holz wie Bretter
             ("tapete", "Tapezierte Wand", StationKind.Betonmischer, new[] { ("ziegel", 6), ("lehm", 2), ("stoff", 1) }, 40),
             ("vertaefelung", "Holzvertäfelung", StationKind.Werkbank, new[] { ("brett", 5), ("naegel", 4) }, 16),
+            ("holzgestrichen", "Stülpschalung gestrichen", StationKind.Werkbank, new[] { ("brett", 5), ("naegel", 4) }, 16),   // vorläufig wie Vertäfelung (Farbe folgt mit Game Designer)
+            ("schindel", "Bitumenschindeln", StationKind.Werkbank, new[] { ("brett", 4), ("naegel", 6) }, 16),
         };
         foreach (var m in mats)
             for (int sh = 0; sh < LordSurvival.World.Blocks.LegacyCount; sh++)

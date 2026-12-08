@@ -169,10 +169,10 @@ public static class Art
 
     /// <summary>Scan je Blockmaterial: Ordner, Scanfläche in m (aus material.json), Muster (0 gewachsen, 1 gebaut), Farbe.</summary>
     public sealed record ScanDef(string Dir, float SizeM, int Pattern, bool MirrorU = true, bool MirrorV = false, int Shift = 0, float StepV = 0f,
-        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null, Vector2? Fiber = null, float Board = 0f, float InnerMetal = 0f, Vector2? Brick = null, float Rebar = 0f, float Joint = 0f, float Panels = 0f, float PanelTone = 0f, float Columns = 0f, float SizeV = 0f, float Wallpaper = 0f, float Gloss = 1f);
+        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null, Vector2? Fiber = null, float Board = 0f, float InnerMetal = 0f, Vector2? Brick = null, float Rebar = 0f, float Joint = 0f, float Panels = 0f, float PanelTone = 0f, float Columns = 0f, float SizeV = 0f, float Wallpaper = 0f, float Gloss = 1f, float Clapboard = 0f, float Shingle = 0f);
 
     /// <summary>
-    /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton, Tapete, Vertaefelung.
+    /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton, Tapete, Vertaefelung, HolzGestrichen, Schindel.
     /// Holz und Stahlbeton sind auf das 1-m-Blockraster gebaut (Asset-Thread): Kachel = Block, Fugen auf den Blockkanten.
     /// </summary>
     public static readonly ScanDef[] BlockDefs =
@@ -188,7 +188,11 @@ public static class Art
         // Innenwände (Musterhaus 8.12.): Tapete auf Putz (Muster im Shader, je Raum gewählt, verblasst, Flecken, abgelöste Bahnen),
         // Vertäfelung aus dem Naturholz-Scan mit schmalen senkrechten Brettern, dunkel lasiert und matt glänzend
         new("putz", 2.0f, 0, Cell: 0.8f, Dirt: 0f, Stains: 0.05f, Inner: new Color(0.42f, 0.29f, 0.22f), Wallpaper: 1f),
-        new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0f, Tone: 0.05f, Stains: 0.06f, Tint: new Color(0.62f, 0.44f, 0.30f), Gloss: 0.6f, Inner: new Color(0.55f, 0.45f, 0.33f), Fiber: new Vector2(1.6f, 0.12f), Board: -0.1f),
+        new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0f, Tone: 0.05f, Stains: 0.06f, Tint: new Color(0.95f, 0.70f, 0.48f), Gloss: 0.6f, Inner: new Color(0.55f, 0.45f, 0.33f), Fiber: new Vector2(1.6f, 0.12f), Board: -0.1f),
+        // Außen (Musterhaus 8.12., 7-Days-Vorbild ref_02/ref_06): Stülpschalung gestrichen (Bretter, Lack, Fehlstellen im Shader),
+        // Bitumenschindeln für Dachformen (Schindeln nur auf Flächen mit Neigung nach oben, Stirnseiten bleiben Naturholz)
+        new("holz_natur", 2.0f, 1, MirrorU: false, Dirt: 0.2f, Tone: 0.04f, Stains: 0.08f, Inner: new Color(0.55f, 0.45f, 0.33f), Fiber: new Vector2(1.6f, 0.12f), Board: 0.18f, Clapboard: 1f),
+        new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0.1f, Tone: 0.04f, Stains: 0.05f, Inner: new Color(0.30f, 0.27f, 0.24f), Fiber: new Vector2(1.6f, 0.12f), Board: -1f / 6f, Shingle: 1f),
     };
     private static readonly Material[] _blockMats = new Material[Enum.GetValues<BMat>().Length];
 
@@ -219,6 +223,8 @@ public static class Art
         m.SetShaderParameter("spalten_je_kachel", d.Columns);
         m.SetShaderParameter("tapete", d.Wallpaper);
         m.SetShaderParameter("glanz", d.Gloss);
+        m.SetShaderParameter("stuelp", d.Clapboard);
+        m.SetShaderParameter("schindel", d.Shingle);
         if (d.InnerMetal > 0f) m.SetShaderParameter("schaden_metall", d.InnerMetal);
         if (d.Brick is Vector2 br)
         {
