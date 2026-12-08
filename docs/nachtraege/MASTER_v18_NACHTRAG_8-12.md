@@ -14,7 +14,17 @@ Trefferpunkte aller Baustoffe, Öffnungsblöcke, Weltbauteile und Objekte aus ma
 ## D. Horde: übrige Zombies ruhen, vereinfachte KI (Lord 7.12./8.12.; Kapitel 10g)
 In der Blutmondnacht sind nur Hordenzombies aktiv, reguläre ruhen (Ruhemodus im Spielstand). Obergrenze aktive Horde AliveMax 150, mehr erst nach Leistungsnachweis L8 mit Endgrafik (LP-9). Hordenzombies kennen die Position des Spielers ohne Wahrnehmung; ab 12 m planen sie jeden zweiten Takt neu, nah, im Haus und auf Treppen volle KI. Verhalten sichtbar gleich (Test). Siehe auch NACHTRAG_BLUTMOND_2_7-12.md (Stufenleiter, Ruhemodus, Änderung 3).
 
-## E. Rezepte nach Undead Legacy (Lord 8.12.; Kapitel 08) – Wortlaut von Lord wird nachgetragen
-## F. Waffen aus Einzelteilen (Lord 8.12.; Kapitel 07/08) – Wortlaut von Lord wird nachgetragen
-## G. Wetter nach dem Atmo-Mod (Lord 8.12.; Kapitel 03/04b/12) – Wortlaut von Lord wird nachgetragen
-## H. Gebäude ohne Grundplatte nach den Referenzbildern (Lord 8.12.; Kapitel 01d/04d) – Wortlaut von Lord wird nachgetragen
+## E. Rezepte nach Undead Legacy (Lord 8.12. 09:00: „Rezepte etc sollten sich an undead legacy orientieren....ausser es ist anders gewünscht“; Kapitel 08, 12a)
+Rezepte, Stationen, Zutaten, Herstellzeiten und Freischaltung orientieren sich an Undead Legacy (Vorbild: Lords Mods/UndeadLegacy/Config, ul.subquake.com), mit eigenen Namen und Texten. Abweichung nur auf Lords Wunsch. Abgabe: Rezeptliste mit Vorbild-Zuordnung je Rezept, Abnahme Game Designer.
+
+## F. Schusswaffen aus Einzelteilen (Lord 8.12. 08:55: „Waffenteilen......bolzen und Feder, Pistolen Gehäuse und Magazin und Schlitten als Rezept zb.....so in der Art bei allen Schusswaffen“; Kapitel 07, 08)
+Jede Schusswaffe wird aus Waffenteilen hergestellt (Beispiel Pistole: Gehäuse/Rahmen, Schlitten, Lauf, Magazin, Bolzen und Feder). Teile sind Beute, Händlerware und herstellbar nach E. Gilt für alle Schusswaffen. Teilemodelle passen maßlich zur Waffe (Liste M).
+
+## G. Wetter nach Lords Atmo-Mod (Lord 8.12. 09:06: „sehr stark an dem System aus dem Atmo Mod aus meinem 7 days to die orientiern“; Kapitel 03, 04b, 12)
+Wetterzustände, Übergänge, Häufigkeiten je Biom, Wind, Niederschlag, Nebel, Gewitter, Licht- und Klangwirkung folgen sehr stark dem System aus Lords 7DtD-Atmo-Mod (nur lesen, eigene Umsetzung). Abgabe mit Gegenüberstellung Mod ↔ Spiel je Zustand.
+
+## H. Gebäude ohne Grundplatte, nach den Referenzbildern (Lord 8.12. 09:23–09:28: „Die Gebäude stehen jetzt auf so komischen Grundplatten!? … so sein wie im Vorbild 7 days“, „Muss alles nicht exakt so aussehen, aber nach diesen Vorbildern, das gilt für alle Gebäude“; Kapitel 01d, 04d, 04a Referenz)
+Gebäude sitzen wie im Vorbild direkt im Gelände: Fundament/Sockel folgt dem Gelände bzw. das Gelände wird an das Gebäude angeglichen; keine sichtbare Grundplatte oder Betonplatte unter Häusern. Gilt für alle Gebäudearten. Prüfung gegen referenz/optik_7days (intern, nichts kopieren).
+
+## I. Hordennacht: alle anderen Zombies abgeschaltet (Lord 8.12. 09:31; Kapitel 10g)
+„In den Hordennächten … alle anderen Zombies abschalten … man verteidigt seine Base und lootet nicht.“ Bestätigt D: In der Blutmondnacht sind nur Hordenzombies aktiv, alle übrigen sind abgeschaltet (kein Takt, nicht gezeichnet); nach der Nacht wieder wie zuvor.
