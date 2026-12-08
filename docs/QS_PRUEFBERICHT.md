@@ -22,7 +22,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - GESPERRT: Kisten-/Rucksackfenster (PC-Release 9–14 ms CPU, P1 R); R4d Treppen nach Nachtrag R (POI-Designer, 5ba44a47 in Arbeit, 4 Steilkanten-Häuser); POI-Bauer 2 R1/R2 (S12 steril, Parkplatz); TA-innen-musterhaus (Tapete/Efeu/Flecken); Möbel bett_einzel/nachttisch (Maßstab).
 - Wartet: POI-Bauer 3 R2/#57, #59 Wanduhr, Deko Probe 2 (Fab-Lizenz, Bild-QS), Möbel 3c (Bau/Welt R58 Nachweise), Walddach 2b00231f (Bilder), Stadtbild R3, Ruckler tag1 (Bisect), PC-Messläufe ohne Fremdlast.
 - Neue Regeln heute abend: Nachtrag P + Liste S1–S18 (nicht steril, Innenräume, keine Kopie), Q (Griffe nur vorläufig), R (Treppen bis Boden, nicht abstehend; Schrittmaß nur P2). Rauchtest Pflicht bei Welt/POI.
-- Discord: zuletzt Nr. 364, nächste 365.
+- Discord: zuletzt Nr. 366, nächste 367.
 
 ## Verlauf ab 8.12. 21:00 Berlin (davor: docs/archiv/QS_PRUEFBERICHT_8-12-2000_bis_2100.md, docs/archiv/QS_PRUEFBERICHT_8-12-1900_bis_2000.md, docs/archiv/QS_PRUEFBERICHT_8-12-1740_bis_1900.md, docs/archiv/QS_PRUEFBERICHT_8-12-1500_bis_1740.md, docs/archiv/QS_PRUEFBERICHT_8-12-1000_bis_1500.md)
 
@@ -63,3 +63,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 21:58 Berlin: **ENDFREIGABE Ober-QS haengeleuchte** (Bild/Maßstab/Bau-Welt frei; P2 Glas flach). tischlampe: Bild + Bau/Welt frei, aber 0,20 m wirkt neben Kommode wie Spielzeug → Maßstab entscheidet (Nachtrag P authentisch), bis dahin keine Endfreigabe. schrank_gross: Deckelebene 0,00 cm, wartet Bau/Welt-Debugbild.
 - 8.12. 21:59 Berlin: tischlampe GESPERRT (Maßstab P1: 0,20 m, Soll 0,35–0,60 m) → ersetzen, nicht strecken, bis dahin nicht im Musterhaus.
 - 8.12. 22:00 Berlin: **ENDFREIGABE Ober-QS schrank_gross** (Bau/Welt R58e Deckel 0,00 cm, Bild/Maßstab frei, Fab-Standard). Musterhaus 3c: 5 von 6 endfrei (tischlampe gesperrt). Discord 365–366.
+- 8.12. 22:00 Berlin: Discord Schrank/Hängeleuchte 365–366 gesendet. Nächste Nr. 367.
