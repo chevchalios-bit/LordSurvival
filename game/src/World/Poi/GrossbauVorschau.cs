@@ -45,8 +45,22 @@ public partial class GrossbauVorschau : Node3D
         var punkt = System.Environment.GetEnvironmentVariable("LS_GB_PUNKT");
         if (!string.IsNullOrEmpty(punkt))
         {
-            var a = punkt.Split(',').Select(int.Parse).ToArray();
-            var c = L.Mitte(a[0], a[1]);
+            // „tuer“: Innenseite der ersten Doppeltür im Erdgeschoss (Innenbild aus der Türlaibung)
+            int[] a;
+            Vector2 c;
+            if (punkt == "tuer")
+            {
+                var d = info.Ops.Where(kv => kv.Key.s == 0 && kv.Value == Grossbau.Op.Doppeltuer).Select(kv => kv.Key).OrderBy(k => k.x * o.X + k.z * o.Y).First();
+                c = new Vector2(d.x + 0.5f, d.z + 0.5f);
+                a = new[] { 0, 0, 0 };
+                var ij = Enumerable.Range(0, L.W + 1).SelectMany(i => Enumerable.Range(0, L.D + 1).Select(j => (i, j))).First(q => L.Zelle(q.i, q.j) == (d.x, d.z));
+                a = new[] { ij.i, ij.j, 0 };
+            }
+            else
+            {
+                a = punkt.Split(',').Select(int.Parse).ToArray();
+                c = L.Mitte(a[0], a[1]);
+            }
             root.Position = new Vector3(-c.X, -(p.Yg + 3 * a[2]) + PoiVorschau.Sockel, -c.Y);
             // Figuren im Blickfeld: geradeaus 3 m, links und rechts davon
             foreach (var (dj, di) in new[] { (3, 0), (2, 2), (2, -2) })
