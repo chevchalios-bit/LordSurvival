@@ -148,6 +148,21 @@
    "wirkt_auf": "BloodMoonSettings.AliveMax"
   },
   {
+   "schluessel": "hordenzombies_je_spieler",
+   "name": "Hordenzombies je Spieler",
+   "kategorie": "Blutmond",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    25,
+    400
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD „Blood Moon Count“ (Zombies je Spieler); Deckel bleibt blutmond_gegner_max",
+   "eingebaut": true,
+   "wirkt_auf": "BloodMoon.Pp (Wellengröße und gleichzeitige Gegner je Spieler)"
+  },
+  {
    "schluessel": "blutmond_an",
    "name": "Blutmond",
    "kategorie": "Blutmond",

@@ -246,7 +246,7 @@ public static class GameDesignTest
         return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
     }
 
-    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor" };
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor", "hordenzombies_je_spieler" };
 
     private static (bool, string) SettingsValid()
     {
@@ -274,7 +274,7 @@ public static class GameDesignTest
         Eq("tageslaenge", (float)clock.RealMinutesPerDay); Eq("blutmond_intervall", bm.Interval); Eq("blutmond_fenster", bm.Window);
         Eq("blutmond_warnung", bm.WarnHour); Eq("blutmond_gegner_max", bm.AliveMax);
         Eq("tageslaenge", 60f); Eq("blutmond_intervall", 7); Eq("blutmond_gegner_max", 150);
-        if (GameSettings.ZombieSpeedDay != 1f || GameSettings.ZombieSpeedNight != 1f || GameSettings.LootAmount != 1f || GameSettings.HungerRate != 1f || GameSettings.ThirstRate != 1f) bad.Add("Faktor ≠ 1");
+        if (GameSettings.ZombieSpeedDay != 1f || GameSettings.ZombieSpeedNight != 1f || GameSettings.LootAmount != 1f || GameSettings.HordePerPlayer != 1f || GameSettings.HungerRate != 1f || GameSettings.ThirstRate != 1f) bad.Add("Faktor ≠ 1");
         return (bad.Count == 0, bad.Count == 0 ? "Uhr 60 min/Tag, Blutmond alle 7±1 Tage ab 18 Uhr Warnung, 150 Gegner, alle Faktoren 100 %" : string.Join("; ", bad));
     }
 
@@ -294,6 +294,9 @@ public static class GameDesignTest
             bool hungerOk = sv.Food == f0 && MathF.Abs((w0 - sv.Water) - 2f * (w0 - sv1.Water)) < 1e-3f;
             GameSettings.Set("zombie_tempo_nacht", 150);
             bool zOk = GameSettings.ZombieSpeedNight == 1.5f && GameSettings.ZombieSpeedDay == 1f;
+            int h0 = BloodMoon.MaxAlive(40, 1); GameSettings.Set("hordenzombies_je_spieler", 200); int h2 = BloodMoon.MaxAlive(40, 1), hCap = BloodMoon.MaxAlive(40, 8);
+            bool hOk = h2 == Math.Min(BloodMoon.S.AliveMax, 2 * h0) && hCap == BloodMoon.S.AliveMax && BloodMoon.Pp(BloodMoon.EndlessNum) == BloodMoon.EndlessNum;
+            zOk &= hOk;
             float clamped = GameSettings.Set("tageslaenge", 1000);
             GameSettings.Set("blutmond_intervall", 14); GameSettings.Set("blutmond_gegner_max", 64);
             var clock = new WorldClock(); var bm = new BloodMoonSettings(); GameSettings.Apply(clock, bm);
@@ -301,7 +304,7 @@ public static class GameDesignTest
             bool saveOk = GameSettings.SaveUser().Contains("blutmond_intervall") && !GameSettings.SaveUser().Contains("blutmond_fenster");
             GameSettings.ResetAll(); bool loadOk = GameSettings.LoadUser("{\"beute_menge\": 50, \"gibt_es_nicht\": 3}") == null && GameSettings.LootAmount == 0.5f;
             bool ok = lootRatio > 1.8f && lootRatio < 2.2f && hungerOk && zOk && applyOk && saveOk && loadOk;
-            return (ok, $"Beute ×{lootRatio:0.00} bei 200 %, Hunger 0 % ok={hungerOk}, Durst 200 % doppelt, Zombies nachts 150 % ok={zOk}, Tageslänge 1000→{clamped}, Uhr/Blutmond übernommen={applyOk}, Datei nur Geändertes={saveOk}, Laden={loadOk}");
+            return (ok, $"Beute ×{lootRatio:0.00} bei 200 %, Hunger 0 % ok={hungerOk}, Durst 200 % doppelt, Zombies nachts 150 % und Horde je Spieler 200 % ({h0}→{h2}, 8 Spieler gedeckelt {hCap}) ok={zOk}, Tageslänge 1000→{clamped}, Uhr/Blutmond übernommen={applyOk}, Datei nur Geändertes={saveOk}, Laden={loadOk}");
         }
         finally { GameSettings.ResetAll(); }
     }
