@@ -173,6 +173,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-37 | erledigt (g9tovz 07132a16: Laibung volle Wandteile, Öffnung 1,00 m, mit Türblatt 0,91 m, Test) | POI v1 r3 (7c8b59c): Haustür, Anbautür lichte Breite 0,75 m zwischen ¼-Wänden (QS_CHECK Liste M). Soll ≥0,80 m (3.2). Vorschlag: Laibung je Seite ≤0,10 m oder Tür-Laibungsteil statt ¼-Wand an der Öffnung. | POI-Designer |
 | M-38 | erledigt (07132a16: Tor 3 × 2,50 m, Sturz, Test) | POI-Garagentor 3 × 2,0 m; Tabelle 3.2 nennt Garagentor 3 × 3 bis 5 × 3 (Vorbild). Bei Freigabe M-36 übersehen. Soll (Ober-QS 7.12.): Pkw-Garagentor licht ≥2,20 m hoch, ≥2,50 m breit. | POI-Designer, Ober-QS |
 | M-39 | P1 | Garagentor (g9tovz 07132a16): 3 × 2,50 m mit Sturz q_r8_r4_m2. Lord 8.12.: Öffnungen in ganzen Blöcken wie 7 Days → Tor 3 × 3 Blöcke ohne Sturz (Garagenwand mindestens 3 hoch, Traufe dann über 3,0). | POI-Designer |
+| M-40 | P2 | Türen/Tore als Blöcke fehlen (Block-Designer 8.12.): Katalog hat nur Teilöffnungen (tuer, to_*, fo_*) = Deko; Schaubild-Haus F3 Tür 2 × to_7_8_r. Soll: mehrzellige Tür-/Torblöcke in allen Vorbildgrößen (M2-27h), Blatt füllt Block (Fuge ≤ 2 cm), offen ≥ 0,80 × 1,875 licht, Klinke 1,00–1,05, Glasblock 1 × 1. | Block-Designer |
 
 ## 6. Werkzeug
 
