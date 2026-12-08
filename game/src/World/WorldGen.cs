@@ -42,6 +42,8 @@ public sealed class Building
     /// <summary>Hof als Gruppe (ab ls-gen-3.1, Poi/Hof.cs): Hof-Lot aller Gebäude des Hofs und Seite der Zufahrt mit dem Hoftor
     /// (Seite wie DoorSide, −1 = kein Hof). Zaun, Tor und Stützmauern baut der Plan des Bauernhauses.</summary>
     public Rect2 Yard;
+    /// <summary>Variante einer angemeldeten Art (ab ls-gen-3.1), einmal in PlanKinds festgelegt, damit Öffnungen und Entwurf dieselbe nutzen; −1 = keine.</summary>
+    public int Style = -1;
     public int YardGate = -1;
     /// <summary>Garagenfläche (ls-gen-3.0, PoiBlocks.Garage): 6 m entlang der Seitenwand GarageSide ab der Hausfront (Türseite;
     /// liegt die Tür gegenüber, ab der Ecke mit kleinerer Koordinate), 4 m nach außen. Leer ohne Garage.</summary>
@@ -582,6 +584,8 @@ public sealed partial class WorldGen
         WriteSettlementReport();
         WriteBunkerReport();
         PadBuildings();
+        // Gelände um Block-Häuser ist jetzt eingeebnet/angeschüttet: Händler auf die neue Höhe setzen (Code-QS #18: Handelsposten schwebte)
+        if (BlockHouses) foreach (var t in Traders) t.Pos = new Vector3(t.Pos.X, Height(t.Pos.X, t.Pos.Z), t.Pos.Z);
         Log.AppendLine($"Aufträge (Kapitel 09): {Boards.Count} Aushänge, {Quests.Count} Aufträge · " + string.Join(", ", Quests.GroupBy(q => q.Type).Select(g => $"{g.Key} {g.Count()}")));
     }
 
@@ -811,7 +815,7 @@ public sealed partial class WorldGen
                     {
                         // ls-gen-3.0 (Lord 8.12.: keine „Grundplatten“, wie 7 Days): Gelände läuft bis an den Sockel heran.
                         // Abtrag und Aufschüttung auf 0,3 m unter Fußboden, außen Böschung 1:2 zurück zum alten Gelände
-                        float pad = yard ? b.BaseY + 0.05f : b.BaseY - 0.3f, run = MathF.Max(0, d - Cell) * 0.5f;
+                        float pad = yard ? b.BaseY : b.BaseY - 0.3f, run = MathF.Max(0, d - Cell) * 0.5f;
                         float cut = pad + run, fill = pad - run;
                         float nh = _h[k] > cut ? cut : _h[k] < fill ? MathF.Min(fill, _h[k] + 1.5f) : _h[k];   // Aufschüttung höchstens 1,5 m (Hang: höherer Sockel wie im Vorbild; Straßen/Brücken unberührt)
                         if (nh == _h[k]) continue;
@@ -837,7 +841,7 @@ public sealed partial class WorldGen
             ? new Rect2(n.X > 0 ? g.End.X : g.Position.X - deep, g.Position.Y, deep, g.Size.Y)
             : new Rect2(g.Position.X, n.Y > 0 ? g.End.Y : g.Position.Y - deep, g.Size.X, deep);
         ap = ap.Merge(g);
-        float pad = b.BaseY + 0.02f;
+        float pad = b.BaseY;   // nie über BaseY (TerrainInHousesTest: kein Gelände im Gebäude)
         const float mg = 8f;
         int i0 = Math.Max(0, (int)MathF.Floor((ap.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((ap.End.X + mg + Half) / Cell));
         int j0 = Math.Max(0, (int)MathF.Floor((ap.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((ap.End.Y + mg + Half) / Cell));
@@ -1197,13 +1201,18 @@ public sealed class StaticGrid
     public bool PushOut(ref float x, ref float z, float r) => PushOut(ref x, ref z, r, float.NaN, out _);
 
     /// <summary>Wie PushOut, aber nur Boxen in Körperhöhe (y = Füße; NaN = alle) und mit der zuletzt berührten Box.</summary>
-    public bool PushOut(ref float x, ref float z, float r, float y, out int hit)
+    public bool PushOut(ref float x, ref float z, float r, float y, out int hit, int depth = 0)
     {
         hit = -1;
-        int cx = (int)MathF.Floor(x / _cell), cz = (int)MathF.Floor(z / _cell);
+        // nur die Zellen, die der Kreis samt Spielraum berührt (Zelle 16 m: meist 1 statt 9 Nachschläge, LP-14).
+        // Jede Box steht in allen Zellen, die sie überdeckt; der Spielraum deckt mehrere Schübe je Aufruf ab.
+        float mg = r + PushMargin;
+        int x0 = (int)MathF.Floor((x - mg) / _cell), x1 = (int)MathF.Floor((x + mg) / _cell);
+        int z0 = (int)MathF.Floor((z - mg) / _cell), z1 = (int)MathF.Floor((z + mg) / _cell);
+        float sx = x, sz = z;
         bool moved = false;
-        for (int gx = cx - 1; gx <= cx + 1; gx++)
-            for (int gz = cz - 1; gz <= cz + 1; gz++)
+        for (int gx = x0; gx <= x1; gx++)
+            for (int gz = z0; gz <= z1; gz++)
             {
                 if (!_cells.TryGetValue(Key(gx, gz), out var l)) continue;
                 foreach (int id in l)
@@ -1228,8 +1237,17 @@ public sealed class StaticGrid
                     moved = true; hit = id;
                 }
             }
+        // weit aus einer Box gesprungen (Kreismitte lag innen): am neuen Ort noch einmal prüfen
+        if (moved && (MathF.Abs(x - sx) > PushMargin || MathF.Abs(z - sz) > PushMargin) && depth == 0)
+        {
+            PushOut(ref x, ref z, r, y, out int h2, 1);
+            if (h2 >= 0) hit = h2;
+        }
         return moved;
     }
+
+    /// <summary>Spielraum um den Kreis für die Zellwahl in PushOut (m). Test: großer Wert = alle Zellen im Umkreis als Vergleich.</summary>
+    public float PushMargin = 1f;
 
     /// <summary>Erste Box an dieser Stelle (Index), sonst -1.</summary>
     public int Find(float x, float z, float margin = 0)

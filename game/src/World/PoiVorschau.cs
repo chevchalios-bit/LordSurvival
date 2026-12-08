@@ -105,6 +105,14 @@ public partial class PoiVorschau : Node3D
                     var hit = order.FirstOrDefault(g => Roof(g.Key.Item5) == wantForm.Item1 && (wantForm.Item2 == '-' || (wantForm.Item2 == 'G' ? g.Key.Item3 : g.Key.Item2)));
                     if (hit != null) order.Insert(0, hit);
                 }
+                // Hütte: drei feste Formen (Bild-QS/Bau-Welt R4d P1: V2 war Doppel von V0) – 0 First quer mit Vordach, 1 First längs ohne, 2 First längs mit Vordach (sonst quer ohne)
+                if (kind == BuildingKind.Hut)
+                {
+                    var wants = new[] { new[] { ("quer", true) }, new[] { ("laengs", false) }, new[] { ("laengs", true), ("quer", false) } }[nr % 3];
+                    var hit = wants.Select(t => order.FirstOrDefault(g => Roof(g.Key.Item5) == t.Item1 && g.Key.Item1 == t.Item2)).FirstOrDefault(g => g != null);
+                    if (hit == null) { pick = default; continue; }   // Form im nächsten Seed suchen
+                    pick = hit.First(); seed = sd; break;
+                }
                 int idx = kind == BuildingKind.House && order.Count > 0 && Roof(order[0].Key.Item5) == new[] { "laengs", "quer", "flach", "laengs", "quer" }[nr % 5] ? 0 : nr;
                 if (order.Count > 0) pick = order[idx % order.Count].First();
             }

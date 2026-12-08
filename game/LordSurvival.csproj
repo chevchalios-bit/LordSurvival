@@ -10,5 +10,7 @@
   <ItemGroup>
     <!-- Spielregeln als Daten (Game Designer, docs/SPIELREGELN.md): eingebettet, damit der Export sie ohne Filter enthält -->
     <EmbeddedResource Include="data/*.json" />
+    <!-- Änderungsprotokoll je Version (Menü „Neu in …“, Discord über Aktualisieren.bat) -->
+    <EmbeddedResource Include="data/aenderungen.md" />
   </ItemGroup>
 </Project>

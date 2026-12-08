@@ -299,7 +299,7 @@ public partial class Player : CharacterBody3D
 
         KeepInWorld();
         if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("angriff")) && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
-        if (!BuildMode && InputMap.HasAction("nachladen") && Input.IsActionJustPressed("nachladen")) Reload();
+        if (!BuildMode && InputMap.HasAction(LordSurvival.Core.SN.S("nachladen")) && Input.IsActionJustPressed(LordSurvival.Core.SN.S("nachladen"))) Reload();
         ReloadStep(dt);
         AimStep(dt);
     }
@@ -311,7 +311,7 @@ public partial class Player : CharacterBody3D
     {
         var def = Weapons.WeaponDefs.Get(Craft.WeaponOf(Inv, Held) ?? "faust");
         bool want = def.Fern && !BuildMode && _reloadLeft < 0f && Input.MouseMode == Input.MouseModeEnum.Captured
-            && InputMap.HasAction("guertel_benutzen") && Input.IsActionPressed("guertel_benutzen");
+            && InputMap.HasAction(LordSurvival.Core.SN.S("guertel_benutzen")) && Input.IsActionPressed(LordSurvival.Core.SN.S("guertel_benutzen"));
         if (Aim <= 0f) _baseFov = Cam.Fov;
         float was = Aim;
         Aim = Mathf.MoveToward(Aim, want ? 1f : 0f, dt / 0.18f);
@@ -357,13 +357,16 @@ public partial class Player : CharacterBody3D
         if (!c)
         {
             // nur aufstehen, wenn über dem Kopf Platz ist
-            var q = new PhysicsShapeQueryParameters3D
+            // B41-3: Knoten einmal anlegen statt Abfrage, Form und Ergebnisliste je Aufstehen
+            if (_standCheck == null)
             {
-                Shape = new CapsuleShape3D { Radius = Radius * 0.9f, Height = StandHeight },
-                Transform = new Transform3D(Basis.Identity, GlobalPosition + new Vector3(0, StandHeight / 2 + 0.05f, 0)),
-                Exclude = new Godot.Collections.Array<Rid> { GetRid() },
-            };
-            if (GetWorld3D().DirectSpaceState.IntersectShape(q, 1).Count > 0) return;
+                _standCheck = new ShapeCast3D { TopLevel = true, Enabled = false, CollisionMask = uint.MaxValue, MaxResults = 1, TargetPosition = Vector3.Zero,
+                    Shape = new CapsuleShape3D { Radius = Radius * 0.9f, Height = StandHeight } };
+                _standCheck.AddException(this); AddChild(_standCheck);
+            }
+            _standCheck.GlobalPosition = GlobalPosition + new Vector3(0, StandHeight / 2 + 0.05f, 0);
+            _standCheck.ForceShapecastUpdate();
+            if (_standCheck.IsColliding()) return;
         }
         _crouch = c;
         float h = c ? CrouchHeight : StandHeight;
@@ -388,39 +391,60 @@ public partial class Player : CharacterBody3D
     /// <summary>Kantengriff oder Überwinden: prüft Wand, Oberkante, Kopffreiheit und Landefläche am aktuellen Bauzustand.</summary>
     // Code-QS 0.41 (GC im Takt): Abfragen einmal anlegen und wiederverwenden
     private static readonly float[] LedgeHeights = { 0.2f, 0.45f, 1.0f, 1.6f };   // 0,2 m: niedrige Stufen (Code-QS 0.41)
-    private PhysicsRayQueryParameters3D _ledgeRay, _ledgeDown;
-    private PhysicsShapeQueryParameters3D _ledgeShape;
-    private Godot.Collections.Array<Rid> _ledgeEx;
+    // B41-3: IntersectRay/IntersectShape legen je Aufruf Godot-Dictionaries/Arrays an. RayCast3D/ShapeCast3D-Knoten
+    // (oberste Ebene, abgeschaltet, nur per Force…Update) liefern Punkt und Normale ohne Speicherbelegung.
+    private RayCast3D _ledgeCast;
+    private ShapeCast3D _ledgeShape, _standCheck;
+    /// <summary>Prüfhilfe B41-3: Speicherbelegung in TryLedge messen (nur Rauchtest).</summary>
+    public static bool MeasureLedge; public static long LedgeAllocBytes; public static int LedgeCalls;
 
-    public static bool DebugStep = System.Environment.GetEnvironmentVariable("LS_STEPDBG") != null;
+    private bool LedgeRay(Vector3 from, Vector3 to, out Vector3 pos, out Vector3 normal)
+    {
+        _ledgeCast.GlobalPosition = from; _ledgeCast.TargetPosition = to - from;
+        _ledgeCast.ForceRaycastUpdate();
+        if (!_ledgeCast.IsColliding()) { pos = normal = Vector3.Zero; return false; }
+        pos = _ledgeCast.GetCollisionPoint(); normal = _ledgeCast.GetCollisionNormal(); return true;
+    }
+
     private bool TryLedge(float maxRel, bool vaultOnly = false)
     {
-        var space = GetWorld3D().DirectSpaceState;
+        if (_ledgeCast == null)
+        {
+            _ledgeCast = new RayCast3D { TopLevel = true, Enabled = false, CollisionMask = uint.MaxValue };
+            _ledgeCast.AddException(this); AddChild(_ledgeCast);
+            _ledgeShape = new ShapeCast3D { TopLevel = true, Enabled = false, CollisionMask = uint.MaxValue, MaxResults = 1, TargetPosition = Vector3.Zero,
+                Shape = new CapsuleShape3D { Radius = Radius * 0.9f, Height = CrouchHeight } };
+            _ledgeShape.AddException(this); AddChild(_ledgeShape);
+        }
+        if (!MeasureLedge) return TryLedgeCore(maxRel, vaultOnly);
+        long a0 = System.GC.GetAllocatedBytesForCurrentThread();
+        bool r = TryLedgeCore(maxRel, vaultOnly);
+        LedgeAllocBytes += System.GC.GetAllocatedBytesForCurrentThread() - a0; LedgeCalls++;
+        return r;
+    }
+
+    public static bool DebugStep = System.Environment.GetEnvironmentVariable("LS_STEPDBG") != null;
+    private bool TryLedgeCore(float maxRel, bool vaultOnly)
+    {
         var fwd = -GlobalTransform.Basis.Z; fwd.Y = 0; fwd = fwd.Normalized();
         var feet = GlobalPosition;
-        _ledgeEx ??= new Godot.Collections.Array<Rid> { GetRid() };
-        _ledgeRay ??= new PhysicsRayQueryParameters3D { Exclude = _ledgeEx };
-        _ledgeDown ??= new PhysicsRayQueryParameters3D { Exclude = _ledgeEx };
-        Godot.Collections.Dictionary hit = null;
+        bool hit = false; Vector3 hp = default, n = default;
         foreach (float hgt in LedgeHeights)
         {
-            _ledgeRay.From = feet + Vector3.Up * hgt; _ledgeRay.To = feet + Vector3.Up * hgt + fwd * 0.85f;
-            var r = space.IntersectRay(_ledgeRay);
-            if (r.Count > 0) { var rn = (Vector3)r["normal"]; if (rn.Y > 0.6f) continue; hit = r; break; }   // Hang/Boden: nächste Höhe prüfen
+            if (!LedgeRay(feet + Vector3.Up * hgt, feet + Vector3.Up * hgt + fwd * 0.85f, out var rp, out var rn)) continue;
+            if (rn.Y > 0.6f) continue;   // Hang/Boden: nächste Höhe prüfen
+            hit = true; hp = rp; n = rn; break;
         }
-        if (hit == null) { if (DebugStep) GD.Print($"LEDGE kein Treffer feet {feet}"); return false; }
-        var hp = (Vector3)hit["position"]; var n = (Vector3)hit["normal"];
+        if (!hit) { if (DebugStep) GD.Print($"LEDGE kein Treffer feet {feet}"); return false; }
         n.Y = 0;
         if (n.LengthSquared() < 0.3f) return false;
         n = n.Normalized();
         if (n.Dot(-fwd) < 0.45f) return false; // nur frontal greifen
         if (DebugStep) GD.Print($"LEDGE hit {hp} n {n}");
         var probe = hp - n * 0.4f;
-        _ledgeDown.From = new Vector3(probe.X, feet.Y + maxRel + 0.7f, probe.Z); _ledgeDown.To = new Vector3(probe.X, feet.Y + (vaultOnly ? 0.1f : 0.3f), probe.Z);   // Code-QS 0.41: 0,35-m-Stufe liegt oft knapp unter feet+0,3
-        var top = space.IntersectRay(_ledgeDown);
-        if (top.Count == 0) { if (DebugStep) GD.Print("LEDGE keine Oberkante"); return false; }
-        var tp = (Vector3)top["position"];
-        var tn = (Vector3)top["normal"];
+        // Code-QS 0.41: 0,35-m-Stufe liegt oft knapp unter feet+0,3
+        if (!LedgeRay(new Vector3(probe.X, feet.Y + maxRel + 0.7f, probe.Z), new Vector3(probe.X, feet.Y + (vaultOnly ? 0.1f : 0.3f), probe.Z), out var tp, out var tn))
+        { if (DebugStep) GD.Print("LEDGE keine Oberkante"); return false; }
         if (tn.Y < 0.7f) return false; // keine begehbare Oberkante
         float rel = tp.Y - feet.Y;
         if (DebugStep) GD.Print($"LEDGE top {tp} tn {tn} rel {rel:0.00} max {maxRel}");
@@ -428,9 +452,9 @@ public partial class Player : CharacterBody3D
         if (vaultOnly && rel > 1.15f) return false;
         // Kopffreiheit an der Zielposition (geduckt genügt)
         var target = new Vector3(probe.X, tp.Y + 0.05f, probe.Z) - n * 0.15f;
-        _ledgeShape ??= new PhysicsShapeQueryParameters3D { Shape = new CapsuleShape3D { Radius = Radius * 0.9f, Height = CrouchHeight }, Exclude = _ledgeEx };
-        _ledgeShape.Transform = new Transform3D(Basis.Identity, target + new Vector3(0, CrouchHeight / 2 + 0.05f, 0));
-        if (space.IntersectShape(_ledgeShape, 1).Count > 0) { if (DebugStep) GD.Print("LEDGE Kopf blockiert"); return false; }
+        _ledgeShape.GlobalPosition = target + new Vector3(0, CrouchHeight / 2 + 0.05f, 0);
+        _ledgeShape.ForceShapecastUpdate();
+        if (_ledgeShape.IsColliding()) { if (DebugStep) GD.Print("LEDGE Kopf blockiert"); return false; }
         float cost = rel > 1.3f ? 10f : 4f;
         if (Surv.Has(EffectType.Fracture) && rel > 1.0f) return false;
         if (!Surv.UseStamina(cost)) { Message?.Invoke("Zu erschöpft zum Hochziehen."); return false; }
@@ -499,6 +523,7 @@ public partial class Player : CharacterBody3D
             float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id);
             var zone = Vfx.VfxSystem.I?.ZombieHit(hit, o, dir, dmg, Vfx.WoundType.Bullet) ?? Sim.ZoneFor(hit, o, dir);
             Sim.Hit(hit, zone, Vfx.WoundType.Bullet, dmg, dir, Random.Shared, 1f);
+            Sim.Damage(hit, dmg, o);   // Beta P1 8.12.: Schuss zieht Lebenspunkte ab (vorher nur Trefferreaktion)
         }
         if (Inv.Wear(def.Id)) Message?.Invoke($"{Inventory.Defs[def.Id].Name} ist kaputt.");
         // Rückstoß an der Kamera: Lords Werte (senkrecht 0,7–0,9°, seitlich ±0,18°)
@@ -530,6 +555,10 @@ public partial class Player : CharacterBody3D
         int n = Weapons.Ballistik.ReloadCount(RoundsOf(_reloadId), def.Magazin, Inv.Count(def.Munition));
         if (n > 0 && Inv.Take(def.Munition, n)) Rounds[_reloadId] = RoundsOf(_reloadId) + n;
     }
+
+    /// <summary>Tests (Code-QS 8.12.): Angriff über den echten Spielweg auslösen, ohne Abklingzeit; Nahkampftreffer sofort statt per Zeitgeber.</summary>
+    internal void AttackForTest(bool zielen = false) { _attackCd = 0f; _reloadLeft = -1f; if (zielen) Aim = 1f; Attack(); }
+    internal void SwingHitForTest() => SwingHit(Weapons.WeaponDefs.Get(Craft.WeaponOf(Inv, Held) ?? "faust"));
 
     private void Attack()
     {
@@ -617,6 +646,8 @@ public partial class Player : CharacterBody3D
     public const int QuickSlots = 10;
     /// <summary>Aktiver Gürtelplatz 0..9 (Mausrad, Tasten 1–0; Master v18 12a).</summary>
     public int ActiveSlot;
+    /// <summary>Gürteltaste 1–0 (Platz 1–10): wählt nur den Platz, verbraucht und benutzt nichts (QS-A34, Master 12a, B41-6).</summary>
+    public string SelectSlot(int slot1) { if (slot1 < 1 || slot1 > QuickSlots) return null; ActiveSlot = slot1 - 1; return Quick[ActiveSlot]; }
     /// <summary>Ausgerüstete Waffe (Rucksack „Ausrüsten“); gilt, solange der aktive Gürtelplatz keine Waffe ist.</summary>
     public string Equipped;
     /// <summary>Rechtsklick „Ausrüsten“ (Master v18 12a): Waffe in die Hand (in den Gürtel, Platz aktiv); null = Hand leeren.</summary>

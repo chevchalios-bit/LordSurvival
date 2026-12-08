@@ -42,6 +42,7 @@ public static class GameDesignTest
         Try("Regel R-E1: geänderte Einstellungen wirken (Beute, Hunger, Durst, Zombietempo, Uhr, Blutmond)", SettingsTakeEffect);
         Try("Regel R-X1: Erfahrungskurve wie Undead Legacy (18.473 × 1,0405 je Stufe, Deckel ab 60, 1 Skillpunkt je Stufe)", XpCurve);
         Try("Regel R-X2: Erfahrungsquellen (Zombie 500, Aufträge steigend, Einstellung Erfahrung wirkt, Spielstand)", XpSourcesRule);
+        Try("Regel R-C1: Grundrezepte nach Undead Legacy (vereinfacht), entfernte Rezepte erstatten", CraftUl);
         Try("Regel R-Z1: Abbauzeiten wie im Vorbild (±20 %)", BreakTimes);
         Try("Regel R-Z2: Belagerung in der Blutmondnacht (Holz Sekunden, Beton Minuten, Stahl länger)", SiegeWindows);
         Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
@@ -57,6 +58,29 @@ public static class GameDesignTest
         bool ok = a == 18473 && b == 19221 && c60 == c200 && c60 > 150000 && c60 < 200000 && ups == 2 && p.Level == 3 && p.Xp == 5 && p.SkillPoints == 2;
         int kills = (int)Math.Ceiling(a / (double)Progression.KillXp(false));
         return (ok, $"Stufe 1→2 {a}, 2→3 {b}, ab 60 {c60}; {kills} Zombies bis Stufe 2; Aufstieg 2 Stufen → {p.Level}, Rest {p.Xp}, Punkte {p.SkillPoints}");
+    }
+
+    private static (bool, string) CraftUl()
+    {
+        // UL recipes.xml: medicalBandage 2 Stoff, Hand, 5 s; campfire Hand; Abkochen mit Kochtopf; Dosen erwärmen gibt es nicht
+        var v = Craft.Find("verband");
+        bool bandage = v != null && v.Station == StationKind.Hand && v.Minutes == 5 && v.In.SequenceEqual(new[] { ("stoff", 2) });
+        bool fire = Craft.Find("lagerfeuer")?.Station == StationKind.Hand;
+        bool boil = Craft.All.Where(r => r.Out.id == "wasser").All(r => r.Station == StationKind.Lagerfeuer && r.Tool == "kochtopf");
+        bool noCan = Craft.Find("braten") == null;
+        // alter Spielstand mit Auftrag „braten“ in der Warteschlange: Zutaten kommen zurück, nichts stürzt ab
+        var st = new StationState { Kind = StationKind.Lagerfeuer };
+        st.Queue.Add(new CraftJob { Recipe = "braten", Count = 2, Paid = new() { ["konserve"] = 1, ["wasser"] = 1 } });
+        st.Queue.Add(new CraftJob { Recipe = "eintopf", Count = 1, Paid = new() { ["konserve"] = 2, ["wasser"] = 1 } });
+        st.Queue.Insert(0, new CraftJob { Recipe = "braten", Count = 1, Paid = new() { ["konserve"] = 1 } });
+        int purged = Craft.PurgeRemoved(st);   // beim Laden: vor jedem Fenster
+        bool refund = purged == 2 && st.Queue.Count == 1 && st.Queue[0].Recipe == "eintopf" && st.Output.GetValueOrDefault("konserve") == 3 && st.Output.GetValueOrDefault("wasser") == 2;
+        var hand = new StationState { Kind = StationKind.Hand }; var inv = new Inventory();
+        hand.Queue.Add(new CraftJob { Recipe = "braten", Count = 1, Paid = new() { ["konserve"] = 1 } });
+        Craft.Tick(hand, 5f, inv);
+        refund &= hand.Queue.Count == 0 && inv.Count("konserve") == 1;
+        bool ok = bandage && fire && boil && noCan && refund;
+        return (ok, $"Verband {bandage}, Lagerfeuer aus der Hand {fire}, Abkochen mit Kochtopf {boil}, kein Dosen-Erwärmen {noCan}, alter Auftrag erstattet {refund}");
     }
 
     private static Harvest.ToolClass ClassOfMat(BMat m) => m switch { BMat.Holz => Harvest.ToolClass.Wood, BMat.Blech or BMat.Stahl => Harvest.ToolClass.Metal, _ => Harvest.ToolClass.Stone };
@@ -383,7 +407,7 @@ public static class GameDesignTest
         var g = GameRules.D.Graphics;
         bool basic = g.Groups.Length == 8 && g.Presets.Contains(g.Default) && g.Source == "docs/GRAFIKOPTIONEN.md";
         string file = System.IO.Path.Combine(Godot.ProjectSettings.GlobalizePath("res://"), "..", g.Source ?? "");
-        if (!System.IO.File.Exists(file)) return (basic, $"{g.Groups.Length} Gruppen, Standard {g.Default}; {g.Source} liegt nicht neben dem Spiel (Export), Abgleich übersprungen");
+        if (!System.IO.File.Exists(file)) return (basic, $"OFFEN: GRAFIKOPTIONEN.md fehlt ({g.Source} noch nicht auf main, Abgleich der {g.Groups.Length} Gruppen nicht möglich). Sobald die Datei auf main liegt, wird das ein Fehler (Ober-QS P2).");
         var heads = System.IO.File.ReadAllLines(file).Where(l => l.StartsWith("## ")).Select(l => l[3..].TrimStart('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ' ')).ToHashSet();
         var missing = g.Groups.Where(x => !heads.Contains(x)).ToList();
         return (basic && missing.Count == 0, missing.Count == 0 ? $"{g.Groups.Length} Gruppen wie in {g.Source}, Standard {g.Default}" : "fehlt in GRAFIKOPTIONEN.md: " + string.Join(", ", missing));

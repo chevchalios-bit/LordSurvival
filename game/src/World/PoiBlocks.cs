@@ -203,6 +203,19 @@ public static partial class PoiBlocks
         {
             p.KeepFurniture.AddRange(Enumerable.Range(0, b.Furniture.Count));
             p.KeepCrates.AddRange(Enumerable.Range(0, b.Crates.Count));
+            if (own)
+            {
+                // angemeldete Arten: Möbel und Kisten nicht dort, wo der Entwurf Pfosten, Leitern, Boxen oder Innenwände auf den Boden stellt
+                bool Blocked(Rect2 q)
+                {
+                    for (int x = (int)MathF.Floor(q.Position.X); x < (int)MathF.Ceiling(q.End.X); x++)
+                        for (int z = (int)MathF.Floor(q.Position.Y); z < (int)MathF.Ceiling(q.End.Y); z++)
+                            if (p.Cells.TryGetValue((x, p.Yg, z), out var c) && c.Part is Part.Stuetze or Part.Gelaender or Part.Innenwand) return true;
+                    return false;
+                }
+                p.KeepFurniture.RemoveAll(i => Blocked(b.Furniture[i].Rect));
+                p.KeepCrates.RemoveAll(i => Blocked(new Rect2(b.Crates[i].pos - new Vector2(0.55f, 0.4f), new Vector2(1.1f, 0.8f))));
+            }
             if (!own) DiningSet(b, p, new Rng(Rng.Mix((ulong)b.HouseId + 7, 0x7AB1E)));
             ApplyState(b, p, r);
         }
