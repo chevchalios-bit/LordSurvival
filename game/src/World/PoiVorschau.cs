@@ -18,6 +18,15 @@ public partial class PoiVorschau : Node3D
 
     /// <summary>Maßstabsfigur 1,80 m (Maßstab-Wächter, docs/MASSSTAB.md), Füße auf y (Weltraster des Gebäudes).</summary>
     /// <summary>Höhenunterschied des Geländes auf einem Ring 6 m um das Grundstück (Hanglage).</summary>
+    /// <summary>Gestaltungsvariante aus dem Entwurf (Flachdach, First quer, Veranda über ganze Fassade) für die Variantenwahl.</summary>
+    private static string Style(WorldGen w, Settlement s, Building b, int i)
+    {
+        if (!PoiBlocks.Handles(b.Kind)) return "";
+        var p = PoiBlocks.Design(w, b, null, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + i) + 0xB10C)));
+        return (p.Flat ? "|flach" : p.RidgeAcross ? "|quer" : "|laengs") + (p.PorchFull ? "|veranda_ganz" : "");
+    }
+    private static string Roof(string style) => style.Contains("|flach") ? "flach" : style.Contains("|quer") ? "quer" : "laengs";
+
     private static float Slope(WorldGen w, Building b)
     {
         var r = b.Plot.Grow(6f); float lo = float.MaxValue, hi = float.MinValue;
@@ -79,10 +88,12 @@ public partial class PoiVorschau : Node3D
                 // Varianten (Bild-QS R4 P1-2): je Nummer eine andere Bauform (Veranda, Anbau, Garage, Grundfläche)
                 var groups = w.Settlements.SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
                     .Where(x => x.b.Kind == kind && x.b.State == state && Want(x.b) && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
-                    .GroupBy(x => (x.b.Porch > 0, x.b.AnnexSide >= 0, x.b.GarageSide >= 0, (int)MathF.Round(x.b.Size.X * x.b.Size.Y), PoiBlocks.VariantOf(x.b)))
+                    .GroupBy(x => (x.b.Porch > 0, x.b.AnnexSide >= 0, x.b.GarageSide >= 0, (int)MathF.Round(x.b.Size.X * x.b.Size.Y), PoiBlocks.VariantOf(x.b) + Style(ww, x.s, x.b, x.i)))
                     .OrderByDescending(g => (g.Key.Item1 ? 1 : 0) + (g.Key.Item2 ? 1 : 0) + (g.Key.Item3 ? 1 : 0)).ThenByDescending(g => g.Key.Item1).ThenByDescending(g => g.Key.Item3).ThenByDescending(g => g.Key.Item4).ToList();
-                // je Nummer eine andere Gliederung (Veranda/Anbau/Garage), gegliederte zuerst; erst wenn keine neue Gliederung übrig ist, andere Grundfläche
+                // je Nummer eine andere Gliederung (Veranda/Anbau/Garage, Dachform, Verandalänge), gegliederte zuerst; erst wenn keine neue Gliederung übrig ist, andere Grundfläche
                 var forms = groups.GroupBy(g => (g.Key.Item1, g.Key.Item2, g.Key.Item3, g.Key.Item5)).Select(f => f.First()).ToList();
+                // Dachform reihum: je Nummer zuerst eine noch nicht gezeigte Dachform (Flach, First quer, längs)
+                forms = forms.Select((f, k) => (f, k)).OrderBy(t => forms.Take(t.k).Count(o => Roof(o.Key.Item5) == Roof(t.f.Key.Item5))).ThenBy(t => t.k).Select(t => t.f).ToList();
                 var rest = groups.Except(forms).ToList();
                 var order = forms.Concat(rest).ToList();
                 if (order.Count > 0) pick = order[nr % order.Count].First();
@@ -168,6 +179,6 @@ public partial class PoiVorschau : Node3D
             GD.Print($"PoiVorschau Liste P: {meshes} Netze mit {surf} Flächen (Draw Calls ohne Instanzen), {tris} Dreiecke; Instanzen: {multi} MultiMesh mit {inst} Stück, {mmSurf} Draw Calls, {mmTris} Dreiecke");
         };
         if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CreateTimer(0.6).Timeout += () => GetTree().Quit();
-        GD.Print($"PoiVorschau: {kind} {state} in {pick.s.Name} ({seed}), {p.Cells.Count} Blöcke, {p.Removed} durch Zustand entfernt, {p.Dropped} ohne Halt");
+        GD.Print($"PoiVorschau: {kind} {state} in {pick.s.Name} ({seed}), {p.Cells.Count} Blöcke, {p.Removed} durch Zustand entfernt, {p.Dropped} ohne Halt, Dach {(p.Flat ? "flach" : p.RidgeAcross ? "First quer" : "First längs")}{(p.PorchFull ? ", Veranda ganze Fassade" : "")}");
     }
 }
