@@ -71,7 +71,7 @@ public sealed partial class WorldGen
         if (garage && b.GarageSide >= 0)
         {
             int gs = b.GarageSide; b.GarageSide = -1;
-            if (gs != b.DoorSide && gs != (b.DoorSide + 2) % 4 && Wall(gs) >= 6 && Depth(gs) - 4 >= 6) { b.GarageSide = gs; Cut(b, gs, 4); }
+            if (gs != b.DoorSide && gs != (b.DoorSide + 2) % 4 && Wall(gs) >= 7 && Depth(gs) - 4 >= 7) { b.GarageSide = gs; Cut(b, gs, 4); }
             return;
         }
         int need = garage ? 4 : 3;

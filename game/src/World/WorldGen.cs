@@ -575,6 +575,7 @@ public sealed partial class WorldGen
         World.Vending.Place(this, new Rng(SeedHash ^ 0x7E4D));
         Log.AppendLine("Händler: " + string.Join(", ", Traders.Select(t => $"{t.Name} ({t.Place}, Stufe {t.Tier}, Preis ×{t.PriceFactor:0.00})")));
         PlaceRoadProps(new Rng(SeedHash ^ 0x51611E));
+        if (TownPlan31) PlaceTownWrecks31(new Rng(SeedHash ^ 0x3EC4_31));   // Stadtbild: Wracks in Orten und an Ausfallstraßen (Lord Z16)
         WriteSettlementReport();
         WriteBunkerReport();
         PadBuildings();
@@ -815,6 +816,23 @@ public sealed partial class WorldGen
                     if (_h[k] <= lim) continue;
                     if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
                     _h[k] = lim;
+                }
+        }
+        if (!TownPlan31) return;
+        // ab 3.1: dicht stehende Häuser am Hang – die Aufschüttung des Nachbarn darf kein Gelände in den Grundriss heben
+        foreach (var b in Houses)
+        {
+            if (!PoiBlocks.Handles(this, b.Kind)) continue;
+            var fp = b.Plot; float top = b.BaseY - 0.3f;
+            int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - Cell + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + Cell + Half) / Cell));
+            int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - Cell + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + Cell + Half) / Cell));
+            for (int j = j0; j <= j1; j++)
+                for (int i = i0; i <= i1; i++)
+                {
+                    int k = j * N + i;
+                    if (_h[k] <= top) continue;
+                    if (!_padOrig.ContainsKey(k)) _padOrig[k] = _h[k];
+                    _h[k] = top;
                 }
         }
     }

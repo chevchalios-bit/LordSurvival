@@ -30,8 +30,17 @@ public static class RoadPropFactory
                     st.BoxYaw(Mat.Concrete, c + Vector3.Up * 0.42f, new Vector3(p.Len, 1.0f, 0.65f), yaw, p.Y - 0.1f);
                     break;
                 case PropKind.Wrack:
-                    st.BoxYaw(Mat.Steel, c + Vector3.Up * 0.85f, new Vector3(4.4f, 1.0f, 1.8f), yaw, p.Y);
-                    st.BoxYaw(Mat.Steel, c + Vector3.Up * 1.65f - new Vector3(p.Dir.X, 0, p.Dir.Y) * 0.3f, new Vector3(2.2f, 0.6f, 1.6f), yaw, p.Y);
+                    if (p.Text is "Bus" or "Lkw" or "Kleinbus" or "Lieferwagen" or "Traktor" or "Pritschenwagen")
+                    {
+                        // Platzhalter nach Fahrzeugart (Stadtbild 3.1), bis die Wrackmodelle (assets/fab_welt_w3) angebunden sind
+                        float hh = p.Text switch { "Bus" => 3.0f, "Lkw" => 3.2f, "Traktor" => 2.6f, _ => 2.2f }, bw = p.Text is "Bus" or "Lkw" ? 2.5f : p.Text == "Traktor" ? 2.0f : 1.9f;
+                        st.BoxYaw(Mat.Steel, c + Vector3.Up * (0.35f + (hh - 0.35f) / 2), new Vector3(p.Len, hh - 0.35f, bw), yaw, p.Y);
+                    }
+                    else
+                    {
+                        st.BoxYaw(Mat.Steel, c + Vector3.Up * 0.85f, new Vector3(p.Len, 1.0f, 1.8f), yaw, p.Y);
+                        st.BoxYaw(Mat.Steel, c + Vector3.Up * 1.65f - new Vector3(p.Dir.X, 0, p.Dir.Y) * 0.3f, new Vector3(p.Len * 0.5f, 0.6f, 1.6f), yaw, p.Y);
+                    }
                     break;
                 case PropKind.Ortsschild:
                     st.BoxYaw(Mat.Steel, c + Vector3.Up * 1.25f, new Vector3(0.09f, 2.7f, 0.09f), yaw, p.Y - 0.1f);

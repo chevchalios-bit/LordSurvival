@@ -21,13 +21,20 @@ public static partial class TestRunner
         var report = new System.Text.StringBuilder();
         int rounds = 0, citiesRound = 0, cities = 0, townsRound = 0, townsN = 0, parks = 0, townsPark = 0, curved = 0, lanes = 0, steep = 0, segs = 0;
         double axisLen = 0, allLen = 0;
-        var civicOk = new Dictionary<BuildingKind, int>(); var civicMiss = new List<string>(); int civicBad = 0; int trees = 0, treeBad = 0;
+        var civicOk = new Dictionary<BuildingKind, int>(); var civicMiss = new List<string>(); int civicBad = 0; int trees = 0, treeBad = 0, wrecks = 0, wreckBad = 0; double townStreetM = 0;
         foreach (var seed in TownSeeds)
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
             if (!w.TownPlan31) { problems.Add($"{seed}: kein ls-gen-3.1"); continue; }
             fences += w.FenceCells.Count;
             trees += w.TownTrees.Count;
+            foreach (var wp in w.RoadProps.Where(x => x.Kind == PropKind.Wrack && x.Text != ""))
+            {
+                wrecks++;
+                if (w.Settlements.Any(st => st.Buildings.Any(b => b.Plot.HasPoint(wp.Pos)))) wreckBad++;
+            }
+            foreach (var rd in w.Roads.Where(x => x.Class == RoadClass.Ortsstrasse && !x.Name.StartsWith("Kreisverkehr")))
+                for (int k = 0; k < rd.Points.Count - 1; k++) townStreetM += rd.Points[k].DistanceTo(rd.Points[k + 1]);
             foreach (var t in w.TownTrees)
                 if (w.Settlements.SelectMany(x => x.Buildings).Any(b => b.Plot.Grow(0.8f).HasPoint(t.P)) || w.DistanceToRoad(t.P, out var trd) < trd.Width * 0.5f + 1f) treeBad++;
             // Natürliches Ortsbild (Lord 7.12.): Ortsstraßen geschwungen, nicht nur Achsen, folgen dem Gelände
@@ -155,9 +162,12 @@ public static partial class TestRunner
             if (civicOk.GetValueOrDefault(k) < towns * 0.9f) problems.Add($"{k} in {civicOk.GetValueOrDefault(k)}/{towns} Orten");
         if (civicOk.GetValueOrDefault(BuildingKind.Hospital) < cities * 0.9f) problems.Add($"Krankenhaus in {civicOk.GetValueOrDefault(BuildingKind.Hospital)}/{cities} Städten");
         if (civicBad > 0) problems.Add($"{civicBad} Großbauten außerhalb der Maße/ohne Lot: " + string.Join(", ", civicMiss));
+        double wPer100 = wrecks / Math.Max(1.0, townStreetM / 100.0);
+        if (wPer100 < 1.5) problems.Add($"nur {wPer100:0.0} Wracks je 100 m Ortsstraße (Soll mehrere, Lord Z16)");
+        if (wreckBad > 0) problems.Add($"{wreckBad} Wracks in Gebäuden");
         if (treeBad > 0) problems.Add($"{treeBad} Ortsbäume in Gebäuden oder auf der Fahrbahn");
         if (trees < towns * 20) problems.Add($"zu wenige Ortsbäume {trees}");
-        string natural = $"Großbauten: Supermarkt {supermarkets}/{towns}, Feuerwache {civicOk.GetValueOrDefault(BuildingKind.FireStation)}, Polizei {civicOk.GetValueOrDefault(BuildingKind.Police)}, Schule {civicOk.GetValueOrDefault(BuildingKind.School)} (je von {towns}), Krankenhaus {civicOk.GetValueOrDefault(BuildingKind.Hospital)}/{cities}; Ortsbild: Ortsbäume {trees} (in Bauten/auf Fahrbahn {treeBad}), {curvedShare:P0} der Ortsstraßen geschwungen, {axisShare:P0} achsgerade, steil {steep}/{segs}, Kreisverkehr Städte {citiesRound}/{cities}, Kleinstädte {townsRound}/{townsN}, Parks {parks} (in {townsPark}/{towns} Orten), ";
+        string natural = $"Wracks {wrecks} ({wPer100:0.0} je 100 m Ortsstraße, in Gebäuden {wreckBad}); Großbauten: Supermarkt {supermarkets}/{towns}, Feuerwache {civicOk.GetValueOrDefault(BuildingKind.FireStation)}, Polizei {civicOk.GetValueOrDefault(BuildingKind.Police)}, Schule {civicOk.GetValueOrDefault(BuildingKind.School)} (je von {towns}), Krankenhaus {civicOk.GetValueOrDefault(BuildingKind.Hospital)}/{cities}; Ortsbild: Ortsbäume {trees} (in Bauten/auf Fahrbahn {treeBad}), {curvedShare:P0} der Ortsstraßen geschwungen, {axisShare:P0} achsgerade, steil {steep}/{segs}, Kreisverkehr Städte {citiesRound}/{cities}, Kleinstädte {townsRound}/{townsN}, Parks {parks} (in {townsPark}/{towns} Orten), ";
         string detail = natural + $"20 Seeds: {towns} Städte (Markt {markets}, Supermarkt {supermarkets}, Parkplätze {parking}, Kirche am Markt {churchOk}/{church}), Dörfer mit Dorfplatz {dorfplatz}/{villages}, "
             + $"Wohngrundstücke {homes} (Garage {garShare:P0}, an der Straße {frontShare:P0}), Tankstelle an Durchgangsstraße {gasOk}/{gas}, Zaunzellen {fences}, "
             + $"Überlappung {lotOverlap}, auf Fahrbahn {lotRoad}, Gebäude außerhalb {outside}, Zaun im Haus {fenceInHouse}, Zaun auf Fahrbahn {fenceOnRoad}, Tür ohne Tor {doorBlocked}";

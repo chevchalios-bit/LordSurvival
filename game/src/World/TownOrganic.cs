@@ -557,8 +557,8 @@ public sealed partial class WorldGen
         [BuildingKind.Supermarket] = new(BuildingKind.Supermarket, 25, 40, 20, 30, 17, 8, 6.2f, SquareKind.Parkplatz, SquareKind.Anlieferung, 0.4f, true, LotUse.Supermarkt, District.Zentrum, FenceKind.Maschendraht),
         // Feuerwache 16–20 × 14–18 mit 10 m Ausfahrt vorn
         [BuildingKind.FireStation] = new(BuildingKind.FireStation, 16, 20, 14, 18, 10, 3, 7.4f, SquareKind.Werkhof, null, 0.35f, true, LotUse.Oeffentlich, District.Zentrum, FenceKind.Maschendraht),
-        // Polizei 14–20 × 12–16 mit Stellplätzen vorn und Hof hinten
-        [BuildingKind.Police] = new(BuildingKind.Police, 14, 20, 12, 16, 8, 6, 6.2f, SquareKind.Parkplatz, SquareKind.Werkhof, 0.3f, true, LotUse.Oeffentlich, District.Zentrum, FenceKind.Gitter),
+        // Polizei 20–28 × 15–22 (Großbauten-Thread 8.12.: Mittelflur, Zellen, Fahrzeughalle), Stellplätze vorn, Hof hinten
+        [BuildingKind.Police] = new(BuildingKind.Police, 20, 28, 15, 22, 8, 6, 6.2f, SquareKind.Parkplatz, SquareKind.Werkhof, 0.3f, true, LotUse.Oeffentlich, District.Zentrum, FenceKind.Gitter),
         // Schule 25–40 × 15–20 mit Schulhof hinten (später Sportplatz)
         [BuildingKind.School] = new(BuildingKind.School, 25, 40, 15, 20, 4, 20, 6.2f, null, SquareKind.Schulhof, 0.55f, false, LotUse.Oeffentlich, District.Wohnen, FenceKind.Gitter),
         // Krankenhaus 30–45 × 20–30, drei Geschosse, Parkplatz vorn, Anlieferung hinten
@@ -596,6 +596,59 @@ public sealed partial class WorldGen
                 }
             }
         return null;
+    }
+
+    /// <summary>Lord Z16 (Zielbilder 05/06): mehrere Wracks je 100 m Straße in Orten und an den Ausfallstraßen, am Rand, halb auf dem
+    /// Gehweg, im Graben oder quer. Fahrzeugart nach Ortstyp in RoadProp.Text (Dorf: Traktor, Kleinbus, Limousine; Stadt mehr Bus, Lkw).
+    /// Eine Fahrspur bleibt immer frei.</summary>
+    private void PlaceTownWrecks31(Rng r)
+    {
+        string P(string[] a) => a[r.Int(0, a.Length)];
+        string Pick(Settlement s) => s.Type switch
+        {
+            SettlementType.City => P(new[] { "Limousine", "Limousine", "Kombi", "Bus", "Lkw", "Lkw", "Kleinbus", "Lieferwagen" }),
+            SettlementType.Town => P(new[] { "Limousine", "Limousine", "Kombi", "Kleinbus", "Lieferwagen", "Lkw", "Bus" }),
+            _ => P(new[] { "Traktor", "Traktor", "Kleinbus", "Limousine", "Limousine", "Kombi", "Pritschenwagen" }),
+        };
+        var placed = new List<Vector2>();
+        bool Free(Settlement s, Vector2 q) => !placed.Any(o => o.DistanceTo(q) < 7f) && !s.Buildings.Any(b => b.Plot.Grow(1.2f).HasPoint(q))
+            && !Squares.Any(sq => sq.Rect.Grow(1f).HasPoint(q) && sq.Kind != SquareKind.Parkplatz) && !Wet(q)
+            && !Roundabouts.Any(rb => rb.Center.DistanceTo(q) < rb.Radius + 6f);
+        void Wreck(Settlement s, Road rd, int k, float t, bool outside)
+        {
+            var a = rd.Points[k]; var b = rd.Points[k + 1];
+            var tan = (b - a).Normalized(); var n = new Vector2(-tan.Y, tan.X) * (r.Chance(0.5) ? 1 : -1);
+            var c = a.Lerp(b, t);
+            float roll = r.Range(0, 1);
+            Vector2 pos, dir;
+            if (outside && roll < 0.35f) { pos = c + n * (rd.Width / 2 + 2.2f); dir = tan.Rotated(r.Range(-0.6f, 0.6f)); }           // im Graben, schräg
+            else if (roll < 0.15f) { pos = c + n * (rd.Width / 4); dir = n.Rotated(r.Range(-0.3f, 0.3f)); }                            // quer auf der eigenen Spur
+            else { pos = c + n * (rd.Width / 2 - r.Range(0.4f, 1.0f)); dir = tan.Rotated(r.Range(-0.25f, 0.25f)); }                  // am Rand, halb auf dem Gehweg
+            if (!Free(s, pos)) return;
+            placed.Add(pos);
+            string kind = Pick(s);
+            float len = kind switch { "Bus" => 11.5f, "Lkw" => 8.5f, "Traktor" => 3.8f, "Kleinbus" => 5.0f, "Lieferwagen" => 5.2f, _ => 4.5f };
+            RoadProps.Add(new RoadProp { Kind = PropKind.Wrack, Pos = pos, Y = Height(pos.X, pos.Y), Dir = r.Chance(0.5) ? dir : -dir, Len = len, Text = kind });
+        }
+        foreach (var s in Settlements.Where(x => x.Type is SettlementType.Village or SettlementType.Town or SettlementType.City))
+        {
+            float per100 = s.Type == SettlementType.City ? 2.2f : s.Type == SettlementType.Town ? 1.8f : 1.4f;
+            foreach (var rd in Roads.Where(x => x.Class is not (RoadClass.Autobahn or RoadClass.Rampe or RoadClass.Pfad) && !x.Name.StartsWith("Kreisverkehr")))
+            {
+                float acc = r.Range(0f, 30f);
+                for (int k = 0; k < rd.Points.Count - 1; k++)
+                {
+                    float l = rd.Points[k].DistanceTo(rd.Points[k + 1]);
+                    var mid = rd.Points[k].Lerp(rd.Points[k + 1], 0.5f);
+                    float d = mid.DistanceTo(s.Pos);
+                    bool inTown = d < s.Radius - 4f, exit = !inTown && d < s.Radius + 160f && rd.Class != RoadClass.Ortsstrasse;
+                    if (!inTown && !exit) { acc = 0; continue; }
+                    float rate = inTown ? per100 : per100 * 0.6f;
+                    acc += l * rate / 100f;
+                    while (acc >= 1f) { acc -= 1f; Wreck(s, rd, k, r.Range(0.1f, 0.9f), exit); }
+                }
+            }
+        }
     }
 
     private IEnumerable<(Vector2 p, Vector2 n, Road st)> StreetSpots(Settlement s, List<Road> streets, Rng r, float step)
@@ -655,9 +708,13 @@ public sealed partial class WorldGen
         var r = new Rng(Rng.Mix(SeedHash, (ulong)s.Id * 7 + (ulong)(dir.X * 3 + dir.Y * 5 + 10) + 0x1A4E));
         var inside = (Func<Vector2, bool>)(p => p.DistanceTo(s.Pos) < s.Radius * 0.92f);
         var near = Roads.Where(rd => rd.Points.Any(q => q.DistanceTo(s.Pos) < s.Radius)).ToList();
-        var path = Trace(s, s.Pos + dir * 6f, dir, s.Radius * 0.85f, near, inside, r, 0.7f, 0);
-        float len = 0; for (int k = 1; k < path.Count; k++) len += path[k].DistanceTo(path[k - 1]);
-        if (path.Count > 3 && len > s.Radius * 0.5f) AddStreetPath(s, path, 5f, "Dorfstraße");
-        else AddStreet(s, s.Pos + dir * 6f, s.Pos + dir * s.Radius * 0.85f, 5f);   // Gelände lässt keinen Bogen zu: gerade wie bisher
+        // Die Dorfhäuser stehen entlang der Richtung dir (VillageLayout): Gasse leicht geschwungen (±3–5 m), damit sie an der Gasse bleiben
+        var a0 = s.Pos + dir * 6f; var a1 = s.Pos + dir * s.Radius * 0.85f; var side = new Vector2(-dir.Y, dir.X);
+        float amp = r.Range(3f, 5f) * (r.Chance(0.5) ? 1 : -1), ph = r.Range(0.6f, 1.4f);
+        var path = new List<Vector2>();
+        for (int k = 0; k <= 12; k++) { float t = k / 12f; path.Add(a0.Lerp(a1, t) + side * amp * MathF.Sin(MathF.PI * t * ph) * MathF.Min(1f, t * 3f)); }
+        bool wet = path.Any(Wet);
+        if (!wet) AddStreetPath(s, path, 5f, "Dorfstraße");
+        else AddStreet(s, a0, a1, 5f);   // am Wasser gerade wie bisher
     }
 }

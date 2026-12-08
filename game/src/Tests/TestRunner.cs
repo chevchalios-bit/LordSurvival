@@ -2005,9 +2005,17 @@ public static partial class TestRunner
                     if (problems.Count > 12) break;
                 }
         }
+        // ab ls-gen-3.1 gibt es weniger Tankstellen (nur an der Durchgangsstraße): Abdeckung der Zustände notfalls über weitere Seeds
+        var cover = new HashSet<(BuildingKind, PoiState)>(seen.Keys);
+        foreach (var seed in new[] { "A1", "B2", "C3", "D4", "M10", "N11", "P12", "Q13" })
+        {
+            if (new[] { BuildingKind.Hut, BuildingKind.House, BuildingKind.GasStation }.All(k => Enum.GetValues<PoiState>().All(st => cover.Contains((k, st))))) break;
+            var wx = new WorldGen(new WorldConfig { Seed = seed });
+            foreach (var s in wx.Settlements) foreach (var b in s.Buildings) cover.Add((b.Kind, b.State));
+        }
         foreach (var k in new[] { BuildingKind.Hut, BuildingKind.House, BuildingKind.GasStation })
             foreach (var st in Enum.GetValues<PoiState>())
-                if (!seen.ContainsKey((k, st))) problems.Add($"{k} {st} kommt in 6 Seeds nicht vor");
+                if (!cover.Contains((k, st))) problems.Add($"{k} {st} kommt in 14 Seeds nicht vor");
         // Speichern/Laden: zerstörte Teile werden je (Ort, Teilnummer) gespeichert, also muss der Aufbau bei gleichem Seed gleich sein
         {
             var wa = new WorldGen(new WorldConfig { Seed = "LORD-16" }); var wb = new WorldGen(new WorldConfig { Seed = "LORD-16" });
