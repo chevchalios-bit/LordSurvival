@@ -16,12 +16,11 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
 ## Offen (Stand 8.12. 10:00 Berlin)
-**main 1b5f520d** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362). Endfrei, Push wartet auf Lord: master-812b c98e5a13 (J/K/L), master-812c 12a5a48d (M).
+**main 1191ec4f** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13). Endfrei, Push wartet auf Lord: master-812c 12a5a48d (M).
 
 - PR #8 Waffen W1 (0b9b8edd): Makarov R3 frei (Bild-QS + Ober-QS), Faust/Rohr/Machete frei; P1 Axt „Treffen“ (Blatt nicht im Bild). Danach Code-QS + Bündel mit #36/35cb6836.
 - PR #37 Haltbarkeit/Schaden nach Vorbild (2db0670a): Ober-QS + Game Designer frei; Code-QS P1 (Test HpLegacy-Umrechnung), P2 Division durch 0.
-- PR #39 Prüfregel R (5c71a853): QS_CHECK da, wartet Code-QS.
-- PR #38 Benchmark-Median: Code frei, Bestätigung im nächsten Stand.
+- PR #38 (56730413) und #39 (21e94206) ENDFREI 8.12. 11:10 Berlin; #38 zuerst, #39 nach Konfliktlösung (TestRunner, LEISTUNG.md) neu prüfen (Code-QS + Ober-QS, nur Konfliktdelta).
 - claude/abschalten-812 (Nachtrag I Code): Volllauf läuft.
 - Game-Designer-Patch R-E1/R-X (Option Hordenzombies je Spieler): wartet auf #36. BOARD M4-10 (P1 Beute nach UL), M4-11/12 (P2).
 - PR #18 POI: zuerst vor #17 (3.0 danach eingefroren); Endfreigabe nach 0a, Code/Bau-Welt/Maßstab, Bilder ohne Grundplatte (H).
@@ -29,3 +28,5 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - G6 nicht erfüllt: L8-Ersatz 150 erreicht, Max 19,7 ms, volle L8 fehlt. P2: Buchenwald-Zielbild 04c eingrenzen; M-40; B42-1 Ziegelbruch 7,3 %.
 
 ## Verlauf ab 8.12. 10:00 Berlin
+
+- 8.12. 11:10 Berlin: main 1191ec4f = merge-tree(1b5f520d, c98e5a13) Baum e922dee0, OK. ENDFREIGABE PR #38 LP-10 Median aus 3 (56730413; Code-QS frei, 10d/10e, BOARD LP-10 behoben) und PR #39 Prüfregel R, L9/L10 (21e94206; Code-QS frei 5c71a853 157/157; Delta 21e94206 selbst geprüft: LS_MESSBILD=ohne_fps blendet nur die FPS-Anzeige in Messbildern aus, ohne Variable unverändert). Reihenfolge #38 → #39; der durch die Konfliktlösung entstehende #39-Kopf braucht neue Freigabe.
