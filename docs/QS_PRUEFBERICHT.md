@@ -73,3 +73,7 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 
 - 08:30 Berlin: ENDFREIGABE PR #33 bei 08a26a29 (Baum = 0dc09e07, reiner Türstand), Code-QS 153/153. P2 M-40 (übrige Vorbildgrößen, Bilder mit Figur) bleibt offen.
 - 08:31 Berlin: main c320f8ed = 0c6f941e + 08a26a29, Baum 89acaf7d gleich → Merge #33 geprüft, ok.
+
+### 8.12. 08:40 Berlin – Leistung 0.42 / PR #29
+- PC: 150 Jäger p99 4,35 (erreicht), 250 p99 5,62, 400/600 nicht. AliveMax bleibt 150 (Ober-QS): GPU-Planbudget überbucht (−0,26 ms), Zerstörung/Fallen/Geschütze/Ragdolls/Endgrafik fehlen noch. 250 erst nach LP-9.
+- PR #29 Messstrecke bf50bbb9: Ober-QS frei, Auflage LP-9-Text (AliveMax 150), Endfreigabe nach Code-QS.
