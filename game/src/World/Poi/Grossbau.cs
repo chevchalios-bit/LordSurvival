@@ -159,6 +159,13 @@ public static class Grossbau
         b.Gross = Daten(b, Gefaengnis.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x6EF)));
     }
     internal static void PrisonOpenings(Building b, Rng r) => Gefaengnis.Oeffnungen(b);
+    internal static void MilitaryBase(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Militaer.Entwurf(b, p, EntwurfRng(b, 0x31A)), r);
+    internal static void MilitaryBasePlan(WorldGen w, Settlement s, Building b, Rng r)
+    {
+        b.Height = PoiBlocks.StoreyCells * Militaer.Grundform(b).geschosse;
+        b.Gross = Daten(b, Militaer.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x31A)));
+    }
+    internal static void MilitaryBaseOpenings(Building b, Rng r) => Militaer.Oeffnungen(b);
 
     /// <summary>Prüfdaten des letzten Entwurfs (Test, Vorschau): Grundfläche, Außen-/Innenwände je Geschoss, Öffnungen, Treppenpodeste, Räume.</summary>
     public sealed class Info
@@ -182,6 +189,7 @@ public static class Grossbau
         var sizes = kind switch
         {
             BuildingKind.Police => new[] { new Vector2(24, 22), new Vector2(29, 15), new Vector2(26, 22), new Vector2(22, 14), new Vector2(30, 24), new Vector2(16, 13), new Vector2(20, 16) },
+            BuildingKind.MilitaryBase => new[] { new Vector2(54, 44), new Vector2(64, 50), new Vector2(50, 40), new Vector2(70, 56), new Vector2(58, 46) },
             BuildingKind.Prison => new[] { new Vector2(40, 36), new Vector2(48, 40), new Vector2(56, 44), new Vector2(36, 34), new Vector2(60, 50) },
             BuildingKind.Hospital => new[] { new Vector2(32, 24), new Vector2(40, 22), new Vector2(45, 30), new Vector2(30, 18), new Vector2(36, 28) },
             BuildingKind.School => new[] { new Vector2(30, 15), new Vector2(36, 18), new Vector2(26, 16), new Vector2(40, 20), new Vector2(32, 19) },
@@ -257,6 +265,8 @@ public static class Grossbau
         public readonly List<(int i, int j, int s0, int s1)> Schaechte = new();
         /// <summary>Umfassungsmauer (Gefängnis, Militär): Rand des Rechtecks i0..i1, j0..j1, Höhe in Zellen, oben Gitter; Lücken (Tor) und Zellen im Gebäude frei.</summary>
         public (int i0, int j0, int i1, int j1, int h)? Mauer;
+        /// <summary>Statt Betonmauer ein Gitterzaun (Militärgelände).</summary>
+        public bool Zaun;
         public readonly HashSet<(int i, int j)> MauerTor = new();
         /// <summary>Luftraum (Turnhalle, Halle mit doppelter Höhe): Zellen i0..i1, j0..j1 im Geschoss s haben keinen Boden (keine Decke darunter).</summary>
         public readonly List<(int i0, int j0, int i1, int j1, int s)> Luftraum = new();
@@ -725,8 +735,15 @@ public static class Grossbau
             Put(p, x, p.Yg - 1, z, BShape.Block, PoiBlocks.PlinthMat, 0, PoiBlocks.Part.Fundament);
             Column(c, x, p.Yg - 1, z, PoiBlocks.PlinthMat);
             var (shape, rot) = WallShape(N(x, z - 1), N(x + 1, z), N(x, z + 1), N(x - 1, z));
-            for (int y = p.Yg; y < p.Yg + m.h; y++) Put(p, x, y, z, shape, BMat.Beton, rot, PoiBlocks.Part.Wand);
             bool alongX = N(x - 1, z) || N(x + 1, z);
+            if (c.Bau.Zaun)
+            {
+                // Gitterzaun: Stahlgitter je Zelle, an Ecken ein Pfosten
+                bool ecke = (N(x - 1, z) || N(x + 1, z)) && (N(x, z - 1) || N(x, z + 1));
+                for (int y = p.Yg; y < p.Yg + m.h; y++) Put(p, x, y, z, ecke ? BShape.Saeule : Key("gi_8_m"), BMat.Stahl, alongX ? 0 : 1, PoiBlocks.Part.Gelaender);
+                continue;
+            }
+            for (int y = p.Yg; y < p.Yg + m.h; y++) Put(p, x, y, z, shape, BMat.Beton, rot, PoiBlocks.Part.Wand);
             Put(p, x, p.Yg + m.h, z, Key("gi_8_m"), BMat.Stahl, alongX ? 0 : 1, PoiBlocks.Part.Gelaender);
         }
     }

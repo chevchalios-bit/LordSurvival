@@ -12,7 +12,7 @@ public static partial class TestRunner
 {
     private static void PoiGrossbauTest()
     {
-        const string name = "Großbauten aus Blöcken (Polizeiwache, Feuerwache, Schule, Krankenhaus, Gefängnis, 3 Zustände, Bauformen, begehbar, Statik)";
+        const string name = "Großbauten aus Blöcken (Polizeiwache, Feuerwache, Schule, Krankenhaus, Gefängnis, Militär, 3 Zustände, Bauformen, begehbar, Statik)";
         var keys = new[] { "wv_x_4", "wv_t_4", "wv_em_4", "q_r8_r8_m2", "lk_1_6", "lt_hm", "lt_s", "gi_8_m", "sf_k_m", "gl_5_8_m", "trf_2_4", "trf_2_0", "ru_s_1", "ru_b_1" };
         var missing = keys.Where(k => Blocks.Find(k) < 0).ToList();
         if (missing.Count > 0) { Check(name, false, "Katalogformen fehlen: " + string.Join(", ", missing)); return; }
@@ -23,7 +23,7 @@ public static partial class TestRunner
         PoiBlocks.PreviewPlinth = 0.3f;
         try
         {
-            foreach (var kind in new[] { BuildingKind.Police, BuildingKind.FireStation, BuildingKind.School, BuildingKind.Hospital, BuildingKind.Prison })
+            foreach (var kind in new[] { BuildingKind.Police, BuildingKind.FireStation, BuildingKind.School, BuildingKind.Hospital, BuildingKind.Prison, BuildingKind.MilitaryBase })
                 for (int nr = 0; nr < 12; nr++)
                     foreach (var st in new[] { PoiState.Intakt, PoiState.Zerstoert, PoiState.Ruine })
                     {

@@ -24,6 +24,10 @@ public static partial class PoiBlocks
         PlanKinds[BuildingKind.School] = Grossbau.SchoolPlan;
         KindOpenings[BuildingKind.School] = Grossbau.SchoolOpenings;
         Variants[BuildingKind.School] = b => Schule.FormName[Schule.Grundform(b).form];
+        Kinds[BuildingKind.MilitaryBase] = Grossbau.MilitaryBase;
+        PlanKinds[BuildingKind.MilitaryBase] = Grossbau.MilitaryBasePlan;
+        KindOpenings[BuildingKind.MilitaryBase] = Grossbau.MilitaryBaseOpenings;
+        Variants[BuildingKind.MilitaryBase] = b => Militaer.FormName[Militaer.Grundform(b).form];
         Kinds[BuildingKind.Prison] = Grossbau.Prison;
         PlanKinds[BuildingKind.Prison] = Grossbau.PrisonPlan;
         KindOpenings[BuildingKind.Prison] = Grossbau.PrisonOpenings;
