@@ -31,6 +31,14 @@ Spielstände liegen unter `%APPDATA%\Godot\app_userdata\LordSurvival\saves`. Das
 | F3 | Leistungsanzeige (FPS, Bildzeit) |
 | F4 | Messlauf (schreibt eine CSV-Datei) |
 | F6 / F7 | Test: Horde auslösen / +1 Spielstunde |
+| F10 | Debug-Menü: Zeit vorspulen, Hordennacht sofort, Horde, Wetter, Teleport, Gegenstände geben, unverwundbar, FPS-Anzeige |
+| F12 | Fehlerbericht von Hand (Bild, Position, Seed, Log) |
+
+**Testwelt:** Im Hauptmenü startet „Testwelt“ immer dieselbe Welt (Seed LORD-16) zwischen einem Dorf und einem Hof; nach 5 Minuten beginnt eine Hordennacht. So spielen QS, Bot und du immer dieselbe Szene.
+
+**Fehlerberichte entstehen automatisch** bei Absturz, Fehlern, Rucklern, Freezes und auffälligen Zuständen (zum Beispiel Figur unter dem Gelände). Sie liegen in `I:\LordSurvival\fehlerberichte\<Zeit>_<Art>\` (bericht.md + bild.jpg).
+
+**Sicherung:** Vor dem ersten Start einer neuen Version kopiert das Spiel deine Spielstände nach `%APPDATA%\Godot\app_userdata\LordSurvival\sicherung_versionen\`, Aktualisieren.bat zusätzlich nach `backups\spielstaende\`.
 
 ## Was du ausprobieren kannst
 

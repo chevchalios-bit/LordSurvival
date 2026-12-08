@@ -41,6 +41,8 @@ public sealed class Piece
     public sbyte Block = -1;
     /// <summary>Innenausstattung (Möbel): eigenes Netz je Gruppe mit kurzer Sichtweite (Optik T9), sonst wie ein Bauteil.</summary>
     public bool Detail;
+    /// <summary>Innenleben (Möbel, Kisten, Streugut im Gebäude): eigenes Netz mit Sichtweite DetailInnenEnd (Leistungsbudget 8.12.: ab 40 m aus).</summary>
+    public bool Innen;
     public List<CollisionShape3D> Extra;
     public Vector3 CellOrigin => C - new Vector3(0.5f, 0.5f, 0.5f);
 }
@@ -307,7 +309,7 @@ public sealed class Structure
         foreach (var p in pieces)
         {
             if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
-            var key = (p.Group, MatKey(p) + (p.Detail ? DetailKey : 0));
+            var key = (p.Group, MatKey(p) + (p.Detail ? (p.Innen ? DetailInnenKey : DetailKey) : 0));
             if (!res.TryGetValue(key, out var b)) res[key] = b = new MeshBuilder();
             if (p.Kind == PieceKind.Gable) GableMesh(b, p, white);
             else if (p.Kind == PieceKind.Shaped)
@@ -325,7 +327,8 @@ public sealed class Structure
                 int before = b.Count;
                 b.Box(p.C, p.S, col, p.Rot);
                 float minDim = MathF.Min(p.S.X, MathF.Min(p.S.Y, p.S.Z)), maxDim = MathF.Max(p.S.X, MathF.Max(p.S.Y, p.S.Z));
-                if (stg > 0 && maxDim <= 3.2f)
+                // Glas (Fensterscheibe) bekommt kein Bruchnetz: kein Betonkrater, die Scheibe ist beim Zerstören weg (Code-QS P2)
+                if (stg > 0 && maxDim <= 3.2f && p.Mat != Mat.Glass)
                 {
                     var fb = Fracture.ForBox(p.C, p.S, p.Rot);
                     fb.Held = HeldSides(p, pieces);
@@ -350,6 +353,11 @@ public sealed class Structure
     // Möbel und andere Innenausstattung: eigenes Netz (Schlüssel + 1000) mit Sichtweite DetailEnd; von außen ab da nicht mehr erkennbar.
     private const int DetailKey = 1000;
     public const float DetailEnd = 90f;
+    // Innenleben (Leistungsprüfer 8.12.: Großbau nah ≤ 60 Draw Calls, ab 40 m Innenleben aus); Kleinteile werfen keinen Sonnenschatten,
+    // außer die Schattenstufe des TA schaltet sie zu (DetailSchatten).
+    private const int DetailInnenKey = 2000;
+    public const float DetailInnenEnd = 40f;
+    public static bool DetailSchatten;
     private static bool IsOccluder(Vector3 s)
     {
         float a = s.X, b = s.Y, c = s.Z;
@@ -394,8 +402,8 @@ public sealed class Structure
             {
                 mi = new MeshInstance3D
                 {
-                    CastShadow = CastShadow ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
-                    VisibilityRangeEnd = key.m >= DetailKey ? (VisibilityEnd > 0 ? MathF.Min(VisibilityEnd, DetailEnd) : DetailEnd) : VisibilityEnd,
+                    CastShadow = CastShadow && (key.m < DetailKey || DetailSchatten) ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
+                    VisibilityRangeEnd = key.m >= DetailKey ? MathF.Min(VisibilityEnd > 0 ? VisibilityEnd : float.MaxValue, key.m >= DetailInnenKey ? DetailInnenEnd : DetailEnd) : VisibilityEnd,
                     VisibilityRangeEndMargin = key.m >= DetailKey ? 6f : 0f,
                 };
                 Root.AddChild(mi);

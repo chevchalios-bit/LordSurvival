@@ -93,8 +93,10 @@ Hinweis: Die Systemzeiten eines Bildes stammen teils aus dem Vorbild (Reihenfolg
 
 | L9 | Durchquerung, Nachladeruckler (Lord 8.12.) | `--messlauf durchquerung --sekunden 300` | automatisch: Sprint 6,5 m/s Dorf → Stadt → fernster Ort (3,6 km), ständig neues Gelände; nach halber Zeit eine automatische Sicherung im Lauf |
 | L10 | Hordenstart (Lord 8.12.) | `--messlauf hordenstart --zombies 400 --sekunden 180` | automatisch: Dorfweg am Tag, nach 10 s echter Nachtbeginn (Ruhemodus, Welle 1), dann alle 2 s 50 Jäger über SpawnBlood bis N |
+| L11 | Nachtlauf (Lord 8.12.) | `--nachtlauf [--tage 3] [--tagesminuten 20]`, am PC `tools\nachtlauf.ps1` (geplant: `tools\nachtlauf_einrichten.ps1`), Cloud `tools/nachtlauf.sh` | automatisch: Bot spielt die Testwelt (LORD-16, Dorf + Hof) N Spieltage, durchsucht Kisten, kämpft, meldet Feststecken; je Spieltag ein Messlauf über StartMeasure/FinishMeasure (Zeilen in messlaeufe.txt wie L1–L10, ohne CSV), am letzten Tag 22–4 Uhr Hordennacht als eigene Phase; Bericht `tests/results/nachtlauf/<Datum>/NACHTLAUF.md` + `KURZ.txt`, Fehlerberichte gezählt. Cloud: nur Stabilität, FPS nicht aussagekräftig |
+| L12 | Ladezeiten (Lord 8.12.) | `--ladezeit` (Testwelt laden, Ergebnis `tests/results/ladezeit_*.md`, Code 0 = im Ziel) | automatisch; außerdem bei jedem Weltstart nach `user://logs/ladezeiten.csv`. **Ziele (Vorschlag):** Start bis Menü ≤ 5 s, Weltaufbau bis spielbar ≤ 20 s, Gelände im Umkreis fertig ≤ 30 s. Über dem Ziel im normalen Spiel → automatischer Fehlerbericht „ladezeit“. Cloud 8.12. (Xeon 2,3 GHz, ohne Grafik): Menü 1,0 s, spielbar 12,9–20,0 s, Gelände 14,5–20,5 s |
 
-**Prüfregel R – keine Nachladeruckler und Freezes (Lord 8.12. 08:40, hart, in jedem Messlauf L1–L10):**
+**Prüfregel R – keine Nachladeruckler und Freezes (Lord 8.12. 08:40, hart, in jedem Messlauf L1–L11; im normalen Spiel meldet die Fehlerwache Freezes einzeln und Ruckler gebündelt, siehe docs/TESTWERKZEUGE.md):**
 - p99,9 ≤ 8,33 ms (120 FPS),
 - kein einzelnes Bild über 13,99 ms (zwei Bildbudgets = ein sichtbar verlorenes Bild) → sonst P1 „Ruckler“,
 - kein Bild über 33,3 ms → sonst P1 „Freeze“,

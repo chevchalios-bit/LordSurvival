@@ -54,6 +54,10 @@ public static partial class TestRunner
         Run(SystemBudgetCsv);
         Run(MessstreckeWege);
         Run(MessstreckeFahrt);
+        Run(TestweltFest);
+        Run(FehlerLoggerGrenzen);
+        Run(AenderungsprotokollDa);
+        Run(SpielstandSicherungKopie);
         Run(RucklerGrenzen);
         Run(HauptfadenCpu);
         Run(ZombieCpuBenchmark);
@@ -94,6 +98,7 @@ public static partial class TestRunner
         Run(VorbildHpTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
+        Run(PoiBlocksTest);
         Run(BrickBondTest);
         Run(RebarTest);
         Run(SplinterTest);
@@ -144,7 +149,8 @@ public static partial class TestRunner
         if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("LS_TEST"))) foreach (var (n, ok, d) in LordSurvival.Vfx.VfxTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in LordSurvival.Audio.AudioTest.Run()) Check(n, ok, d);
         if (System.Environment.GetEnvironmentVariable("LS_TEST") is not { Length: > 0 } lt || lt.Contains("Waffen")) foreach (var (n, ok, d) in LordSurvival.Weapons.WaffenTest.Run()) Check(n, ok, d);   // Waffen-Rolle W1
-        foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);   // Regeln des Game Designers (docs/SPIELREGELN.md)
+        foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in PoiLaendlichTest.Run()) Check(n, ok, d);   // POI-Bauer 1: ländliche POIs (ls-gen-3.1)   // Regeln des Game Designers (docs/SPIELREGELN.md)
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
@@ -909,6 +915,7 @@ public static partial class TestRunner
         bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
         Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
     }
+    const ulong Hash30 = 0x37ED131BE1B3426AUL;   // ls-gen-3.0 LORD-16, neu eingefroren 8.12. nach Varianten (Ober-QS R4 P1), endgültig mit Merge von #18
     const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
 
     private static void WaterTest()
@@ -1994,6 +2001,180 @@ public static partial class TestRunner
         Check("Bruchnetz: keine Hornbrocken (B41-4)", thinCells == 0, $"freistehende dünne Zacken im Bruch (≤ 2 von 8 Nachbarn Material, heile Form ≥ 5): {thinCells}" + (thinWorst != "" ? $", erster: {thinWorst}" : ""));
         Check("Bruchnetz: Bruchkanten auf den Kraterebenen (B41-5)", metalEdges > 0 && stoneEdges > 0, $"Bruchpunkte auf zwei oder drei Ebenen eingerastet: Blech/Stahl {metalEdges}, übrige {stoneEdges} (gegen Rastertreppe am Lochrand)");
         Check("Bruchnetz: heile Kanten scharf", rounded * 100 <= healthy * 3, $"heile Eckpunkte {healthy} (Katalog aus PR #15), davon mehr als 4 mm unter der Hülle (abgerundet) {rounded}, tiefer als 6 cm {deepH} ({100.0 * rounded / Math.Max(1, healthy):0.0} %, Grenze 3 % mit Katalog, 0.41-Grundformen 1,3 %, vor 0.41 rund 12 %)");
+    }
+
+    private static void PoiBlocksTest()
+    {
+        // POIs aus Blöcken (Master v18 01d, 04d; docs/POI.md): Hütte, Wohnhaus, Tankstelle je drei Zustände über mehrere Seeds;
+        // gültige Statik (gut erhalten ohne entfallene Zellen), Tür und Fenster offen, Boden geschlossen, alter Generator unverändert
+        var problems = new List<string>();
+        var seen = new Dictionary<(BuildingKind, PoiState), int>();
+        var missing = new[] { "r_0_8_vm", "r_0_7_vm", "gwf_4_m", "wv_em_4", "dp_0_8_2", "q_r8_r8_m2", "dpu_2", "dpz_2", "q_r8_r4_r2", "trf_2_4", "trf_2_0", "q_r4_m2_m2", "sf_k_m", "wv_t_4", "q_r8_r4_m2", "gl_5_8_m", "q_r8_r8_r5", "q_r8_r5_r5" }.Where(k => Blocks.Find(k) < 0).ToList();
+        if (missing.Count > 0) { Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", false, "Katalogformen fehlen: " + string.Join(", ", missing)); return; }
+        var slabKinds = new Dictionary<string, int>(); int slabs = 0, houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, garages = 0, tables = 0, wohnIntakt = 0;
+        foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed });
+            if (!w.BlockHouses) { problems.Add($"{seed}: kein ls-gen-3.0"); continue; }
+            foreach (var s in w.Settlements)
+                for (int bi = 0; bi < s.Buildings.Count; bi++)
+                {
+                    var b = s.Buildings[bi];
+                    if (!PoiBlocks.Handles(b.Kind)) continue;
+                    houses++;
+                    seen[(b.Kind, b.State)] = seen.GetValueOrDefault((b.Kind, b.State)) + 1;
+                    var bunker = w.Bunkers.FirstOrDefault(x => x.Settlement == w.Settlements.IndexOf(s) && x.Building == bi && x.Entrance != BunkerEntrance.Well);
+                    var p = PoiBlocks.Design(w, b, bunker, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + bi) + 0xB10C)));
+                    cells += p.Cells.Count; maxCells = Math.Max(maxCells, p.Cells.Count);
+                    string id = $"{seed}/{s.Name}/{b.Kind}#{bi} {b.State}";
+                    if (MathF.Abs(b.GroundY - MathF.Round(b.GroundY)) > 0.001f) problems.Add($"{id}: Boden nicht im Raster ({b.GroundY})");
+                    if (b.State == PoiState.Intakt && (p.Dropped > 0 || p.Removed > 0)) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}{d.c}"))}; Yg {p.Yg}, Bunker {bunker?.Entrance}, flach {p.Flat}, quer {p.RidgeAcross}, {p.X0},{p.Z0}–{p.X1},{p.Z1}; Nachbarn {string.Join(" ", p.DroppedCells.Take(1).SelectMany(d => new[] { (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0) }.Select(o => p.Cells.TryGetValue((d.c.x + o.Item1, d.c.y + o.Item2, d.c.z + o.Item3), out var nc) ? $"{nc.Part}/{nc.Shape}" : "-")))}), {p.Removed} entfernt");
+                    if (b.State != PoiState.Intakt && p.Removed == 0) problems.Add($"{id}: Zustand ohne Wirkung");
+                    var slab = PoiBlocks.FreeSlabEdges(w, p);
+                    if (slab.Count > 0) { slabs++; foreach (var sl in slab) slabKinds[System.Text.RegularExpressions.Regex.Replace(sl, @" bei .*", "")] = slabKinds.GetValueOrDefault(System.Text.RegularExpressions.Regex.Replace(sl, @" bei .*", "")) + 1; if (slabs <= 3) problems.Add($"{id}: freie Plattenkante ({slab.Count}×, z. B. {slab[0]})"); }
+                    // Boden: Fundament unter jeder Innenzelle (außer Bunkeröffnung)
+                    for (int x = p.X0 + 1; x < p.X1; x++)
+                        for (int z = p.Z0 + 1; z < p.Z1; z++)
+                            if (!p.Cells.ContainsKey((x, p.Yg - 1, z)) && !(p.HasShaft && p.ShaftCells.HasPoint(new Vector2(x + 0.5f, z + 0.5f)))) { problems.Add($"{id}: Loch im Boden bei {x},{z}"); x = p.X1; break; }
+                    // Öffnungen frei, gut erhaltene Häuser ringsum geschlossen bis auf Tür und Fenster
+                    foreach (var o in b.Openings)
+                    {
+                        var c = ((int)MathF.Floor(o.Pos.X), p.Yg + 1, (int)MathF.Floor(o.Pos.Y));
+                        if (p.Cells.TryGetValue(c, out var oc0) && !(!o.Door && oc0.Part == PoiBlocks.Part.Fenster)) problems.Add($"{id}: {(o.Door ? "Tür" : "Fenster")} zugesetzt");
+                        if (o.Door && p.Cells.ContainsKey((c.Item1, p.Yg, c.Item3))) problems.Add($"{id}: Türschwelle zugesetzt");
+                        if (!b.Interior.HasPoint(o.Inside)) problems.Add($"{id}: Öffnung führt nicht hinein");
+                    }
+                    if (b.State == PoiState.Intakt)
+                    {
+                        int gaps = 0;
+                        for (int y = p.Yg; y < p.Yg + PoiBlocks.StoreyCells; y++)
+                            for (int x = p.X0; x <= p.X1; x++)
+                                for (int z = p.Z0; z <= p.Z1; z++)
+                                {
+                                    if (x != p.X0 && x != p.X1 && z != p.Z0 && z != p.Z1) continue;
+                                    if (p.Cells.ContainsKey((x, y, z))) continue;
+                                    if (b.Openings.Any(o => MathF.Floor(o.Pos.X) == x && MathF.Floor(o.Pos.Y) == z)) continue;
+                                    gaps++;
+                                }
+                        if (gaps > 0) problems.Add($"{id}: {gaps} Lücken in der Außenwand");
+                        if (b.Kind != BuildingKind.GasStation && !p.Flat && !p.Cells.Values.Any(c => c.Shape == BShape.Dachfirst || c.Shape == BShape.Schraege)) problems.Add($"{id}: kein Dach");
+                        if (p.Flat && !p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Dach && c.Shape == BShape.Block)) problems.Add($"{id}: Flachdach ohne Attika");
+                        // Runde 3 (Bau/Welt-QS, Ober-QS): Traufe mit Dachüberstand und Zwickeln, Wände ¼ m wie die Ecke, Treppe vor hohem Sockel
+                        if (b.Kind != BuildingKind.GasStation)
+                        {
+                            if (!p.Flat && (!p.Cells.Values.Any(c => c.Shape == PoiBlocks.EaveOver) || !p.Extra.Any(e => e.cell.Shape == PoiBlocks.Gusset))) problems.Add($"{id}: Traufe ohne dpu/dpz");
+                            if (p.Cells.Values.Any(c => c.Part is PoiBlocks.Part.Wand or PoiBlocks.Part.Giebel && c.Shape != PoiBlocks.WallMid && c.Shape != PoiBlocks.Lintel)) problems.Add($"{id}: Außenwand nicht ¼ m mittig");
+                        }
+                        // gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda mit Vordach, Anbau, Schornstein, Sprossenfenster
+                        if (b.Kind == BuildingKind.House)
+                        {
+                            wohn++;
+                            if (b.Porch > 0) { porches++; if (!p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Vordach)) problems.Add($"{id}: Veranda ohne Dach"); }
+                            // Maßstab M-35: Veranda-Dach mit Unterkante ≥ 2,20 m über dem Boden
+                            foreach (var (vk, vc) in p.Cells.Where(kv => kv.Value.Part == PoiBlocks.Part.Vordach).Select(kv => (kv.Key, kv.Value)))
+                            {
+                                float low = vk.y - p.Yg + Blocks.Shapes[(int)vc.Shape].SelectMany(q => q.P).Min(v => v.Y);
+                                if (low < 2.2f) { problems.Add($"{id}: Veranda-Dach lichte Höhe {low:0.00} m < 2,20 m"); break; }
+                            }
+                            if (b.AnnexSide >= 0) annexes++;
+                            if (b.GarageSide >= 0)
+                            {
+                                garages++;
+                                // Maßstab M-36: 6 m entlang der Seitenwand (Tor zur Front), 4 m tief
+                                var gr = b.GarageRect.Grow(0.1f);   // Wandmitten-Rechteck samt Wandzellen: 7 × 4 Zellen außerhalb des Hauses
+                                int gin = p.Cells.Count(kv => kv.Key.y == p.Yg - 1 && gr.HasPoint(new Vector2(kv.Key.x + 0.5f, kv.Key.z + 0.5f)) && !(kv.Key.x >= p.X0 && kv.Key.x <= p.X1 && kv.Key.z >= p.Z0 && kv.Key.z <= p.Z1));   // ohne Hauswand (Kellerzugang)
+                                if (b.GarageSide == b.DoorSide || b.GarageSide == (b.DoorSide + 2) % 4 || gin < 28) problems.Add($"{id}: Garage zu kurz oder Tor nicht zur Front ({gin} Bodenzellen, Rechteck {b.GarageRect}, Haus {p.X0}..{p.X1} × {p.Z0}..{p.Z1}, Seite {b.GarageSide}, Tür {b.DoorSide}, Veranda {b.Porch}, fehlt {string.Join(" ", Enumerable.Range((int)MathF.Floor(gr.Position.X), (int)gr.Size.X + 1).SelectMany(x => Enumerable.Range((int)MathF.Floor(gr.Position.Y), (int)gr.Size.Y + 1).Select(z => (x, z))).Where(c => gr.HasPoint(new Vector2(c.x + 0.5f, c.z + 0.5f)) && !p.Cells.ContainsKey((c.x, p.Yg - 1, c.z))).Select(c => $"{c.x},{c.z}"))})");
+                            }
+                            if (b.GarageSide >= 0 && p.Cells.Values.Any(c => c.Shape == PoiBlocks.Lintel)) problems.Add($"{id}: Garagentor mit Teilblock-Sturz (M-39: 3 × 3 ganze Blöcke)");
+                            var dr0 = b.Openings.FirstOrDefault(o => o.Door);
+                            if (p.State == PoiState.Intakt && b.Enterable)
+                            {
+                                // Lord: gut erhalten = fluchtartig verlassen (Bau/Welt + Bild-QS R3 P1: Haus innen leer)
+                                bool table = b.Furniture.Any(f => f.Name == "Tisch") || p.Props.Any(q => q.name == "Tisch");
+                                int mess = p.Props.Count(q => q.name is "Kleidung" or "Papier" or "Tasche" or "Koffer");
+                                if (table) tables++;
+                                if (mess < 3) problems.Add($"{id}: gut erhalten, aber kaum Spuren der Flucht ({mess} Teile; Innen {b.Interior}, Räume {b.RoomCount}, Möbel {b.Furniture.Count}, Kisten {b.Crates.Count}, Schacht {p.HasShaft}, Tür {dr0.Door})");
+                            }
+                            if (p.Cells.Values.Any(c => c.Shape == BShape.Schornstein)) chimneys++;
+                            if (b.Openings.Any(o => !o.Door) && !p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Fenster)) problems.Add($"{id}: Fenster ohne Rahmen");
+                        }
+                        var dr = b.Openings.FirstOrDefault(o => o.Door);
+                        if (b.Kind == BuildingKind.House && p.State == PoiState.Intakt && b.Enterable) wohnIntakt++;
+                        if (dr.Door && p.State == PoiState.Intakt)
+                        {
+                            // Maßstab M-37: Tür ≥ 0,80 m licht → Laibung = volle Wandteile bis an die Zellkante (Öffnung 1,00 m, mit offenem Türblatt 0,91 m)
+                            var dc = ((int)MathF.Floor(dr.Pos.X), (int)MathF.Floor(dr.Pos.Y));
+                            bool ax = MathF.Abs(dr.Out.Y) > 0.5f;
+                            foreach (int sd in new[] { -1, 1 })
+                            {
+                                var nk = ax ? (dc.Item1 + sd, p.Yg, dc.Item2) : (dc.Item1, p.Yg, dc.Item2 + sd);
+                                if (p.Cells.TryGetValue(nk, out var nc) && nc.Shape != PoiBlocks.WallMid && nc.Shape != PoiBlocks.WallCorner && nc.Shape != PoiBlocks.WallT && nc.Shape != BShape.Block)
+                                    problems.Add($"{id}: Türlaibung aus {Blocks.All[(int)nc.Shape].Key} (M-37)");
+                            }
+                        }
+                        if (dr.Door)
+                        {
+                            var oc = ((int)MathF.Floor(dr.Pos.X + dr.Out.X), (int)MathF.Floor(dr.Pos.Y + dr.Out.Y));
+                            float gh = MathF.Min(MathF.Min(w.Height(oc.Item1, oc.Item2), w.Height(oc.Item1 + 1, oc.Item2)), MathF.Min(w.Height(oc.Item1, oc.Item2 + 1), w.Height(oc.Item1 + 1, oc.Item2 + 1)));
+                            if (p.Yg - gh > 0.35f && !p.Cells.ContainsKey((oc.Item1, p.Yg - 1, oc.Item2))) problems.Add($"{id}: Sockel {p.Yg - gh:0.00} m vor der Tür ohne Stufe");
+                        }
+                    }
+                    // nur herstellbare Blöcke (QS Bau/Welt): jede Form × Material hat ein Rezept an einer Station
+                    foreach (var cell in p.Cells.Values.Concat(p.Extra.Select(e => e.cell)))
+                        if (!Craft.All.Any(rc => rc.Id == BaseBuilder.ItemOf(cell.Shape, cell.Mat))) { problems.Add($"{id}: {BaseBuilder.ItemOf(cell.Shape, cell.Mat)} ohne Rezept"); break; }
+                    // Träger kreisfrei und vorhanden
+                    foreach (var c in p.Cells.Keys)
+                        if (!p.Ground.Contains(c) && PoiBlocks.SupportsOf(p, c).Count == 0) { problems.Add($"{id}: Zelle {c} ohne Träger"); break; }
+                    if (problems.Count > 12) break;
+                }
+        }
+        foreach (var k in new[] { BuildingKind.Hut, BuildingKind.House, BuildingKind.GasStation })
+            foreach (var st in Enum.GetValues<PoiState>())
+                if (!seen.ContainsKey((k, st))) problems.Add($"{k} {st} kommt in 6 Seeds nicht vor");
+        // Speichern/Laden: zerstörte Teile werden je (Ort, Teilnummer) gespeichert, also muss der Aufbau bei gleichem Seed gleich sein
+        {
+            var wa = new WorldGen(new WorldConfig { Seed = "LORD-16" }); var wb = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+            int si = wa.Settlements.FindIndex(s => s.Buildings.Any(b => b.Kind == BuildingKind.GasStation));
+            var sa = BuildingFactory.Build(wa, wa.Settlements[si], 0, new List<BuildingFactory.ContainerInfo>(), new InteractWorld());
+            var sb = BuildingFactory.Build(wb, wb.Settlements[si], 0, new List<BuildingFactory.ContainerInfo>(), new InteractWorld());
+            bool same = sa.Pieces.Count == sb.Pieces.Count && sa.Pieces.Zip(sb.Pieces).All(t => t.First.C == t.Second.C && t.First.ShapeId == t.Second.ShapeId && t.First.Block == t.Second.Block && t.First.Supports.SequenceEqual(t.Second.Supports));
+            int blocks = sa.Pieces.Count(x => x.Kind == PieceKind.Shaped && x.Block >= 0);
+            if (!same || blocks == 0) problems.Add($"Ortsaufbau nicht gleich bei gleichem Seed ({sa.Pieces.Count}/{sb.Pieces.Count} Teile)");
+            // Einsturz: unterste Wandzelle eines Hauses zerstören, darüber nichts schwebend
+            sa.Kill(sa.Pieces.First(x => x.Kind == PieceKind.Shaped && x.Block >= 0 && x.Supports.Length == 0).Id);
+            int floating = sa.Pieces.Count(x => x.Alive && !x.Indestructible && x.Supports.Length > 0 && x.Supports.Count(k => sa.Pieces[k].Alive) < x.Need);
+            if (floating > 0) problems.Add($"{floating} Teile schweben nach Einsturz");
+            sa.Root.Free(); sb.Root.Free();
+        }
+        // alter Generator: keine Tankstellen, keine Zustände, Häuser nicht im Raster
+        var old = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.5" });
+        if (old.BlockHouses || old.Settlements.Any(s => s.Buildings.Any(b => b.Kind == BuildingKind.GasStation || b.State != PoiState.Intakt))) problems.Add("ls-gen-2.5 verändert");
+        // B20: Grundwelt von ls-gen-2.5 bleibt bit-gleich (Höhen-Hash LORD-16 vor den POIs)
+        if (old.HeightHash() != 0x02F5917BF13C9C20UL) problems.Add($"ls-gen-2.5 Höhen-Hash {old.HeightHash():X16} statt 02F5917BF13C9C20");
+        // Ober-QS 8.12.: ls-gen-3.0 ist mit dem Merge von #18 eingefroren (gespeicherte 3.0-Welten) → Gelände nach Abtrag und Gebäudeplan bit-gleich
+        var v30 = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.0" });
+        ulong h30 = v30.FinalHeightHash();
+        foreach (var hb in v30.Houses) { h30 ^= (ulong)hb.Kind * 31 + (ulong)hb.State * 7 + (ulong)(hb.Porch + 3 * (hb.AnnexSide + 1) + 17 * (hb.GarageSide + 1)) + (ulong)BitConverter.SingleToInt32Bits(hb.Center.X) * 131 + (ulong)BitConverter.SingleToInt32Bits(hb.Center.Y); h30 *= 1099511628211UL; }
+        if (h30 != Hash30) problems.Add($"ls-gen-3.0 verändert: Hash {h30:X16} statt {Hash30:X16}");
+        // Möbel in Blockhäusern: jedes gut erhaltene Wohnhaus und jede Tankstelle hat mindestens zwei Möbel, Tankstelle Regal und Theke
+        foreach (var seed in new[] { "LORD-16", "E5", "F6" })
+        {
+            var wm = new WorldGen(new WorldConfig { Seed = seed });
+            var intact = wm.Houses.Where(b => b.State == PoiState.Intakt && b.Kind is BuildingKind.House or BuildingKind.GasStation).ToList();
+            int few = intact.Count(b => b.Furniture.Count < 2);
+            if (few > intact.Count / 20) problems.Add($"{seed}: {few} von {intact.Count} gut erhaltenen Häusern mit weniger als 2 Möbeln (erlaubt 5 %)");
+            foreach (var b in intact)
+            {
+                if (b.Furniture.Count < 1) problems.Add($"{seed}: {b.Kind} bei {b.Center.X:0}/{b.Center.Y:0} nur {b.Furniture.Count} Möbel ({b.Size.X:0}×{b.Size.Y:0}, {b.RoomCount} Räume, Öffnungen {b.Openings.Count}, Kisten {b.Crates.Count})");
+                if (b.Kind == BuildingKind.GasStation && !(b.Furniture.Any(f => f.Name == "Regal") && b.Furniture.Any(f => f.Name == "Theke"))) problems.Add($"{seed}: Tankstelle ohne Regal/Theke ({string.Join(",", b.Furniture.Select(f => f.Name))}, {b.Size.X:0}×{b.Size.Y:0})");
+            }
+        }
+        if (slabs > 0) problems.Add($"freie Betonkanten in {slabs} Gebäuden: {string.Join(", ", slabKinds.Select(kv => kv.Key + " ×" + kv.Value))}");
+        if (wohn > 0 && (porches < wohn * 0.3f || annexes < wohn * 0.05f || garages < wohn * 0.05f || garages > wohn * 0.6f || chimneys < wohn * 0.9f)) problems.Add($"Gliederung zu selten: {wohn} gut erhaltene Wohnhäuser, {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine");
+        if (wohnIntakt > 0 && tables < wohnIntakt * 0.8f) problems.Add($"Esstisch zu selten: {tables} von {wohnIntakt} gut erhaltenen Wohnhäusern");
+        string dist = string.Join(", ", seen.OrderBy(k => k.Key.Item1).ThenBy(k => k.Key.Item2).Select(k => $"{k.Key.Item1} {k.Key.Item2} {k.Value}"));
+        Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", problems.Count == 0,
+            problems.Count == 0 ? $"{houses} Gebäude, Ø {cells / Math.Max(1, houses)} Blöcke (max. {maxCells}); gut erhaltene Wohnhäuser {wohn}: {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine, Tisch {tables}/{wohnIntakt}; {dist}" : string.Join("; ", problems.Take(12)));
     }
 
     private static void BlockLimitTest()
@@ -3323,7 +3504,7 @@ public static partial class TestRunner
     private static void UpperFloors()
     {
         var problems = new List<string>();
-        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-2.5" });   // Obergeschosse aus Bauteilen; Blockhäuser (ls-gen-3.0) bekommen sie mit POI-Stufe P2
         var two = w.Houses.Where(h => h.Stair != null).ToList();
         int tall = w.Houses.Count(h => h.Kind is BuildingKind.House or BuildingKind.Farmhouse && h.Height >= 6f);
         foreach (var h in two)
@@ -4146,7 +4327,7 @@ public static partial class TestRunner
             crossed = sim.Attacks.Count > 0 && h3.RoomOf(new Vector2(sim.X[zr], sim.Z[zr])) == 0;
         }
         bad += wallHits;
-        bool pass = furnOk && furniture > 0 && crates >= w.Houses.Count && crossed && partitions > 0 && doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0 && slept && woke && sleepers > 0 && sleepers == pop.Sleepers && upper > 0 && upper == pop.UpperSleepers && upperOk;
+        bool pass = furnOk && furniture > 0 && crates >= w.Houses.Count && crossed && partitions > 0 && doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0 && slept && woke && sleepers > 0 && sleepers == pop.Sleepers && (upper > 0 || w.BlockHouses) && upper == pop.UpperSleepers && upperOk;   // ls-gen-3.0: Blockhäuser vorerst eingeschossig (POI-Stufe P2)
         Check("Zombies betreten Häuser: Fenster, Tür einschlagen, wieder hinaus; nie in Wänden; Gebäudeschläfer", pass,
             $"{w.Houses.Count} Häuser, {openings} Öffnungen, Öffnungen gültig {doorsOk}; Fenster: drinnen nach {tWin:0.0} s, Angriff {attacked}; Tür: {hits} Schläge, gebrochen nach {tBreak:0.0} s, drinnen {inside2}; hinaus und Angriff {left}; Bilder in Wänden {bad}; Schläfer ruhen {slept}, wachen auf {woke}, in Häusern einer Kleinstadt {sleepers}, davon oben {upper} (gültig {upperOk}); Innenwände {partitions} in {multi} Häusern, Weg durch {h3.RoomCount} Räume {crossed}; Möbel {furniture} (gültig {furnOk}), Behälter {crates}");
     }
