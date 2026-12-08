@@ -93,7 +93,8 @@ public partial class Main
                 if (_w.Obstacles.Inside(x, z, 0.5f)) continue;
                 // als Blutmondgegner markieren (wie Main.SpawnBlood), sonst legt RestRegulars sie zum Nachtbeginn schlafen
                 int zi = _sim.Spawn(x, z, _rnd, vergleich ? ZState.Idle : ZState.Chase);
-                if (zi >= 0 && vergleich) { _sim.BloodMark[zi] = 1; _sim.TX[zi] = x; _sim.TZ[zi] = z; }
+                // Tempo 0: Blutmondgegner kennen den Spieler auch ohne Wahrnehmung, sonst liefen sie trotzdem heran (PC-Lauf F 8.12.)
+                if (zi >= 0 && vergleich) { _sim.BloodMark[zi] = 1; _sim.TX[zi] = x; _sim.TZ[zi] = z; _sim.Speed[zi] = 0f; }
                 else if (zi >= 0) { _sim.BloodMark[zi] = 1; _sim.TX[zi] = start.X; _sim.TZ[zi] = start.Y; _sim.Timer[zi] = 10f; }
                 n++;
             }
@@ -134,6 +135,7 @@ public partial class Main
         try
         {
             // LS_MESSBILD=ohne_fps: Vergleichsbilder für die Bild-QS ohne Leistungsanzeige (TA 8.12.)
+            if (MessVergleich) _hud.Visible = false;   // Vergleichsbild ohne Meldungen und Anzeigen
             _hud.PerfVisible = !string.Equals(OS.GetEnvironment("LS_MESSBILD"), "ohne_fps", StringComparison.OrdinalIgnoreCase) && !MessVergleich;
             string res = System.IO.Path.GetFullPath(System.IO.Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results"));
             string stamp = DateTime.Now.ToString("yyyyMMdd_HHmm");
