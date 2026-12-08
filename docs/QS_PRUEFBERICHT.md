@@ -60,3 +60,5 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 ### 8.12. 08:05 Berlin – ENDFREIGABE 0.42 Grundgerüst bei 0339c91e (inkl. PR #31)
 - Code-QS FREI (152/152, alte Welten 1.9/2.0 bitgleich). Auflage BrickJointTest erfüllt (Sperrklinke 7,5 %, B42-1 P1 offen bis Zerstörungsoptik). PR #31 Leistung frei mit AliveMax 150.
 - Merge nur genau 0339c91e; Ober-QS prüft den main-Merge per merge-tree. Offen für G6: L8-Messung (144 FPS, ≥100 Zombies), Rauchtest-Wiederholung bei Lords Begehung.
+
+- 08:06 Berlin: main 0c6f941e = Merge 0d5e41f2 + 0339c91e, merge-tree-Baum 73bb4952 gleich → Merge geprüft, ok.
