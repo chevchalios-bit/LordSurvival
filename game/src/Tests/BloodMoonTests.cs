@@ -59,6 +59,16 @@ public static partial class TestRunner
         if (maxAlive > Math.Min(BloodMoon.S.AliveMax, cap)) problems.Add($"gleichzeitig {maxAlive} > {cap}");
         if (!allWaves || pauseSpawn || pauses < stage.Waves.Length - 1) problems.Add($"Wellen {wavesSeen}/{stage.Waves.Length}, Pausen {pauses}, Spawn in Pause {pauseSpawn}");
 
+        // Einstellung „Hordenzombies je Spieler“ (Lord 8.12.): begrenzt gleichzeitig je Spieler, Stufenleiter und AliveMax gelten weiter
+        int keepEc = BloodMoon.EnemyCount;
+        BloodMoon.EnemyCount = 8;
+        var s8 = new BloodMoonState(); BloodMoon.Tick(s8, seed, 0, 0, 0, 0, 0, out _);
+        BloodMoon.Tick(s8, seed, BloodMoon.NightOf(s8.NextDay).start + 0.5, 0, 25, 160, 4, out int sp8, 0.5f, 2);
+        int max8 = BloodMoon.MaxAlive(gl, 2);
+        BloodMoon.EnemyCount = 150;
+        int max150 = BloodMoon.MaxAlive(200, 3);
+        BloodMoon.EnemyCount = keepEc;
+        if (sp8 != 16 || max8 != 16 || max150 != BloodMoon.S.AliveMax) problems.Add($"Einstellung je Spieler (8 → {sp8}/{max8}, 150×3 → {max150})");
         // Reguläre Zombies ruhen: kein Schritt, keine Wahrnehmung; Treffer oder Nähe weckt; nah Jagende bleiben wach; Ende weckt alle
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8));
@@ -75,6 +85,7 @@ public static partial class TestRunner
         for (int i = 0; i < ZombieSim.Capacity && chaser < 0; i++)
             if (sim.State[i] != ZState.Free && new Vector2(sim.X[i] - pl.X, sim.Z[i] - pl.Z).Length() is > 6f and < 20f) chaser = i;
         if (chaser >= 0) sim.State[chaser] = ZState.Chase;
+        int recsBefore = sim.Active;
         int rested = sim.RestRegulars(pl.X, pl.Z, 25f);
         var sense = new ZombieSim.PlayerSense { Pos = pl, NoiseRadius = 60, SightRadius = 45, Valid = true };
         var x0 = new float[ZombieSim.Capacity]; Array.Copy(sim.X, x0, ZombieSim.Capacity);
@@ -89,13 +100,17 @@ public static partial class TestRunner
         bool keptAwake = chaser < 0 || sim.Rest[chaser] == 2;
         int target = -1;
         for (int i = 0; i < ZombieSim.Capacity && target < 0; i++) if (sim.Rest[i] == 1) target = i;
-        sim.Hit(target, HitZone.Chest, LordSurvival.Vfx.WoundType.Blunt, 10f, new Vector3(1, 0, 0), rnd);
-        bool hitWakes = sim.Rest[target] == 2;
-        int near = -1;
-        for (int i = 0; i < ZombieSim.Capacity && near < 0; i++) if (sim.Rest[i] == 1) near = i;
-        var sense2 = sense; sense2.Pos = new Vector3(sim.X[near] + 1.5f, sim.Y[near], sim.Z[near]);
+        // Abgeschaltete (Lord 8.12.): nicht treffbar, auch nicht im Nahkampfkegel, hören nichts, keine Wache durch Nähe, nicht sichtbar
+        float hp0 = sim.Hp[target];
+        var rk = sim.Hit(target, HitZone.Chest, LordSurvival.Vfx.WoundType.Blunt, 10f, new Vector3(1, 0, 0), rnd);
+        var eye = new Vector3(sim.X[target] - 1.2f, sim.Y[target] + 1.6f, sim.Z[target]);
+        var sense2 = sense; sense2.Pos = new Vector3(eye.X, sim.Y[target], eye.Z);
         sim.Update(1f / 60f, sense2, rnd);
-        bool nearWakes = sim.Rest[near] == 2;
+        int cone = sim.HitCone(eye, new Vector3(1, 0, 0), 2.4f, 0.55f, 10f, 0.15f);
+        sim.Noise(new Vector3(sim.X[target], 0, sim.Z[target]), 50f);
+        bool offOk = rk == ReactKind.None && sim.Hp[target] == hp0 && cone != target && sim.Rest[target] == 1 && sim.State[target] != ZState.Investigate;
+        int visibleRegular = 0, visibleBefore = recsBefore;
+        for (int i = 0; i < ZombieSim.Capacity; i++) if (sim.State[i] != ZState.Free && sim.BloodMark[i] == 0 && !sim.Off(i) && sim.Rest[i] != 2) visibleRegular++;
         // Laden mitten in der Nacht (Ober-QS 10g Änderung 2): ruhend und wach bleiben erhalten, RestRegulars legt Geweckte nicht wieder still
         var recs = new List<ZombieRec>();
         for (int i = 0; i < ZombieSim.Capacity; i++) if (sim.State[i] != ZState.Free) recs.Add(new ZombieRec { X = sim.X[i], Z = sim.Z[i], St = (int)ZState.Idle, Hid = -1, Rs = sim.Rest[i] });
@@ -107,14 +122,16 @@ public static partial class TestRunner
         foreach (var z in back) { int i = sim2.Spawn(z.X, z.Z, rnd, (ZState)z.St, z.Hid); sim2.Rest[i] = (byte)z.Rs; idx.Add(i); }
         sim2.RestRegulars(pl.X, pl.Z, 25f);
         for (int k = 0; k < idx.Count; k++) if (sim2.Rest[idx[k]] != recs[k].Rs) loadBad++;
-        if (awakeSaved < 2 || restSaved < 300 || loadBad > 0) problems.Add($"Laden in der Nacht (wach {awakeSaved}, ruhend {restSaved}, abweichend {loadBad})");
+        if (awakeSaved < 1 || restSaved < 300 || loadBad > 0) problems.Add($"Laden in der Nacht (wach {awakeSaved}, ruhend {restSaved}, abweichend {loadBad})");
         sim.WakeRested();
         bool endWakes = Enumerable.Range(0, ZombieSim.Capacity).All(i => sim.Rest[i] == 0);
+        int visibleAfter = 0;
+        for (int i = 0; i < ZombieSim.Capacity; i++) if (sim.State[i] != ZState.Free && !sim.Off(i)) visibleAfter++;
         if (rested < 350 || moved > 0 || chasing > 0) problems.Add($"Ruhe (stillgelegt {rested}, bewegt {moved}, jagen {chasing})");
         if (!keptAwake) problems.Add("nah Jagender wurde stillgelegt");
-        if (!hitWakes || !nearWakes || !endWakes) problems.Add($"Wecken (Treffer {hitWakes}, Nähe {nearWakes}, Ende {endWakes})");
+        if (!offOk || visibleRegular != 0 || !endWakes || visibleAfter != visibleBefore) problems.Add($"Abschalten (unberührbar {offOk}, sichtbar nachts {visibleRegular}, Ende {endWakes}, sichtbar danach {visibleAfter}/{visibleBefore})");
         Check("Blutmond 10g: nur Hordenzombies (Gruppen je Stufe), Wellen mit Pause, gleichzeitig je Spieler, Koop-Gruppenstufe, reguläre ruhen", problems.Count == 0,
-            problems.Count == 0 ? string.Format(De, "Stufe {0} (2 Spieler): {1} Wellen {2}, gleichzeitig bis {3}/{4}; Koop 279; {5} von 400 Ortszombies ruhen, 0 bewegt, Treffer/Nähe/Ende wecken, Laden erhält ruhend/wach",
+            problems.Count == 0 ? string.Format(De, "Stufe {0} (2 Spieler): {1} Wellen {2}, gleichzeitig bis {3}/{4}; Koop 279; Einstellung 8 je Spieler → 16 bei 2 Spielern; {5} von 400 Ortszombies abgeschaltet (0 sichtbar, 0 bewegt, nicht treffbar, hören nichts), um 4 Uhr wieder alle 400 da, Laden erhält abgeschaltet/wach",
                 gl, stage.Waves.Length, string.Join("→", groupSeq), maxAlive, cap, rested) : string.Join("; ", problems));
     }
 

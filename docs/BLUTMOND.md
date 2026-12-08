@@ -26,18 +26,21 @@ Die Angaben stammen aus Wikis und Moddingseiten von 7 Days to Die. Wo dort nicht
 ## Regeln in LordSurvival
 
 1. **Nur Hordenzombies.** Neue Gegner in der Nacht stammen aus den Hordengruppen `horde_schlurfer`, `horde_laeufer`, `horde_wild` und `horde_verseucht`. Jede Gruppe hat einen eigenen Tempo-, Zähigkeits- und Sprinteranteil. Sobald es Modelle gibt, bekommt jede Gruppe ihre eigenen Hordenmodelle (Asset-Thread).
-2. **Ruhemodus.** Mit Nachtbeginn ruhen alle regulären Zombies: Ortszombies, Schläfer, Mitglieder von Wanderhorden und Bunkerbewohner, auch die, die erst während der Nacht entstehen.
-   - Ruhende werden nicht berechnet und bewegen sich nicht.
-   - Wer zu Beginn schon jagt und näher als 25 m ist, bleibt wach.
-   - Ein Treffer oder ein Spieler näher als 3 m weckt einen Ruhenden.
-   - Um 4 Uhr übernehmen alle wieder ihren alten Zustand.
+2. **Abschalten (Lord 8.12.).** Mit Nachtbeginn werden alle regulären Zombies abgeschaltet: Ortszombies, Schläfer, Mitglieder von Wanderhorden und Bunkerbewohner, auch die, die erst während der Nacht entstehen.
+   - Abgeschaltete werden weder simuliert noch gezeichnet und werfen keine Schatten.
+   - Sie sind nicht treffbar, hören keine Geräusche und stehen niemandem im Weg.
+   - Wer zu Beginn schon jagt und näher als 25 m ist, bleibt wach und sichtbar.
+   - Ihr Zustand bleibt im Speicher und im Spielstand erhalten (ZombieRec.Rs). Um 4 Uhr kommen alle unverändert zurück.
 3. **In der Nacht entsteht nichts Reguläres.** Es gibt keine neue Ortsbevölkerung, keine Wiederbesiedlung und keine neue Wanderhorde. Eine fällige Wanderhorde kommt frühestens nach 4 Uhr.
 4. **Stufenleiter** mit 17 Sprossen (Stufe 1–200), anpassbar in `blutmond.json` (Felder `Groups` und `Stages`). Gleichzeitige Gegner je Spieler: 8 bei Stufe 1, dann +0,95 je Stufe, höchstens 150.
    - Unter Stufe 10: 2 Wellen. Unter Stufe 40: 3 Wellen. Ab Stufe 40: 4 Wellen.
    - Die Wellengröße steigt von 1,5× auf 3× der Gleichzeitig-Zahl.
    - Ab Stufe 60 läuft die letzte Welle bis zum Morgen.
    - Die Pause nach einer Welle dauert 30 bzw. 20 s. Eine Welle dauert höchstens 2 Spielstunden, die letzte bis zu 6.
-5. **Grenzen.** Es gilt das Kleinere aus Wellen-`MaxAlive` × Spieler und der Welt-Obergrenze `AliveMax` (Startwert 150). Den endgültigen Wert legt die Messung L8 fest.
+5. **Grenzen.** Gleichzeitig gilt das Kleinste aus:
+   - Wellen-`MaxAlive` je Spieler × Spieler,
+   - der Spieleinstellung **„Hordenzombies je Spieler“** (Optionen → Spiel, wie „Blood Moon Enemy Count“, Stufen 4/6/8/12/16/24/32/48/64/96/128/150, Standard 64; Lord 8.12.) × Spieler,
+   - der Welt-Obergrenze `AliveMax` (Startwert 150). Den endgültigen Wert legt die Messung L8 fest.
 6. **Gruppenstufe** wie bisher: 1 + Tag + Kills/40 + Aufträge/2. Im Koop gilt die Gewichtung wie im Vorbild (`PartyLevel`). Sie wird beim Beginn festgelegt und mit der Spielerzahl gespeichert.
 7. **Ort, Ersatz und Ende** wie bisher:
    - Hordenzombies erscheinen 38–60 m um den Spieler, nicht in Hindernissen.

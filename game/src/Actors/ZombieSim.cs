@@ -47,7 +47,7 @@ public sealed partial class ZombieSim
     public readonly byte[] Sleep = new byte[Capacity];         // 1 = Gebäudeschläfer (Kapitel 09/10a): ruht, hört schlechter, wacht bei Nähe/Lärm/Treffer
     public int Woken;               // aufgewachte Schläfer seit Start (Messung)
     public readonly byte[] BloodMark = new byte[Capacity];   // 1 = Blutmondgegner: kennt die Position des Spielers
-    /// <summary>Ruhemodus in der Blutmondnacht (10g): 0 = normal, 1 = ruht (kein Takt), 2 = in dieser Nacht wach (wird nicht wieder stillgelegt).</summary>
+    /// <summary>Hordennacht (10g): 0 = normal, 1 = abgeschaltet (kein Takt, nicht gezeichnet, nicht treffbar, hört nichts), 2 = in dieser Nacht wach. Der alte Zustand bleibt erhalten und kehrt um 4 Uhr zurück.</summary>
     public readonly byte[] Rest = new byte[Capacity];
     public int Resting;             // ruhende Figuren im letzten Takt (Messung)
     /// <summary>Vereinfachte KI für Hordenzombies (Lord 8.12.): ab BloodThinkNear m denken sie nur jeden zweiten Takt
@@ -56,8 +56,8 @@ public sealed partial class ZombieSim
     public const float BloodThinkNear = 12f;
     public int BloodFastSteps;      // vereinfachte Takte seit Start (Messung)
     private readonly float[] _gx = new float[Capacity], _gz = new float[Capacity], _gs = new float[Capacity];
-    /// <summary>Ruhende wachen auf, wenn der Spieler so nah kommt (m) oder sie getroffen werden.</summary>
-    public const float RestWakeDist = 3f;
+    /// <summary>In der Hordennacht abgeschaltet (Rest 1): weder simuliert noch gezeichnet, nicht treffbar (10g, Lord 8.12.).</summary>
+    public bool Off(int i) => Rest[i] == 1;
     public readonly byte[] QuestMark = new byte[Capacity];   // 1 = gehört zum aktiven Auftrag   // -1 = an der Oberfläche
     private readonly short[] _bRoom = new short[Capacity];    // zuletzt sicher erkannter Raum (Türdurchgänge sind mehrdeutig)
     public readonly long[] Tile = new long[Capacity];
@@ -223,13 +223,8 @@ public sealed partial class ZombieSim
             float d2 = dx * dx + dz * dz;
             byte lod = d2 < NearDist * NearDist ? (byte)0 : d2 < MidDist * MidDist ? (byte)1 : (byte)2;
             Lod[i] = lod;
+            if (Rest[i] == 1) { Moving[i] = 0; Resting++; continue; }   // Hordennacht: abgeschaltet (10g)
             if (lod == 0) CountNear++; else if (lod == 1) CountMid++; else CountFar++;
-            if (Rest[i] == 1)
-            {
-                // Ruhemodus (10g): kein Takt, keine Wahrnehmung; nur ganz nah wacht die Figur auf
-                if (lod != 0 || d2 > RestWakeDist * RestWakeDist || !p.Valid) { Moving[i] = 0; Resting++; continue; }
-                Rest[i] = 2;
-            }
             if (State[i] == ZState.Chase) CountChasing++;
             int every = lod == 0 ? 1 : lod == 1 ? 4 : 16;
             if ((_tick + i) % every != 0) continue;
@@ -751,7 +746,7 @@ public sealed partial class ZombieSim
         float r2 = (NearDist + 5) * (NearDist + 5);
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] == ZState.Free) continue;
+            if (State[i] == ZState.Free || Rest[i] == 1) continue;
             float dx = X[i] - center.X, dz = Z[i] - center.Z;
             if (dx * dx + dz * dz > r2) continue;
             long k = HKey((int)MathF.Floor(X[i] / HashCell), (int)MathF.Floor(Z[i] / HashCell));
@@ -787,7 +782,7 @@ public sealed partial class ZombieSim
         var f = new Vector2(forward.X, forward.Z).Normalized();
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] == ZState.Free || Lod[i] != 0) continue;
+            if (State[i] == ZState.Free || Lod[i] != 0 || Rest[i] == 1) continue;
             float dx = X[i] - origin.X, dz = Z[i] - origin.Z;
             float d = MathF.Sqrt(dx * dx + dz * dz);
             if (d > bestD || d < 0.01f) continue;
@@ -812,7 +807,7 @@ public sealed partial class ZombieSim
         float r2 = radius * radius;
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] is ZState.Free or ZState.Chase || BunkerId[i] >= 0) continue;
+            if (State[i] is ZState.Free or ZState.Chase || BunkerId[i] >= 0 || Rest[i] == 1) continue;
             float dx = X[i] - at.X, dz = Z[i] - at.Z;
             if (dx * dx + dz * dz > r2) continue;
             if (Sleep[i] != 0) { if (dx * dx + dz * dz > r2 * 0.25f) continue; Sleep[i] = 0; Woken++; }

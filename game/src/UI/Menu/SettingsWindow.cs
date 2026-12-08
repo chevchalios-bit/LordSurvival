@@ -243,6 +243,8 @@ public partial class SettingsWindow : DesignScreen
             case 5:
                 Group("Spiel");
                 Seg("Sprache", "Weitere Sprachen später.", new[] { "Deutsch" }, 0, _ => { }, false, false);
+                Seg("Hordenzombies je Spieler", "Höchstens so viele Blutmond-Zombies gleichzeitig je Spieler (wie „Blood Moon Enemy Count“). Die Gruppenstufe kann weniger schicken; insgesamt höchstens 150 (Leistungsgrenze).",
+                    Array.ConvertAll(LordSurvival.Actors.BloodMoon.EnemyCountSteps, v => v.ToString()), Math.Clamp(s.HordePerPlayer, 0, LordSurvival.Actors.BloodMoon.EnemyCountSteps.Length - 1), k => s.HordePerPlayer = k);
                 Seg("Autosicherung", "Fest nach Kapitel 13a: alle 5 Minuten, 10 Generationen.", new[] { "alle 5 min" }, 0, _ => { }, false, false);
                 break;
         }

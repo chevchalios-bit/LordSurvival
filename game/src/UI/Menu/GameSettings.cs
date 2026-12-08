@@ -17,6 +17,7 @@ public sealed class GameSettings
     // Grafik und Effekte
     public int Quality;               // 0 Hoch (Referenz), 1 Mittel, 2 Niedrig – wie bisher im Menü
     public int Fov = 80;
+    public int HordePerPlayer = 8;    // Index in BloodMoon.EnemyCountSteps (8 = 64 je Spieler), wie Blood Moon Enemy Count
     public int Gore;                  // 0 voll, 1 reduziert, 2 aus
     public int Effects = 2;           // 0 niedrig … 3 ultra
     public bool ScreenBlood = true;
