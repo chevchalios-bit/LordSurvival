@@ -108,6 +108,7 @@ public static partial class TestRunner
         Run(NewerSaveTest);
         Run(LyingPoseTest);
         Run(SkirtTest);
+        Run(RoundsSaveTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -1227,6 +1228,17 @@ public static partial class TestRunner
         d2.Builds.Add(new BuildRec { X = 1, Y = 2, Z = 3, Key = Blocks.Keys[0], Mat = BMat.Holz, Hp = 10 });
         bool okOld = SaveSystem.CheckContent(d2, out _);
         Check("Spielstand neuerer Version wird mit Meldung abgewiesen", !okNew && okOld && err != null && err.StartsWith("Neuere Bauformen"), $"unbekannte Form: {(okNew ? "geladen" : "abgewiesen")} („{err}“), bekannte Form: {(okOld ? "geladen" : "abgewiesen")}");
+    }
+
+    private static void RoundsSaveTest()
+    {
+        // W1 Makarov (Waffen-Designer 8.12.): Magazinstand je Schusswaffe übersteht Speichern/Laden, alte Stände ohne Feld laden leer
+        var o = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+        var d = new SaveData { Profile = "LordSurvival", Seed = "LORD-16", Rounds = new() { ["makarov_pm"] = 5 } };
+        var back = System.Text.Json.JsonSerializer.Deserialize<SaveData>(System.Text.Json.JsonSerializer.Serialize(d, o), o);
+        var old = System.Text.Json.JsonSerializer.Deserialize<SaveData>("{\"Seed\":\"LORD-16\"}", o);
+        int r = back?.Rounds != null && back.Rounds.TryGetValue("makarov_pm", out var v) ? v : -1;
+        Check("Magazinstand wird gespeichert", r == 5 && old != null && old.Rounds == null, $"makarov_pm {r} von 5, alter Stand ohne Feld {(old?.Rounds == null ? "leer" : "falsch")}");
     }
 
     private static void RespawnProtectTest()

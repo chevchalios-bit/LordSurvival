@@ -58,6 +58,7 @@ public sealed class SaveData
     public List<(int type, float rem, int stacks, string src)> Effects = new();
     public Dictionary<string, int> Inventory = new();
     public Dictionary<string, List<float[]>> Durables;   // Werkzeuge/Waffen: je Stück [Qualität, Zustand]
+    public Dictionary<string, int> Rounds;   // Patronen im Magazin je Schusswaffe (W1 Makarov, Player.Rounds)
     public List<int> LootedContainers = new();
     public List<ContainerRec> Containers;   // Inhalt geöffneter Kisten und Lagerkisten (Board V9)
     public List<ZombieRec> Zombies = new();
