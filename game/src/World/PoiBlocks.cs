@@ -82,6 +82,8 @@ public static partial class PoiBlocks
         public bool RidgeAcross, PorchFull, Flat;
         /// <summary>Zusätzliche Kisten (Anbau), Tisch der Beutetabelle.</summary>
         public readonly List<(Vector3 pos, string table)> ExtraCrates = new();
+        /// <summary>Schläferplätze (Roadmap R28): Position und Zombie-Art (leer = Building.ZombieArt). Spawn baut die Gegner-KI.</summary>
+        public readonly List<(Vector3 pos, string art)> Sleepers = new();
     }
 
     internal static bool IsRafter(BShape s) => BaseBuilder.IsRafter(new BuildRec { Shape = s });
@@ -295,7 +297,7 @@ public static partial class PoiBlocks
     /// <summary>Gemeinsame Prüfung „keine Grundplatte“ (Lord 8.12., Nachtrag H; Ober-QS R4c): Betonflächen auf Bodenhöhe (Vorplatz, Boden,
     /// Rampe) dürfen nicht mit freier Kante höher als <paramref name="max"/> über dem Gelände stehen. Gemauerte Sockel, Stufen und Pfeiler
     /// (PlinthMat) gelten als Stützmauer und sind erlaubt. Liefert je Verstoß einen Text; für alle Bau-Threads im eigenen Test aufrufen.</summary>
-    public static List<string> FreeSlabEdges(WorldGen w, Plan p, float max = 0.55f)
+    public static List<string> FreeSlabEdges(WorldGen w, Plan p, float max = 0.20f)
     {
         var bad = new List<string>();
         foreach (var (k, c) in p.Cells)
@@ -304,7 +306,7 @@ public static partial class PoiBlocks
             foreach (var (dx, dz) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
             {
                 if (p.Cells.ContainsKey((k.x + dx, k.y, k.z + dz))) continue;
-                if (k.x + dx > p.X0 && k.x + dx < p.X1 && k.z + dz > p.Z0 && k.z + dz < p.Z1) continue;   // Innenseite (Keller), von außen nicht sichtbar
+                if (k.x + dx >= p.X0 && k.x + dx <= p.X1 && k.z + dz >= p.Z0 && k.z + dz <= p.Z1) continue;   // zum Grundriss hin (Keller-/Schachtöffnung unter der Wand), von außen nicht sichtbar
                 float ex = k.x + 0.5f + dx * 0.6f, ez = k.z + 0.5f + dz * 0.6f;
                 float drop = p.Yg - w.Height(ex, ez);
                 if (drop > max) { bad.Add($"Kante {c.Mat}/{c.Shape} bei {k.x},{k.z} nach {dx},{dz} {drop:0.00} m über Gelände, darüber {(p.Cells.TryGetValue((k.x, k.y + 1, k.z), out var up) ? up.Part.ToString() : "-")}, Grundriss {p.X0},{p.Z0}–{p.X1},{p.Z1}, Nachbarn {string.Join("", new[] { (1, 0), (-1, 0), (0, 1), (0, -1) }.Select(o => p.Cells.TryGetValue((k.x + o.Item1, k.y, k.z + o.Item2), out var nb) ? nb.Part.ToString()[0] : '.'))}, unten {(p.Cells.TryGetValue((k.x, k.y - 1, k.z), out var dn) ? dn.Shape.ToString() : "-")}"); break; }
@@ -516,7 +518,7 @@ public static partial class PoiBlocks
             int rx = gc.x + o.Item1, rz = gc.z + o.Item2;
             float hmin = MathF.Min(MathF.Min(w.Height(rx, rz), w.Height(rx + 1, rz)), MathF.Min(w.Height(rx, rz + 1), w.Height(rx + 1, rz + 1)));
             float ground = PreviewPlinth is float pp ? p.Yg - pp : hmin;
-            if (p.Yg - ground <= 0.5f && !p.Cells.ContainsKey((rx, p.Yg - 1, rz)))
+            if (p.Yg - ground <= 0.2f && !p.Cells.ContainsKey((rx, p.Yg - 1, rz)))   // Rampe nur fast bündig (Ober-QS: Betonkante ≤ 0,20 m), sonst gemauerte Stufen
             {
                 Put(p, rx, p.Yg - 1, rz, Plate(4, 8), m.found, RiseRot(-o.Item1, -o.Item2), Part.Fundament);
                 Column(w, p, rx, p.Yg - 1, rz, m.found);
@@ -1078,9 +1080,15 @@ public static partial class PoiBlocks
         {
             int id = st.Box(mat, c, sz, floor, true);
             st.Pieces[id].Detail = true;
+            st.Pieces[id].Innen = !name.StartsWith("Tor") && b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Innenleben ab 40 m aus, Außenrequisiten (Zapfsäulen, Streugut) bis 90 m
             w.Obstacles.Add(new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)), c.Y - sz.Y / 2, c.Y + sz.Y / 2);
         }
-        foreach (var (c, sz, _, mat) in p.Litter) st.Pieces[st.Box(mat, c, sz, floor, false)].Detail = true;
+        foreach (var (c, sz, _, mat) in p.Litter)
+        {
+            int lid = st.Box(mat, c, sz, floor, false);
+            st.Pieces[lid].Detail = true;
+            st.Pieces[lid].Innen = b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Kleinkram drinnen ab 40 m aus, draußen bis 90 m
+        }
         // Türblatt (1 × 2 Zellen), Angel an der linken Laibung
         var door = b.Openings.FirstOrDefault(o => o.Door);
         if (b.Enterable && p.Door && door.Door)
@@ -1116,6 +1124,7 @@ public static partial class PoiBlocks
             {
                 int fid = st.Box(mat, c, sz, floor, true);
                 st.Pieces[fid].Detail = true;
+                st.Pieces[fid].Innen = true;
             }
         }
         if (bunker != null) BuildingFactory.Entrance(st, b, bunker, iw, r, floor);

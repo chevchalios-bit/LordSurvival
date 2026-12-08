@@ -19,7 +19,32 @@ internal static class Streugut
     {
         design(w, b, p, r);
         Add(w, b, p);
+        Sleepers(b, p);
     };
+
+    /// <summary>Schläfer (Roadmap R28): Zombie-Art „bauer“, 1–3 Plätze auf freiem Boden innen, nie vor Öffnungen. Spawn baut die Gegner-KI.</summary>
+    public static void Sleepers(Building b, Plan p)
+    {
+        if (string.IsNullOrEmpty(b.ZombieArt)) b.ZombieArt = "bauer";
+        var r = new Rng(Rng.Mix((ulong)(long)MathF.Round(b.Center.X * 4) * 0x9E37 + (ulong)(long)MathF.Round(b.Center.Y * 4), 0x51EE9));
+        int n = p.State == PoiState.Ruine ? 1 : b.Size.X * b.Size.Y >= 80 ? 3 : 2;
+        var free = new List<(int x, int z)>();
+        foreach (float gap in new[] { 2f, 1.2f, 0f })   // kleine Häuser: notfalls näher an der Tür
+        {
+            for (int x = p.X0 + 1; x < p.X1; x++)
+                for (int z = p.Z0 + 1; z < p.Z1; z++)
+                    if (!p.Cells.ContainsKey((x, p.Yg, z)) && (p.Cells.ContainsKey((x, p.Yg - 1, z)) || (p.HasShaft && !p.HoleRect.Grow(0.5f).HasPoint(new Vector2(x + 0.5f, z + 0.5f))))
+                        && !b.Openings.Any(o => o.Door && o.Pos.DistanceTo(new Vector2(x + 0.5f, z + 0.5f)) < gap)) free.Add((x, z));
+            if (free.Count > 0) break;
+        }
+        for (int i = 0; i < n && free.Count > 0; i++)
+        {
+            int k = r.Int(0, free.Count);
+            var (x, z) = free[k];
+            free.RemoveAll(c => Math.Abs(c.x - x) + Math.Abs(c.z - z) < 3);
+            p.Sleepers.Add((new Vector3(x + 0.5f, p.Yg, z + 0.5f), ""));
+        }
+    }
 
     /// <summary>Dichte 0..1 (Anteil belegter Kandidatenplätze × 4).</summary>
     public static float Density(WorldGen w, Building b, Plan p)
