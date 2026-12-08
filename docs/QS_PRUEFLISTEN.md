@@ -1,0 +1,185 @@
+# QS-Prüflisten (Selbstprüfung vor Abgabe)
+
+Stand: 6.12.2026, 18:05 Uhr, ergänzt 18:08 (Bild-QS), 18:40 (H Audio), 19:15 (Abschnitt 0 QS-Aufbau), 21:10 (M Maßstab), 7.12. 05:56 (P Leistung), 07:34 (A Referenz 7 Days). Gilt für alle Rollen.
+
+**Regel:**
+- Jede Abgabe enthält diese Liste, abgehakt als `[x]` oder mit Begründung als `[–]`.
+- Die Liste liegt als `QS_CHECK.md` neben den Bildern.
+- Fehlt die Liste oder ist sie unvollständig, geht die Abgabe ohne Prüfung zurück.
+- P1 heißt: gesperrt. P2 heißt: nachliefern.
+
+Alle Zeilenangaben beziehen sich auf Master v18.
+
+## 0. QS-Aufbau und Spielregeln (Lord 6.12. 19:13: mehr QS plus Ober-QS)
+
+**Rollen**
+| QS | Thread | Prüft im Detail |
+|---|---|---|
+| Ober-QS | „Einhaltung des Masterdokuments überwachen“ | Einheitlichkeit aller QS, Master v18, Lizenzen, Audio (H). **Einzige Endfreigabe** an Lord und main. |
+| Bild-QS | „Bilder und Animationen streng prüfen“ | A Vorschau, B Modell-Optik, D Animation und Griffe, F VFX, Waffen (Visierlinie, Ego-Texturschärfe) |
+| Bau-/Welt-QS | „Bauen und Welt streng prüfen“ | C Blöcke und Zerstörung, E Welt, POIs, Möbel und Stationen (Form, Kollision nach Form, 04d) |
+| Code-QS | „Code und Spielablauf streng prüfen“ | G Code, PRs, Tests, Spielstände, Leistung (10d/10e, 143 FPS), Beta-Befunde |
+| Maßstab-Wächter | „Maßstab“ (Lord 6.12. 20:56) | M Maßstab nach v18 04f und docs/MASSSTAB.md |
+| Leistungsprüfer | „Bildrate am Referenz-PC messen und sichern“ (7.12.) | P Leistung, Budget je System (docs/LEISTUNG.md), Messläufe am Referenz-PC |
+
+**Ablauf**
+1. Der Lieferant gibt mit QS_CHECK.md ab. Ohne die Datei geht die Abgabe ungeprüft zurück, das gilt für jede QS gleich.
+2. Die Fach-QS prüft ihren Bereich und schickt den Befund an den Lieferanten **und** an die Ober-QS.
+3. Berührt eine Abgabe mehrere Bereiche, etwa Kamin = Bau plus Bild, prüft jede zuständige QS ihren Teil. **Die strengere Sicht gilt.**
+4. Bei Widerspruch zwischen Fach-QS entscheidet die Ober-QS, und die Entscheidung wird hier als Regel nachgetragen.
+5. „FREI“ von einer Fach-QS heißt nur „Fachprüfung bestanden“. An Lord oder main geht etwas erst mit „ENDFREIGABE Ober-QS“.
+6. Lord bekommt Befunde und Freigaben nur von der Ober-QS, kurz und ohne Fachsprache.
+
+**Einheitliche Befundform** (für jede QS, eine Zeile je Punkt)
+`[QS-Bereich] <Gegenstand> (<Commit/Ordner>): FREI | GESPERRT | UNGEPRÜFT (QS_CHECK fehlt)`
+`P0/P1/P2 <Befund> – <Bild/Datei, Stelle> – <Messwert> – <Soll laut Liste/Master-Zeile>`
+- P0: kaputt oder gefährlich (Absturz, Datenverlust, Lizenzbruch). P1: gesperrt. P2: nachliefern, sperrt nicht.
+- Jeder Befund nennt die Prüflistenzeile oder Master-Zeile. Geschmacksurteile ohne Maßstab gibt es nicht.
+- Messwerte immer gleich erheben: Helligkeit als Mittel-RGB im Ausschnitt, Farbe R/G und B/G, Lautheit ebur128.
+
+**Gemeinsame Maßstäbe (verbindlich für alle QS)**
+- Schattenseite ≥ 35 % der Lichtseite, gemessen als Mittel-RGB im Ausschnitt. Seit TA-Licht v2 (6479f17, 19:51) gilt das wieder ohne Ausnahme. Wer 6479f17 nicht hat, rendert neu. Dunkler Naturboden (Lichtseite Median < 60, z. B. Buchenlaub, Ober-QS 7.12. 00:03): Dort darf die Fläche selbst ≥ 30 % haben, wenn eine neutrale Graufläche (18 %-Graukarte oder heller Stein) im selben Licht ≥ 35 % zeigt. Beide Werte gehören in den QS_CHECK. Ohne Graukarten-Wert gilt weiter ≥ 35 % auf der Fläche.
+- Neutralgrau ±8 % (R/G, B/G). Farben nach docs/OPTIK_BUDGET.md.
+  - Ober-QS-Regel 21:36: Metallflächen, die zum Himmel zeigen, dürfen bis B/G 1,20 haben, weil sie den Himmel spiegeln. Seiten, Unterseiten und alle Nichtmetalle bleiben bei ±8 %.
+  - Ober-QS 23:16: Die Farbmessung gilt in den Standardansichten (seite, vorn, nah, ich). Im Gegenlicht sind Schattenseiten vom Himmel beleuchtet, und unter 50 sRGB kippt das Verhältnis leicht. Deshalb gilt dort B/G bis 1,35 nur als P2.
+- Ego-Waffe ≤ 100k Dreiecke (montierte Teile). Weltwaffe LOD1 50 %, LOD2 15 %. Reduzieren nur als letztes Mittel.
+- Platzhalter dürfen rein, wenn sie im Board und im Katalog „Platzhalter“ heißen. Ihr Material darf trotzdem nicht wie Plastik oder ohne Struktur aussehen.
+- Rote Lizenzteile nur privat und in LIZENZ_ROT.txt. Fehlt Herkunft, ist die Abgabe gesperrt.
+
+## 0a. Master-Abgleich (Lord 8.12. 09:33) – Pflicht für jede Abgabe
+- [ ] QS_CHECK hat den Abschnitt „Master-Abgleich“: je Änderung die Master-Stelle (Kapitel, z. B. 04d) oder der Nachtrag (docs/nachtraege/…), und „entspricht“ oder „Abweichung auf Lords Wunsch vom …“.
+- [ ] (Nachtrag K) Mechanik-Abgaben nennen die Undead-Legacy-Entsprechung (Datei/Eintrag) oder „kein UL-Vorbild“; Abweichung von UL ohne Lords Wunsch = P1.
+- [ ] (Nachtrag L) Neue Spielregel-Werte sind Daten mit Standard aus dem Vorbild und als Option einstellbar, wo das Vorbild es erlaubt; fest im Code = P2, fehlende Option für Hordenzombies je Spieler = P1.
+- Fehlt der Abschnitt: UNGEPRÜFT zurück. Abweichung ohne Lords Wunsch: P1. Lords neuer Wunsch ohne Nachtrag: P1 an Ober-QS (Nachtrag am selben Tag).
+
+## A. Jede Vorschau (Lord 17:57)
+
+- [ ] **DURCHSICHT/LÖCHER (Lord 6.12. 19:33, Pflicht bei JEDEM Modell und Bild):** Bild gezielt absuchen, ob dort Himmel, Boden oder Hintergrund durchscheint, wo Körper, Kleidung, Wand oder Teil sein müsste. Besonders prüfen: Ärmel- und Hosenöffnungen, Stümpfe, Schnittkanten, Kragen, Fugen, Blockränder, Fenster und Türen. Pflichtbilder: Gegenlicht, Rückseite und schräg von unten in die Öffnungen. Die TA-Vorschau-Szene (6479f17, docs/VORSCHAU.md) rendert dafür „gegenlicht“ und „seite“ automatisch. Fehlen diese Bilder, ist das P1, jede Durchsicht ebenfalls P1. **Ausnahme (Ober-QS 21:36):** Gewollte Öffnungen, die das echte Vorbild genauso hat (Kühllöcher, Gitter, Lochbleche, Fenster), sind keine Durchsicht. Dafür müssen die Ränder sichtbare Wandstärke haben und von beiden Seiten geschlossen sein, dahinterliegende Teile müssen vorhanden sein, und ein Foto des Vorbilds muss beiliegen.
+- [ ] **Kein Bild an Lord vor der Endfreigabe der Ober-QS.** Auch keine „Zwischenstände“ und keine „zur Info“-Bilder. Lord bekommt Bilder nur über die Ober-QS.
+- [ ] Entstanden im **Spiel** (Godot) mit Spiel-Shadern, Spiel-Licht und Spielkamera bzw. der Vorschau-Szene des TA. Kein Blender-, Studio- oder Fremd-Render, keine reine Farbtextur.
+- [ ] 1600×900 oder größer.
+- [ ] Gesamtbild **und** Nahaufnahmen der kritischen Stellen.
+- [ ] Bildfüllend, nichts angeschnitten, hell genug.
+- [ ] Es gibt ein Referenzfoto, verlinkt (echte Vorlage), und wir haben es daneben verglichen.
+- [ ] **Referenz 7 Days to Die (Lord 7.12. 08:32 Berlin, Pflicht bei jeder Optik-Abgabe):** QS_CHECK nennt die Referenz (Pfad zu Lords Referenzbildern referenz/optik_7days/ mit Ziel R1–R8 aus der LIESMICH, bzw. konzeptgrafiken/referenz_lord, oder selbst gesuchte 7-Days-Bilder/Videos mit Quelle). Ist unklar, wie etwas aussehen soll, sucht der Lieferant selbst nach 7-Days-Referenzen. Ziel: „in diese Richtung, nur noch realistischer“. Nur Vergleich, nichts übernehmen (keine 7-Days-Texturen, Modelle oder Gebäudeformen). Fremde Spielbilder bleiben projektintern: nie an Discord, nie in Abgabebilder oder Dokumente einbetten, nur Pfad nennen (P1, wenn doch). Fehlt die Referenz: UNGEPRÜFT zurück (gilt für neue Abgaben ab 7.12. 07:34; Folgerunden, die vorher begonnen haben, liefern sie als P2 nach).
+- [ ] Nichts ist zu dunkel: Schattenseiten nicht schwarz, Himmelslicht vorhanden.
+- [ ] Schattenseite hat mindestens etwa 35 % der Helligkeit der Lichtseite (gemessen).
+- [ ] Gleiche Teile zeigen in allen Ansichten dieselbe Farbe und dasselbe Material.
+- [ ] Beschriftungen und Marker sind lesbar und nicht gestapelt.
+- [ ] Keine Fremdlogos und keine Herstellernamen, oder sie sind in LIZENZ_ROT.txt eingetragen.
+- [ ] Keine englischen Texte im Bild (Schilder werden deutsch und eigen).
+- [ ] Optik aus einem Guss: Farben nach docs/OPTIK_BUDGET.md, kein Neon, Türkis oder Glühen ohne Grund.
+
+- [ ] (Lord 8.12. 09:51) Optik-Zielbild referenz/optik_ziel/zielbild_01_dorf_abend.jpg mit Zielen Z1–Z8 (LIESMICH daneben) ergänzt R1–R8: QS_CHECK jeder Optik-Abgabe nennt die betroffenen Z-/R-Ziele und den Abgleich. Nur Stimmung/Richtung, keine Maße (MASSSTAB gilt), projektintern (nur Pfad nennen, nie einbetten, nie Discord). Pflicht für Optik-Abgaben ab Ende Grundgerüst.
+
+## B. Modelle und Assets
+
+- [ ] Netz geschlossen: keine fehlenden Innenflächen unter abgerissener Kleidung oder an Stümpfen, keine einseitigen Flächen, durch die man von hinten hindurchsieht (Backface-Test: Bild mit Rückseiten-Culling an).
+- [ ] Herkunft, Urheber und Lizenz stehen in LIZENZEN.md bzw. info.json. Rote Teile stehen in LIZENZ_ROT.txt.
+- [ ] Dreiecke je LOD in dreiecke.txt. Budget nach OPTIK_BUDGET.md: Ego-Waffen höchstens 100k für montierte Teile, Zombie LOD0 höchstens 15k, LOD1 höchstens 4k. Reduzieren nur ohne Qualitätsverlust (Lord).
+- [ ] Keine Restdreiecke, keine Löcher, keine durchstechende Haut oder Kleidung, keine Hilfsflächen.
+- [ ] Keine Hilfs- oder Leuchtflächen, keine Emission ohne Grund.
+- [ ] Keine Platzhalternetze (UE-Mannequin, Manny, PSX).
+- [ ] Teile sitzen richtig: nichts schwebt, nichts steckt ineinander. Anbauteile einzeln montiert zeigen.
+- [ ] Marker (Hand, Abzug, Mündung …) sitzen am richtigen Bauteil, keine Reste wie Ref_*.
+- [ ] Ruhelage stimmt: Waffe nicht in einem Animationsbild, Magazin eingesetzt, Hahn sichtbar.
+
+## C. Texturen, Blöcke und Zerstörung (04d, Z.395–397, Z.459)
+
+- [ ] Nahtlos über mehrere Blöcke: Fugen und Bretter laufen an den Kanten durch. Wand 4×3 nah, fern und schräg zeigen.
+- [ ] Kein Kachel- oder Spiegelmuster und keine wiederholten Flecken je Block.
+- [ ] Kein Moiré in der Ferne, und das Material bleibt in der Ferne erkennbar (Ziegel bleibt Ziegel).
+- [ ] Die Ferne zeigt keinen Streifen- oder Bürsteneffekt (Anisotropie).
+- [ ] Innenraum-Bild aus dem Spiel (Bunker/Haus, Tageslicht): kein Blaustich (Boden/Wand neutral, R≈G≈B ±8 %), keine gestreckten Texturen an Wänden/Säulen (Lords PC-Fund 0.40).
+- [ ] Das Kraterinnere hat Materialstruktur (Steine und Fugen, Fasern, Bewehrung), keine glatte Knetmasse.
+- [ ] Zerstörungsstufen 0–4 je Material: Bruch passend zum Material. Holz splittert entlang der Bretter, Ziegel brechen je Stein, Blech beult und reißt, Beton bricht eben aus, Stahlbeton zeigt Bewehrung.
+- [ ] Bruchkanten nicht weich wie Wachs, keine hängenden Laschen, keine schwebenden Brocken, Netz geschlossen (Test).
+
+- [ ] (Bau/Welt, 19:20) Blockformen mit Zähltabelle gegen das Vorbild: Formen × Materialien, Stand gegen Ziel „mindestens 7DtD“.
+- [ ] (Bau/Welt) Offene Kanten = 0 über alle Formen, alle 48 Lagen und die Zerstörungsstufen 0–4 (Test plus Bild).
+- [ ] (Bau/Welt) Kollision nach Form mit Test: Abweichung ≤ 2 cm, dazu ein Debug-Bild mit eingeblendeter Kollision. Konvexe Hülle bei Tischen und Möbeln mit Hohlraum = P1.
+- [ ] (Bau/Welt, Lord 8.12. 07:05) Formenkatalog deckt alle Vorbild-Öffnungen als ganze Blöcke ab (Tür, Doppeltür, Fenster, Luke, Garagen- und Rolltor, Maße Liste M); POIs setzen Öffnungen nur aus diesen Formen.
+- [ ] (Bau/Welt) POIs: 3 Zustände (intakt-verlassen, zerstört, völlig zerstört) je innen und außen, Statik hält, nur herstellbare Blöcke.
+
+- C-Deko (8.12., Bau/Welt + Ober-QS, Deko-/Müll-Sets): (a) Teile < 30 cm ohne physische Kollision; Beute/aufhebbar → eigene Interaktionsform. (b) Größere Teile Kollision ≤ 2 cm am 95-%-Wert, ≤ 5 cm überall; Anbauteile < 3 cm Stärke ohne; Steh-/Abstellflächen (Tischplatte, Kistendeckel) ≤ 1 cm. (c) Hohlraum nur schließen, wenn nicht nutzbar (Eimer, Tonne); Begehbares/Unterkriechbares/Ablagen bleiben offen, konvexe Hülle darüber = P1. Nachweis je Abgabe: Debugbild, Messtabelle aller Teile (Durchfaller namentlich), Liste P mit Hüllen je Teil und ms für 200 Stück. Lord-Regel „Kollision nach Form“ (Blöcke/Möbel/Stationen) bleibt unberührt.
+
+## D. Animationen und Figuren (Lord 15:25, 15:33)
+
+- [ ] Je Clip Bilder aus mehreren Phasen (Anfang, Mitte, Ende) plus Seitenansicht.
+- [ ] Dieselbe Phase zeigt aus allen Ansichten dieselbe Haltung.
+- [ ] Messwerte liegen bei: Fingerlücke unter 0,5 cm, Fingerspitze zum Abzug unter 0,5 cm, Handgelenkwinkel in Grad.
+- [ ] Finger umschließen den Griff dicht, Spitzen hinter der Stielachse, kein Schweben, nichts durchdringt.
+- [ ] Daumen über Zeige- und Mittelfinger, Handgelenk in Linie mit dem Unterarm, keine Knicke über 30°.
+  - Ober-QS-Regel 21:31: Ruhe und Halten ≤25°. Nur im Schwung von Zweihand-Nahkampfwaffen sind bis 50° erlaubt, und nur mit Fotobeleg der Phase. Einhandwaffen ≤30°. Eine Waffe, die im Schwung die Hand verlässt, ist immer P1. Rückstoß bei Schusswaffen (Ober-QS 7.12. 02:04): höchstens 2 Bilder bis ≤30° erlaubt, danach zurück auf ≤25°.
+- [ ] **Schusswaffen:** Zeigefinger immer am Abzug, beim Sichern gestreckt am Rahmen.
+- [ ] Gelenke natürlich, keine T- oder A-Pose, Füße flach am Boden (auch beim Kriechen: Hände und Knie am Boden).
+- [ ] Größe im Verhältnis zur Ich-Kamera stimmt (echte Spielkamera).
+- [ ] Haut nach Palette, Hände mit Detail, kein Plastikglanz.
+
+## E. Welt (01e, Z.203–231)
+
+- [ ] Prüfung über 20 Seeds plus Weltbericht, alle stimmig.
+- [ ] Gebirge mit Graten, Karen und verzweigten Tälern. Keine Kegel oder Pyramiden und keine radialen Rippen.
+- [ ] Einzelberge haben keinen Vulkankrater und keinen dunklen Gipfelpunkt, außer es ist ausdrücklich gewollt.
+- [ ] Quellen im Gelände, keine Bäche vom Kartenrand. Flüsse ohne Stufen, mit Böschung.
+- [ ] Biomkarte stimmt mit dem Spielbild überein (Farbe, Dichte). Buchenwald dicht und grün mit Laubboden.
+- [ ] Luftbild mit voller Sichtweite: nichts steht auf grauem Nichts.
+- [ ] Gras und Pflanzen ohne sichtbares Raster.
+
+- [ ] (Bau/Welt, 19:55) Gipfel nicht als glatte Kuppe: Ringstreuung der Höhe um den Gipfel ≥ 30 m (P2-Richtwert). Keine senkrechten Messerwände und keine Sägezahnstufen in Tälern. Rasterrinnen höchstens 2 %.
+
+## F. VFX, Blut und Gore
+
+- [ ] Blut sitzt örtlich, läuft nach unten, trocknet an (dunkler, matt), ist nicht rosa und nicht lackartig.
+- [ ] Stumpf mit konzentrischen Schichten (Haut, Fett, Muskel, Knochen), mit Tiefe, Rand ohne Zacken.
+- [ ] Spritzer gerichtet mit Satellitentropfen, keine Stempel und keine Umrisslinien.
+- [ ] Platzhalter sind standardmäßig aus.
+
+## G. Code und Version (Bau, TA, UI)
+
+- [ ] Kapitel und Zeile aus Master v18 im Commit genannt.
+- [ ] Tests grün, neuer Test für die neue Funktion.
+- [ ] Optimierung nur mit Beleg (10e, Z.727). Unbelegte Optimierungen standardmäßig aus. Seit 7.12.: jede Abgabe sucht aktiv nach qualitätsneutralen Optimierungen und belegt sie (Liste P).
+- [ ] Board-Eintrag mit Status.
+- [ ] Keine gesperrten Teile in main (QS-Status im Katalog bzw. Bericht prüfen).
+- [ ] M3 erst nach PC-Abnahme. PC-Läufe nur mit Lords Freigabe.
+
+## P. Leistung (Lord 7.12. 05:54) – Pflicht für jede Abgabe
+Lord: „weiterhin alles möglichst gut optimieren was nur geht, solange es keine Qualität kostet“ – „Immer mit maximaler Performance im Hinterkopf“. Gilt für alle Rollen und jede Arbeit (Code, Modelle, Texturen, Shader, Licht, VFX, Animation, Audio, Welt, POI, UI).
+- [ ] QS_CHECK hat einen Abschnitt „Leistung“: Was ist optimiert (LOD, Culling, Instancing/MultiMesh, Draw Calls, Atlas/Texturgröße, Shader-Varianten, Speicher, Zuweisungen pro Bild, Streaming/Laden), mit Zahlen vorher/nachher oder Begründung, warum nichts nötig ist.
+- [ ] Kosten im Budget nach docs/LEISTUNG.md bzw. OPTIK_BUDGET.md (143 echte FPS, ≈6,99 ms); Anteil des eigenen Systems genannt.
+- [ ] Keine Optimierung mit sichtbarem Qualitätsverlust: Vorher/Nachher-Spielbild bei jeder Optik-Optimierung. Polygone reduzieren bleibt letztes Mittel (Lord 6.12. 16:28).
+- [ ] Code: keine Zuweisungen pro Bild im Spielablauf (GC-Spitzen, LP-1), teure Arbeit gestaffelt oder im Hintergrund, Messwert aus dem Messlauf oder Test.
+- Gilt für Abgaben ab 7.12. 06:00 Uhr; laufende Runden liefern den Abschnitt als P2 nach.
+- Fehlt der Abschnitt „Leistung“: UNGEPRÜFT zurück. Budget überschritten ohne Freigabe des Leistungsprüfers: P1. Offensichtliche, qualitätsneutrale Optimierung ausgelassen: P2.
+
+- [ ] (Lord 8.12. 09:40, Prüfregel R, docs/LEISTUNG.md) Keine Nachladeruckler und Freezes in jedem Messlauf L1–L10: p99,9 ≤ 8,33 ms, kein Bild > 13,99 ms (P1 „Ruckler“), kein Bild > 33,3 ms (P1 „Freeze“); Ursache je langsamem Bild ausgewiesen; Kaltstart getrennt. L8 bleibt strenger (längstes Bild ≤ 6,94 ms).
+
+- P-Release (8.12., LP-13): Leistungsabnahmen am PC nur im Release-Export (wie Aktualisieren.bat / Lords Spielstand). Debug-Werte nur als Vorabhinweis; ältere Debug-Freigaben bleiben gültig (Release ist nicht langsamer).
+- P-Ganz (8.12., nach LP-12): Jede Abgabe mit Code, der je Bild läuft, nennt die Belegung des GANZEN Spiels je Bild (Rauchtest/Messstrecke, vorher/nachher), nicht nur des eigenen Teilsystems. Anstieg über 0,6 KB/Bild = P1.
+
+## M. Maßstab (Lord 6.12. 20:56, v18 04f, docs/MASSSTAB.md) – Pflicht
+Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, Figur, Waffe oder Ego-Animation.
+- [ ] QS_CHECK nennt „Maßstab: gemessen nach docs/MASSSTAB.md“ mit B×H×T in m (Soll/Ist, Abweichung in %).
+- [ ] Vorschaubild zeigt eine Maßstabsfigur: 1,80-m-Spieler oder 1-m-Block daneben.
+  - Maßstabsbild mit FOV ≤50°, Figur oder Latte in der Objektebene, nicht am Bildrand. Waffen in reiner Seitenansicht, Kamera senkrecht zur Laufachse (Ober-QS 22:48).
+- [ ] Modelle 1 : 1 in Metern, nicht ungleichmäßig gestreckt; Waffen ±5 % zur echten Waffe, nicht für das Sichtfeld verkleinert.
+  - Ober-QS 22:26: Der Echtmaß-Faktor wird aus mindestens drei Maßen bestimmt (Gesamtlänge, Höhe mit Magazin, Lauflänge), und die Modellvariante wird genannt. Weicht ein Maß um mehr als 5 % ab, wird die Variante geklärt statt skaliert. Eine Waffe außerhalb von ±5 % ist P1, weil sie im Spiel in der Hand sichtbar ist.
+- [ ] Türen lichte Breite ≥0,80 m und lichte Höhe ≥1,875 m, Fensterbrüstung 0,9–1,0 m, Arbeitshöhe 0,85–0,95 m, Sitzhöhe 0,42–0,48 m, Geschoss 3 Blöcke.
+- [ ] Figuren: Zombies 0,9–1,2 × Spieler, Spieler geduckt ≤0,95 m.
+- [ ] (Lord 8.12. 07:05) Blöcke und Öffnungen nach 7 Days, MASSSTAB 3.2: jede Öffnung aus ganzen Blöcken – Tür 1 × 2, Doppeltür 2 × 2, Fenster 1 × 1 (Brüstung 1, Sturz 2), Luke 1 × 1, Garagentor Pkw 3 × 3, Werkstatt/Lkw 4 × 3 bis 5 × 3, Rolltor 3 × 3 bis 7 × 4. Kein Teilblock-Sturz, keine halbe Öffnung als Durchgang (to_4 nur Deko). Abweichung an Tür/Tor/Fenster = P1, weil im Spiel sichtbar.
+- Fehlt die Maßangabe oder die Figur: UNGEPRÜFT zurück. Abweichung außerhalb der Soll-Spanne: P1, wenn man sie im Spiel sieht (Tür, Sitz, Werkbank, Figur), sonst P2.
+
+- G-Wirkung (8.12., nach Makarov ohne Schaden): Jede Waffe und jedes Werkzeug braucht einen Wirkungstest über den echten Spielweg (Eingabe → Treffer → Hp sinkt → Kill bei genug Treffern; Fernkampf und Nahkampf). Gilt auch für neue Gegner, Fallen und Geschütze. Ohne diesen Test keine ENDFREIGABE; Trefferreaktion allein zählt nicht.
+
+- G-Rauch (8.12.): Rauchtest-Ausgaben mit FEHLT, FEHLER, FAIL oder Ausnahme gelten als rot; der Rauchtest muss sie selbst als Fehlschlag werten (kein Lesen per Auge). Anlass: „Schlafplatz FEHLT“ seit B41-7 unbemerkt.
+  Ergänzung 8.12. 19:05: Engine-Ausnahmen/-Fehler aus allen Knoten zählen rot. Fehlende Importdateien (Cloud ohne Import) zählen getrennt als „Umgebung“ und werden ausgegeben, aber nur dort nicht rot, wo der Import fehlen darf; im Lauf auf Lords PC (Import vorhanden) zählt „Umgebung“ rot.
+
+## H. Audio (Klang, Musik)
+- [ ] Lizenz: Paket, Verkäufer, Fab-Link und Lizenz in LIZENZEN.md. Keine KI-Stimmen ohne Rechte, keine Markennamen in Sprachaufnahmen.
+- [ ] Technische Tabelle je Datei (ffprobe plus ffmpeg ebur128): Abtastrate, Kanäle, Länge, integrierte Lautheit (LUFS), True Peak. Peak höchstens −1 dBTP, kein Clipping.
+- [ ] Lautheit nach Pegelplan in KLANGREGELN.md (Abschnitt 3, je Familie und Untergruppe), innerhalb einer Untergruppe höchstens ±2 LU. Impulse (Knall, Schuss, naher Donner) werden nach Spitze geregelt, höchstens 3 dB Begrenzung.
+- [ ] Schleifen sind nahtlos, ohne Knacken am Schnittpunkt. Belegt mit einem Bild der Wellenform an Anfang und Ende.
+- [ ] Kein Rauschen, Brummen oder Hall, der nicht zum Ort passt. Bei Schritten ist jede Untergrundart einzeln benannt.
+- [ ] Höreindruck kurz beschrieben (Zweck im Spiel, passt zum Endzeit-Stil, kein Comic- oder Sci-Fi-Klang).
+- [ ] Hörprobe als Zusammenschnitt (≤60 s je Gruppe) neben QS_CHECK.md.
