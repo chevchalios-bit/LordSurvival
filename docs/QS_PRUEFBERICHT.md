@@ -92,3 +92,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 16:50 Berlin: ENDFREIGABE claude/grundgeruest-b41 genau 63e93bbd (Code-QS 193/193, Maßstab M frei, Master-Abgleich 12a/04f/10e). #45 6991c2f4 Code frei, aber gesperrt (Griff-P1 + LP-12-Sperre Waffen-Code). #44: a382d407 frei, Neufassung 3a9d1c16 läuft; Endfreigabe auf neuem Kopf.
 - 8.12. 16:55 Berlin: PR #47 Block-Designer 5bebb6ab (ländliche Tore, Lord 15:09 auf Karte geprüft) → Nachtrag B ergänzt. Wartet Code-QS, QS_CHECK mit 0a + P-Ganz; Bilder mit Figur in Bildrunde nach Grundgerüst (wie M-40).
 - 8.12. 16:57 Berlin: main b7bb5a8b = merge-tree(7e6dee2f, 63e93bbd) OK.
+- 8.12. 16:59 Berlin: ENDFREIGABE claude/master-b-tore genau cd2dfd47 (Nachtrag B Ergänzung in txt+docx+Nachtragsdatei = 142a45ac, nur Doku, auf main b7bb5a8b).
