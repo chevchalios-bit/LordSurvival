@@ -24,6 +24,12 @@ public sealed class WeaponDef
     public Vector3 VmVersatz;
     /// <summary>Beidhändige Clips: Griffstelle der rechten Hand längs des Stiels ab Marker Hand_R (m, Richtung Kopf).</summary>
     public float ClipGriffR;
+    // ---- Schusswaffen (klasse "pistole"/"gewehr") ----
+    public bool Fern => Klasse is "pistole" or "gewehr";
+    public int Magazin; public string Munition; public float Kadenz, AbfallAb, Streuung = 1.5f, SerienFaktor = 2f, Nachladen = 2f;
+    public Vector2 Kick = new(0.7f, 0.9f);
+    /// <summary>Griffrahmen im Waffenraum (Y Griffachse, Z Handfläche → Griff), wenn die Modellmarker anders liegen.</summary>
+    public (Vector3, Vector3)? RahmenR, RahmenL;   // Rückstoß senkrecht in Grad (min, max)
     /// <summary>Haltelage im Kamera-Raum (Griffpunkt rechte Hand).</summary>
     public Vector3 HaltPos = new(0.2f, -0.25f, -0.36f), HaltRot;
 }
@@ -53,6 +59,14 @@ public static class WeaponDefs
             if (e.TryGetProperty("griff_lage", out var gl)) { d.GriffStiel = Vec(gl, "stiel", Vector3.Up); d.GriffFlaeche = Vec(gl, "flaeche", Vector3.Left); } d.Schaden = Num(e, "schaden", d.Schaden); d.Ausdauer = Num(e, "ausdauer", d.Ausdauer);
             d.Dauer = Num(e, "dauer", d.Dauer); d.Reichweite = Num(e, "reichweite", d.Reichweite); d.Wucht = Num(e, "wucht", d.Wucht);
             d.Treffer = Num(e, "treffer", d.Treffer);
+            d.Magazin = (int)Num(e, "magazin", 0); d.Munition = Str(e, "munition", null); d.Kadenz = Num(e, "kadenz", 0); d.AbfallAb = Num(e, "abfall_ab", d.Reichweite);
+            d.Streuung = Num(e, "streuung", d.Streuung); d.SerienFaktor = Num(e, "serie_faktor", d.SerienFaktor); d.Nachladen = Num(e, "nachladen", d.Nachladen);
+            if (e.TryGetProperty("griff_rahmen", out var gr2))
+            {
+                if (gr2.TryGetProperty("r", out var rr)) d.RahmenR = (Vec(rr, "stiel", Vector3.Up), Vec(rr, "flaeche", Vector3.Left));
+                if (gr2.TryGetProperty("l", out var ll)) d.RahmenL = (Vec(ll, "stiel", Vector3.Up), Vec(ll, "flaeche", Vector3.Right));
+            }
+            if (e.TryGetProperty("kick", out var kk) && kk.GetArrayLength() == 2) d.Kick = new Vector2(kk[0].GetSingle(), kk[1].GetSingle());
             if (e.TryGetProperty("schwung_clip", out var sc) && sc.ValueKind == JsonValueKind.String)
             {
                 d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.ClipGriffR = Num(e, "clip_griff_r", 0f);

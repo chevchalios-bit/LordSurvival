@@ -141,6 +141,117 @@ public partial class WeaponRig : Node3D
         foreach (var c in n.GetChildren()) Prepare(c);
     }
 
+    // ---- Schusswaffe: Teile, Rückstoß, Nachladen ----
+    private Node3D _slide, _mag, _trigger, _muzzle;
+    private Transform3D _slideRest, _magRest, _magHand = Transform3D.Identity;
+    private float _fireT = -1f, _reloadT = -1f, _reloadDur = 2f; private bool _reloadEmpty, _slideLocked;
+    private Spring3 _kickPos, _kickRot;
+    private OmniLight3D _flash;
+    private readonly Node3D _reloadL = new() { Name = "NachladenL" };
+    /// <summary>Abstand Zeigefingerspitze–Abzug nach der letzten Lösung (m), Prüfwert.</summary>
+    public float TriggerGap = -1f;
+    public bool Reloading => _reloadT >= 0f;
+    /// <summary>Zielen 0–1 (Spielfigur setzt es): Kimme und Korn auf die Blickachse, Kimme 0,45 m vor dem Auge (Arme fast gestreckt).</summary>
+    public float Aim;
+    public const float AimEye = 0.45f;
+    private Node3D _kimme, _korn;
+    private Vector3 _aimCorr;   // Nachführung: Abzugsfinger verschiebt die Waffe, Kimme/Korn bleiben trotzdem auf der Achse
+    /// <summary>Prüfwert: größter Abstand von Kimme/Korn zur Blickachse (m), -1 ohne Visier.</summary>
+    public float SightOffset()
+    {
+        if (_kimme == null || _korn == null || !IsInsideTree()) return -1f;
+        var inv = GlobalTransform.AffineInverse(); Vector3 k = inv * _kimme.GlobalPosition, c = inv * _korn.GlobalPosition;
+        return MathF.Max(new Vector2(k.X, k.Y).Length(), new Vector2(c.X, c.Y).Length());
+    }
+
+    private static Node3D FrameNode(Node3D marker, Vector3 stiel, Vector3 flaeche, string name)
+    {
+        var y = stiel.Normalized(); var z = (flaeche - y * flaeche.Dot(y)).Normalized();
+        var n = new Node3D { Name = name, Transform = new Transform3D(new Basis(y.Cross(z), y, z), marker.Position) };
+        marker.GetParent().AddChild(n);
+        return n;
+    }
+
+    /// <summary>Schuss: Schlitten fährt zurück, Rückstoß, Mündungslicht. leer = letzter Schuss, Schlitten bleibt hinten.</summary>
+    public void Fire(bool leer)
+    {
+        _fireT = 0f; _slideLocked = leer;
+        float k = Def.Kick.Y;
+        _kickRot.V += new Vector3(Mathf.DegToRad(k) * 22f, (float)(Random.Shared.NextDouble() - 0.5) * 0.6f, (float)(Random.Shared.NextDouble() - 0.5) * 0.8f);
+        _kickPos.V += new Vector3(0, 0.06f, 0.55f);
+        if (_muzzle != null)
+        {
+            if (_flash == null) { _flash = new OmniLight3D { LightColor = new Color(1f, 0.72f, 0.4f), OmniRange = 4f, ShadowEnabled = false }; AddChild(_flash); }
+            _flash.GlobalPosition = _muzzle.GlobalPosition; _flash.LightEnergy = 3f; _flash.Visible = true;
+        }
+    }
+
+    /// <summary>Leerer Abzug: nur der Hahn klickt (Klang macht die Spielfigur), leichter Zucker der Hand.</summary>
+    public void DryFire() => _kickRot.V += new Vector3(0.15f, 0, 0);
+
+    /// <summary>Nachladen (Rückfall bis zur Ego-Animation): Waffe kippen, Magazin mit der linken Hand heraus, zur Tasche, neues hinein,
+    /// bei leerer Waffe Schlitten vor. dauer in Sekunden.</summary>
+    public void Reload(float dauer, bool leer) { _reloadT = 0f; _reloadDur = MathF.Max(0.5f, dauer); _reloadEmpty = leer; }
+
+    private void UpdateFirearm(float dt)
+    {
+        _kickPos.Step(Vector3.Zero, 9f, 0.55f, dt);
+        _kickRot.Step(Vector3.Zero, 7f, 0.5f, dt);
+        if (_flash != null && _flash.Visible) { _flash.LightEnergy -= dt * 60f; if (_flash.LightEnergy <= 0f) _flash.Visible = false; }
+        if (_fireT >= 0f) _fireT += dt;
+        if (_slide != null)
+        {
+            // Schlitten: 0,03 m zurück in 0,05 s, vor in 0,05 s; nach dem letzten Schuss bleibt er hinten (Fanghebel)
+            float back = 0f;
+            if (_fireT >= 0f) back = _fireT < 0.05f ? _fireT / 0.05f : _fireT < 0.1f ? 1f - (_fireT - 0.05f) / 0.05f : 0f;
+            if (_slideLocked && _fireT >= 0.05f) back = 1f;
+            _slide.Transform = new Transform3D(_slideRest.Basis, _slideRest.Origin + new Vector3(0, 0, 0.03f * back));
+            if (_fireT > 0.1f && !_slideLocked) _fireT = -1f;
+        }
+        if (_reloadT >= 0f)
+        {
+            _reloadT += dt;
+            float u = _reloadT / _reloadDur;
+            if (_reloadEmpty && u > 0.85f && _slideLocked) { _slideLocked = false; _fireT = -1f; }
+            if (u >= 1f) { _reloadT = -1f; if (_mag != null) _mag.Transform = _magRest; }
+        }
+    }
+
+    /// <summary>Lage der Waffe beim Nachladen: gekippt nach rechts oben, Magazinschacht zur linken Hand.</summary>
+    private (Vector3 p, Vector3 r) ReloadPose()
+    {
+        if (_reloadT < 0f) return (Vector3.Zero, Vector3.Zero);
+        float u = _reloadT / _reloadDur;
+        float w = Smooth(Math.Clamp(u / 0.15f, 0f, 1f)) * Smooth(Math.Clamp((1f - u) / 0.15f, 0f, 1f));
+        // Waffe bleibt in der Haltung: schon wenige Grad Kippen lassen die Armlösung umspringen (Handgelenk rechts > 120°).
+        // Kippen kommt mit dem Ego-Nachladeclip der Animations-Regie (A1).
+        return (Vector3.Zero, new Vector3(Mathf.DegToRad(4f), 0f, 0f) * w);
+    }
+
+    /// <summary>Magazin und Ziel der linken Hand beim Nachladen (Rig-Raum).</summary>
+    private void ReloadMagazine()
+    {
+        if (_reloadT < 0f || _mag == null) return;
+        float u = _reloadT / _reloadDur;
+        var under = _mag.GetParent<Node3D>().GlobalTransform * _magRest;          // im Schacht
+        var outT = under.Translated(-under.Basis.Y.Normalized() * 0.11f + GlobalBasis.Z * 0.06f);   // herausgezogen, zum Körper hin
+        var pouch = GlobalTransform * new Transform3D(under.Basis, new Vector3(-0.22f, -0.55f, -0.15f));   // Tasche vorn links an der Hüfte
+        Transform3D m;
+        if (u < 0.2f) m = under;
+        else if (u < 0.32f) m = under.InterpolateWith(outT, Smooth((u - 0.2f) / 0.12f));
+        else if (u < 0.5f) m = outT.InterpolateWith(pouch, Smooth((u - 0.32f) / 0.18f));
+        else if (u < 0.68f) m = pouch.InterpolateWith(outT, Smooth((u - 0.5f) / 0.18f));
+        else if (u < 0.78f) m = outT.InterpolateWith(under, Smooth((u - 0.68f) / 0.1f));
+        else m = under;
+        _mag.GlobalTransform = m;
+        // linke Hand fasst das Magazin von unten: Handfläche nach oben, Knöchellinie quer (gemessen: Handgelenk links 22–35°) (Rahmen Y Knöchellinie, Z Handfläche → Teil)
+        var y = new Vector3(-1f, 0f, -0.3f).Normalized(); var z = Vector3.Up;
+        var palmUp = GlobalBasis * new Basis(y.Cross(z), y, z);
+        _reloadL.GlobalTransform = new Transform3D(palmUp, (m * _magHand).Origin - GlobalBasis.Y * 0.015f);
+    }
+
+    private static float Smooth(float x) { x = Math.Clamp(x, 0f, 1f); return x * x * (3 - 2 * x); }
+
     private static Node3D FindNode(Node n, string name)
     {
         if (n is Node3D a && a.Name == name) return a;
@@ -164,6 +275,13 @@ public partial class WeaponRig : Node3D
                 Prepare(_model);
                 _gripR = FindNode(_model, "Hand_R") ?? _virtR;
                 _gripL = Def.Haende >= 2 ? FindNode(_model, "Hand_L") : null;
+                // Griffrahmen aus waffen.json, wenn die Marker des Modells nicht der Griffkonvention folgen (Y Griffachse zum Zeigefinger, Z Handfläche → Griff)
+                if (Def.RahmenR is (Vector3 rs, Vector3 rf)) _gripR = FrameNode(_gripR, rs, rf, "Griff_R");
+                if (_gripL != null && Def.RahmenL is (Vector3 ls, Vector3 lf)) _gripL = FrameNode(_gripL, ls, lf, "Griff_L");
+                _slide = FindNode(_model, "Schlitten"); _mag = FindNode(_model, "Magazin"); _trigger = FindNode(_model, "Abzug"); _muzzle = FindNode(_model, "Muendung"); _kimme = FindNode(_model, "Visier_Kimme"); _korn = FindNode(_model, "Visier_Korn");
+                var magL = FindNode(_model, "Hand_L_Magazin");
+                if (_slide != null) _slideRest = _slide.Transform;
+                if (_mag != null) { _magRest = _mag.Transform; if (magL != null) _magHand = _mag.Transform.AffineInverse() * magL.Transform; }
             }
         }
         else if (Def.Klasse == "faust") _gripL = _virtL;
@@ -210,9 +328,15 @@ public partial class WeaponRig : Node3D
         if (_swingT >= 0) { _swingT += dt; if (_swingT >= Def.Dauer) _swingT = -1; }
 
         UpdateMotion(dt);
+        UpdateFirearm(dt);
         ApplyPose();
         SolveArms();
         PlayClip();
+        if (Aim > 0.5f && _kimme != null && _korn != null)
+        {
+            var inv = GlobalTransform.AffineInverse(); Vector3 k = inv * _kimme.GlobalPosition, c = inv * _korn.GlobalPosition;
+            _aimCorr = (_aimCorr - new Vector3((k.X + c.X) * 0.5f, (k.Y + c.Y) * 0.5f, 0f) * 0.7f).LimitLength(0.06f);
+        }
     }
 
     private void UpdateMotion(float dt)
@@ -311,6 +435,18 @@ public partial class WeaponRig : Node3D
             var marker = (_weapon.GlobalBasis.Orthonormalized().Inverse() * _gripR.GlobalBasis.Orthonormalized()).Orthonormalized();
             hold = frame * marker.Inverse();
         }
+        if (Aim > 0f && _kimme != null && _korn != null)
+        {
+            // Visierlinie im Waffenraum, Waffe so drehen, dass sie entlang -Z der Kamera zeigt, Kimme auf die Augenachse
+            var inv = _weapon.GlobalTransform.AffineInverse();
+            Vector3 k = inv * _kimme.GlobalPosition, c = inv * _korn.GlobalPosition;
+            var aimB = new Basis(new Quaternion((c - k).Normalized(), Vector3.Forward));
+            var aimP = new Vector3(0, 0, -AimEye) - aimB * k + _aimCorr;
+            hold = hold.Slerp(aimB, Aim); pos = pos.Lerp(aimP, Aim);
+            offP *= 1f - 0.8f * Aim; offR *= 1f - 0.8f * Aim;   // ruhiger angelegt
+        }
+        var (rp, rr) = ReloadPose();
+        offP += _kickPos.X * 0.05f + rp; offR += _kickRot.X * 0.05f + rr;
         _weapon.Transform = new Transform3D(Basis.FromEuler(offR) * hold, pos + offP);
         if (!_weapon.Transform.IsFinite()) GD.PrintErr($"WAFFE NaN offP={offP} offR={offR} sway={_swayPos.X}/{_swayRot.X} move={_movePos.X}/{_moveRot.X} land={_land.X} sp={sp}");
         // linke Faust bewegt sich mit, beim Schlag der linken Faust führt sie
@@ -536,6 +672,38 @@ public partial class WeaponRig : Node3D
         return d.GHand.AffineInverse() * new Transform3D(gr, palm);
     }
 
+    /// <summary>Zeigefinger am Abzug: Waffe so weit (höchstens 3 cm) verschieben, dass der Abzug an der Zeigefingerkuppe liegt.</summary>
+    private void AlignTrigger()
+    {
+        int i1 = _sk.FindBone("index_01_r"), i2 = _sk.FindBone("index_02_r"), i3 = _sk.FindBone("index_03_r");
+        if (i1 < 0 || i2 < 0 || i3 < 0) return;
+        var g = _sk.GlobalTransform;
+        Vector3 Pad()
+        {
+            _sk.ForceUpdateAllBoneTransforms();
+            var p2 = g * _sk.GetBoneGlobalPose(i2).Origin; var p3 = g * _sk.GetBoneGlobalPose(i3).Origin;
+            return p3 + (p3 - p2).Normalized() * 0.012f;    // Fingerkuppe: Mitte des Endglieds (~2,4 cm)
+        }
+        // Zeigefinger aus dem Stielgriff lösen: Mittel- und Endglied halb gestreckt, Grundglied zielt auf den Abzug
+        foreach (var b in new[] { i2, i3 })
+            _sk.SetBonePoseRotation(b, _sk.GetBonePoseRotation(b).Slerp(_sk.GetBoneRest(b).Basis.GetRotationQuaternion(), TriggerStreck));
+        for (int it = 0; it < 2; it++)
+        {
+            var pad = Pad();
+            var root = g * _sk.GetBoneGlobalPose(i1).Origin;
+            var parentG = g * _sk.GetBoneGlobalPose(_sk.GetBoneParent(i1));
+            var from = (parentG.Basis.Inverse() * (pad - root)).Normalized(); var to = (parentG.Basis.Inverse() * (_trigger.GlobalPosition - root)).Normalized();
+            if (from.AngleTo(to) < 0.01f) break;
+            var q = new Quaternion(from.Cross(to).Normalized(), Math.Min(from.AngleTo(to), Mathf.DegToRad(35f)));
+            _sk.SetBonePoseRotation(i1, (q * _sk.GetBonePoseRotation(i1)).Normalized());
+        }
+        var d = Pad() - _trigger.GlobalPosition;
+        _weapon.GlobalPosition += d.LimitLength(0.03f);
+        TriggerGap = (Pad() - _trigger.GlobalPosition).Length();
+    }
+    /// <summary>Wie weit Mittel- und Endglied des Zeigefingers zur Ruhelage gestreckt werden (0 = Stielgriff, 1 = gestreckt).</summary>
+    public float TriggerStreck = 0.5f;
+
     private void SolveArms()
     {
         if (_ik == null || _sk == null) return;
@@ -558,6 +726,7 @@ public partial class WeaponRig : Node3D
             var markerInWeapon = _weapon.GlobalTransform.AffineInverse() * _gripR.GlobalTransform;
             _weapon.GlobalTransform = want * markerInWeapon.AffineInverse();
             WristR = _ik.LastWristDegClamped; WristRWunsch = _ik.LastWristDeg;
+            if (_trigger != null && pass == 0) AlignTrigger();
             if (ArmRig.DebugOut || OS.HasEnvironment("LS_GRIFFACHSE"))
             {
                 _sk.ForceUpdateAllBoneTransforms();
@@ -578,7 +747,17 @@ public partial class WeaponRig : Node3D
                 _weapon.GlobalPosition += err;
             }
         }
-        GripErrL = _gripL != null ? ((_sk.GlobalTransform * actualL).Origin - _gripL.GlobalPosition).Length() : 0f;
+        // Nachladen: Waffe steht wie gehalten (Durchgänge oben), dann greift die linke Hand das Magazin, ohne die Waffe mitzuziehen
+        if (_reloadT >= 0f && _mag != null && _gripL != null && _reloadT / _reloadDur is > 0.12f and < 0.88f)
+        {
+            if (_reloadL.GetParent() == null) AddChild(_reloadL);
+            ReloadMagazine(); l = _reloadL;
+            _ik.ExtraTwistDeg = Def.DrehungL != 0 ? Def.DrehungL : -Def.Drehung;
+            actualL = _ik.Solve(_ik.L, inv * l.GlobalTransform, curl, pose);
+            WristL = _ik.LastWristDegClamped; WristLWunsch = _ik.LastWristDeg;
+            _ik.ExtraTwistDeg = 0f;
+        }
+        GripErrL = _gripL != null && l != _reloadL ? ((_sk.GlobalTransform * actualL).Origin - _gripL.GlobalPosition).Length() : 0f;
         if (l == _virtL) _virtL.GlobalTransform = _sk.GlobalTransform * actualL;   // linke Faust folgt der begrenzten Hand
         _sk.ForceUpdateAllBoneTransforms();   // Haut im selben Bild wie die Waffe (sonst hängt die Hand ein Bild hinterher)
         if (OS.HasEnvironment("LS_WAFFEN_DEBUG") && Engine.GetProcessFrames() % 30 == 0) GD.Print("FINGER ", Def.Id, " ", _ik.Debug(_ik.R));

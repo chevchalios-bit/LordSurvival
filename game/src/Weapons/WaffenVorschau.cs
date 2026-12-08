@@ -59,6 +59,7 @@ public partial class WaffenVorschau : Node3D
         AddChild(_cam);
         _rig = new WeaponRig { Motion = _m, ItemProvider = () => _item };
         _cam.AddChild(_rig);
+        if (OS.GetEnvironment("LS_ZIELEN") is { Length: > 0 }) { _rig.Aim = 1f; _cam.Fov = 64f; }
         Plan();
     }
 
@@ -172,7 +173,7 @@ public partial class WaffenVorschau : Node3D
                             var t1 = st.Cross(Vector3.Forward).Normalized(); var t2 = st.Cross(t1);
                             var fl = t1 * Mathf.Cos(rr) + t2 * Mathf.Sin(rr);
                             At(n1, () => { _rig.DebugLageStiel = st; _rig.DebugLageFlaeche = fl; });
-                            At(n1 + 0.05f, () => GD.Print($"LAGE {w} stiel [{st.X:0.00}, {st.Y:0.00}, {st.Z:0.00}] flaeche [{fl.X:0.00}, {fl.Y:0.00}, {fl.Z:0.00}] R {_rig.WristRWunsch:0} L {_rig.WristLWunsch:0}"));
+                            At(n1 + 0.05f, () => GD.Print($"LAGE {w} stiel [{st.X:0.00}, {st.Y:0.00}, {st.Z:0.00}] flaeche [{fl.X:0.00}, {fl.Y:0.00}, {fl.Z:0.00}] R {_rig.WristRWunsch:0} L {_rig.WristLWunsch:0} WZ {_rig.WeaponLocal.Basis.Z.Normalized().Z:0.00} WY {_rig.WeaponLocal.Basis.Y.Normalized().Y:0.00} ABZUG {_rig.TriggerGap * 1000f:0}"));
                             n1 += 0.0667f;
                         }
                 At(n1, () => { _rig.DebugLageStiel = null; _rig.DebugLageFlaeche = null; });
@@ -220,12 +221,13 @@ public partial class WaffenVorschau : Node3D
                 obs.GlobalTransform = Transform3D.Identity.Translated(pos).LookingAt(t, b * upCam);
                 obs.Current = true;
             }
-            foreach (var id in new[] { "faust", "rohr", "machete", "axt" })
+            foreach (var id in (OS.GetEnvironment("LS_WAFFEN") is { Length: > 0 } lw2 ? lw2.Split(',') : new[] { "faust", "rohr", "machete", "axt" }))
             {
                 var w = id;
                 At(n, () => { _item = w; _rig.DebugHalt = null; _rig.DebugRot = null; _cam.Current = true; });
+                if (OS.GetEnvironment("LS_NACHLADEN") is { Length: > 0 }) At(n + 0.58f, () => _rig.Reload(WeaponDefs.Get(w).Nachladen, true));   // Ego bei 25 %, Seite 30 %, innen 39 %, unten 49 %, Gegenlicht 63 %
                 At(n + 1.0f, () => ArmRig.DebugOut = true); At(n + 1.04f, () => ArmRig.DebugOut = false);
-                At(n + 1.1f, () => { GD.Print($"AUGE-GRIFF {w} {(_rig.GripR.GlobalPosition - _cam.GlobalPosition).Length():0.000} m"); GD.Print($"HANDGELENK {w} ruhe R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"nah_{w}_ego"); });
+                At(n + 1.1f, () => { GD.Print($"AUGE-GRIFF {w} {(_rig.GripR.GlobalPosition - _cam.GlobalPosition).Length():0.000} m ABZUG {_rig.TriggerGap * 1000f:0.0} mm WAFFE-Z {_rig.WeaponLocal.Basis.Z} Y {_rig.WeaponLocal.Basis.Y} GRIFF-Y {(_rig.GlobalBasis.Inverse() * _rig.GripR.GlobalBasis).Y} Z {(_rig.GlobalBasis.Inverse() * _rig.GripR.GlobalBasis).Z}"); GD.Print($"VISIER {w} Zielen {_rig.Aim:0.0} Abstand Visierlinie {_rig.SightOffset() * 1000f:0.0} mm"); GD.Print($"HANDGELENK {w} ruhe R {_rig.WristR:0} L {_rig.WristL:0} (Wunsch {_rig.WristRWunsch:0}/{_rig.WristLWunsch:0})"); Shot($"nah_{w}_ego"); });
                 At(n + 1.2f, () => View(w, "seite", new Vector3(1f, 0.2f, -0.9f), Vector3.Up));
                 At(n + 1.3f, () => Shot($"nah_{w}_seite"));
                 At(n + 1.4f, () => View(w, "innen", new Vector3(-1f, 0.25f, -0.2f), Vector3.Up));

@@ -27,6 +27,10 @@ public static class WaffenTest
         Try("Waffen: Griffposen aus Animationsquellen", GripTest);
         Try("Waffen: Ego-Schwungclips 1:1", ClipTest);
         Try("Waffen: Nahkampf-Treffer auf dem Strahl", HitRayTest);
+        Try("Waffen: Makarov-Werte wie Lords Mod", MakarovWerteTest);
+        Try("Waffen: Ballistik (Abfall, Streuung, Kadenz)", BallistikTest);
+        Try("Waffen: Magazin und Nachladen", NachladenTest);
+        Try("Waffen: Makarov in der Hand (Abzugsfinger, Schlitten, Nachladen)", MakarovRigTest);
         return res;
     }
 
@@ -36,7 +40,7 @@ public static class WaffenTest
         var all = WeaponDefs.All;
         bool ok = all.ContainsKey("faust");
         foreach (var d in all.Values)
-            ok &= d.Schaden > 0 && d.Dauer > 0.2f && d.Ausdauer > 0 && d.Reichweite > 1f && (d.Id == "faust" || Actors.Inventory.Defs.ContainsKey(d.Id));
+            ok &= d.Schaden > 0 && d.Dauer > 0.2f && (d.Ausdauer > 0 || d.Fern) && d.Reichweite > 1f && (d.Id == "faust" || Actors.Inventory.Defs.ContainsKey(d.Id));
         return (ok && all.Count >= 8, $"{all.Count} Einträge, Rohr {WeaponDefs.Get("rohr").Schaden} Schaden, Vorschlaghammer {WeaponDefs.Get("vorschlaghammer").Dauer} s");
     }
 
@@ -57,11 +61,12 @@ public static class WaffenTest
             if (ps == null) { ok = false; miss.Add(d.Id + " fehlt"); continue; }
             var n = ps.Instantiate<Node3D>();
             bool r = Find(n, "Hand_R") != null, l = d.Haende < 2 || Find(n, "Hand_L") != null;
-            bool blade = Find(n, "Klinge_A") != null && Find(n, "Klinge_B") != null;
+            bool blade = d.Fern ? Find(n, "Abzug") != null && Find(n, "Muendung") != null && Find(n, "Visier_Kimme") != null && Find(n, "Visier_Korn") != null
+                : Find(n, "Klinge_A") != null && Find(n, "Klinge_B") != null;
             if (!r || !l || !blade) { ok = false; miss.Add(d.Id); }
             n.Free();
         }
-        return (ok, miss.Count == 0 ? "alle Modelle mit Hand_R, Hand_L (beidhändig), Klinge_A/B" : "fehlt: " + string.Join(", ", miss));
+        return (ok, miss.Count == 0 ? "alle Modelle mit Hand_R, Hand_L (beidhändig), Klinge_A/B bzw. Abzug/Mündung/Kimme/Korn" : "fehlt: " + string.Join(", ", miss));
     }
 
     /// <summary>Jede Waffe hat eine Griffpose; Finger umschließen den Stiel ohne ihn zu durchdringen.</summary>
@@ -196,5 +201,90 @@ public static class WaffenTest
         var fehlt = WeaponDefs.All.Keys.Where(k => k != "faust").Where(k => { var iv = new Actors.Inventory(); iv.Add(k, 1); return !Actors.Craft.IsWeapon(k) || Actors.Craft.WeaponOf(iv, k) != k; }).ToList();
         if (fehlt.Count > 0) return (false, "nicht als Waffe in der Hand: " + string.Join(", ", fehlt));
         return (legacy == "rohr" && axe && list && fist, $"ohne Auswahl {legacy}, Hand Axt {Actors.Craft.BaseDamage("axt")}, Gürtelliste {Actors.Craft.Weapons.Length} Einträge, leer = Fäuste {Actors.Craft.Damage(leer, null)}");
+    }
+
+    // ---- Grundgerüst Makarov (Spiel-Thread 8.12.) ----
+
+    private static (bool, string) MakarovWerteTest()
+    {
+        var d = WeaponDefs.Get("makarov_pm");
+        var src = Json.ParseString(FileAccess.GetFileAsString("res://assets/waffen/makarov_pm/makarov_pm_werte.json")).AsGodotDictionary();
+        var ow = src["originalwerte"].AsGodotDictionary();
+        float W(string k) => (float)ow[k].AsGodotDictionary()["wert"].AsDouble();
+        // Lords Werte aus der Mod: 27 Schaden, 170 Schuss/min, 8 Schuss, 2,08 s Nachladen, Rückstoß 0,7–0,9°, Haltbarkeit 350
+        bool ok = d.Id == "makarov_pm" && d.Fern && d.Schaden == 27 && d.Kadenz == 170 && d.Magazin == 8 && MathF.Abs(d.Nachladen - 2.08f) < 0.01f
+            && d.Kick == new Vector2(0.7f, 0.9f) && d.Munition == "munition_9x18" && d.Wunde == "Bullet"
+            && Actors.Inventory.Defs.ContainsKey("makarov_pm") && Actors.Inventory.Defs.ContainsKey("munition_9x18")
+            && W("EntityDamage") == d.Schaden && W("RoundsPerMinute") == d.Kadenz && W("MagazineSize") == d.Magazin && W("MaxRange") == d.Reichweite
+            && W("DamageFalloffRange") == d.AbfallAb && W("SpreadDegreesHorizontal") == d.Streuung && W("DegradationMax") == Actors.Inventory.Durability["makarov_pm"];
+        var inv = new Actors.Inventory(); inv.Add("makarov_pm", 1);
+        bool held = Actors.Craft.IsWeapon("makarov_pm") && Actors.Craft.WeaponOf(inv, "makarov_pm") == "makarov_pm";
+        return (ok && held, $"{d.Schaden} Schaden, {d.Kadenz}/min, {d.Magazin} Schuss {d.Munition}, Nachladen {d.Nachladen} s, Rückstoß {d.Kick.X}–{d.Kick.Y}°, Gürtelwaffe {held}");
+    }
+
+    private static (bool, string) BallistikTest()
+    {
+        var d = WeaponDefs.Get("makarov_pm");
+        float d10 = Ballistik.Damage(d, 10), d20 = Ballistik.Damage(d, 20), dMax = Ballistik.Damage(d, d.Reichweite), dOut = Ballistik.Damage(d, d.Reichweite + 1);
+        bool fall = d10 == d.Schaden && d20 == d.Schaden && MathF.Abs(dMax - d.Schaden * 0.5f) < 0.01f && dOut == 0 && Ballistik.Damage(d, 30) < d20 && Ballistik.Damage(d, 30) > dMax;
+        float st = Ballistik.Spread(d, false, false, false, false, 0), run = Ballistik.Spread(d, true, true, false, false, 0);
+        float duck = Ballistik.Spread(d, false, false, true, false, 0), aim = Ballistik.Spread(d, false, false, false, true, 0), serie = Ballistik.Spread(d, false, false, false, false, 1);
+        bool spread = run > st && duck < st && aim < duck && MathF.Abs(serie - st * d.SerienFaktor) < 0.001f;
+        // Streuung bleibt im Kegel und ist über die Fläche verteilt
+        var rnd = new Random(7); float maxA = 0, sumA = 0; var fwd = new Vector3(0.3f, -0.1f, -1f).Normalized();
+        for (int i = 0; i < 2000; i++) { float a = Mathf.RadToDeg(fwd.AngleTo(Ballistik.Scatter(fwd, st, rnd.NextSingle(), rnd.NextSingle()))); maxA = MathF.Max(maxA, a); sumA += a; }
+        bool cone = maxA <= st + 0.01f && sumA / 2000 > st * 0.55f && sumA / 2000 < st * 0.8f;
+        float iv = Ballistik.ShotInterval(d);
+        bool kad = MathF.Abs(iv - 60f / 170f) < 0.001f;
+        return (fall && spread && cone && kad, $"Schaden 10 m {d10}, 30 m {Ballistik.Damage(d, 30):0.0}, {d.Reichweite} m {dMax:0.0}, dahinter {dOut}; Streuung stehend {st:0.00}°, rennend {run:0.00}°, geduckt {duck:0.00}°, zielend {aim:0.00}°, Serie {serie:0.00}°; Kegel max {maxA:0.00}° Ø {sumA / 2000:0.00}°; Schussabstand {iv:0.000} s");
+    }
+
+    private static (bool, string) NachladenTest()
+    {
+        var d = WeaponDefs.Get("makarov_pm");
+        bool count = Ballistik.ReloadCount(0, 8, 20) == 8 && Ballistik.ReloadCount(5, 8, 20) == 3 && Ballistik.ReloadCount(0, 8, 3) == 3
+            && Ballistik.ReloadCount(8, 8, 20) == 0 && Ballistik.ReloadCount(2, 8, 0) == 0;
+        // Ablauf wie Player.ReloadStep: Vorrat wird um genau die eingesetzten Patronen kleiner
+        var inv = new Actors.Inventory(); inv.Add("makarov_pm", 1); inv.Add(d.Munition, 11);
+        int imMag = 0;
+        for (int k = 0; k < 3; k++)
+        {
+            int n = Ballistik.ReloadCount(imMag, d.Magazin, inv.Count(d.Munition));
+            if (n > 0 && inv.Take(d.Munition, n)) imMag += n;
+            imMag = Math.Max(0, imMag - 5);   // 5 Schuss abgegeben
+        }
+        bool flow = imMag + inv.Count(d.Munition) + 15 == 11 + 0 || (inv.Count(d.Munition) == 0 && imMag == 0);
+        return (count && flow, $"leer→{Ballistik.ReloadCount(0, 8, 20)}, halb voll 5→+{Ballistik.ReloadCount(5, 8, 20)}, Vorrat 3→+3, voll→0; 11 Patronen nach 3×(nachladen, 5 Schuss): Magazin {imMag}, Vorrat {inv.Count(d.Munition)}");
+    }
+
+    private static (bool, string) MakarovRigTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "WaffenTestKamera", Position = new Vector3(0, 1.62f, 0) };
+        host.AddChild(cam);
+        if (!cam.IsInsideTree()) { cam.Free(); return (false, "Kamera nicht im Baum"); }
+        var rig = new WeaponRig { ItemProvider = () => "makarov_pm" };
+        cam.AddChild(rig);
+        try
+        {
+            void Run(float s) { for (float t = 0; t < s; t += 1f / 60f) rig._Process(1f / 60f); }
+            Run(1.2f);
+            float gap = rig.TriggerGap;
+            var slide = Find(rig, "Schlitten");
+            if (rig.Def.Id != "makarov_pm" || slide == null) return (false, $"Waffe {rig.Def.Id}, Schlitten {(slide == null ? "fehlt" : "da")}");
+            var rest = slide.Position;
+            rig.Fire(false); Run(0.03f); float back1 = (slide.Position - rest).Length(); Run(0.2f); float after1 = (slide.Position - rest).Length();
+            rig.Fire(true); Run(0.3f); float locked = (slide.Position - rest).Length();
+            rig.Reload(WeaponDefs.Get("makarov_pm").Nachladen, true);
+            Run(1.0f); bool mid = rig.Reloading; Run(1.3f);
+            float afterReload = (slide.Position - rest).Length();
+            float gap2 = rig.TriggerGap;
+            rig.Aim = 1f; Run(0.5f); float sight = rig.SightOffset(), gapAim = rig.TriggerGap; rig.Aim = 0f; Run(0.3f);
+            bool ok = gap >= 0 && gap < 0.015f && back1 > 0.005f && after1 < 0.001f && locked > 0.025f && mid && !rig.Reloading && afterReload < 0.001f && gap2 < 0.015f && sight >= 0 && sight < 0.005f && gapAim < 0.015f;
+            return (ok, $"Zeigefinger–Abzug {gap * 1000:0.0} mm (nach Nachladen {gap2 * 1000:0.0} mm), Schlitten Schuss {back1 * 1000:0} mm → {after1 * 1000:0.0} mm, letzter Schuss bleibt offen {locked * 1000:0} mm, Nachladen läuft {mid}, danach Schlitten vorn {afterReload * 1000:0.0} mm, Zielen: Kimme/Korn {sight * 1000:0.0} mm neben der Blickachse, Abzug {gapAim * 1000:0.0} mm");
+        }
+        finally { cam.Free(); }
     }
 }
