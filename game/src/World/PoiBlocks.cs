@@ -339,16 +339,15 @@ public static class PoiBlocks
             for (int u = uMin + 1; u < uMax; u++)
             {
                 var c = C(u, depth);
-                if (!front && dy < 2 && (garage ? Math.Abs(u - uMid) <= 1 : u == uMid)) continue;   // Tür bzw. Tor 3 Zellen
+                if (!front && (garage ? dy < 3 && Math.Abs(u - uMid) <= 1 : dy < 2 && u == uMid)) continue;   // Tür bzw. Tor 3 Zellen
                 Put(p, c.x, y, c.z, WallMid, m.wall, rotU, Part.Wand);
             }
             foreach (int u in new[] { uC, uJ })
                 for (int k = 1; k < depth; k++)
                 {
-                    if (front && u == uC && dy < 2) continue;   // Garagentor in der Hausfront, 3 m breit
+                    // Garagentor in der Hausfront 3 × 3 ganze Blöcke ohne Sturz (Lord 8.12.: Öffnungen wie 7 Days, Maßstab M-39); Pultdach liegt darüber ab 3,0 m
+                    if (front && u == uC) continue;
                     var c = C(u, k);
-                    // Maßstab M-38 (MASSSTAB 3.2): Pkw-Tor ≥ 2,20 m licht → Sturz als halbe Wand oben (lichte Höhe 2,50 m)
-                    if (front && u == uC && dy == 2) { Put(p, c.x, y, c.z, Lintel, m.wall, LintelRot(rotO), Part.Wand); continue; }
                     Put(p, c.x, y, c.z, WallMid, m.wall, rotO, Part.Wand);
                 }
             foreach (int u in new[] { uC, uJ })
