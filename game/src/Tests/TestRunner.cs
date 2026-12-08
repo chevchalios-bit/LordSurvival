@@ -67,6 +67,7 @@ public static partial class TestRunner
         Run(ObstaclePushOutCells);
         Run(BlockNavPaths);
         Run(GrossbauSleepersAndPaths);
+        Run(GrossbauNavLoad);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);
