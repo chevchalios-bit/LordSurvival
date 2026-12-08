@@ -53,3 +53,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 19:36 Berlin: **ENDFREIGABE Ober-QS #61 Nachtlauf überspringen (20f91a4c)** – nur tools/nachtlauf.ps1 + Doku, Code-QS frei, konfliktfrei mit main 51d4dc98, kein Spielpfad (Liste P entfällt), dient Lords Sparregel; -Immer erzwingt. #62 (0c078792, Bot Rucksack auf/zu + Endbild): Diff gelesen, nur Nachtlauf-Testpfad, Kette #61→#62 konfliktfrei; wartet auf Code-QS.
 - 8.12. 19:37 Berlin: Lord 19:36 „ohne sie komplett zu kopieren“ → Nachtrag P präzisiert (sehr stark an 7 Days, keine 1:1-Kopie; erkennbare Kopie = P1).
 - 8.12. 19:37 Berlin: #62 neuer Kopf 60e6af4b (enthält #61 20f91a4c + Nachtlauf über Release-Export, P-Release). Wartet auf Code-QS; Merge dann einmal.
+- 8.12. 19:37 Berlin: #60 LOD-Normalen (f3173d59): Bau/Welt R55c FREI (Vorher/Nachher gleiche Kamera, Sägezahn weg; Liste P ok). P2 Waffe im Bild; P2 Fernkap senkrechte Wand (vorbestehend, Welt). Wartet auf Code-QS.
