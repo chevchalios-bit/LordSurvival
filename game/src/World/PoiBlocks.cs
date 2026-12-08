@@ -1164,11 +1164,13 @@ public static partial class PoiBlocks
         {
             if (DekoModelle.WallParts.Contains(name))
             {
-                var pl = b.Plot; var q = new Vector2(c.X, c.Z);
+                var q = new Vector2(c.X, c.Z);
+                // an der Fassade (± 0,6 m um den Grundriss): nach außen bzw. innen zur Raummitte; sonst am Grundstücksrand
+                var pl = b.Footprint.Grow(0.6f).HasPoint(q) ? b.Footprint : b.Plot;
                 float dl = MathF.Abs(q.X - pl.Position.X), dr = MathF.Abs(q.X - pl.End.X), dn = MathF.Abs(q.Y - pl.Position.Y), ds = MathF.Abs(q.Y - pl.End.Y);
                 float m = MathF.Min(MathF.Min(dl, dr), MathF.Min(dn, ds));
                 var n = m == dl ? new Vector2(-1, 0) : m == dr ? new Vector2(1, 0) : m == dn ? new Vector2(0, -1) : new Vector2(0, 1);
-                if (pl.Grow(-0.05f).HasPoint(q)) n = -n;   // innen (Bilderrahmen): zur Raummitte
+                if (pl.Grow(pl == b.Footprint ? -0.45f : -0.05f).HasPoint(q)) n = -n;   // innen (Bilderrahmen): zur Raummitte
                 return MathF.Atan2(n.X, n.Y);
             }
             ulong hh = Rng.Mix((ulong)(long)(c.X * 100) * 31 + (ulong)(long)(c.Z * 100), 0xDE10);
