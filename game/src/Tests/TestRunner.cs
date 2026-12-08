@@ -99,6 +99,7 @@ public static partial class TestRunner
         Run(RespawnProtectTest);
         Run(NewerSaveTest);
         Run(LyingPoseTest);
+        Run(SkirtTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -1139,6 +1140,30 @@ public static partial class TestRunner
         bool ok = up && queue && items && again && vanilla && unknown && fresh && v3 && fireRefund && mixRefund && again2 && paid && cancel;
         Check("Spielprofil und Speicher-Migration v1 → v2 → v3 (alte Aufträge an falscher Station beim Laden erstattet)", ok, ok ? $"{notes.Count} Änderungen v1, {notes2.Count} Aufträge v2 erstattet (6 Lehm, 6 Ziegel + 1 Betonmischung), Profil UL, Vanilla gesperrt"
             : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh} v3 {v3} feuer {fireRefund} mischer {mixRefund} again2 {again2} bezahlt {paid} abbruch {cancel} ({err2}; {string.Join(" / ", notes2 ?? new())})");
+    }
+
+    private static void SkirtTest()
+    {
+        // Betatest P1 „Durchsicht durch den Berg“: Risse zwischen Detailstufe 0 (2 m) und 2 (16 m) an steilen Kanten
+        // müssen von der Schürze beider Seiten verdeckt sein. Rauer Steilhang 1:1,5 mit Graten, 2-m-Raster.
+        var rng = new Random(7);
+        int pts = 257; var h = new float[pts];
+        for (int i = 0; i < pts; i++) h[i] = i * 2f / 1.5f + 14f * MathF.Sin(i * 0.37f) + (float)rng.NextDouble() * 6f;
+        int bad = 0; float worst = 0;
+        foreach (int step in new[] { 4, 8 })
+            for (int i = 0; i < pts - step; i += step)
+                for (int k = 1; k < step; k++)
+                {
+                    float coarse = h[i] + (h[i + step] - h[i]) * k / step, fine = h[i + k], gap = MathF.Abs(coarse - fine);
+                    // Schürze der feinen Seite (Fenster um k) und der groben Seite (Fenster um i bzw. i+step)
+                    float Span(int c, int st) { int w = LordSurvival.World.TerrainManager.SkirtWin(st); float lo = h[c], hi = lo;
+                        for (int q = Math.Max(0, c - w * st); q <= Math.Min(pts - 1, c + w * st); q += st) { lo = MathF.Min(lo, h[q]); hi = MathF.Max(hi, h[q]); } return hi - lo; }
+                    float dFine = LordSurvival.World.TerrainManager.SkirtDepth(Span(i + k, 1));
+                    float dCoarse = MathF.Min(LordSurvival.World.TerrainManager.SkirtDepth(Span(i, step)), LordSurvival.World.TerrainManager.SkirtDepth(Span(i + step, step)));
+                    float need = fine < coarse ? dCoarse : dFine; // die höhere Kante hängt ihre Schürze über den Riss
+                    if (gap > need) { bad++; worst = MathF.Max(worst, gap - need); }
+                }
+        Check("Schürze verdeckt Detailstufen-Risse am Steilhang", bad == 0, $"{bad} offen, schlimmster {worst:0.0} m, alt 6 m");
     }
 
     private static void LyingPoseTest()

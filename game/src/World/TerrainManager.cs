@@ -212,6 +212,11 @@ public partial class TerrainManager : Node3D
         foreach (var k in remove) { Free(_chunks[k]); _chunks.Remove(k); }
     }
 
+    /// <summary>Schürzentiefe: 6 m plus Höhenspanne entlang der Kante (Risse zwischen Detailstufen).</summary>
+    public static float SkirtDepth(float span) => 6f + span;
+    /// <summary>Fenster in Rasterpunkten, das ein Feld der gröbsten Stufe (8 Punkte) abdeckt.</summary>
+    public static int SkirtWin(int step) => Math.Max(1, 8 / step);
+
     private void BuildJob(Job j)
     {
         int step = j.Lod == 0 ? 1 : j.Lod == 1 ? 4 : 8; // Rasterpunkte (2 m)
@@ -255,7 +260,12 @@ public partial class TerrainManager : Node3D
             for (int t = 0; t <= n; t++)
             {
                 int e = edge(t);
-                verts[sv] = verts[e] - new Vector3(0, 6f, 0); norms[sv] = norms[e]; cols[sv] = cols[e]; sv++;
+                // Tiefe nach Höhenspanne im Fenster der gröbsten Stufe (16 m): an steilen Bergen
+                // weicht die grobe Nachbarkante weit mehr als 6 m ab (Betatest: Himmel durch den Berg).
+                float lo = verts[e].Y, hi = lo;
+                for (int q = Math.Max(0, t - SkirtWin(step)); q <= Math.Min(n, t + SkirtWin(step)); q++)
+                { float y = verts[edge(q)].Y; if (y < lo) lo = y; if (y > hi) hi = y; }
+                verts[sv] = verts[e] - new Vector3(0, SkirtDepth(hi - lo), 0); norms[sv] = norms[e]; cols[sv] = cols[e]; sv++;
             }
             for (int t = 0; t < n; t++)
             {
