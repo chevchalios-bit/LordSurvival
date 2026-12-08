@@ -54,6 +54,10 @@ public static partial class TestRunner
         Run(SystemBudgetCsv);
         Run(MessstreckeWege);
         Run(MessstreckeFahrt);
+        Run(TestweltFest);
+        Run(FehlerLoggerGrenzen);
+        Run(AenderungsprotokollDa);
+        Run(SpielstandSicherungKopie);
         Run(RucklerGrenzen);
         Run(HauptfadenCpu);
         Run(ZombieCpuBenchmark);
