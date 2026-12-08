@@ -94,3 +94,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 16:57 Berlin: main b7bb5a8b = merge-tree(7e6dee2f, 63e93bbd) OK.
 - 8.12. 16:59 Berlin: ENDFREIGABE claude/master-b-tore genau cd2dfd47 (Nachtrag B Ergänzung in txt+docx+Nachtragsdatei = 142a45ac, nur Doku, auf main b7bb5a8b).
 - 8.12. 17:00 Berlin: LP-13 geschlossen (Messstörung durch Speicherabfrage des Messskripts; Wiederholung ohne Abfrage ruckelfrei; Regel: Messläufe ohne Nebenabfrage). Einziger R-Grund auf main: LP-12 (Gen1 16–21 ms bei 157–161 s). #46 Leistung PC frei (KI p99 −25 %), wartet Code-QS 6d97fcf2. BOARD LP-13 auf geschlossen setzen (Spiel-Thread).
+- 8.12. 17:02 Berlin: ENDFREIGABE claude/board-lp13 genau 436d3d32 (auf cd2dfd47; nur BOARD LP-13 geschlossen).
