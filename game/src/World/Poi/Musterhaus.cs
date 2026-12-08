@@ -42,7 +42,7 @@ internal static class Musterhaus
 
     /// <summary>Platte ¼ m (q_r8_r8_r2 gekippt wie der Deckenstreifen, Lage StripRot): Oberkante bündig mit den Deckenstreifen.</summary>
     static BShape UpperFloor => (BShape)Blocks.Find("q_r8_r8_r2");
-    static int StairMirror => System.Environment.GetEnvironmentVariable("LS_TR_SPIEGEL") == "1" ? 32 : 0;
+    const int StairMirror = 32;   // gespiegelt: Geländer zur offenen Flurseite (x 6), Vorschau geprüft
     static BShape StairRail => (BShape)Blocks.Find("tgl_3_1");   // Treppe 3 Stufen mit Geländer einseitig
 
     static readonly (int x, int z, Vector2 o)[] GroundWindows =
