@@ -396,10 +396,19 @@ public static class CrateModels
     /// Kiste aufstellen: floor = Bodenpunkt in der Stellplatzmitte. Liefert den Körper (Kollisionsschicht 1|2) ohne Elternknoten;
     /// fehlt das Modell, bleibt es beim Kasten 1,0 × 0,8 × 0,7 m mit Holzscan.
     /// </summary>
-    public static StaticBody3D Build(Vector3 floor, CrateLook l, float yaw)
+    public static Mesh MeshOf(CrateLook l) => Get(l).Mesh;
+
+    public static StaticBody3D Build(Vector3 floor, CrateLook l, float yaw, List<(CrateLook look, Transform3D t)> batch = null)
     {
         var m = Get(l);
         var body = new StaticBody3D { Position = floor, Rotation = new Vector3(0, yaw, 0), CollisionLayer = 1 | 2 };
+        if (batch != null && m.Mesh != null && m.Shapes.Count > 0)
+        {
+            // Bild kommt aus der gemeinsamen MultiMesh je Modell (Instances), hier nur die Kollision
+            foreach (var (shape, at) in m.Shapes) body.AddChild(new CollisionShape3D { Shape = shape, Transform = at });
+            batch.Add((l, body.Transform));
+            return body;
+        }
         if (m.Mesh == null || m.Shapes.Count == 0)
         {
             var size = new Vector3(1.0f, 0.8f, 0.7f);
@@ -410,6 +419,28 @@ public static class CrateModels
         foreach (var (shape, at) in m.Shapes) body.AddChild(new CollisionShape3D { Shape = shape, Transform = at });
         body.AddChild(new MeshInstance3D { Mesh = m.Mesh, VisibilityRangeEnd = 160f });
         return body;
+    }
+}
+
+/// <summary>Beutekisten eines POIs als Instanzen (Leistungsprüfer 8.12.): je Modell eine MultiMesh; drinnen Sichtweite 40 m ohne Sonnenschatten,
+/// draußen wie bisher 160 m.</summary>
+public static class KistenInstanzen
+{
+    public static void Add(Node parent, List<(CrateLook look, Transform3D t)> batch, bool innen)
+    {
+        foreach (var g in batch.GroupBy(e => e.look))
+        {
+            var mesh = CrateModels.MeshOf(g.Key);
+            if (mesh == null) continue;
+            var list = g.ToList();
+            var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = mesh, InstanceCount = list.Count };
+            for (int i = 0; i < list.Count; i++) mm.SetInstanceTransform(i, list[i].t);
+            parent.AddChild(new MultiMeshInstance3D
+            {
+                Multimesh = mm, VisibilityRangeEnd = innen ? 40f : 160f, VisibilityRangeEndMargin = innen ? 6f : 0f,
+                CastShadow = innen ? GeometryInstance3D.ShadowCastingSetting.Off : GeometryInstance3D.ShadowCastingSetting.On,
+            });
+        }
     }
 }
 

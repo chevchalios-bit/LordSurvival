@@ -1,0 +1,210 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Godot;
+using LordSurvival.Core;
+
+namespace LordSurvival.World;
+
+/// <summary>
+/// Vorschau einer POI aus Blöcken für die Spiel-Vorschau-Szene des Technical Artist (docs/VORSCHAU.md, Schalter --klasse LordSurvival.World.PoiVorschau).
+/// Auswahl über die Umgebungsvariable LS_POI = Art:Zustand[:Seed], z. B. "House:Zerstoert:LORD-16". Nimmt das erste passende Gebäude
+/// der echten Welt (Einzellagen und Dörfer zuerst), baut es mit PoiBlocks.Build und setzt den Boden auf den Ursprung.
+/// </summary>
+public partial class PoiVorschau : Node3D
+{
+    /// <summary>Boden über der Vorschau-Ebene: Fundament steht wie im Spiel als Sockel aus dem Gelände (Gras wächst nicht durch den Boden).</summary>
+    public const float Sockel = 0.3f;   // wie das Gelände im Spiel (PadBuildings ls-gen-3.0: Fußboden −0,3 m, Nachtrag H)
+
+    /// <summary>Maßstabsfigur 1,80 m (Maßstab-Wächter, docs/MASSSTAB.md), Füße auf y (Weltraster des Gebäudes).</summary>
+    /// <summary>Höhenunterschied des Geländes auf einem Ring 6 m um das Grundstück (Hanglage).</summary>
+    /// <summary>Gestaltungsvariante aus dem Entwurf (Flachdach, First quer, Veranda über ganze Fassade) für die Variantenwahl.</summary>
+    private static string Style(WorldGen w, Settlement s, Building b, int i)
+    {
+        if (!PoiBlocks.Handles(b.Kind)) return "";
+        var p = PoiBlocks.Design(w, b, null, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + i) + 0xB10C)));
+        return (p.Flat ? "|flach" : p.RidgeAcross ? "|quer" : "|laengs") + (p.PorchFull ? "|veranda_ganz" : "");
+    }
+    private static string Roof(string style) => style.Contains("|flach") ? "flach" : style.Contains("|quer") ? "quer" : "laengs";
+
+    private static float Slope(WorldGen w, Building b)
+    {
+        var r = b.Plot.Grow(6f); float lo = float.MaxValue, hi = float.MinValue;
+        for (int i = 0; i <= 8; i++)
+            foreach (var q in new[] { new Vector2(r.Position.X + r.Size.X * i / 8, r.Position.Y), new Vector2(r.Position.X + r.Size.X * i / 8, r.End.Y), new Vector2(r.Position.X, r.Position.Y + r.Size.Y * i / 8), new Vector2(r.End.X, r.Position.Y + r.Size.Y * i / 8) })
+            { float h = w.Height(q.X, q.Y); lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); }
+        return hi - lo > 6f ? 0f : hi - lo;   // Steilhänge ohne Haus-Bauplatz auslassen
+    }
+
+    /// <summary>Gelände der Welt (nach PadBuildings) als Netz in Weltkoordinaten, 0,5-m-Raster, Geländematerial des Spiels.</summary>
+    private static MeshInstance3D Gelaende(WorldGen w, Rect2 r)
+    {
+        var stt = new SurfaceTool(); stt.Begin(Mesh.PrimitiveType.Triangles);
+        const float d = 0.5f;
+        int nx = (int)(r.Size.X / d), nz = (int)(r.Size.Y / d);
+        Vector3 V(int i, int k) { float x = r.Position.X + i * d, z = r.Position.Y + k * d; return new Vector3(x, w.Height(x, z), z); }
+        for (int i = 0; i < nx; i++)
+            for (int k = 0; k < nz; k++)
+            {
+                var a = V(i, k); var b = V(i + 1, k); var c = V(i, k + 1); var e = V(i + 1, k + 1);
+                foreach (var v in new[] { a, b, c, b, e, c }) { stt.SetUV(new Vector2(v.X, v.Z) * 0.25f); stt.AddVertex(v); }
+            }
+        stt.GenerateNormals();
+        var mat = new StandardMaterial3D { AlbedoColor = new Color(0.33f, 0.38f, 0.22f), Roughness = 0.95f };
+        return new MeshInstance3D { Mesh = stt.Commit(), MaterialOverride = (Material)Art.Terrain ?? mat, Name = "Gelaende" };
+    }
+
+    private static MeshInstance3D Figur(Vector2 at, float y)
+    {
+        var mat = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.45f, 0.15f), Roughness = 0.8f };
+        return new MeshInstance3D { Mesh = new CapsuleMesh { Height = 1.8f, Radius = 0.23f, Material = mat }, Position = new Vector3(at.X, y + 0.9f, at.Y), Name = "Massstab_180" };
+    }
+
+    public override void _Ready()
+    {
+        var spec = (System.Environment.GetEnvironmentVariable("LS_POI") ?? "House:Intakt").Split(':');
+        var kind = Enum.Parse<BuildingKind>(spec[0]);
+        var state = spec.Length > 1 ? Enum.Parse<PoiState>(spec[1]) : PoiState.Intakt;
+        string seed = spec.Length > 2 ? spec[2] : "LORD-16";
+        bool anbau = System.Environment.GetEnvironmentVariable("LS_POI_FORM") == "anbau";
+        // Ober-QS 8.12. (Nachtrag H am Hang): echtes Gelände der Welt um das Gebäude statt Vorschau-Ebene, steilste Lage wählen
+        bool hang = System.Environment.GetEnvironmentVariable("LS_POI_HANG") == "1";
+        int nr = int.TryParse(System.Environment.GetEnvironmentVariable("LS_POI_NR"), out int nv) ? nv : -1;   // Haus mit Anbau statt Garage zeigen
+        WorldGen w = null; (Settlement s, Building b, int i) pick = default;
+        float bestSlope = -1; (WorldGen w, (Settlement s, Building b, int i) pick, string sd) best = default;
+        // angemeldete Arten der Bau-Threads gibt es erst ab ls-gen-3.1; LS_POI_VAR wählt eine Variante (PoiBlocks.VariantOf, z. B. „Baeckerei“)
+        string gen = PoiBlocks.Kinds.ContainsKey(kind) ? "ls-gen-3.1" : WorldConfig.GeneratorVersion;
+        string want = System.Environment.GetEnvironmentVariable("LS_POI_VAR") ?? "";
+        bool Want(Building b) => want.Length == 0 || PoiBlocks.VariantOf(b).Contains(want);
+        foreach (var sd in new[] { seed, "LORD-16", "E5", "F6", "G7", "H8", "K9" }.Distinct())
+        {
+            w = new WorldGen(new WorldConfig { Seed = sd, Generator = gen });
+            var ww = w;
+            pick = w.Settlements.OrderBy(s => s.Type == SettlementType.City ? 1 : 0).ThenBy(s => s.Id)
+                .SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
+                .Where(x => x.b.Kind == kind && x.b.State == state && Want(x.b) && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
+                .OrderByDescending(x => hang ? (x.b.Kind == BuildingKind.House && Style(ww, x.s, x.b, x.i).Contains("|flach") ? -1f : Slope(ww, x.b)) : (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? (anbau ? 8 : 2) : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 16 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen (Hang: steilste Lage)
+            if (nr >= 0)
+            {
+                // Varianten (Bild-QS R4 P1-2): je Nummer eine andere Bauform (Veranda, Anbau, Garage, Grundfläche)
+                var groups = w.Settlements.SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
+                    .Where(x => x.b.Kind == kind && x.b.State == state && Want(x.b) && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
+                    .GroupBy(x => (x.b.Porch > 0, x.b.AnnexSide >= 0, x.b.GarageSide >= 0, (int)MathF.Round(x.b.Size.X * x.b.Size.Y), PoiBlocks.VariantOf(x.b) + Style(ww, x.s, x.b, x.i)))
+                    .OrderByDescending(g => (g.Key.Item1 ? 1 : 0) + (g.Key.Item2 ? 1 : 0) + (g.Key.Item3 ? 1 : 0)).ThenByDescending(g => g.Key.Item1).ThenByDescending(g => g.Key.Item3).ThenByDescending(g => g.Key.Item4).ToList();
+                // je Nummer eine andere Gliederung (Veranda/Anbau/Garage, Dachform, Verandalänge), gegliederte zuerst; erst wenn keine neue Gliederung übrig ist, andere Grundfläche
+                var forms = groups.GroupBy(g => (g.Key.Item1, g.Key.Item2, g.Key.Item3, g.Key.Item5)).Select(f => f.First()).ToList();
+                // Dachform reihum: je Nummer zuerst eine noch nicht gezeigte Dachform (Flach, First quer, längs)
+                forms = forms.Select((f, k) => (f, k)).OrderBy(t => forms.Take(t.k).Count(o => Roof(o.Key.Item5) == Roof(t.f.Key.Item5))).ThenBy(t => t.k).Select(t => t.f).ToList();
+                var rest = groups.Except(forms).ToList();
+                var order = forms.Concat(rest).ToList();
+                // Wohnhaus: je Nummer eine feste Kombination aus Dachform und Flügel, damit Varianten aus verschiedenen Seeds nie gleich aussehen (Bau/Welt R52 P2)
+                if (kind == BuildingKind.House)
+                {
+                    var wantForm = new[] { ("laengs", 'G'), ("quer", 'G'), ("flach", '-'), ("laengs", 'A'), ("quer", 'A') }[nr % 5];
+                    var hit = order.FirstOrDefault(g => Roof(g.Key.Item5) == wantForm.Item1 && (wantForm.Item2 == '-' || (wantForm.Item2 == 'G' ? g.Key.Item3 : g.Key.Item2)));
+                    if (hit != null) order.Insert(0, hit);
+                }
+                // Hütte: drei feste Formen (Bild-QS/Bau-Welt R4d P1: V2 war Doppel von V0) – 0 First quer mit Vordach, 1 First längs ohne, 2 First längs mit Vordach (sonst quer ohne)
+                if (kind == BuildingKind.Hut)
+                {
+                    var wants = new[] { new[] { ("quer", true) }, new[] { ("laengs", false) }, new[] { ("laengs", true), ("quer", false) } }[nr % 3];
+                    var hit = wants.Select(t => order.FirstOrDefault(g => Roof(g.Key.Item5) == t.Item1 && g.Key.Item1 == t.Item2)).FirstOrDefault(g => g != null);
+                    if (hit == null) { pick = default; continue; }   // Form im nächsten Seed suchen
+                    pick = hit.First(); seed = sd; break;
+                }
+                int idx = kind == BuildingKind.House && order.Count > 0 && Roof(order[0].Key.Item5) == new[] { "laengs", "quer", "flach", "laengs", "quer" }[nr % 5] ? 0 : nr;
+                if (order.Count > 0) pick = order[idx % order.Count].First();
+            }
+            // Hang: steilste Lage über alle Seeds (Ober-QS R4c: Hütten-Hangbild war fast eben)
+            if (hang && pick.b != null)
+            {
+                float sl = Slope(w, pick.b);
+                if (sl > bestSlope) { bestSlope = sl; best = (w, pick, sd); }
+                continue;
+            }
+            if (pick.b != null) { seed = sd; break; }
+        }
+        if (hang && best.w != null) { (w, pick, seed) = best; GD.Print($"PoiVorschau Hang: Gefälle {bestSlope:0.00} m über den Grundriss"); }
+        if (pick.b == null) { GD.PrintErr($"PoiVorschau: kein {kind} {state}"); return; }
+        var st = new Structure(77, "POI", 5);
+        PoiBlocks.PreviewPlinth = hang ? null : Sockel;   // Außentreppe bis zur Vorschau-Ebene (am Hang bis zum echten Gelände)
+        var p = PoiBlocks.Build(st, pick.b, pick.s, new List<BuildingFactory.ContainerInfo>(), w, new InteractWorld(), null,
+            new Rng(Rng.Mix(w.SeedHash, (ulong)(pick.s.Id * 1000 + pick.i) + 0xB10C)));
+        var root = st.Instantiate();
+        if (hang) root.AddChild(Gelaende(w, pick.b.Plot.Grow(16f)));
+        AddChild(root);
+        var lot = pick.b.Lot.Size != Vector2.Zero ? pick.b.Lot : pick.b.Footprint;
+        var door = pick.b.Openings.FirstOrDefault(o => o.Door);
+        if (System.Environment.GetEnvironmentVariable("LS_POI_INNEN") == "1" && door.Door)
+        {
+            // Innenansicht: Punkt hinter der Haustür auf den Ursprung, Blick vom Ursprung nach −z geht in den Raum (Tür liegt bei +z)
+            root.Position = new Vector3(-door.Inside.X, -p.Yg + Sockel, -door.Inside.Y);
+            var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
+            RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
+            // Maßstabsfigur in jedem Innenbild (Bau/Welt-QS R2): Raummitte geradeaus und je eine links und rechts
+            var perpI = new Vector2(-door.Out.Y, door.Out.X);
+            var room = pick.b.Interior.Grow(-0.45f);
+            foreach (var (d, sd) in new[] { (2.6f, 0.4f), (1.8f, 2.0f), (1.8f, -2.0f) })
+            {
+                var at = door.Inside - door.Out * d + perpI * sd;
+                at = new Vector2(Math.Clamp(at.X, room.Position.X, room.End.X), Math.Clamp(at.Y, room.Position.Y, room.End.Y));
+                root.AddChild(Figur(at, p.Yg));
+            }
+            GD.Print($"PoiVorschau innen: Tür {door.Pos} nach außen {door.Out}, Innenpunkt {door.Inside}");
+        }
+        else if (System.Environment.GetEnvironmentVariable("LS_POI_MITTE") == "1" && door.Door)
+        {
+            // Fassadenbilder: Grundrissmitte auf den Ursprung, Haustür zeigt nach +z
+            var c = pick.b.Footprint.GetCenter();
+            root.Position = new Vector3(-c.X, -p.Yg + Sockel, -c.Y);
+            var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
+            RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
+            root.AddChild(Figur(door.Pos + door.Out * 0.34f + new Vector2(-door.Out.Y, door.Out.X) * 1.2f, p.Yg));   // Maßstab M-34: auf dem Fußboden in der Fassadenebene neben der Tür
+            // an den übrigen Fassaden je eine Figur auf dem Gelände vor der Außenflucht (samt Anbau), damit jedes Fassadenbild eine hat
+            var plot = pick.b.Plot;
+            foreach (int side in new[] { 0, 1, 2, 3 })
+            {
+                if (side == pick.b.DoorSide) continue;
+                var o = side switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
+                var mid = plot.GetCenter() + o * ((side is 0 or 2 ? plot.Size.Y : plot.Size.X) / 2 + 0.6f) + new Vector2(-o.Y, o.X) * 1.2f;
+                root.AddChild(Figur(mid, p.Yg - Sockel));
+            }
+            var sz = pick.b.Footprint.Size; bool quer = MathF.Abs(door.Out.X) > 0.5f;
+            var pl = pick.b.Plot.Size;
+            GD.Print($"PoiVorschau Maße: breit {(quer ? sz.Y : sz.X)} tief {(quer ? sz.X : sz.Y)}, mit Veranda/Anbau breit {(quer ? pl.Y : pl.X)} tief {(quer ? pl.X : pl.Y)}, Mitte versetzt {(pick.b.Plot.GetCenter() - c).Rotated(MathF.Atan2(door.Out.X, door.Out.Y))}, Veranda {pick.b.Porch}, Anbau {pick.b.AnnexSide}, Garage {pick.b.GarageSide}");
+        }
+        else root.Position = new Vector3(-lot.GetCenter().X, -p.Yg + Sockel, -lot.GetCenter().Y);   // Boden knapp über der Vorschau-Ebene
+        if (p.Cells.Count > 0)
+        {
+            // Maße für QS_CHECK (Maßstab-Liste M): Außenmaß Rohbau ohne Sockel, Höhe Boden bis First
+            var keys = p.Cells.Where(kv => kv.Value.Part is not (PoiBlocks.Part.Fundament or PoiBlocks.Part.Dach or PoiBlocks.Part.Vordach or PoiBlocks.Part.Stuetze or PoiBlocks.Part.Insel)).Select(kv => kv.Key).ToList();
+            if (keys.Count > 0)
+                GD.Print($"PoiVorschau Rohbau: Zellen x {keys.Max(k => k.x) - keys.Min(k => k.x) + 1} × z {keys.Max(k => k.z) - keys.Min(k => k.z) + 1}, Höhe {keys.Max(k => k.y) - p.Yg + 1} Zellen über Boden");
+        }
+        // Liste P (Bau/Welt-QS): Draw Calls (Flächen je Netz), Dreiecke, Instanzen je Gebäude – nach dem ersten Bild, wenn alle Netze stehen
+        GetTree().CreateTimer(0.3).Timeout += () =>
+        {
+            int meshes = 0, surf = 0, multi = 0, inst = 0, mmSurf = 0; long tris = 0, mmTris = 0;
+            void Walk(Node n)
+            {
+                if (n.Name.ToString().StartsWith("Massstab")) return;
+                if (n is MeshInstance3D mi && mi.Mesh != null && mi.Visible)
+                {
+                    meshes++; surf += mi.Mesh.GetSurfaceCount();
+                    tris += mi.Mesh.GetFaces().Length / 3;
+                }
+                if (n is MultiMeshInstance3D mm && mm.Multimesh?.Mesh != null)
+                {
+                    multi++; inst += mm.Multimesh.InstanceCount; mmSurf += mm.Multimesh.Mesh.GetSurfaceCount();
+                    mmTris += (long)mm.Multimesh.Mesh.GetFaces().Length / 3 * mm.Multimesh.InstanceCount;
+                }
+                foreach (var c in n.GetChildren()) Walk(c);
+            }
+            Walk(root);
+            GD.Print($"PoiVorschau Liste P Stufen: {ListePStufen.Text(root)}");
+            GD.Print($"PoiVorschau Liste P: {meshes} Netze mit {surf} Flächen (Draw Calls ohne Instanzen), {tris} Dreiecke; Instanzen: {multi} MultiMesh mit {inst} Stück, {mmSurf} Draw Calls, {mmTris} Dreiecke");
+        };
+        if (System.Environment.GetEnvironmentVariable("LS_POI_NUR_INFO") == "1") GetTree().CreateTimer(0.6).Timeout += () => GetTree().Quit();
+        GD.Print($"PoiVorschau: {kind} {state} in {pick.s.Name} ({seed}), {p.Cells.Count} Blöcke, {p.Removed} durch Zustand entfernt, {p.Dropped} ohne Halt, Dach {(p.Flat ? "flach" : p.RidgeAcross ? "First quer" : "First längs")}{(p.PorchFull ? ", Veranda ganze Fassade" : "")}");
+    }
+}
