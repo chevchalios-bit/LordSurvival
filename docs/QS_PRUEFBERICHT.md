@@ -89,3 +89,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 16:43 Berlin: main 7e6dee2f (FF von 09d5ef07 über 62f04735) = freigegebene Stände, OK.
 - 8.12. 16:45 Berlin: #46 6d97fcf2: P1 erledigt (Überlappungen 102 < 169, Sperrklinke; 12 m bleibt). Fachlich frei; wartet Code-QS, PC-Bestätigung LP, P-Ganz-Angabe.
 - 8.12. 16:48 Berlin: #46 P-Ganz: ganzes Spiel 9,2 → 8,8 KB/Bild (Cloud, Rauchtest 1.600 Bilder), Haupt-Thread 3,6 KB, Sim 0. Kein Anstieg. Wartet Code-QS + PC-LP.
+- 8.12. 16:50 Berlin: ENDFREIGABE claude/grundgeruest-b41 genau 63e93bbd (Code-QS 193/193, Maßstab M frei, Master-Abgleich 12a/04f/10e). #45 6991c2f4 Code frei, aber gesperrt (Griff-P1 + LP-12-Sperre Waffen-Code). #44: a382d407 frei, Neufassung 3a9d1c16 läuft; Endfreigabe auf neuem Kopf.
