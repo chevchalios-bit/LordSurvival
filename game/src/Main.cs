@@ -248,6 +248,21 @@ public partial class Main : Node3D
         GD.Print($"RAUCHTEST M2 nach Laden: Zustände {_smokeStatesLoaded} (gespeichert {_smokeStates}, 30 Takte später {_iw.All.Count(i => i.State != 0)}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
         GD.Print($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done}), Fortschritt {_quests.Progress:0} s");
         GD.Print($"RAUCHTEST M5 Blutmond nach Laden: Nacht {_bm.ActiveDay} (vorher {_smokeBlood.day}), Blutmondgegner {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0)} (vorher {_smokeBlood.n}), kein Neustart {_bm.Wave >= 1 && _bm.ActiveDay == _smokeBlood.day}");
+            {
+                // Code-QS 8.12. P2-1/P2-2: Tod wird sofort gesichert (leerer Rucksack, Rucksack in der Welt, Figur tot); Wiedereinstieg mit Schutzzeit
+                _player.Inv.Add("verband", 1); int bp0 = _backpacks.Count;
+                _player.Surv.Health = 0; Die();
+                try { _saveTask?.Wait(8000); } catch (Exception) { }
+                var dd = _saves.LoadNewest()?.Data;
+                bool saved = dd != null && dd.Health <= 0 && (dd.Inventory == null || dd.Inventory.Count == 0) && dd.Backpacks.Count == bp0 + 1;
+                // P2-2: Todesstand laden → Wiedereinstieg über den echten Ladeweg (CallDeferred Respawn)
+                var dres = _saves.LoadNewest();
+                StartWorld(dres.Data.Seed, dres, false);
+                while (_busy || !_playing) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                for (int f = 0; f < 5; f++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                bool back = !_player.Surv.Dead && _player.Surv.Health >= 60 && _player.Surv.Protect > 0 && !DeathOpen;
+                GD.Print($"RAUCHTEST Tod: sofort gesichert {saved} (HP {dd?.Health:0}, Rucksäcke {dd?.Backpacks.Count} vorher {bp0}), Wiedereinstieg {back}{(saved && back ? "" : " FEHLER")}");
+            }
         GD.Print("RAUCHTEST: Ende");
         GetTree().Quit(0);
     }
@@ -1466,12 +1481,14 @@ public partial class Main : Node3D
                     Craft.Collect(_stations[wi], inv);
                     int blk = inv.Count("bau_holz_block");
                     inv.Add("schmiede", 1); inv.Add("schrott", 6); inv.Add("holzkohle", 2);
+                    _player.GlobalPosition += new Vector3(3f, 0, 0);   // B41-7: Stationen belegen ihre Felder, nicht übereinander aufstellen
                     PlaceStation("schmiede");
                     int si = _stations.Count - 1;
                     int dep = Craft.Deposit(_stations[si], inv, "schrott") + Craft.Deposit(_stations[si], inv, "holzkohle");
                     OpenCraft(si); bool sdlg = _hud.Dialog.Visible && _hud.Dialog.Visible; CloseDialog();
+                    _player.GlobalPosition += new Vector3(3f, 0, 0);   // B41-7: Stationen belegen ihre Felder, nicht übereinander aufstellen
                     inv.Add("schlafsack", 1); PlaceStation("schlafsack");
-                    GD.Print($"RAUCHTEST M4: Schlafplatz {(_bed == _stations.Count - 1 ? "als Wiedereinstieg gesetzt" : "FEHLT")}, Knopf am Todesbild {(_bed >= 0)}");
+                    GD.Print($"RAUCHTEST M4: Schlafplatz {(_bed == _stations.Count - 1 ? "als Wiedereinstieg gesetzt" : "FEHLT FEHLER")}, Knopf am Todesbild {(_bed >= 0)}");
                     OpenCraftWindow(-1); bool uiw = _window is CraftWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog();
                     OpenCraftWindow(si); bool uis = _window is CraftWindow; await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); CloseDialog();
                     bool uit = false;
@@ -1823,7 +1840,7 @@ public partial class Main : Node3D
             start = new Vector3(load.Data.PX, load.Data.PY + 0.2f, load.Data.PZ);
             yaw = load.Data.Yaw; pitch = load.Data.Pitch;
             if (load.UsedFallback) _hud.Message($"Ein neuerer Stand war beschädigt ({string.Join("; ", load.Defective)}). Geladen wurde der Stand vom {DateTime.Parse(load.Data.CreatedUtc).ToLocalTime():dd.MM. HH:mm:ss}. Fortschritt seitdem kann fehlen.", _now, 15);
-            if (_player.Surv.Dead) { _player.Surv.Health = 1; CallDeferred(nameof(Respawn)); }
+            if (_player.Surv.Dead) CallDeferred(nameof(Respawn), true);   // Code-QS 8.12. P2-2: Argument fehlte → kein Wiedereinstieg
         }
         _player.AutoBelt(true);   // Waffe in den Gürtel und in die Hand (Lord-Fund 18:07)
         if (stress)
@@ -2338,6 +2355,9 @@ public partial class Main : Node3D
             PlaceBackpack(_player.GlobalPosition, new Dictionary<string, int>(_player.Inv.Items), _player.Inv.ExportDurables());
             _player.Inv.Items.Clear(); _player.Inv.Inst.Clear();
         }
+        // Code-QS 8.12. P2-1: Tod sofort sichern (leerer Rucksack, Rucksack an der Todesstelle, Figur tot → beim Laden Wiedereinstieg),
+        // sonst bringt Beenden am Todesbild den Stand vor dem Tod zurück
+        SaveNow(false, afterDeath: true);
     }
 
     /// <summary>Beutestufe an einer Stelle (R-X3, wie UL): Spielerstufe, Biom und Ort-Stufe.</summary>
@@ -2431,10 +2451,7 @@ public partial class Main : Node3D
     {
         _hud.Death.Visible = false;
         _deathScreen?.QueueFree(); _deathScreen = null;
-        var s = _player.Surv;
-        s.Health = 60; s.Stamina = 60; s.Food = MathF.Max(s.Food, 40); s.Water = MathF.Max(s.Water, 40);
-        s.Effects.Clear();
-        s.Protect = Survival.RespawnProtect;   // Schutzzeit wie im Vorbild, sonst im Blutmond sofort wieder tot (Code-QS P1, Master v18 10g)
+        _player.Surv.ApplyRespawn();   // Schutzzeit wie im Vorbild, sonst im Blutmond sofort wieder tot (Code-QS P1, Master v18 10g)
         var target = new Vector3(_spawn.X, _w.Height(_spawn.X, _spawn.Y) + 0.5f, _spawn.Y);
         if (atBed && _bed >= 0)
         {
@@ -2498,7 +2515,7 @@ public partial class Main : Node3D
             Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
-        foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source));
+        foreach (var e in _player.Surv.Effects) d.Effects.Add(((int)e.Type, e.Remaining, e.Stacks, e.Source, e.Level));
         for (int i = 0; i < ZombieSim.Capacity; i++)
         {
             if (_sim.State[i] == ZState.Free) continue;
@@ -2555,7 +2572,7 @@ public partial class Main : Node3D
         var s = _player.Surv;
         s.Health = d.Health; s.Stamina = d.Stamina; s.Food = d.Food; s.Water = d.Water;
         s.Effects.Clear();
-        foreach (var e in d.Effects) s.Effects.Add(new Effect { Type = (EffectType)e.type, Remaining = e.rem, Stacks = e.stacks, Source = e.src });
+        foreach (var e in d.Effects) s.Effects.Add(new Effect { Type = (EffectType)e.type, Remaining = e.rem, Stacks = e.stacks, Source = e.src, Level = e.level });
         _player.Inv.Items.Clear();
         foreach (var (k, v) in d.Inventory) if (Inventory.Defs.ContainsKey(k)) _player.Inv.Add(k, v);
         _player.Inv.LoadDurables(d.Durables);
@@ -2637,9 +2654,11 @@ public partial class Main : Node3D
     private bool _saving;
     private Task _saveTask;
 
-    private void SaveNow(bool manual)
+    private void SaveNow(bool manual, bool afterDeath = false)
     {
-        if (_saving || !_playing || _player.Surv.Dead || DeathOpen) return;
+        if (!_playing) return;
+        if (afterDeath) { try { _saveTask?.Wait(5000); } catch (Exception) { } _saving = false; }
+        else if (_saving || _player.Surv.Dead || DeathOpen) return;
         _sinceSave = 0;
         var sw = Stopwatch.StartNew();
         SaveData snap;

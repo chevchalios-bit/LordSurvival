@@ -115,6 +115,8 @@ public static partial class TestRunner
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
         Run(SettingsDefaultsTest);
+        Run(SurvivalRatesTest);
+        Run(SurvivalSaveTest);
         Run(StationFootprintTest);
         Run(MigrationTest);
         Run(ProgressionTest);
@@ -1382,6 +1384,45 @@ public static partial class TestRunner
         var d = new LordSurvival.UI.Menu.GameSettings();
         Check("Einstellungen: fehlende Schlüssel behalten Standard", a.HordePerPlayer == d.HordePerPlayer && d.HordePerPlayer == 8 && !a.UiSounds,
             $"HordePerPlayer {a.HordePerPlayer} (Standard {d.HordePerPlayer}), UiSounds gelesen {a.UiSounds}");
+    private static void SurvivalRatesTest()
+    {
+        // Code-QS 8.12. P3: Hunger/Durst-Raten (voll → leer in 2 bzw. 1,5 Spieltagen), Verhungern/Verdursten, Wiedereinstiegswerte
+        float hr = GameRules.HungerRate, tr = GameRules.ThirstRate;
+        GameRules.HungerRate = 1f; GameRules.ThirstRate = 1f;
+        try
+        {
+            var s = new Survival { Food = 100, Water = 100 };
+            for (int k = 0; k < 1440; k++) s.Tick(0f, false, 1.0);   // ein Spieltag ohne Echtzeit
+            bool day = MathF.Abs(s.Food - 50f) < 0.5f && MathF.Abs(s.Water - 100f / 3f) < 0.5f;
+            var st = new Survival { Food = 0, Water = 100, Health = 100 };
+            for (int k = 0; k < 600; k++) st.Tick(0.1f, false, 0);   // 60 s verhungernd
+            var dr = new Survival { Food = 100, Water = 0, Health = 100 };
+            for (int k = 0; k < 600; k++) dr.Tick(0.1f, false, 0);
+            bool starve = MathF.Abs(st.Health - 85f) < 0.5f && MathF.Abs(dr.Health - 73f) < 0.5f;
+            var r = new Survival { Health = 0, Stamina = 3, Food = 10, Water = 70 };
+            r.Add(EffectType.Bleeding, 30f, "Test"); r.Infect("Test");
+            r.ApplyRespawn();
+            bool resp = r.Health == 60 && r.Stamina == 60 && r.Food == 40 && r.Water == 70 && r.Effects.Count == 0 && r.Protect == Survival.RespawnProtect && !r.Dead;
+            Check("Überleben: Hunger/Durst-Raten, Verhungern, Wiedereinstieg", day && starve && resp,
+                $"1 Tag: Essen {s.Food:0.0} (50), Wasser {s.Water:0.0} (33,3); 60 s ohne Essen {st.Health:0.0} HP (85), ohne Wasser {dr.Health:0.0} HP (73); Wiedereinstieg {r.Health}/{r.Stamina}/{r.Food}/{r.Water}, Zustände {r.Effects.Count}, Schutz {r.Protect} s");
+        }
+        finally { GameRules.HungerRate = hr; GameRules.ThirstRate = tr; }
+    }
+
+    private static void SurvivalSaveTest()
+    {
+        // Code-QS 8.12. P1-2 + P3: Versorgung und Zustände samt Infektionsstand überstehen Speichern; alte Stände ohne Stufe laden mit 0
+        var o = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+        var d = new LordSurvival.Save.SaveData { Health = 42, Stamina = 17, Food = 33, Water = 66 };
+        d.Effects.Add(((int)EffectType.Infection, -1f, 1, "Biss", 60f));
+        d.Effects.Add(((int)EffectType.Bleeding, 12f, 2, "Kratzer", 0f));
+        var b = System.Text.Json.JsonSerializer.Deserialize<LordSurvival.Save.SaveData>(System.Text.Json.JsonSerializer.Serialize(d, o), o);
+        var old = System.Text.Json.JsonSerializer.Deserialize<LordSurvival.Save.SaveData>("{\"Effects\":[{\"Item1\":" + (int)EffectType.Infection + ",\"Item2\":-1,\"Item3\":1,\"Item4\":\"Biss\"}]}", o);
+        bool vals = b.Health == 42 && b.Stamina == 17 && b.Food == 33 && b.Water == 66;
+        bool inf = b.Effects.Count == 2 && b.Effects[0].level == 60f && b.Effects[1].stacks == 2 && b.Effects[1].rem == 12f;
+        bool oldOk = old.Effects.Count == 1 && old.Effects[0].level == 0f && old.Effects[0].src == "Biss";
+        Check("Überleben: Versorgung und Infektionsstand werden gespeichert", vals && inf && oldOk,
+            $"Werte {vals}, Infektion {(b.Effects.Count > 0 ? b.Effects[0].level : -1):0} % (60), Blutung ×{(b.Effects.Count > 1 ? b.Effects[1].stacks : 0)}, alter Stand Stufe {(old.Effects.Count > 0 ? old.Effects[0].level : -1):0}");
     }
 
     private static void BeltSelectTest()
