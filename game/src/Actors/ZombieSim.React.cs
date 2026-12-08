@@ -100,6 +100,7 @@ public sealed partial class ZombieSim
     public ReactKind Hit(int i, HitZone zone, WoundType w, float damage, Vector3 dir, Random rnd, float wucht = 1f)
     {
         if (i < 0 || State[i] == ZState.Free) return ReactKind.None;
+        if (Rest[i] == 1) Rest[i] = 2;   // Treffer weckt Ruhende (10g)
         bool crawlBefore = (Maimed[i] & MaimCrawl) != 0;
         UpdateMaim(i);
         var d2 = new Vector2(dir.X, dir.Z);
