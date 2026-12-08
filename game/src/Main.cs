@@ -2604,7 +2604,7 @@ public partial class Main : Node3D
         var s = FrameStats.Compute(_measure);
         string causes = _spikeCauses.Count == 0 ? "keine" : string.Join(", ", _spikeCauses.OrderByDescending(kv => kv.Value).Select(kv => $"{kv.Key} {kv.Value}"));
         string head = $"{_measureName} · {Version} · {DateTime.Now:yyyy-MM-dd HH:mm} · Grafik {_hud.QualityOpt.GetItemText(_quality)}{MessGrafikStufe()} · " +
-                      $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · VSync {DisplayServer.WindowGetVsyncMode()} · {DisplayServer.WindowGetMode()} · Zombies aktiv {_sim.Active}, sichtbar {_zr.VisibleCount} · " +
+                      $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · VSync {DisplayServer.WindowGetVsyncMode()} · {DisplayServer.WindowGetMode()} · Zombies aktiv {_sim.Active} (Blutmond {MessBlutCount()}, ruhend {_sim.Resting}, nah {_sim.CountNear}, jagend {_sim.CountChasing}), sichtbar {_zr.VisibleCount} · Blutmondnacht {(_bm.ActiveDay >= 0 ? "aktiv" : "AUS")} · " +
                       $"GPU {RenderingServer.GetVideoAdapterName()} · CPU {OS.GetProcessorName()}";
         string file = Path.Combine(SaveRoot, "leistung", $"{_measureName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
         FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader);

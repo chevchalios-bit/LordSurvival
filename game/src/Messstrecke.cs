@@ -138,6 +138,9 @@ public partial class Main
         return max ? (env.Contains("gi", StringComparison.OrdinalIgnoreCase) ? " + Endgrafik-Last max+gi" : " + Endgrafik-Last max") : "";
     }
 
+    /// <summary>Blutmondgegner (BloodMark) zählen, für den Messkopf: trennt Horde von ruhender Ortsbevölkerung (Gegner-KI 8.12.).</summary>
+    private int MessBlutCount() { int n = 0; for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0) n++; return n; }
+
     /// <summary>Kürzester zulässiger Messweg; darunter bricht der Lauf mit Fehler ab (sonst liefe Aufteilen/MessFahrt endlos).</summary>
     internal const float MinWegLaenge = 1f;
 
