@@ -902,7 +902,7 @@ public static partial class TestRunner
         bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
         Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
     }
-    const ulong Hash30 = 0xF7DF5C1166EE5A8DUL;   // ls-gen-3.0 LORD-16, neu eingefroren 8.12. nach Varianten (Ober-QS R4 P1), endgültig mit Merge von #18
+    const ulong Hash30 = 0x115F5448AAC54697UL;   // ls-gen-3.0 LORD-16, neu eingefroren 8.12. nach Varianten (Ober-QS R4 P1), endgültig mit Merge von #18
     const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
 
     private static void WaterTest()
@@ -1891,7 +1891,7 @@ public static partial class TestRunner
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
         var missing = new[] { "r_0_8_vm", "r_0_7_vm", "gwf_4_m", "wv_em_4", "dp_0_8_2", "q_r8_r8_m2", "dpu_2", "dpz_2", "q_r8_r4_r2", "trf_2_4", "trf_2_0", "q_r4_m2_m2", "sf_k_m", "wv_t_4", "q_r8_r4_m2", "gl_5_8_m", "q_r8_r8_r5", "q_r8_r5_r5" }.Where(k => Blocks.Find(k) < 0).ToList();
         if (missing.Count > 0) { Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", false, "Katalogformen fehlen: " + string.Join(", ", missing)); return; }
-        int slabs = 0, houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, garages = 0, tables = 0, wohnIntakt = 0;
+        var slabKinds = new Dictionary<string, int>(); int slabs = 0, houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, garages = 0, tables = 0, wohnIntakt = 0;
         foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
@@ -1911,7 +1911,7 @@ public static partial class TestRunner
                     if (b.State == PoiState.Intakt && (p.Dropped > 0 || p.Removed > 0)) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}{d.c}"))}; Yg {p.Yg}, Bunker {bunker?.Entrance}, flach {p.Flat}, quer {p.RidgeAcross}, {p.X0},{p.Z0}–{p.X1},{p.Z1}; Nachbarn {string.Join(" ", p.DroppedCells.Take(1).SelectMany(d => new[] { (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0) }.Select(o => p.Cells.TryGetValue((d.c.x + o.Item1, d.c.y + o.Item2, d.c.z + o.Item3), out var nc) ? $"{nc.Part}/{nc.Shape}" : "-")))}), {p.Removed} entfernt");
                     if (b.State != PoiState.Intakt && p.Removed == 0) problems.Add($"{id}: Zustand ohne Wirkung");
                     var slab = PoiBlocks.FreeSlabEdges(w, p);
-                    if (slab.Count > 0) { slabs++; if (slabs <= 6) problems.Add($"{id}: freie Plattenkante ({slab.Count}×, z. B. {slab[0]})"); }
+                    if (slab.Count > 0) { slabs++; foreach (var sl in slab) slabKinds[System.Text.RegularExpressions.Regex.Replace(sl, @" bei .*", "")] = slabKinds.GetValueOrDefault(System.Text.RegularExpressions.Regex.Replace(sl, @" bei .*", "")) + 1; if (slabs <= 3) problems.Add($"{id}: freie Plattenkante ({slab.Count}×, z. B. {slab[0]})"); }
                     // Boden: Fundament unter jeder Innenzelle (außer Bunkeröffnung)
                     for (int x = p.X0 + 1; x < p.X1; x++)
                         for (int z = p.Z0 + 1; z < p.Z1; z++)
@@ -2049,6 +2049,7 @@ public static partial class TestRunner
                 if (b.Kind == BuildingKind.GasStation && !(b.Furniture.Any(f => f.Name == "Regal") && b.Furniture.Any(f => f.Name == "Theke"))) problems.Add($"{seed}: Tankstelle ohne Regal/Theke ({string.Join(",", b.Furniture.Select(f => f.Name))}, {b.Size.X:0}×{b.Size.Y:0})");
             }
         }
+        if (slabs > 0) problems.Add($"freie Betonkanten in {slabs} Gebäuden: {string.Join(", ", slabKinds.Select(kv => kv.Key + " ×" + kv.Value))}");
         if (wohn > 0 && (porches < wohn * 0.3f || annexes < wohn * 0.05f || garages < wohn * 0.05f || garages > wohn * 0.6f || chimneys < wohn * 0.9f)) problems.Add($"Gliederung zu selten: {wohn} gut erhaltene Wohnhäuser, {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine");
         if (wohnIntakt > 0 && tables < wohnIntakt * 0.8f) problems.Add($"Esstisch zu selten: {tables} von {wohnIntakt} gut erhaltenen Wohnhäusern");
         string dist = string.Join(", ", seen.OrderBy(k => k.Key.Item1).ThenBy(k => k.Key.Item2).Select(k => $"{k.Key.Item1} {k.Key.Item2} {k.Value}"));

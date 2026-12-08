@@ -57,7 +57,7 @@ public static class Polizeiwache
     {
         var L = new Grossbau.Lage(p, b.DoorSide);
         int W = L.W, D = L.D;
-        var bau = new Grossbau.Bau { W = W, D = D };
+        var bau = new Grossbau.Bau { ZombieArt = "polizist", W = W, D = D };
         // Baustoffe: Ziegel, Putz oder Sichtbeton; Attika passend
         int m = r.Int(0, 3);
         bau.Wand = m switch { 0 => BMat.Ziegel, 1 => BMat.Putz, _ => BMat.Beton };

@@ -45,6 +45,7 @@ public static class Grossbau
     /// <summary>Daten für Schläfer und Wege (Gegner-KI 8.12.): Fußbodenhöhe je Geschoss, Räume (begehbares Innenmaß), Treppenläufe und Leiterschächte.</summary>
     public static GrossbauDaten Daten(Building b, Bau bau)
     {
+        b.ZombieArt = bau.ZombieArt;
         var p = NewPlan(b);
         var L = new Lage(p, b.DoorSide);
         var d = new GrossbauDaten { StoreyY = Enumerable.Range(0, bau.Geschosse).Select(s => (float)(p.Yg + PoiBlocks.StoreyCells * s)).ToArray() };
@@ -268,6 +269,8 @@ public static class Grossbau
         /// <summary>Statt Betonmauer ein Gitterzaun (Militärgelände).</summary>
         public bool Zaun;
         public readonly HashSet<(int i, int j)> MauerTor = new();
+        /// <summary>Zombie-Art des Gebäudes (Roadmap R28, Building.ZombieArt), Räume können abweichen (Schlaefer).</summary>
+        public string ZombieArt = "";
         /// <summary>Luftraum (Turnhalle, Halle mit doppelter Höhe): Zellen i0..i1, j0..j1 im Geschoss s haben keinen Boden (keine Decke darunter).</summary>
         public readonly List<(int i0, int j0, int i1, int j1, int s)> Luftraum = new();
         /// <summary>Bauform (Variante) für Vorschau/Test und Beutetabelle des Endraums (Kapitel 09).</summary>
@@ -340,6 +343,7 @@ public static class Grossbau
     public static void Realize(WorldGen w, Building b, PoiBlocks.Plan p, Bau bau, Rng r)
     {
         b.Gross ??= Daten(b, bau);
+        b.ZombieArt = bau.ZombieArt;
         p.Door = false;           // Türen über Plan.Leaves
         p.OwnState = true;        // Zustände über alle Geschosse hier, keine Generator-Möbel im Rechteckgrundriss
         var c = new Ctx { W = w, B = b, P = p, Bau = bau, L = new Lage(p, b.DoorSide), R = r, S = bau.Geschosse };
@@ -359,6 +363,7 @@ public static class Grossbau
         PoiBlocks.Settle(p);
         Schutt(c);
         Einrichtung(c);
+        Schlaefer(c);
         PoiBlocks.Settle(p);
         for (int seite = 0; seite < 4; seite++)
             p.Fassaden.Add(new PoiBlocks.Fassade { Seite = seite, Mat = bau.Wand, Achse = bau.FensterJe, Versatz = bau.FensterVersatz, Bruestung = 1f, Sturz = 2f, GeschossHoehe = PoiBlocks.StoreyCells, Geschosse = c.S });
@@ -1082,6 +1087,38 @@ public static class Grossbau
         }
         Streugut(c, used);
         Tueren(c);
+    }
+
+    /// <summary>Schläferplätze je Raum (Roadmap R28, POI-Designer 8.12.): ein Platz je angefangene 12 m² (höchstens 4), auf freien Bodenzellen;
+    /// Art je Raum (Krankenhaus: Arzt in OP, Behandlung und Station, sonst Patient; Gefängnis: Wärter in der Verwaltung, Häftling sonst), leer = Gebäudeart.
+    /// Ruine: keine Schläfer drinnen (Dach fehlt), zerstört: halb so viele.</summary>
+    private static void Schlaefer(Ctx c)
+    {
+        var p = c.P;
+        if (p.State == PoiState.Ruine) return;
+        var r = new Rng(Rng.Mix((ulong)c.B.HouseId + 29, 0x51EE9));
+        foreach (var (rect, s, raum) in c.Raeume)
+        {
+            if (raum.Art is "Treppe" or "Turm" or "Schleuse") continue;
+            var a = c.L.Zelle(raum.I0, raum.J0); var e = c.L.Zelle(raum.I1, raum.J1);
+            int x0 = Math.Min(a.x, e.x), x1 = Math.Max(a.x, e.x), z0 = Math.Min(a.z, e.z), z1 = Math.Max(a.z, e.z);
+            int n = Math.Clamp(((x1 - x0 + 1) * (z1 - z0 + 1) + 11) / 12, 1, 4);
+            if (p.State == PoiState.Zerstoert) n = (n + 1) / 2;
+            string art = raum.Art switch
+            {
+                "OP" or "Behandlung" or "Station" => "arzt",
+                "Wache" or "Buero" or "Waffen" or "Umkleide" when c.Bau.ZombieArt == "haeftling" => "polizist",
+                _ => "",
+            };
+            var cells = new List<(int x, int z)>();
+            for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) if (FloorOk(c, x, z, s)) cells.Add((x, z));
+            for (int k = 0; k < n && cells.Count > 0; k++)
+            {
+                int idx = r.Int(0, cells.Count);
+                var q = cells[idx]; cells.RemoveAt(idx);
+                p.Sleepers.Add((new Vector3(q.x + 0.5f, c.Y(s), q.z + 0.5f), art));
+            }
+        }
     }
 
     /// <summary>Dichte von Müll und Streugut (Lord 8.12. 14:38, Zielbilder Z36/Z37): später aus WorldGen.DecayMap() (G-Kanal), bis dahin fester Wert je Zustand.</summary>

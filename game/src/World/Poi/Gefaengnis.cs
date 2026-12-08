@@ -60,7 +60,7 @@ public static class Gefaengnis
         var L = new Grossbau.Lage(p, bld.DoorSide);
         int W = L.W, D = L.D;
         var (form, links, S) = Grundform(bld);
-        var bau = new Grossbau.Bau { W = W, D = D, Form = form, EndTabelle = "waffenschrank", BueroTabelle = "polizei" };
+        var bau = new Grossbau.Bau { ZombieArt = "haeftling", W = W, D = D, Form = form, EndTabelle = "waffenschrank", BueroTabelle = "polizei" };
         bau.Wand = BMat.Beton;
         bau.Attika = BMat.Beton;
         bau.InnenWand = BMat.Beton;

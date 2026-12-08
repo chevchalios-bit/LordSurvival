@@ -87,6 +87,8 @@ public static partial class TestRunner
                                 if (!any) problems.Add($"{id}: Raum {raum.Art} G{s} nicht erreichbar");
                             }
                             if (!p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Fenster)) problems.Add($"{id}: keine Fenster");
+                            if (p.Sleepers.Count < info.Geschosse) problems.Add($"{id}: nur {p.Sleepers.Count} Schläferplätze");
+                            if (kind != BuildingKind.School && string.IsNullOrEmpty(b.ZombieArt)) problems.Add($"{id}: Zombie-Art fehlt");
                             var kanten = PoiBlocks.FreeSlabEdges(w, p);
                             if (kanten.Count > 0) problems.Add($"{id}: {kanten.Count} freie Betonkanten über Gelände ({kanten[0]})");
                             if (p.Leaves.Count == 0 || p.Leaves.Any(l => !l.open)) problems.Add($"{id}: Türblätter fehlen oder zu (fluchtartig verlassen = offen)");

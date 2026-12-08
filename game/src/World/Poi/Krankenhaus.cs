@@ -54,7 +54,7 @@ public static class Krankenhaus
         var L = new Grossbau.Lage(p, b.DoorSide);
         int W = L.W, D = L.D;
         var (form, links, S, F) = Grundform(b);
-        var bau = new Grossbau.Bau { W = W, D = D, Form = form, EndTabelle = "krankenhaus", BueroTabelle = "krankenhaus" };
+        var bau = new Grossbau.Bau { ZombieArt = "patient", W = W, D = D, Form = form, EndTabelle = "krankenhaus", BueroTabelle = "krankenhaus" };
         bool ziegel = r.Chance(0.35);                               // meist Putz/Beton, ältere Häuser Klinker
         bau.Wand = ziegel ? BMat.Ziegel : BMat.Putz;
         bau.Attika = ziegel ? BMat.Ziegel : BMat.Beton;

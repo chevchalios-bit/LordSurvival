@@ -46,7 +46,7 @@ public static class Militaer
         var L = new Grossbau.Lage(p, bld.DoorSide);
         int W = L.W, D = L.D;
         var (form, links, S) = Grundform(bld);
-        var bau = new Grossbau.Bau { W = W, D = D, Form = form, EndTabelle = "waffenschrank", BueroTabelle = "polizei", Zaun = true };
+        var bau = new Grossbau.Bau { ZombieArt = "soldat", W = W, D = D, Form = form, EndTabelle = "waffenschrank", BueroTabelle = "polizei", Zaun = true };
         bau.Wand = r.Chance(0.5) ? BMat.Ziegel : BMat.Putz;
         bau.Attika = BMat.Beton;
         int M(int i) => links ? i : W - i;
