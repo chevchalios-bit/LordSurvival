@@ -273,7 +273,7 @@ internal static class Musterhaus
 
         // Plattenweg vom Tor zur Verandatreppe
         for (float z = fz1 + 0.2f; z > D + 3.4f; z -= 0.75f)
-            Lit(gate + 0.5f + (z % 1.5f < 0.75f ? 0.06f : -0.06f), z, new Vector3(0.55f, 0.05f, 0.5f), "Trittplatte", Mat.Brick);
+            Lit(gate + 0.5f + (z % 1.5f < 0.75f ? 0.08f : -0.08f), z, new Vector3(0.6f, 0.06f, 0.48f), "Wegplatte", Mat.Concrete);   // Betonplatten wie ref_06
 
         // Einfahrt links: Kies, Mülltonnen an der Hauswand
         for (float z = fz1 + 0.4f; z > 1f; z -= 1.0f)
