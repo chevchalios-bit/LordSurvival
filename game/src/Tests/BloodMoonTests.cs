@@ -61,7 +61,8 @@ public static partial class TestRunner
 
         // Einstellung „Hordenzombies je Spieler“ (Lord 8.12.): Standard 150 lässt die Leiter unverändert; 8 begrenzt auf 8 je Spieler
         int keepEc = BloodMoon.EnemyCount;
-        bool defOk = keepEc == 150 && BloodMoon.MaxAlive(gl, 2) == Math.Min(BloodMoon.S.AliveMax, stage.Waves.Max(w => w.MaxAlive) * 2);
+        bool defOk = keepEc == 64 && BloodMoon.EnemyCountSteps[^1] == 150 && BloodMoon.MaxAlive(gl, 2) == Math.Min(BloodMoon.S.AliveMax, Math.Min(64, stage.Waves.Max(w => w.MaxAlive)) * 2)
+                     && BloodMoon.MaxAlive(200, 1) == 64;
         BloodMoon.EnemyCount = 8;
         var s8 = new BloodMoonState(); BloodMoon.Tick(s8, seed, 0, 0, 0, 0, 0, out _);
         BloodMoon.Tick(s8, seed, BloodMoon.NightOf(s8.NextDay).start + 0.5, 0, 25, 160, 4, out int sp8, 0.5f, 2);
@@ -130,7 +131,7 @@ public static partial class TestRunner
         if (!keptAwake) problems.Add("nah Jagender blieb an (Nachtrag I: ohne Ausnahme)");
         if (!offOk || visibleRegular != 0 || !endWakes || visibleAfter != visibleBefore) problems.Add($"Abschalten (unberührbar {offOk}, sichtbar nachts {visibleRegular}, Ende {endWakes}, sichtbar danach {visibleAfter}/{visibleBefore})");
         Check("Blutmond 10g: nur Hordenzombies (Gruppen je Stufe), Wellen mit Pause, gleichzeitig je Spieler, Koop-Gruppenstufe, reguläre ruhen", problems.Count == 0,
-            problems.Count == 0 ? string.Format(De, "Stufe {0} (2 Spieler): {1} Wellen {2}, gleichzeitig bis {3}/{4}; Koop 279; Einstellung Standard 150 = Leiter, 8 je Spieler → 16 bei 2 Spielern; {5} von 400 Ortszombies abgeschaltet (0 sichtbar, 0 bewegt, nicht treffbar, hören nichts), um 4 Uhr wieder alle 400 da, Laden erhält abgeschaltet/wach",
+            problems.Count == 0 ? string.Format(De, "Stufe {0} (2 Spieler): {1} Wellen {2}, gleichzeitig bis {3}/{4}; Koop 279; Einstellung Standard 64 (Stufe 200 → 64), 8 je Spieler → 16 bei 2 Spielern; {5} von 400 Ortszombies abgeschaltet (0 sichtbar, 0 bewegt, nicht treffbar, hören nichts), um 4 Uhr wieder alle 400 da, Laden erhält abgeschaltet/wach",
                 gl, stage.Waves.Length, string.Join("→", groupSeq), maxAlive, cap, rested) : string.Join("; ", problems));
     }
 
