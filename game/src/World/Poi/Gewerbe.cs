@@ -591,6 +591,8 @@ internal static class Gewerbe
     /// Glasscherben, vor Türen angewehtes Laub; Dichte nach Zustand (gut erhalten wenig, Ruine viel), Ruine zusätzlich Putz- und Ziegelbrocken.
     /// Fläche in Weltkoordinaten (x/z), Höhe vom Gelände. Laufweg vor Türen (1,2 m) bleibt frei, nur Kleinkram ohne Kollision.
     /// Später skaliert WorldGen.DecayMap() (G-Kanal) die Menge, sobald der Welt-Designer sie liefert.</summary>
+    static void LitterAdd(Bau g, Vector3 c, Vector3 s, string name, Mat m) => g.P.Litter.Add((c, s, name, m));   // ohne Kollision (Plan.Litter, #18 f366f48)
+
     public static void Litter(Bau g, Rect2 area, float perM2)
     {
         if (area.Size.X <= 0 || area.Size.Y <= 0) return;
@@ -621,7 +623,7 @@ internal static class Gewerbe
             if (yaw > 0.5f) sz = new Vector3(sz.Z, sz.Y, sz.X);
             string name = t switch { 0 or 1 => "Papier", 2 => "Tüte", 3 => "Flasche", 4 => "Dose", 5 => "Karton", 6 => "Laub", 7 => "Kleidung", _ => b.State == PoiState.Intakt ? "Papier" : "Brocken" };
             var m = t switch { 0 or 1 => Mat.Plaster, 2 => Mat.Carpet, 3 => Mat.Glass, 4 => Mat.Steel, 5 => Mat.Wood, 6 => Mat.Roof, 7 => Mat.Carpet, _ => b.State == PoiState.Intakt ? Mat.Plaster : (lr.Chance(0.5) ? Mat.Brick : Mat.Concrete) };
-            Prop(g, new Vector3(at.X, y + sz.Y / 2, at.Y), sz, name, m);
+            LitterAdd(g, new Vector3(at.X, y + sz.Y / 2, at.Y), sz, name, m);
         }
         // Glasscherben unter Schaufenstern (nicht gut erhalten), Laub vor Türen angeweht
         foreach (var o in b.Openings)
@@ -629,10 +631,10 @@ internal static class Gewerbe
             var at = o.Pos + o.Out * 0.7f;
             if (!area.HasPoint(at)) continue;
             float y = g.W != null ? MathF.Max(g.W.Height(at.X, at.Y), g.Yg - 0.12f) : g.Yg;
-            if (o.Door) { Prop(g, new Vector3(at.X + lr.Range(-0.5f, 0.5f), y + 0.01f, at.Y + lr.Range(-0.3f, 0.3f)), new Vector3(0.6f, 0.02f, 0.35f), "Laub", Mat.Roof); continue; }
+            if (o.Door) { LitterAdd(g, new Vector3(at.X + lr.Range(-0.5f, 0.5f), y + 0.01f, at.Y + lr.Range(-0.3f, 0.3f)), new Vector3(0.6f, 0.02f, 0.35f), "Laub", Mat.Roof); continue; }
             if (b.State == PoiState.Intakt) continue;
             for (int j = 0; j < 3; j++)
-                Prop(g, new Vector3(at.X + lr.Range(-0.5f, 0.5f), y + 0.006f, at.Y + lr.Range(-0.4f, 0.4f)), new Vector3(lr.Range(0.06f, 0.18f), 0.01f, lr.Range(0.05f, 0.14f)), "Scherben", Mat.Glass);
+                LitterAdd(g, new Vector3(at.X + lr.Range(-0.5f, 0.5f), y + 0.006f, at.Y + lr.Range(-0.4f, 0.4f)), new Vector3(lr.Range(0.06f, 0.18f), 0.01f, lr.Range(0.05f, 0.14f)), "Scherben", Mat.Glass);
         }
     }
 
@@ -674,6 +676,20 @@ internal static class Gewerbe
         p.KeepCrates.AddRange(Enumerable.Range(0, b.Crates.Count));
         PoiBlocks.ApplyState(b, p, r);
         PoiBlocks.Settle(p);
+        // keine Grundplatte (Nachtrag H, gemeinsame Prüfung FreeSlabEdges): Betonkanten auf Bodenhöhe, die mehr als 0,5 m über dem Gelände
+        // stehen (Vorplatz, Rampe, Parkplatz, Sockelrand am Hang), werden gemauerte Stützkante (PlinthMat) wie bei den Wohnhäusern
+        foreach (var k in p.Cells.Keys.Where(k => k.y == p.Yg - 1).OrderBy(k => k).ToList())
+        {
+            var c = p.Cells[k];
+            if (c.Part != PoiBlocks.Part.Fundament || c.Mat == PoiBlocks.PlinthMat || c.Mat == BMat.Holz) continue;
+            foreach (var (dx, dz) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+            {
+                if (p.Cells.ContainsKey((k.x + dx, k.y, k.z + dz))) continue;
+                if (k.x + dx > p.X0 && k.x + dx < p.X1 && k.z + dz > p.Z0 && k.z + dz < p.Z1) continue;
+                if (p.Yg - w.Height(k.x + 0.5f + dx * 0.6f, k.z + 0.5f + dz * 0.6f) <= 0.5f) continue;
+                c.Mat = PoiBlocks.PlinthMat; p.Cells[k] = c; break;
+            }
+        }
         for (int i = 0; i < p.Props.Count; i++)
         {
             var (c, sz, name, m) = p.Props[i];
@@ -720,7 +736,7 @@ internal static class Gewerbe
     /// <summary>Nur Test und Vorschau: Ersatzplätze für Arten, die der Generator noch nicht verteilt (Raststätte neben der Tankstelle einer
     /// Raststätten-Siedlung, Supermarkt auf dem Platz des größten Ladens einer Kleinstadt/Stadt). Die echte Verteilung liefern Welt-Designer
     /// und Stadtplaner; sobald es Gebäude der Art gibt, tut die Methode nichts. Zustände reihum (gut erhalten, zerstört, Ruine).</summary>
-    internal static void StandIns(WorldGen w, BuildingKind kind)
+    internal static void StandIns(WorldGen w, BuildingKind kind, PoiState? only = null)
     {
         if (kind is not (BuildingKind.RestStop or BuildingKind.Supermarket)) return;
         if (w.Settlements.Any(s => s.Buildings.Any(b => b.Kind == kind))) return;
@@ -755,7 +771,7 @@ internal static class Gewerbe
             s.Buildings.Add(b);
             int bi = s.Buildings.Count - 1;
             PoiBlocks.PlanKinds[kind](w, s, b, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)));
-            b.State = (k++ % 3) switch { 0 => PoiState.Intakt, 1 => PoiState.Zerstoert, _ => PoiState.Ruine };
+            b.State = only ?? (k++ % 3) switch { 0 => PoiState.Intakt, 1 => PoiState.Zerstoert, _ => PoiState.Ruine };
             b.Ruined = b.State == PoiState.Ruine;
             PoiBlocks.KindOpenings[kind](b, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
         }

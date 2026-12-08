@@ -126,6 +126,9 @@ public static partial class TestRunner
                     }
                     foreach (var cell in p.Cells.Values.Concat(p.Extra.Select(e => e.cell)))
                         if (!Craft.All.Any(rc => rc.Id == BaseBuilder.ItemOf(cell.Shape, cell.Mat))) { problems.Add($"{id}: {Blocks.All[(int)cell.Shape].Key}/{cell.Mat} ohne Rezept"); break; }
+                    // keine Grundplatte: Betonfläche mit freier Kante höchstens 0,55 m über dem Gelände (POI-Designer f366f48)
+                    var slabs = PoiBlocks.FreeSlabEdges(w, p);
+                    if (slabs.Count > 0) problems.Add($"{id}: Grundplatte {slabs.Count}× ({string.Join(" ", slabs.Take(2))})");
                     // nichts schwebt: jeder Gegenstand über 0,3 m hat einen Block unter oder neben sich (Regal, Tresen, Wand, Säule …)
                     foreach (var (pc, psz, pname, _) in p.Props)
                         if (!Gewerbe.Held(p, pc, psz)) { problems.Add($"{id}: {pname} schwebt bei {pc.X:0.0},{pc.Y - psz.Y / 2:0.0},{pc.Z:0.0}"); break; }
