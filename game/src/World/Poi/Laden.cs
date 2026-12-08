@@ -105,7 +105,7 @@ internal static class Laden
             _ => form == 1 && lr.Chance(0.5) ? BMat.Holz : lr.Chance(0.5) ? BMat.Ziegel : BMat.Putz,
         };
         g.Corner = g.Wall; g.Inner = BMat.Putz; g.Found = BMat.Beton;
-        g.Floor = art == Art.Dorfladen && g.Wall == BMat.Holz ? BMat.Holz : BMat.Beton;
+        g.Floor = art == Art.Dorfladen ? BMat.Holz : BMat.Beton;   // Dorfladen Dielen, Bäckerei/Apotheke Fliesen (Dress), Lager Beton
         g.Roof = form == 1 ? BMat.Holz : BMat.Beton;
         int halfSpan = (int)MathF.Ceiling((Math.Min(W, D) - 1) / 2f);
         g.Ceil = halfSpan <= BaseBuilder.Span(BMat.Holz) && form == 1 ? BMat.Holz : halfSpan <= BaseBuilder.Span(BMat.Beton) ? BMat.Beton : BMat.Stahlbeton;
@@ -121,9 +121,12 @@ internal static class Laden
         {
             case 0:
                 // Flachdach mit hochgezogener Schaufassade, Markise über Schaufenstern und Tür, Schild auf der Schaufassade
-                FlatRoof(g, F, 1);
+                // Scheinfassade (Kleinstadt-Laden): Front 2 Zellen über das Dach, Mitte 3, Gesims oben und Band unter dem Schild
+                FlatRoof(g, F, 2);
+                Cornice(g, F, g.Top + 2);
+                Cornice(g, F, g.Top + 0.15f, true);
                 Awning(g, F, schauLo, schauHi);
-                Sign(g, F, schauLo + 1, schauHi - 1, SignBoard(art), Mat.Plaster, g.Top + 1.0f);
+                Sign(g, F, schauLo + 1, schauHi - 1, SignBoard(art), Mat.Plaster, g.Top + 1.1f);
                 break;
             case 1:
                 // Satteldach (First über der langen Seite: Giebel zur Straße bei tiefen Läden), Schild über der Tür
@@ -132,7 +135,9 @@ internal static class Laden
                 break;
             default:
                 // Flachdach mit Attika, Vordach auf Stahlstützen über die ganze Front (2 Zellen), Schild auf dem Vordach
-                FlatRoof(g, F, 0);
+                // niedrige Scheinfassade mit Gesims, Vordach auf Stahlstützen über die ganze Front, Schild auf der Scheinfassade
+                FlatRoof(g, F, 1);
+                Cornice(g, F, g.Top + 1);
                 Canopy(g, F, lo, hi, 2);
                 Sign(g, F, schauLo, schauHi, SignBoard(art), Mat.Plaster, g.Top + 0.6f);
                 break;

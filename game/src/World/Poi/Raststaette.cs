@@ -192,13 +192,14 @@ internal static class Raststaette
                 cells.Add((x, z));
             }
         if (cells.Count == 0) return;
-        // Flickstellen und Risse im Belag (dunkler Asphalt-Baustoff fehlt noch: beim TA angefragt, Bild-QS R1 P2); Gras in Rissen über Deko-Anker (S8/Z34)
+        // Asphalt dunkelgrau (vorerst dunkelster vorhandener Baustoff Stahl als Belag, P2: Asphalt-Baustoff beim TA), Flicken und Risse; Gras in Rissen über Deko-Anker (S8/Z34)
         {
             var lr = Seeded(g.B, 0xA5F7);
             foreach (var (x, z) in cells)
             {
+                g.P.Litter.Add((new Vector3(x + 0.5f, g.Yg + 0.002f, z + 0.5f), new Vector3(1.0f, 0.004f, 1.0f), "Asphalt", Mat.Steel));
                 if (lr.Chance(0.06)) g.P.Litter.Add((new Vector3(x + 0.5f + lr.Range(-0.3f, 0.3f), g.Yg + 0.005f, z + 0.5f + lr.Range(-0.3f, 0.3f)), new Vector3(lr.Range(0.4f, 1.2f), 0.004f, lr.Range(0.3f, 0.9f)), "Flicken", Mat.Concrete));
-                if (lr.Chance(0.12)) g.P.Litter.Add((new Vector3(x + 0.5f, g.Yg + 0.005f, z + 0.5f), lr.Chance(0.5) ? new Vector3(lr.Range(0.6f, 1.0f), 0.004f, 0.03f) : new Vector3(0.03f, 0.004f, lr.Range(0.6f, 1.0f)), "Riss", Mat.Steel));
+                if (lr.Chance(0.12)) g.P.Litter.Add((new Vector3(x + 0.5f, g.Yg + 0.005f, z + 0.5f), lr.Chance(0.5) ? new Vector3(lr.Range(0.6f, 1.0f), 0.004f, 0.03f) : new Vector3(0.03f, 0.004f, lr.Range(0.6f, 1.0f)), "Riss", Mat.Carpet));
                 if (lr.Chance(g.Intakt ? 0.06 : 0.14)) g.P.Deko.Add((new Vector3(x + 0.5f, g.Yg, z + 0.5f), Vector2.Up, "gras_riss"));
             }
         }

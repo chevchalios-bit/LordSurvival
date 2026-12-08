@@ -271,6 +271,22 @@ internal static class Gewerbe
         }
     }
 
+    /// <summary>Gesims (Scheinfassade): vorspringende Leiste über die ganze Front an der Oberkante (y = Oberkante der obersten Zellreihe)
+    /// bzw. schmales Band (band = true). Deko-Teil an der Wand, hält an der Wand.</summary>
+    public static void Cornice(Bau g, int side, float y, bool band = false)
+    {
+        var o = OutV(side); bool ax = AlongX(side);
+        int lo = Lo(g, side), hi = Hi(g, side);
+        var c0 = WallCell(g, side, lo); var c1 = WallCell(g, side, hi);
+        var mid = (new Vector2(c0.x + 0.5f, c0.z + 0.5f) + new Vector2(c1.x + 0.5f, c1.z + 0.5f)) / 2;
+        float len = hi - lo + 1 + (band ? 0f : 0.3f);
+        float depth = band ? 0.12f : 0.3f, h = band ? 0.08f : 0.2f;
+        var at = mid + o * (0.5f + depth / 2);
+        var sz = ax ? new Vector3(len, h, depth) : new Vector3(depth, h, len);
+        g.P.Props.Add((new Vector3(at.X, y - h / 2, at.Y), sz, "Gesims", Mat.Facade));
+        if (!band) g.P.Props.Add((new Vector3(at.X, y - h - 0.06f, at.Y) - new Vector3(o.X, 0, o.Y) * 0.08f, ax ? new Vector3(len - 0.1f, 0.1f, depth - 0.12f) : new Vector3(depth - 0.12f, 0.1f, len - 0.1f), "Gesims", Mat.Facade));
+    }
+
     /// <summary>Markise bzw. Vordach über einer Fassade (Blech, steigt zur Wand, Unterkante am Rand ≥ 2,20 m wie Maßstab M-35), von u0 bis u1.</summary>
     public static void Awning(Bau g, int side, int u0, int u1, int depth = 1)
     {
@@ -691,6 +707,19 @@ internal static class Gewerbe
             }
         }
         Sleepers(b, p, r);
+        // Putzdecke (S16/POI-Designer R2) unter jeder noch vorhandenen Deckenzelle von Verkaufs- und Gasträumen, nach dem Zustand (Löcher bleiben offen)
+        if (b.Kind is BuildingKind.Shop or BuildingKind.RestStop)
+        {
+            int top = p.Yg + (int)MathF.Round(b.Height);
+            for (int x = p.X0 + 1; x < p.X1; x++)
+                for (int z = p.Z0 + 1; z < p.Z1; z++)
+                {
+                    if (!p.Cells.TryGetValue((x, top, z), out var dc) || dc.Part != PoiBlocks.Part.Decke) continue;
+                    int ri = b.RoomOf(new Vector2(x + 0.5f, z + 0.5f));
+                    if (ri < 0 || ri >= b.RoomKinds.Length || b.RoomKinds[ri] is not (RoomKind.Laden or RoomKind.Gastraum)) continue;
+                    p.Litter.Add((new Vector3(x + 0.5f, top - 0.012f, z + 0.5f), new Vector3(1.0f, 0.02f, 1.0f), "Putzdecke", Mat.Plaster));
+                }
+        }
         for (int i = 0; i < p.Props.Count; i++)
         {
             var (c, sz, name, m) = p.Props[i];
@@ -810,6 +839,15 @@ internal static class Gewerbe
                     g.P.Props.Add((new Vector3(at.X, ceil - hang - 0.1f, at.Y), kind is RoomKind.Halle or RoomKind.Werkstatt ? new Vector3(1.2f, 0.12f, 0.25f) : new Vector3(0.45f, 0.22f, 0.45f), "Lampe", Mat.Steel));
                     g.P.Props.Add((new Vector3(at.X, ceil - hang - 0.22f, at.Y), new Vector3(0.3f, 0.03f, 0.3f), "Lampe", Mat.Glass));
                 }
+            // Putzdecke in Verkaufs- und Gasträumen (statt nackter Platte), Beton im Lager eines Ladens mit Dielenboden
+            if (kind is RoomKind.Laden or RoomKind.Gastraum && b.Kind is BuildingKind.Shop or BuildingKind.RestStop)
+            {
+                var cr = b.RoomRect(k);
+                if (b.Kind == BuildingKind.Shop && g.Floor == BMat.Beton)
+                    g.P.Litter.Add((new Vector3(cr.GetCenter().X, g.Yg + 0.006f, cr.GetCenter().Y), new Vector3(cr.Size.X + 0.2f, 0.012f, cr.Size.Y + 0.2f), "Fliesen", Mat.Plaster));
+            }
+            if (kind == RoomKind.Lager && b.Kind == BuildingKind.Shop && g.Floor == BMat.Holz)
+                g.P.Litter.Add((new Vector3(rr.GetCenter().X, g.Yg + 0.006f, rr.GetCenter().Y), new Vector3(rr.Size.X + 0.7f, 0.012f, rr.Size.Y + 0.7f), "Estrich", Mat.Concrete));
             // Boden: Fliesen in Küche und WC (Raststätte: Lager = WC), sonst Läufer/Teppich in Verkaufs- und Gasträumen
             if (kind == RoomKind.Kueche || kind == RoomKind.Lager && b.Kind == BuildingKind.RestStop)
                 g.P.Litter.Add((new Vector3(rr.GetCenter().X, g.Yg + 0.006f, rr.GetCenter().Y), new Vector3(rr.Size.X + 0.6f, 0.012f, rr.Size.Y + 0.6f), "Fliesen", Mat.Plaster));
