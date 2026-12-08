@@ -274,6 +274,8 @@ public static class Grossbau
         public readonly List<(int i, int j)> Dachluken = new();
         /// <summary>Aufbauten auf dem Dach (Lüftung, Treppenhauskopf): lokale Zellen, Höhe in Zellen.</summary>
         public readonly List<(int i, int j, int h)> Aufbauten = new();
+        /// <summary>Innenwand am Flur, Treppenhaus und an Hallen (Liste S15: zweiter Wandbelag, Sichtmauerwerk im Flur).</summary>
+        public BMat FlurWand = BMat.Ziegel;
         public BMat Wand = BMat.Ziegel, InnenWand = BMat.Putz, Decke = BMat.Stahlbeton, Dach = BMat.Beton, Fund = BMat.Beton, Boden = BMat.Beton, Attika = BMat.Beton;
         /// <summary>Fensterraster je Geschoss (jede n-te Zelle), Versatz.</summary>
         public int FensterJe = 2, FensterVersatz = 1;
@@ -522,7 +524,7 @@ public static class Grossbau
                 {
                     bool outer = ex.Contains((x, z));
                     var op = c.Ops.TryGetValue((x, z, s), out var o) ? o : Op.KeinFenster;
-                    var m = op == Op.TorOben || (outer && UeberTor(c, x, z, s)) ? BMat.Stahlbeton : outer ? c.Bau.Wand : c.Bau.InnenWand;   // Torsturz und Wand darüber tragen bis 5 Zellen
+                    var m = op == Op.TorOben || (outer && UeberTor(c, x, z, s)) ? BMat.Stahlbeton : outer ? c.Bau.Wand : FlurSeite(c, x, z, s) ? c.Bau.FlurWand : c.Bau.InnenWand;   // Torsturz und Wand darüber tragen bis 5 Zellen
                     bool alongX = solid.Contains((x - 1, z)) || solid.Contains((x + 1, z)) || ex.Contains((x - 1, z)) || inn.Contains((x - 1, z)) || inn.Contains((x + 1, z)) || ex.Contains((x + 1, z));
                     int rotStraight = alongX ? 0 : 1;
                     if (op is Op.Fenster or Op.Schaufenster && outer)
@@ -1023,6 +1025,33 @@ public static class Grossbau
             int x0 = Math.Min(a.x, e.x), x1 = Math.Max(a.x, e.x), z0 = Math.Min(a.z, e.z), z1 = Math.Max(a.z, e.z);
             float fy = c.Y(s);
             bool Ok(int x, int z) => x >= x0 && x <= x1 && z >= z0 && z <= z1 && FloorOk(c, x, z, s) && !used.Contains((x, z, s));
+            // S16 Bodenbelag je Raumart (dünne Lage auf der Platte, je Zeilenlauf mit Boden), S17 Deckenlampe (zerstört/Ruine teils heruntergefallen)
+            var (belag, bm) = raum.Art switch
+            {
+                "Kueche" or "OP" or "Behandlung" or "Apotheke" or "Notaufnahme" or "Umkleide" or "Bad" or "Dusche" or "Labor" => ("Fliesen", Mat.Plaster),
+                "Buero" or "Archiv" or "Klasse" or "Aula" or "Lehrer" or "Turnhalle" or "Schlafen" or "Schlafsaal" or "Aufenthalt" or "Stube" => (r.Chance(0.5) ? "Dielen" : "Teppichboden", r.Chance(0.5) ? Mat.Wood : Mat.Carpet),
+                "Krankenzimmer" or "Station" => ("Linoleum", Mat.Carpet),
+                _ => (null, Mat.Wood),
+            };
+            if (belag != null && (p.State != PoiState.Ruine || r.Chance(0.5)))
+                for (int z = z0; z <= z1; z++)
+                    for (int x = x0; x <= x1; x++)
+                    {
+                        bool Boden(int xx) => xx <= x1 && p.Cells.TryGetValue((xx, (int)fy - 1, z), out var u) && (u.Shape == BShape.Block || u.Shape == BShape.Platte) && !c.Treppe.Contains((xx, (int)fy, z)) && !c.Luft.Contains((xx, z, s));
+                        if (!Boden(x)) continue;
+                        int xe = x; while (Boden(xe + 1)) xe++;
+                        p.Props.Add((new Vector3((x + xe + 1) / 2f, fy + 0.008f, z + 0.5f), new Vector3(xe - x + 1, 0.016f, 1f), belag, bm));
+                        x = xe;
+                    }
+            if (raum.Art is not ("Treppe" or "Halle"))
+            {
+                int lx = (x0 + x1) / 2, lz = (z0 + z1) / 2;
+                bool decke = p.Cells.ContainsKey((lx, (int)fy + 2, lz));
+                if (decke && (p.State == PoiState.Intakt || r.Chance(0.5)))
+                    p.Props.Add((new Vector3(lx + 0.5f, fy + 2.72f, lz + 0.5f), new Vector3(0.5f, 0.08f, 0.5f), "Lampe", Mat.Steel));
+                else if (p.State != PoiState.Intakt && FloorOk(c, lx, lz, s))
+                    p.Props.Add((new Vector3(lx + 0.5f, fy + 0.04f, lz + 0.5f), new Vector3(0.5f, 0.08f, 0.5f), "Lampe", Mat.Steel));
+            }
             // Wandzellen des Raums (Rand), mit Richtung zur Wand
             var rim = new List<(int x, int z, int bx, int bz)>();
             for (int x = x0; x <= x1; x++) { rim.Add((x, z0, 0, -1)); rim.Add((x, z1, 0, 1)); }
@@ -1452,6 +1481,13 @@ public static class Grossbau
     /// <summary>Türblätter (1 × 2 Zellen) in Türöffnungen, Doppeltüren zweiflügelig; gut erhalten stehen sie offen (fluchtartig verlassen), zerstört fehlt die Hälfte, Ruine keine.</summary>
     private static bool Flur(Ctx c, (int x, int z) k, int s)
         => c.Raeume.Any(q => q.s == s && q.raum.Art is "Flur" or "Treppe" or "Halle" && q.rect.HasPoint(new Vector2(k.x + 0.5f, k.z + 0.5f)));
+
+    private static bool FlurSeite(Ctx c, int x, int z, int s)
+    {
+        foreach (var (dx, dz) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+            if (c.Raeume.Any(q => q.s == s && q.raum.Art is "Flur" or "Treppe" or "Haftflur" or "Galerie" && q.rect.HasPoint(new Vector2(x + dx + 0.5f, z + dz + 0.5f)))) return true;
+        return false;
+    }
 
     private static void Tueren(Ctx c)
     {
