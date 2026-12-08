@@ -169,6 +169,8 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
 - [ ] (Lord 8.12. 07:05) Blöcke und Öffnungen nach 7 Days, MASSSTAB 3.2: jede Öffnung aus ganzen Blöcken – Tür 1 × 2, Doppeltür 2 × 2, Fenster 1 × 1 (Brüstung 1, Sturz 2), Luke 1 × 1, Garagentor Pkw 3 × 3, Werkstatt/Lkw 4 × 3 bis 5 × 3, Rolltor 3 × 3 bis 7 × 4. Kein Teilblock-Sturz, keine halbe Öffnung als Durchgang (to_4 nur Deko). Abweichung an Tür/Tor/Fenster = P1, weil im Spiel sichtbar.
 - Fehlt die Maßangabe oder die Figur: UNGEPRÜFT zurück. Abweichung außerhalb der Soll-Spanne: P1, wenn man sie im Spiel sieht (Tür, Sitz, Werkbank, Figur), sonst P2.
 
+- G-Wirkung (8.12., nach Makarov ohne Schaden): Jede Waffe und jedes Werkzeug braucht einen Wirkungstest über den echten Spielweg (Eingabe → Treffer → Hp sinkt → Kill bei genug Treffern; Fernkampf und Nahkampf). Gilt auch für neue Gegner, Fallen und Geschütze. Ohne diesen Test keine ENDFREIGABE; Trefferreaktion allein zählt nicht.
+
 ## H. Audio (Klang, Musik)
 - [ ] Lizenz: Paket, Verkäufer, Fab-Link und Lizenz in LIZENZEN.md. Keine KI-Stimmen ohne Rechte, keine Markennamen in Sprachaufnahmen.
 - [ ] Technische Tabelle je Datei (ffprobe plus ffmpeg ebur128): Abtastrate, Kanäle, Länge, integrierte Lautheit (LUFS), True Peak. Peak höchstens −1 dBTP, kein Clipping.
