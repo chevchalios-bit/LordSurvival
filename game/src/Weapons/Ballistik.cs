@@ -40,6 +40,8 @@ public static class Ballistik
     }
 
     /// <summary>Nachladen: wie viele Patronen aus dem Vorrat ins Magazin gehen.</summary>
+    /// <summary>Geladener Magazinstand aus einem Spielstand: nie unter 0 und nie über die Magazingröße (Master 13b, P2 Ober-QS 8.12.).</summary>
+    public static int SavedRounds(int gespeichert, int magazin) => Math.Clamp(gespeichert, 0, Math.Max(0, magazin));
     public static int ReloadCount(int imMagazin, int magazin, int vorrat) => Math.Max(0, Math.Min(magazin - imMagazin, vorrat));
 
     /// <summary>Kürzester Abstand zwischen zwei Schüssen (s) aus der Kadenz (Schuss/min).</summary>

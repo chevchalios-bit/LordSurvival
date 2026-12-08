@@ -154,8 +154,10 @@ public static class WaffenTest
         int h3 = sim.HitRay(o, dir, 2.5f, 0.05f, out _, a) == b ? sim.HitRay(o, dir, 1.5f, 0.05f, out _, a) : -2;
         int hSide = sim.HitRay(o, new Vector3(0.9f, 0, -1.5f).Normalized(), 2.5f, 0.05f, out _);
         int hUp = sim.HitRay(o + new Vector3(0, 2.5f, 0), dir, 2.5f, 0.05f, out _);
-        bool ok = h1 == a && d1 > 0.7f && d1 < 1.2f && h2 == b && h3 == -1 && hSide == side && hUp == -1 && far >= 0;
-        return (ok, $"erster {(h1 == a ? "vorderer" : h1.ToString())} bei {d1:0.00} m, mit skip {(h2 == b ? "zweiter" : h2.ToString())}, Reichweite 1,5 m ohne Treffer {h3 == -1}, seitlich {(hSide == side ? "getroffen" : hSide.ToString())}, über den Köpfen {(hUp == -1 ? "nichts" : hUp.ToString())}, Lod>0 übersprungen");
+        // 10g Nachtrag I: abgeschaltete Figur (Hordennacht) wird übersprungen, der Strahl trifft die nächste dahinter
+        sim.Rest[a] = 1; int hOff = sim.HitRay(o, dir, 2.5f, 0.05f, out _); sim.Rest[a] = 0;
+        bool ok = h1 == a && d1 > 0.7f && d1 < 1.2f && h2 == b && h3 == -1 && hSide == side && hUp == -1 && far >= 0 && hOff == b && sim.Off(a) == false;
+        return (ok, $"erster {(h1 == a ? "vorderer" : h1.ToString())} bei {d1:0.00} m, mit skip {(h2 == b ? "zweiter" : h2.ToString())}, Reichweite 1,5 m ohne Treffer {h3 == -1}, seitlich {(hSide == side ? "getroffen" : hSide.ToString())}, über den Köpfen {(hUp == -1 ? "nichts" : hUp.ToString())}, Lod>0 übersprungen, abgeschalteter vorderer übersprungen {(hOff == b ? "ja (zweiter getroffen)" : hOff.ToString())}");
     }
 
     private static (bool, string) IkTest()

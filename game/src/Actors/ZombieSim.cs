@@ -812,7 +812,7 @@ public sealed partial class ZombieSim
         var d2 = new Vector2(dir.X, dir.Z); float dl2 = d2.LengthSquared();
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] == ZState.Free || Lod[i] != 0 || i == skip) continue;
+            if (State[i] == ZState.Free || Lod[i] != 0 || Rest[i] == 1 || i == skip) continue;   // 10g: abgeschaltete Figuren sind nicht treffbar (wie HitCone)
             float sc = Scale[i] <= 0 ? 1f : Scale[i];
             float r = 0.3f * sc + pad;
             float px = X[i] - o.X, pz = Z[i] - o.Z;
