@@ -62,7 +62,13 @@ public sealed class BaseBuilder
     public static string ShapeName(BShape s) => Blocks.Names[(int)s];
     public static string MatName(BMat m) => m switch { BMat.Holz => "Holz", BMat.Blech => "Blech", BMat.Ziegel => "Ziegel", BMat.Putz => "Putzmauerwerk", BMat.Stahl => "Stahl", BMat.Stahlbeton => "Stahlbeton", _ => "Beton" };
     public static int Span(BMat m) => m switch { BMat.Holz => 3, BMat.Blech => 5, BMat.Ziegel => 2, BMat.Putz => 2, BMat.Stahl => 6, BMat.Stahlbeton => 5, _ => 4 };
-    public static float MaxHp(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 3f, BMat.Ziegel => 3.5f, BMat.Putz => 3.2f, BMat.Stahl => 8f, BMat.Stahlbeton => 7f, _ => 5f }) * (s == BShape.Block ? 300f : Blocks.Share[(int)s] >= 0.75f ? 300f : 200f) * (Blocks.Share[(int)s] <= 0.25f ? 0.6f : 1f);
+    /// <summary>Haltbarkeit (Trefferpunkte) je Baustoff, abgeleitet aus dem Vorbild (Lord 8.12.: materials.xml *_shapes): Holz 500 (Mwood_shapes),
+    /// Blech 1.000 (Mmetal_shapes), Ziegel 1.200 (Mbrick_shapes), Putz 500 (Mstone_shapes), Beton 5.000 (Mconcrete_shapes),
+    /// Stahlbeton 5.000 (MrConcrete_shapes), Stahl 10.000 (Msteel_shapes). Wie im Vorbild gilt der Wert für jede Form des Baustoffs.</summary>
+    public static float MatHp(BMat m) => m switch { BMat.Holz => 500f, BMat.Blech => 1000f, BMat.Ziegel => 1200f, BMat.Putz => 500f, BMat.Beton => 5000f, BMat.Stahlbeton => 5000f, BMat.Stahl => 10000f, _ => 500f };
+    public static float MaxHp(BShape s, BMat m) => MatHp(m);
+    /// <summary>Werte bis Spielstand-Format 3 (nur für die Umrechnung alter Stände).</summary>
+    public static float OldMaxHp(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 3f, BMat.Ziegel => 3.5f, BMat.Putz => 3.2f, BMat.Stahl => 8f, BMat.Stahlbeton => 7f, _ => 5f }) * ((int)s >= Blocks.Count ? 300f : s == BShape.Block ? 300f : Blocks.Share[(int)s] >= 0.75f ? 300f : 200f) * ((int)s < Blocks.Count && Blocks.Share[(int)s] <= 0.25f ? 0.6f : 1f);
     public static Mat PieceMat(BMat m) => m switch { BMat.Holz => Mat.Wood, BMat.Blech or BMat.Stahl => Mat.Steel, BMat.Ziegel => Mat.Brick, BMat.Putz => Mat.Plaster, _ => Mat.Concrete };
     public static string StationName(BMat m) => m switch { BMat.Holz or BMat.Ziegel => "Werkbank", BMat.Blech or BMat.Stahl => "Schmiede", _ => "Betonmischer" };
 
@@ -263,7 +269,17 @@ public sealed class BaseBuilder
 
     // ------------------------------------------------------------------ Öffnungsblöcke (M2-27h)
 
-    public static float DoorHp(DoorDef d, BMat m) => d.Motion == DoorMotion.Fest ? 60f : (m switch { BMat.Holz => 1f, BMat.Blech => 2.5f, BMat.Stahl => 6f, _ => 3f }) * 250f * MathF.Sqrt(d.W * d.H / 2f);
+    /// <summary>Haltbarkeit der Öffnungsblöcke nach Vorbild (blocks.xml, Lord 8.12.): Holztür/-doppeltür 1.000 (oldWoodDoor), Holzluke 750 (woodHatch),
+    /// Holz-Garagentor 3×3 2.000; Blech = Eisen: Tür/Doppeltür 5.000 (ironDoor), Luke 3.000 (ironHatch), Garagentor 10.000 (ironGarageDoor);
+    /// Stahl: Tür/Doppeltür 15.000 (vaultDoor01), Luke 21.000 (vaultHatch01), Garagentor 30.000 (steelGarageDoor3x3); Glas 1 (Mglass, bricht beim ersten Treffer).</summary>
+    public static float DoorHp(DoorDef d, BMat m) => d.Motion switch
+    {
+        DoorMotion.Fest => 1f,
+        DoorMotion.Luke => m switch { BMat.Blech => 3000f, BMat.Stahl => 21000f, _ => 750f },
+        DoorMotion.Sektionaltor => m switch { BMat.Blech => 10000f, BMat.Stahl => 30000f, _ => 2000f },
+        _ => m switch { BMat.Blech => 5000f, BMat.Stahl => 15000f, _ => 1000f },
+    };
+    public static float OldDoorHp(DoorDef d, BMat m) => d.Motion == DoorMotion.Fest ? 60f : (m switch { BMat.Holz => 1f, BMat.Blech => 2.5f, BMat.Stahl => 6f, _ => 3f }) * 250f * MathF.Sqrt(d.W * d.H / 2f);
     public static bool DoorMatOk(DoorDef d, BMat m) => d.Motion == DoorMotion.Fest ? m == BMat.Holz : m is BMat.Holz or BMat.Blech or BMat.Stahl;
 
     private int AddDoor(BuildRec r, int idx)
