@@ -52,3 +52,7 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 - P2-1: Trefferpunkte je Blatt getrennt; ToggleDoor/Speichern nimmt nur das erste Teil → Schaden am rechten Doppeltürblatt heilt beim Umschalten (Ausnutzung in der Hordennacht). Soll: gemeinsame Hp für alle Teile.
 - P2-2 Liste P: UpdateBuildTarget mit gewählter Tür rechnet je Bild ToList/Min/Max (Belegung je Bild im Baumodus).
 - P2-3: Mat.Glass fehlt in VfxCatalog.FromMat (fällt auf Stein), Harvest.ClassFor und Main-Materialname („Bauteil“).
+
+### 8.12. 07:55 Berlin – 0.42 Grundgerüst (2173349d, mit PR #31): Endfreigabe nach Auflage + Code-QS
+- QS_CHECK qs/M2-0.42-fehler/ vollständig (P, M, A). Suite 151/152, rot: BrickJointTest 7,2 % (Ziel <3 %).
+- Auflage: kein roter Test auf main, kein Abschalten. Test als Sperrklinke (rot >7,5 %), Ziel <3 % als OFFEN ausgeben, BOARD P1 bei Wiederaufnahme Zerstörungsoptik. Alte Rauchtestzeile Leiter aufräumen. L8 (144 FPS, ≥100 Zombies) bleibt Pflicht für G6.
