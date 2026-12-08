@@ -16,7 +16,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
 ## Offen (Stand 8.12. 10:00 Berlin)
-**main a35a50d5** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7, #40 cb8b6828, #42 3deb3d6b, #36 28409fb0).
+**main 67043e3b** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7, #40 cb8b6828, #42 3deb3d6b, #36 28409fb0, LP-11 7d4522a7).
 
 - PR #8 (bee9eb48) und #41 (e3b7bfb7) ENDFREI 8.12. 11:45, Reihenfolge #8 → #41; #36/35cb6836 danach.
 - PR #37 (63b1a7db) ENDFREI 8.12. 11:33; Auflage GameDesignTest R-Z1–R-Z3.
@@ -57,3 +57,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 12:08 Berlin: TA Zerstörung R6 Ziegel (TA-zerstoerung-045, f6e069b, Endoptik): GESPERRT. P1 Reihenbänder R5 erledigt (Fugenkarte). Neu P1 schwebendes Bruchstück (s3), P1 papierdünne Splitterdreiecke an Bruchkanten; P2 Ziegelmaßstab Bruchkörper Krone, Laibung größer, Hohlraum Überhang. Beton bleibt R5.
 - 8.12. 12:10 Berlin: R6-P1-1/P1-2 = Fracture-Geometrie → Spiel-Thread (nach Grundgerüst). P2-1/P2-2 TA nächste Endoptik-Runde.
 - 8.12. 12:12 Berlin: ENDFREIGABE LP-11 Sicherung ohne Ruckler genau 7d4522a7 (Code-QS 171/171, Leistung frei, Master-Abgleich 10d/10e/13b; konfliktfrei mit main). P3: Test Abbruch mitten im Schreiben. #42 27090f5b nicht nötig (3deb3d6b schon auf main).
+- 8.12. 12:15 Berlin: main 67043e3b = merge-tree(a35a50d5, 7d4522a7) OK. claude/sicherung-abbruch cd74d865 (SaveAbortTest, nur Test + 3 .uid) wartet Code-QS.
