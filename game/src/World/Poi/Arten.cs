@@ -16,5 +16,22 @@ public static partial class PoiBlocks
 
     static partial void RegisterKinds()
     {
+        // POI-Bauer 2 (Gewerbe, POI-Plan P3)
+        Kinds[BuildingKind.Shop] = Laden.Design;
+        PlanKinds[BuildingKind.Shop] = Laden.Plan;
+        KindOpenings[BuildingKind.Shop] = Laden.Openings;
+        Kinds[BuildingKind.Workshop] = Werkstatt.Design;
+        PlanKinds[BuildingKind.Workshop] = Werkstatt.Plan;
+        KindOpenings[BuildingKind.Workshop] = Werkstatt.Openings;
+        Kinds[BuildingKind.RestStop] = Raststaette.Design;
+        PlanKinds[BuildingKind.RestStop] = Raststaette.Plan;
+        KindOpenings[BuildingKind.RestStop] = Raststaette.Openings;
+        Kinds[BuildingKind.Supermarket] = Supermarkt.Design;
+        PlanKinds[BuildingKind.Supermarket] = Supermarkt.Plan;
+        KindOpenings[BuildingKind.Supermarket] = Supermarkt.Openings;
+        Variants[BuildingKind.Supermarket] = b => $"Supermarkt {Supermarkt.FormName(Supermarkt.FormOf(b))}";
+        Variants[BuildingKind.RestStop] = b => $"Raststätte {Raststaette.FormName(Raststaette.FormOf(b))}";
+        Variants[BuildingKind.Workshop] = b => $"Werkstatt {Werkstatt.FormName(Werkstatt.FormOf(b))}";
+        Variants[BuildingKind.Shop] = b => $"{Laden.ArtOf(b)} {Laden.FormName(Laden.FormOf(b))}";
     }
 }

@@ -12,7 +12,9 @@ public enum SettlementType { City, Town, Village, Hamlet, Farm, Hut, ForestHouse
 
 public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
 
-public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation }
+public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation,
+    /// <summary>Ab ls-gen-3.1 (Stadtplaner verteilt sie innerorts, Bau-Threads bauen sie aus Blöcken).</summary>
+    Supermarket, Police, School, Hospital }
 
 public sealed class Building
 {

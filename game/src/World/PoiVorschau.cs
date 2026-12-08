@@ -78,6 +78,7 @@ public partial class PoiVorschau : Node3D
         foreach (var sd in new[] { seed, "LORD-16", "E5", "F6", "G7", "H8", "K9" }.Distinct())
         {
             w = new WorldGen(new WorldConfig { Seed = sd, Generator = gen });
+            Gewerbe.StandIns(w, kind);   // POI-Bauer 2: Raststätte/Supermarkt auf Ersatzplatz, bis Welt/Stadtplaner sie verteilen
             var ww = w;
             pick = w.Settlements.OrderBy(s => s.Type == SettlementType.City ? 1 : 0).ThenBy(s => s.Id)
                 .SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))

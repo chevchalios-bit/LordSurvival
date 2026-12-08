@@ -91,6 +91,8 @@ public static partial class TestRunner
         Run(BlockLimitTest);
         Run(FractureMeshTest);
         Run(PoiBlocksTest);
+        Run(PoiGewerbeTest);
+
         Run(BrickBondTest);
         Run(RebarTest);
         Run(SplinterTest);
