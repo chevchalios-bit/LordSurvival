@@ -1107,13 +1107,13 @@ public static class Grossbau
         }
         Streugut(c, used);
         Tueren(c);
-        Umfeld(c);
+        UmfeldGross(c);
     }
 
     /// <summary>Gegen „steril“ (POI-Designer GEGEN_STERIL.md, Lord 8.12. 18:27, Vorbild 7 Days): vernagelte Erdgeschossfenster (S6), Sandsackwall und
     /// Barrikade am Haupteingang bei Polizei/Krankenhaus/Militär/Bunker, Paletten, Fässer und Holzstapel an den Wänden bis zur Mindestzahl S1
     /// (intakt 8, zerstört 12, Ruine 15), Gitterzaun mit Lücken an Seiten und Rückseite des Lots (S2), Krankenhaus: Liegen und Sauerstoffflaschen im Flur.</summary>
-    private static void Umfeld(Ctx c)
+    private static void UmfeldGross(Ctx c)
     {
         var p = c.P;
         var r = new Rng(Rng.Mix((ulong)c.B.HouseId + 31, 0x5A4D5));
@@ -1158,7 +1158,7 @@ public static class Grossbau
         {
             // Sandsackwall links und rechts vom Zugang, 3 m vor der Wand, 2–3 Lagen; der Weg zur Tür bleibt 2 m frei
             var n = new Vector2(ho.Item1, ho.Item2); var t = new Vector2(-ho.Item2, ho.Item1);
-            var basis = new Vector2(hd.Item1 + 0.5f, hd.Item2 + 0.5f) + n * 4.2f;
+            var basis = new Vector2(hd.Item1 + 0.5f, hd.Item2 + 0.5f) + n * 2.7f;
             foreach (int seite in new[] { -1, 1 })
             {
                 int lagen = p.State == PoiState.Intakt ? 3 : r.Int(1, 3);
@@ -1236,6 +1236,24 @@ public static class Grossbau
                     else p.Props.Add((new Vector3(at.X, y + 0.6f, at.Y), new Vector3(0.2f, 1.2f, 0.2f), "Sauerstoff", Mat.Steel));
                 }
             }
+
+        // S3 Plattenweg zur Straße (gemeinsamer Baustein des POI-Designers), S8 Bewuchs-Anker am Sockel jeder Fassade alle 6–9 m, Efeu an 30 % (zerstört 50 %)
+        if (c.W.Cfg.AtLeast("ls-gen-3.1"))
+        {
+            var u = new LordSurvival.World.Umfeld.Ctx(c.W, c.B, p);
+            LordSurvival.World.Umfeld.Path(u);
+        }
+        int abstand = 0;
+        foreach (var (x, z) in c.Aussen[0].OrderBy(k => k))
+        {
+            if (--abstand > 0 || Aus(x, z, 0) is not { } o || c.Ops.ContainsKey((x, z, 0)) && c.Ops[(x, z, 0)] is not (Op.Fenster or Op.KeinFenster)) continue;
+            var at = new Vector2(x + 0.5f + o.Item1 * 0.95f, z + 0.5f + o.Item2 * 0.95f);
+            if (!Platz(at)) continue;
+            p.Deko.Add((new Vector3(at.X, G(at), at.Y), new Vector2(o.Item1, o.Item2), "busch_sockel"));
+            if (r.Chance(p.State == PoiState.Intakt ? 0.3 : 0.5)) p.Deko.Add((new Vector3(at.X - o.Item1 * 0.4f, p.Yg, at.Y - o.Item2 * 0.4f), new Vector2(o.Item1, o.Item2), "efeu_wand"));
+            abstand = r.Int(6, 10);
+        }
+        if (p.State != PoiState.Intakt) p.Deko.Add((new Vector3(c.B.Center.X, c.Y(c.S), c.B.Center.Y), Vector2.Up, "moos_dach"));
 
         // S2: Gitterzaun 2 m an Seiten und Rückseite des Lots (nicht vorn), ein Drittel mit Lücken, zerstört/Ruine mehr Lücken
         if (c.Bau.Mauer == null && c.B.Lot.Size != Vector2.Zero && r.Chance(0.7))
