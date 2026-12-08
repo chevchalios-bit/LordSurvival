@@ -52,6 +52,8 @@ public static partial class TestRunner
         Run(SaveRotationAndRecovery);
         Run(FrameStatsMath);
         Run(SystemBudgetCsv);
+        Run(MessstreckeWege);
+        Run(MessstreckeFahrt);
         Run(ZombieCpuBenchmark);
         Run(HitReactionTest);
         Run(HitReactionMix);

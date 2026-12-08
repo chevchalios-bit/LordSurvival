@@ -45,14 +45,8 @@ public partial class Main
     /// <summary>Nach dem Weltaufbau: Weg bestimmen, Szene vorbereiten, an den Start setzen, Messung nach geladenem Gelände starten.</summary>
     private async void MessstreckeSetup()
     {
-        List<Vector2> weg; float tempo;
-        switch (_messSzene)
-        {
-            case "stadt": weg = OrtsWeg(_w.Settlements.First(s => s.Type == SettlementType.City), 900f); tempo = 6.5f; break;
-            case "wildnis": weg = WildnisWeg(); tempo = 4.5f; break;
-            default: weg = OrtsWeg(MessDorf(), 600f); tempo = _messSzene == "blutmond" ? 6.5f : 4.5f; break;
-        }
-        if (weg.Count < 2) { GD.PushError("Messstrecke: kein Weg gefunden"); GetTree().Quit(3); return; }
+        var weg = MessWeg(_w, _messSzene, out float tempo);
+        if (weg == null) { GD.PushError($"Messstrecke {_messSzene}: kein Weg gefunden (Weglänge unter {MinWegLaenge:0} m)"); GetTree().Quit(3); return; }
 
         if (_messSzene == "regen")
         {
@@ -93,7 +87,7 @@ public partial class Main
         // In allen Szenen unverwundbar: ein Tod (Todesbildschirm) würde Messung und Bilder verfälschen (Stadt-Kurzlauf 7.12.)
         _player.Surv.HealthMax = 1e9f; _player.Surv.Health = 1e9f;
 
-        _messFahrt = new MessFahrt { Name = "Messfahrt", Weg = weg, Tempo = tempo, Host = this };
+        _messFahrt = new MessFahrt { Name = "Messfahrt", Weg = weg, Tempo = tempo, Setzen = MessFahrtSetzen };
         AddChild(_messFahrt);
         _hud.Message($"Messstrecke {_messSzene}: Weg {weg.Count} Punkte, {WegLaenge(weg):0} m, Tempo {tempo:0.0} m/s. Messlauf startet nach dem Laden.", _now, 8);
         WaitStreamingThenMeasure("messlauf_" + _messSzene + (_messSzene == "blutmond" && _messZombies != 120 ? "_z" + _messZombies : ""), 0);
@@ -144,13 +138,29 @@ public partial class Main
         return max ? (env.Contains("gi", StringComparison.OrdinalIgnoreCase) ? " + Endgrafik-Last max+gi" : " + Endgrafik-Last max") : "";
     }
 
+    /// <summary>Kürzester zulässiger Messweg; darunter bricht der Lauf mit Fehler ab (sonst liefe Aufteilen/MessFahrt endlos).</summary>
+    internal const float MinWegLaenge = 1f;
+
+    /// <summary>Messweg und Tempo je Szene, rein aus der Welt (fester Seed → immer derselbe Weg). null, wenn kein brauchbarer Weg entsteht.</summary>
+    internal static List<Vector2> MessWeg(WorldGen w, string szene, out float tempo)
+    {
+        List<Vector2> weg;
+        switch (szene)
+        {
+            case "stadt": weg = OrtsWeg(w, w.Settlements.First(s => s.Type == SettlementType.City), 900f); tempo = 6.5f; break;
+            case "wildnis": weg = WildnisWeg(w); tempo = 4.5f; break;
+            default: weg = OrtsWeg(w, MessDorf(w), 600f); tempo = szene == "blutmond" ? 6.5f : 4.5f; break;
+        }
+        return weg != null && weg.Count >= 2 ? weg : null;
+    }
+
     /// <summary>Das Dorf mit den meisten Gebäuden (fester Seed → immer dasselbe).</summary>
-    private Settlement MessDorf() =>
+    private static Settlement MessDorf(WorldGen _w) =>
         _w.Settlements.Where(s => s.Type == SettlementType.Village).OrderByDescending(s => s.Buildings.Count).ThenBy(s => s.Id).FirstOrDefault()
         ?? _w.Settlements.Where(s => s.Type == SettlementType.Town).OrderBy(s => s.Id).First();
 
     /// <summary>Weg entlang der Ortsstraßen: Straßenstücke im Ort aneinandergereiht, hin und zurück, mindestens <paramref name="minLaenge"/> Meter.</summary>
-    private List<Vector2> OrtsWeg(Settlement s, float minLaenge)
+    private static List<Vector2> OrtsWeg(WorldGen _w, Settlement s, float minLaenge)
     {
         var teile = new List<List<Vector2>>();
         foreach (var road in _w.Roads)
@@ -175,7 +185,7 @@ public partial class Main
     }
 
     /// <summary>Wildnis: gerade Strecke von 400 m dort, wo der Abstand zu allen Orten am größten ist (Wald, Fernsicht).</summary>
-    private List<Vector2> WildnisWeg()
+    private static List<Vector2> WildnisWeg(WorldGen _w)
     {
         Vector2 best = Vector2.Zero; float bestD = -1;
         float size = _w.Cfg.Size * 0.5f;
@@ -191,20 +201,24 @@ public partial class Main
         return Aufteilen(weg, 0);
     }
 
-    private static float WegLaenge(List<Vector2> w) { float l = 0; for (int k = 1; k < w.Count; k++) l += w[k - 1].DistanceTo(w[k]); return l; }
+    internal static float WegLaenge(List<Vector2> w) { float l = 0; for (int k = 1; k < w.Count; k++) l += w[k - 1].DistanceTo(w[k]); return l; }
 
-    /// <summary>Punkte alle 2 m, dann hin und zurück anhängen, bis die Mindestlänge erreicht ist.</summary>
-    private static List<Vector2> Aufteilen(List<Vector2> w, float minLaenge)
+    /// <summary>Punkte alle 2 m, dann hin und zurück anhängen, bis die Mindestlänge erreicht ist. null bei Weglänge unter 1 m.</summary>
+    internal static List<Vector2> Aufteilen(List<Vector2> w, float minLaenge)
     {
+        if (w == null || w.Count < 2) return null;
+        float laenge = WegLaenge(w);
+        if (laenge < MinWegLaenge) return null;   // alle Punkte gleich (z. B. Radius 0): sonst Endlosschleife
         var o = new List<Vector2> { w[0] };
         for (int k = 1; k < w.Count; k++)
         {
             float d = w[k - 1].DistanceTo(w[k]);
-            int n = Math.Max(1, (int)(d / 2f));
+            int n = Math.Max(1, (int)MathF.Ceiling(d / 2f - 1e-4f));   // Abstand ≤ 2 m (Abrunden gab bis 4 m)
             for (int j = 1; j <= n; j++) o.Add(w[k - 1].Lerp(w[k], j / (float)n));
         }
         var hin = new List<Vector2>(o);
-        while (WegLaenge(o) < minLaenge) { hin.Reverse(); o.AddRange(hin.Skip(1)); }
+        float gesamt = laenge;   // einmal gerechnet, je Durchgang um eine Strecke erhöht
+        while (gesamt < minLaenge) { hin.Reverse(); o.AddRange(hin.Skip(1)); gesamt += laenge; }
         return o;
     }
 }
@@ -214,16 +228,20 @@ public partial class MessFahrt : Node
 {
     public List<Vector2> Weg;
     public float Tempo;
-    public Main Host;
+    /// <summary>Ziel je Bild (Position, Blickrichtung); im Spiel Main.MessFahrtSetzen. Einmal gesetzt, keine Belegung je Bild.</summary>
+    public Action<Vector2, Vector2> Setzen;
     private int _i;
+    private float _laenge = -1;
     private float _t;
     private int _richtung = 1;
 
     public override void _Process(double delta)
     {
         if (Weg == null || Weg.Count < 2) return;
+        if (_laenge < 0) _laenge = Main.WegLaenge(Weg);
+        if (_laenge < Main.MinWegLaenge) return;   // Weg ohne Länge: nicht bewegen statt Endlosschleife
         float rest = Tempo * (float)delta;
-        while (rest > 0)
+        for (int guard = 0; rest > 0 && guard < 4 * Weg.Count + 8; guard++)
         {
             int j = _i + _richtung;
             if (j < 0 || j >= Weg.Count) { _richtung = -_richtung; continue; }
@@ -235,6 +253,6 @@ public partial class MessFahrt : Node
         int n = Math.Clamp(_i + _richtung, 0, Weg.Count - 1);
         var a = Weg[_i]; var b = Weg[n];
         var dir = b - a; if (dir.LengthSquared() < 1e-6f) dir = new Vector2(0, 1);
-        Host.MessFahrtSetzen(a.Lerp(b, _t), dir.Normalized());
+        Setzen?.Invoke(a.Lerp(b, _t), dir.Normalized());
     }
 }
