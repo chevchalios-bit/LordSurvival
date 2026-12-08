@@ -27,4 +27,4 @@ Wetterzustände, Übergänge, Häufigkeiten je Biom, Wind, Niederschlag, Nebel, 
 Gebäude sitzen wie im Vorbild direkt im Gelände: Fundament/Sockel folgt dem Gelände bzw. das Gelände wird an das Gebäude angeglichen; keine sichtbare Grundplatte oder Betonplatte unter Häusern. Gilt für alle Gebäudearten. Prüfung gegen referenz/optik_7days (intern, nichts kopieren).
 
 ## I. Hordennacht: alle anderen Zombies abgeschaltet (Lord 8.12. 09:31; Kapitel 10g)
-„In den Hordennächten … alle anderen Zombies abschalten … man verteidigt seine Base und lootet nicht.“ Bestätigt D: In der Blutmondnacht sind nur Hordenzombies aktiv, alle übrigen sind abgeschaltet (kein Takt, nicht gezeichnet); nach der Nacht wieder wie zuvor.
+„In den Hordennächten … alle anderen Zombies abschalten … man verteidigt seine Base und lootet nicht.“ Bestätigt D: In der Blutmondnacht sind nur Hordenzombies aktiv, alle übrigen sind vollständig abgeschaltet (kein Takt, nicht gezeichnet, nicht treffbar, kein Wecken, keine Ausnahme); die Weckregel aus NACHTRAG_BLUTMOND_2 (Treffer/Nähe < 3 m) entfällt für die Nacht. Um 4 Uhr alle wieder an ihrem Platz.
