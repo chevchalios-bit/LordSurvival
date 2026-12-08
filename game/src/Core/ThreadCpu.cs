@@ -35,6 +35,9 @@ public static class ThreadCpu
         _zyklenJeMs = x >= 0 && ms > 0 ? (c1 - c0) / ms : 0;
     }
 
+    /// <summary>Eicht einmal beim Laden (Main._Ready), damit die 20 ms nie in ein Spielbild fallen (Code-QS P2, Regel R).</summary>
+    public static void Vorbereiten() => Ms();
+
     /// <summary>CPU-Zeit (Nutzer + Kern) des aktuellen Threads in ms; −1, wenn nicht verfügbar.</summary>
     public static double Ms()
     {

@@ -113,6 +113,8 @@ public partial class Main : Node3D
     public override void _Ready()
     {
         RegisterInput();
+        LordSurvival.Core.ThreadCpu.Vorbereiten(); // Eichen (Windows 20 ms) beim Laden, nicht im ersten Spielbild
+
         // VFX-Einhängepunkt 8: Blut passt sich dem getroffenen Bauteil-Material an (docs/VFX.md)
         LordSurvival.Vfx.VfxSystem.SurfaceResolver = r =>
         {
