@@ -199,6 +199,8 @@ public partial class Main
     private double _cpuPrev = -1;
     /// <summary>CPU-Zeit des Hauptfadens im vorigen Bild (ms), −1 = unbekannt. Spalte haupt_cpu.</summary>
     private float _hauptCpu = -1;
+    /// <summary>Erstes Messbild wird verworfen (Anlauf, LP-13 PC-Lauf O: immer 25–26 ms).</summary>
+    private bool _messAnlauf;
 
     private int RucklerFlags(int g0, int g1, int g2, double frameMs = 0)
     {
@@ -222,10 +224,19 @@ public partial class Main
         double cpu = ThreadCpu.Ms();
         _hauptCpu = cpu >= 0 && _cpuPrev >= 0 ? (float)(cpu - _cpuPrev) : -1f;
         _cpuPrev = cpu;
-        if (_hauptCpu >= 0 && frameMs > FrameStats.BudgetMs && _hauptCpu < 0.5 * frameMs) f |= RF_Wartet;
-        if (RenderingServer.ViewportGetMeasuredRenderTimeGpu(GetViewport().GetViewportRid()) > FrameStats.BudgetMs) f |= RF_Gpu;
+        // Unmögliche Werte (CPU-Zeit über Bildzeit, PC-Lauf O5: 187 ms in 48 ms) = Taktsprung/Kernwechsel → unbekannt
+        if (frameMs > 0 && _hauptCpu > frameMs * 1.1 + 1.0) _hauptCpu = -1f;
+        double gpu = RenderingServer.ViewportGetMeasuredRenderTimeGpu(GetViewport().GetViewportRid());
+        if (gpu > 1000.0) gpu = -1; // Zeitstempel-Ausreißer (PC-Lauf O4: 2596 ms)
+        if (gpu > FrameStats.BudgetMs) f |= RF_Gpu;
+        // „wartet“ nur bei echten Rucklern und nicht, wenn die GPU das Bild trägt (sonst normales Warten auf die GPU)
+        if (WartetMerkmal(frameMs, _hauptCpu, gpu)) f |= RF_Wartet;
         return f;
     }
+
+    /// <summary>LP-13: Bild über der Ruckler-Grenze, Hauptfaden rechnet weniger als die Hälfte, GPU erklärt es nicht.</summary>
+    internal static bool WartetMerkmal(double frameMs, double hauptCpu, double gpuMs)
+        => hauptCpu >= 0 && frameMs > FrameStats.RucklerMs && hauptCpu < 0.5 * frameMs && gpuMs < 0.5 * frameMs;
 
     internal static string RucklerText(int f)
     {

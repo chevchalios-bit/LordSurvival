@@ -2097,7 +2097,7 @@ public partial class Main : Node3D
         _frames.Add(delta * 1000.0);
         int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
         if (_measuring) _frameFlags = RucklerFlags(g0, g1, g2, delta * 1000.0);
-        if (_measuring && delta * 1000.0 > FrameStats.BudgetMs)
+        if (_measuring && !_messAnlauf && delta * 1000.0 > FrameStats.BudgetMs)
         {
             // Ursache des langsamen Bildes zuordnen (Zustand des vorherigen Bildes)
             // ohne neue Objekte, damit die Messung selbst keinen Müll für die Speicherbereinigung erzeugt
@@ -2118,6 +2118,8 @@ public partial class Main : Node3D
         _prevUploads = _terrain?.LastUploads ?? 0; _prevSpawned = 0; _prevSlow = false; _prevBlood = 0; _physSteps = 0;
         if (_measuring)
         {
+            // LP-13: Das erste Bild nach Messbeginn (25–26 ms, Szenenwechsel/Physik-Anlauf) zählt nicht in R
+            if (_messAnlauf) { _messAnlauf = false; _allocPrev = GC.GetTotalAllocatedBytes(false); SysTime.Reset(); goto MessRest; }
             _measure.Add(delta * 1000.0);
             _measureFlags.Add(_frameFlags);
             _measureHauptCpu.Add(_hauptCpu);
@@ -2130,6 +2132,7 @@ public partial class Main : Node3D
                 Performance.GetMonitor(Performance.Monitor.TimePhysicsProcess) * 1000.0, (alloc - _allocPrev) / 1024.0);
             _allocPrev = alloc;
             SysTime.Reset();
+            MessRest:
             _measureLeft -= delta;
             if (_measureLeft <= 0) FinishMeasure();
         }
@@ -2682,7 +2685,7 @@ public partial class Main : Node3D
     {
         if (_measuring) return;
         LordSurvival.Core.AllocProbe.Start();
-        _measuring = true; _measureLeft = seconds; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _measureFlags.Clear(); _measureHauptCpu.Clear(); _gcAtStart = GC.CollectionCount(0);
+        _measuring = true; _messAnlauf = true; _measureLeft = seconds; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _measureFlags.Clear(); _measureHauptCpu.Clear(); _gcAtStart = GC.CollectionCount(0);
         int cap = SystemBudget.FramesFor(seconds); _sysBudget.Clear(cap); _measure.EnsureCapacity(cap); _measureExtra.EnsureCapacity(cap); _measureFlags.EnsureCapacity(cap); _measureHauptCpu.EnsureCapacity(cap); RucklerFlags(GC.CollectionCount(0), GC.CollectionCount(1), GC.CollectionCount(2)); SysTime.Reset(); SysTime.On = true; _allocPrev = GC.GetTotalAllocatedBytes(false);
         RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
         _hud.Message($"Messlauf läuft {seconds / 60:0.#} min. Bitte normal weiterspielen oder die Szene beobachten.", _now, 5);
