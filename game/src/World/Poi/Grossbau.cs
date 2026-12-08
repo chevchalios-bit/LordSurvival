@@ -608,6 +608,48 @@ public static class Grossbau
             int y0 = c.Y(sTop + 1);
             for (int k = 0; k < h; k++) Put(p, q.x, y0 + k, q.z, k == h - 1 ? BShape.Halbblock : BShape.Block, k == h - 1 ? BMat.Blech : c.Bau.Attika, 0, PoiBlocks.Part.Dach);
         }
+        // Treppenhausköpfe (Ober-QS R1 P2 Gliederung): über jedem Treppenhaus, das unter dem Dach endet, ein Kopf 5 × 7 Zellen, 3 m hoch,
+        // mit Flachdach und Tür zur Dachfläche (Wände auf den Treppenhauswänden darunter)
+        foreach (var t in c.Bau.Treppen)
+        {
+            var dv = c.L.Richtung(t.Di, t.Dj); var de = c.L.Richtung(t.Ei, t.Ej);
+            var a0 = c.L.Zelle(t.I, t.J);
+            (int x, int z) At(int col, int v) => (a0.x + de.x * col + dv.x * v, a0.z + de.z * col + dv.z * v);
+            var mid = At(1, 2);
+            int sTop = Enumerable.Range(0, c.S).Where(s => c.Fp[s].Contains(mid)).DefaultIfEmpty(-1).Max();
+            if (sTop < 0 || sTop != t.S1) continue;
+            var dachS = c.Fp[sTop];
+            int yR = c.Y(sTop + 1);
+            var ring = new HashSet<(int, int)>();
+            var innen = new List<(int x, int z)>();
+            bool ok = true;
+            for (int col = -1; col <= 3; col++)
+                for (int v = -1; v <= 5; v++)
+                {
+                    var q = At(col, v);
+                    if (!dachS.Contains(q)) { ok = false; continue; }
+                    if (col is -1 or 3 || v is -1 or 5) ring.Add(q); else innen.Add(q);
+                }
+            if (!ok) continue;
+            // Tür auf der Seite, vor der Dachfläche liegt (nicht Außenwand)
+            (int x, int z)? tuer = null;
+            foreach (int v in new[] { 5, -1 })
+            {
+                var q = At(1, v); var vor = At(1, v == 5 ? 6 : -2);
+                if (dachS.Contains(vor) && !c.Aussen[sTop].Contains(vor) && !c.Aussen[sTop].Contains(q)) { tuer = q; break; }
+            }
+            foreach (var (x, z) in ring.OrderBy(k => k))
+            {
+                var (shape, rot) = WallShape(ring.Contains((x, z - 1)), ring.Contains((x + 1, z)), ring.Contains((x, z + 1)), ring.Contains((x - 1, z)));
+                for (int dy = 0; dy < 3; dy++)
+                {
+                    if (tuer == (x, z) && dy < 2) continue;
+                    Put(p, x, yR + dy, z, shape, BMat.Beton, rot, PoiBlocks.Part.Dach);   // Beton: steht auch auf der Dachplatte
+                }
+                Put(p, x, yR + 3, z, BShape.Halbblock, BMat.Blech, 0, PoiBlocks.Part.Dach);   // Blechabdeckung
+            }
+            foreach (var (x, z) in innen.OrderBy(k => k)) Put(p, x, yR + 2, z, BShape.Platte, BMat.Stahlbeton, SlabRot, PoiBlocks.Part.Dach);
+        }
         foreach (var (i, j) in c.Bau.Dachluken)
         {
             // Deckenluke (Öffnung 0,75 m, Platte oben bündig) mit Holzleiter darunter im obersten Geschoss
