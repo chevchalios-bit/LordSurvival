@@ -137,6 +137,20 @@ public static class Art
     /// mit albedo.jpg, normal_gl.jpg (OpenGL), orm.jpg (AO, Rauheit, Metall) und material.json (Quelle, Scanfläche).
     /// Fehlen die Texturen, gilt das alte Platzhaltermaterial.
     /// </summary>
+    /// <summary>
+    /// Efeu-Matte (Musterhaus 8.12.): Fläche in m vor einer Fassade, Blätter prozedural (shaders/efeu.gdshader), Alpha-Ausschnitt,
+    /// zweiseitig, Wind. Mittelpunkt der Fläche = Ursprung, liegt in der XY-Ebene, Vorderseite +Z. Ohne Schattenwurf billig;
+    /// mit Schatten (Standard an) wirft jedes Blatt seinen Umriss.
+    /// </summary>
+    public static MeshInstance3D Efeu(Vector2 groesseM, float dichte = 0.8f, bool schatten = true)
+    {
+        var mat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/efeu.gdshader") };
+        mat.SetShaderParameter("groesse", groesseM);
+        mat.SetShaderParameter("dichte", dichte);
+        var mesh = new QuadMesh { Size = groesseM, Material = mat };
+        return new MeshInstance3D { Mesh = mesh, Name = "Efeu", CastShadow = schatten ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = 120f };
+    }
+
     public static Material BlockMaterial(BMat m)
     {
         int i = (int)m;
@@ -155,10 +169,10 @@ public static class Art
 
     /// <summary>Scan je Blockmaterial: Ordner, Scanfläche in m (aus material.json), Muster (0 gewachsen, 1 gebaut), Farbe.</summary>
     public sealed record ScanDef(string Dir, float SizeM, int Pattern, bool MirrorU = true, bool MirrorV = false, int Shift = 0, float StepV = 0f,
-        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null, Vector2? Fiber = null, float Board = 0f, float InnerMetal = 0f, Vector2? Brick = null, float Rebar = 0f, float Joint = 0f, float Panels = 0f, float PanelTone = 0f, float Columns = 0f, float SizeV = 0f);
+        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null, Vector2? Fiber = null, float Board = 0f, float InnerMetal = 0f, Vector2? Brick = null, float Rebar = 0f, float Joint = 0f, float Panels = 0f, float PanelTone = 0f, float Columns = 0f, float SizeV = 0f, float Wallpaper = 0f, float Gloss = 1f);
 
     /// <summary>
-    /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton.
+    /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton, Tapete, Vertaefelung.
     /// Holz und Stahlbeton sind auf das 1-m-Blockraster gebaut (Asset-Thread): Kachel = Block, Fugen auf den Blockkanten.
     /// </summary>
     public static readonly ScanDef[] BlockDefs =
@@ -171,6 +185,10 @@ public static class Art
         new("putz", 2.0f, 0, Cell: 0.8f, Inner: new Color(0.42f, 0.29f, 0.22f)),
         new("stahl", 1.0f, 1, MirrorU: false, Shift: 2, Dirt: 0.2f, Tone: 0.04f, Tint: new Color(2.4f, 2.4f, 2.4f), Metal: 0.5f, Inner: new Color(0.60f, 0.61f, 0.62f), InnerMetal: 0.95f),
         new("stahlbeton", 2.0f, 1, MirrorU: false, Dirt: 0.4f, Tone: 0.04f, Panels: 2f, PanelTone: 0.07f, Inner: new Color(0.36f, 0.36f, 0.35f), Rebar: 0.2f),
+        // Innenwände (Musterhaus 8.12.): Tapete auf Putz (Muster im Shader, je Raum gewählt, verblasst, Flecken, abgelöste Bahnen),
+        // Vertäfelung aus dem Naturholz-Scan mit schmalen senkrechten Brettern, dunkel lasiert und matt glänzend
+        new("putz", 2.0f, 0, Cell: 0.8f, Dirt: 0f, Stains: 0.05f, Inner: new Color(0.42f, 0.29f, 0.22f), Wallpaper: 1f),
+        new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0f, Tone: 0.05f, Stains: 0.06f, Tint: new Color(0.62f, 0.44f, 0.30f), Gloss: 0.6f, Inner: new Color(0.55f, 0.45f, 0.33f), Fiber: new Vector2(1.6f, 0.12f), Board: -0.1f),
     };
     private static readonly Material[] _blockMats = new Material[Enum.GetValues<BMat>().Length];
 
@@ -199,6 +217,8 @@ public static class Art
         if (d.Fiber is Vector2 fb) m.SetShaderParameter("schaden_faser", fb);
         if (d.Board != 0f) m.SetShaderParameter("schaden_brett", d.Board);
         m.SetShaderParameter("spalten_je_kachel", d.Columns);
+        m.SetShaderParameter("tapete", d.Wallpaper);
+        m.SetShaderParameter("glanz", d.Gloss);
         if (d.InnerMetal > 0f) m.SetShaderParameter("schaden_metall", d.InnerMetal);
         if (d.Brick is Vector2 br)
         {

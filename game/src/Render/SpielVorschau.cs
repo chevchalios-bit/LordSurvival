@@ -142,6 +142,15 @@ public partial class SpielVorschau : Node3D
             }
 
         // Blockwand aus echten Spielblöcken (--bloecke ziegel [--wand 4x3] [--stufe 0..4]): gleiches Netz, gleicher Shader wie im Spiel
+        // --efeu x,y,z: Efeu-Matte 2 × 3 m (Art.Efeu) vor einer Wand, Vorderseite +Z
+        if (_a.TryGetValue("efeu", out var ef))
+            foreach (var e in ef)
+            {
+                var c = e.Split(',');
+                var ivy = Art.Efeu(new Vector2(2f, 3f));
+                ivy.Position = new Vector3(float.Parse(c[0], System.Globalization.CultureInfo.InvariantCulture), float.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture), float.Parse(c[2], System.Globalization.CultureInfo.InvariantCulture));
+                AddChild(ivy);
+            }
         if (_a.TryGetValue("bloecke", out var bl))
             foreach (var mname in bl)
             {
