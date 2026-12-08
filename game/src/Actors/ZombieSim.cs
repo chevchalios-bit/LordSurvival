@@ -50,6 +50,12 @@ public sealed partial class ZombieSim
     /// <summary>Ruhemodus in der Blutmondnacht (10g): 0 = normal, 1 = ruht (kein Takt), 2 = in dieser Nacht wach (wird nicht wieder stillgelegt).</summary>
     public readonly byte[] Rest = new byte[Capacity];
     public int Resting;             // ruhende Figuren im letzten Takt (Messung)
+    /// <summary>Vereinfachte KI für Hordenzombies (Lord 8.12.): ab BloodThinkNear m denken sie nur jeden zweiten Takt
+    /// (Wahrnehmung, Häuser, Brücken, Wasser, Hindernisse); dazwischen laufen sie zum gemerkten Ziel weiter.</summary>
+    public bool BloodSimple = true;
+    public const float BloodThinkNear = 12f;
+    public int BloodFastSteps;      // vereinfachte Takte seit Start (Messung)
+    private readonly float[] _gx = new float[Capacity], _gz = new float[Capacity], _gs = new float[Capacity];
     /// <summary>Ruhende wachen auf, wenn der Spieler so nah kommt (m) oder sie getroffen werden.</summary>
     public const float RestWakeDist = 3f;
     public readonly byte[] QuestMark = new byte[Capacity];   // 1 = gehört zum aktiven Auftrag   // -1 = an der Oberfläche
@@ -114,7 +120,7 @@ public sealed partial class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; _gs[i] = -1; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
         PX[i] = X[i]; PY[i] = Y[i]; PZ[i] = Z[i];
         ResetReact(i);
         Active++;
@@ -258,12 +264,19 @@ public sealed partial class ZombieSim
         if (BunkerId[i] >= 0) { BunkerStep(i, dt, lod, p, dist, rnd); return; }
 
         // Blutmond: kennt immer die Position des Spielers
-        if (BloodMark[i] != 0 && p.Valid && Sleep[i] == 0)
+        bool blood = BloodMark[i] != 0 && p.Valid && Sleep[i] == 0;
+        if (blood)
         {
             State[i] = ZState.Chase; TX[i] = p.Pos.X; TZ[i] = p.Pos.Z; Timer[i] = MathF.Max(Timer[i], 6f);
+            // vereinfachte KI: jeden zweiten Takt nur zum gemerkten Ziel weiterlaufen
+            if (BloodSimple && lod == 0 && dist > BloodThinkNear && House[i] < 0 && _stairT[i] < 0 && _gs[i] >= 0 && ((_tick + i) & 1) != 0)
+            {
+                BloodFast(i, dt);
+                return;
+            }
         }
-        // Wahrnehmung: Geräusch, Sicht, letzte bekannte Position (Kapitel 10)
-        if (p.Valid && lod < 2 && MathF.Abs(p.Pos.Y - Y[i]) < 12f)
+        // Wahrnehmung: Geräusch, Sicht, letzte bekannte Position (Kapitel 10); Hordenzombies brauchen sie nicht
+        if (!blood && p.Valid && lod < 2 && MathF.Abs(p.Pos.Y - Y[i]) < 12f)
         {
             bool same = p.House == House[i];
             if (Sleep[i] != 0)
@@ -405,6 +418,7 @@ public sealed partial class ZombieSim
             if (wd > 0.3f) speed *= MathF.Max(0.3f, 1f - (wd - 0.3f) * 0.6f);
         }
         if (speed > 0 && House[i] >= 0) RoomGoal(_w.Houses[House[i]], i, ref gx, ref gz);
+        _gx[i] = gx; _gz[i] = gz; _gs[i] = speed;
         if (speed > 0)
         {
             float dx = gx - X[i], dz = gz - Z[i];
@@ -708,6 +722,27 @@ public sealed partial class ZombieSim
 
     private const float HashCell = 2f;
     private static long HKey(int x, int z) => ((long)x << 32) ^ (uint)z;
+
+    /// <summary>Vereinfachter Takt eines Hordenzombies: zum gemerkten Ziel laufen, Abstand halten, Boden folgen.</summary>
+    private void BloodFast(int i, float dt)
+    {
+        BloodFastSteps++;
+        float spd = _gs[i];
+        if ((Maimed[i] & MaimCrawl) != 0) spd = MathF.Min(spd, CrawlSpeed);
+        if (React[i] == ReactKind.Flinch) spd *= 0.45f;
+        float dx = _gx[i] - X[i], dz = _gz[i] - Z[i], d = MathF.Sqrt(dx * dx + dz * dz);
+        if (spd > 0 && d > 0.05f)
+        {
+            float step = MathF.Min(d, spd * dt);
+            X[i] += dx / d * step; Z[i] += dz / d * step;
+            Heading[i] = LerpAngle(Heading[i], MathF.Atan2(dx, dz), MathF.Min(1f, dt * 6f));
+            Moving[i] = spd;
+        }
+        else Moving[i] = 0;
+        Separate(i);
+        Y[i] = GroundY(i, Y[i]);
+        Anim[i] += dt * (0.5f + Moving[i] * 2.4f);
+    }
 
     private void BuildHash(Vector3 center)
     {
