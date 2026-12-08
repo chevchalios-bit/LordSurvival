@@ -397,12 +397,19 @@ public static partial class PoiBlocks
         // Podest (eine Zelle, gemauert, Oberkante Fußboden), dann Lauf seitlich entlang der Fassade zur tieferen Seite
         Put(p, fx, p.Yg - 1, fz, BShape.Block, under, 0, Part.Fundament);
         Column(w, p, fx, p.Yg - 1, fz, under, 16);
+        // Seite wählen, auf der der Lauf am frühesten im Gelände ankommt (Steilkante: nie zur Abbruchseite, sonst endet er in der Luft)
+        int Reach((int x, int z) s0, (int x, int z) q)
+        {
+            for (int k = 0; k < 40; k++)
+                if (p.Yg - 0.5f * k - Ground(s0.x + q.x * k, s0.z + q.z * k) < 0.09f) return k;
+            return 99;
+        }
         var sides = new[] { (o.z, -o.x), (-o.z, o.x) }
             .Where(q => !p.Cells.ContainsKey((fx + q.Item1, p.Yg - 1, fz + q.Item2)))
-            .OrderBy(q => Ground(fx + q.Item1 * 3, fz + q.Item2 * 3)).ToList();
+            .OrderBy(q => Reach((fx + q.Item1, fz + q.Item2), q)).ToList();
         if (sides.Count == 0) return;
         var qd = sides[0];
-        Run(w, p, (fx + qd.Item1, fz + qd.Item2), qd, m, under, 0, 12);
+        Run(w, p, (fx + qd.Item1, fz + qd.Item2), qd, m, under, 0, 40);
     }
 
     /// <summary>Treppenlauf ab Zelle s in Richtung o (steigt zurück zu s − o), je Zelle 0,5 m, bis die Stufe im Gelände ankommt; Unterbau bis ins Gelände.</summary>
@@ -419,7 +426,7 @@ public static partial class PoiBlocks
             int y = p.Yg - 1 - k / 2;
             if (p.Cells.ContainsKey((x, y, z))) break;
             Put(p, x, y, z, k % 2 == 0 ? StepHigh : StepLow, m, rot, Part.Fundament);
-            Column(w, p, x, y, z, under, 16);
+            Column(w, p, x, y, z, under, 40);
         }
     }
 

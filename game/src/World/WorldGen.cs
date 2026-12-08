@@ -829,9 +829,13 @@ public sealed partial class WorldGen
                 }
             // Zufahrt vor dem Garagentor bündig mit dem Garagenboden (Ober-QS R4c: Betonkante höchstens Bordsteinhöhe 0,20 m)
             if (blocky && b.GarageSide >= 0 && b.GarageRect.Size != Vector2.Zero) PadApron(b);
-            // Nachtrag R (Lord 8.12. 20:26): vor jeder Tür Gelände anschütten, damit die Treppe auf dem Boden ankommt
-            if (blocky) foreach (var o in b.Openings.Where(o => o.Door)) PadDoor(b, o);
         }
+        // Nachtrag R (Lord 8.12. 20:26): vor jeder Tür Gelände anschütten, damit die Treppe auf dem Boden ankommt.
+        // Eigener Durchgang NACH allen Abträgen: sonst senkt der Abtrag eines später geebneten Nachbarhauses die Anschüttung wieder ab
+        // (4 Häuser an Steilkanten mit Treppen über dem Boden). Fremde Grundrisse bleiben unberührt.
+        foreach (var b in Houses)
+            if (PoiBlocks.Handles(this, b.Kind))
+                foreach (var o in b.Openings.Where(o => o.Door)) PadDoor(b, o);
     }
 
     private void PadDoor(Building b, Opening o)
@@ -846,6 +850,8 @@ public sealed partial class WorldGen
         var ap = new Rect2(MathF.Min(a0.X, a1.X), MathF.Min(a0.Y, a1.Y), MathF.Abs(a1.X - a0.X), MathF.Abs(a1.Y - a0.Y));
         float pad = b.BaseY - 0.5f;
         const float mg = 10f;
+        var near = ap.Grow(mg + 2f);
+        var others = Houses.Where(h => h != b && h.Plot.Intersects(near)).Select(h => h.Plot.Grow(Cell)).ToList();
         int i0 = Math.Max(0, (int)MathF.Floor((ap.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((ap.End.X + mg + Half) / Cell));
         int j0 = Math.Max(0, (int)MathF.Floor((ap.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((ap.End.Y + mg + Half) / Cell));
         for (int j = j0; j <= j1; j++)
@@ -853,6 +859,7 @@ public sealed partial class WorldGen
             {
                 float x = -Half + i * Cell, z = -Half + j * Cell;
                 if (plot.HasPoint(new Vector2(x, z))) continue;
+                if (others.Any(r => r.HasPoint(new Vector2(x, z)))) continue;   // nie in fremde Häuser schütten
                 float dx = MathF.Max(0, MathF.Max(ap.Position.X - x, x - ap.End.X)), dz = MathF.Max(0, MathF.Max(ap.Position.Y - z, z - ap.End.Y));
                 float d = MathF.Sqrt(dx * dx + dz * dz);
                 float run = d * 0.5f;
