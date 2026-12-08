@@ -33,6 +33,10 @@ public sealed class Building
     public int Porch, AnnexSide = -1;
     /// <summary>Garage an einem Giebelende (Seite wie DoorSide, −1 = keine; Lord 7.12.: an manchen Häusern). Stadtplaner setzt sie ab ls-gen-3.1 je Grundstück.</summary>
     public int GarageSide = -1;
+    /// <summary>Hof als Gruppe (ab ls-gen-3.1, Poi/Hof.cs): Hof-Lot aller Gebäude des Hofs und Seite der Zufahrt mit dem Hoftor
+    /// (Seite wie DoorSide, −1 = kein Hof). Zaun, Tor und Stützmauern baut der Plan des Bauernhauses.</summary>
+    public Rect2 Yard;
+    public int YardGate = -1;
     /// <summary>Garagenfläche (ls-gen-3.0, PoiBlocks.Garage): 6 m entlang der Seitenwand GarageSide ab der Hausfront (Türseite;
     /// liegt die Tür gegenüber, ab der Ecke mit kleinerer Koordinate), 4 m nach außen. Leer ohne Garage.</summary>
     public Rect2 GarageRect
@@ -248,7 +252,7 @@ public sealed partial class WorldGen
         foreach (var b in Houses)
         {
             var bunkerHere = Bunkers.FirstOrDefault(bk => bk.Settlement >= 0 && bk.Building >= 0 && Settlements[bk.Settlement].Buildings[bk.Building] == b);
-            if (!withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.RestStop)
+            if (!withBunker.Contains(b) && !PoiBlocks.OwnOpenings(this, b.Kind) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.RestStop)
             {
                 PlanPartitions(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x1A7E)));
                 if (PoiBlocks.Handles(this, b.Kind)) SnapPartitions(b);
@@ -553,7 +557,8 @@ public sealed partial class WorldGen
                 var b = s.Buildings[bi];
                 int box = Obstacles.Add(b.Footprint, b.BaseY - 2f, b.BaseY + b.Height + 0.4f);
                 if (b.Kind == BuildingKind.CityBlock) continue;
-                if (PoiBlocks.Handles(this, b.Kind)) PlanOpeningsGrid(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
+                if (PoiBlocks.OwnOpenings(this, b.Kind)) PoiBlocks.KindOpenings[b.Kind](b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
+                else if (PoiBlocks.Handles(this, b.Kind)) PlanOpeningsGrid(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
                 else PlanOpenings(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
                 if (!b.Enterable) continue;
                 b.HouseId = Houses.Count; Houses.Add(b);
@@ -1029,6 +1034,7 @@ public sealed partial class WorldGen
                 ScatterHouses(s, r, 1, 0, 6, new[] { BuildingKind.Farmhouse });
                 ScatterHouses(s, r, 1, 10, s.Radius * 0.8f, new[] { BuildingKind.Barn });
                 ScatterHouses(s, r, r.Int(1, 3), 8, s.Radius * 0.9f, new[] { BuildingKind.Shed });
+                if (Cfg.AtLeast("ls-gen-3.1")) LayoutFarm(s);   // Hof als Gruppe im Hof-Lot (Poi/Hof.cs); gemeinsamer Zufallsstrom wie bisher verbraucht
                 break;
             case SettlementType.Hut:
                 ScatterHouses(s, r, 1, 0, 3, new[] { BuildingKind.Hut });

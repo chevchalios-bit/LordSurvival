@@ -38,7 +38,9 @@ public sealed partial class WorldGen
                 if (b.Kind == BuildingKind.GasStation) ShapeGasStation(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x6A55)));
                 SnapToGrid(b);
                 if (!PoiBlocks.Handles(this, b.Kind)) continue;
-                Articulate(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)));
+                PoiBlocks.KindPlan plan = null;
+                if (!PoiBlocks.Handles(b.Kind) && PoiBlocks.PlanKinds.TryGetValue(b.Kind, out plan)) plan(this, s, b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)));
+                else Articulate(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)));
                 b.State = RollState(s, b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x5747E)));
                 b.Ruined = b.State == PoiState.Ruine;
                 if (b.Kind is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation) b.Height = PoiBlocks.StoreyCells;   // erste Version: ein Geschoss

@@ -26,6 +26,16 @@ public static partial class PoiBlocks
     public delegate void KindDesign(WorldGen w, Building b, Plan p, Rng r);
     /// <summary>Angemeldete Arten (Poi/Arten.cs). Leer = Verhalten wie ls-gen-3.0.</summary>
     public static readonly Dictionary<BuildingKind, KindDesign> Kinds = new();
+    /// <summary>Planung je angemeldeter Art im Generator (PlanBlockPois, nach SnapToGrid) statt Articulate und Geschosshöhe:
+    /// setzt Height, Veranda, Anbau … Ohne Eintrag gilt Articulate wie beim Wohnhaus.</summary>
+    public delegate void KindPlan(WorldGen w, Settlement s, Building b, Rng r);
+    public static readonly Dictionary<BuildingKind, KindPlan> PlanKinds = new();
+    /// <summary>Öffnungen und Raumteilung je angemeldeter Art statt PlanOpeningsGrid und PlanPartitions: Openings (erste Tür = Türblatt 1 × 2,
+    /// Tore als weitere Türen), Cuts/InnerDoor. Ohne Eintrag gelten PlanOpeningsGrid und PlanPartitions.</summary>
+    public delegate void KindOpener(Building b, Rng r);
+    public static readonly Dictionary<BuildingKind, KindOpener> KindOpenings = new();
+    /// <summary>Eigene Öffnungen und Räume für diese Art (nur ab ls-gen-3.1).</summary>
+    public static bool OwnOpenings(WorldGen w, BuildingKind k) => Handles(w, k) && !Handles(k) && KindOpenings.ContainsKey(k);
     static PoiBlocks() { RegisterKinds(); }
     static partial void RegisterKinds();
 
