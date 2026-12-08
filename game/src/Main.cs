@@ -2330,7 +2330,7 @@ public partial class Main : Node3D
     {
         int alive = 0;
         // 10g: reguläre Zombies ruhen in der Blutmondnacht (auch später erzeugte, z. B. Bunker); wer schon nah jagt, bleibt wach
-        if (_bm.ActiveDay >= 0 && BloodMoon.S.RestRegulars) _sim.RestRegulars(p.X, p.Z, BloodMoon.S.RestKeepDistance);
+        if (_bm.ActiveDay >= 0 && BloodMoon.S.RestRegulars) _sim.RestRegulars();
         for (int i = 0; i < ZombieSim.Capacity; i++)
         {
             if (_sim.State[i] == ZState.Free || _sim.BloodMark[i] == 0) continue;
@@ -2342,7 +2342,7 @@ public partial class Main : Node3D
         switch (ev)
         {
             case BloodMoon.Event.Warn: _hud.Message("Der Mond geht heute blutrot auf. Ab 22 Uhr kommen sie von allen Seiten. Verschanze dich!", _now, 10); break;
-            case BloodMoon.Event.Start: if (BloodMoon.S.RestRegulars) _bm.Rested = _sim.RestRegulars(p.X, p.Z, BloodMoon.S.RestKeepDistance); _hud.Message($"Blutmond! Welle 1 · Gruppenstufe {_bm.GroupLevel}. Halte bis 4 Uhr durch.", _now, 8); _player.Noise(200f, 3f); break;
+            case BloodMoon.Event.Start: if (BloodMoon.S.RestRegulars) _bm.Rested = _sim.RestRegulars(); _hud.Message($"Blutmond! Welle 1 · Gruppenstufe {_bm.GroupLevel}. Halte bis 4 Uhr durch.", _now, 8); _player.Noise(200f, 3f); break;
             case BloodMoon.Event.End:
                 _sim.WakeRested();   // Ruhende übernehmen wieder
                 for (int i = 0; i < ZombieSim.Capacity; i++) if (_sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0) { _sim.BloodMark[i] = 0; _sim.State[i] = ZState.Idle; _sim.HomeX[i] = _sim.X[i]; _sim.HomeZ[i] = _sim.Z[i]; }

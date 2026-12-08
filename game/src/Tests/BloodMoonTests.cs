@@ -59,16 +59,15 @@ public static partial class TestRunner
         if (maxAlive > Math.Min(BloodMoon.S.AliveMax, cap)) problems.Add($"gleichzeitig {maxAlive} > {cap}");
         if (!allWaves || pauseSpawn || pauses < stage.Waves.Length - 1) problems.Add($"Wellen {wavesSeen}/{stage.Waves.Length}, Pausen {pauses}, Spawn in Pause {pauseSpawn}");
 
-        // Einstellung „Hordenzombies je Spieler“ (Lord 8.12.): begrenzt gleichzeitig je Spieler, Stufenleiter und AliveMax gelten weiter
+        // Einstellung „Hordenzombies je Spieler“ (Lord 8.12.): Standard 150 lässt die Leiter unverändert; 8 begrenzt auf 8 je Spieler
         int keepEc = BloodMoon.EnemyCount;
+        bool defOk = keepEc == 150 && BloodMoon.MaxAlive(gl, 2) == Math.Min(BloodMoon.S.AliveMax, stage.Waves.Max(w => w.MaxAlive) * 2);
         BloodMoon.EnemyCount = 8;
         var s8 = new BloodMoonState(); BloodMoon.Tick(s8, seed, 0, 0, 0, 0, 0, out _);
         BloodMoon.Tick(s8, seed, BloodMoon.NightOf(s8.NextDay).start + 0.5, 0, 25, 160, 4, out int sp8, 0.5f, 2);
         int max8 = BloodMoon.MaxAlive(gl, 2);
-        BloodMoon.EnemyCount = 150;
-        int max150 = BloodMoon.MaxAlive(200, 3);
         BloodMoon.EnemyCount = keepEc;
-        if (sp8 != 16 || max8 != 16 || max150 != BloodMoon.S.AliveMax) problems.Add($"Einstellung je Spieler (8 → {sp8}/{max8}, 150×3 → {max150})");
+        if (!defOk || sp8 != 16 || max8 != 16) problems.Add($"Einstellung je Spieler (Standard {keepEc} unverändert {defOk}, 8 → {sp8}/{max8})");
         // Reguläre Zombies ruhen: kein Schritt, keine Wahrnehmung; Treffer oder Nähe weckt; nah Jagende bleiben wach; Ende weckt alle
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8));
@@ -86,7 +85,7 @@ public static partial class TestRunner
             if (sim.State[i] != ZState.Free && new Vector2(sim.X[i] - pl.X, sim.Z[i] - pl.Z).Length() is > 6f and < 20f) chaser = i;
         if (chaser >= 0) sim.State[chaser] = ZState.Chase;
         int recsBefore = sim.Active;
-        int rested = sim.RestRegulars(pl.X, pl.Z, 25f);
+        int rested = sim.RestRegulars();
         var sense = new ZombieSim.PlayerSense { Pos = pl, NoiseRadius = 60, SightRadius = 45, Valid = true };
         var x0 = new float[ZombieSim.Capacity]; Array.Copy(sim.X, x0, ZombieSim.Capacity);
         for (int k = 0; k < 120; k++) sim.Update(1f / 60f, sense, rnd);
@@ -95,9 +94,9 @@ public static partial class TestRunner
         {
             if (sim.State[i] == ZState.Free) continue;
             if (sim.Rest[i] == 1 && MathF.Abs(sim.X[i] - x0[i]) > 1e-4f) moved++;
-            if (sim.Rest[i] == 1 && sim.State[i] == ZState.Chase) chasing++;
+            if (sim.Rest[i] == 1 && sim.State[i] == ZState.Chase && i != chaser) chasing++;   // der Jäger behält seinen Zustand für 4 Uhr
         }
-        bool keptAwake = chaser < 0 || sim.Rest[chaser] == 2;
+        bool keptAwake = chaser < 0 || sim.Rest[chaser] == 1;   // Nachtrag I: auch nah Jagende sind aus
         int target = -1;
         for (int i = 0; i < ZombieSim.Capacity && target < 0; i++) if (sim.Rest[i] == 1) target = i;
         // Abgeschaltete (Lord 8.12.): nicht treffbar, auch nicht im Nahkampfkegel, hören nichts, keine Wache durch Nähe, nicht sichtbar
@@ -120,18 +119,18 @@ public static partial class TestRunner
         int awakeSaved = recs.Count(z => z.Rs == 2), restSaved = recs.Count(z => z.Rs == 1), loadBad = 0;
         var idx = new List<int>();
         foreach (var z in back) { int i = sim2.Spawn(z.X, z.Z, rnd, (ZState)z.St, z.Hid); sim2.Rest[i] = (byte)z.Rs; idx.Add(i); }
-        sim2.RestRegulars(pl.X, pl.Z, 25f);
+        sim2.RestRegulars();
         for (int k = 0; k < idx.Count; k++) if (sim2.Rest[idx[k]] != recs[k].Rs) loadBad++;
-        if (awakeSaved < 1 || restSaved < 300 || loadBad > 0) problems.Add($"Laden in der Nacht (wach {awakeSaved}, ruhend {restSaved}, abweichend {loadBad})");
+        if (awakeSaved != 0 || restSaved < 300 || loadBad > 0) problems.Add($"Laden in der Nacht (wach {awakeSaved}, ruhend {restSaved}, abweichend {loadBad})");
         sim.WakeRested();
         bool endWakes = Enumerable.Range(0, ZombieSim.Capacity).All(i => sim.Rest[i] == 0);
         int visibleAfter = 0;
         for (int i = 0; i < ZombieSim.Capacity; i++) if (sim.State[i] != ZState.Free && !sim.Off(i)) visibleAfter++;
-        if (rested < 350 || moved > 0 || chasing > 0) problems.Add($"Ruhe (stillgelegt {rested}, bewegt {moved}, jagen {chasing})");
-        if (!keptAwake) problems.Add("nah Jagender wurde stillgelegt");
+        if (rested != 400 || moved > 0 || chasing > 0) problems.Add($"Ruhe (stillgelegt {rested}, bewegt {moved}, jagen {chasing})");
+        if (!keptAwake) problems.Add("nah Jagender blieb an (Nachtrag I: ohne Ausnahme)");
         if (!offOk || visibleRegular != 0 || !endWakes || visibleAfter != visibleBefore) problems.Add($"Abschalten (unberührbar {offOk}, sichtbar nachts {visibleRegular}, Ende {endWakes}, sichtbar danach {visibleAfter}/{visibleBefore})");
         Check("Blutmond 10g: nur Hordenzombies (Gruppen je Stufe), Wellen mit Pause, gleichzeitig je Spieler, Koop-Gruppenstufe, reguläre ruhen", problems.Count == 0,
-            problems.Count == 0 ? string.Format(De, "Stufe {0} (2 Spieler): {1} Wellen {2}, gleichzeitig bis {3}/{4}; Koop 279; Einstellung 8 je Spieler → 16 bei 2 Spielern; {5} von 400 Ortszombies abgeschaltet (0 sichtbar, 0 bewegt, nicht treffbar, hören nichts), um 4 Uhr wieder alle 400 da, Laden erhält abgeschaltet/wach",
+            problems.Count == 0 ? string.Format(De, "Stufe {0} (2 Spieler): {1} Wellen {2}, gleichzeitig bis {3}/{4}; Koop 279; Einstellung Standard 150 = Leiter, 8 je Spieler → 16 bei 2 Spielern; {5} von 400 Ortszombies abgeschaltet (0 sichtbar, 0 bewegt, nicht treffbar, hören nichts), um 4 Uhr wieder alle 400 da, Laden erhält abgeschaltet/wach",
                 gl, stage.Waves.Length, string.Join("→", groupSeq), maxAlive, cap, rested) : string.Join("; ", problems));
     }
 
@@ -158,7 +157,7 @@ public static partial class TestRunner
                     float x = city.Pos.X + MathF.Cos(a) * d, z = city.Pos.Y + MathF.Sin(a) * d;
                     if (MathF.Abs(x) < w.Half - 40 && MathF.Abs(z) < w.Half - 40 && !w.Obstacles.Inside(x, z, 0.5f)) sim.Spawn(x, z, rnd, ZState.Wander);
                 }
-                if (rest) sim.RestRegulars(pl.X, pl.Z, 25f);
+                if (rest) sim.RestRegulars();
                 for (int k = 0; k < n; k++)
                 {
                     float a = r.Range(0, MathF.Tau), d = r.Range(BloodMoon.S.SpawnMinDistance, BloodMoon.S.SpawnMaxDistance);

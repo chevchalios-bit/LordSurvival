@@ -47,7 +47,7 @@ public sealed partial class ZombieSim
     public readonly byte[] Sleep = new byte[Capacity];         // 1 = Gebäudeschläfer (Kapitel 09/10a): ruht, hört schlechter, wacht bei Nähe/Lärm/Treffer
     public int Woken;               // aufgewachte Schläfer seit Start (Messung)
     public readonly byte[] BloodMark = new byte[Capacity];   // 1 = Blutmondgegner: kennt die Position des Spielers
-    /// <summary>Hordennacht (10g): 0 = normal, 1 = abgeschaltet (kein Takt, nicht gezeichnet, nicht treffbar, hört nichts), 2 = in dieser Nacht wach. Der alte Zustand bleibt erhalten und kehrt um 4 Uhr zurück.</summary>
+    /// <summary>Hordennacht (10g): 0 = normal, 1 = abgeschaltet (kein Takt, nicht gezeichnet, nicht treffbar, hört nichts), 2 = reserviert (früher: nah jagend wach, gestrichen nach Master 10g Nachtrag I). Der alte Zustand bleibt erhalten und kehrt um 4 Uhr zurück.</summary>
     public readonly byte[] Rest = new byte[Capacity];
     public int Resting;             // ruhende Figuren im letzten Takt (Messung)
     /// <summary>Vereinfachte KI für Hordenzombies (Lord 8.12.): ab BloodThinkNear m denken sie nur jeden zweiten Takt
@@ -87,15 +87,13 @@ public sealed partial class ZombieSim
         return false;
     }
 
-    /// <summary>10g: reguläre Zombies (ohne Blutmondmarke) stilllegen; wer schon jagt und näher als keep ist, bleibt wach (2). Gibt neu Stillgelegte zurück.</summary>
-    public int RestRegulars(float px, float pz, float keep)
+    /// <summary>10g Nachtrag I: alle regulären Zombies (ohne Blutmondmarke) abschalten, ohne Ausnahme, auch nah jagende. Gibt neu Abgeschaltete zurück.</summary>
+    public int RestRegulars()
     {
-        float k2 = keep * keep; int n = 0;
+        int n = 0;
         for (int i = 0; i < Capacity; i++)
         {
-            if (State[i] == ZState.Free || BloodMark[i] != 0 || Rest[i] != 0) continue;
-            float dx = X[i] - px, dz = Z[i] - pz;
-            if (State[i] == ZState.Chase && dx * dx + dz * dz < k2) { Rest[i] = 2; continue; }
+            if (State[i] == ZState.Free || BloodMark[i] != 0 || Rest[i] == 1) continue;
             Rest[i] = 1; Moving[i] = 0; n++;
         }
         return n;

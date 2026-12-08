@@ -67,8 +67,7 @@ public sealed class BloodMoonSettings
     public float PartyFalloff = 0.5f;   // Gruppenstufe im Koop: höchster Spieler ×1, zweiter ×0,5, dritter ×0,25 …
     public float ToughnessMaxBonus = 1f; public int ToughnessFullLevel = 40;
     public float SpawnMinDistance = 38f, SpawnMaxDistance = 60f;
-    public bool RestRegulars = true;    // reguläre Zombies ruhen in der Nacht (Lord 7.12.)
-    public float RestKeepDistance = 25f;   // wer zu Beginn schon jagt und so nah ist, bleibt wach
+    public bool RestRegulars = true;    // reguläre Zombies sind in der Nacht abgeschaltet, ohne Ausnahme (Lord 7./8.12., Master 10g Nachtrag I)
     public HordeGroup[] Groups = BloodMoon.DefaultGroups();
     public HordeStage[] Stages = BloodMoon.DefaultStages();
 }
@@ -79,8 +78,8 @@ public static class BloodMoon
     private static readonly int[] GroupFrom = { 0, 15, 40, 80 };   // vor S: S baut die Leiter daraus
     public static BloodMoonSettings S = new();
     /// <summary>Spieleinstellung „Hordenzombies je Spieler“ (wie Blood Moon Enemy Count im Vorbild, Lord 8.12.): höchstens so viele gleichzeitig je Spieler,
-    /// zusätzlich zur Stufenleiter und zur Weltobergrenze AliveMax. Kommt aus GameSettings, nicht aus blutmond.json.</summary>
-    public static int EnemyCount = 64;
+    /// zusätzlich zur Stufenleiter und zur Weltobergrenze AliveMax. Standard 150 = keine zusätzliche Grenze, 10g gilt wie im Master (Ober-QS P1-3).</summary>
+    public static int EnemyCount = 150;
     public static readonly int[] EnemyCountSteps = { 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 150 };
     private static int PerPlayer(int waveAlive) => Math.Min(waveAlive, Math.Max(1, EnemyCount));
     public static int Interval => S.Interval;

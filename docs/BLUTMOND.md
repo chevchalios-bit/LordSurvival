@@ -29,7 +29,7 @@ Die Angaben stammen aus Wikis und Moddingseiten von 7 Days to Die. Wo dort nicht
 2. **Abschalten (Lord 8.12.).** Mit Nachtbeginn werden alle regulären Zombies abgeschaltet: Ortszombies, Schläfer, Mitglieder von Wanderhorden und Bunkerbewohner, auch die, die erst während der Nacht entstehen.
    - Abgeschaltete werden weder simuliert noch gezeichnet und werfen keine Schatten.
    - Sie sind nicht treffbar, hören keine Geräusche und stehen niemandem im Weg.
-   - Wer zu Beginn schon jagt und näher als 25 m ist, bleibt wach und sichtbar.
+   - Das gilt ohne Ausnahme, auch für Zombies, die bei Nachtbeginn jagen (Master 10g Nachtrag I).
    - Ihr Zustand bleibt im Speicher und im Spielstand erhalten (ZombieRec.Rs). Um 4 Uhr kommen alle unverändert zurück.
 3. **In der Nacht entsteht nichts Reguläres.** Es gibt keine neue Ortsbevölkerung, keine Wiederbesiedlung und keine neue Wanderhorde. Eine fällige Wanderhorde kommt frühestens nach 4 Uhr.
 4. **Stufenleiter** mit 17 Sprossen (Stufe 1–200), anpassbar in `blutmond.json` (Felder `Groups` und `Stages`). Gleichzeitige Gegner je Spieler: 8 bei Stufe 1, dann +0,95 je Stufe, höchstens 150.
@@ -39,7 +39,7 @@ Die Angaben stammen aus Wikis und Moddingseiten von 7 Days to Die. Wo dort nicht
    - Die Pause nach einer Welle dauert 30 bzw. 20 s. Eine Welle dauert höchstens 2 Spielstunden, die letzte bis zu 6.
 5. **Grenzen.** Gleichzeitig gilt das Kleinste aus:
    - Wellen-`MaxAlive` je Spieler × Spieler,
-   - der Spieleinstellung **„Hordenzombies je Spieler“** (Optionen → Spiel, wie „Blood Moon Enemy Count“, Stufen 4/6/8/12/16/24/32/48/64/96/128/150, Standard 64; Lord 8.12.) × Spieler,
+   - der Spieleinstellung **„Hordenzombies je Spieler“** (Optionen → Spiel, wie „Blood Moon Enemy Count“, Stufen 4/6/8/12/16/24/32/48/64/96/128/150, Standard 150 = keine zusätzliche Grenze, die Stufenleiter gilt wie im Master; Lord 8.12., Nachtrag L) × Spieler,
    - der Welt-Obergrenze `AliveMax` (Startwert 150). Den endgültigen Wert legt die Messung L8 fest.
 6. **Gruppenstufe** wie bisher: 1 + Tag + Kills/40 + Aufträge/2. Im Koop gilt die Gewichtung wie im Vorbild (`PartyLevel`). Sie wird beim Beginn festgelegt und mit der Spielerzahl gespeichert.
 7. **Ort, Ersatz und Ende** wie bisher:
