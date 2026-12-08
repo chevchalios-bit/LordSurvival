@@ -101,6 +101,8 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] (Bau/Welt, Lord 8.12. 07:05) Formenkatalog deckt alle Vorbild-Öffnungen als ganze Blöcke ab (Tür, Doppeltür, Fenster, Luke, Garagen- und Rolltor, Maße Liste M); POIs setzen Öffnungen nur aus diesen Formen.
 - [ ] (Bau/Welt) POIs: 3 Zustände (intakt-verlassen, zerstört, völlig zerstört) je innen und außen, Statik hält, nur herstellbare Blöcke.
 
+- C-Deko (8.12., Bau/Welt + Ober-QS, Deko-/Müll-Sets): (a) Teile < 30 cm ohne physische Kollision; Beute/aufhebbar → eigene Interaktionsform. (b) Größere Teile Kollision ≤ 2 cm am 95-%-Wert, ≤ 5 cm überall; Anbauteile < 3 cm Stärke ohne; Steh-/Abstellflächen (Tischplatte, Kistendeckel) ≤ 1 cm. (c) Hohlraum nur schließen, wenn nicht nutzbar (Eimer, Tonne); Begehbares/Unterkriechbares/Ablagen bleiben offen, konvexe Hülle darüber = P1. Nachweis je Abgabe: Debugbild, Messtabelle aller Teile (Durchfaller namentlich), Liste P mit Hüllen je Teil und ms für 200 Stück. Lord-Regel „Kollision nach Form“ (Blöcke/Möbel/Stationen) bleibt unberührt.
+
 ## D. Animationen und Figuren (Lord 15:25, 15:33)
 
 - [ ] Je Clip Bilder aus mehreren Phasen (Anfang, Mitte, Ende) plus Seitenansicht.
