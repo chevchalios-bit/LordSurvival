@@ -17,6 +17,7 @@ public sealed class GameSettings
     // Grafik und Effekte
     public int Quality;               // 0 Hoch (Referenz), 1 Mittel, 2 Niedrig – wie bisher im Menü
     public int Fov = 80;
+    public int HordePerPlayer = 8;    // Index in BloodMoon.EnemyCountSteps (8 = 64, Lord 8.12.; höchstens 150), wie Blood Moon Enemy Count
     public int Gore;                  // 0 voll, 1 reduziert, 2 aus
     public int Effects = 2;           // 0 niedrig … 3 ultra
     public bool ScreenBlood = true;
@@ -52,12 +53,20 @@ public sealed class GameSettings
 
     public static GameSettings Load()
     {
-        var s = new GameSettings();
         var cf = new ConfigFile();
-        if (cf.Load(Path) != Error.Ok) return s;
+        if (cf.Load(Path) != Error.Ok) return new GameSettings();
+        return LoadFrom(cf);
+    }
+
+    /// <summary>Werte aus einer Einstellungsdatei; fehlende Schlüssel (neue Optionen, ältere Datei) behalten still ihren Standard
+    /// (Ober-QS 8.12.: GetValue ohne Standard schrieb für HordePerPlayer/UiSounds Fehlermeldungen ins Log).</summary>
+    public static GameSettings LoadFrom(ConfigFile cf)
+    {
+        var s = new GameSettings();
         foreach (var f in typeof(GameSettings).GetFields().Where(f => !f.IsStatic && !f.IsLiteral && f.Name != nameof(Bindings)))
         {
-            var v = cf.GetValue("einstellungen", f.Name, default);
+            if (!cf.HasSectionKey("einstellungen", f.Name)) continue;
+            var v = cf.GetValue("einstellungen", f.Name);
             if (v.VariantType == Variant.Type.Nil) continue;
             if (f.FieldType == typeof(int)) f.SetValue(s, v.AsInt32());
             else if (f.FieldType == typeof(float)) f.SetValue(s, v.AsSingle());
@@ -120,7 +129,7 @@ public sealed class GameSettings
     {
         ("vor", "Vorwärts"), ("zurueck", "Rückwärts"), ("links", "Links"), ("rechts", "Rechts"), ("springen", "Springen / Hochziehen"),
         ("sprinten", "Sprinten"), ("ducken", "Ducken / Rutschen"), ("interagieren", "Benutzen / Durchsuchen"), ("lampe", "Lampe"),
-        ("rucksack", "Rucksack / Herstellen"), ("karte", "Karte"), ("tagebuch", "Tagebuch"), ("bauen", "Bauen"), ("bau_form", "Bauen: Form"),
+        ("nachladen", "Nachladen"), ("rucksack", "Rucksack / Herstellen"), ("karte", "Karte"), ("tagebuch", "Tagebuch"), ("bauen", "Bauen"), ("bau_form", "Bauen: Form"),
         ("bau_material", "Bauen: Material"), ("bau_drehen", "Bauen: Drehen"), ("bau_rueckbau", "Bauen: Rückbau"), ("bau_reparieren", "Bauen: Reparieren"),
         ("bau_aufwerten", "Bauen: Aufwerten"), ("bau_kippen", "Bauen: Kippen"), ("bau_spiegeln", "Bauen: Spiegeln"), ("leistung", "Leistungsanzeige"),
     };
@@ -129,7 +138,7 @@ public sealed class GameSettings
     public static readonly Dictionary<string, Key> Defaults = new()
     {
         ["vor"] = Key.W, ["zurueck"] = Key.S, ["links"] = Key.A, ["rechts"] = Key.D, ["springen"] = Key.Space, ["sprinten"] = Key.Shift,
-        ["ducken"] = Key.C, ["interagieren"] = Key.E, ["lampe"] = Key.F, ["rucksack"] = Key.Tab, ["karte"] = Key.M, ["tagebuch"] = Key.J,
+        ["ducken"] = Key.C, ["interagieren"] = Key.E, ["lampe"] = Key.F, ["nachladen"] = Key.R, ["rucksack"] = Key.Tab, ["karte"] = Key.M, ["tagebuch"] = Key.J,
         ["bauen"] = Key.B, ["bau_form"] = Key.Q, ["bau_material"] = Key.T, ["bau_drehen"] = Key.R, ["bau_rueckbau"] = Key.X,
         ["bau_reparieren"] = Key.G, ["bau_aufwerten"] = Key.U, ["bau_kippen"] = Key.H, ["bau_spiegeln"] = Key.N, ["leistung"] = Key.F3,
     };

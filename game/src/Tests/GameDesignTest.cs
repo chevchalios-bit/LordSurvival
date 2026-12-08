@@ -30,9 +30,146 @@ public static class GameDesignTest
         Try("Regel R-V4: Eintopf macht satt, satt heilt schneller", WellFed);
         Try("Regel R-L1: Beutetabellen nennen nur bekannte, bewertete Gegenstände", LootKnown);
         Try("Regel R-S1: Lauftempo Ducken < Gehen < Sprint, Ducken 1,3 m/s", () => (Player.CrouchSpeed == 1.3f && Player.CrouchSpeed < Player.WalkSpeed && Player.WalkSpeed < Player.SprintSpeed, $"Ducken {Player.CrouchSpeed} · Gehen {Player.WalkSpeed} · Sprint {Player.SprintSpeed} m/s"));
-        Try("Regel R-L2: Beute aus game/data/beute.json würfelt wie die alte Fassung im Code", LootSameAsLegacy);
+        Try("Regel R-W1/R-W3: Patronen findbar, Makarov selten, Händler, Munitionskette nach Undead Legacy", WeaponSources);
+        Try("Regel R-W2: Makarov aus Teilen am Ballistiktisch, Teile findbar und handelbar, Montage ohne Handelsgewinn", WeaponPartsRule);
+        Try("Regel R-L2: Beutedatei nach UL-Aufbau vollständig, gültig und reproduzierbar", LootDataValid);
         Try("Regel R-L3: Gebäudezustand ändert die Beute (gut erhalten > zerstört > völlig zerstört)", LootStates);
+        Try("Regel R-L4: Kistenarten und Zombie-Beutel wie Undead Legacy", LootKindsRule);
+        Try("Regel R-L5: Tier und Qualität nach Beutestufe wie Undead Legacy", LootStageRule2);
+        Try("Regel R-E1: Einstellungsliste gültig (Schlüssel eindeutig, Standard im Bereich)", SettingsValid);
+        Try("Regel R-E1: Grafikteil verweist auf GRAFIKOPTIONEN.md und nennt alle Gruppen", SettingsGraphics);
+        Try("Regel R-E1: Standardwerte ändern nichts am bisherigen Spiel", SettingsDefaultsIdentity);
+        Try("Regel R-E1: geänderte Einstellungen wirken (Beute, Hunger, Durst, Zombietempo, Uhr, Blutmond)", SettingsTakeEffect);
+        Try("Regel R-X1: Erfahrungskurve wie Undead Legacy (18.473 × 1,0405 je Stufe, Deckel ab 60, 1 Skillpunkt je Stufe)", XpCurve);
+        Try("Regel R-X2: Erfahrungsquellen (Zombie 500, Aufträge steigend, Einstellung Erfahrung wirkt, Spielstand)", XpSourcesRule);
+        Try("Regel R-C1: Grundrezepte nach Undead Legacy (vereinfacht), entfernte Rezepte erstatten", CraftUl);
+        Try("Regel R-Z1: Abbauzeiten wie im Vorbild (±20 %)", BreakTimes);
+        Try("Regel R-Z2: Belagerung in der Blutmondnacht (Holz Sekunden, Beton Minuten, Stahl länger)", SiegeWindows);
+        Try("Regel R-Z3: Haltbarkeit steigt mit den Kosten, Reparatur günstiger als Neubau", HpCost);
+        Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
+        Try("Regel R-X3: Beutestufe aus Stufe, Biom und Ort wie Undead Legacy", LootStageRule);
         return res;
+    }
+
+    private static (bool, string) XpCurve()
+    {
+        long a = Progression.XpToNext(1), b = Progression.XpToNext(2), c60 = Progression.XpToNext(60), c200 = Progression.XpToNext(200);
+        var p = new PlayerXp(); int ups = p.Add((int)(a + b + 5));
+        bool ok = a == 18473 && b == 19221 && c60 == c200 && c60 > 150000 && c60 < 200000 && ups == 2 && p.Level == 3 && p.Xp == 5 && p.SkillPoints == 2;
+        int kills = (int)Math.Ceiling(a / (double)Progression.KillXp(false));
+        return (ok, $"Stufe 1→2 {a}, 2→3 {b}, ab 60 {c60}; {kills} Zombies bis Stufe 2; Aufstieg 2 Stufen → {p.Level}, Rest {p.Xp}, Punkte {p.SkillPoints}");
+    }
+
+    private static (bool, string) CraftUl()
+    {
+        // UL recipes.xml: medicalBandage 2 Stoff, Hand, 5 s; campfire Hand; Abkochen mit Kochtopf; Dosen erwärmen gibt es nicht
+        var v = Craft.Find("verband");
+        bool bandage = v != null && v.Station == StationKind.Hand && v.Minutes == 5 && v.In.SequenceEqual(new[] { ("stoff", 2) });
+        bool fire = Craft.Find("lagerfeuer")?.Station == StationKind.Hand;
+        bool boil = Craft.All.Where(r => r.Out.id == "wasser").All(r => r.Station == StationKind.Lagerfeuer && r.Tool == "kochtopf");
+        bool noCan = Craft.Find("braten") == null;
+        // alter Spielstand mit Auftrag „braten“ in der Warteschlange: Zutaten kommen zurück, nichts stürzt ab
+        var st = new StationState { Kind = StationKind.Lagerfeuer };
+        st.Queue.Add(new CraftJob { Recipe = "braten", Count = 2, Paid = new() { ["konserve"] = 1, ["wasser"] = 1 } });
+        st.Queue.Add(new CraftJob { Recipe = "eintopf", Count = 1, Paid = new() { ["konserve"] = 2, ["wasser"] = 1 } });
+        st.Queue.Insert(0, new CraftJob { Recipe = "braten", Count = 1, Paid = new() { ["konserve"] = 1 } });
+        int purged = Craft.PurgeRemoved(st);   // beim Laden: vor jedem Fenster
+        bool refund = purged == 2 && st.Queue.Count == 1 && st.Queue[0].Recipe == "eintopf" && st.Output.GetValueOrDefault("konserve") == 3 && st.Output.GetValueOrDefault("wasser") == 2;
+        var hand = new StationState { Kind = StationKind.Hand }; var inv = new Inventory();
+        hand.Queue.Add(new CraftJob { Recipe = "braten", Count = 1, Paid = new() { ["konserve"] = 1 } });
+        Craft.Tick(hand, 5f, inv);
+        refund &= hand.Queue.Count == 0 && inv.Count("konserve") == 1;
+        bool ok = bandage && fire && boil && noCan && refund;
+        return (ok, $"Verband {bandage}, Lagerfeuer aus der Hand {fire}, Abkochen mit Kochtopf {boil}, kein Dosen-Erwärmen {noCan}, alter Auftrag erstattet {refund}");
+    }
+
+    private static Harvest.ToolClass ClassOfMat(BMat m) => m switch { BMat.Holz => Harvest.ToolClass.Wood, BMat.Blech or BMat.Stahl => Harvest.ToolClass.Metal, _ => Harvest.ToolClass.Stone };
+    /// <summary>Sekunden bis zum Bruch eines Blocks mit einem Werkzeug (Spiel: Schaden je Schlag im Spieltakt).</summary>
+    private static float BreakSec(string tool, BMat m) => BaseBuilder.MatHp(m) / Harvest.BlockDamage(tool, ClassOfMat(m)) * Harvest.SwingSec;
+
+    private static (bool, string) BreakTimes()
+    {
+        // Vorbild 7 Days (items.xml/materials.xml, PR #37): Axt/Holzblock 10,2 s, Vorschlaghammer/Beton 171 s, Spitzhacke/Beton 111 s, Rohr (Schlagwaffe)/Ziegel 155 s
+        var cases = new (string tool, BMat m, float vorbild)[] { ("axt", BMat.Holz, 10.2f), ("vorschlaghammer", BMat.Beton, 171f), ("spitzhacke", BMat.Beton, 111f), ("rohr", BMat.Ziegel, 155f) };
+        var parts = new List<string>(); bool ok = true;
+        foreach (var (t, m, v) in cases) { float s = BreakSec(t, m); if (MathF.Abs(s / v - 1f) > 0.2f) ok = false; parts.Add($"{t}/{m} {s:0.0} s (Vorbild {v:0.#})"); }
+        // Werkzeugwahl: Axt für Holz schneller als Spitzhacke, Spitzhacke für Stein schneller als Axt
+        bool tools = BreakSec("axt", BMat.Holz) < BreakSec("spitzhacke", BMat.Holz) && BreakSec("spitzhacke", BMat.Beton) < BreakSec("axt", BMat.Beton);
+        return (ok && tools, string.Join(", ", parts) + $"; passendes Werkzeug schneller: {tools}");
+    }
+
+    private static (bool, string) SiegeWindows()
+    {
+        // Blutmond: Gruppe von 4 Zombies an einem Block; Fenster nach Game-Designer-Abnahme PR #37
+        float dps = 4f * ZombieSim.BlockDamage / ZombieSim.BlockHitSec;
+        float holz = BaseBuilder.MatHp(BMat.Holz) / dps, beton = BaseBuilder.MatHp(BMat.Beton) / dps, stahl = BaseBuilder.MatHp(BMat.Stahl) / dps;
+        bool ok = holz is >= 15f and <= 30f && beton is >= 150f and <= 260f && stahl is >= 300f and <= 520f;
+        return (ok, $"4 Zombies ({dps:0.0} Schaden/s): Holz {holz:0} s, Beton {beton / 60f:0.0} min, Stahl {stahl / 60f:0.0} min");
+    }
+
+    private static (bool, string) HpCost()
+    {
+        var mats = new[] { BMat.Holz, BMat.Blech, BMat.Ziegel, BMat.Beton, BMat.Stahl };
+        float Val(BMat m) => BaseBuilder.Cost(BShape.Block, m).Sum(c => Trade.Value.GetValueOrDefault(c.id) * c.n);
+        var bad = new List<string>(); var parts = new List<string>();
+        for (int i = 0; i < mats.Length; i++)
+        {
+            float v = Val(mats[i]), hp = BaseBuilder.MatHp(mats[i]); parts.Add($"{mats[i]} {hp:0}/{v:0} = {hp / Math.Max(1f, v):0} HP je Marke");
+            if (v <= 0) bad.Add($"{mats[i]} ohne Wert");
+            if (i > 0 && (hp < BaseBuilder.MatHp(mats[i - 1]) || hp / v < BaseBuilder.MatHp(mats[i - 1]) / Val(mats[i - 1]))) bad.Add($"{mats[i]} nicht über {mats[i - 1]}");
+        }
+        // Reparatur: ein Reparaturteil stellt 50 % her und kostet weniger je HP als ein neuer Block
+        foreach (var m in mats.Append(BMat.Putz).Append(BMat.Stahlbeton))
+        {
+            float rep = Trade.Value.GetValueOrDefault(BaseBuilder.RepairItem(m)), perHpRep = rep / (0.5f * BaseBuilder.MatHp(m)), perHpNew = Val(m) / BaseBuilder.MatHp(m);
+            if (rep <= 0 || perHpRep > perHpNew) bad.Add($"Reparatur {m} teurer als Neubau");
+        }
+        return (bad.Count == 0, string.Join(", ", parts) + (bad.Count == 0 ? "; Reparatur je HP günstiger als Neubau" : "; " + string.Join("; ", bad)));
+    }
+
+    private static (bool, string) XpLegacy()
+    {
+        try
+        {
+            GameRules.Set("erfahrung_faktor", 300);   // Einstellung darf alte Stände nicht verfälschen
+            var none = PlayerXp.FromLegacy(0); var k37 = PlayerXp.FromLegacy(37); var k36 = PlayerXp.FromLegacy(36); var many = PlayerXp.FromLegacy(5_000_000);
+            var o = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+            var old = System.Text.Json.JsonSerializer.Deserialize<LordSurvival.Save.SaveData>("{\"Kills\":40}", o);
+            var p = old.Xp ?? PlayerXp.FromLegacy(old.Kills);
+            bool ok = none.Level == 1 && none.Xp == 0 && k36.Level == 1 && k36.Xp == 18000 && k37.Level == 2 && k37.Xp == 18500 - 18473 && k37.SkillPoints == 1
+                && many.Level == Progression.D.MaxLevel && old.Xp == null && p.Level == 2 && p.Xp == 20000 - 18473;
+            return (ok, $"0 Kills Stufe {none.Level}, 36 Kills Stufe {k36.Level} ({k36.Xp}), 37 Kills Stufe {k37.Level} (Rest {k37.Xp}), 5 Mio. Kills Stufe {many.Level}, alter Stand mit 40 Kills → Stufe {p.Level} Rest {p.Xp}");
+        }
+        finally { GameRules.ResetAll(); }
+    }
+
+    private static (bool, string) XpSourcesRule()
+    {
+        try
+        {
+            GameRules.ResetAll();
+            var q = Enumerable.Range(1, 6).Select(Progression.QuestXp).ToArray();
+            bool rising = q.Zip(q.Skip(1), (x, y) => y > x).All(v => v);
+            int k = Progression.KillXp(false);
+            GameRules.Set("erfahrung_faktor", 200); int k2 = Progression.KillXp(false);
+            GameRules.ResetAll();
+            var p = new PlayerXp(); p.Add(30000);
+            var o = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+            var back = System.Text.Json.JsonSerializer.Deserialize<PlayerXp>(System.Text.Json.JsonSerializer.Serialize(p, o), o);
+            bool save = back.Level == p.Level && back.Xp == p.Xp && back.SkillPoints == p.SkillPoints;
+            bool ok = k == 500 && k2 == 1000 && rising && q[0] == 1000 && save;
+            return (ok, $"Zombie {k} (200 %: {k2}), Aufträge {string.Join("/", q)}, Spielstand Stufe {back.Level} Rest {back.Xp} ok={save}");
+        }
+        finally { GameRules.ResetAll(); }
+    }
+
+    private static (bool, string) LootStageRule()
+    {
+        int forest = Progression.LootStage(10, Biome.Buchenwald), burnt = Progression.LootStage(10, Biome.Brandgebiet), mine = Progression.LootStage(10, Biome.Tagebau);
+        int snow = Progression.LootStage(10, Biome.Hochgebirge), waste = Progression.LootStage(10, Biome.Oedland);
+        int t5 = Progression.LootStage(10, Biome.Buchenwald, 5), start = Progression.LootStage(1, Biome.Buchenwald);
+        bool ok = start == 1 && forest == 10 && burnt == 20 && mine == 30 && snow == 40 && waste == 50 && t5 == 27 && waste > snow;
+        return (ok, $"Stufe 10: Wald {forest}, Brand {burnt}, Tagebau {mine}, Hochgebirge {snow}, Ödland {waste}; Wald Ort-Stufe 5: {t5}; Start {start}");
     }
 
     private static (bool, string) AllTradable()
@@ -116,17 +253,71 @@ public static class GameDesignTest
         return (bad.Count == 0, bad.Count == 0 ? $"{Inventory.LootTables.Length} Tabellen, {n} Funde geprüft" : string.Join(", ", bad.Take(10)));
     }
 
-    private static (bool, string) LootSameAsLegacy()
+    private static (bool, string) LootDataValid()
     {
+        // Aufbau wie UL (8.12., M4-10): Raum → Kistenart → Teile mit Vorlage → Beutegruppen (verschachtelt) → Gegenstand.
+        var bad = new List<string>(); var D = LootData.D;
+        foreach (var table in Inventory.LootTables.Append("zombie_beutel").Append("polizei").Append("waffenschrank"))
+            if (!D.Tables.ContainsKey(table)) bad.Add("fehlt " + table);
+        foreach (var (name, t) in D.Tables)
+        {
+            if (t.Kinds.Count == 0) bad.Add($"{name}: keine Kistenart");
+            foreach (var (k, w) in t.Kinds) if (w <= 0 || !D.Kinds.ContainsKey(k)) bad.Add($"{name}:{k}");
+        }
+        foreach (var (name, k) in D.Kinds)
+        {
+            if (string.IsNullOrEmpty(k.Name) || string.IsNullOrEmpty(k.Ul)) bad.Add($"{name}: Name/UL-Entsprechung fehlt");
+            foreach (var (g, c) in k.Parts) if (!D.LootGroups.ContainsKey(g) || float.IsNaN(c) || c <= 0 || c > 1) bad.Add($"{name}:{g} ({c})");
+        }
+        foreach (var (name, g) in D.LootGroups)
+            foreach (var e in g.Entries)
+                if (e.W <= 0 || e.Min < 1 || e.Max < e.Min || (e.Id == null) == (e.Group == null) || e.Id != null && !Inventory.Defs.ContainsKey(e.Id) || e.Group != null && !D.LootGroups.ContainsKey(e.Group) || e.Tier < 0 || e.Tier > 6)
+                    bad.Add($"{name}:{e.Id ?? e.Group}");
+        var used = D.Kinds.Values.SelectMany(k => k.Parts.Select(p => p.group)).Concat(D.LootGroups.Values.SelectMany(g => g.Entries.Where(e => e.Group != null).Select(e => e.Group))).ToHashSet();
+        foreach (var g in D.LootGroups.Keys) if (!used.Contains(g)) bad.Add("unbenutzt " + g);
         int diff = 0, n = 0;
-        foreach (var table in Inventory.LootTables.Append("unbekannt"))
-            for (ulong s = 1; s <= 500; s++)
+        foreach (var table in Inventory.LootTables)
+            for (ulong s = 1; s <= 300; s++)
             {
-                ulong seed = Rng.Mix(s, (ulong)table.Length);
-                var a = Inventory.RollLoot(seed, table); var b = LegacyRollLoot(seed, table); n++;
-                if (a.Count != b.Count || a.Any(kv => !b.TryGetValue(kv.Key, out var v) || v != kv.Value)) diff++;
+                ulong seed = Rng.Mix(s, (ulong)table.Length); n++;
+                var a = Inventory.RollLoot(seed, table, LootState.Normal, 25); var b = Inventory.RollLoot(seed, table, LootState.Normal, 25);
+                if (a.Count != b.Count || a.Any(kv => b.GetValueOrDefault(kv.Key) != kv.Value)) diff++;
             }
-        return (diff == 0 && LootData.D.Tables.Count >= Inventory.LootTables.Length, $"{n} Kisten verglichen, {diff} abweichend, {LootData.D.Tables.Count} Tabellen geladen");
+        return (bad.Count == 0 && diff == 0, bad.Count == 0 ? $"{D.Tables.Count} Räume, {D.Kinds.Count} Kistenarten, {D.LootGroups.Count} Beutegruppen gültig; {n} Kisten doppelt gewürfelt, {diff} abweichend" : string.Join(", ", bad.Take(8)));
+    }
+
+    private static (bool, string) LootKindsRule()
+    {
+        // R-L4: Kistenarten wie UL. Küchenschrank vor allem Vorrat, Arzneischrank immer Arznei, Mülltonne immer etwas, Waffentresor immer eine Waffe;
+        // Zombie-Beutel 10 % je Kill, Blutmond seltener, immer Munition.
+        static float Share(string kindTable, Func<Dictionary<string, int>, bool> f, int n = 2000)
+        { int k = 0; for (ulong s = 1; s <= (ulong)n; s++) if (f(LootData.Roll(Rng.Mix(s, 0x51), kindTable, LootState.Normal, 10))) k++; return 100f * k / n; }
+        float med = Share("bunker_kranken", l => l.ContainsKey("verband") || l.ContainsKey("schiene") || l.ContainsKey("antibiotika"));
+        float safe = Share("waffenschrank", l => l.ContainsKey("makarov_pm"));
+        float bagAmmo = Share("zombie_beutel", l => l.ContainsKey("munition_9x18"));
+        int drops = 0, dropsBm = 0; for (ulong s = 0; s < 20000; s++) { if (LootData.BagDrops(s * 31 + 1, false)) drops++; if (LootData.BagDrops(s * 31 + 1, true)) dropsBm++; }
+        float pd = drops / 200f, pbm = dropsBm / 200f;
+        var kinds = new Dictionary<string, int>(); for (ulong s = 1; s <= 3000; s++) { var k = LootData.KindOf(s * 977, "kueche"); kinds[k] = kinds.GetValueOrDefault(k) + 1; }
+        bool kitchen = kinds.Keys.OrderBy(x => x).SequenceEqual(new[] { "kuechenschrank", "kuehlschrank" }) && kinds["kuechenschrank"] > kinds["kuehlschrank"];
+        bool q1 = Enumerable.Range(1, 300).All(s => LootData.Quality((ulong)s * 13, "waffenschrank", 1) >= 2);
+        bool ok = med == 100f && safe == 100f && bagAmmo == 100f && pd is > 9f and < 11f && pbm < pd && kitchen && q1;
+        return (ok, $"Arzneischrank mit Arznei {med:0} %, Waffentresor mit Waffe {safe:0} % (Qualität +1: {q1}), Zombie-Beutel {pd:0.0} % (Blutmond {pbm:0.0} %) mit Munition {bagAmmo:0} %, Küche {string.Join("/", kinds.Select(kv => kv.Key + " " + kv.Value))}");
+    }
+
+    private static (bool, string) LootStageRule2()
+    {
+        // R-L5: Tier-Kurven und Qualität nach Beutestufe wie UL
+        bool tiers = LootData.TierFactor(1, 0) == 0.1f && MathF.Abs(LootData.TierFactor(1, 20) - 1f) < 1e-4f && LootData.TierFactor(1, 70) == 0.05f
+            && LootData.TierFactor(2, 5) == 0f && LootData.TierFactor(2, 10) > 0f && LootData.TierFactor(3, 40) == 0f && LootData.TierFactor(0, 0) == 1f;
+        static float AvgQ(int ls) { float sum = 0; for (ulong s = 1; s <= 2000; s++) sum += LootData.Quality(s * 7 + 3, "werkstatt", ls); return sum / 2000f; }
+        static int MinQ(int ls) { int m = 6; for (ulong s = 1; s <= 2000; s++) m = Math.Min(m, LootData.Quality(s * 7 + 3, "werkstatt", ls)); return m; }
+        static int MaxQ(int ls) { int m = 1; for (ulong s = 1; s <= 2000; s++) m = Math.Max(m, LootData.Quality(s * 7 + 3, "werkstatt", ls)); return m; }
+        float a1 = AvgQ(1), a30 = AvgQ(30), a150 = AvgQ(150);
+        bool qual = MaxQ(1) <= 2 && a1 < a30 && a30 < a150 && MinQ(150) >= 3 && MaxQ(150) == 6;
+        static int Count(string id, int ls) { int n = 0; for (ulong s = 1; s <= 3000; s++) n += LootData.Roll(Rng.Mix(s, 9), "bunker_technik", LootState.Normal, ls).GetValueOrDefault(id); return n; }
+        int h1 = Count("vorschlaghammer", 1), h20 = Count("vorschlaghammer", 20);
+        bool ok = tiers && qual && h20 > 3 * h1;
+        return (ok, $"Tier-Kurven ok={tiers}; Qualität Ø Beutestufe 1/30/150: {a1:0.00}/{a30:0.00}/{a150:0.00} (höchstens {MaxQ(1)} bei 1, mindestens {MinQ(150)} bei 150); Vorschlaghammer (Tier 1) Beutestufe 1: {h1}, 20: {h20}");
     }
 
     private static float LootValue(string table, LootState st)
@@ -152,43 +343,115 @@ public static class GameDesignTest
         return (ok && req, "Marken je Kiste gut/zerstört/völlig: " + string.Join(", ", parts) + (req ? ", Pflichtfund bleibt" : ", Pflichtfund FEHLT"));
     }
 
-    // Eingefrorene alte Fassung aus Inventory.cs (bis 7.12.), nur als Vergleich für R-L2.
-    private static Dictionary<string, int> LegacyRollLoot(ulong seed, string table)
+    private static (bool, string) WeaponSources()
     {
-        var r = new Rng(seed);
-        var res = new Dictionary<string, int>();
-        (string id, float w, int min, int max)[] entries = table switch
-        {
-            "haus" => new[] { ("leere_flasche", 10f, 1, 2), ("schatzkarte", 2f, 1, 1), ("marken", 8f, 2, 8), ("konserve", 25f, 1, 2), ("wasser", 22f, 1, 2), ("verband", 10f, 1, 2), ("stoff", 20f, 1, 3), ("schrott", 15f, 1, 2), ("holz", 10f, 1, 3), ("schiene", 3f, 1, 1) },
-            "scheune" => new[] { ("axt", 6f, 1, 1), ("holz", 35f, 2, 5), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 10f, 1, 1), ("wasser", 8f, 1, 1), ("schaufel", 5f, 1, 1), ("spitzhacke", 3f, 1, 1), ("stein", 12f, 1, 4) },
-            "laden" => new[] { ("marken", 15f, 4, 15), ("konserve", 40f, 1, 4), ("wasser", 35f, 1, 3), ("verband", 10f, 1, 2) },
-            "bunker_vorrat" => new[] { ("konserve", 40f, 2, 5), ("wasser", 40f, 2, 4), ("verband", 10f, 1, 3), ("schaufel", 4f, 1, 1) },
-            "bunker_technik" => new[] { ("schrott", 30f, 1, 4), ("sicherung", 8f, 1, 1), ("vorschlaghammer", 6f, 1, 1), ("spitzhacke", 6f, 1, 1), ("stoff", 10f, 1, 2) },
-            "bunker_kranken" => new[] { ("verband", 35f, 2, 5), ("schiene", 20f, 1, 2), ("antibiotika", 25f, 1, 3), ("wasser", 10f, 1, 2) },
-            "bunker_lager" => new[] { ("schatzkarte", 5f, 1, 1), ("marken", 10f, 5, 20), ("konserve", 25f, 1, 3), ("wasser", 20f, 1, 3), ("stoff", 15f, 1, 3), ("schrott", 15f, 1, 3), ("spitzhacke", 4f, 1, 1), ("vorschlaghammer", 4f, 1, 1) },
-            "keller" => new[] { ("schatzkarte", 4f, 1, 1), ("konserve", 35f, 1, 4), ("brunnenwasser", 20f, 1, 3), ("holz", 20f, 1, 3), ("schrott", 15f, 1, 2), ("schaufel", 5f, 1, 1), ("stoff", 10f, 1, 2) },
-            "bunker_labor" => new[] { ("antibiotika", 25f, 1, 3), ("verband", 20f, 1, 4), ("laborbesteck", 20f, 1, 2), ("forschungsakte", 8f, 1, 1), ("schrott", 15f, 1, 2) },
-            "bunker_archiv" => new[] { ("forschungsakte", 25f, 1, 2), ("stoff", 20f, 1, 3), ("sicherung", 10f, 1, 1), ("schrott", 10f, 1, 2) },
-            "bunker_geheim" => new[] { ("schatzkarte", 12f, 1, 1), ("marken", 20f, 20, 60), ("forschungsakte", 45f, 1, 3), ("antibiotika", 30f, 2, 4), ("vorschlaghammer", 10f, 1, 1), ("laborbesteck", 20f, 1, 2), ("konserve", 20f, 2, 5) },
-            "bunker_sicherung" => new[] { ("schrott", 30f, 1, 2), ("stoff", 20f, 1, 2) },
-            "kueche" => new[] { ("leere_flasche", 15f, 1, 3), ("kochtopf", 6f, 1, 1), ("konserve", 40f, 1, 3), ("wasser", 30f, 1, 3), ("stoff", 10f, 1, 1), ("schrott", 8f, 1, 1) },
-            "schlafzimmer" => new[] { ("schatzkarte", 3f, 1, 1), ("marken", 10f, 2, 10), ("stoff", 35f, 1, 3), ("verband", 20f, 1, 2), ("schiene", 6f, 1, 1), ("antibiotika", 4f, 1, 1), ("wasser", 10f, 1, 1) },
-            "lager" => new[] { ("stein", 10f, 1, 3), ("holz", 25f, 1, 4), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 12f, 1, 2), ("wasser", 10f, 1, 2), ("schaufel", 3f, 1, 1) },
-            "werkstatt" => new[] { ("axt", 5f, 1, 1), ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1), ("spitzhacke", 5f, 1, 1), ("vorschlaghammer", 5f, 1, 1), ("schaufel", 6f, 1, 1) },
-            _ => new[] { ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1) },
-        };
-        if (table == "bunker_sicherung") res["sicherung"] = 1;   // Pflichtfund vor der Stromsperre (01b)
-        int rolls = r.Int(1, 4);
-        float total = entries.Sum(e => e.w) + 20f; // 20 = nichts
-        for (int k = 0; k < rolls; k++)
-        {
-            float x = r.Range(0, total), acc = 0;
-            foreach (var e in entries)
+        int boxes = 0, ammoBoxes = 0, pistols = 0, ammo = 0;
+        foreach (var table in Inventory.LootTables)
+            for (ulong s = 1; s <= 1000; s++)
             {
-                acc += e.w;
-                if (x < acc) { res[e.id] = (res.TryGetValue(e.id, out var c) ? c : 0) + r.Int(e.min, e.max + 1); break; }
+                var l = Inventory.RollLoot(Rng.Mix(s, 31), table, LootState.Normal); boxes++;
+                if (l.TryGetValue("munition_9x18", out var a)) { ammoBoxes++; ammo += a; }
+                pistols += l.GetValueOrDefault("makarov_pm");
             }
+        float ammoPct = 100f * ammoBoxes / boxes, pistolPct = 100f * pistols / boxes;
+        var t = new Trader { PriceFactor = 1f, Tier = 3 };
+        bool trader = Enumerable.Range(0, 20).Any(p => Trade.RollStock(t, p, 77).ContainsKey("makarov_pm")) && Trade.RollStock(new Trader { PriceFactor = 1f, Tier = 1 }, 0, 77).GetValueOrDefault("makarov_pm") == 0;
+        var rec = Craft.All.FirstOrDefault(r => r.Out.id == "munition_9x18");
+        // UL (R-W3): Patrone = Spitze + Pulver + Hülse am Ballistiktisch, Pulver an der Chemiestation, Spitzen/Hülsen an der Schmiede
+        bool chain = Craft.All.Any(r => r.Out.id == "schiesspulver" && r.Station == StationKind.Chemie) && Craft.All.Any(r => r.Out.id == "geschossspitze" && r.Station == StationKind.Schmiede)
+            && Craft.All.Any(r => r.Out.id == "patronenhuelse" && r.Station == StationKind.Schmiede) && Craft.Kits.GetValueOrDefault("ballistiktisch") == StationKind.Ballistik;
+        bool craft = rec != null && rec.Station == StationKind.Ballistik && rec.In.Select(x => x.id).OrderBy(x => x).SequenceEqual(new[] { "geschossspitze", "patronenhuelse", "schiesspulver" }) && chain && Craft.Knowledge.ContainsKey(rec.Knowledge ?? "");
+        // selten: Patronen in 3–12 % der Kisten, Pistole in 0,2–1,5 % der Kisten
+        bool ok = ammoPct is >= 3f and <= 12f && pistolPct is >= 0.2f and <= 1.5f && trader && craft;
+        return (ok, $"Patronen in {ammoPct:0.0} % der Kisten (Ø {(ammoBoxes > 0 ? ammo / (float)ammoBoxes : 0):0.0}), Makarov {pistolPct:0.00} %, Händler ab Stufe 2 {trader}, Kette nach UL (Ballistiktisch, Chemie, Schmiede) {craft}");
+    }
+
+    private static (bool, string) WeaponPartsRule()
+    {
+        var rec = Craft.All.FirstOrDefault(r => r.Out.id == "makarov_pm");
+        string[] need = { "teil_pistole_rahmen", "teil_pistole_schlitten", "teil_pistole_lauf", "teil_pistole_magazin", "teil_federsatz" };
+        bool recipe = rec != null && rec.Station == StationKind.Ballistik && rec.Knowledge == "pistolenbau" && need.All(n => rec.In.Any(x => x.id == n));
+        bool defs = need.All(n => Inventory.Defs.ContainsKey(n) && Trade.Value.ContainsKey(n));
+        var found = new HashSet<string>();
+        foreach (var table in Inventory.LootTables)
+            for (ulong s = 1; s <= 600; s++) foreach (var id in Inventory.RollLoot(Rng.Mix(s, 53), table).Keys) found.Add(id);
+        bool loot = need.All(found.Contains);
+        bool spring = !Craft.All.Any(r => r.Out.id == "teil_federsatz");   // UL: Federn nur Fund oder Händler
+        int craftValue = Trade.CraftValue.GetValueOrDefault("makarov_pm"), value = Trade.Value["makarov_pm"];
+        bool fair = craftValue > 0 && craftValue <= value && craftValue >= value * 0.8f;
+        bool futureTables = LootData.D.Tables.ContainsKey("polizei") && LootData.D.Tables.ContainsKey("waffenschrank");
+        bool ok = recipe && defs && loot && spring && fair && futureTables;
+        return (ok, $"Montage Ballistiktisch mit Wissen {recipe}, Teile bewertet {defs}, alle Teile als Beute {loot}, Federsatz nur Fund/Händler {spring}, Herstellwert {craftValue} zu Grundwert {value}, Tabellen Polizei/Waffenschrank {futureTables}");
+    }
+
+    private static readonly string[] WiredKeys = { "tageslaenge", "blutmond_intervall", "blutmond_fenster", "blutmond_warnung", "blutmond_gegner_max", "zombie_tempo_tag", "zombie_tempo_nacht", "beute_menge", "hunger_faktor", "durst_faktor", "erfahrung_faktor" };
+
+    private static (bool, string) SettingsValid()
+    {
+        var all = GameRules.D.Settings; var bad = new List<string>();
+        foreach (var g in all.GroupBy(d => d.Key).Where(g => g.Count() > 1)) bad.Add("doppelt " + g.Key);
+        foreach (var d in all)
+        {
+            if (string.IsNullOrEmpty(d.Name) || string.IsNullOrEmpty(d.Category)) bad.Add("ohne Name/Kategorie " + d.Key);
+            float v = GameRules.DefaultOf(d);
+            if (d.Range is { Length: 2 } && (v < d.Range[0] || v > d.Range[1] || d.Range[0] >= d.Range[1])) bad.Add($"{d.Key} {v} außerhalb {d.Range[0]}–{d.Range[1]}");
+            if (d.Type == "auswahl" && (d.Options == null || d.Options.Length < 2)) bad.Add("Auswahl ohne Optionen " + d.Key);
         }
-        return res;
+        var wired = all.Where(d => d.Wired).Select(d => d.Key).OrderBy(k => k).ToArray();
+        if (!wired.SequenceEqual(WiredKeys.OrderBy(k => k))) bad.Add("eingebaut: " + string.Join(",", wired));
+        return (bad.Count == 0 && all.Count >= 30, bad.Count == 0 ? $"{all.Count} Einstellungen, {wired.Length} eingebaut" : string.Join("; ", bad.Take(6)));
+    }
+
+    private static (bool, string) SettingsGraphics()
+    {
+        var g = GameRules.D.Graphics;
+        bool basic = g.Groups.Length == 8 && g.Presets.Contains(g.Default) && g.Source == "docs/GRAFIKOPTIONEN.md";
+        string file = System.IO.Path.Combine(Godot.ProjectSettings.GlobalizePath("res://"), "..", g.Source ?? "");
+        if (!System.IO.File.Exists(file)) return (basic, $"OFFEN: GRAFIKOPTIONEN.md fehlt ({g.Source} noch nicht auf main, Abgleich der {g.Groups.Length} Gruppen nicht möglich). Sobald die Datei auf main liegt, wird das ein Fehler (Ober-QS P2).");
+        var heads = System.IO.File.ReadAllLines(file).Where(l => l.StartsWith("## ")).Select(l => l[3..].TrimStart('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', ' ')).ToHashSet();
+        var missing = g.Groups.Where(x => !heads.Contains(x)).ToList();
+        return (basic && missing.Count == 0, missing.Count == 0 ? $"{g.Groups.Length} Gruppen wie in {g.Source}, Standard {g.Default}" : "fehlt in GRAFIKOPTIONEN.md: " + string.Join(", ", missing));
+    }
+
+    private static (bool, string) SettingsDefaultsIdentity()
+    {
+        GameRules.ResetAll();
+        var bm = new BloodMoonSettings(); var clock = new WorldClock();
+        GameRules.Apply(clock, bm);
+        var bad = new List<string>();
+        void Eq(string k, float code) { if (GameRules.Get(k) != code) bad.Add($"{k} {GameRules.Get(k)}≠{code}"); }
+        Eq("tageslaenge", (float)clock.RealMinutesPerDay); Eq("blutmond_intervall", bm.Interval); Eq("blutmond_fenster", bm.Window);
+        Eq("blutmond_warnung", bm.WarnHour); Eq("blutmond_gegner_max", bm.AliveMax);
+        Eq("tageslaenge", 60f); Eq("blutmond_intervall", 7); Eq("blutmond_gegner_max", 150);
+        if (GameRules.ZombieSpeedDay != 1f || GameRules.ZombieSpeedNight != 1f || GameRules.LootAmount != 1f || GameRules.HungerRate != 1f || GameRules.ThirstRate != 1f) bad.Add("Faktor ≠ 1");
+        return (bad.Count == 0, bad.Count == 0 ? "Uhr 60 min/Tag, Blutmond alle 7±1 Tage ab 18 Uhr Warnung, 150 Gegner, alle Faktoren 100 %" : string.Join("; ", bad));
+    }
+
+    private static int LootSum(int n) { int sum = 0; for (ulong s = 1; s <= (ulong)n; s++) foreach (var c in Inventory.RollLoot(s * 104729UL, "_standard").Values) sum += c; return sum; }
+
+    private static (bool, string) SettingsTakeEffect()
+    {
+        try
+        {
+            GameRules.ResetAll();
+            int baseLoot = LootSum(3000);
+            GameRules.Set("beute_menge", 200); int dbl = LootSum(3000);
+            float lootRatio = dbl / (float)baseLoot;
+            GameRules.Set("hunger_faktor", 0); GameRules.Set("durst_faktor", 200);
+            var sv = new Survival(); float f0 = sv.Food, w0 = sv.Water; sv.Tick(1f, false, 60);
+            var sv1 = new Survival(); GameRules.Set("durst_faktor", 100); sv1.Tick(1f, false, 60);
+            bool hungerOk = sv.Food == f0 && MathF.Abs((w0 - sv.Water) - 2f * (w0 - sv1.Water)) < 1e-3f;
+            GameRules.Set("zombie_tempo_nacht", 150);
+            bool zOk = GameRules.ZombieSpeedNight == 1.5f && GameRules.ZombieSpeedDay == 1f;
+            float clamped = GameRules.Set("tageslaenge", 1000);
+            GameRules.Set("blutmond_intervall", 14); GameRules.Set("blutmond_gegner_max", 64);
+            var clock = new WorldClock(); var bm = new BloodMoonSettings(); GameRules.Apply(clock, bm);
+            bool applyOk = clamped == 240f && clock.RealMinutesPerDay == 240 && bm.Interval == 14 && bm.AliveMax == 64 && bm.Window == 1;
+            bool saveOk = GameRules.SaveUser().Contains("blutmond_intervall") && !GameRules.SaveUser().Contains("blutmond_fenster");
+            GameRules.ResetAll(); bool loadOk = GameRules.LoadUser("{\"beute_menge\": 50, \"gibt_es_nicht\": 3}") == null && GameRules.LootAmount == 0.5f;
+            bool ok = lootRatio > 1.8f && lootRatio < 2.2f && hungerOk && zOk && applyOk && saveOk && loadOk;
+            return (ok, $"Beute ×{lootRatio:0.00} bei 200 %, Hunger 0 % ok={hungerOk}, Durst 200 % doppelt, Zombies nachts 150 % ok={zOk}, Tageslänge 1000→{clamped}, Uhr/Blutmond übernommen={applyOk}, Datei nur Geändertes={saveOk}, Laden={loadOk}");
+        }
+        finally { GameRules.ResetAll(); }
     }
 }

@@ -20,3 +20,7 @@ game/assets/models/kisten/*.png
 game/assets/models/kisten/*.png.import
 game/assets/models/kisten/*.jpg
 game/assets/models/kisten/*.jpg.import
+# Testwerkzeuge (Fehlerberichte des Spiels, Nachtlauf-Daten, Discord-Geheimnisse)
+fehlerberichte/
+_nachtlauf_daten/
+_geheim/

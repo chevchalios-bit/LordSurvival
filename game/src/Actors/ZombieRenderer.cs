@@ -151,7 +151,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
 
         for (int i = 0; i < ZombieSim.Capacity; i++)
         {
-            if (_sim.State[i] == ZState.Free) { _clip[i] = -1; continue; }
+            if (_sim.State[i] == ZState.Free || _sim.Off(i)) { _clip[i] = -1; continue; }   // Hordennacht: abgeschaltet (10g)
             _sim.Lerped(i, frac, out float zx, out float zy, out float zz);
             int tint = _sim.Tint[i];
             var vd = _vat.Variants[tint % nv];
@@ -245,7 +245,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         float minX = float.MaxValue, minY = float.MaxValue, minZ = float.MaxValue, maxX = float.MinValue, maxY = float.MinValue, maxZ = float.MinValue;
         for (int i = 0; i < ZombieSim.Capacity; i++)
         {
-            if (_sim.State[i] == ZState.Free) continue;
+            if (_sim.State[i] == ZState.Free || _sim.Off(i)) continue;   // Hordennacht: abgeschaltet (10g)
             _sim.Lerped(i, frac, out float zx, out float zy, out float zz);
             float dx = zx - cp.X, dz = zz - cp.Z, dy = zy - cp.Y;
             float d2 = dx * dx + dz * dz;
