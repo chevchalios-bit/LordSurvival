@@ -19,8 +19,11 @@ public partial class ZombieRenderer : MultiMeshInstance3D
     // Schatten nur für die nächsten N Zombies (Leistungsprüfer 8.12.: Zombie-Schatten = ~3 ms p99 bei 400 Jägern).
     // LS_ZOMBIE_SCHATTEN_N=<n> (Standard 24), LS_AUS=zombieschatten = keiner. Diese N laufen als eigene Nur-Schatten-Instanzen
     // mit dem vollen Modell, alle sichtbaren Stufen werfen selbst keinen Schatten mehr.
-    public static readonly int SchattenN = LordSurvival.Env.EnvController.Aus("zombieschatten") ? 0
-        : int.TryParse(OS.GetEnvironment("LS_ZOMBIE_SCHATTEN_N"), out var sn) && sn >= 0 ? sn : 24;
+    // Grafikoption „Zombie-Schatten“ (aus/12/24/50/alle, Leistungsprüfer 8.12.); die Messschalter gehen vor.
+    private static readonly int SchattenEnv = LordSurvival.Env.EnvController.Aus("zombieschatten") ? 0
+        : int.TryParse(OS.GetEnvironment("LS_ZOMBIE_SCHATTEN_N"), out var sn) && sn >= 0 ? sn : -1;
+    public static int SchattenN => SchattenEnv >= 0 ? SchattenEnv
+        : LordSurvival.UI.Menu.GameSettings.ZombieShadowCounts[Math.Clamp(LordSurvival.UI.Menu.GameSettings.Current.ZombieShadows, 0, 4)];
     private float[] _d2s = new float[1024];
     // Messschalter LS_AUS=zombieschatten: Zombies werfen keine Schatten
     private static ShadowCastingSetting ZSchatten => LordSurvival.Env.EnvController.Aus("zombieschatten") ? ShadowCastingSetting.Off : ShadowCastingSetting.On;
@@ -112,7 +115,8 @@ public partial class ZombieRenderer : MultiMeshInstance3D
         int total = 0, far = 0; CorpsesDrawn = 0;
         // Schwelle für die nächsten N: Abstände aller aktiven Zombies sammeln, N-ten kleinsten Wert nehmen (ohne Zuweisung)
         float schattenD2 = -1f;
-        if (SchattenN > 0)
+        int sN = SchattenN;
+        if (sN > 0)
         {
             int m = 0;
             for (int i = 0; i < ZombieSim.Capacity; i++)
@@ -122,7 +126,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
                 if (m == _d2s.Length) Array.Resize(ref _d2s, m * 2);
                 _d2s[m++] = (sx - cp.X) * (sx - cp.X) + (sz - cp.Z) * (sz - cp.Z);
             }
-            if (m > 0) { Array.Sort(_d2s, 0, m); schattenD2 = _d2s[Math.Min(SchattenN, m) - 1]; }
+            if (m > 0) { Array.Sort(_d2s, 0, m); schattenD2 = _d2s[Math.Min(sN, m) - 1]; }
         }
         int schattenZahl = 0;
 
@@ -176,7 +180,7 @@ public partial class ZombieRenderer : MultiMeshInstance3D
             if (d2 > 900f && (dx * cf.X + dy * cf.Y + dz * cf.Z) < -0.2f * MathF.Sqrt(d2 + dy * dy)) continue;
             float gz = GoreOf?.Invoke(i) ?? LordSurvival.Vfx.VfxSystem.I?.PackedFor(i) ?? 0f;
             Put(tint % nv, Stufe(vd, d2), zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, gz, i);
-            if (d2 <= schattenD2 && schattenZahl < SchattenN)
+            if (d2 <= schattenD2 && schattenZahl < sN)
             {
                 schattenZahl++;
                 Put(tint % nv, 2, zx, zy, zz, heading, _sim.Scale[i] * vd.Norm, ci, _ct[i], ((tint * 37) & 255) / 255f, gz, i);

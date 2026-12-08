@@ -176,6 +176,8 @@ public partial class SettingsWindow : DesignScreen
                 Seg("Qualität", "Gesamtvoreinstellung für Schatten, Sichtweite, Gras und Effekte. „Hoch“ ist die Referenz für die Messung (143 echte FPS bei 1440p).",
                     new[] { "Niedrig", "Mittel", "Hoch (Referenz)" }, 2 - s.Quality, k => s.Quality = 2 - k);
                 Seg("Sichtfeld", "Blickwinkel der Kamera in Grad.", new[] { "70°", "80°", "90°", "100°" }, Math.Clamp((s.Fov - 70) / 10, 0, 3), k => s.Fov = 70 + k * 10);
+                Seg("Zombie-Schatten", "Wie viele der nächsten Zombies einen Schatten werfen. Jeder Schatten kostet Grafikleistung, in der Hordennacht deutlich.",
+                    new[] { "aus", "12", "24", "50", "alle" }, Math.Clamp(s.ZombieShadows, 0, 4), k => s.ZombieShadows = k);
                 Group("Anzeige · grau = später (Master 10e)");
                 Seg("Anzeigemodus", "Exklusives Vollbild, randloses Fenster oder Fenster.", new[] { "Exklusives Vollbild", "Randlos", "Fenster" }, 1, _ => { }, true);
                 Seg("Auflösung", "Fenstergröße im Fenstermodus.", new[] { "1920 × 1080", "2560 × 1440", "3840 × 2160" }, s.Resolution, k => s.Resolution = k, false, false);
