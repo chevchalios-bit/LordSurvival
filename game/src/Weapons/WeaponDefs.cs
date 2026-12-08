@@ -1,3 +1,4 @@
+using System.Linq;
 using System;
 using System.Collections.Generic;
 using System.Text.Json;
@@ -26,6 +27,8 @@ public sealed class WeaponDef
     public Vector3 VmVersatz;
     /// <summary>Nicken der ganzen Schwungbahn um das Auge (Grad, + = höher): Ausholen weiter aus dem Bild, Durchziehen im Bild.</summary>
     public float VmNicken;
+    /// <summary>Optional: Lage der Schwungbahn über die Phase, Stützpunkte (Phase, Nicken°, Gieren°), dazwischen weich gemischt. Ersetzt vm_nicken.</summary>
+    public Vector3[] VmKurve;
     /// <summary>Beidhändige Clips: Griffstelle der rechten Hand längs des Stiels ab Marker Hand_R (m, Richtung Kopf).</summary>
     public float ClipGriffR;
     // ---- Schusswaffen (klasse "pistole"/"gewehr") ----
@@ -78,7 +81,9 @@ public static class WeaponDefs
             if (e.TryGetProperty("kick", out var kk) && kk.GetArrayLength() == 2) d.Kick = new Vector2(kk[0].GetSingle(), kk[1].GetSingle());
             if (e.TryGetProperty("schwung_clip", out var sc) && sc.ValueKind == JsonValueKind.String)
             {
-                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.VmNicken = Num(e, "vm_nicken", 0f); d.ClipGriffR = Num(e, "clip_griff_r", 0f);
+                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.VmNicken = Num(e, "vm_nicken", 0f);
+                if (e.TryGetProperty("vm_kurve", out var vk) && vk.ValueKind == JsonValueKind.Array)
+                    d.VmKurve = vk.EnumerateArray().Select(k => new Vector3(k[0].GetSingle(), k[1].GetSingle(), k[2].GetSingle())).ToArray(); d.ClipGriffR = Num(e, "clip_griff_r", 0f);
                 // Dauer und Trefferzeit kommen 1:1 aus dem Clip
                 if (ClipTiming(d.SchwungClip) is (float du, float tr)) { d.Dauer = du; d.Treffer = tr / du; }
             }

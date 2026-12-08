@@ -64,6 +64,7 @@ public partial class WeaponRig : Node3D
     public float? DebugDrehung;
     /// <summary>Lage der Waffe relativ zum Rig nach der Lösung (für das Einmessen der Haltelagen).</summary>
     public Transform3D WeaponLocal => _weapon.Transform;
+    public Node3D WeaponNode => _weapon;
     private readonly Node3D _virtR = new() { Name = "FaustR" }, _virtL = new() { Name = "FaustL" }, _restL = new() { Name = "RuheL" };
     private string _curId = "\0", _wantId;
     private float _equip = 0f;     // 0 weg, 1 bereit
@@ -654,10 +655,10 @@ public partial class WeaponRig : Node3D
             }
         }
         else if (_mag != null && !_mag.Visible) _mag.Visible = true;
-        var dbg = OS.GetEnvironment("LS_HALT_DBG") is { Length: > 0 } hd ? hd.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray() : null;
+        var dbg = HaltDbgTest;
         float hipPitch = dbg != null ? dbg[0] : HueftNeigung;
         var hipOff = HueftVersatz; float hipYaw = HueftGier;
-        if (OS.GetEnvironment("LS_HUEFTE") is { Length: > 0 } lh) { var q = lh.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); hipOff = new Vector3(q[0], q[1], q[2]); hipPitch = q[3]; if (q.Length > 4) hipYaw = q[4]; }
+        if (HuefteTest is { } q) { hipOff = new Vector3(q[0], q[1], q[2]); hipPitch = q[3]; if (q.Length > 4) hipYaw = q[4]; }
         var aimOff = dbg != null ? new Vector3(0f, dbg[1], dbg[2]) : ZielVersatz;
         var off = vers + hipOff * (1f - Aim) + _swayPos.X + _movePos.X + _land.X + _kickPos.X * 0.05f + new Vector3(-0.04f, -0.30f, 0.08f) * rw;
         off += aimOff * Aim;
@@ -700,8 +701,23 @@ public partial class WeaponRig : Node3D
 
     private Transform3D _armsRest;
     // Prüfhilfen der Vorschau (LS_VM "x,y,z", LS_VM_NICK Grad): einmal gelesen, nicht pro Bild
+    private static float[] EnvFloats(string name) => OS.GetEnvironment(name) is { Length: > 0 } v ? v.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray() : null;
+    private static readonly float[] HaltDbgTest = EnvFloats("LS_HALT_DBG"), HuefteTest = EnvFloats("LS_HUEFTE");
     private static readonly Vector3? VmTest = OS.GetEnvironment("LS_VM") is { Length: > 0 } lv ? ParseVec(lv) : null;
     private static readonly float? VmNickTest = OS.GetEnvironment("LS_VM_NICK") is { Length: > 0 } ln ? float.Parse(ln, System.Globalization.CultureInfo.InvariantCulture) : null;
+    private static readonly Vector3[] VmKurveTest = OS.GetEnvironment("LS_VM_KURVE") is { Length: > 0 } lk ? lk.Split(';').Select(ParseVec).ToArray() : null;
+    /// <summary>Nicken/Gieren der Schwungbahn zur Phase: Stützpunkte (Phase, Nicken, Gieren), weich (smoothstep) dazwischen.</summary>
+    internal static (float nick, float gier) KurveBei(Vector3[] k, float ph)
+    {
+        if (ph <= k[0].X) return (k[0].Y, k[0].Z);
+        for (int i = 1; i < k.Length; i++)
+            if (ph <= k[i].X)
+            {
+                float u = (ph - k[i - 1].X) / MathF.Max(1e-4f, k[i].X - k[i - 1].X); u = u * u * (3 - 2 * u);
+                return (Mathf.Lerp(k[i - 1].Y, k[i].Y, u), Mathf.Lerp(k[i - 1].Z, k[i].Z, u));
+            }
+        return (k[^1].Y, k[^1].Z);
+    }
     private static Vector3 ParseVec(string v) { var q = v.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); return new Vector3(q[0], q[1], q[2]); }
     private Quaternion[] _clipRest = new Quaternion[64];
     private bool _armsRestSet;
@@ -735,9 +751,11 @@ public partial class WeaponRig : Node3D
         var (m0, a0, w0) = c.Bahn[i0]; var (m1, a1, w1) = c.Bahn[i1];
         var vm = VmTest ?? Def.VmVersatz;
         var bahnF = BahnFrame(m0.Lerp(m1, fr) + vm, a0.Lerp(a1, fr), w0.Lerp(w1, fr) + vm);
-        float nick = VmNickTest ?? Def.VmNicken;
-        var nickB = nick != 0f ? new Basis(Vector3.Right, Mathf.DegToRad(nick)) : Basis.Identity;
-        if (nick != 0f) bahnF = new Transform3D(nickB, Vector3.Zero) * bahnF;
+        var kurve = VmKurveTest ?? Def.VmKurve;
+        float nick = VmNickTest ?? Def.VmNicken, gier = 0f;
+        if (kurve != null && kurve.Length > 0) (nick, gier) = KurveBei(kurve, ph);
+        var nickB = nick != 0f || gier != 0f ? new Basis(Vector3.Up, Mathf.DegToRad(gier)) * new Basis(Vector3.Right, Mathf.DegToRad(nick)) : Basis.Identity;
+        if (nick != 0f || gier != 0f) bahnF = new Transform3D(nickB, Vector3.Zero) * bahnF;
         var gripInHand = GripInHand();
         var rigInv = GlobalTransform.AffineInverse();
         var hand = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);

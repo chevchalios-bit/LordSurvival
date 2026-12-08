@@ -332,12 +332,16 @@ public static class WaffenTest
             var d = WeaponDefs.Get("axt"); float tr = d.Treffer;
             rig.DebugPhase = tr * 0.55f; Run(2); var pA = cam.ToLocal(rig.GripR.GlobalPosition);
             rig.DebugPhase = MathF.Min(0.9f, tr + 0.2f); Run(2); var pD = cam.ToLocal(rig.GripR.GlobalPosition);
+            // Treffmoment: Axtblatt nahe am Fadenkreuz (Ober-QS 8.12.: Blatt in der Bildmitte)
+            rig.DebugPhase = tr; Run(2);
+            var ka = Find(rig.WeaponNode, "Klinge_A"); var kb = Find(rig.WeaponNode, "Klinge_B");   // nur das aktuelle Modell
+            float blattWinkel = ka == null || kb == null ? 999f : Mathf.RadToDeg(cam.ToLocal((ka.GlobalPosition + kb.GlobalPosition) * 0.5f).AngleTo(Vector3.Forward));
             float halb = Mathf.DegToRad(cam.Fov * 0.5f);
             bool durchImBild = pD.Z < 0 && -pD.Y < -pD.Z * MathF.Tan(halb) && pD.Length() < 1.2f;
             bool ausholFrei = pA.Y > -pA.Z * MathF.Tan(halb) || pA.Z > 0;   // Griff über dem Bildrand oder hinter der Kamera
-            ok = durchImBild && ausholFrei;
+            ok = durchImBild && ausholFrei && blattWinkel < 10f;
             PerfNoteNah = $"{sb}max {maxUs:0} µs/Bild, {maxB} B/Bild (Debug-Build ohne Grafik)";
-            return (ok, $"Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen Griff {pD} ({(durchImBild ? "im Bild" : "AUS DEM BILD")}); {PerfNoteNah}");
+            return (ok, $"Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen Griff {pD} ({(durchImBild ? "im Bild" : "AUS DEM BILD")}), Treffen Blatt {blattWinkel:0.0}° neben dem Fadenkreuz; {PerfNoteNah}");
         }
         finally { cam.Free(); }
     }
