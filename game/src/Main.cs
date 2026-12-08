@@ -2709,20 +2709,12 @@ public partial class Main : Node3D
             if (e.Length < 3 || e[0] < 0 || e[0] >= _structs.Count) continue;
             var st = _structs[e[0]];
             if (e[1] < 0 || e[1] >= st.Pieces.Count) continue;
-            var lp = st.Pieces[e[1]];
-            if (e[2] == 0) st.Kill(e[1]);
-            else lp.Hp = d.HpLegacy ? MathF.Min(lp.MaxHp, e[2] / 10f / Structure.OldHpFor(lp.Mat) * lp.MaxHp) : e[2] / 10f;   // Format ≤ 3: anteilig auf Vorbild-Werte
+            if (e[2] == 0) st.Kill(e[1]); else st.Pieces[e[1]].Hp = e[2] / 10f;
             touched.Add(st);
         }
         foreach (var st in touched) st.RebuildNow();
         foreach (var b in d.Powered) _iw.PowerOn(b);
-        foreach (var (id, hp) in d.InteractHp)
-        {
-            if (id < 0 || id >= _iw.All.Count) continue;
-            var it = _iw.All[id];
-            float oldMax = it.Kind == IKind.Door && it.Bunker >= 0 && it.MaxHp == BunkerFactory.BunkerDoorHp ? BunkerFactory.OldBunkerDoorHp : InteractWorld.OldHpFor(it.Kind);
-            it.Hp = d.HpLegacy && oldMax > 0 ? MathF.Min(it.MaxHp, hp / oldMax * it.MaxHp) : hp;   // Format ≤ 3: anteilig
-        }
+        foreach (var (id, hp) in d.InteractHp) if (id >= 0 && id < _iw.All.Count) _iw.All[id].Hp = hp;
         foreach (var (id, state) in d.InteractStates) if (id >= 0 && id < _iw.All.Count) _iw.SetState(_iw.All[id], state);
         foreach (var b in d.BunkersFound) _bunkersFound.Add(b);
         foreach (var b in d.BunkersPopulated) _bunkersPopulated.Add(b);

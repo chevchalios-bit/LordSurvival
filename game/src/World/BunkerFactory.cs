@@ -161,12 +161,10 @@ public static class BunkerFactory
             var hinge = alongX ? new Vector3(m - DoorW / 2 + 0.03f, fl + 1.08f, line) : new Vector3(line, fl + 1.08f, m - DoorW / 2 + 0.03f);
             var door = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((DoorW - 0.06f) / 2, 0, 0), new Vector3(DoorW - 0.08f, 2.12f, 0.08f), Structure.Steel,
                 "Verrostete Stahltür im Hang, halb zugewachsen.", b.Id);
-            door.MaxHp = door.Hp = BunkerDoorHp;   // Metalltür im Vorbild 1.000 (Mmetal), Lord 8.12.
+            door.MaxHp = door.Hp = 1200;
             door.OpenYaw = side is 0 or 3 ? -MathF.PI / 2 * 0.95f : MathF.PI / 2 * 0.95f;
         }
     }
-
-    public const float BunkerDoorHp = 1000f, OldBunkerDoorHp = 1200f;
 
     private static Rect2 CellRect(WorldGen w, Rect2 r)
     {

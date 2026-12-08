@@ -83,7 +83,6 @@ public static partial class TestRunner
         Run(BlockBreakTest);
         Run(SameOutlineTest);
         Run(DoorBlocksTest);
-        Run(VorbildHpTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
         Run(BrickBondTest);
@@ -1131,7 +1130,7 @@ public static partial class TestRunner
         mixer.Queue.Add(new CraftJob { Recipe = "bau_ziegel_block", Count = 1 });
         d2.Stations.Add(fire); d2.Stations.Add(mixer);
         var notes2 = SaveSystem.Migrate(d2, out string err2);
-        bool v3 = notes2 != null && err2 == null && d2.FormatVersion == SaveSystem.FormatVersion && notes2.Count(n => n.StartsWith("Auftrag")) == 2;   // ab v4 kommt die Haltbarkeits-Notiz dazu
+        bool v3 = notes2 != null && err2 == null && d2.FormatVersion == 3 && notes2.Count == 2;
         bool fireRefund = fire.Queue.Count == 1 && fire.Queue[0].Recipe == "holzkohle" && fire.Output.GetValueOrDefault("lehm") == 6 && !fire.Output.ContainsKey("holzkohle");
         bool mixRefund = mixer.Queue.Count == 0 && mixer.Output.GetValueOrDefault("ziegel") == 6 && mixer.Output.GetValueOrDefault("betonmischung") == 1 && !mixer.Output.ContainsKey("moertel");
         bool again2 = SaveSystem.Migrate(d2, out _) is { Count: 0 };
@@ -1945,38 +1944,6 @@ public static partial class TestRunner
             (problems.Count == 0 ? "" : string.Join("; ", problems.Take(12)) + " · ") + $"{cats}; {parts} Teile, Ø {tris / (float)n:0} Dreiecke je Form, höchstens {maxTris} ({maxName}); verworfene Dubletten {Blocks.Duplicates}; Kollision weicht höchstens {colDev * 100:0.00} cm vom Sichtnetz ab (alle Formen × 48 Lagen); Kaltstart Katalog {Blocks.BuildMs} ms (statischer Konstruktor mit Dubletten-Abgleich), Formdaten ≈ {Blocks.MemoryBytes() / 1024} KB");
     }
 
-    private static void VorbildHpTest()
-    {
-        // Lord 8.12.: Haltbarkeit/Trefferpunkte vom Vorbild ableiten (materials.xml, blocks.xml). Werte, jede Form voll, Türen, Welt, Objekte, Umrechnung v3 → v4.
-        var problems = new List<string>();
-        var want = new Dictionary<BMat, float> { [BMat.Holz] = 500, [BMat.Blech] = 1000, [BMat.Ziegel] = 1200, [BMat.Putz] = 500, [BMat.Beton] = 5000, [BMat.Stahlbeton] = 5000, [BMat.Stahl] = 10000 };
-        foreach (var (m, hp) in want)
-            for (int s = 0; s < Blocks.Count; s++)
-                if (BaseBuilder.MaxHp((BShape)s, m) != hp) { problems.Add($"{m} Form {s}: {BaseBuilder.MaxHp((BShape)s, m)} statt {hp}"); break; }
-        (string k, BMat m, float hp)[] doors = { ("tuer_1x2", BMat.Holz, 1000), ("tuer_1x2", BMat.Blech, 5000), ("tuer_1x2", BMat.Stahl, 15000), ("doppeltuer_2x2", BMat.Holz, 1000),
-            ("luke_1x1", BMat.Holz, 750), ("luke_1x1", BMat.Blech, 3000), ("luke_1x1", BMat.Stahl, 21000), ("garagentor_3x3", BMat.Holz, 2000), ("garagentor_3x3", BMat.Blech, 10000), ("garagentor_3x3", BMat.Stahl, 30000), ("glas_1x1", BMat.Holz, 1) };
-        foreach (var (k, m, hp) in doors) if (BaseBuilder.DoorHp(BuildDoors.Find(k), m) != hp) problems.Add($"{k} {m}: {BaseBuilder.DoorHp(BuildDoors.Find(k), m)} statt {hp}");
-        (Mat m, float hp)[] world = { (Mat.Wood, 225), (Mat.Roof, 200), (Mat.Plaster, 500), (Mat.Brick, 1200), (Mat.Concrete, 2500), (Mat.Facade, 1200), (Mat.Steel, 7000), (Mat.Carpet, 5), (Mat.Glass, 1) };
-        foreach (var (m, hp) in world) if (Structure.HpFor(m) != hp) problems.Add($"Welt {m}: {Structure.HpFor(m)} statt {hp}");
-        (IKind k, float hp)[] objs = { (IKind.Door, 250), (IKind.Boards, 225), (IKind.Hatch, 750), (IKind.Grate, 2500), (IKind.Shelf, 200), (IKind.SecDoor, 15000) };
-        foreach (var (k, hp) in objs) if (InteractWorld.HpFor(k) != hp) problems.Add($"Objekt {k}: {InteractWorld.HpFor(k)} statt {hp}");
-        // Treffer bis zum Bruch wie im Vorbild: Holzblock mit Vorschlaghammer (70) 8 Schläge, Betonblock 72, Zombie (8–14) am Holzblock 36–63
-        int hitsWood = (int)MathF.Ceiling(BaseBuilder.MatHp(BMat.Holz) / 70f), hitsConc = (int)MathF.Ceiling(BaseBuilder.MatHp(BMat.Beton) / 70f);
-        // Umrechnung v3 → v4: Zustandsanteil bleibt
-        var d = new SaveData { FormatVersion = 3, Profile = "UL", Seed = "LORD-16" };
-        d.Builds.Add(new BuildRec { Shape = BShape.Block, Mat = BMat.Holz, Hp = BaseBuilder.OldMaxHp(BShape.Block, BMat.Holz) * 0.6f });
-        d.Builds.Add(new BuildRec { Shape = BShape.Platte, Mat = BMat.Beton, Hp = BaseBuilder.OldMaxHp(BShape.Platte, BMat.Beton) });
-        d.Builds.Add(new BuildRec { Door = "luke_1x1", Mat = BMat.Stahl, Hp = BaseBuilder.OldDoorHp(BuildDoors.Find("luke_1x1"), BMat.Stahl) * 0.25f });
-        var notes = SaveSystem.Migrate(d, out string err);
-        if (notes == null || err != null || d.FormatVersion != 4 || !d.HpLegacy) problems.Add($"Migration v3 → v4: {err}");
-        if (MathF.Abs(d.Builds[0].Hp - 300f) > 0.5f || MathF.Abs(d.Builds[1].Hp - 5000f) > 0.5f || MathF.Abs(d.Builds[2].Hp - 5250f) > 0.5f)
-            problems.Add($"Anteile nicht erhalten: {d.Builds[0].Hp:0}/{d.Builds[1].Hp:0}/{d.Builds[2].Hp:0}");
-        var d4 = new SaveData { Profile = "UL", Seed = "X" };
-        if (SaveSystem.Migrate(d4, out _) is not { Count: 0 } || d4.HpLegacy) problems.Add("neuer Stand wird umgerechnet");
-        Check("Haltbarkeit nach Vorbild (Lord 8.12.): Baustoffe, Öffnungsblöcke, Weltbauteile, Objekte, alte Stände anteilig", problems.Count == 0,
-            problems.Count == 0 ? $"Holz 500 … Stahl 10.000 für alle {Blocks.Count} Formen; Vorschlaghammer: Holzblock {hitsWood}, Betonblock {hitsConc} Schläge; v3 → v4 60 %/100 %/25 % erhalten" : string.Join("; ", problems.Take(8)));
-    }
-
     private static void DoorBlocksTest()
     {
         // M2-27h (Lord 8.12., MASSSTAB 3.2 Liste M): Öffnungen aus ganzen Blöcken. Maße, Kollision zu/offen, Halt, Spielstand, Rückbau.
@@ -2530,7 +2497,7 @@ public static partial class TestRunner
         int idx = bb.Recs.Count - 1;
         var pc = bb.St.Pieces[bb.PieceOfRec(idx)];
         pc.Hp = 50;
-        bool repair = bb.Repair(idx, inv) == null && MathF.Abs(pc.Hp - (50 + pc.MaxHp * 0.5f)) < 0.01f && inv.Count("brett") == 1;
+        bool repair = bb.Repair(idx, inv) == null && pc.Hp == 150 && inv.Count("brett") == 1;
         int walls = inv.Count("bau_holz_wand");
         bool whole = bb.Dismantle(idx, inv);
         bool dismantle = e2 == null && whole && inv.Count("bau_holz_wand") == walls + 1 && !bb.Occupied((10, 100, 10)) && bb.Settle() == 0;
