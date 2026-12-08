@@ -96,3 +96,4 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 - Prüfliste 0a Master-Abgleich eingeführt; Nachtrag 8.12. (A–I) mit Lords Wortlaut; I: übrige Zombies in der Hordennacht vollständig abgeschaltet (kein Takt/Zeichnen/Treffer/Wecken), Weckregel entfällt.
 - ENDFREIGABE claude/master-812 bei 8e5cf362 (Nachträge 7.12./8.12. in v18 txt+docx). Code für I folgt auf spiel-0.42 (Renderer/Treffer ohne Rest, Test, Leistung).
 - 0.42 a28f28e5 nicht frei (enthält #8 e4bac27c, gesperrt); Code-QS FREI 168/168. #38 Benchmark-Median Code frei, Bestätigung im nächsten Stand.
+- 09:55 Berlin: PR #8 0b9b8edd Nahkampf: Faust/Rohr/Machete frei (Grundgerüst), Leistung ok, Suite 164/164. P1 Axt „Treffen“: Blatt nicht im Bild, Arme hoch, Oberarm füllt Drittel. P2 Axt Ruhe nur Stiel, Faust Ruhe nur links. Nachträge J/K/L eingetragen (e31ede54).
