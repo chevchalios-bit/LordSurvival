@@ -200,7 +200,18 @@ public static class Art
         if (d.Board != 0f) m.SetShaderParameter("schaden_brett", d.Board);
         m.SetShaderParameter("spalten_je_kachel", d.Columns);
         if (d.InnerMetal > 0f) m.SetShaderParameter("schaden_metall", d.InnerMetal);
-        if (d.Brick is Vector2 br) m.SetShaderParameter("schaden_stein", br);
+        if (d.Brick is Vector2 br)
+        {
+            m.SetShaderParameter("schaden_stein", br);
+            // Fugenkarte des Scans (Bild-QS R6): Ausbrüche folgen den echten, unregelmäßigen Steinen im Bild statt einem festen Raster.
+            // Gilt nur ohne Spiegeln und Reihenversatz, sonst passt die Karte nicht mehr zur Albedo.
+            if (ResourceLoader.Exists(p + "stein_id.png") && !d.MirrorU && !d.MirrorV && d.StepV <= 0f)
+            {
+                m.SetShaderParameter("schaden_stein_id", GD.Load<Texture2D>(p + "stein_id.png"));
+                m.SetShaderParameter("schaden_stein_uv", new Vector2(1f / d.SizeM, 1f / (d.SizeV > 0f ? d.SizeV : d.SizeM)));
+                m.SetShaderParameter("schaden_stein_reihen", MathF.Round((d.SizeV > 0f ? d.SizeV : d.SizeM) / br.Y));
+            }
+        }
         if (d.Rebar > 0f) m.SetShaderParameter("schaden_bewehrung", d.Rebar);
         m.SetShaderParameter("stoss_fuge", d.Joint);
         m.SetShaderParameter("platten_je_kachel", d.Panels);

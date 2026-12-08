@@ -9,12 +9,30 @@ uniform float schaden_riss_dichte = 2.2;                             // Zellen j
 uniform float schaden_brett = 0.0;                                   // Brettbreite in m quer zur Faser: > 0 waagerechte Bretter, < 0 senkrechte Bretter (Holz −1/6): Risse enden an der Fuge
 uniform vec2 schaden_faser = vec2(1.0, 1.0);
 uniform vec2 schaden_stein = vec2(0.0);                              // Ziegel: Steinmaß (Länge, Reihenhöhe) in m; Ausbrüche ganzer Steine statt Flecken
+uniform sampler2D schaden_stein_id : filter_nearest, repeat_enable, hint_default_black;   // Ziegel-Scan: Steine je Reihe (R = ID, G/B = Abstand linke/rechte Fuge in 0,5 m, A = Stein)
+uniform vec2 schaden_stein_uv = vec2(0.0);                           // UV je Meter des Ziegel-Scans (wie uv_je_meter); 0 = Steinraster statt Karte
+uniform float schaden_stein_reihen = 19.0;                           // Steinreihen je Scan-Kachel
 uniform float schaden_metall = 0.0;                                  // Metallanteil des freigelegten Innenmaterials (Blech/Stahl: blankes Metall)
 uniform float schaden_bewehrung = 0.0;                               // Stahlbeton: Abstand der Bewehrungsstäbe in m (0 = keine)
 
 vec2 sch_hash(vec2 p) {
 	p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
 	return fract(sin(p) * 43758.5453);
+}
+// Ziegel-Scan (Bild-QS R6 P1): Die Steine im Scan sind unregelmäßig lang (Läufer und Binder gemischt). Ausbrüche im
+// festen 25-cm-Raster schnitten deshalb mitten durch die Steine des Bildes und lasen sich als dunkle Bänder.
+// Jetzt Fugenlage aus der ID-Karte: x = Abstand zur linken Fuge, y = zur rechten (m), z = Schlüssel je Stein.
+bool sch_stein_scan(vec2 fp, out vec3 st) {
+	st = vec3(0.0);
+	if (schaden_stein_uv.x <= 0.0) return false;
+	vec2 tuv = vec2(fp.x * schaden_stein_uv.x, -fp.y * schaden_stein_uv.y);
+	float rz = floor(fract(tuv.y) * schaden_stein_reihen);
+	vec4 si = textureLod(schaden_stein_id, vec2(fract(tuv.x), (rz + 0.5) / schaden_stein_reihen), 0.0);
+	if (si.a < 0.5) return false;
+	float dl = si.g * 0.5, dr = si.b * 0.5;
+	float kachel = floor((fp.x - dl + 0.002) * schaden_stein_uv.x);   // Kachel der linken Fuge: Stein über der Kachelkante bleibt einer
+	st = vec3(dl, dr, floor(si.r * 255.0 + 0.5) + kachel * 257.0);
+	return true;
 }
 float sch_noise(vec2 p) {
 	vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -192,7 +210,16 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		vec2 sp = vec2(fp.x / schaden_stein.x + 0.5 * mod(reihe, 2.0), fp.y / schaden_stein.y);
 		vec2 l = fract(sp);
 		float dfu = min(min(l.x, 1.0 - l.x) * schaden_stein.x, min(l.y, 1.0 - l.y) * schaden_stein.y);   // Abstand zur Fuge in m
-		float zug = smoothstep(0.45, 0.7, sch_noise(floor(sp) * vec2(0.35, 0.6) + 5.0)) * maske1;
+		vec3 stz;
+		bool scan_z = sch_stein_scan(fp, stz);
+		if (scan_z) dfu = min(min(stz.x, stz.y), min(l.y, 1.0 - l.y) * schaden_stein.y);
+		// R6: Das Rauschen lief in Zellkoordinaten (Schritt 0,35/0,6) → Nachbarsteine bekamen fast denselben Wert und
+		// die Fugenrisse liefen als dunkle Bänder über ganze Reihen. Jetzt Hash je Stein plus Nest in Metern.
+		vec2 zr = floor(sp);
+		vec2 mr = vec2((zr.x + 0.5 - 0.5 * mod(reihe, 2.0)) * schaden_stein.x, (zr.y + 0.5) * schaden_stein.y);
+		if (scan_z) { zr = vec2(stz.z, reihe); mr.x = fp.x - stz.x + 0.5 * (stz.x + stz.y); }
+		float zw = sch_hash(zr + 17.0).x * 0.5 + sch_noise(mr * 2.3 + 9.0) * 0.5;
+		float zug = smoothstep(0.55, 0.75, zw) * maske1;
 		riss = max(riss * 0.25, (1.0 - smoothstep(0.003, 0.008, dfu)) * zug);
 	}
 	float schwelle = 0.88 - stufe * 0.36;
@@ -210,21 +237,34 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		// Jetzt: Hash je Stein (keine Nachbarschaft) plus ein Schadensnest in METERN, also runde Nester statt Bänder.
 		vec2 mitte = vec2((zelle.x + 0.5 - 0.5 * mod(reihe, 2.0)) * sz.x, (zelle.y + 0.5) * sz.y);
 		float nest_z = sch_noise(mitte * 2.3 + 9.0) * 0.6 + sch_noise(sch_dreh1(mitte) * 6.1 + 3.0) * 0.4;
+		vec2 lm = fract(sp) * sz;                                  // Lage im Stein in m
+		float slen = sz.x;                                         // Länge dieses Steins
+		vec2 zl = zelle + vec2(-1.0, 0.0), zrn = zelle + vec2(1.0, 0.0);
+		vec3 st;
+		if (sch_stein_scan(fp, st)) {
+			slen = st.x + st.y;
+			lm.x = st.x;
+			zelle = vec2(st.z, reihe);
+			mitte.x = fp.x - st.x + 0.5 * slen;
+			nest_z = sch_noise(mitte * 2.3 + 9.0) * 0.6 + sch_noise(sch_dreh1(mitte) * 6.1 + 3.0) * 0.4;
+			vec3 sn;
+			zl = sch_stein_scan(fp - vec2(st.x + 0.012, 0.0), sn) ? vec2(sn.z, reihe) : zelle + vec2(-0.5, 0.0);
+			zrn = sch_stein_scan(fp + vec2(st.y + 0.012, 0.0), sn) ? vec2(sn.z, reihe) : zelle + vec2(0.5, 0.0);
+		}
 		ab_wert = sch_hash(zelle + 4.0).x * 0.55 + nest_z * 0.45;
 		// Bild-QS R5 P1: Nebeneinanderliegende Steine einer Reihe fielen gemeinsam aus und bildeten dunkle Bänder, durch
 		// den Halbsteinversatz treppenförmig. Ein Stein fällt jetzt nur, wenn er in seiner Reihe stärker beschädigt ist als
 		// beide Nachbarn (bis Stufe 3), erst in Stufe 4 dürfen zwei nebeneinander fehlen.
-		float nl = sch_hash(zelle + vec2(-1.0, 0.0) + 4.0).x * 0.55 + nest_z * 0.45;
-		float nr = sch_hash(zelle + vec2(1.0, 0.0) + 4.0).x * 0.55 + nest_z * 0.45;
+		float nl = sch_hash(zl + 4.0).x * 0.55 + nest_z * 0.45;
+		float nr = sch_hash(zrn + 4.0).x * 0.55 + nest_z * 0.45;
 		float einzeln = (ab_wert >= nl && ab_wert >= nr) || stufe > 0.9 ? 1.0 : 0.0;
 		abpl = step(schwelle, ab_wert) * einzeln;
 		// Herausgebrochener Stein mit Tiefe (QS Runde 26: 10 cm, sichtbare Laibung, gebrochener Rand): Kastenparallaxe.
 		// Der Blickstrahl läuft bis zum Grund (hintere Steinlage); verlässt er vorher den Stein, trifft er die Laibung
 		// (oben dunkel, unten hell, seitlich mittel), je tiefer desto dunkler.
 		const float tief = 0.10;
-		vec2 lm = fract(sp) * sz;                                  // Lage im Stein in m
 		vec2 dv = -vt.xy / max(vt.z, 0.15) * tief;                 // Versatz bis zum Grund
-		float tx = dv.x > 1e-5 ? (sz.x - lm.x) / dv.x : (dv.x < -1e-5 ? -lm.x / dv.x : 1e3);
+		float tx = dv.x > 1e-5 ? (slen - lm.x) / dv.x : (dv.x < -1e-5 ? -lm.x / dv.x : 1e3);
 		float ty = dv.y > 1e-5 ? (sz.y - lm.y) / dv.y : (dv.y < -1e-5 ? -lm.y / dv.y : 1e3);
 		float te = min(min(tx, ty), 1.0);
 		vec2 ph = fp + dv * te;                                    // Trefferpunkt (Flächenkoordinaten)
@@ -234,7 +274,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 			// Grund: hintere Steinlage um einen halben Stein versetzt, eigene Fugen, Kontaktschatten an den Rändern,
 			// oben vom Sturz verschattet
 			vec2 lg = lm + dv;
-			float rd = min(min(lg.x, sz.x - lg.x), min(lg.y, sz.y - lg.y));
+			float rd = min(min(lg.x, slen - lg.x), min(lg.y, sz.y - lg.y));
 			vec2 spb = vec2(ph.x / sz.x + 0.5 * mod(floor(ph.y / sz.y) + 1.0, 2.0) + 0.25, ph.y / sz.y);
 			vec2 lb = fract(spb);
 			float fb = min(min(lb.x, 1.0 - lb.x) * sz.x, min(lb.y, 1.0 - lb.y) * sz.y);
@@ -254,7 +294,7 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 			innen = laib * hell * (1.0 - 0.45 * te);
 		}
 		// Gebrochener Rand: an der Öffnung bleibt ein unregelmäßiger Rest der Steinfront stehen (frischer Bruch, heller)
-		float dl = min(min(lm.x, sz.x - lm.x), min(lm.y, sz.y - lm.y));
+		float dl = min(min(lm.x, slen - lm.x), min(lm.y, sz.y - lm.y));
 		float randb = 0.002 + 0.006 * sch_noise(fp * 45.0 + 2.0);
 		float rest = (1.0 - smoothstep(randb - 0.0015, randb, dl)) * nah;
 		innen = mix(innen, mix(col, stein_bruch, 0.6), rest);
@@ -307,7 +347,6 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		float sk = fs.x * fs.y > 0.9 ? 0.55 : 1.0;
 		vec2 qa = fq * sk;
 		ab_wert = sch_ab_feld(qa);
-		ab_wert += (sch_noise(sch_dreh2(fq) * 38.0 + 5.0) - 0.5) * 0.05;   // gezackter Rand statt runder Puzzleränder (Bild-QS R5)
 		float fw = fwidth(ab_wert);
 
 		abpl = smoothstep(schwelle - fw, schwelle + fw + 0.004, ab_wert);
@@ -349,18 +388,6 @@ float schaden_anwenden_n(float stufe, vec2 fp, vec3 vt, inout vec3 col, inout fl
 		float hoeher = clamp((max(h1, h2) - h0) / max(tiefe_m, 1e-4), 0.0, 1.0);   // Nachbar höher → ich liege im Winkel
 		innen *= 1.0 - 0.3 * hoeher;
 		ao *= 1.0 - 0.35 * hoeher * abpl;
-		// Echte Tiefe (Bild-QS R5 P1): Parallax mit einer Probe. Der Blickstrahl trifft den Grund erst bei fp + dv; liegt
-		// dieser Punkt außerhalb des Ausbruchs, verdeckt die Höhlungswand den Grund und man sieht die Wand im Schatten.
-		// So wandert die dunkle Wand mit dem Blickwinkel und liest als Tiefe statt als aufgemalter Fleck.
-		if (abpl > 0.0) {
-			float tiefe_p = tiefe_m * (0.7 + 0.8 * ter) * 1.4;
-			vec2 dvp = -vt.xy / max(vt.z, 0.25) * tiefe_p;
-			float a_off = sch_ab_feld((fp + dvp) * fs * sk) + (sch_noise(sch_dreh2((fp + dvp) * fs * sk) * 38.0 + 5.0) - 0.5) * 0.05;
-			float wand = 1.0 - smoothstep(schwelle - 0.015, schwelle + 0.015, a_off);
-			vec3 wandf = schaden_innen * (0.5 + 0.35 * sch_noise(vec2(dot(fp, vec2(0.7, 0.7)) * 60.0, ter * 40.0)));
-			innen = mix(innen, wandf * 0.62, wand);
-			ao *= 1.0 - 0.35 * wand * abpl;
-		}
 		// Kontaktschatten unten im Ausbruch (weich, kein Balken)
 		ao *= 1.0 - 0.3 * abpl * (1.0 - smoothstep(schwelle, schwelle + 0.1, ab_wert));
 	}
