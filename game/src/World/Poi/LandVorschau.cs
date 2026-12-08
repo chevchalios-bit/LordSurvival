@@ -66,6 +66,7 @@ public partial class LandVorschau : Node3D
             return;
         }
         PoiBlocks.PreviewPlinth = PoiVorschau.Sockel;
+        b0.YardGate = -1;   // Einzelbild: Hofzaun nur in der Hofansicht (LS_LAND_HOF=1)
         var p = PoiBlocks.Build(st, b0, pick.s, new List<BuildingFactory.ContainerInfo>(), w, new InteractWorld(), null, new Rng(Rng.Mix(w.SeedHash, (ulong)(pick.s.Id * 1000 + pick.i) + 0xB10C)));
         root.AddChild(st.Instantiate());
         var fc = b0.Footprint.GetCenter();

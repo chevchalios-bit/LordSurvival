@@ -23,7 +23,7 @@ internal static class Unterstand
         int v = LandBau.Variant(b, 3);
         var f = new LandBau.Frame(p, b.DoorSide);
         var m = LandBau.Wood;
-        Foundation(w, p, p.X0, p.Z0, p.X1, p.Z1, m.found, BMat.Beton);
+        Foundation(w, p, p.X0, p.Z0, p.X1, p.Z1, m.found, BMat.Holz);   // Bohlen: Beton wirkte als helle Grundplatte
         bool leftClosed = v >= 1, rightClosed = v == 2;
         for (int y = p.Yg; y < p.Yg + StoreyCells; y++)
         {
