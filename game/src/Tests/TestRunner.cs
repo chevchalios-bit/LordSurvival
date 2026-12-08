@@ -96,6 +96,8 @@ public static partial class TestRunner
         Run(EquipTest);
         Run(DamageStageTest);
         Run(InfectionTest);
+        Run(RespawnProtectTest);
+        Run(NewerSaveTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -1136,6 +1138,30 @@ public static partial class TestRunner
         bool ok = up && queue && items && again && vanilla && unknown && fresh && v3 && fireRefund && mixRefund && again2 && paid && cancel;
         Check("Spielprofil und Speicher-Migration v1 → v2 → v3 (alte Aufträge an falscher Station beim Laden erstattet)", ok, ok ? $"{notes.Count} Änderungen v1, {notes2.Count} Aufträge v2 erstattet (6 Lehm, 6 Ziegel + 1 Betonmischung), Profil UL, Vanilla gesperrt"
             : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh} v3 {v3} feuer {fireRefund} mischer {mixRefund} again2 {again2} bezahlt {paid} abbruch {cancel} ({err2}; {string.Join(" / ", notes2 ?? new())})");
+    }
+
+    private static void NewerSaveTest()
+    {
+        // Code-QS 0.42 P1: Stand einer neueren Version (unbekannte Bauform) wird mit Meldung abgewiesen und nicht als defekt umbenannt
+        var d = new SaveData { Profile = "LordSurvival", Seed = "LORD-16" };
+        d.Builds.Add(new BuildRec { X = 1, Y = 2, Z = 3, Key = "form_aus_der_zukunft_v99", Mat = BMat.Holz, Hp = 10 });
+        bool okNew = SaveSystem.CheckContent(d, out var err);
+        var d2 = new SaveData { Profile = "LordSurvival", Seed = "LORD-16" };
+        d2.Builds.Add(new BuildRec { X = 1, Y = 2, Z = 3, Key = Blocks.Keys[0], Mat = BMat.Holz, Hp = 10 });
+        bool okOld = SaveSystem.CheckContent(d2, out _);
+        Check("Spielstand neuerer Version wird mit Meldung abgewiesen", !okNew && okOld && err != null && err.StartsWith("Neuere Bauformen"), $"unbekannte Form: {(okNew ? "geladen" : "abgewiesen")} („{err}“), bekannte Form: {(okOld ? "geladen" : "abgewiesen")}");
+    }
+
+    private static void RespawnProtectTest()
+    {
+        // Code-QS 0.42 P1 (Betatest Blutmond): nach dem Wiedereinstieg einige Sekunden kein Schaden, danach wieder voll
+        var s = new Survival { Health = 60 };
+        s.Protect = Survival.RespawnProtect;
+        s.Damage(30);
+        float during = s.Health;
+        for (int i = 0; i < 100; i++) s.Tick(0.1f, false, 0);   // 10 s
+        s.Damage(30);
+        Check("Wiedereinstieg: Schutzzeit, danach Schaden", during == 60 && s.Health < 60 && s.Protect == 0, $"Schutz {Survival.RespawnProtect} s: während {during:0}, danach {s.Health:0}");
     }
 
     private static void InfectionTest()

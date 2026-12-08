@@ -92,12 +92,17 @@ public sealed class Survival
         return true;
     }
 
-    public void Damage(float amount) => Health = MathF.Max(0, Health - amount);
+    /// <summary>Schutzzeit nach dem Wiedereinstieg in Sekunden (Code-QS 0.42 P1, Betatest: im Blutmond sofort wieder tot). Kein Schaden, solange &gt; 0.</summary>
+    public float Protect;
+    public const float RespawnProtect = 8f;
+
+    public void Damage(float amount) { if (Protect > 0f) return; Health = MathF.Max(0, Health - amount); }
 
     /// <param name="sprinting">Sprinten verbraucht Ausdauer und Wasser</param>
     /// <param name="gameMinutes">vergangene Spielminuten in diesem Schritt</param>
     public void Tick(float dt, bool sprinting, double gameMinutes)
     {
+        if (Protect > 0f) Protect = MathF.Max(0f, Protect - dt);
         // Hunger und Durst laufen über die Weltuhr: voll -> leer in ca. 2 bzw. 1,5 Spieltagen
         float foodRate = 100f / (2.0f * 1440f), waterRate = 100f / (1.5f * 1440f);
         if (Has(EffectType.Dysentery)) waterRate *= 3f;

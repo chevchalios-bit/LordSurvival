@@ -294,9 +294,25 @@ public sealed class SaveSystem
             data = JsonSerializer.Deserialize<SaveData>(env.Payload, Opts);
             if (data == null || string.IsNullOrEmpty(data.Seed)) { error = "Pflichtfelder fehlen"; return false; }
             if (Migrate(data, out error) == null) { data = null; return false; }
+            if (!CheckContent(data, out error)) { data = null; return false; }
             return true;
         }
         catch (Exception e) { error = e.Message; return false; }
+    }
+
+    /// <summary>Code-QS 0.42 P1 (Betatest): Ein Stand aus einer neueren Version mit Bauformen, die dieses Spiel nicht kennt,
+    /// wird mit Meldung abgewiesen und bleibt unverändert, statt beim Aufbau abzustürzen oder Formen zu verfälschen.</summary>
+    public static bool CheckContent(SaveData d, out string error)
+    {
+        error = null;
+        int unknown = 0; string first = null;
+        foreach (var r in d.Builds)
+        {
+            bool bad = r.Key != null ? LordSurvival.World.Blocks.Find(r.Key) < 0 : (int)r.Shape < 0 || (int)r.Shape >= LordSurvival.World.Blocks.Count;
+            if (bad) { unknown++; first ??= r.Key ?? ((int)r.Shape).ToString(); }
+        }
+        if (unknown > 0) error = $"Neuere Bauformen im Spielstand ({unknown}, z. B. „{first}“): bitte mit der neueren Spielversion laden";
+        return unknown == 0;
     }
 
     public sealed class LoadResult
@@ -321,7 +337,7 @@ public sealed class SaveSystem
                 return res;
             }
             // nicht kaputt, nur unpassend (neueres Format, anderes Profil): Datei unverändert lassen
-            bool incompatible = err != null && (err.StartsWith("Formatversion") || err.Contains("Spielprofil"));
+            bool incompatible = err != null && (err.StartsWith("Formatversion") || err.Contains("Spielprofil") || err.StartsWith("Neuere Bauformen"));
             if (!incompatible) { try { File.Move(f, f + ".defekt", true); } catch { } }
             res.Defective.Add($"{Path.GetFileName(f)}: {err}" + (incompatible ? " (unverändert gelassen)" : ""));
         }
