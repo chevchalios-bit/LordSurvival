@@ -8,16 +8,17 @@ namespace LordSurvival.World;
 
 /// <summary>
 /// Feuerwache aus Blöcken (POI-Bauer 3, Lord 8.12.; Master v18 01d, 04d, 09). Vorbild: Feuerwachen in 7 Days, nur realistischer, eigener Grundriss.
-/// Fahrzeughalle mit Toren 3 × 3 zur Straße (Ausfahrt vorn, Stadtplaner), zweigeschossiger Mannschaftstrakt mit Flur, Treppenhaus, Umkleide,
+/// Fahrzeughalle über zwei Geschosse (Luftraum) mit Rolltoren 4 × 4 bzw. 5 × 4 zur Straße (Ober-QS 8.12., MASSSTAB 3.2; Sturz Stahlbeton, Ausfahrt vorn,
+/// Stadtplaner), zwei- bis dreigeschossiger Mannschaftstrakt mit Flur, Treppenhaus, Umkleide,
 /// Geräteraum, Schlafsaal, Küche und Wehrführerbüro (Endraum, Sanitätsbeute), Schlauchturm mit Leiterschacht und Dachluke, Außenleiter als zweiter Weg.
-/// Drei Bauformen: Seitentrakt mit Turm an der Straße, Obergeschoss über der Halle, Durchfahrhalle mit Toren hinten und Turm am Hof.
+/// Drei Bauformen: Seitentrakt mit Turm an der Straße, dreigeschossig mit Schlafsaal über der Halle, Durchfahrhalle mit Toren hinten und Turm am Hof.
 /// Größe: 16–20 × 14–18 m (Stadtplaner, WorldGen.Civics).
 /// </summary>
 public static class Feuerwache
 {
     /// <summary>Geschosse bis zur Turmspitze (Planung im Generator: Gebäudehöhe).</summary>
     public const int Hoehe = 4;
-    public static readonly string[] FormName = { "Seitentrakt, Turm an der Hallenecke", "Obergeschoss über der Halle", "Durchfahrhalle, Turm seitlich" };
+    public static readonly string[] FormName = { "Seitentrakt, Turm an der Hallenecke", "Dreigeschossig, Schlafsaal über der Halle", "Durchfahrhalle, Turm seitlich" };
 
     /// <summary>Bauform aus dem Bauplatz (unabhängig vom Zufallsstrom des Entwurfs): Form, Halle links (sonst gespiegelt), Hallenbreite.</summary>
     public static (int form, bool hallLeft, int hw) Grundform(Building b)
@@ -26,7 +27,7 @@ public static class Feuerwache
         var r = new Rng(Rng.Mix((ulong)(long)MathF.Round(b.Center.X * 2) * 0x9E3779B1UL ^ (ulong)(long)MathF.Round(b.Center.Y * 2), 0xF1E3));
         int form = r.Int(0, 3);
         bool hallLeft = r.Chance(0.5);
-        int hw = L.W >= 19 ? 11 : 8;                       // 2 Tore oder 1 Tor; Mannschaftstrakt: Flur 2, Wand, Raumband ≥ 4
+        int hw = L.W >= 19 ? 11 : 8;                       // 2 Tore 4 × 4 oder 1 Tor 5 × 4; Mannschaftstrakt: Flur 2, Wand, Raumband ≥ 4
         return (form, hallLeft, hw);
     }
 
@@ -60,34 +61,41 @@ public static class Feuerwache
 
         int ib = hw + 3;                                         // Flurwand; Raumband ib+1 .. W−1
         bool treppeHinten = form != 2;
-        // Halle (eingeschossig, bei Form 1 mit Obergeschoss), Mannschaftstrakt zweigeschossig,
-        // Schlauchturm 4 × 4 (innen 3 × 3) vom Boden bis Geschoss 3 in der Hallenecke hinten außen, bei der Durchfahrhalle mittig an der Außenseite
+        // Fahrzeughalle zwei Geschosse hoch ohne Zwischendecke (Tore 4 m hoch für Löschfahrzeuge, Ober-QS R1), bei Form 1 mit Schlafsaal darüber;
+        // Mannschaftstrakt zwei (Form 1: drei) Geschosse; Schlauchturm 4 × 4 (innen 3 × 3) vom Boden bis Geschoss 3 in der Hallenecke hinten,
+        // bei der Durchfahrhalle mittig an der Außenseite
+        int St = form == 1 ? 3 : 2;                              // Geschosse des Trakts
         int jt0 = form == 2 ? D / 2 - 1 : D - 3;                 // Turm innen j jt0..jt0+2
-        F(0, 0, hw, D, 0, form == 1 ? 2 : 1);
-        F(hw, 0, W, D, 0, 2);
+        F(0, 0, hw, D, 0, St);
+        F(hw, 0, W, D, 0, St);
         F(0, jt0 - 1, 4, jt0 + 3, 0, Hoehe);
+        // Luftraum über der Halle (ohne Turm)
+        bau.Luftraum.Add((M(5), Math.Max(1, jt0 - 1), M(hw - 1), Math.Min(D - 1, jt0 + 3), 1));
+        if (jt0 - 2 >= 1) bau.Luftraum.Add((M(1), 1, M(hw - 1), jt0 - 2, 1));
+        if (jt0 + 4 <= D - 1) bau.Luftraum.Add((M(1), jt0 + 4, M(hw - 1), D - 1, 1));
         for (int s = 0; s < Hoehe; s++)
         {
             WJ(4, jt0, jt0 + 2, s); WI(jt0 - 1, 1, 3, s); WI(jt0 + 3, 1, 3, s);
             R(1, jt0, 3, jt0 + 2, s, "Turm");
         }
         O(4, jt0 + 1, 0, Grossbau.Op.Tuer);
-        if (form == 1) O(4, jt0 + 1, 1, Grossbau.Op.Tuer);
+        if (form == 1) O(4, jt0 + 1, 2, Grossbau.Op.Tuer);
         bau.Schaechte.Add((M(2), jt0 + 1, 0, Hoehe - 1));
         bau.Dachluken.Add((M(2), jt0 + 1));
 
         // Tore zur Straße (symmetrisch), bei der Durchfahrhalle auch hinten
-        var tore = hw == 11 ? new[] { 2, 7 } : new[] { 3 };
-        foreach (int t in tore)
-            for (int k = 0; k < 3; k++)
-            {
-                O(t + k, 0, 0, Grossbau.Op.Tor);
-                if (form == 2) O(t + k, D, 0, Grossbau.Op.Tor);
-            }
+        var tore = hw == 11 ? new[] { (2, 4), (7, 4) } : new[] { (2, 5) };
+        foreach (var (t, n) in tore)
+            for (int k = 0; k < n; k++)
+                foreach (int j in form == 2 ? new[] { 0, D } : new[] { 0 })
+                {
+                    O(t + k, j, 0, Grossbau.Op.Tor);
+                    O(t + k, j, 1, Grossbau.Op.TorOben);
+                }
         R(1, 1, hw - 1, D - 1, 0, "Halle");
         if (form != 2) O(hw - 2, D, 0, Grossbau.Op.Tuer);       // Hintertür der Halle
         // Wand Halle/Trakt mit zwei Türen
-        WJ(hw, 1, D - 1, 0);
+        for (int s = 0; s < St; s++) WJ(hw, 1, D - 1, s);
         O(hw, 2, 0, Grossbau.Op.Tuer); O(hw, D - 2, 0, Grossbau.Op.Tuer);
 
         // Eingang: Doppeltür in den Flur, kleines Vordach; Hintertür am Flurende
@@ -97,8 +105,8 @@ public static class Feuerwache
 
         // Treppenhaus im Raumband (Lauf quer zum Flur, Podest unten in der Flurwand), hinten oder vorn
         int js = treppeHinten ? D - 3 : 1;                       // Spalte A; Mittelwand js+1; Spalte B js+2
-        bau.Treppenhaus(M(ib), js, di, 0, 0, 1, 0, 1);
-        for (int s = 0; s < 2; s++)
+        bau.Treppenhaus(M(ib), js, di, 0, 0, 1, 0, St - 1);
+        for (int s = 0; s < St; s++)
         {
             WJ(ib, 1, D - 1, s);
             R(hw + 1, 1, hw + 2, D - 1, s, "Flur");
@@ -112,7 +120,7 @@ public static class Feuerwache
         int b0 = treppeHinten ? 1 : 5, b1 = treppeHinten ? D - 5 : D - 1;
         var cuts = Teilung(b0, b1, r, new HashSet<int>());
         var list = cuts.Append(b1 + 1).ToList();
-        for (int s = 0; s < 2; s++)
+        for (int s = 0; s < St; s++)
         {
             int a = b0, n = 0;
             string[] unten = { "Umkleide", "Geraete", "Lager", "Buero", "Kueche" };
@@ -121,19 +129,19 @@ public static class Feuerwache
             {
                 int j0 = a, j1 = cut - 1;
                 if (cut <= b1) WI(cut, ib + 1, W - 1, s);
-                bool last = s == 1 && n == list.Count - 1;
+                bool last = s == St - 1 && n == list.Count - 1;
                 string art = last ? "Buero" : s == 0 ? unten[Math.Min(n, unten.Length - 1)] : oben[Math.Min(n, oben.Length - 2)];
                 O(ib, Math.Min(j0 + 1, j1), s, Grossbau.Op.Tuer);
                 R(ib + 1, j0, W - 1, j1, s, art, last);
                 a = cut + 1; n++;
             }
         }
-        // Obergeschoss über der Halle (Form 1): ein Schlafsaal, Tür zum Flur (keine Querwände auf der weit gespannten Decke)
+        // Geschoss über der hohen Halle (Form 1): ein Schlafsaal, Tür zum Flur (keine Querwände auf der weit gespannten Decke)
         if (form == 1)
         {
-            WJ(hw, 1, D - 1, 1);
-            O(hw, 3, 1, Grossbau.Op.Tuer);
-            R(1, 1, hw - 1, D - 1, 1, "Schlafsaal");
+            O(hw, 3, 2, Grossbau.Op.Tuer);
+            R(1, 1, hw - 1, jt0 - 2, 2, "Schlafsaal");
+            R(5, jt0 - 1, hw - 1, D - 1, 2, "Lager");
         }
         // Zweiter Weg: Steigeisen an der Rückwand des Trakts aufs Dach; Lüftung auf dem Trakt, Sirene auf dem Turm
         bau.Leitern.Add((M(W - 2), D, 0, 1));

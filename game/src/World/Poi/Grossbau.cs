@@ -141,7 +141,9 @@ public static class Grossbau
     // ------------------------------------------------------------------ Beschreibung
 
     /// <summary>Öffnung in einer Wandzelle (ganze Blöcke, MASSSTAB 3.2).</summary>
-    public enum Op : byte { Tuer, Doppeltuer, Fenster, Tor, Durchgang, Gitter, Gittertuer, KeinFenster, Schaufenster }
+    /// <summary>Öffnungen je Wandzelle und Geschoss. Tor = über die ganze Geschosshöhe offen (3 m), TorOben = im Geschoss darüber die unterste Zelle offen
+    /// (Tor 4 m hoch, Sturz aus Stahlbeton darüber, Feuerwache).</summary>
+    public enum Op : byte { Tuer, Doppeltuer, Fenster, Tor, Durchgang, Gitter, Gittertuer, KeinFenster, Schaufenster, TorOben }
 
     public sealed class Raum
     {
@@ -265,6 +267,7 @@ public static class Grossbau
         Leitern(c);
         PoiBlocks.TrimPlinth(p);
         Zustand(c);
+        LoseTeile(c);
         PoiBlocks.Settle(p);
         Schutt(c);
         Einrichtung(c);
@@ -376,6 +379,7 @@ public static class Grossbau
                 if (side.Any(k => c.Ops.TryGetValue((k.Item1, k.Item2, s), out var o) && o != Op.KeinFenster && o != Op.Fenster)) continue;
                 int u = alongX ? x : z;
                 if (((u % c.Bau.FensterJe) + c.Bau.FensterJe) % c.Bau.FensterJe != c.Bau.FensterVersatz % c.Bau.FensterJe) continue;
+                if (UeberTor(c, x, z, s)) continue;   // über dem Torsturz geschlossene Wand
                 c.Ops[(x, z, s)] = Op.Fenster;
             }
         }
@@ -394,6 +398,7 @@ public static class Grossbau
                     {
                         Op.Tuer or Op.Doppeltuer or Op.Durchgang or Op.Gittertuer => dy < 2,
                         Op.Tor => true,
+                        Op.TorOben => dy == 0,
                         _ => false,
                     };
                     if (!open) solid.Add(k);
@@ -401,8 +406,8 @@ public static class Grossbau
                 foreach (var (x, z) in solid.OrderBy(k => k))
                 {
                     bool outer = ex.Contains((x, z));
-                    var m = outer ? c.Bau.Wand : c.Bau.InnenWand;
                     var op = c.Ops.TryGetValue((x, z, s), out var o) ? o : Op.KeinFenster;
+                    var m = op == Op.TorOben || (outer && UeberTor(c, x, z, s)) ? BMat.Stahlbeton : outer ? c.Bau.Wand : c.Bau.InnenWand;   // Torsturz und Wand darüber tragen bis 5 Zellen
                     bool alongX = solid.Contains((x - 1, z)) || solid.Contains((x + 1, z)) || ex.Contains((x - 1, z)) || inn.Contains((x - 1, z)) || inn.Contains((x + 1, z)) || ex.Contains((x + 1, z));
                     int rotStraight = alongX ? 0 : 1;
                     if (op is Op.Fenster or Op.Schaufenster && outer)
@@ -422,6 +427,13 @@ public static class Grossbau
                 }
             }
         }
+    }
+
+    /// <summary>Wandsäule über einem 4-m-Tor (TorOben in einem Geschoss darunter).</summary>
+    private static bool UeberTor(Ctx c, int x, int z, int s)
+    {
+        for (int ss = 0; ss < s; ss++) if (c.Ops.TryGetValue((x, z, ss), out var o) && o == Op.TorOben) return true;
+        return false;
     }
 
     /// <summary>Gegenläufiges Treppenhaus mit Mittelwand: Spalte A, Mittelwand M, Spalte B; Lauf je Geschoss 3 Zellen (Treppe 3 Stufen je Block, Maßstab 3),
@@ -527,7 +539,8 @@ public static class Grossbau
             {
                 bool N(int dx, int dz) => att.Contains((x + dx, z + dz)) || wallAbove.Contains((x + dx, z + dz));
                 var (shape, rot) = WallShape(N(0, -1), N(1, 0), N(0, 1), N(-1, 0));
-                Put(p, x, y, z, shape, c.Bau.Attika, rot, PoiBlocks.Part.Dach);
+                bool ueberTor = UeberTor(c, x, z, s + 1);
+                Put(p, x, y, z, shape, ueberTor ? BMat.Stahlbeton : c.Bau.Attika, rot, PoiBlocks.Part.Dach);
             }
         }
         int yTop = c.Y(c.S);
@@ -715,6 +728,41 @@ public static class Grossbau
                 }
                 break;
             }
+        }
+    }
+
+    /// <summary>Bild-QS 8.12.: Fenster, Türstürze und Wandreste fallen mit ihrer Wandzelle weg. Ein Fensterrahmen braucht Brüstung und Sturz,
+    /// eine Wand-, Attika- oder Aufbauzelle ohne Zelle darunter bleibt nur als Sturz zwischen zwei Wandnachbarn in einer Flucht
+    /// (Tor- und Türstürze); alles andere, was seitlich frei auskragt, stürzt ab (wiederholt, bis nichts mehr hängt). Die Statik ließe
+    /// solche Stücke über die Spannweite stehen, im Bild schweben sie.</summary>
+    private static void LoseTeile(Ctx c)
+    {
+        var p = c.P;
+        if (p.State == PoiState.Intakt) return;
+        var r = new Rng(Rng.Mix((ulong)c.B.HouseId + 7, 0x105E));
+        static bool Wandartig(PoiBlocks.Part q) => q is PoiBlocks.Part.Wand or PoiBlocks.Part.Ecke or PoiBlocks.Part.Innenwand or PoiBlocks.Part.Fensterbank or PoiBlocks.Part.Fenster or PoiBlocks.Part.Dach;
+        for (int pass = 0; pass < 64; pass++)
+        {
+            var weg = new List<(int x, int y, int z)>();
+            foreach (var (k, cell) in p.Cells.OrderBy(kv => kv.Key))
+            {
+                if (k.y <= p.Yg) continue;
+                var part = cell.Part;
+                bool plattig = cell.Shape == BShape.Platte;
+                if (!(part is PoiBlocks.Part.Wand or PoiBlocks.Part.Ecke or PoiBlocks.Part.Innenwand or PoiBlocks.Part.Fensterbank or PoiBlocks.Part.Fenster) && !(part == PoiBlocks.Part.Dach && !plattig)) continue;
+                bool unten = p.Cells.ContainsKey((k.x, k.y - 1, k.z));
+                if (part == PoiBlocks.Part.Fenster)
+                {
+                    if (!unten || !p.Cells.ContainsKey((k.x, k.y + 1, k.z))) weg.Add(k);
+                    continue;
+                }
+                if (unten) continue;
+                bool W(int dx, int dz) => p.Cells.TryGetValue((k.x + dx, k.y, k.z + dz), out var n) && Wandartig(n.Part) && n.Shape != BShape.Platte;
+                if ((W(-1, 0) && W(1, 0)) || (W(0, -1) && W(0, 1))) continue;
+                weg.Add(k);
+            }
+            if (weg.Count == 0) break;
+            foreach (var k in weg) Remove(c, k, r, 0.5f);
         }
     }
 
@@ -972,6 +1020,47 @@ public static class Grossbau
             if (f1 != f2) outDir = f1 ? -outDir : outDir;
             else if (Flur(c, n1, s) != Flur(c, n2, s)) outDir = Flur(c, n1, s) ? -outDir : outDir;
             p.Leaves.Add((new Vector2(x + 0.5f, z + 0.5f), outDir, y, p.State == PoiState.Intakt || r.Chance(0.3)));
+        }
+        Rolltore(c, r);
+    }
+
+    /// <summary>Rolltore (Ober-QS 8.12.): je Torgruppe (zusammenhängende Torzellen einer Wand) ein Wickelkasten innen unter dem Sturz und ein
+    /// Stahlpanzer in der Laibung, je nach Zustand verschieden weit heruntergelassen (fluchtartig verlassen: nie ganz zu, lichte Durchfahrt ≥ 2 m).
+    /// Requisiten heißen „Tor…“: Sie bleiben wie die Fassade bis 90 m sichtbar.</summary>
+    private static void Rolltore(Ctx c, Rng r)
+    {
+        var p = c.P;
+        var tore = c.Ops.Where(kv => kv.Key.s == 0 && kv.Value == Op.Tor && c.Aussen[0].Contains((kv.Key.x, kv.Key.z))).Select(kv => (kv.Key.x, kv.Key.z)).ToHashSet();
+        var seen = new HashSet<(int, int)>();
+        foreach (var t0 in tore.OrderBy(k => k))
+        {
+            if (!seen.Add(t0)) continue;
+            var grp = new List<(int x, int z)> { t0 };
+            for (int i = 0; i < grp.Count; i++)
+                foreach (var d in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+                {
+                    var n = (grp[i].x + d.Item1, grp[i].z + d.Item2);
+                    if (tore.Contains(n) && seen.Add(n)) grp.Add(n);
+                }
+            bool alongX = grp.Count > 1 ? grp.Select(g => g.z).Distinct().Count() == 1 : c.Aussen[0].Contains((t0.x - 1, t0.z)) || c.Aussen[0].Contains((t0.x + 1, t0.z));
+            int h = c.Ops.TryGetValue((t0.x, t0.z, 1), out var o1) && o1 == Op.TorOben ? 4 : 3;
+            float yTop = p.Yg + h;
+            // heruntergelassen: Anteil der Torhöhe
+            float low = p.State switch { PoiState.Intakt => r.Chance(0.4) ? 0.06f : r.Range(0.15f, 0.45f), PoiState.Zerstoert => r.Chance(0.5) ? 0.06f : r.Range(0.1f, 0.5f), _ => 0f };
+            if (p.State == PoiState.Ruine) continue;
+            foreach (var (x, z) in grp)
+            {
+                // innen = Seite mit Grundfläche hinter der Wand
+                var inn = alongX ? (c.Fp[0].Contains((x, z + 1)) && !c.Aussen[0].Contains((x, z + 1)) ? new Vector2(0, 1) : new Vector2(0, -1))
+                                 : (c.Fp[0].Contains((x + 1, z)) && !c.Aussen[0].Contains((x + 1, z)) ? new Vector2(1, 0) : new Vector2(-1, 0));
+                var mid = new Vector2(x + 0.5f, z + 0.5f);
+                Vector3 Size(float along, float hgt, float depth) => alongX ? new Vector3(along, hgt, depth) : new Vector3(depth, hgt, along);
+                var kasten = mid + inn * 0.42f;
+                p.Props.Add((new Vector3(kasten.X, yTop - 0.25f, kasten.Y), Size(1f, 0.5f, 0.45f), "Torkasten", Mat.Steel));
+                float hp = low * h;
+                var panzer = mid + inn * 0.2f;
+                p.Props.Add((new Vector3(panzer.X, yTop - hp / 2f, panzer.Y), Size(1f, hp, 0.05f), "Torpanzer", Mat.Steel));
+            }
         }
     }
 }

@@ -55,7 +55,7 @@ public static partial class TestRunner
                                     {
                                         if (p.Cells.ContainsKey((x, p.Yg + 3 * s + dy, z))) continue;
                                         var op = info.Ops.TryGetValue((x, z, s), out var o) ? o : Grossbau.Op.KeinFenster;
-                                        if (op == Grossbau.Op.Tor || (dy < 2 && op is Grossbau.Op.Tuer or Grossbau.Op.Doppeltuer or Grossbau.Op.Durchgang or Grossbau.Op.Gittertuer)) continue;
+                                        if (op == Grossbau.Op.Tor || (op == Grossbau.Op.TorOben && dy == 0) || (dy < 2 && op is Grossbau.Op.Tuer or Grossbau.Op.Doppeltuer or Grossbau.Op.Durchgang or Grossbau.Op.Gittertuer)) continue;
                                         gaps++;
                                     }
                             if (gaps > 0) problems.Add($"{id}: {gaps} Lücken in der Außenhülle");
@@ -70,6 +70,8 @@ public static partial class TestRunner
                                         if (c0 || c1 || !c2) problems.Add($"{id}: Tür {x},{z} G{s} nicht 1 × 2 mit Sturz"); break;
                                     case Grossbau.Op.Tor:
                                         if (c0 || c1 || c2) problems.Add($"{id}: Tor {x},{z} zugesetzt"); break;
+                                    case Grossbau.Op.TorOben:
+                                        if (c0 || !c1 || !c2) problems.Add($"{id}: Tor {x},{z} oben nicht 4 m mit Sturz"); break;
                                     case Grossbau.Op.Fenster:
                                         if (!c0 || !c2 || !p.Cells.TryGetValue((x, y + 1, z), out var fc) || fc.Part != PoiBlocks.Part.Fenster) problems.Add($"{id}: Fenster {x},{z} G{s} nicht 1 × 1 über Brüstung"); break;
                                 }
