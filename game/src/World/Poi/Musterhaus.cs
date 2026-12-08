@@ -362,9 +362,9 @@ internal static class Musterhaus
         void Bew(string art, float x, float z, float a, float h, float nx = 0f, float nz = 1f)
             => p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), FormattableString.Invariant($"{art}:{a:0.00}:{h:0.00}")));
         // Büsche: Westwand (neben der Einfahrt nur hinten), Rückwand, Ostwand, Verandaecken; nie vor Tür, Fenstermitte frei genug
-        foreach (var (x, z, a, h) in new[] { (-0.55f, 0.6f, 1.3f, 1.2f), (-0.5f, 2.4f, 0.9f, 0.8f), (-0.6f, 4.3f, 1.1f, 1.0f),
-                                             (1.2f, -0.6f, 1.0f, 0.9f), (3.4f, -0.55f, 1.4f, 1.1f), (W + 0.55f, 1.0f, 1.2f, 1.3f),
-                                             (W + 0.5f, 5.2f, 0.8f, 0.7f), (W + 0.6f, 8.6f, 1.5f, 1.2f), (0.4f, D + 2.5f, 1.1f, 0.9f), (W - 0.5f, D + 2.5f, 1.3f, 1.1f) })
+        foreach (var (x, z, a, h) in new[] { (-0.6f, 0.7f, 1.4f, 1.7f), (-0.55f, 2.4f, 1.0f, 1.4f), (-0.6f, 4.3f, 1.2f, 1.5f),
+                                             (1.2f, -0.6f, 1.1f, 1.4f), (3.4f, -0.6f, 1.5f, 1.8f), (W + 0.6f, 1.0f, 1.3f, 1.7f),
+                                             (W + 0.55f, 5.2f, 1.0f, 1.4f), (W + 0.6f, 8.6f, 1.5f, 1.6f), (0.4f, D + 2.6f, 1.2f, 1.4f), (W - 0.5f, D + 2.6f, 1.4f, 1.5f) })
             Bew("busch", x, z, a, h);
         // Unkraut: an allen Zaunseiten innen (Tor und Einfahrt frei), Hausecken, Schuppen, Fass, Treppenwangen
         var rnd = new Rng(Rng.Mix(0x5EEDB0, (ulong)(p.X0 * 73856093 ^ p.Z0 * 19349663)));
@@ -386,8 +386,9 @@ internal static class Musterhaus
             Bew("erde", -2.6f, z, 3.1f, 0.55f, 1f, 0f);
             Bew("erde", -1.2f, z, 3.1f, 0.55f, 1f, 0f);
         }
-        Bew("erde", 7.0f, -2.6f, 3.4f, 0.9f, 0.45f, -0.9f);
-        Bew("erde", gate + 0.5f, fz1 - 0.3f, 1.6f, 1.4f);
+        Bew("erde", 7.0f, -2.6f, 3.6f, 0.9f, 0.45f, -0.9f);
+        Bew("erde", -0.9f, 5.8f, 3.4f, 0.8f, 1f, 0f);   // Trittspur an der Westwand zu den Tonnen
+        Bew("erde", gate + 0.5f, fz1 - 0.6f, 3.2f, 1.0f, 1f, 0f);
         Bew("erde", gate + 0.5f, D + 3.2f, 1.2f, 1.6f, 1f, 0f);
         p.Deko.Add((new Vector3(X0 + 0.4f, u.Ground(X0 - 0.3f, Z0 + 2.2f), Z0 + 2.2f), new Vector2(-1, 0), "efeu_wand"));
         p.Deko.Add((new Vector3(X0 + 6.5f, u.Ground(X0 + 6.5f, Z0 - 0.3f), Z0 + 0.4f), new Vector2(0, -1), "efeu_wand"));
