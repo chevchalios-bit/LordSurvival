@@ -415,7 +415,7 @@ public static partial class PoiBlocks
             float hmin = MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
             float ground = PreviewPlinth is float pp ? p.Yg - pp : hmin;
             float top = p.Yg - 0.5f * k;
-            if (top - ground < 0.15f) break;                       // Stufe reicht ins Gelände
+            if (top - ground < 0.09f) break;                       // Stufe reicht ins Gelände; letzte Steigung (Oberkante − 0,25 − Gelände) bleibt < 0,34 m (MASSSTAB 3.3)
             int y = p.Yg - 1 - k / 2;
             if (p.Cells.ContainsKey((x, y, z))) break;
             Put(p, x, y, z, k % 2 == 0 ? StepHigh : StepLow, m, rot, Part.Fundament);
@@ -423,7 +423,7 @@ public static partial class PoiBlocks
         }
     }
 
-    /// <summary>Test Nachtrag R: größter Abstand zwischen unterster Stufe (Oberkante) und Gelände dahinter sowie größter Spalt unter Stufen (m).</summary>
+    /// <summary>Test Nachtrag R: größte letzte Steigung (unterer Auftritt der untersten Stufe über dem Gelände davor) sowie größter Spalt unter Stufen (m).</summary>
     public static (float endDrop, float gap) StairCheck(WorldGen w, Plan p)
     {
         float endDrop = 0, gap = 0;
@@ -438,7 +438,8 @@ public static partial class PoiBlocks
             var dir = (cell.Rot & 3) switch { 0 => (0, -1), 1 => (1, 0), 2 => (0, 1), _ => (-1, 0) };   // fällt entgegen der Steigrichtung
             var n = (c.x + dir.Item1, c.z + dir.Item2);
             if (steps.Any(t => t.Key.x == n.Item1 && t.Key.z == n.Item2)) continue;
-            float top = c.y + (cell.Shape == StepHigh ? 1f : 0.5f);
+            // trf_2_*: zwei Auftritte je Zelle à 0,25 m; die unterste Steigung reicht vom Gelände bis zum unteren Auftritt (Oberkante − 0,25)
+            float top = c.y + (cell.Shape == StepHigh ? 1f : 0.5f) - 0.25f;
             float hn = MathF.Min(MathF.Min(w.Height(n.Item1, n.Item2), w.Height(n.Item1 + 1, n.Item2)), MathF.Min(w.Height(n.Item1, n.Item2 + 1), w.Height(n.Item1 + 1, n.Item2 + 1)));
             endDrop = MathF.Max(endDrop, top - hn);
         }
