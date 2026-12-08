@@ -40,20 +40,20 @@ public sealed class Containers
     public bool HasLoot(int id) => _loot.ContainsKey(id);
     public int LootCount => _loot.Count;
 
-    /// <summary>Fundqualität: meist einfach, in Bunkern besser (Kapitel 06). Unverändert aus der alten Sofort-Beute.</summary>
-    public static int LootQuality(BuildingFactory.ContainerInfo info) =>
-        1 + (int)(info.Seed % 3) + (info.Table.StartsWith("bunker") ? 1 + (int)(info.Seed / 7 % 2) : 0);
+    /// <summary>Fundqualität nach Beutestufe wie Undead Legacy (R-L5, qualBaseTemplate; Tresore +1).</summary>
+    public static int LootQuality(BuildingFactory.ContainerInfo info, int lootStage = 1) => Actors.LootData.Quality(info.Seed, info.Table, lootStage);
 
     /// <summary>Plätze einer Beutekiste: 12 bis 18 je nach Kiste, Bunkerkisten immer 18 (FENSTER.md).</summary>
     public static int LootSlots(BuildingFactory.ContainerInfo info) => info.Table.StartsWith("bunker") ? 18 : 12 + (int)(info.Seed / 11 % 7);
 
     /// <summary>Bestand einer Beutekiste. Beim ersten Öffnen wird gewürfelt, danach bleibt es derselbe Bestand.</summary>
-    public Inventory Loot(BuildingFactory.ContainerInfo info)
+    /// <param name="lootStage">Beutestufe beim ersten Öffnen (R-X3: Spielerstufe, Biom, Ort-Stufe), wie in UL.</param>
+    public Inventory Loot(BuildingFactory.ContainerInfo info, int lootStage = 1)
     {
         if (_loot.TryGetValue(info.Id, out var box)) return box;
         box = new Inventory();
-        int q = LootQuality(info);
-        foreach (var (k, v) in Inventory.RollLoot(info.Seed, info.Table, info.State)) box.Add(k, v, q);
+        int q = LootQuality(info, lootStage);
+        foreach (var (k, v) in Inventory.RollLoot(info.Seed, info.Table, info.State, lootStage)) box.Add(k, v, q);
         _loot[info.Id] = box;
         return box;
     }
@@ -96,9 +96,9 @@ public sealed class Containers
     }
 
     /// <summary>Fensterdaten einer Beutekiste (Tafel 6c, Facts nach Master 01d).</summary>
-    public ContainerData LootData(BuildingFactory.ContainerInfo info, WorldGen w, Action changed)
+    public ContainerData LootData(BuildingFactory.ContainerInfo info, WorldGen w, Action changed, int lootStage = 1)
     {
-        var box = Loot(info);
+        var box = Loot(info, lootStage);
         return new ContainerData
         {
             Box = box, Title = LootTitle(info.Table), Place = PlaceName(w, info.Pos, info.Table), Slots = LootSlots(info), Own = false,

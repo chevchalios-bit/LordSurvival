@@ -100,7 +100,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         {
             var info = _containers[loot];
             bool fresh = !_boxes.HasLoot(loot);
-            c = _boxes.LootData(info, _w, null);
+            c = _boxes.LootData(info, _w, null, LootStageAt(info.Pos, info.PlaceTier));
             if (fresh) { _player.Noise(5f, 0.5f); if (c.Box.Items.Count == 0) _hud.Message("Nichts Brauchbares.", _now, 3); }
         }
         OpenWindow(new UI.Loot.ContainerWindow(this, c));

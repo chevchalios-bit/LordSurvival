@@ -57,6 +57,7 @@ public partial class Main : Node3D
     private float _tLook;
     private string _prompt;
     private int _kills;
+    private PlayerXp _xp = new();   // R-X1 Erfahrung und Stufe nach UL
     private BloodMoonState _bm = new();   // Blutmond (Kapitel 10)
     private float _tBlood; private double _bloodMsg;
     private Vector2 _spawn;
@@ -124,6 +125,7 @@ public partial class Main : Node3D
         // Kapitel 10d: keine blockierenden Gen2-Sammlungen im laufenden Spiel; volle Bereinigung nur bei Ladepausen
         if (!args.Contains("--test")) System.Runtime.GCSettings.LatencyMode = System.Runtime.GCLatencyMode.SustainedLowLatency;
         LoadBalance(args.Contains("--test"));
+        LoadSettings(args.Contains("--test"));
         if (args.Contains("--test"))
         {
             string outDir = ProjectSettings.GlobalizePath("res://").TrimEnd('/', '\\');
@@ -1657,6 +1659,18 @@ public partial class Main : Node3D
         }
         catch (Exception e) { GD.PushWarning("Balancewerte: " + e.Message); }
     }
+    /// <summary>Spieleinstellungen (R-E1): user://spieleinstellungen.json, nur geänderte Schlüssel; Tests immer mit Standard.</summary>
+    private void LoadSettings(bool test)
+    {
+        if (test) return;
+        try
+        {
+            string f = Path.Combine(SaveRoot, "spieleinstellungen.json");
+            if (File.Exists(f) && GameRules.LoadUser(File.ReadAllText(f)) is { } err) GD.PushWarning($"spieleinstellungen.json nicht übernommen ({err}), Standard gilt.");
+            GameRules.Apply(_clock, BloodMoon.S);
+        }
+        catch (Exception e) { GD.PushWarning("Spieleinstellungen: " + e.Message); }
+    }
     private string LastWorldFile => Path.Combine(SaveRoot, "letzte_welt.txt");
 
     private void RefreshMenu()
@@ -1713,7 +1727,7 @@ public partial class Main : Node3D
         _w = w;
         _worldRoot = new Node3D { Name = "Welt" };
         AddChild(_worldRoot);
-        _containers.Clear(); _looted.Clear(); _boxes.Clear(); _discovered.Clear(); _kills = 0; _bm = new BloodMoonState();
+        _containers.Clear(); _looted.Clear(); _boxes.Clear(); _discovered.Clear(); _kills = 0; _xp = new PlayerXp(); _bm = new BloodMoonState();
         _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _hand = new StationState { Kind = StationKind.Hand }; _stations = new(); _stationIt.Clear(); _known = new(); _craftedTools = 0; _bed = -1;
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
@@ -1756,7 +1770,7 @@ public partial class Main : Node3D
         _houseDoor = new Interactable[_w.Houses.Count];
         foreach (var it in _iw.All) if (it.Kind == IKind.Door && it.Bunker < 0 && it.Tag >= 0 && it.Tag < _houseDoor.Length) _houseDoor[it.Tag] = it;
         _sim.DoorPassable = h => _houseDoor[h] == null || _houseDoor[h].State != 0;
-        _sim.OnDied += i => { _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; };
+        _sim.OnDied += i => { _kills++; if (_sim.BloodMark[i] != 0) _bm.Killed++; GainXp(Progression.KillXp(_sim.BloodMark[i] != 0)); DropZombieBag(i); };
         _sim.IsBuildBox = box => _build != null && _build.RecOfBox(box) >= 0;
         _pop = new Population(_w, _sim) { Density = density };
         _zr = new ZombieRenderer();
@@ -2297,7 +2311,7 @@ public partial class Main : Node3D
 
     // ------------------------------------------------------------------ Tod
 
-    private sealed class Backpack { public StaticBody3D Body; public Dictionary<string, int> Items; public Dictionary<string, List<float[]>> Durables; }
+    private sealed class Backpack { public StaticBody3D Body; public Dictionary<string, int> Items; public Dictionary<string, List<float[]>> Durables; public bool Bag; }
     private readonly List<Backpack> _backpacks = new();
 
     private void Die()
@@ -2317,14 +2331,28 @@ public partial class Main : Node3D
         }
     }
 
-    private void PlaceBackpack(Vector3 pos, Dictionary<string, int> items, Dictionary<string, List<float[]>> dur = null)
+    /// <summary>Beutestufe an einer Stelle (R-X3, wie UL): Spielerstufe, Biom und Ort-Stufe.</summary>
+    private int LootStageAt(Vector3 pos, int placeTier) => Progression.LootStage(_xp.Level, _w.Biomes?.At(pos.X, pos.Z) ?? Biome.Buchenwald, placeTier);
+
+    /// <summary>Zombie-Beutel (R-L4, UL zPackReg): 10 % je Kill, in der Blutmondnacht seltener (Master 10c); Inhalt nach Beutestufe.</summary>
+    private void DropZombieBag(int i)
+    {
+        ulong seed = Rng.Mix(_w.SeedHash, (ulong)_kills * 7919UL + 0xBA6);
+        if (!LootData.BagDrops(seed, _sim.BloodMark[i] != 0)) return;
+        var pos = new Vector3(_sim.X[i], _sim.Y[i], _sim.Z[i]);
+        var items = Inventory.RollLoot(seed, "zombie_beutel", LootState.Normal, LootStageAt(pos, 0));
+        if (items.Count > 0) PlaceBackpack(pos, items, null, true);
+    }
+
+    private void PlaceBackpack(Vector3 pos, Dictionary<string, int> items, Dictionary<string, List<float[]>> dur = null, bool bag = false)
     {
         var body = new StaticBody3D { Position = pos + new Vector3(0, 0.25f, 0) };
         body.SetMeta("backpack", _backpacks.Count);
         body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.6f, 0.5f, 0.4f) } });
-        body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.6f, 0.5f, 0.4f), Material = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.18f, 0.08f), EmissionEnabled = true, Emission = new Color(0.25f, 0.05f, 0f) } } });
+        if (bag) body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.4f, 0.3f, 0.3f), Material = new StandardMaterial3D { AlbedoColor = new Color(0.30f, 0.27f, 0.18f) } }, Position = new Vector3(0, -0.1f, 0) });   // Platzhalter Beutel (Modell: Asset-Thread)
+        else body.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.6f, 0.5f, 0.4f), Material = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.18f, 0.08f), EmissionEnabled = true, Emission = new Color(0.25f, 0.05f, 0f) } } });
         _worldRoot.AddChild(body);
-        _backpacks.Add(new Backpack { Body = body, Items = items, Durables = dur });
+        _backpacks.Add(new Backpack { Body = body, Items = items, Durables = dur, Bag = bag });
     }
 
     private void TakeBackpack(Node body)
@@ -2332,7 +2360,7 @@ public partial class Main : Node3D
         var bp = _backpacks.Find(b => b.Body == body);
         if (bp == null) return;
         _player.Inv.AddAll(bp.Items.Where(kv => Inventory.Defs.ContainsKey(kv.Key)).ToDictionary(kv => kv.Key, kv => kv.Value), bp.Durables);
-        _hud.Message($"Rucksack aufgenommen. Last jetzt {_player.Inv.Mass:0.0} kg.", _now, 4);
+        _hud.Message($"{(bp.Bag ? "Beutel" : "Rucksack")} aufgenommen. Last jetzt {_player.Inv.Mass:0.0} kg.", _now, 4);
         _backpacks.Remove(bp);
         bp.Body.QueueFree();
     }
@@ -2457,7 +2485,7 @@ public partial class Main : Node3D
             Inventory = new Dictionary<string, int>(_player.Inv.Items), Durables = _player.Inv.ExportDurables(),
             LootedContainers = _looted.ToList(), Containers = _boxes.Export(),
             NextHordeId = _hordes.NextId, NextHordeHours = _hordes.NextEventHours,
-            Kills = _kills, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
+            Kills = _kills, Xp = _xp, BloodMoon = _bm, SpawnX = _spawn.X, SpawnZ = _spawn.Y,
             Builds = _build.Export(), Maps = _maps.ToList(), MapSerial = _mapSerial, Hand = _hand, Stations = _stations.ToList(), Known = _known.ToList(), Quick = _player.Quick.ToArray(), Equipped = _player.Equipped, Bed = _bed, CraftedTools = _craftedTools, ChallengesDone = _challengesDone.ToList(), Discovered = _discovered.ToList(), Waypoints = _waypoints.Select(x => new WaypointRec { Name = x.Name, X = x.Pos.X, Z = x.Pos.Y }).ToList(),
             RoadWear = RoadWear.Export(_w),
         };
@@ -2527,6 +2555,7 @@ public partial class Main : Node3D
         ApplyWorldChanges(d);
         RoadWear.Import(_w, d.RoadWear);
         _kills = d.Kills;
+        if (d.Xp != null) _xp = d.Xp; else { _xp = new PlayerXp(); _xp.Add(d.Kills * Progression.KillXp(false)); }
         _bm = d.BloodMoon ?? new BloodMoonState();
         _maps = d.Maps?.ToList() ?? new(); _mapSerial = d.MapSerial;
         _challengesDone = new HashSet<string>(d.ChallengesDone ?? new());
@@ -3671,6 +3700,14 @@ public partial class Main : Node3D
             it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.16f, BottomRadius = 0.16f, Height = 0.75f, Material = Art.Wood }, Position = new Vector3(0, 0.16f, -0.8f), Rotation = new Vector3(0, 0, MathF.PI / 2) });
         }
         else if (st.Kind == StationKind.Lagerkiste) it = Containers.BuildStorage(_iw, _worldRoot, pos, st.Yaw);
+        else if (st.Kind == StationKind.Ballistik)
+        {
+            // Ballistiktisch (UL-Station für Waffen und Munition, R-W3): Platzhalter bis zum Modell, Metallplatte mit Schraubstock und Ladepresse
+            it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.45f, 0), new Vector3(1.6f, 0.9f, 0.75f), _metalMat, "Ballistiktisch");
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.65f, 0.05f, 0.8f), Material = _metalMat }, Position = new Vector3(0, 0.93f, 0) });
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.2f, 0.16f, 0.14f), Material = _metalMat }, Position = new Vector3(-0.6f, 1.04f, 0.2f) });
+            it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.05f, BottomRadius = 0.08f, Height = 0.45f, Material = _metalMat }, Position = new Vector3(0.55f, 1.18f, -0.1f) });
+        }
         else if (st.Kind == StationKind.Betonmischer)
         {
             it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.3f, 0), new Vector3(1.2f, 0.6f, 0.9f), _metalMat, "Betonmischer");
@@ -3898,6 +3935,13 @@ public partial class Main : Node3D
         _hud.SetQuest(null);
     }
 
+    /// <summary>Erfahrung gutschreiben (R-X1); bei Stufenaufstieg kurze Meldung.</summary>
+    private void GainXp(int xp)
+    {
+        int ups = _xp.Add(xp);
+        if (ups > 0 && _hud != null) _hud.Message($"Stufe {_xp.Level} erreicht. Skillpunkte: {_xp.SkillPoints}.", _now, 5);
+    }
+
     private string CompleteQuest(QuestDef q, Reward r, bool close = true)
     {
         if (q.Type == QuestType.Bergen && !_player.Inv.Take("auftragsgut")) { if (close) CloseDialog(); return "Das Auftragsgut fehlt im Rucksack."; }
@@ -3905,6 +3949,7 @@ public partial class Main : Node3D
         ClearQuestMarks();
         foreach (var (id, n) in r.Items) _player.Inv.Add(id, n);
         _quests.Complete(q, r);
+        GainXp(Progression.QuestXp(q.Tier));
         if (q.Trader >= 0) _traders[q.Trader].Rep += 1 + q.Tier / 2;   // Händlerruf
         if (close) CloseDialog();
         _hud.SetQuest(null);

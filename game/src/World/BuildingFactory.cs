@@ -15,7 +15,7 @@ public static class BuildingFactory
 {
     /// <summary>Sichtweite der Ortsgebäude: knapp unter der Geländesichtweite (Chunkmitte ≤ ViewDistance, mind. 1000 m).</summary>
     public const float TownVisibility = 940f;
-    public sealed class ContainerInfo { public int Id; public string Table; public Vector3 Pos; public ulong Seed; public CrateLook Look; public float Yaw; public Rect2 Room; public Actors.LootState State; }
+    public sealed class ContainerInfo { public int Id; public string Table; public Vector3 Pos; public ulong Seed; public CrateLook Look; public float Yaw; public Rect2 Room; public Actors.LootState State; public int PlaceTier; }   // PlaceTier: Ort-Stufe für die Beutestufe (R-X3), Bunker = Bunkerstufe
 
     public static Structure Build(WorldGen w, Settlement s, int structId, List<ContainerInfo> containers, InteractWorld iw)
     {
@@ -161,9 +161,9 @@ public static class BuildingFactory
     /// Beutekiste auf den Stellplatz (pos = Mitte des alten 0,8-m-Kastens, also Boden + 0,4 m). Zustand nach POI (CrateModels.LookFor);
     /// room/blocked: Raumfläche und Möbel, damit Deckel und lose Bretter im Raum bleiben (ohne room: geschlossene Kiste, z. B. Bunker).
     /// </summary>
-    public static void AddCrate(Node parent, List<ContainerInfo> containers, WorldGen w, Vector3 pos, string table, bool ruined = false, bool heavy = false, Rect2 room = default, IEnumerable<Rect2> blocked = null)
+    public static void AddCrate(Node parent, List<ContainerInfo> containers, WorldGen w, Vector3 pos, string table, bool ruined = false, bool heavy = false, Rect2 room = default, IEnumerable<Rect2> blocked = null, int placeTier = 0)
     {
-        var info = new ContainerInfo { Id = containers.Count, Table = table, Pos = pos, Seed = Rng.Mix(w.SeedHash, (ulong)containers.Count + 5000), State = ruined ? Actors.LootState.Zerstoert : room.Size.X > 0 ? Actors.LootState.GutErhalten : Actors.LootState.Normal };   // R-L3: Bunker (ohne Raum) bleiben Normal
+        var info = new ContainerInfo { Id = containers.Count, PlaceTier = placeTier, Table = table, Pos = pos, Seed = Rng.Mix(w.SeedHash, (ulong)containers.Count + 5000), State = ruined ? Actors.LootState.Zerstoert : room.Size.X > 0 ? Actors.LootState.GutErhalten : Actors.LootState.Normal };   // R-L3: Bunker (ohne Raum) bleiben Normal
         containers.Add(info);
         var (look, yaw) = CrateModels.Place(CrateModels.LookFor(ruined, heavy, info.Seed), new Vector2(pos.X, pos.Z), room, blocked, info.Seed);
         info.Look = look; info.Yaw = yaw; info.Room = room;

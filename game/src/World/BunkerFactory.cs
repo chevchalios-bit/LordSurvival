@@ -290,7 +290,7 @@ public static class BunkerFactory
         {
             var p = Corner(corners[ci].Item1, corners[ci].Item2, 0.65f, 0.5f) + new Vector3(0, 0.4f, 0);
             if (nearShaft(p)) continue;
-            BuildingFactory.AddCrate(st.Root, containers, w, p, TableFor(room.Type));
+            BuildingFactory.AddCrate(st.Root, containers, w, p, TableFor(room.Type), placeTier: b.Tier);
             crateRects.Add(new Rect2(p.X - 0.6f, p.Z - 0.45f, 1.2f, 0.9f));
             n++;
         }
@@ -301,12 +301,12 @@ public static class BunkerFactory
             {
                 var p = Corner(corners[ci].Item1, corners[ci].Item2, 0.65f, 0.5f) + new Vector3(0, 0.4f, 0);
                 if (nearShaft(p)) continue;
-                BuildingFactory.AddCrate(st.Root, containers, w, p, "bunker_sicherung");
+                BuildingFactory.AddCrate(st.Root, containers, w, p, "bunker_sicherung", placeTier: b.Tier);
                 crateRects.Add(new Rect2(p.X - 0.6f, p.Z - 0.45f, 1.2f, 0.9f));
                 placed = true;
             }
             // Pflichtfund: notfalls in der Raummitte
-            if (!placed) BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(inner.GetCenter().X + 0.8f, y0 + 0.4f, inner.GetCenter().Y), "bunker_sicherung");
+            if (!placed) BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(inner.GetCenter().X + 0.8f, y0 + 0.4f, inner.GetCenter().Y), "bunker_sicherung", placeTier: b.Tier);
         }
 
         switch (room.Type)
