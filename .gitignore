@@ -20,3 +20,9 @@ game/assets/models/kisten/*.jpg.import
 fehlerberichte/
 _nachtlauf_daten/
 _geheim/
+
+# Musterhaus-Möbel: Godot entpackt eingebettete Texturen beim Import
+game/assets/moebel_muster/*.png
+game/assets/moebel_muster/*.jpg
+game/assets/moebel_muster/*.png.import
+game/assets/moebel_muster/*.jpg.import
