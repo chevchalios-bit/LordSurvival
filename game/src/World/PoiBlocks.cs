@@ -80,6 +80,9 @@ public static class PoiBlocks
     public static BShape WallT => (BShape)Blocks.Find("wv_t_4");
     /// <summary>Sockel bündig: Block bis 0,625 m (Außenseite der Wand auf Zellmitte) bzw. Ecke in beide Richtungen.</summary>
     public static BShape PlinthEdge => (BShape)Blocks.Find("q_r8_r8_r5");
+    public static BShape PlinthCorner => (BShape)Blocks.Find("q_r8_r5_r5");
+    /// <summary>Sockel aus Ziegel wie in Lords Vorbildern (Ober-QS R4: heller Betonstreifen wirkte wie Platte).</summary>
+    public const BMat PlinthMat = BMat.Ziegel;
     /// <summary>Torsturz: halbe Wand ¼ m mittig, kopfüber (obere Hälfte der Zelle).</summary>
     public static BShape Lintel => (BShape)Blocks.Find("q_r8_r4_m2");
     public static int LintelRot(int r) => (1 << 2) | (r & 3);
@@ -179,7 +182,7 @@ public static class PoiBlocks
     }
 
     /// <summary>Sockel bündig mit der Fassade (Lord 8.12.: keine umlaufende „Grundplatte“, wie 7 Days): Fundamentblöcke unter Außenwänden
-    /// werden zur freien Seite auf 0,625 m gekürzt (Wand auf Zellmitte, Außenseite bei 0,625 m), Ecken zur z-Seite.
+    /// werden zur freien Seite auf 0,625 m gekürzt (Wand auf Zellmitte, Außenseite bei 0,625 m), Ecken in beide Richtungen.
     /// Wo außen etwas anschließt (Veranda, Stufe, Anbauboden), bleibt der volle Block.</summary>
     private static void TrimPlinth(Plan p)
     {
@@ -194,10 +197,14 @@ public static class PoiBlocks
             {
                 // Grundform hält z 0..0,625 (frei nach −z wird gekürzt, wenn gedreht): rot 0 frei +z, 1 frei −x, 2 frei −z, 3 frei +x
                 int rot = so ? 0 : wv ? 1 : no ? 2 : 3;
-                p.Cells[k] = new Cell(PlinthEdge, cell.Mat, rot, Part.Fundament);
+                p.Cells[k] = new Cell(PlinthEdge, PlinthMat, rot, Part.Fundament);
             }
             else if (n == 2 && (e || wv) && (so || no))
-                p.Cells[k] = new Cell(PlinthEdge, cell.Mat, so ? 0 : 2, Part.Fundament);   // Ecke: Eckform q_r5_r8_r5 gibt es nicht (Duplikat), daher nur zur z-Seite gekürzt
+            {
+                // Ecke bündig in beide Richtungen (Bau/Welt + Ober-QS R4 P1): q_r5_r8_r5 ist als Duplikat entfallen → q_r8_r5_r5 mit Oberseite nach −x (Lage 16)
+                int yaw = wv && so ? 0 : wv && no ? 1 : e && no ? 2 : 3;
+                p.Cells[k] = new Cell(PlinthCorner, PlinthMat, (4 << 2) | yaw, Part.Fundament);
+            }
         }
     }
 

@@ -898,7 +898,7 @@ public static partial class TestRunner
         bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
         Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
     }
-    const ulong Hash30 = 0xB7E60F682F215C73UL;   // ls-gen-3.0 LORD-16 eingefroren (Ober-QS 8.12.)
+    const ulong Hash30 = 0x5F3DCCACB9851C73UL;   // ls-gen-3.0 LORD-16 eingefroren (Ober-QS 8.12.)
     const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
 
     private static void WaterTest()
@@ -1845,7 +1845,7 @@ public static partial class TestRunner
         // gültige Statik (gut erhalten ohne entfallene Zellen), Tür und Fenster offen, Boden geschlossen, alter Generator unverändert
         var problems = new List<string>();
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
-        var missing = new[] { "r_0_8_vm", "gwf_4_m", "wv_em_4", "dp_0_8_2", "q_r8_r8_m2", "dpu_2", "dpz_2", "q_r8_r4_r2", "trf_2_4", "trf_2_0", "q_r4_m2_m2", "sf_k_m", "wv_t_4", "q_r8_r4_m2", "gl_5_8_m", "q_r8_r8_r5" }.Where(k => Blocks.Find(k) < 0).ToList();
+        var missing = new[] { "r_0_8_vm", "gwf_4_m", "wv_em_4", "dp_0_8_2", "q_r8_r8_m2", "dpu_2", "dpz_2", "q_r8_r4_r2", "trf_2_4", "trf_2_0", "q_r4_m2_m2", "sf_k_m", "wv_t_4", "q_r8_r4_m2", "gl_5_8_m", "q_r8_r8_r5", "q_r8_r5_r5" }.Where(k => Blocks.Find(k) < 0).ToList();
         if (missing.Count > 0) { Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", false, "Katalogformen fehlen: " + string.Join(", ", missing)); return; }
         int houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, garages = 0, tables = 0, wohnIntakt = 0;
         foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })

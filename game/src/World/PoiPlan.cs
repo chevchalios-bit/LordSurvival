@@ -35,7 +35,7 @@ public sealed partial class WorldGen
             {
                 var b = s.Buildings[bi];
                 if (b.Kind == BuildingKind.CityBlock) continue;
-                if (b.Kind == BuildingKind.GasStation) ShapeGasStation(b);
+                if (b.Kind == BuildingKind.GasStation) ShapeGasStation(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x6A55)));
                 SnapToGrid(b);
                 if (!PoiBlocks.Handles(b.Kind)) continue;
                 Articulate(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)));
@@ -76,13 +76,23 @@ public sealed partial class WorldGen
     }
 
     /// <summary>Tankstelle: das Grundstück wird zu Verkaufsraum (hinten) und Vordach mit Zapfsäulen (zur Tür hin).</summary>
-    private static void ShapeGasStation(Building b)
+    private static void ShapeGasStation(Building b, Rng r)
     {
         // ScatterHouses legt das Grundstück fest (Größe je Art); der Verkaufsraum steht an der Rückseite
         bool alongX = b.DoorSide is 0 or 2;
         var lot = b.Size;
         b.Lot = new Rect2(b.Center - lot / 2, lot);
-        var kiosk = alongX ? new Vector2(8, 6) : new Vector2(6, 8);
+        // Varianten (Ober-/Bild-QS R4 P1-2, Master 01d): Verkaufsraum 8, 9 oder 10 m breit, mit Werkstatt (Garage 6 × 4 m, Tor zur Front) seitlich
+        int kw = new[] { 8, 9, 10 }[r.Int(0, 3)];
+        var kiosk = alongX ? new Vector2(kw, 6) : new Vector2(6, kw);
+        float widthLot = alongX ? lot.X : lot.Y;
+        if (r.Chance(0.5) && widthLot >= kw + 5)
+        {
+            int sd = r.Chance(0.5) ? (b.DoorSide + 1) % 4 : (b.DoorSide + 3) % 4;
+            b.GarageSide = sd;
+            var so = sd switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
+            b.Center -= so * MathF.Max(0f, 4.5f - (widthLot - kw) / 2);   // Verkaufsraum zur Gegenseite, Werkstatt passt aufs Grundstück
+        }
         var o = b.DoorSide switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
         float depthLot = alongX ? lot.Y : lot.X, depthK = alongX ? kiosk.Y : kiosk.X;
         b.Center -= o * (depthLot / 2 - depthK / 2 - 0.5f);
