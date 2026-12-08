@@ -641,12 +641,15 @@ public sealed partial class WorldGen
     {
         var houses = Settlements.SelectMany(t => t.Buildings).ToList();
         var used = new List<Vector2>();
-        bool Clear(Vector3 a, Vector3 b, float sag, Building skip = null)
+        bool Clear(Vector3 a, Vector3 b, float sag, Building skip = null, float uMax = 0.95f)
         {
-            for (float u = 0.05f; u <= 0.95f; u += 0.05f)
+            for (float u = 0.05f; u <= uMax + 1e-4f; u += 0.05f)
             {
                 var q = a.Lerp(b, u) - Vector3.Up * (4f * sag * u * (1f - u));
                 if (houses.Any(h => h != skip && h.Footprint.Grow(0.3f).HasPoint(new Vector2(q.X, q.Z)) && q.Y < h.BaseY + h.Height + 1.5f)) return false;
+                // Maßstab M-44: über der Fahrbahn ≥ 5,0 m, sonst ≥ 3,5 m über Gelände (am Hausanschluss das letzte Zehntel ausgenommen)
+                float gap = q.Y - Height(q.X, q.Z);
+                if (gap < (RoadMask(q.X, q.Z) > 0.3f ? 5.0f : 3.5f)) return false;
             }
             return true;
         }
@@ -665,7 +668,9 @@ public sealed partial class WorldGen
                     foreach (float o in new[] { -0.7f, 0f, 0.7f })
                     {
                         var oa = pa * o;
-                        PowerWires.Add((a + oa, b + oa, 0.45f + 0.25f * MathF.Abs(o)));
+                        float sg = 0.45f + 0.25f * MathF.Abs(o);
+                        if (o != 0f && !Clear(a + oa, b + oa, sg)) continue;   // Außenleiter liegen 0,7 m daneben: eigene Prüfung (M-44)
+                        PowerWires.Add((a + oa, b + oa, sg));
                     }
                 }
                 run.Clear();
@@ -709,7 +714,7 @@ public sealed partial class WorldGen
                         var fp = hb.h.Footprint;
                         var hit = new Vector2(Math.Clamp(sp.X, fp.Position.X, fp.End.X), Math.Clamp(sp.Y, fp.Position.Y, fp.End.Y));
                         var wa = new Vector3(sp.X, y + PoleHeight - 1.1f, sp.Y); var wb = new Vector3(hit.X, hb.h.BaseY + 3.6f, hit.Y);
-                        if (hit.DistanceTo(sp) > 4f && Clear(wa, wa.Lerp(wb, 0.9f), 0.35f, hb.h)) PowerWires.Add((new Vector3(sp.X, y + PoleHeight - 1.1f, sp.Y), new Vector3(hit.X, hb.h.BaseY + 3.6f, hit.Y), 0.35f));
+                        if (hit.DistanceTo(sp) > 4f && Clear(wa, wb, 0.35f, hb.h, 0.85f)) PowerWires.Add((new Vector3(sp.X, y + PoleHeight - 1.1f, sp.Y), new Vector3(hit.X, hb.h.BaseY + 3.6f, hit.Y), 0.35f));
                     }
                 }
                 carry = t - l;

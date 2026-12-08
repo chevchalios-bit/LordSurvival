@@ -21,7 +21,7 @@ public static partial class TestRunner
         var report = new System.Text.StringBuilder();
         int rounds = 0, citiesRound = 0, cities = 0, townsRound = 0, townsN = 0, parks = 0, townsPark = 0, curved = 0, lanes = 0, steep = 0, segs = 0;
         double axisLen = 0, allLen = 0;
-        var civicOk = new Dictionary<BuildingKind, int>(); var civicMiss = new List<string>(); int civicBad = 0; int trees = 0, treeBad = 0, wrecks = 0, wreckBad = 0; double townStreetM = 0; var genMs = new List<double>(); int townHouses = 0, townHouseN = 0, poles = 0, poleBad = 0, wires = 0, wireBad = 0, poleTowns = 0, poleTownsOk = 0; float ringCv = 0; int ringN = 0, treeInHouse = 0;
+        var civicOk = new Dictionary<BuildingKind, int>(); var civicMiss = new List<string>(); int civicBad = 0; int trees = 0, treeBad = 0, wrecks = 0, wreckBad = 0; double townStreetM = 0; var genMs = new List<double>(); int townHouses = 0, townHouseN = 0, poles = 0, poleBad = 0, wires = 0, wireBad = 0, wireLow = 0, poleTowns = 0, poleTownsOk = 0; float ringCv = 0; int ringN = 0, treeInHouse = 0;
         foreach (var seed in TownSeeds)
         {
             var genSw = System.Diagnostics.Stopwatch.StartNew();
@@ -41,6 +41,7 @@ public static partial class TestRunner
                 {
                     var q = a.Lerp(b, u) - Vector3.Up * (4f * sag * u * (1f - u));
                     if (allB.Any(bb => bb.Footprint.Grow(-0.3f).HasPoint(new Vector2(q.X, q.Z)) && q.Y < bb.BaseY + bb.Height + 1.5f)) { wireBad++; break; }
+                    if (u <= 0.85f && q.Y - w.Height(q.X, q.Z) < (w.RoadMask(q.X, q.Z) > 0.3f ? 5.0f : 3.5f)) { wireLow++; break; }
                 }
             }
             foreach (var ts in w.Settlements.Where(x => x.Type is SettlementType.Village or SettlementType.Town or SettlementType.City))
@@ -204,12 +205,13 @@ public static partial class TestRunner
         float ringCvM = ringN > 0 ? ringCv / ringN : 0;
         if (ringCvM < 0.06f) problems.Add($"Waldrand um Dörfer fast kreisrund (Streuung {ringCvM:P0}, Soll ≥ 6 %)");
         if (treeInHouse > 0) problems.Add($"{treeInHouse} Gebäude ohne Baumrodung");
+        if (wireLow > 0) problems.Add($"{wireLow} Leitungen zu tief (M-44: Fahrbahn ≥ 5,0 m, Gelände ≥ 3,5 m)");
         if (poleBad > 0) problems.Add($"{poleBad} Strommasten in Gebäuden oder auf der Fahrbahn");
         if (wireBad > 0) problems.Add($"{wireBad} von {wires} Leitungen durch Gebäude");
         if (poleTownsOk < poleTowns * 0.9f) problems.Add($"Strommasten nur in {poleTownsOk}/{poleTowns} Orten");
         if (treeBad > 0) problems.Add($"{treeBad} Ortsbäume in Gebäuden oder auf der Fahrbahn");
         if (trees < towns * 20) problems.Add($"zu wenige Ortsbäume {trees}");
-        string natural = $"Wracks {wrecks} ({wPer100:0.0} je 100 m Ortsstraße, in Gebäuden {wreckBad}); Großbauten: Supermarkt {supermarkets}/{towns}, Feuerwache {civicOk.GetValueOrDefault(BuildingKind.FireStation)}, Polizei {civicOk.GetValueOrDefault(BuildingKind.Police)}, Schule {civicOk.GetValueOrDefault(BuildingKind.School)} (je von {towns}), Krankenhaus {civicOk.GetValueOrDefault(BuildingKind.Hospital)}/{cities}; Ortsbild: Ortsbäume {trees} (in Bauten/auf Fahrbahn {treeBad}), Waldrand-Streuung Dörfer {ringCvM:P0}, Häuser je Kleinstadt Ø {(townHouseN > 0 ? townHouses / (float)townHouseN : 0):0}, Strommasten {poles} (in {poleTownsOk}/{poleTowns} Orten, falsch {poleBad}), Leitungen {wires} (durch Häuser {wireBad}), Weltgenerierung Median {genMs.OrderBy(v => v).ElementAt(genMs.Count / 2) / 1000:0.0} s (max {genMs.Max() / 1000:0.0} s), {curvedShare:P0} der Ortsstraßen geschwungen, {axisShare:P0} achsgerade, steil {steep}/{segs}, Kreisverkehr Städte {citiesRound}/{cities}, Kleinstädte {townsRound}/{townsN}, Parks {parks} (in {townsPark}/{towns} Orten), ";
+        string natural = $"Wracks {wrecks} ({wPer100:0.0} je 100 m Ortsstraße, in Gebäuden {wreckBad}); Großbauten: Supermarkt {supermarkets}/{towns}, Feuerwache {civicOk.GetValueOrDefault(BuildingKind.FireStation)}, Polizei {civicOk.GetValueOrDefault(BuildingKind.Police)}, Schule {civicOk.GetValueOrDefault(BuildingKind.School)} (je von {towns}), Krankenhaus {civicOk.GetValueOrDefault(BuildingKind.Hospital)}/{cities}; Ortsbild: Ortsbäume {trees} (in Bauten/auf Fahrbahn {treeBad}), Waldrand-Streuung Dörfer {ringCvM:P0}, Häuser je Kleinstadt Ø {(townHouseN > 0 ? townHouses / (float)townHouseN : 0):0}, Strommasten {poles} (in {poleTownsOk}/{poleTowns} Orten, falsch {poleBad}), Leitungen {wires} (durch Häuser {wireBad}, zu tief {wireLow}), Weltgenerierung Median {genMs.OrderBy(v => v).ElementAt(genMs.Count / 2) / 1000:0.0} s (max {genMs.Max() / 1000:0.0} s), {curvedShare:P0} der Ortsstraßen geschwungen, {axisShare:P0} achsgerade, steil {steep}/{segs}, Kreisverkehr Städte {citiesRound}/{cities}, Kleinstädte {townsRound}/{townsN}, Parks {parks} (in {townsPark}/{towns} Orten), ";
         string detail = natural + $"20 Seeds: {towns} Städte (Markt {markets}, Supermarkt {supermarkets}, Parkplätze {parking}, Kirche am Markt {churchOk}/{church}), Dörfer mit Dorfplatz {dorfplatz}/{villages}, "
             + $"Wohngrundstücke {homes} (Garage {garShare:P0}, an der Straße {frontShare:P0}), Tankstelle an Durchgangsstraße {gasOk}/{gas}, Zaunzellen {fences}, "
             + $"Überlappung {lotOverlap}, auf Fahrbahn {lotRoad}, Gebäude außerhalb {outside}, Zaun im Haus {fenceInHouse}, Zaun auf Fahrbahn {fenceOnRoad}, Tür ohne Tor {doorBlocked}";
