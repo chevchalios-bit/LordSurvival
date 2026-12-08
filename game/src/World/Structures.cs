@@ -480,7 +480,7 @@ public sealed class Structure
         var p = Pieces[id];
         if (!p.Alive) return default;
         if (p.Indestructible || p.Kind == PieceKind.Rubble) return new DamageResult(true, false, 0, 1, true);
-        if (p.Mat == Mat.Wood) dmg *= 1.3f;
+        // kein pauschaler Holz-Aufschlag mehr (früher ×1,3): Werkstoff-Abzüge je Werkzeug kommen aus dem Vorbild (Harvest.VorbildMod), Lord 8.12.
         int st0 = DamageStage(p);
         p.Hp -= dmg;
         if (p.Hp > 0)

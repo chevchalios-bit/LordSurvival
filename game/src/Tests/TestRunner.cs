@@ -693,7 +693,7 @@ public static partial class TestRunner
         sim.BloodMark[zi] = 1;
         var sense = new ZombieSim.PlayerSense { Pos = p, Valid = true, NoiseRadius = 40f, SightRadius = 40f, Bunker = -1, House = -1 };
         int hits = 0; float dealt = 0; bool inside = false;
-        for (int step = 0; step < 1200; step++)
+        for (int step = 0; step < 2400; step++)   // 120 s: Holzblock 500 / 8 je 1,25 s ≈ 79 s wie im Vorbild (Lord 8.12.)
         {
             sim.Update(0.05f, sense, rnd);
             foreach (var (box, z, dmg) in sim.BuildHits)
@@ -1984,7 +1984,8 @@ public static partial class TestRunner
         }
         // bestes Werkzeug je Werkstoff wie im Vorbild: Axt für Holz, Spitzhacke für Stein und Metall
         string Best(Harvest.ToolClass c) => Harvest.BlockTools.OrderByDescending(t => Harvest.BlockDamage(t, c)).First();
-        if (Best(Harvest.ToolClass.Wood) != "axt" || Best(Harvest.ToolClass.Stone) != "spitzhacke" || Best(Harvest.ToolClass.Metal) != "spitzhacke")   // Vorbild: Spitzhacke ohne Metall-Abzug, Vorschlaghammer nur 34 Schläge/min problems.Add($"bestes Werkzeug Holz {Best(Harvest.ToolClass.Wood)}, Stein {Best(Harvest.ToolClass.Stone)}, Metall {Best(Harvest.ToolClass.Metal)}");
+        if (Best(Harvest.ToolClass.Wood) != "axt" || Best(Harvest.ToolClass.Stone) != "spitzhacke" || Best(Harvest.ToolClass.Metal) != "spitzhacke")   // Vorbild: Spitzhacke ohne Metall-Abzug, Vorschlaghammer nur 34 Schläge/min
+            problems.Add($"bestes Werkzeug Holz {Best(Harvest.ToolClass.Wood)}, Stein {Best(Harvest.ToolClass.Stone)}, Metall {Best(Harvest.ToolClass.Metal)}");
         // Umrechnung v3 → v4: Zustandsanteil bleibt
         var d = new SaveData { FormatVersion = 3, Profile = "UL", Seed = "LORD-16" };
         d.Builds.Add(new BuildRec { Shape = BShape.Block, Mat = BMat.Holz, Hp = BaseBuilder.OldMaxHp(BShape.Block, BMat.Holz) * 0.6f });
