@@ -16,7 +16,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
 ## Offen (Stand 8.12. 10:00 Berlin)
-**main 09d5ef07** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7, #40 cb8b6828, #42 3deb3d6b, #36 28409fb0, LP-11 7d4522a7, Magazinstand 53079351, cd74d865, 74dc432b, #43 8470d754, #44 ad405fe8 Squash, B42-8).
+**main 7e6dee2f** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7, #40 cb8b6828, #42 3deb3d6b, #36 28409fb0, LP-11 7d4522a7, Magazinstand 53079351, cd74d865, 74dc432b, #43 8470d754, #44 ad405fe8 Squash, B42-8, Nachtrag N 62f04735, BOARD LP-12/13/M-42).
 
 - PR #8 (bee9eb48) und #41 (e3b7bfb7) ENDFREI 8.12. 11:45, Reihenfolge #8 → #41; #36/35cb6836 danach.
 - PR #37 (63b1a7db) ENDFREI 8.12. 11:33; Auflage GameDesignTest R-Z1–R-Z3.
@@ -86,3 +86,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 16:35 Berlin: Lord (Karte): Discord-Nachricht 316–319 bleibt stehen. Korrigierte Rohr/Machete/Axt-Bilder nach Freigabe als neue Nachricht.
 - 8.12. 16:40 Berlin: Leistungsprüfer main 09d5ef07 PC 8 Läufe: p99 im Budget (Blutmond 400 7,32 ohne grj5i0-Schatten), R 0/8 ruckelfrei. P1 LP-12: seit #8 36,7 KB/Bild statt 0,6 KB (Bisect) → Gen1 16–19 ms; Waffen-Designer, Sperre für Waffen-Code (#45) bis behoben. P1 LP-13: Physik-Freeze 34–55 ms Regen 169–171 s, 26,7 ms Durchquerung, Ursache offen. Lehre: Liste P verlangt künftig Belegung des ganzen Spiels je Bild (nicht nur Teilsystem).
 - 8.12. 16:42 Berlin: ENDFREIGABE claude/board-lp12 genau 7e6dee2f (auf master-n 62f04735; nur BOARD LP-12, LP-13, M-42; konfliktfrei mit grundgeruest-b41).
+- 8.12. 16:43 Berlin: main 7e6dee2f (FF von 09d5ef07 über 62f04735) = freigegebene Stände, OK.
