@@ -1,3 +1,4 @@
+using LordSurvival.Core;
 using System;
 using System.Collections.Generic;
 
@@ -96,6 +97,14 @@ public sealed class Survival
     public float Protect;
     public const float RespawnProtect = 8f;
 
+    /// <summary>Werte beim Wiedereinstieg (Kapitel 02 Tod): 60 HP und Ausdauer, Essen/Wasser mindestens 40, Zustände leer, Schutzzeit.</summary>
+    public void ApplyRespawn()
+    {
+        Health = 60; Stamina = 60; Food = MathF.Max(Food, 40); Water = MathF.Max(Water, 40);
+        Effects.Clear();
+        Protect = RespawnProtect;
+    }
+
     public void Damage(float amount) { if (Protect > 0f) return; Health = MathF.Max(0, Health - amount); }
 
     /// <param name="sprinting">Sprinten verbraucht Ausdauer und Wasser</param>
@@ -104,7 +113,7 @@ public sealed class Survival
     {
         if (Protect > 0f) Protect = MathF.Max(0f, Protect - dt);
         // Hunger und Durst laufen über die Weltuhr: voll -> leer in ca. 2 bzw. 1,5 Spieltagen
-        float foodRate = 100f / (2.0f * 1440f), waterRate = 100f / (1.5f * 1440f);
+        float foodRate = 100f / (2.0f * 1440f) * GameRules.HungerRate, waterRate = 100f / (1.5f * 1440f) * GameRules.ThirstRate;   // R-E1
         if (Has(EffectType.Dysentery)) waterRate *= 3f;
         if (sprinting) waterRate *= 1.6f;
         Food = MathF.Max(0, Food - foodRate * (float)gameMinutes);

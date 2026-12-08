@@ -100,7 +100,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         {
             var info = _containers[loot];
             bool fresh = !_boxes.HasLoot(loot);
-            c = _boxes.LootData(info, _w, null);
+            c = _boxes.LootData(info, _w, null, LootStageAt(info.Pos, info.PlaceTier));
             if (fresh) { _player.Noise(5f, 0.5f); if (c.Box.Items.Count == 0) _hud.Message("Nichts Brauchbares.", _now, 3); }
         }
         OpenWindow(new UI.Loot.ContainerWindow(this, c));
@@ -124,6 +124,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     private void ApplyGameSettings(GameSettings s)
     {
         _hud.QualityOpt.Selected = Math.Clamp(s.Quality, 0, 2);
+        BloodMoon.EnemyCount = BloodMoon.EnemyCountSteps[Math.Clamp(s.HordePerPlayer, 0, BloodMoon.EnemyCountSteps.Length - 1)];   // 10g Einstellung
         if (_hud.View != null) { _hud.View.UiScale = s.TextScale; _hud.View.PerfVisible = s.PerfOverlay; }
         _hud.PerfVisible = s.PerfOverlay;
         if (_player != null)

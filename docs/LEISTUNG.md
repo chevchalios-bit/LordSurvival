@@ -91,6 +91,17 @@ Hinweis: Die Systemzeiten eines Bildes stammen teils aus dem Vorbild (Reihenfolg
 | L7 | Schnelle Fahrt über Chunkgrenzen | – | ungetestet (Fahrzeuge erst M3) |
 | **L8** | **Hordennacht (Pflicht, Lord 7.12. 07:07)**: Blutmond, mindestens 100 nahe, aktive Zombies greifen eine Basis an, volle Endoptik (Licht, Schatten, Nebel, Wetter, Gore, VFX, Ragdolls), Gebäude werden dabei zerstört, animierte Fallen arbeiten, Geschütze feuern | fester Spielstand mit Basis, Kamera am Spieler, 3 × 10 min | Szene fehlt noch (Basis, Fallen, Geschütze, Ragdolls kommen später); bis dahin Ersatz: `--messlauf blutmond` (L6) |
 
+| L9 | Durchquerung, Nachladeruckler (Lord 8.12.) | `--messlauf durchquerung --sekunden 300` | automatisch: Sprint 6,5 m/s Dorf → Stadt → fernster Ort (3,6 km), ständig neues Gelände; nach halber Zeit eine automatische Sicherung im Lauf |
+| L10 | Hordenstart (Lord 8.12.) | `--messlauf hordenstart --zombies 400 --sekunden 180` | automatisch: Dorfweg am Tag, nach 10 s echter Nachtbeginn (Ruhemodus, Welle 1), dann alle 2 s 50 Jäger über SpawnBlood bis N |
+
+**Prüfregel R – keine Nachladeruckler und Freezes (Lord 8.12. 08:40, hart, in jedem Messlauf L1–L10):**
+- p99,9 ≤ 8,33 ms (120 FPS),
+- kein einzelnes Bild über 13,99 ms (zwei Bildbudgets = ein sichtbar verlorenes Bild) → sonst P1 „Ruckler“,
+- kein Bild über 33,3 ms → sonst P1 „Freeze“,
+- gilt ausdrücklich auch beim Laufen durch die Welt (L9), beim Hordenstart (L10) und beim Speichern. Kaltstart (Laden bis Messbeginn) wird getrennt ausgewiesen und zählt nicht.
+- Jeder Messlauf schreibt dazu in `messlaeufe.txt` die Zeile „Ruckler-Prüfung R“ und die zehn längsten Bilder mit Zeitpunkt und Merkmalen; die CSV hat je Bild die Spalte `ursachen`: gc0/gc1/gc2, upload (Gelände), bevoelkerung, takt (Sekundentakt), speichern, shader (Pipeline-Kompilierung), physik (≥ 3 Physikschritte nachgeholt), knoten (≥ 200 Knoten angelegt/entfernt, z. B. Orte), horde (Blutmond-Spawn), gpu (GPU-Zeit über Budget).
+- Vorladen beim Weltstart (Lord 8.12. 08:41: Shader/Pipelines, Zombie-Pool, Texturen, Abschnitte) wird über L9/L10 kalt gegen warm (Shader-Cache gelöscht gegen vorhanden) und mit/ohne Vorladen geprüft: Ladezeit, Speicher und Ruckler gegeneinander.
+
 **Ziel L8:** 144 FPS halten, nicht nur im Mittel: p99 ≤ 6,94 ms, 1-%-Low ≥ 144 FPS, keine Sekunde unter 144, längstes Bild ≤ 6,94 ms (echtes Minimum). Ohne Hochskalierung und ohne Frame Generation. Gemessen bei jeder Version, sobald die Szene steht; jede neue Optik- oder Gegner-Stufe muss L8 einhalten.
 
 Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 Days to Die und andere Spiele geschlossen).
@@ -145,4 +156,5 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | LP-7 | Godot-Physikschritt p99 11,9 ms (Wildnis) und 12,9 ms (Blutmond), Physik-Skripte ≈ 0: prüfen, ob echte Arbeit (Spieler-Körper, Kollisionsaufbau beim Nachladen) oder Messrauschen | P2 | Leistungsprüfer | offen |
 | LP-8 | TA-Stand grj5i0 verschlechtert Grafik Hoch (Blutmond p99 3,82 → 8,67 ms, Kurzläufe −20–30 %); Endgrafik-Last max: GPU Ø 14,9 ms (Budget 6,99), 16 Punktlichter mit Würfelschatten verdoppeln die Draw Calls. Einzelschalter je Effekt angefragt | P1 | Technical Artist | offen |
 | LP-9 | Horden-Obergrenze 0.42, Grafik Hoch: bis 250 Jäger hält jede Sekunde 143+, ab 400 nicht (GPU p99 +≈1,1 ms je 100 Jäger, KI ab 600 über p99 1,8). AliveMax bleibt 150 (Ober-QS 8.12.), 250 erst nach LP-9 mit Endgrafik-Last (TA) und neuem Zombie-Satz, weil die GPU im Planbudget überbucht ist. Hebel ohne Qualitätsverlust: Schatten ferner Zombies (LOD2) aus, frühere LOD-Grenze im Gedränge | P2 | Gegner-KI, TA | offen |
+| LP-10 | ZombieCpuBenchmark schwankt in der Cloud (Einzelwert p99 bis 2,5 ms, sonst 0,5–0,9) → main könnte zufällig rot werden (Ober-QS 8.12.). Behoben: Szenario dreimal frisch, Urteil über den Median der p99-Werte, alle drei im Bericht | P2 | Leistungsprüfer | behoben (Median aus 3) |
 

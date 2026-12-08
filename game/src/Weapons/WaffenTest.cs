@@ -1,0 +1,461 @@
+using System.Linq;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using Godot;
+
+namespace LordSurvival.Weapons;
+
+/// <summary>
+/// Prüfungen der Waffen-Stufe W1 ohne Grafik. Einbindung im TestRunner:
+/// foreach (var (n, ok, d) in Weapons.WaffenTest.Run()) Check(n, ok, d);
+/// </summary>
+public static class WaffenTest
+{
+    public static List<(string name, bool ok, string detail)> Run()
+    {
+        var res = new List<(string, bool, string)>();
+        void Try(string name, Func<(bool, string)> f)
+        {
+            try { var (ok, d) = f(); res.Add((name, ok, d)); }
+            catch (Exception e) { GD.Print("STACK " + e); res.Add((name, false, "Ausnahme: " + e.Message.Replace("|", "/"))); }
+        }
+        Try("Waffen: Werte aus waffen.json", DefsTest);
+        Try("Waffen: Modelle mit Griffmarkern", ModelTest);
+        Try("Waffen: Hand-IK erreicht den Griff", IkTest);
+        Try("Waffen: Waffe aus dem aktiven Gürtelplatz", BeltTest);
+        Try("Waffen: Griffposen aus Animationsquellen", GripTest);
+        Try("Waffen: Ego-Schwungclips 1:1", ClipTest);
+        Try("Waffen: Nahkampf-Treffer auf dem Strahl", HitRayTest);
+        Try("Waffen: Makarov-Werte wie Lords Mod", MakarovWerteTest);
+        Try("Waffen: Ballistik (Abfall, Streuung, Kadenz)", BallistikTest);
+        Try("Waffen: Magazin und Nachladen", NachladenTest);
+        Try("Waffen: Makarov in der Hand (Abzugsfinger, Schlitten, Nachladen)", MakarovRigTest);
+        Try("Waffen: Nahkampf Leistung je Bild und Axt im Bild", NahkampfLeistungTest);
+        Try("Waffen: Makarov-Schuss zieht Lebenspunkte ab und tötet nach N Treffern", SchussToetetTest);
+        Try("Waffen: Wegstecken (Hände belegt) lässt keine Verweise auf das freigegebene Modell", WegsteckenTest);
+        Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
+        return res;
+    }
+
+    private static (bool, string) DefsTest()
+    {
+        WeaponDefs.Load();
+        var all = WeaponDefs.All;
+        bool ok = all.ContainsKey("faust");
+        foreach (var d in all.Values)
+            ok &= d.Schaden > 0 && d.Dauer > 0.2f && (d.Ausdauer > 0 || d.Fern) && d.Reichweite > 1f && (d.Id == "faust" || Actors.Inventory.Defs.ContainsKey(d.Id));
+        return (ok && all.Count >= 8, $"{all.Count} Einträge, Rohr {WeaponDefs.Get("rohr").Schaden} Schaden, Vorschlaghammer {WeaponDefs.Get("vorschlaghammer").Dauer} s");
+    }
+
+    private static Node3D Find(Node n, string name)
+    {
+        if (n is Node3D a && a.Name == name) return a;
+        foreach (var c in n.GetChildren()) { var r = Find(c, name); if (r != null) return r; }
+        return null;
+    }
+
+    private static (bool, string) ModelTest()
+    {
+        bool ok = true; var miss = new List<string>();
+        foreach (var d in WeaponDefs.All.Values)
+        {
+            if (string.IsNullOrEmpty(d.Modell)) continue;
+            var ps = GD.Load<PackedScene>(d.Modell);
+            if (ps == null) { ok = false; miss.Add(d.Id + " fehlt"); continue; }
+            var n = ps.Instantiate<Node3D>();
+            bool r = Find(n, "Hand_R") != null, l = d.Haende < 2 || Find(n, "Hand_L") != null;
+            bool blade = d.Fern ? Find(n, "Abzug") != null && Find(n, "Muendung") != null && Find(n, "Visier_Kimme") != null && Find(n, "Visier_Korn") != null
+                : Find(n, "Klinge_A") != null && Find(n, "Klinge_B") != null;
+            if (!r || !l || !blade) { ok = false; miss.Add(d.Id); }
+            n.Free();
+        }
+        return (ok, miss.Count == 0 ? "alle Modelle mit Hand_R, Hand_L (beidhändig), Klinge_A/B bzw. Abzug/Mündung/Kimme/Korn" : "fehlt: " + string.Join(", ", miss));
+    }
+
+    /// <summary>Jede Waffe hat eine Griffpose; Finger umschließen den Stiel ohne ihn zu durchdringen.</summary>
+    private static (bool, string) GripTest()
+    {
+        foreach (var d in WeaponDefs.All.Values)
+            if (d.Griff == null || !ArmRig.HasPose(d.Griff)) return (false, $"{d.Id}: Griffpose '{d.Griff}' fehlt in griffe.json");
+        var root = GD.Load<PackedScene>(WeaponRig.ArmsScene).Instantiate<Node3D>();
+        Skeleton3D sk = null;
+        void F(Node n) { if (n is Skeleton3D s) sk = s; foreach (var c in n.GetChildren()) F(c); }
+        F(root);
+        var ik = new ArmRig(sk);
+        WeaponRig.LoadClipGrips(ik);
+        var sh = ik.R.GUp.Origin;
+        var grip0 = new Transform3D(new Basis(Vector3.Up, Mathf.Pi * 0.5f), sh + new Vector3(-0.05f, -0.25f, 0.45f));
+        var grip = ik.Solve(ik.R, grip0, 0f, "stiel");
+        Transform3D G(int b) { var t = sk.GetBonePose(b); int p = sk.GetBoneParent(b); return p < 0 ? t : G(p) * t; }
+        // Gelenkmitten von Mittel- und Endgliedern: 1,8–4,5 cm von der Stielachse (Stiel 3 cm, Fingerdicke 1,6–2,4 cm; Hautkontakt misst die Animations-Regie)
+        float lo = 1f, hi = 0f;
+        foreach (var f in new[] { "index", "middle", "ring", "pinky" })
+            foreach (var j in new[] { "02", "03" })
+            {
+                var p = G(sk.FindBone($"{f}_{j}_r")).Origin - grip.Origin;
+                var y = grip.Basis.Y.Normalized(); float r = (p - y * p.Dot(y)).Length();
+                lo = Mathf.Min(lo, r); hi = Mathf.Max(hi, r);
+            }
+        root.Free();
+        bool ok = lo > 0.018f && hi < 0.048f;   // Spielerfigur v2 (1,80 m): größere Hand, Grundglieder bis 4,8 cm
+        return (ok, $"{WeaponDefs.All.Count()} Waffen mit Griffpose, Fingerglieder {lo * 100:0.0}–{hi * 100:0.0} cm von der Stielachse");
+    }
+
+    /// <summary>Jede Waffe mit Schwungclip: Clip lädt, nur Arm-/Fingerspuren (Schlüsselbein inklusive, sonst hat der Import
+    /// konstante Spuren verworfen), Bahn so lang wie der Clip, Dauer und Trefferzeit wie im json, Spieler prüft den Treffer zur Clipzeit.</summary>
+    private static (bool, string) ClipTest()
+    {
+        WeaponDefs.Load();
+        var root = GD.Load<PackedScene>(WeaponRig.ArmsScene).Instantiate<Node3D>();
+        Skeleton3D sk = null;
+        void F(Node n) { if (n is Skeleton3D s) sk = s; foreach (var c in n.GetChildren()) F(c); }
+        F(root);
+        using var doc = System.Text.Json.JsonDocument.Parse(FileAccess.GetFileAsString(WeaponDefs.SwingClipJson));
+        var clips = doc.RootElement.GetProperty("clips");
+        var errs = new List<string>(); int n = 0;
+        foreach (var d in WeaponDefs.All.Values.Where(d => d.SchwungClip != null))
+        {
+            n++;
+            var c = WeaponRig.LoadSwingClip(d.SchwungClip, sk);
+            if (c == null) { errs.Add($"{d.Id}: Clip lädt nicht"); continue; }
+            var cj = clips.GetProperty(d.SchwungClip);
+            var names = c.Tracks.Select(t => sk.GetBoneName(t.bone)).ToList();
+            if (names.Any(b => !WeaponRig.IsArmBone(b))) errs.Add($"{d.Id}: Spur an Nicht-Armknochen");
+            foreach (var b in new[] { "clavicle_l", "clavicle_r", "upperarm_l", "upperarm_r", "lowerarm_l", "lowerarm_r", "hand_l", "hand_r" })
+                if (!names.Contains(b)) errs.Add($"{d.Id}: Spur {b} fehlt");
+            int frames = (int)MathF.Round(c.Dauer * c.Fps) + 1;
+            if (c.Bahn.Length != frames) errs.Add($"{d.Id}: Bahn {c.Bahn.Length} Bilder, Clip {frames}");
+            if (MathF.Abs((float)c.Anim.Length - c.Dauer) > 0.01f) errs.Add($"{d.Id}: Animationslänge {c.Anim.Length:0.000} statt {c.Dauer:0.000}");
+            // Abtastung: 60-fps-Clip darf beim Import nicht auf 30 fps vergröbert sein
+            // Import: nicht gröber abtasten als der Clip, konstante Spuren behalten (Godot-Standard 30 fps / entfernen verfälscht)
+            var imp = FileAccess.GetFileAsString(doc.RootElement.GetProperty("datei").GetString() + ".import");
+            var fpsLine = imp.Split('\n').FirstOrDefault(l => l.StartsWith("animation/fps="));
+            float impFps = fpsLine != null ? float.Parse(fpsLine[14..], System.Globalization.CultureInfo.InvariantCulture) : 30f;
+            if (impFps < c.Fps || !imp.Contains("animation/remove_immutable_tracks=false")) errs.Add($"{d.Id}: Import {impFps} fps bzw. konstante Spuren entfernt");
+            float du = cj.GetProperty("dauer_s").GetSingle(), tr = cj.GetProperty("treffer_s").GetSingle();
+            if (MathF.Abs(d.Dauer - du) > 1e-4f || MathF.Abs(d.HitDelay - tr) > 1e-4f) errs.Add($"{d.Id}: Dauer {d.Dauer}/{du}, Treffer {d.HitDelay:0.000}/{tr:0.000}");
+        }
+        root.Free();
+        return (n >= 6 && errs.Count == 0, errs.Count == 0 ? $"{n} Waffen mit Clip, Spuren nur Arme/Finger, Bahn = Clip, Treffer z. B. Axt {WeaponDefs.Get("axt").HitDelay:0.000} s" : string.Join("; ", errs));
+    }
+
+    /// <summary>ZombieSim.HitRay (W2): trifft den nächsten Zombie auf dem Strahl, überspringt skip, nur nahe Zombies (Lod 0),
+    /// nichts jenseits der Reichweite oder neben dem Strahl.</summary>
+    private static (bool, string) HitRayTest()
+    {
+        var w = new World.WorldGen(new World.WorldConfig { Seed = "LORD-16" });
+        var sim = new Actors.ZombieSim(w, new Actors.HordeDirector(w, w.SeedHash, 8));
+        var rnd = new Random(3);
+        float x0 = 0, z0 = 0;
+        int Sp(float dz, float dx = 0) { int i = sim.Spawn(x0 + dx, z0 - dz, rnd); sim.Lod[i] = 0; sim.Scale[i] = 1f; return i; }
+        int a = Sp(1.2f), b = Sp(2.0f), side = Sp(1.5f, 0.9f), far = Sp(3.5f), lod = Sp(0.8f);
+        sim.Lod[lod] = 1;
+        var o = new Vector3(x0, sim.Y[a] + 1.5f, z0); var dir = new Vector3(0, 0, -1);
+        int h1 = sim.HitRay(o, dir, 2.5f, 0.05f, out float d1);
+        int h2 = sim.HitRay(o, dir, 2.5f, 0.05f, out _, a);
+        int h3 = sim.HitRay(o, dir, 2.5f, 0.05f, out _, a) == b ? sim.HitRay(o, dir, 1.5f, 0.05f, out _, a) : -2;
+        int hSide = sim.HitRay(o, new Vector3(0.9f, 0, -1.5f).Normalized(), 2.5f, 0.05f, out _);
+        int hUp = sim.HitRay(o + new Vector3(0, 2.5f, 0), dir, 2.5f, 0.05f, out _);
+        // 10g Nachtrag I: abgeschaltete Figur (Hordennacht) wird übersprungen, der Strahl trifft die nächste dahinter
+        sim.Rest[a] = 1; int hOff = sim.HitRay(o, dir, 2.5f, 0.05f, out _); sim.Rest[a] = 0;
+        bool ok = h1 == a && d1 > 0.7f && d1 < 1.2f && h2 == b && h3 == -1 && hSide == side && hUp == -1 && far >= 0 && hOff == b && sim.Off(a) == false;
+        return (ok, $"erster {(h1 == a ? "vorderer" : h1.ToString())} bei {d1:0.00} m, mit skip {(h2 == b ? "zweiter" : h2.ToString())}, Reichweite 1,5 m ohne Treffer {h3 == -1}, seitlich {(hSide == side ? "getroffen" : hSide.ToString())}, über den Köpfen {(hUp == -1 ? "nichts" : hUp.ToString())}, Lod>0 übersprungen, abgeschalteter vorderer übersprungen {(hOff == b ? "ja (zweiter getroffen)" : hOff.ToString())}");
+    }
+
+    private static (bool, string) IkTest()
+    {
+        var ps = GD.Load<PackedScene>(WeaponRig.ArmsScene);
+        if (ps == null) return (false, "Arme fehlen");
+        var root = ps.Instantiate<Node3D>();
+        Skeleton3D sk = null;
+        void F(Node n) { if (n is Skeleton3D s) sk = s; foreach (var c in n.GetChildren()) F(c); }
+        F(root);
+        if (sk == null) { root.Free(); return (false, "kein Skelett"); }
+        var ik = new ArmRig(sk);
+        // Griff 45 cm vor und 25 cm unter der rechten Schulter, Stiel senkrecht
+        var sh = ik.R.GUp.Origin;
+        var grip = new Transform3D(new Basis(Vector3.Up, Mathf.Pi * 0.5f), sh + new Vector3(-0.05f, -0.25f, 0.45f));
+        var sw = Stopwatch.StartNew();
+        Transform3D actual = grip;
+        for (int i = 0; i < 1000; i++) actual = ik.Solve(ik.R, grip, 62f);
+        float wrist = ik.LastWristDegClamped;
+        double us = sw.Elapsed.TotalMilliseconds;   // 1000 Lösungen in ms = µs je Lösung
+        // Lage der Hand aus den gesetzten Posen von Hand zurückrechnen
+        Transform3D G(int b) { var t = sk.GetBonePose(b); int p = sk.GetBoneParent(b); return p < 0 ? t : G(p) * t; }
+        var hand = G(ik.R.Hand);
+        var m = hand.Basis.Orthonormalized() * ik.R.GHand.Basis.Orthonormalized().Inverse();
+        var palm = hand.Origin + m * (ik.R.Palm - ik.R.GHand.Origin);
+        // Die Hand sitzt auf der zurückgegebenen Grifflage (die Waffe folgt ihr), Handgelenk höchstens 25°
+        float err = (palm - actual.Origin).Length();
+        float ang = (m * ik.R.GripRest.Y).AngleTo(actual.Basis.Y);
+        root.Free();
+        return (err < 0.01f && ang < 0.05f && wrist <= 25.01f && us < 50, $"Abstand Griff {err * 1000:0.0} mm, Winkel {Mathf.RadToDeg(ang):0.0}°, Handgelenk {wrist:0}°, {us:0.0} µs je Arm");
+    }
+
+    private static (bool, string) BeltTest()
+    {
+        // Seit Spiel 0.41: Auswahl über Player.Held (Gürtel/„Ausrüsten“), Werte aus data/waffen.json; Spiel und WeaponRig nutzen beide Craft.WeaponOf(inv, held)
+        var inv = new Actors.Inventory();
+        inv.Add("rohr", 1); inv.Add("axt", 1);
+        string legacy = Actors.Craft.WeaponOf(inv);
+        bool axe = Actors.Craft.WeaponOf(inv, "axt") == "axt" && Math.Abs(Actors.Craft.Damage(inv, "axt") / inv.Effect("axt") - WeaponDefs.Get("axt").Schaden) < 0.01f;
+        bool list = Actors.Craft.IsWeapon("axt") && !Actors.Craft.IsWeapon("faust") && Array.IndexOf(Actors.Craft.Weapons, "machete") > Array.IndexOf(Actors.Craft.Weapons, "keule");
+        var leer = new Actors.Inventory();
+        bool fist = Actors.Craft.WeaponOf(leer, null) == null && Math.Abs(Actors.Craft.Damage(leer, null) - WeaponDefs.Get("faust").Schaden) < 0.01f;
+        // Beta M2-0.41: aktive Axt wurde zur Faust, weil IsWeapon sie nicht kannte → jede Waffe aus waffen.json muss als Gürtelwaffe gelten
+        var fehlt = WeaponDefs.All.Keys.Where(k => k != "faust").Where(k => { var iv = new Actors.Inventory(); iv.Add(k, 1); return !Actors.Craft.IsWeapon(k) || Actors.Craft.WeaponOf(iv, k) != k; }).ToList();
+        if (fehlt.Count > 0) return (false, "nicht als Waffe in der Hand: " + string.Join(", ", fehlt));
+        return (legacy == "rohr" && axe && list && fist, $"ohne Auswahl {legacy}, Hand Axt {Actors.Craft.BaseDamage("axt")}, Gürtelliste {Actors.Craft.Weapons.Length} Einträge, leer = Fäuste {Actors.Craft.Damage(leer, null)}");
+    }
+
+    // ---- Grundgerüst Makarov (Spiel-Thread 8.12.) ----
+
+    private static (bool, string) MakarovWerteTest()
+    {
+        var d = WeaponDefs.Get("makarov_pm");
+        var src = Json.ParseString(FileAccess.GetFileAsString("res://assets/waffen/makarov_pm/makarov_pm_werte.json")).AsGodotDictionary();
+        var ow = src["originalwerte"].AsGodotDictionary();
+        float W(string k) => (float)ow[k].AsGodotDictionary()["wert"].AsDouble();
+        // Lords Werte aus der Mod: 27 Schaden, 170 Schuss/min, 8 Schuss, 2,08 s Nachladen, Rückstoß 0,7–0,9°, Haltbarkeit 350
+        bool ok = d.Id == "makarov_pm" && d.Fern && d.Schaden == 27 && d.Kadenz == 170 && d.Magazin == 8 && MathF.Abs(d.Nachladen - 2.08f) < 0.01f
+            && d.Kick == new Vector2(0.7f, 0.9f) && d.Munition == "munition_9x18" && d.Wunde == "Bullet"
+            && Actors.Inventory.Defs.ContainsKey("makarov_pm") && Actors.Inventory.Defs.ContainsKey("munition_9x18")
+            && W("EntityDamage") == d.Schaden && W("RoundsPerMinute") == d.Kadenz && W("MagazineSize") == d.Magazin && W("MaxRange") == d.Reichweite
+            && W("DamageFalloffRange") == d.AbfallAb && W("SpreadDegreesHorizontal") == d.Streuung && W("DegradationMax") == Actors.Inventory.Durability["makarov_pm"];
+        var inv = new Actors.Inventory(); inv.Add("makarov_pm", 1);
+        bool held = Actors.Craft.IsWeapon("makarov_pm") && Actors.Craft.WeaponOf(inv, "makarov_pm") == "makarov_pm";
+        return (ok && held, $"{d.Schaden} Schaden, {d.Kadenz}/min, {d.Magazin} Schuss {d.Munition}, Nachladen {d.Nachladen} s, Rückstoß {d.Kick.X}–{d.Kick.Y}°, Gürtelwaffe {held}");
+    }
+
+    private static (bool, string) BallistikTest()
+    {
+        var d = WeaponDefs.Get("makarov_pm");
+        float d10 = Ballistik.Damage(d, 10), d20 = Ballistik.Damage(d, 20), dMax = Ballistik.Damage(d, d.Reichweite), dOut = Ballistik.Damage(d, d.Reichweite + 1);
+        bool fall = d10 == d.Schaden && d20 == d.Schaden && MathF.Abs(dMax - d.Schaden * 0.5f) < 0.01f && dOut == 0 && Ballistik.Damage(d, 30) < d20 && Ballistik.Damage(d, 30) > dMax;
+        float st = Ballistik.Spread(d, false, false, false, false, 0), run = Ballistik.Spread(d, true, true, false, false, 0);
+        float duck = Ballistik.Spread(d, false, false, true, false, 0), aim = Ballistik.Spread(d, false, false, false, true, 0), serie = Ballistik.Spread(d, false, false, false, false, 1);
+        bool spread = run > st && duck < st && aim < duck && MathF.Abs(serie - st * d.SerienFaktor) < 0.001f;
+        // Streuung bleibt im Kegel und ist über die Fläche verteilt
+        var rnd = new Random(7); float maxA = 0, sumA = 0; var fwd = new Vector3(0.3f, -0.1f, -1f).Normalized();
+        for (int i = 0; i < 2000; i++) { float a = Mathf.RadToDeg(fwd.AngleTo(Ballistik.Scatter(fwd, st, rnd.NextSingle(), rnd.NextSingle()))); maxA = MathF.Max(maxA, a); sumA += a; }
+        bool cone = maxA <= st + 0.01f && sumA / 2000 > st * 0.55f && sumA / 2000 < st * 0.8f;
+        float iv = Ballistik.ShotInterval(d);
+        bool kad = MathF.Abs(iv - 60f / 170f) < 0.001f;
+        return (fall && spread && cone && kad, $"Schaden 10 m {d10}, 30 m {Ballistik.Damage(d, 30):0.0}, {d.Reichweite} m {dMax:0.0}, dahinter {dOut}; Streuung stehend {st:0.00}°, rennend {run:0.00}°, geduckt {duck:0.00}°, zielend {aim:0.00}°, Serie {serie:0.00}°; Kegel max {maxA:0.00}° Ø {sumA / 2000:0.00}°; Schussabstand {iv:0.000} s");
+    }
+
+    private static (bool, string) NachladenTest()
+    {
+        var d = WeaponDefs.Get("makarov_pm");
+        bool count = Ballistik.ReloadCount(0, 8, 20) == 8 && Ballistik.ReloadCount(5, 8, 20) == 3 && Ballistik.ReloadCount(0, 8, 3) == 3
+            && Ballistik.ReloadCount(8, 8, 20) == 0 && Ballistik.ReloadCount(2, 8, 0) == 0;
+        // Ablauf wie Player.ReloadStep: Vorrat wird um genau die eingesetzten Patronen kleiner
+        var inv = new Actors.Inventory(); inv.Add("makarov_pm", 1); inv.Add(d.Munition, 11);
+        int imMag = 0;
+        for (int k = 0; k < 3; k++)
+        {
+            int n = Ballistik.ReloadCount(imMag, d.Magazin, inv.Count(d.Munition));
+            if (n > 0 && inv.Take(d.Munition, n)) imMag += n;
+            imMag = Math.Max(0, imMag - 5);   // 5 Schuss abgegeben
+        }
+        bool flow = imMag + inv.Count(d.Munition) + 15 == 11 + 0 || (inv.Count(d.Munition) == 0 && imMag == 0);
+        return (count && flow, $"leer→{Ballistik.ReloadCount(0, 8, 20)}, halb voll 5→+{Ballistik.ReloadCount(5, 8, 20)}, Vorrat 3→+3, voll→0; 11 Patronen nach 3×(nachladen, 5 Schuss): Magazin {imMag}, Vorrat {inv.Count(d.Munition)}");
+    }
+
+    internal static string PerfNote = "";
+    private static (bool, string) MakarovRigTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "WaffenTestKamera", Position = new Vector3(0, 1.62f, 0) };
+        host.AddChild(cam);
+        if (!cam.IsInsideTree()) { cam.Free(); return (false, "Kamera nicht im Baum"); }
+        var rig = new WeaponRig { ItemProvider = () => "makarov_pm" };
+        cam.AddChild(rig);
+        try
+        {
+            void Run(float s) { for (float t = 0; t < s; t += 1f / 60f) rig._Process(1f / 60f); }
+            Run(1.2f);
+            float gap = rig.TriggerGap; bool holdOn = rig.HoldAktiv;   // Ego-Haltclip der Regie 1:1 aktiv
+            var slide = Find(rig, "Schlitten");
+            if (rig.Def.Id != "makarov_pm" || slide == null) return (false, $"Waffe {rig.Def.Id}, Schlitten {(slide == null ? "fehlt" : "da")}");
+            var rest = slide.Position;
+            var lang = Find(rig, "Magazin_Lang");
+            if (lang != null && lang.IsVisibleInTree()) return (false, "langes Magazin (Anbauteil) sichtbar");
+            rig.Fire(false); Run(0.03f); float back1 = (slide.Position - rest).Length(); Run(0.2f); float after1 = (slide.Position - rest).Length();
+            rig.Fire(true); Run(0.3f); float locked = (slide.Position - rest).Length();
+            rig.Reload(WeaponDefs.Get("makarov_pm").Nachladen, true);
+            Run(1.0f); bool mid = rig.Reloading; Run(1.3f);
+            float afterReload = (slide.Position - rest).Length();
+            float gap2 = rig.TriggerGap;
+            rig.Aim = 1f; Run(0.5f); float sight = rig.SightOffset(), gapAim = rig.TriggerGap; rig.Aim = 0f; Run(0.3f);
+            // Liste P: Kosten je Bild (Arme, Abzugsfinger, Waffenteile) und Zuweisungen je Bild
+            Run(0.2f);
+            long b0 = GC.GetAllocatedBytesForCurrentThread(); var swp = Stopwatch.StartNew();
+            for (int f = 0; f < 300; f++) rig._Process(1f / 60f);
+            double usF = swp.Elapsed.TotalMilliseconds * 1000.0 / 300; long bytesF = (GC.GetAllocatedBytesForCurrentThread() - b0) / 300;
+            PerfNote = $"Makarov-Rig {usF:0} µs/Bild (Debug-Build ohne Grafik), {bytesF} B/Bild";
+            bool ok = holdOn && gap >= 0 && gap < 0.015f && back1 > 0.005f && after1 < 0.001f && locked > 0.025f && mid && !rig.Reloading && afterReload < 0.001f && gap2 < 0.015f && sight >= 0 && sight < 0.005f && gapAim < 0.015f;
+            return (ok, $"Haltclip {(holdOn ? "aktiv" : "FEHLT")}, Zeigefinger–Abzug {gap * 1000:0.0} mm (nach Nachladen {gap2 * 1000:0.0} mm), Schlitten Schuss {back1 * 1000:0} mm → {after1 * 1000:0.0} mm, letzter Schuss bleibt offen {locked * 1000:0} mm, Nachladen läuft {mid}, danach Schlitten vorn {afterReload * 1000:0.0} mm, Zielen: Kimme/Korn {sight * 1000:0.0} mm neben der Blickachse, Abzug {gapAim * 1000:0.0} mm; {PerfNote}");
+        }
+        finally { cam.Free(); }
+    }
+
+    internal static string PerfNoteNah = "";
+    /// <summary>Liste P: Kosten der Arme je Bild in Ruhe und im Schwung (Clip 1:1) für Faust/Rohr/Axt/Machete,
+    /// dazu Ober-QS-P1: Axt beim Durchziehen sichtbar (Griff im Sichtkegel), beim Ausholen nicht vor dem Auge.</summary>
+    private static (bool, string) NahkampfLeistungTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "NahTestKamera", Position = new Vector3(0, 1.62f, 0), Fov = 75f };
+        host.AddChild(cam);
+        string id = "faust";
+        var rig = new WeaponRig { ItemProvider = () => id };
+        cam.AddChild(rig);
+        try
+        {
+            void Run(int n) { for (int i = 0; i < n; i++) rig._Process(1f / 60f); }
+            var sb = new System.Text.StringBuilder(); bool ok = true; double maxUs = 0; long maxB = 0;
+            foreach (var w in new[] { "faust", "rohr", "axt", "machete" })
+            {
+                id = w; rig.DebugPhase = null; Run(30);
+                long b0 = GC.GetAllocatedBytesForCurrentThread(); var sw = Stopwatch.StartNew();
+                Run(120);
+                double usR = sw.Elapsed.TotalMilliseconds * 1000.0 / 120; long bR = (GC.GetAllocatedBytesForCurrentThread() - b0) / 120;
+                Run(2); b0 = GC.GetAllocatedBytesForCurrentThread(); sw.Restart();
+                for (int i = 0; i < 120; i++) { rig.DebugPhase = i / 120f; rig._Process(1f / 60f); }
+                double usS = sw.Elapsed.TotalMilliseconds * 1000.0 / 120; long bS = (GC.GetAllocatedBytesForCurrentThread() - b0) / 120;
+                maxUs = Math.Max(maxUs, Math.Max(usR, usS)); maxB = Math.Max(maxB, Math.Max(bR, bS));
+                sb.Append($"{w} Ruhe {usR:0} µs/{bR} B, Schwung {usS:0} µs/{bS} B; ");
+            }
+            // Axt: Griff beim Durchziehen im Bild, beim Ausholen nicht dicht vor dem Auge
+            id = "axt"; rig.DebugPhase = null; Run(10);
+            var d = WeaponDefs.Get("axt"); float tr = d.Treffer;
+            rig.DebugPhase = tr * 0.55f; Run(2); var pA = cam.ToLocal(rig.GripR.GlobalPosition);
+            rig.DebugPhase = MathF.Min(0.9f, tr + 0.2f); Run(2); var pD = cam.ToLocal(rig.GripR.GlobalPosition);
+            // Treffmoment: Axtblatt nahe am Fadenkreuz (Ober-QS 8.12.: Blatt in der Bildmitte)
+            rig.DebugPhase = tr; Run(2);
+            var ka = Find(rig.WeaponNode, "Klinge_A"); var kb = Find(rig.WeaponNode, "Klinge_B");   // nur das aktuelle Modell
+            float blattWinkel = ka == null || kb == null ? 999f : Mathf.RadToDeg(cam.ToLocal((ka.GlobalPosition + kb.GlobalPosition) * 0.5f).AngleTo(Vector3.Forward));
+            float halb = Mathf.DegToRad(cam.Fov * 0.5f);
+            bool durchImBild = pD.Z < 0 && -pD.Y < -pD.Z * MathF.Tan(halb) && pD.Length() < 1.2f;
+            bool ausholFrei = pA.Y > -pA.Z * MathF.Tan(halb) || pA.Z > 0;   // Griff über dem Bildrand oder hinter der Kamera
+            ok = durchImBild && ausholFrei && blattWinkel < 10f;
+            PerfNoteNah = $"{sb}max {maxUs:0} µs/Bild, {maxB} B/Bild (Debug-Build ohne Grafik)";
+            return (ok, $"Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen Griff {pD} ({(durchImBild ? "im Bild" : "AUS DEM BILD")}), Treffen Blatt {blattWinkel:0.0}° neben dem Fadenkreuz; {PerfNoteNah}");
+        }
+        finally { cam.Free(); }
+    }
+
+    /// <summary>LP-12 (Leistungsprüfer 8.12.): Fehlen die Arme (Assets nicht importiert), warf PlayClip in jedem Bild eine
+    /// Ausnahme – 36 KB je Bild und Gen1-Pausen. Prüft 600 Bilder mit Waffe, Schwung und Makarov ohne Arme: keine Ausnahme, 0 B je Bild.</summary>
+    private static (bool, string) OhneArmeTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var alt = WeaponRig.ArmsPath; WeaponRig.ArmsPath = "res://gibt_es_nicht/arme.glb";
+        var cam = new Camera3D { Name = "OhneArmeKamera" }; host.AddChild(cam);
+        string id = "rohr"; WeaponRig rig = null;
+        try
+        {
+            rig = new WeaponRig { ItemProvider = () => id };
+            cam.AddChild(rig);
+            for (int i = 0; i < 60; i++) rig._Process(1f / 60f);
+            long b0 = GC.GetAllocatedBytesForCurrentThread();
+            for (int i = 0; i < 600; i++)
+            {
+                if (i == 100) rig.Swing();
+                if (i == 300) id = "axt";
+                rig._Process(1f / 60f);
+            }
+            long per = (GC.GetAllocatedBytesForCurrentThread() - b0) / 600;
+            bool gemeldet = WeaponRig.ArmeFehlerGemeldet;
+            return (per < 64 && gemeldet, $"600 Bilder ohne Arme (Rohr mit Schwung, Wechsel zur Axt): keine Ausnahme, {per} B je Bild (Wechsel lädt das Modell einmal), Fehlermeldung einmal sichtbar: {gemeldet}");
+        }
+        catch (Exception e) { return (false, "Ausnahme ohne Arme: " + e.Message); }
+        finally { WeaponRig.ArmsPath = alt; cam.Free(); }
+    }
+
+    /// <summary>Beta P1 8.12. (Code-QS: über den echten Spielweg): Spieler mit Makarov im Gürtel, Zombie 5 m vor der Kamera,
+    /// Player-Angriff N-mal: Lebenspunkte sinken je Schuss, nach N Schüssen tot, Magazin −N. Nahkampf genauso über Player.SwingHit.</summary>
+    private static (bool, string) SchussToetetTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var w = new World.WorldGen(new World.WorldConfig { Seed = "LORD-16" });
+        var sim = new Actors.ZombieSim(w, new Actors.HordeDirector(w, w.SeedHash, 8));
+        var rnd = new Random(5);
+        var pl = new Actors.Player { Name = "SchussTestSpieler" }; pl.Message = _ => { };
+        host.AddChild(pl);
+        try
+        {
+            pl.Sim = sim; pl.Frozen = true;
+            int z = sim.Spawn(0f, -5f, rnd); sim.Lod[z] = 0; sim.Scale[z] = 1f;
+            pl.GlobalPosition = new Vector3(0f, sim.Y[z], 0f); pl.SetLook(0f, 0f);
+            pl.Cam.GlobalPosition = new Vector3(0f, sim.Y[z] + 1.3f, 0f);
+            pl.Inv.Add("makarov_pm", 1); pl.Quick[pl.ActiveSlot] = "makarov_pm"; pl.Rounds["makarov_pm"] = 8;
+            var def = WeaponDefs.Get("makarov_pm");
+            float hp0 = sim.Hp[z]; float dmg = Ballistik.Damage(def, 5f); int n = (int)MathF.Ceiling(hp0 / dmg);
+            var verlauf = new System.Text.StringBuilder(); bool sinkt = true; float prev = hp0; int schuesse = 0;
+            for (int k = 0; k < n + 4 && sim.State[z] != Actors.ZState.Free; k++)
+            {
+                pl.SetLook(0f, 0f); pl.AttackForTest(zielen: true); schuesse++;   // gezielt, Rückstoß je Schuss ausgeglichen (wie der Spieler): nur der Schadensweg wird geprüft
+                if (sim.State[z] != Actors.ZState.Free) { sinkt &= sim.Hp[z] < prev; prev = sim.Hp[z]; verlauf.Append($"{sim.Hp[z]:0} "); }
+            }
+            bool tot = sim.State[z] == Actors.ZState.Free;
+            int magazin = pl.RoundsOf("makarov_pm");
+            // Nahkampf über Player.SwingHit (Rohr), Zombie 1,2 m vor der Kamera
+            pl.Quick[pl.ActiveSlot] = "rohr";
+            int m = sim.Spawn(0f, -1.2f, rnd); sim.Lod[m] = 0; sim.Scale[m] = 1f; float hpM = sim.Hp[m];
+            pl.SwingHitForTest(); float hpM1 = sim.State[m] == Actors.ZState.Free ? 0f : sim.Hp[m];
+            int nah = 1; while (sim.State[m] != Actors.ZState.Free && nah < 10) { pl.SwingHitForTest(); nah++; }
+            bool nahOk = hpM1 < hpM && sim.State[m] == Actors.ZState.Free;
+            bool ok = n >= 2 && tot && schuesse == n && sinkt && magazin == 8 - n && nahOk;
+            return (ok, $"Makarov {dmg:0.#} Schaden auf 5 m, {hp0:0} Lebenspunkte: Verlauf {verlauf}→ tot nach {schuesse} Schüssen (Soll {n}) {tot}, Magazin {magazin}/8; Rohr über SwingHit {hpM:0}→{hpM1:0}, tot nach {nah} Schlägen {nahOk}. Trefferzonen-Faktoren (Kopf) gibt es noch nicht, Kopf = Körper");
+        }
+        finally { host.RemoveChild(pl); pl.Free(); }
+    }
+
+    private sealed class BusyMotion : IWeaponMotion
+    {
+        public bool Busy;
+        public Vector3 Velocity => Vector3.Zero; public bool OnFloor => true; public bool Sprinting => false; public bool Crouching => false; public bool HandsBusy => Busy;
+    }
+
+    /// <summary>Fehlerwache 8.12. (ObjectDisposedException in ApplyPose): Waffe in der Hand, Hände belegt → Modell wird freigegeben;
+    /// danach darf kein Griffmarker mehr im freigegebenen Modell hängen, und das Rig läuft über echte Bilder weiter (Freigabe wirksam).</summary>
+    private static (bool, string) WegsteckenTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "WegsteckKamera" }; host.AddChild(cam);
+        var mot = new BusyMotion();
+        string id = "makarov_pm";
+        var rig = new WeaponRig { ItemProvider = () => id, Motion = mot };
+        cam.AddChild(rig);
+        try
+        {
+            static bool InFreed(Node n) { for (var p = n; p != null; p = p.GetParent()) if (p.IsQueuedForDeletion()) return true; return false; }
+            var sb = new System.Text.StringBuilder(); bool ok = true;
+            foreach (var w in new[] { "makarov_pm", "axt", "rohr" })
+            {
+                id = w; mot.Busy = false; for (int i = 0; i < 40; i++) rig._Process(1f / 60f);
+                var alt = rig.GripR;
+                mot.Busy = true; for (int i = 0; i < 40; i++) rig._Process(1f / 60f);
+                bool sauber = rig.GripR != alt && !InFreed(rig.GripR) && (rig.GripL == null || !InFreed(rig.GripL));
+                mot.Busy = false; for (int i = 0; i < 40; i++) rig._Process(1f / 60f);
+                ok &= sauber; sb.Append($"{w}: Marker nach Wegstecken {(sauber ? "zurückgesetzt" : "HÄNGT AM FREIGEGEBENEN MODELL")}; ");
+            }
+            return (ok, sb.ToString());
+        }
+        catch (Exception e) { return (false, "Ausnahme: " + e.Message); }
+        finally { cam.Free(); }
+    }
+}

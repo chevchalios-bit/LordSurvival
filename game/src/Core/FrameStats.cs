@@ -15,13 +15,23 @@ public sealed class FrameStats
     /// <summary>Leistungsziel (Master v18 10d): 143 echte FPS, Bildbudget 6,99 ms. Einzige Stelle für das Ziel.</summary>
     public const double TargetFps = 143.0;
     public const double BudgetMs = 1000.0 / TargetFps;
+    /// <summary>Ruckler-Grenzen (Lord 8.12.: keine Nachladeruckler und Freezes, vor allem in der Hordennacht; docs/LEISTUNG.md Prüfregel R):
+    /// p99,9 höchstens 8,33 ms (120 FPS), kein Bild über zwei Bildbudgets (13,99 ms = ein verlorenes Bild), Freeze ab 33,3 ms.</summary>
+    public const double P999LimitMs = 1000.0 / 120.0;
+    public const double RucklerMs = 2 * BudgetMs;
+    public const double FreezeMs = 1000.0 / 30.0;
     public static string BudgetText => BudgetMs.ToString("0.00", System.Globalization.CultureInfo.GetCultureInfo("de-DE")) + " ms";
 
     public sealed class Summary
     {
         public int Frames;
         public double Seconds, AvgFps, AvgMs, OnePercentLowFps, P99Ms, P999Ms, MaxMs, SlowestSecondFps;
-        public int OverBudget, SecondsBelowTarget;
+        public int OverBudget, SecondsBelowTarget, Ruckler, Freezes;
+        /// <summary>Prüfregel R: p99,9 ≤ 8,33 ms, kein Bild über 13,99 ms (damit auch kein Freeze).</summary>
+        public bool RucklerFrei => Frames > 0 && P999Ms <= P999LimitMs && Ruckler == 0;
+        public string RucklerText => string.Format(CultureInfo.GetCultureInfo("de-DE"),
+            "Ruckler-Prüfung R: p99,9 {0:0.00} ms (Grenze {1:0.00}), Bilder über {2:0.00} ms: {3}, Freezes über {4:0.0} ms: {5}, Max {6:0.00} ms → {7}",
+            P999Ms, P999LimitMs, RucklerMs, Ruckler, FreezeMs, Freezes, MaxMs, RucklerFrei ? "ruckelfrei" : (Freezes > 0 ? "FREEZE" : "RUCKLER"));
         public bool Reached => Frames > 0 && P99Ms <= BudgetMs && MaxMs <= BudgetMs;
 
         public string Verdict => Frames == 0 ? "ungetestet" : (P99Ms <= BudgetMs ? (MaxMs <= BudgetMs ? "erreicht (inkl. Maximum)" : "p99 erreicht, Ausreißer vorhanden") : "unterschritten");
@@ -30,8 +40,8 @@ public sealed class FrameStats
         {
             var c = CultureInfo.GetCultureInfo("de-DE");
             return string.Format(c,
-                "Bilder {0} in {1:0.0} s\nØ {2:0.0} FPS ({3:0.00} ms)\n1-%-Low {4:0.0} FPS\np99 {5:0.00} ms · p99,9 {6:0.00} ms\nMax {7:0.00} ms\nÜber {12}: {8} Bilder\nLangsamste Sekunde {9:0.0} FPS\nSekunden unter {13}: {10}\nErgebnis: {11}",
-                Frames, Seconds, AvgFps, AvgMs, OnePercentLowFps, P99Ms, P999Ms, MaxMs, OverBudget, SlowestSecondFps, SecondsBelowTarget, Verdict, BudgetText, TargetFps);
+                "Bilder {0} in {1:0.0} s\nØ {2:0.0} FPS ({3:0.00} ms)\n1-%-Low {4:0.0} FPS\np99 {5:0.00} ms · p99,9 {6:0.00} ms\nMax {7:0.00} ms\nÜber {12}: {8} Bilder\nLangsamste Sekunde {9:0.0} FPS\nSekunden unter {13}: {10}\nErgebnis: {11}\n{14}",
+                Frames, Seconds, AvgFps, AvgMs, OnePercentLowFps, P99Ms, P999Ms, MaxMs, OverBudget, SlowestSecondFps, SecondsBelowTarget, Verdict, BudgetText, TargetFps, RucklerText);
         }
     }
 
@@ -67,6 +77,8 @@ public sealed class FrameStats
             double f = frames[k];
             sum += f; max = Math.Max(max, f); sorted[k] = f;
             if (f > BudgetMs) s.OverBudget++;
+            if (f > RucklerMs) s.Ruckler++;
+            if (f > FreezeMs) s.Freezes++;
         }
         Array.Sort(sorted);
         s.Seconds = sum / 1000.0;

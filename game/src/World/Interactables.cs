@@ -32,7 +32,13 @@ public sealed class InteractWorld
     public readonly List<(Aabb box, float top, Interactable gate)> Ladders = new();
     public readonly Dictionary<int, List<Light3D>> BunkerLights = new();
 
+    /// <summary>Haltbarkeit nach Vorbild (blocks.xml, Lord 8.12.): Holztür 250 (POI-Holztüren Mwood_regular), Bretter 225 (Barrikade),
+    /// Luke 750 (woodHatch), Gitter 2.500 (Mmetal_hard), Regal 200 (Mwood), Sicherheitstür 15.000 (vaultDoor01).</summary>
     public static float HpFor(IKind k) => k switch
+    {
+        IKind.Door => 250, IKind.Boards => 225, IKind.Hatch => 750, IKind.Grate => 2500, IKind.Shelf => 200, IKind.SecDoor => 15000, _ => 0,
+    };
+    public static float OldHpFor(IKind k) => k switch
     {
         IKind.Door => 150, IKind.Boards => 60, IKind.Hatch => 300, IKind.Grate => 400, IKind.Shelf => 220, IKind.SecDoor => 2500, _ => 0,
     };
