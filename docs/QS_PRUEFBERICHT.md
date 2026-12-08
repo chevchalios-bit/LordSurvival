@@ -16,7 +16,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
 ## Offen (Stand 8.12. 10:00 Berlin)
-**main 41442c65** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7).
+**main a35a50d5** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7, #40 cb8b6828, #42 3deb3d6b, #36 28409fb0).
 
 - PR #8 (bee9eb48) und #41 (e3b7bfb7) ENDFREI 8.12. 11:45, Reihenfolge #8 → #41; #36/35cb6836 danach.
 - PR #37 (63b1a7db) ENDFREI 8.12. 11:33; Auflage GameDesignTest R-Z1–R-Z3.
@@ -53,3 +53,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 11:50 Berlin: Discord gesendet (Ober-QS selbst, Stapel 1045): Makarov 311–315 (ID 1579793815433117739), Nahkampf 316–319 (1579793829446295574), UI-Regler 320 (1579793839714214019).
 - 8.12. 11:55 Berlin: main 41442c65 geprüft: f08ab116 = merge-tree(15a39899, bee9eb48) OK, 41442c65 = merge-tree(f08ab116, e3b7bfb7) OK. Nächster Stand: claude/makarov-herkunft 638611d7 (#36 28409fb0 + Magazin 35cb6836) folgt mit QS_CHECK.
 - 8.12. 12:00 Berlin: Code-QS gemeinsamer Lauf 178/178 FREI. ENDFREIGABE PR #40 Gegner-KI genau cb8b6828 (Nachtrag I/L, Leistung frei, Bild-Regler über #41), PR #42 Messfahrt Wasser genau 3deb3d6b (nur Messlauf), PR #36 Game Designer genau 28409fb0 (R-E1, R-X1–3, M4-10 Beute nach UL; QS_CHECK 0a mit UL-Einträgen; Zombie-Beutel Platzhalter-Kasten, Modell Asset-Thread). Kette main 41442c65 → #40 → #42 → #36 konfliktfrei. P2 Game Designer: Test für Xp-Rückfall aus Kills. Magazinstand 35cb6836 (in makarov-herkunft 638611d7) wartet auf eigene Code-QS. LP-11 wartet Code-QS.
+- 8.12. 12:02 Berlin: main a35a50d5 geprüft (ceb9cc12/#40, 34a4d660/#42, a35a50d5/#36 je merge-tree OK). Magazinstand einzeln claude/magazinstand 53079351 (QS_CHECK qs/W1-magazinstand/), wartet Code-QS; LP-11 wartet Code-QS. Game Designer: Xp-Rückfalltest als Patch, kommt mit R-Z1–3 als neuer PR.
