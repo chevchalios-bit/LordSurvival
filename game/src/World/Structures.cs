@@ -70,7 +70,14 @@ public sealed class Structure
     public static int MatKey(Piece p) => p.Block >= 0 ? 100 + p.Block : (int)p.Mat;
     public static Material MatFor(int key) => key >= 100 ? Art.BlockMaterial((BMat)(key - 100)) : Mats[key];
 
+    /// <summary>Haltbarkeit der Weltbauteile nach Vorbild (materials.xml, Lord 8.12.): Holz 225 (Mwood_regular), Dach 200 (Mwood), Putz 500 (Mstone),
+    /// Ziegel 1.200 (Mbrick), Beton 2.500 (Mconcrete), Fassade 1.200 (Mbrick), Stahl 7.000 (Msteel), Teppich 5 (Mcloth), Glas 1 (Mglass).</summary>
     public static float HpFor(Mat m) => m switch
+    {
+        Mat.Wood => 225, Mat.Roof => 200, Mat.Plaster => 500, Mat.Brick => 1200, Mat.Concrete => 2500, Mat.Facade => 1200, Mat.Steel => 7000, Mat.Carpet => 5, Mat.Glass => 1, _ => 1000,
+    };
+    /// <summary>Werte bis Spielstand-Format 3 (Umrechnung alter Stände).</summary>
+    public static float OldHpFor(Mat m) => m switch
     {
         Mat.Wood => 150, Mat.Roof => 200, Mat.Plaster => 260, Mat.Brick => 340, Mat.Concrete => 600, Mat.Steel => 2500, Mat.Carpet => 20, Mat.Glass => 40, _ => 1000,
     };
