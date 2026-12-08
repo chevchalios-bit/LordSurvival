@@ -16,7 +16,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
 ## Offen (Stand 8.12. 10:00 Berlin)
-**main 43edbda0** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d). Endfrei, Push wartet auf Lord: master-812c 4097d224 (04c, Option 64/150; Merge lokal 72f09cf3).
+**main 42d4394d** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d).
 
 - PR #8 Waffen W1 (0b9b8edd): Makarov R3 frei (Bild-QS + Ober-QS), Faust/Rohr/Machete frei; P1 Axt „Treffen“ (Blatt nicht im Bild). Danach Code-QS + Bündel mit #36/35cb6836.
 - PR #37 Haltbarkeit/Schaden nach Vorbild (2db0670a): Ober-QS + Game Designer frei; Code-QS P1 (Test HpLegacy-Umrechnung), P2 Division durch 0.
@@ -40,3 +40,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 11:22 Berlin: ENDFREIGABE PR #39 Kopf 5b69b57d. Baum c88471c0 = merge-tree(21e94206, main 43edbda0), also ohne eigenes Konfliktdelta. RucklerGrenzen, ZombieCpuBenchmark und MessstreckeWege grün (Leistungsprüfer).
 - 8.12. 11:25 Berlin: PR #8 bee9eb48 Axt Treffen: Ober-QS-P1 erledigt (Blatt am Fadenkreuz, keine Schnittkante Ich-Sicht). P2: linke Hand angeschnitten, Handgelenk 45°, Axt-Ruhe (Ruheclip Regie), Faust-Ruhe, linke Hand Durchziehen leicht offen. Wartet Bild-QS + Code-QS, dann Bündel mit #36/35cb6836.
 - 8.12. 11:26 Berlin: Bild-QS 09:22: #8 Nahkampf (Faust/Rohr/Machete 0b9b8edd, Axt bee9eb48) FREI Grundgerüst; P2 Rohr/Machete Schlagrichtung, Axt-Seitenansicht Hände-Klumpen. #8 wartet nur Code-QS.
+- 8.12. 11:27 Berlin: main 42d4394d geprüft: 72f09cf3 = merge-tree(43edbda0, 4097d224) OK, 42d4394d = merge-tree(72f09cf3, 5b69b57d) OK, keine fremden Commits.
