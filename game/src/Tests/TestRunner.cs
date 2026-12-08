@@ -1393,6 +1393,14 @@ public static partial class TestRunner
         bool a = Main.SmokeLineFails("RAUCHTEST M4: Schlafplatz FEHLT FEHLER") && Main.SmokeLineFails("RAUCHTEST x FAIL") && Main.SmokeLineFails("RAUCHTEST Ausnahme: NullReferenceException");
         bool b = !Main.SmokeLineFails("RAUCHTEST M4: Schlafplatz als Wiedereinstieg gesetzt, Knopf am Todesbild True") && !Main.SmokeLineFails("RAUCHTEST Tod: sofort gesichert True");
         Check("Rauchtest wertet Fehlzeilen als Fehlschlag (G-Rauch)", a && b, $"Fehlzeilen erkannt {a}, gute Zeilen frei {b}");
+        // Motorweg: über GD.PushError gemeldete Ausnahme kommt beim angemeldeten Logger an und zählt; fehlender Import und Warnung nicht
+        var lg = new SmokeLogger(); OS.AddLogger(lg);
+        GD.PushError("System.ObjectDisposedException: G-Rauch-Test (absichtlich)");
+        GD.PushError("Unable to open file: res://.godot/imported/test.ctex (absichtlich)");
+        GD.PushWarning("G-Rauch-Test Warnung (absichtlich)");
+        OS.RemoveLogger(lg);
+        bool motor = lg.Errors == 1 && lg.Environment == 1 && SmokeLogger.Classify("x", "", 0) == 1 && SmokeLogger.Classify("", "System.NullReferenceException", 1) == 1;
+        Check("Rauchtest zählt Motorfehler und Ausnahmen (G-Rauch)", motor, $"Fehler {lg.Errors} (1), Umgebung {lg.Environment} (1)");
     }
 
     private static void SurvivalRatesTest()

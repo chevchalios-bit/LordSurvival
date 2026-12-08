@@ -185,6 +185,7 @@ public partial class Main : Node3D
 
     private async void RunSmoke()
     {
+        _smokeLog = new SmokeLogger(); OS.AddLogger(_smokeLog);   // G-Rauch: auch Ausnahmen aus _Process anderer Knoten zählen
         try { await RunSmokeInner(); }
         catch (Exception e)
         {
@@ -193,8 +194,19 @@ public partial class Main : Node3D
         }
     }
 
+    private SmokeLogger _smokeLog;
     private void SmokeEnd()
     {
+        if (_smokeLog != null)
+        {
+            OS.RemoveLogger(_smokeLog);
+            if (_smokeLog.Errors > 0)
+            {
+                _smokeFails += _smokeLog.Errors;
+                _smokeFailLines.Add($"Motor meldete {_smokeLog.Errors} Fehler/Ausnahmen, erste: " + string.Join(" | ", _smokeLog.First));
+            }
+            GD.Print($"RAUCHTEST Motorfehler: {_smokeLog.Errors}, fehlende Importdateien (Umgebung, zählt nicht) {_smokeLog.Environment}");
+        }
         GD.Print(_smokeFails == 0 ? "RAUCHTEST: Ende · alles ok" : $"RAUCHTEST: Ende · {_smokeFails} FEHLSCHLÄGE:\n  " + string.Join("\n  ", _smokeFailLines));
         GetTree().Quit(_smokeFails == 0 ? 0 : 1);
     }
