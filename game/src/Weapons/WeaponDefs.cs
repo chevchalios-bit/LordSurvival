@@ -36,6 +36,8 @@ public sealed class WeaponDef
     public float[] ClipKipp;
     /// <summary>Waffe im Schwungclip um die Stielachse (Y des Markers Hand_R) gedreht (Grad), z. B. Axtschneide in Schlagrichtung.</summary>
     public float ClipStielDreh;
+    /// <summary>Optional: Stielmitte im Raum des Handknochens (Regie, ohne Durchdringung von Hand und Stiel), ersetzt die Mitte der Griffpose.</summary>
+    public Vector3? GriffMitte;
     /// <summary>Beidhändige Clips: Griffstelle der rechten Hand längs des Stiels ab Marker Hand_R (m, Richtung Kopf).</summary>
     public float ClipGriffR;
     // ---- Schusswaffen (klasse "pistole"/"gewehr") ----
@@ -88,7 +90,7 @@ public static class WeaponDefs
             if (e.TryGetProperty("kick", out var kk) && kk.GetArrayLength() == 2) d.Kick = new Vector2(kk[0].GetSingle(), kk[1].GetSingle());
             if (e.TryGetProperty("schwung_clip", out var sc) && sc.ValueKind == JsonValueKind.String)
             {
-                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.VmNicken = Num(e, "vm_nicken", 0f); d.ClipUnterarm = Num(e, "clip_unterarm", 0f); d.ClipStielDreh = Num(e, "clip_stiel_dreh", 0f);
+                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.VmNicken = Num(e, "vm_nicken", 0f); d.ClipUnterarm = Num(e, "clip_unterarm", 0f); d.ClipStielDreh = Num(e, "clip_stiel_dreh", 0f); if (e.TryGetProperty("griff_mitte", out var gmj) && gmj.ValueKind == JsonValueKind.Array) d.GriffMitte = new Vector3(gmj[0].GetSingle(), gmj[1].GetSingle(), gmj[2].GetSingle());
                 if (e.TryGetProperty("clip_kipp", out var ck) && ck.ValueKind == JsonValueKind.Array && ck.GetArrayLength() == 4)
                     d.ClipKipp = ck.EnumerateArray().Select(x => x.GetSingle()).ToArray();
                 if (e.TryGetProperty("vm_kurve", out var vk) && vk.ValueKind == JsonValueKind.Array)

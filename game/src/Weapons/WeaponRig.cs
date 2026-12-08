@@ -902,11 +902,16 @@ public partial class WeaponRig : Node3D
 
     private string _griffMitteId; private Vector3 _griffMitte;
     private static readonly bool GriffMitteAus = OS.GetEnvironment("LS_GRIFF_MITTE") == "0";
+    /// <summary>Prüfhilfe LS_GRIFF_MITTE=auto: Kreisausgleich der Fingergelenke statt fester Mitte (zieht den Stiel in die Handfläche, Hautstege → nur zum Vergleich).</summary>
+    private static readonly bool GriffMitteAuto = OS.GetEnvironment("LS_GRIFF_MITTE") == "auto";
     /// <summary>Griff-Mitte: Kreisausgleich der Fingergelenke (Zeige-, Mittel-, Ringfinger) in der Ebene senkrecht zum Stiel,
     /// im Raum des Handknochens. Liefert den Versatz Griffpunkt → Kreismitte (senkrecht zur Stielachse), höchstens 3 cm.</summary>
     internal float GriffMitteMm => _griffMitte.Length() * 1000f;
     private Vector3 GriffMitte(Transform3D gripInHand)
     {
+        // Regie 8.12.: Stielmitte ohne Durchdringung von Handfläche und Fingern (Gittersuche in Blender, hand_r-Raum)
+        if (Def.GriffMitte is Vector3 gm) return gm - gripInHand.Origin;
+        if (!GriffMitteAuto) return Vector3.Zero;
         if (Def.Griff == null || Def.Griff.StartsWith("faust") || _sk == null || Def.Haende >= 2) return Vector3.Zero;   // Beidhänder: Regie-Clip rahmt den Griff selbst
         var hInv = _sk.GetBoneGlobalPose(_ik.R.Hand).AffineInverse();
         var y = gripInHand.Basis.Y.Normalized(); var o = gripInHand.Origin;
