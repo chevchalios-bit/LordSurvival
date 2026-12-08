@@ -1,6 +1,6 @@
 # Roadmap LordSurvival
 
-**Stand:** 08.12.2026, 16:35 Uhr (Grundgerüst-Abnahmeliste) · main mit Makarov (#8, #36), Hordennacht-KI (#34, #40, #46), Herstellen nach UL (#44), Haltbarkeit (#37), Türen (#33)  
+**Stand:** 08.12.2026, 16:35 Uhr · main mit Makarov (#8, #36), Hordennacht-KI (#34, #40, #46), Herstellen nach UL (#44), Haltbarkeit (#37), Türen (#33)  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
@@ -19,6 +19,7 @@ Die Kennungen R1–R25 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 | – | Grundgerüst | G4 Beute, Craften, Blockbau | 7.12. | 9.12. | sicher |
 | – | Grundgerüst | G5 Überleben, Tod, Neustart prüfen | 8.12. | 11.12. | wahrscheinlich |
 | – | Grundgerüst | G6 Speichern, Leistung, PC-Abnahme | 9.12. | 14.12. | wahrscheinlich |
+| – | Grundgerüst | G7 Tutorial, Hauptmenü | 15.12. | 19.12. | wahrscheinlich |
 | – | Stand & PC | R1 0.42 Fehler, nötige PRs | 7.12. | 11.12. | sicher |
 | – | Stand & PC | R2b Weihnachtsstand messen | 21.12. | 23.12. | wahrscheinlich |
 | – | Stand & PC | R2c Abnahme vor M3 | 22.2.2027 | 28.2.2027 | wahrscheinlich |
@@ -124,6 +125,15 @@ Autosave mit 10 Generationen, Spielstand-Treue im Rauchtest, PC-Messung L1 besta
 - Zuständig: Spiel-Thread, Leistungsprüfer, Lord (später)
 - Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden). Pflicht Hordennacht (Lord 7.12.): Messstrecke L8 mit 144 echten FPS bei mindestens 100 Zombies, p99 ≤ 6,94 ms.
 - Stand: Fast. Steht: Autosave mit 10 Generationen, Abbruch mitten im Schreiben geprüft (SaveAbortTest), L1 bestanden, L8-Ersatz mit 150 Jägern erreicht (p99 4,35 ms). Fehlt: LP-12 und LP-14 (siehe G2/G3), das echte Minimum (Maximum 19,7 ms statt höchstens 6,94 ms) und die volle L8-Szene. Lords eigener Test am PC wartet (Lord 8.12.).
+
+### G7 Direkt danach: Tutorial-Start und Hauptmenü (ca. 15.–19.12., wahrscheinlich)
+
+Vorgemerkt von Lord am 8.12.: ein kurzer Tutorial-Start mit Hinweisen für die ersten Minuten und ein Hauptmenü mit Spielständen, Optionen und Weltauswahl im Stil von Undead Legacy. Das Hauptmenü baut auf V6 auf (Grundform mit Hintergrundbild steht).
+
+- Hängt ab von: Grundgerüst G1–G6 abgenommen.
+- Zuständig: UI-Designer, Game Designer, Spiel-Thread
+- Fertig, wenn: Ober-QS-Endfreigabe; ein neuer Spieler kommt ohne Erklärung durch die ersten Minuten.
+- Stand: Vorgemerkt, startet erst nach dem Grundgerüst.
 
 ## Grundlage: stabiler Stand
 
@@ -389,7 +399,7 @@ FSR 2 kommt mit Godot. DLSS (auch DLSS 5) über Streamline: zuerst den Aufwand p
 
 ## Reihenfolge
 
-G1–G6 Grundgerüst → PC-Abnahme Grundschleife → Welt und POIs → Zombies und Spieler → Herstellen und Überleben → Schusswaffen-Vielfalt, M3, Fallen und Geschütze
+G1–G6 Grundgerüst → G7 Tutorial und Hauptmenü → PC-Abnahme Grundschleife → Welt und POIs → Zombies und Spieler → Herstellen und Überleben → Schusswaffen-Vielfalt, M3, Fallen und Geschütze
 
 Verzögert sich ein Schritt auf dieser Linie, rutscht alles dahinter mit.
 
