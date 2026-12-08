@@ -165,4 +165,37 @@ public static partial class TestRunner
         }
         return seen;
     }
+
+    /// <summary>Leistungsprüfer 8.12.: Polizei 0 nah unter 60 Draw Calls (Türblätter und Kisten als Instanzen); Tür umschalten legt keinen Knoten an, 0 B.</summary>
+    private static void PoiGrossbauLeistungTest()
+    {
+        const string name = "Großbauten: Draw Calls nah, Türen als Instanzen ohne Belegung";
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.1" });
+        var b = Grossbau.Probebau(w, BuildingKind.Police, PoiState.Intakt, 0);
+        var st = new Structure(77, "POI", 5);
+        var iw = new InteractWorld();
+        PoiBlocks.Build(st, b, w.Settlements[0], new List<BuildingFactory.ContainerInfo>(), w, iw, null, new Rng(Rng.Mix(w.SeedHash, 0xB10C)));
+        if (Structure.Mats == null) Structure.InitMaterials();
+        var root = st.Instantiate();
+        var (dc, tr, _, _) = ListePStufen.Zaehlen(root);
+        var problems = new List<string>();
+        if (dc[0] >= 60) problems.Add($"nah {dc[0]} Draw Calls (Soll < 60)");
+        var doors = iw.All.Where(i => i.Kind == IKind.Door).ToList();
+        if (doors.Count == 0 || doors.Any(d => d.Batch == null)) problems.Add("Türblätter nicht als Instanzen");
+        int nodes = 0; void Cnt(Node n) { nodes++; foreach (var c in n.GetChildren()) Cnt(c); }
+        Cnt(root); int before = nodes;
+        foreach (var d in doors) { iw.SetState(d, 1 - d.State); iw.SetState(d, 1 - d.State); }   // Aufwärmen
+        long a0 = System.GC.GetAllocatedBytesForCurrentThread();
+        for (int k = 0; k < 50; k++) foreach (var d in doors) iw.SetState(d, 1 - d.State);
+        long bytes = System.GC.GetAllocatedBytesForCurrentThread() - a0;
+        nodes = 0; Cnt(root);
+        if (nodes != before) problems.Add($"Umschalten legt Knoten an ({before} → {nodes})");
+        if (bytes > 0) problems.Add($"Umschalten belegt {bytes} B");
+        var mmT = doors.Count > 0 && doors[0].Batch != null ? doors[0].Batch.Node.Multimesh.GetInstanceTransform(doors[0].Inst) : default;
+        var soll = doors.Count > 0 ? doors[0].Pivot.Transform * doors[0].Body.Transform : default;
+        if (doors.Count > 0 && DisplayServer.GetName() != "headless" && !mmT.IsEqualApprox(soll))   // ohne Grafik speichert die Dummy-MultiMesh keine Transforms
+            problems.Add("Instanzbild folgt dem Türblatt nicht");
+        root.Free();
+        Check(name, problems.Count == 0, problems.Count == 0 ? $"Polizei 0 nah {dc[0]} Draw Calls / {tr[0]} Dreiecke, mittel {dc[1]}, fern {dc[2]}; {doors.Count} Türen, je 50 × umgeschaltet, {bytes} B, Knoten gleich" : string.Join("; ", problems));
+    }
 }

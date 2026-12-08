@@ -1055,7 +1055,10 @@ public static partial class PoiBlocks
             var size = (cell.Rot & 1) == 0 ? new Vector3(0.76f, 0.76f, 0.012f) : new Vector3(0.012f, 0.76f, 0.76f);
             st.Box(Mat.Glass, CellCenter(c), size, floor, true, new[] { ids[c] });
         }
-        foreach (var (pos, table) in p.ExtraCrates) BuildingFactory.AddCrate(st.Root, containers, w, pos + new Vector3(0, 0.4f, 0), table);
+        // Kisten als Instanzen je Modell (Leistungsprüfer 8.12.): drinnen 40 m ohne Schatten, draußen 160 m
+        var kistenInnen = new List<(CrateLook, Transform3D)>(); var kistenAussen = new List<(CrateLook, Transform3D)>();
+        foreach (var (pos, table) in p.ExtraCrates)
+            BuildingFactory.AddCrate(st.Root, containers, w, pos + new Vector3(0, 0.4f, 0), table, batch: b.Footprint.Grow(0.3f).HasPoint(new Vector2(pos.X, pos.Z)) ? kistenInnen : kistenAussen);
         // Bunkerzugang: Platte mit Öffnung wie bisher (Keller: dünne Platte über dem Kellerraum)
         if (p.HasShaft)
             st.SlabWithHole(Mat.Concrete, p.ShaftCells, p.ShaftSlabBottom, floor, p.HoleRect, floor, null, 1, true);
@@ -1084,6 +1087,8 @@ public static partial class PoiBlocks
             st.Pieces[lid].Detail = true;
             st.Pieces[lid].Innen = b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Kleinkram drinnen ab 40 m aus, draußen bis 90 m
         }
+        // Türblätter eines POIs: ein Bild (MultiMesh), je Tür nur Drehpunkt und Kollision (Leistungsprüfer 8.12.)
+        var tuerBild = InteractWorld.NewBatch(st.Root, new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood);
         // Türblatt (1 × 2 Zellen), Angel an der linken Laibung
         var door = b.Openings.FirstOrDefault(o => o.Door);
         if (b.Enterable && p.Door && door.Door)
@@ -1092,7 +1097,7 @@ public static partial class PoiBlocks
             var axis = alongX ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1);
             const float dw = 1.0f, dh = 2.0f;
             var hinge = new Vector3(door.Pos.X, floor + (dh - 0.05f) / 2, door.Pos.Y) - axis * (dw / 2 - 0.03f);
-            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((dw - 0.06f) / 2, 0, 0), new Vector3(dw - 0.08f, dh - 0.08f, 0.06f), Art.Wood);
+            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((dw - 0.06f) / 2, 0, 0), new Vector3(dw - 0.08f, dh - 0.08f, 0.06f), Art.Wood, batch: tuerBild);
             leaf.Tag = b.HouseId;
             int side = b.DoorSide;
             leaf.OpenYaw = side is 0 or 3 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;
@@ -1105,13 +1110,16 @@ public static partial class PoiBlocks
             bool alongX = MathF.Abs(lout.Y) > 0.5f;
             var axis = alongX ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1);
             var hinge = new Vector3(lpos.X, ly + (2.0f - 0.05f) / 2, lpos.Y) - axis * (1.0f / 2 - 0.03f);
-            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((1.0f - 0.06f) / 2, 0, 0), new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood);
+            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((1.0f - 0.06f) / 2, 0, 0), new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood, batch: tuerBild);
             leaf.Tag = b.HouseId;
             leaf.OpenYaw = lout.X + lout.Y < 0 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;   // wie die Haustür: öffnet nach innen
             if (lopen) { leaf.Initial = 1; iw.SetState(leaf, 1); }
         }
         // Behälter und Möbel (vom Generator geplant), je nach Zustand ausgedünnt
-        foreach (int i in p.KeepCrates) { var (pos, table) = b.Crates[i]; BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(pos.X, floor + 0.4f, pos.Y), table); }
+        iw.Seal(tuerBild);
+        foreach (int i in p.KeepCrates) { var (pos, table) = b.Crates[i]; BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(pos.X, floor + 0.4f, pos.Y), table, batch: kistenInnen); }
+        KistenInstanzen.Add(st.Root, kistenInnen, true);
+        KistenInstanzen.Add(st.Root, kistenAussen, false);
         foreach (int i in p.KeepFurniture)
         {
             // Möbel aus Teilen, jedes Teil mit eigener Kollision (Kollision nach Form); gut erhalten: Schranktüren offen
