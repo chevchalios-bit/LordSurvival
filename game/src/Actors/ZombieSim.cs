@@ -199,6 +199,8 @@ public sealed partial class ZombieSim
     public readonly List<DoorHit> DoorHits = new();
     /// <summary>Schläge gegen eigene Bauten (Hindernis-Box, Zombie, Schaden).</summary>
     public readonly List<(int box, int zombie, float dmg)> BuildHits = new();
+    /// <summary>Blockschaden je Schlag nach Vorbild (Lord 8.12.): meleeHandZombie01 DamageBlock 8, Takt 1,25 s zwischen AttackTimeoutDay 1,5 s und Night 1,1 s.</summary>
+    public const float BlockDamage = 8f, BlockHitSec = 1.25f;
     /// <summary>Gehört diese Hindernis-Box zu einem eigenen Bauteil? (von Main gesetzt)</summary>
     public Func<int, bool> IsBuildBox;
     public int Climbs;              // Fensterdurchstiege seit Start (Messung)
@@ -448,8 +450,8 @@ public sealed partial class ZombieSim
                 && IsBuildBox != null && IsBuildBox(box) && AttackCd[i] <= 0)
             {
                 // eigene Bauten im Weg: einschlagen (Kapitel 04/10)
-                AttackCd[i] = 1.25f;
-                BuildHits.Add((box, i, 8f + Hp[i] * 0.02f));
+                AttackCd[i] = BlockHitSec;
+                BuildHits.Add((box, i, BlockDamage));
             }
             Y[i] = GroundY(i, Y[i]);
         }
@@ -482,7 +484,7 @@ public sealed partial class ZombieSim
         if (op.Door)
         {
             if (DoorPassable?.Invoke(h) ?? true) { Pass(i, to, leaving ? -1 : h); return true; }
-            if (AttackCd[i] <= 0) { AttackCd[i] = 1.25f; DoorHits.Add(new DoorHit(h, i, 8f + Hp[i] * 0.02f)); }
+            if (AttackCd[i] <= 0) { AttackCd[i] = BlockHitSec; DoorHits.Add(new DoorHit(h, i, BlockDamage)); }
             Heading[i] = MathF.Atan2(-op.Out.X * (leaving ? -1 : 1), -op.Out.Y * (leaving ? -1 : 1));
             return false;
         }
@@ -802,6 +804,36 @@ public sealed partial class ZombieSim
             X[best] += f.X * knock; Z[best] += f.Y * knock;
             State[best] = ZState.Chase; Timer[best] = 12f; TX[best] = origin.X; TZ[best] = origin.Z;
             if (Hp[best] <= 0) Kill(best);
+        }
+        return best;
+    }
+
+    /// <summary>
+    /// Waffen-Rolle W2: Strahl gegen Zombie-Körper (stehende Kapsel, Höhe 1,8 m × Größe, Radius 0,3 m × Größe + pad).
+    /// Liefert die nächste Figur auf dem Strahl bis range oder -1. skip = schon getroffene Figur dieses Schwungs auslassen.
+    /// Bis zu den genauen Trefferkapseln (W3) eine schnelle Näherung, nur für nahe Figuren (Lod 0).
+    /// </summary>
+    public int HitRay(Vector3 o, Vector3 dir, float range, float pad, out float dist, int skip = -1)
+    {
+        int best = -1; dist = range;
+        var d2 = new Vector2(dir.X, dir.Z); float dl2 = d2.LengthSquared();
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] == ZState.Free || Lod[i] != 0 || i == skip) continue;
+            float sc = Scale[i] <= 0 ? 1f : Scale[i];
+            float r = 0.3f * sc + pad;
+            float px = X[i] - o.X, pz = Z[i] - o.Z;
+            if (px * px + pz * pz > (range + r) * (range + r)) continue;
+            // nächster Punkt des Strahls zur senkrechten Achse (in der Ebene)
+            float t = dl2 > 1e-6f ? (px * d2.X + pz * d2.Y) / dl2 : 0f;
+            t = Math.Clamp(t, 0f, range);
+            float cx = o.X + dir.X * t - X[i], cz = o.Z + dir.Z * t - Z[i];
+            if (cx * cx + cz * cz > r * r) continue;
+            float y = o.Y + dir.Y * t;
+            if (y < Y[i] - 0.05f || y > Y[i] + 1.8f * sc + 0.1f) continue;
+            // Eintrittsabstand ungefähr: t minus Eindringtiefe
+            float tin = MathF.Max(0f, t - MathF.Sqrt(MathF.Max(0f, r * r - cx * cx - cz * cz)) / MathF.Max(0.2f, MathF.Sqrt(dl2)));
+            if (tin < dist) { dist = tin; best = i; }
         }
         return best;
     }

@@ -74,6 +74,8 @@ public sealed class SaveData
     public string CreatedUtc;
     // M2: Zerstörung, Graben, Bunkerzustand
     public List<int[]> PieceHp = new();
+    /// <summary>Zustände (PieceHp, InteractHp) stammen aus Format ≤ 3 und werden beim Laden anteilig auf die neuen Höchstwerte umgerechnet.</summary>
+    public bool HpLegacy;
     public Dictionary<int, int> InteractStates = new();
     public Dictionary<int, float> InteractHp = new();
     public Dictionary<int, float> TerrainEdits = new();
@@ -120,11 +122,19 @@ public sealed class SaveData
 public sealed class SaveSystem
 {
     /// <summary>2 = M2-0.27: Profil „UL“, Stationen mit Bestand, Bauteile aus Stationen, Schnellleiste.</summary>
-    public const int FormatVersion = 3;
+    public const int FormatVersion = 4;   // 4: Haltbarkeit nach Vorbild (Lord 8.12.), Zustände anteilig umgerechnet
     /// <summary>Spielprofile: UL (Regeln nach Undead-Legacy-Vorbild, Standard) und Vanilla (Grundspiel, noch nicht spielbar).</summary>
     public const string DefaultProfile = "UL";
     public static readonly string[] Profiles = { "UL", "Vanilla" };
     public static readonly string[] PlayableProfiles = { "UL" };
+
+    /// <summary>Zustand aus Format ≤ 3 anteilig auf den neuen Höchstwert umrechnen (Haltbarkeit nach Vorbild). Ohne alten Höchstwert oder ohne HpLegacy unverändert.</summary>
+    public static float LegacyHp(float hp, float oldMax, float newMax, bool legacy) => !legacy || oldMax <= 0f || newMax <= 0f ? hp : MathF.Min(newMax, hp / oldMax * newMax);
+    /// <summary>Weltbauteil (PieceHp): alter Höchstwert nach Werkstoff.</summary>
+    public static float LegacyPieceHp(float hp, Mat m, float maxHp, bool legacy) => LegacyHp(hp, Structure.OldHpFor(m), maxHp, legacy);
+    /// <summary>Objekt (InteractHp): alter Höchstwert nach Art; Bunkertür hatte 1.200.</summary>
+    public static float LegacyInteractHp(float hp, IKind k, bool bunkerDoor, float maxHp, bool legacy)
+        => LegacyHp(hp, bunkerDoor ? BunkerFactory.OldBunkerDoorHp : InteractWorld.OldHpFor(k), maxHp, legacy);
 
     /// <summary>Geprüfte Migration älterer Stände auf das aktuelle Format. Gibt eine Liste der Änderungen zurück, null bei Fehler.</summary>
     public static List<string> Migrate(SaveData d, out string error)
@@ -168,6 +178,21 @@ public sealed class SaveSystem
             }
         }
         if (d.FormatVersion < 3) d.FormatVersion = 3;
+        if (d.FormatVersion < 4)
+        {
+            // v3 → v4: Haltbarkeit nach Vorbild. Eigene Bauten behalten ihren Zustandsanteil (z. B. 60 % bleibt 60 %).
+            int n = 0;
+            foreach (var r in d.Builds ?? new())
+            {
+                float oldMax, newMax;
+                if (BuildDoors.Find(r.Door) is { } dd) { oldMax = BaseBuilder.OldDoorHp(dd, r.Mat); newMax = BaseBuilder.DoorHp(dd, r.Mat); }
+                else { oldMax = BaseBuilder.OldMaxHp(r.Shape, r.Mat); newMax = BaseBuilder.MaxHp(r.Shape, r.Mat); }
+                if (r.Hp > 0 && oldMax > 0) { r.Hp = Math.Clamp(r.Hp / oldMax, 0f, 1f) * newMax; n++; }
+            }
+            d.HpLegacy = true;   // Weltbauteile und Objekte: Umrechnung beim Anwenden (Baustoff erst dann bekannt)
+            notes.Add($"Haltbarkeit nach Vorbild: {n} eigene Bauteile anteilig umgerechnet");
+            d.FormatVersion = 4;
+        }
         if (!Profiles.Contains(d.Profile)) { error = $"unbekanntes Spielprofil {d.Profile}"; return null; }
         if (!PlayableProfiles.Contains(d.Profile)) { error = $"Spielprofil {d.Profile} ist in dieser Version noch nicht spielbar"; return null; }
         return notes;

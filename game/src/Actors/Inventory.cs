@@ -34,6 +34,8 @@ public sealed class Inventory
         ["spitzhacke"] = new("spitzhacke", "Spitzhacke", 3.2f, "Werkzeug: Graben, Mauerwerk"),
         ["axt"] = new("axt", "Axt", 2.2f, "Werkzeug: Bäume fällen, Holz abbauen"),
         ["schaufel"] = new("schaufel", "Schaufel", 2.2f, "Werkzeug: Graben"),
+        ["makarov_pm"] = new("makarov_pm", "Makarov PM", 0.75f, "Pistole 9×18 mm, 8 Schuss; Nachladen mit R"),
+        ["munition_9x18"] = new("munition_9x18", "Patronen 9×18 mm", 0.01f, "Munition für die Makarov"),
         ["sicherung"] = new("sicherung", "Sicherung", 0.1f, "Ersatzteil für Stromverteiler"),
         ["schatzkarte"] = new("schatzkarte", "Schatzkarte", 0.01f, "zeigt ein Versteck"),
         ["antibiotika"] = new("antibiotika", "Antibiotika", 0.05f, "gegen Infektion"),
@@ -86,7 +88,7 @@ public sealed class Inventory
     /// <summary>Haltbarkeit in Einsätzen bei Qualität 2 (Schläge, Grabungen).</summary>
     public static readonly Dictionary<string, int> Durability = new()
     {
-        ["keule"] = 120, ["rohr"] = 200, ["machete"] = 300, ["schaufel"] = 250, ["spitzhacke"] = 250, ["vorschlaghammer"] = 300, ["axt"] = 260,
+        ["keule"] = 120, ["rohr"] = 200, ["machete"] = 300, ["schaufel"] = 250, ["spitzhacke"] = 250, ["vorschlaghammer"] = 300, ["axt"] = 260, ["makarov_pm"] = 350,
     };
     /// <summary>Blockkatalog (Board M2-27): Bauteile aller Formen je Material als Gegenstände.</summary>
     static Inventory()
