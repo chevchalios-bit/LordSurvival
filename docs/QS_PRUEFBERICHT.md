@@ -35,3 +35,8 @@ Waffen: alle Grundwaffen endfrei außer makarov_pm/malorian/rainier_ak (Stahlreg
 Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, fab_stationen Gr. 2, Schaubild Haus F3, Beton innen, VFX-Kappen R11, MH-Stümpfe r5b. Gesperrt: amboss_2, backofen_gross (M-26). Asset P1: Hemdzipfel AAB.
 
 ## Verlauf ab 7.12. 13:50 Berlin
+
+### 8.12. 07:05 Berlin – Wiederaufnahme nach Limit (Lord 8.12. 07:00: „trotz sparen, die qs nicht vernachlässigen“)
+- Grundgerüst zuerst (Lord 7.12. 14:27). Jede Änderung am Grundgerüst prüft die Ober-QS weiter voll gegen Master v18 (Listen G, M, P; Bildrunden Endoptik pausiert).
+- main unverändert 0d5e41f2. Seit 7.12. 15:42 UTC keine neuen Commits in offenen PRs außer #22.
+- PR #22 Roadmap (6cdcf54d, nur Doku): P2 – G1–G6 „Fertig, wenn“ ohne Ober-QS-Endfreigabe je PR; G6 nennt die L8-Pflicht (144 FPS, ≥100 Zombies, Lord 7.12.) nicht ausdrücklich; G2-Schusswaffe ohne Bildrunde ist ok, aber Liste G/M (Zeigefinger am Abzug, Maßstab) bleibt Pflicht. An Roadmap gemeldet.
