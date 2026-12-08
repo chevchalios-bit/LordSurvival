@@ -151,6 +151,105 @@ public static class Art
         return new MeshInstance3D { Mesh = mesh, Name = "Efeu", CastShadow = schatten ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = 120f };
     }
 
+    // ---- Bewuchs für POI-Anker (Musterhaus 8.12., GEGEN_STERIL S6/S8/S12): Busch, Unkraut, Erdfleck. Fußpunkt = Ursprung. ----
+    private static ShaderMaterial _laubBusch, _laubUnkraut;
+    private static readonly ImageTexture[] _erdTex = new ImageTexture[4];
+
+    /// <summary>Busch 0,6–1,5 m als Kreuzquads (3 senkrechte + 1 geneigte Fläche) mit prozeduralem Laub (shaders/laub.gdshader, modus 0).
+    /// groesseM = (Breite, Höhe). Ein gemeinsames Material, Größe/Saat als Instanzparameter. Normalen kuppelförmig (weiches Licht).</summary>
+    public static MeshInstance3D Busch(Vector2 groesseM, int seed)
+    {
+        _laubBusch ??= LaubMat(0);
+        return Kreuzquads("Busch", groesseM, seed, 3, true, _laubBusch, 90f);
+    }
+
+    /// <summary>Hohes Unkraut 0,5–1,0 m (Gras, Brennnessel, trockene Halme) als Kreuzquads (laub.gdshader, modus 1).</summary>
+    public static MeshInstance3D Unkraut(Vector2 groesseM, int seed)
+    {
+        _laubUnkraut ??= LaubMat(1);
+        var m = Kreuzquads("Unkraut", groesseM, seed, 3, false, _laubUnkraut, 60f);
+        m.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;   // Halme: Schatten kaum sichtbar, spart den Schattenpass
+        return m;
+    }
+
+    /// <summary>Erdfleck/ausgetretener Pfad als Decal (Projektion nach unten, nur flache Flächen). groesseM = (Länge x, Breite z).
+    /// 4 Texturvarianten (256², einmal erzeugt), Saat wählt Variante und Drehung bleibt dem Aufrufer.</summary>
+    public static Decal ErdFleck(Vector2 groesseM, int seed)
+    {
+        int v = ((seed % 4) + 4) % 4;
+        _erdTex[v] ??= ErdTextur(v);
+        return new Decal
+        {
+            Name = "ErdFleck", Size = new Vector3(groesseM.X, 0.8f, groesseM.Y), TextureAlbedo = _erdTex[v], AlbedoMix = 1f,
+            UpperFade = 0.3f, LowerFade = 0.3f, NormalFade = 0.5f, Modulate = new Color(1, 1, 1, 0.92f),
+            DistanceFadeEnabled = true, DistanceFadeBegin = 60f, DistanceFadeLength = 20f,
+        };
+    }
+
+    private static ShaderMaterial LaubMat(int modus)
+    {
+        var m = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/laub.gdshader") };
+        m.SetShaderParameter("modus", modus);
+        return m;
+    }
+
+    private static MeshInstance3D Kreuzquads(string name, Vector2 g, int seed, int n, bool kuppel, ShaderMaterial mat, float sicht)
+    {
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        var r = new Random(seed);
+        float w = g.X, h = g.Y, a0 = (float)r.NextDouble() * MathF.PI;
+        for (int q = 0; q < n; q++)
+        {
+            float a = a0 + q * MathF.PI / n;
+            var ax = new Vector3(MathF.Cos(a), 0, MathF.Sin(a));
+            var nq = new Vector3(-ax.Z, 0, ax.X);
+            Vector3[] v = { -ax * w / 2, ax * w / 2, ax * w / 2 + Vector3.Up * h, -ax * w / 2 + Vector3.Up * h };
+            Vector2[] uv = { new(0, 1), new(1, 1), new(1, 0), new(0, 0) };
+            Vector3 N(Vector3 p) => kuppel ? (p - new Vector3(0, h * 0.25f, 0) + nq * 0.3f).Normalized() : (nq * 0.4f + Vector3.Up).Normalized();
+            foreach (int i in new[] { 0, 1, 2, 0, 2, 3 }) { st.SetNormal(N(v[i])); st.SetUV(uv[i]); st.AddVertex(v[i]); }
+        }
+        st.GenerateTangents();
+        var mesh = st.Commit();
+        var mi = new MeshInstance3D { Mesh = mesh, Name = name, MaterialOverride = mat, VisibilityRangeEnd = sicht };
+        mi.SetInstanceShaderParameter("groesse", g);
+        mi.SetInstanceShaderParameter("saat", (float)(seed % 997) * 0.731f);
+        return mi;
+    }
+
+    /// <summary>Erdtextur: Wertrauschen (Fleckform, Ton, Kiesel), Rand ausgefranst, Alpha weich. sRGB-Farben wie Lehmboden/Weg.</summary>
+    private static ImageTexture ErdTextur(int v)
+    {
+        const int S = 256;
+        var img = Image.CreateEmpty(S, S, true, Image.Format.Rgba8);
+        var r = new Random(1000 + v);
+        float o1 = (float)r.NextDouble() * 50f, o2 = (float)r.NextDouble() * 50f;
+        float H(float x, float y) { float d = MathF.Sin(x * 127.1f + y * 311.7f) * 43758.5453f; return d - MathF.Floor(d); }
+        float N(float x, float y)
+        {
+            float ix = MathF.Floor(x), iy = MathF.Floor(y), fx = x - ix, fy = y - iy;
+            fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+            return Mathf.Lerp(Mathf.Lerp(H(ix, iy), H(ix + 1, iy), fx), Mathf.Lerp(H(ix, iy + 1), H(ix + 1, iy + 1), fx), fy);
+        }
+        for (int y = 0; y < S; y++)
+            for (int x = 0; x < S; x++)
+            {
+                float u = x / (float)S, w = y / (float)S;
+                float dx = (u - 0.5f) * 2f, dy = (w - 0.5f) * 2f;
+                float rr = MathF.Sqrt(dx * dx + dy * dy);
+                float fb = N(u * 4f + o1, w * 4f + o2) * 0.55f + N(u * 11f + o2, w * 11f + o1) * 0.3f + N(u * 29f, w * 29f) * 0.15f;
+                float al = Mathf.Clamp((0.95f - rr + (fb - 0.5f) * 0.7f) / 0.18f, 0f, 1f);
+                float ton = N(u * 7f + 3f, w * 7f + o1) * 0.6f + N(u * 40f, w * 40f) * 0.4f;
+                var c = new Color(0.34f, 0.29f, 0.23f).Lerp(new Color(0.22f, 0.19f, 0.15f), ton);   // graubraun, nicht rot
+                if (N(u * 90f + o1, w * 90f) > 0.82f) c = c.Lerp(new Color(0.50f, 0.47f, 0.42f), 0.7f);       // Kiesel
+                if (N(u * 60f, w * 60f + o2) > 0.86f && rr > 0.5f) c = c.Lerp(new Color(0.20f, 0.24f, 0.10f), 0.6f);   // Grasreste am Rand
+                c.A = al * al * 0.9f;
+                img.SetPixel(x, y, c);
+            }
+        img.GenerateMipmaps();
+        return ImageTexture.CreateFromImage(img);
+    }
+
     public static Material BlockMaterial(BMat m)
     {
         int i = (int)m;
