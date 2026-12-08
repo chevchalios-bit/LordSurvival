@@ -107,6 +107,7 @@ public static partial class TestRunner
         Run(RespawnProtectTest);
         Run(NewerSaveTest);
         Run(SaveAllocTest);
+        Run(SaveAbortTest);
         Run(LyingPoseTest);
         Run(SkirtTest);
         Run(RoundsSaveTest);
@@ -1217,6 +1218,32 @@ public static partial class TestRunner
         int minShare = used.Min();
         Check("Zombies: vier Liegeposen je Figur, gestreut (B41-2)", variants > 0 && full == variants && minShare >= 60,
             $"{full}/{variants} Figuren mit umfallen/liegen 1–4{(miss != "" ? $", fehlt bei {miss}" : "")}; 400 Leichen: Posen {string.Join("/", used)}");
+    }
+
+    private static void SaveAbortTest()
+    {
+        // P3 Ober-QS zu LP-11 (Master v18 13b): Abbruch mitten im Schreiben. Ein halb geschriebener .tmp wird nie geladen,
+        // ein abgeschnittener Stand gilt als defekt, geladen wird der letzte gültige.
+        string root = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "ls_abbruch_" + System.Environment.ProcessId);
+        var store = new SaveSystem(root, "ABBRUCH");
+        var d = new SaveData { Profile = SaveSystem.DefaultProfile, Seed = "LORD-16", Health = 61 };
+        for (int i = 0; i < 300; i++) d.Zombies.Add(new ZombieRec { X = i, Z = i, Hp = 100, St = 1, Hid = -1, Tile = i });
+        string good = store.Write(d, false);
+        d.Health = 99;
+        string next = store.Write(d, false);
+        byte[] all = System.IO.File.ReadAllBytes(next);
+        // 1) Abbruch vor dem Umbenennen: nur ein halber .tmp liegt herum
+        System.IO.File.WriteAllBytes(next + ".tmp", all[..(all.Length / 2)]);
+        System.IO.File.Delete(next);
+        var r1 = store.LoadNewest();
+        bool tmpIgnored = r1.Data != null && r1.File == good && r1.Data.Health == 61 && r1.Defective.Count == 0;
+        // 2) abgeschnittene fertige Datei (Stromausfall, Datenträger): defekt, Rückfall auf den letzten gültigen
+        System.IO.File.WriteAllBytes(next, all[..(all.Length * 2 / 3)]);
+        var r2 = store.LoadNewest();
+        bool fallback = r2.Data != null && r2.File == good && r2.UsedFallback && System.IO.File.Exists(next + ".defekt");
+        try { System.IO.Directory.Delete(root, true); } catch { }
+        Check("Sicherung: Abbruch mitten im Schreiben lädt den letzten gültigen Stand", tmpIgnored && fallback,
+            $"halber .tmp übergangen {tmpIgnored}, abgeschnittener Stand defekt und Rückfall {fallback} ({string.Join("; ", r2.Defective)})");
     }
 
     private static void SaveAllocTest()
