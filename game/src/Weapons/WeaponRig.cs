@@ -445,6 +445,7 @@ public partial class WeaponRig : Node3D
         {
             // Lage über die Hand vorgeben: Griffrahmen (Y Stiel, Z Handfläche → Stiel), Waffe = Rahmen · Marker⁻¹
             var y = st.Normalized(); var z = (fl - y * fl.Dot(y)).Normalized();
+            if (LageDrehTest is float ld) z = z.Rotated(y, Mathf.DegToRad(ld));
             var frame = new Basis(y.Cross(z), y, z);
             var marker = (_weapon.GlobalBasis.Orthonormalized().Inverse() * _gripR.GlobalBasis.Orthonormalized()).Orthonormalized();
             hold = frame * marker.Inverse();
@@ -748,10 +749,14 @@ public partial class WeaponRig : Node3D
         _arms.Transform = _armsRest;
         var c = CurClip; float ph = SwingPhase;
         ClipGewicht = 0f;
-        if (c == null || ph < 0f || _model == null) return;
+        bool ruheClip = Def.RuheClip || RuheClipTest;
+        if (c == null || _model == null || (ph < 0f && !ruheClip)) return;
+        if (ph < 0f) ph = 0f;
         float t = ph * c.Dauer;
         float w = Math.Clamp(t / c.Ein, 0f, 1f) * Math.Clamp((c.Dauer - t) / c.Aus, 0f, 1f);
-        w = w * w * (3 - 2 * w); ClipGewicht = w;
+        w = w * w * (3 - 2 * w);
+        if (ruheClip) w = 1f;   // Ruhe = erstes Clipbild, Schwung ohne Überblendung zur IK-Lage
+        ClipGewicht = w;
         if (w <= 0f) return;
         // Ruhepose merken, Clippose setzen
         if (_clipRest.Length < c.Tracks.Length) _clipRest = new Quaternion[c.Tracks.Length];
@@ -879,6 +884,19 @@ public partial class WeaponRig : Node3D
     {
         var o = GripR.GlobalPosition; var y = GripR.GlobalBasis.Y.Normalized(); var c = cam.GlobalPosition;
         int verdeckt = 0; var sb = new System.Text.StringBuilder();
+        // Stiel endlich: Ausdehnung des Modells längs der Stielachse (Ecken der Netz-Quader), sonst verdeckt das gedachte Stielende hinter der Hand
+        float sMin = float.NegativeInfinity, sMax = float.PositiveInfinity;
+        if (_model != null)
+        {
+            sMin = float.PositiveInfinity; sMax = float.NegativeInfinity;
+            void Ecken(Node nd)
+            {
+                if (nd is MeshInstance3D mi) { var a = mi.GetAabb(); for (int k = 0; k < 8; k++) { float t = (mi.GlobalTransform * a.GetEndpoint(k) - o).Dot(y); sMin = MathF.Min(sMin, t); sMax = MathF.Max(sMax, t); } }
+                foreach (var ch in nd.GetChildren()) Ecken(ch);
+            }
+            Ecken(_model);
+            if (sMin > sMax) { sMin = float.NegativeInfinity; sMax = float.PositiveInfinity; }
+        }
         foreach (var n in new[] { "index_02_r", "middle_02_r", "ring_02_r", "pinky_02_r" })
         {
             int b = _sk.FindBone(n); if (b < 0) continue;
@@ -888,15 +906,23 @@ public partial class WeaponRig : Node3D
             if (den < 1e-5f) continue;
             float tRay = (bb * ee - dd) / den, sAx = (ee - bb * dd) / den;
             float abst = ((c + d * tRay) - (o + y * sAx)).Length();
-            // Finger (Gelenkmitte, Fingerdicke ~8 mm) liegt hinter der Stieloberfläche: der Stiel verdeckt ihn
+            // Finger (Gelenkmitte, Fingerdicke ~8 mm) liegt hinter der Stieloberfläche und seine Mitte im Umriss des Stiels:
+            // der Stiel verdeckt mehr als die Hälfte des Glieds (8.12.: enge Regie-Faust liegt seitlich am Stiel an, das zählt nicht)
+            // ovaler Griff (Machete 24 × 34 mm): Halbmesser des Umrisses quer zum Sehstrahl aus den Griffmaßen im Markerraum
+            if (Def.GriffQuer is Vector2 gq && abst > 1e-5f)
+            {
+                var u = ((c + d * tRay) - (o + y * sAx)) / abst; var bx = GripR.GlobalBasis.X.Normalized(); var bz = GripR.GlobalBasis.Z.Normalized();
+                float ux = u.Dot(bx), uz = u.Dot(bz); stielRadius = MathF.Sqrt(gq.X * gq.X * ux * ux + gq.Y * gq.Y * uz * uz) / MathF.Max(1e-4f, MathF.Sqrt(ux * ux + uz * uz));
+            }
             float stielVorn = abst < stielRadius ? tRay - MathF.Sqrt(stielRadius * stielRadius - abst * abst) : tRay;
-            bool hinter = abst < stielRadius + 0.008f && (p - c).Length() - 0.008f > stielVorn;
+            bool hinter = abst < stielRadius && (p - c).Length() - 0.008f > stielVorn && sAx > sMin - 0.004f && sAx < sMax + 0.004f;
             if (hinter) verdeckt++;
-            sb.Append($"{n.Substring(0, n.IndexOf('_'))} {(hinter ? "VERDECKT" : "frei")} ({abst * 1000f:0} mm); ");
+            sb.Append($"{n.Substring(0, n.IndexOf('_'))} {(hinter ? "VERDECKT" : "frei")} ({abst * 1000f:0} mm, {sAx * 1000f:0}); ");
         }
         var ka = _model != null ? FindNode(_model, "Klinge_A") : null; var kb = _model != null ? FindNode(_model, "Klinge_B") : null;
         Vector3? kl = null;
         if (ka != null && kb != null) { var m = (ka.GlobalPosition + kb.GlobalPosition) * 0.5f; var q = o + y * (m - o).Dot(y); kl = cam.GlobalBasis.Inverse() * (m - q).Normalized(); }
+        sb.Append($"Stiel {sMin * 1000f:0}..{sMax * 1000f:0} mm; ");
         return (verdeckt, sb.ToString(), kl);
     }
 
@@ -942,6 +968,9 @@ public partial class WeaponRig : Node3D
     }
 
     /// <summary>Prüfhilfe LS_FINGER_CLIP=1: Finger wie vorher aus dem Schwungclip.</summary>
+    /// <summary>Prüfhilfe LS_LAGE_DREH=grad: Ruhelage um die Stielachse drehen (Handrücken zur Kamera suchen).</summary>
+    private static readonly float? LageDrehTest = float.TryParse(OS.GetEnvironment("LS_LAGE_DREH"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var ldv) ? ldv : null;
+    private static readonly bool RuheClipTest = OS.GetEnvironment("LS_RUHE_CLIP") == "1";
     private static readonly bool FingerAusClip = OS.GetEnvironment("LS_FINGER_CLIP") == "1";
     private void HoldFingers(ArmRig.Side d)
     {

@@ -90,12 +90,15 @@ public static class WaffenTest
         var grip = ik.Solve(ik.R, grip0, 0f, "stiel");
         Transform3D G(int b) { var t = sk.GetBonePose(b); int p = sk.GetBoneParent(b); return p < 0 ? t : G(p) * t; }
         // Gelenkmitten von Mittel- und Endgliedern: 1,8–4,5 cm von der Stielachse (Stiel 3 cm, Fingerdicke 1,6–2,4 cm; Hautkontakt misst die Animations-Regie)
+        // 8.12.: gemessen an der festen Stielmitte der Regie (griff_mitte, hand_r-Raum) und der Stielachse aus griffe.json, nicht am alten Griffpunkt
+        var H = G(sk.FindBone("hand_r")); var gm = WeaponDefs.Get("rohr").GriffMitte ?? Vector3.Zero;
+        var mitte = H * gm; var achse = (H.Basis * new Vector3(0.6919f, 0.191f, 0.69628f)).Normalized();
         float lo = 1f, hi = 0f;
         foreach (var f in new[] { "index", "middle", "ring", "pinky" })
             foreach (var j in new[] { "02", "03" })
             {
-                var p = G(sk.FindBone($"{f}_{j}_r")).Origin - grip.Origin;
-                var y = grip.Basis.Y.Normalized(); float r = (p - y * p.Dot(y)).Length();
+                var p = G(sk.FindBone($"{f}_{j}_r")).Origin - mitte;
+                var y = achse; float r = (p - y * p.Dot(y)).Length();
                 lo = Mathf.Min(lo, r); hi = Mathf.Max(hi, r);
             }
         root.Free();
@@ -410,13 +413,14 @@ public static class WaffenTest
             foreach (var w in new[] { "rohr", "keule", "machete", "axt", "vorschlaghammer", "spitzhacke" })
             {
                 id = w; rig.DebugPhase = null; for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
+                var (vRuhe, tRuhe, _) = rig.SichtWerte(cam);
                 rig.DebugPhase = WeaponDefs.Get(w).Treffer; for (int i = 0; i < 30; i++) rig._Process(1f / 60f);
                 var (verdeckt, text, kl) = rig.SichtWerte(cam);
                 bool zweihand = WeaponDefs.Get(w).Haende >= 2;
                 // Beidhänder: Regie-Clip (Bild-QS frei 15:45), höchstens ein Mittelglied knapp hinter dem Stiel
                 bool okW = verdeckt <= (zweihand ? 1 : 0) && (!zweihand || kl is Vector3 k && k.Z < -0.3f && k.Y < 0f);
                 ok &= okW;
-                sb.Append($"{w}: Mittelglieder {text}" + (zweihand ? $"Schneide {kl?.X:0.00},{kl?.Y:0.00},{kl?.Z:0.00}; " : ""));
+                sb.Append($"{w}: Ruhe {tRuhe}| Treffer {text}" + (zweihand ? $"Schneide {kl?.X:0.00},{kl?.Y:0.00},{kl?.Z:0.00}; " : ""));
             }
             return (ok, sb.ToString() + "(Schneide im Kameraraum, z > 0 zum Auge)");
         }
@@ -426,6 +430,7 @@ public static class WaffenTest
     /// <summary>Prüfhilfe LS_GRIFF_SUCHE=waffe: Unterarmdrehung und Kippen absuchen, verdeckte Mittelglieder und Stielrichtung ausgeben.</summary>
     private static void GriffSuche(string id)
     {
+        if (id.StartsWith("ruhe:")) { RuheSuche(id.Substring(5)); return; }
         var tree = Engine.GetMainLoop() as SceneTree; Node host = tree.CurrentScene ?? tree.Root.GetChild(tree.Root.GetChildCount() - 1);
         var cam = new Camera3D { Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
         var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
@@ -445,6 +450,30 @@ public static class WaffenTest
                     GD.Print($"SUCHE {id} dreh {dreh} achse {ax.X:0.0},{ax.Y:0.0},{ax.Z:0.0} grad {g} verdeckt {v} stiel {st.X:0.00},{st.Y:0.00},{st.Z:0.00} griff {gp.X:0.00},{gp.Y:0.00},{gp.Z:0.00}");
                 }
         WeaponRig.SucheDreh = null; WeaponRig.SucheKipp = null; cam.Free();
+    }
+
+    /// <summary>Prüfhilfe LS_GRIFF_SUCHE=ruhe:waffe: Haltedrehung in Ruhe absuchen (Bild-QS 8.12. 17:00: Stiel liegt in Ruhe über den Fingern).</summary>
+    private static void RuheSuche(string id)
+    {
+        var tree = Engine.GetMainLoop() as SceneTree; Node host = tree.CurrentScene ?? tree.Root.GetChild(tree.Root.GetChildCount() - 1);
+        var cam = new Camera3D { Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
+        var d = WeaponDefs.Get(id); var s0 = d.GriffStiel ?? Vector3.Up; var f0 = d.GriffFlaeche ?? Vector3.Left;
+        for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
+        var (v0, t0, _) = rig.SichtWerte(cam); GD.Print($"RUHE {id} basis verdeckt {v0} {t0}");
+        foreach (var dx in new[] { -30f, -15f, 0f, 15f, 30f })
+            foreach (var dy in new[] { -45f, -30f, -15f, 0f, 15f, 30f, 45f })
+                foreach (var dz in new[] { -30f, -15f, 0f, 15f, 30f })
+                {
+                    var R = Basis.FromEuler(new Vector3(Mathf.DegToRad(dx), Mathf.DegToRad(dy), Mathf.DegToRad(dz)));
+                    rig.DebugLageStiel = R * s0; rig.DebugLageFlaeche = R * f0;
+                    for (int i = 0; i < 40; i++) rig._Process(1f / 60f);
+                    var (v, t, _) = rig.SichtWerte(cam);
+                    var st = cam.GlobalBasis.Inverse() * rig.GripR.GlobalBasis.Y.Normalized();
+                    var sl = R * s0; var fl = R * f0;
+                    GD.Print($"RUHE {id} dreh {dx},{dy},{dz} verdeckt {v} lage {sl.X:0.00},{sl.Y:0.00},{sl.Z:0.00} / {fl.X:0.00},{fl.Y:0.00},{fl.Z:0.00} stiel {st.X:0.00},{st.Y:0.00},{st.Z:0.00} {t}");
+                }
+        rig.DebugLageStiel = null; rig.DebugLageFlaeche = null; cam.Free();
     }
 
     /// <summary>Beta P1 8.12.: Fernkampf machte keinen Schaden (nur Trefferreaktion). Prüft Sim.Damage mit Makarov-Schaden auf 5 m
