@@ -102,6 +102,7 @@ public static class Grossbau
                     if (offen && o is not Op.Durchgang) d.Doors.Add((x, z, s));
                 }
                 else if (c.Luft.Contains((x, z, s))) v = GrossbauDaten.KeinBoden;
+                else if (s == 0 && c.Bau.Bodenloch.Contains(LokalVon(c, x, z))) v = GrossbauDaten.KeinBoden;
                 d.Walk[Ix(x, z, s)] = v;
             }
         void Set(int x, int z, int s, byte v, bool ueberWand)
@@ -133,6 +134,12 @@ public static class Grossbau
             var q = c.L.Zelle(i, j);
             for (int s = s0; s <= s1; s++) Set(q.x, q.z, s, GrossbauDaten.Treppe, true);
         }
+    }
+
+    private static (int i, int j) LokalVon(Ctx c, int x, int z)
+    {
+        foreach (var k in c.Bau.Bodenloch) if (c.L.Zelle(k.i, k.j) == (x, z)) return k;
+        return (-999, -999);
     }
 
     private static RoomKind Kind(string art) => art switch
@@ -167,6 +174,14 @@ public static class Grossbau
         b.Gross = Daten(b, Militaer.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x31A)));
     }
     internal static void MilitaryBaseOpenings(Building b, Rng r) => Militaer.Oeffnungen(b);
+    private static Bunker BunkerVon(WorldGen w, Building b) => w != null && b.Bunker >= 0 && b.Bunker < w.Bunkers.Count ? w.Bunkers[b.Bunker] : null;
+    internal static void BunkerTop(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Bunkeroberbau.Entwurf(b, p, EntwurfRng(b, 0xB0B), BunkerVon(w, b)), r);
+    internal static void BunkerTopPlan(WorldGen w, Settlement s, Building b, Rng r)
+    {
+        b.Height = PoiBlocks.StoreyCells * Bunkeroberbau.Grundform(b).geschosse;
+        b.Gross = Daten(b, Bunkeroberbau.Entwurf(b, NewPlan(b), EntwurfRng(b, 0xB0B), BunkerVon(w, b)));
+    }
+    internal static void BunkerTopOpenings(Building b, Rng r) => Bunkeroberbau.Oeffnungen(b);
 
     /// <summary>Prüfdaten des letzten Entwurfs (Test, Vorschau): Grundfläche, Außen-/Innenwände je Geschoss, Öffnungen, Treppenpodeste, Räume.</summary>
     public sealed class Info
@@ -190,6 +205,7 @@ public static class Grossbau
         var sizes = kind switch
         {
             BuildingKind.Police => new[] { new Vector2(24, 22), new Vector2(29, 15), new Vector2(26, 22), new Vector2(22, 14), new Vector2(30, 24), new Vector2(16, 13), new Vector2(20, 16) },
+            BuildingKind.BunkerTop => new[] { new Vector2(10, 10), new Vector2(14, 12), new Vector2(12, 9), new Vector2(16, 14), new Vector2(9, 8) },
             BuildingKind.MilitaryBase => new[] { new Vector2(54, 44), new Vector2(64, 50), new Vector2(50, 40), new Vector2(70, 56), new Vector2(58, 46) },
             BuildingKind.Prison => new[] { new Vector2(40, 36), new Vector2(48, 40), new Vector2(56, 44), new Vector2(36, 34), new Vector2(60, 50) },
             BuildingKind.Hospital => new[] { new Vector2(32, 24), new Vector2(40, 22), new Vector2(45, 30), new Vector2(30, 18), new Vector2(36, 28) },
@@ -271,6 +287,8 @@ public static class Grossbau
         public readonly HashSet<(int i, int j)> MauerTor = new();
         /// <summary>Zombie-Art des Gebäudes (Roadmap R28, Building.ZombieArt), Räume können abweichen (Schlaefer).</summary>
         public string ZombieArt = "";
+        /// <summary>Bodenlöcher im Erdgeschoss (lokale Zellen): Bunkerschacht unter dem Oberbau, kein Fundament, kein Boden.</summary>
+        public readonly HashSet<(int i, int j)> Bodenloch = new();
         /// <summary>Luftraum (Turnhalle, Halle mit doppelter Höhe): Zellen i0..i1, j0..j1 im Geschoss s haben keinen Boden (keine Decke darunter).</summary>
         public readonly List<(int i0, int j0, int i1, int j1, int s)> Luftraum = new();
         /// <summary>Bauform (Variante) für Vorschau/Test und Beutetabelle des Endraums (Kapitel 09).</summary>
@@ -426,8 +444,10 @@ public static class Grossbau
     private static void Fundament(Ctx c)
     {
         var p = c.P;
+        var loch = c.Bau.Bodenloch.Select(k => c.L.Zelle(k.i, k.j)).ToHashSet();
         foreach (var (x, z) in c.Fp[0].OrderBy(k => k))
         {
+            if (loch.Contains((x, z)) && !c.Aussen[0].Contains((x, z))) { c.Frei.Add((x, z, 0)); continue; }   // Bunkerschacht
             int bottom = Math.Clamp((int)MathF.Floor(Gelaende(c, x, z)) - 1, p.Yg - 7, p.Yg - 1);
             bool inside = !c.Aussen[0].Contains((x, z));
             for (int y = bottom; y <= p.Yg - 1; y++) Put(p, x, y, z, BShape.Block, inside && y == p.Yg - 1 ? c.Bau.Boden : c.Bau.Fund, 0, PoiBlocks.Part.Fundament);

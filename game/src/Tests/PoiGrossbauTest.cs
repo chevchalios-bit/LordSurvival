@@ -12,7 +12,7 @@ public static partial class TestRunner
 {
     private static void PoiGrossbauTest()
     {
-        const string name = "Großbauten aus Blöcken (Polizeiwache, Feuerwache, Schule, Krankenhaus, Gefängnis, Militär, 3 Zustände, Bauformen, begehbar, Statik)";
+        const string name = "Großbauten aus Blöcken (Polizeiwache, Feuerwache, Schule, Krankenhaus, Gefängnis, Militär, Bunker-Oberbau, 3 Zustände, Bauformen, begehbar, Statik)";
         var keys = new[] { "wv_x_4", "wv_t_4", "wv_em_4", "q_r8_r8_m2", "lk_1_6", "lt_hm", "lt_s", "gi_8_m", "sf_k_m", "gl_5_8_m", "trf_2_4", "trf_2_0", "ru_s_1", "ru_b_1" };
         var missing = keys.Where(k => Blocks.Find(k) < 0).ToList();
         if (missing.Count > 0) { Check(name, false, "Katalogformen fehlen: " + string.Join(", ", missing)); return; }
@@ -23,7 +23,7 @@ public static partial class TestRunner
         PoiBlocks.PreviewPlinth = 0.3f;
         try
         {
-            foreach (var kind in new[] { BuildingKind.Police, BuildingKind.FireStation, BuildingKind.School, BuildingKind.Hospital, BuildingKind.Prison, BuildingKind.MilitaryBase })
+            foreach (var kind in new[] { BuildingKind.Police, BuildingKind.FireStation, BuildingKind.School, BuildingKind.Hospital, BuildingKind.Prison, BuildingKind.MilitaryBase, BuildingKind.BunkerTop })
                 for (int nr = 0; nr < 12; nr++)
                     foreach (var st in new[] { PoiState.Intakt, PoiState.Zerstoert, PoiState.Ruine })
                     {
@@ -42,7 +42,8 @@ public static partial class TestRunner
                             fs.Add(info.Form);
                             storeys = Math.Max(storeys, info.Geschosse);
                             if (p.Dropped > 0 || p.Removed > 0) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}({d.c.x - p.X0},{d.c.y - p.Yg},{d.c.z - p.Z0})"))}, Seite {b.DoorSide}, {p.X1 - p.X0}×{p.Z1 - p.Z0}), {p.Removed} entfernt");
-                            if (info.Geschosse < 2) problems.Add($"{id}: nur {info.Geschosse} Geschoss");
+                            bool klein = kind == BuildingKind.BunkerTop;   // Bunker-Oberbau: auch eingeschossig, nur Leiter
+                            if (info.Geschosse < (klein ? 1 : 2)) problems.Add($"{id}: nur {info.Geschosse} Geschoss");
                             // kein Quader: Grundfläche kleiner als ihr Hüllrechteck oder Geschosse unterschiedlich groß
                             var f0 = info.Fp[0];
                             int bx = f0.Max(k => k.x) - f0.Min(k => k.x) + 1, bz = f0.Max(k => k.z) - f0.Min(k => k.z) + 1;
@@ -101,7 +102,7 @@ public static partial class TestRunner
                             int nRooms = info.Raeume.Count(q => q.raum.Art is not ("Treppe" or "Turm"));
                             if (gd == null || gd.Rooms.Count != nRooms || gd.StoreyY.Length != info.Geschosse) problems.Add($"{id}: Großbau-Daten fehlen oder weichen ab ({gd?.Rooms.Count} von {nRooms} Räumen)");
                             else if (Math.Abs(gd.StoreyY[0] - p.Yg) > 0.01f) problems.Add($"{id}: StoreyY[0] {gd.StoreyY[0]} ≠ Fußboden {p.Yg}");
-                            else if (gd.Links.Count(l => !l.Ladder) < 1) problems.Add($"{id}: keine Treppe in den Daten");
+                            else if (!klein && gd.Links.Count(l => !l.Ladder) < 1) problems.Add($"{id}: keine Treppe in den Daten");
                             else if (gd.Walk == null || gd.Walk.Length != info.Geschosse * gd.W * gd.D) problems.Add($"{id}: Laufraster fehlt");
                             else
                             {
@@ -113,7 +114,7 @@ public static partial class TestRunner
                                 {
                                     int n1 = 0, n3 = 0;
                                     for (int q = 0; q < gd.W * gd.D; q++) { var v = gd.Walk[s * gd.W * gd.D + q]; if (v == GrossbauDaten.Boden) n1++; if (v == GrossbauDaten.Treppe) n3++; }
-                                    if (n1 == 0 || n3 == 0) problems.Add($"{id}: Laufraster G{s}: {n1} Boden, {n3} Treppe");
+                                    if (n1 == 0 || (n3 == 0 && !(klein && info.Geschosse == 1))) problems.Add($"{id}: Laufraster G{s}: {n1} Boden, {n3} Treppe");
                                     int falsch = info.Aussen[s].Count(k => !info.Ops.ContainsKey((k.x, k.z, s)) && At(k.x, k.z, s) != GrossbauDaten.Fest);
                                     if (falsch > 0) problems.Add($"{id}: Laufraster G{s}: {falsch} Außenwandzellen nicht fest");
                                 }
