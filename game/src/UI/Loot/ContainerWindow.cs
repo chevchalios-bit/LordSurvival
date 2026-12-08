@@ -38,7 +38,12 @@ public partial class ContainerWindow : UiWindow
 {
     private const float Cell = 80;
     private readonly IUiHost _host;
-    private readonly ContainerData _c;
+    private ContainerData _c;
+    // LP (Leistungsprüfer 8.12. P1): Fenster wird einmal gebaut und für jede Kiste neu gebunden (Rebind), statt je Öffnen ~200+ Knoten anzulegen
+    private Label _headTop, _headBox;
+    private Button _ren, _up;
+    private ScrollContainer _scroll;
+    private bool _readyDone;
     private readonly GridContainer _grid = new() { Columns = 6 };
     private readonly List<Slot> _slots = new();
     private List<InvEntry> _entries = new();
@@ -74,10 +79,39 @@ public partial class ContainerWindow : UiWindow
     public override void _Ready()
     {
         base._Ready();
+        _readyDone = true;
+        Fill();
+    }
+
+    protected override void OnReopen() { if (_readyDone) Fill(); }   // wiederverwendet: beim Einblenden nur füllen
+
+    private void Fill()
+    {
+        _sel = null; _inv.Current = null;
         RefreshAll();
         _sel = _entries.FirstOrDefault();
         ShowSelection();
         (_slots.FirstOrDefault() as Control)?.CallDeferred(Control.MethodName.GrabFocus);
+    }
+
+    /// <summary>Fenster für eine andere Kiste wiederverwenden (vor dem Einhängen aufrufen). Baut keine Knoten neu, nur Texte und Zustände.</summary>
+    public void Rebind(ContainerData c)
+    {
+        _c = c;
+        SetTitle(c.Title);
+        _headTop.Text = (c.Own ? "Lagerkiste" : "Inhalt").ToUpperInvariant();
+        _headBox.Text = (c.Own ? "Lagerkiste" : "Kiste").ToUpperInvariant();
+        ApplyButtons();
+        int rows = Math.Clamp((c.Slots + 5) / 6, 2, 6);
+        _scroll.CustomMinimumSize = new Vector2(6 * Cell + 5 * 4 + 12, rows * Cell + (rows - 1) * 4);
+    }
+
+    private void ApplyButtons()
+    {
+        _ren.Disabled = _c.Rename == null;
+        _ren.TooltipText = _c.Rename == null ? "Nur eigene Lagerkisten" : "Namen ändern";
+        _up.Disabled = _c.PickUp == null;
+        _up.TooltipText = _c.PickUp == null ? "Nur leere eigene Lagerkisten" : "Lagerkiste als Bausatz einstecken";
     }
 
     private Control BuildBox()
@@ -95,7 +129,7 @@ public partial class ContainerWindow : UiWindow
         p.AddChild(v);
 
         var top = new HBoxContainer();
-        var t = UiStyle.Head(_c.Own ? "Lagerkiste" : "Inhalt", 20); t.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        var t = UiStyle.Head(_c.Own ? "Lagerkiste" : "Inhalt", 20); t.SizeFlagsHorizontal = SizeFlags.ExpandFill; _headTop = t;
         top.AddChild(t);
         _count = UiStyle.Text("", 14, UiStyle.Faint); _count.VerticalAlignment = VerticalAlignment.Center;
         top.AddChild(_count);
@@ -115,11 +149,12 @@ public partial class ContainerWindow : UiWindow
 
         _grid.AddThemeConstantOverride("h_separation", 4); _grid.AddThemeConstantOverride("v_separation", 4);
         int rows = Math.Clamp((c.Slots + 5) / 6, 2, 6);
-        var sc = new ScrollContainer { CustomMinimumSize = new Vector2(6 * Cell + 5 * 4 + 12, rows * Cell + (rows - 1) * 4), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
+        var sc = _scroll = new ScrollContainer { CustomMinimumSize = new Vector2(6 * Cell + 5 * 4 + 12, rows * Cell + (rows - 1) * 4), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled };
         sc.AddChild(_grid);
         v.AddChild(sc);
 
-        v.AddChild(UiStyle.Head(_c.Own ? "Lagerkiste" : "Kiste", 14, UiStyle.Dim));
+        var hb = UiStyle.Head(_c.Own ? "Lagerkiste" : "Kiste", 14, UiStyle.Dim); _headBox = hb;
+        v.AddChild(hb);
         _facts = new VBoxContainer();
         _facts.AddThemeConstantOverride("separation", 0);
         v.AddChild(_facts);
@@ -127,16 +162,13 @@ public partial class ContainerWindow : UiWindow
         v.AddChild(new Control { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
         var foot = new HBoxContainer();
         foot.AddThemeConstantOverride("separation", 5);
-        var ren = KeyBtn("Umbenennen", "N", false, 150, 36);
-        ren.Disabled = _c.Rename == null;
-        ren.TooltipText = _c.Rename == null ? "Nur eigene Lagerkisten" : "Namen ändern";
+        var ren = _ren = KeyBtn("Umbenennen", "N", false, 150, 36);
         ren.Pressed += AskRename;
         var lockb = KeyBtn("Abschließen", "L", false, 150, 36);
         lockb.Disabled = true;
         lockb.TooltipText = "Schlösser kommen mit dem Koop-Spiel (Kapitel 09)";
-        var up = KeyBtn("Aufheben", "Z", false, 130, 36);
-        up.Disabled = _c.PickUp == null;
-        up.TooltipText = _c.PickUp == null ? "Nur leere eigene Lagerkisten" : "Lagerkiste als Bausatz einstecken";
+        var up = _up = KeyBtn("Aufheben", "Z", false, 130, 36);
+        ApplyButtons();
         up.Pressed += () => { if (_c.Box.Items.Count > 0) { _host.Message("Erst leeren."); return; } _c.PickUp?.Invoke(); Close(); };
         foot.AddChild(ren); foot.AddChild(lockb); foot.AddChild(up);
         v.AddChild(foot);

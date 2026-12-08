@@ -41,7 +41,18 @@ public abstract partial class UiWindow : Control
     protected virtual (string key, string art) OpenSound => ("fenster_auf", null);
     protected virtual (string key, string art) CloseSound => ("fenster_zu", null);
     public override void _EnterTree() { var (k, a) = OpenSound; if (k != null) UiSound.Play(k, a); }
-    public override void _ExitTree() { var (k, a) = CloseSound; if (k != null) UiSound.Play(k, a); }
+    public override void _ExitTree() { if (!_hiddenKeep) { var (k, a) = CloseSound; if (k != null) UiSound.Play(k, a); } }
+
+    // Wiederverwendbare Fenster (Leistungsprüfer 8.12. P1): bleiben im Baum und werden nur aus- und eingeblendet,
+    // damit beim Öffnen weder Knoten angelegt noch 200+ Knoten neu in den Baum gehängt werden.
+    private bool _hiddenKeep;
+    /// <summary>Ausblenden statt Freigeben.</summary>
+    public void HideKeep() { if (_hiddenKeep) return; _hiddenKeep = true; Visible = false; var (k, a) = CloseSound; if (k != null) UiSound.Play(k, a); }
+    /// <summary>Wieder einblenden und neu füllen.</summary>
+    public void Reopen() { _hiddenKeep = false; Visible = true; var (k, a) = OpenSound; if (k != null) UiSound.Play(k, a); OnReopen(); }
+    protected virtual void OnReopen() { }
+    /// <summary>Vorab unsichtbar einhängen (Weltstart), damit auch das erste Öffnen nur einblendet. Ohne Klang.</summary>
+    public void AttachHidden(Node parent) { _hiddenKeep = true; Visible = false; parent.AddChild(this); }
 
     private void Fit()
     {
@@ -171,6 +182,7 @@ public abstract partial class UiWindow : Control
 
     public override void _Input(InputEvent e)
     {
+        if (_hiddenKeep) return;
         if (e is InputEventKey k && k.Pressed && !k.Echo)
         {
             bool typing = GetViewport().GuiGetFocusOwner() is LineEdit;

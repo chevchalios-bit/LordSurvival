@@ -291,6 +291,34 @@ public partial class Main : Node3D
         SmokeLine($"RAUCHTEST M2 nach Laden: Zustände {_smokeStatesLoaded} (gespeichert {_smokeStates}, 30 Takte später {_iw.All.Count(i => i.State != 0)}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
         SmokeLine($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done}), Fortschritt {_quests.Progress:0} s");
         SmokeLine($"RAUCHTEST M5 Blutmond nach Laden: Nacht {_bm.ActiveDay} (vorher {_smokeBlood.day}), Blutmondgegner {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0)} (vorher {_smokeBlood.n}), kein Neustart {_bm.Wave >= 1 && _bm.ActiveDay == _smokeBlood.day}");
+            if (_containers.Count >= 2)
+            {
+                // Leistungsprüfer 8.12. P1: Kistenfenster öffnen ohne Neuaufbau (Ziel < 200 neue Knoten, < 1 ms Hauptfaden am PC)
+                var res2 = new List<string>();
+                { long b0 = NodesTotal(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); res2.Add($"Grundrauschen 1 Bild +{NodesTotal() - b0} Knoten"); }
+                for (int k = 0; k < 3; k++)
+                {
+                    int ci = k % 2;
+                    long n0 = NodesTotal();
+                    var sw = Stopwatch.StartNew();
+                    OpenContainerWindow(ci);
+                    double ms = sw.Elapsed.TotalMilliseconds;
+                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    long dn = NodesTotal() - n0;
+                    CloseDialog();
+                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    res2.Add($"{(k == 0 ? "erstes" : "wieder")} {ms:0.00} ms +{dn} Knoten (Fenster {CountNodes(_boxWin)})");
+                    if (dn >= 200) res2.Add("FEHLER zu viele Knoten");
+                }
+                SmokeLine("RAUCHTEST Kistenfenster: " + string.Join(", ", res2));
+                // Zum Vergleich (noch ohne Wiederverwendung): Rucksack/Herstellen-Fenster
+                long m0 = NodesTotal();
+                var sw2 = Stopwatch.StartNew(); OpenCraftWindow(-1); double cms = sw2.Elapsed.TotalMilliseconds;
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                long cdn = NodesTotal() - m0;
+                CloseDialog(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                GD.Print($"RAUCHTEST Info Rucksackfenster (noch Neuaufbau): {cms:0.00} ms +{cdn} Knoten");
+            }
             {
                 // Code-QS 8.12. P2-1/P2-2: Tod wird sofort gesichert (leerer Rucksack, Rucksack in der Welt, Figur tot); Wiedereinstieg mit Schutzzeit
                 _player.Inv.Add("verband", 1); int bp0 = _backpacks.Count;
@@ -1906,6 +1934,7 @@ public partial class Main : Node3D
 
         _realPlay = load?.Data?.RealPlaySeconds ?? 0;
         _sinceSave = 0;
+        PrebuildWindows();
         _playing = true; _busy = false;
         SetStatus(null);
         PrepareMap();

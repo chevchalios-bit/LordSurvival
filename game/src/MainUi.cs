@@ -70,7 +70,8 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     {
         if (_dialogOpen) CloseDialog();
         _window = c;
-        _uiLayer.AddChild(c);
+        if (c.GetParent() == _uiLayer && c is UI.Kit.UiWindow kw) { _uiLayer.MoveChild(c, -1); kw.Reopen(); }   // wiederverwendetes Fenster
+        else _uiLayer.AddChild(c);
         if (_hud.View != null) _hud.View.Visible = false;   // QS-A28: keine Meldungen durch das Fenster
         _dialogOpen = true;
         _player.Frozen = true;
@@ -79,7 +80,8 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
 
     private void CloseWindow()
     {
-        _window?.QueueFree();
+        if (_window != null && _window == _boxWin) _boxWin.HideKeep();   // wiederverwendbar: ausblenden, nicht freigeben
+        else _window?.QueueFree();
         _window = null;
         if (_hud.View != null) _hud.View.Visible = true;
     }
@@ -103,7 +105,21 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
             c = _boxes.LootData(info, _w, null, LootStageAt(info.Pos, info.PlaceTier));
             if (fresh) { _player.Noise(5f, 0.5f); if (c.Box.Items.Count == 0) _hud.Message("Nichts Brauchbares.", _now, 3); }
         }
-        OpenWindow(new UI.Loot.ContainerWindow(this, c));
+        // Leistungsprüfer 8.12. P1: ein Kistenfenster für alle Kisten, nur neu gebunden (kein Neuaufbau beim Öffnen)
+        if (_boxWin == null) _boxWin = new UI.Loot.ContainerWindow(this, c); else _boxWin.Rebind(c);
+        OpenWindow(_boxWin);
+    }
+
+    private UI.Loot.ContainerWindow _boxWin;
+    /// <summary>Alle Knoten: im Baum plus verwaiste (ein Fenster, das nur ein- oder ausgehängt wird, zählt nicht als neu).</summary>
+    private static long NodesTotal() => (long)(ulong)Performance.GetMonitor(Performance.Monitor.ObjectNodeCount) + (long)(ulong)Performance.GetMonitor(Performance.Monitor.ObjectOrphanNodeCount);
+    private static int CountNodes(Node n) { if (n == null) return 0; int c = 1; foreach (var ch in n.GetChildren()) c += CountNodes(ch); return c; }
+    /// <summary>Kistenfenster vorab bauen (beim Weltstart), damit auch das erste Öffnen nichts anlegt.</summary>
+    private void PrebuildWindows()
+    {
+        if (_boxWin != null) return;
+        _boxWin = new UI.Loot.ContainerWindow(this, new UI.Loot.ContainerData());
+        _boxWin.AttachHidden(_uiLayer);
     }
 
     private void OpenMap()
