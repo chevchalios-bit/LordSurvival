@@ -72,8 +72,8 @@ internal static class Musterhaus
         var doors = b.Openings.Where(o => o.Door).Select(o => ((int)MathF.Floor(o.Pos.X), (int)MathF.Floor(o.Pos.Y))).ToHashSet();
         var winG = b.Openings.Where(o => !o.Door).Select(o => ((int)MathF.Floor(o.Pos.X), (int)MathF.Floor(o.Pos.Y))).ToHashSet();
         var winU = UpperWindows.Select(t => L(t.x, t.z)).ToHashSet();
-        OuterWalls(p, Y, BMat.Holz, doors, winG);
-        OuterWalls(p, Up, BMat.Holz, new HashSet<(int, int)>(), winU);
+        OuterWalls(p, Y, BMat.HolzGestrichen, doors, winG);   // gestrichene Stülpschalung (TA 90bd3466, ref_02/ref_06)
+        OuterWalls(p, Up, BMat.HolzGestrichen, new HashSet<(int, int)>(), winU);
         Trim(p, doors);
 
         // Geschossdecke (Holzbalkendecke), Treppenloch über dem Treppenlauf
@@ -107,7 +107,7 @@ internal static class Musterhaus
 
         // Satteldach, First längs (z), Giebel zur Straße und nach hinten; Dachboden mit Giebelfenster vorn
         var keep = (p.X0, p.Z0, p.X1, p.Z1);
-        var mats = (BMat.Holz, BMat.Holz, BMat.Putz, BMat.Holz, BMat.Holz, PlinthMat, BMat.Holz);
+        var mats = (BMat.HolzGestrichen, BMat.HolzGestrichen, BMat.Putz, BMat.Holz, BMat.Schindel, PlinthMat, BMat.Holz);   // Dach Bitumenschindeln
         GableRoof(p, Roof, mats, false);
         var gw = L(4, D);
         if (p.Cells.TryGetValue((gw.Item1, Roof + 1, gw.Item2), out var gc) && gc.Part == Part.Giebel)
@@ -433,7 +433,7 @@ internal static class Musterhaus
                 if (post) { Put(p, x, p.Yg, z, BShape.Saeule, BMat.Holz, 0, Part.Stuetze); Put(p, x, p.Yg + 1, z, BShape.Saeule, BMat.Holz, 0, Part.Stuetze); }
                 else if (k == P && u != du) Put(p, x, p.Yg, z, Railing, BMat.Holz, f.WallRot(true), Part.Gelaender);
                 else if (k < P && (u == 0 || u == f.Wu)) Put(p, x, p.Yg, z, Railing, BMat.Holz, f.WallRot(false), Part.Gelaender);
-                Put(p, x, p.Yg + 2, z, k == 1 ? Plate(6, 8) : Plate(4, 6), BMat.Holz, rise, Part.Vordach);
+                Put(p, x, p.Yg + 2, z, k == 1 ? Plate(6, 8) : Plate(4, 6), BMat.Schindel, rise, Part.Vordach);
                 if (post) p.Extra.Add(((x, p.Yg + 2, z), new Cell(PostTop, BMat.Holz, PostTopRot, Part.Stuetze)));
             }
         return P;
