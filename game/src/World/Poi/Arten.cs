@@ -20,5 +20,9 @@ public static partial class PoiBlocks
         PlanKinds[BuildingKind.Police] = Grossbau.PolicePlan;
         KindOpenings[BuildingKind.Police] = Grossbau.PoliceOpenings;
         Variants[BuildingKind.Police] = b => Polizeiwache.FormName[Polizeiwache.Grundform(b).form];
+        Kinds[BuildingKind.FireStation] = Grossbau.FireStation;
+        PlanKinds[BuildingKind.FireStation] = Grossbau.FireStationPlan;
+        KindOpenings[BuildingKind.FireStation] = Grossbau.FireStationOpenings;
+        Variants[BuildingKind.FireStation] = b => Feuerwache.FormName[Feuerwache.Grundform(b).form];
     }
 }

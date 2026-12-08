@@ -21,6 +21,9 @@ public static class Grossbau
     internal static void Police(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Polizeiwache.Entwurf(b, p, r), r);
     internal static void PolicePlan(WorldGen w, Settlement s, Building b, Rng r) => b.Height = PoiBlocks.StoreyCells * Polizeiwache.Grundform(b).geschosse;
     internal static void PoliceOpenings(Building b, Rng r) => Polizeiwache.Oeffnungen(b);
+    internal static void FireStation(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Feuerwache.Entwurf(b, p, r), r);
+    internal static void FireStationPlan(WorldGen w, Settlement s, Building b, Rng r) => b.Height = PoiBlocks.StoreyCells * Feuerwache.Hoehe;
+    internal static void FireStationOpenings(Building b, Rng r) => Feuerwache.Oeffnungen(b);
 
     /// <summary>Prüfdaten des letzten Entwurfs (Test, Vorschau): Grundfläche, Außen-/Innenwände je Geschoss, Öffnungen, Treppenpodeste, Räume.</summary>
     public sealed class Info
@@ -32,6 +35,8 @@ public static class Grossbau
         public List<((int x, int z, int s) unten, (int x, int z, int s) oben)> Laeufe = new();
         public List<(Rect2 rect, int s, Raum raum)> Raeume;
         public HashSet<(int x, int z, int s)> Frei;
+        /// <summary>Bauform (Variante) und Beutetabelle des Endraums.</summary>
+        public int Form; public string EndTabelle;
     }
     [ThreadStatic] public static Info Letzte;
 
@@ -42,6 +47,7 @@ public static class Grossbau
         var sizes = kind switch
         {
             BuildingKind.Police => new[] { new Vector2(24, 22), new Vector2(29, 15), new Vector2(26, 22), new Vector2(22, 14), new Vector2(30, 24), new Vector2(16, 13), new Vector2(20, 16) },
+            BuildingKind.FireStation => new[] { new Vector2(16, 14), new Vector2(20, 18), new Vector2(18, 16), new Vector2(20, 14), new Vector2(17, 17) },
             _ => new[] { new Vector2(20, 16) },
         };
         var size = sizes[nr % sizes.Length];
@@ -107,6 +113,10 @@ public static class Grossbau
         /// <summary>Fensterraster je Geschoss (jede n-te Zelle), Versatz.</summary>
         public int FensterJe = 2, FensterVersatz = 1;
         public int Geschosse => Fluegel.Count == 0 ? 1 : Fluegel.Max(f => f.s1);
+        /// <summary>Leiterschacht im Gebäude: Holzleiter durch die Decken der Geschosse s0 bis s1 − 1 (Turm, Hochbehälter), oberstes Geschoss über Dachluken.</summary>
+        public readonly List<(int i, int j, int s0, int s1)> Schaechte = new();
+        /// <summary>Bauform (Variante) für Vorschau/Test und Beutetabelle des Endraums (Kapitel 09).</summary>
+        public int Form; public string EndTabelle = "waffenschrank";
 
         public void Fluegelrect(int i0, int j0, int i1, int j1, int s0, int s1) => Fluegel.Add((Math.Min(i0, i1), Math.Min(j0, j1), Math.Max(i0, i1), Math.Max(j0, j1), s0, s1));
         public bool In(int i, int j, int s) => Fluegel.Any(f => s >= f.s0 && s < f.s1 && i >= f.i0 && i <= f.i1 && j >= f.j0 && j <= f.j1);
@@ -191,7 +201,7 @@ public static class Grossbau
         Schutt(c);
         Einrichtung(c);
         PoiBlocks.Settle(p);
-        Letzte = new Info { Geschosse = c.S, Fp = c.Fp, Aussen = c.Aussen, Innen = c.Innen, Ops = c.Ops, Raeume = c.Raeume, Frei = c.Frei, Laeufe = c.Laeufe };
+        Letzte = new Info { Form = bau.Form, EndTabelle = bau.EndTabelle, Geschosse = c.S, Fp = c.Fp, Aussen = c.Aussen, Innen = c.Innen, Ops = c.Ops, Raeume = c.Raeume, Frei = c.Frei, Laeufe = c.Laeufe };
     }
 
     private static void Put(PoiBlocks.Plan p, int x, int y, int z, BShape s, BMat m, int rot, PoiBlocks.Part part) => p.Cells[(x, y, z)] = new PoiBlocks.Cell(s, m, rot, part);
@@ -382,6 +392,22 @@ public static class Grossbau
             for (int s = t.S0; s <= Math.Min(t.S1, c.S - 1); s++)
                 for (int cc = 0; cc < 3; cc++) for (int v = 0; v <= 4; v++) { var q = At(cc, v); c.Frei.Add((q.x, q.z, s)); }
         }
+        // Leiterschächte: Leiter über die ganze Geschosshöhe, Deckenloch darüber
+        foreach (var (i, j, s0, s1) in c.Bau.Schaechte)
+        {
+            var q = c.L.Zelle(i, j);
+            for (int s = s0; s < s1; s++)
+            {
+                for (int y = c.Y(s); y <= c.Y(s) + 2; y++) { Put(p, q.x, y, q.z, Key("lt_hm"), BMat.Holz, 0, PoiBlocks.Part.Gelaender); c.Treppe.Add((q.x, y, q.z)); }
+                c.Laeufe.Add(((q.x, q.z, s), (q.x, q.z, s + 1)));
+                c.Frei.Add((q.x, q.z, s)); c.Frei.Add((q.x, q.z, s + 1));
+            }
+        }
+        foreach (var (i, j) in c.Bau.Dachluken)
+        {
+            var q = c.L.Zelle(i, j);
+            c.Laeufe.Add(((q.x, q.z, c.S - 1), (q.x, q.z, c.S)));
+        }
     }
 
     /// <summary>Drehung für Schräge, Dachplatte, Treppe: steigt bei 0 nach +z, 1 nach −x, 2 nach −z, 3 nach +x (wie PoiBlocks).</summary>
@@ -437,7 +463,9 @@ public static class Grossbau
         foreach (var (i, j, h) in c.Bau.Aufbauten)
         {
             var q = c.L.Zelle(i, j);
-            for (int k = 0; k < h; k++) Put(p, q.x, yTop + k, q.z, k == h - 1 ? BShape.Halbblock : BShape.Block, k == h - 1 ? BMat.Blech : c.Bau.Attika, 0, PoiBlocks.Part.Dach);
+            int sTop = Enumerable.Range(0, c.S).Where(s => c.Fp[s].Contains(q)).DefaultIfEmpty(c.S - 1).Max();
+            int y0 = c.Y(sTop + 1);
+            for (int k = 0; k < h; k++) Put(p, q.x, y0 + k, q.z, k == h - 1 ? BShape.Halbblock : BShape.Block, k == h - 1 ? BMat.Blech : c.Bau.Attika, 0, PoiBlocks.Part.Dach);
         }
         foreach (var (i, j) in c.Bau.Dachluken)
         {
@@ -524,7 +552,8 @@ public static class Grossbau
             int x = q.x + o.x, z = q.z + o.z;
             // Steigeisen liegen bei Drehung 0 an +z (Wand bei +z): zur Wand hin drehen
             int rot = o.z < 0 ? 0 : o.x > 0 ? 1 : o.z > 0 ? 2 : 3;
-            int top = c.Y(c.S) + 1;
+            int sTop = Enumerable.Range(0, c.S).Where(s => c.Fp[s].Contains(q)).DefaultIfEmpty(c.S - 1).Max();
+            int top = c.Y(sTop + 1) + 1;
             int bottom = (int)MathF.Floor(Boden(c, x, z) + 0.2f);
             for (int y = Math.Min(bottom, p.Yg); y < top; y++) Put(p, x, y, z, lt, BMat.Stahl, rot, PoiBlocks.Part.Gelaender);
             Column(c, x, Math.Min(bottom, p.Yg), z, c.Bau.Fund);
@@ -559,6 +588,36 @@ public static class Grossbau
                     var q = slabs[r.Int(0, slabs.Count)];
                     int rad = r.Int(1, 3);
                     foreach (var k in slabs.Where(k => k.y == q.y && Math.Abs(k.x - q.x) <= rad && Math.Abs(k.z - q.z) <= rad - (r.Chance(0.3) ? 1 : 0)).ToList()) Remove(c, k, r, 0.7f);
+                }
+                // Teileinsturz: eine obere Gebäudeecke ist eingebrochen (Dach, Decke und Wände treppig abgebrochen, von weitem sichtbar)
+                var top = c.Fp[c.S - 1];
+                int tx0 = top.Min(k => k.x), tx1 = top.Max(k => k.x), tz0 = top.Min(k => k.z), tz1 = top.Max(k => k.z);
+                var ecken = new[] { (tx0, tz0), (tx1, tz0), (tx0, tz1), (tx1, tz1) }.Where(top.Contains).ToList();
+                ecken = ecken.OrderBy(_ => r.Next()).Take(r.Chance(0.6) ? 2 : 1).ToList();
+                foreach (var (ex, ez) in ecken)
+                {
+                    int rr = r.Int(4, 8), yb = c.Y(c.S - 1);
+                    foreach (var k in p.Cells.Keys.Where(k => k.y >= yb && Above(p.Cells[k].Part)).OrderBy(k => k).ToList())
+                    {
+                        int d = Math.Max(Math.Abs(k.x - ex), Math.Abs(k.z - ez));
+                        if (d > rr) continue;
+                        int hmax = d * 3 / rr + ((k.x * 7 + k.z * 13) % 3 == 0 ? 1 : 0);
+                        if (k.y - yb >= hmax) Remove(c, k, r, 0.5f);
+                    }
+                }
+                // Fassadenlöcher auch an der Front (Straßenseite), damit der Zustand von vorn erkennbar ist
+                var front = walls.Where(k => p.Cells.ContainsKey(k)).Where(k => { var a = c.L.Zelle(0, 0); var o = c.L.Richtung(0, 1); return (k.x - a.x) * o.x + (k.z - a.z) * o.z <= 2; }).ToList();
+                for (int h = 0; h < 2 + c.S && front.Count > 0; h++)
+                {
+                    var q = front[r.Int(0, front.Count)];
+                    foreach (var k in front.Where(k => p.Cells.ContainsKey(k) && Math.Abs(k.x - q.x) + Math.Abs(k.z - q.z) + Math.Abs(k.y - q.y) <= 1).ToList()) Remove(c, k, r, 0.5f);
+                }
+                // Attika mit Lücken
+                var att = p.Cells.Where(kv => kv.Value.Part == PoiBlocks.Part.Dach && kv.Value.Shape != BShape.Platte).Select(kv => kv.Key).OrderBy(k => k).ToList();
+                for (int g = 0; g < 3 + c.S && att.Count > 0; g++)
+                {
+                    var q = att[r.Int(0, att.Count)];
+                    foreach (var k in att.Where(k => k.y == q.y && Math.Abs(k.x - q.x) + Math.Abs(k.z - q.z) <= r.Int(1, 3)).ToList()) Remove(c, k, r, 0.6f);
                 }
                 // eine Innenwand ist teilweise eingestürzt
                 var inner = p.Cells.Where(kv => kv.Value.Part == PoiBlocks.Part.Innenwand).Select(kv => kv.Key).OrderBy(k => k).ToList();
@@ -701,10 +760,18 @@ public static class Grossbau
                     Moebel("Regal", 1f, 0.4f, 1.8f, 5); Kiste("polizei"); break;
                 case "Halle":
                     Moebel("Werkbank", 1f, 0.8f, 0.9f, 2); Moebel("Regal", 1f, 0.4f, 1.8f, 2); Kiste("werkstatt"); break;
+                case "Schlafsaal":
+                    Moebel("Bett", 1f, 0.9f, 0.45f, 6); Moebel("Spinde", 1f, 0.5f, 1.9f, 2); break;
+                case "Aufenthalt":
+                    Moebel("Tisch", 1f, 0.8f, 0.75f, 3); Moebel("Regal", 1f, 0.4f, 1.8f, 1); Moebel("Bank", 1f, 0.4f, 0.45f, 2); break;
+                case "Geraete":
+                    Moebel("Regal", 1f, 0.4f, 1.8f, 4); Moebel("Werkbank", 1f, 0.8f, 0.9f, 1); Kiste("werkstatt"); break;
+                case "Lager":
+                    Moebel("Regal", 1f, 0.4f, 1.8f, 3); Kiste("lager"); break;
                 case "Kueche":
                     Moebel("Küchenzeile", 1f, 0.6f, 0.9f, 3); Moebel("Tisch", 1f, 0.8f, 0.75f, 1); Kiste("kueche"); break;
             }
-            if (raum.End && raum.Art != "Waffen") Kiste("waffenschrank");
+            if (raum.End && raum.Art != "Waffen") Kiste(c.Bau.EndTabelle);
             if (p.State == PoiState.Intakt && raum.Art != "Treppe") Flucht(c, r, x0, z0, x1, z1, s, used);
         }
         Streugut(c, used);

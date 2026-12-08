@@ -63,7 +63,7 @@ public static class Polizeiwache
         bau.Wand = m switch { 0 => BMat.Ziegel, 1 => BMat.Putz, _ => BMat.Beton };
         bau.Attika = m == 0 ? BMat.Ziegel : BMat.Beton;
         var (form, hallLeft, S, Wm, hw1, F) = Grundform(b);
-        Form = form;
+        Form = form; bau.Form = form;
         int Dm = Math.Min(Tiefe, D - F);
         int ic = Wm / 2 - 1;
         // Haupttrakt j = F..F+Dm, davor der Mittelrisalit (6 Zellen breit, alle Geschosse) mit dem Eingang

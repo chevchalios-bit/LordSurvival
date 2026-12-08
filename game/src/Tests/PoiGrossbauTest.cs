@@ -12,18 +12,18 @@ public static partial class TestRunner
 {
     private static void PoiGrossbauTest()
     {
-        const string name = "Großbauten aus Blöcken (Polizeiwache, 3 Zustände, Bauformen, begehbar, Statik)";
+        const string name = "Großbauten aus Blöcken (Polizeiwache, Feuerwache, 3 Zustände, Bauformen, begehbar, Statik)";
         var keys = new[] { "wv_x_4", "wv_t_4", "wv_em_4", "q_r8_r8_m2", "lk_1_6", "lt_hm", "lt_s", "gi_8_m", "sf_k_m", "gl_5_8_m", "trf_2_4", "trf_2_0", "ru_s_1", "ru_b_1" };
         var missing = keys.Where(k => Blocks.Find(k) < 0).ToList();
         if (missing.Count > 0) { Check(name, false, "Katalogformen fehlen: " + string.Join(", ", missing)); return; }
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.1" });
         var problems = new List<string>();
-        var forms = new HashSet<int>();
+        var forms = new Dictionary<BuildingKind, HashSet<int>>();
         int n = 0, cells = 0, maxCells = 0, leaves = 0, crates = 0, endRooms = 0, storeys = 0;
         PoiBlocks.PreviewPlinth = 0.3f;
         try
         {
-            foreach (var kind in new[] { BuildingKind.Police })
+            foreach (var kind in new[] { BuildingKind.Police, BuildingKind.FireStation })
                 for (int nr = 0; nr < 12; nr++)
                     foreach (var st in new[] { PoiState.Intakt, PoiState.Zerstoert, PoiState.Ruine })
                     {
@@ -32,13 +32,14 @@ public static partial class TestRunner
                         var p = PoiBlocks.Design(w, b, null, new Rng(Rng.Mix(w.SeedHash, (ulong)nr * 31 + 0xB10C)));
                         var info = Grossbau.Letzte;
                         var p2 = PoiBlocks.Design(w, b, null, new Rng(Rng.Mix(w.SeedHash, (ulong)nr * 31 + 0xB10C)));
-                        string id = $"{kind}#{nr} {st} Form {Polizeiwache.Form}";
+                        string id = $"{kind}#{nr} {st} Form {info.Form}";
                         n++; cells += p.Cells.Count; maxCells = Math.Max(maxCells, p.Cells.Count);
                         if (p.Cells.Count != p2.Cells.Count || p.Cells.Any(kv => !p2.Cells.TryGetValue(kv.Key, out var c2) || c2.Shape != kv.Value.Shape)) problems.Add($"{id}: nicht reproduzierbar");
                         if (!p.OwnState) problems.Add($"{id}: OwnState fehlt");
                         if (st == PoiState.Intakt)
                         {
-                            forms.Add(Polizeiwache.Form);
+                            if (!forms.TryGetValue(kind, out var fs)) forms[kind] = fs = new HashSet<int>();
+                            fs.Add(info.Form);
                             storeys = Math.Max(storeys, info.Geschosse);
                             if (p.Dropped > 0 || p.Removed > 0) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}({d.c.x - p.X0},{d.c.y - p.Yg},{d.c.z - p.Z0})"))}, Seite {b.DoorSide}, {p.X1 - p.X0}×{p.Z1 - p.Z0}), {p.Removed} entfernt");
                             if (info.Geschosse < 2) problems.Add($"{id}: nur {info.Geschosse} Geschoss");
@@ -85,7 +86,7 @@ public static partial class TestRunner
                             }
                             if (!p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Fenster)) problems.Add($"{id}: keine Fenster");
                             if (p.Leaves.Count == 0 || p.Leaves.Any(l => !l.open)) problems.Add($"{id}: Türblätter fehlen oder zu (fluchtartig verlassen = offen)");
-                            if (!p.ExtraCrates.Any(c => c.table == "waffenschrank")) problems.Add($"{id}: Endraum ohne Waffenschrank");
+                            if (!p.ExtraCrates.Any(c => c.table == info.EndTabelle)) problems.Add($"{id}: Endraum ohne {info.EndTabelle}");
                             if (!p.Props.Any(pr => pr.name is "Papier" or "Akte" or "Kleidung" or "Stuhl")) problems.Add($"{id}: keine Fluchtspuren");
                             leaves += p.Leaves.Count; crates += p.ExtraCrates.Count; endRooms += info.Raeume.Count(r => r.raum.End);
                         }
@@ -101,9 +102,9 @@ public static partial class TestRunner
                     }
         }
         finally { PoiBlocks.PreviewPlinth = null; }
-        if (!forms.SetEquals(new[] { 0, 1, 2 }) && forms.Count < 3) problems.Add($"nur Bauformen {string.Join(",", forms.OrderBy(f => f))} (mindestens 3 verschiedene)");
+        foreach (var (k, fs) in forms) if (fs.Count < 3) problems.Add($"{k}: nur Bauformen {string.Join(",", fs.OrderBy(f => f))} (mindestens 3 verschiedene)");
         Check(name, problems.Count == 0, problems.Count > 0 ? string.Join("; ", problems.Take(8)) + (problems.Count > 8 ? $" … ({problems.Count})" : "")
-            : $"{n} Entwürfe, Ø {cells / Math.Max(1, n)} Blöcke (max. {maxCells}), bis {storeys} Geschosse, Bauformen {string.Join(",", forms.OrderBy(f => f))}, {leaves} Türblätter, {crates} Kisten, {endRooms} Endräume (gut erhalten)");
+            : $"{n} Entwürfe, Ø {cells / Math.Max(1, n)} Blöcke (max. {maxCells}), bis {storeys} Geschosse, Bauformen {string.Join(" ", forms.Select(kv => kv.Key + ":" + string.Join(",", kv.Value.OrderBy(f => f))))}, {leaves} Türblätter, {crates} Kisten, {endRooms} Endräume (gut erhalten)");
     }
 
     /// <summary>Begehbare Bodenzellen (x, z, Geschoss) ab dem Eingang: frei in Fuß- und Kopfhöhe (oder Treppe/Schutt/Leiter), Nachbarn über Kanten, Geschosse über Treppenläufe.</summary>
