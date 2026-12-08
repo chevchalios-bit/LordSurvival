@@ -106,6 +106,8 @@ Vorspann, 13d und 14: Master-Treue. Alle Rollen halten sich an das Masterdokumen
 
 04a und 04b: Verbindliches Optik-Zielbild zielbild_01_dorf_abend (projektintern) mit den Zielen Z1 bis Z8, ergänzt die 7-Days-Referenz R1 bis R8. Umsetzung nach dem Grundgerüst (Lord 8.12.2026).
 
+08, 12a und 13d: Herstellen bleibt im Grundgerüst vereinfacht nach Undead Legacy, die volle UL-Herstellkette folgt danach (BOARD M4-13 bis M4-16). Gewollte Abweichung auf Lords Wunsch (Lord 8.12.2026).
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -755,6 +757,10 @@ Auftrag bei voller Ausgabe unterbrechen, Station entladen und Server neu starten
 Rezepte nach Undead Legacy (Lord 8.12.)
 
 Rezepte, Stationen, Zutaten, Herstellzeiten und Freischaltung orientieren sich an Undead Legacy, mit eigenen Namen und Texten. Abweichungen gibt es nur auf Lords Wunsch. Jede Abgabe enthält eine Rezeptliste mit der Vorbild-Zuordnung je Rezept, die der Game Designer abnimmt.
+
+Herstellen im Grundgerüst vereinfacht (Lord 8.12.)
+
+Lord hat am 8.12. um 15:01 entschieden: „Vereinfacht jetzt, voll danach“. Im Grundgerüst bleiben die vorhandenen Stationen und wenige Grundstoffe. Werte und Rezepte folgen Undead Legacy, wo sie passen (R-C1, SPIELREGELN Abschnitt 7). Die volle UL-Herstellkette folgt nach dem Grundgerüst: Äste, Seil, Steinwerkzeuge, Zimmerei, Brennofen, Ausbau per Hammer und Recycler (BOARD M4-13 bis M4-16). Bis dahin ist die Vereinfachung eine gewollte Abweichung auf Lords Wunsch und kein Verstoß gegen die Regeln K und E. Gilt für 08, 12a und 13d.
 
 Schusswaffen aus Einzelteilen (Lord 8.12.)
 

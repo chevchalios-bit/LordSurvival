@@ -43,3 +43,6 @@ Lord 8.12. 10:09/10:09 („Ja lass 64 als Standart …“, korrigiert „150 nat
 
 ## M. Verbindliches Optik-Zielbild (Lord 8.12. 09:51 laut TA: „Das kommt dem sehr nahe, wie ich mir das vorstelle“; Kapitel 04a, 04b)
 referenz/optik_ziel/zielbild_01_dorf_abend.jpg (KI-Bild, projektintern) mit Zielen Z1–Z8 (Abendlicht warm/kühle Schatten, Wolkenhimmel, gedeckte Palette, verwittertes Holz, Putz über Ziegel, rissiger Asphalt, Ortsbild mit Zäunen/Masten/Autos). Ergänzt die 7-Days-Referenz R1–R8. Gibt Stimmung und Richtung vor, keine Maße oder Formen; Häuser bleiben aus Blöcken, Maßstab nach MASSSTAB. Umsetzung nach dem Grundgerüst.
+
+## N. Herstellen im Grundgerüst vereinfacht nach UL, volle Kette später (Lord 8.12. 15:01 auf Entscheidungskarte des Game Designers, Option „Vereinfacht jetzt, voll danach“; Kapitel 08, 12a, 13d)
+Im Grundgerüst bleiben die vorhandenen Stationen und wenige Grundstoffe; Werte und Rezepte nach Undead Legacy, wo sie passen (R-C1, SPIELREGELN Abschnitt 7). Die volle UL-Herstellkette (Äste, Seil, Steinwerkzeuge, Zimmerei, Brennofen, Ausbau per Hammer, Recycler; BOARD M4-13 bis M4-16) folgt nach dem Grundgerüst. Bis dahin gilt die Vereinfachung als gewollte Abweichung auf Lords Wunsch, nicht als Verstoß gegen K/E.
