@@ -73,7 +73,7 @@ public partial class PoiVorschau : Node3D
         WorldGen w = null; (Settlement s, Building b, int i) pick = default;
         float bestSlope = -1; (WorldGen w, (Settlement s, Building b, int i) pick, string sd) best = default;
         // angemeldete Arten der Bau-Threads gibt es erst ab ls-gen-3.1; LS_POI_VAR wählt eine Variante (PoiBlocks.VariantOf, z. B. „Baeckerei“)
-        string gen = PoiBlocks.Kinds.ContainsKey(kind) ? "ls-gen-3.1" : WorldConfig.GeneratorVersion;
+        string gen = System.Environment.GetEnvironmentVariable("LS_POI_GEN") ?? (PoiBlocks.Kinds.ContainsKey(kind) ? "ls-gen-3.1" : WorldConfig.GeneratorVersion);   // LS_POI_GEN=ls-gen-3.1: Umfeld (Liste S) an Grundarten zeigen
         string want = System.Environment.GetEnvironmentVariable("LS_POI_VAR") ?? "";
         bool Want(Building b) => want.Length == 0 || PoiBlocks.VariantOf(b).Contains(want);
         foreach (var sd in new[] { seed, "LORD-16", "E5", "F6", "G7", "H8", "K9" }.Distinct())
