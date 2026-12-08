@@ -46,6 +46,8 @@ public sealed class Building
     /// <summary>Hof als Gruppe (ab ls-gen-3.1, Poi/Hof.cs): Hof-Lot aller Gebäude des Hofs und Seite der Zufahrt mit dem Hoftor
     /// (Seite wie DoorSide, −1 = kein Hof). Zaun, Tor und Stützmauern baut der Plan des Bauernhauses.</summary>
     public Rect2 Yard;
+    /// <summary>Variante einer angemeldeten Art (ab ls-gen-3.1), einmal in PlanKinds festgelegt, damit Öffnungen und Entwurf dieselbe nutzen; −1 = keine.</summary>
+    public int Style = -1;
     public int YardGate = -1;
     /// <summary>Garagenfläche (ls-gen-3.0, PoiBlocks.Garage): 6 m entlang der Seitenwand GarageSide ab der Hausfront (Türseite;
     /// liegt die Tür gegenüber, ab der Ecke mit kleinerer Koordinate), 4 m nach außen. Leer ohne Garage.</summary>

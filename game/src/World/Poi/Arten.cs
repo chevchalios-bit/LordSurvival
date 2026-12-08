@@ -44,5 +44,16 @@ public static partial class PoiBlocks
         PlanKinds[BuildingKind.FireStation] = Grossbau.FireStationPlan;
         KindOpenings[BuildingKind.FireStation] = Grossbau.FireStationOpenings;
         Variants[BuildingKind.FireStation] = b => Feuerwache.FormName[Feuerwache.Grundform(b).form];
+        // POI-Bauer 1 (ländlich, P2): Bauernhaus, Scheune, Stall, Schuppen, Unterstand; Hof als Gruppe in Poi/Hof.cs
+        Kinds[BuildingKind.Farmhouse] = Streugut.With(Bauernhaus.Design); PlanKinds[BuildingKind.Farmhouse] = Bauernhaus.Plan;
+        Kinds[BuildingKind.Barn] = Streugut.With(Scheune.Design); PlanKinds[BuildingKind.Barn] = Scheune.Plan; KindOpenings[BuildingKind.Barn] = Scheune.Openings;
+        Kinds[BuildingKind.Stable] = Streugut.With(Stall.Design); PlanKinds[BuildingKind.Stable] = Stall.Plan; KindOpenings[BuildingKind.Stable] = Stall.Openings;
+        Kinds[BuildingKind.Shed] = Streugut.With(Schuppen.Design); PlanKinds[BuildingKind.Shed] = Schuppen.Plan; KindOpenings[BuildingKind.Shed] = Schuppen.Openings;
+        Kinds[BuildingKind.Shelter] = Streugut.With(Unterstand.Design); PlanKinds[BuildingKind.Shelter] = Unterstand.Plan; KindOpenings[BuildingKind.Shelter] = Unterstand.Openings;
+        Variants[BuildingKind.Farmhouse] = b => new[] { "Ziegel-Holz Veranda ganz", "Putz Anbau", "Holz Veranda ganz" }[LandBau.Variant(b, 3)];
+        Variants[BuildingKind.Barn] = b => new[] { "Durchfahrt", "Holz Remise offen", "Ziegelsockel Remise zu" }[LandBau.Variant(b, 3)];
+        Variants[BuildingKind.Stable] = b => new[] { "Ziegel", "Putz Futterkammer", "Holz Remise" }[LandBau.Variant(b, 3)];
+        Variants[BuildingKind.Shed] = b => new[] { "Holz Brennholz", "Ziegel Doppeltuer", "Holz Vordach" }[LandBau.Variant(b, 3)];
+        Variants[BuildingKind.Shelter] = b => new[] { "Holzlager", "Wagenremise", "Geraetehalle" }[LandBau.Variant(b, 3)];
     }
 }
