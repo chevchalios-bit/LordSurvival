@@ -166,18 +166,27 @@ public static partial class TestRunner
                     sim.BloodMark[i] = 1; sim.TX[i] = pl.X; sim.TZ[i] = pl.Z; sim.Timer[i] = 10f;
                 }
                 for (int t = 0; t < 90; t++) sim.Update(1f / 60f, sense, rnd);   // einschwingen, Horde rückt an
+                // Code-QS P2 zu #49 (wie LP-10): bei 150 Median aus 3 Messblöcken, Einzelmessungen schwanken in der Cloud
+                int reps = n == 150 ? 3 : 1;
+                var avgs = new double[reps]; var p99s = new double[reps]; long al = 0;
                 var times = new List<double>(400); var sw = new Stopwatch();
-                long a0 = GC.GetAllocatedBytesForCurrentThread();
-                for (int t = 0; t < 300; t++) { sw.Restart(); sim.Update(1f / 60f, sense, rnd); sw.Stop(); times.Add(sw.Elapsed.TotalMilliseconds); }
-                long al = GC.GetAllocatedBytesForCurrentThread() - a0;   // Messliste ist vorab angelegt
-                times.Sort();
-                double avg = times.Average(), p99 = times[(int)(times.Count * 0.99)];
+                for (int rep = 0; rep < reps; rep++)
+                {
+                    times.Clear();
+                    long a0 = GC.GetAllocatedBytesForCurrentThread();
+                    for (int t = 0; t < 300; t++) { sw.Restart(); sim.Update(1f / 60f, sense, rnd); sw.Stop(); times.Add(sw.Elapsed.TotalMilliseconds); }
+                    al += GC.GetAllocatedBytesForCurrentThread() - a0;   // Messliste ist vorab angelegt
+                    times.Sort();
+                    avgs[rep] = times.Average(); p99s[rep] = times[(int)(times.Count * 0.99)];
+                }
+                Array.Sort(avgs); Array.Sort(p99s);
+                double avg = avgs[reps / 2], p99 = p99s[reps / 2];
                 rows.Add(string.Format(De, "{0} {1}: Ø {2:0.000}/p99 {3:0.000} ms, nah {4}", mode == 0 ? "vorher" : mode == 1 ? "Ruhe" : "einfach", n, avg, p99, sim.CountNear));
                 if (n == 150) { if (mode == 2) { avg150 = avg; p99150 = p99; alloc = al; } else if (mode == 1) full150 = avg; else before150 = avg; }
             }
         // L8-Budget KI (LEISTUNG.md): Ø 1,2 ms, p99 1,8 ms bei 150 Hordenzombies (Vorschlag Obergrenze); Ruhe muss günstiger sein als vorher
         Check("Blutmond 10g Leistung: 150 Hordenzombies + 1.500 ruhende Ortszombies im KI-Budget, Staffel 100–400", avg150 <= 1.2 && p99150 <= 1.8 && avg150 < before150 && alloc == 0,
-            string.Format(De, "150 (Ruhe + einfache Horden-KI): Ø {0:0.000} ms, p99 {1:0.000} ms (nur Ruhe Ø {4:0.000}, vorher Ø {2:0.000}); Belegung {3} B in 300 Takten · ", avg150, p99150, before150, alloc, full150) + string.Join(" · ", rows));
+            string.Format(De, "150 (Ruhe + einfache Horden-KI, Median aus 3): Ø {0:0.000} ms, p99 {1:0.000} ms (nur Ruhe Ø {4:0.000}, vorher Ø {2:0.000}); Belegung {3} B in 900 Takten · ", avg150, p99150, before150, alloc, full150) + string.Join(" · ", rows));
     }
 
     /// <summary>Lord 8.12.: vereinfachte Horden-KI darf das Verhalten nicht sichtbar ändern: gleiche Ankunft am Spieler, Angriffe, kein Durchlaufen von Hindernissen.</summary>

@@ -196,9 +196,9 @@ public sealed partial class ZombieSim
     /// <summary>Ist die Tür dieses Hauses offen oder zerstört? Ohne Angabe gelten Türen als offen.</summary>
     public Func<int, bool> DoorPassable;
     public readonly struct DoorHit { public readonly int House, Zombie; public readonly float Damage; public DoorHit(int h, int z, float d) { House = h; Zombie = z; Damage = d; } }
-    public readonly List<DoorHit> DoorHits = new();
+    public readonly List<DoorHit> DoorHits = new(64);   // vorab angelegt: kein Wachsen mitten in der Hordennacht (LP-14)
     /// <summary>Schläge gegen eigene Bauten (Hindernis-Box, Zombie, Schaden).</summary>
-    public readonly List<(int box, int zombie, float dmg)> BuildHits = new();
+    public readonly List<(int box, int zombie, float dmg)> BuildHits = new(64);
     /// <summary>Blockschaden je Schlag nach Vorbild (Lord 8.12.): meleeHandZombie01 DamageBlock 8, Takt 1,25 s zwischen AttackTimeoutDay 1,5 s und Night 1,1 s.</summary>
     public const float BlockDamage = 8f, BlockHitSec = 1.25f;
     /// <summary>Gehört diese Hindernis-Box zu einem eigenen Bauteil? (von Main gesetzt)</summary>
@@ -206,7 +206,7 @@ public sealed partial class ZombieSim
     public int Climbs;              // Fensterdurchstiege seit Start (Messung)
 
     public readonly struct Attack { public readonly int Zombie; public readonly float Damage; public Attack(int z, float d) { Zombie = z; Damage = d; } }
-    public readonly List<Attack> Attacks = new();
+    public readonly List<Attack> Attacks = new(64);
 
     public void Update(float dt, PlayerSense p, Random rnd)
     {
