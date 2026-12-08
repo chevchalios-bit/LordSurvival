@@ -347,7 +347,7 @@
    "fusspunkt": "Ursprung unten Mitte (y=0)",
    "boden_y_min": 0.001,
    "kollision": [
-    "konvex"
+    "trimesh"
    ],
    "lizenz_art": "Fab Standard",
    "lizenz_rot": false,
@@ -363,7 +363,7 @@
    "fusspunkt": "Ursprung unten Mitte (y=0)",
    "boden_y_min": 0.004,
    "kollision": [
-    "konvex"
+    "trimesh"
    ],
    "lizenz_art": "Fab Standard",
    "lizenz_rot": false,
