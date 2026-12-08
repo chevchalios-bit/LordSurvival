@@ -51,12 +51,20 @@ public sealed class GameSettings
 
     public static GameSettings Load()
     {
-        var s = new GameSettings();
         var cf = new ConfigFile();
-        if (cf.Load(Path) != Error.Ok) return s;
+        if (cf.Load(Path) != Error.Ok) return new GameSettings();
+        return LoadFrom(cf);
+    }
+
+    /// <summary>Werte aus einer Einstellungsdatei; fehlende Schlüssel (neue Optionen, ältere Datei) behalten still ihren Standard
+    /// (Ober-QS 8.12.: GetValue ohne Standard schrieb für HordePerPlayer/UiSounds Fehlermeldungen ins Log).</summary>
+    public static GameSettings LoadFrom(ConfigFile cf)
+    {
+        var s = new GameSettings();
         foreach (var f in typeof(GameSettings).GetFields().Where(f => !f.IsStatic && !f.IsLiteral && f.Name != nameof(Bindings)))
         {
-            var v = cf.GetValue("einstellungen", f.Name, default);
+            if (!cf.HasSectionKey("einstellungen", f.Name)) continue;
+            var v = cf.GetValue("einstellungen", f.Name);
             if (v.VariantType == Variant.Type.Nil) continue;
             if (f.FieldType == typeof(int)) f.SetValue(s, v.AsInt32());
             else if (f.FieldType == typeof(float)) f.SetValue(s, v.AsSingle());

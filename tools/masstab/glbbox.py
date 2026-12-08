@@ -33,5 +33,5 @@ def bbox(p):
     return [hi[k]-lo[k] for k in range(3)], lo
 for p in [a for a in sys.argv[1:] if not a.startswith('--')]:
     try:
-        s,lo=bbox(p); print(f"{p}\tB {s[0]:.2f}\tH {s[1]:.2f}\tT {s[2]:.2f}\tyMin {lo[1]:.2f}")
+        s,lo=bbox(p); print(f"{p}\tB {s[0]:.2f}\tH {s[1]:.2f}\tT {s[2]:.2f}\tyMin {lo[1]:.3f}")
     except Exception as e: print(p,'FEHLER',e)

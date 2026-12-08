@@ -26,6 +26,10 @@ public interface IWeaponMotion
 public partial class WeaponRig : Node3D
 {
     public const string ArmsScene = "res://assets/waffen/arme/spieler_arme.glb";
+    /// <summary>Pfad der Arme; Tests setzen einen fehlenden Pfad, um den Betrieb ohne Arme zu prüfen (LP-12).</summary>
+    internal static string ArmsPath = ArmsScene;
+    static bool _armeFehlerGemeldet;
+    internal static bool ArmeFehlerGemeldet => _armeFehlerGemeldet;
     public const string VmShader = "res://assets/waffen/viewmodel.gdshader";
 
     /// <summary>Liefert die Gegenstands-Id der Waffe in der Hand (null = Fäuste).</summary>
@@ -89,7 +93,13 @@ public partial class WeaponRig : Node3D
         _restL.Position = new Vector3(-0.30f, -0.70f, -0.02f);
         _restL.Basis = Basis.FromEuler(new Vector3(0, 0, Mathf.DegToRad(-90)));
         _shader ??= GD.Load<Shader>(VmShader);
-        var ps = GD.Load<PackedScene>(ArmsScene);
+        var ps = ResourceLoader.Exists(ArmsPath) ? GD.Load<PackedScene>(ArmsPath) : null;
+        if (ps == null && !_armeFehlerGemeldet)
+        {
+            // Ober-QS 8.12.: nicht still schlucken, einmal sichtbar melden
+            _armeFehlerGemeldet = true;
+            GD.PushError($"FEHLER: Arme nicht geladen ({ArmsPath}). Waffe ohne Arme, Assets importieren: godot --headless --import");
+        }
         if (ps != null)
         {
             _arms = ps.Instantiate<Node3D>();
@@ -261,12 +271,20 @@ public partial class WeaponRig : Node3D
         return null;
     }
 
+    /// <summary>Modell freigeben und alle Verweise darauf zurücksetzen. Fehlerwache 8.12. (Lords PC): Beim Wegstecken
+    /// (Hände belegt, z. B. Kiste durchsuchen) blieb _gripR auf dem freigegebenen Marker → ObjectDisposedException in ApplyPose.</summary>
+    private void ClearModel()
+    {
+        _model?.QueueFree(); _model = null; _gripR = _virtR; _gripL = null;
+        _slide = _mag = _trigger = _muzzle = _kimme = _korn = null;
+    }
+
     private void SetWeapon(string id)
     {
         _curId = id;
         Def = WeaponDefs.Get(id);
         if (Def.SchwungClip != null && _sk != null) GetClip(Def.SchwungClip);   // vorladen, sonst ruckelt der erste Schlag
-        _model?.QueueFree(); _model = null; _gripR = _virtR; _gripL = null;
+        ClearModel();
         if (!string.IsNullOrEmpty(Def.Modell))
         {
             if (!_scenes.TryGetValue(Def.Modell, out var ps)) _scenes[Def.Modell] = ps = GD.Load<PackedScene>(Def.Modell);
@@ -323,7 +341,7 @@ public partial class WeaponRig : Node3D
         if (_wantId != _curId)
         {
             _equip = MathF.Max(0f, _equip - dt / 0.18f);
-            if (_equip <= 0f) { if (_wantId == "\u0001") { _curId = _wantId; Def = WeaponDefs.Get("faust"); _model?.QueueFree(); _model = null; } else SetWeapon(_wantId); _swingT = -1; }
+            if (_equip <= 0f) { if (_wantId == "\u0001") { _curId = _wantId; Def = WeaponDefs.Get("faust"); ClearModel(); } else SetWeapon(_wantId); _swingT = -1; }
         }
         else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / 0.28f);
         Visible = _curId != "\u0001" || _equip > 0f;
@@ -727,6 +745,8 @@ public partial class WeaponRig : Node3D
     /// Ein- und Ausblenden gegen die Ruhehaltung.</summary>
     private void PlayClip()
     {
+        // LP-12: ohne geladene Arme (z. B. Assets nicht importiert) nichts tun – vorher Ausnahme in jedem Bild (36 KB je Bild)
+        if (_arms == null || _sk == null || _ik == null) return;
         if (!_armsRestSet) { _armsRest = _arms.Transform; _armsRestSet = true; }
         _arms.Transform = _armsRest;
         var c = CurClip; float ph = SwingPhase;
