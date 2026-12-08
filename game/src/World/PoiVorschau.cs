@@ -14,7 +14,7 @@ namespace LordSurvival.World;
 public partial class PoiVorschau : Node3D
 {
     /// <summary>Boden über der Vorschau-Ebene: Fundament steht wie im Spiel als Sockel aus dem Gelände (Gras wächst nicht durch den Boden).</summary>
-    public const float Sockel = 0.45f;
+    public const float Sockel = 0.3f;   // wie das Gelände im Spiel (PadBuildings ls-gen-3.0: Fußboden −0,3 m, Nachtrag H)
 
     /// <summary>Maßstabsfigur 1,80 m (Maßstab-Wächter, docs/MASSSTAB.md), Füße auf y (Weltraster des Gebäudes).</summary>
     private static MeshInstance3D Figur(Vector2 at, float y)
