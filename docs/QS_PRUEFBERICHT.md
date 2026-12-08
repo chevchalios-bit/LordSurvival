@@ -60,3 +60,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 21:37 Berlin: Discord Möbel 362–363 gesendet. Nächste Nr. 364.
 - 8.12. 21:48 Berlin: **ENDFREIGABE Ober-QS stehlampe_holz** (Bild/Maßstab/Bau-Welt frei, Fab-Standard). schrank_gross GESPERRT (Bau/Welt P1 C-b Deckfläche 1,13 cm > 1 cm; Bild-QS frei, P2 glänzend). Discord 364.
 - 8.12. 21:48 Berlin: Discord Stehlampe 364 gesendet. Nächste Nr. 365.
+- 8.12. 21:58 Berlin: **ENDFREIGABE Ober-QS haengeleuchte** (Bild/Maßstab/Bau-Welt frei; P2 Glas flach). tischlampe: Bild + Bau/Welt frei, aber 0,20 m wirkt neben Kommode wie Spielzeug → Maßstab entscheidet (Nachtrag P authentisch), bis dahin keine Endfreigabe. schrank_gross: Deckelebene 0,00 cm, wartet Bau/Welt-Debugbild.
