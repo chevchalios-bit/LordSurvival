@@ -27,6 +27,8 @@ public sealed class BuildRec
     /// <summary>Öffnungsblock (BuildDoors-Schlüssel, M2-27h) oder null. X/Y/Z ist dann die Ankerzelle, belegt sind W × H Zellen.</summary>
     public string Door;
     public bool Open;
+    /// <summary>Stalltür: offene Hälften als Bitmaske (Bit 0 Unterteil, Bit 1 Oberteil); Open = Halves != 0.</summary>
+    public int Halves;
 }
 
 /// <summary>
@@ -48,6 +50,7 @@ public sealed class BaseBuilder
     private readonly Dictionary<int, int> _box = new();       // Rec → Hindernis
     private readonly Dictionary<int, List<int>> _doorPieces = new();   // Öffnungsblock: alle Teile (Blätter, Griffe)
     private readonly Dictionary<int, List<int>> _doorBoxes = new();    // Öffnungsblock: Hindernisse je Blatt
+    private readonly Dictionary<(int, int, int), int> _swing = new();   // Zellen vor der Wand, in die Flügel-/Schiebetore ragen (frei halten)
     private bool _dirty;
     public int LastCollapse;
     public int LastOverload = -1;
@@ -75,7 +78,9 @@ public sealed class BaseBuilder
     /// <summary>Bauteile werden vorher an Stationen hergestellt (Kapitel 08): Holz an der Werkbank, Blech an der Schmiede, Beton am Betonmischer.</summary>
     public static string ItemOf(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}" : KitOf(m);
     /// <summary>Formbausatz je Material (M2-27b, wie im Vorbild): ein Satz = ¼ Würfel; die Form wird erst beim Setzen gewählt.</summary>
-    public static string KitOf(BMat m) => $"bau_{m.ToString().ToLowerInvariant()}_satz";
+    // einmal gebildet: KitOf läuft in der Bauvorschau je Bild (P2-2, ohne Zuteilung)
+    private static readonly string[] _kitIds = Enum.GetValues<BMat>().Select(m => $"bau_{m.ToString().ToLowerInvariant()}_satz").ToArray();
+    public static string KitOf(BMat m) => (uint)m < (uint)_kitIds.Length ? _kitIds[(int)m] : $"bau_{m.ToString().ToLowerInvariant()}_satz";
     public static int KitUnits(BShape s) => Blocks.All[(int)s].Units;
     public static (string id, int n)[] Cost(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? new[] { (ItemOf(s, m), 1) } : new[] { (KitOf(m), KitUnits(s)) };
     /// <summary>Kosten mit Bestand: alte Formen nehmen ihr eigenes Bauteil, sonst Formbausätze.</summary>
@@ -107,6 +112,8 @@ public sealed class BaseBuilder
 
     public static (int x, int y, int z) CellOf(Vector3 p) => ((int)MathF.Floor(p.X / Cell), (int)MathF.Floor(p.Y / Cell), (int)MathF.Floor(p.Z / Cell));
     public bool Occupied((int, int, int) c) => _cell.ContainsKey(c);
+    /// <summary>Zelle wird von einem Tor gebraucht, das vor die Wand ragt (Flügel offen, Schiebetor).</summary>
+    public bool Swing((int, int, int) c) => _swing.ContainsKey(c);
     public int RecOfPiece(int pieceId) => _rec.TryGetValue(pieceId, out int r) ? r : -1;
     public int PieceOfRec(int rec) => _piece.TryGetValue(rec, out int p) ? p : -1;
     private readonly Dictionary<int, int> _boxRec = new();    // Hindernis → Rec
@@ -209,6 +216,7 @@ public sealed class BaseBuilder
     public string TryPlace((int x, int y, int z) c, BShape s, BMat m, int rot, bool grounded, Inventory inv)
     {
         if (_cell.ContainsKey(c) || Reserved?.Invoke(c) == true) return "hier steht schon etwas";
+        if (_swing.ContainsKey(c)) return "hier schlägt ein Tor auf";
         if ((c.y + 1) * Cell > _w.BuildMaxY) return $"zu hoch zum Bauen (Baugrenze {_w.BuildMaxY:0} m)";
         if (c.y * Cell < _w.BedrockY) return "Grundgestein";
         var miss = Missing(s, m, inv);
@@ -262,6 +270,7 @@ public sealed class BaseBuilder
         if (BuildDoors.Find(r.Door) is { } dd)
         {
             foreach (var c in BuildDoors.Cells(dd, (r.X, r.Y, r.Z), r.Rot)) _cell.Remove(c);
+            SetSwing(idx, null);
             RemoveDoorParts(idx, pid);
         }
         else _cell.Remove((r.X, r.Y, r.Z));
@@ -278,7 +287,10 @@ public sealed class BaseBuilder
     {
         DoorMotion.Fest => 1f,
         DoorMotion.Luke => m switch { BMat.Blech => 3000f, BMat.Stahl => 21000f, _ => 750f },
-        DoorMotion.Sektionaltor => m switch { BMat.Blech => 10000f, BMat.Stahl => 30000f, _ => 2000f },
+        DoorMotion.Sektionaltor or DoorMotion.Schiebetor => m switch { BMat.Blech => 10000f, BMat.Stahl => 30000f, _ => 2000f },
+        // Flügeltore: Scheunentor wie Garagentor; Hoftor im Zaun wie Zauntor (Holz 225 Mwood_regular, Blech 500 chainlinkFenceDoor, Stahl 1.000 Mmetal_medium)
+        DoorMotion.Fluegeltor when d.H >= 2 => m switch { BMat.Blech => 10000f, BMat.Stahl => 30000f, _ => 2000f },
+        DoorMotion.Fluegeltor => m switch { BMat.Blech => 500f, BMat.Stahl => 1000f, _ => 225f },
         _ => m switch { BMat.Blech => 5000f, BMat.Stahl => 15000f, _ => 1000f },
     };
     public static float OldDoorHp(DoorDef d, BMat m) => d.Motion == DoorMotion.Fest ? 60f : (m switch { BMat.Holz => 1f, BMat.Blech => 2.5f, BMat.Stahl => 6f, _ => 3f }) * 250f * MathF.Sqrt(d.W * d.H / 2f);
@@ -292,6 +304,8 @@ public sealed class BaseBuilder
         Recs.Add(r);
         if (!r.Alive) return idx;
         foreach (var c in BuildDoors.Cells(d, (r.X, r.Y, r.Z), r.Rot)) _cell[c] = idx;
+        if (d.Motion != DoorMotion.Stalltuer) r.Halves = 0; else r.Open = r.Halves != 0;
+        SetSwing(idx, BuildDoors.SwingCells(d, (r.X, r.Y, r.Z), r.Rot, BuildDoors.Mask(d, r.Open, r.Halves)));
         BuildDoorParts(idx, r, d, Math.Clamp(r.Hp <= 0 ? DoorHp(d, r.Mat) : r.Hp, 1, DoorHp(d, r.Mat)));
         return idx;
     }
@@ -302,7 +316,8 @@ public sealed class BaseBuilder
         var parts = new List<int>(); var boxes = new List<int>();
         var a = (r.X, r.Y, r.Z);
         bool glass = d.Motion == DoorMotion.Fest;
-        foreach (var (mn, mx) in BuildDoors.WorldLeaves(d, a, r.Rot, r.Open))
+        int mask = BuildDoors.Mask(d, r.Open, r.Halves);
+        foreach (var (mn, mx) in BuildDoors.WorldLeaves(d, a, r.Rot, mask))
         {
             var c = (mn + mx) / 2; var sz = mx - mn;
             int pid = St.AddLive(new Piece { Kind = PieceKind.Box, Mat = glass ? Mat.Glass : PieceMat(r.Mat), Block = glass ? (sbyte)-1 : (sbyte)r.Mat, C = c, S = sz, FloorY = r.Y * Cell, MaxHp = DoorHp(d, r.Mat) });
@@ -311,7 +326,7 @@ public sealed class BaseBuilder
             int bx = _w.Obstacles.Add(new Rect2(new Vector2(mn.X, mn.Z), new Vector2(sz.X, sz.Z)), mn.Y, mx.Y);
             boxes.Add(bx); _boxRec[bx] = idx;
         }
-        foreach (var (mn, mx) in BuildDoors.WorldHandles(d, a, r.Rot, r.Open))
+        foreach (var (mn, mx) in BuildDoors.WorldHandles(d, a, r.Rot, mask))
         {
             int pid = St.AddLive(new Piece { Kind = PieceKind.Box, Mat = Mat.Steel, Block = -1, C = (mn + mx) / 2, S = mx - mn, FloorY = r.Y * Cell, MaxHp = DoorHp(d, r.Mat) });
             St.Pieces[pid].Hp = hp;
@@ -352,7 +367,10 @@ public sealed class BaseBuilder
         // ohne Zuteilung (wird in der Vorschau je Bild gerufen, Ober-QS P2-2)
         var (lo, hi) = BuildDoors.Bounds(d, a, rot);
         for (int x = lo.x; x < hi.x; x++) for (int y = lo.y; y < hi.y; y++) for (int z = lo.z; z < hi.z; z++)
-            if (_cell.ContainsKey((x, y, z)) || Reserved?.Invoke((x, y, z)) == true) return "hier steht schon etwas";
+            if (_cell.ContainsKey((x, y, z)) || _swing.ContainsKey((x, y, z)) || Reserved?.Invoke((x, y, z)) == true) return "hier steht schon etwas";
+        var (flo, fhi) = BuildDoors.FrontBounds(d, a, rot);   // Schiebetor: Reihe vor der Wand frei (ohne Zuteilung)
+        for (int x = flo.x; x < fhi.x; x++) for (int y = flo.y; y < fhi.y; y++) for (int z = flo.z; z < fhi.z; z++)
+            if (_cell.ContainsKey((x, y, z)) || _swing.ContainsKey((x, y, z)) || Reserved?.Invoke((x, y, z)) == true) return "vor der Wand ist kein Platz für das Tor";
         if (hi.y * Cell > _w.BuildMaxY) return $"zu hoch zum Bauen (Baugrenze {_w.BuildMaxY:0} m)";
         if (lo.y * Cell < _w.BedrockY) return "Grundgestein";
         string kit = KitOf(m);
@@ -367,29 +385,51 @@ public sealed class BaseBuilder
         return null;
     }
 
-    /// <summary>Öffnen/Schließen: nur bei Interaktion. Formt die vorhandenen Teile und Hindernisse um (Ober-QS P1-1: keine neuen Einträge, Liste bleibt konstant).</summary>
-    public string ToggleDoor(int idx)
+    /// <summary>Öffnen/Schließen: nur bei Interaktion. Formt die vorhandenen Teile und Hindernisse um (Ober-QS P1-1: keine neuen Einträge, Liste bleibt konstant).
+    /// hitPiece: getroffenes Teil – bei der Stalltür schaltet nur die getroffene Hälfte (Griff gehört zum Unterteil). Flügel-/Schiebetore brauchen freie Zellen vor der Wand.</summary>
+    public string ToggleDoor(int idx, int hitPiece = -1)
     {
         var r = Recs[idx];
         if (!r.Alive || BuildDoors.Find(r.Door) is not { } d) return "kein Öffnungsblock";
         if (!BuildDoors.Opens(d)) return $"{d.Name} lässt sich nicht öffnen";
         if (!_doorPieces.TryGetValue(idx, out var parts) || !_doorBoxes.TryGetValue(idx, out var boxes)) return "kein Öffnungsblock";
-        SyncDoorHp(idx);
-        r.Open = !r.Open;
         var a = (r.X, r.Y, r.Z);
+        bool open = r.Open; int halves = r.Halves;
+        if (d.Motion == DoorMotion.Stalltuer)
+        {
+            int leaf = hitPiece >= 0 && parts.IndexOf(hitPiece) == 1 ? 1 : 0;
+            halves ^= 1 << leaf; open = halves != 0;
+        }
+        else open = !open;
+        int mask = BuildDoors.Mask(d, open, halves);
+        var swing = BuildDoors.SwingCells(d, a, r.Rot, mask);
+        foreach (var c in swing)
+            if (_cell.ContainsKey(c) || Reserved?.Invoke(c) == true || (_swing.TryGetValue(c, out int o) && o != idx)) return $"{d.Name} stößt an – vor der Wand muss Platz sein";
+        SyncDoorHp(idx);
+        r.Open = open; r.Halves = halves;
+        SetSwing(idx, swing);
         int i = 0, bi = 0;
-        foreach (var (mn, mx) in BuildDoors.WorldLeaves(d, a, r.Rot, r.Open))
+        foreach (var (mn, mx) in BuildDoors.WorldLeaves(d, a, r.Rot, mask))
         {
             if (i < parts.Count) St.Reshape(parts[i], (mn + mx) / 2, mx - mn);
             if (bi < boxes.Count) _w.Obstacles.Move(boxes[bi], new Rect2(new Vector2(mn.X, mn.Z), new Vector2(mx.X - mn.X, mx.Z - mn.Z)), mn.Y, mx.Y);
             i++; bi++;
         }
-        foreach (var (mn, mx) in BuildDoors.WorldHandles(d, a, r.Rot, r.Open))
+        foreach (var (mn, mx) in BuildDoors.WorldHandles(d, a, r.Rot, mask))
         {
             if (i < parts.Count) St.Reshape(parts[i], (mn + mx) / 2, mx - mn);
             i++;
         }
         return null;
+    }
+
+    /// <summary>Reservierte Zellen vor der Wand für einen Öffnungsblock setzen (null = freigeben).</summary>
+    private void SetSwing(int idx, List<(int x, int y, int z)> cells)
+    {
+        List<(int, int, int)> drop = null;
+        foreach (var (c, o) in _swing) if (o == idx) (drop ??= new()).Add(c);
+        if (drop != null) foreach (var c in drop) _swing.Remove(c);
+        if (cells != null) foreach (var c in cells) _swing[c] = idx;
     }
 
     /// <summary>Gemeinsame Haltbarkeit aller Teile eines Öffnungsblocks (Ober-QS P2-1): der schwächste Teil zählt für alle.</summary>

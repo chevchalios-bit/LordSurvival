@@ -299,7 +299,7 @@ public partial class Player : CharacterBody3D
 
         KeepInWorld();
         if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("angriff")) && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
-        if (!BuildMode && InputMap.HasAction("nachladen") && Input.IsActionJustPressed("nachladen")) Reload();
+        if (!BuildMode && InputMap.HasAction(LordSurvival.Core.SN.S("nachladen")) && Input.IsActionJustPressed(LordSurvival.Core.SN.S("nachladen"))) Reload();
         ReloadStep(dt);
         AimStep(dt);
     }
@@ -311,7 +311,7 @@ public partial class Player : CharacterBody3D
     {
         var def = Weapons.WeaponDefs.Get(Craft.WeaponOf(Inv, Held) ?? "faust");
         bool want = def.Fern && !BuildMode && _reloadLeft < 0f && Input.MouseMode == Input.MouseModeEnum.Captured
-            && InputMap.HasAction("guertel_benutzen") && Input.IsActionPressed("guertel_benutzen");
+            && InputMap.HasAction(LordSurvival.Core.SN.S("guertel_benutzen")) && Input.IsActionPressed(LordSurvival.Core.SN.S("guertel_benutzen"));
         if (Aim <= 0f) _baseFov = Cam.Fov;
         float was = Aim;
         Aim = Mathf.MoveToward(Aim, want ? 1f : 0f, dt / 0.18f);

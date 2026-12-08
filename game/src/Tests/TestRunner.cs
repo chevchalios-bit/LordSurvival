@@ -68,6 +68,7 @@ public static partial class TestRunner
         Run(BloodMoonHordeLoad);
         Run(BloodSimpleBehaviour);
         Run(BloodCrowdSpikes);
+        Run(ObstaclePushOutCells);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);
@@ -92,6 +93,7 @@ public static partial class TestRunner
         Run(BlockBreakTest);
         Run(SameOutlineTest);
         Run(DoorBlocksTest);
+        Run(RuralDoorsTest);
         Run(VorbildHpTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
@@ -117,6 +119,7 @@ public static partial class TestRunner
         Run(SkirtTest);
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
+        Run(SettingsDefaultsTest);
         Run(StationFootprintTest);
         Run(MigrationTest);
         Run(ProgressionTest);
@@ -1375,6 +1378,17 @@ public static partial class TestRunner
             $"Felder {n}, Mitte ({cx:0.0}, {cz:0.0}) Drehung {yaw:0.00}, Feuer daneben abgewiesen {!second}, Block im Weg abgewiesen {!blocked}, gedreht {rx} × {rz}");
     }
 
+    private static void SettingsDefaultsTest()
+    {
+        // Ober-QS 8.12. P2: ältere Einstellungsdatei ohne neue Schlüssel lädt still mit Standardwerten
+        var cf = new ConfigFile();
+        cf.SetValue("einstellungen", "UiSounds", false);
+        var a = LordSurvival.UI.Menu.GameSettings.LoadFrom(cf);
+        var d = new LordSurvival.UI.Menu.GameSettings();
+        Check("Einstellungen: fehlende Schlüssel behalten Standard", a.HordePerPlayer == d.HordePerPlayer && d.HordePerPlayer == 8 && !a.UiSounds,
+            $"HordePerPlayer {a.HordePerPlayer} (Standard {d.HordePerPlayer}), UiSounds gelesen {a.UiSounds}");
+    }
+
     private static void BeltSelectTest()
     {
         // B41-6 / QS-A34: Gürteltasten wählen nur, nichts wird gegessen, getrunken oder angelegt
@@ -2149,6 +2163,115 @@ public static partial class TestRunner
             problems.Count == 0 ? $"Holz 500 … Stahl 10.000 für alle {Blocks.Count} Formen; Spiel/Vorbild: {string.Join(", ", times)}; v3 → v4 60 %/100 %/25 % erhalten" : string.Join("; ", problems.Take(8)));
     }
 
+    private static void RuralDoorsTest()
+    {
+        // Lord 8.12. 15:09 (Anfrage POI-Bauer Bauernhof): Scheunentor 4×3/5×3 (Flügel nach außen), Schiebetor 4×3, Hoftor 3×1/4×1, Stalltür 1×2 geteilt
+        var problems = new List<string>();
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var bb = new BaseBuilder(w, 991);
+        var inv = new Inventory();
+        inv.Add("bau_holz_satz", 200); inv.Add("bau_holz_block", 10); inv.Add("bau_blech_satz", 40); inv.Add("bau_stahl_satz", 40);
+        int y0 = 120;
+        bool Blocks(float x, float z0, float y)
+        {
+            for (float z = z0 - 1.5f; z <= z0 + 1.5f; z += 0.05f) { float px = x, pz = z; if (w.Obstacles.PushOut(ref px, ref pz, 0.3f, y, out int hit) && bb.RecOfBox(hit) >= 0) return true; }
+            return false;
+        }
+        int Rec(string k) => bb.Recs.FindLastIndex(r => r.Door == k && r.Alive);
+        // Vorschau ohne Zuteilung: FrontBounds = Schwenkzellen geschlossen, für jede Lage und Art (P2-2)
+        foreach (var fd in BuildDoors.All)
+            for (int rr = 0; rr < 4; rr++)
+            {
+                var (flo, fhi) = BuildDoors.FrontBounds(fd, (10, 20, 30), rr);
+                var fs = new HashSet<(int, int, int)>();
+                for (int x = flo.x; x < fhi.x; x++) for (int y = flo.y; y < fhi.y; y++) for (int z = flo.z; z < fhi.z; z++) fs.Add((x, y, z));
+                if (!fs.SetEquals(BuildDoors.SwingCells(fd, (10, 20, 30), rr, 0))) problems.Add($"{fd.Key} Lage {rr}: Vorschau-Reihe ≠ Schwenkzellen geschlossen");
+            }
+        {
+            var sd = BuildDoors.Find("schiebetor_4x3");
+            string pe = bb.CanPlaceDoor((300, y0, 300), sd.Key, BMat.Holz, 1, true, inv);
+            long al0 = System.GC.GetAllocatedBytesForCurrentThread();
+            for (int q = 0; q < 100; q++) bb.CanPlaceDoor((300, y0, 300), sd.Key, BMat.Holz, q & 3, true, inv);
+            long al = System.GC.GetAllocatedBytesForCurrentThread() - al0;
+            if (al > 0) problems.Add($"Vorschau Schiebetor belegt {al} B in 100 Aufrufen ({pe ?? "frei"})");
+        }
+        // Scheunentor 4×3: zu sperrt, Block vor der Wand verhindert das Öffnen, offen frei, Bauen im Schwenkbereich verweigert
+        string e0 = bb.TryPlaceDoor((60, y0, 60), "scheunentor_4x3", BMat.Holz, 0, true, inv);
+        int barn = Rec("scheunentor_4x3");
+        if (e0 != null || barn < 0) problems.Add($"Scheunentor setzen: {e0}");
+        else
+        {
+            if (!Blocks(62f, 60.5f, y0 + 0.1f)) problems.Add("Scheunentor zu lässt durch");
+            string pb = bb.TryPlace((60, y0, 59), BShape.Block, BMat.Holz, 0, true, inv);
+            int blk = bb.Recs.FindLastIndex(r => r.Door == null && r.Alive && r.X == 60 && r.Z == 59);
+            string blocked = bb.ToggleDoor(barn);
+            if (pb != null || blk < 0 || blocked == null || bb.Recs[barn].Open) problems.Add($"Scheunentor öffnet durch einen Block hindurch ({pb})");
+            if (blk >= 0) bb.Dismantle(blk, inv);
+            string op = bb.ToggleDoor(barn);
+            if (op != null || !bb.Recs[barn].Open || Blocks(62f, 60.5f, y0 + 0.1f)) problems.Add($"Scheunentor offen sperrt ({op})");
+            if (bb.TryPlace((60, y0, 59), BShape.Block, BMat.Holz, 0, true, inv) == null || !bb.Swing((63, y0 + 2, 58))) problems.Add("Bauen im Schwenkbereich des offenen Tors möglich");
+            bb.ToggleDoor(barn);
+            if (bb.Swing((60, y0, 59)) || bb.TryPlace((60, y0, 59), BShape.Block, BMat.Holz, 0, true, inv) != null) problems.Add("Schwenkbereich nach dem Schließen nicht frei");
+        }
+        // Schiebetor 4×3: hängt außen, läuft zur Seite; Platz daneben nötig
+        string e1 = bb.TryPlaceDoor((70, y0, 60), "schiebetor_4x3", BMat.Blech, 0, true, inv);
+        int slide = Rec("schiebetor_4x3");
+        if (e1 != null || slide < 0) problems.Add($"Schiebetor setzen: {e1}");
+        else
+        {
+            if (!bb.Swing((70, y0, 59)) || !Blocks(72f, 60f, y0 + 0.1f)) problems.Add("Schiebetor zu: hängt nicht vor der Öffnung");
+            if (bb.ToggleDoor(slide) != null || Blocks(72f, 60.3f, y0 + 0.1f) || !bb.Swing((75, y0 + 1, 59)) || bb.Swing((71, y0, 59))) problems.Add("Schiebetor offen falsch");
+        }
+        // Hoftor 3×1 im Zaun: 1 m hoch, offen frei
+        string e2 = bb.TryPlaceDoor((80, y0, 60), "hoftor_3x1", BMat.Holz, 0, true, inv);
+        int gate = Rec("hoftor_3x1");
+        if (e2 != null || gate < 0) problems.Add($"Hoftor setzen: {e2}");
+        else
+        {
+            bool shut = Blocks(81.5f, 60.5f, y0 + 0.1f);
+            bb.ToggleDoor(gate);
+            if (!shut || Blocks(81.5f, 60.5f, y0 + 0.1f)) problems.Add("Hoftor Kollision zu/offen falsch");
+            if (bb.DoorParts(gate).Any(p => bb.St.Pieces[p].C.Y + bb.St.Pieces[p].S.Y / 2 > y0 + 1.001f)) problems.Add("Hoftor höher als 1 m");
+        }
+        // Stalltür: Oberteil allein auf, Unterteil sperrt weiter; dann Unterteil; Spielstand hält beide Hälften
+        string e3 = bb.TryPlaceDoor((90, y0, 60), "stalltuer_1x2", BMat.Holz, 0, true, inv);
+        int stall = Rec("stalltuer_1x2");
+        if (e3 != null || stall < 0) problems.Add($"Stalltür setzen: {e3}");
+        else
+        {
+            var sp = bb.DoorParts(stall);
+            bb.ToggleDoor(stall, sp[1]);
+            var upper = bb.St.Pieces[sp[1]]; var lower = bb.St.Pieces[sp[0]];
+            if (bb.Recs[stall].Halves != 2 || !Blocks(90.5f, 60.5f, y0 + 0.1f) || upper.S.Z < 0.9f || lower.S.Z > 0.1f) problems.Add($"Stalltür Oberteil: Hälften {bb.Recs[stall].Halves}");
+            bb.ToggleDoor(stall, sp[0]);
+            if (bb.Recs[stall].Halves != 3 || !bb.Recs[stall].Open || Blocks(90.5f, 60.5f, y0 + 0.1f)) problems.Add($"Stalltür ganz offen: Hälften {bb.Recs[stall].Halves}");
+            int nBox = w.Obstacles.Boxes.Count, nPc = bb.St.Pieces.Count, nCell = w.Obstacles.CellEntries;
+            for (int i = 0; i < 250; i++) { bb.ToggleDoor(stall, sp[i & 1]); foreach (int o in new[] { barn, slide, gate }) if (o >= 0) bb.ToggleDoor(o); }
+            if (w.Obstacles.Boxes.Count != nBox || bb.St.Pieces.Count != nPc || w.Obstacles.CellEntries != nCell) problems.Add("Umschalten wächst");
+            bb.ToggleDoor(stall, sp[0]);   // Unterteil zu → Hälften 2
+            var bb2 = new BaseBuilder(w, 990);
+            foreach (var r in bb.Export()) bb2.Add(r);
+            var s2 = bb2.Recs.FirstOrDefault(r => r.Door == "stalltuer_1x2");
+            if (s2 == null || s2.Halves != bb.Recs[stall].Halves || (barn >= 0 && bb2.Swing((60, y0, 59)) != bb.Recs[barn].Open)) problems.Add($"Spielstand: Stalltür {s2?.Halves} statt {bb.Recs[stall].Halves}, Scheunentor-Schwenkbereich");
+            // alter Stand ohne Halves (Feld fehlt → 0): Stalltür lädt zu, andere Tore behalten Open, Halves wird 0
+            var bb3 = new BaseBuilder(w, 989);
+            int os = bb3.Add(new BuildRec { X = 200, Y = y0, Z = 200, Door = "stalltuer_1x2", Mat = BMat.Holz, Open = true, Hp = 0 });
+            int ob = bb3.Add(new BuildRec { X = 210, Y = y0, Z = 200, Door = "scheunentor_4x3", Mat = BMat.Holz, Open = true, Halves = 3, Hp = 0 });
+            if (bb3.Recs[os].Open || bb3.Recs[os].Halves != 0 || !bb3.Recs[ob].Open || bb3.Recs[ob].Halves != 0 || !bb3.Swing((210, y0, 199)))
+                problems.Add("alter Spielstand ohne Halves lädt falsch");
+        }
+        // alle neuen Blöcke: Kosten, Haltbarkeit, Formenmenü-Liste
+        foreach (var k in new[] { "scheunentor_4x3", "scheunentor_5x3", "schiebetor_4x3", "hoftor_3x1", "hoftor_4x1", "stalltuer_1x2" })
+        {
+            var d = BuildDoors.Find(k);
+            if (d == null) { problems.Add($"{k} fehlt"); continue; }
+            if (BaseBuilder.DoorHp(d, BMat.Holz) <= 0 || !BaseBuilder.DoorMatOk(d, BMat.Stahl)) problems.Add($"{k} Werte");
+        }
+        if (bb.TryPlaceDoor((100, y0, 60), "scheunentor_5x3", BMat.Stahl, 1, true, inv) != null) problems.Add("Scheunentor 5×3 Lage 1 nicht setzbar");
+        Check("Ländliche Öffnungsblöcke (Lord 8.12.): Scheunentor nach außen, Schiebetor, Hoftor, geteilte Stalltür; Schwenkbereich frei halten, Spielstand", problems.Count == 0,
+            problems.Count == 0 ? "6 neue Blöcke; Schwenk-/Laufbereich vor der Wand reserviert, Öffnen gegen Hindernis verweigert, Stalltür Hälften einzeln, 1.000 Umschaltungen konstant" : string.Join("; ", problems.Take(8)));
+    }
+
     private static void DoorBlocksTest()
     {
         // M2-27h (Lord 8.12., MASSSTAB 3.2 Liste M): Öffnungen aus ganzen Blöcken. Maße, Kollision zu/offen, Halt, Spielstand, Rückbau.
@@ -2161,9 +2284,12 @@ public static partial class TestRunner
             foreach (bool open in new[] { false, true })
                 foreach (var (mn, mx) in BuildDoors.Leaves(d, open))
                 {
-                    if (mn.X < -eps || mn.Y < -eps || mn.Z < -eps || mx.X > d.W + eps || mx.Y > rows + eps || mx.Z > 1 + eps) problems.Add($"{d.Key} {(open ? "offen" : "zu")}: Blatt ragt aus den eigenen Zellen");
+                    // Flügel- und Schiebetore dürfen vor die Wand ragen (z < 0), aber nie in die Tiefe der Zellen hinter der Öffnung
+                    if (!BuildDoors.Outside(d) && (mn.X < -eps || mn.Y < -eps || mn.Z < -eps || mx.X > d.W + eps || mx.Y > rows + eps || mx.Z > 1 + eps)) problems.Add($"{d.Key} {(open ? "offen" : "zu")}: Blatt ragt aus den eigenen Zellen");
+                    if (BuildDoors.Outside(d) && (mn.Y < -eps || mx.Y > rows + eps || mx.Z > 1 + eps || mn.Z < -d.W / 2f - eps)) problems.Add($"{d.Key} {(open ? "offen" : "zu")}: Blatt außerhalb des Schwenkbereichs");
                     float th = MathF.Min(mx.X - mn.X, MathF.Min(mx.Y - mn.Y, mx.Z - mn.Z));
-                    bool thOk = d.Motion switch { DoorMotion.Fest => th >= 0.01f - eps && th <= 0.02f + eps, DoorMotion.Sektionaltor => th <= 0.10f + eps && th >= 0.04f, _ => th >= 0.04f - eps && th <= 0.06f + eps };
+                    bool tor = d.Motion is DoorMotion.Sektionaltor or DoorMotion.Schiebetor || (d.Motion == DoorMotion.Fluegeltor && d.H >= 2);
+                    bool thOk = d.Motion == DoorMotion.Fest ? th >= 0.01f - eps && th <= 0.02f + eps : tor ? th <= 0.10f + eps && th >= 0.04f : th >= 0.04f - eps && th <= 0.06f + eps;
                     if (!thOk) problems.Add($"{d.Key}: Blattstärke {th:0.000} m");
                 }
             // geschlossen: Blatt füllt die Blockfläche (Fuge ≤ 2 cm je Seite)
@@ -2176,10 +2302,12 @@ public static partial class TestRunner
             {
                 // offen: lichte Breite je Türblock ≥ 0,80 m und Höhe ≥ 1,875 m (Luke: lichte Fläche ≥ 0,80 × 0,80)
                 var op = BuildDoors.Leaves(d, true);
-                float free = d.W - op.Where(b => b.max.Y - b.min.Y > 0.5f).Sum(b => b.max.X - b.min.X);
+                // nur der Teil eines Blatts, der in der Öffnung (0 … W) liegt, verengt sie (Schiebetor läuft daneben)
+                float free = d.W - op.Where(b => b.max.Y - b.min.Y > 0.5f).Sum(b => MathF.Max(0, MathF.Min(b.max.X, d.W) - MathF.Max(b.min.X, 0)));
                 float freeH = d.Motion == DoorMotion.Sektionaltor ? op.Min(b => b.min.Y) : rows;
                 if (d.Motion == DoorMotion.Luke) { free = 1 - op[0].max.Z; freeH = 1; }
-                if (free < 0.80f * (d.Motion == DoorMotion.Luke ? 1 : d.W) - eps || (d.Motion != DoorMotion.Luke && freeH < 1.875f - eps)) problems.Add($"{d.Key}: offen lichte {free:0.00} × {freeH:0.00} m");
+                bool fenceGate = d.H == 1 && d.Motion == DoorMotion.Fluegeltor;   // Hoftor im 1-m-Zaun: Durchgang über die volle Zaunhöhe
+                if (free < 0.80f * (d.Motion == DoorMotion.Luke ? 1 : d.W) - eps || (d.Motion != DoorMotion.Luke && !fenceGate && freeH < 1.875f - eps)) problems.Add($"{d.Key}: offen lichte {free:0.00} × {freeH:0.00} m");
                 info.Add($"{d.Key} lichte {free:0.00}×{(d.Motion == DoorMotion.Luke ? free : freeH):0.00}");
                 foreach (var (hn, hx) in BuildDoors.Handles(d, false)) if (hn.Y < 1.0f - 0.016f || hx.Y > 1.05f + 0.016f) problems.Add($"{d.Key}: Klinke auf {(hn.Y + hx.Y) / 2:0.00} m");
             }
@@ -2193,6 +2321,7 @@ public static partial class TestRunner
                     {
                         var mid = (mn + mx) / 2;
                         var c = ((int)MathF.Floor(mid.X), (int)MathF.Floor(mid.Y), (int)MathF.Floor(mid.Z));
+                        if (BuildDoors.Outside(d)) continue;   // geprüft über SwingCells
                         if (!cells.Contains(c) && !(d.W > 1 || rows > 1)) problems.Add($"{d.Key} Lage {rot}: Blatt außerhalb");
                         foreach (var corner in new[] { mn, mx })
                             if (!cells.Any(q => corner.X >= q.Item1 - eps && corner.X <= q.Item1 + 1 + eps && corner.Y >= q.Item2 - eps && corner.Y <= q.Item2 + 1 + eps && corner.Z >= q.Item3 - eps && corner.Z <= q.Item3 + 1 + eps))
