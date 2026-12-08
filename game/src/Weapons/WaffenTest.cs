@@ -414,14 +414,17 @@ public static class WaffenTest
             foreach (var w in new[] { "rohr", "keule", "machete", "axt", "vorschlaghammer", "spitzhacke" })
             {
                 id = w; rig.DebugPhase = null; for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
-                var (vRuhe, tRuhe, _) = rig.SichtWerte(cam); float hfRuhe = rig.HandflaecheZurKamera(cam);
+                var (vRuhe, tRuhe, _) = rig.SichtWerte(cam); float hfRuhe = rig.HandflaecheZurKamera(cam); float hgRuhe = rig.HandgelenkWinkel().gesamt;
                 rig.DebugPhase = WeaponDefs.Get(w).Treffer; for (int i = 0; i < 30; i++) rig._Process(1f / 60f);
                 var (verdeckt, text, kl) = rig.SichtWerte(cam);
                 bool zweihand = WeaponDefs.Get(w).Haende >= 2;
                 // Beidhänder: Regie-Clip (Bild-QS frei 15:45), höchstens ein Mittelglied knapp hinter dem Stiel
                 // Bild-QS 8.12. 17:20: Einhänder zeigen in Ruhe und Treffen den Handrücken (Handfläche von der Kamera weg)
                 float hfTreffer = rig.HandflaecheZurKamera(cam);
-                bool okW = (zweihand || (hfRuhe < 0f && hfTreffer < 0f)) && verdeckt <= (zweihand ? 1 : 0) && (!zweihand || kl is Vector3 k && k.Z < -0.3f && k.Y < 0f);
+                // 8.12. 17:50 Regie-Clips Einhänder (Handrücken zur Kamera): von hinten gesehen liegen die Mittelglieder natürlich hinter dem Stiel,
+                // Maßstab ist deshalb Handrücken + Handgelenk (Liste D: Ruhe ≤ 25°, Schwung ≤ 30°); Beidhänder weiter über die Sehstrahl-Zählung
+                float hgTreffer = rig.HandgelenkWinkel().gesamt;
+                bool okW = (zweihand || (hfRuhe < 0f && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 30f)) && (!zweihand || verdeckt <= 1) && (!zweihand || kl is Vector3 k && k.Z < -0.3f && k.Y < 0f);
                 ok &= okW;
                 sb.Append($"{w}: Ruhe {tRuhe}| Treffer {text}" + (zweihand ? $"Schneide {kl?.X:0.00},{kl?.Y:0.00},{kl?.Z:0.00}; " : ""));
             }
