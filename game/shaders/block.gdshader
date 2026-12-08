@@ -40,6 +40,8 @@ uniform float schmutz = 0.35;              // Schmutz und Regenläufer an Wände
 uniform float normal_staerke = 1.0;
 uniform float metall = 0.0;                // Scans ohne Metallkarte: Metallanteil von Hand (Stahl, Blech)
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
+uniform float tapete = 0.0;                // > 0: Tapete auf dem Putz-Scan (Muster je Raum, verblasst, Flecken, abgelöste Bahnen)
+uniform float glanz = 1.0;                 // Faktor auf die Rauheit (< 1 = lasiert/lackiert)
 
 #include "res://shaders/schaden.gdshaderinc"
 
@@ -171,6 +173,74 @@ void fragment() {
 	col = mix(col, col * vec3(0.72, 0.68, 0.62), fl * flecken);
 	orm.g = mix(orm.g, min(orm.g + 0.15, 1.0), fl * flecken);
 	bool wall = abs(n.y) < 0.6;
+	if (tapete > 0.0 && wall) {
+		// Tapete (Musterhaus 8.12., Zielbilder Z44/S13–S18): Muster je Raum über eine Zelle 5 m, ein Stück in den Raum
+		// hinein abgetastet (beide Seiten einer Zwischenwand dürfen verschieden sein). Bahnen 0,53 m mit Stoß, Rapport versetzt.
+		vec2 raum = floor((wpos.xz + n.xz * 0.6) / 5.0);
+		vec2 hr = hash2(raum + floor(wpos.y / 3.0) * 7.0 + 91.0);
+		int art = int(hr.x * 4.0);
+		float u = fp.x, v = fp.y;
+		float bahn = floor(u / 0.53);
+		float vb = v + hash2(vec2(bahn, 5.0)).x * 0.04;            // Bahnen leicht verschoben geklebt
+		vec3 grund_t[4] = vec3[](vec3(0.30, 0.24, 0.15), vec3(0.17, 0.20, 0.15), vec3(0.28, 0.20, 0.16), vec3(0.20, 0.21, 0.24));   // linear, gedeckt (Altbau 60er–80er)
+		vec3 druck_t[4] = vec3[](vec3(0.14, 0.10, 0.06), vec3(0.08, 0.11, 0.07), vec3(0.40, 0.31, 0.24), vec3(0.09, 0.10, 0.14));
+		vec3 grund = grund_t[art], druck = druck_t[art];
+		float m = 0.0;
+		float fw = max(length(fwidth(fp)), 1e-4);
+		if (art == 0) {
+			// Streifen: breit/schmal im Wechsel, feine Linie
+			float x = fract(u / 0.09);
+			m = smoothstep(0.62 - fw * 11.0, 0.62 + fw * 11.0, x) * 0.7 + (1.0 - smoothstep(0.0, 0.05 + fw * 11.0, abs(x - 0.31))) * 0.5;
+		} else if (art == 1) {
+			// Rautengitter mit Blütenpunkt (Rapport 0,16 × 0,2 m)
+			vec2 q = vec2(u / 0.16, vb / 0.2);
+			vec2 g = fract(vec2(q.x + q.y, q.x - q.y)) - 0.5;
+			float linie = 1.0 - smoothstep(0.02, 0.05 + fw * 8.0, min(abs(g.x), abs(g.y)) * 0.16);
+			vec2 c = fract(q) - 0.5;
+			float punkt = 1.0 - smoothstep(0.07, 0.1 + fw * 8.0, length(c * vec2(0.16, 0.2)) * 2.5);
+			m = max(linie * 0.6, punkt);
+		} else if (art == 2) {
+			// Medaillon (Damast-ähnlich): versetzte Ellipsen mit Ring, Rapport 0,26 × 0,34 m
+			vec2 q = vec2(u / 0.26, vb / 0.34);
+			q.x += 0.5 * mod(floor(q.y), 2.0);
+			vec2 c = (fract(q) - 0.5) * vec2(0.26, 0.34);
+			float r = length(c * vec2(1.0, 0.75));
+			float ring = 1.0 - smoothstep(0.004, 0.009 + fw, abs(r - 0.075));
+			float kern = 1.0 - smoothstep(0.03, 0.036 + fw, length(c * vec2(1.6, 0.9)));
+			float blatt = (1.0 - smoothstep(0.004, 0.01 + fw, abs(abs(c.x) - 0.6 * abs(c.y) - 0.02))) * step(r, 0.07);
+			m = max(max(ring, kern), blatt * 0.8);
+		} else {
+			// Raufaser/uni: nur Körnung
+			m = 0.0;
+		}
+		// in der Ferne Mittelton statt Flimmern
+		m = mix(m, 0.18, smoothstep(0.004, 0.012, fw));
+		vec3 tp = mix(grund, druck, m * 0.8);
+		float korn = vnoise(fp * 220.0) * 0.5 + vnoise(fp * 61.0) * 0.5;
+		tp *= 0.92 + 0.12 * korn;
+		// Alterung: verblasst/vergilbt, von oben Wasserflecken mit braunem Rand, Bahnstöße dunkel und leicht offen
+		float alter = 0.5 + 0.5 * vnoise(fp * 0.4 + 3.0);
+		tp = mix(tp, vec3(dot(tp, vec3(0.3, 0.59, 0.11))) * vec3(1.08, 1.0, 0.82), 0.35 * alter);
+		float wf = vnoise(vec2(u * 0.6, v * 0.45) + 17.0) * 0.7 + vnoise(fp * 2.3) * 0.3;
+		float oben = smoothstep(0.2, 0.9, fract(v / 3.0));
+		float fleck = smoothstep(0.70, 0.78, wf + oben * 0.12);
+		float fleck_rand = fleck * (1.0 - smoothstep(0.78, 0.81, wf + oben * 0.12));
+		tp = mix(tp, tp * vec3(0.82, 0.74, 0.58), fleck * 0.6);
+		tp *= 1.0 - 0.35 * fleck_rand;
+		float st = min(fract(u / 0.53), 1.0 - fract(u / 0.53)) * 0.53;
+		float stoss = 1.0 - smoothstep(0.0006, 0.0018 + fw, st);
+		tp *= 1.0 - 0.3 * stoss;
+		// abgelöste Stellen: an Stößen und unter Wasserflecken, darunter der Putz (Scan), Kante hell (Papierrand)
+		float los = vnoise(fp * vec2(4.0, 3.0) + bahn * 3.7) * 0.7 + vnoise(fp * 11.0) * 0.3;   // isotrop: Fetzen statt Längsrisse
+		float naht = (1.0 - smoothstep(0.0, 0.05, st)) * step(0.6, hash2(vec2(bahn, floor(v / 0.8))).x);   // nur einzelne Stöße lösen sich
+		float ab_w = los * 0.7 + naht * 0.25 + fleck * 0.1 + oben * 0.05;
+		float ab = smoothstep(0.74, 0.755, ab_w) * tapete;
+		float kante = ab * (1.0 - smoothstep(0.755, 0.775, ab_w));
+		col = mix(tp, col * 0.9, ab);
+		col = mix(col, tp * 1.25, kante * 0.7);
+		orm.g = mix(0.72, orm.g, ab);                                // Papier matt, Putz wie Scan
+		nw = normalize(mix(nw, n, 0.8 * (1.0 - ab)));               // Papier glatt, Putzrelief nur in den Fehlstellen
+	}
 	if (wall && schmutz > 0.0) {
 		float along = abs(n.x) > abs(n.z) ? wpos.z : wpos.x;
 		// Regenläufer wie in echt: schmale, leicht wandernde Spuren, die unter der Geschosskante (alle 3 m) beginnen und nach unten
@@ -187,7 +257,7 @@ void fragment() {
 		col *= 1.0 - schmutz * (0.0 * streak + 0.25 * foot * vnoise(vec2(along * 1.7, 3.0)));
 	}
 	col *= COLOR.rgb;
-	float rough = orm.g;
+	float rough = orm.g * glanz;
 	float ao = orm.r;
 	float met = max(orm.b, metall);
 	if (bruch.x > 0.5) {
