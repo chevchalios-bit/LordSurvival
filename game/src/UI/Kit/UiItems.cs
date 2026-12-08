@@ -13,7 +13,7 @@ public static class UiItems
         ["verband"] = "verband", ["schiene"] = "schiene", ["stoff"] = "stoff", ["schrott"] = "schrott", ["holz"] = "holz", ["rohr"] = "nagel",
         ["vorschlaghammer"] = "hammer", ["spitzhacke"] = "spitzhacke", ["axt"] = "axt", ["schaufel"] = "schaufel", ["sicherung"] = "sicherung",
         ["schatzkarte"] = "karte", ["antibiotika"] = "pille", ["forschungsakte"] = "akte", ["laborbesteck"] = "kolben", ["auftragsgut"] = "paket",
-        ["marken"] = "muenze", ["keule"] = "keule", ["machete"] = "messer", ["naegel"] = "nagel", ["brett"] = "brett", ["blech"] = "blech",
+        ["makarov_pm"] = "pistole", ["munition_9x18"] = "muni", ["marken"] = "muenze", ["keule"] = "keule", ["machete"] = "messer", ["naegel"] = "nagel", ["brett"] = "brett", ["blech"] = "blech",
         ["holzkohle"] = "kohle", ["eintopf"] = "eintopf", ["lagerfeuer"] = "feuer", ["werkbank"] = "werkbank", ["schmiede"] = "amboss",
         ["chemiestation"] = "kolben", ["betonmischer"] = "mischer", ["schlafsack"] = "schlafsack", ["kochtopf"] = "topf", ["stein"] = "stein",
         ["lehm"] = "stein", ["zement"] = "sack", ["betonmischung"] = "sack", ["moertel"] = "sack", ["ziegel"] = "ziegel",

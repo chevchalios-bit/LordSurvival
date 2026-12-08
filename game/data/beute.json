@@ -1378,6 +1378,54 @@
      "sehr_selten"
     ]
    ]
+  },
+  "feuerwehrspind": {
+   "name": "Feuerwehrspind",
+   "ul": "fireStationLocker/toolBox",
+   "teile": [
+    [
+     "werkzeug_basis",
+     "eher_oft"
+    ],
+    [
+     "arznei_haeufig",
+     "oft"
+    ],
+    [
+     "textil",
+     "mittel"
+    ],
+    [
+     "werkzeug_schwer",
+     "selten"
+    ],
+    [
+     "arznei_mittel",
+     "selten"
+    ]
+   ]
+  },
+  "schreibtisch": {
+   "name": "Schreibtisch",
+   "ul": "desk/filingCabinet",
+   "teile": [
+    [
+     "papier",
+     "eher_oft"
+    ],
+    [
+     "muell_1",
+     "mittel"
+    ],
+    [
+     "wertsachen",
+     "selten"
+    ],
+    [
+     "muell_3",
+     "sehr_selten"
+    ]
+   ]
   }
  },
  "zombie_beutel": {
@@ -1548,6 +1596,42 @@
     "werkzeugkiste": 6,
     "technik": 2,
     "muell": 2
+   }
+  },
+  "feuerwehr": {
+   "kisten": {
+    "feuerwehrspind": 5,
+    "werkzeugkiste": 2,
+    "arzneischrank": 2,
+    "regal": 1
+   }
+  },
+  "schule": {
+   "kisten": {
+    "schreibtisch": 5,
+    "aktenschrank": 2,
+    "regal": 2,
+    "muell": 2
+   }
+  },
+  "schule_labor": {
+   "kisten": {
+    "laborschrank": 3,
+    "arzneischrank": 1
+   }
+  },
+  "krankenhaus": {
+   "kisten": {
+    "arzneischrank": 5,
+    "apothekenregal": 1,
+    "regal": 2,
+    "muell": 2
+   }
+  },
+  "krankenhaus_apotheke": {
+   "kisten": {
+    "apothekenregal": 3,
+    "laborschrank": 1
    }
   }
  }

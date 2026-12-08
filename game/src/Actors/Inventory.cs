@@ -194,7 +194,8 @@ public sealed class Inventory
 
     public static readonly string[] LootTables = { "haus", "scheune", "laden", "bunker_vorrat", "bunker_technik", "bunker_kranken", "bunker_lager", "keller",
         "bunker_labor", "bunker_archiv", "bunker_geheim", "bunker_sicherung", "kueche", "schlafzimmer", "lager", "werkstatt",
-        "apotheke", "baeckerei", "supermarkt", "autowerkstatt" };   // Gewerbe (POI-Bauer 2, ls-gen-3.1)
+        "apotheke", "baeckerei", "supermarkt", "autowerkstatt",
+        "feuerwehr", "schule", "schule_labor", "krankenhaus", "krankenhaus_apotheke" };   // Großbauten (POI-Bauer 3)   // Gewerbe (POI-Bauer 2, ls-gen-3.1)
 
     /// <summary>Beute einer Kiste aus game/data/beute.json (R-L1–R-L3); Zustand des Gebäudes ändert Würfe und Gewichte.</summary>
     public static Dictionary<string, int> RollLoot(ulong seed, string table, LootState state = LootState.Normal, int lootStage = 1) => LootData.Roll(seed, table, state, lootStage);
