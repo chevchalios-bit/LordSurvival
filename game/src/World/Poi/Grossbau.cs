@@ -1181,6 +1181,41 @@ public static class Grossbau
             if (Platz(bk)) { Prop(bk, G(bk), ho.Item1 == 0 ? new Vector3(1.8f, 0.12f, 0.6f) : new Vector3(0.6f, 0.12f, 1.8f), "Absperrung", Mat.Wood); teile++; }
         }
 
+        // Panzersperren (drei gekreuzte Stahlträger) und Spanische Reiter aus Holz im Lot: Vorbild 7 Days/Zielbilder (Straßensperren um Polizei,
+        // Krankenhaus, Militär, Gefängnis, Bunker); nie vor Türen und Toren
+        if (wall || r.Chance(0.4))
+        {
+            int nSp = (wall ? r.Int(4, 9) : r.Int(2, 4)) + (p.State == PoiState.Intakt ? 0 : 2);
+            var aussen = c.Aussen[0].OrderBy(k => k).ToList();
+            for (int v = 0; v < nSp * 8 && nSp > 0 && aussen.Count > 0; v++)
+            {
+                var (x, z) = aussen[r.Int(0, aussen.Count)];
+                if (Aus(x, z, 0) is not { } o) continue;
+                var at = new Vector2(x + 0.5f + o.Item1 * r.Range(3.2f, 6f), z + 0.5f + o.Item2 * r.Range(3.2f, 6f)) + new Vector2(r.Range(-1f, 1f), r.Range(-1f, 1f));
+                if (!Platz(at)) continue;
+                float y = G(at);
+                if (r.Chance(0.6))
+                {
+                    float l = 1.5f, d = 0.14f;   // Igel: Träger in drei Achsen, unten eingesunken
+                    p.Props.Add((new Vector3(at.X, y + 0.55f, at.Y), new Vector3(l, d, d), "Panzersperre", Mat.Steel));
+                    p.Props.Add((new Vector3(at.X, y + 0.55f, at.Y), new Vector3(d, l * 0.75f, d), "Panzersperre", Mat.Steel));
+                    p.Props.Add((new Vector3(at.X, y + 0.55f, at.Y), new Vector3(d, d, l), "Panzersperre", Mat.Steel));
+                }
+                else
+                {
+                    bool ax = o.Item1 == 0;   // Spanischer Reiter: Längsbalken, Querhölzer
+                    p.Props.Add((new Vector3(at.X, y + 0.55f, at.Y), ax ? new Vector3(2.6f, 0.16f, 0.16f) : new Vector3(0.16f, 0.16f, 2.6f), "Reiter", Mat.Wood));
+                    for (int q = -1; q <= 1; q++)
+                    {
+                        var qa = at + (ax ? new Vector2(q * 1.0f, 0) : new Vector2(0, q * 1.0f));
+                        p.Props.Add((new Vector3(qa.X, y + 0.55f, qa.Y), ax ? new Vector3(0.1f, 1.1f, 0.1f) : new Vector3(0.1f, 1.1f, 0.1f), "Reiter", Mat.Wood));
+                        p.Props.Add((new Vector3(qa.X, y + 0.55f, qa.Y), ax ? new Vector3(0.1f, 0.1f, 1.2f) : new Vector3(1.2f, 0.1f, 0.1f), "Reiter", Mat.Wood));
+                    }
+                }
+                teile++; nSp--;
+            }
+        }
+
         // S1: Paletten, Fässer, Holzstapel und Schutthaufen an den Außenwänden bis zur Mindestzahl
         int soll = p.State switch { PoiState.Ruine => 15, PoiState.Zerstoert => 12, _ => 8 } + c.Fp[0].Count / 120;
         var wand = c.Aussen[0].Where(k => !c.Ops.ContainsKey((k.x, k.z, 0)) || c.Ops[(k.x, k.z, 0)] is Op.Fenster or Op.KeinFenster).OrderBy(k => k).ToList();
