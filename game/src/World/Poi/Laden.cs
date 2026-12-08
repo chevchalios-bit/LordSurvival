@@ -140,6 +140,7 @@ internal static class Laden
         if (art == Art.Apotheke) PharmacyCross(g, F, door, form);
         Steps(g);
         Leaves(g);
+        Wreck(g);
         // Müll und Streugut (Zielbilder Z36/Z37): vor der Front dichter, hinten weniger
         Litter(g, Strip(b, b.DoorSide, 4f), 0.25f);
         Litter(g, Strip(b, (b.DoorSide + 2) % 4, 2f), 0.15f);
@@ -163,6 +164,7 @@ internal static class Laden
     /// <summary>Apothekenzeichen: Ausleger mit Kreuz (aus Teilen) neben der Tür, quer zur Fassade.</summary>
     private static void PharmacyCross(Bau g, int F, int door, int form)
     {
+        if (g.B.State == PoiState.Ruine) return;   // Wand weg: kein Ausleger in der Luft
         var o = OutV(F); var along = AlongX(F) ? new Vector2(1, 0) : new Vector2(0, 1);
         var c = WallCell(g, F, door);
         var at = new Vector2(c.x + 0.5f, c.z + 0.5f) + along * 1.5f + o * 0.55f;
@@ -235,7 +237,7 @@ internal static class Laden
         // Stehtisch/Sitzecke am Schaufenster: kleiner Tisch mit zwei Stühlen
         var tc = Inward(g, F, door + (door - lo > hi - door ? -2 : 2), 2);
         if (Free(g, tc.x, tc.z) && g.State != PoiState.Ruine) { TableSet(g, new Vector2(tc.x + 0.5f, tc.z + 0.5f), AlongX(F), 2); g.Used.Add(tc); }
-        if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => RoomAt(g, x, z) == RoomAt(g, tc.x, tc.z) && AtWall(g, x, z)) is (int, int) c2) Crate(g, c2.Item1, c2.Item2, "laden");
+        if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => RoomAt(g, x, z) == RoomAt(g, tc.x, tc.z) && AtWall(g, x, z)) is (int, int) c2) Crate(g, c2.Item1, c2.Item2, "baeckerei");
     }
 
     /// <summary>Apotheke: Tresen (HV-Tisch) quer, dahinter hohe Regale an der Trennwand, Sichtwahl-Gondel im Kundenraum.</summary>
@@ -281,7 +283,7 @@ internal static class Laden
         }
         // Arzneikisten hinter dem Tresen
         var behind = Inward(g, F, gap == lo + 1 ? hi - 1 : lo + 1, kt + 1 <= k2 - 1 ? kt + 1 : k2);
-        Crate(g, behind.x, behind.z, "laden");
+        Crate(g, behind.x, behind.z, "apotheke");
     }
 
     /// <summary>Hinterer Raum: Lager (Schwerlastregale, Paletten, Kisten), Backstube (Backofen aus Ziegel mit Schornstein, Arbeitsflächen,
@@ -319,7 +321,7 @@ internal static class Laden
                 for (int i = 0; i < n; i++) Prop(g, new Vector3(sc.Item1 + 0.3f + (i % 2) * 0.4f, g.Yg + 0.15f + (i / 2) * 0.3f, sc.Item2 + 0.5f), new Vector3(0.38f, 0.28f, 0.6f), "Mehlsack", Mat.Plaster);
                 g.Used.Add(sc);
             }
-            if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InRoom(x, z) && AtWall(g, x, z)) is (int, int) kc) Crate(g, kc.Item1, kc.Item2, "kueche");
+            if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InRoom(x, z) && AtWall(g, x, z)) is (int, int) kc) Crate(g, kc.Item1, kc.Item2, "baeckerei");
             return;
         }
         // Lager / Rezeptur: Schwerlastregale an den Wänden, Paletten, Kisten

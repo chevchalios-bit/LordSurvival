@@ -114,6 +114,7 @@ internal static class Supermarkt
         }
         Steps(g);
         Leaves(g);
+        Wreck(g);
         // Müll und Streugut (Zielbilder Z36/Z37): vor der Front dichter, hinten weniger
         Litter(g, Strip(b, b.DoorSide, 8f), 0.25f);
         Litter(g, Strip(b, (b.DoorSide + 2) % 4, 4f), 0.15f);
@@ -183,7 +184,7 @@ internal static class Supermarkt
             Cart(g, new Vector2(c.x + 0.5f, c.z + 0.5f), g.R.Chance(0.2));
         }
         for (int i = 0; i < 4; i++)
-            if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => RoomAt(g, x, z) == front && AtWall(g, x, z)) is (int, int) c) Crate(g, c.Item1, c.Item2, "laden");
+            if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => RoomAt(g, x, z) == front && AtWall(g, x, z)) is (int, int) c) Crate(g, c.Item1, c.Item2, "supermarkt");
         Flight(g, 10, FoodMats, front);
     }
 
@@ -227,7 +228,7 @@ internal static class Supermarkt
         var c0 = WallCell(g, B, info.Gate); var c1 = WallCell(g, B, info.Gate + 3);
         var mid = new Vector2((c0.x + c1.x) / 2f + 0.5f, (c0.z + c1.z) / 2f + 0.5f) - OutV(B) * 0.3f;
         Vector3 S(float a, float h, float t) => AlongX(B) ? new Vector3(a, h, t) : new Vector3(t, h, a);
-        Prop(g, new Vector3(mid.X, g.Yg + g.GateH - 0.2f, mid.Y), S(3.95f, 0.38f, 0.38f), "Rolltor", Mat.Steel);
+        Prop(g, new Vector3(mid.X, g.Ruine ? g.Yg + 0.19f : g.Yg + g.GateH - 0.2f, mid.Y), S(3.95f, 0.38f, 0.38f), "Rolltor", Mat.Steel);
         if (!g.Ruine)
         {
             float down = g.Intakt ? g.R.Range(0.5f, 2.2f) : 0.3f;

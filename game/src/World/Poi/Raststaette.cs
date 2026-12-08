@@ -157,6 +157,7 @@ internal static class Raststaette
         }
         Steps(g);
         Leaves(g);
+        Wreck(g);
         // Müll und Streugut (Zielbilder Z36/Z37): vor der Front dichter, hinten weniger
         Litter(g, Strip(b, b.DoorSide, 10f), 0.25f);
         Litter(g, Strip(b, (b.DoorSide + 2) % 4, 2f), 0.15f);

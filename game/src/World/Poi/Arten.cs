@@ -17,16 +17,16 @@ public static partial class PoiBlocks
     static partial void RegisterKinds()
     {
         // POI-Bauer 2 (Gewerbe, POI-Plan P3)
-        Kinds[BuildingKind.Shop] = Laden.Design;
+        Kinds[BuildingKind.Shop] = (w, b, p, r) => { Laden.Design(w, b, p, r); Gewerbe.Finish(w, b, p, r); };
         PlanKinds[BuildingKind.Shop] = Laden.Plan;
         KindOpenings[BuildingKind.Shop] = Laden.Openings;
-        Kinds[BuildingKind.Workshop] = Werkstatt.Design;
+        Kinds[BuildingKind.Workshop] = (w, b, p, r) => { Werkstatt.Design(w, b, p, r); Gewerbe.Finish(w, b, p, r); };
         PlanKinds[BuildingKind.Workshop] = Werkstatt.Plan;
         KindOpenings[BuildingKind.Workshop] = Werkstatt.Openings;
-        Kinds[BuildingKind.RestStop] = Raststaette.Design;
+        Kinds[BuildingKind.RestStop] = (w, b, p, r) => { Raststaette.Design(w, b, p, r); Gewerbe.Finish(w, b, p, r); };
         PlanKinds[BuildingKind.RestStop] = Raststaette.Plan;
         KindOpenings[BuildingKind.RestStop] = Raststaette.Openings;
-        Kinds[BuildingKind.Supermarket] = Supermarkt.Design;
+        Kinds[BuildingKind.Supermarket] = (w, b, p, r) => { Supermarkt.Design(w, b, p, r); Gewerbe.Finish(w, b, p, r); };
         PlanKinds[BuildingKind.Supermarket] = Supermarkt.Plan;
         KindOpenings[BuildingKind.Supermarket] = Supermarkt.Openings;
         Variants[BuildingKind.Supermarket] = b => $"Supermarkt {Supermarkt.FormName(Supermarkt.FormOf(b))}";

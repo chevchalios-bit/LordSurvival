@@ -319,6 +319,15 @@ internal static class Gewerbe
         float len = (u1 - u0 + 1) - 0.2f, y = yc > 0 ? yc : g.Top - 0.5f;
         if (yc >= g.Top) mid += o * 0.4f;   // vor der Attika (voller Block) statt vor der ¼-m-Wand
         Vector3 S(float l, float h, float t) => AlongX(side) ? new Vector3(l, h, t) : new Vector3(t, h, l);
+        if (g.B.State == PoiState.Ruine)
+        {
+            // Ruine: Wand darunter ist weg, das Schild liegt heruntergefallen vor der Front (nichts schwebt)
+            var fall = mid + o * 1.4f;
+            float gy = g.W != null ? MathF.Max(g.W.Height(fall.X, fall.Y), g.Yg - 0.12f) : g.Yg;
+            g.P.Props.Add((new Vector3(fall.X, gy + 0.03f, fall.Y), S(len, 0.06f, 0.55f), "Schild", board));
+            g.P.Props.Add((new Vector3(fall.X + along.X * 0.3f, gy + 0.08f, fall.Y + along.Y * 0.3f), S(len * 0.6f, 0.05f, 0.08f), "Schild", Mat.Steel));
+            return;
+        }
         g.P.Props.Add((new Vector3(mid.X, y, mid.Y), S(len, 0.55f, 0.06f), "Schild", board));
         g.P.Props.Add((new Vector3(mid.X, y + 0.3f, mid.Y), S(len + 0.06f, 0.05f, 0.08f), "Schild", Mat.Steel));
         g.P.Props.Add((new Vector3(mid.X, y - 0.3f, mid.Y), S(len + 0.06f, 0.05f, 0.08f), "Schild", Mat.Steel));
@@ -625,6 +634,72 @@ internal static class Gewerbe
             for (int j = 0; j < 3; j++)
                 Prop(g, new Vector3(at.X + lr.Range(-0.5f, 0.5f), y + 0.006f, at.Y + lr.Range(-0.4f, 0.4f)), new Vector3(lr.Range(0.06f, 0.18f), 0.01f, lr.Range(0.05f, 0.14f)), "Scherben", Mat.Glass);
         }
+    }
+
+    /// <summary>Zerstört (7-Days-Bild geplünderter Läden): etwa die Hälfte der Scheiben eingeschlagen (Rahmen samt Glas fehlt, Scherben
+    /// davor), ein Teil der übrigen Fenster außen mit Brettern vernagelt. Nur Fensterzellen, die Statik der Wand bleibt.</summary>
+    public static void Wreck(Bau g)
+    {
+        if (g.B.State != PoiState.Zerstoert) return;
+        var lr = Seeded(g.B, 0x3EC7);
+        var wins = g.P.Cells.Where(kv => kv.Value.Part == PoiBlocks.Part.Fenster).Select(kv => kv.Key).OrderBy(k => k).ToList();
+        foreach (var c in wins)
+        {
+            var (side, inward) = WallDirOf(g, c.x, c.z);
+            if (side < 0) continue;
+            if (lr.Chance(0.5)) { g.P.Cells.Remove(c); continue; }
+            if (!lr.Chance(0.35)) continue;
+            // Bretter außen: 3 schräg versetzte Latten über die Öffnung
+            var o = OutV(side); bool ax = AlongX(side);
+            var cc = new Vector3(c.x + 0.5f + o.X * 0.62f, c.y + 0.5f, c.z + 0.5f + o.Y * 0.62f);
+            for (int i = 0; i < 3; i++)
+            {
+                float dy = -0.3f + i * 0.3f + lr.Range(-0.05f, 0.05f);
+                var sz = ax ? new Vector3(1.15f, 0.14f, 0.025f) : new Vector3(0.025f, 0.14f, 1.15f);
+                Prop(g, cc + new Vector3(0, dy, 0), sz, "Bretter", Mat.Wood);
+            }
+        }
+    }
+
+    /// <summary>Außenseite einer Wandzelle (Seite wie DoorSide), −1 innen.</summary>
+    static (int side, bool inward) WallDirOf(Bau g, int x, int z)
+        => z == g.Z0 ? (0, false) : x == g.X1 ? (1, false) : z == g.Z1 ? (2, false) : x == g.X0 ? (3, false) : (-1, false);
+
+    /// <summary>Zustand selbst anwenden (gleiche Regeln wie alle POIs: PoiBlocks.ApplyState, dann Statik), danach fällt alles herunter,
+    /// dem der Halt fehlt: Schilder an zerschossenen Wänden, Ware auf eingestürzten Regalen, Rolltorkästen ohne Sturz (nichts schwebt).</summary>
+    internal static void Finish(WorldGen w, Building b, PoiBlocks.Plan p, Rng r)
+    {
+        p.OwnState = true;
+        p.KeepFurniture.AddRange(Enumerable.Range(0, b.Furniture.Count));
+        p.KeepCrates.AddRange(Enumerable.Range(0, b.Crates.Count));
+        PoiBlocks.ApplyState(b, p, r);
+        PoiBlocks.Settle(p);
+        for (int i = 0; i < p.Props.Count; i++)
+        {
+            var (c, sz, name, m) = p.Props[i];
+            if (Held(p, c, sz)) continue;
+            // flach hinlegen: kleinste Abmessung wird die Höhe
+            var flat = sz;
+            if (sz.X < sz.Y && sz.X <= sz.Z) flat = new Vector3(sz.Y, sz.X, sz.Z);
+            else if (sz.Z < sz.Y) flat = new Vector3(sz.X, sz.Z, sz.Y);
+            float gy = b.Footprint.HasPoint(new Vector2(c.X, c.Z)) ? p.Yg : MathF.Max(w.Height(c.X, c.Z), p.Yg - 0.12f);
+            p.Props[i] = (new Vector3(c.X, gy + flat.Y / 2 + 0.01f, c.Z), flat, name, m);
+        }
+    }
+
+    /// <summary>Gegenstand liegt am Boden (unter 0,3 m) oder berührt einen Block unter oder neben sich (über seine ganze Grundfläche + 1 Zelle).</summary>
+    internal static bool Held(PoiBlocks.Plan p, Vector3 c, Vector3 sz)
+    {
+        float bot = c.Y - sz.Y / 2;
+        if (bot < p.Yg + 0.3f) return true;
+        int x0 = (int)MathF.Floor(c.X - sz.X / 2) - 1, x1 = (int)MathF.Floor(c.X + sz.X / 2) + 1;
+        int z0 = (int)MathF.Floor(c.Z - sz.Z / 2) - 1, z1 = (int)MathF.Floor(c.Z + sz.Z / 2) + 1;
+        int y0 = (int)MathF.Floor(bot) - 1, y1 = (int)MathF.Floor(bot + 0.05f);
+        for (int x = x0; x <= x1; x++)
+            for (int z = z0; z <= z1; z++)
+                for (int y = y0; y <= y1; y++)
+                    if (p.Cells.ContainsKey((x, y, z))) return true;
+        return false;
     }
 
     /// <summary>Streifen vor einer Fassadenseite (Weltkoordinaten), d m tief, ab der Außenwand.</summary>

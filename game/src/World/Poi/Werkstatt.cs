@@ -140,6 +140,7 @@ internal static class Werkstatt
         Sign(g, F, g0, gl + glw - 1, Mat.Facade, Mat.Plaster, g.Top - 0.5f);
         Steps(g);
         Leaves(g);
+        Wreck(g);
         // Müll und Streugut (Zielbilder Z36/Z37): vor der Front dichter, hinten weniger
         Litter(g, Strip(b, b.DoorSide, 6f), 0.25f);
         Litter(g, Strip(b, (b.DoorSide + 2) % 4, 3f), 0.15f);
@@ -258,7 +259,7 @@ internal static class Werkstatt
             Prop(g, new Vector3(oc.x + 0.3f, g.Yg + 0.004f, oc.z + 0.6f), new Vector3(0.9f, 0.006f, 0.6f), "Ölfleck", Mat.Roof);
         }
         for (int i = 0; i < 2; i++)
-            if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InHall(x, z) && AtWall(g, x, z)) is (int, int) kc) Crate(g, kc.Item1, kc.Item2, "werkstatt");
+            if (FindCell(g, g.X0 + 1, g.Z0 + 1, g.X1 - 1, g.Z1 - 1, (x, z) => InHall(x, z) && AtWall(g, x, z)) is (int, int) kc) Crate(g, kc.Item1, kc.Item2, "autowerkstatt");
     }
 
     /// <summary>Büro: Kundentheke an der Tür, Schreibtisch mit Stuhl, Aktenregal, Kasse; Kiste „lager“ (Ersatzteile).</summary>
@@ -303,7 +304,8 @@ internal static class Werkstatt
         var mid = new Vector2((c0.x + c1.x) / 2f + 0.5f, (c0.z + c1.z) / 2f + 0.5f) - OutV(F) * 0.3f;
         float w = gw - 0.05f;
         Vector3 S(float a, float h, float t) => AlongX(F) ? new Vector3(a, h, t) : new Vector3(t, h, a);
-        Prop(g, new Vector3(mid.X, g.Yg + g.GateH - 0.2f, mid.Y), S(w, 0.38f, 0.38f), "Rolltor", Mat.Steel);   // Wickelkasten
+        // Wickelkasten unter dem Sturz; in der Ruine ist der Sturz weg, der Kasten liegt am Boden
+        Prop(g, new Vector3(mid.X, g.Ruine ? g.Yg + 0.19f : g.Yg + g.GateH - 0.2f, mid.Y), S(w, 0.38f, 0.38f), "Rolltor", Mat.Steel);
         if (g.Ruine) return;
         float down = g.Intakt ? g.R.Range(0.6f, 1.6f) : g.R.Chance(0.5) ? 0.4f : 0f;
         if (down > 0)
