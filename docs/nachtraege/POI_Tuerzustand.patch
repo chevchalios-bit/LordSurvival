@@ -1,0 +1,13 @@
+diff --git a/game/src/Main.cs b/game/src/Main.cs
+index 6bbfbf9..dba6fbb 100644
+--- a/game/src/Main.cs
++++ b/game/src/Main.cs
+@@ -1906,7 +1906,7 @@ public partial class Main : Node3D
+                 if (!st.PlayerBuilt && pc.Kind != PieceKind.Rubble && !pc.Indestructible && pc.Hp < pc.MaxHp) d.PieceHp.Add(new[] { st.Id, pc.Id, pc.Alive ? Math.Max(1, (int)(pc.Hp * 10)) : 0 });
+         foreach (var it in _iw.All)
+         {
+-            if (it.State != 0) d.InteractStates[it.Id] = it.State;
++            if (it.State != it.Initial) d.InteractStates[it.Id] = it.State;   // offene Haustüren ab Werk (POI) speichern nur, wenn geschlossen
+             if (it.MaxHp > 0 && it.Hp < it.MaxHp) d.InteractHp[it.Id] = it.Hp;
+         }
+         foreach (var (k, v) in _w.Edits) d.TerrainEdits[k] = v;
