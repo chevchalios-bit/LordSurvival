@@ -3,5 +3,5 @@ ROTE LIZENZ – nur privat (Lord, 8.12.2026)
 Diese Waffenklänge stammen aus Lords 7 Days to Die-Installation und Mods (zz_UL_LordWaffen, GManEFTWeaponAudio, Izayo-Prefabs, Vanilla).
 Die Rechte liegen bei den Mod-Autoren bzw. The Fun Pimps. Erlaubt nur im privaten Projekt LordSurvival, vor jeder Weitergabe ersetzen.
 
-Betroffen: schuss_*, makarov_*, waffe_*  (nahkampf_treffer_* ist NICHT rot: Sonniss GDC EULA)
+Betroffen: schuss_*, makarov_pm_*, waffe_* (weitere Waffen: <waffe>_*)  (nahkampf_treffer_* ist NICHT rot: Sonniss GDC EULA)
 Katalog je Clip: I:\LordSurvival\_quellen\sounds\waffen_mods\katalog.csv auf Lords PC.

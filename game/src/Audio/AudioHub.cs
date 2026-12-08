@@ -150,8 +150,8 @@ public partial class AudioHub : Node
     /// <summary>Tür auf/zu. metal = Metalltür (Bunker, Gewerbe), sonst Holz.</summary>
     public void Door(Vector3 pos, bool metal, bool open) => Play3D(DoorKey(metal, open), pos, 0f, 40f);
 
-    /// <summary>Schuss an der Mündung, hörbar bis 400 m. waffe = Schlüsselteil (makarov …): Dateien schuss_&lt;waffe&gt;_NN.ogg in waffen/.</summary>
-    public void Shot(Vector3 pos, string waffe = "makarov")
+    /// <summary>Schuss an der Mündung, hörbar bis 400 m. waffe = Schlüsselteil (Item-Id, z. B. makarov_pm): Dateien schuss_&lt;waffe&gt;_NN.ogg in waffen/.</summary>
+    public void Shot(Vector3 pos, string waffe = "makarov_pm")
     {
         // ab 80 m der Fernklang (Knall ohne Mechanik, Raum), sonst nah; Spiel dämpft zusätzlich nach Entfernung
         string key = ListenerPos().DistanceSquaredTo(pos) > FernAb * FernAb && Bank.Has(ShotFarKey(waffe)) ? ShotFarKey(waffe) : ShotKey(waffe);
@@ -170,8 +170,8 @@ public partial class AudioHub : Node
     // Schlüssel vorab angelegt: je Ereignis keine neue Zeichenkette (Ober-QS P-Ganz, 0 B je Aufruf, Test „Klang: Ereignisse ohne Belegung“)
     static readonly string[] ZombieKeys = { "zombie_roecheln", "zombie_knurren", "zombie_angriff", "zombie_tod" };
     static readonly string[] DoorKeys = { "tuer_holz_zu", "tuer_holz_auf", "tuer_metall_zu", "tuer_metall_auf" };
-    static readonly System.Collections.Generic.Dictionary<string, string> ShotKeys = new() { ["makarov"] = "schuss_makarov" };
-    static readonly System.Collections.Generic.Dictionary<string, string> ShotFarKeys = new() { ["makarov"] = "schuss_makarov_fern" };
+    static readonly System.Collections.Generic.Dictionary<string, string> ShotKeys = new() { ["makarov_pm"] = "schuss_makarov_pm" };
+    static readonly System.Collections.Generic.Dictionary<string, string> ShotFarKeys = new() { ["makarov_pm"] = "schuss_makarov_pm_fern" };
     static readonly System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, string>> HandKeys = new();
     public static string ShotFarKey(string waffe)
     {
