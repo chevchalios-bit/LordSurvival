@@ -1144,15 +1144,54 @@ public static partial class PoiBlocks
                 C = CellCenter((x, p.Yg, z)), S = Vector3.One, FloorY = p.Yg, MaxHp = BaseBuilder.MaxHp(shape, mat), Supports = new[] { under }, Need = 1,
             });
         }
+        // Deko-Modelle statt Kästen, wo der Deko-Satz einen Namen kennt (PR #63; ohne Satz bleibt der Kasten)
+        float YawOf(Vector3 c, Vector3 sz, string name)
+        {
+            if (DekoModelle.WallParts.Contains(name))
+            {
+                var pl = b.Plot; var q = new Vector2(c.X, c.Z);
+                float dl = MathF.Abs(q.X - pl.Position.X), dr = MathF.Abs(q.X - pl.End.X), dn = MathF.Abs(q.Y - pl.Position.Y), ds = MathF.Abs(q.Y - pl.End.Y);
+                float m = MathF.Min(MathF.Min(dl, dr), MathF.Min(dn, ds));
+                var n = m == dl ? new Vector2(-1, 0) : m == dr ? new Vector2(1, 0) : m == dn ? new Vector2(0, -1) : new Vector2(0, 1);
+                if (pl.Grow(-0.05f).HasPoint(q)) n = -n;   // innen (Bilderrahmen): zur Raummitte
+                return MathF.Atan2(n.X, n.Y);
+            }
+            ulong hh = Rng.Mix((ulong)(long)(c.X * 100) * 31 + (ulong)(long)(c.Z * 100), 0xDE10);
+            return (sz.X >= sz.Z ? 0 : MathF.PI / 2) + ((hh % 1000) / 1000f - 0.5f) * 0.6f;
+        }
+        ulong SeedOf(Vector3 c) => Rng.Mix((ulong)(long)(c.X * 97) * 131 + (ulong)(long)(c.Z * 89), (ulong)b.HouseId + 0x5EED);
         foreach (var (c, sz, name, mat) in p.Props)
         {
+            if (DekoModelle.Place(st.Root, name, c - new Vector3(0, sz.Y / 2, 0), YawOf(c, sz, name), SeedOf(c)) != null)
+            {
+                w.Obstacles.Add(new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)), c.Y - sz.Y / 2, c.Y + sz.Y / 2);
+                continue;
+            }
             int id = st.Box(mat, c, sz, floor, true);
             st.Pieces[id].Detail = true;
             st.Pieces[id].Innen = !name.StartsWith("Tor") && b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Innenleben ab 40 m aus, Außenrequisiten (Zapfsäulen, Streugut) bis 90 m
             w.Obstacles.Add(new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)), c.Y - sz.Y / 2, c.Y + sz.Y / 2);
         }
-        foreach (var (c, sz, _, mat) in p.Litter)
+        // Deko-Anker mit vorhandenem Modell zeichnen (Fahrzeugwracks; Bewuchs folgt vom TA/Welt)
+        foreach (var (pos, dir, set) in p.Deko)
         {
+            string path = set switch { "wrack_pkw" => "res://assets/fahrzeuge/fahrzeug_gelaendewagen.glb", _ => null };
+            if (path == null || !ResourceLoader.Exists(path)) continue;
+            var car = GD.Load<PackedScene>(path).Instantiate<Node3D>();
+            car.Position = pos; car.Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y) + 0.25f, 0); car.Name = "Wrack";
+            st.Root.AddChild(car);
+        }
+        // Lampen (S17, Ober-QS-Auflage Liste P): warmes Licht nur nah, ohne Schatten, aus ab 30 m
+        foreach (var (c, sz, name, _) in p.Props)
+            if (name == "Lampe")
+                st.Root.AddChild(new OmniLight3D
+                {
+                    Position = c + new Vector3(0, sz.Y / 2 - 0.15f, 0), LightColor = new Color(1f, 0.78f, 0.52f), LightEnergy = p.State == PoiState.Intakt ? 0.9f : 0f,
+                    OmniRange = 4.5f, ShadowEnabled = false, DistanceFadeEnabled = true, DistanceFadeBegin = 25f, DistanceFadeLength = 5f, Name = "Lampe",
+                });
+        foreach (var (c, sz, lname, mat) in p.Litter)
+        {
+            if (DekoModelle.Place(st.Root, lname, c - new Vector3(0, sz.Y / 2, 0), YawOf(c, sz, lname), SeedOf(c)) != null) continue;
             int lid = st.Box(mat, c, sz, floor, false);
             st.Pieces[lid].Detail = true;
             st.Pieces[lid].Innen = b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Kleinkram drinnen ab 40 m aus, draußen bis 90 m

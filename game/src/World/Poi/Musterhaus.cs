@@ -119,6 +119,198 @@ internal static class Musterhaus
         DoorSteps(w, b, p, BMat.Holz, PlinthMat, porch);
         // Gartentür hinten: zwei Holzstufen
         { var (x, z) = L(6, 0); StepsAt(w, p, (x, z), (0, -1), BMat.Holz, 0, PlinthMat); p.Leaves.Add((new Vector2(x + 0.5f, z + 0.5f), new Vector2(0, -1), Y, false)); }
+
+        Einrichtung(b, p, r);
+        Grundstueck(w, b, p);
+    }
+
+    // ------------------------------------------------------------------ Einrichtung (S13–S18)
+
+    /// <summary>Möbel aus PoiFurniture-Teilen (bis die Modelle des Asset-Verteilers kommen) mit Rückseite zur Wand back.</summary>
+    static void Furn(Plan p, string name, Rect2 r, float h, Vector2 back, float floor, string label = null)
+    {
+        // Ersatz-Innenraum, dessen nächste Seite back ist (PoiFurniture sucht die Rückwand selbst)
+        var fake = back.X < 0 ? new Rect2(r.Position.X - 0.01f, r.Position.Y - 9, 30, 30) : back.X > 0 ? new Rect2(r.End.X + 0.01f - 30, r.Position.Y - 9, 30, 30)
+                 : back.Y < 0 ? new Rect2(r.Position.X - 9, r.Position.Y - 0.01f, 30, 30) : new Rect2(r.Position.X - 9, r.End.Y + 0.01f - 30, 30, 30);
+        foreach (var (c, sz, m) in PoiFurniture.Parts(new Furniture(r, h, name), fake, floor, true)) p.Props.Add((c, sz, label ?? name, m));
+    }
+
+    static void Einrichtung(Building b, Plan p, Rng r)
+    {
+        float X0 = p.X0, Z0 = p.Z0, fl = p.Yg, fu = p.Yg + StoreyCells + 0.2f;
+        Rect2 R(float x0, float z0, float x1, float z1) => new(X0 + x0, Z0 + z0, x1 - x0, z1 - z0);
+        void Prop(float x, float y, float z, Vector3 sz, string name, Mat m) => p.Props.Add((new Vector3(X0 + x, y + sz.Y / 2, Z0 + z), sz, name, m));
+        void Lit(float x, float y, float z, Vector3 sz, string name, Mat m) => p.Litter.Add((new Vector3(X0 + x, y + sz.Y / 2, Z0 + z), sz, name, m));
+        var N = new Vector2(0, -1); var S = new Vector2(0, 1); var Wd = new Vector2(-1, 0); var E = new Vector2(1, 0);
+
+        // Wohnzimmer (hinten, x 0.65–8.35, z 0.65–5.4): Kamin am Giebel, Sofa davor, Sessel, Couchtisch, Teppich, Regal, Bilder, Pflanzen, Lampen
+        Prop(4.0f, fl, 0.95f, new Vector3(1.6f, 1.2f, 0.6f), "Kamin", Mat.Brick);
+        Prop(4.0f, fl, 1.26f, new Vector3(0.8f, 0.55f, 0.04f), "Feuerraum", Mat.Steel);
+        Lit(4.0f, fl + 1.2f, 1.0f, new Vector3(1.7f, 0.06f, 0.7f), "Kaminsims", Mat.Wood);
+        Furn(p, "Sofa", R(2.9f, 3.6f, 5.1f, 4.5f), 0.85f, S, fl);
+        Furn(p, "Sofa", R(1.0f, 1.8f, 1.9f, 2.7f), 0.85f, Wd, fl, "Sessel");
+        Furn(p, "Tisch", R(3.4f, 2.2f, 4.6f, 2.8f), 0.45f, S, fl, "Couchtisch");
+        Lit(4.0f, fl, 2.6f, new Vector3(3.0f, 0.02f, 2.0f), "Teppich", Mat.Carpet);
+        Furn(p, "Regal", R(7.95f, 1.4f, 8.35f, 2.8f), 1.9f, E, fl);
+        Lit(8.1f, fl + 1.02f, 1.9f, new Vector3(0.3f, 0.2f, 0.25f), "Ablage", Mat.Wood);
+        Lit(8.1f, fl + 1.47f, 2.3f, new Vector3(0.3f, 0.2f, 0.25f), "Ablage", Mat.Wood);
+        Prop(0.75f, fl + 1.5f, 3.8f, new Vector3(0.03f, 0.5f, 0.6f), "Bilderrahmen", Mat.Wood);
+        Prop(6.5f, fl + 1.5f, 5.3f, new Vector3(0.6f, 0.5f, 0.03f), "Bilderrahmen", Mat.Wood);
+        Lit(1.1f, fl, 4.9f, new Vector3(0.5f, 0.8f, 0.5f), "Topfpflanze", Mat.Wood);
+        Lit(7.6f, fl, 4.9f, new Vector3(0.5f, 0.8f, 0.5f), "Topfpflanze", Mat.Wood);
+        Prop(1.2f, fl, 1.2f, new Vector3(0.35f, 1.6f, 0.35f), "Lampe", Mat.Wood);
+        Lit(3.6f, fl + 0.45f, 2.5f, new Vector3(0.25f, 0.2f, 0.2f), "Ablage", Mat.Wood);
+        Lit(2.4f, fl, 2.0f, new Vector3(0.3f, 0.01f, 0.22f), "Papier", Mat.Plaster);
+
+        // Küche/Essen (vorn links, x 0.65–4.4, z 5.6–9.65): Zeile an der linken Wand, Oberschränke, Herd, Esstisch mit Stühlen
+        Furn(p, "Küchenzeile", R(0.65f, 5.7f, 1.25f, 8.6f), 0.9f, Wd, fl);
+        Furn(p, "Schrank", R(0.65f, 5.7f, 1.0f, 8.6f), 0.7f, Wd, fl + 1.45f, "Oberschrank");
+        Prop(0.95f, fl, 9.1f, new Vector3(0.6f, 0.85f, 0.6f), "Herd", Mat.Steel);
+        Prop(3.9f, fl, 5.95f, new Vector3(0.7f, 1.75f, 0.65f), "Kuehlschrank", Mat.Plaster);
+        Furn(p, "Tisch", R(2.2f, 6.8f, 3.6f, 7.7f), 0.75f, S, fl, "Esstisch");
+        foreach (var (cx, cz, fx, fz) in new[] { (2.55f, 6.4f, 0f, 1f), (3.25f, 6.4f, 0f, 1f), (2.9f, 8.15f, 0f, -1f) })
+            foreach (var (c, sz, m) in PoiFurniture.Chair(new Vector3(X0 + cx, fl, Z0 + cz), new Vector2(fx, fz))) p.Props.Add((c, sz, "Stuhl", m));
+        foreach (var (c, sz, m) in PoiFurniture.FallenChair(new Vector3(X0 + 3.9f, fl, Z0 + 7.6f))) p.Props.Add((c, sz, "Stuhl", m));
+        Lit(2.6f, fl + 0.75f, 7.2f, new Vector3(0.25f, 0.05f, 0.25f), "Ablage", Mat.Wood);
+        Lit(3.2f, fl + 0.75f, 7.3f, new Vector3(0.25f, 0.05f, 0.25f), "Ablage", Mat.Wood);
+        Lit(0.95f, fl + 0.9f, 6.4f, new Vector3(0.25f, 0.15f, 0.25f), "Ablage", Mat.Wood);
+        Lit(2.0f, fl, 9.0f, new Vector3(0.3f, 0.01f, 0.22f), "Papier", Mat.Plaster);
+        Lit(3.0f, fl, 8.8f, new Vector3(0.08f, 0.26f, 0.08f), "Flasche", Mat.Glass);
+        Prop(2.9f, fl + 2.3f, 7.25f, new Vector3(0.4f, 0.4f, 0.4f), "Lampe", Mat.Plaster);
+
+        // Flur (vorn rechts): Kommode, Bild, kleiner Teppich, Garderobe
+        Furn(p, "Kommode", R(4.6f, 6.9f, 5.05f, 8.0f), 0.85f, Wd, fl);
+        Lit(4.85f, fl + 0.85f, 7.2f, new Vector3(0.3f, 0.3f, 0.3f), "Laterne", Mat.Steel);
+        Prop(4.45f, fl + 1.5f, 7.5f, new Vector3(0.03f, 0.5f, 0.4f), "Bilderrahmen", Mat.Wood);
+        Lit(6.0f, fl, 8.6f, new Vector3(1.0f, 0.02f, 1.6f), "Teppich", Mat.Carpet);
+
+        // Obergeschoss Schlafzimmer (hinten): Bett am Giebel, Nachttische, Schrank, Teppich, Bilder, Kleidung am Boden
+        Furn(p, "Bett", R(2.8f, 0.65f, 4.2f, 2.65f), 0.5f, N, fu);
+        Furn(p, "Kommode", R(2.25f, 0.65f, 2.7f, 1.05f), 0.55f, N, fu, "Nachttisch");
+        Furn(p, "Kommode", R(4.3f, 0.65f, 4.75f, 1.05f), 0.55f, N, fu, "Nachttisch");
+        Lit(2.45f, fu + 0.55f, 0.85f, new Vector3(0.3f, 0.3f, 0.3f), "Laterne", Mat.Steel);
+        Furn(p, "Schrank", R(7.7f, 2.0f, 8.35f, 3.6f), 2.0f, E, fu);
+        Furn(p, "Kommode", R(0.65f, 3.0f, 1.15f, 4.3f), 0.9f, Wd, fu);
+        Lit(3.5f, fu, 3.3f, new Vector3(2.4f, 0.02f, 1.6f), "Teppich", Mat.Carpet);
+        Prop(3.5f, fu + 1.6f, 0.75f, new Vector3(0.6f, 0.5f, 0.03f), "Bilderrahmen", Mat.Wood);
+        Lit(5.6f, fu, 2.2f, new Vector3(0.5f, 0.04f, 0.4f), "Lumpen", Mat.Carpet);
+        Lit(6.2f, fu, 3.1f, new Vector3(0.6f, 0.4f, 0.45f), "Kiste", Mat.Wood);
+        Prop(3.5f, fu + 2.3f, 2.5f, new Vector3(0.4f, 0.4f, 0.4f), "Lampe", Mat.Plaster);
+
+        // Bad (vorn links oben): Wanne, WC, Waschtisch, Spiegel
+        Prop(1.6f, fu, 9.2f, new Vector3(1.7f, 0.55f, 0.75f), "Badewanne", Mat.Plaster);
+        Prop(3.8f, fu, 6.2f, new Vector3(0.4f, 0.45f, 0.6f), "WC", Mat.Plaster);
+        Furn(p, "Kommode", R(0.65f, 5.8f, 1.2f, 6.7f), 0.85f, Wd, fu, "Waschtisch");
+        Prop(0.68f, fu + 1.5f, 6.25f, new Vector3(0.03f, 0.6f, 0.5f), "Spiegel", Mat.Glass);
+        Prop(2.4f, fu + 2.3f, 7.5f, new Vector3(0.3f, 0.3f, 0.3f), "Lampe", Mat.Plaster);
+
+        // Flur oben: Lampe; Schläfer (R28)
+        Prop(5.5f, fu + 2.3f, 7.8f, new Vector3(0.3f, 0.3f, 0.3f), "Lampe", Mat.Plaster);
+        p.Sleepers.Add((new Vector3(X0 + 6.0f, fl, Z0 + 3.0f), ""));
+        p.Sleepers.Add((new Vector3(X0 + 5.6f, fu, Z0 + 2.4f), ""));
+        p.ExtraCrates.Add((new Vector3(X0 + 6.2f, fl + 0.2f, Z0 + 9.4f), "haus"));
+    }
+
+    // ------------------------------------------------------------------ Grundstück (S1–S3, S11)
+
+    static void Grundstueck(WorldGen w, Building b, Plan p)
+    {
+        var u = new Umfeld.Ctx(w, b, p);
+        float X0 = p.X0, Z0 = p.Z0;
+        Vector2 V(float x, float z) => new(X0 + x, Z0 + z);
+        void Prop(float x, float z, Vector3 sz, string name, Mat m, float lift = 0) => u.Prop(V(x, z), sz, name, m, false, lift);
+        void Lit(float x, float z, Vector3 sz, string name, Mat m) => u.Prop(V(x, z), sz, name, m, true);
+
+        // Hof: 3 m seitlich, 6 m vor der Veranda (Vorgarten), 8 m hinten (Garten); Einfahrt links (x −3 … 0)
+        int fx0 = -4, fx1 = W + 3, fz0 = -9, fz1 = D + 2 + 6;
+        int gate = 6;   // Gartentor vor der Haustür
+        int latten = Blocks.Find("lz_8_6_1_m"), post = Blocks.Find("lzp_1");
+        var plotRect = new Rect2(V(fx0, fz0), new Vector2(fx1 - fx0, fz1 - fz0));
+        for (int side = 0; side < 4; side++)
+        {
+            var f = new LandBau.Frame(p.X0 + fx0, p.Z0 + fz0, p.X0 + fx1, p.Z0 + fz1, side);
+            for (int k = 0; k <= f.Wu; k++)
+            {
+                var c = f.At(k, 0);
+                int lx = c.x - p.X0, lz = c.z - p.Z0;
+                if (side == 2 && (lx == gate || lx >= -3 && lx <= -1)) continue;            // Gartentor, Einfahrt
+                if (side == 0 && lx >= 5 && lx <= 6 && false) continue;
+                if (side == 1 && lz >= 2 && lz <= 3) continue;                              // Lücke: Feld fehlt (Verfall)
+                float h = u.Ground(c.x + 0.5f, c.z + 0.5f);
+                int y = (int)MathF.Ceiling(h - 0.25f);
+                bool corner = k == 0 || k == f.Wu;
+                Put(p, c.x, y, c.z, corner && post >= 0 ? (BShape)post : (BShape)latten, BMat.Holz, f.WallRot(true), Part.Gelaender);
+                p.Ground.Add((c.x, y, c.z));
+            }
+        }
+        // Torpfosten und schief hängendes Tor (Requisit)
+        Prop(gate + 0.5f, fz1 + 0.5f + 0.6f, new Vector3(0.9f, 1.0f, 0.06f), "Gartentor", Mat.Wood);
+        // Briefkasten am Tor
+        Prop(gate - 0.6f, fz1 + 1.1f, new Vector3(0.09f, 1.1f, 0.09f), "Briefkastenpfosten", Mat.Wood);
+        Prop(gate - 0.6f, fz1 + 1.1f, new Vector3(0.22f, 0.25f, 0.45f), "Briefkasten", Mat.Steel, 1.05f);
+
+        // Plattenweg vom Tor zur Verandatreppe
+        for (float z = fz1 + 0.2f; z > D + 3.4f; z -= 0.75f)
+            Lit(gate + 0.5f + (z % 1.5f < 0.75f ? 0.06f : -0.06f), z, new Vector3(0.55f, 0.05f, 0.5f), "Trittplatte", Mat.Brick);
+
+        // Einfahrt links: Kies, Mülltonnen an der Hauswand, Anker für ein Autowrack
+        for (float z = fz1 + 0.4f; z > 1f; z -= 1.0f)
+            for (float x = -3f; x < -0.4f; x += 1.0f)
+                if (((int)(z * 7 + x * 3)) % 5 != 0) Lit(x + 0.5f, z, new Vector3(0.95f, 0.02f, 0.95f), "Kies", Mat.Concrete);
+        Prop(-0.5f, 8.3f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
+        Prop(-0.5f, 7.4f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
+        Lit(-1.2f, 7.9f, new Vector3(0.5f, 0.45f, 0.45f), "Muellsack", Mat.Carpet);
+        p.Deko.Add((new Vector3(X0 - 2f, u.Ground(X0 - 2f, Z0 + 12f), Z0 + 12f), new Vector2(0, 1), "wrack_pkw"));
+
+        // Garten hinten: Wäscheleine, Holzstapel am Schornstein, Hackklotz, Schuppen in der Ecke, Fass, Reifen
+        foreach (float x in new[] { 1.0f, 6.0f }) Prop(x, -6.0f, new Vector3(0.08f, 2.1f, 0.08f), "Waeschepfahl", Mat.Steel);
+        Lit(3.5f, -6.0f, new Vector3(5.0f, 0.01f, 0.01f), "Waescheleine", Mat.Steel);
+        foreach (var (x, wdt, h) in new[] { (2.2f, 0.6f, 0.7f), (3.3f, 0.5f, 0.9f), (4.6f, 0.7f, 0.6f) })
+            Lit(x, -6.0f, new Vector3(wdt, h, 0.02f), "Waesche", Mat.Carpet);
+        Prop(1.6f, -1.6f, new Vector3(2.0f, 1.0f, 0.5f), "Holzstapel", Mat.Wood);
+        Prop(6.1f, -1.7f, new Vector3(2.0f, 1.0f, 0.5f), "Holzstapel", Mat.Wood);
+        Prop(5.0f, -3.2f, new Vector3(0.5f, 0.45f, 0.5f), "Holzstapel", Mat.Wood);
+        Prop(9.6f, -7.6f, new Vector3(0.6f, 0.9f, 0.6f), "Fass", Mat.Steel);
+        Prop(-2.6f, -7.4f, new Vector3(0.66f, 0.66f, 0.66f), "Reifenstapel", Mat.Steel);
+        Lit(-1.6f, -5.0f, new Vector3(1.4f, 0.03f, 0.16f), "Brett", Mat.Wood);
+        Lit(9.0f, -3.5f, new Vector3(0.3f, 0.34f, 0.3f), "Eimer", Mat.Steel);
+        Prop(8.9f, 4.5f, new Vector3(1.2f, 0.8f, 0.14f), "Palette", Mat.Wood);
+        Prop(8.9f, 6.2f, new Vector3(0.8f, 1.9f, 0.08f), "Bretter", Mat.Wood);
+        Lit(10.0f, 12.0f, new Vector3(0.3f, 0.01f, 0.22f), "Papier", Mat.Plaster);
+        Lit(1.0f, 15.5f, new Vector3(0.07f, 0.12f, 0.07f), "Dose", Mat.Steel);
+        Lit(8.5f, 15.0f, new Vector3(0.08f, 0.26f, 0.08f), "Flasche", Mat.Glass);
+        Shed(w, p, p.X0 + W, p.Z0 - 8, 3, 3);
+
+        // Veranda: Bank, Stuhl, Laterne
+        foreach (var (c, sz, m) in PoiFurniture.Chair(new Vector3(X0 + 2.0f, p.Yg, Z0 + D + 1.3f), new Vector2(0.3f, 1f).Normalized() * 1f)) p.Props.Add((c, sz, "Stuhl", m));
+        Prop(7.3f, D + 1.0f, new Vector3(1.6f, 0.5f, 0.45f), "Bank", Mat.Wood, p.Yg - u.Low(new Rect2(V(6.5f, D + 0.8f), new Vector2(1.6f, 0.45f))));
+        // Bewuchs-Anker: Hecke am Sockel vorn, Büsche an den Ecken, Efeu an der Westwand, Moos auf dem Vordach
+        foreach (var (x, z, nx, nz) in new[] { (-0.5f, 2f, -1f, 0f), (W + 0.5f, 8f, 1f, 0f), (1f, D + 2.6f, 0f, 1f), (W - 0.5f, -0.6f, 0f, -1f) })
+            p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), "busch_sockel"));
+        p.Deko.Add((new Vector3(X0 - 0.15f, p.Yg, Z0 + 5f), new Vector2(-1, 0), "efeu_wand"));
+    }
+
+    /// <summary>Gartenschuppen 3 × 3 Zellen aus Holz mit Pultdach und offener Tür.</summary>
+    static void Shed(WorldGen w, Plan p, int x0, int z0, int wx, int wz)
+    {
+        float h0 = PreviewPlinth is float pp ? p.Yg - pp : w.Height(x0 + 1.5f, z0 + 1.5f);
+        int y0 = (int)MathF.Ceiling(h0 - 0.1f);
+        int x1 = x0 + wx - 1, z1 = z0 + wz - 1;
+        for (int x = x0; x <= x1; x++)
+            for (int z = z0; z <= z1; z++)
+            {
+                Put(p, x, y0 - 1, z, BShape.Block, BMat.Holz, 0, Part.Fundament);
+                p.Ground.Add((x, y0 - 1, z));
+                bool ex = x == x0 || x == x1, ez = z == z0 || z == z1;
+                for (int y = y0; y < y0 + 2; y++)
+                {
+                    if (!ex && !ez) continue;
+                    if (x == x0 + 1 && z == z1 && y < y0 + 2) continue;   // Tür zur Hausseite (+z)
+                    if (ex && ez) { Put(p, x, y, z, WallCorner, BMat.Holz, x == x0 ? (z == z0 ? 0 : 3) : (z == z0 ? 1 : 2), Part.Ecke); continue; }
+                    Put(p, x, y, z, WallMid, BMat.Holz, ez ? 0 : 1, Part.Wand);
+                }
+                Put(p, x, y0 + 2, z, Plate(2, 6), BMat.Blech, RiseRot(0, 1), Part.Dach);
+            }
     }
 
     /// <summary>Außenwand-Ring eines Geschosses (3 Lagen ab y0): Ecken wv_em_4, Wände q_r8_r8_m2, Fenster/Türen aus ganzen Blöcken.</summary>
