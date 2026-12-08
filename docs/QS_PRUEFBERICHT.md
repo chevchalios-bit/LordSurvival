@@ -75,3 +75,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 14:44 Berlin: Bau/Welt R50 #18 R4 GESPERRT: P1 Sockel-Eckklötze 0,3 m vor Fassade (Ober-QS P2-1 → P1). P2 Koffer-Platzhalter, Gras durch Beton, Vorplatz hell, Garage ohne Tor, blinde Anbauwand. #18 offene P1: Hang-Spielbild, Varianten, Liste A, Sockelecken.
 - 8.12. 15:05 Berlin: Code-QS Stunde 14: main-Merges entsprechen geprüften Ständen. #18 3407bee9 (R4b) GESPERRT (add/add MessstreckeTests.cs.uid). Neu-Einfrieren ls-gen-3.0 (B7E6… → 5F3D…) von Ober-QS zugelassen, da 3.0 noch nicht auf main; Begründung in QS_CHECK; nach Merge endgültig fest, Änderungen = 3.1.
 - 8.12. 15:16 Berlin: Bild-QS #18: Referenz-P1 (Liste A) erledigt (QS_CHECK 13:12). Offen P1: Varianten, Hang-Spielbild, Sockelecken, add/add .uid.
+- 8.12. 15:29 Berlin: #18 8b34174e Code-QS FREI (190/190, konfliktfrei main 09d5ef07, 3.0-Hash 5F3D…). Bild-P1 Varianten, Hang-Spielbild, Sockelecken weiter offen.
