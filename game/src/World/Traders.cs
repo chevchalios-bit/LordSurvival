@@ -114,6 +114,8 @@ public static class Trade
         if (tier >= 2) { Add("vorschlaghammer", 1, 1, 0.35); Add("laborbesteck", 1, 2, 0.3); }
         if (tier >= 3) { Add("vorschlaghammer", 1, 2, 0.6); Add("forschungsakte", 1, 1, 0.25); Add("antibiotika", 2, 4, 0.9); }
         if (tier == 1) { Add("schaufel", 1, 1, 0.35); Add("antibiotika", 1, 1, 0.3); }
+        // Waffen (R-W1, 8.12.): Patronen ab Stufe 2, Makarov selten ab Stufe 2, häufiger ab 3
+        if (tier >= 2) { Add("munition_9x18", 10, 30, 0.7); Add("makarov_pm", 1, 1, tier >= 3 ? 0.35 : 0.15); }
         return s;
     }
 

@@ -116,6 +116,7 @@ public static class Craft
         // Chemiestation
         new("zement", "Zement", StationKind.Chemie, new[] { ("stein", 2), ("lehm", 1), ("holzkohle", 1) }, ("zement", 1), 40, null, "Werkstoffe"),
         new("antibiotika", "Antibiotika", StationKind.Chemie, new[] { ("laborbesteck", 1), ("wasser", 1), ("stoff", 1) }, ("antibiotika", 1), 90, "arznei", "Arznei"),
+        new("munition_9x18", "Patronen 9×18 mm (5)", StationKind.Chemie, new[] { ("schrott", 1), ("holzkohle", 1) }, ("munition_9x18", 5), 20, "munition", "Waffen"),   // R-W1: Treibladung aus Holzkohle, Hülsen und Geschoss aus Schrott
         new("sicherung", "Sicherung", StationKind.Chemie, new[] { ("schrott", 1), ("blech", 1) }, ("sicherung", 1), 30, "elektrik", "Elektrik"),
         // Betonmischer
         new("betonmischung", "Betonmischung (2)", StationKind.Betonmischer, new[] { ("zement", 1), ("stein", 2), ("wasser", 1) }, ("betonmischung", 2), 30, null, "Werkstoffe"),
@@ -152,6 +153,7 @@ public static class Craft
         ["schmieden"] = ("Schmieden", "nach 5 hergestellten Werkzeugen oder Waffen an der Werkbank"),
         ["arznei"] = ("Arznei herstellen", "Forschungsunterlagen lesen"),
         ["elektrik"] = ("Elektrik", "Forschungsunterlagen lesen"),
+        ["munition"] = ("Munition laden", "Forschungsunterlagen lesen"),
     };
 
     public static Recipe Get(string id) => All.First(r => r.Id == id);
