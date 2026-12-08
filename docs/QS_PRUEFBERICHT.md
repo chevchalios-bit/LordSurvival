@@ -44,3 +44,11 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 ### 8.12. 07:10 Berlin – Lord: Blöcke und Öffnungen nach 7 Days
 - Maßstab trug die Regel in MASSSTAB 3.2 ein (e56b3af1). Ober-QS übernimmt sie in Liste M und C. Meine Garagenregel vom 7.12. ist damit ersetzt. Neuer Befund P1 M-39: Das POI-Garagentor (07132a16) misst 3 × 2,50 mit Sturz, Soll sind 3 × 3 Blöcke. Der Befund liegt beim POI-Designer (POI pausiert bis Grundgerüst).
 - Roadmap PR #22: alle drei P2-Punkte erledigt (750e8a17), geprüft.
+
+### 8.12. 07:45 Berlin – PR #33 M2-27h Türen/Tore aus ganzen Blöcken (04af2935): GESPERRT
+- Maße nach MASSSTAB 3.2 ok (Tür licht 0,95 × 2,00, Doppeltür 1,90 × 2,00, Luke 0,95², Tor 3,00 × 2,92). Kollision = Blattquader, Spielstand mit Door/Open (JSON IncludeFields), alte Stände unverändert: ok laut Code und Test.
+- P1-1 Liste P: ToggleDoor legt bei jedem Öffnen/Schließen neue Teile (St.AddLive) und neue Hindernisse (Obstacles.Add) an. Die alten werden nur abgeschaltet, nie entfernt. Boxes und die Gitterlisten wachsen ohne Grenze, PushOut läuft für jede Figur in der Nähe über alle toten Einträge → Leistung sinkt mit jeder Benutzung. Soll: Blatt-Teil und Hindernis wiederverwenden (Box verschieben/umformen), Test „1.000 × umschalten: Boxes/Pieces/Zellliste konstant“.
+- P1-2: Main.ChooseDoor wird nirgends aufgerufen (Formenmenü/Tasten unverändert) → der Spieler kann keine Tür wählen, die Funktion ist im Spiel nicht erreichbar. Soll: Eintrag im Formenmenü (UI-Thread) oder Taste, plus Rauchtest „Tür wählen, setzen, öffnen“.
+- P2-1: Trefferpunkte je Blatt getrennt; ToggleDoor/Speichern nimmt nur das erste Teil → Schaden am rechten Doppeltürblatt heilt beim Umschalten (Ausnutzung in der Hordennacht). Soll: gemeinsame Hp für alle Teile.
+- P2-2 Liste P: UpdateBuildTarget mit gewählter Tür rechnet je Bild ToList/Min/Max (Belegung je Bild im Baumodus).
+- P2-3: Mat.Glass fehlt in VfxCatalog.FromMat (fällt auf Stein), Harvest.ClassFor und Main-Materialname („Bauteil“).
