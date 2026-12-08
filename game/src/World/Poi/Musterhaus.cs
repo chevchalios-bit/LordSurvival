@@ -42,7 +42,8 @@ internal static class Musterhaus
 
     /// <summary>Platte ¼ m (q_r8_r8_r2 gekippt wie der Deckenstreifen, Lage StripRot): Oberkante bündig mit den Deckenstreifen.</summary>
     static BShape UpperFloor => (BShape)Blocks.Find("q_r8_r8_r2");
-    static BShape StairHollow => (BShape)Blocks.Find("trh_3_2");
+    static int StairMirror => System.Environment.GetEnvironmentVariable("LS_TR_SPIEGEL") == "1" ? 32 : 0;
+    static BShape StairRail => (BShape)Blocks.Find("tgl_3_1");   // Treppe 3 Stufen mit Geländer einseitig
 
     static readonly (int x, int z, Vector2 o)[] GroundWindows =
     {
@@ -103,8 +104,9 @@ internal static class Musterhaus
         for (int k = 0; k < 3; k++)
         {
             int lz = 9 - k;
-            // hohle Treppe (schräge Unterseite) statt Klötzen darunter (Bild-QS R1: „gestapelte Kisten“); Halt über die Außenwand
-            Set(7, Y + k, lz, StairHollow, BMat.Holz, RiseRot(0, -1), Part.Stuetze);
+            // Ober-QS R1b P1: Lauf mit Geländer zur offenen Flurseite, darunter geschlossen (vertäfelter Treppenverschlag bis zum Boden)
+            Set(7, Y + k, lz, StairRail, BMat.Holz, RiseRot(0, -1) | StairMirror, Part.Stuetze);
+            for (int y = Y; y < Y + k; y++) Set(7, y, lz, BShape.Block, BMat.Vertaefelung, 0, Part.Wand);
         }
         // Geländer oben am Treppenloch (Flurseite x 6)
         foreach (int lz in new[] { 8, 9 }) Set(6, Up, lz, Railing, BMat.Holz, 1, Part.Gelaender);
@@ -268,12 +270,11 @@ internal static class Musterhaus
         // Bad (vorn links oben): Wanne, WC, Waschtisch, Spiegel
         Prop(1.6f, fu, 9.2f, new Vector3(1.7f, 0.55f, 0.75f), "Badewanne", Mat.Plaster);
         Prop(3.8f, fu, 6.2f, new Vector3(0.4f, 0.45f, 0.6f), "WC", Mat.Plaster);
-        Furn(p, "Kommode", R(0.65f, 5.8f, 1.2f, 6.7f), 0.85f, Wd, fu, "Waschtisch");
+        // Waschtisch: Platzhalter-Kasten entfernt (Bau/Welt R59b „Bodenstufe“); Becken kommt vom Unreal-Thread
         Prop(0.68f, fu + 1.5f, 6.25f, new Vector3(0.03f, 0.6f, 0.5f), "Spiegel", Mat.Glass);
         Haenge(2.4f, fu + 2.75f, 7.5f);
         Lit(2.8f, fu, 7.9f, new Vector3(0.3f, 0.34f, 0.3f), "Eimer", Mat.Steel);
         Lit(1.6f, fu, 8.2f, new Vector3(1.0f, 0.02f, 0.6f), "Teppich", Mat.Carpet);
-        Lit(0.9f, fu + 0.85f, 6.0f, new Vector3(0.3f, 0.2f, 0.25f), "Ablage", Mat.Wood);
         Lit(3.4f, fu, 8.6f, new Vector3(0.5f, 0.04f, 0.4f), "Lumpen", Mat.Carpet);
 
         // Flur oben: Lampe; Schläfer (R28)
@@ -405,6 +406,25 @@ internal static class Musterhaus
         Bew("erde", 7.0f, -2.6f, 3.6f, 0.9f, 0.45f, -0.9f);
         Bew("erde", gate + 0.5f, fz1 - 0.6f, 3.2f, 1.0f, 1f, 0f);
         Bew("erde", gate + 0.5f, D + 3.2f, 1.2f, 1.6f, 1f, 0f);
+        // Ober-QS/Bild-QS R1b S12 außen: Hof verwildert statt Rasen. Wildwuchs-Horste im ganzen Hof (nicht auf Weg, Einfahrt, Haus),
+        // hohe Sträucher in den Zaunecken und am Schuppen (Ersatz bis zum Laubbaum T6), Schmutz und Laub auf der Veranda
+        var rw = new Rng(Rng.Mix(0x0DD5EED, (ulong)(p.X0 * 40503 ^ p.Z0 * 30011)));
+        bool Frei(float x, float z) => !(x > -0.9f && x < W + 0.9f && z > -0.9f && z < D + 2.9f)    // Haus + Veranda
+            && !(x > -3.2f && x < -0.2f && z > 1.0f) && !(x > gate - 0.2f && x < gate + 1.2f && z > D + 2.5f)   // Einfahrt, Plattenweg
+            && !(x > W - 1.2f && x < W + 2.2f && z > -7.2f && z < -3.8f);                          // Schuppen
+        for (int i = 0; i < 70; i++)
+        {
+            float x = fx0 + 1.2f + (float)rw.Next() * (fx1 - fx0 - 1.6f), z = fz0 + 1.2f + (float)rw.Next() * (fz1 - fz0 - 1.6f);
+            if (!Frei(x, z)) continue;
+            int n = 1 + (int)(rw.Next() * 3);
+            for (int j = 0; j < n; j++)
+                Bew("unkraut", x + ((float)rw.Next() - 0.5f) * 0.9f, z + ((float)rw.Next() - 0.5f) * 0.9f, 0.6f + (float)rw.Next() * 0.5f, 0.6f + (float)rw.Next() * 0.6f);
+        }
+        foreach (var (x, z, a, h) in new[] { (fx0 + 1.6f, fz0 + 1.6f, 2.2f, 2.2f), (fx1 - 0.6f, fz0 + 1.6f, 2.0f, 2.1f), (fx0 + 1.5f, fz1 - 0.2f, 1.8f, 1.9f),
+                                             (fx1 - 0.7f, fz1 - 0.4f, 2.1f, 2.2f), (W + 2.4f, -5.0f, 1.8f, 2.0f), (fx0 + 1.4f, -3.0f, 1.9f, 2.0f), (fx1 - 0.6f, 4.0f, 1.7f, 1.8f) })
+            Bew("busch", x, z, a, h);
+        foreach (var (x, a) in new[] { (1.3f, 2.6f), (5.4f, 2.2f) })
+            p.Deko.Add((new Vector3(X0 + x, p.Yg, Z0 + D + 1.1f), new Vector2(0, 1), FormattableString.Invariant($"erde:{a:0.00}:0.90")));   // Schmutz/Laub auf den Verandadielen
         p.Deko.Add((new Vector3(X0 + 0.4f, u.Ground(X0 - 0.3f, Z0 + 2.2f), Z0 + 2.2f), new Vector2(-1, 0), "efeu_wand"));
         p.Deko.Add((new Vector3(X0 + 6.5f, u.Ground(X0 + 6.5f, Z0 - 0.3f), Z0 + 0.4f), new Vector2(0, -1), "efeu_wand"));
     }
