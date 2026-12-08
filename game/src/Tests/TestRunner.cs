@@ -54,6 +54,7 @@ public static partial class TestRunner
         Run(SystemBudgetCsv);
         Run(MessstreckeWege);
         Run(MessstreckeFahrt);
+        Run(RucklerGrenzen);
         Run(ZombieCpuBenchmark);
         Run(HitReactionTest);
         Run(HitReactionMix);

@@ -103,6 +103,10 @@ public partial class Main : Node3D
     private readonly Dictionary<string, int> _spikeCauses = new();
     private readonly List<(int vis, int near, int chase, int draws, int up, int queue, int gc)> _measureExtra = new(16384);
     private int _gcAtStart;
+    // Ruckler-Ursachen (Lord 8.12.: keine Nachladeruckler/Freezes, vor allem in der Hordennacht): Zustand des vorigen Bildes, ohne Belegung
+    private int _prevBlood, _physSteps;
+    private double _pipePrev, _nodesPrev;
+    private readonly List<int> _measureFlags = new(16384);
 
     public override void _Ready()
     {
@@ -1992,7 +1996,7 @@ public partial class Main : Node3D
         GetTree().Quit();
     }
 
-    public override void _PhysicsProcess(double delta) { long sysT0 = LordSurvival.Core.SysTime.Start(); PhysicsProcessGemessen(delta); LordSurvival.Core.SysTime.PhysikSkript(sysT0); }
+    public override void _PhysicsProcess(double delta) { _physSteps++; long sysT0 = LordSurvival.Core.SysTime.Start(); PhysicsProcessGemessen(delta); LordSurvival.Core.SysTime.PhysikSkript(sysT0); }
 
     private void PhysicsProcessGemessen(double delta)
     {
@@ -2065,6 +2069,7 @@ public partial class Main : Node3D
         LordSurvival.Core.AllocProbe.Frame();
         _frames.Add(delta * 1000.0);
         int g0 = GC.CollectionCount(0), g1 = GC.CollectionCount(1), g2 = GC.CollectionCount(2);
+        if (_measuring) _frameFlags = RucklerFlags(g0, g1, g2);
         if (_measuring && delta * 1000.0 > FrameStats.BudgetMs)
         {
             // Ursache des langsamen Bildes zuordnen (Zustand des vorherigen Bildes)
@@ -2075,13 +2080,19 @@ public partial class Main : Node3D
             if (_prevSpawned > 0) { CountCause("Bevölkerung"); any = true; }
             if (_prevSlow) { CountCause("Sekunden-Takt"); any = true; }
             if (_saving) { CountCause("Speichern"); any = true; }
-            if (!any) CountCause("ohne Zuordnung (Rendern?)");
+            if ((_frameFlags & RF_Shader) != 0) { CountCause("Shader-Kompilieren"); any = true; }
+            if ((_frameFlags & RF_Physik) != 0) { CountCause("Physik-Nachholschritte (≥3)"); any = true; }
+            if ((_frameFlags & RF_Knoten) != 0) { CountCause("Knoten angelegt/entfernt (≥200)"); any = true; }
+            if ((_frameFlags & RF_Horde) != 0) { CountCause("Horden-Spawn"); any = true; }
+            if (!any) CountCause((_frameFlags & RF_Gpu) != 0 ? "GPU (Rendern)" : "ohne Zuordnung (Render-CPU?)");
         }
         _gc0 = g0; _gc1 = g1; _gc2 = g2;
-        _prevUploads = _terrain?.LastUploads ?? 0; _prevSpawned = 0; _prevSlow = false;
+        _prevUploads = _terrain?.LastUploads ?? 0; _prevSpawned = 0; _prevSlow = false; _prevBlood = 0; _physSteps = 0;
         if (_measuring)
         {
             _measure.Add(delta * 1000.0);
+            _measureFlags.Add(_frameFlags);
+            if (_messSzene != null) MessTick(_autoSeconds - _measureLeft);
             _measureExtra.Add((_zr.VisibleCount, _sim.CountNear, _sim.CountChasing, (int)RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.TotalDrawCallsInFrame), _prevUploads, _terrain.PendingJobs, g0 - _gcAtStart));
             var vp = GetViewport().GetViewportRid();
             long alloc = GC.GetTotalAllocatedBytes(false);
@@ -2370,6 +2381,7 @@ public partial class Main : Node3D
             }
             int i = _sim.Spawn(x, z, _rnd, ZState.Chase);
             if (i < 0) return;
+            _prevBlood++;
             _sim.BloodMark[i] = 1;
             _sim.Hp[i] *= tough;
             _sim.Speed[i] *= grp.SpeedMul * (_rnd.NextDouble() < grp.SprintShare ? 1.35f : 1f);
@@ -2617,8 +2629,8 @@ public partial class Main : Node3D
     {
         if (_measuring) return;
         LordSurvival.Core.AllocProbe.Start();
-        _measuring = true; _measureLeft = seconds; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _gcAtStart = GC.CollectionCount(0);
-        int cap = SystemBudget.FramesFor(seconds); _sysBudget.Clear(cap); _measure.EnsureCapacity(cap); _measureExtra.EnsureCapacity(cap); SysTime.Reset(); SysTime.On = true; _allocPrev = GC.GetTotalAllocatedBytes(false);
+        _measuring = true; _measureLeft = seconds; _measure.Clear(); _measureName = name; _spikeCauses.Clear(); _measureExtra.Clear(); _measureFlags.Clear(); _gcAtStart = GC.CollectionCount(0);
+        int cap = SystemBudget.FramesFor(seconds); _sysBudget.Clear(cap); _measure.EnsureCapacity(cap); _measureExtra.EnsureCapacity(cap); _measureFlags.EnsureCapacity(cap); RucklerFlags(GC.CollectionCount(0), GC.CollectionCount(1), GC.CollectionCount(2)); SysTime.Reset(); SysTime.On = true; _allocPrev = GC.GetTotalAllocatedBytes(false);
         RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
         _hud.Message($"Messlauf läuft {seconds / 60:0.#} min. Bitte normal weiterspielen oder die Szene beobachten.", _now, 5);
     }
@@ -2637,7 +2649,8 @@ public partial class Main : Node3D
                       $"{DisplayServer.WindowGetSize().X}×{DisplayServer.WindowGetSize().Y} · VSync {DisplayServer.WindowGetVsyncMode()} · {DisplayServer.WindowGetMode()} · Zombies aktiv {_sim.Active} (Blutmond {MessBlutCount()}, ruhend {_sim.Resting}, nah {_sim.CountNear}, jagend {_sim.CountChasing}), sichtbar {_zr.VisibleCount} · Blutmondnacht {(_bm.ActiveDay >= 0 ? "aktiv" : "AUS")} · " +
                       $"GPU {RenderingServer.GetVideoAdapterName()} · CPU {OS.GetProcessorName()}";
         string file = Path.Combine(SaveRoot, "leistung", $"{_measureName}_{DateTime.Now:yyyyMMdd_HHmmss}.csv");
-        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader);
+        FrameStats.WriteCsv(file, _measure, head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes, _measureExtra.Select((e, i) => $"{e.vis};{e.near};{e.chase};{e.draws};{e.up};{e.queue};{e.gc};{_sysBudget.CsvRow(i)};{(i < _measureFlags.Count ? RucklerText(_measureFlags[i]) : "")}").ToList(), "sichtbar;nah;jagend;drawcalls;uploads;warteschlange;gc0;" + _sysBudget.CsvHeader + ";ursachen");
+        WriteLog("messlaeufe.txt", $"{_measureName}: {s.RucklerText}\nLängste Bilder: {LaengsteBilder(_measure, _measureFlags, 10)}\n", true);
         // bei automatischen Läufen keine Meldung: sie läge sonst mitten in den Messbildern für Discord
         if (!_autoQuit) _hud.Message($"Messlauf fertig: p99 {s.P99Ms:0.00} ms, 1-%-Low {s.OnePercentLowFps:0} FPS, Max {s.MaxMs:0.0} ms → {s.Verdict}. Datei: {file}", _now, 15);
         WriteLog("messlaeufe.txt", head + "\n" + s.ToText() + "\nUrsachen langsamer Bilder: " + causes + "\nBudget je System (docs/LEISTUNG.md):\n" + sysTable + alloc + "Datei: " + file + "\n\n", true);
