@@ -87,3 +87,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 16:40 Berlin: Leistungsprüfer main 09d5ef07 PC 8 Läufe: p99 im Budget (Blutmond 400 7,32 ohne grj5i0-Schatten), R 0/8 ruckelfrei. P1 LP-12: seit #8 36,7 KB/Bild statt 0,6 KB (Bisect) → Gen1 16–19 ms; Waffen-Designer, Sperre für Waffen-Code (#45) bis behoben. P1 LP-13: Physik-Freeze 34–55 ms Regen 169–171 s, 26,7 ms Durchquerung, Ursache offen. Lehre: Liste P verlangt künftig Belegung des ganzen Spiels je Bild (nicht nur Teilsystem).
 - 8.12. 16:42 Berlin: ENDFREIGABE claude/board-lp12 genau 7e6dee2f (auf master-n 62f04735; nur BOARD LP-12, LP-13, M-42; konfliktfrei mit grundgeruest-b41).
 - 8.12. 16:43 Berlin: main 7e6dee2f (FF von 09d5ef07 über 62f04735) = freigegebene Stände, OK.
+- 8.12. 16:45 Berlin: #46 6d97fcf2: P1 erledigt (Überlappungen 102 < 169, Sperrklinke; 12 m bleibt). Fachlich frei; wartet Code-QS, PC-Bestätigung LP, P-Ganz-Angabe.
