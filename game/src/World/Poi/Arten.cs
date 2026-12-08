@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+
 namespace LordSurvival.World;
 
 /// <summary>
@@ -7,6 +10,10 @@ namespace LordSurvival.World;
 /// </summary>
 public static partial class PoiBlocks
 {
+    /// <summary>Variante einer angemeldeten Art für Vorschau und Prüfung (z. B. „Baeckerei Satteldach“), leer bei Grundarten.</summary>
+    public static readonly Dictionary<BuildingKind, Func<Building, string>> Variants = new();
+    public static string VariantOf(Building b) => Variants.TryGetValue(b.Kind, out var f) ? f(b) : "";
+
     static partial void RegisterKinds()
     {
         // POI-Bauer 1 (ländlich, P2): Bauernhaus, Scheune, Stall, Schuppen, Unterstand; Hof als Gruppe in Poi/Hof.cs
@@ -15,5 +22,10 @@ public static partial class PoiBlocks
         Kinds[BuildingKind.Stable] = Stall.Design; PlanKinds[BuildingKind.Stable] = Stall.Plan; KindOpenings[BuildingKind.Stable] = Stall.Openings;
         Kinds[BuildingKind.Shed] = Schuppen.Design; PlanKinds[BuildingKind.Shed] = Schuppen.Plan; KindOpenings[BuildingKind.Shed] = Schuppen.Openings;
         Kinds[BuildingKind.Shelter] = Unterstand.Design; PlanKinds[BuildingKind.Shelter] = Unterstand.Plan; KindOpenings[BuildingKind.Shelter] = Unterstand.Openings;
+        Variants[BuildingKind.Farmhouse] = b => new[] { "Ziegel-Holz Veranda ganz", "Putz Anbau", "Holz Veranda ganz" }[LandBau.Variant(b, 3)];
+        Variants[BuildingKind.Barn] = b => new[] { "Durchfahrt", "Holz Remise offen", "Ziegelsockel Remise zu" }[LandBau.Variant(b, 3)];
+        Variants[BuildingKind.Stable] = b => new[] { "Ziegel", "Putz Futterkammer", "Holz Remise" }[LandBau.Variant(b, 3)];
+        Variants[BuildingKind.Shed] = b => new[] { "Holz Brennholz", "Ziegel Doppeltuer", "Holz Vordach" }[LandBau.Variant(b, 3)];
+        Variants[BuildingKind.Shelter] = b => new[] { "Holzlager", "Wagenremise", "Geraetehalle" }[LandBau.Variant(b, 3)];
     }
 }

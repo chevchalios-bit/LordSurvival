@@ -901,7 +901,7 @@ public static partial class TestRunner
         bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
         Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
     }
-    const ulong Hash30 = 0x5F3DCCACB9851C73UL;   // ls-gen-3.0 LORD-16 eingefroren (Ober-QS 8.12.)
+    const ulong Hash30 = 0x9C2B9B474E3A6034UL;   // ls-gen-3.0 LORD-16, neu eingefroren 8.12. nach Varianten (Ober-QS R4 P1), endgültig mit Merge von #18
     const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
 
     private static void WaterTest()
@@ -1907,7 +1907,7 @@ public static partial class TestRunner
                     cells += p.Cells.Count; maxCells = Math.Max(maxCells, p.Cells.Count);
                     string id = $"{seed}/{s.Name}/{b.Kind}#{bi} {b.State}";
                     if (MathF.Abs(b.GroundY - MathF.Round(b.GroundY)) > 0.001f) problems.Add($"{id}: Boden nicht im Raster ({b.GroundY})");
-                    if (b.State == PoiState.Intakt && (p.Dropped > 0 || p.Removed > 0)) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}{d.c}"))}; Yg {p.Yg}, Bunker {bunker?.Entrance}), {p.Removed} entfernt");
+                    if (b.State == PoiState.Intakt && (p.Dropped > 0 || p.Removed > 0)) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}{d.c}"))}; Yg {p.Yg}, Bunker {bunker?.Entrance}, flach {p.Flat}, quer {p.RidgeAcross}, {p.X0},{p.Z0}–{p.X1},{p.Z1}; Nachbarn {string.Join(" ", p.DroppedCells.Take(1).SelectMany(d => new[] { (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0) }.Select(o => p.Cells.TryGetValue((d.c.x + o.Item1, d.c.y + o.Item2, d.c.z + o.Item3), out var nc) ? $"{nc.Part}/{nc.Shape}" : "-")))}), {p.Removed} entfernt");
                     if (b.State != PoiState.Intakt && p.Removed == 0) problems.Add($"{id}: Zustand ohne Wirkung");
                     // Boden: Fundament unter jeder Innenzelle (außer Bunkeröffnung)
                     for (int x = p.X0 + 1; x < p.X1; x++)
@@ -1934,11 +1934,12 @@ public static partial class TestRunner
                                     gaps++;
                                 }
                         if (gaps > 0) problems.Add($"{id}: {gaps} Lücken in der Außenwand");
-                        if (b.Kind != BuildingKind.GasStation && !p.Cells.Values.Any(c => c.Shape == BShape.Dachfirst || c.Shape == BShape.Schraege)) problems.Add($"{id}: kein Dach");
+                        if (b.Kind != BuildingKind.GasStation && !p.Flat && !p.Cells.Values.Any(c => c.Shape == BShape.Dachfirst || c.Shape == BShape.Schraege)) problems.Add($"{id}: kein Dach");
+                        if (p.Flat && !p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Dach && c.Shape == BShape.Block)) problems.Add($"{id}: Flachdach ohne Attika");
                         // Runde 3 (Bau/Welt-QS, Ober-QS): Traufe mit Dachüberstand und Zwickeln, Wände ¼ m wie die Ecke, Treppe vor hohem Sockel
                         if (b.Kind != BuildingKind.GasStation)
                         {
-                            if (!p.Cells.Values.Any(c => c.Shape == PoiBlocks.EaveOver) || !p.Extra.Any(e => e.cell.Shape == PoiBlocks.Gusset)) problems.Add($"{id}: Traufe ohne dpu/dpz");
+                            if (!p.Flat && (!p.Cells.Values.Any(c => c.Shape == PoiBlocks.EaveOver) || !p.Extra.Any(e => e.cell.Shape == PoiBlocks.Gusset))) problems.Add($"{id}: Traufe ohne dpu/dpz");
                             if (p.Cells.Values.Any(c => c.Part is PoiBlocks.Part.Wand or PoiBlocks.Part.Giebel && c.Shape != PoiBlocks.WallMid && c.Shape != PoiBlocks.Lintel)) problems.Add($"{id}: Außenwand nicht ¼ m mittig");
                         }
                         // gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda mit Vordach, Anbau, Schornstein, Sprossenfenster
