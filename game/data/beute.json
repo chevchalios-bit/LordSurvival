@@ -1356,6 +1356,28 @@
      "sehr_selten"
     ]
    ]
+  },
+  "apothekenregal": {
+   "name": "Apothekenregal",
+   "ul": "pharmacyShelf/medicineCabinet",
+   "teile": [
+    [
+     "arznei_haeufig",
+     "sicher"
+    ],
+    [
+     "arznei_mittel",
+     "eher_oft"
+    ],
+    [
+     "arznei_selten",
+     "selten"
+    ],
+    [
+     "labor",
+     "sehr_selten"
+    ]
+   ]
   }
  },
  "zombie_beutel": {
@@ -1497,6 +1519,35 @@
   "_standard": {
    "kisten": {
     "regal": 1
+   }
+  },
+  "apotheke": {
+   "kisten": {
+    "apothekenregal": 6,
+    "arzneischrank": 2,
+    "kasse": 2
+   }
+  },
+  "baeckerei": {
+   "kisten": {
+    "kuechenschrank": 4,
+    "vorratsregal": 4,
+    "kasse": 2
+   }
+  },
+  "supermarkt": {
+   "kisten": {
+    "ladenregal": 6,
+    "kuehlschrank": 2,
+    "regal": 1,
+    "kasse": 1
+   }
+  },
+  "autowerkstatt": {
+   "kisten": {
+    "werkzeugkiste": 6,
+    "technik": 2,
+    "muell": 2
    }
   }
  }
