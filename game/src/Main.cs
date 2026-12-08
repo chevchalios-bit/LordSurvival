@@ -3326,15 +3326,12 @@ public partial class Main : Node3D
     }
 
     /// <summary>Eigenes Bauteil unter dem Fadenkreuz (Index in BaseBuilder.Recs) oder -1.</summary>
-    private int LookBuildRec() => LookBuildRec(out _);
-
-    private int LookBuildRec(out int pid)
+    private int LookBuildRec()
     {
-        pid = -1;
         var r = RayFromCam(5f);
         if (r.Count == 0 || r["collider"].AsGodotObject() is not StaticBody3D body || !body.HasMeta("structure")) return -1;
         if (body.GetMeta("structure").AsInt32() != _build.St.Id) return -1;
-        pid = _build.St.PieceFromHit(r);
+        int pid = _build.St.PieceFromHit(r);
         return pid < 0 ? -1 : _build.RecOfPiece(pid);
     }
 
@@ -3437,7 +3434,12 @@ public partial class Main : Node3D
     /// <summary>M2-27h: E auf eine eigene Tür, Luke oder ein Tor öffnet/schließt (nur bei Interaktion gerechnet).</summary>
     private bool ToggleOwnDoor()
     {
-        int li = LookBuildRec(out int hitPiece);
+        // Strahl hier statt über LookBuildRec: die Stalltür braucht das getroffene Teil (Hälfte).
+        // Kein neues Mitglied in Main – jedes weitere Feld/jede Methode kostet im Belegungs-Rauchtest ~0,8 KB/Bild (P-Ganz, 8.12.).
+        var ray = RayFromCam(5f);
+        if (ray.Count == 0 || ray["collider"].AsGodotObject() is not StaticBody3D body || !body.HasMeta("structure") || body.GetMeta("structure").AsInt32() != _build.St.Id) return false;
+        int hitPiece = _build.St.PieceFromHit(ray);
+        int li = hitPiece < 0 ? -1 : _build.RecOfPiece(hitPiece);
         if (li < 0 || _build.Recs[li].Door == null) return false;
         var e = _build.ToggleDoor(li, hitPiece);
         _hud.Message(e ?? (_build.Recs[li].Open ? "Geöffnet." : "Geschlossen."), _now, 1.5f);
