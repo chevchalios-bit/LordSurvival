@@ -27,7 +27,19 @@ public static class GameRules
         [JsonPropertyName("optionen")] public string[] Options { get; set; }
         [JsonPropertyName("eingebaut")] public bool Wired { get; set; }
     }
-    public sealed class Doc { [JsonPropertyName("einstellungen")] public List<Def> Settings { get; set; } = new(); }
+    public sealed class Graphics
+    {
+        [JsonPropertyName("quelle")] public string Source { get; set; }
+        [JsonPropertyName("standard")] public string Default { get; set; }
+        [JsonPropertyName("voreinstellungen")] public string[] Presets { get; set; } = Array.Empty<string>();
+        [JsonPropertyName("gruppen")] public string[] Groups { get; set; } = Array.Empty<string>();
+    }
+    public sealed class Doc
+    {
+        [JsonPropertyName("einstellungen")] public List<Def> Settings { get; set; } = new();
+        /// <summary>Grafikteil nur als Gliederung; Quelle docs/GRAFIKOPTIONEN.md (Technical Artist), Menü UI/Menu/GameSettings.</summary>
+        [JsonPropertyName("grafik")] public Graphics Graphics { get; set; } = new();
+    }
 
     private static Doc _doc;
     public static Doc D => _doc ??= Load();

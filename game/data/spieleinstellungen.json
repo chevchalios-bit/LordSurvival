@@ -522,5 +522,41 @@
    "vorbild": "7DtD BiomeProgression",
    "eingebaut": false
   }
- ]
+ ],
+ "grafik": {
+  "_info": "Grafikoptionen (Lord 8.12. 10:50: Schatten für alles und alle Effekte einzeln, mehrere Stufen). Einzige Quelle ist docs/GRAFIKOPTIONEN.md des Technical Artist (Stufen, Standard, Kosten, Status); das Menü liest UI/Menu/GameSettings. Hier nur die Gliederung, damit die Gesamtliste vollständig ist.",
+  "quelle": "docs/GRAFIKOPTIONEN.md",
+  "menue": "UI/Menu/GameSettings",
+  "voreinstellungen": [
+   "Niedrig",
+   "Mittel",
+   "Hoch",
+   "Ultra",
+   "Eigene"
+  ],
+  "standard": "Hoch",
+  "gruppen": [
+   "Schatten",
+   "Licht und Umgebung",
+   "Atmosphäre und Wetter",
+   "Effekte (VFX)",
+   "Vegetation und Gelände",
+   "Wasser",
+   "Texturen und Materialien",
+   "Bild und Nachbearbeitung"
+  ],
+  "schon_im_menue": [
+   {
+    "name": "Zombie-Schatten",
+    "stufen": [
+     "aus",
+     "12",
+     "24",
+     "50",
+     "alle"
+    ],
+    "standard": "50"
+   }
+  ]
+ }
 }

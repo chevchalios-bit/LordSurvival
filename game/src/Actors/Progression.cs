@@ -85,6 +85,15 @@ public sealed class PlayerXp
     public long Xp;          // Erfahrung innerhalb der laufenden Stufe
     public int SkillPoints;
 
+    /// <summary>Alter Spielstand ohne Erfahrung (vor R-X1): Erfahrung aus den Kills nachrechnen (Standard-Erfahrung je Zombie, ohne Einstellungsfaktor).</summary>
+    public static PlayerXp FromLegacy(int kills)
+    {
+        var p = new PlayerXp();
+        long xp = (long)Math.Max(0, kills) * Progression.D.Xp.Zombie;
+        while (xp > 0) { int step = (int)Math.Min(xp, int.MaxValue); p.Add(step); xp -= step; }
+        return p;
+    }
+
     /// <summary>Fügt Erfahrung hinzu und gibt die Zahl der Stufenaufstiege zurück.</summary>
     public int Add(int xp)
     {
