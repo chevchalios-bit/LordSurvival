@@ -1188,22 +1188,7 @@ public partial class Main : Node3D
         Input.ActionRelease("vor");
         await Frames(30);
         GD.Print($"RAUCHTEST M2: Leiter von {bk.FloorY:0.0} bis {maxY:0.0} (Hausboden {bk.TopY:0.0}), jetzt {_player.GlobalPosition.Y:0.0}, auf Leiter {_player.OnLadder}");
-        // c2) Leiter runter (Blick nach unten + vor) und unten weglaufen (Lord 6.12.: schwer runter, unten schwer los)
-        {
-            await Teleport(new Vector3(bk.Shaft.X, bk.TopY + 0.3f, bk.Shaft.Y + 0.1f), MathF.PI, -0.6f);
-            Input.ActionPress("vor");
-            int fDown = -1;
-            for (int f = 0; f < 600 && fDown < 0; f++) { await Frames(1); if (_player.GlobalPosition.Y < bk.FloorY + 0.45f) fDown = f; }
-            Input.ActionRelease("vor");
-            await Frames(10);
-            var at0 = _player.GlobalPosition;
-            Input.ActionPress("zurueck");
-            await Frames(90);
-            Input.ActionRelease("zurueck");
-            await Frames(10);
-            float away = new Vector2(_player.GlobalPosition.X - at0.X, _player.GlobalPosition.Z - at0.Z).Length();
-            GD.Print($"RAUCHTEST M2: Leiter runter in {(fDown < 0 ? "nicht unten" : $"{fDown / 60f:0.0} s")} ({bk.TopY - bk.FloorY:0.0} m), unten weggelaufen {away:0.0} m, auf Leiter {_player.OnLadder}");
-        }
+        // c2) Leiter runter: ersetzt durch SmokeLadder (Boards/Carpet/Cellar von oben, B41-1)
 
         // d) Wand einschlagen, dann Decke ohne Träger
         var st = _structs[bk.Settlement];

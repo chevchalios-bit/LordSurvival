@@ -1562,8 +1562,9 @@ public static partial class TestRunner
                     }
                 }
         float r = off / (float)Math.Max(1, pts);
-        Check("Ziegel: Bruchflächen auf dem Fugenraster", r < 0.03f,
-            $"72 Ziegelblöcke Stufe 2–4 (mit und ohne Nachbarn), Eckpunkte am Ausbruchrand {pts}, nicht auf einer Fugenebene {off} ({r:P1}, Ziel unter 3 %)");
+        // Sperrklinke (Ober-QS 8.12.): fällt bei jedem Rückschritt über 7,5 % durch; Ziel unter 3 % bleibt OFFEN (BOARD P1, Zerstörungsoptik).
+        Check("Ziegel: Bruchflächen auf dem Fugenraster (Sperrklinke 7,5 %)", r <= 0.075f,
+            $"72 Ziegelblöcke Stufe 2–4 (mit und ohne Nachbarn), Eckpunkte am Ausbruchrand {pts}, nicht auf einer Fugenebene {off} ({r:P1}; {(r < 0.03f ? "Ziel unter 3 % erreicht" : "OFFEN: Ziel unter 3 %")})");
     }
 
     private static void FreeStandingTest()
