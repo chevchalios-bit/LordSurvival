@@ -77,7 +77,7 @@ Generator mit Orten, Straßen und Häusern mit Innenräumen, Kisten und Beute al
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
 - Zuständig: Spiel-Thread, Code-QS, Lord am PC
-- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
+- Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
 - Stand: Steht. Fehlt: Nichts Pflicht. Häuser aus Blöcken (PR #18/#32) gehören zur Zeit danach.
 
 ### G2 Spieler: Laufen, Nahkampf, eine Schusswaffe, Inventar, Gürtel (7.–14.12., wahrscheinlich)
@@ -86,8 +86,8 @@ Laufen, Ducken, Klettern, Nahkampf, Rucksack und Gürtel mit 10 Plätzen stehen.
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
 - Zuständig: Spiel-Thread, Code-QS, Lord am PC
-- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
-- Stand: Fast. Fehlt: Eine Schusswaffe fehlt ganz (Makarov liegt nur in PR #6/#8/#10): einfach einbauen mit Schuss, Magazin, Nachladen, Munition als Beute, ohne Bildrunde. Waffe sichtbar in der Hand (PR #8).
+- Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
+- Stand: Fast. Fehlt: Eine Schusswaffe fehlt ganz (Makarov liegt nur in PR #6/#8/#10): einfach einbauen mit Schuss, Magazin, Nachladen, Munition als Beute, ohne Bildrunde. Waffe sichtbar in der Hand (PR #8). Ohne Bildrunde (pausiert), aber Liste G/M bleibt Pflicht: Maßstab und Zeigefinger am Abzug.
 
 ### G3 Zombies jagen, greifen an, sterben; Hordennacht (7.–14.12., sicher)
 
@@ -95,7 +95,7 @@ Jagd, Angriff, Häuser betreten, Trefferreaktion (PR #25), Tod mit Liegeposen, B
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
 - Zuständig: Spiel-Thread, Code-QS, Lord am PC
-- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
+- Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
 - Stand: Steht. Fehlt: PR #31 (Blutmond nur Hordenzombies) einmischen; Fehler B41-2 steife Arme.
 
 ### G4 Beute, einfaches Craften, Blockbau (7.–14.12., sicher)
@@ -104,7 +104,7 @@ Jagd, Angriff, Häuser betreten, Trefferreaktion (PR #25), Tod mit Liegeposen, B
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
 - Zuständig: Spiel-Thread, Code-QS, Lord am PC
-- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
+- Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
 - Stand: Steht. Fehlt: Nichts Pflicht.
 
 ### G5 Hunger, Durst, Gesundheit, Tod und Neustart (7.–14.12., sicher)
@@ -113,7 +113,7 @@ Versorgung, Infektion, Todesbildschirm mit Wiedereinstieg am Schlafsack, Rucksac
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
 - Zuständig: Spiel-Thread, Code-QS, Lord am PC
-- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
+- Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden).
 - Stand: Steht. Fehlt: Nur die Abnahme am PC.
 
 ### G6 Speichern, Laden, flüssige Leistung (7.–14.12., wahrscheinlich)
@@ -122,7 +122,7 @@ Autosave mit 10 Generationen, Spielstand-Treue im Rauchtest, PC-Messung L1 besta
 
 - Hängt ab von: 0.42 und die nötigen PRs (#8 Waffe in der Hand, #31 Blutmond).
 - Zuständig: Spiel-Thread, Code-QS, Lord am PC
-- Fertig, wenn: Lord spielt die Grundschleife am PC durch: plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden.
+- Fertig, wenn: Ober-QS-Endfreigabe je PR + Lords Begehung: Lord spielt die Grundschleife am PC durch (plündern, kämpfen, bauen, überleben, Hordennacht, speichern, laden). Pflicht Hordennacht (Lord 7.12.): Messstrecke L8 mit 144 echten FPS bei mindestens 100 Zombies, p99 ≤ 6,94 ms.
 - Stand: Fast. Fehlt: 0.42-Fehler (Leiter, Gürteltasten, B41) auf main, Messung L8 Hordennacht, echtes Minimum (34 Ausreißer je Lauf), Lords Begehung.
 
 ## Grundlage: stabiler Stand
