@@ -31,3 +31,11 @@ Offen P2: Kiste Wiederöffnen noch +16/−3 Knoten (Ziel 0).
 
 ## Master-Abgleich
 10e Prüfregel R und 13d Leistung: erfüllt für das Kistenfenster. Keine Abweichung vom Master.
+
+
+## Nachtrag 8.12. abends (PC-Lauf 19:29: Öffnen 14–24 ms)
+- Ausblenden schiebt das Fenster aus dem Bild (bleibt sichtbar), damit beim Öffnen kein Neu-Layout aller Knoten läuft.
+- Befüllen auf 3 Bilder verteilt (Kiste/Rucksack/Info bzw. Liste/Info/Rucksack), das Fenster rückt erst danach ins Bild (~30 ms nach Tastendruck, für Spieler gleich).
+- Rauchtest misst Abschnitte und das schlechteste der 4 Bilder danach, dazu die Grundlinie ohne Fenster.
+- Cloud: Grundlinie 7,0 ms; Kiste wieder 3,5–4,2 ms im Öffnungsbild, Bilder danach 6,3–6,5 (= Grundlinie); Rucksack 6,5–6,8 ms, Bilder danach 10,7–11,4.
+- Größte Posten Rucksack: Rezeptliste ~6 ms, Infotafel ~5 ms (Cloud). Nächster Schritt, falls der PC-Lauf nicht reicht: Rezeptliste ohne LINQ und nur geänderte Plätze setzen.

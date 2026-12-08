@@ -89,27 +89,45 @@ public partial class CraftWindow : Control
     // Wiederverwendung (Leistungsprüfer 8.12. P1, Rucksack wird oft geöffnet): Fenster bleibt im Baum, wird nur aus- und
     // eingeblendet und neu gefüllt. Gilt nur für den Rucksack (idx -1); Stationsfenster werden weiter je Station gebaut.
     private bool _hiddenKeep;
+    private int _openSerial;
+    private static readonly Vector2 Off = new(-20000, 0);
     public bool Pooled => Hand;
+    /// <summary>Ausblenden: außerhalb des Bildes, sichtbar bleibend (kein Neu-Layout beim Öffnen).</summary>
     public void HideKeep()
     {
-        if (_hiddenKeep) return;
-        _hiddenKeep = true; Visible = false;
-        UiSound.Play(Hand ? "rucksack_zu" : "fenster_zu");
+        bool wasShown = !_hiddenKeep;
+        _openSerial++;
+        _hiddenKeep = true; Position = Off;
+        if (wasShown) UiSound.Play(Hand ? "rucksack_zu" : "fenster_zu");
     }
-    public void Reopen()
+    /// <summary>Öffnen in 3 Bildern außerhalb des Bildes (Liste, Infotafel, Rucksack), dann ins Bild (Leistungsprüfer 19:29).</summary>
+    public async void Reopen()
     {
-        _hiddenKeep = false; Visible = true;
+        int my = ++_openSerial;
         UiSound.Play(Hand ? "rucksack_auf" : "fenster_auf");
+        var tree = GetTree();
+        double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
         _find = ""; _page = 0; _sel = null; _item = null; _repair = null; _amount = 1; _note = null;
-        Fill();
+        (_qLeft, _outSum, _frontOut) = (QueueLeft(), OutSum(), FrontOut());
         long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        RefreshAll();
+        FillListMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f;
+        await ToSignal(tree, SceneTree.SignalName.ProcessFrame); if (my != _openSerial) return;
+        t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        ShowFirst();
+        FillInfoMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f;
+        await ToSignal(tree, SceneTree.SignalName.ProcessFrame); if (my != _openSerial) return;
+        t0 = System.Diagnostics.Stopwatch.GetTimestamp();
         _inv.Refresh();
-        FillInvMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        FillInvMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f;
+        _hiddenKeep = false; Position = Vector2.Zero;
+        _inv.FirstSlot?.CallDeferred(Control.MethodName.GrabFocus);
     }
     /// <summary>Im Ladeablauf vorwärmen: einhängen, zwei Bilder fast durchsichtig zeichnen (Glyphen, Symbole, Shader), dann ausblenden.</summary>
     public async void WarmUp(Node parent)
     {
         _hiddenKeep = true;
+        int my = _openSerial;
         var m = Modulate;
         Modulate = new Color(m.R, m.G, m.B, 0.01f);
         MouseFilter = MouseFilterEnum.Ignore;
@@ -117,7 +135,7 @@ public partial class CraftWindow : Control
         var tree = GetTree();
         for (int i = 0; i < 2; i++) await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
         Modulate = m; MouseFilter = MouseFilterEnum.Stop;
-        if (_hiddenKeep) Visible = false;
+        if (my == _openSerial) Position = Off;
     }
 
     /// <summary>Entwurfsgröße 1600 × 900, gleichmäßig skaliert und mittig.</summary>

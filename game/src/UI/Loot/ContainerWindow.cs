@@ -83,7 +83,18 @@ public partial class ContainerWindow : UiWindow
         Fill();
     }
 
-    protected override void OnReopen() { if (_readyDone) Fill(); }   // wiederverwendet: beim Einblenden nur füllen
+    // Wiederverwendet: Befüllen auf 3 Bilder verteilt (Kiste, Rucksack, Infotafel), dann ins Bild (Leistungsprüfer 8.12. 19:29)
+    protected override int ReopenSteps => 3;
+    protected override void OnReopenStep(int step)
+    {
+        if (!_readyDone) return;
+        long t0 = System.Diagnostics.Stopwatch.GetTimestamp();
+        double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        if (step == 0) { _sel = null; _inv.Current = null; RefreshBox(); FillBoxMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f; }
+        else if (step == 1) { _inv.Refresh(); FillInvMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f; }
+        else { _sel = _entries.FirstOrDefault(); ShowSelection(); FillInfoMs = (System.Diagnostics.Stopwatch.GetTimestamp() - t0) * f; }
+    }
+    protected override void OnShown() => (_slots.FirstOrDefault() as Control)?.CallDeferred(Control.MethodName.GrabFocus);
 
     public static double FillBoxMs, FillInvMs, FillInfoMs;
     private void Fill()

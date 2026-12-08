@@ -40,27 +40,55 @@ public abstract partial class UiWindow : Control
     /// <summary>Klang beim Öffnen/Schließen (Ereignisliste: fenster_auf/zu; Kiste, Tagebuch eigene).</summary>
     protected virtual (string key, string art) OpenSound => ("fenster_auf", null);
     protected virtual (string key, string art) CloseSound => ("fenster_zu", null);
-    public override void _EnterTree() { var (k, a) = OpenSound; if (k != null) UiSound.Play(k, a); }
+    public override void _EnterTree() { if (_hiddenKeep) return; var (k, a) = OpenSound; if (k != null) UiSound.Play(k, a); }
     public override void _ExitTree() { if (!_hiddenKeep) { var (k, a) = CloseSound; if (k != null) UiSound.Play(k, a); } }
 
-    // Wiederverwendbare Fenster (Leistungsprüfer 8.12. P1): bleiben im Baum und werden nur aus- und eingeblendet,
-    // damit beim Öffnen weder Knoten angelegt noch 200+ Knoten neu in den Baum gehängt werden.
+    // Wiederverwendbare Fenster (Leistungsprüfer 8.12. P1): bleiben im Baum und SICHTBAR, werden aber zum Ausblenden
+    // weit außerhalb des Bildes geschoben (Godot verwirft sie dort beim Zeichnen für ein paar µs). So löst Öffnen kein
+    // Neu-Layout aller Knoten aus (Sichtbarkeitswechsel), sondern nur das, was sich beim Befüllen ändert.
+    // Das Befüllen ist auf mehrere Bilder verteilt (ReopenSteps), das Fenster rückt erst danach ins Bild (PC-Lauf 19:29:
+    // Befüllen + erstes Bild zusammen 14–24 ms, Grenze 13,99).
+    private static readonly Vector2 Off = new(-20000, 0);
     private bool _hiddenKeep;
+    private int _openSerial;
+    /// <summary>Versteckt (außerhalb des Bildes, nimmt keine Eingaben).</summary>
+    public bool HiddenKeep => _hiddenKeep;
     /// <summary>Ausblenden statt Freigeben.</summary>
-    public void HideKeep() { if (_hiddenKeep) return; _hiddenKeep = true; Visible = false; var (k, a) = CloseSound; if (k != null) UiSound.Play(k, a); }
-    /// <summary>Wieder einblenden und neu füllen.</summary>
-    public void Reopen() { _hiddenKeep = false; Visible = true; var (k, a) = OpenSound; if (k != null) UiSound.Play(k, a); OnReopen(); }
-    protected virtual void OnReopen() { }
-    /// <summary>Vorab unsichtbar einhängen (Weltstart), damit auch das erste Öffnen nur einblendet. Ohne Klang.</summary>
-    public void AttachHidden(Node parent) { _hiddenKeep = true; Visible = false; parent.AddChild(this); }
+    public void HideKeep()
+    {
+        bool wasShown = !_hiddenKeep;
+        _openSerial++;   // laufendes gestuftes Öffnen abbrechen
+        _hiddenKeep = true; Position = Off;
+        if (wasShown) { var (k, a) = CloseSound; if (k != null) UiSound.Play(k, a); }
+    }
+    /// <summary>Wieder öffnen: in ReopenSteps Bildern außerhalb des Bildes füllen, dann ins Bild rücken.</summary>
+    public async void Reopen()
+    {
+        int my = ++_openSerial;
+        var (k, a) = OpenSound; if (k != null) UiSound.Play(k, a);
+        var tree = GetTree();
+        for (int i = 0; i < ReopenSteps; i++)
+        {
+            OnReopenStep(i);
+            if (i < ReopenSteps - 1) { await ToSignal(tree, SceneTree.SignalName.ProcessFrame); if (my != _openSerial) return; }
+        }
+        _hiddenKeep = false; Position = Vector2.Zero;
+        OnShown();
+    }
+    /// <summary>Anzahl Bilder, auf die das Befüllen verteilt wird.</summary>
+    protected virtual int ReopenSteps => 1;
+    protected virtual void OnReopenStep(int step) { }
+    protected virtual void OnShown() { }
+    /// <summary>Vorab versteckt einhängen (Weltstart). Ohne Klang.</summary>
+    public void AttachHidden(Node parent) { _hiddenKeep = true; Position = Off; parent.AddChild(this); }
     /// <summary>
-    /// Im Ladeablauf vorwärmen (Ober-QS 8.12.): einhängen, einmal füllen und zwei Bilder fast durchsichtig zeichnen,
-    /// damit Layout, Schriftglyphen, Symboltexturen und Shader vor dem ersten echten Öffnen bereitliegen. Danach ausgeblendet.
-    /// Eingaben nimmt das Fenster in dieser Zeit nicht an (gilt als versteckt).
+    /// Im Ladeablauf vorwärmen (Ober-QS 8.12.): einhängen, einmal füllen und zwei Bilder fast durchsichtig im Bild zeichnen,
+    /// damit Layout, Schriftglyphen, Symboltexturen und Shader vor dem ersten echten Öffnen bereitliegen. Danach außerhalb des Bildes.
     /// </summary>
     public async void WarmUp(Node parent)
     {
         _hiddenKeep = true;
+        int my = _openSerial;
         var m = Modulate;
         Modulate = new Color(m.R, m.G, m.B, 0.01f);   // < 0,007 würde Godot gar nicht zeichnen
         MouseFilter = MouseFilterEnum.Ignore;
@@ -68,7 +96,7 @@ public abstract partial class UiWindow : Control
         var tree = GetTree();
         for (int i = 0; i < 2; i++) await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
         Modulate = m; MouseFilter = MouseFilterEnum.Stop;
-        if (_hiddenKeep) Visible = false;   // wurde inzwischen echt geöffnet: sichtbar lassen
+        if (my == _openSerial) Position = Off;   // inzwischen geöffnet: Reopen setzt die Lage selbst
     }
 
     private void Fit()

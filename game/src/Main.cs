@@ -201,6 +201,20 @@ public partial class Main : Node3D
         return p;
     }
 
+    /// <summary>Längstes von n folgenden Bildern (Hauptfaden, ms), für gestuftes Fensteröffnen.</summary>
+    private async System.Threading.Tasks.Task<double> SmokeWorstFrame(int n)
+    {
+        double worst = 0;
+        var sw = Stopwatch.StartNew();
+        for (int i = 0; i < n; i++)
+        {
+            sw.Restart();
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            worst = Math.Max(worst, sw.Elapsed.TotalMilliseconds);
+        }
+        return worst;
+    }
+
     private async void RunSmoke()
     {
         _smokeLog = new SmokeLogger(); OS.AddLogger(_smokeLog);   // G-Rauch: auch Ausnahmen aus _Process anderer Knoten zählen
@@ -314,7 +328,7 @@ public partial class Main : Node3D
             {
                 // Leistungsprüfer 8.12. P1: Kistenfenster öffnen ohne Neuaufbau (Ziel < 200 neue Knoten, < 1 ms Hauptfaden am PC)
                 var res2 = new List<string>();
-                { long b0 = NodesTotal(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); res2.Add($"Grundrauschen 1 Bild +{NodesTotal() - b0} Knoten"); }
+                { long b0 = NodesTotal(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); res2.Add($"Grundrauschen 1 Bild +{NodesTotal() - b0} Knoten, schlechtestes von 4 Bildern ohne Fenster {await SmokeWorstFrame(4):0.0} ms"); }
                 for (int k = 0; k < 3; k++)
                 {
                     int ci = k % 2;
@@ -322,13 +336,11 @@ public partial class Main : Node3D
                     var sw = Stopwatch.StartNew();
                     OpenContainerWindow(ci);
                     double ms = sw.Elapsed.TotalMilliseconds;
-                    sw.Restart();
-                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                    double fms = sw.Elapsed.TotalMilliseconds;
+                    double fms = await SmokeWorstFrame(4);   // gestuftes Öffnen: schlechtestes der nächsten 4 Bilder
                     long dn = NodesTotal() - n0;
                     CloseDialog();
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                    res2.Add($"{(k == 0 ? "erstes" : "wieder")} {ms:0.00} ms (Kiste {UI.Loot.ContainerWindow.FillBoxMs:0.0}/Rucksack {UI.Loot.ContainerWindow.FillInvMs:0.0}/Info {UI.Loot.ContainerWindow.FillInfoMs:0.0}, Bild danach {fms:0.0}) +{dn} Knoten (Fenster {CountNodes(_boxWin)})");
+                    res2.Add($"{(k == 0 ? "erstes" : "wieder")} {ms:0.00} ms (Kiste {UI.Loot.ContainerWindow.FillBoxMs:0.0}/Rucksack {UI.Loot.ContainerWindow.FillInvMs:0.0}/Info {UI.Loot.ContainerWindow.FillInfoMs:0.0}, schlechtestes Bild danach {fms:0.0}) +{dn} Knoten (Fenster {CountNodes(_boxWin)})");
                     if (dn >= 200) res2.Add("FEHLER zu viele Knoten");
                 }
                 SmokeLine("RAUCHTEST Kistenfenster: " + string.Join(", ", res2));
@@ -338,10 +350,10 @@ public partial class Main : Node3D
                 {
                     long m0 = NodesTotal();
                     var sw2 = Stopwatch.StartNew(); OpenCraftWindow(-1); double cms = sw2.Elapsed.TotalMilliseconds;
-                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    double cfm = await SmokeWorstFrame(4);
                     long cdn = NodesTotal() - m0;
                     CloseDialog(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                    res3.Add($"{cms:0.00} ms (Liste {CraftWindow.FillListMs:0.0}/Info {CraftWindow.FillInfoMs:0.0}/Rucksack {CraftWindow.FillInvMs:0.0}) +{cdn} Knoten (Fenster {CountNodes(_bagWin)})");
+                    res3.Add($"{cms:0.00} ms (Liste {CraftWindow.FillListMs:0.0}/Info {CraftWindow.FillInfoMs:0.0}/Rucksack {CraftWindow.FillInvMs:0.0}, schlechtestes Bild danach {cfm:0.0}) +{cdn} Knoten (Fenster {CountNodes(_bagWin)})");
                     if (cdn >= 200) res3.Add("FEHLER zu viele Knoten");
                 }
                 SmokeLine("RAUCHTEST Rucksackfenster: " + string.Join(", ", res3));
