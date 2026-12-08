@@ -81,3 +81,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 21:04 Berlin: main 7b222aad geprüft: 2f38e13b #64 = 853ed53e OK, b66f5ad1 Rauch-Fix = f364b399 OK, 7b222aad Patch zeilengleich mit freigegebenem Patch. P1 Rauchtest main behoben.
 - 8.12. 21:08 Berlin: Möbel 3c kommode_1/couchtisch_1: Bild-QS FREI (P2 Lack zu gepflegt, Kontaktschatten TA), Bau/Welt R58 UNGEPRÜFT (Debugbild, p95, Abstellfläche, LOD fehlen) → keine Endfreigabe.
 - 8.12. 21:16 Berlin: PR #65 (dfb26d55, nur tools/nachtlauf.ps1, PS 5.1 stderr-Fix) gelesen: ok, konfliktfrei. P2: fehlgeschlagener git pull sollte auch in KURZ.txt/Discord-Zeile stehen. ENDFREIGABE nach Code-QS (vor 3 Uhr nötig).
+- 8.12. 21:16 Berlin: **ENDFREIGABE Ober-QS #65 (dfb26d55)** – Code-QS frei, nur Skript, konfliktfrei; P2 pull-Warnung in KURZ.txt.
