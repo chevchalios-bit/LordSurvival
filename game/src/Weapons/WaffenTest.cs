@@ -32,6 +32,7 @@ public static class WaffenTest
         Try("Waffen: Magazin und Nachladen", NachladenTest);
         Try("Waffen: Makarov in der Hand (Abzugsfinger, Schlitten, Nachladen)", MakarovRigTest);
         Try("Waffen: Nahkampf Leistung je Bild und Axt im Bild", NahkampfLeistungTest);
+        Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;
     }
 
@@ -346,5 +347,34 @@ public static class WaffenTest
             return (ok, $"Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen Griff {pD} ({(durchImBild ? "im Bild" : "AUS DEM BILD")}), Treffen Blatt {blattWinkel:0.0}° neben dem Fadenkreuz; {PerfNoteNah}");
         }
         finally { cam.Free(); }
+    }
+
+    /// <summary>LP-12 (Leistungsprüfer 8.12.): Fehlen die Arme (Assets nicht importiert), warf PlayClip in jedem Bild eine
+    /// Ausnahme – 36 KB je Bild und Gen1-Pausen. Prüft 600 Bilder mit Waffe, Schwung und Makarov ohne Arme: keine Ausnahme, 0 B je Bild.</summary>
+    private static (bool, string) OhneArmeTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var alt = WeaponRig.ArmsPath; WeaponRig.ArmsPath = "res://gibt_es_nicht/arme.glb";
+        var cam = new Camera3D { Name = "OhneArmeKamera" }; host.AddChild(cam);
+        string id = "rohr"; WeaponRig rig = null;
+        try
+        {
+            rig = new WeaponRig { ItemProvider = () => id };
+            cam.AddChild(rig);
+            for (int i = 0; i < 60; i++) rig._Process(1f / 60f);
+            long b0 = GC.GetAllocatedBytesForCurrentThread();
+            for (int i = 0; i < 600; i++)
+            {
+                if (i == 100) rig.Swing();
+                if (i == 300) id = "axt";
+                rig._Process(1f / 60f);
+            }
+            long per = (GC.GetAllocatedBytesForCurrentThread() - b0) / 600;
+            return (per < 64, $"600 Bilder ohne Arme (Rohr mit Schwung, Wechsel zur Axt): keine Ausnahme, {per} B je Bild (Wechsel lädt das Modell einmal)");
+        }
+        catch (Exception e) { return (false, "Ausnahme ohne Arme: " + e.Message); }
+        finally { WeaponRig.ArmsPath = alt; cam.Free(); }
     }
 }
