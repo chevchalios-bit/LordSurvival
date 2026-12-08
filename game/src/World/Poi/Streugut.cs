@@ -18,6 +18,12 @@ internal static class Streugut
     public static PoiBlocks.KindDesign With(PoiBlocks.KindDesign design) => (w, b, p, r) =>
     {
         design(w, b, p, r);
+        // gemeinsame Bausteine gegen „steril“ (Poi/Umfeld.cs, POI-Designer): S6 vernagelte Fenster, S3 Weg (Bauernhaus außerhalb eines Hofs), S8 Bewuchs-Anker;
+        // S1 Umfeldring liefert Add unten (ländliche Teile), S2 Zaun ist der Hofzaun (Hof.Fence)
+        var u = new Umfeld.Ctx(w, b, p);
+        Umfeld.Boarded(u);
+        if (b.Kind == BuildingKind.Farmhouse && b.YardGate < 0 && b.Yard.Size == Vector2.Zero) Umfeld.Path(u);
+        Umfeld.Anchors(u);
         Add(w, b, p);
         Sleepers(b, p);
     };
