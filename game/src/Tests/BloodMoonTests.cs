@@ -228,12 +228,12 @@ public static partial class TestRunner
         var city = w.Settlements.First(x => x.Type == SettlementType.City);
         var pl = new Vector3(city.Pos.X, w.Height(city.Pos.X, city.Pos.Y), city.Pos.Y);
         var sense = new ZombieSim.PlayerSense { Pos = pl, NoiseRadius = 30, SightRadius = 25, Valid = true };
-        const int M = 4;
+        const int M = 5;
         var row = new string[M]; double[] p99 = new double[M], mx = new double[M]; int[] cell = new int[M], overlap = new int[M];
-        float[] cells = { 2f, 1f, 1f, 1f }; int[] caps = { 0, 0, 24, 16 };   // Zeile 0 = vorher (2 m, alle), Zeile 2 = Spiel (1 m, Grenze 24)
+        float[] cells = { 2f, 1f, 1f, 1f, 1f }; int[] caps = { 0, 0, 24, 24, 16 }; float[] push = { 0.5f, 0.5f, 0.75f, 1f, 1f };   // Zeile 0 = vorher (2 m, alle, Schub 0,5), Zeile 3 = Spiel (1 m, Grenze 24, Schub 1)
         for (int mode = 0; mode < M; mode++)
         {
-            var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8)) { SepCap = caps[mode], HashCell = cells[mode] };
+            var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8)) { SepCap = caps[mode], HashCell = cells[mode], SepPush = push[mode] };
             var rnd = new Random(600); var r = new Rng(600);
             for (int k = 0; k < 600; k++)
             {
@@ -254,11 +254,11 @@ public static partial class TestRunner
             times.Sort();
             p99[mode] = times[(int)(times.Count * 0.99)]; mx[mode] = times[^1];
             row[mode] = string.Format(De, "{0}: Ø {1:0.000}, p99 {2:0.000}, p99,9 {3:0.000}, Max {4:0.000} ms, größte Zelle {5}, nah {6}, Überlappungen < 0,3 m {7}",
-                $"Zelle {cells[mode]} m, Grenze {caps[mode]}", times.Average(), p99[mode], times[(int)(times.Count * 0.999)], mx[mode], cell[mode], near.Count, overlap[mode]);
+                $"Zelle {cells[mode]} m, Grenze {caps[mode]}, Schub {push[mode]}", times.Average(), p99[mode], times[(int)(times.Count * 0.999)], mx[mode], cell[mode], near.Count, overlap[mode]);
         }
-        // Spiel = Zeile 2 (1 m, Grenze 24). Cloud-CPU ist etwa 3× langsamer als der Referenz-PC: Maßstab ist der Gewinn gegen vorher (Zeile 0),
-        // die Gedränge-Güte darf nur mäßig nachlassen. Das absolute Budget misst der Leistungsprüfer am PC.
-        bool ok = p99[2] <= p99[0] * 0.7 && overlap[2] <= overlap[0] * 1.6 + 20;
+        // Spiel = Zeile 3 (1 m, Grenze 24, Schub 1). Cloud-CPU ist etwa 3× langsamer als der Referenz-PC: Maßstab ist der Gewinn gegen vorher (Zeile 0),
+        // die Überlappungen dürfen nicht steigen. Das absolute Budget misst der Leistungsprüfer am PC.
+        bool ok = p99[3] <= p99[0] * 0.7 && overlap[3] <= overlap[0];   // Ober-QS P1-1: keine Qualitätseinbuße
         Check("Blutmond: 600 Jäger im Pulk ohne KI-Spitzen (Gedränge mit Nachbargrenze)", ok, string.Join(" · ", row));
     }
 }

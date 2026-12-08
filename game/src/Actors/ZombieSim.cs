@@ -53,7 +53,7 @@ public sealed partial class ZombieSim
     /// <summary>Vereinfachte KI für Hordenzombies (Lord 8.12.): ab BloodThinkNear m denken sie nur jeden zweiten Takt
     /// (Wahrnehmung, Häuser, Brücken, Wasser, Hindernisse); dazwischen laufen sie zum gemerkten Ziel weiter.</summary>
     public bool BloodSimple = true;
-    public const float BloodThinkNear = 2.5f;   // nur in Schlagweite immer voll denken (P2 8.12.: vorher 12 m, der Pulk am Spieler dachte jeden Takt)
+    public const float BloodThinkNear = 12f;
     public int BloodFastSteps;      // vereinfachte Takte seit Start (Messung)
     private readonly float[] _gx = new float[Capacity], _gz = new float[Capacity], _gs = new float[Capacity];
     /// <summary>In der Hordennacht abgeschaltet (Rest 1): weder simuliert noch gezeichnet, nicht treffbar (10g, Lord 8.12.).</summary>
@@ -763,6 +763,7 @@ public sealed partial class ZombieSim
     /// <summary>Gedränge (P2 Leistungsprüfer 8.12.): höchstens so viele Nachbarn je Figur und Takt prüfen; 0 = alle.
     /// Ohne Grenze wächst die Abstandsprüfung im dichten Pulk am Spieler quadratisch (Spitzen bis 4,7 ms bei 600 Jägern).</summary>
     public int SepCap = 24;
+    public float SepPush = 1f;     // Anteil der Überlappung, der je Prüfung aufgelöst wird (1 statt 0,5: mit Grenze 24 weniger Überlappung als vorher, Ober-QS P1-1)
     private Bridge _pDeck;
     private readonly float[] _wd = new float[Capacity];
     public int MaxCell;             // größte Rasterzelle im letzten Takt (Messung)
@@ -787,7 +788,7 @@ public sealed partial class ZombieSim
                     float dx = X[i] - X[j], dz = Z[i] - Z[j], d2 = dx * dx + dz * dz;
                     if (d2 < 0.36f && d2 > 1e-6f)
                     {
-                        float d = MathF.Sqrt(d2), push = (0.6f - d) * 0.5f;
+                        float d = MathF.Sqrt(d2), push = (0.6f - d) * SepPush;
                         X[i] += dx / d * push; Z[i] += dz / d * push;
                     }
                 }
