@@ -60,6 +60,9 @@ public static partial class PoiBlocks
         public int Dropped;                   // ohne Halt entfallen
         public readonly List<((int x, int y, int z) c, Part part)> DroppedCells = new();
         public PoiState State;
+        /// <summary>Gestaltungsvarianten (Ober-QS R4 P1: Generator streut zu wenig): First quer statt längs (Giebel zur Langseite),
+        /// Veranda über die ganze Fassade, Flachdach mit Attika (Putzbungalow).</summary>
+        public bool RidgeAcross, PorchFull, Flat;
         /// <summary>Zusätzliche Kisten (Anbau), Tisch der Beutetabelle.</summary>
         public readonly List<(Vector3 pos, string table)> ExtraCrates = new();
     }
@@ -135,11 +138,25 @@ public static partial class PoiBlocks
         else
         {
             var mats = Materials(b, r);
+            // Varianten aus eigenem Strom, damit Zustand und Möbel je Haus gleich bleiben
+            var vr = new Rng(Rng.Mix((ulong)b.HouseId + 11, 0x5A71A));
+            int shortSide = Math.Min(p.X1 - p.X0, p.Z1 - p.Z0), longSide = Math.Max(p.X1 - p.X0, p.Z1 - p.Z0);
+            if (b.Kind is BuildingKind.House or BuildingKind.Hut)
+            {
+                p.Flat = b.Kind == BuildingKind.House && mats.wall == BMat.Putz && (b.Porch > 0 || b.AnnexSide >= 0 || b.GarageSide >= 0) && vr.Chance(0.2);   // nur gegliedert, nie als Kasten
+                p.RidgeAcross = !p.Flat && longSide > shortSide && longSide <= 11 && vr.Chance(0.4);
+                p.PorchFull = vr.Chance(0.45);
+                // First quer: die Decke liegt dann auf den Traufwänden der Schmalseiten auf und muss die halbe Langseite überspannen
+                int half = (int)MathF.Ceiling((longSide - 1) / 2f);
+                if ((p.RidgeAcross || p.Flat) && half > BaseBuilder.Span(mats.ceiling))
+                    mats.ceiling = half <= BaseBuilder.Span(BMat.Beton) ? BMat.Beton : half <= BaseBuilder.Span(BMat.Stahlbeton) ? BMat.Stahlbeton : BMat.Stahl;
+            }
             Foundation(w, p, p.X0, p.Z0, p.X1, p.Z1, mats.found, mats.floor);
             Walls(b, p, mats);
             if (b.Enterable) InnerWalls(b, p, mats.inner);
             int top = p.Yg + StoreyCells;
             if (b.Kind == BuildingKind.GasStation) { FlatRoof(p, top, mats); Canopy(w, b, p, r); }
+            else if (p.Flat) { FlatRoof(p, top, mats); FlatChimney(p, top); }
             else GableRoof(p, top, mats, b.Kind == BuildingKind.House || r.Chance(0.5));
             int porch = Porch(w, b, p, mats);
             if (b.AnnexSide >= 0) Annex(w, b, p, mats, r);
@@ -312,7 +329,7 @@ public static partial class PoiBlocks
         int dx = (int)MathF.Floor(door.Pos.X), dz = (int)MathF.Floor(door.Pos.Y);
         bool uX = oz != 0;   // Veranda läuft entlang x
         int lo = uX ? p.X0 : p.Z0, hi = uX ? p.X1 : p.Z1, dc = uX ? dx : dz;
-        int u0 = Math.Max(lo, dc - 2), u1 = Math.Min(hi, dc + 2), P = b.Porch;
+        int u0 = p.PorchFull ? lo : Math.Max(lo, dc - 2), u1 = p.PorchFull ? hi : Math.Min(hi, dc + 2), P = b.Porch;   // Vorbild: Veranda über die ganze Fassade
         int rise = RiseRot(-ox, -oz);
         for (int k = 1; k <= P; k++)
             for (int u = u0; u <= u1; u++)
@@ -320,7 +337,7 @@ public static partial class PoiBlocks
                 int x = uX ? u : dx + ox * k, z = uX ? dz + oz * k : u;
                 Put(p, x, p.Yg - 1, z, BShape.Block, BMat.Holz, 0, Part.Fundament);   // Dielen
                 Column(w, p, x, p.Yg - 1, z, m.found);
-                bool post = k == P && (u == u0 || u == u1);
+                bool post = k == P && (u == u0 || u == u1 || (u1 - u0 > 6 && (u - u0) % 4 == 0 && u1 - u >= 2 && Math.Abs(u - dc) >= 1));
                 if (post)
                 {
                     Put(p, x, p.Yg, z, BShape.Saeule, BMat.Holz, 0, Part.Stuetze);
@@ -463,7 +480,7 @@ public static partial class PoiBlocks
     {
         for (int x = p.X0 + 1; x < p.X1; x++)
             for (int z = p.Z0 + 1; z < p.Z1; z++) Put(p, x, y0, z, BShape.Platte, m.ceiling, 0, Part.Decke);
-        bool ridgeZ = (p.X1 - p.X0) <= (p.Z1 - p.Z0);   // First über der langen Seite
+        bool ridgeZ = RidgeZ(p);
         int a0 = ridgeZ ? p.X0 : p.Z0, a1 = ridgeZ ? p.X1 : p.Z1;   // quer zum First
         int b0 = ridgeZ ? p.Z0 : p.X0, b1 = ridgeZ ? p.Z1 : p.X1;   // längs des Firsts
         (int, int, int) K(int a, int y, int bb) => ridgeZ ? (a, y, bb) : (bb, y, a);
@@ -519,12 +536,23 @@ public static partial class PoiBlocks
     /// <summary>Schornstein aus Ziegel (Katalog „schornstein“) über dem First nahe einer Giebelwand, mit Abdeckplatte.</summary>
     internal static void Chimney(Plan p, int y0)
     {
-        bool ridgeZ = (p.X1 - p.X0) <= (p.Z1 - p.Z0);
+        bool ridgeZ = RidgeZ(p);
         int a0 = ridgeZ ? p.X0 : p.Z0, a1 = ridgeZ ? p.X1 : p.Z1, b0 = ridgeZ ? p.Z0 : p.X0;
         int am = (a0 + a1) / 2, top = y0 + (a1 - a0) / 2;
         for (int y = y0 + 1; y <= top + 1; y++) { var k = ridgeZ ? (am, y, b0 + 1) : (b0 + 1, y, am); Put(p, k.Item1, k.Item2, k.Item3, BShape.Schornstein, BMat.Ziegel, 0, Part.Dach); }
         var c = ridgeZ ? (am, top + 2, b0 + 1) : (b0 + 1, top + 2, am);
         Put(p, c.Item1, c.Item2, c.Item3, BShape.Platte, BMat.Beton, 0, Part.Dach);
+    }
+
+    /// <summary>First über der langen Seite, bei RidgeAcross quer dazu (Giebel zur Langseite).</summary>
+    internal static bool RidgeZ(Plan p) => ((p.X1 - p.X0) <= (p.Z1 - p.Z0)) ^ p.RidgeAcross;
+
+    /// <summary>Schornstein auf dem Flachdach: zwei Zellen über der Decke nahe einer Ecke, mit Abdeckplatte.</summary>
+    internal static void FlatChimney(Plan p, int y0)
+    {
+        int x = p.X0 + 2, z = p.Z1 - 2;
+        for (int y = y0 + 1; y <= y0 + 2; y++) Put(p, x, y, z, BShape.Schornstein, BMat.Ziegel, 0, Part.Dach);
+        Put(p, x, y0 + 3, z, BShape.Platte, BMat.Beton, 0, Part.Dach);
     }
 
     /// <summary>Flachdach: Decke als Platte, ringsum eine Attika aus vollen Blöcken.</summary>
