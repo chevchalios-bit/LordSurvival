@@ -176,7 +176,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-40 | P2 (teilweise: PR #33 0dc09e07 Tür 1×2, Doppeltür 2×2, Luke, Glas, Garagentor 3×3 Maße ok; fehlen 4×3, 5×3, Rolltore, Kellertür, Zauntor, großes Tor, Bilder mit Figur) | Türen/Tore als Blöcke fehlen (Block-Designer 8.12.): Katalog hat nur Teilöffnungen (tuer, to_*, fo_*) = Deko; Schaubild-Haus F3 Tür 2 × to_7_8_r. Soll: mehrzellige Tür-/Torblöcke in allen Vorbildgrößen (M2-27h), Blatt füllt Block (Fuge ≤ 2 cm), offen ≥ 0,80 × 1,875 licht, Klinke 1,00–1,05, Glasblock 1 × 1. | Block-Designer |
 | M-41 | P2 | POI-Garage (g9tovz 0750e80d): Einfahrtsrampe bis 0,5 m auf 1 m (≈27°). Zu Fuß ok; für Fahrzeuge ≤ 0,25 m je Zelle (Rampe über 2 Zellen), sobald Fahrzeuge kommen. | POI-Designer |
 | M-42 | P2 | Chemiestation Grundfläche 2 × 1 Felder (Craft.Footprint, 63e93bbd); Vorbild 3 × 2 × 1 → 3 × 1 Felder. | Spiel-Thread |
-| M-43 | P1 | Feuerwache (06j43o 2c69193): Fahrzeughallentore 3 × 3; Löschfahrzeug ≈ 2,55 breit × 3,3 hoch passt nicht. Soll 4 × 4 bis 5 × 4 (Rolltor-Vorbild 5 × 4), Halle licht ≥ 4 Blöcke. Polizeiwache 3 × 3 ok. | POI-Bauer 3 |
+| M-43 | erledigt (Code b2389d64, 8.12.: Tore 4 × 4 / 5 × 4, Halle 2 Geschosse = 6 m, Sturz Stahlbeton; Bild mit Figur folgt in Runde 2) | Feuerwache (06j43o 2c69193): Fahrzeughallentore 3 × 3; Löschfahrzeug ≈ 2,55 breit × 3,3 hoch passt nicht. Soll 4 × 4 bis 5 × 4 (Rolltor-Vorbild 5 × 4), Halle licht ≥ 4 Blöcke. Polizeiwache 3 × 3 ok. | POI-Bauer 3 |
 
 ## 6. Werkzeug
 
