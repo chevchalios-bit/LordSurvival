@@ -72,3 +72,4 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 - Nur HP auf Vorbildwerte (Lord 8.12. 08:06), Schaden (Werkzeug, Zombie, Waffe, Sprengung) alt → Abbau/Durchbruch 3–4× länger. Soll: eigener PR mit beiden Seiten aus dem Vorbild, Zeittest ±20 %, Game-Designer-Abnahme. #33 Endfreigabe nur auf reinem Türstand (0dc09e07).
 
 - 08:30 Berlin: ENDFREIGABE PR #33 bei 08a26a29 (Baum = 0dc09e07, reiner Türstand), Code-QS 153/153. P2 M-40 (übrige Vorbildgrößen, Bilder mit Figur) bleibt offen.
+- 08:31 Berlin: main c320f8ed = 0c6f941e + 08a26a29, Baum 89acaf7d gleich → Merge #33 geprüft, ok.
