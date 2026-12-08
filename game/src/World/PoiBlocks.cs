@@ -468,7 +468,7 @@ public static partial class PoiBlocks
         int rise = RiseRot(uX ? 0 : -s, uX ? -s : 0);
         for (int u = uMin; u <= uMax; u++)
             for (int k = 1; k <= depth; k++) { var c = C(u, k); Put(p, c.x, p.Yg + StoreyCells, c.z, Plate(depth - k, depth + 1 - k), m.roof, rise, Part.Dach); }
-        if (!front) { var dc = C(uMid, depth); StepsAt(w, p, dc, uX ? (0, s) : (s, 0), m.found, 0); }
+        if (!front) { var dc = C(uMid, depth); StepsAt(w, p, dc, uX ? (0, s) : (s, 0), PlinthMat, 0, PlinthMat); }
         else for (int k = 1; k < depth; k++)
         {
             // Garagentor: flache Einfahrtsrampe statt Stufen, wo das Gelände knapp unter dem Boden liegt (Nachtrag H: kein Plattenrand vor dem Tor)
@@ -481,7 +481,7 @@ public static partial class PoiBlocks
                 Put(p, rx, p.Yg - 1, rz, Plate(4, 8), m.found, RiseRot(-o.Item1, -o.Item2), Part.Fundament);
                 Column(w, p, rx, p.Yg - 1, rz, m.found);
             }
-            else StepsAt(w, p, gc, (o.Item1, o.Item2), m.found, 0);
+            else StepsAt(w, p, gc, (o.Item1, o.Item2), PlinthMat, 0, PlinthMat);
         }
         if (front && b.State != PoiState.Ruine)
         {
