@@ -19,7 +19,7 @@ public static partial class TestRunner
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.1" });
         var problems = new List<string>();
         var forms = new Dictionary<BuildingKind, HashSet<int>>();
-        int n = 0, cells = 0, maxCells = 0, leaves = 0, crates = 0, endRooms = 0, storeys = 0;
+        int n = 0, cells = 0, maxCells = 0, umfeld = 0, leaves = 0, crates = 0, endRooms = 0, storeys = 0;
         PoiBlocks.PreviewPlinth = 0.3f;
         try
         {
@@ -36,6 +36,15 @@ public static partial class TestRunner
                         n++; cells += p.Cells.Count; maxCells = Math.Max(maxCells, p.Cells.Count);
                         if (p.Cells.Count != p2.Cells.Count || p.Cells.Any(kv => !p2.Cells.TryGetValue(kv.Key, out var c2) || c2.Shape != kv.Value.Shape)) problems.Add($"{id}: nicht reproduzierbar");
                         if (!p.OwnState) problems.Add($"{id}: OwnState fehlt");
+                        // Liste S1 (GEGEN_STERIL.md): Umfeldring 0–5 m belegt, intakt ≥ 8, zerstört ≥ 12, Ruine ≥ 15 Teile (ohne Kleinkram)
+                        {
+                            var fp0 = info.Fp[0];
+                            int um = p.Props.Count(q => q.s.Y > 0.1f && !fp0.Contains(((int)MathF.Floor(q.c.X), (int)MathF.Floor(q.c.Z)))
+                                && fp0.Any(f => MathF.Abs(f.x + 0.5f - q.c.X) <= 6f && MathF.Abs(f.z + 0.5f - q.c.Z) <= 6f));
+                            int soll = st switch { PoiState.Ruine => 15, PoiState.Zerstoert => 12, _ => 8 };
+                            if (um < soll) problems.Add($"{id}: Umfeld nur {um} Teile (S1 ≥ {soll})");
+                            umfeld += um;
+                        }
                         if (st == PoiState.Intakt)
                         {
                             if (!forms.TryGetValue(kind, out var fs)) forms[kind] = fs = new HashSet<int>();
@@ -135,7 +144,7 @@ public static partial class TestRunner
         finally { PoiBlocks.PreviewPlinth = null; }
         foreach (var (k, fs) in forms) if (fs.Count < 3) problems.Add($"{k}: nur Bauformen {string.Join(",", fs.OrderBy(f => f))} (mindestens 3 verschiedene)");
         Check(name, problems.Count == 0, problems.Count > 0 ? string.Join("; ", problems.Take(8)) + (problems.Count > 8 ? $" … ({problems.Count})" : "")
-            : $"{n} Entwürfe, Ø {cells / Math.Max(1, n)} Blöcke (max. {maxCells}), bis {storeys} Geschosse, Bauformen {string.Join(" ", forms.Select(kv => kv.Key + ":" + string.Join(",", kv.Value.OrderBy(f => f))))}, {leaves} Türblätter, {crates} Kisten, {endRooms} Endräume (gut erhalten)");
+            : $"{n} Entwürfe, Ø {cells / Math.Max(1, n)} Blöcke (max. {maxCells}), bis {storeys} Geschosse, Bauformen {string.Join(" ", forms.Select(kv => kv.Key + ":" + string.Join(",", kv.Value.OrderBy(f => f))))}, {leaves} Türblätter, {crates} Kisten, {endRooms} Endräume (gut erhalten), Umfeld Ø {umfeld / Math.Max(1, n)} Teile (S1)");
     }
 
     /// <summary>Begehbare Bodenzellen (x, z, Geschoss) ab dem Eingang: frei in Fuß- und Kopfhöhe (oder Treppe/Schutt/Leiter), Nachbarn über Kanten, Geschosse über Treppenläufe.</summary>
