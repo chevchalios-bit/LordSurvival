@@ -51,7 +51,8 @@ internal static class Schuppen
         Walls(b, p, m);
         if (v == 1) { int u0 = Math.Max(1, (f.Wu - 1) / 2); LandBau.Carve(p, f, u0, 2, 2); }
         int top = p.Yg + StoreyCells;
-        GableRoof(p, top, m, false);
+        // Giebeldreieck aus Holz: die helle Oberseite der Ziegel-Giebelsteine stach am Ortgang durchs Dach (Bau/Welt R54 P1)
+        GableRoof(p, top, m with { wall = BMat.Holz, corner = BMat.Holz }, false);
         // keine Decke: Sparren sichtbar (kleiner Schuppen), Schrägen liegen auf den Wänden
         foreach (var k in p.Cells.Where(kv => kv.Key.y == top && kv.Value.Part == Part.Decke).Select(kv => kv.Key).ToList()) p.Cells.Remove(k);
         p.Extra.RemoveAll(e => e.cell.Part == Part.Decke);

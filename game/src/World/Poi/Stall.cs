@@ -72,7 +72,8 @@ internal static class Stall
         // Doppeltür 2 × 2 ganze Blöcke im Giebel (u = 0), Sturz = volle Wandlage
         foreach (int vv in new[] { 1, 2 }) { var c = f.At(0, vv); p.Cells.Remove((c.x, p.Yg, c.z)); p.Cells.Remove((c.x, p.Yg + 1, c.z)); }
         int top = p.Yg + StoreyCells;
-        GableRoof(p, top, m, false);
+        // Giebeldreieck aus Holz: die helle Oberseite der Ziegel-Giebelsteine stach am Ortgang durchs Dach (Bau/Welt R54 P1)
+        GableRoof(p, top, m with { wall = BMat.Holz, corner = BMat.Holz }, false);
 
         // Boxen: Ständer an der Boxenfront (tragen auch die Decke), Trennwände Brett + Gitter, Boxentür offen
         int vb = BoxLine(f);

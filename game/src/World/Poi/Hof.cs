@@ -69,7 +69,7 @@ internal static class Hof
             float lo = PreviewPlinth is float ? h : MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
             int bottom = y;
             if (y - lo > 0.3f) bottom = Math.Max(y - 6, (int)MathF.Floor(lo));
-            for (int yy = bottom; yy < y; yy++) Put(p, x, yy, z, BShape.Block, BMat.Ziegel, 0, Part.Fundament);
+            for (int yy = bottom; yy < y; yy++) Put(p, x, yy, z, BShape.Block, yy == y - 1 ? BMat.Holz : BMat.Ziegel, 0, Part.Fundament);   // oberste Lage Holzsockel (Ziegel-Oberseite wirkte als weißes Band)
             for (int k = 0; k < height; k++) Put(p, x, y + k, z, s, BMat.Holz, rot, Part.Gelaender);
             p.Ground.Add((x, bottom, z));
         }

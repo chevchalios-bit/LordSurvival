@@ -49,6 +49,21 @@ internal static class Unterstand
         }
         int top = p.Yg + StoreyCells;
         GableRoof(p, top, m, false);
+        // offene Seiten ohne Plattenrand (Nachtrag H, Bau/Welt R54 P1): Randzellen ohne Wand verlieren den Unterbau,
+        // unter den Pfosten bleibt ein schlanker Ziegelpfeiler; die Bohlen liegen nur innerhalb der Pfostenflucht
+        for (int x = p.X0; x <= p.X1; x++)
+            for (int z = p.Z0; z <= p.Z1; z++)
+            {
+                if (x != p.X0 && x != p.X1 && z != p.Z0 && z != p.Z1) continue;
+                p.Cells.TryGetValue((x, p.Yg, z), out var above);
+                bool hasAbove = p.Cells.ContainsKey((x, p.Yg, z));
+                if (hasAbove && above.Part is Part.Wand or Part.Ecke) continue;
+                foreach (var k in p.Cells.Keys.Where(k => k.x == x && k.z == z && k.y < p.Yg && p.Cells[k].Part == Part.Fundament).ToList())
+                {
+                    if (hasAbove && above.Part == Part.Stuetze) p.Cells[k] = new Cell(BShape.Saeule, BMat.Ziegel, 0, Part.Fundament);
+                    else p.Cells.Remove(k);
+                }
+            }
         foreach (var k in p.Cells.Where(kv => kv.Key.y == top && kv.Value.Part == Part.Decke).Select(kv => kv.Key).ToList()) p.Cells.Remove(k);
         p.Extra.RemoveAll(e => e.cell.Part == Part.Decke);
 
