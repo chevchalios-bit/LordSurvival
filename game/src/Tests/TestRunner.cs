@@ -91,6 +91,7 @@ public static partial class TestRunner
         Run(BlockLimitTest);
         Run(FractureMeshTest);
         Run(PoiBlocksTest);
+        Run(PoiGrossbauTest);   // POI-Bauer 3 (Großbauten)
         Run(BrickBondTest);
         Run(RebarTest);
         Run(SplinterTest);

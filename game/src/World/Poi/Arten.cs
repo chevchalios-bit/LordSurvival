@@ -9,5 +9,6 @@ public static partial class PoiBlocks
 {
     static partial void RegisterKinds()
     {
+        Kinds[BuildingKind.Police] = Grossbau.Police;   // POI-Bauer 3 (Großbauten)
     }
 }

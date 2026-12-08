@@ -12,7 +12,7 @@ public enum SettlementType { City, Town, Village, Hamlet, Farm, Hut, ForestHouse
 
 public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
 
-public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation }
+public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation, Police, Prison, Hospital, School, MilitaryBase, BunkerTop }   // ab Police: Großbauten (POI-Bauer 3, ls-gen-3.1, mit Welt-Designer 8.12. abgestimmt)
 
 public sealed class Building
 {
