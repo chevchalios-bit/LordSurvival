@@ -49,3 +49,6 @@ Spiel-Vorschau-Szene des TA mit `--klasse LordSurvival.World.PoiVorschau`, Auswa
 - Gelände (ls-gen-3.0, `WorldGen.PadBuildings`): Abtrag und Aufschüttung auf 0,3 m unter Fußboden bis eine Geländezelle um das Grundstück, außen Böschung 1:2. Gras reicht bis an den Sockel; am Hang zeigt sich der Sockel höher.
 - Referenzen: Lords Gebäudebilder aus 7 Days (7.12. und 8.12., nur projektintern). „Muss nicht exakt so aussehen, aber nach diesen Vorbildern, das gilt für alle Gebäude.“ Nichts nachbauen.
 - Später: Bruchstein-Unterbau mit Pfeilern unter Veranden am Hang, befestigte Zufahrt vor der Garage, Wege zur Tür (mit Stadtplaner).
+
+## Bau-Threads
+Bauanleitung für alle Bau-Threads (Raster, Sockel, Öffnungen, Zustände, Prüfpunkte, Dateibesitz): Projektdateien lordsurvival/poi/BAUANLEITUNG.md. Neue Arten in eigener Datei game/src/World/Poi/<Art>.cs, gesammelt in ls-gen-3.1.
