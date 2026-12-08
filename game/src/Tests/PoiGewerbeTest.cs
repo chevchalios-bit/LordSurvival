@@ -133,6 +133,17 @@ public static partial class TestRunner
                     if (p.Sleepers.Count == 0 || b.ZombieArt.Length == 0) problems.Add($"{id}: keine Schläfer/Zombie-Art");
                     foreach (var (sp, _) in p.Sleepers)
                         if (!b.Interior.HasPoint(new Vector2(sp.X, sp.Z)) || p.Cells.ContainsKey(((int)MathF.Floor(sp.X), p.Yg, (int)MathF.Floor(sp.Z)))) { problems.Add($"{id}: Schläfer nicht auf freiem Boden bei {sp}"); break; }
+                    // Liste S (GEGEN_STERIL): S1 Umfeldring 0–5 m, S6 Fenster, S8 Bewuchs-Anker, S10 umgekippt + Putzschaden
+                    {
+                        var ring = b.Footprint.Grow(5f);
+                        int s1 = p.Props.Concat(p.Litter).Count(t => ring.HasPoint(new Vector2(t.c.X, t.c.Z)) && !b.Footprint.HasPoint(new Vector2(t.c.X, t.c.Z)) && t.s.X * t.s.Z > 0.08f);
+                        int s1min = b.State switch { PoiState.Intakt => 8, PoiState.Zerstoert => 12, _ => 15 };
+                        if (s1 < s1min) problems.Add($"{id}: S1 Umfeld nur {s1} Teile (Soll {s1min})");
+                        if (b.State == PoiState.Intakt && !p.Props.Any(t => t.name == "Brett vernagelt")) problems.Add($"{id}: S6 kein vernageltes Fenster");
+                        if (!p.Deko.Any(d => d.set == "busch_sockel")) problems.Add($"{id}: S8 kein Busch am Sockel");
+                        if (b.State != PoiState.Ruine && !p.Props.Any(t => t.name == "Regal umgekippt")) problems.Add($"{id}: S10 kein umgekipptes Regal");
+                        if (!p.Litter.Any(t => t.name == "Putzschaden")) problems.Add($"{id}: S10 kein Putzschaden");
+                    }
                     // nichts schwebt: jeder Gegenstand über 0,3 m hat einen Block unter oder neben sich (Regal, Tresen, Wand, Säule …)
                     foreach (var (pc, psz, pname, _) in p.Props)
                         if (!Gewerbe.Held(p, pc, psz)) { problems.Add($"{id}: {pname} schwebt bei {pc.X:0.0},{pc.Y - psz.Y / 2:0.0},{pc.Z:0.0}"); break; }

@@ -164,6 +164,7 @@ internal static class Raststaette
         var R2 = g.R; g.R = lr;
         Interior(g, F, info);
         g.R = R2;
+        Unsterile(g, false);   // GEGEN_STERIL S1–S12
     }
 
     /// <summary>Parkplatz im Grundstück vor der Front: Betonfläche auf Bodenhöhe (bis ins Gelände), Stellplatzlinien 2,5 m, Poller am Rand,

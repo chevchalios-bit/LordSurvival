@@ -152,6 +152,7 @@ internal static class Werkstatt
         foreach (var (u0, gw) in info.Gates) RollerDoor(g, F, u0, gw);
         Flight(g, 3, new[] { Mat.Steel, Mat.Roof, Mat.Plaster }, RoomAt(g, Inward(g, F, info.Gates[0].u0, 2).x, Inward(g, F, info.Gates[0].u0, 2).z));
         g.R = R2;
+        Unsterile(g, true);   // GEGEN_STERIL S1–S12
     }
 
     /// <summary>Reifenstapel aus Teilen (Lauffläche als flacher Kasten, Felge dunkel).</summary>

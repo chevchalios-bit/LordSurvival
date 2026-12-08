@@ -122,6 +122,7 @@ internal static class Supermarkt
         Sales(g, F, info);
         Storage(g, F, info);
         g.R = R2;
+        Unsterile(g, false);   // GEGEN_STERIL S1–S12
     }
 
     /// <summary>Verkaufshalle: Kassenreihe hinter dem Eingang, Gondeln (doppelseitig, 2 m) quer zur Front im Abstand 3, Wandregale, Kühlregale an der Trennwand.</summary>

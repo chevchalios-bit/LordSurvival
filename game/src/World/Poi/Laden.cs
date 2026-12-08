@@ -157,6 +157,7 @@ internal static class Laden
         BackRoom(g, F, L, R, cutK + 1, D - 1, art);
         Flight(g, art == Art.Dorfladen ? 6 : 3, FoodMats, front);
         g.R = R2;
+        Unsterile(g, true);   // GEGEN_STERIL S1–S12
     }
 
     private static Mat SignBoard(Art a) => a switch { Art.Apotheke => Mat.Plaster, Art.Baeckerei => Mat.Wood, _ => Mat.Facade };

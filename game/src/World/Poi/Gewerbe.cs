@@ -744,6 +744,144 @@ internal static class Gewerbe
         return false;
     }
 
+    // ------------------------------------------------------------------ gegen „steril“ (poi/GEGEN_STERIL.md, S1–S12)
+
+    /// <summary>Umfeld und Verfall für Gewerbe (vor Finish/Settle aufrufen): gemeinsame Bausteine Umfeld (S1 Ring, S3 Zuweg, S6 Vernagelt,
+    /// S8 Bewuchs-Anker) plus Hinterhof am Lieferanteneingang (Tonnen, Säcke, Paletten, Kartons; S11), Fallrohre gegen lange glatte Wände (S5),
+    /// umgekippte Regale und Putzschäden innen (S10), Wrack-Anker auf Hof/Parkplatz. Ladenfront: Streugut, Scherben, schiefes Schild bei Verfall.</summary>
+    public static void Unsterile(Bau g, bool path)
+    {
+        var u = new Umfeld.Ctx(g.W, g.B, g.P);
+        // S6 gut erhalten: mindestens ein Fenster mit Brettern (zerstört: eigene Wreck-Regel, eingeschlagen + vernagelt)
+        for (int i = 0; g.Intakt && i < 40 && !g.P.Props.Any(t => t.name == "Brett vernagelt"); i++) Umfeld.Boarded(u);
+        if (path) Umfeld.Path(u);
+        for (int i = 0; i < 4 && !g.P.Deko.Any(d => d.set == "busch_sockel"); i++) Umfeld.Anchors(u);   // S8 vor dem Ring, sonst ist der Sockel belegt
+        BackYard(g, u);
+        Umfeld.Ring(u);
+        // Wrack-Anker (gefüllt vom Deko-/Welt-Modul wie die Straßenwracks): Parkplatz, Werkhof, Ladefläche
+        if (g.B.Kind is BuildingKind.RestStop or BuildingKind.Supermarket or BuildingKind.Workshop)
+        {
+            var f = OutV(g.B.DoorSide); var at = g.B.Center + f * (Depth(g, g.B.DoorSide) / 2f + 5f) + new Vector2(-f.Y, f.X) * Seeded(g.B, 0x3AC).Range(-3f, 3f);
+            if (u.Free(new Rect2(at - new Vector2(1.2f, 1.2f), new Vector2(2.4f, 2.4f))))
+                g.P.Deko.Add((new Vector3(at.X, u.Ground(at.X, at.Y), at.Y), f, g.B.Kind == BuildingKind.RestStop ? "wrack_lkw" : "wrack_pkw"));
+        }
+        Downpipes(g);
+        Toppled(g);
+        PlasterDamage(g);
+        TiltSign(g);
+    }
+
+    /// <summary>S11/S1: Lieferanteneingang – 2–3 Mülltonnen (ab zerstört eine umgekippt), Müllsäcke, Palettenstapel, Kartons, neben der Hintertür.</summary>
+    static void BackYard(Bau g, Umfeld.Ctx u)
+    {
+        var back = g.B.Openings.Where(o => o.Door).Skip(1).FirstOrDefault();
+        if (!back.Door) return;
+        var lr = Seeded(g.B, 0xBAC4);
+        var side = new Vector2(-back.Out.Y, back.Out.X);
+        int n = 0;
+        foreach (float sgn in new[] { 1f, -1f })
+            for (float a = 1.4f; a < 5.5f && n < 12; a += lr.Range(0.6f, 1.1f))
+            {
+                var at = back.Pos + back.Out * lr.Range(0.5f, 1.6f) + side * sgn * a;
+                int t = lr.Int(0, 6);
+                (string name, Vector3 sz, Mat m, bool litter) it = t switch
+                {
+                    0 or 1 => ("Muelltonne", new Vector3(0.6f, 1.05f, 0.7f), Mat.Steel, false),
+                    2 => ("Muellsack", new Vector3(0.5f, 0.45f, 0.45f), Mat.Carpet, false),
+                    3 => ("Palette", new Vector3(1.2f, 0.14f + 0.14f * lr.Int(0, 4), 0.8f), Mat.Wood, false),
+                    4 => ("Karton", new Vector3(0.5f, 0.35f, 0.4f), Mat.Wood, true),
+                    _ => ("Muellsack", new Vector3(0.45f, 0.4f, 0.4f), Mat.Carpet, false),
+                };
+                if (it.name == "Muelltonne" && !g.Intakt && lr.Chance(0.4)) it = ("Muelltonne umgekippt", new Vector3(1.05f, 0.6f, 0.7f), Mat.Steel, false);
+                var q = new Rect2(at.X - it.sz.X / 2, at.Y - it.sz.Z / 2, it.sz.X, it.sz.Z);
+                if (!u.Free(q)) continue;
+                u.Prop(at, it.sz, it.name, it.m, it.litter); n++;
+                if (it.name.StartsWith("Muelltonne umgekippt"))
+                    for (int k = 0; k < 4; k++) u.Prop(at + back.Out * lr.Range(0.6f, 1.4f) + side * lr.Range(-0.6f, 0.6f), new Vector3(0.3f, 0.06f, 0.25f), "Muell", Mat.Carpet, true);
+            }
+    }
+
+    /// <summary>S5: Fallrohr (Stahl) an jeder Außenwand, die länger als 5 Zellen ohne Öffnung läuft.</summary>
+    static void Downpipes(Bau g)
+    {
+        for (int side = 0; side < 4; side++)
+        {
+            int run = 0;
+            for (int u = Lo(g, side) + 1; u <= Hi(g, side) - 1; u++)
+            {
+                var op = Get(g, side, u);
+                run = op is Op.Wand ? run + 1 : 0;
+                if (run < 5) continue;
+                var c = WallCell(g, side, u); var o = OutV(side);
+                var at = new Vector2(c.x + 0.5f, c.z + 0.5f) + o * 0.21f;
+                float h = g.Top - g.Yg;
+                g.P.Props.Add((new Vector3(at.X, g.Yg + h / 2 - 0.1f, at.Y), new Vector3(0.1f, h - 0.2f, 0.1f), "Fallrohr", Mat.Steel));
+                g.P.Props.Add((new Vector3(at.X, g.Yg + 0.12f, at.Y) + new Vector3(o.X, 0, o.Y) * 0.12f, new Vector3(0.12f, 0.08f, 0.12f), "Fallrohr", Mat.Steel));
+                run = 0;
+            }
+        }
+    }
+
+    /// <summary>S10: ein Regal (gut erhalten) bzw. zwei (zerstört) umgekippt: Einbau entfernt, liegt als Teil am Boden, Ware verstreut.</summary>
+    static void Toppled(Bau g)
+    {
+        if (g.Ruine) return;
+        var shelves = new HashSet<int> { Blocks.Find("rb_3"), Blocks.Find("sr_s") };
+        var cand = g.P.Cells.Where(kv => kv.Key.y == g.Yg && kv.Value.Part == PoiBlocks.Part.Insel && shelves.Contains((int)kv.Value.Shape)).Select(kv => kv.Key).OrderBy(k => k).ToList();
+        var lr = Seeded(g.B, 0x70BB);
+        int n = g.Intakt ? 1 : 2;
+        for (int i = 0; i < n && cand.Count > 0; i++)
+        {
+            var c = cand[lr.Int(0, cand.Count)];
+            cand.RemoveAll(k => Math.Abs(k.x - c.x) + Math.Abs(k.z - c.z) <= 1);
+            for (int y = g.Yg; y < g.Top; y++)
+                if (g.P.Cells.TryGetValue((c.x, y, c.z), out var cc) && cc.Part == PoiBlocks.Part.Insel) g.P.Cells.Remove((c.x, y, c.z));
+            // Ware, die im Regal stand, fällt mit
+            var box = new Rect2(c.x, c.z, 1, 1);
+            for (int k = g.P.Props.Count - 1; k >= 0; k--)
+                if (box.HasPoint(new Vector2(g.P.Props[k].c.X, g.P.Props[k].c.Z))) g.P.Props.RemoveAt(k);
+            bool ax = lr.Chance(0.5);
+            var lie = new Vector3(c.x + 0.5f, g.Yg + 0.22f, c.z + 0.5f);
+            g.P.Props.Add((lie, ax ? new Vector3(1.9f, 0.4f, 0.95f) : new Vector3(0.95f, 0.4f, 1.9f), "Regal umgekippt", Mat.Wood));
+            for (int k = 0; k < 6; k++)
+                g.P.Litter.Add((new Vector3(c.x + 0.5f + lr.Range(-1.4f, 1.4f), g.Yg + 0.05f, c.z + 0.5f + lr.Range(-1.4f, 1.4f)), new Vector3(lr.Range(0.12f, 0.3f), 0.1f, lr.Range(0.1f, 0.25f)), "Ware", FoodMats[lr.Int(0, FoodMats.Length)]));
+        }
+    }
+
+    /// <summary>S10: Putzschäden an Innenwänden (abgeplatzter Putz, Ziegel sichtbar), je etwa 25 m² einer.</summary>
+    static void PlasterDamage(Bau g)
+    {
+        var lr = Seeded(g.B, 0x9AB2);
+        int n = Math.Max(2, (g.X1 - g.X0) * (g.Z1 - g.Z0) / 25);
+        for (int i = 0, tries = 0; i < n && tries < n * 10; tries++)
+        {
+            int side = lr.Int(0, 4), u = lr.Int(Lo(g, side) + 1, Hi(g, side));
+            if (Get(g, side, u) is not Op.Wand) continue;
+            i++;
+            var c = WallCell(g, side, u); var o = OutV(side);
+            float y = g.Yg + lr.Range(0.6f, 2.4f);
+            var at = new Vector2(c.x + 0.5f, c.z + 0.5f) - o * 0.135f;
+            var sz = AlongX(side) ? new Vector3(lr.Range(0.4f, 0.9f), lr.Range(0.3f, 0.7f), 0.012f) : new Vector3(0.012f, lr.Range(0.3f, 0.7f), lr.Range(0.4f, 0.9f));
+            g.P.Litter.Add((new Vector3(at.X, y, at.Y), sz, "Putzschaden", Mat.Brick));
+            g.P.Litter.Add((new Vector3(at.X - o.X * 0.3f, g.Yg + 0.03f, at.Y - o.Y * 0.3f), new Vector3(0.4f, 0.05f, 0.3f), "Putzbrocken", Mat.Plaster));
+        }
+    }
+
+    /// <summary>S3/S6: zerstört hängt das Schild schief (eine Hälfte abgesackt, ein Buchstabe liegt am Boden).</summary>
+    static void TiltSign(Bau g)
+    {
+        if (g.B.State != PoiState.Zerstoert) return;
+        var idx = Enumerable.Range(0, g.P.Props.Count).Where(i => g.P.Props[i].name == "Schild").ToList();
+        if (idx.Count == 0) return;
+        var mid = idx.Select(i => g.P.Props[i].c).Aggregate(Vector3.Zero, (a, b) => a + b) / idx.Count;
+        foreach (int i in idx)
+        {
+            var (c, sz, name, m) = g.P.Props[i];
+            float d = (c.X - mid.X) + (c.Z - mid.Z);
+            if (d > 0.2f) g.P.Props[i] = (c - new Vector3(0, MathF.Min(0.35f, d * 0.12f), 0), sz, name, m);
+        }
+    }
+
     /// <summary>Streifen vor einer Fassadenseite (Weltkoordinaten), d m tief, ab der Außenwand.</summary>
     public static Rect2 Strip(Building b, int side, float d)
     {
