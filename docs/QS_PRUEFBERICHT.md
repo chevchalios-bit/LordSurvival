@@ -16,7 +16,7 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
 ## Offen (Stand 8.12. 10:00 Berlin)
-**main 7e6dee2f** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7, #40 cb8b6828, #42 3deb3d6b, #36 28409fb0, LP-11 7d4522a7, Magazinstand 53079351, cd74d865, 74dc432b, #43 8470d754, #44 ad405fe8 Squash, B42-8, Nachtrag N 62f04735, BOARD LP-12/13/M-42).
+**main b7bb5a8b** geprüft (0.42 0339c91e, #33, #34, #35, #29, Version, Master 8e5cf362, J/K/L c98e5a13, #38 56730413, M 12a5a48d, master-812c 4097d224, #39 5b69b57d, #37 63b1a7db, #8 bee9eb48, #41 e3b7bfb7, #40 cb8b6828, #42 3deb3d6b, #36 28409fb0, LP-11 7d4522a7, Magazinstand 53079351, cd74d865, 74dc432b, #43 8470d754, #44 ad405fe8 Squash, B42-8, Nachtrag N 62f04735, BOARD LP-12/13/M-42, B41 63e93bbd).
 
 - PR #8 (bee9eb48) und #41 (e3b7bfb7) ENDFREI 8.12. 11:45, Reihenfolge #8 → #41; #36/35cb6836 danach.
 - PR #37 (63b1a7db) ENDFREI 8.12. 11:33; Auflage GameDesignTest R-Z1–R-Z3.
@@ -91,3 +91,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 16:48 Berlin: #46 P-Ganz: ganzes Spiel 9,2 → 8,8 KB/Bild (Cloud, Rauchtest 1.600 Bilder), Haupt-Thread 3,6 KB, Sim 0. Kein Anstieg. Wartet Code-QS + PC-LP.
 - 8.12. 16:50 Berlin: ENDFREIGABE claude/grundgeruest-b41 genau 63e93bbd (Code-QS 193/193, Maßstab M frei, Master-Abgleich 12a/04f/10e). #45 6991c2f4 Code frei, aber gesperrt (Griff-P1 + LP-12-Sperre Waffen-Code). #44: a382d407 frei, Neufassung 3a9d1c16 läuft; Endfreigabe auf neuem Kopf.
 - 8.12. 16:55 Berlin: PR #47 Block-Designer 5bebb6ab (ländliche Tore, Lord 15:09 auf Karte geprüft) → Nachtrag B ergänzt. Wartet Code-QS, QS_CHECK mit 0a + P-Ganz; Bilder mit Figur in Bildrunde nach Grundgerüst (wie M-40).
+- 8.12. 16:57 Berlin: main b7bb5a8b = merge-tree(7e6dee2f, 63e93bbd) OK.
