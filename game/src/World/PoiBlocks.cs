@@ -61,6 +61,7 @@ public static partial class PoiBlocks
         /// <summary>Schutt aus Katalogformen (ru_s_* Schutthaufen, ru_b_* abgeschlagene Blöcke) auf dem Boden, je Zelle höchstens einer.</summary>
         public readonly List<(int x, int z, BShape s, int rot, BMat m)> Rubble = new();
         public readonly List<(Vector3 c, Vector3 s, string name, Mat m)> Props = new();   // Koffer, Zapfsäulen … aus Teilen
+        public readonly List<(Vector3 c, Vector3 s, string name, Mat m)> Litter = new();  // Kleinkram (Papier, Dosen, Bretter …): ohne Kollision und ohne Hindernis
         public readonly List<int> KeepFurniture = new(), KeepCrates = new();
         public bool Door = true;
         /// <summary>Angemeldete Art regelt Zustand und Einrichtung selbst (mehrgeschossig): nach design() entfallen Generator-Möbel/-Kisten
@@ -243,8 +244,13 @@ public static partial class PoiBlocks
         foreach (var (k, cell) in p.Cells.Where(kv => kv.Value.Part == Part.Fundament && kv.Value.Shape == BShape.Block && kv.Key.y < p.Yg).Select(kv => (kv.Key, kv.Value)).ToList())
         {
             if (!cols.Contains((k.x, k.z))) continue;
-            bool Free(int dx, int dz) => !p.Cells.ContainsKey((k.x + dx, k.y, k.z + dz));
+            // innen (Grundriss, z. B. Kellerdecke über dem Bunker) zählt nicht als frei: nur die Außenseite wird bündig gekürzt
+            bool Inside(int x, int z) => x > p.X0 && x < p.X1 && z > p.Z0 && z < p.Z1;
+            bool Free(int dx, int dz) => !p.Cells.ContainsKey((k.x + dx, k.y, k.z + dz)) && !Inside(k.x + dx, k.z + dz);
             bool e = Free(1, 0), wv = Free(-1, 0), so = Free(0, 1), no = Free(0, -1);
+            // längs der Wand frei (Kelleröffnung am Rand): nur die Seite nach außen zählt
+            if (e && wv) { e = k.x >= (p.X0 + p.X1) / 2; wv = !e; }
+            if (so && no) { so = k.z >= (p.Z0 + p.Z1) / 2; no = !so; }
             int n = (e ? 1 : 0) + (wv ? 1 : 0) + (so ? 1 : 0) + (no ? 1 : 0);
             if (n == 1)
             {
@@ -271,6 +277,27 @@ public static partial class PoiBlocks
                 }
             }
         }
+    }
+
+    /// <summary>Gemeinsame Prüfung „keine Grundplatte“ (Lord 8.12., Nachtrag H; Ober-QS R4c): Betonflächen auf Bodenhöhe (Vorplatz, Boden,
+    /// Rampe) dürfen nicht mit freier Kante höher als <paramref name="max"/> über dem Gelände stehen. Gemauerte Sockel, Stufen und Pfeiler
+    /// (PlinthMat) gelten als Stützmauer und sind erlaubt. Liefert je Verstoß einen Text; für alle Bau-Threads im eigenen Test aufrufen.</summary>
+    public static List<string> FreeSlabEdges(WorldGen w, Plan p, float max = 0.55f)
+    {
+        var bad = new List<string>();
+        foreach (var (k, c) in p.Cells)
+        {
+            if (k.y != p.Yg - 1 || c.Part != Part.Fundament || c.Mat == PlinthMat || c.Mat == BMat.Holz) continue;
+            foreach (var (dx, dz) in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+            {
+                if (p.Cells.ContainsKey((k.x + dx, k.y, k.z + dz))) continue;
+                if (k.x + dx > p.X0 && k.x + dx < p.X1 && k.z + dz > p.Z0 && k.z + dz < p.Z1) continue;   // Innenseite (Keller), von außen nicht sichtbar
+                float ex = k.x + 0.5f + dx * 0.6f, ez = k.z + 0.5f + dz * 0.6f;
+                float drop = p.Yg - w.Height(ex, ez);
+                if (drop > max) { bad.Add($"Kante {c.Mat}/{c.Shape} bei {k.x},{k.z} nach {dx},{dz} {drop:0.00} m über Gelände, darüber {(p.Cells.TryGetValue((k.x, k.y + 1, k.z), out var up) ? up.Part.ToString() : "-")}, Grundriss {p.X0},{p.Z0}–{p.X1},{p.Z1}, Nachbarn {string.Join("", new[] { (1, 0), (-1, 0), (0, 1), (0, -1) }.Select(o => p.Cells.TryGetValue((k.x + o.Item1, k.y, k.z + o.Item2), out var nb) ? nb.Part.ToString()[0] : '.'))}, unten {(p.Cells.TryGetValue((k.x, k.y - 1, k.z), out var dn) ? dn.Shape.ToString() : "-")}"); break; }
+            }
+        }
+        return bad;
     }
 
     internal static bool IsOpening(Building b, int x, int z, bool door)
@@ -1040,6 +1067,7 @@ public static partial class PoiBlocks
             st.Pieces[id].Detail = true;
             w.Obstacles.Add(new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)), c.Y - sz.Y / 2, c.Y + sz.Y / 2);
         }
+        foreach (var (c, sz, _, mat) in p.Litter) st.Pieces[st.Box(mat, c, sz, floor, false)].Detail = true;
         // Türblatt (1 × 2 Zellen), Angel an der linken Laibung
         var door = b.Openings.FirstOrDefault(o => o.Door);
         if (b.Enterable && p.Door && door.Door)
