@@ -220,11 +220,14 @@ public partial class TerrainManager : Node3D
     /// Sonst zeigt eine grobe Stufe die 2-m-Normalen einzelner Punkte am Steilhang, und die Felsmischung nach Steigung
     /// springt von Ecke zu Ecke (Bau/Welt-QS 8.12. „Sägezahn am Küsten-Steilhang“). Stufe 1 bleibt unverändert.
     /// </summary>
+    public static Vector3 LodNormal(float hl, float hr, float hd, float hu, int step)
+        => new Vector3(hl - hr, 2f * Math.Max(1, step) * WorldGen.Cell, hd - hu).Normalized();
+
+    /// <summary>Testhilfe: wie oben, Höhen aus einer Funktion (im Chunk-Bau ohne Delegat, keine Speicheranforderung je Punkt).</summary>
     public static Vector3 LodNormal(Func<int, int, float> h, int gi, int gk, int step)
     {
         int s = Math.Max(1, step);
-        float hl = h(gi - s, gk), hr = h(gi + s, gk), hd = h(gi, gk - s), hu = h(gi, gk + s);
-        return new Vector3(hl - hr, 2f * s * WorldGen.Cell, hd - hu).Normalized();
+        return LodNormal(h(gi - s, gk), h(gi + s, gk), h(gi, gk - s), h(gi, gk + s), s);
     }
 
     public static int SkirtWin(int step) => Math.Max(1, 8 / step);
@@ -247,7 +250,8 @@ public partial class TerrainManager : Node3D
                 float x = -_w.Half + gi * WorldGen.Cell, z = -_w.Half + gk * WorldGen.Cell;
                 int v = b * (n + 1) + a;
                 verts[v] = new Vector3(x, _w.HeightAtIndex(gi, gk), z);
-                norms[v] = LodNormal(_w.HeightAtIndex, gi, gk, step);
+                { int s = Math.Max(1, step);
+                  norms[v] = LodNormal(_w.HeightAtIndex(gi - s, gk), _w.HeightAtIndex(gi + s, gk), _w.HeightAtIndex(gi, gk - s), _w.HeightAtIndex(gi, gk + s), s); }
                 cols[v] = new Color(_w.DirtMaskAtIndex(gi, gk), _w.RoadMaskAtIndex(gi, gk), _w.WearAtIndex(gi, gk), 1);
             }
         var idx = new List<int>(n * n * 6 + skirt * 6);
