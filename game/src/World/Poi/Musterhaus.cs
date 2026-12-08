@@ -304,7 +304,7 @@ internal static class Musterhaus
         Lit(10.0f, 12.0f, new Vector3(0.3f, 0.01f, 0.22f), "Papier", Mat.Plaster);
         Lit(1.0f, 15.5f, new Vector3(0.07f, 0.12f, 0.07f), "Dose", Mat.Steel);
         Lit(8.5f, 15.0f, new Vector3(0.08f, 0.26f, 0.08f), "Flasche", Mat.Glass);
-        Shed(w, p, p.X0 + W, p.Z0 - 8, 3, 3);
+        Shed(w, p, p.X0 + W - 1, p.Z0 - 7, 3, 3);   // ganz innerhalb des Zauns
 
         // Veranda: Bank, Stuhl, Laterne
         foreach (var (c, sz, m) in PoiFurniture.Chair(new Vector3(X0 + 2.0f, p.Yg, Z0 + D + 1.3f), new Vector2(0.3f, 1f).Normalized() * 1f)) p.Props.Add((c, sz, "Stuhl", m));
