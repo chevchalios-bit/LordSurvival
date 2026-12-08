@@ -24,6 +24,8 @@ public partial class Main
 
     private static readonly string[] MessSzenen = { "stadt", "dorf", "wildnis", "regen", "blutmond", "durchquerung", "hordenstart" };
     private bool _messNachtGestartet, _messGespeichert;
+    /// <summary>LS_MESSBILD=vergleich (Bild-QS, TA 8.12.): Figur steht still, Horde steht ruhig 12–40 m vor der Kamera, nimmt den Spieler nicht wahr, keine FPS-Anzeige.</summary>
+    internal bool MessVergleich;   // einmal beim Start gesetzt, keine Abfrage je Bild
     private double _messNaechsteWelle;
 
     private void MessstreckeStart(string[] args)
@@ -32,6 +34,7 @@ public partial class Main
         string szene = i >= 0 && i + 1 < args.Length ? args[i + 1].ToLowerInvariant() : "";
         if (Array.IndexOf(MessSzenen, szene) < 0) { GD.PushError($"--messlauf: unbekannte Szene \"{szene}\" (erlaubt: {string.Join(", ", MessSzenen)})"); GetTree().Quit(2); return; }
         _messSzene = szene;
+        MessVergleich = szene == "blutmond" && string.Equals(OS.GetEnvironment("LS_MESSBILD"), "vergleich", StringComparison.OrdinalIgnoreCase);
         _autoQuit = true;
         int si = Array.IndexOf(args, "--sekunden");
         if (si >= 0 && si + 1 < args.Length && double.TryParse(args[si + 1], NumberStyles.Float, CultureInfo.InvariantCulture, out var sek) && sek >= 10) _autoSeconds = sek;
@@ -75,21 +78,31 @@ public partial class Main
             if (t > _clock.GameMinutes) _clock.Skip(t - _clock.GameMinutes);
             var r = new Rng(_w.SeedHash ^ 0x108);
             int n = 0;
+            bool vergleich = MessVergleich;
+            var blick = -dir0; var quer = new Vector2(-blick.Y, blick.X);
             for (int k = 0; k < _messZombies * 10 && n < _messZombies; k++)
             {
                 float a = r.Range(0, MathF.Tau), d = r.Range(15f, 60f + MathF.Sqrt(_messZombies) * 2f);
                 float x = start.X + MathF.Cos(a) * d, z = start.Y + MathF.Sin(a) * d;
+                if (vergleich)
+                {
+                    // Vergleichsbild: Horde im Blickfeld, 12–40 m vor der Kamera, ±0,6 × Abstand seitlich
+                    float dv = r.Range(12f, 40f), sv = r.Range(-0.6f, 0.6f) * dv;
+                    x = start.X + blick.X * dv + quer.X * sv; z = start.Y + blick.Y * dv + quer.Y * sv;
+                }
                 if (_w.Obstacles.Inside(x, z, 0.5f)) continue;
                 // als Blutmondgegner markieren (wie Main.SpawnBlood), sonst legt RestRegulars sie zum Nachtbeginn schlafen
-                int zi = _sim.Spawn(x, z, _rnd, ZState.Chase);
-                if (zi >= 0) { _sim.BloodMark[zi] = 1; _sim.TX[zi] = start.X; _sim.TZ[zi] = start.Y; _sim.Timer[zi] = 10f; }
+                int zi = _sim.Spawn(x, z, _rnd, vergleich ? ZState.Idle : ZState.Chase);
+                if (zi >= 0 && vergleich) { _sim.BloodMark[zi] = 1; _sim.TX[zi] = x; _sim.TZ[zi] = z; }
+                else if (zi >= 0) { _sim.BloodMark[zi] = 1; _sim.TX[zi] = start.X; _sim.TZ[zi] = start.Y; _sim.Timer[zi] = 10f; }
                 n++;
             }
         }
         // In allen Szenen unverwundbar: ein Tod (Todesbildschirm) würde Messung und Bilder verfälschen (Stadt-Kurzlauf 7.12.)
         _player.Surv.HealthMax = 1e9f; _player.Surv.Health = 1e9f;
 
-        _messFahrt = new MessFahrt { Name = "Messfahrt", Weg = weg, Tempo = tempo, Setzen = MessFahrtSetzen };
+        // Vergleichsbild: stillstehen (gleiche Stellung je Lauf), Blick zur Horde
+        _messFahrt = new MessFahrt { Name = "Messfahrt", Weg = weg, Tempo = MessVergleich ? 0f : tempo, Setzen = MessFahrtSetzen };
         AddChild(_messFahrt);
         _hud.Message($"Messstrecke {_messSzene}: Weg {weg.Count} Punkte, {WegLaenge(weg):0} m, Tempo {tempo:0.0} m/s. Messlauf startet nach dem Laden.", _now, 8);
         WaitStreamingThenMeasure("messlauf_" + _messSzene + (_messSzene is "blutmond" or "hordenstart" && _messZombies != 120 ? "_z" + _messZombies : ""), 0);
@@ -109,6 +122,7 @@ public partial class Main
         if (_messSzene is "blutmond" or "hordenstart") dir = -dir;
         _player.SetLook(MathF.Atan2(-dir.X, -dir.Y), -0.05f);
         _player.Surv.Health = _player.Surv.HealthMax;
+        if (MessVergleich) _player.Surv.Effects.Clear();   // kein Blutungshinweis/Rotfilter im Vergleichsbild
     }
 
     /// <summary>
@@ -120,7 +134,7 @@ public partial class Main
         try
         {
             // LS_MESSBILD=ohne_fps: Vergleichsbilder für die Bild-QS ohne Leistungsanzeige (TA 8.12.)
-            _hud.PerfVisible = !string.Equals(OS.GetEnvironment("LS_MESSBILD"), "ohne_fps", StringComparison.OrdinalIgnoreCase);
+            _hud.PerfVisible = !string.Equals(OS.GetEnvironment("LS_MESSBILD"), "ohne_fps", StringComparison.OrdinalIgnoreCase) && !MessVergleich;
             string res = System.IO.Path.GetFullPath(System.IO.Path.Combine(ProjectSettings.GlobalizePath("res://"), "..", "tests", "results"));
             string stamp = DateTime.Now.ToString("yyyyMMdd_HHmm");
             for (int k = 1; k <= 3 && DisplayServer.GetName() != "headless"; k++)
