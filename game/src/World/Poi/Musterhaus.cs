@@ -40,7 +40,8 @@ internal static class Musterhaus
         Target = b;
     }
 
-    static BShape UpperFloor => (BShape)Blocks.Find("q_r8_r2_r8");
+    /// <summary>Platte ¼ m (q_r8_r8_r2 gekippt wie der Deckenstreifen, Lage StripRot): Oberkante bündig mit den Deckenstreifen.</summary>
+    static BShape UpperFloor => (BShape)Blocks.Find("q_r8_r8_r2");
     static BShape StairHollow => (BShape)Blocks.Find("trh_3_2");
 
     static readonly (int x, int z, Vector2 o)[] GroundWindows =
@@ -83,7 +84,7 @@ internal static class Musterhaus
         var stairHole = new HashSet<(int, int)> { L(7, 7), L(7, 8), L(7, 9) };
         for (int x = p.X0 + 1; x < p.X1; x++)
             for (int z = p.Z0 + 1; z < p.Z1; z++)
-                if (!stairHole.Contains((x, z))) Put(p, x, Up, z, UpperFloor, BMat.Holz, 0, Part.Decke);   // ¼ m wie die Deckenstreifen an den Wänden: kein Absatz (Bau/Welt R59)
+                if (!stairHole.Contains((x, z))) Put(p, x, Up, z, UpperFloor, BMat.Holz, StripRot(0), Part.Decke);   // ¼ m wie die Deckenstreifen an den Wänden: kein Absatz (Bau/Welt R59)
         LandBau.EdgeStrips(p, Up, BMat.Holz);
 
         // Innenwände Erdgeschoss: z = 5 quer (Türen x 2 Küche→Wohnen, x 6 Flur→Wohnen), x = 4 längs vorn (Tür z 6 Küche↔Flur)
