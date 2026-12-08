@@ -157,6 +157,7 @@ public partial class WeaponRig : Node3D
     private Node3D _kimme, _korn;
     private Vector3 _aimCorr;   // Nachführung: Abzugsfinger verschiebt die Waffe, Kimme/Korn bleiben trotzdem auf der Achse
     /// <summary>Prüfwert: größter Abstand von Kimme/Korn zur Blickachse (m), -1 ohne Visier.</summary>
+    public Vector3 AimCorr => _aimCorr;
     public float SightOffset()
     {
         if (_kimme == null || _korn == null || !IsInsideTree()) return -1f;
@@ -568,8 +569,12 @@ public partial class WeaponRig : Node3D
     /// <summary>Augen relativ zum Kopfknochen (Spielerfigur v2.1, Knoten „Augen“).</summary>
     private static readonly Vector3 AugenImKopf = new(0f, 0.04252f, 0.09335f);
     /// <summary>Hüfthaltung: der Clip „halten“ steht im Anschlag (Visierlinie); an der Hüfte tiefer, rechts und näher.</summary>
-    public static readonly Vector3 HueftVersatz = new(0.05f, -0.11f, 0.06f);
+    public static readonly Vector3 HueftVersatz = new(0.14f, 0.02f, 0.08f);
     public bool HoldAktiv { get; private set; }
+    /// <summary>Bereitschaft an der Hüfte: ganze Gruppe um die Kamera-X-Achse gesenkt (Grad, negativ = Mündung nach unten).</summary>
+    public static float HueftNeigung = -10f, HueftGier = 20f;   // Bild-QS 8.12.: Mündung zum Ziel, gesenkt, Waffe seitlich lesbar
+    /// <summary>Anschlag: näher ans Auge, damit Waffe, Kimme/Korn und beide Hände groß im Bild sind.</summary>
+    public static Vector3 ZielVersatz = new(0f, 0f, 0.12f);
     private int _headBone = -2;
     private WeaponDef _holdDef; private HoldAnim _holdH, _holdS;
 
@@ -617,7 +622,7 @@ public partial class WeaponRig : Node3D
     private void PlayHold()
     {
         HoldAktiv = false;
-        if (Def.HalteDatei == null || _sk == null || _model == null || Reloading || _curId != Def.Id) return;
+        if (Def.HalteDatei == null || _sk == null || _model == null || _curId != Def.Id) return;
         // Clips je Waffe merken: der Schlüssel aus Zeichenketten kostet sonst Zuweisungen pro Bild
         if (!ReferenceEquals(_holdDef, Def)) { _holdDef = Def; _holdH = GetHold(Def.HalteDatei, Def.HalteJson, Def.HalteClip); _holdS = Def.SchussClip != null ? GetHold(Def.HalteDatei, Def.HalteJson, Def.SchussClip) : null; }
         var hold = _holdH;
@@ -634,8 +639,35 @@ public partial class WeaponRig : Node3D
         var eye = new Transform3D(_sk.GlobalBasis.Orthonormalized(), eyeG);
         Vector3 vers = Vector3.Zero;
         if (h.Versatz is { Length: > 0 } va) vers = va[Math.Clamp((int)(t * 60f), 0, va.Length - 1)];
-        var off = vers + HueftVersatz * (1f - Aim) + _aimCorr * Aim + _swayPos.X + _movePos.X + _land.X + _kickPos.X * 0.05f;
-        var want = GlobalTransform * new Transform3D(Basis.FromEuler(_swayRot.X + _moveRot.X + _kickRot.X * 0.05f) * new Basis(Vector3.Up, Mathf.Pi), off);
+        // Nachladen (bis der Nachladeclip der Regie frei ist): beide Hände bleiben in der heilen Haltepose, die Waffe senkt sich
+        // nach unten aus dem Bild und kippt; Magazinwechsel passiert außerhalb des Bildes (Ober-QS 8.12.: keine verformte Hand)
+        float rw = 0f;
+        if (Reloading)
+        {
+            float u = _reloadT / _reloadDur; rw = Smooth(Math.Clamp(u / 0.2f, 0f, 1f)) * Smooth(Math.Clamp((1f - u) / 0.2f, 0f, 1f));
+            if (_mag != null)
+            {
+                // Magazin fällt aus dem Schacht (unten aus dem Bild), neues kommt von unten hinein
+                float o = u < 0.25f ? 0f : u < 0.4f ? Smooth((u - 0.25f) / 0.15f) : u < 0.6f ? 1f : u < 0.75f ? 1f - Smooth((u - 0.6f) / 0.15f) : 0f;
+                _mag.Transform = _magRest.Translated(-_magRest.Basis.Y.Normalized() * 0.12f * o);
+                _mag.Visible = o < 0.99f;
+            }
+        }
+        else if (_mag != null && !_mag.Visible) _mag.Visible = true;
+        var dbg = OS.GetEnvironment("LS_HALT_DBG") is { Length: > 0 } hd ? hd.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray() : null;
+        float hipPitch = dbg != null ? dbg[0] : HueftNeigung;
+        var hipOff = HueftVersatz; float hipYaw = HueftGier;
+        if (OS.GetEnvironment("LS_HUEFTE") is { Length: > 0 } lh) { var q = lh.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray(); hipOff = new Vector3(q[0], q[1], q[2]); hipPitch = q[3]; if (q.Length > 4) hipYaw = q[4]; }
+        var aimOff = dbg != null ? new Vector3(0f, dbg[1], dbg[2]) : ZielVersatz;
+        var off = vers + hipOff * (1f - Aim) + _swayPos.X + _movePos.X + _land.X + _kickPos.X * 0.05f + new Vector3(-0.04f, -0.30f, 0.08f) * rw;
+        off += aimOff * Aim;
+        var groupRot = Basis.FromEuler(_swayRot.X + _moveRot.X + _kickRot.X * 0.05f + new Vector3(Mathf.DegToRad(30f), 0f, Mathf.DegToRad(20f)) * rw
+            + new Vector3(Mathf.DegToRad(hipPitch), Mathf.DegToRad(hipYaw), 0f) * (1f - Aim));
+        // Visierlinie auf die Blickachse: als Drehung der ganzen Gruppe um das Auge (eine Verschiebung schöbe den Unterarm quer ins Bild)
+        var aimTurn = new Basis(Vector3.Up, MathF.Atan2(-_aimCorr.X, 0.33f) * Aim) * new Basis(Vector3.Right, MathF.Atan2(_aimCorr.Y, 0.33f) * Aim);
+        var weaponRot = groupRot;   // Lauf bleibt parallel zur Blickachse, nur die Arme drehen mit
+        off = aimTurn * off; groupRot = aimTurn * groupRot;
+        var want = GlobalTransform * new Transform3D(groupRot * new Basis(Vector3.Up, Mathf.Pi), off);
         var e = 1f - _equip; e *= e;
         want = want.Translated(GlobalBasis * new Vector3(0.03f, -0.32f, 0.05f) * e);
         _arms.GlobalTransform = want * eye.AffineInverse() * _arms.GlobalTransform;
@@ -651,7 +683,7 @@ public partial class WeaponRig : Node3D
         {
             var inv = _weapon.GlobalTransform.AffineInverse();
             Vector3 k = inv * _kimme.GlobalPosition, c = inv * _korn.GlobalPosition;
-            wb = Basis.FromEuler(_swayRot.X + _moveRot.X + _kickRot.X * 0.05f) * new Basis(new Quaternion((c - k).Normalized(), Vector3.Forward));
+            wb = weaponRot * new Basis(new Quaternion((c - k).Normalized(), Vector3.Forward));
         }
         _weapon.Transform = new Transform3D(wb, gripPt - wb * markerInWeapon.Origin);
         if (_trigger != null) AlignTrigger();
@@ -850,7 +882,7 @@ public partial class WeaponRig : Node3D
             }
         }
         // Nachladen: Waffe steht wie gehalten (Durchgänge oben), dann greift die linke Hand das Magazin, ohne die Waffe mitzuziehen
-        if (_reloadT >= 0f && _mag != null && _gripL != null && _reloadT / _reloadDur is > 0.12f and < 0.88f)
+        if (Def.HalteDatei == null && _reloadT >= 0f && _mag != null && _gripL != null && _reloadT / _reloadDur is > 0.12f and < 0.88f)
         {
             if (_reloadL.GetParent() == null) AddChild(_reloadL);
             ReloadMagazine(); l = _reloadL;
