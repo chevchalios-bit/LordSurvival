@@ -12,7 +12,10 @@ public enum SettlementType { City, Town, Village, Hamlet, Farm, Hut, ForestHouse
 
 public enum ZoneType { Wild, Village, Town, CityResidential, CityCore }
 
-public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation }
+/// <summary>Gebäudearten. Reihenfolge = Zahlwert (Spielstand, Weltdaten): nur hinten anhängen, nie umsortieren.
+/// Ab Supermarket die Arten der POI-Bau-Threads (ls-gen-3.1), verbindlich festgelegt vom POI-Designer 8.12. (Stadtplaner-Reihenfolge, dann Bauer 1).</summary>
+public enum BuildingKind { House, Farmhouse, Barn, Shed, Church, Shop, Workshop, FireStation, CityBlock, Hut, RestStop, Warehouse, GasStation,
+    Supermarket, Police, School, Hospital, Prison, MilitaryBase, BunkerTop, Stable, Shelter }
 
 public sealed class Building
 {
@@ -30,6 +33,9 @@ public sealed class Building
     public Rect2 Lot;
     /// <summary>ls-gen-3.0, gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda vor der Tür (Zellen tief, 0 = keine)
     /// und Anbau mit Pultdach an einer Giebelseite (Seite wie DoorSide, −1 = keiner). Beide liegen im ursprünglichen Bauplatz.</summary>
+    /// <summary>Zombie-Art passend zur POI-Art (Roadmap R28, nach dem Grundgerüst): z. B. „polizist“, „feuerwehr“, „arzt“, „patient“, „soldat“, „bauer“,
+    /// „arbeiter“, „camper“; leer = Allerweltszombie. Setzt der Entwurf der Art (PlanKinds), Spawn baut die Gegner-KI.</summary>
+    public string ZombieArt = "";
     public int Porch, AnnexSide = -1;
     /// <summary>Garage an einem Giebelende (Seite wie DoorSide, −1 = keine; Lord 7.12.: an manchen Häusern). Stadtplaner setzt sie ab ls-gen-3.1 je Grundstück.</summary>
     public int GarageSide = -1;
