@@ -28,3 +28,6 @@ Gebäude sitzen wie im Vorbild direkt im Gelände: Fundament/Sockel folgt dem Ge
 
 ## I. Hordennacht: alle anderen Zombies abgeschaltet (Lord 8.12. 09:31; Kapitel 10g)
 „In den Hordennächten … alle anderen Zombies abschalten … man verteidigt seine Base und lootet nicht.“ Bestätigt D: In der Blutmondnacht sind nur Hordenzombies aktiv, alle übrigen sind vollständig abgeschaltet (kein Takt, nicht gezeichnet, nicht treffbar, kein Wecken, keine Ausnahme); die Weckregel aus NACHTRAG_BLUTMOND_2 (Treffer/Nähe < 3 m) entfällt für die Nacht. Um 4 Uhr alle wieder an ihrem Platz.
+
+## J. Keine Nachladeruckler und Freezes, Vorladen beim Weltstart (Lord 8.12. 09:40/09:41; Kapitel 10d, 10e)
+Keine Nachladeruckler oder Freezes, vor allem in der Hordennacht. Prüfregel R in jedem Messlauf L1–L10: p99,9 ≤ 8,33 ms, kein Bild über 13,99 ms (Ruckler, P1), keins über 33,3 ms (Freeze, P1). Neue Läufe L9 Durchquerung (3,6 km mit Sicherung) und L10 Hordenstart. Beim Weltstart wird vorgeladen (Shader/Pipelines, Zombie-Pool, Texturen, Abschnitte); kalt/warm wird gemessen. L8 (längstes Bild ≤ 6,94 ms) bleibt strenger. Umsetzung PR #39.
