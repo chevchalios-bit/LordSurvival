@@ -2728,9 +2728,15 @@ public partial class Main : Node3D
                 File.Copy(file, Path.Combine(res, Path.GetFileName(file)), true);
             }
             catch (Exception e) { GD.PushError(e.Message); }
+            // Messbilder zeigen die Werte der Messung, nicht die Bildphase danach (Bildspeichern hob p99,9/Max auf 41/50 ms, PC 8.12.)
+            _messFest = $"MESSUNG Ø {s.AvgFps:0} FPS · 1-%-Low {s.OnePercentLowFps:0}\n" +
+                        $"p99 {s.P99Ms:0.00} ms · p99,9 {s.P999Ms:0.00} · max {s.MaxMs:0.0}\n";
             MessBilderUndEnde(_messSzene == null ? "pflichttest" : "messlauf_" + _messSzene);
         }
     }
+
+    /// <summary>Feste Kopfzeilen der Leistungsanzeige nach Messende (Messbilder), sonst null.</summary>
+    private string _messFest;
 
     private void UpdatePerf()
     {
@@ -2743,8 +2749,8 @@ public partial class Main : Node3D
         double mem = OS.GetStaticMemoryUsage() / (1024.0 * 1024.0);
         string budget = s.P99Ms <= FrameStats.BudgetMs ? "im Budget" : "über Budget";
         _hud.SetPerf(
-            $"Ø {s.AvgFps:0} FPS · 1-%-Low {s.OnePercentLowFps:0}\n" +
-            $"p99 {s.P99Ms:0.00} ms · p99,9 {s.P999Ms:0.00} · max {s.MaxMs:0.0}\n" +
+            (_messFest ?? $"Ø {s.AvgFps:0} FPS · 1-%-Low {s.OnePercentLowFps:0}\n" +
+            $"p99 {s.P99Ms:0.00} ms · p99,9 {s.P999Ms:0.00} · max {s.MaxMs:0.0}\n") +
             $"Ziel {FrameStats.BudgetText}: {budget} ({s.OverBudget} Bilder darüber)\n" +
             $"Logik {cpu:0.00} ms · Physik {phys:0.00} ms\n" +
             $"Zombie-Sim {_simMs:0.00} ms (Spitze {_simMsMax:0.0})\n" +
