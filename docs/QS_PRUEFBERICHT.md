@@ -83,3 +83,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 21:16 Berlin: PR #65 (dfb26d55, nur tools/nachtlauf.ps1, PS 5.1 stderr-Fix) gelesen: ok, konfliktfrei. P2: fehlgeschlagener git pull sollte auch in KURZ.txt/Discord-Zeile stehen. ENDFREIGABE nach Code-QS (vor 3 Uhr nötig).
 - 8.12. 21:16 Berlin: **ENDFREIGABE Ober-QS #65 (dfb26d55)** – Code-QS frei, nur Skript, konfliktfrei; P2 pull-Warnung in KURZ.txt.
 - 8.12. 21:17 Berlin: #65 neuer Kopf 42008876 (+3 Zeilen pull-Warnung in KURZ/Discord, gelesen, ok). Freigabe dfb26d55 ersetzt: ENDFREIGABE gilt für 42008876, sobald Code-QS das Delta frei meldet.
+- 8.12. 21:17 Berlin: **ENDFREIGABE Ober-QS #65 (42008876)** – Code-QS Delta frei; P3 Überspringen nach gescheitertem Pull ohne KURZ-Warnung (später).
