@@ -16,7 +16,10 @@ namespace LordSurvival.World;
 public static partial class PoiBlocks
 {
     public const int StoreyCells = 3;
-    public static bool Handles(BuildingKind k) => k is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation || Kinds.ContainsKey(k);
+    /// <summary>Grundarten von ls-gen-3.0 (Hütte, Wohnhaus, Tankstelle).</summary>
+    public static bool Handles(BuildingKind k) => k is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation;
+    /// <summary>Baut diese Welt die Art aus Blöcken? Grundarten ab ls-gen-3.0, angemeldete Arten (Kinds) erst ab ls-gen-3.1, damit 3.0-Welten gleich bleiben.</summary>
+    public static bool Handles(WorldGen w, BuildingKind k) => w.BlockHouses && (Handles(k) || w.Cfg.AtLeast("ls-gen-3.1") && Kinds.ContainsKey(k));
 
     /// <summary>Entwurf einer weiteren Gebäudeart (Bau-Threads, lordsurvival/poi/BAUANLEITUNG.md): füllt den Plan mit Fundament, Wänden,
     /// Dach … über die internen Bausteine. Sockel (TrimPlinth), Zustand (ApplyState) und Statik (Settle) laufen danach hier.</summary>
@@ -126,8 +129,9 @@ public static partial class PoiBlocks
             p.ShaftSlabBottom = bunker.Entrance == BunkerEntrance.Cellar ? b.BaseY - 0.3f : p.Yg - 1f;
         }
 
-        bool own = Kinds.TryGetValue(b.Kind, out var design);
-        if (own) design(w, b, p, r);
+        KindDesign design = null;
+        bool own = !Handles(b.Kind) && w.Cfg.AtLeast("ls-gen-3.1") && Kinds.TryGetValue(b.Kind, out design);
+        if (own) design!(w, b, p, r);
         else
         {
             var mats = Materials(b, r);

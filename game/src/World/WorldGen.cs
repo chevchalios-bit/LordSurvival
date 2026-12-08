@@ -198,7 +198,7 @@ public sealed class WorldConfig
     public const string GeneratorVersion = "ls-gen-3.0";
     /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
     public string Generator = GeneratorVersion;
-    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0" };
+    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1" };   // 3.1: weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds); GeneratorVersion bleibt 3.0, bis sie fertig sind
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
@@ -251,7 +251,7 @@ public sealed partial class WorldGen
             if (!withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse or BuildingKind.Workshop or BuildingKind.FireStation or BuildingKind.RestStop)
             {
                 PlanPartitions(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x1A7E)));
-                if (BlockHouses && PoiBlocks.Handles(b.Kind)) SnapPartitions(b);
+                if (PoiBlocks.Handles(this, b.Kind)) SnapPartitions(b);
                 // Kellerluke darf nicht unter einer Trennwand oder im Durchgang liegen
                 if (bunkerHere != null && b.Cuts.Length > 0)
                 {
@@ -265,8 +265,8 @@ public sealed partial class WorldGen
                     if (hit) { b.Cuts = Array.Empty<float>(); b.InnerDoor = Array.Empty<float>(); }
                 }
             }
-            if (bunkerHere == null && !withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse && b.Height >= 6f && !(BlockHouses && PoiBlocks.Handles(b.Kind))) PlanStair(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x57A1)));
-            Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)), BlockHouses && PoiBlocks.Handles(b.Kind));
+            if (bunkerHere == null && !withBunker.Contains(b) && b.Kind is BuildingKind.House or BuildingKind.Farmhouse && b.Height >= 6f && !(PoiBlocks.Handles(this, b.Kind))) PlanStair(b, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0x57A1)));
+            Furnish(b, bunkerHere, new Rng(Rng.Mix(SeedHash, (ulong)b.HouseId + 0xF0E1)), PoiBlocks.Handles(this, b.Kind));
         }
     }
 
@@ -553,7 +553,7 @@ public sealed partial class WorldGen
                 var b = s.Buildings[bi];
                 int box = Obstacles.Add(b.Footprint, b.BaseY - 2f, b.BaseY + b.Height + 0.4f);
                 if (b.Kind == BuildingKind.CityBlock) continue;
-                if (BlockHouses && PoiBlocks.Handles(b.Kind)) PlanOpeningsGrid(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
+                if (PoiBlocks.Handles(this, b.Kind)) PlanOpeningsGrid(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
                 else PlanOpenings(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x0DD0)));
                 if (!b.Enterable) continue;
                 b.HouseId = Houses.Count; Houses.Add(b);
@@ -780,7 +780,7 @@ public sealed partial class WorldGen
         {
             var fp = b.Plot;   // samt Veranda und Anbau (ls-gen-3.0)
             float floor = b.BaseY - below;
-            bool blocky = BlockHouses && PoiBlocks.Handles(b.Kind);
+            bool blocky = PoiBlocks.Handles(this, b.Kind);
             float mg = blocky ? 8f : slope;   // Aufschüttung braucht mehr Rand für die Böschung
             int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + mg + Half) / Cell));
             int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + mg + Half) / Cell));

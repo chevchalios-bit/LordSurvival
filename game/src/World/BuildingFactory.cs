@@ -29,7 +29,7 @@ public static class BuildingFactory
             var b = s.Buildings[bi];
             if (b.Kind == BuildingKind.CityBlock) { CityBlock(st, b, r); continue; }
             var bunker = w.Bunkers.FirstOrDefault(x => x.Settlement == si && x.Building == bi && x.Entrance != BunkerEntrance.Well);
-            if (w.BlockHouses && PoiBlocks.Handles(b.Kind)) PoiBlocks.Build(st, b, s, containers, w, iw, bunker, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + bi) + 0xB10C)));   // Master v18 04d: aus Blöcken
+            if (PoiBlocks.Handles(w, b.Kind)) PoiBlocks.Build(st, b, s, containers, w, iw, bunker, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + bi) + 0xB10C)));   // Master v18 04d: aus Blöcken
             else House(st, b, r, s, containers, w, iw, bunker);
             // Notizen zu Anlagen in der Umgebung (Hinweis nach 01b)
             if (!notePlaced && bunker == null && b.Enterable && b.Kind is BuildingKind.House or BuildingKind.Farmhouse)
