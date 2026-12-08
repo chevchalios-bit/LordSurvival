@@ -71,6 +71,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Fenster Wohnhaus | Brüstung 0,9 bis 1,0 m, Sturz 2,0 bis 2,1 m | POI v1: Brüstung 0,5 m, Öffnung 0,5 bis 2,0 m; alter Generator 1,0 / 2,1 ok | **P2 M-06** (Brüstung niedrig, Parkour-Absicht mit Lord klären) |
 | Innenwand | 0,1 bis 0,2 m | Wand-Form 0,2 m | ok |
 | Treppe | 1 Block hoch auf 1 Block Länge wie Vorbild, 3 bis 6 Stufen je Block | 3 Stufen je Block | ok |
+| Treppenfuß (Lord 8.12. 20:26, Nachtrag R) | Treppe reicht bis auf den Boden: Spalt unterste Stufe ↔ Boden/Gelände ≤ 2 cm; letzte Steigung ≤ Stufenhöhe der Treppe (bei 3 Stufen je Block ≤ 0,34 m); nie freier Abstand unter der ersten Stufe | – (ab jetzt bei jeder Abgabe gemessen, auch Außentreppen am Sockel und am Hang) | Pflicht |
 | Geländer, Brüstung | 0,90 bis 1,10 m | Geländer 0,95 | ok |
 | Traufkante, Dachüberstand über Wegen und Türen | ≥ 2,20 m über Gelände bzw. Weg (Ober-QS 6.12. 23:22) | Schaubild-Haus F3 3,09 m | ok |
 | Deckenplatte | 0,125 bis 0,25 m | 0,20 | ok |
