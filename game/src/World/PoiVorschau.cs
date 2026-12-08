@@ -76,8 +76,12 @@ public partial class PoiVorschau : Node3D
                 var groups = w.Settlements.SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
                     .Where(x => x.b.Kind == kind && x.b.State == state && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
                     .GroupBy(x => (x.b.Porch > 0, x.b.AnnexSide >= 0, x.b.GarageSide >= 0, (int)MathF.Round(x.b.Size.X * x.b.Size.Y)))
-                    .OrderBy(g => g.Key.Item1).ThenBy(g => g.Key.Item2).ThenBy(g => g.Key.Item3).ThenBy(g => g.Key.Item4).ToList();
-                if (groups.Count > 0) pick = groups[nr % groups.Count].First();
+                    .OrderByDescending(g => (g.Key.Item1 ? 1 : 0) + (g.Key.Item2 ? 1 : 0) + (g.Key.Item3 ? 1 : 0)).ThenByDescending(g => g.Key.Item1).ThenByDescending(g => g.Key.Item3).ThenByDescending(g => g.Key.Item4).ToList();
+                // je Nummer eine andere Gliederung (Veranda/Anbau/Garage), gegliederte zuerst; erst wenn keine neue Gliederung übrig ist, andere Grundfläche
+                var forms = groups.GroupBy(g => (g.Key.Item1, g.Key.Item2, g.Key.Item3)).Select(f => f.First()).ToList();
+                var rest = groups.Except(forms).ToList();
+                var order = forms.Concat(rest).ToList();
+                if (order.Count > 0) pick = order[nr % order.Count].First();
             }
             if (pick.b != null) { seed = sd; break; }
         }
