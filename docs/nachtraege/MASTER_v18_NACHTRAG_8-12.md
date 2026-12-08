@@ -8,6 +8,8 @@ Alle Rollen halten sich an das Masterdokument. Abweichungen gibt es nur auf ausd
 ## B. Öffnungen aus ganzen Blöcken (Lord 8.12. 07:05; Kapitel 04d, 04f)
 Blöcke und Öffnungen richten sich nach 7 Days: Tür 1 × 2, Doppeltür 2 × 2, Fenster 1 × 1 (Brüstung 1, Sturz 2), Luke 1 × 1, Pkw-Garagentor 3 × 3, Werkstatt/Lkw 4 × 3 bis 5 × 3, Rolltor 3 × 3 bis 7 × 4. Kein Teilblock-Sturz, keine halbe Öffnung als Durchgang. Maße: docs/MASSSTAB.md 3.2. Umgesetzt: PR #33 (Tür, Doppeltür, Luke, Glasblock, Garagentor 3 × 3); übrige Größen M-40.
 
+Ergänzung Lord 8.12. 15:09 (Karte Block-Designer, „Tore jetzt, Bruchstein später“): ländliche Öffnungsblöcke Scheunentor 4×3/5×3 (Flügel nach außen), Schiebetor 4×3 (außen vor der Wand), Hoftor 3×1/4×1 (Lattentor im 1-m-Zaun), Stalltür 1×2 (Ober-/Unterteil getrennt). Aufschlagbereich vor der Wand bleibt frei. Baustoff Bruchstein nach dem Grundgerüst.
+
 ## C. Haltbarkeit und Schaden nach 7 Days (Lord 8.12. 08:06; Kapitel 04d, 08, 10g)
 Trefferpunkte aller Baustoffe, Öffnungsblöcke, Weltbauteile und Objekte aus materials.xml/blocks.xml des Vorbilds; Werkzeug-, Waffen-, Zombie- und Sprengstoff-Blockschaden aus items.xml/entityclasses.xml. Beide Seiten immer zusammen. Abbau- und Durchbruchzeiten ±20 % am Vorbild (Test). Balance-Abnahme Game Designer (R-Z1 bis R-Z3). PR #37; Sprengstoff/Waffen: BOARD M2-27j.
 
@@ -43,3 +45,6 @@ Lord 8.12. 10:09/10:09 („Ja lass 64 als Standart …“, korrigiert „150 nat
 
 ## M. Verbindliches Optik-Zielbild (Lord 8.12. 09:51 laut TA: „Das kommt dem sehr nahe, wie ich mir das vorstelle“; Kapitel 04a, 04b)
 referenz/optik_ziel/zielbild_01_dorf_abend.jpg (KI-Bild, projektintern) mit Zielen Z1–Z8 (Abendlicht warm/kühle Schatten, Wolkenhimmel, gedeckte Palette, verwittertes Holz, Putz über Ziegel, rissiger Asphalt, Ortsbild mit Zäunen/Masten/Autos). Ergänzt die 7-Days-Referenz R1–R8. Gibt Stimmung und Richtung vor, keine Maße oder Formen; Häuser bleiben aus Blöcken, Maßstab nach MASSSTAB. Umsetzung nach dem Grundgerüst.
+
+## N. Herstellen im Grundgerüst vereinfacht nach UL, volle Kette später (Lord 8.12. 15:01 auf Entscheidungskarte des Game Designers, Option „Vereinfacht jetzt, voll danach“; Kapitel 08, 12a, 13d)
+Im Grundgerüst bleiben die vorhandenen Stationen und wenige Grundstoffe; Werte und Rezepte nach Undead Legacy, wo sie passen (R-C1, SPIELREGELN Abschnitt 7). Die volle UL-Herstellkette (Äste, Seil, Steinwerkzeuge, Zimmerei, Brennofen, Ausbau per Hammer, Recycler; BOARD M4-13 bis M4-16) folgt nach dem Grundgerüst. Bis dahin gilt die Vereinfachung als gewollte Abweichung auf Lords Wunsch, nicht als Verstoß gegen K/E.

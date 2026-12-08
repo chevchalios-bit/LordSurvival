@@ -59,7 +59,7 @@ public static partial class TestRunner
         if (maxAlive > Math.Min(BloodMoon.S.AliveMax, cap)) problems.Add($"gleichzeitig {maxAlive} > {cap}");
         if (!allWaves || pauseSpawn || pauses < stage.Waves.Length - 1) problems.Add($"Wellen {wavesSeen}/{stage.Waves.Length}, Pausen {pauses}, Spawn in Pause {pauseSpawn}");
 
-        // Einstellung „Hordenzombies je Spieler“ (Lord 8.12.): Standard 150 lässt die Leiter unverändert; 8 begrenzt auf 8 je Spieler
+        // Einstellung „Hordenzombies je Spieler“ (Lord 8.12.): Standard 64 (Lord 8.12.), höchste Stufe 150; 8 begrenzt auf 8 je Spieler
         int keepEc = BloodMoon.EnemyCount;
         bool defOk = keepEc == 64 && BloodMoon.EnemyCountSteps[^1] == 150 && BloodMoon.MaxAlive(gl, 2) == Math.Min(BloodMoon.S.AliveMax, Math.Min(64, stage.Waves.Max(w => w.MaxAlive)) * 2)
                      && BloodMoon.MaxAlive(200, 1) == 64;
@@ -219,5 +219,46 @@ public static partial class TestRunner
         Check("Blutmond: vereinfachte Horden-KI verhält sich wie die volle (Ankunft, Angriffe, Hindernisse)", ok,
             string.Format(De, "voll: {0} von 80 angekommen nach Ø {1:0.0} s, {2} Angriffe, in Hindernis {3}; einfach: {4} nach Ø {5:0.0} s, {6} Angriffe, in Hindernis {7}, vereinfachte Takte {8}",
                 n0, a0, k0, in0, n1, a1, k1, in1, f1));
+    }
+
+    /// <summary>P2 Leistungsprüfer 8.12.: KI-Spitzen bei 600 Jägern im dichten Pulk am Spieler. Vergleicht Gedränge ohne und mit Nachbargrenze.</summary>
+    private static void BloodCrowdSpikes()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var city = w.Settlements.First(x => x.Type == SettlementType.City);
+        var pl = new Vector3(city.Pos.X, w.Height(city.Pos.X, city.Pos.Y), city.Pos.Y);
+        var sense = new ZombieSim.PlayerSense { Pos = pl, NoiseRadius = 30, SightRadius = 25, Valid = true };
+        const int M = 5;
+        var row = new string[M]; double[] p99 = new double[M], mx = new double[M]; int[] cell = new int[M], overlap = new int[M];
+        float[] cells = { 2f, 1f, 1f, 1f, 1f }; int[] caps = { 0, 0, 24, 24, 16 }; float[] push = { 0.5f, 0.5f, 0.75f, 1f, 1f };   // Zeile 0 = vorher (2 m, alle, Schub 0,5), Zeile 3 = Spiel (1 m, Grenze 24, Schub 1)
+        for (int mode = 0; mode < M; mode++)
+        {
+            var sim = new ZombieSim(w, new HordeDirector(w, w.SeedHash, 8)) { SepCap = caps[mode], HashCell = cells[mode], SepPush = push[mode] };
+            var rnd = new Random(600); var r = new Rng(600);
+            for (int k = 0; k < 600; k++)
+            {
+                float a = r.Range(0, MathF.Tau), d = r.Range(38, 60);
+                int i = sim.Spawn(pl.X + MathF.Cos(a) * d, pl.Z + MathF.Sin(a) * d, rnd, ZState.Chase);
+                sim.BloodMark[i] = 1;
+            }
+            var times = new List<double>(4000); var sw = new Stopwatch();
+            for (int t = 0; t < 60 * 50; t++)
+            {
+                sw.Restart(); sim.Update(1f / 60f, sense, rnd); sw.Stop();
+                if (t >= 60 * 15) { times.Add(sw.Elapsed.TotalMilliseconds); cell[mode] = Math.Max(cell[mode], sim.MaxCell); }
+            }
+            // Gedränge-Güte: Paare, die sich am Ende stark überlappen (< 0,3 m)
+            var near = new List<int>();
+            for (int i = 0; i < ZombieSim.Capacity; i++) if (sim.State[i] != ZState.Free && new Vector2(sim.X[i] - pl.X, sim.Z[i] - pl.Z).Length() < 12f) near.Add(i);
+            foreach (int a in near) foreach (int b in near) if (a < b && new Vector2(sim.X[a] - sim.X[b], sim.Z[a] - sim.Z[b]).LengthSquared() < 0.09f) overlap[mode]++;
+            times.Sort();
+            p99[mode] = times[(int)(times.Count * 0.99)]; mx[mode] = times[^1];
+            row[mode] = string.Format(De, "{0}: Ø {1:0.000}, p99 {2:0.000}, p99,9 {3:0.000}, Max {4:0.000} ms, größte Zelle {5}, nah {6}, Überlappungen < 0,3 m {7}",
+                $"Zelle {cells[mode]} m, Grenze {caps[mode]}, Schub {push[mode]}", times.Average(), p99[mode], times[(int)(times.Count * 0.999)], mx[mode], cell[mode], near.Count, overlap[mode]);
+        }
+        // Spiel = Zeile 3 (1 m, Grenze 24, Schub 1). Cloud-CPU ist etwa 3× langsamer als der Referenz-PC: Maßstab ist der Gewinn gegen vorher (Zeile 0),
+        // die Überlappungen dürfen nicht steigen. Das absolute Budget misst der Leistungsprüfer am PC.
+        bool ok = p99[3] <= p99[0] * 0.7 && overlap[3] <= overlap[0];   // Ober-QS P1-1: keine Qualitätseinbuße
+        Check("Blutmond: 600 Jäger im Pulk ohne KI-Spitzen (Gedränge mit Nachbargrenze)", ok, string.Join(" · ", row));
     }
 }

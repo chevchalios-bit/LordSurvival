@@ -178,6 +178,8 @@ public sealed class BaseBuilder
     private readonly List<Vector3> _probe = new();
     /// <summary>Prüft, ob eine Zelle auf Gelände oder einem Gebäude der Welt steht (von Main gesetzt).</summary>
     public Func<(int x, int y, int z), bool> GroundProbe;
+    /// <summary>Felder, die eine aufgestellte Station belegt (B41-7): dort wird kein Block gesetzt.</summary>
+    public Func<(int x, int y, int z), bool> Reserved;
 
     /// <summary>Würde ein neues Teil an dieser Zelle halten? Gibt die Spannweite oder -1 zurück.</summary>
     public int SpanIfPlaced((int x, int y, int z) c, BMat m, bool grounded, BShape s = BShape.Block)
@@ -206,7 +208,7 @@ public sealed class BaseBuilder
     /// <summary>Setzen. Prüft Platz, Material und Halt; bucht das Material.</summary>
     public string TryPlace((int x, int y, int z) c, BShape s, BMat m, int rot, bool grounded, Inventory inv)
     {
-        if (_cell.ContainsKey(c)) return "hier steht schon etwas";
+        if (_cell.ContainsKey(c) || Reserved?.Invoke(c) == true) return "hier steht schon etwas";
         if ((c.y + 1) * Cell > _w.BuildMaxY) return $"zu hoch zum Bauen (Baugrenze {_w.BuildMaxY:0} m)";
         if (c.y * Cell < _w.BedrockY) return "Grundgestein";
         var miss = Missing(s, m, inv);
@@ -350,7 +352,7 @@ public sealed class BaseBuilder
         // ohne Zuteilung (wird in der Vorschau je Bild gerufen, Ober-QS P2-2)
         var (lo, hi) = BuildDoors.Bounds(d, a, rot);
         for (int x = lo.x; x < hi.x; x++) for (int y = lo.y; y < hi.y; y++) for (int z = lo.z; z < hi.z; z++)
-            if (_cell.ContainsKey((x, y, z))) return "hier steht schon etwas";
+            if (_cell.ContainsKey((x, y, z)) || Reserved?.Invoke((x, y, z)) == true) return "hier steht schon etwas";
         if (hi.y * Cell > _w.BuildMaxY) return $"zu hoch zum Bauen (Baugrenze {_w.BuildMaxY:0} m)";
         if (lo.y * Cell < _w.BedrockY) return "Grundgestein";
         string kit = KitOf(m);

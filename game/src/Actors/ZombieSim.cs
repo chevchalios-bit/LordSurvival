@@ -118,7 +118,7 @@ public sealed partial class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; _gs[i] = -1; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; _gs[i] = -1; _wd[i] = -1; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
         PX[i] = X[i]; PY[i] = Y[i]; PZ[i] = Z[i];
         ResetReact(i);
         Active++;
@@ -215,6 +215,7 @@ public sealed partial class ZombieSim
         DoorHits.Clear();
         BuildHits.Clear();
         CountNear = CountMid = CountFar = CountChasing = 0; Resting = 0;
+        _pDeck = _w.Bridges.Count > 0 && p.Valid ? _w.DeckAt(p.Pos.X, p.Pos.Z) : null;
         BuildHash(p.Pos);
         for (int i = 0; i < Capacity; i++)
         {
@@ -380,7 +381,7 @@ public sealed partial class ZombieSim
         // Brücken: wer unten steht, läuft über die Auffahrt hinauf, wer oben steht, über die Auffahrt hinunter
         if (speed > 0 && House[i] < 0 && State[i] == ZState.Chase && p.Valid && p.Bunker < 0 && _w.Bridges.Count > 0)
         {
-            var pb = _w.DeckAt(p.Pos.X, p.Pos.Z);
+            var pb = _pDeck;   // einmal je Takt (P2 8.12.)
             bool playerUp = pb != null && p.Pos.Y > pb.DeckY - 1.2f;
             var me = new Vector2(X[i], Z[i]);
             if (playerUp) _deckLeg[i] = 0;
@@ -409,7 +410,9 @@ public sealed partial class ZombieSim
         // Wasser bremst (Gewässer, Kapitel 10b/11b): ab knietief langsamer, im tiefen Wasser stark
         if (speed > 0 && lod < 2 && House[i] < 0 && _w.HasWater)
         {
-            float wd = _w.WaterDepth(X[i], Z[i]);
+            // Wassertiefe nur jeden vierten Takt je Figur neu (P2 8.12.: im Pulk teuer, ändert sich kaum)
+            if (((_tick + i) & 3) == 0 || _wd[i] < 0) _wd[i] = _w.WaterDepth(X[i], Z[i]);
+            float wd = _wd[i];
             if (wd > 0.3f) speed *= MathF.Max(0.3f, 1f - (wd - 0.3f) * 0.6f);
         }
         if (speed > 0 && House[i] >= 0) RoomGoal(_w.Houses[House[i]], i, ref gx, ref gz);
@@ -715,7 +718,7 @@ public sealed partial class ZombieSim
         return a + d * t;
     }
 
-    private const float HashCell = 2f;
+    public float HashCell = 1f;   // Rasterzelle Gedränge (m): 1 m statt 2 m, weniger Kandidaten im Pulk (P2 8.12.)
     private static long HKey(int x, int z) => ((long)x << 32) ^ (uint)z;
 
     /// <summary>Vereinfachter Takt eines Hordenzombies: zum gemerkten Ziel laufen, Abstand halten, Boden folgen.</summary>
@@ -741,6 +744,7 @@ public sealed partial class ZombieSim
 
     private void BuildHash(Vector3 center)
     {
+        MaxCell = 0;
         foreach (var l in _hash.Values) { l.Clear(); _listPool.Push(l); }
         _hash.Clear();
         float r2 = (NearDist + 5) * (NearDist + 5);
@@ -752,23 +756,39 @@ public sealed partial class ZombieSim
             long k = HKey((int)MathF.Floor(X[i] / HashCell), (int)MathF.Floor(Z[i] / HashCell));
             if (!_hash.TryGetValue(k, out var l)) { l = _listPool.Count > 0 ? _listPool.Pop() : new List<int>(8); _hash[k] = l; }
             l.Add(i);
+            if (l.Count > MaxCell) MaxCell = l.Count;
         }
     }
+
+    /// <summary>Gedränge (P2 Leistungsprüfer 8.12.): höchstens so viele Nachbarn je Figur und Takt prüfen; 0 = alle.
+    /// Ohne Grenze wächst die Abstandsprüfung im dichten Pulk am Spieler quadratisch (Spitzen bis 4,7 ms bei 600 Jägern).</summary>
+    public int SepCap = 24;
+    public float SepPush = 1f;     // Anteil der Überlappung, der je Prüfung aufgelöst wird (1 statt 0,5: mit Grenze 24 weniger Überlappung als vorher, Ober-QS P1-1)
+    private Bridge _pDeck;
+    private readonly float[] _wd = new float[Capacity];
+    public int MaxCell;             // größte Rasterzelle im letzten Takt (Messung)
 
     private void Separate(int i)
     {
         int cx = (int)MathF.Floor(X[i] / HashCell), cz = (int)MathF.Floor(Z[i] / HashCell);
-        for (int gx = cx - 1; gx <= cx + 1; gx++)
-            for (int gz = cz - 1; gz <= cz + 1; gz++)
+        int seen = 0, cap = SepCap > 0 ? SepCap : int.MaxValue;
+        // eigene Zelle zuerst, dann die Nachbarzellen; Startplatz wechselt je Figur und Takt, damit die Grenze niemanden dauerhaft übersieht
+        int rot = (i + _tick) % 8;
+        for (int c = 0; c < 9 && seen < cap; c++)
             {
+                int cc = c == 0 ? 4 : (c - 1 + rot) % 8, cell = cc >= 4 && c != 0 ? cc + 1 : cc;
+                int gx = cx - 1 + cell / 3, gz = cz - 1 + cell % 3;
                 if (!_hash.TryGetValue(HKey(gx, gz), out var l)) continue;
-                foreach (int j in l)
+                int n = l.Count, off = n > 0 ? (i * 7 + _tick) % n : 0;
+                for (int q = 0; q < n && seen < cap; q++)
                 {
+                    int j = l[(q + off) % n];
                     if (j == i || BunkerId[j] != BunkerId[i]) continue;
+                    seen++;
                     float dx = X[i] - X[j], dz = Z[i] - Z[j], d2 = dx * dx + dz * dz;
                     if (d2 < 0.36f && d2 > 1e-6f)
                     {
-                        float d = MathF.Sqrt(d2), push = (0.6f - d) * 0.5f;
+                        float d = MathF.Sqrt(d2), push = (0.6f - d) * SepPush;
                         X[i] += dx / d * push; Z[i] += dz / d * push;
                     }
                 }
