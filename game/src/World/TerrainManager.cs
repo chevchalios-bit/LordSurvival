@@ -215,6 +215,18 @@ public partial class TerrainManager : Node3D
     /// <summary>Schürzentiefe: 6 m plus Höhenspanne entlang der Kante (Risse zwischen Detailstufen).</summary>
     public static float SkirtDepth(float span) => 6f + span;
     /// <summary>Fenster in Rasterpunkten, das ein Feld der gröbsten Stufe (8 Punkte) abdeckt.</summary>
+    /// <summary>
+    /// Normale eines Geländepunkts passend zur Detailstufe: Höhenunterschied über ±step Zellen statt ±1.
+    /// Sonst zeigt eine grobe Stufe die 2-m-Normalen einzelner Punkte am Steilhang, und die Felsmischung nach Steigung
+    /// springt von Ecke zu Ecke (Bau/Welt-QS 8.12. „Sägezahn am Küsten-Steilhang“). Stufe 1 bleibt unverändert.
+    /// </summary>
+    public static Vector3 LodNormal(Func<int, int, float> h, int gi, int gk, int step)
+    {
+        int s = Math.Max(1, step);
+        float hl = h(gi - s, gk), hr = h(gi + s, gk), hd = h(gi, gk - s), hu = h(gi, gk + s);
+        return new Vector3(hl - hr, 2f * s * WorldGen.Cell, hd - hu).Normalized();
+    }
+
     public static int SkirtWin(int step) => Math.Max(1, 8 / step);
 
     private void BuildJob(Job j)
@@ -235,9 +247,7 @@ public partial class TerrainManager : Node3D
                 float x = -_w.Half + gi * WorldGen.Cell, z = -_w.Half + gk * WorldGen.Cell;
                 int v = b * (n + 1) + a;
                 verts[v] = new Vector3(x, _w.HeightAtIndex(gi, gk), z);
-                float hl = _w.HeightAtIndex(gi - 1, gk), hr = _w.HeightAtIndex(gi + 1, gk);
-                float hd = _w.HeightAtIndex(gi, gk - 1), hu = _w.HeightAtIndex(gi, gk + 1);
-                norms[v] = new Vector3(hl - hr, 2f * WorldGen.Cell, hd - hu).Normalized();
+                norms[v] = LodNormal(_w.HeightAtIndex, gi, gk, step);
                 cols[v] = new Color(_w.DirtMaskAtIndex(gi, gk), _w.RoadMaskAtIndex(gi, gk), _w.WearAtIndex(gi, gk), 1);
             }
         var idx = new List<int>(n * n * 6 + skirt * 6);
