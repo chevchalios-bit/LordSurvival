@@ -81,6 +81,19 @@ public partial class GrossbauVorschau : Node3D
             foreach (var (pos, n) in new[] { (new Vector2(x0 - 1.2f, (z0 + z1) / 2f), 0), (new Vector2(x1 + 2.2f, (z0 + z1) / 2f + 1), 1), (new Vector2((x0 + x1) / 2f, z0 - 1.2f), 2), (new Vector2((x0 + x1) / 2f + 1, z1 + 2.2f), 3) })
                 if ((pos - mid).Dot(o) < (Math.Abs(o.X) > 0.5f ? (x1 - x0) : (z1 - z0)) * 0.45f) root.AddChild(Figur(pos, p.Yg - PoiVorschau.Sockel));
         }
+        // Maßstab M-43: 1,80-m-Figur in der Torebene (Mitte der ersten Torgruppe im Erdgeschoss)
+        if (System.Environment.GetEnvironmentVariable("LS_GB_TORFIGUR") == "1")
+        {
+            var tore = info.Ops.Where(kv => kv.Key.s == 0 && kv.Value == Grossbau.Op.Tor).Select(kv => kv.Key).OrderBy(k => k.x).ThenBy(k => k.z).ToList();
+            if (tore.Count > 0)
+            {
+                var t0 = tore[0];
+                var grp = tore.Where(k => Math.Abs(k.x - t0.x) + Math.Abs(k.z - t0.z) <= 5 && (k.x == t0.x || k.z == t0.z)).ToList();
+                var tm = new Vector2((float)grp.Average(k => k.x) + 0.5f, (float)grp.Average(k => k.z) + 0.5f);
+                root.AddChild(Figur(tm, p.Yg));
+                GD.Print($"GrossbauVorschau Torfigur: Tor {grp.Count} × {(info.Ops.ContainsKey((t0.x, t0.z, 1)) && info.Ops[(t0.x, t0.z, 1)] == Grossbau.Op.TorOben ? 4 : 3)} m, Figur 1,80 m in der Torebene");
+            }
+        }
         // Liste M und Liste P für QS_CHECK
         var fp0 = info.Fp[0];
         int bw = (fp0.Max(k => k.x) - fp0.Min(k => k.x)), bd = (fp0.Max(k => k.z) - fp0.Min(k => k.z));
