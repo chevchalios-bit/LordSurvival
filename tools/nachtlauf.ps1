@@ -20,11 +20,18 @@ if (-not $godot) { Log 'FEHLER: Godot in tools\godot nicht gefunden.'; exit 1 }
 
 if ($Aktualisieren) {
     Log 'git pull --ff-only ...'
-    & git pull --ff-only 2>&1 | ForEach-Object { Log $_ }
+    # git schreibt normale Meldungen („From https://…“) auf stderr; unter 'Stop' bricht PowerShell 5.1 sonst ab
+    $ErrorActionPreference = 'Continue'
+    & git pull --ff-only 2>&1 | ForEach-Object { Log "$_" }
+    $pullCode = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    if ($pullCode -ne 0) { Log "WARNUNG: git pull fehlgeschlagen (Code $pullCode), der Lauf nutzt den vorhandenen Stand." }
 }
 
 $standDatei = Join-Path $wurzel 'tests\results\nachtlauf\letzter_stand.txt'
+$ErrorActionPreference = 'Continue'
 $stand = ((& git rev-parse HEAD 2>$null) | Select-Object -First 1)
+$ErrorActionPreference = 'Stop'
 if (-not $Immer -and $stand -and (Test-Path $standDatei) -and ((Get-Content $standDatei -Raw).Trim() -eq $stand.Trim())) {
     Log "Übersprungen: Stand $stand wurde schon getestet (kein neuer main-Stand)."
     exit 0
@@ -35,6 +42,7 @@ $exe = Join-Path $wurzel 'builds\LordSurvival.exe'
 $exportStand = Join-Path $wurzel 'builds\nachtlauf_export_stand.txt'
 $neuExport = -not (Test-Path $exe) -or -not (Test-Path $exportStand) -or ((Get-Content $exportStand -Raw).Trim() -ne "$stand".Trim())
 if ($neuExport) {
+    $ErrorActionPreference = 'Continue'   # Godot schreibt beim Import/Export auf stderr
     New-Item -ItemType Directory -Force -Path (Join-Path $wurzel 'builds') | Out-Null
     $spiel = Join-Path $wurzel 'game'
     for ($v = 1; $v -le 3; $v++) { Log "Import (Versuch $v) ..."; & $godot.FullName --headless --path $spiel --import *> $null; if ($LASTEXITCODE -ge 0) { break } }
@@ -42,6 +50,7 @@ if ($neuExport) {
     for ($v = 1; $v -le 3 -and -not (Test-Path $exe); $v++) { Log "Release-Export (Versuch $v) ..."; & $godot.FullName --headless --path $spiel --export-release 'Windows Desktop' $exe *> $null }
     if (-not (Test-Path $exe)) { Log 'FEHLER: Release-Export fehlgeschlagen, kein Nachtlauf.'; exit 1 }
     Set-Content -Path $exportStand -Value "$stand".Trim() -Encoding ASCII
+    $ErrorActionPreference = 'Stop'
 }
 
 $daten = Join-Path $wurzel '_nachtlauf_daten'
