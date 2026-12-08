@@ -397,7 +397,20 @@ public static class PoiBlocks
         for (int u = uMin; u <= uMax; u++)
             for (int k = 1; k <= depth; k++) { var c = C(u, k); Put(p, c.x, p.Yg + StoreyCells, c.z, Plate(depth - k, depth + 1 - k), m.roof, rise, Part.Dach); }
         if (!front) { var dc = C(uMid, depth); StepsAt(w, p, dc, uX ? (0, s) : (s, 0), m.found, 0); }
-        else for (int k = 1; k < depth; k++) { var gc = C(uC, k); var o = uX ? (-su, 0) : (0, -su); StepsAt(w, p, gc, (o.Item1, o.Item2), m.found, 0); }
+        else for (int k = 1; k < depth; k++)
+        {
+            // Garagentor: flache Einfahrtsrampe statt Stufen, wo das Gelände knapp unter dem Boden liegt (Nachtrag H: kein Plattenrand vor dem Tor)
+            var gc = C(uC, k); var o = uX ? (-su, 0) : (0, -su);
+            int rx = gc.x + o.Item1, rz = gc.z + o.Item2;
+            float hmin = MathF.Min(MathF.Min(w.Height(rx, rz), w.Height(rx + 1, rz)), MathF.Min(w.Height(rx, rz + 1), w.Height(rx + 1, rz + 1)));
+            float ground = PreviewPlinth is float pp ? p.Yg - pp : hmin;
+            if (p.Yg - ground <= 0.5f && !p.Cells.ContainsKey((rx, p.Yg - 1, rz)))
+            {
+                Put(p, rx, p.Yg - 1, rz, Plate(4, 8), m.found, RiseRot(-o.Item1, -o.Item2), Part.Fundament);
+                Column(w, p, rx, p.Yg - 1, rz, m.found);
+            }
+            else StepsAt(w, p, gc, (o.Item1, o.Item2), m.found, 0);
+        }
         var kc = C(uJ - su, depth - 1);
         if (b.State != PoiState.Ruine) p.ExtraCrates.Add((new Vector3(kc.x + 0.5f, p.Yg, kc.z + 0.5f), "werkstatt"));
         return true;
