@@ -49,3 +49,7 @@ Prüfung: Doc „Physik-Erweiterungen für Godot“ (Projekt), freigegeben in Ma
 | Shift Advanced Vehicle Physics | Godot Asset Library | MIT | Fahrzeuge M3 (PHYS-03) | später |
 | Bounded Buoyancy | Godot Asset Library | MIT | Auftrieb (Welt) | geplant, Welt-Thread |
 | Bone Cloth + SpringBoneSimulator3D | Asset Library / Godot eingebaut | MIT | Stoff/Kleidung (Technical Artist) | geplant |
+
+## Deko- und Müll-Modelle (Z34–Z47)
+
+Je Teil Lizenzart in `docs/LIZENZEN_DEKO.md` und im Teil-Eintrag von `game/assets/deko/deko_musterhaus.json`: Poly Haven/ambientCG = CC0, Megascans/Fab = Fab Standard (im Spiel erlaubt, Rohdateien nicht weitergeben). Rot = „nur Unreal“ oder ungeklärt (derzeit 3 Teile aus Construction_VOL2: farbeimer, kabeltrommel, schubkarre; nicht im Musterhaus-Satz), nur gekennzeichnet zeigen.
