@@ -10,8 +10,8 @@ Ergebnis: 14 bestanden, 0 nicht bestanden, 11 nur Raycast, 2 ohne Kollision.
 
 | Teil | Klasse | B×H×T m | LOD0 Δ | LOD1 Δ | Hüllen | p95 cm | max cm | Abstellfl. cm | Ergebnis | Lizenz | Hinweis |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| brennholzstapel_1m | mittel | 0.97×1.12×0.44 | 1940 | 776 | 34 | 1.8 | 4.6 | – | bestanden | Fab Standard | – |
-| brennholzstapel_2m | gross | 1.96×1.15×0.43 | 5820 | 2328 | 76 | 1.8 | 4.7 | – | bestanden | Fab Standard | – |
+| brennholzstapel_1m | mittel | 0.97×1.12×0.44 | 1940 | 776 | trimesh, 998 Δ | 0.5 | 1.3 | 0.8 | bestanden | Fab Standard | – |
+| brennholzstapel_2m | gross | 1.96×1.15×0.43 | 5820 | 2328 | trimesh, 2300 Δ | 0.4 | 1.3 | 0.5 | bestanden | Fab Standard | – |
 | hackklotz | mittel | 0.43×0.42×0.42 | 568 | 368 | 3 | 0.2 | 3.3 | 0.5 | bestanden | Fab Standard | – |
 | trittplatte_beton_40 | mittel | 0.48×0.05×0.47 | 1826 | 729 | 1 | 0.9 | 1.4 | 0.2 | bestanden | Fab Standard | – |
 | trittplatte_beton_60 | mittel | 0.69×0.04×0.47 | 1804 | 721 | 1 | 0.8 | 1.4 | 0.1 | bestanden | Fab Standard | – |
@@ -54,7 +54,7 @@ Alle Teil-JSONs (Probe 1–3, 129 Teile) tragen jetzt `lizenz_art`, `lizenz_rot`
 ## Nacharbeit während der Lieferung
 
 - **Hackklotz neu gebaut:** erster Stand war 12-eckig, Deckel ohne Hirnholz, Kerbe kaum sichtbar. Jetzt 40 Segmente, Deckel/Boden Hirnholz (dunkler, vergraut), V-Kerbe 7,5 cm breit / 6 cm tief mit Spaltholzflächen, bestoßene Kante.
-- **Brennholzstapel:** Stapel-Hüllen (höchstens 12 Scheiben) lagen bei 2,8 / 3,5 cm (95 %), weil die Scheite unterschiedlich weit vorstehen. Jetzt eine Hülle je Scheit (überlappende zusammengefasst): 1 m = 34, 2 m = 76 Hüllen, 95 % ≈ 1,8 cm. **Offener Punkt für QS/Leistung:** 76 konvexe Formen für ein Deko-Teil sind viel. Alternative wäre eine Trimesh-Form (statisch) oder ein Kasten mit Toleranz 3,5 cm – bitte entscheiden.
+- **Brennholzstapel (3b, Entscheidung QS: Option a):** Statt 34/76 konvexer Hüllen je eine statische Trimesh-Form `<id>-colonly` aus dem reduzierten Sichtnetz (1 m: 998 Δ, 2 m: 2.300 Δ), beidseitig gemessen (Oberfläche → Form und Form → Oberfläche), Oberseite als Abstellfläche. Versuche mit ≤ 300 Δ (Voxel-Hülle, Gitterkasten auf Scheite projiziert, Sichtnetz reduziert) lagen bei p95 3,9–12 cm, weil eine Haut die Fugen zwischen den runden Scheiten nicht abbildet.
 - **Topfpflanzen:** die Kollision griff über die Blätter (bis 0,9 m Breite). Weil aufhebbar und der Topf allein < 30 cm ist: nur `raycastonly`.
 - Teppiche: `ohne_kollision` (1 cm flach), Klasse „gross“ nur wegen 3 m Länge.
 - Laterne: Glas = Material `glas` (#7d8480), Docht = Material `glut` (#3a2a1a), nur raycastonly. Einmachglas: Material `glas` (#8f9893).
