@@ -29,6 +29,8 @@ public partial class Player : CharacterBody3D
     public Action<Vector3, Vector3> OnSwing;
     /// <summary>Leiterbereich an der Position der Hüfte.</summary>
     public Func<Vector3, bool> OnLadderAt;
+    /// <summary>Leiterschacht am Punkt (Einstieg von oben, B41-1).</summary>
+    public Func<Vector3, Aabb?> LadderBoxAt;
     /// <summary>Unter der Oberfläche, aber in einem Hohlraum (Bunker): keine Rettung auf die Oberfläche.</summary>
     public Func<Vector3, bool> InCavity;
     public bool OnLadder { get; private set; }
@@ -145,7 +147,7 @@ public partial class Player : CharacterBody3D
 
         if (_climbing) { ClimbStep(dt); return; }
 
-        var input = Input.GetVector("links", "rechts", "vor", "zurueck");
+        var input = Input.GetVector(LordSurvival.Core.SN.S("links"), LordSurvival.Core.SN.S("rechts"), LordSurvival.Core.SN.S("vor"), LordSurvival.Core.SN.S("zurueck"));
         var basis = GlobalTransform.Basis;
         var wish = (basis.X * input.X + basis.Z * input.Y);
         wish.Y = 0;
@@ -154,20 +156,35 @@ public partial class Player : CharacterBody3D
         // Leiter: vor = hoch (beim Blick nach unten: runter), Springen löst
         if (_ladderLock > 0) _ladderLock -= dt;
         OnLadder = _ladderLock <= 0 && OnLadderAt != null && OnLadderAt(GlobalPosition + new Vector3(0, 0.9f, 0));
-        if (OnLadder && Input.IsActionJustPressed("springen")) { _ladderLock = 0.4f; OnLadder = false; }
+        if (OnLadder && Input.IsActionJustPressed(LordSurvival.Core.SN.S("springen"))) { _ladderLock = 0.4f; OnLadder = false; }
         if (OnLadder)
         {
             // Wie im Vorbild: Vorwärts folgt dem Blick (nach oben schauen = hoch, nach unten = runter), Rückwärts umgekehrt,
             // Ducken rutscht schnell hinab. Oben steigt man mit Vorwärts auf den Boden, unten läuft man einfach weg.
             float fwd = -input.Y;
             float climb = _pitch < -0.3f ? -fwd : fwd;
-            bool slide = Input.IsActionPressed("ducken");
+            bool slide = Input.IsActionPressed(LordSurvival.Core.SN.S("ducken"));
             if (slide) climb = -1.6f;
             var flat = new Vector3(basis.Z.X, 0, basis.Z.Z).Normalized();
             bool ladFloor = IsOnFloor() || TestMove(GlobalTransform, Vector3.Down * 0.3f);   // hängt man knapp über dem Boden, zählt das als unten
             // unten angekommen: Weglaufen löst die Leiter (kein Festkleben)
             // am Boden klettert Vorwärts nur, wenn man auf die Leiterwand zuläuft oder nach oben schaut
             if (ladFloor && climb > 0.05f && (fwd <= 0.05f || (_pitch < 0.15f && !TestMove(GlobalTransform, -flat * 0.35f)))) climb = 0f;
+            // Einstieg von oben (B41-1, Betatest Bunker 13): steht man am Schachtrand und will hinab, zur Schachtmitte ziehen statt loslassen
+            var lbox = LadderBoxAt?.Invoke(GlobalPosition + new Vector3(0, 0.9f, 0));
+            bool topEntry = ladFloor && climb < -0.05f && lbox is Aabb lb0 && GlobalPosition.Y > lb0.End.Y - 2.2f;
+            if (topEntry)
+            {
+                var lb = lbox.Value; var mid = lb.GetCenter();
+                var toMid = new Vector3(mid.X - GlobalPosition.X, 0, mid.Z - GlobalPosition.Z);
+                var pull = toMid.LengthSquared() > 0.0004f ? toMid.Normalized() * MathF.Min(1.8f, toMid.Length() * 6f) : Vector3.Zero;
+                Velocity = pull + Vector3.Down * 1.2f;
+                MoveAndSlide();
+                _wasOnFloor = true; _prevVy = 0; _sprinting = false;
+                SetCrouch(false);
+                KeepInWorld();
+                return;
+            }
             if (ladFloor && climb <= 0.05f && (MathF.Abs(input.X) > 0.1f || MathF.Abs(input.Y) > 0.1f) && !slide)
             {
                 _ladderLock = 0.35f; OnLadder = false;
@@ -188,7 +205,7 @@ public partial class Player : CharacterBody3D
                 _wasOnFloor = true; _prevVy = 0; _sprinting = false;
                 SetCrouch(false);
                 KeepInWorld();
-                if (Input.IsActionJustPressed("angriff") && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
+                if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("angriff")) && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
                 return;
             }
         }
@@ -207,16 +224,16 @@ public partial class Player : CharacterBody3D
         if (_drownMsg > 0) _drownMsg -= dt;
         if (Swimming) { SwimStep(dt, wish, wl); return; }
 
-        bool crouchKey = Input.IsActionPressed("ducken");
-        if (Input.IsActionJustPressed("ducken")) _rollWindow = 0.35f;
+        bool crouchKey = Input.IsActionPressed(LordSurvival.Core.SN.S("ducken"));
+        if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("ducken"))) _rollWindow = 0.35f;
         bool onFloor = IsOnFloor();
         float enc = Inv.Encumbrance;
 
-        _sprinting = Input.IsActionPressed("sprinten") && input.Y < -0.3f && onFloor && !crouchKey && Surv.Stamina > 1f && enc < 1f;
-        if (!onFloor) _sprinting = _sprinting && Input.IsActionPressed("sprinten");
+        _sprinting = Input.IsActionPressed(LordSurvival.Core.SN.S("sprinten")) && input.Y < -0.3f && onFloor && !crouchKey && Surv.Stamina > 1f && enc < 1f;
+        if (!onFloor) _sprinting = _sprinting && Input.IsActionPressed(LordSurvival.Core.SN.S("sprinten"));
 
         // Rutschen aus dem Sprint
-        if (crouchKey && Input.IsActionJustPressed("ducken") && onFloor && new Vector2(Velocity.X, Velocity.Z).Length() > 5.5f && _slideT <= 0)
+        if (crouchKey && Input.IsActionJustPressed(LordSurvival.Core.SN.S("ducken")) && onFloor && new Vector2(Velocity.X, Velocity.Z).Length() > 5.5f && _slideT <= 0)
         {
             _slideT = 0.85f; _slideDir = new Vector3(Velocity.X, 0, Velocity.Z).Normalized();
             Noise(9f, 0.6f);
@@ -246,12 +263,12 @@ public partial class Player : CharacterBody3D
 
         vel.Y -= 20f * dt;
         if (DebugStep && input.Y < -0.3f && !_sprinting) GD.Print($"STEP floor {onFloor} wall {IsOnWall()} rv {GetRealVelocity()} y {GlobalPosition.Y:0.00} stam {Surv.Stamina:0}");
-        if (Input.IsActionJustPressed("springen"))
+        if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("springen")))
         {
             if (TryLedge(onFloor ? 1.3f : 2.35f)) return;
             if (onFloor && Surv.UseStamina(6f)) { vel.Y = 5.4f * (1f - 0.25f * enc); Noise(6f, 0.3f); }
         }
-        else if (!onFloor && AutoGrab && input.Y < -0.3f && vel.Y < 1.5f && (Input.IsActionPressed("springen") || vel.Y > -6f))
+        else if (!onFloor && AutoGrab && input.Y < -0.3f && vel.Y < 1.5f && (Input.IsActionPressed(LordSurvival.Core.SN.S("springen")) || vel.Y > -6f))
         {
             if (TryLedge(2.35f)) return;
         }
@@ -281,7 +298,7 @@ public partial class Player : CharacterBody3D
         _eyeY = Mathf.Lerp(_eyeY, camH + (nowFloor ? MathF.Sin(_bob * 2f) * 0.025f * Math.Min(1f, hv / 4f) : 0), Math.Clamp(dt * 12f, 0, 1));
 
         KeepInWorld();
-        if (Input.IsActionJustPressed("angriff") && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
+        if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("angriff")) && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
     }
 
     /// <summary>Schwimmen: Auftrieb hält den Kopf über Wasser, Ducken taucht, Springen steigt auf. Gepäck und Erschöpfung ziehen nach unten.</summary>
@@ -290,17 +307,17 @@ public partial class Player : CharacterBody3D
         _sprinting = false; _slideT = 0; SetCrouch(false);
         float enc = Inv.Encumbrance;
         bool moving = wish.LengthSquared() > 0.01f;
-        bool fast = Input.IsActionPressed("sprinten") && Surv.Stamina > 5f;
+        bool fast = Input.IsActionPressed(LordSurvival.Core.SN.S("sprinten")) && Surv.Stamina > 5f;
         // Ausdauer: Schwimmen kostet ständig, schnelles Schwimmen und Gepäck mehr
         Surv.Stamina = MathF.Max(0f, Surv.Stamina - dt * ((moving ? (fast ? 6f : 2.5f) : 1f) * (1f + 1.5f * enc)));
         float speed = (fast ? 3.3f : 2.3f) * (1f - 0.6f * enc);
         var vel = Velocity;
         var h = new Vector3(vel.X, 0, vel.Z).Lerp(wish * speed, Math.Clamp(4f * dt, 0, 1));
         float target = wl - 1.4f - enc * 0.9f - (Surv.Stamina <= 0.5f ? 0.7f : 0f);
-        if (Input.IsActionPressed("ducken")) vel.Y = -1.3f;                       // tauchen
-        else if (Input.IsActionPressed("springen"))
+        if (Input.IsActionPressed(LordSurvival.Core.SN.S("ducken"))) vel.Y = -1.3f;                       // tauchen
+        else if (Input.IsActionPressed(LordSurvival.Core.SN.S("springen")))
         {
-            if (Input.IsActionJustPressed("springen") && TryLedge(1.4f)) return;  // am Ufer hinaus
+            if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("springen")) && TryLedge(1.4f)) return;  // am Ufer hinaus
             vel.Y = GlobalPosition.Y < target + 0.25f ? 1.6f : (target + 0.25f - GlobalPosition.Y) * 3f;
         }
         else vel.Y = Mathf.Lerp(vel.Y, (target - GlobalPosition.Y) * 2.2f, Math.Clamp(dt * 4f, 0, 1));

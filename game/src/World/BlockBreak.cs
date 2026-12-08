@@ -125,11 +125,12 @@ public static class BlockBreak
 
     /// <summary>Beschädigte Form ab start: Krater, wo die Form dick genug ist; sonst – oder wenn der Krater mehr als MaxTris Dreiecke
     /// bräuchte (die Form wird dann gemerkt) – Bruchstücke. Gibt die Zahl der Dreiecke zurück.</summary>
-    public static int Damaged(MeshBuilder b, int start, int shape, Vector3 origin, int rot, Vector3 center, int stage, int seed, Color col, Fracture.Break kind)
+    public static int Damaged(MeshBuilder b, int start, int shape, Vector3 origin, int rot, Vector3 center, int stage, int seed, Color col, Fracture.Break kind, byte held = 0b1111)
     {
         if (Blocks.CraterOk(shape) && !_dense.ContainsKey(shape))
         {
-            Fracture.Replace(b, start, Fracture.ForShape(shape, origin, rot), center, stage, seed, col, kind);
+            var fs = Fracture.ForShape(shape, origin, rot); fs.Held = held;
+            Fracture.Replace(b, start, fs, center, stage, seed, col, kind);
             int n = (b.Count - start) / 3;
             if (n <= MaxTris) return n;
             _dense[shape] = true;

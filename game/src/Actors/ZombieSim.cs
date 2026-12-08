@@ -47,6 +47,11 @@ public sealed partial class ZombieSim
     public readonly byte[] Sleep = new byte[Capacity];         // 1 = Gebäudeschläfer (Kapitel 09/10a): ruht, hört schlechter, wacht bei Nähe/Lärm/Treffer
     public int Woken;               // aufgewachte Schläfer seit Start (Messung)
     public readonly byte[] BloodMark = new byte[Capacity];   // 1 = Blutmondgegner: kennt die Position des Spielers
+    /// <summary>Ruhemodus in der Blutmondnacht (10g): 0 = normal, 1 = ruht (kein Takt), 2 = in dieser Nacht wach (wird nicht wieder stillgelegt).</summary>
+    public readonly byte[] Rest = new byte[Capacity];
+    public int Resting;             // ruhende Figuren im letzten Takt (Messung)
+    /// <summary>Ruhende wachen auf, wenn der Spieler so nah kommt (m) oder sie getroffen werden.</summary>
+    public const float RestWakeDist = 3f;
     public readonly byte[] QuestMark = new byte[Capacity];   // 1 = gehört zum aktiven Auftrag   // -1 = an der Oberfläche
     private readonly short[] _bRoom = new short[Capacity];    // zuletzt sicher erkannter Raum (Türdurchgänge sind mehrdeutig)
     public readonly long[] Tile = new long[Capacity];
@@ -76,6 +81,23 @@ public sealed partial class ZombieSim
         return false;
     }
 
+    /// <summary>10g: reguläre Zombies (ohne Blutmondmarke) stilllegen; wer schon jagt und näher als keep ist, bleibt wach (2). Gibt neu Stillgelegte zurück.</summary>
+    public int RestRegulars(float px, float pz, float keep)
+    {
+        float k2 = keep * keep; int n = 0;
+        for (int i = 0; i < Capacity; i++)
+        {
+            if (State[i] == ZState.Free || BloodMark[i] != 0 || Rest[i] != 0) continue;
+            float dx = X[i] - px, dz = Z[i] - pz;
+            if (State[i] == ZState.Chase && dx * dx + dz * dz < k2) { Rest[i] = 2; continue; }
+            Rest[i] = 1; Moving[i] = 0; n++;
+        }
+        return n;
+    }
+
+    /// <summary>Ende der Nacht: alle Ruhenden übernehmen wieder ihren alten Zustand.</summary>
+    public void WakeRested() { for (int i = 0; i < Capacity; i++) Rest[i] = 0; }
+
     public ZombieSim(WorldGen w, HordeDirector hordes)
     {
         _w = w; _hordes = hordes;
@@ -92,7 +114,7 @@ public sealed partial class ZombieSim
         Speed[i] = 0.85f + (float)rnd.NextDouble() * 0.6f;
         Hp[i] = 100f; Timer[i] = (float)rnd.NextDouble() * 8f; Anim[i] = (float)rnd.NextDouble() * 10f;
         AttackCd[i] = 0; Scale[i] = 0.9f + (float)rnd.NextDouble() * 0.2f; Tint[i] = (byte)rnd.Next(0, 256);
-        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
+        HordeId[i] = horde; Tile[i] = tile; State[i] = st; Lod[i] = 2; Moving[i] = 0; BunkerId[i] = -1; QuestMark[i] = 0; BloodMark[i] = 0; Rest[i] = 0; House[i] = -1; _climb[i] = 0; Sleep[i] = 0; Storey[i] = 0; OnDeck[i] = 0; _deckLeg[i] = 0; _stairT[i] = -1;
         PX[i] = X[i]; PY[i] = Y[i]; PZ[i] = Z[i];
         ResetReact(i);
         Active++;
@@ -186,7 +208,7 @@ public sealed partial class ZombieSim
         Attacks.Clear();
         DoorHits.Clear();
         BuildHits.Clear();
-        CountNear = CountMid = CountFar = CountChasing = 0;
+        CountNear = CountMid = CountFar = CountChasing = 0; Resting = 0;
         BuildHash(p.Pos);
         for (int i = 0; i < Capacity; i++)
         {
@@ -196,6 +218,12 @@ public sealed partial class ZombieSim
             byte lod = d2 < NearDist * NearDist ? (byte)0 : d2 < MidDist * MidDist ? (byte)1 : (byte)2;
             Lod[i] = lod;
             if (lod == 0) CountNear++; else if (lod == 1) CountMid++; else CountFar++;
+            if (Rest[i] == 1)
+            {
+                // Ruhemodus (10g): kein Takt, keine Wahrnehmung; nur ganz nah wacht die Figur auf
+                if (lod != 0 || d2 > RestWakeDist * RestWakeDist || !p.Valid) { Moving[i] = 0; Resting++; continue; }
+                Rest[i] = 2;
+            }
             if (State[i] == ZState.Chase) CountChasing++;
             int every = lod == 0 ? 1 : lod == 1 ? 4 : 16;
             if ((_tick + i) % every != 0) continue;
