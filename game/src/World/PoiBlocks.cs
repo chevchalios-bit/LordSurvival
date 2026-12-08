@@ -1196,6 +1196,7 @@ public static partial class PoiBlocks
                 string file = set[2..];
                 var mod = GD.Load<PackedScene>($"res://assets/moebel_muster/{file}.glb").Instantiate<Node3D>();
                 mod.Position = pos; mod.Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y), 0); mod.Name = file;
+                foreach (var g in mod.FindChildren("*", "GeometryInstance3D", true, false)) ((GeometryInstance3D)g).VisibilityRangeEnd = 40f;   // Innenleben ab 40 m aus (Liste P)
                 st.Root.AddChild(mod);
                 float ly = file switch { "haengeleuchte" => -0.38f, "stehlampe_holz" => 1.45f, "tischlampe" => 0.14f, _ => float.NaN };
                 if (!float.IsNaN(ly))

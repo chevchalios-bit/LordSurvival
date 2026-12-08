@@ -241,7 +241,7 @@ internal static class Musterhaus
         float X0 = p.X0, Z0 = p.Z0;
         Vector2 V(float x, float z) => new(X0 + x, Z0 + z);
         void Prop(float x, float z, Vector3 sz, string name, Mat m, float lift = 0) => u.Prop(V(x, z), sz, name, m, false, lift);
-        void Lit(float x, float z, Vector3 sz, string name, Mat m) => u.Prop(V(x, z), sz, name, m, true);
+        void Lit(float x, float z, Vector3 sz, string name, Mat m, float lift = 0) => u.Prop(V(x, z), sz, name, m, true, lift);
 
         // Hof: 3 m seitlich, 6 m vor der Veranda (Vorgarten), 8 m hinten (Garten); Einfahrt links (x −3 … 0)
         int fx0 = -4, fx1 = W + 3, fz0 = -9, fz1 = D + 2 + 6;
@@ -286,9 +286,9 @@ internal static class Musterhaus
 
         // Garten hinten: Wäscheleine, Holzstapel am Schornstein, Hackklotz, Schuppen in der Ecke, Fass, Reifen
         foreach (float x in new[] { 1.0f, 6.0f }) Prop(x, -6.0f, new Vector3(0.08f, 2.1f, 0.08f), "Waeschepfahl", Mat.Steel);
-        Lit(3.5f, -6.0f, new Vector3(5.0f, 0.01f, 0.01f), "Waescheleine", Mat.Steel);
+        Lit(3.5f, -6.0f, new Vector3(5.0f, 0.01f, 0.01f), "Waescheleine", Mat.Steel, 2.0f);
         foreach (var (x, wdt, h) in new[] { (2.2f, 0.6f, 0.7f), (3.3f, 0.5f, 0.9f), (4.6f, 0.7f, 0.6f) })
-            Lit(x, -6.0f, new Vector3(wdt, h, 0.02f), "Waesche", Mat.Carpet);
+            Lit(x, -6.0f, new Vector3(wdt, h, 0.02f), "Waesche", Mat.Carpet, 2.0f - h);
         Prop(1.6f, -1.6f, new Vector3(2.0f, 1.0f, 0.5f), "Holzstapel", Mat.Wood);
         Prop(6.1f, -1.7f, new Vector3(2.0f, 1.0f, 0.5f), "Holzstapel", Mat.Wood);
         Prop(5.0f, -3.2f, new Vector3(0.5f, 0.45f, 0.5f), "Holzstapel", Mat.Wood);
