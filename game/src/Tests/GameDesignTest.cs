@@ -41,6 +41,7 @@ public static class GameDesignTest
         Try("Regel R-E1: geänderte Einstellungen wirken (Beute, Hunger, Durst, Zombietempo, Uhr, Blutmond)", SettingsTakeEffect);
         Try("Regel R-X1: Erfahrungskurve wie Undead Legacy (18.473 × 1,0405 je Stufe, Deckel ab 60, 1 Skillpunkt je Stufe)", XpCurve);
         Try("Regel R-X2: Erfahrungsquellen (Zombie 500, Aufträge steigend, Einstellung Erfahrung wirkt, Spielstand)", XpSourcesRule);
+        Try("Regel R-X1: alter Spielstand ohne Erfahrung bekommt sie aus den Kills", XpLegacy);
         Try("Regel R-X3: Beutestufe aus Stufe, Biom und Ort wie Undead Legacy", LootStageRule);
         return res;
     }
@@ -52,6 +53,22 @@ public static class GameDesignTest
         bool ok = a == 18473 && b == 19221 && c60 == c200 && c60 > 150000 && c60 < 200000 && ups == 2 && p.Level == 3 && p.Xp == 5 && p.SkillPoints == 2;
         int kills = (int)Math.Ceiling(a / (double)Progression.KillXp(false));
         return (ok, $"Stufe 1→2 {a}, 2→3 {b}, ab 60 {c60}; {kills} Zombies bis Stufe 2; Aufstieg 2 Stufen → {p.Level}, Rest {p.Xp}, Punkte {p.SkillPoints}");
+    }
+
+    private static (bool, string) XpLegacy()
+    {
+        try
+        {
+            GameRules.Set("erfahrung_faktor", 300);   // Einstellung darf alte Stände nicht verfälschen
+            var none = PlayerXp.FromLegacy(0); var k37 = PlayerXp.FromLegacy(37); var k36 = PlayerXp.FromLegacy(36); var many = PlayerXp.FromLegacy(5_000_000);
+            var o = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+            var old = System.Text.Json.JsonSerializer.Deserialize<LordSurvival.Save.SaveData>("{\"Kills\":40}", o);
+            var p = old.Xp ?? PlayerXp.FromLegacy(old.Kills);
+            bool ok = none.Level == 1 && none.Xp == 0 && k36.Level == 1 && k36.Xp == 18000 && k37.Level == 2 && k37.Xp == 18500 - 18473 && k37.SkillPoints == 1
+                && many.Level == Progression.D.MaxLevel && old.Xp == null && p.Level == 2 && p.Xp == 20000 - 18473;
+            return (ok, $"0 Kills Stufe {none.Level}, 36 Kills Stufe {k36.Level} ({k36.Xp}), 37 Kills Stufe {k37.Level} (Rest {k37.Xp}), 5 Mio. Kills Stufe {many.Level}, alter Stand mit 40 Kills → Stufe {p.Level} Rest {p.Xp}");
+        }
+        finally { GameRules.ResetAll(); }
     }
 
     private static (bool, string) XpSourcesRule()
