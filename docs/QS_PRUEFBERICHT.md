@@ -91,3 +91,8 @@ Assets endfrei: Händler v3j, Spielerfigur v2.1, fab_moebel 3a, fab_kisten v2, f
 - 09:25 Berlin: PR #8 Makarov R3 9de9d47f: Bild-QS FREI (Liste D), Ober-QS frei (Grundgerüst). P2: Unterarm schräg beim Zielen, Magazinwechsel ohne führende Hand (Rückfall bis Regie-Clip), offene Armenden Seite, Griffschalen −8 %. #8-Endfreigabe offen: Nahkampf-P1 Axt, Leistung Nahkampf, volle Suite Endkopf, Code-QS. #36/35cb6836 hängen an #8.
 - 09:27 Berlin: ENDFREIGABE PR #29 bei 54580a62 (Code-QS FREI, Test ergänzt; P2 ZombieCpuBenchmark-Rauschen robust machen). PR #28 VFX 39dd632d Code frei, Merge zurückgestellt bis Gore-Wiederaufnahme (Liste F).
 - 09:28 Berlin: main dbc28479 (#29 54580a62) merge-tree ok.
+
+### 8.12. 09:45 Berlin – Master-Treue (Lord 09:33)
+- Prüfliste 0a Master-Abgleich eingeführt; Nachtrag 8.12. (A–I) mit Lords Wortlaut; I: übrige Zombies in der Hordennacht vollständig abgeschaltet (kein Takt/Zeichnen/Treffer/Wecken), Weckregel entfällt.
+- ENDFREIGABE claude/master-812 bei 8e5cf362 (Nachträge 7.12./8.12. in v18 txt+docx). Code für I folgt auf spiel-0.42 (Renderer/Treffer ohne Rest, Test, Leistung).
+- 0.42 a28f28e5 nicht frei (enthält #8 e4bac27c, gesperrt); Code-QS FREI 168/168. #38 Benchmark-Median Code frei, Bestätigung im nächsten Stand.
