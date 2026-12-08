@@ -523,6 +523,7 @@ public partial class Player : CharacterBody3D
             float dmg = Weapons.Ballistik.Damage(def, dist) * Inv.Effect(def.Id);
             var zone = Vfx.VfxSystem.I?.ZombieHit(hit, o, dir, dmg, Vfx.WoundType.Bullet) ?? Sim.ZoneFor(hit, o, dir);
             Sim.Hit(hit, zone, Vfx.WoundType.Bullet, dmg, dir, Random.Shared, 1f);
+            Sim.Damage(hit, dmg, o);   // Beta P1 8.12.: Schuss zieht Lebenspunkte ab (vorher nur Trefferreaktion)
         }
         if (Inv.Wear(def.Id)) Message?.Invoke($"{Inventory.Defs[def.Id].Name} ist kaputt.");
         // Rückstoß an der Kamera: Lords Werte (senkrecht 0,7–0,9°, seitlich ±0,18°)
@@ -554,6 +555,10 @@ public partial class Player : CharacterBody3D
         int n = Weapons.Ballistik.ReloadCount(RoundsOf(_reloadId), def.Magazin, Inv.Count(def.Munition));
         if (n > 0 && Inv.Take(def.Munition, n)) Rounds[_reloadId] = RoundsOf(_reloadId) + n;
     }
+
+    /// <summary>Tests (Code-QS 8.12.): Angriff über den echten Spielweg auslösen, ohne Abklingzeit; Nahkampftreffer sofort statt per Zeitgeber.</summary>
+    internal void AttackForTest(bool zielen = false) { _attackCd = 0f; _reloadLeft = -1f; if (zielen) Aim = 1f; Attack(); }
+    internal void SwingHitForTest() => SwingHit(Weapons.WeaponDefs.Get(Craft.WeaponOf(Inv, Held) ?? "faust"));
 
     private void Attack()
     {

@@ -55,6 +55,7 @@ public static partial class TestRunner
         Run(MessstreckeWege);
         Run(MessstreckeFahrt);
         Run(RucklerGrenzen);
+        Run(HauptfadenCpu);
         Run(ZombieCpuBenchmark);
         Run(HitReactionTest);
         Run(HitReactionMix);
@@ -64,6 +65,7 @@ public static partial class TestRunner
         Run(BloodMoonHordeLoad);
         Run(BloodSimpleBehaviour);
         Run(BloodCrowdSpikes);
+        Run(ObstaclePushOutCells);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);

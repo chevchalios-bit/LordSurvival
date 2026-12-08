@@ -271,12 +271,20 @@ public partial class WeaponRig : Node3D
         return null;
     }
 
+    /// <summary>Modell freigeben und alle Verweise darauf zurücksetzen. Fehlerwache 8.12. (Lords PC): Beim Wegstecken
+    /// (Hände belegt, z. B. Kiste durchsuchen) blieb _gripR auf dem freigegebenen Marker → ObjectDisposedException in ApplyPose.</summary>
+    private void ClearModel()
+    {
+        _model?.QueueFree(); _model = null; _gripR = _virtR; _gripL = null;
+        _slide = _mag = _trigger = _muzzle = _kimme = _korn = null;
+    }
+
     private void SetWeapon(string id)
     {
         _curId = id;
         Def = WeaponDefs.Get(id);
         if (Def.SchwungClip != null && _sk != null) GetClip(Def.SchwungClip);   // vorladen, sonst ruckelt der erste Schlag
-        _model?.QueueFree(); _model = null; _gripR = _virtR; _gripL = null;
+        ClearModel();
         if (!string.IsNullOrEmpty(Def.Modell))
         {
             if (!_scenes.TryGetValue(Def.Modell, out var ps)) _scenes[Def.Modell] = ps = GD.Load<PackedScene>(Def.Modell);
@@ -333,7 +341,7 @@ public partial class WeaponRig : Node3D
         if (_wantId != _curId)
         {
             _equip = MathF.Max(0f, _equip - dt / 0.18f);
-            if (_equip <= 0f) { if (_wantId == "\u0001") { _curId = _wantId; Def = WeaponDefs.Get("faust"); _model?.QueueFree(); _model = null; } else SetWeapon(_wantId); _swingT = -1; }
+            if (_equip <= 0f) { if (_wantId == "\u0001") { _curId = _wantId; Def = WeaponDefs.Get("faust"); ClearModel(); } else SetWeapon(_wantId); _swingT = -1; }
         }
         else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / 0.28f);
         Visible = _curId != "\u0001" || _equip > 0f;
