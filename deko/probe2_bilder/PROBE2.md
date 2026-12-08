@@ -14,7 +14,7 @@ Stand 08.12.2026. Privatprojekt, nur Gratis-Quellen (Poly Haven / ambientCG CC0,
 - Abstellflächen ≤ 1 cm: gemessen bei Teilen, auf die man etwas stellt (Kisten, Fass, Karton, Koffer, Kanister, Paletten, Sandsackwall). Bei offenen Behältern (Eimer, Tonne, Schubkarre, Kabeltrommel, Feuertonne) Deckel-Hülle über dem nicht nutzbaren Hohlraum; offene Lagerbehälter (Lattenkiste offen, Karton offen, Schublade, Gewehrkiste offen) bleiben offen.
 - Hüllen: 1–12, gewählt aus k-Means und Scheiben entlang Hoch-/Hauptachsen, Hüllpunkte aus LOD0 plus sichtbaren Originalpunkten; bei Abstellteilen zusätzlich Variante mit Deckelebene.
 
-## Messtabelle Probe 1 (20 bestanden, 0 nicht bestanden, 0 nur Raycast, 1 ohne Kollision)
+## Messtabelle A – Teile aus Probe 1 (Fremdquellen, nachgearbeitet) (20 bestanden, 0 nicht bestanden, 0 nur Raycast, 1 ohne Kollision)
 | Teil | Klasse | B×H×T m | LOD0 Δ | LOD1 Δ | Hüllen | p95 cm | max cm | Abstellfl. cm | Ergebnis | Grund / Hinweis |
 |---|---|---|---|---|---|---|---|---|---|---|
 | kanister_metall | mittel | 0.35×0.46×0.17 | 1939 | 774 | 3 | 1.1 | 4.3 | 0.4 | bestanden | – |
@@ -23,7 +23,7 @@ Stand 08.12.2026. Privatprojekt, nur Gratis-Quellen (Poly Haven / ambientCG CC0,
 | reifen_alt | mittel | 0.60×0.60×0.17 | 1940 | 776 | 7 | 1.9 | 4.0 | 0.0 | bestanden | – |
 | felge_rost | mittel | 0.41×0.41×0.15 | 1940 | 1260 | 8 | 2.0 | 2.5 | – | bestanden | – |
 | muelltonne_rost | mittel | 0.65×0.91×0.55 | 1940 | 775 | 11 | 1.6 | 4.3 | – | bestanden | ohne Kollision: Griffe |
-| muellsack | mittel | 0.53×0.57×0.46 | 1940 | 776 | 3 | 1.9 | 3.8 | 0.4 | bestanden | – |
+| muellsack | mittel | 0.53×0.57×0.46 | 1940 | 776 | 3 | 1.9 | 4.2 | – | bestanden | – |
 | karton | mittel | 0.39×0.34×0.52 | 1940 | 776 | 3 | 1.7 | 2.5 | 0.8 | bestanden | – |
 | holzkiste_alt | gross | 1.24×0.82×0.84 | 552 | 468 | 5 | 2.0 | 4.1 | 0.0 | bestanden (Entscheidung QS: p95 = 2,00 cm) | – |
 | koffer | mittel | 0.69×0.57×0.24 | 1939 | 775 | 1 | 0.7 | 2.5 | 0.1 | bestanden | – |
@@ -39,7 +39,7 @@ Stand 08.12.2026. Privatprojekt, nur Gratis-Quellen (Poly Haven / ambientCG CC0,
 | farbeimer | mittel | 0.41×0.36×0.44 | 1732 | 1125 | 1 | 1.6 | 2.9 | 0.7 | bestanden | ohne Kollision: Bügel |
 | schubkarre | gross | 1.85×0.84×0.76 | 3960 | 1584 | 22 | 1.8 | 4.2 | – | bestanden | ohne Kollision: Schrauben/Nieten < 6 cm |
 
-## Messtabelle Eigenbau (52 bestanden, 0 nicht bestanden, 13 nur Raycast, 16 ohne Kollision, 0 fehlen)
+## Messtabelle B – Eigenbau-Teile Probe 2 (Punkte 1–22) (52 bestanden, 0 nicht bestanden, 13 nur Raycast, 16 ohne Kollision, 0 fehlen)
 | Teil | Klasse | B×H×T m | LOD0 Δ | LOD1 Δ | Hüllen | p95 cm | max cm | Abstellfl. cm | Ergebnis | Grund / Hinweis |
 |---|---|---|---|---|---|---|---|---|---|---|
 | scherbe_klar_1 | klein | 0.09×0.02×0.06 | 136 | – | 0 | – | – | – | keine (< 30 cm) | Glasfläche eigenes Material 'glas' (#b8c2bf, roughness 0.08, opak) für Fake-Glas-Shader |
@@ -79,10 +79,10 @@ Stand 08.12.2026. Privatprojekt, nur Gratis-Quellen (Poly Haven / ambientCG CC0,
 | laub_80 | mittel | 0.96×0.33×0.85 | 1158 | 463 | 1 | 1.6 | 2.9 | – | bestanden | ohne Kollision: Blattkarten |
 | laub_150 | gross | 1.70×0.46×1.46 | 2990 | 1196 | 3 | 1.9 | 3.8 | – | bestanden | ohne Kollision: Blattkarten |
 | kegel_stehend | mittel | 0.32×0.50×0.32 | 1940 | 776 | 4 | 1.6 | 3.2 | – | bestanden | – |
-| kegel_liegend | mittel | 0.52×0.31×0.45 | 1940 | 776 | 4 | 1.5 | 3.2 | – | bestanden | – |
-| jacke | gross | 0.80×0.16×1.79 | 5820 | 2328 | 4 | 1.9 | 4.6 | – | bestanden | – |
-| hose | gross | 1.26×0.05×0.81 | 5820 | 2328 | 1 | 1.7 | 2.3 | – | bestanden | – |
-| schuh | klein | 0.15×0.10×0.26 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | – |
+| kegel_liegend | mittel | 0.45×0.31×0.52 | 1940 | 776 | 4 | 1.6 | 3.3 | – | bestanden | – |
+| jacke | gross | 1.42×0.08×0.78 | 5820 | 2328 | 2 | 1.5 | 2.5 | – | bestanden | – |
+| hose | mittel | 0.57×0.04×1.00 | 1940 | 776 | 1 | 1.3 | 1.8 | – | bestanden | – |
+| schuh | klein | 0.20×0.11×0.22 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | – |
 | muetze | klein | 0.21×0.09×0.20 | 484 | 192 | 1 | – | – | – | raycastonly (aufhebbar) | – |
 | fass_rotweiss | mittel | 0.61×0.88×0.61 | 1940 | 776 | 1 | 1.5 | 1.9 | 0.7 | bestanden | – |
 | fass_rotweiss_liegend | mittel | 1.02×0.61×1.05 | 1940 | 776 | 1 | 1.5 | 1.8 | – | bestanden | – |
@@ -114,7 +114,7 @@ Stand 08.12.2026. Privatprojekt, nur Gratis-Quellen (Poly Haven / ambientCG CC0,
 | schutt_ecke | mittel | 0.74×0.32×0.74 | 1939 | 775 | 7 | 1.8 | 4.8 | – | bestanden | – |
 | schublade_umgedreht | mittel | 0.61×0.16×0.60 | 1940 | 776 | 2 | 2.0 | 2.9 | – | bestanden | – |
 | schublade_papier | mittel | 0.62×0.24×0.62 | 1940 | 776 | 4 | 1.8 | 3.2 | – | bestanden | – |
-| stuhl_teile | mittel | 0.94×0.54×0.84 | 1940 | 776 | 12 | 1.9 | 4.6 | – | bestanden | – |
+| stuhl_teile | mittel | 0.76×0.45×0.55 | 1939 | 775 | 11 | 2.0 | 3.3 | – | bestanden | – |
 | sandsack | mittel | 0.60×0.14×0.35 | 1940 | 776 | 1 | 0.2 | 0.4 | – | bestanden | – |
 | sandsack_geplatzt | mittel | 0.88×0.08×0.44 | 1940 | 776 | 1 | 1.6 | 3.7 | – | bestanden | – |
 | sandsackwall | gross | 1.29×0.32×0.38 | 5820 | 2328 | 12 | 2.0 | 4.2 | 0.9 | bestanden | – |
@@ -132,6 +132,16 @@ Stand 08.12.2026. Privatprojekt, nur Gratis-Quellen (Poly Haven / ambientCG CC0,
 - **sandsackwall_ecke**: Hüllen je Sack (12): **p95 0,2 cm, max 0,4 cm, Abstellfläche 0,4 cm**.
 - **dose_heil** (und eingedrückt/platt): als echte 0,33-l-Getränkedose neu gebaut – Ø 66 mm, eingezogener Hals auf Ø 54 mm, Bördelrand, versenkter Deckel mit Aufreißlasche, Niet und Öffnungsrille, Bodendom; Lack zweifarbig ausgeblichen, Hals/Rand/Boden blankes Alu (metallisch, glänzend).
 - Optisch weiter schwächer (bitte im Spielbild prüfen): **schuh**, **hose**.
+
+## Nacharbeit 2b nach Sichtung der Spielbilder
+Nach Sichtung der Spielbilder (Schritt 7). Kontrolle per Blender-Bild je Teil (`render_probe2/`), keine neuen Godot-Renders.
+- **Kleidung auf Maß (1,80-m-Person):** Stoff wächst in der Simulation nicht mehr (vorher +20 %), Schnitt verkleinert, danach Maßkontrolle im Bauskript. **jacke** liegend 0,78 m Rumpf × 1,42 m Ärmelspannweite (vorher 1,79 m lang), **hose** 1,00 m lang × 0,57 m breit (vorher 1,26 m breit), **schuh** 0,28 m lang, **muetze** Ø 0,21 m (beide waren schon im Maß, unverändert).
+- **stuhl_teile:** Die weißen Flächen kamen von einem weißen Hilfswürfel („Cube“) im Fab-glb, der mitgebacken wurde. Jetzt wird nur der Stuhl selbst übernommen (Material/UV von stuhl_holz_alt unverändert). Ein Bein und die Lehne sind zackig durchgebrochen, die Bruchfläche ist schmal helles, frisches Holz.
+- **wellblech_tafel/_stapel/_angelehnt:** neues Material. Verzinkt gedeckt grau bis dunkelgrau, Albedo im Mittel 0,27–0,27 (sRGB, Ziel ≤ 0,45). Rost braun-orange in Bahnen längs der Wellen, stärker an den Blechenden, Fahnen von den Nagellochreihen 30 cm nach unten, kein Punktmuster. **blech_rost** (Megascans) ist schon dunkel (Albedo-Mittel 0,21) und blieb unverändert.
+- **fass_rotweiss / _liegend:** zwei Bänder in gedecktem Ziegelrot (Ziel #8a2a1e) auf verblichenem Weiß (Ziel #c9c2b3). Rost nur an den Sicken und am Boden, kaum Abplatzer auf den Flächen, die Rostfahnen sind abgeschwächt. Mittelwerte aus dem Bake: Rot #8b3826, Weiß #b9ae9f (mit Schmutz).
+- **Z4 gedeckte Palette:** Das blaue Fass ist **fass_stahl_alt** (Fab-Stahlfass). Es ist jetzt verblasst und entsättigt, mit Schmutz im unteren Viertel. **kegel_stehend/_liegend**: Orange verblichen, Streifen grauer, Schmutz unten stärker. **muellsack**, **muellsack_prall**, **muellsack_eingesunken**: Roughness mindestens 0,50 (vorher 0,21–0,42).
+- **kistenpalette, gewehrkiste, gewehrkiste_offen:** Jedes Brett zeigt genau eine Planke der Holztextur, mit Maserung längs und zufälligem Versatz je Brett. Damit gibt es kein Raster und keine sichtbare Wiederholung mehr. Bei den Griffleisten der Gewehrkiste fehlte das Material (weiß), das ist behoben.
+- **Werkzeug:** `umwandeln.py` hat einen neuen Job-Schalter `verwittern` (entsättigen, abdunkeln, verblassen, Schmutz unten, Roughness-Untergrenze vor dem Bake).
 
 ## Bilder
 - Vergleichsbögen `probe2_p1_vergleich_*.jpg` und `probe2_eigen_vergleich_*.jpg`: Hochpoly | LOD0 | LOD1 | Kollision (grün, bzw. Raycast-Form) aus 1,5 m | Hochpoly/LOD0/LOD1 aus 8 m, roter 1,80-m-Balken bei mittel/groß.
