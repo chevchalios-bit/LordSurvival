@@ -60,7 +60,7 @@ try {
 $ordner = Get-ChildItem (Join-Path $wurzel 'tests\results\nachtlauf') -Directory | Where-Object { $vorher -notcontains $_.FullName } | Sort-Object Name -Descending | Select-Object -First 1
 $bericht = if ($ordner) { Join-Path $ordner.FullName 'NACHTLAUF.md' } else { $null }
 $sauber = $bericht -and (Test-Path $bericht) -and (Select-String -Path $bericht -Pattern 'Stand: ENDE' -Quiet)
-$ergebnis = if ($code -eq 0 -and $sauber) { 'OK' } elseif ($code -eq 2 -and $sauber) { 'FEHLERBERICHTE' } else { 'ABSTURZ' }
+$ergebnis = if ($code -eq 0 -and $sauber) { 'OK' } elseif ($code -eq 2 -and $sauber) { 'FEHLERBERICHTE' } elseif ($code -eq 0) { 'VORZEITIG BEENDET' } else { 'ABSTURZ' }   # Code 0 ohne „Stand: ENDE“ = Spiel geschlossen, kein Absturz
 if ($ergebnis -eq 'ABSTURZ') {
     $neueste = Get-ChildItem (Join-Path $wurzel 'fehlerberichte') -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending | Select-Object -First 5 | ForEach-Object { '- ' + $_.Name }
     $zusatz = "`n## ABSTURZ`n`nDas Spiel endete mit Code $code, bevor der Lauf fertig war. Neueste Fehlerberichte:`n" + ($neueste -join "`n") + "`n"
