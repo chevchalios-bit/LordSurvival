@@ -33,6 +33,7 @@ public static class WaffenTest
         Try("Waffen: Makarov in der Hand (Abzugsfinger, Schlitten, Nachladen)", MakarovRigTest);
         Try("Waffen: Nahkampf Leistung je Bild und Axt im Bild", NahkampfLeistungTest);
         Try("Waffen: Makarov-Schuss zieht Lebenspunkte ab und tötet nach N Treffern", SchussToetetTest);
+        Try("Waffen: Wegstecken (Hände belegt) lässt keine Verweise auf das freigegebene Modell", WegsteckenTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;
     }
@@ -419,5 +420,42 @@ public static class WaffenTest
             return (ok, $"Makarov {dmg:0.#} Schaden auf 5 m, {hp0:0} Lebenspunkte: Verlauf {verlauf}→ tot nach {schuesse} Schüssen (Soll {n}) {tot}, Magazin {magazin}/8; Rohr über SwingHit {hpM:0}→{hpM1:0}, tot nach {nah} Schlägen {nahOk}. Trefferzonen-Faktoren (Kopf) gibt es noch nicht, Kopf = Körper");
         }
         finally { host.RemoveChild(pl); pl.Free(); }
+    }
+
+    private sealed class BusyMotion : IWeaponMotion
+    {
+        public bool Busy;
+        public Vector3 Velocity => Vector3.Zero; public bool OnFloor => true; public bool Sprinting => false; public bool Crouching => false; public bool HandsBusy => Busy;
+    }
+
+    /// <summary>Fehlerwache 8.12. (ObjectDisposedException in ApplyPose): Waffe in der Hand, Hände belegt → Modell wird freigegeben;
+    /// danach darf kein Griffmarker mehr im freigegebenen Modell hängen, und das Rig läuft über echte Bilder weiter (Freigabe wirksam).</summary>
+    private static (bool, string) WegsteckenTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "WegsteckKamera" }; host.AddChild(cam);
+        var mot = new BusyMotion();
+        string id = "makarov_pm";
+        var rig = new WeaponRig { ItemProvider = () => id, Motion = mot };
+        cam.AddChild(rig);
+        try
+        {
+            static bool InFreed(Node n) { for (var p = n; p != null; p = p.GetParent()) if (p.IsQueuedForDeletion()) return true; return false; }
+            var sb = new System.Text.StringBuilder(); bool ok = true;
+            foreach (var w in new[] { "makarov_pm", "axt", "rohr" })
+            {
+                id = w; mot.Busy = false; for (int i = 0; i < 40; i++) rig._Process(1f / 60f);
+                var alt = rig.GripR;
+                mot.Busy = true; for (int i = 0; i < 40; i++) rig._Process(1f / 60f);
+                bool sauber = rig.GripR != alt && !InFreed(rig.GripR) && (rig.GripL == null || !InFreed(rig.GripL));
+                mot.Busy = false; for (int i = 0; i < 40; i++) rig._Process(1f / 60f);
+                ok &= sauber; sb.Append($"{w}: Marker nach Wegstecken {(sauber ? "zurückgesetzt" : "HÄNGT AM FREIGEGEBENEN MODELL")}; ");
+            }
+            return (ok, sb.ToString());
+        }
+        catch (Exception e) { return (false, "Ausnahme: " + e.Message); }
+        finally { cam.Free(); }
     }
 }
