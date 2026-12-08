@@ -64,3 +64,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 21:59 Berlin: tischlampe GESPERRT (Maßstab P1: 0,20 m, Soll 0,35–0,60 m) → ersetzen, nicht strecken, bis dahin nicht im Musterhaus.
 - 8.12. 22:00 Berlin: **ENDFREIGABE Ober-QS schrank_gross** (Bau/Welt R58e Deckel 0,00 cm, Bild/Maßstab frei, Fab-Standard). Musterhaus 3c: 5 von 6 endfrei (tischlampe gesperrt). Discord 365–366.
 - 8.12. 22:00 Berlin: Discord Schrank/Hängeleuchte 365–366 gesendet. Nächste Nr. 367.
+- 8.12. 22:10 Berlin: tischlampe_buero (Ersatz) Maßstab FREI (0,49×0,57×0,18). Stil Ober-QS: als Schreibtisch-/Wohnzimmerlampe ok, im Schlafzimmer auf Nachttisch P2 (Nachtrag P authentisch). Wartet Bild-QS + Bau/Welt.
