@@ -39,3 +39,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 11:20 Berlin: main 43edbda0 geprüft: 751d86c2 = merge-tree(1191ec4f, 56730413) OK, 43edbda0 = merge-tree(751d86c2, 12a5a48d) OK, keine fremden Commits.
 - 8.12. 11:22 Berlin: ENDFREIGABE PR #39 Kopf 5b69b57d. Baum c88471c0 = merge-tree(21e94206, main 43edbda0), also ohne eigenes Konfliktdelta. RucklerGrenzen, ZombieCpuBenchmark und MessstreckeWege grün (Leistungsprüfer).
 - 8.12. 11:25 Berlin: PR #8 bee9eb48 Axt Treffen: Ober-QS-P1 erledigt (Blatt am Fadenkreuz, keine Schnittkante Ich-Sicht). P2: linke Hand angeschnitten, Handgelenk 45°, Axt-Ruhe (Ruheclip Regie), Faust-Ruhe, linke Hand Durchziehen leicht offen. Wartet Bild-QS + Code-QS, dann Bündel mit #36/35cb6836.
+- 8.12. 11:26 Berlin: Bild-QS 09:22: #8 Nahkampf (Faust/Rohr/Machete 0b9b8edd, Axt bee9eb48) FREI Grundgerüst; P2 Rohr/Machete Schlagrichtung, Axt-Seitenansicht Hände-Klumpen. #8 wartet nur Code-QS.
