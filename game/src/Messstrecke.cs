@@ -100,6 +100,9 @@ public partial class Main
     {
         if (!_playing || _player == null) return;
         float y = _w.Height(p.X, p.Y);
+        // über Seen/Flüsse an der Oberfläche statt am Grund (Spiel-Thread 8.12.: L9 lief durch den großen See bei x 80 / z 20)
+        float wl = _w.WaterLevelAt(p.X, p.Y);
+        if (!float.IsNaN(wl) && wl > y) y = wl;
         _player.GlobalPosition = new Vector3(p.X, y + 0.05f, p.Y);
         _player.ResetMotion();
         // Blutmond: die Jäger folgen von hinten → rückwärts gehen und zur Horde schauen (Messbilder sollen die Horde zeigen)
