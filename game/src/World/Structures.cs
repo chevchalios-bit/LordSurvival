@@ -7,7 +7,7 @@ using LordSurvival.Core;
 
 namespace LordSurvival.World;
 
-public enum Mat : byte { Plaster, Brick, Wood, Roof, Concrete, Facade, Steel, Carpet }
+public enum Mat : byte { Plaster, Brick, Wood, Roof, Concrete, Facade, Steel, Carpet, Glass }
 
 public enum PieceKind : byte { Box, Gable, Rubble, Shaped }
 
@@ -51,15 +51,17 @@ public sealed class Piece
 public sealed class Structure
 {
     public static Material[] Mats;
-    public static StandardMaterial3D Steel, Carpet;
+    public static StandardMaterial3D Steel, Carpet, GlassPane;
 
     public static void InitMaterials()
     {
         Steel = new StandardMaterial3D { AlbedoColor = new Color(0.27f, 0.29f, 0.30f), Metallic = 0.6f, Roughness = 0.55f };
         Carpet = new StandardMaterial3D { AlbedoColor = new Color(0.36f, 0.14f, 0.11f), Roughness = 1f };
+        // Glasblock (M2-27h): durchsichtige Scheibe, leicht grünlich, glatt
+        GlassPane = new StandardMaterial3D { AlbedoColor = new Color(0.62f, 0.72f, 0.70f, 0.28f), Transparency = BaseMaterial3D.TransparencyEnum.Alpha, Roughness = 0.04f, Metallic = 0.1f, CullMode = BaseMaterial3D.CullModeEnum.Disabled };
         // Gebäude nutzen dieselben Fotoscan-Materialien wie die Baublöcke (Lord: Gebäude aus denselben Blöcken, Optik aus einem Guss;
         // QS/Lord 6.12.: Rechenmuster der Fassade zu künstlich). Dach und Hochhausfassade bleiben vorerst beim Gebäudeshader.
-        Mats = new Material[] { Art.BlockMaterial(BMat.Putz), Art.BlockMaterial(BMat.Ziegel), Art.BlockMaterial(BMat.Holz), Art.Roof, Art.BlockMaterial(BMat.Beton), Art.Facade, Steel, Carpet };
+        Mats = new Material[] { Art.BlockMaterial(BMat.Putz), Art.BlockMaterial(BMat.Ziegel), Art.BlockMaterial(BMat.Holz), Art.Roof, Art.BlockMaterial(BMat.Beton), Art.Facade, Steel, Carpet, GlassPane };
     }
 
     /// <summary>Netz-Schlüssel: grobes Material (0..) oder Baukasten-Baustoff (100 + BMat).</summary>
@@ -68,7 +70,7 @@ public sealed class Structure
 
     public static float HpFor(Mat m) => m switch
     {
-        Mat.Wood => 150, Mat.Roof => 200, Mat.Plaster => 260, Mat.Brick => 340, Mat.Concrete => 600, Mat.Steel => 2500, Mat.Carpet => 20, _ => 1000,
+        Mat.Wood => 150, Mat.Roof => 200, Mat.Plaster => 260, Mat.Brick => 340, Mat.Concrete => 600, Mat.Steel => 2500, Mat.Carpet => 20, Mat.Glass => 40, _ => 1000,
     };
 
     public int Id;
