@@ -63,6 +63,12 @@ public static partial class PoiBlocks
         public readonly List<(Vector3 c, Vector3 s, string name, Mat m)> Props = new();   // Koffer, Zapfsäulen … aus Teilen
         public readonly List<int> KeepFurniture = new(), KeepCrates = new();
         public bool Door = true;
+        /// <summary>Angemeldete Art regelt Zustand und Einrichtung selbst (mehrgeschossig): nach design() entfallen Generator-Möbel/-Kisten
+        /// (b.Furniture, b.Crates) und ApplyState; TrimPlinth und Settle laufen weiter.</summary>
+        public bool OwnState;
+        /// <summary>Weitere Türblätter 1 × 2 Zellen (Innentüren, Hintertüren, Doppeltür = zwei Einträge): Mitte der Türzelle, Normale der Wand,
+        /// Fußbodenhöhe, offen (fluchtartig verlassen). Build legt sie wie die Haustür an (Angel links, Tag = HouseId).</summary>
+        public readonly List<(Vector2 pos, Vector2 outDir, float y, bool open)> Leaves = new();
         public Rect2 ShaftCells, HoleRect;    // Zellen ohne Fundament über einem Bunkerschacht und die Öffnung darin
         public bool HasShaft;
         public float ShaftSlabBottom;
@@ -179,10 +185,13 @@ public static partial class PoiBlocks
         // über dem Keller oder Schacht tragen die feste Kellerdecke bzw. Platte (unzerstörbar, wie bisher)
         if (p.HasShaft)
             foreach (var k in p.Cells.Keys.Where(k => k.y == p.Yg && p.ShaftCells.HasPoint(new Vector2(k.x + 0.5f, k.z + 0.5f))).ToList()) p.Ground.Add(k);
-        p.KeepFurniture.AddRange(Enumerable.Range(0, b.Furniture.Count));
-        p.KeepCrates.AddRange(Enumerable.Range(0, b.Crates.Count));
-        if (!own) DiningSet(b, p, new Rng(Rng.Mix((ulong)b.HouseId + 7, 0x7AB1E)));
-        ApplyState(b, p, r);
+        if (!p.OwnState)
+        {
+            p.KeepFurniture.AddRange(Enumerable.Range(0, b.Furniture.Count));
+            p.KeepCrates.AddRange(Enumerable.Range(0, b.Crates.Count));
+            if (!own) DiningSet(b, p, new Rng(Rng.Mix((ulong)b.HouseId + 7, 0x7AB1E)));
+            ApplyState(b, p, r);
+        }
         Settle(p);
         return p;
     }
@@ -1022,6 +1031,17 @@ public static partial class PoiBlocks
             leaf.OpenYaw = side is 0 or 3 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;
             // fluchtartig verlassen: Haustür steht offen (Ausgangszustand, siehe Interactable.Initial)
             if (p.State == PoiState.Intakt) { leaf.Initial = 1; iw.SetState(leaf, 1); }
+        }
+        // weitere Türblätter der angemeldeten Arten (Plan.Leaves)
+        foreach (var (lpos, lout, ly, lopen) in p.Leaves)
+        {
+            bool alongX = MathF.Abs(lout.Y) > 0.5f;
+            var axis = alongX ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1);
+            var hinge = new Vector3(lpos.X, ly + (2.0f - 0.05f) / 2, lpos.Y) - axis * (1.0f / 2 - 0.03f);
+            var leaf = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((1.0f - 0.06f) / 2, 0, 0), new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood);
+            leaf.Tag = b.HouseId;
+            leaf.OpenYaw = lout.X + lout.Y < 0 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;   // wie die Haustür: öffnet nach innen
+            if (lopen) { leaf.Initial = 1; iw.SetState(leaf, 1); }
         }
         // Behälter und Möbel (vom Generator geplant), je nach Zustand ausgedünnt
         foreach (int i in p.KeepCrates) { var (pos, table) = b.Crates[i]; BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(pos.X, floor + 0.4f, pos.Y), table); }
