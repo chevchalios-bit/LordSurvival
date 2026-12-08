@@ -106,8 +106,7 @@ public partial class WaffenVorschau : Node3D
                     At(n + 1.65f, () =>
                     {
                         var t = _rig.GripR.GlobalPosition; var b = _cam.GlobalBasis;
-                        var od = OS.GetEnvironment("LS_OBS") is { Length: > 0 } lo ? new Vector3(float.Parse(lo.Split(',')[0], System.Globalization.CultureInfo.InvariantCulture), float.Parse(lo.Split(',')[1], System.Globalization.CultureInfo.InvariantCulture), float.Parse(lo.Split(',')[2], System.Globalization.CultureInfo.InvariantCulture)) : new Vector3(0.6f, 0.15f, -0.5f);
-                        _obs.GlobalTransform = Transform3D.Identity.Translated(t + b * od.Normalized() * 0.35f).LookingAt(t, b * Vector3.Up);
+                        _obs.GlobalTransform = Transform3D.Identity.Translated(t + b * new Vector3(0.6f, 0.15f, -0.5f).Normalized() * 0.35f).LookingAt(t, b * Vector3.Up);
                         _obs.Current = true;
                     });
                     At(n + 1.75f, () => { Shot($"fest_{w}_{p:0.00}_seite"); _cam.Current = true; });

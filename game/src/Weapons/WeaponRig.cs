@@ -712,7 +712,6 @@ public partial class WeaponRig : Node3D
     private Transform3D _armsRest;
     // Prüfhilfen der Vorschau (LS_VM "x,y,z", LS_VM_NICK Grad): einmal gelesen, nicht pro Bild
     private static float[] EnvFloats(string name) => OS.GetEnvironment(name) is { Length: > 0 } v ? v.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray() : null;
-    private static readonly float? ClipDrehTest = OS.GetEnvironment("LS_CLIP_DREH") is { Length: > 0 } cd ? float.Parse(cd, System.Globalization.CultureInfo.InvariantCulture) : null;
     private static readonly float[] HaltDbgTest = EnvFloats("LS_HALT_DBG"), HuefteTest = EnvFloats("LS_HUEFTE");
     private static readonly Vector3? VmTest = OS.GetEnvironment("LS_VM") is { Length: > 0 } lv ? ParseVec(lv) : null;
     private static readonly float? VmNickTest = OS.GetEnvironment("LS_VM_NICK") is { Length: > 0 } ln ? float.Parse(ln, System.Globalization.CultureInfo.InvariantCulture) : null;
@@ -758,9 +757,6 @@ public partial class WeaponRig : Node3D
             rest[i] = _sk.GetBonePoseRotation(b);
             _sk.SetBonePoseRotation(b, c.Anim.RotationTrackInterpolate(tr, t));
         }
-        // Bild-QS 8.12. (P1): Im Schwungclip öffnen sich die Finger um den Treffmoment, der Stiel liegt dann auf der
-        // offenen Hand. Finger deshalb aus der geschlossenen Griffpose (griffe.json, auf die auch GripInHand abgestimmt ist).
-        if (!FingerAusClip) { HoldFingers(_ik.R); if (Def.Haende >= 2) HoldFingers(_ik.L); }
         _sk.ForceUpdateAllBoneTransforms();
         // Bahn zur Zeit t (lineare Mischung der Bilder)
         float fi = Math.Clamp(t * c.Fps, 0f, c.Bahn.Length - 1); int i0 = (int)fi, i1 = Math.Min(i0 + 1, c.Bahn.Length - 1); float fr = fi - i0;
@@ -807,18 +803,6 @@ public partial class WeaponRig : Node3D
         }
         else _arms.Transform = armsClip;
         _sk.ForceUpdateAllBoneTransforms();
-        // Bild-QS 8.12. (P1): Hand um die Unterarmachse drehen (Pronation), damit in der Ich-Sicht Handrücken und
-        // umschließende Finger zu sehen sind statt der offenen Handfläche. Die Waffe folgt der Hand.
-        float dreh = (ClipDrehTest ?? Def.ClipUnterarm) * w;
-        if (dreh != 0f)
-        {
-            int hb = _ik.R.Hand, lb = _ik.R.Low;
-            var hG = _sk.GetBoneGlobalPose(hb); var lG = _sk.GetBoneGlobalPose(lb);
-            var ax = (hG.Origin - lG.Origin).Normalized();
-            var newB = new Basis(ax, Mathf.DegToRad(dreh)) * hG.Basis;
-            _sk.SetBonePoseRotation(hb, (lG.Basis.Inverse() * newB).GetRotationQuaternion());
-            _sk.ForceUpdateAllBoneTransforms();
-        }
         // Waffe folgt der rechten Hand
         var handNow = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
         var markerLLocal = _gripL != null ? _weapon.GlobalTransform.AffineInverse() * _gripL.GlobalTransform : Transform3D.Identity;
@@ -846,14 +830,6 @@ public partial class WeaponRig : Node3D
         ClipRestWristL = -1f;
         if (c.WristL[i0] is Vector3 l0 && c.WristL[i1] is Vector3 l1)
             ClipRestWristL = ((rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.L.Hand)).Origin - nickB * (l0.Lerp(l1, fr) + vm)).Length();
-    }
-
-    /// <summary>Prüfhilfe LS_FINGER_CLIP=1: Finger wie vorher aus dem Schwungclip.</summary>
-    private static readonly bool FingerAusClip = OS.GetEnvironment("LS_FINGER_CLIP") == "1";
-    private void HoldFingers(ArmRig.Side d)
-    {
-        if (Def.Griff == null || Def.Griff.StartsWith("faust") || !d.Poses.TryGetValue(Def.Griff, out var gp) || gp == null) return;
-        for (int i = 0; i < gp.Bones.Length; i++) _sk.SetBonePoseRotation(gp.Bones[i], gp.Local[i]);
     }
 
     /// <summary>Griffrahmen der rechten Hand relativ zum Handknochen (Pose der Waffe, sonst Ruhelage).</summary>
