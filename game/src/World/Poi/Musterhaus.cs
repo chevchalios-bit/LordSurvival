@@ -211,7 +211,7 @@ internal static class Musterhaus
         // Obergeschoss Schlafzimmer (hinten): Bett am Giebel, Nachttische, Schrank, Teppich, Bilder, Kleidung am Boden
         Furn(p, "Bett", R(2.8f, 0.65f, 4.2f, 2.65f), 0.5f, N, fu);
         Furn(p, "Kommode", R(2.25f, 0.65f, 2.7f, 1.05f), 0.55f, N, fu, "Nachttisch");
-        M("tischlampe", 2.47f, fu + 0.55f, 0.85f, S);
+        // Tischlampe: Modell 0,20 m wirkt wie Spielzeug (Verteiler 8.12.), größere folgt
         Furn(p, "Kommode", R(4.3f, 0.65f, 4.75f, 1.05f), 0.55f, N, fu, "Nachttisch");
         Lit(2.45f, fu + 0.55f, 0.85f, new Vector3(0.3f, 0.3f, 0.3f), "Laterne", Mat.Steel);
         if (!M("schrank_gross", 8.05f, fu, 2.8f, Wd)) Furn(p, "Schrank", R(7.7f, 2.0f, 8.35f, 3.6f), 2.0f, E, fu);
