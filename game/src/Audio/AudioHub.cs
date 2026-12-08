@@ -14,9 +14,9 @@ public partial class AudioHub : Node
     public readonly SoundBank Bank = new();
     public WeatherAudio Weather { get; private set; }
     public AtmoAudio Atmo { get; private set; }
-    AudioStreamPlayer3D[] _steps, _world, _zomb, _weap, _shot;
+    AudioStreamPlayer3D[] _steps, _world, _zomb, _weap, _shot, _hand;
     AudioStreamPlayer[] _ui;
-    int _stepNext, _worldNext, _uiNext, _zombNext, _weapNext, _shotNext;
+    int _stepNext, _worldNext, _uiNext, _zombNext, _weapNext, _shotNext, _handNext;
 
     /// <summary>Klangordner, die beim Start geladen werden (res://assets/sounds/…).</summary>
     public static readonly string[] Folders = { "wetter", "schritte", "oberflaeche", "atmo", "welt", "zombies", "waffen" };
@@ -35,7 +35,8 @@ public partial class AudioHub : Node
         _world = Pool3D(16, AudioBuses.Welt, 40f);
         _zomb = Pool3D(12, AudioBuses.Zombies, 50f);   // Stimmenbegrenzung Zombies 12 (KLANGREGELN 5)
         _weap = Pool3D(8, AudioBuses.Waffen, 30f);     // Nahkampf
-        _shot = Pool3D(6, AudioBuses.Waffen, 400f);    // Schüsse eigener Pool: ein Treffer schneidet nie einen Schuss ab (Ober-QS P2)
+        _shot = Pool3D(6, AudioBuses.Waffen, 400f);
+        _hand = Pool3D(4, AudioBuses.Spieler, 12f);    // Waffenhandhabung (Nachladen, Zielen, Bewegung)    // Schüsse eigener Pool: ein Treffer schneidet nie einen Schuss ab (Ober-QS P2)
         _ui = new AudioStreamPlayer[6];
         for (int i = 0; i < _ui.Length; i++) { _ui[i] = new AudioStreamPlayer { Bus = AudioBuses.UI }; AddChild(_ui[i]); }
     }
@@ -150,12 +151,40 @@ public partial class AudioHub : Node
     public void Door(Vector3 pos, bool metal, bool open) => Play3D(DoorKey(metal, open), pos, 0f, 40f);
 
     /// <summary>Schuss an der Mündung, hörbar bis 400 m. waffe = Schlüsselteil (makarov …): Dateien schuss_&lt;waffe&gt;_NN.ogg in waffen/.</summary>
-    public void Shot(Vector3 pos, string waffe = "makarov") => PlayOn(_shot, ref _shotNext, ShotKey(waffe), pos, 400f, 12f);
+    public void Shot(Vector3 pos, string waffe = "makarov")
+    {
+        // ab 80 m der Fernklang (Knall ohne Mechanik, Raum), sonst nah; Spiel dämpft zusätzlich nach Entfernung
+        string key = ListenerPos().DistanceSquaredTo(pos) > FernAb * FernAb && Bank.Has(ShotFarKey(waffe)) ? ShotFarKey(waffe) : ShotKey(waffe);
+        PlayOn(_shot, ref _shotNext, key, pos, 400f, 12f);
+    }
+    public const float FernAb = 80f;
+
+    /// <summary>Waffenhandhabung aus Lords Mods (Lord 8.12.): ereignis = WaffenKlang.*; gibt es keinen Klang der Waffe, gilt der allgemeine waffe_&lt;ereignis&gt;.</summary>
+    public void Handling(Vector3 pos, string waffe, string ereignis)
+    {
+        var key = HandlingKey(waffe, ereignis);
+        if (!Bank.Has(key)) key = HandlingKey("waffe", ereignis);
+        PlayOn(_hand, ref _handNext, key, pos, 12f, 2f);
+    }
 
     // Schlüssel vorab angelegt: je Ereignis keine neue Zeichenkette (Ober-QS P-Ganz, 0 B je Aufruf, Test „Klang: Ereignisse ohne Belegung“)
     static readonly string[] ZombieKeys = { "zombie_roecheln", "zombie_knurren", "zombie_angriff", "zombie_tod" };
     static readonly string[] DoorKeys = { "tuer_holz_zu", "tuer_holz_auf", "tuer_metall_zu", "tuer_metall_auf" };
     static readonly System.Collections.Generic.Dictionary<string, string> ShotKeys = new() { ["makarov"] = "schuss_makarov" };
+    static readonly System.Collections.Generic.Dictionary<string, string> ShotFarKeys = new() { ["makarov"] = "schuss_makarov_fern" };
+    static readonly System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, string>> HandKeys = new();
+    public static string ShotFarKey(string waffe)
+    {
+        if (!ShotFarKeys.TryGetValue(waffe, out var k)) ShotFarKeys[waffe] = k = "schuss_" + waffe + "_fern";
+        return k;
+    }
+    /// <summary>Einmal je Waffe und Ereignis angelegt, danach 0 B.</summary>
+    public static string HandlingKey(string waffe, string ereignis)
+    {
+        if (!HandKeys.TryGetValue(waffe, out var d)) HandKeys[waffe] = d = new();
+        if (!d.TryGetValue(ereignis, out var k)) d[ereignis] = k = waffe + "_" + ereignis;
+        return k;
+    }
     public static string ZombieKey(ZombieLaut l) => ZombieKeys[(int)l & 3];
     public static string DoorKey(bool metal, bool open) => DoorKeys[(metal ? 2 : 0) + (open ? 1 : 0)];
     /// <summary>Neue Waffen einmalig beim ersten Schuss eintragen (danach 0 B).</summary>
@@ -217,3 +246,11 @@ public partial class AudioHub : Node
 
 /// <summary>Zombiestimmen fürs Grundgerüst (AudioHub.Zombie).</summary>
 public enum ZombieLaut { Roecheln = 0, Knurren = 1, Angriff = 2, Tod = 3 }
+
+/// <summary>Ereignisse der Waffenhandhabung (Dateien &lt;waffe&gt;_&lt;ereignis&gt;_NN.ogg bzw. waffe_&lt;ereignis&gt;_NN.ogg in waffen/).</summary>
+public static class WaffenKlang
+{
+    public const string Leer = "leer", MagazinRaus = "magazin_raus", MagazinRein = "magazin_rein", MagazinAnschlag = "magazin_anschlag",
+        VerschlussZurueck = "verschluss_zurueck", VerschlussVor = "verschluss_vor", ZielenRein = "zielen_rein", ZielenRaus = "zielen_raus",
+        Ziehen = "ziehen", Wegstecken = "wegstecken", BewegungLeicht = "bewegung_leicht", BewegungSchwer = "bewegung_schwer", Drehen = "drehen";
+}

@@ -50,7 +50,7 @@ public static class AudioTest
     {
         var keys = new List<(string ordner, string key)>();
         foreach (ZombieLaut l in Enum.GetValues(typeof(ZombieLaut))) keys.Add(("zombies", AudioHub.ZombieKey(l)));
-        keys.Add(("waffen", "nahkampf_treffer"));
+        keys.Add(("waffen", "nahkampf_treffer")); keys.Add(("waffen", "schuss_makarov"));
         foreach (bool m in new[] { false, true }) foreach (bool o in new[] { false, true }) keys.Add(("welt", AudioHub.DoorKey(m, o)));
         var fehlt = new List<string>();
         foreach (var (ordner, key) in keys)
@@ -58,17 +58,23 @@ public static class AudioTest
             int n = 0; while (ResourceLoader.Exists($"{SoundBank.Root}{ordner}/{key}_{n + 1:00}.ogg")) n++;
             if (n < 8) fehlt.Add($"{key} {n}");
         }
+        // Handhabung Makarov (aus Lords Mods, je Ereignis mindestens 1 Datei, allgemein waffe_*)
+        foreach (var e in new[] { WaffenKlang.Leer, WaffenKlang.MagazinRaus, WaffenKlang.MagazinRein, WaffenKlang.VerschlussZurueck, WaffenKlang.VerschlussVor, WaffenKlang.ZielenRein, WaffenKlang.ZielenRaus })
+            if (!ResourceLoader.Exists($"{SoundBank.Root}waffen/makarov_{e}_01.ogg")) fehlt.Add("makarov_" + e);
+        foreach (var e in new[] { WaffenKlang.Ziehen, WaffenKlang.Wegstecken, WaffenKlang.BewegungLeicht, WaffenKlang.BewegungSchwer })
+            if (!ResourceLoader.Exists($"{SoundBank.Root}waffen/waffe_{e}_01.ogg")) fehlt.Add("waffe_" + e);
+        if (!ResourceLoader.Exists($"{SoundBank.Root}waffen/schuss_makarov_fern_01.ogg")) fehlt.Add("schuss_makarov_fern");
         bool names = AudioHub.DoorKey(true, false) == "tuer_metall_zu" && AudioHub.ShotKey("makarov") == "schuss_makarov" && AudioHub.ZombieKey(ZombieLaut.Tod) == "zombie_tod";
         return (fehlt.Count == 0 && names, fehlt.Count == 0 ? $"{keys.Count} Schlüssel je ≥8 Dateien" : "zu wenig: " + string.Join(", ", fehlt));
     }
 
     static (bool, string) KeysAlloc()
     {
-        AudioHub.ShotKey("makarov"); var bank = new SoundBank(); bank.Pick("zombie_tod");   // Aufwärmen
+        AudioHub.ShotKey("makarov"); AudioHub.ShotFarKey("makarov"); AudioHub.HandlingKey("makarov", WaffenKlang.MagazinRein); var bank = new SoundBank(); bank.Pick("zombie_tod");   // Aufwärmen
         long a0 = GC.GetAllocatedBytesForCurrentThread(); int n = 0;
         for (int i = 0; i < 10000; i++)
         {
-            n += AudioHub.ZombieKey((ZombieLaut)(i & 3)).Length + AudioHub.DoorKey((i & 1) == 0, (i & 2) == 0).Length + AudioHub.ShotKey("makarov").Length;
+            n += AudioHub.ZombieKey((ZombieLaut)(i & 3)).Length + AudioHub.DoorKey((i & 1) == 0, (i & 2) == 0).Length + AudioHub.ShotKey("makarov").Length + AudioHub.ShotFarKey("makarov").Length + AudioHub.HandlingKey("makarov", WaffenKlang.MagazinRein).Length;
             if (bank.Pick(AudioHub.ZombieKey(ZombieLaut.Tod)) != null) n++;
         }
         long b = GC.GetAllocatedBytesForCurrentThread() - a0;
