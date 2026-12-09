@@ -341,10 +341,10 @@ public partial class WeaponRig : Node3D
         // Ziehen und Wegstecken
         if (_wantId != _curId)
         {
-            _equip = MathF.Max(0f, _equip - dt / 0.18f);
+            _equip = MathF.Max(0f, _equip - dt / (EquipClip(false)?.Dauer ?? 0.18f));
             if (_equip <= 0f) { if (_wantId == "\u0001") { _curId = _wantId; Def = WeaponDefs.Get("faust"); ClearModel(); } else SetWeapon(_wantId); _swingT = -1; }
         }
-        else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / 0.28f);
+        else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / (EquipClip(true)?.Dauer ?? 0.28f));
         Visible = _curId != "\u0001" || _equip > 0f;
 
         if (_swingT >= 0) { _swingT += dt; if (_swingT >= Def.Dauer) _swingT = -1; }
@@ -446,7 +446,7 @@ public partial class WeaponRig : Node3D
             (sp, sr) = Sample(keys, SwingPhase);
             if (Def.Klasse == "faust" && _punchSide == 1) { sp.X = -sp.X; }
         }
-        float e = 1f - _equip; e *= e;
+        float e = EquipClipAktiv ? 0f : 1f - _equip; e *= e;
         var offP = _swayPos.X + _movePos.X + _land.X + sp + new Vector3(0.03f, -0.32f, 0.05f) * e;
         var offR = _swayRot.X + _moveRot.X + new Vector3(Mathf.DegToRad(sr.X), Mathf.DegToRad(sr.Y), Mathf.DegToRad(sr.Z)) + new Vector3(Mathf.DegToRad(-55f), Mathf.DegToRad(10f), 0) * e;
         var hold = Basis.FromEuler(new Vector3(Mathf.DegToRad(rotDeg.X), Mathf.DegToRad(rotDeg.Y), Mathf.DegToRad(rotDeg.Z)));
@@ -539,6 +539,16 @@ public partial class WeaponRig : Node3D
     // je Rig: die Spuren speichern Knochenindizes dieses Skeletts
     private readonly Dictionary<string, SwingClip> _clipCache = new();
     private float _ruheT;
+    /// <summary>Ziehen- (true) bzw. Wegsteckclip (false) der aktuellen Waffe, null ohne Clip.</summary>
+    private SwingClip EquipClip(bool ziehen)
+    {
+        var n = ziehen ? Def.ZiehenClip : Def.WegsteckenClip;
+        return n != null && _sk != null ? GetClip(n) : null;
+    }
+    /// <summary>Läuft gerade ein Ziehen-/Wegsteckclip? Dann entfällt die gerechnete Absenkung der Arme.</summary>
+    private bool EquipClipAktiv => _equip < 1f && _curId != "\u0001" && DebugPhase == null && EquipClip(_wantId == _curId) != null;
+    internal float EquipFortschritt => _equip;
+    internal string AktuelleWaffe => _curId;
     private SwingClip CurClip => Def.SchwungClip != null && _sk != null ? GetClip(Def.SchwungClip) : null;
     /// <summary>Prüfwerte des letzten Clipbilds: Abstand Handgelenk und Winkel der Stielachse zur gelieferten Bahn.</summary>
     public float ClipRestWrist, ClipRestAchse, ClipGewicht, ClipRestWristL = -1f, ClipSchub, ClipLinksQuer, ClipDClip;
@@ -762,10 +772,17 @@ public partial class WeaponRig : Node3D
         _arms.Transform = _armsRest;
         var c = CurClip; float ph = SwingPhase;
         ClipGewicht = 0f;
-        bool ruheClip = Def.RuheClip || RuheClipTest;
+        bool ruheClip = Def.RuheClip || RuheClipTest || EquipClipAktiv;
         if (c == null || _model == null || (ph < 0f && !ruheClip)) return;
         float t;
-        if (ph < 0f && Def.RuheClipName != null && _sk != null && GetClip(Def.RuheClipName) is SwingClip rc)
+        bool equipClip = EquipClipAktiv;
+        if (equipClip)
+        {
+            // 9.12.: Ziehen/Wegstecken als Regie-Clip (7DtD), Fortschritt = _equip, Gewicht 1
+            bool ziehen = _wantId == _curId; c = EquipClip(ziehen);
+            t = (ziehen ? _equip : 1f - _equip) * c.Dauer; ph = 0f; ruheClip = true;
+        }
+        else if (ph < 0f && Def.RuheClipName != null && _sk != null && GetClip(Def.RuheClipName) is SwingClip rc)
         {
             // 9.12.: eigener Ruheclip in Schleife (Regie 7DtD), Gewicht 1
             c = rc; t = _ruheT % rc.Dauer; ph = 0f;

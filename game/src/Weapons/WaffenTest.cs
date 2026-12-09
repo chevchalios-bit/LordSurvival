@@ -35,6 +35,7 @@ public static class WaffenTest
         if (System.Environment.GetEnvironmentVariable("LS_GRIFF_SUCHE") is { Length: > 0 } gs) GriffSuche(gs);
         Try("Waffen: Griff in der Ich-Sicht (Finger nicht hinter dem Stiel, Schneide in Schlagrichtung)", GriffSichtTest);
         Try("Waffen: Makarov-Schuss zieht Lebenspunkte ab und tötet nach N Treffern", SchussToetetTest);
+        Try("Waffen: Ziehen und Wegstecken als Regie-Clip (Dauer, Bahn, keine Absenkung)", EquipClipTest);
         Try("Waffen: Wegstecken (Hände belegt) lässt keine Verweise auf das freigegebene Modell", WegsteckenTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;
@@ -419,7 +420,7 @@ public static class WaffenTest
             bool ok = true; var sb = new System.Text.StringBuilder();
             foreach (var w in new[] { "rohr", "keule", "machete", "axt", "vorschlaghammer", "spitzhacke" })
             {
-                id = w; rig.DebugPhase = null; for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
+                id = w; rig.DebugPhase = null; for (int i = 0; i < 90; i++) rig._Process(1f / 60f);   // 9.12.: Ziehen-Clip (bis 0,67 s) abwarten
                 var (vRuhe, tRuhe, _) = rig.SichtWerte(cam); float hfRuhe = rig.HandflaecheZurKamera(cam); float hgRuhe = rig.HandgelenkWinkel().gesamt;
                 rig.DebugPhase = WeaponDefs.Get(w).Treffer; for (int i = 0; i < 30; i++) rig._Process(1f / 60f);
                 var (verdeckt, text, kl) = rig.SichtWerte(cam);
@@ -578,5 +579,47 @@ public static class WaffenTest
         }
         catch (Exception e) { return (false, "Ausnahme: " + e.Message); }
         finally { cam.Free(); }
+    }
+
+    /// <summary>9.12.: Waffenwechsel Rohr → Axt → Machete spielt Wegstecken der alten und Ziehen der neuen Waffe als Regie-Clip.
+    /// Prüft Dauer (Summe der Clipdauern), Gewicht 1 und Handgelenk auf der Clipbahn (≤ 1 cm) während des Wechsels.</summary>
+    private static (bool, string) EquipClipTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "ZiehKamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        string id = "rohr";
+        var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
+        try
+        {
+            var sb = new System.Text.StringBuilder(); bool ok = true;
+            for (int i = 0; i < 90; i++) rig._Process(1f / 60f);
+            foreach (var (von, nach) in new[] { ("rohr", "axt"), ("axt", "machete") })
+            {
+                float soll = DauerVon(WeaponDefs.Get(von).WegsteckenClip) + DauerVon(WeaponDefs.Get(nach).ZiehenClip);
+                id = nach; int n = 0; float maxW = 0f, minG = 1f;
+                while (n < 600 && !(rig.AktuelleWaffe == nach && rig.EquipFortschritt >= 1f))
+                {
+                    rig._Process(1f / 60f); n++;
+                    if (rig.EquipFortschritt > 0.02f && rig.EquipFortschritt < 0.98f) { maxW = MathF.Max(maxW, rig.ClipRestWrist); minG = MathF.Min(minG, rig.ClipGewicht); }
+                }
+                float ist = n / 60f;
+                bool okW = MathF.Abs(ist - soll) <= 3f / 60f && maxW <= 0.01f && minG >= 0.999f;
+                ok &= okW;
+                sb.Append($"{von}→{nach}: {ist:0.000} s (Soll {soll:0.000} s), Handgelenk ≤ {maxW * 1000f:0.0} mm neben der Bahn, Gewicht ≥ {minG:0.00}; ");
+            }
+            return (ok, sb.ToString());
+        }
+        catch (Exception e) { return (false, "Ausnahme: " + e.Message); }
+        finally { cam.Free(); }
+    }
+
+    private static float DauerVon(string clip)
+    {
+        if (clip == null) return 0f;
+        using var doc = System.Text.Json.JsonDocument.Parse(WeaponDefs.ClipJsonFor(clip));
+        var root = doc.RootElement; var cl = root.TryGetProperty("clips", out var c) ? c : root;
+        return cl.GetProperty(clip).GetProperty("dauer_s").GetSingle();
     }
 }
