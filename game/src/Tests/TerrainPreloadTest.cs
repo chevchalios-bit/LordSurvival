@@ -38,3 +38,13 @@ public static partial class TestRunner
             ok ? $"{chunks} Abschnitte in {sw.ElapsedMilliseconds} ms ({steps} Abtastungen), danach 0 fehlend, 0 Uploads" : why);
     }
 }
+
+public static partial class TestRunner
+{
+    private static void PhysicsCapRestore()
+    {
+        int a = Main.PhysicsStepsToRestore(8), b = Main.PhysicsStepsToRestore(1), c = Main.PhysicsStepsToRestore(1);
+        bool ok = a == b && b == c && a >= 1;
+        Check("Physik-Kappe nach dem Laden (LP-17, Code-QS P2): Doppelstart stellt den Ausgangswert wieder her, nicht 1", ok, $"1. Start {a}, Doppelstart {b}, dritter {c}");
+    }
+}

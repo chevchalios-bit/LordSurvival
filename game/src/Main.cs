@@ -2078,9 +2078,9 @@ public partial class Main : Node3D
         await PreloadAround(_player.GlobalPosition);
         _playing = true; _busy = false;
         // LP-17: nach dem Ladebild keine Physik-Nachholschritte aus einem langen ersten Bild (3 s lang höchstens 1 Schritt je Bild)
-        int maxSteps = Engine.MaxPhysicsStepsPerFrame;
+        int restoreSteps = PhysicsStepsToRestore(Engine.MaxPhysicsStepsPerFrame);   // Code-QS P2: Doppelstart macht 1 nicht dauerhaft
         Engine.MaxPhysicsStepsPerFrame = 1;
-        GetTree().CreateTimer(3.0).Timeout += () => Engine.MaxPhysicsStepsPerFrame = maxSteps;
+        GetTree().CreateTimer(3.0).Timeout += () => Engine.MaxPhysicsStepsPerFrame = restoreSteps;
         SetStatus(null);
         PrepareMap();
         _hud.Show(true);
@@ -2091,6 +2091,10 @@ public partial class Main : Node3D
 
     /// <summary>Ladebild-Dauer LP-17 (Rauchtest/Messlauf-Info): Geländevorladen und Speicherbereinigung in ms, Abschnitte.</summary>
     public static double PreloadMs, PreloadGcMs; public static int PreloadChunks;
+    private static int _physStepsOrig = -1;
+    /// <summary>LP-17 / Code-QS P2: Wert, auf den die Physik-Kappe nach 3 s zurückgeht. Der Ausgangswert wird nur beim ersten Start gemerkt,
+    /// ein zweiter Start während der Kappe (aktueller Wert 1) übernimmt ihn also nicht.</summary>
+    public static int PhysicsStepsToRestore(int current) { if (_physStepsOrig < 1) _physStepsOrig = current; return _physStepsOrig; }
 
     /// <summary>
     /// LP-17 (Leistungsprüfer 9.12., Regel R: 7–9 s nach Spielstart Ruckler aus Upload, Gen1 und Physik-Nachholern):
