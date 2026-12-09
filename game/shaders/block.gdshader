@@ -45,6 +45,7 @@ uniform float beton_schalung = 0.0;
 uniform float tapete = 0.0;                // > 0: Tapete auf dem Putz-Scan (Muster je Raum, verblasst, Flecken, abgelöste Bahnen)
 uniform float glanz = 1.0;                 // Faktor auf die Rauheit (< 1 = lasiert/lackiert)
 uniform float stuelp = 0.0;                // > 0: gestrichene Stülpschalung an Wänden (Brett 0,18 m, Farbe je Haus, abblätternd auf graues Holz)
+uniform float haus_fest = 0.0;             // > 0: Haus-Kennung für Flächen ohne Mesher-CUSTOM0 (POI-Innenverkleidung als Deko, Musterhaus R1k)
 uniform float schindel = 0.0;              // > 0: Bitumenschindeln (Reihen waagerecht über die Dachneigung, Lappen versetzt, Moos)
 
 #include "res://shaders/schaden.gdshaderinc"
@@ -58,7 +59,7 @@ void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	bruch = UV2;
-	haus_id = floor(CUSTOM0.g * 255.0 + 0.5);
+	haus_id = max(floor(CUSTOM0.g * 255.0 + 0.5), haus_fest);
 }
 
 vec2 hash2(vec2 p) {

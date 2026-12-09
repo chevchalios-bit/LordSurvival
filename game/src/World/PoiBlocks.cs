@@ -1122,7 +1122,8 @@ public static partial class PoiBlocks
     /// Möbel, Behälter, Tür, Requisiten und Trümmer.</summary>
     /// <summary>Material der Farbflächen: "beton" = Blockmaterial Beton mit Tönung und Schmutz (Ruß mit Struktur wie Kamin #68),
     /// "koernig" = körnige Asche (Rauschtextur, dreiplanar), sonst glatt.</summary>
-    static Material FarbMaterial(string art, Color c, float rough)
+    static readonly Dictionary<(BMat, Color, byte), Material> _verkleidung = new();
+    static Material FarbMaterial(string art, Color c, float rough, byte haus = 0)
     {
         if (art == "beton" && Art.BlockMaterial(BMat.Beton) is ShaderMaterial sm)
         {
@@ -1137,6 +1138,17 @@ public static partial class PoiBlocks
             var d = (ShaderMaterial)zm.Duplicate();
             d.SetShaderParameter("farbe", new Vector3(c.R, c.G, c.B));
             d.SetShaderParameter("schmutz", 0.9f);
+            return d;
+        }
+        // Innenverkleidung (Musterhaus R1k, bis Anstrich je Blockseite kommt): Blockmaterial nach BMat-Namen, Tönung, Haus-Kennung wie die Wände
+        if (art.StartsWith("bmat_") && Enum.TryParse<BMat>(art[5..], true, out var bm) && Art.BlockMaterial(bm) is ShaderMaterial vm)
+        {
+            var key = (bm, c, haus);
+            if (_verkleidung.TryGetValue(key, out var gemerkt)) return gemerkt;
+            var d = (ShaderMaterial)vm.Duplicate();
+            _verkleidung[key] = d;
+            d.SetShaderParameter("farbe", new Vector3(c.R, c.G, c.B));
+            d.SetShaderParameter("haus_fest", (float)haus);
             return d;
         }
         if (art == "koernig")
@@ -1306,7 +1318,7 @@ public static partial class PoiBlocks
                         _ => new BoxMesh { Size = new Vector3(F(5), F(6), F(7)) },
                     },
                     Position = pos, Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y), 0), Name = "Farbflaeche",
-                    MaterialOverride = FarbMaterial(f.Length > 8 ? f[8] : "", new Color(F(1), F(2), F(3)), F(4)), VisibilityRangeEnd = 40f,
+                    MaterialOverride = FarbMaterial(f.Length > 8 ? f[8] : "", new Color(F(1), F(2), F(3)), F(4), st.HausTag), VisibilityRangeEnd = 40f,
                 };
                 if (f.Length > 9 && f[9] is "haufen" or "brocken" or "scheit")
                 {
@@ -1359,10 +1371,23 @@ public static partial class PoiBlocks
                     st.BoxYaw(Mat.Wood, wm, new Vector3(slope - 0.6f, hp, 0.03f), yaw, pos.Y, true, pitch);
                 }
                 if (a.Length > 4 && a[4] == "nur") continue;
-                int n = (int)MathF.Round(len * 3);   // eine Stufe je 1/3 m
+                if (a.Length > 3 && a[3] == "wand")
+                {
+                    // Wandhandlauf (Bild-QS R1j: Lauf 1 an der Außenwand ohne Handlauf): nur Holm mit Wandhaltern je ~0,8 m, ohne Stäbe
+                    int nh = Math.Max(2, (int)MathF.Round(len / 0.8f));
+                    for (int i = 0; i <= nh; i++)
+                    {
+                        float t = 0.15f + (len - 0.3f) * i / nh;
+                        var wv = new Vector3(-dir.Y, 0, dir.X) * (a.Length > 4 && a[4] == "links" ? -1 : 1);
+                        st.Box(Mat.Steel, pos + d3 * t + new Vector3(0, t * rise / len + hr - 0.05f, 0) + wv * 0.035f, new Vector3(0.02f, 0.05f, 0.02f) + new Vector3(MathF.Abs(wv.X), 0, MathF.Abs(wv.Z)) * 0.05f, pos.Y, false);
+                    }
+                    continue;
+                }
+                // Stäbe im Abstand der Brüstungen (Bild-QS R1j P2: Treppe 0,33 m, Brüstung 0,12 m → beide ~0,12 m)
+                int n = Math.Max(1, (int)MathF.Round(len / 0.12f));
                 for (int i = 0; i <= n; i++)
                 {
-                    float t = i / 3f, tread = MathF.Min(rise, MathF.Ceiling(t * 3 - 0.01f) / 3f * (rise / len));   // Auftritt unter dem Stab
+                    float t = i * len / n, tread = MathF.Min(rise, MathF.Ceiling(t * 3 - 0.01f) / 3f * (rise / len));   // Auftritt unter dem Stab
                     float rail = t * (rise / len) + hr;
                     bool post = i == 0 || i == n;
                     var sz = post ? new Vector3(0.08f, rail - tread + 0.08f, 0.08f) : new Vector3(0.03f, rail - tread, 0.03f);

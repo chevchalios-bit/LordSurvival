@@ -112,6 +112,11 @@ internal static class Musterhaus
         InnerLine(p, Up, false, 4, 1, 4, Array.Empty<int>(), BMat.Tapete);
         InnerLine(p, Up, false, 4, 6, D - 1, new[] { 6 }, BMat.Tapete);
         InnerLine(p, Up, true, 7, 1, 3, new[] { 3 }, BMat.Tapete);
+        // Bild-QS/Bau-Welt R1j P1: innen sah man die gestrichene Außen-Stülpschalung. Bis der Anstrich je Blockseite kommt (Lord 9.12.,
+        // 7D-Vorbild: Wandblock innen tapeziert), deckt eine 8-mm-Verkleidung die Innenseite der Außenwände: Tapete in Wohn-/Schlafräumen
+        // und Fluren, Putz in Küche und Bad. Fenster, Türen und die Kaminöffnung bleiben frei; Bahnen gleichen Stoffs zusammengefasst.
+        Verkleidung(p, Y, doors.Select(d => (d.Item1 - p.X0, d.Item2 - p.Z0)).ToHashSet(), winG.Select(d => (d.Item1 - p.X0, d.Item2 - p.Z0)).ToHashSet(), false);
+        Verkleidung(p, Up, new HashSet<(int, int)>(), UpperWindows.Select(t => (t.x, t.z)).ToHashSet(), true);
         foreach (var (lx, lz, y, alongX) in new[] { (2, 5, Y, true), (5, 5, Y, true), (4, 6, Y, false), (5, 5, Up, true), (2, 5, Up, true), (3, 7, Up, true) })   // OG x 4/z 6 = offener Durchgang Flur→Querflur
         {
             var (x, z) = L(lx, lz);
@@ -136,6 +141,9 @@ internal static class Musterhaus
             p.Deko.Add((new Vector3(hx - 0.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));
             p.Deko.Add((new Vector3(hx + 0.94f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2"));
             p.Deko.Add((new Vector3(hx + 1.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));
+            // Lauf 1 (x 7, Antritt z 9 → z 7): Wandhandlauf an der Außenwand (Bild-QS R1j P1), Halter zur Wand (+x)
+            var (wx, wz) = L(8, 9);
+            p.Deko.Add((new Vector3(wx + 0.375f - 0.07f, Y, wz), new Vector2(0, -1), "handlauf:2:2:wand"));
         }
         // Brüstungen 1,0 m (Pfosten, Handlauf, Stäbe alle 12 cm, Fußleiste) an allen offenen Kanten: Podest zur Flurseite, Treppenloch im OG
         void Bruestung(float x0, float z0, float x1, float z1, float fy)
@@ -172,7 +180,13 @@ internal static class Musterhaus
             for (int y = Y - 1; y <= ridge + 1; y++) Put(p, x, y, z, y > ridge - 1 && lx == 4 ? BShape.Schornstein : BShape.Block, PlinthMat, 0, Part.Wand);
             p.Ground.Add((x, Y - 1, z));
         }
-        { var (x, z) = L(4, -1); Put(p, x, ridge + 2, z, BShape.Platte, BMat.Beton, 0, Part.Dach); }
+        {
+            var (x, z) = L(4, -1); Put(p, x, ridge + 2, z, BShape.Platte, BMat.Beton, 0, Part.Dach);
+            // Bild-QS R1j P1 „weißes Quadrat am Kamin“ (Draufsicht): die Betonabdeckung leuchtete in der Sonne fast weiß. Verwittert und verrußt
+            // (Ober-QS-Hohlraum-Tönung wie Brennraum, beton): Oberseite dunkelgrau, Ruß zur Mitte dichter
+            p.Deko.Add((new Vector3(x + 0.5f, ridge + 2 + 0.204f, z + 0.5f), new Vector2(0, 1), "farbe:0.420:0.420:0.440:0.95:0.990:0.006:0.990:beton"));
+            p.Deko.Add((new Vector3(x + 0.5f, ridge + 2 + 0.208f, z + 0.5f), new Vector2(0, 1), "farbe:0.300:0.300:0.320:1.00:0.600:0.004:0.600:beton"));
+        }
         // Herdkamin (Lord 9.12. S-Feuerstelle, Maßstab M-46): Feuer ist ein 1-m-Block. Brennzelle = Schornsteinzelle L(4,−1) auf Fußbodenhöhe,
         // ganz frei (keine Kollision), Boden = Ziegelblock darunter; Öffnung 1 × 1 durch die Giebelwand L(4,0); Wangen L(3,−1) und L(5,−1),
         // Rückwand L(4,−2), Sturz = Schornstein darüber. Mantel, Sturzband und Sims innen als Teile vor der Wand.
@@ -640,6 +654,44 @@ internal static class Musterhaus
                     }
                     Put(p, x, y, z, WallMid, m, rot, Part.Wand);
                 }
+        }
+    }
+
+    /// <summary>Innenverkleidung der Außenwände eines Geschosses (lokale Öffnungszellen), Stoff je Raum.</summary>
+    static void Verkleidung(Plan p, int y0, HashSet<(int, int)> doors, HashSet<(int, int)> wins, bool og)
+    {
+        const float F0 = 0.625f, T = 0.008f;
+        float fx1 = W - 0.625f, fz1 = D - 0.625f;
+        string Stoff(float x, float z) => z < 5.5f ? "Tapete" : (og ? (x < 4.5f && z > 7.5f ? "Putz" : "Tapete") : (x < 4.5f ? "Putz" : "Tapete"));
+        // Wände: (entlang x?, feste Koordinate der Fläche, Wandzelle fest, Richtung nach innen)
+        foreach (var (alongX, fest, zelle, innen) in new[] { (true, F0, 0, 1f), (true, fz1, D, -1f), (false, F0, 0, 1f), (false, fx1, W, -1f) })
+        {
+            float u0 = F0, u1 = alongX ? fx1 : fz1;
+            for (int dy = 0; dy < 3; dy++)
+            {
+                string cur = null; float start = 0;
+                void Emit(float end)
+                {
+                    if (cur == null || end - start < 0.01f) return;
+                    float mid = (start + end) / 2, len = end - start, n = fest + innen * (T / 2 + 0.001f);
+                    var pos = new Vector3(p.X0 + (alongX ? mid : n), y0 + dy + 0.5f, p.Z0 + (alongX ? n : mid));
+                    var size = alongX ? new Vector3(len, 1f, T) : new Vector3(T, 1f, len);
+                    var c = cur == "Putz" ? (0.93f, 0.91f, 0.86f) : (1f, 1f, 1f);
+                    p.Deko.Add((pos, new Vector2(0, 1), FormattableString.Invariant($"farbe:{c.Item1:0.000}:{c.Item2:0.000}:{c.Item3:0.000}:0.90:{size.X:0.000}:{size.Y:0.000}:{size.Z:0.000}:bmat_{cur}")));
+                }
+                for (float a = u0; a < u1 - 0.001f;)
+                {
+                    float b = MathF.Min(MathF.Floor(a * 2 + 0.001f) / 2 + 0.5f, u1);
+                    int cell = (int)MathF.Floor(a + 0.001f);
+                    var key = alongX ? (cell, zelle) : (zelle, cell);
+                    bool zu = (doors.Contains(key) && dy < 2) || (wins.Contains(key) && dy == 1) || (!og && alongX && zelle == 0 && cell == 4 && dy == 0);   // Kaminöffnung
+                    float m = (a + b) / 2;
+                    string st = zu ? null : (alongX ? Stoff(m, fest + innen * 0.5f) : Stoff(fest + innen * 0.5f, m));
+                    if (st != cur) { Emit(a); cur = st; start = a; }
+                    a = b;
+                }
+                Emit(u1);
+            }
         }
     }
 
