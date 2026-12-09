@@ -22,6 +22,10 @@ func _ready():
 	var vmv := OS.get_environment("P21_VM").split(",")
 	if vmv.size() == 3: arme.position += Vector3(float(vmv[0]), float(vmv[1]), float(vmv[2]))
 	var ap: AnimationPlayer = arme.find_child("AnimationPlayer", true, false)
+	if OS.get_environment("P21_DRAHT") == "1": RenderingServer.set_debug_generate_wireframes(true); get_viewport().debug_draw = Viewport.DEBUG_DRAW_WIREFRAME
+	if OS.get_environment("P21_GLATT") == "1":
+		var hm := StandardMaterial3D.new(); hm.albedo_color = Color(0.75,0.8,0.9); hm.roughness = 0.7
+		for mi in arme.find_children("*", "MeshInstance3D", true, false): mi.material_override = hm
 	var sk: Skeleton3D = arme.find_children("*", "Skeleton3D", true, false)[0]
 	var gr = JSON.parse_string(FileAccess.get_file_as_string("res://_probe7/griff21.json"))
 	var mods := {"ego_7d_keule": ["res://assets/waffen/platzhalter/keule.glb", 0.0], "ego_7d_axt": ["res://assets/waffen/platzhalter/axt.glb", -0.14], "ego_7d_hammer": ["res://assets/waffen/platzhalter/vorschlaghammer.glb", -0.12]}

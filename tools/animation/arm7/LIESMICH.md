@@ -15,3 +15,8 @@ Weg (alles flüchtig in /home/user/anim, Befehle in v21_sieben.sh / v21_bilder.s
 3. `sieben.py` (Env FZ_REL/FZ_WAFFE/FZ_MI/FHALT/SWIVEL/ROLL_L7/RL_K/WMAX_*): v2.1-Faust (Stiel MI/AX) wird je Bild auf die 7DtD-Faust gelegt (Waffe = 7DtD-Bahn 1:1), rechter Ellbogen schwenkt bis Handgelenk ≤ 25/30/48°, linke Faust rollt um den Stiel (≤ 48°, Ruhe ≤ 25°), Startrolle aus dem Ruheclip.
 4. `exp.py` → glb, `probe21.gd` (wt_waffe res://_probe7) rendert Ich-Sicht/Seite, P21_VM = Arme-Versatz (0, +0,039, −0,161), P21_PITCH für Blick nach unten. Griff je Waffe in v21_griff_*.json (Knochenraum hand_r: mitte, achse = Spalte 1 (+Fingerrichtung ⊥ Stiel), finger = Spalte 2 = STIELACHSE).
 5. `tafel21.py`: Tafel Ansicht R1 | v2.1 Ich | v2.1 Seite.
+
+### Runde 2 (9.12. ~10:20Z)
+- Keule: SWIVEL_NUR=SledgeHammer (Keule ohne Ellbogenschwenk, Handgelenk-Grenze kippt den Stiel, Ober-QS-Vorgabe Liste D-Zielbild).
+- `hand_glatt.py`: Delle im v2.1-Handnetz (heller Hautzacken in der Handfläche) glätten. exp.py ruft sie standardmäßig auf (GLATT=1). MUSS auch auf spieler_arme.glb (Waffen W1) angewendet werden.
+- `tafel_ruhe21.py`: Ruhe-Tafel mit 35/45-%-Linien neben Lords Zielbild.
