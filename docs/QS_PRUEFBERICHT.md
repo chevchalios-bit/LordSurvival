@@ -36,3 +36,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 06:10 Berlin: Lord-Regeln S3 S-Vielfalt (06:00/06:01), S4 S-Straße (06:03) eingetragen. Bau/Welt Rückblick main: Stadtbild r3/LORD-16 ca. 6 Häuser Ost/Südost ohne Straße/Weg = P1 (Stadtplaner), Türseite per Code-Test angefordert.
 - 9.12. 06:15 Berlin: Lord 06:06 S5 S-Feuerstelle. ENDFREIGABE kamin_1 ZURÜCKGESTELLT bis Nachweis Brennraum hohl in Kollision + Öffnung ≥0,50×0,45×0,35 (Discord 379 bleibt stehen, Korrektur als neue Nachricht). Umlaute in Discord korrekt (Lords Bild).
 - 9.12. 06:20 Berlin: Lord 06:06 Präzisierung S5: Feuer = 1×1-Block → Brennraum = ganze freie Blockzelle 1×1×1 m im Raster.
+- 9.12. 06:25 Berlin: kamin_1 GESPERRT (Bau/Welt: 1,38×1,15×0,79, Öffnung ~0,5×0,64, keine freie 1×1×1-Zelle). Ziegelkamin Musterhaus P1 (Öffnung nur dunkle Platte). Weg offen: Umbau/Skalieren/anderes Modell (Verteiler+Maßstab).
