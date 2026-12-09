@@ -119,4 +119,5 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 
 ## S13 Geschosshöhe 4 Blöcke (Lord 9.12. 16:15 Berlin, Karte Option B)
 - Wohn-/Kleingebäude: Geschoss zu Geschoss 4 Blöcke = 3 Blöcke lichte Raumhöhe + 1 Block Decke (Platz für Balkenlage, Lampen, Leitungen). Ersetzt EG+3,25 aus MASSSTAB 3.2. Treppen über 4 Blöcke Steigung; Musterhaus, Treppen, Fassaden anpassen. Gewerbe-/Großbauten nach MASSSTAB (4–6) im 1-Block-Raster.
-- Prüfung Liste M: abweichende Geschosshöhe = P1.
+- Lord 16:16 Ergänzung: Geschosshöhe darf je Haus variieren (4 Blöcke = Regelfall, keine starre Pflicht; z.B. 4–5 wie im Vorbild). Innerhalb eines Hauses stimmig (Treppe passt, Fassade/Fenster sauber).
+- Prüfung Liste M: Raum unter 3 Blöcken lichte Höhe in Wohnräumen, Treppe passt nicht zur Geschosshöhe oder unstimmige Geschosse = P1; Variation zwischen Häusern ist erwünscht (S-Vielfalt).
