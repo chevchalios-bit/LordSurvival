@@ -61,3 +61,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 10:55 Berlin: ENDFREIGABE #72 Erdwege 3ea0e12e (Bild-QS R3 FREI, Code-QS 1b701ed5 FREI, Delta Shader-Saum + Vorschau-Grasformel = GrassField selbst geprüft, 0 SHADER ERROR, merge-tree sauber 3 Dateien, V ✓). Discord 393.
 - 9.12. 10:57 Berlin: main fd2d8543 geprüft = merge-tree(4c74477a, #72 3ea0e12e) TREE_OK.
 - 9.12. 11:02 Berlin: v2.1-Arme R2 (lb6ok1 d8f5acf7, ROT): Bild-QS + Maßstab FREI → Übergabe an Waffen-Designer frei; Endfreigabe erst eingebaut (#70) mit Code-QS, Spielbild, Lizenz ROT.
+- 9.12. 11:06 Berlin: Weltrand-Wall P1 (Bau/Welt, Kerbe Jagdhütte, Landzunge): jetzt Abstandsfilter Platzwahl (kein POI mit Wall in Sicht, ≥~150 m, Test); neue Formversion (weicher Rand, Talausgänge, Randsteilheit ≤1,2) nach Grundgerüst. P1 offen bis Formversion.
