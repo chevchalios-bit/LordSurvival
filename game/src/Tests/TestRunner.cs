@@ -1730,7 +1730,18 @@ public static partial class TestRunner
             int shape = sh;
             for (int r4 = 0; r4 < 64; r4 += 21) { int rr = r4; cases.Add(() => Fracture.ForShape(shape, new Vector3(5, 0, 5), rr)); }
         }
+        // Ober-QS 9.12. P1: alle Ruinenformen (ru_*) vollständig statt Stichprobe, je 4 Drehungen
+        int ruinShapes = 0; var ruinBad = new HashSet<string>(); var ruinKey = new List<string>();
+        for (int sh = 0; sh < Blocks.Count; sh++)
+        {
+            if (!Blocks.Keys[sh].StartsWith("ru_", StringComparison.Ordinal) || !Blocks.CraterOk(sh)) continue;
+            ruinShapes++;
+            int shape = sh;
+            for (int r4 = 0; r4 < 64; r4 += 21) { int rr = r4; cases.Add(() => Fracture.ForShape(shape, new Vector3(5, 0, 5), rr)); ruinKey.Add(Blocks.Keys[sh]); }
+        }
+        int ruinFrom = cases.Count - ruinShapes * 4, idx = 0;
         foreach (var mk in cases)
+        {
             for (int stage = 3; stage <= 4; stage++)
                 for (int seed = 1; seed <= 3; seed++)
                 {
@@ -1740,10 +1751,15 @@ public static partial class TestRunner
                     Fracture.DebugRebar = 0;
                     Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, Colors.White, Fracture.Break.Stahlbeton);
                     rotCases++; rotRods += Fracture.DebugRebar;
-                    for (int i = 0; i < b.V.Count; i++) if (b.U2[i].Y < -0.5f && f.ShapeSdf(b.V[i]) > 0.002f) rotOut++;
+                    int o = 0;
+                    for (int i = 0; i < b.V.Count; i++) if (b.U2[i].Y < -0.5f && f.ShapeSdf(b.V[i]) > 0.002f) o++;
+                    rotOut += o;
+                    if (o > 0 && idx >= ruinFrom) ruinBad.Add(ruinKey[idx - ruinFrom]);
                 }
-        Check("Stahlbeton: Stäbe in Teil-Lage, nicht außerhalb (gedreht, Wand, Formblöcke)", rotOut == 0 && rotRods > 0,
-            $"{rotCases} Netze, Stabstücke {rotRods}, Eckpunkte mehr als 2 mm außerhalb {rotOut}");
+            idx++;
+        }
+        Check("Stahlbeton: Stäbe in Teil-Lage, nicht außerhalb (gedreht, Wand, Formblöcke, alle Ruinenformen)", rotOut == 0 && rotRods > 0,
+            $"{rotCases} Netze, davon {ruinShapes} Ruinenformen × 4 Drehungen, Stabstücke {rotRods}, Eckpunkte mehr als 2 mm außerhalb {rotOut}" + (ruinBad.Count > 0 ? " · " + string.Join(", ", ruinBad.Take(8)) : ""));
         Check("Stahlbeton: Bewehrung im Ausbruch", withRebar * 2 >= fields && outside == 0 && notMarked == 0 && plain == 0 && loose == 0,
             $"{fields} Blöcke Stufe 3–4, mit Stäben {withRebar}, Stabstücke {segs}, außerhalb der Form {outside}, ohne Stahlmarke {notMarked}, Stäbe in reinem Beton {plain}, frei in der Luft {loose}");
     }
