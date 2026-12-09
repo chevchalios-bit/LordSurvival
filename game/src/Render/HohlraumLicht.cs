@@ -4,7 +4,7 @@ using LordSurvival.Env;
 namespace LordSurvival.Render;
 
 /// <summary>
-/// Streulicht-Ersatz für tiefe Hohlräume (Kamin-Brennraum, Ofenrohr, Nischen): Ohne GI nimmt SSAO dort das Umgebungslicht
+/// VERALTET für Brennräume: stattdessen HohlraumFuelllicht (SSAO/SSIL verdecken Probe-Ambient fleckig). Streulicht-Ersatz für tiefe Hohlräume (Kamin-Brennraum, Ofenrohr, Nischen): Ohne GI nimmt SSAO dort das Umgebungslicht
 /// fast ganz weg (Brennraum Median 1,3). Örtliche ReflectionProbe mit Umgebungslicht im Modus Farbe, das der Tageszeit folgt
 /// (Energie = Faktor × aktuelles Spiel-Ambient, Farbe = aktuelle Füllfarbe): nachts dunkel wie der Raum, kein Glimmen
 /// (Bild-QS 9.12.). Kein Licht, kein Draw Call. Größe = Kasten des Hohlraums, als Kind des Möbels setzen. Der Kasten muss
