@@ -1,0 +1,142 @@
+"""7DtD-Ego-Arme 1:1 (ROT, nur privat): FP_ARM_M auf baseRigFP-Clips (Weltdrehung+Position je Knochen), Kamera = CameraNode."""
+import sys, json, struct, numpy as np
+sys.path.insert(0,'/home/user/anim/7dtd'); sys.path.insert(0,'/home/user/anim/arm7')
+import unity, glbio
+from scipy.spatial.transform import Rotation as Rot
+Q='/mnt/user-data/uploads/7dtd_ego/'
+SK=json.load(open('/home/user/anim/arm7/arm7_skel.json')); BONES=SK['bones']; ASK=SK['skel']
+B=unity.skelett(Q+'rig/baseRigFP.prefab')
+FPS=60
+def M(p,q):
+    m=np.eye(4); m[:3,:3]=Rot.from_quat(q).as_matrix(); m[:3,3]=p; return m
+# Zuordnung A <- B
+MAP={}
+for s in ('Left','Right'):
+    for n in ('Shoulder','Arm','ForeArm','ForeArmRoll1','ForeArmRoll2','ForeArmRoll3','ForeArmRoll4','Hand'):
+        MAP[s+n]=s+n
+    for f in ('Index','Middle','Ring','Pinky'):
+        for a,b in ((1,0),(2,1),(4,2),(5,3),(6,4)): MAP[f'{s}Hand{f}{a}']=f'{s}Hand{f}{b}'
+    for i in range(1,5): MAP[f'{s}HandThumb{i}']=f'{s}HandThumb{i}'
+MAP['Origin']='Origin'; MAP['CameraNode']='CameraNode'
+def bwelt(cl,t):
+    W={}
+    def f(n):
+        if n in W: return W[n]
+        k=B[n]; kv=cl['kurven'].get(k['pfad'],{}) if k['eltern'] else {}
+        p=unity._herm(kv['pos'],t,None) if 'pos' in kv else k['pos']
+        q=unity._herm(kv['rot'],t,None) if 'rot' in kv else k['rot']
+        q=q/np.linalg.norm(q)
+        L=M(p,q); W[n]=L if k['eltern'] is None else f(k['eltern'])@L
+        return W[n]
+    for n in B: f(n)
+    return W
+S=np.diag([-1.,1,1,1]); T=np.diag([-1.,1,-1,1])
+def apose(WB):
+    WA={}
+    def f(n):
+        if n in WA: return WA[n]
+        if n in MAP: WA[n]=WB[MAP[n]].copy()
+        else:
+            k=ASK[n]; WA[n]=(np.eye(4) if k['eltern'] is None else f(k['eltern']))@M(np.array(k['pos']),np.array(k['rot']))
+        return WA[n]
+    for n in BONES: f(n)
+    for n in ASK: f(n)
+    return WA
+def conv(W,cam): return T@S@np.linalg.inv(cam)@W@S
+CLIPS=sys.argv[2:]; AUS=sys.argv[1]
+# Knotenliste: Wurzel 'Arme7', dann Knochen (Eltern vor Kindern), Waffe7 unter RightHand
+names=[n for n in ASK]  # alle A-Knochen (inkl. Gunjoint/Propjoint/CameraNode)
+order=[]
+def add(n):
+    if n in order: return
+    if ASK[n]['eltern'] and ASK[n]['eltern'] in ASK: add(ASK[n]['eltern'])
+    order.append(n)
+for n in names: add(n)
+order+= ['Waffe7R','Waffe7L']
+ELT={n:ASK[n]['eltern'] for n in ASK}; ELT['Waffe7R']='RightHand'; ELT['Waffe7L']='LeftHand'
+
+from scipy.optimize import least_squares
+def faust(WB,S):
+    """Stielrahmen aus der 7DtD-Faust (Zylinder durch Fingergelenke): y = Stiel (Daumen-/Zeigefingerseite), -z = Fingerrichtung, Ursprung Faustmitte."""
+    p=lambda n: WB[S+n][:3,3]
+    W=p('Hand'); F=p('HandMiddle1')-W; F/=np.linalg.norm(F)
+    pts=np.array([p(f'Hand{n}{k}') for n in ('Index','Middle','Ring','Pinky') for k in (2,3,4)])
+    ax0=p('HandPinky1')-p('HandIndex1'); ax0/=np.linalg.norm(ax0)
+    def res(x):
+        a=x[3:6]/np.linalg.norm(x[3:6]); v=pts-x[:3]; t=v@a
+        return np.r_[np.linalg.norm(v-np.outer(t,a),axis=1)-x[6], np.linalg.norm(x[3:6])-1]
+    sx=least_squares(res,np.r_[pts.mean(0)-F*0.02,ax0,0.02]).x; a=sx[3:6]/np.linalg.norm(sx[3:6])
+    if a@ax0>0: a=-a
+    c=sx[:3]; m=np.array([p(f'Hand{n}1') for n in ('Index','Middle','Ring','Pinky')]).mean(0)
+    o=c+a*(a@(m-c))
+    z=-(F-a*(a@F)); z/=np.linalg.norm(z); x=np.cross(a,z)
+    R=np.eye(4); R[:3,0]=x; R[:3,1]=a; R[:3,2]=z; R[:3,3]=o
+    return R
+def lokale(WB):
+    WA=apose(WB); cam=WB['CameraNode']
+    G={n:conv(WA[n],cam) for n in ASK}
+    G['Waffe7R']=conv(faust(WB,'Right'),cam); G['Waffe7L']=conv(faust(WB,'Left'),cam)
+    L={}
+    for n in order:
+        e=ELT[n]; L[n]=G[n] if (e is None or e not in G) else np.linalg.inv(G[e])@G[n]
+    return L,G
+anims=[]
+for cn in CLIPS:
+    cl=unity.clip(Q+f'clips/{cn}.anim'); dauer=cl['stop']-cl['start']
+    ts=np.arange(0,int(round(dauer*FPS))+1)/FPS+cl['start']
+    fr=[lokale(bwelt(cl,t))[0] for t in ts]
+    anims.append((cn,ts-ts[0],fr))
+    print(cn,len(ts),'Bilder', 'Dauer',round(dauer,3))
+rest=anims[0][2][0]
+# ---- glb schreiben
+j0,acc=glbio.lies(Q+'arme/FP_ARM_M.glb')
+P=acc(0).astype(np.float32);N=acc(1).astype(np.float32);UV=acc(2).astype(np.float32)
+J=acc(3).astype(np.uint16);W=acc(4).astype(np.float32);I=acc(5).astype(np.uint32)
+W=W/W.sum(1,keepdims=True)
+bin_=bytearray(); bvs=[]; accs=[]
+def put(arr,typ,ct,target=None,mm=False):
+    global bin_
+    while len(bin_)%4: bin_+=b'\0'
+    b=arr.tobytes(); bv={'buffer':0,'byteOffset':len(bin_),'byteLength':len(b)}
+    if target: bv['target']=target
+    bvs.append(bv); bin_+=b
+    a={'bufferView':len(bvs)-1,'componentType':ct,'count':int(arr.shape[0]),'type':typ}
+    if mm: a['min']=arr.min(0).tolist() if arr.ndim>1 else [float(arr.min())]; a['max']=arr.max(0).tolist() if arr.ndim>1 else [float(arr.max())]
+    accs.append(a); return len(accs)-1
+aP=put(P,'VEC3',5126,34962,True); aN=put(N,'VEC3',5126,34962); aUV=put(UV,'VEC2',5126,34962)
+aJ=put(J,'VEC4',5123,34962); aW=put(W,'VEC4',5126,34962); aI=put(I,'SCALAR',5125,34963)
+bp=[S@np.array(m)@S for m in SK['bindposes']]
+aIBM=put(np.array([m.T.reshape(-1) for m in bp],np.float32),'MAT4',5126)
+nodes=[{'name':'Arme7','children':[]}]; idx={}
+for n in order: idx[n]=len(nodes); nodes.append({'name':n})
+for n in order:
+    e=ELT[n]; par= idx[e] if (e in idx) else 0
+    nodes[par].setdefault('children',[]).append(idx[n])
+    m=rest[n]; q=Rot.from_matrix(m[:3,:3]).as_quat()
+    nodes[idx[n]]['translation']=m[:3,3].tolist(); nodes[idx[n]]['rotation']=q.tolist()
+mesh_node=len(nodes); nodes.append({'name':'FP_ARM_M_rot','mesh':0,'skin':0}); nodes[0]['children'].append(mesh_node)
+gl={'asset':{'version':'2.0','generator':'bau7.py (7DtD rot, privat)'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':nodes,
+    'meshes':[{'name':'FP_ARM_M','primitives':[{'attributes':{'POSITION':aP,'NORMAL':aN,'TEXCOORD_0':aUV,'JOINTS_0':aJ,'WEIGHTS_0':aW},'indices':aI,'material':0}]}],
+    'materials':[{'name':'haut7','pbrMetallicRoughness':{'baseColorFactor':[0.72,0.55,0.45,1],'metallicFactor':0,'roughnessFactor':0.6}}],
+    'skins':[{'joints':[idx[b] for b in BONES],'inverseBindMatrices':aIBM,'skeleton':idx['Origin']}],'animations':[]}
+for cn,ts,fr in anims:
+    at=put(ts.astype(np.float32),'SCALAR',5126,mm=True)
+    ch=[];sm=[]
+    for n in order:
+        tr=np.array([f[n][:3,3] for f in fr],np.float32)
+        qs=Rot.from_matrix(np.array([f[n][:3,:3] for f in fr])).as_quat()
+        for k in range(1,len(qs)):
+            if np.dot(qs[k],qs[k-1])<0: qs[k]*=-1
+        sm.append({'input':at,'output':put(tr,'VEC3',5126),'interpolation':'LINEAR'}); ch.append({'sampler':len(sm)-1,'target':{'node':idx[n],'path':'translation'}})
+        sm.append({'input':at,'output':put(qs.astype(np.float32),'VEC4',5126),'interpolation':'LINEAR'}); ch.append({'sampler':len(sm)-1,'target':{'node':idx[n],'path':'rotation'}})
+    gl['animations'].append({'name':cn,'channels':ch,'samplers':sm})
+gl['accessors']=accs; gl['bufferViews']=bvs
+while len(bin_)%4: bin_+=b'\0'
+gl['buffers']=[{'byteLength':len(bin_)}]
+js=json.dumps(gl).encode();
+while len(js)%4: js+=b' '
+out=struct.pack('<III',0x46546C67,2,12+8+len(js)+8+len(bin_))+struct.pack('<II',len(js),0x4E4F534A)+js+struct.pack('<II',len(bin_),0x004E4942)+bytes(bin_)
+open(AUS,'wb').write(out); print('->',AUS,len(out))
+# Kontrolle: Rechte Hand / Waffe im Godot-Kameraraum Bild 0 jedes Clips
+for cn,ts,fr in anims:
+    pass
