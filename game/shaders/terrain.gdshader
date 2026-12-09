@@ -343,7 +343,12 @@ void fragment() {
 			// weiter, damit ein Riss ausläuft statt abzubrechen
 			float r_b = (0.012 + 0.02 * alt) * mix(0.25 + 0.3 * alt, 1.0, r_gate) * (0.5 + 0.9 * kt.a);
 			k1m = max(ta.r * 0.25 + hs * 0.012, 0.0);   // Rissflanke folgt dem Splitt (gezackt statt glatter Linie)
-			float riss1 = (1.0 - smoothstep(0.0, max(r_b * 0.7, a_px * 1.5), k1m)) * mix(0.45 * alt, 1.0, r_gate);   // Gate je Kante: Riss ganz statt halbseitig
+			// Bild-QS R8 P1: harte Rissflanke statt Verlauf über die ganze Breite (wirkte wie Airbrush). Halbbreite hw, Kantenglättung
+			// nur über ein Pixel; unter Pixelgröße bleibt der Riss pixelbreit und wird über die Deckung schwächer.
+			// Breite 1,4–3,2 cm (unter ~1,4 cm zerfällt der Riss am 3-cm-Abstandsraster in Punkte); schwankt längs (~2 m Wellen), damit ein gegateter Riss am Knoten meist schon dünn ausläuft
+			float r_var = smoothstep(0.25, 0.7, wr(p * 0.45 + vec2(31.0, 7.0)) + hs * 0.2);
+			float hw = (0.007 + (0.004 + 0.005 * alt) * r_var * r_gate) * (0.8 + 0.4 * kt.a), aa = max(0.0015, a_px * 0.75);
+			float riss1 = (1.0 - smoothstep(max(hw, aa) - aa, max(hw, aa) + aa, k1m)) * clamp(hw / aa, 0.35, 1.0) * mix(0.45 * alt, 1.0, r_gate);   // Gate je Kante: Riss ganz statt halbseitig
 			// Rissverguss wie im Vorbild: auf einem Teil der Kanten 4–7 cm breites Bitumenband, Riss darin nur noch schwach
 			float s_w = 0.011 + 0.008 * kt.a;   // Bild-QS R7 P2: Verguss schmal und scharfkantig statt Pinselstrich
 			seal = step(0.88, tb.r) * (1.0 - smoothstep(s_w, s_w + max(0.003, a_px), k1m)) * smoothstep(0.3, 0.6, wear) * nah_d;
@@ -411,7 +416,7 @@ void fragment() {
 		worn = mix(worn, vec3(0.012), flick_fuge * 0.7);
 		if (asph_scan_aktiv) {
 			worn = mix(worn, s0.rgb * 0.55 * (asphalt / vec3(0.050, 0.046, 0.041)), seal * (1.0 - flick));   // Verguss: dunkles Bitumen mit Scankorn
-			worn *= 1.0 - 0.22 * (1.0 - smoothstep(0.0, 0.03, k1m)) * smoothstep(0.08, 0.3, wear) * nah_d * (1.0 - seal);   // ausgebrochene Schulter
+			worn *= 1.0 - 0.2 * (1.0 - smoothstep(0.004, 0.009 + 0.006 * kt.r, k1m - 0.008 * alt)) * smoothstep(0.08, 0.3, wear) * nah_d * (1.0 - seal);   // schmale ausgebrochene Schulter, bröselig
 		}
 		worn = mix(worn, vec3(0.010), crack);
 		worn = mix(worn, grass * 0.22, crack * smoothstep(0.6, 0.95, wear) * smoothstep(0.62, 0.8, kt.g) * smoothstep(0.4, 0.7, kt.r) * 0.6);   // Moos nur fleckig im Riss (R5: grüner Schlauch); Halme kommen aus GrassField
@@ -431,10 +436,10 @@ void fragment() {
 		road_bump += vec3(a_n.x, 0.0, a_n.y) * 0.8 * (1.0 - pothole) * (1.0 - smoothstep(0.02, 0.08, a_px));   // Splitt im Licht (Scan-Normal)
 		// Fahrbahnrand (Bild-QS R7 P2: Weichzeichner-Saum an linealgerader Kante): Asphaltkante folgt Splitt und Rauschen und ist
 		// fast hart, davor ein Bankett aus Sand/Schotter (~0,5 m), dann Gelände
-		float kante = COLOR.g + hs * 0.1 + (kt.a - 0.5) * 0.12 + (n_hi - 0.8) * 0.25;
+		float kante = COLOR.g + hs * 0.1 + (kt.a - 0.5) * 0.12 + (n_hi - 0.8) * 0.25 + (kt.b - 0.5) * 0.08;   // + Bröckel (R8 P2)
 		float r_core = smoothstep(0.5, 0.5 + max(0.02, a_px * 0.6), kante);
 		float bank = smoothstep(0.2, 0.3, kante + (clamp((n_mid - 0.55) / 0.53, 0.0, 1.0) - 0.5) * 0.25) * (1.0 - r_core) * smoothstep(0.05, 0.3, wear + 0.2);
-		vec3 bankett = mix(dirt * 1.1, vec3(0.15, 0.14, 0.12), 0.55) * (0.7 + 0.6 * kt.r) * (1.0 - 0.35 * smoothstep(0.86, 0.94, kt.b));
+		vec3 bankett = mix(dirt * 1.1, vec3(0.15, 0.14, 0.12), 0.35 + 0.4 * clamp((n_mid - 0.55) / 0.53, 0.0, 1.0)) * (0.6 + 0.6 * kt.r) * 0.88 * (1.0 - 0.35 * smoothstep(0.86, 0.94, kt.b));
 		c = mix(c, bankett, bank * 0.85 * (1.0 - 0.6 * edge_grass));
 		road_m = r_core * (1.0 - edge_grass);
 		c = mix(c, worn, road_m);
