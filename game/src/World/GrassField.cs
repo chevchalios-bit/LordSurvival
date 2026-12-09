@@ -130,11 +130,64 @@ public partial class GrassField : Node3D
     /// <summary>Grasdichte auf Erdwegen (Feldweg, Hofzufahrt, Waldweg): dünn, damit die Spur lesbar bleibt.</summary>
     public const float WegGras = 0.12f;
 
+    // Gras auf Asphalt (Ober-QS #77 P1-3, Lord 8.12. 15:37 „Gras in Asphaltrissen“): nur in Rissen, an Flickfugen und am
+    // ausgefransten Rand, nach denselben gebackenen Karten wie terrain.gdshader (tools/asphalt_zellen.py), nicht gleichverteilt.
+    private static byte[] _rissA, _rissB;
+    private static int _rissNa, _rissNb;
+
+    /// <summary>Asphaltkarten für Rissgras setzen (Art.Init, Hauptfaden). Bilder RGBA8 asph_a (64 m) und asph_b (64 m).</summary>
+    public static void SetRissKarten(Image a, Image b)
+    {
+        if (a == null || b == null) return;
+        a = (Image)a.Duplicate(); b = (Image)b.Duplicate();
+        a.ClearMipmaps(); b.ClearMipmaps();
+        if (a.GetFormat() != Image.Format.Rgba8) a.Convert(Image.Format.Rgba8);
+        if (b.GetFormat() != Image.Format.Rgba8) b.Convert(Image.Format.Rgba8);
+        _rissNa = a.GetWidth(); _rissNb = b.GetWidth();
+        _rissA = a.GetData(); _rissB = b.GetData();
+    }
+
+    private static int Texel(float x, float z, int n)
+    {
+        float u = x / 64f, v = z / 64f;
+        int i = (int)((u - MathF.Floor(u)) * n) % n, j = (int)((v - MathF.Floor(v)) * n) % n;
+        return (j * n + i) * 4;
+    }
+
+    /// <summary>Grasdichte auf der Fahrbahn (0..1) bei Verschleiß wear: Risse ab 0,45, Flickfugen ab 0,6. Ohne Karten 0.</summary>
+    public static float RissGras(float x, float z, float wear)
+    {
+        if (_rissA == null || wear < 0.45f) return 0;
+        float alt = Mathf.SmoothStep(0.1f, 0.9f, wear);
+        int ta = Texel(x, z, _rissNa), tb = Texel(x, z, _rissNb);
+        float k1 = _rissA[ta] / 255f * 0.25f, sd = _rissA[ta + 1] / 255f - 0.5f;
+        float g = 0;
+        if (_rissB[tb] / 255f >= 0.72f - 0.45f * alt) g = Math.Clamp(1f - k1 / 0.12f, 0, 1);
+        if (wear > 0.6f) g = MathF.Max(g, 0.7f * Math.Clamp(1f - MathF.Abs(sd) / 0.08f, 0, 1));
+        return g * Mathf.SmoothStep(0.45f, 0.9f, wear);
+    }
+
+    private static float Bilinear(Func<int, int, float> f, float x, float z, float half)
+    {
+        float gx = (x + half) / WorldGen.Cell, gz = (z + half) / WorldGen.Cell;
+        int i = (int)MathF.Floor(gx), j = (int)MathF.Floor(gz); float fx = gx - i, fz = gz - j;
+        return Mathf.Lerp(Mathf.Lerp(f(i, j), f(i + 1, j), fx), Mathf.Lerp(f(i, j + 1), f(i + 1, j + 1), fx), fz);
+    }
+
+    /// <summary>Straße: Randgras wie edge_grass im Shader (alte Straßen wachsen vom Rand zu) plus Rissgras.</summary>
+    private static float StrassenGras(WorldGen w, float x, float z)
+    {
+        if (w.Obstacles.Inside(x, z, 0.4f)) return 0;
+        float rm = Bilinear(w.RoadMaskAtIndex, x, z, w.Half), wear = Bilinear(w.WearAtIndex, x, z, w.Half);
+        float rand = (1f - Mathf.SmoothStep(0.12f, 0.12f + 0.9f * wear, rm)) * Mathf.SmoothStep(0.3f, 0.7f, wear);
+        return MathF.Max(rand, RissGras(x, z, wear));
+    }
+
     /// <summary>Wie dicht das Gras an einer Stelle wächst (0 kein Gras .. 1 voll). Auch für Tests.</summary>
     public static float Density(WorldGen w, float x, float z)
     {
         if (MathF.Abs(x) > w.Half - 4 || MathF.Abs(z) > w.Half - 4) return 0;
-        if (w.RoadMask(x, z) > 0.12f) return 0;
+        if (w.RoadMask(x, z) > 0.12f) return StrassenGras(w, x, z);
         float dirt = w.DirtMask(x, z);
         bool weg = dirt > 0.5f;   // Erdweg: Gras nur ausgedünnt (Ober-QS 9.12.: nicht ganz kahl)
         if (w.Slope(x, z) > 0.42f) return 0;

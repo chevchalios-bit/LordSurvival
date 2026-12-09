@@ -31,6 +31,8 @@ public static class Art
         // Asphalt (Leistungsprüfer #77): Risse/Flicken/Schlaglöcher/Korn als Karten, erzeugt mit tools/asphalt_zellen.py
         foreach (var k in new[] { "asph_a", "asph_b", "asph_korn" })
             Terrain.SetShaderParameter(k, GD.Load<Texture2D>($"res://assets/materials/strasse/{k}.png"));
+        GrassField.SetRissKarten(GD.Load<Texture2D>("res://assets/materials/strasse/asph_a.png")?.GetImage(),
+            GD.Load<Texture2D>("res://assets/materials/strasse/asph_b.png")?.GetImage());   // Rissgras (Ober-QS #77 P1-3)
 
         var fine = Noise(0.05f, 4, false, 3);
         var fineN = Noise(0.06f, 3, true, 4);

@@ -174,7 +174,7 @@ void fragment() {
 		grass = grass * wiese + laub * ba.r + aue * ba.g + nadel * ba.b + brand * ba.a + sand * bb.r + alpin * bb.g + oed * bb.b;
 	}
 	vec3 dirt = vec3(0.150, 0.115, 0.075) * (0.75 + 0.5 * g_fl);
-	vec3 asphalt = vec3(0.045, 0.045, 0.047) * (0.8 + 0.4 * n_hi);
+	vec3 asphalt = vec3(0.036, 0.033, 0.030) * (0.85 + 0.3 * n_hi);   // warmes Anthrazit (Ober-QS #77 R4, vorher 0,045 mit Blaustich)
 	vec3 rock = vec3(0.17, 0.16, 0.15) * (0.65 + 0.6 * n_mid);
 	vec3 snow = vec3(0.78, 0.80, 0.84);
 
@@ -345,19 +345,30 @@ void fragment() {
 		float edge_grass = smoothstep(1.0 - wear * 0.9, 1.05 - wear * 0.9, 1.0 - COLOR.g + (n_hi - 0.5) * 0.3) * smoothstep(0.3, 0.7, wear);
 		// Grundton: ausgeblichen mit Alter, großflächig fleckig; Korn ~5–15 mm, nur nah, schwach (wirkte sonst wie Schotter)
 		float fleck = clamp((n_mid * 0.6 + n_hi * 0.4 - 0.55) / 0.53, 0.0, 1.0);   // vorhandene Detailabfragen statt zwei Wertrauschen
-		vec3 worn = asphalt * mix(1.0, 1.6, alt * (0.55 + 0.45 * fleck));
-		// Korn: Splittmatrix ~1–3 cm und Textur ~8 cm, ausgeblendet erst ab 4–10 cm je Pixel (vorher nur nah: Fläche wirkte glatt wie Kunststoff)
-		float korn = (kt.r - 0.5) * (1.0 - smoothstep(0.015, 0.05, a_px)) + (kt.g - 0.5) * 0.7 * (1.0 - smoothstep(0.04, 0.1, a_px));
-		float splitt = smoothstep(0.86, 0.92, kt.b) * (1.0 - smoothstep(0.015, 0.04, a_px)) * (0.2 + 0.8 * alt);
-		worn *= 1.0 + 0.5 * korn;
-		worn = mix(worn, vec3(0.13, 0.125, 0.12), splitt * 0.35);
+		// Ober-QS #77 R4 P1-1/P1-2 (7-Days-Vergleich): dunkles, warmes Anthrazit; Ausbleichen nur in großen Verschleißwolken
+		// (n_lo ~77 m, n_mid ~11 m) statt gleichmäßig, Korn fein und nur nah, Ölflecken (1–2 m, dunkel, glatter)
+		float wolke = smoothstep(0.25, 0.85, clamp((n_lo * 0.55 + n_mid * 0.45 - 0.55) / 0.53, 0.0, 1.0));
+		vec3 worn = asphalt * mix(1.0, 1.75, alt * (0.15 + 0.85 * wolke) * (0.8 + 0.2 * fleck));
+		float oel = smoothstep(0.8, 0.92, clamp((n_hi - 0.55) / 0.53, 0.0, 1.0)) * smoothstep(0.45, 0.7, clamp((n_mid - 0.55) / 0.53, 0.0, 1.0)) * (1.0 - flick);
+		worn = mix(worn, vec3(0.016, 0.015, 0.014), oel * 0.75);
+		// Korn: Splittmatrix 1–3 cm nur bis ~1,2 cm je Pixel, 8-cm-Struktur schwach bis 3 cm je Pixel (vorher Salz und Pfeffer bis 10 cm)
+		float korn = (kt.r - 0.5) * (1.0 - smoothstep(0.004, 0.012, a_px)) + (kt.g - 0.5) * 0.5 * (1.0 - smoothstep(0.01, 0.03, a_px));
+		float splitt = smoothstep(0.88, 0.93, kt.b) * (1.0 - smoothstep(0.004, 0.012, a_px)) * (0.2 + 0.8 * alt);
+		worn *= 1.0 + 0.22 * korn;
+		worn = mix(worn, vec3(0.11, 0.105, 0.10), splitt * 0.2);
 		worn = mix(worn, asphalt * (0.9 + 0.2 * fleck), flick);
 		worn = mix(worn, vec3(0.012), flick_fuge * 0.7);
 		worn = mix(worn, vec3(0.010), crack);
 		worn = mix(worn, grass * 0.45, crack * smoothstep(0.6, 0.95, wear) * smoothstep(0.55, 0.75, n_hi) * 0.7);   // Gras in alten Rissen
 		worn = mix(worn, worn * 0.55, pot_rim);                                // ausgebrochener Rand
-		worn = mix(worn, mix(dirt * 0.45, vec3(0.03), 0.5) * (1.0 + 0.9 * korn) + vec3(0.06) * splitt, pothole);   // Grund: Splitt/Erde mit Korn, dunkel
-		road_rau = korn * 0.1 - 0.06 * flick;
+		// Schlaglochgrund (Bild-QS R4 P1-4: nach dem Backen glatte braune Teller): Korn ungedämpft, grober Splitt, nasse Senke dunkler
+		float pk = kt.r * 0.6 + kt.g * 0.4;
+		float p_spl = smoothstep(0.66, 0.9, kt.b) * (0.6 + 0.4 * kt.r);
+		vec3 p_grund = mix(dirt * 0.4, vec3(0.035, 0.032, 0.03), 0.55) * (0.55 + 0.9 * pk);
+		p_grund = mix(p_grund, vec3(0.075, 0.07, 0.065) * (0.7 + 0.6 * kt.g), p_spl * 0.45);   // Splitt gedeckt (R5: helle Flecken wirkten wie Tarnmuster)
+		p_grund *= mix(0.75, 1.0, smoothstep(0.2, 0.8, pd));                  // Mitte tiefer/dunkler
+		worn = mix(worn, p_grund, pothole);
+		road_rau = korn * 0.06 - 0.06 * flick - 0.25 * oel + pothole * (0.1 * pk);
 		// Relief in Weltkoordinaten: Mulde neigt zum Zellpunkt hin, Rand als Kante; Korn als Mikrorelief
 		road_bump = vec3(-pot_rich.x, 0.0, -pot_rich.y) * (0.9 * pothole * smoothstep(0.2, 0.9, pd) - 0.5 * pot_rim);   // Mulde neigt nach innen, Bruchkante nach außen
 		road_m = COLOR.g * (1.0 - edge_grass);

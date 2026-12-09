@@ -3537,28 +3537,30 @@ public static partial class TestRunner
 
     private static void GrassTest()
     {
-        // Gras (M6-04): nie auf Straßen und in Gebäuden, auf freien Wiesen dicht, gleich je Seed
+        // Gras (M6-04): in Gebäuden nie, auf freien Wiesen dicht, gleich je Seed. Auf Straßen (Ober-QS #77 P1-3) nur auf alten
+        // Abschnitten (Verschleiß ≥ 0,3) in Rissen und am Rand, insgesamt licht; neue Straßen bleiben kahl
         var problems = new List<string>(); var parts = new List<string>();
         foreach (var seed in new[] { "LORD-16", "A1", "B2", "C3", "D4" })
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
-            int road = 0, bld = 0, open = 0, grassy = 0;
+            int road = 0, roadN = 0, roadDicht = 0, bld = 0, open = 0, grassy = 0;
             var r = new Rng(77);
             for (int k = 0; k < 6000; k++)
             {
                 float x = r.Range(-w.Half + 10, w.Half - 10), z = r.Range(-w.Half + 10, w.Half - 10);
                 float d = GrassField.Density(w, x, z);
-                if (w.RoadMask(x, z) > 0.3f && d > 0) road++;
+                if (w.RoadMask(x, z) > 0.3f) { roadN++; if (d > 0 && w.WearAtIndex((int)MathF.Round((x + w.Half) / WorldGen.Cell), (int)MathF.Round((z + w.Half) / WorldGen.Cell)) < 0.3f) road++; if (d > 0.5f) roadDicht++; }
                 if (w.Obstacles.Inside(x, z) && d > 0) bld++;
                 if (w.SettlementAt(x, z, 20f) == null && w.RoadMask(x, z) < 0.01f && w.Forest(x, z) < 0.2f && w.Slope(x, z) < 0.25f) { open++; if (d > 0.5f) grassy++; }
             }
-            if (road > 0) problems.Add($"{seed}: {road} Grasstellen auf Straßen");
+            if (road > 0) problems.Add($"{seed}: {road} Grasstellen auf neuen Straßen");
+            if (roadN > 0 && roadDicht > roadN * 0.25f) problems.Add($"{seed}: Straße zu {roadDicht / (float)roadN:P0} dicht bewachsen");
             if (bld > 0) problems.Add($"{seed}: {bld} Grasstellen in Gebäuden");
             float share = open > 0 ? grassy / (float)open : 0;
             if (share < 0.6f) problems.Add($"{seed}: freie Wiese nur zu {share:P0} bewachsen");
             parts.Add($"{seed} Wiese {share:P0}");
         }
-        Check("Gras: nicht auf Straßen und in Gebäuden, freie Wiesen bewachsen", problems.Count == 0,
+        Check("Gras: auf Straßen nur alt in Rissen/am Rand, nicht in Gebäuden, freie Wiesen bewachsen", problems.Count == 0,
             (problems.Count == 0 ? "" : string.Join("; ", problems.Take(4)) + " · ") + string.Join(", ", parts));
     }
 

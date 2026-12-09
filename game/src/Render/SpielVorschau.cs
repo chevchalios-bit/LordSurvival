@@ -34,6 +34,7 @@ public partial class SpielVorschau : Node3D
     private readonly List<Image> _bilder = new();
 
     private string A(string k, string d) => _a.TryGetValue(k, out var v) && v.Count > 0 ? v[^1] : d;
+    private float _strB, _strV;   // --strasse für das Vorschau-Gras
     private float F(string k, float d) => float.TryParse(A(k, ""), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var f) ? f : d;
 
     public override void _Ready()
@@ -251,6 +252,7 @@ public partial class SpielVorschau : Node3D
         var sg = A("strasse", "").Split(',');
         float strB = sg.Length >= 1 && sg[0] != "" ? float.Parse(sg[0], CultureInfo.InvariantCulture) : 0f;
         float strV = sg.Length >= 2 ? float.Parse(sg[1], CultureInfo.InvariantCulture) : 0f;
+        _strB = strB; _strV = strV;
         int N = wegB > 0 || strB > 0 ? 128 : 64; float S = wegB > 0 || strB > 0 ? 2f : 4f, H = N * S / 2f;
         Color Farbe(Vector3 p) => strB > 0 && MathF.Abs(p.X) <= strB / 2f + 0.01f ? new Color(0, 1, strV, 1)
             : wegB > 0 && MathF.Abs(p.X) <= wegB / 2f + 0.01f ? new Color(0.84f, 0, wegV, 1) : new Color(0, 0, 0, 1);
@@ -300,7 +302,14 @@ public partial class SpielVorschau : Node3D
             {
                 float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;   // wie GrassField: kein Raster
                 if (px * px + pz * pz < r * r) continue;
-                if (_a.ContainsKey("strasse") && MathF.Abs(px) < F("strasse", 0f) / 2f + 1f) continue;   // kein Gras auf der Fahrbahn
+                // Fahrbahn wie GrassField.StrassenGras: Rand wächst mit dem Verschleiß zu, sonst nur Rissgras (vorher: F("strasse") las
+                // „8,0.85“ nicht → Gras gleichmäßig auf der Fahrbahn, Ober-QS #77 P1-3)
+                if (_strB > 0 && MathF.Abs(px) < _strB / 2f + 1f)
+                {
+                    float rm = Math.Clamp((_strB / 2f + 1f - MathF.Abs(px)) / 2f, 0f, 1f);
+                    float rand = (1f - Mathf.SmoothStep(0.12f, 0.12f + 0.9f * _strV, rm)) * Mathf.SmoothStep(0.3f, 0.7f, _strV);
+                    if ((float)rng.Next() > MathF.Max(rand, GrassField.RissGras(px, pz, _strV))) continue;
+                }
                 if (_a.ContainsKey("weg"))
                 {
                     // wie GrassField.Density: Erdmaske fällt im 2-m-Raster zur Seite linear ab; auf dem Weg dünn, am Rand abnehmend
