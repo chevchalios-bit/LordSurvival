@@ -127,6 +127,8 @@ internal static class Musterhaus
         // Geländer oben am Treppenloch (Flurseite x 6)
         // Brüstung am Treppenloch: ganze offene Seite (Flur, x 6) über z 7–9; Austritt ist die Seite z 6
         foreach (int lz in new[] { 7, 8, 9 }) Set(6, Up, lz, Railing, BMat.Holz, 1, Part.Gelaender);
+        // Stirnbohle an der Lochkante (Bild-QS R1d): geschlossene Blende unter der Bodenkante, Brüstungsstäbe enden darauf
+        { var (bx, bz) = L(7, 7); p.Props.Add((new Vector3(bx - 0.02f, Up + 0.25f - 0.2f, bz + 1.5f), new Vector3(0.04f, 0.4f, 3.0f), "Stirnbohle", Mat.Wood)); }
         // Durchgehender Handlauf über dem Lauf (Ober-QS R1c P1: 0,9–1,0 m über den Stufenkanten, Antritt bis oben) mit Stäben, an der Flurseite
         {
             var (hx, hz) = L(7, 10);
