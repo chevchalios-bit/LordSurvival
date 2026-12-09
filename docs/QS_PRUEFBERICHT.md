@@ -27,3 +27,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - Discord nächste Nummer 400.
 
 ## Verlauf ab 9.12. 12:35 Berlin (davor: docs/archiv/QS_PRUEFBERICHT_9-12-1100_bis_1235.md)
+- 9.12. 12:37 Berlin: PR #76 Kopf 23f9801e mit Bildern (bloecke/rinne_76/), 12 Formen (fr_s2/wfr_* raus, kommen mit Anstrich je Seite). Fach-QS parallel informiert.
