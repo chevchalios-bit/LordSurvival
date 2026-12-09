@@ -105,7 +105,7 @@ public partial class WaffenVorschau : Node3D
                     At(n + 1.6f, () => { GD.Print($"FEST {w} {p:0.00} links-Abstand {_rig.GripErrL * 1000f:0} mm Handgelenk R {_rig.WristR:0} L {_rig.WristL:0} Clip-Gewicht {_rig.ClipGewicht:0.00} Rest Handgelenk {_rig.ClipRestWrist * 1000f:0} mm Achse {_rig.ClipRestAchse:0.0}° links {_rig.ClipRestWristL * 1000f:0} mm rechts bei {_rig.ClipSchub * 1000f:0} mm, links längs {_rig.ClipDClip * 1000f:0} quer {_rig.ClipLinksQuer * 1000f:0} mm Griff(Kamera) {_cam.ToLocal(_rig.GripR.GlobalPosition)} Rig {_rig.Transform.Origin} Kamera-FOV {_cam.Fov}"); GD.Print("SICHT " + w + " " + p.ToString("0.00") + " Griffmitte " + _rig.GriffMitteMm.ToString("0") + " mm " + _rig.SichtWerte(_cam).text); Shot($"fest_{w}_{p:0.00}"); });
                     At(n + 1.65f, () =>
                     {
-                        var t = _rig.GripR.GlobalPosition; var b = _cam.GlobalBasis;
+                        var t = (OS.GetEnvironment("LS_SEITE_L") == "1" && _rig.GripL != null ? _rig.GripL : _rig.GripR).GlobalPosition; var b = _cam.GlobalBasis;
                         _obs.GlobalTransform = Transform3D.Identity.Translated(t + b * new Vector3(0.6f, 0.15f, -0.5f).Normalized() * 0.35f).LookingAt(t, b * Vector3.Up);
                         _obs.Current = true;
                     });

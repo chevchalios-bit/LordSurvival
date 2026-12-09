@@ -88,6 +88,9 @@ public partial class WeaponRig : Node3D
     {
         ProcessPriority = -100;   // vor dem Skelett rechnen, damit Hand und Waffe im selben Bild stehen
         Name = "WeaponRig";
+        // Bild-QS 9.12. (P1 Waffe verlässt die Hand im Schwung): Waffe und Arme werden in _Process gesetzt, die Knochen wirken sofort.
+        // Mit Physik-Interpolation (project.godot) liefen Knoten und Knochen in schneller Bewegung auseinander → hier immer aus.
+        PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
         AddChild(_weapon); AddChild(_virtL); AddChild(_restL);
         _weapon.AddChild(_virtR);
         _restL.Position = new Vector3(-0.30f, -0.70f, -0.02f);
