@@ -68,3 +68,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 17:34 Berlin: ENDFREIGABE spiegel_blind (Maßstab, Bild-QS, Bau/Welt R69h FREI; CC BY 4.0 MOJackal → LIZENZEN). Discord 428. Möbelpaket R5 komplett; nur fernseher_roehre offen (Emblem).
 - 9.12. 17:34 Berlin: fernseher_roehre Neubild Bild-QS FREI (nur Piktogramme) + Bau/Welt R69g + Maßstab 1×1 → ENDFREIGABE wieder gültig (Discord 424 bleibt korrekt). Musterhaus-Paket R5 komplett endfreigegeben.
 - 9.12. 17:45 Berlin: ENDFREIGABE regal_1/2/3 auf 1,00 (M-47; Maßstab, Bau/Welt R69i, Bild-QS FREI). Auflage: QS_CHECK-Maßzeilen regal_1/2 tauschen (glb/Bild richtig). P2 regal_1 Rückseite an Wand im Musterhaus belegen. Discord 429. M-47 offen nur schrank_gross.
+- 9.12. 17:52 Berlin: ENDFREIGABE schrank_gross (H 2,00, 2×2×1; Maßstab/Bau-Welt R69j/Bild-QS FREI). M-47 vollständig erledigt. P2 Schrank zu edel. Discord 430.
