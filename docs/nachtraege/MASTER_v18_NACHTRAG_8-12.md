@@ -83,3 +83,6 @@ Haustür/Haupteingang, Einfahrt, Garage/Tor und Parkplätze liegen an der Straß
 
 ## S5. Feuer im Kamin muss möglich sein (Lord 9.12. 06:06 Berlin: „Solche Muster Kamine, sollten die Ausmaße und colliosion besitzen das man in der Öffnung später wirklich ein Feuer platzieren kann“)
 Brennraum hohl in Geometrie und Kollision, Präzisierung Lord 06:06 „Feuer 1x1 Block, wie in der Vorlage“: der Brennraum ist eine ganze freie Blockzelle (1 × 1 × 1 m, im Raster), ebener Zellenboden, keine Kollision darin; ein Feuer-Block muss sich dort setzen lassen. Verstoß = P1 (Prüfliste S-Feuerstelle).
+
+## S6 Griff-Zielbild Nahkampf (9.12. 08:55 Berlin, Ober-QS nach Lord)
+Lord 9.12.: „vor allem die Griff/Handposition geht gar nicht“. Für Nahkampf in Ruhe/Halten gilt Lords Zielbild (referenz/griffe_ziel_lord_8-12/, nahkampf_griff_lord_8-12/): Hand voll im Bild, Fingerkuppen sichtbar am Stiel, Handfläche zur Kamera bis +0,7 bei geschlossener Faust, Handgelenk ≤25°. Ersetzt für Nahkampf-Ruhe die Prüfregel „Handfläche < 0“ (Liste D, D-Zielbild).

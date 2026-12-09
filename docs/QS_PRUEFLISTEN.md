@@ -118,6 +118,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Haut nach Palette, Hände mit Detail, kein Plastikglanz.
 
 - [ ] (Ober-QS 9.12. 06:40, nur Grundgerüst/Nachtrag Q) Handfläche beim Ausholen bis +0,3 hinnehmbar, wenn Faust geschlossen und nichts sichtbar vom Griff absteht; in Ruhe Liste D streng; Finale: Liste D in jeder Phase.
+- [ ] **D-Zielbild (Ober-QS 9.12. 08:55, Lord 9.12. „Griff/Handposition geht gar nicht“, Zielbilder referenz/griffe_ziel_lord_8-12/ + nahkampf_griff_lord_8-12/; Rangfolge Lord vor Prüfregel):** Nahkampf in Ruhe/Halten wie Lords Zielbild: Greifhand voll im Bild (mittig rechts, etwa 35–45 % über dem unteren Rand), Unterarm von rechts unten, Stiel diagonal, Fingerkuppen sichtbar am Stiel. Handfläche zur Kamera (HK) bis +0,7 erlaubt, wenn die Faust geschlossen ist: keine Lücke >2 mm, kein abstehender Finger, nichts durchdringt den Stiel, keine gestreckten Hautdreiecke, Daumen über dem Zeigefinger. Handgelenk Ruhe ≤25° bleibt. Pflicht: Tafel Ruhe neben dem Zielbild; Hand nur am Bildrand = P1. Gilt ab sofort, ersetzt für Nahkampf-Ruhe die Regel HK < 0.
 
 ## E. Welt (01e, Z.203–231)
 
