@@ -66,6 +66,7 @@ Privatprojekt, Namensnennung nach CC BY 4.0:
 | wc | Toilet (Lowpoly-Fassung) | Osian3D | CC BY 4.0 | Fab/Sketchfab |
 | badewanne | Simple Bathtub | neverfollow81 | CC BY 4.0 | https://sketchfab.com/3d-models/simple-bathtub-4f0df513307e4d8b958345570f6cf5b0 |
 | waschbecken | Bathroom Sink Cabinet | jimbogies | CC BY 4.0 | Sketchfab |
+| spiegel_blind | Worn Victorian Mirror (Antique Mirror) | MOJackal | CC BY 4.0 | Sketchfab |
 | bett_doppel | Bed with a bed cover | Helindu.Art | CC BY 4.0 (vorsorglich, Fab gratis) | Fab/Sketchfab |
 
 Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (Max3d); esstisch, k_* (Old Worn Furniture Pack); fernseher_roehre (CRT TV). Eigenes Modell: kuehlschrank_alt (Asset-Thread).

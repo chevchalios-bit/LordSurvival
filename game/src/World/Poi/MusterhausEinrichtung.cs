@@ -143,7 +143,7 @@ internal static class MusterhausEinrichtung
 
         // ============================================================ OG (Grundriss POI-Designer 0bf87f00): Eltern hinten links, Kinder hinten rechts,
         // Querflur vorn links (z 5,625–7,375), Bad vorn links (z 7,625–10,375), Treppenflur vorn rechts. Nicht eingesetzt (Maßstab M-47, bis
-        // Nachlieferung): regal_1/2/3, schrank_gross, waschbecken, k_*.
+        // Nachlieferung): regal_1/2/3, schrank_gross.
 
         // ---- Elternschlafzimmer (x 0,625–4,375, z 0,625–5,375), Tür z 5 bei x 2–3, Fenster West z 2–3, Giebel x 2–3
         // Doppelbett 2×2 mit dem Kopfteil an der Innenwand x 4 (Zellen ab Wand x 2,4–4,4, z 2–4), Nachttische 1×1 beidseits (z 1 und z 4),
@@ -188,6 +188,7 @@ internal static class MusterhausEinrichtung
         M("badewanne", 2.0f, fu, 10.375f - Wand - 0.392f, N);
         M("wc", 4.375f - Wand - 0.357f, fu, 9.5f, Wd);
         M("waschbecken", 1.5f, fu, 7.625f + Wand + 0.30f, S);                          // 1×1 (R2, Ober-QS frei), Rückseite an der Wand z 7
+        M("spiegel_blind", 1.5f, fu + 1.60f - 0.45f, 7.625f + 0.01f, S);               // über dem Becken, Mitte 1,60 m, ohne Lücke an der Wand (Ober-QS)
         M("haengeleuchte", 2.4f, fu + HO, 9.0f, S);
         D("teppich_klein_v02", 2.0f, fu, 8.7f, E);
         D("eimer_holz", 0.95f, fu, 9.3f, S);
