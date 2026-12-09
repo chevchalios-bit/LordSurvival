@@ -634,6 +634,80 @@ public sealed partial class WorldGen
         return null;
     }
 
+    /// <summary>Lord 9.12. (Prüfliste S-Straße): Haustür, Einfahrt und Parkplätze liegen an der Straßenseite. Ab 3.1 dreht diese Runde
+    /// Häuser außerhalb der geplanten Ortsstraßen (Dorfränder, Weiler, Einzellagen), deren Tür keine Straße sieht, zur nächsten Straße.
+    /// Scheunen und Schuppen bleiben zum Hof gerichtet.</summary>
+    private List<(Vector2 a, Vector2 e, float hw)> _faceSegs;
+    private float RayToRoad(Vector2 from, Vector2 dir, float max)
+    {
+            var segs = _faceSegs ??= Roads.SelectMany(rd => Enumerable.Range(0, Math.Max(0, rd.Points.Count - 1)).Select(k => (a: rd.Points[k], e: rd.Points[k + 1], hw: rd.Width / 2 + 0.5f))).ToList();
+            var near = segs.Where(x => MathF.Min(x.a.DistanceTo(from), x.e.DistanceTo(from)) < max + x.a.DistanceTo(x.e)).ToList();
+            for (float t = 0.5f; t < max; t += 0.5f)
+            {
+                var q = from + dir * t;
+                foreach (var (a, e, hw) in near) { var ab = e - a; float u = Math.Clamp((q - a).Dot(ab) / MathF.Max(ab.LengthSquared(), 1e-4f), 0, 1); if ((a + ab * u).DistanceTo(q) < hw) return t; }
+            }
+            return float.MaxValue;
+    }
+
+    /// <summary>Garage nur, wenn vor dem Tor eine Straße liegt (S-Straße): Tor auf Höhe der Hausfront an der Garagenseite.</summary>
+    private void DropBlindGarages31()
+    {
+        _faceSegs = null;
+        foreach (var b in Settlements.SelectMany(t => t.Buildings).Where(x => x.GarageSide >= 0))
+        {
+            var fp = b.Plot; var o = SideOut(b.DoorSide); var g = SideOut(b.GarageSide);
+            var front = fp.GetCenter() + o * ((b.DoorSide is 1 or 3 ? fp.Size.X : fp.Size.Y) / 2);
+            var gate = front + g * ((b.GarageSide is 1 or 3 ? fp.Size.X : fp.Size.Y) / 2 + 2f);
+            if (RayToRoad(gate, o, 50f) == float.MaxValue) b.GarageSide = -1;
+        }
+    }
+
+    private void FaceRoads31()
+    {
+        _faceSegs = null;
+        foreach (var s in Settlements.Where(x => x.Type is not (SettlementType.Town or SettlementType.City)))
+            foreach (var b in s.Buildings.Where(x => x.Kind is not (BuildingKind.Barn or BuildingKind.Shed or BuildingKind.GasStation or BuildingKind.RestStop)))
+            {
+                var fp = b.Plot;
+                Vector2 SideMid(int sd) => sd switch { 0 => new Vector2(fp.GetCenter().X, fp.Position.Y), 1 => new Vector2(fp.End.X, fp.GetCenter().Y), 2 => new Vector2(fp.GetCenter().X, fp.End.Y), _ => new Vector2(fp.Position.X, fp.GetCenter().Y) };
+                if (RayToRoad(SideMid(b.DoorSide), SideOut(b.DoorSide), 50f) < float.MaxValue) continue;
+                int best = -1; float bd = float.MaxValue;
+                for (int sd = 0; sd < 4; sd++) { float d = RayToRoad(SideMid(sd), SideOut(sd), 50f); if (d < bd) { bd = d; best = sd; } }
+                if (best < 0)
+                {
+                    // keine Straße in Sicht (Weiler, Einzellage): Tür zur nächsten Straße drehen und eine Hofzufahrt (Feldweg) anlegen
+                    RayToRoad(fp.GetCenter(), Vector2.Right, 0f); var segs = _faceSegs; var c = fp.GetCenter(); Vector2 np = c; float nd = float.MaxValue;
+                    foreach (var (a, e, _) in segs) { var ab = e - a; float u = Math.Clamp((c - a).Dot(ab) / MathF.Max(ab.LengthSquared(), 1e-4f), 0, 1); var q = a + ab * u; float d = q.DistanceTo(c); if (d < nd) { nd = d; np = q; } }
+                    if (nd > 150f) continue;
+                    var to = (np - c).Normalized(); float bdot = -2f;
+                    for (int sd = 0; sd < 4; sd++) { float dv = SideOut(sd).Dot(to); if (dv > bdot) { bdot = dv; best = sd; } }
+                    var start = SideMid(best) + SideOut(best) * 1.5f; var bend = start + SideOut(best) * 6f;
+                    var pts = new List<Vector2> { start, bend, np };
+                    bool blocked = false;
+                    for (int k = 0; k + 1 < pts.Count && !blocked; k++)
+                        for (float u = 0; u <= 1f; u += 0.05f) { var q = pts[k].Lerp(pts[k + 1], u); if (Settlements.Any(t => t.Buildings.Any(o => o != b && o.Plot.Grow(1.5f).HasPoint(q))) || Wet(q)) { blocked = true; break; } }
+                    if (blocked) continue;
+                    var drive = new Road { Class = RoadClass.Feldweg, Width = 3.4f, Name = "Hofzufahrt " + s.Name };
+                    // alle 2 m ein Punkt, Steigung vom Straßenanschluss aus auf das Feldweg-Maß begrenzt
+                    for (int k = 0; k + 1 < pts.Count; k++)
+                    {
+                        int n = Math.Max(1, (int)(pts[k].DistanceTo(pts[k + 1]) / 2f));
+                        for (int u = 0; u < n; u++) drive.Points.Add(pts[k].Lerp(pts[k + 1], u / (float)n));
+                    }
+                    drive.Points.Add(pts[^1]);
+                    foreach (var v in drive.Points) drive.Heights.Add(Height(v.X, v.Y));
+                    float gmax = MaxGrade(RoadClass.Feldweg) * 0.9f;
+                    for (int k = drive.Points.Count - 2; k >= 0; k--) { float l = drive.Points[k].DistanceTo(drive.Points[k + 1]) * gmax; drive.Heights[k] = Math.Clamp(drive.Heights[k], drive.Heights[k + 1] - l, drive.Heights[k + 1] + l); }
+                    Roads.Add(drive);
+                    StampRoad(drive, false);
+                    _faceSegs = null;
+                }
+                b.DoorSide = best; b.LotAccess = best;
+                if (b.GarageSide == best || b.GarageSide == (best + 2) % 4) b.GarageSide = -1;   // Garage nur an der Seitenwand, Tor nach vorn
+            }
+    }
+
     /// <summary>Lord 8.12. (Zielbilder Z01, Z19): Holzmasten mit durchhängenden Freileitungen entlang der Straßen in Orten und
     /// bis 120 m davor, je Straße auf einer Seite, alle 36–44 m; Hausanschlüsse von den Masten zu nahen Häusern.</summary>
     public const float PoleHeight = 7.8f;

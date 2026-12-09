@@ -21,12 +21,18 @@ public static partial class TestRunner
         var report = new System.Text.StringBuilder();
         int rounds = 0, citiesRound = 0, cities = 0, townsRound = 0, townsN = 0, parks = 0, townsPark = 0, curved = 0, lanes = 0, steep = 0, segs = 0;
         double axisLen = 0, allLen = 0;
-        var civicOk = new Dictionary<BuildingKind, int>(); var civicMiss = new List<string>(); int civicBad = 0; int trees = 0, treeBad = 0, wrecks = 0, wreckBad = 0; double townStreetM = 0; var genMs = new List<double>(); int townHouses = 0, townHouseN = 0, poles = 0, poleBad = 0, wires = 0, wireBad = 0, wireLow = 0, poleTowns = 0, poleTownsOk = 0; float ringCv = 0; int ringN = 0, treeInHouse = 0;
+        var civicOk = new Dictionary<BuildingKind, int>(); var civicMiss = new List<string>(); int civicBad = 0; int trees = 0, treeBad = 0, wrecks = 0, wreckBad = 0; double townStreetM = 0; var genMs = new List<double>(); int sDoors = 0, sDoorBad = 0, sGar = 0, sGarBad = 0, sPark = 0, sParkBad = 0; string sEx = ""; int townHouses = 0, townHouseN = 0, poles = 0, poleBad = 0, wires = 0, wireBad = 0, wireLow = 0, poleTowns = 0, poleTownsOk = 0; float ringCv = 0; int ringN = 0, treeInHouse = 0;
         foreach (var seed in TownSeeds)
         {
             var genSw = System.Diagnostics.Stopwatch.StartNew();
             var w = new WorldGen(new WorldConfig { Seed = seed });
             genMs.Add(genSw.Elapsed.TotalMilliseconds);
+            if (Array.IndexOf(TownSeeds, seed) < 8)
+            {
+                var sf = StreetFacing(w);
+                sDoors += sf.doors; sDoorBad += sf.doorBad; sGar += sf.gar; sGarBad += sf.garBad; sPark += sf.park; sParkBad += sf.parkBad;
+                if (sf.ex.Length > 0 && sEx.Length < 3000) sEx += $"{seed}: {sf.ex}";
+            }
             // Strommasten (Lord Z01/Z19): nicht in Gebäuden/auf Fahrbahn, Leitungen nicht durch Häuser
             var allB = w.Settlements.SelectMany(t => t.Buildings).ToList();
             foreach (var pm in w.RoadProps.Where(x => x.Kind == PropKind.Strommast))
@@ -206,12 +212,16 @@ public static partial class TestRunner
         if (ringCvM < 0.06f) problems.Add($"Waldrand um Dörfer fast kreisrund (Streuung {ringCvM:P0}, Soll ≥ 6 %)");
         if (treeInHouse > 0) problems.Add($"{treeInHouse} Gebäude ohne Baumrodung");
         if (wireLow > 0) problems.Add($"{wireLow} Leitungen zu tief (M-44: Fahrbahn ≥ 5,0 m, Gelände ≥ 3,5 m)");
+        // Lord 9.12. S-Straße (P1): höchstens 1 % Einzellagen am Feldweg ohne Straße in Sicht
+        if (sDoorBad > sDoors / 100) problems.Add($"{sDoorBad} von {sDoors} Haustüren ohne Straße davor ({sEx})");
+        if (sGarBad > 0) problems.Add($"{sGarBad} von {sGar} Garagentoren ohne Straße davor");
+        if (sParkBad > 0) problems.Add($"{sParkBad} von {sPark} Parkplätzen ohne Straßenanschluss");
         if (poleBad > 0) problems.Add($"{poleBad} Strommasten in Gebäuden oder auf der Fahrbahn");
         if (wireBad > 0) problems.Add($"{wireBad} von {wires} Leitungen durch Gebäude");
         if (poleTownsOk < poleTowns * 0.9f) problems.Add($"Strommasten nur in {poleTownsOk}/{poleTowns} Orten");
         if (treeBad > 0) problems.Add($"{treeBad} Ortsbäume in Gebäuden oder auf der Fahrbahn");
         if (trees < towns * 20) problems.Add($"zu wenige Ortsbäume {trees}");
-        string natural = $"Wracks {wrecks} ({wPer100:0.0} je 100 m Ortsstraße, in Gebäuden {wreckBad}); Großbauten: Supermarkt {supermarkets}/{towns}, Feuerwache {civicOk.GetValueOrDefault(BuildingKind.FireStation)}, Polizei {civicOk.GetValueOrDefault(BuildingKind.Police)}, Schule {civicOk.GetValueOrDefault(BuildingKind.School)} (je von {towns}), Krankenhaus {civicOk.GetValueOrDefault(BuildingKind.Hospital)}/{cities}; Ortsbild: Ortsbäume {trees} (in Bauten/auf Fahrbahn {treeBad}), Waldrand-Streuung Dörfer {ringCvM:P0}, Häuser je Kleinstadt Ø {(townHouseN > 0 ? townHouses / (float)townHouseN : 0):0}, Strommasten {poles} (in {poleTownsOk}/{poleTowns} Orten, falsch {poleBad}), Leitungen {wires} (durch Häuser {wireBad}, zu tief {wireLow}), Weltgenerierung Median {genMs.OrderBy(v => v).ElementAt(genMs.Count / 2) / 1000:0.0} s (max {genMs.Max() / 1000:0.0} s), {curvedShare:P0} der Ortsstraßen geschwungen, {axisShare:P0} achsgerade, steil {steep}/{segs}, Kreisverkehr Städte {citiesRound}/{cities}, Kleinstädte {townsRound}/{townsN}, Parks {parks} (in {townsPark}/{towns} Orten), ";
+        string natural = $"Wracks {wrecks} ({wPer100:0.0} je 100 m Ortsstraße, in Gebäuden {wreckBad}); Großbauten: Supermarkt {supermarkets}/{towns}, Feuerwache {civicOk.GetValueOrDefault(BuildingKind.FireStation)}, Polizei {civicOk.GetValueOrDefault(BuildingKind.Police)}, Schule {civicOk.GetValueOrDefault(BuildingKind.School)} (je von {towns}), Krankenhaus {civicOk.GetValueOrDefault(BuildingKind.Hospital)}/{cities}; Ortsbild: Ortsbäume {trees} (in Bauten/auf Fahrbahn {treeBad}), Waldrand-Streuung Dörfer {ringCvM:P0}, Häuser je Kleinstadt Ø {(townHouseN > 0 ? townHouses / (float)townHouseN : 0):0}, Ausrichtung zur Straße (8 Seeds): Türen {sDoors - sDoorBad}/{sDoors}, Garagentore {sGar - sGarBad}/{sGar}, Parkplätze {sPark - sParkBad}/{sPark}; Strommasten {poles} (in {poleTownsOk}/{poleTowns} Orten, falsch {poleBad}), Leitungen {wires} (durch Häuser {wireBad}, zu tief {wireLow}), Weltgenerierung Median {genMs.OrderBy(v => v).ElementAt(genMs.Count / 2) / 1000:0.0} s (max {genMs.Max() / 1000:0.0} s), {curvedShare:P0} der Ortsstraßen geschwungen, {axisShare:P0} achsgerade, steil {steep}/{segs}, Kreisverkehr Städte {citiesRound}/{cities}, Kleinstädte {townsRound}/{townsN}, Parks {parks} (in {townsPark}/{towns} Orten), ";
         string detail = natural + $"20 Seeds: {towns} Städte (Markt {markets}, Supermarkt {supermarkets}, Parkplätze {parking}, Kirche am Markt {churchOk}/{church}), Dörfer mit Dorfplatz {dorfplatz}/{villages}, "
             + $"Wohngrundstücke {homes} (Garage {garShare:P0}, an der Straße {frontShare:P0}), Tankstelle an Durchgangsstraße {gasOk}/{gas}, Zaunzellen {fences}, "
             + $"Überlappung {lotOverlap}, auf Fahrbahn {lotRoad}, Gebäude außerhalb {outside}, Zaun im Haus {fenceInHouse}, Zaun auf Fahrbahn {fenceOnRoad}, Tür ohne Tor {doorBlocked}";
@@ -345,6 +355,59 @@ public static partial class TestRunner
         foreach (var s in w.Settlements)
             foreach (var b in s.Buildings) { Mix((float)b.Kind); Mix(b.Center.X); Mix(b.Center.Y); Mix(b.Size.X); Mix(b.Size.Y); Mix(b.DoorSide); Mix((float)b.State); Mix(b.Lot.Position.X); Mix(b.Lot.Size.X); Mix(b.Porch); Mix(b.AnnexSide); }
         return h;
+    }
+
+    /// <summary>Lord 9.12. Prüfliste S-Straße: Tür, Garagentor und Parkplatz sehen bzw. berühren eine Straße.</summary>
+    private static (int doors, int doorBad, int gar, int garBad, int park, int parkBad, string ex) StreetFacing(WorldGen w)
+    {
+        var segs = w.Roads.SelectMany(rd => Enumerable.Range(0, Math.Max(0, rd.Points.Count - 1)).Select(k => (a: rd.Points[k], e: rd.Points[k + 1], hw: rd.Width / 2 + 0.5f))).ToList();
+        bool Ray(Vector2 from, Vector2 dir, float max)
+        {
+            var near = segs.Where(x => MathF.Min(x.a.DistanceTo(from), x.e.DistanceTo(from)) < max + x.a.DistanceTo(x.e)).ToList();
+            for (float t = 0.5f; t < max; t += 0.5f)
+            {
+                var q = from + dir * t;
+                foreach (var (a, e, hw) in near) { var ab = e - a; float u = Math.Clamp((q - a).Dot(ab) / MathF.Max(ab.LengthSquared(), 1e-4f), 0, 1); if ((a + ab * u).DistanceTo(q) < hw) return true; }
+            }
+            return false;
+        }
+        int doors = 0, doorBad = 0, gar = 0, garBad = 0, park = 0, parkBad = 0; string ex = ""; var parkGaps = new List<float>();
+        foreach (var s in w.Settlements)
+            foreach (var b in s.Buildings.Where(x => x.Kind is not (BuildingKind.Barn or BuildingKind.Shed or BuildingKind.GasStation or BuildingKind.RestStop or BuildingKind.CityBlock)))
+            {
+                var dr = b.Openings.FirstOrDefault(o => o.Door);
+                if (!dr.Door) continue;
+                doors++;
+                if (!Ray(dr.Pos, dr.Out, 50f)) { doorBad++; int bs = -1; for (int sd = 0; sd < 4 && bs < 0; sd++) { var oo = sd switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) }; if (Ray(b.Center, oo, 60f)) bs = sd; } if (ex.Length < 600) ex += $"{s.Type}/{b.Kind} Tür{b.DoorSide} frei{bs}; "; }
+                if (b.GarageSide >= 0)
+                {
+                    gar++;
+                    var g = b.GarageRect; var o = dr.Out;
+                    var gate = g.GetCenter() + o * ((MathF.Abs(o.X) > 0.5f ? g.Size.X : g.Size.Y) / 2);
+                    if (!Ray(gate, o, 50f)) garBad++;
+                }
+            }
+        foreach (var q in w.Squares.Where(x => x.Kind == SquareKind.Parkplatz))
+        {
+            park++;
+            // Abstand Parkplatzrand – Fahrbahnrand ≤ 1,5 m (direkt angeschlossen)
+            float gap = float.MaxValue;
+            foreach (var (a, e, hw) in segs)
+            {
+                if (MathF.Min(a.DistanceTo(q.Rect.GetCenter()), e.DistanceTo(q.Rect.GetCenter())) > 80f + a.DistanceTo(e)) continue;
+                int n = Math.Max(1, (int)(a.DistanceTo(e) / 0.5f));
+                for (int k = 0; k <= n; k++)
+                {
+                    var p = a.Lerp(e, k / (float)n);
+                    float dx = MathF.Max(0, MathF.Max(q.Rect.Position.X - p.X, p.X - q.Rect.End.X)), dz = MathF.Max(0, MathF.Max(q.Rect.Position.Y - p.Y, p.Y - q.Rect.End.Y));
+                    gap = MathF.Min(gap, MathF.Sqrt(dx * dx + dz * dz) - (hw - 0.5f));
+                }
+            }
+            parkGaps.Add(gap);
+            if (gap > 1.5f) parkBad++;
+        }
+        if (parkBad > 0) ex += "Parkplatz-Abstände " + string.Join(" ", parkGaps.Where(g => g > 1.5f).Take(12).Select(g => g.ToString("0.0"))) + "; ";
+        return (doors, doorBad, gar, garBad, park, parkBad, ex);
     }
 
     private static void TownOldWorldTest()

@@ -352,11 +352,32 @@ public sealed partial class WorldGen
             p.Building.Lot = p.Rect;
             foreach (var o in p.Extra) o.Lot = p.Rect;
         }
+        // Lord 9.12. S-Straße: Parkplätze schließen direkt an die Fahrbahn an (Grünstreifen davor wird mit befestigt)
+        foreach (var q in Squares.Where(x => x.Kind == SquareKind.Parkplatz))
+        {
+            Rect2 best = q.Rect; float bestExt = float.MaxValue;
+            for (int sd = 0; sd < 4; sd++)
+            {
+                var o = SideOut(sd);
+                for (float ext = 0f; ext <= 12f; ext += 0.5f)
+                {
+                    var r2 = q.Rect.Expand(q.Rect.GetCenter() + o * ((sd is 1 or 3 ? q.Rect.Size.X : q.Rect.Size.Y) / 2 + ext));
+                    if (RectOnRoad(r2, 0.3f)) { if (ext < bestExt) { bestExt = ext; best = r2; } break; }   // bis 0,3 m an den Fahrbahnrand
+                    if (Settlements.Any(t => t.Buildings.Any(b => b.Plot.Intersects(r2)))) break;
+                }
+            }
+            if (bestExt < float.MaxValue) q.Rect = best;
+        }
         foreach (var q in Squares)
         {
             var r = q.Rect;
             float x0 = MathF.Round(r.Position.X), z0 = MathF.Round(r.Position.Y);
             q.Rect = new Rect2(x0, z0, MathF.Round(r.Size.X), MathF.Round(r.Size.Y));
+            if (q.Kind == SquareKind.Parkplatz)   // Parkplatz nach außen runden, damit der Anschluss an die Fahrbahn bleibt
+            {
+                float px0 = MathF.Floor(r.Position.X), pz0 = MathF.Floor(r.Position.Y);
+                q.Rect = new Rect2(px0, pz0, MathF.Ceiling(r.End.X) - px0, MathF.Ceiling(r.End.Y) - pz0);
+            }
             StampSquare(q);
         }
         BuildFences();

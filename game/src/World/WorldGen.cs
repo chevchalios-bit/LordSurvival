@@ -550,7 +550,9 @@ public sealed partial class WorldGen
         BuildBridges();
         StampRoads();
         foreach (var s in Settlements) BuildBuildings(s, rng);
+        if (TownPlan31) FaceRoads31();   // Lord 9.12.: Haustür, Einfahrt, Parkplatz zur Straße
         if (TownPlan31) PlanGarages31();   // Stadtbild: Garagen in Dörfern und Einzellagen (Städte: TownLayout31)
+        if (TownPlan31) DropBlindGarages31();   // S-Straße: kein Garagentor ohne Straße davor
         if (BlockHouses) PlanBlockPois();   // ls-gen-3.0: Gebäude im 1-m-Raster, Tankstellen, Zustände (Master v18 01d/04d)
         if (TownPlan31) foreach (var s in Settlements) if (s.Type is not (SettlementType.Town or SettlementType.City)) VillageParcels31(s, new Rng(Rng.Mix(SeedHash, (ulong)s.Id + 0x9A7CE1)));   // Stadtbild: Grundstücke
         foreach (var s in Settlements)
