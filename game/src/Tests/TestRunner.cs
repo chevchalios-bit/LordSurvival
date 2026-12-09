@@ -4429,7 +4429,7 @@ public static partial class TestRunner
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         var bb = new BaseBuilder(w, 995);
         var binv = new Inventory();
-        binv.Add("bau_ziegel_block", 12); binv.Add("bau_ziegel_schornstein", 4); binv.Add(BaseBuilder.KitOf(BMat.Ziegel), 6);
+        binv.Add("bau_ziegel_block", 12); binv.Add("bau_ziegel_platte", 2); binv.Add("bau_ziegel_schornstein", 4); binv.Add(BaseBuilder.KitOf(BMat.Ziegel), 6);
         int y0 = (int)MathF.Ceiling(w.BedrockY) + 20;
         var n1 = Fireplace.OpeningNormal(1);
         int nx = (int)n1.X, nz = (int)n1.Z;
@@ -4458,8 +4458,12 @@ public static partial class TestRunner
         bool inCell = iboxes.Count == 1 && iboxes.All(bx => { var lo = bx.c - bx.s / 2; var hi = bx.c + bx.s / 2; return lo.X >= -0.5f && hi.X <= 0.5f && lo.Y >= -0.001f && hi.Y <= 1f && lo.Z >= -0.5f && hi.Z <= 0.5f; })
                       && iboxes[0].s.X >= 0.8f;   // füllt die Zelle wie ein Feuer-Block
         iroot.Free();
+        Put((70, cy + 2, 70), BShape.Platte, 0, false);   // Abdeckplatte: Rauch tritt seitlich aus
+        var dCap = Fireplace.Draft(bb.Recs, (70, y0, 70));
+        bb.Dismantle(bb.Recs.FindIndex(r => r.Alive && r.X == 70 && r.Y == cy + 2 && r.Z == 70), binv);
         Put((70, cy + 2, 70), BShape.Block, 0, false);   // Deckel
         var d2 = Fireplace.Draft(bb.Recs, (70, y0, 70));
+        if (dCap != (2, true)) problems.Add($"Abdeckplatte {dCap}");
         var far = new StationState { Kind = StationKind.Kamin, X = 80.3f, Y = y0, Z = 80.8f, Yaw = 0.4f };
         bool farGrid = Fireplace.Snap(bb, far) == null && MathF.Abs(far.X - 80.5f) < 0.001f && MathF.Abs(far.Z - 80.5f) < 0.001f && MathF.Abs(far.Yaw) < 0.001f;
         // kleine Kaminöffnung (BShape 12) ist nur noch Zierkamin: kein Feuerplatz
@@ -4469,10 +4473,13 @@ public static partial class TestRunner
         bool decoOnly = Fireplace.Snap(bb, stz) == null && Fireplace.FireCellAt(bb.Recs, stz) == null;
         var plan = Fireplace.BlockPlan(2, 3);
         var n2 = Fireplace.OpeningNormal(2);
-        var walls = plan.Take(3).ToList();
-        bool planOk = plan.Count == 3 + (hood ? 1 : 0) + 3 && walls.All(p => p.shape == BShape.Block && p.dy == 0 && !(p.dx == 0 && p.dz == 0) && !(p.dx == (int)n2.X && p.dz == (int)n2.Z))
-                      && walls.Select(p => (p.dx, p.dz)).Distinct().Count() == 3 && plan.Skip(3 + (hood ? 1 : 0)).All(p => p.shape == Fireplace.ChimneyShape)
-                      && (!hood || plan[3].shape == (BShape)Fireplace.HoodShapeId && plan[3].dy == 1);
+        var walls = plan.Where(p => p.dy == 0).ToList();
+        var chim = plan.Where(p => p.shape == Fireplace.ChimneyShape).ToList();
+        bool planOk = plan.Count == 3 + 1 + (hood ? 1 : 0) + 3 + 1 && walls.Count == 3 && walls.All(p => p.shape == BShape.Block && !(p.dx == 0 && p.dz == 0) && !(p.dx == (int)n2.X && p.dz == (int)n2.Z))
+                      && walls.Select(p => (p.dx, p.dz)).Distinct().Count() == 3 && chim.Count == 3
+                      && plan.Any(p => p.dy == -1 && p.dx == 0 && p.dz == 0 && p.shape == BShape.Block)                      // Herdstein
+                      && plan.Any(p => p.shape == BShape.Platte && p.dy == chim.Max(c => c.dy) + 1)                         // Abdeckplatte
+                      && (!hood || plan.Any(p => p.shape == (BShape)Fireplace.HoodShapeId && p.dy == 1));
         if (errs.Count > 0) problems.Add("Bauen: " + errs[0]);
         if (cellsFound.Count != 1 || !cellFree) problems.Add($"Feuerzelle ({cellsFound.Count}, frei {cellFree})");
         if (d1 != (2, true) || d2.draws) problems.Add($"Zug {d1} / {d2}");

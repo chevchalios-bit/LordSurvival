@@ -68,7 +68,7 @@ public static class Fireplace
         return o;
     }
 
-    /// <summary>Zahl der Schornsteinblöcke über der Feuerzelle (über einem Rauchfang gezählt) und ob der Zug oben frei endet.</summary>
+    /// <summary>Zahl der Schornsteinblöcke über der Feuerzelle (über einem Rauchfang gezählt) und ob der Zug oben frei endet (Deckelblock verschließt, Abdeckplatte nicht).</summary>
     public static (int height, bool draws) Draft(IEnumerable<BuildRec> recs, (int x, int y, int z) fire)
     {
         var cells = Cells(recs);
@@ -76,7 +76,8 @@ public static class Fireplace
         if (cells.TryGetValue((fire.x, y, fire.z), out var hr) && IsHood(hr.Shape)) y++;
         int h = 0;
         while (cells.TryGetValue((fire.x, y + h, fire.z), out var s) && s.Shape == ChimneyShape) h++;
-        bool open = !cells.ContainsKey((fire.x, y + h, fire.z));
+        // oben frei, oder Abdeckplatte (Platte direkt auf dem Schornsteinkopf, Rauch tritt seitlich aus; Bau/Welt-QS 9.12.)
+        bool open = !cells.TryGetValue((fire.x, y + h, fire.z), out var cap) || cap.Shape == BShape.Platte;
         return (h, h > 0 && open);
     }
 
@@ -131,7 +132,7 @@ public static class Fireplace
 
     /// <summary>
     /// Bauplan für Kamine in Häusern der Welt (Welt-/POI-Designer): Feuerzelle frei, Wangen und Rückwand als Blöcke,
-    /// darüber Rauchfang (falls im Katalog) und Schornstein bis über das Dach. rot = Drehung des Rauchfangs (offene Seite OpeningNormal(rot)).
+    /// Herdstein darunter, darüber Rauchfang (falls im Katalog), Schornstein bis über das Dach und Abdeckplatte. rot = Drehung des Rauchfangs (offene Seite OpeningNormal(rot)).
     /// </summary>
     public static List<(int dx, int dy, int dz, BShape shape, int rot)> BlockPlan(int rot, int chimneyCells)
     {
@@ -143,9 +144,11 @@ public static class Fireplace
             (nz, 0, -nx, BShape.Block, 0),           // Wangen
             (-nz, 0, nx, BShape.Block, 0),
         };
+        o.Add((0, -1, 0, BShape.Block, 0));          // Herdstein unter der Feuerzelle (Bau/Welt-QS 9.12.: kein Gras im Feuer)
         int y = 1;
         if (HoodShapeId >= 0) o.Add((0, y++, 0, (BShape)HoodShapeId, rot));
         for (int k = 0; k < chimneyCells; k++) o.Add((0, y + k, 0, ChimneyShape, rot));
+        if (chimneyCells > 0) o.Add((0, y + chimneyCells, 0, BShape.Platte, 0));   // Abdeckplatte auf dem Schornsteinkopf, Zug bleibt frei
         return o;
     }
 
@@ -206,7 +209,7 @@ public static class Fireplace
     private static StandardMaterial3D _iron, _ember, _charred, _glow;
     private static ImageTexture _firebrick;
     /// <summary>Restlicht im Feuerraum (Ersatz für Streulicht ohne GI) je Einheit Umgebungslicht; Tag ≈ 1, Nacht ≈ 0,08.</summary>
-    public const float RestlichtJeUmgebung = 0.03f;
+    public const float RestlichtJeUmgebung = 0.012f;   // 1-m-Feuerraum ist offener und heller als der alte 0,6-m-Raum (Abgleich Rückwand Median 18–30 bei Tag)
     private static float Restlicht = RestlichtJeUmgebung;
     public static void SetRestlicht(float ambient)
     {
@@ -260,7 +263,7 @@ public static class Fireplace
             foreach (var mi in it.Body.GetChildren()) if (mi is MeshInstance3D m) m.Visible = false;   // nur Kollision, sichtbar ist der Rost
             // Feuerraum innen verrußt, nur dort, wo ein Block anliegt (Rückwand, Wangen)
             var pv = it.Pivot;
-            var wall = Liner(0.5f, 0.3f, 1.0f, 0.16f);
+            var wall = Liner(0.5f, 0.05f, 1.0f, 0.12f);   // verrußt ab Handhöhe über dem Rost
             var cells = Cells(b.Recs);
             var basis = new Basis(Vector3.Up, st.Yaw);
             foreach (var (local, at, size) in new[] {
@@ -285,7 +288,7 @@ public static class Fireplace
             var oak = Oak();   // Eichenbalken mit durchlaufender Maserung (Gebäudeholz zeigte Kachelfugen)
             foreach (var part in PrefabParts)
             {
-                var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => part.Center.Y > 1.0f ? Liner(part.Center.Y, -9f, -8f, 0.6f) : Liner(part.Center.Y, 0.3f, 1.08f, 0.16f), _ => _sootFloor };
+                var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => part.Center.Y > 1.0f ? Liner(part.Center.Y, -9f, -8f, 0.6f) : Liner(part.Center.Y, 0.05f, 1.08f, 0.12f), _ => _sootFloor };
                 p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = part.Size, Material = m }, Position = part.Center });
                 if (part.Collide) it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = part.Size }, Position = part.Center });   // Kollision nach Form, je Teil
             }
@@ -297,7 +300,7 @@ public static class Fireplace
         it.Pivot.AddChild(rost);
         AddGrate(rost, 0f);
         // Glut: tief im Feuerraum, kurze Reichweite. Aus, solange nichts brennt (Main.UpdateStationLight). Flammen und Funken liefert VFX.
-        var glut = new GlutLicht { Name = "Glut", Position = new Vector3(0, 0.6f, 0.1f), LightColor = new Color(0.4f, 0.24f, 0.13f), LightEnergy = 0f, OmniRange = 3.0f, OmniAttenuation = 2.6f, ShadowEnabled = false };
+        var glut = new GlutLicht { Name = "Glut", Position = new Vector3(0, 0.85f, 0.4f), LightColor = new Color(0.4f, 0.24f, 0.13f), LightEnergy = 0f, OmniRange = 3.0f, OmniAttenuation = 2.6f, ShadowEnabled = false };
         it.Pivot.AddChild(glut);
         // glühende Kohle im Aschebett und Glutrisse an den Scheiten (nur bei Feuer sichtbar): gleicher Maßstab wie der Rost
         var gr = new Node3D { Name = "GlutRost", Position = GratePos - glut.Position, Scale = new Vector3(S, S, S) };
@@ -343,7 +346,7 @@ public static class Fireplace
     /// (Glut-Knoten, Feuerpunkt, Schornsteinaustritt oder null, Zug frei). Alles unter „Glut“ geht mit dem Feuer an und aus.
     /// Beim Merge setzen: Fireplace.FireHook = (g, at, top, draws) => VfxFire.Attach(g, at, top, draws);
     /// </summary>
-    public static Action<Node3D, Vector3, Vector3?, bool> FireHook;
+    public static Action<Node3D, Vector3, Vector3?, bool> FireHook = (g, at, top, draws) => Vfx.VfxFire.Attach(g, at, top, draws, 0.42f * FireScale);
 
     /// <summary>
     /// Feuerraum-Auskleidung: Schamottsteine (Textur) mit Rußverlauf nach oben im selben, deckenden Material (keine durchsichtigen Ruß-Flächen,
