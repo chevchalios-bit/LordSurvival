@@ -84,6 +84,7 @@ public partial class PoiVorschau : Node3D
             pick = w.Settlements.OrderBy(s => s.Type == SettlementType.City ? 1 : 0).ThenBy(s => s.Id)
                 .SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
                 .Where(x => x.b.Kind == kind && x.b.State == state && Want(x.b) && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
+                .Where(x => !muster || x.b.DoorSide == 2)   // S-Straße (Lord 9.12.): Musterhaus hat die Haustür an +z, also nur Bauplätze mit Straße an +z
                 .OrderByDescending(x => hang ? (x.b.Kind == BuildingKind.House && Style(ww, x.s, x.b, x.i).Contains("|flach") ? -1f : Slope(ww, x.b)) : (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? (anbau ? 8 : 2) : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 16 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen (Hang: steilste Lage)
             if (nr >= 0)
             {
