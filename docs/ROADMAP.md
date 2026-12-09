@@ -1,6 +1,6 @@
 # Roadmap LordSurvival
 
-**Stand:** 09.12.2026, 11:10 Uhr · main mit Makarov (#8, #36), Hordennacht-KI (#34, #40, #46), Herstellen nach UL (#44), Haltbarkeit (#37), Türen (#33)  
+**Stand:** 09.12.2026, 11:15 Uhr · main mit Makarov (#8, #36), Hordennacht-KI (#34, #40, #46), Herstellen nach UL (#44), Haltbarkeit (#37), Türen (#33)  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
@@ -39,6 +39,7 @@ Die Kennungen R1–R25 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 | 1 | Look der Welt | R5 Echte Buchen | 21.12. | 29.12. | wackelig |
 | 1 | Look der Welt | R6 Farbe | 25.12. | 30.12. | wahrscheinlich |
 | 1 | Look der Welt | R7 Wasser | 4.1.2027 | 17.1.2027 | wahrscheinlich |
+| 1 | Look der Welt | R31 Haut, Haare (MetaHuman) | 11.1.2027 | 31.1.2027 | wahrscheinlich |
 | 2 | Zombies | R20 Tote als Ragdoll | 17.12. | 30.12. | wahrscheinlich |
 | 2 | Zombies | R21a Trefferreaktion (fertig) | 14.12. | 16.12. | sicher |
 | 2 | Zombies | R21 Physik-Ragdoll für nahe (PHYS-01) | 11.1.2027 | 7.2.2027 | wackelig |
@@ -321,6 +322,14 @@ Spielerfigur v2.1 als sichtbarer Körper in der Ich-Perspektive (A3), Schatten, 
 - Zuständig: Animation, Spiel-Thread
 - Fertig, wenn: Lord spielt am PC, Körper ohne Durchsicht.
 - Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
+
+### R31 Haut und Haare auf MetaHuman-Niveau (nach dem Grundgerüst, ca. Januar, wahrscheinlich)
+
+Lord 9.12. („Unbedingt“): Hautshader auf MetaHuman-Niveau (Subsurface-Streuung, Poren-Detailnormalen, Rauheit je Gesichtszone, Augen und Zähne) und Haare über Haarkarten mit sauberer Tiefe und Transparenz, für Spielerfigur, Händler und NPCs. Massen-Zombies bleiben beim schnellen VAT-Weg.
+
+- Hängt ab von: Grundgerüst; MetaHuman-Exporte (Händler v3, später Spielergesicht R26); Leistungsbudget Figuren.
+- Zuständig: Technical Artist
+- Fertig, wenn: Ober-QS-Endfreigabe, Nahansicht am PC, im GPU-Budget.
 
 ### R28 Zombies 3: Arten passend zu Gebäuden und Orten, Gore, Verhalten (11.–31.1., wahrscheinlich)
 
