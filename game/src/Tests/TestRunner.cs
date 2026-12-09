@@ -70,6 +70,8 @@ public static partial class TestRunner
         Run(BloodSimpleBehaviour);
         Run(BloodCrowdSpikes);
         Run(TerrainJobPool);
+        Run(TerrainPreload);
+        Run(PhysicsCapRestore);
         Run(ObstaclePushOutCells);
         Run(BunkerLayouts);
         Run(DeepComplexes);
@@ -98,6 +100,8 @@ public static partial class TestRunner
         Run(DoorBlocksTest);
         Run(RuralDoorsTest);
         Run(RauchfangTest);
+        Run(DachentwaesserungTest);
+        Run(HausKennungTest);
         Run(VorbildHpTest);
         Run(SeatingTest);
         Run(FireplaceTest);
@@ -124,6 +128,10 @@ public static partial class TestRunner
         Run(SaveAbortTest);
         Run(LyingPoseTest);
         Run(SkirtTest);
+        Run(RimSteepTest);
+        Run(RimInnerTest);
+        Run(FarRingTest);
+        Run(RoadKindTest);
         Run(LodNormalTest);
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
@@ -131,6 +139,7 @@ public static partial class TestRunner
         Run(SmokeRuleTest);
         Run(SurvivalRatesTest);
         Run(SurvivalSaveTest);
+        Run(EdgeRadiationTest);
         Run(StationFootprintTest);
         Run(CraftMaxCountTest);
         Run(SetActiveCacheTest);
@@ -1217,6 +1226,138 @@ public static partial class TestRunner
         Check("Gelände-Normalen passen zur Detailstufe (kein Sägezahn am Steilhang)", spread < 0.25f && flips == 0, $"Streuung {spread:0.000} (alt 0,518), Wechsel steil/flach {flips} (alt 48)");
     }
 
+    /// <summary>Randsteilheit (Bau/Welt P1 9.12. „Kerbe am Weltrand“): größte Steigung auf 8 m in den letzten 64 m vor dem Kartenrand.</summary>
+    public static (float max, float p99) RimSteepness(WorldGen w)
+    {
+        var v = new List<float>();
+        float H = w.Half;
+        for (float a = -H + 4; a <= H - 12; a += 2)
+            for (float d = 0; d < 64; d += 2)
+            {
+                // vier Seiten: (Rand senkrecht, entlang)
+                foreach (var (x, z, nx, nz) in new[] { (-H + d, a, 1f, 0f), (H - d, a, -1f, 0f), (a, -H + d, 0f, 1f), (a, H - d, 0f, -1f) })
+                {
+                    float h0 = w.Height(x, z);
+                    float g1 = MathF.Abs(w.Height(x + nx * 8f, z + nz * 8f) - h0) / 8f;   // quer zum Rand
+                    float g2 = MathF.Abs(w.Height(x + nz * 8f, z + nx * 8f) - h0) / 8f;   // entlang des Randes (Talausgänge)
+                    v.Add(MathF.Max(g1, g2));
+                }
+            }
+        v.Sort();
+        return (v[^1], v[(int)(v.Count * 0.99f)]);
+    }
+
+    private static void RimSteepTest()
+    {
+        string[] seeds = { "LORD-16", "A1", "B2", "C3", "D4", "E5", "F6", "G7", "H8", "K9", "M10", "N11", "P12", "Q13", "R14", "S15", "T16", "U17", "V18", "W19" };
+        var old = RimSteepness(new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.1" }));
+        var rows = new List<string>(); var bad = new List<string>(); float worst = 0; string worstSeed = "";
+        foreach (var seed in seeds)
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.2" });
+            var (mx, p99) = RimSteepness(w);
+            rows.Add($"{seed} {mx:0.00}/{p99:0.00}");
+            foreach (var b in w.Land.Check()) bad.Add($"{seed}: {b}");
+            if (mx > worst) { worst = mx; worstSeed = seed; }
+        }
+        GD.Print("Randsteilheit 3.2 (max/p99 je Seed): " + string.Join(", ", rows));
+        Check("Weltrand ohne Wand ab ls-gen-3.2 (Steigung auf 8 m in den letzten 64 m ≤ 0,95, 20 Seeds; Flüsse/Seen stimmig)", worst <= 0.95f && bad.Count == 0,
+            $"schlimmster {worstSeed} {worst:0.00}; vorher 3.1 LORD-16 max {old.max:0.00}/p99 {old.p99:0.00}" + (bad.Count > 0 ? "; " + string.Join("; ", bad.Take(5)) : ""));
+    }
+
+    /// <summary>ls-gen-3.2 ändert nur den Randstreifen der Großlandschaft: 8-m-Gelände, Seen und Orte im Inneren gleich wie 3.1.
+    /// Straßen/Gebäude dürfen abweichen: Autobahnen laufen bis an den Kartenrand und werden dort anders geführt, danach läuft die Zufallsfolge anders.</summary>
+    private static void RimInnerTest()
+    {
+        string[] seeds = { "LORD-16", "A1", "C3", "H8", "V18" };
+        var rows = new List<string>(); bool ok = true;
+        foreach (var seed in seeds)
+        {
+            var a = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.1" });
+            var b = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.2" });
+            float inner = a.Half - Landscape.SoftRimWidth;
+            int hd = 0, hn = 0;
+            for (float z = -inner; z <= inner; z += 8f)
+                for (float x = -inner; x <= inner; x += 8f)
+                { hn++; if (MathF.Abs(a.Land.HeightAt(x, z) - b.Land.HeightAt(x, z)) > 1e-4f || MathF.Abs(a.Land.WaterAt(x, z) - b.Land.WaterAt(x, z)) > 1e-4f) hd++; }
+            int lakesIn = 0, lakesSame = 0;
+            for (int l = 0; l < a.Land.Lakes.Count; l++)
+            {
+                var la = a.Land.Lakes[l]; var lb = b.Land.Lakes[l];
+                if (MathF.Max(MathF.Abs(la.Cx), MathF.Abs(la.Cz)) > inner - 150f) continue;
+                lakesIn++; if (MathF.Abs(la.Level - lb.Level) < 1e-4f && la.Cells.Count == lb.Cells.Count) lakesSame++;
+            }
+            // Gewässer im Randgürtel (Bau/Welt R66c): Seen und Seefläche vorher/nachher
+            (int n, float ha) Rim(WorldGen w)
+            {
+                var L = w.Land; var ids = new HashSet<int>(); int cells = 0;
+                for (int c = 0; c < L.M * L.M; c++)
+                {
+                    if (L.LakeOf[c] < 0) continue;
+                    float x = -L.Half + (c % L.M) * Landscape.C, z = -L.Half + (c / L.M) * Landscape.C;
+                    if (MathF.Max(MathF.Abs(x), MathF.Abs(z)) <= inner) continue;
+                    ids.Add(L.LakeOf[c]); cells++;
+                }
+                return (ids.Count, cells * Landscape.C * Landscape.C / 1e4f);
+            }
+            var (rna, rha) = Rim(a); var (rnb, rhb) = Rim(b);
+            static string S(WorldGen w) => string.Join(";", w.Settlements.Select(s => $"{s.Type}:{s.Name}:{s.Pos.X:0.0},{s.Pos.Y:0.0}"));
+            bool sEq = S(a) == S(b);
+            int ba = a.Settlements.Sum(s => s.Buildings.Count), bb = b.Settlements.Sum(s => s.Buildings.Count);
+            rows.Add($"{seed}: Gelände {hd}/{hn} anders, Seen innen {lakesSame}/{lakesIn} gleich, Orte {(sEq ? "gleich" : "ANDERS")} ({b.Settlements.Count}); Randgürtel Seen {rna}→{rnb}, {rha:0.0}→{rhb:0.0} ha; Info Gebäude {ba}/{bb}, Straßen {a.Roads.Count}/{b.Roads.Count}");
+            ok &= hd == 0 && lakesSame == lakesIn && sEq && rna == rnb && MathF.Abs(rha - rhb) < 0.05f;
+        }
+        GD.Print("Rand 3.2 innen gegen 3.1: " + string.Join(" | ", rows));
+        Check("ls-gen-3.2 Großlandschaft innen gleich 3.1 (8-m-Gelände und Wasser bis 384 m vor dem Rand, Seen, Orte; 5 Seeds)", ok, string.Join(" | ", rows));
+    }
+
+    private static void RoadKindTest()
+    {
+        // TA 9.12.: Straßenart je Punkt (COLOR.a) für Straßenvariation; Fahrbahnmitte trägt RoadClass+1, abseits 0, Gelände unverändert
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        int hit = 0, tot = 0, off = 0, offTot = 0; var per = new Dictionary<RoadClass, int>();
+        foreach (var r in w.Roads)
+            for (int q = 0; q + 1 < r.Points.Count; q += 3)
+            {
+                var p = r.Points[q];
+                int i = (int)MathF.Round((p.X + w.Half) / WorldGen.Cell), j = (int)MathF.Round((p.Y + w.Half) / WorldGen.Cell);
+                tot++; if (w.RoadKindAtIndex(i, j) >= (int)r.Class + 1) { hit++; per[r.Class] = per.GetValueOrDefault(r.Class) + 1; }
+            }
+        var rng = new Random(3);
+        for (int n = 0; n < 4000; n++)
+        {
+            int i = rng.Next(0, w.N), j = rng.Next(0, w.N);
+            if (w.RoadMaskAtIndex(i, j) > 0 || w.DirtMaskAtIndex(i, j) > 0) continue;
+            offTot++; if (w.RoadKindAtIndex(i, j) != 0) off++;
+        }
+        Check("Straßenart je Punkt (RoadKindAtIndex) für den Straßenshader", tot > 0 && hit >= tot * 0.97f && off == 0,
+            $"Fahrbahnmitte {hit}/{tot}, abseits ohne Straße {off}/{offTot} gesetzt; je Klasse {string.Join(", ", per.Select(kv => kv.Key + " " + kv.Value))}");
+    }
+
+    /// <summary>Fernkulisse ab 3.2: außen bis 4 km, innen als Hülle unter dem Gelände (keine Himmelsstreifen jenseits der Chunk-Sichtweite), Bauzeit.</summary>
+    private static void FarRingTest()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.2" });
+        var mi = TerrainManager.BuildFarRing(w, null); double ms = TerrainManager.LastFarRingMs;
+        var arr = ((ArrayMesh)mi.Mesh).SurfaceGetArrays(0);
+        var v = (Vector3[])arr[(int)Mesh.ArrayType.Vertex]; int tris = ((int[])arr[(int)Mesh.ArrayType.Index]).Length / 3;
+        // Höhenfeld der inneren Hülle (32-m-Raster, letzte Punkte im Netz) gegen das echte Gelände an 2-m-Punkten
+        int n1 = (int)(2 * w.Half / 32f) + 1; int baseI = v.Length - n1 * n1; float o = -w.Half, step = 32f;
+        var over = new List<float>(); var rng = new Random(3);
+        for (int s = 0; s < 40000; s++)
+        {
+            float x = (float)(rng.NextDouble() * 2 - 1) * (w.Half - 1), z = (float)(rng.NextDouble() * 2 - 1) * (w.Half - 1);
+            float fx = (x - o) / step, fz = (z - o) / step; int i = (int)fx, j = (int)fz; float u = fx - i, t = fz - j;
+            Vector3 V(int a, int b) => v[baseI + b * n1 + a];
+            float h = (V(i, j).Y * (1 - u) + V(i + 1, j).Y * u) * (1 - t) + (V(i, j + 1).Y * (1 - u) + V(i + 1, j + 1).Y * u) * t;
+            over.Add(h - w.Height(x, z));
+        }
+        over.Sort(); float worst = over[^1], p999 = over[(int)(over.Count * 0.999)]; int above = over.Count(q => q > 0);
+        mi.Free();
+        Check("Fernkulisse ab 3.2: Hülle innen unter dem Gelände (99,9 % ≥ 0,5 m darunter, nie > 0,5 m darüber), Bauzeit", p999 < -0.5f && worst < 0.5f && ms < 400,
+            $"{v.Length} Punkte, {tris} Dreiecke, 1 Zeichenaufruf; Hülle zum Gelände 99,9 % {p999:0.00} m, höchstens {worst:0.00} m, über dem Gelände {above}/40 000; Bauzeit {ms:0} ms");
+    }
+
     private static void SkirtTest()
     {
         // Betatest P1 „Durchsicht durch den Berg“: Risse zwischen Detailstufe 0 (2 m) und 2 (16 m) an steilen Kanten
@@ -1551,6 +1692,33 @@ public static partial class TestRunner
         finally { GameRules.HungerRate = hr; GameRules.ThirstRate = tr; }
     }
 
+    private static void EdgeRadiationTest()
+    {
+        // Weltrand wie 7 Days (Lord 9.12. 10:15): Strahlung ab 128 m vor dem Rand, quadratisch, an der harten Grenze (40 m) voll
+        float half = 1536f;
+        float l200 = Player.RadLevel(200), l128 = Player.RadLevel(128), l100 = Player.RadLevel(100), l60 = Player.RadLevel(60), l40 = Player.RadLevel(40), l0 = Player.RadLevel(0);
+        bool shape = l200 == 0 && l128 == 0 && l100 > 0 && l100 < l60 && l60 < l40 && l40 == 1f && l0 == 1f;
+        bool dist = Player.RadDistance(new Godot.Vector3(1500, 0, 20), half) == 36f && Player.RadDistance(new Godot.Vector3(-10, 0, -1436), half) == 100f;
+        // Zeit bis zum Tod bei voller Gesundheit: an der Grenze ~5 s, bei 100 m deutlich länger, innen nie
+        float Death(float d) { var sv = new Survival(); float t = 0; while (!sv.Dead && t < 600) { sv.Damage(Player.RadDpsMax * Player.RadLevel(d) * 0.1f); t += 0.1f; } return t; }
+        float tHard = Death(40), t100 = Death(100), tIn = Death(300);
+        bool dmg = tHard is > 4.5f and < 5.5f && t100 > 30f && tIn >= 600f;
+        // Spielweg-Rechnung (Player.RadiationEffect): Schub zur Mitte, Tod ohne Schub, Schutzzeit ohne Schaden
+        var a = new Survival(); var pushE = Player.RadiationEffect(new Godot.Vector3(half - 40, 0, 10), half, 1f, a, out float lvE);
+        var b = new Survival(); var pushN = Player.RadiationEffect(new Godot.Vector3(5, 0, -(half - 60)), half, 0.5f, b, out _);
+        var dead = new Survival { Health = 0.1f }; var pushD = Player.RadiationEffect(new Godot.Vector3(half - 40, 0, 0), half, 1f, dead, out _);
+        var prot = new Survival { Protect = 5f }; var pushP = Player.RadiationEffect(new Godot.Vector3(half - 40, 0, 0), half, 1f, prot, out _);
+        var inner = new Survival(); var pushI = Player.RadiationEffect(new Godot.Vector3(100, 0, 100), half, 1f, inner, out _);
+        bool way = pushE.X < -2.9f && pushE.Z == 0 && a.Health == 80f && lvE == 1f
+            && pushN.Z > 0 && pushN.X == 0 && b.Health < 100f
+            && dead.Dead && pushD == Godot.Vector3.Zero
+            && prot.Health == 100f && pushP.X < 0
+            && pushI == Godot.Vector3.Zero && inner.Health == 100f;
+        if (!way) dmg = false;
+        Check("Weltrand: Strahlungszone 128 m, Schaden steigt zum Rand, harte Grenze voll", shape && dist && dmg,
+            string.Format(De, "Stufe 100 m {0:0.00}, 60 m {1:0.00}, 40 m {2:0.00}; Tod an der Grenze nach {3:0.0} s, bei 100 m nach {4:0} s, innen nie; Schub Ost {5:0.00} m/s, Nord +Z {6}, tot ohne Schub {7}, Schutzzeit ohne Schaden {8}", l100, l60, l40, tHard, t100, pushE.X, pushN.Z > 0, pushD == Godot.Vector3.Zero, prot.Health == 100f));
+    }
+
     private static void SurvivalSaveTest()
     {
         // Code-QS 8.12. P1-2 + P3: Versorgung und Zustände samt Infektionsstand überstehen Speichern; alte Stände ohne Stufe laden mit 0
@@ -1681,7 +1849,18 @@ public static partial class TestRunner
             int shape = sh;
             for (int r4 = 0; r4 < 64; r4 += 21) { int rr = r4; cases.Add(() => Fracture.ForShape(shape, new Vector3(5, 0, 5), rr)); }
         }
+        // Ober-QS 9.12. P1: alle Ruinenformen (ru_*) vollständig statt Stichprobe, je 4 Drehungen
+        int ruinShapes = 0; var ruinBad = new HashSet<string>(); var ruinKey = new List<string>();
+        for (int sh = 0; sh < Blocks.Count; sh++)
+        {
+            if (!Blocks.Keys[sh].StartsWith("ru_", StringComparison.Ordinal) || !Blocks.CraterOk(sh)) continue;
+            ruinShapes++;
+            int shape = sh;
+            for (int r4 = 0; r4 < 64; r4 += 21) { int rr = r4; cases.Add(() => Fracture.ForShape(shape, new Vector3(5, 0, 5), rr)); ruinKey.Add(Blocks.Keys[sh]); }
+        }
+        int ruinFrom = cases.Count - ruinShapes * 4, idx = 0;
         foreach (var mk in cases)
+        {
             for (int stage = 3; stage <= 4; stage++)
                 for (int seed = 1; seed <= 3; seed++)
                 {
@@ -1691,10 +1870,15 @@ public static partial class TestRunner
                     Fracture.DebugRebar = 0;
                     Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, Colors.White, Fracture.Break.Stahlbeton);
                     rotCases++; rotRods += Fracture.DebugRebar;
-                    for (int i = 0; i < b.V.Count; i++) if (b.U2[i].Y < -0.5f && f.ShapeSdf(b.V[i]) > 0.002f) rotOut++;
+                    int o = 0;
+                    for (int i = 0; i < b.V.Count; i++) if (b.U2[i].Y < -0.5f && f.ShapeSdf(b.V[i]) > 0.002f) o++;
+                    rotOut += o;
+                    if (o > 0 && idx >= ruinFrom) ruinBad.Add(ruinKey[idx - ruinFrom]);
                 }
-        Check("Stahlbeton: Stäbe in Teil-Lage, nicht außerhalb (gedreht, Wand, Formblöcke)", rotOut == 0 && rotRods > 0,
-            $"{rotCases} Netze, Stabstücke {rotRods}, Eckpunkte mehr als 2 mm außerhalb {rotOut}");
+            idx++;
+        }
+        Check("Stahlbeton: Stäbe in Teil-Lage, nicht außerhalb (gedreht, Wand, Formblöcke, alle Ruinenformen)", rotOut == 0 && rotRods > 0,
+            $"{rotCases} Netze, davon {ruinShapes} Ruinenformen × 4 Drehungen, Stabstücke {rotRods}, Eckpunkte mehr als 2 mm außerhalb {rotOut}" + (ruinBad.Count > 0 ? " · " + string.Join(", ", ruinBad.Take(8)) : ""));
         Check("Stahlbeton: Bewehrung im Ausbruch", withRebar * 2 >= fields && outside == 0 && notMarked == 0 && plain == 0 && loose == 0,
             $"{fields} Blöcke Stufe 3–4, mit Stäben {withRebar}, Stabstücke {segs}, außerhalb der Form {outside}, ohne Stahlmarke {notMarked}, Stäbe in reinem Beton {plain}, frei in der Luft {loose}");
     }
@@ -2536,6 +2720,104 @@ public static partial class TestRunner
         if (SaveSystem.Migrate(d4, out _) is not { Count: 0 } || d4.HpLegacy) problems.Add("neuer Stand wird umgerechnet");
         Check("Haltbarkeit und Blockschaden nach Vorbild (Lord 8.12.): Baustoffe, Öffnungsblöcke, Weltbauteile, Objekte, Zeiten bis zum Bruch ±20 %, alte Stände anteilig", problems.Count == 0,
             problems.Count == 0 ? $"Holz 500 … Stahl 10.000 für alle {Blocks.Count} Formen; Spiel/Vorbild: {string.Join(", ", times)}; v3 → v4 60 %/100 %/25 % erhalten" : string.Join("; ", problems.Take(8)));
+    }
+
+    private static bool ShapeSolid(int k, Vector3 q)
+    {
+        foreach (var bp in Blocks.All[k].Parts)
+        {
+            bool inside = true;
+            for (int f = 0; f < bp.F.Length && inside; f++) inside = bp.Normal(f).Dot(q - bp.P[bp.F[f][0]]) <= -0.001f;
+            if (inside) return true;
+        }
+        return false;
+    }
+
+    private static void DachentwaesserungTest()
+    {
+        // Lord 9.12. „Dachrinnen … an und auf den Häusern“: Rinne am Überstand, Ablauf, Knie, Fallrohr, Auslauf schließen aneinander an
+        var problems = new List<string>();
+        var keys = new[] { "dpur_2", "dpur_2_h", "dpur_1", "dpure_2", "dpure_2_h", "dpura_2", "dpura_1", "fr_s", "fr_g", "fr_a", "rinne_e", "rinne_ea", "fr_s2", "wfr_s", "wfr_g", "wfr_a" };
+        var id = new Dictionary<string, int>();
+        foreach (var k in keys) { int i = Blocks.Find(k); if (i < 0) problems.Add($"{k} fehlt"); else id[k] = i; }
+        void Want(string k, float x, float y, float z, bool solid, string what)
+        {
+            if (id.TryGetValue(k, out int i) && ShapeSolid(i, new Vector3(x, y, z)) != solid) problems.Add($"{k}: {what}");
+        }
+        if (problems.Count == 0)
+        {
+            Want("dpur_2", 0.5f, 0.40f, 0.385f, true, "Rinnenboden fehlt");
+            Want("dpur_2", 0.5f, 0.44f, 0.385f, false, "Rinne nicht hohl");
+            Want("dpur_2", 0.5f, 0.47f, 0.326f, true, "Wulst vorn fehlt");
+            Want("dpur_2", 0.5f, 0.45f, 0.49f, true, "Stirnbrett fehlt");
+            Want("dpure_2_h", 0.005f, 0.44f, 0.385f, true, "Rinnenende ohne Deckel");
+            Want("dpura_2", 0.15f, 0.1f, 0.395f, true, "Ablaufstutzen fehlt");
+            Want("fr_s", 0.15f, 0.97f, 0.395f, true, "Knie trifft den Ablauf nicht");
+            Want("fr_s", 0.15f, 0.68f, 0.66f, true, "Knie-Schräge fehlt");
+            Want("fr_s", 0.15f, 0.03f, 0.94f, true, "Knie endet nicht an der Wand");
+            Want("fr_g", 0.15f, 0.02f, 0.94f, true, "Fallrohr unten offen");
+            Want("fr_g", 0.15f, 0.98f, 0.94f, true, "Fallrohr oben offen");
+            Want("fr_g", 0.15f, 0.615f, 0.99f, true, "Schellenlasche fehlt");
+            Want("fr_g", 0.15f, 0.615f, 0.889f, true, "Schellenring fehlt");
+            Want("fr_a", 0.15f, 0.97f, 0.94f, true, "Auslauf trifft das Fallrohr nicht");
+            Want("rinne_ea", 0.07f, 0.889f, 0.6f, true, "Außenecke ohne zweiten Schenkel");
+            // dünne Wand (z 0,375–0,625): Knie über zwei Zellen auf einer Linie, Rohr an der Wandaußenseite z 0,32
+            Want("fr_s2", 0.15f, 0.95f, 0.395f, true, "Knie (dünne Wand) trifft den Ablauf nicht");
+            Want("fr_s2", 0.15f, 0.38f, 0.985f, true, "Knie (dünne Wand) erreicht den Zellrand nicht");
+            Want("wfr_s", 0.15f, 0.36f, 0.02f, true, "Knie-Fortsetzung in der Wandzelle fehlt");
+            Want("wfr_s", 0.15f, 0.05f, 0.32f, true, "Knie endet nicht am Rohr");
+            Want("wfr_g", 0.15f, 0.5f, 0.32f, true, "Fallrohr an dünner Wand fehlt");
+            Want("wfr_g", 0.5f, 0.5f, 0.5f, true, "Wand fehlt");
+            Want("wfr_g", 0.15f, 0.615f, 0.37f, true, "Schelle fehlt");
+            Want("wfr_a", 0.15f, 0.97f, 0.32f, true, "Auslauf (dünne Wand) trifft das Rohr nicht");
+            // Beiteile: Rinne/Rohr in Blech, Überstand und Wand im Blockbaustoff
+            foreach (var k in new[] { "dpur_2", "dpure_2", "dpura_2", "dpur_1", "wfr_s", "wfr_g", "wfr_a" })
+                if (id.TryGetValue(k, out int ti) && !(Blocks.All[ti].TrimFrom > 0 && Blocks.All[ti].TrimFrom < Blocks.Shapes[ti].Length)) problems.Add($"{k}: keine Beiteile (Rinne/Rohr hätten den Blockbaustoff)");
+        }
+        if (problems.Count == 0)
+        {
+            // Netz: Holz-Überstand mit Rinne → Rinne im Blech-Netz, Überstand im Holz-Netz; angeschlagen alles im Blockbaustoff
+            Piece Pc(int sh, BMat m, float hp) => new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)sh, Rot4 = 0, Mat = Mat.Brick, Block = (sbyte)m, C = new Vector3(0.5f, 0.5f, 0.5f), S = Vector3.One, MaxHp = 1000f, Hp = hp };
+            var arr = Structure.BuildArrays(new[] { Pc(id["dpur_2"], BMat.Holz, 1000f) }, null);
+            bool holz = arr.Keys.Any(k => k.m == 100 + (int)BMat.Holz), blech = arr.Keys.Any(k => k.m == 100 + (int)BMat.Blech);
+            if (!holz || !blech) problems.Add($"Netz Holz-Überstand: Holz {holz}, Blech {blech}");
+            var dmg = Structure.BuildArrays(new[] { Pc(id["dpur_2"], BMat.Holz, 300f) }, null);
+            if (dmg.Keys.Any(k => k.m == 100 + (int)BMat.Blech)) problems.Add("angeschlagen: Beiteile getrennt (Bruchnetz erwartet einen Baustoff)");
+        }
+        Check("Dachentwässerung (Lord 9.12.): Rinne am Überstand, Ende, Ablauf, Knie, Fallrohr, Auslauf schließen an", problems.Count == 0,
+            problems.Count == 0 ? $"{keys.Length} Formen; Ablauf x 0,15 / z 0,395 → Knie → Fallrohr an der Wand z 0,94, Ø 9 cm" : string.Join("; ", problems.Take(8)));
+    }
+
+    private static void HausKennungTest()
+    {
+        // TA/Ober-QS 9.12.: Lackfarbe je Haus statt 16-m-Weltzelle → Haus-Kennung je Gebäude in CUSTOM0.g (RGBA8), 0 = ohne Haus
+        var problems = new List<string>();
+        var st = new Structure(0, "haustest", 1);
+        st.HausTag = Structure.HausHash(new Vector3(12.5f, 0, -40f));
+        int a = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)Blocks.Find("block"), Mat = Mat.Wood, Block = (sbyte)BMat.HolzGestrichen, C = new Vector3(0.5f, 0.5f, 0.5f), S = Vector3.One });
+        st.HausTag = 0;
+        int c = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)Blocks.Find("block"), Mat = Mat.Wood, Block = (sbyte)BMat.HolzGestrichen, C = new Vector3(1.5f, 0.5f, 0.5f), S = Vector3.One });
+        byte h = st.Pieces[a].Haus;
+        if (h == 0) problems.Add("Teil im Haus ohne Kennung");
+        if (st.Pieces[c].Haus != 0) problems.Add("Teil nach dem Haus erbt die Kennung");
+        var arr = Structure.BuildArrays(st.Pieces, null);
+        var mb = arr.Values.FirstOrDefault(m => m.C0 != null);
+        if (mb == null) problems.Add("kein CUSTOM0 im Netz");
+        else
+        {
+            if (mb.C0.Count > mb.Count * 4) problems.Add($"CUSTOM0 {mb.C0.Count} Byte für {mb.Count} Punkte");
+            while (mb.C0.Count < mb.Count * 4) mb.C0.Add(0);   // wie Commit: fehlende Punkte = 0
+            int withH = 0, zero = 0, other = 0;
+            for (int i = 0; i < mb.C0.Count / 4; i++) { byte g = mb.C0[i * 4 + 1]; if (g == h) withH++; else if (g == 0) zero++; else other++; if (mb.C0[i * 4] != 0 || mb.C0[i * 4 + 2] != 0 || mb.C0[i * 4 + 3] != 0) other++; }
+            if (withH != 36 || zero != 36 || other != 0) problems.Add($"Punkte mit Kennung {withH}, ohne {zero}, falsch {other} (erwartet 36/36/0)");
+        }
+        // Kennung fest je Lage und gestreut
+        var seen = new HashSet<byte>();
+        for (int i = 0; i < 64; i++) { byte k = Structure.HausHash(new Vector3(i * 23.5f, 0, i * -17f)); if (k == 0) problems.Add("Kennung 0"); seen.Add(k); }
+        if (Structure.HausHash(new Vector3(12.5f, 0, -40f)) != h) problems.Add("Kennung nicht fest");
+        if (seen.Count < 50) problems.Add($"nur {seen.Count} verschiedene Kennungen bei 64 Häusern");
+        Check("Haus-Kennung in CUSTOM0.g (TA Lackfarbe je Haus)", problems.Count == 0,
+            problems.Count == 0 ? $"Kennung {h}, 36 Punkte mit / 36 ohne, 4 Byte je Punkt, {seen.Count}/64 verschieden" : string.Join("; ", problems.Take(6)));
     }
 
     private static void RauchfangTest()

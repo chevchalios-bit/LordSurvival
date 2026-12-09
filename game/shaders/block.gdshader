@@ -51,12 +51,14 @@ uniform float schindel = 0.0;              // > 0: Bitumenschindeln (Reihen waag
 
 varying vec3 wpos;
 varying vec3 wnrm;
+varying flat float haus_id;   // CUSTOM0.g vom Mesher (Block-Designer): Haus-Hash 1–255 je POI-Gruppe, 0 = keine Gruppe (eigene Bauten)
 varying vec2 bruch;   // UV2 vom Netz: x = 1 frische Bruchfläche (Fracture.cs), y = Tiefe im Krater
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	bruch = UV2;
+	haus_id = floor(CUSTOM0.g * 255.0 + 0.5);
 }
 
 vec2 hash2(vec2 p) {
@@ -210,7 +212,8 @@ void fragment() {
 		// hinein abgetastet (beide Seiten einer Zwischenwand dürfen verschieden sein). Bahnen 0,53 m mit Stoß, Rapport versetzt.
 		// POI 8.12.: keine Höhenstufe mehr (Geschossfuß liegt nicht bei y = 0, Muster sprang innerhalb einer Wand) und grobe
 		// 16-m-Zelle, damit eine Wandfläche fast immer ein Muster hat. Echte Wahl je Raum kommt mit CUSTOM0.g (Belag je Fläche).
-		vec2 raum = floor((wpos.xz + n.xz * 0.6 + 7.3) / 16.0);
+		// Mit Haus-ID: ein Muster je Haus (Ober-QS 9.12.: Weltzelle wechselte mitten in der Wand); ohne (eigene Bauten): 16-m-Zelle
+		vec2 raum = haus_id > 0.5 ? vec2(haus_id, 17.0) : floor((wpos.xz + n.xz * 0.6 + 7.3) / 16.0);
 		vec2 hr = hash2(raum + 91.0);
 		int art = int(hr.x * 4.0);
 		float u = fp.x, v = fp.y;
@@ -293,7 +296,8 @@ void fragment() {
 		float hb = 0.18;
 		float reihe = floor(v / hb), t = fract(v / hb);
 		float fw = max(length(fwidth(fp)), 1e-4);
-		vec2 hh = hash2(floor((wpos.xz + n.xz * -0.6 + 7.3) / 16.0) + 37.0);
+		// Lackfarbe je Haus über die Haus-ID (Ober-QS 9.12.: 16-m-Weltzelle lief durch Häuser, Farbe sprang mitten in der Wand)
+		vec2 hh = hash2((haus_id > 0.5 ? vec2(haus_id, 53.0) : floor((wpos.xz + n.xz * -0.6 + 7.3) / 16.0)) + 37.0);
 		vec3 farb_t[4] = vec3[](vec3(0.30, 0.36, 0.30), vec3(0.36, 0.44, 0.50), vec3(0.48, 0.48, 0.45), vec3(0.50, 0.42, 0.26));   // graugrün, blassblau, weiß, ocker (linear, verblasst)
 		vec3 lack = farb_t[int(hh.x * 4.0)];
 		float stl = 2.4 + 2.4 * hash2(vec2(reihe, 3.0)).x;

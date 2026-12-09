@@ -1170,6 +1170,7 @@ public static partial class PoiBlocks
             p.Props.RemoveAll(e => e.c.Y - e.s.Y / 2 >= cut); p.Litter.RemoveAll(e => e.c.Y - e.s.Y / 2 >= cut);
             p.Deko.RemoveAll(e => e.pos.Y >= cut); p.Leaves.RemoveAll(e => e.y >= cut);
         }
+        st.HausTag = Structure.HausHash(new Vector3(b.Center.X, 0, b.Center.Y));   // Haus-Kennung je Gebäude für den Shader (CUSTOM0.g, TA Lackfarbe), nur Optik
         var ids = new Dictionary<(int, int, int), int>();
         foreach (var c in p.Cells.Keys.OrderBy(k => p.Dist[k]).ThenBy(k => k.y).ThenBy(k => k.x).ThenBy(k => k.z))
         {
@@ -1446,6 +1447,7 @@ public static partial class PoiBlocks
             }
         }
         if (bunker != null) BuildingFactory.Entrance(st, b, bunker, iw, r, floor);
+        st.HausTag = 0;
         return p;
     }
 }
