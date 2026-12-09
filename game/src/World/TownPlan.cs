@@ -403,7 +403,7 @@ public sealed partial class WorldGen
                         int i = Math.Clamp((int)MathF.Round((q.X + Half) / Cell), 0, N - 1), j = Math.Clamp((int)MathF.Round((q.Y + Half) / Cell), 0, N - 1);
                         int k = j * N + i;
                         if (b.Kind == BuildingKind.Hut) _dirt[k] = (byte)Math.Max((int)_dirt[k], 215);   // Hütte: Trampelpfad aus Erde statt Platten
-                        else _road[k] = (byte)Math.Max((int)_road[k], 200);
+                        else _road[k] = (byte)Math.Max((int)_road[k], 250);   // wie Platzpflaster (Bild-QS R3: 200 nur grauer Schleier)
                     }
                 }
     }

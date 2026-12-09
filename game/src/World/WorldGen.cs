@@ -564,7 +564,7 @@ public sealed partial class WorldGen
         if (TownPlan31) PlanGarages31();   // Stadtbild: Garagen in Dörfern und Einzellagen (Städte: TownLayout31)
         if (TownPlan31) DropBlindGarages31();   // S-Straße: kein Garagentor ohne Straße davor
         if (BlockHouses) PlanBlockPois();   // ls-gen-3.0: Gebäude im 1-m-Raster, Tankstellen, Zustände (Master v18 01d/04d)
-        if (TownPlan31) FaceRoads31(gasOnly: true);   // Tankstellen/Raststätten kommen erst mit PlanBlockPois: Zufahrt nachziehen (Bau/Welt R64)
+        if (TownPlan31) { FaceRoads31(gasOnly: true); DropBlindGarages31(); }   // Tankstellen/Raststätten kommen erst mit PlanBlockPois: Zufahrt nachziehen (Bau/Welt R64)
         if (TownPlan31) foreach (var s in Settlements) if (s.Type is not (SettlementType.Town or SettlementType.City)) VillageParcels31(s, new Rng(Rng.Mix(SeedHash, (ulong)s.Id + 0x9A7CE1)));   // Stadtbild: Grundstücke
         foreach (var s in Settlements)
             for (int bi = 0; bi < s.Buildings.Count; bi++)
@@ -808,7 +808,7 @@ public sealed partial class WorldGen
             bool blocky = PoiBlocks.Handles(this, b.Kind);
             // Tankstelle: ganzer Vorplatz bündig mit dem Beton (Bau/Welt-QS R4: Vorplatzkante stand als Platte über dem Gras)
             bool yard = blocky && b.Kind == BuildingKind.GasStation && b.Lot.Size != Vector2.Zero;
-            if (yard) fp = b.Lot.Merge(fp);
+            if (yard) fp = (TownPlan31 ? b.Lot.Grow(Cell) : b.Lot).Merge(fp);   // 3.1: Vorplatzplatte reicht bis an die Lot-Kante, Rasterpunkte knapp außerhalb mit anschütten (Ober-QS R3: Ecke 0,3 m hohl)
             float mg = blocky ? 8f : slope;   // Aufschüttung braucht mehr Rand für die Böschung
             int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - mg + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + mg + Half) / Cell));
             int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - mg + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + mg + Half) / Cell));
@@ -825,7 +825,7 @@ public sealed partial class WorldGen
                     {
                         // ls-gen-3.0 (Lord 8.12.: keine „Grundplatten“, wie 7 Days): Gelände läuft bis an den Sockel heran.
                         // Abtrag und Aufschüttung auf 0,3 m unter Fußboden, außen Böschung 1:2 zurück zum alten Gelände
-                        float pad = yard ? b.BaseY : b.BaseY - 0.3f, run = MathF.Max(0, d - Cell) * 0.5f;
+                        float pad = yard ? b.BaseY + (TownPlan31 ? 0.05f : 0f) : b.BaseY - 0.3f, run = MathF.Max(0, d - Cell) * 0.5f;
                         float cut = pad + run, fill = pad - run;
                         float nh = _h[k] > cut ? cut : _h[k] < fill ? MathF.Min(fill, _h[k] + (yard && TownPlan31 ? 4f : 1.5f)) : _h[k];   // 3.1: Tankstellen-Vorplatz am Hang ganz anschütten (Bau/Welt R64b, Plattenkante über dem Hang)   // Aufschüttung höchstens 1,5 m (Hang: höherer Sockel wie im Vorbild; Straßen/Brücken unberührt)
                         if (nh == _h[k]) continue;
@@ -846,8 +846,12 @@ public sealed partial class WorldGen
         {
             if (!PoiBlocks.Handles(this, b.Kind)) continue;
             var fp = b.Plot; float top = b.BaseY - 0.3f;
-            int i0 = Math.Max(0, (int)MathF.Floor((fp.Position.X - Cell + Half) / Cell)), i1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.X + Cell + Half) / Cell));
-            int j0 = Math.Max(0, (int)MathF.Floor((fp.Position.Y - Cell + Half) / Cell)), j1 = Math.Min(N - 1, (int)MathF.Ceiling((fp.End.Y + Cell + Half) / Cell));
+            // Betonplatten (Tankstelle, Raststätte …) nur unter dem Grundriss, sonst läge die Plattenkante frei (Code-QS R3: PoiBlocksTest 0,32 m)
+            float mgc = b.Kind is BuildingKind.House or BuildingKind.Hut or BuildingKind.Farmhouse ? Cell : 0f;
+            bool slab = mgc == 0f;
+            if (slab) top = b.BaseY;   // Betonplatte: Gelände nur bis Plattenunterkante, sonst zieht die Absenkung die Kante frei
+            int i0 = Math.Max(0, slab ? (int)MathF.Ceiling((fp.Position.X + Half) / Cell) : (int)MathF.Floor((fp.Position.X - Cell + Half) / Cell)), i1 = Math.Min(N - 1, slab ? (int)MathF.Floor((fp.End.X + Half) / Cell) : (int)MathF.Ceiling((fp.End.X + Cell + Half) / Cell));
+            int j0 = Math.Max(0, slab ? (int)MathF.Ceiling((fp.Position.Y + Half) / Cell) : (int)MathF.Floor((fp.Position.Y - Cell + Half) / Cell)), j1 = Math.Min(N - 1, slab ? (int)MathF.Floor((fp.End.Y + Half) / Cell) : (int)MathF.Ceiling((fp.End.Y + Cell + Half) / Cell));
             for (int j = j0; j <= j1; j++)
                 for (int i = i0; i <= i1; i++)
                 {

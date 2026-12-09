@@ -684,9 +684,11 @@ public sealed partial class WorldGen
                     foreach (float o in new[] { 0f, -half, half }) if (RayToRoad(SideMid(sd) + along * o, SideOut(sd), 46f) == float.MaxValue) return false;   // 46 m ab Grundfläche (samt Veranda): von der Tür aus sicher < 50 m
                     return true;
                 }
+                // Tankstelle: Tür nur an einer Langseite, sonst passen Theke und Regal nicht (Code-QS R3, F6 9×6)
+                bool ShortGas(int sd) => b.Kind == BuildingKind.GasStation && (sd is 0 or 2 ? b.Size.X : b.Size.Y) < (sd is 0 or 2 ? b.Size.Y : b.Size.X);
                 if (Sees(b.DoorSide)) continue;
                 int best = -1; float bd = float.MaxValue;
-                for (int sd = 0; sd < 4; sd++) { if (!Sees(sd)) continue; float d = RayToRoad(SideMid(sd), SideOut(sd), 50f); if (d < bd) { bd = d; best = sd; } }
+                for (int sd = 0; sd < 4; sd++) { if (!Sees(sd) || ShortGas(sd)) continue; float d = RayToRoad(SideMid(sd), SideOut(sd), 50f); if (d < bd) { bd = d; best = sd; } }
                 if (best < 0)
                 {
                     // keine Straße in Sicht (Weiler, Einzellage): Tür zur nächsten Straße drehen und eine Zufahrt anlegen;
@@ -726,7 +728,7 @@ public sealed partial class WorldGen
                         return false;
                     }
                     List<Vector2> route = null;
-                    foreach (int sd in Enumerable.Range(0, 4).OrderByDescending(sd => SideOut(sd).Dot(to)))
+                    foreach (int sd in Enumerable.Range(0, 4).Where(sd => !ShortGas(sd)).OrderByDescending(sd => SideOut(sd).Dot(to)))
                     {
                         var start = SideMid(sd) + SideOut(sd) * 1.5f; var bend = start + SideOut(sd) * 6f;
                         foreach (var cand in new[] { new List<Vector2> { start, bend, np }, new List<Vector2> { start, np },

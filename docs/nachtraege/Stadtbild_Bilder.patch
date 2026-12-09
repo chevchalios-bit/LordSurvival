@@ -1,8 +1,8 @@
 diff --git a/game/src/Main.cs b/game/src/Main.cs
-index e740c257..7e5a933b 100644
+index e740c257..a74a4935 100644
 --- a/game/src/Main.cs
 +++ b/game/src/Main.cs
-@@ -494,6 +494,137 @@ public partial class Main : Node3D
+@@ -494,6 +494,147 @@ public partial class Main : Node3D
              }
              GetTree().Quit(); return;
          }
@@ -130,6 +130,16 @@ index e740c257..7e5a933b 100644
 +                        var mid = rp + tn * MathF.Min(6f, dist * 0.3f);
 +                        await Shot($"sstrasse_{tagk}_wegfuss", mid + lat * 9f + tn * 1f, 0.5f, mid, -0.04f, hour: 13);
 +                        fg.QueueFree();
++                        if (tagk == "gewerbe" && b.Lot.Size.X > 0)
++                        {
++                            // Ober-QS R3: jede Ecke des Vorplatzes auf Bodenhöhe (Plattenkante zum Gelände)
++                            var L = b.Lot; int ci = 0;
++                            foreach (var cn in new[] { L.Position, new Vector2(L.End.X, L.Position.Y), L.End, new Vector2(L.Position.X, L.End.Y) })
++                            {
++                                var outd = (cn - L.GetCenter()).Normalized();
++                                await Shot($"sstrasse_gewerbe_ecke{ci++}", cn + outd * 5f + new Vector2(-outd.Y, outd.X) * 2f, 0.4f, cn, -0.05f, hour: 13);
++                            }
++                        }
 +                        break;
 +                    }
 +                }
