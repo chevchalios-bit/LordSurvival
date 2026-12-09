@@ -70,6 +70,7 @@ public static partial class TestRunner
         Run(BloodSimpleBehaviour);
         Run(BloodCrowdSpikes);
         Run(TerrainJobPool);
+        Run(TerrainPreload);
         Run(ObstaclePushOutCells);
         Run(BunkerLayouts);
         Run(DeepComplexes);
