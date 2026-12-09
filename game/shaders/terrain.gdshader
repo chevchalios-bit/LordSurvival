@@ -326,8 +326,10 @@ void fragment() {
 		float flick_fuge = flick * (1.0 - smoothstep(0.0, max(0.025, a_px * 1.5) * 0.55, z3.x));
 		// Schlaglöcher: runde Mulden um Zellpunkte (~3 m), Radius 0,25–0,6 m, nur alte Straßen
 		vec4 z4 = asph_punkt(p * 0.33 + vec2(13.0, 2.0));
-		float pr_r = (0.08 + 0.12 * fract(z4.w * 7.3)) * step(0.82 - 0.25 * alt, z4.w) * smoothstep(0.3, 0.6, wear);
-		float pd = z4.x / max(pr_r, 1e-4);
+		float pr_r = (0.05 + 0.17 * fract(z4.w * 7.3) * fract(z4.w * 3.1 + 0.4)) * step(0.82 - 0.25 * alt, z4.w) * smoothstep(0.3, 0.6, wear);
+		// ausgefranster Rand: Radius schwankt mit Rauschen in Weltkoordinaten (keine Teller-Ellipsen, Bild-QS #77)
+		float pr_eff = pr_r * (0.6 + 0.55 * wr(p * 3.1 + vec2(z4.w * 40.0, 7.0)) + 0.25 * wr(p * 11.0));
+		float pd = z4.x / max(pr_eff, 1e-4);
 		pothole = pr_r > 0.0 ? 1.0 - smoothstep(0.85, 1.0, pd) : 0.0;
 		float pot_rim = pr_r > 0.0 ? smoothstep(0.8, 1.0, pd) * (1.0 - smoothstep(1.0, 1.35, pd)) : 0.0;
 		float edge_grass = smoothstep(1.0 - wear * 0.9, 1.05 - wear * 0.9, 1.0 - COLOR.g + (n_hi - 0.5) * 0.3) * smoothstep(0.3, 0.7, wear);
@@ -344,7 +346,7 @@ void fragment() {
 		worn = mix(worn, vec3(0.010), crack);
 		worn = mix(worn, grass * 0.45, crack * smoothstep(0.6, 0.95, wear) * smoothstep(0.55, 0.75, n_hi) * 0.7);   // Gras in alten Rissen
 		worn = mix(worn, worn * 0.55, pot_rim);                                // ausgebrochener Rand
-		worn = mix(worn, mix(dirt * 0.45, vec3(0.03), 0.5), pothole);          // Grund: Schotter/Erde, dunkel
+		worn = mix(worn, mix(dirt * 0.45, vec3(0.03), 0.5) * (1.0 + 0.9 * korn) + vec3(0.06) * splitt, pothole);   // Grund: Splitt/Erde mit Korn, dunkel
 		road_rau = korn * 0.1 - 0.06 * flick;
 		// Relief in Weltkoordinaten: Mulde neigt zum Zellpunkt hin, Rand als Kante; Korn als Mikrorelief
 		road_bump = vec3(-z4.y, 0.0, -z4.z) * (0.9 * pothole * smoothstep(0.2, 0.9, pd) - 0.5 * pot_rim);   // Mulde neigt nach innen, Bruchkante nach außen
