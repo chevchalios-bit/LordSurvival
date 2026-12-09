@@ -100,6 +100,33 @@ public partial class PoiVorschau : Node3D
         return n;
     }
 
+    /// <summary>Vorschau-Gras (SpielVorschau, vor dem Inhalt gesetzt) auf dem Fahrbahn-Platzhalter ausblenden: Halme, deren Fuß im
+    /// Streifen liegt, auf Größe 0. Nur einmal (nach dem ersten Bild, wenn alle Lagen stehen).</summary>
+    private bool _grasWeg;
+    private void GrasWeg(Node3D fahrbahn)
+    {
+        if (_grasWeg || !IsInstanceValid(fahrbahn) || !fahrbahn.IsInsideTree()) return;
+        _grasWeg = true;
+        var boxes = fahrbahn.GetChildren().OfType<MeshInstance3D>().Where(m => m.Mesh is BoxMesh).Select(m => (inv: m.GlobalTransform.AffineInverse(), half: ((BoxMesh)m.Mesh).Size / 2)).ToList();
+        int weg = 0;
+        void Walk(Node n)
+        {
+            if (n is MultiMeshInstance3D mmi && mmi.Multimesh is MultiMesh mm && !fahrbahn.GetParent().IsAncestorOf(mmi))
+                for (int i = 0; i < mm.InstanceCount; i++)
+                {
+                    var t = mm.GetInstanceTransform(i); var g = mmi.GlobalTransform * t.Origin;
+                    foreach (var (inv, half) in boxes)
+                    {
+                        var l = inv * g;
+                        if (MathF.Abs(l.X) < half.X + 0.15f && MathF.Abs(l.Z) < half.Z) { mm.SetInstanceTransform(i, new Transform3D(Basis.Identity.Scaled(Vector3.Zero), t.Origin)); weg++; break; }
+                    }
+                }
+            foreach (var c in n.GetChildren()) Walk(c);
+        }
+        Walk(GetTree().Root);
+        GD.Print($"PoiVorschau Fahrbahn-Platzhalter: {boxes.Count} Streifen, {weg} Grashalme darauf ausgeblendet");
+    }
+
     private static MeshInstance3D Figur(Vector2 at, float y)
     {
         var mat = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.45f, 0.15f), Roughness = 0.8f };
@@ -210,7 +237,9 @@ public partial class PoiVorschau : Node3D
         GD.Print($"PoiVorschau Treppen (Nachtrag R): letzte Steigung max {sEnd:0.00} m, Spalt unter Unterbau max {sGap:0.00} m");
         var root = st.Instantiate();
         if (hang) root.AddChild(Gelaende(w, pick.b.Plot.Grow(16f)));
-        if (muster && !hang) root.AddChild(VorschauStrassen(w, pick.b.Footprint.Grow(40f), p.Yg - Sockel));
+        Node3D fahrbahn = null;
+        if (muster && !hang) root.AddChild(fahrbahn = VorschauStrassen(w, pick.b.Footprint.Grow(40f), p.Yg - Sockel));
+        if (fahrbahn != null) GetTree().ProcessFrame += () => GrasWeg(fahrbahn);
         AddChild(root);
         var lot = pick.b.Lot.Size != Vector2.Zero ? pick.b.Lot : pick.b.Footprint;
         var door = pick.b.Openings.FirstOrDefault(o => o.Door);
