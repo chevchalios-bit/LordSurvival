@@ -126,6 +126,7 @@ public static partial class TestRunner
         Run(SurvivalRatesTest);
         Run(SurvivalSaveTest);
         Run(StationFootprintTest);
+        Run(CampfireSizeTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -1383,6 +1384,14 @@ public static partial class TestRunner
         bool modelFits = 1.8f <= w && 0.8f <= d;   // Code-Werkbank 1,8 × 0,8 m (Main.BuildStation) passt in die Felder
         Check("Werkbank belegt 2 × 1 Felder (B41-7)", fit && n == 2 && other && !second && !blocked && rx == 1 && rz == 2 && MathF.Abs(ry - MathF.PI / 2) < 1e-4f && modelFits,
             $"Felder {n}, Mitte ({cx:0.0}, {cz:0.0}) Drehung {yaw:0.00}, Feuer daneben abgewiesen {!second}, Block im Weg abgewiesen {!blocked}, gedreht {rx} × {rz}");
+    }
+
+    private static void CampfireSizeTest()
+    {
+        // Maßstab M-46a (Lord 9.12. 06:07): Lagerfeuer belegt 1 × 1 Feld, Modell Ø ≤ 0,95 m, bleibt in der Zelle
+        var (w, d) = Craft.Footprint(StationKind.Lagerfeuer);
+        float dia = Main.FireDiameter();
+        Check("Lagerfeuer passt in 1 × 1 Block (M-46a)", w == 1 && d == 1 && dia <= 0.95f, $"Felder {w} × {d}, Durchmesser {dia:0.00} m (Grenze 0,95)");
     }
 
     private static void SettingsDefaultsTest()

@@ -3805,6 +3805,11 @@ public partial class Main : Node3D
     }
 
     private static StandardMaterial3D _stoneMat, _ashMat, _metalMat;
+    // Lagerfeuer = 1 × 1 Block wie im Vorbild (Lord 9.12. 06:07, Maßstab M-46a): Steinkranz Ø ≤ 0,95 m (vorher 1,36 m)
+    public const float FireRingR = 0.34f, FireStoneR = 0.10f, FireLogLen = 0.62f, FireLogTilt = 0.9f;
+    /// <summary>Größter Durchmesser des Lagerfeuers (Steinkranz oder schräge Scheite) in m.</summary>
+    public static float FireDiameter() => MathF.Max(2 * (FireRingR + FireStoneR), 2 * (MathF.Sin(FireLogTilt) * FireLogLen / 2 + 0.06f));
+
     private void BuildStation(int idx)
     {
         var st = _stations[idx];
@@ -3819,10 +3824,10 @@ public partial class Main : Node3D
             for (int k = 0; k < 9; k++)
             {
                 float a = k * MathF.Tau / 9f;
-                it.Pivot.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.13f, Height = 0.2f, RadialSegments = 6, Rings = 3, Material = _stoneMat }, Position = new Vector3(MathF.Cos(a) * 0.55f, 0.08f, MathF.Sin(a) * 0.55f) });
+                it.Pivot.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = FireStoneR, Height = FireStoneR * 1.5f, RadialSegments = 6, Rings = 3, Material = _stoneMat }, Position = new Vector3(MathF.Cos(a) * FireRingR, 0.07f, MathF.Sin(a) * FireRingR) });
             }
             for (int k = 0; k < 3; k++)
-                it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.05f, BottomRadius = 0.06f, Height = 0.7f, Material = Art.Wood }, Position = new Vector3(0, 0.25f, 0), Rotation = new Vector3(0.9f, k * 2.1f, 0) });
+                it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.05f, BottomRadius = 0.06f, Height = FireLogLen, Material = Art.Wood }, Position = new Vector3(0, 0.22f, 0), Rotation = new Vector3(FireLogTilt, k * 2.1f, 0) });
             var light = new OmniLight3D { Name = "Glut", Position = new Vector3(0, 0.5f, 0), LightColor = new Color(1f, 0.55f, 0.25f), LightEnergy = 0f, OmniRange = 7f, ShadowEnabled = false };
             it.Pivot.AddChild(light);
         }
