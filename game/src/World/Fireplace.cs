@@ -7,9 +7,9 @@ namespace LordSurvival.World;
 
 /// <summary>
 /// Kamine (Board M2-29, Master v18 04d/08). Zwei Wege, eine Station (StationKind.Kamin, Bausatz „kamin“):
-/// 1. Fertiger Kamin: gemauerter Kamin mit Sims und Schornsteinzug, frei aufstellbar wie das Lagerfeuer.
-/// 2. Selbst gebaut aus Blöcken: Formblock „Kaminöffnung“ (Feuerraum, vorne offen, oben Rauchöffnung) und darüber
-///    Formblöcke „Schornstein“ (hohler Schacht). Der Bausatz rastet dann in die Öffnung ein und wird nur noch als Feuerrost mit Glut gezeigt.
+/// 1. Fertiger Kamin: gemauerter Kamin 2,0 × 2,0 × 1,4 m mit Sims, Feuerraum 1,1 × 1,1 × 1,0 m um eine freie Rasterzelle (Feuer 1×1 Block).
+/// 2. Selbst gebaut aus Blöcken: freie 1-m-Zelle mit Rückwand und Wangen aus beliebigen Blöcken, darüber Rauchfang oder Schornstein.
+///    Der Bausatz rastet in die Zelle ein und wird nur noch als Feuer (Rost, Scheite, Glut, auf Blockgröße) gezeigt.
 /// Verhalten wie das Lagerfeuer: Brennstoff (Holz, Holzkohle), Kochen mit Kochtopf, Glut-Licht, Wärme (Warmth).
 /// Die Rezepte teilt der Kamin mit dem Lagerfeuer (Craft.RecipeKind).
 /// </summary>
@@ -18,83 +18,134 @@ public static class Fireplace
     public const string Kit = "kamin";
     /// <summary>Formen im Blockkatalog (am Ende von Blocks.Shapes angehängt).</summary>
     public const BShape OpeningShape = BShape.Kaminoeffnung, ChimneyShape = BShape.Schornstein;
-    /// <summary>Kaminöffnung mit Segmentbogen aus dem Formkatalog (PR #15, gleicher Feuerraum wie die flache Öffnung); -1 wenn nicht vorhanden.</summary>
-    public static int ArchShapeId => _arch ??= Blocks.Find("kaminoeffnung_bogen");
-    private static int? _arch;
-    /// <summary>Öffnung, in die der Kamin-Bausatz einrastet: flacher Sturz oder Segmentbogen.</summary>
-    public static bool IsOpening(BShape s) => s == OpeningShape || (ArchShapeId >= 0 && (int)s == ArchShapeId);
+    /// <summary>
+    /// Lord 9.12.: Das Feuer ist ein 1×1-Block (wie im Vorbild). Feuerplatz ist deshalb eine freie Rasterzelle (1 × 1 × 1 m, ohne Kollision),
+    /// der Kamin ist der Mantel darum: Wangen und Rückwand aus beliebigen Blöcken, darüber Rauchfang („rauchfang“ aus dem Formkatalog)
+    /// oder direkt ein Schornstein. Die kleine Kaminöffnung (BShape 12) ist nur noch Zierkamin und kein Feuerplatz mehr (Ober-QS-Regel 1–5).
+    /// </summary>
+    public static int HoodShapeId => _hood ??= Blocks.Find("rauchfang");
+    private static int? _hood;
+    public static bool IsHood(BShape s) => HoodShapeId >= 0 && (int)s == HoodShapeId;
 
     // ------------------------------------------------------------------ Blöcke
 
-    /// <summary>Offene Seite der Kaminöffnung in Weltrichtung (Rot 0: −z).</summary>
+    /// <summary>Offene Seite einer gedrehten Form in Weltrichtung (Rot 0: −z), gleiche Regel für Kaminöffnung und Rauchfang.</summary>
     public static Vector3 OpeningNormal(int rot)
     {
         var p = Blocks.Rotate(new Vector3(0.5f, 0, -0.5f), rot) - new Vector3(0.5f, 0, 0.5f);
         return new Vector3(MathF.Round(p.X), 0, MathF.Round(p.Z));
     }
 
-    /// <summary>Zahl der Schornsteinblöcke direkt über der Öffnung und ob der Zug oben frei endet.</summary>
-    public static (int height, bool draws) Draft(IEnumerable<BuildRec> recs, (int x, int y, int z) opening)
+    /// <summary>Feuerzelle: freie Rasterzelle unter Rauchfang oder Schornstein, mit offener Seite n (zum Raum).</summary>
+    public readonly record struct FireCell(int X, int Y, int Z, Vector3 N);
+
+    private static Dictionary<(int, int, int), BuildRec> Cells(IEnumerable<BuildRec> recs)
     {
-        var cells = new Dictionary<(int, int, int), BShape>();
-        foreach (var r in recs) if (r.Alive) cells[(r.X, r.Y, r.Z)] = r.Shape;
+        var d = new Dictionary<(int, int, int), BuildRec>();
+        foreach (var r in recs) if (r.Alive) d[(r.X, r.Y, r.Z)] = r;
+        return d;
+    }
+
+    private static readonly (int dx, int dz)[] Sides = { (0, -1), (1, 0), (0, 1), (-1, 0) };
+
+    /// <summary>Alle Feuerzellen: Zelle frei, darüber Rauchfang (offene Seite = dessen Vorderseite) oder Schornstein (offene Seite = einzige freie Nachbarseite).</summary>
+    public static List<FireCell> FireCells(IEnumerable<BuildRec> recs)
+    {
+        var cells = Cells(recs);
+        var o = new List<FireCell>();
+        foreach (var r in cells.Values)
+        {
+            bool hood = IsHood(r.Shape);
+            if (!hood && r.Shape != ChimneyShape) continue;
+            var c = (r.X, r.Y - 1, r.Z);
+            if (cells.ContainsKey(c)) continue;   // Feuerplatz muss frei sein
+            if (hood) { o.Add(new FireCell(c.Item1, c.Item2, c.Item3, OpeningNormal(r.Rot))); continue; }
+            Vector3? n = null; int free = 0;
+            foreach (var (dx, dz) in Sides)
+                if (!cells.ContainsKey((c.Item1 + dx, c.Item2, c.Item3 + dz))) { free++; n = new Vector3(dx, 0, dz); }
+            if (free == 1) o.Add(new FireCell(c.Item1, c.Item2, c.Item3, n.Value));
+        }
+        return o;
+    }
+
+    /// <summary>Zahl der Schornsteinblöcke über der Feuerzelle (über einem Rauchfang gezählt) und ob der Zug oben frei endet.</summary>
+    public static (int height, bool draws) Draft(IEnumerable<BuildRec> recs, (int x, int y, int z) fire)
+    {
+        var cells = Cells(recs);
+        int y = fire.y + 1;
+        if (cells.TryGetValue((fire.x, y, fire.z), out var hr) && IsHood(hr.Shape)) y++;
         int h = 0;
-        while (cells.TryGetValue((opening.x, opening.y + 1 + h, opening.z), out var s) && s == ChimneyShape) h++;
-        bool open = !cells.ContainsKey((opening.x, opening.y + 1 + h, opening.z));
+        while (cells.TryGetValue((fire.x, y + h, fire.z), out var s) && s.Shape == ChimneyShape) h++;
+        bool open = !cells.ContainsKey((fire.x, y + h, fire.z));
         return (h, h > 0 && open);
     }
 
-    /// <summary>Kaminöffnung in der Nähe eines Aufstellpunkts (≤ 1,6 m waagerecht, ≤ 1,5 m Höhenunterschied).</summary>
-    public static BuildRec OpeningNear(IEnumerable<BuildRec> recs, Vector3 p)
+    /// <summary>Feuerzelle in der Nähe eines Aufstellpunkts (≤ 1,6 m waagerecht, ≤ 1,5 m Höhenunterschied).</summary>
+    public static FireCell? FireCellNear(IEnumerable<BuildRec> recs, Vector3 p)
     {
-        BuildRec best = null; float bd = 1.6f;
-        foreach (var r in recs)
+        FireCell? best = null; float bd = 1.6f;
+        foreach (var f in FireCells(recs))
         {
-            if (!r.Alive || !IsOpening(r.Shape)) continue;
-            var c = new Vector3((r.X + 0.5f) * BaseBuilder.Cell, r.Y * BaseBuilder.Cell, (r.Z + 0.5f) * BaseBuilder.Cell);
+            var c = new Vector3((f.X + 0.5f) * BaseBuilder.Cell, f.Y * BaseBuilder.Cell, (f.Z + 0.5f) * BaseBuilder.Cell);
             if (MathF.Abs(c.Y - p.Y) > 1.5f) continue;
             float d = new Vector2(c.X - p.X, c.Z - p.Z).Length();
-            if (d < bd) { bd = d; best = r; }
+            if (d < bd) { bd = d; best = f; }
         }
         return best;
     }
 
-    /// <summary>Kaminöffnung genau am Standort einer Station (nach Laden, beim Aufbau des Modells).</summary>
-    public static BuildRec OpeningAt(IEnumerable<BuildRec> recs, StationState st)
+    /// <summary>Feuerzelle genau am Standort einer Station (nach Laden, beim Aufbau des Modells).</summary>
+    public static FireCell? FireCellAt(IEnumerable<BuildRec> recs, StationState st)
     {
         var (x, y, z) = BaseBuilder.CellOf(new Vector3(st.X, st.Y + 0.05f, st.Z));
-        foreach (var r in recs) if (r.Alive && IsOpening(r.Shape) && r.X == x && r.Z == z && (r.Y == y || r.Y == y - 1)) return r;
+        foreach (var f in FireCells(recs)) if (f.X == x && f.Y == y && f.Z == z) return f;
         return null;
     }
 
     /// <summary>
-    /// Einhängepunkt Main.PlaceStation: Kamin-Bausatz rastet in eine nahe Kaminöffnung ein (Mitte des Feuerraums, Blick aus der Öffnung).
+    /// Einhängepunkt Main.PlaceStation: der Kamin-Bausatz (Feuer 1×1) rastet in eine nahe Feuerzelle ein (Zellmitte, Blick aus der Öffnung).
+    /// Ohne Feuerzelle wird der gemauerte Kamin am Raster ausgerichtet (Feuerraum = eine Rasterzelle, 90°-Drehung), damit ein Feuer-Block hineinpasst.
     /// Gibt einen Hinweis zum Rauchabzug zurück (oder null).
     /// </summary>
     public static string Snap(BaseBuilder b, StationState st)
     {
-        if (st.Kind != StationKind.Kamin || b == null) return null;
-        var r = OpeningNear(b.Recs, new Vector3(st.X, st.Y, st.Z));
-        if (r == null) return null;
-        var n = OpeningNormal(r.Rot);
-        st.X = (r.X + 0.5f) * BaseBuilder.Cell + n.X * 0.08f;
-        st.Z = (r.Z + 0.5f) * BaseBuilder.Cell + n.Z * 0.08f;
-        st.Y = r.Y * BaseBuilder.Cell + HearthTop;
-        st.Yaw = MathF.Atan2(n.X, n.Z);
-        var (h, draws) = Draft(b.Recs, (r.X, r.Y, r.Z));
-        return draws ? $"Feuerrost in die Kaminöffnung gesetzt. Der Schornstein ({h} m) zieht."
-             : h == 0 ? "Feuerrost in die Kaminöffnung gesetzt. Ohne Schornstein darüber zieht der Rauch in den Raum."
-             : "Feuerrost in die Kaminöffnung gesetzt. Der Schornstein ist oben verschlossen, der Rauch zieht nicht ab.";
+        if (st.Kind != StationKind.Kamin) return null;
+        var f = b == null ? null : FireCellNear(b.Recs, new Vector3(st.X, st.Y, st.Z));
+        if (f is not FireCell c)
+        {
+            float cell = BaseBuilder.Cell;
+            st.X = (MathF.Floor(st.X / cell) + 0.5f) * cell;
+            st.Z = (MathF.Floor(st.Z / cell) + 0.5f) * cell;
+            st.Yaw = MathF.Round(st.Yaw / (MathF.PI / 2)) * (MathF.PI / 2);
+            return null;
+        }
+        st.X = (c.X + 0.5f) * BaseBuilder.Cell;
+        st.Z = (c.Z + 0.5f) * BaseBuilder.Cell;
+        st.Y = c.Y * BaseBuilder.Cell;
+        st.Yaw = MathF.Atan2(c.N.X, c.N.Z);
+        var (h, draws) = Draft(b.Recs, (c.X, c.Y, c.Z));
+        return draws ? $"Feuer in den Kamin gesetzt. Der Schornstein ({h} m) zieht."
+             : h == 0 ? "Feuer in den Kamin gesetzt. Ohne Schornstein darüber zieht der Rauch in den Raum."
+             : "Feuer in den Kamin gesetzt. Der Schornstein ist oben verschlossen, der Rauch zieht nicht ab.";
     }
 
-    /// <summary>Oberkante der Herdplatte in der Kaminöffnung (siehe Blocks.Shapes).</summary>
-    public const float HearthTop = 0.1f;
-
-    /// <summary>Bauplan für Kamine in Häusern der Welt (Welt-Designer, W3): Öffnung im Erdgeschoss, Schornstein bis über das Dach.</summary>
+    /// <summary>
+    /// Bauplan für Kamine in Häusern der Welt (Welt-/POI-Designer): Feuerzelle frei, Wangen und Rückwand als Blöcke,
+    /// darüber Rauchfang (falls im Katalog) und Schornstein bis über das Dach. rot = Drehung des Rauchfangs (offene Seite OpeningNormal(rot)).
+    /// </summary>
     public static List<(int dx, int dy, int dz, BShape shape, int rot)> BlockPlan(int rot, int chimneyCells)
     {
-        var o = new List<(int, int, int, BShape, int)> { (0, 0, 0, OpeningShape, rot) };
-        for (int k = 1; k <= chimneyCells; k++) o.Add((0, k, 0, ChimneyShape, rot));
+        var n = OpeningNormal(rot);
+        int nx = (int)n.X, nz = (int)n.Z;
+        var o = new List<(int, int, int, BShape, int)>
+        {
+            (-nx, 0, -nz, BShape.Block, 0),          // Rückwand
+            (nz, 0, -nx, BShape.Block, 0),           // Wangen
+            (-nz, 0, nx, BShape.Block, 0),
+        };
+        int y = 1;
+        if (HoodShapeId >= 0) o.Add((0, y++, 0, (BShape)HoodShapeId, rot));
+        for (int k = 0; k < chimneyCells; k++) o.Add((0, y + k, 0, ChimneyShape, rot));
         return o;
     }
 
@@ -118,25 +169,38 @@ public static class Fireplace
     /// <summary>Hülle von Feuerrost und Scheiten (Rost auf Höhe 0): Kollision des Einsatzes.</summary>
     public static readonly Vector3 GrateCenter = new(0, 0.14f, -0.05f), GrateSize = new(0.5f, 0.28f, 0.37f);
 
+    /// <summary>
+    /// Fertiger Kamin 2,0 × 2,0 × 1,4 m (Lord 9.12. „Feuer 1x1 Block“, Ober-QS-Regel 3): Pivot = Boden der Feuerzelle (Mitte),
+    /// Feuerraum innen 1,1 breit × 1,1 hoch × 1,0 tief (x ±0,55, y 0..1,1, z −0,5..0,5), Herd bündig mit dem Boden.
+    /// In die Zelle ragt keine Kollision außer dem Feuerrost, ein Feuer-Block (1 × 1 × 1 m) passt hinein.
+    /// </summary>
     public static readonly Part[] PrefabParts =
     {
-        new(new Vector3(0, 0.04f, 0.12f), new Vector3(1.7f, 0.08f, 0.55f), 'z', true, "Herdplatte"),
-        new(new Vector3(-0.6f, 0.55f, -0.05f), new Vector3(0.3f, 1.0f, 0.7f), 'z', true, "Wange links"),
-        new(new Vector3(0.6f, 0.55f, -0.05f), new Vector3(0.3f, 1.0f, 0.7f), 'z', true, "Wange rechts"),
-        new(new Vector3(0, 0.55f, -0.33f), new Vector3(0.9f, 1.0f, 0.14f), 'z', true, "Rückwand"),
-        new(new Vector3(0, 0.95f, -0.05f), new Vector3(0.9f, 0.2f, 0.7f), 'z', true, "Sturz"),
-        new(new Vector3(0, 1.885f, -0.1f), new Vector3(1.5f, 1.45f, 0.5f), 'z', true, "Schornsteinzug"),
-        new(new Vector3(0, 1.13f, 0.0f), new Vector3(1.74f, 0.07f, 0.86f), 'h', true, "Simsbrett"),
-        new(new Vector3(0, 1.075f, 0.0f), new Vector3(1.62f, 0.04f, 0.8f), 'h', true, "Simsleiste"),
-        new(new Vector3(-0.66f, 0.98f, 0.31f), new Vector3(0.12f, 0.16f, 0.12f), 'h', true, "Konsole links"),
-        new(new Vector3(0.66f, 0.98f, 0.31f), new Vector3(0.12f, 0.16f, 0.12f), 'h', true, "Konsole rechts"),
-        // Oberflächen im Feuerraum (1 cm, nur Optik)
-        new(new Vector3(0, 0.55f, -0.255f), new Vector3(0.88f, 0.98f, 0.02f), 'r', false, "Ruß Rückwand"),
-        new(new Vector3(-0.449f, 0.55f, -0.05f), new Vector3(0.01f, 0.98f, 0.66f), 'r', false, "Ruß Wange links"),
-        new(new Vector3(0.449f, 0.55f, -0.05f), new Vector3(0.01f, 0.98f, 0.66f), 'r', false, "Ruß Wange rechts"),
-        new(new Vector3(0, 0.849f, -0.05f), new Vector3(0.88f, 0.01f, 0.66f), 'r', false, "Ruß Sturz"),
-        new(new Vector3(0, 0.1f, -0.05f), new Vector3(0.88f, 0.02f, 0.6f), 'a', false, "Aschebett"),
+        new(new Vector3(0, 0.01f, 0.75f), new Vector3(2.0f, 0.02f, 0.5f), 'z', true, "Herdplatte"),
+        new(new Vector3(-0.775f, 0.55f, 0), new Vector3(0.45f, 1.1f, 1.0f), 'z', true, "Wange links"),
+        new(new Vector3(0.775f, 0.55f, 0), new Vector3(0.45f, 1.1f, 1.0f), 'z', true, "Wange rechts"),
+        new(new Vector3(0, 0.55f, -0.65f), new Vector3(2.0f, 1.1f, 0.3f), 'z', true, "Rückwand"),
+        new(new Vector3(0, 1.275f, -0.15f), new Vector3(2.0f, 0.35f, 1.3f), 'z', true, "Sturz"),
+        new(new Vector3(0, 1.76f, -0.5f), new Vector3(1.5f, 0.48f, 0.6f), 'z', true, "Schornsteinzug"),
+        new(new Vector3(0, 1.485f, 0.225f), new Vector3(2.16f, 0.07f, 0.85f), 'h', true, "Simsbrett"),
+        new(new Vector3(0, 1.425f, 0.55f), new Vector3(2.04f, 0.05f, 0.1f), 'h', true, "Simsleiste"),
+        new(new Vector3(-0.8f, 1.28f, 0.57f), new Vector3(0.14f, 0.24f, 0.14f), 'h', true, "Konsole links"),
+        new(new Vector3(0.8f, 1.28f, 0.57f), new Vector3(0.14f, 0.24f, 0.14f), 'h', true, "Konsole rechts"),
+        // Oberflächen im Feuerraum (2 cm, nur Optik, außerhalb der 1-m-Zelle)
+        new(new Vector3(0, 0.55f, -0.51f), new Vector3(1.1f, 1.1f, 0.02f), 'r', false, "Ruß Rückwand"),
+        new(new Vector3(-0.54f, 0.55f, 0), new Vector3(0.02f, 1.1f, 1.0f), 'r', false, "Ruß Wange links"),
+        new(new Vector3(0.54f, 0.55f, 0), new Vector3(0.02f, 1.1f, 1.0f), 'r', false, "Ruß Wange rechts"),
+        new(new Vector3(0, 1.09f, 0), new Vector3(1.1f, 0.02f, 1.0f), 'r', false, "Ruß Sturz"),
+        new(new Vector3(0, 0.006f, 0), new Vector3(0.9f, 0.012f, 0.8f), 'a', false, "Aschebett"),
     };
+
+    /// <summary>Größe des Feuers (Rost, Scheite, Glut) gegenüber dem alten 0,5-m-Rost: füllt den 1-m-Feuerplatz wie ein Block.</summary>
+    public const float FireScale = 1.8f;
+    /// <summary>Lage des Rost-Knotens (Pivot-Raum): Rostmitte genau über der Zellmitte.</summary>
+    public static Vector3 GratePos => new(0, 0, 0.05f * FireScale);
+    /// <summary>Kollision des Feuers (Rost und Scheite) im Pivot-Raum, liegt ganz in der Feuerzelle.</summary>
+    public static Vector3 FireCollCenter => GratePos + GrateCenter * FireScale;
+    public static Vector3 FireCollSize => GrateSize * FireScale;
 
 
     private static StandardMaterial3D _iron, _ember, _charred, _glow;
@@ -185,22 +249,31 @@ public static class Fireplace
                 EmissionEnabled = true, Emission = new Color(1f, 0.3f, 0.05f), EmissionEnergyMultiplier = 0.9f, Roughness = 1f, Uv1Triplanar = true, Uv1Scale = new Vector3(5, 5, 5) };
         }
         var pos = new Vector3(st.X, st.Y, st.Z);
-        bool insert = b != null && OpeningAt(b.Recs, st) != null;
+        var cell = b != null ? FireCellAt(b.Recs, st) : null;
+        bool insert = cell != null;
         Interactable it;
+        float S = FireScale;
         if (insert)
         {
-            // Feuerrost in der selbst gebauten Öffnung (Kollision nur der Rost, die Mauer liefert der Block)
-            it = iw.Create(root, IKind.Station, pos, st.Yaw, GrateCenter, GrateSize, _iron, "Kamin");   // Kollision = Hülle von Rost und Scheiten
+            // Feuer-Block in der selbst gebauten Feuerzelle (Kollision nur Rost und Scheite, die Mauer liefern die Blöcke)
+            it = iw.Create(root, IKind.Station, pos, st.Yaw, FireCollCenter, FireCollSize, _iron, "Kamin");
             foreach (var mi in it.Body.GetChildren()) if (mi is MeshInstance3D m) m.Visible = false;   // nur Kollision, sichtbar ist der Rost
-            AddGrate(it.Pivot, 0f);
-            // Feuerraum innen verrußt (Rückwand, Wangen, Unterseite Sturz): echte Kamine sind innen schwarz
+            // Feuerraum innen verrußt, nur dort, wo ein Block anliegt (Rückwand, Wangen)
             var pv = it.Pivot;
-            var wall = Liner(0.32f, 0.1f, 0.635f, 0.16f);
-            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.63f, 0.64f, 0.01f), Material = wall }, Position = new Vector3(0, 0.32f, -0.375f) });
-            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = wall }, Position = new Vector3(-0.315f, 0.32f, 0.02f) });
-            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.01f, 0.64f, 0.79f), Material = wall }, Position = new Vector3(0.315f, 0.32f, 0.02f) });
-            pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.63f, 0.01f, 0.25f), Material = Liner(0.64f, -9f, -8f, 0.6f) }, Position = new Vector3(0, 0.64f, 0.29f) });   // Rauchschlund
-            pv.AddChild(SootPlume(new Vector3(0, 0.775f, 0.422f), new Vector2(0.64f, 0.25f)));
+            var wall = Liner(0.5f, 0.3f, 1.0f, 0.16f);
+            var cells = Cells(b.Recs);
+            var basis = new Basis(Vector3.Up, st.Yaw);
+            foreach (var (local, at, size) in new[] {
+                (new Vector3(0, 0, -1), new Vector3(0, 0.5f, -0.495f), new Vector3(1.0f, 1.0f, 0.01f)),
+                (new Vector3(-1, 0, 0), new Vector3(-0.495f, 0.5f, 0), new Vector3(0.01f, 1.0f, 1.0f)),
+                (new Vector3(1, 0, 0), new Vector3(0.495f, 0.5f, 0), new Vector3(0.01f, 1.0f, 1.0f)) })
+            {
+                var w = basis * local;
+                var c = cell.Value;
+                if (cells.ContainsKey((c.X + (int)MathF.Round(w.X), c.Y, c.Z + (int)MathF.Round(w.Z))))
+                    pv.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = size, Material = wall }, Position = at });
+            }
+            pv.AddChild(SootPlume(new Vector3(0, 1.125f, 0.505f), new Vector2(1.0f, 0.25f)));   // Rußfahne am Rauchfang
         }
         else
         {
@@ -212,33 +285,31 @@ public static class Fireplace
             var oak = Oak();   // Eichenbalken mit durchlaufender Maserung (Gebäudeholz zeigte Kachelfugen)
             foreach (var part in PrefabParts)
             {
-                var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => part.Center.Y > 0.8f ? Liner(part.Center.Y, -9f, -8f, 0.6f) : Liner(part.Center.Y, 0.2f, 0.843f, 0.16f), _ => _sootFloor };
+                var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => part.Center.Y > 1.0f ? Liner(part.Center.Y, -9f, -8f, 0.6f) : Liner(part.Center.Y, 0.3f, 1.08f, 0.16f), _ => _sootFloor };
                 p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = part.Size, Material = m }, Position = part.Center });
                 if (part.Collide) it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = part.Size }, Position = part.Center });   // Kollision nach Form, je Teil
             }
-            AddGrate(p, 0.11f);
-            it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = GrateSize }, Position = GrateCenter + new Vector3(0, 0.11f, 0) });
-            // oberes Drittel innen dichter verrußt, Rußfahne außen am Sturz
-            p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.86f, 0.012f, 0.64f), Material = Liner(0.847f, -9f, -8f, 0.6f) }, Position = new Vector3(0, 0.847f, -0.05f) });   // Rauchschlund
-            p.AddChild(SootPlume(new Vector3(0, 0.95f, 0.302f), new Vector2(0.86f, 0.2f)));
+            it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = FireCollSize }, Position = FireCollCenter });
+            p.AddChild(SootPlume(new Vector3(0, 1.5f, 0.505f), new Vector2(1.1f, 0.3f)));   // Rußfahne außen am Sturz (unter dem Sims)
         }
-        // Glut am Rost: tief, knapp vor dem Rost, kurze Reichweite und steiler Abfall, damit nur der untere Feuerraum und der Boden davor angestrahlt werden.
-        // Aus, solange nichts brennt (Main.UpdateStationLight). Flammen und Funken liefert VFX.
-        float gy = insert ? 0f : 0.11f;
-        var glut = new GlutLicht { Name = "Glut", Position = new Vector3(0, gy + 0.5f, 0.0f), LightColor = new Color(0.4f, 0.24f, 0.13f), LightEnergy = 0f, OmniRange = 2.2f, OmniAttenuation = 2.6f, ShadowEnabled = false };
+        // Rost, Scheite und Asche: ein Knoten, auf Blockgröße skaliert
+        var rost = new Node3D { Name = "Rost", Position = GratePos, Scale = new Vector3(S, S, S) };
+        it.Pivot.AddChild(rost);
+        AddGrate(rost, 0f);
+        // Glut: tief im Feuerraum, kurze Reichweite. Aus, solange nichts brennt (Main.UpdateStationLight). Flammen und Funken liefert VFX.
+        var glut = new GlutLicht { Name = "Glut", Position = new Vector3(0, 0.6f, 0.1f), LightColor = new Color(0.4f, 0.24f, 0.13f), LightEnergy = 0f, OmniRange = 3.0f, OmniAttenuation = 2.6f, ShadowEnabled = false };
         it.Pivot.AddChild(glut);
-        // glühende Kohle im Aschebett und Glutrisse an den Scheiten (nur bei Feuer sichtbar)
-        var gp = glut.Position;
-        glut.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.3f, 0.045f, 0.22f), Material = _glow }, Position = new Vector3(0, gy + 0.022f, -0.05f) - gp, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+        // glühende Kohle im Aschebett und Glutrisse an den Scheiten (nur bei Feuer sichtbar): gleicher Maßstab wie der Rost
+        var gr = new Node3D { Name = "GlutRost", Position = GratePos - glut.Position, Scale = new Vector3(S, S, S) };
+        glut.AddChild(gr);
+        gr.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.3f, 0.045f, 0.22f), Material = _glow }, Position = new Vector3(0, 0.022f, -0.05f), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
         // Glut sitzt in den Rissen an der Unterseite und an den Schnittenden; oben bleibt Holzkohle grau-schwarz
         for (int k = 0; k < 3; k++)
         {
-            // Risse an der Unterseite: gleiche Scheitform, 2 % größer, Material zeigt nur die Holzkohle-Risse
-            glut.AddChild(new MeshInstance3D { Mesh = LogMesh(k), MaterialOverride = GlowCracks(), Position = LogPos(k, gy) - gp, Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2),
+            gr.AddChild(new MeshInstance3D { Mesh = LogMesh(k), MaterialOverride = GlowCracks(), Position = LogPos(k, 0f), Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2),
                 Scale = new Vector3(1.02f, 1.002f, 1.02f), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
-            // Schnittenden: glühender Kern, Rand bleibt Holzkohle
-            var log = new Node3D { Position = LogPos(k, gy) - gp, Rotation = new Vector3(0, 0.3f * (k - 1), 0) };   // Achse = lokales x
-            glut.AddChild(log);
+            var log = new Node3D { Position = LogPos(k, 0f), Rotation = new Vector3(0, 0.3f * (k - 1), 0) };   // Achse = lokales x
+            gr.AddChild(log);
             _endglow ??= EndGrain(true);
             foreach (float e in new[] { -0.2125f, 0.2125f })   // Glut in den Schwundrissen der Stirnseite
                 log.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = LogR * 0.93f, BottomRadius = LogR * 0.93f, Height = 0.002f, RadialSegments = 16, Rings = 1, Material = _endglow }, Position = new Vector3(e, 0, 0), Rotation = new Vector3(0, 0, MathF.PI / 2), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
@@ -247,19 +318,22 @@ public static class Fireplace
         if (FireHook != null)
         {
             Vector3? top = null; bool draws = true;
-            if (!insert) top = new Vector3(0, 1.885f + 1.45f / 2, -0.1f);
-            else if (OpeningAt(b.Recs, st) is BuildRec op)
+            if (!insert) top = new Vector3(0, 2.0f, -0.5f);
+            else
             {
-                var (h, d) = Draft(b.Recs, (op.X, op.Y, op.Z));
+                var c = cell.Value;
+                var (h, d) = Draft(b.Recs, (c.X, c.Y, c.Z));
                 draws = d;
                 if (d)
                 {
-                    var world = new Vector3((op.X + 0.5f) * BaseBuilder.Cell, (op.Y + 1 + h) * BaseBuilder.Cell, (op.Z + 0.5f) * BaseBuilder.Cell);
+                    int y0 = c.Y + 1;
+                    if (Cells(b.Recs).TryGetValue((c.X, y0, c.Z), out var hr) && IsHood(hr.Shape)) y0++;
+                    var world = new Vector3((c.X + 0.5f) * BaseBuilder.Cell, (y0 + h) * BaseBuilder.Cell, (c.Z + 0.5f) * BaseBuilder.Cell);
                     var tf = it.Pivot.IsInsideTree() ? it.Pivot.GlobalTransform : it.Pivot.Transform;
                     top = tf.AffineInverse() * world;
                 }
             }
-            FireHook(glut, LogPos(1, gy) + new Vector3(0, 0.02f, 0), top, draws);
+            FireHook(glut, GratePos + LogPos(1, 0f) * S + new Vector3(0, 0.04f, 0), top, draws);
         }
         return it;
     }

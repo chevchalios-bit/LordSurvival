@@ -2947,50 +2947,83 @@ public static class TestRunner
             if (Solid(ch, rot, new Vector3(0.5f, 0.5f, 0.5f)) || !Solid(ch, rot, new Vector3(0.05f, 0.5f, 0.5f))) problems.Add($"Schornstein Drehung {rot}");
         }
         if (Fireplace.OpeningNormal(0) != new Vector3(0, 0, -1) || Fireplace.OpeningNormal(1) == Fireplace.OpeningNormal(0)) problems.Add("Öffnungsrichtung");
-        // Bauen: Öffnung + 2 Schornsteine zieht, Deckel oben verschließt; Bausatz rastet ein
+        // Lord 9.12. „Feuer 1x1 Block“ (Ober-QS-Regel 1–5, Maßstab M-46): Feuerplatz = freie 1-m-Zelle, Mantel aus Blöcken, Rauchfang/Schornstein darüber
         var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
         var bb = new BaseBuilder(w, 995);
         var binv = new Inventory();
-        binv.Add("bau_ziegel_kaminoeffnung", 1); binv.Add("bau_ziegel_schornstein", 2); binv.Add("bau_ziegel_block", 1);
+        binv.Add("bau_ziegel_block", 12); binv.Add("bau_ziegel_schornstein", 4); binv.Add(BaseBuilder.KitOf(BMat.Ziegel), 6);
         int y0 = (int)MathF.Ceiling(w.BedrockY) + 20;
-        string e1 = bb.TryPlace((70, y0, 70), BShape.Kaminoeffnung, BMat.Ziegel, 1, true, binv);
-        string e2 = bb.TryPlace((70, y0 + 1, 70), BShape.Schornstein, BMat.Ziegel, 1, false, binv);
-        string e3 = bb.TryPlace((70, y0 + 2, 70), BShape.Schornstein, BMat.Ziegel, 1, false, binv);
+        var n1 = Fireplace.OpeningNormal(1);
+        int nx = (int)n1.X, nz = (int)n1.Z;
+        bool hood = Fireplace.HoodShapeId >= 0;
+        var errs = new List<string>();
+        void Put((int, int, int) c, BShape s, int rot, bool g) { var e = bb.TryPlace(c, s, BMat.Ziegel, rot, g, binv); if (e != null) errs.Add($"{s}@{c}: {e}"); }
+        Put((70 - nx, y0, 70 - nz), BShape.Block, 0, true);          // Rückwand (2 hoch, trägt Rauchfang/Schornstein)
+        Put((70 - nx, y0 + 1, 70 - nz), BShape.Block, 0, false);
+        Put((70 + nz, y0, 70 - nx), BShape.Block, 0, true);          // Wangen
+        Put((70 - nz, y0, 70 + nx), BShape.Block, 0, true);
+        int cy = y0 + 1;
+        if (hood) Put((70, cy++, 70), (BShape)Fireplace.HoodShapeId, 1, false);
+        Put((70, cy, 70), Fireplace.ChimneyShape, 1, false);
+        Put((70, cy + 1, 70), Fireplace.ChimneyShape, 1, false);
+        var cellsFound = Fireplace.FireCells(bb.Recs);
         var d1 = Fireplace.Draft(bb.Recs, (70, y0, 70));
         var st = new StationState { Kind = StationKind.Kamin, X = 70.2f, Y = y0, Z = 69.0f };
         string note = Fireplace.Snap(bb, st);
-        var n1 = Fireplace.OpeningNormal(1);
-        bool snapped = note != null && MathF.Abs(st.X - (70.5f + n1.X * 0.08f)) < 0.01f && MathF.Abs(st.Z - (70.5f + n1.Z * 0.08f)) < 0.01f && Fireplace.OpeningAt(bb.Recs, st) != null
+        bool snapped = note != null && MathF.Abs(st.X - 70.5f) < 0.01f && MathF.Abs(st.Z - 70.5f) < 0.01f && MathF.Abs(st.Y - y0) < 0.01f && Fireplace.FireCellAt(bb.Recs, st) != null
                        && new Vector3(MathF.Sin(st.Yaw), 0, MathF.Cos(st.Yaw)).DistanceTo(n1) < 0.01f;
-        string e4 = bb.TryPlace((70, y0 + 3, 70), BShape.Block, BMat.Ziegel, 0, false, binv);
+        bool cellFree = !bb.Recs.Any(r => r.Alive && r.X == 70 && r.Y == y0 && r.Z == 70);
+        // Feuer-Einsatz: Kollision (Rost und Scheite) liegt ganz in der 1-m-Zelle, sonst nichts
+        var iroot = new Node3D(); var iiw = new InteractWorld();
+        var iit = Fireplace.Build(iroot, iiw, st, bb);
+        var iboxes = iit.Body.GetChildren().OfType<CollisionShape3D>().Select(c => (c: c.Position + iit.Body.Position, s: ((BoxShape3D)c.Shape).Size)).ToList();
+        bool inCell = iboxes.Count == 1 && iboxes.All(bx => { var lo = bx.c - bx.s / 2; var hi = bx.c + bx.s / 2; return lo.X >= -0.5f && hi.X <= 0.5f && lo.Y >= -0.001f && hi.Y <= 1f && lo.Z >= -0.5f && hi.Z <= 0.5f; })
+                      && iboxes[0].s.X >= 0.8f;   // füllt die Zelle wie ein Feuer-Block
+        iroot.Free();
+        Put((70, cy + 2, 70), BShape.Block, 0, false);   // Deckel
         var d2 = Fireplace.Draft(bb.Recs, (70, y0, 70));
-        var far = new StationState { Kind = StationKind.Kamin, X = 80, Y = y0, Z = 80 };
-        bool farFree = Fireplace.Snap(bb, far) == null && far.X == 80;
-        // Kaminöffnung mit Segmentbogen (#15-Katalog): Bausatz rastet ebenso ein
-        int arch = Fireplace.ArchShapeId;
-        binv.Add(BaseBuilder.KitOf(BMat.Ziegel), 4);   // neue Formen über den Formbausatz
-        string e5 = arch < 0 ? "kaminoeffnung_bogen fehlt" : bb.TryPlace((90, y0, 90), (BShape)arch, BMat.Ziegel, 1, true, binv);
-        var sta = new StationState { Kind = StationKind.Kamin, X = 90.2f, Y = y0, Z = 89.0f };
-        bool archSnap = e5 == null && Fireplace.Snap(bb, sta) != null && Fireplace.OpeningAt(bb.Recs, sta) != null;
-        if (!archSnap) problems.Add($"Einrasten Bogen ({e5})");
+        var far = new StationState { Kind = StationKind.Kamin, X = 80.3f, Y = y0, Z = 80.8f, Yaw = 0.4f };
+        bool farGrid = Fireplace.Snap(bb, far) == null && MathF.Abs(far.X - 80.5f) < 0.001f && MathF.Abs(far.Z - 80.5f) < 0.001f && MathF.Abs(far.Yaw) < 0.001f;
+        // kleine Kaminöffnung (BShape 12) ist nur noch Zierkamin: kein Feuerplatz
+        binv.Add("bau_ziegel_kaminoeffnung", 1);
+        Put((90, y0, 90), BShape.Kaminoeffnung, 1, true);
+        var stz = new StationState { Kind = StationKind.Kamin, X = 90.5f, Y = y0, Z = 90.5f };
+        bool decoOnly = Fireplace.Snap(bb, stz) == null && Fireplace.FireCellAt(bb.Recs, stz) == null;
         var plan = Fireplace.BlockPlan(2, 3);
-        if (e1 != null || e2 != null || e3 != null || e4 != null) problems.Add($"Bauen: {e1 ?? e2 ?? e3 ?? e4}");
+        var n2 = Fireplace.OpeningNormal(2);
+        var walls = plan.Take(3).ToList();
+        bool planOk = plan.Count == 3 + (hood ? 1 : 0) + 3 && walls.All(p => p.shape == BShape.Block && p.dy == 0 && !(p.dx == 0 && p.dz == 0) && !(p.dx == (int)n2.X && p.dz == (int)n2.Z))
+                      && walls.Select(p => (p.dx, p.dz)).Distinct().Count() == 3 && plan.Skip(3 + (hood ? 1 : 0)).All(p => p.shape == Fireplace.ChimneyShape)
+                      && (!hood || plan[3].shape == (BShape)Fireplace.HoodShapeId && plan[3].dy == 1);
+        if (errs.Count > 0) problems.Add("Bauen: " + errs[0]);
+        if (cellsFound.Count != 1 || !cellFree) problems.Add($"Feuerzelle ({cellsFound.Count}, frei {cellFree})");
         if (d1 != (2, true) || d2.draws) problems.Add($"Zug {d1} / {d2}");
-        if (!snapped) problems.Add($"Einrasten ({st.X:0.00}, {st.Z:0.00}, {note})");
-        if (!farFree) problems.Add("Einrasten ohne Öffnung");
-        if (plan.Count != 4 || plan[0].shape != BShape.Kaminoeffnung || plan.Skip(1).Any(p => p.shape != BShape.Schornstein)) problems.Add("Bauplan");
-        // Kollision nach Form (Bau-QS): fertiger Kamin = je tragendes Sichtteil genau eine gleich große Form, Feuerraum frei; Einsatz = Hülle des Rosts
+        if (!snapped) problems.Add($"Einrasten ({st.X:0.00}, {st.Y:0.00}, {st.Z:0.00}, {note})");
+        if (!inCell) problems.Add("Feuer-Kollision nicht in der Zelle");
+        if (!farGrid) problems.Add($"Raster ohne Feuerzelle ({far.X:0.00}, {far.Z:0.00}, {far.Yaw:0.00})");
+        if (!decoOnly) problems.Add("Zier-Kaminöffnung als Feuerplatz");
+        if (!planOk) problems.Add("Bauplan");
+        // Kollision nach Form (Bau-QS): fertiger Kamin = je tragendes Sichtteil genau eine gleich große Form; in der 1-m-Feuerzelle nur der Rost
         var croot = new Node3D(); var ciw = new InteractWorld();
         var cit = Fireplace.Build(croot, ciw, new StationState { Kind = StationKind.Kamin }, null);
         var cboxes = cit.Body.GetChildren().OfType<CollisionShape3D>().Select(c => (c: c.Position + cit.Body.Position, s: ((BoxShape3D)c.Shape).Size)).ToList();
         var solid = Fireplace.PrefabParts.Where(pt => pt.Collide).ToList();
         static float Dev(Vector3 v) { var q = v.Abs(); return MathF.Max(q.X, MathF.Max(q.Y, q.Z)); }
         int matched = solid.Count(pt => cboxes.Any(b => Dev(b.c - pt.Center) <= 0.02f && Dev(b.s - pt.Size) <= 0.02f));
-        bool fireboxFree = !cboxes.Any(b => { var lo = b.c - b.s / 2; var hi = b.c + b.s / 2; var q = new Vector3(0, 0.6f, 0.1f); return q.X > lo.X && q.X < hi.X && q.Y > lo.Y && q.Y < hi.Y && q.Z > lo.Z && q.Z < hi.Z; });
+        static bool Overlap((Vector3 c, Vector3 s) a, Vector3 c2, Vector3 s2) { var lo = a.c - a.s / 2; var hi = a.c + a.s / 2; var lo2 = c2 - s2 / 2; var hi2 = c2 + s2 / 2;
+            return lo.X < hi2.X && hi.X > lo2.X && lo.Y < hi2.Y && hi.Y > lo2.Y && lo.Z < hi2.Z && hi.Z > lo2.Z; }
+        var blockers = cboxes.Where(bx => Dev(bx.c - Fireplace.FireCollCenter) > 0.001f && Overlap(bx, new Vector3(0, 0.5f, 0), new Vector3(0.98f, 0.98f, 0.98f))).ToList();
         bool noHull = !cboxes.Any(b => b.s.X >= 1.49f && b.s.Y >= 1.0f && b.s.Z >= 0.69f);
-        if (matched != solid.Count || cboxes.Count != solid.Count + 1 || !fireboxFree || !noHull) problems.Add($"Kollision fertiger Kamin: {matched}/{solid.Count} Teile, {cboxes.Count} Formen, Feuerraum frei {fireboxFree}");
+        // Maße: 2,0 breit, 2,0 hoch, Öffnung 1,1 × 1,1, Herd bündig
+        var all = Fireplace.PrefabParts.Where(pt => pt.Collide).ToList();
+        float wid = all.Max(pt => pt.Center.X + pt.Size.X / 2) - all.Min(pt => pt.Center.X - pt.Size.X / 2);
+        float hgt = all.Max(pt => pt.Center.Y + pt.Size.Y / 2);
+        var cheek = Fireplace.PrefabParts.First(pt => pt.Name == "Wange rechts"); var lintel = Fireplace.PrefabParts.First(pt => pt.Name == "Sturz");
+        float openW = 2 * (cheek.Center.X - cheek.Size.X / 2), openH = lintel.Center.Y - lintel.Size.Y / 2;
+        if (matched != solid.Count || cboxes.Count != solid.Count + 1 || blockers.Count > 0 || !noHull) problems.Add($"Kollision fertiger Kamin: {matched}/{solid.Count} Teile, {cboxes.Count} Formen, {blockers.Count} in der Feuerzelle");
+        if (MathF.Abs(wid - 2f) > 0.17f || MathF.Abs(hgt - 2f) > 0.01f || openW < 1.0f || openH < 1.0f) problems.Add($"Maße {wid:0.00}×{hgt:0.00}, Öffnung {openW:0.00}×{openH:0.00}");
         croot.Free();
-        Check("Kamine (M2-29): Station wie Lagerfeuer, Kaminöffnung und Schornstein als Formblöcke, Einrasten, Rauchabzug, Wärme, Kollision nach Form", problems.Count == 0,
-            problems.Count == 0 ? $"Kochen und Brennstoff wie Lagerfeuer; Schornstein {d1.height} m zieht, mit Deckel nicht; Bausatz rastet ein ({note})" : string.Join("; ", problems.Take(6)));
+        Check("Kamine (M2-29, Feuer 1×1): Station wie Lagerfeuer, freie 1-m-Feuerzelle mit Mantel aus Blöcken, Rauchfang/Schornstein, Einrasten, Rauchabzug, Wärme, Kollision nach Form", problems.Count == 0,
+            problems.Count == 0 ? $"Kochen und Brennstoff wie Lagerfeuer; Feuerzelle 1 m frei, Rauchfang {(hood ? "ja" : "fehlt im Katalog")}; Schornstein {d1.height} m zieht, mit Deckel nicht; Bausatz rastet ein ({note}); fertiger Kamin {wid:0.00}×{hgt:0.00} m, Öffnung {openW:0.00}×{openH:0.00} m" : string.Join("; ", problems.Take(6)));
     }
 }
