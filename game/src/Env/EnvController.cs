@@ -265,7 +265,6 @@ public partial class EnvController : Node3D
     public void Tick(float dt, WorldClock clock, Vector3 camPos, bool indoors)
     {
         if (GrafikMax) GrafikMaxTick(dt, camPos);
-        LordSurvival.Render.RaumSpiegelung.Takt(dt, camPos, IsInsideTree() ? GetTree().CurrentScene : null);   // höchstens 1 Probe-Aufnahme je Bild
         var (tc, tr, tf) = Params(Weather);
         float k = Math.Clamp(dt * 0.08f, 0, 1);
         Cloud = Mathf.Lerp(Cloud, tc, k); RainAmt = Mathf.Lerp(RainAmt, tr, k); FogAmt = Mathf.Lerp(FogAmt, tf, k);
@@ -353,7 +352,6 @@ public partial class EnvController : Node3D
         Env.AmbientLightColor = fill;
         Env.AmbientLightEnergy = 0.15f + AmbientFill * Mathf.Lerp(1f, 0.55f, IndoorFactor) * day * (1 - 0.3f * Cloud) + 0.7f * BloodTint * (1 - day);
         AmbientJetzt = Env.AmbientLightEnergy; AmbientFarbeJetzt = fill;   // für HohlraumLicht (Brennräume u. ä., folgt der Tageszeit)
-        LordSurvival.Render.RaumSpiegelung.Abgleich(fill, AmbientJetzt);   // Raumproben (Metall innen) folgen der Tageszeit
         Env.ReflectedLightSource = IndoorFactor > 0.5f ? Godot.Environment.ReflectionSource.Disabled : Godot.Environment.ReflectionSource.Sky;
 
         // Regen folgt der Kamera, im Inneren nicht sichtbar

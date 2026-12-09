@@ -90,7 +90,6 @@ public static partial class TestRunner
         Run(ContainerTest);
         Run(CrateModelTest);
         Run(BlockCatalogTest);
-        Run(RaumSpiegelungTest);
         Run(BlockFormsTest);
         Run(SeeThroughTest);
         Run(BlockBreakTest);
@@ -2978,26 +2977,6 @@ public static partial class TestRunner
         Check($"Durchsicht und Löcher: {Blocks.Count} Formen × {(allRots ? 48 : 3)} Lagen, je 3 Achsen × {G}×{G} Strahlen, Fugen zum Nachbarwürfel",
             holes == 0 && odd == 0 && seamHoles == 0,
             $"{rays} Strahlen, Löcher {holes}, Ein-/Austritte ungleich (offenes Netz) {odd}, Fugenlöcher {seamHoles}" + (worst.Count > 0 ? ", z. B. " + string.Join(", ", worst) : ""));
-    }
-
-    private static void RaumSpiegelungTest()
-    {
-        // Optik T8/Liste P (Code-QS 9.12.): Raumprobe = Innenmaß + 0,2 m je Seite, einmal aufnehmen, Box-Projektion, startet
-        // unsichtbar (gestaffelte Aufnahme), Grafikoption aus → unsichtbar, Ambient folgt dem Spiel-Ambient
-        var eltern = new Node3D();
-        var p = LordSurvival.Render.RaumSpiegelung.Setze(eltern, new Vector3(1, 1.3f, 2), new Vector3(3, 2.6f, 2.5f));
-        bool mass = p.Size.IsEqualApprox(new Vector3(3.4f, 3.0f, 2.9f)) && p.Position.IsEqualApprox(new Vector3(1, 1.3f, 2));
-        bool art = p.UpdateMode == ReflectionProbe.UpdateModeEnum.Once && p.BoxProjection && p.Interior && !p.EnableShadows;
-        bool start = !p.Visible && !p.Eingeschaltet;
-        bool vorher = LordSurvival.Render.RaumSpiegelung.Erlaubt;
-        LordSurvival.Render.RaumSpiegelung.SetzeErlaubt(false);
-        bool aus = !p.Visible;
-        LordSurvival.Render.RaumSpiegelung.SetzeErlaubt(vorher);
-        LordSurvival.Render.RaumSpiegelung.Abgleich(new Color(0.3f, 0.3f, 0.3f), 0.7f);
-        bool amb = p.AmbientMode == ReflectionProbe.AmbientModeEnum.Color;
-        eltern.Free();
-        Check("Raumspiegelung: Kasten, Once, gestaffelt, T8 aus", mass && art && start && aus && amb,
-            $"Maß {mass}, Once/Box/Innen {art}, startet aus {start}, T8 aus unsichtbar {aus}, Ambient Farbe {amb}");
     }
 
     private static void BlockCatalogTest()
