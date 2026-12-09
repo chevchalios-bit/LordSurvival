@@ -1,6 +1,6 @@
 # Roadmap LordSurvival
 
-**Stand:** 08.12.2026, 18:30 Uhr · main mit Makarov (#8, #36), Hordennacht-KI (#34, #40, #46), Herstellen nach UL (#44), Haltbarkeit (#37), Türen (#33)  
+**Stand:** 09.12.2026, 09:25 Uhr · main mit Makarov (#8, #36), Hordennacht-KI (#34, #40, #46), Herstellen nach UL (#44), Haltbarkeit (#37), Türen (#33)  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
@@ -23,6 +23,7 @@ Die Kennungen R1–R25 gelten nur hier; die Aufgaben dahinter stehen mit Board-N
 | – | Stand & PC | R1 0.42 Fehler, nötige PRs | 7.12. | 11.12. | sicher |
 | – | Stand & PC | R2b Weihnachtsstand messen | 21.12. | 23.12. | wahrscheinlich |
 | – | Stand & PC | R2c Abnahme vor M3 | 22.2.2027 | 28.2.2027 | wahrscheinlich |
+| 1 | POIs aus Blöcken | R30 V-Umbau: alles aus Blöcken | 15.12. | 31.12. | wahrscheinlich |
 | 1 | POIs aus Blöcken | R8 Hütte, Wohnhaus, Tankstelle | 14.12. | 19.12. | sicher |
 | 1 | POIs aus Blöcken | R9 Hof, Scheune, Schuppen | 19.12. | 28.12. | wahrscheinlich |
 | 1 | POIs aus Blöcken | R10 Laden, Supermarkt, Werkstatt | 24.12. | 6.1.2027 | wahrscheinlich |
@@ -192,6 +193,15 @@ T7: bewegtes Wasser mit Wellen und Kaustik, Strömung aus den Flüssen, Reaktion
 - Zuständig: Technical Artist, VFX
 - Fertig, wenn: Bilder frei, Messung am PC.
 - Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
+
+### R30 V-Umbau nach Grundgerüst: alles aus Blöcken wie in 7 Days (ca. 15.–31.12., wahrscheinlich)
+
+Lords Regel 9.12. (Ober-QS): Alles wird technisch wie in 7 Days gebaut. Noch nicht aus Blöcken sind: Kirche (POI-Designer), Läden und Werkstätten (POI-Bauer 2), Großbauten (POI-Bauer 3), CityBlock (Stadtplaner + POI), Händlerstand (POI), Automat und Aushang (Block-Designer), Auftragsgut- und Gerätekästen (Asset/Block). Brücken und Wasser meldet der Welt-Designer nach. Liste in docs/QS_PRUEFBERICHT.md (9.12. 09:30), Board V-UMBAU.
+
+- Hängt ab von: Grundgerüst G1–G6 abgenommen.
+- Zuständig: POI-Designer, POI-Bauer 2/3, Stadtplaner, Block-Designer, Asset-Thread, Welt-Designer
+- Fertig, wenn: Ober-QS-Endfreigabe: kein Weltobjekt mehr als fertiges Modell, wo das Vorbild Blöcke nutzt.
+- Stand: Geplant, startet nach dem Grundgerüst.
 
 ### R8 POIs 1: Hütte, Wohnhaus, Tankstelle (7.–12.12., sicher)
 
