@@ -35,11 +35,13 @@ public partial class BlockShowcase : Node3D
         float hp = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[stage];
         var placed = new List<(int id, Vector3 origin, int rot)>();
         var matOf = new Dictionary<int, BMat>();   // Baustoff je Eintrag in placed (sonst LS_MAT)
+        var hausOf = new Dictionary<int, byte>();  // Haus-Kennung je Eintrag (LS_NACHBARN), sonst eine für alle
         bool haus = System.Environment.GetEnvironmentVariable("LS_HAUS") == "1";
         bool kamin = System.Environment.GetEnvironmentVariable("LS_KAMIN") == "1";
         if (haus) { House(placed, matOf); HouseDressing(); }
         else if (kamin) Kamin(placed);
         else if (System.Environment.GetEnvironmentVariable("LS_RINNE") == "1") Rinne(placed, matOf);
+        else if (System.Environment.GetEnvironmentVariable("LS_NACHBARN") == "1") Nachbarn(placed, matOf, hausOf);
         else if (!string.IsNullOrEmpty(wall))
         {
             var wm = wall.Split('x'); int bw = int.Parse(wm[0]), bh = int.Parse(wm[1]);
@@ -62,12 +64,14 @@ public partial class BlockShowcase : Node3D
                 placed.Add((ids[i], new Vector3((cx - cols / 2f) * 1.6f, 0, -cz * 1.6f), rot));
             }
         }
+        byte tag0 = System.Environment.GetEnvironmentVariable("LS_OHNE_KENNUNG") == "1" ? (byte)0 : Structure.HausHash(Vector3.Zero);   // Vorschau = ein Haus: Lack/Tapete einheitlich (CUSTOM0.g)
         var hps = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f };
         for (int sg = allStages ? 0 : stage; sg <= (allStages ? 4 : stage); sg++)
             for (int pi = 0; pi < placed.Count; pi++)
             {
                 var (id, o, ro) = placed[pi];
                 var oo = allStages ? o + new Vector3(sg * 7f, 0, 0) : o;
+                st.HausTag = tag0 == 0 ? (byte)0 : hausOf.GetValueOrDefault(pi, tag0);
                 int pid = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)id, Rot4 = (byte)ro, Mat = Mat.Brick, Block = (sbyte)matOf.GetValueOrDefault(pi, mat), C = oo + new Vector3(0.5f, 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
                 st.Pieces[pid].Hp = 1000f * hps[sg];
             }
@@ -110,6 +114,27 @@ public partial class BlockShowcase : Node3D
             if (!thin) { P("fr_s", ox, 2, 0, BMat.Blech); P("fr_g", ox, 1, 0, BMat.Blech); P("fr_a", ox, 0, 0, BMat.Blech); }
             else { P("fr_s2", ox, 2, 0, BMat.Blech); P("wfr_s", ox, 2, 1, wm); P("wfr_g", ox, 1, 1, wm); P("wfr_a", ox, 0, 1, wm); }
         }
+    }
+
+    /// <summary>LS_NACHBARN=1 (Ober-QS #79): zwei benachbarte Holzhäuser (Stülpschalung) je mit eigener Haus-Kennung; A 17 m lang (kreuzt sicher eine 16-m-Zellgrenze),
+    /// B daneben. LS_OHNE_KENNUNG=1 zeigt den alten Stand (Lack je 16-m-Weltzelle).</summary>
+    private static void Nachbarn(List<(int id, Vector3 origin, int rot)> placed, Dictionary<int, BMat> matOf, Dictionary<int, byte> hausOf)
+    {
+        int blk = Blocks.Find("block");
+        void Haus(int x0, int x1, int z0, int z1, byte tag)
+        {
+            for (int x = x0; x <= x1; x++)
+                for (int z = z0; z <= z1; z++)
+                    for (int y = 0; y < 4; y++)
+                    {
+                        bool rand = x == x0 || x == x1 || z == z0 || z == z1;
+                        if (y < 3 && !rand) continue;
+                        hausOf[placed.Count] = tag; matOf[placed.Count] = y == 3 ? BMat.Holz : BMat.HolzGestrichen;
+                        placed.Add((blk, new Vector3(x, y, z), 0));
+                    }
+        }
+        Haus(-9, 7, 0, 4, Structure.HausHash(new Vector3(2.5f, 0, 2.5f)));   // 17 m: kreuzt sicher eine 16-m-Zellgrenze
+        Haus(10, 14, 0, 4, Structure.HausHash(new Vector3(12.5f, 0, 2.5f)));
     }
 
     /// <summary>LS_KAMIN=1 (Lord 9.12. „Feuer 1x1 Block“): freie Feuerzelle bei (0,0,0) zwischen Wangen und Rückwand,
