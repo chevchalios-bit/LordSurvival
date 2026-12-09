@@ -10,7 +10,7 @@ namespace LordSurvival.World;
 /// Ersetzt die Einrichtung aus Musterhaus.Einrichtung (Kamin/Ruß bleibt dort, weil er zum Bau gehört). Alles mit echten Modellen:
 /// Möbel aus game/assets/moebel_muster/ ("m:"), Kleinkram gezielt je Raum aus dem Deko-Satz PR #63 ("dm:<teil>"), damit jede Art
 /// in jedem Raum eine andere Variante zeigt (Lord 9.12. 06:00 S-Vielfalt). Fehlt ein Modell, entfällt das Teil (keine Platzhalterkästen),
-/// nur Küchenzeile, Oberschrank und Kinderbett bleiben bis zur Lieferung als PoiFurniture-Teile.
+/// nur nur das Kinderbett bleibt bis zur Lieferung als PoiFurniture-Teile.
 ///
 /// Leitbild „fluchtartig verlassen“ (GEGEN_STERIL S18, 7 Days, Zielbild 04): Der Tisch ist für drei gedeckt, ein Stuhl liegt um, im Flur
 /// stehen Kartons halb gepackt, Bretter zum Vernageln lehnen an der Treppe, Bücher sind aus dem Regal gefallen, Bilder hängen schief
@@ -73,8 +73,7 @@ internal static class MusterhausEinrichtung
         D("wodkaflasche_stehend_v01", 4.85f, fl + 0.256f, 3.62f, S);
         D("buecherstapel_v03", 8.12f, fl + 0.755f, 4.45f, Dir(-1f, 0.3f));
         D("tasse", 8.2f, fl + 0.755f, 4.65f, Dir(-0.4f, 1f));
-        D("buecherstapel_v01", 8.18f, fl + 0.73f, 1.25f, Wd);
-        D("einmachglas", 8.2f, fl + 0.73f, 1.75f, Wd);
+        M("fernseher_roehre", 8.375f - Wand - 0.249f, fl + 0.73f, 1.5f, Wd);          // Röhren-TV 1×1 auf der Konsole (S14 Wohnen)
         D("topfpflanze_geranie", 8.17f, fl, 2.15f + 0.0f, Wd);                          // neben der Konsole am Boden
         D("buch_offen_v01", 7.35f, fl, 1.25f, Dir(-0.5f, 1f));                         // heruntergefallen
         D("buch_liegend_v02", 7.45f, fl, 0.85f, Dir(1f, 0.7f));
@@ -95,12 +94,13 @@ internal static class MusterhausEinrichtung
         M("haengeleuchte", 4.5f, fl + HE, 3.2f, S);
 
         // ============================================================ EG Küche/Essen (vorn links, x 0,625–4,375, z 5,625–10,375)
-        // Raster: Kühlschrank 1×1 (Zelle z 6), Zeile in 1-m-Modulen an der Westwand (z 7–8, Spüle unter dem Fenster z 7–8), Herd 1×1 (z 9),
+        // Raster: Kühlschrank 1×1 (Zelle z 6), Zeile in 1-m-Modulen an der Westwand (Spüle z 7 unter dem Fenster, Schubladen z 8), Herd 1×1 (z 9),
         // Oberschrank 1×1 über z 8 (UK 1,45). Esstisch 2×1 quer vor dem Fenster (Zellen x 2–3, z 9), zwei Stühle 1×1 davor (z 8), einer umgestürzt.
         // Laufwege: Zeile–Stühle 1,05 m, Durchgang Flurtür (z 6–7) → Wohnzimmertür (x 2–3) über die Zellen z 6–7 frei.
         M("kuehlschrank_alt", 0.625f + Wand + 0.34f, fl, 6.5f, E);                     // 1×1×2 (Ober-QS R5b), Rückseite an der Westwand, Zelle z 6
-        Furn("Küchenzeile", R(0.63f, 7.0f, 1.25f, 9.0f), 0.9f, Wd, fl);                // 2 Module à 1,00 m, Modelle folgen (M-47)
-        Furn("Schrank", R(0.63f, 8.0f, 0.98f, 9.0f), 0.7f, Wd, fl + 1.45f, "Oberschrank");
+        M("k_spuele", 0.625f + Wand + 0.298f, fl, 7.5f, E);                           // 1×1 unter dem Westfenster (z 7–8), Küche R5c
+        M("k_schubladen", 0.625f + Wand + 0.298f, fl, 8.5f, E);                       // 1×1, Zelle z 8
+        M("k_oberschrank", 0.625f + Wand + 0.19f, fl + 1.45f, 8.5f, E);              // 1×1 über den Schubladen, UK 1,45 / OK 2,15
         M("ofen_alt_1", 0.625f + Wand + 0.234f, fl, 9.5f, E);                          // 1×1, Zelle z 9
         M("esstisch", 3.0f, fl, 9.5f, S);                                              // 2×1 (1,60 × 0,90, Ober-QS R5b), Zellen x 2–3, z 9
         M("stuhl_holz_alt", 2.5f, fl, 8.5f, S);                                        // Zelle (2, 8)
@@ -117,11 +117,11 @@ internal static class MusterhausEinrichtung
         D("bierflasche_stehend_v02", 3.65f, fl + 0.75f, 9.75f, S);
         D("teller_zerbrochen", 2.2f, fl, 8.0f, Dir(0.7f, 1f));
         D("topf_emailliert", 0.86f, fl + 0.826f, 9.5f, E);
-        D("einmachglas", 0.85f, fl + 0.9f, 8.3f, E);
-        D("einmachglas", 0.9f, fl + 0.9f, 8.45f, E);
-        D("dose_heil_v02", 0.88f, fl + 0.9f, 7.2f, E);
-        D("dose_heil_v05", 0.95f, fl + 0.9f, 7.35f, E);
-        D("flasche_gruen", 0.9f, fl + 0.9f, 8.8f, E);
+        D("einmachglas", 0.85f, fl + 0.85f, 8.2f, E);
+        D("einmachglas", 0.9f, fl + 0.85f, 8.35f, E);
+        D("dose_heil_v02", 0.88f, fl + 0.85f, 8.65f, E);
+        D("dose_heil_v05", 0.95f, fl + 0.85f, 8.8f, E);
+        D("flasche_gruen", 0.8f, fl + 0.85f, 8.92f, E);
         D("dose_platt", 1.7f, fl, 7.3f, E);
         D("muellsack_prall", 1.6f, fl, 5.95f, S);                                      // neben dem Kühlschrank
         D("eimer_holz", 1.1f, fl, 10.1f, S);
