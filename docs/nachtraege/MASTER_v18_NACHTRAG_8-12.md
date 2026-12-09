@@ -113,3 +113,6 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - Das Modell füllt seine Blockfläche stimmig aus (nicht winzig in großer Zelle, nicht über die Zelle hinaus); Lage, Drehen und Kollision rasten auf das Blockraster.
 - Asset-Verteiler führt im Katalog je Möbel die Stellfläche B×T(×H) in Blöcken + Vorbildbeleg. Inneneinrichter und POI-Bauer setzen Möbel nur auf ganze Blockzellen.
 - Prüfung: Liste M – Stellfläche in Blöcken ≠ Vorbild oder Modell passt nicht in seine Zellen = P1. Gilt auch für schon freigegebene Möbel (Neuprüfung vor Einbau).
+
+## S12 Räume passen zum Haus (Lord 9.12. 14:28 Berlin, über Koordinator/POI-Designer, FESTE REGEL)
+- „Die Räume sollten sich ans Haus anpassen oder anders herum, so dass es immer Sinn ergibt.“ Ausformulierung BAUANLEITUNG §8: Wohnhaus ab ~8×10 m mit OG → oben ≥2 Schlafzimmer + Bad + Flur (OG als Einraum = P1); Schlafzimmer/Bad nie Durchgangszimmer (P1); jedes Wohn-/Schlafzimmer mit Fenster (P1); Mindestgrößen Schlaf 3×3, Kind 2,5×3, Bad 2×2,5, Flur 1 m (P2). Grundrissbild je Geschoss Pflicht (sonst UNGEPRÜFT).
