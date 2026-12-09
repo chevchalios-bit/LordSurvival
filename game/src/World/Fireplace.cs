@@ -190,7 +190,7 @@ public static class Fireplace
         new(new Vector3(-0.8f, 1.28f, 0.57f), new Vector3(0.14f, 0.24f, 0.14f), 'h', true, "Konsole links"),
         new(new Vector3(0.8f, 1.28f, 0.57f), new Vector3(0.14f, 0.24f, 0.14f), 'h', true, "Konsole rechts"),
         // Oberflächen im Feuerraum (2 cm, nur Optik, außerhalb der 1-m-Zelle)
-        new(new Vector3(0, 0.55f, -0.51f), new Vector3(1.1f, 1.1f, 0.02f), 'r', false, "Ruß Rückwand"),
+        new(new Vector3(0, 0.55f, -0.49f), new Vector3(1.1f, 1.1f, 0.02f), 'r', false, "Ruß Rückwand"),   // vor der Ziegelfläche (−0,50), kein Z-Kampf
         new(new Vector3(-0.54f, 0.55f, 0), new Vector3(0.02f, 1.1f, 1.0f), 'r', false, "Ruß Wange links"),
         new(new Vector3(0.54f, 0.55f, 0), new Vector3(0.02f, 1.1f, 1.0f), 'r', false, "Ruß Wange rechts"),
         new(new Vector3(0, 1.09f, 0), new Vector3(1.1f, 0.02f, 1.0f), 'r', false, "Ruß Sturz"),
@@ -209,15 +209,17 @@ public static class Fireplace
     private static StandardMaterial3D _iron, _ember, _charred, _glow;
     private static ImageTexture _firebrick;
     /// <summary>Restlicht im Feuerraum (Ersatz für Streulicht ohne GI) je Einheit Umgebungslicht; Tag ≈ 1, Nacht ≈ 0,08.</summary>
-    public const float RestlichtJeUmgebung = 0.012f;   // 1-m-Feuerraum ist offener und heller als der alte 0,6-m-Raum (Abgleich Rückwand Median 18–30 bei Tag)
+    public const float RestlichtJeUmgebung = 0.02f;   // 1-m-Feuerraum ist offener und heller als der alte 0,6-m-Raum (Abgleich Rückwand Median 18–30 bei Tag)
     private static float Restlicht = RestlichtJeUmgebung;
+    /// <summary>Scheite im Restlicht dunkler als die Schamottwand (Holzkohle; Bild-QS 9.12.: Scheite wirkten hellgrau).</summary>
+    private const float ScheitRest = 0.4f;
     public static void SetRestlicht(float ambient)
     {
         float e = RestlichtJeUmgebung * Mathf.Max(ambient, 0f);
         if (Mathf.Abs(e - Restlicht) < 0.0005f) return;
         Restlicht = e;
         foreach (var lm in _liners.Values) lm.SetShaderParameter("rest", e);
-        if (_charred != null) _charred.EmissionEnergyMultiplier = e;
+        if (_charred != null) _charred.EmissionEnergyMultiplier = e * ScheitRest;
         _endgrain?.SetShaderParameter("rest", e);
     }
     private static Material _sootFloor;
@@ -240,7 +242,7 @@ public static class Fireplace
         {
             var cc = Charcoal();
             _charred = new StandardMaterial3D { AlbedoTexture = cc, Roughness = 0.95f, NormalEnabled = true, NormalTexture = _charcoalNormal, NormalScale = 1.2f,
-                EmissionEnabled = true, EmissionTexture = cc, Emission = new Color(0.9f, 0.9f, 0.9f), EmissionEnergyMultiplier = Restlicht };
+                EmissionEnabled = true, EmissionTexture = cc, Emission = new Color(0.9f, 0.9f, 0.9f), EmissionEnergyMultiplier = Restlicht * ScheitRest };
         }
         // Glutrisse und glühende Kohle: nur bei Feuer sichtbar (Kinder von GlutLicht)
         if (_glow == null)
@@ -263,7 +265,7 @@ public static class Fireplace
             foreach (var mi in it.Body.GetChildren()) if (mi is MeshInstance3D m) m.Visible = false;   // nur Kollision, sichtbar ist der Rost
             // Feuerraum innen verrußt, nur dort, wo ein Block anliegt (Rückwand, Wangen)
             var pv = it.Pivot;
-            var wall = Liner(0.5f, 0.05f, 1.0f, 0.12f);   // verrußt ab Handhöhe über dem Rost
+            var wall = Liner(0.5f, 0.2f, 1.0f, 0.22f);   // verrußt ab Handhöhe über dem Rost
             var cells = Cells(b.Recs);
             var basis = new Basis(Vector3.Up, st.Yaw);
             foreach (var (local, at, size) in new[] {
@@ -288,7 +290,7 @@ public static class Fireplace
             var oak = Oak();   // Eichenbalken mit durchlaufender Maserung (Gebäudeholz zeigte Kachelfugen)
             foreach (var part in PrefabParts)
             {
-                var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => part.Center.Y > 1.0f ? Liner(part.Center.Y, -9f, -8f, 0.6f) : Liner(part.Center.Y, 0.05f, 1.08f, 0.12f), _ => _sootFloor };
+                var m = part.Mat switch { 'z' => brick, 'h' => oak, 'r' => part.Center.Y > 1.0f ? Liner(part.Center.Y, -9f, -8f, 0.3f) : Liner(part.Center.Y, 0.2f, 1.08f, 0.22f), _ => _sootFloor };
                 p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = part.Size, Material = m }, Position = part.Center });
                 if (part.Collide) it.Body.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = part.Size }, Position = part.Center });   // Kollision nach Form, je Teil
             }
