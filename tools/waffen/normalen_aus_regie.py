@@ -1,4 +1,6 @@
-"""Bild-QS 9.12. (P1 dunkler Ring/Spalt am Handgelenk): Normalen der Ego-Arme an UV-Nähten waren zerrissen
+"""Bild-QS 9.12. – auch Lagen: hand_glatt ohne Schweißen hatte doppelte Nahtpunkte an der Daumen-UV-Naht
+unterschiedlich verschoben (bis 3 mm, Spalt mit geraden Kanten); die Lagen kommen jetzt ebenfalls aus dem Regie-Netz.
+Bild-QS 9.12. (P1 dunkler Ring/Spalt am Handgelenk): Normalen der Ego-Arme an UV-Nähten waren zerrissen
 (gleiche Lage, Normalen bis 170° auseinander). Übernimmt die glatten Normalen aus dem Netz der Regie-Clipdatei
 (gleiches v2.1-Netz mit hand_glatt) per nächster Lage und richtet die Tangenten neu senkrecht dazu aus.
 Aufruf: python3 normalen_aus_regie.py <arme.glb> <regie.glb>  (schreibt arme.glb in place)"""
@@ -36,8 +38,17 @@ neu = N.copy(); neu[ok] = NQ[idx[ok]]; neu /= np.linalg.norm(neu, axis=1, keepdi
 geaendert = np.degrees(np.arccos(np.clip((neu * N).sum(1), -1, 1)))
 print(f'Ecken {len(P)}, übernommen {ok.sum()}, Abstand max {dist[ok].max()*1000:.2f} mm, Normalen geändert >5°: {(geaendert > 5).sum()}, max {geaendert.max():.1f}°')
 setze(fa, *nN, 3, neu)
+nP = ansicht(fa, ga, oa, pa['POSITION'], 3)
+P2 = P.copy(); P2[ok] = Q[idx[ok]]
+print(f'Lagen angeglichen: {(dist[ok] > 1e-5).sum()} Ecken, max {dist[ok].max()*1000:.2f} mm')
+setze(fa, *nP, 3, P2)
+acc = ga['accessors'][pa['POSITION']]; acc['min'] = P2.min(0).tolist(); acc['max'] = P2.max(0).tolist()
 if 'TANGENT' in pa:
     nT = ansicht(fa, ga, oa, pa['TANGENT'], 4); T = hole(fa, *nT, 4)
     t = T[:, :3] - neu * (T[:, :3] * neu).sum(1, keepdims=True); l = np.linalg.norm(t, axis=1, keepdims=True)
     t = np.where(l > 1e-6, t / np.maximum(l, 1e-9), T[:, :3]); T[:, :3] = t; setze(fa, *nT, 4, T)
+js = json.dumps(ga, separators=(',', ':')).encode()
+jl = struct.unpack('<I', fa[12:16])[0]
+if len(js) <= jl: fa[20:20 + jl] = js + b' ' * (jl - len(js))
+else: raise SystemExit('JSON länger als vorher, min/max nicht geschrieben')
 open(arme, 'wb').write(fa)
