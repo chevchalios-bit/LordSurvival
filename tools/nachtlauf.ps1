@@ -8,6 +8,7 @@
 # Sparregel: Hat sich der Stand (git HEAD) seit dem letzten fertigen Lauf nicht geändert, wird übersprungen (-Immer erzwingt den Lauf).
 param([int]$Tage = 3, [double]$Tagesminuten = 20, [switch]$Aktualisieren, [switch]$Discord, [switch]$Immer)
 $ErrorActionPreference = 'Stop'
+$pullWarnung = ''
 $wurzel = Split-Path -Parent $PSScriptRoot
 Set-Location $wurzel
 $protokoll = Join-Path $wurzel 'tests\results\nachtlauf\nachtlauf_skript.log'
@@ -20,13 +21,21 @@ if (-not $godot) { Log 'FEHLER: Godot in tools\godot nicht gefunden.'; exit 1 }
 
 if ($Aktualisieren) {
     Log 'git pull --ff-only ...'
-    & git pull --ff-only 2>&1 | ForEach-Object { Log $_ }
+    # git schreibt normale Meldungen („From https://…“) auf stderr; unter 'Stop' bricht PowerShell 5.1 sonst ab
+    $ErrorActionPreference = 'Continue'
+    & git pull --ff-only 2>&1 | ForEach-Object { Log "$_" }
+    $pullCode = $LASTEXITCODE
+    $ErrorActionPreference = 'Stop'
+    if ($pullCode -ne 0) { $pullWarnung = "WARNUNG: git pull fehlgeschlagen (Code $pullCode), getestet wurde der vorhandene (ggf. alte) Stand."; Log $pullWarnung }
 }
 
 $standDatei = Join-Path $wurzel 'tests\results\nachtlauf\letzter_stand.txt'
+$ErrorActionPreference = 'Continue'
 $stand = ((& git rev-parse HEAD 2>$null) | Select-Object -First 1)
+$ErrorActionPreference = 'Stop'
 if (-not $Immer -and $stand -and (Test-Path $standDatei) -and ((Get-Content $standDatei -Raw).Trim() -eq $stand.Trim())) {
     Log "Übersprungen: Stand $stand wurde schon getestet (kein neuer main-Stand)."
+    if ($pullWarnung -and $Discord) { & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'discord_text.ps1') -Text "[Nachtlauf – ungeprüft] $(Get-Date -Format 'dd.MM. HH:mm'): übersprungen. $pullWarnung" -Name 'LordSurvival Nachtlauf' | ForEach-Object { Log "$_" } }
     exit 0
 }
 
@@ -35,6 +44,7 @@ $exe = Join-Path $wurzel 'builds\LordSurvival.exe'
 $exportStand = Join-Path $wurzel 'builds\nachtlauf_export_stand.txt'
 $neuExport = -not (Test-Path $exe) -or -not (Test-Path $exportStand) -or ((Get-Content $exportStand -Raw).Trim() -ne "$stand".Trim())
 if ($neuExport) {
+    $ErrorActionPreference = 'Continue'   # Godot schreibt beim Import/Export auf stderr
     New-Item -ItemType Directory -Force -Path (Join-Path $wurzel 'builds') | Out-Null
     $spiel = Join-Path $wurzel 'game'
     for ($v = 1; $v -le 3; $v++) { Log "Import (Versuch $v) ..."; & $godot.FullName --headless --path $spiel --import *> $null; if ($LASTEXITCODE -ge 0) { break } }
@@ -42,6 +52,7 @@ if ($neuExport) {
     for ($v = 1; $v -le 3 -and -not (Test-Path $exe); $v++) { Log "Release-Export (Versuch $v) ..."; & $godot.FullName --headless --path $spiel --export-release 'Windows Desktop' $exe *> $null }
     if (-not (Test-Path $exe)) { Log 'FEHLER: Release-Export fehlgeschlagen, kein Nachtlauf.'; exit 1 }
     Set-Content -Path $exportStand -Value "$stand".Trim() -Encoding ASCII
+    $ErrorActionPreference = 'Stop'
 }
 
 $daten = Join-Path $wurzel '_nachtlauf_daten'
@@ -72,7 +83,7 @@ if ($ergebnis -eq 'ABSTURZ') {
 $phasen = if (Test-Path $bericht) { Select-String -Path $bericht -Pattern '^\| (tag\d+|hordennacht) \|' | ForEach-Object { $s = $_.Line.Split('|'); "{0}: Ø {1} FPS, p99 {2} ms, max {3} ms, {4}" -f $s[1].Trim(), $s[3].Trim(), $s[4].Trim(), $s[6].Trim(), $s[9].Trim() } } else { @() }
 $fehlerZeile = if (Test-Path $bericht) { (Select-String -Path $bericht -Pattern '^- Fehlerberichte:' | Select-Object -First 1).Line } else { '' }
 $botZeile = if (Test-Path $bericht) { (Select-String -Path $bericht -Pattern '^- Bot:' | Select-Object -First 1).Line } else { '' }
-$kurz = "[Nachtlauf – ungeprüft] $version, $(Get-Date -Format 'dd.MM. HH:mm'): $ergebnis`n" + ($phasen -join "`n") + "`n$fehlerZeile`n$botZeile"
+$kurz = "[Nachtlauf – ungeprüft] $version, $(Get-Date -Format 'dd.MM. HH:mm'): $ergebnis`n" + ($phasen -join "`n") + "`n$fehlerZeile`n$botZeile" + $(if ($pullWarnung) { "`n$pullWarnung" } else { '' })
 Set-Content -Path (Join-Path (Split-Path $bericht) 'KURZ.txt') -Value $kurz -Encoding UTF8
 Log "Ende: $ergebnis (Code $code), Bericht $bericht"
 if ($stand) { Set-Content -Path $standDatei -Value $stand.Trim() -Encoding ASCII }
