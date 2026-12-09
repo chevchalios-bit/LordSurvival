@@ -16,11 +16,11 @@ func _ready():
 	for ps in [[Vector3(0,1.5,-6),Vector3(10,3,0.4)],[Vector3(-5,1.5,-2),Vector3(0.4,3,8)],[Vector3(3,0.5,-2),Vector3(1,1,1)],[Vector3(-2,0.6,2),Vector3(1.2,1.2,1.2)]]:
 		var b := MeshInstance3D.new(); var bm := BoxMesh.new(); bm.size = ps[1]; b.mesh = bm; b.position = ps[0]; b.material_override = wm; add_child(b)
 	cam = Camera3D.new(); cam.fov = float(OS.get_environment("P7_FOV")) if OS.get_environment("P7_FOV") != "" else 55.0; cam.near = 0.01; cam.position = Vector3(0,1.66,0); add_child(cam); cam.current = true
-	var arme: Node3D = load("res://_probe7/arme7.glb").instantiate(); cam.add_child(arme)
+	var arme: Node3D = load(OS.get_environment("P7_GLB") if OS.get_environment("P7_GLB") != "" else "res://_probe7/arme7.glb").instantiate(); cam.add_child(arme)
 	var ap: AnimationPlayer = arme.find_child("AnimationPlayer", true, false)
 	var sk: Skeleton3D = arme.find_child("*", true, false) as Skeleton3D
 	for n in arme.find_children("*", "Skeleton3D", true, false): sk = n
-	var mods := {"FP_Club": ["res://assets/waffen/platzhalter/keule.glb", 0.0], "FP_Axe": ["res://assets/waffen/platzhalter/axt.glb", 0.0]}
+	var mods := {"FP_Club": ["res://assets/waffen/platzhalter/keule.glb", 0.0], "FP_Axe": ["res://assets/waffen/platzhalter/axt.glb", 0.0], "FP_SledgeHammer": ["res://assets/waffen/platzhalter/axt.glb", -0.14]}
 	var out := OS.get_environment("P7_OUT")
 	await get_tree().process_frame
 	for spec in OS.get_environment("P7_CLIPS").split(";"):
@@ -28,7 +28,7 @@ func _ready():
 		var anker: Node3D = arme.find_child("Waffe7R", true, false); var att := Node3D.new(); anker.add_child(att)
 		var key := cn.substr(0, cn.rfind("_"))
 		var w: Node3D = load(mods[key][0]).instantiate(); att.add_child(w)
-		w.transform = Transform3D.IDENTITY
+		w.transform = Transform3D(Basis.IDENTITY, Vector3(0, mods[key][1], 0))
 		ap.play(cn); ap.pause()
 		for t in ts:
 			ap.seek(float(t), true)

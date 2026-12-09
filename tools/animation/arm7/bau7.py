@@ -72,6 +72,43 @@ def faust(WB,S):
     z=-(F-a*(a@F)); z/=np.linalg.norm(z); x=np.cross(a,z)
     R=np.eye(4); R[:3,0]=x; R[:3,1]=a; R[:3,2]=z; R[:3,3]=o
     return R
+
+BEID=set(__import__('os').environ.get('BEID','').split(','))
+def _rotmin(u,v):
+    u=u/np.linalg.norm(u); v=v/np.linalg.norm(v); c=np.cross(u,v); s_=np.linalg.norm(c); d=u@v
+    if s_<1e-9: return np.eye(3)
+    return Rot.from_rotvec(c/s_*np.arctan2(s_,d)).as_matrix()
+def unterbaum(n):
+    out=[n]
+    for m,k in B.items():
+        if k['eltern']==n: out+=unterbaum(m)
+    return out
+LH_BAUM=None
+def beid(WB):
+    """Linke Faust auf die Stielachse der rechten ziehen (Fingerpose bleibt), Arm per 2-Knochen-IK nachführen."""
+    global LH_BAUM
+    if LH_BAUM is None: LH_BAUM=unterbaum('LeftHand')
+    R=faust(WB,'Right'); L=faust(WB,'Left'); a=R[:3,1]; c=R[:3,3]
+    b=L[:3,1]; sg=1 if a@b>=0 else -1
+    Q=_rotmin(b, sg*a)
+    o=L[:3,3]; o2=c+a*(a@(o-c))   # Faustmitte auf die Achse
+    D=np.eye(4); D[:3,:3]=Q; D[:3,3]=o2-Q@o
+    for n in LH_BAUM: WB[n]=D@WB[n]
+    # IK: Schulter (LeftArm) fest, Hand-Ziel = neue LeftHand-Position
+    S_=WB['LeftArm'][:3,3]; E=WB['LeftForeArm'][:3,3]; H=WB['LeftHand'][:3,3]; Hold=np.linalg.inv(D)@np.r_[H,1]; Hold=Hold[:3]
+    la=np.linalg.norm(E-S_); lb=np.linalg.norm(Hold-E)
+    t=H-S_; dl=min(np.linalg.norm(t),la+lb-1e-4); tn=t/np.linalg.norm(t)
+    pol=E-S_; pol-=tn*(tn@pol); pol/=np.linalg.norm(pol)
+    x=(la*la-lb*lb+dl*dl)/(2*dl); y=np.sqrt(max(la*la-x*x,0)); E2=S_+tn*x+pol*y
+    Qa=_rotmin(E-S_,E2-S_); Qb=_rotmin(Hold-E,H-E2)
+    for n in ('LeftArm','LeftArmRoll'):
+        if n in WB: WB[n][:3,:3]=Qa@WB[n][:3,:3]
+    for n in ('LeftForeArm','LeftForeArmRoll','LeftForeArmRoll1','LeftForeArmRoll2','LeftForeArmRoll3','LeftForeArmRoll4'):
+        if n in WB:
+            p=WB[n][:3,3]; f=np.clip(((p-E)@(Hold-E))/(lb*lb),0,1)
+            WB[n][:3,:3]=Qb@Qa@WB[n][:3,:3] if False else Qb@WB[n][:3,:3]
+            WB[n][:3,3]=E2+(H-E2)*f
+    return WB
 def lokale(WB):
     WA=apose(WB); cam=WB['CameraNode']
     G={n:conv(WA[n],cam) for n in ASK}
@@ -84,7 +121,7 @@ anims=[]
 for cn in CLIPS:
     cl=unity.clip(Q+f'clips/{cn}.anim'); dauer=cl['stop']-cl['start']
     ts=np.arange(0,int(round(dauer*FPS))+1)/FPS+cl['start']
-    fr=[lokale(bwelt(cl,t))[0] for t in ts]
+    fr=[lokale(beid(bwelt(cl,t)) if cn in BEID else bwelt(cl,t))[0] for t in ts]
     anims.append((cn,ts-ts[0],fr))
     print(cn,len(ts),'Bilder', 'Dauer',round(dauer,3))
 rest=anims[0][2][0]
