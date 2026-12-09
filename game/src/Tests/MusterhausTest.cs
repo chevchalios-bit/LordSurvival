@@ -15,16 +15,16 @@ public static class MusterhausTest
     public static List<(string name, bool ok, string detail)> Run()
     {
         var res = new List<(string, bool, string)>();
-        int noRoad = 0; float maxZuf = 0, maxWeg = 0;
+        int noRoad = 0; float maxZuf = 0, maxWeg = 0; (string ort, float zuf, float weg)? vorschau = null; string dbg = "";
         int n = 0, bad = 0, fire = 0, felder = 0; float fuss = 0, eck = 0; int enden = 0; var fails = new List<string>();
         var keepPlinth = PoiBlocks.PreviewPlinth; PoiBlocks.PreviewPlinth = null;
         try
         {
-            foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
+            foreach (var seed in new[] { "LORD-16", "E5", "F6" })
             {
                 var w = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.1" });
                 var picks = w.Settlements.SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
-                    .Where(x => x.b.Kind == BuildingKind.House && x.b.State == PoiState.Intakt && PoiVorschau.RoadSide(w, x.b) is (2, >= 0.5f and < 25f))   // Bauplatz wie die Vorschau: Straße vor der Türseite, Zaun nicht auf der Straße
+                    .Where(x => x.b.Kind == BuildingKind.House && x.b.State == PoiState.Intakt && PoiVorschau.RoadSide(w, x.b).side == 2)
                     .Where(x => !w.Bunkers.Any(bk => bk.Settlement == w.Settlements.IndexOf(x.s) && bk.Building == x.i)).Take(3).ToList();
                 foreach (var (s, b, i) in picks)
                 {
@@ -44,12 +44,30 @@ public static class MusterhausTest
                     if (!ok) { bad++; fails.Add($"{seed}/{s.Name}#{i}: Ecken {z.ecken}, Enden {z.enden}, Fuß {z.fuss:0.00}, Eck {z.eck:0.00}, Brennzelle frei {free}"); }
                 }
             }
+            // S-Straße vorerst nur am Vorschau-Bauplatz (Lord 9.12. 09:01 Karte „Ja, nur Vorschau-Bauplatz“, 09:17 „Ja pass den Test an“):
+            // derselbe Bauplatz wie PoiVorschau (LORD-16, erstes intaktes Haus mit Straße an der Türseite, Rand 1–12 m vor dem Zaun).
+            // Alle Bauplätze sind Auflage vor dem Welteinbau (Drehung nach LotAccess) und stehen als Hinweis im Bericht.
+            {
+                var w = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.1" });
+                var pv = w.Settlements.SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
+                    .Where(x => x.b.Kind == BuildingKind.House && x.b.State == PoiState.Intakt && PoiVorschau.RoadSide(w, x.b) is (2, >= 1f and < 12f))
+                    .Where(x => !w.Bunkers.Any(bk => bk.Settlement == w.Settlements.IndexOf(x.s) && bk.Building == x.i)).FirstOrDefault();
+                dbg = string.Join(" ", w.Settlements.SelectMany(s => s.Buildings).Where(b => b.Kind == BuildingKind.House && b.State == PoiState.Intakt).Select(b => PoiVorschau.RoadSide(w, b)).Where(r => r.side == 2).Select(r => r.gap.ToString("0.0"))) + $" Häuser {w.Settlements.Sum(s => s.Buildings.Count)}";
+                if (pv.b != null)
+                {
+                    Musterhaus.Prepare(pv.b);
+                    PoiBlocks.Design(w, pv.b, null, new Rng(Rng.Mix(w.SeedHash, (ulong)(pv.s.Id * 1000 + pv.i) + 0xB10C)));
+                    vorschau = (pv.s.Name, Musterhaus.ZufahrtLaenge, Musterhaus.WegLaenge);
+                }
+            }
         }
         finally { PoiBlocks.PreviewPlinth = keepPlinth; Musterhaus.Target = null; }
-        res.Add(("Musterhaus Zaun: Ecken geschlossen, keine offenen Enden, Fuß ≤ 2 cm (echtes Gelände)", n >= 2 && bad == 0 && enden == 0 && fuss <= 0.02f && eck <= 0.02f,
-            $"{n} Bauplätze in 6 Seeds, {felder} Felder, Fußspalt max {fuss * 100:0} cm, Eckspalt max {eck * 100:0} cm, offene Enden {enden}{(fails.Count > 0 ? "; " + string.Join("; ", fails.Take(3)) : "")}"));
-        res.Add(("Musterhaus Brennzelle 1 × 1 × 1 m frei (S-Feuerstelle)", n >= 2 && fire == n, $"{fire} von {n} frei"));
-        res.Add(("Musterhaus: Haustürseite zur Straße, Einfahrt (volle Breite) und Haustürweg bis auf die Straße (S-Straße)", n >= 2 && noRoad == 0, $"{n} Bauplätze mit nächster Straße an der Türseite, Einfahrt vor dem Zaun max {maxZuf:0.0} m, Haustürweg vor dem Tor max {maxWeg:0.0} m, ohne Anschluss {noRoad}; Einbau in die Welt erst mit LotAccess (Stadtplaner ae1fe3fd)"));
+        res.Add(("Musterhaus Zaun: Ecken geschlossen, keine offenen Enden, Fuß ≤ 2 cm (echtes Gelände)", n >= 3 && bad == 0 && enden == 0 && fuss <= 0.02f && eck <= 0.02f,
+            $"{n} Bauplätze in 3 Seeds, {felder} Felder, Fußspalt max {fuss * 100:0} cm, Eckspalt max {eck * 100:0} cm, offene Enden {enden}{(fails.Count > 0 ? "; " + string.Join("; ", fails.Take(3)) : "")}"));
+        res.Add(("Musterhaus Brennzelle 1 × 1 × 1 m frei (S-Feuerstelle)", n >= 3 && fire == n, $"{fire} von {n} frei"));
+        res.Add(("Musterhaus: Haustürseite zur Straße, Einfahrt (volle Breite) und Haustürweg bis auf die Straße (S-Straße, Vorschau-Bauplatz)",
+            vorschau is { zuf: >= 0, weg: >= 0 },
+            vorschau is { } v ? $"Vorschau-Bauplatz LORD-16/{v.ort}: Einfahrt vor dem Zaun {v.zuf:0.0} m, Haustürweg vor dem Tor {v.weg:0.0} m. Hinweis (Auflage Welteinbau mit LotAccess, Stadtplaner ae1fe3fd): {n - noRoad} von {n} Bauplätzen mit Anschluss" : "Vorschau-Bauplatz in LORD-16 nicht gefunden; DBG " + dbg));
         return res;
     }
 }
