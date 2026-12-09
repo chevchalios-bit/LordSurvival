@@ -76,3 +76,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:12 Berlin: Code-QS Fassade 532e49ff FREI; Ober-QS P1 Außendeko Quader-Kollision (Lord-Regel Formkollision) → Zylinder/Teile.
 - 9.12. 12:12 Berlin: Code-QS #73 R3 GESPERRT bis Liste-P-Messwert (Straßenpixel +8 Rauschen, Gelände +1) → Leistungsprüfer PC vorher/nachher angefragt. P2 Vorschau-Argument strasse.
 - 9.12. 12:13 Berlin: Bild-QS #73 R3: Wege FREI, Asphalt GESPERRT (Rissmuster, Aufkleber-Flicken, Streifen; Liste A + Fernsicht ungeprüft). Vorschlag an TA: Asphalt in eigenen PR.
+- 9.12. 12:13 Berlin: ENDFREIGABE PR #75 Straßenart-Karte 58f9bfa9 (Code-QS FREI 42662124, Delta nur 19 .uid entfernt, 3 Dateien +32, konfliktfrei, P 2,36 MB). Merge per S8 durch Spiel-Thread, #75 vor #74. #74 neu 7b8086c9 (Landzunge, Inneres = 3.1), RimSteep-Grenze 0,95 ok.
