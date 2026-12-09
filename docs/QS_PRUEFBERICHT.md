@@ -68,3 +68,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:59 Berlin: S-Straße R3b Zwischenstand d3476e1d: freie Kanten 227→70 (2 Tankstellen, Fahrbahnkante 0,20–0,24 m offen), F6 weg, Tests grün. Wohnhaus-Plattenweg hängt an TA-Belag über Welt PR #75 (Straßenart-Karte) – bleibt P1 bis dahin.
 - 9.12. 11:59 Berlin: Code-QS #70 b4ee31c2 FREI. Lizenz-Auflage (Ober-QS): ROT-Zeile richtig einsortieren, Schlusssatz LIZENZEN.md „Kein Inhalt aus 7DtD“ um ROT-Ausnahme berichtigen (Fehler auf main).
 - 9.12. 11:59 Berlin: Regie-Frage Handfläche Ausholen (7DtD-Original HK 0,6–0,98): Entscheidung Weg A – Ausnahme für 7DtD-Clips (Lord 1:1 hat Vorrang vor meiner +0,3-Regel), Liste D „D-Ausholen 7DtD“ + S6-Ergänzung. Gespreizte Finger/Waffe verlässt Hand bleibt P1.
+- 9.12. 12:00 Berlin: Vollgas Ende (Lord) → wieder sparsam, QS vollständig.
