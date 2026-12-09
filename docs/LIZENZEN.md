@@ -53,3 +53,22 @@ Prüfung: Doc „Physik-Erweiterungen für Godot“ (Projekt), freigegeben in Ma
 ## Deko- und Müll-Modelle (Z34–Z47)
 
 Je Teil Lizenzart in `docs/LIZENZEN_DEKO.md` und im Teil-Eintrag von `game/assets/deko/deko_musterhaus.json`: Poly Haven/ambientCG = CC0, Megascans/Fab = Fab Standard (im Spiel erlaubt, Rohdateien nicht weitergeben). Rot = „nur Unreal“ oder ungeklärt (derzeit 3 Teile aus Construction_VOL2: farbeimer, kabeltrommel, schubkarre; nicht im Musterhaus-Satz), nur gekennzeichnet zeigen.
+
+Gemälde in den Bilderrahmen (bilderrahmen_*_v12–v27): Motiv Public Domain + Rahmen Eigenbau. 16 Gemälde von Wikimedia Commons, alle Maler 1898 oder früher gestorben; Reproduktionen gemeinfreier Bildwerke sind nach § 68 UrhG nicht geschützt (Ober-QS 09.12.2026 FREI):
+
+- bilderrahmen_gefallen_v18: Fjodor Wassiljew († 1873), Fyodor Vasilyev - Thaw - Google Art Project.jpg – https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_-_Thaw_-_Google_Art_Project.jpg
+- bilderrahmen_gefallen_v24: Théodore Rousseau († 1867), Sortie de forêt à Fontainebleau, soleil couchant par Théodore Rousseau.jpg – https://commons.wikimedia.org/wiki/File:Sortie_de_for%C3%AAt_%C3%A0_Fontainebleau,_soleil_couchant_par_Th%C3%A9odore_Rousseau.jpg
+- bilderrahmen_gefallen_v27: Pieter Claesz († 1660), Pieter Claesz - still life famsf.jpg – https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_still_life_famsf.jpg
+- bilderrahmen_gross_v12: Iwan Schischkin († 1898), Ivan Ivanovich Shishkin - Rye field, 1878.jpg – https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Shishkin_-_Rye_field,_1878.jpg
+- bilderrahmen_gross_v16: Alexei Sawrassow († 1897), RooksBackOfSavrasov.jpg – https://commons.wikimedia.org/wiki/File:RooksBackOfSavrasov.jpg
+- bilderrahmen_gross_v20: John Constable († 1837), John Constable - The Hay Wain (1821).jpg – https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg
+- bilderrahmen_gross_v23: Meindert Hobbema († 1709), Meindert Hobbema 001.jpg – https://commons.wikimedia.org/wiki/File:Meindert_Hobbema_001.jpg
+- bilderrahmen_klein_v14: Iwan Schischkin († 1898), At the Edge of a Birch Grove (Shishkin).jpg – https://commons.wikimedia.org/wiki/File:At_the_Edge_of_a_Birch_Grove_(Shishkin).jpg
+- bilderrahmen_klein_v17: Alexei Sawrassow († 1897), Алексей К. Саврасов - Проселок (1873).jpg – https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9_%D0%9A._%D0%A1%D0%B0%D0%B2%D1%80%D0%B0%D1%81%D0%BE%D0%B2_-_%D0%9F%D1%80%D0%BE%D1%81%D0%B5%D0%BB%D0%BE%D0%BA_(1873).jpg
+- bilderrahmen_klein_v21: Camille Corot († 1875), Souvenir de Mortefontaine - Jean-Baptiste Camille Corot - Musée du Louvre Peintures MI 692 bis - photo 2.jpg – https://commons.wikimedia.org/wiki/File:Souvenir_de_Mortefontaine_-_Jean-Baptiste_Camille_Corot_-_Mus%C3%A9e_du_Louvre_Peintures_MI_692_bis_-_photo_2.jpg
+- bilderrahmen_klein_v25: Willem Claesz. Heda († 1680), Still Life Pewter and Silver Vessels and a Crab.jpg – https://commons.wikimedia.org/wiki/File:Still_Life_Pewter_and_Silver_Vessels_and_a_Crab.jpg
+- bilderrahmen_mittel_v13: Iwan Schischkin († 1898), Shishkin, Ivan - Morning in a Pine Forest.jpg – https://commons.wikimedia.org/wiki/File:Shishkin,_Ivan_-_Morning_in_a_Pine_Forest.jpg
+- bilderrahmen_mittel_v15: Iwan Schischkin († 1898), Ivan Shishkin - Winter.JPG – https://commons.wikimedia.org/wiki/File:Ivan_Shishkin_-_Winter.JPG
+- bilderrahmen_mittel_v19: Fjodor Wassiljew († 1873), Fyodor Vasilyev Wet meadow Study 11011.jpg – https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_Wet_meadow_Study_11011.jpg
+- bilderrahmen_mittel_v22: Jacob van Ruisdael († 1682), De molen bij Wijk bij Duurstede Rijksmuseum SK-C-211.jpeg – https://commons.wikimedia.org/wiki/File:De_molen_bij_Wijk_bij_Duurstede_Rijksmuseum_SK-C-211.jpeg
+- bilderrahmen_mittel_v26: Jean Siméon Chardin († 1779), Jean Siméon Chardin - Still-Life with Cat and Rayfish - WGA04740.jpg – https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_Still-Life_with_Cat_and_Rayfish_-_WGA04740.jpg

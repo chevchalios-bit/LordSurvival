@@ -6,7 +6,7 @@ Regeln: Poly Haven/ambientCG = CC0. Fab-Inhalte = Fab Standard (Spiel ja, Rohdat
 
 **Construction_VOL2** (farbeimer, kabeltrommel, schubkarre): keine Lizenzdatei im Paket, nur im Unreal-Format vorhanden → `ungeklaert`, vorsorglich rot, bis Lord die Fab-Listung prüft.
 
-**Gemälde-Motive** (bilderrahmen_*_v12–v27): 16 gemeinfreie Gemälde von Wikimedia Commons (Public Domain, Maler vor 1900 gestorben), Liste mit Commons-URL in `_quellen/deko/gemaelde/info.json` und `deko/probe4_bilder/PROBE4.md`.
+**Gemälde-Motive** (bilderrahmen_*_v12–v27, Stand 4c): Motiv Public Domain (16 Gemälde von Wikimedia Commons, alle Maler 1898 oder früher gestorben; Fotos gemeinfreier Bildwerke nach § 68 UrhG nicht geschützt) + Rahmen Eigenbau (seit 4c ohne Megascans-Textur, also nicht Fab Standard). Maler und Commons-URL je Teil in der Tabelle. Ober-QS-Lizenzprüfung 09.12.2026: FREI. Die Rahmen bilderrahmen_*_v01–v03 sind ganz Eigenbau (prozedurales Motiv), nicht im Musterhaus-Satz. Die Grundrahmen ohne _vNN nutzen weiter Megascans-Holz = Fab Standard.
 
 | Teil | Quelle | Lizenzart | rot |
 |---|---|---|---|
@@ -18,36 +18,36 @@ Regeln: Poly Haven/ambientCG = CC0. Fab-Inhalte = Fab Standard (Spiel ja, Rohdat
 | bierflasche_stehend_v03 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bierflasche_zerbrochen | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_gefallen | Eigenbau + Megascans-Texturen | Fab Standard | nein |
-| bilderrahmen_gefallen_v01 | Eigenbau | CC0 | nein |
-| bilderrahmen_gefallen_v02 | Eigenbau | CC0 | nein |
-| bilderrahmen_gefallen_v18 | Eigenbau | CC0 | nein |
-| bilderrahmen_gefallen_v24 | Eigenbau | CC0 | nein |
-| bilderrahmen_gefallen_v27 | Eigenbau | CC0 | nein |
+| bilderrahmen_gefallen_v01 | Eigenbau (Rahmen + prozedurales Motiv) | eigen | nein |
+| bilderrahmen_gefallen_v02 | Eigenbau (Rahmen + prozedurales Motiv) | eigen | nein |
+| bilderrahmen_gefallen_v18 | Rahmen Eigenbau (4c); Motiv Fjodor Wassiljew († 1873), [Commons](https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_-_Thaw_-_Google_Art_Project.jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_gefallen_v24 | Rahmen Eigenbau (4c); Motiv Théodore Rousseau († 1867), [Commons](https://commons.wikimedia.org/wiki/File:Sortie_de_for%C3%AAt_%C3%A0_Fontainebleau,_soleil_couchant_par_Th%C3%A9odore_Rousseau.jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_gefallen_v27 | Rahmen Eigenbau (4c); Motiv Pieter Claesz († 1660), [Commons](https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_still_life_famsf.jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
 | bilderrahmen_gross | Eigenbau + Megascans-Texturen | Fab Standard | nein |
-| bilderrahmen_gross_v01 | Eigenbau | CC0 | nein |
-| bilderrahmen_gross_v02 | Eigenbau | CC0 | nein |
-| bilderrahmen_gross_v03 | Eigenbau | CC0 | nein |
-| bilderrahmen_gross_v12 | Eigenbau | CC0 | nein |
-| bilderrahmen_gross_v16 | Eigenbau | CC0 | nein |
-| bilderrahmen_gross_v20 | Eigenbau | CC0 | nein |
-| bilderrahmen_gross_v23 | Eigenbau | CC0 | nein |
+| bilderrahmen_gross_v01 | Eigenbau (Rahmen + prozedurales Motiv) | eigen | nein |
+| bilderrahmen_gross_v02 | Eigenbau (Rahmen + prozedurales Motiv) | eigen | nein |
+| bilderrahmen_gross_v03 | Eigenbau (Rahmen + prozedurales Motiv) | eigen | nein |
+| bilderrahmen_gross_v12 | Rahmen Eigenbau (4c); Motiv Iwan Schischkin († 1898), [Commons](https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Shishkin_-_Rye_field,_1878.jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_gross_v16 | Rahmen Eigenbau (4c); Motiv Alexei Sawrassow († 1897), [Commons](https://commons.wikimedia.org/wiki/File:RooksBackOfSavrasov.jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_gross_v20 | Rahmen Eigenbau (4c); Motiv John Constable († 1837), [Commons](https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_gross_v23 | Rahmen Eigenbau (4c); Motiv Meindert Hobbema († 1709), [Commons](https://commons.wikimedia.org/wiki/File:Meindert_Hobbema_001.jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
 | bilderrahmen_klein | Eigenbau + Megascans-Texturen | Fab Standard | nein |
-| bilderrahmen_klein_v01 | Eigenbau | CC0 | nein |
-| bilderrahmen_klein_v02 | Eigenbau | CC0 | nein |
-| bilderrahmen_klein_v03 | Eigenbau | CC0 | nein |
-| bilderrahmen_klein_v14 | Eigenbau | CC0 | nein |
-| bilderrahmen_klein_v17 | Eigenbau | CC0 | nein |
-| bilderrahmen_klein_v21 | Eigenbau | CC0 | nein |
-| bilderrahmen_klein_v25 | Eigenbau | CC0 | nein |
+| bilderrahmen_klein_v01 | Eigenbau (Rahmen + prozedurales Motiv) | eigen | nein |
+| bilderrahmen_klein_v02 | Eigenbau (Rahmen + prozedurales Motiv) | eigen | nein |
+| bilderrahmen_klein_v03 | Eigenbau (Rahmen + prozedurales Motiv) | eigen | nein |
+| bilderrahmen_klein_v14 | Rahmen Eigenbau (4c); Motiv Iwan Schischkin († 1898), [Commons](https://commons.wikimedia.org/wiki/File:At_the_Edge_of_a_Birch_Grove_(Shishkin).jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_klein_v17 | Rahmen Eigenbau (4c); Motiv Alexei Sawrassow († 1897), [Commons](https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9_%D0%9A._%D0%A1%D0%B0%D0%B2%D1%80%D0%B0%D1%81%D0%BE%D0%B2_-_%D0%9F%D1%80%D0%BE%D1%81%D0%B5%D0%BB%D0%BE%D0%BA_(1873).jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_klein_v21 | Rahmen Eigenbau (4c); Motiv Camille Corot († 1875), [Commons](https://commons.wikimedia.org/wiki/File:Souvenir_de_Mortefontaine_-_Jean-Baptiste_Camille_Corot_-_Mus%C3%A9e_du_Louvre_Peintures_MI_692_bis_-_photo_2.jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_klein_v25 | Rahmen Eigenbau (4c); Motiv Willem Claesz. Heda († 1680), [Commons](https://commons.wikimedia.org/wiki/File:Still_Life_Pewter_and_Silver_Vessels_and_a_Crab.jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
 | bilderrahmen_mittel | Eigenbau + Megascans-Texturen | Fab Standard | nein |
-| bilderrahmen_mittel_v01 | Eigenbau | CC0 | nein |
-| bilderrahmen_mittel_v02 | Eigenbau | CC0 | nein |
-| bilderrahmen_mittel_v03 | Eigenbau | CC0 | nein |
-| bilderrahmen_mittel_v13 | Eigenbau | CC0 | nein |
-| bilderrahmen_mittel_v15 | Eigenbau | CC0 | nein |
-| bilderrahmen_mittel_v19 | Eigenbau | CC0 | nein |
-| bilderrahmen_mittel_v22 | Eigenbau | CC0 | nein |
-| bilderrahmen_mittel_v26 | Eigenbau | CC0 | nein |
+| bilderrahmen_mittel_v01 | Eigenbau (Rahmen + prozedurales Motiv) | eigen | nein |
+| bilderrahmen_mittel_v02 | Eigenbau (Rahmen + prozedurales Motiv) | eigen | nein |
+| bilderrahmen_mittel_v03 | Eigenbau (Rahmen + prozedurales Motiv) | eigen | nein |
+| bilderrahmen_mittel_v13 | Rahmen Eigenbau (4c); Motiv Iwan Schischkin († 1898), [Commons](https://commons.wikimedia.org/wiki/File:Shishkin,_Ivan_-_Morning_in_a_Pine_Forest.jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_mittel_v15 | Rahmen Eigenbau (4c); Motiv Iwan Schischkin († 1898), [Commons](https://commons.wikimedia.org/wiki/File:Ivan_Shishkin_-_Winter.JPG) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_mittel_v19 | Rahmen Eigenbau (4c); Motiv Fjodor Wassiljew († 1873), [Commons](https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_Wet_meadow_Study_11011.jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_mittel_v22 | Rahmen Eigenbau (4c); Motiv Jacob van Ruisdael († 1682), [Commons](https://commons.wikimedia.org/wiki/File:De_molen_bij_Wijk_bij_Duurstede_Rijksmuseum_SK-C-211.jpeg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
+| bilderrahmen_mittel_v26 | Rahmen Eigenbau (4c); Motiv Jean Siméon Chardin († 1779), [Commons](https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_Still-Life_with_Cat_and_Rayfish_-_WGA04740.jpg) | Public Domain (Motiv) + eigen (Rahmen) | nein |
 | blech_rost | Megascans (Fab) | Fab Standard | nein |
 | brennholzstapel_1m | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | brennholzstapel_2m | Eigenbau + Megascans-Texturen | Fab Standard | nein |

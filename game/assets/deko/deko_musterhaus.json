@@ -1945,9 +1945,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv Fyodor Vasilyev - Thaw - Google Art Project.jpg, Fjodor Wassiljew († 1873), https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_-_Thaw_-_Google_Art_Project.jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_gefallen_v24": {
    "pfad": "res://assets/deko/bilderrahmen_gefallen_v24.glb",
@@ -1961,9 +1962,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv Sortie de forêt à Fontainebleau, soleil couchant par Théodore Rousseau.jpg, Théodore Rousseau († 1867), https://commons.wikimedia.org/wiki/File:Sortie_de_for%C3%AAt_%C3%A0_Fontainebleau,_soleil_couchant_par_Th%C3%A9odore_Rousseau.jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_gefallen_v27": {
    "pfad": "res://assets/deko/bilderrahmen_gefallen_v27.glb",
@@ -1977,9 +1979,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv Pieter Claesz - still life famsf.jpg, Pieter Claesz († 1660), https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_still_life_famsf.jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_gross_v12": {
    "pfad": "res://assets/deko/bilderrahmen_gross_v12.glb",
@@ -1993,9 +1996,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv Ivan Ivanovich Shishkin - Rye field, 1878.jpg, Iwan Schischkin († 1898), https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Shishkin_-_Rye_field,_1878.jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_gross_v16": {
    "pfad": "res://assets/deko/bilderrahmen_gross_v16.glb",
@@ -2009,9 +2013,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv RooksBackOfSavrasov.jpg, Alexei Sawrassow († 1897), https://commons.wikimedia.org/wiki/File:RooksBackOfSavrasov.jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_gross_v20": {
    "pfad": "res://assets/deko/bilderrahmen_gross_v20.glb",
@@ -2025,9 +2030,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv John Constable - The Hay Wain (1821).jpg, John Constable († 1837), https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_gross_v23": {
    "pfad": "res://assets/deko/bilderrahmen_gross_v23.glb",
@@ -2041,9 +2047,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv Meindert Hobbema 001.jpg, Meindert Hobbema († 1709), https://commons.wikimedia.org/wiki/File:Meindert_Hobbema_001.jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_klein_v14": {
    "pfad": "res://assets/deko/bilderrahmen_klein_v14.glb",
@@ -2057,9 +2064,10 @@
    "kollision": [
     "keine"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "klein"
+   "klasse": "klein",
+   "lizenz_beleg": "Motiv At the Edge of a Birch Grove (Shishkin).jpg, Iwan Schischkin († 1898), https://commons.wikimedia.org/wiki/File:At_the_Edge_of_a_Birch_Grove_(Shishkin).jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_klein_v17": {
    "pfad": "res://assets/deko/bilderrahmen_klein_v17.glb",
@@ -2073,9 +2081,10 @@
    "kollision": [
     "keine"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "klein"
+   "klasse": "klein",
+   "lizenz_beleg": "Motiv Алексей К. Саврасов - Проселок (1873).jpg, Alexei Sawrassow († 1897), https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9_%D0%9A._%D0%A1%D0%B0%D0%B2%D1%80%D0%B0%D1%81%D0%BE%D0%B2_-_%D0%9F%D1%80%D0%BE%D1%81%D0%B5%D0%BB%D0%BE%D0%BA_(1873).jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_klein_v21": {
    "pfad": "res://assets/deko/bilderrahmen_klein_v21.glb",
@@ -2089,9 +2098,10 @@
    "kollision": [
     "keine"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "klein"
+   "klasse": "klein",
+   "lizenz_beleg": "Motiv Souvenir de Mortefontaine - Jean-Baptiste Camille Corot - Musée du Louvre Peintures MI 692 bis - photo 2.jpg, Camille Corot († 1875), https://commons.wikimedia.org/wiki/File:Souvenir_de_Mortefontaine_-_Jean-Baptiste_Camille_Corot_-_Mus%C3%A9e_du_Louvre_Peintures_MI_692_bis_-_photo_2.jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_klein_v25": {
    "pfad": "res://assets/deko/bilderrahmen_klein_v25.glb",
@@ -2105,9 +2115,10 @@
    "kollision": [
     "keine"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "klein"
+   "klasse": "klein",
+   "lizenz_beleg": "Motiv Still Life Pewter and Silver Vessels and a Crab.jpg, Willem Claesz. Heda († 1680), https://commons.wikimedia.org/wiki/File:Still_Life_Pewter_and_Silver_Vessels_and_a_Crab.jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_mittel_v13": {
    "pfad": "res://assets/deko/bilderrahmen_mittel_v13.glb",
@@ -2121,9 +2132,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv Shishkin, Ivan - Morning in a Pine Forest.jpg, Iwan Schischkin († 1898), https://commons.wikimedia.org/wiki/File:Shishkin,_Ivan_-_Morning_in_a_Pine_Forest.jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_mittel_v15": {
    "pfad": "res://assets/deko/bilderrahmen_mittel_v15.glb",
@@ -2137,9 +2149,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv Ivan Shishkin - Winter.JPG, Iwan Schischkin († 1898), https://commons.wikimedia.org/wiki/File:Ivan_Shishkin_-_Winter.JPG; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_mittel_v19": {
    "pfad": "res://assets/deko/bilderrahmen_mittel_v19.glb",
@@ -2153,9 +2166,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv Fyodor Vasilyev Wet meadow Study 11011.jpg, Fjodor Wassiljew († 1873), https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_Wet_meadow_Study_11011.jpg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_mittel_v22": {
    "pfad": "res://assets/deko/bilderrahmen_mittel_v22.glb",
@@ -2169,9 +2183,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv De molen bij Wijk bij Duurstede Rijksmuseum SK-C-211.jpeg, Jacob van Ruisdael († 1682), https://commons.wikimedia.org/wiki/File:De_molen_bij_Wijk_bij_Duurstede_Rijksmuseum_SK-C-211.jpeg; Rahmen Eigenbau 4c ohne Megascans"
   },
   "bilderrahmen_mittel_v26": {
    "pfad": "res://assets/deko/bilderrahmen_mittel_v26.glb",
@@ -2185,9 +2200,10 @@
    "kollision": [
     "konvex"
    ],
-   "lizenz_art": "CC0/eigen (Rahmen) + Public Domain (Motiv)",
+   "lizenz_art": "Public Domain (Motiv) + eigen (Rahmen)",
    "lizenz_rot": false,
-   "klasse": "mittel"
+   "klasse": "mittel",
+   "lizenz_beleg": "Motiv Jean Siméon Chardin - Still-Life with Cat and Rayfish - WGA04740.jpg, Jean Siméon Chardin († 1779), https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_Still-Life_with_Cat_and_Rayfish_-_WGA04740.jpg; Rahmen Eigenbau 4c ohne Megascans"
   }
  }
 }
