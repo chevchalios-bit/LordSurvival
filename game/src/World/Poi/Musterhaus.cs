@@ -263,11 +263,11 @@ internal static class Musterhaus
         Furn(p, "Küchenzeile", R(0.63f, 6.35f, 1.25f, 9.75f), 0.9f, Wd, fl);
         Furn(p, "Schrank", R(0.63f, 6.35f, 0.98f, 6.97f), 0.7f, Wd, fl + 1.45f, "Oberschrank");
         if (!M("ofen_alt_1", 0.95f, fl, 10.07f, E)) Prop(0.95f, fl, 10.07f, new Vector3(0.6f, 0.85f, 0.6f), "Herd", Mat.Steel);
-        Furn(p, "Tisch", R(2.2f, 6.8f, 3.6f, 7.7f), 0.75f, S, fl, "Esstisch");
-        foreach (var (cx, cz, fx, fz) in new[] { (2.55f, 6.4f, 0f, 1f), (3.25f, 6.4f, 0f, 1f), (2.9f, 8.15f, 0f, -1f) })
+        Furn(p, "Tisch", R(2.1f, 6.8f, 3.5f, 7.7f), 0.75f, S, fl, "Esstisch");   // Laufweg Zeile–Tisch 0,85 m, Tisch–Küchentür 0,88 m
+        foreach (var (cx, cz, fx, fz) in new[] { (2.45f, 6.4f, 0f, 1f), (3.15f, 6.4f, 0f, 1f), (2.8f, 8.15f, 0f, -1f) })
             if (!M(cz < 7 ? "stuhl_holz_alt" : "stuhl_holz_weiss", cx, fl, cz, new Vector2(fx, fz)))
                 foreach (var (c, sz, m) in PoiFurniture.Chair(new Vector3(X0 + cx, fl, Z0 + cz), new Vector2(fx, fz))) p.Props.Add((c, sz, "Stuhl", m));
-        foreach (var (c, sz, m) in PoiFurniture.FallenChair(new Vector3(X0 + 3.9f, fl, Z0 + 7.6f))) p.Props.Add((c, sz, "Stuhl", m));
+        foreach (var (c, sz, m) in PoiFurniture.FallenChair(new Vector3(X0 + 2.0f, fl, Z0 + 9.0f))) p.Props.Add((c, sz, "Stuhl", m));
         // Tellerregal (Verteiler: Rückseite −Z an der Wand, Unterkante 1,2–1,5 m): Innenwand zum Flur, Ecke an der Front, Unterkante 1,45 m
         M("tellerregal", 4.335f, fl + 1.45f, 9.0f, new Vector2(-1f, 0f));
         Lit(2.6f, fl + 0.75f, 7.2f, new Vector3(0.25f, 0.05f, 0.25f), "Ablage", Mat.Wood);
