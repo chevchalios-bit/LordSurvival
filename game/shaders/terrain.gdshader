@@ -164,6 +164,10 @@ void fragment() {
 	float erd_anteil = 0.35 * (1.0 - 0.6 * ba.r - 0.5 * ba.b - 0.7 * ba.g - bb.g);
 	float dirt_m = clamp(COLOR.r + smoothstep(0.62, 0.8, g_fl) * buendel * max(erd_anteil, 0.0) * (1.0 - COLOR.g), 0.0, 1.0);   // vorher roher Rauschwert: überall 35 % Erde
 	dirt_m *= 1.0 - dirt_road * smoothstep(0.35, 1.0, wear + (n_mid - 0.5) * 0.5) * 0.85;
+	// Wege (Hofzufahrt, Waldweg, COLOR.r >= 0,6) bleiben auch überwuchert als Erdband lesbar (Stadtplaner/Bild-QS 9.12.):
+	// Mindest-Erde ~0,55, fleckig durchwachsen statt ganz zugewachsen
+	float weg_min = smoothstep(0.5, 0.65, dirt_road) * (0.45 + 0.25 * n_hi);
+	dirt_m = max(dirt_m, weg_min);
 	vec3 c = mix(grass, dirt, dirt_m);
 	float s_rough = 0.93;
 	vec3 s_n = vec3(0.0, 0.0, 1.0);
