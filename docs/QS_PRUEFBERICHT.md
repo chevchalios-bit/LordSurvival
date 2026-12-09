@@ -82,3 +82,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:15 Berlin: main d71955a0 = merge-tree(ac0133af, Strahlung ec7e5fdb) TREE_OK.
 - 9.12. 12:15 Berlin: Bild-QS #70 b9f0d093 FREI (beide P1 behoben). Offen: Daumen R4b (Regie, P1 für Endfreigabe), Code-QS-Delta.
 - 9.12. 12:16 Berlin: #73 fa792fde: Asphalt ausgelagert (eigener PR später mit _roadKind), #73 nur Wege/Pfützen (Bild-QS R3 FREI). Code-QS: Straßenzweig = main? Liste P Messwert weiter beim Leistungsprüfer eingeplant.
+- 9.12. 12:17 Berlin: PR #76 Dachrinnen/Fallrohre (Block-Designer bbf821b2, 195/195): eigene Formenbilder + S-Anschluss + QS_CHECK angefordert; Code-QS angefragt durch Lieferant.
