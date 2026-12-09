@@ -59,3 +59,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 13:40 Berlin: #77 0c2d73e6 Liste P GESPERRT (+0,184 ms GPU) → TA backt Risse in Textur. Discord 409/410 Leistungsprüfer. LP-17 Startfreeze 52 ms erneut.
 - 9.12. 13:42 Berlin: Lord 13:41 zu Leistungstests → PC-Läufe nur 1× täglich gebündelt + Nachtlauf, Einzelmessung nur bei P1-Notfall (Liste P ergänzt). Ober-QS fordert keine Einzelläufe mehr an. Tageslauf 10.12.: #77 Textur, #74 Fernhülle.
 - 9.12. 13:44 Berlin: #74 R4 0c2457eb: See = Himmel jenseits Sichtweite (auch R1-Zähne), Kegel = echter Berg innen wie 3.1 (falls symmetrischer Kegel: Altfehler 3.1, eigener P1 Welt, keine Sperre #74). RimInner prüft Seen im Randgürtel. Bild-QS/Bau/Welt/Code-QS laufen.
+- 9.12. 13:44 Berlin: Nachtrag S10 Weltboden ohne sichtbare Wiederholung (Lord 13:42/13:44, via Asset-Thread).

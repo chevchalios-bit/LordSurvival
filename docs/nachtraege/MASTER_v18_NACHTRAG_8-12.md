@@ -102,3 +102,8 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - Strahlungszone 128 m vor dem Rand (gilt in allen Weltversionen, auch alten Ständen mit Randwall): Schaden steigt quadratisch bis 20/s an der harten Grenze, Schub zur Mitte bis 3 m/s (unter Gehgeschwindigkeit), Meldung alle 6 s; harte Grenze (KeepInWorld) 40 m vor dem Rand bleibt.
 - Später nach Grundgerüst: Strahlungsanzeige im HUD (UI), Geigerzähler-Klang (Sound), Dunst/Farbstich der Zone (TA).
 - S6-Ergänzung (Ober-QS 9.12. 12:00, Folge aus Lord 09:53 „Griffe/Bahnen 7DtD 1:1“): Im Ausholen über Schulter/Kopf darf die geschlossene Faust ihre Innenseite zur Kamera zeigen, wie im 7DtD-Original (Regie misst HK 0,6–0,98 im Clip pur). Bedingung: Faust geschlossen, keine gespreizten Finger, keine Risse/Durchdringung, Waffe bleibt in der Hand (Liste D „D-Ausholen 7DtD“).
+
+## S10 Weltboden ohne sichtbare Wiederholung (Lord 9.12. 13:42/13:44 Berlin, über Asset-Thread)
+- Bodentexturen dürfen sich nicht sichtbar wiederholen (kein Kachelmuster, auch nicht aus der Höhe/Ferne).
+- Viele verschiedene Bodentexturen sind erwünscht; Übergänge sehr sauber und gründlich über Höhen-/Mischmasken, keine harten Linien.
+- Quelle Scans: lordsurvival/assets/texturen/materialien/boden_cc0/ (15 CC0-Böden, Asset-Thread); Shader: TA. Prüfung: Liste E/A – Fernbild und Schrägbild aus Höhe Pflicht, sichtbare Wiederholung oder harte Übergangslinie = P1.
