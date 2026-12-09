@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Godot;
@@ -105,6 +106,47 @@ public partial class TerrainManager : Node3D
         _w = w; _terrainMat = terrainMat; _pineMesh = pine; _broadMesh = broad;
         _pineNear = new Mesh[] { TreeModels.Pine(1), TreeModels.Pine(2), TreeModels.Pine(3) };
         _broadNear = new Mesh[] { TreeModels.Broad(1), TreeModels.Broad(2), TreeModels.Broad(3) };
+        if (w.Land != null && w.Land.SoftRim) AddChild(BuildFarRing(w, terrainMat));
+    }
+
+    /// <summary>
+    /// ab ls-gen-3.2: Fernkulisse hinter dem Weltrand bis 4 km hinaus (Lord 9.12.: wie das Vorbild, dahinter sichtbares Gelände bis zum Horizont).
+    /// Ein Netz, 64-m-Raster, ohne Kollision und ohne Schatten; am Rand 0,2 m unter dem Gelände (die Schürzen der Chunks verdecken die Fuge).
+    /// </summary>
+    public static MeshInstance3D BuildFarRing(WorldGen w, Material mat, float reach = 4096f, float step = 64f)
+    {
+        var L = w.Land; float H = w.Half;
+        int n = (int)((2 * (H + reach)) / step);
+        float o = -H - reach;
+        float Hgt(float x, float z)
+        {
+            float cx = Math.Clamp(x, -H, H), cz = Math.Clamp(z, -H, H);
+            return L.FarHeight(x, z, w.Height(cx, cz) - 0.2f);
+        }
+        var verts = new List<Vector3>(); var norms = new List<Vector3>(); var idx = new List<int>();
+        var map = new int[(n + 1) * (n + 1)];
+        for (int j = 0; j <= n; j++)
+            for (int i = 0; i <= n; i++)
+            {
+                float x = o + i * step, z = o + j * step;
+                float h = Hgt(x, z);
+                var nr = new Vector3(Hgt(x - step, z) - Hgt(x + step, z), 2f * step, Hgt(x, z - step) - Hgt(x, z + step)).Normalized();
+                map[j * (n + 1) + i] = verts.Count; verts.Add(new Vector3(x, h, z)); norms.Add(nr);
+            }
+        for (int j = 0; j < n; j++)
+            for (int i = 0; i < n; i++)
+            {
+                float x0 = o + i * step, z0 = o + j * step;
+                if (x0 >= -H && x0 + step <= H && z0 >= -H && z0 + step <= H) continue;   // innen: echtes Gelände
+                int a = map[j * (n + 1) + i], b = map[j * (n + 1) + i + 1], c = map[(j + 1) * (n + 1) + i], d = map[(j + 1) * (n + 1) + i + 1];
+                idx.Add(a); idx.Add(b); idx.Add(c); idx.Add(b); idx.Add(d); idx.Add(c);
+            }
+        var arr = new Godot.Collections.Array(); arr.Resize((int)Mesh.ArrayType.Max);
+        arr[(int)Mesh.ArrayType.Vertex] = verts.ToArray(); arr[(int)Mesh.ArrayType.Normal] = norms.ToArray();
+        arr[(int)Mesh.ArrayType.Color] = Enumerable.Repeat(new Color(0, 0, 0, 1), verts.Count).ToArray();
+        arr[(int)Mesh.ArrayType.Index] = idx.ToArray();
+        var mesh = new ArrayMesh(); mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr); mesh.SurfaceSetMaterial(0, mat);
+        return new MeshInstance3D { Name = "Fernkulisse", Mesh = mesh, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
     }
 
     public void Clear()

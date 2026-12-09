@@ -232,6 +232,23 @@ public sealed class Landscape
         return (h + rim, mtn, rim);
     }
 
+    /// <summary>
+    /// Fernkulisse hinter dem Weltrand (ab 3.2, ohne Kollision): Gelände läuft vom Randwert in die flache Grundebene
+    /// und bekommt mit der Entfernung wieder sanfte Hügel bis zum Horizont (wie das Vorbild: hinter der Strahlungszone sichtbares Land).
+    /// edgeH = Geländehöhe am nächsten Randpunkt.
+    /// </summary>
+    public float FarHeight(float x, float z, float edgeH)
+    {
+        float d = MathF.Max(MathF.Abs(x), MathF.Abs(z)) - Half;
+        if (d <= 0) return edgeH;
+        float wx = x + 220f * _warpA.Fbm(x * 0.0009f, z * 0.0009f, 3);
+        float wz = z + 220f * _warpB.Fbm(x * 0.0009f + 31.7f, z * 0.0009f - 12.3f, 3);
+        float flat = 70f + 40f * _base.Fbm(wx * 0.00055f, wz * 0.00055f, 4) + _tilt * ((x - _tiltX) * _tiltDx + (z - _tiltZ) * _tiltDz) * (1f - Smooth(0f, 2000f, d));
+        float hm = Smooth(-0.05f, 0.35f, _hillMask.Fbm(wx * 0.0007f + 5.1f, wz * 0.0007f, 3));
+        flat += Smooth(300f, 1800f, d) * hm * (18f + 60f * (0.5f + 0.5f * _hill.Fbm(wx * 0.0012f, wz * 0.0012f, 4)));
+        return edgeH + (flat - edgeH) * Smooth(0f, 384f, d);
+    }
+
     // ───────── Abfluss ─────────
 
     static readonly int[] DI = { 1, -1, 0, 0, 1, 1, -1, -1 };
