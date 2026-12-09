@@ -1251,8 +1251,10 @@ public static partial class PoiBlocks
                 {
                     // Oberkante 0,4 m über der Linie der inneren Stufenecken (über den Stufennasen, keine Kerben), Unterkante 1,0 m darunter
                     float hv = 1.4f, hp = hv * len / slope;   // senkrecht → quer zur Neigung
-                    var wm = pos + d3 * (len / 2) + new Vector3(0, rise / 2 - 0.3f, 0);
-                    st.BoxYaw(Mat.Wood, wm, new Vector3(slope, hp, 0.03f), yaw, pos.Y, true, pitch);
+                    // oben 0,6 m kürzer: endet unter der Bodenkante oben statt durch den Boden zu ragen (unten läuft sie in den Boden)
+                    var along = (d3 * len + new Vector3(0, rise, 0)) / slope;
+                    var wm = pos + d3 * (len / 2) + new Vector3(0, rise / 2 - 0.3f, 0) - along * 0.3f;
+                    st.BoxYaw(Mat.Wood, wm, new Vector3(slope - 0.6f, hp, 0.03f), yaw, pos.Y, true, pitch);
                 }
                 if (a.Length > 4 && a[4] == "nur") continue;
                 int n = (int)MathF.Round(len * 3);   // eine Stufe je 1/3 m
