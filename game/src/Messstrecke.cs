@@ -111,12 +111,12 @@ public partial class Main
     }
 
     /// <summary>
-    /// Liste-P-Messung HohlraumFuelllicht (Bild-QS/Ober-QS 9.12.): LS_FUELLLICHT=N hängt N schattenlose Punktlichter ohne Glanz
+    /// Liste-P-Messung HohlraumFuelllicht (Bild-QS/Ober-QS 9.12.): LS_MESS_FUELLLICHT=N hängt N schattenlose Punktlichter ohne Glanz
     /// (Reichweite 0,65 m, Abschaltdistanz 15 m) vor die Kamera, verteilt 2–12 m im Blickfeld = schlimmster Fall „alle sichtbar“.
     /// </summary>
     private void MessFuelllichter()
     {
-        int n = OS.GetEnvironment("LS_FUELLLICHT").ToInt();
+        int n = OS.GetEnvironment("LS_MESS_FUELLLICHT").ToInt();
         var cam = GetViewport()?.GetCamera3D();
         if (n <= 0 || cam == null) return;
         var r = new Random(16);
