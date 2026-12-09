@@ -31,6 +31,10 @@ public sealed class Building
     public PoiState State;
     /// <summary>Grundstück inklusive Außenanlagen (Tankstelle: Vordach mit Zapfsäulen), sonst leer.</summary>
     public Rect2 Lot;
+    /// <summary>Großbauten (POI-Bauer 3, ab ls-gen-3.1): Geschosshöhen, Räume und Treppen/Leitern für Schläfer und Wege (Gegner-KI), sonst null.</summary>
+    public GrossbauDaten Gross;
+    /// <summary>BunkerTop (Welt, ab ls-gen-3.1): Index des Bunkers in WorldGen.Bunkers, über dessen Zugang der Oberbau steht; −1 = keiner.</summary>
+    public int Bunker = -1;
     /// <summary>ls-gen-3.0, gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda vor der Tür (Zellen tief, 0 = keine)
     /// und Anbau mit Pultdach an einer Giebelseite (Seite wie DoorSide, −1 = keiner). Beide liegen im ursprünglichen Bauplatz.</summary>
     /// <summary>Zombie-Art passend zur POI-Art (Roadmap R28, nach dem Grundgerüst): z. B. „polizist“, „feuerwehr“, „arzt“, „patient“, „soldat“, „bauer“,

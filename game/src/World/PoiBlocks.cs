@@ -94,6 +94,9 @@ public static partial class PoiBlocks
         public readonly List<(Vector3 pos, string table)> ExtraCrates = new();
         /// <summary>Schläferplätze (Roadmap R28): Position und Zombie-Art (leer = Building.ZombieArt). Spawn baut die Gegner-KI.</summary>
         public readonly List<(Vector3 pos, string art)> Sleepers = new();
+        /// <summary>Anker für Bewuchs und Deko-Sets (Liste S8, ab ls-gen-3.1): Fußpunkt, Normale nach außen, Set-Name (busch_sockel, efeu_wand,
+        /// moos_dach). Der Generator zeichnet sie nicht; das Deko-/Welt-Modul füllt sie.</summary>
+        public readonly List<(Vector3 pos, Vector2 outDir, string set)> Deko = new();
     }
 
     internal static bool IsRafter(BShape s) => BaseBuilder.IsRafter(new BuildRec { Shape = s });
@@ -219,6 +222,7 @@ public static partial class PoiBlocks
             if (!own) DiningSet(b, p, new Rng(Rng.Mix((ulong)b.HouseId + 7, 0x7AB1E)));
             ApplyState(b, p, r);
         }
+        if (Umfeld.Applies(w, b)) Umfeld.Apply(w, b, p);   // Liste S gegen „steril“ (Lord 8.12. 18:27), nur ls-gen-3.1
         Settle(p);
         return p;
     }
