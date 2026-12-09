@@ -142,6 +142,8 @@ public static partial class PoiBlocks
     public const int PostTopRot = 4 << 2;
     /// <summary>Nur Vorschau: Sockelhöhe über der Vorschau-Ebene statt Gelände (PoiVorschau.Sockel).</summary>
     public static float? PreviewPlinth;
+    /// <summary>Nur Vorschau: Schnitthöhe (Weltzelle) für Grundrissbilder, darüber wird nichts gebaut.</summary>
+    public static float? SchnittY;
 
     public static Vector3 CellCenter((int x, int y, int z) c) => new(c.x + 0.5f, c.y + 0.5f, c.z + 0.5f);
 
@@ -1118,11 +1120,19 @@ public static partial class PoiBlocks
     public static Plan Build(Structure st, Building b, Settlement s, List<BuildingFactory.ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker, Rng r)
     {
         var p = Design(w, b, bunker, r);
+        if (SchnittY is float cut)
+        {
+            // Nur Vorschau (Grundriss je Geschoss, Bau/Welt S-Stellung): alles ab der Schnitthöhe weglassen
+            foreach (var k in p.Cells.Keys.Where(k => k.y >= cut).ToList()) p.Cells.Remove(k);
+            p.Extra.RemoveAll(e => e.c.y >= cut);
+            p.Props.RemoveAll(e => e.c.Y - e.s.Y / 2 >= cut); p.Litter.RemoveAll(e => e.c.Y - e.s.Y / 2 >= cut);
+            p.Deko.RemoveAll(e => e.pos.Y >= cut); p.Leaves.RemoveAll(e => e.y >= cut);
+        }
         var ids = new Dictionary<(int, int, int), int>();
         foreach (var c in p.Cells.Keys.OrderBy(k => p.Dist[k]).ThenBy(k => k.y).ThenBy(k => k.x).ThenBy(k => k.z))
         {
             var cell = p.Cells[c];
-            var sup = SupportsOf(p, c).Select(k => ids[k]).ToArray();
+            var sup = SupportsOf(p, c).Where(ids.ContainsKey).Select(k => ids[k]).ToArray();
             ids[c] = st.Add(new Piece
             {
                 Kind = PieceKind.Shaped, ShapeId = (ushort)cell.Shape, Rot4 = cell.Rot, Mat = BaseBuilder.PieceMat(cell.Mat), Block = (sbyte)cell.Mat,
