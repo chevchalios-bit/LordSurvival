@@ -74,3 +74,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 18:03 Berlin: ENDFREIGABE PR #84 (302b9140, Basis d8eb5715, nur Aktualisieren.bat +2, merge-tree sauber): Zeilenumbruch vor exclude-Einträgen. Lieferbranch 5aa4c807 hatte .import-uid-Beifang, korrekt weggelassen. Auflage 1 aus #83 erledigt (Koordinator).
 - 9.12. 18:02 Berlin: main eda56db6 (#84) per merge-tree geprüft = d8eb5715 + 302b9140, nur Aktualisieren.bat +2.
 - 9.12. 18:12 Berlin: #77 R11 a3fdde59 GESPERRT (Bild-QS): Phantome erledigt, Flanke FREI, S10 ok; P1 Schlagloch flach (Median −24 %, Kreidesaum), P1 Flicken gemalt (große Polygone); P2 Stoß-Klecks. Code-QS zum Vorzeichen-Fix offen.
+- 9.12. 18:38 Berlin: #77 R11 Code-QS FREI (Phantome 0 in 8 Fällen, 1 Abfrage, Format/VRAM unverändert, Suite 237/237, Hashes gleich; TA-Hänger 169/228 nicht reproduzierbar = Cloud-Umgebung). Bleibt GESPERRT wegen Bild-QS-P1 (Schlagloch, Flicken); Liste P Tageslauf 10.12.
