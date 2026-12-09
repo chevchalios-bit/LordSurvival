@@ -63,6 +63,10 @@ public sealed class BaseBuilder
     }
 
     public static string ShapeName(BShape s) => Blocks.Names[(int)s];
+    /// <summary>Baustoffe, die der Spieler wählen und herstellen kann. Tapete/Vertäfelung/HolzGestrichen/Schindel nutzt vorerst nur der Generator
+    /// (Musterhaus), bis der Game Designer Rezepte nach Undead Legacy festlegt (Ober-QS 9.12.).</summary>
+    public static readonly BMat[] PlayerMats = System.Enum.GetValues<BMat>().Where(m => m < BMat.Tapete).ToArray();
+    public static bool PlayerMat(BMat m) => m < BMat.Tapete;
     public static string MatName(BMat m) => m switch { BMat.Holz => "Holz", BMat.Blech => "Blech", BMat.Ziegel => "Ziegel", BMat.Putz => "Putzmauerwerk", BMat.Tapete => "Tapezierte Wand", BMat.Vertaefelung => "Holzvertäfelung", BMat.HolzGestrichen => "Stülpschalung gestrichen", BMat.Schindel => "Bitumenschindeln", BMat.Stahl => "Stahl", BMat.Stahlbeton => "Stahlbeton", _ => "Beton" };
     public static int Span(BMat m) => m switch { BMat.Holz => 3, BMat.Blech => 5, BMat.Ziegel => 2, BMat.Putz or BMat.Tapete => 2, BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => 3, BMat.Stahl => 6, BMat.Stahlbeton => 5, _ => 4 };
     /// <summary>Haltbarkeit (Trefferpunkte) je Baustoff, abgeleitet aus dem Vorbild (Lord 8.12.: materials.xml *_shapes): Holz 500 (Mwood_shapes),
