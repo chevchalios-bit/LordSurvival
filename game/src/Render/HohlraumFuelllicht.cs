@@ -17,7 +17,7 @@ public partial class HohlraumFuelllicht : OmniLight3D
     /// <summary>Grafikoption (T8, docs/GRAFIKOPTIONEN.md): in jeder Qualitätsstufe abschaltbar. LS_AUS=fuelllicht schaltet es zum Messen ab.</summary>
     public static bool Erlaubt = !EnvController.Aus("fuelllicht");
     /// <summary>Ober-QS Liste A: höchstens 16 gleichzeitig aktiv (die nächsten zur Kamera), Abschaltdistanz ≤ 15 m.</summary>
-    public const int MaxAktiv = 16;
+    public static readonly int MaxAktiv = int.TryParse(System.Environment.GetEnvironmentVariable("LS_FUELLLICHT"), out var n) ? n : 16;   // Messlauf: LS_FUELLLICHT=0/16/64
     public const float AbschaltM = 15f;
     private static readonly System.Collections.Generic.List<HohlraumFuelllicht> _alle = new();
     private static ulong _rangFrame;
