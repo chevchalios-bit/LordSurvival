@@ -3,13 +3,12 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://4h6lfyvsil4i"
-path="res://.godot/imported/ego_nahkampf_7d_einhand.glb-c9bd60067087f993636a78bc4b9977a6.scn"
+path="res://.godot/imported/ego_nahkampf_7d_einhand.glb.scn"
 
 [deps]
 
 source_file="res://assets/animation/ego/ego_nahkampf_7d_einhand.glb"
-dest_files=["res://.godot/imported/ego_nahkampf_7d_einhand.glb-c9bd60067087f993636a78bc4b9977a6.scn"]
+dest_files=["res://.godot/imported/ego_nahkampf_7d_einhand.glb.scn"]
 
 [params]
 
