@@ -453,9 +453,8 @@ internal static class Musterhaus
             Lit(gate + 0.5f + (z % 1.5f < 0.75f ? 0.08f : -0.08f), z, new Vector3(0.6f, 0.06f, 0.48f), "Wegplatte", Mat.Concrete);   // Betonplatten wie ref_06
 
         // Einfahrt links: Kies, Mülltonnen an der Hauswand
-        for (float z = fz1 + 0.4f; z > 1f; z -= 1.0f)
-            for (float x = -3f; x < -0.4f; x += 1.0f)
-                if (((int)(z * 7 + x * 3)) % 3 == 0) Lit(x + 0.5f, z, new Vector3(0.9f, 0.015f, 0.9f), "Kies", Mat.Roof);
+        // Kiesfläche als Geländetextur (Erd-/Schotter-Decal wie die Wege im Vorbild, keine losen Kästen; Ober-QS Prüfliste V)
+        Bew("erde", -1.5f, (fz1 + 1.4f) / 2, fz1 - 0.6f, 2.8f, 1f, 0f);
         // S-Straße (Lord 9.12.): Einfahrt bis an den Straßenrand verlängern (Kies und Fahrspuren vor dem Zaun), höchstens 12 m
         {
             bool OnRoad(Vector2 v) => w.Roads.Any(rd => Enumerable.Range(1, rd.Points.Count - 1).Any(i =>
@@ -493,16 +492,14 @@ internal static class Musterhaus
             {
                 var ze = L(zw); var dir = (ze - g0).Normalized(); var quer = new Vector2(-dir.Y, dir.X);
                 ZufahrtLaenge = 1.5f + (ze - g0).Length();
-                foreach (float o in new[] { -1f, 0f, 1f })
-                {
-                    Spur(new Vector2(-1.5f + o, fz1 + 1), g0 + quer * o, 0.9f, (q, _) => Lit(q.X, q.Y, new Vector3(0.95f, 0.015f, 0.9f), "Kies", Mat.Roof));
-                    Spur(g0 + quer * o, ze + quer * o, 0.9f, (q, dd) => Lit(q.X, q.Y, new Vector3(0.95f, 0.015f, 0.9f), "Kies", Mat.Roof));
-                }
+                // Einfahrt als Geländetextur in voller Breite (3 m), darin zwei ausgefahrene Spuren
+                Bew("erde", -1.5f, fz1 + 1.25f, 0.9f, 2.9f, 1f, 0f);
+                { var mm = (g0 + ze) / 2; Bew("erde", mm.X, mm.Y, (ze - g0).Length() + 1.2f, 2.9f, dir.Y, -dir.X); }
                 foreach (float o in new[] { -0.7f, 0.7f })   // Fahrspuren (ausgefahrene Erde) bis auf die Straße
                 {
                     var a = new Vector2(-1.5f + o, fz1 + 1); var m = g0 + quer * o; var e = ze + quer * o;
-                    Bew("erde", a.X, (a.Y + m.Y) / 2, m.Y - a.Y, 0.55f, 0f, 1f);
-                    var mid = (m + e) / 2; Bew("erde", mid.X, mid.Y, (e - m).Length() + 0.4f, 0.55f, dir.X, dir.Y);
+                    Bew("erde", a.X, (a.Y + m.Y) / 2, m.Y - a.Y, 0.55f, 1f, 0f);
+                    var mid = (m + e) / 2; Bew("erde", mid.X, mid.Y, (e - m).Length() + 0.4f, 0.55f, dir.Y, -dir.X);
                 }
             }
             var w0 = new Vector2(gate + 0.5f, fz1 + 1.5f);
@@ -515,8 +512,8 @@ internal static class Musterhaus
                 Spur(new Vector2(gate + 0.5f, fz1 + 1), w0, 0.75f, (q, _) => Lit(q.X + ((k++ & 1) == 0 ? 0.08f : -0.08f), q.Y, new Vector3(0.6f, 0.06f, 0.48f), "Wegplatte", Mat.Concrete));
                 Spur(w0, we, 0.75f, (q, _) => Lit(q.X + ((k++ & 1) == 0 ? 0.08f : -0.08f), q.Y, new Vector3(0.6f, 0.06f, 0.48f), "Wegplatte", Mat.Concrete));
                 var mid = (w0 + we) / 2;
-                Bew("erde", gate + 0.5f, fz1 + 1.25f, 0.5f, 0.9f, 0f, 1f);
-                Bew("erde", mid.X, mid.Y, (we - w0).Length() + 0.4f, 0.9f, dir.X, dir.Y);
+                Bew("erde", gate + 0.5f, fz1 + 1.25f, 0.5f, 0.9f, 1f, 0f);
+                Bew("erde", mid.X, mid.Y, (we - w0).Length() + 0.4f, 0.9f, dir.Y, -dir.X);
             }
         }
         Prop(-0.5f, 8.3f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
