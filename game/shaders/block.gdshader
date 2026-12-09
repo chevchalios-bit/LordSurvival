@@ -59,7 +59,7 @@ void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	bruch = UV2;
-	haus_id = max(floor(CUSTOM0.g * 255.0 + 0.5), haus_fest);
+	haus_id = haus_fest > 0.5 ? haus_fest : floor(CUSTOM0.g * 255.0 + 0.5);   // Netze ohne CUSTOM0 (Box) liefern keinen verlässlichen Wert
 }
 
 vec2 hash2(vec2 p) {
