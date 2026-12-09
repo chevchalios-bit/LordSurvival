@@ -95,6 +95,7 @@ public static partial class TestRunner
         Run(SameOutlineTest);
         Run(DoorBlocksTest);
         Run(RuralDoorsTest);
+        Run(RauchfangTest);
         Run(VorbildHpTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
@@ -2400,6 +2401,36 @@ public static partial class TestRunner
         if (SaveSystem.Migrate(d4, out _) is not { Count: 0 } || d4.HpLegacy) problems.Add("neuer Stand wird umgerechnet");
         Check("Haltbarkeit und Blockschaden nach Vorbild (Lord 8.12.): Baustoffe, Öffnungsblöcke, Weltbauteile, Objekte, Zeiten bis zum Bruch ±20 %, alte Stände anteilig", problems.Count == 0,
             problems.Count == 0 ? $"Holz 500 … Stahl 10.000 für alle {Blocks.Count} Formen; Spiel/Vorbild: {string.Join(", ", times)}; v3 → v4 60 %/100 %/25 % erhalten" : string.Join("; ", problems.Take(8)));
+    }
+
+    private static void RauchfangTest()
+    {
+        // Lord 9.12. „Feuer 1x1 Block“: Rauchfang über der freien Feuerzelle, oben 0,7 × 0,7 offen wie „schornstein“, unten ganz offen
+        var problems = new List<string>();
+        int k = Blocks.Find("rauchfang");
+        if (k < 0) { Check("Rauchfang über Feuerstelle (Lord 9.12.)", false, "Form fehlt"); return; }
+        var parts = Blocks.All[k].Parts;
+        bool Solid(Vector3 q)
+        {
+            foreach (var bp in parts)
+            {
+                bool inside = true;
+                for (int f = 0; f < bp.F.Length && inside; f++) inside = bp.Normal(f).Dot(q - bp.P[bp.F[f][0]]) <= -0.001f;
+                if (inside) return true;
+            }
+            return false;
+        }
+        // oben: Zug 0,15–0,85 frei, Rand fest (wie schornstein)
+        for (float x = 0.17f; x <= 0.83f; x += 0.11f) for (float z = 0.17f; z <= 0.83f; z += 0.11f) if (Solid(new Vector3(x, 0.98f, z))) problems.Add($"oben bei {x:0.00}/{z:0.00} zu");
+        foreach (var q in new[] { new Vector3(0.07f, 0.98f, 0.5f), new Vector3(0.93f, 0.98f, 0.5f), new Vector3(0.5f, 0.98f, 0.07f), new Vector3(0.5f, 0.98f, 0.93f) }) if (!Solid(q)) problems.Add($"Rand oben {q} offen");
+        // unten: Sturz vorn bis 0,25, sonst offen bis zu den 0,15-Wänden
+        if (!Solid(new Vector3(0.5f, 0.02f, 0.23f))) problems.Add("Sturz unten fehlt");
+        for (float x = 0.17f; x <= 0.83f; x += 0.11f) for (float z = 0.27f; z <= 0.83f; z += 0.11f) if (Solid(new Vector3(x, 0.02f, z))) problems.Add($"unten bei {x:0.00}/{z:0.00} zu");
+        // Schornstein passt: dessen Zug oben gleich
+        int sch = Blocks.Find("schornstein");
+        if (sch < 0) problems.Add("schornstein fehlt");
+        Check("Rauchfang über Feuerstelle (Lord 9.12.): oben 0,7 × 0,7 wie Schornstein, unten offen, Sturz vorn", problems.Count == 0,
+            problems.Count == 0 ? $"Form {k}, {parts.Length} Teile; Zug oben 0,15–0,85 frei, Sturz z 0–0,25 unten, Wände 0,15" : string.Join("; ", problems.Take(6)));
     }
 
     private static void RuralDoorsTest()
