@@ -82,4 +82,4 @@ Ergänzung Lord 9.12. 06:01 Berlin: „Das gilt auch für Lampen, Teppiche Tapet
 Haustür/Haupteingang, Einfahrt, Garage/Tor und Parkplätze liegen an der Straßenseite und sind mit der Straße verbunden. Test je Art über mehrere Seeds + Lageplan im QS_CHECK. Verstoß = P1 (Prüfliste S-Straße).
 
 ## S5. Feuer im Kamin muss möglich sein (Lord 9.12. 06:06 Berlin: „Solche Muster Kamine, sollten die Ausmaße und colliosion besitzen das man in der Öffnung später wirklich ein Feuer platzieren kann“)
-Brennraum hohl in Geometrie und Kollision, lichte Öffnung ≥ 0,50 × 0,45 × 0,35 m, ebener Boden; Feuer-Platzhalter muss ohne Überschneidung hineinpassen. Verstoß = P1 (Prüfliste S-Feuerstelle).
+Brennraum hohl in Geometrie und Kollision, Präzisierung Lord 06:06 „Feuer 1x1 Block, wie in der Vorlage“: der Brennraum ist eine ganze freie Blockzelle (1 × 1 × 1 m, im Raster), ebener Zellenboden, keine Kollision darin; ein Feuer-Block muss sich dort setzen lassen. Verstoß = P1 (Prüfliste S-Feuerstelle).
