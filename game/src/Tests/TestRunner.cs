@@ -69,6 +69,7 @@ public static partial class TestRunner
         Run(BloodMoonHordeLoad);
         Run(BloodSimpleBehaviour);
         Run(BloodCrowdSpikes);
+        Run(TerrainJobPool);
         Run(ObstaclePushOutCells);
         Run(BunkerLayouts);
         Run(DeepComplexes);
