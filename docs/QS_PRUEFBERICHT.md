@@ -51,3 +51,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 16:10 Berlin: fernseher_roehre Endfreigabe ZURÜCKGESTELLT (Verteiler fand Typenschild „CRT TV“/Seriennr./VOLUME-CHANNEL-MENU, QS_CHECK hatte „keine Schrift“); Neubild zur Bild-QS, Discord 424 bleibt, Korrektur mit nächster Freigabe. Einbau als Platzhalter ok, Abnahmebilder erst mit neuem Modell. Waschbecken + Kinderbett bei Fach-QS.
 - 9.12. 16:10 Berlin: waschbecken GESPERRT (Bild-QS Holz übersättigt/gemalt; Maßstab+Bau/Welt FREI). kinderbett GESPERRT (Maßstab Liegebreite 0,55 innen < 0,70; Bild/Bau FREI). An Verteiler.
 - 9.12. 16:14 Berlin: Lord 16:12 Vollgas bis 17 Uhr (an Fach-QS). ENDFREIGABE PR #81 LEISTUNG.md (Doku, 89e40394): PC-Messregeln, Flächen-Shader A/B ≤+0,05 ms GPU (gilt ab jetzt auch für #77), Großbau-Budget, LP-17/18.
+- 9.12. 16:14 Berlin: Lord 16:14: POI-Auswertungszahlen nur Richtwerte, Gestaltung nah am Vorbild entscheidet → Liste S-Richtwerte.

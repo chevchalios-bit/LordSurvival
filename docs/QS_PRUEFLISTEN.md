@@ -176,6 +176,7 @@ Lord: „weiterhin alles möglichst gut optimieren was nur geht, solange es kein
 ## M. Maßstab (Lord 6.12. 20:56, v18 04f, docs/MASSSTAB.md) – Pflicht
 - **M-Raster (Nachtrag S11, Lord 9.12. 14:30, P1):** Jedes Möbel/jede Station hat die Blockstellfläche des 7-Days-Vorbilds (z.B. Doppelbett 2×2 laut Vorbild, Stuhl 1×1, Tisch 1×1/1×3); Modell füllt die Zellen stimmig, Kollision/Lage rasten aufs Blockraster; Katalog nennt Stellfläche in Blöcken mit Vorbildbeleg. Abweichung = P1, auch bei schon freigegebenen Möbeln vor Einbau.
 - **S-Grundriss (Nachtrag S12, Lord 9.12. 14:28):** Räume passen zur Hausgröße (BAUANLEITUNG §8): OG-Einraum, Durchgangs-Schlafzimmer/-Bad, Wohn-/Schlafraum ohne Fenster = P1; Mindestgrößen P2; Grundriss je Geschoss Pflicht, sonst UNGEPRÜFT.
+- **S-Richtwerte (Lord 9.12. 16:14, BAUANLEITUNG §10):** Zahlen aus poi/referenz_7days/AUSWERTUNG_7DAYS_POIS.md sind Richtwerte, mehr/weniger ist kein Sperrgrund. Prüfmaßstab ist, ob die Gestaltung stark dem 7-Days-Vorbild folgt (Bild neben Vorbild); sichtbare Abweichung in der Gestaltung = P1.
 Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, Figur, Waffe oder Ego-Animation.
 - [ ] QS_CHECK nennt „Maßstab: gemessen nach docs/MASSSTAB.md“ mit B×H×T in m (Soll/Ist, Abweichung in %).
 - [ ] Vorschaubild zeigt eine Maßstabsfigur: 1,80-m-Spieler oder 1-m-Block daneben.
