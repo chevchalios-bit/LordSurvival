@@ -49,7 +49,11 @@ func _ready():
 			get_viewport().get_texture().get_image().save_png("%s/%s_%s.png" % [out, cn, t])
 			var hp: Vector3 = sk.global_transform * sk.get_bone_global_pose(sk.find_bone("hand_r")).origin
 			var obs := Camera3D.new(); obs.fov = 40.0; obs.near = 0.02; add_child(obs)
-			obs.global_position = cam.global_transform * (cam.to_local(hp) + Vector3(0.55, 0.15, -0.15)); obs.look_at(hp, Vector3.UP); obs.current = true
+			var ziel := hp
+			if OS.get_environment("P21_SEITE_L") != "":
+				var hl: Vector3 = sk.global_transform * sk.get_bone_global_pose(sk.find_bone("hand_l")).origin
+				ziel = (hp + hl) * 0.5
+			obs.global_position = cam.global_transform * (cam.to_local(ziel) + Vector3(0.55, 0.15, -0.15) * (1.8 if OS.get_environment("P21_SEITE_L") != "" else 1.0)); obs.look_at(ziel, Vector3.UP); obs.current = true
 			for i in 6: await get_tree().process_frame
 			RenderingServer.force_draw()
 			get_viewport().get_texture().get_image().save_png("%s/%s_%s_seite.png" % [out, cn, t])
