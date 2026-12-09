@@ -149,14 +149,14 @@ vec4 pot_steine(vec2 q) {
 	}
 	return b;
 }
-vec4 pot_brocken(vec2 q) {   // kantig: Abstand als gedrehte Kastennorm
-	vec2 g = floor(q), f = fract(q); vec4 b = vec4(0.0, 0.0, 9.0, 0.0);
+vec4 pot_zelle(vec2 q) {   // Voronoi: F1, F2−F1, Hash der nächsten Zelle, Richtung Zellpunkt→Pixel · Licht (xz 0,6/0,8)
+	vec2 g = floor(q), f = fract(q); float m1 = 9.0, m2 = 9.0, hh = 0.0; vec2 r1 = vec2(0.0);
 	for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-		vec2 o = vec2(float(i), float(j)), h = pot_h2(g + o + 0.5), r = f - o - (0.25 + 0.5 * h);
-		float a = h.x * 6.283; vec2 rr = mat2(vec2(cos(a), sin(a)), vec2(-sin(a), cos(a))) * r;
-		float d = max(abs(rr.x), abs(rr.y) * 1.3); if (d < b.z) b = vec4(r, d, fract(h.y * 13.1 + h.x));
+		vec2 o = vec2(float(i), float(j)), h = pot_h2(g + o + 0.5), r = f - o - (0.15 + 0.7 * h);
+		float d = dot(r, r);
+		if (d < m1) { m2 = m1; m1 = d; hh = fract(h.y * 13.1 + h.x); r1 = r; } else if (d < m2) { m2 = d; }
 	}
-	return b;
+	return vec4(sqrt(m1), sqrt(m2) - sqrt(m1), hh, dot(normalize(r1 + 1e-5), vec2(0.6, 0.8)));
 }
 
 void fragment() {
@@ -457,26 +457,35 @@ void fragment() {
 			float p_sicht = smoothstep(-0.15, 0.45, dot(-pot_rich, normalize(CAMERA_POSITION_WORLD.xz - wpos.xz + vec2(1e-4))));   // 1 = Wand gegenüber der Kamera sichtbar
 			if (asph_scan_aktiv) p_grund *= 0.55 + 0.9 * n0.b * n0.b * 1.6;   // Grund rau: Splitt des Scans mit Höhenkontrast (Bild-QS R12: glatt, Std 4,6)
 			vec3 p_bruch = (asph_scan_aktiv ? s0.rgb * 1.6 : worn * 1.6) * (0.65 + 0.7 * kt.b) * mix(0.7, 1.05, smoothstep(0.8, 0.97, pd));   // Bruchfläche: Asphalt im Querschnitt, oben frisch
-			p_grund *= 1.0 - 0.45 * p_sicht * smoothstep(0.6, 0.74, pd) * (1.0 - smoothstep(0.74, 0.8, pd));   // Kontaktschatten am Fuß der hinteren Wand
-			p_grund *= 1.0 - 0.7 * (1.0 - p_sicht) * smoothstep(0.45, 0.7, pd + 0.12 * (kt.a - 0.5));         // vorn: Schlagschatten der Lippe auf Grund und Wand
-			// R14 (Bild-QS R13 P1): lose Splittkörner 1–3 cm (Zellen 2,2 cm) und kantige Asphaltbrocken (Zellen 11 cm), gehäuft an der Vorderwand
+			// R15 (Bild-QS R14 P1): Splitt grau-braun wie der Zuschlag, zwei Größen, unregelmäßig, an Vorderwand und Rand gehäuft;
+			// Brocken = unregelmäßige Voronoi-Polygone (keine Quadrate), dunkel wie die Deckschicht, Schatten statt heller Umrisse.
+			// Lippen- und Kontaktschatten kommen NACH Splitt/Brocken (R14: Körner überdeckten den Schatten, Loch las sich als Fleck).
 			float st_vis = 1.0 - smoothstep(0.004, 0.012, a_px);
 			if (st_vis > 0.0) {
-				vec4 sk = pot_steine(p * 45.0);                     // xy Richtung zum Kornmittelpunkt, z Abstand, w Hash
-				float st_r = 0.2 + 0.2 * fract(sk.w * 7.1);
-				float stein = (1.0 - smoothstep(st_r - 0.07, st_r, sk.z)) * step(0.55, sk.w) * st_vis * smoothstep(0.92, 0.75, pd);
-				vec3 st_c = vec3(0.04 + 0.05 * fract(sk.w * 3.7)) * vec3(1.0 + 0.08 * (fract(sk.w * 5.3) - 0.5), 1.0, 1.0 - 0.08 * (fract(sk.w * 5.3) - 0.5));
-				st_c *= 0.75 + 0.45 * clamp(dot(sk.xy, vec2(0.6, 0.8)) / max(st_r, 1e-3), -0.5, 0.6);   // Kornrundung im Licht
-				p_grund *= 1.0 - 0.45 * (1.0 - smoothstep(st_r, st_r + 0.14, sk.z)) * step(0.55, sk.w) * st_vis;   // Schatten ums Korn
-				p_grund = mix(p_grund, st_c, stein);
-				vec4 bk = pot_brocken(p * 9.0);
-				float b_w = mix(0.2, 0.75, 1.0 - p_sicht) * smoothstep(0.35, 0.8, pd) * smoothstep(0.97, 0.88, pd);
-				float b_r = 0.22 + 0.16 * fract(bk.w * 4.3);
-				float brk = (1.0 - smoothstep(b_r - 0.03, b_r, bk.z)) * step(1.0 - b_w, fract(bk.w * 9.7));
-				p_grund *= 1.0 - 0.6 * (1.0 - smoothstep(b_r, b_r + 0.1, bk.z)) * step(1.0 - b_w, fract(bk.w * 9.7));   // Fuge/Schatten unter dem Brocken
-				float b_kante = smoothstep(b_r - 0.07, b_r - 0.02, bk.z);   // Bruchkante des Brockens, zur Lichtseite heller
-				p_grund = mix(p_grund, (asph_scan_aktiv ? s0.rgb : worn) * (0.5 + 0.25 * fract(bk.w * 2.9)) * (1.0 + b_kante * (0.6 * clamp(dot(bk.xy, vec2(0.6, 0.8)) / b_r, -0.6, 1.0))), brk);
+				float haeuf = 0.12 + 0.5 * (1.0 - p_sicht) * smoothstep(0.45, 0.85, pd) + 0.3 * smoothstep(0.65, 0.88, pd);   // Mitte wenig, vorn/Rand viel
+				vec3 zuschlag = (asph_scan_aktiv ? s0.rgb * 1.25 : worn * 1.1) * vec3(1.04, 1.0, 0.93);
+				for (int k = 0; k < 2; k++) {
+					float sc = k == 0 ? 30.0 : 62.0;
+					vec4 sk = pot_steine(p * sc + float(k) * 17.3);
+					float ang = atan(sk.y, sk.x);
+					float st_r = (0.16 + 0.22 * fract(sk.w * 7.1)) * (1.0 + 0.22 * sin(ang * 3.0 + sk.w * 40.0) + 0.1 * sin(ang * 5.0 + sk.w * 23.0));   // kantig-rundlich
+					float da = step(1.0 - haeuf * (k == 0 ? 0.8 : 1.0), fract(sk.w * 11.3)) * st_vis * smoothstep(0.93, 0.8, pd);
+					float stein = (1.0 - smoothstep(st_r - 0.06, st_r, sk.z)) * da;
+					p_grund *= 1.0 - 0.5 * (1.0 - smoothstep(st_r, st_r + 0.16, sk.z)) * smoothstep(0.0, 0.25, dot(sk.xy, vec2(0.6, 0.8)) / max(st_r, 1e-3) + 0.15) * da;   // Schlagschatten ums Korn (lichtabgewandt)
+					vec3 st_c = zuschlag * (0.6 + 0.5 * fract(sk.w * 3.7)) * (0.8 - 0.3 * clamp(dot(sk.xy, vec2(0.6, 0.8)) / max(st_r, 1e-3), -0.6, 0.8));
+					p_grund = mix(p_grund, st_c, stein);
+				}
+				vec4 bz = pot_zelle(p * 8.0);   // x F1, y F2−F1 (Kante), z Hash, w Richtung zum Zellpunkt·Licht
+				float b_w = mix(0.08, 0.38, 1.0 - p_sicht) * smoothstep(0.4, 0.82, pd) * smoothstep(0.97, 0.88, pd);
+				float b_on = step(1.0 - b_w, bz.z);
+				float b_in = smoothstep(0.05, 0.11, bz.y) * b_on;                           // Brocken mit Fuge zum Nachbarn
+				p_grund *= 1.0 - 0.55 * b_on * (1.0 - smoothstep(0.0, 0.08, bz.y));         // Kontaktschatten in der Fuge
+				vec3 b_c = (asph_scan_aktiv ? s0.rgb : worn) * (0.55 + 0.2 * fract(bz.z * 7.7));
+				b_c *= 1.0 - 0.45 * (1.0 - smoothstep(0.11, 0.2, bz.y)) * smoothstep(-0.1, 0.4, -bz.w);   // lichtabgewandte Bruchflanke im Eigenschatten (Dicke)
+				p_grund = mix(p_grund, b_c, b_in);
 			}
+			p_grund *= 1.0 - 0.45 * p_sicht * smoothstep(0.6, 0.74, pd) * (1.0 - smoothstep(0.74, 0.8, pd));   // Kontaktschatten am Fuß der hinteren Wand
+			p_grund *= 1.0 - 0.7 * (1.0 - p_sicht) * smoothstep(0.45, 0.7, pd + 0.12 * (kt.a - 0.5));         // vorn: Schlagschatten der Lippe auf Grund, Splitt und Brocken
 			p_grund = mix(p_grund, p_bruch, pot_wall * p_sicht);
 			worn = mix(worn, p_grund, pothole);
 		}
