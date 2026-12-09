@@ -58,3 +58,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 16:17 Berlin: Lord 16:16/16:17: Geschosshöhe variabel nach Stil, für alle Gebäudearten → S13 ergänzt. ENDFREIGABE PR #82 MASSSTAB 3.6 (a8a80919, Doku). M-48 Umbau Musterhaus/POIs offen.
 - 9.12. 16:18 Berlin: main 0e497722 = 43468a47 + #82 a8a80919 geprüft.
 - 9.12. 16:23 Berlin: #77 R8 22c75286: Code-QS Delta FREI (Rauschen +≤3 wr() nah, Tageslauf). Bild-QS GESPERRT P1 Verguss unverändert breit/verwischt trotz „behoben“; Netzrisse/Schlagloch/Bankett FREI; P2 Bankett gleichförmig. TA: beheben oder Verguss auf R7 zurück.
+- 9.12. 16:47 Berlin: #77 R9 ed518d1e: Code-QS FREI (+4 wr nah seit R7, Tageslauf). Bild-QS GESPERRT P1 Rissflanke Perlenkette/Stempeltakt; Bankett UNGEPRÜFT (Nahbild fehlt); P2 Rissinneres flach, Schulter unsichtbar.
