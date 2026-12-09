@@ -22,6 +22,7 @@ Keine Maßänderung (Stab Ø 14 mm, Überdeckung 5 cm, Raster 20 cm).
 ## P Leistung
 - Der Bau läuft im Hintergrund-Task (Structure.StartRebuild), es gibt keine Belegung je Bild.
 - FractureBudgetTest Stahlbeton, Bauzeit je Netz, vorher → nachher: S2 59 → 59 ms, S3 65 → 73 ms, S4 68 → 65 ms. Das liegt im Rauschen der Cloud, die Dreiecke sind gleich (S3 max 6984 → 7000).
+- Auf Wunsch des Leistungsprüfers S3 als Median aus 3 Läufen: vorher 64 ms (62/64/84), nachher 65 ms (60/65/70). Das sind +1,6 %, also unter 10 %. Eine Bounds-Vorprüfung ist deshalb nicht nötig.
 
 ## Master-Abgleich
 M2-27d / B41-4: Stäbe nur im Ausbruch, im Beton verankert, nie außerhalb der Form. Keine Abweichung, keine Assets, keine .uid.
