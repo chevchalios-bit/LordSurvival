@@ -230,6 +230,8 @@ public partial class PoiVorschau : Node3D
         }
         GD.Print($"PoiVorschau Treppen (Nachtrag R): letzte Steigung max {sEnd:0.00} m, Spalt unter Unterbau max {sGap:0.00} m");
         var root = st.Instantiate();
+        // Geländevorschau: die Verdeckungs-Hülle der Struktur (Spiel-Culling) liegt in Weltkoordinaten und verdeckt hier Haus und Gelände; für Bilder aus
+        if (muster) foreach (var oc in root.FindChildren("*", "OccluderInstance3D", true, false)) oc.QueueFree();
         if (hang) root.AddChild(Gelaende(w, pick.b.Plot.Grow(16f)));
         // Musterhaus auf dem echten Spielgelände mit Straßenmaske (Prüfliste V): SpielVorschau mit --boden keins aufrufen
         if (muster && !hang) root.AddChild(SpielGelaende(w, pick.b.Footprint.Grow(45f), new Rect2(pick.b.Footprint.Position - new Vector2(0.3f, 0.3f), new Vector2(Musterhaus.W + 0.6f, Musterhaus.D + 3f))));
