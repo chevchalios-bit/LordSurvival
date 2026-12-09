@@ -333,7 +333,7 @@ internal static class Musterhaus
         // Hof: 3 m seitlich, 6 m vor der Veranda (Vorgarten), 8 m hinten (Garten); Einfahrt links (x −3 … 0)
         int fx0 = -4, fx1 = W + 3, fz0 = -9, fz1 = D + 2 + 6;
         int gate = 6;   // Gartentor vor der Haustür
-        int latten = Blocks.Find("lz_8_6_1_m"), post = Blocks.Find("lzp_1");
+        int latten = Blocks.Find("lz_8_6_1_m"), corner = Blocks.Find("lze_8");   // Lord 9.12.: Zaun an allen Ecken verbunden (Eckstück statt Feld)
         var plotRect = new Rect2(V(fx0, fz0), new Vector2(fx1 - fx0, fz1 - fz0));
         for (int side = 0; side < 4; side++)
         {
@@ -347,10 +347,20 @@ internal static class Musterhaus
                 if (side == 1 && lz >= 2 && lz <= 3) continue;                              // Lücke: Feld fehlt (Verfall)
                 float h = u.Ground(c.x + 0.5f, c.z + 0.5f);
                 int y = (int)MathF.Ceiling(h - 0.25f);
-                bool corner = k == 0 || k == f.Wu;
-                Put(p, c.x, y, c.z, corner && post >= 0 ? (BShape)post : (BShape)latten, BMat.Holz, f.WallRot(true), Part.Gelaender);
+                if (k == 0 || k == f.Wu) continue;   // Ecken unten eigens
+                Put(p, c.x, y, c.z, (BShape)latten, BMat.Holz, f.WallRot(true), Part.Gelaender);
                 p.Ground.Add((c.x, y, c.z));
             }
+        }
+        // Zaunecken: Eckstück lze_8 (zwei Latten-Schenkel), Drehung je Ecke so, dass beide Schenkel an die Felder anschließen
+        int ecke = int.TryParse(System.Environment.GetEnvironmentVariable("LS_ZAUN_ECKE"), out int ze) ? ze : 0;
+        foreach (var (cx, cz, r) in new[] { (fx0, fz0, 0), (fx1, fz0, 1), (fx1, fz1, 2), (fx0, fz1, 3) })
+        {
+            int gx = p.X0 + cx, gz = p.Z0 + cz;
+            float h = u.Ground(gx + 0.5f, gz + 0.5f);
+            int y = (int)MathF.Ceiling(h - 0.25f);
+            Put(p, gx, y, gz, (BShape)corner, BMat.Holz, (r + ecke) & 3, Part.Gelaender);
+            p.Ground.Add((gx, y, gz));
         }
         // Torpfosten und schief hängendes Tor (Requisit)
         Prop(gate + 0.06f, fz1 + 0.5f + 0.5f, new Vector3(0.06f, 1.0f, 0.9f), "Gartentor", Mat.Wood);   // Tor steht offen nach außen, Angel am linken Pfosten
