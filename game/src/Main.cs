@@ -376,6 +376,36 @@ public partial class Main : Node3D
             _player.Cam.Fov = fov0;
             GD.Print("BILD: " + name);
         }
+        // Maßstab M-46a (Ober-QS 9.12.): Lagerfeuer 1 × 1 mit Figur 1,80 m und Blockraster, Tag und Nacht; --alt = alte Maße (vorher)
+        if (OS.GetCmdlineUserArgs().Contains("--nur-lagerfeuer"))
+        {
+            bool alt = OS.GetCmdlineUserArgs().Contains("--alt");
+            if (alt) (FireRingR, FireStoneR, FireLogLen) = (0.55f, 0.13f, 0.7f);
+            string tag = alt ? "vorher" : "nachher";
+            var c = SmokeFreeSpot();
+            int cx = (int)MathF.Floor(c.X), cz = (int)MathF.Floor(c.Z);
+            float gy = _w.Height(cx + 0.5f, cz + 0.5f);
+            _stations.Add(new StationState { Kind = StationKind.Lagerfeuer, X = cx + 0.5f, Y = gy, Z = cz + 0.5f });
+            int fi = _stations.Count - 1;
+            BuildStation(fi);
+            var lineMat = new StandardMaterial3D { AlbedoColor = new Color(0.1f, 0.6f, 1f), ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded };
+            for (int k = -2; k <= 3; k++)   // Blockraster 5 × 5 Felder um die Feuerzelle
+            {
+                _worldRoot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(5f, 0.01f, 0.015f), Material = lineMat }, Position = new Vector3(cx + 0.5f, gy + 0.02f, cz + k) });
+                _worldRoot.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.015f, 0.01f, 5f), Material = lineMat }, Position = new Vector3(cx + k, gy + 0.02f, cz + 0.5f) });
+            }
+            var figMat = new StandardMaterial3D { AlbedoColor = new Color(1f, 0.45f, 0.05f) };
+            _worldRoot.AddChild(new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.22f, Height = 1.8f, Material = figMat }, Position = new Vector3(cx + 1.5f, _w.Height(cx + 1.5f, cz + 0.5f) + 0.9f, cz + 0.5f) });
+            var glow = _stationIt[fi].Pivot.GetNodeOrNull<OmniLight3D>("Glut");
+            var eye = new Vector2(cx + 0.5f, cz + 3.6f); var look = new Vector2(cx + 0.9f, cz + 0.5f);
+            var bed = _stationIt[fi].Pivot.GetNodeOrNull<Node3D>("GlutBett");
+            pin = () => { bool night = _clock.GameMinutes > 20 * 60; if (glow != null) glow.LightEnergy = night ? 2.5f : 0f; if (bed != null) bed.Visible = night; };
+            await Shot($"lagerfeuer_{tag}_tag", eye, 1.9f, look, -0.42f, hour: 11, fov: 50);
+            await Shot($"lagerfeuer_{tag}_nacht", eye, 1.9f, look, -0.42f, hour: 22.5, fov: 50);
+            pin = null;
+            GD.Print($"LAGERFEUER {tag}: Durchmesser {2 * (FireRingR + FireStoneR):0.00} m, Zelle ({cx}, {cz})");
+            GetTree().Quit(); return;
+        }
         // Großlandschaft (Weltplan W1): Seeufer, Flusstal, Gebirge, Luftbild; Seed über --welt=SEED
         if (OS.GetCmdlineUserArgs().Contains("--nur-landschaft") && _w.Land != null)
         {
@@ -1875,6 +1905,7 @@ public partial class Main : Node3D
         _grass.Init(_w);
         if (_quality != 0) _grass.SetRadius(_quality == 1 ? 34f : 24f);
         _env.GrassMat = _grass.Mat;
+        _grass.Cleared = FireCellAt;   // kein Gras im Lagerfeuer
         if (_w.Ponds.Count > 0) _worldRoot.AddChild(WaterMesh.Build(_w));   // Gewässer (ls-gen-2.0)
         if (_w.Land != null) _worldRoot.AddChild(LandWaterMesh.Build(_w));   // Seen und Flüsse (ls-gen-2.5)
         // Schneegrenze: alte Welten 150 m, Großlandschaft (ls-gen-2.5) erst im Hochgebirge; mit Weltplan W2 übernimmt das Biom
@@ -3813,6 +3844,22 @@ public partial class Main : Node3D
     }
 
     private static StandardMaterial3D _stoneMat, _ashMat, _metalMat;
+    // Lagerfeuer = 1 × 1 Block wie im Vorbild (Lord 9.12. 06:07, Maßstab M-46a): Steinkranz Ø ≤ 0,95 m (vorher 1,36 m)
+    public const float FireRingR0 = 0.34f, FireStoneR0 = 0.10f, FireLogLen0 = 0.62f, FireLogTilt = 0.9f;
+    // nur der Bildmodus --nur-lagerfeuer --alt setzt die alten Maße für das Vorher-Bild (1,36 m)
+    private static float FireRingR = FireRingR0, FireStoneR = FireStoneR0, FireLogLen = FireLogLen0;
+    /// <summary>Liegt (x, z) in der Zelle eines Lagerfeuers? (Gras ausnehmen, Bild-QS 9.12. P1)</summary>
+    private bool FireCellAt(float x, float z) => FireCellIn(_stations, x, z);
+    public static bool FireCellIn(List<StationState> stations, float x, float z)
+    {
+        foreach (var st in stations)
+            if (st.Kind == StationKind.Lagerfeuer && !st.Removed && MathF.Abs(x - st.X) < 0.6f && MathF.Abs(z - st.Z) < 0.6f) return true;
+        return false;
+    }
+    /// <summary>Größter Durchmesser des Lagerfeuers (Steinkranz oder schräge Scheite) in m.</summary>
+    public static float FireDiameter() => MathF.Max(2 * (FireRingR0 + FireStoneR0), 2 * (MathF.Sin(FireLogTilt) * FireLogLen0 / 2 + 0.06f));
+
+    private StandardMaterial3D _emberMat;
     private void BuildStation(int idx)
     {
         var st = _stations[idx];
@@ -3823,16 +3870,37 @@ public partial class Main : Node3D
         Interactable it;
         if (st.Kind == StationKind.Lagerfeuer)
         {
+            for (int q = 0; q < 4; q++) _grass?.Invalidate(st.X + ((q & 1) == 0 ? -0.6f : 0.6f), st.Z + ((q & 2) == 0 ? -0.6f : 0.6f));   // Felder ohne Gras in der Feuerzelle neu aufbauen
             it = _iw.Create(_worldRoot, IKind.Station, pos, st.Yaw, new Vector3(0, 0.12f, 0), new Vector3(0.9f, 0.24f, 0.9f), _ashMat, "Lagerfeuer");
+            // Kollision bleibt der Kasten in der Zelle; sichtbar nur ein flaches Aschebett innerhalb des Steinkranzes (M-46a)
+            if (it.Body.GetChildCount() > 1 && it.Body.GetChild(1) is MeshInstance3D ash)
+            {
+                ash.Mesh = new CylinderMesh { TopRadius = FireRingR - 0.02f, BottomRadius = FireRingR, Height = 0.05f, RadialSegments = 12, Material = _ashMat };
+                ash.Position = new Vector3(0, -0.095f, 0);
+            }
             for (int k = 0; k < 9; k++)
             {
                 float a = k * MathF.Tau / 9f;
-                it.Pivot.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.13f, Height = 0.2f, RadialSegments = 6, Rings = 3, Material = _stoneMat }, Position = new Vector3(MathF.Cos(a) * 0.55f, 0.08f, MathF.Sin(a) * 0.55f) });
+                it.Pivot.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = FireStoneR, Height = FireStoneR * 1.5f, RadialSegments = 6, Rings = 3, Material = _stoneMat }, Position = new Vector3(MathF.Cos(a) * FireRingR, 0.07f, MathF.Sin(a) * FireRingR) });
             }
             for (int k = 0; k < 3; k++)
-                it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.05f, BottomRadius = 0.06f, Height = 0.7f, Material = Art.Wood }, Position = new Vector3(0, 0.25f, 0), Rotation = new Vector3(0.9f, k * 2.1f, 0) });
+                it.Pivot.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = 0.05f, BottomRadius = 0.06f, Height = FireLogLen, Material = Art.Wood }, Position = new Vector3(0, 0.22f, 0), Rotation = new Vector3(FireLogTilt, k * 2.1f, 0) });
             var light = new OmniLight3D { Name = "Glut", Position = new Vector3(0, 0.5f, 0), LightColor = new Color(1f, 0.55f, 0.25f), LightEnergy = 0f, OmniRange = 7f, ShadowEnabled = false };
             it.Pivot.AddChild(light);
+            // Glutbett im Kreuz und an den Scheitenden (Bild-QS 9.12. P1: Stirnseiten nachts reinschwarz); leuchtet nur, wenn das Feuer brennt
+            _emberMat ??= new StandardMaterial3D { AlbedoColor = new Color(0.25f, 0.08f, 0.03f), EmissionEnabled = true, Emission = new Color(1f, 0.35f, 0.08f), EmissionEnergyMultiplier = 2.2f, Roughness = 1f };
+            var ember = new Node3D { Name = "GlutBett", Visible = false };
+            ember.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.14f, Height = 0.12f, RadialSegments = 8, Rings = 3, Material = _emberMat }, Position = new Vector3(0, 0.05f, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+            for (int k = 0; k < 3; k++)
+            {
+                // unteres Scheitende: Mitte 0,22 m hoch, um FireLogTilt gekippt, halbe Länge nach unten
+                var rot = new Basis(Vector3.Up, k * 2.1f) * new Basis(Vector3.Right, FireLogTilt);
+                var end = new Vector3(0, 0.22f, 0) + rot * new Vector3(0, -FireLogLen / 2, 0);
+                ember.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.055f, Height = 0.09f, RadialSegments = 6, Rings = 3, Material = _emberMat }, Position = end, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+                var top = new Vector3(0, 0.22f, 0) + rot * new Vector3(0, FireLogLen / 2, 0);
+                ember.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.05f, Height = 0.08f, RadialSegments = 6, Rings = 3, Material = _emberMat }, Position = top, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+            }
+            it.Pivot.AddChild(ember);
         }
         else if (st.Kind == StationKind.Schmiede)
         {
@@ -3888,6 +3956,7 @@ public partial class Main : Node3D
         if (!_stationIt.TryGetValue(idx, out var it) || _stations[idx].Kind is not (StationKind.Lagerfeuer or StationKind.Schmiede)) return;
         var l = it.Pivot.GetNodeOrNull<OmniLight3D>("Glut");
         if (l != null) l.LightEnergy = _stations[idx].Queue.Count > 0 ? 1.6f : 0f;
+        if (it.Pivot.GetNodeOrNull<Node3D>("GlutBett") is { } eb) eb.Visible = _stations[idx].Queue.Count > 0;
     }
 
     // ------------------------------------------------------------------ Schatzkarten und Herausforderungen (Kapitel 09)
