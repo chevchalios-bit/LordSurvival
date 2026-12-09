@@ -51,3 +51,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 01:13 Berlin: **ENDFREIGABE Ober-QS schreibtisch_1** (Bild/Maßstab/Bau-Welt frei; P2 poliert). Discord 374–377 gebündelt.
 - 9.12. 01:13 Berlin: Discord Möbel 374–377 gesendet. Nächste Nr. 378.
 - 9.12. 01:23 Berlin: Bau/Welt R60f: schreibtisch_2 Kollision frei; kamin_1 Neubau 989 Dreiecke FREI → Sperre aufgehoben, sobald Bild-QS Neubau-Bilder sieht. schreibtisch_2 wartet Bild-QS.
+- 9.12. 01:24 Berlin: Bild-QS: schreibtisch_2 + kamin_1 GESPERRT (Loch-Optik: Zarge/Beine schwarz Median 1–4; Brennraum 10/2/1). kamin_1 bleibt gesperrt.
