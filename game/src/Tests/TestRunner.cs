@@ -127,6 +127,7 @@ public static partial class TestRunner
         Run(SurvivalSaveTest);
         Run(StationFootprintTest);
         Run(CraftMaxCountTest);
+        Run(SetActiveCacheTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -1384,6 +1385,27 @@ public static partial class TestRunner
         bool modelFits = 1.8f <= w && 0.8f <= d;   // Code-Werkbank 1,8 × 0,8 m (Main.BuildStation) passt in die Felder
         Check("Werkbank belegt 2 × 1 Felder (B41-7)", fit && n == 2 && other && !second && !blocked && rx == 1 && rz == 2 && MathF.Abs(ry - MathF.PI / 2) < 1e-4f && modelFits,
             $"Felder {n}, Mitte ({cx:0.0}, {cz:0.0}) Drehung {yaw:0.00}, Feuer daneben abgewiesen {!second}, Block im Weg abgewiesen {!blocked}, gedreht {rx} × {rz}");
+    }
+
+    private static void SetActiveCacheTest()
+    {
+        // Leistungsprüfer 8.12.: SetActive setzt Stile nur bei Zustandswechsel; ResetActive erzwingt neues Setzen (Code-QS P3)
+        var b = new Button();
+        UI.Kit.UiStyle.SetActive(b, true);
+        var on1 = b.GetThemeStylebox("normal");
+        UI.Kit.UiStyle.SetActive(b, true);
+        bool kept = b.GetThemeStylebox("normal") == on1;            // gleicher Zustand: nichts neu
+        UI.Kit.UiStyle.SetActive(b, false);
+        bool switched = b.GetThemeStylebox("normal") != on1;        // Wechsel: neue Stile
+        var fremd = new StyleBoxFlat();
+        b.AddThemeStyleboxOverride("normal", fremd);                 // fremder Stil am Knopf
+        UI.Kit.UiStyle.SetActive(b, false);
+        bool stale = b.GetThemeStylebox("normal") == fremd;          // ohne Reset bleibt er (erwartet)
+        UI.Kit.UiStyle.ResetActive(b);
+        UI.Kit.UiStyle.SetActive(b, false);
+        bool reset = b.GetThemeStylebox("normal") != fremd;
+        b.Free();
+        Check("Oberfläche: Knopfzustand gemerkt, ResetActive setzt neu", kept && switched && stale && reset, $"gleich behalten {kept}, Wechsel {switched}, fremd ohne Reset {stale}, nach Reset neu {reset}");
     }
 
     private static void CraftMaxCountTest()

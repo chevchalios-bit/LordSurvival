@@ -195,6 +195,12 @@ public static class UiStyle
         mine.AddOrUpdate(b, null);
         SetActiveCore(b, active);
     }
+    /// <summary>
+    /// Gemerkten Knopfzustand vergessen (Code-QS P3 8.12.): nötig, wenn Code an einem Tab-Knopf eigene StyleBoxen setzt;
+    /// der nächste SetActive-Aufruf setzt die Stile dann wieder vollständig.
+    /// </summary>
+    public static void ResetActive(Button b) { _activeOn.Remove(b); _activeOff.Remove(b); }
+
     private static void SetActiveCore(Button b, bool active)
     {
         StyleBoxFlat Tab(Color bg, Color line, int lw)
