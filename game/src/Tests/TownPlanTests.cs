@@ -173,7 +173,14 @@ public static partial class TestRunner
                 }
                 float mean = radii.Average(), sd = MathF.Sqrt(radii.Average(v => (v - mean) * (v - mean)));
                 ringCv += sd / mean; ringN++;
-                foreach (var b in s.Buildings) if (!w.TreeCleared(b.Center.X, b.Center.Y)) treeInHouse++;
+                foreach (var b in s.Buildings)
+                {
+                    // Mitte und Ecken von Grundfläche und Grundstück (Tankstelle: Vordach) müssen baumfrei sein
+                    var rs = b.Lot.Size.X > 0 ? new[] { b.Plot, b.Lot } : new[] { b.Plot };
+                    bool bad = !w.TreeCleared(b.Center.X, b.Center.Y);
+                    foreach (var r in rs) foreach (var c in new[] { r.Position, r.End, new Vector2(r.Position.X, r.End.Y), new Vector2(r.End.X, r.Position.Y) }) bad |= !w.TreeCleared(c.X, c.Y);
+                    if (bad) treeInHouse++;
+                }
             }
             if (planDir != null && Array.IndexOf(TownSeeds, seed) < 6)
             {
@@ -250,7 +257,7 @@ public static partial class TestRunner
     /// <summary>Ortsplan von oben (0,5 m je Pixel): Gelände, Straßen, Plätze, Grundstücke, Zäune, Gebäude nach Art, Garagen.</summary>
     public static void TownPlanImage(WorldGen w, Settlement s, string path)
     {
-        float ext = MathF.Max(s.Radius + 40f, 110f), mpp = 0.5f;
+        float ext = MathF.Max(s.Radius + 40f, 110f), mpp = MathF.Min(0.5f, ext * 2f / 1600f);   // ≥ 1600 px (Bild-QS 9.12.)
         int px = (int)(ext * 2 / mpp);
         var img = Image.CreateEmpty(px, px, false, Image.Format.Rgb8);
         var o = s.Pos - new Vector2(ext, ext);

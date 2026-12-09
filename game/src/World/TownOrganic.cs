@@ -119,7 +119,12 @@ public sealed partial class WorldGen
         {
             var s = Settlements[i];
             var v = p - s.Pos; float d = v.Length();
-            if (d > s.Radius + 40f) continue;
+            if (d > s.Radius + 40f)
+            {
+                // Bauten weit draußen (Tankstelle an der Umgehung, Hof am Rand): Grundstück trotzdem frei (Bild-QS S-Straße)
+                if (d < s.Radius + 300f && s.Buildings.Any(b => b.Plot.Grow(3f).HasPoint(p) || b.Lot.Size.X > 0 && b.Lot.Grow(1f).HasPoint(p))) return true;
+                continue;
+            }
             float th = MathF.Atan2(v.Y, v.X);
             // gezackter Saum: Zufallswert je 6°-Sektor, linear zwischen den Sektoren (± 14 m)
             float sec = (th + MathF.PI) / MathF.Tau * 60f; int a = (int)sec; float fr = sec - a;
@@ -133,7 +138,7 @@ public sealed partial class WorldGen
             float keep = Math.Clamp((d - edge + 12f) / 26f, 0f, 1f);
             if (keep < 1f && Hash01(BitConverter.SingleToInt32Bits(x), BitConverter.SingleToInt32Bits(z)) > keep) return true;
             // nie in Gebäuden, Grundstücken oder auf dem Ortsboden (auch Höfe außerhalb des Umrisses)
-            if (s.Buildings.Any(b => b.Plot.Grow(3f).HasPoint(p))) return true;
+            if (s.Buildings.Any(b => b.Plot.Grow(3f).HasPoint(p) || b.Lot.Size.X > 0 && b.Lot.Grow(1f).HasPoint(p))) return true;
             if (Parcels.Any(q => q.Town == s && q.Rect.HasPoint(p))) return true;
         }
         return false;
@@ -640,7 +645,7 @@ public sealed partial class WorldGen
     private List<(Vector2 a, Vector2 e, float hw)> _faceSegs;
     private float RayToRoad(Vector2 from, Vector2 dir, float max)
     {
-            var segs = _faceSegs ??= Roads.SelectMany(rd => Enumerable.Range(0, Math.Max(0, rd.Points.Count - 1)).Select(k => (a: rd.Points[k], e: rd.Points[k + 1], hw: rd.Width / 2 + 0.5f))).ToList();
+            var segs = _faceSegs ??= Roads.Where(rd => !rd.Overgrown).SelectMany(rd => Enumerable.Range(0, Math.Max(0, rd.Points.Count - 1)).Select(k => (a: rd.Points[k], e: rd.Points[k + 1], hw: rd.Width / 2 + 0.5f))).ToList();
             var near = segs.Where(x => MathF.Min(x.a.DistanceTo(from), x.e.DistanceTo(from)) < max + x.a.DistanceTo(x.e)).ToList();
             for (float t = 0.5f; t < max; t += 0.5f)
             {
@@ -685,9 +690,33 @@ public sealed partial class WorldGen
                 if (best < 0)
                 {
                     // keine Straße in Sicht (Weiler, Einzellage): Tür zur nächsten Straße drehen und eine Zufahrt anlegen;
-                    // Welt 9.12.: über 150 m (Hütte, Waldhaus) schmaler Waldweg statt Feldweg
+                    // Welt 9.12.: über 150 m (Hütte, Waldhaus) schmaler Waldweg (2,5 m) statt Feldweg; Feldweg-Erdmaske, damit er sichtbar ist (Pfad-Maske 0,47 zu schwach)
                     RayToRoad(fp.GetCenter(), Vector2.Right, 0f); var segs = _faceSegs; var c = fp.GetCenter(); Vector2 np = c; float nd = float.MaxValue;
                     foreach (var (a, e, _) in segs) { var ab = e - a; float u = Math.Clamp((c - a).Dot(ab) / MathF.Max(ab.LengthSquared(), 1e-4f), 0, 1); var q = a + ab * u; float d = q.DistanceTo(c); if (d < nd) { nd = d; np = q; } }
+                    // Welt 9.12.: liegt ein überwucherter Pfad näher, wird er vor dem Haus auf ~50 m wieder sichtbar (Waldweg, Erdmaske)
+                    {
+                        Road og = null; int oi = -1; float od = float.MaxValue;
+                        foreach (var rd in Roads.Where(x => x.Overgrown))
+                            for (int k = 0; k < rd.Points.Count; k++) { float d = rd.Points[k].DistanceTo(c); if (d < od) { od = d; og = rd; oi = k; } }
+                        if (og != null && od < MathF.Min(nd, 60f))
+                        {
+                            var vis = new Road { Class = RoadClass.Feldweg, Width = 2.5f, Name = "Waldweg " + s.Name };
+                            int k0 = oi, k1 = oi;
+                            while (k0 > 0 && og.Points[k0 - 1].DistanceTo(c) < 55f) k0--;
+                            while (k1 + 1 < og.Points.Count && og.Points[k1 + 1].DistanceTo(c) < 55f) k1++;
+                            for (int k = k0; k <= k1; k++) { vis.Points.Add(og.Points[k]); vis.Heights.Add(og.Heights.Count > k ? og.Heights[k] : Height(og.Points[k].X, og.Points[k].Y)); }
+                            if (vis.Points.Count >= 2)
+                            {
+                                Roads.Add(vis); StampRoad(vis, false); _faceSegs = null;
+                                RayToRoad(c, Vector2.Right, 0f); segs = _faceSegs; nd = float.MaxValue;
+                                foreach (var (a, e, _) in segs) { var ab = e - a; float u = Math.Clamp((c - a).Dot(ab) / MathF.Max(ab.LengthSquared(), 1e-4f), 0, 1); var q = a + ab * u; float d = q.DistanceTo(c); if (d < nd) { nd = d; np = q; } }
+                                if (Sees(b.DoorSide)) continue;
+                                best = -1; bd = float.MaxValue;
+                                for (int sd = 0; sd < 4; sd++) { if (!Sees(sd)) continue; float d = RayToRoad(SideMid(sd), SideOut(sd), 50f); if (d < bd) { bd = d; best = sd; } }
+                                if (best >= 0) { b.DoorSide = best; b.LotAccess = best; if (b.GarageSide == best || b.GarageSide == (best + 2) % 4) b.GarageSide = -1; continue; }
+                            }
+                        }
+                    }
                     if (nd > 800f) continue;
                     var to = (np - c).Normalized();
                     bool Blocked(List<Vector2> pts)
@@ -707,7 +736,7 @@ public sealed partial class WorldGen
                     }
                     if (route == null) continue;
                     bool wood = nd > 150f;
-                    var drive = new Road { Class = wood ? RoadClass.Pfad : RoadClass.Feldweg, Width = wood ? 2.2f : 3.4f, Name = (wood ? "Waldweg " : "Hofzufahrt ") + s.Name };
+                    var drive = new Road { Class = RoadClass.Feldweg, Width = wood ? 2.5f : 3.4f, Name = (wood ? "Waldweg " : "Hofzufahrt ") + s.Name };
                     // alle 2 m ein Punkt, Steigung vom Straßenanschluss aus auf das Maß der Wegklasse begrenzt
                     for (int k = 0; k + 1 < route.Count; k++)
                     {
