@@ -41,6 +41,32 @@ internal static class MusterhausAussen
         void Bew(string art, float x, float z, float a, float h, float nx = 0f, float nz = 1f)
             => p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), FormattableString.Invariant($"{art}:{a:0.00}:{h:0.00}")));
 
+        // Spur aus kurzen, leicht verdrehten Erdstücken (≤ 1,3 m, Breite 0,45–0,65 m): Decal-Textur wird nicht gestreckt
+        var rsp = new Rng(Rng.Mix(0x5B0E, (ulong)(X0 * 31 ^ Z0 * 17)));
+        void Stuecke(Vector2 a, Vector2 e)
+        {
+            var d = e - a; float len = d.Length(); if (len < 0.1f) return; var dir = d / len; var q = new Vector2(-dir.Y, dir.X);
+            for (float t = 0.5f; t < len; t += 0.9f)
+            {
+                var c = a + dir * t + q * rsp.Range(-0.06f, 0.06f); float ang = rsp.Range(-0.12f, 0.12f);
+                var dd = new Vector2(dir.X * MathF.Cos(ang) - dir.Y * MathF.Sin(ang), dir.X * MathF.Sin(ang) + dir.Y * MathF.Cos(ang));
+                Bew("erde", c.X, c.Y, rsp.Range(1.0f, 1.3f), rsp.Range(0.45f, 0.65f), dd.Y, -dd.X);
+            }
+        }
+
+        // Fläche von a nach e in Kacheln ≤ 1,2 × Breite (lange Decals strecken die Erdtextur zu weißen Strichen, Bild-QS A1/A2)
+        void Flaeche(Vector2 a, Vector2 e, float breite)
+        {
+            var d = e - a; float len = d.Length(); if (len < 0.05f) return; var dir = d / len;
+            int n = Math.Max(1, (int)MathF.Ceiling(len / (breite * 1.2f))); float step = len / n;
+            for (int i = 0; i < n; i++)
+            {
+                var c = a + dir * (step * (i + 0.5f)); float ang = rsp.Range(-0.08f, 0.08f);
+                var dd = new Vector2(dir.X * MathF.Cos(ang) - dir.Y * MathF.Sin(ang), dir.X * MathF.Sin(ang) + dir.Y * MathF.Cos(ang));
+                Bew("erde", c.X, c.Y, step + 0.35f, breite * rsp.Range(0.95f, 1.05f), dd.Y, -dd.X);
+            }
+        }
+
         // ---- Variante des Hauses
         ulong vs = Rng.Mix((ulong)b.HouseId * 0x9E37 + 0xA055E, (ulong)(X0 * 92821 ^ Z0 * 68917));
         if (int.TryParse(System.Environment.GetEnvironmentVariable("LS_MUSTER_AUSSEN"), out int fest)) vs = Rng.Mix(0xA055E, (ulong)fest);
@@ -91,9 +117,15 @@ internal static class MusterhausAussen
                 float lo = u.Low(strip);
                 if (y - lo > 0.02f)
                 {
+                    // Bild-QS A1 P1: schmal (8 cm, endet innerhalb der 12–16-cm-Pfosten), verwittert/erdverschmutzt getönt statt weiß
                     var sc = strip.GetCenter(); bool alongX = o.x == 0; float hgt = y - lo + 0.05f;
-                    var sz = alongX ? new Vector3(1.0f, hgt, 0.12f) : new Vector3(0.12f, hgt, 1.0f);
-                    p.Props.Add((new Vector3(sc.X, lo - 0.05f + hgt / 2, sc.Y), sz, "Zaunsockel", Mat.Concrete));
+                    var sz = alongX ? new Vector3(1.0f, hgt, 0.08f) : new Vector3(0.08f, hgt, 1.0f);
+                    var cc = new Vector3(sc.X, lo - 0.05f + hgt / 2, sc.Y);
+                    p.Props.Add((cc, sz, "Zaunsockel", Mat.Concrete));
+                    var tz = sz + new Vector3(alongX ? -0.004f : 0.006f, 0.004f, alongX ? 0.006f : -0.004f);
+                    p.Deko.Add((cc, new Vector2(0, 1), FormattableString.Invariant($"farbe:0.44:0.41:0.36:0.95:{tz.X:0.000}:{tz.Y:0.000}:{tz.Z:0.000}:beton")));
+                    // angeschüttete Erde und Unkraut am Fuß beidseits (wirkt eingewachsen)
+                    if (rv.Chance(0.55)) Bew("unkraut", sc.X - X0 + (alongX ? rv.Range(-0.3f, 0.3f) : o.x * 0.25f), sc.Y - Z0 + (alongX ? o.z * 0.25f : rv.Range(-0.3f, 0.3f)), rv.Range(0.4f, 0.7f), rv.Range(0.35f, 0.6f));
                 }
                 if (prevY != int.MinValue && prevY != y)
                 {
@@ -105,6 +137,14 @@ internal static class MusterhausAussen
             }
         }
         // Pfosten an jedem offenen Ende (Tor, Einfahrt)
+        // Eckpfosten (Bild-QS A2: Sockel-/Lattenenden an den Ecken sauber fassen), 12 cm, Gelände bis Lattenoberkante + 5 cm
+        foreach (var (ex, ez, ox, oz) in new[] { (fx0, fz0, -1, -1), (fx1, fz0, 1, -1), (fx0, fz1, -1, 1), (fx1, fz1, 1, 1) })
+        {
+            int yy = zaunY[(p.X0 + ex, p.Z0 + ez)];
+            var b0 = new Vector2(p.X0 + ex + 0.5f + ox * 0.45f, p.Z0 + ez + 0.5f + oz * 0.45f);
+            float fb = u.Low(new Rect2(b0 - new Vector2(0.06f, 0.06f), new Vector2(0.12f, 0.12f))), top = yy + 1.05f;
+            p.Props.Add((new Vector3(b0.X, (fb - 0.05f + top) / 2, b0.Y), new Vector3(0.12f, top - fb + 0.05f, 0.12f), "Zaunpfosten", Mat.Wood));
+        }
         // Bau/Welt P2 R1h/R1i: Einfahrtslücke mit kräftigen Torpfosten (16 cm, 1,35 m) schließen, Gartentor 12 cm
         foreach (int ex in new[] { gate, gate + 1, d0, d1 + 1 })
         {
@@ -126,8 +166,8 @@ internal static class MusterhausAussen
         Prop(bk, fz1 + 1.1f, new Vector3(0.22f, 0.25f, 0.45f), "Briefkasten", Mat.Steel, 1.05f);
 
         // ---- Gartenweg (Erdweg als Geländetextur, Prüfliste V) und Einfahrt
-        Bew("erde", gate + 0.5f, (fz1 + D + 3.2f) / 2, fz1 - D - 3.0f, 1.0f, 1f, 0f);
-        Bew("erde", dc, (fz1 + 1.4f) / 2, fz1 - 0.6f, 2.8f, 1f, 0f);
+        Flaeche(new Vector2(gate + 0.5f, D + 3.2f), new Vector2(gate + 0.5f, fz1 + 0.2f), 1.0f);
+        Flaeche(new Vector2(dc, 1.0f), new Vector2(dc, fz1 + 0.4f), 2.8f);
         {
             Vector2 L(Vector2 v) => new(v.X - X0, v.Y - Z0);
             (Vector2 to, float len) Ziel(Vector2 from)
@@ -153,12 +193,11 @@ internal static class MusterhausAussen
                 Musterhaus.ZufahrtLaenge = 1.5f + (ze - g0).Length();
                 frei.Add((new Vector2(dc, fz1 + 0.5f), g0, 1.9f)); frei.Add((g0, ze, 1.9f));
                 Bew("erde", dc, fz1 + 1.25f, 0.9f, 2.9f, 1f, 0f);
-                { var mm = (g0 + ze) / 2; Bew("erde", mm.X, mm.Y, (ze - g0).Length() + 1.2f, 2.9f, dir.Y, -dir.X); }
-                foreach (float o in new[] { -0.7f, 0.7f })
+                Flaeche(g0 - dir * 0.6f, ze + dir * 0.6f, 2.9f);
+                foreach (float o in new[] { -0.7f, 0.7f })   // Fahrspuren aus kurzen Stücken (Bild-QS A1: gestreckte Decals wirkten aufgemalt)
                 {
                     var a = new Vector2(dc + o, fz1 + 1); var m = g0 + quer * o; var e = ze + quer * o;
-                    Bew("erde", a.X, (a.Y + m.Y) / 2, m.Y - a.Y, 0.55f, 1f, 0f);
-                    var mid = (m + e) / 2; Bew("erde", mid.X, mid.Y, (e - m).Length() + 0.4f, 0.55f, dir.Y, -dir.X);
+                    Stuecke(a, m); Stuecke(m, e);
                 }
             }
             var w0 = new Vector2(gate + 0.5f, fz1 + 1.5f);
@@ -170,15 +209,15 @@ internal static class MusterhausAussen
                 frei.Add((new Vector2(gate + 0.5f, fz1 + 0.5f), w0, 0.85f)); frei.Add((w0, we, 0.85f));
                 var mid = (w0 + we) / 2;
                 Bew("erde", gate + 0.5f, fz1 + 1.25f, 0.6f, 1.0f, 1f, 0f);
-                Bew("erde", mid.X, mid.Y, (we - w0).Length() + 0.6f, 1.0f, dir.Y, -dir.X);
+                Flaeche(w0 - dir * 0.3f, we + dir * 0.3f, 1.0f);
             }
 
             // Ober-QS/Bau-Welt R1i P1: zwischen Zaun und Straße keine nackte Erde, Wildwuchs bis an Einfahrt und Weg (beide bleiben klar lesbar).
             // Raster 0,9 m mit Versatz bis 1 m vor den Fahrbahnrand, höchstens 16 m vor den Zaun; seitlich so breit wie das Grundstück + 1 m.
             static float SegAbst(Vector2 v, Vector2 a, Vector2 e) { var d = e - a; float t = d.LengthSquared() < 1e-4f ? 0 : Math.Clamp((v - a).Dot(d) / d.LengthSquared(), 0, 1); return (a + d * t).DistanceTo(v); }
             var rs = new Rng(Rng.Mix(0x5A11, vs));
-            for (float z = fz1 + 1.3f; z < fz1 + 16f; z += 0.9f)
-                for (float x = fx0 - 1f; x < fx1 + 2f; x += 0.9f)
+            for (float z = fz1 + 1.3f; z < fz1 + 16f; z += 0.8f)
+                for (float x = fx0 - 6f; x < fx1 + 8f; x += 0.8f)
                 {
                     var q = new Vector2(x + rs.Range(-0.35f, 0.35f), z + rs.Range(-0.35f, 0.35f));
                     float rand = Ziel(V(q.X, q.Y)).len;
@@ -288,13 +327,10 @@ internal static class MusterhausAussen
         foreach (var (x, z) in new[] { (-0.3f, -0.4f), (W + 1.1f, -0.3f), (W + 1.1f, D + 0.4f), (9.2f, -7.0f), (7.0f, -3.7f), (10.2f, -7.9f), (-2.2f, -6.6f), (gate - 0.2f, D + 2.9f), (gate + 1.2f, D + 2.9f) })
             Bew("unkraut", x, z, 0.7f, 0.8f);
         // Ausgetretene Erde: Fahrspuren der Einfahrt bis neben das Haus, Trampelpfad zum Schuppen, Flecken am Tor und vor der Verandatreppe
-        for (float z = fz1 - 1.0f; z > 2.0f; z -= 3.0f)
-        {
-            Bew("erde", dc - 1.1f, z, 3.1f, 0.55f, 1f, 0f);
-            Bew("erde", dc + 0.3f, z, 3.1f, 0.55f, 1f, 0f);
-        }
-        Bew("erde", 7.0f, -2.6f, 3.6f, 0.9f, 0.45f, -0.9f);
-        Bew("erde", gate + 0.5f, fz1 - 0.6f, 3.2f, 1.0f, 1f, 0f);
+        Stuecke(new Vector2(dc - 0.7f, fz1 - 0.5f), new Vector2(dc - 0.7f, 2.0f));
+        Stuecke(new Vector2(dc + 0.7f, fz1 - 0.5f), new Vector2(dc + 0.7f, 2.0f));
+        Flaeche(new Vector2(6.2f, -1.0f), new Vector2(7.8f, -4.2f), 0.9f);
+        Flaeche(new Vector2(gate + 0.5f, fz1 - 2.2f), new Vector2(gate + 0.5f, fz1 + 1.0f), 1.0f);
         Bew("erde", gate + 0.5f, D + 3.2f, 1.2f, 1.6f, 1f, 0f);
         // Wildwuchs-Horste im ganzen Hof (nicht auf Weg, Einfahrt, Haus, Schuppen, Beet)
         var rw = new Rng(Rng.Mix(0x0DD5EED, vs));
@@ -302,6 +338,14 @@ internal static class MusterhausAussen
             && !(x > d0 - 0.2f && x < d1 + 1.2f && z > 1.0f) && !(x > gate - 0.2f && x < gate + 1.2f && z > D + 2.5f)
             && !(x > W - 1.2f && x < W + 2.2f && z > -7.2f && z < -3.8f) && !(beet && beetRect.Grow(0.2f).HasPoint(new Vector2(x, z)));
         int horste = (int)(70 * dichte);
+        // Bild-/Ober-QS A1 P1: Vorgarten (zwischen Veranda und Zaun) überwuchert statt nackter Erde: dichter Bodenbewuchs im 0,7-m-Raster
+        for (float z = D + 3.0f; z < fz1 - 0.2f; z += 0.7f)
+            for (float x = fx0 + 0.6f; x < fx1 + 0.4f; x += 0.7f)
+            {
+                float qx = x + rw.Range(-0.25f, 0.25f), qz = z + rw.Range(-0.25f, 0.25f);
+                if (!Frei(qx, qz) || rw.Chance(0.1)) continue;
+                Bew("unkraut", qx, qz, rw.Range(0.5f, 0.9f), rw.Range(0.3f, 0.8f));
+            }
         for (int i = 0; i < horste; i++)
         {
             float x = fx0 + 1.2f + (float)rw.Next() * (fx1 - fx0 - 1.6f), z = fz0 + 1.2f + (float)rw.Next() * (fz1 - fz0 - 1.6f);
