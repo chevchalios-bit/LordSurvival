@@ -59,3 +59,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:53 Berlin: Weltrand-Strahlung neuer Kopf ca1448b0 (nur QS_CHECK V ergänzt), Leistungsprüfer Liste P FREI. Warte Code-QS.
 - 9.12. 11:55 Berlin: Fassaden-Helfer Musterhaus außen A1 (om6r0o 9c3f4976, auf g9tovz, 3 Dateien): Acker-Fläche R1i-P1, Torpfosten, S-Vielfalt außen; Haustechnik nur Anker. Bau/Welt + Bild-QS (vom Helfer), Code-QS von mir angefragt.
 - 9.12. 11:56 Berlin: Bau/Welt R67 Musterhaus außen A1 FREI (P2 Betonleiste, Liste P Bewuchs, Drahtbild, Trittplatten Hang, Haustechnik, Zaunarten A/B ähnlich). Warte Bild-QS, Code-QS.
+- 9.12. 11:56 Berlin: Musterhaus außen A1 GESPERRT (Bild-QS 4 P1: Zaunsockel weiß/übersteht, blauer Platzhalter-Zylinder, weiße Striche Fahrspur, nackte Erde Vorgarten/Acker; UNGEPRÜFT Draufsicht + Liste A).
