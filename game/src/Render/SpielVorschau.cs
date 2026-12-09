@@ -1,3 +1,4 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -242,13 +243,18 @@ public partial class SpielVorschau : Node3D
         // flaches Gelände: Vertexfarbe 0 = Wiese/Erde (COLOR.g = Straße, COLOR.r = Erdweg, COLOR.b = Verschleiß)
         var st = new SurfaceTool();
         st.Begin(Mesh.PrimitiveType.Triangles);
-        const int N = 64; const float S = 4f, H = N * S / 2f;
+        // --weg breite,verschleiss: Erdweg längs z bei x = 0 wie WorldGen (COLOR.r 0,84, 2-m-Raster), für Weg-Bilder (Stadtplaner/QS)
+        var wg = A("weg", "").Split(',');
+        float wegB = wg.Length >= 1 && wg[0] != "" ? float.Parse(wg[0], CultureInfo.InvariantCulture) : 0f;
+        float wegV = wg.Length >= 2 ? float.Parse(wg[1], CultureInfo.InvariantCulture) : 0f;
+        int N = wegB > 0 ? 128 : 64; float S = wegB > 0 ? 2f : 4f, H = N * S / 2f;
+        Color Farbe(Vector3 p) => wegB > 0 && MathF.Abs(p.X) <= wegB / 2f + 0.01f ? new Color(0.84f, 0, wegV, 1) : new Color(0, 0, 0, 1);
         for (int z = 0; z < N; z++)
             for (int x = 0; x < N; x++)
             {
                 Vector3 P(int i, int j) => new(i * S - H, 0, j * S - H);
                 foreach (var (i, j) in new[] { (x, z), (x + 1, z), (x, z + 1), (x + 1, z), (x + 1, z + 1), (x, z + 1) })
-                { st.SetColor(new Color(0, 0, 0, 1)); st.SetNormal(Vector3.Up); st.AddVertex(P(i, j)); }
+                { var v = P(i, j); st.SetColor(Farbe(v)); st.SetNormal(Vector3.Up); st.AddVertex(v); }
             }
         st.Index();
         AddChild(new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = Art.Terrain });
@@ -288,6 +294,13 @@ public partial class SpielVorschau : Node3D
             {
                 float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;   // wie GrassField: kein Raster
                 if (px * px + pz * pz < r * r) continue;
+                if (_a.ContainsKey("weg"))
+                {
+                    // wie GrassField.Density: Erdmaske fällt im 2-m-Raster zur Seite linear ab; auf dem Weg dünn, am Rand abnehmend
+                    float dm = 0.84f * Math.Clamp(1f - MathF.Abs(px) / 2f, 0f, 1f);
+                    float gd = dm > 0.5f ? GrassField.WegGras : 1f - dm * 1.6f;
+                    if ((float)rng.Next() > gd) continue;
+                }
                 float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
                 if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px + Verzahnung(px, pz))))) continue;
                 float sc = 0.7f + (float)rng.Next() * 0.6f, yaw = (float)rng.Next() * MathF.Tau, hue = (float)rng.Next(), dry = Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1);
