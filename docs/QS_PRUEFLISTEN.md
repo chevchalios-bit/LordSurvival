@@ -117,6 +117,8 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Größe im Verhältnis zur Ich-Kamera stimmt (echte Spielkamera).
 - [ ] Haut nach Palette, Hände mit Detail, kein Plastikglanz.
 
+- [ ] (Ober-QS 9.12. 06:40, nur Grundgerüst/Nachtrag Q) Handfläche beim Ausholen bis +0,3 hinnehmbar, wenn Faust geschlossen und nichts sichtbar vom Griff absteht; in Ruhe Liste D streng; Finale: Liste D in jeder Phase.
+
 ## E. Welt (01e, Z.203–231)
 
 - [ ] Prüfung über 20 Seeds plus Weltbericht, alle stimmig.
