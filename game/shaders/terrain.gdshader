@@ -345,15 +345,16 @@ void fragment() {
 			k1m = max(ta.r * 0.25 + hs * 0.012, 0.0);   // Rissflanke folgt dem Splitt (gezackt statt glatter Linie)
 			float riss1 = (1.0 - smoothstep(0.0, max(r_b * 0.7, a_px * 1.5), k1m)) * mix(0.45 * alt, 1.0, r_gate);   // Gate je Kante: Riss ganz statt halbseitig
 			// Rissverguss wie im Vorbild: auf einem Teil der Kanten 4–7 cm breites Bitumenband, Riss darin nur noch schwach
-			seal = step(0.88, tb.r) * (1.0 - smoothstep(0.022 + 0.015 * kt.a, 0.032 + 0.015 * kt.a, k1m)) * smoothstep(0.3, 0.6, wear) * nah_d;
+			float s_w = 0.011 + 0.008 * kt.a;   // Bild-QS R7 P2: Verguss schmal und scharfkantig statt Pinselstrich
+			seal = step(0.88, tb.r) * (1.0 - smoothstep(s_w, s_w + max(0.003, a_px), k1m)) * smoothstep(0.3, 0.6, wear) * nah_d;
 			riss1 *= 1.0 - 0.75 * seal;
 			// Netzrisse (Krokodilhaut) nur in seltenen 2–4-m-Flecken, verzerrte Zellen ~20–30 cm, Linien teils unterbrochen
-			float netz_f = smoothstep(0.86 - 0.12 * alt, 0.9 - 0.12 * alt, wr(p * 0.23 + vec2(21.0, 8.0))) * smoothstep(0.5, 0.8, wear) * (1.0 - smoothstep(0.01, 0.03, a_px));
+			float netz_f = smoothstep(0.86 - 0.12 * alt, 0.9 - 0.12 * alt, wr(p * 0.23 + vec2(21.0, 8.0)) + (wr(p * 0.9 + vec2(3.0, 1.0)) - 0.5) * 0.12) * smoothstep(0.5, 0.8, wear) * (1.0 - smoothstep(0.01, 0.03, a_px));
 			float riss2 = 0.0;
 			if (netz_f > 0.001) {
 				float k2, h2, d2x; vec2 r2x;
-				asph_zellen(p * vec2(5.0, 3.2) + vec2(wr(p * 2.1), wr(p * 2.1 + vec2(4.0, 1.0))) * 0.6, k2, h2, d2x, r2x);
-				riss2 = 0.6 * (1.0 - smoothstep(0.0, 0.025, k2 + hs * 0.04)) * netz_f * step(0.25, wr(p * 1.7 + vec2(8.0, 8.0)));
+				asph_zellen(p * vec2(5.0, 3.2) + vec2(wr(p * 2.1), wr(p * 2.1 + vec2(4.0, 1.0))) * 1.3 + vec2(wr(p * 0.7 + vec2(9.0, 2.0)), wr(p * 0.7 + vec2(1.0, 6.0))) * 2.0, k2, h2, d2x, r2x);   // stärker verzerrt: kein Zellnetz
+				riss2 = 0.6 * (1.0 - smoothstep(0.0, 0.025, k2 + hs * 0.04)) * netz_f * smoothstep(0.38, 0.5, wr(p * 1.1 + vec2(8.0, 8.0)) + hs * 0.35 + (kt.a - 0.5) * 0.3);   // Linien abschnittsweise (R7 P2: fern zu gleichmäßig)
 			}
 			crack = max(riss1, riss2 * 0.8) * smoothstep(0.08, 0.3, wear) * nah_d;
 			// Zellen ~3 m: seltene Zellen = Flickstelle (gerade Kante, Bitumenfuge), Zellpunkt = Schlagloch (nur alte Straßen)
@@ -369,8 +370,8 @@ void fragment() {
 				float pr_eff = pr_r * (0.6 + 0.8 * kt.a) * 3.05;   // Zelleinheiten → m (21 Zellen je 64 m)
 				pd = ta.a / max(pr_eff, 1e-4) + hs * 0.35;   // Bruchkante folgt dem Splitt
 				pot_wall = smoothstep(0.55, 0.92, pd) * (1.0 - smoothstep(0.92, 1.0, pd));
-				pothole = (1.0 - smoothstep(0.85, 1.0, pd)) * nah_d;
-				pot_rim = smoothstep(0.85, 1.0, pd) * (1.0 - smoothstep(1.0, 1.15, pd)) * nah_d;
+				pothole = (1.0 - smoothstep(1.0 - max(0.04, a_px * 4.0), 1.0, pd)) * nah_d;   // harte Bruchkante (R7 P2: Hof weich)
+				pot_rim = smoothstep(0.96, 1.0, pd) * (1.0 - smoothstep(1.02, 1.1, pd)) * nah_d;
 			}
 		}
 		float edge_grass = smoothstep(1.0 - wear * 0.9, 1.05 - wear * 0.9, 1.0 - COLOR.g + (n_hi - 0.5) * 0.3) * smoothstep(0.3, 0.7, wear);
@@ -424,11 +425,18 @@ void fragment() {
 		p_grund *= mix(0.6, 1.0, smoothstep(0.2, 0.8, pd));                   // Mitte tiefer/dunkler
 		p_grund *= 1.0 - 0.45 * pot_wall;                                      // Innenwand im Eigenschatten
 		worn = mix(worn, p_grund, pothole);
-		road_rau = (asph_scan_aktiv ? (a_rau - 0.86) * 0.8 : korn * 0.06 - 0.06 * flick) - 0.25 * oel + pothole * (0.1 * pk);
+		road_rau = -0.35 * seal + (asph_scan_aktiv ? (a_rau - 0.86) * 0.8 : korn * 0.06 - 0.06 * flick) - 0.25 * oel + pothole * (0.1 * pk);
 		// Relief in Weltkoordinaten: Mulde neigt zum Zellpunkt hin, Rand als Kante; Korn als Mikrorelief
 		road_bump = vec3(-pot_rich.x, 0.0, -pot_rich.y) * (0.9 * pothole * smoothstep(0.2, 0.9, pd) - 0.5 * pot_rim);   // Mulde neigt nach innen, Bruchkante nach außen
 		road_bump += vec3(a_n.x, 0.0, a_n.y) * 0.8 * (1.0 - pothole) * (1.0 - smoothstep(0.02, 0.08, a_px));   // Splitt im Licht (Scan-Normal)
-		road_m = COLOR.g * (1.0 - edge_grass);
+		// Fahrbahnrand (Bild-QS R7 P2: Weichzeichner-Saum an linealgerader Kante): Asphaltkante folgt Splitt und Rauschen und ist
+		// fast hart, davor ein Bankett aus Sand/Schotter (~0,5 m), dann Gelände
+		float kante = COLOR.g + hs * 0.1 + (kt.a - 0.5) * 0.12 + (n_hi - 0.8) * 0.25;
+		float r_core = smoothstep(0.5, 0.5 + max(0.02, a_px * 0.6), kante);
+		float bank = smoothstep(0.2, 0.3, kante + (clamp((n_mid - 0.55) / 0.53, 0.0, 1.0) - 0.5) * 0.25) * (1.0 - r_core) * smoothstep(0.05, 0.3, wear + 0.2);
+		vec3 bankett = mix(dirt * 1.1, vec3(0.15, 0.14, 0.12), 0.55) * (0.7 + 0.6 * kt.r) * (1.0 - 0.35 * smoothstep(0.86, 0.94, kt.b));
+		c = mix(c, bankett, bank * 0.85 * (1.0 - 0.6 * edge_grass));
+		road_m = r_core * (1.0 - edge_grass);
 		c = mix(c, worn, road_m);
 	}
 	// Hochgebirge: anstehender Fels auch in der Ebene, als Platten zwischen dem Schotter
