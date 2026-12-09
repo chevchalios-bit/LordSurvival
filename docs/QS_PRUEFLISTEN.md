@@ -71,6 +71,7 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] Optik aus einem Guss: Farben nach docs/OPTIK_BUDGET.md, kein Neon, Türkis oder Glühen ohne Grund.
 
 - [ ] (Lord 8.12. 09:51) Optik-Zielbild referenz/optik_ziel/zielbild_01_dorf_abend.jpg mit Zielen Z1–Z8 (LIESMICH daneben) ergänzt R1–R8: QS_CHECK jeder Optik-Abgabe nennt die betroffenen Z-/R-Ziele und den Abgleich. Nur Stimmung/Richtung, keine Maße (MASSSTAB gilt), projektintern (nur Pfad nennen, nie einbetten, nie Discord). Pflicht für Optik-Abgaben ab Ende Grundgerüst.
+- [ ] (Ober-QS 9.12. 02:45, Vorschlag Bild-QS+TA) Öffnungen, Brennräume, tiefe Hohlräume statt 30-%-Schattenregel: Median Tageslicht 18–30 (Standardkamera), höchstens +5 über umgebendem Rahmen, Ruß neutral R/B ≤1,5, Albedo linear ≥0,06 (im QS_CHECK), Struktur bei 2× Belichtung erkennbar, 5-%-Wert ≥8 (kein Schwarzloch), keine Emission/kein Zusatzlicht/kein zusätzlicher Draw Call. Verstoß = P1. Beleuchtete Flächen: 30-/35-%-Regel bleibt.
 
 ## B. Modelle und Assets
 
