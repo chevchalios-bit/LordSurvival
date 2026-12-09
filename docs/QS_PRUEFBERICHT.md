@@ -63,3 +63,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 08:00 Berlin: Formenmenü-Vorwärmen a6b71cfd (auf ca22e888) vorgeprüft: 5 Dateien +53/−1, keine .uid, konfliktfrei mit #11 39d6de83. Endfreigabe nach Code-QS.
 - 9.12. 08:05 Berlin: PR #71 Nachtlauf Formenmenü 63c9bce9 vorgeprüft: 3 Dateien, keine .uid, konfliktfrei auf c1047851. Endfreigabe nach Code-QS. Gelände-Puffer: Leistungsprüfer Liste P Cloud frei; Formenmenü neuer Kopf fc15c0ac (nur QS_CHECK).
 - 9.12. 08:07 Berlin: ENDFREIGABE Gelände-Puffer 9dbbec48 (Code-QS + Liste P frei; Auflage Nachtlauf 3 Uhr keine GC-Pause >13,99 ms Stadt) und Formenmenü-Vorwärmen fc15c0ac (auf ca22e888). Code-QS Sammelprüfung FREI auch #70 5a26b9c1 und #68 26e8b32a – beide weiter Bild-QS-P1. S-Straße gs9sol a76dc3db Konflikt mit main.
+- 9.12. 08:08 Berlin: ENDFREIGABE PR #71 63c9bce9 (Code-QS FREI, 3 Dateien).
