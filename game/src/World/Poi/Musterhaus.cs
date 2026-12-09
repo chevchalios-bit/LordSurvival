@@ -228,6 +228,10 @@ internal static class Musterhaus
         Prop(4.5f, fl + 1.0f, 0.76f, new Vector3(1.8f, 0.2f, 0.27f), "Kaminsturz", Mat.Brick);
         Prop(4.5f, fl + 1.2f, 0.79f, new Vector3(2.0f, 0.06f, 0.33f), "Kaminsims", Mat.Wood);
         Lit(4.5f, fl, 0.95f, new Vector3(1.8f, 0.03f, 0.6f), "Herdplatte", Mat.Concrete);
+        // Ober-QS R1f P1: in der Wandöffnung (Zelle L(4,0), z 0–0,625) sah man die Stirnseiten der Holzwand; Laibung und Sturzunterseite in Ziegel
+        Prop(4.015f, fl, 0.3125f, new Vector3(0.03f, 1.0f, 0.625f), "Kaminlaibung", Mat.Brick);
+        Prop(4.985f, fl, 0.3125f, new Vector3(0.03f, 1.0f, 0.625f), "Kaminlaibung", Mat.Brick);
+        Prop(4.5f, fl + 0.97f, 0.3125f, new Vector3(1.0f, 0.03f, 0.625f), "Kaminlaibung", Mat.Brick);
         Furn(p, "Sofa", R(3.4f, 3.6f, 5.6f, 4.5f), 0.85f, S, fl);
         Furn(p, "Sofa", R(0.65f, 1.8f, 1.55f, 2.7f), 0.85f, Wd, fl, "Sessel");
         if (!M("couchtisch_1", 4.5f, fl, 2.5f, S)) Furn(p, "Tisch", R(3.9f, 2.2f, 5.1f, 2.8f), 0.45f, S, fl, "Couchtisch");
