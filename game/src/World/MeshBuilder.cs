@@ -14,6 +14,8 @@ public sealed class MeshBuilder
     public readonly List<Color> C = new();
     /// <summary>Optional UV2 (x = 1: frische Bruchfläche für den Blockshader, Lord 6.12. 15:48). Gilt für die ersten U2.Count Punkte, Rest 0.</summary>
     public List<Vector2> U2;
+    /// <summary>Optional CUSTOM0 (RGBA8 unorm, 4 Byte je Punkt): r Anstrich-ID, g Haus-Kennung, b Unterkante, a Alter (Block-Designer/TA 9.12.). Null = kein Kanal.</summary>
+    public List<byte> C0;
     public int Count => V.Count;
 
     private static readonly Vector3[] Normals = { Vector3.Right, Vector3.Left, Vector3.Up, Vector3.Down, Vector3.Back, Vector3.Forward };
@@ -51,6 +53,15 @@ public sealed class MeshBuilder
         Tri(a, b, c, col, twoSided); Tri(a, c, d, col, twoSided);
     }
 
+    /// <summary>CUSTOM0 für die Punkte ab <paramref name="from"/> bis zum Ende setzen (davor fehlende mit 0 auffüllen).</summary>
+    public void Custom0(int from, byte r, byte g, byte b, byte a)
+    {
+        C0 ??= new List<byte>(V.Count * 4);
+        if (C0.Count > from * 4) C0.RemoveRange(from * 4, C0.Count - from * 4);
+        while (C0.Count < from * 4) C0.Add(0);
+        for (int i = from; i < V.Count; i++) { C0.Add(r); C0.Add(g); C0.Add(b); C0.Add(a); }
+    }
+
     private void Add(Vector3 p, Vector3 n, Color c) { V.Add(p); N.Add(n); C.Add(c); }
 
     /// <summary>Nur auf dem Hauptthread aufrufen.</summary>
@@ -62,8 +73,10 @@ public sealed class MeshBuilder
         arrays[(int)Mesh.ArrayType.Normal] = N.ToArray();
         arrays[(int)Mesh.ArrayType.Color] = C.ToArray();
         if (U2 != null) { while (U2.Count < V.Count) U2.Add(Vector2.Zero); if (U2.Count > V.Count) U2.RemoveRange(V.Count, U2.Count - V.Count); arrays[(int)Mesh.ArrayType.TexUV2] = U2.ToArray(); }
+        if (C0 != null) { while (C0.Count < V.Count * 4) C0.Add(0); if (C0.Count > V.Count * 4) C0.RemoveRange(V.Count * 4, C0.Count - V.Count * 4); arrays[(int)Mesh.ArrayType.Custom0] = C0.ToArray(); }
         var mesh = new ArrayMesh();
-        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays, null, null,
+            C0 != null ? (Mesh.ArrayFormat)((long)Mesh.ArrayCustomFormat.Rgba8Unorm << (int)Mesh.ArrayFormat.FormatCustom0Shift) : 0);
         mesh.SurfaceSetMaterial(0, m);
         return mesh;
     }

@@ -88,6 +88,9 @@ public partial class WeaponRig : Node3D
     {
         ProcessPriority = -100;   // vor dem Skelett rechnen, damit Hand und Waffe im selben Bild stehen
         Name = "WeaponRig";
+        // Bild-QS 9.12. (P1 Waffe verlässt die Hand im Schwung): Waffe und Arme werden in _Process gesetzt, die Knochen wirken sofort.
+        // Mit Physik-Interpolation (project.godot) liefen Knoten und Knochen in schneller Bewegung auseinander → hier immer aus.
+        PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
         AddChild(_weapon); AddChild(_virtL); AddChild(_restL);
         _weapon.AddChild(_virtR);
         _restL.Position = new Vector3(-0.30f, -0.70f, -0.02f);
@@ -284,6 +287,7 @@ public partial class WeaponRig : Node3D
         _curId = id;
         Def = WeaponDefs.Get(id);
         if (Def.SchwungClip != null && _sk != null) GetClip(Def.SchwungClip);   // vorladen, sonst ruckelt der erste Schlag
+        if (Def.RuheClipName != null && _sk != null) GetClip(Def.RuheClipName);
         ClearModel();
         if (!string.IsNullOrEmpty(Def.Modell))
         {
@@ -340,14 +344,16 @@ public partial class WeaponRig : Node3D
         // Ziehen und Wegstecken
         if (_wantId != _curId)
         {
-            _equip = MathF.Max(0f, _equip - dt / 0.18f);
+            _equip = MathF.Max(0f, _equip - dt / (EquipClip(false)?.Dauer ?? 0.18f));
             if (_equip <= 0f) { if (_wantId == "\u0001") { _curId = _wantId; Def = WeaponDefs.Get("faust"); ClearModel(); } else SetWeapon(_wantId); _swingT = -1; }
         }
-        else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / 0.28f);
+        else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / (EquipClip(true)?.Dauer ?? 0.28f));
         Visible = _curId != "\u0001" || _equip > 0f;
 
         if (_swingT >= 0) { _swingT += dt; if (_swingT >= Def.Dauer) _swingT = -1; }
+        _ruheT = _swingT >= 0 ? 0f : _ruheT + dt;   // Ruheclip beginnt nach jedem Schlag von vorn (Clipbild 0 = Haltelage)
 
+        _dtClip = dt;
         UpdateMotion(dt);
         UpdateFirearm(dt);
         ApplyPose();
@@ -444,7 +450,7 @@ public partial class WeaponRig : Node3D
             (sp, sr) = Sample(keys, SwingPhase);
             if (Def.Klasse == "faust" && _punchSide == 1) { sp.X = -sp.X; }
         }
-        float e = 1f - _equip; e *= e;
+        float e = EquipClipAktiv ? 0f : 1f - _equip; e *= e;
         var offP = _swayPos.X + _movePos.X + _land.X + sp + new Vector3(0.03f, -0.32f, 0.05f) * e;
         var offR = _swayRot.X + _moveRot.X + new Vector3(Mathf.DegToRad(sr.X), Mathf.DegToRad(sr.Y), Mathf.DegToRad(sr.Z)) + new Vector3(Mathf.DegToRad(-55f), Mathf.DegToRad(10f), 0) * e;
         var hold = Basis.FromEuler(new Vector3(Mathf.DegToRad(rotDeg.X), Mathf.DegToRad(rotDeg.Y), Mathf.DegToRad(rotDeg.Z)));
@@ -531,10 +537,27 @@ public partial class WeaponRig : Node3D
         public Animation Anim; public float Dauer, Fps, Ein = 0.08f, Aus = 0.12f;
         public (int bone, int track)[] Tracks;
         public (Vector3 m, Vector3 a, Vector3 w)[] Bahn;
+        public Vector3[] Spitze;   // 0,5 m längs Stiel (Kameraraum), für die Schlagrichtung
         public Vector3?[] WristL;   // Handgelenk links (nur beidhändig)   // Stielmitte, Stielachse, Handgelenk rechts (Kameraraum, Ursprung Auge)
     }
     // je Rig: die Spuren speichern Knochenindizes dieses Skeletts
     private readonly Dictionary<string, SwingClip> _clipCache = new();
+    private float _ruheT;
+    /// <summary>Ziehen- (true) bzw. Wegsteckclip (false) der aktuellen Waffe, null ohne Clip.</summary>
+    private SwingClip EquipClip(bool ziehen)
+    {
+        var n = ziehen ? Def.ZiehenClip : Def.WegsteckenClip;
+        return n != null && _sk != null ? GetClip(n) : null;
+    }
+    /// <summary>Läuft gerade ein Ziehen-/Wegsteckclip? Dann entfällt die gerechnete Absenkung der Arme.</summary>
+    private bool EquipClipAktiv => _equip < 1f && _curId != "\u0001" && DebugPhase == null && EquipClip(_wantId == _curId) != null;
+    // 9.12.: Überblendung Ruheclip ↔ Schlagclip (Regie: Ansicht springt bis 7,5°), ohne Zuweisung je Bild
+    private const float ClipBlendDauer = 0.12f;
+    private SwingClip _letzterClip; private bool _letzterWarEquip; private string _letzteWaffe; private float _blendT = 1f, _dtClip; private Transform3D _blendArms, _letzteArms; private Quaternion[] _blendRot = Array.Empty<Quaternion>(), _letzteRot = Array.Empty<Quaternion>(); private bool[] _letzteGueltig = Array.Empty<bool>(), _blendGueltig = Array.Empty<bool>();
+    internal float ClipBlend => Math.Clamp(_blendT / ClipBlendDauer, 0f, 1f);
+    internal Transform3D? ArmeLage => _arms?.Transform;
+    internal float EquipFortschritt => _equip;
+    internal string AktuelleWaffe => _curId;
     private SwingClip CurClip => Def.SchwungClip != null && _sk != null ? GetClip(Def.SchwungClip) : null;
     /// <summary>Prüfwerte des letzten Clipbilds: Abstand Handgelenk und Winkel der Stielachse zur gelieferten Bahn.</summary>
     public float ClipRestWrist, ClipRestAchse, ClipGewicht, ClipRestWristL = -1f, ClipSchub, ClipLinksQuer, ClipDClip;
@@ -553,7 +576,7 @@ public partial class WeaponRig : Node3D
     internal static SwingClip LoadSwingClip(string name, Skeleton3D _sk)
     {
         SwingClip c;
-        var json = FileAccess.GetFileAsString(WeaponDefs.SwingClipJson);
+        var json = WeaponDefs.ClipJsonFor(name);
         if (string.IsNullOrEmpty(json)) return null;
         using var doc = System.Text.Json.JsonDocument.Parse(json);
         var root = doc.RootElement;
@@ -579,6 +602,7 @@ public partial class WeaponRig : Node3D
         var bahn = new List<(Vector3, Vector3, Vector3)>();
         foreach (var f in cj.GetProperty("bahn").EnumerateArray()) bahn.Add((V(f, "mitte"), V(f, "achse"), V(f, "handgelenk")));
         c.Bahn = bahn.ToArray();
+        c.Spitze = cj.GetProperty("bahn").EnumerateArray().Select(f => f.TryGetProperty("spitze", out _) ? V(f, "spitze") : Vector3.Zero).ToArray();
         c.WristL = cj.GetProperty("bahn").EnumerateArray().Select(f => f.TryGetProperty("handgelenk_l", out _) ? V(f, "handgelenk_l") : (Vector3?)null).ToArray();
         return c;
     }
@@ -757,10 +781,22 @@ public partial class WeaponRig : Node3D
         _arms.Transform = _armsRest;
         var c = CurClip; float ph = SwingPhase;
         ClipGewicht = 0f;
-        bool ruheClip = Def.RuheClip || RuheClipTest;
+        bool ruheClip = Def.RuheClip || RuheClipTest || EquipClipAktiv;
         if (c == null || _model == null || (ph < 0f && !ruheClip)) return;
-        if (ph < 0f) ph = 0f;
-        float t = ph * c.Dauer;
+        float t;
+        bool equipClip = EquipClipAktiv;
+        if (equipClip)
+        {
+            // 9.12.: Ziehen/Wegstecken als Regie-Clip (7DtD), Fortschritt = _equip, Gewicht 1
+            bool ziehen = _wantId == _curId; c = EquipClip(ziehen);
+            t = (ziehen ? _equip : 1f - _equip) * c.Dauer; ph = 0f; ruheClip = true;
+        }
+        else if (ph < 0f && Def.RuheClipName != null && _sk != null && GetClip(Def.RuheClipName) is SwingClip rc)
+        {
+            // 9.12.: eigener Ruheclip in Schleife (Regie 7DtD), Gewicht 1
+            c = rc; t = _ruheT % rc.Dauer; ph = 0f;
+        }
+        else { if (ph < 0f) ph = 0f; t = ph * c.Dauer; }
         float w = Math.Clamp(t / c.Ein, 0f, 1f) * Math.Clamp((c.Dauer - t) / c.Aus, 0f, 1f);
         w = w * w * (3 - 2 * w);
         if (ruheClip) w = 1f;   // Ruhe = erstes Clipbild, Schwung ohne Überblendung zur IK-Lage
@@ -769,15 +805,34 @@ public partial class WeaponRig : Node3D
         // Ruhepose merken, Clippose setzen
         if (_clipRest.Length < c.Tracks.Length) _clipRest = new Quaternion[c.Tracks.Length];
         var rest = _clipRest;   // wiederverwendet: keine Zuweisung pro Bild im Schwung
+        // Wechsel Ruheclip ↔ Schlagclip derselben Waffe: vom letzten Bild aus überblenden (Ziehen/Wegstecken nicht: dort zählt die Bahn)
+        bool wechsel = c != _letzterClip;
+        if (wechsel)
+        {
+            bool blenden = !equipClip && _letzterClip != null && !_letzterWarEquip && _letzteWaffe == Def.Id;
+            _blendT = blenden ? 0f : ClipBlendDauer;
+            if (blenden) _blendArms = _letzteArms;
+            _letzterClip = c;
+        }
+        else _blendT = MathF.Min(ClipBlendDauer, _blendT + _dtClip);
+        _letzterWarEquip = equipClip; _letzteWaffe = Def.Id;
+        float blendS = ClipBlend; blendS = blendS * blendS * (3 - 2 * blendS);
+        int nb = _sk.GetBoneCount();
+        if (_letzteRot.Length < nb) { _letzteRot = new Quaternion[nb]; _blendRot = new Quaternion[nb]; _letzteGueltig = new bool[nb]; _blendGueltig = new bool[nb]; }
+        if (wechsel) Array.Copy(_letzteGueltig, _blendGueltig, nb);
         for (int i = 0; i < c.Tracks.Length; i++)
         {
             var (b, tr) = c.Tracks[i];
             rest[i] = _sk.GetBonePoseRotation(b);
             _sk.SetBonePoseRotation(b, c.Anim.RotationTrackInterpolate(tr, t));
         }
+        // Ausgangspose = Endpose des letzten Bilds (nicht rest[]: SolveArms hat die Arme vorher schon per IK verstellt)
+        if (wechsel && _blendT < ClipBlendDauer) Array.Copy(_letzteRot, _blendRot, _letzteRot.Length);
+        if (blendS < 1f)
+            for (int i = 0; i < c.Tracks.Length; i++) { var (b, _) = c.Tracks[i]; if (_blendGueltig[b]) _sk.SetBonePoseRotation(b, _blendRot[b].Normalized().Slerp(_sk.GetBonePoseRotation(b).Normalized(), blendS)); }
         // Bild-QS 8.12. (P1): Im Schwungclip öffnen sich die Finger um den Treffmoment, der Stiel liegt dann auf der
         // offenen Hand. Finger deshalb aus der geschlossenen Griffpose (griffe.json, auf die auch GripInHand abgestimmt ist).
-        if (!FingerAusClip) { HoldFingers(_ik.R); if (Def.Haende >= 2) HoldFingers(_ik.L); }
+        if (!FingerAusClip && !Def.FingerClip) { HoldFingers(_ik.R); if (Def.Haende >= 2) HoldFingers(_ik.L); }
         _sk.ForceUpdateAllBoneTransforms();
         // Bahn zur Zeit t (lineare Mischung der Bilder)
         float fi = Math.Clamp(t * c.Fps, 0f, c.Bahn.Length - 1); int i0 = (int)fi, i1 = Math.Min(i0 + 1, c.Bahn.Length - 1); float fr = fi - i0;
@@ -794,6 +849,7 @@ public partial class WeaponRig : Node3D
         // die Mittelglieder 38–40 mm von der Achse statt ~25 mm, der Stiel lag in der Ich-Sicht über den Fingern)
         if (_griffMitteId != Def.Id) { _griffMitteId = Def.Id; _griffMitte = GriffMitte(gripInHand); }
         if (!GriffMitteAus) gripInHand = new Transform3D(gripInHand.Basis, gripInHand.Origin + _griffMitte);
+        if (GriffDruck && _griffDruckId != Def.Id) { _griffDruckId = Def.Id; GD.Print($"GRIFF {Def.Id} origin {gripInHand.Origin} X {gripInHand.Basis.X} Y {gripInHand.Basis.Y} Z {gripInHand.Basis.Z} mitte+ {_griffMitte}"); }
         var rigInv = GlobalTransform.AffineInverse();
         var hand = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
         var grip = hand * gripInHand;
@@ -820,6 +876,7 @@ public partial class WeaponRig : Node3D
             var lC = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.L.Hand) * GripInHand(_ik.L);
             leftInWeapon = weaponClip.AffineInverse() * lC;
         }
+        if (blendS < 1f) armsClip = _blendArms.InterpolateWith(armsClip, blendS);
         if (w < 1f)
         {
             for (int i = 0; i < c.Tracks.Length; i++)
@@ -876,6 +933,9 @@ public partial class WeaponRig : Node3D
             _ik.ExtraTwistDeg = 0f;
             _sk.ForceUpdateAllBoneTransforms();
         }
+        _letzteArms = _arms.Transform;
+        Array.Clear(_letzteGueltig);
+        for (int i = 0; i < c.Tracks.Length; i++) { var (b, _) = c.Tracks[i]; _letzteRot[b] = _sk.GetBonePoseRotation(b); _letzteGueltig[b] = true; }
         WristR = WristRWunsch = 0f;
         ClipRestWristL = -1f;
         if (c.WristL[i0] is Vector3 l0 && c.WristL[i1] is Vector3 l1)
@@ -903,6 +963,14 @@ public partial class WeaponRig : Node3D
         float g = Mathf.RadToDeg(u.AngleTo(m));
         float beuge = Mathf.RadToDeg(MathF.Atan2(m.Dot(n), m.Dot(u))), seit = Mathf.RadToDeg(MathF.Atan2(m.Dot(q), m.Dot(u)));
         return (g, beuge, seit);
+    }
+
+    /// <summary>Schlagrichtung im Kameraraum zur aktuellen Phase: Bewegung der Stielspitze laut Clipbahn (Bild davor → danach).</summary>
+    internal Vector3? SchlagRichtung()
+    {
+        var c = CurClip; if (c?.Spitze == null || c.Spitze.Length < 3 || DebugPhase is not float ph) return null;
+        int i = Math.Clamp((int)MathF.Round(ph * c.Dauer * c.Fps), 1, c.Spitze.Length - 2);
+        var v = c.Spitze[i + 1] - c.Spitze[i - 1]; return v.LengthSquared() < 1e-8f ? null : v.Normalized();
     }
 
     internal float HandflaecheZurKamera(Camera3D cam)
@@ -1004,6 +1072,7 @@ public partial class WeaponRig : Node3D
     /// <summary>Prüfhilfe LS_LAGE_DREH=grad: Ruhelage um die Stielachse drehen (Handrücken zur Kamera suchen).</summary>
     private static readonly float? LageDrehTest = float.TryParse(OS.GetEnvironment("LS_LAGE_DREH"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var ldv) ? ldv : null;
     private static readonly bool RuheClipTest = OS.GetEnvironment("LS_RUHE_CLIP") == "1";
+    private static readonly bool GriffDruck = OS.GetEnvironment("LS_GRIFF_DRUCK") == "1"; private string _griffDruckId;
     private static readonly bool FingerAusClip = OS.GetEnvironment("LS_FINGER_CLIP") == "1";
     private void HoldFingers(ArmRig.Side d)
     {

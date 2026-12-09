@@ -210,7 +210,7 @@ public sealed class WorldConfig
     public const string GeneratorVersion = "ls-gen-3.0";
     /// <summary>Generator dieser Welt. Ältere Stände behalten ihren Generator (Migration ohne Weltwechsel, Kapitel 01/13b).</summary>
     public string Generator = GeneratorVersion;
-    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1" };   // 3.1: weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds); GeneratorVersion bleibt 3.0, bis sie fertig sind
+    public static readonly string[] Supported = { "ls-gen-1.9", "ls-gen-2.0", "ls-gen-2.5", "ls-gen-3.0", "ls-gen-3.1", "ls-gen-3.2" };   // 3.1: weitere POI-Arten der Bau-Threads (PoiBlocks.Kinds); GeneratorVersion bleibt 3.0, bis sie fertig sind; 3.2: weicher Weltrand ohne Wall (Landscape.SoftRim)
     /// <summary>Ist die Welt mindestens mit dieser Generatorversion erzeugt?</summary>
     public bool AtLeast(string v) => Array.IndexOf(Supported, Generator) >= Array.IndexOf(Supported, v);
     public float ZombieDensity = 1f;     // 1 = Zielwerte aus Kapitel 10a
@@ -232,6 +232,7 @@ public sealed partial class WorldGen
 
     private readonly float[] _h;          // Höhen
     private readonly byte[] _road;        // 0..255 Asphaltanteil
+    private readonly byte[] _roadKind;    // Straßenart je Punkt für den Straßenshader (TA, COLOR.a = Wert/32): 0 keine, 1–9 RoadClass+1, 10 Gehweg, 11 Kopfsteinpflaster, 12 Platz/Parkplatz, ab 13 Einfahrten (bis 31; 10+ Stadtplaner); bei Überlappung gewinnt der höhere Wert
     private readonly byte[] _dirt;        // 0..255 Erd-/Hofanteil
     private readonly Noise2 _n1, _n2, _n3, _forest;
 
@@ -543,6 +544,7 @@ public sealed partial class WorldGen
         _forest = new Noise2(SeedHash ^ 0x44);
         _h = new float[N * N];
         _road = new byte[N * N];
+        _roadKind = new byte[N * N];
         _dirt = new byte[N * N];
         _hole = new byte[N * N];
 
@@ -742,6 +744,11 @@ public sealed partial class WorldGen
     }
 
     public float HeightAtIndex(int i, int j) => _h[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)];
+    /// <summary>Straßenart am Rasterpunkt (0 keine, 1–9 RoadClass+1, 10 Gehweg, 11 Kopfsteinpflaster, 12 Platz/Parkplatz). Reine Daten, ändert kein Gelände.</summary>
+    public byte RoadKindAtIndex(int i, int j) => _roadKind[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)];
+    public const byte KindGehweg = 10, KindPflaster = 11, KindPlatz = 12;
+    /// <summary>Straßenart setzen (Stadtplaner: Gehweg/Pflaster/Platz); der höhere Wert gewinnt.</summary>
+    public void MarkRoadKind(int k, byte kind) { if (kind > _roadKind[k]) _roadKind[k] = kind; }
     public float RoadMaskAtIndex(int i, int j) => _road[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)] / 255f;
     public float DirtMaskAtIndex(int i, int j) => _dirt[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)] / 255f;
 

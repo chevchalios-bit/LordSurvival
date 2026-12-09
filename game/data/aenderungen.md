@@ -7,6 +7,8 @@ Lieferanten tragen ihre Punkte unter „## Nächste Version“ ein.
 
 ## Nächste Version
 
+- Weniger Ruckler direkt nach dem Spielstart: Das Gelände in Sichtweite wird jetzt noch im Ladebild fertig aufgebaut. Das Laden dauert dadurch rund 3 Sekunden länger.
+- Weltrand wie in 7 Days: In den letzten rund 130 Metern vor dem Rand liegt eine Strahlungszone. Sie macht immer stärker Schaden und schiebt dich langsam zurück. Das gilt auch in alten Spielständen, eine Basis direkt am Rand nimmt dort also Schaden.
 - Feste Testwelt: Im Menü startet „Testwelt“ immer dieselbe Welt zwischen einem Dorf und einem Hof. Nach 5 Minuten beginnt eine Hordennacht.
 - Fehlerberichte entstehen jetzt automatisch: Bei einem Absturz, Fehler oder Ruckler legt das Spiel selbst einen Bericht mit Bild im Ordner „fehlerberichte“ ab. F12 schreibt zusätzlich einen von Hand.
 - Debug-Menü mit F10: Zeit vorspulen, Hordennacht sofort, Teleport, Gegenstände, unverwundbar, FPS-Anzeige.

@@ -380,13 +380,13 @@ internal static class MusterhausAussen
             }
         }
 
+        // ---- Dachrinnen und Fallrohre (§7, Katalogformen PR #76): an beiden Traufen, Fallrohr an jedem Rinnenende
+        var auslaeufe = Rinnen(p);
+
         // ---- Haustechnik-Anker (§7). Nur Daten, gezeichnet wird erst mit freien Modellen/Blöcken.
         Anker.Clear();
         Vector3 A(float x, float y, float z) => new(X0 + x, y, Z0 + z);
         float g(float x, float z) => u.Ground(X0 + x, Z0 + z);
-        // Fallrohre an den vier Hausecken (Fuß auf Gelände), Rinne an beiden Traufen (Höhe setzt der POI-Designer, hier nur Grundriss)
-        foreach (var (x, z, nx, nz) in new[] { (0.375f, 0.375f, -1f, 0f), (W + 0.625f, 0.375f, 1f, 0f), (0.375f, D + 0.625f, -1f, 0f), (W + 0.625f, D + 0.625f, 1f, 0f) })
-            Anker.Add(("fallrohr", A(x, g(x, z), z), new Vector2(nx, nz)));
         // Klimagerät: 0–2 je Wohnhaus, unter einem Seitenfenster auf Konsole am Boden (nicht auf der Einfahrtseite bei den Tonnen)
         int klima = rv.Int(0, 3);
         var klimaPlatz = new List<(float x, float z, float nx)> { (driveRight ? -0.35f : W + 0.95f, 2.5f, driveRight ? -1f : 1f), (driveRight ? -0.35f : W + 0.95f, 7.5f, driveRight ? -1f : 1f), (2.5f, -0.35f, 0f) };
@@ -398,12 +398,64 @@ internal static class MusterhausAussen
         Anker.Add(("aussenleuchte", A(5.3f, p.Yg + 2.1f, D + 0.625f), new Vector2(0, 1)));
         Anker.Add(("hausnummer", A(7.0f, p.Yg + 2.0f, D + 0.625f), new Vector2(0, 1)));
         // Regentonne unter einem Fallrohr (50 %), Satellitenschüssel (45 %) und Antenne (35 %) am Giebel/Dach
-        if (rv.Chance(0.5)) Anker.Add(("regentonne", A(W + 1.0f, g(W + 1.0f, 0.8f), 0.8f), new Vector2(1, 0)));
+        if (rv.Chance(0.5) && auslaeufe.Count > 0)
+        {
+            var (ap, an) = auslaeufe[rv.Int(0, auslaeufe.Count)];
+            var at = ap + new Vector3(an.X, 0, an.Y) * 0.3f;
+            Anker.Add(("regentonne", new Vector3(at.X, u.Ground(at.X, at.Z), at.Z), an));
+        }
         if (rv.Chance(0.45)) Anker.Add(("satellitenschuessel", A(W + 0.625f, p.Yg + 5.2f, 8.5f), new Vector2(1, 0)));
         if (rv.Chance(0.35)) Anker.Add(("antenne", A(W / 2f, float.NaN, D / 2f), Vector2.Zero));   // Firsthöhe kommt vom Dach (POI-Designer)
         // Solarpanel etwa jedes 4. Haus auf der Süddachfläche, kleines Windrad nur auf Einzelhäusern im Außenbereich (Ortsrand)
         if (rv.Chance(0.25)) Anker.Add(("solarpanel", A(W / 2f, float.NaN, D / 2f), Vector2.Zero));
         if (rv.Chance(0.15)) Anker.Add(("windrad", A(-2.5f, g(-2.5f, -6.5f), -6.5f), Vector2.Zero));
+    }
+
+    /// <summary>Tauscht den Dachüberstand dpu_2 an den Traufen gegen Katalogformen mit Rinne (PR #76): Rinnenende dpure_2 an beiden Enden
+    /// (Deckel außen, S-Anschluss), daneben Rinnenablauf dpura_2, dazwischen dpur_2. Unter jedem Ablauf das Fallrohr an der dünnen Außenwand:
+    /// Knie fr_s2 vor der Wand, wfr_s/wfr_g/wfr_a in der Wandzelle (Wand behält ihren Baustoff, Rohr ist Beiteil aus Blech).
+    /// Ein Fallrohr entfällt, wenn eine Wandzelle darunter keine glatte Wand ist (Fenster, Tür). Gibt die Ausläufe zurück (Fußpunkt Welt, Außennormale).</summary>
+    internal static List<(Vector3 at, Vector2 normal)> Rinnen(Plan p)
+    {
+        var res = new List<(Vector3, Vector2)>();
+        var dpu = EaveOver;
+        int K(string k) { int i = Blocks.Find(k); if (i < 0) throw new Exception("Form fehlt: " + k); return i; }
+        BShape dpur = (BShape)K("dpur_2"), dpure = (BShape)K("dpure_2"), dpura = (BShape)K("dpura_2");
+        BShape frs2 = (BShape)K("fr_s2"), wfrs = (BShape)K("wfr_s"), wfrg = (BShape)K("wfr_g"), wfra = (BShape)K("wfr_a");
+        int ye = p.Yg + 2 * StoreyCells - 1;
+        foreach (var side in p.Cells.Where(kv => kv.Key.y == ye && kv.Value.Shape == dpu).GroupBy(kv => kv.Value.Rot))
+        {
+            int rot = side.Key;
+            var run = Blocks.RotateDir(new Vector3(1, 0, 0), rot);    // Formachse x (Rinnenlauf) in Weltrichtung
+            var outN = Blocks.RotateDir(new Vector3(0, 0, -1), rot);  // Außenseite (Rinne vor dem Stirnbrett)
+            int rx = (int)MathF.Round(run.X), rz = (int)MathF.Round(run.Z), ox = (int)MathF.Round(outN.X), oz = (int)MathF.Round(outN.Z);
+            var cells = side.Select(kv => kv.Key).OrderBy(k => k.x * rx + k.z * rz).ToList();
+            if (cells.Count < 4) continue;
+            var mats = cells.ToDictionary(k => k, k => p.Cells[k].Mat);
+            foreach (var k in cells) p.Cells[k] = new Cell(dpur, mats[k], rot, Part.Dach);
+            // Anfang (Formachse −x außen): Deckel bei x 0 ohne Spiegeln; Ende: gespiegelt (Deckel/Ablauf zur anderen Seite)
+            foreach (var (end, next, r2) in new[] { (cells[0], cells[1], rot), (cells[^1], cells[^2], rot | 32) })
+            {
+                p.Cells[end] = new Cell(dpure, mats[end], r2, Part.Dach);
+                p.Cells[next] = new Cell(dpura, mats[next], r2, Part.Dach);
+                var wallCells = new List<(int x, int y, int z)>();
+                for (int y = p.Yg; y < ye; y++) wallCells.Add((next.x - ox, y, next.z - oz));
+                bool ok = wallCells.All(c => p.Cells.TryGetValue(c, out var wc) && wc.Shape == WallMid && wc.Part == Part.Wand)
+                    && !p.Cells.ContainsKey((next.x, ye - 1, next.z));
+                if (!ok) continue;
+                p.Cells[(next.x, ye - 1, next.z)] = new Cell(frs2, BMat.Blech, r2, Part.Wand);
+                foreach (var c in wallCells)
+                {
+                    var shape = c.y == ye - 1 ? wfrs : c.y == p.Yg ? wfra : wfrg;
+                    p.Cells[c] = new Cell(shape, p.Cells[c].Mat, r2, Part.Wand);
+                }
+                // Auslauf: Rohrachse x 0,15 der Form, Auslauf 0,15 m vor der Außenseite der Wandzelle
+                var loc = Blocks.Rotate(new Vector3(0.15f, 0.05f, 0.15f), r2);
+                var bottom = wallCells.First(c => c.y == p.Yg);
+                res.Add((new Vector3(bottom.x + loc.X, p.Yg + loc.Y, bottom.z + loc.Z), new Vector2(ox, oz)));
+            }
+        }
+        return res;
     }
 
     static string Pick(Rng r, (string name, double weight)[] pool)

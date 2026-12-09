@@ -127,18 +127,21 @@ public partial class GrassField : Node3D
     /// <summary>Anteil Gras, der im dichten Wald wegfällt (auch für die Spiel-Vorschau).</summary>
     public const float ForestShade = 0.85f;
 
+    /// <summary>Grasdichte auf Erdwegen (Feldweg, Hofzufahrt, Waldweg): dünn, damit die Spur lesbar bleibt.</summary>
+    public const float WegGras = 0.12f;
+
     /// <summary>Wie dicht das Gras an einer Stelle wächst (0 kein Gras .. 1 voll). Auch für Tests.</summary>
     public static float Density(WorldGen w, float x, float z)
     {
         if (MathF.Abs(x) > w.Half - 4 || MathF.Abs(z) > w.Half - 4) return 0;
         if (w.RoadMask(x, z) > 0.12f) return 0;
         float dirt = w.DirtMask(x, z);
-        if (dirt > 0.5f) return 0;
+        bool weg = dirt > 0.5f;   // Erdweg: Gras nur ausgedünnt (Ober-QS 9.12.: nicht ganz kahl)
         if (w.Slope(x, z) > 0.42f) return 0;
         var bm = w.Biomes;
         if (bm == null && w.Height(x, z) > 140f) return 0;
         if (w.Obstacles.Inside(x, z, 0.4f)) return 0;
-        float f = 1f - dirt * 1.6f;
+        float f = weg ? WegGras : 1f - dirt * 1.6f;
         f *= 1f - ForestShade * w.Forest(x, z);   // Optik T3: unter geschlossenem Buchendach kaum Gras (Referenzwald), vorher 0,6
         if (bm != null)
         {

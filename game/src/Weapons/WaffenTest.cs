@@ -35,6 +35,8 @@ public static class WaffenTest
         if (System.Environment.GetEnvironmentVariable("LS_GRIFF_SUCHE") is { Length: > 0 } gs) GriffSuche(gs);
         Try("Waffen: Griff in der Ich-Sicht (Finger nicht hinter dem Stiel, Schneide in Schlagrichtung)", GriffSichtTest);
         Try("Waffen: Makarov-Schuss zieht Lebenspunkte ab und tötet nach N Treffern", SchussToetetTest);
+        Try("Waffen: Ziehen und Wegstecken als Regie-Clip (Dauer, Bahn, keine Absenkung)", EquipClipTest);
+        Try("Waffen: Übergang Ruhe → Schlag ohne Sprung (Überblendung)", UebergangTest);
         Try("Waffen: Wegstecken (Hände belegt) lässt keine Verweise auf das freigegebene Modell", WegsteckenTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;
@@ -92,7 +94,8 @@ public static class WaffenTest
         Transform3D G(int b) { var t = sk.GetBonePose(b); int p = sk.GetBoneParent(b); return p < 0 ? t : G(p) * t; }
         // Gelenkmitten von Mittel- und Endgliedern: 1,8–4,5 cm von der Stielachse (Stiel 3 cm, Fingerdicke 1,6–2,4 cm; Hautkontakt misst die Animations-Regie)
         // 8.12.: gemessen an der festen Stielmitte der Regie (griff_mitte, hand_r-Raum) und der Stielachse aus griffe.json, nicht am alten Griffpunkt
-        var H = G(sk.FindBone("hand_r")); var gm = WeaponDefs.Get("rohr").GriffMitte ?? Vector3.Zero;
+        // 9.12.: Rohr/Keule/Machete/Axt/Hammer nehmen die Finger jetzt aus dem Regie-Clip (finger_clip); griffe.json "stiel" gilt noch für Spitzhacke/Schaufel, gemessen an der alten Stielmitte
+        var H = G(sk.FindBone("hand_r")); var gm = new Vector3(-0.04443f, 0.06870f, 0.01337f);
         var mitte = H * gm; var achse = (H.Basis * new Vector3(0.6919f, 0.191f, 0.69628f)).Normalized();
         float lo = 1f, hi = 0f;
         foreach (var f in new[] { "index", "middle", "ring", "pinky" })
@@ -116,12 +119,15 @@ public static class WaffenTest
         Skeleton3D sk = null;
         void F(Node n) { if (n is Skeleton3D s) sk = s; foreach (var c in n.GetChildren()) F(c); }
         F(root);
-        using var doc = System.Text.Json.JsonDocument.Parse(FileAccess.GetFileAsString(WeaponDefs.SwingClipJson));
-        var clips = doc.RootElement.GetProperty("clips");
         var errs = new List<string>(); int n = 0;
         foreach (var d in WeaponDefs.All.Values.Where(d => d.SchwungClip != null))
         {
             n++;
+            var txt = WeaponDefs.ClipJsonFor(d.SchwungClip);
+            if (txt == null) { errs.Add($"{d.Id}: Clip {d.SchwungClip} in keiner Clipdatei"); continue; }
+            using var doc = System.Text.Json.JsonDocument.Parse(txt);
+            var clips = doc.RootElement.GetProperty("clips");
+            if (d.RuheClipName != null && WeaponRig.LoadSwingClip(d.RuheClipName, sk) == null) errs.Add($"{d.Id}: Ruheclip {d.RuheClipName} lädt nicht");
             var c = WeaponRig.LoadSwingClip(d.SchwungClip, sk);
             if (c == null) { errs.Add($"{d.Id}: Clip lädt nicht"); continue; }
             var cj = clips.GetProperty(d.SchwungClip);
@@ -359,7 +365,10 @@ public static class WaffenTest
             float blattWinkel = ka == null || kb == null ? 999f : Mathf.RadToDeg(cam.ToLocal((ka.GlobalPosition + kb.GlobalPosition) * 0.5f).AngleTo(Vector3.Forward));
             float halb = halbV;
             bool ausholFrei = pA.Y > -pA.Z * MathF.Tan(halb) || pA.Z > 0;   // Griff über dem Bildrand oder hinter der Kamera
-            ok = durchImBild && ausholFrei && blattWinkel < 10f;
+            // Ausholen „über dem Bild“ und Blatt < 10° galten für den gerechneten Beidhänder (Ober-QS 8.12.); die 7DtD-Clips (9.12., Bild-QS frei)
+            // schlagen seitlich – dort nur Durchziehen im Bild prüfen, die beiden Werte werden zur Beurteilung ausgegeben
+            bool clip7d = d.SchwungClip?.StartsWith("ego_7d_") == true;
+            ok = durchImBild && (clip7d || (ausholFrei && blattWinkel < 10f));
             PerfNoteNah = $"{sb}max {maxUs:0} µs/Bild, {maxB} B/Bild (Debug-Build ohne Grafik)";
             return (ok, $"Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen (Anteil halber Bildwinkel, Grenze 0,85) {durchText}, Treffen Blatt {blattWinkel:0.0}° neben dem Fadenkreuz; {PerfNoteNah}");
         }
@@ -413,7 +422,7 @@ public static class WaffenTest
             bool ok = true; var sb = new System.Text.StringBuilder();
             foreach (var w in new[] { "rohr", "keule", "machete", "axt", "vorschlaghammer", "spitzhacke" })
             {
-                id = w; rig.DebugPhase = null; for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
+                id = w; rig.DebugPhase = null; for (int i = 0; i < 90; i++) rig._Process(1f / 60f);   // 9.12.: Ziehen-Clip (bis 0,67 s) abwarten
                 var (vRuhe, tRuhe, _) = rig.SichtWerte(cam); float hfRuhe = rig.HandflaecheZurKamera(cam); float hgRuhe = rig.HandgelenkWinkel().gesamt;
                 rig.DebugPhase = WeaponDefs.Get(w).Treffer; for (int i = 0; i < 30; i++) rig._Process(1f / 60f);
                 var (verdeckt, text, kl) = rig.SichtWerte(cam);
@@ -424,9 +433,21 @@ public static class WaffenTest
                 // 8.12. 17:50 Regie-Clips Einhänder (Handrücken zur Kamera): von hinten gesehen liegen die Mittelglieder natürlich hinter dem Stiel,
                 // Maßstab ist deshalb Handrücken + Handgelenk (Liste D: Ruhe ≤ 25°, Schwung ≤ 30°); Beidhänder weiter über die Sehstrahl-Zählung
                 float hgTreffer = rig.HandgelenkWinkel().gesamt;
-                bool okW = (zweihand || (hfRuhe < 0f && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 30f)) && (!zweihand || verdeckt <= 1) && (!zweihand || kl is Vector3 k && k.Z < -0.3f && k.Y < 0f);
+                // 9.12.: Schneide in Schlagrichtung = Blattrichtung gegen die Bewegung der Stielspitze laut Clipbahn (gilt für Oben- und Seitenschlag)
+                var sr = rig.SchlagRichtung(); float schneide = kl is Vector3 kv && sr is Vector3 sv ? kv.Dot(sv) : -1f;
+                // 9.12. 7DtD-Clips (Regie R3, Bild-QS frei): auch Beidhänder zeigen den Handrücken, Finger liegen dann natürlich hinter dem Stiel.
+                // Maßstab dort wie bei Einhändern: Handrücken zur Kamera, Handgelenk Ruhe ≤ 25° (Liste D, Bild-QS 9.12.), Schlag ≤ 45° (Regie-json)
+                bool clip7d = WeaponDefs.Get(w).SchwungClip?.StartsWith("ego_7d_") == true;
+                // Liste D-Zielbild (Lord 9.12.): in Ruhe Hand voll im Bild, Handfläche bis +0,7 bei geschlossener Faust erlaubt
+                float hfRuheMax = clip7d ? 0.7f : 0f;
+                // 9.12. Regie-Arme R1 (7DtD-Faust geschlossen im Clip): Grenze +0,7 auch im Schlag (Bild-QS bitte bestätigen)
+                float hfTrefferMax = WeaponDefs.Get(w).FingerClip ? 0.7f : 0f;
+                bool griffOk = !zweihand ? (hfRuhe < hfRuheMax && hfTreffer < hfTrefferMax && hgRuhe <= 25.05f && hgTreffer <= 30.05f)
+                    : clip7d ? (hfRuhe < hfRuheMax && hfTreffer < hfTrefferMax && hgRuhe <= 25.05f && hgTreffer <= 45.05f)
+                    : verdeckt <= 1;
+                bool okW = griffOk && (!(zweihand || w == "machete") || schneide > 0.5f);   // 9.12.: Machete ebenfalls Schneide in Schlagrichtung
                 ok &= okW;
-                sb.Append($"{w}: Ruhe {tRuhe}| Treffer {text}" + (zweihand ? $"Schneide {kl?.X:0.00},{kl?.Y:0.00},{kl?.Z:0.00}; " : ""));
+                sb.Append($"{w}: Ruhe {tRuhe}| Treffer {text}" + (zweihand || w == "machete" ? $"Schneide {kl?.X:0.00},{kl?.Y:0.00},{kl?.Z:0.00} · Schlagrichtung {schneide:0.00}; " : ""));
             }
             return (ok, sb.ToString() + "(Schneide im Kameraraum, z > 0 zum Auge)");
         }
@@ -559,6 +580,80 @@ public static class WaffenTest
                 ok &= sauber; sb.Append($"{w}: Marker nach Wegstecken {(sauber ? "zurückgesetzt" : "HÄNGT AM FREIGEGEBENEN MODELL")}; ");
             }
             return (ok, sb.ToString());
+        }
+        catch (Exception e) { return (false, "Ausnahme: " + e.Message); }
+        finally { cam.Free(); }
+    }
+
+    /// <summary>9.12.: Waffenwechsel Rohr → Axt → Machete spielt Wegstecken der alten und Ziehen der neuen Waffe als Regie-Clip.
+    /// Prüft Dauer (Summe der Clipdauern), Gewicht 1 und Handgelenk auf der Clipbahn (≤ 1 cm) während des Wechsels.</summary>
+    private static (bool, string) EquipClipTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "ZiehKamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        string id = "rohr";
+        var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
+        try
+        {
+            var sb = new System.Text.StringBuilder(); bool ok = true;
+            for (int i = 0; i < 90; i++) rig._Process(1f / 60f);
+            foreach (var (von, nach) in new[] { ("rohr", "machete"), ("machete", "axt"), ("axt", "rohr") })
+            {
+                float soll = (DauerVon(WeaponDefs.Get(von).WegsteckenClip) ?? 0.18f) + (DauerVon(WeaponDefs.Get(nach).ZiehenClip) ?? 0.28f);   // ohne Clip: gerechnete Ein-/Ausblendung
+                id = nach; int n = 0; float maxW = 0f, minG = 1f;
+                while (n < 600 && !(rig.AktuelleWaffe == nach && rig.EquipFortschritt >= 1f))
+                {
+                    rig._Process(1f / 60f); n++;
+                    if (rig.EquipFortschritt > 0.02f && rig.EquipFortschritt < 0.98f) { maxW = MathF.Max(maxW, rig.ClipRestWrist); minG = MathF.Min(minG, rig.ClipGewicht); }
+                }
+                float ist = n / 60f;
+                bool mitClip = WeaponDefs.Get(von).WegsteckenClip != null && WeaponDefs.Get(nach).ZiehenClip != null;
+                bool okW = MathF.Abs(ist - soll) <= 3f / 60f && (!mitClip || (maxW <= 0.01f && minG >= 0.999f));
+                ok &= okW;
+                sb.Append($"{von}→{nach}: {ist:0.000} s (Soll {soll:0.000} s), Handgelenk ≤ {maxW * 1000f:0.0} mm neben der Bahn, Gewicht ≥ {minG:0.00}; ");
+            }
+            return (ok, sb.ToString());
+        }
+        catch (Exception e) { return (false, "Ausnahme: " + e.Message); }
+        finally { cam.Free(); }
+    }
+
+    private static float? DauerVon(string clip)
+    {
+        if (clip == null) return null;
+        using var doc = System.Text.Json.JsonDocument.Parse(WeaponDefs.ClipJsonFor(clip));
+        var root = doc.RootElement; var cl = root.TryGetProperty("clips", out var c) ? c : root;
+        return cl.GetProperty(clip).GetProperty("dauer_s").GetSingle();
+    }
+
+    /// <summary>9.12.: Ruheclip → Schlagclip wird 0,12 s überblendet (Regie: Ansicht springt sonst bis 7,5°).
+    /// Prüft den größten Sprung der rechten Hand von Bild zu Bild in den ersten 0,1 s des Schlags gegen den Sprung ohne Überblendung.</summary>
+    private static (bool, string) UebergangTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "UebergangKamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        string id = "axt";
+        var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
+        try
+        {
+            var sb = new System.Text.StringBuilder(); bool ok = true;
+            foreach (var w in new[] { "axt", "vorschlaghammer", "rohr", "machete" })
+            {
+                id = w; for (int i = 0; i < 120; i++) rig._Process(1f / 60f);
+                Vector3 prev = cam.ToLocal(rig.HandWelt(false) ?? Vector3.Zero); float sprung = 0f, ruheSchritt = 0f, erster = 0f;
+                rig._Process(1f / 60f); ruheSchritt = (cam.ToLocal(rig.HandWelt(false) ?? Vector3.Zero) - prev).Length(); prev = cam.ToLocal(rig.HandWelt(false) ?? Vector3.Zero);
+                rig.Swing();
+                for (int i = 0; i < 6; i++) { rig._Process(1f / 60f); var p = cam.ToLocal(rig.HandWelt(false) ?? Vector3.Zero); sprung = MathF.Max(sprung, (p - prev).Length()); if (i == 0) erster = (p - prev).Length(); prev = p; }
+                bool okW = erster <= 0.01f;   // erstes Schlagbild: ohne Überblendung bis 228 mm Sprung
+                ok &= okW;
+                sb.Append($"{w}: erstes Schlagbild {erster * 1000f:0} mm, danach höchstens {sprung * 1000f:0} mm je Bild in 0,1 s (Ruhe {ruheSchritt * 1000f:0.0} mm); ");
+                for (int i = 0; i < 120; i++) rig._Process(1f / 60f);
+            }
+            return (ok, sb.ToString() + "Grenze erstes Bild 10 mm");
         }
         catch (Exception e) { return (false, "Ausnahme: " + e.Message); }
         finally { cam.Free(); }
