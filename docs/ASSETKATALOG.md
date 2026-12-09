@@ -56,6 +56,8 @@ Master v18 hat Vorrang. Für Lizenzen im fertigen Spiel bleibt `docs/LIZENZEN.md
 
 **Meldeweg bei Neuzugang:** UE legt ab → Verteiler trägt ein (Status `roh`) und benachrichtigt AS (Umwandlung) und die Fachrollen (Hinweis, nicht bauen) → AS meldet `umgewandelt` → Verteiler benachrichtigt Fachrolle (Einbau) und QS (Prüfung). Wer etwas anfängt, sagt dem Verteiler Bescheid, damit es niemand doppelt macht.
 
+**Stellung in der Vorschau (Lord 9.12., Ober-QS Liste S):** Wandmöbel (Schrank, Regal, Kommode, Kamin, Ofen) nie mitten im Raum, auch in Vorschaubildern an der Prüfraumwand, Rückseite ≤ 5 cm Abstand. Bereits freigegebene Möbel nicht neu rendern.
+
 **Hohlräume (TA + Bild-QS, 9.12. 02:43):** Öffnungen, Brennräume, tiefe Hohlräume: Median bei Tageslicht 18–30 (Standardkamera), höchstens Rahmen +5, Ruß neutral R/B ≤ 1,5, 5-%-Wert ≥ 8, Struktur bei 2× Belichtung erkennbar, keine Emission, kein Zusatzlicht, kein zusätzlicher Draw Call; linearer Albedo ≥ 0,06 im QS_CHECK. Präzisiert 03:23: Median/+5/5-%-Wert auf der Rückplatte (Hauptsichtfläche); Wangen/Sturz Median ≥ 10 mit Struktur; Boden innen Albedo ≥ 0,06, von +5 ausgenommen (Licht von außen). Brennräume: Baustein Render.HohlraumFuelllicht statt Probe (TA 04:04, Freigabe Bild-QS offen).
 
 ## 2. Umgewandelter Bestand (Projektdateien `lordsurvival/assets/`)
