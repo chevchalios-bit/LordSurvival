@@ -1,6 +1,6 @@
 # Roadmap LordSurvival
 
-**Stand:** 09.12.2026, 09:25 Uhr · main mit Makarov (#8, #36), Hordennacht-KI (#34, #40, #46), Herstellen nach UL (#44), Haltbarkeit (#37), Türen (#33)  
+**Stand:** 09.12.2026, 11:10 Uhr · main mit Makarov (#8, #36), Hordennacht-KI (#34, #40, #46), Herstellen nach UL (#44), Haltbarkeit (#37), Türen (#33)  
 **Pflege:** Roadmap-Verantwortlicher (Thread „Roadmap für LordSurvival erstellen“). Seite und diese Datei entstehen aus derselben Datei (Projektdateien `roadmap/roadmap_daten.json`, Skript `bauen.py`). Nicht von Hand auseinanderlaufen lassen: Änderungswünsche an den Roadmap-Thread oder den Koordinator.
 
 ## Ziel
@@ -315,9 +315,9 @@ M1-16c/PHYS-01: wanken, stolpern oder fallen je Zone, Wucht und Waffe; 32 nahe Z
 
 ### R26 Spieler: sichtbarer Körper, Bewegung, Sitzen (14.–23.12., Feinschliff 4.–24.1., wackelig)
 
-Spielerfigur v2.1 als sichtbarer Körper in der Ich-Perspektive (A3), Schatten, Sitzen auf Stühlen, Sofas und Bänken (M2-28). Januar: Parkour, Leiter, Klettern und Bewegung am PC abnehmen (M1-04, B41-1).
+Spielerfigur v2.1 als sichtbarer Körper in der Ich-Perspektive (A3), Schatten, Sitzen auf Stühlen, Sofas und Bänken (M2-28). Januar: Parkour, Leiter, Klettern und Bewegung am PC abnehmen (M1-04, B41-1). Vorgemerkt (Lord 9.12.): eigenes Gesicht für die Spielerfigur per MetaHuman Creator oder „Mesh to MetaHuman“ aus Scan oder Fotos, nach dem Grundgerüst; Export in UE 5.8 über den Unreal-Thread, Umwandlung wie beim Händler.
 
-- Hängt ab von: Animation A3, Maßstab-Wächter, PR #12 Sitzmöbel.
+- Hängt ab von: Animation A3, Maßstab-Wächter, PR #12 Sitzmöbel. Für das Gesicht: Lords Epic-Konto in UE 5.8, Scan oder Fotos.
 - Zuständig: Animation, Spiel-Thread
 - Fertig, wenn: Lord spielt am PC, Körper ohne Durchsicht.
 - Stand: Pausiert bis das Grundgerüst steht, Zeiten um eine Woche verschoben.
