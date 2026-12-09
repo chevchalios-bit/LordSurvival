@@ -54,3 +54,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 07:47 Berlin: ENDFREIGABE PR #11 39d6de83 (nur .uid entfernt ggü. 65941a94, Code-QS FREI; merge-tree auf c1047851 sauber, 38 Dateien).
 - 9.12. 07:49 Berlin: #68 Kamin 1×1 f5f367c0 neu abgegeben (auf main, konfliktfrei 29 Dateien); P1 Beifang 15 fremde .uid → Kamin-Thread; Fach-QS läuft.
 - 9.12. 07:51 Berlin: #68 43381739 (Beifang bereinigt, nur Fireplace/Seating .uid neu). Maßstab FREI (P2 Feuer 0,98). Bild-QS GESPERRT: P1 Scheite Wabenmuster, Nah-/Seitenbilder aus >30 m UNGEPRÜFT, P2 Ruß. → Kamin-Thread R3.
+- 9.12. 07:53 Berlin: Code-QS Musterhaus R1f (a248bebd) GESPERRT: P1 ls-gen-3.0-Hash verändert (AE74… statt 37ED…; meine frühere Bestätigung zurückgezogen, 3.0 bleibt bit-gleich, nur 3.1), P1 BlockCatalogTest Rezepte Generator-Stoffe. → POI zu R1g.
