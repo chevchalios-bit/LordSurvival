@@ -173,10 +173,10 @@ void fragment() {
 	float weg_wear = clamp(wear + (wv2 - 0.5) * 0.7, 0.0, 1.0);                               // mal frisch befahren, mal stark zugewachsen
 	// Breite nur nach innen variieren: die Wegmaske endet nach einem Rasterfeld (2 m), breiter → gerade Kante am Rasterrand (Bild-QS #73)
 	float weg_breit = -wv1 * 0.16;                                                              // volle Zufahrt bis schmaler Pfad
-	float weg_e = dirt_road + weg_breit + (n_mid - 0.5) * 0.45 + (g_hi - 0.5) * 0.22;         // ausgefranster Rand
+	float weg_e = dirt_road + weg_breit + (n_mid - 0.8) * 0.45 + (g_hi - 0.5) * 0.22;         // ausgefranster Rand (n_mid liegt bei 0,55–1,08: um 0,8 zentriert, sonst drückt es den Rand bis an die Maskengrenze)
 	// Übergangszone ~30 cm (Bild-QS R2): Erdflecken im Gras statt messerscharfer Kante, feines Rauschen (~12 cm) zersetzt den Rand
 	float weg_fein = wr(wpos.xz * 8.0 + vec2(7.0, 13.0)) * 0.6 + wr(wpos.xz * 3.1 + vec2(2.0, 5.0)) * 0.4;
-	float weg_rand = smoothstep(0.18, 0.56, weg_e + (weg_fein - 0.5) * 0.32);
+	float weg_rand = smoothstep(0.10, 0.45, weg_e + (weg_fein - 0.5) * 0.32);
 	// Mittelstreifen aus der unverrauschten Maske: Spuren laufen parallel, Abstand ~1,5–1,6 m (Ober-QS R2); nur der Außenrand franst.
 	// Einspurige Abschnitte (Fußpfad, Viehtrieb) ohne Mittelstreifen
 	float weg_zwei = weg_test == 3 ? 0.0 : (weg_test == 4 ? 1.0 : smoothstep(0.35, 0.5, wv3));
@@ -187,7 +187,7 @@ void fragment() {
 	float weg_kies = 0.6 * smoothstep(0.62, 0.75, wv1 + 0.25 * bb.g + 0.6 * smoothstep(0.12, 0.3, slope));   // Kies mit Erde gemischt
 	float weg_laub = (ba.r + ba.b) * smoothstep(0.4, 0.6, wv2) * 0.3;   // nur Laubflecken: Waldwege müssen lesbar bleiben
 	if (weg_test == 1) { weg_kies = 0.6; weg_laub = 0.0; } else if (weg_test == 2) { weg_kies = 0.0; weg_laub = 0.3; } else if (weg_test >= 3) { weg_kies = 0.0; }
-	float weg_maske = smoothstep(0.08, 0.3, dirt_road);
+	float weg_maske = smoothstep(0.02, 0.14, dirt_road);   // Maske weit außen: ihre unverrauschte Grenze war die gerade Linie (Bild-QS #73 R2)
 	dirt_m = mix(dirt_m, max(weg, dirt_m * (1.0 - weg_maske)), weg_maske);
 	vec3 c = mix(grass, dirt, dirt_m);
 	float s_rough = 0.93;
@@ -221,7 +221,8 @@ void fragment() {
 		float wb = dirt_m * weg_maske;
 		w[6] += dirt_m * (1.0 - weg_maske) + wb * 0.5 * (1.0 - weg_kies) * (1.0 - weg_laub);
 		w[4] += wb * 0.5 * (1.0 - weg_kies) * (1.0 - weg_laub);
-		w[5] += wb * weg_kies;
+		w[5] += wb * weg_kies * 0.8;
+		w[0] += wb * weg_kies * 0.2;   // Kieswege bewachsen: Grasreste zwischen den Steinen
 		w[1] += wb * weg_laub * (1.0 - weg_kies);
 		// zwei stärkste Lagen
 		int i1 = 0, i2 = 1;
@@ -244,8 +245,11 @@ void fragment() {
 			hb = mix(hb, smoothstep(0.05, 0.95, f + 0.35 * (n2.b - n1.b)), weg_maske * (1.0 - bb.g));
 			a = mix(a1, a2, hb); n = mix(n1, n2, hb);
 		}
-		// Kies auf Wegen gedeckt statt Hochgebirgs-hell (sonst wirkt er wie ein Aufkleber)
-		a.rgb *= 1.0 - 0.4 * weg_kies * weg_maske * dirt_m * (1.0 - bb.g);
+		// Kies auf Wegen grau-braun und dunkler als die Wiese (Bild-QS #73 R2: Median 171/151/101 = Sandweg)
+		float kies_k = weg_kies / 0.6 * weg_maske * dirt_m * (1.0 - bb.g);
+		a.rgb = mix(a.rgb, vec3(dot(a.rgb, vec3(0.3, 0.5, 0.2))) * vec3(1.06, 1.0, 0.90), 0.75 * kies_k) * (1.0 - 0.6 * kies_k);
+		// Waldweg festgetreten: dunkler als das Laub daneben, damit er lesbar bleibt (Bild-QS #73 R2 P2)
+		a.rgb *= 1.0 - 0.3 * weg_maske * dirt_m * (ba.r + ba.b) * (1.0 - weg_kies);
 		// großflächige Helligkeitswolken gegen Gleichförmigkeit
 		a.rgb *= 0.82 + 0.36 * g_lo;
 		// Ödland trocken und ausgeblichen, Hochgebirge grau-kühl (Biome unterscheidbar, QS Bau/Welt)
@@ -268,13 +272,18 @@ void fragment() {
 	}
 	// Leistung (Liste P): Der ganze Straßenteil samt drei Detail-Abtastungen (Risse, Schlaglöcher) läuft nur noch
 	// dort, wo überhaupt Straße liegt. Außerhalb ist road_m null, das Ergebnis also bitgleich.
-	float road_m = 0.0, pothole = 0.0;
+	float road_m = 0.0, pothole = 0.0, road_rau = 0.0;
+	vec2 road_bump = vec2(0.0);
 	vec2 dwx = dFdx(wpos.xz), dwy = dFdy(wpos.xz);   // Ableitungen außerhalb des Zweigs: textureGrad statt texture
+	float a_nah = 1.0 - smoothstep(0.015, 0.06, max(length(dwx), length(dwy)));   // Feinkorn nur, solange ein Pixel < 1,5–6 cm ist (sonst Flimmern)
 	if (COLOR.g > 0.001) {
 		// Asphalt: ausbleichen, Risse (Netz aus zwei Rauschlagen), Schlaglöcher (Erde, sammeln Wasser), Bewuchs aus Rändern und Rissen
 		float n_crk = textureGrad(detail, wpos.xz * 0.21 + vec2(0.57, 0.13), dwx * 0.21, dwy * 0.21).r;
 		float n_pot = textureGrad(detail, wpos.xz * 0.17 + vec2(0.11, 0.62), dwx * 0.17, dwy * 0.17).r;
 		float n_crk2 = textureGrad(detail, wpos.xz * 0.47 + vec2(0.29, 0.41), dwx * 0.47, dwy * 0.47).r;
+		// Rauschtextur liegt bei 0,55–1,08 (siehe Pfützen): auf 0–1 strecken. Vorher lag die Risslinie (0,5) außerhalb
+		// des Wertebereichs (keine Risse) und die Schlaglochschwelle mitten darin (Fahrbahn großteils „Schlagloch“ = helle Flecken mit dunklem Rand)
+		n_crk = (n_crk - 0.55) / 0.53; n_pot = (n_pot - 0.55) / 0.53; n_crk2 = (n_crk2 - 0.55) / 0.53;
 		float cw = 0.012 + 0.035 * wear;
 		float crack = max(1.0 - smoothstep(0.0, cw, abs(n_crk - 0.5)), (1.0 - smoothstep(0.0, cw * 0.8, abs(n_crk2 - 0.5))) * smoothstep(0.4, 0.7, wear));
 		crack *= smoothstep(0.12, 0.45, wear);
@@ -282,10 +291,26 @@ void fragment() {
 		float pot_rim = smoothstep(0.77 - 0.3 * wear, 0.82 - 0.3 * wear, n_pot) * smoothstep(0.3, 0.55, wear) * (1.0 - pothole);
 		float edge_grass = smoothstep(1.0 - wear * 0.9, 1.05 - wear * 0.9, 1.0 - COLOR.g + (n_hi - 0.5) * 0.3) * smoothstep(0.3, 0.7, wear);
 		vec3 worn = asphalt * mix(1.0, 2.1, smoothstep(0.1, 0.9, wear) * (0.6 + 0.4 * n_lo));   // ausgeblichen, grauer
+		// Asphaltstruktur (Bild-QS Musterhaus R1i: Fahrbahn war ein grauer Schleier ohne Körnung):
+		// Gesteinskorn in zwei Größen, ausgewaschene helle Splitter (mehr mit Verschleiß), Fleckigkeit, Flickstellen mit Fugenrand
+		float k1 = wr(wpos.xz * 29.0), k2 = wr(wpos.xz * 7.1 + vec2(5.0, 1.0));
+		float korn = (k1 - 0.5) * a_nah + (k2 - 0.5) * 0.6;
+		float splitt = smoothstep(0.80, 0.86, wr(wpos.xz * 21.0 + vec2(17.0, 3.0))) * a_nah * (0.35 + 0.65 * wear);
+		float fleck = wr(wpos.xz * 0.45 + vec2(2.0, 31.0));
+		float flick_n = wr(wpos.xz * 0.21 + vec2(44.0, 9.0)) + (wr(wpos.xz * 2.3) - 0.5) * 0.04;
+		float flick = smoothstep(0.745, 0.75, flick_n) * smoothstep(0.15, 0.4, wear);
+		float flick_rand = (1.0 - smoothstep(0.0, 0.012, abs(flick_n - 0.7475))) * smoothstep(0.15, 0.4, wear);
+		worn *= (0.82 + 0.36 * fleck) * (1.0 + 0.55 * korn);
+		worn = mix(worn, vec3(0.16, 0.155, 0.15), splitt * 0.55);
+		worn = mix(worn, asphalt * (0.95 + 0.4 * korn), flick);          // Flickstelle: jünger, dunkler, kaum ausgeblichen
+		worn = mix(worn, vec3(0.010), flick_rand * 0.8);                  // Bitumen-Fuge um die Flickstelle
+		road_rau = (k1 - 0.5) * 0.12 * a_nah - 0.08 * flick;
+		float kx = wr((wpos.xz + vec2(0.012, 0.0)) * 29.0), kz = wr((wpos.xz + vec2(0.0, 0.012)) * 29.0);
+		road_bump = vec2(k1 - kx, k1 - kz) * 0.9 * a_nah;                 // Korn als Mikrorelief (Streiflicht)
 		worn = mix(worn, vec3(0.012), crack);
 		worn = mix(worn, grass * 0.8, crack * smoothstep(0.55, 0.9, wear) * smoothstep(0.4, 0.7, n_hi));   // Gras in den Rissen
-		worn = mix(worn, vec3(0.02, 0.018, 0.016), pot_rim);
-		worn = mix(worn, dirt * 0.65, pothole);
+		worn = mix(worn, vec3(0.02, 0.018, 0.016), pot_rim * 0.6);
+		worn = mix(worn, dirt * 0.4, pothole);   // Schlagloch: feuchte, dunkle Erde, nicht heller als der Asphalt
 		road_m = COLOR.g * (1.0 - edge_grass);
 		c = mix(c, worn, road_m);
 	}
@@ -317,22 +342,27 @@ void fragment() {
 	// Rauschtextur liegt bei 0,55–1,08: Pfützen nur in den obersten Werten (Senken), nicht flächig
 	float puddle = wet * max(smoothstep(1.0, 1.05, n_lo) * (COLOR.g * 0.6 + dirt_m * 0.5), pothole * COLOR.g);
 	// Pfützen in den Fahrspuren von Erdwegen (Senken ~1–3 m), nicht auf Kies
-	puddle = max(puddle, wet * weg * weg_maske * (1.0 - weg_kies) * smoothstep(0.66, 0.74, wr(wpos.xz * 0.38 + vec2(9.0, 4.0))));
+	float pf_n = wr(wpos.xz * 0.38 + vec2(9.0, 4.0)) + (wr(wpos.xz * 2.9 + vec2(3.0, 7.0)) - 0.5) * 0.05;
+	float pf_weg = wet * weg * weg_maske * (1.0 - weg_kies);
+	puddle = max(puddle, pf_weg * smoothstep(0.69, 0.72, pf_n));
+	float pf_rand = pf_weg * smoothstep(0.60, 0.70, pf_n);   // nasser, dunkler Rand um die Pfütze
 	// Aue: stehende Pfützen in den Kernen der Schlammsenken, auch bei trockenem Wetter (Ober-QS R40: Aue nicht feucht)
 	float aue_pf = ba.g * smoothstep(0.76, 0.82, g_fl) * buendel * (1.0 - smoothstep(0.08, 0.2, slope));
 	puddle = max(puddle, aue_pf);
 	c = mix(c, c * vec3(0.55, 0.52, 0.45) + vec3(0.004, 0.005, 0.005), aue_pf);   // Wasser über Schlamm: dunkel, leicht trüb
 	wet = max(wet, ba.g * 0.35);                                                // feuchter Auenboden
-	ALBEDO = c * (1.0 - 0.38 * wet);
+	// Pfütze (Bild-/Ober-QS #73 R2: waren hellgraue matte Platten): Wasser über Schlamm fast schwarz, das Bild macht die Spiegelung
+	ALBEDO = c * (1.0 - 0.38 * wet) * (1.0 - 0.35 * pf_rand) * mix(1.0, 0.18, puddle);
 	// nasses Gras bleibt matt (Halme streuen), nasser Asphalt glänzt
-	ROUGHNESS = mix(mix(s_rough, 0.82 + 0.08 * wear, road_m), mix(0.78, 0.42, road_m), wet);
-	ROUGHNESS = mix(ROUGHNESS, 0.12, puddle);
+	ROUGHNESS = mix(mix(s_rough, 0.82 + 0.08 * wear + road_rau, road_m), mix(0.78, 0.42, road_m), wet);
+	ROUGHNESS = mix(mix(ROUGHNESS, 0.3, pf_rand), 0.02, puddle);
 	// Pflanzendecke glänzt kaum (sonst weißer Schleier im Streiflicht), Asphalt/Fels/Nässe wie bisher
 	SPECULAR = mix(0.2, 0.35, max(road_m, max(rock_m, snow_m))) + 0.15 * wet * (0.3 + 0.7 * max(road_m, puddle));
+	SPECULAR = mix(SPECULAR, 0.25, puddle);   // Wasser F0 = 0,02
 	if (scans_aktiv) {
 		// Gelände hat keine Tangenten: Scan-Normal in Weltkoordinaten aufsetzen (u = +x, v = +z)
-		float nd = (1.0 - krone) * mix(1.0, 0.2, puddle) * (1.0 - snow_m * 0.8) * (1.0 - road_m) * (1.0 - rock_m * (1.0 - 0.7 * bb.g));
-		vec3 wn = normalize(wnrm + vec3(s_n.x, 0.0, s_n.y) * nd);
+		float nd = (1.0 - krone) * mix(1.0, 0.0, puddle) * (1.0 - snow_m * 0.8) * (1.0 - road_m) * (1.0 - rock_m * (1.0 - 0.7 * bb.g));
+		vec3 wn = normalize(wnrm + vec3(s_n.x, 0.0, s_n.y) * nd + vec3(road_bump.x, 0.0, road_bump.y) * road_m * (1.0 - puddle));
 		NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
 		// Scan-AO steht für Hohlräume unter Blattgröße: dunkelt Sonne und Himmelslicht gleich ab. Mit 0,3 nur im Schatten
 		// wirkte, fiel der Bodenschatten auf Laub auf 22 % (QS-Maß ≥ 35 %).
