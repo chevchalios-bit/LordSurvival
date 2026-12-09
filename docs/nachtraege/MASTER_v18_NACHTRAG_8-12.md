@@ -72,3 +72,6 @@ Ergänzung Lord 9.12. 05:50 Berlin: „Und schweben sollte der Zaun auch nicht, 
 ## S2. Wandmöbel an die Wand (Lord 9.12. 05:54 Berlin: „Möbel wie Schränke und Kamine sollten nicht mitten im Raum stehen, das macht absolut keinen Sinn, außer die Schränke sind als Raumtrenner gedacht“)
 Schränke, Regale, Kommoden, Kamine, Öfen und andere Wandmöbel stehen an einer Wand (Rückseite ≤ 5 cm, Kamin bündig an Wand/Schornstein). Frei stehende Schränke nur als erkennbarer Raumteiler. Gilt auch für Asset-Vorschaubilder. Verstoß = P1 (Prüfliste S-Stellung).
 Ergänzung Lord 9.12. 05:55 Berlin: „Auch sonst, Möbel nur sinnvoll verteilen, wie es realistisch ist“. Möbel passen zur Raumfunktion, Laufwege ≥ 0,8 m frei, Türen/Fenster nicht verstellt, sinnvolle Gruppen; Grundriss-Draufsicht je Geschoss im QS_CHECK. Verstoß = P1.
+
+## S3. Abwechslung statt gleicher Ausstattung (Lord 9.12. 06:00 Berlin: „Einige Dubletten waren ok, es sollten nicht in jedem Haus die selben Bilder, Bücher pflanzen oder Deko stehen, das darf sich alles gerne hier und da wieder holen, aber mehr Abwechslung ist schöner, das gilt auch für Möbel und sonstiges“)
+Varianten derselben Art sind erwünscht (kein Dubletten-Sperrgrund). Häuser gleicher Art bekommen unterschiedliche Auswahl aus Varianten-Pools; Wiederholung vereinzelt ok, überall dasselbe Teil/dieselbe Anordnung = P1 (Prüfliste S-Vielfalt).
