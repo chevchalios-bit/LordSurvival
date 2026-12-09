@@ -111,33 +111,45 @@ public partial class TerrainManager : Node3D
 
     /// <summary>
     /// ab ls-gen-3.2: Fernkulisse hinter dem Weltrand bis 4 km hinaus (Lord 9.12.: wie das Vorbild, dahinter sichtbares Gelände bis zum Horizont).
-    /// Ein Netz, 64-m-Raster, ohne Kollision und ohne Schatten; am Rand 0,2 m unter dem Gelände (die Schürzen der Chunks verdecken die Fuge).
+    /// Ein Netz, 64-m-Raster, ohne Kollision und ohne Schatten; am Rand 1 m unter dem tiefsten Gelände der Umgebung (die Schürzen der Chunks verdecken die Fuge).
+    /// Innen liegt es als Fernhülle unter dem Gelände (Bild-QS 9.12.: sonst Himmelsstreifen zwischen geladenen Chunks und Fernkulisse).
     /// </summary>
+    public static double LastFarRingMs;
+
     public static MeshInstance3D BuildFarRing(WorldGen w, Material mat, float reach = 4096f, float step = 64f)
     {
+        var sw = System.Diagnostics.Stopwatch.StartNew();
         var L = w.Land; float H = w.Half;
         int n = (int)((2 * (H + reach)) / step);
         float o = -H - reach;
         float Hgt(float x, float z)
         {
-            float cx = Math.Clamp(x, -H, H), cz = Math.Clamp(z, -H, H);
-            return L.FarHeight(x, z, w.Height(cx, cz) - 0.2f);
+            // Fernhülle unter dem echten Gelände (Minimum der Umgebung − 1 m): innen füllt sie Lücken jenseits der Chunk-Sichtweite,
+            // außen läuft sie von dort in die Fernkulisse aus
+            float cx = Math.Clamp(x, -H, H), cz = Math.Clamp(z, -H, H), m = float.MaxValue;
+            for (float dz = -step; dz <= step; dz += 8f)
+                for (float dx = -step; dx <= step; dx += 8f)
+                    m = MathF.Min(m, w.Height(Math.Clamp(cx + dx, -H, H), Math.Clamp(cz + dz, -H, H)));
+            m -= 1f;
+            return x > -H && x < H && z > -H && z < H ? m : L.FarHeight(x, z, m);
         }
         var verts = new List<Vector3>(); var norms = new List<Vector3>(); var idx = new List<int>();
         var map = new int[(n + 1) * (n + 1)];
+        // Höhe je Ecke einmal (Code-QS P2), Normalen aus den Nachbarn im Feld
+        var hf = new float[(n + 1) * (n + 1)];
+        System.Threading.Tasks.Parallel.For(0, n + 1, j => { for (int i = 0; i <= n; i++) hf[j * (n + 1) + i] = Hgt(o + i * step, o + j * step); });
+        float HF(int i, int j) => hf[Math.Clamp(j, 0, n) * (n + 1) + Math.Clamp(i, 0, n)];
         for (int j = 0; j <= n; j++)
             for (int i = 0; i <= n; i++)
             {
                 float x = o + i * step, z = o + j * step;
-                float h = Hgt(x, z);
-                var nr = new Vector3(Hgt(x - step, z) - Hgt(x + step, z), 2f * step, Hgt(x, z - step) - Hgt(x, z + step)).Normalized();
-                map[j * (n + 1) + i] = verts.Count; verts.Add(new Vector3(x, h, z)); norms.Add(nr);
+                var nr = new Vector3(HF(i - 1, j) - HF(i + 1, j), 2f * step, HF(i, j - 1) - HF(i, j + 1)).Normalized();
+                map[j * (n + 1) + i] = verts.Count; verts.Add(new Vector3(x, HF(i, j), z)); norms.Add(nr);
             }
         for (int j = 0; j < n; j++)
             for (int i = 0; i < n; i++)
             {
                 float x0 = o + i * step, z0 = o + j * step;
-                if (x0 >= -H && x0 + step <= H && z0 >= -H && z0 + step <= H) continue;   // innen: echtes Gelände
                 int a = map[j * (n + 1) + i], b = map[j * (n + 1) + i + 1], c = map[(j + 1) * (n + 1) + i], d = map[(j + 1) * (n + 1) + i + 1];
                 idx.Add(a); idx.Add(b); idx.Add(c); idx.Add(b); idx.Add(d); idx.Add(c);
             }
@@ -146,6 +158,7 @@ public partial class TerrainManager : Node3D
         arr[(int)Mesh.ArrayType.Color] = Enumerable.Repeat(new Color(0, 0, 0, 1), verts.Count).ToArray();
         arr[(int)Mesh.ArrayType.Index] = idx.ToArray();
         var mesh = new ArrayMesh(); mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr); mesh.SurfaceSetMaterial(0, mat);
+        LastFarRingMs = sw.Elapsed.TotalMilliseconds;
         return new MeshInstance3D { Name = "Fernkulisse", Mesh = mesh, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
     }
 

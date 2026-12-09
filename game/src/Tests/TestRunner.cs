@@ -125,6 +125,7 @@ public static partial class TestRunner
         Run(SkirtTest);
         Run(RimSteepTest);
         Run(RimInnerTest);
+        Run(FarRingTest);
         Run(RoadKindTest);
         Run(LodNormalTest);
         Run(RoundsSaveTest);
@@ -1310,6 +1311,28 @@ public static partial class TestRunner
         }
         Check("Straßenart je Punkt (RoadKindAtIndex) für den Straßenshader", tot > 0 && hit >= tot * 0.97f && off == 0,
             $"Fahrbahnmitte {hit}/{tot}, abseits ohne Straße {off}/{offTot} gesetzt; je Klasse {string.Join(", ", per.Select(kv => kv.Key + " " + kv.Value))}");
+    }
+
+    /// <summary>Fernkulisse ab 3.2: außen bis 4 km, innen als Hülle unter dem Gelände (keine Himmelsstreifen jenseits der Chunk-Sichtweite), Bauzeit.</summary>
+    private static void FarRingTest()
+    {
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.2" });
+        var mi = TerrainManager.BuildFarRing(w, null); double ms = TerrainManager.LastFarRingMs;
+        var arr = ((ArrayMesh)mi.Mesh).SurfaceGetArrays(0);
+        var v = (Vector3[])arr[(int)Mesh.ArrayType.Vertex]; int tris = ((int[])arr[(int)Mesh.ArrayType.Index]).Length / 3;
+        // Höhenfeld der Hülle (64-m-Raster) gegen das echte Gelände an 2-m-Punkten
+        float step = 64f, o = v[0].X; int n1 = (int)MathF.Round(MathF.Sqrt(v.Length));
+        float worst = float.MinValue; var rng = new Random(3);
+        for (int s = 0; s < 40000; s++)
+        {
+            float x = (float)(rng.NextDouble() * 2 - 1) * (w.Half - 1), z = (float)(rng.NextDouble() * 2 - 1) * (w.Half - 1);
+            float fx = (x - o) / step, fz = (z - o) / step; int i = (int)fx, j = (int)fz; float u = fx - i, t = fz - j;
+            float h = (v[j * n1 + i].Y * (1 - u) + v[j * n1 + i + 1].Y * u) * (1 - t) + (v[(j + 1) * n1 + i].Y * (1 - u) + v[(j + 1) * n1 + i + 1].Y * u) * t;
+            worst = MathF.Max(worst, h - w.Height(x, z));
+        }
+        mi.Free();
+        Check("Fernkulisse ab 3.2: Hülle innen unter dem Gelände, Bauzeit", worst < -0.2f && ms < 400,
+            $"{v.Length} Punkte, {tris} Dreiecke, 1 Zeichenaufruf; Hülle höchstens {worst:0.00} m zum Gelände (40 000 Stichproben); Bauzeit {ms:0} ms");
     }
 
     private static void SkirtTest()
