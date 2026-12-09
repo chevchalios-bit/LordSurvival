@@ -37,3 +37,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 14:53 Berlin: ENDFREIGABE LP-17 P2 b653cf35 (Code-QS FREI, Basis 81d607c3, 3 Dateien). LP-17-PC-Auflage bleibt.
 - 9.12. 14:54 Berlin: main c23f129a = 81d607c3 + LP-17 P2 b653cf35 geprüft.
 - 9.12. 15:09 Berlin: #77 Asphalt R5 16bc0c57 eingegangen (2 Bilder nach Sparregel). Ober-QS-Blick 7D-Vergleich: Ton/Gras ok; nah glatt-gummiartig + Flicken-Polygone P2 bis Bild-QS. Spurrillen = Abhängigkeit Welt-Abstandskarte. An Bild-QS + Code-QS (GrassField, Blutmond-Zeittest einzeln). P-Nachmessung Tageslauf 10.12.
+- 9.12. 15:10 Berlin: Bild-QS #77 R5 GESPERRT 1 P1 (Grasriss = grüner Schlauch/Band statt dunkler Riss mit Halmen); übrige P1 erledigt. P2 Brandfleck-Hof, Scherben-Flicken, gummiartig nah. An TA.
