@@ -138,6 +138,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     /// <summary>Rauchtest-Abschnitte beim Kistenöffnen (Leistungsprüfer 9.12.: erstes Öffnen 30 ms am PC).</summary>
     private double BoxLootMs, BoxBindMs, BoxOpenMs, HudHideMs;
     private int WarmSounds;
+    private double WarmShapeMs;
     /// <summary>Alle Knoten: im Baum plus verwaiste (ein Fenster, das nur ein- oder ausgehängt wird, zählt nicht als neu).</summary>
     private static long NodesTotal() => (long)(ulong)Performance.GetMonitor(Performance.Monitor.ObjectNodeCount) + (long)(ulong)Performance.GetMonitor(Performance.Monitor.ObjectOrphanNodeCount);
     private static int CountNodes(Node n) { if (n == null) return 0; int c = 1; foreach (var ch in n.GetChildren()) c += CountNodes(ch); return c; }
@@ -146,6 +147,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     {
         var swWarm = System.Diagnostics.Stopwatch.StartNew();
         _uiLayer.AddChild(new UI.Kit.UiWarm());   // alle Gegenstandsbilder, Symbole und Schriftglyphen vorab (Leistungsprüfer PC-Lauf 18:31)
+        WarmShapeMs = UI.Build.ShapeMenu.WarmLabels();   // Formenmenü-Beschriftungen (Regex, Maße) nicht erst beim ersten Öffnen
         WarmSounds = LordSurvival.Audio.AudioHub.WarmUi("kiste_", "rucksack_", "fenster_", "gegenstand_", "lagerkiste_");   // erster Klang ohne Hänger
         WarmMs = swWarm.Elapsed.TotalMilliseconds;
         if (_boxWin == null)
