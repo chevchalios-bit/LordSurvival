@@ -186,7 +186,7 @@ internal static class Musterhaus
         { var (x, z) = L(6, 0); StepsAt(w, p, (x, z), (0, -1), BMat.Holz, 0, PlinthMat); p.Leaves.Add((new Vector2(x + 0.5f, z + 0.5f), new Vector2(0, -1), Y, false)); }
 
         Einrichtung(b, p, r);
-        Grundstueck(w, b, p);
+        MusterhausAussen.Aussen(w, p, b, p.X0, p.Z0, r);   // Fassade/Grundstück/Haustechnik (Helfer-Thread, Lord 9.12. 11:24)
     }
 
     // ------------------------------------------------------------------ Einrichtung (S13–S18)
@@ -319,8 +319,6 @@ internal static class Musterhaus
         Prop(3.0f, fl + 1.5f, 5.63f, new Vector3(0.5f, 0.4f, 0.03f), "Bilderrahmen", Mat.Wood);
 
         // zwei Erdgeschossfenster von außen vernagelt (S: bewohnt-verlassen, ref_02)
-        Lit(0.35f, fl + 1.0f, 7.5f, new Vector3(0.03f, 1.0f, 1.1f), "Brett vernagelt", Mat.Wood);
-        Lit(W + 0.64f, fl + 1.0f, 2.5f, new Vector3(0.03f, 1.0f, 1.1f), "Brett vernagelt", Mat.Wood);
         // Flur (vorn rechts): Kommode, Bild, kleiner Teppich, Garderobe
         if (!M("kommode_1", 4.855f, fl, 7.45f, E)) Furn(p, "Kommode", R(4.6f, 6.9f, 5.05f, 8.0f), 0.85f, Wd, fl);
         Lit(4.85f, fl + 0.85f, 7.2f, new Vector3(0.3f, 0.3f, 0.3f), "Laterne", Mat.Steel);
