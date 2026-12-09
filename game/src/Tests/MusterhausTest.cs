@@ -31,7 +31,7 @@ public static class MusterhausTest
                     n++;
                     Musterhaus.Prepare(b);
                     var p = PoiBlocks.Design(w, b, null, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + i) + 0xB10C)));
-                    var z = Musterhaus.ZaunCheck(p, (x, zz) => w.Height(x, zz));
+                    var z = MusterhausAussen.ZaunCheck(p, (x, zz) => w.Height(x, zz));
                     felder += z.felder; fuss = MathF.Max(fuss, z.fuss); eck = MathF.Max(eck, z.eck); enden += z.enden;
                     // Brennzelle: Schornsteinzelle hinter der Giebelwand auf Fußbodenhöhe, Zelle und Öffnung frei, kein Teil darin
                     var fc = (p.X0 + 4, p.Yg, p.Z0 - 1); var oc = (p.X0 + 4, p.Yg, p.Z0);

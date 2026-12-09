@@ -222,8 +222,9 @@ public partial class PoiVorschau : Node3D
         var (sEnd, sGap) = PoiBlocks.StairCheck(w, p);
         if (muster)
         {
-            var z = Musterhaus.ZaunCheck(p, (x, zz) => PoiBlocks.PreviewPlinth is float pp ? p.Yg - pp : w.Height(x, zz));
+            var z = MusterhausAussen.ZaunCheck(p, (x, zz) => PoiBlocks.PreviewPlinth is float pp ? p.Yg - pp : w.Height(x, zz));
             GD.Print($"PoiVorschau Zufahrt (S-Straße): Einfahrt (3 Spuren) vom Zaun bis auf die Straße {Musterhaus.ZufahrtLaenge:0.0} m, Haustürweg vom Tor bis auf die Straße {Musterhaus.WegLaenge:0.0} m");
+            GD.Print($"PoiVorschau Außenvariante: {MusterhausAussen.LetzteVariante}; Haustechnik-Anker: {string.Join(", ", MusterhausAussen.Anker.Select(a => a.art))}");
             GD.Print($"PoiVorschau Zaun (Nachtrag S-Anschluss): {z.felder} Felder, {z.ecken} Ecken, Fußspalt max {z.fuss * 100:0} cm, Eckspalt max {z.eck * 100:0} cm, offene Enden {z.enden}");
         }
         GD.Print($"PoiVorschau Treppen (Nachtrag R): letzte Steigung max {sEnd:0.00} m, Spalt unter Unterbau max {sGap:0.00} m");
