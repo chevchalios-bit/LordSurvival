@@ -24,6 +24,15 @@ Die Zone ist 128 m breit, wie vom Welt-Thread vorgeschlagen. Der Schub von 3 m/s
 - Je Bild ein Max/Abs/Clamp, ohne Strahlung kein weiterer Aufruf. 0 B Belegung.
 - Die Meldung kommt nur alle 6 s, ein String-Literal ohne Formatierung.
 
+## V Bauweise wie Vorbild (7 Days)
+- 7 Days: Am Weltrand liegt eine Strahlungszone, die Schaden macht. Wer weitergeht, stirbt. Dahinter gibt es eine harte Grenze und sichtbare Ferne. Einen Schub gibt es dort nicht.
+- Bei uns:
+  - Die Strahlungszone mit ansteigendem Schaden ist gleich aufgebaut.
+  - Die harte Grenze bleibt KeepInWorld.
+  - Die Fernkulisse kommt vom Welt-Thread (ls-gen-3.2).
+- Abweichung: Der Schub zur Mitte bis 3 m/s kommt zusätzlich hinzu, nach Lords Plan (plan_weltrand, „Klingt gut“, 10:15Z, Nachtrag S9).
+- Umsetzung: technisch als Spielerwirkung je Bild wie im Vorbild (Strahlungsbiom/Buff). Es gibt keine Wand und keinen Kollisionskörper.
+
 ## Master-Abgleich
-- Die Weltgrenze war bisher nur ein Festsetzen (KeepInWorld). Die Strahlungszone kommt nach Lords Entscheidung 9.12. 10:15 neu hinzu und gehört als Nachtrag in den Master (Ober-QS).
+- Die Weltgrenze war bisher nur ein Festsetzen (KeepInWorld). Die Strahlungszone kommt nach Lords Entscheidung 9.12. 10:15 neu hinzu und steht als Nachtrag S9 im Master.
 - Offen nach dem Grundgerüst: Strahlungsanzeige im HUD, Geigerzähler-Klang.
