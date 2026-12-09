@@ -67,3 +67,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:08 Berlin: [Maßstab] spieler_arme.glb hand_glatt (#70 5c577cae) FREI: 140 Punkte ≤5,3 mm nur Handfläche/Fingergrund, Hüllquader unverändert, Handlänge 0,203. (Abweichung Zählung 164/4,7 Waffen vs. 140/5,3 Maßstab: Messmethode, unkritisch, beide innerhalb Auflage.)
 - 9.12. 11:09 Berlin: S-Straße R3 (gs9sol 3cf9d89b) eingegangen → Bild-QS + Code-QS. Code-QS prüft 3.0-Ortswert E72750182FC17E92 (Behauptung: kommt aus main) auf reinem main-Worktree; Hash30 Landschaft unverändert.
 - 9.12. 11:09 Berlin: Bau/Welt R64c S-Straße R3 FREI (S-Straße, V); P1 Tankstelle Lindendorf Platte Ecke rechts vorn ~0,3 m hohl → Stadtplaner schüttet bis an Ecken an. Weltrand separat (3.2).
+- 9.12. 11:10 Berlin: Bild-QS S-Straße R3 GESPERRT: P1 Wohnhaus-Plattenweg im Bild nicht erkennbar; P2 Aufkleber-Flecken Fahrbahn huette_tuer; V Tankstelle Platzhalter (POI-Bauer 2). → R3b beim Stadtplaner.
