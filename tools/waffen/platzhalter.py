@@ -87,7 +87,8 @@ def nails(z, r, n, m):
 
 # --- Holzkeule: 0,62 m, verdickt, ein paar Nägel
 reset(); parts.clear()
-cyl(0.017, 0.2, 0, HOLZ(), r2=0.02); cyl(0.02, 0.42, 0.2, HOLZ(), r2=0.042)
+# Griff wie ein echter Knüppel verjüngt (Regie 9.12.: Faust umschließt sichtbar erst bei ~30 mm), Knauf am Ende
+cyl(0.019, 0.012, 0, HOLZ(), r2=0.0155); cyl(0.0155, 0.24, 0.012, HOLZ(), r2=0.016); cyl(0.016, 0.368, 0.252, HOLZ(), r2=0.042)
 nails(0.47, 0.04, 7, ROST())
 finish('keule', (0, 0, 0.09), blade=((0, 0, 0.35), (0, 0, 0.62)))
 
