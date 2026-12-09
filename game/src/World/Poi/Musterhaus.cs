@@ -129,7 +129,7 @@ internal static class Musterhaus
             Zarge(dx, dz, Y, ax);
             // Seitenstücke der Zarge an Außentüren: deckt die Stirn der gestrichenen Außenschalung in der Laibung (R1l)
             foreach (float sgn in new[] { -1f, 1f })
-                p.Props.Add((new Vector3(dx + 0.5f + (ax ? sgn * 0.475f : 0), Y + 1.0f, dz + 0.5f + (ax ? 0 : sgn * 0.475f)), ax ? new Vector3(0.05f, 2.0f, 0.27f) : new Vector3(0.27f, 2.0f, 0.05f), "Tuerzarge", Mat.Wood));
+                p.Props.Add((new Vector3(dx + 0.5f + (ax ? sgn * 0.485f : 0), Y + 1.0f, dz + 0.5f + (ax ? 0 : sgn * 0.485f)), ax ? new Vector3(0.03f, 2.0f, 0.27f) : new Vector3(0.27f, 2.0f, 0.03f), "Tuerzarge", Mat.Wood));   // innen ±0,47 > Blatt ±0,46 (Bau/Welt R73)
         }
         // Bild-QS R1k P1 (Durchsicht über dem Türblatt): Blatt 1,92 m hoch, Öffnung 2,00 m. Zargen-Kopfstück 5 cm unter dem Sturz über die
         // ganze Wanddicke schließt den Streifen (Türblatt schlägt darunter an)
@@ -151,10 +151,10 @@ internal static class Musterhaus
         {
             var (hx, hz) = L(6, 7);
             p.Deko.Add((new Vector3(hx + 0.06f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2"));
-            p.Deko.Add((new Vector3(hx - 0.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));
+            p.Deko.Add((new Vector3(hx - 0.016f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));
             // Seite x 7 nur über z 7–8 offen (darunter Lauf 1); ab z 8 liegt dort die Decke (7, 8) mit der Nischenbrüstung – kein doppeltes Geländer (R1k)
             p.Deko.Add((new Vector3(hx + 0.94f, Y + 2, hz), new Vector2(0, 1), "handlauf:1:1"));
-            p.Deko.Add((new Vector3(hx + 1.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));   // Wange ganz: deckt die hohle Laufunterseite über Lauf 1 (Bild-QS R1k schwarzer Schlitz)
+            p.Deko.Add((new Vector3(hx + 1.016f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));   // Wange ganz: deckt die hohle Laufunterseite über Lauf 1 (Bild-QS R1k schwarzer Schlitz)
             // Lauf 1 (x 7, Antritt z 9 → z 7): Wandhandlauf an der Außenwand (Bild-QS R1j P1), Halter zur Wand (+x)
             var (wx, wz) = L(8, 9);
             p.Deko.Add((new Vector3(wx + 0.375f - 0.07f, Y, wz), new Vector2(0, -1), "handlauf:2:2:wand"));
@@ -567,53 +567,6 @@ internal static class Musterhaus
             Add(new Vector3(cx + ox * 0.04f, (h0 + h1) / 2, cz + oz * 0.04f), new Vector3(0.2f, h1 - h0, 0.2f));
     }
 
-    /// <summary>Gartenschuppen 3 × 3 Zellen aus Holz mit Pultdach und offener Tür.</summary>
-    /// <summary>Prüfliste S-Anschluss (Lord 9.12.): misst am fertigen Plan unabhängig vom Aufbau je Zaunfeld/-ecke den Spalt zwischen Lattenunterkante
-    /// und Gelände unter der Lattenlinie (Sockelbrett/-beton zählt als Boden, wenn es bis ins Gelände reicht) und je Ecke den Spalt zum Nachbarfeld beider Schenkel.
-    /// Rückgabe: Felder, Ecken, größter Fußspalt (m), größter Eckspalt (m), offene Enden.</summary>
-    public static (int felder, int ecken, float fuss, float eck, int enden) ZaunCheck(Plan p, Func<float, float, float> ground)
-    {
-        int latten = Blocks.Find("lz_8_6_0_r"), corner = Blocks.Find("lze_8");
-        float Low(Rect2 q) => MathF.Min(MathF.Min(ground(q.Position.X, q.Position.Y), ground(q.End.X, q.Position.Y)), MathF.Min(ground(q.Position.X, q.End.Y), ground(q.End.X, q.End.Y)));
-        bool Fence((int x, int y, int z) c) => p.Cells.TryGetValue(c, out var cl) && ((int)cl.Shape == latten || (int)cl.Shape == corner);
-        bool Post(float x, float z, float y0, float y1) => p.Props.Any(pr => (pr.name is "Zaunpfosten" or "Torpfosten") && MathF.Abs(pr.c.X - x) <= pr.s.X / 2 + 0.02f && MathF.Abs(pr.c.Z - z) <= pr.s.Z / 2 + 0.02f
-            && pr.c.Y - pr.s.Y / 2 <= y0 + 0.02f && pr.c.Y + pr.s.Y / 2 >= y1 - 0.02f);
-        int felder = 0, ecken = 0, enden = 0; float fuss = 0, eck = 0;
-        // Außennormalen der Lattenlinie je Zelle: Feld aus Drehung (am Rand +z, gedreht), Ecke aus beiden Schenkeln
-        static (int x, int z) N(int rot) { var d = Blocks.RotateDir(new Vector3(0, 0, 0.5f), rot); return ((int)MathF.Round(d.X * 2), (int)MathF.Round(d.Z * 2)); }
-        foreach (var (k, cl) in p.Cells)
-        {
-            bool isC = (int)cl.Shape == corner;
-            if ((int)cl.Shape != latten && !isC) continue;
-            var outs = new List<(int x, int z)> { N(cl.Rot) };   // Feld „am Rand“: Latten an der +z-Kante; lze: Schenkel an +z und +x
-            if (isC) { var dx = Blocks.RotateDir(new Vector3(0.5f, 0, 0), cl.Rot); outs.Add(((int)MathF.Round(dx.X * 2), (int)MathF.Round(dx.Z * 2))); }
-            if (isC) ecken++; else felder++;
-            foreach (var o in outs)
-            {
-                var strip = ZaunStreifen(k.x, k.z, o);
-                float lo = Low(strip), gap = k.y - lo;
-                var sc = strip.GetCenter();
-                bool sockel = p.Props.Any(pr => (pr.name is "Sockelbrett" or "Zaunsockel") && MathF.Abs(pr.c.X - sc.X) < pr.s.X / 2 && MathF.Abs(pr.c.Z - sc.Y) < pr.s.Z / 2
-                    && pr.c.Y - pr.s.Y / 2 <= lo + 0.02f && pr.c.Y + pr.s.Y / 2 >= k.y - 0.01f);
-                if (!sockel) fuss = MathF.Max(fuss, gap);
-                // Enden der Lattenlinie: beide Richtungen entlang der Linie (senkrecht zu o)
-                foreach (var d in new[] { (o.z, -o.x), (-o.z, o.x) })
-                {
-                    var nb = (k.x + d.Item1, k.y, k.z + d.Item2);
-                    if (isC && outs.Any(q => q == (d.Item1, d.Item2))) continue;   // Schenkelende in der Ecke trifft den anderen Schenkel
-                    var bx = new Vector2(k.x + 0.5f + d.Item1 * 0.5f + o.x * 0.45f, k.z + 0.5f + d.Item2 * 0.5f + o.z * 0.45f);
-                    bool same = Fence(nb);
-                    bool step = !same && (Fence((nb.Item1, k.y + 1, nb.Item3)) || Fence((nb.Item1, k.y - 1, nb.Item3)));
-                    if (same) { if (isC) eck = MathF.Max(eck, 0); continue; }
-                    if (step && Post(bx.X, bx.Y, k.y, k.y + 1)) continue;
-                    if (!step && Post(bx.X, bx.Y, k.y, k.y + 1)) continue;   // Tor, Einfahrt
-                    enden++; if (isC) eck = MathF.Max(eck, 1f);
-                }
-            }
-        }
-        return (felder, ecken, fuss, eck, enden);
-    }
-
     /// <summary>Lattenlinie eines Zaunfelds „am Rand“: 0,1-m-Streifen an der Außenkante der Zelle (Außennormale o).</summary>
     internal static Rect2 ZaunStreifen(int cx, int cz, (int x, int z) o) => o switch
     {
@@ -698,7 +651,7 @@ internal static class Musterhaus
                         var pos = new Vector3(p.X0 + (alongX ? mid : n), y0 + dy + 0.5f, p.Z0 + (alongX ? n : mid));
                         var size = alongX ? new Vector3(len, 1f, T) : new Vector3(T, 1f, len);
                         // Putz gestrichen (Scan mittelgrau, wirkte roh wie Beton): Küche cremeweiß, Bad hell blaugrau
-                        var c = stoff switch { "PutzKueche" => (1.62f, 1.50f, 1.22f), "PutzBad" => (1.45f, 1.55f, 1.62f), _ => (1f, 1f, 1f) };
+                        var c = stoff switch { "PutzKueche" => (1.62f, 1.50f, 1.22f), "PutzBad" => (1.45f, 1.55f, 1.62f), _ => rid == 3 ? (1.30f, 1.08f, 0.72f) : (1f, 1f, 1f) };   // Kinderzimmer warm getönt (Bild-QS R1l P2: Eltern/Kinder gleicher Ton)
                         var bm = stoff.StartsWith("Putz") ? "Putz" : stoff;
                         p.Deko.Add((pos, new Vector2(0, 1), FormattableString.Invariant($"farbe:{c.Item1:0.000}:{c.Item2:0.000}:{c.Item3:0.000}:0.90:{size.X:0.000}:{size.Y:0.000}:{size.Z:0.000}:bmat_{bm}_{rid}")));
                     }
