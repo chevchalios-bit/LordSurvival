@@ -98,6 +98,7 @@ public static partial class TestRunner
         Run(RuralDoorsTest);
         Run(RauchfangTest);
         Run(DachentwaesserungTest);
+        Run(HausKennungTest);
         Run(VorbildHpTest);
         Run(SeatingTest);
         Run(FireplaceTest);
@@ -2577,6 +2578,38 @@ public static partial class TestRunner
         }
         Check("Dachentwässerung (Lord 9.12.): Rinne am Überstand, Ende, Ablauf, Knie, Fallrohr, Auslauf schließen an", problems.Count == 0,
             problems.Count == 0 ? $"{keys.Length} Formen; Ablauf x 0,15 / z 0,395 → Knie → Fallrohr an der Wand z 0,94, Ø 9 cm" : string.Join("; ", problems.Take(8)));
+    }
+
+    private static void HausKennungTest()
+    {
+        // TA/Ober-QS 9.12.: Lackfarbe je Haus statt 16-m-Weltzelle → Haus-Kennung je Gebäude in CUSTOM0.g (RGBA8), 0 = ohne Haus
+        var problems = new List<string>();
+        var st = new Structure(0, "haustest", 1);
+        st.HausTag = Structure.HausHash(new Vector3(12.5f, 0, -40f));
+        int a = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)Blocks.Find("block"), Mat = Mat.Wood, Block = (sbyte)BMat.HolzGestrichen, C = new Vector3(0.5f, 0.5f, 0.5f), S = Vector3.One });
+        st.HausTag = 0;
+        int c = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)Blocks.Find("block"), Mat = Mat.Wood, Block = (sbyte)BMat.HolzGestrichen, C = new Vector3(1.5f, 0.5f, 0.5f), S = Vector3.One });
+        byte h = st.Pieces[a].Haus;
+        if (h == 0) problems.Add("Teil im Haus ohne Kennung");
+        if (st.Pieces[c].Haus != 0) problems.Add("Teil nach dem Haus erbt die Kennung");
+        var arr = Structure.BuildArrays(st.Pieces, null);
+        var mb = arr.Values.FirstOrDefault(m => m.C0 != null);
+        if (mb == null) problems.Add("kein CUSTOM0 im Netz");
+        else
+        {
+            if (mb.C0.Count > mb.Count * 4) problems.Add($"CUSTOM0 {mb.C0.Count} Byte für {mb.Count} Punkte");
+            while (mb.C0.Count < mb.Count * 4) mb.C0.Add(0);   // wie Commit: fehlende Punkte = 0
+            int withH = 0, zero = 0, other = 0;
+            for (int i = 0; i < mb.C0.Count / 4; i++) { byte g = mb.C0[i * 4 + 1]; if (g == h) withH++; else if (g == 0) zero++; else other++; if (mb.C0[i * 4] != 0 || mb.C0[i * 4 + 2] != 0 || mb.C0[i * 4 + 3] != 0) other++; }
+            if (withH != 36 || zero != 36 || other != 0) problems.Add($"Punkte mit Kennung {withH}, ohne {zero}, falsch {other} (erwartet 36/36/0)");
+        }
+        // Kennung fest je Lage und gestreut
+        var seen = new HashSet<byte>();
+        for (int i = 0; i < 64; i++) { byte k = Structure.HausHash(new Vector3(i * 23.5f, 0, i * -17f)); if (k == 0) problems.Add("Kennung 0"); seen.Add(k); }
+        if (Structure.HausHash(new Vector3(12.5f, 0, -40f)) != h) problems.Add("Kennung nicht fest");
+        if (seen.Count < 50) problems.Add($"nur {seen.Count} verschiedene Kennungen bei 64 Häusern");
+        Check("Haus-Kennung in CUSTOM0.g (TA Lackfarbe je Haus)", problems.Count == 0,
+            problems.Count == 0 ? $"Kennung {h}, 36 Punkte mit / 36 ohne, 4 Byte je Punkt, {seen.Count}/64 verschieden" : string.Join("; ", problems.Take(6)));
     }
 
     private static void RauchfangTest()

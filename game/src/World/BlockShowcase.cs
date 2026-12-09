@@ -62,6 +62,7 @@ public partial class BlockShowcase : Node3D
                 placed.Add((ids[i], new Vector3((cx - cols / 2f) * 1.6f, 0, -cz * 1.6f), rot));
             }
         }
+        st.HausTag = Structure.HausHash(Vector3.Zero);   // Vorschau = ein Haus: Lack/Tapete einheitlich (CUSTOM0.g)
         var hps = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f };
         for (int sg = allStages ? 0 : stage; sg <= (allStages ? 4 : stage); sg++)
             for (int pi = 0; pi < placed.Count; pi++)
