@@ -124,6 +124,7 @@ public static partial class TestRunner
         Run(LyingPoseTest);
         Run(SkirtTest);
         Run(RimSteepTest);
+        Run(RimInnerTest);
         Run(LodNormalTest);
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
@@ -1252,6 +1253,38 @@ public static partial class TestRunner
         GD.Print("Randsteilheit 3.2 (max/p99 je Seed): " + string.Join(", ", rows));
         Check("Weltrand ohne Wand ab ls-gen-3.2 (Steigung auf 8 m in den letzten 64 m ≤ 0,95, 20 Seeds; Flüsse/Seen stimmig)", worst <= 0.95f && bad.Count == 0,
             $"schlimmster {worstSeed} {worst:0.00}; vorher 3.1 LORD-16 max {old.max:0.00}/p99 {old.p99:0.00}" + (bad.Count > 0 ? "; " + string.Join("; ", bad.Take(5)) : ""));
+    }
+
+    /// <summary>ls-gen-3.2 ändert nur den Randstreifen der Großlandschaft: 8-m-Gelände, Seen und Orte im Inneren gleich wie 3.1.
+    /// Straßen/Gebäude dürfen abweichen: Autobahnen laufen bis an den Kartenrand und werden dort anders geführt, danach läuft die Zufallsfolge anders.</summary>
+    private static void RimInnerTest()
+    {
+        string[] seeds = { "LORD-16", "A1", "C3", "H8", "V18" };
+        var rows = new List<string>(); bool ok = true;
+        foreach (var seed in seeds)
+        {
+            var a = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.1" });
+            var b = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.2" });
+            float inner = a.Half - Landscape.SoftRimWidth;
+            int hd = 0, hn = 0;
+            for (float z = -inner; z <= inner; z += 8f)
+                for (float x = -inner; x <= inner; x += 8f)
+                { hn++; if (MathF.Abs(a.Land.HeightAt(x, z) - b.Land.HeightAt(x, z)) > 1e-4f || MathF.Abs(a.Land.WaterAt(x, z) - b.Land.WaterAt(x, z)) > 1e-4f) hd++; }
+            int lakesIn = 0, lakesSame = 0;
+            for (int l = 0; l < a.Land.Lakes.Count; l++)
+            {
+                var la = a.Land.Lakes[l]; var lb = b.Land.Lakes[l];
+                if (MathF.Max(MathF.Abs(la.Cx), MathF.Abs(la.Cz)) > inner - 150f) continue;
+                lakesIn++; if (MathF.Abs(la.Level - lb.Level) < 1e-4f && la.Cells.Count == lb.Cells.Count) lakesSame++;
+            }
+            static string S(WorldGen w) => string.Join(";", w.Settlements.Select(s => $"{s.Type}:{s.Name}:{s.Pos.X:0.0},{s.Pos.Y:0.0}"));
+            bool sEq = S(a) == S(b);
+            int ba = a.Settlements.Sum(s => s.Buildings.Count), bb = b.Settlements.Sum(s => s.Buildings.Count);
+            rows.Add($"{seed}: Gelände {hd}/{hn} anders, Seen innen {lakesSame}/{lakesIn} gleich, Orte {(sEq ? "gleich" : "ANDERS")} ({b.Settlements.Count}); Info Gebäude {ba}/{bb}, Straßen {a.Roads.Count}/{b.Roads.Count}");
+            ok &= hd == 0 && lakesSame == lakesIn && sEq;
+        }
+        GD.Print("Rand 3.2 innen gegen 3.1: " + string.Join(" | ", rows));
+        Check("ls-gen-3.2 Großlandschaft innen gleich 3.1 (8-m-Gelände und Wasser bis 384 m vor dem Rand, Seen, Orte; 5 Seeds)", ok, string.Join(" | ", rows));
     }
 
     private static void SkirtTest()
