@@ -109,7 +109,7 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - Quelle Scans: lordsurvival/assets/texturen/materialien/boden_cc0/ (15 CC0-Böden, Asset-Thread); Shader: TA. Prüfung: Liste E/A – Fernbild und Schrägbild aus Höhe Pflicht, sichtbare Wiederholung oder harte Übergangslinie = P1.
 
 ## S11 Möbel im Blockraster des Vorbilds (Lord 9.12. 14:30 Berlin, FESTE REGEL)
-- Jedes Möbel und jede Station belegt eine Stellfläche in ganzen Blöcken wie das 7-Days-Vorbild: Doppelbett 2×3, Stuhl 1×1, Tisch 1×1 oder 1×3 je nach Tisch; ebenso Badewanne, Schränke, Sessel, Theken usw. Maßgeblich ist die Blockbelegung des Vorbilds (Lords 7DtD-Config, blocks.xml multiBlockDim; Maßstab-Wächter liest nur).
+- Jedes Möbel und jede Station belegt eine Stellfläche in ganzen Blöcken wie das 7-Days-Vorbild: Doppelbett 2×2 (Lord 14:35 bestätigt Vorbild bed02 statt Beispiel 2×3), Stuhl 1×1, Tisch 1×1 oder 1×3 je nach Tisch; ebenso Badewanne, Schränke, Sessel, Theken usw. Maßgeblich ist die Blockbelegung des Vorbilds (Lords 7DtD-Config, blocks.xml multiBlockDim; Maßstab-Wächter liest nur).
 - Das Modell füllt seine Blockfläche stimmig aus (nicht winzig in großer Zelle, nicht über die Zelle hinaus); Lage, Drehen und Kollision rasten auf das Blockraster.
 - Asset-Verteiler führt im Katalog je Möbel die Stellfläche B×T(×H) in Blöcken + Vorbildbeleg. Inneneinrichter und POI-Bauer setzen Möbel nur auf ganze Blockzellen.
 - Prüfung: Liste M – Stellfläche in Blöcken ≠ Vorbild oder Modell passt nicht in seine Zellen = P1. Gilt auch für schon freigegebene Möbel (Neuprüfung vor Einbau).
