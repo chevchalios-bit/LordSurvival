@@ -123,6 +123,7 @@ public static partial class TestRunner
         Run(SaveAbortTest);
         Run(LyingPoseTest);
         Run(SkirtTest);
+        Run(RimSteepTest);
         Run(LodNormalTest);
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
@@ -1212,6 +1213,45 @@ public static partial class TestRunner
                 if ((a > 0.32f) != (b > 0.32f)) flips++;
             }
         Check("Gelände-Normalen passen zur Detailstufe (kein Sägezahn am Steilhang)", spread < 0.25f && flips == 0, $"Streuung {spread:0.000} (alt 0,518), Wechsel steil/flach {flips} (alt 48)");
+    }
+
+    /// <summary>Randsteilheit (Bau/Welt P1 9.12. „Kerbe am Weltrand“): größte Steigung auf 8 m in den letzten 64 m vor dem Kartenrand.</summary>
+    public static (float max, float p99) RimSteepness(WorldGen w)
+    {
+        var v = new List<float>();
+        float H = w.Half;
+        for (float a = -H + 4; a <= H - 12; a += 2)
+            for (float d = 0; d < 64; d += 2)
+            {
+                // vier Seiten: (Rand senkrecht, entlang)
+                foreach (var (x, z, nx, nz) in new[] { (-H + d, a, 1f, 0f), (H - d, a, -1f, 0f), (a, -H + d, 0f, 1f), (a, H - d, 0f, -1f) })
+                {
+                    float h0 = w.Height(x, z);
+                    float g1 = MathF.Abs(w.Height(x + nx * 8f, z + nz * 8f) - h0) / 8f;   // quer zum Rand
+                    float g2 = MathF.Abs(w.Height(x + nz * 8f, z + nx * 8f) - h0) / 8f;   // entlang des Randes (Talausgänge)
+                    v.Add(MathF.Max(g1, g2));
+                }
+            }
+        v.Sort();
+        return (v[^1], v[(int)(v.Count * 0.99f)]);
+    }
+
+    private static void RimSteepTest()
+    {
+        string[] seeds = { "LORD-16", "A1", "B2", "C3", "D4", "E5", "F6", "G7", "H8", "K9", "M10", "N11", "P12", "Q13", "R14", "S15", "T16", "U17", "V18", "W19" };
+        var old = RimSteepness(new WorldGen(new WorldConfig { Seed = "LORD-16", Generator = "ls-gen-3.1" }));
+        var rows = new List<string>(); var bad = new List<string>(); float worst = 0; string worstSeed = "";
+        foreach (var seed in seeds)
+        {
+            var w = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.2" });
+            var (mx, p99) = RimSteepness(w);
+            rows.Add($"{seed} {mx:0.00}/{p99:0.00}");
+            foreach (var b in w.Land.Check()) bad.Add($"{seed}: {b}");
+            if (mx > worst) { worst = mx; worstSeed = seed; }
+        }
+        GD.Print("Randsteilheit 3.2 (max/p99 je Seed): " + string.Join(", ", rows));
+        Check("Weltrand ohne Wand ab ls-gen-3.2 (Steigung auf 8 m in den letzten 64 m ≤ 1,2, 20 Seeds; Flüsse/Seen stimmig)", worst <= 1.2f && bad.Count == 0,
+            $"schlimmster {worstSeed} {worst:0.00}; vorher 3.1 LORD-16 max {old.max:0.00}/p99 {old.p99:0.00}" + (bad.Count > 0 ? "; " + string.Join("; ", bad.Take(5)) : ""));
     }
 
     private static void SkirtTest()

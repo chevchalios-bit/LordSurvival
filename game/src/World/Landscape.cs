@@ -66,8 +66,13 @@ public sealed class Landscape
 
     sealed class RangeDef { public float Cx, Cz, Dx, Dz, Len, Width, Height; }
 
-    public Landscape(ulong seedHash, float size)
+    /// <summary>ab ls-gen-3.2: kein Randwall, das Gelände läuft in den letzten 384 m flach aus (wie das Vorbild: flacher Rand + Strahlungszone), Schluchten zum Rand mit Böschung statt senkrechter Wände.</summary>
+    public readonly bool SoftRim;
+    public const float SoftRimWidth = 384f;
+
+    public Landscape(ulong seedHash, float size, bool softRim = false)
     {
+        SoftRim = softRim;
         Seed = Rng.Mix(seedHash, 0x1A4D5CA9E);
         Size = size; Half = size * 0.5f;
         M = (int)(size / C) + 1;
@@ -213,6 +218,15 @@ public sealed class Landscape
         // Randwall als Weltgrenze, offen an den Talausgängen
         float e = MathF.Max(MathF.Abs(x), MathF.Abs(z)) / Half;
         float gate = GateFactor(x, z);
+        if (SoftRim)
+        {
+            // 3.2: flach auslaufen statt Wall. Ziel = Grundebene ohne Hügel/Gebirge, mit dem großräumigen Gefälle.
+            h -= gate * 18f * Smooth(0.55f, 1f, e);
+            float flat = 70f + 40f * _base.Fbm(wx * 0.00055f, wz * 0.00055f, 4) + _tilt * ((x - _tiltX) * _tiltDx + (z - _tiltZ) * _tiltDz)
+                       + 2.5f * _detail.Fbm(x * 0.012f, z * 0.012f, 3) - gate * 18f;
+            float t = Smooth(1f - SoftRimWidth / Half, 1f, e);
+            return (h + (flat - h) * t, mtn * (1f - t), 0f);
+        }
         float rim = e > 0.86f ? (e - 0.86f) * (e - 0.86f) * 6500f * (1f - 0.6f * gate) : 0f;
         h -= gate * 18f * Smooth(0.55f, 1f, e);
         return (h + rim, mtn, rim);
@@ -528,14 +542,23 @@ public sealed class Landscape
             while (MathF.Abs(x) < Half && MathF.Abs(z) < Half)
             {
                 x += dx * C; z += dz * C; lvl -= 0.05f * C;
+                if (SoftRim)
+                {
+                    // 3.2: der Rand ist flach, kein Wall → Spiegel folgt dem Gelände (nie über dem Ufer stehen bleiben)
+                    int ic = (int)MathF.Round((x + Half) / C), jc = (int)MathF.Round((z + Half) / C);
+                    if (ic >= 0 && jc >= 0 && ic < M && jc < M) lvl = MathF.Min(lvl, H[jc * M + ic] - 0.3f);
+                }
                 rp.X.Add(x); rp.Z.Add(z); rp.Level.Add(lvl); rp.Width.Add(w);
                 int i0 = (int)MathF.Round((x + Half) / C), j0 = (int)MathF.Round((z + Half) / C);
-                for (int o = -6; o <= 6; o++)
+                int reach = SoftRim ? 24 : 6;
+                for (int o = -reach; o <= reach; o++)
                 {
                     int i = i0 + (dz != 0 ? o : 0), j = j0 + (dx != 0 ? o : 0);
                     if (i < 0 || j < 0 || i >= M || j >= M) continue;
                     int c = j * M + i;
-                    float bed = lvl - 1.5f + MathF.Abs(o) * MathF.Abs(o) * 1.6f;   // V-förmige Schlucht
+                    // bis 3.1 V-förmige Schlucht (endet nach 6 Zellen als senkrechte Wand); ab 3.2 Sohle in Flussbreite, Böschung 1:1,2 bis ans Gelände
+                    float bed = SoftRim ? lvl - 1.5f + MathF.Max(0f, MathF.Abs(o) * C - w * 0.5f) * 0.8f
+                                        : lvl - 1.5f + MathF.Abs(o) * MathF.Abs(o) * 1.6f;
                     if (H[c] > bed) { H[c] = bed; Fill[c] = MathF.Max(bed, lvl); }
                 }
             }
