@@ -144,6 +144,13 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | 08.12. | 0.42 (90b8df0a) | Blutmond 250 Jäger, 180 s | 309,7 | 175,0 | 5,62 | 9,4 | erreicht, 0 s unter 143, GPU p99 5,56, KI p99 0,70 | dto. |
 | 08.12. | 0.42 (90b8df0a) | Blutmond 400 Jäger, 180 s | 268,8 | 133,3 | 7,36 | 11,3 | **unterschritten** (14 s unter 143), GPU p99 7,31 | dto. |
 | 08.12. | 0.42 (90b8df0a) | Blutmond 600 Jäger, 180 s | 235,0 | 102,1 | 9,61 | 13,8 | **unterschritten** (63 s unter 143), GPU p99 9,56, KI p99 2,44 | dto. |
+| 08.12. | 134d5968 + TA 76bdaec | Blutmond 400, Schalter (180 s) | 188 / 254 / 212 / 276 | – | 8,28 / 5,31 / 8,18 / 5,29 | 11,2 / 7,8 / 9,3 / 18,1 | normal / ohne Zombie-Schatten / LOD0 25 m / beides: Zombie-Schatten ≈ 3 ms p99 = Hauptposten, LOD-Grenze nur Ø (GPU 5,27 → 4,66) | tests\results\leistung\2026-12-08_horde400_schalter (PC) |
+| 08.12. | main + #34 vereinfachte KI | Blutmond 400 / 600 | 197 / 165 | 124 / 96 | 7,79 / 10,08 | 9,2 / 11,7 | **unterschritten** (21 / 100 s), Engpass GPU; ~300–550 ruhende Ortszombies noch gezeichnet | …\2026-12-08_horde_main34 |
+| 08.12. | + TA 4d08f75 Schatten N | Blutmond 400, N12 / N24 / N48 | 248 / 246 / 240 | 176 / 177 / 172 | 5,53 / 5,50 / 5,68 | 13,1 / 9,5 / 7,9 | erreicht, 0 s unter 143 | …\2026-12-08_horde400_schattenN |
+| 08.12. | + #40 Ortszombies aus + N24 | Blutmond 400 / 600 / Hordenstart 400 | 254 / 230 / 263 | 177 / 153 / 178 | 5,51 / 6,44 / 5,45 | 8,9 / 10,7 / 9,7 | **erreicht**, 0 s unter 143, R ruckelfrei; KI p99 bei 600 1,56 (P2) | …\2026-12-08_horde_abgeschaltet |
+| 08.12. | dto. | Horde 150: N24 / N50 / alle; 400 N50 | 308 / 297 / 264; 247 | 242 / 233 / 201; 176 | 3,94 / 4,13 / 4,86; 5,58 | 7,9 / 7,9 / 7,3; 9,4 | erreicht, R ruckelfrei → **Standard N50** (≈ 2,8 ms Luft für Endgrafik, Zerstörung, Fallen, Geschütze), „alle“ als Grafikoption | …\2026-12-08_schatten150 |
+| 08.12. | ruckler 5c71a853 | L9 Durchquerung kalt / warm, L10 Hordenstart 400 kalt / warm | 338 / 341 / 219 / 217 | – | 5,09 / 5,10 / 7,84 / 7,82 | 27,2 / 18,1 / 12,5 / 12,9 | Shader-Cache kalt = warm → Vorladen von Shadern lohnt nicht; L9 RUCKLER durch Gen1 ~85 s nach der Sicherung (LP-11) | …\2026-12-08_ruckler |
+| 08.12. | + LP-11 (7d4522a7) | L9 Durchquerung | 341 | – | 5,11 | 11,1 | **R ruckelfrei**, Gen1 nach Sicherung weg (Sicherung 0,36 statt 14 MB) | …\2026-12-08_ruckler\G1 |
 
 ## Befunde
 
@@ -159,4 +166,5 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | LP-8 | TA-Stand grj5i0 verschlechtert Grafik Hoch (Blutmond p99 3,82 → 8,67 ms, Kurzläufe −20–30 %); Endgrafik-Last max: GPU Ø 14,9 ms (Budget 6,99), 16 Punktlichter mit Würfelschatten verdoppeln die Draw Calls. Einzelschalter je Effekt angefragt | P1 | Technical Artist | offen |
 | LP-9 | Horden-Obergrenze 0.42, Grafik Hoch: bis 250 Jäger hält jede Sekunde 143+, ab 400 nicht (GPU p99 +≈1,1 ms je 100 Jäger, KI ab 600 über p99 1,8). AliveMax bleibt 150 (Ober-QS 8.12.), 250 erst nach LP-9 mit Endgrafik-Last (TA) und neuem Zombie-Satz, weil die GPU im Planbudget überbucht ist. Hebel ohne Qualitätsverlust: Schatten ferner Zombies (LOD2) aus, frühere LOD-Grenze im Gedränge | P2 | Gegner-KI, TA | offen |
 | LP-10 | ZombieCpuBenchmark schwankt in der Cloud (Einzelwert p99 bis 2,5 ms, sonst 0,5–0,9) → main könnte zufällig rot werden (Ober-QS 8.12.). Behoben: Szenario dreimal frisch, Urteil über den Median der p99-Werte, alle drei im Bericht | P2 | Leistungsprüfer | behoben (Median aus 3) |
+| LP-11 | Automatische Sicherung belegt 14 MB (ZombieRec je Zombie, JSON zweimal als String, LOH) → blockierende Gen1 18–21 ms ~85 s später (PC, L9) | P1 (R) | Spiel-Thread | behoben 7d4522a7 (Utf8JsonWriter, Puffer wiederverwendet, 0,36 MB) |
 
