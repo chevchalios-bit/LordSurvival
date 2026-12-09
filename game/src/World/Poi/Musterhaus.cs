@@ -73,6 +73,16 @@ internal static class Musterhaus
                 p.Litter.Add((c, sz, "Dielenrand", Mat.Wood));
         }
 
+        // Obergeschoss: Bodenrand an den Außenwänden bündig schließen (Bau/Welt R59b „Bodenstufe an der Fensterwand“: zwischen Wand und erster
+        // Bodenplatte lag ein ~0,2 m tieferer Streifen). Dielenkasten mit Kollision bis Oberkante Boden, 0,6–1,0 m in der Wandzelle.
+        {
+            float top = p.Yg + StoreyCells + 0.25f, h = 0.25f, yc = top - h / 2, ix0 = p.X0 + 0.6f, ix1 = p.X1 + 0.4f, iz0 = p.Z0 + 0.6f, iz1 = p.Z1 + 0.4f;
+            foreach (var (c, sz) in new[] {
+                (new Vector3(ix0 + 0.2f, yc, (iz0 + iz1) / 2), new Vector3(0.4f, h, iz1 - iz0)), (new Vector3(ix1 - 0.2f, yc, (iz0 + iz1) / 2), new Vector3(0.4f, h, iz1 - iz0)),
+                (new Vector3((ix0 + ix1) / 2, yc, iz0 + 0.2f), new Vector3(ix1 - ix0 - 0.8f, h, 0.4f)), (new Vector3((ix0 + ix1) / 2, yc, iz1 - 0.2f), new Vector3(ix1 - ix0 - 0.8f, h, 0.4f)) })
+                p.Props.Add((c, sz, "Dielenrand", Mat.Wood));
+        }
+
         // Außenwände beider Geschosse, Holz (verwitterte Bretter); Fenster 1 × 1 über 1 m Brüstung, Türen 1 × 2
         var doors = b.Openings.Where(o => o.Door).Select(o => ((int)MathF.Floor(o.Pos.X), (int)MathF.Floor(o.Pos.Y))).ToHashSet();
         var winG = b.Openings.Where(o => !o.Door).Select(o => ((int)MathF.Floor(o.Pos.X), (int)MathF.Floor(o.Pos.Y))).ToHashSet();
