@@ -54,3 +54,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 13:27 Berlin: #77 0c2d73e6 (2 einpassige Zellabfragen, Details ≤70 m): Bild-QS FREI (Flimmer-GIF ok, P2 echter Clip). Offen: PC-Nachmessung, 7D-Straßenvergleich (Liste A, TA sucht im Netz).
 - 9.12. 13:30 Berlin: ENDFREIGABE PR #76 Dachrinnen 01616b52 (alle Fach-QS FREI, Streifen = Lackzelle). Discord 404–408 (rinne76). Neuer P1 TA: Lackfarbe je 16-m-Weltzelle wechselt mitten im Haus (block.gdshader Z.296). Code-QS #74 68b9bb85 FREI (P2: Gebäude/Straßen am Rand anders im QS_CHECK nennen, Fernhülle GPU im PC-Lauf, PlanH freigeben, Q13 auf Grenze); #74 wartet Bild-QS/Bau/Welt-P1 (See weg, Kegel).
 - 9.12. 13:30 Berlin: Discord 404–408 gesendet (#76).
+- 9.12. 13:35 Berlin: Fassade A3b ba4c4dc3 Bild-QS FREI (Lücke 10/13/15 = Reifen lesbar). Musterhaus außen ohne Bild-P1; Endfreigabe erst im Ganzen mit R1j (innen + #63 + ErdFleck auf main/im Stand).
