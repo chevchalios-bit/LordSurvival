@@ -28,6 +28,9 @@ public static class Art
         Terrain.SetShaderParameter("detail", detail);
         Terrain.SetShaderParameter("detail_normal", detailN);
         GroundScans();
+        // Asphalt (Leistungsprüfer #77): Risse/Flicken/Schlaglöcher/Korn als Karten, erzeugt mit tools/asphalt_zellen.py
+        foreach (var k in new[] { "asph_a", "asph_b", "asph_korn" })
+            Terrain.SetShaderParameter(k, GD.Load<Texture2D>($"res://assets/materials/strasse/{k}.png"));
 
         var fine = Noise(0.05f, 4, false, 3);
         var fineN = Noise(0.06f, 3, true, 4);

@@ -33,6 +33,10 @@ uniform float scan_meter = 2.4;            // Kachelgröße in m (Scan 2 m, etwa
 uniform vec3 lage_ton[8];                  // Farbabgleich je Lage (linear, mal Scanfarbe)
 uniform float scan_nah = 70.0;             // bis hier volle Scanschärfe, danach Übergang in die Fernfarbe
 uniform float scan_fern = 160.0;
+// Asphalt (Leistungsprüfer #77): Risse, Flicken, Schlaglöcher und Korn gebacken (tools/asphalt_zellen.py), statt Voronoi je Pixel
+uniform sampler2D asph_a : filter_linear_mipmap, repeat_enable;      // 64 m: R Rissabstand, G Flickkante (vorzeichenbehaftet), B Zellkante, A Punktabstand
+uniform sampler2D asph_b : filter_linear_mipmap, repeat_enable;      // 64 m: R Rissgate je Kante, G Schlaglochzelle, BA Richtung
+uniform sampler2D asph_korn : filter_linear_mipmap_anisotropic, repeat_enable;   // 4 m: R/G Korn, B Splitt, A Ausfransung
 
 uniform float baum_weite = 0.0;            // Walddach (Bau/Welt P1 8.12.): Bäume enden hier (TerrainManager.TreeDistance), 0 = aus
 uniform vec2 baum_mitte = vec2(0.0);       // Mittelpunkt der Baumabschnitte (Spielerposition beim Abtasten)
@@ -306,11 +310,13 @@ void fragment() {
 		float crack = 0.0, flick = 0.0, flick_fuge = 0.0, pot_rim = 0.0, pd = 9.0;
 		pothole = 0.0;
 		vec2 pot_rich = vec2(0.0);
+		// Korn/Splitt/Ausfransung aus einer 4-m-Karte (vorher drei Wertrauschen je Pixel auf der ganzen Fläche)
+		vec4 kt = textureGrad(asph_korn, p * 0.25, dwx * 0.25, dwy * 0.25);
 		if (nah_d > 0.0 && wear > 0.08) {
+			vec4 ta = textureGrad(asph_a, p / 64.0, dwx / 64.0, dwy / 64.0);
+			vec4 tb = textureGrad(asph_b, p / 64.0, dwx / 64.0, dwy / 64.0);
 			// Längs-/Querrisse: Kanten großer Zellen (~7 m), je Zelle nur ein Teil gerissen, mit Alter mehr
-			float k1, h1, d1x; vec2 r1x;
-			asph_zellen(p * 0.14 + vec2(wr(p * 0.9) - 0.5, wr(p * 0.9 + vec2(7.0, 3.0)) - 0.5) * 0.12, k1, h1, d1x, r1x);
-			float riss1 = (1.0 - smoothstep(0.0, max(0.012 + 0.02 * alt, a_px * 1.5) * 0.14, k1)) * step(0.72 - 0.45 * alt, h1);
+			float riss1 = (1.0 - smoothstep(0.0, max(0.012 + 0.02 * alt, a_px * 1.5), ta.r * 0.25)) * step(0.72 - 0.45 * alt, tb.r);   // Gate je Kante: Riss ganz statt halbseitig
 			// Netzrisse (Krokodilhaut) nur in seltenen 2–4-m-Flecken, verzerrte Zellen ~20–30 cm, Linien teils unterbrochen
 			float netz_f = smoothstep(0.86 - 0.12 * alt, 0.9 - 0.12 * alt, wr(p * 0.23 + vec2(21.0, 8.0))) * smoothstep(0.5, 0.8, wear) * (1.0 - smoothstep(0.01, 0.03, a_px));
 			float riss2 = 0.0;
@@ -321,26 +327,28 @@ void fragment() {
 			}
 			crack = max(riss1, riss2 * 0.8) * smoothstep(0.08, 0.3, wear) * nah_d;
 			// Zellen ~3 m: seltene Zellen = Flickstelle (gerade Kante, Bitumenfuge), Zellpunkt = Schlagloch (nur alte Straßen)
-			float k4, h4, d4; 
-			asph_zellen(p * 0.33 + vec2(13.0, 2.0), k4, h4, d4, pot_rich);
-			flick = step(0.95 - 0.08 * alt, fract(h4 * 13.7)) * smoothstep(0.15, 0.4, wear);
-			flick_fuge = flick * (1.0 - smoothstep(0.0, max(0.025, a_px * 1.5) * 0.33, k4));
+			float h4 = tb.g;
+			pot_rich = tb.ba * 2.0 - 1.0;
+			float f_sd = ta.g - 0.5;   // m, > 0 in der Flickstelle (feste Zellen ≈ 9 %)
+			float f_on = smoothstep(0.15, 0.4, wear);
+			flick = smoothstep(-a_px * 0.5, a_px * 0.5, f_sd) * f_on;
+			flick_fuge = (1.0 - smoothstep(0.0, max(0.025, a_px * 1.5), abs(f_sd))) * f_on;
 			float pr_r = (0.05 + 0.17 * fract(h4 * 7.3) * fract(h4 * 3.1 + 0.4)) * step(0.82 - 0.25 * alt, h4) * smoothstep(0.3, 0.6, wear) * (1.0 - flick);
 			if (pr_r > 0.0) {
 				// ausgefranster Rand: Radius schwankt mit Rauschen in Weltkoordinaten (keine Teller-Ellipsen, Bild-QS #77)
-				float pr_eff = pr_r * (0.6 + 0.55 * wr(p * 3.1 + vec2(h4 * 40.0, 7.0)) + 0.25 * wr(p * 11.0));
-				pd = d4 / max(pr_eff, 1e-4);
+				float pr_eff = pr_r * (0.6 + 0.8 * kt.a) * 3.05;   // Zelleinheiten → m (21 Zellen je 64 m)
+				pd = ta.a / max(pr_eff, 1e-4);
 				pothole = (1.0 - smoothstep(0.85, 1.0, pd)) * nah_d;
 				pot_rim = smoothstep(0.8, 1.0, pd) * (1.0 - smoothstep(1.0, 1.35, pd)) * nah_d;
 			}
 		}
 		float edge_grass = smoothstep(1.0 - wear * 0.9, 1.05 - wear * 0.9, 1.0 - COLOR.g + (n_hi - 0.5) * 0.3) * smoothstep(0.3, 0.7, wear);
 		// Grundton: ausgeblichen mit Alter, großflächig fleckig; Korn ~5–15 mm, nur nah, schwach (wirkte sonst wie Schotter)
-		float fleck = wr(p * 0.35 + vec2(2.0, 31.0)) * 0.6 + wr(p * 1.3 + vec2(9.0, 4.0)) * 0.4;
+		float fleck = clamp((n_mid * 0.6 + n_hi * 0.4 - 0.55) / 0.53, 0.0, 1.0);   // vorhandene Detailabfragen statt zwei Wertrauschen
 		vec3 worn = asphalt * mix(1.0, 1.6, alt * (0.55 + 0.45 * fleck));
 		// Korn: Splittmatrix ~1–3 cm und Textur ~8 cm, ausgeblendet erst ab 4–10 cm je Pixel (vorher nur nah: Fläche wirkte glatt wie Kunststoff)
-		float korn = (wr(p * 40.0) - 0.5) * (1.0 - smoothstep(0.015, 0.05, a_px)) + (wr(p * 12.0 + vec2(3.0, 6.0)) - 0.5) * 0.7 * (1.0 - smoothstep(0.04, 0.1, a_px));
-		float splitt = smoothstep(0.86, 0.92, wr(p * 30.0 + vec2(17.0, 3.0))) * (1.0 - smoothstep(0.015, 0.04, a_px)) * (0.2 + 0.8 * alt);
+		float korn = (kt.r - 0.5) * (1.0 - smoothstep(0.015, 0.05, a_px)) + (kt.g - 0.5) * 0.7 * (1.0 - smoothstep(0.04, 0.1, a_px));
+		float splitt = smoothstep(0.86, 0.92, kt.b) * (1.0 - smoothstep(0.015, 0.04, a_px)) * (0.2 + 0.8 * alt);
 		worn *= 1.0 + 0.5 * korn;
 		worn = mix(worn, vec3(0.13, 0.125, 0.12), splitt * 0.35);
 		worn = mix(worn, asphalt * (0.9 + 0.2 * fleck), flick);
