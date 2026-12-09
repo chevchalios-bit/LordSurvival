@@ -35,6 +35,7 @@ $stand = ((& git rev-parse HEAD 2>$null) | Select-Object -First 1)
 $ErrorActionPreference = 'Stop'
 if (-not $Immer -and $stand -and (Test-Path $standDatei) -and ((Get-Content $standDatei -Raw).Trim() -eq $stand.Trim())) {
     Log "Übersprungen: Stand $stand wurde schon getestet (kein neuer main-Stand)."
+    if ($pullWarnung -and $Discord) { & powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot 'discord_text.ps1') -Text "[Nachtlauf – ungeprüft] $(Get-Date -Format 'dd.MM. HH:mm'): übersprungen. $pullWarnung" -Name 'LordSurvival Nachtlauf' | ForEach-Object { Log "$_" } }
     exit 0
 }
 
