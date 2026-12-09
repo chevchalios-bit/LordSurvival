@@ -73,3 +73,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 18:01 Berlin: main d8eb5715 (#83) per merge-tree geprüft = 0e497722 + 91eef15d, nur Aktualisieren.bat, kein Beifang. Auflage über Koordinator an „Aktualisieren am PC reparieren“.
 - 9.12. 18:03 Berlin: ENDFREIGABE PR #84 (302b9140, Basis d8eb5715, nur Aktualisieren.bat +2, merge-tree sauber): Zeilenumbruch vor exclude-Einträgen. Lieferbranch 5aa4c807 hatte .import-uid-Beifang, korrekt weggelassen. Auflage 1 aus #83 erledigt (Koordinator).
 - 9.12. 18:02 Berlin: main eda56db6 (#84) per merge-tree geprüft = d8eb5715 + 302b9140, nur Aktualisieren.bat +2.
+- 9.12. 18:12 Berlin: #77 R11 a3fdde59 GESPERRT (Bild-QS): Phantome erledigt, Flanke FREI, S10 ok; P1 Schlagloch flach (Median −24 %, Kreidesaum), P1 Flicken gemalt (große Polygone); P2 Stoß-Klecks. Code-QS zum Vorzeichen-Fix offen.
