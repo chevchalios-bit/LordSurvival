@@ -13,18 +13,24 @@ color 07
 echo [0/3] Spielstaende sichern ...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%tools\aktualisieren_hilfe.ps1" -Sichern
 echo [1/3] Neuesten Stand von GitHub holen ...
+rem Nur-lokale Ordner/Dateien gehoeren in .git\info\exclude (nicht versioniert), nicht in .gitignore.
+rem So blockiert eine lokale .gitignore-Aenderung kuenftig nicht mehr den Pull.
+for %%E in (/_geheim/ /_werkzeug/ /_claude_code/ /CLAUDE.local.md /_sicherung_git/ /builds/ /game/.godot/) do (
+  findstr /x /c:"%%E" ".git\info\exclude" >nul 2>&1 || echo %%E>>".git\info\exclude"
+)
 git pull
-if not "%ERRORLEVEL%"=="0" (
-  rem Meist blockieren von Godot erzeugte .import/.uid-Dateien unter game den Pull.
-  rem Sie werden nur im Ordner game gesichert und beiseitegelegt (git stash, nichts wird geloescht), dann neuer Versuch.
-  echo Lokale Godot-Dateien blockieren das Aktualisieren. Sichere sie im Stash "auto vor Aktualisierung" ...
-  git stash push --include-untracked -m "auto vor Aktualisierung %DATE% %TIME%" -- game
-  git pull
-)
-if not "%ERRORLEVEL%"=="0" (
-  set "FEHLER=git pull ist fehlgeschlagen. Bitte die Meldung oben an Claude schicken."
-  goto fehler
-)
+if "%ERRORLEVEL%"=="0" goto pull_ok
+rem Pull blockiert: lokale Aenderungen beiseitelegen (git stash, nichts wird geloescht), dann neuer Versuch.
+rem a) geaenderte versionierte Dateien im ganzen Projekt (z. B. .gitignore, export_presets.cfg, project.godot)
+rem b) von Godot erzeugte, nicht versionierte Dateien unter game (.import, .uid)
+echo Lokale Aenderungen blockieren das Aktualisieren. Sichere sie im Stash "auto vor Aktualisierung" ...
+git stash push -m "auto vor Aktualisierung %DATE% %TIME% (geaenderte Dateien)"
+git stash push --include-untracked -m "auto vor Aktualisierung %DATE% %TIME% (game)" -- game
+git pull
+if "%ERRORLEVEL%"=="0" goto pull_ok
+set "FEHLER=git pull ist fehlgeschlagen. Bitte die Meldung oben an Claude schicken. Gesicherte Aenderungen: git stash list"
+goto fehler
+:pull_ok
 set GODOT=
 for /d %%G in ("tools\godot\Godot_v4.7.2-stable_mono_win64*") do (
   if exist "%%G\Godot_v4.7.2-stable_mono_win64_console.exe" set GODOT=%%G\Godot_v4.7.2-stable_mono_win64_console.exe
