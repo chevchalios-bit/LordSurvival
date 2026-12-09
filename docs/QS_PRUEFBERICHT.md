@@ -26,3 +26,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - S-Straße R3b, #70 Rest-P2, LP-17 Startfreeze, Nachtlauf 10.12. 3 Uhr Auflagen, Tageslauf 10.12. (FarRing-GPU, VRAM #79, #77).
 
 ## Verlauf ab 9.12. 14:35 Berlin (davor: docs/archiv/QS_PRUEFBERICHT_9-12-1235_bis_1435.md)
+- 9.12. 14:35 Berlin: ENDFREIGABE PR #80 Möbelraster (Doku, 4cdc96ca, MOEBEL_RASTER.md + MASSSTAB 3.3), Bettzeile vorbehaltlich Lord. M-47 P1 Neuprüfung: k_* B 0,80→1,00, Eck 0,80→1,00, regal_1/2/3 B 1,07–1,13→1,00, waschbecken 1,22→≤1,02/2,00, schrank_gross H 2,27→≤2,02 → Einbau gesperrt bis Nacharbeit. Rasterkonform: bett_doppel (2×2), badewanne, esstisch, Schreibtische, Sofas, Stühle, Tische, Kühlschrank, Öfen, Kisten, Lampen.
