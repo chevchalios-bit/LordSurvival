@@ -266,6 +266,12 @@ public partial class PoiVorschau : Node3D
             var pivot = new Node3D { Basis = new Basis(Vector3.Up, -MathF.Atan2(door.Out.X, door.Out.Y)) };
             RemoveChild(root); pivot.AddChild(root); AddChild(pivot);
             root.AddChild(Figur(door.Pos + door.Out * 0.34f + new Vector2(-door.Out.Y, door.Out.X) * 1.2f, p.Yg));   // Maßstab M-34: auf dem Fußboden in der Fassadenebene neben der Tür
+            // Innenbilder (Inneneinrichter 9.12.): LS_POI_FIGUREN="lx,lz,geschoss;…" stellt 1,80-m-Figuren an örtliche Hauskoordinaten (0 = EG, 1 = OG)
+            foreach (var f in (System.Environment.GetEnvironmentVariable("LS_POI_FIGUREN") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var t = f.Split(',').Select(q => float.Parse(q, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                root.AddChild(Figur(new Vector2(p.X0 + t[0], p.Z0 + t[1]), p.Yg + (t.Length > 2 && t[2] > 0 ? PoiBlocks.StoreyCells + 0.25f : 0f)));
+            }
             // an den übrigen Fassaden je eine Figur auf dem Gelände vor der Außenflucht (samt Anbau), damit jedes Fassadenbild eine hat
             var plot = pick.b.Plot;
             foreach (int side in new[] { 0, 1, 2, 3 })
