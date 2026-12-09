@@ -294,7 +294,13 @@ public partial class SpielVorschau : Node3D
             {
                 float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;   // wie GrassField: kein Raster
                 if (px * px + pz * pz < r * r) continue;
-                if (_a.ContainsKey("weg") && MathF.Abs(px) < float.Parse(A("weg", "0").Split(',')[0], CultureInfo.InvariantCulture) / 2f + 0.8f && (float)rng.Next() > GrassField.WegGras) continue;   // wie GrassField: Gras auf Erdwegen nur ausgedünnt
+                if (_a.ContainsKey("weg"))
+                {
+                    // wie GrassField.Density: Erdmaske fällt im 2-m-Raster zur Seite linear ab; auf dem Weg dünn, am Rand abnehmend
+                    float dm = 0.84f * Math.Clamp(1f - MathF.Abs(px) / 2f, 0f, 1f);
+                    float gd = dm > 0.5f ? GrassField.WegGras : 1f - dm * 1.6f;
+                    if ((float)rng.Next() > gd) continue;
+                }
                 float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
                 if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px + Verzahnung(px, pz))))) continue;
                 float sc = 0.7f + (float)rng.Next() * 0.6f, yaw = (float)rng.Next() * MathF.Tau, hue = (float)rng.Next(), dry = Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1);

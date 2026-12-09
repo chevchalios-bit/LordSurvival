@@ -167,8 +167,11 @@ void fragment() {
 	// COLOR.r fällt im 2-m-Raster von der Wegmitte zum Rand linear ab → dirt_road dient als Abstand zur Mitte.
 	// Verschleiß (COLOR.b) lässt Gras auf dem Mittelstreifen, in den Spuren fleckig und von den Rändern hereinwachsen.
 	float weg_e = dirt_road + (n_mid - 0.5) * 0.45 + (g_hi - 0.5) * 0.22;                  // ausgefranster Rand
-	float weg_rand = smoothstep(0.22, 0.5, weg_e);
-	float weg_mitte = smoothstep(0.66, 0.8, weg_e) * smoothstep(0.15, 0.55, wear);         // Grasmittelstreifen bei alten Wegen
+	// Übergangszone ~30 cm (Bild-QS R2): Erdflecken im Gras statt messerscharfer Kante, feines Rauschen (~12 cm) zersetzt den Rand
+	float weg_fein = wr(wpos.xz * 8.0 + vec2(7.0, 13.0)) * 0.6 + wr(wpos.xz * 3.1 + vec2(2.0, 5.0)) * 0.4;
+	float weg_rand = smoothstep(0.18, 0.56, weg_e + (weg_fein - 0.5) * 0.32);
+	// Mittelstreifen aus der unverrauschten Maske: Spuren laufen parallel, Abstand ~1,5–1,6 m (Ober-QS R2); nur der Außenrand franst
+	float weg_mitte = smoothstep(0.66, 0.74, dirt_road + (weg_fein - 0.5) * 0.06) * smoothstep(0.15, 0.55, wear);
 	float weg_wuchs = smoothstep(0.35, 1.0, wear + (n_mid - 0.5) * 0.5) * smoothstep(0.45, 0.75, g_hi) * 0.8;   // Grasflecken in den Spuren
 	float weg = weg_rand * (1.0 - weg_mitte * 0.85) * (1.0 - weg_wuchs);
 	float weg_maske = smoothstep(0.08, 0.3, dirt_road);
@@ -220,6 +223,8 @@ void fragment() {
 			// Hochgebirge: Kieslage (hell) stach mit ihren Steinspitzen durch die Steinlage, je Kachel an derselben Stelle
 			// (Punktraster von oben, Bild-QS R3). Dort weich nach Anteil mischen statt nach Höhe.
 			hb = mix(hb, f, bb.g * 0.85);
+			// Wegsaum (Bild-/Ober-QS R2): weich nach Anteil mit Höhenrauschen, Erde füllt die Lücken zwischen den Grasbüscheln
+			hb = mix(hb, smoothstep(0.05, 0.95, f + 0.35 * (n2.b - n1.b)), weg_maske * (1.0 - bb.g));
 			a = mix(a1, a2, hb); n = mix(n1, n2, hb);
 		}
 		// großflächige Helligkeitswolken gegen Gleichförmigkeit
