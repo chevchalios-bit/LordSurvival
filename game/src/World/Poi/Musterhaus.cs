@@ -182,11 +182,9 @@ internal static class Musterhaus
             p.Ground.Add((x, Y - 1, z));
         }
         {
-            var (x, z) = L(4, -1); Put(p, x, ridge + 2, z, BShape.Platte, BMat.Beton, 0, Part.Dach);
-            // Bild-QS R1j P1 „weißes Quadrat am Kamin“ (Draufsicht): die Betonabdeckung leuchtete in der Sonne fast weiß. Verwittert und verrußt
-            // (Ober-QS-Hohlraum-Tönung wie Brennraum, beton): Oberseite dunkelgrau, Ruß zur Mitte dichter
-            p.Deko.Add((new Vector3(x + 0.5f, ridge + 2 + 0.204f, z + 0.5f), new Vector2(0, 1), "farbe:0.420:0.420:0.440:0.95:0.990:0.006:0.990:beton"));
-            p.Deko.Add((new Vector3(x + 0.5f, ridge + 2 + 0.208f, z + 0.5f), new Vector2(0, 1), "farbe:0.300:0.300:0.320:1.00:0.600:0.004:0.600:beton"));
+            // Bild-QS R1j P1 „weißes Quadrat am Kamin“ (Draufsicht): die Betonabdeckung leuchtete in der Sonne fast weiß. Abdeckung jetzt im
+            // Schornsteinmaterial (gemauerte Krone wie das Nachbarfeld x 3); Farbflächen taugen dafür nicht (Sichtweite 40 m)
+            var (x, z) = L(4, -1); Put(p, x, ridge + 2, z, BShape.Platte, PlinthMat, 0, Part.Dach);
         }
         // Herdkamin (Lord 9.12. S-Feuerstelle, Maßstab M-46): Feuer ist ein 1-m-Block. Brennzelle = Schornsteinzelle L(4,−1) auf Fußbodenhöhe,
         // ganz frei (keine Kollision), Boden = Ziegelblock darunter; Öffnung 1 × 1 durch die Giebelwand L(4,0); Wangen L(3,−1) und L(5,−1),
