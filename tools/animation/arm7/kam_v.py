@@ -35,9 +35,16 @@ for cn in CL:
         ps=[FR[k][:3,3]+[0,0,-dz[k]]]+([FL[k][:3,3]+[0,0,-dz[k]]] if cn in BE else [])
         hs=[np.degrees(np.arctan2(p[1],-p[2])) for p in ps]; r=hs[0]; lo=min(hs)
         eh=EHIB if cn in BE else EHI; t_=float(np.clip(r,ELO,eh)-r)
-        if lo+t_<ELO: t_=max(t_,min(ELO-lo,eh-r))
+        _elo=ELO
+        if cn in BE and cn.endswith('_Hold') and 'ELO_LRUHE' in os.environ: eh=float(os.environ.get('EHIB_RUHE','8')); _elo=float(os.environ['ELO_LRUHE'])
+        if lo+t_<_elo: t_=max(t_,min(_elo-lo,eh-r))
+        if os.environ.get('HS_DRUCK') and k%20==0: print(cn,k,round(r,1),round(lo,1),round(t_,1))
         th.append(t_); az=np.degrees(np.arctan2(ps[0][0],-ps[0][2])); yw.append(float(np.clip(az,-AZ,AZ)-az))
     th=gaussian_filter1d(np.array(th),SIG,mode='nearest'); yw=gaussian_filter1d(np.array(yw),SIG,mode='nearest')
+    if cn.endswith(('_Unholster','_Holster')):
+        # Ziehen/Wegstecken: Ansicht nur am Ruhe-Ende (Ziehen ein-, Wegstecken ausblenden), sonst 7DtD-Bahn von außerhalb des Bildes
+        _n=len(ts); _u=np.arange(_n)/max(1,_n-1); _w=_u if cn.endswith('_Unholster') else 1-_u; _w=_w*_w*(3-2*_w)
+        th=th*_w; yw=yw*_w; dz=dz*_w
     # Reichweite v2.1: Hand (nach Ansicht) darf höchstens RMAX von der v2.1-Schulter weg sein, sonst ganzes Rig zur Kamera ziehen (+z)
     SVZ=float(os.environ.get('SVZ','0')); SV={'Right':np.array([0.1867,-0.2492,0.1222-SVZ]),'Left':np.array([-0.1867,-0.2492,0.1222-SVZ])}; RMAX=float(os.environ.get('RMAX','0.55'))
     zz=[]
