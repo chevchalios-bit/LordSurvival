@@ -102,7 +102,7 @@ public partial class PoiVorschau : Node3D
         foreach (var rd in w.Roads)
             foreach (var e in new[] { rd.Points[0], rd.Points[^1] })
                 if (area.HasPoint(e))
-                    n.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = rd.Width * 1.1f, BottomRadius = rd.Width * 1.1f, Height = 0.007f, RadialSegments = 40, Material = mat }, Position = new Vector3(e.X, y + 0.0035f, e.Y), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+                    n.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = rd.Width * 0.85f, BottomRadius = rd.Width * 0.85f, Height = 0.007f, RadialSegments = 40, Material = mat }, Position = new Vector3(e.X, y + 0.0035f, e.Y), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
         return n;
     }
 
