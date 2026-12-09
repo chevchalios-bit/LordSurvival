@@ -40,8 +40,67 @@ public abstract partial class UiWindow : Control
     /// <summary>Klang beim Öffnen/Schließen (Ereignisliste: fenster_auf/zu; Kiste, Tagebuch eigene).</summary>
     protected virtual (string key, string art) OpenSound => ("fenster_auf", null);
     protected virtual (string key, string art) CloseSound => ("fenster_zu", null);
-    public override void _EnterTree() { var (k, a) = OpenSound; if (k != null) UiSound.Play(k, a); }
-    public override void _ExitTree() { var (k, a) = CloseSound; if (k != null) UiSound.Play(k, a); }
+    public override void _EnterTree() { if (_hiddenKeep) return; var (k, a) = OpenSound; if (k != null) UiSound.Play(k, a); }
+    public override void _ExitTree() { if (!_hiddenKeep) { var (k, a) = CloseSound; if (k != null) UiSound.Play(k, a); } }
+
+    // Wiederverwendbare Fenster (Leistungsprüfer 8.12. P1): bleiben im Baum und SICHTBAR, werden aber zum Ausblenden
+    // weit außerhalb des Bildes geschoben (Godot verwirft sie dort beim Zeichnen für ein paar µs). So löst Öffnen kein
+    // Neu-Layout aller Knoten aus (Sichtbarkeitswechsel), sondern nur das, was sich beim Befüllen ändert.
+    // Das Befüllen ist auf mehrere Bilder verteilt (ReopenSteps), das Fenster rückt erst danach ins Bild (PC-Lauf 19:29:
+    // Befüllen + erstes Bild zusammen 14–24 ms, Grenze 13,99).
+    private static readonly Vector2 Off = new(-20000, 0);
+    private bool _hiddenKeep;
+    private int _openSerial;
+    public static double SoundMs;
+    /// <summary>Versteckt (außerhalb des Bildes, nimmt keine Eingaben).</summary>
+    public bool HiddenKeep => _hiddenKeep;
+    /// <summary>Ausblenden statt Freigeben.</summary>
+    public void HideKeep()
+    {
+        bool wasShown = !_hiddenKeep;
+        _openSerial++;   // laufendes gestuftes Öffnen abbrechen
+        _hiddenKeep = true; Position = Off;
+        if (wasShown) { var (k, a) = CloseSound; if (k != null) UiSound.Play(k, a); }
+    }
+    /// <summary>Wieder öffnen: in ReopenSteps Bildern außerhalb des Bildes füllen, dann ins Bild rücken.</summary>
+    public async void Reopen()
+    {
+        int my = ++_openSerial;
+        long ts = System.Diagnostics.Stopwatch.GetTimestamp();
+        var (k, a) = OpenSound; if (k != null) UiSound.Play(k, a);
+        SoundMs = (System.Diagnostics.Stopwatch.GetTimestamp() - ts) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        var tree = GetTree();
+        for (int i = 0; i < ReopenSteps; i++)
+        {
+            OnReopenStep(i);
+            if (i < ReopenSteps - 1) { await ToSignal(tree, SceneTree.SignalName.ProcessFrame); if (my != _openSerial) return; }
+        }
+        _hiddenKeep = false; Position = Vector2.Zero;
+        OnShown();
+    }
+    /// <summary>Anzahl Bilder, auf die das Befüllen verteilt wird.</summary>
+    protected virtual int ReopenSteps => 1;
+    protected virtual void OnReopenStep(int step) { }
+    protected virtual void OnShown() { }
+    /// <summary>Vorab versteckt einhängen (Weltstart). Ohne Klang.</summary>
+    public void AttachHidden(Node parent) { _hiddenKeep = true; Position = Off; parent.AddChild(this); }
+    /// <summary>
+    /// Im Ladeablauf vorwärmen (Ober-QS 8.12.): einhängen, einmal füllen und zwei Bilder fast durchsichtig im Bild zeichnen,
+    /// damit Layout, Schriftglyphen, Symboltexturen und Shader vor dem ersten echten Öffnen bereitliegen. Danach außerhalb des Bildes.
+    /// </summary>
+    public async void WarmUp(Node parent)
+    {
+        _hiddenKeep = true;
+        int my = _openSerial;
+        var m = Modulate;
+        Modulate = new Color(m.R, m.G, m.B, 0.01f);   // < 0,007 würde Godot gar nicht zeichnen
+        MouseFilter = MouseFilterEnum.Ignore;
+        parent.AddChild(this);   // _Ready füllt einmal
+        var tree = GetTree();
+        for (int i = 0; i < 2; i++) await ToSignal(tree, SceneTree.SignalName.ProcessFrame);
+        Modulate = m; MouseFilter = MouseFilterEnum.Stop;
+        if (my == _openSerial) Position = Off;   // inzwischen geöffnet: Reopen setzt die Lage selbst
+    }
 
     private void Fit()
     {
@@ -89,10 +148,29 @@ public abstract partial class UiWindow : Control
     protected void SetTitle(string t) { if (_title != null) _title.Text = t.ToUpperInvariant(); }
 
     /// <summary>Kennzahlen rechts im Kopf neu setzen.</summary>
+    private readonly System.Collections.Generic.List<(Control box, Label la, Label lb)> _chips = new();
     protected void SetChips(params (string label, string value, Color? color)[] chips)
     {
+        // gleiche Anzahl und nur Chips im Kopf: Texte tauschen statt neu bauen (Kistenfenster bei jedem Auffrischen, Leistungsprüfer 8.12.)
+        if (_chips.Count == chips.Length && _headRight.GetChildCount() == chips.Length)
+        {
+            for (int i = 0; i < chips.Length; i++)
+            {
+                var (_, la, lb) = _chips[i];
+                if (la.Text != chips[i].label) la.Text = chips[i].label;
+                if (lb.Text != chips[i].value) lb.Text = chips[i].value;
+                lb.AddThemeColorOverride("font_color", chips[i].color ?? UiStyle.Gold);
+            }
+            return;
+        }
         foreach (var c in _headRight.GetChildren()) { _headRight.RemoveChild(c); c.QueueFree(); }
-        foreach (var (l, v, col) in chips) _headRight.AddChild(Chip(l, v, col));
+        _chips.Clear();
+        foreach (var (l, v, col) in chips)
+        {
+            var box = Chip(l, v, col);
+            _headRight.AddChild(box);
+            _chips.Add((box, (Label)box.GetChild(0).GetChild(0), (Label)box.GetChild(1).GetChild(0)));
+        }
     }
 
     protected void AddHeadControl(Control c) => _headRight.AddChild(c);
@@ -171,6 +249,7 @@ public abstract partial class UiWindow : Control
 
     public override void _Input(InputEvent e)
     {
+        if (_hiddenKeep) return;
         if (e is InputEventKey k && k.Pressed && !k.Echo)
         {
             bool typing = GetViewport().GuiGetFocusOwner() is LineEdit;

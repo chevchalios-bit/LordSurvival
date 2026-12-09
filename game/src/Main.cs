@@ -202,6 +202,20 @@ public partial class Main : Node3D
         return p;
     }
 
+    /// <summary>Längstes von n folgenden Bildern (Hauptfaden, ms), für gestuftes Fensteröffnen.</summary>
+    private async System.Threading.Tasks.Task<double> SmokeWorstFrame(int n)
+    {
+        double worst = 0;
+        var sw = Stopwatch.StartNew();
+        for (int i = 0; i < n; i++)
+        {
+            sw.Restart();
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            worst = Math.Max(worst, sw.Elapsed.TotalMilliseconds);
+        }
+        return worst;
+    }
+
     private async void RunSmoke()
     {
         _smokeLog = new SmokeLogger(); OS.AddLogger(_smokeLog);   // G-Rauch: auch Ausnahmen aus _Process anderer Knoten zählen
@@ -311,6 +325,41 @@ public partial class Main : Node3D
         SmokeLine($"RAUCHTEST M2 nach Laden: Zustände {_smokeStatesLoaded} (gespeichert {_smokeStates}, 30 Takte später {_iw.All.Count(i => i.State != 0)}), zerstörte Bauteile {_structs.Where(x => !x.PlayerBuilt).Sum(x => x.Pieces.Count(pc => !pc.Alive))} (vorher {_smokeDead}), Grabungen {_w.Edits.Count} (vorher {_smokeEdits}), Strom {_iw.Powered.Count}, Bunkerzombies {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BunkerId[i] >= 0)} (vorher {_smokeBz})");
         SmokeLine($"RAUCHTEST M2 nach Laden: Auftrag aktiv {_quests.Active} (vorher {_smokeQuest.active}), erledigt {_quests.Done.Count} (vorher {_smokeQuest.done}), Fortschritt {_quests.Progress:0} s");
         SmokeLine($"RAUCHTEST M5 Blutmond nach Laden: Nacht {_bm.ActiveDay} (vorher {_smokeBlood.day}), Blutmondgegner {Enumerable.Range(0, ZombieSim.Capacity).Count(i => _sim.State[i] != ZState.Free && _sim.BloodMark[i] != 0)} (vorher {_smokeBlood.n}), kein Neustart {_bm.Wave >= 1 && _bm.ActiveDay == _smokeBlood.day}");
+            if (_containers.Count >= 2)
+            {
+                // Leistungsprüfer 8.12. P1: Kistenfenster öffnen ohne Neuaufbau (Ziel < 200 neue Knoten, < 1 ms Hauptfaden am PC)
+                var res2 = new List<string>();
+                { long b0 = NodesTotal(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); res2.Add($"Grundrauschen 1 Bild +{NodesTotal() - b0} Knoten, schlechtestes von 4 Bildern ohne Fenster {await SmokeWorstFrame(4):0.0} ms"); }
+                for (int k = 0; k < 3; k++)
+                {
+                    int ci = k % 2;
+                    long n0 = NodesTotal();
+                    var sw = Stopwatch.StartNew();
+                    OpenContainerWindow(ci);
+                    double ms = sw.Elapsed.TotalMilliseconds;
+                    double fms = await SmokeWorstFrame(4);   // gestuftes Öffnen: schlechtestes der nächsten 4 Bilder
+                    long dn = NodesTotal() - n0;
+                    CloseDialog();
+                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    res2.Add($"{(k == 0 ? "erstes" : "wieder")} {ms:0.00} ms (Beute {BoxLootMs:0.0}/Binden {BoxBindMs:0.0}/Einblenden {BoxOpenMs:0.0} (Klang {UI.Kit.UiWindow.SoundMs:0.0}, Anzeige aus {HudHideMs:0.0}) · Kiste {UI.Loot.ContainerWindow.FillBoxMs:0.0}/Rucksack {UI.Loot.ContainerWindow.FillInvMs:0.0}/Info {UI.Loot.ContainerWindow.FillInfoMs:0.0}, schlechtestes Bild danach {fms:0.0}) +{dn} Knoten (Fenster {CountNodes(_boxWin)})");
+                    if (dn >= 200) res2.Add("FEHLER zu viele Knoten");
+                }
+                SmokeLine("RAUCHTEST Kistenfenster: " + string.Join(", ", res2));
+                // Leistungsprüfer 8.12. P1: Rucksackfenster ebenso wiederverwendet (vorab im Ladeablauf vorgewärmt)
+                var res3 = new List<string>();
+                for (int k = 0; k < 3; k++)
+                {
+                    long m0 = NodesTotal();
+                    var sw2 = Stopwatch.StartNew(); OpenCraftWindow(-1); double cms = sw2.Elapsed.TotalMilliseconds;
+                    double cfm = await SmokeWorstFrame(4);
+                    long cdn = NodesTotal() - m0;
+                    CloseDialog(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    res3.Add($"{cms:0.00} ms (Liste {CraftWindow.FillListMs:0.0}/Info {CraftWindow.FillInfoMs:0.0}/Rucksack {CraftWindow.FillInvMs:0.0} · Kategorien {CraftWindow.ProfCats:0.0}/Plätze {CraftWindow.ProfList:0.0}/Rest {CraftWindow.ProfRest:0.0}, schlechtestes Bild danach {cfm:0.0}) +{cdn} Knoten (Fenster {CountNodes(_bagWin)})");
+                    if (cdn >= 200) res3.Add("FEHLER zu viele Knoten");
+                }
+                SmokeLine("RAUCHTEST Rucksackfenster: " + string.Join(", ", res3));
+                GD.Print($"RAUCHTEST Info Vorwärmen im Ladeablauf: {UI.Kit.UiWarm.Textures} Bilder/Symbole, {WarmSounds} Klänge, {WarmMs:0.0} ms");
+            }
             {
                 // Code-QS 8.12. P2-1/P2-2: Tod wird sofort gesichert (leerer Rucksack, Rucksack in der Welt, Figur tot); Wiedereinstieg mit Schutzzeit
                 _player.Inv.Add("verband", 1); int bp0 = _backpacks.Count;
@@ -1877,6 +1926,7 @@ public partial class Main : Node3D
         _containers.Clear(); _looted.Clear(); _boxes.Clear(); _discovered.Clear(); _kills = 0; _xp = new PlayerXp(); _bm = new BloodMoonState();
         _maps = new(); _mapSerial = 0; _mapMarks.Clear(); _waypoints.Clear(); _challengesDone = new(); _hud.SetTreasure(null);
         _hand = new StationState { Kind = StationKind.Hand }; _stations = new(); _stationIt.Clear(); _known = new(); _craftedTools = 0; _bed = -1;
+        DropPooledWindows();   // Rucksackfenster hält die Hand-Station der alten Welt; PrebuildWindows baut neu
         _traders = _w.Traders.Select(_ => new TraderState()).ToList();
         _vend = _w.Vending.Select(Vending.NewState).ToList();
         _iw = new InteractWorld(); _quests = new QuestLog(); _dialogOpen = false; _hud.HideDialog(); _hud.SetQuest(null); _structs.Clear(); _bunkersFound.Clear(); _bunkersPopulated.Clear();
@@ -1987,6 +2037,7 @@ public partial class Main : Node3D
 
         _realPlay = load?.Data?.RealPlaySeconds ?? 0;
         _sinceSave = 0;
+        PrebuildWindows();
         _playing = true; _busy = false;
         SetStatus(null);
         PrepareMap();

@@ -203,6 +203,20 @@ public static class Craft
     public static Recipe Find(string id) => All.FirstOrDefault(r => r.Id == id);
     public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", StationKind.Ballistik => "Ballistiktisch", _ => "Betonmischer" };
 
+    /// <summary>
+    /// Größte herstellbare Anzahl bis <paramref name="limit"/> (0 = keins). Missing(n) ist in n monoton, daher Verdoppeln und
+    /// Halbieren: höchstens ~14 Prüfungen statt bis zu 99 (Rucksackfenster, Leistungsprüfer 8.12.).
+    /// </summary>
+    public static int MaxCount(Recipe r, Inventory inv, HashSet<string> known, StationState st, int limit = 99)
+    {
+        if (Missing(r, inv, known, 1, st) != null) return 0;
+        int lo = 1, hi = 2;
+        while (hi <= limit && Missing(r, inv, known, hi, st) == null) { lo = hi; hi *= 2; }
+        hi = Math.Min(hi, limit + 1);
+        while (hi - lo > 1) { int m = (lo + hi) / 2; if (Missing(r, inv, known, m, st) == null) lo = m; else hi = m; }
+        return Math.Min(lo, limit);
+    }
+
     /// <summary>Fehlende Voraussetzungen als Text, null wenn herstellbar.</summary>
     public static string Missing(Recipe r, Inventory inv, HashSet<string> known, int count = 1, StationState st = null)
     {
