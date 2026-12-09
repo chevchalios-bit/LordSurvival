@@ -435,8 +435,10 @@ public static class WaffenTest
                 // 9.12. 7DtD-Clips (Regie R3, Bild-QS frei): auch Beidhänder zeigen den Handrücken, Finger liegen dann natürlich hinter dem Stiel.
                 // Maßstab dort wie bei Einhändern: Handrücken zur Kamera, Handgelenk Ruhe ≤ 25° (Liste D, Bild-QS 9.12.), Schlag ≤ 45° (Regie-json)
                 bool clip7d = WeaponDefs.Get(w).SchwungClip?.StartsWith("ego_7d_") == true;
-                bool griffOk = !zweihand ? (hfRuhe < 0f && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 30.05f)
-                    : clip7d ? (hfRuhe < 0f && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 45.05f)
+                // Liste D-Zielbild (Lord 9.12.): in Ruhe Hand voll im Bild, Handfläche bis +0,7 bei geschlossener Faust erlaubt
+                float hfRuheMax = clip7d ? 0.7f : 0f;
+                bool griffOk = !zweihand ? (hfRuhe < hfRuheMax && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 30.05f)
+                    : clip7d ? (hfRuhe < hfRuheMax && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 45.05f)
                     : verdeckt <= 1;
                 bool okW = griffOk && (!zweihand || schneide > 0.5f);
                 ok &= okW;
