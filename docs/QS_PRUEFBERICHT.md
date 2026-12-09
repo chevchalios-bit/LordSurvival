@@ -60,3 +60,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 07:58 Berlin: S-Straße Stadtplaner d2f3036f GESPERRT (Bau/Welt R64: Tankstelle ohne Zufahrt, X-Zaun offen; Bild-QS: kein QS_CHECK, Zufahrtsbild ohne Weg/Fahrbahn, Pläne zu klein). Neue Runde je Grundstücksart.
 - 9.12. 07:55 Berlin: PR #70 Nahkampf-Einbau 5713ad98 eingegangen: merge-tree sauber (10 Dateien); P1 LIZENZEN ROT fehlt (auf Regie e79b12ca aufbauen), P1 Rohr nicht in Bild-QS-Freigabe; Code-QS + Bild-QS angefragt.
 - 9.12. 07:58 Berlin: Gelände-Puffer 9dbbec48 vorgeprüft: merge-tree sauber (4 Dateien, keine .uid), Geometrie byte-gleich, Vorher/Nachher bildgleich (eigene Sicht), Hintergrund ≈0 KB/Bild, Cloud 0 Bilder >13,99 ms. Endfreigabe nach Code-QS; PC-Bestätigung Nachtlauf 3 Uhr (Auflage).
+- 9.12. 08:00 Berlin: Formenmenü-Vorwärmen a6b71cfd (auf ca22e888) vorgeprüft: 5 Dateien +53/−1, keine .uid, konfliktfrei mit #11 39d6de83. Endfreigabe nach Code-QS.
