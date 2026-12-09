@@ -31,3 +31,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:38 Berlin: PR #76 23f9801e GESPERRT (Bild-QS P1 Fallrohr vor Rinnenfront statt aus Ablauf); Maßstab, Bau/Welt R68 FREI; P2 Profil/Rohr eckig/Textur.
 - 9.12. 12:38 Berlin: Fassade A2 a0ba0f27 (in g9tovz 4432d9fc), Render mit #63 c91f1bfe (Auflage #63 vor Musterhaus auf main), Formkollision DekoKollision.cs. Bei Bild-QS; Code-QS prüft mit R1j.
 - 9.12. 12:39 Berlin: Fassade A2 GESPERRT (Bild-QS P1 weiße Pixelformen Einfahrt, Sockel schwarzer Kasten mit Saum); A1-Punkte behoben.
+- 9.12. 12:45 Berlin: PR #77 Asphalt (TA 16010f88) Code ok, P1 Liste P (Voronoi ~90–130 Hashes/Straßenpixel) → PC-Messung im Leistungsprüfer-Lauf, ≤0,05 ms; TA Hinweis Textur backen.
