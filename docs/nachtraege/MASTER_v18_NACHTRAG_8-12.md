@@ -67,3 +67,4 @@ Ergänzung Lord 8.12. 20:27 Berlin: „Sie sollte auch nicht total abstehen und 
 
 ## S. Zäune und Geländer an allen Ecken verbunden (Lord 9.12. 05:50 Berlin: „der Zaun braucht noch Ecke Stücke, so daß er an allen Ecken verbunden ist.....sowas sollte auch die QS sehen“)
 Zäune, Geländer, Brüstungen, Mauern und Leisten schließen an jeder Ecke, jedem Richtungswechsel, an Toren/Pforten und an Wänden geschlossen an: Eckpfosten oder Eckstück, Spalt ≤ 2 cm, keine offenen oder überstehenden Enden. Jede Abgabe zeigt alle Ecken (Draufsicht/Rundumbild) und ein Nahbild je Eckart. Verstoß = P1 (Prüfliste S-Anschluss).
+Ergänzung Lord 9.12. 05:50 Berlin: „Und schweben sollte der Zaun auch nicht, sondern auf dem Boden stehen“. Zäune und alle Außenobjekte stehen auf dem Boden, Spalt ≤ 2 cm, auch am Hang (Pfosten/Felder folgen dem Gelände). Seitenbild Zaunfuß auf Bodenhöhe Pflicht. Verstoß = P1.
