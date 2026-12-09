@@ -34,3 +34,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:45 Berlin: PR #77 Asphalt (TA 16010f88) Code ok, P1 Liste P (Voronoi ~90–130 Hashes/Straßenpixel) → PC-Messung im Leistungsprüfer-Lauf, ≤0,05 ms; TA Hinweis Textur backen.
 - 9.12. 12:46 Berlin: PR #78 Bewehrung Ruinen (Spiel 722e9807): SegInside alle 5 mm, RebarTest alle 50 Ruinenformen×4 (main 171 Ecken außerhalb → 0). Warte Code-QS + Leistungsprüfer; Bild (Vorher/Nachher Bruchkante) von Bild-QS nötig? → angefragt.
 - 9.12. 12:46 Berlin: #77 Bild-QS GESPERRT (P1 Schlaglöcher Teller-Ellipsen Stufe alt; neu/mittel FREI). PC-Messung A/B/C läuft.
+- 9.12. 12:51 Berlin: #76 R2 01616b52 (TrimFrom/Blech-Netz in BuildArrays, Halbrundrinne, Stutzen, wfr_* zurück) → Code-QS volle Suite + Bauzeit/DC, Bild-QS.
