@@ -13,6 +13,12 @@ Lord hat entschieden: Strahlungszone am Rand, die Schaden macht und zurückdrän
   - Alle 6 s erscheint die Meldung „Strahlung! Hier endet das Land, kehr um.“
 - Neue Eigenschaft Player.Radiation (0..1) für eine spätere Anzeige oder einen Klang (UI/Sound, nach dem Grundgerüst).
 
+## Nachbesserung Code-QS/Ober-QS (11:06Z)
+- P1 Spielweg-Test: Player.RadiationEffect ist die Rechnung des Spielwegs (Schaden, Schub, Tod, Schutzzeit), EdgeRadiationTest prüft sie. Neuer Rauchtestschritt SmokeEdge mit der echten Figur 70 m vor dem Ostrand: in 2 s Schaden 8,2, Schub 2,02 m zur Mitte, 1 Meldung. Danach steht eine Wand 0,9 m zur Mitte hin, die Figur bleibt 0,47 m davor („Wand hält True“). Schlägt ein Punkt fehl, schreibt die Zeile FEHLER und der Rauchtest wird rot.
+- P1 Schub durch Wände: Der Schub läuft jetzt über MoveAndCollide mit Kollision statt über das direkte Setzen von GlobalPosition.
+- P1 Schub im Tod: RadiationEffect gibt bei Tod (auch im selben Schritt) keinen Schub. Der Totpfad ruft RadiationStep ohnehin nicht auf.
+- P2 alle Weltversionen: steht im Änderungsprotokoll (game/data/aenderungen.md, Nächste Version).
+
 ## G Test und Spielablauf
 - EdgeRadiationTest: Stufe bei 100 m 0,10, bei 60 m 0,60, bei 40 m 1,00. An der Grenze stirbt man nach 5,0 s, bei 100 m nach 49 s, innen nie.
 - Rauchtest: alles ok, Motorfehler 0.

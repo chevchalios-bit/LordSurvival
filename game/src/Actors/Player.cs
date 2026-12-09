@@ -627,20 +627,31 @@ public partial class Player : CharacterBody3D
     /// <summary>Aktuelle Randstrahlung 0..1 (für Anzeige/Klang).</summary>
     public float Radiation { get; private set; }
 
-    /// <summary>Randstrahlung: Schaden je Sekunde bis 20 und Schub zur Weltmitte bis 3 m/s (ohne Belegung).</summary>
+    /// <summary>
+    /// Randstrahlung eines Schritts: Schaden über Survival.Damage (Schutzzeit gilt) und Schubweg zur Weltmitte.
+    /// Tot: kein Schub. Schub auf der Achse, die dem Rand am nächsten ist, bis 3 m/s × √Stufe.
+    /// </summary>
+    public static Vector3 RadiationEffect(Vector3 p, float half, float dt, Survival sv, out float level)
+    {
+        level = RadLevel(RadDistance(p, half));
+        if (level <= 0f || sv.Dead) return Vector3.Zero;
+        sv.Damage(RadDpsMax * level * dt);
+        if (sv.Dead) return Vector3.Zero;
+        Vector3 dir = MathF.Abs(p.X) >= MathF.Abs(p.Z) ? new Vector3(-MathF.Sign(p.X), 0, 0) : new Vector3(0, 0, -MathF.Sign(p.Z));
+        return dir * (RadPushMax * MathF.Sqrt(level) * dt);
+    }
+
+    /// <summary>Randstrahlung im Bewegungsschritt: Schub als Bewegung mit Kollision (MoveAndCollide), nie durch Wände; ohne Belegung.</summary>
     private void RadiationStep(float dt)
     {
-        var p = GlobalPosition;
-        float lv = RadLevel(RadDistance(p, WorldHalf));
+        var push = RadiationEffect(GlobalPosition, WorldHalf, dt, Surv, out float lv);
         Radiation = lv;
         if (lv <= 0f) { _radMsg = 0f; return; }
-        if (!Surv.Dead) Surv.Damage(RadDpsMax * lv * dt);
-        // Schub zur Mitte auf der Achse, die dem Rand am nächsten ist
-        Vector3 push = MathF.Abs(p.X) >= MathF.Abs(p.Z) ? new Vector3(-MathF.Sign(p.X), 0, 0) : new Vector3(0, 0, -MathF.Sign(p.Z));
-        GlobalPosition = p + push * (RadPushMax * MathF.Sqrt(lv) * dt);
+        if (push != Vector3.Zero) MoveAndCollide(push);
         _radMsg -= dt;
-        if (_radMsg <= 0f) { Message?.Invoke("Strahlung! Hier endet das Land, kehr um."); _radMsg = 6f; }
+        if (_radMsg <= 0f && !Surv.Dead) { Message?.Invoke(RadMessage); _radMsg = 6f; }
     }
+    public const string RadMessage = "Strahlung! Hier endet das Land, kehr um.";
     public Func<float, float, float> GroundHeight;
 
     /// <summary>Weltgrenze und Rettung bei Fall durch den Boden.</summary>

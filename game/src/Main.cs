@@ -286,6 +286,8 @@ public partial class Main : Node3D
         if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "leiter") { SmokeEnd(); return; }
         await SmokeVault();
         if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "vault") { SmokeEnd(); return; }
+        await SmokeEdge();
+        if (System.Environment.GetEnvironmentVariable("LS_SMOKE") == "rand") { SmokeEnd(); return; }
         await SmokeM2();
         // Blutmond: zur nächsten Nacht springen, Wellen erscheinen, Speichern mitten in der Nacht
         {
@@ -1265,6 +1267,40 @@ public partial class Main : Node3D
         foreach (var l in res) SmokeLine("RAUCHTEST Leiter " + l);
         if (res.Any(l => !l.Contains("unten angekommen"))) GD.PrintErr("RAUCHTEST FEHLER Leiter: Einstieg von oben scheitert (B41-1)");
         return res;
+    }
+
+    /// <summary>Weltrand (Lord 9.12. 10:15, Nachtrag S9): echte Figur 70 m vor dem Ostrand – Schaden, Schub zur Mitte, Meldung; Schub nicht durch eine Wand.</summary>
+    private async Task SmokeEdge()
+    {
+        var sv = _player.Surv;
+        var home = _player.GlobalPosition;
+        float h0 = sv.Health, p0 = sv.Protect;
+        var msg = _player.Message; int msgs = 0;
+        _player.Message = m => { if (m == Player.RadMessage) msgs++; msg?.Invoke(m); };
+        float half = _player.WorldHalf, x = half - 70f, z = 0f;
+        var start = new Vector3(x, _w.Height(x, z) + 0.1f, z);
+        await Teleport(start, MathF.PI / 2);
+        sv.Protect = 0f; sv.Health = 100f;
+        for (int f = 0; f < 120; f++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+        float dmg = 100f - sv.Health, moved = start.X - _player.GlobalPosition.X;
+        bool open = dmg > 0.5f && moved > 0.5f && msgs >= 1 && _player.Radiation > 0f;
+        // Wand 0,6 m zur Mitte hin: Schub darf nicht hindurch
+        await Teleport(start, MathF.PI / 2);
+        sv.Health = 100f;
+        float wallX = start.X - 0.9f;
+        var wall = new StaticBody3D { Position = new Vector3(wallX, start.Y + 2f, z) };
+        wall.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(0.3f, 4f, 6f) } });
+        AddChild(wall);
+        await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
+        float minX = float.MaxValue;
+        for (int f = 0; f < 180; f++) { await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame); minX = MathF.Min(minX, _player.GlobalPosition.X); }
+        bool held = minX > wallX + 0.15f;
+        wall.QueueFree();
+        sv.Health = h0; sv.Protect = p0; _player.Message = msg;
+        await Teleport(home, 0);
+        string line = $"Weltrand: 2 s bei 70 m Schaden {dmg:0.0}, Schub {moved:0.00} m zur Mitte, Meldungen {msgs}; Wand hält {held} (Figur min. {minX - wallX:0.00} m vor der Wand)";
+        if (!(open && held)) line += " FEHLER";
+        SmokeLine("RAUCHTEST " + line);
     }
 
     private async Task SmokeVault()
