@@ -1,258 +1,426 @@
 {
- "_hinweis": "Deko-Modelle Musterhaus (Lord 8.12., vorgezogen). Ursprung = Fußpunkt unten Mitte (y=0). Wandteile (Bilderrahmen, Bretter vernagelt) sind in der Tiefe (z) mittig: Abstand zur Wand = halbe Tiefe. Kollision: Godot-Importhinweis -convcolonly (statisch, konvex) bzw. keine (< 30 cm). LOD per Godot-Import (generate_lods); eigene LOD1 folgen mit dem Deko-Modul. Auswahl je POI-Name per Seed nach Gewicht.",
+ "_hinweis": "Deko-Modelle Musterhaus (Lord 8.12., vorgezogen). Ursprung = Fußpunkt unten Mitte (y=0). Wandteile (Bilderrahmen, Bretter vernagelt) sind in der Tiefe (z) mittig: Abstand zur Wand = halbe Tiefe. Kollision: Godot-Importhinweis -convcolonly (statisch, konvex) bzw. keine (< 30 cm). LOD per Godot-Import (generate_lods); eigene LOD1 folgen mit dem Deko-Modul. Auswahl je POI-Name per Seed nach Gewicht. Varianten _vNN (Lord 9.12.: viel Abwechslung) teilen sich das Gewicht ihrer Grundform.",
  "poi_namen": {
   "Holzstapel": [
    [
     "brennholzstapel_1m",
-    2
+    2.0
    ],
    [
     "brennholzstapel_2m",
-    1
+    1.0
    ],
    [
     "hackklotz",
-    1
+    1.0
    ]
   ],
   "Bretter": [
    [
     "bretter_angelehnt",
-    2
+    2.0
    ],
    [
     "bretter_gekreuzt",
-    1
+    1.0
    ],
    [
     "bretter_lose",
-    1
+    1.0
    ]
   ],
   "Palette": [
    [
     "europalette",
-    1
+    1.0
    ]
   ],
   "Muelltonne": [
    [
     "muelltonne_rost",
-    1
+    1.0
    ]
   ],
   "Fass": [
    [
     "fass_stahl_alt",
-    2
+    2.0
    ],
    [
     "fass_rotweiss",
-    1
+    1.0
    ],
    [
     "fass_gruengrau",
-    2
+    2.0
    ]
   ],
   "Reifen": [
    [
     "reifen_alt",
-    1
+    1.0
    ],
    [
     "reifen_liegend",
-    2
+    2.0
    ],
    [
     "reifen_angelehnt",
-    1
+    1.0
    ]
   ],
   "Reifenstapel": [
    [
     "reifenstapel_3",
-    1
+    1.0
    ]
   ],
   "Kiste": [
    [
     "lattenkiste_zu",
-    2
+    2.0
    ],
    [
     "karton",
-    1
+    1.0
    ]
   ],
   "Muellsack": [
    [
     "muellsack",
-    1
+    1.0
    ],
    [
     "muellsack_prall",
-    2
+    2.0
    ],
    [
     "muellsack_eingesunken",
-    2
+    2.0
    ]
   ],
   "Eimer": [
    [
     "eimer_holz",
-    1
+    1.0
    ]
   ],
   "Brett": [
    [
     "bretter_lose",
-    1
+    1.0
    ]
   ],
   "Papier": [
    [
     "zeitung_offen",
-    2
+    2.0
    ],
    [
     "zeitungsstapel",
-    1
+    1.0
    ],
    [
     "karton_platt",
-    1
+    1.0
    ]
   ],
   "Dose": [
    [
     "dose_eingedrueckt",
-    1
+    1.0
    ],
    [
     "dose_platt",
-    1
+    1.0
+   ],
+   [
+    "dose_heil_v01",
+    0.5
+   ],
+   [
+    "dose_heil_v02",
+    0.5
+   ],
+   [
+    "dose_heil_v03",
+    0.5
+   ],
+   [
+    "dose_heil_v04",
+    0.5
+   ],
+   [
+    "dose_heil_v05",
+    0.5
+   ],
+   [
+    "dose_heil_v06",
+    0.5
    ]
   ],
   "Flasche": [
    [
     "flasche_gruen",
-    1
+    1.0
    ],
    [
     "bierflasche_liegend",
-    2
+    2.0
+   ],
+   [
+    "bierflasche_stehend_v01",
+    0.5
+   ],
+   [
+    "bierflasche_stehend_v02",
+    0.5
+   ],
+   [
+    "bierflasche_stehend_v03",
+    0.5
+   ],
+   [
+    "wodkaflasche_stehend_v01",
+    0.5
+   ],
+   [
+    "wodkaflasche_stehend_v02",
+    0.5
+   ],
+   [
+    "wodkaflasche_stehend_v03",
+    0.5
    ]
   ],
   "Trittplatte": [
    [
     "trittplatte_beton_40",
-    2
+    2.0
    ],
    [
     "trittplatte_beton_60",
-    1
+    1.0
    ],
    [
     "trittplatte_stein",
-    2
+    2.0
    ]
   ],
   "Brett vernagelt": [
    [
     "bretter_vernagelt_06",
-    1
+    1.0
    ],
    [
     "bretter_vernagelt_09",
-    1
+    1.0
    ],
    [
     "bretter_vernagelt_12",
-    1
+    1.0
    ]
   ],
   "Teppich": [
    [
     "teppich_gross",
-    1
+    0.333
+   ],
+   [
+    "teppich_gross_v01",
+    0.333
+   ],
+   [
+    "teppich_gross_v02",
+    0.333
    ],
    [
     "teppich_klein",
-    1
+    0.333
+   ],
+   [
+    "teppich_klein_v01",
+    0.333
+   ],
+   [
+    "teppich_klein_v02",
+    0.333
+   ],
+   [
+    "teppich_laeufer_v01",
+    0.5
+   ],
+   [
+    "teppich_laeufer_v02",
+    0.5
+   ],
+   [
+    "teppich_laeufer_v03",
+    0.5
    ]
   ],
   "Bilderrahmen": [
    [
     "bilderrahmen_klein",
-    1
+    0.25
+   ],
+   [
+    "bilderrahmen_klein_v01",
+    0.25
+   ],
+   [
+    "bilderrahmen_klein_v02",
+    0.25
+   ],
+   [
+    "bilderrahmen_klein_v03",
+    0.25
    ],
    [
     "bilderrahmen_mittel",
-    2
+    0.5
+   ],
+   [
+    "bilderrahmen_mittel_v01",
+    0.5
+   ],
+   [
+    "bilderrahmen_mittel_v02",
+    0.5
+   ],
+   [
+    "bilderrahmen_mittel_v03",
+    0.5
    ],
    [
     "bilderrahmen_gross",
-    1
+    0.25
+   ],
+   [
+    "bilderrahmen_gross_v01",
+    0.25
+   ],
+   [
+    "bilderrahmen_gross_v02",
+    0.25
+   ],
+   [
+    "bilderrahmen_gross_v03",
+    0.25
    ],
    [
     "bilderrahmen_gefallen",
-    1
+    0.333
+   ],
+   [
+    "bilderrahmen_gefallen_v01",
+    0.333
+   ],
+   [
+    "bilderrahmen_gefallen_v02",
+    0.333
    ]
   ],
   "Topfpflanze": [
    [
     "topfpflanze_trocken",
-    2
+    2.0
    ],
    [
     "topfpflanze_verwildert",
+    1.0
+   ],
+   [
+    "topfpflanze_geranie",
+    1
+   ],
+   [
+    "topfpflanze_kaktus",
     1
    ]
   ],
   "Laterne": [
    [
     "laterne",
-    1
+    1.0
    ]
   ],
   "Ablage": [
    [
     "buch_liegend",
-    2
+    0.4
+   ],
+   [
+    "buch_liegend_v01",
+    0.4
+   ],
+   [
+    "buch_liegend_v02",
+    0.4
+   ],
+   [
+    "buch_liegend_v03",
+    0.4
+   ],
+   [
+    "buch_liegend_v04",
+    0.4
    ],
    [
     "buch_offen",
-    1
+    0.25
+   ],
+   [
+    "buch_offen_v01",
+    0.25
+   ],
+   [
+    "buch_offen_v02",
+    0.25
+   ],
+   [
+    "buch_offen_v03",
+    0.25
    ],
    [
     "buecherstapel",
-    2
+    0.5
+   ],
+   [
+    "buecherstapel_v01",
+    0.5
+   ],
+   [
+    "buecherstapel_v02",
+    0.5
+   ],
+   [
+    "buecherstapel_v03",
+    0.5
    ],
    [
     "teller",
-    2
+    2.0
    ],
    [
     "teller_zerbrochen",
-    1
+    1.0
    ],
    [
     "tasse",
-    2
+    2.0
    ],
    [
     "topf_emailliert",
-    1
+    1.0
    ],
    [
     "einmachglas",
-    2
+    2.0
    ],
    [
     "flasche_gruen",
-    1
+    1.0
    ]
   ]
  },
@@ -1070,6 +1238,678 @@
     "konvex"
    ],
    "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bierflasche_stehend_v01": {
+   "pfad": "res://assets/deko/bierflasche_stehend_v01.glb",
+   "masse_m": [
+    0.071,
+    0.256,
+    0.071
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "bierflasche_stehend_v02": {
+   "pfad": "res://assets/deko/bierflasche_stehend_v02.glb",
+   "masse_m": [
+    0.071,
+    0.256,
+    0.07
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "bierflasche_stehend_v03": {
+   "pfad": "res://assets/deko/bierflasche_stehend_v03.glb",
+   "masse_m": [
+    0.07,
+    0.256,
+    0.071
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "bilderrahmen_gefallen_v01": {
+   "pfad": "res://assets/deko/bilderrahmen_gefallen_v01.glb",
+   "masse_m": [
+    0.436,
+    0.06,
+    0.528
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_gefallen_v02": {
+   "pfad": "res://assets/deko/bilderrahmen_gefallen_v02.glb",
+   "masse_m": [
+    0.409,
+    0.054,
+    0.507
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_gross_v01": {
+   "pfad": "res://assets/deko/bilderrahmen_gross_v01.glb",
+   "masse_m": [
+    0.715,
+    0.882,
+    0.029
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_gross_v02": {
+   "pfad": "res://assets/deko/bilderrahmen_gross_v02.glb",
+   "masse_m": [
+    0.709,
+    0.878,
+    0.029
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_gross_v03": {
+   "pfad": "res://assets/deko/bilderrahmen_gross_v03.glb",
+   "masse_m": [
+    0.673,
+    0.853,
+    0.029
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_klein_v01": {
+   "pfad": "res://assets/deko/bilderrahmen_klein_v01.glb",
+   "masse_m": [
+    0.235,
+    0.277,
+    0.023
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "bilderrahmen_klein_v02": {
+   "pfad": "res://assets/deko/bilderrahmen_klein_v02.glb",
+   "masse_m": [
+    0.234,
+    0.276,
+    0.023
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "bilderrahmen_klein_v03": {
+   "pfad": "res://assets/deko/bilderrahmen_klein_v03.glb",
+   "masse_m": [
+    0.229,
+    0.272,
+    0.023
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "bilderrahmen_mittel_v01": {
+   "pfad": "res://assets/deko/bilderrahmen_mittel_v01.glb",
+   "masse_m": [
+    0.471,
+    0.554,
+    0.025
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_mittel_v02": {
+   "pfad": "res://assets/deko/bilderrahmen_mittel_v02.glb",
+   "masse_m": [
+    0.443,
+    0.534,
+    0.025
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_mittel_v03": {
+   "pfad": "res://assets/deko/bilderrahmen_mittel_v03.glb",
+   "masse_m": [
+    0.476,
+    0.558,
+    0.025
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "buch_liegend_v01": {
+   "pfad": "res://assets/deko/buch_liegend_v01.glb",
+   "masse_m": [
+    0.258,
+    0.03,
+    0.218
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "buch_liegend_v02": {
+   "pfad": "res://assets/deko/buch_liegend_v02.glb",
+   "masse_m": [
+    0.179,
+    0.03,
+    0.237
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "buch_liegend_v03": {
+   "pfad": "res://assets/deko/buch_liegend_v03.glb",
+   "masse_m": [
+    0.197,
+    0.03,
+    0.248
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "buch_liegend_v04": {
+   "pfad": "res://assets/deko/buch_liegend_v04.glb",
+   "masse_m": [
+    0.266,
+    0.03,
+    0.248
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "buch_offen_v01": {
+   "pfad": "res://assets/deko/buch_offen_v01.glb",
+   "masse_m": [
+    0.335,
+    0.02,
+    0.368
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "buch_offen_v02": {
+   "pfad": "res://assets/deko/buch_offen_v02.glb",
+   "masse_m": [
+    0.246,
+    0.02,
+    0.318
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "buch_offen_v03": {
+   "pfad": "res://assets/deko/buch_offen_v03.glb",
+   "masse_m": [
+    0.289,
+    0.02,
+    0.346
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "buecherstapel_v01": {
+   "pfad": "res://assets/deko/buecherstapel_v01.glb",
+   "masse_m": [
+    0.195,
+    0.138,
+    0.253
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "buecherstapel_v02": {
+   "pfad": "res://assets/deko/buecherstapel_v02.glb",
+   "masse_m": [
+    0.214,
+    0.125,
+    0.266
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "buecherstapel_v03": {
+   "pfad": "res://assets/deko/buecherstapel_v03.glb",
+   "masse_m": [
+    0.205,
+    0.122,
+    0.264
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "dose_heil_v01": {
+   "pfad": "res://assets/deko/dose_heil_v01.glb",
+   "masse_m": [
+    0.066,
+    0.116,
+    0.066
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "dose_heil_v02": {
+   "pfad": "res://assets/deko/dose_heil_v02.glb",
+   "masse_m": [
+    0.066,
+    0.116,
+    0.066
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "dose_heil_v03": {
+   "pfad": "res://assets/deko/dose_heil_v03.glb",
+   "masse_m": [
+    0.066,
+    0.116,
+    0.066
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "dose_heil_v04": {
+   "pfad": "res://assets/deko/dose_heil_v04.glb",
+   "masse_m": [
+    0.066,
+    0.116,
+    0.066
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "dose_heil_v05": {
+   "pfad": "res://assets/deko/dose_heil_v05.glb",
+   "masse_m": [
+    0.066,
+    0.116,
+    0.066
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "dose_heil_v06": {
+   "pfad": "res://assets/deko/dose_heil_v06.glb",
+   "masse_m": [
+    0.066,
+    0.116,
+    0.066
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "teppich_gross_v01": {
+   "pfad": "res://assets/deko/teppich_gross_v01.glb",
+   "masse_m": [
+    2.001,
+    0.063,
+    3.0
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "gross"
+  },
+  "teppich_gross_v02": {
+   "pfad": "res://assets/deko/teppich_gross_v02.glb",
+   "masse_m": [
+    2.001,
+    0.063,
+    3.0
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "gross"
+  },
+  "teppich_klein_v01": {
+   "pfad": "res://assets/deko/teppich_klein_v01.glb",
+   "masse_m": [
+    1.0,
+    0.048,
+    1.5
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "gross"
+  },
+  "teppich_klein_v02": {
+   "pfad": "res://assets/deko/teppich_klein_v02.glb",
+   "masse_m": [
+    1.0,
+    0.048,
+    1.5
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "gross"
+  },
+  "teppich_laeufer_v01": {
+   "pfad": "res://assets/deko/teppich_laeufer_v01.glb",
+   "masse_m": [
+    0.7,
+    0.059,
+    2.5
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "gross"
+  },
+  "teppich_laeufer_v02": {
+   "pfad": "res://assets/deko/teppich_laeufer_v02.glb",
+   "masse_m": [
+    0.7,
+    0.059,
+    2.5
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "gross"
+  },
+  "teppich_laeufer_v03": {
+   "pfad": "res://assets/deko/teppich_laeufer_v03.glb",
+   "masse_m": [
+    0.7,
+    0.059,
+    2.5
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "CC0",
+   "lizenz_rot": false,
+   "klasse": "gross"
+  },
+  "wodkaflasche_stehend_v01": {
+   "pfad": "res://assets/deko/wodkaflasche_stehend_v01.glb",
+   "masse_m": [
+    0.076,
+    0.272,
+    0.076
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "wodkaflasche_stehend_v02": {
+   "pfad": "res://assets/deko/wodkaflasche_stehend_v02.glb",
+   "masse_m": [
+    0.074,
+    0.272,
+    0.076
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "wodkaflasche_stehend_v03": {
+   "pfad": "res://assets/deko/wodkaflasche_stehend_v03.glb",
+   "masse_m": [
+    0.076,
+    0.272,
+    0.076
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "topfpflanze_geranie": {
+   "pfad": "res://assets/deko/topfpflanze_geranie.glb",
+   "masse_m": [
+    0.345,
+    0.417,
+    0.286
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": -0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Eigenbau, siehe docs/LIZENZEN_DEKO.md",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "topfpflanze_kaktus": {
+   "pfad": "res://assets/deko/topfpflanze_kaktus.glb",
+   "masse_m": [
+    0.236,
+    0.496,
+    0.236
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Eigenbau, siehe docs/LIZENZEN_DEKO.md",
    "lizenz_rot": false,
    "klasse": "mittel"
   }
