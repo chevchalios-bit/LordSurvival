@@ -46,3 +46,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 13:02 Berlin: ENDFREIGABE PR #70 Nahkampf 04edb35b (Bild-QS R2h FREI, Maßstab FREI, Code-QS 551d7602 + Delta nur Clip-glb, konfliktfrei auf d52138d0, LIZENZEN ROT ok, D-Zielbild/D-Ausholen erfüllt). Discord 400–403 (ROT) – Korrektur zu 388–390. Nächste Nummer 404.
 - 9.12. 13:03 Berlin: main 2830fad7 = merge-tree(d52138d0, #70 04edb35b) TREE_OK.
 - 9.12. 13:03 Berlin: Discord 400–403 gesendet (#70).
+- 9.12. 13:05 Berlin: #74 R3 68b9bb85 (Streifen = Himmelslücke behoben, See = Kreisstraße, Felsband Altbefund; RimInnerTest Inneres = 3.1 außer Straßen/Gebäude durch Autobahnführung; Kulisse 62k Dreiecke, 1 DC, 115 ms beim Laden ok) → Bild-QS, Bau/Welt, Code-QS.
