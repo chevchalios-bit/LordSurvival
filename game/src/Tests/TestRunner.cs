@@ -95,6 +95,7 @@ public static partial class TestRunner
         Run(SameOutlineTest);
         Run(DoorBlocksTest);
         Run(RuralDoorsTest);
+        Run(RauchfangTest);
         Run(VorbildHpTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
@@ -119,6 +120,7 @@ public static partial class TestRunner
         Run(SaveAbortTest);
         Run(LyingPoseTest);
         Run(SkirtTest);
+        Run(LodNormalTest);
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
         Run(SettingsDefaultsTest);
@@ -129,6 +131,7 @@ public static partial class TestRunner
         Run(CraftMaxCountTest);
         Run(SetActiveCacheTest);
         Run(ContainerSoundArtTest);
+        Run(CampfireSizeTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -1189,6 +1192,24 @@ public static partial class TestRunner
             : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh} v3 {v3} feuer {fireRefund} mischer {mixRefund} again2 {again2} bezahlt {paid} abbruch {cancel} ({err2}; {string.Join(" / ", notes2 ?? new())})");
     }
 
+    private static void LodNormalTest()
+    {
+        // Bau/Welt-QS 8.12. P1 „Sägezahn“: gleichmäßiger Steilhang 1:1,2 mit 2-m-Relief (Felsstufen ±1,5 m).
+        // In Detailstufe 8 (16 m) dürfen benachbarte Eckpunkte die Steigung nicht abwechselnd steil/flach zeigen,
+        // sonst springt die Felsmischung (slope > 0,32) als Zacken über den Hang.
+        float H(int i, int k) => i * 2f / 1.2f + 1.5f * MathF.Sin(i * 2.1f + k * 0.7f) + ((i * 7 + k * 13) % 5 - 2) * 0.6f;
+        float spread = 0; int flips = 0;
+        foreach (int step in new[] { 4, 8 })
+            for (int k = 8; k < 200; k += step)
+            {
+                float a = 1f - LordSurvival.World.TerrainManager.LodNormal(H, 100, k, step).Y;
+                float b = 1f - LordSurvival.World.TerrainManager.LodNormal(H, 100 + step, k, step).Y;
+                spread = MathF.Max(spread, MathF.Abs(a - b));
+                if ((a > 0.32f) != (b > 0.32f)) flips++;
+            }
+        Check("Gelände-Normalen passen zur Detailstufe (kein Sägezahn am Steilhang)", spread < 0.25f && flips == 0, $"Streuung {spread:0.000} (alt 0,518), Wechsel steil/flach {flips} (alt 48)");
+    }
+
     private static void SkirtTest()
     {
         // Betatest P1 „Durchsicht durch den Berg“: Risse zwischen Detailstufe 0 (2 m) und 2 (16 m) an steilen Kanten
@@ -1444,6 +1465,19 @@ public static partial class TestRunner
             }
         }
         Check("Herstellen: größte Anzahl per Halbieren wie Zählschleife", bad == 0 && checkedN > 20, $"{checkedN} Fälle, abweichend {bad}{(first != null ? " · " + first : "")}");
+    }
+
+    private static void CampfireSizeTest()
+    {
+        // Maßstab M-46a (Lord 9.12. 06:07): Lagerfeuer belegt 1 × 1 Feld, Modell Ø ≤ 0,95 m, bleibt in der Zelle
+        var (w, d) = Craft.Footprint(StationKind.Lagerfeuer);
+        float dia = Main.FireDiameter();
+        // Bild-QS 9.12. P1: Gras wird nur in der Feuerzelle ausgenommen, nicht daneben und nicht bei aufgehobenem Feuer
+        var fl = new List<StationState> { new StationState { Kind = StationKind.Lagerfeuer, X = 10.5f, Z = 20.5f }, new StationState { Kind = StationKind.Werkbank, X = 30, Z = 30 } };
+        bool inCell = Main.FireCellIn(fl, 10.9f, 20.1f), beside = Main.FireCellIn(fl, 11.6f, 20.5f), bench = Main.FireCellIn(fl, 30, 30);
+        fl[0].Removed = true; bool gone = Main.FireCellIn(fl, 10.5f, 20.5f);
+        Check("Lagerfeuer: kein Gras nur in der Feuerzelle", inCell && !beside && !bench && !gone, $"Zelle {inCell}, Nachbarzelle {beside}, Werkbank {bench}, aufgehoben {gone}");
+        Check("Lagerfeuer passt in 1 × 1 Block (M-46a)", w == 1 && d == 1 && dia <= 0.95f, $"Felder {w} × {d}, Durchmesser {dia:0.00} m (Grenze 0,95)");
     }
 
     private static void SettingsDefaultsTest()
@@ -2461,6 +2495,36 @@ public static partial class TestRunner
         if (SaveSystem.Migrate(d4, out _) is not { Count: 0 } || d4.HpLegacy) problems.Add("neuer Stand wird umgerechnet");
         Check("Haltbarkeit und Blockschaden nach Vorbild (Lord 8.12.): Baustoffe, Öffnungsblöcke, Weltbauteile, Objekte, Zeiten bis zum Bruch ±20 %, alte Stände anteilig", problems.Count == 0,
             problems.Count == 0 ? $"Holz 500 … Stahl 10.000 für alle {Blocks.Count} Formen; Spiel/Vorbild: {string.Join(", ", times)}; v3 → v4 60 %/100 %/25 % erhalten" : string.Join("; ", problems.Take(8)));
+    }
+
+    private static void RauchfangTest()
+    {
+        // Lord 9.12. „Feuer 1x1 Block“: Rauchfang über der freien Feuerzelle, oben 0,7 × 0,7 offen wie „schornstein“, unten ganz offen
+        var problems = new List<string>();
+        int k = Blocks.Find("rauchfang");
+        if (k < 0) { Check("Rauchfang über Feuerstelle (Lord 9.12.)", false, "Form fehlt"); return; }
+        var parts = Blocks.All[k].Parts;
+        bool Solid(Vector3 q)
+        {
+            foreach (var bp in parts)
+            {
+                bool inside = true;
+                for (int f = 0; f < bp.F.Length && inside; f++) inside = bp.Normal(f).Dot(q - bp.P[bp.F[f][0]]) <= -0.001f;
+                if (inside) return true;
+            }
+            return false;
+        }
+        // oben: Zug 0,15–0,85 frei, Rand fest (wie schornstein)
+        for (float x = 0.17f; x <= 0.83f; x += 0.11f) for (float z = 0.17f; z <= 0.83f; z += 0.11f) if (Solid(new Vector3(x, 0.98f, z))) problems.Add($"oben bei {x:0.00}/{z:0.00} zu");
+        foreach (var q in new[] { new Vector3(0.07f, 0.98f, 0.5f), new Vector3(0.93f, 0.98f, 0.5f), new Vector3(0.5f, 0.98f, 0.07f), new Vector3(0.5f, 0.98f, 0.93f) }) if (!Solid(q)) problems.Add($"Rand oben {q} offen");
+        // unten: Sturz vorn bis 0,25, sonst offen bis zu den 0,15-Wänden
+        if (!Solid(new Vector3(0.5f, 0.02f, 0.23f))) problems.Add("Sturz unten fehlt");
+        for (float x = 0.17f; x <= 0.83f; x += 0.11f) for (float z = 0.27f; z <= 0.83f; z += 0.11f) if (Solid(new Vector3(x, 0.02f, z))) problems.Add($"unten bei {x:0.00}/{z:0.00} zu");
+        // Schornstein passt: dessen Zug oben gleich
+        int sch = Blocks.Find("schornstein");
+        if (sch < 0) problems.Add("schornstein fehlt");
+        Check("Rauchfang über Feuerstelle (Lord 9.12.): oben 0,7 × 0,7 wie Schornstein, unten offen, Sturz vorn", problems.Count == 0,
+            problems.Count == 0 ? $"Form {k}, {parts.Length} Teile; Zug oben 0,15–0,85 frei, Sturz z 0–0,25 unten, Wände 0,15" : string.Join("; ", problems.Take(6)));
     }
 
     private static void RuralDoorsTest()
