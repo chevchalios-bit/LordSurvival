@@ -70,3 +70,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:10 Berlin: Bild-QS S-Straße R3 GESPERRT: P1 Wohnhaus-Plattenweg im Bild nicht erkennbar; P2 Aufkleber-Flecken Fahrbahn huette_tuer; V Tankstelle Platzhalter (POI-Bauer 2). → R3b beim Stadtplaner.
 - 9.12. 11:20 Berlin: PR #73 Wege-Variation (TA grj5i0 3f2b005e) eingegangen: netto nur terrain.gdshader (+24/−6) gegen main geprüft, konfliktfrei; RaumSpiegelung zurückgenommen. Warte auf Code-QS + Bild-QS (TA fragt an); Bild-QS-Schwerpunkt Wege-Regel 09:27 + Liste V.
 - 9.12. 11:20 Berlin: PR #73 GESPERRT (Bild-QS): P1 gerade/harte Ränder wv2_wiese_k2, wv2_wald_k2; P2 Kies/Laub/Pfützen nicht sichtbar, Wald zeigt Ödland. An TA.
+- 9.12. 11:23 Berlin: Lord 11:22 „2 und 3 bitte“: Merge nach ENDFREIGABE Ober-QS ohne Push-Ja (Nachtrag S8). Merge-Prüfung jedes main-Merges bleibt; Musterhaus weiter erst nach Lords Abnahme.

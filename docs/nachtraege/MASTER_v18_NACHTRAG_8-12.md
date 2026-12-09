@@ -90,3 +90,9 @@ Lord 9.12.: „vor allem die Griff/Handposition geht gar nicht“. Für Nahkampf
 ## S7 Bauweise wie Vorbild (9.12. 09:18/09:19 Berlin, Lord)
 Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen 3D-Modelle. Allgemein: Der technische Aufbau jeder Sache folgt dem 7-Days-Vorbild und dem Master (Gelände/Splat, Blöcke, Prefabs aus Blöcken). Die QS prüft das selbst bei jeder Abgabe (Prüfliste V) und lässt Abweichungen anpassen.
 - S6 Ergänzung (Lord 9.12. 08:53Z zur Probe „Arme 1:1“, über Regie): „sieht gut aus“, aber mehr Hände/Arme im Bild als in 7 Days, wie bei der Pistole auf den KI-Zielbildern. Daraus: 7DtD-Griffe und Bahnen 1:1 als Basis; Hände in Ruhe und beim Ausholen weiter im Bild (D-Zielbild 35–45 % über Unterkante); Axt und Vorschlaghammer beidhändig; Maßstab-Auflagen (Auge 1,66, Waffen 1:1, FOV 55°, Hand 0,18–0,20 m, Blick nach unten ohne Bruch).
+
+## S8 Merge nach Ober-QS-Endfreigabe ohne Push-Ja (Lord 9.12. 11:22 Berlin: „2 und 3 bitte“ auf den Vorschlag des Koordinators)
+- Stände mit ENDFREIGABE Ober-QS gehen ohne Lords Push-Ja auf main; der Spiel-Thread mergt direkt, Lord wird nur informiert. Die Endfreigabe der Ober-QS ist damit das letzte Tor.
+- Endfreigabe gilt nur für den genannten Commit. Merge-Prüfung bleibt Pflicht: merge-tree (first-parent) gegen den freigegebenen Commit, kein Beifang; Abweichung = Revert.
+- Ausdrückliche Abnahmen durch Lord selbst bleiben bestehen (z. B. Musterhaus: Merge erst nach Lords Abnahme). Löschen von Discord-Nachrichten und andere nicht rückholbare Schritte außerhalb des Repos brauchen weiter Lords eigenes Ja.
+- Punkt 3: dauerhafte PC-Erlaubnis für Epic Launcher und Blender in der Claude-App (Lord), ändert keine QS-Regel.
