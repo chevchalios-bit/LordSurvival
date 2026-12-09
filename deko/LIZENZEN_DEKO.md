@@ -1,10 +1,12 @@
 # LIZENZEN_DEKO – Deko-Teile (Probe 1–3)
 
-Stand 08.12.2026, erzeugt von `_quellen/deko/_werkzeug/lizenz_patch.py`. 171 Teile, davon 3 rot. Felder `lizenz_art`, `lizenz_rot`, `lizenz_beleg` stehen auch in jeder Teil-JSON.
+Stand 08.12.2026, erzeugt von `_quellen/deko/_werkzeug/lizenz_patch.py`. 189 Teile, davon 21 rot. Felder `lizenz_art`, `lizenz_rot`, `lizenz_beleg` stehen auch in jeder Teil-JSON.
 
 Regeln: Poly Haven/ambientCG = CC0. Fab-Inhalte = Fab Standard (Spiel ja, Rohdateien nicht weitergeben). Eigenbauten mit Megascans-Texturen erben Fab Standard (geprüft per Bildliste jeder .blend). Rot = „nur Unreal“ oder ungeklärt: vor Weitergabe ersetzen.
 
 **Construction_VOL2** (farbeimer, kabeltrommel, schubkarre): keine Lizenzdatei im Paket, nur im Unreal-Format vorhanden → `ungeklaert`, vorsorglich rot, bis Lord die Fab-Listung prüft.
+
+**Gemälde-Motive** (bilderrahmen_*_v12–v27): 16 gemeinfreie Gemälde von Wikimedia Commons (Public Domain, Maler vor 1900 gestorben), Liste mit Commons-URL in `_quellen/deko/gemaelde/info.json` und `deko/probe4_bilder/PROBE4.md`.
 
 | Teil | Quelle | Lizenzart | rot |
 |---|---|---|---|
@@ -18,18 +20,34 @@ Regeln: Poly Haven/ambientCG = CC0. Fab-Inhalte = Fab Standard (Spiel ja, Rohdat
 | bilderrahmen_gefallen | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_gefallen_v01 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_gefallen_v02 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_gefallen_v18 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_gefallen_v24 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_gefallen_v27 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
 | bilderrahmen_gross | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_gross_v01 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_gross_v02 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_gross_v03 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_gross_v12 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_gross_v16 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_gross_v20 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_gross_v23 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
 | bilderrahmen_klein | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_klein_v01 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_klein_v02 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_klein_v03 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_klein_v14 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_klein_v17 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_klein_v21 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_klein_v25 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
 | bilderrahmen_mittel | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_mittel_v01 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_mittel_v02 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_mittel_v03 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_mittel_v13 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_mittel_v15 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_mittel_v19 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_mittel_v22 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
+| bilderrahmen_mittel_v26 | Eigenbau LordSurvival (eigenbau4.py), Motiv gemeinfreies Gemälde (Wikimedia Commons) | ungeklaert | ja |
 | blech_rost | Megascans (Fab) | Fab Standard | nein |
 | brennholzstapel_1m | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | brennholzstapel_2m | Eigenbau + Megascans-Texturen | Fab Standard | nein |
@@ -146,6 +164,8 @@ Regeln: Poly Haven/ambientCG = CC0. Fab-Inhalte = Fab Standard (Spiel ja, Rohdat
 | teppich_laeufer_v01 | Eigenbau | CC0 | nein |
 | teppich_laeufer_v02 | Eigenbau | CC0 | nein |
 | teppich_laeufer_v03 | Eigenbau | CC0 | nein |
+| test_rahmen_gold | Eigenbau LordSurvival (Blender, eigenbau3.py) | ungeklaert | ja |
+| test_rahmen_weiss | Eigenbau LordSurvival (Blender, eigenbau3.py) | ungeklaert | ja |
 | topf_emailliert | Poly Haven pot_enamel_01 | CC0 | nein |
 | topfpflanze_geranie | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | topfpflanze_kaktus | Eigenbau + Megascans-Texturen | Fab Standard | nein |

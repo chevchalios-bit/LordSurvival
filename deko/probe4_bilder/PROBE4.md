@@ -63,9 +63,53 @@ Ergebnis: 11 bestanden, 0 nicht bestanden, 24 nur Raycast, 7 ohne Kollision.
 
 ## Nicht gemacht / Abweichungen
 
-- **Gemälde von Wikimedia Commons:** nicht geladen. Herunterladen aus dem Netz braucht Lords ausdrückliches Okay. Stattdessen eigene prozedurale Motive. Mit Okay kann ich 16 gemeinfreie Gemälde (PD, Quelle-URL in json) nachreichen.
 - Bucheinbände: einfarbig gealtert, noch ohne Prägezeilen/Titel und ohne eigene Einbandtextur (24 Einbände nicht erreicht: 11 Farben).
 - Teppich-Muster: 4 statt 12 (1 alt + 3 neu).
 - Töpfe Emaille/Plastik und weitere Pflanzenarten: entfallen (Auftrag geändert: Pflanzen kommen vom Asset-Thread); Geranie/Kaktus nur im Tontopf.
 - Geschirr-Dekore: Auftrag zurückgezogen; Blender-Dateien `teller_v01..03`, `tasse_v01..03` liegen gebaut, aber nicht gebacken.
-- Rahmen weiß gestrichen und echtes Gold (abgeblättert) fehlen.
+
+## Gemälde (Lieferung 4b, 09.12.2026)
+
+Auf Lords Ja (08:44) 16 gemeinfreie Gemälde von Wikimedia Commons geladen (Maler vor 1900 gestorben, auf Commons „Public domain“): `_quellen/deko/gemaelde/` (je ~1280 px) mit `info.json` (Titel, Maler, Todesjahr, Commons-URL, Lizenz). Aufbereitung `gemaelde_altern.py`: auf das Rahmenformat zugeschnitten (Querformat-Bilder in Querrahmen), verblichen, vergilbt, Stockflecken, jedes dritte Glas gesprungen. Rahmentöne neu: Nussbaum, schwarz, **weiß gestrichen** und **Blattgold mit Abplatzern** (Lack/Gold über Holz, an Flecken abgeplatzt, Gold metallisch). Kontrollbild `kontrolle_4b.jpg`.
+
+| id | Gemälde | Maler | Rahmen | Quelle |
+|---|---|---|---|---|
+| bilderrahmen_gross_v12 | Ivan Ivanovich Shishkin - Rye field, 1878.jpg | Iwan Schischkin († 1898) | nuss | [Commons](https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Shishkin_-_Rye_field,_1878.jpg) |
+| bilderrahmen_mittel_v13 | Shishkin, Ivan - Morning in a Pine Forest.jpg | Iwan Schischkin († 1898) | gold | [Commons](https://commons.wikimedia.org/wiki/File:Shishkin,_Ivan_-_Morning_in_a_Pine_Forest.jpg) |
+| bilderrahmen_klein_v14 | At the Edge of a Birch Grove (Shishkin).jpg | Iwan Schischkin († 1898) | schwarz | [Commons](https://commons.wikimedia.org/wiki/File:At_the_Edge_of_a_Birch_Grove_(Shishkin).jpg) |
+| bilderrahmen_mittel_v15 | Ivan Shishkin - Winter.JPG | Iwan Schischkin († 1898) | weiss | [Commons](https://commons.wikimedia.org/wiki/File:Ivan_Shishkin_-_Winter.JPG) |
+| bilderrahmen_gross_v16 | RooksBackOfSavrasov.jpg | Alexei Sawrassow († 1897) | nuss | [Commons](https://commons.wikimedia.org/wiki/File:RooksBackOfSavrasov.jpg) |
+| bilderrahmen_klein_v17 | Алексей К. Саврасов - Проселок (1873).jpg | Alexei Sawrassow († 1897) | gold | [Commons](https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9_%D0%9A._%D0%A1%D0%B0%D0%B2%D1%80%D0%B0%D1%81%D0%BE%D0%B2_-_%D0%9F%D1%80%D0%BE%D1%81%D0%B5%D0%BB%D0%BE%D0%BA_(1873).jpg) |
+| bilderrahmen_gefallen_v18 | Fyodor Vasilyev - Thaw - Google Art Project.jpg | Fjodor Wassiljew († 1873) | schwarz | [Commons](https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_-_Thaw_-_Google_Art_Project.jpg) |
+| bilderrahmen_mittel_v19 | Fyodor Vasilyev Wet meadow Study 11011.jpg | Fjodor Wassiljew († 1873) | weiss | [Commons](https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_Wet_meadow_Study_11011.jpg) |
+| bilderrahmen_gross_v20 | John Constable - The Hay Wain (1821).jpg | John Constable († 1837) | nuss | [Commons](https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg) |
+| bilderrahmen_klein_v21 | Souvenir de Mortefontaine - Jean-Baptiste Camille Corot - Musée du Louvre Peintures MI 692 bis - photo 2.jpg | Camille Corot († 1875) | gold | [Commons](https://commons.wikimedia.org/wiki/File:Souvenir_de_Mortefontaine_-_Jean-Baptiste_Camille_Corot_-_Mus%C3%A9e_du_Louvre_Peintures_MI_692_bis_-_photo_2.jpg) |
+| bilderrahmen_mittel_v22 | De molen bij Wijk bij Duurstede Rijksmuseum SK-C-211.jpeg | Jacob van Ruisdael († 1682) | schwarz | [Commons](https://commons.wikimedia.org/wiki/File:De_molen_bij_Wijk_bij_Duurstede_Rijksmuseum_SK-C-211.jpeg) |
+| bilderrahmen_gross_v23 | Meindert Hobbema 001.jpg | Meindert Hobbema († 1709) | weiss | [Commons](https://commons.wikimedia.org/wiki/File:Meindert_Hobbema_001.jpg) |
+| bilderrahmen_gefallen_v24 | Sortie de forêt à Fontainebleau, soleil couchant par Théodore Rousseau.jpg | Théodore Rousseau († 1867) | nuss | [Commons](https://commons.wikimedia.org/wiki/File:Sortie_de_for%C3%AAt_%C3%A0_Fontainebleau,_soleil_couchant_par_Th%C3%A9odore_Rousseau.jpg) |
+| bilderrahmen_klein_v25 | Still Life Pewter and Silver Vessels and a Crab.jpg | Willem Claesz. Heda († 1680) | gold | [Commons](https://commons.wikimedia.org/wiki/File:Still_Life_Pewter_and_Silver_Vessels_and_a_Crab.jpg) |
+| bilderrahmen_mittel_v26 | Jean Siméon Chardin - Still-Life with Cat and Rayfish - WGA04740.jpg | Jean Siméon Chardin († 1779) | schwarz | [Commons](https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_Still-Life_with_Cat_and_Rayfish_-_WGA04740.jpg) |
+| bilderrahmen_gefallen_v27 | Pieter Claesz - still life famsf.jpg | Pieter Claesz († 1660) | weiss | [Commons](https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_still_life_famsf.jpg) |
+
+Messwerte:
+
+| Teil | Klasse | B×H×T m | LOD0 Δ | LOD1 Δ | Hüllen | p95 cm | max cm | Abstellfl. cm | Ergebnis | Lizenz | Hinweis |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bilderrahmen_gross_v12 | mittel | 0.87×0.70×0.03 | 446 | 288 | 1 | 1.2 | 1.2 | – | bestanden | ungeklaert **rot** | Motiv: Ivan Ivanovich Shishkin - Rye field, 1878.jpg – Iwan Schischkin († 1898), Public Domain, https://commons.wikimedia.org/wiki/File:Ivan_Ivanovich_Shishkin_-_Rye_field,_1878.jpg; Rahmen nuss |
+| bilderrahmen_mittel_v13 | mittel | 0.54×0.45×0.03 | 446 | 288 | 1 | 1.1 | 1.1 | – | bestanden | ungeklaert **rot** | Motiv: Shishkin, Ivan - Morning in a Pine Forest.jpg – Iwan Schischkin († 1898), Public Domain, https://commons.wikimedia.org/wiki/File:Shishkin,_Ivan_-_Morning_in_a_Pine_Forest.jpg; Rahmen gold |
+| bilderrahmen_klein_v14 | klein | 0.23×0.27×0.02 | 446 | – | 1 | – | – | – | nur raycastonly (aufhebbar) | ungeklaert **rot** | Motiv: At the Edge of a Birch Grove (Shishkin).jpg – Iwan Schischkin († 1898), Public Domain, https://commons.wikimedia.org/wiki/File:At_the_Edge_of_a_Birch_Grove_(Shishkin).jpg; Rahmen schwarz |
+| bilderrahmen_mittel_v15 | mittel | 0.55×0.46×0.03 | 446 | 288 | 1 | 1.1 | 1.1 | – | bestanden | ungeklaert **rot** | Motiv: Ivan Shishkin - Winter.JPG – Iwan Schischkin († 1898), Public Domain, https://commons.wikimedia.org/wiki/File:Ivan_Shishkin_-_Winter.JPG; Rahmen weiss |
+| bilderrahmen_gross_v16 | mittel | 0.68×0.86×0.03 | 446 | 288 | 1 | 1.1 | 1.1 | – | bestanden | ungeklaert **rot** | Motiv: RooksBackOfSavrasov.jpg – Alexei Sawrassow († 1897), Public Domain, https://commons.wikimedia.org/wiki/File:RooksBackOfSavrasov.jpg; Rahmen nuss |
+| bilderrahmen_klein_v17 | klein | 0.23×0.28×0.02 | 446 | – | 1 | – | – | – | nur raycastonly (aufhebbar) | ungeklaert **rot** | Motiv: Алексей К. Саврасов - Проселок (1873).jpg – Alexei Sawrassow († 1897), Public Domain, https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B9_%D0%9A._%D0%A1%D0%B0%D0%B2%D1%80%D0%B0%D1%81%D0%BE%D0%B2_-_%D0%9F%D1%80%D0%BE%D1%81%D0%B5%D0%BB%D0%BE%D0%BA_(1873).jpg; Rahmen gold |
+| bilderrahmen_gefallen_v18 | mittel | 0.58×0.06×0.51 | 446 | 288 | 1 | 1.1 | 1.1 | – | bestanden | ungeklaert **rot** | Motiv: Fyodor Vasilyev - Thaw - Google Art Project.jpg – Fjodor Wassiljew († 1873), Public Domain, https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_-_Thaw_-_Google_Art_Project.jpg; Rahmen schwarz |
+| bilderrahmen_mittel_v19 | mittel | 0.54×0.46×0.03 | 446 | 288 | 1 | 1.1 | 1.1 | – | bestanden | ungeklaert **rot** | Motiv: Fyodor Vasilyev Wet meadow Study 11011.jpg – Fjodor Wassiljew († 1873), Public Domain, https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_Wet_meadow_Study_11011.jpg; Rahmen weiss |
+| bilderrahmen_gross_v20 | mittel | 0.88×0.70×0.03 | 446 | 288 | 1 | 1.2 | 1.2 | – | bestanden | ungeklaert **rot** | Motiv: John Constable - The Hay Wain (1821).jpg – John Constable († 1837), Public Domain, https://commons.wikimedia.org/wiki/File:John_Constable_-_The_Hay_Wain_(1821).jpg; Rahmen nuss |
+| bilderrahmen_klein_v21 | klein | 0.27×0.23×0.02 | 446 | – | 1 | – | – | – | nur raycastonly (aufhebbar) | ungeklaert **rot** | Motiv: Souvenir de Mortefontaine - Jean-Baptiste Camille Corot - Musée du Louvre Peintures MI 692 bis - photo 2.jpg – Camille Corot († 1875), Public Domain, https://commons.wikimedia.org/wiki/File:Souvenir_de_Mortefontaine_-_Jean-Baptiste_Camille_Corot_-_Mus%C3%A9e_du_Louvre_Peintures_MI_692_bis_-_photo_2.jpg; Rahmen gold |
+| bilderrahmen_mittel_v22 | mittel | 0.54×0.46×0.03 | 446 | 288 | 1 | 1.1 | 1.1 | – | bestanden | ungeklaert **rot** | Motiv: De molen bij Wijk bij Duurstede Rijksmuseum SK-C-211.jpeg – Jacob van Ruisdael († 1682), Public Domain, https://commons.wikimedia.org/wiki/File:De_molen_bij_Wijk_bij_Duurstede_Rijksmuseum_SK-C-211.jpeg; Rahmen schwarz |
+| bilderrahmen_gross_v23 | mittel | 0.88×0.71×0.03 | 446 | 288 | 1 | 1.2 | 1.2 | – | bestanden | ungeklaert **rot** | Motiv: Meindert Hobbema 001.jpg – Meindert Hobbema († 1709), Public Domain, https://commons.wikimedia.org/wiki/File:Meindert_Hobbema_001.jpg; Rahmen weiss |
+| bilderrahmen_gefallen_v24 | mittel | 0.56×0.05×0.48 | 446 | 288 | 1 | 1.1 | 1.1 | – | bestanden | ungeklaert **rot** | Motiv: Sortie de forêt à Fontainebleau, soleil couchant par Théodore Rousseau.jpg – Théodore Rousseau († 1867), Public Domain, https://commons.wikimedia.org/wiki/File:Sortie_de_for%C3%AAt_%C3%A0_Fontainebleau,_soleil_couchant_par_Th%C3%A9odore_Rousseau.jpg; Rahmen nuss |
+| bilderrahmen_klein_v25 | klein | 0.27×0.23×0.02 | 446 | – | 1 | – | – | – | nur raycastonly (aufhebbar) | ungeklaert **rot** | Motiv: Still Life Pewter and Silver Vessels and a Crab.jpg – Willem Claesz. Heda († 1680), Public Domain, https://commons.wikimedia.org/wiki/File:Still_Life_Pewter_and_Silver_Vessels_and_a_Crab.jpg; Rahmen gold |
+| bilderrahmen_mittel_v26 | mittel | 0.46×0.55×0.03 | 446 | 288 | 1 | 1.0 | 1.0 | – | bestanden | ungeklaert **rot** | Motiv: Jean Siméon Chardin - Still-Life with Cat and Rayfish - WGA04740.jpg – Jean Siméon Chardin († 1779), Public Domain, https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_Still-Life_with_Cat_and_Rayfish_-_WGA04740.jpg; Rahmen schwarz |
+| bilderrahmen_gefallen_v27 | mittel | 0.54×0.05×0.60 | 446 | 288 | 1 | 1.1 | 1.1 | – | bestanden | ungeklaert **rot** | Motiv: Pieter Claesz - still life famsf.jpg – Pieter Claesz († 1660), Public Domain, https://commons.wikimedia.org/wiki/File:Pieter_Claesz_-_still_life_famsf.jpg; Rahmen weiss |
+
+Lizenz: Motiv Public Domain; das Rahmenholz nutzt eine Megascans-Textur → Teil gesamt „Fab Standard“ (nicht rot).
