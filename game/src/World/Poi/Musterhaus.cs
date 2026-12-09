@@ -25,7 +25,7 @@ internal static class Musterhaus
     /// <summary>Vorschau: ein vorhandenes Wohnhaus der Welt zum Musterhaus umbauen (Lage, Gelände, Grundstück bleiben).</summary>
     public static int OrigDoorSide = -1;
     /// <summary>Länge der Zufahrt vom Zaun bis zum Straßenrand (m), −1 = keine Straße in 12 m (S-Straße).</summary>
-    public static float ZufahrtLaenge = -1;
+    public static float ZufahrtLaenge = -1, WegLaenge = -1;
     public static void Prepare(Building b)
     {
         b.Size = new Vector2(W, D);
@@ -232,6 +232,15 @@ internal static class Musterhaus
         Prop(4.015f, fl, 0.3125f, new Vector3(0.03f, 1.0f, 0.625f), "Kaminlaibung", Mat.Brick);
         Prop(4.985f, fl, 0.3125f, new Vector3(0.03f, 1.0f, 0.625f), "Kaminlaibung", Mat.Brick);
         Prop(4.5f, fl + 0.97f, 0.3125f, new Vector3(1.0f, 0.03f, 0.625f), "Kaminlaibung", Mat.Brick);
+        // Ober-QS/Bild-QS R1f P1 (Hohlraumregel): gebrauchter Herdkamin – Ruß an Rückwand, Wangen und Decke der Brennzelle (oben dichter), Asche und Glutreste
+        // am Boden. Ohne Kollision (Litter), die Brennzelle bleibt frei.
+        Lit(4.5f, fl + 0.25f, -0.985f, new Vector3(0.98f, 0.75f, 0.01f), "Russ", Mat.Roof);
+        Lit(4.012f, fl + 0.4f, -0.5f, new Vector3(0.01f, 0.6f, 0.98f), "Russ", Mat.Roof);
+        Lit(4.988f, fl + 0.4f, -0.5f, new Vector3(0.01f, 0.6f, 0.98f), "Russ", Mat.Roof);
+        Lit(4.5f, fl + 0.985f, -0.2f, new Vector3(0.98f, 0.01f, 1.6f), "Russ", Mat.Roof);
+        Lit(4.5f, fl, -0.45f, new Vector3(0.8f, 0.03f, 0.75f), "Asche", Mat.Concrete);
+        Lit(4.35f, fl + 0.03f, -0.5f, new Vector3(0.45f, 0.08f, 0.09f), "Holzkohle", Mat.Roof);
+        Lit(4.65f, fl + 0.03f, -0.4f, new Vector3(0.38f, 0.07f, 0.08f), "Holzkohle", Mat.Roof);
         Furn(p, "Sofa", R(3.4f, 3.6f, 5.6f, 4.5f), 0.85f, S, fl);
         Furn(p, "Sofa", R(0.65f, 1.8f, 1.55f, 2.7f), 0.85f, Wd, fl, "Sessel");
         if (!M("couchtisch_1", 4.5f, fl, 2.5f, S)) Furn(p, "Tisch", R(3.9f, 2.2f, 5.1f, 2.8f), 0.45f, S, fl, "Couchtisch");
@@ -438,13 +447,26 @@ internal static class Musterhaus
                 float t = dd.LengthSquared() < 1e-4f ? 0 : Math.Clamp((v - a0).Dot(dd) / dd.LengthSquared(), 0, 1);
                 return (a0 + dd * t).DistanceTo(v) < rd.Width / 2;
             }));
-            float zEnd = fz1 + 1;
-            while (zEnd < fz1 + 13 && !OnRoad(V(-1.5f, zEnd + 0.3f))) zEnd += 0.5f;
-            ZufahrtLaenge = zEnd < fz1 + 13 ? zEnd - (fz1 + 1) : -1;
-            for (float z = fz1 + 1.4f; z < zEnd + 0.6f; z += 1.0f)
-                for (float x = -3f; x < -0.4f; x += 1.0f)
-                    Lit(x + 0.5f, z, new Vector3(0.9f, 0.015f, 0.9f), "Kies", Mat.Roof);
-            if (zEnd > fz1 + 1.4f) { Bew("erde", -2.6f, (fz1 + 1 + zEnd) / 2, zEnd - fz1 - 0.4f, 0.55f, 1f, 0f); Bew("erde", -1.2f, (fz1 + 1 + zEnd) / 2, zEnd - fz1 - 0.4f, 0.55f, 1f, 0f); }
+            // Ober-QS R1f P1: Einfahrt in voller Breite und Weg von der Haustür durchgehend bis auf die Straße (je Spur bis Straßenrand, höchstens 25 m)
+            float Reach(float x) { float z = fz1 + 1; while (z < fz1 + 26 && !OnRoad(V(x, z + 0.3f))) z += 0.25f; return z < fz1 + 26 ? z + 0.3f : -1; }
+            float zMax = 0; ZufahrtLaenge = 0;
+            foreach (float cx in new[] { -2.5f, -1.5f, -0.5f })
+            {
+                float ze = Reach(cx);
+                if (ze < 0) { ZufahrtLaenge = -1; continue; }
+                if (ZufahrtLaenge >= 0) ZufahrtLaenge = MathF.Max(ZufahrtLaenge, ze - (fz1 + 1));
+                zMax = MathF.Max(zMax, ze);
+                for (float z = fz1 + 1.45f; z < ze + 0.45f; z += 0.9f) Lit(cx, z, new Vector3(0.95f, 0.015f, 0.9f), "Kies", Mat.Roof);
+            }
+            if (zMax > fz1 + 1.4f) { Bew("erde", -2.6f, (fz1 + 1 + zMax) / 2, zMax - fz1 - 0.4f, 0.55f, 1f, 0f); Bew("erde", -1.2f, (fz1 + 1 + zMax) / 2, zMax - fz1 - 0.4f, 0.55f, 1f, 0f); }
+            float we = Reach(gate + 0.5f);
+            WegLaenge = we < 0 ? -1 : we - (fz1 + 1);
+            if (we > 0)
+            {
+                for (float z = fz1 + 1.3f; z < we + 0.2f; z += 0.75f)
+                    Lit(gate + 0.5f + (z % 1.5f < 0.75f ? 0.08f : -0.08f), z, new Vector3(0.6f, 0.06f, 0.48f), "Wegplatte", Mat.Concrete);
+                Bew("erde", gate + 0.5f, (fz1 + 1 + we) / 2, we - fz1 - 1, 0.9f, 1f, 0f);
+            }
         }
         Prop(-0.5f, 8.3f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
         Prop(-0.5f, 7.4f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
