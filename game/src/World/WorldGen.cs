@@ -232,6 +232,7 @@ public sealed partial class WorldGen
 
     private readonly float[] _h;          // Höhen
     private readonly byte[] _road;        // 0..255 Asphaltanteil
+    private readonly byte[] _roadKind;    // Straßenart je Punkt für den Straßenshader (TA, COLOR.a = Wert/32): 0 keine, 1–9 RoadClass+1, 10 Gehweg, 11 Kopfsteinpflaster, 12 Platz/Parkplatz, ab 13 Einfahrten (bis 31; 10+ Stadtplaner); bei Überlappung gewinnt der höhere Wert
     private readonly byte[] _dirt;        // 0..255 Erd-/Hofanteil
     private readonly Noise2 _n1, _n2, _n3, _forest;
 
@@ -543,6 +544,7 @@ public sealed partial class WorldGen
         _forest = new Noise2(SeedHash ^ 0x44);
         _h = new float[N * N];
         _road = new byte[N * N];
+        _roadKind = new byte[N * N];
         _dirt = new byte[N * N];
         _hole = new byte[N * N];
 
@@ -742,6 +744,11 @@ public sealed partial class WorldGen
     }
 
     public float HeightAtIndex(int i, int j) => _h[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)];
+    /// <summary>Straßenart am Rasterpunkt (0 keine, 1–9 RoadClass+1, 10 Gehweg, 11 Kopfsteinpflaster, 12 Platz/Parkplatz). Reine Daten, ändert kein Gelände.</summary>
+    public byte RoadKindAtIndex(int i, int j) => _roadKind[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)];
+    public const byte KindGehweg = 10, KindPflaster = 11, KindPlatz = 12;
+    /// <summary>Straßenart setzen (Stadtplaner: Gehweg/Pflaster/Platz); der höhere Wert gewinnt.</summary>
+    public void MarkRoadKind(int k, byte kind) { if (kind > _roadKind[k]) _roadKind[k] = kind; }
     public float RoadMaskAtIndex(int i, int j) => _road[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)] / 255f;
     public float DirtMaskAtIndex(int i, int j) => _dirt[Math.Clamp(j, 0, N - 1) * N + Math.Clamp(i, 0, N - 1)] / 255f;
 
