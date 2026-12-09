@@ -7,7 +7,7 @@ python3 - $N $Z <<'PY'
 import json, sys
 N = sys.argv[1]; Z = sys.argv[2]
 d = json.load(open('/home/user/anim/7dtd/ego_nahkampf_schwung.json')); b = json.load(open(f'/home/user/anim/7dtd/{N}_bahn.json'))['ego_7d_test']
-c = d['clips'][Z]; n = len(b['bahn']); tb = b['treffer_bild_schaetz']
+c = d['clips'][Z]; n = len(b['bahn']); sys.path.insert(0, '/home/user/anim/7dtd'); from treffer import treffer_bild; tb = treffer_bild(b['bahn'], b['treffer_bild_schaetz'], b['spitze_m_s'])[0]
 c.update(quelle='7DtD ' + b['quelle7'] + ' (rot, nur privat)', bahn=b['bahn'], spitze_m_s=b['spitze_m_s'], dauer_s=round((n-1)/60, 3), treffer_s=round(tb/60, 3), treffer_bild=tb,
          spitze_max_m_s=max(b['spitze_m_s']), phasen_s={'ruhe': 0.0, 'ausholen_beginn': 0.0, 'treffer': round(tb/60,3), 'durchziehen_ende': round((tb+8)/60,3), 'ruecklauf_ende': round((n-3)/60,3), 'clip_ende': round((n-1)/60,3)})
 c.pop('messung', None); c.pop('einhand_gerechnet', None)

@@ -1,5 +1,6 @@
 """ego_nahkampf_7d_<p>.json aus p_<p>_bahn.json (Format wie ego_nahkampf_schwung.json)."""
 import json, sys
+from treffer import treffer_bild
 for p in ('einhand', 'beid'):
     b = json.load(open(f'p_{p}_bahn.json')); m = json.load(open(f'p_{p}_mess.json'))
     out = {'_info': 'ROT: Bewegung aus Vanilla 7 Days to Die (The Fun Pimps), nur privat, vor Weitergabe ersetzen. Ego-Nahkampfclips auf LS-Mensch v2.1, 60 fps, '
@@ -8,10 +9,10 @@ for p in ('einhand', 'beid'):
                     'Stielachse = Faustachse der 7DtD-Hand. bahn wie ego_nahkampf_schwung.json (mitte/achse/spitze/handgelenk[_l], mitte_l).' + (' Beidhänder: linke Hand 0,19 m unter der rechten auf dem Stiel.' if p == 'beid' else ''),
            'datei': f'res://assets/animation/ego/ego_nahkampf_7d_{p}.glb', 'clips': {}}
     for n, v in b.items():
-        nb = len(v['bahn']); schlag = n.endswith(('_schlag', '_schwer')); tb = v['treffer_bild_schaetz'] if schlag else None
+        nb = len(v['bahn']); schlag = n.endswith(('_schlag', '_schwer')); tb = treffer_bild(v['bahn'], v['treffer_bild_schaetz'], v['spitze_m_s'])[0] if schlag else None
         mr = [x for x in m[n] if x['seite'] == 'r']
         out['clips'][n] = dict(clip=n, quelle='7DtD ' + v['quelle7'] + ' (rot, nur privat)', fps=60, dauer_s=round((nb - 1) / 60, 3),
-                               **({'treffer_s': round(tb / 60, 3), 'treffer_bild': tb, 'treffer_hinweis': 'geschätzt: Spitze am schnellsten'} if schlag else {}),
+                               **({'treffer_s': round(tb / 60, 3), 'treffer_bild': tb, 'treffer_hinweis': 'R2: erstes Bild ab der schnellsten Spitze mit Waffenkopf im Ich-Bild (treffer.py)'} if schlag else {}),
                                spitze_max_m_s=max(v['spitze_m_s']), schleife=n.endswith('_ruhe'),
                                raum='Kameraraum Godot (x rechts, y oben, -z vorn), Meter, Ursprung Auge',
                                pruef=dict(handgelenk_max_grad=max(x['handgelenk_grad'] for x in mr), schulterzug_max_grad=max(x['schulter_grad'] for x in mr),

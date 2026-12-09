@@ -15,6 +15,11 @@ FAUST = json.load(open(os.environ['FAUST'])) if os.environ.get('FAUST') else Non
 FINGER = os.environ.get('FINGER', '0') == '1'
 MI = Vector(map(float, os.environ.get('MI', '-0.04443,0.0687,0.01337').split(',')))
 AX = Vector(map(float, os.environ.get('AX', '0.6919,0.191,0.69628').split(','))).normalized()
+ROLL = math.radians(float(os.environ.get('ROLL', '0')))  # R2: rechte Hand um die Stielachse gedreht (Waffe dreht im Spiel per clip_stiel_dreh zurück)
+ROLL_MAP = {k: math.radians(float(v)) for k, v in (x.split('=') for x in os.environ.get('ROLL_MAP', '').split(',') if x)}  # je 7DtD-Waffe, z. B. Club=330
+L_FEST = os.environ.get('L_FEST', '0') == '1'  # R2: Einhänder: linker Arm bleibt in der Ruhelage (außerhalb des Ich-Bilds)
+WMAX = float(os.environ.get('WMAX', '0'))  # R2: Handgelenk-Grenze rechts (Grad, Spiel-Definition), 0 = aus
+NPALM = Vector((-0.67735, 0.50558, 0.5344))
 REICH = float(os.environ.get('REICH', '0.96')); ZUGMAX = float(os.environ.get('ZUGMAX', '45'))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.fps = 60
@@ -38,6 +43,12 @@ def qg2b(q):  # Godot-Quaternion (x,y,z,w) -> Blender-Welt
     return T @ m @ T.inverted()
 auge = wp('hand_r') - g2b(bahn[0]['handgelenk'])
 ruhe = {pb.name: pb.matrix_basis.copy() for pb in P}
+# R2: Beidhänder-Linke starr zur rechten Hand wie im freigegebenen Clip ego_schwung_beidhaendig (Bild-QS r5 frei), statt 7DtD-Rolle
+BEID_STARR = os.environ.get('BEID_STARR', '0') == '1'
+if BEID_STARR:
+    ad.action = bpy.data.actions['ego_schwung_beidhaendig']; sc.frame_set(int(os.environ.get('BEID_BILD', '40'))); upd()
+    RELL = wm('hand_r').inverted() @ wm('hand_l')
+    ad.action = basis; sc.frame_set(0); upd()
 FING = ('index', 'middle', 'ring', 'pinky')
 N7 = {'index': 'Index', 'middle': 'Middle', 'ring': 'Ring', 'pinky': 'Pinky'}
 
@@ -66,6 +77,13 @@ def v2_rahmen(s):
             off[f + str(k)] = seg[f][k].inverted() @ wm(f'{f}_0{k}_{s}').to_3x3()
     return H, seg, off
 V2 = {s: v2_rahmen(s) for s in ('r', 'l')}
+TWW = float(os.environ.get('TWW', '0.03'))  # R2: Gewicht geschätzter Handdrehung (rad) bei der Rollensuche links
+def twist_schaetz(Rw, W_, S_, E_):
+    n_ = (W_ - S_).cross(E_ - S_); y_ = Rw.col[1].normalized(); n_ = (n_ - y_ * n_.dot(y_))
+    if n_.length < 1e-6: return 0.0
+    n_.normalize(); x_ = Rw.col[0] - y_ * Rw.col[0].dot(y_); x_.normalize()
+    return math.atan2(y_.dot(n_.cross(x_)), n_.dot(x_))
+TW0 = {s: twist_schaetz(wm('hand_' + s).to_3x3(), wp('hand_' + s), wp('upperarm_' + s), wp('lowerarm_' + s)) for s in ('r', 'l')}
 
 def sieben_rahmen(fr, S):
     p = lambda n: auge + g2b(fr[S + n][0])
@@ -91,10 +109,13 @@ for c7, neu in PAARE:
         upd()
         R7 = {s: sieben_rahmen(fr, S) for s, S in (('r', 'Right'), ('l', 'Left'))}
         for s in ('r', 'l'):
+            if s == 'l' and L_FEST: continue
             W, H7, seg7, E7, S7 = R7[s]
             Hv, segv, off = V2[s]
             Rh = H7 @ off['hand']
-            if BEID and s == 'l':
+            if BEID and BEID_STARR and s == 'l':
+                Rlw = wm('hand_r') @ RELL; Rh = Rlw.to_3x3(); W = Rlw.translation.copy()
+            elif BEID and s == 'l':
                 # Linke Hand auf den Stiel: Griffmitte links = mitte_r + BEID * achse (wie Beidhänder-Clip), Achse gleich,
                 # Rolle um den Stiel so, dass der Ellbogen aus der Handrichtung erreichbar ist (Handgelenk gerade), stetig zum Vorbild
                 Hr_ = wm('hand_r'); cR = Hr_ @ MI; aR = (Hr_.to_3x3() @ AX).normalized(); C_ = cR + aR * BEID
@@ -104,7 +125,8 @@ for c7, neu in PAARE:
                 for k_ in range(0, 360, 5):
                     R_ = Quaternion(aR, math.radians(k_)).to_matrix() @ R0; Wl = C_ - R_ @ MIl
                     Ei = Wl - R_.col[1].normalized() * Lf_
-                    cost = abs((Ei - Sl).length - Lu_ * 0.97) + (0.002 * min(abs(k_ - ROLL_L[0]), 360 - abs(k_ - ROLL_L[0])) if ROLL_L[0] is not None else 0)
+                    twe = (twist_schaetz(R_, Wl, Sl, Ei) - TW0['l'] + math.pi) % (2 * math.pi) - math.pi
+                    cost = abs((Ei - Sl).length - Lu_ * 0.97) + TWW * abs(twe) + (0.002 * min(abs(k_ - ROLL_L[0]), 360 - abs(k_ - ROLL_L[0])) if ROLL_L[0] is not None else 0)
                     if best is None or cost < best[0]: best = (cost, k_, R_, Wl)
                 ROLL_L[0] = best[1]; Rh = best[2]; W = best[3]
             if not FINGER and s == 'r':
@@ -114,7 +136,10 @@ for c7, neu in PAARE:
                     a_ = FAUST[c7 + ':Right']['achse']; zw = (H7 @ Vector((a_[0], a_[1], -a_[2]))).normalized()   # Faustachse der 7DtD-Hand
                 else:
                     zw = qg2b(fr['RightWeapon'][1]).col[2].normalized()
-                Rh = (Rh @ AX).normalized().rotation_difference(zw).to_matrix() @ Rh; W = G - Rh @ MI
+                Rh = (Rh @ AX).normalized().rotation_difference(zw).to_matrix() @ Rh
+                rl_ = ROLL_MAP.get(c7.split('_')[1], ROLL)
+                if rl_: Rh = Quaternion(zw, rl_).to_matrix() @ Rh
+                W = G - Rh @ MI
             zi.matrix_world = Matrix.Translation(W) @ Rh.to_4x4()
             # Schulter vorziehen (Schlüsselbein), wenn die 7DtD-Hand sonst außer Reichweite ist (7DtD-Kamera sitzt hinter den Schultern)
             Lg = P['upperarm_' + s].length + P['lowerarm_' + s].length; cl = P['clavicle_' + s]; zug = 0.0
@@ -163,11 +188,24 @@ for c7, neu in PAARE:
                     head = arm.matrix_world @ pb.head
                     pb.matrix = arm.matrix_world.inverted() @ (Matrix.Translation(head) @ Mw.to_4x4()); upd()
                     prev_v, prev_7 = cur, seg7[f][k]
+            def gelenk():
+                u_ = (wp('hand_' + s) - wp('lowerarm_' + s)).normalized(); m_ = (wp('middle_01_' + s) - wp('hand_' + s)).normalized(); return u_, m_
+            u_, m_ = gelenk()
+            if WMAX and s == 'r' and math.degrees(u_.angle(m_)) > WMAX:
+                # Hand um das Handgelenk zum Unterarm zurückdrehen (Waffe folgt der Hand), nur den Überschuss
+                exc = math.radians(math.degrees(u_.angle(m_)) - WMAX); ax2 = m_.cross(u_).normalized()
+                Hw = wm('hand_' + s); C0 = Hw.translation.copy()
+                Rq = Quaternion(ax2, exc).to_matrix().to_4x4()
+                P['hand_' + s].matrix = arm.matrix_world.inverted() @ (Matrix.Translation(C0) @ Rq @ Matrix.Translation(-C0) @ Hw); upd()
+                u_, m_ = gelenk()
             Hm = wm('hand_' + s)
+            nP = Hm.to_3x3() @ (NPALM if s == 'r' else Vector((-NPALM.x, NPALM.y, NPALM.z)))
+            hk = nP.normalized().dot((auge - Hm.translation).normalized())
+            tw_ = hb.matrix_basis.to_quaternion().to_swing_twist('Y')[1]; twl = lb.matrix_basis.to_quaternion().to_swing_twist('Y')[1]
             fa = (wp('hand_' + s) - wp('lowerarm_' + s)).normalized(); hy = Hm.to_3x3().col[1].normalized()
             mess.append(dict(bild=i, seite=s, luecke_mm=round((Hm.translation - W).length * 1000, 1),
                              handgelenk_grad=round(math.degrees(fa.angle(hy)), 1), reichweite=round((W - wp('upperarm_' + s)).length / (P['upperarm_' + s].length + P['lowerarm_' + s].length), 3),
-                             ellbogen_abw_mm=round((wp('lowerarm_' + s) - E7).length * 1000), schulter_grad=zug, klemm_mm=round(klemm * 1000)))
+                             ellbogen_abw_mm=round((wp('lowerarm_' + s) - E7).length * 1000), hk=round(hk, 2), gelenk_spiel=round(math.degrees(u_.angle(m_)), 1), twist_hand=round(math.degrees((tw_ + math.pi) % (2 * math.pi) - math.pi)), twist_unterarm=round(math.degrees((twl + math.pi) % (2 * math.pi) - math.pi)), schulter_grad=zug, klemm_mm=round(klemm * 1000)))
         Hr = wm('hand_r'); Hl = wm('hand_l'); c_ = Hr @ MI; ax_ = (Hr.to_3x3() @ AX).normalized()
         bahn_neu.append(dict(mitte=[round(x, 5) for x in b2g(c_ - auge)], achse=[round(x, 5) for x in b2g(ax_)], spitze=[round(x, 5) for x in b2g(c_ + ax_ * 0.35 - auge)],
                              handgelenk=[round(x, 5) for x in b2g(Hr.translation - auge)], handgelenk_l=[round(x, 5) for x in b2g(Hl.translation - auge)],
@@ -183,7 +221,9 @@ for c7, neu in PAARE:
     bahnen[neu] = dict(quelle7=c7, bahn=bahn_neu, spitze_m_s=[round(x, 2) for x in v_], treffer_bild_schaetz=max(range(len(v_)), key=lambda i: v_[i]))
     w = [m for m in mess if m['seite'] == 'r']
     print('CLIP', c7, '->', neu, len(frs), 'Bilder; rechts luecke max', max(m['luecke_mm'] for m in w), 'handgelenk max', max(m['handgelenk_grad'] for m in w),
-          'reichweite max', max(m['reichweite'] for m in w), 'ellbogen_abw max', max(m['ellbogen_abw_mm'] for m in w), 'schulter max', max(m['schulter_grad'] for m in w), 'klemm max mm', max(m['klemm_mm'] for m in w))
+          'reichweite max', max(m['reichweite'] for m in w), 'ellbogen_abw max', max(m['ellbogen_abw_mm'] for m in w), 'schulter max', max(m['schulter_grad'] for m in w), 'klemm max mm', max(m['klemm_mm'] for m in w), 'gelenk_spiel max', max(m['gelenk_spiel'] for m in w), 'hk', min(m['hk'] for m in w), max(m['hk'] for m in w), 'hk0', w[0]['hk'])
+    wl = [m for m in mess if m['seite'] == 'l']
+    if wl: print('  LINKS hk', min(m['hk'] for m in wl), max(m['hk'] for m in wl), 'gelenk', max(m['gelenk_spiel'] for m in wl), 'twist hand', max(abs(m['twist_hand']) for m in wl), 'unterarm', max(abs(m['twist_unterarm']) for m in wl))
 json.dump(mess_alle, open(OUT.replace('.blend', '_mess.json'), 'w'), indent=0)
 json.dump(bahnen, open(OUT.replace('.blend', '_bahn.json'), 'w'), indent=0)
 for pb in P: pb.matrix_basis = ruhe[pb.name]

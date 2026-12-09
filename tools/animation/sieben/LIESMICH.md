@@ -22,3 +22,12 @@ Die Rohdaten (Unity-YAML) liegen nur auf Lords PC unter `I:\LordSurvival\_quelle
 ## Prüfen
 - `ZIEL=<clip> sh lauf7.sh <name> <waffe> <phasen> <FP_Clip>` ersetzt im Test-Worktree einen Schwungclip und rendert die Waffenvorschau mit festgehaltenen Phasen.
 - `nah.py` erzeugt Nahbilder der Hand mit Prüfstiel, `griff7.py` den Griffrahmen aus RightWeapon.
+
+## R2 (9.12., Bild-QS-Befunde R1)
+- `L_FEST=1`: Einhänder: linker Arm bleibt in der Ruhelage (außerhalb des Ich-Bilds), kein 7DtD-Linksarm mehr.
+- `ROLL_MAP=Club=330,...`: rechte Hand um die Stielachse gedreht → Handrücken zur Kamera in Ruhe (Liste D < 0). Die Waffe dreht im Spiel per `clip_stiel_dreh` zurück: Einhänder +30 (Keule/Machete), Schläger +45, Axt/Hammer 150 (statt 90). Suche mit `scan.sh <Quelle7> <beid> <Rollen…>`.
+- `WMAX=45`: Handgelenk (Spiel-Definition Unterarm→middle_01) höchstens 45°, Überschuss dreht die Hand samt Waffe zum Unterarm.
+- `BEID_STARR=1`: Beidhänder-Linke starr zur Rechten wie in ego_schwung_beidhaendig Bild 40 (Bild-QS r5 frei), statt 7DtD-Rollensuche (Knitterhand).
+- `treffer.py`: Trefferbild = erstes Bild ab der schnellsten Spitze mit Waffenkopf im Ich-Bild.
+- 7DtD-PipeBaton hält den Stiel nach hinten (Waffenachse zeigt im Schlag zum Auge) → keine Rohr-Clips mehr, Rohr nimmt die Keulen-Clips.
+- Spieltests: `r2_lauf.sh` (LS_STIEL_DREH als Ausgleich).
