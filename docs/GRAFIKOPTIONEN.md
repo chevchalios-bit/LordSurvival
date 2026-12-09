@@ -33,7 +33,6 @@ Qualitätsstufen. Grundlage für die Einstellungsliste des Game Designers. Vorbi
 | Globale Beleuchtung (SSIL) | aus / niedrig / mittel / hoch / ultra | mittel | 0,25 ms (gemessen) | da (ssil) |
 | SDFGI | aus / an (experimentell) | aus | +3,5–5 ms CPU, Innenräume schwarz (gemessen) | da (LS_SDFGI) |
 | Hohlraum-Fülllicht (Kamin-Brennräume, Nischen) | aus / an | an | schattenlos, specular 0, ≤ 16 aktiv, aus ab 15 m; geschätzt < 0,005 ms je Licht, Stadt-Beleg Liste P fehlt noch | da (fuelllicht, HohlraumFuelllicht.Erlaubt) |
-| Raumspiegelung (Metall, Spiegel, Armaturen innen) | aus / an | an | 1 ReflectionProbe je Raum mit Metall, einmal beim Laden aufgenommen; Atlasplatz, 0 Draw Calls im Betrieb; aus = Metall innen dunkel | da (raumspiegel, RaumSpiegelung.Erlaubt) |
 | Umgebungsverdeckung (SSAO) | aus / niedrig / mittel / hoch / ultra | mittel | | da (ssao) |
 | Bildschirmspiegelungen (SSR) | aus / niedrig / mittel / hoch | mittel | 0,26 ms (gemessen) | da (ssr) |
 | Lampen Anzahl/Reichweite | niedrig / mittel / hoch | hoch | | da (punktlichter) |
