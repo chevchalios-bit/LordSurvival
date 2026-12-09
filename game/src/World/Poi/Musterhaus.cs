@@ -464,25 +464,59 @@ internal static class Musterhaus
                 float t = dd.LengthSquared() < 1e-4f ? 0 : Math.Clamp((v - a0).Dot(dd) / dd.LengthSquared(), 0, 1);
                 return (a0 + dd * t).DistanceTo(v) < rd.Width / 2;
             }));
-            // Ober-QS R1f P1: Einfahrt in voller Breite und Weg von der Haustür durchgehend bis auf die Straße (je Spur bis Straßenrand, höchstens 25 m)
-            float Reach(float x) { float z = fz1 + 1; while (z < fz1 + 26 && !OnRoad(V(x, z + 0.3f))) z += 0.25f; return z < fz1 + 26 ? z + 0.3f : -1; }
-            float zMax = 0; ZufahrtLaenge = 0;
-            foreach (float cx in new[] { -2.5f, -1.5f, -0.5f })
+            // Ober-QS R1f P1 / Lord 9.12.: Einfahrt in voller Breite und Weg von der Haustür durchgehend bis auf die Straße. Wie im Vorbild führen
+            // beide auf kürzestem Weg zur Straße: zuerst 1,5 m gerade aus dem Zaun, dann zum nächsten Punkt des Straßenrands (auch schräg), höchstens 40 m
+            Vector2 L(Vector2 v) => new(v.X - X0, v.Y - Z0);
+            (Vector2 to, float len) Ziel(Vector2 from)
             {
-                float ze = Reach(cx);
-                if (ze < 0) { ZufahrtLaenge = -1; continue; }
-                if (ZufahrtLaenge >= 0) ZufahrtLaenge = MathF.Max(ZufahrtLaenge, ze - (fz1 + 1));
-                zMax = MathF.Max(zMax, ze);
-                for (float z = fz1 + 1.45f; z < ze + 0.45f; z += 0.9f) Lit(cx, z, new Vector3(0.95f, 0.015f, 0.9f), "Kies", Mat.Roof);
+                float best = 1e9f; Vector2 hit = from;
+                foreach (var rd in w.Roads)
+                    for (int i = 1; i < rd.Points.Count; i++)
+                    {
+                        var a0 = rd.Points[i - 1]; var dd = rd.Points[i] - a0;
+                        float t = dd.LengthSquared() < 1e-4f ? 0 : Math.Clamp((from - a0).Dot(dd) / dd.LengthSquared(), 0, 1);
+                        var c = a0 + dd * t; float dist = c.DistanceTo(from) - rd.Width / 2;
+                        if (dist < best) { best = dist; hit = c + (from - c).Normalized() * (rd.Width / 2 - 0.4f); }   // 0,4 m auf die Fahrbahn
+                    }
+                return (hit, best);
             }
-            if (zMax > fz1 + 1.4f) { Bew("erde", -2.6f, (fz1 + 1 + zMax) / 2, zMax - fz1 - 0.4f, 0.55f, 1f, 0f); Bew("erde", -1.2f, (fz1 + 1 + zMax) / 2, zMax - fz1 - 0.4f, 0.55f, 1f, 0f); }
-            float we = Reach(gate + 0.5f);
-            WegLaenge = we < 0 ? -1 : we - (fz1 + 1);
-            if (we > 0)
+            // Spur von a nach b (örtlich): Stücke alle step m, Querversatz quer, Rückgabe Länge
+            void Spur(Vector2 a, Vector2 b, float step, Action<Vector2, Vector2> put)
             {
-                for (float z = fz1 + 1.3f; z < we + 0.2f; z += 0.75f)
-                    Lit(gate + 0.5f + (z % 1.5f < 0.75f ? 0.08f : -0.08f), z, new Vector3(0.6f, 0.06f, 0.48f), "Wegplatte", Mat.Concrete);
-                Bew("erde", gate + 0.5f, (fz1 + 1 + we) / 2, we - fz1 - 1, 0.9f, 1f, 0f);
+                var d = b - a; float len = d.Length(); if (len < 0.05f) return; var dir = d / len;
+                for (float t = step / 2; t < len + step / 2; t += step) put(a + dir * MathF.Min(t, len), dir);
+            }
+            ZufahrtLaenge = -1; WegLaenge = -1;
+            var g0 = new Vector2(-1.5f, fz1 + 1.5f);
+            var (zw, zd) = Ziel(V(g0.X, g0.Y));
+            if (zd < 40f)
+            {
+                var ze = L(zw); var dir = (ze - g0).Normalized(); var quer = new Vector2(-dir.Y, dir.X);
+                ZufahrtLaenge = 1.5f + (ze - g0).Length();
+                foreach (float o in new[] { -1f, 0f, 1f })
+                {
+                    Spur(new Vector2(-1.5f + o, fz1 + 1), g0 + quer * o, 0.9f, (q, _) => Lit(q.X, q.Y, new Vector3(0.95f, 0.015f, 0.9f), "Kies", Mat.Roof));
+                    Spur(g0 + quer * o, ze + quer * o, 0.9f, (q, dd) => Lit(q.X, q.Y, new Vector3(0.95f, 0.015f, 0.9f), "Kies", Mat.Roof));
+                }
+                foreach (float o in new[] { -0.7f, 0.7f })   // Fahrspuren (ausgefahrene Erde) bis auf die Straße
+                {
+                    var a = new Vector2(-1.5f + o, fz1 + 1); var m = g0 + quer * o; var e = ze + quer * o;
+                    Bew("erde", a.X, (a.Y + m.Y) / 2, m.Y - a.Y, 0.55f, 0f, 1f);
+                    var mid = (m + e) / 2; Bew("erde", mid.X, mid.Y, (e - m).Length() + 0.4f, 0.55f, dir.X, dir.Y);
+                }
+            }
+            var w0 = new Vector2(gate + 0.5f, fz1 + 1.5f);
+            var (ww, wd) = Ziel(V(w0.X, w0.Y));
+            if (wd < 40f)
+            {
+                var we = L(ww); var dir = (we - w0).Normalized();
+                WegLaenge = 1.5f + (we - w0).Length();
+                int k = 0;
+                Spur(new Vector2(gate + 0.5f, fz1 + 1), w0, 0.75f, (q, _) => Lit(q.X + ((k++ & 1) == 0 ? 0.08f : -0.08f), q.Y, new Vector3(0.6f, 0.06f, 0.48f), "Wegplatte", Mat.Concrete));
+                Spur(w0, we, 0.75f, (q, _) => Lit(q.X + ((k++ & 1) == 0 ? 0.08f : -0.08f), q.Y, new Vector3(0.6f, 0.06f, 0.48f), "Wegplatte", Mat.Concrete));
+                var mid = (w0 + we) / 2;
+                Bew("erde", gate + 0.5f, fz1 + 1.25f, 0.5f, 0.9f, 0f, 1f);
+                Bew("erde", mid.X, mid.Y, (we - w0).Length() + 0.4f, 0.9f, dir.X, dir.Y);
             }
         }
         Prop(-0.5f, 8.3f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);

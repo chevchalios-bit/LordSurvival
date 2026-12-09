@@ -79,16 +79,17 @@ public partial class PoiVorschau : Node3D
     /// (r = DirtMask, g = RoadMask, b = Verschleiß) aus der echten Welt; Gras der Vorschau wird dort ausgeblendet, wo das Spiel keins setzt.</summary>
     private static MeshInstance3D StrassenDecke(WorldGen w, Rect2 r, float y)
     {
-        const float d = 1f;
-        int ni = (int)(r.Size.X / d), nk = (int)(r.Size.Y / d);
+        // Raster und Farben genau wie TerrainManager.BuildJob (2-m-Weltraster, Werte je Rasterpunkt, dazwischen interpoliert der Shader)
+        int i0 = (int)MathF.Floor((r.Position.X + w.Half) / WorldGen.Cell), k0 = (int)MathF.Floor((r.Position.Y + w.Half) / WorldGen.Cell);
+        int ni = (int)MathF.Ceiling(r.Size.X / WorldGen.Cell) + 1, nk = (int)MathF.Ceiling(r.Size.Y / WorldGen.Cell) + 1;
         var st = new SurfaceTool(); st.Begin(Mesh.PrimitiveType.Triangles);
         for (int b = 0; b <= nk; b++)
             for (int a = 0; a <= ni; a++)
             {
-                float x = r.Position.X + a * d, z = r.Position.Y + b * d;
+                int gi = i0 + a, gk = k0 + b;
                 st.SetNormal(Vector3.Up);
-                st.SetColor(new Color(w.DirtMask(x, z), w.RoadMask(x, z), w.WearAtIndex((int)((x + w.Half) / WorldGen.Cell), (int)((z + w.Half) / WorldGen.Cell)), 1));
-                st.AddVertex(new Vector3(x, y, z));
+                st.SetColor(new Color(w.DirtMaskAtIndex(gi, gk), w.RoadMaskAtIndex(gi, gk), w.WearAtIndex(gi, gk), 1));
+                st.AddVertex(new Vector3(-w.Half + gi * WorldGen.Cell, y, -w.Half + gk * WorldGen.Cell));
             }
         for (int b = 0; b < nk; b++)
             for (int a = 0; a < ni; a++)
