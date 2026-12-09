@@ -229,15 +229,15 @@ internal static class Musterhaus
         Prop(4.5f, fl + 1.2f, 0.79f, new Vector3(2.0f, 0.06f, 0.33f), "Kaminsims", Mat.Wood);
         Lit(4.5f, fl, 0.95f, new Vector3(1.8f, 0.03f, 0.6f), "Herdplatte", Mat.Concrete);
         // Ober-QS R1f P1: in der Wandöffnung (Zelle L(4,0), z 0–0,625) sah man die Stirnseiten der Holzwand; Laibung und Sturzunterseite in Ziegel
-        Prop(3.985f, fl, 0.3125f, new Vector3(0.03f, 1.03f, 0.625f), "Kaminlaibung", Mat.Brick);
-        Prop(5.015f, fl, 0.3125f, new Vector3(0.03f, 1.03f, 0.625f), "Kaminlaibung", Mat.Brick);
+        Prop(4.005f, fl, 0.3125f, new Vector3(0.01f, 1.0f, 0.625f), "Kaminlaibung", Mat.Brick);
+        Prop(4.995f, fl, 0.3125f, new Vector3(0.01f, 1.0f, 0.625f), "Kaminlaibung", Mat.Brick);
         Prop(4.5f, fl + 1.0f, 0.3125f, new Vector3(1.06f, 0.03f, 0.625f), "Kaminlaibung", Mat.Brick);
         // Ober-QS/Bild-QS R1f P1 (Hohlraumregel): gebrauchter Herdkamin – Ruß an Rückwand, Wangen und Decke der Brennzelle (oben dichter), Asche und Glutreste
         // am Boden. Ohne Kollision (Litter), die Brennzelle bleibt frei.
         void Farbe(float x, float y, float z, float r0, float g0, float b0, float rough, float sx, float sy, float sz, float yaw = 0, string art = "beton", string form = "", float kipp = 0)
             => p.Deko.Add((new Vector3(X0 + x, y, Z0 + z), new Vector2(MathF.Sin(yaw), MathF.Cos(yaw)), FormattableString.Invariant($"farbe:{r0:0.000}:{g0:0.000}:{b0:0.000}:{rough:0.00}:{sx:0.000}:{sy:0.000}:{sz:0.000}:{art}:{form}:{kipp:0.0}")));
         // Ruß neutral dunkelgrau (sRGB 0,28 ≈ lin 0,065): Rückwand ganz, Wangen und Decke, Boden; Sturzunterseite in der Öffnung
-        Farbe(4.5f, fl + 0.5f, -0.988f, 0.46f, 0.49f, 0.60f, 1f, 0.98f, 0.99f, 0.01f, 0, "ziegel");
+        Farbe(4.5f, fl + 0.5f, -0.988f, 0.60f, 0.63f, 0.76f, 1f, 0.98f, 0.99f, 0.01f, 0, "ziegel");
         Farbe(4.012f, fl + 0.5f, -0.5f, 0.48f, 0.51f, 0.62f, 1f, 0.01f, 0.99f, 0.98f, 0, "ziegel");
         Farbe(4.988f, fl + 0.5f, -0.5f, 0.48f, 0.51f, 0.62f, 1f, 0.01f, 0.99f, 0.98f, 0, "ziegel");
         Farbe(4.5f, fl + 0.993f, -0.35f, 0.44f, 0.47f, 0.58f, 1f, 0.98f, 0.01f, 1.3f, 0, "ziegel");
