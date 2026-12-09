@@ -115,6 +115,25 @@ public partial class WaffenVorschau : Node3D
             At(n, () => GetTree().Quit());
             return;
         }
+        if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--ziehen") >= 0)
+        {
+            // 9.12.: Ziehen/Wegstecken-Clips in Echtzeit: von der Faust zur Waffe und zurück, Bilder alle 0,1 s
+            float n = 0.3f;
+            foreach (var id in (OS.GetEnvironment("LS_WAFFEN") is { Length: > 0 } lw ? lw.Split(',') : new[] { "rohr", "axt" }))
+            {
+                var w = id;
+                At(n, () => _item = "faust");
+                n += 1.0f;
+                At(n, () => _item = w);
+                for (int k = 1; k <= 9; k++) { int kk = k; At(n + kk * 0.1f, () => { GD.Print($"ZIEHEN {w} {kk * 0.1f:0.0} s Gewicht {_rig.ClipGewicht:0.00} Rest {_rig.ClipRestWrist * 1000f:0} mm"); Shot($"ziehen_{w}_{kk}"); }); }
+                n += 1.5f;
+                At(n, () => _item = "faust");
+                for (int k = 1; k <= 3; k++) { int kk = k; At(n + kk * 0.067f, () => Shot($"wegstecken_{w}_{kk}")); }
+                n += 0.8f;
+            }
+            At(n, () => GetTree().Quit());
+            return;
+        }
         if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--masstab") >= 0)
         {
             // Maßstab (QS-Liste M): Waffen aufrecht neben 1-m-Block und 1,80-m-Spieler, Seitenansicht orthografisch
