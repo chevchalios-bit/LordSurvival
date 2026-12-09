@@ -74,6 +74,32 @@ public partial class PoiVorschau : Node3D
         return (side, gap);
     }
 
+    /// <summary>S-Straße-Bilder: Die Vorschau zeichnet kein Gelände, also auch keine Fahrbahn. Hier je Straßenabschnitt in der Nähe ein
+    /// flacher Fahrbahnstreifen (Breite laut Generator, Asphalt-Platzhalter, keine Kollision) knapp über der Vorschau-Ebene, damit Weg und
+    /// Einfahrt sichtbar an der echten Straßenlage enden. Nur Vorschau, ändert keine Welt.</summary>
+    private static Node3D VorschauStrassen(WorldGen w, Rect2 area, float y)
+    {
+        var n = new Node3D { Name = "Vorschau_Fahrbahn" };
+        var mat = new StandardMaterial3D { AlbedoColor = new Color(0.30f, 0.30f, 0.29f), AlbedoTexture = Art.Noise(0.08f, 4, false, 41), Roughness = 0.92f, Uv1Triplanar = true, Uv1Scale = new Vector3(0.6f, 0.6f, 0.6f) };
+        var rand = new StandardMaterial3D { AlbedoColor = new Color(0.62f, 0.60f, 0.55f), Roughness = 0.9f };
+        foreach (var rd in w.Roads)
+            for (int i = 1; i < rd.Points.Count; i++)
+            {
+                var a = rd.Points[i - 1]; var b = rd.Points[i];
+                if (!area.HasPoint(a) && !area.HasPoint(b)) continue;
+                var d = b - a; float len = d.Length(); if (len < 0.01f) continue;
+                var mid = (a + b) / 2; float yaw = MathF.Atan2(d.X, d.Y);
+                n.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(rd.Width, 0.03f, len + rd.Width * 0.5f), Material = mat }, Position = new Vector3(mid.X, y + 0.015f, mid.Y), Rotation = new Vector3(0, yaw, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+                if (!rd.Unpaved)
+                    foreach (float sd in new[] { -1f, 1f })   // Randlinie, damit die Fahrbahnkante im Bild lesbar ist
+                    {
+                        var perp = new Vector2(d.Y, -d.X) / len * (rd.Width / 2 - 0.25f) * sd;
+                        n.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.12f, 0.032f, len), Material = rand }, Position = new Vector3(mid.X + perp.X, y + 0.017f, mid.Y + perp.Y), Rotation = new Vector3(0, yaw, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+                    }
+            }
+        return n;
+    }
+
     private static MeshInstance3D Figur(Vector2 at, float y)
     {
         var mat = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.45f, 0.15f), Roughness = 0.8f };
@@ -184,6 +210,7 @@ public partial class PoiVorschau : Node3D
         GD.Print($"PoiVorschau Treppen (Nachtrag R): letzte Steigung max {sEnd:0.00} m, Spalt unter Unterbau max {sGap:0.00} m");
         var root = st.Instantiate();
         if (hang) root.AddChild(Gelaende(w, pick.b.Plot.Grow(16f)));
+        if (muster && !hang) root.AddChild(VorschauStrassen(w, pick.b.Footprint.Grow(40f), p.Yg - Sockel));
         AddChild(root);
         var lot = pick.b.Lot.Size != Vector2.Zero ? pick.b.Lot : pick.b.Footprint;
         var door = pick.b.Openings.FirstOrDefault(o => o.Door);
