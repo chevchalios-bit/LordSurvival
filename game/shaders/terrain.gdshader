@@ -6,6 +6,7 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_sc
 uniform sampler2D detail : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D detail_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
+uniform int weg_test = 0;   // nur Vorschau/QS: 1 Kies, 2 Laub, 3 einspurig, 4 zweispurig (erzwingt die Wegvariante)
 uniform float snow_line = 150.0;
 uniform float schnee_versatz_m = 0.0;   // > 0: Alpha der Biomkarte b = Versatz der Schneegrenze (0,5 = 0, 0/1 = −/+ diesen Wert), Welt-Designer
 // Biomkarten des Weltgenerators (WorldGen.BiomeMaps, Art.SetBiomes): a = Buchenwald, Aue/Moor, Bergwald, Brand;
@@ -170,20 +171,22 @@ void fragment() {
 	// ein-/zweispurig und Belag; Biom und Hang verschieben die Wahl
 	float wv1 = wr(wpos.xz * 0.021 + vec2(31.0, 7.0)), wv2 = wr(wpos.xz * 0.017 + vec2(3.0, 59.0)), wv3 = wr(wpos.xz * 0.028 + vec2(77.0, 21.0));
 	float weg_wear = clamp(wear + (wv2 - 0.5) * 0.7, 0.0, 1.0);                               // mal frisch befahren, mal stark zugewachsen
-	float weg_breit = (wv1 - 0.5) * 0.22;                                                       // schmaler Pfad bis breite Zufahrt
+	// Breite nur nach innen variieren: die Wegmaske endet nach einem Rasterfeld (2 m), breiter → gerade Kante am Rasterrand (Bild-QS #73)
+	float weg_breit = -wv1 * 0.16;                                                              // volle Zufahrt bis schmaler Pfad
 	float weg_e = dirt_road + weg_breit + (n_mid - 0.5) * 0.45 + (g_hi - 0.5) * 0.22;         // ausgefranster Rand
 	// Übergangszone ~30 cm (Bild-QS R2): Erdflecken im Gras statt messerscharfer Kante, feines Rauschen (~12 cm) zersetzt den Rand
 	float weg_fein = wr(wpos.xz * 8.0 + vec2(7.0, 13.0)) * 0.6 + wr(wpos.xz * 3.1 + vec2(2.0, 5.0)) * 0.4;
 	float weg_rand = smoothstep(0.18, 0.56, weg_e + (weg_fein - 0.5) * 0.32);
 	// Mittelstreifen aus der unverrauschten Maske: Spuren laufen parallel, Abstand ~1,5–1,6 m (Ober-QS R2); nur der Außenrand franst.
 	// Einspurige Abschnitte (Fußpfad, Viehtrieb) ohne Mittelstreifen
-	float weg_zwei = smoothstep(0.35, 0.5, wv3);
+	float weg_zwei = weg_test == 3 ? 0.0 : (weg_test == 4 ? 1.0 : smoothstep(0.35, 0.5, wv3));
 	float weg_mitte = smoothstep(0.66, 0.74, dirt_road + (weg_fein - 0.5) * 0.06) * smoothstep(0.15, 0.55, weg_wear) * weg_zwei;
 	float weg_wuchs = smoothstep(0.35, 1.0, weg_wear + (n_mid - 0.5) * 0.5) * smoothstep(0.45, 0.75, g_hi) * 0.8;   // Grasflecken in den Spuren
 	float weg = weg_rand * (1.0 - weg_mitte * 0.85) * (1.0 - weg_wuchs);
 	// Belag: Kies/Schotter (aufgeschüttete Zufahrten, am Hang ausgewaschen) und Laub im Wald, sonst Erde
 	float weg_kies = 0.6 * smoothstep(0.62, 0.75, wv1 + 0.25 * bb.g + 0.6 * smoothstep(0.12, 0.3, slope));   // Kies mit Erde gemischt
 	float weg_laub = (ba.r + ba.b) * smoothstep(0.4, 0.6, wv2) * 0.3;   // nur Laubflecken: Waldwege müssen lesbar bleiben
+	if (weg_test == 1) { weg_kies = 0.6; weg_laub = 0.0; } else if (weg_test == 2) { weg_kies = 0.0; weg_laub = 0.3; } else if (weg_test >= 3) { weg_kies = 0.0; }
 	float weg_maske = smoothstep(0.08, 0.3, dirt_road);
 	dirt_m = mix(dirt_m, max(weg, dirt_m * (1.0 - weg_maske)), weg_maske);
 	vec3 c = mix(grass, dirt, dirt_m);

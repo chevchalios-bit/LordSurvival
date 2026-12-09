@@ -258,6 +258,7 @@ public partial class SpielVorschau : Node3D
             }
         st.Index();
         AddChild(new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = Art.Terrain });
+        if (_a.ContainsKey("weg_test")) Art.Terrain.SetShaderParameter("weg_test", (int)F("weg_test", 0f));   // QS: Wegvariante erzwingen
     }
 
     /// <summary>Biomgewichte wie WorldGen.BiomeMaps: a = Buchenwald/Aue/Bergwald/Brand, b = Tagebau/Hochgebirge/Ödland; Wiese = 0.</summary>
