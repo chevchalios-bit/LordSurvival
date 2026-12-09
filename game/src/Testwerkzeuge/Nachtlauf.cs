@@ -112,6 +112,8 @@ public partial class Main
         double sek = spielMin / _clock.GameMinutesPerRealSecond;
         GD.Print($"NACHTLAUF: Phase {name}, {spielMin / 60:0.#} Spielstunden = {sek / 60:0.#} min");
         _nlEreignisse.Clear(); _nlEreignisse.Capacity = Math.Max(_nlEreignisse.Capacity, SystemBudget.FramesFor(sek));
+        // Phasenwechsel: FinishMeasure schreibt die CSV (bis 40 MB) und räumt Listen ab → GC-Lauf im Folgebild; kein Fehlerbericht dafür
+        _wacheRuheBis = _now + 2;
         StartMeasure(name, sek);
         if (nacht) _nlEreignis |= NlNachtsprung;
         _nlRucksackZeiten.Clear(); _nlRucksackNaechster = 0; _nlPhaseSek = sek;
@@ -168,6 +170,7 @@ public partial class Main
     private void NachtlaufEnde()
     {
         _nachtlaufAn = false;
+        _wacheRuheBis = _now + 30;   // letzte CSV, Bericht und Endbild: kein Fehlerbericht mehr
         bool fehler = WacheArten.Keys.Any(k => k is "ausnahme" or "fehler" or "absturz" or "freeze");
         NachtlaufBericht(true);
         // Spielstand des Bots nicht als „letzte Welt“ stehen lassen (Weiterspielen soll Lords Welt laden)
