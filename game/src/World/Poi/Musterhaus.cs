@@ -139,8 +139,9 @@ internal static class Musterhaus
             var (hx, hz) = L(6, 7);
             p.Deko.Add((new Vector3(hx + 0.06f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2"));
             p.Deko.Add((new Vector3(hx - 0.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));
-            p.Deko.Add((new Vector3(hx + 0.94f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2"));
-            p.Deko.Add((new Vector3(hx + 1.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));
+            // Seite x 7 nur über z 7–8 offen (darunter Lauf 1); ab z 8 liegt dort die Decke (7, 8) mit der Nischenbrüstung – kein doppeltes Geländer (R1k)
+            p.Deko.Add((new Vector3(hx + 0.94f, Y + 2, hz), new Vector2(0, 1), "handlauf:1:1"));
+            p.Deko.Add((new Vector3(hx + 1.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:1:1:wange:nur"));
             // Lauf 1 (x 7, Antritt z 9 → z 7): Wandhandlauf an der Außenwand (Bild-QS R1j P1), Halter zur Wand (+x)
             var (wx, wz) = L(8, 9);
             p.Deko.Add((new Vector3(wx + 0.375f - 0.07f, Y, wz), new Vector2(0, -1), "handlauf:2:2:wand"));

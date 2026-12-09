@@ -270,7 +270,7 @@ public partial class PoiVorschau : Node3D
             foreach (var f in (System.Environment.GetEnvironmentVariable("LS_POI_FIGUREN") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
             {
                 var t = f.Split(',').Select(q => float.Parse(q, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
-                float fy = p.Yg + (t.Length > 2 && t[2] > 0 ? Musterhaus.Geschoss : 0f);
+                float fy = p.Yg + (t.Length > 3 ? t[3] : t.Length > 2 && t[2] > 0 ? Musterhaus.Geschoss : 0f);   // 4. Feld: Standhöhe über EG (Podest)
                 if (PoiBlocks.SchnittY is float cutF && fy >= cutF) continue;   // Schnittbild: keine Figuren über der Schnitthöhe (schweben sonst)
                 root.AddChild(Figur(new Vector2(p.X0 + t[0], p.Z0 + t[1]), fy));
             }
