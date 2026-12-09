@@ -15,6 +15,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%tools\aktualisieren_h
 echo [1/3] Neuesten Stand von GitHub holen ...
 rem Nur-lokale Ordner/Dateien gehoeren in .git\info\exclude (nicht versioniert), nicht in .gitignore.
 rem So blockiert eine lokale .gitignore-Aenderung kuenftig nicht mehr den Pull.
+rem Endet exclude ohne Zeilenumbruch, wuerde der erste neue Eintrag an die letzte Zeile angehaengt: vorher Umbruch sicherstellen.
+powershell -NoProfile -Command "$p='.git\info\exclude'; if ((Test-Path $p) -and ((Get-Content $p -Raw) -notmatch '\n$')) { Add-Content -Encoding ascii $p '' }"
 for %%E in (/_geheim/ /_werkzeug/ /_claude_code/ /CLAUDE.local.md /_sicherung_git/ /builds/ /game/.godot/) do (
   findstr /x /c:"%%E" ".git\info\exclude" >nul 2>&1 || echo %%E>>".git\info\exclude"
 )
