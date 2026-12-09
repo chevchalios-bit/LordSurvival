@@ -105,8 +105,32 @@ public partial class Main
         // Vergleichsbild: stillstehen (gleiche Stellung je Lauf), Blick zur Horde
         _messFahrt = new MessFahrt { Name = "Messfahrt", Weg = weg, Tempo = MessVergleich ? 0f : tempo, Setzen = MessFahrtSetzen };
         AddChild(_messFahrt);
+        MessFuelllichter();
         _hud.Message($"Messstrecke {_messSzene}: Weg {weg.Count} Punkte, {WegLaenge(weg):0} m, Tempo {tempo:0.0} m/s. Messlauf startet nach dem Laden.", _now, 8);
         WaitStreamingThenMeasure("messlauf_" + _messSzene + (_messSzene is "blutmond" or "hordenstart" && _messZombies != 120 ? "_z" + _messZombies : ""), 0);
+    }
+
+    /// <summary>
+    /// Liste-P-Messung HohlraumFuelllicht (Bild-QS/Ober-QS 9.12.): LS_FUELLLICHT=N hängt N schattenlose Punktlichter ohne Glanz
+    /// (Reichweite 0,65 m, Abschaltdistanz 15 m) vor die Kamera, verteilt 2–12 m im Blickfeld = schlimmster Fall „alle sichtbar“.
+    /// </summary>
+    private void MessFuelllichter()
+    {
+        int n = OS.GetEnvironment("LS_FUELLLICHT").ToInt();
+        var cam = GetViewport()?.GetCamera3D();
+        if (n <= 0 || cam == null) return;
+        var r = new Random(16);
+        for (int i = 0; i < n; i++)
+        {
+            var l = new OmniLight3D
+            {
+                Name = "MessFuelllicht" + i, ShadowEnabled = false, LightSpecular = 0f, OmniRange = 0.65f, LightEnergy = 0.3f,
+                DistanceFadeEnabled = true, DistanceFadeBegin = 12f, DistanceFadeLength = 3f,
+                Position = new Vector3((float)(r.NextDouble() * 8 - 4), (float)(r.NextDouble() * 2 - 1), -2f - (float)(r.NextDouble() * 10)),
+            };
+            cam.AddChild(l);
+        }
+        GD.Print($"Messlauf: {n} Fülllichter vor der Kamera");
     }
 
     /// <summary>Wird von der Messfahrt je Bild aufgerufen: Figur auf den Weg setzen, Blick in Laufrichtung.</summary>
