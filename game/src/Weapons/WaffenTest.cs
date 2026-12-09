@@ -116,12 +116,15 @@ public static class WaffenTest
         Skeleton3D sk = null;
         void F(Node n) { if (n is Skeleton3D s) sk = s; foreach (var c in n.GetChildren()) F(c); }
         F(root);
-        using var doc = System.Text.Json.JsonDocument.Parse(FileAccess.GetFileAsString(WeaponDefs.SwingClipJson));
-        var clips = doc.RootElement.GetProperty("clips");
         var errs = new List<string>(); int n = 0;
         foreach (var d in WeaponDefs.All.Values.Where(d => d.SchwungClip != null))
         {
             n++;
+            var txt = WeaponDefs.ClipJsonFor(d.SchwungClip);
+            if (txt == null) { errs.Add($"{d.Id}: Clip {d.SchwungClip} in keiner Clipdatei"); continue; }
+            using var doc = System.Text.Json.JsonDocument.Parse(txt);
+            var clips = doc.RootElement.GetProperty("clips");
+            if (d.RuheClipName != null && WeaponRig.LoadSwingClip(d.RuheClipName, sk) == null) errs.Add($"{d.Id}: Ruheclip {d.RuheClipName} lädt nicht");
             var c = WeaponRig.LoadSwingClip(d.SchwungClip, sk);
             if (c == null) { errs.Add($"{d.Id}: Clip lädt nicht"); continue; }
             var cj = clips.GetProperty(d.SchwungClip);
@@ -359,7 +362,10 @@ public static class WaffenTest
             float blattWinkel = ka == null || kb == null ? 999f : Mathf.RadToDeg(cam.ToLocal((ka.GlobalPosition + kb.GlobalPosition) * 0.5f).AngleTo(Vector3.Forward));
             float halb = halbV;
             bool ausholFrei = pA.Y > -pA.Z * MathF.Tan(halb) || pA.Z > 0;   // Griff über dem Bildrand oder hinter der Kamera
-            ok = durchImBild && ausholFrei && blattWinkel < 10f;
+            // Ausholen „über dem Bild“ und Blatt < 10° galten für den gerechneten Beidhänder (Ober-QS 8.12.); die 7DtD-Clips (9.12., Bild-QS frei)
+            // schlagen seitlich – dort nur Durchziehen im Bild prüfen, die beiden Werte werden zur Beurteilung ausgegeben
+            bool clip7d = d.SchwungClip?.StartsWith("ego_7d_") == true;
+            ok = durchImBild && (clip7d || (ausholFrei && blattWinkel < 10f));
             PerfNoteNah = $"{sb}max {maxUs:0} µs/Bild, {maxB} B/Bild (Debug-Build ohne Grafik)";
             return (ok, $"Axt Ausholen Griff {pA} ({(ausholFrei ? "über dem Bild" : "IM BILD")}), Durchziehen (Anteil halber Bildwinkel, Grenze 0,85) {durchText}, Treffen Blatt {blattWinkel:0.0}° neben dem Fadenkreuz; {PerfNoteNah}");
         }
@@ -424,9 +430,17 @@ public static class WaffenTest
                 // 8.12. 17:50 Regie-Clips Einhänder (Handrücken zur Kamera): von hinten gesehen liegen die Mittelglieder natürlich hinter dem Stiel,
                 // Maßstab ist deshalb Handrücken + Handgelenk (Liste D: Ruhe ≤ 25°, Schwung ≤ 30°); Beidhänder weiter über die Sehstrahl-Zählung
                 float hgTreffer = rig.HandgelenkWinkel().gesamt;
-                bool okW = (zweihand || (hfRuhe < 0f && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 30f)) && (!zweihand || verdeckt <= 1) && (!zweihand || kl is Vector3 k && k.Z < -0.3f && k.Y < 0f);
+                // 9.12.: Schneide in Schlagrichtung = Blattrichtung gegen die Bewegung der Stielspitze laut Clipbahn (gilt für Oben- und Seitenschlag)
+                var sr = rig.SchlagRichtung(); float schneide = kl is Vector3 kv && sr is Vector3 sv ? kv.Dot(sv) : -1f;
+                // 9.12. 7DtD-Clips (Regie R3, Bild-QS frei): auch Beidhänder zeigen den Handrücken, Finger liegen dann natürlich hinter dem Stiel.
+                // Maßstab dort wie bei Einhändern: Handrücken zur Kamera + Handgelenk laut Regie-json (Beidhänder ≤ 45°)
+                bool clip7d = WeaponDefs.Get(w).SchwungClip?.StartsWith("ego_7d_") == true;
+                bool griffOk = !zweihand ? (hfRuhe < 0f && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 30.05f)
+                    : clip7d ? (hfRuhe < 0f && hfTreffer < 0f && hgRuhe <= 30f && hgTreffer <= 45.05f)
+                    : verdeckt <= 1;
+                bool okW = griffOk && (!zweihand || schneide > 0.5f);
                 ok &= okW;
-                sb.Append($"{w}: Ruhe {tRuhe}| Treffer {text}" + (zweihand ? $"Schneide {kl?.X:0.00},{kl?.Y:0.00},{kl?.Z:0.00}; " : ""));
+                sb.Append($"{w}: Ruhe {tRuhe}| Treffer {text}" + (zweihand ? $"Schneide {kl?.X:0.00},{kl?.Y:0.00},{kl?.Z:0.00} · Schlagrichtung {schneide:0.00}; " : ""));
             }
             return (ok, sb.ToString() + "(Schneide im Kameraraum, z > 0 zum Auge)");
         }

@@ -284,6 +284,7 @@ public partial class WeaponRig : Node3D
         _curId = id;
         Def = WeaponDefs.Get(id);
         if (Def.SchwungClip != null && _sk != null) GetClip(Def.SchwungClip);   // vorladen, sonst ruckelt der erste Schlag
+        if (Def.RuheClipName != null && _sk != null) GetClip(Def.RuheClipName);
         ClearModel();
         if (!string.IsNullOrEmpty(Def.Modell))
         {
@@ -347,6 +348,7 @@ public partial class WeaponRig : Node3D
         Visible = _curId != "\u0001" || _equip > 0f;
 
         if (_swingT >= 0) { _swingT += dt; if (_swingT >= Def.Dauer) _swingT = -1; }
+        _ruheT = _swingT >= 0 ? 0f : _ruheT + dt;   // Ruheclip beginnt nach jedem Schlag von vorn (Clipbild 0 = Haltelage)
 
         UpdateMotion(dt);
         UpdateFirearm(dt);
@@ -531,10 +533,12 @@ public partial class WeaponRig : Node3D
         public Animation Anim; public float Dauer, Fps, Ein = 0.08f, Aus = 0.12f;
         public (int bone, int track)[] Tracks;
         public (Vector3 m, Vector3 a, Vector3 w)[] Bahn;
+        public Vector3[] Spitze;   // 0,5 m längs Stiel (Kameraraum), für die Schlagrichtung
         public Vector3?[] WristL;   // Handgelenk links (nur beidhändig)   // Stielmitte, Stielachse, Handgelenk rechts (Kameraraum, Ursprung Auge)
     }
     // je Rig: die Spuren speichern Knochenindizes dieses Skeletts
     private readonly Dictionary<string, SwingClip> _clipCache = new();
+    private float _ruheT;
     private SwingClip CurClip => Def.SchwungClip != null && _sk != null ? GetClip(Def.SchwungClip) : null;
     /// <summary>Prüfwerte des letzten Clipbilds: Abstand Handgelenk und Winkel der Stielachse zur gelieferten Bahn.</summary>
     public float ClipRestWrist, ClipRestAchse, ClipGewicht, ClipRestWristL = -1f, ClipSchub, ClipLinksQuer, ClipDClip;
@@ -553,7 +557,7 @@ public partial class WeaponRig : Node3D
     internal static SwingClip LoadSwingClip(string name, Skeleton3D _sk)
     {
         SwingClip c;
-        var json = FileAccess.GetFileAsString(WeaponDefs.SwingClipJson);
+        var json = WeaponDefs.ClipJsonFor(name);
         if (string.IsNullOrEmpty(json)) return null;
         using var doc = System.Text.Json.JsonDocument.Parse(json);
         var root = doc.RootElement;
@@ -579,6 +583,7 @@ public partial class WeaponRig : Node3D
         var bahn = new List<(Vector3, Vector3, Vector3)>();
         foreach (var f in cj.GetProperty("bahn").EnumerateArray()) bahn.Add((V(f, "mitte"), V(f, "achse"), V(f, "handgelenk")));
         c.Bahn = bahn.ToArray();
+        c.Spitze = cj.GetProperty("bahn").EnumerateArray().Select(f => f.TryGetProperty("spitze", out _) ? V(f, "spitze") : Vector3.Zero).ToArray();
         c.WristL = cj.GetProperty("bahn").EnumerateArray().Select(f => f.TryGetProperty("handgelenk_l", out _) ? V(f, "handgelenk_l") : (Vector3?)null).ToArray();
         return c;
     }
@@ -759,8 +764,13 @@ public partial class WeaponRig : Node3D
         ClipGewicht = 0f;
         bool ruheClip = Def.RuheClip || RuheClipTest;
         if (c == null || _model == null || (ph < 0f && !ruheClip)) return;
-        if (ph < 0f) ph = 0f;
-        float t = ph * c.Dauer;
+        float t;
+        if (ph < 0f && Def.RuheClipName != null && _sk != null && GetClip(Def.RuheClipName) is SwingClip rc)
+        {
+            // 9.12.: eigener Ruheclip in Schleife (Regie 7DtD), Gewicht 1
+            c = rc; t = _ruheT % rc.Dauer; ph = 0f;
+        }
+        else { if (ph < 0f) ph = 0f; t = ph * c.Dauer; }
         float w = Math.Clamp(t / c.Ein, 0f, 1f) * Math.Clamp((c.Dauer - t) / c.Aus, 0f, 1f);
         w = w * w * (3 - 2 * w);
         if (ruheClip) w = 1f;   // Ruhe = erstes Clipbild, Schwung ohne Überblendung zur IK-Lage
@@ -903,6 +913,14 @@ public partial class WeaponRig : Node3D
         float g = Mathf.RadToDeg(u.AngleTo(m));
         float beuge = Mathf.RadToDeg(MathF.Atan2(m.Dot(n), m.Dot(u))), seit = Mathf.RadToDeg(MathF.Atan2(m.Dot(q), m.Dot(u)));
         return (g, beuge, seit);
+    }
+
+    /// <summary>Schlagrichtung im Kameraraum zur aktuellen Phase: Bewegung der Stielspitze laut Clipbahn (Bild davor → danach).</summary>
+    internal Vector3? SchlagRichtung()
+    {
+        var c = CurClip; if (c?.Spitze == null || c.Spitze.Length < 3 || DebugPhase is not float ph) return null;
+        int i = Math.Clamp((int)MathF.Round(ph * c.Dauer * c.Fps), 1, c.Spitze.Length - 2);
+        var v = c.Spitze[i + 1] - c.Spitze[i - 1]; return v.LengthSquared() < 1e-8f ? null : v.Normalized();
     }
 
     internal float HandflaecheZurKamera(Camera3D cam)
