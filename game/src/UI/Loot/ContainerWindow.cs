@@ -18,7 +18,15 @@ public sealed class ContainerData
     public bool Own;
     /// <summary>Klangart der Kiste (holz/metall). Leer: aus dem Titel geraten (Schrank, Blech, Spind … = metall).</summary>
     public string Material;
-    public string SoundArt => Material ?? (System.Text.RegularExpressions.Regex.IsMatch(Title ?? "", "(?i)schrank|blech|metall|kühl|tresor|safe|spind|werkzeug|kasten|briefkasten|automat") ? "metall" : "holz");
+    // ohne Regex: das erste Regex.IsMatch baute den Ausdruck und kostete beim ersten Kistenöffnen ~5 ms (Leistungsprüfer 9.12.)
+    private static readonly string[] MetalWords = { "schrank", "blech", "metall", "kühl", "tresor", "safe", "spind", "werkzeug", "kasten", "briefkasten", "automat" };
+    public string SoundArt => Material ?? (IsMetal(Title) ? "metall" : "holz");
+    public static bool IsMetal(string title)
+    {
+        if (string.IsNullOrEmpty(title)) return false;
+        foreach (var w in MetalWords) if (title.Contains(w, StringComparison.OrdinalIgnoreCase)) return true;
+        return false;
+    }
     /// <summary>Zusatzzeilen unter dem Raster (Ort, Durchsucht, Neu gefüllt …), Farbe optional.</summary>
     public List<(string name, string value, Color? color)> Facts = new();
     /// <summary>Nach jeder Änderung (Kiste als durchsucht markieren, speichern).</summary>

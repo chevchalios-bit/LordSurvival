@@ -54,3 +54,9 @@ Offen P2: Kiste Wiederöffnen noch +16/−3 Knoten (Ziel 0).
 | Kiste, Bilder danach | 6,3–6,5 ms | 7,2–8,0 ms (Grundlinie) |
 | Rucksack Öffnen | 6,5–6,8 ms | 0,24–0,38 ms |
 | Rucksack, Bilder danach | 10,7–11,4 ms | 7,1–7,4 ms (Grundlinie) |
+
+## Nachtrag 9.12. 07:15 (PC-Lauf 06:58: erstes Kistenöffnen 30,7 ms)
+- Gemessen je Abschnitt (Rauchtest-Zeile „Kistenfenster“: Beute/Binden/Einblenden mit Klang und Anzeige, dann Kiste/Rucksack/Info).
+- Hauptposten war ContainerData.SoundArt: das erste Regex.IsMatch baute den Ausdruck (Cloud ~5 ms, am PC vermutlich mehr). Ersetzt durch Wortliste ohne Regex (ContainerData.IsMetal), Test ContainerSoundArtTest (14 Titel gleich wie mit Regex).
+- Cloud erstes Öffnen 12,1–16,7 → 6,9 ms (Beute 2,5, erstes Füllen 2,1, Klang 0,4).
+- Hinweis: ShapeMenu nutzt ebenfalls Regex (Deg, FallbackLabels) – erstes Öffnen des Formenmenüs prüfen.

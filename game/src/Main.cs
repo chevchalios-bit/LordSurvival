@@ -340,7 +340,7 @@ public partial class Main : Node3D
                     long dn = NodesTotal() - n0;
                     CloseDialog();
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                    res2.Add($"{(k == 0 ? "erstes" : "wieder")} {ms:0.00} ms (Kiste {UI.Loot.ContainerWindow.FillBoxMs:0.0}/Rucksack {UI.Loot.ContainerWindow.FillInvMs:0.0}/Info {UI.Loot.ContainerWindow.FillInfoMs:0.0}, schlechtestes Bild danach {fms:0.0}) +{dn} Knoten (Fenster {CountNodes(_boxWin)})");
+                    res2.Add($"{(k == 0 ? "erstes" : "wieder")} {ms:0.00} ms (Beute {BoxLootMs:0.0}/Binden {BoxBindMs:0.0}/Einblenden {BoxOpenMs:0.0} (Klang {UI.Kit.UiWindow.SoundMs:0.0}, Anzeige aus {HudHideMs:0.0}) · Kiste {UI.Loot.ContainerWindow.FillBoxMs:0.0}/Rucksack {UI.Loot.ContainerWindow.FillInvMs:0.0}/Info {UI.Loot.ContainerWindow.FillInfoMs:0.0}, schlechtestes Bild danach {fms:0.0}) +{dn} Knoten (Fenster {CountNodes(_boxWin)})");
                     if (dn >= 200) res2.Add("FEHLER zu viele Knoten");
                 }
                 SmokeLine("RAUCHTEST Kistenfenster: " + string.Join(", ", res2));
@@ -357,7 +357,7 @@ public partial class Main : Node3D
                     if (cdn >= 200) res3.Add("FEHLER zu viele Knoten");
                 }
                 SmokeLine("RAUCHTEST Rucksackfenster: " + string.Join(", ", res3));
-                GD.Print($"RAUCHTEST Info Vorwärmen im Ladeablauf: {UI.Kit.UiWarm.Textures} Bilder/Symbole, {WarmMs:0.0} ms");
+                GD.Print($"RAUCHTEST Info Vorwärmen im Ladeablauf: {UI.Kit.UiWarm.Textures} Bilder/Symbole, {WarmSounds} Klänge, {WarmMs:0.0} ms");
             }
             {
                 // Code-QS 8.12. P2-1/P2-2: Tod wird sofort gesichert (leerer Rucksack, Rucksack in der Welt, Figur tot); Wiedereinstieg mit Schutzzeit

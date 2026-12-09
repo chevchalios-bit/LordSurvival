@@ -128,6 +128,7 @@ public static partial class TestRunner
         Run(StationFootprintTest);
         Run(CraftMaxCountTest);
         Run(SetActiveCacheTest);
+        Run(ContainerSoundArtTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -1385,6 +1386,20 @@ public static partial class TestRunner
         bool modelFits = 1.8f <= w && 0.8f <= d;   // Code-Werkbank 1,8 × 0,8 m (Main.BuildStation) passt in die Felder
         Check("Werkbank belegt 2 × 1 Felder (B41-7)", fit && n == 2 && other && !second && !blocked && rx == 1 && rz == 2 && MathF.Abs(ry - MathF.PI / 2) < 1e-4f && modelFits,
             $"Felder {n}, Mitte ({cx:0.0}, {cz:0.0}) Drehung {yaw:0.00}, Feuer daneben abgewiesen {!second}, Block im Weg abgewiesen {!blocked}, gedreht {rx} × {rz}");
+    }
+
+    private static void ContainerSoundArtTest()
+    {
+        // Leistungsprüfer 9.12.: Klangart der Kiste ohne Regex, gleiche Zuordnung wie vorher (Groß/klein egal)
+        var rx = new System.Text.RegularExpressions.Regex("(?i)schrank|blech|metall|kühl|tresor|safe|spind|werkzeug|kasten|briefkasten|automat");
+        string[] titles = { "Kiste", "Holzkiste", "Kühlschrank", "Werkzeugkasten", "Spind", "Briefkasten", "Getränkeautomat", "Tresor", "Truhe", "Metallregal", "Blechdose", "", null, "SAFE" };
+        int bad = 0; string first = null;
+        foreach (var t in titles)
+        {
+            bool old = rx.IsMatch(t ?? ""), neu = UI.Loot.ContainerData.IsMetal(t);
+            if (old != neu) { bad++; first ??= t ?? "(null)"; }
+        }
+        Check("Kiste: Klangart ohne Regex wie vorher", bad == 0, $"{titles.Length} Titel, abweichend {bad}{(first != null ? " · " + first : "")}");
     }
 
     private static void SetActiveCacheTest()

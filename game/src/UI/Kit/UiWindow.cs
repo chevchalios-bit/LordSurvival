@@ -51,6 +51,7 @@ public abstract partial class UiWindow : Control
     private static readonly Vector2 Off = new(-20000, 0);
     private bool _hiddenKeep;
     private int _openSerial;
+    public static double SoundMs;
     /// <summary>Versteckt (außerhalb des Bildes, nimmt keine Eingaben).</summary>
     public bool HiddenKeep => _hiddenKeep;
     /// <summary>Ausblenden statt Freigeben.</summary>
@@ -65,7 +66,9 @@ public abstract partial class UiWindow : Control
     public async void Reopen()
     {
         int my = ++_openSerial;
+        long ts = System.Diagnostics.Stopwatch.GetTimestamp();
         var (k, a) = OpenSound; if (k != null) UiSound.Play(k, a);
+        SoundMs = (System.Diagnostics.Stopwatch.GetTimestamp() - ts) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
         var tree = GetTree();
         for (int i = 0; i < ReopenSteps; i++)
         {
