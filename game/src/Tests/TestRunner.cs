@@ -130,6 +130,7 @@ public static partial class TestRunner
         Run(StationFootprintTest);
         Run(CraftMaxCountTest);
         Run(SetActiveCacheTest);
+        Run(ShapeMenuWarmTest);
         Run(ContainerSoundArtTest);
         Run(CampfireSizeTest);
         Run(MigrationTest);
@@ -1421,6 +1422,17 @@ public static partial class TestRunner
             if (old != neu) { bad++; first ??= t ?? "(null)"; }
         }
         Check("Kiste: Klangart ohne Regex wie vorher", bad == 0, $"{titles.Length} Titel, abweichend {bad}{(first != null ? " · " + first : "")}");
+    }
+
+    private static void ShapeMenuWarmTest()
+    {
+        // Leistungsprüfer 9.12.: Formenmenü-Beschriftungen (einziger Regex im Spielpfad) im Ladeablauf vorab bauen
+        double first = UI.Build.ShapeMenu.WarmLabels();
+        bool ready = UI.Build.ShapeMenu.LabelsReady;
+        double second = UI.Build.ShapeMenu.WarmLabels();
+        int amb = UI.Build.ShapeMenu.AmbiguousLabels();
+        Check("Formenmenü: Beschriftungen im Ladeablauf vorgewärmt, zweiter Aufruf kostenlos", ready && second == 0,
+            string.Format(De, "erster Aufruf {0:0.0} ms, danach {1:0.0} ms, uneindeutig {2}", first, second, amb));
     }
 
     private static void SetActiveCacheTest()

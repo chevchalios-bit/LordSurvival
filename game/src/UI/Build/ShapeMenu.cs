@@ -551,6 +551,18 @@ public partial class ShapeMenu : UiWindow
         _labels = l;
     }
 
+    /// <summary>
+    /// Feldbeschriftungen aller Formen im Ladeablauf vorab bauen (Leistungsprüfer 9.12.: Regex-Aufbau und Maße aller Formen
+    /// fielen sonst ins erste Öffnen des Formenmenüs). Gibt die Dauer in ms zurück.
+    /// </summary>
+    public static bool LabelsReady => _labels != null;
+    public static double WarmLabels()
+    {
+        if (_labels != null) return 0;
+        long t = System.Diagnostics.Stopwatch.GetTimestamp();
+        BuildLabels();
+        return (System.Diagnostics.Stopwatch.GetTimestamp() - t) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+    }
     /// <summary>Anzahl Felder einer Kategorie, deren Beschriftung nicht eindeutig ist (Prüfwert für die Vorschau).</summary>
     public static int FallbackLabels() { if (_labels == null) BuildLabels(); return _labels.Count(x => System.Text.RegularExpressions.Regex.IsMatch(x, @"\tV\d+$| V\d+$")); }
     public static int AmbiguousLabels() { if (_labels == null) BuildLabels(); return Enumerable.Range(0, Blocks.Count).GroupBy(i => Blocks.All[i].Cat + "|" + _labels[i]).Count(g => g.Count() > 1); }
