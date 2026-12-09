@@ -23,9 +23,11 @@ internal static class Musterhaus
     public static Building Target;
 
     /// <summary>Vorschau: ein vorhandenes Wohnhaus der Welt zum Musterhaus umbauen (Lage, Gelände, Grundstück bleiben).</summary>
+    public static int OrigDoorSide = -1;
     public static void Prepare(Building b)
     {
         b.Size = new Vector2(W, D);
+        OrigDoorSide = b.DoorSide;   // S-Straße (Lord 9.12.): Haustür zur Straße; Generator-Seite merken
         b.DoorSide = 2; b.Porch = 2; b.AnnexSide = -1; b.GarageSide = -1;
         b.Storeys = 2; b.Enterable = true;
         b.Cuts = Array.Empty<float>(); b.InnerDoor = Array.Empty<float>(); b.RoomKinds = Array.Empty<RoomKind>();
