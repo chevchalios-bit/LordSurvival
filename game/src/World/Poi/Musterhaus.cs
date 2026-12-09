@@ -130,6 +130,13 @@ internal static class Musterhaus
             // Seitenstücke der Zarge an Außentüren: deckt die Stirn der gestrichenen Außenschalung in der Laibung (R1l)
             foreach (float sgn in new[] { -1f, 1f })
                 p.Props.Add((new Vector3(dx + 0.5f + (ax ? sgn * 0.485f : 0), Y + 1.0f, dz + 0.5f + (ax ? 0 : sgn * 0.485f)), ax ? new Vector3(0.03f, 2.0f, 0.27f) : new Vector3(0.27f, 2.0f, 0.03f), "Tuerzarge", Mat.Wood));   // innen ±0,47 > Blatt ±0,46 (Bau/Welt R73)
+            // Anschlagleiste innen (Bau/Welt R73b): überdeckt das geschlossene Blatt (±0,46, Oberkante 1,935) seitlich und oben um 2 cm,
+            // liegt 1 cm innen vor der Blattfläche (Blatt 6 cm in Wandmitte) → keine Lichtlinie durch die Fuge
+            float innen = ax ? (dz == p.Z0 ? 1f : -1f) : (dx == p.X0 ? 1f : -1f), off = 0.03f + 0.01f + 0.01f;
+            Vector3 At(float u, float y) => new(dx + 0.5f + (ax ? u : innen * off), y, dz + 0.5f + (ax ? innen * off : u));
+            foreach (float sgn in new[] { -1f, 1f })
+                p.Props.Add((At(sgn * 0.46f, Y + 0.975f), ax ? new Vector3(0.04f, 1.95f, 0.02f) : new Vector3(0.02f, 1.95f, 0.04f), "Anschlagleiste", Mat.Wood));
+            p.Props.Add((At(0, Y + 1.935f), ax ? new Vector3(0.96f, 0.04f, 0.02f) : new Vector3(0.02f, 0.04f, 0.96f), "Anschlagleiste", Mat.Wood));
         }
         // Bild-QS R1k P1 (Durchsicht über dem Türblatt): Blatt 1,92 m hoch, Öffnung 2,00 m. Zargen-Kopfstück 5 cm unter dem Sturz über die
         // ganze Wanddicke schließt den Streifen (Türblatt schlägt darunter an)
