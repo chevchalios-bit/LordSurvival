@@ -125,6 +125,7 @@ public static partial class TestRunner
         Run(SaveAbortTest);
         Run(LyingPoseTest);
         Run(SkirtTest);
+        Run(RoadKindTest);
         Run(LodNormalTest);
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
@@ -132,6 +133,7 @@ public static partial class TestRunner
         Run(SmokeRuleTest);
         Run(SurvivalRatesTest);
         Run(SurvivalSaveTest);
+        Run(EdgeRadiationTest);
         Run(StationFootprintTest);
         Run(CraftMaxCountTest);
         Run(SetActiveCacheTest);
@@ -1216,6 +1218,29 @@ public static partial class TestRunner
         Check("Gelände-Normalen passen zur Detailstufe (kein Sägezahn am Steilhang)", spread < 0.25f && flips == 0, $"Streuung {spread:0.000} (alt 0,518), Wechsel steil/flach {flips} (alt 48)");
     }
 
+    private static void RoadKindTest()
+    {
+        // TA 9.12.: Straßenart je Punkt (COLOR.a) für Straßenvariation; Fahrbahnmitte trägt RoadClass+1, abseits 0, Gelände unverändert
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        int hit = 0, tot = 0, off = 0, offTot = 0; var per = new Dictionary<RoadClass, int>();
+        foreach (var r in w.Roads)
+            for (int q = 0; q + 1 < r.Points.Count; q += 3)
+            {
+                var p = r.Points[q];
+                int i = (int)MathF.Round((p.X + w.Half) / WorldGen.Cell), j = (int)MathF.Round((p.Y + w.Half) / WorldGen.Cell);
+                tot++; if (w.RoadKindAtIndex(i, j) >= (int)r.Class + 1) { hit++; per[r.Class] = per.GetValueOrDefault(r.Class) + 1; }
+            }
+        var rng = new Random(3);
+        for (int n = 0; n < 4000; n++)
+        {
+            int i = rng.Next(0, w.N), j = rng.Next(0, w.N);
+            if (w.RoadMaskAtIndex(i, j) > 0 || w.DirtMaskAtIndex(i, j) > 0) continue;
+            offTot++; if (w.RoadKindAtIndex(i, j) != 0) off++;
+        }
+        Check("Straßenart je Punkt (RoadKindAtIndex) für den Straßenshader", tot > 0 && hit >= tot * 0.97f && off == 0,
+            $"Fahrbahnmitte {hit}/{tot}, abseits ohne Straße {off}/{offTot} gesetzt; je Klasse {string.Join(", ", per.Select(kv => kv.Key + " " + kv.Value))}");
+    }
+
     private static void SkirtTest()
     {
         // Betatest P1 „Durchsicht durch den Berg“: Risse zwischen Detailstufe 0 (2 m) und 2 (16 m) an steilen Kanten
@@ -1550,6 +1575,33 @@ public static partial class TestRunner
         finally { GameRules.HungerRate = hr; GameRules.ThirstRate = tr; }
     }
 
+    private static void EdgeRadiationTest()
+    {
+        // Weltrand wie 7 Days (Lord 9.12. 10:15): Strahlung ab 128 m vor dem Rand, quadratisch, an der harten Grenze (40 m) voll
+        float half = 1536f;
+        float l200 = Player.RadLevel(200), l128 = Player.RadLevel(128), l100 = Player.RadLevel(100), l60 = Player.RadLevel(60), l40 = Player.RadLevel(40), l0 = Player.RadLevel(0);
+        bool shape = l200 == 0 && l128 == 0 && l100 > 0 && l100 < l60 && l60 < l40 && l40 == 1f && l0 == 1f;
+        bool dist = Player.RadDistance(new Godot.Vector3(1500, 0, 20), half) == 36f && Player.RadDistance(new Godot.Vector3(-10, 0, -1436), half) == 100f;
+        // Zeit bis zum Tod bei voller Gesundheit: an der Grenze ~5 s, bei 100 m deutlich länger, innen nie
+        float Death(float d) { var sv = new Survival(); float t = 0; while (!sv.Dead && t < 600) { sv.Damage(Player.RadDpsMax * Player.RadLevel(d) * 0.1f); t += 0.1f; } return t; }
+        float tHard = Death(40), t100 = Death(100), tIn = Death(300);
+        bool dmg = tHard is > 4.5f and < 5.5f && t100 > 30f && tIn >= 600f;
+        // Spielweg-Rechnung (Player.RadiationEffect): Schub zur Mitte, Tod ohne Schub, Schutzzeit ohne Schaden
+        var a = new Survival(); var pushE = Player.RadiationEffect(new Godot.Vector3(half - 40, 0, 10), half, 1f, a, out float lvE);
+        var b = new Survival(); var pushN = Player.RadiationEffect(new Godot.Vector3(5, 0, -(half - 60)), half, 0.5f, b, out _);
+        var dead = new Survival { Health = 0.1f }; var pushD = Player.RadiationEffect(new Godot.Vector3(half - 40, 0, 0), half, 1f, dead, out _);
+        var prot = new Survival { Protect = 5f }; var pushP = Player.RadiationEffect(new Godot.Vector3(half - 40, 0, 0), half, 1f, prot, out _);
+        var inner = new Survival(); var pushI = Player.RadiationEffect(new Godot.Vector3(100, 0, 100), half, 1f, inner, out _);
+        bool way = pushE.X < -2.9f && pushE.Z == 0 && a.Health == 80f && lvE == 1f
+            && pushN.Z > 0 && pushN.X == 0 && b.Health < 100f
+            && dead.Dead && pushD == Godot.Vector3.Zero
+            && prot.Health == 100f && pushP.X < 0
+            && pushI == Godot.Vector3.Zero && inner.Health == 100f;
+        if (!way) dmg = false;
+        Check("Weltrand: Strahlungszone 128 m, Schaden steigt zum Rand, harte Grenze voll", shape && dist && dmg,
+            string.Format(De, "Stufe 100 m {0:0.00}, 60 m {1:0.00}, 40 m {2:0.00}; Tod an der Grenze nach {3:0.0} s, bei 100 m nach {4:0} s, innen nie; Schub Ost {5:0.00} m/s, Nord +Z {6}, tot ohne Schub {7}, Schutzzeit ohne Schaden {8}", l100, l60, l40, tHard, t100, pushE.X, pushN.Z > 0, pushD == Godot.Vector3.Zero, prot.Health == 100f));
+    }
+
     private static void SurvivalSaveTest()
     {
         // Code-QS 8.12. P1-2 + P3: Versorgung und Zustände samt Infektionsstand überstehen Speichern; alte Stände ohne Stufe laden mit 0
@@ -1680,7 +1732,18 @@ public static partial class TestRunner
             int shape = sh;
             for (int r4 = 0; r4 < 64; r4 += 21) { int rr = r4; cases.Add(() => Fracture.ForShape(shape, new Vector3(5, 0, 5), rr)); }
         }
+        // Ober-QS 9.12. P1: alle Ruinenformen (ru_*) vollständig statt Stichprobe, je 4 Drehungen
+        int ruinShapes = 0; var ruinBad = new HashSet<string>(); var ruinKey = new List<string>();
+        for (int sh = 0; sh < Blocks.Count; sh++)
+        {
+            if (!Blocks.Keys[sh].StartsWith("ru_", StringComparison.Ordinal) || !Blocks.CraterOk(sh)) continue;
+            ruinShapes++;
+            int shape = sh;
+            for (int r4 = 0; r4 < 64; r4 += 21) { int rr = r4; cases.Add(() => Fracture.ForShape(shape, new Vector3(5, 0, 5), rr)); ruinKey.Add(Blocks.Keys[sh]); }
+        }
+        int ruinFrom = cases.Count - ruinShapes * 4, idx = 0;
         foreach (var mk in cases)
+        {
             for (int stage = 3; stage <= 4; stage++)
                 for (int seed = 1; seed <= 3; seed++)
                 {
@@ -1690,10 +1753,15 @@ public static partial class TestRunner
                     Fracture.DebugRebar = 0;
                     Fracture.Replace(b, 0, f, c, stage, seed * 31 + stage, Colors.White, Fracture.Break.Stahlbeton);
                     rotCases++; rotRods += Fracture.DebugRebar;
-                    for (int i = 0; i < b.V.Count; i++) if (b.U2[i].Y < -0.5f && f.ShapeSdf(b.V[i]) > 0.002f) rotOut++;
+                    int o = 0;
+                    for (int i = 0; i < b.V.Count; i++) if (b.U2[i].Y < -0.5f && f.ShapeSdf(b.V[i]) > 0.002f) o++;
+                    rotOut += o;
+                    if (o > 0 && idx >= ruinFrom) ruinBad.Add(ruinKey[idx - ruinFrom]);
                 }
-        Check("Stahlbeton: Stäbe in Teil-Lage, nicht außerhalb (gedreht, Wand, Formblöcke)", rotOut == 0 && rotRods > 0,
-            $"{rotCases} Netze, Stabstücke {rotRods}, Eckpunkte mehr als 2 mm außerhalb {rotOut}");
+            idx++;
+        }
+        Check("Stahlbeton: Stäbe in Teil-Lage, nicht außerhalb (gedreht, Wand, Formblöcke, alle Ruinenformen)", rotOut == 0 && rotRods > 0,
+            $"{rotCases} Netze, davon {ruinShapes} Ruinenformen × 4 Drehungen, Stabstücke {rotRods}, Eckpunkte mehr als 2 mm außerhalb {rotOut}" + (ruinBad.Count > 0 ? " · " + string.Join(", ", ruinBad.Take(8)) : ""));
         Check("Stahlbeton: Bewehrung im Ausbruch", withRebar * 2 >= fields && outside == 0 && notMarked == 0 && plain == 0 && loose == 0,
             $"{fields} Blöcke Stufe 3–4, mit Stäben {withRebar}, Stabstücke {segs}, außerhalb der Form {outside}, ohne Stahlmarke {notMarked}, Stäbe in reinem Beton {plain}, frei in der Luft {loose}");
     }

@@ -1124,6 +1124,7 @@ public sealed partial class WorldGen
             }
             else if (approachesOnly && _approachSet.Contains(k)) { }
             else _h[k] = _h[k] + (target - 0.05f - _h[k]) * w;
+            if (!approachesOnly && d < hw + (road.Class is RoadClass.Feldweg or RoadClass.Pfad ? 0f : 1f)) MarkRoadKind(k, (byte)((int)road.Class + 1));   // wie die Maske: Erdwege nur in der Spur
             if (!approachesOnly && d < hw + 1.5f) _roadSec[k] = (ushort)(road.SecBase + Math.Min((int)(sa / RoadSection.Length), road.SecCount - 1) + 1);
             if (road.Class == RoadClass.Pfad)
             {

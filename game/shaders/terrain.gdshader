@@ -6,6 +6,7 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_sc
 uniform sampler2D detail : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D detail_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
+uniform int weg_test = 0;   // nur Vorschau/QS: 1 Kies, 2 Laub, 3 einspurig, 4 zweispurig (erzwingt die Wegvariante)
 uniform float snow_line = 150.0;
 uniform float schnee_versatz_m = 0.0;   // > 0: Alpha der Biomkarte b = Versatz der Schneegrenze (0,5 = 0, 0/1 = −/+ diesen Wert), Welt-Designer
 // Biomkarten des Weltgenerators (WorldGen.BiomeMaps, Art.SetBiomes): a = Buchenwald, Aue/Moor, Bergwald, Brand;
@@ -166,15 +167,27 @@ void fragment() {
 	// Feld-/Waldwege (Ober-QS 9.12.): lesbar über ausgefransten Rand und zwei Fahrspuren, nicht über einen Farbbalken.
 	// COLOR.r fällt im 2-m-Raster von der Wegmitte zum Rand linear ab → dirt_road dient als Abstand zur Mitte.
 	// Verschleiß (COLOR.b) lässt Gras auf dem Mittelstreifen, in den Spuren fleckig und von den Rändern hereinwachsen.
-	float weg_e = dirt_road + (n_mid - 0.5) * 0.45 + (g_hi - 0.5) * 0.22;                  // ausgefranster Rand
+	// Variation je Wegabschnitt (Lord 9.12.: „mehr Variation“): langsames Rauschen (~35–60 m) wählt Breite, Zuwachs,
+	// ein-/zweispurig und Belag; Biom und Hang verschieben die Wahl
+	float wv1 = wr(wpos.xz * 0.021 + vec2(31.0, 7.0)), wv2 = wr(wpos.xz * 0.017 + vec2(3.0, 59.0)), wv3 = wr(wpos.xz * 0.028 + vec2(77.0, 21.0));
+	float weg_wear = clamp(wear + (wv2 - 0.5) * 0.7, 0.0, 1.0);                               // mal frisch befahren, mal stark zugewachsen
+	// Breite nur nach innen variieren: die Wegmaske endet nach einem Rasterfeld (2 m), breiter → gerade Kante am Rasterrand (Bild-QS #73)
+	float weg_breit = -wv1 * 0.16;                                                              // volle Zufahrt bis schmaler Pfad
+	float weg_e = dirt_road + weg_breit + (n_mid - 0.8) * 0.45 + (g_hi - 0.5) * 0.22;         // ausgefranster Rand (n_mid liegt bei 0,55–1,08: um 0,8 zentriert, sonst drückt es den Rand bis an die Maskengrenze)
 	// Übergangszone ~30 cm (Bild-QS R2): Erdflecken im Gras statt messerscharfer Kante, feines Rauschen (~12 cm) zersetzt den Rand
 	float weg_fein = wr(wpos.xz * 8.0 + vec2(7.0, 13.0)) * 0.6 + wr(wpos.xz * 3.1 + vec2(2.0, 5.0)) * 0.4;
-	float weg_rand = smoothstep(0.18, 0.56, weg_e + (weg_fein - 0.5) * 0.32);
-	// Mittelstreifen aus der unverrauschten Maske: Spuren laufen parallel, Abstand ~1,5–1,6 m (Ober-QS R2); nur der Außenrand franst
-	float weg_mitte = smoothstep(0.66, 0.74, dirt_road + (weg_fein - 0.5) * 0.06) * smoothstep(0.15, 0.55, wear);
-	float weg_wuchs = smoothstep(0.35, 1.0, wear + (n_mid - 0.5) * 0.5) * smoothstep(0.45, 0.75, g_hi) * 0.8;   // Grasflecken in den Spuren
+	float weg_rand = smoothstep(0.10, 0.45, weg_e + (weg_fein - 0.5) * 0.32);
+	// Mittelstreifen aus der unverrauschten Maske: Spuren laufen parallel, Abstand ~1,5–1,6 m (Ober-QS R2); nur der Außenrand franst.
+	// Einspurige Abschnitte (Fußpfad, Viehtrieb) ohne Mittelstreifen
+	float weg_zwei = weg_test == 3 ? 0.0 : (weg_test == 4 ? 1.0 : smoothstep(0.35, 0.5, wv3));
+	float weg_mitte = smoothstep(0.66, 0.74, dirt_road + (weg_fein - 0.5) * 0.06) * smoothstep(0.15, 0.55, weg_wear) * weg_zwei;
+	float weg_wuchs = smoothstep(0.35, 1.0, weg_wear + (n_mid - 0.5) * 0.5) * smoothstep(0.45, 0.75, g_hi) * 0.8;   // Grasflecken in den Spuren
 	float weg = weg_rand * (1.0 - weg_mitte * 0.85) * (1.0 - weg_wuchs);
-	float weg_maske = smoothstep(0.08, 0.3, dirt_road);
+	// Belag: Kies/Schotter (aufgeschüttete Zufahrten, am Hang ausgewaschen) und Laub im Wald, sonst Erde
+	float weg_kies = 0.6 * smoothstep(0.62, 0.75, wv1 + 0.25 * bb.g + 0.6 * smoothstep(0.12, 0.3, slope));   // Kies mit Erde gemischt
+	float weg_laub = (ba.r + ba.b) * smoothstep(0.4, 0.6, wv2) * 0.3;   // nur Laubflecken: Waldwege müssen lesbar bleiben
+	if (weg_test == 1) { weg_kies = 0.6; weg_laub = 0.0; } else if (weg_test == 2) { weg_kies = 0.0; weg_laub = 0.3; } else if (weg_test >= 3) { weg_kies = 0.0; }
+	float weg_maske = smoothstep(0.02, 0.14, dirt_road);   // Maske weit außen: ihre unverrauschte Grenze war die gerade Linie (Bild-QS #73 R2)
 	dirt_m = mix(dirt_m, max(weg, dirt_m * (1.0 - weg_maske)), weg_maske);
 	vec3 c = mix(grass, dirt, dirt_m);
 	float s_rough = 0.93;
@@ -204,8 +217,13 @@ void fragment() {
 		w[7] = ba.a + bb.g * 0.6;
 		// Feldwege und offene Erde: Erde
 		for (int i = 0; i < 8; i++) w[i] *= 1.0 - dirt_m;
-		w[6] += dirt_m * (1.0 - 0.5 * weg_maske);
-		w[4] += dirt_m * 0.5 * weg_maske;   // Wege trockener und heller als Schlammflecken (näher am Umgebungsboden)
+		// Wegbelag: Erde (halb trockene Lage, heller), Kies/Schotter oder Laub je Abschnitt
+		float wb = dirt_m * weg_maske;
+		w[6] += dirt_m * (1.0 - weg_maske) + wb * 0.5 * (1.0 - weg_kies) * (1.0 - weg_laub);
+		w[4] += wb * 0.5 * (1.0 - weg_kies) * (1.0 - weg_laub);
+		w[5] += wb * weg_kies * 0.8;
+		w[0] += wb * weg_kies * 0.2;   // Kieswege bewachsen: Grasreste zwischen den Steinen
+		w[1] += wb * weg_laub * (1.0 - weg_kies);
 		// zwei stärkste Lagen
 		int i1 = 0, i2 = 1;
 		if (w[1] > w[0]) { i1 = 1; i2 = 0; }
@@ -227,6 +245,11 @@ void fragment() {
 			hb = mix(hb, smoothstep(0.05, 0.95, f + 0.35 * (n2.b - n1.b)), weg_maske * (1.0 - bb.g));
 			a = mix(a1, a2, hb); n = mix(n1, n2, hb);
 		}
+		// Kies auf Wegen grau-braun und dunkler als die Wiese (Bild-QS #73 R2: Median 171/151/101 = Sandweg)
+		float kies_k = weg_kies / 0.6 * weg_maske * dirt_m * (1.0 - bb.g);
+		a.rgb = mix(a.rgb, vec3(dot(a.rgb, vec3(0.3, 0.5, 0.2))) * vec3(1.06, 1.0, 0.90), 0.75 * kies_k) * (1.0 - 0.6 * kies_k);
+		// Waldweg festgetreten: dunkler als das Laub daneben, damit er lesbar bleibt (Bild-QS #73 R2 P2)
+		a.rgb *= 1.0 - 0.3 * weg_maske * dirt_m * (ba.r + ba.b) * (1.0 - weg_kies);
 		// großflächige Helligkeitswolken gegen Gleichförmigkeit
 		a.rgb *= 0.82 + 0.36 * g_lo;
 		// Ödland trocken und ausgeblichen, Hochgebirge grau-kühl (Biome unterscheidbar, QS Bau/Welt)
@@ -297,20 +320,27 @@ void fragment() {
 	float wet = wetness * (1.0 - smoothstep(0.2, 0.5, slope)) * (1.0 - snow_m);
 	// Rauschtextur liegt bei 0,55–1,08: Pfützen nur in den obersten Werten (Senken), nicht flächig
 	float puddle = wet * max(smoothstep(1.0, 1.05, n_lo) * (COLOR.g * 0.6 + dirt_m * 0.5), pothole * COLOR.g);
+	// Pfützen in den Fahrspuren von Erdwegen (Senken ~1–3 m), nicht auf Kies
+	float pf_n = wr(wpos.xz * 0.38 + vec2(9.0, 4.0)) + (wr(wpos.xz * 2.9 + vec2(3.0, 7.0)) - 0.5) * 0.05;
+	float pf_weg = wet * weg * weg_maske * (1.0 - weg_kies);
+	puddle = max(puddle, pf_weg * smoothstep(0.69, 0.72, pf_n));
+	float pf_rand = pf_weg * smoothstep(0.60, 0.70, pf_n);   // nasser, dunkler Rand um die Pfütze
 	// Aue: stehende Pfützen in den Kernen der Schlammsenken, auch bei trockenem Wetter (Ober-QS R40: Aue nicht feucht)
 	float aue_pf = ba.g * smoothstep(0.76, 0.82, g_fl) * buendel * (1.0 - smoothstep(0.08, 0.2, slope));
 	puddle = max(puddle, aue_pf);
 	c = mix(c, c * vec3(0.55, 0.52, 0.45) + vec3(0.004, 0.005, 0.005), aue_pf);   // Wasser über Schlamm: dunkel, leicht trüb
 	wet = max(wet, ba.g * 0.35);                                                // feuchter Auenboden
-	ALBEDO = c * (1.0 - 0.38 * wet);
+	// Pfütze (Bild-/Ober-QS #73 R2: waren hellgraue matte Platten): Wasser über Schlamm fast schwarz, das Bild macht die Spiegelung
+	ALBEDO = c * (1.0 - 0.38 * wet) * (1.0 - 0.35 * pf_rand) * mix(1.0, 0.18, puddle);
 	// nasses Gras bleibt matt (Halme streuen), nasser Asphalt glänzt
 	ROUGHNESS = mix(mix(s_rough, 0.82 + 0.08 * wear, road_m), mix(0.78, 0.42, road_m), wet);
-	ROUGHNESS = mix(ROUGHNESS, 0.12, puddle);
+	ROUGHNESS = mix(mix(ROUGHNESS, 0.3, pf_rand), 0.02, puddle);
 	// Pflanzendecke glänzt kaum (sonst weißer Schleier im Streiflicht), Asphalt/Fels/Nässe wie bisher
 	SPECULAR = mix(0.2, 0.35, max(road_m, max(rock_m, snow_m))) + 0.15 * wet * (0.3 + 0.7 * max(road_m, puddle));
+	SPECULAR = mix(SPECULAR, 0.25, puddle);   // Wasser F0 = 0,02
 	if (scans_aktiv) {
 		// Gelände hat keine Tangenten: Scan-Normal in Weltkoordinaten aufsetzen (u = +x, v = +z)
-		float nd = (1.0 - krone) * mix(1.0, 0.2, puddle) * (1.0 - snow_m * 0.8) * (1.0 - road_m) * (1.0 - rock_m * (1.0 - 0.7 * bb.g));
+		float nd = (1.0 - krone) * mix(1.0, 0.0, puddle) * (1.0 - snow_m * 0.8) * (1.0 - road_m) * (1.0 - rock_m * (1.0 - 0.7 * bb.g));
 		vec3 wn = normalize(wnrm + vec3(s_n.x, 0.0, s_n.y) * nd);
 		NORMAL = normalize((VIEW_MATRIX * vec4(wn, 0.0)).xyz);
 		// Scan-AO steht für Hohlräume unter Blattgröße: dunkelt Sonne und Himmelslicht gleich ab. Mit 0,3 nur im Schatten

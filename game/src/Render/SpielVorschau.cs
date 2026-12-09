@@ -247,8 +247,13 @@ public partial class SpielVorschau : Node3D
         var wg = A("weg", "").Split(',');
         float wegB = wg.Length >= 1 && wg[0] != "" ? float.Parse(wg[0], CultureInfo.InvariantCulture) : 0f;
         float wegV = wg.Length >= 2 ? float.Parse(wg[1], CultureInfo.InvariantCulture) : 0f;
-        int N = wegB > 0 ? 128 : 64; float S = wegB > 0 ? 2f : 4f, H = N * S / 2f;
-        Color Farbe(Vector3 p) => wegB > 0 && MathF.Abs(p.X) <= wegB / 2f + 0.01f ? new Color(0.84f, 0, wegV, 1) : new Color(0, 0, 0, 1);
+        // --strasse breite,verschleiss: Asphalt längs z bei x = 0 (COLOR.g 1, COLOR.b Zustand), 2-m-Raster wie TerrainManager
+        var sg = A("strasse", "").Split(',');
+        float strB = sg.Length >= 1 && sg[0] != "" ? float.Parse(sg[0], CultureInfo.InvariantCulture) : 0f;
+        float strV = sg.Length >= 2 ? float.Parse(sg[1], CultureInfo.InvariantCulture) : 0f;
+        int N = wegB > 0 || strB > 0 ? 128 : 64; float S = wegB > 0 || strB > 0 ? 2f : 4f, H = N * S / 2f;
+        Color Farbe(Vector3 p) => strB > 0 && MathF.Abs(p.X) <= strB / 2f + 0.01f ? new Color(0, 1, strV, 1)
+            : wegB > 0 && MathF.Abs(p.X) <= wegB / 2f + 0.01f ? new Color(0.84f, 0, wegV, 1) : new Color(0, 0, 0, 1);
         for (int z = 0; z < N; z++)
             for (int x = 0; x < N; x++)
             {
@@ -258,6 +263,7 @@ public partial class SpielVorschau : Node3D
             }
         st.Index();
         AddChild(new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = Art.Terrain });
+        if (_a.ContainsKey("weg_test")) Art.Terrain.SetShaderParameter("weg_test", (int)F("weg_test", 0f));   // QS: Wegvariante erzwingen
     }
 
     /// <summary>Biomgewichte wie WorldGen.BiomeMaps: a = Buchenwald/Aue/Bergwald/Brand, b = Tagebau/Hochgebirge/Ödland; Wiese = 0.</summary>
@@ -294,6 +300,7 @@ public partial class SpielVorschau : Node3D
             {
                 float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;   // wie GrassField: kein Raster
                 if (px * px + pz * pz < r * r) continue;
+                if (_a.ContainsKey("strasse") && MathF.Abs(px) < F("strasse", 0f) / 2f + 1f) continue;   // kein Gras auf der Fahrbahn
                 if (_a.ContainsKey("weg"))
                 {
                     // wie GrassField.Density: Erdmaske fällt im 2-m-Raster zur Seite linear ab; auf dem Weg dünn, am Rand abnehmend
