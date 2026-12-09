@@ -158,6 +158,7 @@ Lord: Straßen „keine extra 3D-Version, sondern aus dem Gelände mit Textur ge
 - [ ] M3 erst nach PC-Abnahme. PC-Läufe nur mit Lords Freigabe.
 
 ## P. Leistung (Lord 7.12. 05:54) – Pflicht für jede Abgabe
+- [ ] **PC-Läufe (Lord 9.12. 13:41 „Warum laufen immer noch so viele Leistungstests?“):** PC-Leistungsläufe nur noch 1× täglich gebündelt + 3-Uhr-Nachtlauf; Einzelmessung nur bei echtem P1-Notfall. Fach-QS/Ober-QS fordern keine Einzelläufe an. Abgaben mit PC-Pflicht (z. B. Shader auf allen Straßen) warten auf den Tageslauf; reicht eine Cloud-Schätzung in R1-Größenordnung, Endfreigabe mit Auflage „Tageslauf, über Grenze → Revert/Nachbesserung“.
 Lord: „weiterhin alles möglichst gut optimieren was nur geht, solange es keine Qualität kostet“ – „Immer mit maximaler Performance im Hinterkopf“. Gilt für alle Rollen und jede Arbeit (Code, Modelle, Texturen, Shader, Licht, VFX, Animation, Audio, Welt, POI, UI).
 - [ ] QS_CHECK hat einen Abschnitt „Leistung“: Was ist optimiert (LOD, Culling, Instancing/MultiMesh, Draw Calls, Atlas/Texturgröße, Shader-Varianten, Speicher, Zuweisungen pro Bild, Streaming/Laden), mit Zahlen vorher/nachher oder Begründung, warum nichts nötig ist.
 - [ ] Kosten im Budget nach docs/LEISTUNG.md bzw. OPTIK_BUDGET.md (143 echte FPS, ≈6,99 ms); Anteil des eigenen Systems genannt.
