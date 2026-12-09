@@ -35,3 +35,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 14:51 Berlin: ENDFREIGABE LP-17 Startruckler 2bb30422 (Code-QS FREI, Liste P vorläufig FREI Cloud, merge-tree gg. 1e912568 sauber). Auflage PC-Endbeleg Tageslauf 10.12. (≤13,99 ms Start, keine Physik-Zeitlupe), sonst Revert; Ladezeit 24,8 s angenommen, nicht steigern. P2 Physiktakt-Wiederherstellung robust.
 - 9.12. 14:53 Berlin: main 81d607c3 = 1e912568 + LP-17 2bb30422 geprüft (s. merge-tree). P2-Stand lp17-physik-p2 b653cf35 wartet Code-QS.
 - 9.12. 14:53 Berlin: ENDFREIGABE LP-17 P2 b653cf35 (Code-QS FREI, Basis 81d607c3, 3 Dateien). LP-17-PC-Auflage bleibt.
+- 9.12. 14:54 Berlin: main c23f129a = 81d607c3 + LP-17 P2 b653cf35 geprüft.
