@@ -44,3 +44,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 13:00 Berlin: #77 R2 0572c403 Bild-QS FREI (Schlaglöcher). Endfreigabe braucht: PC-Messwert, Fernbild/Flimmer-Clip, 7D-Land-/Ortsstraßen-Vergleich.
 - 9.12. 13:01 Berlin: main d52138d0 = merge-tree(0a296260, #78 911344a7) TREE_OK.
 - 9.12. 13:02 Berlin: ENDFREIGABE PR #70 Nahkampf 04edb35b (Bild-QS R2h FREI, Maßstab FREI, Code-QS 551d7602 + Delta nur Clip-glb, konfliktfrei auf d52138d0, LIZENZEN ROT ok, D-Zielbild/D-Ausholen erfüllt). Discord 400–403 (ROT) – Korrektur zu 388–390. Nächste Nummer 404.
+- 9.12. 13:03 Berlin: main 2830fad7 = merge-tree(d52138d0, #70 04edb35b) TREE_OK.
