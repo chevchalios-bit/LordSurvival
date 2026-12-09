@@ -663,10 +663,16 @@ internal static class Musterhaus
         const float F0 = 0.625f, T = 0.008f;
         float fx1 = W + 0.375f, fz1 = D + 0.375f;   // Innenflächen 0,625 / 8,375 / 10,375
         string Stoff(float x, float z) => z < 5.5f ? "Tapete" : (og ? (x < 4.5f && z > 7.5f ? "PutzBad" : "Tapete") : (x < 4.5f ? "PutzKueche" : "Tapete"));
-        // Wände: (entlang x?, feste Koordinate der Fläche, Wandzelle fest, Richtung nach innen)
-        foreach (var (alongX, fest, zelle, innen) in new[] { (true, F0, 0, 1f), (true, fz1, D, -1f), (false, F0, 0, 1f), (false, fx1, W, -1f) })
+        // Flächen: (entlang x?, feste Koordinate, Wandzelle fest (−1 = Innenwand), Richtung nach innen, von, bis, Türzellen der Innenwand).
+        // Außenwände ganz; dazu die Küchen- und Badseite der Innenwände (Bild-QS: ein Raum, ein Wandbelag – Wandblock ist beidseitig Tapete)
+        var flaechen = new List<(bool alongX, float fest, int zelle, float innen, float u0, float u1, int[] tueren)>
         {
-            float u0 = F0, u1 = alongX ? fx1 : fz1;
+            (true, F0, 0, 1f, F0, fx1, null), (true, fz1, D, -1f, F0, fx1, null), (false, F0, 0, 1f, F0, fz1, null), (false, fx1, W, -1f, F0, fz1, null),
+        };
+        if (og) { flaechen.Add((true, 7.625f, -1, 1f, F0, 4.375f, new[] { 3 })); flaechen.Add((false, 4.375f, -1, -1f, 7.625f, fz1, Array.Empty<int>())); }
+        else { flaechen.Add((true, 5.625f, -1, 1f, F0, 4.375f, new[] { 2 })); flaechen.Add((false, 4.375f, -1, -1f, 5.625f, fz1, new[] { 6 })); }
+        foreach (var (alongX, fest, zelle, innen, u0, u1, tueren) in flaechen)
+        {
             for (int dy = 0; dy < 3; dy++)
             {
                 string cur = null; float start = 0;
@@ -686,7 +692,8 @@ internal static class Musterhaus
                     float b = MathF.Min(MathF.Floor(a * 2 + 0.001f) / 2 + 0.5f, u1);
                     int cell = (int)MathF.Floor(a + 0.001f);
                     var key = alongX ? (cell, zelle) : (zelle, cell);
-                    bool zu = (doors.Contains(key) && dy < 2) || (wins.Contains(key) && dy == 1) || (!og && alongX && zelle == 0 && cell == 4 && dy == 0);   // Kaminöffnung
+                    bool zu = tueren != null ? tueren.Contains(cell) && dy < 2
+                        : (doors.Contains(key) && dy < 2) || (wins.Contains(key) && dy == 1) || (!og && alongX && zelle == 0 && cell == 4 && dy == 0);   // Kaminöffnung
                     float m = (a + b) / 2;
                     string st = zu ? null : (alongX ? Stoff(m, fest + innen * 0.5f) : Stoff(fest + innen * 0.5f, m));
                     if (st != cur) { Emit(a); cur = st; start = a; }
