@@ -73,3 +73,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:07 Berlin: PR #75 Straßenart-Karte 42662124 Code-QS FREI; Ober-QS P1 Beifang 17 .uid, Liste P Speicher nachtragen. Merge-Reihenfolge #75 vor #74.
 - 9.12. 12:11 Berlin: Strahlung ec7e5fdb: Schub MoveAndCollide, kein Schub im Tod, Spielweg-Test + Rauchtestschritt (Wand hält 0,47 m). Warte Code-QS-Delta.
 - 9.12. 12:12 Berlin: PR #73 R3 e0e3d387 (Pfützen, Kantenbeleg, Kies/Laub, NEU Asphaltstruktur alle Straßen) → Bild-QS, Code-QS Delta.
+- 9.12. 12:12 Berlin: Code-QS Fassade 532e49ff FREI; Ober-QS P1 Außendeko Quader-Kollision (Lord-Regel Formkollision) → Zylinder/Teile.
