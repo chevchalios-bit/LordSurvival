@@ -671,33 +671,52 @@ public sealed partial class WorldGen
             {
                 var fp = b.Plot;
                 Vector2 SideMid(int sd) => sd switch { 0 => new Vector2(fp.GetCenter().X, fp.Position.Y), 1 => new Vector2(fp.End.X, fp.GetCenter().Y), 2 => new Vector2(fp.GetCenter().X, fp.End.Y), _ => new Vector2(fp.Position.X, fp.GetCenter().Y) };
-                if (RayToRoad(SideMid(b.DoorSide), SideOut(b.DoorSide), 50f) < float.MaxValue) continue;
+                // Straße muss von der ganzen Wand aus zu sehen sein (die Tür sitzt irgendwo auf der Wand)
+                bool Sees(int sd)
+                {
+                    var along = new Vector2(MathF.Abs(SideOut(sd).Y), MathF.Abs(SideOut(sd).X));
+                    float half = MathF.Max(0, (sd is 0 or 2 ? fp.Size.X : fp.Size.Y) / 2 - 1.5f);
+                    foreach (float o in new[] { 0f, -half, half }) if (RayToRoad(SideMid(sd) + along * o, SideOut(sd), 50f) == float.MaxValue) return false;
+                    return true;
+                }
+                if (Sees(b.DoorSide)) continue;
                 int best = -1; float bd = float.MaxValue;
-                for (int sd = 0; sd < 4; sd++) { float d = RayToRoad(SideMid(sd), SideOut(sd), 50f); if (d < bd) { bd = d; best = sd; } }
+                for (int sd = 0; sd < 4; sd++) { if (!Sees(sd)) continue; float d = RayToRoad(SideMid(sd), SideOut(sd), 50f); if (d < bd) { bd = d; best = sd; } }
                 if (best < 0)
                 {
-                    // keine Straße in Sicht (Weiler, Einzellage): Tür zur nächsten Straße drehen und eine Hofzufahrt (Feldweg) anlegen
+                    // keine Straße in Sicht (Weiler, Einzellage): Tür zur nächsten Straße drehen und eine Zufahrt anlegen;
+                    // Welt 9.12.: über 150 m (Hütte, Waldhaus) schmaler Waldweg statt Feldweg
                     RayToRoad(fp.GetCenter(), Vector2.Right, 0f); var segs = _faceSegs; var c = fp.GetCenter(); Vector2 np = c; float nd = float.MaxValue;
                     foreach (var (a, e, _) in segs) { var ab = e - a; float u = Math.Clamp((c - a).Dot(ab) / MathF.Max(ab.LengthSquared(), 1e-4f), 0, 1); var q = a + ab * u; float d = q.DistanceTo(c); if (d < nd) { nd = d; np = q; } }
-                    if (nd > 150f) continue;
-                    var to = (np - c).Normalized(); float bdot = -2f;
-                    for (int sd = 0; sd < 4; sd++) { float dv = SideOut(sd).Dot(to); if (dv > bdot) { bdot = dv; best = sd; } }
-                    var start = SideMid(best) + SideOut(best) * 1.5f; var bend = start + SideOut(best) * 6f;
-                    var pts = new List<Vector2> { start, bend, np };
-                    bool blocked = false;
-                    for (int k = 0; k + 1 < pts.Count && !blocked; k++)
-                        for (float u = 0; u <= 1f; u += 0.05f) { var q = pts[k].Lerp(pts[k + 1], u); if (Settlements.Any(t => t.Buildings.Any(o => o != b && o.Plot.Grow(1.5f).HasPoint(q))) || Wet(q)) { blocked = true; break; } }
-                    if (blocked) continue;
-                    var drive = new Road { Class = RoadClass.Feldweg, Width = 3.4f, Name = "Hofzufahrt " + s.Name };
-                    // alle 2 m ein Punkt, Steigung vom Straßenanschluss aus auf das Feldweg-Maß begrenzt
-                    for (int k = 0; k + 1 < pts.Count; k++)
+                    if (nd > 800f) continue;
+                    var to = (np - c).Normalized();
+                    bool Blocked(List<Vector2> pts)
                     {
-                        int n = Math.Max(1, (int)(pts[k].DistanceTo(pts[k + 1]) / 2f));
-                        for (int u = 0; u < n; u++) drive.Points.Add(pts[k].Lerp(pts[k + 1], u / (float)n));
+                        for (int k = 0; k + 1 < pts.Count; k++)
+                            for (float u = 0; u <= 1f; u += 0.02f) { var q = pts[k].Lerp(pts[k + 1], u); if (Settlements.Any(t => t.Buildings.Any(o => o != b && o.Plot.Grow(1.0f).HasPoint(q))) || Wet(q)) return true; }
+                        return false;
                     }
-                    drive.Points.Add(pts[^1]);
+                    List<Vector2> route = null;
+                    foreach (int sd in Enumerable.Range(0, 4).OrderByDescending(sd => SideOut(sd).Dot(to)))
+                    {
+                        var start = SideMid(sd) + SideOut(sd) * 1.5f; var bend = start + SideOut(sd) * 6f;
+                        foreach (var cand in new[] { new List<Vector2> { start, bend, np }, new List<Vector2> { start, np },
+                                                     new List<Vector2> { start, bend, bend + (np - bend).Rotated(0.5f) * 0.5f, np }, new List<Vector2> { start, bend, bend + (np - bend).Rotated(-0.5f) * 0.5f, np } })
+                            if (!Blocked(cand)) { route = cand; best = sd; break; }
+                        if (route != null) break;
+                    }
+                    if (route == null) continue;
+                    bool wood = nd > 150f;
+                    var drive = new Road { Class = wood ? RoadClass.Pfad : RoadClass.Feldweg, Width = wood ? 2.2f : 3.4f, Name = (wood ? "Waldweg " : "Hofzufahrt ") + s.Name };
+                    // alle 2 m ein Punkt, Steigung vom Straßenanschluss aus auf das Maß der Wegklasse begrenzt
+                    for (int k = 0; k + 1 < route.Count; k++)
+                    {
+                        int n = Math.Max(1, (int)(route[k].DistanceTo(route[k + 1]) / 2f));
+                        for (int u = 0; u < n; u++) drive.Points.Add(route[k].Lerp(route[k + 1], u / (float)n));
+                    }
+                    drive.Points.Add(route[^1]);
                     foreach (var v in drive.Points) drive.Heights.Add(Height(v.X, v.Y));
-                    float gmax = MaxGrade(RoadClass.Feldweg) * 0.9f;
+                    float gmax = MaxGrade(drive.Class) * 0.9f;
                     for (int k = drive.Points.Count - 2; k >= 0; k--) { float l = drive.Points[k].DistanceTo(drive.Points[k + 1]) * gmax; drive.Heights[k] = Math.Clamp(drive.Heights[k], drive.Heights[k + 1] - l, drive.Heights[k + 1] + l); }
                     Roads.Add(drive);
                     StampRoad(drive, false);

@@ -212,8 +212,8 @@ public static partial class TestRunner
         if (ringCvM < 0.06f) problems.Add($"Waldrand um Dörfer fast kreisrund (Streuung {ringCvM:P0}, Soll ≥ 6 %)");
         if (treeInHouse > 0) problems.Add($"{treeInHouse} Gebäude ohne Baumrodung");
         if (wireLow > 0) problems.Add($"{wireLow} Leitungen zu tief (M-44: Fahrbahn ≥ 5,0 m, Gelände ≥ 3,5 m)");
-        // Lord 9.12. S-Straße (P1): höchstens 1 % Einzellagen am Feldweg ohne Straße in Sicht
-        if (sDoorBad > sDoors / 100) problems.Add($"{sDoorBad} von {sDoors} Haustüren ohne Straße davor ({sEx})");
+        // Lord 9.12. S-Straße (P1, Ober-QS): jede Haustür hat einen Weg davor
+        if (sDoorBad > 0) problems.Add($"{sDoorBad} von {sDoors} Haustüren ohne Weg davor ({sEx})");
         if (sGarBad > 0) problems.Add($"{sGarBad} von {sGar} Garagentoren ohne Straße davor");
         if (sParkBad > 0) problems.Add($"{sParkBad} von {sPark} Parkplätzen ohne Straßenanschluss");
         if (poleBad > 0) problems.Add($"{poleBad} Strommasten in Gebäuden oder auf der Fahrbahn");
@@ -371,6 +371,9 @@ public static partial class TestRunner
             }
             return false;
         }
+        // „Weg vor der Tür“: Zufahrt beginnt vor der Wandmitte, die Tür kann bis 3 m daneben liegen
+        bool NearRoad(Vector2 p, float extra) => segs.Any(x => { var ab = x.e - x.a; float u = Math.Clamp((p - x.a).Dot(ab) / MathF.Max(ab.LengthSquared(), 1e-4f), 0, 1); return (x.a + ab * u).DistanceTo(p) < x.hw + extra; });
+        bool NearRect(Rect2 r, float tol) => segs.Any(x => { if (MathF.Min(x.a.DistanceTo(r.GetCenter()), x.e.DistanceTo(r.GetCenter())) > 80f + x.a.DistanceTo(x.e)) return false; int n = Math.Max(1, (int)(x.a.DistanceTo(x.e) / 0.5f)); for (int k = 0; k <= n; k++) { var p = x.a.Lerp(x.e, k / (float)n); float dx = MathF.Max(0, MathF.Max(r.Position.X - p.X, p.X - r.End.X)), dz = MathF.Max(0, MathF.Max(r.Position.Y - p.Y, p.Y - r.End.Y)); if (MathF.Sqrt(dx * dx + dz * dz) - (x.hw - 0.5f) <= tol) return true; } return false; });
         int doors = 0, doorBad = 0, gar = 0, garBad = 0, park = 0, parkBad = 0; string ex = ""; var parkGaps = new List<float>();
         foreach (var s in w.Settlements)
             foreach (var b in s.Buildings.Where(x => x.Kind is not (BuildingKind.Barn or BuildingKind.Shed or BuildingKind.GasStation or BuildingKind.RestStop or BuildingKind.CityBlock)))
@@ -378,7 +381,8 @@ public static partial class TestRunner
                 var dr = b.Openings.FirstOrDefault(o => o.Door);
                 if (!dr.Door) continue;
                 doors++;
-                if (!Ray(dr.Pos, dr.Out, 50f)) { doorBad++; int bs = -1; for (int sd = 0; sd < 4 && bs < 0; sd++) { var oo = sd switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) }; if (Ray(b.Center, oo, 60f)) bs = sd; } if (ex.Length < 600) ex += $"{s.Type}/{b.Kind} Tür{b.DoorSide} frei{bs}; "; }
+                bool viaYard = w.Squares.Any(q => q.Kind is not (SquareKind.Wendehammer) && q.Rect.Grow(0.6f).HasPoint(dr.Pos + dr.Out * 1f) && NearRect(q.Rect, 1.5f));   // befestigter Hof/Parkplatz vor der Tür, an die Straße angeschlossen
+                if (!viaYard && !Ray(dr.Pos, dr.Out, 50f) && !NearRoad(dr.Pos + dr.Out * 1.5f, 3f)) { doorBad++; int bs = -1; for (int sd = 0; sd < 4 && bs < 0; sd++) { var oo = sd switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) }; if (Ray(b.Center, oo, 60f)) bs = sd; } if (ex.Length < 600) ex += $"{s.Type}/{b.Kind} Tür{b.DoorSide} frei{bs} pos{dr.Pos} plot{b.Plot} lot{b.Lot} sq{string.Join(",", w.Squares.Where(q => q.Rect.Grow(3f).HasPoint(dr.Pos)).Select(q => q.Kind + "" + q.Rect))}; "; }
                 if (b.GarageSide >= 0)
                 {
                     gar++;

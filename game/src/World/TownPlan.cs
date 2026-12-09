@@ -352,8 +352,8 @@ public sealed partial class WorldGen
             p.Building.Lot = p.Rect;
             foreach (var o in p.Extra) o.Lot = p.Rect;
         }
-        // Lord 9.12. S-Straße: Parkplätze schließen direkt an die Fahrbahn an (Grünstreifen davor wird mit befestigt)
-        foreach (var q in Squares.Where(x => x.Kind == SquareKind.Parkplatz))
+        // Lord 9.12. S-Straße: Parkplätze und Werkhöfe schließen direkt an die Fahrbahn an (Grünstreifen davor wird mit befestigt)
+        foreach (var q in Squares.Where(x => x.Kind is SquareKind.Parkplatz or SquareKind.Werkhof))
         {
             Rect2 best = q.Rect; float bestExt = float.MaxValue;
             for (int sd = 0; sd < 4; sd++)
@@ -373,7 +373,7 @@ public sealed partial class WorldGen
             var r = q.Rect;
             float x0 = MathF.Round(r.Position.X), z0 = MathF.Round(r.Position.Y);
             q.Rect = new Rect2(x0, z0, MathF.Round(r.Size.X), MathF.Round(r.Size.Y));
-            if (q.Kind == SquareKind.Parkplatz)   // Parkplatz nach außen runden, damit der Anschluss an die Fahrbahn bleibt
+            if (q.Kind is SquareKind.Parkplatz or SquareKind.Werkhof)   // Parkplatz/Hof nach außen runden, damit der Anschluss an die Fahrbahn bleibt
             {
                 float px0 = MathF.Floor(r.Position.X), pz0 = MathF.Floor(r.Position.Y);
                 q.Rect = new Rect2(px0, pz0, MathF.Ceiling(r.End.X) - px0, MathF.Ceiling(r.End.Y) - pz0);
