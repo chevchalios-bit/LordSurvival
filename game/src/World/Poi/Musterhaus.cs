@@ -43,7 +43,7 @@ internal static class Musterhaus
     /// <summary>Platte ¼ m (q_r8_r8_r2 gekippt wie der Deckenstreifen, Lage StripRot): Oberkante bündig mit den Deckenstreifen.</summary>
     static BShape UpperFloor => (BShape)Blocks.Find("q_r8_r8_r2");
     const int StairMirror = 32;   // gespiegelt: Geländer zur offenen Flurseite (x 6), Vorschau geprüft
-    static BShape StairRail => (BShape)Blocks.Find("tgl_3_1");   // Treppe 3 Stufen mit Geländer einseitig
+    static BShape StairRail => (BShape)Blocks.Find("trh_3_2");   // Lauf ohne eigenes Geländer; durchgehender Handlauf als Schrägteil (Deko "handlauf")
 
     static readonly (int x, int z, Vector2 o)[] GroundWindows =
     {
@@ -122,10 +122,16 @@ internal static class Musterhaus
             int lz = 9 - k;
             // Ober-QS R1b P1: Lauf mit Geländer zur offenen Flurseite, darunter geschlossen (vertäfelter Treppenverschlag bis zum Boden)
             Set(7, Y + k, lz, StairRail, BMat.Holz, RiseRot(0, -1) | StairMirror, Part.Stuetze);
-            for (int y = Y; y < Y + k; y++) Set(7, y, lz, BShape.Block, BMat.Vertaefelung, 0, Part.Wand);
+            for (int y = Y; y < Y + k; y++) Set(7, y, lz, BShape.Block, BMat.Holz, 0, Part.Wand);   // Verschlag im Material des Laufs (Bild-QS R1c: keine Materialgrenze)
         }
         // Geländer oben am Treppenloch (Flurseite x 6)
-        foreach (int lz in new[] { 8, 9 }) Set(6, Up, lz, Railing, BMat.Holz, 1, Part.Gelaender);
+        // Brüstung am Treppenloch: ganze offene Seite (Flur, x 6) über z 7–9; Austritt ist die Seite z 6
+        foreach (int lz in new[] { 7, 8, 9 }) Set(6, Up, lz, Railing, BMat.Holz, 1, Part.Gelaender);
+        // Durchgehender Handlauf über dem Lauf (Ober-QS R1c P1: 0,9–1,0 m über den Stufenkanten, Antritt bis oben) mit Stäben, an der Flurseite
+        {
+            var (hx, hz) = L(7, 10);
+            p.Deko.Add((new Vector3(hx + 0.06f, Y, hz), new Vector2(0, -1), "handlauf:3:3"));
+        }
 
         // Satteldach, First längs (z), Giebel zur Straße und nach hinten; Dachboden mit Giebelfenster vorn
         var keep = (p.X0, p.Z0, p.X1, p.Z1);
@@ -383,21 +389,24 @@ internal static class Musterhaus
         // Büsche: Westwand (neben der Einfahrt nur hinten), Rückwand, Ostwand, Verandaecken; nie vor Tür, Fenstermitte frei genug
         // Dicht wie ref_06 (Bild-QS/TA): je Fassade alle 1,2–2 m ein Busch wechselnder Größe, dazwischen Unkraut; frei bleiben Türen, Tonnen, Schornstein
         var rb = new Rng(Rng.Mix(0xB05C4, (ulong)(p.X0 * 92821 ^ p.Z0 * 68917)));
-        void Reihe(float a0, float a1, Func<float, (float x, float z)> at, (float, float)[] frei)
+        // Abstand nach Größe: Kreuzquads reichen a/2 um den Fuß, nie durch die Außenwand (Außenseite Wandzelle 0,375 bzw. W + 0,625; Bild-QS R1c „Efeu innen“)
+        void Reihe(float a0, float a1, Func<float, float, (float x, float z)> at, (float, float)[] frei)
         {
             for (float t = a0 + (float)rb.Next() * 0.6f; t < a1; t += 1.2f + (float)rb.Next() * 0.8f)
             {
                 if (frei.Any(f => t > f.Item1 && t < f.Item2)) continue;
-                var (x, z) = at(t);
-                Bew("busch", x, z, 1.0f + (float)rb.Next() * 0.5f, 1.3f + (float)rb.Next() * 0.5f);
-                var (ux, uz) = at(t + 0.6f);
-                if (rb.Next() < 0.7) Bew("unkraut", ux, uz, 0.6f + (float)rb.Next() * 0.4f, 0.6f + (float)rb.Next() * 0.4f);
+                float a = 1.0f + (float)rb.Next() * 0.5f, h = 1.3f + (float)rb.Next() * 0.5f;
+                var (x, z) = at(t, a / 2 + 0.1f);
+                Bew("busch", x, z, a, h);
+                float ua = 0.6f + (float)rb.Next() * 0.4f, uh = 0.6f + (float)rb.Next() * 0.4f;
+                var (ux, uz) = at(t + 0.6f, ua / 2 + 0.1f);
+                if (rb.Next() < 0.7) Bew("unkraut", ux, uz, ua, uh);
             }
         }
-        Reihe(0.2f, D + 2f, t => (-0.6f, t), new[] { (6.6f, 9.0f) });                       // Westwand (Tonnen frei)
-        Reihe(0.2f, D + 2f, t => (W + 0.6f, t), Array.Empty<(float, float)>());              // Ostwand
-        Reihe(0.2f, W, t => (t, -0.6f), new[] { (3.3f, 4.8f), (5.5f, 7.6f) });               // Rückwand (Schornstein, Hintertür)
-        foreach (var (x, z, a, h) in new[] { (0.4f, D + 2.6f, 1.2f, 1.4f), (W - 0.5f, D + 2.6f, 1.4f, 1.5f), (-0.7f, -0.7f, 1.5f, 1.8f), (W + 0.7f, -0.7f, 1.4f, 1.7f) })
+        Reihe(0.2f, D + 2f, (t, o) => (0.375f - o, t), new[] { (6.6f, 9.0f) });                // Westwand (Tonnen frei)
+        Reihe(0.2f, D + 2f, (t, o) => (W + 0.625f + o, t), Array.Empty<(float, float)>());      // Ostwand
+        Reihe(0.2f, W, (t, o) => (t, 0.375f - o), new[] { (3.3f, 4.8f), (5.5f, 7.6f) });       // Rückwand (Schornstein, Hintertür)
+        foreach (var (x, z, a, h) in new[] { (0.4f, D + 2.6f, 1.2f, 1.4f), (W - 0.5f, D + 2.6f, 1.4f, 1.5f), (-0.7f, -0.7f, 1.5f, 1.8f), (W + 1.4f, -0.4f, 1.4f, 1.7f) })
             Bew("busch", x, z, a, h);   // Verandaecken vorn, Hausecken hinten dichter
         // Unkraut: an allen Zaunseiten innen (Tor und Einfahrt frei), Hausecken, Schuppen, Fass, Treppenwangen
         var rnd = new Rng(Rng.Mix(0x5EEDB0, (ulong)(p.X0 * 73856093 ^ p.Z0 * 19349663)));
@@ -411,7 +420,7 @@ internal static class Musterhaus
             Bew("unkraut", fx0 + 1.3f, t, 0.6f + (float)rnd.Next() * 0.4f, 0.5f + (float)rnd.Next() * 0.5f, 1f, 0f);
             if (t < 1.8f || t > 4.2f) Bew("unkraut", fx1 + 0.7f, t, 0.6f + (float)rnd.Next() * 0.4f, 0.5f + (float)rnd.Next() * 0.5f, 1f, 0f);
         }
-        foreach (var (x, z) in new[] { (-0.3f, -0.4f), (W + 0.3f, -0.3f), (W + 0.3f, D + 0.4f), (9.2f, -7.0f), (7.0f, -3.7f), (10.2f, -7.9f), (-2.2f, -6.6f), (gate - 0.2f, D + 2.9f), (gate + 1.2f, D + 2.9f) })
+        foreach (var (x, z) in new[] { (-0.3f, -0.4f), (W + 1.1f, -0.3f), (W + 1.1f, D + 0.4f), (9.2f, -7.0f), (7.0f, -3.7f), (10.2f, -7.9f), (-2.2f, -6.6f), (gate - 0.2f, D + 2.9f), (gate + 1.2f, D + 2.9f) })
             Bew("unkraut", x, z, 0.7f, 0.8f);
         // Ausgetretene Erde: Fahrspuren der Einfahrt, Trampelpfad zum Schuppen, Fleck am Tor und vor der Verandatreppe
         for (float z = fz1 - 1.0f; z > 2.0f; z -= 3.0f)

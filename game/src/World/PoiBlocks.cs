@@ -1234,6 +1234,29 @@ public static partial class PoiBlocks
                 st.Root.AddChild(n);
                 continue;
             }
+            if (set.StartsWith("handlauf:"))
+            {
+                // Treppengeländer als Schrägteile: Fuß = Antrittkante (pos, Höhe Boden), Lauf in Richtung dir, Länge × Höhe in m (a[1], a[2]).
+                // Handlauf 0,95 m über den Stufenkanten, Stäbe alle ~0,33 m (eine je Stufe), Antritts- und Austrittspfosten.
+                var a = set.Split(':');
+                float len = float.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture), rise = float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture);
+                var d3 = new Vector3(dir.X, 0, dir.Y);
+                float yaw = MathF.Atan2(-dir.Y, dir.X), pitch = MathF.Atan2(rise, len), slope = MathF.Sqrt(len * len + rise * rise);
+                const float hr = 0.95f;
+                var mid = pos + d3 * (len / 2) + new Vector3(0, rise / 2 + hr, 0);
+                st.BoxYaw(Mat.Wood, mid, new Vector3(slope + 0.1f, 0.05f, 0.06f), yaw, pos.Y, false, pitch);   // Längsachse x: Piece.Rot = Gieren um y, dann Neigen um z
+                int n = (int)MathF.Round(len * 3);   // eine Stufe je 1/3 m
+                for (int i = 0; i <= n; i++)
+                {
+                    float t = i / 3f, tread = MathF.Min(rise, MathF.Ceiling(t * 3 - 0.01f) / 3f * (rise / len));   // Auftritt unter dem Stab
+                    float rail = t * (rise / len) + hr;
+                    bool post = i == 0 || i == n;
+                    var sz = post ? new Vector3(0.08f, rail - tread + 0.08f, 0.08f) : new Vector3(0.03f, rail - tread, 0.03f);
+                    var c = pos + d3 * MathF.Max(0.05f, MathF.Min(len - 0.05f, t)) + new Vector3(0, tread + sz.Y / 2, 0);
+                    st.Box(Mat.Wood, c, sz, pos.Y, post);
+                }
+                continue;
+            }
             if (set == "efeu_wand")
             {
                 // TA-Efeumatte (Art.Efeu): Ebene XY, Vorderseite +Z, 4 cm vor der Wand, Unterkante auf dem Boden
