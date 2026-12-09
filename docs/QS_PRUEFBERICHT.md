@@ -47,3 +47,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 13:03 Berlin: main 2830fad7 = merge-tree(d52138d0, #70 04edb35b) TREE_OK.
 - 9.12. 13:03 Berlin: Discord 400–403 gesendet (#70).
 - 9.12. 13:05 Berlin: #74 R3 68b9bb85 (Streifen = Himmelslücke behoben, See = Kreisstraße, Felsband Altbefund; RimInnerTest Inneres = 3.1 außer Straßen/Gebäude durch Autobahnführung; Kulisse 62k Dreiecke, 1 DC, 115 ms beim Laden ok) → Bild-QS, Bau/Welt, Code-QS.
+- 9.12. 13:05 Berlin: Bau/Welt R66c #74 GESPERRT (Kegel mit geraden Flanken am Horizont, Liste E; See oben rechts verschwunden?). Inneres-Nachweis ok.
