@@ -19,7 +19,7 @@ Keine Maßänderung.
 
 ## P Leistung
 - Erstes Öffnen des Formenmenüs: vorher +44,7 ms Beschriftungsaufbau im Bild (Cloud, über 13,99 ms, also R-P1), nachher 0 ms.
-- Der Aufbau liegt jetzt im Ladebildschirm. 0 B je Bild im Takt, unverändert.
+- Der Aufbau liegt jetzt im Ladebildschirm. Das Laden wird dadurch einmalig um etwa 45 ms länger (Cloud, 44,7 ms laut ShapeMenuWarmTest), bei einer Weltgenerierung von rund 5 s also unter 1 %. Im Rauchtest steht in der Infozeile 0,0 ms, weil das Formenmenü dort schon vorher aufgebaut war. 0 B je Bild im Takt, unverändert.
 - PC-Bestätigung im 3-Uhr-Release-Nachtlauf.
 
 ## Master-Abgleich
