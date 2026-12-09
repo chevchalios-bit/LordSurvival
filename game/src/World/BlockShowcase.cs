@@ -39,6 +39,7 @@ public partial class BlockShowcase : Node3D
         bool kamin = System.Environment.GetEnvironmentVariable("LS_KAMIN") == "1";
         if (haus) { House(placed, matOf); HouseDressing(); }
         else if (kamin) Kamin(placed);
+        else if (System.Environment.GetEnvironmentVariable("LS_RINNE") == "1") Rinne(placed, matOf);
         else if (!string.IsNullOrEmpty(wall))
         {
             var wm = wall.Split('x'); int bw = int.Parse(wm[0]), bh = int.Parse(wm[1]);
@@ -79,7 +80,7 @@ public partial class BlockShowcase : Node3D
             {
                 var fig = new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.32f, Height = 1.8f }, Name = "Massstabsfigur_1_80m" };
                 fig.MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.55f, 0.55f), Roughness = 0.8f };
-                fig.Position = haus ? new Vector3(-3.3f, 0.9f, -2.3f) : kamin ? new Vector3(-1.6f, 0.9f, 0.3f) : new Vector3(minX - 0.6f + sg * 7f, 0.9f, maxZ + 0.5f);   // in der Ebene der Formen, sonst täuscht die Perspektive
+                fig.Position = haus ? new Vector3(-3.3f, 0.9f, -2.3f) : kamin ? new Vector3(-1.6f, 0.9f, 0.3f) : System.Environment.GetEnvironmentVariable("LS_RINNE") == "1" ? new Vector3(-2.6f, 0.9f, 0.5f) : new Vector3(minX - 0.6f + sg * 7f, 0.9f, maxZ + 0.5f);   // in der Ebene der Formen, sonst täuscht die Perspektive
                 AddChild(fig);
                 GD.Print($"FORMENSCHAU Maßstabsfigur 1,80 m bei {fig.Position.X:0.0} {fig.Position.Z:0.0}");
             }
@@ -87,6 +88,19 @@ public partial class BlockShowcase : Node3D
         if (col) AddChild(CollisionOverlay(placed));
         // Liste für den Bericht
         foreach (var (id, o, _) in placed.Take(64)) GD.Print($"FORMENSCHAU {id} {Blocks.Keys[id]} | {Blocks.Names[id]} | {Blocks.All[id].Cat} | {Blocks.Triangles(id)} Dreiecke | Kollision {Blocks.Shapes[id].Length} Teile | bei {o.X:0.0} {o.Z:0.0}");
+    }
+
+    /// <summary>LS_RINNE=1 (Lord 9.12. Dachrinnen): volle Ziegelwand 4 hoch.
+    /// Überstand mit Rinne in Reihe y 3 vor der Wand (z 0), Ablauf über x 0, Knie, Fallrohr, Auslauf bis zum Boden.</summary>
+    private static void Rinne(List<(int id, Vector3 origin, int rot)> placed, Dictionary<int, BMat> matOf)
+    {
+        int F(string k) { int i = Blocks.Find(k); if (i < 0) throw new Exception("Form fehlt: " + k); return i; }
+        // Rinnen, Rohre und Überstand aus Blech, damit sie sich von der Ziegelwand abheben
+        void P(string k, int x, int y, int z) { if (k.StartsWith("dpu") || k.StartsWith("fr_")) matOf[placed.Count] = BMat.Blech; placed.Add((F(k), new Vector3(x, y, z), 0)); }
+        for (int x = -1; x <= 2; x++)
+            for (int y = 0; y < 4; y++) P("block", x, y, 1);
+        P("dpure_2", -1, 3, 0); P("dpura_2", 0, 3, 0); P("dpur_2", 1, 3, 0); P("dpur_2", 2, 3, 0);
+        P("fr_s", 0, 2, 0); P("fr_g", 0, 1, 0); P("fr_a", 0, 0, 0);
     }
 
     /// <summary>LS_KAMIN=1 (Lord 9.12. „Feuer 1x1 Block“): freie Feuerzelle bei (0,0,0) zwischen Wangen und Rückwand,

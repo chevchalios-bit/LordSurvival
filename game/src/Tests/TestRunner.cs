@@ -2528,7 +2528,7 @@ public static partial class TestRunner
     {
         // Lord 9.12. „Dachrinnen … an und auf den Häusern“: Rinne am Überstand, Ablauf, Knie, Fallrohr, Auslauf schließen aneinander an
         var problems = new List<string>();
-        var keys = new[] { "dpur_2", "dpur_2_h", "dpur_1", "dpure_2", "dpure_2_h", "dpura_2", "dpura_1", "fr_s", "fr_g", "fr_a", "rinne_e", "rinne_ea", "fr_s2", "wfr_s", "wfr_g", "wfr_a" };
+        var keys = new[] { "dpur_2", "dpur_2_h", "dpur_1", "dpure_2", "dpure_2_h", "dpura_2", "dpura_1", "fr_s", "fr_g", "fr_a", "rinne_e", "rinne_ea" };
         var id = new Dictionary<string, int>();
         foreach (var k in keys) { int i = Blocks.Find(k); if (i < 0) problems.Add($"{k} fehlt"); else id[k] = i; }
         void Want(string k, float x, float y, float z, bool solid, string what)
@@ -2550,15 +2550,6 @@ public static partial class TestRunner
             Want("fr_g", 0.15f, 0.615f, 0.99f, true, "Schelle fehlt");
             Want("fr_a", 0.15f, 0.97f, 0.94f, true, "Auslauf trifft das Fallrohr nicht");
             Want("rinne_ea", 0.07f, 0.889f, 0.6f, true, "Außenecke ohne zweiten Schenkel");
-            // dünne Wand (z 0,375–0,625): Knie über zwei Zellen auf einer Linie, Rohr an der Wandaußenseite z 0,32
-            Want("fr_s2", 0.15f, 0.95f, 0.395f, true, "Knie (dünne Wand) trifft den Ablauf nicht");
-            Want("fr_s2", 0.15f, 0.38f, 0.985f, true, "Knie (dünne Wand) erreicht den Zellrand nicht");
-            Want("wfr_s", 0.15f, 0.36f, 0.02f, true, "Knie-Fortsetzung in der Wandzelle fehlt");
-            Want("wfr_s", 0.15f, 0.05f, 0.32f, true, "Knie endet nicht am Rohr");
-            Want("wfr_g", 0.15f, 0.5f, 0.32f, true, "Fallrohr an dünner Wand fehlt");
-            Want("wfr_g", 0.5f, 0.5f, 0.5f, true, "Wand fehlt");
-            Want("wfr_g", 0.15f, 0.615f, 0.37f, true, "Schelle fehlt");
-            Want("wfr_a", 0.15f, 0.97f, 0.32f, true, "Auslauf (dünne Wand) trifft das Rohr nicht");
         }
         Check("Dachentwässerung (Lord 9.12.): Rinne am Überstand, Ende, Ablauf, Knie, Fallrohr, Auslauf schließen an", problems.Count == 0,
             problems.Count == 0 ? $"{keys.Length} Formen; Ablauf x 0,15 / z 0,395 → Knie → Fallrohr an der Wand z 0,94, Ø 9 cm" : string.Join("; ", problems.Take(8)));

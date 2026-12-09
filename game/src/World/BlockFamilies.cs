@@ -218,15 +218,8 @@ public static class BlockFamilies
             Add("rinne_e", "Dachrinne, Ende", rn.Append(Bx(0, 0.88f, 0, gw, 1, 0.15f)).ToArray());
             var rz = new[] { Bx(0, 0.88f, 0.15f, 0.15f, 0.9f, 1), Bx(0, 0.88f, 0.15f, 0.02f, 1, 1), Bx(0.13f, 0.88f, 0.15f, 0.15f, 1, 1) };
             Add("rinne_ea", "Dachrinne, Außenecke", rn.Concat(rz).ToArray());
-            // Dünne Wand mittig (q_r8_r8_m2, z 0,375–0,625, Musterhaus): Fallrohr liegt in der Wandzelle an der Außenseite (z 0,32).
-            // Knie über zwei Zellen: fr_s2 in der Überstandsspalte unter dem Ablauf, wfr_s in der Wandzelle daneben (eine gerade Linie).
-            const float tz = 0.32f;
-            var a0 = new Vector3(px, 0.9f, pz); var a1 = new Vector3(px, 0.1f, 1 + tz);
-            BlockPoly Wall() => Bx(0, 0, 0.375f, 1, 1, 0.625f);
-            Add("fr_s2", "Fallrohr-Knie vom Rinnenablauf zur dünnen Wand (Teil vor der Wand)", Tube(new Vector3(px, 1, pz), new Vector3(px, 0.88f, pz), pr), Tube(a0, a1, pr));
-            Add("wfr_s", "Wand dünn mit Fallrohr-Knie (Teil in der Wandzelle)", Wall(), Tube(a0 - new Vector3(0, 0, 1), a1 - new Vector3(0, 0, 1), pr), Tube(new Vector3(px, 0.12f, tz), new Vector3(px, 0, tz), pr));
-            Add("wfr_g", "Wand dünn mit Fallrohr und Schelle", Wall(), Tube(new Vector3(px, 0, tz), new Vector3(px, 1, tz), pr), Bx(px - 0.02f, 0.6f, tz, px + 0.02f, 0.63f, 0.375f));
-            Add("wfr_a", "Wand dünn mit Fallrohr-Auslauf", Wall(), Tube(new Vector3(px, 1, tz), new Vector3(px, 0.2f, tz), pr), Tube(new Vector3(px, 0.22f, tz), new Vector3(px, 0.05f, tz - 0.17f), pr));
+            // Dünne Wand mittig (q_r8_r8_m2): Rohr müsste in der Wandzelle liegen und hätte dann den Wandbaustoff (ein Baustoff je Block)
+            // → erst mit Zweitbaustoff je Formteil bzw. Anstrich je Seite (Lord 9.12.), bis dahin nur volle Wand.
         }
     }
 
