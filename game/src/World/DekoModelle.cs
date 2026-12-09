@@ -59,6 +59,22 @@ public static class DekoModelle
         return n;
     }
 
+    /// <summary>Bestimmtes Teil (Schlüssel in „teile“) am Fußpunkt, yaw in Bogenmaß (0 = Vorderseite nach +Z). null, wenn es fehlt.</summary>
+    public static Node3D PlaceId(Node3D parent, string id, Vector3 foot, float yaw)
+    {
+        if (!Load() || !_parts.TryGetValue(id, out var part)) return null;
+        if (!_scenes.TryGetValue(part.path, out var sc)) { sc = ResourceLoader.Exists(part.path) ? GD.Load<PackedScene>(part.path) : null; _scenes[part.path] = sc; }
+        if (sc == null) return null;
+        var n = sc.Instantiate<Node3D>();
+        n.Name = $"Deko_{id}"; n.Position = foot; n.Rotation = new Vector3(0, yaw, 0);
+        foreach (var g in n.FindChildren("*", "GeometryInstance3D", true, false)) { var gi = (GeometryInstance3D)g; gi.VisibilityRangeEnd = 40f; if (part.size.Y < 0.5f) gi.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off; }   // Innenleben ab 40 m aus, Kleinkram < 0,5 m ohne Schatten (Liste P)
+        parent.AddChild(n);
+        return n;
+    }
+
+    /// <summary>Gibt es das Teil im Deko-Satz?</summary>
+    public static bool HasId(string id) => Load() && _parts.ContainsKey(id);
+
     /// <summary>Maße des Modells, das Place für diesen Namen und Seed nähme (für Kollision/Abstand), sonst null.</summary>
     public static Vector3? SizeOf(string name, ulong seed)
     {

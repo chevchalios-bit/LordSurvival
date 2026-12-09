@@ -1256,9 +1256,12 @@ public static partial class PoiBlocks
             if (set.StartsWith("m:"))
             {
                 // Möbelmodell (Asset-Thread): Ursprung unten mittig (Hängeleuchte am Deckenpunkt), Vorderseite +Z; Kollision steckt im Modell
-                string file = set[2..];
+                // Optional "m:<datei>:<kippX°>:<kippZ°>" (Inneneinrichter 9.12.): umgestürzte Möbel als echtes Modell (pos = Ursprung nach dem Kippen)
+                var mf = set[2..].Split(':'); string file = mf[0];
+                float kx = mf.Length > 1 ? Mathf.DegToRad(float.Parse(mf[1], System.Globalization.CultureInfo.InvariantCulture)) : 0f;
+                float kz = mf.Length > 2 ? Mathf.DegToRad(float.Parse(mf[2], System.Globalization.CultureInfo.InvariantCulture)) : 0f;
                 var mod = GD.Load<PackedScene>($"res://assets/moebel_muster/{file}.glb").Instantiate<Node3D>();
-                mod.Position = pos; mod.Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y), 0); mod.Name = file;
+                mod.Position = pos; mod.Rotation = new Vector3(kx, MathF.Atan2(dir.X, dir.Y), kz); mod.Name = file;
                 foreach (var g in mod.FindChildren("*", "GeometryInstance3D", true, false)) ((GeometryInstance3D)g).VisibilityRangeEnd = 40f;   // Innenleben ab 40 m aus (Liste P)
                 st.Root.AddChild(mod);
                 float ly = file switch { "haengeleuchte" => -0.38f, "stehlampe_holz" => 1.45f, "tischlampe" or "tischlampe_buero" => 0.45f, _ => float.NaN };
@@ -1268,6 +1271,20 @@ public static partial class PoiBlocks
                         Position = pos + new Vector3(0, ly, 0), LightColor = new Color(1f, 0.78f, 0.52f), LightEnergy = p.State == PoiState.Intakt ? (file.StartsWith("tischlampe") ? 0.4f : 0.9f) : 0f,
                         OmniRange = file.StartsWith("tischlampe") ? 2.5f : 4.5f, ShadowEnabled = false, DistanceFadeEnabled = true, DistanceFadeBegin = 25f, DistanceFadeLength = 5f, Name = "Lampe",
                     });
+                continue;
+            }
+            if (set.StartsWith("dm:"))
+            {
+                // Bestimmtes Deko-Teil aus dem Deko-Satz (PR #63) mit fester Blickrichtung (Inneneinrichter 9.12.: Varianten je Raum gezielt wählen,
+                // Bilder an Innenwänden richtig herum). Fußpunkt = pos, Vorderseite +Z zeigt nach dir. Fehlt der Satz, entfällt das Teil.
+                DekoModelle.PlaceId(st.Root, set[3..], pos, MathF.Atan2(dir.X, dir.Y));
+                continue;
+            }
+            if (set.StartsWith("raumspiegel:"))
+            {
+                // Spiegelung für Räume mit Metall/Glanz (TA 4ecd3eb2): "raumspiegel:sx:sy:sz" = lichtes Innenmaß, pos = Raummitte
+                var f = set.Split(':'); float F(int i) => float.Parse(f[i], System.Globalization.CultureInfo.InvariantCulture);
+                LordSurvival.Render.RaumSpiegelung.Setze(st.Root, pos, new Vector3(F(1), F(2), F(3)));
                 continue;
             }
             if (set.StartsWith("farbe:"))
