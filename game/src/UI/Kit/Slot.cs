@@ -47,7 +47,7 @@ public partial class Slot : Control
         CustomMinimumSize = new Vector2(size, size);
         MouseFilter = MouseFilterEnum.Stop;
         FocusMode = FocusModeEnum.All;
-        MouseEntered += () => { _hover = true; Hovered?.Invoke(this); QueueRedraw(); };
+        MouseEntered += () => { _hover = true; Hovered?.Invoke(this); QueueRedraw(); if (Clicked != null || CanDrag && Id != null) UiSound.Hover(this); };
         MouseExited += () => { _hover = false; QueueRedraw(); };
         FocusEntered += () => { Hovered?.Invoke(this); QueueRedraw(); };
         FocusExited += QueueRedraw;
@@ -147,7 +147,10 @@ public partial class Slot : Control
         if (e is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex is MouseButton.Left or MouseButton.Right && !(mb.ButtonIndex == MouseButton.Left && mb.DoubleClick))
         {
             GrabFocus();
-            Clicked?.Invoke(this, mb.ButtonIndex, mb.ShiftPressed || mb.CtrlPressed && mb.ButtonIndex == MouseButton.Right);
+            bool shift = mb.ShiftPressed || mb.CtrlPressed && mb.ButtonIndex == MouseButton.Right;
+            // belegte, ziehbare Fächer: kein klick, der Klang kommt mit „nehmen“ (Sound-Designer 6.12.)
+            if (mb.ButtonIndex == MouseButton.Left && Clicked != null && (shift || !(CanDrag && Id != null))) UiSound.Generic(shift && Id != null ? "gegenstand_verschieben" : "klick", shift ? UiSound.Art(Id) : null);
+            Clicked?.Invoke(this, mb.ButtonIndex, shift);
             if (mb.ButtonIndex == MouseButton.Right) AcceptEvent();
         }
         else if (e.IsActionPressed("ui_accept")) { Clicked?.Invoke(this, MouseButton.Left, false); AcceptEvent(); }
@@ -163,6 +166,7 @@ public partial class Slot : Control
         holder.AddChild(preview);
         preview.Position = -Size / 2;
         SetDragPreview(holder);
+        UiSound.Item(half ? "stapel_teilen" : "gegenstand_nehmen", Id);
         return new SlotDrag { Id = Id, Count = half ? Math.Max(1, Count / 2) : Count, From = this };
     }
 
@@ -171,6 +175,6 @@ public partial class Slot : Control
 
     public override void _DropData(Vector2 atPosition, Variant data)
     {
-        if (data.AsGodotObject() is SlotDrag d) Dropped?.Invoke(d);
+        if (data.AsGodotObject() is SlotDrag d) { UiSound.Generic("gegenstand_ablegen", UiSound.Art(d.Id)); Dropped?.Invoke(d); }
     }
 }

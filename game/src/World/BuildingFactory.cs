@@ -13,11 +13,14 @@ namespace LordSurvival.World;
 /// </summary>
 public static class BuildingFactory
 {
-    public sealed class ContainerInfo { public int Id; public string Table; public Vector3 Pos; public ulong Seed; }
+    /// <summary>Sichtweite der Ortsgebäude: knapp unter der Geländesichtweite (Chunkmitte ≤ ViewDistance, mind. 1000 m).</summary>
+    public const float TownVisibility = 940f;
+    public sealed class ContainerInfo { public int Id; public string Table; public Vector3 Pos; public ulong Seed; public CrateLook Look; public float Yaw; public Rect2 Room; public Actors.LootState State; public int PlaceTier; }   // PlaceTier: Ort-Stufe für die Beutestufe (R-X3), Bunker = Bunkerstufe
 
     public static Structure Build(WorldGen w, Settlement s, int structId, List<ContainerInfo> containers, InteractWorld iw)
     {
-        var st = new Structure(structId, "Ort_" + s.Id, Rng.Mix(w.SeedHash, (ulong)s.Id + 4242));
+        // Beta P1-6 0.40: Häuser nicht weiter zeigen als das Gelände (TerrainManager.ViewDistance ≥ 1000 m), sonst schweben ferne Orte
+        var st = new Structure(structId, "Ort_" + s.Id, Rng.Mix(w.SeedHash, (ulong)s.Id + 4242)) { VisibilityEnd = TownVisibility };
         var r = new Rng(Rng.Mix(w.SeedHash, (ulong)s.Id + 991));
         int si = w.Settlements.IndexOf(s);
         bool notePlaced = false;
@@ -26,7 +29,8 @@ public static class BuildingFactory
             var b = s.Buildings[bi];
             if (b.Kind == BuildingKind.CityBlock) { CityBlock(st, b, r); continue; }
             var bunker = w.Bunkers.FirstOrDefault(x => x.Settlement == si && x.Building == bi && x.Entrance != BunkerEntrance.Well);
-            House(st, b, r, s, containers, w, iw, bunker);
+            if (PoiBlocks.Handles(w, b.Kind)) PoiBlocks.Build(st, b, s, containers, w, iw, bunker, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + bi) + 0xB10C)));   // Master v18 04d: aus Blöcken
+            else House(st, b, r, s, containers, w, iw, bunker);
             // Notizen zu Anlagen in der Umgebung (Hinweis nach 01b)
             if (!notePlaced && bunker == null && b.Enterable && b.Kind is BuildingKind.House or BuildingKind.Farmhouse)
             {
@@ -154,16 +158,39 @@ public static class BuildingFactory
             : $"Notiz: „Sie haben {where} gebaut, {place}, etwa {dist:0} m Richtung {dir}. Vorräte für Monate.“";
     }
 
-    public static void AddCrate(Node parent, List<ContainerInfo> containers, WorldGen w, Vector3 pos, string table)
+    /// <summary>
+    /// Beutekiste auf den Stellplatz (pos = Mitte des alten 0,8-m-Kastens, also Boden + 0,4 m). Zustand nach POI (CrateModels.LookFor);
+    /// room/blocked: Raumfläche und Möbel, damit Deckel und lose Bretter im Raum bleiben (ohne room: geschlossene Kiste, z. B. Bunker).
+    /// </summary>
+    public static void AddCrate(Node parent, List<ContainerInfo> containers, WorldGen w, Vector3 pos, string table, bool ruined = false, bool heavy = false, Rect2 room = default, IEnumerable<Rect2> blocked = null, int placeTier = 0, List<(CrateLook look, Transform3D t)> batch = null)
     {
-        var info = new ContainerInfo { Id = containers.Count, Table = table, Pos = pos, Seed = Rng.Mix(w.SeedHash, (ulong)containers.Count + 5000) };
+        var info = new ContainerInfo { Id = containers.Count, PlaceTier = placeTier, Table = table, Pos = pos, Seed = Rng.Mix(w.SeedHash, (ulong)containers.Count + 5000), State = ruined ? Actors.LootState.Zerstoert : room.Size.X > 0 ? Actors.LootState.GutErhalten : Actors.LootState.Normal };   // R-L3: Bunker (ohne Raum) bleiben Normal
         containers.Add(info);
-        var crate = new StaticBody3D { Position = pos, CollisionLayer = 1 | 2 };
+        var (look, yaw) = CrateModels.Place(CrateModels.LookFor(ruined, heavy, info.Seed), new Vector2(pos.X, pos.Z), room, blocked, info.Seed);
+        info.Look = look; info.Yaw = yaw; info.Room = room;
+        var crate = CrateModels.Build(pos - new Vector3(0, 0.4f, 0), look, yaw, batch);
         crate.SetMeta("container", info.Id);
-        crate.AddChild(new CollisionShape3D { Shape = new BoxShape3D { Size = new Vector3(1.0f, 0.8f, 0.7f) } });
-        crate.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.0f, 0.8f, 0.7f), Material = Art.Crate }, VisibilityRangeEnd = 160f });
         parent.AddChild(crate);
     }
+
+    /// <summary>Raum eines Stellplatzes (Erdgeschoss und Obergeschoss haben dieselben Räume).</summary>
+    private static Rect2 RoomAt(Building b, Vector2 p)
+    {
+        int n = b.Cuts.Length + 1;
+        for (int k = 0; k < n; k++) { var r = b.RoomRect(k); if (r.HasPoint(p)) return r; }
+        return b.Interior;
+    }
+
+    /// <summary>Andere Behälter, Möbel und Treppe desselben Geschosses, ohne den Stellplatz selbst (der alte Kasten 1,1 × 0,8 m).</summary>
+    private static IEnumerable<Rect2> Blocked(Building b, Vector2 p, bool upper)
+    {
+        foreach (var (q, _) in upper ? b.UpperCrates : b.Crates) if (q != p) yield return new Rect2(q - new Vector2(0.55f, 0.4f), new Vector2(1.1f, 0.8f));
+        if (!upper) foreach (var f in b.Furniture) yield return f.Rect;
+        if (b.Stair != null) yield return b.Stair.Rect.Grow(0.3f);   // Treppe unten, Treppenloch oben
+    }
+
+    /// <summary>Völlig zerstört (Master 01d): zerstörte Häuser im Stadtkern der Ruinenstadt.</summary>
+    private static bool Heavy(Building b, Settlement s) => s != null && s.Type == SettlementType.City && b.Center.DistanceTo(s.Pos) < MathF.Max(s.CoreRadius, 1f);
 
     private static Mat WallMat(BuildingKind k, Rng r) => k switch
     {
@@ -175,7 +202,7 @@ public static class BuildingFactory
     };
 
     /// <summary>Obergeschoss (M2-20b): Geschossdecke mit Treppenloch, Treppe (begehbare Schräge mit Stufen), Geländer, Behälter oben.</summary>
-    private static void Upstairs(Structure st, Building b, float floor, List<int> fullWalls, List<ContainerInfo> containers, WorldGen w)
+    private static void Upstairs(Structure st, Building b, float floor, List<int> fullWalls, List<ContainerInfo> containers, WorldGen w, Settlement s)
     {
         var sr = b.Stair;
         float up = floor + Building.StoreyH;
@@ -206,7 +233,7 @@ public static class BuildingFactory
         st.BoxYaw(Mat.Wood, new Vector3(railC.X, up + 0.5f, railC.Y), new Vector3(run, 1.0f, 0.08f), yaw, up, true);
         var endC = sr.Low - sr.Dir * 0.05f;
         st.BoxYaw(Mat.Wood, new Vector3(endC.X, up + 0.5f, endC.Y), new Vector3(0.08f, 1.0f, width), yaw, up, true);
-        foreach (var (p, table) in b.UpperCrates) AddCrate(st.Root, containers, w, new Vector3(p.X, up + 0.4f, p.Y), table);
+        foreach (var (p, table) in b.UpperCrates) AddCrate(st.Root, containers, w, new Vector3(p.X, up + 0.4f, p.Y), table, b.Ruined, Heavy(b, s), RoomAt(b, p), Blocked(b, p, true));
     }
 
     private static void House(Structure st, Building b, Rng r, Settlement s, List<ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker)
@@ -324,7 +351,7 @@ public static class BuildingFactory
             }
         }
 
-        if (b.Storeys == 2 && b.Stair != null) Upstairs(st, b, floor, fullWalls, containers, w);
+        if (b.Storeys == 2 && b.Stair != null) Upstairs(st, b, floor, fullWalls, containers, w, s);
 
         // Decke (begehbare Kante) und Dach; Decke braucht mindestens 35 % der Wandabschnitte
         float roofY = floor + h;
@@ -372,7 +399,7 @@ public static class BuildingFactory
         }
 
         // Behälter je Raum und Möbel an den Wänden (Kapitel 06 Beute, Kapitel 09 Innenräume; vom Generator geplant)
-        foreach (var (p, table) in b.Crates) AddCrate(st.Root, containers, w, new Vector3(p.X, floor + 0.4f, p.Y), table);
+        foreach (var (p, table) in b.Crates) AddCrate(st.Root, containers, w, new Vector3(p.X, floor + 0.4f, p.Y), table, b.Ruined, Heavy(b, s), RoomAt(b, p), Blocked(b, p, false));
         foreach (var fu in b.Furniture)
         {
             var fc = fu.Rect.GetCenter();
@@ -385,7 +412,7 @@ public static class BuildingFactory
     }
 
     /// <summary>Verborgener Zugang im Haus: Teppich über Luke, Kellerregal oder lose Bretter (Kapitel 01b).</summary>
-    private static void Entrance(Structure st, Building b, Bunker bk, InteractWorld iw, Rng r, float floor)
+    internal static void Entrance(Structure st, Building b, Bunker bk, InteractWorld iw, Rng r, float floor)
     {
         var sr = bk.ShaftRect;
         var sc = new Vector3(sr.GetCenter().X, floor, sr.GetCenter().Y);

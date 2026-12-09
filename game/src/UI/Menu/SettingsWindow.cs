@@ -149,7 +149,11 @@ public partial class SettingsWindow : DesignScreen
         var v = UiStyle.Text(fmt(value), 15, UiStyle.Gold, UiStyle.BodyBold); v.CustomMinimumSize = new Vector2(64, 0); v.HorizontalAlignment = HorizontalAlignment.Right; v.VerticalAlignment = VerticalAlignment.Center;
         sl.ValueChanged += x => { set((float)x); v.Text = fmt((float)x); };
         sl.FocusEntered += () => Info(name, desc, false, game);
-        row.AddChild(sl); row.AddChild(v);
+        sl.MouseEntered += () => Info(name, desc, false, game);
+        // Grenzen links und rechts am Regler (Bild-QS P2 8.12.: Spanne muss ablesbar sein)
+        var lo = UiStyle.Text(fmt(min), 12, UiStyle.Dim); lo.VerticalAlignment = VerticalAlignment.Center; lo.HorizontalAlignment = HorizontalAlignment.Right; lo.CustomMinimumSize = new Vector2(36, 0);
+        var hi = UiStyle.Text(fmt(max), 12, UiStyle.Dim); hi.VerticalAlignment = VerticalAlignment.Center; hi.CustomMinimumSize = new Vector2(36, 0);
+        row.AddChild(lo); row.AddChild(sl); row.AddChild(hi); row.AddChild(v);
     }
 
     private static readonly string[] OnOff = { "an", "aus" };
@@ -204,6 +208,7 @@ public partial class SettingsWindow : DesignScreen
                 Slider("Musik", "Musik in Menü und Spiel.", 0, 100, 5, s.VolMusic, v => s.VolMusic = (int)v, v => $"{v:0} %");
                 Slider("Stimmen", "Händler, Funk, Zombies.", 0, 100, 5, s.VolVoices, v => s.VolVoices = (int)v, v => $"{v:0} %");
                 Group("Hören");
+                Seg("Oberflächenklänge", "Klänge in Rucksack, Fenstern und Menüs (Klicken, Ablegen, Öffnen).", OnOff, s.UiSounds ? 0 : 1, k => s.UiSounds = k == 0);
                 Seg("Untertitel für Geräusche", "Zeigt wichtige Geräusche als Text („Viele Schritte aus Nordost“).", OnOff, s.Subtitles ? 0 : 1, k => s.Subtitles = k == 0);
                 break;
             case 2:
@@ -236,11 +241,16 @@ public partial class SettingsWindow : DesignScreen
                 Group("Oberfläche");
                 Seg("Textgröße", "Größe aller Schriften in Fenstern und HUD (Kapitel 12: skalierbarer Text).", new[] { "90 %", "100 %", "125 %", "150 %" }, s.TextSize, k => s.TextSize = k);
                 Seg("Leistungsanzeige (F3)", "FPS, Bildzeit und Zombiezahl oben rechts.", OnOff, s.PerfOverlay ? 0 : 1, k => s.PerfOverlay = k == 0);
+                Seg("Oberflächenklänge", "Klänge in Rucksack, Fenstern und Menüs (Klicken, Ablegen, Öffnen).", OnOff, s.UiSounds ? 0 : 1, k => s.UiSounds = k == 0);
                 Seg("Untertitel für Geräusche", "Wie unter Ton.", OnOff, s.Subtitles ? 0 : 1, k => s.Subtitles = k == 0);
                 break;
             case 5:
                 Group("Spiel");
                 Seg("Sprache", "Weitere Sprachen später.", new[] { "Deutsch" }, 0, _ => { }, false, false);
+                {
+                    var hs = LordSurvival.Actors.BloodMoon.EnemyCountSteps;
+                    Slider("Hordenzombies je Spieler", "Höchstens so viele Blutmond-Zombies gleichzeitig je Spieler. Die Gruppenstufe kann weniger schicken, insgesamt sind es höchstens 150 (Leistungsgrenze).", 0, hs.Length - 1, 1, Math.Clamp(s.HordePerPlayer, 0, hs.Length - 1), v => s.HordePerPlayer = (int)v, v => hs[Math.Clamp((int)v, 0, hs.Length - 1)].ToString());
+                }
                 Seg("Autosicherung", "Fest nach Kapitel 13a: alle 5 Minuten, 10 Generationen.", new[] { "alle 5 min" }, 0, _ => { }, false, false);
                 break;
         }

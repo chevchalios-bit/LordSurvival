@@ -25,6 +25,7 @@ public partial class ContextMenu : Control
     {
         CloseOpen();
         if (acts == null || acts.Count == 0) return null;
+        UiSound.Play("kontextmenue_auf");
         Control top = anchor;
         while (top.GetParent() is Control p) top = p;
         var m = new ContextMenu();

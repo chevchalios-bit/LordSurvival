@@ -195,7 +195,7 @@ public static class Fireplace
     };
 
     /// <summary>Größe des Feuers (Rost, Scheite, Glut) gegenüber dem alten 0,5-m-Rost: füllt den 1-m-Feuerplatz wie ein Block.</summary>
-    public const float FireScale = 1.8f;
+    public const float FireScale = 1.95f;
     /// <summary>Lage des Rost-Knotens (Pivot-Raum): Rostmitte genau über der Zellmitte.</summary>
     public static Vector3 GratePos => new(0, 0, 0.05f * FireScale);
     /// <summary>Kollision des Feuers (Rost und Scheite) im Pivot-Raum, liegt ganz in der Feuerzelle.</summary>

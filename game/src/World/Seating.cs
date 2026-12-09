@@ -73,9 +73,17 @@ public sealed class Seating
         var c = r.GetCenter();
         // Front: weg von der Wand, an der das Möbel steht = Richtung Raummitte
         var room = b.RoomRect(Math.Clamp(b.RoomOf(c), 0, Math.Max(0, b.RoomCount - 1)));
-        var rc = room.GetCenter();
-        float sgn = alongX ? MathF.Sign(rc.Y - c.Y) : MathF.Sign(rc.X - c.X);
-        if (sgn == 0) sgn = 1;
+        // Rücken zur näheren Wand des Raums (nicht nur Richtung Raummitte: steht das Möbel nahe der Mitte, kippte das Vorzeichen)
+        float lo = alongX ? c.Y - room.Position.Y : c.X - room.Position.X, hi = alongX ? room.End.Y - c.Y : room.End.X - c.X;
+        float sgn = lo <= hi ? 1f : -1f;
+        // frei im Raum (Blockhäuser): Blick zum Tisch im selben Raum, sonst Rücken zur näheren Wand
+        if (MathF.Min(lo, hi) > depth / 2 + 0.3f)
+            foreach (var t in b.Furniture)
+            {
+                if (t.Name != "Tisch" || !room.HasPoint(t.Rect.GetCenter())) continue;
+                float dt = alongX ? t.Rect.GetCenter().Y - c.Y : t.Rect.GetCenter().X - c.X;
+                if (MathF.Abs(dt) > 0.05f) { sgn = MathF.Sign(dt); break; }
+            }
         // Platz entlang der langen Seite: nächster Sitzplatz zum Treffer
         int places = kind is SeatKind.Sofa or SeatKind.Bank ? Math.Max(1, (int)MathF.Floor(len / PlaceWidth)) : 1;
         float a = alongX ? at.X - c.X : at.Z - c.Y;

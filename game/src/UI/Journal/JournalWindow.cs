@@ -207,8 +207,12 @@ public partial class JournalWindow : UiWindow
         _desc.AddChild(bar);
     }
 
+    protected override (string key, string art) OpenSound => ("tagebuch_auf", null);
+    protected override (string key, string art) CloseSound => ("tagebuch_zu", null);
+
     private void Step(int d)
     {
+        UiSound.Play("seite");
         var all = Shown;
         if (all.Count == 0) return;
         int i = Math.Max(0, all.IndexOf(_sel));

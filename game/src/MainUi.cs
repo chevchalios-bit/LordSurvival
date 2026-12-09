@@ -100,7 +100,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         {
             var info = _containers[loot];
             bool fresh = !_boxes.HasLoot(loot);
-            c = _boxes.LootData(info, _w, null);
+            c = _boxes.LootData(info, _w, null, LootStageAt(info.Pos, info.PlaceTier));
             if (fresh) { _player.Noise(5f, 0.5f); if (c.Box.Items.Count == 0) _hud.Message("Nichts Brauchbares.", _now, 3); }
         }
         OpenWindow(new UI.Loot.ContainerWindow(this, c));
@@ -124,6 +124,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     private void ApplyGameSettings(GameSettings s)
     {
         _hud.QualityOpt.Selected = Math.Clamp(s.Quality, 0, 2);
+        BloodMoon.EnemyCount = BloodMoon.EnemyCountSteps[Math.Clamp(s.HordePerPlayer, 0, BloodMoon.EnemyCountSteps.Length - 1)];   // 10g Einstellung
         if (_hud.View != null) { _hud.View.UiScale = s.TextScale; _hud.View.PerfVisible = s.PerfOverlay; }
         _hud.PerfVisible = s.PerfOverlay;
         if (_player != null)
@@ -223,7 +224,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
 
     // ------------------------------------------------------------------ Formenmenü (Tafel 7c, Baumodus)
 
-    private readonly HashSet<int> _shapeFavs = new();
+    private readonly HashSet<string> _shapeFavs = new();
     private void OpenShapeMenu() => OpenWindow(new UI.Build.ShapeMenu(this));
     BShape UI.Build.IShapeHost.Shape => _bShape;
     BMat UI.Build.IShapeHost.Mat => _bMat;
@@ -233,9 +234,25 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         var r = Craft.All.FirstOrDefault(x => x.Id == BaseBuilder.ItemOf(sh, m));
         return r != null && (r.Knowledge == null || _known.Contains(r.Knowledge));
     }
-    HashSet<int> UI.Build.IShapeHost.Favorites => _shapeFavs;
-    void UI.Build.IShapeHost.Choose(BShape sh, BMat m) { _bShape = sh; _bMat = m; CloseDialog(); }
+    HashSet<string> UI.Build.IShapeHost.Favorites => _shapeFavs;
+    void UI.Build.IShapeHost.Choose(BShape sh, BMat m) { _bDoor = null; _bShape = sh; _bMat = m; CloseDialog(); }
     void UI.Build.IShapeHost.Close() => CloseDialog();
+
+    // Öffnungsblöcke im Formenmenü (M2-27h, Ober-QS P1-2: Türwahl im Spiel erreichbar)
+    private static readonly IReadOnlyList<UI.Build.ShapeDoor> _shapeDoors =
+        BuildDoors.All.Select(d => new UI.Build.ShapeDoor(d.Key, d.Name, d.W, d.H, d.Units, BuildDoors.Opens(d))).ToArray();
+    IReadOnlyList<UI.Build.ShapeDoor> UI.Build.IShapeHost.Doors => _shapeDoors;
+    string UI.Build.IShapeHost.Door => _bDoor;
+    bool UI.Build.IShapeHost.DoorMatOk(string key, BMat m) => BuildDoors.Find(key) is { } d && BaseBuilder.DoorMatOk(d, m);
+    bool UI.Build.IShapeHost.DoorKnown(string key, BMat m)
+    {
+        if (BuildDoors.Find(key) is not { } d || !BaseBuilder.DoorMatOk(d, m)) return false;
+        var r = Craft.All.FirstOrDefault(x => x.Id == BaseBuilder.KitOf(m));   // Formbausatz des Materials herstellbar
+        return r != null && (r.Knowledge == null || _known.Contains(r.Knowledge));
+    }
+    /// <summary>Wie viele dieser Öffnungsblöcke die Formbausätze im Rucksack ergeben.</summary>
+    int UI.Build.IShapeHost.DoorHave(string key, BMat m) => BuildDoors.Find(key) is { } d ? _player.Inv.Count(BaseBuilder.KitOf(m)) / d.Units : 0;
+    void UI.Build.IShapeHost.ChooseDoor(string key, BMat m) => ChooseDoor(key, m);
 
     // ------------------------------------------------------------------ IUiHost
 
@@ -248,25 +265,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     // 0.41 Rechtsklick „Ausrüsten“ (UI-PR #3, Master v18 12a): Hand = aktiver Gürtelplatz, sonst Player.Equipped
     string IUiHost.Equipped => _player.Held;
     bool IUiHost.CanEquip(string id) => Craft.IsWeapon(id) && _player.Inv.Count(id) > 0;
-    void IUiHost.Equip(string id)
-    {
-        var q = _player.Quick;
-        if (id == null)
-        {
-            _player.Equipped = null;
-            if (_player.ActiveSlot >= 0 && _player.ActiveSlot < q.Length && Craft.IsWeapon(q[_player.ActiveSlot]))
-            {
-                int free = Array.FindIndex(q, x => !Craft.IsWeapon(x));
-                if (free >= 0) _player.ActiveSlot = free;
-            }
-            return;
-        }
-        _player.Equipped = id;
-        int k = Array.IndexOf(q, id);
-        if (k < 0) { k = Array.IndexOf(q, null); if (k >= 0) q[k] = id; }
-        if (k >= 0) _player.ActiveSlot = k;
-        else if (_player.ActiveSlot >= 0 && _player.ActiveSlot < q.Length && Craft.IsWeapon(q[_player.ActiveSlot])) { int free = Array.FindIndex(q, x => !Craft.IsWeapon(x)); if (free >= 0) _player.ActiveSlot = free; }
-    }
+    void IUiHost.Equip(string id) => _player.Equip(id);
     void IUiHost.Place(string kit) => PlaceStation(kit);
     void IUiHost.Read(string id)
     {

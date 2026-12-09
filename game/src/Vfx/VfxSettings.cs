@@ -32,6 +32,12 @@ public sealed class VfxSettings
     public int Quality = 2;
     /// <summary>Boden-Kollision der Teilchen (eine Höhenfeld-Kollision, die der Kamera folgt).</summary>
     public bool ParticleCollision = true;
+    /// <summary>Abgetrennte Körperteile und Brocken als Physikkörper (Ringpuffer, v18 10f: 48).</summary>
+    public int MaxGoreParts = 48;
+    /// <summary>Sekunden, die ein Teil liegen bleibt.</summary>
+    public float GorePartLife = 90f;
+    /// <summary>Platzhalterformen für Teile ohne eigenes Modell zeigen (QS: aus, bis die AAB-Teile über PartMesh da sind).</summary>
+    public bool PlaceholderParts = false;
 
     public float AmountScale => Quality switch { 0 => 0.35f, 1 => 0.6f, 3 => 1f, _ => 0.85f };
     public float BloodScale => Gore switch { 0 => 0f, 1 => 0.4f, _ => 1f };
@@ -65,6 +71,8 @@ public sealed class VfxSettings
         DecalLife = Math.Clamp(DecalLife, 0f, 7200f);
         Gore = Math.Clamp(Gore, 0, 2);
         Quality = Math.Clamp(Quality, 0, 3);
+        MaxGoreParts = Math.Clamp(MaxGoreParts, 0, 128);
+        GorePartLife = Math.Clamp(GorePartLife, 5f, 600f);
     }
 
     /// <summary>user://balance/vfx.json lesen oder mit Startwerten anlegen.</summary>
