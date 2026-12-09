@@ -85,3 +85,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:17 Berlin: PR #76 Dachrinnen/Fallrohre (Block-Designer bbf821b2, 195/195): eigene Formenbilder + S-Anschluss + QS_CHECK angefordert; Code-QS angefragt durch Lieferant.
 - 9.12. 12:17 Berlin: #70 31a35cd2: Daumen R4b über runden Stiel Ø 32 mm → Bild-QS, Maßstab, Code-QS (Delta ab b4ee31c2).
 - 9.12. 12:17 Berlin: Musterhaus g9tovz 33bc6615: Code-P1 R1i behoben (Formbausatz-Test über PlayerMats – Lord-Ja 11:15Z auf POI-Karte; Generator-Stoffe aus Inventory; LIZENZEN 9 glb Fab Standard; vfx .uid raus). Code-QS-Nachprüfung mit R1j.
+- 9.12. 12:18 Berlin: Code-QS #74 91f97633 FREI (FlattenRim nach Erosion/Seen/Flüssen, nur Randzone, 23/23). Standard 3.0 bleibt (meine Entscheidung). Offen #74: Bild-QS/Bau/Welt-P1 von 7b8086c9 (Wasserstreifen, See Hütte, Felsband, Inneres-Nachweis) auf neuem Kopf, TestRunner-Konflikt mit main (#75).
