@@ -56,3 +56,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 13:30 Berlin: Discord 404–408 gesendet (#76).
 - 9.12. 13:35 Berlin: Fassade A3b ba4c4dc3 Bild-QS FREI (Lücke 10/13/15 = Reifen lesbar). Musterhaus außen ohne Bild-P1; Endfreigabe erst im Ganzen mit R1j (innen + #63 + ErdFleck auf main/im Stand).
 - 9.12. 13:36 Berlin: main 1ed0b4e7 = merge-tree(2830fad7, #76 01616b52) TREE_OK. P2 Waffen: LoadSwingClip NullRef ohne Import → Null-Check.
+- 9.12. 13:40 Berlin: #77 0c2d73e6 Liste P GESPERRT (+0,184 ms GPU) → TA backt Risse in Textur. Discord 409/410 Leistungsprüfer. LP-17 Startfreeze 52 ms erneut.
