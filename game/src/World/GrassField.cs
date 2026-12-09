@@ -160,7 +160,7 @@ public partial class GrassField : Node3D
         if (_rissA == null || wear < 0.45f) return 0;
         float alt = Mathf.SmoothStep(0.1f, 0.9f, wear);
         int ta = Texel(x, z, _rissNa), tb = Texel(x, z, _rissNb);
-        float k1 = _rissA[ta] / 255f * 0.25f, sd = _rissA[ta + 1] / 255f - 0.5f;
+        float k1 = MathF.Abs(_rissA[ta] / 255f - 0.5f) * 0.5f, sd = _rissA[ta + 1] / 255f - 0.5f;
         float g = 0;
         if (_rissB[tb] / 255f >= 0.72f - 0.45f * alt) g = Math.Clamp(1f - k1 / 0.12f, 0, 1);
         if (wear > 0.6f) g = MathF.Max(g, 0.7f * Math.Clamp(1f - MathF.Abs(sd) / 0.08f, 0, 1));

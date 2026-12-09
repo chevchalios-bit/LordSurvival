@@ -333,7 +333,7 @@ void fragment() {
 			}
 		}
 		float hs = n0.b - 0.5;   // Scanhöhe −0,5..0,5
-		float seal = 0.0, k1m = 1.0, pot_wall = 0.0;
+		float seal = 0.0, k1m = 1.0, pot_wall = 0.0, crack_tief = 1.0;
 		if (nah_d > 0.0 && wear > 0.08) {
 			vec4 ta = textureGrad(asph_a, p / 64.0, dwx / 64.0, dwy / 64.0);
 			vec4 tb = textureGrad(asph_b, p / 64.0, dwx / 64.0, dwy / 64.0);
@@ -342,7 +342,7 @@ void fragment() {
 			// Bild-QS R5 P1: kein stumpfes Ende/kein gleichmäßiger Strang. Breite schwankt längs, ungegatete Kanten als Haarriss
 			// weiter, damit ein Riss ausläuft statt abzubrechen
 			float r_b = (0.012 + 0.02 * alt) * mix(0.25 + 0.3 * alt, 1.0, r_gate) * (0.5 + 0.9 * kt.a);
-			k1m = max(ta.r * 0.25 + hs * 0.012, 0.0);   // Rissflanke folgt dem Splitt (gezackt statt glatter Linie)
+			k1m = max(abs(ta.r - 0.5) * 0.5 + hs * 0.022 + (kt.b - 0.5) * 0.008 + (kt.r - 0.5) * 0.006, 0.0);   // R9 P1: Splitt + zwei Kornlagen gegen den 3-cm-Rastertakt (Perlenkette)   // Rissflanke folgt dem Splitt (gezackt statt glatter Linie)
 			// Bild-QS R8 P1: harte Rissflanke statt Verlauf über die ganze Breite (wirkte wie Airbrush). Halbbreite hw, Kantenglättung
 			// nur über ein Pixel; unter Pixelgröße bleibt der Riss pixelbreit und wird über die Deckung schwächer.
 			// Breite 1,4–3,2 cm (unter ~1,4 cm zerfällt der Riss am 3-cm-Abstandsraster in Punkte); schwankt längs (~2 m Wellen), damit ein gegateter Riss am Knoten meist schon dünn ausläuft
@@ -362,6 +362,7 @@ void fragment() {
 				riss2 = 0.6 * (1.0 - smoothstep(0.0, 0.025, k2 + hs * 0.04)) * netz_f * smoothstep(0.38, 0.5, wr(p * 1.1 + vec2(8.0, 8.0)) + hs * 0.35 + (kt.a - 0.5) * 0.3);   // Linien abschnittsweise (R7 P2: fern zu gleichmäßig)
 			}
 			crack = max(riss1, riss2 * 0.8) * smoothstep(0.08, 0.3, wear) * nah_d;
+			crack_tief = riss1 >= riss2 * 0.8 ? 1.0 - clamp(k1m / max(hw, 0.002), 0.0, 1.0) : 0.8;
 			// Zellen ~3 m: seltene Zellen = Flickstelle (gerade Kante, Bitumenfuge), Zellpunkt = Schlagloch (nur alte Straßen)
 			float h4 = tb.g;
 			pot_rich = tb.ba * 2.0 - 1.0;
@@ -418,7 +419,7 @@ void fragment() {
 			worn = mix(worn, s0.rgb * 0.55 * (asphalt / vec3(0.050, 0.046, 0.041)), seal * (1.0 - flick));   // Verguss: dunkles Bitumen mit Scankorn
 			worn *= 1.0 - 0.2 * (1.0 - smoothstep(0.004, 0.009 + 0.006 * kt.r, k1m - 0.008 * alt)) * smoothstep(0.08, 0.3, wear) * nah_d * (1.0 - seal);   // schmale ausgebrochene Schulter, bröselig
 		}
-		worn = mix(worn, vec3(0.010), crack);
+		worn = mix(worn, mix(vec3(0.022, 0.02, 0.018) * (0.7 + 0.6 * kt.r), vec3(0.005), smoothstep(0.05, 0.55, crack_tief)), crack);   // Tiefe: Flanke grau-bröselig, Mitte schwarz (R9 P2)
 		worn = mix(worn, grass * 0.22, crack * smoothstep(0.6, 0.95, wear) * smoothstep(0.62, 0.8, kt.g) * smoothstep(0.4, 0.7, kt.r) * 0.6);   // Moos nur fleckig im Riss (R5: grüner Schlauch); Halme kommen aus GrassField
 		worn = mix(worn, worn * 0.82, pot_rim * (0.6 + 0.4 * kt.r));             // ausgebrochener Rand (R5 P2: 0,55 wirkte wie Brandfleck)
 		// Schlaglochgrund (Bild-QS R4 P1-4: nach dem Backen glatte braune Teller): Korn ungedämpft, grober Splitt, nasse Senke dunkler

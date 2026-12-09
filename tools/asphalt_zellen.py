@@ -2,7 +2,7 @@
 """Asphalt-Zellkarten für terrain.gdshader (Leistungsprüfer #77: Rechen-Voronoi kostete +0,18–0,22 ms GPU).
 
 Erzeugt nahtlos kachelnde Karten nach game/assets/materials/strasse/:
-  asph_a.png  2048² über 64 m (3,1 cm/px): R Rissabstand (m/0,25), G Flickkante vorzeichenbehaftet (0,5 + m),
+  asph_a.png  2048² über 64 m (3,1 cm/px): R Rissabstand vorzeichenbehaftet (0,5 + m/0,5; Bild-QS R9: unvorzeichenbehaftet gab am 3-cm-Raster eine Perlenkette), G Flickkante vorzeichenbehaftet (0,5 + m),
               B Flickfugen-Abstand (m/0,25), A Abstand zum Zellpunkt (m/1,0)
   asph_b.png  1024² über 64 m: R Rissgate je Kante (7-m-Zellen), G h4 (3-m-Zelle), B/A Richtung Zellpunkt→Pixel (×0,5+0,5)
   asph_korn.png 1024² über 4 m (4 mm/px): R Korn 2,5 cm, G Korn 8 cm, B Splitt, A Schlagloch-Ausfransung
@@ -64,7 +64,8 @@ def zellen(x, y, per, seed):
     hk = hash2(np.minimum(i1, i2), np.maximum(i1, i2), seed + 5)
     d1 = np.sqrt(m1)
     rx, ry = -r1x / np.maximum(d1, 1e-5), -r1y / np.maximum(d1, 1e-5)
-    return kante, h, d1, rx, ry, h2, hk
+    vz = np.where(i1 < i2, 1.0, -1.0)   # Seite der Kante: kleinere Zell-Nr. positiv → vorzeichenbehafteter Abstand, linear filterbar
+    return kante, h, d1, rx, ry, h2, hk, vz
 
 
 def gitter(n, laenge):
@@ -84,20 +85,20 @@ def main():
         # Risse: 9 Zellen je 64 m, leicht verzerrt (wr mit 58 Gitterpunkten je Periode ≈ p·0,9)
         wx = (wr(X * 58 / P, Y * 58 / P, 58, 11) - 0.5) * 0.12
         wy = (wr(X * 58 / P + 7, Y * 58 / P + 3, 58, 12) - 0.5) * 0.12
-        k1, _, _, _, _, _, hk1 = zellen(X * 9 / P + wx, Y * 9 / P + wy, 9, 21)
-        k4, h4, d4, rx, ry, h4b, _ = zellen(X * 21 / P, Y * 21 / P, 21, 31)
+        k1, _, _, _, _, _, hk1, vz1 = zellen(X * 9 / P + wx, Y * 9 / P + wy, 9, 21)
+        k4, h4, d4, rx, ry, h4b, _, _ = zellen(X * 21 / P, Y * 21 / P, 21, 31)
         cell1, cell4 = P / 9, P / 21
         # Flickstellen (Lord 9.12. 15:42 Qualität wie Scan): eigene, kleinere Zellen (40 je 64 m ≈ 1,6 m), Kanten verzerrt, ~4,5 %.
         # G = vorzeichenbehafteter Abstand zur Flickkante in m (0,5 + d/0,5); Kante nur zwischen Flick und Nicht-Flick.
         fwx = (wr(X * 29 / P + 2, Y * 29 / P, 29, 51) - 0.5) * 0.5
         fwy = (wr(X * 29 / P, Y * 29 / P + 5, 29, 52) - 0.5) * 0.5
-        kf, hf, _, _, _, hf2, _ = zellen(X * 40 / P + fwx, Y * 40 / P + fwy, 40, 61)
+        kf, hf, _, _, _, hf2, _, _ = zellen(X * 40 / P + fwx, Y * 40 / P + fwy, 40, 61)
         f1 = np.mod(hf * 13.7, 1.0) >= 0.955
         f2 = np.mod(hf2 * 13.7, 1.0) >= 0.955
         kd = k4 * cell4
         sd = np.where(f1 != f2, kf * (P / 40), 0.5) * np.where(f1, 1.0, -1.0)
         if name == "a":
-            img = np.dstack([u8(k1 * cell1 / 0.25), u8(0.5 + sd / 0.5 * 0.5), u8(kd / 0.25), u8(d4 * cell4 / 1.0)])
+            img = np.dstack([u8(0.5 + np.clip(vz1 * k1 * cell1, -0.25, 0.25) / 0.5), u8(0.5 + sd / 0.5 * 0.5), u8(kd / 0.25), u8(d4 * cell4 / 1.0)])
         else:
             img = np.dstack([u8(hk1), u8(h4), u8(rx * 0.5 + 0.5), u8(ry * 0.5 + 0.5)])
         Image.fromarray(img, "RGBA").save(os.path.join(OUT, f"asph_{name}.png"), optimize=True)
