@@ -1169,6 +1169,7 @@ public static partial class PoiBlocks
             p.Extra.RemoveAll(e => e.c.y >= cut);
             p.Props.RemoveAll(e => e.c.Y - e.s.Y / 2 >= cut); p.Litter.RemoveAll(e => e.c.Y - e.s.Y / 2 >= cut);
             p.Deko.RemoveAll(e => e.pos.Y >= cut); p.Leaves.RemoveAll(e => e.y >= cut);
+            p.ExtraCrates.RemoveAll(e => e.Item1.Y >= cut); p.Sleepers.RemoveAll(e => e.Item1.Y >= cut);
         }
         st.HausTag = Structure.HausHash(new Vector3(b.Center.X, 0, b.Center.Y));   // Haus-Kennung je Gebäude für den Shader (CUSTOM0.g, TA Lackfarbe), nur Optik
         var ids = new Dictionary<(int, int, int), int>();
