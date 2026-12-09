@@ -1244,7 +1244,16 @@ public static partial class PoiBlocks
                 float yaw = MathF.Atan2(-dir.Y, dir.X), pitch = MathF.Atan2(rise, len), slope = MathF.Sqrt(len * len + rise * rise);
                 const float hr = 0.95f;
                 var mid = pos + d3 * (len / 2) + new Vector3(0, rise / 2 + hr, 0);
-                st.BoxYaw(Mat.Wood, mid, new Vector3(slope + 0.1f, 0.05f, 0.06f), yaw, pos.Y, false, pitch);   // Längsachse x: Piece.Rot = Gieren um y, dann Neigen um z
+                if (!(a.Length > 4 && a[4] == "nur")) st.BoxYaw(Mat.Wood, mid, new Vector3(slope + 0.1f, 0.05f, 0.06f), yaw, pos.Y, false, pitch);   // Längsachse x: Piece.Rot = Gieren um y, dann Neigen um z
+                // Wange (Bild-QS/Ober-QS R1c): geschlossene Seitenwange von der Zellstufe unter dem Lauf bis knapp über die Auftritte,
+                // deckt die Dreiecke zwischen hohler Laufunterseite und Verschlag; senkrechte Höhe 1,1 m, Mitte 0,45 m unter der Stufenlinie
+                if (a.Length > 3 && a[3] == "wange")
+                {
+                    float hv = 1.1f, hp = hv * len / slope;   // senkrecht → quer zur Neigung
+                    var wm = pos + d3 * (len / 2) + new Vector3(0, rise / 2 - 0.45f, 0) - new Vector3(dir.Y, 0, -dir.X) * 0f;
+                    st.BoxYaw(Mat.Wood, wm, new Vector3(slope, hp, 0.03f), yaw, pos.Y, true, pitch);
+                }
+                if (a.Length > 4 && a[4] == "nur") continue;
                 int n = (int)MathF.Round(len * 3);   // eine Stufe je 1/3 m
                 for (int i = 0; i <= n; i++)
                 {

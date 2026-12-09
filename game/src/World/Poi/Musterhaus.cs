@@ -131,6 +131,7 @@ internal static class Musterhaus
         {
             var (hx, hz) = L(7, 10);
             p.Deko.Add((new Vector3(hx + 0.06f, Y, hz), new Vector2(0, -1), "handlauf:3:3"));
+            p.Deko.Add((new Vector3(hx - 0.02f, Y, hz), new Vector2(0, -1), "handlauf:3:3:wange:nur"));
         }
 
         // Satteldach, First längs (z), Giebel zur Straße und nach hinten; Dachboden mit Giebelfenster vorn
