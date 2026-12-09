@@ -34,6 +34,10 @@ uniform float zellgroesse = 0.9;           // Zellen des Zufallsgitters in Kache
 uniform vec3 farbe = vec3(1.0);            // linearer Faktor (keine Farbumrechnung)
 uniform float ton_streuung = 0.07;         // weicher Helligkeitsverlauf über mehrere Kacheln (muster 1), ohne Stufen an Kachelkanten
 uniform float makro_staerke = 0.10;
+// Bild-QS Musterhaus R1m P1: Brettfugen im Scan (Albedo ~0, Scan-AO ~0) renderten reinschwarz. Fugen bleiben dunkel,
+// streuen aber noch Licht: weiche Untergrenze für Scan-Albedo (linear, vor farbe) und Scan-AO.
+uniform float fugen_albedo_min = 0.0;   // je Material (ScanDef.FugeMin), 0 = aus
+uniform float fugen_ao_min = 0.0;
 uniform float flecken = 0.18;
 uniform float scan_flecken_weg = 0.0;      // 0..1: Flecken des Scans entfernen (Blech: Rost wiederholt sich sonst je Meter)              // Schmutz-/Fleckenebene in Weltkoordinaten, nicht am Raster: bricht sichtbare Wiederholung
 uniform float schmutz = 0.35;              // Schmutz und Regenläufer an Wänden
@@ -195,6 +199,12 @@ void fragment() {
 		nw += vec3(t.x + n.x, t.y + n.y, abs(t.z) * n.z) * bw.z;
 	}
 	nw = normalize(nw);
+	if (fugen_albedo_min > 0.0) {   // Helligkeit statt Kanal anheben (Farbton bleibt, Code-QS P1), Faktor höchstens 4
+		float l_alb = dot(alb, vec3(0.2126, 0.7152, 0.0722));
+		alb *= clamp(fugen_albedo_min / max(l_alb, 1e-4), 1.0, 4.0);
+		alb = max(alb, vec3(fugen_albedo_min * 0.5) * vec3(1.12, 1.0, 0.88));   // reinschwarze Texel: warm-dunkel
+		orm.r = max(orm.r, fugen_ao_min);
+	}
 
 	// Großräumige Variation (je Gebäude und Wandabschnitt) und Verwitterung an Wänden
 	float mk = vnoise(wpos.xz * 0.06 + wpos.y * 0.02) - 0.5;
