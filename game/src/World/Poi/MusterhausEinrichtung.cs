@@ -10,7 +10,7 @@ namespace LordSurvival.World;
 /// Ersetzt die Einrichtung aus Musterhaus.Einrichtung (Kamin/Ruß bleibt dort, weil er zum Bau gehört). Alles mit echten Modellen:
 /// Möbel aus game/assets/moebel_muster/ ("m:"), Kleinkram gezielt je Raum aus dem Deko-Satz PR #63 ("dm:<teil>"), damit jede Art
 /// in jedem Raum eine andere Variante zeigt (Lord 9.12. 06:00 S-Vielfalt). Fehlt ein Modell, entfällt das Teil (keine Platzhalterkästen),
-/// nur das Kinderbett bleibt bis zur Lieferung als PoiFurniture-Teile.
+/// Kinderbett seit 9.12. als Modell (Ober-QS-Endfreigabe R2).
 ///
 /// Leitbild „fluchtartig verlassen“ (GEGEN_STERIL S18, 7 Days, Zielbild 04): Der Tisch ist für drei gedeckt, ein Stuhl liegt um, im Flur
 /// stehen Kartons halb gepackt, Bretter zum Vernageln lehnen an der Treppe, Bücher sind aus dem Regal gefallen, Bilder hängen schief
@@ -168,7 +168,7 @@ internal static class MusterhausEinrichtung
         // ---- Kinderzimmer (x 4,625–8,375, z 0,625–5,375), Tür z 5 bei x 5 (S13), Fenster Ost z 2–3, Giebel x 6–7
         // Einzelbett 1×2 an Innenwand und Giebel (Platzhalter, bett_einzel gesperrt), Spielzeugtruhe 1×1 am Giebel (x 7), Schreibtisch 2×1 an der
         // Ostwand (z 3–4) mit Hocker 1×1 davor, Bank 1×1 an der Ostwand (z 1). Laufweg Tür (x 6–7) → Bett über die Zellen x 5–6, z 4–3 frei.
-        Furn("Bett", R(4.645f, 0.645f, 5.545f, 2.595f), 0.5f, N, fu, "Kinderbett");      // 1×2 (0,90 × 1,95), Modell folgt
+        M("kinderbett", 4.625f + Wand + 0.49f, fu, 1.625f, E);                         // 1×2 (bunkBed), Längsseite an der Wand x 4, Zellen z 0–1
         M("kiste_holz_intakt", 7.5f, fu, 0.625f + Wand + 0.337f, S);
         M("schreibtisch_2", 8.375f - Wand - 0.349f, fu, 4.0f, Wd);
         M("hocker", 8.375f - 1.5f, fu, 3.5f, E);
