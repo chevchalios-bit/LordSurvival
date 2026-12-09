@@ -91,3 +91,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:19 Berlin: Discord #73 394–399 gesendet (1 Nachricht).
 - 9.12. 12:19 Berlin: main 0a296260 = merge-tree(d71955a0, #73 fa792fde) TREE_OK.
 - 9.12. 12:19 Berlin: Code-QS #70 31a35cd2 FREI (Physik-Interpolation im Spiel ohne Wirkung, Normalen, LIZENZEN berichtigt). #70 wartet nur noch auf Bild-QS-P1 Hautkeil Ego 0,7 + Ruhe rund.
+- 9.12. 12:20 Berlin: Bild-QS #70 Ruhe rund FREI. #70 einziger offener P1: Daumenkeil Ego 0,7 s (im Regie-Clip, Regie baut nach, dann nur Clip-Tausch).
