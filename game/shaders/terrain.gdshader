@@ -325,8 +325,12 @@ void fragment() {
 		vec4 s0 = vec4(0.0), n0 = vec4(0.5, 0.5, 0.5, 1.0);
 		if (asph_scan_aktiv) {
 			float sh = smoothstep(0.35, 0.65, clamp((n_mid - 0.55) / 0.53, 0.0, 1.0));
-			s0 = mix(textureGrad(asph_scan_alb, vec3(su, 0.0), gx, gy), textureGrad(asph_scan_alb, vec3(su2, 0.0), R * gx, R * gy), sh);
-			n0 = mix(textureGrad(asph_scan_nrm, vec3(su, 0.0), gx, gy), textureGrad(asph_scan_nrm, vec3(su2, 0.0), R * gx, R * gy), sh);
+			// Code-QS #77 R7 P2: je Pixel nur die nötige Lage, beide nur im Übergangsband (sh zwischen 0 und 1)
+			if (sh < 0.999) { s0 = textureGrad(asph_scan_alb, vec3(su, 0.0), gx, gy); n0 = textureGrad(asph_scan_nrm, vec3(su, 0.0), gx, gy); }
+			if (sh > 0.001) {
+				vec4 sb = textureGrad(asph_scan_alb, vec3(su2, 0.0), R * gx, R * gy), nb = textureGrad(asph_scan_nrm, vec3(su2, 0.0), R * gx, R * gy);
+				s0 = sh < 0.999 ? mix(s0, sb, sh) : sb; n0 = sh < 0.999 ? mix(n0, nb, sh) : nb;
+			}
 		}
 		float hs = n0.b - 0.5;   // Scanhöhe −0,5..0,5
 		float seal = 0.0, k1m = 1.0, pot_wall = 0.0;
