@@ -59,3 +59,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 16:18 Berlin: main 0e497722 = 43468a47 + #82 a8a80919 geprüft.
 - 9.12. 16:23 Berlin: #77 R8 22c75286: Code-QS Delta FREI (Rauschen +≤3 wr() nah, Tageslauf). Bild-QS GESPERRT P1 Verguss unverändert breit/verwischt trotz „behoben“; Netzrisse/Schlagloch/Bankett FREI; P2 Bankett gleichförmig. TA: beheben oder Verguss auf R7 zurück.
 - 9.12. 16:47 Berlin: #77 R9 ed518d1e: Code-QS FREI (+4 wr nah seit R7, Tageslauf). Bild-QS GESPERRT P1 Rissflanke Perlenkette/Stempeltakt; Bankett UNGEPRÜFT (Nahbild fehlt); P2 Rissinneres flach, Schulter unsichtbar.
+- 9.12. 16:51 Berlin: ENDFREIGABE kinderbett R2 (Maßstab/Bau-Welt R69f/Bild-QS FREI; Lizenz Fab gratis Megascans). Discord 425. P2 Kopfteil Gegenlicht dunkel.
