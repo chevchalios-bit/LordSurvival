@@ -84,3 +84,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:16 Berlin: #73 fa792fde: Asphalt ausgelagert (eigener PR später mit _roadKind), #73 nur Wege/Pfützen (Bild-QS R3 FREI). Code-QS: Straßenzweig = main? Liste P Messwert weiter beim Leistungsprüfer eingeplant.
 - 9.12. 12:17 Berlin: PR #76 Dachrinnen/Fallrohre (Block-Designer bbf821b2, 195/195): eigene Formenbilder + S-Anschluss + QS_CHECK angefordert; Code-QS angefragt durch Lieferant.
 - 9.12. 12:17 Berlin: #70 31a35cd2: Daumen R4b über runden Stiel Ø 32 mm → Bild-QS, Maßstab, Code-QS (Delta ab b4ee31c2).
+- 9.12. 12:17 Berlin: Musterhaus g9tovz 33bc6615: Code-P1 R1i behoben (Formbausatz-Test über PlayerMats – Lord-Ja 11:15Z auf POI-Karte; Generator-Stoffe aus Inventory; LIZENZEN 9 glb Fab Standard; vfx .uid raus). Code-QS-Nachprüfung mit R1j.
