@@ -209,10 +209,13 @@ public static class Fireplace
     private static StandardMaterial3D _iron, _ember, _charred, _glow;
     private static ImageTexture _firebrick;
     /// <summary>Restlicht im Feuerraum (Ersatz für Streulicht ohne GI) je Einheit Umgebungslicht; Tag ≈ 1, Nacht ≈ 0,08.</summary>
-    public const float RestlichtJeUmgebung = 0.03f;   // 1-m-Feuerraum ist offener und heller als der alte 0,6-m-Raum (Abgleich Rückwand Median 18–30 bei Tag)
+    public const float RestlichtJeUmgebung = 0.024f;   // 1-m-Feuerraum ist offener und heller als der alte 0,6-m-Raum (Abgleich Rückwand Median 18–30 bei Tag)
     private static float Restlicht = RestlichtJeUmgebung;
     /// <summary>Scheite im Restlicht dunkler als die Schamottwand (Holzkohle; Bild-QS 9.12.: Scheite wirkten hellgrau).</summary>
     private const float ScheitRest = 0.27f;
+    /// <summary>Kalte Scheite (Rinde, teils verkohlt) im Restlicht: Rinde ist heller als Holzkohle.</summary>
+    private const float RindeRest = 0.4f;
+    private static StandardMaterial3D _bark;
     /// <summary>Scheite sind ×FireScale vergrößert: Textur entsprechend öfter kacheln, damit Risse und Schollen echte Größe behalten (rundum ganzzahlig).</summary>
     private static Vector3 LogUv => new(MathF.Round(FireScale), FireScale, 1f);
     public static void SetRestlicht(float ambient)
@@ -222,6 +225,7 @@ public static class Fireplace
         Restlicht = e;
         foreach (var lm in _liners.Values) lm.SetShaderParameter("rest", e);
         if (_charred != null) _charred.EmissionEnergyMultiplier = e * ScheitRest;
+        if (_bark != null) _bark.EmissionEnergyMultiplier = e * RindeRest;
         _endgrain?.SetShaderParameter("rest", e);
     }
     private static Material _sootFloor;
@@ -245,6 +249,13 @@ public static class Fireplace
             var cc = Charcoal();
             _charred = new StandardMaterial3D { AlbedoTexture = cc, Roughness = 0.95f, NormalEnabled = true, NormalTexture = _charcoalNormal, NormalScale = 1.2f,
                 EmissionEnabled = true, EmissionTexture = cc, Emission = new Color(0.9f, 0.9f, 0.9f), EmissionEnergyMultiplier = Restlicht * ScheitRest, Uv1Scale = LogUv };
+        }
+        if (_bark == null)
+        {
+            var bt = BarkCharred(_charred.AlbedoTexture.GetImage());
+            _bark = new StandardMaterial3D { AlbedoTexture = bt, Roughness = 0.9f, NormalEnabled = true, NormalTexture = _barkNormal, NormalScale = 1.4f,
+                EmissionEnabled = true, EmissionTexture = bt, Emission = new Color(0.9f, 0.9f, 0.9f), EmissionEnergyMultiplier = Restlicht * RindeRest,
+                Uv1Scale = new Vector3(MathF.Round(FireScale), 1f, 1f) };   // v = ganze Scheitlänge (verkohlte Enden), rundum ganzzahlig
         }
         // Glutrisse und glühende Kohle: nur bei Feuer sichtbar (Kinder von GlutLicht)
         if (_glow == null)
@@ -452,6 +463,53 @@ void fragment() {
     /// verschieden große, längliche Schollen; Risse mit weicher Kante (kein Treppeneffekt), Aschesaum, Normal-Map aus der Höhe.
     /// Liefert zusätzlich die Rissmaske (Risstiefe 0..1, für die Glut).
     /// </summary>
+    /// <summary>
+    /// Einhängepunkt GlutLicht (an/aus): kalte Scheite zeigen Rinde mit verkohlten Stellen und Enden, brennende Holzkohle mit Glutrissen
+    /// (Bild-QS R3: kalt sahen die Scheite wie graue Rohre aus).
+    /// </summary>
+    public static void Burning(Node3D glut, bool on)
+    {
+        if (glut.GetParent()?.GetNodeOrNull<Node3D>("Rost") is not Node3D rost) return;
+        foreach (var c in rost.GetChildren())
+            if (c is MeshInstance3D mi && mi.Name.ToString().Contains("Scheit")) mi.MaterialOverride = on ? null : _bark;
+    }
+
+    /// <summary>
+    /// Rinde (Kiefer/Eiche, längs gefurcht, braun) mit verkohlten Flecken und verkohlten Enden (v = Scheitlänge 0..1, u rundum kachelbar).
+    /// Verkohlte Stellen nehmen die Holzkohle-Textur. Liefert dazu _barkNormal.
+    /// </summary>
+    private static ImageTexture BarkCharred(Image coal)
+    {
+        const int N = 512;
+        var img = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
+        var hgt = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
+        for (int y = 0; y < N; y++)
+            for (int x = 0; x < N; x++)
+            {
+                float v = y / (float)N;
+                // Furchen: längs gestrecktes Rauschen, schmale dunkle Rinnen zwischen Borkenplatten
+                float f = VNoise(x / 8f, y / 60f, 61, 64, 100) * 0.7f + VNoise(x / 4f, y / 22f, 62, 128, 100) * 0.3f;
+                float furche = 1f - Mathf.SmoothStep(0.06f, 0.16f, MathF.Abs(f - 0.5f));
+                float tone = 0.85f + (VNoise(x / 32f, y / 90f, 63, 16, 100) - 0.5f) * 0.4f;
+                var bark = new Color(0.42f, 0.27f, 0.15f) * tone;
+                bark = bark.Lerp(new Color(0.07f, 0.05f, 0.035f), furche * 0.85f);
+                // verkohlt: Flecken (unten am Scheit, wo es auflag) und beide Enden
+                float spot = VNoise(x / 64f, y / 80f, 64, 8, 100);
+                float ends = MathF.Max(Mathf.SmoothStep(0.16f, 0.04f, v), Mathf.SmoothStep(0.84f, 0.96f, v));
+                float ch = MathF.Max(Mathf.SmoothStep(0.62f, 0.74f, spot), ends);
+                var c = bark.Lerp(coal.GetPixel(x, y), ch);
+                img.SetPixel(x, y, c);
+                float h = 1f - furche * 0.8f + (tone - 0.85f) * 0.5f;
+                hgt.SetPixel(x, y, new Color(h, h, h));
+            }
+        img.GenerateMipmaps();
+        hgt.BumpMapToNormalMap(5f);
+        hgt.GenerateMipmaps();
+        _barkNormal = ImageTexture.CreateFromImage(hgt);
+        return ImageTexture.CreateFromImage(img);
+    }
+    private static ImageTexture _barkNormal;
+
     /// <summary>Wertrauschen 0..1, bilinear, kachelbar mit Periode pu × pv Zellen.</summary>
     private static float VNoise(float u, float v, int seed, int pu, int pv)
     {
@@ -651,7 +709,7 @@ void fragment() {
         p.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.36f, 0.04f, 0.26f), Material = _ember }, Position = new Vector3(0, y + 0.02f, -0.05f) });   // Asche liegt auf
         for (int k = 0; k < 3; k++)
         {
-            var log = new MeshInstance3D { Mesh = LogMesh(k), Position = LogPos(k, y), Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2) };
+            var log = new MeshInstance3D { Name = "Scheit", Mesh = LogMesh(k), MaterialOverride = _bark, Position = LogPos(k, y), Rotation = new Vector3(0, 0.3f * (k - 1), MathF.PI / 2) };   // kalt: Rinde, brennt: Holzkohle (Burning)
             p.AddChild(log);
             _endgrain ??= EndGrain(false);
             foreach (float e in new[] { -0.2104f, 0.2104f })

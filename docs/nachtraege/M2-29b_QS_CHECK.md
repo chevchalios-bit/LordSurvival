@@ -66,3 +66,9 @@ Bilder: `lordsurvival/bilder/M2-29b_kamin_1x1/r3_<fall>/`, alle Kameras ≤ 3 m:
 
 ## Liste P (Leistung, fertiger Kamin ohne VFX-Feuer)
 47 Zeichenaufrufe, 3.482 Dreiecke (FireplaceTest misst und meldet). Blockkamin-Einsatz: nur Rost, Scheite, Glut und Ruß-Flächen (≤ 35 Aufrufe). VFX-Feuer laut VfxFire: 4 Flammenkarten, 14 Funken, 64 Rauchpartikel, 2 Lichter ohne Schatten.
+
+## Bild-QS Runde 4 (9.12.)
+Bilder: `lordsurvival/bilder/M2-29b_kamin_1x1/r4_<fall>/` (fertig/bloecke × kalt/brennt; nah 1,6 m, seite 1,5 m, oben, scheite 0,9 m). Runde 3 in `runde3/`.
+- P1 Rückwand: gemessen im Spielbild `r4_fertig_kalt_nah.jpg`, Ausschnitt x 740–960, y 250–370 (1600 × 900, nur Rückwand): Median 21; Blockkamin `r4_bloecke_kalt_nah.jpg` gleicher Ausschnitt: 20. Restlicht 0,024 je Umgebung.
+- P1 kalte Scheite: eigenes Material „Rinde“ (braune Borke mit Längsfurchen, verkohlte Flecken und verkohlte Enden); brennend wechseln sie auf Holzkohle mit Glutrissen (Fireplace.Burning über GlutLicht).
+- P1 Maßstabsfigur steht jetzt seitlich vor dem Kamin (x −1,6 m), verdeckt keine Laibung.
