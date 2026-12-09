@@ -16,7 +16,7 @@ public static class MusterhausTest
     {
         var res = new List<(string, bool, string)>();
         int noRoad = 0; float maxZuf = 0, maxWeg = 0; (string ort, float zuf, float weg)? vorschau = null;
-        int n = 0, bad = 0, fire = 0, felder = 0, rinneOk = 0; float auslaufMax = 0; var rinneFehler = new List<string>();
+        int n = 0, bad = 0, fire = 0, felder = 0, rinneOk = 0; float auslaufMax = 0, zkMin = 99, wandSpalt = 0; int geraete = 0; var rinneFehler = new List<string>();
         BShape S(string k) => (BShape)Blocks.Find(k); float fuss = 0, eck = 0; int enden = 0; var fails = new List<string>();
         var keepPlinth = PoiBlocks.PreviewPlinth; PoiBlocks.PreviewPlinth = null;
         try
@@ -40,6 +40,16 @@ public static class MusterhausTest
                     bool free = !p.Cells.ContainsKey(fc) && !p.Cells.ContainsKey(oc) && p.Cells.ContainsKey((fc.Item1, p.Yg - 1, fc.Item3))
                         && !p.Props.Any(pr => new Aabb(pr.c - pr.s / 2, pr.s).Intersects(box));
                     if (free) fire++;
+                    // Haustechnik an der Wand (Ober-QS 9.12.): Rückseite ohne Spalt an der Außenwand, Zählerkasten Unterkante ≥ 1,5 m über Gelände (M-44)
+                    foreach (var (pos, dir, set) in p.Deko.Where(d => d.Item3 is "m:klima_wand" or "m:klima_wand_rost" or "m:sat_schuessel" or "m:zaehlerkasten"))
+                    {
+                        geraete++;
+                        float half = set switch { "m:sat_schuessel" => 0.413f, "m:zaehlerkasten" => 0.115f, _ => 0.187f };
+                        float face = dir.X < 0 ? p.X0 + 0.375f : dir.X > 0 ? p.X1 + 0.625f : p.Z0 + 0.375f;
+                        float back = (dir.X != 0 ? pos.X : pos.Z) - (dir.X != 0 ? dir.X : dir.Y) * half;
+                        wandSpalt = MathF.Max(wandSpalt, MathF.Abs(back - face));
+                        if (set == "m:zaehlerkasten") zkMin = MathF.Min(zkMin, pos.Y - w.Height(pos.X + dir.X * 0.3f, pos.Z + dir.Y * 0.3f));
+                    }
                     // Dachrinnen (§7, PR #76): an jeder Traufe Rinnenende an beiden Enden, je Ende Ablauf + Fallrohr bis unten, kein dpu_2 ohne Rinne
                     {
                         int ye = p.Yg + Musterhaus.Geschoss + PoiBlocks.StoreyCells - 1;
@@ -81,6 +91,8 @@ public static class MusterhausTest
             $"{n} Bauplätze in 3 Seeds, {felder} Felder, Fußspalt max {fuss * 100:0} cm, Eckspalt max {eck * 100:0} cm, offene Enden {enden}{(fails.Count > 0 ? "; " + string.Join("; ", fails.Take(3)) : "")}"));
         res.Add(("Musterhaus Dachrinnen geschlossen (Rinnenenden, 4 Fallrohre bis unten, S-Anschluss)", n >= 3 && rinneOk == n,
             $"{rinneOk} von {n} Häusern vollständig, Auslauf max {auslaufMax * 100:0} cm über Gelände{(rinneFehler.Count > 0 ? "; " + string.Join("; ", rinneFehler.Take(3)) : "")}"));
+        res.Add(("Musterhaus Haustechnik an der Wand (Spalt ≤ 1 cm, Zählerkasten Unterkante ≥ 1,5 m)", n >= 3 && geraete >= n && wandSpalt <= 0.01f && zkMin >= 1.5f,
+            $"{geraete} Geräte in {n} Häusern, Wandspalt max {wandSpalt * 100:0.0} cm, Zählerkasten Unterkante min {zkMin:0.00} m über Gelände"));
         res.Add(("Musterhaus Brennzelle 1 × 1 × 1 m frei (S-Feuerstelle)", n >= 3 && fire == n, $"{fire} von {n} frei"));
         res.Add(("Musterhaus: Haustürseite zur Straße, Einfahrt (volle Breite) und Haustürweg bis auf die Straße (S-Straße, Vorschau-Bauplatz)",
             vorschau is { zuf: >= 0, weg: >= 0 },
