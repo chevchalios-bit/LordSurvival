@@ -123,7 +123,14 @@ internal static class Musterhaus
             p.Leaves.Add((new Vector2(x + 0.5f, z + 0.5f), alongX ? new Vector2(0, 1) : new Vector2(1, 0), y, true));
             Zarge(x, z, y, alongX);
         }
-        foreach (var (dx, dz) in doors) Zarge(dx, dz, Y, dz == p.Z0 || dz == p.Z1);
+        foreach (var (dx, dz) in doors)
+        {
+            bool ax = dz == p.Z0 || dz == p.Z1;
+            Zarge(dx, dz, Y, ax);
+            // Seitenstücke der Zarge an Außentüren: deckt die Stirn der gestrichenen Außenschalung in der Laibung (R1l)
+            foreach (float sgn in new[] { -1f, 1f })
+                p.Props.Add((new Vector3(dx + 0.5f + (ax ? sgn * 0.475f : 0), Y + 1.0f, dz + 0.5f + (ax ? 0 : sgn * 0.475f)), ax ? new Vector3(0.05f, 2.0f, 0.27f) : new Vector3(0.27f, 2.0f, 0.05f), "Tuerzarge", Mat.Wood));
+        }
         // Bild-QS R1k P1 (Durchsicht über dem Türblatt): Blatt 1,92 m hoch, Öffnung 2,00 m. Zargen-Kopfstück 5 cm unter dem Sturz über die
         // ganze Wanddicke schließt den Streifen (Türblatt schlägt darunter an)
         void Zarge(int x, int z, int y, bool alongX)
