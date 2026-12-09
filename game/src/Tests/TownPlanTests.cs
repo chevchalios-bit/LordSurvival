@@ -178,7 +178,8 @@ public static partial class TestRunner
             if (planDir != null && Array.IndexOf(TownSeeds, seed) < 6)
             {
                 Directory.CreateDirectory(planDir);
-                foreach (var s in w.Settlements.Where(x => x.Type is SettlementType.Town or SettlementType.City).Concat(w.Settlements.Where(x => x.Type == SettlementType.Village).Take(2)))
+                foreach (var s in w.Settlements.Where(x => x.Type is SettlementType.Town or SettlementType.City).Concat(w.Settlements.Where(x => x.Type == SettlementType.Village).Take(2))
+                             .Concat(w.Settlements.Where(x => x.Type == SettlementType.Hamlet).Take(2)).Concat(w.Settlements.Where(x => x.Type is SettlementType.Hut or SettlementType.ForestHouse or SettlementType.Farm).Take(3)))
                     TownPlanImage(w, s, Path.Combine(planDir, $"ortsplan_{seed}_{s.Type}_{Safe(s.Name)}.jpg"));
             }
             report.AppendLine($"{seed}: {w.Parcels.Count} Grundstücke, {w.FenceCells.Count} Zaunzellen, Plätze " + string.Join(", ", w.Squares.GroupBy(q => q.Kind).Select(g => $"{g.Key} {g.Count()}")));
@@ -249,7 +250,7 @@ public static partial class TestRunner
     /// <summary>Ortsplan von oben (0,5 m je Pixel): Gelände, Straßen, Plätze, Grundstücke, Zäune, Gebäude nach Art, Garagen.</summary>
     public static void TownPlanImage(WorldGen w, Settlement s, string path)
     {
-        float ext = s.Radius + 40f, mpp = 0.5f;
+        float ext = MathF.Max(s.Radius + 40f, 110f), mpp = 0.5f;
         int px = (int)(ext * 2 / mpp);
         var img = Image.CreateEmpty(px, px, false, Image.Format.Rgb8);
         var o = s.Pos - new Vector2(ext, ext);

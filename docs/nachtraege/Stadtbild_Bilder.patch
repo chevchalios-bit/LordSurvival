@@ -1,8 +1,8 @@
 diff --git a/game/src/Main.cs b/game/src/Main.cs
-index b143e966..66c2e7b5 100644
+index b143e966..b7e5f7f9 100644
 --- a/game/src/Main.cs
 +++ b/game/src/Main.cs
-@@ -337,6 +337,84 @@ public partial class Main : Node3D
+@@ -337,6 +337,99 @@ public partial class Main : Node3D
              }
              GetTree().Quit(); return;
          }
@@ -12,6 +12,7 @@ index b143e966..66c2e7b5 100644
 +            var picks = _w.Settlements.Where(x => x.Type == SettlementType.Town).Take(1).Concat(_w.Settlements.Where(x => x.Type == SettlementType.Village && _w.Squares.Any(q => q.Town == x)).Take(1)).ToList();
 +            bool aerial = !OS.GetCmdlineUserArgs().Contains("--ohne-luftbild");
 +            if (OS.GetCmdlineUserArgs().Contains("--nur-dorf")) picks = picks.Where(x => x.Type == SettlementType.Village).ToList();
++            if (OS.GetCmdlineUserArgs().Contains("--zufahrt")) picks.Clear();
 +            // Maßstabsfigur 1,80 m (docs/MASSSTAB.md) in jedem Bodenbild
 +            MeshInstance3D Fig(Vector2 at)
 +            {
@@ -81,6 +82,20 @@ index b143e966..66c2e7b5 100644
 +                {
 +                    var f7 = Fig(wr.Pos + new Vector2(2.5f, 1.5f)); await Shot($"{tag}_wrack", wr.Pos + new Vector2(9f, 7f), 1.7f, wr.Pos, -0.08f, hour: 14); f7.QueueFree();
 +                }
++            }
++            // S-Straße (Lord 9.12.): Hofzufahrt/Waldweg zu einem Haus im Weiler oder in Einzellage
++            if (OS.GetCmdlineUserArgs().Contains("--zufahrt"))
++            {
++                int n = 0;
++                foreach (var drv in _w.Roads.Where(r => r.Name.StartsWith("Hofzufahrt") || r.Name.StartsWith("Waldweg")).Take(2))
++                {
++                    var hp = drv.Points[0]; var tp = drv.Points[Math.Min(drv.Points.Count - 1, 10)];
++                    var zd = (hp - tp).Normalized();
++                    var eye = hp - zd * 16f + new Vector2(-zd.Y, zd.X) * 3f;
++                    var fz = Fig(hp - zd * 4f);
++                    await Shot($"zufahrt_{welt}_{n++}", eye, 1.7f, hp + zd * 4f, -0.06f, hour: 14); fz.QueueFree();
++                }
++                GetTree().Quit(); return;
 +            }
 +            GetTree().Quit(); return;
 +        }
