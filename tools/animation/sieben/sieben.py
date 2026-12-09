@@ -117,6 +117,7 @@ def sieben_rahmen(fr, S):
     return W, H, seg, p('ForeArm'), p('Arm')
 
 FLV = {}
+BAHN_V = [float(x) for x in os.environ.get('BAHN_V', '0,0,0').split(',')]   # arm7: Arme-Versatz im Kameraraum (Bahn im echten Kameraraum)
 # arm7 R3: eigene geschlossene v2.1-Faust (R4b, fz_<waffe>.glb) statt 7DtD-Fingerwinkel; Stiel = MI/AX dieser Faust
 FZ = json.load(open(os.environ['FZ_REL'])) if os.environ.get('FZ_REL') else {}
 FZW = dict(x.split(':') for x in os.environ.get('FZ_WAFFE', '').split(',') if x)   # 7DtD-Clip -> Waffe (keule/axt/hammer)
@@ -293,11 +294,11 @@ for c7, neu in PAARE:
                     c_ = math.degrees(w_(lh) + w_(ll)) + 4 * max(0.0, bend - ((WMAX_L if s == 'l' else WMAX) - 3 if WMAX else 40)) + float(os.environ.get('SWK', '0.2')) * abs(dg) + (0.5 * abs(dg - SWV[0 if s == 'r' else 1]) if SWV[0 if s == 'r' else 1] is not None else 0)
                     if best is None or c_ < best[0]: best = (c_, dg)
                 SWV[0 if s == 'r' else 1] = best[1]; po.location = Sv + Quaternion(axs, math.radians(best[1])).to_matrix() @ (p0 - Sv); upd()
-            if ((ROLL_L7 and s == 'l' and c7 in BEID7) or (ROLL_R7 and s == 'r')) and c7 in FHALT and ((FHALT[c7], s) in FLV or (FHALT[c7], s) in FL0):
+            if ((ROLL_L7 and s == 'l' and c7 in BEID7) or ((ROLL_R7 or os.environ.get('RKONST')) and s == 'r')) and c7 in FHALT and ((FHALT[c7], s) in FLV or (FHALT[c7], s) in FL0):
                 # arm7: linke Faust um die Stielachse rollen (bleibt auf dem Stiel), bis Handgelenk <= WMAX_L und wenig Hautverdrehung, stetig
                 Fg = wm('hand_' + s) @ FLV.get((FHALT[c7], s), FL0.get((FHALT[c7], s))); C_ = Fg.translation.copy(); A_ = Fg.to_3x3().col[2].normalized(); Z0 = zi.matrix_world.copy()
                 ww_ = lambda a: abs((a + math.pi) % (2 * math.pi) - math.pi); best = None
-                for dg in range(-RLMAX, RLMAX + 1, 5):
+                for dg in ([int(os.environ['RKONST'])] if (s == 'r' and os.environ.get('RKONST')) else range(-RLMAX, RLMAX + 1, 5)):
                     Rq = Matrix.Translation(C_) @ Quaternion(A_, math.radians(dg)).to_matrix().to_4x4() @ Matrix.Translation(-C_)
                     zi.matrix_world = Rq @ Z0; Wn = zi.matrix_world.translation.copy(); hy_ = zi.matrix_world.to_3x3().col[1].normalized()
                     if POL == 'hand' or s == 'l': Ei = Wn - hy_ * P['lowerarm_' + s].length; po.location = Ei + (Ei - (Sv + Wn) / 2).normalized() * 0.3
@@ -380,9 +381,14 @@ for c7, neu in PAARE:
                              handgelenk_grad=round(math.degrees(fa.angle(hy)), 1), reichweite=round((W - wp('upperarm_' + s)).length / (P['upperarm_' + s].length + P['lowerarm_' + s].length), 3),
                              ellbogen_abw_mm=round((wp('lowerarm_' + s) - E7).length * 1000), hk=round(hk, 2), stiel_arm_mm=round(stiel_arm), gelenk_spiel=round(math.degrees(u_.angle(m_)), 1), twist_hand=round(math.degrees((tw_ + math.pi) % (2 * math.pi) - math.pi)), twist_unterarm=round(math.degrees((twl + math.pi) % (2 * math.pi) - math.pi)), schulter_grad=zug, klemm_mm=round(klemm * 1000)))
         Hr = wm('hand_r'); Hl = wm('hand_l'); c_ = Hr @ MI; ax_ = (Hr.to_3x3() @ AX).normalized()
-        bahn_neu.append(dict(mitte=[round(x, 5) for x in b2g(c_ - auge)], achse=[round(x, 5) for x in b2g(ax_)], spitze=[round(x, 5) for x in b2g(c_ + ax_ * 0.35 - auge)],
-                             handgelenk=[round(x, 5) for x in b2g(Hr.translation - auge)], handgelenk_l=[round(x, 5) for x in b2g(Hl.translation - auge)],
-                             mitte_l=[round(x, 5) for x in b2g(c_ + ax_ * ax_.dot((wp('hand_l') + wp('middle_01_l')) / 2 - c_) - auge)]))
+        if c7 in FZW and (FHALT.get(c7, c7), 'r') in FLV:
+            # arm7 R2: Griff der R4b-Faust (mitte + Stielachse = Spalte 2 von FLV)
+            Fr_ = Hr @ FLV[(FHALT.get(c7, c7), 'r')]; c_ = Fr_.translation.copy(); ax_ = Fr_.to_3x3().col[2].normalized()
+        bv_ = Vector(BAHN_V)
+        g_ = lambda x: [round(v, 5) for v in (b2g(x - auge) + bv_)]
+        bahn_neu.append(dict(mitte=g_(c_), achse=[round(x, 5) for x in b2g(ax_)], spitze=g_(c_ + ax_ * 0.35),
+                             handgelenk=g_(Hr.translation), handgelenk_l=g_(Hl.translation),
+                             mitte_l=g_(c_ + ax_ * ax_.dot((wp('hand_l') + wp('middle_01_l')) / 2 - c_))))
         ad.action = act
         for pb in P:
             pb.rotation_mode = 'QUATERNION'
