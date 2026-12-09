@@ -261,64 +261,128 @@
   ],
   "Bilderrahmen": [
    [
-    "bilderrahmen_klein",
-    0.25
-   ],
-   [
-    "bilderrahmen_klein_v01",
-    0.25
-   ],
-   [
-    "bilderrahmen_klein_v02",
-    0.25
-   ],
-   [
-    "bilderrahmen_klein_v03",
-    0.25
-   ],
-   [
-    "bilderrahmen_mittel",
-    0.5
-   ],
-   [
-    "bilderrahmen_mittel_v01",
-    0.5
-   ],
-   [
-    "bilderrahmen_mittel_v02",
-    0.5
-   ],
-   [
-    "bilderrahmen_mittel_v03",
-    0.5
-   ],
-   [
-    "bilderrahmen_gross",
-    0.25
-   ],
-   [
-    "bilderrahmen_gross_v01",
-    0.25
-   ],
-   [
-    "bilderrahmen_gross_v02",
-    0.25
-   ],
-   [
-    "bilderrahmen_gross_v03",
-    0.25
-   ],
-   [
     "bilderrahmen_gefallen",
-    0.333
+    0.161
    ],
    [
     "bilderrahmen_gefallen_v01",
-    0.333
+    0.161
    ],
    [
     "bilderrahmen_gefallen_v02",
-    0.333
+    0.161
+   ],
+   [
+    "bilderrahmen_gefallen_v18",
+    0.161
+   ],
+   [
+    "bilderrahmen_gefallen_v24",
+    0.161
+   ],
+   [
+    "bilderrahmen_gefallen_v27",
+    0.161
+   ],
+   [
+    "bilderrahmen_gross",
+    0.161
+   ],
+   [
+    "bilderrahmen_gross_v01",
+    0.161
+   ],
+   [
+    "bilderrahmen_gross_v02",
+    0.161
+   ],
+   [
+    "bilderrahmen_gross_v03",
+    0.161
+   ],
+   [
+    "bilderrahmen_gross_v12",
+    0.161
+   ],
+   [
+    "bilderrahmen_gross_v16",
+    0.161
+   ],
+   [
+    "bilderrahmen_gross_v20",
+    0.161
+   ],
+   [
+    "bilderrahmen_gross_v23",
+    0.161
+   ],
+   [
+    "bilderrahmen_klein",
+    0.161
+   ],
+   [
+    "bilderrahmen_klein_v01",
+    0.161
+   ],
+   [
+    "bilderrahmen_klein_v02",
+    0.161
+   ],
+   [
+    "bilderrahmen_klein_v03",
+    0.161
+   ],
+   [
+    "bilderrahmen_klein_v14",
+    0.161
+   ],
+   [
+    "bilderrahmen_klein_v17",
+    0.161
+   ],
+   [
+    "bilderrahmen_klein_v21",
+    0.161
+   ],
+   [
+    "bilderrahmen_klein_v25",
+    0.161
+   ],
+   [
+    "bilderrahmen_mittel",
+    0.161
+   ],
+   [
+    "bilderrahmen_mittel_v01",
+    0.161
+   ],
+   [
+    "bilderrahmen_mittel_v02",
+    0.161
+   ],
+   [
+    "bilderrahmen_mittel_v03",
+    0.161
+   ],
+   [
+    "bilderrahmen_mittel_v13",
+    0.161
+   ],
+   [
+    "bilderrahmen_mittel_v15",
+    0.161
+   ],
+   [
+    "bilderrahmen_mittel_v19",
+    0.161
+   ],
+   [
+    "bilderrahmen_mittel_v22",
+    0.161
+   ],
+   [
+    "bilderrahmen_mittel_v26",
+    0.161
    ]
   ],
   "Topfpflanze": [
@@ -1910,6 +1974,262 @@
     "keine"
    ],
    "lizenz_art": "Eigenbau, siehe docs/LIZENZEN_DEKO.md",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_gefallen_v18": {
+   "pfad": "res://assets/deko/bilderrahmen_gefallen_v18.glb",
+   "masse_m": [
+    0.585,
+    0.056,
+    0.514
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_gefallen_v24": {
+   "pfad": "res://assets/deko/bilderrahmen_gefallen_v24.glb",
+   "masse_m": [
+    0.558,
+    0.047,
+    0.477
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_gefallen_v27": {
+   "pfad": "res://assets/deko/bilderrahmen_gefallen_v27.glb",
+   "masse_m": [
+    0.539,
+    0.052,
+    0.601
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_gross_v12": {
+   "pfad": "res://assets/deko/bilderrahmen_gross_v12.glb",
+   "masse_m": [
+    0.874,
+    0.703,
+    0.03
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_gross_v16": {
+   "pfad": "res://assets/deko/bilderrahmen_gross_v16.glb",
+   "masse_m": [
+    0.678,
+    0.857,
+    0.029
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_gross_v20": {
+   "pfad": "res://assets/deko/bilderrahmen_gross_v20.glb",
+   "masse_m": [
+    0.875,
+    0.705,
+    0.03
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_gross_v23": {
+   "pfad": "res://assets/deko/bilderrahmen_gross_v23.glb",
+   "masse_m": [
+    0.881,
+    0.714,
+    0.03
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_klein_v14": {
+   "pfad": "res://assets/deko/bilderrahmen_klein_v14.glb",
+   "masse_m": [
+    0.228,
+    0.271,
+    0.023
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "bilderrahmen_klein_v17": {
+   "pfad": "res://assets/deko/bilderrahmen_klein_v17.glb",
+   "masse_m": [
+    0.232,
+    0.275,
+    0.023
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "bilderrahmen_klein_v21": {
+   "pfad": "res://assets/deko/bilderrahmen_klein_v21.glb",
+   "masse_m": [
+    0.271,
+    0.227,
+    0.023
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "bilderrahmen_klein_v25": {
+   "pfad": "res://assets/deko/bilderrahmen_klein_v25.glb",
+   "masse_m": [
+    0.272,
+    0.229,
+    0.023
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "keine"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "klein"
+  },
+  "bilderrahmen_mittel_v13": {
+   "pfad": "res://assets/deko/bilderrahmen_mittel_v13.glb",
+   "masse_m": [
+    0.541,
+    0.454,
+    0.027
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_mittel_v15": {
+   "pfad": "res://assets/deko/bilderrahmen_mittel_v15.glb",
+   "masse_m": [
+    0.55,
+    0.464,
+    0.027
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_mittel_v19": {
+   "pfad": "res://assets/deko/bilderrahmen_mittel_v19.glb",
+   "masse_m": [
+    0.542,
+    0.455,
+    0.027
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_mittel_v22": {
+   "pfad": "res://assets/deko/bilderrahmen_mittel_v22.glb",
+   "masse_m": [
+    0.543,
+    0.455,
+    0.027
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
+   "lizenz_rot": false,
+   "klasse": "mittel"
+  },
+  "bilderrahmen_mittel_v26": {
+   "pfad": "res://assets/deko/bilderrahmen_mittel_v26.glb",
+   "masse_m": [
+    0.461,
+    0.547,
+    0.025
+   ],
+   "fusspunkt": "Ursprung unten Mitte (y=0)",
+   "boden_y_min": 0.0,
+   "kollision": [
+    "konvex"
+   ],
+   "lizenz_art": "Fab Standard (Rahmen) + Public Domain (Motiv)",
    "lizenz_rot": false,
    "klasse": "mittel"
   }
