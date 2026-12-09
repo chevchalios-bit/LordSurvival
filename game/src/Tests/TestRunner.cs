@@ -119,6 +119,7 @@ public static partial class TestRunner
         Run(SaveAbortTest);
         Run(LyingPoseTest);
         Run(SkirtTest);
+        Run(LodNormalTest);
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
         Run(SettingsDefaultsTest);
@@ -1184,6 +1185,24 @@ public static partial class TestRunner
         bool ok = up && queue && items && again && vanilla && unknown && fresh && v3 && fireRefund && mixRefund && again2 && paid && cancel;
         Check("Spielprofil und Speicher-Migration v1 → v2 → v3 (alte Aufträge an falscher Station beim Laden erstattet)", ok, ok ? $"{notes.Count} Änderungen v1, {notes2.Count} Aufträge v2 erstattet (6 Lehm, 6 Ziegel + 1 Betonmischung), Profil UL, Vanilla gesperrt"
             : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh} v3 {v3} feuer {fireRefund} mischer {mixRefund} again2 {again2} bezahlt {paid} abbruch {cancel} ({err2}; {string.Join(" / ", notes2 ?? new())})");
+    }
+
+    private static void LodNormalTest()
+    {
+        // Bau/Welt-QS 8.12. P1 „Sägezahn“: gleichmäßiger Steilhang 1:1,2 mit 2-m-Relief (Felsstufen ±1,5 m).
+        // In Detailstufe 8 (16 m) dürfen benachbarte Eckpunkte die Steigung nicht abwechselnd steil/flach zeigen,
+        // sonst springt die Felsmischung (slope > 0,32) als Zacken über den Hang.
+        float H(int i, int k) => i * 2f / 1.2f + 1.5f * MathF.Sin(i * 2.1f + k * 0.7f) + ((i * 7 + k * 13) % 5 - 2) * 0.6f;
+        float spread = 0; int flips = 0;
+        foreach (int step in new[] { 4, 8 })
+            for (int k = 8; k < 200; k += step)
+            {
+                float a = 1f - LordSurvival.World.TerrainManager.LodNormal(H, 100, k, step).Y;
+                float b = 1f - LordSurvival.World.TerrainManager.LodNormal(H, 100 + step, k, step).Y;
+                spread = MathF.Max(spread, MathF.Abs(a - b));
+                if ((a > 0.32f) != (b > 0.32f)) flips++;
+            }
+        Check("Gelände-Normalen passen zur Detailstufe (kein Sägezahn am Steilhang)", spread < 0.25f && flips == 0, $"Streuung {spread:0.000} (alt 0,518), Wechsel steil/flach {flips} (alt 48)");
     }
 
     private static void SkirtTest()
