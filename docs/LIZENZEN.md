@@ -53,3 +53,7 @@ Prüfung: Doc „Physik-Erweiterungen für Godot“ (Projekt), freigegeben in Ma
 ## Bodenscans Gelände (Optik T3)
 
 `game/assets/materials/ground/boden_albedo.webp`, `boden_normal.webp`: acht Bodenflächen von Poly Haven (polyhaven.com), Lizenz CC0 (gemeinfrei, keine Namensnennung nötig): leafy_grass, forest_leaves_02, forest_ground_04, brown_mud_leaves_01, grass_path_2, gravel_floor, brown_mud_02, brown_mud_rocks_01. Auf 1024² verkleinert und zu Texturstapeln gepackt (`boden_lagen.json`).
+
+## Asphaltscans Straße (Optik T3, #77)
+
+`game/assets/materials/strasse/asph_scan_alb.png`, `asph_scan_nrm.png`: drei Asphaltflächen von Poly Haven (polyhaven.com), Lizenz CC0 1.0: asphalt_07, road_damaged_clean, clean_asphalt. Auf 1024² verkleinert, Farbmittel angeglichen, gepackt mit `tools/asphalt_scans.py`. Die übrigen Asphaltkarten (`asph_a/b/korn`) sind selbst erzeugt (`tools/asphalt_zellen.py`).
