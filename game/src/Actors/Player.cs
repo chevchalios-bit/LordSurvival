@@ -300,6 +300,7 @@ public partial class Player : CharacterBody3D
         float camH = _slideT > 0 ? 0.72f : _crouch ? 0.80f : 1.66f;   // Maßstab M-01: Auge geduckt ~0,80 m
         _eyeY = Mathf.Lerp(_eyeY, camH + (nowFloor ? MathF.Sin(_bob * 2f) * 0.025f * Math.Min(1f, hv / 4f) : 0), Math.Clamp(dt * 12f, 0, 1));
 
+        RadiationStep(dt);
         KeepInWorld();
         if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("angriff")) && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
         if (!BuildMode && InputMap.HasAction(LordSurvival.Core.SN.S("nachladen")) && Input.IsActionJustPressed(LordSurvival.Core.SN.S("nachladen"))) Reload();
@@ -612,6 +613,45 @@ public partial class Player : CharacterBody3D
     }
 
     public float WorldHalf = 1536f;
+
+    // ---- Weltrand wie 7 Days (Lord 9.12. 10:15, Welt ls-gen-3.2): Strahlungszone vor dem Rand, Schaden und Zurückdrängen, KeepInWorld bleibt harte Grenze
+    public const float RadZone = 128f, RadHard = 40f, RadDpsMax = 20f, RadPushMax = 3f;
+    /// <summary>Stärke der Randstrahlung 0..1 aus dem Abstand zum Weltrand (0 ab 128 m, 1 an der harten Grenze 40 m), quadratisch ansteigend.</summary>
+    public static float RadLevel(float distToEdge)
+    {
+        float t = Math.Clamp((RadZone - distToEdge) / (RadZone - RadHard), 0f, 1f);
+        return t * t;
+    }
+    public static float RadDistance(Vector3 p, float half) => half - MathF.Max(MathF.Abs(p.X), MathF.Abs(p.Z));
+    private float _radMsg;
+    /// <summary>Aktuelle Randstrahlung 0..1 (für Anzeige/Klang).</summary>
+    public float Radiation { get; private set; }
+
+    /// <summary>
+    /// Randstrahlung eines Schritts: Schaden über Survival.Damage (Schutzzeit gilt) und Schubweg zur Weltmitte.
+    /// Tot: kein Schub. Schub auf der Achse, die dem Rand am nächsten ist, bis 3 m/s × √Stufe.
+    /// </summary>
+    public static Vector3 RadiationEffect(Vector3 p, float half, float dt, Survival sv, out float level)
+    {
+        level = RadLevel(RadDistance(p, half));
+        if (level <= 0f || sv.Dead) return Vector3.Zero;
+        sv.Damage(RadDpsMax * level * dt);
+        if (sv.Dead) return Vector3.Zero;
+        Vector3 dir = MathF.Abs(p.X) >= MathF.Abs(p.Z) ? new Vector3(-MathF.Sign(p.X), 0, 0) : new Vector3(0, 0, -MathF.Sign(p.Z));
+        return dir * (RadPushMax * MathF.Sqrt(level) * dt);
+    }
+
+    /// <summary>Randstrahlung im Bewegungsschritt: Schub als Bewegung mit Kollision (MoveAndCollide), nie durch Wände; ohne Belegung.</summary>
+    private void RadiationStep(float dt)
+    {
+        var push = RadiationEffect(GlobalPosition, WorldHalf, dt, Surv, out float lv);
+        Radiation = lv;
+        if (lv <= 0f) { _radMsg = 0f; return; }
+        if (push != Vector3.Zero) MoveAndCollide(push);
+        _radMsg -= dt;
+        if (_radMsg <= 0f && !Surv.Dead) { Message?.Invoke(RadMessage); _radMsg = 6f; }
+    }
+    public const string RadMessage = "Strahlung! Hier endet das Land, kehr um.";
     public Func<float, float, float> GroundHeight;
 
     /// <summary>Weltgrenze und Rettung bei Fall durch den Boden.</summary>
