@@ -1120,6 +1120,22 @@ public static partial class PoiBlocks
 
     /// <summary>Teile in die Orts-Structure schreiben: Blöcke als geformte Teile (Kollision je 16-m-Abschnitt), Träger nach Statik,
     /// Möbel, Behälter, Tür, Requisiten und Trümmer.</summary>
+    /// <summary>Material der Farbflächen: "beton" = Blockmaterial Beton mit Tönung und Schmutz (Ruß mit Struktur wie Kamin #68),
+    /// "koernig" = körnige Asche (Rauschtextur, dreiplanar), sonst glatt.</summary>
+    static Material FarbMaterial(string art, Color c, float rough)
+    {
+        if (art == "beton" && Art.BlockMaterial(BMat.Beton) is ShaderMaterial sm)
+        {
+            var d = (ShaderMaterial)sm.Duplicate();
+            d.SetShaderParameter("farbe", new Vector3(c.R, c.G, c.B));
+            d.SetShaderParameter("schmutz", 0.9f);
+            return d;
+        }
+        if (art == "koernig")
+            return new StandardMaterial3D { AlbedoColor = c, AlbedoTexture = Art.Noise(0.05f, 5, false, 31), NormalEnabled = true, NormalTexture = Art.Noise(0.05f, 5, true, 32), Roughness = rough, Uv1Triplanar = true, Uv1Scale = new Vector3(6, 6, 6) };
+        return new StandardMaterial3D { AlbedoColor = c, Roughness = rough };
+    }
+
     /// <summary>Wrack ohne eigene Rost-Textur: Lack stumpf, dunkler und bräunlich (bis TA-Rostmaterial kommt).</summary>
     static void Verwittern(Node n)
     {
@@ -1243,6 +1259,19 @@ public static partial class PoiBlocks
                         Position = pos + new Vector3(0, ly, 0), LightColor = new Color(1f, 0.78f, 0.52f), LightEnergy = p.State == PoiState.Intakt ? (file.StartsWith("tischlampe") ? 0.4f : 0.9f) : 0f,
                         OmniRange = file.StartsWith("tischlampe") ? 2.5f : 4.5f, ShadowEnabled = false, DistanceFadeEnabled = true, DistanceFadeBegin = 25f, DistanceFadeLength = 5f, Name = "Lampe",
                     });
+                continue;
+            }
+            if (set.StartsWith("farbe:"))
+            {
+                // Schlichte Farbfläche ohne Kollision (Ruß, Asche, Glutreste im Brennraum; Hohlraumregel Liste A: Albedo lin ≥ 0,06, neutral):
+                // "farbe:r:g:b:rauheit:sx:sy:sz", Mitte = pos, Drehung um y aus dir
+                var f = set.Split(':'); float F(int i) => float.Parse(f[i], System.Globalization.CultureInfo.InvariantCulture);
+                var mi = new MeshInstance3D
+                {
+                    Mesh = new BoxMesh { Size = new Vector3(F(5), F(6), F(7)) }, Position = pos, Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y), 0), Name = "Farbflaeche",
+                    MaterialOverride = FarbMaterial(f.Length > 8 ? f[8] : "", new Color(F(1), F(2), F(3)), F(4)), VisibilityRangeEnd = 40f,
+                };
+                st.Root.AddChild(mi);
                 continue;
             }
             if (set == "baum_laub")

@@ -234,13 +234,19 @@ internal static class Musterhaus
         Prop(4.5f, fl + 0.97f, 0.3125f, new Vector3(1.0f, 0.03f, 0.625f), "Kaminlaibung", Mat.Brick);
         // Ober-QS/Bild-QS R1f P1 (Hohlraumregel): gebrauchter Herdkamin – Ruß an Rückwand, Wangen und Decke der Brennzelle (oben dichter), Asche und Glutreste
         // am Boden. Ohne Kollision (Litter), die Brennzelle bleibt frei.
-        Lit(4.5f, fl + 0.25f, -0.985f, new Vector3(0.98f, 0.75f, 0.01f), "Russ", Mat.Roof);
-        Lit(4.012f, fl + 0.4f, -0.5f, new Vector3(0.01f, 0.6f, 0.98f), "Russ", Mat.Roof);
-        Lit(4.988f, fl + 0.4f, -0.5f, new Vector3(0.01f, 0.6f, 0.98f), "Russ", Mat.Roof);
-        Lit(4.5f, fl + 0.985f, -0.2f, new Vector3(0.98f, 0.01f, 1.6f), "Russ", Mat.Roof);
-        Lit(4.5f, fl, -0.45f, new Vector3(0.8f, 0.03f, 0.75f), "Asche", Mat.Concrete);
-        Lit(4.35f, fl + 0.03f, -0.5f, new Vector3(0.45f, 0.08f, 0.09f), "Holzkohle", Mat.Roof);
-        Lit(4.65f, fl + 0.03f, -0.4f, new Vector3(0.38f, 0.07f, 0.08f), "Holzkohle", Mat.Roof);
+        void Farbe(float x, float y, float z, float r0, float g0, float b0, float rough, float sx, float sy, float sz, float yaw = 0, string art = "beton")
+            => p.Deko.Add((new Vector3(X0 + x, y, Z0 + z), new Vector2(MathF.Sin(yaw), MathF.Cos(yaw)), FormattableString.Invariant($"farbe:{r0:0.000}:{g0:0.000}:{b0:0.000}:{rough:0.00}:{sx:0.000}:{sy:0.000}:{sz:0.000}:{art}")));
+        // Ruß neutral dunkelgrau (sRGB 0,28 ≈ lin 0,065): Rückwand ganz, Wangen und Decke, Boden; Sturzunterseite in der Öffnung
+        Farbe(4.5f, fl + 0.5f, -0.988f, 0.28f, 0.27f, 0.26f, 1f, 0.98f, 0.99f, 0.01f);
+        Farbe(4.012f, fl + 0.5f, -0.5f, 0.30f, 0.29f, 0.28f, 1f, 0.01f, 0.99f, 0.98f);
+        Farbe(4.988f, fl + 0.5f, -0.5f, 0.30f, 0.29f, 0.28f, 1f, 0.01f, 0.99f, 0.98f);
+        Farbe(4.5f, fl + 0.993f, -0.35f, 0.28f, 0.27f, 0.26f, 1f, 0.98f, 0.01f, 1.3f);
+        Farbe(4.5f, fl + 0.006f, -0.5f, 0.30f, 0.29f, 0.28f, 1f, 0.98f, 0.01f, 0.98f);
+        // Asche: flache, unregelmäßige Häufchen (hellgrau, stumpf), Holzkohle: verkohlte Scheite schräg darin
+        foreach (var (ax, az, sx, sz, h, yaw) in new[] { (4.45f, -0.45f, 0.55f, 0.45f, 0.035f, 0.3f), (4.7f, -0.62f, 0.32f, 0.28f, 0.025f, -0.5f), (4.25f, -0.25f, 0.3f, 0.22f, 0.02f, 0.9f), (4.55f, -0.3f, 0.22f, 0.2f, 0.045f, 0.1f) })
+            Farbe(ax, fl + h / 2 + 0.01f, az, 0.40f, 0.39f, 0.37f, 1f, sx, h, sz, yaw, "koernig");
+        foreach (var (cx, cz, len, d, yaw) in new[] { (4.4f, -0.5f, 0.42f, 0.08f, 0.35f), (4.62f, -0.42f, 0.36f, 0.07f, -0.6f), (4.5f, -0.62f, 0.25f, 0.06f, 1.3f) })
+            Farbe(cx, fl + 0.05f, cz, 0.22f, 0.21f, 0.20f, 0.95f, len, d, d, yaw, "koernig");
         Furn(p, "Sofa", R(3.4f, 3.6f, 5.6f, 4.5f), 0.85f, S, fl);
         Furn(p, "Sofa", R(0.65f, 1.8f, 1.55f, 2.7f), 0.85f, Wd, fl, "Sessel");
         if (!M("couchtisch_1", 4.5f, fl, 2.5f, S)) Furn(p, "Tisch", R(3.9f, 2.2f, 5.1f, 2.8f), 0.45f, S, fl, "Couchtisch");
