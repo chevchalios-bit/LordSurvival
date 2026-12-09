@@ -2075,13 +2075,50 @@ public partial class Main : Node3D
         _realPlay = load?.Data?.RealPlaySeconds ?? 0;
         _sinceSave = 0;
         PrebuildWindows();
+        await PreloadAround(_player.GlobalPosition);
         _playing = true; _busy = false;
+        // LP-17: nach dem Ladebild keine Physik-Nachholschritte aus einem langen ersten Bild (3 s lang höchstens 1 Schritt je Bild)
+        int maxSteps = Engine.MaxPhysicsStepsPerFrame;
+        Engine.MaxPhysicsStepsPerFrame = 1;
+        GetTree().CreateTimer(3.0).Timeout += () => Engine.MaxPhysicsStepsPerFrame = maxSteps;
         SetStatus(null);
         PrepareMap();
         _hud.Show(true);
         SetPaused(false);
         _hud.Message($"{farm.Name}. {_clock.Format()}. Seed \"{seed}\".", _now, 8);
         if (!stress && load == null) _hud.Message("In den Häusern stehen Kisten mit Vorräten (E). Horden kündigen sich über Geräusche an.", _now, 10);
+    }
+
+    /// <summary>Ladebild-Dauer LP-17 (Rauchtest/Messlauf-Info): Geländevorladen und Speicherbereinigung in ms, Abschnitte.</summary>
+    public static double PreloadMs, PreloadGcMs; public static int PreloadChunks;
+
+    /// <summary>
+    /// LP-17 (Leistungsprüfer 9.12., Regel R: 7–9 s nach Spielstart Ruckler aus Upload, Gen1 und Physik-Nachholern):
+    /// Gelände in Sichtweite und Gras im Ladebild fertig aufbauen und hochladen (höchstens 20 s), danach eine volle
+    /// Speicherbereinigung, solange noch das Ladebild steht.
+    /// </summary>
+    private async Task PreloadAround(Vector3 p)
+    {
+        SetStatus("Gelände wird geladen …");
+        var sw = Stopwatch.StartNew();
+        int maxUp = _terrain.MaxUploadsPerFrame; ulong budget = _terrain.UploadBudgetUs;
+        _terrain.MaxUploadsPerFrame = 16; _terrain.UploadBudgetUs = 12000;
+        int calm = 0;
+        while (sw.ElapsedMilliseconds < 20000)
+        {
+            bool done = _terrain.PreloadStep(p);
+            calm = done ? calm + 1 : 0;
+            if (calm >= 3) break;   // drei Abtastungen in Folge ohne fehlende Abschnitte
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        }
+        _terrain.MaxUploadsPerFrame = maxUp; _terrain.UploadBudgetUs = budget;
+        _grass?.UpdateAround(p, true);
+        PreloadMs = sw.Elapsed.TotalMilliseconds; PreloadChunks = _terrain.LoadedChunks;
+        var sg = Stopwatch.StartNew();
+        GC.Collect(2, GCCollectionMode.Forced, true, true);
+        GC.WaitForPendingFinalizers();
+        PreloadGcMs = sg.Elapsed.TotalMilliseconds;
+        GD.Print($"Ladebild: Gelände vorgeladen in {PreloadMs:0} ms ({PreloadChunks} Abschnitte, Warteschlange {_terrain.PendingJobs}), Speicherbereinigung {PreloadGcMs:0} ms");
     }
 
     private void SetupStressTest()
@@ -2111,7 +2148,7 @@ public partial class Main : Node3D
     {
         GetTree().CreateTimer(1).Timeout += () =>
         {
-            if (!_playing) return;
+            if (!_playing) { if (_busy) WaitStreamingThenMeasure(name, waited); return; }   // LP-17: Ladebild läuft noch (Vorladen) → weiter warten
             bool ready = _terrain.PendingJobs == 0 && waited >= 5;
             if (ready || waited >= 45)
             {

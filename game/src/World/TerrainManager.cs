@@ -99,6 +99,20 @@ public partial class TerrainManager : Node3D
     public int LoadedChunks => _chunks.Count;
     public int TreeInstances { get; private set; }
     public int LastUploads { get; private set; }
+    /// <summary>Abschnitte, die bei der letzten Abtastung noch fehlten oder die falsche Stufe hatten (0 = Sichtweite fertig).</summary>
+    public int LastWanted { get; private set; } = -1;
+    /// <summary>Upload-Zeitbudget je Bild in µs (Spiel 1000; im Ladebild höher, LP-17).</summary>
+    public ulong UploadBudgetUs = 1000;
+    /// <summary>
+    /// LP-17 (Leistungsprüfer 9.12., Regel R): im Ladebild die ganze Sichtweite aufbauen und hochladen, damit die ersten
+    /// Spielsekunden keine Abschnitt-Uploads mehr tragen. Gibt true zurück, wenn nichts mehr fehlt.
+    /// </summary>
+    public bool PreloadStep(Vector3 p)
+    {
+        _lastScan = 0;   // jede Runde neu abtasten
+        UpdateAround(p, Vector3.Zero);
+        return LastWanted == 0 && _inFlight == 0 && _done.IsEmpty;
+    }
 
     public void Init(WorldGen w, Material terrainMat, Mesh pine, Mesh broad)
     {
@@ -180,6 +194,7 @@ public partial class TerrainManager : Node3D
                 wanted.Add((pri, cx, cz, lod, col, trees));
             }
         wanted.Sort(ByPri);
+        LastWanted = wanted.Count;
         foreach (var wnt in wanted)
         {
             if (_inFlight >= MaxJobsInFlight) break;
@@ -199,7 +214,7 @@ public partial class TerrainManager : Node3D
         ulong start = Time.GetTicksUsec();
         int uploads = 0;
         LastUploads = 0;
-        while (uploads < MaxUploadsPerFrame && Time.GetTicksUsec() - start < 1000 && _done.TryDequeue(out var j))
+        while (uploads < MaxUploadsPerFrame && Time.GetTicksUsec() - start < UploadBudgetUs && _done.TryDequeue(out var j))
         {
             _inFlight--;
             if (!_chunks.TryGetValue((j.Cx, j.Cz), out var c)) { ReturnJob(j); continue; }
