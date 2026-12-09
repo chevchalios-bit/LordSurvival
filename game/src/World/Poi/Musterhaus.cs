@@ -249,12 +249,12 @@ internal static class Musterhaus
         for (int i = 0; i < 11; i++)
         {
             float ax = 4.18f + (float)ar.Next() * 0.64f, az = -0.82f + (float)ar.Next() * 0.62f, sx = 0.14f + (float)ar.Next() * 0.22f;
-            Farbe(ax, fl + 0.008f, az, 0.36f, 0.34f, 0.31f, 1f, sx, 0.025f + (float)ar.Next() * 0.04f, sx * (0.6f + (float)ar.Next() * 0.5f), (float)ar.Next() * 6.28f, "koernig", "haufen");
+            Farbe(ax, fl + 0.004f, az, 0.33f, 0.30f, 0.26f, 1f, sx, 0.06f + (float)ar.Next() * 0.07f, sx * (0.6f + (float)ar.Next() * 0.5f), (float)ar.Next() * 6.28f, "koernig", "haufen");
         }
         for (int i = 0; i < 9; i++)
         {
-            float cx = 4.25f + (float)ar.Next() * 0.5f, cz = -0.75f + (float)ar.Next() * 0.45f, g = 0.035f + (float)ar.Next() * 0.05f;
-            Farbe(cx, fl + 0.02f + g * 0.25f, cz, 0.13f, 0.125f, 0.12f, 0.9f, g * 1.4f, g * 0.8f, g, (float)ar.Next() * 6.28f, "koernig", "brocken", (float)ar.Next() * 40f - 20f);
+            float cx = 4.25f + (float)ar.Next() * 0.5f, cz = -0.75f + (float)ar.Next() * 0.45f, g = 0.05f + (float)ar.Next() * 0.05f;
+            Farbe(cx, fl + 0.03f + g * 0.3f, cz, 0.13f, 0.125f, 0.12f, 0.9f, g * 1.4f, g * 0.8f, g, (float)ar.Next() * 6.28f, "koernig", "brocken", (float)ar.Next() * 40f - 20f);
         }
         Farbe(4.45f, fl + 0.06f, -0.5f, 0.15f, 0.14f, 0.13f, 0.9f, 0.34f, 0.075f, 0.07f, 0.5f, "koernig", "scheit", 6f);
         Farbe(4.6f, fl + 0.05f, -0.62f, 0.15f, 0.14f, 0.13f, 0.9f, 0.24f, 0.06f, 0.055f, -0.9f, "koernig", "scheit", -4f);
