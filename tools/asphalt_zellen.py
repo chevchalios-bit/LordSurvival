@@ -87,12 +87,15 @@ def main():
         k1, _, _, _, _, _, hk1 = zellen(X * 9 / P + wx, Y * 9 / P + wy, 9, 21)
         k4, h4, d4, rx, ry, h4b, _ = zellen(X * 21 / P, Y * 21 / P, 21, 31)
         cell1, cell4 = P / 9, P / 21
-        # Flickstellen: feste Zellen (Rang ≥ 0,91 ≈ 9 %), G = vorzeichenbehafteter Abstand zur Flickkante in m (0,5 + d/0,5):
-        # mipmap-fest und ohne Treppen (vorher Rang je Zelle: Sägezahnkante in der Ferne). Kante nur zwischen Flick und Nicht-Flick.
-        f1 = np.mod(h4 * 13.7, 1.0) >= 0.91
-        f2 = np.mod(h4b * 13.7, 1.0) >= 0.91
+        # Flickstellen (Lord 9.12. 15:42 Qualität wie Scan): eigene, kleinere Zellen (40 je 64 m ≈ 1,6 m), Kanten verzerrt, ~4,5 %.
+        # G = vorzeichenbehafteter Abstand zur Flickkante in m (0,5 + d/0,5); Kante nur zwischen Flick und Nicht-Flick.
+        fwx = (wr(X * 29 / P + 2, Y * 29 / P, 29, 51) - 0.5) * 0.5
+        fwy = (wr(X * 29 / P, Y * 29 / P + 5, 29, 52) - 0.5) * 0.5
+        kf, hf, _, _, _, hf2, _ = zellen(X * 40 / P + fwx, Y * 40 / P + fwy, 40, 61)
+        f1 = np.mod(hf * 13.7, 1.0) >= 0.955
+        f2 = np.mod(hf2 * 13.7, 1.0) >= 0.955
         kd = k4 * cell4
-        sd = np.where(f1 != f2, kd, 0.5) * np.where(f1, 1.0, -1.0)
+        sd = np.where(f1 != f2, kf * (P / 40), 0.5) * np.where(f1, 1.0, -1.0)
         if name == "a":
             img = np.dstack([u8(k1 * cell1 / 0.25), u8(0.5 + sd / 0.5 * 0.5), u8(kd / 0.25), u8(d4 * cell4 / 1.0)])
         else:

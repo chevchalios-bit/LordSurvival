@@ -31,6 +31,14 @@ public static class Art
         // Asphalt (Leistungsprüfer #77): Risse/Flicken/Schlaglöcher/Korn als Karten, erzeugt mit tools/asphalt_zellen.py
         foreach (var k in new[] { "asph_a", "asph_b", "asph_korn" })
             Terrain.SetShaderParameter(k, GD.Load<Texture2D>($"res://assets/materials/strasse/{k}.png"));
+        // Asphaltscans (Poly Haven CC0, tools/asphalt_scans.py), LS_AUS=asphaltscan schaltet zurück auf das Rauschkorn
+        var sa = GD.Load<TextureLayered>("res://assets/materials/strasse/asph_scan_alb.png");
+        var sn = GD.Load<TextureLayered>("res://assets/materials/strasse/asph_scan_nrm.png");
+        if (sa != null && sn != null && !LordSurvival.Env.EnvController.Aus("asphaltscan"))
+        {
+            Terrain.SetShaderParameter("asph_scan_alb", sa); Terrain.SetShaderParameter("asph_scan_nrm", sn);
+            Terrain.SetShaderParameter("asph_scan_aktiv", true);
+        }
         GrassField.SetRissKarten(GD.Load<Texture2D>("res://assets/materials/strasse/asph_a.png")?.GetImage(),
             GD.Load<Texture2D>("res://assets/materials/strasse/asph_b.png")?.GetImage());   // Rissgras (Ober-QS #77 P1-3)
 
