@@ -252,7 +252,7 @@ public static class Fireplace
         }
         if (_bark == null)
         {
-            var bt = BarkCharred(_charred.AlbedoTexture.GetImage());
+            var bt = BarkCharred();
             _bark = new StandardMaterial3D { AlbedoTexture = bt, Roughness = 0.9f, NormalEnabled = true, NormalTexture = _barkNormal, NormalScale = 1.4f,
                 EmissionEnabled = true, EmissionTexture = bt, Emission = new Color(0.9f, 0.9f, 0.9f), EmissionEnergyMultiplier = Restlicht * RindeRest,
                 Uv1Scale = new Vector3(MathF.Round(FireScale), 1f, 1f) };   // v = ganze Scheitlänge (verkohlte Enden), rundum ganzzahlig
@@ -403,6 +403,7 @@ void fragment() {
     private static ImageTexture Firebrick()
     {
         if (_firebrick != null) return _firebrick;
+        if (Baked("schamotte") is ImageTexture ft) return _firebrick = ft;
         const int N = 512;
         var img = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
         static float H(int a, int b) { uint h = (uint)(a * 374761393 + b * 668265263); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffff) / 65535f; }
@@ -424,13 +425,14 @@ void fragment() {
                 img.SetPixel(x, y, new Color(v * 1.08f, v, v * 0.92f));
             }
         img.GenerateMipmaps();
-        return _firebrick = ImageTexture.CreateFromImage(img);
+        return _firebrick = Keep("schamotte", img);
     }
 
     /// <summary>Eichenholz für den Sims: Maserung längs (x), Jahresringe mit weichem Schwung, Poren; Kachel 1 m × 0,25 m, triplanar.</summary>
     private static StandardMaterial3D Oak()
     {
         if (_oak != null) return _oak;
+        if (Baked("eiche") is ImageTexture ot) return _oak = new StandardMaterial3D { AlbedoTexture = ot, Roughness = 0.75f, Uv1Triplanar = true, Uv1Scale = new Vector3(1, 4, 4) };
         const int W = 512, Hh = 128;
         var img = Image.CreateEmpty(W, Hh, false, Image.Format.Rgb8);
         static float Hs(int a, int b) { uint h = (uint)(a * 374761393 + b * 668265263); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffff) / 65535f; }
@@ -452,7 +454,7 @@ void fragment() {
                 img.SetPixel(x, y, new Color(0.36f * v, 0.245f * v, 0.15f * v));
             }
         img.GenerateMipmaps();
-        return _oak = new StandardMaterial3D { AlbedoTexture = ImageTexture.CreateFromImage(img), Roughness = 0.75f, Uv1Triplanar = true, Uv1Scale = new Vector3(1, 4, 4) };
+        return _oak = new StandardMaterial3D { AlbedoTexture = Keep("eiche", img), Roughness = 0.75f, Uv1Triplanar = true, Uv1Scale = new Vector3(1, 4, 4) };
     }
     private static StandardMaterial3D _oak;
     private static ShaderMaterial _endgrain, _endglow;
@@ -478,8 +480,10 @@ void fragment() {
     /// Rinde (Kiefer/Eiche, längs gefurcht, braun) mit verkohlten Flecken und verkohlten Enden (v = Scheitlänge 0..1, u rundum kachelbar).
     /// Verkohlte Stellen nehmen die Holzkohle-Textur. Liefert dazu _barkNormal.
     /// </summary>
-    private static ImageTexture BarkCharred(Image coal)
+    private static ImageTexture BarkCharred()
     {
+        if (Baked("rinde") is ImageTexture bt0 && Baked("rinde_n") is ImageTexture bn0) { _barkNormal = bn0; return bt0; }
+        var coal = _coalImage ?? Charcoal2Image();
         const int N = 512;
         var img = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
         var hgt = Image.CreateEmpty(N, N, false, Image.Format.Rgb8);
@@ -505,10 +509,37 @@ void fragment() {
         img.GenerateMipmaps();
         hgt.BumpMapToNormalMap(5f);
         hgt.GenerateMipmaps();
-        _barkNormal = ImageTexture.CreateFromImage(hgt);
-        return ImageTexture.CreateFromImage(img);
+        _barkNormal = Keep("rinde_n", hgt);
+        return Keep("rinde", img);
     }
     private static ImageTexture _barkNormal;
+
+    // ------------------------------------------------------------------ fertige Texturen (Ober-QS 9.12.: kein Backen im Spiel, keine Nachladeruckler)
+
+    /// <summary>Ablage der vorgebackenen Kamintexturen (Godot-Ressource mit Mipmaps, S3TC). Neu backen: LS_KAMIN_BACKEN=1 mit FireplaceTest.</summary>
+    public const string TexDir = "res://assets/textures/kamin/";
+    public static readonly string[] TexNames = { "schamotte", "eiche", "holzkohle", "holzkohle_n", "holzkohle_riss", "rinde", "rinde_n" };
+    private static bool Backen => System.Environment.GetEnvironmentVariable("LS_KAMIN_BACKEN") == "1";
+    private static ImageTexture Baked(string name)
+    {
+        string p = TexDir + name + ".res";
+        return !Backen && ResourceLoader.Exists(p) ? ResourceLoader.Load<ImageTexture>(p) : null;
+    }
+    /// <summary>Erzeugte Textur übernehmen; beim Backen zusätzlich komprimiert ablegen (Masken unkomprimiert).</summary>
+    private static ImageTexture Keep(string name, Image img)
+    {
+        if (!img.HasMipmaps()) img.GenerateMipmaps();
+        if (Backen)
+        {
+            var c = (Image)img.Duplicate();
+            if (c.GetFormat() != Image.Format.L8) { c.Convert(Image.Format.Rgba8); c.Compress(Image.CompressMode.S3Tc, Image.CompressSource.Generic); }
+            System.IO.Directory.CreateDirectory(ProjectSettings.GlobalizePath(TexDir));
+            ResourceSaver.Save(ImageTexture.CreateFromImage(c), TexDir + name + ".res", ResourceSaver.SaverFlags.Compress);
+        }
+        return ImageTexture.CreateFromImage(img);
+    }
+    /// <summary>Holzkohle-Bild für die Rinde, wenn die Holzkohle aus der Datei kam (nur ohne Rinden-Datei nötig).</summary>
+    private static Image Charcoal2Image() { var im = (Image)_charred.AlbedoTexture.GetImage().Duplicate(); if (im.IsCompressed()) im.Decompress(); im.Convert(Image.Format.Rgb8); return im; }
 
     /// <summary>Wertrauschen 0..1, bilinear, kachelbar mit Periode pu × pv Zellen.</summary>
     private static float VNoise(float u, float v, int seed, int pu, int pv)
@@ -522,6 +553,8 @@ void fragment() {
 
     private static ImageTexture Charcoal()
     {
+        if (Baked("holzkohle") is ImageTexture ct && Baked("holzkohle_n") is ImageTexture cn && Baked("holzkohle_riss") is ImageTexture cr)
+        { _charcoalNormal = cn; _crackMask = cr; return ct; }
         const int N = 512;
         const float SU = 0.314f, SV = 0.42f;   // Meter je Kachel
         static float Hs(int a, int b, int c) { uint h = (uint)(a * 374761393 + b * 668265263 + c * 1440662683); h = (h ^ (h >> 13)) * 1274126177u; return ((h ^ (h >> 16)) & 0xffff) / 65535f; }
@@ -568,13 +601,15 @@ void fragment() {
             }
         img.GenerateMipmaps();
         mask.GenerateMipmaps();
-        _crackMask = ImageTexture.CreateFromImage(mask);
+        _crackMask = Keep("holzkohle_riss", mask);
         hgt.BumpMapToNormalMap(6f);
         hgt.GenerateMipmaps();
-        _charcoalNormal = ImageTexture.CreateFromImage(hgt);
-        return ImageTexture.CreateFromImage(img);
+        _charcoalNormal = Keep("holzkohle_n", hgt);
+        _coalImage = img;
+        return Keep("holzkohle", img);
     }
     private static ImageTexture _charcoalNormal;
+    private static Image _coalImage;   // nur beim Backen: Quelle für die verkohlten Stellen der Rinde
 
     /// <summary>
     /// Stirnseite (Hirnholz) eines verkohlten Scheits: Jahresringe, radiale Schwundrisse unterschiedlicher Länge, ein Ringriss,

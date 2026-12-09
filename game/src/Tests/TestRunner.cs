@@ -4505,6 +4505,9 @@ public static partial class TestRunner
         float hgt = all.Max(pt => pt.Center.Y + pt.Size.Y / 2);
         var cheek = Fireplace.PrefabParts.First(pt => pt.Name == "Wange rechts"); var lintel = Fireplace.PrefabParts.First(pt => pt.Name == "Sturz");
         float openW = 2 * (cheek.Center.X - cheek.Size.X / 2), openH = lintel.Center.Y - lintel.Size.Y / 2;
+        // keine Texturen im Spiel backen (Ober-QS 9.12., Lords Regel „keine Nachladeruckler“): alle Kamintexturen liegen als fertige Dateien vor
+        var missingTex = Fireplace.TexNames.Where(n => !ResourceLoader.Exists(Fireplace.TexDir + n + ".res")).ToList();
+        if (missingTex.Count > 0 && System.Environment.GetEnvironmentVariable("LS_KAMIN_BACKEN") != "1") problems.Add("Kamintexturen fehlen: " + string.Join(", ", missingTex));
         if (matched != solid.Count || cboxes.Count != solid.Count + 1 || blockers.Count > 0 || !noHull) problems.Add($"Kollision fertiger Kamin: {matched}/{solid.Count} Teile, {cboxes.Count} Formen, {blockers.Count} in der Feuerzelle");
         if (MathF.Abs(wid - 2f) > 0.17f || MathF.Abs(hgt - 2f) > 0.01f || openW < 1.0f || openH < 1.0f) problems.Add($"Maße {wid:0.00}×{hgt:0.00}, Öffnung {openW:0.00}×{openH:0.00}");
         // Liste P: Zeichenaufrufe und Dreiecke des fertigen Kamins (ohne VFX-Feuer, das zählt VfxFire selbst)
