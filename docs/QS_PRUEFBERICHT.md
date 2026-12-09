@@ -90,3 +90,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:19 Berlin: ENDFREIGABE PR #73 Wege-Variation fa792fde (Bild-QS R3 Wege FREI, Code-QS FREI, Straßenzweig = main; Auflage P-Messwert nächster PC-Lauf, >0,05 ms → Nachbesserung). Discord 394–399 (wege73) wird gesendet. Nächste Nummer 400.
 - 9.12. 12:19 Berlin: Discord #73 394–399 gesendet (1 Nachricht).
 - 9.12. 12:19 Berlin: main 0a296260 = merge-tree(d71955a0, #73 fa792fde) TREE_OK.
+- 9.12. 12:19 Berlin: Code-QS #70 31a35cd2 FREI (Physik-Interpolation im Spiel ohne Wirkung, Normalen, LIZENZEN berichtigt). #70 wartet nur noch auf Bild-QS-P1 Hautkeil Ego 0,7 + Ruhe rund.
