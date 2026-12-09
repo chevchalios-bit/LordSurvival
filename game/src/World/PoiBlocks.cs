@@ -1249,8 +1249,9 @@ public static partial class PoiBlocks
                 // deckt die Dreiecke zwischen hohler Laufunterseite und Verschlag; senkrechte Höhe 1,1 m, Mitte 0,45 m unter der Stufenlinie
                 if (a.Length > 3 && a[3] == "wange")
                 {
-                    float hv = 1.1f, hp = hv * len / slope;   // senkrecht → quer zur Neigung
-                    var wm = pos + d3 * (len / 2) + new Vector3(0, rise / 2 - 0.45f, 0) - new Vector3(dir.Y, 0, -dir.X) * 0f;
+                    // Oberkante 0,4 m über der Linie der inneren Stufenecken (über den Stufennasen, keine Kerben), Unterkante 1,0 m darunter
+                    float hv = 1.4f, hp = hv * len / slope;   // senkrecht → quer zur Neigung
+                    var wm = pos + d3 * (len / 2) + new Vector3(0, rise / 2 - 0.3f, 0);
                     st.BoxYaw(Mat.Wood, wm, new Vector3(slope, hp, 0.03f), yaw, pos.Y, true, pitch);
                 }
                 if (a.Length > 4 && a[4] == "nur") continue;
