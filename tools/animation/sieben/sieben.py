@@ -239,11 +239,21 @@ for c7, neu in PAARE:
             Hm = wm('hand_' + s)
             nP = Hm.to_3x3() @ (NPALM if s == 'r' else Vector((-NPALM.x, NPALM.y, NPALM.z)))
             hk = nP.normalized().dot((auge - Hm.translation).normalized())
+            from mathutils.geometry import intersect_line_line
+            def segd(a0, a1, b0, b1):
+                best_ = 1e9
+                for k_ in range(11):
+                    p_ = a0.lerp(a1, k_ / 10)
+                    for j_ in range(11):
+                        best_ = min(best_, (p_ - b0.lerp(b1, j_ / 10)).length)
+                return best_
+            Gs = Hm @ MI; As = (Hm.to_3x3() @ AX).normalized(); La = wp('lowerarm_' + s); Hh = wp('hand_' + s)
+            stiel_arm = segd(Gs - As * float(os.environ.get('STIEL_END', '0.09')), Gs, La.lerp(Hh, 0.3), Hh) * 1000
             tw_ = hb.matrix_basis.to_quaternion().to_swing_twist('Y')[1]; twl = lb.matrix_basis.to_quaternion().to_swing_twist('Y')[1]
             fa = (wp('hand_' + s) - wp('lowerarm_' + s)).normalized(); hy = Hm.to_3x3().col[1].normalized()
             mess.append(dict(bild=i, seite=s, luecke_mm=round((Hm.translation - W).length * 1000, 1),
                              handgelenk_grad=round(math.degrees(fa.angle(hy)), 1), reichweite=round((W - wp('upperarm_' + s)).length / (P['upperarm_' + s].length + P['lowerarm_' + s].length), 3),
-                             ellbogen_abw_mm=round((wp('lowerarm_' + s) - E7).length * 1000), hk=round(hk, 2), gelenk_spiel=round(math.degrees(u_.angle(m_)), 1), twist_hand=round(math.degrees((tw_ + math.pi) % (2 * math.pi) - math.pi)), twist_unterarm=round(math.degrees((twl + math.pi) % (2 * math.pi) - math.pi)), schulter_grad=zug, klemm_mm=round(klemm * 1000)))
+                             ellbogen_abw_mm=round((wp('lowerarm_' + s) - E7).length * 1000), hk=round(hk, 2), stiel_arm_mm=round(stiel_arm), gelenk_spiel=round(math.degrees(u_.angle(m_)), 1), twist_hand=round(math.degrees((tw_ + math.pi) % (2 * math.pi) - math.pi)), twist_unterarm=round(math.degrees((twl + math.pi) % (2 * math.pi) - math.pi)), schulter_grad=zug, klemm_mm=round(klemm * 1000)))
         Hr = wm('hand_r'); Hl = wm('hand_l'); c_ = Hr @ MI; ax_ = (Hr.to_3x3() @ AX).normalized()
         bahn_neu.append(dict(mitte=[round(x, 5) for x in b2g(c_ - auge)], achse=[round(x, 5) for x in b2g(ax_)], spitze=[round(x, 5) for x in b2g(c_ + ax_ * 0.35 - auge)],
                              handgelenk=[round(x, 5) for x in b2g(Hr.translation - auge)], handgelenk_l=[round(x, 5) for x in b2g(Hl.translation - auge)],
