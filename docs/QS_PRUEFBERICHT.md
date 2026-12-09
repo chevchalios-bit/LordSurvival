@@ -69,3 +69,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:59 Berlin: Code-QS #70 b4ee31c2 FREI. Lizenz-Auflage (Ober-QS): ROT-Zeile richtig einsortieren, Schlusssatz LIZENZEN.md „Kein Inhalt aus 7DtD“ um ROT-Ausnahme berichtigen (Fehler auf main).
 - 9.12. 11:59 Berlin: Regie-Frage Handfläche Ausholen (7DtD-Original HK 0,6–0,98): Entscheidung Weg A – Ausnahme für 7DtD-Clips (Lord 1:1 hat Vorrang vor meiner +0,3-Regel), Liste D „D-Ausholen 7DtD“ + S6-Ergänzung. Gespreizte Finger/Waffe verlässt Hand bleibt P1.
 - 9.12. 12:00 Berlin: Vollgas Ende (Lord) → wieder sparsam, QS vollständig.
+- 9.12. 12:06 Berlin: Code-QS #74 + Strahlung FREI. Entscheidung: Standard bleibt ls-gen-3.0 bis 3.1-Freigabe (Wall in 3.0 = bekannter P1 BOARD). Strahlung P1: Test über Spielweg, Schub per Bewegung mit Kollision (von P2 gehoben), kein Schub im Tod. #74 P2: RimSteep-Grenze 0,92, Ladezeit Fernkulisse. Konflikt #74×#75 TestRunner.
