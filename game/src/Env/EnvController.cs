@@ -50,6 +50,9 @@ public partial class EnvController : Node3D
     private float _flash, _skyT;
     public float IndoorFactor;         // 0 draußen, 1 drinnen (Belichtungsanpassung)
     public float QualityShadowDistance = 140f;
+    /// <summary>Aktuelles Umgebungslicht (Energie/Farbe), für örtliche Hohlraum-Proben (Render/HohlraumLicht), damit sie nachts mit abdunkeln.</summary>
+    public static float AmbientJetzt = 1f;
+    public static Color AmbientFarbeJetzt = new(0.5f, 0.5f, 0.5f);
     public float AmbientFill = 4.3f;   // 3,4 → 4,3: Bodenschatten auf dunklem Laub 30 % → ≥ 35 % (QS-P2 Licht v2: auf dunklem Boden nachmessen)   // Füllicht-Stärke am Tag (abgeglichen auf Schattenseite ≥ 35 %)
 
     public void Init(ulong seed, double nowHours, ShaderMaterial terrainMat)
@@ -348,6 +351,7 @@ public partial class EnvController : Node3D
         Env.AmbientLightSkyContribution = Mathf.Lerp(0.5f, 0.15f, IndoorFactor);
         Env.AmbientLightColor = fill;
         Env.AmbientLightEnergy = 0.15f + AmbientFill * Mathf.Lerp(1f, 0.55f, IndoorFactor) * day * (1 - 0.3f * Cloud) + 0.7f * BloodTint * (1 - day);
+        AmbientJetzt = Env.AmbientLightEnergy; AmbientFarbeJetzt = fill;   // für HohlraumLicht (Brennräume u. ä., folgt der Tageszeit)
         Env.ReflectedLightSource = IndoorFactor > 0.5f ? Godot.Environment.ReflectionSource.Disabled : Godot.Environment.ReflectionSource.Sky;
 
         // Regen folgt der Kamera, im Inneren nicht sichtbar
