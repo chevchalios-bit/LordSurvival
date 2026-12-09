@@ -25,8 +25,8 @@ internal static class MusterhausEinrichtung
 
     public static void Einrichten(Building b, Plan p, Rng r)
     {
-        float X0 = p.X0, Z0 = p.Z0, fl = p.Yg, fu = p.Yg + StoreyCells + 0.25f;
-        const float HE = 3.0f, HO = 2.75f;   // lichte Höhe EG / OG
+        float X0 = p.X0, Z0 = p.Z0, fl = p.Yg, fu = p.Yg + Musterhaus.Geschoss;   // OG-Boden = Oberkante der 1-Block-Decke (S13)
+        const float HE = 3.0f, HO = 3.0f;   // lichte Höhe EG / OG (S13: beide 3 Blöcke)
         var N = new Vector2(0, -1); var S = new Vector2(0, 1); var Wd = new Vector2(-1, 0); var E = new Vector2(1, 0);
         Vector2 Dir(float x, float z) => new Vector2(x, z).Normalized();
         Rect2 R(float x0, float z0, float x1, float z1) => new(X0 + x0, Z0 + z0, x1 - x0, z1 - z0);

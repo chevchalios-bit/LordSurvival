@@ -270,7 +270,7 @@ public partial class PoiVorschau : Node3D
             foreach (var f in (System.Environment.GetEnvironmentVariable("LS_POI_FIGUREN") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries))
             {
                 var t = f.Split(',').Select(q => float.Parse(q, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
-                root.AddChild(Figur(new Vector2(p.X0 + t[0], p.Z0 + t[1]), p.Yg + (t.Length > 2 && t[2] > 0 ? PoiBlocks.StoreyCells + 0.25f : 0f)));
+                root.AddChild(Figur(new Vector2(p.X0 + t[0], p.Z0 + t[1]), p.Yg + (t.Length > 2 && t[2] > 0 ? Musterhaus.Geschoss : 0f)));
             }
             // an den übrigen Fassaden je eine Figur auf dem Gelände vor der Außenflucht (samt Anbau), damit jedes Fassadenbild eine hat
             var plot = pick.b.Plot;

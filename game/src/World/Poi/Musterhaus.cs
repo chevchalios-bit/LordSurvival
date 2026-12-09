@@ -47,6 +47,7 @@ internal static class Musterhaus
 
     /// <summary>Platte ¼ m (q_r8_r8_r2 gekippt wie der Deckenstreifen, Lage StripRot): Oberkante bündig mit den Deckenstreifen.</summary>
     static BShape UpperFloor => (BShape)Blocks.Find("q_r8_r8_r2");
+    public const int Geschoss = 4;   // Lord 9.12. S13: 3 Blöcke lichte Höhe + 1 Block Decke (Balken, Leitungen)
     const int StairMirror = 32;   // gespiegelt: Geländer zur offenen Flurseite (x 6), Vorschau geprüft
     static BShape StairRail => (BShape)Blocks.Find("trh_3_2");   // Lauf ohne eigenes Geländer; durchgehender Handlauf als Schrägteil (Deko "handlauf")
 
@@ -63,7 +64,7 @@ internal static class Musterhaus
     {
         p.OwnState = true;
         p.Door = true;
-        int Y = p.Yg, Up = p.Yg + StoreyCells, Roof = p.Yg + 2 * StoreyCells;
+        int Y = p.Yg, Up = p.Yg + Geschoss, Roof = Up + StoreyCells;
         (int, int) L(int lx, int lz) => (p.X0 + lx, p.Z0 + lz);
         void Set(int lx, int y, int lz, BShape s, BMat m, int rot, Part part) { var (x, z) = L(lx, lz); Put(p, x, y, z, s, m, rot, part); }
 
@@ -81,7 +82,7 @@ internal static class Musterhaus
         // Obergeschoss: Bodenrand an den Außenwänden bündig schließen (Bau/Welt R59b „Bodenstufe an der Fensterwand“: zwischen Wand und erster
         // Bodenplatte lag ein ~0,2 m tieferer Streifen). Dielenkasten mit Kollision bis Oberkante Boden, 0,6–1,0 m in der Wandzelle.
         {
-            float top = p.Yg + StoreyCells + 0.25f, h = 0.25f, yc = top - h / 2, ix0 = p.X0 + 0.6f, ix1 = p.X1 + 0.4f, iz0 = p.Z0 + 0.6f, iz1 = p.Z1 + 0.4f;
+            float top = p.Yg + Geschoss, h = 1.0f, yc = top - h / 2, ix0 = p.X0 + 0.6f, ix1 = p.X1 + 0.4f, iz0 = p.Z0 + 0.6f, iz1 = p.Z1 + 0.4f;
             foreach (var (c, sz) in new[] {
                 (new Vector3(ix0 + 0.2f, yc, (iz0 + iz1) / 2), new Vector3(0.4f, h, iz1 - iz0)), (new Vector3(ix1 - 0.2f, yc, (iz0 + iz1) / 2), new Vector3(0.4f, h, iz1 - iz0)),
                 (new Vector3((ix0 + ix1) / 2, yc, iz0 + 0.2f), new Vector3(ix1 - ix0 - 0.8f, h, 0.4f)), (new Vector3((ix0 + ix1) / 2, yc, iz1 - 0.2f), new Vector3(ix1 - ix0 - 0.8f, h, 0.4f)) })
@@ -92,66 +93,69 @@ internal static class Musterhaus
         var doors = b.Openings.Where(o => o.Door).Select(o => ((int)MathF.Floor(o.Pos.X), (int)MathF.Floor(o.Pos.Y))).ToHashSet();
         var winG = b.Openings.Where(o => !o.Door).Select(o => ((int)MathF.Floor(o.Pos.X), (int)MathF.Floor(o.Pos.Y))).ToHashSet();
         var winU = UpperWindows.Select(t => L(t.x, t.z)).ToHashSet();
-        OuterWalls(p, Y, BMat.HolzGestrichen, doors, winG);   // gestrichene Stülpschalung (TA 90bd3466, ref_02/ref_06)
+        OuterWalls(p, Y, BMat.HolzGestrichen, doors, winG, Geschoss);   // gestrichene Stülpschalung (TA 90bd3466, ref_02/ref_06)
         OuterWalls(p, Up, BMat.HolzGestrichen, new HashSet<(int, int)>(), winU);
         Trim(p, doors);
 
         // Geschossdecke (Holzbalkendecke), Treppenloch über dem Treppenlauf
-        var stairHole = new HashSet<(int, int)> { L(7, 7), L(7, 8), L(7, 9) };
+        var stairHole = new HashSet<(int, int)> { L(6, 6), L(7, 6), L(6, 7), L(7, 7), L(6, 8) };   // Podest + Lauf 2 + oberes Ende Lauf 1
         for (int x = p.X0 + 1; x < p.X1; x++)
             for (int z = p.Z0 + 1; z < p.Z1; z++)
-                if (!stairHole.Contains((x, z))) Put(p, x, Up, z, UpperFloor, BMat.Holz, StripRot(0), Part.Decke);   // ¼ m wie die Deckenstreifen an den Wänden: kein Absatz (Bau/Welt R59)
-        LandBau.EdgeStrips(p, Up, BMat.Holz);
+                if (!stairHole.Contains((x, z))) Put(p, x, Up - 1, z, BShape.Block, BMat.Holz, 0, Part.Decke);   // Decke 1 Block (S13), Oberkante = OG-Boden
 
         // Innenwände Erdgeschoss: z = 5 quer (Türen x 2 Küche→Wohnen, x 6 Flur→Wohnen), x = 4 längs vorn (Tür z 6 Küche↔Flur)
-        InnerLine(p, Y, true, 5, 1, W - 1, new[] { 2, 6 }, BMat.Tapete);
+        InnerLine(p, Y, true, 5, 1, W - 1, new[] { 2, 5 }, BMat.Tapete);   // Wohnzimmertür x 5 (x 6–7 Podest)
         InnerLine(p, Y, false, 4, 6, D - 1, new[] { 6 }, BMat.Vertaefelung);
         // Obergeschoss (Lord 9.12.: sinnvoller Grundriss, 2 Schlafzimmer + Flur + Bad): z = 5 quer (Türen x 2 Querflur→Elternschlafzimmer,
         // x 6 Flur→Kinderzimmer), x = 4 längs hinten (trennt die Schlafzimmer) und vorn (Durchgang z 6 Flur→Querflur), z = 7 quer links (Tür x 3 Querflur→Bad)
-        InnerLine(p, Up, true, 5, 1, W - 1, new[] { 2, 6 }, BMat.Tapete);
+        InnerLine(p, Up, true, 5, 1, W - 1, new[] { 2, 5 }, BMat.Tapete);   // Kinderzimmertür x 5 (x 6 Treppenloch)
         InnerLine(p, Up, false, 4, 1, 4, Array.Empty<int>(), BMat.Tapete);
         InnerLine(p, Up, false, 4, 6, D - 1, new[] { 6 }, BMat.Tapete);
         InnerLine(p, Up, true, 7, 1, 3, new[] { 3 }, BMat.Tapete);
-        // Unter Innenwänden und Türen im OG lag kein Boden (Innenwand ersetzt die Bodenplatte der Zelle): Spalt 0,375 m je Seite = „Bodenstufe“
-        // (Bau/Welt R59b). Bodenplatte als Zusatzteil in diese Zellen.
-        for (int x = p.X0 + 1; x < p.X1; x++)
-            for (int z = p.Z0 + 1; z < p.Z1; z++)
-                if (!stairHole.Contains((x, z)) && (!p.Cells.TryGetValue((x, Up, z), out var uc) || uc.Shape != UpperFloor))
-                    p.Extra.Add(((x, Up, z), new Cell(UpperFloor, BMat.Holz, StripRot(0), Part.Decke)));
-        foreach (var (lx, lz, y, alongX) in new[] { (2, 5, Y, true), (6, 5, Y, true), (4, 6, Y, false), (6, 5, Up, true), (2, 5, Up, true), (3, 7, Up, true) })   // OG x 4/z 6 = offener Durchgang Flur→Querflur
+        foreach (var (lx, lz, y, alongX) in new[] { (2, 5, Y, true), (5, 5, Y, true), (4, 6, Y, false), (5, 5, Up, true), (2, 5, Up, true), (3, 7, Up, true) })   // OG x 4/z 6 = offener Durchgang Flur→Querflur
         {
             var (x, z) = L(lx, lz);
             p.Leaves.Add((new Vector2(x + 0.5f, z + 0.5f), alongX ? new Vector2(0, 1) : new Vector2(1, 0), y, true));
         }
 
-        // Treppe im Flur an der rechten Wand: steigt von vorn (z 9) nach hinten (z 7), oben Austritt bei z 6; darunter massiv
-        for (int k = 0; k < 3; k++)
+        // Treppe (Lord 9.12. S13: Geschoss 4 Blöcke = 3 licht + 1 Decke) als U-Lauf 2 + 2 mit Podest auf 2 m im Flur rechts:
+        // Lauf 1 an der Außenwand x 7 von z 8 nach z 7 (Antritt aus dem Flur vorn, x 7/z 9), Podest x 6–7/z 6, Lauf 2 x 6 von z 7 nach z 8,
+        // Austritt oben x 6/z 9. Darunter massiv (Verschlag im Material des Laufs). Treppenloch nach Maßstab: ≥ 2,0 m Kopfhöhe über jeder Stufe.
+        Set(7, Y, 8, StairRail, BMat.Holz, RiseRot(0, -1) | StairMirror, Part.Stuetze);
+        Set(7, Y, 7, BShape.Block, BMat.Holz, 0, Part.Wand);
+        Set(7, Y + 1, 7, StairRail, BMat.Holz, RiseRot(0, -1) | StairMirror, Part.Stuetze);
+        foreach (int lx in new[] { 6, 7 }) { Set(lx, Y, 6, BShape.Block, BMat.Holz, 0, Part.Wand); Set(lx, Y + 1, 6, BShape.Block, BMat.Holz, 0, Part.Wand); }   // Podest
+        for (int y = Y; y < Y + 2; y++) Set(6, y, 7, BShape.Block, BMat.Holz, 0, Part.Wand);
+        Set(6, Y + 2, 7, StairRail, BMat.Holz, RiseRot(0, 1), Part.Stuetze);
+        for (int y = Y; y < Y + 3; y++) Set(6, y, 8, BShape.Block, BMat.Holz, 0, Part.Wand);
+        Set(6, Y + 3, 8, StairRail, BMat.Holz, RiseRot(0, 1), Part.Stuetze);
+        // Lauf 2: Handlauf + Wange zur offenen Flurseite (x 6) und zur Seite über Lauf 1 (x 7)
         {
-            int lz = 9 - k;
-            // Ober-QS R1b P1: Lauf mit Geländer zur offenen Flurseite, darunter geschlossen (vertäfelter Treppenverschlag bis zum Boden)
-            Set(7, Y + k, lz, StairRail, BMat.Holz, RiseRot(0, -1) | StairMirror, Part.Stuetze);
-            for (int y = Y; y < Y + k; y++) Set(7, y, lz, BShape.Block, BMat.Holz, 0, Part.Wand);   // Verschlag im Material des Laufs (Bild-QS R1c: keine Materialgrenze)
+            var (hx, hz) = L(6, 7);
+            p.Deko.Add((new Vector3(hx + 0.06f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2"));
+            p.Deko.Add((new Vector3(hx - 0.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));
+            p.Deko.Add((new Vector3(hx + 0.94f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2"));
+            p.Deko.Add((new Vector3(hx + 1.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));
         }
-        // Geländer oben am Treppenloch (Flurseite x 6)
-        // Brüstung am Treppenloch: ganze offene Seite (Flur, x 6) über z 7–9; Austritt ist die Seite z 6
-        // Brüstung als Teile (Bild-QS/Ober-QS R1d): steht auf dem Boden an der Lochkante x 7 (−5 cm), z 7 … Wand, Handlauf 1,0 m, Stäbe alle 12 cm, Fußleiste
+        // Brüstungen 1,0 m (Pfosten, Handlauf, Stäbe alle 12 cm, Fußleiste) an allen offenen Kanten: Podest zur Flurseite, Treppenloch im OG
+        void Bruestung(float x0, float z0, float x1, float z1, float fy)
         {
-            var (bx, bz) = L(7, 7);
-            float fy = Up + 0.25f, x = bx - 0.06f, z0 = bz + 0.02f, z1 = bz + 3.35f;
-            foreach (float pz in new[] { z0 + 0.04f, (z0 + z1) / 2, z1 - 0.04f }) p.Props.Add((new Vector3(x, fy + 0.5f, pz), new Vector3(0.08f, 1.0f, 0.08f), "Bruestung", Mat.Wood));
-            p.Props.Add((new Vector3(x, fy + 0.975f, (z0 + z1) / 2), new Vector3(0.09f, 0.05f, z1 - z0), "Bruestung", Mat.Wood));
-            p.Props.Add((new Vector3(x, fy + 0.06f, (z0 + z1) / 2), new Vector3(0.06f, 0.08f, z1 - z0), "Bruestung", Mat.Wood));
-            for (float pz = z0 + 0.16f; pz < z1 - 0.1f; pz += 0.12f) p.Litter.Add((new Vector3(x, fy + 0.5f, pz), new Vector3(0.025f, 0.9f, 0.025f), "Bruestung", Mat.Wood));
+            bool ax = MathF.Abs(x1 - x0) > MathF.Abs(z1 - z0);
+            float len = ax ? x1 - x0 : z1 - z0;
+            Vector3 At(float t, float h) => ax ? new Vector3(x0 + t, h, z0) : new Vector3(x0, h, z0 + t);
+            Vector3 Sz(float a, float h, float q) => ax ? new Vector3(a, h, q) : new Vector3(q, h, a);
+            foreach (float t in new[] { 0.04f, len / 2, len - 0.04f }) p.Props.Add((At(t, fy + 0.5f), Sz(0.08f, 1.0f, 0.08f), "Bruestung", Mat.Wood));
+            p.Props.Add((At(len / 2, fy + 0.975f), Sz(len, 0.05f, 0.09f), "Bruestung", Mat.Wood));
+            p.Props.Add((At(len / 2, fy + 0.06f), Sz(len, 0.08f, 0.06f), "Bruestung", Mat.Wood));
+            for (float t = 0.16f; t < len - 0.1f; t += 0.12f) p.Litter.Add((At(t, fy + 0.5f), Sz(0.025f, 0.9f, 0.025f), "Bruestung", Mat.Wood));
         }
-        // Stirnbohle an der Lochkante (Bild-QS R1d): geschlossene Blende unter der Bodenkante, Brüstungsstäbe enden darauf
-        { var (bx, bz) = L(7, 7); p.Props.Add((new Vector3(bx - 0.02f, Up + 0.25f - 0.2f, bz + 1.5f), new Vector3(0.04f, 0.4f, 3.0f), "Stirnbohle", Mat.Wood)); }
-        // Durchgehender Handlauf über dem Lauf (Ober-QS R1c P1: 0,9–1,0 m über den Stufenkanten, Antritt bis oben) mit Stäben, an der Flurseite
         {
-            var (hx, hz) = L(7, 10);
-            p.Deko.Add((new Vector3(hx + 0.06f, Y, hz), new Vector2(0, -1), "handlauf:3:3"));
-            p.Deko.Add((new Vector3(hx - 0.02f, Y, hz), new Vector2(0, -1), "handlauf:3:3:wange:nur"));
+            var (ox, oz) = L(0, 0);
+            Bruestung(ox + 6.06f, oz + 5.65f, ox + 6.06f, oz + 7.0f, Y + 2);    // Podest zur Flurseite
+            Bruestung(ox + 5.94f, oz + 5.65f, ox + 5.94f, oz + 9.0f, Up);       // OG: Lochkante zum Flur
+            Bruestung(ox + 7.0f, oz + 8.06f, ox + 8.35f, oz + 8.06f, Up);       // OG: Nische x 7/z 8 zum Loch über Lauf 1
+            Bruestung(ox + 7.06f, oz + 8.06f, ox + 7.06f, oz + 9.0f, Up);       // OG: Nische zum Austritt von Lauf 2
         }
-
         // Satteldach, First längs (z), Giebel zur Straße und nach hinten; Dachboden mit Giebelfenster vorn
         var keep = (p.X0, p.Z0, p.X1, p.Z1);
         var mats = (BMat.HolzGestrichen, BMat.HolzGestrichen, BMat.Putz, BMat.Holz, BMat.Schindel, PlinthMat, BMat.Holz);   // Dach Bitumenschindeln
@@ -206,7 +210,7 @@ internal static class Musterhaus
 
     static void Einrichtung(Building b, Plan p, Rng r)
     {
-        float X0 = p.X0, Z0 = p.Z0, fl = p.Yg, fu = p.Yg + StoreyCells + 0.25f;
+        float X0 = p.X0, Z0 = p.Z0, fl = p.Yg, fu = p.Yg + Geschoss;
         Rect2 R(float x0, float z0, float x1, float z1) => new(X0 + x0, Z0 + z0, x1 - x0, z1 - z0);
         void Prop(float x, float y, float z, Vector3 sz, string name, Mat m) => p.Props.Add((new Vector3(X0 + x, y + sz.Y / 2, Z0 + z), sz, name, m));
         void Lit(float x, float y, float z, Vector3 sz, string name, Mat m) => p.Litter.Add((new Vector3(X0 + x, y + sz.Y / 2, Z0 + z), sz, name, m));
@@ -532,7 +536,7 @@ internal static class Musterhaus
         foreach (var ((x, y, z), c) in p.Cells.ToList())
             if (c.Part == Part.Fenster && (x == p.X0 || x == p.X1 || z == p.Z0 || z == p.Z1)) Casing(x, z, y, 1f, true);
         foreach (var (x, z) in doors) Casing(x, z, p.Yg, 2f, false);
-        float h0 = p.Yg - 0.1f, h1 = p.Yg + 2 * StoreyCells;
+        float h0 = p.Yg - 0.1f, h1 = p.Yg + Geschoss + StoreyCells;
         foreach (var (cx, cz, ox, oz) in new[] { (fx0, fz0, -1, -1), (fx1, fz0, 1, -1), (fx0, fz1, -1, 1), (fx1, fz1, 1, 1) })
             Add(new Vector3(cx + ox * 0.04f, (h0 + h1) / 2, cz + oz * 0.04f), new Vector3(0.2f, h1 - h0, 0.2f));
     }
@@ -614,9 +618,9 @@ internal static class Musterhaus
     }
 
     /// <summary>Außenwand-Ring eines Geschosses (3 Lagen ab y0): Ecken wv_em_4, Wände q_r8_r8_m2, Fenster/Türen aus ganzen Blöcken.</summary>
-    static void OuterWalls(Plan p, int y0, BMat m, HashSet<(int, int)> doors, HashSet<(int, int)> wins)
+    static void OuterWalls(Plan p, int y0, BMat m, HashSet<(int, int)> doors, HashSet<(int, int)> wins, int hoehe = StoreyCells)
     {
-        for (int y = y0; y < y0 + StoreyCells; y++)
+        for (int y = y0; y < y0 + hoehe; y++)
         {
             int dy = y - y0;
             for (int x = p.X0; x <= p.X1; x++)

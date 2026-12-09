@@ -422,7 +422,7 @@ internal static class MusterhausAussen
         int K(string k) { int i = Blocks.Find(k); if (i < 0) throw new Exception("Form fehlt: " + k); return i; }
         BShape dpur = (BShape)K("dpur_2"), dpure = (BShape)K("dpure_2"), dpura = (BShape)K("dpura_2");
         BShape frs2 = (BShape)K("fr_s2"), wfrs = (BShape)K("wfr_s"), wfrg = (BShape)K("wfr_g"), wfra = (BShape)K("wfr_a");
-        int ye = p.Yg + 2 * StoreyCells - 1;
+        int ye = p.Yg + Musterhaus.Geschoss + StoreyCells - 1;   // Traufe (S13: EG 4 Blöcke)
         foreach (var side in p.Cells.Where(kv => kv.Key.y == ye && kv.Value.Shape == dpu).GroupBy(kv => kv.Value.Rot))
         {
             int rot = side.Key;

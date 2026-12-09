@@ -42,7 +42,7 @@ public static class MusterhausTest
                     if (free) fire++;
                     // Dachrinnen (§7, PR #76): an jeder Traufe Rinnenende an beiden Enden, je Ende Ablauf + Fallrohr bis unten, kein dpu_2 ohne Rinne
                     {
-                        int ye = p.Yg + 2 * PoiBlocks.StoreyCells - 1;
+                        int ye = p.Yg + Musterhaus.Geschoss + PoiBlocks.StoreyCells - 1;
                         int C(string k, int y) => p.Cells.Count(kv => kv.Key.y == y && kv.Value.Shape == S(k));
                         int ende = C("dpure_2", ye), ablauf = C("dpura_2", ye), alt = C("dpu_2", ye), knie = C("fr_s2", ye - 1), unten = C("wfr_a", p.Yg);
                         int rohr = p.Cells.Count(kv => kv.Value.Shape == S("wfr_g"));
