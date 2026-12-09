@@ -661,8 +661,8 @@ internal static class Musterhaus
     static void Verkleidung(Plan p, int y0, HashSet<(int, int)> doors, HashSet<(int, int)> wins, bool og)
     {
         const float F0 = 0.625f, T = 0.008f;
-        float fx1 = W - 0.625f, fz1 = D - 0.625f;
-        string Stoff(float x, float z) => z < 5.5f ? "Tapete" : (og ? (x < 4.5f && z > 7.5f ? "Putz" : "Tapete") : (x < 4.5f ? "Putz" : "Tapete"));
+        float fx1 = W + 0.375f, fz1 = D + 0.375f;   // Innenflächen 0,625 / 8,375 / 10,375
+        string Stoff(float x, float z) => z < 5.5f ? "Tapete" : (og ? (x < 4.5f && z > 7.5f ? "PutzBad" : "Tapete") : (x < 4.5f ? "PutzKueche" : "Tapete"));
         // Wände: (entlang x?, feste Koordinate der Fläche, Wandzelle fest, Richtung nach innen)
         foreach (var (alongX, fest, zelle, innen) in new[] { (true, F0, 0, 1f), (true, fz1, D, -1f), (false, F0, 0, 1f), (false, fx1, W, -1f) })
         {
@@ -676,8 +676,10 @@ internal static class Musterhaus
                     float mid = (start + end) / 2, len = end - start, n = fest + innen * (T / 2 + 0.001f);
                     var pos = new Vector3(p.X0 + (alongX ? mid : n), y0 + dy + 0.5f, p.Z0 + (alongX ? n : mid));
                     var size = alongX ? new Vector3(len, 1f, T) : new Vector3(T, 1f, len);
-                    var c = cur == "Putz" ? (0.93f, 0.91f, 0.86f) : (1f, 1f, 1f);
-                    p.Deko.Add((pos, new Vector2(0, 1), FormattableString.Invariant($"farbe:{c.Item1:0.000}:{c.Item2:0.000}:{c.Item3:0.000}:0.90:{size.X:0.000}:{size.Y:0.000}:{size.Z:0.000}:bmat_{cur}")));
+                    // Putz gestrichen (Putz-Scan ist mittelgrau und wirkte roh wie Beton): Küche cremeweiß, Bad hell blaugrau
+                    var c = cur switch { "PutzKueche" => (1.62f, 1.50f, 1.22f), "PutzBad" => (1.45f, 1.55f, 1.62f), _ => (1f, 1f, 1f) };
+                    var bm = cur.StartsWith("Putz") ? "Putz" : cur;
+                    p.Deko.Add((pos, new Vector2(0, 1), FormattableString.Invariant($"farbe:{c.Item1:0.000}:{c.Item2:0.000}:{c.Item3:0.000}:0.90:{size.X:0.000}:{size.Y:0.000}:{size.Z:0.000}:bmat_{bm}")));
                 }
                 for (float a = u0; a < u1 - 0.001f;)
                 {
