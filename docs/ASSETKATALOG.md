@@ -102,7 +102,7 @@ Nicht übernommen (🔴, nur Info): iiMothMan, Pants (7DtD-Mods), Misriah (hkx),
 ## 3. Fab-Gratislieferung (Freigabe Lord 6.12. 16:22, abgelegt 6.12. 17:33)
 
 Alles liegt roh unter `I:\LordSurvival\_quellen\texturen\fab_gratis\<Ordner>\` (zusammen 7,2 GB; FBX/OBJ/GLB mit PNG/JPG, teils TGA; Audio WAV/MP3/OGG). Ordner, die aus Unreal exportiert wurden, haben ein `manifest.json` (Assets, Skelett, Materialslots). Lizenz bei allen 🟡 Fab-Standard (gratis, jede Engine, Rohdateien nicht weitergeben). Status bei allen `roh`, Umwandlung durch **AS**. **QS: gesperrt (Vorschau fehlt)** für alle Gruppen, bis die QS jede Gruppe mit Bildern freigibt.
-**Lords Regeln:** nur saubere Einzelmodelle, keine Scans oder Dioramen. Dubletten (Lord 9.12. 06:00, ersetzt „keine Dubletten“): Varianten derselben Art ausdrücklich erwünscht (Bilder, Bücher, Pflanzen, Deko, Möbel), damit nicht jedes Haus gleich aussieht; Wiederholung hier und da ok, aber Abwechslung vor Wiederholung. Nur echte Doppel (gleiches Modell zweimal im Katalog) vermeiden.
+**Lords Regeln:** nur saubere Einzelmodelle, keine Scans oder Dioramen. Dubletten (Lord 9.12. 06:00, ersetzt „keine Dubletten“): Varianten derselben Art ausdrücklich erwünscht (Bilder, Bücher, Pflanzen, Deko, Möbel, Lampen, Teppiche, Tapeten usw.), damit nicht jedes Haus gleich aussieht; Wiederholung hier und da ok, aber Abwechslung vor Wiederholung. Nur echte Doppel (gleiches Modell zweimal im Katalog) vermeiden.
 
 | Gruppe | Ordner (in `fab_gratis\`) | Inhalt / Technik | Einbau / Hinweis an | Selbstprüfung | Maßstab |
 |---|---|---|---|---|---|
