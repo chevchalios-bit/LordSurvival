@@ -833,9 +833,10 @@ public sealed partial class WorldGen
         // Nachtrag R (Lord 8.12. 20:26): vor jeder Tür Gelände anschütten, damit die Treppe auf dem Boden ankommt.
         // Eigener Durchgang NACH allen Abträgen: sonst senkt der Abtrag eines später geebneten Nachbarhauses die Anschüttung wieder ab
         // (4 Häuser an Steilkanten mit Treppen über dem Boden). Fremde Grundrisse bleiben unberührt.
-        foreach (var b in Houses)
-            if (PoiBlocks.Handles(this, b.Kind))
-                foreach (var o in b.Openings.Where(o => o.Door)) PadDoor(b, o);
+        if (Cfg.AtLeast("ls-gen-3.1"))   // 3.0 bleibt bit-gleich (Code-QS 9.12.)
+            foreach (var b in Houses)
+                if (PoiBlocks.Handles(this, b.Kind))
+                    foreach (var o in b.Openings.Where(o => o.Door)) PadDoor(b, o);
     }
 
     private void PadDoor(Building b, Opening o)

@@ -263,7 +263,7 @@ public static partial class PoiBlocks
                 bool inside = x > x0 && x < x1 && z > z0 && z < z1;
                 // oberste Lage innen = Fußboden (Wohnhaus/Hütte Holzdielen), sonst Beton
                 // Nachtrag R: sichtbarer Sockel außen gemauert (am Hang keine Betonwand)
-                var edge = !inside && m == BMat.Beton && w.Cfg.AtLeast("ls-gen-3.0") ? PlinthMat : m;
+                var edge = !inside && m == BMat.Beton && w.Cfg.AtLeast("ls-gen-3.1") ? PlinthMat : m;   // 3.0 bleibt bit-gleich (Code-QS 9.12.)
                 for (int y = bottom; y <= p.Yg - 1; y++) Put(p, x, y, z, BShape.Block, inside && y == p.Yg - 1 ? floor : inside ? m : edge, 0, Part.Fundament);
                 p.Ground.Add((x, bottom, z));
             }
@@ -384,6 +384,24 @@ public static partial class PoiBlocks
 
     internal static void StepsAt(WorldGen w, Plan p, (int x, int z) d, (int x, int z) o, BMat m, int skip, BMat? found = null)
     {
+        if (!w.Cfg.AtLeast("ls-gen-3.1"))
+        {
+            // ls-gen-3.0 ist seit #18 eingefroren (Code-QS 9.12.): alte Außentreppe unverändert
+            int rot0 = RiseRot(-o.x, -o.z);
+            for (int k = 0; k < 4; k++)
+            {
+                int x = d.x + o.x * (k + 1 + skip), z = d.z + o.z * (k + 1 + skip);
+                float hmin = MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
+                float ground = PreviewPlinth is float pp0 ? p.Yg - pp0 : hmin;
+                float top = p.Yg - 0.5f * k;
+                if (top - ground < 0.15f) break;
+                int y = p.Yg - 1 - k / 2;
+                if (p.Cells.ContainsKey((x, y, z))) break;
+                Put(p, x, y, z, k % 2 == 0 ? StepHigh : StepLow, m, rot0, Part.Fundament);
+                Column(w, p, x, y, z, found ?? m);
+            }
+            return;
+        }
         // Nachtrag R (Lord 8.12. 20:26/20:27): Treppe reicht bis auf den Boden, liegt an, Unterbau gemauert bis ins Gelände.
         // Bis 2 Zellen (1 m) gerade aus der Tür; tiefer: gemauertes Podest vor der Tür und Lauf an der Wand entlang (steht nicht ab).
         BMat under = found is BMat fm && fm != BMat.Beton ? fm : PlinthMat;

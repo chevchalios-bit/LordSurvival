@@ -2034,7 +2034,7 @@ public static partial class TestRunner
                     if (b.State == PoiState.Intakt && (p.Dropped > 0 || p.Removed > 0)) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}{d.c}"))}; Yg {p.Yg}, Bunker {bunker?.Entrance}, flach {p.Flat}, quer {p.RidgeAcross}, {p.X0},{p.Z0}–{p.X1},{p.Z1}; Nachbarn {string.Join(" ", p.DroppedCells.Take(1).SelectMany(d => new[] { (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0) }.Select(o => p.Cells.TryGetValue((d.c.x + o.Item1, d.c.y + o.Item2, d.c.z + o.Item3), out var nc) ? $"{nc.Part}/{nc.Shape}" : "-")))}), {p.Removed} entfernt");
                     if (b.State != PoiState.Intakt && p.Removed == 0) problems.Add($"{id}: Zustand ohne Wirkung");
                     // Nachtrag R (Lord 8.12. 20:26) + MASSSTAB 3.3: Treppe reicht bis auf den Boden (letzte Steigung ≤ 0,34 m, Spalt unter Stufen ≤ 2 cm)
-                    var (stDrop, stGap) = PoiBlocks.StairCheck(w, p);
+                    var (stDrop, stGap) = w.Cfg.AtLeast("ls-gen-3.1") ? PoiBlocks.StairCheck(w, p) : (0f, 0f);   // 3.0 eingefroren (Code-QS 9.12.), Nachtrag R gilt ab 3.1
                     stairDrop = MathF.Max(stairDrop, stDrop); stairGap = MathF.Max(stairGap, stGap);
                     if (stDrop > 0.34f || stGap > 0.02f) { stairBad++; stairList.Add((MathF.Max(stDrop, stGap), $"{id}: Treppe endet über dem Boden (letzte Steigung {stDrop:0.00} m, Spalt {stGap:0.00} m, Yg {p.Yg}, Tür {b.DoorSide}, {p.X0},{p.Z0}, Stufen {string.Join(" ", p.Cells.Where(kv => kv.Value.Shape == PoiBlocks.StepHigh).Take(6).Select(kv => kv.Key))})")); }
                     var slab = PoiBlocks.FreeSlabEdges(w, p);
@@ -2175,6 +2175,22 @@ public static partial class TestRunner
                 if (b.Furniture.Count < 1) problems.Add($"{seed}: {b.Kind} bei {b.Center.X:0}/{b.Center.Y:0} nur {b.Furniture.Count} Möbel ({b.Size.X:0}×{b.Size.Y:0}, {b.RoomCount} Räume, Öffnungen {b.Openings.Count}, Kisten {b.Crates.Count})");
                 if (b.Kind == BuildingKind.GasStation && !(b.Furniture.Any(f => f.Name == "Regal") && b.Furniture.Any(f => f.Name == "Theke"))) problems.Add($"{seed}: Tankstelle ohne Regal/Theke ({string.Join(",", b.Furniture.Select(f => f.Name))}, {b.Size.X:0}×{b.Size.Y:0})");
             }
+        }
+        // Nachtrag R (Lord 8.12. 20:26) + MASSSTAB 3.3 ab ls-gen-3.1: Treppe reicht bis auf den Boden (letzte Steigung ≤ 0,34 m, Spalt ≤ 2 cm)
+        foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
+        {
+            var w31 = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.1" });
+            foreach (var s31 in w31.Settlements)
+                for (int bi = 0; bi < s31.Buildings.Count; bi++)
+                {
+                    var b = s31.Buildings[bi];
+                    if (!PoiBlocks.Handles(b.Kind)) continue;
+                    var bunker = w31.Bunkers.FirstOrDefault(x => x.Settlement == w31.Settlements.IndexOf(s31) && x.Building == bi && x.Entrance != BunkerEntrance.Well);
+                    var p = PoiBlocks.Design(w31, b, bunker, new Rng(Rng.Mix(w31.SeedHash, (ulong)(s31.Id * 1000 + bi) + 0xB10C)));
+                    var (stDrop, stGap) = PoiBlocks.StairCheck(w31, p);
+                    stairDrop = MathF.Max(stairDrop, stDrop); stairGap = MathF.Max(stairGap, stGap);
+                    if (stDrop > 0.34f || stGap > 0.02f) { stairBad++; stairList.Add((MathF.Max(stDrop, stGap), $"{seed} 3.1/{s31.Name}/{b.Kind}#{bi}: Treppe endet über dem Boden (letzte Steigung {stDrop:0.00} m, Spalt {stGap:0.00} m)")); }
+                }
         }
         foreach (var t in stairList.OrderByDescending(t => t.Item1).Take(3)) problems.Add(t.Item2);
         if (stairBad > 0) problems.Add($"Treppen enden über dem Boden in {stairBad} Gebäuden (Ende max. {stairDrop:0.00} m, Spalt max. {stairGap:0.00} m)");
@@ -2882,6 +2898,7 @@ public static partial class TestRunner
                 string id = $"bau_{m.ToString().ToLowerInvariant()}_{LordSurvival.World.Blocks.Keys[sh]}";
                 if (!Inventory.Defs.ContainsKey(id)) { problems.Add("Gegenstand fehlt: " + id); continue; }
                 var r = Craft.All.FirstOrDefault(x => x.Out.id == id);
+                if (!BaseBuilder.PlayerMat(m)) { if (r != null) problems.Add("Generator-Baustoff mit Rezept: " + id); continue; }   // Tapete/Vertäfelung/… nur Generator (Ober-QS 9.12.)
                 if (r == null) problems.Add("Rezept fehlt: " + id);
                 else if (r.Station == StationKind.Hand) problems.Add("Bauteil von Hand: " + id);
                 else recipes++;
