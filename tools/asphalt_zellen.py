@@ -88,14 +88,28 @@ def main():
         k1, _, _, _, _, _, hk1, vz1 = zellen(X * 9 / P + wx, Y * 9 / P + wy, 9, 21)
         k4, h4, d4, rx, ry, h4b, _, _ = zellen(X * 21 / P, Y * 21 / P, 21, 31)
         cell1, cell4 = P / 9, P / 21
-        # Flickstellen (Lord 9.12. 15:42 Qualität wie Scan): eigene, kleinere Zellen (40 je 64 m ≈ 1,6 m), Kanten verzerrt, ~4,5 %.
-        # G = vorzeichenbehafteter Abstand zur Flickkante in m (0,5 + d/0,5); Kante nur zwischen Flick und Nicht-Flick.
-        fwx = (wr(X * 29 / P + 2, Y * 29 / P, 29, 51) - 0.5) * 0.5
-        fwy = (wr(X * 29 / P, Y * 29 / P + 5, 29, 52) - 0.5) * 0.5
-        kf, hf, _, _, _, hf2, _, _ = zellen(X * 40 / P + fwx, Y * 40 / P + fwy, 40, 61)
-        f1 = np.mod(hf * 13.7, 1.0) >= 0.955
-        f2 = np.mod(hf2 * 13.7, 1.0) >= 0.955
-        sd = np.where(f1 != f2, kf * (P / 40), 0.5) * np.where(f1, 1.0, -1.0)
+        # Flickstellen (Bild-QS #77 R11 P1: wie 7D-Bitumenflicken): gefräste Rechtecke 0,5–2,6 m, teils zu L/Doppel gekoppelt,
+        # unregelmäßig verteilt, ~2,5 % Fläche, leicht gedreht (±5°). G = vorzeichenbehafteter Abstand zur Flickkante (> 0 innen), 0,5 + d.
+        rng = np.random.default_rng(71)
+        sd = np.full(X.shape, -0.5)
+        rects = []
+        for _ in range(64):
+            cx, cy = rng.uniform(0, P, 2)
+            w, h = rng.uniform(0.5, 2.6), rng.uniform(0.4, 1.6)
+            a = rng.uniform(-0.09, 0.09) + (np.pi / 2 if rng.random() < 0.5 else 0.0)
+            rects.append((cx, cy, w, h, a))
+            if rng.random() < 0.3:   # angesetzter zweiter Flick (L-Form/Verlängerung)
+                ox = (w / 2 + rng.uniform(0.2, 0.9)) * (1 if rng.random() < 0.5 else -1)
+                oy = rng.uniform(-h / 2, h / 2)
+                rects.append((cx + ox * np.cos(a) - oy * np.sin(a), cy + ox * np.sin(a) + oy * np.cos(a), rng.uniform(0.6, 1.6), rng.uniform(0.4, 1.2), a))
+        for cx, cy, w, h, a in rects:
+            dx = np.mod(X - cx + P / 2, P) - P / 2
+            dy = np.mod(Y - cy + P / 2, P) - P / 2
+            lx = np.abs(dx * np.cos(a) + dy * np.sin(a)) - w / 2
+            ly = np.abs(-dx * np.sin(a) + dy * np.cos(a)) - h / 2
+            box = np.hypot(np.maximum(lx, 0), np.maximum(ly, 0)) + np.minimum(np.maximum(lx, ly), 0)
+            sd = np.maximum(sd, -box)
+        sd = np.clip(sd, -0.5, 0.5)
         if name == "a":
             img = np.dstack([u8(0.5 + np.clip(vz1 * k1 * cell1, -0.25, 0.25) / 0.5), u8(0.5 + sd / 0.5 * 0.5), u8(k1 * cell1 / 0.25), u8(d4 * cell4 / 1.0)])
         else:

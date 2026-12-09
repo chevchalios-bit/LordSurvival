@@ -367,10 +367,10 @@ void fragment() {
 			// Zellen ~3 m: seltene Zellen = Flickstelle (gerade Kante, Bitumenfuge), Zellpunkt = Schlagloch (nur alte Straßen)
 			float h4 = tb.g;
 			pot_rich = tb.ba * 2.0 - 1.0;
-			float f_sd = ta.g - 0.5;   // m, > 0 in der Flickstelle (feste Zellen ≈ 9 %)
+			float f_sd = ta.g - 0.5 + (kt.b - 0.5) * 0.01 + hs * 0.008;   // gefräste Kante, nur Splitt-Ausbruch (Bild-QS R11 P1)   // m, > 0 in der Flickstelle (feste Zellen ≈ 9 %)
 			float f_on = smoothstep(0.15, 0.4, wear);
 			flick = smoothstep(-a_px * 0.5, a_px * 0.5, f_sd) * f_on;
-			flick_fuge = (1.0 - smoothstep(0.0, max(0.025, a_px * 1.5), abs(f_sd))) * f_on;
+			flick_fuge = (1.0 - smoothstep(0.0, max(0.012, a_px * 1.2), abs(f_sd))) * f_on * nah_d;
 			float pr_r = (0.05 + 0.17 * fract(h4 * 7.3) * fract(h4 * 3.1 + 0.4)) * step(0.82 - 0.25 * alt, h4) * smoothstep(0.3, 0.6, wear) * (1.0 - flick);
 			if (pr_r > 0.0) {
 				// ausgefranster Rand: Radius schwankt mit Rauschen in Weltkoordinaten (keine Teller-Ellipsen, Bild-QS #77)
@@ -405,7 +405,8 @@ void fragment() {
 			}
 			if (flick > 0.001) {
 				vec4 s2 = textureGrad(asph_scan_alb, vec3(su, 2.0), gx, gy);
-				worn = mix(worn, s2.rgb * (0.9 + 0.2 * fleck), flick);
+				vec3 s2n = s2.rgb * (dot(worn, vec3(0.333)) / max(dot(s2.rgb, vec3(0.333)), 1e-3)) * 0.84;   // Flick nur etwas dunkler als die Umgebung (Ober-QS R11: große dunkle Flächen)
+				worn = mix(worn, s2n * (0.92 + 0.16 * fleck), flick);
 				a_rau = mix(a_rau, s2.a, flick);
 			}
 		} else {
@@ -415,23 +416,27 @@ void fragment() {
 			worn = mix(worn, asphalt * (0.9 + 0.2 * fleck), flick);
 		}
 		worn = mix(worn, vec3(0.016, 0.015, 0.014), oel * 0.75);
-		worn = mix(worn, vec3(0.012), flick_fuge * 0.7);
+		worn = mix(worn, worn * 0.55, flick_fuge * 0.8);   // Fuge schmal, Bitumen statt Schwarz
 		if (asph_scan_aktiv) {
 			worn = mix(worn, s0.rgb * 0.55 * (asphalt / vec3(0.050, 0.046, 0.041)), seal * (1.0 - flick));   // Verguss: dunkles Bitumen mit Scankorn
 			worn *= 1.0 - 0.2 * (1.0 - smoothstep(0.004, 0.009 + 0.006 * kt.r, k1m - 0.008 * alt)) * smoothstep(0.08, 0.3, wear) * nah_d * (1.0 - seal);   // schmale ausgebrochene Schulter, bröselig
 		}
 		worn = mix(worn, mix(vec3(0.022, 0.02, 0.018) * (0.7 + 0.6 * kt.r), vec3(0.005), smoothstep(0.5, 0.85, crack_tief)), crack);   // R11 P2: äußere Hälfte graue Flanke, nur der Kern schwarz   // Tiefe: Flanke grau-bröselig, Mitte schwarz (R9 P2)
 		worn = mix(worn, grass * 0.22, crack * smoothstep(0.6, 0.95, wear) * smoothstep(0.62, 0.8, kt.g) * smoothstep(0.4, 0.7, kt.r) * 0.6);   // Moos nur fleckig im Riss (R5: grüner Schlauch); Halme kommen aus GrassField
-		worn = mix(worn, worn * 1.18, pot_rim * smoothstep(0.55, 0.8, kt.b));    // lose Brocken am Rand, heller statt dunkler Hof (Lord 17:48: Übergang)
+		worn = mix(worn, worn * 1.1, pot_rim * smoothstep(0.6, 0.85, kt.b));    // lose Brocken am Rand, heller statt dunkler Hof (Lord 17:48: Übergang)
 		// Schlaglochgrund (Bild-QS R4 P1-4: nach dem Backen glatte braune Teller): Korn ungedämpft, grober Splitt, nasse Senke dunkler
 		float pk = kt.r * 0.6 + kt.g * 0.4;
 		float p_spl = smoothstep(0.66, 0.9, kt.b) * (0.6 + 0.4 * kt.r);
 		vec3 p_grund = mix(dirt * 0.4, vec3(0.04, 0.037, 0.034), 0.65) * (0.8 + 0.4 * pk);   // Tragschicht grau-braun, wenig Wertrauschen (wirkte blockig)
 		p_grund = mix(p_grund, vec3(0.075, 0.07, 0.065) * (0.7 + 0.6 * kt.g), p_spl * 0.45);   // Splitt gedeckt (R5: helle Flecken wirkten wie Tarnmuster)
 		if (asph_scan_aktiv) p_grund = mix(s0.rgb * vec3(0.95, 0.92, 0.88) * 0.66, dirt * 0.35, 0.12) * (0.7 + 0.7 * n0.b);   // Grund = freigelegter Splitt des Scans (Korn statt Brei)   // Splitt des Scans im Grund
-		p_grund *= mix(0.75, 1.0, smoothstep(0.2, 0.8, pd));                  // Mitte tiefer/dunkler
-		vec3 p_bruch = (asph_scan_aktiv ? s0.rgb * 1.15 : worn * 1.2) * (0.75 + 0.5 * kt.b);   // frische Bruchfläche: Asphalt im Querschnitt, Splitt sichtbar
-		p_grund = mix(p_grund, p_bruch, pot_wall * 0.85);
+		p_grund *= mix(0.5, 0.72, smoothstep(0.2, 0.8, pd));                  // Grund deutlich dunkler als die Fahrbahn (Bild-QS R11: nur −24 %)
+		vec3 p_bruch = (asph_scan_aktiv ? s0.rgb * 1.45 : worn * 1.5) * (0.7 + 0.6 * kt.b) * mix(0.55, 1.0, smoothstep(0.8, 0.95, pd));   // oben heller Bruch, unten Richtung Grund dunkler   // frische Bruchfläche: Asphalt im Querschnitt, Splitt sichtbar
+		float p_sicht = smoothstep(-0.15, 0.45, dot(-pot_rich, normalize(CAMERA_POSITION_WORLD.xz - wpos.xz + vec2(1e-4))));   // 1 = Wand gegenüber der Kamera sichtbar
+		p_grund = mix(p_grund, p_bruch, pot_wall * 0.85 * p_sicht);
+		p_grund *= 1.0 - 0.7 * pot_wall * (1.0 - p_sicht);                    // kameranahe Wand: Blick über die Kante in den Eigenschatten
+		p_grund *= 1.0 - 0.5 * smoothstep(0.6, 0.78, pd) * (1.0 - smoothstep(0.8, 0.9, pd));   // Kontaktschatten am Wandfuß
+		p_grund *= 1.0 - 0.6 * smoothstep(0.965, 0.99, pd) * (1.0 - p_sicht * 0.5);   // dunkle Oberkante (Bruchlippe)
 		p_grund *= 1.0 - 0.25 * pot_wall * (1.0 - kt.r);                     // Innenwand leicht im Eigenschatten (Licht über Bump)
 		worn = mix(worn, p_grund, pothole);
 		road_rau = -0.35 * seal + (asph_scan_aktiv ? (a_rau - 0.86) * 0.8 : korn * 0.06 - 0.06 * flick) - 0.25 * oel + pothole * (0.1 * pk);
