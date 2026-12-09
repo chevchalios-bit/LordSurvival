@@ -86,3 +86,6 @@ Brennraum hohl in Geometrie und Kollision, Präzisierung Lord 06:06 „Feuer 1x1
 
 ## S6 Griff-Zielbild Nahkampf (9.12. 08:55 Berlin, Ober-QS nach Lord)
 Lord 9.12.: „vor allem die Griff/Handposition geht gar nicht“. Für Nahkampf in Ruhe/Halten gilt Lords Zielbild (referenz/griffe_ziel_lord_8-12/, nahkampf_griff_lord_8-12/): Hand voll im Bild, Fingerkuppen sichtbar am Stiel, Handfläche zur Kamera bis +0,7 bei geschlossener Faust, Handgelenk ≤25°. Ersetzt für Nahkampf-Ruhe die Prüfregel „Handfläche < 0“ (Liste D, D-Zielbild).
+
+## S7 Bauweise wie Vorbild (9.12. 09:18/09:19 Berlin, Lord)
+Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen 3D-Modelle. Allgemein: Der technische Aufbau jeder Sache folgt dem 7-Days-Vorbild und dem Master (Gelände/Splat, Blöcke, Prefabs aus Blöcken). Die QS prüft das selbst bei jeder Abgabe (Prüfliste V) und lässt Abweichungen anpassen.

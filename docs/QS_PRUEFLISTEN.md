@@ -120,6 +120,13 @@ Alle Zeilenangaben beziehen sich auf Master v18.
 - [ ] (Ober-QS 9.12. 06:40, nur Grundgerüst/Nachtrag Q) Handfläche beim Ausholen bis +0,3 hinnehmbar, wenn Faust geschlossen und nichts sichtbar vom Griff absteht; in Ruhe Liste D streng; Finale: Liste D in jeder Phase.
 - [ ] **D-Zielbild (Ober-QS 9.12. 08:55, Lord 9.12. „Griff/Handposition geht gar nicht“, Zielbilder referenz/griffe_ziel_lord_8-12/ + nahkampf_griff_lord_8-12/; Rangfolge Lord vor Prüfregel):** Nahkampf in Ruhe/Halten wie Lords Zielbild: Greifhand voll im Bild (mittig rechts, etwa 35–45 % über dem unteren Rand), Unterarm von rechts unten, Stiel diagonal, Fingerkuppen sichtbar am Stiel. Handfläche zur Kamera (HK) bis +0,7 erlaubt, wenn die Faust geschlossen ist: keine Lücke >2 mm, kein abstehender Finger, nichts durchdringt den Stiel, keine gestreckten Hautdreiecke, Daumen über dem Zeigefinger. Handgelenk Ruhe ≤25° bleibt. Pflicht: Tafel Ruhe neben dem Zielbild; Hand nur am Bildrand = P1. Gilt ab sofort, ersetzt für Nahkampf-Ruhe die Regel HK < 0.
 
+## V. Bauweise wie Vorbild (Lord 9.12. 09:18/09:19 Berlin, Pflicht jeder Abgabe, P1)
+Lord: Straßen „keine extra 3D-Version, sondern aus dem Gelände mit Textur generiert, so wie es 7 Days macht“; „Sowas muss jemand von euch sehen, kontrollieren und gegebenenfalls anpassen, ganz nach dem Masterdokument und dem 7-Days-Vorbild“.
+- [ ] Jede Abgabe nennt im QS_CHECK unter „V“, wie 7 Days das technisch baut (Gelände/Splat, Blöcke, Prefab aus Blöcken, Modell, Effekt) und wie wir es bauen. Abweichung ohne Lord-Wunsch = P1; Lord-Wunsch mit Datum nennen.
+- [ ] Nicht nur die Optik: Aufbau, Kollision, Zerstörbarkeit, Abbaubarkeit wie im Vorbild (z. B. Straße = Geländetextur, Gebäude/Brücken/Händler = Prefab aus Blöcken, Wasser wie Vorbild).
+- [ ] Vorschau-/Prüfbilder zeigen den echten Spielaufbau (echtes Gelände mit Straßenmaske). Platzhalter, die es im Spiel nicht gibt (z. B. Kasten-Fahrbahn), sind im Prüfbild verboten = P1.
+- [ ] Fach-QS prüft V in jeder Runde; Ober-QS prüft V vor jeder Endfreigabe.
+
 ## E. Welt (01e, Z.203–231)
 
 - [ ] Prüfung über 20 Seeds plus Weltbericht, alle stimmig.
