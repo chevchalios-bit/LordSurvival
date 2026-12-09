@@ -46,3 +46,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 16:00 Berlin: Bild-QS #77 R7 FREI außer S10 UNGEPRÜFT (Höhen-/Schrägbild fehlt) → 1 Bild nachfordern. P2 Verguss Pinselstrich, Netzrisse gleichmäßig, Hof weich.
 - 9.12. 16:04 Berlin: Code-QS #77 R7 bc06d6e4 FREI (P1 Delegat behoben, Hash/Ortshash gleich, Laden nur Ladephase, VRAM 8 MB). P2 Shader 4–6 textureGrad statt 2–4. Endfreigabe #77 wartet: S10-Bild + Liste-P-Beleg im Tageslauf 10.12. (R3 war P1 +0,184 ms gemessen → keine Freigabe mit Auflage).
 - 9.12. 16:05 Berlin: #77 R7 bc06d6e4 Bild-QS komplett FREI (S10 ok; P2 Randsaum gleich breit, Sandbankett fehlt). Code-QS FREI. Endfreigabe wartet NUR auf Liste-P-Beleg Tageslauf 10.12. (Leistungsprüfer).
+- 9.12. 16:08 Berlin: #77 58e01d35 (Shader-P2, 2 statt 4 Abfragen außerhalb Übergangsband) Code-QS FREI. Wartet: 1 Vorher/Nachher + Pixeldiff (Liste A, Bild-QS) und P-Tageslauf 10.12. auf 58e01d35.
