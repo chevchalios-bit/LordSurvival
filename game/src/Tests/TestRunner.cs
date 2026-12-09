@@ -2528,7 +2528,7 @@ public static partial class TestRunner
     {
         // Lord 9.12. „Dachrinnen … an und auf den Häusern“: Rinne am Überstand, Ablauf, Knie, Fallrohr, Auslauf schließen aneinander an
         var problems = new List<string>();
-        var keys = new[] { "dpur_2", "dpur_2_h", "dpur_1", "dpure_2", "dpure_2_h", "dpura_2", "dpura_1", "fr_s", "fr_g", "fr_a", "rinne_e", "rinne_ea" };
+        var keys = new[] { "dpur_2", "dpur_2_h", "dpur_1", "dpure_2", "dpure_2_h", "dpura_2", "dpura_1", "fr_s", "fr_g", "fr_a", "rinne_e", "rinne_ea", "fr_s2", "wfr_s", "wfr_g", "wfr_a" };
         var id = new Dictionary<string, int>();
         foreach (var k in keys) { int i = Blocks.Find(k); if (i < 0) problems.Add($"{k} fehlt"); else id[k] = i; }
         void Want(string k, float x, float y, float z, bool solid, string what)
@@ -2537,19 +2537,43 @@ public static partial class TestRunner
         }
         if (problems.Count == 0)
         {
-            Want("dpur_2", 0.5f, 0.367f, 0.4f, true, "Rinnenboden fehlt");
-            Want("dpur_2", 0.5f, 0.43f, 0.4f, false, "Rinne nicht hohl");
+            Want("dpur_2", 0.5f, 0.40f, 0.385f, true, "Rinnenboden fehlt");
+            Want("dpur_2", 0.5f, 0.44f, 0.385f, false, "Rinne nicht hohl");
+            Want("dpur_2", 0.5f, 0.47f, 0.326f, true, "Wulst vorn fehlt");
             Want("dpur_2", 0.5f, 0.45f, 0.49f, true, "Stirnbrett fehlt");
-            Want("dpure_2_h", 0.005f, 0.42f, 0.4f, true, "Rinnenende ohne Boden/Deckel");
+            Want("dpure_2_h", 0.005f, 0.44f, 0.385f, true, "Rinnenende ohne Deckel");
             Want("dpura_2", 0.15f, 0.1f, 0.395f, true, "Ablaufstutzen fehlt");
             Want("fr_s", 0.15f, 0.97f, 0.395f, true, "Knie trifft den Ablauf nicht");
-            Want("fr_s", 0.15f, 0.5f, 0.66f, true, "Knie-Schräge fehlt");
+            Want("fr_s", 0.15f, 0.68f, 0.66f, true, "Knie-Schräge fehlt");
             Want("fr_s", 0.15f, 0.03f, 0.94f, true, "Knie endet nicht an der Wand");
             Want("fr_g", 0.15f, 0.02f, 0.94f, true, "Fallrohr unten offen");
             Want("fr_g", 0.15f, 0.98f, 0.94f, true, "Fallrohr oben offen");
-            Want("fr_g", 0.15f, 0.615f, 0.99f, true, "Schelle fehlt");
+            Want("fr_g", 0.15f, 0.615f, 0.99f, true, "Schellenlasche fehlt");
+            Want("fr_g", 0.15f, 0.615f, 0.889f, true, "Schellenring fehlt");
             Want("fr_a", 0.15f, 0.97f, 0.94f, true, "Auslauf trifft das Fallrohr nicht");
             Want("rinne_ea", 0.07f, 0.889f, 0.6f, true, "Außenecke ohne zweiten Schenkel");
+            // dünne Wand (z 0,375–0,625): Knie über zwei Zellen auf einer Linie, Rohr an der Wandaußenseite z 0,32
+            Want("fr_s2", 0.15f, 0.95f, 0.395f, true, "Knie (dünne Wand) trifft den Ablauf nicht");
+            Want("fr_s2", 0.15f, 0.38f, 0.985f, true, "Knie (dünne Wand) erreicht den Zellrand nicht");
+            Want("wfr_s", 0.15f, 0.36f, 0.02f, true, "Knie-Fortsetzung in der Wandzelle fehlt");
+            Want("wfr_s", 0.15f, 0.05f, 0.32f, true, "Knie endet nicht am Rohr");
+            Want("wfr_g", 0.15f, 0.5f, 0.32f, true, "Fallrohr an dünner Wand fehlt");
+            Want("wfr_g", 0.5f, 0.5f, 0.5f, true, "Wand fehlt");
+            Want("wfr_g", 0.15f, 0.615f, 0.37f, true, "Schelle fehlt");
+            Want("wfr_a", 0.15f, 0.97f, 0.32f, true, "Auslauf (dünne Wand) trifft das Rohr nicht");
+            // Beiteile: Rinne/Rohr in Blech, Überstand und Wand im Blockbaustoff
+            foreach (var k in new[] { "dpur_2", "dpure_2", "dpura_2", "dpur_1", "wfr_s", "wfr_g", "wfr_a" })
+                if (id.TryGetValue(k, out int ti) && !(Blocks.All[ti].TrimFrom > 0 && Blocks.All[ti].TrimFrom < Blocks.Shapes[ti].Length)) problems.Add($"{k}: keine Beiteile (Rinne/Rohr hätten den Blockbaustoff)");
+        }
+        if (problems.Count == 0)
+        {
+            // Netz: Holz-Überstand mit Rinne → Rinne im Blech-Netz, Überstand im Holz-Netz; angeschlagen alles im Blockbaustoff
+            Piece Pc(int sh, BMat m, float hp) => new Piece { Kind = PieceKind.Shaped, ShapeId = (ushort)sh, Rot4 = 0, Mat = Mat.Brick, Block = (sbyte)m, C = new Vector3(0.5f, 0.5f, 0.5f), S = Vector3.One, MaxHp = 1000f, Hp = hp };
+            var arr = Structure.BuildArrays(new[] { Pc(id["dpur_2"], BMat.Holz, 1000f) }, null);
+            bool holz = arr.Keys.Any(k => k.m == 100 + (int)BMat.Holz), blech = arr.Keys.Any(k => k.m == 100 + (int)BMat.Blech);
+            if (!holz || !blech) problems.Add($"Netz Holz-Überstand: Holz {holz}, Blech {blech}");
+            var dmg = Structure.BuildArrays(new[] { Pc(id["dpur_2"], BMat.Holz, 300f) }, null);
+            if (dmg.Keys.Any(k => k.m == 100 + (int)BMat.Blech)) problems.Add("angeschlagen: Beiteile getrennt (Bruchnetz erwartet einen Baustoff)");
         }
         Check("Dachentwässerung (Lord 9.12.): Rinne am Überstand, Ende, Ablauf, Knie, Fallrohr, Auslauf schließen an", problems.Count == 0,
             problems.Count == 0 ? $"{keys.Length} Formen; Ablauf x 0,15 / z 0,395 → Knie → Fallrohr an der Wand z 0,94, Ø 9 cm" : string.Join("; ", problems.Take(8)));

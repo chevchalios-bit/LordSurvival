@@ -90,17 +90,26 @@ public partial class BlockShowcase : Node3D
         foreach (var (id, o, _) in placed.Take(64)) GD.Print($"FORMENSCHAU {id} {Blocks.Keys[id]} | {Blocks.Names[id]} | {Blocks.All[id].Cat} | {Blocks.Triangles(id)} Dreiecke | Kollision {Blocks.Shapes[id].Length} Teile | bei {o.X:0.0} {o.Z:0.0}");
     }
 
-    /// <summary>LS_RINNE=1 (Lord 9.12. Dachrinnen): volle Ziegelwand 4 hoch.
-    /// Überstand mit Rinne in Reihe y 3 vor der Wand (z 0), Ablauf über x 0, Knie, Fallrohr, Auslauf bis zum Boden.</summary>
+    /// <summary>LS_RINNE=1 (Lord 9.12. Dachrinnen): links volle Ziegelwand 4 hoch, rechts (x+6) dünne Wand q_r8_r8_m2 aus gestrichenem Holz.
+    /// Überstand (Holz) mit Rinne in Reihe y 3 vor der Wand (z 0); Rinne, Rohr und Schellen sind Beiteile aus Blech.</summary>
     private static void Rinne(List<(int id, Vector3 origin, int rot)> placed, Dictionary<int, BMat> matOf)
     {
         int F(string k) { int i = Blocks.Find(k); if (i < 0) throw new Exception("Form fehlt: " + k); return i; }
-        // Rinnen, Rohre und Überstand aus Blech, damit sie sich von der Ziegelwand abheben
-        void P(string k, int x, int y, int z) { if (k.StartsWith("dpu") || k.StartsWith("fr_")) matOf[placed.Count] = BMat.Blech; placed.Add((F(k), new Vector3(x, y, z), 0)); }
-        for (int x = -1; x <= 2; x++)
-            for (int y = 0; y < 4; y++) P("block", x, y, 1);
-        P("dpure_2", -1, 3, 0); P("dpura_2", 0, 3, 0); P("dpur_2", 1, 3, 0); P("dpur_2", 2, 3, 0);
-        P("fr_s", 0, 2, 0); P("fr_g", 0, 1, 0); P("fr_a", 0, 0, 0);
+        void P(string k, int x, int y, int z, BMat m) { matOf[placed.Count] = m; placed.Add((F(k), new Vector3(x, y, z), 0)); }
+        foreach (int ox in new[] { 0, 6 })
+        {
+            bool thin = ox > 0;
+            var wm = thin ? BMat.HolzGestrichen : BMat.Ziegel;
+            for (int x = -1; x <= 2; x++)
+                for (int y = 0; y < 4; y++)
+                {
+                    if (thin && x == 0 && y < 3) continue;   // Wandzellen mit Fallrohr
+                    P(thin ? "q_r8_r8_m2" : "block", ox + x, y, 1, wm);
+                }
+            P("dpure_2", ox - 1, 3, 0, BMat.Holz); P("dpura_2", ox, 3, 0, BMat.Holz); P("dpur_2", ox + 1, 3, 0, BMat.Holz); P("dpur_2", ox + 2, 3, 0, BMat.Holz);
+            if (!thin) { P("fr_s", ox, 2, 0, BMat.Blech); P("fr_g", ox, 1, 0, BMat.Blech); P("fr_a", ox, 0, 0, BMat.Blech); }
+            else { P("fr_s2", ox, 2, 0, BMat.Blech); P("wfr_s", ox, 2, 1, wm); P("wfr_g", ox, 1, 1, wm); P("wfr_a", ox, 0, 1, wm); }
+        }
     }
 
     /// <summary>LS_KAMIN=1 (Lord 9.12. „Feuer 1x1 Block“): freie Feuerzelle bei (0,0,0) zwischen Wangen und Rückwand,
