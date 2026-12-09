@@ -116,43 +116,48 @@ public partial class TerrainManager : Node3D
     /// </summary>
     public static double LastFarRingMs;
 
-    public static MeshInstance3D BuildFarRing(WorldGen w, Material mat, float reach = 4096f, float step = 64f)
+    public static MeshInstance3D BuildFarRing(WorldGen w, Material mat, float reach = 4096f, float step = 64f, float innerStep = 32f, float win = 32f)
     {
         var sw = System.Diagnostics.Stopwatch.StartNew();
         var L = w.Land; float H = w.Half;
-        int n = (int)((2 * (H + reach)) / step);
-        float o = -H - reach;
-        float Hgt(float x, float z)
+        // Fernhülle unter dem echten Gelände: Minimum im Fenster ±win − 1 m. Innen füllt sie Lücken jenseits der Chunk-Sichtweite
+        // (feines Raster, kleines Fenster: Berge behalten Grate statt Kegelform), außen läuft sie von der Randhöhe in die Fernkulisse aus.
+        float Hull(float x, float z, float wnd)
         {
-            // Fernhülle unter dem echten Gelände (Minimum der Umgebung − 1 m): innen füllt sie Lücken jenseits der Chunk-Sichtweite,
-            // außen läuft sie von dort in die Fernkulisse aus
             float cx = Math.Clamp(x, -H, H), cz = Math.Clamp(z, -H, H), m = float.MaxValue;
-            for (float dz = -step; dz <= step; dz += 8f)
-                for (float dx = -step; dx <= step; dx += 8f)
+            float sd = 8f;
+            for (float dz = -wnd; dz <= wnd; dz += sd)
+                for (float dx = -wnd; dx <= wnd; dx += sd)
                     m = MathF.Min(m, w.Height(Math.Clamp(cx + dx, -H, H), Math.Clamp(cz + dz, -H, H)));
-            m -= 1f;
-            return x > -H && x < H && z > -H && z < H ? m : L.FarHeight(x, z, m);
+            return m - 1f;
         }
         var verts = new List<Vector3>(); var norms = new List<Vector3>(); var idx = new List<int>();
-        var map = new int[(n + 1) * (n + 1)];
-        // Höhe je Ecke einmal (Code-QS P2), Normalen aus den Nachbarn im Feld
-        var hf = new float[(n + 1) * (n + 1)];
-        System.Threading.Tasks.Parallel.For(0, n + 1, j => { for (int i = 0; i <= n; i++) hf[j * (n + 1) + i] = Hgt(o + i * step, o + j * step); });
-        float HF(int i, int j) => hf[Math.Clamp(j, 0, n) * (n + 1) + Math.Clamp(i, 0, n)];
-        for (int j = 0; j <= n; j++)
-            for (int i = 0; i <= n; i++)
-            {
-                float x = o + i * step, z = o + j * step;
-                var nr = new Vector3(HF(i - 1, j) - HF(i + 1, j), 2f * step, HF(i, j - 1) - HF(i, j + 1)).Normalized();
-                map[j * (n + 1) + i] = verts.Count; verts.Add(new Vector3(x, HF(i, j), z)); norms.Add(nr);
-            }
-        for (int j = 0; j < n; j++)
-            for (int i = 0; i < n; i++)
-            {
-                float x0 = o + i * step, z0 = o + j * step;
-                int a = map[j * (n + 1) + i], b = map[j * (n + 1) + i + 1], c = map[(j + 1) * (n + 1) + i], d = map[(j + 1) * (n + 1) + i + 1];
-                idx.Add(a); idx.Add(b); idx.Add(c); idx.Add(b); idx.Add(d); idx.Add(c);
-            }
+        void Grid(float o, int n, float st, Func<float, float, float> hgt, Func<float, float, bool> skipCell)
+        {
+            var hf = new float[(n + 1) * (n + 1)];
+            System.Threading.Tasks.Parallel.For(0, n + 1, j => { for (int i = 0; i <= n; i++) hf[j * (n + 1) + i] = hgt(o + i * st, o + j * st); });
+            float HF(int i, int j) => hf[Math.Clamp(j, 0, n) * (n + 1) + Math.Clamp(i, 0, n)];
+            int b0 = verts.Count;
+            for (int j = 0; j <= n; j++)
+                for (int i = 0; i <= n; i++)
+                {
+                    var nr = new Vector3(HF(i - 1, j) - HF(i + 1, j), 2f * st, HF(i, j - 1) - HF(i, j + 1)).Normalized();
+                    verts.Add(new Vector3(o + i * st, HF(i, j), o + j * st)); norms.Add(nr);
+                }
+            for (int j = 0; j < n; j++)
+                for (int i = 0; i < n; i++)
+                {
+                    if (skipCell(o + i * st, o + j * st)) continue;
+                    int a = b0 + j * (n + 1) + i, b = a + 1, c = a + n + 1, d = c + 1;
+                    idx.Add(a); idx.Add(b); idx.Add(c); idx.Add(b); idx.Add(d); idx.Add(c);
+                }
+        }
+        // außen: 64-m-Raster bis 4 km, Zellen innerhalb der Welt ausgelassen
+        Grid(-H - reach, (int)((2 * (H + reach)) / step), step,
+            (x, z) => x > -H && x < H && z > -H && z < H ? Hull(x, z, win) : L.FarHeight(x, z, Hull(x, z, step)),
+            (x0, z0) => x0 >= -H && x0 + step <= H && z0 >= -H && z0 + step <= H);
+        // innen: feines Raster
+        Grid(-H, (int)(2 * H / innerStep), innerStep, (x, z) => Hull(x, z, win), (x0, z0) => false);
         var arr = new Godot.Collections.Array(); arr.Resize((int)Mesh.ArrayType.Max);
         arr[(int)Mesh.ArrayType.Vertex] = verts.ToArray(); arr[(int)Mesh.ArrayType.Normal] = norms.ToArray();
         arr[(int)Mesh.ArrayType.Color] = Enumerable.Repeat(new Color(0, 0, 0, 1), verts.Count).ToArray();

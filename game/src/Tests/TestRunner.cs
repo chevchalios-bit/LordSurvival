@@ -1280,11 +1280,25 @@ public static partial class TestRunner
                 if (MathF.Max(MathF.Abs(la.Cx), MathF.Abs(la.Cz)) > inner - 150f) continue;
                 lakesIn++; if (MathF.Abs(la.Level - lb.Level) < 1e-4f && la.Cells.Count == lb.Cells.Count) lakesSame++;
             }
+            // Gewässer im Randgürtel (Bau/Welt R66c): Seen und Seefläche vorher/nachher
+            (int n, float ha) Rim(WorldGen w)
+            {
+                var L = w.Land; var ids = new HashSet<int>(); int cells = 0;
+                for (int c = 0; c < L.M * L.M; c++)
+                {
+                    if (L.LakeOf[c] < 0) continue;
+                    float x = -L.Half + (c % L.M) * Landscape.C, z = -L.Half + (c / L.M) * Landscape.C;
+                    if (MathF.Max(MathF.Abs(x), MathF.Abs(z)) <= inner) continue;
+                    ids.Add(L.LakeOf[c]); cells++;
+                }
+                return (ids.Count, cells * Landscape.C * Landscape.C / 1e4f);
+            }
+            var (rna, rha) = Rim(a); var (rnb, rhb) = Rim(b);
             static string S(WorldGen w) => string.Join(";", w.Settlements.Select(s => $"{s.Type}:{s.Name}:{s.Pos.X:0.0},{s.Pos.Y:0.0}"));
             bool sEq = S(a) == S(b);
             int ba = a.Settlements.Sum(s => s.Buildings.Count), bb = b.Settlements.Sum(s => s.Buildings.Count);
-            rows.Add($"{seed}: Gelände {hd}/{hn} anders, Seen innen {lakesSame}/{lakesIn} gleich, Orte {(sEq ? "gleich" : "ANDERS")} ({b.Settlements.Count}); Info Gebäude {ba}/{bb}, Straßen {a.Roads.Count}/{b.Roads.Count}");
-            ok &= hd == 0 && lakesSame == lakesIn && sEq;
+            rows.Add($"{seed}: Gelände {hd}/{hn} anders, Seen innen {lakesSame}/{lakesIn} gleich, Orte {(sEq ? "gleich" : "ANDERS")} ({b.Settlements.Count}); Randgürtel Seen {rna}→{rnb}, {rha:0.0}→{rhb:0.0} ha; Info Gebäude {ba}/{bb}, Straßen {a.Roads.Count}/{b.Roads.Count}");
+            ok &= hd == 0 && lakesSame == lakesIn && sEq && rna == rnb && MathF.Abs(rha - rhb) < 0.05f;
         }
         GD.Print("Rand 3.2 innen gegen 3.1: " + string.Join(" | ", rows));
         Check("ls-gen-3.2 Großlandschaft innen gleich 3.1 (8-m-Gelände und Wasser bis 384 m vor dem Rand, Seen, Orte; 5 Seeds)", ok, string.Join(" | ", rows));
@@ -1320,19 +1334,21 @@ public static partial class TestRunner
         var mi = TerrainManager.BuildFarRing(w, null); double ms = TerrainManager.LastFarRingMs;
         var arr = ((ArrayMesh)mi.Mesh).SurfaceGetArrays(0);
         var v = (Vector3[])arr[(int)Mesh.ArrayType.Vertex]; int tris = ((int[])arr[(int)Mesh.ArrayType.Index]).Length / 3;
-        // Höhenfeld der Hülle (64-m-Raster) gegen das echte Gelände an 2-m-Punkten
-        float step = 64f, o = v[0].X; int n1 = (int)MathF.Round(MathF.Sqrt(v.Length));
-        float worst = float.MinValue; var rng = new Random(3);
+        // Höhenfeld der inneren Hülle (32-m-Raster, letzte Punkte im Netz) gegen das echte Gelände an 2-m-Punkten
+        int n1 = (int)(2 * w.Half / 32f) + 1; int baseI = v.Length - n1 * n1; float o = -w.Half, step = 32f;
+        var over = new List<float>(); var rng = new Random(3);
         for (int s = 0; s < 40000; s++)
         {
             float x = (float)(rng.NextDouble() * 2 - 1) * (w.Half - 1), z = (float)(rng.NextDouble() * 2 - 1) * (w.Half - 1);
             float fx = (x - o) / step, fz = (z - o) / step; int i = (int)fx, j = (int)fz; float u = fx - i, t = fz - j;
-            float h = (v[j * n1 + i].Y * (1 - u) + v[j * n1 + i + 1].Y * u) * (1 - t) + (v[(j + 1) * n1 + i].Y * (1 - u) + v[(j + 1) * n1 + i + 1].Y * u) * t;
-            worst = MathF.Max(worst, h - w.Height(x, z));
+            Vector3 V(int a, int b) => v[baseI + b * n1 + a];
+            float h = (V(i, j).Y * (1 - u) + V(i + 1, j).Y * u) * (1 - t) + (V(i, j + 1).Y * (1 - u) + V(i + 1, j + 1).Y * u) * t;
+            over.Add(h - w.Height(x, z));
         }
+        over.Sort(); float worst = over[^1], p999 = over[(int)(over.Count * 0.999)]; int above = over.Count(q => q > 0);
         mi.Free();
-        Check("Fernkulisse ab 3.2: Hülle innen unter dem Gelände, Bauzeit", worst < -0.2f && ms < 400,
-            $"{v.Length} Punkte, {tris} Dreiecke, 1 Zeichenaufruf; Hülle höchstens {worst:0.00} m zum Gelände (40 000 Stichproben); Bauzeit {ms:0} ms");
+        Check("Fernkulisse ab 3.2: Hülle innen unter dem Gelände (99,9 % ≥ 0,5 m darunter, nie > 0,5 m darüber), Bauzeit", p999 < -0.5f && worst < 0.5f && ms < 400,
+            $"{v.Length} Punkte, {tris} Dreiecke, 1 Zeichenaufruf; Hülle zum Gelände 99,9 % {p999:0.00} m, höchstens {worst:0.00} m, über dem Gelände {above}/40 000; Bauzeit {ms:0} ms");
     }
 
     private static void SkirtTest()
