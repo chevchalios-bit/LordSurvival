@@ -10,7 +10,7 @@ namespace LordSurvival.World;
 /// Ersetzt die Einrichtung aus Musterhaus.Einrichtung (Kamin/Ruß bleibt dort, weil er zum Bau gehört). Alles mit echten Modellen:
 /// Möbel aus game/assets/moebel_muster/ ("m:"), Kleinkram gezielt je Raum aus dem Deko-Satz PR #63 ("dm:<teil>"), damit jede Art
 /// in jedem Raum eine andere Variante zeigt (Lord 9.12. 06:00 S-Vielfalt). Fehlt ein Modell, entfällt das Teil (keine Platzhalterkästen),
-/// nur Küchenzeile, Oberschrank, Kühlschrank, Esstisch und Kinderbett bleiben bis zur Lieferung als PoiFurniture-Teile.
+/// nur Küchenzeile, Oberschrank und Kinderbett bleiben bis zur Lieferung als PoiFurniture-Teile.
 ///
 /// Leitbild „fluchtartig verlassen“ (GEGEN_STERIL S18, 7 Days, Zielbild 04): Der Tisch ist für drei gedeckt, ein Stuhl liegt um, im Flur
 /// stehen Kartons halb gepackt, Bretter zum Vernageln lehnen an der Treppe, Bücher sind aus dem Regal gefallen, Bilder hängen schief
@@ -98,11 +98,11 @@ internal static class MusterhausEinrichtung
         // Raster: Kühlschrank 1×1 (Zelle z 6), Zeile in 1-m-Modulen an der Westwand (z 7–8, Spüle unter dem Fenster z 7–8), Herd 1×1 (z 9),
         // Oberschrank 1×1 über z 8 (UK 1,45). Esstisch 2×1 quer vor dem Fenster (Zellen x 2–3, z 9), zwei Stühle 1×1 davor (z 8), einer umgestürzt.
         // Laufwege: Zeile–Stühle 1,05 m, Durchgang Flurtür (z 6–7) → Wohnzimmertür (x 2–3) über die Zellen z 6–7 frei.
-        p.Props.Add((new Vector3(X0 + 0.995f, fl + 0.875f, Z0 + 6.5f), new Vector3(0.65f, 1.75f, 0.7f), "Kuehlschrank", Mat.Plaster));   // 1×1×2, Modell folgt (k_* M-47)
+        M("kuehlschrank_alt", 0.625f + Wand + 0.34f, fl, 6.5f, E);                     // 1×1×2 (Ober-QS R5b), Rückseite an der Westwand, Zelle z 6
         Furn("Küchenzeile", R(0.63f, 7.0f, 1.25f, 9.0f), 0.9f, Wd, fl);                // 2 Module à 1,00 m, Modelle folgen (M-47)
         Furn("Schrank", R(0.63f, 8.0f, 0.98f, 9.0f), 0.7f, Wd, fl + 1.45f, "Oberschrank");
         M("ofen_alt_1", 0.625f + Wand + 0.234f, fl, 9.5f, E);                          // 1×1, Zelle z 9
-        Furn("Tisch", R(2.2f, 9.05f, 3.8f, 9.95f), 0.75f, S, fl, "Esstisch");           // 2×1 (1,60 × 0,90), Zellen x 2–3, z 9; Modell esstisch folgt
+        M("esstisch", 3.0f, fl, 9.5f, S);                                              // 2×1 (1,60 × 0,90, Ober-QS R5b), Zellen x 2–3, z 9
         M("stuhl_holz_alt", 2.5f, fl, 8.5f, S);                                        // Zelle (2, 8)
         M("stuhl_holz_weiss", 3.5f, fl, 8.5f, S);                                      // Zelle (3, 8)
         M("stuhl_holz_weiss", 1.9f, fl + 0.2215f, 10.05f, Wd, 0, 90);                  // dritter Stuhl umgestürzt zwischen Herd und Tisch

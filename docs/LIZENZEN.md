@@ -67,4 +67,4 @@ Privatprojekt, Namensnennung nach CC BY 4.0:
 | waschbecken | Bathroom Sink Cabinet | jimbogies | CC BY 4.0 | Sketchfab |
 | bett_doppel | Bed with a bed cover | Helindu.Art | CC BY 4.0 (vorsorglich, Fab gratis) | Fab/Sketchfab |
 
-Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (Max3d).
+Fab-Standardlizenz (nur im Projekt, nicht weitergeben): sessel_alt, sofa_stoff (Max3d); esstisch (Old Worn Furniture Pack). Eigenes Modell: kuehlschrank_alt (Asset-Thread).
