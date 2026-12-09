@@ -88,20 +88,16 @@ def main():
         k1, _, _, _, _, _, hk1, vz1 = zellen(X * 9 / P + wx, Y * 9 / P + wy, 9, 21)
         k4, h4, d4, rx, ry, h4b, _, _ = zellen(X * 21 / P, Y * 21 / P, 21, 31)
         cell1, cell4 = P / 9, P / 21
-        # Flickstellen (Bild-QS #77 R11 P1: wie 7D-Bitumenflicken): gefräste Rechtecke 0,5–2,6 m, teils zu L/Doppel gekoppelt,
+        # Flickstellen (Bild-QS #77 R11 P1: wie 7D-Bitumenflicken): gefräst, 0,4–1,0 m, fast quadratisch (später Rechtecke längs Fahrbahn),
         # unregelmäßig verteilt, ~2,5 % Fläche, leicht gedreht (±5°). G = vorzeichenbehafteter Abstand zur Flickkante (> 0 innen), 0,5 + d.
         rng = np.random.default_rng(71)
         sd = np.full(X.shape, -0.5)
         rects = []
-        for _ in range(64):
+        # Ober-QS R13: achsneutral bis zur Fahrtrichtung aus der Abstandskarte: klein, fast quadratisch, beliebig gedreht, keine L-Formen
+        for _ in range(150):
             cx, cy = rng.uniform(0, P, 2)
-            w, h = rng.uniform(0.5, 2.6), rng.uniform(0.4, 1.6)
-            a = rng.uniform(-0.09, 0.09) + (np.pi / 2 if rng.random() < 0.5 else 0.0)
-            rects.append((cx, cy, w, h, a))
-            if rng.random() < 0.3:   # angesetzter zweiter Flick (L-Form/Verlängerung)
-                ox = (w / 2 + rng.uniform(0.2, 0.9)) * (1 if rng.random() < 0.5 else -1)
-                oy = rng.uniform(-h / 2, h / 2)
-                rects.append((cx + ox * np.cos(a) - oy * np.sin(a), cy + ox * np.sin(a) + oy * np.cos(a), rng.uniform(0.6, 1.6), rng.uniform(0.4, 1.2), a))
+            w = rng.uniform(0.4, 1.0); h = w * rng.uniform(0.8, 1.0)
+            rects.append((cx, cy, w, h, rng.uniform(0, np.pi / 2)))
         for cx, cy, w, h, a in rects:
             dx = np.mod(X - cx + P / 2, P) - P / 2
             dy = np.mod(Y - cy + P / 2, P) - P / 2

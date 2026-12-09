@@ -139,6 +139,26 @@ void vertex() {
 	}
 }
 
+// Schlaglochgrund (R14): Zellrauschen, Ergebnis xy = Vektor Korn→Pixel, z = Abstand (Zelleinheiten), w = Hash
+vec2 pot_h2(vec2 q) { q = vec2(dot(q, vec2(127.1, 311.7)), dot(q, vec2(269.5, 183.3))); return fract(sin(q) * 43758.5453); }
+vec4 pot_steine(vec2 q) {
+	vec2 g = floor(q), f = fract(q); vec4 b = vec4(0.0, 0.0, 9.0, 0.0);
+	for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+		vec2 o = vec2(float(i), float(j)), h = pot_h2(g + o), r = f - o - (0.2 + 0.6 * h);
+		float d = length(r); if (d < b.z) b = vec4(r, d, fract(h.x * 17.3 + h.y));
+	}
+	return b;
+}
+vec4 pot_brocken(vec2 q) {   // kantig: Abstand als gedrehte Kastennorm
+	vec2 g = floor(q), f = fract(q); vec4 b = vec4(0.0, 0.0, 9.0, 0.0);
+	for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+		vec2 o = vec2(float(i), float(j)), h = pot_h2(g + o + 0.5), r = f - o - (0.25 + 0.5 * h);
+		float a = h.x * 6.283; vec2 rr = mat2(vec2(cos(a), sin(a)), vec2(-sin(a), cos(a))) * r;
+		float d = max(abs(rr.x), abs(rr.y) * 1.3); if (d < b.z) b = vec4(r, d, fract(h.y * 13.1 + h.x));
+	}
+	return b;
+}
+
 void fragment() {
 	float n_lo = texture(detail, wpos.xz * 0.013).r;
 	float n_mid = texture(detail, wpos.xz * 0.09 + vec2(0.31, 0.77)).r;
@@ -426,20 +446,40 @@ void fragment() {
 		worn = mix(worn, worn * 1.1, pot_rim * smoothstep(0.6, 0.85, kt.b));    // lose Brocken am Rand, heller statt dunkler Hof (Lord 17:48: Übergang)
 		// Schlaglochgrund (Bild-QS R4 P1-4: nach dem Backen glatte braune Teller): Korn ungedämpft, grober Splitt, nasse Senke dunkler
 		float pk = kt.r * 0.6 + kt.g * 0.4;
-		float p_spl = smoothstep(0.66, 0.9, kt.b) * (0.6 + 0.4 * kt.r);
-		vec3 p_grund = mix(dirt * 0.4, vec3(0.04, 0.037, 0.034), 0.65) * (0.8 + 0.4 * pk);   // Tragschicht grau-braun, wenig Wertrauschen (wirkte blockig)
-		p_grund = mix(p_grund, vec3(0.075, 0.07, 0.065) * (0.7 + 0.6 * kt.g), p_spl * 0.45);   // Splitt gedeckt (R5: helle Flecken wirkten wie Tarnmuster)
-		if (asph_scan_aktiv) p_grund = mix(s0.rgb * vec3(0.95, 0.92, 0.88) * 0.66, dirt * 0.35, 0.12) * (0.7 + 0.7 * n0.b);   // Grund = freigelegter Splitt des Scans (Korn statt Brei)   // Splitt des Scans im Grund
-		p_grund *= mix(0.5, 0.72, smoothstep(0.2, 0.8, pd));                  // Grund deutlich dunkler als die Fahrbahn (Bild-QS R11: nur −24 %)
-		// R13 (Bild-QS R12 P1: Ölfleck/Vignette): Rand nach Blickrichtung. Hinten (p_sicht 1) helle Bruchfläche mit Korn, vorn
-		// Schlagschatten der Lippe auf dem Grund; Grund mit Scan-Splitt (Brocken aus Wertrauschen wirkten wie Tarnmuster).
-		float p_sicht = smoothstep(-0.15, 0.45, dot(-pot_rich, normalize(CAMERA_POSITION_WORLD.xz - wpos.xz + vec2(1e-4))));   // 1 = Wand gegenüber der Kamera sichtbar
-		if (asph_scan_aktiv) p_grund *= 0.55 + 0.9 * n0.b * n0.b * 1.6;   // Grund rau: Splitt des Scans mit Höhenkontrast (Bild-QS R12: glatt, Std 4,6)
-		vec3 p_bruch = (asph_scan_aktiv ? s0.rgb * 1.6 : worn * 1.6) * (0.65 + 0.7 * kt.b) * mix(0.7, 1.05, smoothstep(0.8, 0.97, pd));   // Bruchfläche: Asphalt im Querschnitt, oben frisch
-		p_grund *= 1.0 - 0.45 * p_sicht * smoothstep(0.6, 0.74, pd) * (1.0 - smoothstep(0.74, 0.8, pd));   // Kontaktschatten am Fuß der hinteren Wand
-		p_grund *= 1.0 - 0.7 * (1.0 - p_sicht) * smoothstep(0.45, 0.7, pd + 0.12 * (kt.a - 0.5));         // vorn: Schlagschatten der Lippe auf Grund und Wand
-		p_grund = mix(p_grund, p_bruch, pot_wall * p_sicht);
-		worn = mix(worn, p_grund, pothole);
+		if (pothole > 0.001) {   // Code-QS R13: nur Schlaglochpixel (~3 % der Fahrbahn) rechnen den Block
+			float p_spl = smoothstep(0.66, 0.9, kt.b) * (0.6 + 0.4 * kt.r);
+			vec3 p_grund = mix(dirt * 0.4, vec3(0.04, 0.037, 0.034), 0.65) * (0.8 + 0.4 * pk);   // Tragschicht grau-braun, wenig Wertrauschen (wirkte blockig)
+			p_grund = mix(p_grund, vec3(0.075, 0.07, 0.065) * (0.7 + 0.6 * kt.g), p_spl * 0.45);   // Splitt gedeckt (R5: helle Flecken wirkten wie Tarnmuster)
+			if (asph_scan_aktiv) p_grund = mix(s0.rgb * vec3(0.95, 0.92, 0.88) * 0.66, dirt * 0.35, 0.12) * (0.7 + 0.7 * n0.b);   // Grund = freigelegter Splitt des Scans (Korn statt Brei)   // Splitt des Scans im Grund
+			p_grund *= mix(0.5, 0.72, smoothstep(0.2, 0.8, pd));                  // Grund deutlich dunkler als die Fahrbahn (Bild-QS R11: nur −24 %)
+			// R13 (Bild-QS R12 P1: Ölfleck/Vignette): Rand nach Blickrichtung. Hinten (p_sicht 1) helle Bruchfläche mit Korn, vorn
+			// Schlagschatten der Lippe auf dem Grund; Grund mit Scan-Splitt (Brocken aus Wertrauschen wirkten wie Tarnmuster).
+			float p_sicht = smoothstep(-0.15, 0.45, dot(-pot_rich, normalize(CAMERA_POSITION_WORLD.xz - wpos.xz + vec2(1e-4))));   // 1 = Wand gegenüber der Kamera sichtbar
+			if (asph_scan_aktiv) p_grund *= 0.55 + 0.9 * n0.b * n0.b * 1.6;   // Grund rau: Splitt des Scans mit Höhenkontrast (Bild-QS R12: glatt, Std 4,6)
+			vec3 p_bruch = (asph_scan_aktiv ? s0.rgb * 1.6 : worn * 1.6) * (0.65 + 0.7 * kt.b) * mix(0.7, 1.05, smoothstep(0.8, 0.97, pd));   // Bruchfläche: Asphalt im Querschnitt, oben frisch
+			p_grund *= 1.0 - 0.45 * p_sicht * smoothstep(0.6, 0.74, pd) * (1.0 - smoothstep(0.74, 0.8, pd));   // Kontaktschatten am Fuß der hinteren Wand
+			p_grund *= 1.0 - 0.7 * (1.0 - p_sicht) * smoothstep(0.45, 0.7, pd + 0.12 * (kt.a - 0.5));         // vorn: Schlagschatten der Lippe auf Grund und Wand
+			// R14 (Bild-QS R13 P1): lose Splittkörner 1–3 cm (Zellen 2,2 cm) und kantige Asphaltbrocken (Zellen 11 cm), gehäuft an der Vorderwand
+			float st_vis = 1.0 - smoothstep(0.004, 0.012, a_px);
+			if (st_vis > 0.0) {
+				vec4 sk = pot_steine(p * 45.0);                     // xy Richtung zum Kornmittelpunkt, z Abstand, w Hash
+				float st_r = 0.2 + 0.2 * fract(sk.w * 7.1);
+				float stein = (1.0 - smoothstep(st_r - 0.07, st_r, sk.z)) * step(0.55, sk.w) * st_vis * smoothstep(0.92, 0.75, pd);
+				vec3 st_c = vec3(0.04 + 0.05 * fract(sk.w * 3.7)) * vec3(1.0 + 0.08 * (fract(sk.w * 5.3) - 0.5), 1.0, 1.0 - 0.08 * (fract(sk.w * 5.3) - 0.5));
+				st_c *= 0.75 + 0.45 * clamp(dot(sk.xy, vec2(0.6, 0.8)) / max(st_r, 1e-3), -0.5, 0.6);   // Kornrundung im Licht
+				p_grund *= 1.0 - 0.45 * (1.0 - smoothstep(st_r, st_r + 0.14, sk.z)) * step(0.55, sk.w) * st_vis;   // Schatten ums Korn
+				p_grund = mix(p_grund, st_c, stein);
+				vec4 bk = pot_brocken(p * 9.0);
+				float b_w = mix(0.2, 0.75, 1.0 - p_sicht) * smoothstep(0.35, 0.8, pd) * smoothstep(0.97, 0.88, pd);
+				float b_r = 0.22 + 0.16 * fract(bk.w * 4.3);
+				float brk = (1.0 - smoothstep(b_r - 0.03, b_r, bk.z)) * step(1.0 - b_w, fract(bk.w * 9.7));
+				p_grund *= 1.0 - 0.6 * (1.0 - smoothstep(b_r, b_r + 0.1, bk.z)) * step(1.0 - b_w, fract(bk.w * 9.7));   // Fuge/Schatten unter dem Brocken
+				float b_kante = smoothstep(b_r - 0.07, b_r - 0.02, bk.z);   // Bruchkante des Brockens, zur Lichtseite heller
+				p_grund = mix(p_grund, (asph_scan_aktiv ? s0.rgb : worn) * (0.5 + 0.25 * fract(bk.w * 2.9)) * (1.0 + b_kante * (0.6 * clamp(dot(bk.xy, vec2(0.6, 0.8)) / b_r, -0.6, 1.0))), brk);
+			}
+			p_grund = mix(p_grund, p_bruch, pot_wall * p_sicht);
+			worn = mix(worn, p_grund, pothole);
+		}
 		road_rau = -0.35 * seal + (asph_scan_aktiv ? (a_rau - 0.86) * 0.8 : korn * 0.06 - 0.06 * flick) - 0.25 * oel + pothole * (0.1 * pk);
 		// Relief in Weltkoordinaten: Mulde neigt zum Zellpunkt hin, Rand als Kante; Korn als Mikrorelief
 		road_bump = vec3(-pot_rich.x, 0.0, -pot_rich.y) * (0.35 * pothole * smoothstep(0.2, 0.75, pd) + 0.3 * pot_wall - 0.25 * pot_rim);   // Mulde neigt nach innen, Bruchkante nach außen
