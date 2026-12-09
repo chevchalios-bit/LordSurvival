@@ -71,3 +71,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 00:37 Berlin: Discord Waschtisch/Kommode 373 gesendet. Nächste Nr. 374.
 - 9.12. 00:59 Berlin: **ENDFREIGABE Ober-QS hocker** (nur am Arbeitstisch; Bild/Maßstab/Bau-Welt frei). beistelltisch: Maßstab+Bau/Welt frei, Bild-QS offen. kamin_1 (Bestand im Musterhaus) GESPERRT P1 Kollision 1.727 > 1.000 Dreiecke (Bau/Welt), AS baut neu. Discord 374 vorbereitet (Versand gebündelt).
 - 9.12. 00:59 Berlin: **ENDFREIGABE Ober-QS beistelltisch** (nur Flurtisch; alle Fach-QS frei). Discord 375 vorbereitet.
+- 9.12. 01:12 Berlin: **ENDFREIGABE Ober-QS regal_3** (Bau/Welt R60e Deckel, Bild/Maßstab frei). schreibtisch_1: Bau/Welt frei, Bild-QS offen. kamin_1 neu 989 Dreiecke, Bilder offen. Discord 376 vorbereitet.
