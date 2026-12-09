@@ -1,5 +1,5 @@
 {
- "_hinweis": "Deko-Modelle Musterhaus (Lord 8.12., vorgezogen). Ursprung = Fußpunkt unten Mitte (y=0). Wandteile (Bilderrahmen, Bretter vernagelt) sind in der Tiefe (z) mittig: Abstand zur Wand = halbe Tiefe. Kollision: Godot-Importhinweis -convcolonly (statisch, konvex) bzw. keine (< 30 cm). LOD per Godot-Import (generate_lods); eigene LOD1 folgen mit dem Deko-Modul. Auswahl je POI-Name per Seed nach Gewicht. Varianten _vNN (Lord 9.12.: viel Abwechslung) teilen sich das Gewicht ihrer Grundform.",
+ "_hinweis": "Deko-Modelle Musterhaus (Lord 8.12., vorgezogen). Ursprung = Fußpunkt unten Mitte (y=0). Wandteile (Bilderrahmen, Bretter vernagelt) sind in der Tiefe (z) mittig: Abstand zur Wand = halbe Tiefe. Kollision: Godot-Importhinweis -convcolonly (statisch, konvex) bzw. keine (< 30 cm). LOD per Godot-Import (generate_lods); eigene LOD1 folgen mit dem Deko-Modul. Auswahl je POI-Name per Seed nach Gewicht. Varianten _vNN (Lord 9.12.: viel Abwechslung) teilen sich das Gewicht ihrer Grundform. Bilderrahmen v01–v11 (prozedurale Motive) wirken künstlich und sind aus der Auswahl genommen, Modelle bleiben.",
  "poi_namen": {
   "Holzstapel": [
    [
@@ -262,127 +262,83 @@
   "Bilderrahmen": [
    [
     "bilderrahmen_gefallen",
-    0.161
-   ],
-   [
-    "bilderrahmen_gefallen_v01",
-    0.161
-   ],
-   [
-    "bilderrahmen_gefallen_v02",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_gefallen_v18",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_gefallen_v24",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_gefallen_v27",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_gross",
-    0.161
-   ],
-   [
-    "bilderrahmen_gross_v01",
-    0.161
-   ],
-   [
-    "bilderrahmen_gross_v02",
-    0.161
-   ],
-   [
-    "bilderrahmen_gross_v03",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_gross_v12",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_gross_v16",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_gross_v20",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_gross_v23",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_klein",
-    0.161
-   ],
-   [
-    "bilderrahmen_klein_v01",
-    0.161
-   ],
-   [
-    "bilderrahmen_klein_v02",
-    0.161
-   ],
-   [
-    "bilderrahmen_klein_v03",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_klein_v14",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_klein_v17",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_klein_v21",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_klein_v25",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_mittel",
-    0.161
-   ],
-   [
-    "bilderrahmen_mittel_v01",
-    0.161
-   ],
-   [
-    "bilderrahmen_mittel_v02",
-    0.161
-   ],
-   [
-    "bilderrahmen_mittel_v03",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_mittel_v13",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_mittel_v15",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_mittel_v19",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_mittel_v22",
-    0.161
+    0.25
    ],
    [
     "bilderrahmen_mittel_v26",
-    0.161
+    0.25
    ]
   ],
   "Topfpflanze": [
