@@ -68,3 +68,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 13:49 Berlin: #79 Bild-QS: Lack über Zellgrenze FREI, kein Verlust FREI (6,4 % = Abplatzmaske neuer Zufall); Nachbarhaus-Unterschied UNGEPRÜFT → Bild 2 Holzhäuser nachfordern (Block-Designer). Wartet zusätzlich Leistungsprüfer + Code-QS.
 - 9.12. 13:49 Berlin: Möbel R5 GESPERRT (Bild-QS 4/4 P1: Küche/Esstisch/Kühlschrank aufgemalte Kantenlinien, Bett verzogen; Decke 337k→64k FREI). Maßstab FREI, Bau/Welt Bett P1. An Asset-Verteiler.
 - 9.12. 13:49 Berlin: #79 Liste P FREI (Papier, ~0,1 % VRAM, kein Fragment-Aufwand; VRAM-Wert im Tageslauf 10.12.). LP-18 Attributkompression als P2-PR an Block-Designer (Fugen-Nachweis). #79 wartet: Nachbarhaus-Bild (Bild-QS), Code-QS.
+- 9.12. 13:55 Berlin: #79 194effcb Bild-QS komplett FREI (Nachbarhäuser verschieden, A einheitlich 2 Seiten). Wartet nur noch Code-QS.
