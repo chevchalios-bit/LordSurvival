@@ -38,3 +38,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:52 Berlin: Bau/Welt R68b #76 01616b52 FREI. Auslauf ~10 cm über Boden: real üblich (Auslaufbogen), kein S-Anschluss-Verstoß (Rohr an Wand befestigt), aber QS_CHECK-Angabe falsch → korrigieren (widerlegter Haken = nächste Abgabe Belegbild je Haken).
 - 9.12. 12:52 Berlin: Bild-QS #76 R2 FREI (P2 U-Profil Deckel, Schelle, Rohrtextur). #76 wartet nur auf Code-QS (BuildArrays) + Maßstab-Delta (Rohr 12-seitig, Rinne neu).
 - 9.12. 12:53 Berlin: Maßstab #76 R2 FREI (Mündungsunterkante 1,8 cm, QS_CHECK-Angabe stimmt damit; Bau/Welt-„10 cm“ = Oberkante). Warte Code-QS.
+- 9.12. 12:55 Berlin: #70 551d7602 (Daumen R2g, Naht-Lagen aus Regie-Netz) → Bild-QS (von Waffen), Maßstab, Code-QS Delta.
