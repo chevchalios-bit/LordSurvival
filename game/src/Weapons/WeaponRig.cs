@@ -804,7 +804,7 @@ public partial class WeaponRig : Node3D
         }
         // Bild-QS 8.12. (P1): Im Schwungclip öffnen sich die Finger um den Treffmoment, der Stiel liegt dann auf der
         // offenen Hand. Finger deshalb aus der geschlossenen Griffpose (griffe.json, auf die auch GripInHand abgestimmt ist).
-        if (!FingerAusClip) { HoldFingers(_ik.R); if (Def.Haende >= 2) HoldFingers(_ik.L); }
+        if (!FingerAusClip && !Def.FingerClip) { HoldFingers(_ik.R); if (Def.Haende >= 2) HoldFingers(_ik.L); }
         _sk.ForceUpdateAllBoneTransforms();
         // Bahn zur Zeit t (lineare Mischung der Bilder)
         float fi = Math.Clamp(t * c.Fps, 0f, c.Bahn.Length - 1); int i0 = (int)fi, i1 = Math.Min(i0 + 1, c.Bahn.Length - 1); float fr = fi - i0;
@@ -821,6 +821,7 @@ public partial class WeaponRig : Node3D
         // die Mittelglieder 38–40 mm von der Achse statt ~25 mm, der Stiel lag in der Ich-Sicht über den Fingern)
         if (_griffMitteId != Def.Id) { _griffMitteId = Def.Id; _griffMitte = GriffMitte(gripInHand); }
         if (!GriffMitteAus) gripInHand = new Transform3D(gripInHand.Basis, gripInHand.Origin + _griffMitte);
+        if (GriffDruck && _griffDruckId != Def.Id) { _griffDruckId = Def.Id; GD.Print($"GRIFF {Def.Id} origin {gripInHand.Origin} X {gripInHand.Basis.X} Y {gripInHand.Basis.Y} Z {gripInHand.Basis.Z} mitte+ {_griffMitte}"); }
         var rigInv = GlobalTransform.AffineInverse();
         var hand = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand);
         var grip = hand * gripInHand;
@@ -1039,6 +1040,7 @@ public partial class WeaponRig : Node3D
     /// <summary>Prüfhilfe LS_LAGE_DREH=grad: Ruhelage um die Stielachse drehen (Handrücken zur Kamera suchen).</summary>
     private static readonly float? LageDrehTest = float.TryParse(OS.GetEnvironment("LS_LAGE_DREH"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var ldv) ? ldv : null;
     private static readonly bool RuheClipTest = OS.GetEnvironment("LS_RUHE_CLIP") == "1";
+    private static readonly bool GriffDruck = OS.GetEnvironment("LS_GRIFF_DRUCK") == "1"; private string _griffDruckId;
     private static readonly bool FingerAusClip = OS.GetEnvironment("LS_FINGER_CLIP") == "1";
     private void HoldFingers(ArmRig.Side d)
     {

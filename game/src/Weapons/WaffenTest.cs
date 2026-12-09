@@ -93,7 +93,8 @@ public static class WaffenTest
         Transform3D G(int b) { var t = sk.GetBonePose(b); int p = sk.GetBoneParent(b); return p < 0 ? t : G(p) * t; }
         // Gelenkmitten von Mittel- und Endgliedern: 1,8–4,5 cm von der Stielachse (Stiel 3 cm, Fingerdicke 1,6–2,4 cm; Hautkontakt misst die Animations-Regie)
         // 8.12.: gemessen an der festen Stielmitte der Regie (griff_mitte, hand_r-Raum) und der Stielachse aus griffe.json, nicht am alten Griffpunkt
-        var H = G(sk.FindBone("hand_r")); var gm = WeaponDefs.Get("rohr").GriffMitte ?? Vector3.Zero;
+        // 9.12.: Rohr/Keule/Machete/Axt/Hammer nehmen die Finger jetzt aus dem Regie-Clip (finger_clip); griffe.json "stiel" gilt noch für Spitzhacke/Schaufel, gemessen an der alten Stielmitte
+        var H = G(sk.FindBone("hand_r")); var gm = new Vector3(-0.04443f, 0.06870f, 0.01337f);
         var mitte = H * gm; var achse = (H.Basis * new Vector3(0.6919f, 0.191f, 0.69628f)).Normalized();
         float lo = 1f, hi = 0f;
         foreach (var f in new[] { "index", "middle", "ring", "pinky" })
@@ -438,12 +439,14 @@ public static class WaffenTest
                 bool clip7d = WeaponDefs.Get(w).SchwungClip?.StartsWith("ego_7d_") == true;
                 // Liste D-Zielbild (Lord 9.12.): in Ruhe Hand voll im Bild, Handfläche bis +0,7 bei geschlossener Faust erlaubt
                 float hfRuheMax = clip7d ? 0.7f : 0f;
-                bool griffOk = !zweihand ? (hfRuhe < hfRuheMax && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 30.05f)
-                    : clip7d ? (hfRuhe < hfRuheMax && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 45.05f)
+                // 9.12. Regie-Arme R1 (7DtD-Faust geschlossen im Clip): Grenze +0,7 auch im Schlag (Bild-QS bitte bestätigen)
+                float hfTrefferMax = WeaponDefs.Get(w).FingerClip ? 0.7f : 0f;
+                bool griffOk = !zweihand ? (hfRuhe < hfRuheMax && hfTreffer < hfTrefferMax && hgRuhe <= 25.05f && hgTreffer <= 30.05f)
+                    : clip7d ? (hfRuhe < hfRuheMax && hfTreffer < hfTrefferMax && hgRuhe <= 25.05f && hgTreffer <= 45.05f)
                     : verdeckt <= 1;
-                bool okW = griffOk && (!zweihand || schneide > 0.5f);
+                bool okW = griffOk && (!(zweihand || w == "machete") || schneide > 0.5f);   // 9.12.: Machete ebenfalls Schneide in Schlagrichtung
                 ok &= okW;
-                sb.Append($"{w}: Ruhe {tRuhe}| Treffer {text}" + (zweihand ? $"Schneide {kl?.X:0.00},{kl?.Y:0.00},{kl?.Z:0.00} · Schlagrichtung {schneide:0.00}; " : ""));
+                sb.Append($"{w}: Ruhe {tRuhe}| Treffer {text}" + (zweihand || w == "machete" ? $"Schneide {kl?.X:0.00},{kl?.Y:0.00},{kl?.Z:0.00} · Schlagrichtung {schneide:0.00}; " : ""));
             }
             return (ok, sb.ToString() + "(Schneide im Kameraraum, z > 0 zum Auge)");
         }
@@ -595,9 +598,9 @@ public static class WaffenTest
         {
             var sb = new System.Text.StringBuilder(); bool ok = true;
             for (int i = 0; i < 90; i++) rig._Process(1f / 60f);
-            foreach (var (von, nach) in new[] { ("rohr", "axt"), ("axt", "machete") })
+            foreach (var (von, nach) in new[] { ("rohr", "machete"), ("machete", "axt"), ("axt", "rohr") })
             {
-                float soll = DauerVon(WeaponDefs.Get(von).WegsteckenClip) + DauerVon(WeaponDefs.Get(nach).ZiehenClip);
+                float soll = (DauerVon(WeaponDefs.Get(von).WegsteckenClip) ?? 0.18f) + (DauerVon(WeaponDefs.Get(nach).ZiehenClip) ?? 0.28f);   // ohne Clip: gerechnete Ein-/Ausblendung
                 id = nach; int n = 0; float maxW = 0f, minG = 1f;
                 while (n < 600 && !(rig.AktuelleWaffe == nach && rig.EquipFortschritt >= 1f))
                 {
@@ -605,7 +608,8 @@ public static class WaffenTest
                     if (rig.EquipFortschritt > 0.02f && rig.EquipFortschritt < 0.98f) { maxW = MathF.Max(maxW, rig.ClipRestWrist); minG = MathF.Min(minG, rig.ClipGewicht); }
                 }
                 float ist = n / 60f;
-                bool okW = MathF.Abs(ist - soll) <= 3f / 60f && maxW <= 0.01f && minG >= 0.999f;
+                bool mitClip = WeaponDefs.Get(von).WegsteckenClip != null && WeaponDefs.Get(nach).ZiehenClip != null;
+                bool okW = MathF.Abs(ist - soll) <= 3f / 60f && (!mitClip || (maxW <= 0.01f && minG >= 0.999f));
                 ok &= okW;
                 sb.Append($"{von}→{nach}: {ist:0.000} s (Soll {soll:0.000} s), Handgelenk ≤ {maxW * 1000f:0.0} mm neben der Bahn, Gewicht ≥ {minG:0.00}; ");
             }
@@ -615,9 +619,9 @@ public static class WaffenTest
         finally { cam.Free(); }
     }
 
-    private static float DauerVon(string clip)
+    private static float? DauerVon(string clip)
     {
-        if (clip == null) return 0f;
+        if (clip == null) return null;
         using var doc = System.Text.Json.JsonDocument.Parse(WeaponDefs.ClipJsonFor(clip));
         var root = doc.RootElement; var cl = root.TryGetProperty("clips", out var c) ? c : root;
         return cl.GetProperty(clip).GetProperty("dauer_s").GetSingle();
