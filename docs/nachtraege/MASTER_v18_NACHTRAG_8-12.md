@@ -99,6 +99,6 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 
 ## S9 Weltrand wie 7 Days (Lord 9.12. 10:15 UTC „Klingt gut“ auf Welt-Plan plan_weltrand/PLAN.md)
 - Keine Randwand: Gelände läuft in den letzten 256 m flach aus (Böschung ≤1:1, Täler offen nach außen), dahinter Fernkulisse bis zum Horizont, Sichtgrenze über Dunst (ls-gen-3.2; 2.5–3.1 bleiben bit-gleich).
-- Strahlungszone 128 m vor dem Rand: Schaden steigt quadratisch bis 20/s an der harten Grenze, Schub zur Mitte bis 3 m/s (unter Gehgeschwindigkeit), Meldung alle 6 s; harte Grenze (KeepInWorld) 40 m vor dem Rand bleibt.
+- Strahlungszone 128 m vor dem Rand (gilt in allen Weltversionen, auch alten Ständen mit Randwall): Schaden steigt quadratisch bis 20/s an der harten Grenze, Schub zur Mitte bis 3 m/s (unter Gehgeschwindigkeit), Meldung alle 6 s; harte Grenze (KeepInWorld) 40 m vor dem Rand bleibt.
 - Später nach Grundgerüst: Strahlungsanzeige im HUD (UI), Geigerzähler-Klang (Sound), Dunst/Farbstich der Zone (TA).
 - S6-Ergänzung (Ober-QS 9.12. 12:00, Folge aus Lord 09:53 „Griffe/Bahnen 7DtD 1:1“): Im Ausholen über Schulter/Kopf darf die geschlossene Faust ihre Innenseite zur Kamera zeigen, wie im 7DtD-Original (Regie misst HK 0,6–0,98 im Clip pur). Bedingung: Faust geschlossen, keine gespreizten Finger, keine Risse/Durchdringung, Waffe bleibt in der Hand (Liste D „D-Ausholen 7DtD“).
