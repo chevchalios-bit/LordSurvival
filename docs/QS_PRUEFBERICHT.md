@@ -73,3 +73,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:23 Berlin: Lord 11:22 „2 und 3 bitte“: Merge nach ENDFREIGABE Ober-QS ohne Push-Ja (Nachtrag S8). Merge-Prüfung jedes main-Merges bleibt; Musterhaus weiter erst nach Lords Abnahme.
 - 9.12. 11:26 Berlin: Musterhaus R1i (g9tovz 7aedcdf6) eingegangen, konfliktfrei gegen main, Hash30 unverändert → Bild-QS, Bau/Welt, Code-QS, Maßstab.
 - 9.12. 11:27 Berlin: Bau/Welt R59i Musterhaus R1i FREI (V erfüllt). P2: Gartenweg schwach lesbar und als Decal statt Weltmaske (Auflage Welteinbau: Weltmaske), Betonleiste unter Zaun, Torpfosten. Warte Bild-QS, Code-QS, Maßstab.
+- 9.12. 11:27 Berlin: Musterhaus R1i GESPERRT (Bild-QS 4 P1: Brennraum Median 13 <18, Holzkohle Kunststoff-Zylinder, Fahrbahn 04 Nebelschleier, Acker-Erdfläche vor Zaun; UNGEPRÜFT Zaunecken hinten, S-Stellung, S12 innen). → POI R1j.
