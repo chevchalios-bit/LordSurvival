@@ -17571,6 +17571,6 @@
    "rohr (Keulen-Clips)": 30,
    "machete": 30
   },
-  "hinweis": "R3: rechte Hand um den Stiel gedreht (Handrücken zur Kamera); Waffe per clip_stiel_dreh zurückdrehen. Einhänder Handgelenk ≤30°, Beidhänder ≤45°. Linke Einhänder fest außerhalb des Bilds. treffer_s = Waffenkopf im Ich-Bild. Schläger-Clips gesperrt (Unterarm-Verdrehung, erst mit Twist-Knochen im Armnetz)."
+  "hinweis": "R3c: rechte Hand um den Stiel gedreht (Handrücken zur Kamera); Waffe per clip_stiel_dreh zurückdrehen. Ruhe-Clips Handgelenk ≤22° (Liste D ≤25°), Einhänder-Schwung ≤30°, Beidhänder ≤45°. Linke Einhänder fest außerhalb des Bilds. treffer_s = Waffenkopf im Ich-Bild. Schläger gesperrt (Twist-Knochen)."
  }
 }

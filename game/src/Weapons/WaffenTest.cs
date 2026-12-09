@@ -433,10 +433,10 @@ public static class WaffenTest
                 // 9.12.: Schneide in Schlagrichtung = Blattrichtung gegen die Bewegung der Stielspitze laut Clipbahn (gilt für Oben- und Seitenschlag)
                 var sr = rig.SchlagRichtung(); float schneide = kl is Vector3 kv && sr is Vector3 sv ? kv.Dot(sv) : -1f;
                 // 9.12. 7DtD-Clips (Regie R3, Bild-QS frei): auch Beidhänder zeigen den Handrücken, Finger liegen dann natürlich hinter dem Stiel.
-                // Maßstab dort wie bei Einhändern: Handrücken zur Kamera + Handgelenk laut Regie-json (Beidhänder ≤ 45°)
+                // Maßstab dort wie bei Einhändern: Handrücken zur Kamera, Handgelenk Ruhe ≤ 25° (Liste D, Bild-QS 9.12.), Schlag ≤ 45° (Regie-json)
                 bool clip7d = WeaponDefs.Get(w).SchwungClip?.StartsWith("ego_7d_") == true;
                 bool griffOk = !zweihand ? (hfRuhe < 0f && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 30.05f)
-                    : clip7d ? (hfRuhe < 0f && hfTreffer < 0f && hgRuhe <= 30f && hgTreffer <= 45.05f)
+                    : clip7d ? (hfRuhe < 0f && hfTreffer < 0f && hgRuhe <= 25f && hgTreffer <= 45.05f)
                     : verdeckt <= 1;
                 bool okW = griffOk && (!zweihand || schneide > 0.5f);
                 ok &= okW;
