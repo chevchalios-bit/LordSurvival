@@ -14,9 +14,9 @@ public partial class AudioHub : Node
     public readonly SoundBank Bank = new();
     public WeatherAudio Weather { get; private set; }
     public AtmoAudio Atmo { get; private set; }
-    AudioStreamPlayer3D[] _steps, _world;
+    AudioStreamPlayer3D[] _steps, _world, _zomb, _weap, _shot, _hand;
     AudioStreamPlayer[] _ui;
-    int _stepNext, _worldNext, _uiNext;
+    int _stepNext, _worldNext, _uiNext, _zombNext, _weapNext, _shotNext, _handNext;
 
     /// <summary>Klangordner, die beim Start geladen werden (res://assets/sounds/…).</summary>
     public static readonly string[] Folders = { "wetter", "schritte", "oberflaeche", "atmo", "welt", "zombies", "waffen" };
@@ -33,6 +33,10 @@ public partial class AudioHub : Node
         Atmo = new AtmoAudio { Name = "AtmoAudio" }; AddChild(Atmo); Atmo.Init(Bank);
         _steps = Pool3D(10, AudioBuses.Spieler, 25f);
         _world = Pool3D(16, AudioBuses.Welt, 40f);
+        _zomb = Pool3D(12, AudioBuses.Zombies, 50f);   // Stimmenbegrenzung Zombies 12 (KLANGREGELN 5)
+        _weap = Pool3D(8, AudioBuses.Waffen, 30f);     // Nahkampf
+        _shot = Pool3D(6, AudioBuses.Waffen, 400f);
+        _hand = Pool3D(4, AudioBuses.Spieler, 12f);    // Waffenhandhabung (Nachladen, Zielen, Bewegung)    // Schüsse eigener Pool: ein Treffer schneidet nie einen Schuss ab (Ober-QS P2)
         _ui = new AudioStreamPlayer[6];
         for (int i = 0; i < _ui.Length; i++) { _ui[i] = new AudioStreamPlayer { Bus = AudioBuses.UI }; AddChild(_ui[i]); }
     }
@@ -128,6 +132,88 @@ public partial class AudioHub : Node
         p.GlobalPosition = pos; p.MaxDistance = maxDist; p.Stream = s; p.PitchScale = Bank.RandPitch(); p.VolumeDb = volumeDb + Bank.RandDb(); p.Play();
     }
 
+    // ---------- Grundgerüst-Ereignisse (Sound-Designer 8.12.2026) ----------
+    // Aufruf aus dem Spiel: AudioHub.Instance?.Zombie(pos, ZombieLaut.Angriff) usw. Fehlende Klänge bleiben still.
+
+    /// <summary>Zombiestimme. Röcheln = Leerlauf (leise, wird bei voller Stimmenzahl weggelassen), Knurren = bemerkt/verfolgt, Angriff, Tod.</summary>
+    public void Zombie(Vector3 pos, ZombieLaut laut)
+    {
+        var s = Bank.Pick(ZombieKey(laut)); if (s == null) return;
+        var p = Free(_zomb, ref _zombNext, steal: laut != ZombieLaut.Roecheln); if (p == null) return;
+        p.GlobalPosition = pos; p.MaxDistance = 50f; p.UnitSize = 4f; p.Stream = s;
+        p.PitchScale = Bank.RandPitch(); p.VolumeDb = Bank.RandDb(); p.Play();
+    }
+
+    /// <summary>Nahkampftreffer (Schlag trifft Körper) an der Trefferstelle.</summary>
+    public void MeleeHit(Vector3 pos) => PlayOn(_weap, ref _weapNext, "nahkampf_treffer", pos, 30f, 3f);
+
+    /// <summary>Tür auf/zu. metal = Metalltür (Bunker, Gewerbe), sonst Holz.</summary>
+    public void Door(Vector3 pos, bool metal, bool open) => Play3D(DoorKey(metal, open), pos, 0f, 40f);
+
+    /// <summary>Schuss an der Mündung, hörbar bis 400 m. waffe = Schlüsselteil (Item-Id, z. B. makarov_pm): Dateien schuss_&lt;waffe&gt;_NN.ogg in waffen/.</summary>
+    public void Shot(Vector3 pos, string waffe = "makarov_pm")
+    {
+        // ab 80 m der Fernklang (Knall ohne Mechanik, Raum), sonst nah; Spiel dämpft zusätzlich nach Entfernung
+        string key = ListenerPos().DistanceSquaredTo(pos) > FernAb * FernAb && Bank.Has(ShotFarKey(waffe)) ? ShotFarKey(waffe) : ShotKey(waffe);
+        PlayOn(_shot, ref _shotNext, key, pos, 400f, 12f);
+    }
+    public const float FernAb = 80f;
+
+    /// <summary>Waffenhandhabung aus Lords Mods (Lord 8.12.): ereignis = WaffenKlang.*; gibt es keinen Klang der Waffe, gilt der allgemeine waffe_&lt;ereignis&gt;.</summary>
+    public void Handling(Vector3 pos, string waffe, string ereignis)
+    {
+        var key = HandlingKey(waffe, ereignis);
+        if (!Bank.Has(key)) key = HandlingKey("waffe", ereignis);
+        PlayOn(_hand, ref _handNext, key, pos, 12f, 2f);
+    }
+
+    // Schlüssel vorab angelegt: je Ereignis keine neue Zeichenkette (Ober-QS P-Ganz, 0 B je Aufruf, Test „Klang: Ereignisse ohne Belegung“)
+    static readonly string[] ZombieKeys = { "zombie_roecheln", "zombie_knurren", "zombie_angriff", "zombie_tod" };
+    static readonly string[] DoorKeys = { "tuer_holz_zu", "tuer_holz_auf", "tuer_metall_zu", "tuer_metall_auf" };
+    static readonly System.Collections.Generic.Dictionary<string, string> ShotKeys = new() { ["makarov_pm"] = "schuss_makarov_pm" };
+    static readonly System.Collections.Generic.Dictionary<string, string> ShotFarKeys = new() { ["makarov_pm"] = "schuss_makarov_pm_fern" };
+    static readonly System.Collections.Generic.Dictionary<string, System.Collections.Generic.Dictionary<string, string>> HandKeys = new();
+    public static string ShotFarKey(string waffe)
+    {
+        if (!ShotFarKeys.TryGetValue(waffe, out var k)) ShotFarKeys[waffe] = k = "schuss_" + waffe + "_fern";
+        return k;
+    }
+    /// <summary>Einmal je Waffe und Ereignis angelegt, danach 0 B.</summary>
+    public static string HandlingKey(string waffe, string ereignis)
+    {
+        if (!HandKeys.TryGetValue(waffe, out var d)) HandKeys[waffe] = d = new();
+        if (!d.TryGetValue(ereignis, out var k)) d[ereignis] = k = waffe + "_" + ereignis;
+        return k;
+    }
+    public static string ZombieKey(ZombieLaut l) => ZombieKeys[(int)l & 3];
+    public static string DoorKey(bool metal, bool open) => DoorKeys[(metal ? 2 : 0) + (open ? 1 : 0)];
+    /// <summary>Neue Waffen einmalig beim ersten Schuss eintragen (danach 0 B).</summary>
+    public static string ShotKey(string waffe)
+    {
+        if (!ShotKeys.TryGetValue(waffe, out var k)) ShotKeys[waffe] = k = "schuss_" + waffe;
+        return k;
+    }
+
+    void PlayOn(AudioStreamPlayer3D[] pool, ref int next, string key, Vector3 pos, float maxDist, float unit)
+    {
+        var s = Bank.Pick(key); if (s == null) return;
+        var p = Free(pool, ref next, steal: true);
+        p.GlobalPosition = pos; p.MaxDistance = maxDist; p.UnitSize = unit; p.Stream = s;
+        p.PitchScale = Bank.RandPitch(); p.VolumeDb = Bank.RandDb(); p.Play();
+    }
+
+    /// <summary>Freien Spieler nehmen; sind alle belegt, den nächsten im Ring stehlen (oder null, wenn steal = false).</summary>
+    static AudioStreamPlayer3D Free(AudioStreamPlayer3D[] pool, ref int next, bool steal)
+    {
+        for (int i = 0; i < pool.Length; i++)
+        {
+            var q = pool[(next + i) % pool.Length];
+            if (!q.Playing) { next = (next + i + 1) % pool.Length; return q; }
+        }
+        if (!steal) return null;
+        var r = pool[next]; next = (next + 1) % pool.Length; return r;
+    }
+
     /// <summary>Oberflächenklänge an/aus (zum Vergleich im Spiel). Startschalter: -- --ohne-ui-klang. Einstellung kann die UI später setzen.</summary>
     public static bool UiKlang = !System.Array.Exists(OS.GetCmdlineUserArgs(), a => a == "--ohne-ui-klang");
 
@@ -139,6 +225,30 @@ public partial class AudioHub : Node
         if (s == null) return;
         var p = h._ui[h._uiNext++ % h._ui.Length];
         p.Stream = s; p.PitchScale = h.Bank.RandPitch(0.02f); p.VolumeDb = h.Bank.RandDb(0.8f); p.Play();
+    }
+
+    /// <summary>
+    /// Oberflächenklänge im Ladeablauf einmal stumm anspielen (Leistungsprüfer 9.12.: erster Kistenklang kostete 5 ms beim
+    /// ersten Öffnen – Dekoder und Abspielweg werden beim ersten Play angelegt). Spielt je Schlüssel jede Variante mit −80 dB.
+    /// </summary>
+    public static int WarmUi(params string[] prefixes)
+    {
+        var h = Instance; if (h == null || !UiKlang) return 0;
+        int n = 0;
+        foreach (var key in h.Bank.Keys)
+        {
+            bool hit = false;
+            foreach (var pre in prefixes) if (key.StartsWith(pre)) { hit = true; break; }
+            if (!hit) continue;
+            for (int i = 0; i < h.Bank.Count(key); i++)
+            {
+                var st = h.Bank.Pick(key); if (st == null) continue;
+                var p = h._ui[h._uiNext++ % h._ui.Length];
+                p.Stream = st; p.VolumeDb = -80f; p.Play(); p.Stop();
+                n++;
+            }
+        }
+        return n;
     }
 
     /// <summary>Lautstärken aus den Einstellungen (GameSettings.VolEffects/VolMusic/VolVoices, 0–100).</summary>
@@ -156,4 +266,15 @@ public partial class AudioHub : Node
         var cam = GetViewport()?.GetCamera3D();
         return cam != null ? cam.GlobalPosition : Vector3.Zero;
     }
+}
+
+/// <summary>Zombiestimmen fürs Grundgerüst (AudioHub.Zombie).</summary>
+public enum ZombieLaut { Roecheln = 0, Knurren = 1, Angriff = 2, Tod = 3 }
+
+/// <summary>Ereignisse der Waffenhandhabung (Dateien &lt;waffe&gt;_&lt;ereignis&gt;_NN.ogg bzw. waffe_&lt;ereignis&gt;_NN.ogg in waffen/).</summary>
+public static class WaffenKlang
+{
+    public const string Leer = "leer", MagazinRaus = "magazin_raus", MagazinRein = "magazin_rein", MagazinAnschlag = "magazin_anschlag",
+        VerschlussZurueck = "verschluss_zurueck", VerschlussVor = "verschluss_vor", ZielenRein = "zielen_rein", ZielenRaus = "zielen_raus",
+        Ziehen = "ziehen", Wegstecken = "wegstecken", BewegungLeicht = "bewegung_leicht", BewegungSchwer = "bewegung_schwer", Drehen = "drehen";
 }

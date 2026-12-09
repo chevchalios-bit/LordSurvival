@@ -1,8 +1,8 @@
 diff --git a/game/src/Main.cs b/game/src/Main.cs
-index b143e966..f71b2368 100644
+index e740c257..7e5a933b 100644
 --- a/game/src/Main.cs
 +++ b/game/src/Main.cs
-@@ -337,6 +337,137 @@ public partial class Main : Node3D
+@@ -494,6 +494,137 @@ public partial class Main : Node3D
              }
              GetTree().Quit(); return;
          }
@@ -114,7 +114,7 @@ index b143e966..f71b2368 100644
 +                        var door = dr.Door ? dr.Pos : b.Center + o * ((b.DoorSide is 1 or 3 ? b.Size.X : b.Size.Y) / 2);
 +                        // nächster Punkt einer echten Straße (keine Hofzufahrt/Waldweg) → Auge dort, Blick zur Tür
 +                        Vector2 rp = door; float best = 1e9f; string rn = "";
-+                        foreach (var rd in _w.Roads.Where(r => !r.Name.StartsWith("Hofzufahrt") && !r.Name.StartsWith("Waldweg")))
++                        foreach (var rd in _w.Roads.Where(r => !r.Overgrown && (tagk == "huette" || !r.Name.StartsWith("Hofzufahrt") && !r.Name.StartsWith("Waldweg"))))
 +                            for (int k = 0; k + 1 < rd.Points.Count; k++)
 +                            {
 +                                var p0 = rd.Points[k]; var p1 = rd.Points[k + 1]; var sg = p1 - p0; float l2 = sg.LengthSquared(); if (l2 < 1e-4f) continue;
@@ -123,9 +123,9 @@ index b143e966..f71b2368 100644
 +                            }
 +                        var to = (door - rp); float dist = to.Length(); var tn = dist > 0.1f ? to / dist : o;
 +                        var lat = new Vector2(-tn.Y, tn.X);
-+                        var eye = tagk == "gewerbe" ? rp + lat * 12f - tn * 1f : rp - tn * 3f + lat * 2.5f;
++                        var eye = tagk == "gewerbe" ? rp + lat * 12f - tn * 1f : dist < 4f ? door + o * 12f + new Vector2(o.Y, -o.X) * 2.5f : rp - tn * 3f + lat * 2.5f;   // Weg direkt an der Tür: von vorn auf den Weg schauen
 +                        var fg = Fig(door - o * 0f + o * 2.0f + lat * 1.0f);
-+                        GD.Print($"SSTRASSE {tagk}: {t.Name} Tür→Straße {dist:0.0} m ({rn}), Hofzufahrten {_w.Roads.Count(r => r.Name.StartsWith("Hofzufahrt") || r.Name.StartsWith("Waldweg"))}");
++                        GD.Print($"SSTRASSE {tagk}: {t.Name} Tür {door} Auge {eye} Tür→Straße {dist:0.0} m ({rn}), Hofzufahrten {_w.Roads.Count(r => r.Name.StartsWith("Hofzufahrt") || r.Name.StartsWith("Waldweg"))}");
 +                        await Shot($"sstrasse_{tagk}_tuer", eye, 1.7f, door, -0.03f, hour: 13);
 +                        var mid = rp + tn * MathF.Min(6f, dist * 0.3f);
 +                        await Shot($"sstrasse_{tagk}_wegfuss", mid + lat * 9f + tn * 1f, 0.5f, mid, -0.04f, hour: 13);

@@ -39,7 +39,9 @@ public sealed partial class WorldGen
                 if (b.Kind == BuildingKind.GasStation) ShapeGasStation(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x6A55)));
                 SnapToGrid(b);
                 if (!PoiBlocks.Handles(this, b.Kind)) continue;
-                Articulate(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)), TownPlan31);
+                PoiBlocks.KindPlan plan = null;
+                if (!PoiBlocks.Handles(b.Kind) && PoiBlocks.PlanKinds.TryGetValue(b.Kind, out plan)) plan(this, s, b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)));
+                else Articulate(b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0xA27C)), TownPlan31);
                 b.State = RollState(s, b, new Rng(Rng.Mix(SeedHash, (ulong)(s.Id * 1000 + bi) + 0x5747E)));
                 b.Ruined = b.State == PoiState.Ruine;
                 if (b.Kind is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation) b.Height = PoiBlocks.StoreyCells;   // erste Version: ein Geschoss
@@ -100,6 +102,14 @@ public sealed partial class WorldGen
             b.GarageSide = sd;
             var so = sd switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
             b.Center -= so * MathF.Max(0f, 4.5f - (widthLot - kw) / 2);   // Verkaufsraum zur Gegenseite, Werkstatt passt aufs Grundstück
+        }
+        else if (widthLot >= kw + 4)
+        {
+            // sonst Lager mit Pultdach und Außentür seitlich (Ober-QS R4 P1-5: kein ungegliederter Kasten)
+            int sd = r.Chance(0.5) ? (b.DoorSide + 1) % 4 : (b.DoorSide + 3) % 4;
+            b.AnnexSide = sd;
+            var so = sd switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
+            b.Center -= so * MathF.Max(0f, 3.5f - (widthLot - kw) / 2);
         }
         var o = b.DoorSide switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
         float depthLot = alongX ? lot.Y : lot.X, depthK = alongX ? kiosk.Y : kiosk.X;
@@ -174,7 +184,7 @@ public sealed partial class WorldGen
             }
             int windows = Math.Max(1, (int)(len / 4.2f));
             if (b.Kind == BuildingKind.Hut) windows = r.Chance(0.6) ? 1 : 0;
-            if (b.Kind == BuildingKind.GasStation) windows = side == (b.DoorSide + 2) % 4 ? 0 : Math.Max(1, len / 3);
+            if (b.Kind == BuildingKind.GasStation) windows = side == (b.DoorSide + 2) % 4 ? 1 : Math.Max(1, len / 3);   // Rückseite: ein Fenster (Büro), nicht blind
             b.Windows[side] = windows;
             if (!b.Enterable) continue;
             for (int w = 0; w < windows; w++)

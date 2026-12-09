@@ -381,7 +381,31 @@ public sealed partial class WorldGen
             StampSquare(q);
         }
         BuildFences();
+        StampDoorWalks31();
         PlantTownTrees31();
+    }
+
+    /// <summary>S-Straße (Bild-QS R2): Plattenweg von jeder Haustür gerade zur Straße, wie die Betonwege vor den Häusern im Vorbild.
+    /// Nur Geländemaske (Pflaster), keine eigene Geometrie, Höhe unverändert. Scheunen, Schuppen, Ställe, Unterstände und Stadtblöcke ausgenommen; Hütten bekommen einen Erdpfad.</summary>
+    private void StampDoorWalks31()
+    {
+        _faceSegs = null;
+        foreach (var s in Settlements)
+            foreach (var b in s.Buildings.Where(x => x.Kind is not (BuildingKind.Barn or BuildingKind.Shed or BuildingKind.Stable or BuildingKind.Shelter or BuildingKind.CityBlock)))
+                foreach (var dr in b.Openings.Where(o => o.Door))
+                {
+                    var from = dr.Pos + dr.Out * 0.6f;
+                    float t = RayToRoad(from, dr.Out, 50f);
+                    if (t == float.MaxValue || t < 1f) continue;
+                    for (float u = 0; u <= t + 0.5f; u += 0.5f)
+                    {
+                        var q = from + dr.Out * u;
+                        int i = Math.Clamp((int)MathF.Round((q.X + Half) / Cell), 0, N - 1), j = Math.Clamp((int)MathF.Round((q.Y + Half) / Cell), 0, N - 1);
+                        int k = j * N + i;
+                        if (b.Kind == BuildingKind.Hut) _dirt[k] = (byte)Math.Max((int)_dirt[k], 215);   // Hütte: Trampelpfad aus Erde statt Platten
+                        else _road[k] = (byte)Math.Max((int)_road[k], 200);
+                    }
+                }
     }
 
     private void StampSquare(TownSquare q)

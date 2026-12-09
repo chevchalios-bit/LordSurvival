@@ -54,7 +54,12 @@ public static partial class TestRunner
         Run(SystemBudgetCsv);
         Run(MessstreckeWege);
         Run(MessstreckeFahrt);
+        Run(TestweltFest);
+        Run(FehlerLoggerGrenzen);
+        Run(AenderungsprotokollDa);
+        Run(SpielstandSicherungKopie);
         Run(RucklerGrenzen);
+        Run(HauptfadenCpu);
         Run(ZombieCpuBenchmark);
         Run(HitReactionTest);
         Run(HitReactionMix);
@@ -63,6 +68,9 @@ public static partial class TestRunner
         Run(BloodMoonHordeRules);
         Run(BloodMoonHordeLoad);
         Run(BloodSimpleBehaviour);
+        Run(BloodCrowdSpikes);
+        Run(TerrainJobPool);
+        Run(ObstaclePushOutCells);
         Run(BunkerLayouts);
         Run(DeepComplexes);
         Run(RoadNetwork);
@@ -89,7 +97,11 @@ public static partial class TestRunner
         Run(BlockBreakTest);
         Run(SameOutlineTest);
         Run(DoorBlocksTest);
+        Run(RuralDoorsTest);
+        Run(RauchfangTest);
         Run(VorbildHpTest);
+        Run(SeatingTest);
+        Run(FireplaceTest);
         Run(BlockLimitTest);
         Run(FractureMeshTest);
         Run(PoiBlocksTest);
@@ -113,7 +125,19 @@ public static partial class TestRunner
         Run(SaveAbortTest);
         Run(LyingPoseTest);
         Run(SkirtTest);
+        Run(LodNormalTest);
         Run(RoundsSaveTest);
+        Run(BeltSelectTest);
+        Run(SettingsDefaultsTest);
+        Run(SmokeRuleTest);
+        Run(SurvivalRatesTest);
+        Run(SurvivalSaveTest);
+        Run(StationFootprintTest);
+        Run(CraftMaxCountTest);
+        Run(SetActiveCacheTest);
+        Run(ShapeMenuWarmTest);
+        Run(ContainerSoundArtTest);
+        Run(CampfireSizeTest);
         Run(MigrationTest);
         Run(ProgressionTest);
         Run(DurabilityTest);
@@ -137,7 +161,8 @@ public static partial class TestRunner
         if (string.IsNullOrEmpty(System.Environment.GetEnvironmentVariable("LS_TEST"))) foreach (var (n, ok, d) in LordSurvival.Vfx.VfxTest.Run()) Check(n, ok, d);
         foreach (var (n, ok, d) in LordSurvival.Audio.AudioTest.Run()) Check(n, ok, d);
         if (System.Environment.GetEnvironmentVariable("LS_TEST") is not { Length: > 0 } lt || lt.Contains("Waffen")) foreach (var (n, ok, d) in LordSurvival.Weapons.WaffenTest.Run()) Check(n, ok, d);   // Waffen-Rolle W1
-        foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);   // Regeln des Game Designers (docs/SPIELREGELN.md)
+        foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in PoiLaendlichTest.Run()) Check(n, ok, d);   // POI-Bauer 1: ländliche POIs (ls-gen-3.1)   // Regeln des Game Designers (docs/SPIELREGELN.md)
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
@@ -902,7 +927,7 @@ public static partial class TestRunner
         bool ok = a.Land == null && b.Land == null && n.Land != null && a.HeightHash() == OldHash20 && b.HeightHash() == OldHash19;
         Check("Alte Welten bleiben gleich (ls-gen-1.9/2.0 bit-gleich, Landschaft erst ab 2.5)", ok, $"2.0: {a.HeightHash():X16}, 1.9: {b.HeightHash():X16}, neu {n.Cfg.Generator}");
     }
-    const ulong Hash30 = 0x5F3DCCACB9851C73UL;   // ls-gen-3.0 LORD-16 eingefroren (Ober-QS 8.12.)
+    const ulong Hash30 = 0x37ED131BE1B3426AUL;   // ls-gen-3.0 LORD-16, neu eingefroren 8.12. nach Varianten (Ober-QS R4 P1), endgültig mit Merge von #18
     const ulong OldHash20 = 0xF7177D24607FA1B2UL, OldHash19 = 0x7C970C7CD697C253UL;   // Stand main f4c1708
 
     private static void WaterTest()
@@ -1173,6 +1198,24 @@ public static partial class TestRunner
             : $"up {up} queue {queue} items {items} again {again} vanilla {vanilla} unknown {unknown} fresh {fresh} v3 {v3} feuer {fireRefund} mischer {mixRefund} again2 {again2} bezahlt {paid} abbruch {cancel} ({err2}; {string.Join(" / ", notes2 ?? new())})");
     }
 
+    private static void LodNormalTest()
+    {
+        // Bau/Welt-QS 8.12. P1 „Sägezahn“: gleichmäßiger Steilhang 1:1,2 mit 2-m-Relief (Felsstufen ±1,5 m).
+        // In Detailstufe 8 (16 m) dürfen benachbarte Eckpunkte die Steigung nicht abwechselnd steil/flach zeigen,
+        // sonst springt die Felsmischung (slope > 0,32) als Zacken über den Hang.
+        float H(int i, int k) => i * 2f / 1.2f + 1.5f * MathF.Sin(i * 2.1f + k * 0.7f) + ((i * 7 + k * 13) % 5 - 2) * 0.6f;
+        float spread = 0; int flips = 0;
+        foreach (int step in new[] { 4, 8 })
+            for (int k = 8; k < 200; k += step)
+            {
+                float a = 1f - LordSurvival.World.TerrainManager.LodNormal(H, 100, k, step).Y;
+                float b = 1f - LordSurvival.World.TerrainManager.LodNormal(H, 100 + step, k, step).Y;
+                spread = MathF.Max(spread, MathF.Abs(a - b));
+                if ((a > 0.32f) != (b > 0.32f)) flips++;
+            }
+        Check("Gelände-Normalen passen zur Detailstufe (kein Sägezahn am Steilhang)", spread < 0.25f && flips == 0, $"Streuung {spread:0.000} (alt 0,518), Wechsel steil/flach {flips} (alt 48)");
+    }
+
     private static void SkirtTest()
     {
         // Betatest P1 „Durchsicht durch den Berg“: Risse zwischen Detailstufe 0 (2 m) und 2 (16 m) an steilen Kanten
@@ -1350,6 +1393,195 @@ public static partial class TestRunner
         for (int k = 0; k < 9; k++) { var r = st.Damage(id, 10f); if (r.NewStage > 0) stages++; }
         if (stages != 4) problems.Add($"Stufenwechsel gemeldet {stages} statt 4");
         Check("Zerstörungsstufen je Block: 75/50/25/10 %, Farbe und Alpha je Stufe, Wechsel gemeldet", problems.Count == 0, problems.Count == 0 ? "5 Zustände, 4 Wechsel" : string.Join("; ", problems));
+    }
+
+    private static void StationFootprintTest()
+    {
+        // B41-7 / Maßstab M-27: Werkbank belegt genau 2 × 1 Felder, gedreht 1 × 2; Blöcke und zweite Station dort abgewiesen
+        var list = new List<StationState>();
+        bool fit = Craft.StationFits(StationKind.Werkbank, 10.3f, 4.2f, 20.7f, 0.2f, list, null, out float cx, out float cz, out float yaw);
+        var wb = new StationState { Kind = StationKind.Werkbank, X = cx, Y = 4.2f, Z = cz, Yaw = yaw };
+        list.Add(wb);
+        int n = 0;
+        for (int x = 7; x < 14; x++) for (int z = 17; z < 24; z++) if (Craft.StationCovers(wb, (x, 4, z))) n++;
+        bool other = Craft.StationCovers(wb, ((int)MathF.Floor(cx - 0.5f), 4, (int)MathF.Floor(cz))) && Craft.StationCovers(wb, ((int)MathF.Floor(cx + 0.5f), 4, (int)MathF.Floor(cz)));
+        bool second = Craft.StationFits(StationKind.Lagerfeuer, cx + 0.4f, 4.2f, cz, 0, list, null, out _, out _, out _);
+        bool blocked = Craft.StationFits(StationKind.Werkbank, 30f, 4.2f, 30f, 0, list, c => c.x == 30 && c.y == 4, out _, out _, out _);
+        var rot = new StationState { Kind = StationKind.Werkbank, X = 40, Y = 0, Z = 40, Yaw = MathF.PI / 2 * 1.1f };
+        Craft.StationGrid(rot.Kind, rot.X, rot.Y, rot.Z, rot.Yaw, out _, out _, out _, out int rx, out int rz, out _, out _, out float ry);
+        var (w, d) = Craft.Footprint(StationKind.Werkbank);
+        bool modelFits = 1.8f <= w && 0.8f <= d;   // Code-Werkbank 1,8 × 0,8 m (Main.BuildStation) passt in die Felder
+        Check("Werkbank belegt 2 × 1 Felder (B41-7)", fit && n == 2 && other && !second && !blocked && rx == 1 && rz == 2 && MathF.Abs(ry - MathF.PI / 2) < 1e-4f && modelFits,
+            $"Felder {n}, Mitte ({cx:0.0}, {cz:0.0}) Drehung {yaw:0.00}, Feuer daneben abgewiesen {!second}, Block im Weg abgewiesen {!blocked}, gedreht {rx} × {rz}");
+    }
+
+    private static void ContainerSoundArtTest()
+    {
+        // Leistungsprüfer 9.12.: Klangart der Kiste ohne Regex, gleiche Zuordnung wie vorher (Groß/klein egal)
+        var rx = new System.Text.RegularExpressions.Regex("(?i)schrank|blech|metall|kühl|tresor|safe|spind|werkzeug|kasten|briefkasten|automat");
+        string[] titles = { "Kiste", "Holzkiste", "Kühlschrank", "Werkzeugkasten", "Spind", "Briefkasten", "Getränkeautomat", "Tresor", "Truhe", "Metallregal", "Blechdose", "", null, "SAFE" };
+        int bad = 0; string first = null;
+        foreach (var t in titles)
+        {
+            bool old = rx.IsMatch(t ?? ""), neu = UI.Loot.ContainerData.IsMetal(t);
+            if (old != neu) { bad++; first ??= t ?? "(null)"; }
+        }
+        Check("Kiste: Klangart ohne Regex wie vorher", bad == 0, $"{titles.Length} Titel, abweichend {bad}{(first != null ? " · " + first : "")}");
+    }
+
+    private static void ShapeMenuWarmTest()
+    {
+        // Leistungsprüfer 9.12.: Formenmenü-Beschriftungen (einziger Regex im Spielpfad) im Ladeablauf vorab bauen
+        double first = UI.Build.ShapeMenu.WarmLabels();
+        bool ready = UI.Build.ShapeMenu.LabelsReady;
+        double second = UI.Build.ShapeMenu.WarmLabels();
+        int amb = UI.Build.ShapeMenu.AmbiguousLabels();
+        Check("Formenmenü: Beschriftungen im Ladeablauf vorgewärmt, zweiter Aufruf kostenlos", ready && second == 0,
+            string.Format(De, "erster Aufruf {0:0.0} ms, danach {1:0.0} ms, uneindeutig {2}", first, second, amb));
+    }
+
+    private static void SetActiveCacheTest()
+    {
+        // Leistungsprüfer 8.12.: SetActive setzt Stile nur bei Zustandswechsel; ResetActive erzwingt neues Setzen (Code-QS P3)
+        var b = new Button();
+        UI.Kit.UiStyle.SetActive(b, true);
+        var on1 = b.GetThemeStylebox("normal");
+        UI.Kit.UiStyle.SetActive(b, true);
+        bool kept = b.GetThemeStylebox("normal") == on1;            // gleicher Zustand: nichts neu
+        UI.Kit.UiStyle.SetActive(b, false);
+        bool switched = b.GetThemeStylebox("normal") != on1;        // Wechsel: neue Stile
+        var fremd = new StyleBoxFlat();
+        b.AddThemeStyleboxOverride("normal", fremd);                 // fremder Stil am Knopf
+        UI.Kit.UiStyle.SetActive(b, false);
+        bool stale = b.GetThemeStylebox("normal") == fremd;          // ohne Reset bleibt er (erwartet)
+        UI.Kit.UiStyle.ResetActive(b);
+        UI.Kit.UiStyle.SetActive(b, false);
+        bool reset = b.GetThemeStylebox("normal") != fremd;
+        b.Free();
+        Check("Oberfläche: Knopfzustand gemerkt, ResetActive setzt neu", kept && switched && stale && reset, $"gleich behalten {kept}, Wechsel {switched}, fremd ohne Reset {stale}, nach Reset neu {reset}");
+    }
+
+    private static void CraftMaxCountTest()
+    {
+        // Leistungsprüfer 8.12.: MaxCount (Verdoppeln/Halbieren) liefert dasselbe wie die alte Zählschleife bis 99
+        var known = new HashSet<string>(Craft.Knowledge.Keys);
+        var hand = new StationState { Kind = StationKind.Hand };
+        int checkedN = 0, bad = 0; string first = null;
+        foreach (int amount in new[] { 0, 1, 3, 7, 40, 500 })
+        {
+            var inv = new Inventory();
+            foreach (var id in new[] { "stoff", "holz", "schrott", "stein", "nagel", "naegel", "faser", "kohle" }) if (Inventory.Defs.ContainsKey(id)) inv.Add(id, amount);
+            foreach (var r in Craft.All)
+            {
+                if (r.Station != StationKind.Hand) continue;
+                int lin = 0;
+                while (lin < 99 && Craft.Missing(r, inv, known, lin + 1, hand) == null) lin++;
+                int bin = Craft.MaxCount(r, inv, known, hand);
+                checkedN++;
+                if (lin != bin) { bad++; first ??= $"{r.Id} bei {amount}: Schleife {lin}, MaxCount {bin}"; }
+            }
+        }
+        Check("Herstellen: größte Anzahl per Halbieren wie Zählschleife", bad == 0 && checkedN > 20, $"{checkedN} Fälle, abweichend {bad}{(first != null ? " · " + first : "")}");
+    }
+
+    private static void CampfireSizeTest()
+    {
+        // Maßstab M-46a (Lord 9.12. 06:07): Lagerfeuer belegt 1 × 1 Feld, Modell Ø ≤ 0,95 m, bleibt in der Zelle
+        var (w, d) = Craft.Footprint(StationKind.Lagerfeuer);
+        float dia = Main.FireDiameter();
+        // Bild-QS 9.12. P1: Gras wird nur in der Feuerzelle ausgenommen, nicht daneben und nicht bei aufgehobenem Feuer
+        var fl = new List<StationState> { new StationState { Kind = StationKind.Lagerfeuer, X = 10.5f, Z = 20.5f }, new StationState { Kind = StationKind.Werkbank, X = 30, Z = 30 } };
+        bool inCell = Main.FireCellIn(fl, 10.9f, 20.1f), beside = Main.FireCellIn(fl, 11.6f, 20.5f), bench = Main.FireCellIn(fl, 30, 30);
+        fl[0].Removed = true; bool gone = Main.FireCellIn(fl, 10.5f, 20.5f);
+        Check("Lagerfeuer: kein Gras nur in der Feuerzelle", inCell && !beside && !bench && !gone, $"Zelle {inCell}, Nachbarzelle {beside}, Werkbank {bench}, aufgehoben {gone}");
+        Check("Lagerfeuer passt in 1 × 1 Block (M-46a)", w == 1 && d == 1 && dia <= 0.95f, $"Felder {w} × {d}, Durchmesser {dia:0.00} m (Grenze 0,95)");
+    }
+
+    private static void SettingsDefaultsTest()
+    {
+        // Ober-QS 8.12. P2: ältere Einstellungsdatei ohne neue Schlüssel lädt still mit Standardwerten
+        var cf = new ConfigFile();
+        cf.SetValue("einstellungen", "UiSounds", false);
+        var a = LordSurvival.UI.Menu.GameSettings.LoadFrom(cf);
+        var d = new LordSurvival.UI.Menu.GameSettings();
+        Check("Einstellungen: fehlende Schlüssel behalten Standard", a.HordePerPlayer == d.HordePerPlayer && d.HordePerPlayer == 8 && !a.UiSounds,
+            $"HordePerPlayer {a.HordePerPlayer} (Standard {d.HordePerPlayer}), UiSounds gelesen {a.UiSounds}");
+    }
+
+    private static void SmokeRuleTest()
+    {
+        // G-Rauch (Ober-QS 8.12.): FEHLT/FEHLER/FAIL/Ausnahme zählen als Fehlschlag, normale Zeilen nicht
+        bool a = Main.SmokeLineFails("RAUCHTEST M4: Schlafplatz FEHLT FEHLER") && Main.SmokeLineFails("RAUCHTEST x FAIL") && Main.SmokeLineFails("RAUCHTEST Ausnahme: NullReferenceException");
+        bool b = !Main.SmokeLineFails("RAUCHTEST M4: Schlafplatz als Wiedereinstieg gesetzt, Knopf am Todesbild True") && !Main.SmokeLineFails("RAUCHTEST Tod: sofort gesichert True");
+        Check("Rauchtest wertet Fehlzeilen als Fehlschlag (G-Rauch)", a && b, $"Fehlzeilen erkannt {a}, gute Zeilen frei {b}");
+        // Motorweg: über GD.PushError gemeldete Ausnahme kommt beim angemeldeten Logger an und zählt; fehlender Import und Warnung nicht
+        var lg = new SmokeLogger(); OS.AddLogger(lg);
+        GD.PushError("System.ObjectDisposedException: G-Rauch-Test (absichtlich)");
+        GD.PushError("Unable to open file: res://.godot/imported/test.ctex (absichtlich)");
+        GD.PushWarning("G-Rauch-Test Warnung (absichtlich)");
+        OS.RemoveLogger(lg);
+        bool motor = lg.Errors == 1 && lg.Environment == 1 && SmokeLogger.Classify("x", "", 0) == 1 && SmokeLogger.Classify("", "System.NullReferenceException", 1) == 1
+            && SmokeLogger.StrictEnvironment("Windows", null) && !SmokeLogger.StrictEnvironment("Linux", null) && SmokeLogger.StrictEnvironment("Linux", "1") && !SmokeLogger.StrictEnvironment("Windows", "0");
+        Check("Rauchtest zählt Motorfehler und Ausnahmen (G-Rauch)", motor, $"Fehler {lg.Errors} (1), Umgebung {lg.Environment} (1)");
+    }
+
+    private static void SurvivalRatesTest()
+    {
+        // Code-QS 8.12. P3: Hunger/Durst-Raten (voll → leer in 2 bzw. 1,5 Spieltagen), Verhungern/Verdursten, Wiedereinstiegswerte
+        float hr = GameRules.HungerRate, tr = GameRules.ThirstRate;
+        GameRules.HungerRate = 1f; GameRules.ThirstRate = 1f;
+        try
+        {
+            var s = new Survival { Food = 100, Water = 100 };
+            for (int k = 0; k < 1440; k++) s.Tick(0f, false, 1.0);   // ein Spieltag ohne Echtzeit
+            bool day = MathF.Abs(s.Food - 50f) < 0.5f && MathF.Abs(s.Water - 100f / 3f) < 0.5f;
+            var st = new Survival { Food = 0, Water = 100, Health = 100 };
+            for (int k = 0; k < 600; k++) st.Tick(0.1f, false, 0);   // 60 s verhungernd
+            var dr = new Survival { Food = 100, Water = 0, Health = 100 };
+            for (int k = 0; k < 600; k++) dr.Tick(0.1f, false, 0);
+            bool starve = MathF.Abs(st.Health - 85f) < 0.5f && MathF.Abs(dr.Health - 73f) < 0.5f;
+            var r = new Survival { Health = 0, Stamina = 3, Food = 10, Water = 70 };
+            r.Add(EffectType.Bleeding, 30f, "Test"); r.Infect("Test");
+            r.ApplyRespawn();
+            bool resp = r.Health == 60 && r.Stamina == 60 && r.Food == 40 && r.Water == 70 && r.Effects.Count == 0 && r.Protect == Survival.RespawnProtect && !r.Dead;
+            Check("Überleben: Hunger/Durst-Raten, Verhungern, Wiedereinstieg", day && starve && resp,
+                $"1 Tag: Essen {s.Food:0.0} (50), Wasser {s.Water:0.0} (33,3); 60 s ohne Essen {st.Health:0.0} HP (85), ohne Wasser {dr.Health:0.0} HP (73); Wiedereinstieg {r.Health}/{r.Stamina}/{r.Food}/{r.Water}, Zustände {r.Effects.Count}, Schutz {r.Protect} s");
+        }
+        finally { GameRules.HungerRate = hr; GameRules.ThirstRate = tr; }
+    }
+
+    private static void SurvivalSaveTest()
+    {
+        // Code-QS 8.12. P1-2 + P3: Versorgung und Zustände samt Infektionsstand überstehen Speichern; alte Stände ohne Stufe laden mit 0
+        var o = new System.Text.Json.JsonSerializerOptions { IncludeFields = true };
+        var d = new LordSurvival.Save.SaveData { Health = 42, Stamina = 17, Food = 33, Water = 66 };
+        d.Effects.Add(((int)EffectType.Infection, -1f, 1, "Biss", 60f));
+        d.Effects.Add(((int)EffectType.Bleeding, 12f, 2, "Kratzer", 0f));
+        var b = System.Text.Json.JsonSerializer.Deserialize<LordSurvival.Save.SaveData>(System.Text.Json.JsonSerializer.Serialize(d, o), o);
+        var old = System.Text.Json.JsonSerializer.Deserialize<LordSurvival.Save.SaveData>("{\"Effects\":[{\"Item1\":" + (int)EffectType.Infection + ",\"Item2\":-1,\"Item3\":1,\"Item4\":\"Biss\"}]}", o);
+        bool vals = b.Health == 42 && b.Stamina == 17 && b.Food == 33 && b.Water == 66;
+        bool inf = b.Effects.Count == 2 && b.Effects[0].level == 60f && b.Effects[1].stacks == 2 && b.Effects[1].rem == 12f;
+        bool oldOk = old.Effects.Count == 1 && old.Effects[0].level == 0f && old.Effects[0].src == "Biss";
+        Check("Überleben: Versorgung und Infektionsstand werden gespeichert", vals && inf && oldOk,
+            $"Werte {vals}, Infektion {(b.Effects.Count > 0 ? b.Effects[0].level : -1):0} % (60), Blutung ×{(b.Effects.Count > 1 ? b.Effects[1].stacks : 0)}, alter Stand Stufe {(old.Effects.Count > 0 ? old.Effects[0].level : -1):0}");
+    }
+
+    private static void BeltSelectTest()
+    {
+        // B41-6 / QS-A34: Gürteltasten wählen nur, nichts wird gegessen, getrunken oder angelegt
+        var pl = new Player(); pl.Message = _ => { };
+        pl.Inv.Add("konserve", 2); pl.Inv.Add("wasser", 1); pl.Inv.Add("verband", 3);
+        float hunger = pl.Surv.Food, durst = pl.Surv.Water;
+        string a = pl.SelectSlot(1), b = pl.SelectSlot(3); int act = pl.ActiveSlot;
+        string zehn = pl.SelectSlot(10), aus = pl.SelectSlot(11);
+        bool kept = pl.Inv.Count("konserve") == 2 && pl.Inv.Count("wasser") == 1 && pl.Inv.Count("verband") == 3 && pl.Surv.Food == hunger && pl.Surv.Water == durst;
+        float enc = pl.Inv.Encumbrance; long a0 = GC.GetAllocatedBytesForCurrentThread();
+        for (int i = 0; i < 1000; i++) enc += pl.Inv.Encumbrance;
+        long encAlloc = GC.GetAllocatedBytesForCurrentThread() - a0;
+        Check("Traglast ohne Speicherbelegung (B41-3)", encAlloc == 0 && MathF.Abs(pl.Inv.Mass - (2 * Inventory.Defs["konserve"].Mass + Inventory.Defs["wasser"].Mass + 3 * Inventory.Defs["verband"].Mass)) < 1e-3f,
+            $"1000 × Encumbrance: {encAlloc} B, Masse {pl.Inv.Mass:0.00} kg");
+        Check("Gürteltasten wählen nur (B41-6)", a == "konserve" && b == "verband" && act == 2 && zehn == null && pl.ActiveSlot == 9 && aus == null && kept,
+            $"1→{a}, 3→{b} (Platz {act + 1}), 0→{zehn ?? "leer"} (Platz {pl.ActiveSlot + 1}), 11 ignoriert; Vorrat unverändert {kept}");
     }
 
     private static void EquipTest()
@@ -1889,9 +2121,9 @@ public static partial class TestRunner
         // gültige Statik (gut erhalten ohne entfallene Zellen), Tür und Fenster offen, Boden geschlossen, alter Generator unverändert
         var problems = new List<string>();
         var seen = new Dictionary<(BuildingKind, PoiState), int>();
-        var missing = new[] { "r_0_8_vm", "gwf_4_m", "wv_em_4", "dp_0_8_2", "q_r8_r8_m2", "dpu_2", "dpz_2", "q_r8_r4_r2", "trf_2_4", "trf_2_0", "q_r4_m2_m2", "sf_k_m", "wv_t_4", "q_r8_r4_m2", "gl_5_8_m", "q_r8_r8_r5", "q_r8_r5_r5" }.Where(k => Blocks.Find(k) < 0).ToList();
+        var missing = new[] { "r_0_8_vm", "r_0_7_vm", "gwf_4_m", "wv_em_4", "dp_0_8_2", "q_r8_r8_m2", "dpu_2", "dpz_2", "q_r8_r4_r2", "trf_2_4", "trf_2_0", "q_r4_m2_m2", "sf_k_m", "wv_t_4", "q_r8_r4_m2", "gl_5_8_m", "q_r8_r8_r5", "q_r8_r5_r5" }.Where(k => Blocks.Find(k) < 0).ToList();
         if (missing.Count > 0) { Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", false, "Katalogformen fehlen: " + string.Join(", ", missing)); return; }
-        int houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, garages = 0, tables = 0, wohnIntakt = 0;
+        var slabKinds = new Dictionary<string, int>(); int slabs = 0, houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, garages = 0, tables = 0, wohnIntakt = 0;
         foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
@@ -1908,8 +2140,10 @@ public static partial class TestRunner
                     cells += p.Cells.Count; maxCells = Math.Max(maxCells, p.Cells.Count);
                     string id = $"{seed}/{s.Name}/{b.Kind}#{bi} {b.State}";
                     if (MathF.Abs(b.GroundY - MathF.Round(b.GroundY)) > 0.001f) problems.Add($"{id}: Boden nicht im Raster ({b.GroundY})");
-                    if (b.State == PoiState.Intakt && (p.Dropped > 0 || p.Removed > 0)) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}{d.c}"))}; Yg {p.Yg}, Bunker {bunker?.Entrance}), {p.Removed} entfernt");
+                    if (b.State == PoiState.Intakt && (p.Dropped > 0 || p.Removed > 0)) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}{d.c}"))}; Yg {p.Yg}, Bunker {bunker?.Entrance}, flach {p.Flat}, quer {p.RidgeAcross}, {p.X0},{p.Z0}–{p.X1},{p.Z1}; Nachbarn {string.Join(" ", p.DroppedCells.Take(1).SelectMany(d => new[] { (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0) }.Select(o => p.Cells.TryGetValue((d.c.x + o.Item1, d.c.y + o.Item2, d.c.z + o.Item3), out var nc) ? $"{nc.Part}/{nc.Shape}" : "-")))}), {p.Removed} entfernt");
                     if (b.State != PoiState.Intakt && p.Removed == 0) problems.Add($"{id}: Zustand ohne Wirkung");
+                    var slab = PoiBlocks.FreeSlabEdges(w, p);
+                    if (slab.Count > 0) { slabs++; foreach (var sl in slab) slabKinds[System.Text.RegularExpressions.Regex.Replace(sl, @" bei .*", "")] = slabKinds.GetValueOrDefault(System.Text.RegularExpressions.Regex.Replace(sl, @" bei .*", "")) + 1; if (slabs <= 3) problems.Add($"{id}: freie Plattenkante ({slab.Count}×, z. B. {slab[0]})"); }
                     // Boden: Fundament unter jeder Innenzelle (außer Bunkeröffnung)
                     for (int x = p.X0 + 1; x < p.X1; x++)
                         for (int z = p.Z0 + 1; z < p.Z1; z++)
@@ -1935,11 +2169,12 @@ public static partial class TestRunner
                                     gaps++;
                                 }
                         if (gaps > 0) problems.Add($"{id}: {gaps} Lücken in der Außenwand");
-                        if (b.Kind != BuildingKind.GasStation && !p.Cells.Values.Any(c => c.Shape == BShape.Dachfirst || c.Shape == BShape.Schraege)) problems.Add($"{id}: kein Dach");
+                        if (b.Kind != BuildingKind.GasStation && !p.Flat && !p.Cells.Values.Any(c => c.Shape == BShape.Dachfirst || c.Shape == BShape.Schraege)) problems.Add($"{id}: kein Dach");
+                        if (p.Flat && !p.Cells.Values.Any(c => c.Part == PoiBlocks.Part.Dach && c.Shape == BShape.Block)) problems.Add($"{id}: Flachdach ohne Attika");
                         // Runde 3 (Bau/Welt-QS, Ober-QS): Traufe mit Dachüberstand und Zwickeln, Wände ¼ m wie die Ecke, Treppe vor hohem Sockel
                         if (b.Kind != BuildingKind.GasStation)
                         {
-                            if (!p.Cells.Values.Any(c => c.Shape == PoiBlocks.EaveOver) || !p.Extra.Any(e => e.cell.Shape == PoiBlocks.Gusset)) problems.Add($"{id}: Traufe ohne dpu/dpz");
+                            if (!p.Flat && (!p.Cells.Values.Any(c => c.Shape == PoiBlocks.EaveOver) || !p.Extra.Any(e => e.cell.Shape == PoiBlocks.Gusset))) problems.Add($"{id}: Traufe ohne dpu/dpz");
                             if (p.Cells.Values.Any(c => c.Part is PoiBlocks.Part.Wand or PoiBlocks.Part.Giebel && c.Shape != PoiBlocks.WallMid && c.Shape != PoiBlocks.Lintel)) problems.Add($"{id}: Außenwand nicht ¼ m mittig");
                         }
                         // gegliederter Baukörper (Lord 7.12.: keine Schuhkartons): Veranda mit Vordach, Anbau, Schornstein, Sprossenfenster
@@ -2054,6 +2289,7 @@ public static partial class TestRunner
                 if (b.Kind == BuildingKind.GasStation && !(b.Furniture.Any(f => f.Name == "Regal") && b.Furniture.Any(f => f.Name == "Theke"))) problems.Add($"{seed}: Tankstelle ohne Regal/Theke ({string.Join(",", b.Furniture.Select(f => f.Name))}, {b.Size.X:0}×{b.Size.Y:0})");
             }
         }
+        if (slabs > 0) problems.Add($"freie Betonkanten in {slabs} Gebäuden: {string.Join(", ", slabKinds.Select(kv => kv.Key + " ×" + kv.Value))}");
         if (wohn > 0 && (porches < wohn * 0.3f || annexes < wohn * 0.05f || garages < wohn * 0.05f || garages > wohn * 0.6f || chimneys < wohn * 0.9f)) problems.Add($"Gliederung zu selten: {wohn} gut erhaltene Wohnhäuser, {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine");
         if (wohnIntakt > 0 && tables < wohnIntakt * 0.8f) problems.Add($"Esstisch zu selten: {tables} von {wohnIntakt} gut erhaltenen Wohnhäusern");
         string dist = string.Join(", ", seen.OrderBy(k => k.Key.Item1).ThenBy(k => k.Key.Item2).Select(k => $"{k.Key.Item1} {k.Key.Item2} {k.Value}"));
@@ -2286,6 +2522,145 @@ public static partial class TestRunner
             problems.Count == 0 ? $"Holz 500 … Stahl 10.000 für alle {Blocks.Count} Formen; Spiel/Vorbild: {string.Join(", ", times)}; v3 → v4 60 %/100 %/25 % erhalten" : string.Join("; ", problems.Take(8)));
     }
 
+    private static void RauchfangTest()
+    {
+        // Lord 9.12. „Feuer 1x1 Block“: Rauchfang über der freien Feuerzelle, oben 0,7 × 0,7 offen wie „schornstein“, unten ganz offen
+        var problems = new List<string>();
+        int k = Blocks.Find("rauchfang");
+        if (k < 0) { Check("Rauchfang über Feuerstelle (Lord 9.12.)", false, "Form fehlt"); return; }
+        var parts = Blocks.All[k].Parts;
+        bool Solid(Vector3 q)
+        {
+            foreach (var bp in parts)
+            {
+                bool inside = true;
+                for (int f = 0; f < bp.F.Length && inside; f++) inside = bp.Normal(f).Dot(q - bp.P[bp.F[f][0]]) <= -0.001f;
+                if (inside) return true;
+            }
+            return false;
+        }
+        // oben: Zug 0,15–0,85 frei, Rand fest (wie schornstein)
+        for (float x = 0.17f; x <= 0.83f; x += 0.11f) for (float z = 0.17f; z <= 0.83f; z += 0.11f) if (Solid(new Vector3(x, 0.98f, z))) problems.Add($"oben bei {x:0.00}/{z:0.00} zu");
+        foreach (var q in new[] { new Vector3(0.07f, 0.98f, 0.5f), new Vector3(0.93f, 0.98f, 0.5f), new Vector3(0.5f, 0.98f, 0.07f), new Vector3(0.5f, 0.98f, 0.93f) }) if (!Solid(q)) problems.Add($"Rand oben {q} offen");
+        // unten: Sturz vorn bis 0,25, sonst offen bis zu den 0,15-Wänden
+        if (!Solid(new Vector3(0.5f, 0.02f, 0.23f))) problems.Add("Sturz unten fehlt");
+        for (float x = 0.17f; x <= 0.83f; x += 0.11f) for (float z = 0.27f; z <= 0.83f; z += 0.11f) if (Solid(new Vector3(x, 0.02f, z))) problems.Add($"unten bei {x:0.00}/{z:0.00} zu");
+        // Schornstein passt: dessen Zug oben gleich
+        int sch = Blocks.Find("schornstein");
+        if (sch < 0) problems.Add("schornstein fehlt");
+        Check("Rauchfang über Feuerstelle (Lord 9.12.): oben 0,7 × 0,7 wie Schornstein, unten offen, Sturz vorn", problems.Count == 0,
+            problems.Count == 0 ? $"Form {k}, {parts.Length} Teile; Zug oben 0,15–0,85 frei, Sturz z 0–0,25 unten, Wände 0,15" : string.Join("; ", problems.Take(6)));
+    }
+
+    private static void RuralDoorsTest()
+    {
+        // Lord 8.12. 15:09 (Anfrage POI-Bauer Bauernhof): Scheunentor 4×3/5×3 (Flügel nach außen), Schiebetor 4×3, Hoftor 3×1/4×1, Stalltür 1×2 geteilt
+        var problems = new List<string>();
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var bb = new BaseBuilder(w, 991);
+        var inv = new Inventory();
+        inv.Add("bau_holz_satz", 200); inv.Add("bau_holz_block", 10); inv.Add("bau_blech_satz", 40); inv.Add("bau_stahl_satz", 40);
+        int y0 = 120;
+        bool Blocks(float x, float z0, float y)
+        {
+            for (float z = z0 - 1.5f; z <= z0 + 1.5f; z += 0.05f) { float px = x, pz = z; if (w.Obstacles.PushOut(ref px, ref pz, 0.3f, y, out int hit) && bb.RecOfBox(hit) >= 0) return true; }
+            return false;
+        }
+        int Rec(string k) => bb.Recs.FindLastIndex(r => r.Door == k && r.Alive);
+        // Vorschau ohne Zuteilung: FrontBounds = Schwenkzellen geschlossen, für jede Lage und Art (P2-2)
+        foreach (var fd in BuildDoors.All)
+            for (int rr = 0; rr < 4; rr++)
+            {
+                var (flo, fhi) = BuildDoors.FrontBounds(fd, (10, 20, 30), rr);
+                var fs = new HashSet<(int, int, int)>();
+                for (int x = flo.x; x < fhi.x; x++) for (int y = flo.y; y < fhi.y; y++) for (int z = flo.z; z < fhi.z; z++) fs.Add((x, y, z));
+                if (!fs.SetEquals(BuildDoors.SwingCells(fd, (10, 20, 30), rr, 0))) problems.Add($"{fd.Key} Lage {rr}: Vorschau-Reihe ≠ Schwenkzellen geschlossen");
+            }
+        {
+            var sd = BuildDoors.Find("schiebetor_4x3");
+            string pe = bb.CanPlaceDoor((300, y0, 300), sd.Key, BMat.Holz, 1, true, inv);
+            long al0 = System.GC.GetAllocatedBytesForCurrentThread();
+            for (int q = 0; q < 100; q++) bb.CanPlaceDoor((300, y0, 300), sd.Key, BMat.Holz, q & 3, true, inv);
+            long al = System.GC.GetAllocatedBytesForCurrentThread() - al0;
+            if (al > 0) problems.Add($"Vorschau Schiebetor belegt {al} B in 100 Aufrufen ({pe ?? "frei"})");
+        }
+        // Scheunentor 4×3: zu sperrt, Block vor der Wand verhindert das Öffnen, offen frei, Bauen im Schwenkbereich verweigert
+        string e0 = bb.TryPlaceDoor((60, y0, 60), "scheunentor_4x3", BMat.Holz, 0, true, inv);
+        int barn = Rec("scheunentor_4x3");
+        if (e0 != null || barn < 0) problems.Add($"Scheunentor setzen: {e0}");
+        else
+        {
+            if (!Blocks(62f, 60.5f, y0 + 0.1f)) problems.Add("Scheunentor zu lässt durch");
+            string pb = bb.TryPlace((60, y0, 59), BShape.Block, BMat.Holz, 0, true, inv);
+            int blk = bb.Recs.FindLastIndex(r => r.Door == null && r.Alive && r.X == 60 && r.Z == 59);
+            string blocked = bb.ToggleDoor(barn);
+            if (pb != null || blk < 0 || blocked == null || bb.Recs[barn].Open) problems.Add($"Scheunentor öffnet durch einen Block hindurch ({pb})");
+            if (blk >= 0) bb.Dismantle(blk, inv);
+            string op = bb.ToggleDoor(barn);
+            if (op != null || !bb.Recs[barn].Open || Blocks(62f, 60.5f, y0 + 0.1f)) problems.Add($"Scheunentor offen sperrt ({op})");
+            if (bb.TryPlace((60, y0, 59), BShape.Block, BMat.Holz, 0, true, inv) == null || !bb.Swing((63, y0 + 2, 58))) problems.Add("Bauen im Schwenkbereich des offenen Tors möglich");
+            bb.ToggleDoor(barn);
+            if (bb.Swing((60, y0, 59)) || bb.TryPlace((60, y0, 59), BShape.Block, BMat.Holz, 0, true, inv) != null) problems.Add("Schwenkbereich nach dem Schließen nicht frei");
+        }
+        // Schiebetor 4×3: hängt außen, läuft zur Seite; Platz daneben nötig
+        string e1 = bb.TryPlaceDoor((70, y0, 60), "schiebetor_4x3", BMat.Blech, 0, true, inv);
+        int slide = Rec("schiebetor_4x3");
+        if (e1 != null || slide < 0) problems.Add($"Schiebetor setzen: {e1}");
+        else
+        {
+            if (!bb.Swing((70, y0, 59)) || !Blocks(72f, 60f, y0 + 0.1f)) problems.Add("Schiebetor zu: hängt nicht vor der Öffnung");
+            if (bb.ToggleDoor(slide) != null || Blocks(72f, 60.3f, y0 + 0.1f) || !bb.Swing((75, y0 + 1, 59)) || bb.Swing((71, y0, 59))) problems.Add("Schiebetor offen falsch");
+        }
+        // Hoftor 3×1 im Zaun: 1 m hoch, offen frei
+        string e2 = bb.TryPlaceDoor((80, y0, 60), "hoftor_3x1", BMat.Holz, 0, true, inv);
+        int gate = Rec("hoftor_3x1");
+        if (e2 != null || gate < 0) problems.Add($"Hoftor setzen: {e2}");
+        else
+        {
+            bool shut = Blocks(81.5f, 60.5f, y0 + 0.1f);
+            bb.ToggleDoor(gate);
+            if (!shut || Blocks(81.5f, 60.5f, y0 + 0.1f)) problems.Add("Hoftor Kollision zu/offen falsch");
+            if (bb.DoorParts(gate).Any(p => bb.St.Pieces[p].C.Y + bb.St.Pieces[p].S.Y / 2 > y0 + 1.001f)) problems.Add("Hoftor höher als 1 m");
+        }
+        // Stalltür: Oberteil allein auf, Unterteil sperrt weiter; dann Unterteil; Spielstand hält beide Hälften
+        string e3 = bb.TryPlaceDoor((90, y0, 60), "stalltuer_1x2", BMat.Holz, 0, true, inv);
+        int stall = Rec("stalltuer_1x2");
+        if (e3 != null || stall < 0) problems.Add($"Stalltür setzen: {e3}");
+        else
+        {
+            var sp = bb.DoorParts(stall);
+            bb.ToggleDoor(stall, sp[1]);
+            var upper = bb.St.Pieces[sp[1]]; var lower = bb.St.Pieces[sp[0]];
+            if (bb.Recs[stall].Halves != 2 || !Blocks(90.5f, 60.5f, y0 + 0.1f) || upper.S.Z < 0.9f || lower.S.Z > 0.1f) problems.Add($"Stalltür Oberteil: Hälften {bb.Recs[stall].Halves}");
+            bb.ToggleDoor(stall, sp[0]);
+            if (bb.Recs[stall].Halves != 3 || !bb.Recs[stall].Open || Blocks(90.5f, 60.5f, y0 + 0.1f)) problems.Add($"Stalltür ganz offen: Hälften {bb.Recs[stall].Halves}");
+            int nBox = w.Obstacles.Boxes.Count, nPc = bb.St.Pieces.Count, nCell = w.Obstacles.CellEntries;
+            for (int i = 0; i < 250; i++) { bb.ToggleDoor(stall, sp[i & 1]); foreach (int o in new[] { barn, slide, gate }) if (o >= 0) bb.ToggleDoor(o); }
+            if (w.Obstacles.Boxes.Count != nBox || bb.St.Pieces.Count != nPc || w.Obstacles.CellEntries != nCell) problems.Add("Umschalten wächst");
+            bb.ToggleDoor(stall, sp[0]);   // Unterteil zu → Hälften 2
+            var bb2 = new BaseBuilder(w, 990);
+            foreach (var r in bb.Export()) bb2.Add(r);
+            var s2 = bb2.Recs.FirstOrDefault(r => r.Door == "stalltuer_1x2");
+            if (s2 == null || s2.Halves != bb.Recs[stall].Halves || (barn >= 0 && bb2.Swing((60, y0, 59)) != bb.Recs[barn].Open)) problems.Add($"Spielstand: Stalltür {s2?.Halves} statt {bb.Recs[stall].Halves}, Scheunentor-Schwenkbereich");
+            // alter Stand ohne Halves (Feld fehlt → 0): Stalltür lädt zu, andere Tore behalten Open, Halves wird 0
+            var bb3 = new BaseBuilder(w, 989);
+            int os = bb3.Add(new BuildRec { X = 200, Y = y0, Z = 200, Door = "stalltuer_1x2", Mat = BMat.Holz, Open = true, Hp = 0 });
+            int ob = bb3.Add(new BuildRec { X = 210, Y = y0, Z = 200, Door = "scheunentor_4x3", Mat = BMat.Holz, Open = true, Halves = 3, Hp = 0 });
+            if (bb3.Recs[os].Open || bb3.Recs[os].Halves != 0 || !bb3.Recs[ob].Open || bb3.Recs[ob].Halves != 0 || !bb3.Swing((210, y0, 199)))
+                problems.Add("alter Spielstand ohne Halves lädt falsch");
+        }
+        // alle neuen Blöcke: Kosten, Haltbarkeit, Formenmenü-Liste
+        foreach (var k in new[] { "scheunentor_4x3", "scheunentor_5x3", "schiebetor_4x3", "hoftor_3x1", "hoftor_4x1", "stalltuer_1x2" })
+        {
+            var d = BuildDoors.Find(k);
+            if (d == null) { problems.Add($"{k} fehlt"); continue; }
+            if (BaseBuilder.DoorHp(d, BMat.Holz) <= 0 || !BaseBuilder.DoorMatOk(d, BMat.Stahl)) problems.Add($"{k} Werte");
+        }
+        if (bb.TryPlaceDoor((100, y0, 60), "scheunentor_5x3", BMat.Stahl, 1, true, inv) != null) problems.Add("Scheunentor 5×3 Lage 1 nicht setzbar");
+        Check("Ländliche Öffnungsblöcke (Lord 8.12.): Scheunentor nach außen, Schiebetor, Hoftor, geteilte Stalltür; Schwenkbereich frei halten, Spielstand", problems.Count == 0,
+            problems.Count == 0 ? "6 neue Blöcke; Schwenk-/Laufbereich vor der Wand reserviert, Öffnen gegen Hindernis verweigert, Stalltür Hälften einzeln, 1.000 Umschaltungen konstant" : string.Join("; ", problems.Take(8)));
+    }
+
     private static void DoorBlocksTest()
     {
         // M2-27h (Lord 8.12., MASSSTAB 3.2 Liste M): Öffnungen aus ganzen Blöcken. Maße, Kollision zu/offen, Halt, Spielstand, Rückbau.
@@ -2298,9 +2673,12 @@ public static partial class TestRunner
             foreach (bool open in new[] { false, true })
                 foreach (var (mn, mx) in BuildDoors.Leaves(d, open))
                 {
-                    if (mn.X < -eps || mn.Y < -eps || mn.Z < -eps || mx.X > d.W + eps || mx.Y > rows + eps || mx.Z > 1 + eps) problems.Add($"{d.Key} {(open ? "offen" : "zu")}: Blatt ragt aus den eigenen Zellen");
+                    // Flügel- und Schiebetore dürfen vor die Wand ragen (z < 0), aber nie in die Tiefe der Zellen hinter der Öffnung
+                    if (!BuildDoors.Outside(d) && (mn.X < -eps || mn.Y < -eps || mn.Z < -eps || mx.X > d.W + eps || mx.Y > rows + eps || mx.Z > 1 + eps)) problems.Add($"{d.Key} {(open ? "offen" : "zu")}: Blatt ragt aus den eigenen Zellen");
+                    if (BuildDoors.Outside(d) && (mn.Y < -eps || mx.Y > rows + eps || mx.Z > 1 + eps || mn.Z < -d.W / 2f - eps)) problems.Add($"{d.Key} {(open ? "offen" : "zu")}: Blatt außerhalb des Schwenkbereichs");
                     float th = MathF.Min(mx.X - mn.X, MathF.Min(mx.Y - mn.Y, mx.Z - mn.Z));
-                    bool thOk = d.Motion switch { DoorMotion.Fest => th >= 0.01f - eps && th <= 0.02f + eps, DoorMotion.Sektionaltor => th <= 0.10f + eps && th >= 0.04f, _ => th >= 0.04f - eps && th <= 0.06f + eps };
+                    bool tor = d.Motion is DoorMotion.Sektionaltor or DoorMotion.Schiebetor || (d.Motion == DoorMotion.Fluegeltor && d.H >= 2);
+                    bool thOk = d.Motion == DoorMotion.Fest ? th >= 0.01f - eps && th <= 0.02f + eps : tor ? th <= 0.10f + eps && th >= 0.04f : th >= 0.04f - eps && th <= 0.06f + eps;
                     if (!thOk) problems.Add($"{d.Key}: Blattstärke {th:0.000} m");
                 }
             // geschlossen: Blatt füllt die Blockfläche (Fuge ≤ 2 cm je Seite)
@@ -2313,10 +2691,12 @@ public static partial class TestRunner
             {
                 // offen: lichte Breite je Türblock ≥ 0,80 m und Höhe ≥ 1,875 m (Luke: lichte Fläche ≥ 0,80 × 0,80)
                 var op = BuildDoors.Leaves(d, true);
-                float free = d.W - op.Where(b => b.max.Y - b.min.Y > 0.5f).Sum(b => b.max.X - b.min.X);
+                // nur der Teil eines Blatts, der in der Öffnung (0 … W) liegt, verengt sie (Schiebetor läuft daneben)
+                float free = d.W - op.Where(b => b.max.Y - b.min.Y > 0.5f).Sum(b => MathF.Max(0, MathF.Min(b.max.X, d.W) - MathF.Max(b.min.X, 0)));
                 float freeH = d.Motion == DoorMotion.Sektionaltor ? op.Min(b => b.min.Y) : rows;
                 if (d.Motion == DoorMotion.Luke) { free = 1 - op[0].max.Z; freeH = 1; }
-                if (free < 0.80f * (d.Motion == DoorMotion.Luke ? 1 : d.W) - eps || (d.Motion != DoorMotion.Luke && freeH < 1.875f - eps)) problems.Add($"{d.Key}: offen lichte {free:0.00} × {freeH:0.00} m");
+                bool fenceGate = d.H == 1 && d.Motion == DoorMotion.Fluegeltor;   // Hoftor im 1-m-Zaun: Durchgang über die volle Zaunhöhe
+                if (free < 0.80f * (d.Motion == DoorMotion.Luke ? 1 : d.W) - eps || (d.Motion != DoorMotion.Luke && !fenceGate && freeH < 1.875f - eps)) problems.Add($"{d.Key}: offen lichte {free:0.00} × {freeH:0.00} m");
                 info.Add($"{d.Key} lichte {free:0.00}×{(d.Motion == DoorMotion.Luke ? free : freeH):0.00}");
                 foreach (var (hn, hx) in BuildDoors.Handles(d, false)) if (hn.Y < 1.0f - 0.016f || hx.Y > 1.05f + 0.016f) problems.Add($"{d.Key}: Klinke auf {(hn.Y + hx.Y) / 2:0.00} m");
             }
@@ -2330,6 +2710,7 @@ public static partial class TestRunner
                     {
                         var mid = (mn + mx) / 2;
                         var c = ((int)MathF.Floor(mid.X), (int)MathF.Floor(mid.Y), (int)MathF.Floor(mid.Z));
+                        if (BuildDoors.Outside(d)) continue;   // geprüft über SwingCells
                         if (!cells.Contains(c) && !(d.W > 1 || rows > 1)) problems.Add($"{d.Key} Lage {rot}: Blatt außerhalb");
                         foreach (var corner in new[] { mn, mx })
                             if (!cells.Any(q => corner.X >= q.Item1 - eps && corner.X <= q.Item1 + 1 + eps && corner.Y >= q.Item2 - eps && corner.Y <= q.Item2 + 1 + eps && corner.Z >= q.Item3 - eps && corner.Z <= q.Item3 + 1 + eps))
@@ -2614,6 +2995,7 @@ public static partial class TestRunner
         // Gegenstände für alle Formen × Materialien, Setzen/Speichern geformter Blöcke
         var problems = new List<string>();
         int nShapes = LordSurvival.World.Blocks.LegacyCount, nMats = System.Enum.GetValues<BMat>().Length;
+        if (LordSurvival.UI.Build.ShapeMenu.MatColors.Length != nMats) problems.Add($"ShapeMenu.MatColors hat {LordSurvival.UI.Build.ShapeMenu.MatColors.Length} Farben, BMat {nMats} Werte (Formenmenü stürzt ab)");
         if (LordSurvival.World.Blocks.Shapes.Length < nShapes || LordSurvival.World.Blocks.Keys.Length != LordSurvival.World.Blocks.Shapes.Length) problems.Add("Formliste unvollständig");
         int colliders = 0;
         for (int sh = 0; sh < nShapes; sh++)
@@ -4109,5 +4491,195 @@ public static partial class TestRunner
         bool pass = furnOk && furniture > 0 && crates >= w.Houses.Count && crossed && partitions > 0 && doorsOk && attacked && tWin > 0 && hits > 0 && inside2 && left && bad == 0 && slept && woke && sleepers > 0 && sleepers == pop.Sleepers && (upper > 0 || w.BlockHouses) && upper == pop.UpperSleepers && upperOk;   // ls-gen-3.0: Blockhäuser vorerst eingeschossig (POI-Stufe P2)
         Check("Zombies betreten Häuser: Fenster, Tür einschlagen, wieder hinaus; nie in Wänden; Gebäudeschläfer", pass,
             $"{w.Houses.Count} Häuser, {openings} Öffnungen, Öffnungen gültig {doorsOk}; Fenster: drinnen nach {tWin:0.0} s, Angriff {attacked}; Tür: {hits} Schläge, gebrochen nach {tBreak:0.0} s, drinnen {inside2}; hinaus und Angriff {left}; Bilder in Wänden {bad}; Schläfer ruhen {slept}, wachen auf {woke}, in Häusern einer Kleinstadt {sleepers}, davon oben {upper} (gültig {upperOk}); Innenwände {partitions} in {multi} Häusern, Weg durch {h3.RoomCount} Räume {crossed}; Möbel {furniture} (gültig {furnOk}), Behälter {crates}");
+    }
+
+    // Board M2-28 (Master v18 04d/08): Sitzmöbel nutzbar. Sitzplätze auf Hausmöbeln, Front zum Raum, Plätze auf Sofas, freie Sitzplätze.
+    private static void SeatingTest()
+    {
+        var problems = new List<string>();
+        bool off = !Seating.FindHouseSeat(null, Vector3.Zero, out _);   // Schalter aus: Hausmöbel sind Platzhalter
+        bool hf = Seating.HouseFurniture; Seating.HouseFurniture = true;
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        int sofas = 0, seats = 0, faced = 0, inside = 0, slotsOk = 0, others = 0, othersRefused = 0;
+        foreach (var b in w.Houses)
+            foreach (var f in b.Furniture)
+            {
+                var c = f.Rect.GetCenter();
+                var top = new Vector3(c.X, b.GroundY + f.H, c.Y);
+                bool ok = Seating.FindHouseSeat(w, top, out var s);
+                if (!Seating.ByName.ContainsKey(f.Name)) { others++; if (!ok) othersRefused++; continue; }
+                sofas++;
+                if (!ok) { problems.Add($"Haus {b.HouseId}: {f.Name} nicht nutzbar"); continue; }
+                seats++;
+                {
+                    // Blick in den Raum: vor dem Sitz mindestens 0,6 m bis zur Raumwand (gilt für Möbel an der Wand und frei im Raum)
+                    var rr = b.RoomRect(Math.Clamp(b.RoomOf(c), 0, Math.Max(0, b.RoomCount - 1)));
+                    var fw = s.Forward;
+                    float clear = fw.X > 0.5f ? rr.End.X - s.Foot.X : fw.X < -0.5f ? s.Foot.X - rr.Position.X : fw.Z > 0.5f ? rr.End.Y - s.Foot.Z : s.Foot.Z - rr.Position.Y;
+                    if (clear >= 0.6f) faced++;
+                }
+                if (f.Rect.Grow(0.05f).HasPoint(new Vector2(s.Foot.X, s.Foot.Z)) && b.Interior.HasPoint(new Vector2(s.Foot.X, s.Foot.Z))) inside++;
+                if (s.Eye < 1.0f || s.Eye > 1.4f || MathF.Abs(s.Foot.Y - b.GroundY) > 0.01f) problems.Add($"Haus {b.HouseId}: Augenhöhe {s.Eye:0.00}");
+                // Sofa: Treffer links und rechts ergeben verschiedene Plätze
+                bool alongX = f.Rect.Size.X >= f.Rect.Size.Y;
+                var dl = alongX ? new Vector3(f.Rect.Size.X * 0.45f, 0, 0) : new Vector3(0, 0, f.Rect.Size.Y * 0.45f);
+                Seating.SeatOn(b, f, top - dl, b.GroundY, out var sl);
+                Seating.SeatOn(b, f, top + dl, b.GroundY, out var sr);
+                if (sl.Foot.DistanceTo(sr.Foot) > Seating.PlaceWidth) slotsOk++;
+            }
+        // Treffer neben dem Möbel oder in der Luft: kein Sitzplatz
+        var h0 = w.Houses.FirstOrDefault(h => h.Furniture.Any(f => f.Name == "Sofa"));
+        bool air = h0 != null && !Seating.FindHouseSeat(w, new Vector3(h0.Furniture.First(f => f.Name == "Sofa").Rect.GetCenter().X, h0.GroundY + 2.4f, h0.Furniture.First(f => f.Name == "Sofa").Rect.GetCenter().Y), out _);
+        // frei gesetzte Sitzplätze (Fab-Stühle, Parkbänke)
+        var seating = new Seating();
+        seating.Register(new Seat(new Vector3(10, 0, 10), 0, SeatKind.Stuhl, Seating.SeatHeight(SeatKind.Stuhl)));
+        bool extra = seating.FindExtra(new Vector3(10.1f, 0.5f, 10f), out var se) && se.Kind == SeatKind.Stuhl && !seating.FindExtra(new Vector3(13, 0.5f, 10), out _);
+        bool clips = Seating.AnimClip(SeatKind.Sofa) == "sitzen_sofa" && Enum.GetValues<SeatKind>().All(k => Seating.SeatHeight(k) is > 0.35f and < 0.7f);
+        if (sofas == 0) problems.Add("keine Sitzmöbel in der Welt");
+        if (faced != seats) problems.Add($"Blick zur Wand: {seats - faced}");
+        if (inside != seats) problems.Add($"Fußpunkt außerhalb: {seats - inside}");
+        if (slotsOk != seats) problems.Add($"Sofaplätze: {slotsOk}/{seats}");
+        if (othersRefused != others) problems.Add("Nicht-Sitzmöbel nutzbar");
+        if (!air) problems.Add("Sitzen in der Luft");
+        if (!extra) problems.Add("freie Sitzplätze");
+        if (!clips) problems.Add("Clipnamen/Sitzhöhen");
+        Seating.HouseFurniture = hf;
+        if (!off) problems.Add("Hausmöbel-Schalter");
+        Check("Sitzmöbel (M2-28): Sitzplatz je Möbel, Blick in den Raum, Plätze auf dem Sofa, freie Sitzplätze, Animationsnamen", problems.Count == 0,
+            problems.Count == 0 ? $"{seats} Sitzmöbel in {w.Houses.Count} Häusern nutzbar, {others} andere Möbel abgelehnt" : string.Join("; ", problems.Take(6)));
+    }
+
+    // Board M2-29 (Master v18 04d/08): Kamin als Station wie das Lagerfeuer, Kaminöffnung und Schornstein als Formblöcke, Einrasten, Zug, Wärme.
+    private static void FireplaceTest()
+    {
+        var problems = new List<string>();
+        // Station: Bausatz an der Werkbank, Rezepte des Lagerfeuers, Brennstoff
+        var kit = Craft.All.FirstOrDefault(r => r.Out.id == Fireplace.Kit);
+        if (kit == null || kit.Station != StationKind.Werkbank || !Craft.Kits.TryGetValue(Fireplace.Kit, out var kk) || kk != StationKind.Kamin || Craft.KitOf(StationKind.Kamin) != Fireplace.Kit) problems.Add("Bausatz/Station");
+        if (!Craft.IsFire(StationKind.Kamin) || Craft.RecipeKind(StationKind.Kamin) != StationKind.Lagerfeuer || !Craft.Accepts(StationKind.Kamin).Contains("holz")) problems.Add("Feuerstation");
+        var inv = new Inventory(); var known = new HashSet<string>();
+        var km = new StationState { Kind = StationKind.Kamin };
+        inv.Add("kochtopf", 1); inv.Add("holz", 3); inv.Add("brunnenwasser", 1);
+        Craft.Deposit(km, inv, "kochtopf"); Craft.Deposit(km, inv, "holz");
+        float fuel0 = Craft.FuelMinutes(km);
+        string eq = Craft.Enqueue(km, Craft.Get("abkochen"), inv, known);
+        Craft.Tick(km, Craft.Get("abkochen").Minutes + 1f);
+        if (eq != null || km.Output.GetValueOrDefault("wasser") != 1 || Craft.FuelMinutes(km) >= fuel0) problems.Add("Kochen am Kamin: " + eq);
+        if (Craft.Enqueue(km, Craft.Get("brett"), inv, known) == null) problems.Add("Werkbankrezept am Kamin");
+        // Wärme: brennt → warm in der Nähe, kalt in der Ferne; aus → keine Wärme; Kamin wärmt weiter als Lagerfeuer
+        km.X = 0; km.Y = 0; km.Z = 0; km.Burn = 10;
+        var lf = new StationState { Kind = StationKind.Lagerfeuer, Burn = 10 };
+        var cold = new StationState { Kind = StationKind.Kamin };
+        if (Fireplace.Warmth(km, new Vector3(1, 0, 0)) < 0.99f || Fireplace.Warmth(km, new Vector3(10, 0, 0)) > 0 || Fireplace.Warmth(cold, Vector3.Zero) > 0
+            || Fireplace.Warmth(km, new Vector3(4, 0, 0)) <= Fireplace.Warmth(lf, new Vector3(4, 0, 0))) problems.Add("Wärme");
+        // Formblöcke: vorne offen, oben offen, Schacht hohl
+        bool Solid(int sh, int rot, Vector3 p) => Blocks.Shapes[sh].Any(pt => { var (a, b) = Blocks.BoxWorld(pt, Vector3.Zero, rot); return p.X > a.X && p.X < b.X && p.Y > a.Y && p.Y < b.Y && p.Z > a.Z && p.Z < b.Z; });
+        int op = (int)Fireplace.OpeningShape, ch = (int)Fireplace.ChimneyShape;
+        for (int rot = 0; rot < 4; rot++)
+        {
+            var n = Fireplace.OpeningNormal(rot);
+            var front = new Vector3(0.5f, 0.4f, 0.5f) + n * 0.4f;
+            var back = new Vector3(0.5f, 0.4f, 0.5f) - n * 0.45f;
+            if (Solid(op, rot, front) || !Solid(op, rot, back) || Solid(op, rot, new Vector3(0.5f, 0.5f, 0.5f)) || Solid(op, rot, new Vector3(0.5f, 0.9f, 0.5f) - n * 0.0f)) problems.Add($"Kaminöffnung Drehung {rot}");
+            if (Solid(ch, rot, new Vector3(0.5f, 0.5f, 0.5f)) || !Solid(ch, rot, new Vector3(0.05f, 0.5f, 0.5f))) problems.Add($"Schornstein Drehung {rot}");
+        }
+        if (Fireplace.OpeningNormal(0) != new Vector3(0, 0, -1) || Fireplace.OpeningNormal(1) == Fireplace.OpeningNormal(0)) problems.Add("Öffnungsrichtung");
+        // Lord 9.12. „Feuer 1x1 Block“ (Ober-QS-Regel 1–5, Maßstab M-46): Feuerplatz = freie 1-m-Zelle, Mantel aus Blöcken, Rauchfang/Schornstein darüber
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        var bb = new BaseBuilder(w, 995);
+        var binv = new Inventory();
+        binv.Add("bau_ziegel_block", 12); binv.Add("bau_ziegel_platte", 2); binv.Add("bau_ziegel_schornstein", 4); binv.Add(BaseBuilder.KitOf(BMat.Ziegel), 6);
+        int y0 = (int)MathF.Ceiling(w.BedrockY) + 20;
+        var n1 = Fireplace.OpeningNormal(1);
+        int nx = (int)n1.X, nz = (int)n1.Z;
+        bool hood = Fireplace.HoodShapeId >= 0;
+        var errs = new List<string>();
+        void Put((int, int, int) c, BShape s, int rot, bool g) { var e = bb.TryPlace(c, s, BMat.Ziegel, rot, g, binv); if (e != null) errs.Add($"{s}@{c}: {e}"); }
+        Put((70 - nx, y0, 70 - nz), BShape.Block, 0, true);          // Rückwand (2 hoch, trägt Rauchfang/Schornstein)
+        Put((70 - nx, y0 + 1, 70 - nz), BShape.Block, 0, false);
+        Put((70 + nz, y0, 70 - nx), BShape.Block, 0, true);          // Wangen
+        Put((70 - nz, y0, 70 + nx), BShape.Block, 0, true);
+        int cy = y0 + 1;
+        if (hood) Put((70, cy++, 70), (BShape)Fireplace.HoodShapeId, 1, false);
+        Put((70, cy, 70), Fireplace.ChimneyShape, 1, false);
+        Put((70, cy + 1, 70), Fireplace.ChimneyShape, 1, false);
+        var cellsFound = Fireplace.FireCells(bb.Recs);
+        var d1 = Fireplace.Draft(bb.Recs, (70, y0, 70));
+        var st = new StationState { Kind = StationKind.Kamin, X = 70.2f, Y = y0, Z = 69.0f };
+        string note = Fireplace.Snap(bb, st);
+        bool snapped = note != null && MathF.Abs(st.X - 70.5f) < 0.01f && MathF.Abs(st.Z - 70.5f) < 0.01f && MathF.Abs(st.Y - y0) < 0.01f && Fireplace.FireCellAt(bb.Recs, st) != null
+                       && new Vector3(MathF.Sin(st.Yaw), 0, MathF.Cos(st.Yaw)).DistanceTo(n1) < 0.01f;
+        bool cellFree = !bb.Recs.Any(r => r.Alive && r.X == 70 && r.Y == y0 && r.Z == 70);
+        // Feuer-Einsatz: Kollision (Rost und Scheite) liegt ganz in der 1-m-Zelle, sonst nichts
+        var iroot = new Node3D(); var iiw = new InteractWorld();
+        var iit = Fireplace.Build(iroot, iiw, st, bb);
+        var iboxes = iit.Body.GetChildren().OfType<CollisionShape3D>().Select(c => (c: c.Position + iit.Body.Position, s: ((BoxShape3D)c.Shape).Size)).ToList();
+        bool inCell = iboxes.Count == 1 && iboxes.All(bx => { var lo = bx.c - bx.s / 2; var hi = bx.c + bx.s / 2; return lo.X >= -0.5f && hi.X <= 0.5f && lo.Y >= -0.001f && hi.Y <= 1f && lo.Z >= -0.5f && hi.Z <= 0.5f; })
+                      && iboxes[0].s.X >= 0.8f;   // füllt die Zelle wie ein Feuer-Block
+        iroot.Free();
+        Put((70, cy + 2, 70), BShape.Platte, 0, false);   // Abdeckplatte: Rauch tritt seitlich aus
+        var dCap = Fireplace.Draft(bb.Recs, (70, y0, 70));
+        bb.Dismantle(bb.Recs.FindIndex(r => r.Alive && r.X == 70 && r.Y == cy + 2 && r.Z == 70), binv);
+        Put((70, cy + 2, 70), BShape.Block, 0, false);   // Deckel
+        var d2 = Fireplace.Draft(bb.Recs, (70, y0, 70));
+        if (dCap != (2, true)) problems.Add($"Abdeckplatte {dCap}");
+        var far = new StationState { Kind = StationKind.Kamin, X = 80.3f, Y = y0, Z = 80.8f, Yaw = 0.4f };
+        bool farGrid = Fireplace.Snap(bb, far) == null && MathF.Abs(far.X - 80.5f) < 0.001f && MathF.Abs(far.Z - 80.5f) < 0.001f && MathF.Abs(far.Yaw) < 0.001f;
+        // kleine Kaminöffnung (BShape 12) ist nur noch Zierkamin: kein Feuerplatz
+        binv.Add("bau_ziegel_kaminoeffnung", 1);
+        Put((90, y0, 90), BShape.Kaminoeffnung, 1, true);
+        var stz = new StationState { Kind = StationKind.Kamin, X = 90.5f, Y = y0, Z = 90.5f };
+        bool decoOnly = Fireplace.Snap(bb, stz) == null && Fireplace.FireCellAt(bb.Recs, stz) == null;
+        var plan = Fireplace.BlockPlan(2, 3);
+        var n2 = Fireplace.OpeningNormal(2);
+        var walls = plan.Where(p => p.dy == 0).ToList();
+        var chim = plan.Where(p => p.shape == Fireplace.ChimneyShape).ToList();
+        bool planOk = plan.Count == 3 + 1 + (hood ? 1 : 0) + 3 + 1 && walls.Count == 3 && walls.All(p => p.shape == BShape.Block && !(p.dx == 0 && p.dz == 0) && !(p.dx == (int)n2.X && p.dz == (int)n2.Z))
+                      && walls.Select(p => (p.dx, p.dz)).Distinct().Count() == 3 && chim.Count == 3
+                      && plan.Any(p => p.dy == -1 && p.dx == 0 && p.dz == 0 && p.shape == BShape.Block)                      // Herdstein
+                      && plan.Any(p => p.shape == BShape.Platte && p.dy == chim.Max(c => c.dy) + 1)                         // Abdeckplatte
+                      && (!hood || plan.Any(p => p.shape == (BShape)Fireplace.HoodShapeId && p.dy == 1));
+        if (errs.Count > 0) problems.Add("Bauen: " + errs[0]);
+        if (cellsFound.Count != 1 || !cellFree) problems.Add($"Feuerzelle ({cellsFound.Count}, frei {cellFree})");
+        if (d1 != (2, true) || d2.draws) problems.Add($"Zug {d1} / {d2}");
+        if (!snapped) problems.Add($"Einrasten ({st.X:0.00}, {st.Y:0.00}, {st.Z:0.00}, {note})");
+        if (!inCell) problems.Add("Feuer-Kollision nicht in der Zelle");
+        if (!farGrid) problems.Add($"Raster ohne Feuerzelle ({far.X:0.00}, {far.Z:0.00}, {far.Yaw:0.00})");
+        if (!decoOnly) problems.Add("Zier-Kaminöffnung als Feuerplatz");
+        if (!planOk) problems.Add("Bauplan");
+        // Kollision nach Form (Bau-QS): fertiger Kamin = je tragendes Sichtteil genau eine gleich große Form; in der 1-m-Feuerzelle nur der Rost
+        var croot = new Node3D(); var ciw = new InteractWorld();
+        var cit = Fireplace.Build(croot, ciw, new StationState { Kind = StationKind.Kamin }, null);
+        var cboxes = cit.Body.GetChildren().OfType<CollisionShape3D>().Select(c => (c: c.Position + cit.Body.Position, s: ((BoxShape3D)c.Shape).Size)).ToList();
+        var solid = Fireplace.PrefabParts.Where(pt => pt.Collide).ToList();
+        static float Dev(Vector3 v) { var q = v.Abs(); return MathF.Max(q.X, MathF.Max(q.Y, q.Z)); }
+        int matched = solid.Count(pt => cboxes.Any(b => Dev(b.c - pt.Center) <= 0.02f && Dev(b.s - pt.Size) <= 0.02f));
+        static bool Overlap((Vector3 c, Vector3 s) a, Vector3 c2, Vector3 s2) { var lo = a.c - a.s / 2; var hi = a.c + a.s / 2; var lo2 = c2 - s2 / 2; var hi2 = c2 + s2 / 2;
+            return lo.X < hi2.X && hi.X > lo2.X && lo.Y < hi2.Y && hi.Y > lo2.Y && lo.Z < hi2.Z && hi.Z > lo2.Z; }
+        var blockers = cboxes.Where(bx => Dev(bx.c - Fireplace.FireCollCenter) > 0.001f && Overlap(bx, new Vector3(0, 0.5f, 0), new Vector3(0.98f, 0.98f, 0.98f))).ToList();
+        bool noHull = !cboxes.Any(b => b.s.X >= 1.49f && b.s.Y >= 1.0f && b.s.Z >= 0.69f);
+        // Maße: 2,0 breit, 2,0 hoch, Öffnung 1,1 × 1,1, Herd bündig
+        var all = Fireplace.PrefabParts.Where(pt => pt.Collide).ToList();
+        float wid = all.Max(pt => pt.Center.X + pt.Size.X / 2) - all.Min(pt => pt.Center.X - pt.Size.X / 2);
+        float hgt = all.Max(pt => pt.Center.Y + pt.Size.Y / 2);
+        var cheek = Fireplace.PrefabParts.First(pt => pt.Name == "Wange rechts"); var lintel = Fireplace.PrefabParts.First(pt => pt.Name == "Sturz");
+        float openW = 2 * (cheek.Center.X - cheek.Size.X / 2), openH = lintel.Center.Y - lintel.Size.Y / 2;
+        // keine Texturen im Spiel backen (Ober-QS 9.12., Lords Regel „keine Nachladeruckler“): alle Kamintexturen liegen als fertige Dateien vor
+        var missingTex = Fireplace.TexNames.Where(n => !ResourceLoader.Exists(Fireplace.TexDir + n + ".res")).ToList();
+        if (missingTex.Count > 0 && System.Environment.GetEnvironmentVariable("LS_KAMIN_BACKEN") != "1") problems.Add("Kamintexturen fehlen: " + string.Join(", ", missingTex));
+        if (matched != solid.Count || cboxes.Count != solid.Count + 1 || blockers.Count > 0 || !noHull) problems.Add($"Kollision fertiger Kamin: {matched}/{solid.Count} Teile, {cboxes.Count} Formen, {blockers.Count} in der Feuerzelle");
+        if (MathF.Abs(wid - 2f) > 0.17f || MathF.Abs(hgt - 2f) > 0.01f || openW < 1.0f || openH < 1.0f) problems.Add($"Maße {wid:0.00}×{hgt:0.00}, Öffnung {openW:0.00}×{openH:0.00}");
+        // Liste P: Zeichenaufrufe und Dreiecke des fertigen Kamins (ohne VFX-Feuer, das zählt VfxFire selbst)
+        int draws = 0, tris = 0;
+        void Count(Node n)
+        {
+            if (n is MeshInstance3D mi && mi.Mesh != null && !(mi.GetParent() is Node3D pn && pn.Name.ToString().StartsWith("VfxFeuer")))
+                for (int sf = 0; sf < mi.Mesh.GetSurfaceCount(); sf++) { draws++; var ar = mi.Mesh.SurfaceGetArrays(sf); tris += (ar[(int)Mesh.ArrayType.Index].AsInt32Array()?.Length ?? 0) / 3; }
+            foreach (var ch in n.GetChildren()) if (!ch.Name.ToString().StartsWith("VfxFeuer")) Count(ch);
+        }
+        Count(cit.Pivot);
+        croot.Free();
+        Check("Kamine (M2-29, Feuer 1×1): Station wie Lagerfeuer, freie 1-m-Feuerzelle mit Mantel aus Blöcken, Rauchfang/Schornstein, Einrasten, Rauchabzug, Wärme, Kollision nach Form", problems.Count == 0,
+            problems.Count == 0 ? $"Kochen und Brennstoff wie Lagerfeuer; Feuerzelle 1 m frei, Rauchfang {(hood ? "ja" : "fehlt im Katalog")}; Schornstein {d1.height} m zieht, mit Deckel nicht; Bausatz rastet ein ({note}); fertiger Kamin {wid:0.00}×{hgt:0.00} m, Öffnung {openW:0.00}×{openH:0.00} m; Liste P fertiger Kamin {draws} Zeichenaufrufe, {tris} Dreiecke" : string.Join("; ", problems.Take(6)));
     }
 }

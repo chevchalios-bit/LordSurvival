@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using Godot;
 using LordSurvival.Core;
@@ -38,16 +39,41 @@ public partial class TerrainManager : Node3D
         public int TreeCount;
     }
 
-    private sealed class Job
+    /// <summary>
+    /// Bauauftrag eines Abschnitts. LP-P1 (gc1 9.12.): Aufträge samt Puffern werden wiederverwendet (Pool im Hauptfaden),
+    /// der Hintergrundbau legt nach dem Aufwärmen keine Felder, Listen, Lambdas oder Tasks mehr an.
+    /// Ausgabe steht in den ersten VertCount/IndexCount/FaceCount Einträgen; Godot bekommt Spans.
+    /// </summary>
+    private sealed class Job : IThreadPoolWorkItem
     {
+        public TerrainManager Owner;
         public int Cx, Cz, Lod;
-        public bool Collision, Trees;
+        public bool Collision, Trees, Ok, HasTrees;
         public Vector3[] Verts, Normals, Faces;
         public Color[] Colors;
         public int[] Indices;
-        public List<Transform3D> Pines, Broads, Stumps;
-        public List<long> PineKeys, BroadKeys;
+        public int VertCount, IndexCount, FaceCount;
+        public readonly List<Transform3D> Pines = new(80), Broads = new(80), Stumps = new(16);
+        public readonly List<long> PineKeys = new(80), BroadKeys = new(80);
+        public void Execute()
+        {
+            try { Owner.BuildJob(this); } catch (Exception e) { GD.PushError(e.ToString()); }
+            Owner._done.Enqueue(this);
+        }
     }
+
+    private readonly Stack<Job> _jobPool = new();
+    /// <summary>Auftrag aus dem Pool (nur Hauptfaden).</summary>
+    private Job RentJob(int cx, int cz, int lod, bool col, bool trees)
+    {
+        var j = _jobPool.Count > 0 ? _jobPool.Pop() : new Job { Owner = this };
+        j.Cx = cx; j.Cz = cz; j.Lod = lod; j.Collision = col; j.Trees = trees;
+        j.Ok = false; j.HasTrees = false; j.VertCount = j.IndexCount = j.FaceCount = 0;
+        j.Pines.Clear(); j.Broads.Clear(); j.Stumps.Clear(); j.PineKeys.Clear(); j.BroadKeys.Clear();
+        return j;
+    }
+    private void ReturnJob(Job j) => _jobPool.Push(j);
+    public int PooledJobs => _jobPool.Count;
 
     // ---- Bäume fällen (Kapitel 05, QS-A13): gefällte Bäume bleiben als Stumpf, Zustand gespeichert
     private readonly HashSet<long> _felled = new();
@@ -102,10 +128,11 @@ public partial class TerrainManager : Node3D
             for (int cx = pcx - r; cx <= pcx + r; cx++)
             {
                 if (!InWorld(cx, cz)) continue;
-                var job = new Job { Cx = cx, Cz = cz, Lod = 0, Collision = true, Trees = true };
+                var job = RentJob(cx, cz, 0, true, true);
                 BuildJob(job);
                 if (!_chunks.TryGetValue((cx, cz), out var c)) _chunks[(cx, cz)] = c = new Chunk();
                 Apply(c, job);
+                ReturnJob(job);
             }
     }
 
@@ -159,8 +186,7 @@ public partial class TerrainManager : Node3D
             if (!_chunks.TryGetValue((wnt.cx, wnt.cz), out var c)) _chunks[(wnt.cx, wnt.cz)] = c = new Chunk();
             c.Pending = true;
             _inFlight++;
-            var job = new Job { Cx = wnt.cx, Cz = wnt.cz, Lod = wnt.lod, Collision = wnt.col, Trees = wnt.trees };
-            Task.Run(() => { try { BuildJob(job); } catch (Exception e) { GD.PushError(e.ToString()); } _done.Enqueue(job); });
+            ThreadPool.UnsafeQueueUserWorkItem(RentJob(wnt.cx, wnt.cz, wnt.lod, wnt.col, wnt.trees), false);
         }
 
         // Entladen jenseits der Sichtweite
@@ -176,10 +202,11 @@ public partial class TerrainManager : Node3D
         while (uploads < MaxUploadsPerFrame && Time.GetTicksUsec() - start < 1000 && _done.TryDequeue(out var j))
         {
             _inFlight--;
-            if (!_chunks.TryGetValue((j.Cx, j.Cz), out var c)) continue;
+            if (!_chunks.TryGetValue((j.Cx, j.Cz), out var c)) { ReturnJob(j); continue; }
             c.Pending = false;
-            if (j.Verts == null) continue;
+            if (!j.Ok) { ReturnJob(j); continue; }
             Apply(c, j);
+            ReturnJob(j);
             if (c.Dirty) { c.Dirty = false; c.Lod = -1; _lastScan = 0; }
             uploads++;
         }
@@ -215,7 +242,58 @@ public partial class TerrainManager : Node3D
     /// <summary>Schürzentiefe: 6 m plus Höhenspanne entlang der Kante (Risse zwischen Detailstufen).</summary>
     public static float SkirtDepth(float span) => 6f + span;
     /// <summary>Fenster in Rasterpunkten, das ein Feld der gröbsten Stufe (8 Punkte) abdeckt.</summary>
+    /// <summary>
+    /// Normale eines Geländepunkts passend zur Detailstufe: Höhenunterschied über ±step Zellen statt ±1.
+    /// Sonst zeigt eine grobe Stufe die 2-m-Normalen einzelner Punkte am Steilhang, und die Felsmischung nach Steigung
+    /// springt von Ecke zu Ecke (Bau/Welt-QS 8.12. „Sägezahn am Küsten-Steilhang“). Stufe 1 bleibt unverändert.
+    /// </summary>
+    public static Vector3 LodNormal(float hl, float hr, float hd, float hu, int step)
+        => new Vector3(hl - hr, 2f * Math.Max(1, step) * WorldGen.Cell, hd - hu).Normalized();
+
+    /// <summary>Testhilfe: wie oben, Höhen aus einer Funktion (im Chunk-Bau ohne Delegat, keine Speicheranforderung je Punkt).</summary>
+    public static Vector3 LodNormal(Func<int, int, float> h, int gi, int gk, int step)
+    {
+        int s = Math.Max(1, step);
+        return LodNormal(h(gi - s, gk), h(gi + s, gk), h(gi, gk - s), h(gi, gk + s), s);
+    }
+
     public static int SkirtWin(int step) => Math.Max(1, 8 / step);
+
+    /// <summary>
+    /// Testhilfe (LP-P1 gc1): baut einen Abschnitt im aufrufenden Faden mit einem Pool-Auftrag.
+    /// Gibt die Belegung des Baus in Byte und eine Prüfsumme über Punkte, Normalen, Farben, Indizes, Kollisionsflächen und Bäume zurück.
+    /// </summary>
+    public (long bytes, ulong sum, int verts, int indices) BuildForTest(int cx, int cz, int lod, bool col, bool trees)
+    {
+        var j = RentJob(cx, cz, lod, col, trees);
+        long a0 = GC.GetAllocatedBytesForCurrentThread();
+        BuildJob(j);
+        long bytes = GC.GetAllocatedBytesForCurrentThread() - a0;
+        ulong h = 1469598103934665603UL;
+        void Mix(float f) { h ^= (ulong)BitConverter.SingleToUInt32Bits(f); h *= 1099511628211UL; }
+        for (int i = 0; i < j.VertCount; i++)
+        {
+            Mix(j.Verts[i].X); Mix(j.Verts[i].Y); Mix(j.Verts[i].Z); Mix(j.Normals[i].X); Mix(j.Normals[i].Y); Mix(j.Normals[i].Z);
+            Mix(j.Colors[i].R); Mix(j.Colors[i].G); Mix(j.Colors[i].B);
+        }
+        for (int i = 0; i < j.IndexCount; i++) { h ^= (ulong)j.Indices[i]; h *= 1099511628211UL; }
+        for (int i = 0; i < j.FaceCount; i++) { Mix(j.Faces[i].X); Mix(j.Faces[i].Y); Mix(j.Faces[i].Z); }
+        foreach (var t in j.Pines) Mix(t.Origin.X);
+        foreach (var t in j.Broads) Mix(t.Origin.Z);
+        foreach (var t in j.Stumps) Mix(t.Origin.Y);
+        h ^= (ulong)(j.Pines.Count * 7 + j.Broads.Count * 131 + j.Stumps.Count * 9973 + (j.Ok ? 1 : 0));
+        var res = (bytes, h, j.VertCount, j.IndexCount);
+        ReturnJob(j);
+        return res;
+    }
+
+    private static int EdgeVert(int side, int t, int n) => side switch
+    {
+        0 => t,                    // Nordrand
+        1 => n * (n + 1) + t,      // Südrand
+        2 => t * (n + 1),          // Westrand
+        _ => t * (n + 1) + n,      // Ostrand
+    };
 
     private void BuildJob(Job j)
     {
@@ -225,9 +303,11 @@ public partial class TerrainManager : Node3D
         int i0 = j.Cx * perChunk, k0 = j.Cz * perChunk;
         int vcount = (n + 1) * (n + 1);
         int skirt = 4 * (n + 1);
-        var verts = new Vector3[vcount + skirt];
-        var norms = new Vector3[vcount + skirt];
-        var cols = new Color[vcount + skirt];
+        // Puffer auf die feinste Stufe ausgelegt, einmal je Auftrag im Pool
+        int maxN = perChunk, maxV = (maxN + 1) * (maxN + 1) + 4 * (maxN + 1), maxI = maxN * maxN * 6 + 4 * maxN * 6;
+        if (j.Verts == null || j.Verts.Length < vcount + skirt)
+        { j.Verts = new Vector3[maxV]; j.Normals = new Vector3[maxV]; j.Colors = new Color[maxV]; j.Indices = new int[maxI]; }
+        var verts = j.Verts; var norms = j.Normals; var cols = j.Colors; var idx = j.Indices;
         for (int b = 0; b <= n; b++)
             for (int a = 0; a <= n; a++)
             {
@@ -235,12 +315,11 @@ public partial class TerrainManager : Node3D
                 float x = -_w.Half + gi * WorldGen.Cell, z = -_w.Half + gk * WorldGen.Cell;
                 int v = b * (n + 1) + a;
                 verts[v] = new Vector3(x, _w.HeightAtIndex(gi, gk), z);
-                float hl = _w.HeightAtIndex(gi - 1, gk), hr = _w.HeightAtIndex(gi + 1, gk);
-                float hd = _w.HeightAtIndex(gi, gk - 1), hu = _w.HeightAtIndex(gi, gk + 1);
-                norms[v] = new Vector3(hl - hr, 2f * WorldGen.Cell, hd - hu).Normalized();
+                { int s = Math.Max(1, step);
+                  norms[v] = LodNormal(_w.HeightAtIndex(gi - s, gk), _w.HeightAtIndex(gi + s, gk), _w.HeightAtIndex(gi, gk - s), _w.HeightAtIndex(gi, gk + s), s); }
                 cols[v] = new Color(_w.DirtMaskAtIndex(gi, gk), _w.RoadMaskAtIndex(gi, gk), _w.WearAtIndex(gi, gk), 1);
             }
-        var idx = new List<int>(n * n * 6 + skirt * 6);
+        int ic = 0;
         for (int b = 0; b < n; b++)
             for (int a = 0; a < n; a++)
             {
@@ -248,54 +327,51 @@ public partial class TerrainManager : Node3D
                 if (step == 1 && _w.IsHole(i0 + a, k0 + b)) continue;
                 int v0 = b * (n + 1) + a, v1 = v0 + 1, v2 = v0 + n + 1, v3 = v2 + 1;
                 // Godot: Vorderseite im Uhrzeigersinn
-                idx.Add(v0); idx.Add(v1); idx.Add(v2);
-                idx.Add(v1); idx.Add(v3); idx.Add(v2);
+                idx[ic++] = v0; idx[ic++] = v1; idx[ic++] = v2;
+                idx[ic++] = v1; idx[ic++] = v3; idx[ic++] = v2;
             }
-        int mainIdx = idx.Count;
-        // Schürzen gegen Risse zwischen Detailstufen
+        int mainIdx = ic;
+        // Schürzen gegen Risse zwischen Detailstufen; Vorderseite nach außen, damit Risse vom Nachbarn aus verdeckt werden
         int sv = vcount;
-        void Skirt(Func<int, int> edge, bool flip)
+        int win = SkirtWin(step);
+        for (int side = 0; side < 4; side++)
         {
+            bool flip = side == 1 || side == 2;
             int start = sv;
             for (int t = 0; t <= n; t++)
             {
-                int e = edge(t);
+                int e = EdgeVert(side, t, n);
                 // Tiefe nach Höhenspanne im Fenster der gröbsten Stufe (16 m): an steilen Bergen
                 // weicht die grobe Nachbarkante weit mehr als 6 m ab (Betatest: Himmel durch den Berg).
                 float lo = verts[e].Y, hi = lo;
-                for (int q = Math.Max(0, t - SkirtWin(step)); q <= Math.Min(n, t + SkirtWin(step)); q++)
-                { float y = verts[edge(q)].Y; if (y < lo) lo = y; if (y > hi) hi = y; }
+                for (int q = Math.Max(0, t - win); q <= Math.Min(n, t + win); q++)
+                { float y = verts[EdgeVert(side, q, n)].Y; if (y < lo) lo = y; if (y > hi) hi = y; }
                 verts[sv] = verts[e] - new Vector3(0, SkirtDepth(hi - lo), 0); norms[sv] = norms[e]; cols[sv] = cols[e]; sv++;
             }
             for (int t = 0; t < n; t++)
             {
-                int e0 = edge(t), e1 = edge(t + 1), s0 = start + t, s1 = start + t + 1;
-                if (!flip) { idx.Add(e0); idx.Add(s0); idx.Add(e1); idx.Add(e1); idx.Add(s0); idx.Add(s1); }
-                else { idx.Add(e0); idx.Add(e1); idx.Add(s0); idx.Add(e1); idx.Add(s1); idx.Add(s0); }
+                int e0 = EdgeVert(side, t, n), e1 = EdgeVert(side, t + 1, n), s0 = start + t, s1 = start + t + 1;
+                if (!flip) { idx[ic++] = e0; idx[ic++] = s0; idx[ic++] = e1; idx[ic++] = e1; idx[ic++] = s0; idx[ic++] = s1; }
+                else { idx[ic++] = e0; idx[ic++] = e1; idx[ic++] = s0; idx[ic++] = e1; idx[ic++] = s1; idx[ic++] = s0; }
             }
         }
-        // Vorderseite nach außen, damit Risse vom Nachbarn aus verdeckt werden
-        Skirt(t => t, false);                      // Nordrand
-        Skirt(t => n * (n + 1) + t, true);         // Südrand
-        Skirt(t => t * (n + 1), true);             // Westrand
-        Skirt(t => t * (n + 1) + n, false);        // Ostrand
-        j.Verts = verts; j.Normals = norms; j.Colors = cols; j.Indices = idx.ToArray();
+        j.VertCount = sv; j.IndexCount = ic;
 
         if (j.Collision)
         {
-            var faces = new Vector3[mainIdx];
-            int f = 0;
-            for (int q = 0; q < mainIdx; q++) faces[f++] = verts[j.Indices[q]];
-            j.Faces = faces;
+            if (j.Faces == null) j.Faces = new Vector3[maxN * maxN * 6];
+            var faces = j.Faces;
+            for (int q = 0; q < mainIdx; q++) faces[q] = verts[idx[q]];
+            j.FaceCount = mainIdx;
         }
         if (j.Trees) PlaceTrees(j);
+        j.Ok = true;
     }
 
     private void PlaceTrees(Job j)
     {
         var r = new Rng(Rng.Mix(_w.SeedHash ^ 0x7EE, (ulong)(j.Cx * 100003L + j.Cz)));
-        j.Pines = new List<Transform3D>(); j.Broads = new List<Transform3D>(); j.Stumps = new List<Transform3D>();
-        j.PineKeys = new List<long>(); j.BroadKeys = new List<long>();
+        j.HasTrees = true;
         float x0 = -_w.Half + j.Cx * ChunkSize, z0 = -_w.Half + j.Cz * ChunkSize;
         for (int t = 0; t < 70; t++)
         {
@@ -334,10 +410,10 @@ public partial class TerrainManager : Node3D
     {
         var arrays = new Godot.Collections.Array();
         arrays.Resize((int)Mesh.ArrayType.Max);
-        arrays[(int)Mesh.ArrayType.Vertex] = j.Verts;
-        arrays[(int)Mesh.ArrayType.Normal] = j.Normals;
-        arrays[(int)Mesh.ArrayType.Color] = j.Colors;
-        arrays[(int)Mesh.ArrayType.Index] = j.Indices;
+        arrays[(int)Mesh.ArrayType.Vertex] = Variant.CreateFrom(j.Verts.AsSpan(0, j.VertCount));
+        arrays[(int)Mesh.ArrayType.Normal] = Variant.CreateFrom(j.Normals.AsSpan(0, j.VertCount));
+        arrays[(int)Mesh.ArrayType.Color] = Variant.CreateFrom(j.Colors.AsSpan(0, j.VertCount));
+        arrays[(int)Mesh.ArrayType.Index] = Variant.CreateFrom(j.Indices.AsSpan(0, j.IndexCount));
         var mesh = new ArrayMesh();
         mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
         mesh.SurfaceSetMaterial(0, _terrainMat);
@@ -348,18 +424,19 @@ public partial class TerrainManager : Node3D
 
         if (c.Body != null) { c.Body.QueueFree(); c.Body = null; }
         c.Collision = j.Collision;
-        if (j.Collision && j.Faces != null)
+        if (j.Collision && j.FaceCount > 0)
         {
             c.Body = new StaticBody3D();
             c.Body.SetMeta(LordSurvival.Core.SN.S("terrain"), true);
             var shape = new ConcavePolygonShape3D();
-            shape.SetFaces(j.Faces);
+            shape.SetFaces(new ReadOnlySpan<Vector3>(j.Faces, 0, j.FaceCount));
             c.Body.AddChild(new CollisionShape3D { Shape = shape });
-            if (j.Pines != null)
+            if (j.HasTrees)
+            {
                 for (int k = 0; k < j.Pines.Count; k++) AddTrunk(c.Body, j.Pines[k], j.PineKeys[k], true);
-            if (j.Broads != null)
                 for (int k = 0; k < j.Broads.Count; k++) AddTrunk(c.Body, j.Broads[k], j.BroadKeys[k], false);
-            if (j.Stumps != null)
+            }
+            if (j.HasTrees)
                 foreach (var t in j.Stumps)
                 {
                     var cs = new CollisionShape3D { Shape = Trunk(0.3f * t.Basis.Scale.X, 0.9f) };
@@ -371,12 +448,12 @@ public partial class TerrainManager : Node3D
 
         TreeInstances -= c.TreeCount; c.TreeCount = 0;
         c.Pines?.QueueFree(); c.Broads?.QueueFree(); c.Stumps?.QueueFree(); c.Pines = null; c.Broads = null; c.Stumps = null;
-        if (j.Pines != null)
+        if (j.HasTrees)
         {
             c.Pines = MakeTrees(_pineMesh, _pineNear, j.Pines, j.Lod);
             c.Broads = MakeTrees(_broadMesh, _broadNear, j.Broads, j.Lod);
             c.TreeCount = j.Pines.Count + j.Broads.Count;
-            if (j.Stumps != null && j.Stumps.Count > 0 && j.Lod == 0)
+            if (j.Stumps.Count > 0 && j.Lod == 0)
             {
                 _stumpMesh ??= StumpMesh();
                 var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, Mesh = _stumpMesh, InstanceCount = j.Stumps.Count };

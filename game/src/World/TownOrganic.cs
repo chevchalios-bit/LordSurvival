@@ -672,7 +672,7 @@ public sealed partial class WorldGen
     {
         _faceSegs = null;
         foreach (var s in Settlements.Where(x => gasOnly || x.Type is not (SettlementType.Town or SettlementType.City)))
-            foreach (var b in s.Buildings.Where(x => x.Kind is not (BuildingKind.Barn or BuildingKind.Shed) && (!gasOnly || x.Kind is BuildingKind.GasStation or BuildingKind.RestStop)).ToList())   // Tankstellen und Gewerbe auch (Bau/Welt R64)
+            foreach (var b in s.Buildings.Where(x => x.Kind is not (BuildingKind.Barn or BuildingKind.Shed or BuildingKind.Stable or BuildingKind.Shelter) && (!gasOnly || x.Kind is BuildingKind.GasStation or BuildingKind.RestStop || s.Type is not (SettlementType.Town or SettlementType.City))).ToList())   // zweite Runde nach PlanBlockPois: auch Höfe/Hütten, deren Entwurf (Hof-Layout) die Tür noch versetzt hat   // Tankstellen und Gewerbe auch (Bau/Welt R64)
             {
                 var fp = b.Plot;
                 Vector2 SideMid(int sd) => sd switch { 0 => new Vector2(fp.GetCenter().X, fp.Position.Y), 1 => new Vector2(fp.End.X, fp.GetCenter().Y), 2 => new Vector2(fp.GetCenter().X, fp.End.Y), _ => new Vector2(fp.Position.X, fp.GetCenter().Y) };
@@ -681,7 +681,7 @@ public sealed partial class WorldGen
                 {
                     var along = new Vector2(MathF.Abs(SideOut(sd).Y), MathF.Abs(SideOut(sd).X));
                     float half = MathF.Max(0, (sd is 0 or 2 ? fp.Size.X : fp.Size.Y) / 2 - 1.5f);
-                    foreach (float o in new[] { 0f, -half, half }) if (RayToRoad(SideMid(sd) + along * o, SideOut(sd), 50f) == float.MaxValue) return false;
+                    foreach (float o in new[] { 0f, -half, half }) if (RayToRoad(SideMid(sd) + along * o, SideOut(sd), 46f) == float.MaxValue) return false;   // 46 m ab Grundfläche (samt Veranda): von der Tür aus sicher < 50 m
                     return true;
                 }
                 if (Sees(b.DoorSide)) continue;
@@ -717,7 +717,7 @@ public sealed partial class WorldGen
                             }
                         }
                     }
-                    if (nd > 800f) continue;
+                    if (nd > 800f) { Log.AppendLine($"S-Straße: keine Straße unter 800 m für {b.Kind} bei {c}"); continue; }
                     var to = (np - c).Normalized();
                     bool Blocked(List<Vector2> pts)
                     {
@@ -730,11 +730,43 @@ public sealed partial class WorldGen
                     {
                         var start = SideMid(sd) + SideOut(sd) * 1.5f; var bend = start + SideOut(sd) * 6f;
                         foreach (var cand in new[] { new List<Vector2> { start, bend, np }, new List<Vector2> { start, np },
-                                                     new List<Vector2> { start, bend, bend + (np - bend).Rotated(0.5f) * 0.5f, np }, new List<Vector2> { start, bend, bend + (np - bend).Rotated(-0.5f) * 0.5f, np } })
+                                                     new List<Vector2> { start, bend, bend + (np - bend).Rotated(0.5f) * 0.5f, np }, new List<Vector2> { start, bend, bend + (np - bend).Rotated(-0.5f) * 0.5f, np },
+                                                     new List<Vector2> { start, start + SideOut(sd) * 12f, bend + (np - bend).Rotated(1.0f) * 0.5f, np }, new List<Vector2> { start, start + SideOut(sd) * 12f, bend + (np - bend).Rotated(-1.0f) * 0.5f, np } })
                             if (!Blocked(cand)) { route = cand; best = sd; break; }
                         if (route != null) break;
                     }
-                    if (route == null) continue;
+                    if (route == null)
+                        // Ausweg 1: Umweg über einen seitlich versetzten Zwischenpunkt (Nachbarhaus im Weiler steht im Weg)
+                        foreach (int sd in Enumerable.Range(0, 4).OrderByDescending(sd => SideOut(sd).Dot(to)))
+                        {
+                            var start = SideMid(sd) + SideOut(sd) * 1.5f; var bend = start + SideOut(sd) * 4f;
+                            var mid = (bend + np) / 2; var pp = (np - bend).Normalized().Orthogonal();
+                            foreach (float off in new[] { 8f, -8f, 15f, -15f, 25f, -25f, 35f, -35f })
+                            {
+                                var cand = new List<Vector2> { start, bend, mid + pp * off, np };
+                                if (!Blocked(cand)) { route = cand; best = sd; break; }
+                            }
+                            if (route != null) break;
+                        }
+                    if (route == null)
+                        // Ausweg 2: gerade aus einer Wand bis zur Straße, die diese Wand sieht (auch wenn sie nicht die nächste ist)
+                        foreach (int sd in Enumerable.Range(0, 4).OrderBy(sd => RayToRoad(SideMid(sd), SideOut(sd), 70f)))
+                        {
+                            var start = SideMid(sd) + SideOut(sd) * 1.5f; float t = RayToRoad(start, SideOut(sd), 70f);
+                            if (t == float.MaxValue) continue;
+                            var cand = new List<Vector2> { start, start + SideOut(sd) * (t + 1f) };
+                            if (!Blocked(cand)) { route = cand; best = sd; break; }
+                        }
+                    if (route == null)
+                    {
+                        string why = "";
+                        for (int sd = 0; sd < 4; sd++)
+                        {
+                            var st = SideMid(sd) + SideOut(sd) * 1.5f; float t = RayToRoad(st, SideOut(sd), 70f); if (t == float.MaxValue) continue;
+                            for (float u = 0; u <= t + 1f; u += 0.5f) { var q = st + SideOut(sd) * u; var ob = Settlements.SelectMany(x => x.Buildings).FirstOrDefault(o => o != b && o.Plot.Grow(1f).HasPoint(q)); if (ob != null || Wet(q)) { why += $" Seite{sd}@{u:0}:{(ob != null ? ob.Kind.ToString() : "Wasser")}"; break; } }
+                        }
+                        Log.AppendLine($"S-Straße: keine Zufahrt für {b.Kind} bei {c} (nächste Straße {nd:0} m;{why})"); continue;
+                    }
                     bool wood = nd > 150f;
                     var drive = new Road { Class = RoadClass.Feldweg, Width = wood ? 2.5f : 3.4f, Name = (wood ? "Waldweg " : "Hofzufahrt ") + s.Name };
                     // alle 2 m ein Punkt, Steigung vom Straßenanschluss aus auf das Maß der Wegklasse begrenzt

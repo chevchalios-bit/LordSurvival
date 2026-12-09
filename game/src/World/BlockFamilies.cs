@@ -949,6 +949,13 @@ public static class BlockFamilies
                 if (p != null) ko.Add(p);
             }
             Add("kaminoeffnung_bogen", "Kaminöffnung mit Bogen", ko.ToArray());
+            // Rauchfang (Lord 9.12. „Feuer 1x1 Block“, Kamin-Thread): Zelle über der freien Feuerzelle, unten ganz offen.
+            // Vorn Sturz über die volle Breite (z 0–0,25 unten, Öffnung nach −z wie kaminoeffnung), Seiten und Rückwand 0,15;
+            // innen verjüngt sich der Sturz zum Trichter, oben bleibt 0,7 × 0,7 offen (0,15–0,85) und passt auf „schornstein“.
+            Add("rauchfang", "Rauchfang über Feuerstelle",
+                Bx(0, 0, 0, 0.15f, 1, 1), Bx(0.85f, 0, 0, 1, 1, 1), Bx(0.15f, 0, 0.85f, 0.85f, 1, 1),
+                Bx(0.15f, 0, 0, 0.85f, 1, 0.15f),
+                Bx(0.15f, 0, 0.15f, 0.85f, 1, 0.25f)?.Clip(new Vector3(0, 0.1f, 1), 0.25f));
         }
         Cat("Fenster und Türen", "Türrahmen");
         Add("tuer_sturz", "Türrahmen (oben, Sturz ab ⅞)", Bx(0, 0, 0.4f, 0.1f, 0.875f, 0.6f), Bx(0.9f, 0, 0.4f, 1, 0.875f, 0.6f), Bx(0, 0.875f, 0.4f, 1, 1, 0.6f));

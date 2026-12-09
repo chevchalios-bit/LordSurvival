@@ -55,6 +55,7 @@ public sealed class Inventory
         ["schmiede"] = new("schmiede", "Schmiede (Bausatz)", 22.0f, "im Rucksack aufstellen"),
         ["chemiestation"] = new("chemiestation", "Chemiestation (Bausatz)", 12.0f, "im Rucksack aufstellen"),
         ["betonmischer"] = new("betonmischer", "Betonmischer (Bausatz)", 20.0f, "im Rucksack aufstellen"),
+        ["kamin"] = new("kamin", "Kamin (Bausatz)", 24.0f, "im Rucksack aufstellen, rastet in eine Kaminöffnung ein"),
         ["schlafsack"] = new("schlafsack", "Schlafsack", 1.8f, "auslegen: Bettplatz für den Wiedereinstieg"),
         ["lagerkiste"] = new("lagerkiste", "Lagerkiste (Bausatz)", 6.0f, "aufstellen: 30 Plätze zum Einlagern"),
         ["kochtopf"] = new("kochtopf", "Kochtopf", 1.2f, "Zubehör für das Lagerfeuer"),
@@ -78,7 +79,8 @@ public sealed class Inventory
     public readonly Dictionary<string, int> Items = new();
     public float Capacity = 32f;
 
-    public float Mass => Items.Sum(kv => Defs[kv.Key].Mass * kv.Value);
+    // B41-3: ohne LINQ (Sum mit Lambda legte je Aufruf einen Enumerator an; Encumbrance läuft beim Bewegen)
+    public float Mass { get { float m = 0; foreach (var kv in Items) m += Defs[kv.Key].Mass * kv.Value; return m; } }
 
     /// <summary>0 bis 1: wie stark die Last die Bewegung bremst.</summary>
     public float Encumbrance => Math.Clamp((Mass - Capacity) / (Capacity * 0.5f), 0f, 1f);
@@ -94,7 +96,7 @@ public sealed class Inventory
     static Inventory()
     {
         WeaponParts.AddDefs(Defs);   // Waffenteile aus game/data/waffenteile.json (R-W2)
-        var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f), ("putz", "Putzmauerwerk", 7f), ("stahl", "Stahl", 12f), ("stahlbeton", "Stahlbeton", 10f) };
+        var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f), ("putz", "Putzmauerwerk", 7f), ("stahl", "Stahl", 12f), ("stahlbeton", "Stahlbeton", 10f), ("tapete", "Tapezierte Wand", 7f), ("vertaefelung", "Holzvertäfelung", 4.5f), ("holzgestrichen", "Stülpschalung gestrichen", 4.5f), ("schindel", "Bitumenschindeln", 4f) };
         foreach (var (key, name, mass) in mats)
             for (int sh = 0; sh < LordSurvival.World.Blocks.LegacyCount; sh++)
             {
@@ -192,7 +194,9 @@ public sealed class Inventory
     public Dictionary<string, List<float[]>> ExportDurables() => Inst.ToDictionary(kv => kv.Key, kv => kv.Value.Select(x => new[] { (float)x.Q, x.Cond }).ToList());
 
     public static readonly string[] LootTables = { "haus", "scheune", "laden", "bunker_vorrat", "bunker_technik", "bunker_kranken", "bunker_lager", "keller",
-        "bunker_labor", "bunker_archiv", "bunker_geheim", "bunker_sicherung", "kueche", "schlafzimmer", "lager", "werkstatt" };
+        "bunker_labor", "bunker_archiv", "bunker_geheim", "bunker_sicherung", "kueche", "schlafzimmer", "lager", "werkstatt",
+        "apotheke", "baeckerei", "supermarkt", "autowerkstatt",
+        "feuerwehr", "schule", "schule_labor", "krankenhaus", "krankenhaus_apotheke" };   // Großbauten (POI-Bauer 3)   // Gewerbe (POI-Bauer 2, ls-gen-3.1)
 
     /// <summary>Beute einer Kiste aus game/data/beute.json (R-L1–R-L3); Zustand des Gebäudes ändert Würfe und Gewichte.</summary>
     public static Dictionary<string, int> RollLoot(ulong seed, string table, LootState state = LootState.Normal, int lootStage = 1) => LootData.Roll(seed, table, state, lootStage);

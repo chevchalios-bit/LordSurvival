@@ -25,6 +25,10 @@ public partial class RenderStatsProbe : Node
     private string _mode = "occ_an";
     private double _cpu, _gpu;
     private readonly Queue<(double c, double g)> _times = new();
+    // Verlauf je Bild mit Uhrzeit: Ein Screenshot wird dem Stand zugeordnet, der kurz vor seinem Schreibzeitpunkt galt
+    // (PC-Lauf 6.12.: Zuordnung beim Finden lag um eine Ansicht daneben, weil die Kamera schon weiter war).
+    private readonly Queue<(DateTime t, long d, long o, long p, double c, double g)> _hist = new();
+    private DateTime _start;
 
     public override void _Ready()
     {
@@ -38,7 +42,7 @@ public partial class RenderStatsProbe : Node
         RenderingServer.ViewportSetMeasureRenderTime(GetViewport().GetViewportRid(), true);
         Directory.CreateDirectory(Path.Combine(_dir, _mode));
         _out = Path.Combine(_dir, "renderstats_" + _mode + ".md");
-        foreach (var f in Directory.GetFiles(_dir, "*.png")) _seen.Add(Path.GetFileName(f));
+        _start = DateTime.Now;   // alte PNG im Ordner zählen nicht (Erkennung über Schreibzeit statt Name)
         AddChild(GD.Load<PackedScene>("res://scenes/Main.tscn").Instantiate());
         Write();
     }
@@ -56,15 +60,31 @@ public partial class RenderStatsProbe : Node
         var rid = GetViewport().GetViewportRid();
         _times.Enqueue((RenderingServer.ViewportGetMeasuredRenderTimeCpu(rid) + Performance.GetMonitor(Performance.Monitor.TimeProcess) * 1000.0, RenderingServer.ViewportGetMeasuredRenderTimeGpu(rid)));
         while (_times.Count > 30) _times.Dequeue();
-        if (Engine.GetProcessFrames() % 10 != 0) return;
-        double sc = 0, sg = 0; foreach (var (c, g) in _times) { sc += c; sg += g; }
-        _cpu = sc / _times.Count; _gpu = sg / _times.Count;
+        // Median statt Mittel: Lade-Ruckler verfälschen sonst die Bildzeit
+        var cs = new List<double>(); var gs = new List<double>();
+        foreach (var (c, g) in _times) { cs.Add(c); gs.Add(g); }
+        cs.Sort(); gs.Sort();
+        _cpu = cs[cs.Count / 2]; _gpu = gs[gs.Count / 2];
+        _hist.Enqueue((DateTime.Now, _draws, _objs, _prims, _cpu, _gpu));
+        while (_hist.Count > 240) _hist.Dequeue();
+        if (Engine.GetProcessFrames() % 5 != 0) return;
+        Scan();
+    }
+
+    // Beim Beenden noch einmal suchen: Das letzte Bild (automat) fehlte, weil das Spiel direkt danach schließt.
+    public override void _ExitTree() => Scan();
+
+    private void Scan()
+    {
         foreach (var f in Directory.GetFiles(_dir, "*.png"))
         {
             var n = Path.GetFileName(f);
-            if (!_seen.Add(n)) continue;
+            var wt = File.GetLastWriteTime(f);
+            if (wt < _start || !_seen.Add(n + wt.Ticks)) continue;
+            var h = (t: DateTime.MinValue, d: _draws, o: _objs, p: _prims, c: _cpu, g: _gpu);
+            foreach (var e in _hist) if (e.t <= wt) h = e;   // letzter Stand vor dem Schreiben
             long vram = (long)RenderingServer.GetRenderingInfo(RenderingServer.RenderingInfo.VideoMemUsed) / (1024 * 1024);
-            _rows.Add($"| {Path.GetFileNameWithoutExtension(n)} | {_draws} | {_objs} | {_prims / 1000} | {vram} | {_cpu:F1} | {_gpu:F1} |");
+            _rows.Add($"| {Path.GetFileNameWithoutExtension(n)} | {h.d} | {h.o} | {h.p / 1000} | {vram} | {h.c:F1} | {h.g:F1} |");
             try { File.Copy(f, Path.Combine(_dir, _mode, n), true); } catch (Exception) { }
             Write();
         }

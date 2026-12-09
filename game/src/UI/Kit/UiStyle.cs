@@ -184,7 +184,24 @@ public static class UiStyle
         return b;
     }
 
+    // Knopfzustand je Knopf merken: SetActive legt sonst bei jedem Aufruf 5 neue StyleBoxen an und löst Theme-Neuberechnung aus
+    // (Rucksackfenster: 3–5 ms für die Kategorie-Knöpfe beim Öffnen, Leistungsprüfer 8.12.)
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Button, object> _activeOn = new(), _activeOff = new();
     public static void SetActive(Button b, bool active)
+    {
+        var mine = active ? _activeOn : _activeOff;
+        if (mine.TryGetValue(b, out _)) return;   // schon in diesem Zustand
+        (active ? _activeOff : _activeOn).Remove(b);
+        mine.AddOrUpdate(b, null);
+        SetActiveCore(b, active);
+    }
+    /// <summary>
+    /// Gemerkten Knopfzustand vergessen (Code-QS P3 8.12.): nötig, wenn Code an einem Tab-Knopf eigene StyleBoxen setzt;
+    /// der nächste SetActive-Aufruf setzt die Stile dann wieder vollständig.
+    /// </summary>
+    public static void ResetActive(Button b) { _activeOn.Remove(b); _activeOff.Remove(b); }
+
+    private static void SetActiveCore(Button b, bool active)
     {
         StyleBoxFlat Tab(Color bg, Color line, int lw)
         {
