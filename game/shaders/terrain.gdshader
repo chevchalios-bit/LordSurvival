@@ -431,17 +431,18 @@ void fragment() {
 		p_grund = mix(p_grund, vec3(0.075, 0.07, 0.065) * (0.7 + 0.6 * kt.g), p_spl * 0.45);   // Splitt gedeckt (R5: helle Flecken wirkten wie Tarnmuster)
 		if (asph_scan_aktiv) p_grund = mix(s0.rgb * vec3(0.95, 0.92, 0.88) * 0.66, dirt * 0.35, 0.12) * (0.7 + 0.7 * n0.b);   // Grund = freigelegter Splitt des Scans (Korn statt Brei)   // Splitt des Scans im Grund
 		p_grund *= mix(0.5, 0.72, smoothstep(0.2, 0.8, pd));                  // Grund deutlich dunkler als die Fahrbahn (Bild-QS R11: nur −24 %)
-		vec3 p_bruch = (asph_scan_aktiv ? s0.rgb * 1.45 : worn * 1.5) * (0.7 + 0.6 * kt.b) * mix(0.55, 1.0, smoothstep(0.8, 0.95, pd));   // oben heller Bruch, unten Richtung Grund dunkler   // frische Bruchfläche: Asphalt im Querschnitt, Splitt sichtbar
+		// R13 (Bild-QS R12 P1: Ölfleck/Vignette): Rand nach Blickrichtung. Hinten (p_sicht 1) helle Bruchfläche mit Korn, vorn
+		// Schlagschatten der Lippe auf dem Grund; Grund mit Scan-Splitt (Brocken aus Wertrauschen wirkten wie Tarnmuster).
 		float p_sicht = smoothstep(-0.15, 0.45, dot(-pot_rich, normalize(CAMERA_POSITION_WORLD.xz - wpos.xz + vec2(1e-4))));   // 1 = Wand gegenüber der Kamera sichtbar
-		p_grund = mix(p_grund, p_bruch, pot_wall * 0.85 * p_sicht);
-		p_grund *= 1.0 - 0.7 * pot_wall * (1.0 - p_sicht);                    // kameranahe Wand: Blick über die Kante in den Eigenschatten
-		p_grund *= 1.0 - 0.5 * smoothstep(0.6, 0.78, pd) * (1.0 - smoothstep(0.8, 0.9, pd));   // Kontaktschatten am Wandfuß
-		p_grund *= 1.0 - 0.6 * smoothstep(0.965, 0.99, pd) * (1.0 - p_sicht * 0.5);   // dunkle Oberkante (Bruchlippe)
-		p_grund *= 1.0 - 0.25 * pot_wall * (1.0 - kt.r);                     // Innenwand leicht im Eigenschatten (Licht über Bump)
+		if (asph_scan_aktiv) p_grund *= 0.55 + 0.9 * n0.b * n0.b * 1.6;   // Grund rau: Splitt des Scans mit Höhenkontrast (Bild-QS R12: glatt, Std 4,6)
+		vec3 p_bruch = (asph_scan_aktiv ? s0.rgb * 1.6 : worn * 1.6) * (0.65 + 0.7 * kt.b) * mix(0.7, 1.05, smoothstep(0.8, 0.97, pd));   // Bruchfläche: Asphalt im Querschnitt, oben frisch
+		p_grund *= 1.0 - 0.45 * p_sicht * smoothstep(0.6, 0.74, pd) * (1.0 - smoothstep(0.74, 0.8, pd));   // Kontaktschatten am Fuß der hinteren Wand
+		p_grund *= 1.0 - 0.7 * (1.0 - p_sicht) * smoothstep(0.45, 0.7, pd + 0.12 * (kt.a - 0.5));         // vorn: Schlagschatten der Lippe auf Grund und Wand
+		p_grund = mix(p_grund, p_bruch, pot_wall * p_sicht);
 		worn = mix(worn, p_grund, pothole);
 		road_rau = -0.35 * seal + (asph_scan_aktiv ? (a_rau - 0.86) * 0.8 : korn * 0.06 - 0.06 * flick) - 0.25 * oel + pothole * (0.1 * pk);
 		// Relief in Weltkoordinaten: Mulde neigt zum Zellpunkt hin, Rand als Kante; Korn als Mikrorelief
-		road_bump = vec3(-pot_rich.x, 0.0, -pot_rich.y) * (0.35 * pothole * smoothstep(0.2, 0.75, pd) + 0.9 * pot_wall - 0.25 * pot_rim);   // Mulde neigt nach innen, Bruchkante nach außen
+		road_bump = vec3(-pot_rich.x, 0.0, -pot_rich.y) * (0.35 * pothole * smoothstep(0.2, 0.75, pd) + 0.3 * pot_wall - 0.25 * pot_rim);   // Mulde neigt nach innen, Bruchkante nach außen
 		road_bump += vec3(a_n.x, 0.0, a_n.y) * 0.8 * (1.0 - pothole) * (1.0 - smoothstep(0.02, 0.08, a_px));   // Splitt im Licht (Scan-Normal)
 		// Fahrbahnrand (Bild-QS R7 P2: Weichzeichner-Saum an linealgerader Kante): Asphaltkante folgt Splitt und Rauschen und ist
 		// fast hart, davor ein Bankett aus Sand/Schotter (~0,5 m), dann Gelände
