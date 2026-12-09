@@ -1391,6 +1391,11 @@ public static partial class TestRunner
         // Maßstab M-46a (Lord 9.12. 06:07): Lagerfeuer belegt 1 × 1 Feld, Modell Ø ≤ 0,95 m, bleibt in der Zelle
         var (w, d) = Craft.Footprint(StationKind.Lagerfeuer);
         float dia = Main.FireDiameter();
+        // Bild-QS 9.12. P1: Gras wird nur in der Feuerzelle ausgenommen, nicht daneben und nicht bei aufgehobenem Feuer
+        var fl = new List<StationState> { new StationState { Kind = StationKind.Lagerfeuer, X = 10.5f, Z = 20.5f }, new StationState { Kind = StationKind.Werkbank, X = 30, Z = 30 } };
+        bool inCell = Main.FireCellIn(fl, 10.9f, 20.1f), beside = Main.FireCellIn(fl, 11.6f, 20.5f), bench = Main.FireCellIn(fl, 30, 30);
+        fl[0].Removed = true; bool gone = Main.FireCellIn(fl, 10.5f, 20.5f);
+        Check("Lagerfeuer: kein Gras nur in der Feuerzelle", inCell && !beside && !bench && !gone, $"Zelle {inCell}, Nachbarzelle {beside}, Werkbank {bench}, aufgehoben {gone}");
         Check("Lagerfeuer passt in 1 × 1 Block (M-46a)", w == 1 && d == 1 && dia <= 0.95f, $"Felder {w} × {d}, Durchmesser {dia:0.00} m (Grenze 0,95)");
     }
 

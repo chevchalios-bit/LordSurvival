@@ -3841,9 +3841,10 @@ public partial class Main : Node3D
     // nur der Bildmodus --nur-lagerfeuer --alt setzt die alten Maße für das Vorher-Bild (1,36 m)
     private static float FireRingR = FireRingR0, FireStoneR = FireStoneR0, FireLogLen = FireLogLen0;
     /// <summary>Liegt (x, z) in der Zelle eines Lagerfeuers? (Gras ausnehmen, Bild-QS 9.12. P1)</summary>
-    private bool FireCellAt(float x, float z)
+    private bool FireCellAt(float x, float z) => FireCellIn(_stations, x, z);
+    public static bool FireCellIn(List<StationState> stations, float x, float z)
     {
-        foreach (var st in _stations)
+        foreach (var st in stations)
             if (st.Kind == StationKind.Lagerfeuer && !st.Removed && MathF.Abs(x - st.X) < 0.6f && MathF.Abs(z - st.Z) < 0.6f) return true;
         return false;
     }
