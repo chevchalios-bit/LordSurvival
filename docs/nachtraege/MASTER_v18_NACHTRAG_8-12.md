@@ -89,3 +89,4 @@ Lord 9.12.: „vor allem die Griff/Handposition geht gar nicht“. Für Nahkampf
 
 ## S7 Bauweise wie Vorbild (9.12. 09:18/09:19 Berlin, Lord)
 Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen 3D-Modelle. Allgemein: Der technische Aufbau jeder Sache folgt dem 7-Days-Vorbild und dem Master (Gelände/Splat, Blöcke, Prefabs aus Blöcken). Die QS prüft das selbst bei jeder Abgabe (Prüfliste V) und lässt Abweichungen anpassen.
+- S6 Ergänzung (Lord 9.12. 08:53Z zur Probe „Arme 1:1“, über Regie): „sieht gut aus“, aber mehr Hände/Arme im Bild als in 7 Days, wie bei der Pistole auf den KI-Zielbildern. Daraus: 7DtD-Griffe und Bahnen 1:1 als Basis; Hände in Ruhe und beim Ausholen weiter im Bild (D-Zielbild 35–45 % über Unterkante); Axt und Vorschlaghammer beidhändig; Maßstab-Auflagen (Auge 1,66, Waffen 1:1, FOV 55°, Hand 0,18–0,20 m, Blick nach unten ohne Bruch).
