@@ -166,14 +166,24 @@ void fragment() {
 	// Feld-/Waldwege (Ober-QS 9.12.): lesbar über ausgefransten Rand und zwei Fahrspuren, nicht über einen Farbbalken.
 	// COLOR.r fällt im 2-m-Raster von der Wegmitte zum Rand linear ab → dirt_road dient als Abstand zur Mitte.
 	// Verschleiß (COLOR.b) lässt Gras auf dem Mittelstreifen, in den Spuren fleckig und von den Rändern hereinwachsen.
-	float weg_e = dirt_road + (n_mid - 0.5) * 0.45 + (g_hi - 0.5) * 0.22;                  // ausgefranster Rand
+	// Variation je Wegabschnitt (Lord 9.12.: „mehr Variation“): langsames Rauschen (~35–60 m) wählt Breite, Zuwachs,
+	// ein-/zweispurig und Belag; Biom und Hang verschieben die Wahl
+	float wv1 = wr(wpos.xz * 0.021 + vec2(31.0, 7.0)), wv2 = wr(wpos.xz * 0.017 + vec2(3.0, 59.0)), wv3 = wr(wpos.xz * 0.028 + vec2(77.0, 21.0));
+	float weg_wear = clamp(wear + (wv2 - 0.5) * 0.7, 0.0, 1.0);                               // mal frisch befahren, mal stark zugewachsen
+	float weg_breit = (wv1 - 0.5) * 0.22;                                                       // schmaler Pfad bis breite Zufahrt
+	float weg_e = dirt_road + weg_breit + (n_mid - 0.5) * 0.45 + (g_hi - 0.5) * 0.22;         // ausgefranster Rand
 	// Übergangszone ~30 cm (Bild-QS R2): Erdflecken im Gras statt messerscharfer Kante, feines Rauschen (~12 cm) zersetzt den Rand
 	float weg_fein = wr(wpos.xz * 8.0 + vec2(7.0, 13.0)) * 0.6 + wr(wpos.xz * 3.1 + vec2(2.0, 5.0)) * 0.4;
 	float weg_rand = smoothstep(0.18, 0.56, weg_e + (weg_fein - 0.5) * 0.32);
-	// Mittelstreifen aus der unverrauschten Maske: Spuren laufen parallel, Abstand ~1,5–1,6 m (Ober-QS R2); nur der Außenrand franst
-	float weg_mitte = smoothstep(0.66, 0.74, dirt_road + (weg_fein - 0.5) * 0.06) * smoothstep(0.15, 0.55, wear);
-	float weg_wuchs = smoothstep(0.35, 1.0, wear + (n_mid - 0.5) * 0.5) * smoothstep(0.45, 0.75, g_hi) * 0.8;   // Grasflecken in den Spuren
+	// Mittelstreifen aus der unverrauschten Maske: Spuren laufen parallel, Abstand ~1,5–1,6 m (Ober-QS R2); nur der Außenrand franst.
+	// Einspurige Abschnitte (Fußpfad, Viehtrieb) ohne Mittelstreifen
+	float weg_zwei = smoothstep(0.35, 0.5, wv3);
+	float weg_mitte = smoothstep(0.66, 0.74, dirt_road + (weg_fein - 0.5) * 0.06) * smoothstep(0.15, 0.55, weg_wear) * weg_zwei;
+	float weg_wuchs = smoothstep(0.35, 1.0, weg_wear + (n_mid - 0.5) * 0.5) * smoothstep(0.45, 0.75, g_hi) * 0.8;   // Grasflecken in den Spuren
 	float weg = weg_rand * (1.0 - weg_mitte * 0.85) * (1.0 - weg_wuchs);
+	// Belag: Kies/Schotter (aufgeschüttete Zufahrten, am Hang ausgewaschen) und Laub im Wald, sonst Erde
+	float weg_kies = 0.6 * smoothstep(0.62, 0.75, wv1 + 0.25 * bb.g + 0.6 * smoothstep(0.12, 0.3, slope));   // Kies mit Erde gemischt
+	float weg_laub = (ba.r + ba.b) * smoothstep(0.4, 0.6, wv2) * 0.3;   // nur Laubflecken: Waldwege müssen lesbar bleiben
 	float weg_maske = smoothstep(0.08, 0.3, dirt_road);
 	dirt_m = mix(dirt_m, max(weg, dirt_m * (1.0 - weg_maske)), weg_maske);
 	vec3 c = mix(grass, dirt, dirt_m);
@@ -204,8 +214,12 @@ void fragment() {
 		w[7] = ba.a + bb.g * 0.6;
 		// Feldwege und offene Erde: Erde
 		for (int i = 0; i < 8; i++) w[i] *= 1.0 - dirt_m;
-		w[6] += dirt_m * (1.0 - 0.5 * weg_maske);
-		w[4] += dirt_m * 0.5 * weg_maske;   // Wege trockener und heller als Schlammflecken (näher am Umgebungsboden)
+		// Wegbelag: Erde (halb trockene Lage, heller), Kies/Schotter oder Laub je Abschnitt
+		float wb = dirt_m * weg_maske;
+		w[6] += dirt_m * (1.0 - weg_maske) + wb * 0.5 * (1.0 - weg_kies) * (1.0 - weg_laub);
+		w[4] += wb * 0.5 * (1.0 - weg_kies) * (1.0 - weg_laub);
+		w[5] += wb * weg_kies;
+		w[1] += wb * weg_laub * (1.0 - weg_kies);
 		// zwei stärkste Lagen
 		int i1 = 0, i2 = 1;
 		if (w[1] > w[0]) { i1 = 1; i2 = 0; }
@@ -227,6 +241,8 @@ void fragment() {
 			hb = mix(hb, smoothstep(0.05, 0.95, f + 0.35 * (n2.b - n1.b)), weg_maske * (1.0 - bb.g));
 			a = mix(a1, a2, hb); n = mix(n1, n2, hb);
 		}
+		// Kies auf Wegen gedeckt statt Hochgebirgs-hell (sonst wirkt er wie ein Aufkleber)
+		a.rgb *= 1.0 - 0.4 * weg_kies * weg_maske * dirt_m * (1.0 - bb.g);
 		// großflächige Helligkeitswolken gegen Gleichförmigkeit
 		a.rgb *= 0.82 + 0.36 * g_lo;
 		// Ödland trocken und ausgeblichen, Hochgebirge grau-kühl (Biome unterscheidbar, QS Bau/Welt)
@@ -297,6 +313,8 @@ void fragment() {
 	float wet = wetness * (1.0 - smoothstep(0.2, 0.5, slope)) * (1.0 - snow_m);
 	// Rauschtextur liegt bei 0,55–1,08: Pfützen nur in den obersten Werten (Senken), nicht flächig
 	float puddle = wet * max(smoothstep(1.0, 1.05, n_lo) * (COLOR.g * 0.6 + dirt_m * 0.5), pothole * COLOR.g);
+	// Pfützen in den Fahrspuren von Erdwegen (Senken ~1–3 m), nicht auf Kies
+	puddle = max(puddle, wet * weg * weg_maske * (1.0 - weg_kies) * smoothstep(0.66, 0.74, wr(wpos.xz * 0.38 + vec2(9.0, 4.0))));
 	// Aue: stehende Pfützen in den Kernen der Schlammsenken, auch bei trockenem Wetter (Ober-QS R40: Aue nicht feucht)
 	float aue_pf = ba.g * smoothstep(0.76, 0.82, g_fl) * buendel * (1.0 - smoothstep(0.08, 0.2, slope));
 	puddle = max(puddle, aue_pf);
