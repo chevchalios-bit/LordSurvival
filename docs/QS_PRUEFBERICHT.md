@@ -75,3 +75,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 14:16 Berlin: Musterhaus-Einrichtung R1b 309d78ca Maßstab FREI (Esstisch längs, Laufwege ≥0,875). Geht mit R1j-Bildrunde (POI-Designer) an Bild-QS/Bau-Welt.
 - 9.12. 14:17 Berlin: main eb0354c5 = ccec97dd + #79 194effcb geprüft: TREE_OK, keine .uid. Discord 416–419 gesendet. TA-P1 Lackwechsel damit auf main erledigt.
 - 9.12. 14:18 Berlin: Bau/Welt R69b bett_doppel R5b Kollision FREI (P2 Pfostenkappen aus Deko-Belegung, Sicht-Δ). Möbel R5 Kollision komplett frei; bleibt GESPERRT durch Bild-QS (4 P1).
+- 9.12. 14:20 Berlin: ENDFREIGABE bett_doppel R5b (Maßstab/Bau-Welt R69b/Bild-QS FREI; Lizenz Fab gratis + Namensnennung Helindu.Art bestätigt, LIZENZEN.md beim Einbau Auflage; Kopfteil an Wand, Pfostenkappen keine Ablage). Discord 420. Küche/Esstisch/Kühlschrank R5 weiter GESPERRT (Bild-QS).
