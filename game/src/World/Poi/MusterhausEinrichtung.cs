@@ -184,12 +184,13 @@ internal static class MusterhausEinrichtung
         Bild("bilderrahmen_klein_v01", 8.375f, fu, 1.55f, 0.277f, 4.0f, Wd);
 
         // ---- Bad (x 0,625–4,375, z 7,625–10,375), Tür z 7 bei x 3–4, Fenster West z 8–9, Front x 2–3
-        // Wanne 1×2 an der Frontwand (Zellen x 1–2), WC 1×1 an der Flurwand (z 9). Waschbecken 1×1 kommt nach M-47 an die Flurwand (z 8).
+        // Wanne 1×2 an der Frontwand (Zellen x 1–2), WC 1×1 an der Flurwand (z 9). Waschbecken 1×1 an der Querflurwand z 7 (Zelle x 1), Tür x 3 und Weg zur Wanne frei.
         M("badewanne", 2.0f, fu, 10.375f - Wand - 0.392f, N);
         M("wc", 4.375f - Wand - 0.357f, fu, 9.5f, Wd);
+        M("waschbecken", 1.5f, fu, 7.625f + Wand + 0.30f, S);                          // 1×1 (R2, Ober-QS frei), Rückseite an der Wand z 7
         M("haengeleuchte", 2.4f, fu + HO, 9.0f, S);
         D("teppich_klein_v02", 2.0f, fu, 8.7f, E);
-        D("eimer_holz", 1.0f, fu, 8.1f, S);
+        D("eimer_holz", 0.95f, fu, 9.3f, S);
         D("dose_heil_v06", 3.4f, fu, 8.1f, E);
         Bild("bilderrahmen_klein_v21", 0.625f, fu, 1.5f, 0.227f, 9.6f, E);
         Raumspiegel(2.5f, fu + HO / 2, 9.0f, 3.75f, HO, 2.75f);                          // Metall/Emaille: Wanne, Armaturen (TA 4ecd3eb2)
