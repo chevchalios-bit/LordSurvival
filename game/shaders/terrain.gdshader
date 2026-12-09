@@ -316,7 +316,11 @@ void fragment() {
 			vec4 ta = textureGrad(asph_a, p / 64.0, dwx / 64.0, dwy / 64.0);
 			vec4 tb = textureGrad(asph_b, p / 64.0, dwx / 64.0, dwy / 64.0);
 			// Längs-/Querrisse: Kanten großer Zellen (~7 m), je Zelle nur ein Teil gerissen, mit Alter mehr
-			float riss1 = (1.0 - smoothstep(0.0, max(0.012 + 0.02 * alt, a_px * 1.5), ta.r * 0.25)) * step(0.72 - 0.45 * alt, tb.r);   // Gate je Kante: Riss ganz statt halbseitig
+			float r_gate = step(0.72 - 0.45 * alt, tb.r);
+			// Bild-QS R5 P1: kein stumpfes Ende/kein gleichmäßiger Strang. Breite schwankt längs, ungegatete Kanten als Haarriss
+			// weiter, damit ein Riss ausläuft statt abzubrechen
+			float r_b = (0.012 + 0.02 * alt) * mix(0.25 + 0.3 * alt, 1.0, r_gate) * (0.5 + 0.9 * kt.a);
+			float riss1 = (1.0 - smoothstep(0.0, max(r_b, a_px * 1.5), ta.r * 0.25)) * mix(0.45 * alt, 1.0, r_gate);   // Gate je Kante: Riss ganz statt halbseitig
 			// Netzrisse (Krokodilhaut) nur in seltenen 2–4-m-Flecken, verzerrte Zellen ~20–30 cm, Linien teils unterbrochen
 			float netz_f = smoothstep(0.86 - 0.12 * alt, 0.9 - 0.12 * alt, wr(p * 0.23 + vec2(21.0, 8.0))) * smoothstep(0.5, 0.8, wear) * (1.0 - smoothstep(0.01, 0.03, a_px));
 			float riss2 = 0.0;
@@ -359,8 +363,8 @@ void fragment() {
 		worn = mix(worn, asphalt * (0.9 + 0.2 * fleck), flick);
 		worn = mix(worn, vec3(0.012), flick_fuge * 0.7);
 		worn = mix(worn, vec3(0.010), crack);
-		worn = mix(worn, grass * 0.45, crack * smoothstep(0.6, 0.95, wear) * smoothstep(0.55, 0.75, n_hi) * 0.7);   // Gras in alten Rissen
-		worn = mix(worn, worn * 0.55, pot_rim);                                // ausgebrochener Rand
+		worn = mix(worn, grass * 0.22, crack * smoothstep(0.6, 0.95, wear) * smoothstep(0.62, 0.8, kt.g) * smoothstep(0.4, 0.7, kt.r) * 0.6);   // Moos nur fleckig im Riss (R5: grüner Schlauch); Halme kommen aus GrassField
+		worn = mix(worn, worn * 0.72, pot_rim * (0.6 + 0.4 * kt.r));             // ausgebrochener Rand (R5 P2: 0,55 wirkte wie Brandfleck)
 		// Schlaglochgrund (Bild-QS R4 P1-4: nach dem Backen glatte braune Teller): Korn ungedämpft, grober Splitt, nasse Senke dunkler
 		float pk = kt.r * 0.6 + kt.g * 0.4;
 		float p_spl = smoothstep(0.66, 0.9, kt.b) * (0.6 + 0.4 * kt.r);

@@ -167,18 +167,21 @@ public partial class GrassField : Node3D
         return g * Mathf.SmoothStep(0.45f, 0.9f, wear);
     }
 
-    private static float Bilinear(Func<int, int, float> f, float x, float z, float half)
+    // Ohne Delegaten (Code-QS #77 R5 P1, LP-6): Methodengruppen legten je Grasprobe zwei Delegaten im Hauptfaden an
+    private static float RoadBilinear(WorldGen w, float x, float z, bool wear)
     {
-        float gx = (x + half) / WorldGen.Cell, gz = (z + half) / WorldGen.Cell;
+        float gx = (x + w.Half) / WorldGen.Cell, gz = (z + w.Half) / WorldGen.Cell;
         int i = (int)MathF.Floor(gx), j = (int)MathF.Floor(gz); float fx = gx - i, fz = gz - j;
-        return Mathf.Lerp(Mathf.Lerp(f(i, j), f(i + 1, j), fx), Mathf.Lerp(f(i, j + 1), f(i + 1, j + 1), fx), fz);
+        float a = wear ? w.WearAtIndex(i, j) : w.RoadMaskAtIndex(i, j), b = wear ? w.WearAtIndex(i + 1, j) : w.RoadMaskAtIndex(i + 1, j);
+        float c = wear ? w.WearAtIndex(i, j + 1) : w.RoadMaskAtIndex(i, j + 1), d = wear ? w.WearAtIndex(i + 1, j + 1) : w.RoadMaskAtIndex(i + 1, j + 1);
+        return Mathf.Lerp(Mathf.Lerp(a, b, fx), Mathf.Lerp(c, d, fx), fz);
     }
 
     /// <summary>Straße: Randgras wie edge_grass im Shader (alte Straßen wachsen vom Rand zu) plus Rissgras.</summary>
     private static float StrassenGras(WorldGen w, float x, float z)
     {
         if (w.Obstacles.Inside(x, z, 0.4f)) return 0;
-        float rm = Bilinear(w.RoadMaskAtIndex, x, z, w.Half), wear = Bilinear(w.WearAtIndex, x, z, w.Half);
+        float rm = RoadBilinear(w, x, z, false), wear = RoadBilinear(w, x, z, true);
         float rand = (1f - Mathf.SmoothStep(0.12f, 0.12f + 0.9f * wear, rm)) * Mathf.SmoothStep(0.3f, 0.7f, wear);
         return MathF.Max(rand, RissGras(x, z, wear));
     }

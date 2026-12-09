@@ -3554,6 +3554,17 @@ public static partial class TestRunner
                 if (w.SettlementAt(x, z, 20f) == null && w.RoadMask(x, z) < 0.01f && w.Forest(x, z) < 0.2f && w.Slope(x, z) < 0.25f) { open++; if (d > 0.5f) grassy++; }
             }
             if (road > 0) problems.Add($"{seed}: {road} Grasstellen auf neuen Straßen");
+            // Code-QS #77 R5 (LP-6): Grasdichte auf Straßen ohne Belegung im Hauptfaden (Soll ≤ 1 KB je 2000 Proben ≈ eine Zelle)
+            {
+                var rr = new Rng(5); var pts = new List<(float, float)>();
+                for (int k = 0; k < 40000 && pts.Count < 2000; k++) { float x = rr.Range(-w.Half + 10, w.Half - 10), z = rr.Range(-w.Half + 10, w.Half - 10); if (w.RoadMask(x, z) > 0.3f) pts.Add((x, z)); }
+                GrassField.Density(w, 0, 0);
+                long b0 = GC.GetAllocatedBytesForCurrentThread();
+                foreach (var (x, z) in pts) GrassField.Density(w, x, z);
+                long kb = GC.GetAllocatedBytesForCurrentThread() - b0;
+                if (kb > 1024) problems.Add($"{seed}: Straßengras belegt {kb} B je {pts.Count} Proben");
+                if (seed == "LORD-16") parts.Add($"Straßengras-Belegung {kb} B/{pts.Count} Proben");
+            }
             if (roadN > 0 && roadDicht > roadN * 0.25f) problems.Add($"{seed}: Straße zu {roadDicht / (float)roadN:P0} dicht bewachsen");
             if (bld > 0) problems.Add($"{seed}: {bld} Grasstellen in Gebäuden");
             float share = open > 0 ? grassy / (float)open : 0;
