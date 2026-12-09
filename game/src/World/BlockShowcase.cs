@@ -36,7 +36,9 @@ public partial class BlockShowcase : Node3D
         var placed = new List<(int id, Vector3 origin, int rot)>();
         var matOf = new Dictionary<int, BMat>();   // Baustoff je Eintrag in placed (sonst LS_MAT)
         bool haus = System.Environment.GetEnvironmentVariable("LS_HAUS") == "1";
+        bool kamin = System.Environment.GetEnvironmentVariable("LS_KAMIN") == "1";
         if (haus) { House(placed, matOf); HouseDressing(); }
+        else if (kamin) Kamin(placed);
         else if (!string.IsNullOrEmpty(wall))
         {
             var wm = wall.Split('x'); int bw = int.Parse(wm[0]), bh = int.Parse(wm[1]);
@@ -77,7 +79,7 @@ public partial class BlockShowcase : Node3D
             {
                 var fig = new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.32f, Height = 1.8f }, Name = "Massstabsfigur_1_80m" };
                 fig.MaterialOverride = new StandardMaterial3D { AlbedoColor = new Color(0.55f, 0.55f, 0.55f), Roughness = 0.8f };
-                fig.Position = haus ? new Vector3(-3.3f, 0.9f, -2.3f) : new Vector3(minX - 0.6f + sg * 7f, 0.9f, maxZ + 0.5f);   // in der Ebene der Formen, sonst täuscht die Perspektive
+                fig.Position = haus ? new Vector3(-3.3f, 0.9f, -2.3f) : kamin ? new Vector3(-1.6f, 0.9f, 0.3f) : new Vector3(minX - 0.6f + sg * 7f, 0.9f, maxZ + 0.5f);   // in der Ebene der Formen, sonst täuscht die Perspektive
                 AddChild(fig);
                 GD.Print($"FORMENSCHAU Maßstabsfigur 1,80 m bei {fig.Position.X:0.0} {fig.Position.Z:0.0}");
             }
@@ -85,6 +87,17 @@ public partial class BlockShowcase : Node3D
         if (col) AddChild(CollisionOverlay(placed));
         // Liste für den Bericht
         foreach (var (id, o, _) in placed.Take(64)) GD.Print($"FORMENSCHAU {id} {Blocks.Keys[id]} | {Blocks.Names[id]} | {Blocks.All[id].Cat} | {Blocks.Triangles(id)} Dreiecke | Kollision {Blocks.Shapes[id].Length} Teile | bei {o.X:0.0} {o.Z:0.0}");
+    }
+
+    /// <summary>LS_KAMIN=1 (Lord 9.12. „Feuer 1x1 Block“): freie Feuerzelle bei (0,0,0) zwischen Wangen und Rückwand,
+    /// darüber „rauchfang“ und zwei „schornstein“. Öffnung nach −z (Lage 0 wie kaminoeffnung).</summary>
+    private static void Kamin(List<(int id, Vector3 origin, int rot)> placed)
+    {
+        int F(string k) { int i = Blocks.Find(k); if (i < 0) throw new Exception("Form fehlt: " + k); return i; }
+        void P(string k, int x, int y, int z) => placed.Add((F(k), new Vector3(x, y, z), 0));
+        P("block", -1, 0, 0); P("block", 1, 0, 0); P("block", 0, 0, 1);   // Wangen und Rückwand der Feuerzelle
+        P("rauchfang", 0, 1, 0);
+        P("schornstein", 0, 2, 0); P("schornstein", 0, 3, 0);
     }
 
     /// <summary>Schaubild (Ober-QS 6.12.): kleines Haus 5 × 4 Felder nur aus Katalogformen – Ziegelwände, Tür aus 2 Zellen,

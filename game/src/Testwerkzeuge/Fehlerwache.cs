@@ -334,7 +334,7 @@ public partial class Main
         if (_nachtlaufAn && _nlEreignisse.Count > 0)
         {
             int n = _nlEreignisse.Count; var ev = Enumerable.Range(Math.Max(0, n - 600), Math.Min(600, n)).Where(i => _nlEreignisse[i] != 0).Select(i => $"{NachtlaufEreignisText(i)} vor {n - 1 - i} Bildern").ToList();
-            sb.Append("Nachtlauf-Bot: offenes Fenster ").Append(_nlFensterTakte >= 0 ? (_nlFensterRucksack ? "Rucksack" : "Kiste") : "keins").Append(" · Ereignisse der letzten 600 Bilder: ").Append(ev.Count > 0 ? string.Join(", ", ev) : "keine").Append("\n\n");
+            sb.Append("Nachtlauf-Bot: offenes Fenster ").Append(_nlFensterTakte >= 0 ? (_nlFensterFormen ? "Formenmenü" : _nlFensterRucksack ? "Rucksack" : "Kiste") : "keins").Append(" · Ereignisse der letzten 600 Bilder: ").Append(ev.Count > 0 ? string.Join(", ", ev) : "keine").Append("\n\n");
         }
         if (_measuring) sb.Append("## Speicherbelegung je Bild (AllocProbe)\n\n```\n").Append(AllocProbe.Report()).Append("```\n\n");
         if (_wacheGleiche.Count > 0)

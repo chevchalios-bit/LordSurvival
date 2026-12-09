@@ -18,6 +18,8 @@ public partial class GrassField : Node3D
     public float Spacing = 0.42f;          // Rasterabstand der Büschel
     public int MaxBuildsPerFrame = 2;
     public ShaderMaterial Mat;
+    /// <summary>Zusätzlich grasfreie Stellen (z. B. Feuerzelle des Lagerfeuers, Bild-QS 9.12.). Nur beim Aufbau eines Feldes gefragt.</summary>
+    public Func<float, float, bool> Cleared;
     public int Instances { get; private set; }
     public int Cells => _cells.Count;
 
@@ -211,7 +213,7 @@ public partial class GrassField : Node3D
                 float pick = (float)rng.Next(), hue = (float)rng.Next(), dryR = (float)rng.Next();
                 // großflächige Flecken: mal dichte Wiese, mal kurz und licht
                 float patch = 0.5f + 0.5f * MathF.Sin(x * 0.045f + MathF.Sin(z * 0.031f) * 2.1f) * MathF.Cos(z * 0.052f - x * 0.017f);
-                float dens = Density(_w, x, z) * (0.55f + 0.45f * patch) * horst;
+                float dens = Cleared != null && Cleared(x, z) ? 0 : Density(_w, x, z) * (0.55f + 0.45f * patch) * horst;
                 if (pick > dens) continue;
                 float y = _w.Height(x, z) - 0.03f;
                 var basis = new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc));

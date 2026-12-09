@@ -55,6 +55,8 @@ public partial class Player : CharacterBody3D
     public float Yaw => Rotation.Y;
     public float Pitch => _pitch;
     public bool Frozen;
+    /// <summary>Sitzen (Board M2-28, World/Seating.cs): Figur steht fest am Fußpunkt, Augenhöhe = SeatEye; Umsehen bleibt frei.</summary>
+    public Vector3? SeatFoot; public float SeatEye = 1.2f;
 
     public override void _Ready()
     {
@@ -144,6 +146,7 @@ public partial class Player : CharacterBody3D
         if (_rollWindow > 0) _rollWindow -= dt;
         if (Surv.Dead) _climbing = false;
         if (Frozen || Surv.Dead) { Velocity = new Vector3(0, Velocity.Y - 20f * dt, 0); MoveAndSlide(); KeepInWorld(); return; }
+        if (SeatFoot is Vector3 seat) { GlobalPosition = seat; Velocity = Vector3.Zero; _eyeY = Mathf.Lerp(_eyeY, SeatEye, Math.Clamp(dt * 6f, 0, 1)); return; }
 
         if (_climbing) { ClimbStep(dt); return; }
 
