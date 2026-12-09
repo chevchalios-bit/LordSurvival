@@ -27,8 +27,9 @@ func _ready():
 		var cn := spec.split(":")[0]; var ts := spec.split(":")[1].split(",")
 		var anker: Node3D = arme.find_child("Waffe7R", true, false); var att := Node3D.new(); anker.add_child(att)
 		var key := cn.substr(0, cn.rfind("_"))
-		var w: Node3D = load(mods[key][0]).instantiate(); att.add_child(w)
-		w.transform = Transform3D(Basis.IDENTITY, Vector3(0, mods[key][1], 0))
+		var mp: String = OS.get_environment("P7_MODELL") if OS.get_environment("P7_MODELL") != "" else mods[key][0]
+		var w: Node3D = load(mp).instantiate(); att.add_child(w)
+		w.transform = Transform3D(Basis.IDENTITY, Vector3(0, float(OS.get_environment("P7_VERSATZ")) if OS.get_environment("P7_VERSATZ") != "" else mods[key][1], 0))
 		ap.play(cn); ap.pause()
 		for t in ts:
 			ap.seek(float(t), true)
