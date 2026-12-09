@@ -53,3 +53,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 16:14 Berlin: Lord 16:12 Vollgas bis 17 Uhr (an Fach-QS). ENDFREIGABE PR #81 LEISTUNG.md (Doku, 89e40394): PC-Messregeln, Flächen-Shader A/B ≤+0,05 ms GPU (gilt ab jetzt auch für #77), Großbau-Budget, LP-17/18.
 - 9.12. 16:14 Berlin: Lord 16:14: POI-Auswertungszahlen nur Richtwerte, Gestaltung nah am Vorbild entscheidet → Liste S-Richtwerte.
 - 9.12. 16:15 Berlin: main 43468a47 = c23f129a + #81 89e40394 geprüft.
+- 9.12. 16:16 Berlin: Lord Karte Geschosshöhe B: 4 Blöcke (3 licht + 1 Decke) → Nachtrag S13; Maßstab ändert MASSSTAB, POI-Designer baut Musterhaus um.

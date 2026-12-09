@@ -116,3 +116,7 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 
 ## S12 Räume passen zum Haus (Lord 9.12. 14:28 Berlin, über Koordinator/POI-Designer, FESTE REGEL)
 - „Die Räume sollten sich ans Haus anpassen oder anders herum, so dass es immer Sinn ergibt.“ Ausformulierung BAUANLEITUNG §8: Wohnhaus ab ~8×10 m mit OG → oben ≥2 Schlafzimmer + Bad + Flur (OG als Einraum = P1); Schlafzimmer/Bad nie Durchgangszimmer (P1); jedes Wohn-/Schlafzimmer mit Fenster (P1); Mindestgrößen Schlaf 3×3, Kind 2,5×3, Bad 2×2,5, Flur 1 m (P2). Grundrissbild je Geschoss Pflicht (sonst UNGEPRÜFT).
+
+## S13 Geschosshöhe 4 Blöcke (Lord 9.12. 16:15 Berlin, Karte Option B)
+- Wohn-/Kleingebäude: Geschoss zu Geschoss 4 Blöcke = 3 Blöcke lichte Raumhöhe + 1 Block Decke (Platz für Balkenlage, Lampen, Leitungen). Ersetzt EG+3,25 aus MASSSTAB 3.2. Treppen über 4 Blöcke Steigung; Musterhaus, Treppen, Fassaden anpassen. Gewerbe-/Großbauten nach MASSSTAB (4–6) im 1-Block-Raster.
+- Prüfung Liste M: abweichende Geschosshöhe = P1.
