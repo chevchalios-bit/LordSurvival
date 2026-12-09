@@ -74,3 +74,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:11 Berlin: Strahlung ec7e5fdb: Schub MoveAndCollide, kein Schub im Tod, Spielweg-Test + Rauchtestschritt (Wand hält 0,47 m). Warte Code-QS-Delta.
 - 9.12. 12:12 Berlin: PR #73 R3 e0e3d387 (Pfützen, Kantenbeleg, Kies/Laub, NEU Asphaltstruktur alle Straßen) → Bild-QS, Code-QS Delta.
 - 9.12. 12:12 Berlin: Code-QS Fassade 532e49ff FREI; Ober-QS P1 Außendeko Quader-Kollision (Lord-Regel Formkollision) → Zylinder/Teile.
+- 9.12. 12:12 Berlin: Code-QS #73 R3 GESPERRT bis Liste-P-Messwert (Straßenpixel +8 Rauschen, Gelände +1) → Leistungsprüfer PC vorher/nachher angefragt. P2 Vorschau-Argument strasse.
