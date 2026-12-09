@@ -1,0 +1,24 @@
+# 7DtD-Ego-Clips → LS-Mensch v2.1 (Animations-Regie 9.12.)
+
+**ROT:** Die Bewegungen stammen aus Vanilla 7 Days to Die (The Fun Pimps). Sie sind nur privat nutzbar und vor jeder Weitergabe zu ersetzen.
+Die Rohdaten (Unity-YAML) liegen nur auf Lords PC unter `I:\LordSurvival\_quellen\7dtd_ego\`, mit eigener LIESMICH, und nie im Repo.
+
+## Ablauf
+1. Die Quelle in einen Ordner holen (`Q` in `wandeln.py`): `clips/*.anim`, `rig/baseRigFP.prefab`.
+2. `FPS=60 python3 wandeln.py` liest Prefab und Clips (Hermite-Kurven) und schreibt `npz/` mit den lokalen und den Weltlagen.
+3. `kamraum.json` erzeugen (Codeblock in der Commit-Beschreibung, oder `kam.kamraum` je Knochen und Bild). Es enthält die Lagen im Godot-Kameraraum. Der Kameraraum ist der CameraNode-Raum; Unity (x,y,z) wird zu (x,y,−z), Quaternion (x,y,z,w) zu (−x,−y,z,w).
+4. `python3 faust7.py` schreibt `faust7.json` mit der Faustachse der 7DtD-Hand je Clip (Zylinderausgleich der Fingergelenke im Handrahmen).
+5. `sh paket.sh` baut mit `sieben.py` (bpy) die Clips `ego_7d_<waffe>_<ruhe|schlag|schwer|ziehen|wegstecken>` und exportiert `ego_nahkampf_7d_{einhand,beid}.glb`. Danach schreibt `python3 paket_json.py` die zugehörige JSON (bahn wie in `ego_nahkampf_schwung.json`).
+
+## sieben.py
+- Die Hand wird im Godot-Kameraraum 1:1 aus 7DtD übernommen: Handgelenk und Handrahmen (Mittelfinger-Knöchel, Zeige- und Kleinfinger-Knöchel).
+- Die Stielachse (griffe.json AX) wird um die Griffmitte MI auf die 7DtD-Faustachse gedreht.
+- Die Arme laufen über IK. Den Ellbogen setzt Pol `POL=hand` auf die Handrichtung, damit das Handgelenk gerade bleibt.
+- Die 7DtD-Kamera sitzt etwa 20 cm hinter den Schultern. Bei weiten Schlägen zieht deshalb das Schlüsselbein mit (`ZUGMAX`, Standard 45°, ab `REICH` 0,96 der Armlänge). Was dann noch fehlt, wird zur Schulter hin geklemmt (`klemm_mm`).
+- Die Finger werden nicht übertragen (`FINGER=0`). Auf v2.1 halten die 7DtD-Fingerwinkel den Stiel nur mit den Fingerspitzen, und das Spiel nimmt ohnehin die griffe.json-Faust.
+- Beidhänder (`BEID=-0.19`): Die linke Hand sitzt 0,19 m unter der rechten auf dem Stiel. Ihre Rolle um den Stiel wird so gewählt, dass der Ellbogen erreichbar ist.
+- Ausgaben: `*_mess.json` (Handgelenk, Reichweite, Schulterzug, Klemmung je Bild) und `*_bahn.json`.
+
+## Prüfen
+- `ZIEL=<clip> sh lauf7.sh <name> <waffe> <phasen> <FP_Clip>` ersetzt im Test-Worktree einen Schwungclip und rendert die Waffenvorschau mit festgehaltenen Phasen.
+- `nah.py` erzeugt Nahbilder der Hand mit Prüfstiel, `griff7.py` den Griffrahmen aus RightWeapon.
