@@ -57,3 +57,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:47 Berlin: PR #74 GESPERRT (Bild-QS P1 Landzunge Zahnmuster Steilküste). Altfehler P1 grauer Hangfleck (Welt/TA, eigener Punkt). P2 Wasserlinie, Gegenküste.
 - 9.12. 11:53 Berlin: Weltrand-Strahlung (Spiel, claude/weltrand-strahlung aff0598d, 3 Dateien +74, konfliktfrei): Nachtrag S9 eingetragen (Quelle Lord 10:15Z „Klingt gut“ auf Welt-Plan). Warte Code-QS + Leistungsprüfer. QS_CHECK ohne eigenen Abschnitt V → nachreichen.
 - 9.12. 11:53 Berlin: Weltrand-Strahlung neuer Kopf ca1448b0 (nur QS_CHECK V ergänzt), Leistungsprüfer Liste P FREI. Warte Code-QS.
+- 9.12. 11:55 Berlin: Fassaden-Helfer Musterhaus außen A1 (om6r0o 9c3f4976, auf g9tovz, 3 Dateien): Acker-Fläche R1i-P1, Torpfosten, S-Vielfalt außen; Haustechnik nur Anker. Bau/Welt + Bild-QS (vom Helfer), Code-QS von mir angefragt.
