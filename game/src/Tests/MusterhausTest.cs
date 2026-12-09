@@ -68,6 +68,18 @@ public static class MusterhausTest
         res.Add(("Musterhaus: Haustürseite zur Straße, Einfahrt (volle Breite) und Haustürweg bis auf die Straße (S-Straße, Vorschau-Bauplatz)",
             vorschau is { zuf: >= 0, weg: >= 0 },
             vorschau is { } v ? $"Vorschau-Bauplatz H8/{v.ort}: Einfahrt vor dem Zaun {v.zuf:0.0} m, Haustürweg vor dem Tor {v.weg:0.0} m. Hinweis (Auflage Welteinbau mit LotAccess, Stadtplaner ae1fe3fd): {n - noRoad} von {n} Bauplätzen mit Anschluss" : "Vorschau-Bauplatz H8 Birkenhausen nicht gefunden"));
+        // Ober-QS A1 P1: Deko-Kollision nach Form. Fass = Achteck aus zwei Kreuzquadern (Ecke des Hüllquadrats frei, Mitte und Seitenmitten belegt),
+        // Kleinkram < 30 cm ohne Kollision, sonst Modellmaß gedreht
+        {
+            var fass = DekoKollision.Boxen("Fass", new Vector3(0, 0.45f, 0), new Vector3(0.6f, 0.9f, 0.6f), 0, 1).ToList();
+            bool In(Vector2 v) => fass.Any(b => b.r.HasPoint(v));
+            bool rund = fass.Count == 2 && In(Vector2.Zero) && In(new Vector2(0.29f, 0)) && In(new Vector2(0, -0.29f)) && !In(new Vector2(0.28f, 0.28f))
+                && fass.All(b => MathF.Abs(b.y0) < 0.01f);
+            bool klein = !DekoKollision.Boxen("Dose", new Vector3(0, 0.06f, 0), new Vector3(0.07f, 0.12f, 0.07f), 0, 1).Any();
+            var brett = DekoKollision.Boxen("Bank", new Vector3(0, 0.25f, 0), new Vector3(1.6f, 0.5f, 0.45f), MathF.PI / 2, 1).ToList();
+            bool dreh = brett.Count == 1 && MathF.Abs(brett[0].r.Size.X - 0.45f) < 0.02f && MathF.Abs(brett[0].r.Size.Y - 1.6f) < 0.02f;
+            res.Add(("Deko-Kollision nach Form (Lord 6.12., Ober-QS Musterhaus außen A1)", rund && klein && dreh, $"Fass Achteck {rund}, Kleinkram ohne Kollision {klein}, gedrehtes Teil {dreh}"));
+        }
         return res;
     }
 }

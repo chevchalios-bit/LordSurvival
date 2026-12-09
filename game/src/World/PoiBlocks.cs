@@ -1239,9 +1239,10 @@ public static partial class PoiBlocks
         ulong SeedOf(Vector3 c) => Rng.Mix((ulong)(long)(c.X * 97) * 131 + (ulong)(long)(c.Z * 89), (ulong)b.HouseId + 0x5EED);
         foreach (var (c, sz, name, mat) in p.Props)
         {
-            if (DekoModelle.Place(st.Root, name, c - new Vector3(0, sz.Y / 2, 0), YawOf(c, sz, name), SeedOf(c)) != null)
+            float yaw = YawOf(c, sz, name);
+            if (DekoModelle.Place(st.Root, name, c - new Vector3(0, sz.Y / 2, 0), yaw, SeedOf(c)) != null)
             {
-                w.Obstacles.Add(new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)), c.Y - sz.Y / 2, c.Y + sz.Y / 2);
+                foreach (var (kr, ky0, ky1) in DekoKollision.Boxen(name, c, sz, yaw, SeedOf(c))) w.Obstacles.Add(kr, ky0, ky1);   // Kollision nach Form (Ober-QS A1)
                 continue;
             }
             int id = st.Box(mat, c, sz, floor, true);
