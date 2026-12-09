@@ -15,16 +15,16 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 
 - Lord 8.12.: Grundgerüst zuerst, QS nicht vernachlässigen; Master strenger einhalten (Liste 0a Master-Abgleich, Abweichung nur auf Lords Wunsch, Nachtrag am selben Tag: docs/nachtraege/MASTER_v18_NACHTRAG_8-12.md A–M). Rangfolge Mechanik: Lord > Undead Legacy > 7 Days > übriges Master. Kein roter Test auf main (Sperrklinke statt Abschalten). AliveMax 150 bis LP-9. Hordennacht: übrige Zombies vollständig abgeschaltet.
 
-## Offen (Stand 8.12. 21:20 Berlin, sparsam seit 19:27)
-**main 7b222aad** geprüft (zuletzt #18, #54, #52, #58, #62/#61, #64 MASSSTAB 3.3, Rauch-Fix f364b399, Blutmond-Testpatch; ältere Merges siehe Archive).
-- ENDFREI, Merge ausstehend: #65 42008876 (vor 3 Uhr), #56 c24d9e23 (nach #57).
-- Fachlich frei, fehlt nur Rauchtest: #60 f3173d59.
-- GESPERRT: Kisten-/Rucksackfenster (PC-Release 9–14 ms CPU, P1 R); R4d Treppen nach Nachtrag R (POI-Designer, 5ba44a47 in Arbeit, 4 Steilkanten-Häuser); POI-Bauer 2 R1/R2 (S12 steril, Parkplatz); TA-innen-musterhaus (Tapete/Efeu/Flecken); Möbel bett_einzel/nachttisch (Maßstab).
-- Wartet: POI-Bauer 3 R2/#57, #59 Wanduhr, Deko Probe 2 (Fab-Lizenz, Bild-QS), Möbel 3c (Bau/Welt R58 Nachweise), Walddach 2b00231f (Bilder), Stadtbild R3, Ruckler tag1 (Bisect), PC-Messläufe ohne Fremdlast.
-- Neue Regeln heute abend: Nachtrag P + Liste S1–S18 (nicht steril, Innenräume, keine Kopie), Q (Griffe nur vorläufig), R (Treppen bis Boden, nicht abstehend; Schrittmaß nur P2). Rauchtest Pflicht bei Welt/POI.
+## Offen (Stand 9.12. 01:20 Berlin, sparsam)
+**main 7b222aad** geprüft.
+- ENDFREI, Merge ausstehend: #65 42008876 (Nachtlauf 3 Uhr bricht ohne ab; Push-Karte bei Lord), #56 c24d9e23 (nach #57).
+- Fachlich frei, fehlt Rauchtest: #60 f3173d59.
+- GESPERRT: Kisten-/Rucksackfenster 8b84973c (PC-Release offen); Musterhaus R1b (S12 außen, Innentreppe P1, Bodenstufe OG); POI-Bauer 2 R2; #11 TA-Optik (Hash 2.5, Plattenkanten, Nahkampf 0 Schaden nur mit #11); TA-Materialien grj5i0 (Basis, Vorbild-Hp); kamin_1 Kollision (Neubau 989, Bilder offen).
+- Möbel endfrei: 3c alle 6 (inkl. tischlampe_buero), 3d tisch_2 (Konsole), tisch_3 (Arbeitstisch), regal_1/2/3, tellerregal, waschtisch (nur Kommode), hocker, beistelltisch, schreibtisch_1. Offen schreibtisch_2.
+- Regeln 8.12. abends: Nachtrag P (S1–S18, keine Kopie), Q (Griffe vorläufig), R (Treppen; Schrittmaß nur P2). Rauchtest Pflicht Welt/POI. Vor Endfreigabe immer --stat gegen merge-tree.
 - Discord: zuletzt Nr. 377, nächste 378.
 
-## Verlauf ab 8.12. 22:00 Berlin (davor: docs/archiv/QS_PRUEFBERICHT_8-12-2100_bis_2200.md, docs/archiv/QS_PRUEFBERICHT_8-12-2000_bis_2100.md, docs/archiv/QS_PRUEFBERICHT_8-12-1900_bis_2000.md, docs/archiv/QS_PRUEFBERICHT_8-12-1740_bis_1900.md, docs/archiv/QS_PRUEFBERICHT_8-12-1500_bis_1740.md, docs/archiv/QS_PRUEFBERICHT_8-12-1000_bis_1500.md)
+## Verlauf ab 9.12. 01:00 Berlin (davor: docs/archiv/QS_PRUEFBERICHT_8-12-2200_bis_9-12-0100.md, docs/archiv/QS_PRUEFBERICHT_8-12-2100_bis_2200.md, docs/archiv/QS_PRUEFBERICHT_8-12-2000_bis_2100.md, docs/archiv/QS_PRUEFBERICHT_8-12-1900_bis_2000.md, docs/archiv/QS_PRUEFBERICHT_8-12-1740_bis_1900.md, docs/archiv/QS_PRUEFBERICHT_8-12-1500_bis_1740.md, docs/archiv/QS_PRUEFBERICHT_8-12-1000_bis_1500.md)
 
 - 8.12. 19:21 Berlin: **ENDFREIGABE Ober-QS #18 POI v1 R4d (43e567bc)** – alle Fach-QS frei (Code-QS 210/210 auf 036391d, Delta bis 43e567bc nur PoiVorschau.cs +8, selbst geprüft; Bild-QS, Bau/Welt, Maßstab frei). Kette main f6526819 → #18 konfliktfrei. Merge nur nach Lords Push-Ja, Ober-QS prüft danach per merge-tree. #54 be44fe88: Rückfrage an POI-Bauer 1 – 6c75ba30 überschreibt tests/results/testbericht_M1.md (85 Z.) + karte_LORD-16.png, nicht Teil der Lieferung → rausnehmen oder begründen, sonst P2-Auflage.
 - 8.12. 19:22 Berlin: **ENDFREIGABE Ober-QS #54 Bauernhof R1 (39084e1e)** – Beifang tests/results zurückgesetzt (39084e1e = main-Stand, selbst geprüft). Kette main f6526819 → #18 43e567bc → #54 39084e1e konfliktfrei, Delta 14 Dateien nur POI ländlich + Arten/PoiBlocks/WorldGen/TestRunner. Merge nach #18 und Lords Push-Ja. Maßstab 18:21Z: M-41 erledigt (Rampen ≤0,20 m), Stadtbild 3.1 Strommasten frei mit P2 M-44 (Hausanschluss ≥5,0 m über Fahrbahn). Discord: #18 R4d Bilder 321–330, Bauernhof R1 331–358.
@@ -47,30 +47,6 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 8.12. 19:52 Berlin: Bild-QS: POI-Bauer 2 R1 GESPERRT (P1 S12 steril: Kästen auf Rasen, weiße Fassaden; R2 arbeitet Liste S ab). Ober-QS schließt sich an.
 - 8.12. 19:57 Berlin: Deko Probe 2 (102 Teile, bilder/deko/probe2) eingegangen, nur Optik, Einbau nach Grundgerüst. Fachprüfung Bau/Welt + Bild-QS. Ober-QS Lizenz: Poly Haven CC0 ok; Fab/Megascans-Teile je Teil Lizenzart (Fab Standard/UE-only) in json + docs/LIZENZEN.md nachweisen, UE-only = rot markieren (Privatprojekt zulässig). Niedrige Priorität (sparsam).
 - 8.12. 19:57 Berlin: Bau/Welt R57 Deko Probe 2 FREI (C-Deko 72 ok/13 raycast/17 ohne <30 cm, 0 Fehler). Offen vor Einbau-Endfreigabe: ms je 200 Teile (Liste P), Lizenzauflage Fab, Bild-QS.
-- 8.12. 22:00 Berlin: **ENDFREIGABE Ober-QS schrank_gross** (Bau/Welt R58e Deckel 0,00 cm, Bild/Maßstab frei, Fab-Standard). Musterhaus 3c: 5 von 6 endfrei (tischlampe gesperrt). Discord 365–366.
-- 8.12. 22:00 Berlin: Discord Schrank/Hängeleuchte 365–366 gesendet. Nächste Nr. 367.
-- 8.12. 22:10 Berlin: tischlampe_buero (Ersatz) Maßstab FREI (0,49×0,57×0,18). Stil Ober-QS: als Schreibtisch-/Wohnzimmerlampe ok, im Schlafzimmer auf Nachttisch P2 (Nachtrag P authentisch). Wartet Bild-QS + Bau/Welt.
-- 8.12. 22:10 Berlin: **ENDFREIGABE Ober-QS tischlampe_buero** (Maßstab/Bild/Bau-Welt R58f frei, Fab-Standard). Stil: Schreibtisch/Wohn-/Arbeitszimmer, Nachttisch Schlafzimmer = P2. Musterhaus 3c komplett (6/6). Discord 367.
-- 8.12. 22:10 Berlin: Discord Bürolampe 367 gesendet. Nächste Nr. 368.
-- 8.12. 22:51 Berlin: TA-innen-musterhaus R3 Bild-QS frei (Efeu 2b0d7656). Ober-QS hebt P2 'Triebspitzen stehen gerade wie Pflanzstäbe' auf P1 (Nachtrag P: authentisch/stimmig, sichtbar unnatürlich). Für Endfreigabe zusätzlich: Liste P (Material-/Shaderkosten), Code-QS, Einbau-Branch nennen.
-- 8.12. 23:01 Berlin: TA innen Efeu-Fix 093cd082 (grj5i0 be0e8779..093cd082), Neurender r3c. Liste P nur geschätzt → Auflage: Messung in der Cloud (Forward+) im Musterhaus-Einbau vor dessen Endfreigabe, kein PC-Lauf nötig. Wartet Bild-QS r3c + Code-QS.
-- 8.12. 23:01 Berlin: Code-QS: TA-Musterhaus-Materialien (grj5i0 093cd082) GESPERRT – P1 Konflikte mit main 7b222aad (alte Basis, eigener PR neu auf main); P1 4 neue BMat ohne Vorbild-Haltbarkeit (#37) + VorbildHpTest.
-- 8.12. 23:18 Berlin: Musterhaus R1 (g9tovz f4d3673f, bilder/musterhaus-r1) eingegangen. Vorab Ober-QS: selbst gemeldete Lücken sind P1 nach Nachtrag P/R – letzte Steigung 0,40 m > Stufenhöhe (MASSSTAB 3.3 Treppenfuß), S8 kein Sockelbewuchs, S13/S14 Innenräume leer/Platzhalter. Fach-QS laufen; Endfreigabe/Vorlage an Lord erst ohne P1.
-- 8.12. 23:19 Berlin: Musterhaus R1 GESPERRT – Maßstab P1 letzte Steigung 0,40; Bild-QS 4×P1 (S12 außen steril, S12 innen leer, Innentreppe 0,5-m-Blockstufen unnatürlich, Stufenfuß-Beleg verdeckt). P2 Geländer Bodenkante Bild 14. Nicht an Lord.
-- 8.12. 23:19 Berlin: Bau/Welt R59 Musterhaus R1 GESPERRT (3 P1 innen: Sockelkante Schlafzimmer, Hängeschränke vor Fenster Küche, Blocktreppe vor Fenster Flur; Treppen-Nachweis fehlt; S-Bewuchs Sockel vor Lord nötig). Außen/Grundstück nah am Vorbild.
-- 8.12. 23:24 Berlin: Code-QS PR #11 TA-Optik+Musterhaus (f9064e3f) auf main GESPERRT 216/220: P1 ls-gen-2.5-Hash geändert, P1 freie Plattenkanten 0,66 m Tankstelle, P1 Nahkampf ohne Schaden (Rohr 100→100, G-Wirkung). Rückfrage: tritt Nahkampf-Fehler auch auf main allein auf?
-- 8.12. 23:25 Berlin: Code-QS: main 7b222aad allein Waffentests 16/16, Rohr 100→66, tot nach 3 Schlägen → main nicht betroffen; Nahkampf-Ausfall nur mit #11 (TA muss Ursache finden).
-- 8.12. 23:58 Berlin: **ENDFREIGABE Ober-QS Möbel 3d tisch_2 (nur Konsole) + tisch_3 (nur Arbeitstisch)** – Maßstab/Bild/Bau-Welt frei, Fab-Standard. Dunkles Holz 20–34 % Schattenflanke nach Kunststoff-Regel (Kanten lesbar) angenommen. regal_1 wartet Bau/Welt (Fachböden). Discord 368–369 (Versand mit regal_1 gebündelt, falls binnen 1 h).
-- 9.12. 00:18 Berlin: **ENDFREIGABE Ober-QS regal_1** (Bau/Welt R60b, Bild, Maßstab frei; P2 untere Ablage 1,1° echt). regal_3 + schreibtisch_1 GESPERRT (Abstellflächen >1 cm). Entscheidung Ober-QS: Kollisionsbudget bleibt 1.000 Dreiecke, Lösung = flache Deckelebenen. regal_2/tellerregal: Maßstab + Bau/Welt frei, Bild-QS offen. Discord 368–370.
-- 9.12. 00:19 Berlin: **ENDFREIGABE Ober-QS regal_2 + tellerregal** (Bild/Maßstab/Bau-Welt frei; P2 Wandmontage im Musterhausbild nachweisen). regal_3 bleibt gesperrt (Bau/Welt Deckel). Discord 368–372.
-- 9.12. 00:19 Berlin: Discord Möbel 3d 368–372 gesendet. Nächste Nr. 373.
-- 9.12. 00:29 Berlin: Musterhaus R1b (g9tovz 5e5513a8, bilder/musterhaus-r1b) eingegangen; Hash ls-gen-3.0 = AE74FAC60E792FA9 erneut bestätigt (Nachtrag R). Platzhalter Sofa/Sessel/Bett/Nachttisch/Kühlschrank/Bad/Esstisch mit Begründung (Modelle erst mit Lord am PC) – Ober-QS: als begründete Lücke zulässig, im Bild deutlich als Platzhalter kennzeichnen; Bild-QS S12 entscheidet über Gesamteindruck. Fach-QS laufen.
-- 9.12. 00:30 Berlin: Musterhaus R1b: Maßstab FREI (Steigung 0,15, Spalt 0, alle Seeds); Bau/Welt R59b GESPERRT 1 P1 (Bodenstufe Fensterwand OG-Schlafzimmer), Treppen-Querbild laut Bau/Welt vorhanden → mein Bild-Nachtrag erledigt, falls Bild-QS zustimmt. Hash bestätigt. Wartet Bild-QS.
-- 9.12. 00:30 Berlin: Musterhaus R1b GESPERRT: Bild-QS S12 außen (Baum/hohe Sträucher, Wildwuchs, Schmutz, Laub fehlen); Ober-QS hebt Innentreppe (ohne Wange/Geländer, Zickzack-Kistenunterseite) auf P1 nach Nachtrag R/Lord 20:27; Bau/Welt P1 Bodenstufe OG. Nicht an Lord.
-- 9.12. 00:36 Berlin: **ENDFREIGABE Ober-QS waschtisch nur als Kommode/Flurmöbel** (Bild/Maßstab/Bau-Welt R60c frei). Als Bad-Waschtisch ohne Becken P1. Waschkommode mit Schüssel+Krug (Deko) zulässig für Schlafzimmer/alte Häuser; ein Bad braucht weiterhin Waschbecken/WC. Discord 373.
-- 9.12. 00:37 Berlin: Discord Waschtisch/Kommode 373 gesendet. Nächste Nr. 374.
-- 9.12. 00:59 Berlin: **ENDFREIGABE Ober-QS hocker** (nur am Arbeitstisch; Bild/Maßstab/Bau-Welt frei). beistelltisch: Maßstab+Bau/Welt frei, Bild-QS offen. kamin_1 (Bestand im Musterhaus) GESPERRT P1 Kollision 1.727 > 1.000 Dreiecke (Bau/Welt), AS baut neu. Discord 374 vorbereitet (Versand gebündelt).
-- 9.12. 00:59 Berlin: **ENDFREIGABE Ober-QS beistelltisch** (nur Flurtisch; alle Fach-QS frei). Discord 375 vorbereitet.
 - 9.12. 01:12 Berlin: **ENDFREIGABE Ober-QS regal_3** (Bau/Welt R60e Deckel, Bild/Maßstab frei). schreibtisch_1: Bau/Welt frei, Bild-QS offen. kamin_1 neu 989 Dreiecke, Bilder offen. Discord 376 vorbereitet.
 - 9.12. 01:13 Berlin: **ENDFREIGABE Ober-QS schreibtisch_1** (Bild/Maßstab/Bau-Welt frei; P2 poliert). Discord 374–377 gebündelt.
 - 9.12. 01:13 Berlin: Discord Möbel 374–377 gesendet. Nächste Nr. 378.
