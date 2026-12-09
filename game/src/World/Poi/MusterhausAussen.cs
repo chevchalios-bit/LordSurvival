@@ -38,8 +38,14 @@ internal static class MusterhausAussen
         Vector2 V(float x, float z) => new(X0 + x, Z0 + z);
         void Prop(float x, float z, Vector3 sz, string name, Mat m, float lift = 0) => u.Prop(V(x, z), sz, name, m, false, lift);
         void Lit(float x, float z, Vector3 sz, string name, Mat m, float lift = 0) => u.Prop(V(x, z), sz, name, m, true, lift);
+        bool ohneErde = System.Environment.GetEnvironmentVariable("LS_AUSSEN_OHNE_ERDE") == "1";   // nur Fehlersuche Vorschau
         void Bew(string art, float x, float z, float a, float h, float nx = 0f, float nz = 1f)
-            => p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), FormattableString.Invariant($"{art}:{a:0.00}:{h:0.00}")));
+        {
+            if (ohneErde && art == "erde") return;
+            // Bild-QS A2 P1: wo das Gelände schon Erde/Weg ist (DirtMask/RoadMask der Welt), kein zusätzliches Erd-Decal (dessen Textur zeigte weiße Pixel)
+            if (art == "erde" && (w.DirtMask(X0 + x, Z0 + z) > 0.35f || w.RoadMask(X0 + x, Z0 + z) > 0.1f)) return;
+            p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), FormattableString.Invariant($"{art}:{a:0.00}:{h:0.00}")));
+        }
 
         // Spur aus kurzen, leicht verdrehten Erdstücken (≤ 1,3 m, Breite 0,45–0,65 m): Decal-Textur wird nicht gestreckt
         var rsp = new Rng(Rng.Mix(0x5B0E, (ulong)(X0 * 31 ^ Z0 * 17)));
@@ -117,13 +123,11 @@ internal static class MusterhausAussen
                 float lo = u.Low(strip);
                 if (y - lo > 0.02f)
                 {
-                    // Bild-QS A1 P1: schmal (8 cm, endet innerhalb der 12–16-cm-Pfosten), verwittert/erdverschmutzt getönt statt weiß
+                    // Bild-QS A1/A2 P1: schmales Sockelbrett aus verwittertem Holz unter der Lattenlinie (Struktur wie die Latten, kein glatter Kasten),
+                    // 8 cm, endet in den 12–16-cm-Pfosten; Unterkante 5 cm im Gelände
                     var sc = strip.GetCenter(); bool alongX = o.x == 0; float hgt = y - lo + 0.05f;
                     var sz = alongX ? new Vector3(1.0f, hgt, 0.08f) : new Vector3(0.08f, hgt, 1.0f);
-                    var cc = new Vector3(sc.X, lo - 0.05f + hgt / 2, sc.Y);
-                    p.Props.Add((cc, sz, "Zaunsockel", Mat.Concrete));
-                    var tz = sz + new Vector3(alongX ? -0.004f : 0.006f, 0.004f, alongX ? 0.006f : -0.004f);
-                    p.Deko.Add((cc, new Vector2(0, 1), FormattableString.Invariant($"farbe:0.44:0.41:0.36:0.95:{tz.X:0.000}:{tz.Y:0.000}:{tz.Z:0.000}:beton")));
+                    p.Props.Add((new Vector3(sc.X, lo - 0.05f + hgt / 2, sc.Y), sz, "Zaunsockel", Mat.Wood));
                     // angeschüttete Erde und Unkraut am Fuß beidseits (wirkt eingewachsen)
                     if (rv.Chance(0.55)) Bew("unkraut", sc.X - X0 + (alongX ? rv.Range(-0.3f, 0.3f) : o.x * 0.25f), sc.Y - Z0 + (alongX ? o.z * 0.25f : rv.Range(-0.3f, 0.3f)), rv.Range(0.4f, 0.7f), rv.Range(0.35f, 0.6f));
                 }
