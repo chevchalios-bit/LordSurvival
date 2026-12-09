@@ -54,6 +54,26 @@ public partial class PoiVorschau : Node3D
         return new MeshInstance3D { Mesh = stt.Commit(), MaterialOverride = (Material)Art.Terrain ?? mat, Name = "Gelaende" };
     }
 
+    /// <summary>Nächste Straße zum Musterhaus-Grundriss (8 × 10 ab Footprint-Ecke): Seite 0 −z, 1 +x, 2 +z, 3 −x und Abstand Straßenrand bis
+    /// Außenkante des Vorgartenzauns (Musterhaus.Grundstueck: Zaun 9 m vor der Grundrissecke + D).</summary>
+    public static (int side, float gap) RoadSide(WorldGen w, Building b)
+    {
+        var fp = new Rect2(b.Footprint.Position, new Vector2(Musterhaus.W, Musterhaus.D)); var cc = fp.GetCenter();
+        float best = 1e9f; int side = -1; float gap = 1e9f;
+        foreach (var rd in w.Roads)
+            for (int i = 1; i < rd.Points.Count; i++)
+            {
+                var a0 = rd.Points[i - 1]; var dd = rd.Points[i] - a0;
+                float t = dd.LengthSquared() < 1e-4f ? 0 : Math.Clamp((cc - a0).Dot(dd) / dd.LengthSquared(), 0, 1);
+                var hit = a0 + dd * t; float dist = hit.DistanceTo(cc);
+                if (dist >= best) continue;
+                best = dist; var o = hit - cc;
+                side = MathF.Abs(o.X) * fp.Size.Y > MathF.Abs(o.Y) * fp.Size.X ? (o.X > 0 ? 1 : 3) : (o.Y > 0 ? 2 : 0);
+                gap = side == 2 ? hit.Y - rd.Width / 2 - (MathF.Round(fp.Position.Y - 0.5f) + Musterhaus.D + 9) : -1;
+            }
+        return (side, gap);
+    }
+
     private static MeshInstance3D Figur(Vector2 at, float y)
     {
         var mat = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.45f, 0.15f), Roughness = 0.8f };
@@ -76,21 +96,22 @@ public partial class PoiVorschau : Node3D
         // angemeldete Arten der Bau-Threads gibt es erst ab ls-gen-3.1; LS_POI_VAR wählt eine Variante (PoiBlocks.VariantOf, z. B. „Baeckerei“)
         string gen = System.Environment.GetEnvironmentVariable("LS_POI_GEN") ?? (PoiBlocks.Kinds.ContainsKey(kind) ? "ls-gen-3.1" : WorldConfig.GeneratorVersion);   // LS_POI_GEN=ls-gen-3.1: Umfeld (Liste S) an Grundarten zeigen
         string want = System.Environment.GetEnvironmentVariable("LS_POI_VAR") ?? "";
-        bool Want(Building b) => want.Length == 0 || PoiBlocks.VariantOf(b).Contains(want);
+        bool Want0(Building b) => want.Length == 0 || PoiBlocks.VariantOf(b).Contains(want);
+        // S-Straße (Lord 9.12.): Musterhaus hat Haustür und Einfahrt an +z, also nur Bauplätze mit der nächsten Straße an +z und ≥ 1 m vor dem Zaun
+        bool WantW(WorldGen wg, Building b) => Want0(b) && (!muster || RoadSide(wg, b) is (2, >= 1f and < 12f));
         foreach (var sd in new[] { seed, "LORD-16", "E5", "F6", "G7", "H8", "K9" }.Distinct())
         {
             w = new WorldGen(new WorldConfig { Seed = sd, Generator = gen });
             var ww = w;
             pick = w.Settlements.OrderBy(s => s.Type == SettlementType.City ? 1 : 0).ThenBy(s => s.Id)
                 .SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
-                .Where(x => x.b.Kind == kind && x.b.State == state && Want(x.b) && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
-                .Where(x => !muster || x.b.DoorSide == 2)   // S-Straße (Lord 9.12.): Musterhaus hat die Haustür an +z, also nur Bauplätze mit Straße an +z
+                .Where(x => x.b.Kind == kind && x.b.State == state && WantW(ww, x.b) && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
                 .OrderByDescending(x => hang ? (x.b.Kind == BuildingKind.House && Style(ww, x.s, x.b, x.i).Contains("|flach") ? -1f : Slope(ww, x.b)) : (x.b.Porch > 0 ? 1 : 0) + (x.b.AnnexSide >= 0 ? (anbau ? 8 : 2) : 0) + (x.b.GarageSide >= 0 ? 4 : 0) - (x.b.Size.X * x.b.Size.Y > 90 ? 16 : 0)).FirstOrDefault();   // gegliederte Häuser zuerst zeigen (Hang: steilste Lage)
             if (nr >= 0)
             {
                 // Varianten (Bild-QS R4 P1-2): je Nummer eine andere Bauform (Veranda, Anbau, Garage, Grundfläche)
                 var groups = w.Settlements.SelectMany(s => s.Buildings.Select((b, i) => (s, b, i)))
-                    .Where(x => x.b.Kind == kind && x.b.State == state && Want(x.b) && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
+                    .Where(x => x.b.Kind == kind && x.b.State == state && WantW(ww, x.b) && !ww.Bunkers.Any(bk => bk.Settlement == ww.Settlements.IndexOf(x.s) && bk.Building == x.i))
                     .GroupBy(x => (x.b.Porch > 0, x.b.AnnexSide >= 0, x.b.GarageSide >= 0, (int)MathF.Round(x.b.Size.X * x.b.Size.Y), PoiBlocks.VariantOf(x.b) + Style(ww, x.s, x.b, x.i)))
                     .OrderByDescending(g => (g.Key.Item1 ? 1 : 0) + (g.Key.Item2 ? 1 : 0) + (g.Key.Item3 ? 1 : 0)).ThenByDescending(g => g.Key.Item1).ThenByDescending(g => g.Key.Item3).ThenByDescending(g => g.Key.Item4).ToList();
                 // je Nummer eine andere Gliederung (Veranda/Anbau/Garage, Dachform, Verandalänge), gegliederte zuerst; erst wenn keine neue Gliederung übrig ist, andere Grundfläche
@@ -136,14 +157,14 @@ public partial class PoiVorschau : Node3D
                 for (int i = 0; i < rd.Points.Count; i++)
                 {
                     var q = rd.Points[i];
-                    if (fpc.Grow(30f).HasPoint(q)) near.Add(FormattableString.Invariant($"{q.X - fpc.Position.X:0.0},{q.Y - fpc.Position.Y:0.0},{rd.Width:0.0}{(i == rd.Points.Count - 1 ? ";" : "")}"));
+                    if (fpc.Grow(80f).HasPoint(q)) near.Add(FormattableString.Invariant($"{q.X - fpc.Position.X:0.0},{q.Y - fpc.Position.Y:0.0},{rd.Width:0.0}{(i == rd.Points.Count - 1 ? ";" : "")}"));
                     if (i == 0) continue;
                     var a0 = rd.Points[i - 1]; var dd = q - a0; var cc = fpc.GetCenter();
                     float t = dd.LengthSquared() < 1e-4f ? 0 : Math.Clamp((cc - a0).Dot(dd) / dd.LengthSquared(), 0, 1);
                     var hit = a0 + dd * t; float dist = hit.DistanceTo(cc);
                     if (dist < rbest) { rbest = dist; var o = hit - cc; side = MathF.Abs(o.X) * fpc.Size.Y > MathF.Abs(o.Y) * fpc.Size.X ? (o.X > 0 ? 1 : 3) : (o.Y > 0 ? 2 : 0); }
                 }
-            GD.Print($"PoiVorschau Lageplan: nächste Straße Seite {side} in {rbest:0.0} m von der Grundrissmitte; Punkte {string.Join(" ", near)}");
+            GD.Print($"PoiVorschau Lageplan: nächste Straße Seite {side} in {rbest:0.0} m von der Grundrissmitte, Straßenrand {RoadSide(w, pick.b).gap:0.0} m vor dem Zaun; Punkte {string.Join(" ", near)}");
         }
         if (muster) { Musterhaus.Prepare(pick.b); GD.Print($"PoiVorschau Musterhaus: Straßenseite laut Generator {Musterhaus.OrigDoorSide}, Haustür Seite {pick.b.DoorSide}"); }
         var st = new Structure(77, "POI", 5);
