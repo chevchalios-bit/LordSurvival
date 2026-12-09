@@ -105,6 +105,7 @@ public sealed class Landscape
         FindLakes();
         TraceRivers();
         CutGorges();
+        if (SoftRim) FlattenRim();
     }
 
     // ───────── Großform ─────────
@@ -218,15 +219,6 @@ public sealed class Landscape
         // Randwall als Weltgrenze, offen an den Talausgängen
         float e = MathF.Max(MathF.Abs(x), MathF.Abs(z)) / Half;
         float gate = GateFactor(x, z);
-        if (SoftRim)
-        {
-            // 3.2: flach auslaufen statt Wall. Ziel = Grundebene ohne Hügel/Gebirge, mit dem großräumigen Gefälle.
-            h -= gate * 18f * Smooth(0.55f, 1f, e);
-            float flat = 70f + 40f * _base.Fbm(wx * 0.00055f, wz * 0.00055f, 4) + _tilt * ((x - _tiltX) * _tiltDx + (z - _tiltZ) * _tiltDz)
-                       + 2.5f * _detail.Fbm(x * 0.012f, z * 0.012f, 3) - gate * 18f;
-            float t = Smooth(1f - SoftRimWidth / Half, 1f, e);
-            return (h + (flat - h) * t, mtn * (1f - t), 0f);
-        }
         float rim = e > 0.86f ? (e - 0.86f) * (e - 0.86f) * 6500f * (1f - 0.6f * gate) : 0f;
         h -= gate * 18f * Smooth(0.55f, 1f, e);
         return (h + rim, mtn, rim);
@@ -545,6 +537,52 @@ public sealed class Landscape
         }
     }
 
+    /// <summary>
+    /// ab 3.2, ganz am Schluss: Randzone (letzte SoftRimWidth m) weich in die Grundebene überführen. Alles davor (Erosion, Abfluss, Seen, Flüsse)
+    /// läuft genau wie bis 3.1, das Innere der Welt bleibt dadurch gleich. Wasser in der Zone behält seine Tiefe anteilig und fällt nie.
+    /// </summary>
+    void FlattenRim()
+    {
+        float a = 1f - SoftRimWidth / Half;
+        float T(float x, float z) => Smooth(a, 1f, MathF.Max(MathF.Abs(x), MathF.Abs(z)) / Half);
+        float Flat(float x, float z)
+        {
+            float wx = x + 220f * _warpA.Fbm(x * 0.0009f, z * 0.0009f, 3);
+            float wz = z + 220f * _warpB.Fbm(x * 0.0009f + 31.7f, z * 0.0009f - 12.3f, 3);
+            return 70f + 40f * _base.Fbm(wx * 0.00055f, wz * 0.00055f, 4) + _tilt * ((x - _tiltX) * _tiltDx + (z - _tiltZ) * _tiltDz)
+                   + 2.5f * _detail.Fbm(x * 0.012f, z * 0.012f, 3) - GateFactor(x, z) * 18f;
+        }
+        // Flüsse zuerst (brauchen das alte Gelände): Spiegel behält den Abstand zum Gelände anteilig, fällt nie
+        foreach (var rp in Rivers)
+        {
+            float prev = float.MaxValue;
+            for (int k = 0; k < rp.X.Count; k++)
+            {
+                float t = T(rp.X[k], rp.Z[k]);
+                if (t > 0)
+                {
+                    float g = Sample(H, rp.X[k], rp.Z[k]), f = Flat(rp.X[k], rp.Z[k]);
+                    float g2 = g + (f - g) * t;
+                    rp.Level[k] = MathF.Min(g2 + (rp.Level[k] - g) * (1f - t), g2 + 0.2f);
+                }
+                rp.Level[k] = MathF.Min(rp.Level[k], prev); prev = rp.Level[k];
+            }
+        }
+        Parallel.For(0, M, j =>
+        {
+            float z = -Half + j * C;
+            for (int i = 0; i < M; i++)
+            {
+                float x = -Half + i * C, t = T(x, z);
+                if (t <= 0) continue;
+                int c = j * M + i;
+                float h2 = H[c] + (Flat(x, z) - H[c]) * t;
+                Fill[c] = h2 + MathF.Max(0f, Fill[c] - H[c]) * (1f - t);
+                H[c] = h2; Mountain[c] *= 1f - t;
+            }
+        });
+    }
+
     /// <summary>Flüsse, die den Randwall erreichen, schneiden eine Schlucht bis zum Kartenrand (Wasser fällt weiter).</summary>
     void CutGorges()
     {
@@ -559,12 +597,6 @@ public sealed class Landscape
             while (MathF.Abs(x) < Half && MathF.Abs(z) < Half)
             {
                 x += dx * C; z += dz * C; lvl -= 0.05f * C;
-                if (SoftRim)
-                {
-                    // 3.2: der Rand ist flach, kein Wall → Spiegel folgt dem Gelände (nie über dem Ufer stehen bleiben)
-                    int ic = (int)MathF.Round((x + Half) / C), jc = (int)MathF.Round((z + Half) / C);
-                    if (ic >= 0 && jc >= 0 && ic < M && jc < M) lvl = MathF.Min(lvl, H[jc * M + ic] - 0.3f);
-                }
                 rp.X.Add(x); rp.Z.Add(z); rp.Level.Add(lvl); rp.Width.Add(w);
                 int i0 = (int)MathF.Round((x + Half) / C), j0 = (int)MathF.Round((z + Half) / C);
                 int reach = SoftRim ? 24 : 6;
