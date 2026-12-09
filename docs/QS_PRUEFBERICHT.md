@@ -55,3 +55,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 16:15 Berlin: main 43468a47 = c23f129a + #81 89e40394 geprüft.
 - 9.12. 16:16 Berlin: Lord Karte Geschosshöhe B: 4 Blöcke (3 licht + 1 Decke) → Nachtrag S13; Maßstab ändert MASSSTAB, POI-Designer baut Musterhaus um.
 - 9.12. 16:16 Berlin: Lord 16:16: Geschosshöhe darf je Haus variieren, 4 Blöcke Regelfall → S13 angepasst.
+- 9.12. 16:17 Berlin: Lord 16:16/16:17: Geschosshöhe variabel nach Stil, für alle Gebäudearten → S13 ergänzt. ENDFREIGABE PR #82 MASSSTAB 3.6 (a8a80919, Doku). M-48 Umbau Musterhaus/POIs offen.
