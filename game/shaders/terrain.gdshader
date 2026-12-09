@@ -59,32 +59,20 @@ float wr(vec2 p) {
 }
 // Asphalt: Zellen (Voronoi) für gerade Riss-/Flickkanten. x = Abstand zur nächsten Zellkante, y = Zufallswert der Zelle (Zelleinheiten)
 vec2 asph_h2(vec2 i) { return vec2(wr_hash(i), wr_hash(i + vec2(57.0, 113.0))); }
-vec3 asph_zelle(vec2 x) {
-	vec2 n = floor(x), f = fract(x), mr = vec2(0.0), mg = vec2(0.0);
-	float md = 8.0;
+// Einpassig (Leistungsprüfer #77: +0,22 ms): nächster und zweitnächster Zellpunkt, Kantenabstand exakt zur Mittelsenkrechten
+// der beiden. Ausgabe: kante = Abstand zur Zellkante, h = Zufallswert der Zelle, d1 = Abstand zum Zellpunkt, rich = Richtung Punkt→Pixel.
+void asph_zellen(vec2 x, out float kante, out float h, out float d1, out vec2 rich) {
+	vec2 n = floor(x), f = fract(x), r1 = vec2(1.0), r2 = vec2(2.0), g1 = vec2(0.0);
+	float m1 = 8.0, m2 = 8.0;
 	for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
 		vec2 g = vec2(float(i), float(j)), r = g + asph_h2(n + g) - f;
 		float d = dot(r, r);
-		if (d < md) { md = d; mr = r; mg = g; }
+		if (d < m1) { m2 = m1; r2 = r1; m1 = d; r1 = r; g1 = g; } else if (d < m2) { m2 = d; r2 = r; }
 	}
-	float ed = 8.0;
-	for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-		vec2 g = mg + vec2(float(i), float(j)), r = g + asph_h2(n + g) - f;
-		if (dot(mr - r, mr - r) > 1e-5) ed = min(ed, dot(0.5 * (mr + r), normalize(r - mr)));
-	}
-	return vec3(ed, wr_hash(n + mg + vec2(3.0, 9.0)), 0.0);
-}
-// Nächster Zellpunkt: x = Abstand, yz = Richtung vom Punkt zum Pixel, w = Zufallswert
-vec4 asph_punkt(vec2 x) {
-	vec2 n = floor(x), f = fract(x), mr = vec2(1.0), mg = vec2(0.0);
-	float md = 8.0;
-	for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-		vec2 g = vec2(float(i), float(j)), r = g + asph_h2(n + g) - f;
-		float d = dot(r, r);
-		if (d < md) { md = d; mr = r; mg = g; }
-	}
-	float d = sqrt(md);
-	return vec4(d, -mr / max(d, 1e-5), wr_hash(n + mg + vec2(11.0, 5.0)));
+	kante = (m2 - m1) / (2.0 * max(length(r2 - r1), 1e-4));
+	h = wr_hash(n + g1 + vec2(3.0, 9.0));
+	d1 = sqrt(m1);
+	rich = -r1 / max(d1, 1e-5);
 }
 // Biomgrenzen-Verzahnung in m, gleiche Formel wie GrassField.BiomVersatz
 vec2 biom_versatz(vec2 p) {
@@ -312,26 +300,40 @@ void fragment() {
 		// Isolinien aus Rauschen hatten wie Höhenlinien gewirkt.
 		vec2 p = wpos.xz;
 		float alt = smoothstep(0.1, 0.9, wear);
-		// Längs-/Querrisse: Kanten großer Zellen (~7 m), je Kante per Zufall nur ein Teil gerissen, mit Alter mehr
-		vec3 z1 = asph_zelle(p * 0.14 + vec2(wr(p * 0.9) - 0.5, wr(p * 0.9 + vec2(7.0, 3.0)) - 0.5) * 0.12);
-		float riss1 = (1.0 - smoothstep(0.0, max(0.012 + 0.02 * alt, a_px * 1.5) * 0.14, z1.x)) * step(0.72 - 0.45 * alt, z1.y);
-		// Netzrisse (Krokodilhaut) nur in einzelnen Flecken (~5 m), Zellen ~25 cm
-		float netz_f = smoothstep(0.86 - 0.12 * alt, 0.9 - 0.12 * alt, wr(p * 0.23 + vec2(21.0, 8.0))) * smoothstep(0.5, 0.8, wear);   // selten, ~2–4 m große Flecken
-		float riss2 = 0.0;
-		if (netz_f > 0.001) { vec3 z2 = asph_zelle(p * vec2(5.0, 3.2) + vec2(wr(p * 2.1), wr(p * 2.1 + vec2(4.0, 1.0))) * 0.6); riss2 = (1.0 - smoothstep(0.0, 0.03, z2.x)) * netz_f * step(0.25, wr(p * 1.7 + vec2(8.0, 8.0))) * (1.0 - smoothstep(0.01, 0.03, a_px)); }   // verzerrt, Linien teils unterbrochen
-		float crack = max(riss1, riss2 * 0.8) * smoothstep(0.08, 0.3, wear);
-		// Flickstellen: ganze Zellen (~2,5 m, gerade Kanten) mit jüngerem, dunklerem Asphalt und Bitumenfuge
-		vec3 z3 = asph_zelle(p * 0.55 + vec2(5.0, 11.0));
-		float flick = step(0.95 - 0.08 * alt, z3.y) * smoothstep(0.15, 0.4, wear);
-		float flick_fuge = flick * (1.0 - smoothstep(0.0, max(0.025, a_px * 1.5) * 0.55, z3.x));
-		// Schlaglöcher: runde Mulden um Zellpunkte (~3 m), Radius 0,25–0,6 m, nur alte Straßen
-		vec4 z4 = asph_punkt(p * 0.33 + vec2(13.0, 2.0));
-		float pr_r = (0.05 + 0.17 * fract(z4.w * 7.3) * fract(z4.w * 3.1 + 0.4)) * step(0.82 - 0.25 * alt, z4.w) * smoothstep(0.3, 0.6, wear);
-		// ausgefranster Rand: Radius schwankt mit Rauschen in Weltkoordinaten (keine Teller-Ellipsen, Bild-QS #77)
-		float pr_eff = pr_r * (0.6 + 0.55 * wr(p * 3.1 + vec2(z4.w * 40.0, 7.0)) + 0.25 * wr(p * 11.0));
-		float pd = z4.x / max(pr_eff, 1e-4);
-		pothole = pr_r > 0.0 ? 1.0 - smoothstep(0.85, 1.0, pd) : 0.0;
-		float pot_rim = pr_r > 0.0 ? smoothstep(0.8, 1.0, pd) * (1.0 - smoothstep(1.0, 1.35, pd)) : 0.0;
+		// Leistung (Leistungsprüfer #77): zwei einpassige Zellabfragen statt vier zweipassiger; Risse und Schlaglöcher nur bis 70 m
+		// (dahinter unter einem Pixel), Flickstellen teilen sich die Zellen der Schlaglöcher.
+		float nah_d = 1.0 - smoothstep(50.0, 70.0, dist);
+		float crack = 0.0, flick = 0.0, flick_fuge = 0.0, pot_rim = 0.0, pd = 9.0;
+		pothole = 0.0;
+		vec2 pot_rich = vec2(0.0);
+		if (nah_d > 0.0 && wear > 0.08) {
+			// Längs-/Querrisse: Kanten großer Zellen (~7 m), je Zelle nur ein Teil gerissen, mit Alter mehr
+			float k1, h1, d1x; vec2 r1x;
+			asph_zellen(p * 0.14 + vec2(wr(p * 0.9) - 0.5, wr(p * 0.9 + vec2(7.0, 3.0)) - 0.5) * 0.12, k1, h1, d1x, r1x);
+			float riss1 = (1.0 - smoothstep(0.0, max(0.012 + 0.02 * alt, a_px * 1.5) * 0.14, k1)) * step(0.72 - 0.45 * alt, h1);
+			// Netzrisse (Krokodilhaut) nur in seltenen 2–4-m-Flecken, verzerrte Zellen ~20–30 cm, Linien teils unterbrochen
+			float netz_f = smoothstep(0.86 - 0.12 * alt, 0.9 - 0.12 * alt, wr(p * 0.23 + vec2(21.0, 8.0))) * smoothstep(0.5, 0.8, wear) * (1.0 - smoothstep(0.01, 0.03, a_px));
+			float riss2 = 0.0;
+			if (netz_f > 0.001) {
+				float k2, h2, d2x; vec2 r2x;
+				asph_zellen(p * vec2(5.0, 3.2) + vec2(wr(p * 2.1), wr(p * 2.1 + vec2(4.0, 1.0))) * 0.6, k2, h2, d2x, r2x);
+				riss2 = (1.0 - smoothstep(0.0, 0.03, k2)) * netz_f * step(0.25, wr(p * 1.7 + vec2(8.0, 8.0)));
+			}
+			crack = max(riss1, riss2 * 0.8) * smoothstep(0.08, 0.3, wear) * nah_d;
+			// Zellen ~3 m: seltene Zellen = Flickstelle (gerade Kante, Bitumenfuge), Zellpunkt = Schlagloch (nur alte Straßen)
+			float k4, h4, d4; 
+			asph_zellen(p * 0.33 + vec2(13.0, 2.0), k4, h4, d4, pot_rich);
+			flick = step(0.95 - 0.08 * alt, fract(h4 * 13.7)) * smoothstep(0.15, 0.4, wear);
+			flick_fuge = flick * (1.0 - smoothstep(0.0, max(0.025, a_px * 1.5) * 0.33, k4));
+			float pr_r = (0.05 + 0.17 * fract(h4 * 7.3) * fract(h4 * 3.1 + 0.4)) * step(0.82 - 0.25 * alt, h4) * smoothstep(0.3, 0.6, wear) * (1.0 - flick);
+			if (pr_r > 0.0) {
+				// ausgefranster Rand: Radius schwankt mit Rauschen in Weltkoordinaten (keine Teller-Ellipsen, Bild-QS #77)
+				float pr_eff = pr_r * (0.6 + 0.55 * wr(p * 3.1 + vec2(h4 * 40.0, 7.0)) + 0.25 * wr(p * 11.0));
+				pd = d4 / max(pr_eff, 1e-4);
+				pothole = (1.0 - smoothstep(0.85, 1.0, pd)) * nah_d;
+				pot_rim = smoothstep(0.8, 1.0, pd) * (1.0 - smoothstep(1.0, 1.35, pd)) * nah_d;
+			}
+		}
 		float edge_grass = smoothstep(1.0 - wear * 0.9, 1.05 - wear * 0.9, 1.0 - COLOR.g + (n_hi - 0.5) * 0.3) * smoothstep(0.3, 0.7, wear);
 		// Grundton: ausgeblichen mit Alter, großflächig fleckig; Korn ~5–15 mm, nur nah, schwach (wirkte sonst wie Schotter)
 		float fleck = wr(p * 0.35 + vec2(2.0, 31.0)) * 0.6 + wr(p * 1.3 + vec2(9.0, 4.0)) * 0.4;
@@ -349,7 +351,7 @@ void fragment() {
 		worn = mix(worn, mix(dirt * 0.45, vec3(0.03), 0.5) * (1.0 + 0.9 * korn) + vec3(0.06) * splitt, pothole);   // Grund: Splitt/Erde mit Korn, dunkel
 		road_rau = korn * 0.1 - 0.06 * flick;
 		// Relief in Weltkoordinaten: Mulde neigt zum Zellpunkt hin, Rand als Kante; Korn als Mikrorelief
-		road_bump = vec3(-z4.y, 0.0, -z4.z) * (0.9 * pothole * smoothstep(0.2, 0.9, pd) - 0.5 * pot_rim);   // Mulde neigt nach innen, Bruchkante nach außen
+		road_bump = vec3(-pot_rich.x, 0.0, -pot_rich.y) * (0.9 * pothole * smoothstep(0.2, 0.9, pd) - 0.5 * pot_rim);   // Mulde neigt nach innen, Bruchkante nach außen
 		road_m = COLOR.g * (1.0 - edge_grass);
 		c = mix(c, worn, road_m);
 	}
