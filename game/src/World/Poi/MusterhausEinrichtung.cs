@@ -10,7 +10,7 @@ namespace LordSurvival.World;
 /// Ersetzt die Einrichtung aus Musterhaus.Einrichtung (Kamin/Ruß bleibt dort, weil er zum Bau gehört). Alles mit echten Modellen:
 /// Möbel aus game/assets/moebel_muster/ ("m:"), Kleinkram gezielt je Raum aus dem Deko-Satz PR #63 ("dm:<teil>"), damit jede Art
 /// in jedem Raum eine andere Variante zeigt (Lord 9.12. 06:00 S-Vielfalt). Fehlt ein Modell, entfällt das Teil (keine Platzhalterkästen),
-/// nur Bett, Küchenzeile, Oberschrank, Kühlschrank, Esstisch und Spiegel bleiben bis zur Lieferung als PoiFurniture-Teile.
+/// nur Küchenzeile, Oberschrank, Kühlschrank, Esstisch und Spiegel bleiben bis zur Lieferung als PoiFurniture-Teile.
 ///
 /// Leitbild „fluchtartig verlassen“ (GEGEN_STERIL S18, 7 Days, Zielbild 04): Der Tisch ist für drei gedeckt, ein Stuhl liegt um, im Flur
 /// stehen Kartons halb gepackt, Bretter zum Vernageln lehnen an der Treppe, Bücher sind aus dem Regal gefallen, Bilder hängen schief
@@ -148,18 +148,18 @@ internal static class MusterhausEinrichtung
         // ============================================================ OG Schlafzimmer (hinten, x 0,625–8,375, z 0,625–5,375)
         // Bett mit Kopfende am Giebel zwischen den Fenstern, Nachttische beidseits, Kleiderschrank an der Innenwand, Kommode Westwand,
         // Bank unter dem Ostfenster, niedriges Regal an der Ostwand; Tür x 6–7 frei. Truhe (Beute) am Bettende.
-        Furn("Bett", R(3.2f, 0.65f, 4.6f, 2.65f), 0.5f, N, fu);                         // Modell folgt (Unreal-Thread)
-        M("nachttisch_3s", 2.95f, fu, 0.625f + Wand + 0.2f, S);
-        M("nachttisch_3s", 4.85f, fu, 0.625f + Wand + 0.2f, S);
+        M("bett_doppel", 3.9f, fu, 0.625f + Wand + 0.985f, S);                         // Kopfteil an der Giebelwand (Ober-QS R5b), 1,55 × 1,97 mit Überwurf; Pfostenkappen frei
+        M("nachttisch_3s", 2.88f, fu, 0.625f + Wand + 0.2f, S);
+        M("nachttisch_3s", 4.92f, fu, 0.625f + Wand + 0.2f, S);
         M("schrank_gross", 1.85f, fu, 5.375f - Wand - 0.294f, N);
         M("kommode_1", 0.625f + Wand + 0.226f, fu, 3.65f, E);
         M("bank_holz", 8.375f - Wand - 0.144f, fu, 1.4f, Wd);
         M("regal_3", 8.375f - Wand - 0.148f, fu, 4.2f, Wd);
         M("haengeleuchte", 3.9f, fu + HO, 2.5f, S);
         D("teppich_gross_v02", 3.9f, fu, 3.0f, E);
-        D("laterne", 2.95f, fu + 0.6f, 0.86f, S);
-        D("buch_offen_v03", 4.85f, fu + 0.6f, 0.9f, Dir(-0.3f, 1f));
-        D("wodkaflasche_stehend_v03", 4.98f, fu + 0.6f, 0.75f, S);
+        D("laterne", 2.88f, fu + 0.6f, 0.86f, S);
+        D("buch_offen_v03", 4.9f, fu + 0.6f, 0.9f, Dir(-0.3f, 1f));
+        D("wodkaflasche_stehend_v03", 5.03f, fu + 0.6f, 0.75f, S);
         D("buecherstapel", 0.87f, fu + 1.031f, 3.4f, E);
         D("topfpflanze_kaktus", 0.85f, fu + 1.031f, 3.95f, E);
         D("buch_liegend", 8.2f, fu + 0.36f, 4.0f, Wd);
@@ -205,6 +205,6 @@ internal static class MusterhausEinrichtung
         // Schläfer und Beute wie bisher (Spielablauf, nicht verschieben)
         p.Sleepers.Add((new Vector3(X0 + 6.0f, fl, Z0 + 3.0f), ""));
         p.Sleepers.Add((new Vector3(X0 + 5.6f, fu, Z0 + 2.4f), ""));
-        p.ExtraCrates.Add((new Vector3(X0 + 3.9f, fu, Z0 + 3.5f), "haus"));   // Truhe am Bettende mit Abstand (Bett endet z 2,65)
+        p.ExtraCrates.Add((new Vector3(X0 + 3.9f, fu, Z0 + 3.5f), "haus"));   // Truhe am Bettende mit Abstand (Bett endet z 2,63)
     }
 }
