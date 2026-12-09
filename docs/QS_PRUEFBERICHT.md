@@ -65,3 +65,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 06:05 Berlin: ENDFREIGABE Ober-QS #66 b4a030ee (enthält #65 42008876, Delta 4 Zeilen: Fehlerwache-Ruhe 2 s nach Nachtlauf-Phasenwechsel/30 s nach Ende, nur Testwerkzeug-CSV, kein Spielweg; Pull-Warnung bei Übersprung an Discord). merge-tree gegen main: nur Nachtlauf.cs + nachtlauf.ps1. Merge: #65 dann #66 oder #66 allein.
 - 9.12. 06:00 Berlin: main c6e00b8f geprüft = merge-tree(7b222aad, #65 42008876) exakt (Lords Ja). #66 als 9c8a4a70 bereit, Push-Karte bei Lord.
 - 9.12. 06:00 Berlin: main 9c8a4a70 geprüft = merge-tree(c6e00b8f, #66 b4a030ee) exakt.
+- 9.12. 06:10 Berlin: Lord-Regeln S3 S-Vielfalt (06:00/06:01), S4 S-Straße (06:03) eingetragen. Bau/Welt Rückblick main: Stadtbild r3/LORD-16 ca. 6 Häuser Ost/Südost ohne Straße/Weg = P1 (Stadtplaner), Türseite per Code-Test angefordert.
