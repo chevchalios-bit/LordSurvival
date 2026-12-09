@@ -10,7 +10,7 @@ namespace LordSurvival.World;
 /// Ersetzt die Einrichtung aus Musterhaus.Einrichtung (Kamin/Ruß bleibt dort, weil er zum Bau gehört). Alles mit echten Modellen:
 /// Möbel aus game/assets/moebel_muster/ ("m:"), Kleinkram gezielt je Raum aus dem Deko-Satz PR #63 ("dm:<teil>"), damit jede Art
 /// in jedem Raum eine andere Variante zeigt (Lord 9.12. 06:00 S-Vielfalt). Fehlt ein Modell, entfällt das Teil (keine Platzhalterkästen),
-/// nur nur das Kinderbett bleibt bis zur Lieferung als PoiFurniture-Teile.
+/// nur das Kinderbett bleibt bis zur Lieferung als PoiFurniture-Teile.
 ///
 /// Leitbild „fluchtartig verlassen“ (GEGEN_STERIL S18, 7 Days, Zielbild 04): Der Tisch ist für drei gedeckt, ein Stuhl liegt um, im Flur
 /// stehen Kartons halb gepackt, Bretter zum Vernageln lehnen an der Treppe, Bücher sind aus dem Regal gefallen, Bilder hängen schief
@@ -55,12 +55,13 @@ internal static class MusterhausEinrichtung
         // ============================================================ EG Wohnzimmer (hinten, x 0,625–8,375, z 0,625–5,375)
         // Blockraster (Lord 9.12. 13:30, MOEBEL_RASTER.md): jedes Möbel belegt ganze Zellen wie im 7-Days-Vorbild, Drehung in 90°-Schritten,
         // Wandmöbel mit der Rückseite 2 cm vor der Wandfläche (Zellen zählen ab der Wandfläche), quer zur Wand Mitte auf Zellmitte/-grenze.
-        // Kamin am Giebel (x 3,6–5,4), Sofa 3×1 an der Innenwand z 5 zwischen den Türen (Zellen x 3–5), Couchtisch 1×1 davor, Sessel 1×1 +
+        // Kamin am Giebel (x 3,6–5,4), Sofa 3×1 frei vor dem Kamin (S13: zwischen den Türen x 2 und x 5 nur 2 Zellen Wand; sofa_holz ist laut
+        // Ober-QS nur Truhenbank) = Raumteiler: Zellen x 3–5, z 3, Blick zum Kamin, dahinter 1,37 m Gang Tür x 2 → Tür x 5 → Gartentür x 6, Couchtisch 1×1 davor, Sessel 1×1 +
         // Beistelltisch 1×1 an der Ostwand, Sekretär 2×1 + Stuhl 1×1 an der Westwand, Konsole 1×1 in der Ostecke, Stehlampe 1×1 Westecke.
-        // Laufweg Flurtür (x 6–7) → Gartentür (x 6–7 hinten): Zellspalte x 6 ganz frei.
-        M("sofa_stoff", 4.5f, fl, 5.375f - Wand - 0.504f, N);                         // 3×1, Zellen x 3–5, z 4
-        M("couchtisch_1", 4.5f, fl, 3.5f, N);                                          // 1×1, Zelle (4, 3)
-        D("teppich_gross_v01", 4.5f, fl, 3.3f, E);                                     // 3 × 2 m unter der Sitzgruppe (quer)
+        // Laufweg Wohnzimmertür (x 5, S13) → Gartentür (x 6 hinten): Zellspalte x 6 ganz frei (Sofa endet bei x 5,77, Sessel ab x 7,6).
+        M("sofa_stoff", 4.5f, fl, 3.5f, N);                                           // 3×1, Zellen x 3–5, z 3, Raumteiler (Begründung oben)
+        M("couchtisch_1", 4.5f, fl, 2.5f, N);                                          // 1×1, Zelle (4, 2), ≥ 1 m zur Brennzelle
+        D("teppich_gross_v01", 4.5f, fl, 2.6f, E);                                     // 3 × 2 m unter der Sitzgruppe (quer)
         M("sessel_alt", 8.375f - Wand - 0.338f, fl, 3.5f, Wd);                          // 1×1 Ostwand, Zelle z 3
         M("beistelltisch", 8.375f - Wand - 0.227f, fl, 4.5f, Wd);                      // 1×1 Ostwand, Zelle z 4
         M("tisch_2", 8.375f - Wand - 0.207f, fl, 1.5f, Wd);                            // 1×1 Konsole Ostecke, Zelle z 1 (Fenster z 2–3 frei)
@@ -68,9 +69,9 @@ internal static class MusterhausEinrichtung
         M("schreibtisch_1", 0.625f + Wand + 0.457f, fl, 4.0f, E);                      // 2×1 Westwand, Zellen z 3–4 (Fenster z 2–3 frei)
         M("stuhl_holz_alt", 0.625f + 1.5f, fl, 3.5f, Wd);                              // 1×1 vor dem Sekretär (2. Zelle ab Wand), Blick zum Tisch
         // Kleinkram: aufgeschlagenes Buch, Tasse und halb leere Flasche auf dem Couchtisch, Bücher auf Konsole und am Boden
-        D("buch_offen_v02", 4.3f, fl + 0.256f, 3.5f, Dir(0.2f, 1f));
-        D("tasse", 4.78f, fl + 0.256f, 3.4f, Dir(-0.6f, 1f));
-        D("wodkaflasche_stehend_v01", 4.85f, fl + 0.256f, 3.62f, S);
+        D("buch_offen_v02", 4.3f, fl + 0.256f, 2.5f, Dir(0.2f, 1f));
+        D("tasse", 4.78f, fl + 0.256f, 2.4f, Dir(-0.6f, 1f));
+        D("wodkaflasche_stehend_v01", 4.85f, fl + 0.256f, 2.62f, S);
         D("buecherstapel_v03", 8.12f, fl + 0.755f, 4.45f, Dir(-1f, 0.3f));
         D("tasse", 8.2f, fl + 0.755f, 4.65f, Dir(-0.4f, 1f));
         M("fernseher_roehre", 8.375f - Wand - 0.249f, fl + 0.73f, 1.5f, Wd);          // Röhren-TV 1×1 auf der Konsole (S14 Wohnen)
@@ -80,18 +81,21 @@ internal static class MusterhausEinrichtung
         D("buch_liegend_v04", 1.9f, fl, 4.4f, Dir(-1f, -0.2f));
         D("buch_liegend_v01", 1.0f, fl + 0.94f, 3.6f, Dir(1f, 0.4f));                  // auf der Schreibplatte
         D("zeitung_offen", 2.3f, fl, 2.1f, Dir(0.5f, 1f));
-        D("zeitungsstapel", 6.0f, fl, 4.95f, Dir(1f, 0.2f));
-        D("dose_eingedrueckt", 5.6f, fl, 2.6f, E);
+        D("zeitungsstapel", 3.4f, fl, 5.05f, Dir(1f, 0.2f));
+        D("dose_eingedrueckt", 6.6f, fl, 2.6f, E);
+        D("bretter_angelehnt", 7.15f, fl, 5.375f - Wand - 0.18f, N);                    // zum Vernageln an die Innenwand gelehnt (Zelle x 7)
+        D("karton", 7.85f, fl, 5.05f, Dir(1f, 0.25f));                                 // halb gepackt in der Ecke
+        D("karton_platt", 7.3f, fl, 4.35f, Dir(1f, 0.6f));
         D("bierflasche_liegend", 2.9f, fl, 3.2f, Dir(1f, 0.6f));
         D("topfpflanze_verwildert", 2.5f, fl, 0.625f + Wand + 0.445f, S);              // unter dem Rückfenster (0,35 m < Brüstung 1 m)
         D("topfpflanze_trocken", 1.2f, fl, 5.05f, E);                                  // Ecke Westwand/Innenwand
-        Bild("bilderrahmen_gross_v12", 4.5f, fl, 1.65f, 0.703f, 5.375f, N);             // über dem Sofa
+        Bild("bilderrahmen_gross_v12", 4.0f, fl, 1.65f, 0.703f, 5.375f, N);             // Innenwand zwischen den Türen
         Bild("bilderrahmen_mittel_v13", 4.5f, fl, 1.75f, 0.454f, 0.625f, S);            // über dem Kaminsims
         Bild("bilderrahmen_klein_v14", 8.375f, fl, 1.45f, 0.271f, 3.3f, Wd);            // Bildergruppe über dem Sessel
         Bild("bilderrahmen_klein_v17", 8.375f, fl, 1.78f, 0.275f, 3.7f, Wd);
         Bild("bilderrahmen_mittel_v26", 5.75f, fl, 1.5f, 0.547f, 0.625f, S);            // rechts vom Kamin
         D("bilderrahmen_gefallen_v18", 2.6f, fl, 4.6f, Dir(0.3f, 1f));                 // heruntergefallen
-        M("haengeleuchte", 4.5f, fl + HE, 3.2f, S);
+        M("haengeleuchte", 4.5f, fl + HE, 2.8f, S);
 
         // ============================================================ EG Küche/Essen (vorn links, x 0,625–4,375, z 5,625–10,375)
         // Raster: Kühlschrank 1×1 (Zelle z 6), Zeile in 1-m-Modulen an der Westwand (Spüle z 7 unter dem Fenster, Schubladen z 8), Herd 1×1 (z 9),
@@ -129,20 +133,13 @@ internal static class MusterhausEinrichtung
         Raumspiegel(2.5f, fl + HE / 2, 8.0f, 3.75f, HE, 4.75f);                         // Metall: Herd, Topf, Dosen (TA 4ecd3eb2)
 
         // ============================================================ EG Flur (vorn rechts, x 4,625–8,375, z 5,625–10,375), Treppe x 7–8, z 7–10
-        // Kommode an der Küchenwand, darüber Bild; Kartons halb gepackt bei der Haustür, Bretter zum Vernageln an den Treppenverschlag gelehnt.
-        M("kommode_1", 4.625f + Wand + 0.226f, fl, 7.5f, E);                        // 1×1, Zelle z 7
-        D("laterne", 4.85f, fl + 1.031f, 7.35f, E);
-        D("buch_liegend_v03", 4.9f, fl + 1.031f, 7.85f, Dir(1f, -0.3f));
+        // S13: U-Treppe x 6–7 / z 6–8 massiv, frei nur Spalte x 5 (Haustür → Küchentür z 6, Wohnzimmertür x 5) und Antritt x 6–7 / z 9.
+        // Deshalb keine Möbel im Flur, nur Wandbilder, Läufer und flacher Kleinkram.
         Bild("bilderrahmen_gross_v16", 4.625f, fl, 1.75f, 0.857f, 7.6f, E);
-        Bild("bilderrahmen_klein_v25", 5.3f, fl, 1.5f, 0.229f, 5.625f, S);
-        D("teppich_laeufer_v01", 5.85f, fl, 8.3f, S);
-        D("karton", 5.3f, fl, 9.7f, Dir(1f, 0.25f));
-        D("karton", 5.75f, fl, 9.95f, Dir(-0.3f, 1f));
-        D("karton_platt", 6.2f, fl, 9.2f, Dir(1f, 0.6f));
-        D("bretter_angelehnt", 7.0f - 0.2f, fl, 8.0f, Wd);                              // am Treppenverschlag (x 7)
+        Bild("bilderrahmen_klein_v25", 4.81f, fl, 1.5f, 0.229f, 5.625f, S);            // neben der Wohnzimmertür (x 5)
+        D("teppich_laeufer_v01", 5.5f, fl, 7.8f, S);
         D("bilderrahmen_gefallen_v27", 5.4f, fl, 6.5f, Dir(-0.4f, 1f));
-        D("muellsack_eingesunken", 6.55f, fl, 6.1f, S);
-        M("haengeleuchte", 5.8f, fl + HE, 6.6f, S);
+        M("haengeleuchte", 5.5f, fl + HE, 7.5f, S);
 
         // ============================================================ OG (Grundriss POI-Designer 0bf87f00): Eltern hinten links, Kinder hinten rechts,
         // Querflur vorn links (z 5,625–7,375), Bad vorn links (z 7,625–10,375), Treppenflur vorn rechts. Nicht eingesetzt (Maßstab M-47, bis
@@ -168,7 +165,7 @@ internal static class MusterhausEinrichtung
         Bild("bilderrahmen_gross_v20", 4.375f, fu, 1.55f, 0.705f, 3.0f, Wd);             // über dem Bett
         Bild("bilderrahmen_mittel_v19", 0.625f, fu, 1.5f, 0.455f, 1.5f, E);
 
-        // ---- Kinderzimmer (x 4,625–8,375, z 0,625–5,375), Tür z 5 bei x 6–7, Fenster Ost z 2–3, Giebel x 6–7
+        // ---- Kinderzimmer (x 4,625–8,375, z 0,625–5,375), Tür z 5 bei x 5 (S13), Fenster Ost z 2–3, Giebel x 6–7
         // Einzelbett 1×2 an Innenwand und Giebel (Platzhalter, bett_einzel gesperrt), Spielzeugtruhe 1×1 am Giebel (x 7), Schreibtisch 2×1 an der
         // Ostwand (z 3–4) mit Hocker 1×1 davor, Bank 1×1 an der Ostwand (z 1). Laufweg Tür (x 6–7) → Bett über die Zellen x 5–6, z 4–3 frei.
         Furn("Bett", R(4.645f, 0.645f, 5.545f, 2.595f), 0.5f, N, fu, "Kinderbett");      // 1×2 (0,90 × 1,95), Modell folgt
@@ -201,16 +198,14 @@ internal static class MusterhausEinrichtung
         D("teppich_laeufer_v02", 2.4f, fu, 6.5f, E);
         Bild("bilderrahmen_klein_v02", 1.5f, fu, 1.5f, 0.276f, 5.625f, S);
 
-        // ---- Treppenflur (x 4,625–8,375, z 5,625–10,375), Treppenloch x 7–8, z 7–10; Durchgang x 4 / z 6 und Kinderzimmertür frei
-        M("waschtisch", 4.625f + Wand + 0.219f, fu, 8.5f, E);                           // 1×1, Zelle z 8
-        M("kiste_holz_abgenutzt", 5.5f, fu, 10.375f - Wand - 0.337f, N);               // 1×1, Zelle x 5
-        M("haengeleuchte", 5.6f, fu + HO, 8.0f, S);
-        D("teppich_laeufer_v03", 5.75f, fu, 8.2f, S);
-        D("topfpflanze_trocken", 4.85f, fu + 0.786f, 8.3f, E);
-        D("dose_heil_v01", 4.9f, fu + 0.786f, 8.75f, E);
-        D("muellsack", 6.5f, fu, 9.9f, S);
+        // ---- Treppenflur (S13): Treppenloch x 6–7 / z 6–7 und x 6 / z 8, Laufweg Spalte x 5 (z 6–9) + Austritt x 6 / z 9 frei, Nische x 7 / z 8–9
+        M("kiste_holz_abgenutzt", 7.5f, fu, 10.375f - Wand - 0.337f, N);               // 1×1 in der Nische, Zelle x 7 / z 9
+        M("haengeleuchte", 5.5f, fu + HO, 8.0f, S);
+        D("teppich_laeufer_v03", 5.5f, fu, 7.8f, S);
+        D("dose_heil_v01", 7.3f, fu + 0.0f, 8.4f, E);
+        D("muellsack", 7.55f, fu, 8.6f, S);
         Bild("bilderrahmen_mittel_v22", 4.625f, fu, 1.55f, 0.455f, 9.4f, E);
-        Bild("bilderrahmen_gross_v23", 5.3f, fu, 1.6f, 0.714f, 5.625f, S);
+        Bild("bilderrahmen_gross_v23", 7.2f, fu, 1.6f, 0.714f, 5.625f, S);            // über dem Treppenloch, Kinderzimmertür x 5 frei
 
         // Schläfer und Beute (Truhe im Elternschlafzimmer am Giebel, Zelle x 1)
         p.Sleepers.Add((new Vector3(X0 + 6.0f, fl, Z0 + 2.5f), ""));
