@@ -62,3 +62,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 16:51 Berlin: ENDFREIGABE kinderbett R2 (Maßstab/Bau-Welt R69f/Bild-QS FREI; Lizenz Fab gratis Megascans). Discord 425. P2 Kopfteil Gegenlicht dunkel.
 - 9.12. 17:00 Berlin: Vollgas vorbei, wieder sparsam (Fach-QS wussten es seit 16:13). Discord nächste 426.
 - 9.12. 17:03 Berlin: #77 R10 48431fae Bild-QS GESPERRT neuer P1 Sinus-Nebenriss (Rückschritt); Perlenkette + Bankett nah FREI; P2 Rechteckblock am Rissstoß, Hauptriss weich. Code-QS Delta offen.
+- 9.12. 17:03 Berlin: Code-QS #77 R10 GESPERRT P1 Vorzeichen-Kanal asph_a.png R: 31.696 0↔255-Sprünge → Phantomrisse (vermutlich = Sinus-Nebenriss Bild-QS). Abhilfe: R ohne Vorzeichen + Supersampling/feinere Karte; Bild mittel/fern Pflicht.
