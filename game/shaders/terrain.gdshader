@@ -461,31 +461,38 @@ void fragment() {
 			// Brocken = unregelmäßige Voronoi-Polygone (keine Quadrate), dunkel wie die Deckschicht, Schatten statt heller Umrisse.
 			// Lippen- und Kontaktschatten kommen NACH Splitt/Brocken (R14: Körner überdeckten den Schatten, Loch las sich als Fleck).
 			float st_vis = 1.0 - smoothstep(0.004, 0.012, a_px);
+			// Schatten zuerst als Faktoren (R15: Lochwirkung); Grund und Brocken voll, Splitt am Rand nur halb (Häufung bleibt lesbar)
+			float sh_k = 1.0 - 0.45 * p_sicht * smoothstep(0.6, 0.74, pd) * (1.0 - smoothstep(0.74, 0.8, pd));   // Kontaktschatten Fuß hintere Wand
+			float sh_l = 1.0 - 0.7 * (1.0 - p_sicht) * smoothstep(0.45, 0.7, pd + 0.12 * (kt.a - 0.5));         // Schlagschatten der vorderen Lippe
+			p_grund *= sh_k * sh_l;
 			if (st_vis > 0.0) {
-				float haeuf = 0.12 + 0.5 * (1.0 - p_sicht) * smoothstep(0.45, 0.85, pd) + 0.3 * smoothstep(0.65, 0.88, pd);   // Mitte wenig, vorn/Rand viel
-				vec3 zuschlag = (asph_scan_aktiv ? s0.rgb * 1.25 : worn * 1.1) * vec3(1.04, 1.0, 0.93);
-				for (int k = 0; k < 2; k++) {
-					float sc = k == 0 ? 30.0 : 62.0;
-					vec4 sk = pot_steine(p * sc + float(k) * 17.3);
-					float ang = atan(sk.y, sk.x);
-					float st_r = (0.16 + 0.22 * fract(sk.w * 7.1)) * (1.0 + 0.22 * sin(ang * 3.0 + sk.w * 40.0) + 0.1 * sin(ang * 5.0 + sk.w * 23.0));   // kantig-rundlich
-					float da = step(1.0 - haeuf * (k == 0 ? 0.8 : 1.0), fract(sk.w * 11.3)) * st_vis * smoothstep(0.93, 0.8, pd);
-					float stein = (1.0 - smoothstep(st_r - 0.06, st_r, sk.z)) * da;
-					p_grund *= 1.0 - 0.5 * (1.0 - smoothstep(st_r, st_r + 0.16, sk.z)) * smoothstep(0.0, 0.25, dot(sk.xy, vec2(0.6, 0.8)) / max(st_r, 1e-3) + 0.15) * da;   // Schlagschatten ums Korn (lichtabgewandt)
-					vec3 st_c = zuschlag * (0.6 + 0.5 * fract(sk.w * 3.7)) * (0.8 - 0.3 * clamp(dot(sk.xy, vec2(0.6, 0.8)) / max(st_r, 1e-3), -0.6, 0.8));
-					p_grund = mix(p_grund, st_c, stein);
-				}
-				vec4 bz = pot_zelle(p * 8.0);   // x F1, y F2−F1 (Kante), z Hash, w Richtung zum Zellpunkt·Licht
+				vec4 bz = pot_zelle(p * 8.0);   // x F1, y F2−F1 (Kante), z Hash, w Richtung Zellpunkt→Pixel · Licht
 				float b_w = mix(0.08, 0.38, 1.0 - p_sicht) * smoothstep(0.4, 0.82, pd) * smoothstep(0.97, 0.88, pd);
 				float b_on = step(1.0 - b_w, bz.z);
-				float b_in = smoothstep(0.05, 0.11, bz.y) * b_on;                           // Brocken mit Fuge zum Nachbarn
-				p_grund *= 1.0 - 0.55 * b_on * (1.0 - smoothstep(0.0, 0.08, bz.y));         // Kontaktschatten in der Fuge
-				vec3 b_c = (asph_scan_aktiv ? s0.rgb : worn) * (0.55 + 0.2 * fract(bz.z * 7.7));
-				b_c *= 1.0 - 0.45 * (1.0 - smoothstep(0.11, 0.2, bz.y)) * smoothstep(-0.1, 0.4, -bz.w);   // lichtabgewandte Bruchflanke im Eigenschatten (Dicke)
+				float b_in = smoothstep(0.05, 0.09, bz.y) * b_on;
+				p_grund *= 1.0 - 0.7 * b_on * (1.0 - smoothstep(0.0, 0.07, bz.y)) * step(bz.w, 0.2);   // Schlagschatten an der lichtabgewandten Fuge (Kantenhöhe)
+				vec3 b_c = (asph_scan_aktiv ? s0.rgb : worn) * (0.55 + 0.2 * fract(bz.z * 7.7)) * sh_k * sh_l;
+				float b_fl = 1.0 - smoothstep(0.09, 0.17, bz.y);                                  // Bruchflanke 1–2 cm
+				b_c *= mix(1.0, mix(0.45, 1.5, smoothstep(-0.3, 0.5, bz.w)), b_fl);               // Flanke zum Licht hell, abgewandt dunkel (Dicke)
 				p_grund = mix(p_grund, b_c, b_in);
+				// R16 (Bild-QS R15 P1): Kornformen und Drehungen je Korn, Lichtseite nach der Kornnormalen, Häufung vorn/Rand heller als der Lippenschatten
+				float haeuf = 0.08 + 0.75 * (1.0 - p_sicht) * smoothstep(0.5, 0.88, pd) + 0.45 * smoothstep(0.68, 0.9, pd);
+				vec3 zuschlag = (asph_scan_aktiv ? s0.rgb * 1.25 : worn * 1.1) * vec3(1.04, 1.0, 0.93);
+				for (int k = 0; k < 2; k++) {
+					vec4 sk = pot_steine(p * (k == 0 ? 30.0 : 62.0) + float(k) * 17.3);
+					float wk = fract(sk.w * 31.7) * 6.283, el = 0.55 + 0.45 * fract(sk.w * 19.1);
+					vec2 rr = mat2(vec2(cos(wk), sin(wk)), vec2(-sin(wk), cos(wk))) * sk.xy; rr.x /= el;      // gedreht, gestreckt
+					float ang = atan(rr.y, rr.x), dd = length(rr);
+					float st_r = (0.14 + 0.2 * fract(sk.w * 7.1)) * (1.0 + 0.25 * sin(ang * 3.0 + sk.w * 40.0) + 0.12 * sin(ang * 5.0 + sk.w * 23.0));
+					float da = step(1.0 - clamp(haeuf, 0.0, 0.95) * (k == 0 ? 0.8 : 1.0), fract(sk.w * 11.3)) * st_vis * smoothstep(0.95, 0.82, pd);
+					float stein = (1.0 - smoothstep(st_r - 0.05, st_r, dd)) * da;
+					vec2 l_k = normalize(vec2(0.6, 0.8) + (pot_h2(vec2(sk.w * 91.0, 3.0)) - 0.5) * 1.4);   // Kornnormale streut die Lichtseite
+					float nl = clamp(dot(sk.xy, l_k) / max(st_r * el, 1e-3), -1.0, 1.0);
+					p_grund *= 1.0 - 0.45 * (1.0 - smoothstep(st_r, st_r + 0.14, dd)) * smoothstep(-0.1, 0.3, -nl) * da;   // Schlagschatten lichtabgewandt
+					vec3 st_c = zuschlag * (0.55 + 0.55 * fract(sk.w * 3.7)) * (0.85 + 0.4 * nl) * mix(sh_k * sh_l, 1.0, 0.55);
+					p_grund = mix(p_grund, st_c, stein);
+				}
 			}
-			p_grund *= 1.0 - 0.45 * p_sicht * smoothstep(0.6, 0.74, pd) * (1.0 - smoothstep(0.74, 0.8, pd));   // Kontaktschatten am Fuß der hinteren Wand
-			p_grund *= 1.0 - 0.7 * (1.0 - p_sicht) * smoothstep(0.45, 0.7, pd + 0.12 * (kt.a - 0.5));         // vorn: Schlagschatten der Lippe auf Grund, Splitt und Brocken
 			p_grund = mix(p_grund, p_bruch, pot_wall * p_sicht);
 			worn = mix(worn, p_grund, pothole);
 		}
