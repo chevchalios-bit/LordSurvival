@@ -64,3 +64,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:58 Berlin: Code-QS Musterhaus R1i GESPERRT: P1 Formbausatz-Test, R-H1 Grundwert, LIZENZEN 9 glb, Beifang 2 .uid (von Ober-QS auf P1 gehoben); P2 GD.Load synchron (Auflage Welteinbau), haengeleuchte 21,6k Dreiecke. Konflikt g9tovz×gs9sol WorldGen.cs: Zweiter Merge fährt Tests neu.
 - 9.12. 11:58 Berlin: Maßstab #70 b4ee31c2 Stiele FREI (Axt 0,88, Hammer 0,97 m; P2 Endmodelle Hammer ≤1,0 m, Griffpunkt ~0,40 m).
 - 9.12. 11:58 Berlin: Fassaden-Helfer A2 in Arbeit (532e49ff, ~45 min). Blauer Zylinder = Ersatzkörper „Flasche“ ohne #63 → Auflage: #63 im Stand oder vorher auf main, Render-Stand im QS_CHECK.
+- 9.12. 11:58 Berlin: #70 b4ee31c2 GESPERRT (Bild-QS: P1 obere Hand öffnet in Überblendung 0,133–0,233 s, Waffe verlässt Hand; P1 untere Hand im Einbau offen bei 0,5/0,7/0,85). Ruhe FREI, Schwung ok.
