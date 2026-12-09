@@ -9,7 +9,8 @@ namespace LordSurvival.Render;
 /// (Energie = Faktor × aktuelles Spiel-Ambient, Farbe = aktuelle Füllfarbe): nachts dunkel wie der Raum, kein Glimmen
 /// (Bild-QS 9.12.). Kein Licht, kein Draw Call. Größe = Kasten des Hohlraums, als Kind des Möbels setzen. Der Kasten muss
 /// den GANZEN Hohlraum samt Rückwand umschließen (Fläche außerhalb = kein Licht). Überblendrand 5 cm statt Godot-Standard
-/// 1 m (sonst ist ein kleiner Kasten innen nahezu wirkungslos). Richtwert kamin_1 bei Brennraum-Albedo 0,03: Faktor ~12.
+/// 1 m (sonst ist ein kleiner Kasten innen nahezu wirkungslos). Spiegelung aus (Intensity 0): nur Umgebungslicht. Richtwert kamin_1: Kasten Mitte (0; 0,32; −0,2), Größe (0,62; 0,56; 0,44),
+/// Vorderkante z 0 (Herdplatte bleibt draußen), Faktor 14.
 /// </summary>
 public partial class HohlraumLicht : ReflectionProbe
 {
@@ -20,7 +21,7 @@ public partial class HohlraumLicht : ReflectionProbe
     public override void _Ready()
     {
         Interior = true; BoxProjection = false; UpdateMode = UpdateModeEnum.Once; EnableShadows = false;
-        Intensity = 0.3f; MaxDistance = 0f; BlendDistance = 0.05f; AmbientMode = AmbientModeEnum.Color;
+        Intensity = 0f; MaxDistance = 0f; BlendDistance = 0.05f; AmbientMode = AmbientModeEnum.Color;
         Abgleich();
     }
 
