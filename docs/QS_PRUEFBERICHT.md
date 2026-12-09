@@ -30,3 +30,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 14:35 Berlin: Lord Karte: Doppelbett 2×2 wie Vorbild → bett_doppel R5b ENDFREIGABE wieder gültig (Discord 420 bleibt korrekt). S11/M-Raster angepasst.
 - 9.12. 14:40 Berlin: main 1e912568 = eb0354c5 + #80 4cdc96ca geprüft (merge-tree s.o.). Bett-Auflage erledigt (Lord 2×2).
 - 9.12. 14:41 Berlin: Bild-QS esstisch + kuehlschrank_alt R5b FREI (P2 flache Abplatzer, wolkige Flecken). Endfreigabe wartet auf Verteiler-Antrag mit Bau/Welt-Beleg (Geometrie unverändert?) + Maßstab R5b. Küche weiter GESPERRT (+ M-47 Raster).
+- 9.12. 14:42 Berlin: Lord 14:41 noch mehr Token sparen → keine Prüfrunden-Weckrufe, Sicherheitsnetz 3 h, max. 2–3 Bilder (Tafeln) je Abgabe, Runden bündeln; Liste P ergänzt, an alle Fach-QS + Lieferanten.
