@@ -228,6 +228,13 @@ public partial class PoiVorschau : Node3D
         }
         GD.Print($"PoiVorschau Treppen (Nachtrag R): letzte Steigung max {sEnd:0.00} m, Spalt unter Unterbau max {sGap:0.00} m");
         var root = st.Instantiate();
+        if (muster)
+        {
+            // Maßstab M (Maßstab-Wächter R1i): 1,80-m-Figur vor der Kaminöffnung (Wohnzimmer, Objektebene) und in der Einfahrt vor dem Zaun
+            int mx = (int)MathF.Round(pick.b.Footprint.Position.X - 0.5f), mz = (int)MathF.Round(pick.b.Footprint.Position.Y - 0.5f);
+            root.AddChild(Figur(new Vector2(mx + 3.3f, mz + 1.2f), p.Yg));
+            root.AddChild(Figur(new Vector2(mx - 1.5f, mz + Musterhaus.D + 11.5f), p.Yg - Sockel));
+        }
         if (hang) root.AddChild(Gelaende(w, pick.b.Plot.Grow(16f)));
         if (muster && !hang) { root.AddChild(StrassenDecke(w, pick.b.Footprint.Grow(45f), p.Yg - Sockel + 0.004f)); var rt = root; GetTree().ProcessFrame += () => GrasWeg(w, rt); }
         AddChild(root);
