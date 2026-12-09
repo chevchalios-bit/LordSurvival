@@ -89,14 +89,20 @@ public partial class PoiVorschau : Node3D
                 if (!area.HasPoint(a) && !area.HasPoint(b)) continue;
                 var d = b - a; float len = d.Length(); if (len < 0.01f) continue;
                 var mid = (a + b) / 2; float yaw = MathF.Atan2(d.X, d.Y);
-                n.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(rd.Width, 0.03f, len + rd.Width * 0.5f), Material = mat }, Position = new Vector3(mid.X, y + 0.015f, mid.Y), Rotation = new Vector3(0, yaw, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+                n.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(rd.Width, 0.008f, len + 0.4f), Material = mat }, Position = new Vector3(mid.X, y + 0.004f, mid.Y), Rotation = new Vector3(0, yaw, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
                 if (!rd.Unpaved)
                     foreach (float sd in new[] { -1f, 1f })   // Randlinie, damit die Fahrbahnkante im Bild lesbar ist
                     {
                         var perp = new Vector2(d.Y, -d.X) / len * (rd.Width / 2 - 0.25f) * sd;
-                        n.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.12f, 0.032f, len), Material = rand }, Position = new Vector3(mid.X + perp.X, y + 0.017f, mid.Y + perp.Y), Rotation = new Vector3(0, yaw, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+                        n.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.12f, 0.009f, len), Material = rand }, Position = new Vector3(mid.X + perp.X, y + 0.005f, mid.Y + perp.Y), Rotation = new Vector3(0, yaw, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
                     }
             }
+        // Straßenende im Bild (Bild-QS R1h: kein Stummel mit Schnittkante): Wendeplatz als runde Asphaltfläche am Endpunkt, wie eine
+        // Sackgasse im Ort; Streifen sind bodenbündig (8 mm), damit keine Stirnseite zu sehen ist
+        foreach (var rd in w.Roads)
+            foreach (var e in new[] { rd.Points[0], rd.Points[^1] })
+                if (area.HasPoint(e))
+                    n.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = rd.Width * 1.1f, BottomRadius = rd.Width * 1.1f, Height = 0.007f, RadialSegments = 40, Material = mat }, Position = new Vector3(e.X, y + 0.0035f, e.Y), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
         return n;
     }
 
@@ -107,7 +113,7 @@ public partial class PoiVorschau : Node3D
     {
         if (_grasWeg || !IsInstanceValid(fahrbahn) || !fahrbahn.IsInsideTree()) return;
         _grasWeg = true;
-        var boxes = fahrbahn.GetChildren().OfType<MeshInstance3D>().Where(m => m.Mesh is BoxMesh).Select(m => (inv: m.GlobalTransform.AffineInverse(), half: ((BoxMesh)m.Mesh).Size / 2)).ToList();
+        var boxes = fahrbahn.GetChildren().OfType<MeshInstance3D>().Where(m => m.Mesh is BoxMesh or CylinderMesh).Select(m => (inv: m.GlobalTransform.AffineInverse(), half: m.Mesh is BoxMesh bm ? bm.Size / 2 : new Vector3(-((CylinderMesh)m.Mesh).TopRadius, 0, 0))).ToList();
         int weg = 0;
         void Walk(Node n)
         {
@@ -118,7 +124,7 @@ public partial class PoiVorschau : Node3D
                     foreach (var (inv, half) in boxes)
                     {
                         var l = inv * g;
-                        if (MathF.Abs(l.X) < half.X + 0.15f && MathF.Abs(l.Z) < half.Z) { mm.SetInstanceTransform(i, new Transform3D(Basis.Identity.Scaled(Vector3.Zero), t.Origin)); weg++; break; }
+                        if (half.X < 0 ? l.X * l.X + l.Z * l.Z < half.X * half.X : MathF.Abs(l.X) < half.X + 0.15f && MathF.Abs(l.Z) < half.Z) { mm.SetInstanceTransform(i, new Transform3D(Basis.Identity.Scaled(Vector3.Zero), t.Origin)); weg++; break; }
                     }
                 }
             foreach (var c in n.GetChildren()) Walk(c);

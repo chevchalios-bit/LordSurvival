@@ -1131,6 +1131,14 @@ public static partial class PoiBlocks
             d.SetShaderParameter("schmutz", 0.9f);
             return d;
         }
+        if (art == "ziegel" && Art.BlockMaterial(BMat.Ziegel) is ShaderMaterial zm)
+        {
+            // verrußter Ziegel: Mauerwerk bleibt lesbar, Tönung linear (blauer gewichtet, damit der Rotstich neutral wird)
+            var d = (ShaderMaterial)zm.Duplicate();
+            d.SetShaderParameter("farbe", new Vector3(c.R, c.G, c.B));
+            d.SetShaderParameter("schmutz", 0.9f);
+            return d;
+        }
         if (art == "koernig")
             return new StandardMaterial3D { AlbedoColor = c, AlbedoTexture = Art.Noise(0.05f, 5, false, 31), NormalEnabled = true, NormalTexture = Art.Noise(0.05f, 5, true, 32), Roughness = rough, Uv1Triplanar = true, Uv1Scale = new Vector3(6, 6, 6) };
         return new StandardMaterial3D { AlbedoColor = c, Roughness = rough };
@@ -1268,9 +1276,26 @@ public static partial class PoiBlocks
                 var f = set.Split(':'); float F(int i) => float.Parse(f[i], System.Globalization.CultureInfo.InvariantCulture);
                 var mi = new MeshInstance3D
                 {
-                    Mesh = new BoxMesh { Size = new Vector3(F(5), F(6), F(7)) }, Position = pos, Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y), 0), Name = "Farbflaeche",
+                    // Form aus dem 10. Feld: "haufen" = flache Kuppe (Asche), "brocken" = kantiger Klumpen (Holzkohle), "scheit" = Rundholz
+                    // längs x; Drehung 11. Feld = Kippung um x in Grad (Brocken/Scheite schräg); sonst Quader
+                    Mesh = (f.Length > 9 ? f[9] : "") switch
+                    {
+                        "haufen" => new SphereMesh { Radius = 0.5f, Height = 1f, RadialSegments = 9, Rings = 4 },
+                        "brocken" => new SphereMesh { Radius = 0.5f, Height = 1f, RadialSegments = 5, Rings = 3 },
+                        "scheit" => new CylinderMesh { TopRadius = 0.5f, BottomRadius = 0.5f, Height = 1f, RadialSegments = 7, Rings = 1 },
+                        _ => new BoxMesh { Size = new Vector3(F(5), F(6), F(7)) },
+                    },
+                    Position = pos, Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y), 0), Name = "Farbflaeche",
                     MaterialOverride = FarbMaterial(f.Length > 8 ? f[8] : "", new Color(F(1), F(2), F(3)), F(4)), VisibilityRangeEnd = 40f,
                 };
+                if (f.Length > 9 && f[9] is "haufen" or "brocken" or "scheit")
+                {
+                    var kipp = f.Length > 10 ? Mathf.DegToRad(F(10)) : 0f;
+                    // Zylinder steht längs y: für Scheite liegend (längs x) drehen, Größe sx = Länge, sy/sz = Durchmesser
+                    var b0 = f[9] == "scheit" ? new Basis(Vector3.Forward, MathF.PI / 2) : Basis.Identity;
+                    var sc = f[9] == "scheit" ? new Vector3(F(6), F(5), F(7)) : new Vector3(F(5), F(6), F(7));
+                    mi.Basis = new Basis(Vector3.Up, MathF.Atan2(dir.X, dir.Y)) * new Basis(Vector3.Right, kipp) * b0 * Basis.FromScale(sc);
+                }
                 st.Root.AddChild(mi);
                 continue;
             }

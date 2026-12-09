@@ -234,20 +234,30 @@ internal static class Musterhaus
         Prop(4.5f, fl + 0.97f, 0.3125f, new Vector3(1.0f, 0.03f, 0.625f), "Kaminlaibung", Mat.Brick);
         // Ober-QS/Bild-QS R1f P1 (Hohlraumregel): gebrauchter Herdkamin – Ruß an Rückwand, Wangen und Decke der Brennzelle (oben dichter), Asche und Glutreste
         // am Boden. Ohne Kollision (Litter), die Brennzelle bleibt frei.
-        void Farbe(float x, float y, float z, float r0, float g0, float b0, float rough, float sx, float sy, float sz, float yaw = 0, string art = "beton")
-            => p.Deko.Add((new Vector3(X0 + x, y, Z0 + z), new Vector2(MathF.Sin(yaw), MathF.Cos(yaw)), FormattableString.Invariant($"farbe:{r0:0.000}:{g0:0.000}:{b0:0.000}:{rough:0.00}:{sx:0.000}:{sy:0.000}:{sz:0.000}:{art}")));
+        void Farbe(float x, float y, float z, float r0, float g0, float b0, float rough, float sx, float sy, float sz, float yaw = 0, string art = "beton", string form = "", float kipp = 0)
+            => p.Deko.Add((new Vector3(X0 + x, y, Z0 + z), new Vector2(MathF.Sin(yaw), MathF.Cos(yaw)), FormattableString.Invariant($"farbe:{r0:0.000}:{g0:0.000}:{b0:0.000}:{rough:0.00}:{sx:0.000}:{sy:0.000}:{sz:0.000}:{art}:{form}:{kipp:0.0}")));
         // Ruß neutral dunkelgrau (sRGB 0,28 ≈ lin 0,065): Rückwand ganz, Wangen und Decke, Boden; Sturzunterseite in der Öffnung
-        Farbe(4.5f, fl + 0.5f, -0.988f, 0.40f, 0.38f, 0.36f, 1f, 0.98f, 0.99f, 0.01f);
-        Farbe(4.012f, fl + 0.5f, -0.5f, 0.38f, 0.36f, 0.34f, 1f, 0.01f, 0.99f, 0.98f);
-        Farbe(4.988f, fl + 0.5f, -0.5f, 0.38f, 0.36f, 0.34f, 1f, 0.01f, 0.99f, 0.98f);
-        Farbe(4.5f, fl + 0.993f, -0.35f, 0.28f, 0.27f, 0.26f, 1f, 0.98f, 0.01f, 1.3f);
+        Farbe(4.5f, fl + 0.5f, -0.988f, 0.30f, 0.34f, 0.44f, 1f, 0.98f, 0.99f, 0.01f, 0, "ziegel");
+        Farbe(4.012f, fl + 0.5f, -0.5f, 0.32f, 0.36f, 0.46f, 1f, 0.01f, 0.99f, 0.98f, 0, "ziegel");
+        Farbe(4.988f, fl + 0.5f, -0.5f, 0.32f, 0.36f, 0.46f, 1f, 0.01f, 0.99f, 0.98f, 0, "ziegel");
+        Farbe(4.5f, fl + 0.993f, -0.35f, 0.30f, 0.34f, 0.44f, 1f, 0.98f, 0.01f, 1.3f, 0, "ziegel");
         // Boden der Brennzelle und der Öffnung bis zur Vorderkante: Ruß mit Aschestaub (körnig, kein sauberer Ziegel)
         Farbe(4.5f, fl + 0.006f, -0.19f, 0.30f, 0.28f, 0.255f, 1f, 0.97f, 0.01f, 1.6f, 0, "koernig");
-        // Asche: flache, unregelmäßige Häufchen (hellgrau, stumpf), Holzkohle: verkohlte Scheite schräg darin
-        foreach (var (ax, az, sx, sz, h, yaw) in new[] { (4.45f, -0.45f, 0.42f, 0.34f, 0.035f, 0.3f), (4.7f, -0.62f, 0.32f, 0.28f, 0.025f, -0.5f), (4.25f, -0.25f, 0.3f, 0.22f, 0.02f, 0.9f), (4.55f, -0.3f, 0.22f, 0.2f, 0.045f, 0.1f) })
-            Farbe(ax, fl + h / 2 + 0.01f, az, 0.31f, 0.30f, 0.29f, 1f, sx, h, sz, yaw, "koernig");
-        foreach (var (cx, cz, len, d, yaw) in new[] { (4.4f, -0.5f, 0.42f, 0.08f, 0.35f), (4.62f, -0.42f, 0.36f, 0.07f, -0.6f), (4.5f, -0.62f, 0.25f, 0.06f, 1.3f) })
-            Farbe(cx, fl + 0.05f, cz, 0.22f, 0.21f, 0.20f, 0.95f, len, d, d, yaw, "koernig");
+        // Asche: viele flache, ineinanderlaufende Kuppen (warmgrau, körnig); Holzkohle: kantige Einzelbrocken und zwei halb verbrannte
+        // Scheitreste schräg in der Asche (Bild-QS R1h: keine Platten, kein Balken)
+        var ar = new Rng(0xA5C4E);
+        for (int i = 0; i < 11; i++)
+        {
+            float ax = 4.18f + (float)ar.Next() * 0.64f, az = -0.82f + (float)ar.Next() * 0.62f, sx = 0.14f + (float)ar.Next() * 0.22f;
+            Farbe(ax, fl + 0.008f, az, 0.36f, 0.34f, 0.31f, 1f, sx, 0.025f + (float)ar.Next() * 0.04f, sx * (0.6f + (float)ar.Next() * 0.5f), (float)ar.Next() * 6.28f, "koernig", "haufen");
+        }
+        for (int i = 0; i < 9; i++)
+        {
+            float cx = 4.25f + (float)ar.Next() * 0.5f, cz = -0.75f + (float)ar.Next() * 0.45f, g = 0.035f + (float)ar.Next() * 0.05f;
+            Farbe(cx, fl + 0.02f + g * 0.25f, cz, 0.13f, 0.125f, 0.12f, 0.9f, g * 1.4f, g * 0.8f, g, (float)ar.Next() * 6.28f, "koernig", "brocken", (float)ar.Next() * 40f - 20f);
+        }
+        Farbe(4.45f, fl + 0.06f, -0.5f, 0.15f, 0.14f, 0.13f, 0.9f, 0.34f, 0.075f, 0.07f, 0.5f, "koernig", "scheit", 6f);
+        Farbe(4.6f, fl + 0.05f, -0.62f, 0.15f, 0.14f, 0.13f, 0.9f, 0.24f, 0.06f, 0.055f, -0.9f, "koernig", "scheit", -4f);
         Furn(p, "Sofa", R(3.4f, 3.6f, 5.6f, 4.5f), 0.85f, S, fl);
         Furn(p, "Sofa", R(0.65f, 1.8f, 1.55f, 2.7f), 0.85f, Wd, fl, "Sessel");
         if (!M("couchtisch_1", 4.5f, fl, 2.5f, S)) Furn(p, "Tisch", R(3.9f, 2.2f, 5.1f, 2.8f), 0.45f, S, fl, "Couchtisch");
