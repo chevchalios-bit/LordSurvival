@@ -40,3 +40,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:53 Berlin: Maßstab #76 R2 FREI (Mündungsunterkante 1,8 cm, QS_CHECK-Angabe stimmt damit; Bau/Welt-„10 cm“ = Oberkante). Warte Code-QS.
 - 9.12. 12:55 Berlin: #70 551d7602 (Daumen R2g, Naht-Lagen aus Regie-Netz) → Bild-QS (von Waffen), Maßstab, Code-QS Delta.
 - 9.12. 12:56 Berlin: #70 551d7602 GESPERRT (Bild-QS P1 Axt seitlich 0,53/0,75 Einstiche Daumenansatz; Keil weg). Maßstab FREI.
+- 9.12. 13:00 Berlin: ENDFREIGABE PR #78 Bewehrung 911344a7 (Code-QS FREI 722e9807, Delta nur QS_CHECK, P frei, konfliktfrei). Kein Bild → kein Discord.
