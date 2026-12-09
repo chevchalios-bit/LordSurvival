@@ -302,7 +302,7 @@ public sealed class Structure
         return m;
     }
 
-    private static Dictionary<(int g, int m), MeshBuilder> BuildArrays(IReadOnlyList<Piece> pieces, HashSet<int> groups)
+    internal static Dictionary<(int g, int m), MeshBuilder> BuildArrays(IReadOnlyList<Piece> pieces, HashSet<int> groups)
     {
         var res = new Dictionary<(int g, int m), MeshBuilder>();
         var white = new Color(1, 1, 1);
@@ -316,6 +316,16 @@ public sealed class Structure
             {
                 int stg = DamageStage(p);
                 int before = b.Count;
+                int tf = Blocks.All[p.ShapeId].TrimFrom;
+                if (tf > 0 && stg == 0 && p.Block >= 0 && p.Block != (int)Blocks.TrimMat)
+                {
+                    // Beiteile (Rinne, Fallrohr) im festen Baustoff Blech, der Rest im Blockbaustoff; angeschlagen bricht die Form als Ganzes im Blockbaustoff
+                    Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(0), 0, tf);
+                    var tkey = (p.Group, 100 + (int)Blocks.TrimMat + (p.Detail ? (p.Innen ? DetailInnenKey : DetailKey) : 0));
+                    if (!res.TryGetValue(tkey, out var tb)) res[tkey] = tb = new MeshBuilder();
+                    Blocks.Mesh(tb, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(0), tf);
+                    continue;
+                }
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
                 if (stg > 0) BlockBreak.Damaged(b, before, p.ShapeId, p.CellOrigin, p.Rot4, p.C, stg, p.Id, StageColor(stg), p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat), HeldSides(p, pieces));   // Krater, dünne oder sehr feine Formen brechen stückweise ab (≤ 8.000 Dreiecke)
             }
