@@ -163,11 +163,16 @@ void fragment() {
 	// Erdflecken je Biom unterschiedlich (QS P2: überall dieselben schwarzen Klumpen): Wald/Aue vom Laub bedeckt, Hochgebirge ohne
 	float erd_anteil = 0.35 * (1.0 - 0.6 * ba.r - 0.5 * ba.b - 0.7 * ba.g - bb.g);
 	float dirt_m = clamp(COLOR.r + smoothstep(0.62, 0.8, g_fl) * buendel * max(erd_anteil, 0.0) * (1.0 - COLOR.g), 0.0, 1.0);   // vorher roher Rauschwert: überall 35 % Erde
-	dirt_m *= 1.0 - dirt_road * smoothstep(0.35, 1.0, wear + (n_mid - 0.5) * 0.5) * 0.85;
-	// Wege (Hofzufahrt, Waldweg, COLOR.r >= 0,6) bleiben auch überwuchert als Erdband lesbar (Stadtplaner/Bild-QS 9.12.):
-	// Mindest-Erde ~0,55, fleckig durchwachsen statt ganz zugewachsen
-	float weg_min = smoothstep(0.5, 0.65, dirt_road) * (0.45 + 0.25 * n_hi);
-	dirt_m = max(dirt_m, weg_min);
+	// Feld-/Waldwege (Ober-QS 9.12.): lesbar über ausgefransten Rand und zwei Fahrspuren, nicht über einen Farbbalken.
+	// COLOR.r fällt im 2-m-Raster von der Wegmitte zum Rand linear ab → dirt_road dient als Abstand zur Mitte.
+	// Verschleiß (COLOR.b) lässt Gras auf dem Mittelstreifen, in den Spuren fleckig und von den Rändern hereinwachsen.
+	float weg_e = dirt_road + (n_mid - 0.5) * 0.45 + (g_hi - 0.5) * 0.22;                  // ausgefranster Rand
+	float weg_rand = smoothstep(0.22, 0.5, weg_e);
+	float weg_mitte = smoothstep(0.66, 0.8, weg_e) * smoothstep(0.15, 0.55, wear);         // Grasmittelstreifen bei alten Wegen
+	float weg_wuchs = smoothstep(0.35, 1.0, wear + (n_mid - 0.5) * 0.5) * smoothstep(0.45, 0.75, g_hi) * 0.8;   // Grasflecken in den Spuren
+	float weg = weg_rand * (1.0 - weg_mitte * 0.85) * (1.0 - weg_wuchs);
+	float weg_maske = smoothstep(0.08, 0.3, dirt_road);
+	dirt_m = mix(dirt_m, max(weg, dirt_m * (1.0 - weg_maske)), weg_maske);
 	vec3 c = mix(grass, dirt, dirt_m);
 	float s_rough = 0.93;
 	vec3 s_n = vec3(0.0, 0.0, 1.0);
@@ -196,7 +201,8 @@ void fragment() {
 		w[7] = ba.a + bb.g * 0.6;
 		// Feldwege und offene Erde: Erde
 		for (int i = 0; i < 8; i++) w[i] *= 1.0 - dirt_m;
-		w[6] += dirt_m;
+		w[6] += dirt_m * (1.0 - 0.5 * weg_maske);
+		w[4] += dirt_m * 0.5 * weg_maske;   // Wege trockener und heller als Schlammflecken (näher am Umgebungsboden)
 		// zwei stärkste Lagen
 		int i1 = 0, i2 = 1;
 		if (w[1] > w[0]) { i1 = 1; i2 = 0; }
