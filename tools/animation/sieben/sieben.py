@@ -24,6 +24,7 @@ SWIVEL = os.environ.get('SWIVEL', '0') == '1'; SWV = [None]
 TW0_ = TW; SWIVEL0_ = SWIVEL
 ROLL_FREI = os.environ.get('ROLL_FREI', '0') == '1'; RFV = [None]; RF_POL = os.environ.get('RF_POL', 'hand'); HKMAX = float(os.environ.get('HKMAX', '0.2'))
 WMAX = float(os.environ.get('WMAX', '0'))  # R2: Handgelenk-Grenze rechts (Grad, Spiel-Definition), 0 = aus
+WMAX0_ = WMAX
 NPALM = Vector((-0.67735, 0.50558, 0.5344))
 REICH = float(os.environ.get('REICH', '0.96')); ZUGMAX = float(os.environ.get('ZUGMAX', '45'))
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -108,6 +109,7 @@ po = bpy.data.objects.new('pol', None); sc.collection.objects.link(po)
 mess_alle = {}; bahnen = {}
 for c7, neu in PAARE:
     SWV[0] = None; RFV[0] = None
+    WMAX = float(os.environ['WMAX_RUHE']) if (os.environ.get('WMAX_RUHE') and neu.endswith('_ruhe')) else WMAX0_
     TW = float(TW_MAP.get(c7.split('_')[1], TW0_)); SWIVEL = c7.split('_')[1] in SW_SET if SW_SET else SWIVEL0_
     frs = K7[c7]['frames']; act = bpy.data.actions.new(neu); act.use_fake_user = True
     ad.action = None; mess = []; bahn_neu = []
