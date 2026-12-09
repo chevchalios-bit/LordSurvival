@@ -43,7 +43,7 @@ internal static class MusterhausAussen
         {
             if (ohneErde && art == "erde") return;
             // Bild-QS A2 P1: wo das Gelände schon Erde/Weg ist (DirtMask/RoadMask der Welt), kein zusätzliches Erd-Decal (dessen Textur zeigte weiße Pixel)
-            if (art == "erde" && (w.DirtMask(X0 + x, Z0 + z) > 0.35f || w.RoadMask(X0 + x, Z0 + z) > 0.1f)) return;
+            if (art == "erde" && (w.DirtMask(X0 + x, Z0 + z) > 0.85f || w.RoadMask(X0 + x, Z0 + z) > 0.5f)) return;
             p.Deko.Add((new Vector3(X0 + x, u.Ground(X0 + x, Z0 + z), Z0 + z), new Vector2(nx, nz), FormattableString.Invariant($"{art}:{a:0.00}:{h:0.00}")));
         }
 
