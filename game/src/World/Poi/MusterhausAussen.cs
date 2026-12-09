@@ -383,16 +383,44 @@ internal static class MusterhausAussen
         // ---- Dachrinnen und Fallrohre (§7, Katalogformen PR #76): an beiden Traufen, Fallrohr an jedem Rinnenende
         var auslaeufe = Rinnen(p);
 
-        // ---- Haustechnik-Anker (§7). Nur Daten, gezeichnet wird erst mit freien Modellen/Blöcken.
+        // ---- Haustechnik (§7). Freigegebene Modelle (Ober-QS 9.12.: klima_wand/_rost, sat_schuessel, zaehlerkasten) hängen mit der Rückseite
+        // 0,5 cm vor der Außenwand (Wandfläche der dünnen Wand bei 0,375 m der Wandzelle); übrige Arten bleiben Anker (Daten), bis Modelle frei sind.
         Anker.Clear();
         Vector3 A(float x, float y, float z) => new(X0 + x, y, Z0 + z);
         float g(float x, float z) => u.Ground(X0 + x, Z0 + z);
-        // Klimagerät: 0–2 je Wohnhaus, unter einem Seitenfenster auf Konsole am Boden (nicht auf der Einfahrtseite bei den Tonnen)
+        int ye = p.Yg + Musterhaus.Geschoss + StoreyCells - 1;   // Traufzeile (Dachüberstand mit Rinne)
+        // Wandgerät setzen: seite 0 links (−x), 1 rechts (+x), 2 hinten (−z); entlang = örtliche z (Seiten) bzw. x (hinten); halbe Tiefe des Modells
+        void Wandteil(string datei, int seite, float entlang, float y, float halbeTiefe)
+        {
+            var n = seite == 0 ? new Vector2(-1, 0) : seite == 1 ? new Vector2(1, 0) : new Vector2(0, -1);
+            float face = seite == 0 ? 0.375f : seite == 1 ? W + 0.625f : 0.375f;
+            float d = face + (seite == 1 ? 1 : -1) * (halbeTiefe + 0.005f);
+            var at = seite == 2 ? A(entlang, y, d) : A(d, y, entlang);
+            p.Deko.Add((at, n, "m:" + datei));
+            Anker.Add((datei, at, n));
+        }
+        float WandFuss(int seite, float entlang)   // höchstes Gelände 0,05–0,6 m vor der Wand über die Breite (Hang: Unterkante gilt überall)
+        {
+            float face = seite == 0 ? 0.375f : seite == 1 ? W + 0.625f : 0.375f, o = seite == 1 ? 1 : -1, hi = float.MinValue;
+            foreach (float d in new[] { 0.05f, 0.3f, 0.6f })
+                foreach (float t in new[] { -0.25f, 0f, 0.25f })
+                    hi = MathF.Max(hi, seite == 2 ? g(entlang + t, face + o * d) : g(face + o * d, entlang + t));
+            return hi;
+        }
+        // Klimagerät: 0–2 je Wohnhaus, an Wandhalter zwischen den Fenstern (Fensterfaschen/Läden frei), nicht auf der Einfahrtseite (Tonnen, Zählerkasten)
         int klima = rv.Int(0, 3);
-        var klimaPlatz = new List<(float x, float z, float nx)> { (driveRight ? -0.35f : W + 0.95f, 2.5f, driveRight ? -1f : 1f), (driveRight ? -0.35f : W + 0.95f, 7.5f, driveRight ? -1f : 1f), (2.5f, -0.35f, 0f) };
-        for (int i = 0; i < klima; i++) { var (x, z, nx) = klimaPlatz[i]; Anker.Add(("klima", A(x, g(x, z), z), nx == 0 ? new Vector2(0, -1) : new Vector2(nx, 0))); }
-        // Zählerkasten neben der Haustür an der Einfahrtseitenwand, Gasflasche hinten neben der Hintertür, Außenwasserhahn hinten, Außenleuchte an der Tür
-        Anker.Add(("zaehlerkasten", A(driveRight ? W + 0.625f : 0.375f, p.Yg + 1.5f, 9.2f), new Vector2(side, 0)));
+        int kSeite = driveRight ? 0 : 1;
+        var klimaPlatz = new List<(int seite, float entlang)> { (kSeite, 5.0f), (2, 4.5f) };   // Seite zwischen Fenster z 2/7, hinten zwischen Fenster x 2 und Gartentür x 6
+        for (int i = 0; i < klima; i++)
+        {
+            var (sd, e) = klimaPlatz[i];
+            Wandteil(rv.Chance(0.5) ? "klima_wand_rost" : "klima_wand", sd, e, p.Yg + 0.3f, 0.187f);   // Gerät ~0,8–1,2 m über Fußboden, über dem Sockel
+        }
+        // Zählerkasten neben der Haustür an der Einfahrtseitenwand. Auflage M-44: Unterkante ≥ 1,5 m über Gelände (Wetterkopf ≥ 3,5 m)
+        {
+            int zs = driveRight ? 1 : 0; float e = 9.2f;
+            Wandteil("zaehlerkasten", zs, e, MathF.Max(WandFuss(zs, e) + 1.5f, p.Yg + 0.05f), 0.115f);
+        }
         Anker.Add(("gasflasche", A(7.6f, g(7.6f, -0.35f), -0.35f), new Vector2(0, -1)));
         Anker.Add(("wasserhahn", A(1.0f, p.Yg + 0.4f, 0.375f), new Vector2(0, -1)));
         Anker.Add(("aussenleuchte", A(5.3f, p.Yg + 2.1f, D + 0.625f), new Vector2(0, 1)));
@@ -404,7 +432,8 @@ internal static class MusterhausAussen
             var at = ap + new Vector3(an.X, 0, an.Y) * 0.3f;
             Anker.Add(("regentonne", new Vector3(at.X, u.Ground(at.X, at.Z), at.Z), an));
         }
-        if (rv.Chance(0.45)) Anker.Add(("satellitenschuessel", A(W + 0.625f, p.Yg + Musterhaus.Geschoss + 2.2f, 8.5f), new Vector2(1, 0)));
+        // Satellitenschüssel rechts am OG zwischen den Fenstern z 2/7, Oberkante 5 cm unter der Traufzeile (frei unter Überstand und Rinne)
+        if (rv.Chance(0.45)) Wandteil("sat_schuessel", 1, 5.0f, ye - 0.95f, 0.413f);
         if (rv.Chance(0.35)) Anker.Add(("antenne", A(W / 2f, float.NaN, D / 2f), Vector2.Zero));   // Firsthöhe kommt vom Dach (POI-Designer)
         // Solarpanel etwa jedes 4. Haus auf der Süddachfläche, kleines Windrad nur auf Einzelhäusern im Außenbereich (Ortsrand)
         if (rv.Chance(0.25)) Anker.Add(("solarpanel", A(W / 2f, float.NaN, D / 2f), Vector2.Zero));
