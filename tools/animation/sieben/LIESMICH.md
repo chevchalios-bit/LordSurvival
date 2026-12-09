@@ -31,3 +31,8 @@ Die Rohdaten (Unity-YAML) liegen nur auf Lords PC unter `I:\LordSurvival\_quelle
 - `treffer.py`: Trefferbild = erstes Bild ab der schnellsten Spitze mit Waffenkopf im Ich-Bild.
 - 7DtD-PipeBaton hält den Stiel nach hinten (Waffenachse zeigt im Schlag zum Auge) → keine Rohr-Clips mehr, Rohr nimmt die Keulen-Clips.
 - Spieltests: `r2_lauf.sh` (LS_STIEL_DREH als Ausgleich).
+
+## R3 (9.12., Bild-QS/Ober-QS: Einhänder Handgelenk ≤30° ohne Ausnahme)
+- Einhänder `WMAX=30`, Beidhänder 45. Schläger: `ROLL_MAP Bat=300` (Handfläche im Ausholen ≤ +0,17), `TW_MAP=Bat=1.0` (ganze Handdrehung in den Unterarm, kein Bonbon-Knick am Handgelenk), `SWIVEL_NUR=Bat` (Ellbogen um Schulter-Hand-Achse gegen Hautverdrehung). Axt `ROLL_MAP Axe=290` (Handfläche ≤ +0,23).
+- clip_stiel_dreh: Keule/Rohr/Machete +30, Schläger +60, Axt 160, Hammer 150.
+- `ROLL_FREI`/`RF_POL` (freie Handrolle je Bild) ausprobiert, verworfen (Handfläche zur Kamera).

@@ -16,8 +16,13 @@ FINGER = os.environ.get('FINGER', '0') == '1'
 MI = Vector(map(float, os.environ.get('MI', '-0.04443,0.0687,0.01337').split(',')))
 AX = Vector(map(float, os.environ.get('AX', '0.6919,0.191,0.69628').split(','))).normalized()
 ROLL = math.radians(float(os.environ.get('ROLL', '0')))  # R2: rechte Hand um die Stielachse gedreht (Waffe dreht im Spiel per clip_stiel_dreh zurück)
+TW_MAP = dict(x.split('=') for x in os.environ.get('TW_MAP', '').split(',') if x)
+SW_SET = set(x for x in os.environ.get('SWIVEL_NUR', '').split(',') if x)
 ROLL_MAP = {k: math.radians(float(v)) for k, v in (x.split('=') for x in os.environ.get('ROLL_MAP', '').split(',') if x)}  # je 7DtD-Waffe, z. B. Club=330
 L_FEST = os.environ.get('L_FEST', '0') == '1'  # R2: Einhänder: linker Arm bleibt in der Ruhelage (außerhalb des Ich-Bilds)
+SWIVEL = os.environ.get('SWIVEL', '0') == '1'; SWV = [None]
+TW0_ = TW; SWIVEL0_ = SWIVEL
+ROLL_FREI = os.environ.get('ROLL_FREI', '0') == '1'; RFV = [None]; RF_POL = os.environ.get('RF_POL', 'hand'); HKMAX = float(os.environ.get('HKMAX', '0.2'))
 WMAX = float(os.environ.get('WMAX', '0'))  # R2: Handgelenk-Grenze rechts (Grad, Spiel-Definition), 0 = aus
 NPALM = Vector((-0.67735, 0.50558, 0.5344))
 REICH = float(os.environ.get('REICH', '0.96')); ZUGMAX = float(os.environ.get('ZUGMAX', '45'))
@@ -102,6 +107,8 @@ zi = bpy.data.objects.new('ziel', None); sc.collection.objects.link(zi)
 po = bpy.data.objects.new('pol', None); sc.collection.objects.link(po)
 mess_alle = {}; bahnen = {}
 for c7, neu in PAARE:
+    SWV[0] = None; RFV[0] = None
+    TW = float(TW_MAP.get(c7.split('_')[1], TW0_)); SWIVEL = c7.split('_')[1] in SW_SET if SW_SET else SWIVEL0_
     frs = K7[c7]['frames']; act = bpy.data.actions.new(neu); act.use_fake_user = True
     ad.action = None; mess = []; bahn_neu = []
     for i, fr in enumerate(frs):
@@ -155,7 +162,26 @@ for c7, neu in PAARE:
             if d_.length > REICH * Lg:
                 klemm = d_.length - REICH * Lg; W = wp('upperarm_' + s) + d_.normalized() * REICH * Lg
             Sv = wp('upperarm_' + s); mid = (Sv + W) / 2
-            if POL == 'hand':
+            if ROLL_FREI and s == 'r':
+                # R3 (runder Stiel): Handrolle je Bild frei um den Stiel: Hautverdrehung + Handgelenk + Handfläche klein, stetig
+                G_ = W + Rh @ MI; ax_ = (Rh @ AX).normalized(); best = None
+                ik_ = P['lowerarm_r'].constraints.new('IK'); ik_.target = zi; ik_.chain_count = 2; ik_.pole_target = po; ik_.pole_angle = math.radians(-90)
+                cr_ = P['hand_r'].constraints.new('COPY_ROTATION'); cr_.target = zi
+                for dg in range(-120, 121, 10):
+                    R_ = Quaternion(ax_, math.radians(dg)).to_matrix() @ Rh; W_ = G_ - R_ @ MI
+                    zi.matrix_world = Matrix.Translation(W_) @ R_.to_4x4()
+                    Ei_ = (E7 if RF_POL == '7' else W_ - R_.col[1].normalized() * P['lowerarm_r'].length); po.location = Ei_ + (Ei_ - (Sv + W_) / 2).normalized() * 0.3; upd()
+                    w_ = lambda a: abs((a + math.pi) % (2 * math.pi) - math.pi)
+                    lh = arm.convert_space(pose_bone=P['hand_r'], matrix=P['hand_r'].matrix, from_space='POSE', to_space='LOCAL').to_quaternion().to_swing_twist('Y')[1]
+                    ll = arm.convert_space(pose_bone=P['lowerarm_r'], matrix=P['lowerarm_r'].matrix, from_space='POSE', to_space='LOCAL').to_quaternion().to_swing_twist('Y')[1]
+                    u_ = (wp('hand_r') - wp('lowerarm_r')).normalized(); m_ = (wp('middle_01_r') - wp('hand_r')).normalized(); bend = math.degrees(u_.angle(m_))
+                    Hm_ = wm('hand_r'); hk_ = (Hm_.to_3x3() @ NPALM).normalized().dot((auge - Hm_.translation).normalized())
+                    c_ = math.degrees(w_(lh) + w_(ll)) + 4 * max(0.0, bend - (WMAX - 3 if WMAX else 40)) + 300 * max(0.0, hk_ - HKMAX) + (0.8 * abs(dg - RFV[0]) if RFV[0] is not None else 0.1 * abs(dg))
+                    if best is None or c_ < best[0]: best = (c_, dg, R_, W_)
+                P['lowerarm_r'].constraints.remove(ik_); P['hand_r'].constraints.remove(cr_)
+                for pb in (P['upperarm_r'], P['lowerarm_r'], P['hand_r']): pb.matrix_basis = ruhe[pb.name]
+                upd(); RFV[0] = best[1]; Rh = best[2]; W = best[3]; zi.matrix_world = Matrix.Translation(W) @ Rh.to_4x4(); mid = (Sv + W) / 2
+            if POL == 'hand' and not (ROLL_FREI and s == 'r' and RF_POL == '7'):
                 # Ellbogen auf die Seite der Handrichtung (Handgelenk möglichst gerade), statt 7DtD-Ellbogen
                 hy_ = Rh.col[1].normalized(); Ei = W - hy_ * P['lowerarm_' + s].length
                 po.location = Ei + (Ei - mid).normalized() * 0.3
@@ -164,6 +190,18 @@ for c7, neu in PAARE:
             ik = P['lowerarm_' + s].constraints.new('IK'); ik.target = zi; ik.chain_count = 2; ik.pole_target = po; ik.pole_angle = math.radians(-90)
             cr = P['hand_' + s].constraints.new('COPY_ROTATION'); cr.target = zi
             upd()
+            if SWIVEL and s == 'r':
+                # R3: Ellbogen um die Achse Schulter-Hand schwenken: Hautverdrehung (Hand+Unterarm) klein, Handgelenk <= WMAX
+                p0 = po.location.copy(); axs = (W - Sv).normalized(); best = None
+                for dg in range(-90, 91, 10):
+                    po.location = Sv + Quaternion(axs, math.radians(dg)).to_matrix() @ (p0 - Sv); upd()
+                    lh = arm.convert_space(pose_bone=P['hand_r'], matrix=P['hand_r'].matrix, from_space='POSE', to_space='LOCAL').to_quaternion().to_swing_twist('Y')[1]
+                    ll = arm.convert_space(pose_bone=P['lowerarm_r'], matrix=P['lowerarm_r'].matrix, from_space='POSE', to_space='LOCAL').to_quaternion().to_swing_twist('Y')[1]
+                    w_ = lambda a: abs((a + math.pi) % (2 * math.pi) - math.pi)
+                    u_ = (wp('hand_r') - wp('lowerarm_r')).normalized(); m_ = (wp('middle_01_r') - wp('hand_r')).normalized(); bend = math.degrees(u_.angle(m_))
+                    c_ = math.degrees(w_(lh) + w_(ll)) + 4 * max(0.0, bend - (WMAX - 3 if WMAX else 40)) + 0.2 * abs(dg) + (0.5 * abs(dg - SWV[0]) if SWV[0] is not None else 0)
+                    if best is None or c_ < best[0]: best = (c_, dg)
+                SWV[0] = best[1]; po.location = Sv + Quaternion(axs, math.radians(best[1])).to_matrix() @ (p0 - Sv); upd()
             vis = {n: arm.convert_space(pose_bone=P[n], matrix=P[n].matrix, from_space='POSE', to_space='LOCAL') for n in ('upperarm_' + s, 'lowerarm_' + s, 'hand_' + s)}
             P['lowerarm_' + s].constraints.remove(ik); P['hand_' + s].constraints.remove(cr)
             for n, m in vis.items(): P[n].matrix_basis = m
