@@ -128,6 +128,23 @@ public partial class PoiVorschau : Node3D
         }
         if (hang && best.w != null) { (w, pick, seed) = best; GD.Print($"PoiVorschau Hang: Gefälle {bestSlope:0.00} m über den Grundriss"); }
         if (pick.b == null) { GD.PrintErr($"PoiVorschau: kein {kind} {state}"); return; }
+        if (muster)
+        {
+            // S-Straße Lageplan: Straßenpunkte bis 30 m um den Grundriss, örtlich zur Grundrissecke (x0, z0) des Musterhauses
+            var fpc = pick.b.Footprint; var near = new List<string>(); float rbest = 1e9f; int side = -1;
+            foreach (var rd in w.Roads)
+                for (int i = 0; i < rd.Points.Count; i++)
+                {
+                    var q = rd.Points[i];
+                    if (fpc.Grow(30f).HasPoint(q)) near.Add(FormattableString.Invariant($"{q.X - fpc.Position.X:0.0},{q.Y - fpc.Position.Y:0.0},{rd.Width:0.0}{(i == rd.Points.Count - 1 ? ";" : "")}"));
+                    if (i == 0) continue;
+                    var a0 = rd.Points[i - 1]; var dd = q - a0; var cc = fpc.GetCenter();
+                    float t = dd.LengthSquared() < 1e-4f ? 0 : Math.Clamp((cc - a0).Dot(dd) / dd.LengthSquared(), 0, 1);
+                    var hit = a0 + dd * t; float dist = hit.DistanceTo(cc);
+                    if (dist < rbest) { rbest = dist; var o = hit - cc; side = MathF.Abs(o.X) * fpc.Size.Y > MathF.Abs(o.Y) * fpc.Size.X ? (o.X > 0 ? 1 : 3) : (o.Y > 0 ? 2 : 0); }
+                }
+            GD.Print($"PoiVorschau Lageplan: nächste Straße Seite {side} in {rbest:0.0} m von der Grundrissmitte; Punkte {string.Join(" ", near)}");
+        }
         if (muster) { Musterhaus.Prepare(pick.b); GD.Print($"PoiVorschau Musterhaus: Straßenseite laut Generator {Musterhaus.OrigDoorSide}, Haustür Seite {pick.b.DoorSide}"); }
         var st = new Structure(77, "POI", 5);
         PoiBlocks.PreviewPlinth = hang ? null : Sockel;
