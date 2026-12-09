@@ -910,34 +910,6 @@ public sealed partial class WorldGen
     private int TryPlace(Rng r, SettlementType type, int count, float rMin, float rMax, float gap, float spread)
     {
         int placed = 0, fails = 0;
-        if (L26 && type == SettlementType.City && count > 0)
-        {
-            // ls-gen-2.5: die Stadt braucht viel ebenen Platz; besten Bauplatz aus vielen Kandidaten wählen statt den ersten
-            Vector2 best = default; float bestRel = float.MaxValue, bestRad = 0; int cMtn = 0, cLake = 0, cWet = 0;
-            for (int t = 0; t < 800; t++)
-            {
-                _cityLakeStrict = t < 400;   // zweite Runde: tiefer liegende Seen in der Nähe erlaubt
-                float rad = r.Range(rMin, rMax);
-                float sp2 = MathF.Max(spread, Half * 0.62f);
-                var p = new Vector2(r.Range(-sp2, sp2), r.Range(-sp2, sp2));
-                if (!Free(p, rad, gap) || Land.MountainAt(p.X, p.Y) > 0.45f) { cMtn++; continue; }
-                int wet = LandWetCount(p, rad + 130f);   // Bäche dürfen am Stadtrand vorbeifließen, kosten aber
-                if (wet > 6) { if (wet == 99) cLake++; else cWet++; continue; }
-                var (lo, hi) = LandRelief(p, rad);
-                float score = hi - lo + wet * 25f;
-                if (score < bestRel) { bestRel = score; best = p; bestRad = rad; }
-                if (t == 399 && bestRel < 180f) break;   // erste Runde reicht
-            }
-            if (bestRel < float.MaxValue)   // die Stadt gibt es in jeder Welt; im Bergland liegt sie eben am Hang
-            {
-                var s = new Settlement { Id = Settlements.Count, Type = type, Pos = best, Radius = bestRad, Name = MakeName(r) };
-                s.BaseHeight = RawHeight(best.X, best.Y);
-                Settlements.Add(s);
-                Log.AppendLine($"Stadt: bester von 400 Bauplätzen, Wertung {bestRel:0} (Höhenunterschied + 25 je nasse Probe)");
-                return 1;
-            }
-            Log.AppendLine($"Stadt: kein Bauplatz (Gebirge {cMtn}, See {cLake}, nass {cWet}, beste Wertung {bestRel:0})");
-        }
         while (placed < count && fails < 600)
         {
             float rad = r.Range(rMin, rMax);

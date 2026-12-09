@@ -10,7 +10,6 @@
   <ItemGroup>
     <Compile Include="../../game/src/Core/Rng.cs" />
     <Compile Include="../../game/src/World/Landscape.cs" />
-    <Compile Include="../../game/src/World/Landscape25.cs" />
     <Compile Include="../../game/src/World/Biomes.cs" />
   </ItemGroup>
 </Project>
