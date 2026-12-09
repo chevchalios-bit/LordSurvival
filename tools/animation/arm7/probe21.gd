@@ -53,7 +53,9 @@ func _ready():
 			if OS.get_environment("P21_SEITE_L") != "":
 				var hl: Vector3 = sk.global_transform * sk.get_bone_global_pose(sk.find_bone("hand_l")).origin
 				ziel = (hp + hl) * 0.5
-			obs.global_position = cam.global_transform * (cam.to_local(ziel) + Vector3(0.55, 0.15, -0.15) * (1.8 if OS.get_environment("P21_SEITE_L") != "" else (0.3 if OS.get_environment("P21_NAH") != "" else 1.0))); obs.look_at(ziel, Vector3.UP); obs.current = true
+			obs.global_position = cam.global_transform * (cam.to_local(ziel) + Vector3(0.55, 0.15, -0.15) * (1.8 if OS.get_environment("P21_SEITE_L") != "" else (0.3 if OS.get_environment("P21_NAH") != "" else 1.0))); obs.look_at(ziel, Vector3.UP)
+			if OS.get_environment("P21_ZOOM") != "":
+				obs.global_position = cam.global_position; obs.fov = float(OS.get_environment("P21_ZOOM")); obs.look_at(hp + cam.global_transform.basis * Vector3(-0.03, -0.035, 0), Vector3.UP); obs.current = true
 			for i in 6: await get_tree().process_frame
 			RenderingServer.force_draw()
 			get_viewport().get_texture().get_image().save_png("%s/%s_%s_seite.png" % [out, cn, t])
