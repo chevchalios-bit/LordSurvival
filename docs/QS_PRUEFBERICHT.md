@@ -52,3 +52,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:37 Berlin: R2b Maßstab-Auflage erfüllt (Blick −65° ok) → R2b Bild+Maßstab FREI. #70 nächste Runde braucht: Einbau-Bild Glättung, Seitenbilder 0,7/0,85 Axt+Hammer ganze untere Hand, Übergang Ruhe→Schlag, R2b-Datei.
 - 9.12. 11:38 Berlin: PR #73 R2 GESPERRT (Bild-QS: P1 Pfützen matte Platten, P1 Neurender k2-Bilder fehlt; P2 Kies hell, Laub, Regentropfen-Stäbe VFX).
 - 9.12. 11:39 Berlin: Code-QS PR #73 R2 24a8beb7 FREI (weg_test Standard 0, nur Vorschau setzt ihn, keine Mehrkosten). Bleibt gesperrt durch Bild-QS.
+- 9.12. 11:39 Berlin: Bild-QS Regie-Seitenbilder untere Hand (Clip pur) FREI: Regie-Stand an beiden Axt-P1 sauber. #70 bleibt gesperrt bis Einbau-Bild (Spiel-IK + geglättetes glb).
