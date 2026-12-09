@@ -29,7 +29,7 @@ public static class DekoModelle
         using var f = Godot.FileAccess.Open(Index, Godot.FileAccess.ModeFlags.Read);
         using var doc = JsonDocument.Parse(f.GetAsText());
         foreach (var kv in doc.RootElement.GetProperty("poi_namen").EnumerateObject())
-            _names[kv.Name] = kv.Value.EnumerateArray().Select(e => (e[0].GetString(), e[1].GetInt32())).ToList();
+            _names[kv.Name] = kv.Value.EnumerateArray().Select(e => (e[0].GetString(), (int)Math.Round(e[1].GetDouble()))).ToList();
         foreach (var kv in doc.RootElement.GetProperty("teile").EnumerateObject())
         {
             var m = kv.Value.GetProperty("masse_m").EnumerateArray().Select(x => x.GetSingle()).ToArray();
