@@ -66,3 +66,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 13:48 Berlin: PR #79 Haus-Kennung CUSTOM0.g (Block-Designer bcbb1149, inkl. TA-Shader 1b11eb6b) gegen Lackwechsel-P1 eingegangen. Angefragt: Bild-QS, Leistungsprüfer (Papierurteil, ~16 MB/Stadt +9 %), Code-QS informiert der Block-Designer selbst.
 - 9.12. 13:48 Berlin: main ccec97dd = 1ed0b4e7 + #74 0c2457eb geprüft: Eltern richtig, merge-tree TREE_OK, keine .uid. Discord 411–415 gesendet.
 - 9.12. 13:49 Berlin: #79 Bild-QS: Lack über Zellgrenze FREI, kein Verlust FREI (6,4 % = Abplatzmaske neuer Zufall); Nachbarhaus-Unterschied UNGEPRÜFT → Bild 2 Holzhäuser nachfordern (Block-Designer). Wartet zusätzlich Leistungsprüfer + Code-QS.
+- 9.12. 13:49 Berlin: Möbel R5 GESPERRT (Bild-QS 4/4 P1: Küche/Esstisch/Kühlschrank aufgemalte Kantenlinien, Bett verzogen; Decke 337k→64k FREI). Maßstab FREI, Bau/Welt Bett P1. An Asset-Verteiler.
