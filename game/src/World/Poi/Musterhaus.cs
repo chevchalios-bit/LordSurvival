@@ -241,10 +241,11 @@ internal static class Musterhaus
         Farbe(4.012f, fl + 0.5f, -0.5f, 0.30f, 0.29f, 0.28f, 1f, 0.01f, 0.99f, 0.98f);
         Farbe(4.988f, fl + 0.5f, -0.5f, 0.30f, 0.29f, 0.28f, 1f, 0.01f, 0.99f, 0.98f);
         Farbe(4.5f, fl + 0.993f, -0.35f, 0.28f, 0.27f, 0.26f, 1f, 0.98f, 0.01f, 1.3f);
-        Farbe(4.5f, fl + 0.006f, -0.5f, 0.30f, 0.29f, 0.28f, 1f, 0.98f, 0.01f, 0.98f);
+        // Boden der Brennzelle und der Öffnung bis zur Vorderkante: Ruß mit Aschestaub (körnig, kein sauberer Ziegel)
+        Farbe(4.5f, fl + 0.006f, -0.19f, 0.20f, 0.195f, 0.19f, 1f, 0.97f, 0.01f, 1.6f, 0, "koernig");
         // Asche: flache, unregelmäßige Häufchen (hellgrau, stumpf), Holzkohle: verkohlte Scheite schräg darin
-        foreach (var (ax, az, sx, sz, h, yaw) in new[] { (4.45f, -0.45f, 0.55f, 0.45f, 0.035f, 0.3f), (4.7f, -0.62f, 0.32f, 0.28f, 0.025f, -0.5f), (4.25f, -0.25f, 0.3f, 0.22f, 0.02f, 0.9f), (4.55f, -0.3f, 0.22f, 0.2f, 0.045f, 0.1f) })
-            Farbe(ax, fl + h / 2 + 0.01f, az, 0.40f, 0.39f, 0.37f, 1f, sx, h, sz, yaw, "koernig");
+        foreach (var (ax, az, sx, sz, h, yaw) in new[] { (4.45f, -0.45f, 0.42f, 0.34f, 0.035f, 0.3f), (4.7f, -0.62f, 0.32f, 0.28f, 0.025f, -0.5f), (4.25f, -0.25f, 0.3f, 0.22f, 0.02f, 0.9f), (4.55f, -0.3f, 0.22f, 0.2f, 0.045f, 0.1f) })
+            Farbe(ax, fl + h / 2 + 0.01f, az, 0.31f, 0.30f, 0.29f, 1f, sx, h, sz, yaw, "koernig");
         foreach (var (cx, cz, len, d, yaw) in new[] { (4.4f, -0.5f, 0.42f, 0.08f, 0.35f), (4.62f, -0.42f, 0.36f, 0.07f, -0.6f), (4.5f, -0.62f, 0.25f, 0.06f, 1.3f) })
             Farbe(cx, fl + 0.05f, cz, 0.22f, 0.21f, 0.20f, 0.95f, len, d, d, yaw, "koernig");
         Furn(p, "Sofa", R(3.4f, 3.6f, 5.6f, 4.5f), 0.85f, S, fl);
