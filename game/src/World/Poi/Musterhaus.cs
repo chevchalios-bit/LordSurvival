@@ -333,34 +333,61 @@ internal static class Musterhaus
         // Hof: 3 m seitlich, 6 m vor der Veranda (Vorgarten), 8 m hinten (Garten); Einfahrt links (x −3 … 0)
         int fx0 = -4, fx1 = W + 3, fz0 = -9, fz1 = D + 2 + 6;
         int gate = 6;   // Gartentor vor der Haustür
-        int latten = Blocks.Find("lz_8_6_1_m"), corner = Blocks.Find("lze_8");   // Lord 9.12.: Zaun an allen Ecken verbunden (Eckstück statt Feld)
+        // Lord 9.12. (Nachtrag S-Anschluss): Zaun an allen Ecken verbunden und auf dem Boden. Felder „am Rand“ (Latten an der Außenkante der Zelle),
+        // Ecken lze_8 (beide Schenkel an der Außenkante), dadurch treffen sich die Lattenlinien in jeder Ecke ohne Spalt.
+        int latten = Blocks.Find("lz_8_6_1_r"), corner = Blocks.Find("lze_8");
         var plotRect = new Rect2(V(fx0, fz0), new Vector2(fx1 - fx0, fz1 - fz0));
+        var zaunY = new Dictionary<(int, int), int>();
+        bool Offen(int side, int lx, int lz) => side == 2 && (lx == gate || lx >= -3 && lx <= -1);   // Gartentor, Einfahrt
         for (int side = 0; side < 4; side++)
         {
             var f = new LandBau.Frame(p.X0 + fx0, p.Z0 + fz0, p.X0 + fx1, p.Z0 + fz1, side);
+            var o = f.Out; var uu = f.U;
+            int prevY = int.MinValue;
             for (int k = 0; k <= f.Wu; k++)
             {
                 var c = f.At(k, 0);
                 int lx = c.x - p.X0, lz = c.z - p.Z0;
-                if (side == 2 && (lx == gate || lx >= -3 && lx <= -1)) continue;            // Gartentor, Einfahrt
-                if (side == 0 && lx >= 5 && lx <= 6 && false) continue;
-                if (side == 1 && lz >= 2 && lz <= 3) continue;                              // Lücke: Feld fehlt (Verfall)
-                float h = u.Ground(c.x + 0.5f, c.z + 0.5f);
-                int y = (int)MathF.Ceiling(h - 0.25f);
-                if (k == 0 || k == f.Wu) continue;   // Ecken unten eigens
-                Put(p, c.x, y, c.z, (BShape)latten, BMat.Holz, f.WallRot(true), Part.Gelaender);
+                if (Offen(side, lx, lz)) { prevY = int.MinValue; continue; }
+                // Lattenlinie: Streifen 0,1 m an der Außenkante der Zelle; Feld steht auf dem höchsten Punkt darunter, Lücke darunter füllt ein Sockelbrett
+                var strip = ZaunStreifen(c.x, c.z, o);
+                float hi = MathF.Max(MathF.Max(u.Ground(strip.Position.X, strip.Position.Y), u.Ground(strip.End.X, strip.Position.Y)), MathF.Max(u.Ground(strip.Position.X, strip.End.Y), u.Ground(strip.End.X, strip.End.Y)));
+                int y = (int)MathF.Ceiling(hi - 0.05f);
+                bool ecke = k == 0 || k == f.Wu;
+                if (!ecke) Put(p, c.x, y, c.z, (BShape)latten, BMat.Holz, (side + 2) & 3, Part.Gelaender);
+                else if (!zaunY.ContainsKey((c.x, c.z)))
+                {
+                    int r = (c.x == p.X0 + fx0) ? (c.z == p.Z0 + fz0 ? 2 : 1) : (c.z == p.Z0 + fz0 ? 3 : 0);   // Blocks.Rotate: Schenkel bei (1,1) → Außenecke
+                    Put(p, c.x, y, c.z, (BShape)corner, BMat.Holz, r, Part.Gelaender);
+                }
+                if (ecke && zaunY.TryGetValue((c.x, c.z), out int yc)) y = yc;
+                zaunY[(c.x, c.z)] = y;
                 p.Ground.Add((c.x, y, c.z));
+                float lo = u.Low(strip);
+                if (y - lo > 0.02f)
+                {
+                    // Sockelbrett (bis 0,45 m) bzw. Betonsockel unter der Lattenlinie, 5 cm im Boden, oben 10 cm hinter den Latten
+                    var sc = strip.GetCenter(); bool alongX = o.x == 0; float hgt = y - lo + 0.15f;
+                    var sz = alongX ? new Vector3(1.0f, hgt, y - lo > 0.45f ? 0.12f : 0.04f) : new Vector3(y - lo > 0.45f ? 0.12f : 0.04f, hgt, 1.0f);
+                    p.Props.Add((new Vector3(sc.X, lo - 0.05f + hgt / 2, sc.Y), sz, y - lo > 0.45f ? "Zaunsockel" : "Sockelbrett", y - lo > 0.45f ? Mat.Concrete : Mat.Wood));
+                }
+                // Stufe am Hang: Pfosten an der Zellgrenze schließt beide Felder
+                if (prevY != int.MinValue && prevY != y)
+                {
+                    var b0 = new Vector2(c.x + 0.5f, c.z + 0.5f) - new Vector2(uu.x, uu.z) * 0.5f + new Vector2(o.x, o.z) * 0.45f;
+                    float top = MathF.Max(prevY, y) + 1.05f, fb = u.Low(new Rect2(b0 - new Vector2(0.06f, 0.06f), new Vector2(0.12f, 0.12f)));
+                    p.Props.Add((new Vector3(b0.X, (fb - 0.05f + top) / 2, b0.Y), new Vector3(0.12f, top - fb + 0.05f, 0.12f), "Zaunpfosten", Mat.Wood));
+                }
+                prevY = y;
             }
         }
-        // Zaunecken: Eckstück lze_8 (zwei Latten-Schenkel), Drehung je Ecke so, dass beide Schenkel an die Felder anschließen
-        int ecke = int.TryParse(System.Environment.GetEnvironmentVariable("LS_ZAUN_ECKE"), out int ze) ? ze : 0;
-        foreach (var (cx, cz, r) in new[] { (fx0, fz0, 0), (fx1, fz0, 1), (fx1, fz1, 2), (fx0, fz1, 3) })
+        // Pfosten an jedem offenen Ende (Tor, Einfahrt): Lattenlinie endet nie offen
+        foreach (int ex in new[] { gate, gate + 1, -3, 0 })
         {
-            int gx = p.X0 + cx, gz = p.Z0 + cz;
-            float h = u.Ground(gx + 0.5f, gz + 0.5f);
-            int y = (int)MathF.Ceiling(h - 0.25f);
-            Put(p, gx, y, gz, (BShape)corner, BMat.Holz, (r + ecke) & 3, Part.Gelaender);
-            p.Ground.Add((gx, y, gz));
+            var b0 = new Vector2(p.X0 + ex, p.Z0 + fz1 + 0.95f);
+            int yy = zaunY.TryGetValue((p.X0 + ex, p.Z0 + fz1), out int y1) ? y1 : zaunY[(p.X0 + ex - 1, p.Z0 + fz1)];
+            float fb = u.Low(new Rect2(b0 - new Vector2(0.06f, 0.06f), new Vector2(0.12f, 0.12f))), top = yy + 1.1f;
+            p.Props.Add((new Vector3(b0.X, (fb - 0.05f + top) / 2, b0.Y), new Vector3(0.12f, top - fb + 0.05f, 0.12f), "Torpfosten", Mat.Wood));
         }
         // Torpfosten und schief hängendes Tor (Requisit)
         Prop(gate + 0.06f, fz1 + 0.5f + 0.5f, new Vector3(0.06f, 1.0f, 0.9f), "Gartentor", Mat.Wood);   // Tor steht offen nach außen, Angel am linken Pfosten
@@ -507,6 +534,59 @@ internal static class Musterhaus
     }
 
     /// <summary>Gartenschuppen 3 × 3 Zellen aus Holz mit Pultdach und offener Tür.</summary>
+    /// <summary>Prüfliste S-Anschluss (Lord 9.12.): misst am fertigen Plan unabhängig vom Aufbau je Zaunfeld/-ecke den Spalt zwischen Lattenunterkante
+    /// und Gelände unter der Lattenlinie (Sockelbrett/-beton zählt als Boden, wenn es bis ins Gelände reicht) und je Ecke den Spalt zum Nachbarfeld beider Schenkel.
+    /// Rückgabe: Felder, Ecken, größter Fußspalt (m), größter Eckspalt (m), offene Enden.</summary>
+    public static (int felder, int ecken, float fuss, float eck, int enden) ZaunCheck(Plan p, Func<float, float, float> ground)
+    {
+        int latten = Blocks.Find("lz_8_6_1_r"), corner = Blocks.Find("lze_8");
+        float Low(Rect2 q) => MathF.Min(MathF.Min(ground(q.Position.X, q.Position.Y), ground(q.End.X, q.Position.Y)), MathF.Min(ground(q.Position.X, q.End.Y), ground(q.End.X, q.End.Y)));
+        bool Fence((int x, int y, int z) c) => p.Cells.TryGetValue(c, out var cl) && ((int)cl.Shape == latten || (int)cl.Shape == corner);
+        bool Post(float x, float z, float y0, float y1) => p.Props.Any(pr => (pr.name is "Zaunpfosten" or "Torpfosten") && MathF.Abs(pr.c.X - x) <= pr.s.X / 2 + 0.02f && MathF.Abs(pr.c.Z - z) <= pr.s.Z / 2 + 0.02f
+            && pr.c.Y - pr.s.Y / 2 <= y0 + 0.02f && pr.c.Y + pr.s.Y / 2 >= y1 - 0.02f);
+        int felder = 0, ecken = 0, enden = 0; float fuss = 0, eck = 0;
+        // Außennormalen der Lattenlinie je Zelle: Feld aus Drehung (am Rand +z, gedreht), Ecke aus beiden Schenkeln
+        static (int x, int z) N(int rot) { var d = Blocks.RotateDir(new Vector3(0, 0, 0.5f), rot); return ((int)MathF.Round(d.X * 2), (int)MathF.Round(d.Z * 2)); }
+        foreach (var (k, cl) in p.Cells)
+        {
+            bool isC = (int)cl.Shape == corner;
+            if ((int)cl.Shape != latten && !isC) continue;
+            var outs = new List<(int x, int z)> { N(cl.Rot) };   // Feld „am Rand“: Latten an der +z-Kante; lze: Schenkel an +z und +x
+            if (isC) { var dx = Blocks.RotateDir(new Vector3(0.5f, 0, 0), cl.Rot); outs.Add(((int)MathF.Round(dx.X * 2), (int)MathF.Round(dx.Z * 2))); }
+            if (isC) ecken++; else felder++;
+            foreach (var o in outs)
+            {
+                var strip = ZaunStreifen(k.x, k.z, o);
+                float lo = Low(strip), gap = k.y - lo;
+                var sc = strip.GetCenter();
+                bool sockel = p.Props.Any(pr => (pr.name is "Sockelbrett" or "Zaunsockel") && MathF.Abs(pr.c.X - sc.X) < pr.s.X / 2 && MathF.Abs(pr.c.Z - sc.Y) < pr.s.Z / 2
+                    && pr.c.Y - pr.s.Y / 2 <= lo + 0.02f && pr.c.Y + pr.s.Y / 2 >= k.y);
+                if (!sockel) fuss = MathF.Max(fuss, gap);
+                // Enden der Lattenlinie: beide Richtungen entlang der Linie (senkrecht zu o)
+                foreach (var d in new[] { (o.z, -o.x), (-o.z, o.x) })
+                {
+                    var nb = (k.x + d.Item1, k.y, k.z + d.Item2);
+                    if (isC && outs.Any(q => q == (d.Item1, d.Item2))) continue;   // Schenkelende in der Ecke trifft den anderen Schenkel
+                    var bx = new Vector2(k.x + 0.5f + d.Item1 * 0.5f + o.x * 0.45f, k.z + 0.5f + d.Item2 * 0.5f + o.z * 0.45f);
+                    bool same = Fence(nb);
+                    bool step = !same && (Fence((nb.Item1, k.y + 1, nb.Item3)) || Fence((nb.Item1, k.y - 1, nb.Item3)));
+                    if (same) { if (isC) eck = MathF.Max(eck, 0); continue; }
+                    if (step && Post(bx.X, bx.Y, k.y, k.y + 1)) continue;
+                    if (!step && Post(bx.X, bx.Y, k.y, k.y + 1)) continue;   // Tor, Einfahrt
+                    enden++; if (isC) eck = MathF.Max(eck, 1f);
+                }
+            }
+        }
+        return (felder, ecken, fuss, eck, enden);
+    }
+
+    /// <summary>Lattenlinie eines Zaunfelds „am Rand“: 0,1-m-Streifen an der Außenkante der Zelle (Außennormale o).</summary>
+    internal static Rect2 ZaunStreifen(int cx, int cz, (int x, int z) o) => o switch
+    {
+        (0, -1) => new Rect2(cx, cz, 1, 0.1f), (0, 1) => new Rect2(cx, cz + 0.9f, 1, 0.1f),
+        (-1, 0) => new Rect2(cx, cz, 0.1f, 1), _ => new Rect2(cx + 0.9f, cz, 0.1f, 1),
+    };
+
     static void Shed(WorldGen w, Plan p, int x0, int z0, int wx, int wz)
     {
         float h0 = PreviewPlinth is float pp ? p.Yg - pp : w.Height(x0 + 1.5f, z0 + 1.5f);

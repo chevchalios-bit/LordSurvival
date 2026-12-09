@@ -133,6 +133,11 @@ public partial class PoiVorschau : Node3D
         var p = PoiBlocks.Build(st, pick.b, pick.s, new List<BuildingFactory.ContainerInfo>(), w, new InteractWorld(), null,
             new Rng(Rng.Mix(w.SeedHash, (ulong)(pick.s.Id * 1000 + pick.i) + 0xB10C)));
         var (sEnd, sGap) = PoiBlocks.StairCheck(w, p);
+        if (muster)
+        {
+            var z = Musterhaus.ZaunCheck(p, (x, zz) => PoiBlocks.PreviewPlinth is float pp ? p.Yg - pp : w.Height(x, zz));
+            GD.Print($"PoiVorschau Zaun (Nachtrag S-Anschluss): {z.felder} Felder, {z.ecken} Ecken, Fußspalt max {z.fuss * 100:0} cm, Eckspalt max {z.eck * 100:0} cm, offene Enden {z.enden}");
+        }
         GD.Print($"PoiVorschau Treppen (Nachtrag R): letzte Steigung max {sEnd:0.00} m, Spalt unter Unterbau max {sGap:0.00} m");
         var root = st.Instantiate();
         if (hang) root.AddChild(Gelaende(w, pick.b.Plot.Grow(16f)));
