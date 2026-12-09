@@ -12,8 +12,8 @@ Bloecke-Fälle mit `rauchfang` aus #69 (51b891c1), lokal eingemischt; #68 selbst
 | Fertiger Kamin (Mauerwerk) | 2,00 × 2,00 × 1,30 m, mit Herdplatte 2,00 × 2,00 × 1,80 m; Sims 2,16 × 0,07 × 0,85 m auf 1,45–1,52 m |
 | Öffnung / Feuerraum | 1,10 × 1,10 × 1,00 m, Herd bündig (0,00 m) |
 | Feuerzelle (Blockkamin) | 1,00 × 1,00 × 1,00 m frei, Rauchfang darüber 1 Zelle, Schornstein je 1 m, Abdeckplatte 0,20 m |
-| Feuer (Rost + Scheite, Kollision) | 0,98 × 0,55 × 0,72 m (×1,95), mittig in der Zelle |
-| Scheite | Ø 0,195 m, Länge 0,83 m |
+| Feuer (Rost + Scheite, Kollision) | 0,95 × 0,53 × 0,70 m (×1,9, Maßstab Ø ≤ 0,95), mittig in der Zelle |
+| Scheite | Ø 0,19 m, Länge 0,81 m |
 
 ## Liste A (7-Days-Vergleich)
 | Punkt | 7 Days (Vorbild) | LordSurvival |
@@ -57,3 +57,12 @@ Kaminzeile: „Feuerzelle 1 m frei, Rauchfang fehlt im Katalog; Schornstein 2 m 
 - `rauchfang` vom Block-Designer (#15) – Code nutzt ihn automatisch, Test prüft beide Fälle.
 - VFX-Feuer: FireHook-Punkt jetzt Rostmitte ×1,8; Schornsteinaustritt fertig = (0; 2,0; −0,5).
 - Restliche P2 aus #12 (Feuerbock, Bogen/Sturz) unverändert.
+
+## Bild-QS Runde 3 (9.12., Kopf siehe PR)
+Bilder: `lordsurvival/bilder/M2-29b_kamin_1x1/r3_<fall>/`, alle Kameras ≤ 3 m: nah (1,6 m), seite (1,5 m), oben (steil auf die Flamme, 1,6 m), scheite (0,9 m); fertig_brennt zusätzlich „wand“ (fertiger Kamin bündig an der Hauswand, S-Stellung 0 cm) mit 1,80-m-Figur. Runde 2 liegt in `runde2/`.
+- P1 Wabenmuster: Holzkohle-Risse jetzt unterbrochen und ungleich breit (kachelbares Rauschen), keine Schollen-Platten mehr; Textur kachelt auf den vergrößerten Scheiten in echter Größe (UV × 2 / 1,9).
+- P2 Ruß: Brennraum auch unten verrußt (0,6 statt 1,0), nach oben 0,1, Decke 0,15; Rückwand kalt bei Tag Median 23 (Ziel 18–30), Scheite 33.
+- Maßstab P2: Feuer ×1,9 → Rost 0,95 m.
+
+## Liste P (Leistung, fertiger Kamin ohne VFX-Feuer)
+47 Zeichenaufrufe, 3.482 Dreiecke (FireplaceTest misst und meldet). Blockkamin-Einsatz: nur Rost, Scheite, Glut und Ruß-Flächen (≤ 35 Aufrufe). VFX-Feuer laut VfxFire: 4 Flammenkarten, 14 Funken, 64 Rauchpartikel, 2 Lichter ohne Schatten.

@@ -4507,8 +4507,17 @@ public static partial class TestRunner
         float openW = 2 * (cheek.Center.X - cheek.Size.X / 2), openH = lintel.Center.Y - lintel.Size.Y / 2;
         if (matched != solid.Count || cboxes.Count != solid.Count + 1 || blockers.Count > 0 || !noHull) problems.Add($"Kollision fertiger Kamin: {matched}/{solid.Count} Teile, {cboxes.Count} Formen, {blockers.Count} in der Feuerzelle");
         if (MathF.Abs(wid - 2f) > 0.17f || MathF.Abs(hgt - 2f) > 0.01f || openW < 1.0f || openH < 1.0f) problems.Add($"Maße {wid:0.00}×{hgt:0.00}, Öffnung {openW:0.00}×{openH:0.00}");
+        // Liste P: Zeichenaufrufe und Dreiecke des fertigen Kamins (ohne VFX-Feuer, das zählt VfxFire selbst)
+        int draws = 0, tris = 0;
+        void Count(Node n)
+        {
+            if (n is MeshInstance3D mi && mi.Mesh != null && !(mi.GetParent() is Node3D pn && pn.Name.ToString().StartsWith("VfxFeuer")))
+                for (int sf = 0; sf < mi.Mesh.GetSurfaceCount(); sf++) { draws++; var ar = mi.Mesh.SurfaceGetArrays(sf); tris += (ar[(int)Mesh.ArrayType.Index].AsInt32Array()?.Length ?? 0) / 3; }
+            foreach (var ch in n.GetChildren()) if (!ch.Name.ToString().StartsWith("VfxFeuer")) Count(ch);
+        }
+        Count(cit.Pivot);
         croot.Free();
         Check("Kamine (M2-29, Feuer 1×1): Station wie Lagerfeuer, freie 1-m-Feuerzelle mit Mantel aus Blöcken, Rauchfang/Schornstein, Einrasten, Rauchabzug, Wärme, Kollision nach Form", problems.Count == 0,
-            problems.Count == 0 ? $"Kochen und Brennstoff wie Lagerfeuer; Feuerzelle 1 m frei, Rauchfang {(hood ? "ja" : "fehlt im Katalog")}; Schornstein {d1.height} m zieht, mit Deckel nicht; Bausatz rastet ein ({note}); fertiger Kamin {wid:0.00}×{hgt:0.00} m, Öffnung {openW:0.00}×{openH:0.00} m" : string.Join("; ", problems.Take(6)));
+            problems.Count == 0 ? $"Kochen und Brennstoff wie Lagerfeuer; Feuerzelle 1 m frei, Rauchfang {(hood ? "ja" : "fehlt im Katalog")}; Schornstein {d1.height} m zieht, mit Deckel nicht; Bausatz rastet ein ({note}); fertiger Kamin {wid:0.00}×{hgt:0.00} m, Öffnung {openW:0.00}×{openH:0.00} m; Liste P fertiger Kamin {draws} Zeichenaufrufe, {tris} Dreiecke" : string.Join("; ", problems.Take(6)));
     }
 }
