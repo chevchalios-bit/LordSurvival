@@ -95,25 +95,28 @@ internal static class MusterhausEinrichtung
 
         // ============================================================ EG Küche/Essen (vorn links, x 0,625–4,375, z 5,625–10,375)
         // Zeile mit Spüle an der Westwand unter dem Fenster (z 7–8), Kühlschrank in der Ecke zur Innenwand, Herd vorn in der Ecke.
-        // Esstisch vorn vor dem Fenster (Durchgang Flurtür z 6–7 → Wohnzimmertür x 2–3 bleibt frei), gedeckt für drei, ein Stuhl umgestürzt.
+        // Esstisch längs (z) vor dem Fenster, Lauf­wege mit Stühlen (Maßstab R1 P1, auch für den gelieferten esstisch 1,60 × 0,90):
+        // Tisch x 2,15–3,05, z 7,9–9,5; Zeile–Tisch 0,90 m, Ost-Stühle (bis x 3,45)–Innenwand 0,93 m, Tisch–Front 0,875 m.
+        // Durchgang Flurtür (z 6–7) → Wohnzimmertür (x 2–3) bleibt frei (Tisch beginnt bei z 7,9).
         p.Props.Add((new Vector3(X0 + 0.95f, fl + 0.875f, Z0 + 5.975f), new Vector3(0.65f, 1.75f, 0.7f), "Kuehlschrank", Mat.Plaster));   // Modell folgt (Unreal-Thread)
         Furn("Küchenzeile", R(0.63f, 6.35f, 1.25f, 9.75f), 0.9f, Wd, fl);
         Furn("Schrank", R(0.63f, 6.35f, 0.98f, 6.97f), 0.7f, Wd, fl + 1.45f, "Oberschrank");
         M("ofen_alt_1", 0.625f + Wand + 0.234f, fl, 10.07f, E);
-        Furn("Tisch", R(2.2f, 8.3f, 3.6f, 9.2f), 0.75f, S, fl, "Esstisch");            // Zeile–Tisch 0,95 m, Tisch–Front 1,17 m, Tisch–Innenwand 0,78 m
-        M("stuhl_holz_alt", 2.55f, fl, 7.85f, S);
-        M("stuhl_holz_weiss", 3.25f, fl, 7.8f, Dir(0.25f, 1f));
-        M("stuhl_holz_weiss", 3.85f, fl + 0.2215f, 9.75f, Dir(-1f, 0.3f), 0, 90);      // umgestürzt, liegt auf der Seite
+        Furn("Tisch", R(2.15f, 7.9f, 3.05f, 9.5f), 0.75f, Wd, fl, "Esstisch");
+        M("stuhl_holz_alt", 2.6f, fl, 7.55f, S);                                      // Kopfende
+        M("stuhl_holz_weiss", 3.25f, fl, 8.35f, Wd);
+        M("stuhl_holz_alt", 3.27f, fl, 9.1f, Dir(-1f, 0.2f));
+        M("stuhl_holz_weiss", 3.75f, fl + 0.2215f, 10.0f, Dir(1f, 0.3f), 0, 90);      // umgestürzt in der vorderen Ecke, liegt auf der Seite
         M("tellerregal", 4.375f - 0.01f - 0.0625f, fl + 1.45f, 9.0f, Wd);
-        M("haengeleuchte", 2.9f, fl + HE, 8.75f, S);
-        D("teppich_klein_v01", 2.9f, fl, 8.75f, E);
+        M("haengeleuchte", 2.6f, fl + HE, 8.7f, S);
+        D("teppich_klein_v01", 2.6f, fl, 8.7f, S);
         // gedeckter Tisch (Tischplatte 0,75 m): Teller, Tasse, ein Teller zerbrochen am Boden; Topf auf dem Herd, Gläser und Dosen auf der Zeile
-        D("teller", 2.55f, fl + 0.75f, 8.55f, S);
-        D("teller", 3.25f, fl + 0.75f, 8.5f, S);
-        D("teller", 2.9f, fl + 0.75f, 9.0f, S);
-        D("tasse", 2.8f, fl + 0.75f, 8.45f, Dir(1f, 0.3f));
-        D("bierflasche_stehend_v02", 3.4f, fl + 0.75f, 8.95f, S);
-        D("teller_zerbrochen", 3.5f, fl, 9.55f, Dir(0.7f, 1f));
+        D("teller", 2.6f, fl + 0.75f, 8.15f, S);
+        D("teller", 2.85f, fl + 0.75f, 8.4f, Wd);
+        D("teller", 2.85f, fl + 0.75f, 9.15f, Wd);
+        D("tasse", 2.45f, fl + 0.75f, 8.5f, Dir(1f, 0.3f));
+        D("bierflasche_stehend_v02", 2.4f, fl + 0.75f, 9.25f, S);
+        D("teller_zerbrochen", 3.6f, fl, 7.75f, Dir(0.7f, 1f));
         D("topf_emailliert", 0.86f, fl + 0.826f, 10.07f, E);
         D("einmachglas", 0.85f, fl + 0.9f, 6.6f, E);
         D("einmachglas", 0.9f, fl + 0.9f, 6.75f, E);
@@ -121,8 +124,8 @@ internal static class MusterhausEinrichtung
         D("dose_heil_v05", 0.95f, fl + 0.9f, 8.45f, E);
         D("flasche_gruen", 0.9f, fl + 0.9f, 9.2f, E);
         D("dose_platt", 1.7f, fl, 7.3f, E);
-        D("muellsack_prall", 2.2f, fl, 10.05f, N);                                    // vorn unter dem Fenster neben dem Herd
-        D("eimer_holz", 1.6f, fl, 10.05f, S);
+        D("muellsack_prall", 1.6f, fl, 5.95f, S);                                      // neben dem Kühlschrank, außerhalb der Laufwege
+        D("eimer_holz", 1.45f, fl, 10.1f, S);
         Bild("bilderrahmen_mittel_v15", 4.375f, fl, 1.55f, 0.464f, 7.6f, Wd);
         Raumspiegel(2.5f, fl + HE / 2, 8.0f, 3.75f, HE, 4.75f);                         // Metall: Herd, Topf, Dosen (TA 4ecd3eb2)
 
