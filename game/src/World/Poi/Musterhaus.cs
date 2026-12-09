@@ -126,7 +126,15 @@ internal static class Musterhaus
         }
         // Geländer oben am Treppenloch (Flurseite x 6)
         // Brüstung am Treppenloch: ganze offene Seite (Flur, x 6) über z 7–9; Austritt ist die Seite z 6
-        foreach (int lz in new[] { 7, 8, 9 }) Set(6, Up, lz, Railing, BMat.Holz, 1, Part.Gelaender);
+        // Brüstung als Teile (Bild-QS/Ober-QS R1d): steht auf dem Boden an der Lochkante x 7 (−5 cm), z 7 … Wand, Handlauf 1,0 m, Stäbe alle 12 cm, Fußleiste
+        {
+            var (bx, bz) = L(7, 7);
+            float fy = Up + 0.25f, x = bx - 0.06f, z0 = bz + 0.02f, z1 = bz + 3.35f;
+            foreach (float pz in new[] { z0 + 0.04f, (z0 + z1) / 2, z1 - 0.04f }) p.Props.Add((new Vector3(x, fy + 0.5f, pz), new Vector3(0.08f, 1.0f, 0.08f), "Bruestung", Mat.Wood));
+            p.Props.Add((new Vector3(x, fy + 0.975f, (z0 + z1) / 2), new Vector3(0.09f, 0.05f, z1 - z0), "Bruestung", Mat.Wood));
+            p.Props.Add((new Vector3(x, fy + 0.06f, (z0 + z1) / 2), new Vector3(0.06f, 0.08f, z1 - z0), "Bruestung", Mat.Wood));
+            for (float pz = z0 + 0.16f; pz < z1 - 0.1f; pz += 0.12f) p.Litter.Add((new Vector3(x, fy + 0.5f, pz), new Vector3(0.025f, 0.9f, 0.025f), "Bruestung", Mat.Wood));
+        }
         // Stirnbohle an der Lochkante (Bild-QS R1d): geschlossene Blende unter der Bodenkante, Brüstungsstäbe enden darauf
         { var (bx, bz) = L(7, 7); p.Props.Add((new Vector3(bx - 0.02f, Up + 0.25f - 0.2f, bz + 1.5f), new Vector3(0.04f, 0.4f, 3.0f), "Stirnbohle", Mat.Wood)); }
         // Durchgehender Handlauf über dem Lauf (Ober-QS R1c P1: 0,9–1,0 m über den Stufenkanten, Antritt bis oben) mit Stäben, an der Flurseite
