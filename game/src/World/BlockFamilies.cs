@@ -105,6 +105,14 @@ public static class BlockFamilies
 
     /// <summary>Konvexes Vieleck in der x-z-Ebene (Grundriss), Höhe y0..y1.</summary>
     private static BlockPoly Prism(float y0, float y1, params Vector2[] xz) => BlockPoly.PrismY(xz, y0, y1)?.Clip(0, -1, 0, 0)?.Clip(0, 1, 0, 1);
+    /// <summary>Rohr von a nach b (Achsrichtung beliebig, 8-eckig umschrieben), beschnitten auf die Zelle.</summary>
+    private static BlockPoly Tube(Vector3 a, Vector3 b, float r)
+    {
+        float len = (b - a).Length();
+        var basis = new Basis(new Quaternion(Vector3.Up, (b - a) / len));
+        return ClipCell(BlockPoly.PrismY(Arc(0, 0, r / MathF.Cos(MathF.PI / 8), 0, 360, 8, false), 0, len).Map(v => a + basis * v));
+    }
+
     private static BlockPoly ClipCell(BlockPoly p) => p?.Clip(-1, 0, 0, 0)?.Clip(1, 0, 0, 1)?.Clip(0, -1, 0, 0)?.Clip(0, 1, 0, 1)?.Clip(0, 0, -1, 0)?.Clip(0, 0, 1, 1);
 
     /// <summary>Kreis-Vieleck um (cx, cz), Radius r, Winkel a0..a1 (Grad), n Abschnitte; mit Mittelpunkt bei Teilkreisen.</summary>
@@ -176,8 +184,50 @@ public static class BlockFamilies
         ZaunExtras();
         RuinenExtras();
         Ergaenzungen();
+        Entwaesserung();
         var r = _o; _o = null;
         return r;
+    }
+
+    // ---- Dachentwässerung (am Katalogende angehängt, damit bestehende Kennungen und Stichproben gleich bleiben)
+
+    private static void Entwaesserung()
+    {
+        Cat("Dach", "Rinnen und Fallrohre");
+        // Dachentwässerung (Lord 9.12. „Dachrinnen … an und auf den Häusern“, Musterhaus): Vorbild hat Rinnen und dünne Rohre als Formen.
+        // Rinne am Dachüberstand dpu (Lage 0: Wand auf +z, Traufkante/Stirnbrett bei z 0,47–0,5): hängt vor dem Stirnbrett, Oberkante unter der Tropfkante.
+        {
+            const float gz0 = 0.32f, gz1 = 0.47f, gy0 = 0.36f, gy1 = 0.47f, gw = 0.015f;
+            BlockPoly[] Gutter() => new[] { Bx(0, gy0, gz0, 1, gy0 + gw, gz1), Bx(0, gy0, gz0, 1, gy1, gz0 + gw), Bx(0, gy0, gz1 - gw, 1, gy1 - 0.01f, gz1) };
+            const float px = 0.15f, pz = 0.395f, wz = 0.94f, pr = 0.045f;   // Ablauf 0,15 vom Zellrand, Fallrohr an der Wand bei z 0,94
+            foreach (var t in new[] { 0.125f, 0.25f })
+            {
+                float d = t * 1.4142f;
+                var over = new[] { Ramp(0, 1)?.Clip(new Vector3(0, -1, 1), d)?.Clip(0, 0, -1, -0.5f), Bx(0, 0.5f - d - 0.06f, 0.47f, 1, 0.5f, 0.5f) };
+                var g = over.Concat(Gutter()).ToArray();
+                AddWidths($"dpur_{K(t)}", $"Dachüberstand 45° {Fr(t)} mit Dachrinne", 3, g);
+                AddWidths($"dpure_{K(t)}", $"Dachüberstand 45° {Fr(t)} mit Rinnenende", 2, g.Append(Bx(0, gy0, gz0, gw, gy1, gz1)).ToArray());
+                Add($"dpura_{K(t)}", $"Dachüberstand 45° {Fr(t)} mit Rinnenablauf", g.Append(Cyl(px, pz, pr, 0, gy0 + 0.005f)).ToArray());
+            }
+            Add("fr_s", "Fallrohr-Knie vom Rinnenablauf an die Wand",
+                Tube(new Vector3(px, 1, pz), new Vector3(px, 0.78f, pz), pr), Tube(new Vector3(px, 0.8f, pz), new Vector3(px, 0.25f, wz), pr), Tube(new Vector3(px, 0.27f, wz), new Vector3(px, 0, wz), pr));
+            Add("fr_g", "Fallrohr an der Wand mit Schelle", Tube(new Vector3(px, 0, wz), new Vector3(px, 1, wz), pr), Bx(px - 0.02f, 0.6f, wz, px + 0.02f, 0.63f, 1));
+            Add("fr_a", "Fallrohr-Auslauf unten", Tube(new Vector3(px, 1, wz), new Vector3(px, 0.2f, wz), pr), Tube(new Vector3(px, 0.22f, wz), new Vector3(px, 0.05f, wz - 0.17f), pr));
+            // freie Rinne (Profil wie „rinne“): Ende und Außenecke
+            var rn = new[] { Bx(0, 0.88f, 0, 1, 0.9f, 0.15f), Bx(0, 0.88f, 0, 1, 1, 0.02f), Bx(0, 0.88f, 0.13f, 1, 1, 0.15f) };
+            Add("rinne_e", "Dachrinne, Ende", rn.Append(Bx(0, 0.88f, 0, gw, 1, 0.15f)).ToArray());
+            var rz = new[] { Bx(0, 0.88f, 0.15f, 0.15f, 0.9f, 1), Bx(0, 0.88f, 0.15f, 0.02f, 1, 1), Bx(0.13f, 0.88f, 0.15f, 0.15f, 1, 1) };
+            Add("rinne_ea", "Dachrinne, Außenecke", rn.Concat(rz).ToArray());
+            // Dünne Wand mittig (q_r8_r8_m2, z 0,375–0,625, Musterhaus): Fallrohr liegt in der Wandzelle an der Außenseite (z 0,32).
+            // Knie über zwei Zellen: fr_s2 in der Überstandsspalte unter dem Ablauf, wfr_s in der Wandzelle daneben (eine gerade Linie).
+            const float tz = 0.32f;
+            var a0 = new Vector3(px, 0.9f, pz); var a1 = new Vector3(px, 0.1f, 1 + tz);
+            BlockPoly Wall() => Bx(0, 0, 0.375f, 1, 1, 0.625f);
+            Add("fr_s2", "Fallrohr-Knie vom Rinnenablauf zur dünnen Wand (Teil vor der Wand)", Tube(new Vector3(px, 1, pz), new Vector3(px, 0.88f, pz), pr), Tube(a0, a1, pr));
+            Add("wfr_s", "Wand dünn mit Fallrohr-Knie (Teil in der Wandzelle)", Wall(), Tube(a0 - new Vector3(0, 0, 1), a1 - new Vector3(0, 0, 1), pr), Tube(new Vector3(px, 0.12f, tz), new Vector3(px, 0, tz), pr));
+            Add("wfr_g", "Wand dünn mit Fallrohr und Schelle", Wall(), Tube(new Vector3(px, 0, tz), new Vector3(px, 1, tz), pr), Bx(px - 0.02f, 0.6f, tz, px + 0.02f, 0.63f, 0.375f));
+            Add("wfr_a", "Wand dünn mit Fallrohr-Auslauf", Wall(), Tube(new Vector3(px, 1, tz), new Vector3(px, 0.2f, tz), pr), Tube(new Vector3(px, 0.22f, tz), new Vector3(px, 0.05f, tz - 0.17f), pr));
+        }
     }
 
     // ---- Würfel, Platten, Wände, Balken, Klötze: alle Kästen aus Achtel-/Viertelmaßen
