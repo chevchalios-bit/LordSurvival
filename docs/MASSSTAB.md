@@ -62,7 +62,7 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 |---|---|---|---|
 | Block | 1,00 m | 1,00 (Blocks.cs) | ok |
 | Geschoss Wohnhaus | **3 Blöcke** (3,00 m), lichte Höhe ≥ 2,60 m | POI v1: 3 Zellen (PoiBlocks.cs) ok; alter Hausgenerator 3,10 m, nicht im Raster (WorldGen.cs:37) | alt: **P1 M-03**, entfällt mit POIs |
-| Geschoss Gewerbe, Halle | 4 bis 6 Blöcke | – | – |
+| Geschoss Gewerbe, Halle | 4 bis 6 Blöcke (Raststätte/kleiner Laden 3 zulässig) | POI-Bauer 2 r1 (0scr4k-Zweig, 8.12.): Laden 4, Werkstatt 4 (Tor 3 + Sturz), Supermarkt 5, Raststätte 3 | ok |
 | Einzeltür | Öffnung 1 × 2 Blöcke, **lichte Breite ≥ 0,80 m, lichte Höhe ≥ 1,875 m** (Spieler 1,80 + Luft) | POI v1: 1 × 2 Zellen ok; Türrahmen-Form „tuer“ hat in jedem Feld einen Sturz bei 0,88 m (Blocks.cs, Formliste Nr. 10); Starthaus stapelt 3 davon (Main.cs:389) | **P1 M-04** |
 | Türöffnung ½ Block | 0,50 m lichte Breite < Spielerdurchmesser 0,64 m | Formen to_4_* (PR #15) | **P2 M-05** als „nicht begehbar“ kennzeichnen |
 | Doppeltür, Tor | 2 × 2, Garagentor 3 × 3 bis 5 × 3 | – | – |
@@ -70,7 +70,8 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | Garagentor Pkw (Wohnhaus) | **3 × 3 Blöcke wie Vorbild** (Lord 8.12. ersetzt Ober-QS 7.12. „2,20–2,50 mit Sturz“). Werkstatt, Lkw-Halle 4 × 3 bis 5 × 3; Feuerwache-Fahrzeughalle 4 × 4 bis 5 × 4 (Löschfahrzeug ≈ 2,55 × 3,3 m, Vorbild Rolltor 5 × 4), Hallenhöhe licht ≥ 4 Blöcke; Polizei-Garage 3 × 3 | POI 23ed53b: 3 × 3 | ok |
 | Fenster Wohnhaus | Brüstung 0,9 bis 1,0 m, Sturz 2,0 bis 2,1 m | POI v1: Brüstung 0,5 m, Öffnung 0,5 bis 2,0 m; alter Generator 1,0 / 2,1 ok | **P2 M-06** (Brüstung niedrig, Parkour-Absicht mit Lord klären) |
 | Innenwand | 0,1 bis 0,2 m | Wand-Form 0,2 m | ok |
-| Treppe | 1 Block hoch auf 1 Block Länge wie Vorbild, 3 bis 6 Stufen je Block | 3 Stufen je Block | ok |
+| Treppe | 1 Block hoch auf 1 Block Länge wie Vorbild (Blocktreppen 7 Days), 3 bis 6 Stufen je Block; Stufenzahl/-höhe nach Vorbild. Schrittmaß 2 Steigungen + 1 Auftritt 59–65 cm nur **Richtwert** (Ober-QS-Zusatz zu Nachtrag R, 8.12. 20:29: Vorbild-Raster geht vor) – Abweichung P2, kein Umbau bestehender Formen | 3 Stufen je Block (33/33 = 100 cm), POI-Außentreppe trf_2 25/50 | ok (Richtwert P2 M-45) |
+| Treppenfuß (Lord 8.12. 20:26, Nachtrag R) | Treppe reicht bis auf den Boden: Spalt unterste Stufe ↔ Boden/Gelände ≤ 2 cm; letzte Steigung ≤ Stufenhöhe der Treppe (bei 3 Stufen je Block ≤ 0,34 m); nie freier Abstand unter der ersten Stufe; Treppe steht nicht ab: angelehnt an Wand/Veranda/Sockel, Wange, Unterbau oder Pfosten bis zum Boden, keine offene schwebende Unterseite, keine lange freistehende Treppe weit vor der Fassade (Höhen am Hang über Podest/Sockel/gemauerte Stufen ausgleichen; Lord 20:27) | – (ab jetzt bei jeder Abgabe gemessen, auch Außentreppen am Sockel und am Hang) | Pflicht |
 | Geländer, Brüstung | 0,90 bis 1,10 m | Geländer 0,95 | ok |
 | Traufkante, Dachüberstand über Wegen und Türen | ≥ 2,20 m über Gelände bzw. Weg (Ober-QS 6.12. 23:22) | Schaubild-Haus F3 3,09 m | ok |
 | Deckenplatte | 0,125 bis 0,25 m | 0,20 | ok |
@@ -174,9 +175,11 @@ Quelle: Lords Installation `D:\Steam\steamapps\common\7 Days To Die\Data\Config`
 | M-38 | erledigt (07132a16: Tor 3 × 2,50 m, Sturz, Test) | POI-Garagentor 3 × 2,0 m; Tabelle 3.2 nennt Garagentor 3 × 3 bis 5 × 3 (Vorbild). Bei Freigabe M-36 übersehen. Soll (Ober-QS 7.12.): Pkw-Garagentor licht ≥2,20 m hoch, ≥2,50 m breit. | POI-Designer, Ober-QS |
 | M-39 | erledigt (g9tovz 23ed53b: Tor 3 × 3 ohne Sturz, Test) | Garagentor (g9tovz 07132a16): 3 × 2,50 m mit Sturz q_r8_r4_m2. Lord 8.12.: Öffnungen in ganzen Blöcken wie 7 Days → Tor 3 × 3 Blöcke ohne Sturz (Garagenwand mindestens 3 hoch, Traufe dann über 3,0). | POI-Designer |
 | M-40 | P2 (teilweise: PR #33 0dc09e07 Tür 1×2, Doppeltür 2×2, Luke, Glas, Garagentor 3×3 Maße ok; fehlen 4×3, 5×3, Rolltore, Kellertür, Zauntor, großes Tor, Bilder mit Figur) | Türen/Tore als Blöcke fehlen (Block-Designer 8.12.): Katalog hat nur Teilöffnungen (tuer, to_*, fo_*) = Deko; Schaubild-Haus F3 Tür 2 × to_7_8_r. Soll: mehrzellige Tür-/Torblöcke in allen Vorbildgrößen (M2-27h), Blatt füllt Block (Fuge ≤ 2 cm), offen ≥ 0,80 × 1,875 licht, Klinke 1,00–1,05, Glasblock 1 × 1. | Block-Designer |
-| M-41 | P2 | POI-Garage (g9tovz 0750e80d): Einfahrtsrampe bis 0,5 m auf 1 m (≈27°). Zu Fuß ok; für Fahrzeuge ≤ 0,25 m je Zelle (Rampe über 2 Zellen), sobald Fahrzeuge kommen. | POI-Designer |
+| M-41 | erledigt (r4d, 8.12.: Rampe nur ≤ 0,20 m, sonst gemauerte Stufen, Zufahrt angeschüttet) | POI-Garage (g9tovz 0750e80d): Einfahrtsrampe bis 0,5 m auf 1 m (≈27°). Zu Fuß ok; für Fahrzeuge ≤ 0,25 m je Zelle (Rampe über 2 Zellen), sobald Fahrzeuge kommen. | POI-Designer |
 | M-42 | P2 | Chemiestation Grundfläche 2 × 1 Felder (Craft.Footprint, 63e93bbd); Vorbild 3 × 2 × 1 → 3 × 1 Felder. | Spiel-Thread |
 | M-43 | erledigt (Code b2389d64, 8.12.: Tore 4 × 4 / 5 × 4, Halle 2 Geschosse = 6 m, Sturz Stahlbeton; Bild mit Figur folgt in Runde 2) | Feuerwache (06j43o 2c69193): Fahrzeughallentore 3 × 3; Löschfahrzeug ≈ 2,55 breit × 3,3 hoch passt nicht. Soll 4 × 4 bis 5 × 4 (Rolltor-Vorbild 5 × 4), Halle licht ≥ 4 Blöcke. Polizeiwache 3 × 3 ok. | POI-Bauer 3 |
+| M-44 | erledigt (gs9sol bbfee27a: Clear() prüft Gelände/Fahrbahn, alle 3 Leiter, Test) | Strommasten/Freileitungen (gs9sol d8ef0a5b, Stadtbild 3.1): Mast 7,8 m ok, Leiter 7,55 m mit Durchhang ≤ 0,70 m ok. Hausanschluss 6,7 m → 3,6 m mit Durchhang 0,35 m hat in der Mitte ≈ 4,8 m und kann die Straße kreuzen; die Prüfung Clear() misst nur Häuser, nicht Gelände/Fahrbahn. Soll: über Fahrbahn ≥ 5,0 m (Lkw 4 m + Rand), sonst ≥ 3,5 m über Gelände, im Test geprüft. | Stadtplaner |
+| M-45 | P2 (Richtwert, kein Umbau) | Treppen-Schrittmaß 59–65 cm (Ober-QS-Zusatz Nachtrag R): bestehende Treppen 100 cm nach Vorbild-Raster – zulässig. Neue Formen dürfen passende Varianten anbieten (z. B. tr_5 20/20 = 60 cm, Geschosstreppe 3×5 mit 17 Stufen); P1 bleiben nur Lords Punkte (bis auf den Boden ≤ 2 cm, nicht abstehend, Unterbau bis zum Boden). | Block-Designer (optional) |
 
 ## 6. Werkzeug
 

@@ -43,10 +43,16 @@ Grenzen: Ladephase und die ersten 10 s nach Weltstart ausgenommen; Ruckler/Freez
   (Position im Bericht) und springt dann weiter.
 - Phasen: je Spieltag ein Messlauf über `StartMeasure`/`FinishMeasure` (Zeilen in `messlaeufe.txt` wie L1–L10), am letzten Tag bis 22 Uhr,
   dann Hordennacht 22–4 Uhr als eigene Phase. Prüfregel R je Phase.
+- Bot öffnet je Spieltag 2× und in der Hordennacht 1× den Rucksack (Ereignisse `rucksack_auf`/`rucksack_zu` in der CSV-Spalte `ereignis`).
+  Am Ende (nicht headless) Bild mit Leistungsanzeige und Hordennacht-Werten: `nachtlauf_bild.jpg` im Berichtsordner.
 - Bericht `tests/results/nachtlauf/<Datum>/NACHTLAUF.md` (nach jeder Phase fortgeschrieben), Code 0 = sauber, 2 = mit Fehlerberichten.
 - PC: `tools\nachtlauf.ps1 [-Tage 3] [-Tagesminuten 20] [-Aktualisieren] [-Discord]` mit eigenem Datenordner `_nachtlauf_daten`
   (Lords Spielstände bleiben unberührt), erkennt Absturz/Hänger, schreibt `KURZ.txt`, schickt mit `-Discord` „[Nachtlauf – ungeprüft] …“.
+  Gespielt wird der Release-Export `builds\LordSurvival.exe` (Ober-QS P-Release, Debug-Werte nur Vorabhinweise); neu exportiert,
+  wenn der Stand neu ist oder die Datei fehlt (`builds\nachtlauf_export_stand.txt`).
   Jede Nacht: `tools\nachtlauf_einrichten.ps1` (geplante Aufgabe, Standard 3 Uhr, weckt den PC).
+  Sparregel: Ist der Stand (git HEAD nach dem Pull) derselbe wie beim letzten fertigen Lauf (`tests\results\nachtlauf\letzter_stand.txt`),
+  überspringt das Skript den Lauf; `-Immer` erzwingt ihn.
 - Cloud: `tools/nachtlauf.sh [TAGE] [MIN]` (ohne Grafik: nur Stabilität und Fehler, FPS nicht aussagekräftig).
 
 ## 4. Ladezeiten (L12)
