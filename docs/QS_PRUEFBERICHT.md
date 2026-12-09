@@ -72,3 +72,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:06 Berlin: Code-QS #74 + Strahlung FREI. Entscheidung: Standard bleibt ls-gen-3.0 bis 3.1-Freigabe (Wall in 3.0 = bekannter P1 BOARD). Strahlung P1: Test über Spielweg, Schub per Bewegung mit Kollision (von P2 gehoben), kein Schub im Tod. #74 P2: RimSteep-Grenze 0,92, Ladezeit Fernkulisse. Konflikt #74×#75 TestRunner.
 - 9.12. 12:07 Berlin: PR #75 Straßenart-Karte 42662124 Code-QS FREI; Ober-QS P1 Beifang 17 .uid, Liste P Speicher nachtragen. Merge-Reihenfolge #75 vor #74.
 - 9.12. 12:11 Berlin: Strahlung ec7e5fdb: Schub MoveAndCollide, kein Schub im Tod, Spielweg-Test + Rauchtestschritt (Wand hält 0,47 m). Warte Code-QS-Delta.
+- 9.12. 12:12 Berlin: PR #73 R3 e0e3d387 (Pfützen, Kantenbeleg, Kies/Laub, NEU Asphaltstruktur alle Straßen) → Bild-QS, Code-QS Delta.
