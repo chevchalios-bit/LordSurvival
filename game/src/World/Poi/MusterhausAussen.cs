@@ -54,6 +54,19 @@ internal static class MusterhausAussen
             }
         }
 
+        // Fläche von a nach e in Kacheln ≤ 1,2 × Breite (lange Decals strecken die Erdtextur zu weißen Strichen, Bild-QS A1/A2)
+        void Flaeche(Vector2 a, Vector2 e, float breite)
+        {
+            var d = e - a; float len = d.Length(); if (len < 0.05f) return; var dir = d / len;
+            int n = Math.Max(1, (int)MathF.Ceiling(len / (breite * 1.2f))); float step = len / n;
+            for (int i = 0; i < n; i++)
+            {
+                var c = a + dir * (step * (i + 0.5f)); float ang = rsp.Range(-0.08f, 0.08f);
+                var dd = new Vector2(dir.X * MathF.Cos(ang) - dir.Y * MathF.Sin(ang), dir.X * MathF.Sin(ang) + dir.Y * MathF.Cos(ang));
+                Bew("erde", c.X, c.Y, step + 0.35f, breite * rsp.Range(0.95f, 1.05f), dd.Y, -dd.X);
+            }
+        }
+
         // ---- Variante des Hauses
         ulong vs = Rng.Mix((ulong)b.HouseId * 0x9E37 + 0xA055E, (ulong)(X0 * 92821 ^ Z0 * 68917));
         if (int.TryParse(System.Environment.GetEnvironmentVariable("LS_MUSTER_AUSSEN"), out int fest)) vs = Rng.Mix(0xA055E, (ulong)fest);
@@ -110,7 +123,7 @@ internal static class MusterhausAussen
                     var cc = new Vector3(sc.X, lo - 0.05f + hgt / 2, sc.Y);
                     p.Props.Add((cc, sz, "Zaunsockel", Mat.Concrete));
                     var tz = sz + new Vector3(alongX ? -0.004f : 0.006f, 0.004f, alongX ? 0.006f : -0.004f);
-                    p.Deko.Add((cc, new Vector2(0, 1), FormattableString.Invariant($"farbe:0.30:0.28:0.24:0.95:{tz.X:0.000}:{tz.Y:0.000}:{tz.Z:0.000}:beton")));
+                    p.Deko.Add((cc, new Vector2(0, 1), FormattableString.Invariant($"farbe:0.44:0.41:0.36:0.95:{tz.X:0.000}:{tz.Y:0.000}:{tz.Z:0.000}:beton")));
                     // angeschüttete Erde und Unkraut am Fuß beidseits (wirkt eingewachsen)
                     if (rv.Chance(0.55)) Bew("unkraut", sc.X - X0 + (alongX ? rv.Range(-0.3f, 0.3f) : o.x * 0.25f), sc.Y - Z0 + (alongX ? o.z * 0.25f : rv.Range(-0.3f, 0.3f)), rv.Range(0.4f, 0.7f), rv.Range(0.35f, 0.6f));
                 }
@@ -124,6 +137,14 @@ internal static class MusterhausAussen
             }
         }
         // Pfosten an jedem offenen Ende (Tor, Einfahrt)
+        // Eckpfosten (Bild-QS A2: Sockel-/Lattenenden an den Ecken sauber fassen), 12 cm, Gelände bis Lattenoberkante + 5 cm
+        foreach (var (ex, ez, ox, oz) in new[] { (fx0, fz0, -1, -1), (fx1, fz0, 1, -1), (fx0, fz1, -1, 1), (fx1, fz1, 1, 1) })
+        {
+            int yy = zaunY[(p.X0 + ex, p.Z0 + ez)];
+            var b0 = new Vector2(p.X0 + ex + 0.5f + ox * 0.45f, p.Z0 + ez + 0.5f + oz * 0.45f);
+            float fb = u.Low(new Rect2(b0 - new Vector2(0.06f, 0.06f), new Vector2(0.12f, 0.12f))), top = yy + 1.05f;
+            p.Props.Add((new Vector3(b0.X, (fb - 0.05f + top) / 2, b0.Y), new Vector3(0.12f, top - fb + 0.05f, 0.12f), "Zaunpfosten", Mat.Wood));
+        }
         // Bau/Welt P2 R1h/R1i: Einfahrtslücke mit kräftigen Torpfosten (16 cm, 1,35 m) schließen, Gartentor 12 cm
         foreach (int ex in new[] { gate, gate + 1, d0, d1 + 1 })
         {
@@ -145,8 +166,8 @@ internal static class MusterhausAussen
         Prop(bk, fz1 + 1.1f, new Vector3(0.22f, 0.25f, 0.45f), "Briefkasten", Mat.Steel, 1.05f);
 
         // ---- Gartenweg (Erdweg als Geländetextur, Prüfliste V) und Einfahrt
-        Bew("erde", gate + 0.5f, (fz1 + D + 3.2f) / 2, fz1 - D - 3.0f, 1.0f, 1f, 0f);
-        Bew("erde", dc, (fz1 + 1.4f) / 2, fz1 - 0.6f, 2.8f, 1f, 0f);
+        Flaeche(new Vector2(gate + 0.5f, D + 3.2f), new Vector2(gate + 0.5f, fz1 + 0.2f), 1.0f);
+        Flaeche(new Vector2(dc, 1.0f), new Vector2(dc, fz1 + 0.4f), 2.8f);
         {
             Vector2 L(Vector2 v) => new(v.X - X0, v.Y - Z0);
             (Vector2 to, float len) Ziel(Vector2 from)
@@ -172,7 +193,7 @@ internal static class MusterhausAussen
                 Musterhaus.ZufahrtLaenge = 1.5f + (ze - g0).Length();
                 frei.Add((new Vector2(dc, fz1 + 0.5f), g0, 1.9f)); frei.Add((g0, ze, 1.9f));
                 Bew("erde", dc, fz1 + 1.25f, 0.9f, 2.9f, 1f, 0f);
-                { var mm = (g0 + ze) / 2; Bew("erde", mm.X, mm.Y, (ze - g0).Length() + 1.2f, 2.9f, dir.Y, -dir.X); }
+                Flaeche(g0 - dir * 0.6f, ze + dir * 0.6f, 2.9f);
                 foreach (float o in new[] { -0.7f, 0.7f })   // Fahrspuren aus kurzen Stücken (Bild-QS A1: gestreckte Decals wirkten aufgemalt)
                 {
                     var a = new Vector2(dc + o, fz1 + 1); var m = g0 + quer * o; var e = ze + quer * o;
@@ -188,7 +209,7 @@ internal static class MusterhausAussen
                 frei.Add((new Vector2(gate + 0.5f, fz1 + 0.5f), w0, 0.85f)); frei.Add((w0, we, 0.85f));
                 var mid = (w0 + we) / 2;
                 Bew("erde", gate + 0.5f, fz1 + 1.25f, 0.6f, 1.0f, 1f, 0f);
-                Bew("erde", mid.X, mid.Y, (we - w0).Length() + 0.6f, 1.0f, dir.Y, -dir.X);
+                Flaeche(w0 - dir * 0.3f, we + dir * 0.3f, 1.0f);
             }
 
             // Ober-QS/Bau-Welt R1i P1: zwischen Zaun und Straße keine nackte Erde, Wildwuchs bis an Einfahrt und Weg (beide bleiben klar lesbar).
@@ -308,8 +329,8 @@ internal static class MusterhausAussen
         // Ausgetretene Erde: Fahrspuren der Einfahrt bis neben das Haus, Trampelpfad zum Schuppen, Flecken am Tor und vor der Verandatreppe
         Stuecke(new Vector2(dc - 0.7f, fz1 - 0.5f), new Vector2(dc - 0.7f, 2.0f));
         Stuecke(new Vector2(dc + 0.7f, fz1 - 0.5f), new Vector2(dc + 0.7f, 2.0f));
-        Bew("erde", 7.0f, -2.6f, 3.6f, 0.9f, 0.45f, -0.9f);
-        Bew("erde", gate + 0.5f, fz1 - 0.6f, 3.2f, 1.0f, 1f, 0f);
+        Flaeche(new Vector2(6.2f, -1.0f), new Vector2(7.8f, -4.2f), 0.9f);
+        Flaeche(new Vector2(gate + 0.5f, fz1 - 2.2f), new Vector2(gate + 0.5f, fz1 + 1.0f), 1.0f);
         Bew("erde", gate + 0.5f, D + 3.2f, 1.2f, 1.6f, 1f, 0f);
         // Wildwuchs-Horste im ganzen Hof (nicht auf Weg, Einfahrt, Haus, Schuppen, Beet)
         var rw = new Rng(Rng.Mix(0x0DD5EED, vs));
