@@ -66,3 +66,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:58 Berlin: Fassaden-Helfer A2 in Arbeit (532e49ff, ~45 min). Blauer Zylinder = Ersatzkörper „Flasche“ ohne #63 → Auflage: #63 im Stand oder vorher auf main, Render-Stand im QS_CHECK.
 - 9.12. 11:58 Berlin: #70 b4ee31c2 GESPERRT (Bild-QS: P1 obere Hand öffnet in Überblendung 0,133–0,233 s, Waffe verlässt Hand; P1 untere Hand im Einbau offen bei 0,5/0,7/0,85). Ruhe FREI, Schwung ok.
 - 9.12. 11:59 Berlin: S-Straße R3b Zwischenstand d3476e1d: freie Kanten 227→70 (2 Tankstellen, Fahrbahnkante 0,20–0,24 m offen), F6 weg, Tests grün. Wohnhaus-Plattenweg hängt an TA-Belag über Welt PR #75 (Straßenart-Karte) – bleibt P1 bis dahin.
+- 9.12. 11:59 Berlin: Code-QS #70 b4ee31c2 FREI. Lizenz-Auflage (Ober-QS): ROT-Zeile richtig einsortieren, Schlusssatz LIZENZEN.md „Kein Inhalt aus 7DtD“ um ROT-Ausnahme berichtigen (Fehler auf main).
