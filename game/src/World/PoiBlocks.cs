@@ -1141,6 +1141,10 @@ public static partial class PoiBlocks
             return d;
         }
         // Innenverkleidung (Musterhaus R1k, bis Anstrich je Blockseite kommt): Blockmaterial nach BMat-Namen, Tönung, Haus-Kennung wie die Wände
+        // "bmat_<BMat>[_<Raum>]": Raum > 0 gibt eine eigene Kennung (Tapetenmuster/Flecken je Raum), 0 = Haus-Kennung
+        int raum = 0;
+        if (art.StartsWith("bmat_") && art.LastIndexOf('_') > 4 && int.TryParse(art[(art.LastIndexOf('_') + 1)..], out raum)) art = art[..art.LastIndexOf('_')];
+        if (raum > 0) haus = (byte)(1 + (haus + raum * 53) % 255);
         if (art.StartsWith("bmat_") && Enum.TryParse<BMat>(art[5..], true, out var bm) && Art.BlockMaterial(bm) is ShaderMaterial vm)
         {
             var key = (bm, c, haus);

@@ -264,8 +264,11 @@ void fragment() {
 		// Wasserflecken laufen von der Decke herab (Geschosskante alle 3 m): nur an einzelnen Stellen der Wand, unterschiedlich
 		// lang, unterer Rand ausgefranst (Bild-QS: keine freien Kleckse/„Propeller“)
 		float oben = smoothstep(0.2, 0.9, fract(v / 3.0));
-		float quelle = smoothstep(0.55, 0.75, vnoise(vec2(u * 0.9, floor(v / 3.0) * 3.1) + 17.0));
-		float lang = (0.25 + 0.6 * vnoise(vec2(u * 2.2, 4.0))) * quelle;
+		// Bild-QS R1k (S-Vielfalt): Flecken hingen nur an u – parallele Wände gleicher Lage zeigten denselben Fleck. Versatz je Wandebene und Raum
+		float ebene = bw.x > 0.5 ? wpos.x : wpos.z;
+		float uf = u + hash2(vec2(floor(ebene * 2.0 + 0.5), haus_id + 7.0)).x * 61.0;
+		float quelle = smoothstep(0.55, 0.75, vnoise(vec2(uf * 0.9, floor(v / 3.0) * 3.1) + 17.0));
+		float lang = (0.25 + 0.6 * vnoise(vec2(uf * 2.2, 4.0))) * quelle;
 		float wf = fract(v / 3.0) - (1.0 - lang) + (vnoise(fp * vec2(3.0, 5.0)) - 0.5) * 0.12 + (vnoise(fp * 13.0) - 0.5) * 0.03;
 		float fleck = smoothstep(0.0, 0.015, wf) * step(0.01, quelle);
 		float fleck_rand = fleck * (1.0 - smoothstep(0.015, 0.045, wf));

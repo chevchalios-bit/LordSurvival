@@ -125,9 +125,16 @@ internal static class MusterhausAussen
                 {
                     // Bild-QS A1/A2 P1: schmales Sockelbrett aus verwittertem Holz unter der Lattenlinie (Struktur wie die Latten, kein glatter Kasten),
                     // 8 cm, endet in den 12–16-cm-Pfosten; Unterkante 5 cm im Gelände
+                    // Bild-QS R1k P1: das durchgehende Sockelbrett wirkte wie eine zweite Reihe kurzer Bretter vor dem Zaun (Flicken). Jetzt laufen
+                    // die Latten selbst bis ins Gelände: je Latte ein Stück gleicher Breite und Lage unter dem Zaunblock (wie eingegraben).
                     var sc = strip.GetCenter(); bool alongX = o.x == 0; float hgt = y - lo + 0.05f;
-                    var sz = alongX ? new Vector3(1.0f, hgt, 0.08f) : new Vector3(0.08f, hgt, 1.0f);
-                    p.Props.Add((new Vector3(sc.X, lo - 0.05f + hgt / 2, sc.Y), sz, "Zaunsockel", Mat.Wood));
+                    int nl = zaunName.Contains("_4_") ? 4 : 6;
+                    for (int li = 0; li < nl; li++)
+                    {
+                        float t = (li + 0.5f) / nl - 0.5f, bw = 0.6f / nl;   // Lattenmitte entlang des Feldes, Lattenbreite (BlockFamilies.Zaeune)
+                        var sz = alongX ? new Vector3(bw, hgt, 0.1f) : new Vector3(0.1f, hgt, bw);
+                        p.Props.Add((new Vector3(sc.X + (alongX ? t : 0), lo - 0.05f + hgt / 2, sc.Y + (alongX ? 0 : t)), sz, "Zaunsockel", Mat.Wood));
+                    }
                     // angeschüttete Erde und Unkraut am Fuß beidseits (wirkt eingewachsen)
                     if (rv.Chance(0.55)) Bew("unkraut", sc.X - X0 + (alongX ? rv.Range(-0.3f, 0.3f) : o.x * 0.25f), sc.Y - Z0 + (alongX ? o.z * 0.25f : rv.Range(-0.3f, 0.3f)), rv.Range(0.4f, 0.7f), rv.Range(0.35f, 0.6f));
                 }
@@ -540,7 +547,8 @@ internal static class MusterhausAussen
                 var strip = Musterhaus.ZaunStreifen(k.x, k.z, o);
                 float lo = Low(strip), gap = k.y - lo;
                 var sc = strip.GetCenter();
-                bool sockel = p.Props.Any(pr => (pr.name is "Sockelbrett" or "Zaunsockel") && MathF.Abs(pr.c.X - sc.X) < pr.s.X / 2 && MathF.Abs(pr.c.Z - sc.Y) < pr.s.Z / 2
+                // Lattenstücke bis ins Gelände (R1l): ein Stück innerhalb des Feldstreifens reicht (Latten liegen nicht in der Feldmitte)
+                bool sockel = p.Props.Any(pr => (pr.name is "Sockelbrett" or "Zaunsockel") && MathF.Abs(pr.c.X - sc.X) < strip.Size.X / 2 + 0.01f && MathF.Abs(pr.c.Z - sc.Y) < strip.Size.Y / 2 + 0.01f
                     && pr.c.Y - pr.s.Y / 2 <= lo + 0.02f && pr.c.Y + pr.s.Y / 2 >= k.y - 0.01f);
                 if (!sockel) fuss = MathF.Max(fuss, gap);
                 foreach (var d in new[] { (o.z, -o.x), (-o.z, o.x) })

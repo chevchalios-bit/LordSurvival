@@ -121,7 +121,13 @@ internal static class Musterhaus
         {
             var (x, z) = L(lx, lz);
             p.Leaves.Add((new Vector2(x + 0.5f, z + 0.5f), alongX ? new Vector2(0, 1) : new Vector2(1, 0), y, true));
+            Zarge(x, z, y, alongX);
         }
+        foreach (var (dx, dz) in doors) Zarge(dx, dz, Y, dz == p.Z0 || dz == p.Z1);
+        // Bild-QS R1k P1 (Durchsicht über dem Türblatt): Blatt 1,92 m hoch, Öffnung 2,00 m. Zargen-Kopfstück 5 cm unter dem Sturz über die
+        // ganze Wanddicke schließt den Streifen (Türblatt schlägt darunter an)
+        void Zarge(int x, int z, int y, bool alongX)
+            => p.Props.Add((new Vector3(x + 0.5f, y + 1.975f, z + 0.5f), alongX ? new Vector3(1.0f, 0.05f, 0.27f) : new Vector3(0.27f, 0.05f, 1.0f), "Tuerzarge", Mat.Wood));
 
         // Treppe (Lord 9.12. S13: Geschoss 4 Blöcke = 3 licht + 1 Decke) als U-Lauf 2 + 2 mit Podest auf 2 m im Flur rechts:
         // Lauf 1 an der Außenwand x 7 von z 8 nach z 7 (Antritt aus dem Flur vorn, x 7/z 9), Podest x 6–7/z 6, Lauf 2 x 6 von z 7 nach z 8,
@@ -141,7 +147,7 @@ internal static class Musterhaus
             p.Deko.Add((new Vector3(hx - 0.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));
             // Seite x 7 nur über z 7–8 offen (darunter Lauf 1); ab z 8 liegt dort die Decke (7, 8) mit der Nischenbrüstung – kein doppeltes Geländer (R1k)
             p.Deko.Add((new Vector3(hx + 0.94f, Y + 2, hz), new Vector2(0, 1), "handlauf:1:1"));
-            p.Deko.Add((new Vector3(hx + 1.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:1:1:wange:nur"));
+            p.Deko.Add((new Vector3(hx + 1.02f, Y + 2, hz), new Vector2(0, 1), "handlauf:2:2:wange:nur"));   // Wange ganz: deckt die hohle Laufunterseite über Lauf 1 (Bild-QS R1k schwarzer Schlitz)
             // Lauf 1 (x 7, Antritt z 9 → z 7): Wandhandlauf an der Außenwand (Bild-QS R1j P1), Halter zur Wand (+x)
             var (wx, wz) = L(8, 9);
             p.Deko.Add((new Vector3(wx + 0.375f - 0.07f, Y, wz), new Vector2(0, -1), "handlauf:2:2:wand"));
@@ -656,51 +662,53 @@ internal static class Musterhaus
         }
     }
 
-    /// <summary>Innenverkleidung der Außenwände eines Geschosses (lokale Öffnungszellen), Stoff je Raum.</summary>
+    /// <summary>Wandbelag je Raum (Bild-QS R1j/R1k): jede Raumseite bekommt eine 8-mm-Verkleidung im Stoff des Raums, Tapete mit eigener
+    /// Raumkennung (Muster und Wasserflecken je Raum verschieden, S-Vielfalt). Öffnungen bleiben frei: Außentüren/Fenster (lokale Zellen),
+    /// Innentüren/Durchgänge, Kaminöffnung. Übergang bis zum Anstrich je Blockseite (Lord 9.12.).</summary>
     static void Verkleidung(Plan p, int y0, HashSet<(int, int)> doors, HashSet<(int, int)> wins, bool og)
     {
-        const float F0 = 0.625f, T = 0.008f;
-        float fx1 = W + 0.375f, fz1 = D + 0.375f;   // Innenflächen 0,625 / 8,375 / 10,375
-        string Stoff(float x, float z) => z < 5.5f ? "Tapete" : (og ? (x < 4.5f && z > 7.5f ? "PutzBad" : "Tapete") : (x < 4.5f ? "PutzKueche" : "Tapete"));
-        // Flächen: (entlang x?, feste Koordinate, Wandzelle fest (−1 = Innenwand), Richtung nach innen, von, bis, Türzellen der Innenwand).
-        // Außenwände ganz; dazu die Küchen- und Badseite der Innenwände (Bild-QS: ein Raum, ein Wandbelag – Wandblock ist beidseitig Tapete)
-        var flaechen = new List<(bool alongX, float fest, int zelle, float innen, float u0, float u1, int[] tueren)>
-        {
-            (true, F0, 0, 1f, F0, fx1, null), (true, fz1, D, -1f, F0, fx1, null), (false, F0, 0, 1f, F0, fz1, null), (false, fx1, W, -1f, F0, fz1, null),
-        };
-        if (og) { flaechen.Add((true, 7.625f, -1, 1f, F0, 4.375f, new[] { 3 })); flaechen.Add((false, 4.375f, -1, -1f, 7.625f, fz1, Array.Empty<int>())); }
-        else { flaechen.Add((true, 5.625f, -1, 1f, F0, 4.375f, new[] { 2 })); flaechen.Add((false, 4.375f, -1, -1f, 5.625f, fz1, new[] { 6 })); }
-        foreach (var (alongX, fest, zelle, innen, u0, u1, tueren) in flaechen)
-        {
-            for (int dy = 0; dy < 3; dy++)
+        const float T = 0.008f;
+        var innenTueren = og ? new HashSet<(int, int)> { (2, 5), (5, 5), (3, 7), (4, 6) } : new HashSet<(int, int)> { (2, 5), (5, 5), (4, 6) };
+        // Räume: Innenflächen (x0, z0, x1, z1), Stoff, Raumkennung (Tapetenmuster)
+        var raeume = og
+            ? new[] { (0.625f, 0.625f, 4.375f, 5.375f, "Tapete", 2), (4.625f, 0.625f, 8.375f, 5.375f, "Tapete", 3), (0.625f, 5.625f, 4.375f, 7.375f, "Tapete", 4),
+                      (0.625f, 7.625f, 4.375f, 10.375f, "PutzBad", 0), (4.625f, 5.625f, 8.375f, 10.375f, "Tapete", 4) }
+            : new[] { (0.625f, 0.625f, 8.375f, 5.375f, "Tapete", 1), (0.625f, 5.625f, 4.375f, 10.375f, "PutzKueche", 0), (4.625f, 5.625f, 8.375f, 10.375f, "Vertaefelung", 0) };
+        foreach (var (rx0, rz0, rx1, rz1, stoff, rid) in raeume)
+            // Seiten: (entlang x?, Fläche, Richtung nach innen, von, bis)
+            foreach (var (alongX, fest, innen, u0, u1) in new[] { (true, rz0, 1f, rx0, rx1), (true, rz1, -1f, rx0, rx1), (false, rx0, 1f, rz0, rz1), (false, rx1, -1f, rz0, rz1) })
             {
-                string cur = null; float start = 0;
-                void Emit(float end)
+                int wand = (int)MathF.Floor(fest - innen * 0.1f);   // Wandzelle hinter der Fläche
+                bool aussen = alongX ? wand == 0 || wand == D : wand == 0 || wand == W;
+                int baender = !og && stoff == "Vertaefelung" ? 4 : 3;   // EG-Flur: auch im Deckenband, das man im Treppenloch sieht
+                for (int dy = 0; dy < baender; dy++)
                 {
-                    if (cur == null || end - start < 0.01f) return;
-                    float mid = (start + end) / 2, len = end - start, n = fest + innen * (T / 2 + 0.001f);
-                    var pos = new Vector3(p.X0 + (alongX ? mid : n), y0 + dy + 0.5f, p.Z0 + (alongX ? n : mid));
-                    var size = alongX ? new Vector3(len, 1f, T) : new Vector3(T, 1f, len);
-                    // Putz gestrichen (Putz-Scan ist mittelgrau und wirkte roh wie Beton): Küche cremeweiß, Bad hell blaugrau
-                    var c = cur switch { "PutzKueche" => (1.62f, 1.50f, 1.22f), "PutzBad" => (1.45f, 1.55f, 1.62f), _ => (1f, 1f, 1f) };
-                    var bm = cur.StartsWith("Putz") ? "Putz" : cur;
-                    p.Deko.Add((pos, new Vector2(0, 1), FormattableString.Invariant($"farbe:{c.Item1:0.000}:{c.Item2:0.000}:{c.Item3:0.000}:0.90:{size.X:0.000}:{size.Y:0.000}:{size.Z:0.000}:bmat_{bm}")));
+                    float start = 0; bool offen = false;
+                    void Emit(float end)
+                    {
+                        if (!offen || end - start < 0.01f) return;
+                        float mid = (start + end) / 2, len = end - start, n = fest + innen * (T / 2 + 0.001f);
+                        var pos = new Vector3(p.X0 + (alongX ? mid : n), y0 + dy + 0.5f, p.Z0 + (alongX ? n : mid));
+                        var size = alongX ? new Vector3(len, 1f, T) : new Vector3(T, 1f, len);
+                        // Putz gestrichen (Scan mittelgrau, wirkte roh wie Beton): Küche cremeweiß, Bad hell blaugrau
+                        var c = stoff switch { "PutzKueche" => (1.62f, 1.50f, 1.22f), "PutzBad" => (1.45f, 1.55f, 1.62f), _ => (1f, 1f, 1f) };
+                        var bm = stoff.StartsWith("Putz") ? "Putz" : stoff;
+                        p.Deko.Add((pos, new Vector2(0, 1), FormattableString.Invariant($"farbe:{c.Item1:0.000}:{c.Item2:0.000}:{c.Item3:0.000}:0.90:{size.X:0.000}:{size.Y:0.000}:{size.Z:0.000}:bmat_{bm}_{rid}")));
+                    }
+                    for (float a = u0; a < u1 - 0.001f;)
+                    {
+                        float b = MathF.Min(MathF.Floor(a * 2 + 0.001f) / 2 + 0.5f, u1);
+                        int cell = (int)MathF.Floor(a + 0.001f);
+                        var key = alongX ? (cell, wand) : (wand, cell);
+                        bool zu = aussen
+                            ? (doors.Contains(key) && dy < 2) || (wins.Contains(key) && dy == 1) || (!og && alongX && wand == 0 && cell == 4 && dy == 0)   // Kaminöffnung
+                            : innenTueren.Contains(key) && dy < 2;
+                        if (!zu != offen) { Emit(a); offen = !zu; start = a; }
+                        a = b;
+                    }
+                    Emit(u1);
                 }
-                for (float a = u0; a < u1 - 0.001f;)
-                {
-                    float b = MathF.Min(MathF.Floor(a * 2 + 0.001f) / 2 + 0.5f, u1);
-                    int cell = (int)MathF.Floor(a + 0.001f);
-                    var key = alongX ? (cell, zelle) : (zelle, cell);
-                    bool zu = tueren != null ? tueren.Contains(cell) && dy < 2
-                        : (doors.Contains(key) && dy < 2) || (wins.Contains(key) && dy == 1) || (!og && alongX && zelle == 0 && cell == 4 && dy == 0);   // Kaminöffnung
-                    float m = (a + b) / 2;
-                    string st = zu ? null : (alongX ? Stoff(m, fest + innen * 0.5f) : Stoff(fest + innen * 0.5f, m));
-                    if (st != cur) { Emit(a); cur = st; start = a; }
-                    a = b;
-                }
-                Emit(u1);
             }
-        }
     }
 
     /// <summary>Innenwand (Wand mittig) entlang x (alongX: Linie z = at) oder entlang z (Linie x = at) von a bis b (lokal), Türen 1 × 2.</summary>
