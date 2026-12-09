@@ -449,8 +449,8 @@ internal static class Musterhaus
         Prop(gate - 0.6f, fz1 + 1.1f, new Vector3(0.22f, 0.25f, 0.45f), "Briefkasten", Mat.Steel, 1.05f);
 
         // Plattenweg vom Tor zur Verandatreppe
-        for (float z = fz1 + 0.2f; z > D + 3.4f; z -= 0.75f)
-            Lit(gate + 0.5f + (z % 1.5f < 0.75f ? 0.08f : -0.08f), z, new Vector3(0.6f, 0.06f, 0.48f), "Wegplatte", Mat.Concrete);   // Betonplatten wie ref_06
+        // Gartenweg als ausgetretener Erdweg (Geländetextur wie im Vorbild, keine losen Platten; Ober-QS Prüfliste V)
+        Bew("erde", gate + 0.5f, (fz1 + D + 3.2f) / 2, fz1 - D - 3.0f, 1.0f, 1f, 0f);
 
         // Einfahrt links: Kies, Mülltonnen an der Hauswand
         // Kiesfläche als Geländetextur (Erd-/Schotter-Decal wie die Wege im Vorbild, keine losen Kästen; Ober-QS Prüfliste V)
@@ -508,12 +508,9 @@ internal static class Musterhaus
             {
                 var we = L(ww); var dir = (we - w0).Normalized();
                 WegLaenge = 1.5f + (we - w0).Length();
-                int k = 0;
-                Spur(new Vector2(gate + 0.5f, fz1 + 1), w0, 0.75f, (q, _) => Lit(q.X + ((k++ & 1) == 0 ? 0.08f : -0.08f), q.Y, new Vector3(0.6f, 0.06f, 0.48f), "Wegplatte", Mat.Concrete));
-                Spur(w0, we, 0.75f, (q, _) => Lit(q.X + ((k++ & 1) == 0 ? 0.08f : -0.08f), q.Y, new Vector3(0.6f, 0.06f, 0.48f), "Wegplatte", Mat.Concrete));
                 var mid = (w0 + we) / 2;
-                Bew("erde", gate + 0.5f, fz1 + 1.25f, 0.5f, 0.9f, 1f, 0f);
-                Bew("erde", mid.X, mid.Y, (we - w0).Length() + 0.4f, 0.9f, dir.Y, -dir.X);
+                Bew("erde", gate + 0.5f, fz1 + 1.25f, 0.6f, 1.0f, 1f, 0f);
+                Bew("erde", mid.X, mid.Y, (we - w0).Length() + 0.6f, 1.0f, dir.Y, -dir.X);
             }
         }
         Prop(-0.5f, 8.3f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
