@@ -71,3 +71,4 @@ Ergänzung Lord 9.12. 05:50 Berlin: „Und schweben sollte der Zaun auch nicht, 
 
 ## S2. Wandmöbel an die Wand (Lord 9.12. 05:54 Berlin: „Möbel wie Schränke und Kamine sollten nicht mitten im Raum stehen, das macht absolut keinen Sinn, außer die Schränke sind als Raumtrenner gedacht“)
 Schränke, Regale, Kommoden, Kamine, Öfen und andere Wandmöbel stehen an einer Wand (Rückseite ≤ 5 cm, Kamin bündig an Wand/Schornstein). Frei stehende Schränke nur als erkennbarer Raumteiler. Gilt auch für Asset-Vorschaubilder. Verstoß = P1 (Prüfliste S-Stellung).
+Ergänzung Lord 9.12. 05:55 Berlin: „Auch sonst, Möbel nur sinnvoll verteilen, wie es realistisch ist“. Möbel passen zur Raumfunktion, Laufwege ≥ 0,8 m frei, Türen/Fenster nicht verstellt, sinnvolle Gruppen; Grundriss-Draufsicht je Geschoss im QS_CHECK. Verstoß = P1.
