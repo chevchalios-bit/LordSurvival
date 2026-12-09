@@ -356,7 +356,7 @@ internal static class Musterhaus
         int gate = 6;   // Gartentor vor der Haustür
         // Lord 9.12. (Nachtrag S-Anschluss): Zaun an allen Ecken verbunden und auf dem Boden. Felder „am Rand“ (Latten an der Außenkante der Zelle),
         // Ecken lze_8 (beide Schenkel an der Außenkante), dadurch treffen sich die Lattenlinien in jeder Ecke ohne Spalt.
-        int latten = Blocks.Find("lz_8_6_1_r"), corner = Blocks.Find("lze_8");
+        int latten = Blocks.Find("lz_8_6_0_r"), corner = Blocks.Find("lze_8");   // gerade Latten wie das Eckstück
         var plotRect = new Rect2(V(fx0, fz0), new Vector2(fx1 - fx0, fz1 - fz0));
         var zaunY = new Dictionary<(int, int), int>();
         bool Offen(int side, int lx, int lz) => side == 2 && (lx == gate || lx >= -3 && lx <= -1);   // Gartentor, Einfahrt
@@ -387,10 +387,10 @@ internal static class Musterhaus
                 float lo = u.Low(strip);
                 if (y - lo > 0.02f)
                 {
-                    // Sockelbrett (bis 0,45 m) bzw. Betonsockel unter der Lattenlinie, 5 cm im Boden, oben 10 cm hinter den Latten
-                    var sc = strip.GetCenter(); bool alongX = o.x == 0; float hgt = y - lo + 0.15f;
-                    var sz = alongX ? new Vector3(1.0f, hgt, y - lo > 0.45f ? 0.12f : 0.04f) : new Vector3(y - lo > 0.45f ? 0.12f : 0.04f, hgt, 1.0f);
-                    p.Props.Add((new Vector3(sc.X, lo - 0.05f + hgt / 2, sc.Y), sz, y - lo > 0.45f ? "Zaunsockel" : "Sockelbrett", y - lo > 0.45f ? Mat.Concrete : Mat.Wood));
+                    // Betonsockel unter der Lattenlinie (Bild-QS: Brett hinter den Latten gab ein Zahnmuster): 12 cm breit, 5 cm im Boden, oben bündig unter den Latten
+                    var sc = strip.GetCenter(); bool alongX = o.x == 0; float hgt = y - lo + 0.05f;
+                    var sz = alongX ? new Vector3(1.0f, hgt, 0.12f) : new Vector3(0.12f, hgt, 1.0f);
+                    p.Props.Add((new Vector3(sc.X, lo - 0.05f + hgt / 2, sc.Y), sz, "Zaunsockel", Mat.Concrete));
                 }
                 // Stufe am Hang: Pfosten an der Zellgrenze schließt beide Felder
                 if (prevY != int.MinValue && prevY != y)
@@ -560,7 +560,7 @@ internal static class Musterhaus
     /// Rückgabe: Felder, Ecken, größter Fußspalt (m), größter Eckspalt (m), offene Enden.</summary>
     public static (int felder, int ecken, float fuss, float eck, int enden) ZaunCheck(Plan p, Func<float, float, float> ground)
     {
-        int latten = Blocks.Find("lz_8_6_1_r"), corner = Blocks.Find("lze_8");
+        int latten = Blocks.Find("lz_8_6_0_r"), corner = Blocks.Find("lze_8");
         float Low(Rect2 q) => MathF.Min(MathF.Min(ground(q.Position.X, q.Position.Y), ground(q.End.X, q.Position.Y)), MathF.Min(ground(q.Position.X, q.End.Y), ground(q.End.X, q.End.Y)));
         bool Fence((int x, int y, int z) c) => p.Cells.TryGetValue(c, out var cl) && ((int)cl.Shape == latten || (int)cl.Shape == corner);
         bool Post(float x, float z, float y0, float y1) => p.Props.Any(pr => (pr.name is "Zaunpfosten" or "Torpfosten") && MathF.Abs(pr.c.X - x) <= pr.s.X / 2 + 0.02f && MathF.Abs(pr.c.Z - z) <= pr.s.Z / 2 + 0.02f
@@ -581,7 +581,7 @@ internal static class Musterhaus
                 float lo = Low(strip), gap = k.y - lo;
                 var sc = strip.GetCenter();
                 bool sockel = p.Props.Any(pr => (pr.name is "Sockelbrett" or "Zaunsockel") && MathF.Abs(pr.c.X - sc.X) < pr.s.X / 2 && MathF.Abs(pr.c.Z - sc.Y) < pr.s.Z / 2
-                    && pr.c.Y - pr.s.Y / 2 <= lo + 0.02f && pr.c.Y + pr.s.Y / 2 >= k.y);
+                    && pr.c.Y - pr.s.Y / 2 <= lo + 0.02f && pr.c.Y + pr.s.Y / 2 >= k.y - 0.01f);
                 if (!sockel) fuss = MathF.Max(fuss, gap);
                 // Enden der Lattenlinie: beide Richtungen entlang der Linie (senkrecht zu o)
                 foreach (var d in new[] { (o.z, -o.x), (-o.z, o.x) })
