@@ -173,6 +173,7 @@ Lord: „weiterhin alles möglichst gut optimieren was nur geht, solange es kein
 - P-Ganz (8.12., nach LP-12): Jede Abgabe mit Code, der je Bild läuft, nennt die Belegung des GANZEN Spiels je Bild (Rauchtest/Messstrecke, vorher/nachher), nicht nur des eigenen Teilsystems. Anstieg über 0,6 KB/Bild = P1.
 
 ## M. Maßstab (Lord 6.12. 20:56, v18 04f, docs/MASSSTAB.md) – Pflicht
+- **M-Raster (Nachtrag S11, Lord 9.12. 14:30, P1):** Jedes Möbel/jede Station hat die Blockstellfläche des 7-Days-Vorbilds (z.B. Doppelbett 2×3, Stuhl 1×1, Tisch 1×1/1×3); Modell füllt die Zellen stimmig, Kollision/Lage rasten aufs Blockraster; Katalog nennt Stellfläche in Blöcken mit Vorbildbeleg. Abweichung = P1, auch bei schon freigegebenen Möbeln vor Einbau.
 Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, Figur, Waffe oder Ego-Animation.
 - [ ] QS_CHECK nennt „Maßstab: gemessen nach docs/MASSSTAB.md“ mit B×H×T in m (Soll/Ist, Abweichung in %).
 - [ ] Vorschaubild zeigt eine Maßstabsfigur: 1,80-m-Spieler oder 1-m-Block daneben.
