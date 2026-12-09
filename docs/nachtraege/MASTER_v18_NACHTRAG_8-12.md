@@ -75,3 +75,5 @@ Ergänzung Lord 9.12. 05:55 Berlin: „Auch sonst, Möbel nur sinnvoll verteilen
 
 ## S3. Abwechslung statt gleicher Ausstattung (Lord 9.12. 06:00 Berlin: „Einige Dubletten waren ok, es sollten nicht in jedem Haus die selben Bilder, Bücher pflanzen oder Deko stehen, das darf sich alles gerne hier und da wieder holen, aber mehr Abwechslung ist schöner, das gilt auch für Möbel und sonstiges“)
 Varianten derselben Art sind erwünscht (kein Dubletten-Sperrgrund). Häuser gleicher Art bekommen unterschiedliche Auswahl aus Varianten-Pools; Wiederholung vereinzelt ok, überall dasselbe Teil/dieselbe Anordnung = P1 (Prüfliste S-Vielfalt).
+Ergänzung Lord 9.12. 06:01 Berlin: „Das gilt auch für Lampen, Teppiche Tapeten etc.......“ – S3 gilt für alle Ausstattung einschließlich Lampen, Teppiche, Tapeten und Beläge.
+
