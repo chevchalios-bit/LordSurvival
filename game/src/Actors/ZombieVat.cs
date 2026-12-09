@@ -14,9 +14,11 @@ public sealed class ZombieVatSet
 {
     public const string Dir = "res://assets/zombies";
     public sealed class Clip { public string Name; public int Row, Frames; public bool Loop; public float Speed; }
-    public sealed class Lod { public Mesh Mesh; public ShaderMaterial Mat; public int Vertices, Rows, Tris; public Clip[] Clips; }
-    public sealed class Variant { public string Name; public Lod[] Lods = new Lod[2]; public Dictionary<string, int> ClipIndex = new(); public float WalkSpeed, ShuffleSpeed, RunSpeed; public float FallTime; public float Height = 1.75f, Norm = 1f; public readonly List<(int pose, float fall)> Poses = new(); }
+    public sealed class Lod { public Mesh Mesh; public ShaderMaterial Mat; public int Vertices, Width, Bands = 1, Rows, Tris; public Clip[] Clips; }
+    public sealed class Variant { public string Name; public Lod[] Lods = new Lod[3]; /* 0 voll, 1 fern, 2 Zwischenstufe LOD0b (fehlt sie: = Lods[0]) */ public Dictionary<string, int> ClipIndex = new(); public float WalkSpeed, ShuffleSpeed, RunSpeed; public float FallTime; public float Height = 1.75f, Norm = 1f; public readonly List<(int pose, float fall)> Poses = new(); }
     public readonly List<Variant> Variants = new();
+    /// <summary>Plätze im Shader-Feld clips[] (zombie_vat.gdshader).</summary>
+    public const int MaxClips = 32;
     public float Fps;
     public const float MinHeight = 1.40f;   // gebeugte Ruhehaltung (aufrecht etwa 1,58 m)
 
@@ -41,13 +43,15 @@ public sealed class ZombieVatSet
                 nor = ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_normal.res"));
                 rou = ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_rough.res"));
             }
-            for (int l = 0; l < 2; l++)
+            for (int l = 0; l < 3; l++)
             {
-                var le = ve.GetProperty("lod" + l);
+                // Zwischenstufe LOD0b (Lord 8.12., Asset-Thread): optional, Schlüssel "lod0b", Dateien <name>_lod0b_*.res
+                string lk = l == 2 ? "lod0b" : "lod" + l;
+                if (!ve.TryGetProperty(lk, out var le)) { if (l == 2) { v.Lods[2] = v.Lods[0]; continue; } le = ve.GetProperty(lk); }
                 var lod = new Lod
                 {
-                    Vertices = le.GetProperty("vertices").GetInt32(), Rows = le.GetProperty("rows").GetInt32(), Tris = le.GetProperty("tris").GetInt32(),
-                    Mesh = GD.Load<Mesh>($"{Dir}/{v.Name}_lod{l}.res"),
+                    Vertices = le.GetProperty("vertices").GetInt32(), Width = le.TryGetProperty("width", out var we) ? we.GetInt32() : le.GetProperty("vertices").GetInt32(), Bands = le.TryGetProperty("bands", out var be) ? be.GetInt32() : 1, Rows = le.GetProperty("rows").GetInt32(), Tris = le.GetProperty("tris").GetInt32(),
+                    Mesh = GD.Load<Mesh>($"{Dir}/{v.Name}_{lk}.res"),
                 };
                 var clips = new List<Clip>();
                 foreach (var ce in le.GetProperty("clips").EnumerateArray())
@@ -56,12 +60,14 @@ public sealed class ZombieVatSet
                 if (withGpu)
                 {
                     var m = new ShaderMaterial { Shader = shader };
-                    m.SetShaderParameter("vat_pos", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_lod{l}_vpos.res")));
-                    m.SetShaderParameter("vat_nrm", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_lod{l}_vnrm.res")));
-                    m.SetShaderParameter("vat_vertices", lod.Vertices);
+                    m.SetShaderParameter("vat_pos", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_{lk}_vpos.res")));
+                    m.SetShaderParameter("vat_nrm", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_{lk}_vnrm.res")));
+                    m.SetShaderParameter("vat_vertices", lod.Width);
+                    m.SetShaderParameter("vat_bands", lod.Bands);
                     m.SetShaderParameter("vat_fps", set.Fps);
                     var arr = new Godot.Collections.Array();
-                    for (int k = 0; k < 20; k++) arr.Add(k < lod.Clips.Length ? new Vector4(lod.Clips[k].Row, lod.Clips[k].Frames, lod.Clips[k].Loop ? 1 : 0, 0) : Vector4.Zero);
+                    if (lod.Clips.Length > MaxClips) GD.PushWarning($"VAT {v.Name}: {lod.Clips.Length} Clips, Shader fasst {MaxClips}");
+                    for (int k = 0; k < MaxClips; k++) arr.Add(k < lod.Clips.Length ? new Vector4(lod.Clips[k].Row, lod.Clips[k].Frames, lod.Clips[k].Loop ? 1 : 0, 0) : Vector4.Zero);
                     m.SetShaderParameter("clips", arr);
                     m.SetShaderParameter("albedo_tex", alb);
                     m.SetShaderParameter("normal_tex", nor);
@@ -99,6 +105,55 @@ public static class ZombieAnim
         if (speed < 0.12f) return "idle";
         if (chase && speed > 1.9f) return "rennen";
         return shuffler ? "schlurfen" : "gehen";
+    }
+
+    // feste Clipnamen: keine Zeichenketten je Bild (Leistungsprüfer: 0 Belegung im Takt)
+    private static readonly string[] PoseFall = { "umfallen", "umfallen_1", "umfallen_2", "umfallen_3", "umfallen_4" };
+    private static readonly string[] PoseLie = { "liegen", "liegen_1", "liegen_2", "liegen_3", "liegen_4" };
+    public static string PF(int p) => p >= 1 && p <= 4 ? PoseFall[p] : "umfallen_" + p;
+    public static string PL(int p) => p >= 1 && p <= 4 ? PoseLie[p] : "liegen_" + p;
+
+    /// <summary>
+    /// Clip und Clip-Zeit der Trefferreaktion (Master v18 10f). name kommt als Clip aus Pick und wird bei einer Reaktion ersetzt;
+    /// rt = Clip-Zeit (s) oder −1, wenn der normale Ablauf die Zeit führt. Rückgabe: Blickrichtung für die Darstellung.
+    /// Eigene Clips umfallen_lebend/liegen_lebend/aufstehen (+_vorn) nur, wenn der VAT-Satz sie hat; sonst die Liegeposen 1–4
+    /// wie bei Leichen auf main (umfallen_k vor- und rückwärts), sonst umfallen/liegen. Ein Name, den der Satz nicht kennt,
+    /// wird nie gewählt (kein Rückfall auf Platz 0 = Ruhepose).
+    /// </summary>
+    public static float React(ZombieVatSet set, ZombieVatSet.Variant vd, ZombieSim sim, int i, ref string name, out float rt)
+    {
+        var rk = sim.React[i];
+        float heading = sim.Heading[i];
+        rt = -1f;
+        string fallN = "umfallen", lieN = "liegen"; float fallT = vd.FallTime;
+        if (rk is ReactKind.Down or ReactKind.GetUp && vd.Poses.Count > 0)
+        {
+            var (pose, pt) = vd.Poses[(int)(((uint)i * 2654435761u >> 7) % (uint)vd.Poses.Count)];
+            fallN = PF(pose); lieN = PL(pose); fallT = pt;
+        }
+        bool hasFall = vd.ClipIndex.ContainsKey(fallN) && vd.ClipIndex.ContainsKey(lieN);
+        if (rk == ReactKind.Down)
+        {
+            bool fwd = sim.FallFwd[i] != 0 && vd.ClipIndex.ContainsKey("umfallen_lebend_vorn");
+            string ownFall = fwd ? "umfallen_lebend_vorn" : "umfallen_lebend", ownLie = fwd ? "liegen_lebend_vorn" : "liegen_lebend";
+            bool own = vd.ClipIndex.TryGetValue(ownFall, out int fk);
+            if (!own && !hasFall) return heading;                  // Satz ohne Fall-Clips: normaler Ablauf
+            heading = sim.FallHeading[i];
+            float ft = own ? vd.Lods[1].Clips[fk].Frames / set.Fps : fallT;
+            string lie = own && vd.ClipIndex.ContainsKey(ownLie) ? ownLie : lieN;
+            if (sim.ReactT[i] < ft) { name = own ? ownFall : fallN; rt = sim.ReactT[i]; }
+            else { name = (sim.Maimed[i] & ZombieSim.MaimCrawl) != 0 && vd.ClipIndex.ContainsKey("kriechen") ? "kriechen" : vd.ClipIndex.ContainsKey(lie) ? lie : lieN; rt = (sim.ReactT[i] - ft) * 0.5f; }
+        }
+        else if (rk == ReactKind.GetUp)
+        {
+            float u = Math.Clamp(sim.ReactT[i] / ZombieSim.GetUpTime, 0f, 1f);
+            string asx = sim.FallFwd[i] != 0 && vd.ClipIndex.ContainsKey("aufstehen_vorn") ? "aufstehen_vorn" : "aufstehen";
+            if (vd.ClipIndex.TryGetValue(asx, out int ak)) { heading = sim.FallHeading[i]; name = asx; rt = u * (vd.Lods[1].Clips[ak].Frames / set.Fps - 0.01f); }
+            else if (hasFall) { heading = sim.FallHeading[i]; name = fallN; rt = fallT * (1f - u); }
+        }
+        else if (rk is ReactKind.Flinch or ReactKind.Stagger && vd.ClipIndex.TryGetValue("treffer", out int tk) && sim.ReactT[i] < vd.Lods[1].Clips[tk].Frames / set.Fps) { name = "treffer"; rt = sim.ReactT[i]; }   // Zurückzucken/Stolpern: Treffer-Clip plus Neigung je Richtung
+        else if ((sim.Maimed[i] & ZombieSim.MaimCrawl) != 0 && name != "angriff" && vd.ClipIndex.ContainsKey("kriechen")) name = "kriechen";
+        return heading;
     }
 
     /// <summary>Wiedergabetempo: Fortbewegungs-Clips laufen mit der echten Geschwindigkeit (kein Rutschen der Füße), Rest mit 1.</summary>

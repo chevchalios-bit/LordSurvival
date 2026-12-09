@@ -11,8 +11,16 @@ tools/godot/
 tests/results/bilder/
 # Rohquellen auf dem PC (Unreal-/Fab-Exporte), nie versionieren und nie beiseitelegen
 _quellen/
+
+# Bauausgaben Werkzeuge
+tools/*/obj/
+tools/*/bin/
 # aus den Kisten-glb beim Import entpackte Texturen (entstehen bei godot --import neu)
 game/assets/models/kisten/*.png
 game/assets/models/kisten/*.png.import
 game/assets/models/kisten/*.jpg
 game/assets/models/kisten/*.jpg.import
+# Testwerkzeuge (Fehlerberichte des Spiels, Nachtlauf-Daten, Discord-Geheimnisse)
+fehlerberichte/
+_nachtlauf_daten/
+_geheim/

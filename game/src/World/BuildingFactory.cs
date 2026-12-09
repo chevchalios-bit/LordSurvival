@@ -15,7 +15,7 @@ public static class BuildingFactory
 {
     /// <summary>Sichtweite der Ortsgebäude: knapp unter der Geländesichtweite (Chunkmitte ≤ ViewDistance, mind. 1000 m).</summary>
     public const float TownVisibility = 940f;
-    public sealed class ContainerInfo { public int Id; public string Table; public Vector3 Pos; public ulong Seed; public CrateLook Look; public float Yaw; public Rect2 Room; }
+    public sealed class ContainerInfo { public int Id; public string Table; public Vector3 Pos; public ulong Seed; public CrateLook Look; public float Yaw; public Rect2 Room; public Actors.LootState State; public int PlaceTier; }   // PlaceTier: Ort-Stufe für die Beutestufe (R-X3), Bunker = Bunkerstufe
 
     public static Structure Build(WorldGen w, Settlement s, int structId, List<ContainerInfo> containers, InteractWorld iw)
     {
@@ -29,7 +29,8 @@ public static class BuildingFactory
             var b = s.Buildings[bi];
             if (b.Kind == BuildingKind.CityBlock) { CityBlock(st, b, r); continue; }
             var bunker = w.Bunkers.FirstOrDefault(x => x.Settlement == si && x.Building == bi && x.Entrance != BunkerEntrance.Well);
-            House(st, b, r, s, containers, w, iw, bunker);
+            if (PoiBlocks.Handles(w, b.Kind)) PoiBlocks.Build(st, b, s, containers, w, iw, bunker, new Rng(Rng.Mix(w.SeedHash, (ulong)(s.Id * 1000 + bi) + 0xB10C)));   // Master v18 04d: aus Blöcken
+            else House(st, b, r, s, containers, w, iw, bunker);
             // Notizen zu Anlagen in der Umgebung (Hinweis nach 01b)
             if (!notePlaced && bunker == null && b.Enterable && b.Kind is BuildingKind.House or BuildingKind.Farmhouse)
             {
@@ -161,13 +162,13 @@ public static class BuildingFactory
     /// Beutekiste auf den Stellplatz (pos = Mitte des alten 0,8-m-Kastens, also Boden + 0,4 m). Zustand nach POI (CrateModels.LookFor);
     /// room/blocked: Raumfläche und Möbel, damit Deckel und lose Bretter im Raum bleiben (ohne room: geschlossene Kiste, z. B. Bunker).
     /// </summary>
-    public static void AddCrate(Node parent, List<ContainerInfo> containers, WorldGen w, Vector3 pos, string table, bool ruined = false, bool heavy = false, Rect2 room = default, IEnumerable<Rect2> blocked = null)
+    public static void AddCrate(Node parent, List<ContainerInfo> containers, WorldGen w, Vector3 pos, string table, bool ruined = false, bool heavy = false, Rect2 room = default, IEnumerable<Rect2> blocked = null, int placeTier = 0, List<(CrateLook look, Transform3D t)> batch = null)
     {
-        var info = new ContainerInfo { Id = containers.Count, Table = table, Pos = pos, Seed = Rng.Mix(w.SeedHash, (ulong)containers.Count + 5000) };
+        var info = new ContainerInfo { Id = containers.Count, PlaceTier = placeTier, Table = table, Pos = pos, Seed = Rng.Mix(w.SeedHash, (ulong)containers.Count + 5000), State = ruined ? Actors.LootState.Zerstoert : room.Size.X > 0 ? Actors.LootState.GutErhalten : Actors.LootState.Normal };   // R-L3: Bunker (ohne Raum) bleiben Normal
         containers.Add(info);
         var (look, yaw) = CrateModels.Place(CrateModels.LookFor(ruined, heavy, info.Seed), new Vector2(pos.X, pos.Z), room, blocked, info.Seed);
         info.Look = look; info.Yaw = yaw; info.Room = room;
-        var crate = CrateModels.Build(pos - new Vector3(0, 0.4f, 0), look, yaw);
+        var crate = CrateModels.Build(pos - new Vector3(0, 0.4f, 0), look, yaw, batch);
         crate.SetMeta("container", info.Id);
         parent.AddChild(crate);
     }
@@ -411,7 +412,7 @@ public static class BuildingFactory
     }
 
     /// <summary>Verborgener Zugang im Haus: Teppich über Luke, Kellerregal oder lose Bretter (Kapitel 01b).</summary>
-    private static void Entrance(Structure st, Building b, Bunker bk, InteractWorld iw, Rng r, float floor)
+    internal static void Entrance(Structure st, Building b, Bunker bk, InteractWorld iw, Rng r, float floor)
     {
         var sr = bk.ShaftRect;
         var sc = new Vector3(sr.GetCenter().X, floor, sr.GetCenter().Y);

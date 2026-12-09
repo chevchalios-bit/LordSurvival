@@ -40,7 +40,9 @@ public static class UiStyle
     private static Color Mix(int q) => new Color("27333b").Lerp(QualityFg[q], 0.34f);
 
     private static Font _body, _bodyBold, _cond, _condBold;
-    public static Font Body => _body ??= LoadFont("Barlow-Regular.ttf");
+    // Barlow Regular: „j“ und „(“ ragen links weit in das Leerzeichen, bei 14–15 px wirkt es dann verschluckt
+    // („150(Leistungsgrenze)“, Bild-QS P2 8.12.) → Leerzeichen 1 px breiter.
+    public static Font Body => _body ??= new FontVariation { BaseFont = LoadFont("Barlow-Regular.ttf"), SpacingSpace = 1 };
     public static Font BodyBold => _bodyBold ??= LoadFont("Barlow-SemiBold.ttf");
     public static Font Cond => _cond ??= LoadFont("BarlowCondensed-SemiBold.ttf");
     public static Font CondBold => _condBold ??= LoadFont("BarlowCondensed-Bold.ttf");
@@ -182,7 +184,24 @@ public static class UiStyle
         return b;
     }
 
+    // Knopfzustand je Knopf merken: SetActive legt sonst bei jedem Aufruf 5 neue StyleBoxen an und löst Theme-Neuberechnung aus
+    // (Rucksackfenster: 3–5 ms für die Kategorie-Knöpfe beim Öffnen, Leistungsprüfer 8.12.)
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Button, object> _activeOn = new(), _activeOff = new();
     public static void SetActive(Button b, bool active)
+    {
+        var mine = active ? _activeOn : _activeOff;
+        if (mine.TryGetValue(b, out _)) return;   // schon in diesem Zustand
+        (active ? _activeOff : _activeOn).Remove(b);
+        mine.AddOrUpdate(b, null);
+        SetActiveCore(b, active);
+    }
+    /// <summary>
+    /// Gemerkten Knopfzustand vergessen (Code-QS P3 8.12.): nötig, wenn Code an einem Tab-Knopf eigene StyleBoxen setzt;
+    /// der nächste SetActive-Aufruf setzt die Stile dann wieder vollständig.
+    /// </summary>
+    public static void ResetActive(Button b) { _activeOn.Remove(b); _activeOff.Remove(b); }
+
+    private static void SetActiveCore(Button b, bool active)
     {
         StyleBoxFlat Tab(Color bg, Color line, int lw)
         {

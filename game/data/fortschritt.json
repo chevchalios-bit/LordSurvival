@@ -1,0 +1,22 @@
+{
+ "_info": "Erfahrung, Stufen und Beutestufe nach Undead Legacy 2.7 (Lord 8.12. 09:44: Beute, EXP, Skills wie UL). Quellen UL: progression.xml, entityclasses.xml, quests.xml, Custom/loot_groups.xml, loot_templates.xml. Game Designer R-X1–R-X3.",
+ "stufe_max": 300,
+ "erfahrung_stufe2": 18473,
+ "faktor_je_stufe": 1.0405,
+ "deckel_ab_stufe": 60,
+ "skillpunkte_je_stufe": 1,
+ "erfahrung": {
+  "zombie": 500,
+  "zombie_blutmond": 500,
+  "auftrag_je_stufe": [1000, 2500, 5000, 7500, 10000, 15000]
+ },
+ "beutestufe": {
+  "_info": "Beutestufe = Spielerstufe × (1 + Biom-% + Ort-%) + Biom-Plus + Ort-Plus (UL/7DtD). Ort-Stufe 1–5 wie POI-Stufe.",
+  "biom": {
+   "Buchenwald": [0, 0], "Aue": [0, 0], "Bergwald": [0, 0],
+   "Brandgebiet": [5, 50], "Tagebau": [10, 100], "Hochgebirge": [15, 150], "Oedland": [20, 200]
+  },
+  "ort_stufe_plus": [3, 6, 9, 12, 15],
+  "ort_stufe_prozent": [5, 10, 15, 20, 25]
+ }
+}

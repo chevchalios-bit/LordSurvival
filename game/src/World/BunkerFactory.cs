@@ -69,7 +69,7 @@ public static class BunkerFactory
         Ladder(st, sr, y0, sy1);
         Interactable gate = null;
         foreach (var it in iw.All) if (it.Bunker == b.Id && it.Kind is IKind.Hatch or IKind.Boards or IKind.Grate) gate = it;
-        iw.Ladders.Add((new Aabb(new Vector3(sr.Position.X + 0.05f, y0 - 0.2f, sr.Position.Y + 0.05f), new Vector3(sr.Size.X - 0.1f, sy1 + 0.9f - (y0 - 0.2f), sr.Size.Y - 0.1f)), sy1, gate));
+        iw.Ladders.Add((new Aabb(new Vector3(sr.Position.X + 0.05f, y0 - 0.2f, sr.Position.Y + 0.05f), new Vector3(sr.Size.X - 0.1f, sy1 + 1.3f - (y0 - 0.2f), sr.Size.Y - 0.1f)), sy1, gate));   // bis 1,3 m über die Oberkante: wer oben über dem offenen Schacht steht, greift die Leiter (B41-1)
 
         // Einrichtung
         var lights = new List<Light3D>();
@@ -161,10 +161,12 @@ public static class BunkerFactory
             var hinge = alongX ? new Vector3(m - DoorW / 2 + 0.03f, fl + 1.08f, line) : new Vector3(line, fl + 1.08f, m - DoorW / 2 + 0.03f);
             var door = iw.Create(st.Root, IKind.Door, hinge, alongX ? 0 : -MathF.PI / 2, new Vector3((DoorW - 0.06f) / 2, 0, 0), new Vector3(DoorW - 0.08f, 2.12f, 0.08f), Structure.Steel,
                 "Verrostete Stahltür im Hang, halb zugewachsen.", b.Id);
-            door.MaxHp = door.Hp = 1200;
+            door.MaxHp = door.Hp = BunkerDoorHp;   // Metalltür im Vorbild 1.000 (Mmetal), Lord 8.12.
             door.OpenYaw = side is 0 or 3 ? -MathF.PI / 2 * 0.95f : MathF.PI / 2 * 0.95f;
         }
     }
+
+    public const float BunkerDoorHp = 1000f, OldBunkerDoorHp = 1200f;
 
     private static Rect2 CellRect(WorldGen w, Rect2 r)
     {
@@ -288,7 +290,7 @@ public static class BunkerFactory
         {
             var p = Corner(corners[ci].Item1, corners[ci].Item2, 0.65f, 0.5f) + new Vector3(0, 0.4f, 0);
             if (nearShaft(p)) continue;
-            BuildingFactory.AddCrate(st.Root, containers, w, p, TableFor(room.Type));
+            BuildingFactory.AddCrate(st.Root, containers, w, p, TableFor(room.Type), placeTier: b.Tier);
             crateRects.Add(new Rect2(p.X - 0.6f, p.Z - 0.45f, 1.2f, 0.9f));
             n++;
         }
@@ -299,12 +301,12 @@ public static class BunkerFactory
             {
                 var p = Corner(corners[ci].Item1, corners[ci].Item2, 0.65f, 0.5f) + new Vector3(0, 0.4f, 0);
                 if (nearShaft(p)) continue;
-                BuildingFactory.AddCrate(st.Root, containers, w, p, "bunker_sicherung");
+                BuildingFactory.AddCrate(st.Root, containers, w, p, "bunker_sicherung", placeTier: b.Tier);
                 crateRects.Add(new Rect2(p.X - 0.6f, p.Z - 0.45f, 1.2f, 0.9f));
                 placed = true;
             }
             // Pflichtfund: notfalls in der Raummitte
-            if (!placed) BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(inner.GetCenter().X + 0.8f, y0 + 0.4f, inner.GetCenter().Y), "bunker_sicherung");
+            if (!placed) BuildingFactory.AddCrate(st.Root, containers, w, new Vector3(inner.GetCenter().X + 0.8f, y0 + 0.4f, inner.GetCenter().Y), "bunker_sicherung", placeTier: b.Tier);
         }
 
         switch (room.Type)

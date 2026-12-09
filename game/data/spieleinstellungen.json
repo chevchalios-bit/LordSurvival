@@ -1,0 +1,572 @@
+{
+ "_info": "Spieleinstellungen (Lord 8.12. 09:43: „Generell sollte alles erdenklich mögliche einstellbar sein“, Vorbild 7 Days und Undead Legacy, gern mehr). Game Designer R-E1. Grafik und Tasten: UI-/TA-Thread. 'eingebaut' = wirkt schon im Spiel; die übrigen sind vorgemerkt und werden mit dem jeweiligen System eingebaut. Werte des Spielers: user://spieleinstellungen.json (nur geänderte Schlüssel).",
+ "version": 1,
+ "einstellungen": [
+  {
+   "schluessel": "schwierigkeit",
+   "name": "Schwierigkeit",
+   "kategorie": "Allgemein",
+   "typ": "stufe",
+   "standard": 3,
+   "bereich": [
+    1,
+    6
+   ],
+   "vorbild": "7DtD GameDifficulty 0–5",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "spielerschaden_gegeben",
+   "name": "Schaden des Spielers",
+   "kategorie": "Allgemein",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    25,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD Difficulty",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "spielerschaden_erhalten",
+   "name": "Schaden am Spieler",
+   "kategorie": "Allgemein",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    25,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD Difficulty",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "erfahrung_faktor",
+   "name": "Erfahrung",
+   "kategorie": "Allgemein",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    0,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD XPMultiplier",
+   "eingebaut": true,
+   "wirkt_auf": "Progression.Scaled (Zombies, Aufträge)"
+  },
+  {
+   "schluessel": "tageslaenge",
+   "name": "Tageslänge",
+   "kategorie": "Zeit",
+   "typ": "zahl",
+   "standard": 60,
+   "bereich": [
+    10,
+    240
+   ],
+   "einheit": "Echtminuten je Spieltag",
+   "vorbild": "7DtD DayNightLength",
+   "eingebaut": true,
+   "wirkt_auf": "WorldClock.RealMinutesPerDay"
+  },
+  {
+   "schluessel": "tageslicht",
+   "name": "Tageslicht",
+   "kategorie": "Zeit",
+   "typ": "zahl",
+   "standard": 16,
+   "bereich": [
+    12,
+    20
+   ],
+   "einheit": "Stunden",
+   "vorbild": "7DtD DayLightLength",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "blutmond_intervall",
+   "name": "Blutmond alle",
+   "kategorie": "Blutmond",
+   "typ": "zahl",
+   "standard": 7,
+   "bereich": [
+    1,
+    30
+   ],
+   "einheit": "Tage",
+   "vorbild": "7DtD BloodMoonFrequency",
+   "eingebaut": true,
+   "wirkt_auf": "BloodMoonSettings.Interval"
+  },
+  {
+   "schluessel": "blutmond_fenster",
+   "name": "Blutmond Zufallsfenster",
+   "kategorie": "Blutmond",
+   "typ": "zahl",
+   "standard": 1,
+   "bereich": [
+    0,
+    6
+   ],
+   "einheit": "± Tage",
+   "vorbild": "7DtD BloodMoonRange",
+   "eingebaut": true,
+   "wirkt_auf": "BloodMoonSettings.Window"
+  },
+  {
+   "schluessel": "blutmond_warnung",
+   "name": "Blutmond-Warnung ab",
+   "kategorie": "Blutmond",
+   "typ": "zahl",
+   "standard": 18,
+   "bereich": [
+    0,
+    22
+   ],
+   "einheit": "Uhr",
+   "vorbild": "7DtD BloodMoonWarning",
+   "eingebaut": true,
+   "wirkt_auf": "BloodMoonSettings.WarnHour"
+  },
+  {
+   "schluessel": "blutmond_gegner_max",
+   "name": "Blutmond Gegner gleichzeitig (Welt)",
+   "kategorie": "Blutmond",
+   "typ": "zahl",
+   "standard": 150,
+   "bereich": [
+    8,
+    400
+   ],
+   "einheit": "Zombies",
+   "vorbild": "7DtD BloodMoonEnemyCount",
+   "eingebaut": true,
+   "wirkt_auf": "BloodMoonSettings.AliveMax"
+  },
+  {
+   "schluessel": "hordenzombies_je_spieler",
+   "name": "Hordenzombies je Spieler",
+   "kategorie": "Blutmond",
+   "typ": "auswahl",
+   "standard": "64",
+   "vorbild": "7DtD „Blood Moon Enemy Count“; Lord 8.12. 09:09: Standard 64, höchstens 150 (Nachtrag L); Deckel blutmond_gegner_max",
+   "eingebaut": false,
+   "wirkt_auf": "liefert die Gegner-KI in PR #40 (UI/Menu GameSettings.HordePerPlayer, BloodMoon.EnemyCountSteps); hier nur gelistet",
+   "optionen": [
+    "4",
+    "6",
+    "8",
+    "12",
+    "16",
+    "24",
+    "32",
+    "48",
+    "64",
+    "96",
+    "128",
+    "150"
+   ]
+  },
+  {
+   "schluessel": "blutmond_an",
+   "name": "Blutmond",
+   "kategorie": "Blutmond",
+   "typ": "schalter",
+   "standard": true,
+   "eingebaut": false
+  },
+  {
+   "schluessel": "zombie_tempo_tag",
+   "name": "Zombietempo am Tag",
+   "kategorie": "Zombies",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    25,
+    250
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD ZombieMove (gehen…Albtraum)",
+   "eingebaut": true,
+   "wirkt_auf": "ZombieSim Jagdtempo Tag"
+  },
+  {
+   "schluessel": "zombie_tempo_nacht",
+   "name": "Zombietempo in der Nacht",
+   "kategorie": "Zombies",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    25,
+    250
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD ZombieMoveNight",
+   "eingebaut": true,
+   "wirkt_auf": "ZombieSim Jagdtempo Nacht"
+  },
+  {
+   "schluessel": "zombie_tempo_blutmond",
+   "name": "Zombietempo im Blutmond",
+   "kategorie": "Zombies",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    25,
+    250
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD ZombieBMMove",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "zombie_dichte",
+   "name": "Zombiedichte (Orte, 10a)",
+   "kategorie": "Zombies",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    0,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD MaxSpawnedZombies",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "wanderhorden",
+   "name": "Wanderhorden (10b)",
+   "kategorie": "Zombies",
+   "typ": "schalter",
+   "standard": true,
+   "eingebaut": false
+  },
+  {
+   "schluessel": "zombie_wahrnehmung",
+   "name": "Wilde Wahrnehmung",
+   "kategorie": "Zombies",
+   "typ": "auswahl",
+   "standard": "normal",
+   "optionen": [
+    "aus",
+    "nur Tag",
+    "nur Nacht",
+    "immer"
+   ],
+   "vorbild": "7DtD ZombieFeralSense",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "beute_menge",
+   "name": "Beute-Menge",
+   "kategorie": "Beute",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    25,
+    400
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD LootAbundance",
+   "eingebaut": true,
+   "wirkt_auf": "LootData.Roll (Menge je Fund)"
+  },
+  {
+   "schluessel": "beute_respawn",
+   "name": "Beute neu nach",
+   "kategorie": "Beute",
+   "typ": "zahl",
+   "standard": 0,
+   "bereich": [
+    0,
+    60
+   ],
+   "einheit": "Tage (0 = nie)",
+   "vorbild": "7DtD LootRespawnDays",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "luftabwurf",
+   "name": "Luftabwurf alle",
+   "kategorie": "Beute",
+   "typ": "zahl",
+   "standard": 0,
+   "bereich": [
+    0,
+    7
+   ],
+   "einheit": "Tage (0 = aus)",
+   "vorbild": "7DtD AirDropFrequency",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "luftabwurf_markierung",
+   "name": "Luftabwurf auf der Karte",
+   "kategorie": "Beute",
+   "typ": "schalter",
+   "standard": true,
+   "vorbild": "7DtD AirDropMarker",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "hunger_faktor",
+   "name": "Hunger",
+   "kategorie": "Überleben",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    0,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "UL Stoffwechsel",
+   "eingebaut": true,
+   "wirkt_auf": "Survival.Tick Hunger"
+  },
+  {
+   "schluessel": "durst_faktor",
+   "name": "Durst",
+   "kategorie": "Überleben",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    0,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "UL Stoffwechsel",
+   "eingebaut": true,
+   "wirkt_auf": "Survival.Tick Durst"
+  },
+  {
+   "schluessel": "infektion_faktor",
+   "name": "Infektionsfortschritt",
+   "kategorie": "Überleben",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    0,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "UL Infektion",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "tod_verlust",
+   "name": "Beim Tod fallen lassen",
+   "kategorie": "Überleben",
+   "typ": "auswahl",
+   "standard": "alles",
+   "optionen": [
+    "nichts",
+    "Gürtel",
+    "Rucksack",
+    "alles",
+    "alles löschen"
+   ],
+   "vorbild": "7DtD DropOnDeath",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "beenden_verlust",
+   "name": "Beim Beenden fallen lassen",
+   "kategorie": "Überleben",
+   "typ": "auswahl",
+   "standard": "nichts",
+   "optionen": [
+    "nichts",
+    "Gürtel",
+    "Rucksack",
+    "alles"
+   ],
+   "vorbild": "7DtD DropOnQuit",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "wiedereinstieg_gesundheit",
+   "name": "Gesundheit nach dem Tod",
+   "kategorie": "Überleben",
+   "typ": "prozent",
+   "standard": 60,
+   "bereich": [
+    10,
+    100
+   ],
+   "einheit": "%",
+   "vorbild": "eigen",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "blockschaden_spieler",
+   "name": "Blockschaden durch Spieler",
+   "kategorie": "Bauen",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    25,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD BlockDamagePlayer",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "blockschaden_zombies",
+   "name": "Blockschaden durch Zombies",
+   "kategorie": "Bauen",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    0,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD BlockDamageAI",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "blockschaden_blutmond",
+   "name": "Blockschaden im Blutmond",
+   "kategorie": "Bauen",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    0,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD BlockDamageAIBM",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "landclaim_groesse",
+   "name": "Landanspruch Größe",
+   "kategorie": "Bauen",
+   "typ": "zahl",
+   "standard": 41,
+   "bereich": [
+    11,
+    101
+   ],
+   "einheit": "m",
+   "vorbild": "7DtD LandClaimSize",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "landclaim_schutz",
+   "name": "Landanspruch Schutz (online)",
+   "kategorie": "Bauen",
+   "typ": "prozent",
+   "standard": 400,
+   "bereich": [
+    100,
+    1600
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD LandClaimOnlineDurabilityModifier",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "auftraege_je_tag",
+   "name": "Aufträge je Tag",
+   "kategorie": "Aufträge und Handel",
+   "typ": "zahl",
+   "standard": 0,
+   "bereich": [
+    0,
+    20
+   ],
+   "einheit": "(0 = unbegrenzt)",
+   "vorbild": "7DtD QuestProgressionDailyLimit",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "haendler_preise",
+   "name": "Händlerpreise",
+   "kategorie": "Aufträge und Handel",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    25,
+    400
+   ],
+   "einheit": "%",
+   "vorbild": "eigen",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "sturm_haeufigkeit",
+   "name": "Stürme",
+   "kategorie": "Welt",
+   "typ": "prozent",
+   "standard": 100,
+   "bereich": [
+    0,
+    300
+   ],
+   "einheit": "%",
+   "vorbild": "7DtD StormFreq (2.0)",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "biom_fortschritt",
+   "name": "Biom-Gefahren",
+   "kategorie": "Welt",
+   "typ": "schalter",
+   "standard": true,
+   "vorbild": "7DtD BiomeProgression",
+   "eingebaut": false
+  },
+  {
+   "schluessel": "debug_menue",
+   "name": "Debug-Menü (F10) und Fehlerbericht (F12)",
+   "kategorie": "Allgemein",
+   "typ": "schalter",
+   "standard": true,
+   "vorbild": "7DtD Debug-Menü/Creative-Menü (nur für Tests)",
+   "eingebaut": false,
+   "hinweis": "Standard AN, solange das Grundgerüst entsteht (Lord 8.12.). Heute über die Projekteinstellung lordsurvival/debug/menue (project.godot) abschaltbar; für ein Release auf AUS stellen. Automatische Fehlerberichte laufen unabhängig davon (aus nur mit LS_FEHLERBERICHTE=aus)."
+  }
+ ],
+ "grafik": {
+  "_info": "Grafikoptionen (Lord 8.12. 10:50: Schatten für alles und alle Effekte einzeln, mehrere Stufen). Einzige Quelle ist docs/GRAFIKOPTIONEN.md des Technical Artist (Stufen, Standard, Kosten, Status); das Menü liest UI/Menu/GameSettings. Hier nur die Gliederung, damit die Gesamtliste vollständig ist.",
+  "quelle": "docs/GRAFIKOPTIONEN.md",
+  "menue": "UI/Menu/GameSettings",
+  "voreinstellungen": [
+   "Niedrig",
+   "Mittel",
+   "Hoch",
+   "Ultra",
+   "Eigene"
+  ],
+  "standard": "Hoch",
+  "gruppen": [
+   "Schatten",
+   "Licht und Umgebung",
+   "Atmosphäre und Wetter",
+   "Effekte (VFX)",
+   "Vegetation und Gelände",
+   "Wasser",
+   "Texturen und Materialien",
+   "Bild und Nachbearbeitung"
+  ],
+  "schon_im_menue": [
+   {
+    "name": "Zombie-Schatten",
+    "stufen": [
+     "aus",
+     "12",
+     "24",
+     "50",
+     "alle"
+    ],
+    "standard": "50"
+   }
+  ]
+ }
+}

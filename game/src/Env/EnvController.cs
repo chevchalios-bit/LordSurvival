@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using Godot;
 using LordSurvival.Core;
@@ -12,6 +13,21 @@ public enum WeatherKind { Klar, Bewoelkt, Regen, Nebel, Gewitter }
 /// </summary>
 public partial class EnvController : Node3D
 {
+    // LP-5 (Leistung): Parameternamen einmal als StringName anlegen statt je Bild neu umzuwandeln (GC-Ruckler)
+    private static class SP
+    {
+        public static readonly StringName cloud_cover = "cloud_cover";
+        public static readonly StringName daylight = "daylight";
+        public static readonly StringName energy = "energy";
+        public static readonly StringName ground_color = "ground_color";
+        public static readonly StringName horizon_color = "horizon_color";
+        public static readonly StringName rain = "rain";
+        public static readonly StringName sun_tint = "sun_tint";
+        public static readonly StringName top_color = "top_color";
+        public static readonly StringName wetness = "wetness";
+        public static readonly StringName wind_strength = "wind_strength";
+    }
+
     public WorldEnvironment WorldEnv;
     public Godot.Environment Env;
     public DirectionalLight3D Sun;
@@ -34,7 +50,10 @@ public partial class EnvController : Node3D
     private float _flash, _skyT;
     public float IndoorFactor;         // 0 draußen, 1 drinnen (Belichtungsanpassung)
     public float QualityShadowDistance = 140f;
-    public float AmbientFill = 3.4f;   // Füllicht-Stärke am Tag (abgeglichen auf Schattenseite ≥ 35 %)
+    /// <summary>Aktuelles Umgebungslicht (Energie/Farbe), für örtliche Hohlraum-Proben (Render/HohlraumLicht), damit sie nachts mit abdunkeln.</summary>
+    public static float AmbientJetzt = 1f;
+    public static Color AmbientFarbeJetzt = new(0.5f, 0.5f, 0.5f);
+    public float AmbientFill = 4.3f;   // 3,4 → 4,3: Bodenschatten auf dunklem Laub 30 % → ≥ 35 % (QS-P2 Licht v2: auf dunklem Boden nachmessen)   // Füllicht-Stärke am Tag (abgeglichen auf Schattenseite ≥ 35 %)
 
     public void Init(ulong seed, double nowHours, ShaderMaterial terrainMat)
     {
@@ -61,6 +80,22 @@ public partial class EnvController : Node3D
             FogHeight = 0f, FogHeightDensity = 0f, FogSunScatter = 0.12f,
             AdjustmentEnabled = true, AdjustmentSaturation = 0.92f, AdjustmentContrast = 1.04f,
         };
+        // Fahrplan Licht/GI: Schalter für die PC-Messung (Lord 6.12. 18:52: PC-Tests frei). Standard aus, bis Kosten auf der
+        // RTX 4080 belegt sind (Budget GI/AO/SSR 0,7 ms, docs/OPTIK_BUDGET.md). LS_SDFGI=1 echtes Mehrfachlicht (Hänge, Innenräume),
+        // LS_AGX=1 AgX statt ACES (natürlichere Sättigung in Lichtern, Post-Stufe).
+        if (OS.GetEnvironment("LS_SDFGI") == "1")
+        {
+            Env.SdfgiEnabled = true;
+            Env.SdfgiCascades = 4; Env.SdfgiMinCellSize = 0.2f; Env.SdfgiUseOcclusion = true; Env.SdfgiReadSkyLight = true;
+            Env.SdfgiEnergy = 1f; Env.SdfgiBounceFeedback = 0.5f;
+        }
+        if (OS.GetEnvironment("LS_AGX") == "1") Env.TonemapMode = Godot.Environment.ToneMapper.Agx;
+        // Einzelschalter (Leistungsprüfer): im Normalfall einzelne Teile abschalten, um die Kosten zu messen
+        if (Aus("ssil")) Env.SsilEnabled = false;
+        if (Aus("ssao")) Env.SsaoEnabled = false;
+        if (Aus("nebel")) Env.VolumetricFogEnabled = false;
+        if (Aus("glow")) Env.GlowEnabled = false;
+        if (Aus("ssr")) Env.SsrEnabled = false;
         WorldEnv = new WorldEnvironment { Environment = Env };
         AddChild(WorldEnv);
 
@@ -74,6 +109,9 @@ public partial class EnvController : Node3D
             // eine senkrechte Helligkeitsstufe an der Stufengrenze (Selbstverschattung der gröberen Stufe, QS 6.12.)
             DirectionalShadowBlendSplits = true, ShadowNormalBias = 1.6f,
             LightAngularDistance = 0.5f,
+            // Erste Stufe enger (Asset-/Bild-QS: Treppenkante am Schatten nah, z. B. Kistendeckel): 5 % der Schattenweite
+            // statt 10 %, also bei 140 m etwa 7 m mit 2048 px (≈ 3,4 mm/px). Weitere Stufen entsprechend nachgezogen.
+            DirectionalShadowSplit1 = 0.05f, DirectionalShadowSplit2 = 0.16f, DirectionalShadowSplit3 = 0.42f,
         };
         AddChild(Sun);
 
@@ -92,6 +130,92 @@ public partial class EnvController : Node3D
             } },
         };
         AddChild(Rain);
+        if (GrafikMax) GrafikMaxEinschalten();
+    }
+
+    /// <summary>
+    /// Messschalter „Endgrafik maximal“ (Lord 7.12. 07:10, Leistungsstrecke L8 Hordennacht): alle teuren Effekte ein, auch
+    /// solche, die erst mit späteren Optikstufen kommen (Platzhalter). LS_GRAFIK=max oder Startargument --grafik-max;
+    /// LS_GRAFIK=max+gi schaltet zusätzlich SDFGI ein. Andere Rollen (VFX, Gegner) können das Flag abfragen.
+    /// </summary>
+    public static readonly bool GrafikMax =
+        (OS.GetEnvironment("LS_GRAFIK") ?? "").StartsWith("max") || Array.IndexOf(OS.GetCmdlineUserArgs(), "--grafik-max") >= 0
+        || Array.IndexOf(OS.GetCmdlineArgs(), "--grafik-max") >= 0;
+    public static readonly bool GrafikMaxGi = (OS.GetEnvironment("LS_GRAFIK") ?? "").Contains("+gi");
+
+    /// <summary>
+    /// Einzelschalter zum Eingrenzen der Kosten (Leistungsprüfer 7.12. 08:09). Jeder Teil kann abgeschaltet werden,
+    /// im Endgrafik-Lauf wie im Normalfall: LS_GRAFIK=max,-punktlichter,-nebel oder LS_AUS=ssil,nebel.
+    /// Namen: agx, ssr, ssao, ssil, nebel (Volumennebel), glow, punktlichter, punktschatten, weichschatten,
+    /// schattenweit (220 m), gewitter, scans (Bodenscans), sdfgi.
+    /// </summary>
+    private static readonly HashSet<string> _aus = Teile();
+    private static HashSet<string> Teile()
+    {
+        var h = new HashSet<string>();
+        foreach (var q in new[] { OS.GetEnvironment("LS_GRAFIK") ?? "", OS.GetEnvironment("LS_AUS") ?? "" })
+            foreach (var t in q.Split(new[] { ',', ' ', ';' }, StringSplitOptions.RemoveEmptyEntries))
+            {
+                var n = t.Trim();
+                if (n.StartsWith("-")) h.Add(n.Substring(1).ToLowerInvariant());
+                else if (q == (OS.GetEnvironment("LS_AUS") ?? "") && q.Length > 0) h.Add(n.ToLowerInvariant());
+            }
+        if (h.Count > 0) GD.Print($"[Grafik] abgeschaltet: {string.Join(", ", h)}");
+        return h;
+    }
+    /// <summary>true, wenn dieser Teil per LS_AUS bzw. LS_GRAFIK=...,-teil abgeschaltet ist.</summary>
+    public static bool Aus(string teil) => _aus.Contains(teil);
+    private readonly List<OmniLight3D> _maxLichter = new();
+    private float _maxLichtT;
+
+    private void GrafikMaxEinschalten()
+    {
+        GD.Print("[Grafik] LS_GRAFIK=max: Endgrafik-Last fuer Messungen (Test, ungeprueft)");
+        if (!Aus("agx")) Env.TonemapMode = Godot.Environment.ToneMapper.Agx;
+        if (!Aus("ssr")) { Env.SsrEnabled = true; Env.SsrMaxSteps = 96; Env.SsrFadeIn = 0.15f; Env.SsrFadeOut = 2f; }
+        if (!Aus("ssao")) { Env.SsaoEnabled = true; RenderingServer.EnvironmentSetSsaoQuality(RenderingServer.EnvironmentSsaoQuality.Ultra, false, 0.5f, 3, 50f, 300f); }
+        if (!Aus("ssil")) { Env.SsilEnabled = true; RenderingServer.EnvironmentSetSsilQuality(RenderingServer.EnvironmentSsilQuality.Ultra, false, 0.5f, 4, 50f, 300f); }
+        if (!Aus("glow")) { Env.GlowEnabled = true; RenderingServer.EnvironmentGlowSetUseBicubicUpscale(true); }
+        if (!Aus("nebel")) { Env.VolumetricFogEnabled = true; RenderingServer.EnvironmentSetVolumetricFogVolumeSize(192, 128); }
+        if (!Aus("weichschatten"))
+        {
+            RenderingServer.DirectionalSoftShadowFilterSetQuality(RenderingServer.ShadowQuality.SoftHigh);
+            RenderingServer.PositionalSoftShadowFilterSetQuality(RenderingServer.ShadowQuality.SoftHigh);
+        }
+        if (!Aus("schattenweit")) { QualityShadowDistance = 220f; Sun.DirectionalShadowMaxDistance = QualityShadowDistance; }
+        if (GrafikMaxGi && !Aus("sdfgi"))
+        {
+            Env.SdfgiEnabled = true;
+            Env.SdfgiCascades = 6; Env.SdfgiMinCellSize = 0.2f; Env.SdfgiUseOcclusion = true; Env.SdfgiReadSkyLight = true;
+        }
+        // Platzhalter für Feuer, Lampen, Mündungsfeuer: 16 Punktlichter mit Schatten im Umkreis der Kamera.
+        // -punktlichter lässt sie ganz weg, -punktschatten lässt sie ohne Schatten laufen (Leistungsprüfer: 96 Schattenpässe).
+        int nl = Aus("punktlichter") ? 0 : 16;
+        for (int i = 0; i < nl; i++)
+        {
+            var l = new OmniLight3D
+            {
+                LightColor = new Color(1f, 0.62f, 0.32f), LightEnergy = 2.2f, OmniRange = 9f,
+                // Messung 7.12.: 16 Würfelschatten = −17,5 ms. Nur die 4 nächsten (Ring 6 m) werfen Schatten, wie im Spiel geplant.
+                ShadowEnabled = !Aus("punktschatten") && (i % 4 == 0 || Aus("schattenbegrenzung")),
+                OmniShadowMode = OmniLight3D.ShadowMode.Cube, LightVolumetricFogEnergy = 1.5f,
+            };
+            AddChild(l); _maxLichter.Add(l);
+        }
+    }
+
+    private void GrafikMaxTick(float dt, Vector3 camPos)
+    {
+        // Wetter auf das Teuerste: Gewitterregen, volle Nässe, Bodennebel
+        if (!Aus("gewitter")) { Weather = WeatherKind.Gewitter; Target = WeatherKind.Gewitter; Wetness = 1f; }
+        _maxLichtT += dt;
+        for (int i = 0; i < _maxLichter.Count; i++)
+        {
+            float a = i * 0.3927f + _maxLichtT * 0.05f, r = 6f + (i % 4) * 6f;
+            var l = _maxLichter[i];
+            l.GlobalPosition = camPos + new Vector3(MathF.Cos(a) * r, 1.5f + (i % 3), MathF.Sin(a) * r);
+            l.LightEnergy = 2.2f * (0.8f + 0.2f * MathF.Sin(_maxLichtT * (7f + i) + i));   // Flackern wie Feuer
+        }
     }
 
     public static (float cloud, float rain, float fog) Params(WeatherKind k) => k switch
@@ -140,6 +264,7 @@ public partial class EnvController : Node3D
 
     public void Tick(float dt, WorldClock clock, Vector3 camPos, bool indoors)
     {
+        if (GrafikMax) GrafikMaxTick(dt, camPos);
         var (tc, tr, tf) = Params(Weather);
         float k = Math.Clamp(dt * 0.08f, 0, 1);
         Cloud = Mathf.Lerp(Cloud, tc, k); RainAmt = Mathf.Lerp(RainAmt, tr, k); FogAmt = Mathf.Lerp(FogAmt, tf, k);
@@ -148,10 +273,10 @@ public partial class EnvController : Node3D
         // Nässe: Regen durchfeuchtet, Sonne und Wind trocknen (Kapitel 11b)
         if (RainAmt > 0.2f) Wetness = MathF.Min(1, Wetness + dt * 0.004f * RainAmt * (float)clock.GameMinutesPerRealSecond);
         else Wetness = MathF.Max(0, Wetness - dt * 0.0012f * (0.3f + Daylight) * (float)clock.GameMinutesPerRealSecond);
-        TerrainMat?.SetShaderParameter("wetness", Wetness);
-        foreach (var m in LordSurvival.World.Art.Weathered) m.SetShaderParameter("wetness", Wetness);
-        GrassMat?.SetShaderParameter("wetness", Wetness);
-        GrassMat?.SetShaderParameter("wind_strength", 0.6f + 1.4f * Cloud + 1.5f * (Weather == WeatherKind.Gewitter ? 1f : 0f));
+        TerrainMat?.SetShaderParameter(SP.wetness, Wetness);
+        foreach (var m in LordSurvival.World.Art.Weathered) m.SetShaderParameter(SP.wetness, Wetness);
+        GrassMat?.SetShaderParameter(SP.wetness, Wetness);
+        GrassMat?.SetShaderParameter(SP.wind_strength, 0.6f + 1.4f * Cloud + 1.5f * (Weather == WeatherKind.Gewitter ? 1f : 0f));
 
         // Sonne
         float elev = clock.SunElevation, az = clock.SunAzimuth;
@@ -185,14 +310,14 @@ public partial class EnvController : Node3D
         if (_skyT <= 0)
         {
             _skyT = 0.5f;
-            SkyMat.SetShaderParameter("top_color", night.Lerp(top, day));
-            SkyMat.SetShaderParameter("horizon_color", night.Lerp(hor, day));
-            SkyMat.SetShaderParameter("ground_color", night.Lerp(hor.Darkened(0.2f), day));   // Bodenreflexion als Umgebungslicht von unten (vorher 0.55: Schattenseiten zu dunkel)
-            SkyMat.SetShaderParameter("sun_tint", sunCol);
-            SkyMat.SetShaderParameter("cloud_cover", Cloud);
-            SkyMat.SetShaderParameter("rain", RainAmt);
-            SkyMat.SetShaderParameter("daylight", day);
-            SkyMat.SetShaderParameter("energy", 0.35f + 0.65f * day + 0.4f * BloodTint * (1 - day));
+            SkyMat.SetShaderParameter(SP.top_color, night.Lerp(top, day));
+            SkyMat.SetShaderParameter(SP.horizon_color, night.Lerp(hor, day));
+            SkyMat.SetShaderParameter(SP.ground_color, night.Lerp(hor.Darkened(0.2f), day));   // Bodenreflexion als Umgebungslicht von unten (vorher 0.55: Schattenseiten zu dunkel)
+            SkyMat.SetShaderParameter(SP.sun_tint, sunCol);
+            SkyMat.SetShaderParameter(SP.cloud_cover, Cloud);
+            SkyMat.SetShaderParameter(SP.rain, RainAmt);
+            SkyMat.SetShaderParameter(SP.daylight, day);
+            SkyMat.SetShaderParameter(SP.energy, 0.35f + 0.65f * day + 0.4f * BloodTint * (1 - day));
         }
 
         // Nebel mit räumlicher Tiefe (volumetrisch) + Fernnebel
@@ -226,6 +351,7 @@ public partial class EnvController : Node3D
         Env.AmbientLightSkyContribution = Mathf.Lerp(0.5f, 0.15f, IndoorFactor);
         Env.AmbientLightColor = fill;
         Env.AmbientLightEnergy = 0.15f + AmbientFill * Mathf.Lerp(1f, 0.55f, IndoorFactor) * day * (1 - 0.3f * Cloud) + 0.7f * BloodTint * (1 - day);
+        AmbientJetzt = Env.AmbientLightEnergy; AmbientFarbeJetzt = fill;   // für HohlraumLicht (Brennräume u. ä., folgt der Tageszeit)
         Env.ReflectedLightSource = IndoorFactor > 0.5f ? Godot.Environment.ReflectionSource.Disabled : Godot.Environment.ReflectionSource.Sky;
 
         // Regen folgt der Kamera, im Inneren nicht sichtbar

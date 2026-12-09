@@ -72,6 +72,46 @@ Vorspann: Ausnahme für die eigenen Mod-Waffen des Auftraggebers im Privatprojek
 
 13c, 13d und 13e: QS mit Ober-QS und Fach-QS, Endfreigabe vor main, keine Bilder oder Klänge an den Auftraggeber ohne Freigabe, Pflichtprüfung auf Durchsicht und Löcher. Der PC des Auftraggebers ist für Tests freigegeben. Rollenliste ergänzt.
 
+10e, 13d und 13e: Maximale Leistung ist Dauerregel für alle Rollen. Jede Arbeit wird mit maximaler Performance im Hinterkopf gemacht, und alles wird optimiert, was ohne Qualitätsverlust möglich ist (Lord 7.12.2026).
+
+10, 10c und neu 10g: Blutmond und Hordennacht vollständig beschrieben: Rhythmus, Ablauf, Wellen nach Gruppenstufe, Zusammensetzung, Spawnregeln, Zielsuche zur Basis, Blockzerstörung durch Zombies, Fallen und Geschütze, Beute, Schwierigkeit, Koop und Leistungsziel (Lord 7.12.2026).
+
+04a, 04c und 13d: Ist unklar, wie etwas aussehen soll, sucht jede Rolle selbst nach Referenzbildern aus 7 Days to Die. Das Ziel ist „in diese Richtung, nur noch realistischer“. Jede Optik-Abgabe nennt ihre Referenz (Lord 7.12.2026).
+
+04a: Optik-Ziele R1 bis R8 aus Lords 13 Referenzbildern vom 7.12.2026. Referenzbilder aus fremden Spielen bleiben projektintern.
+
+01d und 04d: Häuser und POIs orientieren sich viel stärker an 7 Days to Die, ohne zu kopieren. Es gibt keine viereckigen Schuhkartons. Gefordert sind gegliederte Baukörper mit Anbauten, Veranda, Erkern, Dachüberständen, Gauben, Schornstein und Fenstern mit Rahmen und Glas (Lord 7.12.2026).
+
+Vorspann, 13d und 14: Master-Treue. Alle Rollen halten sich an das Masterdokument. Abweichungen gibt es nur auf Lords ausdrücklichen Wunsch, sie werden am selben Tag als Nachtrag festgehalten und hier eingetragen. Jede Abgabe hat im QS_CHECK den Abschnitt „Master-Abgleich“ mit Kapitel je Änderung, sonst ist sie ungeprüft (Lord 8.12.2026).
+
+04d und 04f: Öffnungen nur aus ganzen Blöcken nach dem Vorbild 7 Days (Tür 1 × 2, Doppeltür 2 × 2, Fenster 1 × 1, Luke 1 × 1, Tore 3 × 3 bis 7 × 4) (Lord 8.12.2026).
+
+04d, 08 und 10g: Haltbarkeit und Schaden aller Blöcke, Bauteile und Objekte sowie der Blockschaden von Werkzeugen, Waffen, Zombies und Sprengstoff nach dem Vorbild 7 Days (Lord 8.12.2026).
+
+01d, 04a und 04d: Gebäude stehen ohne sichtbare Grundplatte direkt im Gelände, wie im Vorbild. Das gilt für alle Gebäudearten (Lord 8.12.2026).
+
+03, 04b und 12: Das Wetter folgt sehr stark dem System aus Lords 7DtD-Atmo-Mod, in eigener Umsetzung (Lord 8.12.2026).
+
+08 und 12a: Rezepte, Stationen, Zutaten, Herstellzeiten und Freischaltung orientieren sich an Undead Legacy, mit eigenen Namen und Texten (Lord 8.12.2026).
+
+07 und 08: Jede Schusswaffe wird aus Waffenteilen hergestellt (zum Beispiel Pistole aus Rahmen, Schlitten, Lauf, Magazin, Bolzen und Feder) (Lord 8.12.2026).
+
+10g: In der Blutmondnacht sind nur Hordenzombies aktiv, alle übrigen sind abgeschaltet. Stufenleiter wie im Vorbild, Ruhemodus, Obergrenze mit Startwert 150 nach Messung L8, vereinfachte Horden-KI (Lord 7.12. und 8.12.2026).
+
+10d und 10e: Keine Nachladeruckler und keine Freezes. Prüfregel R in jedem Messlauf (p99,9 ≤ 8,33 ms, kein Bild über 13,99 ms, keins über 33,3 ms), neue Läufe L9 Durchquerung und L10 Hordenstart, Vorladen beim Weltstart (Lord 8.12.2026).
+
+05 bis 09, 11, 12a und 13d: Undead Legacy ist das allgemeine Vorbild der Spielmechanik. Rangfolge: Lords ausdrücklicher Wunsch, dann Undead Legacy, dann 7 Days, dann das übrige Master (Lord 8.12.2026).
+
+10g, 12 und 13: Alles Mögliche wird einstellbar, als Daten mit Standard aus dem Vorbild. Hordenzombies je Spieler sind eine Option wie im Original (Standard 64, höchstens 150), die Obergrenze AliveMax wird dort angezeigt (Lord 8.12.2026).
+
+04a und 04b: Verbindliches Optik-Zielbild zielbild_01_dorf_abend (projektintern) mit den Zielen Z1 bis Z8, ergänzt die 7-Days-Referenz R1 bis R8. Umsetzung nach dem Grundgerüst (Lord 8.12.2026).
+
+08, 12a und 13d: Herstellen bleibt im Grundgerüst vereinfacht nach Undead Legacy, die volle UL-Herstellkette folgt danach (BOARD M4-13 bis M4-16). Gewollte Abweichung auf Lords Wunsch (Lord 8.12.2026).
+
+04d und 04f: Ländliche Öffnungsblöcke Scheunentor 4 × 3 und 5 × 3, Schiebetor 4 × 3, Hoftor 3 × 1 und 4 × 1, geteilte Stalltür 1 × 2. Bruchstein folgt nach dem Grundgerüst (Lord 8.12.2026).
+
+03 und 12: Alle Waffenklänge kommen aus Lords eigenen 7-Days- und Undead-Legacy-Mods (rote Lizenz, privat zulässig, markiert). Varianten je Ereignis wie im Mod, gewollte Abweichung von KLANGREGELN auf Lords Wunsch (Lord 8.12.2026).
+
 Änderungen in Version 17
 
 Stand 05.12.2026. Diese Fassung übernimmt die Entscheidungen des Auftraggebers vom 05.12.2026. Neue Kapitel und geänderte Abschnitte tragen in der Überschrift den Zusatz „neu in v17“ oder „geändert in v17“. Alle übrigen Inhalte gelten unverändert aus Version 16.
@@ -202,6 +242,14 @@ Grundsatz
 
 Jeder Ort mit Spielwert ist ein POI aus Blöcken nach 04d: Wohnhäuser, Bauernhöfe, Scheunen, Werkstätten, Supermarkt, Tankstelle, Büro, Schule, Kirche, Feuerwache, Raststätte, Hochhausblock und weitere Arten. Jede Art besteht aus Vorlagen mit Zugängen, alternativen Wegen, Schläfergruppen, Endraum und Beute nach Kapitel 09. Aufbau und Spielgefühl orientieren sich stark an 7 Days to Die. Grundrisse, Namen und Ausstattung sind eigene Entwürfe.
 
+Gestaltungsregeln · neu in v18
+
+Jede POI-Vorlage hat einen gegliederten Baukörper. Ein Grundriss ist nie nur ein Kasten. Er bekommt Veranda oder Vordach, Anbau, Erker oder eine L- bzw. T-Form, mit versetzten Bauteilen. Die Dächer sind vielfältig: Giebel-, Walm-, Pult- und Flachdach mit Gauben und verschnittenen Dächern bei L- und T-Grundrissen. Dazu kommen Dachüberstand an Traufe und Ortgang sowie ein Schornstein. Fenster haben Rahmen und Glas, je nach Zustand gesprungen oder vernagelt, und teils Fensterläden. Ein Sockel und ein Gesims gliedern die Fassade, Türen haben eine Stufe vor dem Sockel. Manche Häuser haben eine Garage (Einfahrt nach 04f mit lichter Fahrlänge ab 5,25 m), Zaun oder Gartenmauer und ein Obergeschoss. Fassaden aus verwitterter Holzverschalung mit sichtbarer Maserung, abblätternder Farbe und Schindeldächern folgen dem Optik-Ziel R5 aus 04a.
+
+Alle Teile bestehen aus herstellbaren Blöcken nach 01d und 04d, es gibt keine fertigen Hausmodelle. Vorbild sind die Häuser aus 7 Days to Die. Übernommen werden nur Gliederung und Stimmung, keine Formen, Grundrisse oder Texturen.
+
+Jede POI-Abgabe zeigt je Gebäudeart mindestens drei Varianten aus verschiedenen Seeds. Keine davon darf ein ungegliederter Quader sein (Bau- und Welt-QS). Dazu kommen die Referenz nach Prüfliste A und der Maßstab nach Liste M.
+
 Drei Zustände
 
 Jede POI-Art gibt es in drei Zuständen. Intakt, fluchtartig verlassen: Möbel stehen, Türen sind offen, Koffer, umgekippte Stühle, Essen auf dem Tisch und offene Schränke erzählen von der Flucht. Zerstört: fehlende Wandstücke, eingebrochene Decken, Trümmer und Brandspuren. Völlig zerstört: Ruine mit Grundmauern und Schutt.
@@ -217,6 +265,10 @@ Zerstörte Zustände sind echte Blockbauten mit gültiger Statik, keine Attrappe
 Abnahme
 
 Über mehrere Seeds kommt jede POI-Art in allen drei Zuständen vor. Jeder Zustand ist begehbar, Aufträge darin sind erfüllbar, und nach Speichern und Laden ist der Zustand gleich.
+
+Gebäude ohne Grundplatte (Lord 8.12.)
+
+Gebäude sitzen wie im Vorbild 7 Days direkt im Gelände. Fundament und Sockel folgen dem Gelände, oder das Gelände wird an das Gebäude angeglichen. Unter Häusern ist keine Grundplatte oder Betonplatte zu sehen. Das gilt für alle Gebäudearten. Es muss nicht exakt so aussehen, richtet sich aber nach den Vorbildern. Geprüft wird gegen die internen Referenzbilder (nichts kopieren).
 
 01e Landschaft, Biome und Stimmigkeit · neu in v18
 
@@ -322,6 +374,10 @@ Probe
 
 Während einer Warnung eine Biomgrenze überqueren, Schutz aufsuchen und erneut verbinden. Dauer, Symbole und Belastung für beide Spieler protokollieren.
 
+Wetter nach Lords Atmo-Mod (Lord 8.12.)
+
+Wetterzustände, Übergänge, Häufigkeiten je Biom, Wind, Niederschlag, Nebel, Gewitter sowie Licht- und Klangwirkung folgen sehr stark dem System aus Lords 7DtD-Atmo-Mod. Der Mod wird nur gelesen, die Umsetzung ist eigen. Die Abgabe enthält eine Gegenüberstellung Mod und Spiel je Zustand. Gilt auch für 03a, 04b und 12.
+
 03a Großwetterlage je Biom und Stürme · neu in v18
 
 Großwetterlage
@@ -384,6 +440,24 @@ Kamera und Farbe
 
 Natürliche Kontraste und zurückhaltende Farbabstimmung. Blendung, Bewegungsunschärfe, Filmkorn und Tiefenunschärfe sparsam und abschaltbar einsetzen. Die Spielansicht bleibt bei Bewegung klar.
 
+Referenz 7 Days to Die · neu in v18
+
+Richtschnur für Aussehen und Stimmung ist 7 Days to Die, in Richtung mehr Realismus weitergedacht. Lords 13 Referenzbilder (7.12.2026) liegen projektintern in lordsurvival/referenz/optik_7days/ (LIESMICH.md), weitere in konzeptgrafiken/referenz_lord. Fehlt dort eine passende Vorlage, sucht die Rolle selbst nach Bildern oder Videos aus dem Spiel und gibt die Quelle an. Referenzen dienen nur dem Vergleich. Texturen, Modelle oder Bilder aus 7 Days werden nicht übernommen.
+
+Optik-Ziele R1 bis R8 · neu in v18
+
+Aus Lords Referenz vom 7.12.2026, Abnahme je Ziel mit Vergleichsbild durch den Technical Artist. R1 tiefstehende, warme Sonne, Gegenlicht mit Lichtschleier um die Sonne und über Dachkanten. R2 Dunst in der Ferne, Hügel und Hochhäuser heller und blauer, Volumenstrahlen bei tiefer Sonne. R3 weiche, satte Schatten mit Streuung zur Spitze, dunkle, aber nie schwarze Schattenseiten. R4 Wolkenhimmel mit Haufenwolken und Tiefe, Abendhimmel violett bis orange. R5 verwitterte Holzfassaden mit sichtbarer Maserung, abblätternder Farbe und Schindeldächern. R6 dichtes, büscheliges Gras mit Blüten (weiß, blau, rot) und trockenen Halmen. R7 Ödland und Wüste in Ocker bis Rotbraun, Felsnadeln am Horizont. R8 Stadt im Verfall: Staub in der Luft, verbranntes Grau, Schutt mit warmem Streiflicht.
+
+Realistischer als das Vorbild: kein Comic-Kontrast (AgX statt ACES, weiche Lichter, kein Überstrahlen), echte Schattenstreuung und Kontaktschatten, Materialien aus Fotoscans, Pflanzen mit Lichtdurchgang durch das Blatt, Farbabstimmung je Tageszeit.
+
+Referenzbilder aus fremden Spielen · neu in v18
+
+Sie bleiben projektintern. Sie gehen nicht an Discord, nicht in Abgaben oder Vorschaubilder und werden nicht in Dokumente eingebettet. Verweise erfolgen nur über den Pfad. Kopiert wird nichts, weder Texturen noch Modelle noch Gebäudeformen. Abgeleitet werden nur Licht-, Farb- und Stimmungsziele.
+
+Optik-Zielbild (Lord 8.12.)
+
+Verbindlich ist das Zielbild referenz/optik_ziel/zielbild_01_dorf_abend.jpg (KI-Bild, projektintern). Lord: „Das kommt dem sehr nahe, wie ich mir das vorstelle.“ Ziele Z1 bis Z8: warmes Abendlicht mit kühlen Schatten, Wolkenhimmel, gedeckte Farbpalette, verwittertes Holz, Putz über Ziegel, rissiger Asphalt und ein Ortsbild mit Zäunen, Masten und Autos. Das Zielbild ergänzt die 7-Days-Referenz R1 bis R8. Es gibt Stimmung und Richtung vor, keine Maße oder Formen. Häuser bleiben aus Blöcken, der Maßstab richtet sich nach 04f. Umsetzung nach dem Grundgerüst. Gilt auch für 04b.
+
 04b Licht, Schatten und Atmosphäre
 
 Tageslicht
@@ -432,6 +506,10 @@ Einordnung
 
 Die Bilder sind gestalterische Referenzen. Sie belegen weder fertige Spielgrafik noch gemessene Leistung. Der Realismus muss gemeinsam mit der zerstörbaren Welt, vielen Zombies und dem 143-FPS-Ziel praktisch geprüft werden.
 
+Referenz in der Abgabe · neu in v18
+
+Jede Optik-Abgabe nennt in QS_CHECK.md ihre Referenz nach 04a und zeigt den Vergleich (Prüfliste A, docs/QS_PRUEFLISTEN.md). Ohne Referenz geht die Abgabe ungeprüft zurück.
+
 Konzeptgalerie · neu in v17
 
 Am 05.12.2026 hat die Rolle Grafiker eine Konzeptgalerie mit acht Tafeln angelegt: Weltmotiv, Weltkarte, fünf Bunkerstufen, Horde, modularer Lkw, Cockpit, Schlamm und Parkour sowie HUD. Dazu kommen drei Zielbild-Renderings: Tal, Horde im Dorf bei Nacht und Bunkergang. Galerie: https://claude.ai/artifact/4s1S58cuX3jfNPMTVW4tpb. Generatoren, Blender-Skripte und Bilddateien liegen in den Projektdateien unter lordsurvival/konzeptgrafiken.
@@ -442,7 +520,7 @@ Die Tafeln zeigen Aufbau, Maßstab und Stimmung mit vereinfachten Formen. Sie si
 
 Referenzbilder Buchenwald · neu in v18
 
-Sechs Referenzbilder eines dichten Buchenwalds im Fotoscan-Look sind das verbindliche Zielbild für Grafik und Atmosphäre. Sie liegen in den Projektdateien unter lordsurvival/konzeptgrafiken/referenz_lord.
+Sechs Referenzbilder eines dichten Buchenwalds im Fotoscan-Look sind verbindlich für Wald und Vegetation. Gesamtstimmung und Ortsbild richten sich nach dem Optik-Zielbild in 04a (Ober-QS 8.12., damit es keine zwei gleichrangigen Zielbilder gibt). Sie liegen in den Projektdateien unter lordsurvival/konzeptgrafiken/referenz_lord.
 
 Asset-Quellen · neu in v18
 
@@ -519,6 +597,16 @@ Keine Einzelkörper je Block. Netze und Kollision werden je Abschnitt zusammenge
 Abnahme
 
 Ein Wohnhaus aus Blöcken Stück für Stück abbauen und mit selbst hergestellten Blöcken wieder aufbauen. Auf eine Werkbank eine Lampe stellen. Unter einem Tisch hindurchkriechen und eine Treppe ohne Ruckeln hinaufgehen. In der Innenstadt mit 600 Zombies die Bildzeiten messen.
+
+Öffnungen aus ganzen Blöcken (Lord 8.12.)
+
+Blöcke und Öffnungen richten sich nach 7 Days: Tür 1 × 2, Doppeltür 2 × 2, Fenster 1 × 1 (Brüstung 1, Sturz 2), Luke 1 × 1, Pkw-Garagentor 3 × 3, Werkstatt- und Lkw-Tor 4 × 3 bis 5 × 3, Rolltor 3 × 3 bis 7 × 4. Es gibt keinen Teilblock-Sturz und keine halbe Öffnung als Durchgang. Maße nach docs/MASSSTAB.md 3.2 (04f).
+
+Ländliche Öffnungsblöcke (Lord 8.12., 15:09): Scheunentor 4 × 3 und 5 × 3 mit Flügeln nach außen, Schiebetor 4 × 3 außen vor der Wand, Hoftor 3 × 1 und 4 × 1 als Lattentor im 1-m-Zaun, Stalltür 1 × 2 mit getrenntem Ober- und Unterteil. Der Aufschlagbereich vor der Wand bleibt frei. Der Baustoff Bruchstein folgt nach dem Grundgerüst.
+
+Haltbarkeit und Schaden nach Vorbild (Lord 8.12.)
+
+Die Trefferpunkte aller Baustoffe, Öffnungsblöcke, Weltbauteile und Objekte richten sich nach dem Vorbild 7 Days, ebenso der Blockschaden von Werkzeugen, Waffen, Zombies und Sprengstoff. Beide Seiten werden immer zusammen eingestellt. Abbau- und Durchbruchzeiten liegen höchstens 20 % neben dem Vorbild (Test). Die Balance nimmt der Game Designer ab. Gilt auch für 08 und 10g.
 
 04e Physik-Erweiterungen · neu in v18
 
@@ -671,6 +759,18 @@ Zustand und Qualitätsrang separat speichern. Vor Wartung, Verwertung oder Verbe
 Probe
 
 Auftrag bei voller Ausgabe unterbrechen, Station entladen und Server neu starten. Eingaben, Fortschritt, Rückgabe und Ergebnis dürfen nur einmal verbucht werden.
+
+Rezepte nach Undead Legacy (Lord 8.12.)
+
+Rezepte, Stationen, Zutaten, Herstellzeiten und Freischaltung orientieren sich an Undead Legacy, mit eigenen Namen und Texten. Abweichungen gibt es nur auf Lords Wunsch. Jede Abgabe enthält eine Rezeptliste mit der Vorbild-Zuordnung je Rezept, die der Game Designer abnimmt.
+
+Herstellen im Grundgerüst vereinfacht (Lord 8.12.)
+
+Lord hat am 8.12. um 15:01 entschieden: „Vereinfacht jetzt, voll danach“. Im Grundgerüst bleiben die vorhandenen Stationen und wenige Grundstoffe. Werte und Rezepte folgen Undead Legacy, wo sie passen (R-C1, SPIELREGELN Abschnitt 7). Die volle UL-Herstellkette folgt nach dem Grundgerüst: Äste, Seil, Steinwerkzeuge, Zimmerei, Brennofen, Ausbau per Hammer und Recycler (BOARD M4-13 bis M4-16). Bis dahin ist die Vereinfachung eine gewollte Abweichung auf Lords Wunsch und kein Verstoß gegen die Regeln K und E. Gilt für 08, 12a und 13d.
+
+Schusswaffen aus Einzelteilen (Lord 8.12.)
+
+Jede Schusswaffe wird aus Waffenteilen hergestellt, bei der Pistole zum Beispiel aus Rahmen, Schlitten, Lauf, Magazin, Bolzen und Feder. Die Teile gibt es als Beute, beim Händler und als Rezept nach den Regeln oben. Das gilt für alle Schusswaffen. Die Teilemodelle passen maßlich zur Waffe (04f). Gilt auch für 07.
 
 09 Gebäude, Händler und Aufträge
 
@@ -898,6 +998,10 @@ Optimierungen ohne Qualitätsverlust · neu in v18
 
 Alle Optimierungen, die Bildrate bringen, ohne sichtbar Qualität zu kosten, werden genutzt: Detailstufen (LOD), Verdeckungs-Culling, Bündeln von Zeichenaufrufen, Impostors für ferne Objekte sowie Multithreading von Simulation und Aufbau. Jede Optimierung wird mit Vergleichsbildern und derselben Messstrecke nach 10d belegt.
 
+Dauerregel Leistung · neu in v18
+
+Bei jeder Arbeit, ob Code, Modell, Textur, Shader, Licht, VFX, Animation, Klang, Welt, POI oder Oberfläche, wird die Leistung von Anfang an mitgedacht. Alles, was ohne sichtbaren oder hörbaren Qualitätsverlust schneller, kleiner oder sparsamer geht, wird umgesetzt, etwa LOD, Culling, Instancing, weniger Draw Calls, Atlanten, passende Texturgrößen, wenige Shader-Varianten, keine Speicherzuweisungen pro Bild und gestaffelte Berechnung. Polygone werden weiterhin nur als letztes Mittel reduziert. Qualität hat Vorrang: Eine Optimierung, die man im Spiel sieht, wird nicht übernommen. Ziel bleiben 143 echte FPS bei 1440p, das Budget je System steht in docs/LEISTUNG.md.
+
 Grafikoptionen · neu in v18 · später
 
 Erst später umsetzen, nach Absprache mit dem Auftraggeber. Das Einstellungsmenü erhält dann: Hochskalierung mit FSR 2, das Godot mitbringt, und DLSS über eine Streamline-Erweiterung, deren Aufwand vorher geprüft wird. Die DLSS-Erweiterung soll auch DLSS 5 unterstützen. Verfügbarkeit, SDK, Anbindung an Godot und Lizenz werden beim Umsetzen geprüft. Dazu Kantenglättung, Render-Skalierung und eine Bildratenbegrenzung.
@@ -913,6 +1017,10 @@ Option in zwei Stufen. Stufe 1: einzelne Raytracing-Effekte wie Schatten, indire
 Frame Generation · neu in v18 · später
 
 Frame Generation gibt es nur als zusätzliche Option. Die Pflicht von 143 echten Bildern pro Sekunde nach 10d gilt immer ohne Zwischenbilder und ohne Hochskalierung. Jede Option wird getrennt gemessen und in der Leistungsanzeige ausgewiesen.
+
+Keine Nachladeruckler und Freezes (Lord 8.12.)
+
+Es gibt keine Nachladeruckler und keine Freezes, vor allem nicht in der Hordennacht. Prüfregel R gilt in jedem Messlauf L1 bis L10: p99,9 ≤ 8,33 ms, kein Bild über 13,99 ms (Ruckler, P1) und keins über 33,3 ms (Freeze, P1). Neu sind die Läufe L9 Durchquerung (3,6 km mit Sicherung) und L10 Hordenstart. Beim Weltstart wird vorgeladen: Shader und Pipelines, Zombie-Pool, Texturen und Abschnitte. Kalter und warmer Start werden gemessen. L8 bleibt strenger (längstes Bild ≤ 6,94 ms). Gilt auch für 10d.
 
 10f Trefferreaktionen, Ragdoll, Gore und Blut · neu in v18
 
@@ -955,6 +1063,84 @@ Volle Ragdoll-Physik nur für nahe Zombies, Startwert 32 gleichzeitig. Weiter en
 Abnahme
 
 Denselben Zombie an Kopf, Rumpf und Bein treffen: Die drei Reaktionen unterscheiden sich sichtbar. Mit verschiedenen Waffen Arm, Bein, Bauch und Brust treffen: Teile gehen ab oder reißen auf, das Verhalten ändert sich passend, Blut landet an Boden und Wand. Bei einer Horde von 600 Zombies mehrere gleichzeitig umwerfen und zerlegen und die Bildzeiten messen.
+
+10g Blutmond und Hordennacht · neu in v18
+
+Rhythmus
+
+Standard alle 7 Tage, Zufallsfenster ±1 Tag. Der Abstand wird ab der letzten Nacht gezählt und ist deterministisch aus Seed und Tag. Häufigkeit (0 = aus, 1–30 Tage) und Fenster (0–3) sind im Menü „Neues Spiel“ einstellbar. Tod, Laden, spätes Beitreten und Zeitsprung lösen die Nacht weder doppelt aus noch holen sie sie nach.
+
+Ablauf
+
+Tag der Nacht: die Tageszahl in der Oberfläche wird ab 8 Uhr rot. Um 18 Uhr kommen Donner und Wetterumschwung, der Himmel färbt sich langsam rot. Um 21 Uhr ist der Himmel tiefrot, Sturm und Nebel. Um 22 Uhr setzt ein richtungsloser Schrei ein, und die erste Welle beginnt. Die Nacht endet um 4 Uhr. Danach wird der Himmel klar, übrige Blutmondzombies werden normale Zombies mit Wahrnehmung nach 10, und eingesetztes Wetter klingt aus. Warnzeit, Beginn und Ende sind einstellbar. Klang nach 12 (Horden-Bus, Schrei, Donner, Wind), Licht nach 04a (rotes Mond- und Himmelslicht, Lesbarkeit der Nacht bleibt erhalten).
+
+Stärke und Wellen
+
+Eine Stufenleiter wie im Vorbild bestimmt die Nacht (Nachtrag 7.12.). Es gilt die höchste Sprosse, die nicht über der Gruppenstufe liegt. Jede Sprosse hat Wellen mit Hordengruppe, Gesamtzahl, gleichzeitig je Spieler, Dauer und Pause. Startwerte: unter Stufe 10 zwei Wellen, unter 40 drei, ab 40 vier. Die Wellengröße steigt von 1,5× auf 3× der Gleichzeitig-Zahl. Gleichzeitig je Spieler sind es 8 bei Stufe 1 plus 0,95 je Stufe. Ab Stufe 60 läuft die letzte Welle bis zum Morgen. Pausen dauern 30 bzw. 20 s, eine Welle höchstens 2 Spielstunden, die letzte bis zu 6. Es gilt das Kleinere aus Wellen-Gleichzeitig × Spieler und der Welt-Obergrenze. Die Welt-Obergrenze hat den Startwert 150 und wird durch die Messung L8 festgelegt, nach oben offen, solange 144 FPS gehalten werden. Natürliche Zombies zählen nicht mit, weil sie abgeschaltet sind. Gruppenstufe: 1 + Tag + Kills/40 + Aufträge/2, beim Beginn festgelegt. Im Koop gewichtet nach Rang (1 / 0,5 / 0,25 …) und mit der Spielerzahl gespeichert. Alle Werte stehen in data/blutmond.json. Zähigkeit steigt mit der Stufe.
+
+Zusammensetzung
+
+Gegnergruppen je Stufenband als Daten. Früh Schlurfer und Hunde, später mehr Läufer, Wilde (Feral), Verstrahlte (gestärkt), Sondergegner (Spucker, Schreier, Bomber, Schwergewicht) und Flieger (Geier). Feste Anteile je Band, keine reine Zufallsliste. Sondergegner höchstens mit einstellbarem Anteil je Welle.
+
+Neue Gegner der Nacht stammen nur aus eigenen Hordengruppen (Startgruppen Schlurfer, Läufer, Wilde, Verseuchte, je mit eigenem Tempo, eigener Zähigkeit und eigenem Sprinteranteil). Sobald es Modelle gibt, bekommt jede Gruppe eigene Hordenmodelle. Sondergegner, Hunde und Geier kommen als weitere Gruppen hinzu (Nachtrag 7.12.).
+
+Spawnregeln
+
+Erste Welle und Nachschub erscheinen außerhalb der Sicht, 38–60 m vom Ziel entfernt, auf begehbarem Gelände im Freien. Sie erscheinen nicht in geschlossenen Räumen, nicht in Wasser, nicht in Schutzgebieten der Händler und nicht in fremden Grundstücksschutzzonen. Abgehängte Gegner werden ab 140 m näher neu gesetzt, ohne doppelt zu zählen. Im Koop werden die Gegner je Spieler beziehungsweise je Spielergruppe verteilt. Spieler weit auseinander bekommen getrennte Wellen.
+
+Zielsuche zur Basis
+
+Blutmondgegner kennen die Position jedes Spielers, unabhängig von Lautstärke, Wänden oder Tiefe. Die Wegsuche bewertet Blöcke nach Haltbarkeit (Weg des geringsten Widerstands). Wenn kein Laufweg existiert, wählen die Gegner den schwächsten Durchbruch und greifen dort Blöcke an. Sie klettern, springen und stapeln sich nicht durch Wände. Gegner, die nicht vorankommen, wechseln das Ziel auf den nächsten Block oder das nächste Bauteil. Kein Durchqueren geschlossener Wände.
+
+Blockzerstörung
+
+Zombies beschädigen Blöcke, Türen, Luken, Fenster und Bauteile nach Material (Haltbarkeit aus 04d). Schaden zeigt sich in den vier Stufen aus 04d. Bauteile verlieren den Halt nach der Statik aus 04. Graben durch Erde und Fels ist langsamer als durch Holz. Sondergegner (Bomber, Schwergewicht, Spucker) verursachen Flächenschaden an Blöcken. Alle Schäden werden gespeichert und im Koop vom Server verwaltet.
+
+Fallen und Geschütze
+
+Verteidigung aus 08 und Strom aus Kapitel „Strom“: Holz- und Eisenstacheln, Stacheldraht, Klingenfalle, Elektrozaun, Pfeilfalle, Flammenfalle, Selbstschussanlagen (Schrot, Automatik) und Minen. Sie nutzen sich ab, brauchen Strom bzw. Munition, und Gegner können sie angreifen. Gegner meiden bekannte Fallen nicht vollständig. Freund-Feind-Regeln im Koop nach Weltregel.
+
+Beute und Erfahrung
+
+Blutmondgegner geben normale Erfahrung, Sondergegner mehr. Beutebeutel fallen in der Nacht seltener als am Tag (Schutz vor Beute-Farmen), Wahrscheinlichkeit und Qualität nach Gruppenstufe. Die Werte stehen als Daten bei der Beute (beute.json).
+
+Schwierigkeit
+
+Eigene Einstellungen: Häufigkeit, Fenster, Warnzeit, Gegner je Spieler, Obergrenze, Tempo der Blutmondgegner (gehen bis rennen), Zähigkeit. Voreinstellungen je Schwierigkeitsgrad. Wer stirbt, steigt wieder ein, ohne die Nacht neu zu starten.
+
+Hordenzombies je Spieler sind eine Option in den Welt- und Spieloptionen, wie im Vorbild (Lord 8.12.). Die Leistungsgrenze AliveMax bleibt als Deckel und wird bei der Option angezeigt. Standard 64, Höchstwert 150, Stufen 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128 und 150. Gleichzeitig gilt das Kleinste aus Wellenwert × Spieler, Einstellung × Spieler und AliveMax (150). Der Standard weicht auf Lords Wunsch vom Vorbild ab (Lord 8.12.).
+
+Speichern
+
+Gespeichert werden die nächste Nacht, die laufende Nacht, die Gruppenstufe, das Budget, die erzeugten und getöteten Gegner, die Welle, die Ersatzspawns und die Blockschäden. Laden während der Nacht setzt die Nacht nahtlos fort.
+
+Leistungsziel (Lord 7.12.)
+
+Eine Hordennacht mit mindestens 100 nahen Gegnern an einer Basis hält 144 echte FPS bei 1440p mit voller Endoptik: p99 ≤ 6,94 ms, 1-%-Low ≥ 144, keine Sekunde unter 144, das längste Bild wird ausgewiesen. Dabei laufen Gebäudezerstörung, Wegsuche zur Basis, animierte Fallen, feuernde Geschütze und Trefferreaktionen. Feste Messstrecke L8 in docs/LEISTUNG.md, CPU-Budget dort mit eigenen Posten für Zerstörung (0,5 ms) und Fallen/Geschütze (0,4 ms). Der Lastfall Obergrenze 128 wird zusätzlich dokumentiert. Ob 10d insgesamt von 143 auf 144 FPS geht, entscheidet Lord.
+
+L8 misst zusätzlich mit 120, 250, 400 und 600 Hordenzombies. Die Obergrenze wird bis zur höchsten gemessenen Zahl angehoben, die 144 FPS hält, frühestens mit Endgrafik (LP-9). Die KI allein trägt mit Ruhemodus etwa 400, die Grenze setzt die Grafikkarte (Nachtrag 7.12.). Stand 8.12.: Obergrenze bleibt 150.
+
+Probe
+
+Erstens dieselbe Nacht allein und zu zweit, zur Halbzeit neu verbinden. Zweitens eine Basis aus Holz, Beton und Stahl: Durchbruch am schwächsten Block, keine Gegner in Wänden, Fallen und Geschütze wirken. Drittens Laden während der Nacht. Viertens 10.000 Nächte ohne Grafik für Budget, Wellen und Zusammensetzung. Fünftens ein Leistungslauf mit 100 und 128 Gegnern.
+
+Sechstens in einer Stadt mit vielen Ortszombies: Mit Nachtbeginn ist die Ortsbevölkerung abgeschaltet (nicht gezeichnet, nicht treffbar, nicht weckbar), und es entstehen keine neuen regulären Gegner. Um 4 Uhr erscheinen alle wieder an ihrem Platz und laufen weiter, ohne Sprung und ohne doppelte Figuren. Laden während der Nacht erhält ruhende und wache Zustände (Nachtrag 7.12.).
+
+Ruhemodus (Abweichung vom Vorbild auf Lords Wunsch, 7.12.)
+
+Mit Nachtbeginn ruhen alle regulären Zombies: Ortszombies, Schläfer, Mitglieder von Wanderhorden und Bunkerbewohner, auch solche, die in der Nacht entstehen. Abgeschaltete Zombies haben keinen Takt, werden nicht gezeichnet, sind nicht treffbar und werden nicht geweckt (Ober-QS 8.12. nach Lords Wortlaut „abschalten“). Das gilt ohne Ausnahme, auch für Zombies, die bei Nachtbeginn jagen. In der Nacht entsteht nichts Reguläres: keine neue Ortsbevölkerung, keine Wiederbesiedlung, keine neue Wanderhorde. Eine fällige Wanderhorde kommt frühestens nach 4 Uhr. Um 4 Uhr erscheinen alle wieder an ihrem Platz und übernehmen ihren alten Zustand, ohne Sprung und ohne doppelte Figuren, und die übrigen Hordenzombies werden normale Zombies.
+
+Hordennacht: alle anderen Zombies abgeschaltet (Lord 8.12.)
+
+„In den Hordennächten alle anderen Zombies abschalten, man verteidigt seine Basis und lootet nicht.“ Bestätigt den Ruhemodus: In der Blutmondnacht sind nur Hordenzombies aktiv, alle übrigen sind abgeschaltet (kein Takt, nicht gezeichnet, nicht treffbar, nicht geweckt). Nach der Nacht ist alles wieder wie zuvor.
+
+Vereinfachte Horden-KI (Änderung 3, Lord 8.12.)
+
+Hordenzombies kennen die Position des Spielers ohne Wahrnehmung, Geräusch und Sicht entfallen. Ab 12 m Abstand planen sie nur jeden zweiten Takt neu und laufen dazwischen zum gemerkten Ziel. Nah am Spieler, in Häusern und auf Treppen gilt immer die volle KI. Das Verhalten bleibt sichtbar gleich (Ankunft, Angriffe, kein Eindringen in Hindernisse über 15 cm, Test BloodSimpleBehaviour). Der Leistungsgewinn ist belegt (−27 % KI-Zeit, 0 B je Takt).
+
+Stand Code (7.12.)
+
+BloodMoon.cs hat Rhythmus, Warnung, Budget, Wellen, Gruppenstufe, Ersatzspawns, Speichern und Kenntnis der Spielerposition. Es fehlen Blockzerstörung durch Zombies und Wegsuche nach Haltbarkeit, Fallen und Geschütze, die Zusammensetzung je Stufenband, Sondergegner, roter Himmel und Schrei, die Beuteregel der Nacht und der Leistungslauf mit 100 Gegnern.
 
 11 Elektrik und Fahrzeuge
 
@@ -1282,6 +1468,10 @@ Klang · neu in v18
 
 Alle Klänge sind einheitlich und realistisch: trocken aufgenommen, mit Lautheit nach der Wirklichkeit statt gleich normiert, Hall je Ort, dumpf durch Entfernung und Verdeckung, mindestens acht Varianten je häufigem Klang und nahtlose Schleifen. Gruppen-Busse und Pegelplan stehen in KLANGREGELN.md. Ambiente hat Vorrang vor Musik. Verantwortlich ist der Sound-Designer, die Technik prüft die Ober-QS, den Höreindruck beurteilt der Auftraggeber.
 
+Waffenklänge aus Lords Mods (Lord 8.12.)
+
+Alle Waffenklänge stammen aus Lords eigenen Mods für 7 Days und Undead Legacy. Dazu gehören Schuss nah, fern und mit Dämpfer, Leerklick, Nachladen in Teilen, Verschluss, Feuerwahl, Zielen, Ziehen und Wegstecken sowie die Waffenbewegung beim Laufen. Die Mods wurden nur gelesen, der Katalog liegt in I:\LordSurvival\_quellen\sounds\waffen_mods\katalog.csv. Die Lizenz ist rot und im Privatprojekt zulässig, markiert in docs/LIZENZEN.md und waffen/LIZENZ_ROT.txt. Die Zahl der Varianten je Ereignis folgt dem Mod (Handhabung 1 bis 4 Clips). Das ist eine gewollte Abweichung von der Variantenregel der KLANGREGELN auf Lords Wunsch. Pegel, True Peak und Stimmenbegrenzung nach KLANGREGELN gelten weiter. Spieler-Schritte kommen ganz zum Schluss. Eingebaut wird je Waffe mit ihrer Umwandlung. Gilt für 03 und 12.
+
 Betrieb
 
 Einzelspieler, Koop, dedizierten Server, PvP-Regeln, Kreativzugriff, Debugfunktionen, Karten- und Gebäudeeditor sowie optionale Streaming-Ereignisse separat erfassen. Plattformabhängige Dienste als externe Integrationen ausweisen.
@@ -1289,6 +1479,10 @@ Einzelspieler, Koop, dedizierten Server, PvP-Regeln, Kreativzugriff, Debugfunkti
 Probe
 
 Mit Controller und vergrößerter deutscher Oberfläche einen Auftrag teilen, Zutaten prüfen und eine Belohnung wählen. Alle Schritte auch ohne Ton nachvollziehen.
+
+Alles einstellbar (Lord 8.12.)
+
+Spielregeln werden als Einstellungen angeboten, als Welt- und Spieloptionen wie im Vorbild, zum Beispiel Blutmond-Häufigkeit und Gegner je Spieler, Beutemenge, Erfahrung, Schwierigkeit, Tageslänge, Zombie-Tempo und Gegnerzahl. Neue Werte kommen als Daten mit dem Standard aus dem Vorbild und stehen nie fest im Code. Gilt auch für 10g und 13.
 
 12a Oberfläche nach Vorbild Undead Legacy · neu in v18
 
@@ -1434,6 +1628,14 @@ Abgaben · neu in v18
 
 Jede Abgabe liegt mit abgehaktem QS_CHECK.md nach QS_PRUEFLISTEN.md neben ihren Bildern, sonst geht sie ungeprüft zurück. Pflicht ist die Prüfung auf Durchsicht und Löcher: im Gegenlicht, von hinten und mit Blick in Öffnungen. Jede Durchsicht ist P1. Bilder, Animationen und Klänge gehen nie direkt an den Auftraggeber, sondern nur über die Ober-QS nach Endfreigabe.
 
+Leistung in jeder Abgabe · neu in v18
+
+Jede Abgabe enthält in QS_CHECK.md einen Abschnitt „Leistung“ nach Prüfliste P (docs/QS_PRUEFLISTEN.md). Fehlt er, geht die Abgabe ungeprüft zurück. Der Leistungsprüfer misst am Referenz-PC und gibt Budgets frei.
+
+Referenz in jeder Optik-Abgabe · neu in v18
+
+Jede Optik-Abgabe nennt in QS_CHECK.md die Referenz aus 7 Days to Die nach 04a und zeigt den Vergleich (Prüfliste A). Fehlt die Referenz, geht die Abgabe ungeprüft zurück.
+
 Versionen
 
 Technische Checkpoints und freigegebene spielbare Meilensteine getrennt kennzeichnen. Ein Paket mit bestandenen Simulationstests ist ein technischer Checkpoint, solange Darstellung oder Bedienung ungeprüft sind. Jeder Stand enthält Übergabe und bekannte Fehler.
@@ -1441,6 +1643,14 @@ Technische Checkpoints und freigegebene spielbare Meilensteine getrennt kennzeic
 Arbeitsrhythmus · geändert in v17
 
 Planen, umsetzen, prüfen, integrieren und dokumentieren bilden einen fortlaufenden Ablauf. Statusberichte sind keine Haltepunkte. Bei einem Blocker unabhängig mögliche Aufgaben weiterbearbeiten. Keine Arbeit oder Testabdeckung behaupten, die nicht ausgeführt wurde. Stillstand ist zu vermeiden. Solange Aufgaben auf dem Board bearbeitbar sind, wird ohne Rückfrage weitergearbeitet.
+
+Master-Treue (Lord 8.12.)
+
+Alle Rollen halten sich an das Masterdokument. Abweichungen gibt es nur auf ausdrücklichen Wunsch von Lord. Ein solcher Wunsch wird am selben Tag als Nachtrag festgehalten und in dieses Dokument eingetragen. Jede Abgabe nennt im QS_CHECK den Abschnitt „Master-Abgleich“ mit dem Kapitel je Änderung. Ohne diesen Abschnitt ist eine Abgabe ungeprüft. Die Ober-QS gibt nur frei, was einer Stelle dieses Dokuments oder einem Nachtrag entspricht.
+
+Undead Legacy als Vorbild der Spielmechanik (Lord 8.12.)
+
+Rezepte, Beute, Erfahrung, Stufen, Skills und Perks, Bücher und Freischaltung, Händler, Stationen und die sonstige Mechanik orientieren sich ähnlich an Undead Legacy. Die Quelle wird nur gelesen (Lords Mods/UndeadLegacy/Config, ul.subquake.com), Namen, Texte und Grafiken sind eigen. Rangfolge: 1. ausdrücklicher Wunsch von Lord, 2. Undead Legacy, 3. 7 Days (Grundspiel), 4. übrige Festlegungen dieses Dokuments. Steht eine Stelle dieses Dokuments, die nicht auf Lords ausdrücklichem Wunsch beruht, gegen Undead Legacy, gilt Undead Legacy. Der Lieferant meldet den Fall im Master-Abgleich, die Ober-QS trägt die Änderung als Nachtrag ein. Jede Mechanik-Abgabe nennt die Entsprechung in Undead Legacy (Datei und Eintrag) oder „kein UL-Vorbild“. Gilt für 05 bis 09, 11 und 12a.
 
 13e Studiorollen und Abnahme je Rolle · neu in v17
 

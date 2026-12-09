@@ -27,10 +27,38 @@ public static class Harvest
     public static ToolClass ClassFor(Mat m) => m switch
     {
         Mat.Wood or Mat.Roof or Mat.Carpet => ToolClass.Wood,
-        Mat.Plaster or Mat.Brick or Mat.Concrete => ToolClass.Stone,
+        Mat.Plaster or Mat.Brick or Mat.Concrete or Mat.Glass => ToolClass.Stone,   // Glas: stumpfe Schläge (M2-27h)
         Mat.Steel => ToolClass.Metal,
         _ => ToolClass.None,
     };
+    // ---- Blockschaden nach Vorbild (Lord 8.12.: „Haltbarkeit und Trefferpunkte von 7 days ableiten“, items.xml)
+    /// <summary>Takt eines Nahkampfschlags im Spiel (Player._attackCd).</summary>
+    public const float SwingSec = 0.55f;
+    /// <summary>Vorbildwerte je Werkzeug: Blockschaden je Treffer und Schläge je Minute. Vorschlaghammer = meleeWpnSledgeT1IronSledgehammer (52, 34),
+    /// Axt = meleeToolAxeT1IronFireaxe (47, 65), Spitzhacke = meleeToolPickT1IronPickaxe (42, 65), Stahlrohr/Keule/Machete = Schlagwaffen T1
+    /// (meleeWpnClubT1BaseballBat 18, 52), ohne Werkzeug = meleeHandPlayer (2,2, 80).</summary>
+    public static (float dmg, float apm) VorbildTool(string tool) => tool switch
+    {
+        "vorschlaghammer" => (52f, 34f), "axt" => (47f, 65f), "spitzhacke" => (42f, 65f), "rohr" or "keule" or "machete" => (18f, 52f), _ => (2.2f, 80f),
+    };
+    /// <summary>DamageModifier des Vorbilds je Werkstoffklasse (perc_add): Axt Stein/Metall −75 %, Spitzhacke Holz −80 %, Schlagwaffe/Hand Stein/Metall −50 %.</summary>
+    public static float VorbildMod(string tool, ToolClass c) => (tool, c) switch
+    {
+        ("axt", ToolClass.Stone or ToolClass.Metal) => 0.25f,
+        ("spitzhacke", ToolClass.Wood) => 0.2f,
+        ("vorschlaghammer", _) => 1f,
+        (_, ToolClass.Stone or ToolClass.Metal) when tool != "axt" && tool != "spitzhacke" => 0.5f,
+        _ => 1f,
+    };
+    /// <summary>Schaden je Schlag im Spiel: gleicher Schaden je Sekunde wie im Vorbild (Vorbild-Treffer × Takt-Verhältnis), damit Zeiten bis zum Bruch passen.</summary>
+    public static float BlockDamage(string tool, ToolClass c)
+    {
+        var (d, apm) = VorbildTool(tool);
+        return d * VorbildMod(tool, c) * SwingSec / (60f / apm);
+    }
+    /// <summary>Bestes vorhandenes Werkzeug für die Werkstoffklasse (meister Schaden je Sekunde).</summary>
+    public static readonly string[] BlockTools = { "vorschlaghammer", "spitzhacke", "axt", "rohr" };
+
     /// <summary>Wie gut ein Werkzeug zur Materialklasse passt (Ausbeute-Faktor).</summary>
     public static float Fit(ToolClass c, string tool) => c switch
     {

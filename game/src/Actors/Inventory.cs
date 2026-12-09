@@ -34,6 +34,8 @@ public sealed class Inventory
         ["spitzhacke"] = new("spitzhacke", "Spitzhacke", 3.2f, "Werkzeug: Graben, Mauerwerk"),
         ["axt"] = new("axt", "Axt", 2.2f, "Werkzeug: Bäume fällen, Holz abbauen"),
         ["schaufel"] = new("schaufel", "Schaufel", 2.2f, "Werkzeug: Graben"),
+        ["makarov_pm"] = new("makarov_pm", "Makarov PM", 0.75f, "Pistole 9×18 mm, 8 Schuss; Nachladen mit R"),
+        ["munition_9x18"] = new("munition_9x18", "Patronen 9×18 mm", 0.01f, "Munition für die Makarov"),
         ["sicherung"] = new("sicherung", "Sicherung", 0.1f, "Ersatzteil für Stromverteiler"),
         ["schatzkarte"] = new("schatzkarte", "Schatzkarte", 0.01f, "zeigt ein Versteck"),
         ["antibiotika"] = new("antibiotika", "Antibiotika", 0.05f, "gegen Infektion"),
@@ -53,6 +55,7 @@ public sealed class Inventory
         ["schmiede"] = new("schmiede", "Schmiede (Bausatz)", 22.0f, "im Rucksack aufstellen"),
         ["chemiestation"] = new("chemiestation", "Chemiestation (Bausatz)", 12.0f, "im Rucksack aufstellen"),
         ["betonmischer"] = new("betonmischer", "Betonmischer (Bausatz)", 20.0f, "im Rucksack aufstellen"),
+        ["kamin"] = new("kamin", "Kamin (Bausatz)", 24.0f, "im Rucksack aufstellen, rastet in eine Kaminöffnung ein"),
         ["schlafsack"] = new("schlafsack", "Schlafsack", 1.8f, "auslegen: Bettplatz für den Wiedereinstieg"),
         ["lagerkiste"] = new("lagerkiste", "Lagerkiste (Bausatz)", 6.0f, "aufstellen: 30 Plätze zum Einlagern"),
         ["kochtopf"] = new("kochtopf", "Kochtopf", 1.2f, "Zubehör für das Lagerfeuer"),
@@ -76,7 +79,8 @@ public sealed class Inventory
     public readonly Dictionary<string, int> Items = new();
     public float Capacity = 32f;
 
-    public float Mass => Items.Sum(kv => Defs[kv.Key].Mass * kv.Value);
+    // B41-3: ohne LINQ (Sum mit Lambda legte je Aufruf einen Enumerator an; Encumbrance läuft beim Bewegen)
+    public float Mass { get { float m = 0; foreach (var kv in Items) m += Defs[kv.Key].Mass * kv.Value; return m; } }
 
     /// <summary>0 bis 1: wie stark die Last die Bewegung bremst.</summary>
     public float Encumbrance => Math.Clamp((Mass - Capacity) / (Capacity * 0.5f), 0f, 1f);
@@ -86,12 +90,13 @@ public sealed class Inventory
     /// <summary>Haltbarkeit in Einsätzen bei Qualität 2 (Schläge, Grabungen).</summary>
     public static readonly Dictionary<string, int> Durability = new()
     {
-        ["keule"] = 120, ["rohr"] = 200, ["machete"] = 300, ["schaufel"] = 250, ["spitzhacke"] = 250, ["vorschlaghammer"] = 300, ["axt"] = 260,
+        ["keule"] = 120, ["rohr"] = 200, ["machete"] = 300, ["schaufel"] = 250, ["spitzhacke"] = 250, ["vorschlaghammer"] = 300, ["axt"] = 260, ["makarov_pm"] = 350,
     };
     /// <summary>Blockkatalog (Board M2-27): Bauteile aller Formen je Material als Gegenstände.</summary>
     static Inventory()
     {
-        var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f), ("putz", "Putzmauerwerk", 7f), ("stahl", "Stahl", 12f), ("stahlbeton", "Stahlbeton", 10f) };
+        WeaponParts.AddDefs(Defs);   // Waffenteile aus game/data/waffenteile.json (R-W2)
+        var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f), ("putz", "Putzmauerwerk", 7f), ("stahl", "Stahl", 12f), ("stahlbeton", "Stahlbeton", 10f), ("tapete", "Tapezierte Wand", 7f), ("vertaefelung", "Holzvertäfelung", 4.5f), ("holzgestrichen", "Stülpschalung gestrichen", 4.5f), ("schindel", "Bitumenschindeln", 4f) };
         foreach (var (key, name, mass) in mats)
             for (int sh = 0; sh < LordSurvival.World.Blocks.LegacyCount; sh++)
             {
@@ -189,44 +194,10 @@ public sealed class Inventory
     public Dictionary<string, List<float[]>> ExportDurables() => Inst.ToDictionary(kv => kv.Key, kv => kv.Value.Select(x => new[] { (float)x.Q, x.Cond }).ToList());
 
     public static readonly string[] LootTables = { "haus", "scheune", "laden", "bunker_vorrat", "bunker_technik", "bunker_kranken", "bunker_lager", "keller",
-        "bunker_labor", "bunker_archiv", "bunker_geheim", "bunker_sicherung", "kueche", "schlafzimmer", "lager", "werkstatt" };
+        "bunker_labor", "bunker_archiv", "bunker_geheim", "bunker_sicherung", "kueche", "schlafzimmer", "lager", "werkstatt",
+        "apotheke", "baeckerei", "supermarkt", "autowerkstatt",
+        "feuerwehr", "schule", "schule_labor", "krankenhaus", "krankenhaus_apotheke" };   // Großbauten (POI-Bauer 3)   // Gewerbe (POI-Bauer 2, ls-gen-3.1)
 
-    public static Dictionary<string, int> RollLoot(ulong seed, string table)
-    {
-        var r = new Rng(seed);
-        var res = new Dictionary<string, int>();
-        (string id, float w, int min, int max)[] entries = table switch
-        {
-            "haus" => new[] { ("leere_flasche", 10f, 1, 2), ("schatzkarte", 2f, 1, 1), ("marken", 8f, 2, 8), ("konserve", 25f, 1, 2), ("wasser", 22f, 1, 2), ("verband", 10f, 1, 2), ("stoff", 20f, 1, 3), ("schrott", 15f, 1, 2), ("holz", 10f, 1, 3), ("schiene", 3f, 1, 1) },
-            "scheune" => new[] { ("axt", 6f, 1, 1), ("holz", 35f, 2, 5), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 10f, 1, 1), ("wasser", 8f, 1, 1), ("schaufel", 5f, 1, 1), ("spitzhacke", 3f, 1, 1), ("stein", 12f, 1, 4) },
-            "laden" => new[] { ("marken", 15f, 4, 15), ("konserve", 40f, 1, 4), ("wasser", 35f, 1, 3), ("verband", 10f, 1, 2) },
-            "bunker_vorrat" => new[] { ("konserve", 40f, 2, 5), ("wasser", 40f, 2, 4), ("verband", 10f, 1, 3), ("schaufel", 4f, 1, 1) },
-            "bunker_technik" => new[] { ("schrott", 30f, 1, 4), ("sicherung", 8f, 1, 1), ("vorschlaghammer", 6f, 1, 1), ("spitzhacke", 6f, 1, 1), ("stoff", 10f, 1, 2) },
-            "bunker_kranken" => new[] { ("verband", 35f, 2, 5), ("schiene", 20f, 1, 2), ("antibiotika", 25f, 1, 3), ("wasser", 10f, 1, 2) },
-            "bunker_lager" => new[] { ("schatzkarte", 5f, 1, 1), ("marken", 10f, 5, 20), ("konserve", 25f, 1, 3), ("wasser", 20f, 1, 3), ("stoff", 15f, 1, 3), ("schrott", 15f, 1, 3), ("spitzhacke", 4f, 1, 1), ("vorschlaghammer", 4f, 1, 1) },
-            "keller" => new[] { ("schatzkarte", 4f, 1, 1), ("konserve", 35f, 1, 4), ("brunnenwasser", 20f, 1, 3), ("holz", 20f, 1, 3), ("schrott", 15f, 1, 2), ("schaufel", 5f, 1, 1), ("stoff", 10f, 1, 2) },
-            "bunker_labor" => new[] { ("antibiotika", 25f, 1, 3), ("verband", 20f, 1, 4), ("laborbesteck", 20f, 1, 2), ("forschungsakte", 8f, 1, 1), ("schrott", 15f, 1, 2) },
-            "bunker_archiv" => new[] { ("forschungsakte", 25f, 1, 2), ("stoff", 20f, 1, 3), ("sicherung", 10f, 1, 1), ("schrott", 10f, 1, 2) },
-            "bunker_geheim" => new[] { ("schatzkarte", 12f, 1, 1), ("marken", 20f, 20, 60), ("forschungsakte", 45f, 1, 3), ("antibiotika", 30f, 2, 4), ("vorschlaghammer", 10f, 1, 1), ("laborbesteck", 20f, 1, 2), ("konserve", 20f, 2, 5) },
-            "bunker_sicherung" => new[] { ("schrott", 30f, 1, 2), ("stoff", 20f, 1, 2) },
-            "kueche" => new[] { ("leere_flasche", 15f, 1, 3), ("kochtopf", 6f, 1, 1), ("konserve", 40f, 1, 3), ("wasser", 30f, 1, 3), ("stoff", 10f, 1, 1), ("schrott", 8f, 1, 1) },
-            "schlafzimmer" => new[] { ("schatzkarte", 3f, 1, 1), ("marken", 10f, 2, 10), ("stoff", 35f, 1, 3), ("verband", 20f, 1, 2), ("schiene", 6f, 1, 1), ("antibiotika", 4f, 1, 1), ("wasser", 10f, 1, 1) },
-            "lager" => new[] { ("stein", 10f, 1, 3), ("holz", 25f, 1, 4), ("schrott", 25f, 1, 3), ("stoff", 15f, 1, 2), ("konserve", 12f, 1, 2), ("wasser", 10f, 1, 2), ("schaufel", 3f, 1, 1) },
-            "werkstatt" => new[] { ("axt", 5f, 1, 1), ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1), ("spitzhacke", 5f, 1, 1), ("vorschlaghammer", 5f, 1, 1), ("schaufel", 6f, 1, 1) },
-            _ => new[] { ("schrott", 40f, 1, 3), ("stoff", 30f, 1, 2), ("konserve", 15f, 1, 1), ("wasser", 15f, 1, 1) },
-        };
-        if (table == "bunker_sicherung") res["sicherung"] = 1;   // Pflichtfund vor der Stromsperre (01b)
-        int rolls = r.Int(1, 4);
-        float total = entries.Sum(e => e.w) + 20f; // 20 = nichts
-        for (int k = 0; k < rolls; k++)
-        {
-            float x = r.Range(0, total), acc = 0;
-            foreach (var e in entries)
-            {
-                acc += e.w;
-                if (x < acc) { res[e.id] = (res.TryGetValue(e.id, out var c) ? c : 0) + r.Int(e.min, e.max + 1); break; }
-            }
-        }
-        return res;
-    }
+    /// <summary>Beute einer Kiste aus game/data/beute.json (R-L1–R-L3); Zustand des Gebäudes ändert Würfe und Gewichte.</summary>
+    public static Dictionary<string, int> RollLoot(ulong seed, string table, LootState state = LootState.Normal, int lootStage = 1) => LootData.Roll(seed, table, state, lootStage);
 }

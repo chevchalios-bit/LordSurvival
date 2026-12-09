@@ -8,6 +8,10 @@ if /i not "%~1"=="--kopie" (
 )
 set "ROOT=%~2"
 cd /d "%ROOT%"
+title LordSurvival aktualisieren
+color 07
+echo [0/3] Spielstaende sichern ...
+powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%tools\aktualisieren_hilfe.ps1" -Sichern
 echo [1/3] Neuesten Stand von GitHub holen ...
 git pull
 if not "%ERRORLEVEL%"=="0" (
@@ -18,9 +22,8 @@ if not "%ERRORLEVEL%"=="0" (
   git pull
 )
 if not "%ERRORLEVEL%"=="0" (
-  echo git pull ist fehlgeschlagen. Bitte die Meldung oben an Claude schicken.
-  pause
-  exit /b 1
+  set "FEHLER=git pull ist fehlgeschlagen. Bitte die Meldung oben an Claude schicken."
+  goto fehler
 )
 set GODOT=
 for /d %%G in ("tools\godot\Godot_v4.7.2-stable_mono_win64*") do (
@@ -30,9 +33,8 @@ if "%GODOT%"=="" for /d %%G in ("tools\godot\Godot_v4.7.2-stable_mono_win64*") d
   if exist "%%G\Godot_v4.7.2-stable_mono_win64.exe" set GODOT=%%G\Godot_v4.7.2-stable_mono_win64.exe
 )
 if "%GODOT%"=="" (
-  echo Godot in tools\godot nicht gefunden.
-  pause
-  exit /b 1
+  set "FEHLER=Godot in tools\godot nicht gefunden."
+  goto fehler
 )
 echo [2/3] Neue Modelle und Texturen importieren (beim ersten Mal einige Minuten) ...
 rem Godot stuerzt beim Import neuer Schriften manchmal ab (0xC0000005, negativer Fehlercode): bis zu 3 Versuche
@@ -43,9 +45,8 @@ set /a TRY+=1
 if not "%ERRORLEVEL%"=="0" (
   echo Import abgebrochen mit Fehlercode %ERRORLEVEL%, Versuch %TRY% von 3.
   if %TRY% LSS 3 goto import
-  echo Import ist dreimal abgestuerzt. Protokoll: %TEMP%\ls_import.log
-  pause
-  exit /b 1
+  set "FEHLER=Import ist dreimal abgestuerzt. Protokoll: %TEMP%\ls_import.log"
+  goto fehler
 )
 echo [3/3] Code bauen und Spiel exportieren nach builds\LordSurvival.exe ...
 if not exist builds mkdir builds
@@ -60,13 +61,32 @@ if not "%ERRORLEVEL%"=="0" (
   if %TRY% LSS 3 goto export
 )
 if not exist builds\LordSurvival.exe (
-  echo Export fehlgeschlagen. Protokoll: %TEMP%\ls_export.log
-  echo Spielen.bat startet dann direkt aus dem Projekt. Bitte die letzten Zeilen des Protokolls an Claude schicken.
-  pause
-  exit /b 1
+  powershell -NoProfile -Command "Get-Content '%TEMP%\ls_export.log' -Tail 15"
+  set "FEHLER=Export fehlgeschlagen (letzte Zeilen oben, ganzes Protokoll: %TEMP%\ls_export.log). Spielen.bat startet dann direkt aus dem Projekt."
+  goto fehler
 )
-for %%F in (builds\LordSurvival.exe) do echo Neue Exe: %%~tF
+for /f "usebackq delims=" %%V in (`powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%tools\aktualisieren_hilfe.ps1" -Version`) do set "VERSION=%%V"
+color 2F
 echo.
-git log -1 --format="Stand: %%h %%s"
-echo Fertig. Jetzt Spielen.bat starten.
+echo ==============================================================
+echo   FERTIG: LordSurvival Version %VERSION%
+for %%F in (builds\LordSurvival.exe) do echo   Neue Exe vom %%~tF
+git log -1 --format="  Stand: %%h %%s"
+echo ==============================================================
+echo.
+rem Aenderungen dieser Version zeigen und einmal je Version an Discord schicken
+powershell -NoProfile -ExecutionPolicy Bypass -File "%ROOT%tools\aktualisieren_hilfe.ps1" -Aenderungen
+echo.
+echo Jetzt Spielen.bat starten.
 pause
+exit /b 0
+
+:fehler
+color 4F
+echo.
+echo ==============================================================
+echo   FEHLER: %FEHLER%
+echo ==============================================================
+echo.
+pause
+exit /b 1

@@ -18,6 +18,8 @@ public partial class GrassField : Node3D
     public float Spacing = 0.42f;          // Rasterabstand der Büschel
     public int MaxBuildsPerFrame = 2;
     public ShaderMaterial Mat;
+    /// <summary>Zusätzlich grasfreie Stellen (z. B. Feuerzelle des Lagerfeuers, Bild-QS 9.12.). Nur beim Aufbau eines Feldes gefragt.</summary>
+    public Func<float, float, bool> Cleared;
     public int Instances { get; private set; }
     public int Cells => _cells.Count;
 
@@ -119,6 +121,12 @@ public partial class GrassField : Node3D
 
     private static int Lod(float d) => d < 18f ? 0 : 1;
 
+    /// <summary>Grasdichte je Biom (Reihenfolge wie <see cref="Biome"/>): Buchenwald, Aue, Bergwald, Brand, Tagebau, Hochgebirge, Ödland.</summary>
+    public static readonly float[] BiomeDensity = { 1.0f, 1.0f, 0.8f, 0.05f, 0.1f, 0.06f, 0.35f };
+
+    /// <summary>Anteil Gras, der im dichten Wald wegfällt (auch für die Spiel-Vorschau).</summary>
+    public const float ForestShade = 0.85f;
+
     /// <summary>Wie dicht das Gras an einer Stelle wächst (0 kein Gras .. 1 voll). Auch für Tests.</summary>
     public static float Density(WorldGen w, float x, float z)
     {
@@ -127,20 +135,66 @@ public partial class GrassField : Node3D
         float dirt = w.DirtMask(x, z);
         if (dirt > 0.5f) return 0;
         if (w.Slope(x, z) > 0.42f) return 0;
-        if (w.Height(x, z) > 140f) return 0;
+        var bm = w.Biomes;
+        if (bm == null && w.Height(x, z) > 140f) return 0;
         if (w.Obstacles.Inside(x, z, 0.4f)) return 0;
         float f = 1f - dirt * 1.6f;
-        f *= 1f - 0.6f * w.Forest(x, z);
+        f *= 1f - ForestShade * w.Forest(x, z);   // Optik T3: unter geschlossenem Buchendach kaum Gras (Referenzwald), vorher 0,6
+        if (bm != null)
+        {
+            // Weltplan W2: Dichte je Biom (mit der Optik abgestimmt), weich nach Biomgewichten gemischt; statt der festen
+            // 140-m-Grenze (gerade Grasbänder an den Flanken) dünnt das Gras zur Schneegrenze hin aus
+            float g = 0, sum = 0;
+            var v = BiomVersatz(x, z);   // gleiche Verzahnung wie der Geländeshader (terrain.gdshader biom_versatz)
+            for (int b = 0; b < BiomeDensity.Length; b++) { float wt = bm.Weight(x + v.X, z + v.Y, (Biome)b); g += wt * BiomeDensity[b]; sum += wt; }
+            if (sum > 1e-4f) f *= g / sum;
+            float h = w.Height(x, z), t = Math.Clamp((bm.SnowLine + 10f - h) / 90f, 0f, 1f);
+            f *= t * t * (3 - 2 * t);
+        }
         return Math.Clamp(f, 0, 1);
     }
 
     /// <summary>Horste: Gras wächst in lockeren Ballen mit Lücken dazwischen (0,35..1,35), Wertebereich gemittelt ≈ 1.</summary>
     public static float Horst(float x, float z)
     {
-        float a = MathF.Sin(x * 1.37f + MathF.Sin(z * 0.91f) * 1.7f) * MathF.Cos(z * 1.21f - MathF.Sin(x * 0.77f) * 1.3f);
-        float b = MathF.Sin(x * 3.1f + z * 2.3f + MathF.Sin(x * 1.9f - z * 0.7f));
-        return Math.Clamp(0.85f + 0.4f * a + 0.15f * b, 0.35f, 1.35f);
+        // Wertrauschen statt Sinusprodukt (Bau/Welt Runde 40: Sinus gab ein festes Gitter → Büschel in Reihen wie ein Acker)
+        float a = WertRauschen(x * 0.31f + 17.3f, z * 0.31f - 4.1f) * 2f - 1f;    // Ballen ~3 m
+        float b = WertRauschen(x * 0.83f - 9.7f, z * 0.83f + 31.9f) * 2f - 1f;    // Lücken ~1,2 m
+        return Math.Clamp(0.85f + 0.55f * a + 0.25f * b, 0.35f, 1.35f);
     }
+
+    static float Hash(int x, int z)
+    {
+        uint h = (uint)x * 0x8DA6B343u ^ (uint)z * 0xD8163841u;
+        h ^= h >> 13; h *= 0x5BD1E995u; h ^= h >> 15;
+        return (h & 0xFFFFFF) / 16777215f;
+    }
+
+    /// <summary>Verschiebung der Biomgrenzen in m (Zungen bis ±19 m), bitgleich zu biom_versatz in terrain.gdshader.</summary>
+    public static Vector2 BiomVersatz(float x, float z) =>
+        new Vector2(WertRauschen(x * 0.035f + 3.1f, z * 0.035f) - 0.5f, WertRauschen(x * 0.035f + 40.3f, z * 0.035f + 17f) - 0.5f) * 30f
+        + new Vector2(WertRauschen(x * 0.11f, z * 0.11f + 7.7f) - 0.5f, WertRauschen(x * 0.11f + 23f, z * 0.11f + 51f) - 0.5f) * 9f;
+
+    /// <summary>Anteil Binsen-Horste in der Aue (gebündelt in feuchten Senken, Ober-QS R40). Platzhalter bis Binsenmodell.</summary>
+    public static float Binse(float aue, float x, float z) =>
+        aue * 0.85f * Mathf.SmoothStep(0.5f, 0.72f, WertRauschen(x * 0.15f + 61f, z * 0.15f + 2f) * 0.7f + WertRauschen(x * 0.6f, z * 0.6f + 9f) * 0.3f);
+
+    /// <summary>Binse: Grasbüschel hoch und schmal (steife, senkrechte Halme).</summary>
+    public static Basis BinsenForm(float yaw, float sc) => new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc * 0.45f, sc * 2.3f, sc * 0.45f));
+
+    /// <summary>Glattes Wertrauschen 0..1 ohne Periode (Gitter gehasht).</summary>
+    public static float WertRauschen(float x, float z)
+    {
+        int ix = (int)MathF.Floor(x), iz = (int)MathF.Floor(z);
+        float fx = x - ix, fz = z - iz;
+        fx = fx * fx * (3 - 2 * fx); fz = fz * fz * (3 - 2 * fz);
+        float v0 = Hash(ix, iz) + (Hash(ix + 1, iz) - Hash(ix, iz)) * fx;
+        float v1 = Hash(ix, iz + 1) + (Hash(ix + 1, iz + 1) - Hash(ix, iz + 1)) * fx;
+        return v0 + (v1 - v0) * fz;
+    }
+
+    private readonly List<Transform3D> _xf = new(4096);
+    private readonly List<Color> _cd = new(4096);
 
     private void Build((int, int) k, int lod)
     {
@@ -148,8 +202,7 @@ public partial class GrassField : Node3D
         float sp = lod == 0 ? Spacing : Spacing * 1.45f;
         int n = (int)(CellSize / sp);
         var rng = new Rng(_w.SeedHash ^ (ulong)(k.Item1 * 73856093) ^ (ulong)(k.Item2 * 19349663) ^ 0x6A55);
-        var xf = new List<Transform3D>(n * n);
-        var cd = new List<Color>(n * n);
+        var xf = _xf; var cd = _cd; xf.Clear(); cd.Clear();   // LP-6: Listen wiederverwenden (vorher bis ~80 KB je neuer Zelle im Hauptfaden)
         for (int j = 0; j < n; j++)
             for (int i = 0; i < n; i++)
             {
@@ -160,12 +213,17 @@ public partial class GrassField : Node3D
                 float pick = (float)rng.Next(), hue = (float)rng.Next(), dryR = (float)rng.Next();
                 // großflächige Flecken: mal dichte Wiese, mal kurz und licht
                 float patch = 0.5f + 0.5f * MathF.Sin(x * 0.045f + MathF.Sin(z * 0.031f) * 2.1f) * MathF.Cos(z * 0.052f - x * 0.017f);
-                float dens = Density(_w, x, z) * (0.55f + 0.45f * patch) * horst;
+                float dens = Cleared != null && Cleared(x, z) ? 0 : Density(_w, x, z) * (0.55f + 0.45f * patch) * horst;
                 if (pick > dens) continue;
                 float y = _w.Height(x, z) - 0.03f;
                 var basis = new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc));
-                xf.Add(new Transform3D(basis, new Vector3(x, y, z)));
                 float dry = Math.Clamp((dryR - 0.75f) * 3f + _w.DirtMask(x, z) * 1.2f, 0, 1);
+                if (_w.Biomes != null)
+                {
+                    var bv = BiomVersatz(x, z);
+                    if (hue < Binse(_w.Biomes.Weight(x + bv.X, z + bv.Y, Biome.Aue), x, z)) { basis = BinsenForm(yaw, sc); dry = 0f; }
+                }
+                xf.Add(new Transform3D(basis, new Vector3(x, y, z)));
                 cd.Add(new Color(hue, dry, 0, 0));
             }
         var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = _mesh, InstanceCount = xf.Count };

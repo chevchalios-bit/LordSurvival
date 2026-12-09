@@ -11,6 +11,10 @@ namespace LordSurvival.World;
 public static class Art
 {
     public static ShaderMaterial Terrain;
+    /// <summary>Messschalter „Endgrafik maximal“ (LS_GRAFIK=max / --grafik-max), für Messlauf-Kopf und andere Rollen.</summary>
+    public static bool GrafikMax => LordSurvival.Env.EnvController.GrafikMax;
+    /// <summary>Wie GrafikMax, zusätzlich SDFGI (LS_GRAFIK=max+gi).</summary>
+    public static bool GrafikMaxGi => LordSurvival.Env.EnvController.GrafikMaxGi;
     public static ShaderMaterial Plaster, Brick, Wood, Roof, Concrete, Facade;
     public static StandardMaterial3D Glass, Crate, Bark, Needles, Leaves, ZombieSkin;
     /// <summary>Alle Gebäudematerialien (für Nässe aus dem Wetter).</summary>
@@ -23,6 +27,7 @@ public static class Art
         Terrain = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/terrain.gdshader") };
         Terrain.SetShaderParameter("detail", detail);
         Terrain.SetShaderParameter("detail_normal", detailN);
+        GroundScans();
 
         var fine = Noise(0.05f, 4, false, 3);
         var fineN = Noise(0.06f, 3, true, 4);
@@ -52,14 +57,74 @@ public static class Art
     /// Biomkarten an das Geländematerial geben (Welt-Designer: WorldGen.BiomeMaps → a, b, Ursprung, Kantenlänge in m).
     /// Aufruf einmal nach dem Weltaufbau, z. B. in Main neben snow_line. Ohne Aufruf bleibt der Boden offene Wiese.
     /// </summary>
-    public static void SetBiomes(Image a, Image b, Vector2 origin, float size)
+    /// <summary>
+    /// Optik T3: Bodenscans (Poly Haven CC0, assets/materials/ground/boden_lagen.json) als zwei Texturstapel.
+    /// Farbabgleich je Lage: Scanfarbe mal Ton, damit Wiese grün bleibt (QS-Freigabe Wiese) und Laub zum Referenzwald passt.
+    /// Umgebungsvariable LS_SCANS=0 schaltet zurück auf den alten Rauschboden (Vergleich, Messung).
+    /// </summary>
+    private static void GroundScans()
+    {
+        if (OS.GetEnvironment("LS_SCANS") == "0" || LordSurvival.Env.EnvController.Aus("scans")) return;
+        var alb = GD.Load<TextureLayered>("res://assets/materials/ground/boden_albedo.webp");
+        var nrm = GD.Load<TextureLayered>("res://assets/materials/ground/boden_normal.webp");
+        if (alb == null || nrm == null) { GD.PushWarning("Bodenscans fehlen, Gelände ohne Scans"); return; }
+        Terrain.SetShaderParameter("boden_alb", alb);
+        Terrain.SetShaderParameter("boden_nrm", nrm);
+        Terrain.SetShaderParameter("lage_ton", GroundTone);
+        Terrain.SetShaderParameter("scans_aktiv", true);
+    }
+
+    /// <summary>Farbabgleich je Bodenlage (0 Wiese, 1 Buchenlaub, 2 Waldboden, 3 Schlamm/Laub, 4 Graspfad, 5 Kies, 6 Erde, 7 Erde/Steine).</summary>
+    public static Vector3[] GroundTone =
+    {
+        new(0.30f, 0.52f, 0.36f), new(0.37f, 0.44f, 0.80f), new(0.59f, 0.70f, 0.78f), new(0.55f, 0.60f, 0.62f),
+        new(0.40f, 0.50f, 0.40f), new(0.80f, 0.80f, 0.80f), new(0.70f, 0.70f, 0.70f), new(0.42f, 0.40f, 0.40f),
+    };
+
+    /// <summary>
+    /// Haar und Wimpern aus glb (dort nur Alpha-Schnitt, wirkt klumpig): Materialien haar_* und wimpern* auf Alpha mit
+    /// Tiefen-Vorpass umstellen (Asset-Prüfung 6.12.). Aufruf nach dem Laden einer Figur, z. B. Händler: Art.FixHair(node).
+    /// </summary>
+    public static void FixHair(Node root)
+    {
+        foreach (var n in root.FindChildren("*", nameof(MeshInstance3D), true, false))
+        {
+            var mi = (MeshInstance3D)n;
+            if (mi.Mesh == null) continue;
+            for (int i = 0; i < mi.Mesh.GetSurfaceCount(); i++)
+            {
+                if (mi.GetActiveMaterial(i) is not BaseMaterial3D m) continue;
+                string name = (m.ResourceName ?? "").ToLowerInvariant();
+                if (!name.StartsWith("haar") && !name.StartsWith("wimpern") && !name.Contains("hair") && !name.Contains("lash")) continue;
+                var c = (BaseMaterial3D)m.Duplicate();
+                // Ohne MSAA/TAA (Spiel: FXAA) bleibt Alpha-Hash körnig (Bild-QS P1). Tiefen-Vorpass: weich, ohne Funkeln im Gegenlicht.
+                c.Transparency = BaseMaterial3D.TransparencyEnum.AlphaDepthPrePass;
+                c.CullMode = BaseMaterial3D.CullModeEnum.Disabled;
+                mi.SetSurfaceOverrideMaterial(i, c);
+            }
+        }
+    }
+
+    /// <param name="snowOffsetM">Wenn &gt; 0: Alpha von b ist der Versatz der Schneegrenze (0,5 = 0, 0 = −snowOffsetM, 1 = +snowOffsetM).</param>
+    /// <param name="rockMap">R8 im 2-m-Raster (Welt-Designer R7, WorldGen.RockMap): 0 = kein Fels, 255 = Felswand.
+    /// null lässt die Felsfärbung aus. UV = (xz + Half)/Size·(N−1)/N + 0,5/N, dieselbe Lage wie biome_a/b.</param>
+    /// <param name="rockOrigin">Ursprung der Felskarte, eigenes 2-m-Raster (WorldGen.RockMapRect), NICHT das der Biomkarten.</param>
+    /// <param name="rockSize">Kantenlänge der Felskarte in m (N · 2 m).</param>
+    public static void SetBiomes(Image a, Image b, Vector2 origin, float size, float snowOffsetM = 0f,
+        Image rockMap = null, Vector2 rockOrigin = default, float rockSize = 0f)
     {
         if (Terrain == null || a == null || b == null) return;
+        bool fels = rockMap != null && rockSize > 0f;
+        Terrain.SetShaderParameter("fels_karte", fels ? ImageTexture.CreateFromImage(rockMap) : null);
+        Terrain.SetShaderParameter("fels_aktiv", fels);
+        Terrain.SetShaderParameter("fels_ursprung", rockOrigin);
+        Terrain.SetShaderParameter("fels_groesse", rockSize);
         Terrain.SetShaderParameter("biome_a", ImageTexture.CreateFromImage(a));
         Terrain.SetShaderParameter("biome_b", ImageTexture.CreateFromImage(b));
         Terrain.SetShaderParameter("biome_ursprung", origin);
         Terrain.SetShaderParameter("biome_groesse", size);
         Terrain.SetShaderParameter("biome_aktiv", true);
+        Terrain.SetShaderParameter("schnee_versatz_m", snowOffsetM);
     }
 
     /// <summary>Gebäudematerial (shaders/building.gdshader): Muster aus Weltkoordinaten, Verwitterung, Nässe.</summary>
@@ -72,6 +137,123 @@ public static class Art
     /// mit albedo.jpg, normal_gl.jpg (OpenGL), orm.jpg (AO, Rauheit, Metall) und material.json (Quelle, Scanfläche).
     /// Fehlen die Texturen, gilt das alte Platzhaltermaterial.
     /// </summary>
+    /// <summary>
+    /// Efeu-Matte (Musterhaus 8.12.): Fläche in m vor einer Fassade, Blätter prozedural (shaders/efeu.gdshader), Alpha-Ausschnitt,
+    /// zweiseitig, Wind. Mittelpunkt der Fläche = Ursprung, liegt in der XY-Ebene, Vorderseite +Z. Ohne Schattenwurf billig;
+    /// mit Schatten (Standard an) wirft jedes Blatt seinen Umriss.
+    /// </summary>
+    public static MeshInstance3D Efeu(Vector2 groesseM, float dichte = 0.8f, bool schatten = true)
+    {
+        var mat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/efeu.gdshader") };
+        mat.SetShaderParameter("groesse", groesseM);
+        mat.SetShaderParameter("dichte", dichte);
+        var mesh = new QuadMesh { Size = groesseM, Material = mat };
+        return new MeshInstance3D { Mesh = mesh, Name = "Efeu", CastShadow = schatten ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off, VisibilityRangeEnd = 120f };
+    }
+
+    // ---- Bewuchs für POI-Anker (Musterhaus 8.12., GEGEN_STERIL S6/S8/S12): Busch, Unkraut, Erdfleck. Fußpunkt = Ursprung. ----
+    private static ShaderMaterial _laubBusch, _laubUnkraut;
+    private static readonly ImageTexture[] _erdTex = new ImageTexture[4];
+
+    /// <summary>Busch 0,6–1,5 m als Kreuzquads (3 senkrechte + 1 geneigte Fläche) mit prozeduralem Laub (shaders/laub.gdshader, modus 0).
+    /// groesseM = (Breite, Höhe). Ein gemeinsames Material, Größe/Saat als Instanzparameter. Normalen kuppelförmig (weiches Licht).</summary>
+    public static MeshInstance3D Busch(Vector2 groesseM, int seed)
+    {
+        _laubBusch ??= LaubMat(0);
+        return Kreuzquads("Busch", groesseM, seed, 3, true, _laubBusch, 90f);
+    }
+
+    /// <summary>Hohes Unkraut 0,5–1,0 m (Gras, Brennnessel, trockene Halme) als Kreuzquads (laub.gdshader, modus 1).</summary>
+    public static MeshInstance3D Unkraut(Vector2 groesseM, int seed)
+    {
+        _laubUnkraut ??= LaubMat(1);
+        var m = Kreuzquads("Unkraut", groesseM, seed, 3, false, _laubUnkraut, 60f);
+        m.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;   // Halme: Schatten kaum sichtbar, spart den Schattenpass
+        return m;
+    }
+
+    /// <summary>Erdfleck/ausgetretener Pfad als Decal (Projektion nach unten, nur flache Flächen). groesseM = (Länge x, Breite z).
+    /// 4 Texturvarianten (256², einmal erzeugt), Saat wählt Variante und Drehung bleibt dem Aufrufer.</summary>
+    public static Decal ErdFleck(Vector2 groesseM, int seed)
+    {
+        int v = ((seed % 4) + 4) % 4;
+        _erdTex[v] ??= ErdTextur(v);
+        return new Decal
+        {
+            Name = "ErdFleck", Size = new Vector3(groesseM.X, 0.8f, groesseM.Y), TextureAlbedo = _erdTex[v], AlbedoMix = 1f,
+            UpperFade = 0.3f, LowerFade = 0.3f, NormalFade = 0.5f, Modulate = new Color(1, 1, 1, 0.92f),
+            DistanceFadeEnabled = true, DistanceFadeBegin = 60f, DistanceFadeLength = 20f,
+        };
+    }
+
+    private static ShaderMaterial LaubMat(int modus)
+    {
+        var m = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/laub.gdshader") };
+        m.SetShaderParameter("modus", modus);
+        return m;
+    }
+
+    private static MeshInstance3D Kreuzquads(string name, Vector2 g, int seed, int n, bool kuppel, ShaderMaterial mat, float sicht)
+    {
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        var r = new Random(seed);
+        float w = g.X, h = g.Y, a0 = (float)r.NextDouble() * MathF.PI;
+        for (int q = 0; q < n; q++)
+        {
+            float a = a0 + q * MathF.PI / n;
+            var ax = new Vector3(MathF.Cos(a), 0, MathF.Sin(a));
+            var nq = new Vector3(-ax.Z, 0, ax.X);
+            Vector3[] v = { -ax * w / 2, ax * w / 2, ax * w / 2 + Vector3.Up * h, -ax * w / 2 + Vector3.Up * h };
+            Vector2[] uv = { new(0, 1), new(1, 1), new(1, 0), new(0, 0) };
+            Vector3 N(Vector3 p) => kuppel ? (p - new Vector3(0, h * 0.25f, 0) + nq * 0.3f).Normalized() : (nq * 0.4f + Vector3.Up).Normalized();
+            foreach (int i in new[] { 0, 1, 2, 0, 2, 3 }) { st.SetNormal(N(v[i])); st.SetUV(uv[i]); st.AddVertex(v[i]); }
+        }
+        st.GenerateTangents();
+        var mesh = st.Commit();
+        var mi = new MeshInstance3D { Mesh = mesh, Name = name, MaterialOverride = mat, VisibilityRangeEnd = sicht };
+        mi.SetInstanceShaderParameter("groesse", g);
+        mi.SetInstanceShaderParameter("saat", (float)(seed % 997) * 0.731f);
+        return mi;
+    }
+
+    /// <summary>Erdtextur: Wertrauschen (Fleckform, Ton, Kiesel), Rand ausgefranst, Alpha weich. sRGB-Farben wie Lehmboden/Weg.</summary>
+    private static ImageTexture ErdTextur(int v)
+    {
+        const int S = 256;
+        var img = Image.CreateEmpty(S, S, true, Image.Format.Rgba8);
+        var r = new Random(1000 + v);
+        float o1 = (float)r.NextDouble() * 50f, o2 = (float)r.NextDouble() * 50f;
+        float H(float x, float y) { float d = MathF.Sin(x * 127.1f + y * 311.7f) * 43758.5453f; return d - MathF.Floor(d); }
+        float N(float x, float y)
+        {
+            float ix = MathF.Floor(x), iy = MathF.Floor(y), fx = x - ix, fy = y - iy;
+            fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+            return Mathf.Lerp(Mathf.Lerp(H(ix, iy), H(ix + 1, iy), fx), Mathf.Lerp(H(ix, iy + 1), H(ix + 1, iy + 1), fx), fy);
+        }
+        for (int y = 0; y < S; y++)
+            for (int x = 0; x < S; x++)
+            {
+                float u = x / (float)S, w = y / (float)S;
+                float dx = (u - 0.5f) * 2f, dy = (w - 0.5f) * 2f;
+                float rr = MathF.Sqrt(dx * dx + dy * dy);
+                float fb = N(u * 4f + o1, w * 4f + o2) * 0.55f + N(u * 11f + o2, w * 11f + o1) * 0.3f + N(u * 29f, w * 29f) * 0.15f;
+                // Bild-QS: keine Kekse. Umriss mit Gebietsverzerrung und grobem Rauschen, weicher, fleckiger Rand (Grasbüschel stehen hinein)
+                float wx = (N(u * 2.5f + o2, w * 2.5f) - 0.5f) * 0.7f, wy = (N(u * 2.5f, w * 2.5f + o1) - 0.5f) * 0.7f;
+                float rr2 = MathF.Sqrt((dx + wx) * (dx + wx) + (dy + wy) * (dy + wy));
+                float fl = N(u * 9f + o1, w * 9f + o2);
+                float al = Mathf.Clamp((1.0f - rr2 + (fb - 0.5f) * 1.1f) / 0.4f, 0f, 1f) * Mathf.Clamp(0.65f + fl * 1.2f - rr2 * 0.35f, 0f, 1f);
+                float ton = N(u * 7f + 3f, w * 7f + o1) * 0.6f + N(u * 40f, w * 40f) * 0.4f;
+                var c = new Color(0.34f, 0.29f, 0.23f).Lerp(new Color(0.22f, 0.19f, 0.15f), ton);   // graubraun, nicht rot
+                if (N(u * 90f + o1, w * 90f) > 0.82f) c = c.Lerp(new Color(0.50f, 0.47f, 0.42f), 0.7f);       // Kiesel
+                if (N(u * 60f, w * 60f + o2) > 0.86f && rr > 0.5f) c = c.Lerp(new Color(0.20f, 0.24f, 0.10f), 0.6f);   // Grasreste am Rand
+                c.A = al * 0.95f;
+                img.SetPixel(x, y, c);
+            }
+        img.GenerateMipmaps();
+        return ImageTexture.CreateFromImage(img);
+    }
+
     public static Material BlockMaterial(BMat m)
     {
         int i = (int)m;
@@ -90,22 +272,30 @@ public static class Art
 
     /// <summary>Scan je Blockmaterial: Ordner, Scanfläche in m (aus material.json), Muster (0 gewachsen, 1 gebaut), Farbe.</summary>
     public sealed record ScanDef(string Dir, float SizeM, int Pattern, bool MirrorU = true, bool MirrorV = false, int Shift = 0, float StepV = 0f,
-        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null, Vector2? Fiber = null, float Board = 0f, float InnerMetal = 0f, Vector2? Brick = null, float Rebar = 0f, float Joint = 0f, float Panels = 0f, float PanelTone = 0f, float Columns = 0f);
+        float Dirt = 0.35f, float Cell = 0.9f, float Tone = 0.07f, Color? Tint = null, float Metal = 0f, string Top = null, float TopSizeM = 2f, float Stains = 0.18f, float RemoveScanStains = 0f, Color? Inner = null, Vector2? Fiber = null, float Board = 0f, float InnerMetal = 0f, Vector2? Brick = null, float Rebar = 0f, float Joint = 0f, float Panels = 0f, float PanelTone = 0f, float Columns = 0f, float SizeV = 0f, float Wallpaper = 0f, float Gloss = 1f, float Clapboard = 0f, float Shingle = 0f);
 
     /// <summary>
-    /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton.
+    /// Reihenfolge wie BMat: Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton, Tapete, Vertaefelung, HolzGestrichen, Schindel.
     /// Holz und Stahlbeton sind auf das 1-m-Blockraster gebaut (Asset-Thread): Kachel = Block, Fugen auf den Blockkanten.
     /// </summary>
     public static readonly ScanDef[] BlockDefs =
     {
-        new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0.25f, Tone: 0.06f, Inner: new Color(0.68f, 0.55f, 0.38f), Fiber: new Vector2(1.6f, 0.12f), Board: -1f / 6f),   // senkrechte Bretterschalung, verwittert (QS: lange Bretter, Naturholz); rot gestrichen: Ordner holz
-        new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.15f, 1.15f, 1.15f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f, Inner: new Color(0.58f, 0.59f, 0.60f), InnerMetal: 0.9f),
+        new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0.25f, Tone: 0.06f, Inner: new Color(0.55f, 0.45f, 0.33f), Fiber: new Vector2(1.6f, 0.12f), Board: -1f / 6f),   // senkrechte Bretterschalung, verwittert (QS: lange Bretter, Naturholz); rot gestrichen: Ordner holz
+        new("blech", 1.0f, 1, MirrorU: false, Shift: 1, Dirt: 0.3f, Tone: 0.05f, Tint: new Color(1.0f, 1.0f, 1.0f), Metal: 0.25f, Stains: 0.4f, RemoveScanStains: 0.85f, Inner: new Color(0.58f, 0.59f, 0.60f), InnerMetal: 0.9f),
         // Beton-Scan ist gelbbraun (Mittel R/G/B 103/92/74): Farbfaktor zieht ihn auf neutrales Betongrau (QS: R≈G≈B ±8 %)
-        new("beton", 0.42f, 0, Cell: 1.6f, Tint: new Color(1.38f, 1.5f, 1.78f), Inner: new Color(0.47f, 0.45f, 0.41f)),
-        new("ziegel", 2.0f, 1, MirrorU: false, Tone: 0.05f, Top: "putz", TopSizeM: 2f, Inner: new Color(0.36f, 0.17f, 0.11f), Brick: new Vector2(0.25f, 2f / 19f)),
+        new("beton", 0.42f, 0, Cell: 1.6f, Tint: new Color(1.38f, 1.5f, 1.78f), Inner: new Color(0.40f, 0.40f, 0.39f)),   // Bruch grau statt beige (Bild v3)
+        new("ziegel", 2.0f, 1, MirrorU: false, Tone: 0.05f, Inner: new Color(0.36f, 0.17f, 0.11f), Brick: new Vector2(Fracture.BrickLen, 1.583f / 19f), SizeV: 1.583f),   // NF 12 Reihen/m wie die Textur (Fracture.BrickRow 2/19 noch ungestaucht, Spiel-Thread), ohne Putz-Oberseite
         new("putz", 2.0f, 0, Cell: 0.8f, Inner: new Color(0.42f, 0.29f, 0.22f)),
         new("stahl", 1.0f, 1, MirrorU: false, Shift: 2, Dirt: 0.2f, Tone: 0.04f, Tint: new Color(2.4f, 2.4f, 2.4f), Metal: 0.5f, Inner: new Color(0.60f, 0.61f, 0.62f), InnerMetal: 0.95f),
-        new("stahlbeton", 2.0f, 1, MirrorU: false, Dirt: 0.4f, Tone: 0.04f, Panels: 2f, PanelTone: 0.07f, Inner: new Color(0.40f, 0.38f, 0.35f), Rebar: 0.2f),
+        new("stahlbeton", 2.0f, 1, MirrorU: false, Dirt: 0.4f, Tone: 0.04f, Panels: 2f, PanelTone: 0.07f, Inner: new Color(0.36f, 0.36f, 0.35f), Rebar: 0.2f),
+        // Innenwände (Musterhaus 8.12.): Tapete auf Putz (Muster im Shader, je Raum gewählt, verblasst, Flecken, abgelöste Bahnen),
+        // Vertäfelung aus dem Naturholz-Scan mit schmalen senkrechten Brettern, dunkel lasiert und matt glänzend
+        new("putz", 2.0f, 0, Cell: 0.8f, Dirt: 0f, Stains: 0.05f, Inner: new Color(0.42f, 0.29f, 0.22f), Wallpaper: 1f),
+        new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0f, Tone: 0.05f, Stains: 0.06f, Tint: new Color(0.95f, 0.70f, 0.48f), Gloss: 0.6f, Inner: new Color(0.55f, 0.45f, 0.33f), Fiber: new Vector2(1.6f, 0.12f), Board: -0.1f),
+        // Außen (Musterhaus 8.12., 7-Days-Vorbild ref_02/ref_06): Stülpschalung gestrichen (Bretter, Lack, Fehlstellen im Shader),
+        // Bitumenschindeln für Dachformen (Schindeln nur auf Flächen mit Neigung nach oben, Stirnseiten bleiben Naturholz)
+        new("holz_natur", 2.0f, 1, MirrorU: false, Dirt: 0.2f, Tone: 0.04f, Stains: 0.08f, Inner: new Color(0.55f, 0.45f, 0.33f), Fiber: new Vector2(1.6f, 0.12f), Board: 0.18f, Clapboard: 1f),
+        new("holz_natur", 2.0f, 1, MirrorU: false, Columns: 12f, Dirt: 0.1f, Tone: 0.04f, Stains: 0.05f, Inner: new Color(0.30f, 0.27f, 0.24f), Fiber: new Vector2(1.6f, 0.12f), Board: -1f / 6f, Shingle: 1f),
     };
     private static readonly Material[] _blockMats = new Material[Enum.GetValues<BMat>().Length];
 
@@ -117,7 +307,7 @@ public static class Art
         m.SetShaderParameter("albedo_tex", GD.Load<Texture2D>(p + "albedo.jpg"));
         m.SetShaderParameter("normal_tex", GD.Load<Texture2D>(p + "normal_gl.jpg"));
         m.SetShaderParameter("orm_tex", GD.Load<Texture2D>(p + "orm.jpg"));
-        m.SetShaderParameter("uv_je_meter", new Vector2(1f / d.SizeM, 1f / d.SizeM));
+        m.SetShaderParameter("uv_je_meter", new Vector2(1f / d.SizeM, 1f / (d.SizeV > 0f ? d.SizeV : d.SizeM)));
         m.SetShaderParameter("muster", d.Pattern);
         m.SetShaderParameter("spiegeln_u", d.MirrorU);
         m.SetShaderParameter("spiegeln_v", d.MirrorV);
@@ -134,12 +324,28 @@ public static class Art
         if (d.Fiber is Vector2 fb) m.SetShaderParameter("schaden_faser", fb);
         if (d.Board != 0f) m.SetShaderParameter("schaden_brett", d.Board);
         m.SetShaderParameter("spalten_je_kachel", d.Columns);
+        m.SetShaderParameter("tapete", d.Wallpaper);
+        m.SetShaderParameter("glanz", d.Gloss);
+        m.SetShaderParameter("stuelp", d.Clapboard);
+        m.SetShaderParameter("schindel", d.Shingle);
         if (d.InnerMetal > 0f) m.SetShaderParameter("schaden_metall", d.InnerMetal);
-        if (d.Brick is Vector2 br) m.SetShaderParameter("schaden_stein", br);
+        if (d.Brick is Vector2 br)
+        {
+            m.SetShaderParameter("schaden_stein", br);
+            // Fugenkarte des Scans (Bild-QS R6): Ausbrüche folgen den echten, unregelmäßigen Steinen im Bild statt einem festen Raster.
+            // Gilt nur ohne Spiegeln und Reihenversatz, sonst passt die Karte nicht mehr zur Albedo.
+            if (ResourceLoader.Exists(p + "stein_id.png") && !d.MirrorU && !d.MirrorV && d.StepV <= 0f)
+            {
+                m.SetShaderParameter("schaden_stein_id", GD.Load<Texture2D>(p + "stein_id.png"));
+                m.SetShaderParameter("schaden_stein_uv", new Vector2(1f / d.SizeM, 1f / (d.SizeV > 0f ? d.SizeV : d.SizeM)));
+                m.SetShaderParameter("schaden_stein_reihen", MathF.Round((d.SizeV > 0f ? d.SizeV : d.SizeM) / br.Y));
+            }
+        }
         if (d.Rebar > 0f) m.SetShaderParameter("schaden_bewehrung", d.Rebar);
         m.SetShaderParameter("stoss_fuge", d.Joint);
         m.SetShaderParameter("platten_je_kachel", d.Panels);
         m.SetShaderParameter("platten_ton", d.PanelTone);
+        if (d.Dir == "beton") m.SetShaderParameter("beton_schalung", 1f);   // QS P2 Beton innen: Schalung, Poren, Estrich
         if (d.Top != null)
         {
             string t = "res://assets/materials/blocks/" + d.Top + "/";
