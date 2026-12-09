@@ -320,6 +320,18 @@ internal static class MusterhausAussen
         p.Deko.Add((new Vector3(X0 + 6.5f, u.Ground(X0 + 6.5f, Z0 - 0.3f), Z0 + 0.4f), new Vector2(0, -1), "efeu_wand"));
         if (rv.Chance(0.5)) p.Deko.Add((new Vector3(X0 + W + 0.6f, u.Ground(X0 + W + 0.9f, Z0 + 3.5f), Z0 + 3.5f), new Vector2(1, 0), "efeu_wand"));
 
+        // ---- Vernagelte Erdgeschossfenster von außen (S: bewohnt-verlassen, ref_02; vom Inneneinrichter übernommen, 9.12.): 1–2 der Seiten-/Rückfenster
+        {
+            var wins = new List<(float x, float z, bool alongX)> { (0.35f, 7.5f, false), (0.35f, 2.5f, false), (W + 0.64f, 2.5f, false), (2.5f, 0.35f, true) };
+            int nBrett = rv.Chance(0.25) ? 1 : 2;
+            for (int i = 0; i < nBrett && wins.Count > 0; i++)
+            {
+                var (x, z, ax) = wins[rv.Int(0, wins.Count)]; wins.Remove((x, z, ax));
+                var sz = ax ? new Vector3(1.1f, 1.0f, 0.03f) : new Vector3(0.03f, 1.0f, 1.1f);
+                p.Litter.Add((new Vector3(X0 + x, p.Yg + 1.0f + sz.Y / 2, Z0 + z), sz, "Brett vernagelt", Mat.Wood));
+            }
+        }
+
         // ---- Haustechnik-Anker (§7). Nur Daten, gezeichnet wird erst mit freien Modellen/Blöcken.
         Anker.Clear();
         Vector3 A(float x, float y, float z) => new(X0 + x, y, Z0 + z);
