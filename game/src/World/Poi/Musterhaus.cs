@@ -104,6 +104,12 @@ internal static class Musterhaus
         // Obergeschoss: z = 5 quer (Tür x 6 Flur→Schlafzimmer), x = 4 längs vorn (Tür z 6 Flur→Bad)
         InnerLine(p, Up, true, 5, 1, W - 1, new[] { 6 }, BMat.Tapete);
         InnerLine(p, Up, false, 4, 6, D - 1, new[] { 6 }, BMat.Tapete);
+        // Unter Innenwänden und Türen im OG lag kein Boden (Innenwand ersetzt die Bodenplatte der Zelle): Spalt 0,375 m je Seite = „Bodenstufe“
+        // (Bau/Welt R59b). Bodenplatte als Zusatzteil in diese Zellen.
+        for (int x = p.X0 + 1; x < p.X1; x++)
+            for (int z = p.Z0 + 1; z < p.Z1; z++)
+                if (!stairHole.Contains((x, z)) && (!p.Cells.TryGetValue((x, Up, z), out var uc) || uc.Shape != UpperFloor))
+                    p.Extra.Add(((x, Up, z), new Cell(UpperFloor, BMat.Holz, StripRot(0), Part.Decke)));
         foreach (var (lx, lz, y, alongX) in new[] { (2, 5, Y, true), (6, 5, Y, true), (4, 6, Y, false), (6, 5, Up, true), (4, 6, Up, false) })
         {
             var (x, z) = L(lx, lz);
