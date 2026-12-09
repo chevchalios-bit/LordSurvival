@@ -36,6 +36,7 @@ public static class WaffenTest
         Try("Waffen: Griff in der Ich-Sicht (Finger nicht hinter dem Stiel, Schneide in Schlagrichtung)", GriffSichtTest);
         Try("Waffen: Makarov-Schuss zieht Lebenspunkte ab und tötet nach N Treffern", SchussToetetTest);
         Try("Waffen: Ziehen und Wegstecken als Regie-Clip (Dauer, Bahn, keine Absenkung)", EquipClipTest);
+        Try("Waffen: Übergang Ruhe → Schlag ohne Sprung (Überblendung)", UebergangTest);
         Try("Waffen: Wegstecken (Hände belegt) lässt keine Verweise auf das freigegebene Modell", WegsteckenTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;
@@ -625,5 +626,36 @@ public static class WaffenTest
         using var doc = System.Text.Json.JsonDocument.Parse(WeaponDefs.ClipJsonFor(clip));
         var root = doc.RootElement; var cl = root.TryGetProperty("clips", out var c) ? c : root;
         return cl.GetProperty(clip).GetProperty("dauer_s").GetSingle();
+    }
+
+    /// <summary>9.12.: Ruheclip → Schlagclip wird 0,12 s überblendet (Regie: Ansicht springt sonst bis 7,5°).
+    /// Prüft den größten Sprung der rechten Hand von Bild zu Bild in den ersten 0,1 s des Schlags gegen den Sprung ohne Überblendung.</summary>
+    private static (bool, string) UebergangTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        var cam = new Camera3D { Name = "UebergangKamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        string id = "axt";
+        var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
+        try
+        {
+            var sb = new System.Text.StringBuilder(); bool ok = true;
+            foreach (var w in new[] { "axt", "vorschlaghammer", "rohr", "machete" })
+            {
+                id = w; for (int i = 0; i < 120; i++) rig._Process(1f / 60f);
+                Vector3 prev = cam.ToLocal(rig.HandWelt(false) ?? Vector3.Zero); float sprung = 0f, ruheSchritt = 0f, erster = 0f;
+                rig._Process(1f / 60f); ruheSchritt = (cam.ToLocal(rig.HandWelt(false) ?? Vector3.Zero) - prev).Length(); prev = cam.ToLocal(rig.HandWelt(false) ?? Vector3.Zero);
+                rig.Swing();
+                for (int i = 0; i < 6; i++) { rig._Process(1f / 60f); var p = cam.ToLocal(rig.HandWelt(false) ?? Vector3.Zero); sprung = MathF.Max(sprung, (p - prev).Length()); if (i == 0) erster = (p - prev).Length(); prev = p; }
+                bool okW = erster <= 0.01f;   // erstes Schlagbild: ohne Überblendung bis 228 mm Sprung
+                ok &= okW;
+                sb.Append($"{w}: erstes Schlagbild {erster * 1000f:0} mm, danach höchstens {sprung * 1000f:0} mm je Bild in 0,1 s (Ruhe {ruheSchritt * 1000f:0.0} mm); ");
+                for (int i = 0; i < 120; i++) rig._Process(1f / 60f);
+            }
+            return (ok, sb.ToString() + "Grenze erstes Bild 10 mm");
+        }
+        catch (Exception e) { return (false, "Ausnahme: " + e.Message); }
+        finally { cam.Free(); }
     }
 }

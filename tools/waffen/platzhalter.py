@@ -107,19 +107,20 @@ bl = box(0.003, 0.05, 0.42, (0, 0.006, 0.35), STAHL(), 0.0008, taper=(1.0, 1.0))
 cyl(0.003, 0.002, 0.14, STAHL_DUNKEL(), seg=8)
 finish('machete', (0, 0, 0.07), blade=((0, 0.02, 0.18), (0, 0.02, 0.56)))
 
-# --- Axt: Stiel 0,7 m, Kopf oben, Schneide vorn
+# --- Axt: Stiel 0,85 m, Kopf oben, Schneide vorn
+# 9.12.: 7DtD-Vorschlaghammer-Griff (Regie-Arme R1) hält die Hände 32–35 cm auseinander → Stiel verlängert, rechte Hand bei 0,40 m
 reset(); parts.clear()
-box(0.026, 0.034, 0.7, (0, 0, 0.35), HOLZ_HELL(), 0.006)
-box(0.03, 0.06, 0.07, (0, -0.005, 0.66), STAHL_DUNKEL(), 0.003)
-box(0.012, 0.11, 0.1, (0, 0.08, 0.66), STAHL(), 0.002, taper=(0.3, 1.5))   # Kopf gesamt 0,17 m
+box(0.026, 0.034, 0.85, (0, 0, 0.425), HOLZ_HELL(), 0.006)
+box(0.03, 0.06, 0.07, (0, -0.005, 0.81), STAHL_DUNKEL(), 0.003)
+box(0.012, 0.11, 0.1, (0, 0.08, 0.81), STAHL(), 0.002, taper=(0.3, 1.5))   # Kopf gesamt 0,17 m
 # Zweihänder: rechte Hand oben am Stiel, linke am Stielende (Rechtshänder, wie die Ego-Schwungclips)
-finish('axt', (0, 0, 0.26), grip_l=(0, 0, 0.08), blade=((0, 0.12, 0.62), (0, 0.12, 0.7)))
+finish('axt', (0, 0, 0.40), grip_l=(0, 0, 0.05), blade=((0, 0.12, 0.77), (0, 0.12, 0.85)))
 
-# --- Vorschlaghammer: Stiel 0,85 m, Kopf 0,16 m quer
+# --- Vorschlaghammer: Stiel 0,95 m, Kopf 0,16 m quer (9.12.: Hände 35 cm auseinander wie im 7DtD-Griff)
 reset(); parts.clear()
-box(0.028, 0.036, 0.85, (0, 0, 0.425), HOLZ_HELL(), 0.006)
-box(0.065, 0.17, 0.065, (0, 0, 0.84), STAHL_DUNKEL(), 0.006)
-finish('vorschlaghammer', (0, 0, 0.29), grip_l=(0, 0, 0.09), blade=((0, 0.08, 0.8), (0, 0.08, 0.88)))
+box(0.028, 0.036, 0.95, (0, 0, 0.475), HOLZ_HELL(), 0.006)
+box(0.065, 0.17, 0.065, (0, 0, 0.94), STAHL_DUNKEL(), 0.006)
+finish('vorschlaghammer', (0, 0, 0.42), grip_l=(0, 0, 0.07), blade=((0, 0.08, 0.9), (0, 0.08, 0.98)))
 
 # --- Spitzhacke: Stiel 0,85 m, Kopf mit zwei Spitzen
 reset(); parts.clear()

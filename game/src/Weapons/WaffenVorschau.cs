@@ -115,6 +115,31 @@ public partial class WaffenVorschau : Node3D
             At(n, () => GetTree().Quit());
             return;
         }
+        if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--uebergang") >= 0)
+        {
+            // 9.12.: Übergang Ruhe → Schlag Bild für Bild (Überblendung 0,12 s), Armkipp gegen die Ruhe in Grad
+            float n = 0.3f;
+            foreach (var id in (OS.GetEnvironment("LS_WAFFEN") is { Length: > 0 } lw ? lw.Split(',') : new[] { "axt", "vorschlaghammer" }))
+            {
+                var w = id; Transform3D ruhe = default;
+                At(n, () => _item = w);
+                At(n + 2.0f, () => { ruhe = _rig.ArmeLage ?? default; Shot($"uebergang_{w}_0"); });
+                At(n + 2.0f + 1f / 30f, () => _rig.Swing());
+                for (int k = 1; k <= 8; k++)
+                {
+                    int kk = k;
+                    At(n + 2.0f + (kk + 1) / 30f, () =>
+                    {
+                        var a = _rig.ArmeLage ?? default; float grad = Mathf.RadToDeg(ruhe.Basis.GetRotationQuaternion().AngleTo(a.Basis.GetRotationQuaternion()));
+                        GD.Print($"UEBERGANG {w} Bild {kk} ({kk / 30f:0.000} s) Arme gegen Ruhe {grad:0.0}° Versatz {(a.Origin - ruhe.Origin).Length() * 1000f:0} mm Überblendung {_rig.ClipBlend:0.00}");
+                        Shot($"uebergang_{w}_{kk}");
+                    });
+                }
+                n += 2.0f + 10f / 30f + 0.5f;
+            }
+            At(n, () => GetTree().Quit());
+            return;
+        }
         if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--ziehen") >= 0)
         {
             // 9.12.: Ziehen/Wegstecken-Clips in Echtzeit: von der Faust zur Waffe und zurück, Bilder alle 0,1 s

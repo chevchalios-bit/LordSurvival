@@ -350,6 +350,7 @@ public partial class WeaponRig : Node3D
         if (_swingT >= 0) { _swingT += dt; if (_swingT >= Def.Dauer) _swingT = -1; }
         _ruheT = _swingT >= 0 ? 0f : _ruheT + dt;   // Ruheclip beginnt nach jedem Schlag von vorn (Clipbild 0 = Haltelage)
 
+        _dtClip = dt;
         UpdateMotion(dt);
         UpdateFirearm(dt);
         ApplyPose();
@@ -547,6 +548,11 @@ public partial class WeaponRig : Node3D
     }
     /// <summary>Läuft gerade ein Ziehen-/Wegsteckclip? Dann entfällt die gerechnete Absenkung der Arme.</summary>
     private bool EquipClipAktiv => _equip < 1f && _curId != "\u0001" && DebugPhase == null && EquipClip(_wantId == _curId) != null;
+    // 9.12.: Überblendung Ruheclip ↔ Schlagclip (Regie: Ansicht springt bis 7,5°), ohne Zuweisung je Bild
+    private const float ClipBlendDauer = 0.12f;
+    private SwingClip _letzterClip; private bool _letzterWarEquip; private string _letzteWaffe; private float _blendT = 1f, _dtClip; private Transform3D _blendArms, _letzteArms; private Quaternion[] _blendRot = Array.Empty<Quaternion>(), _letzteRot = Array.Empty<Quaternion>(); private bool[] _letzteGueltig = Array.Empty<bool>(), _blendGueltig = Array.Empty<bool>();
+    internal float ClipBlend => Math.Clamp(_blendT / ClipBlendDauer, 0f, 1f);
+    internal Transform3D? ArmeLage => _arms?.Transform;
     internal float EquipFortschritt => _equip;
     internal string AktuelleWaffe => _curId;
     private SwingClip CurClip => Def.SchwungClip != null && _sk != null ? GetClip(Def.SchwungClip) : null;
@@ -796,12 +802,31 @@ public partial class WeaponRig : Node3D
         // Ruhepose merken, Clippose setzen
         if (_clipRest.Length < c.Tracks.Length) _clipRest = new Quaternion[c.Tracks.Length];
         var rest = _clipRest;   // wiederverwendet: keine Zuweisung pro Bild im Schwung
+        // Wechsel Ruheclip ↔ Schlagclip derselben Waffe: vom letzten Bild aus überblenden (Ziehen/Wegstecken nicht: dort zählt die Bahn)
+        bool wechsel = c != _letzterClip;
+        if (wechsel)
+        {
+            bool blenden = !equipClip && _letzterClip != null && !_letzterWarEquip && _letzteWaffe == Def.Id;
+            _blendT = blenden ? 0f : ClipBlendDauer;
+            if (blenden) _blendArms = _letzteArms;
+            _letzterClip = c;
+        }
+        else _blendT = MathF.Min(ClipBlendDauer, _blendT + _dtClip);
+        _letzterWarEquip = equipClip; _letzteWaffe = Def.Id;
+        float blendS = ClipBlend; blendS = blendS * blendS * (3 - 2 * blendS);
+        int nb = _sk.GetBoneCount();
+        if (_letzteRot.Length < nb) { _letzteRot = new Quaternion[nb]; _blendRot = new Quaternion[nb]; _letzteGueltig = new bool[nb]; _blendGueltig = new bool[nb]; }
+        if (wechsel) Array.Copy(_letzteGueltig, _blendGueltig, nb);
         for (int i = 0; i < c.Tracks.Length; i++)
         {
             var (b, tr) = c.Tracks[i];
             rest[i] = _sk.GetBonePoseRotation(b);
             _sk.SetBonePoseRotation(b, c.Anim.RotationTrackInterpolate(tr, t));
         }
+        // Ausgangspose = Endpose des letzten Bilds (nicht rest[]: SolveArms hat die Arme vorher schon per IK verstellt)
+        if (wechsel && _blendT < ClipBlendDauer) Array.Copy(_letzteRot, _blendRot, _letzteRot.Length);
+        if (blendS < 1f)
+            for (int i = 0; i < c.Tracks.Length; i++) { var (b, _) = c.Tracks[i]; if (_blendGueltig[b]) _sk.SetBonePoseRotation(b, _blendRot[b].Normalized().Slerp(_sk.GetBonePoseRotation(b).Normalized(), blendS)); }
         // Bild-QS 8.12. (P1): Im Schwungclip öffnen sich die Finger um den Treffmoment, der Stiel liegt dann auf der
         // offenen Hand. Finger deshalb aus der geschlossenen Griffpose (griffe.json, auf die auch GripInHand abgestimmt ist).
         if (!FingerAusClip && !Def.FingerClip) { HoldFingers(_ik.R); if (Def.Haende >= 2) HoldFingers(_ik.L); }
@@ -848,6 +873,7 @@ public partial class WeaponRig : Node3D
             var lC = rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.L.Hand) * GripInHand(_ik.L);
             leftInWeapon = weaponClip.AffineInverse() * lC;
         }
+        if (blendS < 1f) armsClip = _blendArms.InterpolateWith(armsClip, blendS);
         if (w < 1f)
         {
             for (int i = 0; i < c.Tracks.Length; i++)
@@ -904,6 +930,9 @@ public partial class WeaponRig : Node3D
             _ik.ExtraTwistDeg = 0f;
             _sk.ForceUpdateAllBoneTransforms();
         }
+        _letzteArms = _arms.Transform;
+        Array.Clear(_letzteGueltig);
+        for (int i = 0; i < c.Tracks.Length; i++) { var (b, _) = c.Tracks[i]; _letzteRot[b] = _sk.GetBonePoseRotation(b); _letzteGueltig[b] = true; }
         WristR = WristRWunsch = 0f;
         ClipRestWristL = -1f;
         if (c.WristL[i0] is Vector3 l0 && c.WristL[i1] is Vector3 l1)
