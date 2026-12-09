@@ -47,3 +47,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:32 Berlin: #70 bae613b9 GESPERRT (Bild-QS Axt: P1 untere Hand seitlich aufgerissen, P1 Daumenzacken – R2-Glättung fehlt im Spielnetz). Regel: HK +0,7 nur Ruhe/Halten, Schlag ≤+0,3 (gemessen 0,25/0,22 ok). Regie bestätigt clip_stiel_dreh 60.
 - 9.12. 11:35 Berlin: Regie R2b Beidhänder-Ruhe (lb6ok1 73a28e40) Bild-QS FREI (beide Fäuste voll im Bild, HG ≤20,7°). Maßstab-Prüfung Ansicht 42,6° offen; Axt-P1 aus #70 (Riss, Daumenzacken) weiter offen bei Regie/Waffen.
 - 9.12. 11:35 Berlin: Maßstab R2b FREI, Auflage P1 vor Einbau: tafel_blick_nach_unten −65° Axt/Hammer-Ruhe. Ober-QS: Übergang Ruhe→Schlag (7,5°) als geblendet belegen.
+- 9.12. 11:37 Berlin: PR #73 R2 24a8beb7 (konfliktfrei; Delta Shader + SpielVorschau weg_test-Uniform) → Bild-QS (TA), Code-QS Delta.
