@@ -74,24 +74,21 @@ public partial class PoiVorschau : Node3D
         return (side, gap);
     }
 
-    /// <summary>Spielgelände für die Musterhaus-Vorschau (Ober-QS/Lord 9.12. 09:18, Prüfliste V): dasselbe Netz wie TerrainManager.BuildJob in
-    /// voller Auflösung (2-m-Raster, Höhe, Normalen, Vertexfarbe r = DirtMask, g = RoadMask, b = Verschleiß) mit Art.Terrain. Straßen sind damit
-    /// wie im Spiel und im Vorbild Geländetextur, kein eigenes Modell. Gras wie GrassField: nicht auf Straße/Schmutz und nicht im Grundstück.</summary>
-    private static Node3D SpielGelaende(WorldGen w, Rect2 r, Rect2 frei)
+    /// <summary>Straßen der Welt als Geländetextur in der Vorschau (Lord 9.12. 09:18, Prüfliste V: Straßen sind wie im Vorbild Geländemaske, kein
+    /// eigenes Modell). Flache Geländedecke auf der Vorschau-Ebene, 1-m-Raster, Material Art.Terrain mit denselben Vertexfarben wie TerrainManager
+    /// (r = DirtMask, g = RoadMask, b = Verschleiß) aus der echten Welt; Gras der Vorschau wird dort ausgeblendet, wo das Spiel keins setzt.</summary>
+    private static MeshInstance3D StrassenDecke(WorldGen w, Rect2 r, float y)
     {
-        var n = new Node3D { Name = "Spielgelaende" };
-        int i0 = (int)MathF.Floor((r.Position.X + w.Half) / WorldGen.Cell), k0 = (int)MathF.Floor((r.Position.Y + w.Half) / WorldGen.Cell);
-        int ni = (int)MathF.Ceiling(r.Size.X / WorldGen.Cell) + 1, nk = (int)MathF.Ceiling(r.Size.Y / WorldGen.Cell) + 1;
+        const float d = 1f;
+        int ni = (int)(r.Size.X / d), nk = (int)(r.Size.Y / d);
         var st = new SurfaceTool(); st.Begin(Mesh.PrimitiveType.Triangles);
-        Vector3 P(int gi, int gk) => new(-w.Half + gi * WorldGen.Cell, w.HeightAtIndex(gi, gk), -w.Half + gk * WorldGen.Cell);
         for (int b = 0; b <= nk; b++)
             for (int a = 0; a <= ni; a++)
             {
-                int gi = i0 + a, gk = k0 + b;
-                var nm = new Vector3(w.HeightAtIndex(gi - 1, gk) - w.HeightAtIndex(gi + 1, gk), 2f * WorldGen.Cell, w.HeightAtIndex(gi, gk - 1) - w.HeightAtIndex(gi, gk + 1)).Normalized();
-                st.SetNormal(nm);
-                st.SetColor(new Color(w.DirtMaskAtIndex(gi, gk), w.RoadMaskAtIndex(gi, gk), w.WearAtIndex(gi, gk), 1));
-                st.AddVertex(P(gi, gk));
+                float x = r.Position.X + a * d, z = r.Position.Y + b * d;
+                st.SetNormal(Vector3.Up);
+                st.SetColor(new Color(w.DirtMask(x, z), w.RoadMask(x, z), w.WearAtIndex((int)((x + w.Half) / WorldGen.Cell), (int)((z + w.Half) / WorldGen.Cell)), 1));
+                st.AddVertex(new Vector3(x, y, z));
             }
         for (int b = 0; b < nk; b++)
             for (int a = 0; a < ni; a++)
@@ -99,26 +96,26 @@ public partial class PoiVorschau : Node3D
                 int v0 = b * (ni + 1) + a, v1 = v0 + 1, v2 = v0 + ni + 1, v3 = v2 + 1;
                 st.AddIndex(v0); st.AddIndex(v1); st.AddIndex(v2); st.AddIndex(v1); st.AddIndex(v3); st.AddIndex(v2);
             }
-        n.AddChild(new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = Art.Terrain, Name = "Gelaende" });
-        // Gras (Dichte und Streuung wie SpielVorschau/GrassField), Fuß auf w.Height
-        var mat = new ShaderMaterial { Shader = GD.Load<Shader>("res://shaders/grass.gdshader") };
-        mat.SetShaderParameter("fade_start", 30f); mat.SetShaderParameter("fade_end", 42f);
-        var rng = new Rng(0x6A55); var xf = new List<Transform3D>(); var cd = new List<Color>();
-        for (float z = r.Position.Y; z < r.End.Y; z += 0.42f)
-            for (float x = r.Position.X; x < r.End.X; x += 0.42f)
+        return new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = Art.Terrain, Name = "Strassendecke", CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+    }
+
+    /// <summary>Vorschau-Gras (SpielVorschau setzt es vor dem Inhalt) wie im Spiel nicht auf Straße/Erdweg: Halme dort auf Größe 0.</summary>
+    private bool _grasWeg;
+    private void GrasWeg(WorldGen w, Node3D root)
+    {
+        if (_grasWeg || !IsInstanceValid(root) || !root.IsInsideTree()) return;
+        _grasWeg = true;
+        var inv = root.GlobalTransform.AffineInverse(); int weg = 0;
+        foreach (var mmi in GetTree().Root.FindChildren("*", "MultiMeshInstance3D", true, false).OfType<MultiMeshInstance3D>())
+        {
+            if (root.IsAncestorOf(mmi) || mmi.Multimesh is not MultiMesh mm) continue;
+            for (int i = 0; i < mm.InstanceCount; i++)
             {
-                float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;
-                float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
-                float keep = (float)rng.Next(), sc = 0.7f + (float)rng.Next() * 0.6f, rot = (float)rng.Next() * MathF.Tau, c0 = (float)rng.Next(), c1 = (float)rng.Next();
-                if (frei.HasPoint(new Vector2(px, pz)) || w.RoadMask(px, pz) > 0.02f || w.DirtMask(px, pz) > 0.08f) continue;   // wie TerrainManager: kein Gras auf Straße/Schmutz
-                if (keep > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz)) continue;
-                xf.Add(new Transform3D(new Basis(Vector3.Up, rot).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc)), new Vector3(px, w.Height(px, pz) - 0.03f, pz)));
-                cd.Add(new Color(c0, Math.Clamp((c1 - 0.75f) * 3f, 0, 1), 0, 0));
+                var t = mm.GetInstanceTransform(i); var l = inv * (mmi.GlobalTransform * t.Origin);
+                if (w.RoadMask(l.X, l.Z) > 0.02f || w.DirtMask(l.X, l.Z) > 0.08f) { mm.SetInstanceTransform(i, new Transform3D(Basis.Identity.Scaled(Vector3.Zero), t.Origin)); weg++; }
             }
-        var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = GrassField.BuildClump(), InstanceCount = xf.Count };
-        for (int q = 0; q < xf.Count; q++) { mm.SetInstanceTransform(q, xf[q]); mm.SetInstanceCustomData(q, cd[q]); }
-        n.AddChild(new MultiMeshInstance3D { Multimesh = mm, MaterialOverride = mat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Name = "Gras" });
-        return n;
+        }
+        GD.Print($"PoiVorschau Straßendecke: {weg} Grashalme auf Straße/Erdweg ausgeblendet (wie TerrainManager)");
     }
 
     private static MeshInstance3D Figur(Vector2 at, float y)
@@ -215,7 +212,7 @@ public partial class PoiVorschau : Node3D
         }
         if (muster) { Musterhaus.Prepare(pick.b); GD.Print($"PoiVorschau Musterhaus: Straßenseite laut Generator {Musterhaus.OrigDoorSide}, Haustür Seite {pick.b.DoorSide}"); }
         var st = new Structure(77, "POI", 5);
-        PoiBlocks.PreviewPlinth = hang || muster ? null : Sockel;
+        PoiBlocks.PreviewPlinth = hang ? null : Sockel;
         // LS_POI_SCHNITT=<Zellen über dem Erdgeschossboden>: Grundrissbild, alles ab dieser Höhe weg (1 = EG bis 1 m, 4 = OG bis 1 m)
         if (float.TryParse(System.Environment.GetEnvironmentVariable("LS_POI_SCHNITT"), System.Globalization.CultureInfo.InvariantCulture, out float schnitt))
             PoiBlocks.SchnittY = (int)MathF.Round(pick.b.GroundY) + schnitt;   // Außentreppe bis zur Vorschau-Ebene (am Hang bis zum echten Gelände)
@@ -230,11 +227,8 @@ public partial class PoiVorschau : Node3D
         }
         GD.Print($"PoiVorschau Treppen (Nachtrag R): letzte Steigung max {sEnd:0.00} m, Spalt unter Unterbau max {sGap:0.00} m");
         var root = st.Instantiate();
-        // Geländevorschau: die Verdeckungs-Hülle der Struktur (Spiel-Culling) liegt in Weltkoordinaten und verdeckt hier Haus und Gelände; für Bilder aus
-        if (muster) { foreach (var oc in root.FindChildren("*", "OccluderInstance3D", true, false)) oc.QueueFree(); GetViewport().UseOcclusionCulling = false; }
         if (hang) root.AddChild(Gelaende(w, pick.b.Plot.Grow(16f)));
-        // Musterhaus auf dem echten Spielgelände mit Straßenmaske (Prüfliste V): SpielVorschau mit --boden keins aufrufen
-        if (muster && !hang) root.AddChild(SpielGelaende(w, pick.b.Footprint.Grow(45f), new Rect2(pick.b.Footprint.Position - new Vector2(0.3f, 0.3f), new Vector2(Musterhaus.W + 0.6f, Musterhaus.D + 3f))));
+        if (muster && !hang) { root.AddChild(StrassenDecke(w, pick.b.Footprint.Grow(45f), p.Yg - Sockel + 0.004f)); var rt = root; GetTree().ProcessFrame += () => GrasWeg(w, rt); }
         AddChild(root);
         var lot = pick.b.Lot.Size != Vector2.Zero ? pick.b.Lot : pick.b.Footprint;
         var door = pick.b.Openings.FirstOrDefault(o => o.Door);
