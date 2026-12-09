@@ -2,7 +2,7 @@
 """Asphalt-Zellkarten für terrain.gdshader (Leistungsprüfer #77: Rechen-Voronoi kostete +0,18–0,22 ms GPU).
 
 Erzeugt nahtlos kachelnde Karten nach game/assets/materials/strasse/:
-  asph_a.png  2048² über 64 m (3,1 cm/px): R Rissabstand vorzeichenbehaftet (0,5 + m/0,5; Bild-QS R9: unvorzeichenbehaftet gab am 3-cm-Raster eine Perlenkette), G Flickkante vorzeichenbehaftet (0,5 + m),
+  asph_a.png  2048² über 64 m (3,1 cm/px): R Rissabstand vorzeichenbehaftet (0,5 + m/0,5; Bild-QS R9: unvorzeichenbehaftet gab am 3-cm-Raster eine Perlenkette), G Flickkante vorzeichenbehaftet (0,5 + m), B Rissabstand OHNE Vorzeichen (m/0,25; Code-QS R10 P1: Vorzeichen kippt, wo die zweitnächste Zelle wechselt → Shader nimmt max(|R|, B − Saum), Phantomrisse nur noch im Saum am echten Riss),
               B Flickfugen-Abstand (m/0,25), A Abstand zum Zellpunkt (m/1,0)
   asph_b.png  1024² über 64 m: R Rissgate je Kante (7-m-Zellen), G h4 (3-m-Zelle), B/A Richtung Zellpunkt→Pixel (×0,5+0,5)
   asph_korn.png 1024² über 4 m (4 mm/px): R Korn 2,5 cm, G Korn 8 cm, B Splitt, A Schlagloch-Ausfransung
@@ -95,10 +95,9 @@ def main():
         kf, hf, _, _, _, hf2, _, _ = zellen(X * 40 / P + fwx, Y * 40 / P + fwy, 40, 61)
         f1 = np.mod(hf * 13.7, 1.0) >= 0.955
         f2 = np.mod(hf2 * 13.7, 1.0) >= 0.955
-        kd = k4 * cell4
         sd = np.where(f1 != f2, kf * (P / 40), 0.5) * np.where(f1, 1.0, -1.0)
         if name == "a":
-            img = np.dstack([u8(0.5 + np.clip(vz1 * k1 * cell1, -0.25, 0.25) / 0.5), u8(0.5 + sd / 0.5 * 0.5), u8(kd / 0.25), u8(d4 * cell4 / 1.0)])
+            img = np.dstack([u8(0.5 + np.clip(vz1 * k1 * cell1, -0.25, 0.25) / 0.5), u8(0.5 + sd / 0.5 * 0.5), u8(k1 * cell1 / 0.25), u8(d4 * cell4 / 1.0)])
         else:
             img = np.dstack([u8(hk1), u8(h4), u8(rx * 0.5 + 0.5), u8(ry * 0.5 + 0.5)])
         Image.fromarray(img, "RGBA").save(os.path.join(OUT, f"asph_{name}.png"), optimize=True)

@@ -342,7 +342,8 @@ void fragment() {
 			// Bild-QS R5 P1: kein stumpfes Ende/kein gleichmäßiger Strang. Breite schwankt längs, ungegatete Kanten als Haarriss
 			// weiter, damit ein Riss ausläuft statt abzubrechen
 			float r_b = (0.012 + 0.02 * alt) * mix(0.25 + 0.3 * alt, 1.0, r_gate) * (0.5 + 0.9 * kt.a);
-			k1m = max(abs(ta.r - 0.5) * 0.5 + hs * 0.022 + (kt.b - 0.5) * 0.008 + (kt.r - 0.5) * 0.006, 0.0);   // R9 P1: Splitt + zwei Kornlagen gegen den 3-cm-Rastertakt (Perlenkette)   // Rissflanke folgt dem Splitt (gezackt statt glatter Linie)
+			float k_u = ta.b * 0.25 - (0.004 + 0.5 * max(0.031, a_px));   // R11 Code-QS P1: vorzeichenloser Abstand als Wächter gegen Phantomrisse (Vorzeichenwechsel abseits des Risses)
+			k1m = max(max(abs(ta.r - 0.5) * 0.5, k_u) + hs * 0.022 + (kt.b - 0.5) * 0.008 + (kt.r - 0.5) * 0.006, 0.0);   // R9 P1: Splitt + zwei Kornlagen gegen den 3-cm-Rastertakt (Perlenkette)   // Rissflanke folgt dem Splitt (gezackt statt glatter Linie)
 			// Bild-QS R8 P1: harte Rissflanke statt Verlauf über die ganze Breite (wirkte wie Airbrush). Halbbreite hw, Kantenglättung
 			// nur über ein Pixel; unter Pixelgröße bleibt der Riss pixelbreit und wird über die Deckung schwächer.
 			// Breite 1,4–3,2 cm (unter ~1,4 cm zerfällt der Riss am 3-cm-Abstandsraster in Punkte); schwankt längs (~2 m Wellen), damit ein gegateter Riss am Knoten meist schon dünn ausläuft
@@ -374,10 +375,10 @@ void fragment() {
 			if (pr_r > 0.0) {
 				// ausgefranster Rand: Radius schwankt mit Rauschen in Weltkoordinaten (keine Teller-Ellipsen, Bild-QS #77)
 				float pr_eff = pr_r * (0.6 + 0.8 * kt.a) * 3.05;   // Zelleinheiten → m (21 Zellen je 64 m)
-				pd = ta.a / max(pr_eff, 1e-4) + hs * 0.35;   // Bruchkante folgt dem Splitt
-				pot_wall = smoothstep(0.55, 0.92, pd) * (1.0 - smoothstep(0.92, 1.0, pd));
+				pd = ta.a / max(pr_eff, 1e-4) + hs * 0.16 + (kt.b - 0.5) * 0.11 + (kt.r - 0.5) * 0.05;   // Bruchkante in Brocken (Splitt 3 cm) statt Fransen-Zungen (Lord 9.12. 17:48)
+				pot_wall = smoothstep(0.78, 0.9, pd) * (1.0 - smoothstep(0.985, 1.0, pd));   // Bruchfläche der Deckschicht (~4–6 cm)
 				pothole = (1.0 - smoothstep(1.0 - max(0.04, a_px * 4.0), 1.0, pd)) * nah_d;   // harte Bruchkante (R7 P2: Hof weich)
-				pot_rim = smoothstep(0.96, 1.0, pd) * (1.0 - smoothstep(1.02, 1.1, pd)) * nah_d;
+				pot_rim = smoothstep(0.99, 1.0, pd) * (1.0 - smoothstep(1.02, 1.07, pd)) * nah_d;
 			}
 		}
 		float edge_grass = smoothstep(1.0 - wear * 0.9, 1.05 - wear * 0.9, 1.0 - COLOR.g + (n_hi - 0.5) * 0.3) * smoothstep(0.3, 0.7, wear);
@@ -419,21 +420,23 @@ void fragment() {
 			worn = mix(worn, s0.rgb * 0.55 * (asphalt / vec3(0.050, 0.046, 0.041)), seal * (1.0 - flick));   // Verguss: dunkles Bitumen mit Scankorn
 			worn *= 1.0 - 0.2 * (1.0 - smoothstep(0.004, 0.009 + 0.006 * kt.r, k1m - 0.008 * alt)) * smoothstep(0.08, 0.3, wear) * nah_d * (1.0 - seal);   // schmale ausgebrochene Schulter, bröselig
 		}
-		worn = mix(worn, mix(vec3(0.022, 0.02, 0.018) * (0.7 + 0.6 * kt.r), vec3(0.005), smoothstep(0.05, 0.55, crack_tief)), crack);   // Tiefe: Flanke grau-bröselig, Mitte schwarz (R9 P2)
+		worn = mix(worn, mix(vec3(0.022, 0.02, 0.018) * (0.7 + 0.6 * kt.r), vec3(0.005), smoothstep(0.5, 0.85, crack_tief)), crack);   // R11 P2: äußere Hälfte graue Flanke, nur der Kern schwarz   // Tiefe: Flanke grau-bröselig, Mitte schwarz (R9 P2)
 		worn = mix(worn, grass * 0.22, crack * smoothstep(0.6, 0.95, wear) * smoothstep(0.62, 0.8, kt.g) * smoothstep(0.4, 0.7, kt.r) * 0.6);   // Moos nur fleckig im Riss (R5: grüner Schlauch); Halme kommen aus GrassField
-		worn = mix(worn, worn * 0.82, pot_rim * (0.6 + 0.4 * kt.r));             // ausgebrochener Rand (R5 P2: 0,55 wirkte wie Brandfleck)
+		worn = mix(worn, worn * 1.18, pot_rim * smoothstep(0.55, 0.8, kt.b));    // lose Brocken am Rand, heller statt dunkler Hof (Lord 17:48: Übergang)
 		// Schlaglochgrund (Bild-QS R4 P1-4: nach dem Backen glatte braune Teller): Korn ungedämpft, grober Splitt, nasse Senke dunkler
 		float pk = kt.r * 0.6 + kt.g * 0.4;
 		float p_spl = smoothstep(0.66, 0.9, kt.b) * (0.6 + 0.4 * kt.r);
-		vec3 p_grund = mix(dirt * 0.4, vec3(0.035, 0.032, 0.03), 0.55) * (0.55 + 0.9 * pk);
+		vec3 p_grund = mix(dirt * 0.4, vec3(0.04, 0.037, 0.034), 0.65) * (0.8 + 0.4 * pk);   // Tragschicht grau-braun, wenig Wertrauschen (wirkte blockig)
 		p_grund = mix(p_grund, vec3(0.075, 0.07, 0.065) * (0.7 + 0.6 * kt.g), p_spl * 0.45);   // Splitt gedeckt (R5: helle Flecken wirkten wie Tarnmuster)
-		if (asph_scan_aktiv) p_grund = mix(p_grund, s0.rgb * 0.5 + dirt * 0.04, 0.35) * (0.8 + 0.5 * n0.b);   // Splitt des Scans im Grund
-		p_grund *= mix(0.6, 1.0, smoothstep(0.2, 0.8, pd));                   // Mitte tiefer/dunkler
-		p_grund *= 1.0 - 0.45 * pot_wall;                                      // Innenwand im Eigenschatten
+		if (asph_scan_aktiv) p_grund = mix(s0.rgb * vec3(0.95, 0.92, 0.88) * 0.66, dirt * 0.35, 0.12) * (0.7 + 0.7 * n0.b);   // Grund = freigelegter Splitt des Scans (Korn statt Brei)   // Splitt des Scans im Grund
+		p_grund *= mix(0.75, 1.0, smoothstep(0.2, 0.8, pd));                  // Mitte tiefer/dunkler
+		vec3 p_bruch = (asph_scan_aktiv ? s0.rgb * 1.15 : worn * 1.2) * (0.75 + 0.5 * kt.b);   // frische Bruchfläche: Asphalt im Querschnitt, Splitt sichtbar
+		p_grund = mix(p_grund, p_bruch, pot_wall * 0.85);
+		p_grund *= 1.0 - 0.25 * pot_wall * (1.0 - kt.r);                     // Innenwand leicht im Eigenschatten (Licht über Bump)
 		worn = mix(worn, p_grund, pothole);
 		road_rau = -0.35 * seal + (asph_scan_aktiv ? (a_rau - 0.86) * 0.8 : korn * 0.06 - 0.06 * flick) - 0.25 * oel + pothole * (0.1 * pk);
 		// Relief in Weltkoordinaten: Mulde neigt zum Zellpunkt hin, Rand als Kante; Korn als Mikrorelief
-		road_bump = vec3(-pot_rich.x, 0.0, -pot_rich.y) * (0.9 * pothole * smoothstep(0.2, 0.9, pd) - 0.5 * pot_rim);   // Mulde neigt nach innen, Bruchkante nach außen
+		road_bump = vec3(-pot_rich.x, 0.0, -pot_rich.y) * (0.35 * pothole * smoothstep(0.2, 0.75, pd) + 0.9 * pot_wall - 0.25 * pot_rim);   // Mulde neigt nach innen, Bruchkante nach außen
 		road_bump += vec3(a_n.x, 0.0, a_n.y) * 0.8 * (1.0 - pothole) * (1.0 - smoothstep(0.02, 0.08, a_px));   // Splitt im Licht (Scan-Normal)
 		// Fahrbahnrand (Bild-QS R7 P2: Weichzeichner-Saum an linealgerader Kante): Asphaltkante folgt Splitt und Rauschen und ist
 		// fast hart, davor ein Bankett aus Sand/Schotter (~0,5 m), dann Gelände
