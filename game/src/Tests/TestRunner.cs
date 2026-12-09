@@ -1250,7 +1250,7 @@ public static partial class TestRunner
             if (mx > worst) { worst = mx; worstSeed = seed; }
         }
         GD.Print("Randsteilheit 3.2 (max/p99 je Seed): " + string.Join(", ", rows));
-        Check("Weltrand ohne Wand ab ls-gen-3.2 (Steigung auf 8 m in den letzten 64 m ≤ 1,2, 20 Seeds; Flüsse/Seen stimmig)", worst <= 1.2f && bad.Count == 0,
+        Check("Weltrand ohne Wand ab ls-gen-3.2 (Steigung auf 8 m in den letzten 64 m ≤ 0,95, 20 Seeds; Flüsse/Seen stimmig)", worst <= 0.95f && bad.Count == 0,
             $"schlimmster {worstSeed} {worst:0.00}; vorher 3.1 LORD-16 max {old.max:0.00}/p99 {old.p99:0.00}" + (bad.Count > 0 ? "; " + string.Join("; ", bad.Take(5)) : ""));
     }
 
