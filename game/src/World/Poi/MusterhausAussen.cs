@@ -404,7 +404,7 @@ internal static class MusterhausAussen
             var at = ap + new Vector3(an.X, 0, an.Y) * 0.3f;
             Anker.Add(("regentonne", new Vector3(at.X, u.Ground(at.X, at.Z), at.Z), an));
         }
-        if (rv.Chance(0.45)) Anker.Add(("satellitenschuessel", A(W + 0.625f, p.Yg + 5.2f, 8.5f), new Vector2(1, 0)));
+        if (rv.Chance(0.45)) Anker.Add(("satellitenschuessel", A(W + 0.625f, p.Yg + Musterhaus.Geschoss + 2.2f, 8.5f), new Vector2(1, 0)));
         if (rv.Chance(0.35)) Anker.Add(("antenne", A(W / 2f, float.NaN, D / 2f), Vector2.Zero));   // Firsthöhe kommt vom Dach (POI-Designer)
         // Solarpanel etwa jedes 4. Haus auf der Süddachfläche, kleines Windrad nur auf Einzelhäusern im Außenbereich (Ortsrand)
         if (rv.Chance(0.25)) Anker.Add(("solarpanel", A(W / 2f, float.NaN, D / 2f), Vector2.Zero));
