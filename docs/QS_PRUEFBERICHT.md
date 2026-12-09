@@ -80,3 +80,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:14 Berlin: main ac0133af = merge-tree(fd2d8543, #75 58f9bfa9) TREE_OK. ENDFREIGABE Weltrand-Strahlung ec7e5fdb (Code-QS + P frei, S9 ergänzt: gilt in allen Weltversionen). #74 7b8086c9 GESPERRT (Bild-QS: Wasserstreifen, See bei Hütte, Felsband; Bau/Welt: Inneres ≠ 3.1 belegen). Altfehler P1 Felswand Straßeneinschnitt (Welt).
 - 9.12. 12:15 Berlin: #70 b9f0d093: Physik-Interpolation am WeaponRig aus (Ursache Hand/Stiel-Versatz), Normalen aus Regie-Netz, LIZENZEN berichtigt → Bild-QS + Code-QS. Offen Regie: Daumen R4b.
 - 9.12. 12:15 Berlin: main d71955a0 = merge-tree(ac0133af, Strahlung ec7e5fdb) TREE_OK.
+- 9.12. 12:15 Berlin: Bild-QS #70 b9f0d093 FREI (beide P1 behoben). Offen: Daumen R4b (Regie, P1 für Endfreigabe), Code-QS-Delta.
