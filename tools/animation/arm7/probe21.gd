@@ -28,7 +28,7 @@ func _ready():
 		for mi in arme.find_children("*", "MeshInstance3D", true, false): mi.material_override = hm
 	var sk: Skeleton3D = arme.find_children("*", "Skeleton3D", true, false)[0]
 	var gr = JSON.parse_string(FileAccess.get_file_as_string("res://_probe7/griff21.json"))
-	var mods := {"ego_7d_keule": ["res://assets/waffen/platzhalter/keule.glb", 0.0], "ego_7d_axt": ["res://assets/waffen/platzhalter/axt.glb", -0.14], "ego_7d_hammer": ["res://assets/waffen/platzhalter/vorschlaghammer.glb", -0.12], "ego_7d_vorschlaghammer": ["res://assets/waffen/platzhalter/vorschlaghammer.glb", -0.12]}
+	var mods := {"ego_7d_keule": ["res://assets/waffen/platzhalter/keule.glb", 0.0], "ego_7d_axt": [OS.get_environment("P21_AXT") if OS.get_environment("P21_AXT") != "" else "res://assets/waffen/platzhalter/axt.glb", -0.14], "ego_7d_hammer": ["res://assets/waffen/platzhalter/vorschlaghammer.glb", -0.12], "ego_7d_vorschlaghammer": ["res://assets/waffen/platzhalter/vorschlaghammer.glb", -0.12]}
 	var out := OS.get_environment("P21_OUT")
 	await get_tree().process_frame
 	for spec in OS.get_environment("P21_CLIPS").split(";"):
