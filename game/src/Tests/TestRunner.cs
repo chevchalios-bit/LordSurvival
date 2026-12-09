@@ -2982,6 +2982,7 @@ public static partial class TestRunner
         // Gegenstände für alle Formen × Materialien, Setzen/Speichern geformter Blöcke
         var problems = new List<string>();
         int nShapes = LordSurvival.World.Blocks.LegacyCount, nMats = System.Enum.GetValues<BMat>().Length;
+        if (LordSurvival.UI.Build.ShapeMenu.MatColors.Length != nMats) problems.Add($"ShapeMenu.MatColors hat {LordSurvival.UI.Build.ShapeMenu.MatColors.Length} Farben, BMat {nMats} Werte (Formenmenü stürzt ab)");
         if (LordSurvival.World.Blocks.Shapes.Length < nShapes || LordSurvival.World.Blocks.Keys.Length != LordSurvival.World.Blocks.Shapes.Length) problems.Add("Formliste unvollständig");
         int colliders = 0;
         for (int sh = 0; sh < nShapes; sh++)

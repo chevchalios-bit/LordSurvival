@@ -22,6 +22,7 @@ public sealed class GameSettings
     public int Effects = 2;           // 0 niedrig … 3 ultra
     public bool ScreenBlood = true;
     public int CameraShake = 1;       // 0 voll, 1 schwach, 2 aus
+    public int ZombieShadows = 3;     // Index in ZombieShadowCounts: aus/12/24/50/alle; Standard 50 (Leistungsprüfer 8.12.: +0,19 ms p99 gegenüber 24)
     // Anzeige
     public int Resolution = 1;        // Index in Resolutions
     public int FpsCap;                // Index in FpsCaps (0 = aus)
@@ -43,6 +44,7 @@ public sealed class GameSettings
 
     public static readonly Vector2I[] Resolutions = { new(1920, 1080), new(2560, 1440), new(3840, 2160) };
     public static readonly int[] FpsCaps = { 0, 60, 120, 141, 144, 165 };
+    public static readonly int[] ZombieShadowCounts = { 0, 12, 24, 50, int.MaxValue };
     public static readonly float[] TextScales = { 0.9f, 1f, 1.25f, 1.5f };
     public float TextScale => TextScales[Math.Clamp(TextSize, 0, TextScales.Length - 1)];
 
