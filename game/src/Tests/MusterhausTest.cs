@@ -16,7 +16,8 @@ public static class MusterhausTest
     {
         var res = new List<(string, bool, string)>();
         int noRoad = 0; float maxZuf = 0, maxWeg = 0; (string ort, float zuf, float weg)? vorschau = null;
-        int n = 0, bad = 0, fire = 0, felder = 0; float fuss = 0, eck = 0; int enden = 0; var fails = new List<string>();
+        int n = 0, bad = 0, fire = 0, felder = 0, rinneOk = 0; float auslaufMax = 0; var rinneFehler = new List<string>();
+        BShape S(string k) => (BShape)Blocks.Find(k); float fuss = 0, eck = 0; int enden = 0; var fails = new List<string>();
         var keepPlinth = PoiBlocks.PreviewPlinth; PoiBlocks.PreviewPlinth = null;
         try
         {
@@ -39,6 +40,20 @@ public static class MusterhausTest
                     bool free = !p.Cells.ContainsKey(fc) && !p.Cells.ContainsKey(oc) && p.Cells.ContainsKey((fc.Item1, p.Yg - 1, fc.Item3))
                         && !p.Props.Any(pr => new Aabb(pr.c - pr.s / 2, pr.s).Intersects(box));
                     if (free) fire++;
+                    // Dachrinnen (§7, PR #76): an jeder Traufe Rinnenende an beiden Enden, je Ende Ablauf + Fallrohr bis unten, kein dpu_2 ohne Rinne
+                    {
+                        int ye = p.Yg + 2 * PoiBlocks.StoreyCells - 1;
+                        int C(string k, int y) => p.Cells.Count(kv => kv.Key.y == y && kv.Value.Shape == S(k));
+                        int ende = C("dpure_2", ye), ablauf = C("dpura_2", ye), alt = C("dpu_2", ye), knie = C("fr_s2", ye - 1), unten = C("wfr_a", p.Yg);
+                        int rohr = p.Cells.Count(kv => kv.Value.Shape == S("wfr_g"));
+                        if (ende == 4 && ablauf == 4 && alt == 0 && knie == 4 && unten == 4 && rohr == 4 * (ye - 2 - p.Yg)) rinneOk++;
+                        else rinneFehler.Add($"{seed}#{i}: Ende {ende}, Ablauf {ablauf}, ohne Rinne {alt}, Knie {knie}, Rohr {rohr}, Auslauf {unten}");
+                        foreach (var kv in p.Cells.Where(kv => kv.Value.Shape == S("wfr_a")))
+                        {
+                            var o = Blocks.Rotate(new Vector3(0.15f, 0.05f, 0.15f), kv.Value.Rot) + new Vector3(kv.Key.x, kv.Key.y, kv.Key.z);
+                            auslaufMax = MathF.Max(auslaufMax, o.Y - w.Height(o.X, o.Z));
+                        }
+                    }
                     if (Musterhaus.ZufahrtLaenge < 0 || Musterhaus.WegLaenge < 0) noRoad++; else { maxZuf = MathF.Max(maxZuf, Musterhaus.ZufahrtLaenge); maxWeg = MathF.Max(maxWeg, Musterhaus.WegLaenge); }
                     bool ok = z.enden == 0 && z.fuss <= 0.02f && z.eck <= 0.02f && z.ecken == 4 && free;
                     if (!ok) { bad++; fails.Add($"{seed}/{s.Name}#{i}: Ecken {z.ecken}, Enden {z.enden}, Fuß {z.fuss:0.00}, Eck {z.eck:0.00}, Brennzelle frei {free}"); }
@@ -64,6 +79,8 @@ public static class MusterhausTest
         finally { PoiBlocks.PreviewPlinth = keepPlinth; Musterhaus.Target = null; }
         res.Add(("Musterhaus Zaun: Ecken geschlossen, keine offenen Enden, Fuß ≤ 2 cm (echtes Gelände)", n >= 3 && bad == 0 && enden == 0 && fuss <= 0.02f && eck <= 0.02f,
             $"{n} Bauplätze in 3 Seeds, {felder} Felder, Fußspalt max {fuss * 100:0} cm, Eckspalt max {eck * 100:0} cm, offene Enden {enden}{(fails.Count > 0 ? "; " + string.Join("; ", fails.Take(3)) : "")}"));
+        res.Add(("Musterhaus Dachrinnen geschlossen (Rinnenenden, 4 Fallrohre bis unten, S-Anschluss)", n >= 3 && rinneOk == n,
+            $"{rinneOk} von {n} Häusern vollständig, Auslauf max {auslaufMax * 100:0} cm über Gelände{(rinneFehler.Count > 0 ? "; " + string.Join("; ", rinneFehler.Take(3)) : "")}"));
         res.Add(("Musterhaus Brennzelle 1 × 1 × 1 m frei (S-Feuerstelle)", n >= 3 && fire == n, $"{fire} von {n} frei"));
         res.Add(("Musterhaus: Haustürseite zur Straße, Einfahrt (volle Breite) und Haustürweg bis auf die Straße (S-Straße, Vorschau-Bauplatz)",
             vorschau is { zuf: >= 0, weg: >= 0 },
