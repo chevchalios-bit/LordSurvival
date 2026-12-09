@@ -25,6 +25,10 @@ TW0_ = TW; SWIVEL0_ = SWIVEL
 ROLL_FREI = os.environ.get('ROLL_FREI', '0') == '1'; RFV = [None]; RF_POL = os.environ.get('RF_POL', 'hand'); HKMAX = float(os.environ.get('HKMAX', '0.2'))
 WMAX = float(os.environ.get('WMAX', '0'))  # R2: Handgelenk-Grenze rechts (Grad, Spiel-Definition), 0 = aus
 WMAX0_ = WMAX
+def _v(t): return [float(x) for x in t.split(',')]
+HALTE = {k: [_v(a) for a in v.split(';')] for k, v in (x.split('=') for x in os.environ.get('HALTE', '').split('|') if x)}  # Waffe=ref_g;ref_a;ziel_g;ziel_a
+HALTE_UA = _v(os.environ['HALTE_UA']) if os.environ.get('HALTE_UA') else None
+HALTE_F = float(os.environ.get('HALTE_F', '10'))
 NPALM = Vector((-0.67735, 0.50558, 0.5344))
 REICH = float(os.environ.get('REICH', '0.96')); ZUGMAX = float(os.environ.get('ZUGMAX', '45'))
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -149,6 +153,32 @@ for c7, neu in PAARE:
                 rl_ = ROLL_MAP.get(c7.split('_')[1], ROLL)
                 if rl_: Rh = Quaternion(zw, rl_).to_matrix() @ Rh
                 W = G - Rh @ MI
+                hz = HALTE.get(c7.split('_')[1])
+                if hz:
+                    # R4 (Lord 9.12. „Griff/Handposition geht gar nicht“): Haltepose hoch ins Bild wie Zielbild Brecheisen;
+                    # starre Verschiebung Ruhegriff -> Ziel, im Schlag ausgeblendet (Gewicht w), Ziehen ein-, Wegstecken ausgeblendet
+                    n_ = len(frs); F_ = HALTE_F
+                    art_ = os.environ.get('HALTE_ART') or neu.rsplit('_', 1)[-1]
+                    if art_ == 'ruhe': w_ = 1.0
+                    elif art_ == 'ziehen': w_ = i / max(1, n_ - 1)
+                    elif art_ == 'wegstecken': w_ = 1 - i / max(1, n_ - 1)
+                    else: w_ = max(0.0, 1 - i / F_, 1 - (n_ - 1 - i) / F_)
+                    w_ = w_ * w_ * (3 - 2 * w_)
+                    G0 = g2b(hz[0]) + auge; A0 = g2b(hz[1]).normalized(); G1 = g2b(hz[2]) + auge; A1 = g2b(hz[3]).normalized()
+                    Rq = A0.rotation_difference(A1); Rw = Quaternion().slerp(Rq, w_).to_matrix()
+                    Gn = G + w_ * ((G1 + Rq.to_matrix() @ (G - G0)) - G)
+                    Rh = Rw @ Rh; G = Gn
+                    if HALTE_UA:
+                        # Rolle um den Stiel, damit die Hand (Handgelenk->Knöchel) in Unterarmrichtung HALTE_UA zeigt (Unterarm von rechts unten)
+                        ua = g2b(HALTE_UA).normalized(); best_ = None
+                        for k_ in range(0, 360, 5):
+                            Rr = Quaternion(A1, math.radians(k_)).to_matrix() @ (Rq.to_matrix() @ (Rw.inverted() @ Rh))
+                            c__ = Rr.col[1].normalized().angle(ua)
+                            if best_ is None or c__ < best_[0]: best_ = (c__, k_)
+                        kk = best_[1] if best_[1] <= 180 else best_[1] - 360
+                        Rh = Quaternion(A1, math.radians(kk * w_)).to_matrix() @ Rh
+                        if i == 0: print('HALTE-Rolle', c7, kk)
+                    W = G - Rh @ MI
             zi.matrix_world = Matrix.Translation(W) @ Rh.to_4x4()
             # Schulter vorziehen (Schlüsselbein), wenn die 7DtD-Hand sonst außer Reichweite ist (7DtD-Kamera sitzt hinter den Schultern)
             Lg = P['upperarm_' + s].length + P['lowerarm_' + s].length; cl = P['clavicle_' + s]; zug = 0.0

@@ -38,3 +38,7 @@ Die Rohdaten (Unity-YAML) liegen nur auf Lords PC unter `I:\LordSurvival\_quelle
 - `ROLL_FREI`/`RF_POL` (freie Handrolle je Bild) ausprobiert, verworfen (Handfläche zur Kamera).
 
 - R3b: Schläger (Bat) aus dem Paket genommen (Bild-QS: Unterarm-Netzriss bei TW 0,8–1,0, Handgelenk-Knick bei 0,5; braucht Twist-Knochen). Messwert stiel_arm_mm (Stielende–Handgelenk, Achsabstand) in mess.json.
+
+## R4 (9.12., Lord: „Griff/Handposition geht gar nicht“, Liste D-Zielbild)
+- `HALTE="Waffe=ref_g;ref_a;ziel_g;ziel_a|..."` (Godot-Kameraraum): 7DtD-Halte-Griff starr auf Zielgriff/-achse verschoben. Gewicht je Clipart: ruhe 1, ziehen 0→1, wegstecken 1→0, schlag/schwer 1 in den ersten/letzten `HALTE_F`=10 Bildern, dazwischen 0 (smoothstep). `HALTE_UA` = Rolle um den Stiel, damit die Hand in Unterarmrichtung (von rechts unten) zeigt. `HALTE_ART` erzwingt die Clipart für Einzeltests (lauf7 heißt den Clip ego_7d_test).
+- Ergebnis: alle Ruheclips Handgelenk 22°, Handfläche zur Kamera ≈ +0,6 (Liste D-Zielbild erlaubt bis +0,7 mit geschlossener Faust), Hand ganz im Bild. Trefferbilder unverändert. Werte in paket.sh.
