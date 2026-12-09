@@ -49,3 +49,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:35 Berlin: Maßstab R2b FREI, Auflage P1 vor Einbau: tafel_blick_nach_unten −65° Axt/Hammer-Ruhe. Ober-QS: Übergang Ruhe→Schlag (7,5°) als geblendet belegen.
 - 9.12. 11:37 Berlin: PR #73 R2 24a8beb7 (konfliktfrei; Delta Shader + SpielVorschau weg_test-Uniform) → Bild-QS (TA), Code-QS Delta.
 - 9.12. 11:37 Berlin: Regie R2b: tafel_blick_nach_unten_r2b geliefert (→ Maßstab bestätigen), Axt-Seitenphasen Clip pur ohne Riss → Riss vermutlich Spiel-IK linke Hand (Waffen prüft, Linke aus ego_7d-Beidhändern nehmen). Übergang Ruhe→Schlag: Spielbeleg vom Waffen-Designer.
+- 9.12. 11:37 Berlin: R2b Maßstab-Auflage erfüllt (Blick −65° ok) → R2b Bild+Maßstab FREI. #70 nächste Runde braucht: Einbau-Bild Glättung, Seitenbilder 0,7/0,85 Axt+Hammer ganze untere Hand, Übergang Ruhe→Schlag, R2b-Datei.
