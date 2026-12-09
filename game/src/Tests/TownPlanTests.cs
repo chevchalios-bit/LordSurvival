@@ -377,10 +377,16 @@ public static partial class TestRunner
         bool NearRect(Rect2 r, float tol) => segs.Any(x => { if (MathF.Min(x.a.DistanceTo(r.GetCenter()), x.e.DistanceTo(r.GetCenter())) > 80f + x.a.DistanceTo(x.e)) return false; int n = Math.Max(1, (int)(x.a.DistanceTo(x.e) / 0.5f)); for (int k = 0; k <= n; k++) { var p = x.a.Lerp(x.e, k / (float)n); float dx = MathF.Max(0, MathF.Max(r.Position.X - p.X, p.X - r.End.X)), dz = MathF.Max(0, MathF.Max(r.Position.Y - p.Y, p.Y - r.End.Y)); if (MathF.Sqrt(dx * dx + dz * dz) - (x.hw - 0.5f) <= tol) return true; } return false; });
         int doors = 0, doorBad = 0, gar = 0, garBad = 0, park = 0, parkBad = 0; string ex = ""; var parkGaps = new List<float>();
         foreach (var s in w.Settlements)
-            foreach (var b in s.Buildings.Where(x => x.Kind is not (BuildingKind.Barn or BuildingKind.Shed or BuildingKind.GasStation or BuildingKind.RestStop or BuildingKind.CityBlock)))
+            foreach (var b in s.Buildings.Where(x => x.Kind is not (BuildingKind.Barn or BuildingKind.Shed or BuildingKind.CityBlock)))
             {
+                // jeder Eingang, auch Tankstelle/Gewerbe ohne Türöffnung: dann Mitte der Zufahrtsseite (Bau/Welt R64)
                 var dr = b.Openings.FirstOrDefault(o => o.Door);
-                if (!dr.Door) continue;
+                if (!dr.Door)
+                {
+                    var fp0 = b.Plot; int sd0 = b.LotAccess >= 0 ? b.LotAccess : b.DoorSide;
+                    var o0 = sd0 switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) };
+                    dr = new Opening(fp0.GetCenter() + o0 * ((sd0 is 1 or 3 ? fp0.Size.X : fp0.Size.Y) / 2), o0, true);
+                }
                 doors++;
                 bool viaYard = w.Squares.Any(q => q.Kind is not (SquareKind.Wendehammer) && q.Rect.Grow(0.6f).HasPoint(dr.Pos + dr.Out * 1f) && NearRect(q.Rect, 1.5f));   // befestigter Hof/Parkplatz vor der Tür, an die Straße angeschlossen
                 if (!viaYard && !Ray(dr.Pos, dr.Out, 50f) && !NearRoad(dr.Pos + dr.Out * 1.5f, 3f)) { doorBad++; int bs = -1; for (int sd = 0; sd < 4 && bs < 0; sd++) { var oo = sd switch { 0 => new Vector2(0, -1), 1 => new Vector2(1, 0), 2 => new Vector2(0, 1), _ => new Vector2(-1, 0) }; if (Ray(b.Center, oo, 60f)) bs = sd; } if (ex.Length < 600) ex += $"{s.Type}/{b.Kind} Tür{b.DoorSide} frei{bs} pos{dr.Pos} plot{b.Plot} lot{b.Lot} sq{string.Join(",", w.Squares.Where(q => q.Rect.Grow(3f).HasPoint(dr.Pos)).Select(q => q.Kind + "" + q.Rect))}; "; }

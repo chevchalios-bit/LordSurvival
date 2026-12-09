@@ -663,11 +663,11 @@ public sealed partial class WorldGen
         }
     }
 
-    private void FaceRoads31()
+    private void FaceRoads31(bool gasOnly = false)
     {
         _faceSegs = null;
-        foreach (var s in Settlements.Where(x => x.Type is not (SettlementType.Town or SettlementType.City)))
-            foreach (var b in s.Buildings.Where(x => x.Kind is not (BuildingKind.Barn or BuildingKind.Shed or BuildingKind.GasStation or BuildingKind.RestStop)))
+        foreach (var s in Settlements.Where(x => gasOnly || x.Type is not (SettlementType.Town or SettlementType.City)))
+            foreach (var b in s.Buildings.Where(x => x.Kind is not (BuildingKind.Barn or BuildingKind.Shed) && (!gasOnly || x.Kind is BuildingKind.GasStation or BuildingKind.RestStop)).ToList())   // Tankstellen und Gewerbe auch (Bau/Welt R64)
             {
                 var fp = b.Plot;
                 Vector2 SideMid(int sd) => sd switch { 0 => new Vector2(fp.GetCenter().X, fp.Position.Y), 1 => new Vector2(fp.End.X, fp.GetCenter().Y), 2 => new Vector2(fp.GetCenter().X, fp.End.Y), _ => new Vector2(fp.Position.X, fp.GetCenter().Y) };
@@ -693,7 +693,7 @@ public sealed partial class WorldGen
                     bool Blocked(List<Vector2> pts)
                     {
                         for (int k = 0; k + 1 < pts.Count; k++)
-                            for (float u = 0; u <= 1f; u += 0.02f) { var q = pts[k].Lerp(pts[k + 1], u); if (Settlements.Any(t => t.Buildings.Any(o => o != b && o.Plot.Grow(1.0f).HasPoint(q))) || Wet(q)) return true; }
+                            for (float u = 0; u <= 1f; u += 0.02f) { var q = pts[k].Lerp(pts[k + 1], u); if (Settlements.Any(t => t.Buildings.Any(o => o != b && !(b.Lot.Size != Vector2.Zero && b.Lot.Intersects(o.Plot)) && o.Plot.Grow(1.0f).HasPoint(q))) || Wet(q)) return true; }   // Nebenbauten im eigenen Grundstück (Tankstellendach, Raststätte) sperren nicht
                         return false;
                     }
                     List<Vector2> route = null;
