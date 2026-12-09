@@ -182,6 +182,7 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
 - Fehlender Punkt ohne Begründung = P1. Wirkt das Bild trotz erfüllter Zahlen steril = P1 (Bild-QS, Lords Urteil zählt).
 
 - S-Treppe (Lord 8.12. 20:26/20:27, Nachtrag R): jede Treppe endet auf dem Boden (Spalt ≤ 2 cm, auch am Hang und in jedem Zustand), liegt an Wand/Veranda/Sockel an, Unterbau bis Boden, Stufenmaß wie Vorbild-Blockraster (Schrittmaß 59–65 cm nur Richtwert P2), ragt nicht unnatürlich ab (Hang: Podest/Sockel); Code-Test je Art + Seitenbild auf Bodenhöhe; Verstoß = P1.
+- S-Anschluss (Lord 9.12. 05:50, Nachtrag S): Zäune, Geländer, Brüstungen, Mauern und Leisten sind an jeder Ecke, jedem Richtungswechsel, Tor/Pforte und Wandanschluss geschlossen verbunden (Eckpfosten/Eckstück, Spalt ≤ 2 cm, keine überstehenden oder offenen Enden). Pflichtbild: Draufsicht oder Rundumbild aller Ecken + Nahbild je Eckart. Bau/Welt misst, Bild-QS sieht. Verstoß = P1.
 
 ## H. Audio (Klang, Musik)
 - [ ] Lizenz: Paket, Verkäufer, Fab-Link und Lizenz in LIZENZEN.md. Keine KI-Stimmen ohne Rechte, keine Markennamen in Sprachaufnahmen.
