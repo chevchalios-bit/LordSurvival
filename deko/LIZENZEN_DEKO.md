@@ -1,6 +1,6 @@
 # LIZENZEN_DEKO – Deko-Teile (Probe 1–3)
 
-Stand 08.12.2026, erzeugt von `_quellen/deko/_werkzeug/lizenz_patch.py`. 129 Teile, davon 3 rot. Felder `lizenz_art`, `lizenz_rot`, `lizenz_beleg` stehen auch in jeder Teil-JSON.
+Stand 08.12.2026, erzeugt von `_quellen/deko/_werkzeug/lizenz_patch.py`. 171 Teile, davon 3 rot. Felder `lizenz_art`, `lizenz_rot`, `lizenz_beleg` stehen auch in jeder Teil-JSON.
 
 Regeln: Poly Haven/ambientCG = CC0. Fab-Inhalte = Fab Standard (Spiel ja, Rohdateien nicht weitergeben). Eigenbauten mit Megascans-Texturen erben Fab Standard (geprüft per Bildliste jeder .blend). Rot = „nur Unreal“ oder ungeklärt: vor Weitergabe ersetzen.
 
@@ -11,11 +11,25 @@ Regeln: Poly Haven/ambientCG = CC0. Fab-Inhalte = Fab Standard (Spiel ja, Rohdat
 | ast_trocken | Poly Haven dry_branches_medium_01 | CC0 | nein |
 | bierflasche_liegend | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bierflasche_stehend | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bierflasche_stehend_v01 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bierflasche_stehend_v02 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bierflasche_stehend_v03 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bierflasche_zerbrochen | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_gefallen | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_gefallen_v01 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_gefallen_v02 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_gross | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_gross_v01 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_gross_v02 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_gross_v03 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_klein | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_klein_v01 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_klein_v02 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_klein_v03 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bilderrahmen_mittel | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_mittel_v01 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_mittel_v02 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| bilderrahmen_mittel_v03 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | blech_rost | Megascans (Fab) | Fab Standard | nein |
 | brennholzstapel_1m | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | brennholzstapel_2m | Eigenbau + Megascans-Texturen | Fab Standard | nein |
@@ -26,10 +40,26 @@ Regeln: Poly Haven/ambientCG = CC0. Fab-Inhalte = Fab Standard (Spiel ja, Rohdat
 | bretter_vernagelt_09 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | bretter_vernagelt_12 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | buch_liegend | Eigenbau | CC0 | nein |
+| buch_liegend_v01 | Eigenbau | CC0 | nein |
+| buch_liegend_v02 | Eigenbau | CC0 | nein |
+| buch_liegend_v03 | Eigenbau | CC0 | nein |
+| buch_liegend_v04 | Eigenbau | CC0 | nein |
 | buch_offen | Eigenbau | CC0 | nein |
+| buch_offen_v01 | Eigenbau | CC0 | nein |
+| buch_offen_v02 | Eigenbau | CC0 | nein |
+| buch_offen_v03 | Eigenbau | CC0 | nein |
 | buecherstapel | Eigenbau | CC0 | nein |
+| buecherstapel_v01 | Eigenbau | CC0 | nein |
+| buecherstapel_v02 | Eigenbau | CC0 | nein |
+| buecherstapel_v03 | Eigenbau | CC0 | nein |
 | dose_eingedrueckt | Eigenbau | CC0 | nein |
 | dose_heil | Eigenbau | CC0 | nein |
+| dose_heil_v01 | Eigenbau | CC0 | nein |
+| dose_heil_v02 | Eigenbau | CC0 | nein |
+| dose_heil_v03 | Eigenbau | CC0 | nein |
+| dose_heil_v04 | Eigenbau | CC0 | nein |
+| dose_heil_v05 | Eigenbau | CC0 | nein |
+| dose_heil_v06 | Eigenbau | CC0 | nein |
 | dose_platt | Eigenbau | CC0 | nein |
 | eimer_holz | Poly Haven wooden_bucket_01 | CC0 | nein |
 | einmachglas | Eigenbau + Megascans-Texturen | Fab Standard | nein |
@@ -108,8 +138,17 @@ Regeln: Poly Haven/ambientCG = CC0. Fab-Inhalte = Fab Standard (Spiel ja, Rohdat
 | teller | Eigenbau | CC0 | nein |
 | teller_zerbrochen | Eigenbau | CC0 | nein |
 | teppich_gross | Eigenbau | CC0 | nein |
+| teppich_gross_v01 | Eigenbau | CC0 | nein |
+| teppich_gross_v02 | Eigenbau | CC0 | nein |
 | teppich_klein | Eigenbau | CC0 | nein |
+| teppich_klein_v01 | Eigenbau | CC0 | nein |
+| teppich_klein_v02 | Eigenbau | CC0 | nein |
+| teppich_laeufer_v01 | Eigenbau | CC0 | nein |
+| teppich_laeufer_v02 | Eigenbau | CC0 | nein |
+| teppich_laeufer_v03 | Eigenbau | CC0 | nein |
 | topf_emailliert | Poly Haven pot_enamel_01 | CC0 | nein |
+| topfpflanze_geranie | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| topfpflanze_kaktus | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | topfpflanze_trocken | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | topfpflanze_verwildert | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | trittplatte_beton_40 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
@@ -125,6 +164,9 @@ Regeln: Poly Haven/ambientCG = CC0. Fab-Inhalte = Fab Standard (Spiel ja, Rohdat
 | werkzeugkiste_zu | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | wodkaflasche_liegend | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | wodkaflasche_stehend | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| wodkaflasche_stehend_v01 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| wodkaflasche_stehend_v02 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
+| wodkaflasche_stehend_v03 | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | wodkaflasche_zerbrochen | Eigenbau + Megascans-Texturen | Fab Standard | nein |
 | zeitung_offen | Eigenbau | CC0 | nein |
 | zeitungsstapel | Eigenbau | CC0 | nein |
