@@ -117,11 +117,36 @@ def lokale(WB):
     for n in order:
         e=ELT[n]; L[n]=G[n] if (e is None or e not in G) else np.linalg.inv(G[e])@G[n]
     return L,G
+import os
+ANSICHT=os.environ.get('ANSICHT')=='1'; ELO=float(os.environ.get('ELO','-12')); EHI=float(os.environ.get('EHI','8')); SIG=float(os.environ.get('SIG','6')); EHIB=float(os.environ.get('EHIB','-2'))
+VERS=np.array([float(x) for x in os.environ.get('VERS','0,0,0').split(',')])
 anims=[]
 for cn in CLIPS:
     cl=unity.clip(Q+f'clips/{cn}.anim'); dauer=cl['stop']-cl['start']
     ts=np.arange(0,int(round(dauer*FPS))+1)/FPS+cl['start']
-    fr=[lokale(beid(bwelt(cl,t)) if cn in BEID else bwelt(cl,t))[0] for t in ts]
+    LG=[lokale(beid(bwelt(cl,t)) if cn in BEID else bwelt(cl,t)) for t in ts]
+    fr=[l for l,g in LG]
+    if ANSICHT:
+        ZMIN=float(os.environ.get('ZMIN','0.32')); AZ=float(os.environ.get('AZ','30'))
+        from scipy.ndimage import gaussian_filter1d
+        dz=[];th=[];yw=[];el=[]
+        for l,g in LG:
+            p=g['Waffe7R'][:3,3].copy(); d_=max(0.0,ZMIN-(-p[2])); dz.append(d_)
+        dz=gaussian_filter1d(np.array(dz),SIG,mode='nearest')
+        for k,(l,g) in enumerate(LG):
+            ps=[g['Waffe7R'][:3,3]+[0,0,-dz[k]]]+([g['Waffe7L'][:3,3]+[0,0,-dz[k]]] if cn in BEID else [])
+            hs=[np.degrees(np.arctan2(p[1],-p[2])) for p in ps]; r=hs[0]; lo=min(hs); el.append(r)
+            eh=EHIB if cn in BEID else EHI
+            t_=float(np.clip(r,ELO,eh)-r)
+            if lo+t_<ELO: t_=max(t_,min(ELO-lo,eh-r))
+            th.append(t_)
+            az=np.degrees(np.arctan2(ps[0][0],-ps[0][2])); yw.append(float(np.clip(az,-AZ,AZ)-az))
+        el=np.array(el); th=gaussian_filter1d(np.array(th),SIG,mode='nearest'); yw=gaussian_filter1d(np.array(yw),SIG,mode='nearest')
+        print(cn,'rechte Hand nachher',(el+th).min().round(1),(el+th).max().round(1),'vor',dz.max().round(2),'Gier',yw.min().round(1),yw.max().round(1))
+        wurz=[n for n in order if ELT[n] is None or ELT[n] not in ASK]
+        for k,(l,g) in enumerate(LG):
+            V=np.eye(4); V[:3,:3]=Rot.from_euler('yx',[-yw[k],th[k]],degrees=True).as_matrix(); V[:3,3]=V[:3,:3]@np.array([0,0,-dz[k]])+VERS
+            for n in wurz: l[n]=V@l[n]
     anims.append((cn,ts-ts[0],fr))
     print(cn,len(ts),'Bilder', 'Dauer',round(dauer,3))
 rest=anims[0][2][0]
