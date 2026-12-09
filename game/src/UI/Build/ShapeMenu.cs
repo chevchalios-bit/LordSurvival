@@ -66,7 +66,8 @@ public partial class ShapeMenu : UiWindow
     };
     /// <summary>Ab so vielen Formen zeigt das Raster nur das gewählte Material (sonst zu viele Felder).</summary>
     private const int WideLimit = 16;
-    public static readonly Color[] MatColors = { new("9a6b45"), new("8a8f94"), new("9a9a92"), new("a85a40"), new("c8c0a8"), new("5a6a7a"), new("6a7078") };
+    public static readonly Color[] MatColors = { new("9a6b45"), new("8a8f94"), new("9a9a92"), new("a85a40"), new("c8c0a8"), new("5a6a7a"), new("6a7078"),
+        new("c9a98e"), new("7a5236"), new("d8d2b8"), new("3c3a38") };   // Tapete, Vertäfelung, HolzGestrichen, Schindel (BMat 7–10; Länge = BMat-Werte, BlockCatalogTest prüft)
 
     private readonly IShapeHost _h;
     private BShape _shape;
