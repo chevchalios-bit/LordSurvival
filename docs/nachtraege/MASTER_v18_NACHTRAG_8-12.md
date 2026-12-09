@@ -96,3 +96,8 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - Endfreigabe gilt nur für den genannten Commit. Merge-Prüfung bleibt Pflicht: merge-tree (first-parent) gegen den freigegebenen Commit, kein Beifang; Abweichung = Revert.
 - Ausdrückliche Abnahmen durch Lord selbst bleiben bestehen (z. B. Musterhaus: Merge erst nach Lords Abnahme). Löschen von Discord-Nachrichten und andere nicht rückholbare Schritte außerhalb des Repos brauchen weiter Lords eigenes Ja.
 - Punkt 3: dauerhafte PC-Erlaubnis für Epic Launcher und Blender in der Claude-App (Lord), ändert keine QS-Regel.
+
+## S9 Weltrand wie 7 Days (Lord 9.12. 10:15 UTC „Klingt gut“ auf Welt-Plan plan_weltrand/PLAN.md)
+- Keine Randwand: Gelände läuft in den letzten 256 m flach aus (Böschung ≤1:1, Täler offen nach außen), dahinter Fernkulisse bis zum Horizont, Sichtgrenze über Dunst (ls-gen-3.2; 2.5–3.1 bleiben bit-gleich).
+- Strahlungszone 128 m vor dem Rand: Schaden steigt quadratisch bis 20/s an der harten Grenze, Schub zur Mitte bis 3 m/s (unter Gehgeschwindigkeit), Meldung alle 6 s; harte Grenze (KeepInWorld) 40 m vor dem Rand bleibt.
+- Später nach Grundgerüst: Strahlungsanzeige im HUD (UI), Geigerzähler-Klang (Sound), Dunst/Farbstich der Zone (TA).

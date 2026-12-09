@@ -55,3 +55,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 11:39 Berlin: Bild-QS Regie-Seitenbilder untere Hand (Clip pur) FREI: Regie-Stand an beiden Axt-P1 sauber. #70 bleibt gesperrt bis Einbau-Bild (Spiel-IK + geglättetes glb).
 - 9.12. 11:46 Berlin: PR #74 ls-gen-3.2 Weltrand (b96db1c0, konfliktfrei, 5 Dateien): Bau/Welt R66 FREI (Randsteilheit 0,92 statt 10,72). Kein Abstandsfilter für 3.1 (Entwicklungsstand), neue Welten 3.2 Standard. → Code-QS, Bild-QS.
 - 9.12. 11:47 Berlin: PR #74 GESPERRT (Bild-QS P1 Landzunge Zahnmuster Steilküste). Altfehler P1 grauer Hangfleck (Welt/TA, eigener Punkt). P2 Wasserlinie, Gegenküste.
+- 9.12. 11:53 Berlin: Weltrand-Strahlung (Spiel, claude/weltrand-strahlung aff0598d, 3 Dateien +74, konfliktfrei): Nachtrag S9 eingetragen (Quelle Lord 10:15Z „Klingt gut“ auf Welt-Plan). Warte Code-QS + Leistungsprüfer. QS_CHECK ohne eigenen Abschnitt V → nachreichen.
