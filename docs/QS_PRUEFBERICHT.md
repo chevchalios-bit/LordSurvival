@@ -41,3 +41,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 12:55 Berlin: #70 551d7602 (Daumen R2g, Naht-Lagen aus Regie-Netz) → Bild-QS (von Waffen), Maßstab, Code-QS Delta.
 - 9.12. 12:56 Berlin: #70 551d7602 GESPERRT (Bild-QS P1 Axt seitlich 0,53/0,75 Einstiche Daumenansatz; Keil weg). Maßstab FREI.
 - 9.12. 13:00 Berlin: ENDFREIGABE PR #78 Bewehrung 911344a7 (Code-QS FREI 722e9807, Delta nur QS_CHECK, P frei, konfliktfrei). Kein Bild → kein Discord.
+- 9.12. 13:00 Berlin: #77 R2 0572c403 Bild-QS FREI (Schlaglöcher). Endfreigabe braucht: PC-Messwert, Fernbild/Flimmer-Clip, 7D-Land-/Ortsstraßen-Vergleich.
