@@ -24,6 +24,8 @@ internal static class Musterhaus
 
     /// <summary>Vorschau: ein vorhandenes Wohnhaus der Welt zum Musterhaus umbauen (Lage, Gelände, Grundstück bleiben).</summary>
     public static int OrigDoorSide = -1;
+    /// <summary>Länge der Zufahrt vom Zaun bis zum Straßenrand (m), −1 = keine Straße in 12 m (S-Straße).</summary>
+    public static float ZufahrtLaenge = -1;
     public static void Prepare(Building b)
     {
         b.Size = new Vector2(W, D);
@@ -424,6 +426,22 @@ internal static class Musterhaus
         for (float z = fz1 + 0.4f; z > 1f; z -= 1.0f)
             for (float x = -3f; x < -0.4f; x += 1.0f)
                 if (((int)(z * 7 + x * 3)) % 3 == 0) Lit(x + 0.5f, z, new Vector3(0.9f, 0.015f, 0.9f), "Kies", Mat.Roof);
+        // S-Straße (Lord 9.12.): Einfahrt bis an den Straßenrand verlängern (Kies und Fahrspuren vor dem Zaun), höchstens 12 m
+        {
+            bool OnRoad(Vector2 v) => w.Roads.Any(rd => Enumerable.Range(1, rd.Points.Count - 1).Any(i =>
+            {
+                var a0 = rd.Points[i - 1]; var dd = rd.Points[i] - a0;
+                float t = dd.LengthSquared() < 1e-4f ? 0 : Math.Clamp((v - a0).Dot(dd) / dd.LengthSquared(), 0, 1);
+                return (a0 + dd * t).DistanceTo(v) < rd.Width / 2;
+            }));
+            float zEnd = fz1 + 1;
+            while (zEnd < fz1 + 13 && !OnRoad(V(-1.5f, zEnd + 0.3f))) zEnd += 0.5f;
+            ZufahrtLaenge = zEnd < fz1 + 13 ? zEnd - (fz1 + 1) : -1;
+            for (float z = fz1 + 1.4f; z < zEnd + 0.6f; z += 1.0f)
+                for (float x = -3f; x < -0.4f; x += 1.0f)
+                    Lit(x + 0.5f, z, new Vector3(0.9f, 0.015f, 0.9f), "Kies", Mat.Roof);
+            if (zEnd > fz1 + 1.4f) { Bew("erde", -2.6f, (fz1 + 1 + zEnd) / 2, zEnd - fz1 - 0.4f, 0.55f, 1f, 0f); Bew("erde", -1.2f, (fz1 + 1 + zEnd) / 2, zEnd - fz1 - 0.4f, 0.55f, 1f, 0f); }
+        }
         Prop(-0.5f, 8.3f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
         Prop(-0.5f, 7.4f, new Vector3(0.6f, 1.0f, 0.6f), "Muelltonne", Mat.Steel);
         Lit(-1.2f, 7.9f, new Vector3(0.5f, 0.45f, 0.45f), "Muellsack", Mat.Carpet);

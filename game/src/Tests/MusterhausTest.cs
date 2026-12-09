@@ -16,6 +16,7 @@ public static class MusterhausTest
     {
         var res = new List<(string, bool, string)>();
         var dbg = new List<string>();
+        int noRoad = 0; float maxZuf = 0;
         int n = 0, bad = 0, fire = 0, felder = 0; float fuss = 0, eck = 0; int enden = 0; var fails = new List<string>();
         var keepPlinth = PoiBlocks.PreviewPlinth; PoiBlocks.PreviewPlinth = null;
         try
@@ -40,6 +41,7 @@ public static class MusterhausTest
                     bool free = !p.Cells.ContainsKey(fc) && !p.Cells.ContainsKey(oc) && p.Cells.ContainsKey((fc.Item1, p.Yg - 1, fc.Item3))
                         && !p.Props.Any(pr => new Aabb(pr.c - pr.s / 2, pr.s).Intersects(box));
                     if (free) fire++;
+                    if (Musterhaus.ZufahrtLaenge < 0) noRoad++; else maxZuf = MathF.Max(maxZuf, Musterhaus.ZufahrtLaenge);
                     bool ok = z.enden == 0 && z.fuss <= 0.02f && z.eck <= 0.02f && z.ecken == 4 && free;
                     if (!ok) { bad++; fails.Add($"{seed}/{s.Name}#{i}: Ecken {z.ecken}, Enden {z.enden}, Fuß {z.fuss:0.00}, Eck {z.eck:0.00}, Brennzelle frei {free}"); }
                 }
@@ -49,7 +51,7 @@ public static class MusterhausTest
         res.Add(("Musterhaus Zaun: Ecken geschlossen, keine offenen Enden, Fuß ≤ 2 cm (echtes Gelände)", n >= 3 && bad == 0 && enden == 0 && fuss <= 0.02f && eck <= 0.02f,
             $"{n} Bauplätze in 3 Seeds, {felder} Felder, Fußspalt max {fuss * 100:0} cm, Eckspalt max {eck * 100:0} cm, offene Enden {enden}{(fails.Count > 0 ? "; " + string.Join("; ", fails.Take(3)) : "")}"));
         res.Add(("Musterhaus Brennzelle 1 × 1 × 1 m frei (S-Feuerstelle)", n >= 3 && fire == n, $"{fire} von {n} frei"));
-        res.Add(("Musterhaus-Bauplätze mit Straße vor der Haustür vorhanden (S-Straße)", n >= 3, $"{n} Bauplätze mit nächster Straße an der Türseite geprüft; Einbau in die Welt erst mit LotAccess (Stadtplaner ae1fe3fd)"));
+        res.Add(("Musterhaus: Haustürseite zur Straße, Einfahrt bis an die Straße (S-Straße)", n >= 3 && noRoad == 0, $"{n} Bauplätze mit nächster Straße an der Türseite, Zufahrt vor dem Zaun max {maxZuf:0.0} m, ohne Anschluss {noRoad}; Einbau in die Welt erst mit LotAccess (Stadtplaner ae1fe3fd)"));
         return res;
     }
 }
