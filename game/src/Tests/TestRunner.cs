@@ -130,6 +130,7 @@ public static partial class TestRunner
         Run(SmokeRuleTest);
         Run(SurvivalRatesTest);
         Run(SurvivalSaveTest);
+        Run(EdgeRadiationTest);
         Run(StationFootprintTest);
         Run(CraftMaxCountTest);
         Run(SetActiveCacheTest);
@@ -1546,6 +1547,21 @@ public static partial class TestRunner
                 $"1 Tag: Essen {s.Food:0.0} (50), Wasser {s.Water:0.0} (33,3); 60 s ohne Essen {st.Health:0.0} HP (85), ohne Wasser {dr.Health:0.0} HP (73); Wiedereinstieg {r.Health}/{r.Stamina}/{r.Food}/{r.Water}, Zustände {r.Effects.Count}, Schutz {r.Protect} s");
         }
         finally { GameRules.HungerRate = hr; GameRules.ThirstRate = tr; }
+    }
+
+    private static void EdgeRadiationTest()
+    {
+        // Weltrand wie 7 Days (Lord 9.12. 10:15): Strahlung ab 128 m vor dem Rand, quadratisch, an der harten Grenze (40 m) voll
+        float half = 1536f;
+        float l200 = Player.RadLevel(200), l128 = Player.RadLevel(128), l100 = Player.RadLevel(100), l60 = Player.RadLevel(60), l40 = Player.RadLevel(40), l0 = Player.RadLevel(0);
+        bool shape = l200 == 0 && l128 == 0 && l100 > 0 && l100 < l60 && l60 < l40 && l40 == 1f && l0 == 1f;
+        bool dist = Player.RadDistance(new Godot.Vector3(1500, 0, 20), half) == 36f && Player.RadDistance(new Godot.Vector3(-10, 0, -1436), half) == 100f;
+        // Zeit bis zum Tod bei voller Gesundheit: an der Grenze ~5 s, bei 100 m deutlich länger, innen nie
+        float Death(float d) { var sv = new Survival(); float t = 0; while (!sv.Dead && t < 600) { sv.Damage(Player.RadDpsMax * Player.RadLevel(d) * 0.1f); t += 0.1f; } return t; }
+        float tHard = Death(40), t100 = Death(100), tIn = Death(300);
+        bool dmg = tHard is > 4.5f and < 5.5f && t100 > 30f && tIn >= 600f;
+        Check("Weltrand: Strahlungszone 128 m, Schaden steigt zum Rand, harte Grenze voll", shape && dist && dmg,
+            string.Format(De, "Stufe 100 m {0:0.00}, 60 m {1:0.00}, 40 m {2:0.00}; Tod an der Grenze nach {3:0.0} s, bei 100 m nach {4:0} s, innen nie", l100, l60, l40, tHard, t100));
     }
 
     private static void SurvivalSaveTest()

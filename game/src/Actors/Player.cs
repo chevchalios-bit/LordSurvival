@@ -300,6 +300,7 @@ public partial class Player : CharacterBody3D
         float camH = _slideT > 0 ? 0.72f : _crouch ? 0.80f : 1.66f;   // Maßstab M-01: Auge geduckt ~0,80 m
         _eyeY = Mathf.Lerp(_eyeY, camH + (nowFloor ? MathF.Sin(_bob * 2f) * 0.025f * Math.Min(1f, hv / 4f) : 0), Math.Clamp(dt * 12f, 0, 1));
 
+        RadiationStep(dt);
         KeepInWorld();
         if (Input.IsActionJustPressed(LordSurvival.Core.SN.S("angriff")) && Input.MouseMode == Input.MouseModeEnum.Captured) Attack();
         if (!BuildMode && InputMap.HasAction(LordSurvival.Core.SN.S("nachladen")) && Input.IsActionJustPressed(LordSurvival.Core.SN.S("nachladen"))) Reload();
@@ -612,6 +613,34 @@ public partial class Player : CharacterBody3D
     }
 
     public float WorldHalf = 1536f;
+
+    // ---- Weltrand wie 7 Days (Lord 9.12. 10:15, Welt ls-gen-3.2): Strahlungszone vor dem Rand, Schaden und Zurückdrängen, KeepInWorld bleibt harte Grenze
+    public const float RadZone = 128f, RadHard = 40f, RadDpsMax = 20f, RadPushMax = 3f;
+    /// <summary>Stärke der Randstrahlung 0..1 aus dem Abstand zum Weltrand (0 ab 128 m, 1 an der harten Grenze 40 m), quadratisch ansteigend.</summary>
+    public static float RadLevel(float distToEdge)
+    {
+        float t = Math.Clamp((RadZone - distToEdge) / (RadZone - RadHard), 0f, 1f);
+        return t * t;
+    }
+    public static float RadDistance(Vector3 p, float half) => half - MathF.Max(MathF.Abs(p.X), MathF.Abs(p.Z));
+    private float _radMsg;
+    /// <summary>Aktuelle Randstrahlung 0..1 (für Anzeige/Klang).</summary>
+    public float Radiation { get; private set; }
+
+    /// <summary>Randstrahlung: Schaden je Sekunde bis 20 und Schub zur Weltmitte bis 3 m/s (ohne Belegung).</summary>
+    private void RadiationStep(float dt)
+    {
+        var p = GlobalPosition;
+        float lv = RadLevel(RadDistance(p, WorldHalf));
+        Radiation = lv;
+        if (lv <= 0f) { _radMsg = 0f; return; }
+        if (!Surv.Dead) Surv.Damage(RadDpsMax * lv * dt);
+        // Schub zur Mitte auf der Achse, die dem Rand am nächsten ist
+        Vector3 push = MathF.Abs(p.X) >= MathF.Abs(p.Z) ? new Vector3(-MathF.Sign(p.X), 0, 0) : new Vector3(0, 0, -MathF.Sign(p.Z));
+        GlobalPosition = p + push * (RadPushMax * MathF.Sqrt(lv) * dt);
+        _radMsg -= dt;
+        if (_radMsg <= 0f) { Message?.Invoke("Strahlung! Hier endet das Land, kehr um."); _radMsg = 6f; }
+    }
     public Func<float, float, float> GroundHeight;
 
     /// <summary>Weltgrenze und Rettung bei Fall durch den Boden.</summary>
