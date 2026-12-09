@@ -14,7 +14,8 @@ namespace LordSurvival.World;
 /// Fester Entwurf (kein Zufall außer Streugut), Grundfläche 8 × 10 m, Tür vorn (+z). Nur Vorschau (LS_POI=Muster), Generator unberührt.
 ///
 /// Erdgeschoss (lokal x 0–8, z 0–10, vorn z = 10): vorn links Küche/Essen (x 0–4, z 5–10), vorn rechts Flur mit Treppe (x 4–8, z 5–10),
-/// hinten Wohnzimmer über die ganze Breite (z 0–5) mit Kamin am Giebel. Obergeschoss: vorn links Bad, vorn rechts Flur, hinten Schlafzimmer.
+/// hinten Wohnzimmer über die ganze Breite (z 0–5) mit Kamin am Giebel. Obergeschoss (Lord 9.12. „Räume passen zum Haus“): vorn rechts Flur mit Treppe, davon links ein Querflur (z 5–7), vorn links Bad (z 7–10),
+/// hinten Elternschlafzimmer links und Kinderzimmer rechts (je 3,75 × 4,75 m), jedes Zimmer mit eigener Tür vom Flur, kein Durchgangszimmer.
 /// </summary>
 internal static class Musterhaus
 {
@@ -56,7 +57,7 @@ internal static class Musterhaus
         (W, 2, new(1, 0)),                       // Wohnzimmer (Flurwand rechts ohne Fenster: dort läuft die Treppe, Bau/Welt R59)
         (2, 0, new(0, -1)),                      // Wohnzimmer hinten
     };
-    static readonly (int x, int z)[] UpperWindows = { (2, D), (6, D), (0, 7), (0, 2), (W, 2), (W, 7), (2, 0), (6, 0) };
+    static readonly (int x, int z)[] UpperWindows = { (2, D), (6, D), (0, 8), (0, 2), (W, 2), (W, 7), (2, 0), (6, 0) };   // Westfenster vorn ins Bad (z 8), nicht in die Querwand z 7
 
     public static void Design(WorldGen w, Building b, Plan p, Rng r)
     {
@@ -105,16 +106,19 @@ internal static class Musterhaus
         // Innenwände Erdgeschoss: z = 5 quer (Türen x 2 Küche→Wohnen, x 6 Flur→Wohnen), x = 4 längs vorn (Tür z 6 Küche↔Flur)
         InnerLine(p, Y, true, 5, 1, W - 1, new[] { 2, 6 }, BMat.Tapete);
         InnerLine(p, Y, false, 4, 6, D - 1, new[] { 6 }, BMat.Vertaefelung);
-        // Obergeschoss: z = 5 quer (Tür x 6 Flur→Schlafzimmer), x = 4 längs vorn (Tür z 6 Flur→Bad)
-        InnerLine(p, Up, true, 5, 1, W - 1, new[] { 6 }, BMat.Tapete);
+        // Obergeschoss (Lord 9.12.: sinnvoller Grundriss, 2 Schlafzimmer + Flur + Bad): z = 5 quer (Türen x 2 Querflur→Elternschlafzimmer,
+        // x 6 Flur→Kinderzimmer), x = 4 längs hinten (trennt die Schlafzimmer) und vorn (Durchgang z 6 Flur→Querflur), z = 7 quer links (Tür x 3 Querflur→Bad)
+        InnerLine(p, Up, true, 5, 1, W - 1, new[] { 2, 6 }, BMat.Tapete);
+        InnerLine(p, Up, false, 4, 1, 4, Array.Empty<int>(), BMat.Tapete);
         InnerLine(p, Up, false, 4, 6, D - 1, new[] { 6 }, BMat.Tapete);
+        InnerLine(p, Up, true, 7, 1, 3, new[] { 3 }, BMat.Tapete);
         // Unter Innenwänden und Türen im OG lag kein Boden (Innenwand ersetzt die Bodenplatte der Zelle): Spalt 0,375 m je Seite = „Bodenstufe“
         // (Bau/Welt R59b). Bodenplatte als Zusatzteil in diese Zellen.
         for (int x = p.X0 + 1; x < p.X1; x++)
             for (int z = p.Z0 + 1; z < p.Z1; z++)
                 if (!stairHole.Contains((x, z)) && (!p.Cells.TryGetValue((x, Up, z), out var uc) || uc.Shape != UpperFloor))
                     p.Extra.Add(((x, Up, z), new Cell(UpperFloor, BMat.Holz, StripRot(0), Part.Decke)));
-        foreach (var (lx, lz, y, alongX) in new[] { (2, 5, Y, true), (6, 5, Y, true), (4, 6, Y, false), (6, 5, Up, true), (4, 6, Up, false) })
+        foreach (var (lx, lz, y, alongX) in new[] { (2, 5, Y, true), (6, 5, Y, true), (4, 6, Y, false), (6, 5, Up, true), (2, 5, Up, true), (3, 7, Up, true) })   // OG x 4/z 6 = offener Durchgang Flur→Querflur
         {
             var (x, z) = L(lx, lz);
             p.Leaves.Add((new Vector2(x + 0.5f, z + 0.5f), alongX ? new Vector2(0, 1) : new Vector2(1, 0), y, true));
