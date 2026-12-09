@@ -71,7 +71,8 @@ public sealed class BaseBuilder
     public static int Span(BMat m) => m switch { BMat.Holz => 3, BMat.Blech => 5, BMat.Ziegel => 2, BMat.Putz or BMat.Tapete => 2, BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => 3, BMat.Stahl => 6, BMat.Stahlbeton => 5, _ => 4 };
     /// <summary>Haltbarkeit (Trefferpunkte) je Baustoff, abgeleitet aus dem Vorbild (Lord 8.12.: materials.xml *_shapes): Holz 500 (Mwood_shapes),
     /// Blech 1.000 (Mmetal_shapes), Ziegel 1.200 (Mbrick_shapes), Putz 500 (Mstone_shapes), Beton 5.000 (Mconcrete_shapes),
-    /// Stahlbeton 5.000 (MrConcrete_shapes), Stahl 10.000 (Msteel_shapes). Wie im Vorbild gilt der Wert für jede Form des Baustoffs.</summary>
+    /// Stahlbeton 5.000 (MrConcrete_shapes), Stahl 10.000 (Msteel_shapes). Musterhaus 8.12.: Tapete = Putz (Mstone), Vertäfelung/Stülpschalung/Schindel = Holz (Mwood).
+    /// Wie im Vorbild gilt der Wert für jede Form des Baustoffs.</summary>
     public static float MatHp(BMat m) => m switch { BMat.Holz => 500f, BMat.Blech => 1000f, BMat.Ziegel => 1200f, BMat.Putz or BMat.Tapete => 500f, BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => 500f, BMat.Beton => 5000f, BMat.Stahlbeton => 5000f, BMat.Stahl => 10000f, _ => 500f };
     public static float MaxHp(BShape s, BMat m) => MatHp(m);
     /// <summary>Werte bis Spielstand-Format 3 (nur für die Umrechnung alter Stände).</summary>

@@ -70,8 +70,12 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     {
         if (_dialogOpen) CloseDialog();
         _window = c;
-        _uiLayer.AddChild(c);
+        long th = System.Diagnostics.Stopwatch.GetTimestamp();
         if (_hud.View != null) _hud.View.Visible = false;   // QS-A28: keine Meldungen durch das Fenster
+        HudHideMs = (System.Diagnostics.Stopwatch.GetTimestamp() - th) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        if (c.GetParent() == _uiLayer && c is UI.Kit.UiWindow kw) { _uiLayer.MoveChild(c, -1); kw.Reopen(); }   // wiederverwendetes Fenster
+        else if (c.GetParent() == _uiLayer && c is CraftWindow cw) { _uiLayer.MoveChild(c, -1); cw.Reopen(); }
+        else _uiLayer.AddChild(c);
         _dialogOpen = true;
         _player.Frozen = true;
         Input.MouseMode = Input.MouseModeEnum.Visible;
@@ -79,13 +83,29 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
 
     private void CloseWindow()
     {
-        _window?.QueueFree();
+        if (_window != null && _window == _boxWin) _boxWin.HideKeep();   // wiederverwendbar: ausblenden, nicht freigeben
+        else if (_window != null && _window == _bagWin) _bagWin.HideKeep();
+        else _window?.QueueFree();
         _window = null;
         if (_hud.View != null) _hud.View.Visible = true;
     }
 
     /// <summary>Rucksack mit Reiter Herstellen (idx -1) oder Station (Kapitel 08) im Fenster nach Tafel 1/2.</summary>
-    private void OpenCraftWindow(int idx) => OpenWindow(new CraftWindow(this, idx));
+    private void OpenCraftWindow(int idx)
+    {
+        if (idx >= 0) { OpenWindow(new CraftWindow(this, idx)); return; }
+        _bagWin ??= new CraftWindow(this, -1);   // Rucksack: ein Fenster, nur neu gefüllt (Leistungsprüfer 8.12. P1)
+        OpenWindow(_bagWin);
+    }
+    private CraftWindow _bagWin;
+    /// <summary>Ladezeit des Vorwärmens (Rauchtest-Ausgabe).</summary>
+    private double WarmMs;
+    private void DropPooledWindows()
+    {
+        if (_window != null && (_window == _bagWin || _window == _boxWin)) { _window = null; _dialogOpen = false; }
+        _bagWin?.QueueFree(); _bagWin = null;
+        _boxWin?.QueueFree(); _boxWin = null;
+    }
 
     /// <summary>
     /// Behälterfenster nach Tafel 6c (Board V9): Beutekiste in der Welt (<paramref name="loot"/> ≥ 0, nach dem Durchsuchen)
@@ -100,10 +120,46 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         {
             var info = _containers[loot];
             bool fresh = !_boxes.HasLoot(loot);
+            long tl = System.Diagnostics.Stopwatch.GetTimestamp();
             c = _boxes.LootData(info, _w, null, LootStageAt(info.Pos, info.PlaceTier));
+            BoxLootMs = (System.Diagnostics.Stopwatch.GetTimestamp() - tl) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
             if (fresh) { _player.Noise(5f, 0.5f); if (c.Box.Items.Count == 0) _hud.Message("Nichts Brauchbares.", _now, 3); }
         }
-        OpenWindow(new UI.Loot.ContainerWindow(this, c));
+        // Leistungsprüfer 8.12. P1: ein Kistenfenster für alle Kisten, nur neu gebunden (kein Neuaufbau beim Öffnen)
+        long tb = System.Diagnostics.Stopwatch.GetTimestamp();
+        if (_boxWin == null) _boxWin = new UI.Loot.ContainerWindow(this, c); else _boxWin.Rebind(c);
+        long tw = System.Diagnostics.Stopwatch.GetTimestamp();
+        OpenWindow(_boxWin);
+        double f = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+        (BoxBindMs, BoxOpenMs) = ((tw - tb) * f, (System.Diagnostics.Stopwatch.GetTimestamp() - tw) * f);
+    }
+
+    private UI.Loot.ContainerWindow _boxWin;
+    /// <summary>Rauchtest-Abschnitte beim Kistenöffnen (Leistungsprüfer 9.12.: erstes Öffnen 30 ms am PC).</summary>
+    private double BoxLootMs, BoxBindMs, BoxOpenMs, HudHideMs;
+    private int WarmSounds;
+    private double WarmShapeMs;
+    /// <summary>Alle Knoten: im Baum plus verwaiste (ein Fenster, das nur ein- oder ausgehängt wird, zählt nicht als neu).</summary>
+    private static long NodesTotal() => (long)(ulong)Performance.GetMonitor(Performance.Monitor.ObjectNodeCount) + (long)(ulong)Performance.GetMonitor(Performance.Monitor.ObjectOrphanNodeCount);
+    private static int CountNodes(Node n) { if (n == null) return 0; int c = 1; foreach (var ch in n.GetChildren()) c += CountNodes(ch); return c; }
+    /// <summary>Kistenfenster vorab bauen (beim Weltstart), damit auch das erste Öffnen nichts anlegt.</summary>
+    private void PrebuildWindows()
+    {
+        var swWarm = System.Diagnostics.Stopwatch.StartNew();
+        _uiLayer.AddChild(new UI.Kit.UiWarm());   // alle Gegenstandsbilder, Symbole und Schriftglyphen vorab (Leistungsprüfer PC-Lauf 18:31)
+        WarmShapeMs = UI.Build.ShapeMenu.WarmLabels();   // Formenmenü-Beschriftungen (Regex, Maße) nicht erst beim ersten Öffnen
+        WarmSounds = LordSurvival.Audio.AudioHub.WarmUi("kiste_", "rucksack_", "fenster_", "gegenstand_", "lagerkiste_");   // erster Klang ohne Hänger
+        WarmMs = swWarm.Elapsed.TotalMilliseconds;
+        if (_boxWin == null)
+        {
+            // Ober-QS 8.12.: im Ladeablauf mit gefüllten Plätzen vorwärmen (Symbole, Glyphen, Shader), nicht leer
+            var warm = new UI.Loot.ContainerData { Title = "Kiste" };
+            int n = 0;
+            foreach (var id in Inventory.Defs.Keys) { warm.Box.Add(id, 1); if (++n >= 12) break; }
+            _boxWin = new UI.Loot.ContainerWindow(this, warm);
+            _boxWin.WarmUp(_uiLayer);
+        }
+        if (_bagWin == null) { _bagWin = new CraftWindow(this, -1); _bagWin.WarmUp(_uiLayer); }
     }
 
     private void OpenMap()

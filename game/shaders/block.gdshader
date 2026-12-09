@@ -40,6 +40,8 @@ uniform float schmutz = 0.35;              // Schmutz und Regenläufer an Wände
 uniform float normal_staerke = 1.0;
 uniform float metall = 0.0;                // Scans ohne Metallkarte: Metallanteil von Hand (Stahl, Blech)
 uniform float wetness : hint_range(0.0, 1.0) = 0.0;
+// Ortbeton (QS P2 „Beton innen wie Filz“): Schalungsfelder mit Ankerlöchern an Wänden, Poren, geglätteter Estrich auf Böden
+uniform float beton_schalung = 0.0;
 uniform float tapete = 0.0;                // > 0: Tapete auf dem Putz-Scan (Muster je Raum, verblasst, Flecken, abgelöste Bahnen)
 uniform float glanz = 1.0;                 // Faktor auf die Rauheit (< 1 = lasiert/lackiert)
 uniform float stuelp = 0.0;                // > 0: gestrichene Stülpschalung an Wänden (Brett 0,18 m, Farbe je Haus, abblätternd auf graues Holz)
@@ -136,8 +138,33 @@ void probe(vec2 uv, out vec3 alb, out vec3 orm, out vec3 tn) {
 	tn = w.x * unpack_n(textureGrad(normal_tex, u1, dx, dy)) + w.y * unpack_n(textureGrad(normal_tex, u2, dx, dy)) + w.z * unpack_n(textureGrad(normal_tex, u3, dx, dy));
 }
 
+// Ziegel von oben (Lagerfläche): Steine 24 × 11,5 cm im Verband, 1-cm-Mörtelfugen, Mörtelreste, je Stein eigener Brand.
+// fuge = Mörtelanteil (für Rauheit). Für heile Oberseiten und waagerechte Bruchflächen.
+// mh = Helligkeit des Mörtels: 1 = frischer Mörtel (heile Oberseite), klein = dunkler Fugenspalt im Bruch
+// (Bau/Welt R45 P1: auf den waagerechten Bruchplatten lasen sich die grauen Fugen als helle Streifen).
+vec3 ziegel_lager(vec2 fp, vec3 basis, float mh, out float fuge) {
+	vec2 sz = vec2(0.25, 0.125);
+	float zr = floor(fp.y / sz.y);
+	vec2 sp = vec2(fp.x / sz.x + 0.5 * mod(zr, 2.0), fp.y / sz.y);
+	vec2 l = fract(sp);
+	float dfu = min(min(l.x, 1.0 - l.x) * sz.x, min(l.y, 1.0 - l.y) * sz.y);
+	float fw = length(fwidth(fp));
+	float f = 1.0 - smoothstep(0.004, 0.006 + fw, dfu);
+	vec3 stein = basis * (0.8 + 0.35 * hash2(floor(sp)).x) * (0.85 + 0.3 * vnoise(fp * 40.0));
+	vec3 moertel = mix(vec3(0.20, 0.19, 0.175), stein * 0.45, 1.0 - mh) * (0.8 + 0.4 * vnoise(fp * 90.0)) * mix(0.35, 1.0, mh);
+	float reste = smoothstep(0.62, 0.8, vnoise(fp * 9.0 + 3.0)) * 0.7 * mh;
+	fuge = max(f, reste);
+	return mix(mix(stein, moertel, reste), moertel * 0.8, f);
+}
+
 void fragment() {
 	vec3 n = normalize(wnrm);
+	if (COLOR.a < 0.99 && bruch.x < 0.5) {
+		// Heile Flächen beschädigter Blöcke (Fracture, Surface Nets): Die Punkte liegen seit 0.41 auf der Blockhülle, die
+		// Feldgradient-Normalen runden aber noch ab (dunkler Rahmen 5 cm vor jeder Kante, Bild Holz main). Ebene Dreiecksnormale.
+		vec3 nf = normalize(cross(dFdy(wpos), dFdx(wpos)));
+		n = nf * sign(dot(nf, n) + 1e-4);
+	}
 	// Harte Achswahl nach der stärksten Normalenkomponente (QS A31): Auch schräge Bruchflächen gebrochener Blöcke
 	// (Structures.Batter) behalten Raster, Richtung und Maßstab der heilen Fläche, keine Doppelbilder durch Mischung.
 	// Kleiner Vorzug oben > x > z, damit 45°-Flächen nicht zwischen zwei Projektionen flackern. Nur eine Abtastung je Pixel.
@@ -169,6 +196,9 @@ void fragment() {
 	// Großräumige Variation (je Gebäude und Wandabschnitt) und Verwitterung an Wänden
 	float mk = vnoise(wpos.xz * 0.06 + wpos.y * 0.02) - 0.5;
 	vec3 col = alb * farbe * (1.0 + mk * 2.0 * makro_staerke);
+	// Stahl-Scan stark aufgehellt (farbe 2,4): die hellen Schraubenköpfe im Scan wurden zu weißen Punkten im 1-m-Raster
+	// (Bild-QS R3 P1, Gegenlicht). Spitzlichter auf das 1,8-fache des Texturmittels begrenzen.
+	if (farbe.g > 1.2) col = min(col, textureLod(albedo_tex, vec2(0.5), 11.0).rgb * farbe * 1.8);
 	// Flecken: zwei Rauschlagen mit krummen Maßstäben (0,37 m und 1,7 m), unabhängig vom 1-m-Raster
 	vec2 fp = bw.y > 0.5 ? wpos.xz : (bw.x > 0.5 ? vec2(wpos.z, wpos.y) : vec2(wpos.x, wpos.y));
 	float fl = smoothstep(0.45, 0.85, vnoise(fp * 0.59 + 11.0) * 0.6 + vnoise(fp * 2.7) * 0.4);
@@ -354,21 +384,120 @@ void fragment() {
 		float foot = 1.0 - smoothstep(0.0, 0.6, fract(wpos.y / 3.0) * 3.0); // Sockel je Geschoss (3 m)
 		col *= 1.0 - schmutz * (0.0 * streak + 0.25 * foot * vnoise(vec2(along * 1.7, 3.0)));
 	}
+	if (beton_schalung > 0.0) {
+		// Poren (Lunker): kleine dunkle Punkte, an Wänden mehr als am Boden
+		vec2 pz = fp * 38.0;
+		vec2 pc = floor(pz), pf = fract(pz) - hash2(pc) * 0.6 - 0.2;
+		float lunk = (1.0 - smoothstep(0.03, 0.09, length(pf))) * step(0.82, hash2(pc + 3.1).x);
+		vec2 pz2 = fp * 140.0;
+		vec2 pf2 = fract(pz2) - 0.5;
+		float lunk2 = (1.0 - smoothstep(0.08, 0.2, length(pf2))) * step(0.9, hash2(floor(pz2)).x);
+		float filt = 1.0 - smoothstep(0.02, 0.06, length(fwidth(fp)));   // in der Ferne ausblenden (kein Flimmern)
+		if (wall) {
+			col *= 1.0 - (0.55 * lunk + 0.35 * lunk2) * filt;
+			// Schalungsfelder 2,5 × 1,25 m: feiner Grat an den Stößen, je Feld leicht anderer Ton (Schalhaut alt/neu)
+			vec2 sf = vec2(fp.x / 2.5, fp.y / 1.25);
+			vec2 sl = fract(sf);
+			float grat = 1.0 - smoothstep(0.0, 0.004, min(min(sl.x, 1.0 - sl.x) * 2.5, min(sl.y, 1.0 - sl.y) * 1.25));
+			col *= (0.94 + 0.12 * hash2(floor(sf) + 7.0).x) * (1.0 - 0.3 * grat * filt);
+			// Ankerlöcher: Raster 0,625 × 0,625 m innerhalb der Felder, Kreis 2,2 cm mit dunklem Kern und hellem Rand (Konus)
+			vec2 al = fract(fp / 0.625 + 0.5) - 0.5;
+			float ad = length(al * 0.625);
+			float anker = 1.0 - smoothstep(0.009, 0.012, ad);
+			float konus = (1.0 - smoothstep(0.012, 0.016, ad)) * (1.0 - anker);
+			col = mix(col, col * 0.35, anker * filt);
+			col = mix(col, col * 1.12, konus * filt);
+			orm.r *= 1.0 - 0.5 * anker * filt;
+		} else if (n.y > 0.0) {
+			// Estrich (Bau-QS P2: kaum vom Wandbeton zu unterscheiden): eigener, feinerer Zementton statt Scanstruktur,
+			// dunkler und wärmer, deutlich glatter, Kellenbögen, Schwindfugen im 3-m-Raster
+			float kelle = vnoise(fp * vec2(3.0, 9.0) + vnoise(fp * 1.3) * 2.0);
+			vec3 estrich = vec3(0.30, 0.29, 0.27) * (0.92 + 0.12 * vnoise(fp * 0.8)) * (0.94 + 0.08 * kelle);
+			col = mix(col, estrich, 0.65) * (1.0 - 0.25 * lunk2 * filt);
+			vec2 sf = fract(fp / 3.0);
+			float schwind = 1.0 - smoothstep(0.0, 0.0025, min(min(sf.x, 1.0 - sf.x), min(sf.y, 1.0 - sf.y)) * 3.0);
+			col *= 1.0 - 0.45 * schwind * filt;
+			orm.g = clamp(orm.g - 0.3 + 0.08 * kelle, 0.3, 1.0);
+			nw = normalize(mix(nw, n, 0.6));   // geglättet: Scan-Relief stark gemindert
+		} else {
+			// Decke (Bau-QS P2: ohne Schalung): Brettschalung 0,15 m breit, Stöße versetzt, Holzmaserung abgeformt
+			float bb = 0.15;
+			float reihe = floor(fp.y / bb);
+			float lauf = fp.x + hash2(vec2(reihe, 3.0)).x * 4.0;
+			float stoss = fract(lauf / 4.0);
+			float fuge = 1.0 - smoothstep(0.0, 0.006, min(fract(fp.y / bb), 1.0 - fract(fp.y / bb)) * bb);
+			float sfuge = 1.0 - smoothstep(0.0, 0.004, min(stoss, 1.0 - stoss) * 4.0);
+			float maser = vnoise(vec2(lauf * 1.5, fp.y * 60.0)) * 0.6 + vnoise(vec2(lauf * 0.4, fp.y * 25.0)) * 0.4;
+			col *= (0.93 + 0.1 * hash2(vec2(reihe, floor(lauf / 4.0))).x) * (0.94 + 0.1 * maser * filt);
+			col *= 1.0 - 0.35 * max(fuge, sfuge) * filt;
+			col *= 1.0 - (0.4 * lunk + 0.3 * lunk2) * filt;
+		}
+	}
+	if (schaden_stein.x > 0.0 && bw.y > 0.5 && n.y > 0.0 && !eigene_oberseite) {
+		// Ziegel-Oberseite (Bau/Welt B41-4: glatte rote Platte): Lagerfläche mit Steinen im Verband und Mörtelfugen
+		float fu;
+		col = ziegel_lager(fp, textureLod(albedo_tex, vec2(0.5), 11.0).rgb * 1.15 * farbe, 1.0, fu);
+		orm.g = mix(orm.g, 0.95, fu);
+		nw = normalize(mix(nw, n, 0.7));
+	}
 	col *= COLOR.rgb;
 	float rough = orm.g * glanz;
 	float ao = orm.r;
 	float met = max(orm.b, metall);
 	if (bruch.x > 0.5) {
-		// Bruchfläche: Innenmaterial und eigene Bump-Normale (Faser/Körnung) statt Oberflächenscan
-		schaden_bruchflaeche(fp, clamp(bruch.y, 0.0, 1.0), col, rough, ao, met);
-		vec3 t1 = bw.y > 0.5 ? vec3(1, 0, 0) : (bw.x > 0.5 ? vec3(0, 0, 1) : vec3(1, 0, 0));
-		vec3 t2 = bw.y > 0.5 ? vec3(0, 0, 1) : vec3(0, 1, 0);
+		// Bruchfläche (QS Runde 7): Fracture-Facetten liegen schräg, die Achsprojektion streckte das Innenmaterial zu Streifen.
+		// Jetzt eigene Flächenkoordinaten aus der Facettennormale: v läuft entlang der Holzfaser (senkrechte Bretter: Y,
+		// waagerechte: waagerecht in der Fläche), u quer dazu. Ziegel/Beton: richtungslos, nur ohne Streckung.
+		vec3 F = schaden_brett < 0.0 ? vec3(0.0, 1.0, 0.0) : normalize(cross(vec3(0.0, 1.0, 0.0), n) + vec3(1e-4, 0.0, 0.0));
+		float hirn = abs(dot(n, F));                       // Hirnholz: Schnitt quer zur Faser
+		vec3 T = cross(F, n);
+		T = length(T) > 0.2 ? normalize(T) : normalize(cross(vec3(0.0, 0.0, 1.0), n) + vec3(1e-4, 0.0, 0.0));
+		vec3 B = normalize(cross(n, T));
+		vec2 bp = vec2(dot(wpos, T), dot(wpos, B));
+		schaden_bruchflaeche(bp, clamp(bruch.y, 0.0, 1.0), col, rough, ao, met);
+		bool faser = schaden_faser.x != schaden_faser.y;
+		if (faser) {
+			col *= mix(1.0, 0.78, smoothstep(0.6, 0.9, hirn));   // Hirnholz dunkler
+			// Brettfugen auch im Bruch: der Bruch soll als gebrochene Bretter lesbar sein, nicht als glatte Holzfläche
+			float bb = abs(schaden_brett) > 0.0 ? abs(schaden_brett) : 0.1667;
+			float q = fract(dot(wpos, T) / bb);
+			float fuge = 1.0 - smoothstep(0.0, 0.035, min(q, 1.0 - q));
+			col *= 1.0 - 0.7 * fuge * (1.0 - hirn);
+			ao *= 1.0 - 0.5 * fuge;
+		}
+		if (schaden_stein.x > 0.0) {
+			// Ziegel im Bruch (QS Runde 26: weiße Kurvenfugen, gestreckte Steine): nur Lagerfugen, dunkel und dünn (Spalt,
+			// kein heller Mörtel), nur auf steilen Facetten; Brennfarbe je Stein über Weltzellen statt Facettenkoordinaten.
+			float ry = wpos.y / schaden_stein.y;
+			float reihe = floor(ry);
+			float dl = min(fract(ry), 1.0 - fract(ry)) * schaden_stein.y;
+			float fwl = fwidth(ry) * schaden_stein.y;
+			float fm = (1.0 - smoothstep(0.0015, 0.0035 + fwl, dl)) * (1.0 - smoothstep(0.35, 0.6, abs(n.y)));
+			col *= 1.0 - 0.6 * fm;
+			ao *= 1.0 - 0.4 * fm;
+			// waagerechte Bruchflächen (Oberseite abgebrochener Mauerteile): Lagerfläche mit Steinen und Mörtelbett
+			float waag = smoothstep(0.55, 0.8, abs(n.y));
+			float fu;
+			vec3 lager = ziegel_lager(wpos.xz, schaden_innen * 1.3, 0.12, fu) * (1.0 - 0.3 * clamp(bruch.y, 0.0, 1.0));
+			col = mix(col, lager, waag);
+			vec3 zelle = floor(vec3(wpos.x / schaden_stein.x + 0.5 * mod(reihe, 2.0), reihe, wpos.z / schaden_stein.x + 0.5 * mod(reihe, 2.0)));
+			col *= 0.88 + 0.24 * sch_hash(zelle.xy + zelle.z * 7.31).x;
+		}
 		const float e = 0.004;
-		float h0 = schaden_bruch_hoehe(fp);
-		vec2 gr = vec2(schaden_bruch_hoehe(fp + vec2(e, 0)) - h0, schaden_bruch_hoehe(fp + vec2(0, e)) - h0) / e;
-		nw = normalize(n - (gr.x * t1 + gr.y * t2) * 0.012);
+		float h0 = schaden_bruch_hoehe(bp);
+		vec2 gr = vec2(schaden_bruch_hoehe(bp + vec2(e, 0)) - h0, schaden_bruch_hoehe(bp + vec2(0, e)) - h0) / e;
+		nw = normalize(n - (gr.x * T + gr.y * B) * (faser ? 0.02 : 0.012));
 	} else
-		schaden_anwenden_m(1.0 - COLOR.a, fp, col, rough, ao, met);
+	{
+		vec3 V = normalize(CAMERA_POSITION_WORLD - wpos);
+		vec3 au = bw.y > 0.5 ? vec3(1, 0, 0) : (bw.x > 0.5 ? vec3(0, 0, 1) : vec3(1, 0, 0));
+		vec3 av = bw.y > 0.5 ? vec3(0, 0, 1) : vec3(0, 1, 0);
+		vec3 vt = vec3(dot(V, au), dot(V, av), abs(dot(V, n)));
+		vec2 neig;
+		schaden_anwenden_n(1.0 - COLOR.a, fp, vt, col, rough, ao, met, neig);
+		// Abplatzer und Dellen: Höhengradient in Flächenkoordinaten → Normale
+		if (COLOR.a < 0.99) nw = normalize(nw - (au * neig.x + av * neig.y));
+	}
 	float wet = wetness * (wall ? 0.7 : 1.0);
 	col *= 1.0 - wet * 0.3 * (1.0 - met);
 	rough = mix(rough, rough * 0.35, wet);

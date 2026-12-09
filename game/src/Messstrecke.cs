@@ -199,6 +199,10 @@ public partial class Main
     private double _cpuPrev = -1;
     /// <summary>CPU-Zeit des Hauptfadens im vorigen Bild (ms), −1 = unbekannt. Spalte haupt_cpu.</summary>
     private float _hauptCpu = -1;
+    /// <summary>Wanduhr zwischen denselben Abtastpunkten wie haupt_cpu (ms). Godots delta ist durch den Physik-Taktausgleich
+    /// gegen die echte Zeit verschoben (Nachtlauf 8.12.: 63 ms CPU in einem „2,2-ms-Bild“, Freeze ein Bild später). Spalte wand_ms.</summary>
+    private float _wandMs = -1;
+    private long _wandPrev;
     /// <summary>Erstes Messbild wird verworfen (Anlauf, LP-13 PC-Lauf O: immer 25–26 ms).</summary>
     private bool _messAnlauf;
 
@@ -222,9 +226,14 @@ public partial class Main
         if (_prevBlood > 0) f |= RF_Horde;
         // LP-13: Bild lang, Hauptfaden aber kaum gerechnet → gewartet oder verdrängt (Windows, Treiber, Sperre)
         double cpu = ThreadCpu.Ms();
+        long jetzt = System.Diagnostics.Stopwatch.GetTimestamp();
+        _wandMs = _wandPrev != 0 ? (float)((jetzt - _wandPrev) * 1000.0 / System.Diagnostics.Stopwatch.Frequency) : -1f;
+        _wandPrev = jetzt;
         _hauptCpu = cpu >= 0 && _cpuPrev >= 0 ? (float)(cpu - _cpuPrev) : -1f;
         _cpuPrev = cpu;
-        // Unmögliche Werte (CPU-Zeit über Bildzeit, PC-Lauf O5: 187 ms in 48 ms) = Taktsprung/Kernwechsel → unbekannt
+        // CPU-Zeit und Wanduhr messen dasselbe Fenster; „wartet“ wird gegen die Wanduhr bewertet, nicht gegen Godots delta
+        if (_wandMs > 0) frameMs = _wandMs;
+        // Unmögliche Werte (CPU-Zeit über Fensterzeit) = Taktsprung/Kernwechsel → unbekannt
         if (frameMs > 0 && _hauptCpu > frameMs * 1.1 + 1.0) _hauptCpu = -1f;
         double gpu = RenderingServer.ViewportGetMeasuredRenderTimeGpu(GetViewport().GetViewportRid());
         if (gpu > 1000.0) gpu = -1; // Zeitstempel-Ausreißer (PC-Lauf O4: 2596 ms)

@@ -55,6 +55,7 @@ public sealed class Inventory
         ["schmiede"] = new("schmiede", "Schmiede (Bausatz)", 22.0f, "im Rucksack aufstellen"),
         ["chemiestation"] = new("chemiestation", "Chemiestation (Bausatz)", 12.0f, "im Rucksack aufstellen"),
         ["betonmischer"] = new("betonmischer", "Betonmischer (Bausatz)", 20.0f, "im Rucksack aufstellen"),
+        ["kamin"] = new("kamin", "Kamin (Bausatz)", 24.0f, "im Rucksack aufstellen, rastet in eine Kaminöffnung ein"),
         ["schlafsack"] = new("schlafsack", "Schlafsack", 1.8f, "auslegen: Bettplatz für den Wiedereinstieg"),
         ["lagerkiste"] = new("lagerkiste", "Lagerkiste (Bausatz)", 6.0f, "aufstellen: 30 Plätze zum Einlagern"),
         ["kochtopf"] = new("kochtopf", "Kochtopf", 1.2f, "Zubehör für das Lagerfeuer"),

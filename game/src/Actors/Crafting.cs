@@ -5,7 +5,7 @@ using Godot;
 
 namespace LordSurvival.Actors;
 
-public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste, Ballistik }   // Ballistik: Ballistiktisch für Waffen und Munition (UL, R-W3); immer hinten anhängen (Spielstand)
+public enum StationKind { Hand, Lagerfeuer, Werkbank, Schmiede, Chemie, Betonmischer, Schlafplatz, Lagerkiste, Ballistik, Kamin }   // Ballistik: Ballistiktisch für Waffen und Munition (UL, R-W3); immer hinten anhängen (Spielstand)
 
 /// <summary>Rezept (Kapitel 08): Zutaten, Station, Arbeitszeit in Spielminuten, Ergebnis, nötiges Wissen.</summary>
 public sealed record Recipe(string Id, string Name, StationKind Station, (string id, int n)[] In, (string id, int n) Out, float Minutes, string Knowledge = null, string Category = "Allgemein", string Tool = null);
@@ -96,6 +96,7 @@ public static class Craft
         new("bau_holz_boden", "Holzboden", StationKind.Werkbank, new[] { ("brett", 2), ("naegel", 2) }, ("bau_holz_boden", 1), 8, null, "Bauteile"),
         new("bau_holz_wand", "Holzwand", StationKind.Werkbank, new[] { ("brett", 2), ("naegel", 2) }, ("bau_holz_wand", 1), 8, null, "Bauteile"),
         new("schmiede", "Schmiede (Bausatz)", StationKind.Werkbank, new[] { ("stein", 8), ("schrott", 4), ("brett", 2) }, ("schmiede", 1), 60, null, "Stationen"),
+        new("kamin", "Kamin (Bausatz)", StationKind.Werkbank, new[] { ("stein", 10), ("ziegel", 8), ("blech", 1), ("brett", 2) }, ("kamin", 1), 90, null, "Stationen"),
         new("chemiestation", "Chemiestation (Bausatz)", StationKind.Werkbank, new[] { ("brett", 4), ("blech", 2), ("laborbesteck", 1) }, ("chemiestation", 1), 60, null, "Stationen"),
         new("betonmischer", "Betonmischer (Bausatz)", StationKind.Werkbank, new[] { ("blech", 4), ("rohr", 2), ("brett", 2) }, ("betonmischer", 1), 90, null, "Stationen"),
         new("zerlegen_rohr", "Zerlegen: Stahlrohr", StationKind.Werkbank, new[] { ("rohr", 1) }, ("schrott", 2), 6, null, "Wiederverwertung"),
@@ -133,6 +134,7 @@ public static class Craft
         ["lagerfeuer"] = StationKind.Lagerfeuer, ["werkbank"] = StationKind.Werkbank, ["schmiede"] = StationKind.Schmiede,
         ["chemiestation"] = StationKind.Chemie, ["betonmischer"] = StationKind.Betonmischer, ["schlafsack"] = StationKind.Schlafplatz,
         ["lagerkiste"] = StationKind.Lagerkiste, ["ballistiktisch"] = StationKind.Ballistik,
+        ["kamin"] = StationKind.Kamin,
     };
     /// <summary>Grundfläche in Bau-Feldern (Breite × Tiefe, ungedreht). Werkbank 2 × 1 wie im Vorbild (Maßstab M-27, docs/MASSSTAB.md, B41-7).</summary>
     public static (int w, int d) Footprint(StationKind k) => k switch
@@ -186,7 +188,11 @@ public static class Craft
     /// <summary>Lagerfeuer: Brennstoffe mit Brennzeit (Spielminuten) und Zubehör (Kapitel 05 Versorgung).</summary>
     public static readonly Dictionary<string, float> Fuel = new() { ["holz"] = 30f, ["holzkohle"] = 75f };
     public static readonly string[] FireTools = { "kochtopf" };
-    public static string[] Accepts(StationKind k) => k switch
+    /// <summary>Feuerstationen mit Brennstoff (Lagerfeuer, Kamin; Board M2-29).</summary>
+    public static bool IsFire(StationKind k) => k is StationKind.Lagerfeuer or StationKind.Kamin;
+    /// <summary>Rezeptliste einer Station: der Kamin kocht und brennt dasselbe wie das Lagerfeuer.</summary>
+    public static StationKind RecipeKind(StationKind k) => k == StationKind.Kamin ? StationKind.Lagerfeuer : k;
+    public static string[] Accepts(StationKind k) => RecipeKind(k) switch
     {
         StationKind.Schmiede => ForgeStock, StationKind.Lagerfeuer => Fuel.Keys.Concat(FireTools).ToArray(), _ => Array.Empty<string>(),
     };
@@ -203,7 +209,21 @@ public static class Craft
 
     public static Recipe Get(string id) => All.First(r => r.Id == id);
     public static Recipe Find(string id) => All.FirstOrDefault(r => r.Id == id);
-    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", StationKind.Ballistik => "Ballistiktisch", _ => "Betonmischer" };
+    public static string StationName(StationKind k) => k switch { StationKind.Hand => "Handarbeit", StationKind.Lagerfeuer => "Lagerfeuer", StationKind.Werkbank => "Werkbank", StationKind.Schmiede => "Schmiede", StationKind.Chemie => "Chemiestation", StationKind.Schlafplatz => "Schlafplatz", StationKind.Lagerkiste => "Lagerkiste", StationKind.Ballistik => "Ballistiktisch", StationKind.Kamin => "Kamin", _ => "Betonmischer" };
+
+    /// <summary>
+    /// Größte herstellbare Anzahl bis <paramref name="limit"/> (0 = keins). Missing(n) ist in n monoton, daher Verdoppeln und
+    /// Halbieren: höchstens ~14 Prüfungen statt bis zu 99 (Rucksackfenster, Leistungsprüfer 8.12.).
+    /// </summary>
+    public static int MaxCount(Recipe r, Inventory inv, HashSet<string> known, StationState st, int limit = 99)
+    {
+        if (Missing(r, inv, known, 1, st) != null) return 0;
+        int lo = 1, hi = 2;
+        while (hi <= limit && Missing(r, inv, known, hi, st) == null) { lo = hi; hi *= 2; }
+        hi = Math.Min(hi, limit + 1);
+        while (hi - lo > 1) { int m = (lo + hi) / 2; if (Missing(r, inv, known, m, st) == null) lo = m; else hi = m; }
+        return Math.Min(lo, limit);
+    }
 
     /// <summary>Fehlende Voraussetzungen als Text, null wenn herstellbar.</summary>
     public static string Missing(Recipe r, Inventory inv, HashSet<string> known, int count = 1, StationState st = null)
@@ -223,7 +243,7 @@ public static class Craft
     /// <summary>Einreihen: Zutaten sofort aus dem Gepäck buchen.</summary>
     public static string Enqueue(StationState st, Recipe r, Inventory inv, HashSet<string> known, int count = 1)
     {
-        if (r.Station != st.Kind) return "falsche Station";
+        if (r.Station != RecipeKind(st.Kind)) return "falsche Station";
         var miss = Missing(r, inv, known, count, st);
         if (miss != null) return miss;
         if (st.Queue.Count >= 5) return "Warteschlange voll (5)";
@@ -281,7 +301,7 @@ public static class Craft
             if (st.Kind != StationKind.Hand && !st.Output.ContainsKey(r.Out.id) && st.Output.Count >= StationState.OutputSlots) break;   // Ausgabe voll
             if (r.Tool != null && st.Stock.GetValueOrDefault(r.Tool) <= 0) break;                                                      // Zubehör entnommen
             float avail = minutes;
-            if (st.Kind == StationKind.Lagerfeuer)
+            if (IsFire(st.Kind))
             {
                 if (st.Burn <= 0 && !Refuel(st)) break;                                                                                  // kein Brennstoff
                 avail = MathF.Min(minutes, st.Burn);
@@ -290,11 +310,11 @@ public static class Craft
             if (avail < need)
             {
                 job.Done += avail; minutes -= avail;
-                if (st.Kind == StationKind.Lagerfeuer) st.Burn -= avail;
+                if (IsFire(st.Kind)) st.Burn -= avail;
                 continue;
             }
             minutes -= need;
-            if (st.Kind == StationKind.Lagerfeuer) st.Burn -= need;
+            if (IsFire(st.Kind)) st.Burn -= need;
             job.Done = 0; job.Count--;
             if (st.Kind == StationKind.Hand && handInv != null) handInv.Add(r.Out.id, r.Out.n, QualityOf(st.Kind));
             else st.Output[r.Out.id] = st.Output.GetValueOrDefault(r.Out.id) + r.Out.n;
