@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Godot;
@@ -105,6 +106,65 @@ public partial class TerrainManager : Node3D
         _w = w; _terrainMat = terrainMat; _pineMesh = pine; _broadMesh = broad;
         _pineNear = new Mesh[] { TreeModels.Pine(1), TreeModels.Pine(2), TreeModels.Pine(3) };
         _broadNear = new Mesh[] { TreeModels.Broad(1), TreeModels.Broad(2), TreeModels.Broad(3) };
+        if (w.Land != null && w.Land.SoftRim) AddChild(BuildFarRing(w, terrainMat));
+    }
+
+    /// <summary>
+    /// ab ls-gen-3.2: Fernkulisse hinter dem Weltrand bis 4 km hinaus (Lord 9.12.: wie das Vorbild, dahinter sichtbares Gelände bis zum Horizont).
+    /// Ein Netz, 64-m-Raster, ohne Kollision und ohne Schatten; am Rand 1 m unter dem tiefsten Gelände der Umgebung (die Schürzen der Chunks verdecken die Fuge).
+    /// Innen liegt es als Fernhülle unter dem Gelände (Bild-QS 9.12.: sonst Himmelsstreifen zwischen geladenen Chunks und Fernkulisse).
+    /// </summary>
+    public static double LastFarRingMs;
+
+    public static MeshInstance3D BuildFarRing(WorldGen w, Material mat, float reach = 4096f, float step = 64f, float innerStep = 32f, float win = 32f)
+    {
+        var sw = System.Diagnostics.Stopwatch.StartNew();
+        var L = w.Land; float H = w.Half;
+        // Fernhülle unter dem echten Gelände: Minimum im Fenster ±win − 1 m. Innen füllt sie Lücken jenseits der Chunk-Sichtweite
+        // (feines Raster, kleines Fenster: Berge behalten Grate statt Kegelform), außen läuft sie von der Randhöhe in die Fernkulisse aus.
+        float Hull(float x, float z, float wnd)
+        {
+            float cx = Math.Clamp(x, -H, H), cz = Math.Clamp(z, -H, H), m = float.MaxValue;
+            float sd = 8f;
+            for (float dz = -wnd; dz <= wnd; dz += sd)
+                for (float dx = -wnd; dx <= wnd; dx += sd)
+                    m = MathF.Min(m, w.Height(Math.Clamp(cx + dx, -H, H), Math.Clamp(cz + dz, -H, H)));
+            return m - 1f;
+        }
+        var verts = new List<Vector3>(); var norms = new List<Vector3>(); var idx = new List<int>();
+        void Grid(float o, int n, float st, Func<float, float, float> hgt, Func<float, float, bool> skipCell)
+        {
+            var hf = new float[(n + 1) * (n + 1)];
+            System.Threading.Tasks.Parallel.For(0, n + 1, j => { for (int i = 0; i <= n; i++) hf[j * (n + 1) + i] = hgt(o + i * st, o + j * st); });
+            float HF(int i, int j) => hf[Math.Clamp(j, 0, n) * (n + 1) + Math.Clamp(i, 0, n)];
+            int b0 = verts.Count;
+            for (int j = 0; j <= n; j++)
+                for (int i = 0; i <= n; i++)
+                {
+                    var nr = new Vector3(HF(i - 1, j) - HF(i + 1, j), 2f * st, HF(i, j - 1) - HF(i, j + 1)).Normalized();
+                    verts.Add(new Vector3(o + i * st, HF(i, j), o + j * st)); norms.Add(nr);
+                }
+            for (int j = 0; j < n; j++)
+                for (int i = 0; i < n; i++)
+                {
+                    if (skipCell(o + i * st, o + j * st)) continue;
+                    int a = b0 + j * (n + 1) + i, b = a + 1, c = a + n + 1, d = c + 1;
+                    idx.Add(a); idx.Add(b); idx.Add(c); idx.Add(b); idx.Add(d); idx.Add(c);
+                }
+        }
+        // außen: 64-m-Raster bis 4 km, Zellen innerhalb der Welt ausgelassen
+        Grid(-H - reach, (int)((2 * (H + reach)) / step), step,
+            (x, z) => x > -H && x < H && z > -H && z < H ? Hull(x, z, win) : L.FarHeight(x, z, Hull(x, z, step)),
+            (x0, z0) => x0 >= -H && x0 + step <= H && z0 >= -H && z0 + step <= H);
+        // innen: feines Raster
+        Grid(-H, (int)(2 * H / innerStep), innerStep, (x, z) => Hull(x, z, win), (x0, z0) => false);
+        var arr = new Godot.Collections.Array(); arr.Resize((int)Mesh.ArrayType.Max);
+        arr[(int)Mesh.ArrayType.Vertex] = verts.ToArray(); arr[(int)Mesh.ArrayType.Normal] = norms.ToArray();
+        arr[(int)Mesh.ArrayType.Color] = Enumerable.Repeat(new Color(0, 0, 0, 1), verts.Count).ToArray();
+        arr[(int)Mesh.ArrayType.Index] = idx.ToArray();
+        var mesh = new ArrayMesh(); mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arr); mesh.SurfaceSetMaterial(0, mat);
+        LastFarRingMs = sw.Elapsed.TotalMilliseconds;
+        return new MeshInstance3D { Name = "Fernkulisse", Mesh = mesh, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
     }
 
     public void Clear()
