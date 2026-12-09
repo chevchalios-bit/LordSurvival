@@ -123,6 +123,7 @@ public static partial class TestRunner
         Run(SaveAbortTest);
         Run(LyingPoseTest);
         Run(SkirtTest);
+        Run(RoadKindTest);
         Run(LodNormalTest);
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
@@ -1212,6 +1213,29 @@ public static partial class TestRunner
                 if ((a > 0.32f) != (b > 0.32f)) flips++;
             }
         Check("Gelände-Normalen passen zur Detailstufe (kein Sägezahn am Steilhang)", spread < 0.25f && flips == 0, $"Streuung {spread:0.000} (alt 0,518), Wechsel steil/flach {flips} (alt 48)");
+    }
+
+    private static void RoadKindTest()
+    {
+        // TA 9.12.: Straßenart je Punkt (COLOR.a) für Straßenvariation; Fahrbahnmitte trägt RoadClass+1, abseits 0, Gelände unverändert
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        int hit = 0, tot = 0, off = 0, offTot = 0; var per = new Dictionary<RoadClass, int>();
+        foreach (var r in w.Roads)
+            for (int q = 0; q + 1 < r.Points.Count; q += 3)
+            {
+                var p = r.Points[q];
+                int i = (int)MathF.Round((p.X + w.Half) / WorldGen.Cell), j = (int)MathF.Round((p.Y + w.Half) / WorldGen.Cell);
+                tot++; if (w.RoadKindAtIndex(i, j) >= (int)r.Class + 1) { hit++; per[r.Class] = per.GetValueOrDefault(r.Class) + 1; }
+            }
+        var rng = new Random(3);
+        for (int n = 0; n < 4000; n++)
+        {
+            int i = rng.Next(0, w.N), j = rng.Next(0, w.N);
+            if (w.RoadMaskAtIndex(i, j) > 0 || w.DirtMaskAtIndex(i, j) > 0) continue;
+            offTot++; if (w.RoadKindAtIndex(i, j) != 0) off++;
+        }
+        Check("Straßenart je Punkt (RoadKindAtIndex) für den Straßenshader", tot > 0 && hit >= tot * 0.97f && off == 0,
+            $"Fahrbahnmitte {hit}/{tot}, abseits ohne Straße {off}/{offTot} gesetzt; je Klasse {string.Join(", ", per.Select(kv => kv.Key + " " + kv.Value))}");
     }
 
     private static void SkirtTest()
