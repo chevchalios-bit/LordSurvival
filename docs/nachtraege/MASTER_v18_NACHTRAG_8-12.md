@@ -77,3 +77,6 @@ Ergänzung Lord 9.12. 05:55 Berlin: „Auch sonst, Möbel nur sinnvoll verteilen
 Varianten derselben Art sind erwünscht (kein Dubletten-Sperrgrund). Häuser gleicher Art bekommen unterschiedliche Auswahl aus Varianten-Pools; Wiederholung vereinzelt ok, überall dasselbe Teil/dieselbe Anordnung = P1 (Prüfliste S-Vielfalt).
 Ergänzung Lord 9.12. 06:01 Berlin: „Das gilt auch für Lampen, Teppiche Tapeten etc.......“ – S3 gilt für alle Ausstattung einschließlich Lampen, Teppiche, Tapeten und Beläge.
 
+
+## S4. Ausrichtung zur Straße (Lord 9.12. 06:03 Berlin: „Gebäude sollten so ausgerichtet sein, das Haustüren, Einfahrten, Parkplätze an der Straßen Seite anliegen“)
+Haustür/Haupteingang, Einfahrt, Garage/Tor und Parkplätze liegen an der Straßenseite und sind mit der Straße verbunden. Test je Art über mehrere Seeds + Lageplan im QS_CHECK. Verstoß = P1 (Prüfliste S-Straße).
