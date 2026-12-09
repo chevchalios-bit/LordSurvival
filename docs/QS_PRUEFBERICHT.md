@@ -61,3 +61,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 9.12. 13:44 Berlin: #74 R4 0c2457eb: See = Himmel jenseits Sichtweite (auch R1-Zähne), Kegel = echter Berg innen wie 3.1 (falls symmetrischer Kegel: Altfehler 3.1, eigener P1 Welt, keine Sperre #74). RimInner prüft Seen im Randgürtel. Bild-QS/Bau/Welt/Code-QS laufen.
 - 9.12. 13:44 Berlin: Nachtrag S10 Weltboden ohne sichtbare Wiederholung (Lord 13:42/13:44, via Asset-Thread).
 - 9.12. 13:44 Berlin: #74 R4 0c2457eb Bild-QS FREI + Bau/Welt R66d FREI. Warte Code-QS-Delta; Fernhülle-GPU im Tageslauf 10.12. als Auflage (wirkt nur in 3.2-Welten, Standard 3.0). Altfehler Welt/TA: Filzflecken, Felsband Straßeneinschnitt, glatte Kuppenberge.
+- 9.12. 13:46 Berlin: Bau/Welt R69 Möbel R5: kueche, esstisch, kuehlschrank_alt FREI (Kollision); bett_doppel GESPERRT (Kollision p95 2,53 cm). Endfreigabe Möbel nach Bild-QS + Maßstab.
