@@ -125,6 +125,7 @@ public static partial class TestRunner
         Run(SkirtTest);
         Run(RimSteepTest);
         Run(RimInnerTest);
+        Run(RoadKindTest);
         Run(LodNormalTest);
         Run(RoundsSaveTest);
         Run(BeltSelectTest);
@@ -132,6 +133,7 @@ public static partial class TestRunner
         Run(SmokeRuleTest);
         Run(SurvivalRatesTest);
         Run(SurvivalSaveTest);
+        Run(EdgeRadiationTest);
         Run(StationFootprintTest);
         Run(CraftMaxCountTest);
         Run(SetActiveCacheTest);
@@ -1287,6 +1289,29 @@ public static partial class TestRunner
         Check("ls-gen-3.2 Großlandschaft innen gleich 3.1 (8-m-Gelände und Wasser bis 384 m vor dem Rand, Seen, Orte; 5 Seeds)", ok, string.Join(" | ", rows));
     }
 
+    private static void RoadKindTest()
+    {
+        // TA 9.12.: Straßenart je Punkt (COLOR.a) für Straßenvariation; Fahrbahnmitte trägt RoadClass+1, abseits 0, Gelände unverändert
+        var w = new WorldGen(new WorldConfig { Seed = "LORD-16" });
+        int hit = 0, tot = 0, off = 0, offTot = 0; var per = new Dictionary<RoadClass, int>();
+        foreach (var r in w.Roads)
+            for (int q = 0; q + 1 < r.Points.Count; q += 3)
+            {
+                var p = r.Points[q];
+                int i = (int)MathF.Round((p.X + w.Half) / WorldGen.Cell), j = (int)MathF.Round((p.Y + w.Half) / WorldGen.Cell);
+                tot++; if (w.RoadKindAtIndex(i, j) >= (int)r.Class + 1) { hit++; per[r.Class] = per.GetValueOrDefault(r.Class) + 1; }
+            }
+        var rng = new Random(3);
+        for (int n = 0; n < 4000; n++)
+        {
+            int i = rng.Next(0, w.N), j = rng.Next(0, w.N);
+            if (w.RoadMaskAtIndex(i, j) > 0 || w.DirtMaskAtIndex(i, j) > 0) continue;
+            offTot++; if (w.RoadKindAtIndex(i, j) != 0) off++;
+        }
+        Check("Straßenart je Punkt (RoadKindAtIndex) für den Straßenshader", tot > 0 && hit >= tot * 0.97f && off == 0,
+            $"Fahrbahnmitte {hit}/{tot}, abseits ohne Straße {off}/{offTot} gesetzt; je Klasse {string.Join(", ", per.Select(kv => kv.Key + " " + kv.Value))}");
+    }
+
     private static void SkirtTest()
     {
         // Betatest P1 „Durchsicht durch den Berg“: Risse zwischen Detailstufe 0 (2 m) und 2 (16 m) an steilen Kanten
@@ -1619,6 +1644,33 @@ public static partial class TestRunner
                 $"1 Tag: Essen {s.Food:0.0} (50), Wasser {s.Water:0.0} (33,3); 60 s ohne Essen {st.Health:0.0} HP (85), ohne Wasser {dr.Health:0.0} HP (73); Wiedereinstieg {r.Health}/{r.Stamina}/{r.Food}/{r.Water}, Zustände {r.Effects.Count}, Schutz {r.Protect} s");
         }
         finally { GameRules.HungerRate = hr; GameRules.ThirstRate = tr; }
+    }
+
+    private static void EdgeRadiationTest()
+    {
+        // Weltrand wie 7 Days (Lord 9.12. 10:15): Strahlung ab 128 m vor dem Rand, quadratisch, an der harten Grenze (40 m) voll
+        float half = 1536f;
+        float l200 = Player.RadLevel(200), l128 = Player.RadLevel(128), l100 = Player.RadLevel(100), l60 = Player.RadLevel(60), l40 = Player.RadLevel(40), l0 = Player.RadLevel(0);
+        bool shape = l200 == 0 && l128 == 0 && l100 > 0 && l100 < l60 && l60 < l40 && l40 == 1f && l0 == 1f;
+        bool dist = Player.RadDistance(new Godot.Vector3(1500, 0, 20), half) == 36f && Player.RadDistance(new Godot.Vector3(-10, 0, -1436), half) == 100f;
+        // Zeit bis zum Tod bei voller Gesundheit: an der Grenze ~5 s, bei 100 m deutlich länger, innen nie
+        float Death(float d) { var sv = new Survival(); float t = 0; while (!sv.Dead && t < 600) { sv.Damage(Player.RadDpsMax * Player.RadLevel(d) * 0.1f); t += 0.1f; } return t; }
+        float tHard = Death(40), t100 = Death(100), tIn = Death(300);
+        bool dmg = tHard is > 4.5f and < 5.5f && t100 > 30f && tIn >= 600f;
+        // Spielweg-Rechnung (Player.RadiationEffect): Schub zur Mitte, Tod ohne Schub, Schutzzeit ohne Schaden
+        var a = new Survival(); var pushE = Player.RadiationEffect(new Godot.Vector3(half - 40, 0, 10), half, 1f, a, out float lvE);
+        var b = new Survival(); var pushN = Player.RadiationEffect(new Godot.Vector3(5, 0, -(half - 60)), half, 0.5f, b, out _);
+        var dead = new Survival { Health = 0.1f }; var pushD = Player.RadiationEffect(new Godot.Vector3(half - 40, 0, 0), half, 1f, dead, out _);
+        var prot = new Survival { Protect = 5f }; var pushP = Player.RadiationEffect(new Godot.Vector3(half - 40, 0, 0), half, 1f, prot, out _);
+        var inner = new Survival(); var pushI = Player.RadiationEffect(new Godot.Vector3(100, 0, 100), half, 1f, inner, out _);
+        bool way = pushE.X < -2.9f && pushE.Z == 0 && a.Health == 80f && lvE == 1f
+            && pushN.Z > 0 && pushN.X == 0 && b.Health < 100f
+            && dead.Dead && pushD == Godot.Vector3.Zero
+            && prot.Health == 100f && pushP.X < 0
+            && pushI == Godot.Vector3.Zero && inner.Health == 100f;
+        if (!way) dmg = false;
+        Check("Weltrand: Strahlungszone 128 m, Schaden steigt zum Rand, harte Grenze voll", shape && dist && dmg,
+            string.Format(De, "Stufe 100 m {0:0.00}, 60 m {1:0.00}, 40 m {2:0.00}; Tod an der Grenze nach {3:0.0} s, bei 100 m nach {4:0} s, innen nie; Schub Ost {5:0.00} m/s, Nord +Z {6}, tot ohne Schub {7}, Schutzzeit ohne Schaden {8}", l100, l60, l40, tHard, t100, pushE.X, pushN.Z > 0, pushD == Godot.Vector3.Zero, prot.Health == 100f));
     }
 
     private static void SurvivalSaveTest()
