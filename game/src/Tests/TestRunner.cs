@@ -3340,9 +3340,10 @@ public static partial class TestRunner
             for (int sh = 0; sh < nShapes; sh++)
             {
                 string id = $"bau_{m.ToString().ToLowerInvariant()}_{LordSurvival.World.Blocks.Keys[sh]}";
-                if (!Inventory.Defs.ContainsKey(id)) { problems.Add("Gegenstand fehlt: " + id); continue; }
                 var r = Craft.All.FirstOrDefault(x => x.Out.id == id);
-                if (!BaseBuilder.PlayerMat(m)) { if (r != null) problems.Add("Generator-Baustoff mit Rezept: " + id); continue; }   // Tapete/Vertäfelung/… nur Generator (Ober-QS 9.12.)
+                // Generator-Baustoffe (Tapete/Vertäfelung/…): weder Gegenstand noch Rezept (Ober-QS 9.12., Inventory.cs nur Spieler-Baustoffe)
+                if (!BaseBuilder.PlayerMat(m)) { if (r != null) problems.Add("Generator-Baustoff mit Rezept: " + id); if (Inventory.Defs.ContainsKey(id)) problems.Add("Generator-Baustoff als Gegenstand: " + id); continue; }
+                if (!Inventory.Defs.ContainsKey(id)) { problems.Add("Gegenstand fehlt: " + id); continue; }   // Tapete/Vertäfelung/… nur Generator (Ober-QS 9.12.)
                 if (r == null) problems.Add("Rezept fehlt: " + id);
                 else if (r.Station == StationKind.Hand) problems.Add("Bauteil von Hand: " + id);
                 else recipes++;
