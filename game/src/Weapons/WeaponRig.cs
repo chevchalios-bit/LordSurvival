@@ -86,6 +86,8 @@ public partial class WeaponRig : Node3D
 
     private static Shader _shader;
     private static readonly Dictionary<string, PackedScene> _scenes = new();
+    internal static void ScenesLeeren() => _scenes.Clear();   // nur Test (ErstAusruestenTest)
+    internal static bool SceneGeladen(string pfad) => _scenes.TryGetValue(pfad, out var ps) && ps != null;
 
     public override void _Ready()
     {
@@ -95,6 +97,7 @@ public partial class WeaponRig : Node3D
         // Mit Physik-Interpolation (project.godot) liefen Knoten und Knochen in schneller Bewegung auseinander → hier immer aus.
         PhysicsInterpolationMode = PhysicsInterpolationModeEnum.Off;
         AddChild(_weapon); AddChild(_virtL); AddChild(_restL);
+        AddChild(_reloadL);   // Code-QS 10.12. (ObjectDB-Leck): früher erst beim Nachladen eingehängt → je Rig ohne Nachladen 1 verwaister Knoten
         _weapon.AddChild(_virtR);
         _restL.Position = new Vector3(-0.30f, -0.70f, -0.02f);
         _restL.Basis = Basis.FromEuler(new Vector3(0, 0, Mathf.DegToRad(-90)));
@@ -128,7 +131,17 @@ public partial class WeaponRig : Node3D
         }
         WeaponDefs.Load();
         // Leistungsprüfer 10.12. (Liste P, 3 Freezes 44–50 ms beim Waffenwechsel): 7DtD-Paket, Clips und Nahkampfmodelle beim Start laden
-        if (WeaponDefs.All.Values.Any(d => d.Ego7 != null)) { Ego7Laden(); Ego7Vorwaermen(); }
+        if (WeaponDefs.All.Values.Any(d => d.Ego7 != null)) Ego7Laden();
+        // Code-QS 10.12. (Regel R): Waffen ohne Ego7 luden Modell und Halte-/Schwungclips erst beim ersten Ausrüsten
+        // (Makarov 223–247 ms, Spitzhacke 10 ms) → alle Clips beim Start laden, Modelle in Ego7Vorwaermen
+        if (_sk != null)
+            foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 == null))
+            {
+                foreach (var n in new[] { d.SchwungClip, d.RuheClipName, d.ZiehenClip, d.WegsteckenClip }) if (n != null) GetClip(n);
+                if (d.HalteDatei != null && d.HalteClip != null) GetHold(d.HalteDatei, d.HalteJson, d.HalteClip);
+                if (d.HalteDatei != null && d.SchussClip != null) GetHold(d.HalteDatei, d.HalteJson, d.SchussClip);
+            }
+        Ego7Vorwaermen();
     }
 
     private static Skeleton3D FindSkeleton(Node n)
@@ -469,7 +482,7 @@ public partial class WeaponRig : Node3D
     // keine Drehung, keine Bahnrechnung. Wurzel Arme7 = 7DtD-Kamerapunkt, das Paket hängt mit Einheitslage unter der Kamera.
     public const string Ego7Scene = "res://assets/animation/ego7/ego_7d_1zu1_v21.glb";
     /// <summary>Pfad des 7DtD-Pakets; Tests setzen einen fehlenden Pfad (LP-12).</summary>
-    internal static string Ego7Path = Ego7Scene;
+    internal static string Ego7Path = OS.GetEnvironment("LS_EGO7_PFAD") is { Length: > 0 } ep ? ep : Ego7Scene;   // Prüfhilfe: 7DtD-Originalarme (Vergleichstafel)
     /// <summary>7DtD-Sichtfeld (Unity fieldOfView, senkrecht) für Arme und Waffe.</summary>
     public const float Ego7Fov = 65f;
     private const float Ego7Blend = 0.1f;
@@ -477,7 +490,37 @@ public partial class WeaponRig : Node3D
     private readonly Dictionary<string, (StringName name, float len)> _clips7 = new();
     /// <summary>Läuft die aktuelle Waffe über den 7DtD-1:1-Weg?</summary>
     public bool Ego7Aktiv => Def.Ego7 != null && _arms7 != null && _anker7 != null && _ap7 != null;
-    internal Node3D Arme7 => _arms7; internal Node3D Anker7 => _anker7; internal AnimationPlayer Player7 => _ap7; internal string Clip7 => _clip7;
+    internal Node3D Arme7 => _arms7; internal Node3D Anker7 => _anker7; internal Node3D Waffe7Knochen => _rw7 ?? _anker7;
+    private Node3D _rw7, _w7Ref;
+    private readonly Dictionary<string, Transform3D> _bezug7 = new();
+    private readonly Dictionary<string, Transform3D> _rwRuhe7 = new();   // RightWeapon7 im ersten Bild des Ruheclips (Griffsitz in der Faust)
+    /// <summary>Griffsitz-Korrektur Machete im Schlag (Lord 10.12. 17:35): Abweichung der Waffe von der 7DtD-Bahn, größter Wert und Sprung je Bild.</summary>
+    public float AbwCm, AbwGrad, AbwSprungMm; private Vector3 _abwLetzt; private bool _abwHat;
+    /// <summary>Lord 10.12. 17:35 („Linke Hand, nicht am Griff“): In 7DtD hängt das Item am animierten Waffenknochen RightWeapon7,
+    /// nicht starr an der Faust – im Axtschlag gleitet der Stiel durch die sich öffnende rechte Hand zur linken Faust.
+    /// Unsere Platzhalter haben ihren Ursprung nicht am 7DtD-Griffpunkt; der feste Bezug wird so gewählt, dass die Waffe im
+    /// ersten Bild des Ruheclips genau dort liegt, wo sie am Faustrahmen Waffe7R (+Versatz längs Y) lag. Danach folgt sie 1:1 RightWeapon7.</summary>
+    private Transform3D Bezug7(WeaponDef d)
+    {
+        var off = new Transform3D(Basis.Identity, new Vector3(0f, d.Ego7.Versatz, 0f));
+        if (_rw7 == null || _anker7 == null || _ap7 == null || d.Ego7.Ruhe == null || !_ap7.HasAnimation(d.Ego7.Ruhe)) return off;
+        if (_bezug7.TryGetValue(d.Id, out var b)) return b;
+        // ego7.achse (Axt, Hammer, Machete): Zweihänder – die linke Faust liegt im ganzen Clip auf der Y-Achse von RightWeapon7
+        // (Axt Y −0,48, Hammer Y −0,25, seitlich ≤6 cm). Der Stiel muss also genau auf dieser Achse liegen wie beim 7DtD-Item
+        // (Ursprung = Griff, Y = Stiel); nur die Klingenseite ist bei unseren Platzhaltern gespiegelt (180° um Y), Versatz längs Y.
+        var rw = _rw7.Transform;
+        var a = _ap7.GetAnimation(d.Ego7.Ruhe);
+        for (int i = 0; i < a.GetTrackCount(); i++)
+        {
+            var pfad = a.TrackGetPath(i).ToString();
+            if (!pfad.EndsWith("/RightWeapon7")) continue;
+            if (a.TrackGetType(i) == Animation.TrackType.Position3D) rw.Origin = a.PositionTrackInterpolate(i, 0.0);
+            else if (a.TrackGetType(i) == Animation.TrackType.Rotation3D) rw.Basis = new Basis(a.RotationTrackInterpolate(i, 0.0)).Scaled(rw.Basis.Scale);
+        }
+        _rwRuhe7[d.Id] = rw;
+        if (d.Ego7.Achse) return _bezug7[d.Id] = new Transform3D(new Basis(Vector3.Up, MathF.PI), new Vector3(0f, d.Ego7.Versatz, 0f));
+        return _bezug7[d.Id] = rw.AffineInverse() * _anker7.Transform * off;
+    } internal AnimationPlayer Player7 => _ap7; internal string Clip7 => _clip7;
     internal float Clip7Zeit => _ap7 != null && _clip7 != null ? (float)_ap7.CurrentAnimationPosition : -1f;
 
     private void Ego7Laden()
@@ -490,6 +533,7 @@ public partial class WeaponRig : Node3D
         AddChild(_arms7);
         _ap7 = FindChildOf<AnimationPlayer>(_arms7);
         _anker7 = FindNode(_arms7, "Waffe7R");
+        _rw7 = FindNode(_arms7, "RightWeapon7");
         if (_ap7 != null)
         {
             // Spielweg setzt Clip und Zeit selbst (Ziehen/Schlag folgen _equip/_swingT), Überblendung über Advance
@@ -510,11 +554,14 @@ public partial class WeaponRig : Node3D
     /// <summary>Alle Ego7-Waffenmodelle laden und jeden Clip einmal anspielen, damit der erste Wechsel nichts nachlädt.</summary>
     private void Ego7Vorwaermen()
     {
-        if (_ap7 == null) return;
-        foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 != null && !string.IsNullOrEmpty(d.Modell)))
+        // alle Waffenmodelle (auch ohne Ego7, z. B. Makarov/Spitzhacke) beim Start laden
+        foreach (var d in WeaponDefs.All.Values.Where(d => !string.IsNullOrEmpty(d.Modell)))
             if (!_scenes.ContainsKey(d.Modell)) _scenes[d.Modell] = GD.Load<PackedScene>(d.Modell);
-        foreach (var (_, c) in _clips7) { _ap7.Play(c.name); _ap7.Seek(0.0, true); }
-        _ap7.Stop(); _clip7 = null;
+        if (_ap7 != null)
+        {
+            foreach (var (_, c) in _clips7) { _ap7.Play(c.name); _ap7.Seek(0.0, true); }
+            _ap7.Stop(); _clip7 = null;
+        }
         // Ober-QS 10.12. (Regel R, 44–48 ms beim ersten Wechsel, Upload): Arme7 und jedes Ego7-Modell in den ersten Bildern einmal
         // sichtbar zeichnen, damit Netz-Upload und Shader-Varianten (Skin, Ich-Sicht-Material) vor dem ersten Wechsel fertig sind.
         // Ober-QS: nichts darf sichtbar aufblitzen → alles auf 1/10000 verkleinert (Hammer 0,95 m → 0,2 Bildpunkte) mitten im Bild zeichnen:
@@ -522,11 +569,11 @@ public partial class WeaponRig : Node3D
         _warmNodes.Clear();
         var warm = new Node3D { Name = "Vorwaermen", Position = new Vector3(0f, 0f, -0.5f), Scale = Vector3.One * 0.0001f };
         // am Elternknoten (Kamera) statt am Rig: das Rig selbst bleibt in den Vorwärmbildern ganz leer (Ober-QS: nichts Halbes)
-        (GetParent() ?? this).CallDeferred(Node.MethodName.AddChild, warm); _warmNodes.Add(warm);
-        foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 != null && !string.IsNullOrEmpty(d.Modell)))
+        _warmNodes.Add(warm); CallDeferred(MethodName.WarmEinhaengen);   // am Rig verzögert: wird das Rig vorher frei, entfällt der Aufruf
+        foreach (var d in WeaponDefs.All.Values.Where(d => !string.IsNullOrEmpty(d.Modell)))
         {
             if (_scenes[d.Modell]?.Instantiate<Node3D>() is not { } m) continue;
-            warm.AddChild(m); Prepare(m); SetVmFov(m, Ego7Fov);
+            warm.AddChild(m); Prepare(m); if (d.Ego7 != null) SetVmFov(m, Ego7Fov);
         }
         // Arme7 als eigene Kopie mitzeichnen (gleiches Netz, gleiche Haut, gleicher Skin-Shader), unabhängig von der Startwaffe
         // (Ober-QS 10.12.: Start mit Faust/Makarov zeichnet Arme7 sonst erst beim ersten Ego7-Wechsel). Das echte Arme7 bleibt am Rig.
@@ -540,10 +587,16 @@ public partial class WeaponRig : Node3D
     private readonly List<Node3D> _warmNodes = new();
     /// <summary>Code-QS 10.12.: Der Vorwärmknoten hängt an der Kamera – wird das Rig vorher freigegeben, gibt es ihn hier mit frei.</summary>
     public override void _ExitTree() => WarmFreigeben();
-    private void WarmFreigeben()
+    private void WarmEinhaengen()
     {
         foreach (var m in _warmNodes)
-            if (GodotObject.IsInstanceValid(m)) m.QueueFree();   // auch noch nicht eingehängte (CallDeferred) Knoten: QueueFree gilt außerhalb des Baums
+            if (GodotObject.IsInstanceValid(m) && !m.IsInsideTree() && m.GetParent() == null) (GetParent() ?? this).AddChild(m);
+    }
+    private void WarmFreigeben()
+    {
+        // Code-QS 10.12.: noch nicht eingehängte Knoten sofort freigeben (QueueFree eines Knotens außerhalb des Baums lief im Testende nie → 1 Leck je Rig)
+        foreach (var m in _warmNodes)
+            if (GodotObject.IsInstanceValid(m)) { if (m.IsInsideTree()) m.QueueFree(); else m.Free(); }
         _warmNodes.Clear(); _warmFrames = 0;
     }
     private int _warmBild;
@@ -585,18 +638,25 @@ public partial class WeaponRig : Node3D
         foreach (var c in n.GetChildren()) SetVmFov(c, fov);
     }
 
-    /// <summary>Nach dem Waffenwechsel: Waffe an den 7DtD-Anker hängen (Stielrahmen Waffe7R, Versatz längs Y) oder zurück an das Rig.</summary>
+    /// <summary>Nach dem Waffenwechsel: Waffe an den 7DtD-Waffenknochen RightWeapon7 hängen (Bezug aus Faustrahmen Waffe7R im Ruhebild, siehe Bezug7) oder zurück an das Rig.</summary>
     private void Ego7Einrichten()
     {
         if (Def.Ego7 != null) Ego7Laden();
         bool an = Ego7Aktiv;
         if (_arms7 != null) _arms7.Visible = an;
         if (_arms != null) _arms.Visible = !an;
-        var soll = an ? (Node)_anker7 : this;
+        var soll = an ? (Node)(_rw7 ?? _anker7) : this;
         if (_weapon.GetParent() != soll) { _weapon.GetParent()?.RemoveChild(_weapon); soll.AddChild(_weapon); }
         if (an)
         {
-            _weapon.Transform = new Transform3D(Basis.Identity, new Vector3(0f, Def.Ego7.Versatz, 0f));
+            _weapon.Transform = _rw7 != null ? Bezug7(Def) : new Transform3D(Basis.Identity, new Vector3(0f, Def.Ego7.Versatz, 0f));
+            // Prüfhilfe Vergleichstafel (Ober-QS 10.12.): LS_W7_REF=res://…/w7_<Item>.glb zeigt das 7DtD-Bezugsmodell an RightWeapon7 (Einheitstransform) statt des Platzhalters
+            if (OS.GetEnvironment("LS_W7_REF") is { Length: > 0 } w7 && _rw7 != null && GD.Load<PackedScene>(w7)?.Instantiate<Node3D>() is { } r7)
+            {
+                if (_model != null) _model.Visible = false;
+                if (IsInstanceValid(_w7Ref)) _w7Ref.QueueFree();   // je Wechsel nur ein Bezugsmodell
+                _w7Ref = r7; _rw7.AddChild(r7); Prepare(r7); SetVmFov(r7, Ego7Fov);
+            }
             if (_model != null) { _model.Transform = Transform3D.Identity; SetVmFov(_model, Ego7Fov); }
             _clip7 = null;
         }
@@ -631,10 +691,58 @@ public partial class WeaponRig : Node3D
         float step = MathF.Min(dt, t);
         _ap7.Seek(t - step, false);
         _ap7.Advance(step);
+        if (e.FingerFest) FingerFest7();
+        if (e.GriffSitz) GriffSitz7(clip == e.Schlag ? t / MathF.Max(0.01f, ClipLaenge7(clip)) : -1f);
         if (_letzteWaffe7 != _curId) { _letzteWaffe7 = _curId; GD.Print($"WAFFEN Ego7 {Def.Id}: Ruhe {e.Ruhe}, Schlag {e.Schlag}, Versatz {e.Versatz:0.00}"); }
         _arms7.Transform = new Transform3D(Basis.FromEuler(_swayRot.X + _moveRot.X), _swayPos.X + _movePos.X + _land.X);
     }
     private string _letzteWaffe7;
+    /// <summary>Lord 10.12. 17:35 (Machete im Schlag 0,35–0,42: die 7DtD-Hand zeigt die Innenseite zur Kamera, der Griff liegt neben der Faust):
+    /// Der Griffsitz wird in diesem Phasenfenster leicht nachgestellt: Die rechte Hand rollt samt Waffe um ihre Längsachse (Unterarmachse), die Waffe
+    /// bleibt starr in der Hand (Finger um den Griff, kein Spalt). Ein- und ausgeblendet ohne Sprung. Arm und Bahn des Armes bleiben 7DtD 1:1;
+    /// nur Hand und Klinge weichen um die Rolle ab (AbwGrad, AbwCm = Weg des Griffs).</summary>
+    private void GriffSitz7(float ph)
+    {
+        _sk7 ??= FindChildOf<Skeleton3D>(_arms7);
+        if (_sk7 == null || _rw7 == null) return;
+        if (_rhB7 == -2) { _rhB7 = _sk7.FindBone("RightHand"); int m = _sk7.FindBone("RightHandMiddle1"); _rhAchse7 = m >= 0 ? _sk7.GetBoneRest(m).Origin.Normalized() : Vector3.Up; }
+        if (_rhB7 < 0) return;
+        float w = ph < 0f ? 0f : Mathf.SmoothStep(GsVon, GsVon + GsRampe, ph) * (1f - Mathf.SmoothStep(GsBis, GsBis + GsRampe, ph));
+        if (w <= 0f) { _abwLetzt = Vector3.Zero; return; }
+        var q = new Quaternion(_rhAchse7, Mathf.DegToRad(GsRolle * w));
+        _sk7.SetBonePoseRotation(_rhB7, _sk7.GetBonePoseRotation(_rhB7) * q);
+        // Bezug7 prüft HasAnimation (Zeichenkette → StringName, 96 B je Aufruf): im Schlag nur den schon berechneten Wert aus dem Zwischenspeicher lesen
+        if (!_bezug7.TryGetValue(Def.Id, out var bz)) bz = Bezug7(Def);
+        var v = (_rw7.Transform * bz).Origin;   // Griffpunkt im Handrahmen
+        var versch = v - q * v; AbwSprungMm = (versch - _abwLetzt).Length() * 1000f; _abwLetzt = versch;
+        AbwCm = MathF.Max(AbwCm, versch.Length() * 100f); AbwGrad = MathF.Max(AbwGrad, MathF.Abs(GsRolle * w));
+    }
+    private int _rhB7 = -2; private Vector3 _rhAchse7;
+    private static readonly float GsRampe = float.TryParse(OS.GetEnvironment("LS_GS_RAMPE"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gm) ? gm : 0.34f;
+    private static readonly float GsRolle = float.TryParse(OS.GetEnvironment("LS_GS_ROLLE"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gr) ? gr : -25f;
+    private static readonly float GsVon = float.TryParse(OS.GetEnvironment("LS_GS_VON"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gv) ? gv : 0.03f;
+    private static readonly float GsBis = float.TryParse(OS.GetEnvironment("LS_GS_BIS"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var gb) ? gb : 0.42f;
+    private static readonly float FingerFaktor = float.TryParse(OS.GetEnvironment("LS_FINGER_FEST"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var ff) ? ff : 2.0f;
+    private Skeleton3D _sk7; private int[] _fingerB7; private Quaternion[] _fingerRest7; private bool[] _fingerDaumen7;
+    private static readonly float DaumenFaktor = float.TryParse(OS.GetEnvironment("LS_DAUMEN_FEST"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var df) ? df : 1.0f;   // Daumen bleibt 7DtD 1:1
+    /// <summary>Lord 10.12. 17:12 (Machete „nur Fingerspitzen“, Faust bleibt im Schlag geschlossen): Die 7DtD-Faust ist ein lockeres Bett –
+    /// der Griff liegt auf den Fingern, im Ego bei 0,40 sieht man die offene Handfläche. Arm, Bahn und Waffenlage bleiben 1:1, nur die rechten
+    /// Fingerglieder werden enger gekrümmt: Drehung Ruhelage→Clippose je Bild um FingerFaktor (LS_FINGER_FEST, Standard 2,0) verlängert.
+    /// In jedem Clip (Ruhe, Ziehen, Schlag, Wegstecken) gleich → kein Sprung an Clipgrenzen (Code-QS 10.12.). Je Bild keine Belegung.</summary>
+    private void FingerFest7()
+    {
+        _sk7 ??= FindChildOf<Skeleton3D>(_arms7);
+        if (_sk7 == null) return;
+        if (_fingerB7 == null)
+        {
+            var b = new List<int>(); var dm = new List<bool>();
+            foreach (var f in new[] { "Index", "Middle", "Ring", "Pinky", "Thumb" })
+                for (int g = 1; g <= 6; g++) { int k = _sk7.FindBone($"RightHand{f}{g}"); if (k >= 0) { b.Add(k); dm.Add(f == "Thumb"); } }
+            _fingerDaumen7 = dm.ToArray(); _fingerB7 = b.ToArray(); _fingerRest7 = _fingerB7.Select(k => _sk7.GetBoneRest(k).Basis.GetRotationQuaternion()).ToArray();
+        }
+        for (int i = 0; i < _fingerB7.Length; i++)
+            _sk7.SetBonePoseRotation(_fingerB7[i], _fingerRest7[i].Slerp(_sk7.GetBonePoseRotation(_fingerB7[i]), _fingerDaumen7[i] ? DaumenFaktor : FingerFaktor));
+    }
 
     private void ApplyPose()
     {

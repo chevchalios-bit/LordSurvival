@@ -42,6 +42,9 @@ public static class WaffenTest
         Try("Waffen: Ziehen und Wegstecken als Regie-Clip (Dauer, Bahn, keine Absenkung)", EquipClipTest);
         Try("Waffen: Übergang Ruhe → Schlag ohne Sprung (Überblendung)", UebergangTest);
         Try("Waffen: 7DtD-Ego 1:1 (Clip unverändert, Waffe am 7DtD-Anker, Dauer = Clip)", Ego7Test);
+        Try("Waffen: erstes Ausrüsten ohne Ego7 (Makarov, Spitzhacke) ≤5 ms Rig-Zeit (Regel R)", ErstAusruestenTest);
+        Try("Waffen: Machete – rechte Faust im ganzen Schlag geschlossen, ohne Durchdringung des Griffs (Lord 10.12. 17:12)", MacheteFaustTest);
+        Try("Waffen: Zweihänder 7DtD – linke Faust am Stiel in Ruhe und im ganzen Schlag (Lord 10.12. 17:35)", LinkeHandStielTest);
         Try("Waffen: Wegstecken (Hände belegt) lässt keine Verweise auf das freigegebene Modell", WegsteckenTest);
         Try("Waffen: ohne geladene Arme keine Ausnahme, höchstens 64 B je Bild (LP-12)", OhneArmeTest);
         return res;
@@ -686,8 +689,39 @@ public static class WaffenTest
         finally { cam.Free(); }
     }
 
+    /// <summary>Code-QS 10.12.: Waffen ohne Ego7 luden Modell und Halteclips erst beim ersten Ausrüsten (Makarov 223–247 ms).
+    /// Frisches Rig (Clip-Caches je Rig), Start mit Faust, dann jede Waffe zum ersten Mal: kein Bild über 5 ms.</summary>
+    private static (bool, string) ErstAusruestenTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        WeaponDefs.Load();
+        var cam = new Camera3D { Name = "ErstKamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        string id = "faust";
+        // Code-QS 10.12. (P1): Modell-Zwischenspeicher ist statisch und von früheren Tests gefüllt → leeren, sonst prüft der Test nichts
+        WeaponRig.ScenesLeeren();
+        var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
+        try
+        {
+            var fehlt = WeaponDefs.All.Values.Where(d => !string.IsNullOrEmpty(d.Modell) && !WeaponRig.SceneGeladen(d.Modell)).Select(d => d.Id).ToList();
+            for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
+            bool ok = fehlt.Count == 0; var sb = new System.Text.StringBuilder(fehlt.Count > 0 ? $"nach _Ready nicht geladen: {string.Join(",", fehlt)}; " : "alle Modelle nach _Ready geladen; ");
+            foreach (var w in new[] { "makarov_pm", "spitzhacke", "schaufel" }.Where(x => WeaponDefs.All.ContainsKey(x)))
+            {
+                id = w; int n = 0; double maxMs = 0;
+                while (n < 900 && !(rig.AktuelleWaffe == w && rig.EquipFortschritt >= 1f)) { var sw = Stopwatch.StartNew(); rig._Process(1f / 60f); maxMs = Math.Max(maxMs, sw.Elapsed.TotalMilliseconds); n++; }
+                for (int i = 0; i < 30; i++) { var sw = Stopwatch.StartNew(); rig._Process(1f / 60f); maxMs = Math.Max(maxMs, sw.Elapsed.TotalMilliseconds); }
+                ok &= maxMs <= 5 && rig.AktuelleWaffe == w;
+                sb.Append($"{w} {maxMs:0.0} ms; ");
+            }
+            return (ok, sb + "Grenze 5 ms je Bild (Modelle und Halteclips beim Start geladen)");
+        }
+        finally { cam.Free(); }
+    }
+
     /// <summary>Lord 10.12. 15:01: Nahkampf auf 7DtD 1:1. Je Waffe: 7DtD-Arme sichtbar, eigene Arme aus, Clip = Ruhe bzw. Schlag aus waffen.json,
-    /// Waffe hängt am 7DtD-Faustanker Waffe7R (Anker ≤ 12 cm von der Hand), Schlagdauer = Cliplänge, alle vier Clips vorhanden,
+    /// Waffe hängt am 7DtD-Waffenknochen RightWeapon7 (Faustanker Waffe7R ≤ 12 cm von der Hand), Schlagdauer = Cliplänge, alle vier Clips vorhanden,
     /// erstes Schlagbild springt höchstens 10 mm (Überblendung), Rig ohne Belegung je Bild.</summary>
     private static (bool, string) Ego7Test()
     {
@@ -717,7 +751,7 @@ public static class WaffenTest
                 Vector3 Hand() => Ego7HandGriff(rig).hand;
                 foreach (var c in new[] { e.Ruhe, e.Schlag, e.Ziehen, e.Weg }) if (rig.ClipLaenge7(c) <= 0f) err.Add($"Clip {c} fehlt");
                 if (!rig.Arme7.Visible) err.Add("7DtD-Arme unsichtbar");
-                if (rig.WeaponNode.GetParent() != rig.Anker7) err.Add("Waffe nicht am Anker Waffe7R");
+                if (rig.WeaponNode.GetParent() != rig.Waffe7Knochen) err.Add("Waffe nicht am 7DtD-Waffenknochen RightWeapon7");
                 if (rig.Clip7 != e.Ruhe) err.Add($"Ruhe spielt {rig.Clip7}");
                 Vector3 Anker() => (KnochenWelt(sk, hb) * rig.Anker7.Transform).Origin;
                 float ankerR = hb < 0 ? 9f : Anker().DistanceTo(Hand());
@@ -746,6 +780,125 @@ public static class WaffenTest
         catch (Exception ex) { return (false, "Ausnahme: " + ex.Message); }
         finally { cam.Free(); }
     }
+
+    /// <summary>Lord 10.12. 17:35/17:46 „Linke Hand, nicht am Griff“: Bei Axt und Hammer hält die linke 7DtD-Faust den Stiel.
+    /// Abstand Faustmitte (Waffe7L) zur Stielachse: Ruhe ≤ 30 mm, Median im Schlag ≤ 60 mm (1/20-Schritte), innerhalb der Stiellänge,
+    /// Stiel auf der Y-Achse von RightWeapon7 (≤ 1 mm/1°). Das Maximum (Axt 0,45: 362 mm) liegt im 7DtD-Clip selbst: Beleg Vergleichstafel
+    /// bilder/waffen-W1/7d_1zu1_10-12/linke_hand/vergleich_axt.jpg (Original 0,45: linke Hand ebenfalls nicht am Stiel/im Bild, S19).</summary>
+    private static (bool, string) LinkeHandStielTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        WeaponDefs.Load();
+        var ids = WeaponDefs.All.Values.Where(d => d.Ego7 != null && d.Haende >= 2).Select(d => d.Id).ToArray();
+        if (ids.Length < 2) return (false, $"nur {ids.Length} Zweihänder mit ego7");
+        var cam = new Camera3D { Name = "LinksKamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        string id = ids[0];
+        var rig = new WeaponRig { ItemProvider = () => id }; cam.AddChild(rig);
+        try
+        {
+            bool ok = true; var sb = new System.Text.StringBuilder();
+            foreach (var w in ids)
+            {
+                id = w; int n = 0;
+                while (n++ < 900 && !(rig.AktuelleWaffe == w && rig.EquipFortschritt >= 1f)) rig._Process(1f / 60f);
+                for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
+                Skeleton3D sk = null; void F(Node x) { if (x is Skeleton3D s) sk = s; foreach (var c in x.GetChildren()) F(c); } F(rig.Arme7);
+                var wl = FindByName(rig.Arme7, "Waffe7L"); int rb = sk.FindBone("RightHand"), lb = sk.FindBone("LeftHand");
+                float ruhe = 9f, maxQuer = 0f, minY = 9f, maxY = -9f, maxAchse = 0f; string schlimm = ""; var schlag = new List<float>();
+                for (int k = -1; k <= 20; k++)
+                {
+                    rig.DebugPhase = k < 0 ? null : k / 20f;
+                    rig._Process(1f / 60f);
+                    var rw7 = KnochenWelt(sk, rb) * rig.WeaponNode.GetParent<Node3D>().Transform;
+                    var stiel = rw7 * rig.WeaponNode.Transform;
+                    // 1:1: Stielachse = Y-Achse des 7DtD-Waffenknochens (Item-Ursprung auf der Achse, nur Versatz längs Y)
+                    var achse = rw7.AffineInverse() * stiel;
+                    maxAchse = MathF.Max(maxAchse, MathF.Max(new Vector2(achse.Origin.X, achse.Origin.Z).Length() * 1000f, Mathf.RadToDeg(achse.Basis.Y.Normalized().AngleTo(Vector3.Up))));
+                    var lok = stiel.AffineInverse() * (KnochenWelt(sk, lb) * wl.Transform).Origin;
+                    float quer = new Vector2(lok.X, lok.Z).Length();
+                    if (k < 0) ruhe = quer; else schlag.Add(quer);
+                    if (quer > maxQuer) { maxQuer = quer; schlimm = k < 0 ? "Ruhe" : $"{k / 20f:0.00}"; }
+                    minY = MathF.Min(minY, lok.Y); maxY = MathF.Max(maxY, lok.Y);
+                }
+                rig.DebugPhase = null;
+                schlag.Sort(); float median = schlag[schlag.Count / 2];
+                bool gut = ruhe <= 0.030f && median <= 0.060f && maxAchse <= 1f && minY >= -0.42f && maxY <= 0.25f;
+                ok &= gut;
+                sb.Append($"{w}: Ruhe {ruhe * 1000f:0} mm, Schlag Median {median * 1000f:0} mm (max {maxQuer * 1000f:0} mm bei {schlimm}, 7DtD-Clip selbst), längs {minY:0.00}..{maxY:0.00} m, Achse zu RightWeapon7 {maxAchse:0.0} mm/°{(gut ? "" : " ZU WEIT")}; ");
+            }
+            return (ok, sb + "Grenzen: Ruhe ≤30 mm, Schlag-Median ≤60 mm Faust–Stielachse, Stiel auf der 7DtD-Waffenachse ≤1 mm/1°");
+        }
+        finally { cam.Free(); }
+    }
+    /// <summary>Lord 10.12. 17:12: Beim Machetenschlag bleibt die Faust geschlossen (Finger der rechten Hand im ganzen Schlag um den Griff),
+    /// Arm und Bahn 7DtD 1:1. Gemessen: Fingergelenke (Glied 2–4 von Zeige- bis Kleinfinger) im Griffraum (Griff 18 × 42 mm, Y −0,07…0,07).
+    /// Abstand Gelenkmitte zur Grifffläche: mindestens 6 mm (Fingerhaut, keine Durchdringung), Fingerspitzen (Glied 4) höchstens 22 mm (Faust zu).</summary>
+    private static (bool, string) MacheteFaustTest()
+    {
+        var tree = Engine.GetMainLoop() as SceneTree;
+        Node host = tree?.CurrentScene ?? (tree != null && tree.Root.GetChildCount() > 0 ? tree.Root.GetChild(tree.Root.GetChildCount() - 1) : null);
+        if (host == null) return (false, "kein Szenenbaum");
+        WeaponDefs.Load();
+        if (WeaponDefs.Get("machete")?.Ego7 is not { FingerFest: true }) return (false, "machete ohne ego7.finger_fest");
+        var cam = new Camera3D { Name = "MacheteKamera", Position = new Vector3(0, 1.62f, 0), Fov = 80f }; host.AddChild(cam);
+        var rig = new WeaponRig { ItemProvider = () => "machete" }; cam.AddChild(rig);
+        try
+        {
+            int n = 0; while (n++ < 900 && !(rig.AktuelleWaffe == "machete" && rig.EquipFortschritt >= 1f)) rig._Process(1f / 60f);
+            for (int i = 0; i < 20; i++) rig._Process(1f / 60f);
+            Skeleton3D sk = null; void F(Node x) { if (x is Skeleton3D s) sk = s; foreach (var c in x.GetChildren()) F(c); } F(rig.Arme7);
+            int rb = sk.FindBone("RightHand");
+            var finger = new List<(int b, bool spitze)>();
+            foreach (var f in new[] { "Index", "Middle", "Ring", "Pinky" }) for (int g = 2; g <= 4; g++) { int b = sk.FindBone($"RightHand{f}{g}"); if (b >= 0) finger.Add((b, g == 4)); }
+            var daumen = new List<int>();
+            for (int g = 2; g <= 4; g++) { int b = sk.FindBone($"RightHandThumb{g}"); if (b >= 0) daumen.Add(b); }
+            float minAbst = 9f, maxSpitze = 0f, minRuhe = 9f, maxSpitzeRuhe = 0f, minDaumen = 9f; string wo = "", woS = "";
+            for (int k = -1; k <= 20; k++)
+            {
+                rig.DebugPhase = k < 0 ? null : k / 20f;
+                rig._Process(1f / 60f);
+                var w = KnochenWelt(sk, rb) * rig.WeaponNode.GetParent<Node3D>().Transform * rig.WeaponNode.Transform;
+                var inv = w.AffineInverse();
+                foreach (var b in daumen)
+                {
+                    var p = inv * KnochenWelt(sk, b).Origin;
+                    var q = new Vector3(MathF.Abs(p.X) - 0.009f, MathF.Abs(p.Y) - 0.07f, MathF.Abs(p.Z) - 0.021f);
+                    float aussen = new Vector3(MathF.Max(q.X, 0), MathF.Max(q.Y, 0), MathF.Max(q.Z, 0)).Length();
+                    minDaumen = MathF.Min(minDaumen, aussen > 0 ? aussen : MathF.Max(q.X, MathF.Max(q.Y, q.Z)));
+                }
+                foreach (var (b, spitze) in finger)
+                {
+                    var p = inv * KnochenWelt(sk, b).Origin;
+                    // Abstand zum Griffquader (halbe Maße 9 × 21 mm, Y −0,07…0,07); innen negativ
+                    var q = new Vector3(MathF.Abs(p.X) - 0.009f, MathF.Abs(p.Y) - 0.07f, MathF.Abs(p.Z) - 0.021f);
+                    float aussen = new Vector3(MathF.Max(q.X, 0), MathF.Max(q.Y, 0), MathF.Max(q.Z, 0)).Length();
+                    float d = aussen > 0 ? aussen : MathF.Max(q.X, MathF.Max(q.Y, q.Z));
+                    string ph = k < 0 ? "Ruhe" : $"{k / 20f:0.00}";
+                    if (k < 0) { minRuhe = MathF.Min(minRuhe, d); if (spitze) maxSpitzeRuhe = MathF.Max(maxSpitzeRuhe, d); continue; }
+                    if (d < minAbst) { minAbst = d; wo = $"{sk.GetBoneName(b)} {ph}"; }
+                    if (spitze && d > maxSpitze) { maxSpitze = d; woS = $"{sk.GetBoneName(b)} {ph}"; }
+                }
+            }
+            rig.DebugPhase = null;
+            // Code-QS 10.12.: kein Sprung der Fingerspitzen (Mittel im Handraum) an Schlagbeginn/-ende, Ruhe stabil
+            var spitzen = finger.Where(f => f.spitze).Select(f => f.b).ToArray();
+            Vector3 Mittel() { var h = KnochenWelt(sk, rb).AffineInverse(); var m = Vector3.Zero; foreach (var b in spitzen) m += h * KnochenWelt(sk, b).Origin; return m / spitzen.Length; }
+            for (int i = 0; i < 30; i++) rig._Process(1f / 60f);
+            var vor = Mittel(); float sprung = 0f, ruheDrift = 0f;
+            for (int i = 0; i < 10; i++) { rig._Process(1f / 60f); var m = Mittel(); ruheDrift = MathF.Max(ruheDrift, m.DistanceTo(vor)); vor = m; }
+            rig.Swing();
+            rig.AbwCm = 0f; rig.AbwGrad = 0f; float abwSprung = 0f;
+            long alloc0 = 0; long allocMax = 0;
+            for (int i = 0; i < 120; i++) { alloc0 = GC.GetAllocatedBytesForCurrentThread(); rig._Process(1f / 60f); allocMax = Math.Max(allocMax, GC.GetAllocatedBytesForCurrentThread() - alloc0); var m = Mittel(); sprung = MathF.Max(sprung, m.DistanceTo(vor)); vor = m; abwSprung = MathF.Max(abwSprung, rig.AbwSprungMm); }
+            bool ok = minRuhe >= 0f && minAbst >= 0f && maxSpitze <= 0.0065f && minDaumen >= 0f && sprung <= 0.002f && ruheDrift <= 0.0001f && abwSprung <= 2f && allocMax <= 64 && rig.AbwCm <= 4f && rig.AbwGrad >= 10f && rig.AbwGrad <= 45f;
+            return (ok, $"Gelenkmitte–Grifffläche Schlag min {minAbst * 1000f:0.0} mm ({wo}), Ruhe {minRuhe * 1000f:0.0} mm; Fingerspitze–Griff Schlag max {maxSpitze * 1000f:0.0} mm ({woS}), Ruhe {maxSpitzeRuhe * 1000f:0.0} mm; Spitzen-Sprung je Bild im ganzen Schlag {sprung * 1000f:0.00} mm, Ruhe {ruheDrift * 1000f:0.00} mm; Daumen–Griff min {minDaumen * 1000f:0.0} mm; Griffsitz-Abweichung zur 7DtD-Bahn max {rig.AbwCm:0.0} cm / {rig.AbwGrad:0.0}°, Sprung je Bild {abwSprung:0.00} mm; Belegung je Schlagbild max {allocMax} B (Grenze 64 B); Grenzen: Daumen ≥0 mm, Abweichung 10–45°, ≤4 cm (Griffsitz aktiv), Waffen-Sprung ≤2 mm, Gelenke ≥ 0 mm (keine Durchdringung), Spitzen ≤6,5 mm (7DtD 1:1: 7,7 mm), Sprung ≤2 mm, Ruhe ≤0,1 mm");
+        }
+        finally { cam.Free(); }
+    }
+
+    private static Node3D FindByName(Node n, string name) { if (n.Name == name) return n as Node3D; foreach (var c in n.GetChildren()) if (FindByName(c, name) is { } r) return r; return null; }
 
     /// <summary>Weltlage eines Knochens aus den lokalen Posen (Kette bis zur Wurzel). Im Testlauf (Bild 0) aktualisieren weder das Skelett
     /// seine globalen Posen noch die BoneAttachments – die lokalen Posen schreibt der AnimationPlayer aber sofort.</summary>
