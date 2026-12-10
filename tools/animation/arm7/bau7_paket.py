@@ -165,6 +165,9 @@ def put(arr,typ,ct,target=None,mm=False):
     a={'bufferView':len(bvs)-1,'componentType':ct,'count':int(arr.shape[0]),'type':typ}
     if mm: a['min']=arr.min(0).tolist() if arr.ndim>1 else [float(arr.min())]; a['max']=arr.max(0).tolist() if arr.ndim>1 else [float(arr.max())]
     accs.append(a); return len(accs)-1
+HAUT=os.environ.get('HAUT')
+if HAUT:
+    hz=np.load(HAUT); P=hz['P'];N=hz['N'];UV=hz['UV'];J=hz['J'];W=hz['W'];I=hz['I']
 aP=put(P,'VEC3',5126,34962,True); aN=put(N,'VEC3',5126,34962); aUV=put(UV,'VEC2',5126,34962)
 aJ=put(J,'VEC4',5123,34962); aW=put(W,'VEC4',5126,34962); aI=put(I,'SCALAR',5125,34963)
 bp=[S@np.array(m)@S for m in SK['bindposes']]
@@ -179,7 +182,7 @@ for n in order:
 mesh_node=len(nodes); nodes.append({'name':'FP_ARM_M_rot','mesh':0,'skin':0}); nodes[0]['children'].append(mesh_node)
 gl={'asset':{'version':'2.0','generator':'bau7_paket.py (7DtD 1:1, ROT: Vanilla 7 Days to Die, nur privat)'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':nodes,
     'meshes':[{'name':'FP_ARM_M','primitives':[{'attributes':{'POSITION':aP,'NORMAL':aN,'TEXCOORD_0':aUV,'JOINTS_0':aJ,'WEIGHTS_0':aW},'indices':aI,'material':0}]}],
-    'materials':[{'name':'haut7','pbrMetallicRoughness':{'baseColorFactor':[0.72,0.55,0.45,1],'metallicFactor':0,'roughnessFactor':0.6}}],
+    'materials':[{'name':'haut7','pbrMetallicRoughness':{'baseColorFactor':[0.72,0.55,0.45,1],'metallicFactor':0,'roughnessFactor':0.6}}] if not HAUT else [json.loads(str(hz['mat']))],
     'skins':[{'joints':[idx[b] for b in BONES],'inverseBindMatrices':aIBM,'skeleton':idx['Origin']}],'animations':[]}
 for cn,ts,fr in anims:
     at=put(ts.astype(np.float32),'SCALAR',5126,mm=True)
@@ -192,6 +195,15 @@ for cn,ts,fr in anims:
         sm.append({'input':at,'output':put(tr,'VEC3',5126),'interpolation':'LINEAR'}); ch.append({'sampler':len(sm)-1,'target':{'node':idx[n],'path':'translation'}})
         sm.append({'input':at,'output':put(qs.astype(np.float32),'VEC4',5126),'interpolation':'LINEAR'}); ch.append({'sampler':len(sm)-1,'target':{'node':idx[n],'path':'rotation'}})
     gl['animations'].append({'name':cn,'channels':ch,'samplers':sm})
+if HAUT:
+    mimes=json.loads(str(hz['mimes'])); gl['images']=[]
+    for i_,mt in enumerate(mimes):
+        while len(bin_)%4: bin_+=b'\0'
+        b=hz[f'img{i_}'].tobytes(); bvs.append({'buffer':0,'byteOffset':len(bin_),'byteLength':len(b)}); bin_+=b
+        gl['images'].append({'bufferView':len(bvs)-1,'mimeType':mt})
+    gl['textures']=json.loads(str(hz['texdefs'])); sm_=json.loads(str(hz['samplers']))
+    if sm_: gl['samplers']=sm_
+    gl['meshes'][0]['name']='arme_v21_auf_7dtd'; nodes[mesh_node]['name']='Arme_v21'
 gl['accessors']=accs; gl['bufferViews']=bvs
 while len(bin_)%4: bin_+=b'\0'
 gl['buffers']=[{'byteLength':len(bin_)}]
