@@ -23,6 +23,7 @@ public static class WaffenTest
         Try("Waffen: Werte aus waffen.json", DefsTest);
         Try("Assets: PNG nur mit Chunks, die Godots PNG-Leser verträgt (Release-Export)", PngChunkTest);
         Try("Assets: eingebettete glb-Bilder unter waffen/ laden in Godot (kein ICC-APP2)", GlbBildTest);
+        Try("Assets: JPEG ohne Fremd-Metadaten (APP0/APP1/APP14/COM), eingebettete PNG nur Standardchunks", JpegMetaTest);
         Try("Waffen: unbekannter Schwungclip gibt null ohne Ausnahme", () => { var c = WeaponRig.LoadSwingClip("gibt_es_nicht", null); return (c == null, c == null ? "null, keine Ausnahme" : "Clip geliefert"); });
         Try("Waffen: Modelle mit Griffmarkern", ModelTest);
         Try("Waffen: Hand-IK erreicht den Griff", IkTest);
@@ -666,7 +667,7 @@ public static class WaffenTest
     /// „Not a PNG file“ abbrechen. Erlaubt sind die PNG-Standardchunks (IHDR, PLTE, tRNS, sRGB, gAMA, cHRM, iCCP, pHYs, tEXt, zTXt, iTXt, tIME, bKGD, IDAT, IEND).</summary>
     private static (bool, string) PngChunkTest()
     {
-        var erlaubt = new HashSet<string> { "IHDR", "PLTE", "tRNS", "sRGB", "IDAT", "IEND", "gAMA", "cHRM", "iCCP", "pHYs", "tEXt", "zTXt", "iTXt", "tIME", "bKGD" };   // Ober-QS P2: Standardchunks erlaubt, gesperrt bleibt z. B. cICP, eXIf, oFFs
+        var erlaubt = PngErlaubt;
         var root = ProjectSettings.GlobalizePath("res://assets");
         int n = 0; var schlecht = new List<string>();
         foreach (var f in System.IO.Directory.EnumerateFiles(root, "*.png", System.IO.SearchOption.AllDirectories))
@@ -714,5 +715,94 @@ public static class WaffenTest
             }
         }
         return (n > 0 && schlecht.Count == 0, $"{n} eingebettete Bilder geprüft, nicht ladbar: {(schlecht.Count == 0 ? "keine" : string.Join("; ", schlecht))}");
+    }
+
+    /// <summary>Ober-QS P2: Standardchunks erlaubt, gesperrt bleibt z. B. cICP, eXIf, oFFs.</summary>
+    private static readonly HashSet<string> PngErlaubt = new() { "IHDR", "PLTE", "tRNS", "sRGB", "IDAT", "IEND", "gAMA", "cHRM", "iCCP", "pHYs", "tEXt", "zTXt", "iTXt", "tIME", "bKGD" };
+
+    /// <summary>JPEG-Kopf bis SOS lesen; meldet APPn außer APP0/APP1/APP14 (Adobe-Farbtransform). COM erlaubt.
+    /// lies(off, n) liefert Bytes ab off (kürzer am Ende). Nur Bytes, kein Godot-Lader.</summary>
+    internal static SortedSet<string> JpegFremd(Func<long, int, byte[]> lies, long len)
+    {
+        var f = new SortedSet<string>(); var h = lies(0, 2);
+        if (h.Length < 2 || h[0] != 0xFF || h[1] != 0xD8) { f.Add("kein JPEG"); return f; }
+        long i = 2;
+        while (i + 4 <= len)
+        {
+            var m = lies(i, 4);
+            if (m[0] != 0xFF) { f.Add("Marker kaputt"); return f; }
+            if (m[1] == 0xFF) { i++; continue; }
+            if (m[1] == 0x01 || (m[1] >= 0xD0 && m[1] <= 0xD8)) { i += 2; continue; }
+            if (m[1] == 0xDA) return f;   // Start of Scan: Kopf zu Ende
+            int n = (m[2] << 8) | m[3];
+            if (m[1] >= 0xE2 && m[1] <= 0xEF && m[1] != 0xEE) f.Add("APP" + (m[1] - 0xE0) + (m[1] == 0xE2 ? " (ICC)" : m[1] == 0xEB ? " (C2PA/JUMBF)" : ""));
+            i += 2 + n;
+        }
+        f.Add("kein SOS"); return f;
+    }
+
+    internal static SortedSet<string> PngFremd(Func<long, int, byte[]> lies, long len)
+    {
+        var f = new SortedSet<string>(); long i = 8;
+        while (i + 8 <= len)
+        {
+            var c = lies(i, 8);
+            long n = ((long)c[0] << 24) | ((long)c[1] << 16) | ((long)c[2] << 8) | c[3];
+            var t = System.Text.Encoding.ASCII.GetString(c, 4, 4);
+            if (!PngErlaubt.Contains(t)) f.Add(t);
+            i += 12 + n;
+        }
+        return f;
+    }
+
+    /// <summary>Ober-QS 10.12. (Folge ICC-Fix): alle *.jpg unter res://assets und alle in glb eingebetteten JPEG/PNG auf Fremd-Metadaten.
+    /// Rot bei APP2 (ICC, Godot 4.7.2 lädt nicht), APP11 (C2PA/JUMBF) und übrigen APPn; Belegfall: gestempeltes Testbild muss rot werden.</summary>
+    private static (bool, string) JpegMetaTest()
+    {
+        var sw = Stopwatch.StartNew();
+        // Beleg: absichtlich gestempelte Mini-JPEGs (APP2, APP11) werden erkannt, sauberes (APP0+COM) nicht
+        byte[] Mini(byte app) => new byte[] { 0xFF, 0xD8, 0xFF, 0xE0, 0, 4, 0, 0, 0xFF, 0xFE, 0, 3, 0x41, 0xFF, app, 0, 4, 1, 2, 0xFF, 0xDA, 0, 2, 0xFF, 0xD9 };
+        Func<long, int, byte[]> Von(byte[] b) => (o, n) => b.Skip((int)o).Take(n).ToArray();
+        var b2 = Mini(0xE2); var b11 = Mini(0xEB); var b0 = Mini(0xE1);
+        if (JpegFremd(Von(b2), b2.Length).Count == 0 || JpegFremd(Von(b11), b11.Length).Count == 0 || JpegFremd(Von(b0), b0.Length).Count != 0)
+            return (false, "Selbstprüfung: gestempeltes Testbild nicht erkannt");
+        var root = ProjectSettings.GlobalizePath("res://assets");
+        int nj = 0, ng = 0, ne = 0; var schlecht = new List<string>();
+        foreach (var f in System.IO.Directory.EnumerateFiles(root, "*", System.IO.SearchOption.AllDirectories))
+        {
+            var ext = System.IO.Path.GetExtension(f).ToLowerInvariant();
+            if (ext != ".jpg" && ext != ".jpeg" && ext != ".glb") continue;
+            using var fs = System.IO.File.OpenRead(f);
+            byte[] Lies(long basis, long o, int n) { fs.Position = basis + o; var b = new byte[n]; int r = 0, k; while (r < n && (k = fs.Read(b, r, n - r)) > 0) r += k; return r == n ? b : b[..r]; }
+            var rel = System.IO.Path.GetRelativePath(root, f);
+            if (ext != ".glb")
+            {
+                nj++; var fr = JpegFremd((o, n) => Lies(0, o, n), fs.Length);
+                if (fr.Count > 0) schlecht.Add($"{rel} ({string.Join(",", fr)})");
+                continue;
+            }
+            ng++;
+            var hd = Lies(0, 0, 20); if (hd.Length < 20) continue;
+            int jl = BitConverter.ToInt32(hd, 12);
+            using var doc = System.Text.Json.JsonDocument.Parse(Lies(0, 20, jl));
+            var r0 = doc.RootElement;
+            if (!r0.TryGetProperty("images", out var ims)) continue;
+            long bin = 20 + jl + 8; int k = -1;
+            foreach (var im in ims.EnumerateArray())
+            {
+                k++;
+                if (!im.TryGetProperty("bufferView", out var bvi)) continue;
+                var bv = r0.GetProperty("bufferViews")[bvi.GetInt32()];
+                long off = bin + (bv.TryGetProperty("byteOffset", out var o2) ? o2.GetInt64() : 0), len = bv.GetProperty("byteLength").GetInt64();
+                var kopf = Lies(off, 0, 4);
+                SortedSet<string> fr;
+                if (kopf.Length >= 2 && kopf[0] == 0xFF && kopf[1] == 0xD8) fr = JpegFremd((o, n) => Lies(off, o, n), len);
+                else if (kopf.Length >= 4 && kopf[0] == 0x89 && kopf[1] == (byte)'P') fr = PngFremd((o, n) => Lies(off, o, n), len);
+                else continue;   // WebP u. a. hier nicht geprüft
+                ne++;
+                if (fr.Count > 0) schlecht.Add($"{rel} Bild {k} ({string.Join(",", fr)})");
+            }
+        }
+        return (nj > 0 && schlecht.Count == 0, $"{nj} JPEG + {ne} eingebettete Bilder in {ng} glb geprüft ({sw.ElapsedMilliseconds} ms), Fremd-Metadaten: {(schlecht.Count == 0 ? "keine" : string.Join("; ", schlecht.Take(12)) + (schlecht.Count > 12 ? $" … (+{schlecht.Count - 12})" : ""))}");
     }
 }
