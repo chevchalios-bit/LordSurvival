@@ -109,3 +109,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 10.12. 06:17 Berlin: ENDFREIGABE PR #86 c7a2ef9e (nur WaffenTest.cs: Whitelist Standardchunks + Rückfall-Test; selbst geprüft, merge-tree sauber).
 - 10.12. 06:17 Berlin: main 669b84d3 (#86) per merge-tree geprüft = dcf3896e + c7a2ef9e.
 - 10.12. 06:22 Berlin: Revert-Auflagen (Nachtlauf-Probelauf eda56db6): Kiste 11–12 ms, Rucksack ≤10,6 ms, Hordennacht max 9,2 ms ERFÜLLT; Gen1 Beleg 3-Uhr-Lauf 11.12. Formenmenü erstes Öffnen 75,6+48,2+19,1 ms NICHT ERFÜLLT → Ober-QS: Nachbesserung (Vorbau im Ladeablauf + Shader vorwärmen), Frist Nachtlauf 11.12., sonst Revert. LP-17 Rest Testwelt 22,8 ms.
+- 10.12. 06:30 Berlin: ENDFREIGABE PR #87 e0ce8941 (Nachtlauf zombie_tot, Code-QS FREI + P2 eingebaut, selbst geprüft).
