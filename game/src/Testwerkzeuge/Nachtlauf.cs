@@ -41,8 +41,9 @@ public partial class Main
     private float _nlPruefUhr, _nlSchlagPause;
     private static MethodInfo _nlAngriff, _nlAllesNehmen;
     // Ereignisse je gemessenem Bild (Leistungsprüfer 8.12.: Spalte „ereignis“, Sprünge getrennt ausweisen)
-    private const int NlKisteAuf = 1, NlKisteZu = 2, NlTeleport = 4, NlNachtsprung = 8, NlSicherung = 16, NlRucksackAuf = 32, NlRucksackZu = 64, NlFormenAuf = 128, NlFormenZu = 256;
-    private static readonly string[] NlEreignisNamen = { "kiste_auf", "kiste_zu", "teleport", "nachtsprung", "sicherung", "rucksack_auf", "rucksack_zu", "formen_auf", "formen_zu" };
+    private const int NlKisteAuf = 1, NlKisteZu = 2, NlTeleport = 4, NlNachtsprung = 8, NlSicherung = 16, NlRucksackAuf = 32, NlRucksackZu = 64, NlFormenAuf = 128, NlFormenZu = 256, NlZombieTot = 512;
+    private static readonly string[] NlEreignisNamen = { "kiste_auf", "kiste_zu", "teleport", "nachtsprung", "sicherung", "rucksack_auf", "rucksack_zu", "formen_auf", "formen_zu", "zombie_tot" };
+    private int _nlKillsBild;   // Zählerstand im vorigen Messbild (zombie_tot, Leistungsprüfer 10.12.)
     // Formenmenü im Baumodus (Leistungsprüfer 9.12.: Vorwärmen am PC belegen): einmal je Spieltag bei 50 %
     private double _nlFormenZeit = -1;
     private int _nlFormen;
@@ -119,6 +120,7 @@ public partial class Main
         // Phasenwechsel: FinishMeasure schreibt die CSV (bis 40 MB) und räumt Listen ab → GC-Lauf im Folgebild; kein Fehlerbericht dafür
         _wacheRuheBis = _now + 2;
         StartMeasure(name, sek);
+        _nlKillsBild = _kills;   // Kills zwischen den Phasen nicht als zombie_tot im ersten Bild zählen (Code-QS P2)
         if (nacht) _nlEreignis |= NlNachtsprung;
         _nlRucksackZeiten.Clear(); _nlRucksackNaechster = 0; _nlPhaseSek = sek;
         if (nacht) _nlRucksackZeiten.Add(sek * 0.5); else { _nlRucksackZeiten.Add(sek * 0.3); _nlRucksackZeiten.Add(sek * 0.7); }
@@ -128,7 +130,8 @@ public partial class Main
     /// <summary>Je gemessenem Bild aus ProcessGemessen: Ereignis des Bots (seit dem letzten Bild) festhalten. Keine Belegung (Liste vorab groß).</summary>
     private void NachtlaufEreignisBild()
     {
-        int e = _nlEreignis | (_saving ? NlSicherung : 0);
+        int e = _nlEreignis | (_saving ? NlSicherung : 0) | (_kills != _nlKillsBild ? NlZombieTot : 0);
+        _nlKillsBild = _kills;
         _nlEreignisse.Add((ushort)e);
         _nlEreignis = 0;
     }

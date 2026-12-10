@@ -85,6 +85,7 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     {
         if (_window != null && _window == _boxWin) _boxWin.HideKeep();   // wiederverwendbar: ausblenden, nicht freigeben
         else if (_window != null && _window == _bagWin) _bagWin.HideKeep();
+        else if (_window != null && _window == _shapeWin) _shapeWin.HideKeep();
         else _window?.QueueFree();
         _window = null;
         if (_hud.View != null) _hud.View.Visible = true;
@@ -105,6 +106,8 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
         if (_window != null && (_window == _bagWin || _window == _boxWin)) { _window = null; _dialogOpen = false; }
         _bagWin?.QueueFree(); _bagWin = null;
         _boxWin?.QueueFree(); _boxWin = null;
+        if (_window != null && _window == _shapeWin) { _window = null; _dialogOpen = false; }
+        _shapeWin?.QueueFree(); _shapeWin = null;
     }
 
     /// <summary>
@@ -160,6 +163,8 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
             _boxWin.WarmUp(_uiLayer);
         }
         if (_bagWin == null) { _bagWin = new CraftWindow(this, -1); _bagWin.WarmUp(_uiLayer); }
+        // Ober-QS/Leistungsprüfer 10.12. P1: Formenmenü ebenso vorbauen und zwei Bilder fast durchsichtig zeichnen (Glyphen, Symbole, Shader)
+        if (_shapeWin == null) { _shapeWin = new UI.Build.ShapeMenu(this); _shapeWin.WarmUp(_uiLayer); }
     }
 
     private void OpenMap()
@@ -281,7 +286,13 @@ public partial class Main : IUiHost, IMapHost, IMenuHost, UI.Journal.IJournalHos
     // ------------------------------------------------------------------ Formenmenü (Tafel 7c, Baumodus)
 
     private readonly HashSet<string> _shapeFavs = new();
-    private void OpenShapeMenu() => OpenWindow(new UI.Build.ShapeMenu(this));
+    private void OpenShapeMenu()
+    {
+        if (_shapeWin == null) { _shapeWin = new UI.Build.ShapeMenu(this); OpenWindow(_shapeWin); return; }
+        _shapeWin.Rebind();   // wiederverwendet: nur aktualisieren, kein Neuaufbau (Regel R)
+        OpenWindow(_shapeWin);
+    }
+    private UI.Build.ShapeMenu _shapeWin;
     BShape UI.Build.IShapeHost.Shape => _bShape;
     BMat UI.Build.IShapeHost.Mat => _bMat;
     int UI.Build.IShapeHost.Have(BShape sh, BMat m) => _player.Inv.Count(BaseBuilder.ItemOf(sh, m));
