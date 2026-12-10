@@ -699,8 +699,8 @@ public static class WaffenTest
             bool ok = true; var sb = new System.Text.StringBuilder();
             foreach (var w in ids)
             {
-                id = w; int n = 0;
-                while (n < 900 && !(rig.AktuelleWaffe == w && rig.EquipFortschritt >= 1f)) { rig._Process(1f / 60f); n++; }
+                id = w; int n = 0; double maxWechselMs = 0;
+                while (n < 900 && !(rig.AktuelleWaffe == w && rig.EquipFortschritt >= 1f)) { var swW = Stopwatch.StartNew(); rig._Process(1f / 60f); maxWechselMs = Math.Max(maxWechselMs, swW.Elapsed.TotalMilliseconds); n++; }
                 for (int i = 0; i < 30; i++) rig._Process(1f / 60f);
                 var d = rig.Def; var e = d.Ego7; var err = new List<string>();
                 if (!rig.Ego7Aktiv) { ok = false; sb.Append($"{w}: 7DtD-Weg nicht aktiv; "); continue; }
@@ -718,10 +718,10 @@ public static class WaffenTest
                 if (ankerR > 0.12f) err.Add($"Anker {ankerR * 1000f:0} mm von der Hand");
                 if (MathF.Abs(d.Dauer - rig.ClipLaenge7(e.Schlag)) > 0.01f) err.Add($"Dauer {d.Dauer:0.000} statt Clip {rig.ClipLaenge7(e.Schlag):0.000}");
                 var h0 = Hand(); rig._Process(1f / 60f); float ruheSchritt = Hand().DistanceTo(h0) * 1000f;
-                rig.Swing(); var hv = Hand(); float erster = -1f, maxAnker = ankerR;
+                rig.Swing(); var hv = Hand(); float erster = -1f, maxAnker = ankerR; double maxSchlagMs = 0;
                 for (int i = 0; i < 6; i++)
                 {
-                    rig._Process(1f / 60f); var h = Hand();
+                    var swS = Stopwatch.StartNew(); rig._Process(1f / 60f); maxSchlagMs = Math.Max(maxSchlagMs, swS.Elapsed.TotalMilliseconds); var h = Hand();
                     if (erster < 0f) erster = h.DistanceTo(hv) * 1000f;
                     hv = h; maxAnker = MathF.Max(maxAnker, Anker().DistanceTo(h));
                 }
@@ -731,8 +731,9 @@ public static class WaffenTest
                 for (int i = 0; i < 120; i++) rig._Process(1f / 60f);
                 long per = (GC.GetAllocatedBytesForCurrentThread() - b0) / 120;
                 if (per > 64) err.Add($"{per} B je Bild");
+                if (maxWechselMs > 5 || maxSchlagMs > 5) err.Add($"Rig-Zeit beim ersten Wechsel {maxWechselMs:0.0} ms / ersten Schlag {maxSchlagMs:0.0} ms (Grenze 5 ms, Regel R)");
                 ok &= err.Count == 0;
-                sb.Append($"{w}: {e.Ruhe}/{e.Schlag} {d.Dauer:0.000} s, Anker {ankerR * 1000f:0}–{maxAnker * 1000f:0} mm, erstes Schlagbild {erster:0.0} mm (Ruhe {ruheSchritt:0.0}), {per} B/Bild{(err.Count > 0 ? " FEHLER " + string.Join(", ", err) : "")}; ");
+                sb.Append($"{w}: {e.Ruhe}/{e.Schlag} {d.Dauer:0.000} s, Anker {ankerR * 1000f:0}–{maxAnker * 1000f:0} mm, erstes Schlagbild {erster:0.0} mm (Ruhe {ruheSchritt:0.0}), {per} B/Bild, Rig erster Wechsel {maxWechselMs:0.00} ms, erster Schlag {maxSchlagMs:0.00} ms{(err.Count > 0 ? " FEHLER " + string.Join(", ", err) : "")}; ");
             }
             return (ok, sb.ToString());
         }

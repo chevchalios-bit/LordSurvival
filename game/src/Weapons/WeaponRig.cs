@@ -292,8 +292,10 @@ public partial class WeaponRig : Node3D
     {
         _curId = id;
         Def = WeaponDefs.Get(id);
-        if (Def.SchwungClip != null && _sk != null) GetClip(Def.SchwungClip);   // vorladen, sonst ruckelt der erste Schlag
-        if (Def.RuheClipName != null && _sk != null) GetClip(Def.RuheClipName);
+        // Alte Regie-Clips nur für Waffen ohne 7DtD-Weg vorladen (Leistungsprüfer 10.12.: 19–28 ms beim ersten Ausrüsten von
+        // Machete/Axt/Hammer = Laden der ungenutzten Bahn-Clips aus json+glb)
+        if (Def.Ego7 == null && Def.SchwungClip != null && _sk != null) GetClip(Def.SchwungClip);   // vorladen, sonst ruckelt der erste Schlag
+        if (Def.Ego7 == null && Def.RuheClipName != null && _sk != null) GetClip(Def.RuheClipName);
         ClearModel();
         if (!string.IsNullOrEmpty(Def.Modell))
         {
