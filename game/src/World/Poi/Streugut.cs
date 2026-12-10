@@ -23,7 +23,7 @@ internal static class Streugut
         var u = new Umfeld.Ctx(w, b, p);
         Umfeld.Boarded(u);
         if (b.Kind == BuildingKind.Farmhouse && b.YardGate < 0 && b.Yard.Size == Vector2.Zero) Umfeld.Path(u);
-        Umfeld.Anchors(u);
+        if (b.Kind != BuildingKind.Farmhouse) Umfeld.Anchors(u);   // Bauernhaus: Bewuchs wie Musterhaus (eigene Efeu-Stellen), kein Efeu unter dem Verandadach
         Add(w, b, p);
         Sleepers(b, p);
     };

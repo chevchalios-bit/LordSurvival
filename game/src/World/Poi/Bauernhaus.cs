@@ -103,6 +103,14 @@ internal static class Bauernhaus
         }
         Vielfalt(lp, new Rng(Rng.Mix((ulong)b.HouseId + 61, 0xB1E1F)));
         PlanDrehung.Uebernehmen(lp, p, f);
+        // Bewuchs (S8) wie am Musterhaus: Efeu an der linken Seitenwand und am hinteren Giebel neben der Gartentür, nicht unter dem Verandadach
+        if (p.State != PoiState.Ruine)
+            foreach (var (lx, lz, nx, nz) in new[] { (0.4f, 2.2f, -1f, 0f), (6.5f, 0.4f, 0f, -1f) })
+            {
+                var at = f.Welt(new Vector2(p.X0 + lx, p.Z0 + lz)); var n = f.Richtung(new Vector2(nx, nz));
+                float gy = PreviewPlinth is float pp ? p.Yg - pp : w.Height(at.X + n.X * 0.7f, at.Y + n.Y * 0.7f);
+                p.Deko.Add((new Vector3(at.X, gy, at.Y), n, "efeu_wand"));
+            }
         // Haustür und Öffnungen der Welt (falls KindOpenings nicht lief, z. B. Vorschau)
         if (b.Openings.Count == 0) b.Openings.AddRange(Oeffnungen(p, f));
 
