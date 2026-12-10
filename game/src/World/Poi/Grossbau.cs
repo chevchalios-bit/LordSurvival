@@ -1058,7 +1058,7 @@ public static class Grossbau
                 int lx = (x0 + x1) / 2, lz = (z0 + z1) / 2;
                 bool decke = p.Cells.ContainsKey((lx, (int)fy + G - 1, lz));
                 if (decke && (p.State == PoiState.Intakt || r.Chance(0.5)))
-                    p.Props.Add((new Vector3(lx + 0.5f, fy + 2.9f, lz + 0.5f), new Vector3(0.5f, 0.08f, 0.5f), "Lampe", Mat.Steel));
+                    p.Deko.Add((new Vector3(lx + 0.5f, fy + G - 1, lz + 0.5f), new Vector2(0, 1), "m:haengeleuchte"));   // Musterhaus-Leuchte am Deckenpunkt (S17)
                 else if (p.State != PoiState.Intakt && FloorOk(c, lx, lz, s))
                     p.Props.Add((new Vector3(lx + 0.5f, fy + 0.04f, lz + 0.5f), new Vector3(0.5f, 0.08f, 0.5f), "Lampe", Mat.Steel));
             }
@@ -1067,20 +1067,71 @@ public static class Grossbau
             for (int x = x0; x <= x1; x++) { rim.Add((x, z0, 0, -1)); rim.Add((x, z1, 0, 1)); }
             for (int z = z0 + 1; z < z1; z++) { rim.Add((x0, z, -1, 0)); rim.Add((x1, z, 1, 0)); }
             rim = rim.OrderBy(_ => r.Next()).ToList();
-            void Moebel(string name, float len, float dep, float h, int n)
+            // Möbel im 7-Days-Blockraster (BAUANLEITUNG §9, docs/MOEBEL_RASTER.md): nb Zellen entlang der Wand, nt Zellen tief, Zellen ab der
+            // Wandfläche (Raumrand x0 − 0,375), Rückseite 2 cm vor der Wand (S-Stellung), Mitte entlang der Wand auf Zellmitte/-grenze.
+            // Modell aus assets/moebel_muster (nur Teile ohne P1 laut Raster-Prüfung), sonst Platzhalter aus PoiFurniture in Rastermaß.
+            // Hohe Teile (h > 1) nie vor Fenstern; nie vor Türen (Frei/DoorCell); Breite der Reihenmöbel genau nb,00 m.
+            const float Fuge = 0.02f;
+            bool FensterVor(int x, int z, int bx, int bz) => c.Ops.TryGetValue((x + bx, z + bz, s), out var wo) && wo is Op.Fenster or Op.Schaufenster or Op.Tuer or Op.Doppeltuer or Op.Durchgang or Op.Gittertuer;
+            bool Modell(string m) => m != null && ResourceLoader.Exists($"res://assets/moebel_muster/{m}.glb");
+            (Vector2 mitte, Vector2 front)? Stelle(string modell, string box, int nb, int nt, float tiefe, float breite, float h, Mat mat = Mat.Wood)
             {
                 foreach (var (x, z, bx, bz) in rim)
                 {
-                    if (n <= 0) return;
-                    if (!Ok(x, z)) continue;
-                    if (!r.Chance(keep)) { n--; continue; }
-                    used.Add((x, z, s));
-                    // an die Wand gerückt (Wandfläche bei Zellrand + 0,375 von der Nachbarzelle aus)
-                    var cc = new Vector2(x + 0.5f + bx * (0.875f - dep / 2 - 0.5f), z + 0.5f + bz * (0.875f - dep / 2 - 0.5f));
-                    var size = bx != 0 ? new Vector2(dep, len) : new Vector2(len, dep);
-                    foreach (var (pc, sz, m) in PoiFurniture.Parts(new Furniture(new Rect2(cc - size / 2, size), h, name), rect, fy, p.State == PoiState.Intakt)) p.Props.Add((pc, sz, name, m));
-                    n--;
+                    int ax = bz != 0 ? 1 : 0, az = bx != 0 ? 1 : 0;   // Richtung entlang der Wand
+                    var zellen = new List<(int, int)>();
+                    bool ok = true;
+                    for (int k = 0; k < nb && ok; k++)
+                        for (int d = 0; d < nt && ok; d++)
+                        {
+                            int cx = x + ax * k - bx * d, cz = z + az * k - bz * d;
+                            if (!Ok(cx, cz) || (d == 0 && h > 1f && FensterVor(cx, cz, bx, bz)) || (d == 0 && FensterVor(cx, cz, bx, bz) && c.Ops[(cx + bx, cz + bz, s)] is not (Op.Fenster or Op.Schaufenster))) ok = false;
+                            else zellen.Add((cx, cz));
+                        }
+                    if (!ok) continue;
+                    if (!r.Chance(keep)) { foreach (var q in zellen) used.Add((q.Item1, q.Item2, s)); return null; }
+                    foreach (var q in zellen) used.Add((q.Item1, q.Item2, s));
+                    var wandN = new Vector2(bx, bz); var front = -wandN; var along = new Vector2(ax, az);
+                    // Wandfläche: Zellmitte + 0,5 + 0,375 Richtung Wand (Wand ¼ m auf der Nachbarzellmitte)
+                    var face = new Vector2(x + 0.5f, z + 0.5f) + wandN * 0.875f;
+                    var mitte = face - wandN * (Fuge + tiefe / 2) + along * ((nb - 1) / 2f);
+                    if (Modell(modell)) p.Deko.Add((new Vector3(mitte.X, fy, mitte.Y), front, "m:" + modell));
+                    else
+                    {
+                        var size = bx != 0 ? new Vector2(tiefe, breite) : new Vector2(breite, tiefe);
+                        foreach (var (pc, sz, m) in PoiFurniture.Parts(new Furniture(new Rect2(mitte - size / 2, size), h, box), rect, fy, p.State == PoiState.Intakt)) p.Props.Add((pc, sz, box, m));
+                    }
+                    return (mitte, front);
                 }
+                return null;
+            }
+            void Moebel(string modell, string box, int nb, int nt, float tiefe, float breite, float h, int n, bool stuhl = false)
+            {
+                for (int i = 0; i < n; i++)
+                {
+                    var st = Stelle(modell, box, nb, nt, tiefe, breite, h);
+                    if (st is not { } q || !stuhl) continue;
+                    // Stuhl 1 × 1 in der nächsten Zelle vor dem Tisch, Blick zum Tisch
+                    var at = q.mitte + q.front * (tiefe / 2 + 0.3f);
+                    int cx = (int)MathF.Floor(at.X), cz = (int)MathF.Floor(at.Y);
+                    if (!Ok(cx, cz)) continue;
+                    used.Add((cx, cz, s));
+                    if (p.State == PoiState.Intakt || r.Chance(0.6))
+                        p.Deko.Add((new Vector3(at.X, fy, at.Y), -q.front, r.Chance(0.3) && p.State != PoiState.Intakt ? "m:stuhl_holz_alt:90:0" : r.Chance(0.5) ? "m:stuhl_holz_alt" : "m:stuhl_holz_weiss"));
+                }
+            }
+            // Reihen frei im Raum (Klassen, Aula): Tisch 1 × 1 mit Stuhl dahinter bzw. nur Stühle, Blick zur Stirnwand (z0-Seite), Gang an den Wänden
+            void Reihen(bool tische)
+            {
+                for (int z = z0 + 1; z <= z1 - 1; z += 2)
+                    for (int x = x0 + 1; x <= x1 - 1; x++)
+                    {
+                        if (!Ok(x, z) || !Ok(x, z + 1) || (x - x0) % 3 == 0) continue;
+                        if (!r.Chance(keep)) continue;
+                        used.Add((x, z, s)); used.Add((x, z + 1, s));
+                        if (tische) p.Deko.Add((new Vector3(x + 0.5f, fy, z + 0.5f), new Vector2(0, 1), "m:tisch_2"));
+                        p.Deko.Add((new Vector3(x + 0.5f, fy, z + (tische ? 1.5f : 0.5f)), new Vector2(0, -1), p.State != PoiState.Intakt && r.Chance(0.25) ? "m:stuhl_holz_alt:90:0" : "m:stuhl_holz_weiss"));
+                    }
             }
             void Kiste(string table)
             {
@@ -1094,69 +1145,79 @@ public static class Grossbau
                     return;
                 }
             }
+            // Möblierung je Raumart (S13/S14), Maße nach MOEBEL_RASTER: Theke/Unterschrank/Spind/Regal 1,00 breit (Reihe), Schrank/Spind hoch 1 × 1 (2 Zellen hoch),
+            // Büroregal 2 × 1, Werkbank 2 × 1, Bett/Krankenbett/Etagenbett 1 × 2, Schreibtisch/Esstisch 2 × 1, Stuhl/Nachttisch/Sessel 1 × 1, Sofa 3 × 1
             switch (raum.Art)
             {
                 case "Wache":
-                    Moebel("Theke", 1f, 0.7f, 1.05f, 3); Moebel("Tisch", 1f, 0.8f, 0.75f, 2); Moebel("Schrank", 1f, 0.5f, 1.9f, 1); Kiste("polizei"); break;
+                    Moebel(null, "Theke", 1, 1, 0.6f, 1f, 1.05f, 3); Moebel("schreibtisch_2", null, 2, 1, 0.7f, 1.35f, 0.81f, 1, true); Moebel(null, "Schrank", 1, 1, 0.6f, 1f, 1.95f, 1); Kiste("polizei"); break;
                 case "Buero":
-                    Moebel("Tisch", 1f, 0.8f, 0.75f, 2); Moebel("Schrank", 1f, 0.5f, 1.9f, 2); Moebel("Regal", 1f, 0.4f, 1.8f, 1); if (r.Chance(0.5)) Kiste(c.Bau.BueroTabelle); break;
+                    Moebel("schreibtisch_2", null, 2, 1, 0.7f, 1.35f, 0.81f, 1 + r.Int(0, 2), true); Moebel(null, "Schrank", 1, 1, 0.6f, 1f, 1.95f, 2); Moebel(null, "Regal", 1, 1, 0.4f, 1f, 1.8f, 1);
+                    Moebel("kommode_1", null, 1, 1, 0.45f, 0.86f, 1.03f, 1); if (r.Chance(0.5)) Kiste(c.Bau.BueroTabelle); break;
                 case "Zelle":
-                    Moebel("Bett", 1f, 0.9f, 0.45f, 1); break;
+                    Moebel(null, "Bett", 1, 2, 0.95f, 1f, 0.45f, 1); Moebel("wc", null, 1, 1, 0.7f, 0.5f, 0.8f, 1); break;
                 case "Waffen":
-                    Moebel("Regal", 1f, 0.4f, 1.8f, 2); Kiste("waffenschrank"); if (raum.End) Kiste("polizei"); break;
+                    Moebel(null, "Waffenschrank", 1, 1, 0.6f, 1f, 1.95f, 2); Moebel(null, "Regal", 2, 1, 0.5f, 2f, 1.9f, 1); Kiste("waffenschrank"); if (raum.End) Kiste("polizei"); break;
                 case "Umkleide":
-                    Moebel("Spinde", 1f, 0.5f, 1.9f, 4); Moebel("Bank", 1f, 0.4f, 0.45f, 1); break;
+                    Moebel(null, "Spinde", 1, 1, 0.5f, 1f, 1.95f, 4); Moebel("bank_holz", null, 1, 1, 0.29f, 1.02f, 0.46f, 1); break;
                 case "Archiv":
-                    Moebel("Regal", 1f, 0.4f, 1.8f, 5); Kiste("polizei"); break;
+                    Moebel(null, "Regal", 2, 1, 0.5f, 2f, 1.9f, 3); Kiste("polizei"); break;
                 case "Halle":
-                    Moebel("Werkbank", 1f, 0.8f, 0.9f, 2); Moebel("Regal", 1f, 0.4f, 1.8f, 2); Kiste("werkstatt"); break;
+                    Moebel(null, "Werkbank", 2, 1, 0.8f, 2f, 0.9f, 2); Moebel(null, "Regal", 2, 1, 0.5f, 2f, 1.9f, 2); Kiste("werkstatt"); break;
                 case "Klasse":
-                    Moebel("Tisch", 1f, 0.6f, 0.75f, 8); Moebel("Schrank", 1f, 0.5f, 1.9f, 1); Moebel("Regal", 1f, 0.4f, 1.8f, 1); if (r.Chance(0.5)) Kiste("schule"); break;
+                    Moebel("schreibtisch_2", null, 2, 1, 0.7f, 1.35f, 0.81f, 1, true); Moebel(null, "Schrank", 1, 1, 0.6f, 1f, 1.95f, 1); Reihen(true); if (r.Chance(0.5)) Kiste("schule"); break;
                 case "Labor":
-                    Moebel("Werkbank", 1f, 0.8f, 0.9f, 4); Moebel("Schrank", 1f, 0.5f, 1.9f, 2); if (!raum.End) Kiste("schule_labor"); break;
+                    Moebel(null, "Werkbank", 2, 1, 0.8f, 2f, 0.9f, 3); Moebel(null, "Schrank", 1, 1, 0.6f, 1f, 1.95f, 2); Moebel("waschtisch", null, 1, 1, 0.55f, 0.6f, 0.8f, 1); if (!raum.End) Kiste("schule_labor"); break;
                 case "Turnhalle":
-                    Moebel("Bank", 1f, 0.4f, 0.45f, 6); Moebel("Regal", 1f, 0.4f, 1.8f, 2); Kiste("lager"); break;
+                    Moebel("bank_holz", null, 1, 1, 0.29f, 1.02f, 0.46f, 6); Moebel(null, "Regal", 2, 1, 0.5f, 2f, 1.9f, 2); Kiste("lager"); break;
                 case "Aula":
-                    Moebel("Bank", 1f, 0.4f, 0.45f, 8); Moebel("Tisch", 1f, 0.8f, 0.75f, 2); break;
-                case "Schlafsaal":
-                    Moebel("Bett", 1f, 0.9f, 0.45f, 6); Moebel("Spinde", 1f, 0.5f, 1.9f, 2); if (c.Bau.EndTabelle == "feuerwehr") Kiste("feuerwehr"); break;
+                    Moebel("esstisch", null, 2, 1, 0.9f, 1.6f, 0.75f, 1); Reihen(false); break;
+                case "Schlafsaal" or "Stube":
+                    Moebel(null, "Etagenbett", 1, 2, 0.95f, 1f, 1.75f, 6); Moebel(null, "Spinde", 1, 1, 0.5f, 1f, 1.95f, 3); if (c.Bau.EndTabelle == "feuerwehr") Kiste("feuerwehr"); break;
                 case "Aufenthalt":
-                    Moebel("Tisch", 1f, 0.8f, 0.75f, 3); Moebel("Regal", 1f, 0.4f, 1.8f, 1); Moebel("Bank", 1f, 0.4f, 0.45f, 2); break;
+                    Moebel("esstisch", null, 2, 1, 0.9f, 1.6f, 0.75f, 2, true); Moebel("sofa_stoff", null, 3, 1, 1.01f, 2.53f, 1.1f, 1); Moebel("sessel_alt", null, 1, 1, 0.68f, 0.75f, 1.03f, 1);
+                    Moebel("kuehlschrank_alt", null, 1, 1, 0.74f, 0.65f, 1.75f, 1); break;
                 case "Geraete":
-                    Moebel("Regal", 1f, 0.4f, 1.8f, 4); Moebel("Werkbank", 1f, 0.8f, 0.9f, 1); Kiste("werkstatt"); break;
+                    Moebel(null, "Regal", 2, 1, 0.5f, 2f, 1.9f, 4); Moebel(null, "Werkbank", 2, 1, 0.8f, 2f, 0.9f, 1); Kiste("werkstatt"); break;
                 case "Lager":
-                    Moebel("Regal", 1f, 0.4f, 1.8f, 3); Kiste("lager"); break;
+                    Moebel(null, "Regal", 2, 1, 0.5f, 2f, 1.9f, 3); Kiste("lager"); break;
                 case "Krankenzimmer":
-                    Moebel("Bett", 1f, 0.9f, 0.55f, 2 + r.Int(0, 2)); Moebel("Schrank", 1f, 0.5f, 1.9f, 1); Moebel("Tisch", 0.6f, 0.6f, 0.75f, 1); break;
+                    for (int k = 0, nb2 = 2 + r.Int(0, 2); k < nb2; k++) { Moebel(null, "Krankenbett", 1, 2, 0.95f, 1f, 0.6f, 1); Moebel("nachttisch_3s", null, 1, 1, 0.45f, 0.5f, 0.6f, 1); }
+                    Moebel(null, "Schrank", 1, 1, 0.6f, 1f, 1.95f, 1); Moebel("waschtisch", null, 1, 1, 0.55f, 0.6f, 0.8f, 1); break;
                 case "Station":
-                    Moebel("Theke", 1f, 0.7f, 1.05f, 2); Moebel("Schrank", 1f, 0.5f, 1.9f, 2); Moebel("Tisch", 1f, 0.8f, 0.75f, 1); if (r.Chance(0.5)) Kiste("krankenhaus_apotheke"); break;
+                    Moebel(null, "Theke", 1, 1, 0.6f, 1f, 1.05f, 2); Moebel("schreibtisch_2", null, 2, 1, 0.7f, 1.35f, 0.81f, 1, true); Moebel(null, "Schrank", 1, 1, 0.6f, 1f, 1.95f, 2);
+                    if (r.Chance(0.5)) Kiste("krankenhaus_apotheke"); break;
                 case "Apotheke":
-                    Moebel("Regal", 1f, 0.4f, 1.8f, 5); Moebel("Theke", 1f, 0.7f, 1.05f, 1); Kiste("krankenhaus_apotheke"); break;
+                    Moebel(null, "Regal", 1, 1, 0.4f, 1f, 1.9f, 5); Moebel(null, "Theke", 1, 1, 0.6f, 1f, 1.05f, 2); Kiste("krankenhaus_apotheke"); break;
                 case "OP":
-                    Moebel("Werkbank", 1f, 0.8f, 0.9f, 1); Moebel("Schrank", 1f, 0.5f, 1.9f, 3); break;
+                    Moebel(null, "Schrank", 1, 1, 0.6f, 1f, 1.95f, 3); Moebel(null, "Werkbank", 1, 1, 0.6f, 1f, 0.9f, 1); Moebel("waschtisch", null, 1, 1, 0.55f, 0.6f, 0.8f, 1);
+                    { int ox = (x0 + x1) / 2, oz = (z0 + z1) / 2; if (Ok(ox, oz) && Ok(ox, oz + 1)) { used.Add((ox, oz, s)); used.Add((ox, oz + 1, s)); foreach (var (pc, sz, m) in PoiFurniture.Parts(new Furniture(new Rect2(ox + 0.05f, oz + 0.05f, 0.9f, 1.9f), 0.9f, "OP-Tisch"), rect, fy, true)) p.Props.Add((pc, sz, "OP-Tisch", m)); } }
+                    break;
                 case "Behandlung":
-                    Moebel("Bett", 1f, 0.9f, 0.7f, 1); Moebel("Schrank", 1f, 0.5f, 1.9f, 2); Moebel("Tisch", 1f, 0.8f, 0.75f, 1); if (r.Chance(0.4)) Kiste("krankenhaus"); break;
+                    Moebel(null, "Krankenbett", 1, 2, 0.95f, 1f, 0.7f, 1); Moebel(null, "Schrank", 1, 1, 0.6f, 1f, 1.95f, 2); Moebel("schreibtisch_2", null, 2, 1, 0.7f, 1.35f, 0.81f, 1, true);
+                    if (r.Chance(0.4)) Kiste("krankenhaus"); break;
                 case "Notaufnahme":
-                    Moebel("Bank", 1f, 0.4f, 0.45f, 4); Moebel("Theke", 1f, 0.7f, 1.05f, 1); Moebel("Bett", 1f, 0.9f, 0.7f, 2); break;
+                    Moebel("bank_holz", null, 1, 1, 0.29f, 1.02f, 0.46f, 4); Moebel(null, "Theke", 1, 1, 0.6f, 1f, 1.05f, 2); Moebel(null, "Krankenbett", 1, 2, 0.95f, 1f, 0.7f, 2); break;
                 case "Kueche":
-                    Moebel("Küchenzeile", 1f, 0.6f, 0.9f, 3); Moebel("Tisch", 1f, 0.8f, 0.75f, 1); Kiste("kueche"); break;
-                case "Eingang":   // S14: Empfang mit Theke, Wartebänke, Kübelpflanzen, Getränkeautomat
-                    Moebel("Theke", 1f, 0.7f, 1.05f, 2); Moebel("Bank", 1f, 0.4f, 0.45f, 3); Moebel("Pflanze", 0.5f, 0.5f, 0.9f, 2); Moebel("Automat", 0.9f, 0.7f, 1.8f, 1); break;
+                    Moebel("kuehlschrank_alt", null, 1, 1, 0.74f, 0.65f, 1.75f, 1); Moebel(null, "Unterschrank", 1, 1, 0.6f, 1f, 0.9f, 3); Moebel("ofen_alt_1", null, 1, 1, 0.47f, 0.43f, 0.83f, 1);
+                    Moebel("esstisch", null, 2, 1, 0.9f, 1.6f, 0.75f, 1, true); Kiste("kueche"); break;
+                case "Eingang":   // Empfang mit Theke, Wartebänke, Automat
+                    Moebel(null, "Theke", 1, 1, 0.6f, 1f, 1.05f, 3); Moebel("bank_holz", null, 1, 1, 0.29f, 1.02f, 0.46f, 3); Moebel(null, "Automat", 1, 1, 0.8f, 1f, 1.8f, 1); break;
                 case "Flur":
-                    Moebel("Bank", 1f, 0.4f, 0.45f, 1); Moebel("Pflanze", 0.5f, 0.5f, 0.9f, 1);
-                    if (c.B.Kind == BuildingKind.School) Moebel("Spinde", 1f, 0.5f, 1.9f, 4);
+                    Moebel("bank_holz", null, 1, 1, 0.29f, 1.02f, 0.46f, 1);
+                    if (c.B.Kind == BuildingKind.School) Moebel(null, "Spinde", 1, 1, 0.5f, 1f, 1.95f, 4);
                     break;
                 case "Funk":
                     if (raum.End) Kiste(c.Bau.EndTabelle);   // Endraum zuerst: der kleine Funkraum ist sonst voll
-                    Moebel("Tisch", 1f, 0.8f, 0.75f, 1); Moebel("Regal", 1f, 0.4f, 1.8f, 1); break;
+                    Moebel("schreibtisch_2", null, 2, 1, 0.7f, 1.35f, 0.81f, 1, true); Moebel(null, "Regal", 1, 1, 0.4f, 1f, 1.9f, 1); break;
                 case "Schachthalle" or "Windfang" or "Turm":
-                    Moebel("Regal", 1f, 0.4f, 1.8f, 2); Moebel("Bett", 1f, 0.9f, 0.45f, 1); break;
+                    Moebel(null, "Regal", 1, 1, 0.4f, 1f, 1.9f, 2); Moebel(null, "Etagenbett", 1, 2, 0.95f, 1f, 1.75f, 1); break;
             }
-            // S14: kein Raum nur mit Kiste – ab 12 m² ein Schrank/Regal und eine Pflanze bzw. ein Papierkorb zusätzlich
+            // S14: kein Raum nur mit Kiste – ab 12 m² ein hoher Schrank und eine Kommode bzw. ein Sessel zusätzlich
             if ((x1 - x0 + 1) * (z1 - z0 + 1) >= 12 && !raum.End && raum.Art is not ("Treppe" or "Halle" or "Flur" or "Zelle" or "Haftflur" or "Galerie"))
             {
-                Moebel(r.Chance(0.5) ? "Schrank" : "Regal", 1f, 0.5f, 1.9f, 1);
-                Moebel(r.Chance(0.5) ? "Pflanze" : "Papierkorb", 0.4f, 0.4f, r.Chance(0.5) ? 0.9f : 0.4f, 1);
+                Moebel(null, "Schrank", 1, 1, 0.6f, 1f, 1.95f, 1);
+                if (r.Chance(0.5)) Moebel("kommode_1", null, 1, 1, 0.45f, 0.86f, 1.03f, 1); else Moebel("sessel_alt", null, 1, 1, 0.68f, 0.75f, 1.03f, 1);
             }
             if (raum.End && raum.Art is not ("Waffen" or "Funk")) Kiste(c.Bau.EndTabelle);
             if (p.State == PoiState.Intakt && raum.Art != "Treppe") Flucht(c, r, x0, z0, x1, z1, s, used);
@@ -1346,6 +1407,50 @@ public static class Grossbau
         }
         if (p.State != PoiState.Intakt) p.Deko.Add((new Vector3(c.B.Center.X, c.Y(c.S), c.B.Center.Y), Vector2.Up, "moos_dach"));
 
+        // §7 Haustechnik (nur freigegebene Modelle, Ober-QS 9.12.): Klimageräte in Gruppen auf dem Flachdach, Satellitenschüssel, Zählerkasten neben dem Haupteingang.
+        // Rinnen, Fallrohre, Blitzableiter, Solar folgen, sobald der Asset-Verteiler Modelle liefert (BAUANLEITUNG §7: bis dahin nichts nachbauen).
+        if (p.State != PoiState.Ruine)
+        {
+            int sTop = c.S - 1, yR = c.Y(sTop + 1);
+            var dach = c.Fp[sTop].Where(k => !c.Aussen[sTop].Contains(k) && p.Cells.TryGetValue((k.x, yR - 1, k.z), out var dc) && dc.Part == PoiBlocks.Part.Decke
+                && !p.Cells.ContainsKey((k.x, yR, k.z)) && c.Fp[sTop].Contains((k.x + 1, k.z)) && c.Fp[sTop].Contains((k.x - 1, k.z))
+                && c.Fp[sTop].Contains((k.x, k.z + 1)) && c.Fp[sTop].Contains((k.x, k.z - 1))).OrderBy(k => k).ToList();
+            int gruppen = dach.Count > 0 ? Math.Max(1, Math.Min(4, dach.Count / 120 + r.Int(0, 2))) : 0;
+            var belegt = new HashSet<(int, int)>();
+            for (int g2 = 0; g2 < gruppen; g2++)
+            {
+                var (gx, gz) = dach[r.Int(0, dach.Count)];
+                bool ax = r.Chance(0.5); var fr = ax ? new Vector2(0, r.Chance(0.5) ? 1 : -1) : new Vector2(r.Chance(0.5) ? 1 : -1, 0);
+                for (int k = 0, nk = r.Int(2, 5); k < nk; k++)
+                {
+                    var q = ax ? (gx + k, gz) : (gx, gz + k);
+                    if (!dach.Contains(q) || belegt.Contains(q)) break;
+                    belegt.Add(q);
+                    if (p.State == PoiState.Zerstoert && r.Chance(0.3)) continue;   // abgerissen
+                    p.Deko.Add((new Vector3(q.Item1 + 0.5f, yR, q.Item2 + 0.5f), fr, "m:" + (p.State == PoiState.Intakt && r.Chance(0.6) ? "klima_wand" : "klima_wand_rost")));
+                }
+            }
+            if (dach.Count > 0 && r.Chance(0.5))
+            {
+                var q = dach[r.Int(0, dach.Count)];
+                if (!belegt.Contains(q)) p.Deko.Add((new Vector3(q.x + 0.5f, yR, q.z + 0.5f), new Vector2(0, 1), "m:sat_schuessel"));
+            }
+            if (haupt is { } hz2 && Aus(hz2.Item1, hz2.Item2, 0) is { } ozk)
+            {
+                // Zählerkasten 1,5 m über dem Fußboden an der Außenwand, eine Zelle neben dem Eingang (dort Wand ohne Öffnung)
+                var t2 = new Vector2(-ozk.Item2, ozk.Item1);
+                foreach (int sgn in new[] { 2, -2, 3, -3 })
+                {
+                    int wx = hz2.Item1 + (int)t2.X * sgn, wz = hz2.Item2 + (int)t2.Y * sgn;
+                    if (!c.Aussen[0].Contains((wx, wz)) || c.Ops.ContainsKey((wx, wz, 0)) || !p.Cells.ContainsKey((wx, p.Yg + 1, wz))) continue;
+                    var n2 = new Vector2(ozk.Item1, ozk.Item2);
+                    var at = new Vector2(wx + 0.5f, wz + 0.5f) + n2 * (0.125f + 0.115f + 0.005f);
+                    p.Deko.Add((new Vector3(at.X, p.Yg + 1.5f, at.Y), n2, "m:zaehlerkasten"));
+                    break;
+                }
+            }
+        }
+
         // S2: Gitterzaun 2 m an Seiten und Rückseite des Lots (nicht vorn), ein Drittel mit Lücken, zerstört/Ruine mehr Lücken
         if (c.Bau.Mauer == null && c.B.Lot.Size != Vector2.Zero && r.Chance(0.7))
         {
@@ -1371,7 +1476,7 @@ public static class Grossbau
             foreach (var (x, z) in zaun.OrderBy(k => k))
             {
                 bool alongX = N(x - 1, z) || N(x + 1, z);
-                bool ecke = alongX && (N(x, z - 1) || N(x, z + 1));
+                bool ecke = alongX && (N(x, z - 1) || N(x, z + 1)) || (alongX ? !(N(x - 1, z) && N(x + 1, z)) : !(N(x, z - 1) && N(x, z + 1)));   // S-Anschluss: Pfosten an Ecken und an jedem Ende (Lücke, Tor)
                 Put(p, x, p.Yg - 1, z, BShape.Block, PoiBlocks.PlinthMat, 0, PoiBlocks.Part.Fundament);
                 Column(c, x, p.Yg - 1, z, PoiBlocks.PlinthMat);
                 int h = weg > 0 && r.Chance(weg) ? 1 : hz;
