@@ -421,7 +421,7 @@ public partial class ShapeMenu : UiWindow
 
     private static string DoorShort(ShapeDoor d) => d.Name.Split(' ')[0];
 
-    private BMat FirstDoorMat(string key) { foreach (var m in Enum.GetValues<BMat>()) if (_h.DoorMatOk(key, m)) return m; return _mat; }
+    private BMat FirstDoorMat(string key) { foreach (var m in BaseBuilder.PlayerMats) if (_h.DoorMatOk(key, m)) return m; return _mat; }
 
     private void ShowDoorSide()
     {
@@ -433,7 +433,7 @@ public partial class ShapeMenu : UiWindow
         _preview.Texture = pic ?? UiStyle.Icon(d?.Opens == false ? "form_fenster" : "form_tuer");
         _preview.Modulate = pic != null ? Colors.White.Lerp(MatColors[(int)_mat], 0.5f) * 1.15f : MatColors[(int)_mat].Lerp(UiStyle.Ink, 0.55f);
         ClearChildren(_mats);
-        foreach (var m in Enum.GetValues<BMat>())
+        foreach (var m in BaseBuilder.PlayerMats)
         {
             var b = UiStyle.Btn(BaseBuilder.MatName(m), false, 14);
             bool on = m == _mat;
@@ -510,7 +510,7 @@ public partial class ShapeMenu : UiWindow
         _preview.Texture = ptex;
         _preview.Modulate = ptint;
         ClearChildren(_mats);
-        foreach (var m in Enum.GetValues<BMat>())
+        foreach (var m in BaseBuilder.PlayerMats)
         {
             var b = UiStyle.Btn(BaseBuilder.MatName(m), false, 14);
             bool on = m == _mat;

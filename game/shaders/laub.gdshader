@@ -89,17 +89,20 @@ void fragment() {
 	} else {
 		// Unkraut: Halme (2 cm Raster, je Halm eigene Höhe und Biegung), Brennnessel-Stängel mit Blattpaaren, trockene Halme
 		float x_rel = abs(UV.x - 0.5) * 2.0;
-		float huelle = (1.0 - x_rel * x_rel * 0.6);               // außen kürzer
+		// Bild-QS/Ober-QS 10.12. P1: aus < 2 m war das Quad-Rechteck zu sehen (jede Spalte in allen Lagen belegt, Fuß 20 % breit,
+		// Halme bis an den Quadrand) → Belegung ~60 % innen / ~30 % am Rand, Hülle läuft zum Rand auf 0, schmaler Fuß.
+		float huelle = 1.0 - x_rel * x_rel;                          // außen kürzer, am Quadrand 0
 		for (int k = 0; k < 3; k++) {
 			float sp = 0.018 + 0.008 * float(k);
 			float xs = p.x / sp + float(k) * 0.5 + saat;
 			float id = floor(xs);
+			if (h2(vec2(id, float(k) * 3.1 + saat + 17.0)).x > 0.78 - 0.45 * x_rel) continue;   // Lücken, zum Rand hin mehr
 			vec2 h = h2(vec2(id, float(k) * 9.0 + saat));
-			float hoehe = groesse.y * huelle * (0.45 + 0.55 * h.x);
+			float hoehe = groesse.y * huelle * (0.35 + 0.65 * h.x);
 			if (y_oben > hoehe) continue;
 			float t = y_oben / hoehe;
 			float bieg = (h.y - 0.5) * 2.0 * t * t * 0.35 / sp;           // Spitze neigt sich
-			float breite = 0.18 * (1.0 - t * 0.9) + 0.02;
+			float breite = 0.13 * (1.0 - t * 0.85) + 0.02;
 			if (abs(fract(xs - bieg) - 0.5) < breite) {
 				a = 1.0;
 				float trocken = step(0.8, h2(vec2(id, 5.0 + saat)).x);
@@ -142,5 +145,7 @@ void fragment() {
 	ROUGHNESS = 0.6;
 	SPECULAR = 0.3;
 	NORMAL = normalize(NORMAL + TANGENT * kipp.x + BINORMAL * kipp.y);
+	// Unkraut: Normale halb zum Boden-Oben, damit die Karten wie die Grasnarbe schattiert werden und nicht als Fläche lesbar sind
+	if (modus == 1) NORMAL = normalize(mix(NORMAL, (VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz, 0.3));
 	BACKLIGHT = vec3(0.10, 0.15, 0.04);
 }

@@ -34,6 +34,10 @@ uniform float zellgroesse = 0.9;           // Zellen des Zufallsgitters in Kache
 uniform vec3 farbe = vec3(1.0);            // linearer Faktor (keine Farbumrechnung)
 uniform float ton_streuung = 0.07;         // weicher Helligkeitsverlauf über mehrere Kacheln (muster 1), ohne Stufen an Kachelkanten
 uniform float makro_staerke = 0.10;
+// Bild-QS Musterhaus R1m P1: Brettfugen im Scan (Albedo ~0, Scan-AO ~0) renderten reinschwarz. Fugen bleiben dunkel,
+// streuen aber noch Licht: weiche Untergrenze für Scan-Albedo (linear, vor farbe) und Scan-AO.
+uniform float fugen_albedo_min = 0.0;   // je Material (ScanDef.FugeMin), 0 = aus
+uniform float fugen_ao_min = 0.0;
 uniform float flecken = 0.18;
 uniform float scan_flecken_weg = 0.0;      // 0..1: Flecken des Scans entfernen (Blech: Rost wiederholt sich sonst je Meter)              // Schmutz-/Fleckenebene in Weltkoordinaten, nicht am Raster: bricht sichtbare Wiederholung
 uniform float schmutz = 0.35;              // Schmutz und Regenläufer an Wänden
@@ -45,6 +49,7 @@ uniform float beton_schalung = 0.0;
 uniform float tapete = 0.0;                // > 0: Tapete auf dem Putz-Scan (Muster je Raum, verblasst, Flecken, abgelöste Bahnen)
 uniform float glanz = 1.0;                 // Faktor auf die Rauheit (< 1 = lasiert/lackiert)
 uniform float stuelp = 0.0;                // > 0: gestrichene Stülpschalung an Wänden (Brett 0,18 m, Farbe je Haus, abblätternd auf graues Holz)
+uniform float haus_fest = 0.0;             // > 0: Haus-Kennung für Flächen ohne Mesher-CUSTOM0 (POI-Innenverkleidung als Deko, Musterhaus R1k)
 uniform float schindel = 0.0;              // > 0: Bitumenschindeln (Reihen waagerecht über die Dachneigung, Lappen versetzt, Moos)
 
 #include "res://shaders/schaden.gdshaderinc"
@@ -58,7 +63,7 @@ void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	bruch = UV2;
-	haus_id = floor(CUSTOM0.g * 255.0 + 0.5);
+	haus_id = haus_fest > 0.5 ? haus_fest : floor(CUSTOM0.g * 255.0 + 0.5);   // Netze ohne CUSTOM0 (Box) liefern keinen verlässlichen Wert
 }
 
 vec2 hash2(vec2 p) {
@@ -194,6 +199,12 @@ void fragment() {
 		nw += vec3(t.x + n.x, t.y + n.y, abs(t.z) * n.z) * bw.z;
 	}
 	nw = normalize(nw);
+	if (fugen_albedo_min > 0.0) {   // Helligkeit statt Kanal anheben (Farbton bleibt, Code-QS P1), Faktor höchstens 4
+		float l_alb = dot(alb, vec3(0.2126, 0.7152, 0.0722));
+		alb *= clamp(fugen_albedo_min / max(l_alb, 1e-4), 1.0, 4.0);
+		alb = max(alb, vec3(fugen_albedo_min * 0.5) * vec3(1.12, 1.0, 0.88));   // reinschwarze Texel: warm-dunkel
+		orm.r = max(orm.r, fugen_ao_min);
+	}
 
 	// Großräumige Variation (je Gebäude und Wandabschnitt) und Verwitterung an Wänden
 	float mk = vnoise(wpos.xz * 0.06 + wpos.y * 0.02) - 0.5;
@@ -263,8 +274,11 @@ void fragment() {
 		// Wasserflecken laufen von der Decke herab (Geschosskante alle 3 m): nur an einzelnen Stellen der Wand, unterschiedlich
 		// lang, unterer Rand ausgefranst (Bild-QS: keine freien Kleckse/„Propeller“)
 		float oben = smoothstep(0.2, 0.9, fract(v / 3.0));
-		float quelle = smoothstep(0.55, 0.75, vnoise(vec2(u * 0.9, floor(v / 3.0) * 3.1) + 17.0));
-		float lang = (0.25 + 0.6 * vnoise(vec2(u * 2.2, 4.0))) * quelle;
+		// Bild-QS R1k (S-Vielfalt): Flecken hingen nur an u – parallele Wände gleicher Lage zeigten denselben Fleck. Versatz je Wandebene und Raum
+		float ebene = bw.x > 0.5 ? wpos.x : wpos.z;
+		float uf = u + hash2(vec2(floor(ebene * 2.0 + 0.5), haus_id + 7.0)).x * 61.0;
+		float quelle = smoothstep(0.55, 0.75, vnoise(vec2(uf * 0.9, floor(v / 3.0) * 3.1) + 17.0));
+		float lang = (0.25 + 0.6 * vnoise(vec2(uf * 2.2, 4.0))) * quelle;
 		float wf = fract(v / 3.0) - (1.0 - lang) + (vnoise(fp * vec2(3.0, 5.0)) - 0.5) * 0.12 + (vnoise(fp * 13.0) - 0.5) * 0.03;
 		float fleck = smoothstep(0.0, 0.015, wf) * step(0.01, quelle);
 		float fleck_rand = fleck * (1.0 - smoothstep(0.015, 0.045, wf));

@@ -94,6 +94,9 @@ public static partial class PoiBlocks
         public readonly List<(Vector3 pos, string table)> ExtraCrates = new();
         /// <summary>Schläferplätze (Roadmap R28): Position und Zombie-Art (leer = Building.ZombieArt). Spawn baut die Gegner-KI.</summary>
         public readonly List<(Vector3 pos, string art)> Sleepers = new();
+        /// <summary>Anker für Bewuchs und Deko-Sets (Liste S8, ab ls-gen-3.1): Fußpunkt, Normale nach außen, Set-Name (busch_sockel, efeu_wand,
+        /// moos_dach). Der Generator zeichnet sie nicht; das Deko-/Welt-Modul füllt sie.</summary>
+        public readonly List<(Vector3 pos, Vector2 outDir, string set)> Deko = new();
     }
 
     internal static bool IsRafter(BShape s) => BaseBuilder.IsRafter(new BuildRec { Shape = s });
@@ -139,6 +142,8 @@ public static partial class PoiBlocks
     public const int PostTopRot = 4 << 2;
     /// <summary>Nur Vorschau: Sockelhöhe über der Vorschau-Ebene statt Gelände (PoiVorschau.Sockel).</summary>
     public static float? PreviewPlinth;
+    /// <summary>Nur Vorschau: Schnitthöhe (Weltzelle) für Grundrissbilder, darüber wird nichts gebaut.</summary>
+    public static float? SchnittY;
 
     public static Vector3 CellCenter((int x, int y, int z) c) => new(c.x + 0.5f, c.y + 0.5f, c.z + 0.5f);
 
@@ -164,6 +169,7 @@ public static partial class PoiBlocks
 
         KindDesign design = null;
         bool own = !Handles(b.Kind) && w.Cfg.AtLeast("ls-gen-3.1") && Kinds.TryGetValue(b.Kind, out design);
+        if (Musterhaus.Target == b) { own = true; design = Musterhaus.Design; }   // Vorschau: Musterhaus (Lord 8.12. 19:21)
         if (own) design!(w, b, p, r);
         else
         {
@@ -219,6 +225,7 @@ public static partial class PoiBlocks
             if (!own) DiningSet(b, p, new Rng(Rng.Mix((ulong)b.HouseId + 7, 0x7AB1E)));
             ApplyState(b, p, r);
         }
+        if (Umfeld.Applies(w, b)) Umfeld.Apply(w, b, p);   // Liste S gegen „steril“ (Lord 8.12. 18:27), nur ls-gen-3.1
         Settle(p);
         return p;
     }
@@ -255,7 +262,9 @@ public static partial class PoiBlocks
                 int bottom = Math.Clamp((int)MathF.Floor(hmin) - 1, p.Yg - 7, p.Yg - 1);
                 bool inside = x > x0 && x < x1 && z > z0 && z < z1;
                 // oberste Lage innen = Fußboden (Wohnhaus/Hütte Holzdielen), sonst Beton
-                for (int y = bottom; y <= p.Yg - 1; y++) Put(p, x, y, z, BShape.Block, inside && y == p.Yg - 1 ? floor : m, 0, Part.Fundament);
+                // Nachtrag R: sichtbarer Sockel außen gemauert (am Hang keine Betonwand)
+                var edge = !inside && m == BMat.Beton && w.Cfg.AtLeast("ls-gen-3.1") ? PlinthMat : m;   // 3.0 bleibt bit-gleich (Code-QS 9.12.)
+                for (int y = bottom; y <= p.Yg - 1; y++) Put(p, x, y, z, BShape.Block, inside && y == p.Yg - 1 ? floor : inside ? m : edge, 0, Part.Fundament);
                 p.Ground.Add((x, bottom, z));
             }
     }
@@ -375,29 +384,103 @@ public static partial class PoiBlocks
 
     internal static void StepsAt(WorldGen w, Plan p, (int x, int z) d, (int x, int z) o, BMat m, int skip, BMat? found = null)
     {
-        int rot = RiseRot(-o.x, -o.z);   // Treppe steigt zur Tür hin
-        for (int k = 0; k < 4; k++)
+        if (!w.Cfg.AtLeast("ls-gen-3.1"))
         {
-            int x = d.x + o.x * (k + 1 + skip), z = d.z + o.z * (k + 1 + skip);
+            // ls-gen-3.0 ist seit #18 eingefroren (Code-QS 9.12.): alte Außentreppe unverändert
+            int rot0 = RiseRot(-o.x, -o.z);
+            for (int k = 0; k < 4; k++)
+            {
+                int x = d.x + o.x * (k + 1 + skip), z = d.z + o.z * (k + 1 + skip);
+                float hmin = MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
+                float ground = PreviewPlinth is float pp0 ? p.Yg - pp0 : hmin;
+                float top = p.Yg - 0.5f * k;
+                if (top - ground < 0.15f) break;
+                int y = p.Yg - 1 - k / 2;
+                if (p.Cells.ContainsKey((x, y, z))) break;
+                Put(p, x, y, z, k % 2 == 0 ? StepHigh : StepLow, m, rot0, Part.Fundament);
+                Column(w, p, x, y, z, found ?? m);
+            }
+            return;
+        }
+        // Nachtrag R (Lord 8.12. 20:26/20:27): Treppe reicht bis auf den Boden, liegt an, Unterbau gemauert bis ins Gelände.
+        // Bis 2 Zellen (1 m) gerade aus der Tür; tiefer: gemauertes Podest vor der Tür und Lauf an der Wand entlang (steht nicht ab).
+        BMat under = found is BMat fm && fm != BMat.Beton ? fm : PlinthMat;
+        float Ground(int x, int z) => PreviewPlinth is float pp ? p.Yg - pp
+            : MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
+        int fx = d.x + o.x * (1 + skip), fz = d.z + o.z * (1 + skip);
+        bool turn = p.Yg - Ground(fx, fz) > 1.15f && !p.Cells.ContainsKey((fx, p.Yg - 1, fz));
+        if (!turn)
+        {
+            Run(w, p, (fx, fz), o, m, under, 0, 12);
+            return;
+        }
+        // Podest (eine Zelle, gemauert, Oberkante Fußboden), dann Lauf seitlich entlang der Fassade zur tieferen Seite
+        Put(p, fx, p.Yg - 1, fz, BShape.Block, under, 0, Part.Fundament);
+        Column(w, p, fx, p.Yg - 1, fz, under, 16);
+        // Seite wählen, auf der der Lauf am frühesten im Gelände ankommt (Steilkante: nie zur Abbruchseite, sonst endet er in der Luft)
+        int Reach((int x, int z) s0, (int x, int z) q)
+        {
+            for (int k = 0; k < 40; k++)
+                if (p.Yg - 0.5f * k - Ground(s0.x + q.x * k, s0.z + q.z * k) < 0.09f) return k;
+            return 99;
+        }
+        var sides = new[] { (o.z, -o.x), (-o.z, o.x) }
+            .Where(q => !p.Cells.ContainsKey((fx + q.Item1, p.Yg - 1, fz + q.Item2)))
+            .OrderBy(q => Reach((fx + q.Item1, fz + q.Item2), q)).ToList();
+        if (sides.Count == 0) return;
+        var qd = sides[0];
+        Run(w, p, (fx + qd.Item1, fz + qd.Item2), qd, m, under, 0, 40);
+    }
+
+    /// <summary>Treppenlauf ab Zelle s in Richtung o (steigt zurück zu s − o), je Zelle 0,5 m, bis die Stufe im Gelände ankommt; Unterbau bis ins Gelände.</summary>
+    static void Run(WorldGen w, Plan p, (int x, int z) s, (int x, int z) o, BMat m, BMat under, int k0, int max)
+    {
+        int rot = RiseRot(-o.x, -o.z);
+        for (int k = k0; k < max; k++)
+        {
+            int x = s.x + o.x * k, z = s.z + o.z * k;
             float hmin = MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
             float ground = PreviewPlinth is float pp ? p.Yg - pp : hmin;
             float top = p.Yg - 0.5f * k;
-            if (top - ground < 0.15f) break;                       // Stufe reicht ins Gelände
+            if (top - ground < 0.09f) break;                       // Stufe reicht ins Gelände; letzte Steigung (Oberkante − 0,25 − Gelände) bleibt < 0,34 m (MASSSTAB 3.3)
             int y = p.Yg - 1 - k / 2;
             if (p.Cells.ContainsKey((x, y, z))) break;
             Put(p, x, y, z, k % 2 == 0 ? StepHigh : StepLow, m, rot, Part.Fundament);
-            Column(w, p, x, y, z, found ?? m);
+            Column(w, p, x, y, z, under, 40);
         }
+    }
+
+    /// <summary>Test Nachtrag R: größte letzte Steigung (unterer Auftritt der untersten Stufe über dem Gelände davor) sowie größter Spalt unter Stufen (m).</summary>
+    public static (float endDrop, float gap) StairCheck(WorldGen w, Plan p)
+    {
+        float endDrop = 0, gap = 0;
+        var steps = p.Cells.Where(kv => kv.Value.Shape == StepHigh || kv.Value.Shape == StepLow).ToList();
+        foreach (var (c, cell) in steps)
+        {
+            float hmin = MathF.Min(MathF.Min(w.Height(c.x, c.z), w.Height(c.x + 1, c.z)), MathF.Min(w.Height(c.x, c.z + 1), w.Height(c.x + 1, c.z + 1)));
+            // Unterbau: unterste Zelle der Säule unter der Stufe
+            int y = c.y - 1; while (p.Cells.ContainsKey((c.x, y, c.z))) y--;
+            gap = MathF.Max(gap, (y + 1) - hmin);
+            // Laufende: Nachbar in Laufrichtung (weg vom Haus) ohne Stufe → Oberkante dieser Stufe über Gelände dort
+            var dir = (cell.Rot & 3) switch { 0 => (0, -1), 1 => (1, 0), 2 => (0, 1), _ => (-1, 0) };   // fällt entgegen der Steigrichtung
+            var n = (c.x + dir.Item1, c.z + dir.Item2);
+            if (steps.Any(t => t.Key.x == n.Item1 && t.Key.z == n.Item2)) continue;
+            // trf_2_*: zwei Auftritte je Zelle à 0,25 m; die unterste Steigung reicht vom Gelände bis zum unteren Auftritt (Oberkante − 0,25)
+            float top = c.y + (cell.Shape == StepHigh ? 1f : 0.5f) - 0.25f;
+            float hn = MathF.Min(MathF.Min(w.Height(n.Item1, n.Item2), w.Height(n.Item1 + 1, n.Item2)), MathF.Min(w.Height(n.Item1, n.Item2 + 1), w.Height(n.Item1 + 1, n.Item2 + 1)));
+            endDrop = MathF.Max(endDrop, top - hn);
+        }
+        return (endDrop, gap);
     }
 
     /// <summary>Drehung für Schräge, Dachplatte, Treppe: steigt bei 0 nach +z, 1 nach −x, 2 nach −z, 3 nach +x.</summary>
     internal static int RiseRot(int dx, int dz) => dz > 0 ? 0 : dx < 0 ? 1 : dz < 0 ? 2 : 3;
 
     /// <summary>Fundament unter einer Zelle bis ins Gelände (Oberkante = Unterkante von y).</summary>
-    internal static void Column(WorldGen w, Plan p, int x, int y, int z, BMat m)
+    internal static void Column(WorldGen w, Plan p, int x, int y, int z, BMat m, int depth = 6)
     {
         float hmin = MathF.Min(MathF.Min(w.Height(x, z), w.Height(x + 1, z)), MathF.Min(w.Height(x, z + 1), w.Height(x + 1, z + 1)));
-        int bottom = Math.Clamp((int)MathF.Floor(hmin) - 1, y - 6, y);
+        int bottom = Math.Clamp((int)MathF.Floor(hmin) - 1, y - depth, y);
         for (int yy = bottom; yy < y; yy++) Put(p, x, yy, z, BShape.Block, m, 0, Part.Fundament);
         p.Ground.Add((x, bottom, z));
     }
@@ -1037,15 +1120,79 @@ public static partial class PoiBlocks
 
     /// <summary>Teile in die Orts-Structure schreiben: Blöcke als geformte Teile (Kollision je 16-m-Abschnitt), Träger nach Statik,
     /// Möbel, Behälter, Tür, Requisiten und Trümmer.</summary>
+    /// <summary>Material der Farbflächen: "beton" = Blockmaterial Beton mit Tönung und Schmutz (Ruß mit Struktur wie Kamin #68),
+    /// "koernig" = körnige Asche (Rauschtextur, dreiplanar), sonst glatt.</summary>
+    static readonly Dictionary<(BMat, Color, byte), Material> _verkleidung = new();
+    static Material FarbMaterial(string art, Color c, float rough, byte haus = 0)
+    {
+        if (art == "beton" && Art.BlockMaterial(BMat.Beton) is ShaderMaterial sm)
+        {
+            var d = (ShaderMaterial)sm.Duplicate();
+            d.SetShaderParameter("farbe", new Vector3(c.R, c.G, c.B));
+            d.SetShaderParameter("schmutz", 0.9f);
+            return d;
+        }
+        if (art == "ziegel" && Art.BlockMaterial(BMat.Ziegel) is ShaderMaterial zm)
+        {
+            // verrußter Ziegel: Mauerwerk bleibt lesbar, Tönung linear (blauer gewichtet, damit der Rotstich neutral wird)
+            var d = (ShaderMaterial)zm.Duplicate();
+            d.SetShaderParameter("farbe", new Vector3(c.R, c.G, c.B));
+            d.SetShaderParameter("schmutz", 0.9f);
+            return d;
+        }
+        // Innenverkleidung (Musterhaus R1k, bis Anstrich je Blockseite kommt): Blockmaterial nach BMat-Namen, Tönung, Haus-Kennung wie die Wände
+        // "bmat_<BMat>[_<Raum>]": Raum > 0 gibt eine eigene Kennung (Tapetenmuster/Flecken je Raum), 0 = Haus-Kennung
+        int raum = 0;
+        if (art.StartsWith("bmat_") && art.LastIndexOf('_') > 4 && int.TryParse(art[(art.LastIndexOf('_') + 1)..], out raum)) art = art[..art.LastIndexOf('_')];
+        if (raum > 0) haus = (byte)(1 + (haus + raum * 53) % 255);
+        if (art.StartsWith("bmat_") && Enum.TryParse<BMat>(art[5..], true, out var bm) && Art.BlockMaterial(bm) is ShaderMaterial vm)
+        {
+            var key = (bm, c, haus);
+            if (_verkleidung.TryGetValue(key, out var gemerkt)) return gemerkt;
+            var d = (ShaderMaterial)vm.Duplicate();
+            _verkleidung[key] = d;
+            d.SetShaderParameter("farbe", new Vector3(c.R, c.G, c.B));
+            d.SetShaderParameter("haus_fest", (float)haus);
+            return d;
+        }
+        if (art == "koernig")
+            return new StandardMaterial3D { AlbedoColor = c, AlbedoTexture = Art.Noise(0.05f, 5, false, 31), NormalEnabled = true, NormalTexture = Art.Noise(0.05f, 5, true, 32), Roughness = rough, Uv1Triplanar = true, Uv1Scale = new Vector3(6, 6, 6) };
+        return new StandardMaterial3D { AlbedoColor = c, Roughness = rough };
+    }
+
+    /// <summary>Wrack ohne eigene Rost-Textur: Lack stumpf, dunkler und bräunlich (bis TA-Rostmaterial kommt).</summary>
+    static void Verwittern(Node n)
+    {
+        if (n is MeshInstance3D mi && mi.Mesh != null)
+            for (int s = 0; s < mi.Mesh.GetSurfaceCount(); s++)
+                if ((mi.GetSurfaceOverrideMaterial(s) ?? mi.Mesh.SurfaceGetMaterial(s)) is BaseMaterial3D m)
+                {
+                    var d = (BaseMaterial3D)m.Duplicate();
+                    d.AlbedoColor = d.AlbedoColor * new Color(0.52f, 0.45f, 0.38f);
+                    d.Roughness = 0.92f; d.Metallic *= 0.4f;
+                    mi.SetSurfaceOverrideMaterial(s, d);
+                }
+        foreach (var c in n.GetChildren()) Verwittern(c);
+    }
+
     public static Plan Build(Structure st, Building b, Settlement s, List<BuildingFactory.ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker, Rng r)
     {
         var p = Design(w, b, bunker, r);
+        if (SchnittY is float cut)
+        {
+            // Nur Vorschau (Grundriss je Geschoss, Bau/Welt S-Stellung): alles ab der Schnitthöhe weglassen
+            foreach (var k in p.Cells.Keys.Where(k => k.y >= cut).ToList()) p.Cells.Remove(k);
+            p.Extra.RemoveAll(e => e.c.y >= cut);
+            p.Props.RemoveAll(e => e.c.Y - e.s.Y / 2 >= cut); p.Litter.RemoveAll(e => e.c.Y - e.s.Y / 2 >= cut);
+            p.Deko.RemoveAll(e => e.pos.Y >= cut); p.Leaves.RemoveAll(e => e.y >= cut);
+            p.ExtraCrates.RemoveAll(e => e.Item1.Y >= cut); p.Sleepers.RemoveAll(e => e.Item1.Y >= cut);
+        }
         st.HausTag = Structure.HausHash(new Vector3(b.Center.X, 0, b.Center.Y));   // Haus-Kennung je Gebäude für den Shader (CUSTOM0.g, TA Lackfarbe), nur Optik
         var ids = new Dictionary<(int, int, int), int>();
         foreach (var c in p.Cells.Keys.OrderBy(k => p.Dist[k]).ThenBy(k => k.y).ThenBy(k => k.x).ThenBy(k => k.z))
         {
             var cell = p.Cells[c];
-            var sup = SupportsOf(p, c).Select(k => ids[k]).ToArray();
+            var sup = SupportsOf(p, c).Where(ids.ContainsKey).Select(k => ids[k]).ToArray();
             ids[c] = st.Add(new Piece
             {
                 Kind = PieceKind.Shaped, ShapeId = (ushort)cell.Shape, Rot4 = cell.Rot, Mat = BaseBuilder.PieceMat(cell.Mat), Block = (sbyte)cell.Mat,
@@ -1090,18 +1237,201 @@ public static partial class PoiBlocks
                 C = CellCenter((x, p.Yg, z)), S = Vector3.One, FloorY = p.Yg, MaxHp = BaseBuilder.MaxHp(shape, mat), Supports = new[] { under }, Need = 1,
             });
         }
+        // Deko-Modelle statt Kästen, wo der Deko-Satz einen Namen kennt (PR #63; ohne Satz bleibt der Kasten)
+        float YawOf(Vector3 c, Vector3 sz, string name)
+        {
+            if (DekoModelle.WallParts.Contains(name))
+            {
+                var q = new Vector2(c.X, c.Z);
+                // an der Fassade (± 0,6 m um den Grundriss): nach außen bzw. innen zur Raummitte; sonst am Grundstücksrand
+                var pl = b.Footprint.Grow(0.6f).HasPoint(q) ? b.Footprint : b.Plot;
+                float dl = MathF.Abs(q.X - pl.Position.X), dr = MathF.Abs(q.X - pl.End.X), dn = MathF.Abs(q.Y - pl.Position.Y), ds = MathF.Abs(q.Y - pl.End.Y);
+                float m = MathF.Min(MathF.Min(dl, dr), MathF.Min(dn, ds));
+                var n = m == dl ? new Vector2(-1, 0) : m == dr ? new Vector2(1, 0) : m == dn ? new Vector2(0, -1) : new Vector2(0, 1);
+                if (pl.Grow(pl == b.Footprint ? -0.45f : -0.05f).HasPoint(q)) n = -n;   // innen (Bilderrahmen): zur Raummitte
+                return MathF.Atan2(n.X, n.Y);
+            }
+            ulong hh = Rng.Mix((ulong)(long)(c.X * 100) * 31 + (ulong)(long)(c.Z * 100), 0xDE10);
+            return (sz.X >= sz.Z ? 0 : MathF.PI / 2) + ((hh % 1000) / 1000f - 0.5f) * 0.6f;
+        }
+        ulong SeedOf(Vector3 c) => Rng.Mix((ulong)(long)(c.X * 97) * 131 + (ulong)(long)(c.Z * 89), (ulong)b.HouseId + 0x5EED);
         foreach (var (c, sz, name, mat) in p.Props)
         {
+            float yaw = YawOf(c, sz, name);
+            if (DekoModelle.Place(st.Root, name, c - new Vector3(0, sz.Y / 2, 0), yaw, SeedOf(c)) != null)
+            {
+                foreach (var (kr, ky0, ky1) in DekoKollision.Boxen(name, c, sz, yaw, SeedOf(c))) w.Obstacles.Add(kr, ky0, ky1);   // Kollision nach Form (Ober-QS A1)
+                continue;
+            }
             int id = st.Box(mat, c, sz, floor, true);
             st.Pieces[id].Detail = true;
             st.Pieces[id].Innen = !name.StartsWith("Tor") && b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Innenleben ab 40 m aus, Außenrequisiten (Zapfsäulen, Streugut) bis 90 m
             w.Obstacles.Add(new Rect2(new Vector2(c.X - sz.X / 2, c.Z - sz.Z / 2), new Vector2(sz.X, sz.Z)), c.Y - sz.Y / 2, c.Y + sz.Y / 2);
         }
-        foreach (var (c, sz, _, mat) in p.Litter)
+        // Deko-Anker mit vorhandenem Modell zeichnen (Fahrzeugwracks; Bewuchs folgt vom TA/Welt)
+        foreach (var (pos, dir, set) in p.Deko)
         {
+            if (set.StartsWith("m:"))
+            {
+                // Möbelmodell (Asset-Thread): Ursprung unten mittig (Hängeleuchte am Deckenpunkt), Vorderseite +Z; Kollision steckt im Modell
+                // Optional "m:<datei>:<kippX°>:<kippZ°>" (Inneneinrichter 9.12.): umgestürzte Möbel als echtes Modell (pos = Ursprung nach dem Kippen)
+                var mf = set[2..].Split(':'); string file = mf[0];
+                float kx = mf.Length > 1 ? Mathf.DegToRad(float.Parse(mf[1], System.Globalization.CultureInfo.InvariantCulture)) : 0f;
+                float kz = mf.Length > 2 ? Mathf.DegToRad(float.Parse(mf[2], System.Globalization.CultureInfo.InvariantCulture)) : 0f;
+                var mod = GD.Load<PackedScene>($"res://assets/moebel_muster/{file}.glb").Instantiate<Node3D>();
+                mod.Position = pos; mod.Rotation = new Vector3(kx, MathF.Atan2(dir.X, dir.Y), kz); mod.Name = file;
+                foreach (var g in mod.FindChildren("*", "GeometryInstance3D", true, false)) ((GeometryInstance3D)g).VisibilityRangeEnd = 40f;   // Innenleben ab 40 m aus (Liste P)
+                st.Root.AddChild(mod);
+                float ly = file switch { "haengeleuchte" => -0.38f, "stehlampe_holz" => 1.45f, "tischlampe" or "tischlampe_buero" => 0.45f, _ => float.NaN };
+                if (!float.IsNaN(ly))
+                    st.Root.AddChild(new OmniLight3D
+                    {
+                        Position = pos + new Vector3(0, ly, 0), LightColor = new Color(1f, 0.78f, 0.52f), LightEnergy = p.State == PoiState.Intakt ? (file.StartsWith("tischlampe") ? 0.4f : 0.9f) : 0f,
+                        OmniRange = file.StartsWith("tischlampe") ? 2.5f : 4.5f, ShadowEnabled = false, DistanceFadeEnabled = true, DistanceFadeBegin = 25f, DistanceFadeLength = 5f, Name = "Lampe",
+                    });
+                continue;
+            }
+            if (set.StartsWith("dm:"))
+            {
+                // Bestimmtes Deko-Teil aus dem Deko-Satz (PR #63) mit fester Blickrichtung (Inneneinrichter 9.12.: Varianten je Raum gezielt wählen,
+                // Bilder an Innenwänden richtig herum). Fußpunkt = pos, Vorderseite +Z zeigt nach dir. Fehlt der Satz, entfällt das Teil.
+                DekoModelle.PlaceId(st.Root, set[3..], pos, MathF.Atan2(dir.X, dir.Y));
+                continue;
+            }
+            if (set.StartsWith("raumspiegel:"))
+            {
+                // Spiegelung für Räume mit Metall/Glanz (TA 4ecd3eb2): "raumspiegel:sx:sy:sz" = lichtes Innenmaß, pos = Raummitte
+                var f = set.Split(':'); float F(int i) => float.Parse(f[i], System.Globalization.CultureInfo.InvariantCulture);
+                LordSurvival.Render.RaumSpiegelung.Setze(st.Root, pos, new Vector3(F(1), F(2), F(3)));
+                continue;
+            }
+            if (set.StartsWith("farbe:"))
+            {
+                // Schlichte Farbfläche ohne Kollision (Ruß, Asche, Glutreste im Brennraum; Hohlraumregel Liste A: Albedo lin ≥ 0,06, neutral):
+                // "farbe:r:g:b:rauheit:sx:sy:sz", Mitte = pos, Drehung um y aus dir
+                var f = set.Split(':'); float F(int i) => float.Parse(f[i], System.Globalization.CultureInfo.InvariantCulture);
+                var mi = new MeshInstance3D
+                {
+                    // Form aus dem 10. Feld: "haufen" = flache Kuppe (Asche), "brocken" = kantiger Klumpen (Holzkohle), "scheit" = Rundholz
+                    // längs x; Drehung 11. Feld = Kippung um x in Grad (Brocken/Scheite schräg); sonst Quader
+                    Mesh = (f.Length > 9 ? f[9] : "") switch
+                    {
+                        "haufen" => new SphereMesh { Radius = 0.5f, Height = 1f, RadialSegments = 9, Rings = 4 },
+                        "brocken" => new SphereMesh { Radius = 0.5f, Height = 1f, RadialSegments = 5, Rings = 3 },
+                        "scheit" => new CylinderMesh { TopRadius = 0.5f, BottomRadius = 0.5f, Height = 1f, RadialSegments = 7, Rings = 1 },
+                        _ => new BoxMesh { Size = new Vector3(F(5), F(6), F(7)) },
+                    },
+                    Position = pos, Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y), 0), Name = "Farbflaeche",
+                    MaterialOverride = FarbMaterial(f.Length > 8 ? f[8] : "", new Color(F(1), F(2), F(3)), F(4), st.HausTag), VisibilityRangeEnd = 40f,
+                };
+                if (f.Length > 9 && f[9] is "haufen" or "brocken" or "scheit")
+                {
+                    var kipp = f.Length > 10 ? Mathf.DegToRad(F(10)) : 0f;
+                    // Zylinder steht längs y: für Scheite liegend (längs x) drehen, Größe sx = Länge, sy/sz = Durchmesser
+                    var b0 = f[9] == "scheit" ? new Basis(Vector3.Forward, MathF.PI / 2) : Basis.Identity;
+                    var sc = f[9] == "scheit" ? new Vector3(F(6), F(5), F(7)) : new Vector3(F(5), F(6), F(7));
+                    mi.Basis = new Basis(Vector3.Up, MathF.Atan2(dir.X, dir.Y)) * new Basis(Vector3.Right, kipp) * b0 * Basis.FromScale(sc);
+                }
+                st.Root.AddChild(mi);
+                continue;
+            }
+            if (set == "baum_laub")
+            {
+                st.Root.AddChild(new MeshInstance3D { Mesh = TreeModels.Broad((int)(SeedOf(pos) % 997)), Position = pos, Rotation = new Vector3(0, (SeedOf(pos) % 628) / 100f, 0), Name = "Hofbaum" });
+                continue;
+            }
+            if (set.StartsWith("busch:") || set.StartsWith("unkraut:") || set.StartsWith("erde:"))
+            {
+                // TA-Bewuchs (Art.Busch/Unkraut: Kreuzquads, Fuß im Ursprung; Art.ErdFleck: Decal länge × breite, Länge entlang dir)
+                var a = set.Split(':');
+                var gr = new Vector2(float.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture), float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture));
+                int sd = (int)(SeedOf(pos) % 100003);
+                Node3D n = a[0] switch { "busch" => Art.Busch(gr, sd), "unkraut" => Art.Unkraut(gr, sd), _ => Art.ErdFleck(gr, sd) };
+                float yaw = MathF.Atan2(dir.X, dir.Y) + (a[0] == "erde" ? 0f : (sd % 628) / 100f);
+                n.Position = pos; n.Rotation = new Vector3(0, yaw, 0); n.Name = a[0];
+                st.Root.AddChild(n);
+                continue;
+            }
+            if (set.StartsWith("handlauf:"))
+            {
+                // Treppengeländer als Schrägteile: Fuß = Antrittkante (pos, Höhe Boden), Lauf in Richtung dir, Länge × Höhe in m (a[1], a[2]).
+                // Handlauf 0,95 m über den Stufenkanten, Stäbe alle ~0,33 m (eine je Stufe), Antritts- und Austrittspfosten.
+                var a = set.Split(':');
+                float len = float.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture), rise = float.Parse(a[2], System.Globalization.CultureInfo.InvariantCulture);
+                var d3 = new Vector3(dir.X, 0, dir.Y);
+                float yaw = MathF.Atan2(-dir.Y, dir.X), pitch = MathF.Atan2(rise, len), slope = MathF.Sqrt(len * len + rise * rise);
+                const float hr = 0.95f;
+                var mid = pos + d3 * (len / 2) + new Vector3(0, rise / 2 + hr, 0);
+                if (!(a.Length > 4 && a[4] == "nur")) st.BoxYaw(Mat.Wood, mid, new Vector3(slope + 0.1f, 0.05f, 0.06f), yaw, pos.Y, false, pitch);   // Längsachse x: Piece.Rot = Gieren um y, dann Neigen um z
+                // Wange (Bild-QS/Ober-QS R1c): geschlossene Seitenwange von der Zellstufe unter dem Lauf bis knapp über die Auftritte,
+                // deckt die Dreiecke zwischen hohler Laufunterseite und Verschlag; senkrechte Höhe 1,1 m, Mitte 0,45 m unter der Stufenlinie
+                if (a.Length > 3 && a[3] == "wange")
+                {
+                    // Oberkante 0,4 m über der Linie der inneren Stufenecken (über den Stufennasen, keine Kerben), Unterkante 1,0 m darunter
+                    float hv = 1.4f, hp = hv * len / slope;   // senkrecht → quer zur Neigung
+                    // oben 0,6 m kürzer: endet unter der Bodenkante oben statt durch den Boden zu ragen (unten läuft sie in den Boden)
+                    var along = (d3 * len + new Vector3(0, rise, 0)) / slope;
+                    var wm = pos + d3 * (len / 2) + new Vector3(0, rise / 2 - 0.3f, 0) - along * 0.3f;
+                    st.BoxYaw(Mat.Wood, wm, new Vector3(slope - 0.6f, hp, 0.03f), yaw, pos.Y, true, pitch);
+                }
+                if (a.Length > 4 && a[4] == "nur") continue;
+                if (a.Length > 3 && a[3] == "wand")
+                {
+                    // Wandhandlauf (Bild-QS R1j: Lauf 1 an der Außenwand ohne Handlauf): nur Holm mit Wandhaltern je ~0,8 m, ohne Stäbe
+                    int nh = Math.Max(2, (int)MathF.Round(len / 0.8f));
+                    for (int i = 0; i <= nh; i++)
+                    {
+                        float t = 0.15f + (len - 0.3f) * i / nh;
+                        var wv = new Vector3(-dir.Y, 0, dir.X) * (a.Length > 4 && a[4] == "links" ? -1 : 1);
+                        st.Box(Mat.Steel, pos + d3 * t + new Vector3(0, t * rise / len + hr - 0.05f, 0) + wv * 0.035f, new Vector3(0.02f, 0.05f, 0.02f) + new Vector3(MathF.Abs(wv.X), 0, MathF.Abs(wv.Z)) * 0.05f, pos.Y, false);
+                    }
+                    continue;
+                }
+                // Stäbe im Abstand der Brüstungen (Bild-QS R1j P2: Treppe 0,33 m, Brüstung 0,12 m → beide ~0,12 m)
+                int n = Math.Max(1, (int)MathF.Round(len / 0.12f));
+                for (int i = 0; i <= n; i++)
+                {
+                    float t = i * len / n, tread = MathF.Min(rise, MathF.Ceiling(t * 3 - 0.01f) / 3f * (rise / len));   // Auftritt unter dem Stab
+                    float rail = t * (rise / len) + hr;
+                    bool post = i == 0 || i == n;
+                    var sz = post ? new Vector3(0.08f, rail - tread + 0.08f, 0.08f) : new Vector3(0.03f, rail - tread, 0.03f);
+                    var c = pos + d3 * MathF.Max(0.05f, MathF.Min(len - 0.05f, t)) + new Vector3(0, tread + sz.Y / 2, 0);
+                    st.Box(Mat.Wood, c, sz, pos.Y, post);
+                }
+                continue;
+            }
+            if (set == "efeu_wand")
+            {
+                // TA-Efeumatte (Art.Efeu): Ebene XY, Vorderseite +Z, 4 cm vor der Wand, Unterkante auf dem Boden
+                var ivy = Art.Efeu(new Vector2(2.6f, 4.4f), 1.0f, true);
+                float yaw = MathF.Atan2(dir.X, dir.Y);
+                ivy.Rotation = new Vector3(0, yaw, 0);
+                ivy.Position = pos + new Vector3(dir.X, 0, dir.Y) * 0.04f + new Vector3(0, 2.2f, 0);
+                ivy.Name = "Efeu";
+                st.Root.AddChild(ivy);
+                continue;
+            }
+            string path = set switch { "wrack_pkw" => "res://assets/fahrzeuge/fahrzeug_gelaendewagen.glb", _ => null };
+            if (path == null || !ResourceLoader.Exists(path)) continue;
+            var car = GD.Load<PackedScene>(path).Instantiate<Node3D>();
+            car.Position = pos; car.Rotation = new Vector3(0, MathF.Atan2(dir.X, dir.Y) + 0.25f, 0); car.Name = "Wrack";
+            Verwittern(car);
+            st.Root.AddChild(car);
+        }
+        // Lampen (S17, Ober-QS-Auflage Liste P): warmes Licht nur nah, ohne Schatten, aus ab 30 m
+        foreach (var (c, sz, name, _) in p.Props)
+            if (name == "Lampe")
+                st.Root.AddChild(new OmniLight3D
+                {
+                    Position = c + new Vector3(0, sz.Y / 2 - 0.15f, 0), LightColor = new Color(1f, 0.78f, 0.52f), LightEnergy = p.State == PoiState.Intakt ? 0.9f : 0f,
+                    OmniRange = 4.5f, ShadowEnabled = false, DistanceFadeEnabled = true, DistanceFadeBegin = 25f, DistanceFadeLength = 5f, Name = "Lampe",
+                });
+        foreach (var (c, sz, lname, mat) in p.Litter)
+        {
+            if (DekoModelle.Place(st.Root, lname, c - new Vector3(0, sz.Y / 2, 0), YawOf(c, sz, lname), SeedOf(c)) != null) continue;
             int lid = st.Box(mat, c, sz, floor, false);
             st.Pieces[lid].Detail = true;
-            st.Pieces[lid].Innen = b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Kleinkram drinnen ab 40 m aus, draußen bis 90 m
+            st.Pieces[lid].Innen = lname is not ("Zierleiste" or "Fensterladen") && b.Footprint.Grow(0.3f).HasPoint(new Vector2(c.X, c.Z));   // Kleinkram drinnen ab 40 m aus, draußen bis 90 m
         }
         // Türblätter eines POIs: ein Bild (MultiMesh), je Tür nur Drehpunkt und Kollision (Leistungsprüfer 8.12.)
         var tuerBild = InteractWorld.NewBatch(st.Root, new Vector3(1.0f - 0.08f, 2.0f - 0.08f, 0.06f), Art.Wood);
@@ -1118,7 +1448,7 @@ public static partial class PoiBlocks
             int side = b.DoorSide;
             leaf.OpenYaw = side is 0 or 3 ? MathF.PI / 2 * 0.95f : -MathF.PI / 2 * 0.95f;
             // fluchtartig verlassen: Haustür steht offen (Ausgangszustand, siehe Interactable.Initial)
-            if (p.State == PoiState.Intakt) { leaf.Initial = 1; iw.SetState(leaf, 1); }
+            if (p.State == PoiState.Intakt && System.Environment.GetEnvironmentVariable("LS_TUER_ZU") != "1") { leaf.Initial = 1; iw.SetState(leaf, 1); }   // LS_TUER_ZU nur Vorschau (Gegenlichtbild Anschlag)
         }
         // weitere Türblätter der angemeldeten Arten (Plan.Leaves)
         foreach (var (lpos, lout, ly, lopen) in p.Leaves)
