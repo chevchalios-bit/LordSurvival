@@ -783,7 +783,7 @@ public partial class WeaponRig : Node3D
     /// <summary>Spielt den Schwungclip 1:1 auf die Arme: Knochen aus dem Clip, Arme starr so eingepasst, dass Griff und
     /// Handgelenk der rechten Hand auf der gelieferten Bahn liegen (plus vm_versatz), Waffe folgt der rechten Hand.
     /// Ein- und Ausblenden gegen die Ruhehaltung.</summary>
-    private string _diagId, _diagFrueh;
+    private string _diagId, _diagFrueh, _diagRuhe;
     private void PlayClip()
     {
         // LP-12: ohne geladene Arme (z. B. Assets nicht importiert) nichts tun – vorher Ausnahme in jedem Bild (36 KB je Bild)
@@ -824,6 +824,12 @@ public partial class WeaponRig : Node3D
             foreach (var n in _arms.FindChildren("*", "MeshInstance3D", true, false))
                 if (n is MeshInstance3D m) { var a = m.GetActiveMaterial(0); mat = $"{m.Name}: {(a is ShaderMaterial sm ? "Shader " + (sm.Shader?.ResourcePath ?? "-") + ", tex " + (sm.GetShaderParameter("albedo_tex").Obj != null ? "ja" : "NEIN") : a?.GetType().Name ?? "kein")}, override {(m.GetSurfaceOverrideMaterial(0) != null ? "ja" : "nein")}, sichtbar {m.IsVisibleInTree()}"; break; }
             GD.Print($"WAFFEN Anwenden {Def.Id}: Clip {c.Anim?.ResourceName} t {t:0.00} Gewicht {w:0.00} ruhe {ruheClip} equip {_equip:0.00} FingerClip {Def.FingerClip} | Arme {mat} | Kamera {GetViewport()?.GetCamera3D()?.GetPath()} Rig sichtbar {IsVisibleInTree()}");
+        }
+        if (!equipClip && _diagRuhe != Def.Id)
+        {
+            // Ober-QS 10.12.: erste Zeile zeigt oft nur Ziehen bei t 0 → einmal auch den ersten Clip nach dem Ziehen (Ruhe/Schlag)
+            _diagRuhe = Def.Id;
+            GD.Print($"WAFFEN Ruhe {Def.Id}: Clip {c.Anim?.ResourceName} t {t:0.00} Phase {SwingPhase:0.00} Gewicht {w:0.00} ruhe {ruheClip} RuheClipName {Def.RuheClipName ?? "-"} FingerClip {Def.FingerClip} Spuren {c.Tracks.Length}");
         }
         if (w <= 0f) return;
         // Ruhepose merken, Clippose setzen
