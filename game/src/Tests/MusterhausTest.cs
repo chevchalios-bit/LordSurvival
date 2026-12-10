@@ -109,6 +109,35 @@ public static class MusterhausTest
             bool dreh = brett.Count == 1 && MathF.Abs(brett[0].r.Size.X - 0.45f) < 0.02f && MathF.Abs(brett[0].r.Size.Y - 1.6f) < 0.02f;
             res.Add(("Deko-Kollision nach Form (Lord 6.12., Ober-QS Musterhaus außen A1)", rund && klein && dreh, $"Fass Achteck {rund}, Kleinkram ohne Kollision {klein}, gedrehtes Teil {dreh}"));
         }
+        res.Add(PfadLaenge());
         return res;
+    }
+
+    /// <summary>Ober-QS 10.12. P1 (kommode_1): jeder Pfad unter res://assets/ höchstens 150 Zeichen, auch die beim Import entpackten glb-Texturen
+    /// (&lt;ordner&gt;/&lt;glb&gt;_&lt;bildname&gt;.png + „-&lt;hash&gt;.ctex“ in .godot/imported). Sonst reißt die .ctex die 255-Zeichen-Grenze bzw. MAX_PATH unter Windows.</summary>
+    static (string, bool, string) PfadLaenge()
+    {
+        const int Max = 150;
+        string root = ProjectSettings.GlobalizePath("res://"), assets = System.IO.Path.Combine(root, "assets");
+        int n = 0, laengster = 0; string lang = ""; var zuLang = new List<string>();
+        void Pruefe(string rel) { n++; if (rel.Length > laengster) { laengster = rel.Length; lang = rel; } if (rel.Length > Max && zuLang.Count < 5) zuLang.Add($"{rel.Length}: {rel[..Math.Min(80, rel.Length)]}…"); }
+        foreach (var file in System.IO.Directory.EnumerateFiles(assets, "*", System.IO.SearchOption.AllDirectories))
+        {
+            string rel = "res://" + System.IO.Path.GetRelativePath(root, file).Replace('\\', '/');
+            if (rel.EndsWith(".import") || rel.EndsWith(".uid")) continue;
+            Pruefe(rel);
+            if (!rel.EndsWith(".glb")) continue;
+            // entpackte Texturen: Godot schreibt &lt;glb ohne Endung&gt;_&lt;Bildname&gt;.png neben die glb (gltf/embedded_image_handling = 1)
+            using var fs = System.IO.File.OpenRead(file); var head = new byte[20]; if (fs.Read(head, 0, 20) < 20) continue;
+            int jl = BitConverter.ToInt32(head, 12); var js = new byte[jl]; fs.ReadExactly(js, 0, jl);
+            using var doc = System.Text.Json.JsonDocument.Parse(js);
+            if (!doc.RootElement.TryGetProperty("images", out var ims)) continue;
+            string stem = rel[..^4];
+            foreach (var im in ims.EnumerateArray())
+                if (im.TryGetProperty("name", out var nm) && nm.GetString() is { Length: > 0 } name) Pruefe($"{stem}_{name}.png");
+        }
+        n = Math.Max(n, 1);
+        return ($"Assets: Pfade ≤ {Max} Zeichen (auch entpackte glb-Texturen)", zuLang.Count == 0,
+            $"{n} Pfade, längster {laengster} ({lang[..Math.Min(90, lang.Length)]}){(zuLang.Count > 0 ? "; zu lang: " + string.Join("; ", zuLang) : "")}");
     }
 }
