@@ -151,6 +151,31 @@ public partial class Main
             // Bild nach 2,5 s Ruhe (waffe_<id>_ruhe.jpg) und in der Schlagphase ~0,4 (waffe_<id>_schlag.jpg). Ohne Variable keine Änderung.
             if (OS.GetEnvironment("LS_MESS_WAFFEN") is { Length: > 0 } mw && DisplayServer.GetName() != "headless" && _player?.Rig != null)
             {
+                // Leistungsprüfer 10.12. (Liste P, Regel R): Freezes 44–48 ms je Wechsel lagen genau auf den beiden Messbildern je Waffe
+                // (GetImage = GPU-Rücklesen + JPEG-Kodierung). Deshalb zuerst ein Durchgang OHNE Bilder: je Waffe ausrüsten, ruhen, schlagen,
+                // Bildzeiten messen → Zeile „WAFFEN Wechselzeit“ (max ms, Bilder > 13,99 / > 33,3 ms). Danach erst die Bilder.
+                foreach (var raw in mw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+                {
+                    string id = raw.ToLowerInvariant();
+                    if (!Craft.IsWeapon(id) || !Inventory.Defs.ContainsKey(id)) continue;
+                    if (_player.Inv.Count(id) <= 0) _player.Inv.Add(id, 1);
+                    var sw = System.Diagnostics.Stopwatch.StartNew(); double maxMs = 0; int ueber14 = 0, ueber33 = 0, n = 0;
+                    async System.Threading.Tasks.Task Messen(double s)
+                    {
+                        double ende = _now + s;
+                        while (_now < ende)
+                        {
+                            sw.Restart(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                            double ms = sw.Elapsed.TotalMilliseconds; n++; maxMs = Math.Max(maxMs, ms);
+                            if (ms > 13.99) ueber14++; if (ms > 33.3) ueber33++;
+                        }
+                    }
+                    _player.Equip(id);
+                    await Messen(1.5);
+                    _player.Rig.Swing();
+                    await Messen(1.5);
+                    GD.Print($"WAFFEN Wechselzeit {id}: {n} Bilder, max {maxMs:0.0} ms, über 13,99 ms {ueber14}, über 33,3 ms {ueber33} (ohne Messbilder)");
+                }
                 foreach (var raw in mw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                 {
                     string id = raw.ToLowerInvariant();
