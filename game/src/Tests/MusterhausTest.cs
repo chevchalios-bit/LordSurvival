@@ -43,7 +43,7 @@ public static class MusterhausTest
                     { float lo = 1e9f, hi = -1e9f; for (float gx = -4; gx <= Musterhaus.W + 4; gx += 0.5f) for (float gz = -9; gz <= Musterhaus.D + 9; gz += 0.5f) { float h = w.Height(p.X0 + gx, p.Z0 + gz); lo = MathF.Min(lo, h); hi = MathF.Max(hi, h); } ebenMax = MathF.Max(ebenMax, hi - lo); }
                     felder += z.felder; fuss = MathF.Max(fuss, z.fuss); eck = MathF.Max(eck, z.eck); enden += z.enden;
                     // Brennzelle: Schornsteinzelle hinter der Giebelwand auf Fußbodenhöhe, Zelle und Öffnung frei, kein Teil darin
-                    var fc = (p.X0 + 4, p.Yg, p.Z0 - 1); var oc = (p.X0 + 4, p.Yg, p.Z0);
+                    var fc = (p.X0 + 4, p.Yg, p.Z0 + 1); var oc = (p.X0 + 4, p.Yg, p.Z0 + 2);   // Feuerstelle innen (10.12.)
                     var box = new Aabb(new Vector3(fc.Item1 + 0.01f, p.Yg + 0.01f, fc.Item3 + 0.01f), new Vector3(0.98f, 0.98f, 0.98f));
                     bool free = !p.Cells.ContainsKey(fc) && !p.Cells.ContainsKey(oc) && p.Cells.ContainsKey((fc.Item1, p.Yg - 1, fc.Item3))
                         && !p.Props.Any(pr => new Aabb(pr.c - pr.s / 2, pr.s).Intersects(box));

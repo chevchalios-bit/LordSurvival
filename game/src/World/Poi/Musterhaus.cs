@@ -65,6 +65,8 @@ internal static class Musterhaus
     /// <summary>BAUANLEITUNG §12 (Lord 10.12.): Kamine/Anbauten verdecken keine Öffnung. Für jede Außentür und jedes Außenfenster (EG + OG):
     /// die Zelle davor und ihre beiden seitlichen Nachbarn (Ladenzone) auf Öffnungshöhe ohne Wand/Ecke/Giebel (Schornstein, Wange, Anbau),
     /// und kein Gartenteil (Holzstapel, Fass, Palette …) im 1-m-Streifen vor der Öffnung. Rückgabe: Verstöße (leer = frei).</summary>
+    static int Roof0(Plan p) => p.Yg + Geschoss + StoreyCells + W / 2 - 1;
+
     public static List<string> OeffnungenFrei(Plan p)
     {
         var bad = new List<string>();
@@ -77,14 +79,25 @@ internal static class Musterhaus
         foreach (var (x, z) in UpperWindows)
             list.Add((x, z, z == 0 ? new Vector2(0, -1) : z == D ? new Vector2(0, 1) : x == 0 ? new Vector2(-1, 0) : new Vector2(1, 0), Up + 1, Up + 1, "Fenster OG"));
         string[] garten = { "Holzstapel", "Fass", "Reifenstapel", "Palette", "Bretter", "Schuppen", "Tonne" };
+        // S14 verschärft (Lord 10.12., Ober-QS/Bau-Welt R77d): zwischen Außenkante Laden (Fenster: 1,05 m ab Mitte) bzw. Bekleidung (Tür: 0,55 m)
+        // und jedem Kamin-/Sockel-/Wangen-/Anbauteil vor der Wand ≥ 1,00 m freie Wand, über die ganze Öffnungshöhe. Hausecken zählen nicht.
         foreach (var (x, z, o, y0, y1, art) in list)
         {
             int ox = (int)o.X, oz = (int)o.Y, tx = oz != 0 ? 1 : 0, tz = ox != 0 ? 1 : 0;
+            float mitte = (tx != 0 ? p.X0 + x : p.Z0 + z) + 0.5f, reich = (art.Contains("Tür") ? 0.55f : 1.05f) + 1.0f;
             int fx = p.X0 + x + ox, fz = p.Z0 + z + oz;
+            var gemeldet = new HashSet<string>();
             for (int y = y0; y <= y1; y++)
-                for (int s = -1; s <= 1; s++)
-                    if (p.Cells.TryGetValue((fx + s * tx, y, fz + s * tz), out var c) && c.Part is Part.Wand or Part.Ecke or Part.Giebel && !(s != 0 && c.Mat == BMat.Blech))   // daneben: wandbündiges Fallrohr (Blech) erlaubt, Achse ≥ 0,35 m neben dem offenen Laden
-                        bad.Add($"{art} x{x}/z{z}: {(s == 0 ? "davor" : "daneben")} {c.Part} y{y - p.Yg}");
+                for (int s = -3; s <= 3; s++)
+                {
+                    int cx = fx + s * tx, cz = fz + s * tz;
+                    if (!p.Cells.TryGetValue((cx, y, cz), out var c) || c.Part is not (Part.Wand or Part.Ecke or Part.Giebel)) continue;
+                    if (s != 0 && c.Mat == BMat.Blech) continue;   // wandbündiges Fallrohr
+                    float a0 = tx != 0 ? cx : cz;                 // Zelle a0 … a0 + 1 entlang der Wand
+                    float frei = a0 + 1 <= mitte ? mitte - reich + 1.0f - (a0 + 1) : a0 - (mitte + reich - 1.0f);
+                    if (a0 < mitte + reich && a0 + 1 > mitte - reich && gemeldet.Add($"{a0}"))
+                        bad.Add(FormattableString.Invariant($"{art} x{x}/z{z}: {c.Part} bei {(tx != 0 ? cx - p.X0 : cz - p.Z0)} – freie Wand {MathF.Max(0, frei):0.00} m < 1,00"));
+                }
             var zone = new Aabb(new Vector3(fx + 0.02f, y0, fz + 0.02f), new Vector3(0.96f, y1 - y0 + 1f, 0.96f));
             foreach (var pr in p.Props.Where(pr => garten.Any(g => pr.name.StartsWith(g))))
                 if (new Aabb(pr.c - pr.s / 2, pr.s).Intersects(zone)) bad.Add($"{art} x{x}/z{z}: {pr.name} davor");
@@ -95,9 +108,15 @@ internal static class Musterhaus
                 float eb = set.Length > 10 ? float.Parse(set[10..], System.Globalization.CultureInfo.InvariantCulture) : PoiBlocks.EfeuBreite;
                 float ec = tx != 0 ? pos.X : pos.Z, o0 = tx != 0 ? p.X0 + x - 1 : p.Z0 + z - 1;
                 float wand = tx != 0 ? p.Z0 + z + (oz > 0 ? 1 : 0) : p.X0 + x + (ox > 0 ? 1 : 0), ep = tx != 0 ? pos.Z : pos.X;
-                if (MathF.Abs(ep - wand) > 0.8f) continue;   // andere Wandebene (z. B. Schornsteinrückseite)
+                if (MathF.Abs(ep - wand) > 0.8f) continue;
                 if (ec + eb / 2 > o0 && ec - eb / 2 < o0 + 3 && pos.Y < y1 + 1 && pos.Y + PoiBlocks.EfeuHoehe > y0) bad.Add($"{art} x{x}/z{z}: Efeu über Öffnung/Laden");
             }
+        }
+        // Kamin in EINER Flucht (S14): außen vor der Rückwand (Reihe z −1) gleicher Querschnitt vom Boden bis zum First
+        {
+            var reihen = p.Cells.Where(kv => kv.Key.z == p.Z0 - 1 && kv.Value.Part == Part.Wand && kv.Key.y >= Y && kv.Key.y <= Roof0(p))
+                .GroupBy(kv => kv.Key.y).Select(g => string.Join(",", g.Select(kv => kv.Key.x - p.X0).OrderBy(v => v))).Distinct().ToList();
+            if (reihen.Count > 1) bad.Add("Kamin versetzt/gestuft: Querschnitte " + string.Join(" | ", reihen));
         }
         return bad;
     }
@@ -246,35 +265,25 @@ internal static class Musterhaus
         if (p.Cells.TryGetValue((gw.Item1, Roof + 1, gw.Item2), out var gc) && gc.Part == Part.Giebel)
             p.Cells[(gw.Item1, Roof + 1, gw.Item2)] = new Cell(WindowFrame, BMat.Holz, 0, Part.Fenster);
 
-        // Schornsteinkasten außen am hinteren Giebel (Leitbild: gemauerter Kamin an der Giebelwand), 2 × 1 Zellen, über den First
+        // Kamin (Lord 10.12. „versetzt/Türme“, Referenzen referenz/kamin_7days, Ober-QS S14 verschärft): Feuerstelle INNEN als geschlossener
+        // Ziegelblock 3 × 1 × 2 (x 3–5, z 1) mit Brennzelle 1 × 1 × 1 mittig L(4,1) auf Fußbodenhöhe; Rückwand = Giebelwandzelle L(4,0) als
+        // Ziegelblock, außen ein Schornstein 1 × 1 (L(4,−1)) in EINER Flucht vom Boden bis über den First. Außen ≥ 1 m freie Wand zu Laden/Tür.
         int ridge = Roof + W / 2;
-        // Lord 10.12. „versetzt/zweistufig“: Schornstein so breit wie der Feuerkasten (x 3–5), eine Flucht vom Boden bis über den First
-        foreach (int lx in new[] { 3, 4, 5 })
+        foreach (int lz in new[] { -1, 0 })
         {
-            var (x, z) = L(lx, -1);
-            for (int y = Y - 1; y <= ridge + 1; y++) Put(p, x, y, z, y > ridge - 1 && lx == 4 ? BShape.Schornstein : BShape.Block, PlinthMat, 0, Part.Wand);
-            p.Ground.Add((x, Y - 1, z));
+            var (x, z) = L(4, lz);
+            for (int y = Y - 1; y <= ridge + 1; y++) Put(p, x, y, z, y > ridge - 1 && lz == -1 ? BShape.Schornstein : BShape.Block, PlinthMat, 0, Part.Wand);
+            if (lz == -1) p.Ground.Add((x, Y - 1, z));
         }
         {
-            // Bild-QS R1j P1 „weißes Quadrat am Kamin“ (Draufsicht): die Betonabdeckung leuchtete in der Sonne fast weiß. Abdeckung jetzt im
-            // Schornsteinmaterial (gemauerte Krone wie das Nachbarfeld x 3); Farbflächen taugen dafür nicht (Sichtweite 40 m)
+            // Bild-QS R1j P1 „weißes Quadrat am Kamin“: Abdeckung im Schornsteinmaterial
             var (x, z) = L(4, -1); Put(p, x, ridge + 2, z, BShape.Platte, PlinthMat, 0, Part.Dach);
         }
-        // Herdkamin (Lord 9.12. S-Feuerstelle, Maßstab M-46): Feuer ist ein 1-m-Block. Brennzelle = Schornsteinzelle L(4,−1) auf Fußbodenhöhe,
-        // ganz frei (keine Kollision), Boden = Ziegelblock darunter; Öffnung 1 × 1 durch die Giebelwand L(4,0); Wangen L(3,−1) und L(5,−1),
-        // Rückwand L(4,−2), Sturz = Schornstein darüber. Mantel, Sturzband und Sims innen als Teile vor der Wand.
         {
-            var (fx, fz) = L(4, -1); p.Cells.Remove((fx, Y, fz));
-            var (ox, oz) = L(4, 0); p.Cells.Remove((ox, Y, oz));
-            // Lord 10.12. „2 Türme neben dem Kamin“: Wange und Rückwand standen als zwei versetzte Einzelklötze. Jetzt EIN Kaminsockel
-            // 3 × 2 Zellen (x 3–5, z −2…−1) bis Y + 1, oben eine durchgehende Abdeckplatte; Schornstein x 3–4 steigt aus dem Sockel auf
-            foreach (var (lx, lz) in new[] { (3, -2), (4, -2), (5, -2) })
-            {
-                var (x, z) = L(lx, lz);
-                for (int y = Y - 1; y <= Y + 1; y++) Put(p, x, y, z, BShape.Block, PlinthMat, 0, Part.Wand);
-                Put(p, x, Y + 2, z, BShape.Platte, PlinthMat, 0, Part.Dach);
-                p.Ground.Add((x, Y - 1, z));
-            }
+            // Feuerstelle innen: Wangen L(3,1)/L(5,1) und Sturz L(4,1) oben, Brennzelle L(4,1) unten frei (Boden = Decke/Fundament darunter)
+            foreach (int lx in new[] { 3, 4, 5 })
+                for (int y = Y; y <= Y + 1; y++)
+                    if (!(lx == 4 && y == Y)) Set(lx, y, 1, BShape.Block, PlinthMat, 0, Part.Wand);
         }
 
         // Veranda über die ganze Front mit Pultdach, Holzpfosten, Geländer, Stufen vor der Tür
@@ -320,41 +329,35 @@ internal static class Musterhaus
         // Wohnzimmer (hinten, x 0.65–8.35, z 0.65–5.4): Kamin am Giebel, Sofa davor, Sessel, Couchtisch, Teppich, Regal, Bilder, Pflanzen, Lampen
         // Herdkamin: Brennzelle in der Schornsteinzelle (Design), innen Ziegelmantel 3 Zellen breit um die 1-m-Öffnung (x 4–5), Sims auf 1,2 m,
         // Herdplatte ohne Kollision davor. Sitzgruppe davor: Sofa mit Blick zum Kamin, Couchtisch dazwischen, Sessel an der Westwand.
-        Prop(3.8f, fl, 0.76f, new Vector3(0.4f, 1.0f, 0.27f), "Kaminmantel", Mat.Brick);
-        Prop(5.2f, fl, 0.76f, new Vector3(0.4f, 1.0f, 0.27f), "Kaminmantel", Mat.Brick);
-        Prop(4.5f, fl + 1.0f, 0.76f, new Vector3(1.8f, 0.2f, 0.27f), "Kaminsturz", Mat.Brick);
-        Prop(4.5f, fl + 1.2f, 0.79f, new Vector3(2.0f, 0.06f, 0.33f), "Kaminsims", Mat.Wood);
-        Lit(4.5f, fl, 0.95f, new Vector3(1.8f, 0.03f, 0.6f), "Herdplatte", Mat.Concrete);
-        // Ober-QS R1f P1: in der Wandöffnung (Zelle L(4,0), z 0–0,625) sah man die Stirnseiten der Holzwand; Laibung und Sturzunterseite in Ziegel
-        Prop(4.005f, fl, 0.3125f, new Vector3(0.01f, 1.0f, 0.625f), "Kaminlaibung", Mat.Brick);
-        Prop(4.995f, fl, 0.3125f, new Vector3(0.01f, 1.0f, 0.625f), "Kaminlaibung", Mat.Brick);
-        Prop(4.5f, fl + 1.0f, 0.3125f, new Vector3(1.06f, 0.03f, 0.625f), "Kaminlaibung", Mat.Brick);
+        // Feuerstelle = Ziegelblock 3 × 1 × 2 (Design), davor Holzsims über der Öffnung und Herdplatte (Referenz: geschlossener Block, Öffnung mittig, Sims)
+        Prop(4.5f, fl + 1.05f, 2.07f, new Vector3(3.0f, 0.06f, 0.14f), "Kaminsims", Mat.Wood);
+        Lit(4.5f, fl, 2.3f, new Vector3(1.8f, 0.03f, 0.6f), "Herdplatte", Mat.Concrete);
         // Ober-QS/Bild-QS R1f P1 (Hohlraumregel): gebrauchter Herdkamin – Ruß an Rückwand, Wangen und Decke der Brennzelle (oben dichter), Asche und Glutreste
         // am Boden. Ohne Kollision (Litter), die Brennzelle bleibt frei.
         void Farbe(float x, float y, float z, float r0, float g0, float b0, float rough, float sx, float sy, float sz, float yaw = 0, string art = "beton", string form = "", float kipp = 0)
             => p.Deko.Add((new Vector3(X0 + x, y, Z0 + z), new Vector2(MathF.Sin(yaw), MathF.Cos(yaw)), FormattableString.Invariant($"farbe:{r0:0.000}:{g0:0.000}:{b0:0.000}:{rough:0.00}:{sx:0.000}:{sy:0.000}:{sz:0.000}:{art}:{form}:{kipp:0.0}")));
         // Ruß neutral dunkelgrau (sRGB 0,28 ≈ lin 0,065): Rückwand ganz, Wangen und Decke, Boden; Sturzunterseite in der Öffnung
-        Farbe(4.5f, fl + 0.5f, -0.988f, 0.60f, 0.63f, 0.76f, 1f, 0.98f, 0.99f, 0.01f, 0, "ziegel");
-        Farbe(4.012f, fl + 0.5f, -0.5f, 0.48f, 0.51f, 0.62f, 1f, 0.01f, 0.99f, 0.98f, 0, "ziegel");
-        Farbe(4.988f, fl + 0.5f, -0.5f, 0.48f, 0.51f, 0.62f, 1f, 0.01f, 0.99f, 0.98f, 0, "ziegel");
-        Farbe(4.5f, fl + 0.993f, -0.35f, 0.44f, 0.47f, 0.58f, 1f, 0.98f, 0.01f, 1.3f, 0, "ziegel");
+        Farbe(4.5f, fl + 0.5f, 1.012f, 0.60f, 0.63f, 0.76f, 1f, 0.98f, 0.99f, 0.01f, 0, "ziegel");
+        Farbe(4.012f, fl + 0.5f, 1.5f, 0.48f, 0.51f, 0.62f, 1f, 0.01f, 0.99f, 0.98f, 0, "ziegel");
+        Farbe(4.988f, fl + 0.5f, 1.5f, 0.48f, 0.51f, 0.62f, 1f, 0.01f, 0.99f, 0.98f, 0, "ziegel");
+        Farbe(4.5f, fl + 0.993f, 1.65f, 0.44f, 0.47f, 0.58f, 1f, 0.98f, 0.01f, 1.3f, 0, "ziegel");
         // Boden der Brennzelle und der Öffnung bis zur Vorderkante: Ruß mit Aschestaub (körnig, kein sauberer Ziegel)
-        Farbe(4.5f, fl + 0.006f, -0.19f, 0.30f, 0.28f, 0.255f, 1f, 0.97f, 0.01f, 1.6f, 0, "koernig");
+        Farbe(4.5f, fl + 0.006f, 1.81f, 0.30f, 0.28f, 0.255f, 1f, 0.97f, 0.01f, 1.6f, 0, "koernig");
         // Asche: viele flache, ineinanderlaufende Kuppen (warmgrau, körnig); Holzkohle: kantige Einzelbrocken und zwei halb verbrannte
         // Scheitreste schräg in der Asche (Bild-QS R1h: keine Platten, kein Balken)
         var ar = new Rng(0xA5C4E);
         for (int i = 0; i < 11; i++)
         {
-            float ax = 4.18f + (float)ar.Next() * 0.64f, az = -0.82f + (float)ar.Next() * 0.62f, sx = 0.14f + (float)ar.Next() * 0.22f;
+            float ax = 4.18f + (float)ar.Next() * 0.64f, az = 1.18f + (float)ar.Next() * 0.62f, sx = 0.14f + (float)ar.Next() * 0.22f;
             Farbe(ax, fl + 0.004f, az, 0.33f, 0.30f, 0.26f, 1f, sx, 0.06f + (float)ar.Next() * 0.07f, sx * (0.6f + (float)ar.Next() * 0.5f), (float)ar.Next() * 6.28f, "koernig", "haufen");
         }
         for (int i = 0; i < 9; i++)
         {
-            float cx = 4.25f + (float)ar.Next() * 0.5f, cz = -0.75f + (float)ar.Next() * 0.45f, g = 0.05f + (float)ar.Next() * 0.05f;
+            float cx = 4.25f + (float)ar.Next() * 0.5f, cz = 1.25f + (float)ar.Next() * 0.45f, g = 0.05f + (float)ar.Next() * 0.05f;
             Farbe(cx, fl + 0.03f + g * 0.3f, cz, 0.17f, 0.15f, 0.13f, 0.9f, g * 1.4f, g * 0.8f, g, (float)ar.Next() * 6.28f, "koernig", "brocken", (float)ar.Next() * 40f - 20f);
         }
         // Scheitreste als längliche, kantige Kohlestücke (Bild-QS R1i: kein runder Zylinder)
-        foreach (var (cx, cz, len, d, yaw) in new[] { (4.45f, -0.5f, 0.30f, 0.07f, 0.5f), (4.62f, -0.62f, 0.22f, 0.06f, -0.9f) })
+        foreach (var (cx, cz, len, d, yaw) in new[] { (4.45f, 1.5f, 0.30f, 0.07f, 0.5f), (4.62f, 1.38f, 0.22f, 0.06f, -0.9f) })
             Farbe(cx, fl + 0.035f, cz, 0.18f, 0.16f, 0.14f, 0.9f, len, d, d * 1.2f, yaw, "koernig", "brocken", 8f);
         // Möbel, Deko, Lampen, Schläfer und Beute: Inneneinrichter (MusterhausEinrichtung.cs, 9.12.)
         MusterhausEinrichtung.Einrichten(b, p, r);

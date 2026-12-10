@@ -60,8 +60,8 @@ internal static class MusterhausEinrichtung
         // Beistelltisch 1×1 an der Ostwand, Sekretär 2×1 + Stuhl 1×1 an der Westwand, Konsole 1×1 in der Ostecke, Stehlampe 1×1 Westecke.
         // Laufweg Wohnzimmertür (x 5, S13) → Gartentür (x 7 hinten, §12): Zellspalten x 6–7 vor der Tür frei (Sofa endet bei x 5,77, Sessel z 3, Konsole z 1 Ostwand).
         M("sofa_stoff", 4.5f, fl, 3.5f, N);                                           // 3×1, Zellen x 3–5, z 3, Raumteiler (Begründung oben)
-        M("couchtisch_1", 4.5f, fl, 2.5f, N);                                          // 1×1, Zelle (4, 2), ≥ 1 m zur Brennzelle
-        D("teppich_gross_v01", 4.5f, fl, 2.6f, E);                                     // 3 × 2 m unter der Sitzgruppe (quer)
+        // Couchtisch entfällt (10.12.): Feuerstelle steht jetzt als Ziegelblock im Raum (z 1–2), Zelle z 2 ist Herdfläche, Sofa z 3 hält 1 m Abstand
+        D("teppich_gross_v01", 4.5f, fl, 3.4f, E);                                     // 3 × 2 m unter der Sitzgruppe (quer)
         M("sessel_alt", 8.375f - Wand - 0.338f, fl, 3.5f, Wd);                          // 1×1 Ostwand, Zelle z 3
         M("beistelltisch", 8.375f - Wand - 0.227f, fl, 4.5f, Wd);                      // 1×1 Ostwand, Zelle z 4
         M("tisch_2", 8.375f - Wand - 0.207f, fl, 1.5f, Wd);                            // 1×1 Konsole Ostecke, Zelle z 1 (Fenster z 2–3 frei)
@@ -69,9 +69,9 @@ internal static class MusterhausEinrichtung
         M("schreibtisch_1", 0.625f + Wand + 0.457f, fl, 4.0f, E);                      // 2×1 Westwand, Zellen z 3–4 (Fenster z 2–3 frei)
         M("stuhl_holz_alt", 0.625f + 1.5f, fl, 3.5f, Wd);                              // 1×1 vor dem Sekretär (2. Zelle ab Wand), Blick zum Tisch
         // Kleinkram: aufgeschlagenes Buch, Tasse und halb leere Flasche auf dem Couchtisch, Bücher auf Konsole und am Boden
-        D("buch_offen_v02", 4.3f, fl + 0.256f, 2.5f, Dir(0.2f, 1f));
-        D("tasse", 4.78f, fl + 0.256f, 2.4f, Dir(-0.6f, 1f));
-        D("wodkaflasche_stehend_v01", 4.85f, fl + 0.256f, 2.62f, S);
+        D("buch_offen_v02", 3.4f, fl, 2.8f, Dir(0.2f, 1f));
+        D("tasse", 5.7f, fl, 2.75f, Dir(-0.6f, 1f));
+        D("wodkaflasche_stehend_v01", 5.85f, fl, 2.9f, S);
         D("buecherstapel_v03", 8.12f, fl + 0.755f, 4.45f, Dir(-1f, 0.3f));
         D("tasse", 8.2f, fl + 0.755f, 4.65f, Dir(-0.4f, 1f));
         M("fernseher_roehre", 8.375f - Wand - 0.249f, fl + 0.73f, 1.5f, Wd);          // Röhren-TV 1×1 auf der Konsole (S14 Wohnen)
@@ -90,10 +90,10 @@ internal static class MusterhausEinrichtung
         D("topfpflanze_verwildert", 1.5f, fl, 0.625f + Wand + 0.445f, S);              // unter dem Rückfenster (0,35 m < Brüstung 1 m)
         D("topfpflanze_trocken", 1.2f, fl, 5.05f, E);                                  // Ecke Westwand/Innenwand
         Bild("bilderrahmen_gross_v12", 4.0f, fl, 1.65f, 0.703f, 5.375f, N);             // Innenwand zwischen den Türen
-        Bild("bilderrahmen_mittel_v13", 4.5f, fl, 1.75f, 0.454f, 0.625f, S);            // über dem Kaminsims
+        Bild("bilderrahmen_mittel_v13", 4.5f, fl, 2.5f, 0.454f, 0.625f, S);            // über dem Kaminsims
         Bild("bilderrahmen_klein_v14", 8.375f, fl, 1.45f, 0.271f, 3.3f, Wd);            // Bildergruppe über dem Sessel
         Bild("bilderrahmen_klein_v17", 8.375f, fl, 1.78f, 0.275f, 3.7f, Wd);
-        Bild("bilderrahmen_mittel_v26", 5.75f, fl, 1.5f, 0.547f, 0.625f, S);            // rechts vom Kamin
+        Bild("bilderrahmen_mittel_v26", 6.45f, fl, 1.5f, 0.547f, 0.625f, S);            // rechts vom Kamin
         D("bilderrahmen_gefallen_v18", 2.6f, fl, 4.6f, Dir(0.3f, 1f));                 // heruntergefallen
         M("haengeleuchte", 4.5f, fl + HE, 2.8f, S);
 
