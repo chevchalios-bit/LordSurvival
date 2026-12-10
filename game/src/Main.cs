@@ -361,6 +361,20 @@ public partial class Main : Node3D
                     if (cdn >= 200) res3.Add("FEHLER zu viele Knoten");
                 }
                 SmokeLine("RAUCHTEST Rucksackfenster: " + string.Join(", ", res3));
+                // Ober-QS/Leistungsprüfer 10.12. P1 Regel R: Formenmenü vorgebaut, erstes Öffnen ohne Neuaufbau (PC vorher 75,6 ms, Knotenaufbau)
+                var res4 = new List<string>();
+                for (int k = 0; k < 3; k++)
+                {
+                    long s0 = NodesTotal();
+                    var sw4 = Stopwatch.StartNew(); OpenShapeMenu(); double sms = sw4.Elapsed.TotalMilliseconds;
+                    double sfm = await SmokeWorstFrame(4);
+                    long sdn = NodesTotal() - s0;
+                    bool rebuilt = UI.Build.ShapeMenu.LastReopenRebuilt;
+                    CloseDialog(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                    res4.Add($"{(k == 0 ? "erstes" : "wieder")} {sms:0.00} ms (teuerstes Teilbild {UI.Build.ShapeMenu.LastReopenMs:0.0} ms: Felder {UI.Build.ShapeMenu.ReopenCellsMs:0.0}/Zählung {UI.Build.ShapeMenu.ReopenCountMs:0.0}/Seite {UI.Build.ShapeMenu.ReopenSideMs:0.0}{(rebuilt ? ", Neuaufbau" : "")}, schlechtestes Bild danach {sfm:0.0}) +{sdn} Knoten (Fenster {CountNodes(_shapeWin)})");
+                    if (sdn >= 200 || rebuilt) res4.Add("FEHLER Neuaufbau beim Öffnen");
+                }
+                SmokeLine("RAUCHTEST Formenmenü: " + string.Join(", ", res4));
                 GD.Print($"RAUCHTEST Info Vorwärmen im Ladeablauf: {UI.Kit.UiWarm.Textures} Bilder/Symbole, {WarmSounds} Klänge, {WarmMs:0.0} ms, Formenmenü-Beschriftungen {WarmShapeMs:0.0} ms");
             }
             {
@@ -2017,7 +2031,8 @@ public partial class Main : Node3D
         _player = new Player { Sim = _sim };
         _worldRoot.AddChild(_player);
         // Effekte (VFX V1, docs/VFX.md): Blut, Splitter, Staub; gepoolt mit festen Budgets
-        if (LordSurvival.Vfx.VfxSystem.I == null || !IsInstanceValid(LordSurvival.Vfx.VfxSystem.I))
+        // Neue Welt nach Laden/Neustart: das Effektsystem der alten Welt ist erst am Bildende frei (QueueFree) → nicht wiederverwenden (sonst ohne Effekte)
+        if (LordSurvival.Vfx.VfxSystem.I == null || !IsInstanceValid(LordSurvival.Vfx.VfxSystem.I) || !_worldRoot.IsAncestorOf(LordSurvival.Vfx.VfxSystem.I))
         {
             _worldRoot.AddChild(new LordSurvival.Vfx.VfxSystem(_sim, LordSurvival.Vfx.VfxSettings.LoadOrCreate(Path.Combine(SaveRoot, "balance"))));
             _sim.OnSpawned += zi => LordSurvival.Vfx.VfxSystem.I?.ZombieSpawned(zi);
@@ -2090,7 +2105,7 @@ public partial class Main : Node3D
     }
 
     /// <summary>Ladebild-Dauer LP-17 (Rauchtest/Messlauf-Info): Geländevorladen und Speicherbereinigung in ms, Abschnitte.</summary>
-    public static double PreloadMs, PreloadGcMs; public static int PreloadChunks;
+    public static double PreloadMs, PreloadGcMs, PreloadVfxMs; public static int PreloadChunks;
     private static int _physStepsOrig = -1;
     /// <summary>LP-17 / Code-QS P2: Wert, auf den die Physik-Kappe nach 3 s zurückgeht. Der Ausgangswert wird nur beim ersten Start gemerkt,
     /// ein zweiter Start während der Kappe (aktueller Wert 1) übernimmt ihn also nicht.</summary>
@@ -2117,12 +2132,21 @@ public partial class Main : Node3D
         }
         _terrain.MaxUploadsPerFrame = maxUp; _terrain.UploadBudgetUs = budget;
         _grass?.UpdateAround(p, true);
+        // LP-17-Rest (Leistungsprüfer 10.12.): Treffer-, Blut- und Todeseffekte einmal vor der Kamera, Bluttexturen fest im Abziehbild-Atlas
+        var swv = Stopwatch.StartNew();
+        var cam = GetViewport().GetCamera3D();
+        var fwd = cam != null ? -cam.GlobalBasis.Z : Vector3.Forward;
+        var at = (cam?.GlobalPosition ?? p) + fwd * 3f;
+        LordSurvival.Vfx.VfxSystem.I?.WarmUp(at, fwd);
+        for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);   // Pipelines und Atlas im Ladebild anlegen
+        LordSurvival.Vfx.VfxSystem.I?.WarmClear();   // Probewolken weg, bevor gespielt wird
+        PreloadVfxMs = swv.Elapsed.TotalMilliseconds;
         PreloadMs = sw.Elapsed.TotalMilliseconds; PreloadChunks = _terrain.LoadedChunks;
         var sg = Stopwatch.StartNew();
         GC.Collect(2, GCCollectionMode.Forced, true, true);
         GC.WaitForPendingFinalizers();
         PreloadGcMs = sg.Elapsed.TotalMilliseconds;
-        GD.Print($"Ladebild: Gelände vorgeladen in {PreloadMs:0} ms ({PreloadChunks} Abschnitte, Warteschlange {_terrain.PendingJobs}), Speicherbereinigung {PreloadGcMs:0} ms");
+        GD.Print($"Ladebild: Gelände vorgeladen in {PreloadMs:0} ms ({PreloadChunks} Abschnitte, Warteschlange {_terrain.PendingJobs}), Effekte vorgewärmt in {PreloadVfxMs:0} ms ({LordSurvival.Vfx.VfxSystem.I?.AtlasAnchored ?? 0} Bluttexturen im Atlas), Speicherbereinigung {PreloadGcMs:0} ms");
     }
 
     private void SetupStressTest()

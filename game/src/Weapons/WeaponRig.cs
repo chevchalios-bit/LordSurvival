@@ -583,7 +583,10 @@ public partial class WeaponRig : Node3D
         if (!root.GetProperty("clips").TryGetProperty(name, out var cj)) { GD.PrintErr($"Schwungclip {name} fehlt"); return null; }
         string datei = root.GetProperty("datei").GetString(), clip = cj.GetProperty("clip").GetString();
         if (!ResourceLoader.Exists(datei)) { GD.PrintErr($"Schwungclip-Datei fehlt: {datei}"); return null; }
-        var inst = GD.Load<PackedScene>(datei).Instantiate();
+        // Ober-QS 10.12. (P2): nicht importierte glb (z. B. nach Clip-Tausch ohne --import) lieferte hier eine NullReferenceException.
+        // Rückfall: kein Clip (null) → Ruhe/Schwung über IK und Schwungtabelle wie ohne Clip, eine Fehlerzeile je Clip (GetClip merkt sich null).
+        if (GD.Load<PackedScene>(datei) is not PackedScene ps) { GD.PrintErr($"Schwungclip-Datei nicht importiert: {datei} ({name}), Rückfall ohne Clip"); return null; }
+        var inst = ps.Instantiate();
         var aps = inst.FindChildren("*", "AnimationPlayer", true, false);
         if (aps.Count == 0 || aps[0] is not AnimationPlayer ap || !ap.HasAnimation(clip)) { inst.Free(); GD.PrintErr($"Clip {clip} nicht in {datei}"); return null; }
         c = new SwingClip { Anim = (Animation)ap.GetAnimation(clip).Duplicate(), Dauer = cj.GetProperty("dauer_s").GetSingle(), Fps = cj.GetProperty("fps").GetSingle() };
