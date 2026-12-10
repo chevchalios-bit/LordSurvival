@@ -1814,6 +1814,8 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 ## S14 Kamine und Anbauten verdecken keine Öffnungen (Lord 10.12., FESTE REGEL, BAUANLEITUNG §12)
 - Kamine, Schornsteine, Anbauten, Vordächer usw. dürfen keine Fenster, Türen oder Läden verdecken oder anschneiden. Verstoß = P1 (Bau/Welt + Bild-QS, Draufsicht und Fassadenbild). Offen: Musterhaus-Rückgiebel (zurückgestellt, Gameplay-Loop zuerst).
 
+- Lord 10.12. 13:20 (Kamin-Freigabe beanstandet): Abstand jeder Öffnung inkl. Laden zu Kamin/Sockel/Anbau ≥ 1 volle Blockzelle freie Wand; Kamin ohne sichtbar versetzte Stufen (zweistufig = P1). Messwert im Bild Pflicht.
+
 ## S15 Vielfalt der Zufallswelt (Lord 10.12., FESTE REGEL)
 - Zufallswelt, Landschaft und Gebäude unterscheiden sich sehr stark voneinander (je Seed und innerhalb einer Welt).
 - Gebäude dürfen sich wiederholen, gleiche Gebäude aber nicht nah beieinander (Mindestabstand im Generator, Test). Von möglichst vielen Gebäuden möglichst viele Varianten (Fassade, Grundriss, Einrichtung, Zustand).
