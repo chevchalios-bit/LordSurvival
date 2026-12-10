@@ -755,6 +755,7 @@ public partial class WeaponRig : Node3D
     private Transform3D _armsRest;
     // Prüfhilfen der Vorschau (LS_VM "x,y,z", LS_VM_NICK Grad): einmal gelesen, nicht pro Bild
     private static float[] EnvFloats(string name) => OS.GetEnvironment(name) is { Length: > 0 } v ? v.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray() : null;
+    private static readonly float[] GruppeDrehTest = EnvFloats("LS_GRUPPE_DREH");
     private static readonly float? UnterarmKnochenTest = OS.GetEnvironment("LS_UA_KNOCHEN") is { Length: > 0 } uk ? float.Parse(uk, System.Globalization.CultureInfo.InvariantCulture) : null;
     private static readonly float? ClipDrehTest = OS.GetEnvironment("LS_CLIP_DREH") is { Length: > 0 } cd ? float.Parse(cd, System.Globalization.CultureInfo.InvariantCulture) : null;
     private static readonly float[] KippTest = EnvFloats("LS_CLIP_KIPP");
@@ -923,6 +924,16 @@ public partial class WeaponRig : Node3D
         // Code-QS: bei vollem Clipgewicht nur ein Skelett-Update je Bild; Elternknochen der Hand statt Annahme „Unterarm“.
         // Lord 10.12. (Hand am Stiel geschlossen): ganzen Unterarm um seine Achse drehen (Pronation im Unterarm statt im Handgelenk),
         // Hand und Waffe folgen; Handgelenk bleibt gerade, Verwindung liegt am Ellbogen außerhalb des Bildes.
+        // Lord 10.12. (Zweihänder: Handflächen zur Kamera): Arme samt Waffe um den Griffpunkt der rechten Hand drehen (Kameraraum),
+        // Griffe bleiben zueinander gleich, Schultern liegen außerhalb des Bildes.
+        var gd = GruppeDrehTest ?? Def.ClipGruppeDreh;
+        if (gd is { Length: 4 } && gd[3] != 0f && w > 0f)
+        {
+            _sk.ForceUpdateAllBoneTransforms();
+            var hp = (rigInv * _sk.GlobalTransform * _sk.GetBoneGlobalPose(_ik.R.Hand)).Origin;
+            var gr = new Basis(new Vector3(gd[0], gd[1], gd[2]).Normalized(), Mathf.DegToRad(gd[3] * w));
+            _arms.Transform = new Transform3D(gr, hp - gr * hp) * _arms.Transform;
+        }
         float uaDreh = (UnterarmKnochenTest ?? Def.ClipUnterarmKnochen) * w;
         if (uaDreh != 0f)
         {
