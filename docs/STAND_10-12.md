@@ -71,7 +71,7 @@ Drin sind:
 2. **Musterhaus-Nacharbeit (POI-Designer, Branch `claude/project-thread-g9tovz`):**
    - Kamin am Rückgiebel korrigieren. Regel: Kamine und Anbauten verdecken nie Fenster oder Türen.
    - Innenwand 1 m zwischen den Schlafzimmern. Der Fix liegt als Patch `docs/patches/c5cf448f_innenwand_holz.patch` (Wand-PR c5cf448f) und schließt die Settle-Lücke OG x4/z2. Das ist ein **P1**; bitte anwenden, testen und über QS auf main bringen.
-   - #77 Asphalt R19 (0f32a0e7): Code-QS FREI, offen sind Bild-QS und der Liste-P-Tageslauf. Danach folgt der Gras-Mindestbreite-Patch des Technical Artist (Projektordner `ta_vorrat`).
+   - #77 Asphalt R19 (0f32a0e7): Code-QS FREI, offen sind Bild-QS und der Liste-P-Tageslauf. Danach folgt der Gras-Mindestbreite-Patch des Technical Artist (`docs/patches/gras_halm_mindestbreite.patch`).
 3. **POI-Bauer nach Musterhaus-Muster** (`docs/BAUANLEITUNG.md`, Geschoss 4 Blöcke, Möbelraster), jeweils mit 7-Days-Vergleich:
    - Bauer 1 ländlich (`claude/project-thread-0scr4k`): Zaunecke angleichen, helle Pfosten, Eckstück wie bei den Feldern; dann Scheune, Stall, Schuppen, Unterstand.
    - Bauer 2 Gewerbe (`claude/project-thread-kpm3wt`): 2–3 Prüftafeln fehlen, dazu eine Asphalt-Bodentextur vom Welt-Thread.
