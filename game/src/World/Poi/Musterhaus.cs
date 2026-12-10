@@ -42,7 +42,7 @@ internal static class Musterhaus
         int X0 = (int)MathF.Round(fp.Position.X - 0.5f), Z0 = (int)MathF.Round(fp.Position.Y - 0.5f);
         Vector2 C(int lx, int lz) => new(X0 + lx + 0.5f, Z0 + lz + 0.5f);
         b.Openings.Add(new Opening(C(6, D), new Vector2(0, 1), true));          // Haustür vorn rechts
-        b.Openings.Add(new Opening(C(6, 0), new Vector2(0, -1), true));         // Gartentür hinten aus dem Wohnzimmer
+        b.Openings.Add(new Opening(C(7, 0), new Vector2(0, -1), true));         // Gartentür hinten aus dem Wohnzimmer (x 7: 1 Zelle Abstand zur Kaminwange x 5, BAUANLEITUNG §12)
         foreach (var (lx, lz, o) in GroundWindows) b.Openings.Add(new Opening(C(lx, lz), o, false));
         Target = b;
     }
@@ -58,12 +58,44 @@ internal static class Musterhaus
         (2, D, new(0, 1)),                       // Küche vorn zur Veranda
         (0, 7, new(-1, 0)), (0, 2, new(-1, 0)),  // Küche, Wohnzimmer links
         (W, 2, new(1, 0)),                       // Wohnzimmer (Flurwand rechts ohne Fenster: dort läuft die Treppe, Bau/Welt R59)
-        (2, 0, new(0, -1)),                      // Wohnzimmer hinten
+        (1, 0, new(0, -1)),                      // Wohnzimmer hinten (x 1: 1 Zelle Abstand zum Schornstein x 3, BAUANLEITUNG §12)
     };
-    static readonly (int x, int z)[] UpperWindows = { (2, D), (6, D), (0, 8), (0, 2), (W, 2), (W, 7), (2, 0), (6, 0) };   // Westfenster vorn ins Bad (z 8), nicht in die Querwand z 7
+    static readonly (int x, int z)[] UpperWindows = { (2, D), (6, D), (0, 8), (0, 2), (W, 2), (W, 7), (1, 0), (7, 0) };   // Westfenster vorn ins Bad (z 8), nicht in die Querwand z 7
+
+    /// <summary>BAUANLEITUNG §12 (Lord 10.12.): Kamine/Anbauten verdecken keine Öffnung. Für jede Außentür und jedes Außenfenster (EG + OG):
+    /// die Zelle davor und ihre beiden seitlichen Nachbarn (Ladenzone) auf Öffnungshöhe ohne Wand/Ecke/Giebel (Schornstein, Wange, Anbau),
+    /// und kein Gartenteil (Holzstapel, Fass, Palette …) im 1-m-Streifen vor der Öffnung. Rückgabe: Verstöße (leer = frei).</summary>
+    public static List<string> OeffnungenFrei(Plan p)
+    {
+        var bad = new List<string>();
+        int Y = p.Yg, Up = p.Yg + Geschoss;
+        var list = new List<(int x, int z, Vector2 o, int y0, int y1, string art)>
+        {
+            (6, D, new Vector2(0, 1), Y, Y + 1, "Haustür"), (7, 0, new Vector2(0, -1), Y, Y + 1, "Gartentür"),
+        };
+        foreach (var (x, z, o) in GroundWindows) list.Add((x, z, o, Y + 1, Y + 1, "Fenster EG"));
+        foreach (var (x, z) in UpperWindows)
+            list.Add((x, z, z == 0 ? new Vector2(0, -1) : z == D ? new Vector2(0, 1) : x == 0 ? new Vector2(-1, 0) : new Vector2(1, 0), Up + 1, Up + 1, "Fenster OG"));
+        string[] garten = { "Holzstapel", "Fass", "Reifenstapel", "Palette", "Bretter", "Schuppen", "Tonne" };
+        foreach (var (x, z, o, y0, y1, art) in list)
+        {
+            int ox = (int)o.X, oz = (int)o.Y, tx = oz != 0 ? 1 : 0, tz = ox != 0 ? 1 : 0;
+            int fx = p.X0 + x + ox, fz = p.Z0 + z + oz;
+            for (int y = y0; y <= y1; y++)
+                for (int s = -1; s <= 1; s++)
+                    if (p.Cells.TryGetValue((fx + s * tx, y, fz + s * tz), out var c) && c.Part is Part.Wand or Part.Ecke or Part.Giebel && !(s != 0 && c.Mat == BMat.Blech))   // daneben: wandbündiges Fallrohr (Blech) erlaubt, Achse ≥ 0,35 m neben dem offenen Laden
+                        bad.Add($"{art} x{x}/z{z}: {(s == 0 ? "davor" : "daneben")} {c.Part} y{y - p.Yg}");
+            var zone = new Aabb(new Vector3(fx + 0.02f, y0, fz + 0.02f), new Vector3(0.96f, y1 - y0 + 1f, 0.96f));
+            foreach (var pr in p.Props.Where(pr => garten.Any(g => pr.name.StartsWith(g))))
+                if (new Aabb(pr.c - pr.s / 2, pr.s).Intersects(zone)) bad.Add($"{art} x{x}/z{z}: {pr.name} davor");
+        }
+        return bad;
+    }
 
     public static void Design(WorldGen w, Building b, Plan p, Rng r)
     {
+        // Ebenes Grundstück (Lord 10.12.): Zaunfläche örtlich x −4…W+4, z −9…D+9 (MusterhausAussen) 0,35 unter Fundament-Oberkante, Übergang 6 m
+        w.GrundstueckEbnen(new Rect2(p.X0 - 4.5f, p.Z0 - 9.5f, W + 9f, D + 19f), p.Yg - 0.35f, 6f);
         Koerper(w, b, p, r);
         MusterhausAussen.Aussen(w, p, b, p.X0, p.Z0, r);   // Fassade/Grundstück/Haustechnik (Helfer-Thread, Lord 9.12. 11:24)
     }
@@ -235,7 +267,7 @@ internal static class Musterhaus
         int porch = FrontPorch(w, b, p);
         DoorSteps(w, b, p, BMat.Holz, PlinthMat, porch);
         // Gartentür hinten: zwei Holzstufen
-        { var (x, z) = L(6, 0); StepsAt(w, p, (x, z), (0, -1), BMat.Holz, 0, PlinthMat); p.Leaves.Add((new Vector2(x + 0.5f, z + 0.5f), new Vector2(0, -1), Y, false)); }
+        { var (x, z) = L(7, 0); StepsAt(w, p, (x, z), (0, -1), BMat.Holz, 0, PlinthMat); p.Leaves.Add((new Vector2(x + 0.5f, z + 0.5f), new Vector2(0, -1), Y, false)); }
 
         Einrichtung(b, p, r);
     }

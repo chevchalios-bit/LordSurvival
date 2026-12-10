@@ -264,8 +264,8 @@ internal static class MusterhausAussen
             foreach (var (x, wdt, h) in new[] { (2.2f, 0.6f, 0.7f), (3.3f, 0.5f, 0.9f), (4.6f, 0.7f, 0.6f) })
                 if (rv.Chance(0.75)) Lit(x, lz, new Vector3(wdt, h, 0.02f), "Waesche", Mat.Carpet, 2.0f - h);
         }
-        Prop(1.6f, -1.6f, new Vector3(2.0f, 1.0f, 0.5f), "Holzstapel", Mat.Wood);
-        if (rv.Chance(0.6)) Prop(6.1f, -1.7f, new Vector3(2.0f, 1.0f, 0.5f), "Holzstapel", Mat.Wood);
+        Prop(1.8f, -3.4f, new Vector3(2.0f, 1.0f, 0.5f), "Holzstapel", Mat.Wood);   // frei im Garten, nicht vor Fenster/Tür (BAUANLEITUNG §12)
+        if (rv.Chance(0.6)) Prop(-1.9f, -1.0f, new Vector3(2.0f, 1.0f, 0.5f), "Holzstapel", Mat.Wood);   // hinter der Westecke
         Prop(5.0f, -3.2f, new Vector3(0.5f, 0.45f, 0.5f), "Holzstapel", Mat.Wood);
         if (fass) Prop(9.6f, -7.6f, new Vector3(0.6f, 0.9f, 0.6f), "Fass", Mat.Steel);
         if (reifen) Prop(-2.6f, -7.4f, new Vector3(0.66f, 0.66f, 0.66f), "Reifenstapel", Mat.Steel);
@@ -325,7 +325,7 @@ internal static class MusterhausAussen
         var tonnenFrei = new[] { (6.6f, 9.0f) };
         Reihe(0.2f, D + 2f, (t, o) => (0.375f - o, t), driveRight ? Array.Empty<(float, float)>() : tonnenFrei);   // Westwand
         Reihe(0.2f, D + 2f, (t, o) => (W + 0.625f + o, t), driveRight ? tonnenFrei : Array.Empty<(float, float)>()); // Ostwand
-        Reihe(0.2f, W, (t, o) => (t, 0.375f - o), new[] { (2.6f, 7.6f) });   // Rückwand (Schornstein, Hintertür)
+        Reihe(0.2f, W, (t, o) => (t, 0.375f - o), new[] { (2.6f, 8.6f) });   // Rückwand (Schornstein, Hintertür x 7)
         foreach (var (x, z, a, h) in new[] { (0.4f, D + 2.6f, 1.2f, 1.4f), (W - 0.5f, D + 2.6f, 1.4f, 1.5f), (-0.7f, -0.7f, 1.5f, 1.8f), (W + 1.4f, -0.4f, 1.4f, 1.7f) })
             Bew("busch", x, z, a, h);
         var rnd = new Rng(Rng.Mix(0x5EEDB0, vs));
@@ -422,8 +422,8 @@ internal static class MusterhausAussen
         // Klimagerät: 0–2 je Wohnhaus, an Wandhalter zwischen den Fenstern (Fensterfaschen/Läden frei), nicht auf der Einfahrtseite (Tonnen, Zählerkasten)
         int klima = rv.Int(0, 3);
         int kSeite = driveRight ? 0 : 1;
-        var klimaPlatz = new List<(int seite, float entlang)> { (kSeite, 5.0f), (2, 4.5f) };   // Seite zwischen Fenster z 2/7, hinten zwischen Fenster x 2 und Gartentür x 6
-        for (int i = 0; i < klima; i++)
+        var klimaPlatz = new List<(int seite, float entlang)> { (kSeite, 5.0f) };   // Seite zwischen Fenster z 2/7; Rückwand hat keinen Platz ≥ 1 Zelle neben Fenster/Tür/Kamin (§12)
+        for (int i = 0; i < Math.Min(klima, klimaPlatz.Count); i++)
         {
             var (sd, e) = klimaPlatz[i];
             Wandteil(rv.Chance(0.5) ? "klima_wand_rost" : "klima_wand", sd, e, p.Yg + 0.3f, 0.187f);   // Gerät ~0,8–1,2 m über Fußboden, über dem Sockel

@@ -55,7 +55,7 @@ internal static class Bauernhaus
     static List<Opening> Oeffnungen(PoiBlocks.Plan p, PlanDrehung.Rahmen f)
     {
         Vector2 C(int lx, int lz) => new(p.X0 + lx + 0.5f, p.Z0 + lz + 0.5f);
-        var l = new List<Opening> { new(C(6, D), new Vector2(0, 1), true), new(C(6, 0), new Vector2(0, -1), true) };
+        var l = new List<Opening> { new(C(6, D), new Vector2(0, 1), true), new(C(7, 0), new Vector2(0, -1), true) };   // Gartentür x 7 wie Musterhaus (§12 Kamin)
         foreach (var (lx, lz, o) in Musterhaus.GroundWindows) l.Add(new Opening(C(lx, lz), o, false));
         return l.Select(o => new Opening(f.Welt(o.Pos), f.Richtung(o.Out), o.Door)).ToList();
     }
@@ -81,7 +81,7 @@ internal static class Bauernhaus
         {
             Vector2 C(int lx, int lz) => new(p.X0 + lx + 0.5f, p.Z0 + lz + 0.5f);
             lb.Openings.Add(new Opening(C(6, D), new Vector2(0, 1), true));
-            lb.Openings.Add(new Opening(C(6, 0), new Vector2(0, -1), true));
+            lb.Openings.Add(new Opening(C(7, 0), new Vector2(0, -1), true));
             foreach (var (lx, lz, o) in Musterhaus.GroundWindows) lb.Openings.Add(new Opening(C(lx, lz), o, false));
         }
         var lp = new PoiBlocks.Plan { State = p.State, X0 = p.X0, Z0 = p.Z0, X1 = p.X0 + W, Z1 = p.Z0 + D, Yg = p.Yg };

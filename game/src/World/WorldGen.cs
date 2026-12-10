@@ -1053,6 +1053,28 @@ public sealed partial class WorldGen
             }
     }
 
+    private readonly Dictionary<int, float> _vorEbnen = new();
+
+    /// <summary>Ebenes Grundstück (Lord 10.12.: Grundstücke eben, weicher Übergang ins Gelände wie 7 Days): Höhenpunkte in r (+1 Zelle) auf h,
+    /// außen über rand Meter weich zurück aufs ursprüngliche Gelände. Idempotent (rechnet immer vom Gelände vor dem ersten Ebnen),
+    /// zählt nicht als Spieler-Grabung (Edits). Vor jeder Geländeabfrage des Hauses rufen. Bisher nur Musterhaus (ls-gen-3.1).</summary>
+    public void GrundstueckEbnen(Rect2 r, float h, float rand)
+    {
+        int i0 = Math.Max(0, (int)((r.Position.X - rand - Cell + Half) / Cell)), i1 = Math.Min(N - 1, (int)((r.End.X + rand + Cell + Half) / Cell) + 1);
+        int j0 = Math.Max(0, (int)((r.Position.Y - rand - Cell + Half) / Cell)), j1 = Math.Min(N - 1, (int)((r.End.Y + rand + Cell + Half) / Cell) + 1);
+        for (int j = j0; j <= j1; j++)
+            for (int i = i0; i <= i1; i++)
+            {
+                float x = -Half + i * Cell, z = -Half + j * Cell;
+                float dx = MathF.Max(MathF.Max(r.Position.X - Cell - x, x - r.End.X - Cell), 0f), dz = MathF.Max(MathF.Max(r.Position.Y - Cell - z, z - r.End.Y - Cell), 0f);
+                float d = MathF.Sqrt(dx * dx + dz * dz);
+                if (d >= rand) continue;
+                int k = j * N + i;
+                if (!_vorEbnen.TryGetValue(k, out var h0)) _vorEbnen[k] = h0 = _h[k];
+                _h[k] = h + (h0 - h) * Smooth(d / rand);
+            }
+    }
+
     // ---------------------------------------------------------------- Straßen
 
     public float DistanceToRoad(Vector2 p, out Road nearest)
