@@ -83,7 +83,7 @@ public partial class WaffenVorschau : Node3D
         {
             // Ober-QS 10.12.: Vorwärmen darf nichts aufblitzen lassen → die ersten Bilder ab Start (Waffe LS_WAFFEN, sonst Makarov) speichern
             _item = OS.GetEnvironment("LS_WAFFEN") is { Length: > 0 } ew ? ew : "makarov_pm"; _clip = true;
-            At(0.3f, () => GetTree().Quit());
+            At(1.0f, () => GetTree().Quit());
             return;
         }
         if (Array.IndexOf(OS.GetCmdlineUserArgs(), "--phase-fest") >= 0)

@@ -365,7 +365,9 @@ public partial class WeaponRig : Node3D
             if (_equip <= 0f) { if (_wantId == "\u0001") { _curId = _wantId; Def = WeaponDefs.Get("faust"); ClearModel(); Ego7Einrichten(); } else SetWeapon(_wantId); _swingT = -1; }
         }
         else if (_curId != "\u0001") _equip = MathF.Min(1f, _equip + dt / EquipDauer(true));
-        Visible = _curId != "\u0001" || _equip > 0f;
+        // Start: Ich-Sicht leer, bis vorgewärmt und die erste Waffe fertig gezogen ist (Ober-QS 10.12.: beim Start nichts Halbes)
+        if (_startLeer && _warmFrames <= 0 && _curId == _wantId && _equip >= 1f) { _startLeer = false; if (WarmBelegAn) WarmBild(4); }
+        Visible = (_curId != "\u0001" || _equip > 0f) && !_startLeer;
 
         if (_swingT >= 0) { _swingT += dt; if (_swingT >= Def.Dauer) _swingT = -1; }
         _ruheT = _swingT >= 0 ? 0f : _ruheT + dt;   // Ruheclip beginnt nach jedem Schlag von vorn (Clipbild 0 = Haltelage)
@@ -516,7 +518,8 @@ public partial class WeaponRig : Node3D
         // gleicher Shader-Pfad, Netze werden hochgeladen, der Spieler sieht nichts.
         _warmNodes.Clear();
         var warm = new Node3D { Name = "Vorwaermen", Position = new Vector3(0f, 0f, -0.5f), Scale = Vector3.One * 0.0001f };
-        AddChild(warm); _warmNodes.Add(warm);
+        // am Elternknoten (Kamera) statt am Rig: das Rig selbst bleibt in den Vorwärmbildern ganz leer (Ober-QS: nichts Halbes)
+        (GetParent() ?? this).CallDeferred(Node.MethodName.AddChild, warm); _warmNodes.Add(warm);
         foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 != null && !string.IsNullOrEmpty(d.Modell)))
         {
             if (_scenes[d.Modell]?.Instantiate<Node3D>() is not { } m) continue;
@@ -528,6 +531,7 @@ public partial class WeaponRig : Node3D
     }
     private readonly List<Node3D> _warmNodes = new();
     private int _warmBild;
+    private bool _startLeer = true;
     private static readonly bool WarmBelegAn = OS.GetEnvironment("LS_MESS_WAFFEN") is { Length: > 0 } && DisplayServer.GetName() != "headless";
     private async void WarmBild(int k)
     {
@@ -545,7 +549,7 @@ public partial class WeaponRig : Node3D
     private void Ego7WarmEnde()
     {
         // Leistungsprüfer 10.12.: im Messlauf (LS_MESS_WAFFEN) die Vorwärm-Bilder und das erste Bild danach als Beleg speichern
-        if (_warmBild < 4 && (_warmFrames > 0 || _warmBild == 3) && WarmBelegAn) WarmBild(++_warmBild);
+        if (_warmBild < 3 && _warmFrames > 0 && WarmBelegAn) WarmBild(++_warmBild);
         if (_warmFrames <= 0 || --_warmFrames > 0) return;
         foreach (var m in _warmNodes) m.QueueFree();
         _warmNodes.Clear();
