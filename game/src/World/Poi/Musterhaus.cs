@@ -265,10 +265,13 @@ internal static class Musterhaus
         {
             var (fx, fz) = L(4, -1); p.Cells.Remove((fx, Y, fz));
             var (ox, oz) = L(4, 0); p.Cells.Remove((ox, Y, oz));
-            foreach (var (lx, lz, top) in new[] { (5, -1, Y + 1), (4, -2, Y + 1) })
+            // Lord 10.12. „2 Türme neben dem Kamin“: Wange und Rückwand standen als zwei versetzte Einzelklötze. Jetzt EIN Kaminsockel
+            // 3 × 2 Zellen (x 3–5, z −2…−1) bis Y + 1, oben eine durchgehende Abdeckplatte; Schornstein x 3–4 steigt aus dem Sockel auf
+            foreach (var (lx, lz) in new[] { (5, -1), (3, -2), (4, -2), (5, -2) })
             {
                 var (x, z) = L(lx, lz);
-                for (int y = Y - 1; y <= top; y++) Put(p, x, y, z, BShape.Block, PlinthMat, 0, Part.Wand);
+                for (int y = Y - 1; y <= Y + 1; y++) Put(p, x, y, z, BShape.Block, PlinthMat, 0, Part.Wand);
+                Put(p, x, Y + 2, z, BShape.Platte, PlinthMat, 0, Part.Dach);
                 p.Ground.Add((x, Y - 1, z));
             }
         }
