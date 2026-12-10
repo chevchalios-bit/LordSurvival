@@ -479,7 +479,7 @@ public partial class WeaponRig : Node3D
     // keine Drehung, keine Bahnrechnung. Wurzel Arme7 = 7DtD-Kamerapunkt, das Paket hängt mit Einheitslage unter der Kamera.
     public const string Ego7Scene = "res://assets/animation/ego7/ego_7d_1zu1_v21.glb";
     /// <summary>Pfad des 7DtD-Pakets; Tests setzen einen fehlenden Pfad (LP-12).</summary>
-    internal static string Ego7Path = Ego7Scene;
+    internal static string Ego7Path = OS.GetEnvironment("LS_EGO7_PFAD") is { Length: > 0 } ep ? ep : Ego7Scene;   // Prüfhilfe: 7DtD-Originalarme (Vergleichstafel)
     /// <summary>7DtD-Sichtfeld (Unity fieldOfView, senkrecht) für Arme und Waffe.</summary>
     public const float Ego7Fov = 65f;
     private const float Ego7Blend = 0.1f;
@@ -637,6 +637,12 @@ public partial class WeaponRig : Node3D
         if (an)
         {
             _weapon.Transform = _rw7 != null ? Bezug7(Def) : new Transform3D(Basis.Identity, new Vector3(0f, Def.Ego7.Versatz, 0f));
+            // Prüfhilfe Vergleichstafel (Ober-QS 10.12.): LS_W7_REF=res://…/w7_<Item>.glb zeigt das 7DtD-Bezugsmodell an RightWeapon7 (Einheitstransform) statt des Platzhalters
+            if (OS.GetEnvironment("LS_W7_REF") is { Length: > 0 } w7 && _rw7 != null && GD.Load<PackedScene>(w7)?.Instantiate<Node3D>() is { } r7)
+            {
+                if (_model != null) _model.Visible = false;
+                _rw7.AddChild(r7); Prepare(r7); SetVmFov(r7, Ego7Fov);
+            }
             if (_model != null) { _model.Transform = Transform3D.Identity; SetVmFov(_model, Ego7Fov); }
             _clip7 = null;
         }
