@@ -215,3 +215,4 @@ Gilt für jede Abgabe mit Modell, Möbel, Station, Fahrzeug, Lampe, Block, POI, 
 - [ ] Hörprobe als Zusammenschnitt (≤60 s je Gruppe) neben QS_CHECK.md.
 
 - S18 (Lord 10.12. 08:20, ersetzt H/FreeSlabEdges): Grundstück eben (≤2 cm) mit weicher Böschung (Rauschen, keine Stufen/Kanten, Stützmauer erst ab ~1,5 m); Seitenbild am Hang Pflicht; harte Kante/schiefes Grundstück = P1. Gilt ab nächster Generatorversion (nach Grundgerüst).
+- S18 Ergänzung Lord 10.12. 08:21: auch Straßen – Fahrbahn quer eben, Böschung natürlich, keine Felswand/Stufe am Einschnitt = P1.

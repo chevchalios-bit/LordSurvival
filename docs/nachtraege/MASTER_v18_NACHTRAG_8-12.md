@@ -148,3 +148,4 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 ## S18 Gebäude auf ebenem Grundstück mit weicher Böschung (Lord 10.12. 08:20, FESTE REGEL, ersetzt Nachtrag H)
 - Jedes Gebäude steht samt Grundstück auf einer ebenen, flachen Fläche; das Gelände passt sich mit einer weichen, natürlichen Böschung an (Höhenunterschied mit Rauschen, keine geraden Stufen, Stützmauer erst ab ca. 1,5 m). Ersetzt Nachtrag H „keine ganzen Lots einebnen“ und das Prüfbild FreeSlabEdges.
 - Prüfung (Bau/Welt + Bild-QS): Grundstück eben (≤2 cm), Böschung ohne Kante/Treppenstufen/Klippe, Seitenbild am Hang; harte Kante oder schief stehendes Grundstück = P1. Umsetzung Welt-Designer nach dem Grundgerüst (nächste Generatorversion).
+- Lord 10.12. 08:21: gilt für alle Gebäude, Straßen usw.: Fahrbahnen quer eben und sauber geglättet, Gelände daneben natürlich angeböscht, keine Felswände/Stufen an Einschnitten (Altbefund Felswand am Straßeneinschnitt) = P1.
