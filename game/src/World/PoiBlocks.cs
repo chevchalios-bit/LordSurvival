@@ -1040,6 +1040,7 @@ public static partial class PoiBlocks
     public static Plan Build(Structure st, Building b, Settlement s, List<BuildingFactory.ContainerInfo> containers, WorldGen w, InteractWorld iw, Bunker bunker, Rng r)
     {
         var p = Design(w, b, bunker, r);
+        st.HausTag = Structure.HausHash(new Vector3(b.Center.X, 0, b.Center.Y));   // Haus-Kennung je Gebäude für den Shader (CUSTOM0.g, TA Lackfarbe), nur Optik
         var ids = new Dictionary<(int, int, int), int>();
         foreach (var c in p.Cells.Keys.OrderBy(k => p.Dist[k]).ThenBy(k => k.y).ThenBy(k => k.x).ThenBy(k => k.z))
         {
@@ -1146,6 +1147,7 @@ public static partial class PoiBlocks
             }
         }
         if (bunker != null) BuildingFactory.Entrance(st, b, bunker, iw, r, floor);
+        st.HausTag = 0;
         return p;
     }
 }

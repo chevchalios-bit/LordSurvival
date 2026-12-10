@@ -16,6 +16,21 @@ namespace LordSurvival.Render;
 /// </summary>
 public sealed partial class WaterSim : Node
 {
+    // LP-5 (Leistung): Parameternamen einmal als StringName anlegen statt je Bild neu umzuwandeln (GC-Ruckler)
+    private static class SP
+    {
+        public static readonly StringName anzahl = "anzahl";
+        public static readonly StringName damping = "damping";
+        public static readonly StringName k2 = "k2";
+        public static readonly StringName prev = "prev";
+        public static readonly StringName shift = "shift";
+        public static readonly StringName stoesse = "stoesse";
+        public static readonly StringName welle_aktiv = "welle_aktiv";
+        public static readonly StringName welle_groesse = "welle_groesse";
+        public static readonly StringName welle_mitte = "welle_mitte";
+        public static readonly StringName welle_tex = "welle_tex";
+    }
+
     public const int Size = 256;
     public const float Area = 48f;
     public const int MaxStoesse = 32;
@@ -87,8 +102,8 @@ void fragment() {
             _vp[i].AddChild(rect);
             AddChild(_vp[i]);
         }
-        _mat[0].SetShaderParameter("prev", _vp[1].GetTexture());
-        _mat[1].SetShaderParameter("prev", _vp[0].GetTexture());
+        _mat[0].SetShaderParameter(SP.prev, _vp[1].GetTexture());
+        _mat[1].SetShaderParameter(SP.prev, _vp[0].GetTexture());
         Bind(LordSurvival.World.Art.Water);
     }
 
@@ -147,14 +162,14 @@ void fragment() {
         int next = 1 - _cur;
         var m = _mat[next];
         float k = Speed * (1f / 60f) / Cell;
-        m.SetShaderParameter("k2", MathF.Min(k * k, 0.45f));
-        m.SetShaderParameter("damping", Damping);
-        m.SetShaderParameter("shift", new Vector2(_pendingShift.X, _pendingShift.Y));
+        m.SetShaderParameter(SP.k2, MathF.Min(k * k, 0.45f));
+        m.SetShaderParameter(SP.damping, Damping);
+        m.SetShaderParameter(SP.shift, new Vector2(_pendingShift.X, _pendingShift.Y));
         _pendingShift = Vector2I.Zero;
         var arr = new Vector4[MaxStoesse];
         for (int i = 0; i < _stoesse.Count; i++) arr[i] = _stoesse[i];
-        m.SetShaderParameter("stoesse", arr);
-        m.SetShaderParameter("anzahl", _stoesse.Count);
+        m.SetShaderParameter(SP.stoesse, arr);
+        m.SetShaderParameter(SP.anzahl, _stoesse.Count);
         _stoesse.Clear();
         _vp[next].RenderTargetUpdateMode = SubViewport.UpdateMode.Once;
         _cur = next;
@@ -162,10 +177,10 @@ void fragment() {
         var mid = Center;
         foreach (var t in _targets)
         {
-            t.SetShaderParameter("welle_tex", tex);
-            t.SetShaderParameter("welle_mitte", mid);
-            t.SetShaderParameter("welle_groesse", Area);
-            t.SetShaderParameter("welle_aktiv", 1f);
+            t.SetShaderParameter(SP.welle_tex, tex);
+            t.SetShaderParameter(SP.welle_mitte, mid);
+            t.SetShaderParameter(SP.welle_groesse, Area);
+            t.SetShaderParameter(SP.welle_aktiv, 1f);
         }
     }
 }

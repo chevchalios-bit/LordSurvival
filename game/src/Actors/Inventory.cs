@@ -55,6 +55,7 @@ public sealed class Inventory
         ["schmiede"] = new("schmiede", "Schmiede (Bausatz)", 22.0f, "im Rucksack aufstellen"),
         ["chemiestation"] = new("chemiestation", "Chemiestation (Bausatz)", 12.0f, "im Rucksack aufstellen"),
         ["betonmischer"] = new("betonmischer", "Betonmischer (Bausatz)", 20.0f, "im Rucksack aufstellen"),
+        ["kamin"] = new("kamin", "Kamin (Bausatz)", 24.0f, "im Rucksack aufstellen, rastet in eine Kaminöffnung ein"),
         ["schlafsack"] = new("schlafsack", "Schlafsack", 1.8f, "auslegen: Bettplatz für den Wiedereinstieg"),
         ["lagerkiste"] = new("lagerkiste", "Lagerkiste (Bausatz)", 6.0f, "aufstellen: 30 Plätze zum Einlagern"),
         ["kochtopf"] = new("kochtopf", "Kochtopf", 1.2f, "Zubehör für das Lagerfeuer"),
@@ -95,7 +96,7 @@ public sealed class Inventory
     static Inventory()
     {
         WeaponParts.AddDefs(Defs);   // Waffenteile aus game/data/waffenteile.json (R-W2)
-        var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f), ("putz", "Putzmauerwerk", 7f), ("stahl", "Stahl", 12f), ("stahlbeton", "Stahlbeton", 10f) };
+        var mats = new (string key, string name, float mass)[] { ("holz", "Holz", 4f), ("blech", "Blech", 6f), ("beton", "Beton", 9f), ("ziegel", "Ziegel", 7f), ("putz", "Putzmauerwerk", 7f), ("stahl", "Stahl", 12f), ("stahlbeton", "Stahlbeton", 10f), ("tapete", "Tapezierte Wand", 7f), ("vertaefelung", "Holzvertäfelung", 4.5f), ("holzgestrichen", "Stülpschalung gestrichen", 4.5f), ("schindel", "Bitumenschindeln", 4f) };
         foreach (var (key, name, mass) in mats)
             for (int sh = 0; sh < LordSurvival.World.Blocks.LegacyCount; sh++)
             {

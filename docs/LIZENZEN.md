@@ -31,9 +31,10 @@ Gekaufte Profi-Modelle (spätere Endfassung, Lords Entscheidung) kommen mit Rech
 | `game/assets/sounds/welt/tuer_metall_*` (geschnitten, Tonhöhe, geschichtet) | Stahltür auf/zu | Sonniss GDC 2026: InMotionAudio „USA Hotel“ (Treppenhaustür); Kenney „Impact Sounds“ (CC0) | Sonniss GDC Bundle EULA / CC0 1.0 | nein | 8.12.2026 |
 | `game/assets/sounds/welt/tuer_holz_*` (aus Einzelteilen gebaut) | Holztür auf/zu: Klinke, Knarzen, Schlag, Riegel | Kenney „RPG Audio“, „Impact Sounds“ (CC0); Sonniss GDC 2026: 344 Audio „Cinema Experience Vol. 1“, Epic Stock Media „HD Lock And Mechanism Sound Design Kit“ | CC0 1.0 / Sonniss GDC Bundle EULA | nein | 8.12.2026 |
 | `game/assets/sounds/waffen/schuss_makarov_pm*`, `makarov_pm_*`, `waffe_*` (geschnitten, mono, gepegelt; Schuss mit Raumanteil aus Vanilla-Fernschuss) | Makarov: Schuss nah/fern/Schalldämpfer, Leerklick, Nachladen in Teilen, Zielen; allgemein Ziehen, Wegstecken, Waffenbewegung | **ROT** – aus Lords 7DtD-Installation (Lord 8.12. 16:11 „Alle Waffen Sounds aus meinen Mods nehmen“): zz_UL_LordWaffen (makarovpm.unity3d, Izayo-Prefab), GManEFTWeaponAudio, 7 Days to Die Vanilla (weapons.bundle). Herkunft je Clip: Lords PC `I:\LordSurvival\_quellen\sounds\waffen_mods\katalog.csv` | Rechte bei den Mod-Autoren bzw. The Fun Pimps; nur für Lords privates Projekt, vor jeder Weitergabe ersetzen (`game/assets/sounds/waffen/LIZENZ_ROT.txt`) | – | 8.12.2026 |
+| `game/assets/animation/ego/ego_nahkampf_7d_einhand.glb/.json`, `ego_nahkampf_7d_beid.glb/.json` (+ `.glb.import`) | Ego-Nahkampfbewegungen Keule/Rohr, Machete, Axt, Vorschlaghammer (ruhe, schlag, schwer, ziehen, wegstecken), auf LS-Mensch v2.1 übertragen (tools/animation/sieben) | **ROT:** Vanilla 7 Days to Die (The Fun Pimps), per AssetRipper aus dem Spiel ausgelesen (Lord 8.12. 20:10) | proprietär, keine Lizenz zur Weitergabe | entfällt: NUR PRIVAT, vor jeder Weitergabe/Veröffentlichung ersetzen | privat, Grundgerüst 9.12.2026 |
 | alle übrigen Modelle, Shader, Texturen aus Code, Karten, Texte | Gelände, Häuser, Bäume, Gras, Himmel, Wasser, Händler, Ersatz-Zombiefigur | eigenes Werk (LordSurvival) | eigenes Werk | – | – |
 
-Kein Inhalt aus 7 Days to Die, Undead Legacy oder anderen Spielen. Prüfsummen der Quellpakete stehen in `lordsurvival/assets/zombies/LIESMICH.md`.
+Kein Inhalt aus 7 Days to Die außer den ROT markierten Teilen (nur privat, Lord 6.12.), kein Inhalt aus Undead Legacy oder anderen Spielen. Prüfsummen der Quellpakete stehen in `lordsurvival/assets/zombies/LIESMICH.md`.
 Umwandlung ins Spiel: `tools/zombies/import_zombies.gd` (15 Bilder/s, Texturen GPU-komprimiert, Normale oktaedrisch).
 
 ## Geplante Physik-Erweiterungen (Lord 6.12. 15:43, noch nicht im Repo)
@@ -72,3 +73,7 @@ Gemälde in den Bilderrahmen (bilderrahmen_*_v12–v27): Motiv Public Domain + R
 - bilderrahmen_mittel_v19: Fjodor Wassiljew († 1873), Fyodor Vasilyev Wet meadow Study 11011.jpg – https://commons.wikimedia.org/wiki/File:Fyodor_Vasilyev_Wet_meadow_Study_11011.jpg
 - bilderrahmen_mittel_v22: Jacob van Ruisdael († 1682), De molen bij Wijk bij Duurstede Rijksmuseum SK-C-211.jpeg – https://commons.wikimedia.org/wiki/File:De_molen_bij_Wijk_bij_Duurstede_Rijksmuseum_SK-C-211.jpeg
 - bilderrahmen_mittel_v26: Jean Siméon Chardin († 1779), Jean Siméon Chardin - Still-Life with Cat and Rayfish - WGA04740.jpg – https://commons.wikimedia.org/wiki/File:Jean_Sim%C3%A9on_Chardin_-_Still-Life_with_Cat_and_Rayfish_-_WGA04740.jpg
+
+## Bodenscans Gelände (Optik T3)
+
+`game/assets/materials/ground/boden_albedo.webp`, `boden_normal.webp`: acht Bodenflächen von Poly Haven (polyhaven.com), Lizenz CC0 (gemeinfrei, keine Namensnennung nötig): leafy_grass, forest_leaves_02, forest_ground_04, brown_mud_leaves_01, grass_path_2, gravel_floor, brown_mud_02, brown_mud_rocks_01. Auf 1024² verkleinert und zu Texturstapeln gepackt (`boden_lagen.json`).

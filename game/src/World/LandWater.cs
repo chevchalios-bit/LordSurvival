@@ -25,7 +25,7 @@ public sealed partial class WorldGen
     private void InitLandscape()
     {
         if (!Cfg.AtLeast("ls-gen-2.5")) return;
-        Land = new Landscape(SeedHash, Cfg.Size);
+        Land = new Landscape(SeedHash, Cfg.Size, Cfg.AtLeast("ls-gen-3.2"));
         Log.AppendLine(Land.Report());
         var bad = Land.Check();
         Log.AppendLine(bad.Count == 0 ? "Stimmigkeitsprüfung Landschaft: stimmig" : "Stimmigkeitsprüfung Landschaft: " + string.Join("; ", bad));

@@ -1,0 +1,122 @@
+[
+ {
+  "lage": 0,
+  "name": "wiese_leafy_grass",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   151,
+   131,
+   89
+  ]
+ },
+ {
+  "lage": 1,
+  "name": "waldboden_forest_leaves_02",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   142,
+   112,
+   59
+  ]
+ },
+ {
+  "lage": 2,
+  "name": "waldboden_forest_ground_04",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   106,
+   90,
+   68
+  ]
+ },
+ {
+  "lage": 3,
+  "name": "waldboden_brown_mud_leaves_01",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   101,
+   84,
+   51
+  ]
+ },
+ {
+  "lage": 4,
+  "name": "wiese_grass_path_2",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   141,
+   129,
+   99
+  ]
+ },
+ {
+  "lage": 5,
+  "name": "kies_gravel_floor",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   162,
+   134,
+   101
+  ]
+ },
+ {
+  "lage": 6,
+  "name": "schlamm_brown_mud_02",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   77,
+   68,
+   55
+  ]
+ },
+ {
+  "lage": 7,
+  "name": "schlamm_brown_mud_rocks_01",
+  "quelle": "Poly Haven",
+  "lizenz": "CC0 (gemeinfrei), keine Namensnennung nötig",
+  "flaeche_m": [
+   2.0,
+   2.0
+  ],
+  "mittel_srgb": [
+   81,
+   70,
+   54
+  ]
+ }
+]

@@ -122,12 +122,21 @@ public sealed class BiomeMap
                 }
         }
         int Roll(double pNone, int max) { if (r.Chance(pNone)) return 0; return 1 + r.Int(0, max); }
+        // ab 3.2: Flecken nach dem Gelände vor dem Randabflachen wählen (Inneres gleich wie 3.1)
+        var H = _L.PlanH ?? _L.H; var Mo = _L.PlanMountain ?? _L.Mountain;
+        float PSlope(int c)
+        {
+            int i = c % M, j = c / M;
+            if (i < 1 || j < 1 || i >= M - 1 || j >= M - 1) return 1;
+            float dx = H[c + 1] - H[c - 1], dz = H[c + M] - H[c - M];
+            return MathF.Sqrt(dx * dx + dz * dz) / (2 * Landscape.C);
+        }
         // Ödland: flach bis hügelig, weit unter der Schneegrenze; auf 3 km meist einmal, manchmal gar nicht
-        Place(Biome.Oedland, (int)MathF.Round(Roll(0.25, 1) * MathF.Max(1, area * 0.8f)), 380f, 620f, c => _L.Mountain[c] < 0.2f && _L.H[c] < SnowLine - 150f);
+        Place(Biome.Oedland, (int)MathF.Round(Roll(0.25, 1) * MathF.Max(1, area * 0.8f)), 380f, 620f, c => Mo[c] < 0.2f && H[c] < SnowLine - 150f);
         // Tagebau und Dünen: trockene Ebene fern vom Wasser
-        Place(Biome.Tagebau, (int)MathF.Round(Roll(0.3, 1) * MathF.Max(1, area * 0.8f)), 300f, 520f, c => _L.Mountain[c] < 0.1f && waterDist[c] > 250f && Slope(c) < 0.08f);
+        Place(Biome.Tagebau, (int)MathF.Round(Roll(0.3, 1) * MathF.Max(1, area * 0.8f)), 300f, 520f, c => Mo[c] < 0.1f && waterDist[c] > 250f && PSlope(c) < 0.08f);
         // Brandgebiet: Waldland (Buchen- oder Bergwald), ein bis zwei Flecken
-        Place(Biome.Brandgebiet, (int)MathF.Round(Roll(0.2, 2) * MathF.Max(1, area)), 240f, 460f, c => _L.H[c] < SnowLine - 60f && waterDist[c] > 80f);
+        Place(Biome.Brandgebiet, (int)MathF.Round(Roll(0.2, 2) * MathF.Max(1, area)), 240f, 460f, c => H[c] < SnowLine - 60f && waterDist[c] > 80f);
     }
 
     float Slope(int c)

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -74,13 +75,22 @@ public partial class SpielVorschau : Node3D
 
         // Boden: Spielgelände (Wiese) mit Gras aus dem Spiel, oder Betonplatte / keiner
         // Biom des Bodens (--biom buchenwald|aue|bergwald|brand|tagebau|hochgebirge|oedland|wiese), wie WorldGen.BiomeMaps es liefert
-        if (_a.ContainsKey("biom"))
+        // --biom2 <name>: Biomgrenze bei x = 0 (links --biom, rechts --biom2), Übergang über ±BiomBreite m wie WorldGen
+        if (_a.ContainsKey("biom") || _a.ContainsKey("biom2"))
         {
-            int bi = Array.IndexOf(new[] { "buchenwald", "aue", "bergwald", "brand", "tagebau", "hochgebirge", "oedland" }, A("biom", "wiese"));
-            var ia = Image.CreateEmpty(4, 4, false, Image.Format.Rgba8); var ib = Image.CreateEmpty(4, 4, false, Image.Format.Rgba8);
-            var ca = new Color(0, 0, 0, 0); var cb = new Color(0, 0, 0, 0);
-            if (bi >= 0 && bi < 4) ca[bi] = 1f; else if (bi >= 4) cb[bi - 4] = 1f;
-            ia.Fill(ca); ib.Fill(cb);
+            const int n = 128;
+            var ia = Image.CreateEmpty(n, n, false, Image.Format.Rgba8); var ib = Image.CreateEmpty(n, n, false, Image.Format.Rgba8);
+            Color ca1 = BiomFarbe(A("biom", "wiese"), false), cb1 = BiomFarbe(A("biom", "wiese"), true);
+            string b2 = A("biom2", A("biom", "wiese"));
+            Color ca2 = BiomFarbe(b2, false), cb2 = BiomFarbe(b2, true);
+            float breite = F("biom_breite", 12f);
+            for (int ix = 0; ix < n; ix++)
+            {
+                float weltx = -200f + (ix + 0.5f) * 400f / n;
+                float t = Mathf.SmoothStep(-breite, breite, weltx);
+                var a = ca1.Lerp(ca2, t); var b = cb1.Lerp(cb2, t);
+                for (int iz = 0; iz < n; iz++) { ia.SetPixel(ix, iz, a); ib.SetPixel(ix, iz, b); }
+            }
             Art.SetBiomes(ia, ib, new Vector2(-200, -200), 400f);
         }
         string boden = A("boden", "gelaende");
@@ -106,21 +116,93 @@ public partial class SpielVorschau : Node3D
                 _inhalt.AddChild((Node)Activator.CreateInstance(t));
             }
 
+        // Maßstabsfigur 1,80 m (--figur x,z): schlichte graue Figur mit Kopf, für Maßstabsvergleiche (QS Liste M)
+        if (_a.TryGetValue("figur", out var fg))
+            foreach (var f in fg)
+            {
+                var xz = f.Split(',').Select(q => float.Parse(q, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                var mat = new StandardMaterial3D { AlbedoColor = new Color(0.35f, 0.36f, 0.38f), Roughness = 0.8f };
+                var fig = new Node3D { Position = new Vector3(xz[0], 0, xz[1]) };
+                fig.AddChild(new MeshInstance3D { Mesh = new CapsuleMesh { Radius = 0.2f, Height = 1.56f }, Position = new Vector3(0, 0.78f, 0), MaterialOverride = mat });
+                fig.AddChild(new MeshInstance3D { Mesh = new SphereMesh { Radius = 0.12f, Height = 0.24f }, Position = new Vector3(0, 1.68f, 0), MaterialOverride = mat });
+                _inhalt.AddChild(fig);
+            }
+
+        // Graukarte (--graukarte x,z, Ober-QS-Lichtregel 6.12.): neutraler 18-%-Grauwürfel 0,3 m auf einer 1,2 × 1,2 m
+        // Grauplatte. Schattenverhältnis neutral = Platte im Würfelschatten / Platte in der Sonne (Prüfmaß ≥ 35 %),
+        // daneben Würfel-Schattenseite / Sonnenseite. Unlit-frei: gleiches Licht wie alles andere.
+        if (_a.TryGetValue("graukarte", out var gk))
+            foreach (var f in gk)
+            {
+                var xz = f.Split(',').Select(q => float.Parse(q, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                var grau = new StandardMaterial3D { AlbedoColor = new Color(0.46f, 0.46f, 0.46f), Roughness = 1f, MetallicSpecular = 0.5f };   // sRGB 0,46 = 18 % linear
+                var gn = new Node3D { Position = new Vector3(xz[0], 0, xz[1]) };
+                gn.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(1.2f, 0.02f, 1.2f) }, Position = new Vector3(0, 0.01f, 0), MaterialOverride = grau });
+                gn.AddChild(new MeshInstance3D { Mesh = new BoxMesh { Size = new Vector3(0.3f, 0.3f, 0.3f) }, Position = new Vector3(0, 0.17f, 0), MaterialOverride = grau });
+                _inhalt.AddChild(gn);
+            }
+
         // Blockwand aus echten Spielblöcken (--bloecke ziegel [--wand 4x3] [--stufe 0..4]): gleiches Netz, gleicher Shader wie im Spiel
+        // --efeu x,y,z: Efeu-Matte 2 × 3 m (Art.Efeu) vor einer Wand, Vorderseite +Z
+        if (_a.TryGetValue("efeu", out var ef))
+            foreach (var e in ef)
+            {
+                var c = e.Split(',');
+                var ivy = Art.Efeu(new Vector2(2f, 3f));
+                ivy.Position = new Vector3(float.Parse(c[0], System.Globalization.CultureInfo.InvariantCulture), float.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture), float.Parse(c[2], System.Globalization.CultureInfo.InvariantCulture));
+                AddChild(ivy);
+            }
+        // --busch / --unkraut x,z,breite,hoehe[,saat] und --erde x,z,laenge,breite[,saat]: Bewuchs-Bausteine (Art.Busch/Unkraut/ErdFleck) auf dem Boden
+        foreach (var art in new[] { "busch", "unkraut", "erde" })
+            if (_a.TryGetValue(art, out var bw2))
+                foreach (var e in bw2)
+                {
+                    var c = Array.ConvertAll(e.Split(','), t => float.Parse(t, System.Globalization.CultureInfo.InvariantCulture));
+                    int saat = c.Length > 4 ? (int)c[4] : 1;
+                    Node3D n = art switch { "busch" => Art.Busch(new Vector2(c[2], c[3]), saat), "unkraut" => Art.Unkraut(new Vector2(c[2], c[3]), saat), _ => Art.ErdFleck(new Vector2(c[2], c[3]), saat) };
+                    n.Position = new Vector3(c[0], 0f, c[1]);
+                    AddChild(n);
+                }
         if (_a.TryGetValue("bloecke", out var bl))
             foreach (var mname in bl)
             {
                 if (!Enum.TryParse<BMat>(mname, true, out var bm)) { GD.PrintErr($"VORSCHAU: Baustoff {mname} unbekannt"); continue; }
-                var wm = A("wand", "4x3").Split('x');
+                var wm = A("wand", _a.ContainsKey("stufen") ? "5x2" : "4x3").Split('x');
                 int bw = int.Parse(wm[0]), bh = int.Parse(wm[1]);
                 float hp = new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[Math.Clamp((int)F("stufe", 0), 0, 4)];
                 var st = new Structure(9, "Vorschau", 11);
                 for (int x = 0; x < bw; x++) for (int y = 0; y < bh; y++)
                 {
                     int id = st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)bm, C = new Vector3(x - bw / 2f + 0.5f, y + 0.5f, 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
-                    st.Pieces[id].Hp = 1000f * hp;
+                    // --stufen: jede Spalte eine Schadensstufe 0..4 (Wand 5 breit), für QS-Bilder aller Stufen in einem Bild
+                    st.Pieces[id].Hp = 1000f * (_a.ContainsKey("stufen") ? new[] { 1f, 0.7f, 0.45f, 0.2f, 0.06f }[Math.Min(x, 4)] : hp);
                 }
-                _inhalt.AddChild(st.Instantiate());
+                // --dach <bmat>: Pultdach aus Schrägen über der Wand (3 Reihen, 45°, Neigung zur Kamera +z, 1 m Überstand), für Dachmaterialien
+                if (_a.TryGetValue("dach", out var dl) && Enum.TryParse<BMat>(dl[^1], true, out var dm))
+                    for (int x = 0; x < bw; x++) for (int k = 0; k < 3; k++)
+                        st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Schraege, Rot4 = 2, Mat = Mat.Wood, Block = (sbyte)dm, C = new Vector3(x - bw / 2f + 0.5f, bh + k + 0.5f, 1.5f - k), S = Vector3.One, FloorY = 0, MaxHp = 1000f });
+                var wn = st.Instantiate();
+                _inhalt.AddChild(wn);
+                // Liste P (Leistung): Dreiecke und Flächen der Wand ausgeben, damit die Kosten je Stufe belegbar sind.
+                long dr = 0; int fl = 0, mi2 = 0;
+                void Zaehl(Node n)
+                {
+                    if (n is MeshInstance3D m && m.Mesh != null)
+                    {
+                        mi2++;
+                        for (int s = 0; s < m.Mesh.GetSurfaceCount(); s++)
+                        {
+                            fl++;
+                            var ar = m.Mesh.SurfaceGetArrays(s);
+                            var idx = ar[(int)Mesh.ArrayType.Index];
+                            dr += idx.VariantType != Variant.Type.Nil ? ((int[])idx).Length / 3
+                                : ((Vector3[])ar[(int)Mesh.ArrayType.Vertex]).Length / 3;
+                        }
+                    }
+                    foreach (var c in n.GetChildren()) Zaehl(c);
+                }
+                Zaehl(wn);
+                GD.Print($"[Leistung] Wand {mname} {bw}x{bh} stufen={_a.ContainsKey("stufen")}: {dr} Dreiecke, {fl} Flächen, {mi2} Netzknoten");
             }
 
         // Innenraum aus Spielblöcken (--raum beton): 6 × 5 m, 3 m hoch, Tür und Fenster in der Südwand (+z), Kamera innen.
@@ -128,7 +210,9 @@ public partial class SpielVorschau : Node3D
         if (_a.TryGetValue("raum", out var rl) && Enum.TryParse<BMat>(rl[^1], true, out var rm))
         {
             var st = new Structure(9, "Raum", 11);
-            void B(int x, int y, int z) => st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = (sbyte)rm, C = new Vector3(x + 0.5f, y + 0.6f, z + 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });   // 10 cm über dem Gelände
+            // --sockel <Baustoff>: unterste Wandreihe aus einem zweiten Baustoff (z. B. Vertäfelung unter Tapete)
+            sbyte sockel = _a.TryGetValue("sockel", out var sk) && Enum.TryParse<BMat>(sk[^1], true, out var skm) ? (sbyte)skm : (sbyte)rm;
+            void B(int x, int y, int z) => st.Add(new Piece { Kind = PieceKind.Shaped, ShapeId = (byte)BShape.Block, Rot4 = 0, Mat = Mat.Wood, Block = y == 0 ? sockel : (sbyte)rm, C = new Vector3(x + 0.5f, y + 0.6f, z + 0.5f), S = Vector3.One, FloorY = 0, MaxHp = 1000f });   // 10 cm über dem Gelände
             for (int x = -4; x <= 3; x++) for (int z = -3; z <= 3; z++)
             {
                 B(x, -1, z); B(x, 3, z);                                   // Boden und Decke
@@ -159,16 +243,36 @@ public partial class SpielVorschau : Node3D
         // flaches Gelände: Vertexfarbe 0 = Wiese/Erde (COLOR.g = Straße, COLOR.r = Erdweg, COLOR.b = Verschleiß)
         var st = new SurfaceTool();
         st.Begin(Mesh.PrimitiveType.Triangles);
-        const int N = 64; const float S = 4f, H = N * S / 2f;
+        // --weg breite,verschleiss: Erdweg längs z bei x = 0 wie WorldGen (COLOR.r 0,84, 2-m-Raster), für Weg-Bilder (Stadtplaner/QS)
+        var wg = A("weg", "").Split(',');
+        float wegB = wg.Length >= 1 && wg[0] != "" ? float.Parse(wg[0], CultureInfo.InvariantCulture) : 0f;
+        float wegV = wg.Length >= 2 ? float.Parse(wg[1], CultureInfo.InvariantCulture) : 0f;
+        // --strasse breite,verschleiss: Asphalt längs z bei x = 0 (COLOR.g 1, COLOR.b Zustand), 2-m-Raster wie TerrainManager
+        var sg = A("strasse", "").Split(',');
+        float strB = sg.Length >= 1 && sg[0] != "" ? float.Parse(sg[0], CultureInfo.InvariantCulture) : 0f;
+        float strV = sg.Length >= 2 ? float.Parse(sg[1], CultureInfo.InvariantCulture) : 0f;
+        int N = wegB > 0 || strB > 0 ? 128 : 64; float S = wegB > 0 || strB > 0 ? 2f : 4f, H = N * S / 2f;
+        Color Farbe(Vector3 p) => strB > 0 && MathF.Abs(p.X) <= strB / 2f + 0.01f ? new Color(0, 1, strV, 1)
+            : wegB > 0 && MathF.Abs(p.X) <= wegB / 2f + 0.01f ? new Color(0.84f, 0, wegV, 1) : new Color(0, 0, 0, 1);
         for (int z = 0; z < N; z++)
             for (int x = 0; x < N; x++)
             {
                 Vector3 P(int i, int j) => new(i * S - H, 0, j * S - H);
                 foreach (var (i, j) in new[] { (x, z), (x + 1, z), (x, z + 1), (x + 1, z), (x + 1, z + 1), (x, z + 1) })
-                { st.SetColor(new Color(0, 0, 0, 1)); st.SetNormal(Vector3.Up); st.AddVertex(P(i, j)); }
+                { var v = P(i, j); st.SetColor(Farbe(v)); st.SetNormal(Vector3.Up); st.AddVertex(v); }
             }
         st.Index();
         AddChild(new MeshInstance3D { Mesh = st.Commit(), MaterialOverride = Art.Terrain });
+        if (_a.ContainsKey("weg_test")) Art.Terrain.SetShaderParameter("weg_test", (int)F("weg_test", 0f));   // QS: Wegvariante erzwingen
+    }
+
+    /// <summary>Biomgewichte wie WorldGen.BiomeMaps: a = Buchenwald/Aue/Bergwald/Brand, b = Tagebau/Hochgebirge/Ödland; Wiese = 0.</summary>
+    private static Color BiomFarbe(string biom, bool zweite)
+    {
+        int bi = Array.IndexOf(new[] { "buchenwald", "aue", "bergwald", "brand", "tagebau", "hochgebirge", "oedland" }, biom);
+        var c = new Color(0, 0, 0, 0);
+        if (!zweite && bi >= 0 && bi < 4) c[bi] = 1f; else if (zweite && bi >= 4) c[bi - 4] = 1f;
+        return c;
     }
 
     private void Gras()
@@ -179,16 +283,41 @@ public partial class SpielVorschau : Node3D
         var rng = new Rng(0x6A55);
         var xf = new List<Transform3D>(); var cd = new List<Color>();
         float r = F("gras_frei", _a.ContainsKey("raum") ? 8f : 0f);   // Radius um den Ursprung ohne Gras (z. B. für Bodenobjekte)
+        // Waldbiome wie im Spiel (GrassField.Density): unter dem Kronendach fällt der größte Teil des Grases weg
+        // wie GrassField.Density: Dichte je Biom (Welt-PR #17) × Kronendach im Wald
+        // Grenze für das Gras gleich verzahnt wie im Geländeshader (GrassField.BiomVersatz), sonst wächst es an einer Linealkante
+        static float Verzahnung(float x, float z) => GrassField.BiomVersatz(x, z).X;
+        static float Wald(string b)
+        {
+            int bi = Array.IndexOf(new[] { "buchenwald", "aue", "bergwald", "brand", "tagebau", "hochgebirge", "oedland" }, b);
+            float biom = bi >= 0 ? GrassField.BiomeDensity[bi] : 1f;
+            return 1f - biom * (1f - GrassField.ForestShade * (b is "buchenwald" or "bergwald" ? 1f : 0f));
+        }
+        float wald1 = Wald(A("biom", "wiese")), wald2 = Wald(A("biom2", A("biom", "wiese")));
+        float breite = F("biom_breite", 12f);
         for (float z = -42; z < 42; z += 0.42f)
             for (float x = -42; x < 42; x += 0.42f)
             {
                 float px = x + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f, pz = z + 0.21f + ((float)rng.Next() - 0.5f) * 0.92f;   // wie GrassField: kein Raster
                 if (px * px + pz * pz < r * r) continue;
+                if (_a.ContainsKey("strasse") && MathF.Abs(px) < F("strasse", 0f) / 2f + 1f) continue;   // kein Gras auf der Fahrbahn
+                if (_a.ContainsKey("weg"))
+                {
+                    // wie GrassField.Density: Erdmaske fällt im 2-m-Raster zur Seite linear ab; auf dem Weg dünn, am Rand abnehmend
+                    float dm = 0.84f * Math.Clamp(1f - MathF.Abs(px) / 2f, 0f, 1f);
+                    float gd = dm > 0.5f ? GrassField.WegGras : 1f - dm * 1.6f;
+                    if ((float)rng.Next() > gd) continue;
+                }
                 float patch = 0.5f + 0.5f * MathF.Sin(px * 0.045f + MathF.Sin(pz * 0.031f) * 2.1f) * MathF.Cos(pz * 0.052f - px * 0.017f);
-                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz)) continue;
-                float sc = 0.7f + (float)rng.Next() * 0.6f;
-                xf.Add(new Transform3D(new Basis(Vector3.Up, (float)rng.Next() * MathF.Tau).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc)), new Vector3(px, -0.03f, pz)));
-                cd.Add(new Color((float)rng.Next(), Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1), 0, 0));
+                if ((float)rng.Next() > (0.55f + 0.45f * patch) * GrassField.Horst(px, pz) * (1f - Mathf.Lerp(wald1, wald2, Mathf.SmoothStep(-breite, breite, px + Verzahnung(px, pz))))) continue;
+                float sc = 0.7f + (float)rng.Next() * 0.6f, yaw = (float)rng.Next() * MathF.Tau, hue = (float)rng.Next(), dry = Math.Clamp(((float)rng.Next() - 0.75f) * 3f, 0, 1);
+                var basis = new Basis(Vector3.Up, yaw).Scaled(new Vector3(sc, sc * (0.6f + 0.6f * patch), sc));
+                // Binsen in der Aue wie im Spiel (GrassField.Binse), Aue-Gewicht aus der verzahnten Grenze
+                float sb = Mathf.SmoothStep(-breite, breite, px + Verzahnung(px, pz));
+                float aue = Mathf.Lerp(A("biom", "wiese") == "aue" ? 1f : 0f, A("biom2", A("biom", "wiese")) == "aue" ? 1f : 0f, sb);
+                if (hue < GrassField.Binse(aue, px, pz)) { basis = GrassField.BinsenForm(yaw, sc); dry = 0f; }
+                xf.Add(new Transform3D(basis, new Vector3(px, -0.03f, pz)));
+                cd.Add(new Color(hue, dry, 0, 0));
             }
         var mm = new MultiMesh { TransformFormat = MultiMesh.TransformFormatEnum.Transform3D, UseCustomData = true, Mesh = GrassField.BuildClump(), InstanceCount = xf.Count };
         for (int q = 0; q < xf.Count; q++) { mm.SetInstanceTransform(q, xf[q]); mm.SetInstanceCustomData(q, cd[q]); }
