@@ -153,29 +153,32 @@ public partial class Main
             {
                 // Leistungsprüfer 10.12. (Liste P, Regel R): Freezes 44–48 ms je Wechsel lagen genau auf den beiden Messbildern je Waffe
                 // (GetImage = GPU-Rücklesen + JPEG-Kodierung). Deshalb zuerst ein Durchgang OHNE Bilder: je Waffe ausrüsten, ruhen, schlagen,
-                // Bildzeiten messen → Zeile „WAFFEN Wechselzeit“ (max ms, Bilder > 13,99 / > 33,3 ms). Danach erst die Bilder.
+                // Bildzeiten messen → Zeile „WAFFEN Wechselzeit“ (max ms, Bilder > 13,99 / > 33,3 ms) und waffen_wechsel_<stamp>.csv. Danach erst die Bilder.
+                var csv = new System.Text.StringBuilder("waffe;phase;bild;bild_ms\n");
                 foreach (var raw in mw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                 {
                     string id = raw.ToLowerInvariant();
                     if (!Craft.IsWeapon(id) || !Inventory.Defs.ContainsKey(id)) continue;
                     if (_player.Inv.Count(id) <= 0) _player.Inv.Add(id, 1);
                     var sw = System.Diagnostics.Stopwatch.StartNew(); double maxMs = 0; int ueber14 = 0, ueber33 = 0, n = 0;
-                    async System.Threading.Tasks.Task Messen(double s)
+                    async System.Threading.Tasks.Task Messen(double s, string phase)
                     {
                         double ende = _now + s;
                         while (_now < ende)
                         {
                             sw.Restart(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                             double ms = sw.Elapsed.TotalMilliseconds; n++; maxMs = Math.Max(maxMs, ms);
+                            csv.Append(System.FormattableString.Invariant($"{id};{phase};{n};{ms:0.00}\n"));
                             if (ms > 13.99) ueber14++; if (ms > 33.3) ueber33++;
                         }
                     }
                     _player.Equip(id);
-                    await Messen(1.5);
+                    await Messen(1.5, "wechsel");
                     _player.Rig.Swing();
-                    await Messen(1.5);
+                    await Messen(1.5, "schlag");
                     GD.Print($"WAFFEN Wechselzeit {id}: {n} Bilder, max {maxMs:0.0} ms, über 13,99 ms {ueber14}, über 33,3 ms {ueber33} (ohne Messbilder)");
                 }
+                System.IO.File.WriteAllText(System.IO.Path.Combine(res, $"waffen_wechsel_{stamp}.csv"), csv.ToString());
                 foreach (var raw in mw.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                 {
                     string id = raw.ToLowerInvariant();

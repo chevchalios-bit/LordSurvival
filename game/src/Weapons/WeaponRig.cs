@@ -345,6 +345,7 @@ public partial class WeaponRig : Node3D
     {
         float dt = Math.Min((float)delta, 0.05f);
         _time += dt;
+        Ego7WarmEnde();
         bool busy = Motion?.HandsBusy ?? false;
         _wantId = busy ? "\u0001" : (ItemProvider?.Invoke() is { } it && WeaponDefs.Has(it) ? it : "faust");
 
@@ -500,6 +501,27 @@ public partial class WeaponRig : Node3D
             if (!_scenes.ContainsKey(d.Modell)) _scenes[d.Modell] = GD.Load<PackedScene>(d.Modell);
         foreach (var (_, c) in _clips7) { _ap7.Play(c.name); _ap7.Seek(0.0, true); }
         _ap7.Stop(); _clip7 = null;
+        // Ober-QS 10.12. (Regel R, 44–48 ms beim ersten Wechsel, Upload): Arme7 und jedes Ego7-Modell in den ersten Bildern einmal
+        // sichtbar zeichnen, damit Netz-Upload und Shader-Varianten (Skin, Ich-Sicht-Material) vor dem ersten Wechsel fertig sind.
+        _warmNodes.Clear();
+        foreach (var d in WeaponDefs.All.Values.Where(d => d.Ego7 != null && !string.IsNullOrEmpty(d.Modell)))
+        {
+            if (_scenes[d.Modell]?.Instantiate<Node3D>() is not { } m) continue;
+            if (_anker7 != null) _anker7.AddChild(m); else _arms7.AddChild(m);
+            Prepare(m); SetVmFov(m, Ego7Fov); _warmNodes.Add(m);
+        }
+        _arms7.Visible = true; _warmFrames = 3;
+    }
+    private readonly List<Node3D> _warmNodes = new();
+    private int _warmFrames;
+    /// <summary>Nach dem Vorwärmen: Hilfsmodelle freigeben, Sichtbarkeit wieder nach aktueller Waffe.</summary>
+    private void Ego7WarmEnde()
+    {
+        if (_warmFrames <= 0 || --_warmFrames > 0) return;
+        foreach (var m in _warmNodes) m.QueueFree();
+        _warmNodes.Clear();
+        if (_arms7 != null) _arms7.Visible = Ego7Aktiv;
+        if (_arms != null) _arms.Visible = !Ego7Aktiv;
     }
 
     private static T FindChildOf<T>(Node n) where T : Node
