@@ -148,3 +148,4 @@ Archiv (wörtlich): bis 7.12. 05:45 Berlin `docs/archiv/QS_PRUEFBERICHT_bis_7-12
 - 10.12. 10:11Z main da0c52ba (1ad1eea7) MT_OK.
 - 10.12. 10:12Z Musterhaus 79761e6a Bild-QS FREI (Gartentür frei; P2 mehr Efeu abseits Öffnungen). Offen: Code-QS 79761e6a, Bau/Welt S18-Seitenbild.
 - 10.12. 10:19Z Musterhaus 79761e6a Bau/Welt R77b S18 FREI (Δh 1,53, eben, keine Stufe; P2 Hell-Dunkel-Grenze Gegenblick beim Welteinbau). Fehlt nur Code-QS.
+- 10.12. 10:21Z LP-20: TA zieht globale importer_defaults zurück (1024 macht Stoff weich, Normal-Maps headless BC1). Neuer Weg beauftragt: Asset-Thread exportiert Möbel-glb mit externen Texturen + eingecheckten .import (VRAM-komprimiert, BC5 Normal, 2048/1024), TA Laden in Hausnähe; Abnahme Code/Bild/Liste P ≤1.700 MB.
