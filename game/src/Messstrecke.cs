@@ -160,20 +160,24 @@ public partial class Main
                     string id = raw.ToLowerInvariant();
                     if (!Craft.IsWeapon(id) || !Inventory.Defs.ContainsKey(id)) continue;
                     if (_player.Inv.Count(id) <= 0) _player.Inv.Add(id, 1);
-                    var sw = System.Diagnostics.Stopwatch.StartNew(); double maxMs = 0; int ueber14 = 0, ueber33 = 0, n = 0;
+                    var sw = new System.Diagnostics.Stopwatch(); double maxMs = 0, letzt = 0; int ueber14 = 0, ueber33 = 0, n = 0;
                     async System.Threading.Tasks.Task Messen(double s, string phase)
                     {
                         double ende = _now + s;
                         while (_now < ende)
                         {
-                            sw.Restart(); await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                            double ms = sw.Elapsed.TotalMilliseconds; n++; maxMs = Math.Max(maxMs, ms);
+                            // Bildzeit = Abstand der Bildsignale; die Uhr läuft durch und wird vor Equip/Swing gesetzt (Code-QS P2:
+                            // die Equip-/Swing-Arbeit gehört ins erste gemessene Bild)
+                            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                            double jetzt = sw.Elapsed.TotalMilliseconds, ms = jetzt - letzt; letzt = jetzt; n++; maxMs = Math.Max(maxMs, ms);
                             csv.Append(System.FormattableString.Invariant($"{id};{phase};{n};{ms:0.00}\n"));
                             if (ms > 13.99) ueber14++; if (ms > 33.3) ueber33++;
                         }
                     }
+                    sw.Restart(); letzt = 0;   // vor Equip: Equip-Zeit liegt im ersten Bild
                     _player.Equip(id);
                     await Messen(1.5, "wechsel");
+                    // Swing ohne Neustart: die Uhr läuft seit dem letzten Bildsignal, Swing-Arbeit zählt ins erste Schlagbild
                     _player.Rig.Swing();
                     await Messen(1.5, "schlag");
                     GD.Print($"WAFFEN Wechselzeit {id}: {n} Bilder, max {maxMs:0.0} ms, über 13,99 ms {ueber14}, über 33,3 ms {ueber33} (ohne Messbilder)");
