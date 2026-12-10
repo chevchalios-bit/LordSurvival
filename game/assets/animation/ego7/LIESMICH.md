@@ -66,3 +66,20 @@ Axt und Hammer sind im 7DtD-Original EINHÄNDIG geführt (linke Hand nicht am St
 - Gewichte vom 7DtD-Netz übernommen, getrennt je Körperteil (Finger bluten nicht in Nachbarfinger), inkl. ForeArmRoll1–4/Wrist-/Elbow-Deformer.
 - Werkzeug tools/animation/arm7/haut7.py (+ HAUT= für bau7_paket.py). Tangenten erzeugt Godot beim Import.
 Prüfbilder: bilder/animation-nahkampf/7dtd_1zu1_paket/tafel_v21_ich.jpg, tafel_v21_seite.jpg.
+
+## Nachtrag 10.12. ~15:35: Item-Versatz aus items.bundle (Lord-Freigabe 15:11)
+Quelle: items.bundle (SHA256 0A68F527…8D7A), Prefabs clubWoodPrefab, bat_Prefab, machetePrefab, fireaxe_ironPrefab, ironSledgehammerPrefab, pipeBatonPrefab, wrenchPrefab.
+- Ergebnis: Alle Prefab-Wurzeln und LOD-Knoten haben Position 0, Drehung 0, Maßstab 1. Der Versatz zu RightWeapon ist also die IDENTITÄT. Der Griffpunkt ist der Ursprung des Waffenmodells.
+- Einbau: Waffenmodell als Kind von RightWeapon7 mit Einheitstransform. Die Spiegelung Unity→glTF steckt schon im Knoten RightWeapon7.
+- Bezugsmodelle (ROT, nur zum Ausrichten, nicht ins Spiel): waffen7/w7_<Waffe>.glb, Ecken bereits im RightWeapon7-Rahmen.
+- Rahmen je Waffe (glTF, Meter; Y = Stielachse, Ursprung = Griff):
+  - Club: Y -0.049..0.560 m, X -0.066..0.061, Z -0.064..0.064, breitester Teil (Kopf/Klinge) bei Y 0.33
+  - Bat: Y -0.121..0.686 m, X -0.029..0.029, Z -0.029..0.029, breitester Teil (Kopf/Klinge) bei Y 0.50
+  - Machete: Y -0.073..0.418 m, X -0.009..0.009, Z -0.034..0.077, breitester Teil (Kopf/Klinge) bei Y -0.01
+  - Axe: Y -0.649..0.379 m, X -0.028..0.024, Z -0.168..0.156, breitester Teil (Kopf/Klinge) bei Y 0.30
+  - SledgeHammer: Y -0.613..0.443 m, X -0.051..0.051, Z -0.147..0.147, breitester Teil (Kopf/Klinge) bei Y 0.36
+  - PipeBaton: Y -0.128..0.094 m, X -0.033..0.037, Z -0.149..0.461, breitester Teil (Kopf/Klinge) bei Y -0.10
+  - Wrench: Y -0.100..0.545 m, X -0.030..0.032, Z -0.058..0.100, breitester Teil (Kopf/Klinge) bei Y 0.50
+- Achtung PipeBaton: Die Längsachse liegt auf +Z, nicht auf Y (Tonfa-Griff quer).
+- Damit eigene Modelle passen: Ursprung auf den Griffpunkt des Bezugsmodells legen und die Achsen gleich ausrichten. Danach ist kein Faust-Stielrahmen (Waffe7R) mehr nötig.
+Prüfbilder: bilder/animation-nahkampf/7dtd_1zu1_paket/tafel_w7_ich.jpg, tafel_w7_seite.jpg.
