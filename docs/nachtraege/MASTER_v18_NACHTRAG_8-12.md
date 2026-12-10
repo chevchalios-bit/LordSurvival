@@ -121,3 +121,26 @@ Straßen werden wie in 7 Days aus dem Gelände mit Textur erzeugt, keine eigenen
 - Wohn-/Kleingebäude: Geschoss zu Geschoss 4 Blöcke = 3 Blöcke lichte Raumhöhe + 1 Block Decke (Platz für Balkenlage, Lampen, Leitungen). Ersetzt EG+3,25 aus MASSSTAB 3.2. Treppen über 4 Blöcke Steigung; Musterhaus, Treppen, Fassaden anpassen. Lord 16:17: gilt ebenso für alle Gebäudearten (Läden, Höfe, Großbauten): Geschosshöhe nach Art und Stil, angelehnt ans Vorbild, mit Decke im Blockraster.
 - Lord 16:16 Ergänzung: Geschosshöhe darf je Haus variieren (4 Blöcke = Regelfall, keine starre Pflicht; z.B. 4–5 wie im Vorbild). Innerhalb eines Hauses stimmig (Treppe passt, Fassade/Fenster sauber). Lord 16:16: Geschosshöhe passt zum Stil des Hauses (z.B. Altbau/Villa höher, schlichtes Siedlungshaus niedriger); unpassend zum Stil = P1 (Bildvergleich mit Vorbild).
 - Prüfung Liste M: Raum unter 3 Blöcken lichte Höhe in Wohnräumen, Treppe passt nicht zur Geschosshöhe oder unstimmige Geschosse = P1; Variation zwischen Häusern ist erwünscht (S-Vielfalt).
+
+## S14 Kamine und Anbauten verdecken keine Öffnungen (Lord 10.12., FESTE REGEL, BAUANLEITUNG §12)
+- Kamine, Schornsteine, Anbauten, Vordächer usw. dürfen keine Fenster, Türen oder Läden verdecken oder anschneiden. Verstoß = P1 (Bau/Welt + Bild-QS, Draufsicht und Fassadenbild). Offen: Musterhaus-Rückgiebel (zurückgestellt, Gameplay-Loop zuerst).
+
+## S15 Vielfalt der Zufallswelt (Lord 10.12., FESTE REGEL)
+- Zufallswelt, Landschaft und Gebäude unterscheiden sich sehr stark voneinander (je Seed und innerhalb einer Welt).
+- Gebäude dürfen sich wiederholen, gleiche Gebäude aber nicht nah beieinander (Mindestabstand im Generator, Test). Von möglichst vielen Gebäuden möglichst viele Varianten (Fassade, Grundriss, Einrichtung, Zustand).
+- Prüfung: 2 Seeds vergleichen (S-Vielfalt); gleiches Gebäude im Sichtbereich/Nachbargrundstück = P1.
+
+## S16 Vorgemerkt für später (Lord 10.12., Roadmap)
+- Weltgrößen 6K, 8K, 10K, 12K, 16K wählbar, ohne FPS-Verlust (Liste P gilt je Größe).
+- Obstbäume mit Früchten, mit E durchsuchbar; Bäume bleiben fällbar.
+- Wasser-Meilenstein Januar: Regen läuft sichtbar von Dächern und Dachrinnen ab; Regentonne unter dem Fallrohr sammelt Wasser, abgekocht = Trinkwasser. Keine echte Fluidsimulation.
+
+## S17 Arbeitsregeln aus der Projekt-Memory (Stand 10.12., gesammelt)
+- Rangfolge: Lord > Undead Legacy (Rezepte, Beute, EXP, Skills, UI) > 7 Days > Rest. Master strikt, Abweichung nur auf Lords Wunsch (Ober-QS trägt am selben Tag nach). Optik „wie 7 Days, nur realistischer“, KI-Zielbilder lordsurvival/referenz/optik_ziel/.
+- Nur Gratis-Assets, keine Käufe; Lizenzen in docs/LIZENZEN*.md.
+- Gebäude nur aus Blöcken, stark ans Vorbild angelehnt, nicht kopiert; Zustände heil/zerstört/völlig zerstört; Grundriss passt zum Haus; Möbel im Blockraster (Doppelbett 2×2); Wandmöbel an Wänden; Zäune geschlossen, nichts schwebt; Tür/Einfahrt zur Straße; Kamine um 1×1-Feuerzelle; Geschoss Regelfall 4 Blöcke (3+1), je Stil variabel; 7-Days-POI-Auswertung = Richtwerte. Kollision nach Form. Straßen = Geländetextur. Welt stark überwuchert, viel Streugut.
+- Leistung: 144 echte FPS, Hordennacht ≥100 Zombies mit Zerstörung/Fallen (Standard 64 je Spieler, max 150), keine Ruckler, LOD/Culling für alles, Polygone nur ohne sichtbaren Verlust reduzieren; alles einstellbar (Effekte einzeln in Stufen). PC-Leistungsläufe 1× täglich gebündelt + 3-Uhr-Nachtlauf.
+- Ablauf: Endfreigabe nur Ober-QS, danach Merge auf main ohne Push-Ja (S8); Musterhaus/Lord-Abnahmen weiter mit Lords Ja. Vor jedem main-Merge volle Testsuite nach frischem Import (seit 10.12.).
+- Discord: jede ENDFREIGABE-Bildrunde sofort an Lords Kanal, Betatest-/Leistungstest-Bilder als „ungeprüft“ gekennzeichnet; nie Referenz-/Fremdspielbilder.
+- Token sparen: QS nur bei Abgabe, 2–3 Prüfbilder je Abgabe, Lord-Updates alle 2–3 h gesammelt (Dringendes sofort); Vollgas nur auf Lords Wort mit Endzeit. Lord 10.12. 07:55: vorerst nur Arbeit für den Gameplay-Loop.
+- Stand 10.12.: Musterhaus von Lord abgenommen und auf main (#88 + Deko #63); Grundgerüst-Abnahme am PC ab 10.12.
