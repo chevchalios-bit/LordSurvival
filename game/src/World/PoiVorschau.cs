@@ -122,7 +122,7 @@ public partial class PoiVorschau : Node3D
     private static MeshInstance3D Figur(Vector2 at, float y)
     {
         var mat = new StandardMaterial3D { AlbedoColor = new Color(0.85f, 0.45f, 0.15f), Roughness = 0.8f };
-        return new MeshInstance3D { Mesh = new CapsuleMesh { Height = 1.8f, Radius = 0.23f, Material = mat }, Position = new Vector3(at.X, y + 0.9f, at.Y), Name = "Massstab_180" };
+        return new MeshInstance3D { Mesh = new CapsuleMesh { Height = 1.8f, Radius = 0.23f, Material = mat }, Position = new Vector3(at.X, y + 0.9f, at.Y), Name = "Massstab_180", Visible = System.Environment.GetEnvironmentVariable("LS_POI_OHNE_FIGUR") != "1" };   // Abnahmebilder für Lord ohne Figur
     }
 
     public override void _Ready()
