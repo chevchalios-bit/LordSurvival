@@ -33,3 +33,19 @@ game/assets/moebel_muster/*.png
 game/assets/moebel_muster/*.jpg
 game/assets/moebel_muster/*.png.import
 game/assets/moebel_muster/*.jpg.import
+
+# Ausgaben/Ablage auf Lords PC (10.12., 2.412 ungetrackte Dateien geprüft: nur Erzeugtes, kein eigener Code)
+# Godot-uid-Dateien werden nicht eingecheckt (Projektregel); bereits versionierte bleiben versioniert
+*.uid
+# Godot-Importdateien der erzeugten UI-Bilder (Formenmenü-Vorschauen, Studio-Texturen)
+game/assets/ui/formen/*.webp.import
+game/assets/ui/studio/*.png.import
+# Testausgaben (testbericht_M1.md und karte_LORD-16.png bleiben versioniert)
+tests/results/
+# Projektablage, Zwischenstände und Quellen der Threads auf dem PC
+/_projektablage/
+/_deko_webp/
+/assets/animation_quellen/
+/AGENTS.md
+/UEBERGABE.md
+/CLAUDE_alt_*.md
