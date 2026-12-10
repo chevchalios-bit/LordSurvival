@@ -2214,7 +2214,7 @@ public partial class Main : Node3D
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_form"))) { _bDoor = null; _bShape = (BShape)(((int)_bShape + 1) % Blocks.Count); return; }
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_kippen"))) { _bRot = Blocks.NextUp(_bRot); return; }
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_spiegeln"))) { _bRot = Blocks.ToggleMirror(_bRot); return; }
-            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_material"))) { _bMat = (BMat)(((int)_bMat + 1) % System.Enum.GetValues<BMat>().Length); return; }
+            if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_material"))) { _bMat = BaseBuilder.PlayerMats[(System.Array.IndexOf(BaseBuilder.PlayerMats, _bMat) + 1) % BaseBuilder.PlayerMats.Length]; return; }
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_drehen"))) { _bRot = Blocks.NextYaw(_bRot); return; }
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_rueckbau"))) { BuildAction(true); return; }
             if (e.IsActionPressed(LordSurvival.Core.SN.S("bau_reparieren"))) { BuildAction(false); return; }

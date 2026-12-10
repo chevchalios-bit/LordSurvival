@@ -16,7 +16,7 @@ namespace LordSurvival.World;
 internal static class Umfeld
 {
     public static bool Applies(WorldGen w, Building b) =>
-        w.Cfg.AtLeast("ls-gen-3.1") && b.Kind is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation && b.Yard.Size == Vector2.Zero;
+        w.Cfg.AtLeast("ls-gen-3.1") && b.Kind is BuildingKind.House or BuildingKind.Hut or BuildingKind.GasStation && b.Yard.Size == Vector2.Zero && Musterhaus.Target != b;
 
     /// <summary>Alles zusammen für Wohnhaus, Hütte, Tankstelle (vor Settle aufrufen, der Zaun besteht aus Blöcken).</summary>
     public static void Apply(WorldGen w, Building b, Plan p)
@@ -100,6 +100,13 @@ internal static class Umfeld
         {
             var face = o.Pos + o.Out * 0.16f;
             bool alongX = MathF.Abs(o.Out.Y) > 0.5f;
+            if (DekoModelle.Has("Brett vernagelt"))
+            {
+                // Modell deckt das ganze Fenster (Deko-Satz): eins je Fenster, mittig in der Tiefe → halbe Tiefe vor die Wand
+                var at1 = face + o.Out * 0.02f;
+                u.P.Props.Add((new Vector3(at1.X, u.P.Yg + 1.5f, at1.Y), alongX ? new Vector3(1.0f, 1.0f, 0.03f) : new Vector3(0.03f, 1.0f, 1.0f), "Brett vernagelt", Mat.Wood));
+                continue;
+            }
             int n = u.R.Int(2, 4);
             for (int i = 0; i < n; i++)
             {
