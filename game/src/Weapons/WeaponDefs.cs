@@ -31,6 +31,8 @@ public sealed class WeaponDef
     public Vector3[] VmKurve;
     /// <summary>Drehung der Schlaghand um die Unterarmachse im Schwungclip (Grad), damit die Finger in der Ich-Sicht den Griff sichtbar umschließen.</summary>
     public float ClipUnterarm;
+    /// <summary>Lord 10.12.: Drehung des ganzen rechten Unterarms um seine Achse (Grad), Hand und Waffe folgen, Handgelenk bleibt gerade.</summary>
+    public float ClipUnterarmKnochen;
     /// <summary>Optional: Kippen der Schlaghand am Handgelenk um eine Achse im Kameraraum [x, y, z, Grad], nach clip_unterarm.
     /// Zusammen mit clip_unterarm liegt so der Handrücken zum Auge und der Stiel bleibt in Schlagrichtung.</summary>
     public float[] ClipKipp;
@@ -100,7 +102,7 @@ public static class WeaponDefs
             if (e.TryGetProperty("kick", out var kk) && kk.GetArrayLength() == 2) d.Kick = new Vector2(kk[0].GetSingle(), kk[1].GetSingle());
             if (e.TryGetProperty("schwung_clip", out var sc) && sc.ValueKind == JsonValueKind.String)
             {
-                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.VmNicken = Num(e, "vm_nicken", 0f); d.ClipUnterarm = Num(e, "clip_unterarm", 0f); d.ClipStielDreh = Num(e, "clip_stiel_dreh", 0f); d.RuheClip = e.TryGetProperty("ruhe_clip", out var rcj) && (rcj.ValueKind == JsonValueKind.True || rcj.ValueKind == JsonValueKind.String); d.RuheClipName = rcj.ValueKind == JsonValueKind.String ? rcj.GetString() : null; d.FingerClip = e.TryGetProperty("finger_clip", out var fcj) && fcj.ValueKind == JsonValueKind.True; d.ZiehenClip = e.TryGetProperty("ziehen_clip", out var zcj) ? zcj.GetString() : null; d.WegsteckenClip = e.TryGetProperty("wegstecken_clip", out var wcj) ? wcj.GetString() : null; if (e.TryGetProperty("griff_quer", out var gqj) && gqj.ValueKind == JsonValueKind.Array) d.GriffQuer = new Vector2(gqj[0].GetSingle(), gqj[1].GetSingle()); if (e.TryGetProperty("griff_mitte", out var gmj) && gmj.ValueKind == JsonValueKind.Array) d.GriffMitte = new Vector3(gmj[0].GetSingle(), gmj[1].GetSingle(), gmj[2].GetSingle());
+                d.SchwungClip = sc.GetString(); d.VmVersatz = Vec(e, "vm_versatz", Vector3.Zero); d.VmNicken = Num(e, "vm_nicken", 0f); d.ClipUnterarm = Num(e, "clip_unterarm", 0f); d.ClipUnterarmKnochen = Num(e, "clip_unterarm_knochen", 0f); d.ClipStielDreh = Num(e, "clip_stiel_dreh", 0f); d.RuheClip = e.TryGetProperty("ruhe_clip", out var rcj) && (rcj.ValueKind == JsonValueKind.True || rcj.ValueKind == JsonValueKind.String); d.RuheClipName = rcj.ValueKind == JsonValueKind.String ? rcj.GetString() : null; d.FingerClip = e.TryGetProperty("finger_clip", out var fcj) && fcj.ValueKind == JsonValueKind.True; d.ZiehenClip = e.TryGetProperty("ziehen_clip", out var zcj) ? zcj.GetString() : null; d.WegsteckenClip = e.TryGetProperty("wegstecken_clip", out var wcj) ? wcj.GetString() : null; if (e.TryGetProperty("griff_quer", out var gqj) && gqj.ValueKind == JsonValueKind.Array) d.GriffQuer = new Vector2(gqj[0].GetSingle(), gqj[1].GetSingle()); if (e.TryGetProperty("griff_mitte", out var gmj) && gmj.ValueKind == JsonValueKind.Array) d.GriffMitte = new Vector3(gmj[0].GetSingle(), gmj[1].GetSingle(), gmj[2].GetSingle());
                 if (e.TryGetProperty("clip_kipp", out var ck) && ck.ValueKind == JsonValueKind.Array && ck.GetArrayLength() == 4)
                     d.ClipKipp = ck.EnumerateArray().Select(x => x.GetSingle()).ToArray();
                 if (e.TryGetProperty("vm_kurve", out var vk) && vk.ValueKind == JsonValueKind.Array)

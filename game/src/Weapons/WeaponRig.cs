@@ -755,6 +755,7 @@ public partial class WeaponRig : Node3D
     private Transform3D _armsRest;
     // Prüfhilfen der Vorschau (LS_VM "x,y,z", LS_VM_NICK Grad): einmal gelesen, nicht pro Bild
     private static float[] EnvFloats(string name) => OS.GetEnvironment(name) is { Length: > 0 } v ? v.Split(',').Select(x => float.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray() : null;
+    private static readonly float? UnterarmKnochenTest = OS.GetEnvironment("LS_UA_KNOCHEN") is { Length: > 0 } uk ? float.Parse(uk, System.Globalization.CultureInfo.InvariantCulture) : null;
     private static readonly float? ClipDrehTest = OS.GetEnvironment("LS_CLIP_DREH") is { Length: > 0 } cd ? float.Parse(cd, System.Globalization.CultureInfo.InvariantCulture) : null;
     private static readonly float[] KippTest = EnvFloats("LS_CLIP_KIPP");
     /// <summary>Griffsuche im Test (WaffenTest.GriffSuche), sonst null.</summary>
@@ -920,6 +921,19 @@ public partial class WeaponRig : Node3D
         // Bild-QS 8.12. (P1): Hand um die Unterarmachse drehen (Pronation) und am Handgelenk kippen, damit in der
         // Ich-Sicht Handrücken und umschließende Finger vor dem Stiel liegen statt der offenen Handfläche. Die Waffe folgt der Hand.
         // Code-QS: bei vollem Clipgewicht nur ein Skelett-Update je Bild; Elternknochen der Hand statt Annahme „Unterarm“.
+        // Lord 10.12. (Hand am Stiel geschlossen): ganzen Unterarm um seine Achse drehen (Pronation im Unterarm statt im Handgelenk),
+        // Hand und Waffe folgen; Handgelenk bleibt gerade, Verwindung liegt am Ellbogen außerhalb des Bildes.
+        float uaDreh = (UnterarmKnochenTest ?? Def.ClipUnterarmKnochen) * w;
+        if (uaDreh != 0f)
+        {
+            _sk.ForceUpdateAllBoneTransforms();
+            int uaLb = _ik.R.Low, uaLp = _sk.GetBoneParent(uaLb);
+            var uaLG = _sk.GetBoneGlobalPose(uaLb); var uaHG = _sk.GetBoneGlobalPose(_ik.R.Hand);
+            var uaLpG = uaLp >= 0 ? _sk.GetBoneGlobalPose(uaLp) : Transform3D.Identity;
+            var uaNb = new Basis((uaHG.Origin - uaLG.Origin).Normalized(), Mathf.DegToRad(uaDreh)) * uaLG.Basis;
+            _sk.SetBonePoseRotation(uaLb, (uaLpG.Basis.Inverse() * uaNb).GetRotationQuaternion());
+            _sk.ForceUpdateAllBoneTransforms();
+        }
         float dreh = (SucheDreh ?? ClipDrehTest ?? Def.ClipUnterarm) * w;
         var kipp = SucheKipp ?? KippTest ?? Def.ClipKipp;
         bool handDreh = dreh != 0f || (kipp is { Length: 4 } && kipp[3] != 0f && w > 0f);
