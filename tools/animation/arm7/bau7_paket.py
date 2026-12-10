@@ -149,6 +149,13 @@ for cn in CLIPS:
             for n in wurz: l[n]=V@l[n]
     anims.append((cn,ts-ts[0],fr))
     print(cn,len(ts),'Bilder', 'Dauer',round(dauer,3))
+if os.environ.get('BIND'):
+    bw_={n:np.linalg.inv(S@np.array(m)@S) for n,m in zip(SK['bones'],SK['bindposes'])}
+    Lb={}
+    for n in order:
+        e=ELT[n]; Gn=bw_.get(n,np.eye(4)); Ge=bw_.get(e,np.eye(4)) if e else np.eye(4)
+        Lb[n]=Gn if (e is None or e not in ASK) else np.linalg.inv(Ge)@Gn
+    anims.append(('FP_Club_Bind',np.array([0,1/60]),[Lb,Lb]))
 rest=anims[0][2][0]
 # ---- glb schreiben
 j0,acc=glbio.lies(Q+'arme/FP_ARM_M.glb')
@@ -182,7 +189,7 @@ for n in order:
 mesh_node=len(nodes); nodes.append({'name':'FP_ARM_M_rot','mesh':0,'skin':0}); nodes[0]['children'].append(mesh_node)
 gl={'asset':{'version':'2.0','generator':'bau7_paket.py (7DtD 1:1, ROT: Vanilla 7 Days to Die, nur privat)'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':nodes,
     'meshes':[{'name':'FP_ARM_M','primitives':[{'attributes':{'POSITION':aP,'NORMAL':aN,'TEXCOORD_0':aUV,'JOINTS_0':aJ,'WEIGHTS_0':aW},'indices':aI,'material':0}]}],
-    'materials':[{'name':'haut7','pbrMetallicRoughness':{'baseColorFactor':[0.72,0.55,0.45,1],'metallicFactor':0,'roughnessFactor':0.6}}] if not HAUT else [json.loads(str(hz['mat']))],
+    'materials':[{'name':'haut7','pbrMetallicRoughness':{'baseColorFactor':[0.72,0.55,0.45,1],'metallicFactor':0,'roughnessFactor':0.6}}] if not HAUT else [dict(json.loads(str(hz['mat'])),alphaMode='OPAQUE')],
     'skins':[{'joints':[idx[b] for b in BONES],'inverseBindMatrices':aIBM,'skeleton':idx['Origin']}],'animations':[]}
 for cn,ts,fr in anims:
     at=put(ts.astype(np.float32),'SCALAR',5126,mm=True)
