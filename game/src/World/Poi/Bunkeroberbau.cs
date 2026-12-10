@@ -83,6 +83,7 @@ public static class Bunkeroberbau
         // Hauptbau ab j = 2, davor ein Windfang 4 × 2 vor der Doppeltür (Gliederung, Schleuse)
         bau.Fluegelrect(0, 2, W, D, 0, S);
         bau.Fluegelrect(ic - 1, 0, ic + 2, 2, 0, 1);
+        bau.WandI(2, ic - 1, ic + 2, 0);   // Wandlinie zwischen Windfang und Halle (Sturz über dem Durchgang, G = 4)
         bau.Oeffnung(ic, 2, 0, Grossbau.Op.Durchgang); bau.Oeffnung(ic + 1, 2, 0, Grossbau.Op.Durchgang);
         R(ic, 1, ic + 1, 1, 0, "Windfang");
         int n0 = nebenRechts ? wi + 1 : 1, n1 = nebenRechts ? W - 1 : wi - 1;

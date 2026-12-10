@@ -17,6 +17,9 @@ namespace LordSurvival.World;
 /// </summary>
 public static class Grossbau
 {
+    /// <summary>Geschosshöhe in Blöcken (BAUANLEITUNG §11, Lord 9.12. S13): 3 Blöcke lichte Höhe + 1 Block Decke, wie das Musterhaus.</summary>
+    public const int G = 4;
+
     /// <summary>Anmeldung (Poi/Arten.cs): je Art ein Entwurf über diesen Baukasten, Planung im Generator (Höhe) und Öffnungen (Haupteingang).</summary>
     /// <summary>Zufallsstrom des Entwurfs allein aus dem Bauplatz: Planung im Generator (Daten für die Gegner-KI) und Bau sehen denselben Grundriss.</summary>
     public static Rng EntwurfRng(Building b, ulong art) => new Rng(Rng.Mix((ulong)(long)MathF.Round(b.Center.X * 2) * 0x9E3779B1UL ^ (ulong)(long)MathF.Round(b.Center.Y * 2), art));
@@ -24,21 +27,21 @@ public static class Grossbau
     internal static void Police(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Polizeiwache.Entwurf(b, p, EntwurfRng(b, 0x9011)), r);
     internal static void PolicePlan(WorldGen w, Settlement s, Building b, Rng r)
     {
-        b.Height = PoiBlocks.StoreyCells * Polizeiwache.Grundform(b).geschosse;
+        b.Height = G * Polizeiwache.Grundform(b).geschosse;
         b.Gross = Daten(b, Polizeiwache.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x9011)));
     }
     internal static void PoliceOpenings(Building b, Rng r) => Polizeiwache.Oeffnungen(b);
     internal static void FireStation(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Feuerwache.Entwurf(b, p, EntwurfRng(b, 0xF1E)), r);
     internal static void FireStationPlan(WorldGen w, Settlement s, Building b, Rng r)
     {
-        b.Height = PoiBlocks.StoreyCells * Feuerwache.Hoehe;
+        b.Height = G * Feuerwache.Hoehe;
         b.Gross = Daten(b, Feuerwache.Entwurf(b, NewPlan(b), EntwurfRng(b, 0xF1E)));
     }
     internal static void FireStationOpenings(Building b, Rng r) => Feuerwache.Oeffnungen(b);
     internal static void School(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Schule.Entwurf(b, p, EntwurfRng(b, 0x5C4)), r);
     internal static void SchoolPlan(WorldGen w, Settlement s, Building b, Rng r)
     {
-        b.Height = PoiBlocks.StoreyCells * Schule.Grundform(b).geschosse;
+        b.Height = G * Schule.Grundform(b).geschosse;
         b.Gross = Daten(b, Schule.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x5C4)));
     }
 
@@ -48,7 +51,7 @@ public static class Grossbau
         b.ZombieArt = bau.ZombieArt;
         var p = NewPlan(b);
         var L = new Lage(p, b.DoorSide);
-        var d = new GrossbauDaten { StoreyY = Enumerable.Range(0, bau.Geschosse).Select(s => (float)(p.Yg + PoiBlocks.StoreyCells * s)).ToArray() };
+        var d = new GrossbauDaten { StoreyY = Enumerable.Range(0, bau.Geschosse).Select(s => (float)(p.Yg + G * s)).ToArray() };
         foreach (var raum in bau.Raeume)
         {
             if (raum.Art is "Treppe" or "Turm") continue;
@@ -156,21 +159,21 @@ public static class Grossbau
     internal static void Hospital(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Krankenhaus.Entwurf(b, p, EntwurfRng(b, 0x4B4)), r);
     internal static void HospitalPlan(WorldGen w, Settlement s, Building b, Rng r)
     {
-        b.Height = PoiBlocks.StoreyCells * Krankenhaus.Grundform(b).geschosse;
+        b.Height = G * Krankenhaus.Grundform(b).geschosse;
         b.Gross = Daten(b, Krankenhaus.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x4B4)));
     }
     internal static void HospitalOpenings(Building b, Rng r) => Krankenhaus.Oeffnungen(b);
     internal static void Prison(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Gefaengnis.Entwurf(b, p, EntwurfRng(b, 0x6EF)), r);
     internal static void PrisonPlan(WorldGen w, Settlement s, Building b, Rng r)
     {
-        b.Height = PoiBlocks.StoreyCells * Gefaengnis.Grundform(b).geschosse;
+        b.Height = G * Gefaengnis.Grundform(b).geschosse;
         b.Gross = Daten(b, Gefaengnis.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x6EF)));
     }
     internal static void PrisonOpenings(Building b, Rng r) => Gefaengnis.Oeffnungen(b);
     internal static void MilitaryBase(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Militaer.Entwurf(b, p, EntwurfRng(b, 0x31A)), r);
     internal static void MilitaryBasePlan(WorldGen w, Settlement s, Building b, Rng r)
     {
-        b.Height = PoiBlocks.StoreyCells * Militaer.Grundform(b).geschosse;
+        b.Height = G * Militaer.Grundform(b).geschosse;
         b.Gross = Daten(b, Militaer.Entwurf(b, NewPlan(b), EntwurfRng(b, 0x31A)));
     }
     internal static void MilitaryBaseOpenings(Building b, Rng r) => Militaer.Oeffnungen(b);
@@ -178,7 +181,7 @@ public static class Grossbau
     internal static void BunkerTop(WorldGen w, Building b, PoiBlocks.Plan p, Rng r) => Realize(w, b, p, Bunkeroberbau.Entwurf(b, p, EntwurfRng(b, 0xB0B), BunkerVon(w, b)), r);
     internal static void BunkerTopPlan(WorldGen w, Settlement s, Building b, Rng r)
     {
-        b.Height = PoiBlocks.StoreyCells * Bunkeroberbau.Grundform(b).geschosse;
+        b.Height = G * Bunkeroberbau.Grundform(b).geschosse;
         b.Gross = Daten(b, Bunkeroberbau.Entwurf(b, NewPlan(b), EntwurfRng(b, 0xB0B), BunkerVon(w, b)));
     }
     internal static void BunkerTopOpenings(Building b, Rng r) => Bunkeroberbau.Oeffnungen(b);
@@ -357,7 +360,7 @@ public static class Grossbau
         public readonly List<(Rect2 rect, int s, Raum raum)> Raeume = new();
         public readonly List<(int x, int y, int z, BMat m)> Schutt = new();
         public readonly List<((int x, int z, int s), (int x, int z, int s))> Laeufe = new();
-        public int Y(int s) => P.Yg + PoiBlocks.StoreyCells * s;
+        public int Y(int s) => P.Yg + G * s;
     }
 
     public static void Realize(WorldGen w, Building b, PoiBlocks.Plan p, Bau bau, Rng r)
@@ -386,7 +389,7 @@ public static class Grossbau
         Schlaefer(c);
         PoiBlocks.Settle(p);
         for (int seite = 0; seite < 4; seite++)
-            p.Fassaden.Add(new PoiBlocks.Fassade { Seite = seite, Mat = bau.Wand, Achse = bau.FensterJe, Versatz = bau.FensterVersatz, Bruestung = 1f, Sturz = 2f, GeschossHoehe = PoiBlocks.StoreyCells, Geschosse = c.S });
+            p.Fassaden.Add(new PoiBlocks.Fassade { Seite = seite, Mat = bau.Wand, Achse = bau.FensterJe, Versatz = bau.FensterVersatz, Bruestung = 1f, Sturz = 2f, GeschossHoehe = G, Geschosse = c.S });
         Letzte = new Info { Form = bau.Form, EndTabelle = bau.EndTabelle, Geschosse = c.S, Fp = c.Fp, Aussen = c.Aussen, Innen = c.Innen, Ops = c.Ops, Raeume = c.Raeume, Frei = c.Frei, Laeufe = c.Laeufe };
     }
 
@@ -504,7 +507,7 @@ public static class Grossbau
         {
             var ex = c.Aussen[s]; var inn = c.Innen[s];
             // Belegung je Höhe (dy 0..2): welche Wandzellen dort einen Wandkörper haben
-            for (int dy = 0; dy < 3; dy++)
+            for (int dy = 0; dy < G; dy++)
             {
                 int y = c.Y(s) + dy;
                 var solid = new HashSet<(int, int)>();
@@ -514,8 +517,8 @@ public static class Grossbau
                     bool open = op switch
                     {
                         Op.Tuer or Op.Doppeltuer or Op.Durchgang or Op.Gittertuer => dy < 2,
-                        Op.Tor => true,
-                        Op.TorOben => dy == 0,
+                        Op.Tor => dy < 3 || (c.Ops.TryGetValue((k.Item1, k.Item2, s + 1), out var ob) && ob == Op.TorOben),   // 4-m-Tor reicht durch die Deckenlage
+                        Op.TorOben => false,
                         _ => false,
                     };
                     if (!open) solid.Add(k);
@@ -524,7 +527,7 @@ public static class Grossbau
                 {
                     bool outer = ex.Contains((x, z));
                     var op = c.Ops.TryGetValue((x, z, s), out var o) ? o : Op.KeinFenster;
-                    var m = op == Op.TorOben || (outer && UeberTor(c, x, z, s)) ? BMat.Stahlbeton : outer ? c.Bau.Wand : FlurSeite(c, x, z, s) ? c.Bau.FlurWand : c.Bau.InnenWand;   // Torsturz und Wand darüber tragen bis 5 Zellen
+                    var m = op == Op.TorOben || (op == Op.Tor && dy == 3) || (outer && UeberTor(c, x, z, s)) ? BMat.Stahlbeton : outer ? c.Bau.Wand : FlurSeite(c, x, z, s) ? c.Bau.FlurWand : c.Bau.InnenWand;   // Torsturz und Wand darüber tragen bis 5 Zellen
                     bool alongX = solid.Contains((x - 1, z)) || solid.Contains((x + 1, z)) || ex.Contains((x - 1, z)) || inn.Contains((x - 1, z)) || inn.Contains((x + 1, z)) || ex.Contains((x + 1, z));
                     int rotStraight = alongX ? 0 : 1;
                     if (op is Op.Fenster or Op.Schaufenster && outer)
@@ -565,26 +568,32 @@ public static class Grossbau
             var dv = c.L.Richtung(t.Di, t.Dj); var de = c.L.Richtung(t.Ei, t.Ej);
             var a0 = c.L.Zelle(t.I, t.J);
             (int x, int z) At(int col, int v) => (a0.x + de.x * col + dv.x * v, a0.z + de.z * col + dv.z * v);
+            // Gegenläufig wie bisher, je Geschoss 4 Steigungen (G = 4, Musterhaus): 3 Stufenblöcke in Spalte A bzw. B, Podest am Laufende auf 2 m,
+            // ein Stufenblock quer in der Mittelspalte, Austritt in der Gegenspalte am selben Ende (dort beginnt der nächste Lauf).
             for (int s = t.S0; s < t.S1; s++)
             {
-                int k = s - t.S0;
-                int col = k % 2 == 0 ? 0 : 2;
+                int k = s - t.S0, y = c.Y(s);
+                int col = k % 2 == 0 ? 0 : 2, oc = 2 - col, vEnd = k % 2 == 0 ? 4 : 0;
                 int rise = k % 2 == 0 ? Rise(dv.x, dv.z) : Rise(-dv.x, -dv.z);
                 for (int st = 0; st < 3; st++)
                 {
                     int v = k % 2 == 0 ? 1 + st : 3 - st;
                     var q = At(col, v);
-                    Put(p, q.x, c.Y(s) + st, q.z, tr3, BMat.Beton, rise, PoiBlocks.Part.Fundament);
-                    for (int yy = c.Y(s) + st; yy <= c.Y(s) + 2; yy++) c.Treppe.Add((q.x, yy, q.z));
+                    Put(p, q.x, y + st, q.z, tr3, BMat.Beton, rise, PoiBlocks.Part.Fundament);
+                    for (int yy = y + st; yy <= y + 3; yy++) c.Treppe.Add((q.x, yy, q.z));
+                    c.Frei.Add((q.x, q.z, s + 1));
                 }
-                var lo = At(col, k % 2 == 0 ? 0 : 4); var hi = At(col, k % 2 == 0 ? 4 : 0);
-                c.Laeufe.Add(((lo.x, lo.z, s), (hi.x, hi.z, s + 1)));
-                // Kopfhöhe: Deckenzellen über dem ganzen Lauf frei
-                for (int v = 1; v <= 3; v++) { var q = At(col, v); c.Treppe.Add((q.x, c.Y(s) + 2, q.z)); }
+                var pod = At(col, vEnd); var stp = At(1, vEnd); var aus = At(oc, vEnd);
+                Put(p, pod.x, y + 2, pod.z, BShape.Block, BMat.Beton, 0, PoiBlocks.Part.Fundament);   // Podest (Oberkante 3 m)
+                c.Treppe.Add((pod.x, y + 3, pod.z));
+                var quer = (aus.x - pod.x, aus.z - pod.z);
+                Put(p, stp.x, y + 3, stp.z, tr3, BMat.Beton, Rise(Math.Sign(quer.Item1), Math.Sign(quer.Item2)), PoiBlocks.Part.Fundament);
+                c.Treppe.Add((stp.x, y + 3, stp.z));
+                var lo = At(col, k % 2 == 0 ? 0 : 4);
+                c.Laeufe.Add(((lo.x, lo.z, s), (aus.x, aus.z, s + 1)));
                 foreach (int v in new[] { 0, 4 }) foreach (int cc in new[] { 0, 1, 2 }) { var q = At(cc, v); c.Frei.Add((q.x, q.z, s)); c.Frei.Add((q.x, q.z, s + 1)); }
-                // Geländer am geschlossenen Ende des Lochs im Geschoss darüber (liegt das Ende in einer Wandlinie, schließt dort die Wand, siehe Grundflaeche)
-                int vEnd = k % 2 == 0 ? 0 : 4;
-                var g = At(col, vEnd);
+                // Geländer am geschlossenen Ende des Lochs im Geschoss darüber (wie bisher)
+                var g = At(col, k % 2 == 0 ? 0 : 4);
                 if (s + 1 < c.S && c.Fp[s + 1].Contains(g) && !c.Aussen[s + 1].Contains(g) && !c.Innen[s + 1].Contains(g))
                     Put(p, g.x, c.Y(s + 1), g.z, PoiBlocks.Railing, BMat.Stahl, dv.x != 0 ? 1 : 0, PoiBlocks.Part.Gelaender);
             }
@@ -598,7 +607,7 @@ public static class Grossbau
             var q = c.L.Zelle(i, j);
             for (int s = s0; s < s1; s++)
             {
-                for (int y = c.Y(s); y <= c.Y(s) + 2; y++) { Put(p, q.x, y, q.z, Key("lt_hm"), BMat.Holz, 0, PoiBlocks.Part.Gelaender); c.Treppe.Add((q.x, y, q.z)); }
+                for (int y = c.Y(s); y <= c.Y(s) + G - 1; y++) { Put(p, q.x, y, q.z, Key("lt_hm"), BMat.Holz, 0, PoiBlocks.Part.Gelaender); c.Treppe.Add((q.x, y, q.z)); }
                 c.Laeufe.Add(((q.x, q.z, s), (q.x, q.z, s + 1)));
                 c.Frei.Add((q.x, q.z, s)); c.Frei.Add((q.x, q.z, s + 1));
             }
@@ -622,7 +631,7 @@ public static class Grossbau
         var p = c.P;
         for (int s = 0; s < c.S; s++)
         {
-            int y = c.Y(s) + 2;
+            int y = c.Y(s) + G - 1;
             foreach (var (x, z) in c.Fp[s].OrderBy(k => k))
             {
                 if (c.Treppe.Contains((x, y, z)) || c.Luft.Contains((x, z, s + 1))) continue;
@@ -633,8 +642,8 @@ public static class Grossbau
                         p.Extra.Add(((x, y, z), new PoiBlocks.Cell(BShape.Platte, c.Aussen[s].Contains((x, z)) ? c.Bau.Attika : c.Bau.Decke, SlabRot, PoiBlocks.Part.Decke)));
                     continue;
                 }
-                if (c.Aussen[s].Contains((x, z))) continue;   // Toröffnung: lichte Höhe 3 m
-                Put(p, x, y, z, BShape.Platte, c.Bau.Decke, SlabRot, PoiBlocks.Part.Decke);
+                if (c.Aussen[s].Contains((x, z))) continue;   // Toröffnung
+                Put(p, x, y, z, BShape.Block, c.Bau.Decke, 0, PoiBlocks.Part.Decke);   // 1-Block-Decke (S13, Musterhaus)
             }
         }
     }
@@ -736,7 +745,8 @@ public static class Grossbau
                     Column(c, q.x, p.Yg - 1, q.z, PoiBlocks.PlinthMat);
                     Put(p, q.x, p.Yg + 2, q.z, BShape.Platte, BMat.Stahlbeton, SlabRot, PoiBlocks.Part.Vordach);
                     if (j == -depth && (i == i0 || i == i1))
-                        for (int y = p.Yg; y < p.Yg + 2; y++) Put(p, q.x, y, q.z, BShape.Saeule, BMat.Stahl, 0, PoiBlocks.Part.Stuetze);
+                        { for (int y = p.Yg; y < p.Yg + 2; y++) Put(p, q.x, y, q.z, BShape.Saeule, BMat.Stahl, 0, PoiBlocks.Part.Stuetze);
+                          p.Extra.Add(((q.x, p.Yg + 2, q.z), new PoiBlocks.Cell(BShape.Saeule, BMat.Stahl, 0, PoiBlocks.Part.Stuetze))); }   // bis unter die Vordachplatte (Bau/Welt R53 P1)
                 }
     }
 
@@ -984,7 +994,7 @@ public static class Grossbau
             if (p.Cells.ContainsKey((x, y, z)) || !p.Cells.ContainsKey((x, y - 1, z))) continue;
             var under = p.Cells[(x, y - 1, z)];
             if (under.Shape != BShape.Block && under.Shape != BShape.Platte) continue;
-            int s = Math.Clamp((y - p.Yg) / PoiBlocks.StoreyCells, 0, c.S - 1);
+            int s = Math.Clamp((y - p.Yg) / G, 0, c.S - 1);
             if (c.Frei.Contains((x, z, s)) || c.Treppe.Contains((x, y, z)) || DoorCell(c, x, z, s)) continue;
             var key = r.Chance(0.7) ? $"ru_s_{r.Int(1, 13)}" : $"ru_b_{r.Int(1, 7)}";
             int id = Blocks.Find(key);
@@ -1046,9 +1056,9 @@ public static class Grossbau
             if (raum.Art is not ("Treppe" or "Halle"))
             {
                 int lx = (x0 + x1) / 2, lz = (z0 + z1) / 2;
-                bool decke = p.Cells.ContainsKey((lx, (int)fy + 2, lz));
+                bool decke = p.Cells.ContainsKey((lx, (int)fy + G - 1, lz));
                 if (decke && (p.State == PoiState.Intakt || r.Chance(0.5)))
-                    p.Props.Add((new Vector3(lx + 0.5f, fy + 2.72f, lz + 0.5f), new Vector3(0.5f, 0.08f, 0.5f), "Lampe", Mat.Steel));
+                    p.Props.Add((new Vector3(lx + 0.5f, fy + 2.9f, lz + 0.5f), new Vector3(0.5f, 0.08f, 0.5f), "Lampe", Mat.Steel));
                 else if (p.State != PoiState.Intakt && FloorOk(c, lx, lz, s))
                     p.Props.Add((new Vector3(lx + 0.5f, fy + 0.04f, lz + 0.5f), new Vector3(0.5f, 0.08f, 0.5f), "Lampe", Mat.Steel));
             }

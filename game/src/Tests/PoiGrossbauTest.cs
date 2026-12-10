@@ -61,27 +61,27 @@ public static partial class TestRunner
                             int gaps = 0;
                             for (int s = 0; s < info.Geschosse; s++)
                                 foreach (var (x, z) in info.Aussen[s])
-                                    for (int dy = 0; dy < 3; dy++)
+                                    for (int dy = 0; dy < Grossbau.G; dy++)
                                     {
-                                        if (p.Cells.ContainsKey((x, p.Yg + 3 * s + dy, z))) continue;
+                                        if (p.Cells.ContainsKey((x, p.Yg + Grossbau.G * s + dy, z))) continue;
                                         var op = info.Ops.TryGetValue((x, z, s), out var o) ? o : Grossbau.Op.KeinFenster;
-                                        if (op == Grossbau.Op.Tor || (op == Grossbau.Op.TorOben && dy == 0) || (dy < 2 && op is Grossbau.Op.Tuer or Grossbau.Op.Doppeltuer or Grossbau.Op.Durchgang or Grossbau.Op.Gittertuer)) continue;
+                                        if ((op == Grossbau.Op.Tor && (dy < 3 || (info.Ops.TryGetValue((x, z, s + 1), out var ob) && ob == Grossbau.Op.TorOben))) || (dy < 2 && op is Grossbau.Op.Tuer or Grossbau.Op.Doppeltuer or Grossbau.Op.Durchgang or Grossbau.Op.Gittertuer)) continue;
                                         gaps++;
                                     }
                             if (gaps > 0) problems.Add($"{id}: {gaps} Lücken in der Außenhülle");
                             // Öffnungen aus ganzen Blöcken: Tür 2 Zellen frei mit Sturz, Tor 3 frei, Fenster = Rahmen über Brüstung unter Sturz
                             foreach (var ((x, z, s), op) in info.Ops)
                             {
-                                int y = p.Yg + 3 * s;
+                                int y = p.Yg + Grossbau.G * s;
                                 bool c0 = p.Cells.ContainsKey((x, y, z)), c1 = p.Cells.ContainsKey((x, y + 1, z)), c2 = p.Cells.ContainsKey((x, y + 2, z));
                                 switch (op)
                                 {
                                     case Grossbau.Op.Tuer or Grossbau.Op.Doppeltuer or Grossbau.Op.Durchgang or Grossbau.Op.Gittertuer:
-                                        if (c0 || c1 || !c2) problems.Add($"{id}: Tür {x},{z} G{s} nicht 1 × 2 mit Sturz"); break;
+                                        if (c0 || c1 || !c2) { problems.Add($"{id}: Tür {x},{z} G{s} nicht 1 × 2 mit Sturz"); } break;
                                     case Grossbau.Op.Tor:
                                         if (c0 || c1 || c2) problems.Add($"{id}: Tor {x},{z} zugesetzt"); break;
                                     case Grossbau.Op.TorOben:
-                                        if (c0 || !c1 || !c2) problems.Add($"{id}: Tor {x},{z} oben nicht 4 m mit Sturz"); break;
+                                        if (!c0 || p.Cells.ContainsKey((x, y - 1, z))) problems.Add($"{id}: Tor {x},{z} oben nicht 4 m mit Sturz"); break;
                                     case Grossbau.Op.Fenster:
                                         if (!c0 || !c2 || !p.Cells.TryGetValue((x, y + 1, z), out var fc) || fc.Part != PoiBlocks.Part.Fenster) problems.Add($"{id}: Fenster {x},{z} G{s} nicht 1 × 1 über Brüstung"); break;
                                 }
@@ -154,7 +154,7 @@ public static partial class TestRunner
         {
             if (s < 0 || s >= info.Geschosse) return false;
             if (!info.Fp[s].Contains((x, z)) && !(s == 0 && x > p.X0 && x < p.X1 - 1 && z > p.Z0 && z < p.Z1 - 1)) return false;   // Erdgeschoss: auch über den Hof (Gefängnis, Türme)
-            int y = p.Yg + 3 * s;
+            int y = p.Yg + Grossbau.G * s;
             foreach (int yy in new[] { y, y + 1 })
                 if (p.Cells.TryGetValue((x, yy, z), out var c) && c.Part is PoiBlocks.Part.Wand or PoiBlocks.Part.Ecke or PoiBlocks.Part.Innenwand or PoiBlocks.Part.Fensterbank or PoiBlocks.Part.Fenster or PoiBlocks.Part.Gelaender && c.Shape != (BShape)Blocks.Find("lt_hm")) return false;
             return true;
