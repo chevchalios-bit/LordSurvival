@@ -8,7 +8,7 @@ namespace LordSurvival.World;
 
 /// <summary>Blockform: 0–13 feste Namen, alle weiteren Werte sind Kennungen aus dem Blockkatalog (World.Blocks, BlockFamilies).</summary>
 public enum BShape : ushort { Block, Platte, Wand, Halbblock, Treppe, Schraege, Fenster, Balken, Saeule, Gelaender, Tuerrahmen, Dachfirst, Kaminoeffnung, Schornstein }
-public enum BMat : byte { Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton }
+public enum BMat : byte { Holz, Blech, Beton, Ziegel, Putz, Stahl, Stahlbeton, Tapete, Vertaefelung, HolzGestrichen, Schindel }   // Tapete/Vertäfelung: Innenwände, HolzGestrichen (Stülpschalung)/Schindel (Bitumen): Außen (Musterhaus 8.12.), hinten angehängt (Spielstände)
 
 /// <summary>Eigenes Bauteil (gespeichert): Rasterzelle 1 m, Form, Material, Drehung, Zustand.</summary>
 public sealed class BuildRec
@@ -63,17 +63,18 @@ public sealed class BaseBuilder
     }
 
     public static string ShapeName(BShape s) => Blocks.Names[(int)s];
-    public static string MatName(BMat m) => m switch { BMat.Holz => "Holz", BMat.Blech => "Blech", BMat.Ziegel => "Ziegel", BMat.Putz => "Putzmauerwerk", BMat.Stahl => "Stahl", BMat.Stahlbeton => "Stahlbeton", _ => "Beton" };
-    public static int Span(BMat m) => m switch { BMat.Holz => 3, BMat.Blech => 5, BMat.Ziegel => 2, BMat.Putz => 2, BMat.Stahl => 6, BMat.Stahlbeton => 5, _ => 4 };
+    public static string MatName(BMat m) => m switch { BMat.Holz => "Holz", BMat.Blech => "Blech", BMat.Ziegel => "Ziegel", BMat.Putz => "Putzmauerwerk", BMat.Tapete => "Tapezierte Wand", BMat.Vertaefelung => "Holzvertäfelung", BMat.HolzGestrichen => "Stülpschalung gestrichen", BMat.Schindel => "Bitumenschindeln", BMat.Stahl => "Stahl", BMat.Stahlbeton => "Stahlbeton", _ => "Beton" };
+    public static int Span(BMat m) => m switch { BMat.Holz => 3, BMat.Blech => 5, BMat.Ziegel => 2, BMat.Putz or BMat.Tapete => 2, BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => 3, BMat.Stahl => 6, BMat.Stahlbeton => 5, _ => 4 };
     /// <summary>Haltbarkeit (Trefferpunkte) je Baustoff, abgeleitet aus dem Vorbild (Lord 8.12.: materials.xml *_shapes): Holz 500 (Mwood_shapes),
     /// Blech 1.000 (Mmetal_shapes), Ziegel 1.200 (Mbrick_shapes), Putz 500 (Mstone_shapes), Beton 5.000 (Mconcrete_shapes),
-    /// Stahlbeton 5.000 (MrConcrete_shapes), Stahl 10.000 (Msteel_shapes). Wie im Vorbild gilt der Wert für jede Form des Baustoffs.</summary>
-    public static float MatHp(BMat m) => m switch { BMat.Holz => 500f, BMat.Blech => 1000f, BMat.Ziegel => 1200f, BMat.Putz => 500f, BMat.Beton => 5000f, BMat.Stahlbeton => 5000f, BMat.Stahl => 10000f, _ => 500f };
+    /// Stahlbeton 5.000 (MrConcrete_shapes), Stahl 10.000 (Msteel_shapes). Musterhaus 8.12.: Tapete = Putz (Mstone), Vertäfelung/Stülpschalung/Schindel = Holz (Mwood).
+    /// Wie im Vorbild gilt der Wert für jede Form des Baustoffs.</summary>
+    public static float MatHp(BMat m) => m switch { BMat.Holz => 500f, BMat.Blech => 1000f, BMat.Ziegel => 1200f, BMat.Putz or BMat.Tapete => 500f, BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => 500f, BMat.Beton => 5000f, BMat.Stahlbeton => 5000f, BMat.Stahl => 10000f, _ => 500f };
     public static float MaxHp(BShape s, BMat m) => MatHp(m);
     /// <summary>Werte bis Spielstand-Format 3 (nur für die Umrechnung alter Stände).</summary>
     public static float OldMaxHp(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 3f, BMat.Ziegel => 3.5f, BMat.Putz => 3.2f, BMat.Stahl => 8f, BMat.Stahlbeton => 7f, _ => 5f }) * ((int)s >= Blocks.Count ? 300f : s == BShape.Block ? 300f : Blocks.Share[(int)s] >= 0.75f ? 300f : 200f) * ((int)s < Blocks.Count && Blocks.Share[(int)s] <= 0.25f ? 0.6f : 1f);
-    public static Mat PieceMat(BMat m) => m switch { BMat.Holz => Mat.Wood, BMat.Blech or BMat.Stahl => Mat.Steel, BMat.Ziegel => Mat.Brick, BMat.Putz => Mat.Plaster, _ => Mat.Concrete };
-    public static string StationName(BMat m) => m switch { BMat.Holz or BMat.Ziegel => "Werkbank", BMat.Blech or BMat.Stahl => "Schmiede", _ => "Betonmischer" };
+    public static Mat PieceMat(BMat m) => m switch { BMat.Holz or BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => Mat.Wood, BMat.Blech or BMat.Stahl => Mat.Steel, BMat.Ziegel => Mat.Brick, BMat.Putz or BMat.Tapete => Mat.Plaster, _ => Mat.Concrete };
+    public static string StationName(BMat m) => m switch { BMat.Holz or BMat.Ziegel or BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => "Werkbank", BMat.Blech or BMat.Stahl => "Schmiede", _ => "Betonmischer" };
 
     /// <summary>Bauteile werden vorher an Stationen hergestellt (Kapitel 08): Holz an der Werkbank, Blech an der Schmiede, Beton am Betonmischer.</summary>
     public static string ItemOf(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? $"bau_{m.ToString().ToLowerInvariant()}_{Blocks.Keys[(int)s]}" : KitOf(m);
@@ -85,7 +86,7 @@ public sealed class BaseBuilder
     public static (string id, int n)[] Cost(BShape s, BMat m) => (int)s < Blocks.LegacyCount ? new[] { (ItemOf(s, m), 1) } : new[] { (KitOf(m), KitUnits(s)) };
     /// <summary>Kosten mit Bestand: alte Formen nehmen ihr eigenes Bauteil, sonst Formbausätze.</summary>
     public static (string id, int n)[] Cost(BShape s, BMat m, Inventory inv) => (int)s < Blocks.LegacyCount && inv.Count(ItemOf(s, m)) > 0 ? new[] { (ItemOf(s, m), 1) } : new[] { (KitOf(m), KitUnits(s)) };
-    public static string RepairItem(BMat m) => m switch { BMat.Holz => "brett", BMat.Blech or BMat.Stahl => "blech", BMat.Ziegel => "ziegel", BMat.Putz => "lehm", _ => "betonmischung" };
+    public static string RepairItem(BMat m) => m switch { BMat.Holz or BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => "brett", BMat.Blech or BMat.Stahl => "blech", BMat.Ziegel => "ziegel", BMat.Putz or BMat.Tapete => "lehm", _ => "betonmischung" };
     /// <summary>Geformte Blöcke (ab Halbblock) nutzen den Blockkatalog mit Kollision nach Form; Block, Boden, Wand bleiben Kästen.</summary>
     public static bool IsShaped(BShape s) => (int)s >= (int)BShape.Halbblock;
     /// <summary>Gekippte oder gespiegelte Platten und Wände laufen ebenfalls über den Katalog.</summary>
@@ -162,9 +163,9 @@ public sealed class BaseBuilder
     }
 
     /// <summary>Gewicht eines Teils in Lasteinheiten (Kapitel 04: Masse und Last).</summary>
-    public static float Mass(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 1.5f, BMat.Ziegel => 2.4f, BMat.Putz => 2.2f, BMat.Stahl => 4f, BMat.Stahlbeton => 3.2f, _ => 3f }) * (s == BShape.Block ? 1f : s is BShape.Platte or BShape.Wand ? 0.4f : Blocks.Share[(int)s]);
+    public static float Mass(BShape s, BMat m) => (m switch { BMat.Holz => 1f, BMat.Blech => 1.5f, BMat.Ziegel => 2.4f, BMat.Putz or BMat.Tapete => 2.2f, BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => 1f, BMat.Stahl => 4f, BMat.Stahlbeton => 3.2f, _ => 3f }) * (s == BShape.Block ? 1f : s is BShape.Platte or BShape.Wand ? 0.4f : Blocks.Share[(int)s]);
     /// <summary>Was ein Teil zusätzlich zu sich selbst tragen kann, bevor es bricht.</summary>
-    public static float Capacity(BMat m) => m switch { BMat.Holz => 12f, BMat.Blech => 24f, BMat.Ziegel => 40f, BMat.Putz => 36f, BMat.Stahl => 80f, BMat.Stahlbeton => 90f, _ => 60f };
+    public static float Capacity(BMat m) => m switch { BMat.Holz => 12f, BMat.Blech => 24f, BMat.Ziegel => 40f, BMat.Putz or BMat.Tapete => 36f, BMat.Vertaefelung or BMat.HolzGestrichen or BMat.Schindel => 12f, BMat.Stahl => 80f, BMat.Stahlbeton => 90f, _ => 60f };
 
     /// <summary>Last je Teil: alles, was über den Tragweg auf ihm ruht (ohne Eigengewicht).</summary>
     public Dictionary<int, float> Loads()

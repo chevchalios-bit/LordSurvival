@@ -26,6 +26,8 @@ public sealed class Piece
     public bool Indestructible;
     public bool Collide = true;
     public int Group = -1;
+    /// <summary>Haus-Kennung 1–255 (0 = keines, z. B. eigene Bauten) für den Shader: CUSTOM0.g, z. B. Lackfarbe je Haus (TA). Nur Optik, kein Einfluss auf Welt/Hash.</summary>
+    public byte Haus;
     public int[] Supports = Array.Empty<int>();
     public int Need = 1;            // so viele Träger müssen stehen
     public float FloorY;            // hier landen Trümmer
@@ -103,11 +105,25 @@ public sealed class Structure
     {
         p.Id = Pieces.Count;
         if (p.Group < 0) p.Group = GroupFor(p.C);
+        if (p.Haus == 0) p.Haus = HausTag;
         if (p.MaxHp <= 0) p.MaxHp = HpFor(p.Mat);
         p.Hp = p.MaxHp;
         Pieces.Add(p);
         if (p.Supports.Length > 0) _dependents = null;
         return p.Id;
+    }
+
+    /// <summary>Haus-Kennung für alle folgenden Teile (PoiBlocks setzt sie je Gebäude, danach 0). Siehe <see cref="HausHash"/>.</summary>
+    public byte HausTag;
+    /// <summary>Haus-Kennung 1–255 aus der Lage des Gebäudes (fest je Welt, gleich nach Laden).</summary>
+    public static byte HausHash(Vector3 pos)
+    {
+        unchecked
+        {
+            uint h = (uint)MathF.Round(pos.X * 4f) * 73856093u ^ (uint)MathF.Round(pos.Z * 4f) * 19349663u ^ (uint)MathF.Round(pos.Y * 4f) * 83492791u;
+            h ^= h >> 15; h *= 2246822519u; h ^= h >> 13;
+            return (byte)(1 + h % 255u);
+        }
     }
 
     public int Box(Mat m, Vector3 c, Vector3 size, float floorY, bool collide = true, int[] supports = null, int need = 1, bool indestructible = false)
@@ -302,7 +318,7 @@ public sealed class Structure
         return m;
     }
 
-    private static Dictionary<(int g, int m), MeshBuilder> BuildArrays(IReadOnlyList<Piece> pieces, HashSet<int> groups)
+    internal static Dictionary<(int g, int m), MeshBuilder> BuildArrays(IReadOnlyList<Piece> pieces, HashSet<int> groups)
     {
         var res = new Dictionary<(int g, int m), MeshBuilder>();
         var white = new Color(1, 1, 1);
@@ -311,11 +327,24 @@ public sealed class Structure
             if (!p.Alive || (groups != null && !groups.Contains(p.Group))) continue;
             var key = (p.Group, MatKey(p) + (p.Detail ? (p.Innen ? DetailInnenKey : DetailKey) : 0));
             if (!res.TryGetValue(key, out var b)) res[key] = b = new MeshBuilder();
+            int start = b.Count;
             if (p.Kind == PieceKind.Gable) GableMesh(b, p, white);
             else if (p.Kind == PieceKind.Shaped)
             {
                 int stg = DamageStage(p);
                 int before = b.Count;
+                int tf = Blocks.All[p.ShapeId].TrimFrom;
+                if (tf > 0 && stg == 0 && p.Block >= 0 && p.Block != (int)Blocks.TrimMat)
+                {
+                    // Beiteile (Rinne, Fallrohr) im festen Baustoff Blech, der Rest im Blockbaustoff; angeschlagen bricht die Form als Ganzes im Blockbaustoff
+                    Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(0), 0, tf);
+                    var tkey = (p.Group, 100 + (int)Blocks.TrimMat + (p.Detail ? (p.Innen ? DetailInnenKey : DetailKey) : 0));
+                    if (!res.TryGetValue(tkey, out var tb)) res[tkey] = tb = new MeshBuilder();
+                    int tstart = tb.Count;
+                    Blocks.Mesh(tb, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(0), tf);
+                    if (p.Haus != 0) { b.Custom0(start, 0, p.Haus, 0, 0); tb.Custom0(tstart, 0, p.Haus, 0, 0); }
+                    continue;
+                }
                 Blocks.Mesh(b, p.ShapeId, p.CellOrigin, p.Rot4, StageColor(stg));
                 if (stg > 0) BlockBreak.Damaged(b, before, p.ShapeId, p.CellOrigin, p.Rot4, p.C, stg, p.Id, StageColor(stg), p.Block >= 0 ? Fracture.BreakOf((BMat)p.Block) : Fracture.BreakOf(p.Mat), HeldSides(p, pieces));   // Krater, dünne oder sehr feine Formen brechen stückweise ab (≤ 8.000 Dreiecke)
             }
@@ -340,6 +369,7 @@ public sealed class Structure
                     ob.Box(p.C, OccluderSize(p.S), col, p.Rot);
                 }
             }
+            if (p.Haus != 0) b.Custom0(start, 0, p.Haus, 0, 0);
         }
         return res;
     }
@@ -596,7 +626,7 @@ public sealed class Structure
         var c = new Vector3(q.C.X + _rubbleRng.Range(-0.3f, 0.3f), q.FloorY + h / 2, q.C.Z + _rubbleRng.Range(-0.3f, 0.3f));
         bool wall = q.Kind == PieceKind.Box && q.S.Y > 1.2f && MathF.Min(q.S.X, q.S.Z) < 0.5f;
         if (wall) { h = MathF.Min(h, 0.25f); size.Y = h; c.Y = q.FloorY + h / 2; }
-        var r = new Piece { Group = q.Group, Kind = PieceKind.Rubble, Mat = q.Mat == Mat.Roof ? Mat.Roof : Mat.Concrete, C = c, S = size, FloorY = q.FloorY, Indestructible = true, Collide = !wall && h > 0.3f };
+        var r = new Piece { Group = q.Group, Haus = q.Haus, Kind = PieceKind.Rubble, Mat = q.Mat == Mat.Roof ? Mat.Roof : Mat.Concrete, C = c, S = size, FloorY = q.FloorY, Indestructible = true, Collide = !wall && h > 0.3f };
         Add(r);
         if (Body != null && r.Collide) AttachShape(r);
     }

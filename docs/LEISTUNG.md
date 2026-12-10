@@ -145,6 +145,16 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | 08.12. | 0.42 (90b8df0a) | Blutmond 400 Jäger, 180 s | 268,8 | 133,3 | 7,36 | 11,3 | **unterschritten** (14 s unter 143), GPU p99 7,31 | dto. |
 | 08.12. | 0.42 (90b8df0a) | Blutmond 600 Jäger, 180 s | 235,0 | 102,1 | 9,61 | 13,8 | **unterschritten** (63 s unter 143), GPU p99 9,56, KI p99 2,44 | dto. |
 
+**Messregeln PC (Stand 9.12.):**
+- Freigaben gelten nur mit Release-Export (`builds\LordSurvival.exe`). Debug-Werte sind höchstens ein früher Hinweis (Debug erzeugte die LP-13-Freezes).
+- Lords PC: einmal am Tag ein gebündelter Tageslauf (Lord 9.12. 13:42) plus der tägliche 3-Uhr-Nachtlauf (Testwerkzeuge, Release) als Regelmessung. Einzelmessungen nur bei echtem P1-Notfall. Alle PC-Jobs stehen im Belegungsplan `lordsurvival/leistung/PC_BELEGUNG.md` (führt der Leistungsprüfer); während eines Messlaufs läuft nichts anderes.
+- Ein Lauf ist ungültig, wenn die Kopfzeile „Minimized“ zeigt (Fokusverlust z. B. durch Browser oder Launcher). Während des Laufs keine Hintergrundabfragen (Prozesslisten je Sekunde erzeugten Schein-Freezes).
+- Lese-Regel: `wand_ms` und `haupt_cpu` stehen im Ereignisbild, Godots Bildzeit erst im Folgebild.
+- Shader-/Optik-Änderung an Flächen, die überall sichtbar sind (Gelände, Straße): A/B gegen main, Stadt 120 s, je 2 Läufe abwechselnd, Grenze **+0,05 ms GPU** im Mittel, sonst Nachbesserung.
+- Cloud-Belege (headless) genügen für reine CPU-/KI-Änderungen mit großem Abstand zum Budget und für Belegung je Bild (`alloc_kb`).
+
+**Budget je Großbau (8.12., POI-Bauer 3):** nah < 40 m ≤ 120.000 Dreiecke / 60 Draw Calls (Fenster und Möbel als MultiMesh), 40–150 m Innenleben aus und ≤ 25.000 / 15, > 150 m Fassaden-LOD ≤ 5.000 / 4. Alle POIs eines Ortes ≤ 600 Draw Calls (Gesamtbild 1.500). Kleinteile ohne Sonnenschatten, 0 B Belegung je Bild, `visibility_range` statt Skript.
+
 ## Befunde
 
 | Nr | Befund | Prio | An | Stand |
@@ -160,3 +170,5 @@ Erster Lauf nach dem Start = Kaltstart, getrennt ausgewiesen. Ohne Fremdlast (7 
 | LP-9 | Horden-Obergrenze 0.42, Grafik Hoch: bis 250 Jäger hält jede Sekunde 143+, ab 400 nicht (GPU p99 +≈1,1 ms je 100 Jäger, KI ab 600 über p99 1,8). AliveMax bleibt 150 (Ober-QS 8.12.), 250 erst nach LP-9 mit Endgrafik-Last (TA) und neuem Zombie-Satz, weil die GPU im Planbudget überbucht ist. Hebel ohne Qualitätsverlust: Schatten ferner Zombies (LOD2) aus, frühere LOD-Grenze im Gedränge | P2 | Gegner-KI, TA | offen |
 | LP-10 | ZombieCpuBenchmark schwankt in der Cloud (Einzelwert p99 bis 2,5 ms, sonst 0,5–0,9) → main könnte zufällig rot werden (Ober-QS 8.12.). Behoben: Szenario dreimal frisch, Urteil über den Median der p99-Werte, alle drei im Bericht | P2 | Leistungsprüfer | behoben (Median aus 3) |
 
+| LP-17 | Startruckler 7–9 s nach Spielstart in allen PC-Läufen 9.12. (gc1/upload/physik, einmal 222 ms Wanduhr). Behoben auf main 81d607c3: Gelände der Sichtweite im Ladebild hochgeladen, Gras + volle GC im Ladebild, 3 s Physik-Kappe (Ladezeit 21 → 24,8 s). Endbeleg PC (Release): kein Startbild > 13,99 ms, keine sichtbare Physik-Zeitlupe | P1 | Spiel-Thread | Cloud frei, PC-Beleg Tageslauf 10.12. |
+| LP-18 | Blocknetz-Punkte unkomprimiert (44 Byte: Position, Normale, Farbe, UV2). Godot-Attributkompression spart VRAM und Upload ohne Optikverlust; Beleg: Fugen wandern nicht (Vorher/Nachher-Bild) und SeedDeterminism-Hash unverändert | P2 | Block-Designer | offen |

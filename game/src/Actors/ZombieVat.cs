@@ -15,7 +15,7 @@ public sealed class ZombieVatSet
     public const string Dir = "res://assets/zombies";
     public sealed class Clip { public string Name; public int Row, Frames; public bool Loop; public float Speed; }
     public sealed class Lod { public Mesh Mesh; public ShaderMaterial Mat; public int Vertices, Width, Bands = 1, Rows, Tris; public Clip[] Clips; }
-    public sealed class Variant { public string Name; public Lod[] Lods = new Lod[2]; public Dictionary<string, int> ClipIndex = new(); public float WalkSpeed, ShuffleSpeed, RunSpeed; public float FallTime; public float Height = 1.75f, Norm = 1f; public readonly List<(int pose, float fall)> Poses = new(); }
+    public sealed class Variant { public string Name; public Lod[] Lods = new Lod[3]; /* 0 voll, 1 fern, 2 Zwischenstufe LOD0b (fehlt sie: = Lods[0]) */ public Dictionary<string, int> ClipIndex = new(); public float WalkSpeed, ShuffleSpeed, RunSpeed; public float FallTime; public float Height = 1.75f, Norm = 1f; public readonly List<(int pose, float fall)> Poses = new(); }
     public readonly List<Variant> Variants = new();
     /// <summary>Plätze im Shader-Feld clips[] (zombie_vat.gdshader).</summary>
     public const int MaxClips = 32;
@@ -43,13 +43,15 @@ public sealed class ZombieVatSet
                 nor = ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_normal.res"));
                 rou = ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_rough.res"));
             }
-            for (int l = 0; l < 2; l++)
+            for (int l = 0; l < 3; l++)
             {
-                var le = ve.GetProperty("lod" + l);
+                // Zwischenstufe LOD0b (Lord 8.12., Asset-Thread): optional, Schlüssel "lod0b", Dateien <name>_lod0b_*.res
+                string lk = l == 2 ? "lod0b" : "lod" + l;
+                if (!ve.TryGetProperty(lk, out var le)) { if (l == 2) { v.Lods[2] = v.Lods[0]; continue; } le = ve.GetProperty(lk); }
                 var lod = new Lod
                 {
                     Vertices = le.GetProperty("vertices").GetInt32(), Width = le.TryGetProperty("width", out var we) ? we.GetInt32() : le.GetProperty("vertices").GetInt32(), Bands = le.TryGetProperty("bands", out var be) ? be.GetInt32() : 1, Rows = le.GetProperty("rows").GetInt32(), Tris = le.GetProperty("tris").GetInt32(),
-                    Mesh = GD.Load<Mesh>($"{Dir}/{v.Name}_lod{l}.res"),
+                    Mesh = GD.Load<Mesh>($"{Dir}/{v.Name}_{lk}.res"),
                 };
                 var clips = new List<Clip>();
                 foreach (var ce in le.GetProperty("clips").EnumerateArray())
@@ -58,8 +60,8 @@ public sealed class ZombieVatSet
                 if (withGpu)
                 {
                     var m = new ShaderMaterial { Shader = shader };
-                    m.SetShaderParameter("vat_pos", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_lod{l}_vpos.res")));
-                    m.SetShaderParameter("vat_nrm", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_lod{l}_vnrm.res")));
+                    m.SetShaderParameter("vat_pos", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_{lk}_vpos.res")));
+                    m.SetShaderParameter("vat_nrm", ImageTexture.CreateFromImage(GD.Load<Image>($"{Dir}/{v.Name}_{lk}_vnrm.res")));
                     m.SetShaderParameter("vat_vertices", lod.Width);
                     m.SetShaderParameter("vat_bands", lod.Bands);
                     m.SetShaderParameter("vat_fps", set.Fps);

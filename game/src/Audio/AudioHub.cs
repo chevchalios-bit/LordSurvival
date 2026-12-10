@@ -227,6 +227,30 @@ public partial class AudioHub : Node
         p.Stream = s; p.PitchScale = h.Bank.RandPitch(0.02f); p.VolumeDb = h.Bank.RandDb(0.8f); p.Play();
     }
 
+    /// <summary>
+    /// Oberflächenklänge im Ladeablauf einmal stumm anspielen (Leistungsprüfer 9.12.: erster Kistenklang kostete 5 ms beim
+    /// ersten Öffnen – Dekoder und Abspielweg werden beim ersten Play angelegt). Spielt je Schlüssel jede Variante mit −80 dB.
+    /// </summary>
+    public static int WarmUi(params string[] prefixes)
+    {
+        var h = Instance; if (h == null || !UiKlang) return 0;
+        int n = 0;
+        foreach (var key in h.Bank.Keys)
+        {
+            bool hit = false;
+            foreach (var pre in prefixes) if (key.StartsWith(pre)) { hit = true; break; }
+            if (!hit) continue;
+            for (int i = 0; i < h.Bank.Count(key); i++)
+            {
+                var st = h.Bank.Pick(key); if (st == null) continue;
+                var p = h._ui[h._uiNext++ % h._ui.Length];
+                p.Stream = st; p.VolumeDb = -80f; p.Play(); p.Stop();
+                n++;
+            }
+        }
+        return n;
+    }
+
     /// <summary>Lautstärken aus den Einstellungen (GameSettings.VolEffects/VolMusic/VolVoices, 0–100).</summary>
     public static void ApplyVolumes(int effects, int music, int voices)
     {

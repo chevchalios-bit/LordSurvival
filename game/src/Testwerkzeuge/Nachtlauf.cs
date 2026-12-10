@@ -41,10 +41,20 @@ public partial class Main
     private float _nlPruefUhr, _nlSchlagPause;
     private static MethodInfo _nlAngriff, _nlAllesNehmen;
     // Ereignisse je gemessenem Bild (Leistungsprüfer 8.12.: Spalte „ereignis“, Sprünge getrennt ausweisen)
-    private const int NlKisteAuf = 1, NlKisteZu = 2, NlTeleport = 4, NlNachtsprung = 8, NlSicherung = 16;
-    private static readonly string[] NlEreignisNamen = { "kiste_auf", "kiste_zu", "teleport", "nachtsprung", "sicherung" };
+    private const int NlKisteAuf = 1, NlKisteZu = 2, NlTeleport = 4, NlNachtsprung = 8, NlSicherung = 16, NlRucksackAuf = 32, NlRucksackZu = 64, NlFormenAuf = 128, NlFormenZu = 256;
+    private static readonly string[] NlEreignisNamen = { "kiste_auf", "kiste_zu", "teleport", "nachtsprung", "sicherung", "rucksack_auf", "rucksack_zu", "formen_auf", "formen_zu" };
+    // Formenmenü im Baumodus (Leistungsprüfer 9.12.: Vorwärmen am PC belegen): einmal je Spieltag bei 50 %
+    private double _nlFormenZeit = -1;
+    private int _nlFormen;
+    private bool _nlFensterFormen;
+    // Rucksack (Leistungsprüfer 8.12.: gepooltes Fenster am PC prüfen): je Tag 2×, in der Hordennacht 1×, Zeitpunkte in Messsekunden
+    private readonly List<double> _nlRucksackZeiten = new();
+    private int _nlRucksackNaechster, _nlRucksack;
+    private bool _nlFensterRucksack;
+    private double _nlPhaseSek;
+    private string _nlLetzteZeile = "";
     private int _nlEreignis;
-    private readonly List<byte> _nlEreignisse = new();
+    private readonly List<ushort> _nlEreignisse = new();
     /// <summary>Bilder bis so lange nach Teleport/Nachtsprung zählen als „Nachladen nach Sprung“, nicht ins p99/p99,9.</summary>
     private const double NlSprungFensterMs = 500;
 
@@ -106,15 +116,20 @@ public partial class Main
         double sek = spielMin / _clock.GameMinutesPerRealSecond;
         GD.Print($"NACHTLAUF: Phase {name}, {spielMin / 60:0.#} Spielstunden = {sek / 60:0.#} min");
         _nlEreignisse.Clear(); _nlEreignisse.Capacity = Math.Max(_nlEreignisse.Capacity, SystemBudget.FramesFor(sek));
+        // Phasenwechsel: FinishMeasure schreibt die CSV (bis 40 MB) und räumt Listen ab → GC-Lauf im Folgebild; kein Fehlerbericht dafür
+        _wacheRuheBis = _now + 2;
         StartMeasure(name, sek);
         if (nacht) _nlEreignis |= NlNachtsprung;
+        _nlRucksackZeiten.Clear(); _nlRucksackNaechster = 0; _nlPhaseSek = sek;
+        if (nacht) _nlRucksackZeiten.Add(sek * 0.5); else { _nlRucksackZeiten.Add(sek * 0.3); _nlRucksackZeiten.Add(sek * 0.7); }
+        _nlFormenZeit = nacht ? -1 : sek * 0.5;
     }
 
     /// <summary>Je gemessenem Bild aus ProcessGemessen: Ereignis des Bots (seit dem letzten Bild) festhalten. Keine Belegung (Liste vorab groß).</summary>
     private void NachtlaufEreignisBild()
     {
         int e = _nlEreignis | (_saving ? NlSicherung : 0);
-        _nlEreignisse.Add((byte)e);
+        _nlEreignisse.Add((ushort)e);
         _nlEreignis = 0;
     }
 
@@ -150,6 +165,7 @@ public partial class Main
         _nlErgebnisse.Add(string.Format(c, "| {0} | {1:0.0} | {2:0.0} | {3:0.00} | {4:0.00} | {5:0.0} | {6} | {7} | {8} | {9} |",
             _measureName.Replace("nachtlauf_", ""), s.Seconds / 60, s.AvgFps, s.P99Ms, s.P999Ms, s.MaxMs, s.Ruckler, s.Freezes, s.RucklerFrei ? "ruckelfrei" : (s.Freezes > 0 ? "FREEZE" : "RUCKLER"), ursachen));
         _nlDetails.Append($"### {_measureName}\n\n{kopf}\n\nGewertet (ohne Nachladen nach Sprung):\n\n```\n{s.ToText()}\n```\n\n{sprung}\n\nAlle Bilder: p99 {sAlle.P99Ms.ToString("0.00", c)} ms, p99,9 {sAlle.P999Ms.ToString("0.00", c)} ms, Max {sAlle.MaxMs.ToString("0.0", c)} ms\n\nLängste Bilder (mit Ereignis dieses/vorigen Bildes): {laengste}\n\n");
+        _nlLetzteZeile = string.Format(c, "Nachtlauf {0}: Ø {1:0} FPS · p99 {2:0.00} ms · p99,9 {3:0.00} ms · max {4:0.0} ms · {5}", _measureName.Replace("nachtlauf_", ""), s.AvgFps, s.P99Ms, s.P999Ms, s.MaxMs, s.RucklerFrei ? "ruckelfrei" : (s.Freezes > 0 ? "FREEZE" : "RUCKLER"));
         NachtlaufBericht(false);
         NachtlaufNaechstePhase();
     }
@@ -159,12 +175,34 @@ public partial class Main
     private void NachtlaufEnde()
     {
         _nachtlaufAn = false;
+        _wacheRuheBis = _now + 30;   // letzte CSV, Bericht und Endbild: kein Fehlerbericht mehr
         bool fehler = WacheArten.Keys.Any(k => k is "ausnahme" or "fehler" or "absturz" or "freeze");
         NachtlaufBericht(true);
         // Spielstand des Bots nicht als „letzte Welt“ stehen lassen (Weiterspielen soll Lords Welt laden)
         try { if (_nlLetzteWelt != null) File.WriteAllText(LastWorldFile, _nlLetzteWelt); } catch { }
         GD.Print("NACHTLAUF: Ende" + (fehler ? " mit Fehlerberichten" : ""));
-        GetTree().Quit(fehler ? 2 : 0);
+        NachtlaufBildUndEnde(fehler ? 2 : 0);
+    }
+
+    /// <summary>Leistungsprüfer 8.12.: am Ende ein Bild mit Leistungsanzeige und den Werten der Hordennacht für Discord
+    /// (wie MessBilderUndEnde, erst nach der Messung). Ablage tests/results/nachtlauf/&lt;Datum&gt;/nachtlauf_bild.jpg.</summary>
+    private async void NachtlaufBildUndEnde(int code)
+    {
+        try
+        {
+            if (DisplayServer.GetName() != "headless" && _nlOrdner != null)
+            {
+                if (_dialogOpen) CloseDialog();
+                _hud.Visible = true; _hud.PerfVisible = true;
+                _hud.Message(_nlLetzteZeile, _now, 30f);
+                double bis = _now + 3;
+                while (_now < bis) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+                GetViewport().GetTexture().GetImage().SaveJpg(Path.Combine(_nlOrdner, "nachtlauf_bild.jpg"), 0.85f);
+            }
+        }
+        catch (Exception e) { GD.PushError("Nachtlauf-Bild: " + e.Message); }
+        GetTree().Quit(code);
     }
 
     private void NachtlaufBericht(bool fertig)
@@ -177,7 +215,7 @@ public partial class Main
         sb.Append($"- System: CPU {OS.GetProcessorName()} · GPU {RenderingServer.GetVideoAdapterName()} · {DisplayServer.GetName()}{(DisplayServer.GetName() == "headless" ? " (ohne Bild: FPS nicht aussagekräftig, nur Stabilität)" : "")}\n");
         sb.Append($"- Laufzeit {(DateTime.Now - _nlStart).TotalMinutes:0} min · Ladezeit: {_nlLadezeit}\n");
         sb.Append($"- Kosten der Fehlerwache: {WacheKostenText()}\n");
-        sb.Append($"- Bot: {_kills - _nlKillsStart} Zombies erledigt, {_nlSchlaege} Schläge, {_nlKisten} Kisten durchsucht, {_nlFeststecken}× festgesteckt, {_nlTode} Tode\n");
+        sb.Append($"- Bot: {_kills - _nlKillsStart} Zombies erledigt, {_nlSchlaege} Schläge, {_nlKisten} Kisten durchsucht, {_nlRucksack}× Rucksack, {_nlFormen}× Formenmenü, {_nlFeststecken}× festgesteckt, {_nlTode} Tode\n");
         sb.Append(string.Format(c, "- Speicher am Ende: verwaltet {0:0} MB · Godot statisch Spitze {1:0} MB · GC 0/1/2 {2}/{3}/{4}\n",
             GC.GetTotalMemory(false) / 1048576.0, OS.GetStaticMemoryPeakUsage() / 1048576.0, GC.CollectionCount(0), GC.CollectionCount(1), GC.CollectionCount(2)));
         int berichte = WacheArten.Values.Sum();
@@ -229,7 +267,7 @@ public partial class Main
         {
             // geöffnetes Behälterfenster: einen Moment offen lassen (UI-Pfad mitprüfen), alles nehmen, schließen
             if (--_nlFensterTakte == 30 && _window is UI.Loot.ContainerWindow cw) _nlAllesNehmen?.Invoke(cw, null);
-            if (_nlFensterTakte <= 0) { _nlFensterTakte = -1; if (_window != null) { CloseDialog(); _nlEreignis |= NlKisteZu; } }
+            if (_nlFensterTakte <= 0) { _nlFensterTakte = -1; if (_window != null || _dialogOpen) { CloseDialog(); _nlEreignis |= _nlFensterFormen ? NlFormenZu : _nlFensterRucksack ? NlRucksackZu : NlKisteZu; } if (_nlFensterFormen) SetBuildMode(false); _nlFensterRucksack = false; _nlFensterFormen = false; }
             NlLoslassen();
             return;
         }
@@ -255,6 +293,23 @@ public partial class Main
             }
         }
         if (_nlSchlagPause > 0.2f) return;   // noch im Schlag
+
+        // Rucksack öffnen (gleicher Weg wie Taste Tab), einen Moment offen lassen, schließen
+        if (_measuring && _nlRucksackNaechster < _nlRucksackZeiten.Count && _nlPhaseSek - _measureLeft >= _nlRucksackZeiten[_nlRucksackNaechster] && !_dialogOpen)
+        {
+            _nlRucksackNaechster++; _nlRucksack++;
+            NlLoslassen();
+            OpenCraftWindow(-1); _nlEreignis |= NlRucksackAuf; _nlFensterRucksack = true; _nlFensterTakte = 60;
+            return;
+        }
+        // Formenmenü öffnen (gleicher Weg wie Taste B, dann V/Mausrad-Klick im Baumodus), offen lassen, schließen, Baumodus aus
+        if (_measuring && _nlFormenZeit >= 0 && _nlPhaseSek - _measureLeft >= _nlFormenZeit && !_dialogOpen)
+        {
+            _nlFormenZeit = -1; _nlFormen++;
+            NlLoslassen();
+            SetBuildMode(true); OpenShapeMenu(); _nlEreignis |= NlFormenAuf; _nlFensterFormen = true; _nlFensterTakte = 60;
+            return;
+        }
 
         if (_nlZiele.Count == 0) { NlLoslassen(); return; }
         int ziel = _nlZiele[_nlZiel % _nlZiele.Count];

@@ -66,8 +66,13 @@ public sealed class Landscape
 
     sealed class RangeDef { public float Cx, Cz, Dx, Dz, Len, Width, Height; }
 
-    public Landscape(ulong seedHash, float size)
+    /// <summary>ab ls-gen-3.2: kein Randwall, das Gelände läuft in den letzten 384 m flach aus (wie das Vorbild: flacher Rand + Strahlungszone), Schluchten zum Rand mit Böschung statt senkrechter Wände.</summary>
+    public readonly bool SoftRim;
+    public const float SoftRimWidth = 384f;
+
+    public Landscape(ulong seedHash, float size, bool softRim = false)
     {
+        SoftRim = softRim;
         Seed = Rng.Mix(seedHash, 0x1A4D5CA9E);
         Size = size; Half = size * 0.5f;
         M = (int)(size / C) + 1;
@@ -100,6 +105,7 @@ public sealed class Landscape
         FindLakes();
         TraceRivers();
         CutGorges();
+        if (SoftRim) { PlanH = (float[])H.Clone(); PlanMountain = (float[])Mountain.Clone(); FlattenRim(); }
     }
 
     // ───────── Großform ─────────
@@ -216,6 +222,23 @@ public sealed class Landscape
         float rim = e > 0.86f ? (e - 0.86f) * (e - 0.86f) * 6500f * (1f - 0.6f * gate) : 0f;
         h -= gate * 18f * Smooth(0.55f, 1f, e);
         return (h + rim, mtn, rim);
+    }
+
+    /// <summary>
+    /// Fernkulisse hinter dem Weltrand (ab 3.2, ohne Kollision): Gelände läuft vom Randwert in die flache Grundebene
+    /// und bekommt mit der Entfernung wieder sanfte Hügel bis zum Horizont (wie das Vorbild: hinter der Strahlungszone sichtbares Land).
+    /// edgeH = Geländehöhe am nächsten Randpunkt.
+    /// </summary>
+    public float FarHeight(float x, float z, float edgeH)
+    {
+        float d = MathF.Max(MathF.Abs(x), MathF.Abs(z)) - Half;
+        if (d <= 0) return edgeH;
+        float wx = x + 220f * _warpA.Fbm(x * 0.0009f, z * 0.0009f, 3);
+        float wz = z + 220f * _warpB.Fbm(x * 0.0009f + 31.7f, z * 0.0009f - 12.3f, 3);
+        float flat = 70f + 40f * _base.Fbm(wx * 0.00055f, wz * 0.00055f, 4) + _tilt * ((x - _tiltX) * _tiltDx + (z - _tiltZ) * _tiltDz) * (1f - Smooth(0f, 2000f, d));
+        float hm = Smooth(-0.05f, 0.35f, _hillMask.Fbm(wx * 0.0007f + 5.1f, wz * 0.0007f, 3));
+        flat += Smooth(300f, 1800f, d) * hm * (18f + 60f * (0.5f + 0.5f * _hill.Fbm(wx * 0.0012f, wz * 0.0012f, 4)));
+        return edgeH + (flat - edgeH) * Smooth(0f, 384f, d);
     }
 
     // ───────── Abfluss ─────────
@@ -514,6 +537,97 @@ public sealed class Landscape
         }
     }
 
+    /// <summary>
+    /// ab 3.2, ganz am Schluss: Randzone (letzte SoftRimWidth m) weich in die Grundebene überführen. Alles davor (Erosion, Abfluss, Seen, Flüsse)
+    /// läuft genau wie bis 3.1, das Innere der Welt bleibt dadurch gleich. Wasser in der Zone behält seine Tiefe anteilig und fällt nie.
+    /// </summary>
+    /// <summary>Gelände vor dem Abflachen des Randes (ab 3.2): Planung (Biomflecken) sieht dasselbe wie 3.1, damit das Innere gleich bleibt.</summary>
+    public float[] PlanH, PlanMountain;
+
+    void FlattenRim()
+    {
+        float a = 1f - SoftRimWidth / Half;
+        float T(float x, float z) => Smooth(a, 1f, MathF.Max(MathF.Abs(x), MathF.Abs(z)) / Half);
+        float Flat(float x, float z)
+        {
+            float wx = x + 220f * _warpA.Fbm(x * 0.0009f, z * 0.0009f, 3);
+            float wz = z + 220f * _warpB.Fbm(x * 0.0009f + 31.7f, z * 0.0009f - 12.3f, 3);
+            return 70f + 40f * _base.Fbm(wx * 0.00055f, wz * 0.00055f, 4) + _tilt * ((x - _tiltX) * _tiltDx + (z - _tiltZ) * _tiltDz)
+                   + 2.5f * _detail.Fbm(x * 0.012f, z * 0.012f, 3) - GateFactor(x, z) * 18f;
+        }
+        // Flüsse zuerst (brauchen das alte Gelände): Spiegel behält den Abstand zum Gelände anteilig, fällt nie
+        foreach (var rp in Rivers)
+        {
+            // Innere Punkte bleiben wie 3.1: oberhalb davon (Fluss kommt aus dem Randstreifen) nie tiefer als der Unterlauf, unterhalb fällt er weiter
+            int lastIn = -1;
+            for (int k = 0; k < rp.X.Count; k++) if (T(rp.X[k], rp.Z[k]) <= 0) lastIn = k;
+            for (int k = 0; k < rp.X.Count; k++)
+            {
+                float t = T(rp.X[k], rp.Z[k]);
+                if (t <= 0) continue;
+                float g = Sample(H, rp.X[k], rp.Z[k]), f = Flat(rp.X[k], rp.Z[k]);
+                float g2 = g + (f - g) * t;
+                rp.Level[k] = MathF.Min(g2 + (rp.Level[k] - g) * (1f - t), g2 - 0.3f * t);
+            }
+            for (int k = Math.Min(lastIn, rp.X.Count - 1) - 1; k >= 0; k--)
+                if (T(rp.X[k], rp.Z[k]) > 0) rp.Level[k] = MathF.Max(rp.Level[k], rp.Level[k + 1]);
+            for (int k = Math.Max(lastIn + 1, 1); k < rp.X.Count; k++)
+                rp.Level[k] = MathF.Min(rp.Level[k], rp.Level[k - 1]);
+        }
+        Parallel.For(0, M, j =>
+        {
+            float z = -Half + j * C;
+            for (int i = 0; i < M; i++)
+            {
+                float x = -Half + i * C, t = T(x, z);
+                if (t <= 0) continue;
+                int c = j * M + i;
+                float h2 = H[c] + (Flat(x, z) - H[c]) * t;
+                Fill[c] = h2 + MathF.Max(0f, Fill[c] - H[c]) * (1f - t);
+                H[c] = h2; Mountain[c] *= 1f - t;
+            }
+        });
+        // Seen im Randstreifen: Spiegel nie über dem neuen Ufer (sonst läuft die Wasserfläche über flaches Land), trockene Zellen fallen heraus
+        foreach (var lk in Lakes)
+        {
+            bool inZone = false, inner = false;
+            foreach (int c in lk.Cells) { if (T(-Half + (c % M) * C, -Half + (c / M) * C) > 0) inZone = true; else inner = true; }
+            if (!inZone) continue;
+            int li = Lakes.IndexOf(lk);
+            if (inner)
+            {
+                // See reicht ins Innere: Spiegel bleibt wie 3.1, das abgeflachte Ufer im Randstreifen bleibt knapp darüber
+                foreach (int c in lk.Cells)
+                    foreach (int nb in new[] { c - 1, c + 1, c - M, c + M })
+                    {
+                        if (nb < 0 || nb >= M * M || LakeOf[nb] == li || T(-Half + (nb % M) * C, -Half + (nb / M) * C) <= 0) continue;
+                        if (H[nb] < lk.Level + 0.3f) { H[nb] = lk.Level + 0.3f; Fill[nb] = MathF.Max(Fill[nb], H[nb]); }
+                    }
+                continue;
+            }
+            for (int pass = 0; pass < 8; pass++)
+            {
+                float shore = float.MaxValue;
+                foreach (int c in lk.Cells)
+                {
+                    int i = c % M, j = c / M;
+                    foreach (int nb in new[] { c - 1, c + 1, c - M, c + M })
+                    {
+                        if (nb < 0 || nb >= M * M || (nb % M == 0 && i == M - 1) || (i == 0 && nb == c - 1)) continue;
+                        if (LakeOf[nb] != li) shore = MathF.Min(shore, H[nb]);
+                    }
+                }
+                float lvl = MathF.Min(lk.Level, shore - 0.1f);
+                if (lvl >= lk.Level - 1e-4f) break;
+                lk.Level = lvl;
+                lk.Cells.RemoveAll(c => { if (H[c] < lvl - 0.05f) return false; LakeOf[c] = -1; Fill[c] = H[c]; return true; });
+            }
+            float maxD = 0;
+            foreach (int c in lk.Cells) { Fill[c] = lk.Level; maxD = MathF.Max(maxD, lk.Level - H[c]); }
+            lk.MaxDepth = maxD; lk.AreaM2 = lk.Cells.Count * C * C;
+        }
+    }
+
     /// <summary>Flüsse, die den Randwall erreichen, schneiden eine Schlucht bis zum Kartenrand (Wasser fällt weiter).</summary>
     void CutGorges()
     {
@@ -525,17 +639,31 @@ public sealed class Landscape
             float dx = 0, dz = 0;
             if (MathF.Abs(x) >= MathF.Abs(z)) dx = MathF.Sign(x); else dz = MathF.Sign(z);
             float w = rp.Width[^1];
+            // ab 3.2 läuft der Fluss im flachen Randstreifen sichtbar weiter: nicht schnurgerade, sondern mit Schlingen
+            int step = 0; float off = 0;
+            var wr = new Rng(Rng.Mix(Seed, (ulong)(Rivers.IndexOf(rp) + 1) * 0x51E9D));
+            float ph1 = wr.Range(0f, MathF.Tau), ph2 = wr.Range(0f, MathF.Tau), amp = wr.Range(26f, 40f);
             while (MathF.Abs(x) < Half && MathF.Abs(z) < Half)
             {
                 x += dx * C; z += dz * C; lvl -= 0.05f * C;
+                if (SoftRim && MathF.Max(MathF.Abs(x), MathF.Abs(z)) > Half - SoftRimWidth + 24 * C)
+                {
+                    step++;
+                    float fade = MathF.Min(1f, step / 6f);
+                    float o2 = fade * (amp * MathF.Sin(step * 0.16f + ph1) + amp * 0.35f * MathF.Sin(step * 0.41f + ph2)) - fade * amp * (MathF.Sin(ph1) + 0.35f * MathF.Sin(ph2));
+                    x += dz * (o2 - off); z += dx * (o2 - off); off = o2;
+                }
                 rp.X.Add(x); rp.Z.Add(z); rp.Level.Add(lvl); rp.Width.Add(w);
                 int i0 = (int)MathF.Round((x + Half) / C), j0 = (int)MathF.Round((z + Half) / C);
-                for (int o = -6; o <= 6; o++)
+                int reach = SoftRim ? 24 : 6;
+                for (int o = -reach; o <= reach; o++)
                 {
                     int i = i0 + (dz != 0 ? o : 0), j = j0 + (dx != 0 ? o : 0);
                     if (i < 0 || j < 0 || i >= M || j >= M) continue;
                     int c = j * M + i;
-                    float bed = lvl - 1.5f + MathF.Abs(o) * MathF.Abs(o) * 1.6f;   // V-förmige Schlucht
+                    // bis 3.1 V-förmige Schlucht (endet nach 6 Zellen als senkrechte Wand); ab 3.2 Sohle in Flussbreite, Böschung 1:1,2 bis ans Gelände
+                    float bed = SoftRim ? lvl - 1.5f + MathF.Max(0f, MathF.Abs(o) * C - w * 0.5f) * 0.8f
+                                        : lvl - 1.5f + MathF.Abs(o) * MathF.Abs(o) * 1.6f;
                     if (H[c] > bed) { H[c] = bed; Fill[c] = MathF.Max(bed, lvl); }
                 }
             }
