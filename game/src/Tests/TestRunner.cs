@@ -92,6 +92,7 @@ public static partial class TestRunner
         Run(ContainerTest);
         Run(CrateModelTest);
         Run(BlockCatalogTest);
+        Run(RaumSpiegelungTest);
         Run(BlockFormsTest);
         Run(SeeThroughTest);
         Run(BlockBreakTest);
@@ -169,7 +170,9 @@ public static partial class TestRunner
         foreach (var (n, ok, d) in LordSurvival.Audio.AudioTest.Run()) Check(n, ok, d);
         if (System.Environment.GetEnvironmentVariable("LS_TEST") is not { Length: > 0 } lt || lt.Contains("Waffen")) foreach (var (n, ok, d) in LordSurvival.Weapons.WaffenTest.Run()) Check(n, ok, d);   // Waffen-Rolle W1
         foreach (var (n, ok, d) in GameDesignTest.Run()) Check(n, ok, d);
-        foreach (var (n, ok, d) in PoiLaendlichTest.Run()) Check(n, ok, d);   // POI-Bauer 1: ländliche POIs (ls-gen-3.1)   // Regeln des Game Designers (docs/SPIELREGELN.md)
+        foreach (var (n, ok, d) in PoiLaendlichTest.Run()) Check(n, ok, d);
+        foreach (var (n, ok, d) in MusterhausTest.Run()) Check(n, ok, d);   // Musterhaus R1f: Zaun, Brennzelle, Straße (Lord 9.12.)
+        foreach (var (n, ok, d) in GeneratorMatsTest.Run()) Check(n, ok, d);   // Musterhaus-Baustoffe nur für den Generator (Ober-QS 9.12.)   // POI-Bauer 1: ländliche POIs (ls-gen-3.1)   // Regeln des Game Designers (docs/SPIELREGELN.md)
         Report.AppendLine();
         Report.AppendLine($"**{_pass} bestanden, {_fail} fehlgeschlagen** · Laufzeit {sw.Elapsed.TotalSeconds:0.0} s");
         Report.AppendLine();
@@ -2306,6 +2309,7 @@ public static partial class TestRunner
         var missing = new[] { "r_0_8_vm", "r_0_7_vm", "gwf_4_m", "wv_em_4", "dp_0_8_2", "q_r8_r8_m2", "dpu_2", "dpz_2", "q_r8_r4_r2", "trf_2_4", "trf_2_0", "q_r4_m2_m2", "sf_k_m", "wv_t_4", "q_r8_r4_m2", "gl_5_8_m", "q_r8_r8_r5", "q_r8_r5_r5" }.Where(k => Blocks.Find(k) < 0).ToList();
         if (missing.Count > 0) { Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", false, "Katalogformen fehlen: " + string.Join(", ", missing)); return; }
         var slabKinds = new Dictionary<string, int>(); int slabs = 0, houses = 0, cells = 0, maxCells = 0, wohn = 0, porches = 0, annexes = 0, chimneys = 0, garages = 0, tables = 0, wohnIntakt = 0;
+        float stairDrop = 0, stairGap = 0; int stairBad = 0; var stairList = new List<(float, string)>();
         foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
         {
             var w = new WorldGen(new WorldConfig { Seed = seed });
@@ -2324,6 +2328,10 @@ public static partial class TestRunner
                     if (MathF.Abs(b.GroundY - MathF.Round(b.GroundY)) > 0.001f) problems.Add($"{id}: Boden nicht im Raster ({b.GroundY})");
                     if (b.State == PoiState.Intakt && (p.Dropped > 0 || p.Removed > 0)) problems.Add($"{id}: gut erhalten, aber {p.Dropped} ohne Halt ({string.Join(" ", p.DroppedCells.Take(4).Select(d => $"{d.part}{d.c}"))}; Yg {p.Yg}, Bunker {bunker?.Entrance}, flach {p.Flat}, quer {p.RidgeAcross}, {p.X0},{p.Z0}–{p.X1},{p.Z1}; Nachbarn {string.Join(" ", p.DroppedCells.Take(1).SelectMany(d => new[] { (1, 0, 0), (-1, 0, 0), (0, 0, 1), (0, 0, -1), (0, -1, 0) }.Select(o => p.Cells.TryGetValue((d.c.x + o.Item1, d.c.y + o.Item2, d.c.z + o.Item3), out var nc) ? $"{nc.Part}/{nc.Shape}" : "-")))}), {p.Removed} entfernt");
                     if (b.State != PoiState.Intakt && p.Removed == 0) problems.Add($"{id}: Zustand ohne Wirkung");
+                    // Nachtrag R (Lord 8.12. 20:26) + MASSSTAB 3.3: Treppe reicht bis auf den Boden (letzte Steigung ≤ 0,34 m, Spalt unter Stufen ≤ 2 cm)
+                    var (stDrop, stGap) = w.Cfg.AtLeast("ls-gen-3.1") ? PoiBlocks.StairCheck(w, p) : (0f, 0f);   // 3.0 eingefroren (Code-QS 9.12.), Nachtrag R gilt ab 3.1
+                    stairDrop = MathF.Max(stairDrop, stDrop); stairGap = MathF.Max(stairGap, stGap);
+                    if (stDrop > 0.34f || stGap > 0.02f) { stairBad++; stairList.Add((MathF.Max(stDrop, stGap), $"{id}: Treppe endet über dem Boden (letzte Steigung {stDrop:0.00} m, Spalt {stGap:0.00} m, Yg {p.Yg}, Tür {b.DoorSide}, {p.X0},{p.Z0}, Stufen {string.Join(" ", p.Cells.Where(kv => kv.Value.Shape == PoiBlocks.StepHigh).Take(6).Select(kv => kv.Key))})")); }
                     var slab = PoiBlocks.FreeSlabEdges(w, p);
                     if (slab.Count > 0) { slabs++; foreach (var sl in slab) slabKinds[System.Text.RegularExpressions.Regex.Replace(sl, @" bei .*", "")] = slabKinds.GetValueOrDefault(System.Text.RegularExpressions.Regex.Replace(sl, @" bei .*", "")) + 1; if (slabs <= 3) problems.Add($"{id}: freie Plattenkante ({slab.Count}×, z. B. {slab[0]})"); }
                     // Boden: Fundament unter jeder Innenzelle (außer Bunkeröffnung)
@@ -2463,12 +2471,30 @@ public static partial class TestRunner
                 if (b.Kind == BuildingKind.GasStation && !(b.Furniture.Any(f => f.Name == "Regal") && b.Furniture.Any(f => f.Name == "Theke"))) problems.Add($"{seed}: Tankstelle ohne Regal/Theke ({string.Join(",", b.Furniture.Select(f => f.Name))}, {b.Size.X:0}×{b.Size.Y:0})");
             }
         }
+        // Nachtrag R (Lord 8.12. 20:26) + MASSSTAB 3.3 ab ls-gen-3.1: Treppe reicht bis auf den Boden (letzte Steigung ≤ 0,34 m, Spalt ≤ 2 cm)
+        foreach (var seed in new[] { "LORD-16", "E5", "F6", "G7", "H8", "K9" })
+        {
+            var w31 = new WorldGen(new WorldConfig { Seed = seed, Generator = "ls-gen-3.1" });
+            foreach (var s31 in w31.Settlements)
+                for (int bi = 0; bi < s31.Buildings.Count; bi++)
+                {
+                    var b = s31.Buildings[bi];
+                    if (!PoiBlocks.Handles(b.Kind)) continue;
+                    var bunker = w31.Bunkers.FirstOrDefault(x => x.Settlement == w31.Settlements.IndexOf(s31) && x.Building == bi && x.Entrance != BunkerEntrance.Well);
+                    var p = PoiBlocks.Design(w31, b, bunker, new Rng(Rng.Mix(w31.SeedHash, (ulong)(s31.Id * 1000 + bi) + 0xB10C)));
+                    var (stDrop, stGap) = PoiBlocks.StairCheck(w31, p);
+                    stairDrop = MathF.Max(stairDrop, stDrop); stairGap = MathF.Max(stairGap, stGap);
+                    if (stDrop > 0.34f || stGap > 0.02f) { stairBad++; stairList.Add((MathF.Max(stDrop, stGap), $"{seed} 3.1/{s31.Name}/{b.Kind}#{bi}: Treppe endet über dem Boden (letzte Steigung {stDrop:0.00} m, Spalt {stGap:0.00} m)")); }
+                }
+        }
+        foreach (var t in stairList.OrderByDescending(t => t.Item1).Take(3)) problems.Add(t.Item2);
+        if (stairBad > 0) problems.Add($"Treppen enden über dem Boden in {stairBad} Gebäuden (Ende max. {stairDrop:0.00} m, Spalt max. {stairGap:0.00} m)");
         if (slabs > 0) problems.Add($"freie Betonkanten in {slabs} Gebäuden: {string.Join(", ", slabKinds.Select(kv => kv.Key + " ×" + kv.Value))}");
         if (wohn > 0 && (porches < wohn * 0.3f || annexes < wohn * 0.05f || garages < wohn * 0.05f || garages > wohn * 0.6f || chimneys < wohn * 0.9f)) problems.Add($"Gliederung zu selten: {wohn} gut erhaltene Wohnhäuser, {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine");
         if (wohnIntakt > 0 && tables < wohnIntakt * 0.8f) problems.Add($"Esstisch zu selten: {tables} von {wohnIntakt} gut erhaltenen Wohnhäusern");
         string dist = string.Join(", ", seen.OrderBy(k => k.Key.Item1).ThenBy(k => k.Key.Item2).Select(k => $"{k.Key.Item1} {k.Key.Item2} {k.Value}"));
         Check("POIs aus Blöcken (Hütte, Wohnhaus, Tankstelle, 3 Zustände)", problems.Count == 0,
-            problems.Count == 0 ? $"{houses} Gebäude, Ø {cells / Math.Max(1, houses)} Blöcke (max. {maxCells}); gut erhaltene Wohnhäuser {wohn}: {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine, Tisch {tables}/{wohnIntakt}; {dist}" : string.Join("; ", problems.Take(12)));
+            problems.Count == 0 ? $"{houses} Gebäude, Ø {cells / Math.Max(1, houses)} Blöcke (max. {maxCells}); gut erhaltene Wohnhäuser {wohn}: {porches} Veranden, {annexes} Anbauten, {garages} Garagen, {chimneys} Schornsteine, Tisch {tables}/{wohnIntakt}; Treppen: letzte Steigung max. {stairDrop:0.00} m, Spalt max. {stairGap:0.00} m; {dist}" : string.Join("; ", problems.Take(12)));
     }
 
     private static void BlockLimitTest()
@@ -2613,7 +2639,7 @@ public static partial class TestRunner
             if (eb != null) problems.Add("Sparren-Regel: " + eb);
             if (gwm < 0 || Blocks.Find("gwf_8_w") < 0) problems.Add("Giebelwand/-spitze in Wandstärke fehlt");
             // jede Form mit jedem Material herstellbar: Formbausatz-Rezept je Material, jede Katalogform braucht 1–4 Sätze
-            foreach (BMat m in Enum.GetValues<BMat>())
+            foreach (BMat m in BaseBuilder.PlayerMats) // Lord 9.12.: nur Spieler-Baustoffe; Generator-Stoffe (Tapete, Schindel …) sind nicht herstellbar
                 if (!Craft.All.Any(r => r.Out.id == BaseBuilder.KitOf(m) && r.Out.n == 4)) problems.Add($"kein Formbausatz-Rezept für {m}");
             foreach (var d in Blocks.All) if (!d.Legacy && (d.Units < 1 || d.Units > 4)) problems.Add($"{d.Key}: {d.Units} Sätze");
             if (!Craft.All.Any(r => r.Out.id == "bau_holz_satz" && r.Out.n == 4 && r.Station == StationKind.Werkbank)) problems.Add("Formbausatz Holz nicht an der Werkbank");
@@ -3261,6 +3287,26 @@ public static partial class TestRunner
             $"{rays} Strahlen, Löcher {holes}, Ein-/Austritte ungleich (offenes Netz) {odd}, Fugenlöcher {seamHoles}" + (worst.Count > 0 ? ", z. B. " + string.Join(", ", worst) : ""));
     }
 
+    private static void RaumSpiegelungTest()
+    {
+        // Optik T8/Liste P (Code-QS 9.12.): Raumprobe = Innenmaß + 0,2 m je Seite, einmal aufnehmen, Box-Projektion, startet
+        // unsichtbar (gestaffelte Aufnahme), Grafikoption aus → unsichtbar, Ambient folgt dem Spiel-Ambient
+        var eltern = new Node3D();
+        var p = LordSurvival.Render.RaumSpiegelung.Setze(eltern, new Vector3(1, 1.3f, 2), new Vector3(3, 2.6f, 2.5f));
+        bool mass = p.Size.IsEqualApprox(new Vector3(3.4f, 3.0f, 2.9f)) && p.Position.IsEqualApprox(new Vector3(1, 1.3f, 2));
+        bool art = p.UpdateMode == ReflectionProbe.UpdateModeEnum.Once && p.BoxProjection && p.Interior && !p.EnableShadows;
+        bool start = !p.Visible && !p.Eingeschaltet;
+        bool vorher = LordSurvival.Render.RaumSpiegelung.Erlaubt;
+        LordSurvival.Render.RaumSpiegelung.SetzeErlaubt(false);
+        bool aus = !p.Visible;
+        LordSurvival.Render.RaumSpiegelung.SetzeErlaubt(vorher);
+        LordSurvival.Render.RaumSpiegelung.Abgleich(new Color(0.3f, 0.3f, 0.3f), 0.7f);
+        bool amb = p.AmbientMode == ReflectionProbe.AmbientModeEnum.Color;
+        eltern.Free();
+        Check("Raumspiegelung: Kasten, Once, gestaffelt, T8 aus", mass && art && start && aus && amb,
+            $"Maß {mass}, Once/Box/Innen {art}, startet aus {start}, T8 aus unsichtbar {aus}, Ambient Farbe {amb}");
+    }
+
     private static void BlockCatalogTest()
     {
         // Blockkatalog (Kapitel 04/04a, Board M2-27): Formen im 1-m-Raster, Drehung, Kollision nach Form, Rezepte an Stationen,
@@ -3296,6 +3342,7 @@ public static partial class TestRunner
                 string id = $"bau_{m.ToString().ToLowerInvariant()}_{LordSurvival.World.Blocks.Keys[sh]}";
                 if (!Inventory.Defs.ContainsKey(id)) { problems.Add("Gegenstand fehlt: " + id); continue; }
                 var r = Craft.All.FirstOrDefault(x => x.Out.id == id);
+                if (!BaseBuilder.PlayerMat(m)) { if (r != null) problems.Add("Generator-Baustoff mit Rezept: " + id); continue; }   // Tapete/Vertäfelung/… nur Generator (Ober-QS 9.12.)
                 if (r == null) problems.Add("Rezept fehlt: " + id);
                 else if (r.Station == StationKind.Hand) problems.Add("Bauteil von Hand: " + id);
                 else recipes++;
